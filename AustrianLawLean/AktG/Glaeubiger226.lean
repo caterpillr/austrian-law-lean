@@ -1,5 +1,6 @@
 import AustrianLawLean.AktG.Ueberpruefung225c
 import AustrianLawLean.GmbHG.Verschmelzung96
+import AustrianLawLean.AktG.Vereinfacht231
 
 /-!
 # Aktiengesellschaft: Gläubigerschutz, Haftung und Anfechtung nach der Verschmelzung (§§ 226 bis 230 AktG)
@@ -9,7 +10,7 @@ Schäden aus der Verschmelzung; dieser Anspruch wird nur über einen **besondere
 Firmenbuch eingetragen, bleibt sie bestehen.
 
 Fassung: RIS, geltende Fassung vom 25. Dezember 2026, CC BY 4.0, AktG (Gesetzesnummer `10002070`): § 226 (`NOR40248483`), § 227 (`NOR40070171`), § 228 (`NOR40109387`), § 229 (`NOR40070173`), § 230 (`NOR12038749`).
-Die Meldefrist des § 226 läuft seit 1. Dezember 2022 ab der Eintragung, davor ab deren Veröffentlichung (`NOR40119932`).
+Die Meldefrist des § 226 läuft seit 1. Dezember 2022 (§ 262 Abs 44) ab der Eintragung, davor ab deren Veröffentlichung (`NOR40119932`).
 
 Zitate:
 * **§ 226 AktG:**
@@ -52,14 +53,15 @@ Abfragen (25. Dezember 2026), `--gericht Justiz`: ‚AktG §226‘ 11 Treffer, �
 
 * **OGH RS0114654** (6Ob121/00p, `ECLI:AT:OGH0002:2001:RS0114654`): »Die Sicherstellung nach § 226 Abs 1 AktG ist durch Klage (im streitigen Verfahren) gegen die übernehmende Gesellschaft geltend zu machen.«
 * **OGH RS0123026** (6Ob235/07p u. a., `ECLI:AT:OGH0002:2007:RS0123026`): »Ein Umgründungsvorgang muss nicht zwingend zur Verbesserung der Situation der Gläubiger führen.«
-* **OGH RS0112747** (6Ob4/99b u. a., `ECLI:AT:OGH0002:1999:RS0112747`): »Diese Gläubigerschutzbestimmungen sind keine abschließende Regelung.«
+* **OGH RS0112747** (6Ob4/99b u. a., `ECLI:AT:OGH0002:1999:RS0112747`), zu den §§ 225a bis 227: »Diese Gläubigerschutzbestimmungen sind keine abschließende Regelung.« Sie greifen erst nach der Wirksamkeit und
+  ersetzen nicht die Prüfung nach dem Kapitalerhaltungsgrundsatz vorher.
 * **OGH RS0133049** (6Ob210/19d, `ECLI:AT:OGH0002:2019:RS0133049`), zum Bestandschutz: »Nach der Eintragung der Umwandlung (Verschmelzung) in das Firmenbuch kann selbst bei schwersten Mängeln keine Anfechtungs- oder Nichtigkeitsklage erhoben werden; vor Eintragung erhobene Anfechtungs- oder Nichtigkeitsklagen müssen in Schadenersatzklagen geändert oder auf Kosten eingeschränkt werden.«
 * **OGH RS0133048** (6Ob210/19d, `ECLI:AT:OGH0002:2019:RS0133048`): »Daher können danach zwar Mängel wahrgenommen werden, aber nicht zur Rückgängigmachung einer einmal wirksam gewordenen Umwandlung (Verschmelzung) führen.«
 
 ## Spannungen
 
 ### Muss oder darf der Kläger nach der Eintragung umstellen?
-**Art:** Verschärfung
+**Art:** Höchstgericht
 
 **Wortlaut:** § 230 Abs 2 Satz 2 AktG „auf den Ersatz des Schadens, der dem Kläger aus der auf dem Beschluß beruhenden Eintragung der Verschmelzung im Firmenbuch entstanden ist, abgeändert oder auf Ersatz der Prozeßkosten eingeschränkt werden“ (`NOR12038749`)
 
@@ -67,27 +69,37 @@ Abfragen (25. Dezember 2026), `--gericht Justiz`: ‚AktG §226‘ 11 Treffer, �
 
 **Modell:** `aenderungOhne235_230` rechnet, dass die Änderung ohne § 235 ZPO möglich ist; ob eine nicht geänderte Klage abzuweisen ist, rechnet es nicht.
 
+### Kann nach der Eintragung noch neu geklagt werden?
+**Art:** Höchstgericht
+
+**Wortlaut:** § 230 Abs 1 AktG „Nach der Eintragung der Verschmelzung in das Firmenbuch ist eine Anfechtung des Verschmelzungsbeschlusses der übertragenden Gesellschaft gegen die übernehmende Gesellschaft zu richten.“ (`NOR12038749`)
+
+**Rechtsprechung:** OGH RS0133049 (6Ob210/19d) »kann selbst bei schwersten Mängeln keine Anfechtungs- oder Nichtigkeitsklage erhoben werden«
+
+**Modell:** `neueKlageNachEintragung230` führt beide Sichten: Der Wortlaut nennt den Klagegegner und schließt eine neue Klage nicht aus (nicht geregelt), die Rechtsprechung schließt sie aus.
+
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * § 228 Abs 1 Satz 3 verweist auf die Antragsberechtigung nach ‚§ 225c Abs. 3 Z 2‘. Diese Z 2 gibt es seit 10. November 2011 nicht mehr (Aufhebung durch den VfGH, BGBl I 98/2011). Mögliches
-  Redaktionsversehen; das Antragsrecht der Aktionäre ist seither `offen`, davor nach der Z 2 gerechnet.
+  Redaktionsversehen. Wer die alten Schwellen erfüllt, ist nach den beiden naheliegenden Lesarten berechtigt (Verweis leer: keine Schwelle; Verweis starr: alte Schwellen), das Modell rechnet `besteht`; darunter `offen`.
+  Eine dritte Lesart, wonach seit der Aufhebung niemand mehr antragsberechtigt wäre, hält das Modell für fernliegend und rechnet sie nicht.
 * § 228 Abs 3 sagt nicht, wie die Gläubiger verteilt werden, wenn das Geld nicht für alle reicht.
 * § 226 verlangt anders als § 178 Abs 1 (Kapitalherabsetzung) eine glaubhafte Gefährdung der Forderung.
 
 ## Befunde
 
 * **Sicherheit nur bei rechtzeitiger Meldung und Gefährdung (`sicherheit_226`).**
-* **Vorstand und Aufsichtsrat haften mit Beweislast; ein Beschluss der Hauptversammlung befreit nicht (`haftung_227`, `beschluss_befreit_nicht_227`).**
+* **Vorstand und Aufsichtsrat haften, wenn sie ihre Sorgfalt nicht beweisen; gehören alle Aktien der übernehmenden Gesellschaft, nicht gegenüber der untergehenden Gesellschaft und ihrem Aktionär (`haftung_227`).**
 * **Fünf Jahre ab der Bekanntmachung der Eintragung, nicht ab Kenntnis (`verjaehrung_227`).**
 * **Erst die Gläubiger, dann die Aktionäre; wer sich nicht meldet, geht leer aus (`verteilung_228`).**
-* **Nach der Eintragung geht es nur noch um Schadenersatz (`anfechtung_230`).**
+* **Nach der Eintragung bleibt die Verschmelzung; neu anfechten kann man nach der Rechtsprechung nicht mehr (`anfechtung_230`).**
 
 **Annahmen:** (1) Die Fünfjahresfrist wird wie eine Frist für eine Handlung verschoben (§ 903 ABGB, Art 5 EuFrÜb). (2) Schaden und Kausalität sind festgestellt.
 
 ## Nicht modelliert
 
-* Die Höhe des Schadens, das Verhältnis zu allgemeinen Haftungsregeln, die Entlohnung des besonderen Vertreters (Gericht), die Verteilung bei verschiedenen Aktiengattungen oder ungleichen Einlagen
-  (§ 212 Abs 2 und 3, Paket 7a), der Klagewechsel im Einzelnen (§ 235 ZPO) und die Anfechtungsgründe (§§ 195 ff).
+* Die Höhe des Schadens, das Verhältnis zu allgemeinen Haftungsregeln, die Entlohnung des besonderen Vertreters (Gericht), der Klagewechsel im Einzelnen (§ 235 ZPO) und die Anfechtungsgründe (§§ 195 ff).
+  Die Verteilung bei verschiedenen Aktiengattungen oder ungleichen Einlagen (§ 212 Abs 2 und 3) wird nicht gerechnet (`Anteile228.nichtGerechnet`).
 * @nicht-modelliert p228/abs4/satz2: Festsetzung der Beträge durch das Gericht.
 * @nicht-modelliert p228/abs4/satz3: Ermessen des Gerichts, wie weit Aktionäre und Gläubiger die Auslagen und die Entlohnung tragen.
 
@@ -106,9 +118,8 @@ open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.AktG.EinberufungFristen (seitTag)
 open AustrianLawLean.AktG.Ueberpruefung225c (Minderheit225c mindestbeteiligungErfuellt225c aufhebungZ2 fassung225c)
+open AustrianLawLean.AktG.Vereinfacht231 (Gegenueber232 haftung232)
 
-/-- Ab diesem Tag läuft die Meldefrist des § 226 ab der Eintragung. -/
-def ab226 : Datum := ⟨2022, 12, 1⟩
 /-- Beginn der gelesenen Fassung des § 226 davor (Frist ab Veröffentlichung). -/
 def fassung226alt : Datum := ⟨2010, 8, 1⟩
 /-- Beginn der gelesenen Fassungen der §§ 227, 229 und 230. -/
@@ -118,15 +129,13 @@ def fassung228 : Datum := ⟨2009, 8, 1⟩
 
 /-! ## § 226: Gläubigerschutz -/
 
-/-- **§ 226 Abs 1 Satz 1 und Abs 2:** Sicherheit, wenn die Meldung binnen sechs Monaten erfolgt und die Gefährdung glaubhaft ist (Rechenweg `GmbHG.Verschmelzung96.sicherheit96`, der den Verweis des § 96 Abs 2 GmbHG rechnet). Der Fristbeginn ist seit 1. Dezember 2022 die Eintragung, davor ihre Veröffentlichung (dann ist sie anzugeben). Vor dem 1. August 2010 `none`.
+/-- **§ 226 Abs 1 Satz 1 und Abs 2:** Sicherheit, wenn die Meldung binnen sechs Monaten erfolgt und die Gefährdung glaubhaft ist, ‚soweit‘ keine Befriedigung verlangt werden kann (dann `ausgeschlossen`; Rechenweg `GmbHG.Verschmelzung96.sicherheit96`, der den Verweis des § 96 Abs 2 GmbHG rechnet). Der Fristbeginn ist seit 1. Dezember 2022 die Eintragung, davor ihre Veröffentlichung (dann ist sie anzugeben). Vor dem 1. August 2010 `none`.
     * @key 10002070/p226/abs1/satz1
     * @key 10002070/p226/abs2 -/
 def sicherheit226 (k : Fristkalender) (eintragung : KalenderTag) (veroeffentlichung : Option KalenderTag) (meldung : KalenderTag)
     (deckungsmasse : Bool) (gefaehrdung befriedigungVerlangbar : Wertung) : Option Ausgang :=
   if Datum.lt eintragung.val fassung226alt then none
-  else if Datum.lt eintragung.val ab226 then
-    veroeffentlichung.bind (fun v => AustrianLawLean.GmbHG.Verschmelzung96.sicherheit96 k v meldung deckungsmasse gefaehrdung befriedigungVerlangbar)
-  else AustrianLawLean.GmbHG.Verschmelzung96.sicherheit96 k eintragung meldung deckungsmasse gefaehrdung befriedigungVerlangbar
+  else AustrianLawLean.GmbHG.Verschmelzung96.sicherheit96 k eintragung veroeffentlichung meldung deckungsmasse gefaehrdung befriedigungVerlangbar
 
 /-- **§ 226 Abs 1 Satz 2:** Die Gläubiger sind in der Veröffentlichung der Eintragung auf das Recht hinzuweisen.
     * @key 10002070/p226/abs1/satz2 -/
@@ -163,19 +172,38 @@ inductive Ersatz227 where
   | offen
   /-- Von § 227 Abs 1 nicht erfasst. -/
   | nichtErfasst
+  /-- Keine Haftung gegenüber dieser Person, weil alle Aktien der übernehmenden Gesellschaft gehören (§ 232 Abs 1 Satz 2). -/
+  | keineHaftung
   deriving DecidableEq, Repr
 
-/-- **§ 227 Abs 1:** Die Organe schulden den Schaden der Gesellschaft, ihrer Aktionäre und Gläubiger, wenn sie nicht beweisen, ihre Sorgfaltspflicht beobachtet zu haben (Wertung). Der Beschluss der Hauptversammlung befreit nicht (§ 84 Abs 4 Satz 1 gilt nicht).
+/-- Wer den Schaden erlitten hat. -/
+inductive Geschaedigter227 where
+  /-- Die übertragende Gesellschaft. -/
+  | gesellschaft
+  /-- Ein Aktionär. -/
+  | aktionaer
+  /-- Ein Gläubiger. -/
+  | glaeubiger
+  deriving DecidableEq, Repr
+
+/-- **§ 227 Abs 1:** Die Organe schulden den Schaden der Gesellschaft, ihrer Aktionäre und Gläubiger, wenn sie nicht beweisen, ihre Sorgfaltspflicht beobachtet zu haben (Wertung). Ein Beschluss der Hauptversammlung ist keine Befreiung (§ 84 Abs 4 Satz 1 gilt nicht) und darum keine Eingabe. Gehören alle Aktien der übernehmenden Gesellschaft, haften sie nach § 232 Abs 1 Satz 2 nicht gegenüber der Gesellschaft und ihrem Aktionär (`Vereinfacht231.haftung232`, ab 1. August 2011; davor in diesem Fall `none`).
     * @key 10002070/p227/abs1/satz1
     * @key 10002070/p227/abs1/satz2 -/
-def ersatz227 (tag : Datum) (organ : Organ227) (sorgfaltBewiesen : Wertung) (_beschlussDerHauptversammlung : Bool) (schadenCent : Nat) :
-    Option Ersatz227 :=
-  seitTag fassung227 tag (match organ with
+def ersatz227 (tag : Datum) (organ : Organ227) (geschaedigt : Geschaedigter227) (alleAktien : Bool) (sorgfaltBewiesen : Wertung)
+    (schadenCent : Nat) : Option Ersatz227 :=
+  let grund : Ersatz227 := match organ with
     | .anderer => .nichtErfasst
     | _ => match sorgfaltBewiesen with
       | .ja => .befreit
       | .nein => .schuldet schadenCent
-      | .offen => .offen)
+      | .offen => .offen
+  let gegenueber : Gegenueber232 := match geschaedigt with
+    | .gesellschaft => .gesellschaft
+    | .aktionaer => .aktionaer
+    | .glaeubiger => .andere
+  if organ ≠ .anderer ∧ alleAktien ∧ gegenueber ≠ .andere then
+    (haftung232 tag alleAktien gegenueber).map (fun h => if h = .ausgeschlossen then .keineHaftung else grund)
+  else seitTag fassung227 tag grund
 
 /-- **§ 227 Abs 2:** Für diese und weitere Ansprüche gilt die übertragende Gesellschaft als fortbestehend; insoweit vereinigen sich Forderungen und Schulden nicht.
     * @key 10002070/p227/abs2/satz1
@@ -199,13 +227,13 @@ def rechtzeitig227 (k : Fristkalender) (bekanntgemacht : Datum) (geltend : Datum
 def geltendmachung228 (tag : Datum) (durchBesonderenVertreter : Bool) : Option Ausgang :=
   seitTag fassung228 tag (if durchBesonderenVertreter then .besteht else .ausgeschlossen)
 
-/-- **§ 228 Abs 1 Satz 2 und 3:** Darf ein Aktionär die Bestellung beantragen (Gericht des Sitzes der übertragenden Gesellschaft)? ‚Nur‘ wer nach § 225c Abs 3 Z 2 antragsberechtigt wäre: bis 9. November 2011 mit der Mindestbeteiligung, seither `offen` (die Z 2 ist aufgehoben).
+/-- **§ 228 Abs 1 Satz 2 und 3:** Darf ein Aktionär die Bestellung beantragen (Gericht des Sitzes der übertragenden Gesellschaft)? ‚Nur‘ wer nach § 225c Abs 3 Z 2 antragsberechtigt wäre: bis 9. November 2011 mit der Mindestbeteiligung. Seit der Aufhebung der Z 2 Lesart: Wer die alten Schwellen erfüllt, ist nach beiden naheliegenden Lesarten des Verweises (leer oder starr) berechtigt; darunter `offen`.
     * @key 10002070/p228/abs1/satz2
     * @key 10002070/p228/abs1/satz3 -/
 def antragAktionaer228 (antragstag : Datum) (m : Minderheit225c) : Option Ausgang :=
   seitTag fassung228 antragstag (if Datum.lt antragstag aufhebungZ2 then
       (if mindestbeteiligungErfuellt225c m then .besteht else .ausgeschlossen)
-    else .offen)
+    else (if mindestbeteiligungErfuellt225c m then .besteht else .offen))
 
 /-- **§ 228 Abs 1 Satz 2 und 4:** Ein Gläubiger ist ‚nur‘ antragsberechtigt, wenn er von der übernehmenden Gesellschaft keine Befriedigung oder Sicherstellung erlangen kann.
     * @key 10002070/p228/abs1/satz2
@@ -244,14 +272,22 @@ structure Aktionaer228 where
 /-- Was der Gläubiger noch zu bekommen hat, wenn er sich gemeldet hat. -/
 def offeneForderung228 (g : Glaeubiger228) : Nat := if g.gemeldet then g.forderung - g.gedeckt else 0
 
+/-- Die Anteile der Aktionäre am Rest. -/
+inductive Anteile228 where
+  /-- Je Aktionär in Cent. -/
+  | gerechnet (cent : List Nat)
+  /-- Nicht gerechnet: ungleiche Einlagen oder Gattungen (§ 212 Abs 2 und 3 sinngemäß). -/
+  | nichtGerechnet
+  deriving DecidableEq, Repr
+
 /-- Das Ergebnis der Verteilung. -/
 structure Verteilung228 where
   /-- Gesamtbetrag an die Gläubiger. -/
   anGlaeubiger : Nat
   /-- Je Gläubiger; `none`, wenn das Geld nicht für alle reicht (Reihenfolge nicht geregelt). -/
   jeGlaeubiger : Option (List Nat)
-  /-- Je Aktionär; `none` bei ungleichen Einlagen oder Gattungen (§ 212 Abs 3 und Abs 2). -/
-  jeAktionaer : Option (List Nat)
+  /-- Je Aktionär; bei ungleichen Einlagen oder Gattungen (§ 212 Abs 3 und Abs 2) nicht gerechnet. -/
+  jeAktionaer : Anteile228
   deriving DecidableEq, Repr
 
 /-- **§ 228 Abs 3:** Zuerst die Gläubiger (nur gemeldete, soweit nicht durch die übernehmende Gesellschaft befriedigt oder sichergestellt), höchstens ihre Forderungen; der Rest an die gemeldeten Aktionäre nach Anteilen am Grundkapital (§ 212 Abs 2 sinngemäß, abgerundet). Säumige bekommen nichts.
@@ -269,7 +305,7 @@ def verteilung228 (tag : Datum) (erloes : Nat) (glaeubiger : List Glaeubiger228)
      { anGlaeubiger := anGl,
        jeGlaeubiger := if summe ≤ erloes then some offen else none,
        jeAktionaer := if gleicheEinlagenUndGattung then
-         some (aktionaere.map (fun a => if a.gemeldet then rest * a.anteil / anteile else 0)) else none })
+         .gerechnet (aktionaere.map (fun a => if a.gemeldet then rest * a.anteil / anteile else 0)) else .nichtGerechnet })
 
 /-- **§ 228 Abs 4 Satz 1:** Ersatz der ‚notwendigen‘ baren Auslagen: die Summe (Cent) der als notwendig festgestellten; dazu kommt die Belohnung, die das Gericht bestimmt (Satz 2).
     * @key 10002070/p228/abs4/satz1 -/
@@ -293,7 +329,7 @@ def klagegegner230 (tag : Datum) (eingetragen : Bool) : Option Klagegegner230 :=
 
 /-- **§ 230 Abs 2 Satz 1:** Mängel der Verschmelzung lassen die Wirkungen der Eintragung (§ 225a Abs 3) unberührt.
     * @key 10002070/p230/abs2/satz1 -/
-def wirkungBleibt230 (tag : Datum) (eingetragen : Bool) (_mangel : Bool) : Option Ausgang :=
+def wirkungBleibt230 (tag : Datum) (eingetragen : Bool) : Option Ausgang :=
   seitTag fassung227 tag (if eingetragen then .besteht else .nichtGeregelt)
 
 /-- Wohin der Kläger ändert. -/
@@ -308,9 +344,22 @@ inductive Aenderungsziel230 where
 
 /-- **§ 230 Abs 2 Satz 2:** Das Anfechtungs- oder Nichtigkeitsbegehren kann ohne die Voraussetzungen des § 235 ZPO auf Schadenersatz geändert oder auf die Kosten eingeschränkt werden.
     * @key 10002070/p230/abs2/satz2 -/
-def aenderungOhne235_230 (tag : Datum) (eingetragen anfechtungOderNichtigkeit : Bool) (ziel : Aenderungsziel230) (_voraussetzungen235 : Bool) :
+def aenderungOhne235_230 (tag : Datum) (eingetragen anfechtungOderNichtigkeit : Bool) (ziel : Aenderungsziel230) :
     Option Ausgang :=
   seitTag fassung227 tag (if eingetragen && anfechtungOderNichtigkeit && ziel != .anderes then .besteht else .nichtGeregelt)
+
+/-- Wortlaut oder Rechtsprechung. -/
+inductive Sicht230 where
+  /-- Der Wortlaut des § 230 Abs 1. -/
+  | wortlaut
+  /-- OGH RS0133049 (6Ob210/19d). -/
+  | rechtsprechung
+  deriving DecidableEq, Repr
+
+/-- **§ 230 Abs 1 mit OGH RS0133049:** Kann nach der Eintragung noch eine neue Anfechtungs- oder Nichtigkeitsklage erhoben werden? Nach der Rechtsprechung nein, auch bei schwersten Mängeln; der Wortlaut nennt nur den Klagegegner (nicht geregelt). Vor der Eintragung sagt die Stelle nichts.
+    * @key 10002070/p230/abs1 -/
+def neueKlageNachEintragung230 (tag : Datum) (s : Sicht230) (eingetragen : Bool) : Option Ausgang :=
+  seitTag fassung227 tag (if eingetragen && s = .rechtsprechung then .ausgeschlossen else .nichtGeregelt)
 
 /-! ## Sätze -/
 
@@ -320,6 +369,7 @@ theorem sicherheit_226 :
     sicherheit226 (argKalender .offen) (kt 2026 6 8) none (kt 2026 12 9) false .nein .nein = some .ausgeschlossen ∧
     sicherheit226 (argKalender .offen) (kt 2026 6 8) none (kt 2026 12 10) false .ja .nein = some .ausgeschlossen ∧
     sicherheit226 (argKalender .offen) (kt 2026 6 8) none (kt 2026 12 9) true .ja .nein = some .ausgeschlossen ∧
+    sicherheit226 (argKalender .offen) (kt 2026 6 8) none (kt 2026 12 9) false .ja .ja = some .ausgeschlossen ∧
     sicherheit226 (argKalender .offen) (kt 2022 6 1) (some (kt 2022 7 1)) (kt 2023 1 2) false .ja .nein = some .besteht ∧
     sicherheit226 (argKalender .offen) (kt 2022 6 1) (some (kt 2022 7 1)) (kt 2023 1 3) false .ja .nein = some .ausgeschlossen ∧
     sicherheit226 (argKalender .offen) (kt 2022 6 1) none (kt 2022 12 30) false .ja .nein = none ∧
@@ -328,19 +378,21 @@ theorem sicherheit_226 :
     hinweisInVeroeffentlichung226 ⟨2026, 12, 25⟩ false = some .ausgeschlossen := by
   decide +kernel
 
-/-- **§ 227 Abs 1 und 2:** Wer den Sorgfaltsbeweis nicht führt, schuldet den Schaden. Die übertragende Gesellschaft besteht für diese Ansprüche fort. -/
+/-- **§ 227 Abs 1 und 2:** Wer den Sorgfaltsbeweis nicht führt, schuldet den Schaden. Gehört alles der übernehmenden Gesellschaft, entfällt die Haftung gegenüber der Gesellschaft und ihrem Aktionär, nicht gegenüber Gläubigern. Die übertragende Gesellschaft besteht für diese Ansprüche fort. -/
 theorem haftung_227 :
-    ersatz227 ⟨2026, 12, 25⟩ .vorstand .nein false 500 = some (.schuldet 500) ∧
-    ersatz227 ⟨2026, 12, 25⟩ .aufsichtsrat .ja false 500 = some .befreit ∧
-    ersatz227 ⟨2026, 12, 25⟩ .vorstand .offen false 500 = some .offen ∧
-    ersatz227 ⟨2026, 12, 25⟩ .anderer .nein false 500 = some .nichtErfasst ∧
-    ersatz227 ⟨1996, 6, 30⟩ .vorstand .nein false 500 = none ∧
+    ersatz227 ⟨2026, 12, 25⟩ .vorstand .gesellschaft false .nein 500 = some (.schuldet 500) ∧
+    ersatz227 ⟨2026, 12, 25⟩ .aufsichtsrat .glaeubiger false .ja 500 = some .befreit ∧
+    ersatz227 ⟨2026, 12, 25⟩ .vorstand .aktionaer false .offen 500 = some .offen ∧
+    ersatz227 ⟨2026, 12, 25⟩ .anderer .gesellschaft false .nein 500 = some .nichtErfasst ∧
+    ersatz227 ⟨2026, 12, 25⟩ .anderer .gesellschaft true .nein 500 = some .nichtErfasst ∧
+    ersatz227 ⟨2026, 12, 25⟩ .vorstand .gesellschaft true .nein 500 = some .keineHaftung ∧
+    ersatz227 ⟨2026, 12, 25⟩ .aufsichtsrat .aktionaer true .nein 500 = some .keineHaftung ∧
+    ersatz227 ⟨2026, 12, 25⟩ .vorstand .glaeubiger true .nein 500 = some (.schuldet 500) ∧
+    ersatz227 ⟨2011, 7, 31⟩ .vorstand .gesellschaft true .nein 500 = none ∧
+    ersatz227 ⟨2011, 7, 31⟩ .vorstand .gesellschaft false .nein 500 = some (.schuldet 500) ∧
+    ersatz227 ⟨1996, 6, 30⟩ .vorstand .gesellschaft false .nein 500 = none ∧
     vereinigung227 ⟨2026, 12, 25⟩ true = some .ausgeschlossen ∧
     vereinigung227 ⟨2026, 12, 25⟩ false = some .nichtGeregelt := by decide
-
-/-- **§ 227 Abs 1 Satz 2:** Der Beschluss der Hauptversammlung ändert nichts. -/
-theorem beschluss_befreit_nicht_227 (t : Datum) (o : Organ227) (w : Wertung) (n : Nat) :
-    ersatz227 t o w true n = ersatz227 t o w false n := rfl
 
 /-- **§ 227 Abs 3:** Bekanntmachung 10. März 2020: am 10. März 2025 noch rechtzeitig, danach nein (mit möglicher Straftat offen). Vor 1996 keine Antwort. -/
 theorem verjaehrung_227 :
@@ -351,12 +403,15 @@ theorem verjaehrung_227 :
     rechtzeitig227 (argKalender .offen) ⟨1996, 6, 30⟩ ⟨2001, 6, 30⟩ .nein = none := by
   decide +kernel
 
-/-- **§ 228 Abs 1:** Nur der besondere Vertreter; Aktionäre seit 2011 `offen`, Gläubiger nur ohne Deckung. -/
+/-- **§ 228 Abs 1:** Nur der besondere Vertreter; Aktionäre seit 2011 ab den alten Schwellen `besteht`, darunter `offen`; Gläubiger nur ohne Deckung. -/
 theorem vertreter_228 :
     geltendmachung228 ⟨2026, 12, 25⟩ true = some .besteht ∧ geltendmachung228 ⟨2026, 12, 25⟩ false = some .ausgeschlossen ∧
     antragAktionaer228 ⟨2011, 11, 9⟩ ⟨1, 100000000, false⟩ = some .ausgeschlossen ∧
     antragAktionaer228 ⟨2011, 11, 9⟩ ⟨1000000, 100000000, false⟩ = some .besteht ∧
-    antragAktionaer228 ⟨2011, 11, 10⟩ ⟨1000000, 100000000, false⟩ = some .offen ∧
+    antragAktionaer228 ⟨2011, 11, 10⟩ ⟨1000000, 100000000, false⟩ = some .besteht ∧
+    antragAktionaer228 ⟨2011, 11, 10⟩ ⟨1, 100000000, false⟩ = some .offen ∧
+    antragAktionaer228 ⟨2026, 12, 25⟩ ⟨999999, 100000000, false⟩ = some .offen ∧
+    antragAktionaer228 ⟨2026, 12, 25⟩ ⟨1, 100000000, true⟩ = some .besteht ∧
     antragGlaeubiger228 ⟨2026, 12, 25⟩ .ja = some .ausgeschlossen ∧
     antragGlaeubiger228 ⟨2026, 12, 25⟩ .nein = some .besteht ∧
     antragGlaeubiger228 ⟨2026, 12, 25⟩ .offen = some .offen ∧
@@ -386,22 +441,25 @@ theorem aufforderung_228 :
 /-- **§ 228 Abs 3:** 1000 Euro Erlös, gemeldete Gläubigerin 700 (200 schon gedeckt), säumiger Gläubiger 400: 500 an die Gläubigerin, 500 an die Aktionäre nach Anteilen (3 : 1), die Säumige nichts. Reicht das Geld nicht, ist die Aufteilung unter den Gläubigern nicht geregelt. -/
 theorem verteilung_228 :
     verteilung228 ⟨2026, 12, 25⟩ 1000 [⟨700, 200, true⟩, ⟨400, 0, false⟩] [⟨300, true⟩, ⟨100, true⟩, ⟨500, false⟩] true
-      = some ⟨500, some [500, 0], some [375, 125, 0]⟩ ∧
-    verteilung228 ⟨2026, 12, 25⟩ 400 [⟨300, 0, true⟩, ⟨300, 0, true⟩] [⟨100, true⟩] true = some ⟨400, none, some [0]⟩ ∧
-    verteilung228 ⟨2026, 12, 25⟩ 1000 [] [⟨100, true⟩] false = some ⟨0, some [], none⟩ ∧
+      = some ⟨500, some [500, 0], .gerechnet [375, 125, 0]⟩ ∧
+    verteilung228 ⟨2026, 12, 25⟩ 400 [⟨300, 0, true⟩, ⟨300, 0, true⟩] [⟨100, true⟩] true = some ⟨400, none, .gerechnet [0]⟩ ∧
+    verteilung228 ⟨2026, 12, 25⟩ 1000 [] [⟨100, true⟩] false = some ⟨0, some [], .nichtGerechnet⟩ ∧
     verteilung228 ⟨2009, 7, 31⟩ 1000 [] [] true = none := by decide
 
-/-- **§ 230:** Nach der Eintragung gegen die übernehmende Gesellschaft, Wirkungen bleiben, Änderung ohne § 235 ZPO. -/
+/-- **§ 230:** Nach der Eintragung gegen die übernehmende Gesellschaft, Wirkungen bleiben, Änderung ohne § 235 ZPO, neue Klage nach der Rechtsprechung ausgeschlossen. -/
 theorem anfechtung_230 :
     klagegegner230 ⟨2026, 12, 25⟩ true = some .uebernehmende ∧
     klagegegner230 ⟨2026, 12, 25⟩ false = some .nichtGeregelt ∧
-    wirkungBleibt230 ⟨2026, 12, 25⟩ true true = some .besteht ∧
-    wirkungBleibt230 ⟨2026, 12, 25⟩ false true = some .nichtGeregelt ∧
-    aenderungOhne235_230 ⟨2026, 12, 25⟩ true true .schadenersatz false = some .besteht ∧
-    aenderungOhne235_230 ⟨2026, 12, 25⟩ true true .kosten false = some .besteht ∧
-    aenderungOhne235_230 ⟨2026, 12, 25⟩ true true .anderes false = some .nichtGeregelt ∧
-    aenderungOhne235_230 ⟨2026, 12, 25⟩ false true .kosten false = some .nichtGeregelt ∧
-    aenderungOhne235_230 ⟨2026, 12, 25⟩ true false .kosten false = some .nichtGeregelt := by decide
+    wirkungBleibt230 ⟨2026, 12, 25⟩ true = some .besteht ∧
+    wirkungBleibt230 ⟨2026, 12, 25⟩ false = some .nichtGeregelt ∧
+    aenderungOhne235_230 ⟨2026, 12, 25⟩ true true .schadenersatz = some .besteht ∧
+    aenderungOhne235_230 ⟨2026, 12, 25⟩ true true .kosten = some .besteht ∧
+    aenderungOhne235_230 ⟨2026, 12, 25⟩ true true .anderes = some .nichtGeregelt ∧
+    aenderungOhne235_230 ⟨2026, 12, 25⟩ false true .kosten = some .nichtGeregelt ∧
+    aenderungOhne235_230 ⟨2026, 12, 25⟩ true false .kosten = some .nichtGeregelt ∧
+    neueKlageNachEintragung230 ⟨2026, 12, 25⟩ .rechtsprechung true = some .ausgeschlossen ∧
+    neueKlageNachEintragung230 ⟨2026, 12, 25⟩ .wortlaut true = some .nichtGeregelt ∧
+    neueKlageNachEintragung230 ⟨2026, 12, 25⟩ .rechtsprechung false = some .nichtGeregelt := by decide
 
 /-- **Geltung der Fassungen:** §§ 227, 229, 230 ab 1. Juli 1996, § 228 ab 1. August 2009, § 226 ab 1. August 2010 (Frist ab der Eintragung ab 1. Dezember 2022). -/
 theorem geltung_226 :
@@ -411,13 +469,14 @@ theorem geltung_226 :
     (sicherheit226 (argKalender .offen) (kt 2022 12 1) none (kt 2022 12 30) false .ja .nein).isSome = true ∧
     (hinweisInVeroeffentlichung226 ⟨2010, 7, 31⟩ true).isNone = true ∧ (hinweisInVeroeffentlichung226 ⟨2010, 8, 1⟩ true).isSome = true ∧
     (sonderrechteGewahrt226 ⟨2010, 8, 1⟩ .ja .ja .ja).isSome = true ∧
-    (ersatz227 ⟨1996, 6, 30⟩ .vorstand .ja false 1).isNone = true ∧ (ersatz227 ⟨1996, 7, 1⟩ .vorstand .ja false 1).isSome = true ∧
+    (ersatz227 ⟨1996, 6, 30⟩ .vorstand .gesellschaft false .ja 1).isNone = true ∧ (ersatz227 ⟨1996, 7, 1⟩ .vorstand .gesellschaft false .ja 1).isSome = true ∧
     (vereinigung227 ⟨1996, 6, 30⟩ true).isNone = true ∧ (vereinigung227 ⟨1996, 7, 1⟩ true).isSome = true ∧
     (rechtzeitig227 (argKalender .offen) ⟨1996, 7, 1⟩ ⟨2001, 7, 1⟩ .nein).isSome = true ∧
     (klagegegner230 ⟨1996, 6, 30⟩ true).isNone = true ∧ (klagegegner230 ⟨1996, 7, 1⟩ true).isSome = true ∧
-    (wirkungBleibt230 ⟨1996, 6, 30⟩ true true).isNone = true ∧ (wirkungBleibt230 ⟨1996, 7, 1⟩ true true).isSome = true ∧
-    (aenderungOhne235_230 ⟨1996, 6, 30⟩ true true .kosten true).isNone = true ∧
-    (aenderungOhne235_230 ⟨1996, 7, 1⟩ true true .kosten true).isSome = true ∧
+    (wirkungBleibt230 ⟨1996, 6, 30⟩ true).isNone = true ∧ (wirkungBleibt230 ⟨1996, 7, 1⟩ true).isSome = true ∧
+    (neueKlageNachEintragung230 ⟨1996, 6, 30⟩ .wortlaut true).isNone = true ∧ (neueKlageNachEintragung230 ⟨1996, 7, 1⟩ .wortlaut true).isSome = true ∧
+    (aenderungOhne235_230 ⟨1996, 6, 30⟩ true true .kosten).isNone = true ∧
+    (aenderungOhne235_230 ⟨1996, 7, 1⟩ true true .kosten).isSome = true ∧
     (geltendmachung228 ⟨2009, 8, 1⟩ true).isSome = true ∧
     (antragAktionaer228 ⟨2009, 7, 31⟩ ⟨1, 1, false⟩).isNone = true ∧ (antragAktionaer228 ⟨2009, 8, 1⟩ ⟨1, 1, false⟩).isSome = true ∧
     (antragGlaeubiger228 ⟨2009, 7, 31⟩ .nein).isNone = true ∧ (antragGlaeubiger228 ⟨2009, 8, 1⟩ .nein).isSome = true ∧
@@ -428,10 +487,6 @@ theorem geltung_226 :
 
 /-- **§ 228 Abs 3:** Reicht das Geld genau, steht fest, wer was bekommt. -/
 theorem verteilung_genau_228 :
-    verteilung228 ⟨2026, 12, 25⟩ 300 [⟨300, 0, true⟩] [] true = some ⟨300, some [300], some []⟩ := by decide
-
-/-- **§ 230 Abs 2:** Weder der Mangel noch die Voraussetzungen des § 235 ZPO ändern das Ergebnis. -/
-theorem unerheblich_230 (t : Datum) (e a m m' v v' : Bool) (z : Aenderungsziel230) :
-    wirkungBleibt230 t e m = wirkungBleibt230 t e m' ∧ aenderungOhne235_230 t e a z v = aenderungOhne235_230 t e a z v' := ⟨rfl, rfl⟩
+    verteilung228 ⟨2026, 12, 25⟩ 300 [⟨300, 0, true⟩] [] true = some ⟨300, some [300], .gerechnet []⟩ := by decide
 
 end AustrianLawLean.AktG.Glaeubiger226

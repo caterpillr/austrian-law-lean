@@ -275,15 +275,23 @@ theorem frage_alte_depotbestaetigung :
   decide +kernel
 
 open AktG.Ueberpruefung225c in
+open AVG.Fristen (tagNr) in
+open Grundlagen.Fristende (argKalender) in
+open ZPO.UebergangRegel (kt) in
 /-- **Frage:** Ihre AG wurde verschmolzen und Sie haben zu wenige neue Aktien bekommen. Können Sie das überprüfen lassen?
     **Antwort:** Ja, wenn Sie seit dem Beschluss durchgehend Aktionär waren und nicht verzichtet haben (§ 225c Abs 3 AktG). Stellen Sie den
     Antrag beim Gericht binnen eines Monats ab der Bekanntmachung der Eintragung (§ 225e Abs 2). Ist das Umtauschverhältnis nicht angemessen,
-    bekommen Sie einen Ausgleich in Geld (§ 225c Abs 1). Eine Mindestbeteiligung brauchen Sie seit November 2011 nicht mehr. -/
+    bekommen Sie einen Ausgleich in Geld (§ 225c Abs 1); die Gesellschaft kann beim Gericht beantragen, stattdessen Aktien zu geben
+    (§ 225e Abs 3). Eine Mindestbeteiligung brauchen Sie seit November 2011 nicht mehr. -/
 theorem frage_verschmelzung_zu_wenig_aktien :
     antragsberechtigt225c ⟨2026, 12, 24⟩ false .ja false ⟨1, 100000000, false⟩ = some .besteht ∧
     antragsberechtigt225c ⟨2026, 12, 24⟩ false .ja true ⟨1, 100000000, false⟩ = some .ausgeschlossen ∧
-    anspruch225c ⟨2026, 12, 24⟩ .ja false = some .besteht := by
-  decide
+    antragsberechtigt225c ⟨2026, 12, 24⟩ false .nein false ⟨1, 100000000, false⟩ = some .ausgeschlossen ∧
+    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none .ja (tagNr 2026 4 10) (tagNr 2026 4 10) true = some .ja ∧
+    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none .ja (tagNr 2026 4 11) (tagNr 2026 4 11) true = some .nein ∧
+    anspruch225c ⟨2026, 12, 24⟩ .ja false = some .besteht ∧
+    ermaechtigungsantrag225e ⟨2026, 12, 24⟩ true = some .besteht := by
+  decide +kernel
 
 open AktG.Glaeubiger226 in
 open Grundlagen.Fristende (argKalender) in
@@ -295,7 +303,8 @@ open ZPO.UebergangRegel (kt) in
 theorem frage_verschmelzung_sicherheit :
     sicherheit226 (argKalender .offen) (kt 2026 6 8) none (kt 2026 9 1) false .ja .nein = some .besteht ∧
     sicherheit226 (argKalender .offen) (kt 2026 6 8) none (kt 2026 9 1) false .nein .nein = some .ausgeschlossen ∧
-    sicherheit226 (argKalender .offen) (kt 2026 6 8) none (kt 2027 1 4) false .ja .nein = some .ausgeschlossen := by
+    sicherheit226 (argKalender .offen) (kt 2026 6 8) none (kt 2027 1 4) false .ja .nein = some .ausgeschlossen ∧
+    sicherheit226 (argKalender .offen) (kt 2026 6 8) none (kt 2026 9 1) false .ja .ja = some .ausgeschlossen := by
   decide
 
 open AktG.Anfechtung195 in

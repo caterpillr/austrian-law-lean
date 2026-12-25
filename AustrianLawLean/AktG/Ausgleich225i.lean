@@ -8,6 +8,7 @@ dem **Basiszinssatz** (dem von der Nationalbank veröffentlichten Leitzinssatz) 
 
 Fassung: RIS, geltende Fassung vom 25. Dezember 2026, CC BY 4.0, AktG (Gesetzesnummer `10002070`): § 225i (`NOR40216756`), § 225j (`NOR40021330`), § 225k (`NOR40216757`), § 225l (`NOR40216758`).
 § 225i Abs 1 und 3, § 225k und § 225l Abs 1 und 2 in der Fassung 2019 gelten nach § 262 Abs 42 nur in neuen Verfahren (`Gremium225g.regime225`); § 225j gilt seit 1. Jänner 2002.
+Die frühere Fassung des § 225l (`NOR12038743`) stimmt in den gerechneten Teilen überein: Abs 1 Satz 2, Abs 2 Satz 2 und Abs 3 darum ohne Datum; nur Abs 1 Satz 1 nennt dort kein Schlichtungsverfahren (`zunaechstTraegt225l`).
 
 Zitate:
 * **§ 225i AktG:**
@@ -47,7 +48,7 @@ eine Entscheidung zur Frage fest oder gleitend ist nicht bekannt) und ‚§ 225l
 ## Spannungen
 
 ### Wirkt die Entscheidung auch für Aktionäre, die sich außergerichtlich verglichen haben?
-**Art:** Teleologische Reduktion
+**Art:** Einschränkung
 
 **Wortlaut:** § 225i Abs 1 Satz 1 AktG „wirken für und gegen die übernehmende Gesellschaft und alle Aktionäre der beteiligten Gesellschaften.“ (`NOR40216756`)
 
@@ -62,22 +63,24 @@ eine Entscheidung zur Frage fest oder gleitend ist nicht bekannt) und ‚§ 225l
 
 ## Befunde
 
-* **Alle Aktionäre ohne Verzicht bekommen je Aktie dasselbe, auch wenn weniger begehrt wurde (`wirkung_225i`, `zuzahlung_225i`).**
+* **Die Entscheidung wirkt für alle Aktionäre ohne Verzicht, erst mit Rechtskraft (`wirkung_225i`).**
 * **Zinsen laufen ab dem Tag nach der Eintragung, mit dem damals geltenden Basiszinssatz plus zwei Prozentpunkten (`zinsen_225j`).**
 * **Zusätzliche Aktien nur nach Ermächtigung: zuerst die eigenen Aktien, dann neue, und nur soweit sie gedeckt sind (`aktien_225j`).**
 * **Die Verfahrenskosten trägt zunächst die Gesellschaft, die eigenen Anwälte bezahlt jede Seite selbst; beides kann nach Billigkeit anders verteilt werden (`kosten_225l`).**
+* **Sind die Berichte mangelhaft, gilt der Antrag jedenfalls als zweckmäßig, und die Gesellschaft zahlt die Anwälte der Antragsteller, bis diese den unnötigen Aufwand erkennen konnten (`berichte_225l`).**
 
 **Annahmen:** (1) Zinstage nach dem Kalender, Jahr zu 365 Tagen, abgerundet. (2) Kostentage: ein Aufwand am Tag der Voraussehbarkeit zählt schon zur Zeit danach.
 
 ## Nicht modelliert
 
 * Die Höhe von Kosten nach dem RATG, die Zuteilung zusätzlicher Aktien nach Spitzen, die Prüfung der Sacheinlage nach §§ 25 ff (nur ob sie nötig ist), die Bekanntmachung der Gutachten in der Fassung bis 2019.
+* @nicht-modelliert p225i/abs1/satz3: ‚Für jede Aktie die gleiche Zuzahlung‘, auch bei geringerem Begehren: Gleichheit ist in `gesamtwert225i` vorausgesetzt (ein Betrag je Aktie), das Begehren wirkt nicht und ist darum keine Eingabe.
 * @nicht-modelliert p225j/abs2/satz5: Verweis auf die sinngemäße Anmeldung der Kapitalerhöhung nach § 223 Abs 1 (Paket 7a).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 225i–225l AktG, OGH RS0132876, RS0132877 | `wirkung_225i`, `zuzahlung_225i`, `zinsen_225j`, `aktien_225j`, `kosten_225l`
+-- Modultabelle: §§ 225i–225l AktG, OGH RS0132876, RS0132877 | `wirkung_225i`, `zinsen_225j`, `aktien_225j`, `kosten_225l`, `berichte_225l`
 
 namespace AustrianLawLean.AktG.Ausgleich225i
 
@@ -144,16 +147,22 @@ def wirksam225i (tag : Datum) (t : Titel225i) (rechtskraeftig : Bool) : Option A
     | .entscheidung => if rechtskraeftig then .besteht else .ausgeschlossen
     | _ => .nichtGeregelt)
 
-/-- **§ 225i Abs 1 Satz 3:** Jede Aktie ohne Verzicht bekommt die angemessene Zuzahlung, auch wenn nur weniger begehrt wurde. Verzichtende: keine Aussage (`none`).
-    * @key 10002070/p225i/abs1/satz3 -/
-def zuzahlungJeAktie225i (angemessenCent _begehrtCent : Nat) (verzichtet : Bool) : Option Nat :=
-  if verzichtet then none else some angemessenCent
+/-- Ein berechneter Betrag (Cent) oder offen, weil eine Vorfrage offen ist. -/
+inductive Betrag225 where
+  /-- Betrag in Cent. -/
+  | cent (betrag : Nat)
+  /-- Nicht entscheidbar. -/
+  | offen
+  deriving DecidableEq, Repr
 
-/-- **§ 225i Abs 3:** Der Gesamtwert, den das Gericht festhält (Zuzahlung je Aktie mal Aktien ohne Verzicht); er ist der Maßstab für den Kostenersatz. Neue Fassung; sonst `none`.
+/-- **§ 225i Abs 3:** Der Gesamtwert, den das Gericht festhält (Zuzahlung je Aktie mal Aktien ohne Verzicht); er ist der Maßstab für den Kostenersatz. Neue Fassung; alte: `none`; bei offenem Recht offen.
     * @key 10002070/p225i/abs3/satz1
     * @key 10002070/p225i/abs3/satz2 -/
-def gesamtwert225i (r : Regime225) (jeAktieCent aktienOhneVerzicht : Nat) : Option Nat :=
-  if r = .neu then some (jeAktieCent * aktienOhneVerzicht) else none
+def gesamtwert225i (r : Regime225) (jeAktieCent aktienOhneVerzicht : Nat) : Option Betrag225 :=
+  match r with
+  | .neu => some (.cent (jeAktieCent * aktienOhneVerzicht))
+  | .alt => none
+  | .offen => some .offen
 
 /-! ## § 225j: Zinsen und zusätzliche Aktien -/
 
@@ -228,6 +237,8 @@ inductive Kostenart225l where
   | schlichtung
   /-- Gemeinsamer Vertreter. -/
   | gemeinsamerVertreter
+  /-- Vergütung der Mitglieder des Gremiums (§ 225m Abs 6 Satz 3). -/
+  | gremiumsverguetung
   /-- Rechtsfreundliche Vertretung. -/
   | vertretung
   deriving DecidableEq, Repr
@@ -238,14 +249,21 @@ inductive Traeger225l where
   | gesellschaft
   /-- Jede Seite selbst. -/
   | jedeSeiteSelbst
+  /-- Von § 225l nicht erfasst. -/
+  | nichtGeregelt
+  /-- Nicht entscheidbar. -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- **§ 225l Abs 1 Satz 1 und Abs 2 Satz 1:** Wer zunächst trägt.
+/-- **§ 225l Abs 1 Satz 1, Abs 2 Satz 1 und § 225m Abs 6 Satz 3:** Wer zunächst trägt. Die Gremiumsvergütung ist Verfahrenskosten. Die alte Fassung nennt das Schlichtungsverfahren nicht (`NOR12038743`): dafür dort nicht geregelt.
     * @key 10002070/p225l/abs1/satz1
     * @key 10002070/p225m/abs6/satz3
     * @key 10002070/p225l/abs2/satz1 -/
-def zunaechstTraegt225l (a : Kostenart225l) : Traeger225l :=
-  match a with | .vertretung => .jedeSeiteSelbst | _ => .gesellschaft
+def zunaechstTraegt225l (r : Regime225) (a : Kostenart225l) : Traeger225l :=
+  match a with
+  | .vertretung => .jedeSeiteSelbst
+  | .schlichtung => match r with | .neu => .gesellschaft | .alt => .nichtGeregelt | .offen => .offen
+  | _ => .gesellschaft
 
 /-- Ergebnis einer Billigkeitsentscheidung. -/
 inductive Kostenfolge225l where
@@ -257,14 +275,28 @@ inductive Kostenfolge225l where
   | offen
   deriving DecidableEq, Repr
 
-/-- **§ 225l Abs 1 Satz 2:** Verfahrenskosten ‚insoweit‘ den Antragstellern aufzuerlegen, als sie vor dem Aufwand voraussehen konnten, dass er nicht zweckentsprechend ist: ab diesem Tag nach Billigkeit, vorher nicht.
-    * @key 10002070/p225l/abs1/satz2 -/
-def antragstellerKosten225l (voraussehbar : Wertung) (aufwandstag voraussehbarAb : Nat) : Kostenfolge225l :=
-  if aufwandstag < voraussehbarAb then .grundregel else
+/-- Welcher Aufwand: der Antrag selbst oder späterer Aufwand. -/
+inductive Aufwand225l where
+  /-- Der Antrag auf Überprüfung. -/
+  | antrag
+  /-- Weiterer Verfahrensaufwand. -/
+  | weiterer
+  deriving DecidableEq, Repr
+
+/-- **§ 225l Abs 1 Satz 2 und Abs 3:** Verfahrenskosten ‚insoweit‘ den Antragstellern aufzuerlegen, als sie vor dem Aufwand voraussehen konnten, dass er nicht zweckentsprechend ist: ab diesem Tag nach Billigkeit, vorher nicht. Sind die Erläuterungen in den Berichten mangelhaft, ist der Antrag selbst ‚jedenfalls‘ als zweckentsprechend anzusehen (Abs 3); bei offenem Mangel ist eine sonstige Auferlegung für den Antrag offen.
+    * @key 10002070/p225l/abs1/satz2
+    * @key 10002070/p225l/abs3 -/
+def antragstellerKosten225l (erlaeuterungenMangelhaft : Wertung) (aufwand : Aufwand225l) (voraussehbar : Wertung) (aufwandstag voraussehbarAb : Nat) :
+    Kostenfolge225l :=
+  let sonst : Kostenfolge225l := if aufwandstag < voraussehbarAb then .grundregel else
     match voraussehbar with
     | .ja => .nachBilligkeit
     | .nein => .grundregel
     | .offen => .offen
+  match aufwand, erlaeuterungenMangelhaft with
+  | .antrag, .ja => .grundregel
+  | .antrag, .offen => if sonst = .grundregel then .grundregel else .offen
+  | _, _ => sonst
 
 /-- **§ 225l Abs 2 Satz 2:** Vertretungskosten der Gesellschaft aufzuerlegen, ‚insoweit‘ beträchtliche Abweichungen vom angemessenen Umtauschverhältnis festgestellt wurden.
     * @key 10002070/p225l/abs2/satz2 -/
@@ -274,22 +306,30 @@ def vertretungskosten225l (abweichungBetraechtlich : Wertung) : Kostenfolge225l 
   | .nein => .grundregel
   | .offen => .offen
 
-/-- **§ 225l Abs 2 Satz 2:** Für die anwaltliche Vertretung vor dem Gremium gilt das RATG sinngemäß (neue Fassung).
+/-- **§ 225l Abs 2 Satz 2:** Für die anwaltliche Vertretung vor dem Gremium gilt das RATG sinngemäß (neue Fassung; alt: `none`, offenes Recht: offen).
     * @key 10002070/p225l/abs2/satz2 -/
 def ratgVorGremium225l (r : Regime225) (anwaltVorGremium : Bool) : Option Ausgang :=
-  if r = .neu then some (if anwaltVorGremium then .besteht else .nichtGeregelt) else none
+  match r with
+  | .neu => some (if anwaltVorGremium then .besteht else .nichtGeregelt)
+  | .alt => none
+  | .offen => some .offen
 
 /-- **§ 225l Abs 2 Satz 3:** Grundlage des Kostenersatzes: der auf die Partei entfallende Teil des Gesamtwerts, jedenfalls aber der Betrag nach § 14 lit a RATG (Eingabe). Neue Fassung.
     * @key 10002070/p225l/abs2/satz3 -/
-def kostengrundlage225l (r : Regime225) (anteilAmGesamtwertCent betragRatg14aCent : Nat) : Option Nat :=
-  if r = .neu then some (max anteilAmGesamtwertCent betragRatg14aCent) else none
+def kostengrundlage225l (r : Regime225) (anteilAmGesamtwertCent betragRatg14aCent : Nat) : Option Betrag225 :=
+  match r with
+  | .neu => some (.cent (max anteilAmGesamtwertCent betragRatg14aCent))
+  | .alt => none
+  | .offen => some .offen
 
-/-- **§ 225l Abs 3:** Sind die Erläuterungen in den Berichten (§§ 220a, 220b, 220c) nicht gesetzmäßig, trägt die Gesellschaft die Vertretungskosten der Antragsteller, die vor der Voraussehbarkeit entstanden sind, zur Gänze (Summe der Kosten mit Tag vor `voraussehbarAb`; ohne Voraussehbarkeit alle). Sonst `none` (Abs 3 regelt dann nichts), bei offener Wertung `none`.
+/-- **§ 225l Abs 3:** Sind die Erläuterungen in den Berichten (§§ 220a, 220b, 220c) nicht gesetzmäßig, trägt die Gesellschaft die Vertretungskosten der Antragsteller, die vor der Voraussehbarkeit entstanden sind, zur Gänze (Summe der Kosten mit Tag vor `voraussehbarAb`; ohne Voraussehbarkeit alle). Ohne Mangel `none` (Abs 3 regelt dann nichts), bei offener Wertung offen.
     * @key 10002070/p225l/abs3 -/
 def vollErsatzBeiMangelhaftenBerichten225l (erlaeuterungenMangelhaft : Wertung) (voraussehbarAb : Option Nat) (kosten : List (Nat × Nat)) :
-    Option Nat :=
-  if erlaeuterungenMangelhaft ≠ .ja then none else
-    some ((kosten.filter (fun k => match voraussehbarAb with | some v => decide (k.1 < v) | none => true)).foldl (fun s k => s + k.2) 0)
+    Option Betrag225 :=
+  match erlaeuterungenMangelhaft with
+  | .nein => none
+  | .offen => some .offen
+  | .ja => some (.cent ((kosten.filter (fun k => match voraussehbarAb with | some v => decide (k.1 < v) | none => true)).foldl (fun s k => s + k.2) 0))
 
 /-! ## Sätze -/
 
@@ -306,13 +346,9 @@ theorem wirkung_225i :
     wirksam225i ⟨2026, 12, 25⟩ .entscheidung false = some .ausgeschlossen ∧
     wirksam225i ⟨2026, 12, 25⟩ .gerichtsvergleich false = some .nichtGeregelt := by decide
 
-/-- **§ 225i Abs 1 Satz 3:** Das Begehren ändert die Zuzahlung nicht. -/
-theorem zuzahlung_225i (a b c : Nat) : zuzahlungJeAktie225i a b false = zuzahlungJeAktie225i a c false := rfl
-
-/-- **§ 225i Abs 1 Satz 3 und Abs 3:** 5 Euro je Aktie, 1000 Aktien ohne Verzicht. -/
+/-- **§ 225i Abs 3:** 5 Euro je Aktie, 1000 Aktien ohne Verzicht. -/
 theorem gesamtwert_225i :
-    zuzahlungJeAktie225i 500 300 false = some 500 ∧ zuzahlungJeAktie225i 500 800 true = none ∧
-    gesamtwert225i .neu 500 1000 = some 500000 ∧ gesamtwert225i .alt 500 1000 = none ∧ gesamtwert225i .offen 500 1000 = none := by decide
+    gesamtwert225i .neu 500 1000 = some (.cent 500000) ∧ gesamtwert225i .alt 500 1000 = none ∧ gesamtwert225i .offen 500 1000 = some .offen := by decide
 
 /-- **§ 225j Abs 1:** 100 000 Euro, Basiszinssatz 1,53 % am Tag nach der Eintragung (1. März 2025), ein Jahr: 3530 Euro. Am Tag der Eintragung noch keine Zinsen. Die Lesart ‚jeweils‘ käme bei gesunkenem Satz auf weniger. -/
 theorem zinsen_225j :
@@ -346,20 +382,28 @@ theorem bekanntmachung_225k :
 
 /-- **§ 225l Abs 1 und 2:** Gesellschaft trägt das Verfahren, jede Seite die eigene Vertretung; nach Voraussehbarkeit und bei beträchtlicher Abweichung Billigkeit; Grundlage mindestens der RATG-Betrag. -/
 theorem kosten_225l :
-    zunaechstTraegt225l .verfahren = .gesellschaft ∧ zunaechstTraegt225l .schlichtung = .gesellschaft ∧
-    zunaechstTraegt225l .gemeinsamerVertreter = .gesellschaft ∧ zunaechstTraegt225l .vertretung = .jedeSeiteSelbst ∧
-    antragstellerKosten225l .ja 9 10 = .grundregel ∧ antragstellerKosten225l .ja 10 10 = .nachBilligkeit ∧
-    antragstellerKosten225l .nein 10 10 = .grundregel ∧ antragstellerKosten225l .offen 10 10 = .offen ∧
+    zunaechstTraegt225l .neu .verfahren = .gesellschaft ∧ zunaechstTraegt225l .neu .schlichtung = .gesellschaft ∧
+    zunaechstTraegt225l .alt .schlichtung = .nichtGeregelt ∧ zunaechstTraegt225l .offen .schlichtung = .offen ∧
+    zunaechstTraegt225l .alt .verfahren = .gesellschaft ∧ zunaechstTraegt225l .neu .gremiumsverguetung = .gesellschaft ∧
+    zunaechstTraegt225l .neu .gemeinsamerVertreter = .gesellschaft ∧ zunaechstTraegt225l .neu .vertretung = .jedeSeiteSelbst ∧
+    antragstellerKosten225l .nein .weiterer .ja 9 10 = .grundregel ∧ antragstellerKosten225l .nein .weiterer .ja 10 10 = .nachBilligkeit ∧
+    antragstellerKosten225l .nein .weiterer .nein 10 10 = .grundregel ∧ antragstellerKosten225l .nein .weiterer .offen 10 10 = .offen ∧
+    antragstellerKosten225l .nein .antrag .ja 10 10 = .nachBilligkeit ∧
     vertretungskosten225l .ja = .nachBilligkeit ∧ vertretungskosten225l .nein = .grundregel ∧ vertretungskosten225l .offen = .offen ∧
     ratgVorGremium225l .neu true = some .besteht ∧ ratgVorGremium225l .alt true = none ∧ ratgVorGremium225l .neu false = some .nichtGeregelt ∧
-    kostengrundlage225l .neu 100 500 = some 500 ∧ kostengrundlage225l .neu 900 500 = some 900 ∧ kostengrundlage225l .alt 900 500 = none := by decide
+    ratgVorGremium225l .offen true = some .offen ∧
+    kostengrundlage225l .neu 100 500 = some (.cent 500) ∧ kostengrundlage225l .neu 900 500 = some (.cent 900) ∧
+    kostengrundlage225l .alt 900 500 = none ∧ kostengrundlage225l .offen 900 500 = some .offen := by decide
 
-/-- **§ 225l Abs 3:** Mangelhafte Berichte: Kosten vor der Voraussehbarkeit (Tag 10) ganz, spätere nicht; ohne Mangel gilt Abs 3 nicht. -/
+/-- **§ 225l Abs 3:** Mangelhafte Berichte: Kosten vor der Voraussehbarkeit (Tag 10) ganz, spätere nicht; ohne Mangel gilt Abs 3 nicht, bei offenem Mangel offen. Der Antrag selbst ist dann jedenfalls zweckentsprechend, späterer Aufwand nach der Voraussehbarkeit nicht. -/
 theorem berichte_225l :
-    vollErsatzBeiMangelhaftenBerichten225l .ja (some 10) [(5, 100), (10, 200), (12, 50)] = some 100 ∧
-    vollErsatzBeiMangelhaftenBerichten225l .ja none [(5, 100), (12, 50)] = some 150 ∧
+    vollErsatzBeiMangelhaftenBerichten225l .ja (some 10) [(5, 100), (10, 200), (12, 50)] = some (.cent 100) ∧
+    vollErsatzBeiMangelhaftenBerichten225l .ja none [(5, 100), (12, 50)] = some (.cent 150) ∧
     vollErsatzBeiMangelhaftenBerichten225l .nein (some 10) [(5, 100)] = none ∧
-    vollErsatzBeiMangelhaftenBerichten225l .offen (some 10) [(5, 100)] = none := by decide
+    vollErsatzBeiMangelhaftenBerichten225l .offen (some 10) [(5, 100)] = some .offen ∧
+    antragstellerKosten225l .ja .antrag .ja 10 10 = .grundregel ∧ antragstellerKosten225l .ja .weiterer .ja 10 10 = .nachBilligkeit ∧
+    antragstellerKosten225l .offen .antrag .ja 10 10 = .offen ∧ antragstellerKosten225l .offen .antrag .nein 10 10 = .grundregel ∧
+    antragstellerKosten225l .offen .weiterer .ja 10 10 = .nachBilligkeit := by decide
 
 /-- **Geltung der Fassungen:** Wirkung und Bekanntmachung ab 1. August 2009, Zinsen ab 1. Jänner 2002; ein Zinssatz von null ergibt null Zinsen. -/
 theorem geltung_225i :

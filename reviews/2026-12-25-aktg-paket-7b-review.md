@@ -164,3 +164,33 @@ Bau, Gate, Mutation; die Angaben des Paketberichts dazu. Vier Rechtssätze (sieh
 Klasse 1: 4 (davon 1 schon auf main). Klasse 2: 7. Klasse 3: 4. Klasse 4: 2.
 
 **Urteil: nicht reif.**
+
+## Erledigung
+
+Behoben am 25. Dezember 2026 vom Fix-Agenten; jeder Befund wurde am Normtext nachgeprüft (RIS, dazu die früheren Fassungen der §§ 225g, 225h, 225l, 225m und 226). Keiner wurde zurückgewiesen.
+
+1. `vergleichWirkung225h` führt die Beendigung des Schlichtungsverfahrens über `Regime225` (alt nicht geregelt); die alte Fassung `NOR12038739` hat den Satz nicht. Beispiele für neu, alt, offen.
+2. `berichtsverguetung225m` nimmt den Tag der Erstattung (§ 262 Abs 21, selbst gelesen); Beispiele für Antrag vor und Gutachten nach dem 31. Juli 2010 und umgekehrt. Abs 16, 21 und 44 stehen im Modulkopf.
+3. `bestellungWirksam233` ist geteilt: `vertragVollstaendig233` (Satz 1) und `bestellungZustimmung233` (Satz 2: fehlt eine Zustimmung, ausgeschlossen; alle da, nicht geregelt; weniger als zwei Werte `none`).
+4. `GmbHG.Verschmelzung96`: Rechenkern `sicherheitKern96`; `sicherheit96` verlangt für Eintragungen vor dem 1. Dezember 2022 den Tag der Veröffentlichung. Alle Aufrufer gebaut, Zeile in `CORRECTIONS.md`.
+5. Verfrühter Antrag vor der Bekanntmachung des fremden Antrags: `offen` (bei erfüllter Z 1), als Lesart und Wortlautfrage ausgewiesen.
+6. `antragstellerKosten225l` nimmt den Mangel und die Art des Aufwands: der Antrag selbst ist bei mangelhaften Berichten zweckentsprechend; bei offenem Mangel `offen`. `vollErsatzBeiMangelhaftenBerichten225l` gibt bei offenem Mangel `offen`. Der Text stellt die Fiktion auf den Antrag ab, darum greift sie nicht bei späterem Aufwand.
+7. `besetzungVollstaendig225m` fragt alle bestellten Funktionen ab; ‚ausreichende Anzahl‘ ist eine Wertung.
+8. `ersatz227` nimmt Geschädigten und Alleinbesitz und schließt an `haftung232` an (vor dem 1. August 2011 bei Alleinbesitz `none`).
+9. `antragAktionaer228`: ab den alten Schwellen `besteht`, darunter `offen`; ‚niemand mehr‘ im Kopf genannt.
+10. Neu `neueKlageNachEintragung230` (Wortlaut nicht geregelt, RS0133049 ausgeschlossen) und eigener Spannungseintrag.
+11. Nicht angeschlossen (Paket 7a nicht auf main). Ergebnis heißt jetzt `nichtGerechnet`; Folgearbeit im Paketbericht.
+12. Frage ‚zu wenige Aktien‘ trägt Monatsfrist (rechtzeitig und zu spät), ‚nicht durchgehend‘ und den Ermächtigungsantrag.
+13. ‚Soweit … Befriedigung verlangen können‘ ergibt `ausgeschlossen` (auch in `GmbHG`, zweite Zeile in `CORRECTIONS.md`); die Frage trägt den Fall.
+14. Wirkungslose Parameter gestrichen. Gestrichen: `zuzahlungJeAktie225i` (Stelle als `@nicht-modelliert`), `antragsgegner225e`, `prueferKannVerschmelzungspruefer233`, `ersatzorgan234` (je `@nicht-modelliert`), `gmbhSeite_234` und die `rfl`-Sätze. Behalten, weil eine Folge daran hängt: `ermaechtigungsantrag225e` (nur erste Instanz), `vorschussZulaessig225f` (ohne Verlangen keiner), `empfaengerNeuerAktien225j` (ausschließlich die Anspruchsberechtigten, keine Einlage). `anmeldungVollstaendig233` prüft ‚soweit‘ je Unterlage.
+15. `p225m/abs6/satz3` hängt an der neuen Kostenart `gremiumsverguetung`; `p234/abs2/satz1` und `p225f/abs2/satz1` sind `@nicht-modelliert`.
+16. Arten: zweimal ‚Einschränkung‘ statt ‚Teleologische Reduktion‘, für RS0133049 ‚Höchstgericht‘.
+17. (a) Haftung nur gegenüber Gesellschaft und Aktionär; (b) Parameter `eigenerRekurs`, Doc-Text passt zum Ergebnis; (c) Frage 1 nennt die Aktien; (d) `Nichtantragsteller225f` und der Kopf nennen die zurückgewiesenen Antragsteller; (e) `Betrag225` mit `offen` statt `none`.
+
+Zusatzfrage 15: `zunaechstTraegt225l` verlangt jetzt `Regime225` (die alte Fassung `NOR12038743` nennt kein Schlichtungsverfahren), `fristbeginn231` ein Datum; die übrigen Funktionen ohne Datum nennen die Geltung im Doc-Text bzw. Modulkopf. Nebenbei berichtigt: ein Verweis auf den nicht vorhandenen Namen `zustimmungUebertragendeEntbehrlich232` in `Vereinfacht231`.
+
+Rechtssätze nachgeholt: RS0118335 (Akteneinsicht beim Gremium, passt), RS0124449 (Ausschluss: Anfechtung neben §§ 225c ff, passt), RS0123026 (§ 226 über § 5 Abs 5 UmwG, passt), RS0112747 (passt; der Kopf nennt jetzt, dass die Schutzbestimmungen erst nach der Wirksamkeit greifen). RS0113264 im Text gelesen (bestätigt 17d). VwGH 2011/07/0221 im Rechtssatz gelesen (betrifft die frühere Fassung des § 226 Abs 4), die übrigen Treffer nur nach der Normangabe.
+
+**Mutation** (nur geänderte und neue Definitionen, `-j 1`): 233 Mutanten, 169 gültig, 161 getötet, 8 überlebt, alle gleichwertig (Einzelheiten im Paketbericht).
+
+**Offen:** Verteilung bei ungleichen Einlagen (Befund 11); kein Gate und kein Vollbau.

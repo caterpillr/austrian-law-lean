@@ -49,13 +49,13 @@ in Rechtssätzen und Entscheidungstexten. VfGH: ‚G175/10‘ 1 Treffer.
   Siehe Spannung und `beantwortungsberechtigt225e`.
 * **OGH 6Ob317/03s** (`ECLI:AT:OGH0002:2004:0060OB00317.03S.0708.000`), zum UmwG mit § 225e Abs 2: Die Vorinstanzen hielten die Antragsfrist für materiell-rechtlich; ob sie das ist oder
   bloß eine verfahrensrechtliche Frist, ließ der Oberste Gerichtshof ausdrücklich offen. Darum rechnet `rechtzeitig225e` beide Lesarten.
-* **OGH RS0113264** (6Ob31/00b; 6Ob170/01w; 6Ob161/05b, `ECLI:AT:OGH0002:2000:RS0113264`): »Die Zurückweisung des Überprüfungsantrages bewirkt noch keinen Anspruchsverlust.«
+* **OGH RS0113264** (6Ob31/00b; 6Ob170/01w; 6Ob161/05b, `ECLI:AT:OGH0002:2000:RS0113264`): »Die Zurückweisung des Überprüfungsantrages bewirkt noch keinen Anspruchsverlust.« Wer zurückgewiesen wurde und nicht verzichtet, wird nach demselben Rechtssatz vom gemeinsamen Vertreter vertreten (`Gremium225g.Nichtantragsteller225f`).
 * **OGH RS0124449** (6Ob91/08p u. a., `ECLI:AT:OGH0002:2008:RS0124449`), zum Gesellschafter-Ausschlussgesetz, das die §§ 225c ff anwendet: »Neben der Beschlussanfechtung steht mit dem Verfahren nach §§ 225c ff AktG ein eigenes Verfahren zur Überprüfung der Angemessenheit der Barabfindung zur Verfügung.«
 
 ## Spannungen
 
 ### Wer muss den Rekurs eines Antragstellers bekommen?
-**Art:** Teleologische Reduktion
+**Art:** Einschränkung
 
 **Wortlaut:** § 225e Abs 4 Satz 4 AktG „Erhobene Rekurse sind den anderen Parteien zuzustellen; sie können binnen vier Wochen nach der Zustellung des Rekurses eine Rekursbeantwortung einbringen.“ (`NOR40109376`)
 
@@ -67,6 +67,7 @@ in Rechtssätzen und Entscheidungstexten. VfGH: ‚G175/10‘ 1 Treffer.
 
 * Die Antragsfrist nennt keine Regel für das Ende an einem freien Tag. Als materiell-rechtliche Frist rückt es wie im Zivilrecht (`Regel.zivilrecht`), als Verfahrensfrist nach § 126 ZPO; die beiden
   unterscheiden sich am Karfreitag und darin, ob die Tage des Postlaufs zählen.
+* Ein Antrag nach dem ersten Monat, aber vor der Bekanntmachung eines fremden Antrags: Der Text erlaubt den weiteren Antrag ‚binnen eines weiteren Monats nach dieser Bekanntmachung‘ und sagt über einen früheren nichts ausdrücklich; das Modell lässt ihn `offen` (bei erfüllter Z 1).
 
 ## Befunde
 
@@ -80,6 +81,7 @@ in Rechtssätzen und Entscheidungstexten. VfGH: ‚G175/10‘ 1 Treffer.
 
 ## Nicht modelliert
 
+* @nicht-modelliert p225e/abs3/satz1: Adressat des Antrags (übernehmende Gesellschaft); der Text knüpft keine eigene Rechtsfolge an einen anderen Gegner.
 * Die Berechnung der Angemessenheit und die Höhe der Zuzahlung (Bewertung). Verfahrensrecht außerhalb der §§ 225c bis 225e (AußStrG) und das Verfahren vor dem Gremium (§§ 225f ff, eigene Module).
   Antragsfrist und Rekursfrist für Verfahren vor dem 1. August 2009.
 
@@ -187,7 +189,7 @@ def rechtzeitig225e (k : Fristkalender) (beginn : KalenderTag) (aufgabe einlange
       anZustaendigesGericht
     some (if materiell = verfahren then materiell else .offen)
 
-/-- **§ 225e Abs 2 Satz 1 und 3:** Ist der Antrag nach der Zeit zulässig? Im ersten Monat ab der Bekanntmachung der Eintragung; danach nur, wenn das Gericht einen Antrag bekannt gemacht hat, für einen Aktionär, der die Z 1 des § 225c Abs 3 erfüllt, im weiteren Monat ab dieser Bekanntmachung; danach unzulässig. Vor der Eintragung oder vor dem 1. August 2009 `none`.
+/-- **§ 225e Abs 2 Satz 1 und 3:** Ist der Antrag nach der Zeit zulässig? Im ersten Monat ab der Bekanntmachung der Eintragung; danach nur, wenn das Gericht einen Antrag bekannt gemacht hat, für einen Aktionär, der die Z 1 des § 225c Abs 3 erfüllt, im weiteren Monat ab dieser Bekanntmachung; danach unzulässig. Lesart: Wer nach dem ersten Monat, aber schon vor der Bekanntmachung eines fremden Antrags einbringt, ist bei erfüllter Z 1 `offen` (der Text nennt nur die Frist ‚nach dieser Bekanntmachung‘). Vor der Eintragung oder vor dem 1. August 2009 `none`.
     * @key 10002070/p225e/abs2/satz1
     * @key 10002070/p225e/abs2/satz3 -/
 def antragRechtzeitig225e (k : Fristkalender) (eintragung : KalenderTag) (antragBekanntgemacht : Option KalenderTag) (erfuelltZ1 : Wertung)
@@ -197,26 +199,13 @@ def antragRechtzeitig225e (k : Fristkalender) (eintragung : KalenderTag) (antrag
       match antragBekanntgemacht with
       | none => erste
       | some b => Wertung.oder erste (Wertung.und erfuelltZ1
-          ((rechtzeitig225e k b aufgabe einlangen anZustaendigesGericht).getD .nein)))
+          ((rechtzeitig225e k b aufgabe einlangen anZustaendigesGericht).getD .offen)))
 
 /-- **§ 225e Abs 2 Satz 2 und 3:** Ist die Bekanntmachung des Antrags in Ordnung? Sie muss in den Bekanntmachungsblättern aller beteiligten Gesellschaften erfolgen und auf den Ablauf der Frist hinweisen.
     * @key 10002070/p225e/abs2/satz2
     * @key 10002070/p225e/abs2/satz3 -/
 def bekanntmachungInOrdnung225e (tag : Datum) (inAllenBlaettern hinweisAufUnzulaessigkeit : Bool) : Option Ausgang :=
   seitTag fassung225e tag (if inAllenBlaettern && hinweisAufUnzulaessigkeit then .besteht else .ausgeschlossen)
-
-/-- Gegen wen der Antrag gerichtet wird. -/
-inductive Gesellschaft225e where
-  /-- Die übernehmende Gesellschaft. -/
-  | uebernehmende
-  /-- Eine übertragende Gesellschaft. -/
-  | uebertragende
-  deriving DecidableEq, Repr
-
-/-- **§ 225e Abs 3 Satz 1:** Anträge sind gegen die übernehmende Gesellschaft zu richten.
-    * @key 10002070/p225e/abs3/satz1 -/
-def antragsgegner225e (tag : Datum) (g : Gesellschaft225e) : Option Ausgang :=
-  seitTag fassung225e tag (match g with | .uebernehmende => .besteht | .uebertragende => .ausgeschlossen)
 
 /-- **§ 225e Abs 3 Satz 2:** Die übernehmende Gesellschaft kann beantragen, statt Geld zusätzliche Aktien leisten zu dürfen, und zwar im Verfahren erster Instanz. In der Rechtsmittelinstanz ist es ausgeschlossen.
     * @key 10002070/p225e/abs3/satz2 -/
@@ -274,13 +263,13 @@ inductive Sicht225e where
   | rechtsprechung
   deriving DecidableEq, Repr
 
-/-- **§ 225e Abs 4 Satz 4 mit OGH RS0133932:** Darf diese Partei den Rekurs jener beantworten? Wer den Rekurs selbst erhoben hat, nicht; nach der Rechtsprechung auch ein anderer Antragsteller nicht den Rekurs eines Antragstellers. Dritte sind keine Parteien.
+/-- **§ 225e Abs 4 Satz 4 mit OGH RS0133932:** Darf diese Partei den Rekurs jener beantworten? Zum eigenen Rekurs sagt der Satz nichts (‚nicht geregelt‘, er nennt die ‚anderen Parteien‘); nach der Rechtsprechung darf ein anderer Antragsteller den Rekurs eines Antragstellers nicht beantworten. Dritte sind keine Parteien.
     * @key 10002070/p225e/abs4/satz4 -/
-def beantwortungsberechtigt225e (tag : Datum) (s : Sicht225e) (rekurrent antwortende : Partei225e) (selberEinzelne : Bool) : Option Ausgang :=
+def beantwortungsberechtigt225e (tag : Datum) (s : Sicht225e) (rekurrent antwortende : Partei225e) (eigenerRekurs : Bool) : Option Ausgang :=
   seitTag fassung225e tag (match antwortende with
     | .dritter => .ausgeschlossen
     | _ =>
-      if selberEinzelne then .nichtGeregelt
+      if eigenerRekurs then .nichtGeregelt
       else if s = .rechtsprechung ∧ rekurrent = .antragsteller ∧ antwortende = .antragsteller then .ausgeschlossen
       else .besteht)
 
@@ -339,13 +328,13 @@ theorem antragsfrist_225e :
     antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) (some (kt 2026 4 15)) .ja (tagNr 2026 5 15) (tagNr 2026 5 15) true = some .ja ∧
     antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) (some (kt 2026 4 15)) .nein (tagNr 2026 5 15) (tagNr 2026 5 15) true = some .nein ∧
     antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) (some (kt 2026 4 15)) .ja (tagNr 2026 5 18) (tagNr 2026 5 18) true = some .nein ∧
+    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) (some (kt 2026 6 1)) .ja (tagNr 2026 5 15) (tagNr 2026 5 15) true = some .offen ∧
+    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) (some (kt 2026 6 1)) .nein (tagNr 2026 5 15) (tagNr 2026 5 15) true = some .nein ∧
     antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none .ja (tagNr 2026 3 9) (tagNr 2026 3 9) true = none := by
   decide +kernel
 
-/-- **§ 225e Abs 3 und 4:** Gegen die übernehmende Gesellschaft, Ermächtigungsantrag nur in erster Instanz, Rekurs nur für die Genannten, keine Vorstellung. -/
+/-- **§ 225e Abs 3 und 4:** Ermächtigungsantrag nur in erster Instanz, Rekurs nur für die Genannten, keine Vorstellung. -/
 theorem parteien_225e :
-    antragsgegner225e ⟨2026, 12, 25⟩ .uebernehmende = some .besteht ∧
-    antragsgegner225e ⟨2026, 12, 25⟩ .uebertragende = some .ausgeschlossen ∧
     ermaechtigungsantrag225e ⟨2026, 12, 25⟩ true = some .besteht ∧
     ermaechtigungsantrag225e ⟨2026, 12, 25⟩ false = some .ausgeschlossen ∧
     rechtsmittelbefugnis225e ⟨2026, 12, 25⟩ .gesellschaft .rekurs = some .besteht ∧
@@ -383,14 +372,13 @@ theorem geltung_225c :
     (verzichtWirkt225d ⟨1996, 7, 1⟩ .selbst true true).isSome = true ∧
     (aussStrGAnwendbar225e ⟨2009, 7, 31⟩ 1).isNone = true ∧ (aussStrGAnwendbar225e ⟨2009, 8, 1⟩ 1).isSome = true ∧
     (bekanntmachungInOrdnung225e ⟨2009, 7, 31⟩ true true).isNone = true ∧ (bekanntmachungInOrdnung225e ⟨2009, 8, 1⟩ true true).isSome = true ∧
-    (antragsgegner225e ⟨2009, 7, 31⟩ .uebernehmende).isNone = true ∧ (antragsgegner225e ⟨2009, 8, 1⟩ .uebernehmende).isSome = true ∧
     (ermaechtigungsantrag225e ⟨2009, 7, 31⟩ true).isNone = true ∧ (ermaechtigungsantrag225e ⟨2009, 8, 1⟩ true).isSome = true ∧
     (rechtsmittelbefugnis225e ⟨2009, 7, 31⟩ .gesellschaft .rekurs).isNone = true ∧
     (rechtsmittelbefugnis225e ⟨2009, 8, 1⟩ .gesellschaft .rekurs).isSome = true ∧
     (beantwortungsberechtigt225e ⟨2009, 7, 31⟩ .wortlaut .gesellschaft .antragsteller false).isNone = true ∧
     (beantwortungsberechtigt225e ⟨2009, 8, 1⟩ .wortlaut .gesellschaft .antragsteller false).isSome = true := by decide
 
-/-- **Ränder:** §§ 1 und 80 AußStrG sind erfasst, 0 nicht. Am Tag der Bekanntmachung selbst wird geantwortet. Ein Antrag nach dem ersten Monat, aber vor der Bekanntmachung eines anderen Antrags bleibt verspätet. Beim Rekurs zählt die richtige Adresse für den Postlauf. -/
+/-- **Ränder:** §§ 1 und 80 AußStrG sind erfasst, 0 nicht. Am Tag der Bekanntmachung selbst wird geantwortet. Beim Rekurs zählt die richtige Adresse für den Postlauf. -/
 theorem raender_225e :
     aussStrGAnwendbar225e ⟨2026, 12, 25⟩ 0 = some .nichtGeregelt ∧
     aussStrGAnwendbar225e ⟨2026, 12, 25⟩ 1 = some .besteht ∧
@@ -398,7 +386,6 @@ theorem raender_225e :
     (antragRechtzeitig225e (argKalender .offen) (kt 2009 8 1) none .ja (tagNr 2009 8 1) (tagNr 2009 8 1) true).isSome = true ∧
     (antragRechtzeitig225e (argKalender .offen) (kt 2009 7 31) none .ja (tagNr 2009 8 3) (tagNr 2009 8 3) true).isNone = true ∧
     antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none .ja (tagNr 2026 3 10) (tagNr 2026 3 10) true = some .ja ∧
-    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) (some (kt 2026 6 1)) .ja (tagNr 2026 5 15) (tagNr 2026 5 15) true = some .nein ∧
     antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) (some (kt 2026 4 15)) .ja (tagNr 2026 5 15) (tagNr 2026 5 19) false = some .nein ∧
     antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) (some (kt 2026 4 15)) .ja (tagNr 2026 5 15) (tagNr 2026 5 19) true = some .offen ∧
     rekursRechtzeitig225e (argKalender .offen) (tagNr 2026 3 2) (tagNr 2026 3 30) (tagNr 2026 4 2) true = .offen ∧

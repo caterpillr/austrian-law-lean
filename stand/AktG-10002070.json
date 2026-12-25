@@ -2294,6 +2294,9 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/AktG/Gremium225g.lean"
+      ],
+      "historisch": [
+        "NOR40091663"
       ]
     },
     {
@@ -2307,6 +2310,9 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/AktG/Gremium225g.lean"
+      ],
+      "historisch": [
+        "NOR12038739"
       ]
     },
     {
@@ -2322,6 +2328,7 @@
         "AustrianLawLean/AktG/Gremium225g.lean"
       ],
       "historisch": [
+        "NOR40091664",
         "NOR40119931",
         "NOR40216759"
       ]
@@ -2376,6 +2383,9 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/AktG/Ausgleich225i.lean"
+      ],
+      "historisch": [
+        "NOR12038743"
       ]
     },
     {

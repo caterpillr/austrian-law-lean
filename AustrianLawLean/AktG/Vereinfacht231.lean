@@ -35,7 +35,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfragen (25. Dezember 2026), `--gericht Justiz`: ‚AktG §231‘ kein Treffer, ‚AktG §232‘ 1; dazu die Entscheidungstexte zu ‚§ 231 AktG‘ (nicht durchgesehen).
 
 * **OGH RS0131266** (6Ob253/16y, `ECLI:AT:OGH0002:2017:RS0131266`): »Die Bestimmung des § 232 Abs 1a AktG kommt nur zur Anwendung, wenn die Tochter up stream mit ihrer Mutter verschmolzen wird. Auf Side-Stream-Merger kann dies nicht übertragen werden.«
-  Entspricht `zustimmungUebertragendeEntbehrlich232`, das an den Aktien in der Hand der übernehmenden Gesellschaft anknüpft.
+  Entspricht `zustimmungUebertragendeErforderlich232`, das an den Aktien in der Hand der übernehmenden Gesellschaft anknüpft.
 
 ## Spannungen
 
@@ -47,7 +47,7 @@ Abfragen (25. Dezember 2026), `--gericht Justiz`: ‚AktG §231‘ kein Treffer,
 
 * **Neun Zehntel des Kapitals (eigene Aktien abgezogen) oder höchstens zehn Prozent neue Aktien: keine Zustimmung der übernehmenden Hauptversammlung (`zustimmung_231`).**
 * **Aktionäre mit fünf Prozent können die Versammlung trotzdem verlangen, binnen eines Monats (`verlangen_231`).**
-* **Gehört alles der übernehmenden Gesellschaft, entfallen Berichte, Prüfung und Haftung, und die untergehende Gesellschaft muss nicht abstimmen (`alleinaktionaer_232`).**
+* **Gehört alles der übernehmenden Gesellschaft, entfallen Berichte, Prüfung und die Haftung gegenüber der untergehenden Gesellschaft und ihrem Aktionär (nicht gegenüber Gläubigern), und sie muss nicht abstimmen (`alleinaktionaer_232`).**
 * **Ohne jede Hauptversammlung darf erst nach einem Monat eingetragen werden (`wartefrist_232`).**
 * **Verzichten alle Aktionäre aller Gesellschaften, entfallen Bericht, Prüfung und die Offenlegungen der Abs 1 bis 3 des § 221a, nicht Abs 4 bis 6 (`verzicht_232`).**
 
@@ -152,12 +152,12 @@ inductive Fristbeginn231 where
   | verzichtWirksam
   deriving DecidableEq, Repr
 
-/-- **§ 231 Abs 3 Satz 1 mit § 232 Abs 1a Satz 2:** Welcher Fristbeginn gilt? Ohne jede Versammlung die Bereitstellung, bei Verzicht dessen Wirksamkeit; sonst der Beschluss der übertragenden Versammlung.
+/-- **§ 231 Abs 3 Satz 1 mit § 232 Abs 1a Satz 2:** Welcher Fristbeginn gilt? Ohne jede Versammlung die Bereitstellung, bei Verzicht dessen Wirksamkeit; sonst der Beschluss der übertragenden Versammlung. Vor dem 1. August 2011 (§ 232 alt) `none`.
     * @key 10002070/p232/abs1a/satz2 -/
-def fristbeginn231 (keineVersammlung verzichtNach232Abs2 : Bool) : Fristbeginn231 :=
-  if !keineVersammlung then .beschlussUebertragende
-  else if verzichtNach232Abs2 then .verzichtWirksam
-  else .bereitstellung
+def fristbeginn231 (tag : Datum) (keineVersammlung verzichtNach232Abs2 : Bool) : Option Fristbeginn231 :=
+  seitTag fassung232 tag (if !keineVersammlung then .beschlussUebertragende
+    else if verzichtNach232Abs2 then .verzichtWirksam
+    else .bereitstellung)
 
 /-- **§ 231 Abs 3 Satz 1:** Wahrt ein Verlangen am Tag `tag` den Monat ab dem maßgebenden Tag (`beginn` ist der Tag, den `fristbeginn231` bezeichnet)? Freie Tage nach § 903 ABGB.
     * @key 10002070/p231/abs3/satz1 -/
@@ -169,21 +169,9 @@ def verlangenRechtzeitig231 (k : Fristkalender) (beginn : KalenderTag) (tag : Ka
 /-- **§ 232 Abs 1 Satz 1:** Sind alle Aktien der übertragenden Gesellschaft direkt oder indirekt in der Hand der übernehmenden? -/
 def alleAktien232 (direkt indirekt gesamt : Nat) : Bool := decide (gesamt = direkt + indirekt ∧ 0 < gesamt)
 
-/-- Was nach § 232 Abs 1 entfallen kann. -/
-inductive Erfordernis232 where
-  /-- Angaben über den Umtausch (§ 220 Abs 2 Z 3 und 4). -/
-  | umtauschangaben
-  /-- Verschmelzungsberichte der Vorstände (§§ 220a, 221a Abs 2 Z 4). -/
-  | vorstandsbericht
-  /-- Prüfung durch Verschmelzungsprüfer (§§ 220b, 221a Abs 2 Z 5). -/
-  | verschmelzungspruefung
-  /-- Prüfung und Bericht der Aufsichtsräte (§§ 220c, 221a Abs 2 Z 6). -/
-  | aufsichtsratspruefung
-  deriving DecidableEq, Repr
-
-/-- **§ 232 Abs 1 Satz 1:** Nicht erforderlich, ‚soweit‘ sie nur die Aufnahme dieser Gesellschaft betreffen.
+/-- **§ 232 Abs 1 Satz 1:** Angaben über den Umtausch, Berichte und Prüfungen sind nicht erforderlich, ‚soweit‘ sie nur die Aufnahme dieser Gesellschaft betreffen (für alle vier gleich).
     * @key 10002070/p232/abs1/satz1 -/
-def erforderlich232 (tag : Datum) (alle : Bool) (_e : Erfordernis232) (betrifftNurDieseAufnahme : Bool) : Option Ausgang :=
+def erforderlich232 (tag : Datum) (alle : Bool) (betrifftNurDieseAufnahme : Bool) : Option Ausgang :=
   seitTag fassung232 tag (if alle && betrifftNurDieseAufnahme then .ausgeschlossen else .nichtGeregelt)
 
 /-- Wem gegenüber gehaftet würde. -/
@@ -262,8 +250,8 @@ theorem verlangen_231 :
     offenlegungstag231 ⟨2026, 12, 25⟩ true = some .versammlungDerUebertragenden ∧
     offenlegungstag231 ⟨2026, 12, 25⟩ false = some .nichtGeregelt ∧
     hinweisInVeroeffentlichung231 ⟨2026, 12, 25⟩ false = some .ausgeschlossen ∧
-    fristbeginn231 false true = .beschlussUebertragende ∧ fristbeginn231 true false = .bereitstellung ∧
-    fristbeginn231 true true = .verzichtWirksam := by decide
+    fristbeginn231 ⟨2026, 12, 25⟩ false true = some .beschlussUebertragende ∧ fristbeginn231 ⟨2026, 12, 25⟩ true false = some .bereitstellung ∧
+    fristbeginn231 ⟨2026, 12, 25⟩ true true = some .verzichtWirksam ∧ fristbeginn231 ⟨2011, 7, 31⟩ true true = none := by decide
 
 /-- **§ 231 Abs 3:** Beschluss am 10. März 2026: Verlangen bis 10. April rechtzeitig, am 11. nicht. -/
 theorem monatsfrist_231 :
@@ -274,9 +262,9 @@ theorem monatsfrist_231 :
 /-- **§ 232 Abs 1 und 1a:** Alle Aktien (auch indirekt): Angaben, Berichte, Prüfungen entfallen, soweit sie nur diese Aufnahme betreffen; keine Haftung gegenüber Gesellschaft und Aktionär; keine Versammlung der übertragenden. -/
 theorem alleinaktionaer_232 :
     alleAktien232 100 0 100 = true ∧ alleAktien232 60 40 100 = true ∧ alleAktien232 99 0 100 = false ∧ alleAktien232 0 0 0 = false ∧
-    erforderlich232 ⟨2026, 12, 25⟩ true .vorstandsbericht true = some .ausgeschlossen ∧
-    erforderlich232 ⟨2026, 12, 25⟩ true .umtauschangaben false = some .nichtGeregelt ∧
-    erforderlich232 ⟨2026, 12, 25⟩ false .verschmelzungspruefung true = some .nichtGeregelt ∧
+    erforderlich232 ⟨2026, 12, 25⟩ true true = some .ausgeschlossen ∧
+    erforderlich232 ⟨2026, 12, 25⟩ true false = some .nichtGeregelt ∧
+    erforderlich232 ⟨2026, 12, 25⟩ false true = some .nichtGeregelt ∧
     haftung232 ⟨2026, 12, 25⟩ true .gesellschaft = some .ausgeschlossen ∧
     haftung232 ⟨2026, 12, 25⟩ true .aktionaer = some .ausgeschlossen ∧
     haftung232 ⟨2026, 12, 25⟩ true .andere = some .nichtGeregelt ∧
@@ -312,8 +300,8 @@ theorem geltung_231 :
     (verlangenBerechtigt231 ⟨2009, 7, 31⟩ 1 1 none).isNone = true ∧ (verlangenBerechtigt231 ⟨2009, 8, 1⟩ 1 1 none).isSome = true ∧
     (hinweisInVeroeffentlichung231 ⟨2009, 7, 31⟩ true).isNone = true ∧ (hinweisInVeroeffentlichung231 ⟨2009, 8, 1⟩ true).isSome = true ∧
     (verlangenRechtzeitig231 (argKalender .offen) (kt 2009 8 1) (kt 2009 8 2)).isSome = true ∧
-    (erforderlich232 ⟨2011, 7, 31⟩ true .vorstandsbericht true).isNone = true ∧
-    (erforderlich232 ⟨2011, 8, 1⟩ true .vorstandsbericht true).isSome = true ∧
+    (erforderlich232 ⟨2011, 7, 31⟩ true true).isNone = true ∧
+    (erforderlich232 ⟨2011, 8, 1⟩ true true).isSome = true ∧
     (haftung232 ⟨2011, 7, 31⟩ true .gesellschaft).isNone = true ∧ (haftung232 ⟨2011, 8, 1⟩ true .gesellschaft).isSome = true ∧
     (zustimmungUebertragendeErforderlich232 ⟨2011, 8, 1⟩ true).isSome = true ∧
     (eintragungNachWartefrist232 true (kt 2011 7 31) (kt 2011 9 9)).isNone = true ∧
@@ -324,13 +312,10 @@ theorem geltung_231 :
     (arbeitnehmerInfo232 ⟨2011, 7, 31⟩ false true .ja).isNone = true ∧ (arbeitnehmerInfo232 ⟨2011, 8, 1⟩ false true .ja).isSome = true := by
   decide +kernel
 
-/-- **Ränder:** Die Satzung kann die Schwelle nicht anheben; knapp unter fünf Prozent genügt nicht; eine einzige Aktie kann ‚alle‘ sein. Welche Unterlage entfallen soll, ändert nichts. -/
+/-- **Ränder:** Die Satzung kann die Schwelle nicht anheben; knapp unter fünf Prozent genügt nicht; eine einzige Aktie kann ‚alle‘ sein. -/
 theorem raender_231 :
     verlangenBerechtigt231 ⟨2026, 12, 25⟩ 50 1000 (some 100) = some .besteht ∧
     verlangenBerechtigt231 ⟨2026, 12, 25⟩ 49999 1000000 none = some .ausgeschlossen ∧
     alleAktien232 1 0 1 = true := by decide
-
-/-- **§ 232 Abs 1:** Alle vier Erfordernisse entfallen nach derselben Regel. -/
-theorem unerheblich_232 (t : Datum) (a b : Bool) (e e' : Erfordernis232) : erforderlich232 t a e b = erforderlich232 t a e' b := rfl
 
 end AustrianLawLean.AktG.Vereinfacht231

@@ -1,5 +1,4 @@
 import AustrianLawLean.AktG.EinberufungFristen
-import AustrianLawLean.GmbHG.Verschmelzung96
 
 /-!
 # Aktiengesellschaft: Verschmelzung durch Neugründung und mit einer GmbH (§§ 233 und 234 AktG)
@@ -50,16 +49,19 @@ Abfragen (25. Dezember 2026), `--gericht Justiz`: ‚AktG §233‘ 2 Treffer (RS
 
 * **Bei der Neugründung gelten nur die aufgezählten Vorschriften (`verweis_233`).**
 * **Seit 2011 wird die neue Gesellschaft immer geprüft (`pruefung_233`).**
-* **Die GmbH-Seite folgt dem GmbH-Gesetz; die Mehrheit ist dort drei Viertel (`gmbhSeite_234`).**
+* **Für die übertragende GmbH gelten die §§ 97 bis 100 GmbHG (`umfang_234`).**
 
 ## Nicht modelliert
 
 * Die Gründungsvorschriften selbst (§§ 17, 21 bis 23, 32, 34 Abs 1 AktG), die Unterlagen der Anmeldung im Einzelnen und die Vorschriften der §§ 220 bis 232 (Pakete 7a und dieses).
+* @nicht-modelliert p233/abs3/satz5: Erlaubnis ohne Bedingung und ohne eigene Rechtsfolge (der Prüfer darf zugleich Verschmelzungsprüfer sein).
+* @nicht-modelliert p234/abs2/satz1: Sinngemäße Geltung der §§ 220 bis 233 mit Vorbehalt ‚soweit‘; welche Vorschrift wie passt, ist Auslegung.
+* @nicht-modelliert p234/abs2/satz2: Ersetzung der Bezeichnungen (Geschäftsführer und Generalversammlung statt Vorstand und Hauptversammlung), Zuordnung ohne eigene Rechtsfolge.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 233–234 AktG | `verweis_233`, `pruefung_233`, `gmbhSeite_234`
+-- Modultabelle: §§ 233–234 AktG | `verweis_233`, `pruefung_233`, `umfang_234`
 
 namespace AustrianLawLean.AktG.Neugruendung233
 
@@ -143,20 +145,19 @@ def giltAls233 (tag : Datum) (r : Rolle233) : Option (Gilt233 × Bool) :=
     | .vereinigende => (.uebertragende, true)
     | .neue => (.uebernehmende, false))
 
-/-- Gegenstand der Zustimmung. -/
-inductive Zustimmungsgegenstand233 where
-  /-- Bestellung des ersten Aufsichtsrats. -/
-  | ersterAufsichtsrat
-  /-- Bestellung des Abschlussprüfers für den ersten Jahresabschluss. -/
-  | ersterAbschlusspruefer
-  deriving DecidableEq, Repr
+/-- **§ 233 Abs 2 Satz 1:** Die Satzung der neuen Gesellschaft ist Bestandteil des Verschmelzungsvertrags: Ein Vertrag ohne sie ist unvollständig (`ausgeschlossen`); mit ihr sagt der Satz nichts Weiteres.
+    * @key 10002070/p233/abs2/satz1 -/
+def vertragVollstaendig233 (tag : Datum) (satzungEnthalten : Bool) : Option Ausgang :=
+  seitTag fassung233alt tag (if satzungEnthalten then .nichtGeregelt else .ausgeschlossen)
 
-/-- **§ 233 Abs 2 Satz 1 und 2:** Die Satzung der neuen Gesellschaft ist Teil des Verschmelzungsvertrags; erster Aufsichtsrat und erster Abschlussprüfer brauchen die Zustimmung der Versammlungen aller sich vereinigenden Gesellschaften.
-    * @key 10002070/p233/abs2/satz1
+/-- **§ 233 Abs 2 Satz 2:** Die Bestellung des ersten Aufsichtsrats und des ersten Abschlussprüfers ‚bedarf‘ der Zustimmung der Hauptversammlungen aller sich vereinigenden Gesellschaften (mindestens zwei; je eine Wertung, sonst `none`). Fehlt eine, `ausgeschlossen`; sind alle da, ist nur diese Voraussetzung erfüllt (‚nicht geregelt‘); sonst `offen`.
     * @key 10002070/p233/abs2/satz2 -/
-def bestellungWirksam233 (tag : Datum) (_g : Zustimmungsgegenstand233) (satzungImVertrag : Bool) (zustimmungen : List Wertung) : Option Wertung :=
-  seitTag fassung233alt tag (if zustimmungen.length < 2 then .nein else
-    Wertung.und (Wertung.ofBool satzungImVertrag) (zustimmungen.foldr Wertung.und .ja))
+def bestellungZustimmung233 (tag : Datum) (zustimmungen : List Wertung) : Option Ausgang :=
+  (seitTag fassung233alt tag (if zustimmungen.length < 2 then none else
+    some (match zustimmungen.foldr Wertung.und .ja with
+      | .nein => Ausgang.ausgeschlossen
+      | .ja => .nichtGeregelt
+      | .offen => .offen))).join
 
 /-- **§ 233 Abs 3 Satz 1:** Sinngemäß gelten die Gründungsvorschriften der §§ 17, 21 bis 23, 32 und § 34 Abs 1.
     * @key 10002070/p233/abs3/satz1 -/
@@ -188,29 +189,26 @@ def pruefungNeueGesellschaft233 (bereitstellung : Datum) (buchwerteFortgefuehrt 
   if Datum.le fassung233 bereitstellung then some .besteht
   else seitTag fassung233alt bereitstellung (if !buchwerteFortgefuehrt || buchwerteUnterAusgabebetrag then .besteht else .nichtGeregelt)
 
-/-- **§ 233 Abs 3 Satz 5:** Der Prüfer kann gleichzeitig Verschmelzungsprüfer sein.
-    * @key 10002070/p233/abs3/satz5 -/
-def prueferKannVerschmelzungspruefer233 (tag : Datum) (ist : Bool) : Option Ausgang :=
-  seitTag fassung233alt tag (if ist then .besteht else .nichtGeregelt)
-
-/-- Wer anmeldet. -/
-inductive Anmelder233 where
-  /-- Vorstand einer sich vereinigenden Gesellschaft (meldet die Verschmelzung an). -/
-  | vorstandVereinigende
-  /-- Vorstand der neuen Gesellschaft (meldet diese an). -/
-  | neuerVorstand
-  deriving DecidableEq, Repr
-
 /-- **§ 233 Abs 4 Satz 1 und 2:** Jeder Vorstand bei dem Gericht am Sitz seiner Gesellschaft, der neue Vorstand am Sitz der neuen.
     * @key 10002070/p233/abs4/satz1
     * @key 10002070/p233/abs4/satz2 -/
-def anmeldungRichtig233 (tag : Datum) (_wer : Anmelder233) (beimGerichtDesEigenenSitzes : Bool) : Option Ausgang :=
+def anmeldungRichtig233 (tag : Datum) (beimGerichtDesEigenenSitzes : Bool) : Option Ausgang :=
   seitTag fassung233alt tag (if beimGerichtDesEigenenSitzes then .besteht else .ausgeschlossen)
 
-/-- **§ 233 Abs 4 Satz 3:** Beizulegen sind die Unterlagen nach § 225 Abs 1 und die der Gründung, soweit dieser Abschnitt nichts anderes ergibt.
+/-- Eine für die Gründung erforderliche Unterlage. -/
+structure Gruendungsunterlage233 where
+  /-- Der Anmeldung beigeschlossen. -/
+  beigeschlossen : Bool
+  /-- Ergibt sich aus diesem Abschnitt etwas anderes (dann entfällt sie, ‚soweit‘ es das tut). -/
+  abschnittBestimmtAnderes : Bool
+  deriving DecidableEq, Repr
+
+/-- **§ 233 Abs 4 Satz 3:** Beizulegen sind die Unterlagen nach § 225 Abs 1 und jede für die Gründung erforderliche Unterlage, ‚soweit‘ dieser Abschnitt für sie nichts anderes ergibt. Ohne Liste der Gründungsunterlagen `none`.
     * @key 10002070/p233/abs4/satz3 -/
-def anmeldungVollstaendig233 (tag : Datum) (unterlagen225 unterlagenGruendung abschnittBestimmtAnderes : Bool) : Option Ausgang :=
-  seitTag fassung233alt tag (if unterlagen225 && (unterlagenGruendung || abschnittBestimmtAnderes) then .besteht else .ausgeschlossen)
+def anmeldungVollstaendig233 (tag : Datum) (unterlagen225 : Bool) (gruendung : List Gruendungsunterlage233) : Option Ausgang :=
+  (seitTag fassung233alt tag (if gruendung.isEmpty then none else
+    some (if unterlagen225 && gruendung.all (fun u => u.beigeschlossen || u.abschnittBestimmtAnderes) then Ausgang.besteht
+      else .ausgeschlossen))).join
 
 /-- **§ 233 Abs 5:** Die neue Gesellschaft ist zugleich mit der Verschmelzung einzutragen.
     * @key 10002070/p233/abs5 -/
@@ -242,28 +240,6 @@ def verschmelzbar234 (tag : Datum) (uebertragendeGmbH uebernehmendeAG gegenAktie
   seitTag fassung234 tag (if uebertragendeGmbH && uebernehmendeAG then
     (if gegenAktien then .besteht else .nichtGeregelt) else .nichtGeregelt)
 
-/-- Organ der übertragenden Gesellschaft in einer Vorschrift der §§ 220 bis 233. -/
-inductive Organ234 where
-  /-- Vorstand. -/
-  | vorstand
-  /-- Hauptversammlung. -/
-  | hauptversammlung
-  deriving DecidableEq, Repr
-
-/-- Was an seine Stelle tritt. -/
-inductive Ersatzorgan234 where
-  /-- Geschäftsführer. -/
-  | geschaeftsfuehrer
-  /-- Generalversammlung. -/
-  | generalversammlung
-  deriving DecidableEq, Repr
-
-/-- **§ 234 Abs 2:** Soweit nichts anderes bestimmt ist, gelten §§ 220 bis 233 sinngemäß; an die Stelle von Vorstand und Hauptversammlung der übertragenden treten Geschäftsführer und Generalversammlung.
-    * @key 10002070/p234/abs2/satz1
-    * @key 10002070/p234/abs2/satz2 -/
-def ersatzorgan234 (tag : Datum) (o : Organ234) : Option Ersatzorgan234 :=
-  seitTag fassung234 tag (match o with | .vorstand => .geschaeftsfuehrer | .hauptversammlung => .generalversammlung)
-
 /-- **§ 234 Abs 3:** Die §§ 97 bis 100 GmbHG gelten für die übertragende GmbH.
     * @key 10002070/p234/abs3 -/
 def gmbhRecht234 (tag : Datum) (paragraf : Nat) (uebertragendeGesellschaft : Bool) : Option Ausgang :=
@@ -286,49 +262,48 @@ theorem verweis_233 :
     verweisung233 ⟨2026, 12, 25⟩ .p231 = some .nichtVerwiesen ∧ verweisung233 ⟨2026, 12, 25⟩ .p232abs1uebrige = some .nichtVerwiesen ∧
     verweisung233 ⟨2011, 7, 31⟩ .p223 = none := by decide
 
-/-- **§ 233 Abs 1 Satz 2, Abs 2 und 3:** Rollen, Zustimmung aller Versammlungen, Gründungsvorschriften, Festsetzungen. -/
+/-- **§ 233 Abs 1 Satz 2, Abs 2 und 3:** Rollen, Satzung im Vertrag, Zustimmung aller Versammlungen (notwendig, nicht hinreichend), Gründungsvorschriften, Festsetzungen. -/
 theorem gruendung_233 :
     giltAls233 ⟨2026, 12, 25⟩ .vereinigende = some (.uebertragende, true) ∧ giltAls233 ⟨2026, 12, 25⟩ .neue = some (.uebernehmende, false) ∧
-    bestellungWirksam233 ⟨2026, 12, 25⟩ .ersterAufsichtsrat true [.ja, .ja] = some .ja ∧
-    bestellungWirksam233 ⟨2026, 12, 25⟩ .ersterAbschlusspruefer true [.ja, .nein] = some .nein ∧
-    bestellungWirksam233 ⟨2026, 12, 25⟩ .ersterAufsichtsrat false [.ja, .ja] = some .nein ∧
-    bestellungWirksam233 ⟨2026, 12, 25⟩ .ersterAufsichtsrat true [.ja, .offen] = some .offen ∧
-    bestellungWirksam233 ⟨2026, 12, 25⟩ .ersterAufsichtsrat true [.ja] = some .nein ∧
+    vertragVollstaendig233 ⟨2026, 12, 25⟩ false = some .ausgeschlossen ∧ vertragVollstaendig233 ⟨2026, 12, 25⟩ true = some .nichtGeregelt ∧
+    bestellungZustimmung233 ⟨2026, 12, 25⟩ [.ja, .ja] = some .nichtGeregelt ∧
+    bestellungZustimmung233 ⟨2026, 12, 25⟩ [.ja, .nein] = some .ausgeschlossen ∧
+    bestellungZustimmung233 ⟨2026, 12, 25⟩ [.offen, .nein] = some .ausgeschlossen ∧
+    bestellungZustimmung233 ⟨2026, 12, 25⟩ [.ja, .offen] = some .offen ∧
+    bestellungZustimmung233 ⟨2026, 12, 25⟩ [.ja] = none ∧
+    bestellungZustimmung233 ⟨2026, 12, 25⟩ [] = none ∧
     gruendungsvorschrift233 ⟨2026, 12, 25⟩ 17 = some true ∧ gruendungsvorschrift233 ⟨2026, 12, 25⟩ 22 = some true ∧
     gruendungsvorschrift233 ⟨2026, 12, 25⟩ 24 = some false ∧ gruendungsvorschrift233 ⟨2026, 12, 25⟩ 32 = some true ∧
     gruendungsvorschrift233 ⟨2026, 12, 25⟩ 34 = some true ∧ gruendungsvorschrift233 ⟨2026, 12, 25⟩ 33 = some false ∧
     uebernahmePflicht233 ⟨2026, 12, 25⟩ .sacheinlage = some .besteht ∧ uebernahmePflicht233 ⟨2026, 12, 25⟩ .andere = some .nichtGeregelt := by decide
 
-/-- **§ 233 Abs 3 Satz 4 und 5:** Seit dem 1. August 2011 immer Prüfung; davor nur bei nicht fortgeführten oder niedrigen Buchwerten. -/
+/-- **§ 233 Abs 3 Satz 4:** Seit dem 1. August 2011 immer Prüfung; davor nur bei nicht fortgeführten oder niedrigen Buchwerten. -/
 theorem pruefung_233 :
     pruefungNeueGesellschaft233 ⟨2011, 8, 1⟩ true false = some .besteht ∧
     pruefungNeueGesellschaft233 ⟨2011, 7, 31⟩ true false = some .nichtGeregelt ∧
     pruefungNeueGesellschaft233 ⟨2011, 7, 31⟩ false false = some .besteht ∧
     pruefungNeueGesellschaft233 ⟨2011, 7, 31⟩ true true = some .besteht ∧
-    pruefungNeueGesellschaft233 ⟨2006, 12, 31⟩ false true = none ∧
-    prueferKannVerschmelzungspruefer233 ⟨2026, 12, 25⟩ true = some .besteht ∧
-    prueferKannVerschmelzungspruefer233 ⟨2026, 12, 25⟩ false = some .nichtGeregelt := by decide
+    pruefungNeueGesellschaft233 ⟨2006, 12, 31⟩ false true = none := by decide
 
 /-- **§ 233 Abs 4 bis 6:** Anmeldung am eigenen Sitzgericht mit den Unterlagen, Eintragung zugleich, Veröffentlichung. -/
 theorem anmeldung_233 :
-    anmeldungRichtig233 ⟨2026, 12, 25⟩ .vorstandVereinigende true = some .besteht ∧
-    anmeldungRichtig233 ⟨2026, 12, 25⟩ .neuerVorstand false = some .ausgeschlossen ∧
-    anmeldungVollstaendig233 ⟨2026, 12, 25⟩ true true false = some .besteht ∧
-    anmeldungVollstaendig233 ⟨2026, 12, 25⟩ true false true = some .besteht ∧
-    anmeldungVollstaendig233 ⟨2026, 12, 25⟩ true false false = some .ausgeschlossen ∧
-    anmeldungVollstaendig233 ⟨2026, 12, 25⟩ false true true = some .ausgeschlossen ∧
+    anmeldungRichtig233 ⟨2026, 12, 25⟩ true = some .besteht ∧
+    anmeldungRichtig233 ⟨2026, 12, 25⟩ false = some .ausgeschlossen ∧
+    anmeldungVollstaendig233 ⟨2026, 12, 25⟩ true [⟨true, false⟩] = some .besteht ∧
+    anmeldungVollstaendig233 ⟨2026, 12, 25⟩ true [⟨false, true⟩] = some .besteht ∧
+    anmeldungVollstaendig233 ⟨2026, 12, 25⟩ true [⟨true, false⟩, ⟨false, false⟩] = some .ausgeschlossen ∧
+    anmeldungVollstaendig233 ⟨2026, 12, 25⟩ false [⟨true, false⟩] = some .ausgeschlossen ∧
+    anmeldungVollstaendig233 ⟨2026, 12, 25⟩ true [] = none ∧
     eintragungZugleich233 ⟨2026, 12, 25⟩ true true = some .besteht ∧
     eintragungZugleich233 ⟨2026, 12, 25⟩ true false = some .ausgeschlossen ∧
     veroeffentlichung233 ⟨2026, 12, 25⟩ true = some [.inhalt, .zahl, .gattung, .zuteilung] ∧
     veroeffentlichung233 ⟨2026, 12, 25⟩ false = some [.inhalt, .zahl, .zuteilung] := by decide
 
-/-- **§ 234:** GmbH gegen Aktien auf eine AG; Geschäftsführer und Generalversammlung; §§ 97 bis 100 GmbHG; Prüfung ohne Pflichtprüfung. -/
+/-- **§ 234:** GmbH gegen Aktien auf eine AG; §§ 97 bis 100 GmbHG; Prüfung ohne Pflichtprüfung. -/
 theorem umfang_234 :
     verschmelzbar234 ⟨2026, 12, 25⟩ true true true = some .besteht ∧
     verschmelzbar234 ⟨2026, 12, 25⟩ true true false = some .nichtGeregelt ∧
     verschmelzbar234 ⟨2026, 12, 25⟩ false true true = some .nichtGeregelt ∧
-    ersatzorgan234 ⟨2026, 12, 25⟩ .vorstand = some .geschaeftsfuehrer ∧
-    ersatzorgan234 ⟨2026, 12, 25⟩ .hauptversammlung = some .generalversammlung ∧
     gmbhRecht234 ⟨2026, 12, 25⟩ 97 true = some .besteht ∧ gmbhRecht234 ⟨2026, 12, 25⟩ 100 true = some .besteht ∧
     gmbhRecht234 ⟨2026, 12, 25⟩ 101 true = some .nichtGeregelt ∧ gmbhRecht234 ⟨2026, 12, 25⟩ 96 true = some .nichtGeregelt ∧
     gmbhRecht234 ⟨2026, 12, 25⟩ 98 false = some .nichtGeregelt ∧
@@ -337,29 +312,22 @@ theorem umfang_234 :
     pruefungPflicht234 ⟨2026, 12, 25⟩ true false true = some .nichtGeregelt ∧
     pruefungPflicht234 ⟨2026, 12, 25⟩ false false false = some .nichtGeregelt := by decide
 
-/-- **§ 234 Abs 3, GmbH-Seite:** Drei Viertel der Stimmen nach § 98 GmbHG: drei Ja von vier verfehlen sie nicht (‚nicht geregelt‘, der Satz verlangt nur die Mehrheit), zwei von vier schon (`GmbHG.Verschmelzung96.mehrheit98`). -/
-theorem gmbhSeite_234 :
-    AustrianLawLean.GmbHG.Verschmelzung96.mehrheit98 3 1 0 = .nichtGeregelt ∧
-    AustrianLawLean.GmbHG.Verschmelzung96.mehrheit98 2 2 0 = .ausgeschlossen := by decide
-
 /-- **Geltung der Fassungen:** § 233 ab 1. Jänner 2007 (der Verweis in Abs 1 in der gelesenen Fassung ab 1. August 2011), § 234 ab 1. Jänner 2007. -/
 theorem geltung_233 :
     (verweisung233 ⟨2011, 8, 1⟩ .p223).isSome = true ∧
     (giltAls233 ⟨2006, 12, 31⟩ .neue).isNone = true ∧ (giltAls233 ⟨2007, 1, 1⟩ .neue).isSome = true ∧
-    (bestellungWirksam233 ⟨2006, 12, 31⟩ .ersterAufsichtsrat true []).isNone = true ∧
-    (bestellungWirksam233 ⟨2007, 1, 1⟩ .ersterAufsichtsrat true []).isSome = true ∧
+    (vertragVollstaendig233 ⟨2006, 12, 31⟩ true).isNone = true ∧ (vertragVollstaendig233 ⟨2007, 1, 1⟩ true).isSome = true ∧
+    (bestellungZustimmung233 ⟨2006, 12, 31⟩ [.ja, .ja]).isNone = true ∧
+    (bestellungZustimmung233 ⟨2007, 1, 1⟩ [.ja, .ja]).isSome = true ∧
     (gruendungsvorschrift233 ⟨2006, 12, 31⟩ 17).isNone = true ∧ (gruendungsvorschrift233 ⟨2007, 1, 1⟩ 17).isSome = true ∧
     (uebernahmePflicht233 ⟨2006, 12, 31⟩ .andere).isNone = true ∧ (uebernahmePflicht233 ⟨2007, 1, 1⟩ .andere).isSome = true ∧
     (pruefungNeueGesellschaft233 ⟨2007, 1, 1⟩ true false).isSome = true ∧
-    (prueferKannVerschmelzungspruefer233 ⟨2006, 12, 31⟩ true).isNone = true ∧
-    (prueferKannVerschmelzungspruefer233 ⟨2007, 1, 1⟩ true).isSome = true ∧
-    (anmeldungRichtig233 ⟨2006, 12, 31⟩ .neuerVorstand true).isNone = true ∧ (anmeldungRichtig233 ⟨2007, 1, 1⟩ .neuerVorstand true).isSome = true ∧
-    (anmeldungVollstaendig233 ⟨2006, 12, 31⟩ true true true).isNone = true ∧
-    (anmeldungVollstaendig233 ⟨2007, 1, 1⟩ true true true).isSome = true ∧
+    (anmeldungRichtig233 ⟨2006, 12, 31⟩ true).isNone = true ∧ (anmeldungRichtig233 ⟨2007, 1, 1⟩ true).isSome = true ∧
+    (anmeldungVollstaendig233 ⟨2006, 12, 31⟩ true [⟨true, false⟩]).isNone = true ∧
+    (anmeldungVollstaendig233 ⟨2007, 1, 1⟩ true [⟨true, false⟩]).isSome = true ∧
     (eintragungZugleich233 ⟨2006, 12, 31⟩ true true).isNone = true ∧ (eintragungZugleich233 ⟨2007, 1, 1⟩ true true).isSome = true ∧
     (veroeffentlichung233 ⟨2006, 12, 31⟩ true).isNone = true ∧ (veroeffentlichung233 ⟨2007, 1, 1⟩ true).isSome = true ∧
     (verschmelzbar234 ⟨2006, 12, 31⟩ true true true).isNone = true ∧ (verschmelzbar234 ⟨2007, 1, 1⟩ true true true).isSome = true ∧
-    (ersatzorgan234 ⟨2006, 12, 31⟩ .vorstand).isNone = true ∧ (ersatzorgan234 ⟨2007, 1, 1⟩ .vorstand).isSome = true ∧
     (gmbhRecht234 ⟨2006, 12, 31⟩ 97 true).isNone = true ∧ (gmbhRecht234 ⟨2007, 1, 1⟩ 97 true).isSome = true ∧
     (pruefungPflicht234 ⟨2006, 12, 31⟩ true true false).isNone = true ∧ (pruefungPflicht234 ⟨2007, 1, 1⟩ true true false).isSome = true := by decide
 
@@ -367,9 +335,5 @@ theorem geltung_233 :
 theorem raender_233 :
     gruendungsvorschrift233 ⟨2026, 12, 25⟩ 20 = some false ∧ gruendungsvorschrift233 ⟨2026, 12, 25⟩ 21 = some true ∧
     gruendungsvorschrift233 ⟨2026, 12, 25⟩ 23 = some true := by decide
-
-/-- **§ 233 Abs 2 und 4:** Beide Gegenstände und beide Anmelder folgen derselben Regel. -/
-theorem unerheblich_233 (t : Datum) (g g' : Zustimmungsgegenstand233) (s b : Bool) (z : List Wertung) (w w' : Anmelder233) :
-    bestellungWirksam233 t g s z = bestellungWirksam233 t g' s z ∧ anmeldungRichtig233 t w b = anmeldungRichtig233 t w' b := ⟨rfl, rfl⟩
 
 end AustrianLawLean.AktG.Neugruendung233

@@ -8,7 +8,9 @@ wahrt. Das **Gremium zur Überprüfung des Umtauschverhältnisses** ist eine Kom
 
 Fassung: RIS, geltende Fassung vom 25. Dezember 2026, CC BY 4.0, AktG (Gesetzesnummer `10002070`): § 225f (`NOR40216753`), § 225g (`NOR40216754`), § 225h (`NOR40216755`),
 § 225m (`NOR40248482`). Nach § 262 Abs 42 AktG (BGBl I 63/2019) gelten die geänderten Teile (§ 225f Abs 5, § 225g Abs 1, 4 und 6, § 225h Abs 1, § 225m Abs 2 Z 2 und Abs 6) nur in Verfahren, in denen
-das Gericht den Beschluss nach § 225g Abs 1 nach dem 31. Juli 2019 fasst (`regime225`); die neuen Vergütungssätze des § 225m gelten seit 1. Dezember 2022 (BGBl I 186/2022), davor 160 und 80 Euro (`NOR40119931`, `NOR40216759`).
+das Gericht den Beschluss nach § 225g Abs 1 nach dem 31. Juli 2019 fasst (`regime225`); die neuen Vergütungssätze des § 225m gelten seit 1. Dezember 2022 (BGBl I 186/2022, § 262 Abs 44), davor 160 und 80 Euro (`NOR40119931`, `NOR40216759`).
+Zum Betrag für den Bericht: § 262 Abs 21 knüpft den vorletzten Satz des § 225m Abs 6 an den Tag der Erstattung (nach dem 31. Juli 2010), die übrigen Sätze an den Tag des Antrags. Auf Hauptversammlungen, die vor dem 1. August 2009 einberufen
+wurden, sind nach § 262 Abs 16 die bisherigen § 225g Abs 2 und § 225m Abs 2 anzuwenden; gelesen (`NOR40091663`, `NOR40091664`) stimmen beide in der Sache mit dem heutigen Text überein (`mitglieder225g`, `besetzungVollstaendig225m` fragen darum nicht nach dem Datum).
 
 Zitate:
 * **§ 225f AktG:**
@@ -93,6 +95,7 @@ Abfragen (25. Dezember 2026), `--gericht Justiz`: ‚AktG §225f‘ 1 Treffer, �
 
 * Die Höhe von Barauslagen und Belohnung (Gericht, Honorarordnung), die Verschwiegenheit, die Kanzleiführung durch die Finanzmarktaufsicht, die Ausschlussgründe des § 271 UGB im Einzelnen (Wertung),
   das Verfahren zur Bestellung der Mitglieder und das frühere Gutachtenverfahren (bis 31. Juli 2019).
+* @nicht-modelliert p225f/abs2/satz1: Stellung als gesetzlicher Vertreter und Handeln nach pflichtgemäßem Ermessen; Wertung ohne eigene Rechtsfolge. Welche Entscheidungen gemeint sind, führt `Fehlerart225f`.
 * @nicht-modelliert p225f/abs5/satz2: Bedachtnahme auf die Honorarordnung; Maßstab für die Höhe, die das Gericht festsetzt.
 * @nicht-modelliert p225g/abs1/satz1: Ermessen des Gerichts, innezuhalten und das Gremium zu beauftragen; die Folgen rechnet `fortsetzungVerlangbar225g`.
 * @nicht-modelliert p225g/abs3: Organisationszuständigkeit der Finanzmarktaufsicht für Geschäftsführung und Kanzlei.
@@ -142,7 +145,7 @@ def regime225 (antragstag : Datum) (beschluss225g1 : Option Datum) : Regime225 :
 
 /-! ## § 225f: gemeinsamer Vertreter -/
 
-/-- Eine Aktionärin oder ein Aktionär ohne eigenen Antrag (je beteiligter Gesellschaft). -/
+/-- Eine Aktionärin oder ein Aktionär ohne eigenen Antrag (je beteiligter Gesellschaft). Nach OGH RS0113264 werden auch jene, deren Antrag zurückgewiesen wurde und die nicht verzichtet haben, vom gemeinsamen Vertreter vertreten; sie gehören mit in die Liste. -/
 structure Nichtantragsteller225f where
   /-- Auf die Ausgleichsansprüche verzichtet (§ 225d). -/
   verzichtetAnsprueche : Bool
@@ -183,7 +186,6 @@ inductive Verschulden225f where
   deriving DecidableEq, Repr
 
 /-- **§ 225f Abs 2 Satz 2:** Für Fehler bei diesen Entscheidungen Haftung ‚nur bei Vorsatz oder grober Fahrlässigkeit‘; für sonstige Fehler sagt der Satz nichts.
-    * @key 10002070/p225f/abs2/satz1
     * @key 10002070/p225f/abs2/satz2 -/
 def haftungVertreter225f (tag : Datum) (f : Fehlerart225f) (v : Verschulden225f) : Option Ausgang :=
   seitTag fassung225f tag (match f, v with
@@ -269,7 +271,7 @@ def fortsetzungVerlangbar225g (r : Regime225) (zustellung : Datum) (zeiten : Lis
     | none => some .nein
     | some e => some (Wertung.ofBool (decide (e < tag.toTag)))
 
-/-- **§ 225g Abs 2:** Vorsitzender und zwei Beisitzer (Wirtschaftsprüfer), bei Beteiligung einer börsenotierten Gesellschaft zwei weitere.
+/-- **§ 225g Abs 2:** Vorsitzender und zwei Beisitzer (Wirtschaftsprüfer), bei Beteiligung einer börsenotierten Gesellschaft zwei weitere. Vor dem 1. August 2009 (§ 262 Abs 16) in der Sache gleich.
     * @key 10002070/p225g/abs2 -/
 def mitglieder225g (boersenotiert : Bool) : Nat := if boersenotiert then 5 else 3
 
@@ -350,7 +352,7 @@ def auskunftspflicht225g (tag : Datum) (v : Verlangende225g) (beteiligteGesellsc
 
 /-! ## § 225h: Vergleich vor dem Gremium -/
 
-/-- **§ 225h Abs 1 Satz 1:** Vollschrift und Unterschriften der Mitglieder und der Parteien (oder Vertreter).
+/-- **§ 225h Abs 1 Satz 1:** Vollschrift und Unterschriften der Mitglieder und der Parteien (oder Vertreter). Die alte Fassung (`NOR12038739`, dort Satz 2) verlangt dasselbe; darum kein Datum.
     * @key 10002070/p225h/abs1/satz1 -/
 def vergleichFormgerecht225h (vollschrift mitgliederUnterschrieben parteienOderVertreterUnterschrieben : Bool) : Bool :=
   vollschrift && mitgliederUnterschrieben && parteienOderVertreterUnterschrieben
@@ -364,11 +366,13 @@ def genehmigungZuErteilen225h (r : Regime225) (formEingehalten : Bool) : Ausgang
     | .neu => .offen
     | .offen => .offen
 
-/-- **§ 225h Abs 1 Satz 2 und Abs 2 Satz 3:** Ein Vergleich beendet das Schlichtungsverfahren; ein genehmigter gilt wie ein gerichtlicher.
+/-- **§ 225h Abs 1 Satz 2 und Abs 2 Satz 3:** Ein Vergleich beendet das Schlichtungsverfahren (neue Fassung, § 262 Abs 42; die alte, `NOR12038739`, kennt den Satz nicht); ein genehmigter gilt wie ein gerichtlicher (in beiden Fassungen). Paar: Verfahren beendet, gerichtlichem Vergleich gleich.
     * @key 10002070/p225h/abs1/satz2
     * @key 10002070/p225h/abs2/satz3 -/
-def vergleichWirkung225h (tag : Datum) (vergleich genehmigt : Bool) : Option (Ausgang × Ausgang) :=
-  seitTag fassung225g tag (if vergleich then (.besteht, if genehmigt then .besteht else .nichtGeregelt) else (.nichtGeregelt, .nichtGeregelt))
+def vergleichWirkung225h (tag : Datum) (r : Regime225) (vergleich genehmigt : Bool) : Option (Ausgang × Ausgang) :=
+  seitTag fassung225g tag (if vergleich then
+      ((match r with | .neu => .besteht | .alt => .nichtGeregelt | .offen => .offen), if genehmigt then .besteht else .nichtGeregelt)
+    else (.nichtGeregelt, .nichtGeregelt))
 
 /-! ## § 225m: Mitglieder und Vergütung -/
 
@@ -386,14 +390,36 @@ def beisitzerGeeignet225m (ernennung : Datum) (befugnisseAktuell : Bool) (verzic
     | some v => Datum.le ernennung (Datum.plusJahre v 10)
     | none => false)
 
-/-- **§ 225m Abs 2 Z 1 und 3:** mindestens ein Stellvertreter des Vorsitzenden (beide Richter des Ruhestands) und, bei börsenotierter Gesellschaft, je ein weiterer Beisitzer samt Ersatzmitglied aus Arbeiter- und Wirtschaftskammer.
+/-- Die vom Bundesministerium für Justiz bestellten Funktionen (Anzahlen). -/
+structure Besetzung225m where
+  /-- Vorsitzende, Richter des Ruhestands. -/
+  vorsitzende : Nat
+  /-- Stellvertreter des Vorsitzenden, Richter des Ruhestands. -/
+  stellvertreter : Nat
+  /-- Beisitzer nach Z 2 (Wirtschaftsprüfer und Steuerberater). -/
+  beisitzerWirtschaft : Nat
+  /-- Sind genug Ersatzmitglieder nach Z 2 bestellt (‚eine ausreichende Anzahl‘)? -/
+  ersatzWirtschaftAusreichend : Wertung
+  /-- Beisitzer nach Z 3 lit a (Arbeiterkammer). -/
+  beisitzerArbeiterkammer : Nat
+  /-- Ersatzmitglieder dazu. -/
+  ersatzArbeiterkammer : Nat
+  /-- Beisitzer nach Z 3 lit b (Wirtschaftskammer). -/
+  beisitzerWirtschaftskammer : Nat
+  /-- Ersatzmitglieder dazu. -/
+  ersatzWirtschaftskammer : Nat
+  deriving DecidableEq, Repr
+
+/-- **§ 225m Abs 2:** Sind alle Funktionen bestellt? Vorsitzender, mindestens ein Stellvertreter, zwei Beisitzer samt ausreichend Ersatzmitgliedern und, bei börsenotierter Gesellschaft, je ein weiterer Beisitzer samt mindestens einem Ersatzmitglied aus Arbeiter- und Wirtschaftskammer. Galt vor dem 1. August 2009 in der Sache gleich (§ 262 Abs 16).
     * @key 10002070/p225m/abs2/satz1
     * @key 10002070/p225m/abs2/z3/satz1
     * @key 10002070/p225m/abs2/z1
     * @key 10002070/p225m/abs2/z3/lita
     * @key 10002070/p225m/abs2/z3/litb -/
-def besetzungVollstaendig225m (stellvertreterRichterImRuhestand : Nat) (boersenotiert : Bool) (arbeiterkammerErsatz wirtschaftskammerErsatz : Nat) : Bool :=
-  decide (1 ≤ stellvertreterRichterImRuhestand) && (!boersenotiert || (decide (1 ≤ arbeiterkammerErsatz) && decide (1 ≤ wirtschaftskammerErsatz)))
+def besetzungVollstaendig225m (b : Besetzung225m) (boersenotiert : Bool) : Wertung :=
+  Wertung.und (Wertung.ofBool (decide (1 ≤ b.vorsitzende) && decide (1 ≤ b.stellvertreter) && decide (2 ≤ b.beisitzerWirtschaft) &&
+    (!boersenotiert || (decide (1 ≤ b.beisitzerArbeiterkammer) && decide (1 ≤ b.ersatzArbeiterkammer) &&
+      decide (1 ≤ b.beisitzerWirtschaftskammer) && decide (1 ≤ b.ersatzWirtschaftskammer))))) b.ersatzWirtschaftAusreichend
 
 /-- **§ 225m Abs 3:** Letzter Tag der einheitlichen Funktionsperiode von fünf Jahren (Vortag des fünften Jahrestags); auch wer innerhalb der Periode bestellt wird, hört mit ihr auf. Bestellung vor Periodenbeginn: `none`.
     * @key 10002070/p225m/abs3/satz1
@@ -424,10 +450,10 @@ def satz225m (sitzungstag antragstag : Datum) (rolle : Rolle225m) : Option Nat :
 def sitzungsverguetung225m (sitzungstag antragstag : Datum) (rolle : Rolle225m) (minuten : Nat) : Option Nat :=
   (satz225m sitzungstag antragstag rolle).map (· * ((minuten + 29) / 30))
 
-/-- **§ 225m Abs 6 Satz 2:** Für den Bericht (alt: Gutachten) insgesamt 2500 Euro, bei börsenotierter Gesellschaft 4000 Euro (Anträge nach dem 31. Juli 2010). Der Verteilungsvorschlag des Vorsitzenden darf den Gesamtbetrag nicht übersteigen; schöpft er ihn aus, ist er in Ordnung, ein kleinerer Teil ist nicht geregelt.
+/-- **§ 225m Abs 6 Satz 2:** Für den Bericht (alt: Gutachten) insgesamt 2500 Euro, bei börsenotierter Gesellschaft 4000 Euro, wenn er nach dem 31. Juli 2010 erstattet wurde (§ 262 Abs 21; anders als bei den Sitzungssätzen zählt nicht der Tag des Antrags). Der Verteilungsvorschlag des Vorsitzenden darf den Gesamtbetrag nicht übersteigen; schöpft er ihn aus, ist er in Ordnung, ein kleinerer Teil ist nicht geregelt.
     * @key 10002070/p225m/abs6/satz2 -/
-def berichtsverguetung225m (antragstag : Datum) (boersenotiert : Bool) (vorschlag : List Nat) : Option (Nat × Ausgang) :=
-  if Datum.le antragstag ⟨2010, 7, 31⟩ then none else
+def berichtsverguetung225m (erstattet : Datum) (boersenotiert : Bool) (vorschlag : List Nat) : Option (Nat × Ausgang) :=
+  if Datum.le erstattet ⟨2010, 7, 31⟩ then none else
     let gesamt := if boersenotiert then 400000 else 250000
     some (gesamt, if gesamt < vorschlag.foldl (· + ·) 0 then .ausgeschlossen
       else if vorschlag.foldl (· + ·) 0 = gesamt then .besteht else .nichtGeregelt)
@@ -513,16 +539,18 @@ theorem bericht_225g :
     auskunftspflicht225g ⟨2026, 12, 25⟩ .andere true = some .nichtGeregelt ∧
     auskunftspflicht225g ⟨2026, 12, 25⟩ .gremium false = some .nichtGeregelt := by decide +kernel
 
-/-- **§ 225h:** Alle drei Formerfordernisse; bei Formmangel im neuen Recht `offen`, im alten nicht geregelt; Wirkung. -/
+/-- **§ 225h:** Alle drei Formerfordernisse; bei Formmangel im neuen Recht `offen`, im alten nicht geregelt; das Ende des Schlichtungsverfahrens steht erst seit 2019 im Text. -/
 theorem vergleich_225h :
     vergleichFormgerecht225h true true true = true ∧ vergleichFormgerecht225h false true true = false ∧
     vergleichFormgerecht225h true false true = false ∧ vergleichFormgerecht225h true true false = false ∧
     genehmigungZuErteilen225h .neu true = .besteht ∧ genehmigungZuErteilen225h .alt true = .besteht ∧
     genehmigungZuErteilen225h .neu false = .offen ∧ genehmigungZuErteilen225h .alt false = .nichtGeregelt ∧
     genehmigungZuErteilen225h .offen false = .offen ∧
-    vergleichWirkung225h ⟨2026, 12, 25⟩ true true = some (.besteht, .besteht) ∧
-    vergleichWirkung225h ⟨2026, 12, 25⟩ true false = some (.besteht, .nichtGeregelt) ∧
-    vergleichWirkung225h ⟨2026, 12, 25⟩ false true = some (.nichtGeregelt, .nichtGeregelt) := by decide
+    vergleichWirkung225h ⟨2026, 12, 25⟩ .neu true true = some (.besteht, .besteht) ∧
+    vergleichWirkung225h ⟨2026, 12, 25⟩ .neu true false = some (.besteht, .nichtGeregelt) ∧
+    vergleichWirkung225h ⟨2018, 1, 1⟩ .alt true true = some (.nichtGeregelt, .besteht) ∧
+    vergleichWirkung225h ⟨2026, 12, 25⟩ .offen true true = some (.offen, .besteht) ∧
+    vergleichWirkung225h ⟨2026, 12, 25⟩ .neu false true = some (.nichtGeregelt, .nichtGeregelt) := by decide
 
 /-- **§ 225m Abs 1 bis 3:** Alter 75, Zehnjahresgrenze beim Verzicht, Besetzung, Funktionsperiode. -/
 theorem mitglieder_225m :
@@ -533,14 +561,18 @@ theorem mitglieder_225m :
     beisitzerGeeignet225m ⟨2026, 6, 2⟩ false (some ⟨2016, 6, 1⟩) = some false ∧
     beisitzerGeeignet225m ⟨2026, 6, 1⟩ true none = some true ∧
     beisitzerGeeignet225m ⟨2026, 6, 1⟩ false none = some false ∧
-    besetzungVollstaendig225m 1 false 0 0 = true ∧ besetzungVollstaendig225m 0 false 0 0 = false ∧
-    besetzungVollstaendig225m 1 true 1 0 = false ∧ besetzungVollstaendig225m 1 true 1 1 = true ∧
+    besetzungVollstaendig225m ⟨1, 1, 2, .ja, 0, 0, 0, 0⟩ false = .ja ∧ besetzungVollstaendig225m ⟨0, 1, 2, .ja, 0, 0, 0, 0⟩ false = .nein ∧
+    besetzungVollstaendig225m ⟨1, 0, 2, .ja, 0, 0, 0, 0⟩ false = .nein ∧ besetzungVollstaendig225m ⟨1, 1, 1, .ja, 0, 0, 0, 0⟩ false = .nein ∧
+    besetzungVollstaendig225m ⟨1, 1, 2, .offen, 0, 0, 0, 0⟩ false = .offen ∧ besetzungVollstaendig225m ⟨1, 1, 2, .nein, 0, 0, 0, 0⟩ false = .nein ∧
+    besetzungVollstaendig225m ⟨1, 1, 2, .ja, 1, 1, 1, 1⟩ true = .ja ∧ besetzungVollstaendig225m ⟨1, 1, 2, .ja, 0, 1, 1, 1⟩ true = .nein ∧
+    besetzungVollstaendig225m ⟨1, 1, 2, .ja, 1, 0, 1, 1⟩ true = .nein ∧ besetzungVollstaendig225m ⟨1, 1, 2, .ja, 1, 1, 0, 1⟩ true = .nein ∧
+    besetzungVollstaendig225m ⟨1, 1, 2, .ja, 1, 1, 1, 0⟩ true = .nein ∧
     funktionsende225m ⟨2024, 1, 1⟩ ⟨2024, 1, 1⟩ = some ⟨2028, 12, 31⟩ ∧
     funktionsende225m ⟨2024, 1, 1⟩ ⟨2028, 6, 1⟩ = some ⟨2028, 12, 31⟩ ∧
     funktionsende225m ⟨2024, 1, 1⟩ ⟨2029, 1, 1⟩ = none ∧
     funktionsende225m ⟨2024, 1, 1⟩ ⟨2023, 12, 31⟩ = none := by decide
 
-/-- **§ 225m Abs 6:** 61 Minuten sind drei halbe Stunden: Vorsitz 600 Euro, übriges Mitglied 300; vor Dezember 2022 die alten Sätze; Bericht 2500 oder 4000 Euro. -/
+/-- **§ 225m Abs 6:** 61 Minuten sind drei halbe Stunden: Vorsitz 600 Euro, übriges Mitglied 300; vor Dezember 2022 die alten Sätze; Bericht 2500 oder 4000 Euro, gemessen am Tag der Erstattung (§ 262 Abs 21): Antrag bis 31. Juli 2010 und Gutachten danach ergibt den Betrag, aber keine neuen Sitzungssätze; umgekehrt Sitzungssätze, aber kein Betrag. -/
 theorem verguetung_225m :
     sitzungsverguetung225m ⟨2026, 3, 1⟩ ⟨2025, 1, 1⟩ .vorsitzOderBerichterstatter 61 = some 60000 ∧
     sitzungsverguetung225m ⟨2026, 3, 1⟩ ⟨2025, 1, 1⟩ .uebriges 60 = some 20000 ∧
@@ -550,7 +582,11 @@ theorem verguetung_225m :
     berichtsverguetung225m ⟨2026, 1, 1⟩ false [100000, 150000] = some (250000, .besteht) ∧
     berichtsverguetung225m ⟨2026, 1, 1⟩ false [250001] = some (250000, .ausgeschlossen) ∧
     berichtsverguetung225m ⟨2026, 1, 1⟩ true [100000] = some (400000, .nichtGeregelt) ∧
-    berichtsverguetung225m ⟨2010, 7, 31⟩ true [] = none := by decide +kernel
+    berichtsverguetung225m ⟨2010, 7, 31⟩ true [] = none ∧
+    sitzungsverguetung225m ⟨2010, 9, 1⟩ ⟨2010, 7, 30⟩ .uebriges 30 = none ∧
+    berichtsverguetung225m ⟨2010, 9, 1⟩ false [] = some (250000, .nichtGeregelt) ∧
+    sitzungsverguetung225m ⟨2010, 9, 1⟩ ⟨2010, 8, 1⟩ .uebriges 30 = some 8000 ∧
+    berichtsverguetung225m ⟨2010, 7, 31⟩ false [] = none := by decide +kernel
 
 /-- **Geltung der Fassungen:** § 225f ab 1. Juni 2008, die unveränderten Teile der §§ 225g bis 225m ab 1. August 2009, der Beisitzer-Satz ab 1. August 2019. -/
 theorem geltung_225g :
@@ -563,16 +599,16 @@ theorem geltung_225g :
     (beschlussfaehig225g ⟨2009, 8, 1⟩ false ⟨true, 2, false, false⟩).isSome = true ∧
     (beschlossen225g ⟨2009, 7, 31⟩ false 2 0).isNone = true ∧ (beschlossen225g ⟨2009, 8, 1⟩ false 2 0).isSome = true ∧
     (auskunftspflicht225g ⟨2009, 7, 31⟩ .gremium true).isNone = true ∧ (auskunftspflicht225g ⟨2009, 8, 1⟩ .gremium true).isSome = true ∧
-    (vergleichWirkung225h ⟨2009, 7, 31⟩ true true).isNone = true ∧ (vergleichWirkung225h ⟨2009, 8, 1⟩ true true).isSome = true ∧
+    (vergleichWirkung225h ⟨2009, 7, 31⟩ .alt true true).isNone = true ∧ (vergleichWirkung225h ⟨2009, 8, 1⟩ .alt true true).isSome = true ∧
     (bestellbar225m ⟨2009, 7, 31⟩ ⟨1960, 1, 1⟩ ⟨2009, 8, 1⟩ .ja).isNone = true ∧
     (bestellbar225m ⟨2009, 8, 1⟩ ⟨1960, 1, 1⟩ ⟨2009, 8, 1⟩ .ja).isSome = true ∧
     (beisitzerGeeignet225m ⟨2019, 7, 31⟩ true none).isNone = true ∧ (beisitzerGeeignet225m ⟨2019, 8, 1⟩ true none).isSome = true := by decide
 
-/-- **Ränder:** Ein am letzten Tag des Jahres bestellter Sachverständiger verlängert es noch. Ohne neue Regelung bleibt ein neuer Auftrag `offen`. Ohne Ersatzmitglied der Arbeiterkammer ist die Besetzung unvollständig. Die alten Sätze gelten ab dem 1. August 2010, die Berichtsvergütung für Anträge ab diesem Tag. -/
+/-- **Ränder:** Ein am letzten Tag des Jahres bestellter Sachverständiger verlängert es noch. Ohne neue Regelung bleibt ein neuer Auftrag `offen`. Mehr Beisitzer als gefordert schaden nicht. Die alten Sätze gelten ab dem 1. August 2010, die Berichtsvergütung für Gutachten ab diesem Tag. -/
 theorem raender_225g :
     fortsetzungVerlangbar225g .neu ⟨2025, 3, 10⟩ [⟨⟨2026, 3, 10⟩, some ⟨2026, 3, 20⟩⟩] ⟨2026, 3, 11⟩ = some .nein ∧
     neuerlicheBeauftragung225g .offen .ja true = some .offen ∧
-    besetzungVollstaendig225m 1 true 0 1 = false ∧
+    besetzungVollstaendig225m ⟨1, 1, 3, .ja, 2, 1, 1, 1⟩ true = .ja ∧
     sitzungsverguetung225m ⟨2010, 8, 1⟩ ⟨2010, 8, 1⟩ .uebriges 30 = some 8000 ∧
     sitzungsverguetung225m ⟨2010, 7, 31⟩ ⟨2010, 8, 1⟩ .uebriges 30 = none ∧
     (berichtsverguetung225m ⟨2010, 8, 1⟩ false []).isSome = true := by decide +kernel
