@@ -17,15 +17,15 @@ digraph "Darf ich hier fischen?" {
   "abgabeFehlt" [label="Nicht fischen, bis die\nAbgabe bezahlt ist.", URL="docs/AustrianLawLean/JagdFischerei/Uebersicht.html#AustrianLawLean.JagdFischerei.Uebersicht.fischKarteAb", tooltip="Nicht fischen, bis die Abgabe bezahlt ist.", fillcolor="#f4b6b6", peripheries=2];
   "vorbehalt" [label="Karte, Erlaubnis und\nZahlungsbeleg mitnehmen.\nSchonzeiten und Regeln des\nGewässers beachten.", URL="docs/AustrianLawLean/JagdFischerei/Uebersicht.html#AustrianLawLean.JagdFischerei.Uebersicht.fischKarteAb", tooltip="Karte, Erlaubnis und Zahlungsbeleg mitnehmen. Schonzeiten und Regeln des Gewässers beachten.", fillcolor="#ffe9a8", peripheries=2];
   "kind" -> "aufsicht" [label="ja"];
-  "kind" -> "erlaubnis" [label="nein"];
+  "kind" -> "erlaubnis" [label="nein", weight=20];
   "aufsicht" -> "kindBegleitet" [label="ja"];
   "aufsicht" -> "kindAllein" [label="nein"];
-  "erlaubnis" -> "vbg" [label="ja"];
+  "erlaubnis" -> "vbg" [label="ja", weight=20];
   "erlaubnis" -> "keineErlaubnis" [label="nein"];
   "vbg" -> "vbgEnde" [label="ja"];
-  "vbg" -> "karte" [label="nein"];
-  "karte" -> "abgabe" [label="ja"];
+  "vbg" -> "karte" [label="nein", weight=20];
+  "karte" -> "abgabe" [label="ja", weight=20];
   "karte" -> "gast" [label="nein"];
-  "abgabe" -> "vorbehalt" [label="ja"];
+  "abgabe" -> "vorbehalt" [label="ja", weight=20];
   "abgabe" -> "abgabeFehlt" [label="nein"];
 }

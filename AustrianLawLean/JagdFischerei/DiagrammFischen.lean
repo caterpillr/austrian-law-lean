@@ -186,16 +186,16 @@ def diagramm : Diagramm where
   knoten := kaesten
   kanten :=
     [ { von := "kind", nach := "aufsicht", beschriftung := "ja" },
-      { von := "kind", nach := "erlaubnis", beschriftung := "nein" },
+      { von := "kind", nach := "erlaubnis", beschriftung := "nein", gewicht := 20 },
       { von := "aufsicht", nach := "kindBegleitet", beschriftung := "ja" },
       { von := "aufsicht", nach := "kindAllein", beschriftung := "nein" },
-      { von := "erlaubnis", nach := "vbg", beschriftung := "ja" },
+      { von := "erlaubnis", nach := "vbg", beschriftung := "ja", gewicht := 20 },
       { von := "erlaubnis", nach := "keineErlaubnis", beschriftung := "nein" },
       { von := "vbg", nach := "vbgEnde", beschriftung := "ja" },
-      { von := "vbg", nach := "karte", beschriftung := "nein" },
-      { von := "karte", nach := "abgabe", beschriftung := "ja" },
+      { von := "vbg", nach := "karte", beschriftung := "nein", gewicht := 20 },
+      { von := "karte", nach := "abgabe", beschriftung := "ja", gewicht := 20 },
       { von := "karte", nach := "gast", beschriftung := "nein" },
-      { von := "abgabe", nach := "vorbehalt", beschriftung := "ja" },
+      { von := "abgabe", nach := "vorbehalt", beschriftung := "ja", gewicht := 20 },
       { von := "abgabe", nach := "abgabeFehlt", beschriftung := "nein" } ]
 
 /-- **Satz (Bild und Baum):** Zu jeder Frage führt für ‚ja‘ und ‚nein‘ ein Pfeil zum Teilbaum, mit dem der Prüfer weiterrechnet, und

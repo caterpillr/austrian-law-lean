@@ -93,7 +93,7 @@ Die Fristen laufen ab dem Tag, an dem Sie den Schaden bemerkt haben. Wer zu spä
   bleibt dort nur der allgemeine Schadenersatz nach dem ABGB.
 * **Geschützte Tiere:** Schäden durch ganzjährig geschontes Wild ersetzt der Jagdberechtigte in Burgenland, Kärnten, Oberösterreich,
   der Steiermark und Tirol nicht. In Salzburg kann das Land sie zahlen.
-* **Nur ein Teil:** Burgenland ersetzt 90 %, nahe bewohnten Gebäuden 50 %, höchstens 30 € je Hektar. Vorarlberg nur Schalenwild am
+* **Nur ein Teil:** Burgenland ersetzt 90 %, nahe bewohnten Gebäuden 50 %, insgesamt höchstens 30 € je Hektar des Jagdgebiets und Jahr. Vorarlberg nur Schalenwild am
   Bewuchs sowie Hasen und Dachse an Feldfrüchten. Wien nur bestimmte Arten. Salzburg nicht Schäden durch Beutegreifer.
 * **Nur aus Überzeugung** sehen die Jagdgesetze keine Jagdfreistellung vor. Der Verfassungsgerichtshof hat das für Kärnten
   (G 7/2016) und Niederösterreich (E 2446/2015) nicht beanstandet; die Beschwerde gegen das Oberösterreichische Jagdgesetz 1964 hat er

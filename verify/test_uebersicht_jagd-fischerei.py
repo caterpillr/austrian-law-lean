@@ -20,7 +20,7 @@ KOEPFE = ["| Land | Karte und Nachweis |", "| Land | Prüfung | Mindestalter |",
 # SHA-256 (10 Stellen) je Tabellenzeile (vier Tabellen mal neun Länder, in Seitenreihenfolge).
 SOLL_ZEILEN: list[str] = ["c7bfe00d16", "3b0ad65dbd", "375df908cf", "de827c5981", "50883f1cd1", "de4db60c51", "64ddfadf07", "95c2a91603", "e4428a15c4", "97cc60a9ce", "6275384d00", "7ea754f5ee", "993ef2625e", "414b595b56", "11dcc3cf5c", "5279321442", "fa173721a1", "b980b956c5", "d54a3ac4b6", "ecee3279a1", "b1ac96d4cf", "7eab5ac64f", "f2a1255218", "67a2a44ae2", "651c1a32c2", "260a065592", "a34a0e0701", "1fa92144a7", "0a62875b74", "fd9f45251e", "924da34e04", "85dc07d547", "4ac16ff7fa", "1ccf6a06d4", "fe11a92db6", "115f4d2259"]
 # SHA-256 des Textes außerhalb der Tabellen (Einleitung, Hinweise, Verweise, Links zu den Schonzeiten).
-SOLL_REST = "71ed04a48b"
+SOLL_REST = "ac12dd3d32"
 
 WORTE_TAGE = {1: ("1 Tag", "24 Stunden"), 3: ("3 Tage", "3 oder"), 7: ("1 Woche", "1 oder", "2 Wochen"), 14: ("2 Wochen", "14 Tage"),
               21: ("21 Tage",), 28: ("4 Wochen",), 30: ("30 Tage",)}
