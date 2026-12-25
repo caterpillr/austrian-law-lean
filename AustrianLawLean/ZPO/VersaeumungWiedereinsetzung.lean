@@ -1,5 +1,6 @@
 import AustrianLawLean.ZPO.FristenTagsatzungenGemeinsam
 import AustrianLawLean.ZPO.Bevollmaechtigte34
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Versäumung und Wiedereinsetzung in den vorigen Stand (§§ 144 bis 150, 152 bis 154 ZPO)
@@ -164,6 +165,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 144 bis 150, 152 bis 154 ZPO, OGH RS0036149, RS0036692, RS0107387 | `ausschluss_beispiele`, `wiedereinsetzung_beispiele`, `frist_beispiele`, `aufhebung_lesarten_weichen_ab`, `rechtsmittel_lesarten_weichen_ab`, `kostenersatz_ausgang_unerheblich`
 
 namespace AustrianLawLean.ZPO.VersaeumungWiedereinsetzung
+
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle
@@ -352,10 +355,12 @@ def zurueckweisungWegenUnzustaendigkeit : Einlangen → Ausgang
 /-- Das Ende der Frist von vierzehn Tagen für den Antrag (Abs 2), die mit dem Tage beginnt, an dem das Hindernis weggefallen ist: Der Tag des Wegfalls zählt nach
     § 125 Abs 1 nicht mit, das Ende liegt 14 Tage danach, nach § 126 Abs 2 verschoben (`Bevollmaechtigte34.tagesfristEnde`, `Regel.zpo126`). Ob der Wegfalltag mitzählt
     (dann 13 Tage), ist nur eine Wortlautfrage, ein Rechtssatz dazu ist nicht belegt; das Modell rechnet sie nicht.
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     * @key p148/abs2/satz1
     * @key p148/abs2/satz2 -/
 def wiedereinsetzungsfristEnde (k : Fristkalender) (wegfall : Tag) : Tag :=
-  tagesfristEnde k wegfall 14
+  letzterTag (fun a => tagesfristEnde k a 14) wegfall
 
 /-- Die Frist kann nicht verlängert werden: Ein Verlängerungsantrag ist ausgeschlossen (`ausgeschlossen`), sonst regelt Satz 2 nichts.
     * @key p148/abs2/satz2 -/
@@ -630,8 +635,9 @@ theorem frist_beispiele :
     wiedereinsetzungsfristEnde (argKalender .offen) (tagNr 2026 12 8) = tagNr 2026 12 22 := by
   decide +kernel
 
-/-- Der Baustein ist der gemeinsame: die Frist ist `tagesfristEnde` mit 14 Tagen (§ 125 Abs 1, § 126 Abs 2). -/
-theorem frist_ist_tagesfrist (k : Fristkalender) (w : Tag) : wiedereinsetzungsfristEnde k w = tagesfristEnde k w 14 := rfl
+/-- Der Baustein ist der gemeinsame: die Frist ist `tagesfristEnde` mit 14 Tagen (§ 125 Abs 1, § 126 Abs 2), mit dem Neubeginn nach § 1 1. COVID-19-JuBG. -/
+theorem frist_ist_tagesfrist (k : Fristkalender) (w : Tag) :
+    wiedereinsetzungsfristEnde k w = letzterTag (fun a => tagesfristEnde k a 14) w := rfl
 
 /-- Grenzfälle der Rechtzeitigkeit am Beispiel des 8. 12. 2026 als Wegfall (Ende 22. 12.): bis dahin rechtzeitig, danach nicht; ohne Einlangen beim richtigen Gericht offen;
     bestimmt das Gesetz etwas anderes, regelt Abs 2 nichts. -/

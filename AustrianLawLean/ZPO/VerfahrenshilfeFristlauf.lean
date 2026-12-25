@@ -1,6 +1,7 @@
 import AustrianLawLean.ZPO.Prozessfaehigkeit
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.ZPO.Bevollmaechtigte34
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Verfahrenshilfe und Fristlauf (§ 73 ZPO)
@@ -81,6 +82,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: § 73 ZPO, OGH RS0123515, RS0123690 | `fristbeginn_nie_vor_ereignis`, `frist_ende_sonntag`, `unzulaessig_wortlaut_und_rechtsprechung`, `nach_bestellung_wortlaut_und_rechtsprechung`
 
 namespace AustrianLawLean.ZPO.VerfahrenshilfeFristlauf
+
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle
@@ -183,9 +186,11 @@ def zustellungDesBescheids (durchGericht : Bool) : Ausgang :=
 /-- Ist eine Handlung am Tag `eingang` noch rechtzeitig, wenn die Frist am Tag `ereignis` begann und `tage` Tage dauert? Das Ende rechnet der Baustein
     `Bevollmaechtigte34.tagesfristEnde` (Ereignis plus `tage` Tage, der Ereignistag zählt nicht mit; bei Ende an einem Samstag, Sonntag, Feiertag oder
     Karfreitag der nächste andere Tag, `Regel.zpo126`). Diese Prüfung verwenden auch die anderen Module dieses Pakets.
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     @key p73/abs2/satz1 (Fristende) -/
 def rechtzeitig (k : Fristkalender) (ereignis : Tag) (tage : Nat) (eingang : Tag) : Bool :=
-  decide (eingang ≤ AustrianLawLean.ZPO.Bevollmaechtigte34.tagesfristEnde k ereignis tage)
+  decide (eingang ≤ letzterTag (fun a => AustrianLawLean.ZPO.Bevollmaechtigte34.tagesfristEnde k a tage) ereignis)
 
 /-- Die Frist beginnt nach § 85 Abs 2 Satz 3 mit dem Ereignis (nicht „frühestens“): aus `fruehestensAn` wird `mit`; die übrigen Ausgänge bleiben. -/
 def Fristbeginn.alsBeginnMit : Fristbeginn → Fristbeginn
@@ -311,5 +316,10 @@ theorem unterbrechungNachRechtsprechung_monoton_frueher (f : Frist) (a b : Bool)
 theorem beginn_mit_beispiele :
     (Fristbeginn.fruehestensAn 5).alsBeginnMit = .mit 5 ∧ Fristbeginn.nochNichtBestimmt.alsBeginnMit = .nochNichtBestimmt ∧
     Fristbeginn.nichtGeregelt.alsBeginnMit = .nichtGeregelt := by decide
+
+/-- **Frühjahr 2020:** 14 Tage ab 9. 3.: am 15. 5. rechtzeitig, am 16. 5. nicht. -/
+theorem rechtzeitig_fruehjahr2020 :
+    rechtzeitig (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 9) 14 (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) = true ∧
+    rechtzeitig (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 9) 14 (AustrianLawLean.AVG.Fristen.tagNr 2020 5 16) = false := by decide +kernel
 
 end AustrianLawLean.ZPO.VerfahrenshilfeFristlauf

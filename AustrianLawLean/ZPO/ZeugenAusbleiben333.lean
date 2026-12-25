@@ -6,6 +6,7 @@ import AustrianLawLean.ZPO.Strafen220
 import AustrianLawLean.ZPO.Beweisaufnahme276
 import AustrianLawLean.ZPO.ZeugnisVerweigerung320
 import AustrianLawLean.ZPO.Parteienvortraege176
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Folgen des Ausbleibens, Fristen zur Vernehmung und Beeidigung des Zeugen (§§ 333 bis 338 ZPO)
@@ -119,6 +120,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.ZPO.ZeugenAusbleiben333
 
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
+
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
@@ -192,9 +195,10 @@ inductive Kostenanlass where
   | sonstiger
   deriving DecidableEq, Repr
 
-/-- Das Ende der Frist für den Antrag auf Feststellung der Kosten: vierzehn Tage nach Rechtskraft des Beschlusses, mit der Verschiebung nach § 126 Abs 2 (`tagesfristEnde`). -/
+/-- Das Ende der Frist für den Antrag auf Feststellung der Kosten: vierzehn Tage nach Rechtskraft des Beschlusses, mit der Verschiebung nach § 126 Abs 2 (`tagesfristEnde`). War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1 -/
 def kostenfeststellungFristEnde (k : Fristkalender) (rechtskraftDesBeschlusses : Tag) : Tag :=
-  tagesfristEnde k rechtskraftDesBeschlusses 14
+  letzterTag (fun a => tagesfristEnde k a 14) rechtskraftDesBeschlusses
 
 /-- Ist der Antrag auf Feststellung der Kosten zulässig? Nein (`ausgeschlossen`, „bei sonstigem Ausschlusse“), wenn er nach Ablauf der vierzehn Tage gestellt wird; rechtzeitig und mit dem Kostenverzeichnis ja (`besteht`); rechtzeitig ohne Kostenverzeichnis offen (der Text sagt nicht, was dann gilt). Nur für die Fälle der §§ 326 und 333; sonst regelt § 334 nichts (`nichtGeregelt`).
     * @key p334/t1/satz1

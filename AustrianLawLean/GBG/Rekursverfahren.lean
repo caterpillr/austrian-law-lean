@@ -2,6 +2,7 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.GBG.Grundbuchsfristen
 import AustrianLawLean.GBG.Loeschungsklage
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Rekurs gegen Grundbuchsbeschlüsse: Form, Frist, Vorlage (GBG §§ 122 bis 124)
@@ -72,6 +73,7 @@ VwGH zu § 122:
 
 ## Befunde
 
+* **Befund:** Die Rekursfrist im Grundbuch, die im Frühjahr 2020 noch lief, begann am 1. Mai neu; bei Zustellung im Inland endete sie dann Anfang Juni (`rekursfrist123_fruehjahr2020`).
 * **Fristlänge nach Zustellort (`rekursTage123_beispiele`):** 30, 60 oder 90 Tage; Island und die Färöer zählen wie außereuropäisches Ausland.
 * **Keine Zustellung, keine Frist (`rekursRechtzeitig123_beispiele`):** Ohne Zustellung an die zu verständigende Person läuft die Frist nicht.
 
@@ -83,6 +85,8 @@ VwGH zu § 122:
   gilt § 203 Abs 8 AußStrG: Datum der Entscheidung erster Instanz. Übergang 2009: BGBl. I Nr. 52/2009, Art. 16 Abs 1 (in Kraft am 1. Juli 2009).
 
 ## Mutationstest
+
+Nachlauf 25. Dezember 2026 (Fristen im Frühjahr 2020, nur die geänderten Definitionen, `-j 1`): `rekursfristEnde123`, `klagerecht63MitZustellung`: 16 Mutanten, 12 gültig, 7 getötet, 5 überlebt, 4 ungültig. Die Überlebenden sind gleichwertig: drei Verschiebungen der Jahresgrenze 2000 (vor 2020 ist nichts unterbrochen) und zweimal die Wertung zum Karfreitag bei `zpo126`.
 
 Nach den Review-Befunden mit `tools/mutiere.py -j 1`, nur die geänderten Definitionen: `anfechtungZulaessig122`, 5 Mutanten, 5 gültig, 5 getötet, 0 überlebt.
 
@@ -98,6 +102,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.GBG.Rekursverfahren
 
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (unterbrochen)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.GBG.Grundbuchsfristen (neuesRecht tageSpaeter fristGB)
@@ -122,8 +127,15 @@ def rekursTage123 : Zustellort123 → Nat
   | .aussereuropaeischesAusland => 90
 
 /-- § 123 Abs 1: Der letzte Tag der Frist: der Zustellungstag zählt nicht (§ 81 Abs 1); ein freier Endtag rückt erst in `rekursRechtzeitig123`.
-    @key 10001941/p123/abs1 -/
-def rekursfristEnde123 (ort : Zustellort123) (zustellung : Datum) : Datum := tageSpaeter zustellung (rekursTage123 ort)
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    @key 10001941/p123/abs1
+    @key 20011087/p1/abs1 -/
+def rekursfristEnde123 (ort : Zustellort123) (zustellung : Datum) : Datum :=
+  let ende := tageSpaeter zustellung (rekursTage123 ort)
+  if 2000 ≤ zustellung.jahr &&
+      unterbrochen zustellung.toTag (AustrianLawLean.Grundlagen.Fristende.Regel.zpo126.verschiebe (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) false ende.toTag)
+  then tageSpaeter ⟨2020, 5, 1⟩ (rekursTage123 ort)
+  else ende
 
 /-- Wessen Frist läuft. -/
 inductive Fristlauf123 where
@@ -166,10 +178,11 @@ def verspaeteterRekurs123 : Wertung → Verspaetung123
   | .offen => .offen
 
 /-- §§ 63, 64 mit der gerechneten Rekursfrist: wie `GBG.Loeschungsklage.klagerecht63`, das Fristende aus Zustellort und Zustellung.
+    Hier steht die Frist ohne den Neubeginn des § 1 1. COVID-19-JuBG: Anmerkungsgesuch und Klage sind erst zu erheben (§ 2, Hemmung), die nicht gerechnet ist; für das Frühjahr 2020 ist ‚erloschen‘ daher zu früh.
     @key 10001941/p63/abs2 -/
 def klagerecht63MitZustellung (erworbenVorStreitanmerkung verstaendigt : Bool) (ort : Zustellort123) (zustellung : Datum) (anmerkungsgesuch : Option Datum)
     (ansuchenDerEinverleibung klage : Datum) (guterGlaube : Wertung) : Klagerecht :=
-  klagerecht63 erworbenVorStreitanmerkung verstaendigt (rekursfristEnde123 ort zustellung) anmerkungsgesuch ansuchenDerEinverleibung klage guterGlaube
+  klagerecht63 erworbenVorStreitanmerkung verstaendigt (tageSpaeter zustellung (rekursTage123 ort)) anmerkungsgesuch ansuchenDerEinverleibung klage guterGlaube
 
 /-! ## § 122 -/
 
@@ -285,7 +298,7 @@ theorem verspaeteterRekurs123_beispiele :
 
 /-- §§ 63 und 64 mit der Rekursfrist: Das errechnete Ende ist das, das `klagerecht63` erhält. -/
 theorem klagerecht63MitZustellung_ende (e v : Bool) (ort : Zustellort123) (z : Datum) (a : Option Datum) (s k : Datum) (g : Wertung) :
-    klagerecht63MitZustellung e v ort z a s k g = klagerecht63 e v (rekursfristEnde123 ort z) a s k g := rfl
+    klagerecht63MitZustellung e v ort z a s k g = klagerecht63 e v (tageSpaeter z (rekursTage123 ort)) a s k g := rfl
 
 /-- § 122 Abs 1: nur der Rekurs; der Abänderungsantrag seit 2005 ausdrücklich nicht. -/
 theorem anfechtung122_beispiele :
@@ -305,5 +318,15 @@ theorem vorlage124_beispiele :
     vorlage124 .ja false = .zweiteInstanzZurEntscheidung ∧ vorlage124 .ja true = .dritteInstanz ∧ vorlage124 .nein false = .keine ∧
       vorlage124 .offen true = .offen ∧ verstaendigungVonVorlage124 true true = .nein ∧ verstaendigungVonVorlage124 false true = .ja ∧
       verstaendigungVonVorlage124 false false = .offen ∧ beantwortung124 ⟨2005, 1, 1⟩ = .nein ∧ beantwortung124 ⟨2004, 12, 31⟩ = .offen := by decide
+
+/-- **Frühjahr 2020:** Zustellung am 19. 2.: 30 Tage enden am 20. 3. (abgelaufen). Am 20. 2.: rechnerisch Samstag, 21. 3., also noch offen: neu ab 1. 5., rechnerisch Pfingstsonntag, 31. 5., rechtzeitig noch am 2. 6. Zustellung am 1. 5.: gewöhnlich 31. 5. -/
+theorem rekursfrist123_fruehjahr2020 :
+    rekursfristEnde123 .inland ⟨2020, 2, 19⟩ = ⟨2020, 3, 20⟩ ∧
+    rekursfristEnde123 .inland ⟨2020, 2, 20⟩ = ⟨2020, 5, 31⟩ ∧
+    rekursfristEnde123 .inland ⟨2020, 4, 30⟩ = ⟨2020, 5, 31⟩ ∧
+    rekursfristEnde123 .inland ⟨2020, 5, 2⟩ = ⟨2020, 6, 1⟩ ∧
+    rekursRechtzeitig123 (.eigeneZustellung .inland (some ⟨2020, 3, 2⟩)) ⟨2020, 6, 2⟩ false false = .ja ∧
+    rekursRechtzeitig123 (.eigeneZustellung .inland (some ⟨2020, 3, 2⟩)) ⟨2020, 6, 3⟩ false false = .nein ∧
+    klagerecht63MitZustellung true true .inland ⟨2020, 3, 2⟩ (some ⟨2020, 6, 2⟩) ⟨2000, 1, 1⟩ ⟨2020, 6, 2⟩ .ja = .erloschen := by decide +kernel
 
 end AustrianLawLean.GBG.Rekursverfahren

@@ -3,6 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.ZPO.Kosten
 import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.ZPO.Prozessfaehigkeit
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Kostenentscheidung: Verspätung, Rechtsmittel, Aufhebung, Vorbehalt, Betrag, Kostenverzeichnis (§§ 48, 50 bis 54 ZPO)
@@ -133,6 +134,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 48, 50, 51, 52, 53, 54 ZPO (Kostenentscheidung: Umfang, Vorbehalt, Einwendungsfrist, Ergänzungsfrist) | `kostenentscheidung_beispiele`
 
 namespace AustrianLawLean.ZPO.Kostenentscheidung48
+
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -447,9 +450,11 @@ def ersatzanspruchNach54 (w : Weg54) (uebergabe : Tag) : Option Bool :=
 /-- **§ 54 Abs 1a Satz 1 und 2:** Das am Schluss der mündlichen Streitverhandlung erster Instanz übergebene Kostenverzeichnis ist
 gleichzeitig dem Gegner auszuhändigen; dieser kann binnen einer Notfrist von 14 Tagen Stellung nehmen. Letzter Tag der Frist nach
 § 125 Abs 1 und § 126 Abs 2.
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
 @key p54/abs1a/satz1
 @key p54/abs1a/satz2 -/
-def einwendungsfristEnde (k : Fristkalender) (aushaendigung : Tag) : Tag := tagesfristEnde k aushaendigung 14
+def einwendungsfristEnde (k : Fristkalender) (aushaendigung : Tag) : Tag := letzterTag (fun a => tagesfristEnde k a 14) aushaendigung
 
 /-- Ist die Stellungnahme zum Kostenverzeichnis am Tag `eingang` rechtzeitig? -/
 def stellungnahmeRechtzeitig (k : Fristkalender) (aushaendigung eingang : Tag) : Bool :=
@@ -494,8 +499,10 @@ def fristbeginn54 (entstehen : Tag) (zahlungspflichtGlaeubigerNichtBevollmaechti
 
 /-- **§ 54 Abs 2 Satz 3:** Der Antrag auf Ergänzung ist binnen einer Notfrist von vier Wochen zu stellen: Letzter Tag nach § 125 Abs 2
 (28 Tage) und § 126 Abs 2.
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
 @key p54/abs2/satz3 -/
-def ergaenzungsfristEnde (k : Fristkalender) (beginn : Tag) : Tag := tagesfristEnde k beginn 28
+def ergaenzungsfristEnde (k : Fristkalender) (beginn : Tag) : Tag := letzterTag (fun a => tagesfristEnde k a 28) beginn
 
 /-- **§ 54 Abs 2 Satz 1:** Entstehen nach dem Zeitpunkt des Abs 1 weitere Kosten, deren Ersatz die Partei verlangen kann, kann sie die
 Ergänzung der Entscheidung beantragen (rechtzeitig: bis zum letzten Tag der Frist).
@@ -664,8 +671,8 @@ theorem ergaenzungsfrist_beispiele :
 
 /-- § 54 Abs 2 Satz 3: Die Verschiebung macht die Frist nie kürzer. -/
 theorem ergaenzungsfrist_nie_kuerzer (k : Fristkalender) (b : Tag) : b + 28 ≤ ergaenzungsfristEnde k b := by
-  unfold ergaenzungsfristEnde tagesfristEnde
-  exact AustrianLawLean.Grundlagen.Fristende.verschiebe_nie_frueher _ _ _ _
+  exact AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020.letzterTag_nie_frueher _ b 28
+    (fun a => AustrianLawLean.Grundlagen.Fristende.verschiebe_nie_frueher _ _ _ _)
 
 /-- § 54 Abs 2 Satz 4. -/
 theorem entscheider_beispiele :

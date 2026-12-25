@@ -3,6 +3,7 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.ZPO.Prozessfaehigkeit
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Sicherheitsleistung und Kaution des ausländischen Klägers (§§ 56 bis 61 ZPO)
@@ -127,6 +128,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 56 bis 61 ZPO, OGH RS0036088, RS0036040, RS0143728 (Sicherheitsleistung, Kaution des ausländischen Klägers, Erlagsfrist) | `sicherheit_beispiele`, `folge60_beispiele`, `frist_ende_verschoben`
 
 namespace AustrianLawLean.ZPO.Sicherheitsleistung56
+
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -363,8 +366,10 @@ structure Stand60 where
   beschlussZuruecknahme : Option Tag
   deriving DecidableEq, Repr
 
-/-- Das Ende der vom Gericht bestimmten Frist (§ 125 Abs 1, § 126 Abs 2). -/
-def fristEnde60 (k : Fristkalender) (s : Stand60) : Tag := tagesfristEnde k s.zustellung s.fristTage
+/-- Das Ende der vom Gericht bestimmten Frist (§ 125 Abs 1, § 126 Abs 2). War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1 -/
+def fristEnde60 (k : Fristkalender) (s : Stand60) : Tag :=
+  letzterTag (fun a => tagesfristEnde k a s.fristTage) s.zustellung
 
 /-- Wurde bis zum Tag `grenze` erlegt oder um die Eidestagsatzung angesucht? -/
 def erfuelltBis (s : Stand60) (grenze : Tag) : Bool :=

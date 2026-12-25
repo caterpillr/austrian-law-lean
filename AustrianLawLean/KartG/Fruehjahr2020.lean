@@ -1,4 +1,5 @@
 import AustrianLawLean.AHG.Haftung
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 import AustrianLawLean.ZPO.UebergangRegel
 
 /-!
@@ -10,7 +11,7 @@ Fassung: RIS, Fassung vom 1. Mai 2020, CC BY 4.0. 1. COVID-19-Justiz-Begleitgese
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-Das Modul enthält nur, was mehrere Module des KartG brauchen: ob eine Frist neu beginnt (`beginntNeu`) und ab welchem Tag (`ersterMai2020`). Die Fristen selbst rechnen `KartG.Pruefverfahren` und `KartG.Gerichtsverfahren`. Die Hemmung nach § 2 des Gesetzes rechnet `AHG.Haftung.covidTage`.
+Das Modul enthält nur, was mehrere Module des KartG brauchen: ob eine Frist neu beginnt (`beginntNeu`, dieselbe Regel wie `Grundlagen.GerichtsfristFruehjahr2020.unterbrochen`) und ab welchem Tag (`ersterMai2020`). Die Fristen selbst rechnen `KartG.Pruefverfahren` und `KartG.Gerichtsverfahren`. Die Hemmung nach § 2 des Gesetzes rechnet `AHG.Haftung.covidTage`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -21,10 +22,10 @@ namespace AustrianLawLean.KartG.Fruehjahr2020
 
 open AustrianLawLean.AVG.Fristen
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
-open AustrianLawLean.AHG.Haftung (covidVon covidBis)
+open AustrianLawLean.AHG.Haftung (covidBis)
 
 /-- § 1 Abs 1 und § 6 1. COVID-19-JuBG: Beginnt eine Frist neu, die am Tag `ab` ausgelöst wurde und am Tag `ende` geendet hätte? Nur wenn sie am 22. März 2020 noch lief und spätestens am 30. April 2020 ausgelöst wurde. -/
-def beginntNeu (ab ende : Tag) : Bool := decide (ab ≤ covidBis) && decide (covidVon ≤ ende)
+def beginntNeu (ab ende : Tag) : Bool := AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020.unterbrochen ab ende
 
 /-- Der Tag, von dem an eine unterbrochene Frist neu zählt. -/
 def ersterMai2020 : KalenderTag := kt 2020 5 1

@@ -4,6 +4,7 @@ import AustrianLawLean.ZPO.Prozessfaehigkeit
 import AustrianLawLean.ZPO.Urteilsberichtigung419
 import AustrianLawLean.ZPO.Urteilsinhalt404
 import AustrianLawLean.AussStrG.Fristen
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Beschlüsse im Außerstreitverfahren (§§ 36 bis 41 AußStrG)
@@ -90,6 +91,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 36 bis 41 AußStrG, OGH RS0142804 (Beschlüsse: Form, Leistungsfrist, Ausfertigung, Bindung, Berichtigung) | `ausstr_antragsbindung`, `ausstr_begruendung_entbehrlich`, `ergaenzungsfrist41_wie_zpo`
 
 namespace AustrianLawLean.AussStrG.Beschluesse
+
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -275,8 +278,11 @@ def gerichtGebunden (verkuendetAm zurAusfertigungAbgegebenAm : Option Tag) (verf
 def berichtigung41 (f : Fehlerart419) (offenbar : Wertung) : Ausgang := berichtigungMoeglich f offenbar
 
 /-- **§ 41 mit § 423 Abs 2 ZPO sinngemäß:** Letzter Tag für den Ergänzungsantrag, vierzehn Tage ab Zustellung, berechnet nach § 23 (ohne Hemmung).
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     * @key 20003047/p41/t1 -/
-def ergaenzungsfrist41 (k : Fristkalender) (zustellung : Tag) : Tag := AustrianLawLean.AussStrG.Fristen.tagesfrist23 k zustellung 14
+def ergaenzungsfrist41 (k : Fristkalender) (zustellung : Tag) : Tag :=
+  letzterTag (fun a => AustrianLawLean.AussStrG.Fristen.tagesfrist23 k a 14) zustellung
 
 theorem ausstr_form_beispiele :
     formZulaessig 0 .schriftlich = .besteht ∧ formZulaessig 1 .muendlich = .besteht ∧ formZulaessig 0 .muendlich = .nichtGeregelt := by decide

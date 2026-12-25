@@ -1,5 +1,6 @@
 import AustrianLawLean.ZPO.Prozessfaehigkeit
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Mangel der Prozessfähigkeit, Prozesskurator und Kosten (§§ 6 bis 10 ZPO)
@@ -96,6 +97,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.ZPO.Prozessfaehigkeitsmangel
 
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
+
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle
 open AustrianLawLean.Grundlagen.Fristende
@@ -108,9 +111,11 @@ open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
     ZPO), fällt das Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag, endet die Frist am nächsten Tag, der keiner davon ist
     (§ 126 Abs 2 ZPO, `Regel.zpo126` aus `Grundlagen.Fristende`; die ZPO-Regel kennt den Karfreitag ausdrücklich, die Annahme zur Notifikation
     nach dem Europäischen Fristenübereinkommen spielt keine Rolle).
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     @key p6/abs2/satz1 (Frist) -/
 def gerichtlicheFristEnde (k : Fristkalender) (zustellung : Tag) (tage : Nat) : Tag :=
-  Regel.zpo126.verschiebe k false (zustellung + tage)
+  letzterTag (fun a => Regel.zpo126.verschiebe k false (a + tage)) zustellung
 
 /-- Der Karfreitag-Parameter von `verschiebe` ist für `Regel.zpo126` ohne Einfluss (`Regel.frei`, Fall `zpo126`, liest ihn nicht): § 126 Abs 2 ZPO
     nennt den Karfreitag ausdrücklich. Das Fristende hängt deshalb nicht von der Wertung zur Karfreitag-Notifikation ab. -/

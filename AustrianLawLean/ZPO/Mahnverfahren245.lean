@@ -1,6 +1,7 @@
 import AustrianLawLean.ZPO.Verfahrensgang
 import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.ZPO.Strafen220
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Mahnverfahren: Erschleichen, Zahlungsbefehl, Einspruch und Automation (§§ 245 bis 251 ZPO)
@@ -98,6 +99,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 245 bis 251 ZPO, Gericht zweiter Instanz RKR0000208, RW0000374, RS0126660, RS0121468 | `mutwillensstrafe_beispiele`, `zahlungsbefehl_beispiele`, `ausser_kraft_beispiele`, `einspruch_frist_beispiele`
 
 namespace AustrianLawLean.ZPO.Mahnverfahren245
+
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle
@@ -286,9 +289,11 @@ def kostenrekursZulaessig (zahlungsbefehlAusserKraftDurchEinspruch : Bool) : Aus
 /-! ## Einspruch (§ 249) -/
 
 /-- Das Ende der Einspruchsfrist: vier Wochen (28 Tage, `einspruchsfristVorgeschrieben`) ab der Zustellung (§ 246 Z 2, § 248 Abs 2); der Zustellungstag zählt nicht mit, fällt das rechnerische Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag, endet die Frist am nächsten anderen Tag (`tagesfristEnde`, § 125 Abs 1, § 126 Abs 2).
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     * @key p249/abs1/satz1 -/
 def einspruchFristEnde (k : Fristkalender) (zustellung : Tag) : Tag :=
-  tagesfristEnde k zustellung einspruchsfristVorgeschrieben
+  letzterTag (fun a => tagesfristEnde k a einspruchsfristVorgeschrieben) zustellung
 
 /-- Ist der Einspruch rechtzeitig? Er ist bis zum Ende der Frist (`einspruchFristEnde`) einschließlich dieses Tages zu erheben, nicht vor der Zustellung.
     * @key p249/abs1/satz1 -/
@@ -517,5 +522,13 @@ theorem klageersatz_beispiele :
 theorem formblattBeizuschliessen_beispiele :
     formblattBeizuschliessen true = .besteht ∧ formblattBeizuschliessen false = .nichtGeregelt := by
   decide
+
+/-- **Frühjahr 2020, Einspruchsfrist (vier Wochen):** Zustellung 21. 2.: 20. 3. (abgelaufen); 22. 2. (Ende wäre 23. 3.), 30. 4. und 1. 5.: 29. 5.; 3. 5.: 31. 5. ist Pfingstsonntag, der 1. 6. Pfingstmontag, also 2. 6. -/
+theorem einspruchfrist248_fruehjahr2020 :
+    einspruchFristEnde (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 2 21) = (AustrianLawLean.AVG.Fristen.tagNr 2020 3 20) ∧
+    einspruchFristEnde (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 2 22) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 29) ∧
+    einspruchFristEnde (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 4 30) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 29) ∧
+    einspruchFristEnde (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 5 1) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 29) ∧
+    einspruchFristEnde (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 5 3) = (AustrianLawLean.AVG.Fristen.tagNr 2020 6 2) := by decide +kernel
 
 end AustrianLawLean.ZPO.Mahnverfahren245

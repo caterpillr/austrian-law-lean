@@ -152,6 +152,8 @@ Sätze ohne brechenden Mutanten: `verschulden531_unerheblich` (`rfl`-Satz zur Un
 
 Nicht abgebildet sind die Einzelheiten der Beweismittel im Abstammungsverfahren (RS0044452, RS0044476, RS0048363), die Beweislast für fehlendes Verschulden (RS0044633, RS0044591), die Einbringungsstelle und der Rechtsmittelzug im Verfahren über die Klage (RS0045877, RS0116279, RS0044552, RS0044087) und die Auslegung von Klagen nach ihrem Inhalt (RS0048354, RS0121347).
 
+**Frühjahr 2020:** Die Klagefrist war nach § 2 1. COVID-19-JuBG gehemmt (22. März bis 30. April 2020 nicht eingerechnet); das ist nicht gerechnet, die Antwort ‚verspätet‘ für 2020 also zu früh.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 

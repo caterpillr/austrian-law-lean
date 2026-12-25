@@ -3,6 +3,7 @@ import AustrianLawLean.EO.Rekurs65
 import AustrianLawLean.ZPO.Revisionsrekurs526
 import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.AussStrG.Vertretung
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Rekurs im Verfahren über einstweilige Verfügungen (§ 402 EO)
@@ -132,6 +133,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 402 (124 Treffer). Gelesen 
 
 ## Befunde
 
+* **Befund:** Ein im Frühjahr 2020 offener Rekurs gegen eine einstweilige Verfügung konnte die 14 Tage ab 1. Mai neu nutzen (`rekursfrist402_fruehjahr2020`).
 * Die Rekursfrist stimmt für jede Eingabe mit `rekursRechtzeitig65` nach Wortlaut für einen anderen Beschluss überein (`rekursRechtzeitig402_wie65`).
 * Die Abweisung ohne Einvernehmung des Gegners bleibt einseitig (`zweiseitig402_abs2`).
 * Ist die Abweisung ohne Einvernehmung bestätigt, ist der Revisionsrekurs ausgeschlossen, gleich welche Sicht; nach der Rechtsprechung auch bei Zurückweisung aus formellen Gründen (`revisionsrekurs402_abs2`).
@@ -142,6 +144,8 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 402 (124 Treffer). Gelesen 
 **Annahmen:** Die Besitzstörung im Fenster des § 528 Abs 3a ZPO wird mit dem Datum der Klage geprüft. Ein anderer Revisionsrekursausschluss als § 528 Abs 2 Z 2 und Z 6 ZPO ist hier nicht gerechnet.
 
 ## Mutationstest
+
+Nachlauf 25. Dezember 2026 (Fristen im Frühjahr 2020, nur die geänderten Definitionen, `-j 1`): `rekursfristEnde402`: 3 Mutanten, 2 gültig, 2 getötet, 0 überlebt, 1 ungültig.
 
 Lauf am 22. Dezember 2026 (`-j 1`, Verzeichnis `~/scratch/mut/eo/Verfuegungsrekurs402/`): 60 Mutanten, 54 gültig, 49 getötet, 5 überlebt, 6 ungültig (Typfehler in der Definition). Die fünf Überlebenden sind gleichwertig: zweimal in `zweiseitig402` die Wertung an `zweiseitig65` mit einem anderen Gegenstand, die dort nicht gelesen wird; in `rekursfristEnde402` die Vertauschung von Ereignis und Tagen (Summe); in `rekursRechtzeitig402` das Rechtsmittel `revisionsrekurs` statt `rekurs`, das ohne Hemmung nichts ändert; in `rekursZulaessig402` die Vertauschung von Beschwer und Rechtsschutzinteresse, die nur in einem ‚und‘ stehen. Ein Überlebender (15 statt 14 Tage) wurde durch `rekursfristEnde402_vierzehn` getötet. Ohne brechenden Werkzeug-Mutanten waren `revisionsrekurs402_besitzstoerung` und `rekursZulaessig402_beispiele`; dafür und für `beantwortungRechtzeitig402` drei Handmutanten, dazu zwei für `unterschrift402`, alle getötet.
 
@@ -158,6 +162,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.EO.Verfuegungsrekurs402
 
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 open AustrianLawLean.AVG.Fristen (Tag)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -264,9 +269,11 @@ def revisionsrekurs402 (s : Sicht5b) (g : Gegenstand402) (rek : Rekurrent402) (g
 /-! ## Frist (Abs 3) -/
 
 /-- **§ 402 Abs 3:** Der letzte Tag der Frist für den Rekurs: vierzehn Tage ab der Zustellung, mit der Verschiebung nach § 126 Abs 2 ZPO.
-    * @key 10001700/p402/abs3 -/
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 10001700/p402/abs3
+    * @key 20011087/p1/abs1 -/
 def rekursfristEnde402 (k : Fristkalender) (zustellung : KalenderTag) : Tag :=
-  tagesfristEnde k zustellung.val.toTag 14
+  letzterTag (fun a => tagesfristEnde k a 14) zustellung.val.toTag
 
 /-- **§ 402 Abs 3:** Ist der Rekurs rechtzeitig? Vierzehn Tage, ohne Hemmung nach § 222 ZPO, mit dem Antrag auf Beigebung eines Rechtsanwalts (`rechtzeitigNachFrist`).
     * @key 10001700/p402/abs3 -/
@@ -477,5 +484,17 @@ theorem unterschrift402_revisionsrekurs :
     unterschrift402 .wortlaut .unterhalt382a true .revisionsrekurs false true true = .nichtGeregelt ∧
     unterschrift402 .wortlaut .unterhalt382a true .revisionsrekurs true true false = .nichtGeregelt ∧
     unterschrift402 .wortlaut .sonstige true .revisionsrekurs false false false = .offen := by decide
+
+/-- Ohne Antrag auf Verfahrenshilfe und ab der Zustellung ist der Rekurs genau dann rechtzeitig, wenn er nicht nach dem Fristende einlangt. -/
+theorem rekursRechtzeitig402_iff_fristende (k : Fristkalender) (z t : KalenderTag) (h : z.val.toTag ≤ t.val.toTag) :
+    rekursRechtzeitig402 k z t .keiner = .besteht ↔ t.val.toTag ≤ rekursfristEnde402 k z := by
+  unfold rekursRechtzeitig402 rekursfristEnde402
+  rw [ZPO.Rekursverfahren521.rechtzeitigNachFrist_keiner_iff _ _ _ _ _ _ h, ZPO.Fristberechnung125.notfristEndeTag_ohne_hemmung _ _ _ _ _ (by decide)]
+
+/-- **Frühjahr 2020:** Zustellung am 9. 3.: Ende 15. 5., am 16. 5. verspätet. -/
+theorem rekursfrist402_fruehjahr2020 :
+    rekursfristEnde402 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 3 9) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) ∧
+    rekursRechtzeitig402 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 3 9) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 5 15) .keiner = .besteht ∧
+    rekursRechtzeitig402 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 3 9) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 5 16) .keiner = .ausgeschlossen := by decide +kernel
 
 end AustrianLawLean.EO.Verfuegungsrekurs402
