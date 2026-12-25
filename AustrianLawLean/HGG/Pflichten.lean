@@ -14,7 +14,7 @@ Gesetzesnummer `20001214`: § 33 (`NOR40155505`), § 34 (`NOR40218288`), § 49b 
 
 ## Geltungsbeginn
 
-Jede Funktion bekommt einen Stichtag und sagt `none` für Tage vor dem abgebildeten Wortlaut. § 33 Abs 2 und § 34 Abs 1 haben
+Jede Funktion bekommt einen Stichtag und sagt für frühere Tage als den abgebildeten Wortlaut `none`. § 33 Abs 2 und § 34 Abs 1 haben
 in der Fassung zum 1. 1. 2010 denselben Regelungsinhalt; § 33 Abs 3 (Beschwerde statt Berufung) und § 51 Abs 5 gelten seit
 1. 1. 2014 (§ 60 Abs 2p), § 50 ebenso (die Fassung 2010 erfasste auch Pflichten aus § 47, der mit Ende 2013 außer Kraft trat), § 49b und § 52 (mit dem Einsatzmonatsgeld)
 seit 1. 8. 2021 (Abs 2v).
@@ -169,7 +169,7 @@ example : aufschiebendeWirkung ⟨2026, 7, 1⟩ true nein ja = some ja ∧ aufsc
 def mitteilungInHoechstfrist (kenntnis mitteilung : Datum) : Option Wertung :=
   if le seit2010 kenntnis then
     let r := plusTage kenntnis 14
-    some ((Ende.aus r.toTag (endeAvgOderArt5 r).spaet).rechtzeitig mitteilung.toTag)
+    some (if lt mitteilung ⟨2000, 1, 1⟩ then offen else (Ende.aus r.toTag (endeAvgOderArt5 r).spaet).rechtzeitig mitteilung.toTag)
   else none
 
 /-- Kenntnis am Dienstag, 1. 6. 2027: rechnerisches Ende Dienstag, 15. 6. 2027 (rechtzeitig), am 16. 6. verspätet. Kenntnis am

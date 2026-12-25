@@ -11,7 +11,7 @@ Gesetzesnummer `20001214`: § 18 (`NOR40218285`), § 19 (`NOR40214953`), § 20 (
 
 ## Geltungsbeginn
 
-Jede Funktion bekommt einen Stichtag und sagt `none` für Tage vor dem abgebildeten Wortlaut. §§ 18 Abs 1 bis 5, 19 Abs 1 bis
+Jede Funktion bekommt einen Stichtag und sagt für frühere Tage als den abgebildeten Wortlaut `none`. §§ 18 Abs 1 bis 5, 19 Abs 1 bis
 4 und 21 haben in der Fassung zum 1. 1. 2010 denselben Regelungsinhalt (geändert sind Bezeichnungen: des Ministers und der
 Versicherungsanstalt); frühere Tage sind nicht gelesen. § 19 Abs 5 wurde zuletzt mit 1. 1. 2014 geändert (§ 60 Abs 2p).
 § 20 gilt in dieser Fassung seit 1. 4. 2001.
@@ -98,7 +98,7 @@ def ab (beginn stichtag : Datum) {α : Type} (w : α) : Option α := if le begin
 /-- Ob am Tag `tag` eine Frist mit rechnerischem Ende `rechnerisch` noch gewahrt ist (Lesart 1): `ja` bis zum rechnerischen
     Ende, `nein` nach dem spätesten verschobenen Ende, dazwischen `offen`. -/
 def rechtzeitig (rechnerisch tag : Datum) : Wertung :=
-  (Ende.aus rechnerisch.toTag (endeAvgOderArt5 rechnerisch).spaet).rechtzeitig tag.toTag
+  if lt rechnerisch ⟨2000, 1, 1⟩ || lt tag ⟨2000, 1, 1⟩ then offen else (Ende.aus rechnerisch.toTag (endeAvgOderArt5 rechnerisch).spaet).rechtzeitig tag.toTag
 
 /-! ## § 18: ärztliche Behandlung -/
 
