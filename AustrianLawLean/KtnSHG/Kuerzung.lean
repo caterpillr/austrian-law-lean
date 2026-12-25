@@ -1,5 +1,6 @@
 import AustrianLawLean.KtnSHG.Fassungen
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.DatumZurueck
 /-!
 # K-SHG 2021: Kürzung von Leistungen (§ 11)
 
@@ -137,7 +138,7 @@ example : leistungBeiVerlust 100000 30000 = 70000 := by decide
     § 12 (**Lesart:** der Tag genau drei Jahre davor zählt mit) oder während des Bezugs. `ende` = `none`: Bezug läuft. -/
 def imZeitraum (stichtag beginnBezug : Datum) (ende : Option Datum) (schenkung : Datum) : Option Bool :=
   (fassung stichtag).map (fun _ =>
-    (Datum.lt schenkung beginnBezug && Datum.le beginnBezug (schenkung.plusJahre 3))
+    (Datum.lt schenkung beginnBezug && Datum.le (DatumZurueck.monateZurueck beginnBezug 36) schenkung)
     || (Datum.le beginnBezug schenkung && ende.all (fun e => Datum.le schenkung e)))
 
 /-- Drei Jahre davor zählt, ein Tag früher nicht; nach dem Ende des Bezugs zählt sie nicht. -/
