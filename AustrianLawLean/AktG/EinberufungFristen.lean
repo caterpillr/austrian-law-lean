@@ -375,7 +375,8 @@ def vorschlagendeOrgane108 (versammlung : Datum) (g : Gegenstand108) (einberufen
       | _ => [.aufsichtsrat])
 
 /-- **§ 108 Abs 2 Satz 1:** Wie viele Mitglieder wären zu wählen, um die bisherige Zahl wieder zu erreichen? Ab dem Versammlungstag 1. Jänner 2027 (§ 262 Abs 48).
-    * @key p108/abs2/satz1 -/
+    * @key p108/abs2/satz1
+    * @key p262/abs48/satz4 -/
 def zuWaehlen108 (versammlung : Datum) (bisher verbleibend : Nat) : Option Nat := seitTag versammlungen2027 versammlung (bisher - verbleibend)
 
 /-- Angaben eines Wahlvorschlags (§ 108 Abs 2). -/

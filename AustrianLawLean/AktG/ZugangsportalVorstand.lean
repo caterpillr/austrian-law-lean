@@ -1,5 +1,6 @@
 import AustrianLawLean.AktG.ErwerbFinanzierung
 import AustrianLawLean.UGB.UeberwachungUebermittlungspflicht
+import AustrianLawLean.AktG.Inkrafttreten262
 
 /-!
 # Aktiengesellschaft: Übermittlung an das zentrale europäische Zugangsportal (§§ 78f bis 78h AktG)
@@ -83,7 +84,7 @@ open AustrianLawLean.UGB.UeberwachungUebermittlungspflicht (aufzufordern aufford
   zwangsstrafverfahrenNachAufforderung)
 
 /-- Anwendbar nur auf Informationen, die nach dem 9. Jänner 2030 zu veröffentlichen sind (§ 262 Abs 49). -/
-def anwendbar78f (veroeffentlichung : Datum) : Bool := Datum.lt ⟨2030, 1, 9⟩ veroeffentlichung
+def anwendbar78f (veroeffentlichung : Datum) : Bool := decide (Inkrafttreten262.anwendbarNach262 .abs49 veroeffentlichung = .besteht)
 
 /-- Die Antwort gilt nur bei anwendbarer Veröffentlichung. -/
 def giltAn {α : Type} (veroeffentlichung : Datum) (x : α) : Option α := if anwendbar78f veroeffentlichung then some x else none
