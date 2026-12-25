@@ -71,3 +71,13 @@ Keine.
 | 8 Docstring `keinAnspruch` | behoben |
 | 9 Sammelgrab | behoben: Annahme im Docstring |
 | 10 Ehrengrab ohne Stichtag | behoben: beide Funktionen nehmen einen Stichtag |
+
+## Endkontrolle
+
+Eine weitere Claude-Instanz (Modell Opus) hat vor dem Pull Request die Entscheidungsfunktionen und Fragen Satz für Satz mit den
+Gesetzestexten verglichen und die tragenden Entscheidungen im RIS nachgelesen. Zwei Punkte wurden geändert:
+
+| Fund | Was geschah |
+|---|---|
+| `NOeBestG/Grab.antragWirksam` nannte auch in der COVID-19-Zeit und vor dem 7. Juli 2015 ein festes Ergebnis (`eintritt` gab dort schon `none`) | behoben: `offen`, Satz `antrag_offen` mit den Grenztagen |
+| `frage_ooe_verstreuen` verschwieg die kleine Teilmenge der Asche nach § 20 Abs 5 | behoben: Die Antwort nennt sie und lässt sie offen |
