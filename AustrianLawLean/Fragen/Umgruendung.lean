@@ -66,16 +66,16 @@ theorem frage_umwandlung_abfindung_pruefen :
 
 open AustrianLawLean.UmwG.Ablauf in
 /-- **Frage:** Die Umwandlung unserer GmbH ist schon im Firmenbuch eingetragen. Der Beschluss war aber fehlerhaft. Kann ich sie noch rückgängig machen lassen? **Antwort:** Nein, nach der Eintragung ist das ausgeschlossen, auch bei schweren Fehlern
-    (OGH 6 Ob 210/19d). Sie können Schadenersatz verlangen und die Höhe Ihrer Abfindung prüfen lassen. -/
+    (OGH 6 Ob 210/19d). Möglich bleiben Schadenersatz und die Überprüfung Ihrer Abfindung. -/
 theorem frage_umwandlung_rueckgaengig :
-    klageNachEintragung ⟨2026, 3, 3⟩ .rechtsprechung true = some .ausgeschlossen ∧ antragUeberpruefung (.gesellschafter false) false = .besteht := by
+    klageNachEintragung ⟨2026, 3, 3⟩ .rechtsprechung true = some .ausgeschlossen ∧ antragUeberpruefung (.gesellschafter false) false = .besteht ∧ verweisung .aktg226bis232 = .besteht := by
   decide
 
 open AustrianLawLean.UmwG.Umwandlung AustrianLawLean.Grundlagen.Fristende in
 /-- **Frage:** Die Umwandlung wurde am 2. März 2026 ins Firmenbuch eingetragen. Wann bekomme ich meine Abfindung, und wie lange kann ich sie einklagen? **Antwort:** Fällig ist sie zwei Monate später, am 2. Mai 2026 (§ 2 Abs 2 Z 3 UmwG). Bis dahin gibt es
     Zinsen. Einklagen können Sie sie bis 2. Mai 2029, danach ist sie verjährt. -/
 theorem frage_umwandlung_abfindung_faellig :
-    faelligkeit ⟨2026, 3, 2⟩ = ⟨2026, 5, 2⟩ ∧
+    faelligkeit ⟨2026, 3, 2⟩ = ⟨2026, 5, 2⟩ ∧ 0 < zinsen 1000000 153 ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ ∧
     abfindungVerjaehrt (argKalender .offen) ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ none ⟨2029, 5, 2⟩ false = some .nein ∧
     abfindungVerjaehrt (argKalender .offen) ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ none ⟨2029, 5, 3⟩ false = some .ja := by
   decide +kernel
@@ -86,7 +86,8 @@ open AustrianLawLean.UmwG.Errichtung AustrianLawLean.Grundlagen.Fristende Austri
 theorem frage_umwandlung_kg_zustimmung :
     genugZustimmung 60 100 60 = false ∧ genugZustimmung 60 100 100 = true ∧
     zustimmungAusserhalb (argKalender .offen) (kt 2026 2 2) (kt 2026 4 30) (kt 2026 4 30) true = some .ja ∧
-    zustimmungAusserhalb (argKalender .offen) (kt 2026 2 2) (kt 2026 4 30) (kt 2026 4 30) false = some .nein := by
+    zustimmungAusserhalb (argKalender .offen) (kt 2026 2 2) (kt 2026 4 30) (kt 2026 4 30) false = some .nein ∧
+    zustimmungAusserhalb (argKalender .offen) (kt 2026 2 2) (kt 2026 5 5) (kt 2026 5 5) true = some .nein := by
   decide +kernel
 
 open AustrianLawLean.UmwG.Errichtung in
@@ -94,7 +95,8 @@ open AustrianLawLean.UmwG.Errichtung in
     das Stammkapital (OGH 6 Ob 235/07p). Die Erläuterungen zum Gesetz sehen das anders. Außerdem brauchen Sie mindestens einen weiteren Gesellschafter; er darf höchstens ein Zehntel bekommen. -/
 theorem frage_umwandlung_kg_einlage :
     einlagenGenuegen .rechtsprechung 3500000 1000000 = .nein ∧ einlagenGenuegen .materialien 3500000 1000000 = .ja ∧
-    besetzungMoeglich 1 0 = false ∧ besetzungMoeglich 1 1 = true := by
+    besetzungMoeglich 1 0 = false ∧ besetzungMoeglich 1 1 = true ∧
+    UmwG.Umwandlung.personengesellschaftZulaessig 100 90 10 = true ∧ UmwG.Umwandlung.personengesellschaftZulaessig 100 89 11 = false := by
   decide
 
 end AustrianLawLean.Fragen.Umgruendung

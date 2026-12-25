@@ -33,7 +33,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu § 5 UmwG (Justiz), gelesen als Rechts
 
 **Wortlaut:** § 5 Abs 1 sagt nur, wie viele der Anteile die Beteiligten bisher haben müssen. Seit 20. Mai 2006 fehlen die Worte, dass sie im gleichen Ausmaß beteiligt sein müssen.
 
-**Rechtsprechung:** Die Erläuterungen zur Änderung (1334 BlgNR XXII. GP) sagen: »Die Übernahme einer Kommanditeinlage in gleicher Höhe wie die Stammeinlage in der GmbH ist daher nicht mehr erforderlich; dem Gläubigerschutz dient vor allem § 226 AktG.« Der OGH verlangt trotzdem auch zum neuen Text, dass die Einlagen zusammen so hoch sind wie das Stammkapital (6 Ob 235/07p, Beisatz T4 zu RS0109701).
+**Rechtsprechung:** Die Erläuterungen zur Änderung (1334 BlgNR XXII. GP) sagen: »Die Übernahme einer Kommanditeinlage in gleicher Höhe wie die Stammeinlage in der GmbH ist daher nicht mehr erforderlich; dem Gläubigerschutz dient vor allem § 226 AktG.« Der OGH verlangt trotzdem auch zum neuen Text, dass die Einlagen zusammen so hoch sind wie das Stammkapital (6 Ob 235/07p, 7. November 2007, Beisatz T4 zu RS0109701).
 
 **Modell:** `einlagenGenuegen` fragt nach der Sicht. Nach der Rechtsprechung reichen niedrigere Einlagen nicht, nach den Erläuterungen schon.
 

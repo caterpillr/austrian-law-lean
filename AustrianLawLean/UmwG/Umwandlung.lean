@@ -150,7 +150,7 @@ theorem eigene_aktien_abziehen (a e k : Nat) (h : e < k) :
 theorem eigene_aktien_beispiele :
     neunZehntelErreicht true 81 10 100 = some .ja ∧ neunZehntelErreicht true 80 10 100 = some .nein ∧
     neunZehntelErreicht true 81 0 100 = some .nein ∧ neunZehntelErreicht true 90 0 100 = some .ja ∧
-    neunZehntelErreicht false 81 10 100 = some .offen ∧ neunZehntelErreicht false 90 10 100 = some .ja ∧
+    neunZehntelErreicht false 81 10 100 = some .offen ∧ neunZehntelErreicht false 82 10 100 = some .offen ∧ neunZehntelErreicht false 90 10 100 = some .ja ∧
     neunZehntelErreicht false 80 10 100 = some .nein ∧
     neunZehntelErreicht true 91 10 100 = none ∧ neunZehntelErreicht true 0 100 100 = none ∧ neunZehntelErreicht true 0 99 100 = some .nein := by
   decide

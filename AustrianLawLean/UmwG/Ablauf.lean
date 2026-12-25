@@ -43,7 +43,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 1 bis 6 UmwG (Justiz und VwGH), g
 
 **Wortlaut:** § 2 Abs 3 verweist auf § 230 AktG. Dieser sagt, gegen wen eine Anfechtung nach der Eintragung zu richten ist, setzt also voraus, dass es sie gibt.
 
-**Rechtsprechung:** OGH RS0133049 (6 Ob 210/19d): »Nach der Eintragung der Umwandlung (Verschmelzung) in das Firmenbuch kann selbst bei schwersten Mängeln keine Anfechtungs- oder Nichtigkeitsklage erhoben werden«.
+**Rechtsprechung:** OGH RS0133049 (6 Ob 210/19d), 19. Dezember 2019: »Nach der Eintragung der Umwandlung (Verschmelzung) in das Firmenbuch kann selbst bei schwersten Mängeln keine Anfechtungs- oder Nichtigkeitsklage erhoben werden«.
 
 **Modell:** `klageNachEintragung` fragt nach der Sicht. Nach der Rechtsprechung ist die Klage ausgeschlossen, nach dem Wortlaut ist es nicht geregelt.
 
@@ -216,10 +216,12 @@ def ueberpruefungRechtzeitig (k : Fristkalender) (eintragung : KalenderTag) (edi
   AustrianLawLean.AktG.Ueberpruefung225c.antragRechtzeitig225e k eintragung ediktsdatei andererAntrag (if durchgehendBeteiligt then .ja else .offen)
     aufgabe.val.toTag einlangen.val.toTag richtigesGericht
 
-/-- Eingetragen am Montag, dem 2. März 2026: Der Antrag kann bis Donnerstag, 2. April 2026, gestellt werden. -/
+/-- Eingetragen am Montag, dem 2. März 2026: Der Antrag kann bis Donnerstag, 2. April 2026, gestellt werden. Sicher ist das nur, wenn er dann schon bei Gericht ist. Ob es genügt, ihn rechtzeitig an das richtige Gericht abzuschicken, ist `offen`. -/
 theorem umwg_antrag_frist :
     ueberpruefungRechtzeitig (argKalender .offen) (kt 2026 3 2) none none true (kt 2026 4 2) (kt 2026 4 2) true = some .ja ∧
     ueberpruefungRechtzeitig (argKalender .offen) (kt 2026 3 2) none none true (kt 2026 4 7) (kt 2026 4 7) true = some .nein ∧
+    ueberpruefungRechtzeitig (argKalender .offen) (kt 2026 3 2) none none true (kt 2026 4 1) (kt 2026 4 7) true = some .offen ∧
+    ueberpruefungRechtzeitig (argKalender .offen) (kt 2026 3 2) none none true (kt 2026 4 1) (kt 2026 4 7) false = some .nein ∧
     ueberpruefungRechtzeitig (argKalender .offen) (kt 2009 7 31) (some (kt 2009 8 3)) none true (kt 2009 8 4) (kt 2009 8 4) true = none := by
   decide +kernel
 
@@ -275,6 +277,7 @@ def prueferBestellbar (g : AntragDerGesellschaft) (hauptgesellschafterBeantragt 
 theorem umwg_pruefer :
     prueferBestellbar .aufsichtsrat true = true ∧ prueferBestellbar .aufsichtsrat false = false ∧ prueferBestellbar .niemand true = false ∧
     prueferBestellbar (.geschaeftsfuehrung false) true = true ∧ prueferBestellbar (.geschaeftsfuehrung true) true = false ∧
+    berichtFehlt false [] = [.angemessenheit, .hinweisAufAbfindung, .hinweisAufUeberpruefung] ∧
     berichtFehlt false [.angemessenheit] = [.hinweisAufAbfindung, .hinweisAufUeberpruefung] ∧
     berichtFehlt true [.angemessenheit, .hinweisAufAbfindung, .hinweisAufUeberpruefung] = [.bewertungsschwierigkeiten] ∧
     berichtFehlt false [.angemessenheit, .hinweisAufAbfindung, .hinweisAufUeberpruefung] = [] := by

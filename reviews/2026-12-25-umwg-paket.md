@@ -43,3 +43,19 @@ Kein Rechenergebnis. Der Kopf von `UmwG/Umwandlung.lean` sagte, der Beginn der V
 77 Rechtssätze nach Norm zu §§ 1 bis 6 (Justiz und VwGH), abgefragt am 25. Dezember 2026. Materialien: 32 BlgNR XX. GP, 1334 BlgNR XXII. GP, 171 BlgNR XXIII. GP.
 
 Neu aus dem RIS geholt: §§ 3, 4 und 6 und zwei alte Fassungen von § 5 (`NOR12038594`, `NOR40078505`). Der `.ris-cache` muss vor dem Gate kopiert werden.
+
+## Prüfungen
+
+* `lake build --wfail` für die vier Module in `UmwG/`, `Fragen.Umgruendung` und `Faelle.Umgruendung`: Exit 0.
+* `tools/stellen.py --streng`, `tools/hinweise.py`, `check_sources.sh --ohne-tests`, `hash_gate`, `kernlogik`, `test_ris`, `test_gesetze`, `test_rechtsprechung`: Exit 0. `zitate_gate` meldet nur `BVG/Gleichheit.lean`, das dieser Branch nicht ändert.
+
+Mutationen (`tools/mutiere.py -j 1`), nach der Nacharbeit:
+
+| Datei | gültig | getötet | überlebt |
+|---|---|---|---|
+| `Ablauf.lean` | 89 | 87 | 2 |
+| `Errichtung.lean` | 54 | 54 | 0 |
+| `Uebergang.lean` | 62 | 62 | 0 |
+| `Umwandlung.lean`, drei neue Funktionen | 38 | 38 | 0 |
+
+Die zwei Überlebenden vertauschen in `auskunft` und `gutachtenVorlegen` nur die Reihenfolge eines ‚und‘; das Ergebnis bleibt gleich. Fünf andere Überlebende des ersten Laufs sind durch neue Beispiele geschlossen. Diese Funktionen liefen danach einzeln noch einmal.

@@ -112,6 +112,7 @@ theorem umwg_grenzen :
     neueFassung .beilagen2009 ⟨kt 2009 7 1, kt 2009 7 31, kt 2009 9 1, kt 2009 9 20⟩ = some .nein ∧
     neueFassung .firma2007 ⟨kt 1996 5 2, kt 1996 6 30, kt 1996 7 1, kt 1996 7 15⟩ = none ∧
     neueFassung .firma2007 ⟨kt 1996 5 2, kt 1996 7 1, kt 1996 7 1, kt 1996 7 15⟩ = some .nein ∧
+    neueFassung .firma2007 ⟨kt 2007 5 2, kt 2007 5 2, kt 2007 5 2, kt 2007 5 2⟩ = some .ja ∧
     neueFassung .firma2007 ⟨kt 2007 5 3, kt 2007 5 2, kt 2007 6 1, kt 2007 6 15⟩ = none ∧
     neueFassung .firma2007 ⟨kt 2007 5 2, kt 2007 6 2, kt 2007 6 1, kt 2007 6 15⟩ = none ∧
     neueFassung .firma2007 ⟨kt 2007 5 2, kt 2007 5 2, kt 2007 6 16, kt 2007 6 15⟩ = none := by
