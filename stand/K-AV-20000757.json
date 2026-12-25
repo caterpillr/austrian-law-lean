@@ -1,0 +1,51 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000757",
+  "indizes": [
+    "95 Bauwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "K-AV",
+      "gesetzesnummer": "20000757",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40018863",
+      "hash": "sha256:45eac2a80a5666c1b37fb37633c10f6b05399b3198a765be307d13c85b0e7332",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnAG/Sicherheitspruefung.lean"
+      ]
+    },
+    {
+      "kurz": "K-AV",
+      "gesetzesnummer": "20000757",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40018865",
+      "hash": "sha256:f36faecfab94871e52a8d5f31cbc8495d89e06a50b3772182c5dab9214880a95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnAG/Sicherheitspruefung.lean"
+      ]
+    },
+    {
+      "kurz": "K-AV",
+      "gesetzesnummer": "20000757",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40018866",
+      "hash": "sha256:434966c7c90b1b555e9cdf3315bfab778c37a1495032fffa5e07e80f9d21b973",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnAG/Sicherheitspruefung.lean"
+      ]
+    }
+  ]
+}

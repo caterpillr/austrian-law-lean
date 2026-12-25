@@ -1866,6 +1866,54 @@
     },
     {
       "gesichtet": [],
+      "norm": "FamLAG 1967 §2a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Anspruchsberechtigte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §4 Abs2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Ausland.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §6 Abs5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Waisen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §26",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Rueckforderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §30b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Schulfahrtbeihilfe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §30c",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Schulfahrtbeihilfe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
       "norm": "SchBeihG 1983 §14",
       "gericht": "Vwgh",
       "dateien": [
