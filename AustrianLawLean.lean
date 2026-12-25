@@ -2738,7 +2738,10 @@ import AustrianLawLean.Landesverfassung.Untersuchung
 import AustrianLawLean.Landesverfassung.Volksrechte
 import AustrianLawLean.Landesverfassung.Wahlrecht
 import AustrianLawLean.Landesverfassung.Wien
+import AustrianLawLean.LandesVergabe.Feststellung
 import AustrianLawLean.LandesVergabe.Nachpruefung
+import AustrianLawLean.LandesVergabe.Rechtsfolgen
+import AustrianLawLean.LandesVergabe.Verfuegung
 import AustrianLawLean.LDG.Berufsschule
 import AustrianLawLean.LDG.BerufsschuleAllaussagen
 import AustrianLawLean.LDG.Disziplinar

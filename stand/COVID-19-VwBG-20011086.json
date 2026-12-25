@@ -1,0 +1,30 @@
+{
+  "gesetzesnummer": "20011086",
+  "indizes": [
+    "40/01 Verwaltungsverfahrensgesetze"
+  ],
+  "normen": [
+    {
+      "kurz": "COVID-19-VwBG",
+      "gesetzesnummer": "20011086",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40222503",
+      "ausser_kraft": "2020-12-31",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Nachpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "COVID-19-VwBG",
+      "gesetzesnummer": "20011086",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40221452",
+      "ausser_kraft": "2020-12-31",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Nachpruefung.lean"
+      ]
+    }
+  ]
+}
