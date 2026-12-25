@@ -264,7 +264,7 @@ theorem kartg_gebuehr_ruhen :
 /-- Ruhte das Verfahren seit 4. Juni 2018, liefen die zwei Jahre im Frühjahr 2020. Sie endeten frühestens am 14. Juli 2020, nach der anderen Lesart erst am 2. Mai 2022. -/
 theorem kartg_gebuehr_ruhen_fruehjahr_2020 :
     (Stand.ruht (kt 2018 6 4) none).gebuehrFestsetzbar (argKalender .nein) (kt 2017 5 8) (kt 2020 7 14) = .ausgeschlossen ∧ (Stand.ruht (kt 2018 6 4) none).gebuehrFestsetzbar (argKalender .nein) (kt 2017 5 8) (kt 2020 7 15) = .offen ∧ (Stand.ruht (kt 2018 6 4) none).gebuehrFestsetzbar (argKalender .nein) (kt 2017 5 8) (kt 2022 5 2) = .offen ∧ (Stand.ruht (kt 2018 6 4) none).gebuehrFestsetzbar (argKalender .nein) (kt 2017 5 8) (kt 2022 5 3) = .besteht ∧
-    (Stand.ruht (kt 2018 3 20) none).gebuehrFestsetzbar (argKalender .nein) (kt 2017 5 8) (kt 2020 3 23) = .besteht ∧ (Stand.ruht (kt 2020 4 30) none).gebuehrFestsetzbar (argKalender .nein) (kt 2017 5 8) (kt 2022 5 2) = .offen ∧ (Stand.ruht (kt 2020 5 4) none).gebuehrFestsetzbar (argKalender .nein) (kt 2017 5 8) (kt 2022 5 5) = .besteht := by
+    (Stand.ruht (kt 2018 3 20) none).gebuehrFestsetzbar (argKalender .nein) (kt 2017 5 8) (kt 2020 3 23) = .besteht ∧ (Stand.ruht (kt 2018 3 21) none).gebuehrFestsetzbar (argKalender .nein) (kt 2017 5 8) (kt 2020 4 1) = .offen ∧ (Stand.ruht (kt 2020 4 30) none).gebuehrFestsetzbar (argKalender .nein) (kt 2017 5 8) (kt 2022 5 2) = .offen ∧ (Stand.ruht (kt 2020 5 4) none).gebuehrFestsetzbar (argKalender .nein) (kt 2017 5 8) (kt 2022 5 5) = .besteht := by
   decide +kernel
 
 end AustrianLawLean.KartG.Gerichtsgebuehren

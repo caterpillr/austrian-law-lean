@@ -329,7 +329,7 @@ def fristNachVerbesserung (verbessert begehren : Option KalenderTag) : Option Ta
 /-- Ohne Verbesserung müsste das Kartellgericht bis 4. August 2026 entscheiden. Kommt die verbesserte Anmeldung am 21. April, hat es bis 21. September 2026 Zeit, auf Wunsch des Anmelders bis 21. Oktober. Kam sie am 2. März 2020, lief die Frist erst ab 1. Mai und endete am 1. Oktober 2020, auf Wunsch am 2. November. -/
 theorem kartg_verbesserung_frist :
     entscheidungsfristEnde (kt 2026 3 4).val.toTag none none = (kt 2026 8 4).val.toTag ∧ fristNachVerbesserung (some (kt 2026 4 21)) none = some (kt 2026 9 21).val.toTag ∧ fristNachVerbesserung (some (kt 2026 4 21)) (some (kt 2026 6 1)) = some (kt 2026 10 21).val.toTag ∧ fristNachVerbesserung none none = none ∧
-    fristNachVerbesserung (some (kt 2020 3 2)) none = some (kt 2020 10 1).val.toTag ∧ fristNachVerbesserung (some (kt 2020 3 2)) (some (kt 2020 4 6)) = some (kt 2020 11 2).val.toTag ∧ fristNachVerbesserung (some (kt 2020 3 2)) (some (kt 2020 2 3)) = some (kt 2020 10 1).val.toTag ∧
+    fristNachVerbesserung (some (kt 2020 3 2)) none = some (kt 2020 10 1).val.toTag ∧ fristNachVerbesserung (some (kt 2020 3 2)) (some (kt 2020 4 6)) = some (kt 2020 11 2).val.toTag ∧ fristNachVerbesserung (some (kt 2020 3 2)) (some (kt 2020 3 2)) = some (kt 2020 11 2).val.toTag ∧ fristNachVerbesserung (some (kt 2020 3 2)) (some (kt 2020 2 3)) = some (kt 2020 10 1).val.toTag ∧
     fristNachVerbesserung (some (kt 2019 10 18)) none = some (kt 2020 3 18).val.toTag ∧ fristNachVerbesserung (some (kt 2020 5 4)) none = some (kt 2020 10 5).val.toTag := by
   decide +kernel
 
