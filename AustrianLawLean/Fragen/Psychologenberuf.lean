@@ -14,65 +14,44 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.Fragen.Psychologenberuf
 
 open AustrianLawLean.PsychG.Berufspflichten in
-/-- **Frage:** Meine Mutter will meine Klinische Psychologin als Zeugin vor Gericht aussagen lassen und entbindet sie
-    von der Schweigepflicht. Ich bin erwachsen und entscheidungsfähig. Reicht das?
-    **Antwort:** Nein. Entbinden kann nach § 37 Abs 2 PlG nur die entscheidungsfähige Patientin selbst. -/
+/-- **Frage:** Sie sind erwachsen und entscheidungsfähig. Ihre Mutter will Ihre Klinische Psychologin als Zeugin vor Gericht aussagen lassen und entbindet sie von der Schweigepflicht. Reicht das?
+    **Antwort:** Nein. Solange Sie entscheidungsfähig sind, können nur Sie selbst die Psychologin entbinden. -/
 theorem frage_entbindung_durch_mutter : entbindungWirksam false true = false := rfl
 
 open AustrianLawLean.PsychG.Berufspflichten in
-/-- **Frage:** Ich habe meiner Psychologin erzählt, dass mich mein Partner schwer verletzt hat. Ich bin
-    entscheidungsfähig und will ausdrücklich keine Anzeige, unmittelbare Gefahr besteht nicht. Muss sie trotzdem
-    anzeigen?
-    **Antwort:** Nein, unter diesen Annahmen (Verdacht auf schwere Körperverletzung durch eine gerichtlich strafbare
-    Handlung, Tag nach dem 31. Dezember 2024). § 37 Abs 5 Z 1 PlG; droht eine unmittelbare Gefahr, fällt diese
-    Ausnahme weg (`PsychG.Berufspflichten.gefahr_schlaegt_willen`). -/
+/-- **Frage:** Sie haben Ihrer Psychologin erzählt, dass Ihr Partner Sie schwer verletzt hat. Sie sind entscheidungsfähig und wollen ausdrücklich keine Anzeige. Muss die Psychologin trotzdem anzeigen?
+    **Antwort:** Nein, solange keine unmittelbare Gefahr besteht. Droht eine unmittelbare Gefahr, gilt diese Ausnahme nicht. Die Antwort betrifft die Rechtslage seit 1. Jänner 2025. -/
 theorem frage_anzeige_gegen_willen :
     anzeigepflicht ⟨2026, 6, 1⟩ { musterAnzeige with gegenWillen := true } = .nein := by decide
 
 open AustrianLawLean.PsychG.Berufspflichten in
-/-- **Frage:** Darf meine Klinische Psychologin die Sitzung nur per Telefon abhalten, weil ich weit weg wohne?
-    **Antwort:** Offen. § 32a PlG erlaubt Leistungen „IT-gestützt (Informationstechnologie-gestützt) oder fernmündlich
-    jeweils synchron audio- und videobasiert“. Ob auch das Telefonat ein Bild braucht, sagt der Text nicht klar. Mit Bild ist
-    es erlaubt, wenn die übrigen Bedingungen erfüllt sind. Angenommen ist, dass die Entfernung die Notwendigkeit begründet,
-    beide einverstanden und die Berufspflichten gewahrt sind. -/
+/-- **Frage:** Sie wohnen weit weg. Darf Ihre Klinische Psychologin die Sitzung nur per Telefon abhalten?
+    **Antwort:** Offen. Eine Videositzung ist erlaubt, wenn sie notwendig ist, Sie beide einverstanden sind und die Berufspflichten gewahrt bleiben. Ob auch ein Telefonat ohne Bild genügt, sagt das Gesetz nicht klar. Angenommen ist, dass die Entfernung die Sitzung aus der Ferne notwendig macht. -/
 theorem frage_nur_telefon : onlineZulaessig ⟨2026, 6, 1⟩ .ja true .offen .ja = .offen := by decide
 
 open AustrianLawLean.PsychG.Berufspflichten in
-/-- **Frage:** Meine Klinische Psychologin ist selbständig und hat eine Haftpflichtversicherung über 999 999 Euro je
-    Schadensfall. Reicht das?
-    **Antwort:** Nein. § 39 Abs 2 Z 1 PlG verlangt mindestens eine Million Euro je Versicherungsfall. -/
+/-- **Frage:** Ihre selbständige Klinische Psychologin hat eine Haftpflichtversicherung über 999 999 Euro je Schadensfall. Reicht das?
+    **Antwort:** Nein. Vorgeschrieben ist mindestens eine Million Euro je Versicherungsfall. -/
 theorem frage_versicherungssumme : versicherungGenuegt ⟨99999900, none, false, true⟩ = false := by decide
 
 open AustrianLawLean.PsychG.Berufsliste in
-/-- **Frage:** Ich habe alle Nachweise, bin aber noch nicht in die Liste der Klinischen Psychologinnen eingetragen. Darf
-    ich schon selbständig arbeiten?
-    **Antwort:** Nein. Die Eintragung ist selbst eine Voraussetzung (§ 25 Abs 1 Z 7 PlG); die übrigen Ziffern geben
-    nur den Anspruch auf Eintragung. Die vorübergehende Ausübung ohne Eintragung aus dem Ausland (§§ 12h, 12j) ist
-    hier nicht gemeint. Angenommen ist ein Tag im Jahr 2026 und dass die übrigen Voraussetzungen erfüllt
-    sind. -/
+/-- **Frage:** Sie haben alle Nachweise, sind aber noch nicht in die Liste der Klinischen Psychologinnen eingetragen. Dürfen Sie 2026 schon selbständig arbeiten?
+    **Antwort:** Nein. Sie müssen zuerst eingetragen sein. Für vorübergehende Arbeit aus dem Ausland gelten eigene Regeln, die hier nicht gemeint sind. -/
 theorem frage_vor_eintragung : berechtigtSelbstaendig ⟨2026, 3, 1⟩ musterNeu = .nein := by decide
 
 open AustrianLawLean.PsychG.Berufsliste in
-/-- **Frage:** Ich habe auf meine Berechtigung verzichtet (sie ruht). Darf ich mich im Privaten weiter „Klinische
-    Psychologin“ nennen, mit dem Hinweis, dass ich nicht arbeite?
-    **Antwort:** Offen. § 29 Abs 2 Z 1 PlG verweist für diesen Fall auf § 30 Abs 1 Z 3, den es seit 1. Jänner 2025
-    nicht mehr gibt. -/
+/-- **Frage:** Sie haben 2026 auf Ihre Berechtigung verzichtet, sie ruht. Dürfen Sie sich im Privaten weiter „Klinische Psychologin“ nennen, wenn Sie dazusagen, dass Sie den Beruf nicht ausüben?
+    **Antwort:** Offen. Das Gesetz erlaubt das nach einem Verzicht, verweist dafür aber auf eine Bestimmung, die es seit 1. Jänner 2025 nicht mehr gibt. -/
 theorem frage_titel_nach_verzicht : darfBezeichnung ⟨2026, 3, 1⟩ ⟨false, true, false, false, true, true⟩ = .offen := by decide
 
 open AustrianLawLean.PsychG.Ausbildung in
-/-- **Frage:** Ich habe 500 Stunden Praxis neben der Theorie und insgesamt 1 553 Stunden Tätigkeit, 100 Einheiten
-    Supervision (30 einzeln) und 76 Einheiten Selbsterfahrung (40 einzeln), alles im Arbeitsverhältnis, davon 300 Stunden Teamaufgaben. Reicht das als praktische Ausbildung in
-    Gesundheitspsychologie?
-    **Antwort:** Ja, was die Zahlen der §§ 8 und 15 PlG betrifft. Die Verteilung auf die Tätigkeitsbereiche und die
-    anleitenden Personen prüft das Modell nicht. -/
+/-- **Frage:** Sie haben in der Ausbildung zur Gesundheitspsychologin 1 553 Stunden gearbeitet, davon 500 neben der Theorie und 300 mit Aufgaben im Team. Dazu kommen 100 Einheiten Supervision (30 einzeln) und 76 Einheiten Selbsterfahrung (40 einzeln). Alles war im Arbeitsverhältnis. Reicht das als praktische Ausbildung?
+    **Antwort:** Ja, was die Zahlen betrifft. Nicht geprüft ist, wie sich die Stunden auf die Tätigkeitsbereiche verteilen und wer Sie angeleitet hat. -/
 theorem frage_praxis_gesundheit : praxisErfuellt .gesundheit musterPraxisGesundheit = true := by decide
 
 open AustrianLawLean.PsychG.Strafen in
-/-- **Frage:** Ich bin nicht berechtigt und erstelle einmal, nicht berufsmäßig, ein klinisch-psychologisches Gutachten.
-    Drohen mir mehr als 5 000 Euro?
-    **Antwort:** Nein, nach dem Modell unter diesen Annahmen: Tat 2026, niemand wird gefährdet, keine Vorstrafen, keine
-    gerichtlich strafbare Handlung, keine Berechtigung nach anderen Vorschriften (§ 47 Abs 2 PlG). Berufsmäßige
-    Ausübung wäre mit bis zu 15 000 Euro bedroht (Abs 1 Z 1). -/
+/-- **Frage:** Sie sind nicht berechtigt und erstellen 2026 einmal, nicht berufsmäßig, ein klinisch-psychologisches Gutachten. Kann das mehr als 5 000 Euro Strafe kosten?
+    **Antwort:** Nein, wenn niemand schwer gefährdet wurde, Sie keine einschlägigen Vorstrafen haben und die Tat nicht gerichtlich strafbar ist. Wer das berufsmäßig macht, dem drohen bis zu 15 000 Euro. -/
 theorem frage_gutachten_ohne_berechtigung :
     strafrahmen .diagnostikUndGutachten muster = some (.bisEuro 5000) := by decide
 

@@ -264,9 +264,10 @@ def rahmenEnde (aufnahme : Datum) (unterbrechungen : List (Unterbrechungsgrund �
     ((unterbrechungen.filter (fun u => u.1.beruecksichtigt)).map (fun u => u.2)).sum
 
 /-- § 8 Abs 1: Die Ausbildung ist rechtzeitig abgeschlossen. Bei Aufnahme vor dem 1. 7. 2014 `offen` (§ 48 Abs 1
-und 2: altes oder neues Recht, eigene Fristen). -/
+und 2: altes oder neues Recht, eigene Fristen), ebenso bei einem Abschluss vor der Aufnahme (unmögliche Eingabe). -/
 def imRahmen (aufnahme abschluss : Datum) (unterbrechungen : List (Unterbrechungsgrund × Nat)) : Wertung :=
   if Datum.lt aufnahme inkraft then .offen
+  else if Datum.lt abschluss aufnahme then .offen
   else Wertung.ofBool (Datum.le abschluss (rahmenEnde aufnahme unterbrechungen))
 
 /-- Vor dem Inkrafttreten begonnene Ausbildungen beurteilt das Modell nicht. -/
@@ -282,7 +283,9 @@ example :
     imRahmen ⟨2020, 10, 1⟩ ⟨2025, 10, 11⟩ [(.erkrankung, 10)] = .ja ∧
     imRahmen ⟨2020, 10, 1⟩ ⟨2025, 10, 12⟩ [(.erkrankung, 10)] = .nein ∧
     imRahmen ⟨2020, 10, 1⟩ ⟨2025, 10, 2⟩ [(.sonstiger, 10)] = .nein ∧
-    imRahmen ⟨2014, 6, 30⟩ ⟨2015, 1, 1⟩ [] = .offen := by decide +kernel
+    imRahmen ⟨2014, 6, 30⟩ ⟨2015, 1, 1⟩ [] = .offen ∧
+    imRahmen ⟨2020, 10, 1⟩ ⟨2020, 9, 30⟩ [] = .offen ∧
+    imRahmen ⟨2020, 10, 1⟩ ⟨2020, 10, 1⟩ [] = .ja := by decide +kernel
 
 /-- §§ 14 und 23 Abs 1: Die theoretische Ausbildung dauert mindestens zwölf Monate ab der ersten Einheit. Ab dem
 Jahrestag steht das fest; endet sie am Tag davor, hängt es davon ab, ob der erste Tag mitzählt (`offen`). -/

@@ -96,4 +96,9 @@ Begründung zu §§ 12a bis 12k („eigener Weg zur Berechtigung“) passt nicht
 * `darfBezeichnung`: Die Beendigung der Berufstätigkeit (§§ 21, 30 Abs 1 seit 2025) hatte kein eigenes Merkmal, das Ergebnis wäre
   „nein“ gewesen. Sie zählt jetzt wie der Verzicht seit 2025 zum Feld `verzichtet`, privat mit Zusatz also `offen`.
 * `aufbewahren`: Maßnahmen vor dem 1. 7. 2014 sind `offen`.
-* `sperre_fuenf_jahre`: Das Beispiel rechnet jetzt eine Entziehung nach geltendem Recht (2025), nicht eine Streichung nach § 21 alt.
+* `sperre_fuenf_jahre_plg`: Das Beispiel rechnet jetzt eine Entziehung nach geltendem Recht (2025), nicht eine Streichung nach § 21 alt.
+* Unmögliche Eingaben ergaben „ja“ und sind jetzt `offen`: Abschluss vor der Aufnahme (`imRahmen`), Nachweis nach dem Antrag
+  (`nachweisFrischGenug`), Tag vor der Maßnahme (`aufbewahren`).
+* Die Fragen stehen in Sie-Form, ohne Paragraphen und Namen aus dem Code; die Sätze sind gleich geblieben.
+* Zwei Fehlerseiten: `site/fehler/plg-20-29-abs-2-verweis-verzicht.md` und `site/fehler/plg-47-abs-4-z-1-verweis-6-abs-5.md` (kein Issue).
+  Gelesen: §§ 20, 21, 29 und 30 am 31. 12. 2024 und heute, §§ 6 und 47 am 1. 7. 2014 und heute, §§ 48 bis 50.

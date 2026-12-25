@@ -61,7 +61,7 @@ Tag“, abgeleitet aus dem Fassungsdatum der §§ 5a und 15); ob sie auf den nä
 Tilgung; die Übergangsregeln des Art VI LGBl Nr 48/2021 (anhängige Verfahren am 1. Juni 2021, Berufungen).
 -/
 
--- Modultabelle: §§ 15, 17 K-CPG, Art II LGBl Nr 68/2020, VwGH 2011/06/0159 | `abstellplatz_stichtag`, `sperre_dreimal`, `polizei`, `altbestand_grenze`, `verjaehrung_beispiele`
+-- Modultabelle: §§ 15, 17 K-CPG, Art II LGBl Nr 68/2020, VwGH 2011/06/0159 | `abstellplatz_stichtag`, `sperre_dreimal`, `polizei`, `altbestand_grenze`, `verjaehrung_ktncpg`
 
 namespace AustrianLawLean.KtnCPG.Strafen
 
@@ -138,7 +138,7 @@ def verjaehrung (beendet : Datum) (verfolgungshandlungen : List Nat) (nichtEinge
   else some (VStG.Verjaehrung.pruefe (some (argKalender .offen).toKalender) { abgeschlossen := beendet } nichtEingerechnet
     verfolgungshandlungen erlassen)
 
-theorem verjaehrung_beispiele :
+theorem verjaehrung_ktncpg :
     verjaehrung ⟨2024, 3, 4⟩ [(Datum.toTag ⟨2025, 3, 4⟩)] 0 (Datum.toTag ⟨2025, 6, 2⟩) = some .nichtVerjaehrt ∧
       verjaehrung ⟨2024, 3, 4⟩ [(Datum.toTag ⟨2025, 3, 5⟩)] 0 (Datum.toTag ⟨2025, 6, 2⟩) = some .verfolgungsverjaehrt ∧
       verjaehrung ⟨2024, 3, 4⟩ [(Datum.toTag ⟨2025, 3, 4⟩)] 0 (Datum.toTag ⟨2027, 3, 5⟩) = some .strafbarkeitsverjaehrt ∧

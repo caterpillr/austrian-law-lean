@@ -42,9 +42,9 @@ Keine Entscheidung zu §§ 10 bis 12 NÖ CPG gefunden. Abgefragt am 25. Dezember
   sind Alternativen.
 * **Nach der Betriebseinstellung ein Jahr (`einstellung_jahr`):** Erst wenn der Betreiber die Herstellung nicht innerhalb eines Jahres
   ausführt, ist sie anzuordnen.
-* **Mindeststrafe 220 Euro, ausnahmsweise 110 (`strafrahmen_grenzen`):** Anders als § 15 K-CPG nennt § 11 eine Untergrenze; sie
+* **Mindeststrafe 220 Euro, ausnahmsweise 110 (`strafrahmen_noecpg`):** Anders als § 15 K-CPG nennt § 11 eine Untergrenze; sie
   kann nach § 20 VStG bis zur Hälfte unterschritten werden.
-* **Verjährung nach einem Jahr ohne Verfolgungshandlung (`verjaehrung_beispiele`).**
+* **Verjährung nach einem Jahr ohne Verfolgungshandlung (`verjaehrung_noecpg`).**
 
 **Annahmen (Lesarten):** (1) Ein Jahr nach der Einstellung endet am gleichen Tag (`Datum.plusJahre`); am Tag selbst läuft die Frist noch.
 (2) Die Entscheidung, ob ein Platz unzulässig ist, ist eine Wertung. (3) Der Betrieb ohne Feststellung ist ein fortgesetztes Verhalten;
@@ -58,7 +58,7 @@ Feststellung nach § 4 erfasst, sagt der Text nicht: offen.
 (§ 22 VStG) und Tilgung; § 13 (Außerkrafttreten des Camping- und Jugendlagerplatzgesetzes).
 -/
 
--- Modultabelle: §§ 10, 11, 12 Abs 1 NÖ CPG | `unzulaessig_reicht`, `einstellung_jahr`, `strafrahmen_grenzen`, `anpassung_frist`, `verjaehrung_beispiele`
+-- Modultabelle: §§ 10, 11, 12 Abs 1 NÖ CPG | `unzulaessig_reicht`, `einstellung_jahr`, `strafrahmen_noecpg`, `anpassung_frist`, `verjaehrung_noecpg`
 
 namespace AustrianLawLean.NOeCPG.Strafen
 
@@ -164,7 +164,7 @@ theorem tat_faelle :
 def strafeImRahmen (euro ersatzTage : Nat) (milderung : Bool) : Bool :=
   decide ((if milderung then 110 else 220) ≤ euro) && decide (euro ≤ 7300) && decide (ersatzTage ≤ 14)
 
-theorem strafrahmen_grenzen :
+theorem strafrahmen_noecpg :
     strafeImRahmen 220 14 false = true ∧ strafeImRahmen 7300 1 false = true ∧ strafeImRahmen 219 1 false = false ∧
       strafeImRahmen 7301 1 false = false ∧ strafeImRahmen 500 15 false = false ∧ strafeImRahmen 110 1 true = true ∧
       strafeImRahmen 109 1 true = false ∧ strafeImRahmen 7301 1 true = false := by
@@ -177,7 +177,7 @@ def verjaehrung (beendet : Datum) (verfolgungshandlungen : List Nat) (nichtEinge
   else some (VStG.Verjaehrung.pruefe (some (argKalender .offen).toKalender) { abgeschlossen := beendet } nichtEingerechnet
     verfolgungshandlungen erlassen)
 
-theorem verjaehrung_beispiele :
+theorem verjaehrung_noecpg :
     verjaehrung ⟨2024, 3, 4⟩ [(Datum.toTag ⟨2025, 3, 4⟩)] 0 (Datum.toTag ⟨2025, 6, 2⟩) = some .nichtVerjaehrt ∧
       verjaehrung ⟨2024, 3, 4⟩ [] 0 (Datum.toTag ⟨2025, 6, 2⟩) = some .verfolgungsverjaehrt ∧
       verjaehrung ⟨2024, 3, 4⟩ [(Datum.toTag ⟨2024, 4, 2⟩)] 0 (Datum.toTag ⟨2027, 3, 5⟩) = some .strafbarkeitsverjaehrt ∧

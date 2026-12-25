@@ -63,7 +63,7 @@ Abs 3 (Überprüfung nach der Fertigstellungsanzeige, `KtnCPG.Verfahren`); Hinwe
 Sanitäreinrichtungen (§ 4); die Begriffe des § 1 Abs 2 bis 4 (Mobilheim, Zubehör).
 -/
 
--- Modultabelle: §§ 1 Abs 5 und 6, 5a, 12 bis 14 K-CPG, VwGH 93/06/0228 | `abstellplatz_grenze`, `pflichten_beispiele`, `mindestinhalt_gdw`, `intervall_faelle`, `sperre_bei_gefahr`
+-- Modultabelle: §§ 1 Abs 5 und 6, 5a, 12 bis 14 K-CPG, VwGH 93/06/0228 | `abstellplatz_grenze`, `pflichten_ktncpg`, `platzordnung_mindestinhalt_gdw`, `intervall_faelle`, `sperre_bei_gefahr`
 
 namespace AustrianLawLean.KtnCPG.Betrieb
 
@@ -176,7 +176,7 @@ def musterBetrieb : Betriebslage :=
   { inhaberErreichbar := false, vertretungErreichbar := true, nameAngeschlagen := true, arztAngeschlagen := true,
     sicherheitsdienstAngeschlagen := true, einrichtungenSauber := true, abfallEntleert := true }
 
-theorem pflichten_beispiele :
+theorem pflichten_ktncpg :
     verstoesse musterBetrieb = [] ∧ verstoesse { musterBetrieb with vertretungErreichbar := false } = [.erreichbarkeit] ∧
       verstoesse { musterBetrieb with vertretungErreichbar := false, inhaberErreichbar := true } = [] ∧
       verstoesse { musterBetrieb with arztAngeschlagen := false } = [.aushang] ∧
@@ -232,7 +232,7 @@ def mindestinhaltVorhanden (p : Platzordnung) : Bool :=
 
 /-- Der Mindestinhalt liegt genau dann vor, wenn die Platzordnung erlassen, auf einem der beiden Wege bekannt gemacht und in den
     genannten Punkten lückenlos ist. -/
-theorem mindestinhalt_gdw (p : Platzordnung) :
+theorem platzordnung_mindestinhalt_gdw (p : Platzordnung) :
     mindestinhaltVorhanden p = true ↔
       p.erlassen = true ∧ (p.angeschlagen = true ∨ p.ausgehaendigt = true) ∧ ∀ i ∈ pflichtinhalte, i ∈ p.inhalte := by
   simp [mindestinhaltVorhanden, and_assoc]

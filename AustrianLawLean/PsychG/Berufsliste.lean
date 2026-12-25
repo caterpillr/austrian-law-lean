@@ -80,7 +80,7 @@ hier sind vom Fach unabhängig.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 16, 18 bis 21b, 25, 27 bis 31 Psychologengesetz 2013 | `woertlich_niemand_neu`, `nichtAusuebung_ohne_versicherung`, `wiedereintragung_fortbildung`, `sperre_fuenf_jahre`
+-- Modultabelle: §§ 16, 18 bis 21b, 25, 27 bis 31 Psychologengesetz 2013 | `woertlich_niemand_neu`, `nichtAusuebung_ohne_versicherung`, `wiedereintragung_fortbildung`, `sperre_fuenf_jahre_plg`
 
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen
@@ -164,9 +164,10 @@ example :
 
 /-- §§ 18, 27 Abs 3 und 4: Ein ärztliches Zeugnis oder ein Vertrauenswürdigkeitsnachweis darf beim Antrag nicht
 älter als drei Monate sein. Fällt der rechnerisch letzte Tag auf ein Wochenende oder einen Feiertag, ist ein Antrag
-am nächsten Werktag `offen` (ob § 33 Abs 2 AVG ein Höchstalter verschiebt, sagt der Text nicht). -/
+am nächsten Werktag `offen` (ob § 33 Abs 2 AVG ein Höchstalter verschiebt, sagt der Text nicht). `offen` auch, wenn der
+Nachweis erst nach dem Antrag ausgestellt ist. -/
 def nachweisFrischGenug (stichtag ausgestellt antrag : Datum) : Wertung :=
-  if Datum.lt stichtag inkraft2025 then .offen
+  if Datum.lt stichtag inkraft2025 || Datum.lt antrag ausgestellt then .offen
   else Fristende.rechtzeitigMitOderOhneVerschiebung (ausgestellt.plusMonate 3) antrag
 
 /-- Ausgestellt am 10. 3. 2026: am 10. 6. 2026 (Mittwoch) frisch, am 11. nicht. Ausgestellt am 6. 3. 2026: der
@@ -176,7 +177,9 @@ example :
     nachweisFrischGenug ⟨2026, 6, 11⟩ ⟨2026, 3, 10⟩ ⟨2026, 6, 11⟩ = .nein ∧
     nachweisFrischGenug ⟨2026, 6, 6⟩ ⟨2026, 3, 6⟩ ⟨2026, 6, 6⟩ = .ja ∧
     nachweisFrischGenug ⟨2026, 6, 8⟩ ⟨2026, 3, 6⟩ ⟨2026, 6, 8⟩ = .offen ∧
-    nachweisFrischGenug ⟨2026, 6, 9⟩ ⟨2026, 3, 6⟩ ⟨2026, 6, 9⟩ = .nein := by decide +kernel
+    nachweisFrischGenug ⟨2026, 6, 9⟩ ⟨2026, 3, 6⟩ ⟨2026, 6, 9⟩ = .nein ∧
+    nachweisFrischGenug ⟨2026, 6, 10⟩ ⟨2026, 3, 11⟩ ⟨2026, 3, 10⟩ = .offen ∧
+    nachweisFrischGenug ⟨2026, 6, 10⟩ ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ = .ja := by decide +kernel
 
 /-- §§ 19, 28 Abs 2 und 3: Fortbildung bei Wiedereintragung oder nach langer Unterbrechung. -/
 structure Rueckkehr where
@@ -242,7 +245,7 @@ def sperreAbgelaufen (rechtskraft antrag : Datum) : Wertung :=
 
 /-- Rechtskraft am 30. 4. 2025: Die fünf Jahre laufen am 30. 4. 2030 ab, „nach Ablauf“ ist also frühestens der
 1. 5. 2030. -/
-theorem sperre_fuenf_jahre :
+theorem sperre_fuenf_jahre_plg :
     sperreAbgelaufen ⟨2025, 4, 30⟩ ⟨2030, 4, 30⟩ = .nein ∧ sperreAbgelaufen ⟨2025, 4, 30⟩ ⟨2030, 5, 1⟩ = .ja := by
   decide
 

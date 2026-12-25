@@ -43,7 +43,7 @@ BauO und zum Naturschutz, keine zum Campingplatzgesetz).
 * **Acht Wochen vor 2026, sechs seither (`anzeige_stichtag`):** Eine Anzeige 45 Tage vor Beginn genügt 2026, 2025 genügte sie nicht.
 * **Ein freier Tag am Ende der Rückwärtsfrist bleibt offen (`anzeige_sonntag`):** Ist der rechnerisch letzte Anzeigetag ein Sonntag,
   lässt das Modell offen, ob eine Anzeige nach dem letzten Werktag davor noch genügt; später genügt sie nicht.
-* **Elektronisch genügt eine Ausfertigung erst seit 2026 (`unterlagen_faelle`):** Für frühere elektronische Anzeigen regelt der Text
+* **Elektronisch genügt eine Ausfertigung erst seit 2026 (`unterlagen_noecpg`):** Für frühere elektronische Anzeigen regelt der Text
   nichts.
 * **Kein Betrieb vor der Feststellung (`betrieb_vor_feststellung`):** Die Fertigstellungsanzeige allein erlaubt den Betrieb nicht
   (§ 11 Abs 1 Z 2), anders als in Kärnten (`KtnCPG.Verfahren`).
@@ -60,7 +60,7 @@ nach § 4 (§ 11 Abs 1 Z 2: „vor Feststellung nach § 4“) ist eine Eingabe.
 keine Absätze; wohin der Verweis heute führt, ist hier nicht geklärt; die Zuständigkeit vor 2026 (§ 2 NÖ Bauordnung 1996); § 13 (Inkrafttreten 1999).
 -/
 
--- Modultabelle: §§ 2 bis 4, 12 Abs 3 NÖ CPG | `anzeige_stichtag`, `anzeige_sonntag`, `unterlagen_faelle`, `betrieb_vor_feststellung`
+-- Modultabelle: §§ 2 bis 4, 12 Abs 3 NÖ CPG | `anzeige_stichtag`, `anzeige_sonntag`, `unterlagen_noecpg`, `betrieb_vor_feststellung`
 
 namespace AustrianLawLean.NOeCPG.Verfahren
 
@@ -93,7 +93,7 @@ def anzeigeRechtzeitig (anzeige beginn : Datum) : Wertung :=
     let letzter := beginn.toTag - 7 * w
     (Ende.aus (vorangehenderTagAvg (argKalender .offen) letzter) letzter).rechtzeitig anzeige.toTag
 
-theorem anzeige_grenze :
+theorem anzeige_grenze_verfahren :
     anzeigeRechtzeitig ⟨2026, 4, 20⟩ ⟨2026, 6, 1⟩ = .ja ∧ anzeigeRechtzeitig ⟨2026, 4, 21⟩ ⟨2026, 6, 1⟩ = .nein := by
   decide +kernel
 
@@ -120,7 +120,7 @@ def unterlagenGenuegen (anzeige : Datum) (ausfertigungen : Nat) (elektronisch : 
   else if Datum.lt anzeige ⟨2026, 1, 1⟩ then .offen
   else .ja
 
-theorem unterlagen_faelle :
+theorem unterlagen_noecpg :
     unterlagenGenuegen ⟨2026, 3, 1⟩ 1 true = .ja ∧ unterlagenGenuegen ⟨2025, 3, 1⟩ 1 true = .offen ∧
       unterlagenGenuegen ⟨2026, 3, 1⟩ 1 false = .nein ∧ unterlagenGenuegen ⟨2026, 3, 1⟩ 2 false = .ja ∧
       unterlagenGenuegen ⟨2026, 3, 1⟩ 0 true = .nein ∧ unterlagenGenuegen ⟨2014, 3, 1⟩ 2 false = .offen := by
@@ -142,7 +142,7 @@ def behoerde (stichtag : Datum) (statutarstadt altverfahren : Bool) : Option Beh
   if Datum.lt stichtag ⟨2026, 1, 1⟩ || altverfahren then none
   else some (if statutarstadt then .magistrat else .buergermeister)
 
-theorem behoerde_faelle :
+theorem behoerde_noecpg :
     behoerde ⟨2026, 1, 1⟩ false false = some .buergermeister ∧ behoerde ⟨2026, 1, 1⟩ true false = some .magistrat ∧
       behoerde ⟨2025, 12, 31⟩ false false = none ∧ behoerde ⟨2026, 3, 1⟩ false true = none := by
   decide

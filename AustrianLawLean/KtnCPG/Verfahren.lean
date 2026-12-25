@@ -218,7 +218,7 @@ def bewilligung (standort : Wertung) (einrichtungenVorgesehen : Bool) : Wertung 
 theorem bewilligung_nie_ja (s : Wertung) (e : Bool) : bewilligung s e ≠ .ja := by
   cases s <;> cases e <;> decide
 
-theorem bewilligung_beispiele :
+theorem bewilligung_ktncpg :
     bewilligung (standortGeeignet musterStandort) false = .nein ∧
       bewilligung (standortGeeignet { musterStandort with aufSteilhang := true }) true = .nein ∧
       bewilligung (standortGeeignet musterStandort) true = .offen := by
@@ -274,7 +274,7 @@ def anzeigeInFrist (rechtskraft anzeige : Datum) (verlaengerungen : Nat) : Wertu
       (Nat.max (Regel.ende .avg33 (argKalender .offen) e.toTag).spaet
         (Regel.ende .art5 (argKalender .offen) e.toTag).spaet)).rechtzeitig anzeige.toTag
 
-theorem frist_grenze :
+theorem fertigstellung_frist_ktncpg :
     anzeigeInFrist ⟨2024, 3, 4⟩ ⟨2026, 3, 4⟩ 0 = .ja ∧ anzeigeInFrist ⟨2024, 3, 4⟩ ⟨2026, 3, 5⟩ 0 = .nein ∧
       anzeigeInFrist ⟨2024, 3, 4⟩ ⟨2028, 3, 4⟩ 1 = .ja ∧ anzeigeInFrist ⟨2024, 3, 4⟩ ⟨2030, 3, 4⟩ 2 = .ja ∧
       anzeigeInFrist ⟨2024, 3, 4⟩ ⟨2026, 3, 4⟩ 3 = .offen ∧ anzeigeInFrist ⟨2011, 9, 30⟩ ⟨2012, 1, 2⟩ 0 = .offen ∧
@@ -314,7 +314,7 @@ theorem verlaengerung_dritte (t : Datum) (ht : Datum.lt t ⟨2011, 10, 1⟩ = fa
 example : verlaengerungsAnspruch ⟨2026, 3, 1⟩ 2 true .nein .ja = .nein :=
   verlaengerung_dritte _ (by decide) 2 (by decide) _ _ _
 
-theorem verlaengerung_beispiele :
+theorem verlaengerung_ktncpg :
     verlaengerungsAnspruch ⟨2026, 3, 1⟩ 0 true .nein .ja = .ja ∧ verlaengerungsAnspruch ⟨2026, 3, 1⟩ 1 true .nein .ja = .ja ∧
       verlaengerungsAnspruch ⟨2026, 3, 1⟩ 0 false .nein .ja = .nein ∧ verlaengerungsAnspruch ⟨2026, 3, 1⟩ 0 true .ja .ja = .nein ∧
       verlaengerungsAnspruch ⟨2026, 3, 1⟩ 0 true .offen .ja = .offen ∧
@@ -348,7 +348,7 @@ def betriebNach (beginn : Datum) (f : Fertigstellung) : Wertung :=
 theorem betrieb_haengt_nicht_an_anzeige (t : Datum) (f : Fertigstellung) (b : Bool) :
     betriebNach t { f with angezeigt := b } = betriebNach t f := rfl
 
-theorem betrieb_beispiele :
+theorem betrieb_ktncpg :
     betriebNach ⟨2026, 7, 1⟩ { fertig := true, entspricht := .ja, wirksam := .ja, angezeigt := false } = .ja ∧
       betriebNach ⟨2026, 7, 1⟩ { fertig := false, entspricht := .ja, wirksam := .ja, angezeigt := true } = .nein ∧
       betriebNach ⟨2026, 7, 1⟩ { fertig := true, wirksam := .ja, angezeigt := true } = .offen ∧

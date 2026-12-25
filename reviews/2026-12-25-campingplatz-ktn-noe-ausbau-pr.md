@@ -71,3 +71,9 @@ Vorschlag: „Die Zahl der zählenden Bestrafungen ist Eingabe; ob eine getilgte
 | 8 | Docstring von `sperreOhneErlaubnis` neu gefasst. |
 | 9 | Antwort nennt den räumlichen Zusammenhang. |
 | 10 | Docstring von `dreissigerGruppe` berichtigt. |
+
+## Nachtrag aus der Schlussdurchsicht
+
+* Die Fragen stehen in Sie-Form, ohne Paragraphen; die Sätze sind gleich geblieben (`frage_noe_anzeige` heißt jetzt
+  `frage_noe_campingplatz_anzeige`).
+* Satznamen, die es im Projekt schon gab, tragen ein Kürzel (`_ktncpg`, `_noecpg`).
