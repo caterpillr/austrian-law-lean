@@ -112,3 +112,7 @@ Eigene Module mit `--wfail` gebaut. `module_erzeugen --pruefen`, `stellen --stre
 
 Erster Stand (59 Zeilen): `ASVG/Kindeseigenschaft.lean` 44 gültige Mutanten, 43 getötet; `Altersgrenzen/Uebersicht.lean` erster Lauf 234 gültige,
 186 getötet, danach Monatsgrenzen der Staffel nachgezogen. Stand nach dem Fix zum Review: siehe „Erledigung“ im Review-Bericht.
+
+## Gate
+
+Volles Gate am 25. Dezember 2026 auf `d882bcd44`: alle Spalten 0, auch die Negativkontrollen (gelaufen, weil `site/build.py` geändert ist).

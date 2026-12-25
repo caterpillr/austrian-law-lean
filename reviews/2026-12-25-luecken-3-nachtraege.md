@@ -155,3 +155,7 @@ Gebaut mit `--wfail`: alle geänderten Module und ihre direkten Aufrufer (kein V
 ## Nicht geprüft
 
 Gate, Vollbau, die Webseite (kein `site/build.py`), die nicht gebauten mittelbaren Aufrufer der geänderten Grundlagen.
+
+## Gate
+
+Volles Gate am 25. Dezember 2026 auf `d882bcd44`: alle Spalten 0, auch die Negativkontrollen (gelaufen, weil `site/build.py` geändert ist).
