@@ -130,7 +130,8 @@ open AustrianLawLean.OoeAufzG.Sicherheitspruefung in
 /-- **Frage:** Unser Personenaufzug in Oberösterreich aus dem Jahr 1980 hat noch keine sicherheitstechnische Prüfung. Sind wir
     am 25. Dezember 2026 schon säumig?
     **Antwort:** Offen. Die Frist „innerhalb von zwei Jahren ab Inkrafttreten dieser Verordnung“ endet, ab 1. August 2025 gerechnet,
-    erst 2027; ab der Verordnung 2010 gerechnet wäre sie längst vorbei (§ 6a Abs 4). Wer sicher gehen will, lässt jetzt prüfen. -/
+    erst 2027; ab der Verordnung 2010 gerechnet wäre sie längst vorbei (§ 6a Abs 4). Für 2025 spricht, dass § 6a erst durch die Novelle
+    Oö. LGBl. Nr. 62/2025 eingefügt wurde; ausdrücklich geregelt ist der Beginn nicht. -/
 theorem frage_ooe_sicherheitspruefung_1980 : rechtzeitig 1980 false ⟨2026, 12, 25⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.Fragen.Aufzuege

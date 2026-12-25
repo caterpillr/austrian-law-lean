@@ -355,7 +355,7 @@ theorem befreiung_nach_30_zu_spaet (s : Datum) (m : Nat) (u : Wertung) (h : s.lt
 
 /-! ## Beispiele: Nicht-Leerheit und Grenzen -/
 
-/-- Kein Fernüberwachungssystem und alle übrigen Voraussetzungen. -/
+/-- Alle fünf Voraussetzungen des § 12 Abs 8b. -/
 def musterFern : FernVoraussetzungen := ⟨true, true, true, true, true⟩
 
 /-- Offener Personenaufzug ohne jede Ausstattung der lit a bis c. -/

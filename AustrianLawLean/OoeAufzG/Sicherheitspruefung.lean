@@ -22,7 +22,9 @@ Zitate (wörtlich):
 1. **‚Ab Inkrafttreten dieser Verordnung‘.** Nach dem Wortlaut wäre das die Verordnung 2010 (in Kraft seit 27. März 2010), deren
    Fristen dann 2011 bis 2013 abgelaufen wären, bevor § 6a im Text stand; näher liegt der 1. August 2025, an dem § 6a in Kraft
    trat. Das Modell entscheidet nicht: Es antwortet nur, wo beide Lesarten dasselbe ergeben, und sonst `offen`
-   (`lesarten_weichen_ab`). Die Kundmachung LGBl. Nr. 62/2025 selbst wurde nicht gelesen.
+   (`lesarten_weichen_ab`). Für die spätere Lesart spricht die Kundmachung Oö. LGBl. Nr. 62/2025 (gelesen am 25. Dezember 2026):
+   Nach ihrem Art. I Z 1 wird § 6a erst eingefügt, und Art. II Abs 1 lautet ‚Diese Verordnung tritt mit 1. August 2025 in Kraft.‘
+   Eine eigene Regel zum Beginn der Fristen enthält sie nicht.
 2. **Umbauzeile.** Ob die Zeile für geänderte Aufzüge (drei Jahre) der Baujahrzeile vorgeht oder neben ihr gilt (dann bindet bei
    ‚spätestens‘ die frühere), sagt der Text nicht: `rechtzeitig` antwortet nur, wo beide Zeilen übereinstimmen. `fristJahre` gibt
    für geänderte Aufzüge die Umbauzeile.

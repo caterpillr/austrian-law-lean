@@ -137,7 +137,7 @@ theorem gliedmassen_ohne_hilflosigkeit :
     pflegeGliedmassen ⟨2026, 1, 1⟩ 3 false = some .IV ∧ pflegeGliedmassen ⟨2026, 1, 1⟩ 8 true = some .III ∧
     pflegeGliedmassen ⟨2001, 12, 31⟩ 3 false = none := by decide
 
-/-- § 18 Abs 1 und 2 KOVG: Gebührt außerhalb der Aufzählung des Abs 3 eine Pflegezulage der Stufe `s`? Stufe I braucht
+/-- § 18 Abs 1 und 2 KOVG: Gebührt außerhalb der Aufzählung des Abs 3 eine Pflegezulage mindestens in der Höhe der Stufe `s`? Stufe I braucht
 Hilflosigkeit. Für die Stufen II bis V ist außergewöhnliche Pflege und Wartung nur notwendig (Abs 2: ‚setzt voraus‘);
 dazu muss die Schwere der Stufe entsprechen (`schwereDerStufe`, bei V auch Abs 2 letzter Satz; Einstufung im Einzelfall).
 Bei dauerndem Krankenlager gibt es Stufe II und III ohne diese Wertungen (Annahme 2). `none` vor dem 1. 1. 2002.
@@ -174,23 +174,24 @@ inductive Sehvermoegen where
 
 /-- § 19 Abs 4 und 5 Satz 1 KOVG: Stufe der Blindenzulage. `zusammenMitGebrechen`: erfordert der Verlust im Zusammenwirken
 mit anderen Gebrechen erhöhte Pflege (Abs 4 Satz 2), `besonders`: besonders erhöhtes Ausmaß (Abs 5 Satz 1). Bei praktisch
-Blinden nennt Abs 4 „Stufe III oder IV“: ohne nähere Angabe `none`. Abs 5 nennt nur den „Blinden“; für praktisch Blinde
-wendet das Modell ihn nicht an (Lesart).
+Blinden nennt Abs 4 „Stufe III oder IV“: ohne nähere Angabe `none`. Abs 5 nennt nur den „Blinden“; bei praktisch
+Blinden mit besonders erhöhtem Ausmaß gibt das Modell deshalb ebenfalls `none`.
 @key 10008166/p19/abs4 -/
 def blindenStufe (s : Sehvermoegen) (zusammenMitGebrechen besonders : Bool) : Option Stufe :=
   match s, besonders, zusammenMitGebrechen with
   | .blind, true, _ => some .V
   | .blind, false, true => some .IV
   | .blind, false, false => some .III
-  | .praktischBlind, _, true => none
-  | .praktischBlind, _, false => some .II
+  | .praktischBlind, false, false => some .II
+  | .praktischBlind, _, _ => none
 
-/-- § 19 Abs 4 und 5: die Stufen. Abs 5 Satz 1 spricht vom „Blinden“; für praktisch Blinde gibt das Modell dort nichts
-Zusätzliches. -/
+/-- § 19 Abs 4 und 5: die Stufen. Abs 5 Satz 1 spricht vom „Blinden“; für praktisch Blinde legt sich das Modell dort nicht
+fest (`none`). -/
 theorem blinden_stufen :
     blindenStufe .blind false false = some .III ∧ blindenStufe .blind true false = some .IV ∧
     blindenStufe .blind true true = some .V ∧ blindenStufe .praktischBlind false false = some .II ∧
-    blindenStufe .praktischBlind true false = none := by decide
+    blindenStufe .praktischBlind true false = none ∧ blindenStufe .praktischBlind false true = none ∧
+    blindenStufe .praktischBlind true true = none := by decide
 
 /-! ## Beträge -/
 

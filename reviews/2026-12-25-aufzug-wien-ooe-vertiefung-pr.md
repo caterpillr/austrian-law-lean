@@ -86,3 +86,10 @@ Die Entscheidungen VGW-111/067/24347/2014 und VGW-111/075/24345/2014 sind mit de
 | 8, 9 | Doc-Kommentare von `meldepflichtig` und `strafadressat` ergänzt. |
 | 10 | Beispiel mit Kommentar versehen (vor der gelesenen Fassung). |
 | 11 | § 16 Abs 1 im Abschnitt „Geltungsbeginn“ genannt. |
+
+## Nachtrag der Schlussprüfung
+
+* Die Kundmachung Oö. LGBl. Nr. 62/2025 ist jetzt gelesen: Art. I Z 1 fügt § 6a ein, Art. II Abs 1 setzt das Inkrafttreten mit
+  1. August 2025 fest, eine eigene Regel zum Beginn der Fristen des § 6a Abs 4 fehlt. Das spricht für die Lesart 2025; das Ergebnis
+  bleibt `offen`, Kopf, Frage und Befund nennen den Beleg.
+* Doc-Kommentar von `WrAufzG.Betrieb.musterFern` berichtigt (alle fünf Voraussetzungen erfüllt, nicht vier).

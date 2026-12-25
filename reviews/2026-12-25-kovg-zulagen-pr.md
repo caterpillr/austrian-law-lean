@@ -118,3 +118,9 @@ teilweise erledigt, obwohl die Tabelle ‚Erledigung‘ sie als erledigt führt.
 | P11 | § 29 Abs 2 unter „Nicht modelliert“. |
 | P12 | Doc-Kommentar `gebuehrt` nennt die Voraussetzung `zuerkanntAb ≤ stichtag`. |
 | P13 | Die genannten Sätze sind als ausgewiesen gekennzeichnet. |
+
+## Nachtrag der Schlussprüfung
+
+* `Pflegezulage.blindenStufe` gab für praktisch Blinde mit besonders erhöhtem Pflegeausmaß, aber ohne die Eingabe zu weiteren
+  Gebrechen, die Stufe II. § 19 Abs 5 spricht nur vom Blinden; das Ergebnis ist jetzt `none`, mit Beispielen in `blinden_stufen`.
+* Doc-Kommentar von `stufeGebuehrt`: gefragt ist, ob die Zulage mindestens in der Höhe der Stufe gebührt.
