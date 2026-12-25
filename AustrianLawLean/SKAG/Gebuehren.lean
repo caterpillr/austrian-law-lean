@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Krankenanstalten.Anstaltsart
 
 /-!
 # Salzburger Krankenanstaltengesetz 2000: wer zahlt, Gebührenrechnung, Verzugszinsen (§§ 65 bis 67 SKAG)
@@ -26,6 +27,12 @@ Fassung: RIS, geltende Fassung am 25. Dezember 2026 (Gesetzesnummer 20000045): �
   der Verpflichtete die behauptete Leistungspflicht dem Grund oder der Höhe nach bestreitet“
 * **§ 67 Abs 4:** „Gesetzliche Verzugszinsen können nach Ablauf von sechs Wochen ab dem Fälligkeitstag verrechnet werden.“
 
+**Öffentlich oder privat:** §§ 65 bis 67 stehen im Abschnitt über öffentliche Anstalten. Bis Ende 2012 übernahm § 80 SKAG für
+alle privaten § 65 und § 67 Abs 1 und 4 sinngemäß (`LSB40007059`, `LSB40007364`, `LSB40012568`); seit 1. Jänner 2013 nur noch
+§ 67 Abs 1 und 4 für gemeinnützige private (`LSB40014396`, `LSB40023179`: Abs 2). § 66 (Rechnung, Zahlungsfrist) und § 67
+Abs 3 (Verwaltungsvollstreckung) stehen in keiner Fassung darin. Wo die Verweisnorm eine Vorschrift nicht nennt, gibt die Funktion
+`offen`.
+
 ## Stichtage
 
 Alle Funktionen dieser Datei rechnen die Fassung ab 1. Jänner 2005 und geben davor `offen`: der Tag der Rechnung, der Fälligkeit
@@ -46,6 +53,10 @@ kein Beweis, dass es keine gibt.
 * **Verzugszinsen erst nach sechs Wochen, und nur als Befugnis (`verzugszinsen_grenze_sbg`):** Salzburg sagt ‚können‘, die Steiermark
   in § 85 Abs 1 StKAG ‚sind zu verrechnen‘ (siehe `StKAG/Gebuehren.lean`). Den Unterschied zwischen
   Befugnis und Pflicht tragen nur die Funktionsnamen und der Wortlaut; der Satz prüft den Grenztag.
+
+**Lücke Frühjahr 2020:** Nicht geprüft, ob die COVID-19-Fristengesetze die Zahlungsfrist oder die Verzugszinsen in der Zeit
+vom 22. März bis 30. April 2020 gehemmt oder unterbrochen haben; die Antworten für Fristen, die in diese Zeit fallen, sind insoweit
+nicht gesichert.
 
 **Annahmen (Lesarten):** (1) Die zwei Wochen laufen ab dem Tag der Übermittlung; der Tag selbst zählt nicht (§ 902 Abs 1 ABGB).
 Ob das Ende auf einen Samstag, Sonntag oder Feiertag verschoben wird, sagt § 66 nicht; `rahmen` wählt die Regel, `none` lässt
@@ -76,6 +87,7 @@ namespace AustrianLawLean.SKAG.Gebuehren
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Fristende
+open AustrianLawLean.Krankenanstalten
 
 /-! ## Wer zahlt (§ 65) -/
 
@@ -94,20 +106,28 @@ inductive Zahler where
 Hilfsbedürftigkeit kann die Fürsorge die Gebühren tragen (§ 65 Abs 3, nicht modelliert), dann `offen`.
 @key 20000045/p65/abs1
 @key 20000045/p65/abs2 -/
-def zahler (stichtag : Datum) (traegerKommtAuf andereVerpflichtet : Bool) (hilfsbeduerftig : Wertung) : Zahler :=
+def zahler (stichtag : Datum) (art : Anstaltsart) (traegerKommtAuf andereVerpflichtet : Bool) (hilfsbeduerftig : Wertung) :
+    Zahler :=
   if Datum.lt stichtag ⟨2005, 1, 1⟩ then .offen
+  else if art != .oeffentlich && !Datum.lt stichtag ⟨2013, 1, 1⟩ then .offen
   else if traegerKommtAuf then .nichtNachAbs1
   else if hilfsbeduerftig != .nein then .offen
   else if andereVerpflichtet then .anderePerson else .patient
 
 /-- Ausgewiesen: folgt unmittelbar aus der Eingabe. -/
 theorem teilweise_nicht_selbst (s : Datum) (h : Datum.lt s ⟨2005, 1, 1⟩ = false) (a : Bool) (w : Wertung) :
-    zahler s true a w = .nichtNachAbs1 := by
+    zahler s .oeffentlich true a w = .nichtNachAbs1 := by
+  have hb : (Anstaltsart.oeffentlich != Anstaltsart.oeffentlich) = false := by decide
   simp [zahler, h]
 
 theorem zahler_faelle :
-    zahler ⟨2026, 1, 7⟩ false false .nein = .patient ∧ zahler ⟨2026, 1, 7⟩ false true .nein = .anderePerson ∧
-      zahler ⟨2026, 1, 7⟩ false false .offen = .offen ∧ zahler ⟨2004, 12, 31⟩ false false .nein = .offen := by
+    zahler ⟨2026, 1, 7⟩ .oeffentlich false false .nein = .patient ∧
+      zahler ⟨2026, 1, 7⟩ .oeffentlich false true .nein = .anderePerson ∧
+      zahler ⟨2026, 1, 7⟩ .oeffentlich false false .offen = .offen ∧
+      zahler ⟨2004, 12, 31⟩ .oeffentlich false false .nein = .offen ∧
+      zahler ⟨2012, 12, 31⟩ .privat false false .nein = .patient ∧
+      zahler ⟨2013, 1, 1⟩ .privat false false .nein = .offen ∧
+      zahler ⟨2026, 1, 7⟩ .privatGemeinnuetzig false false .nein = .offen := by
   decide +kernel
 
 /-! ## Fristen bis zu einer Handlung -/
@@ -125,48 +145,59 @@ def handlungRechtzeitig (ende tag : Datum) (rahmen : Option Regel) (k : Fristkal
 
 /-- § 66 Abs 1 Satz 2: eine Zwischenrechnung kann ab 30 Tagen Anstaltspflege gelegt werden.
 @key 20000045/p66/abs1/satz2 -/
-def zwischenrechnungZulaessig (stichtag : Datum) (pflegetage : Nat) : Wertung :=
-  if Datum.lt stichtag ⟨2005, 1, 1⟩ then .offen else .ofBool (30 ≤ pflegetage)
+def zwischenrechnungZulaessig (stichtag : Datum) (art : Anstaltsart) (pflegetage : Nat) : Wertung :=
+  if Datum.lt stichtag ⟨2005, 1, 1⟩ then .offen
+  else if art != .oeffentlich then .offen else .ofBool (30 ≤ pflegetage)
 
 theorem zwischenrechnung_grenze :
-    zwischenrechnungZulaessig ⟨2026, 1, 7⟩ 29 = .nein ∧ zwischenrechnungZulaessig ⟨2026, 1, 7⟩ 30 = .ja ∧
-      zwischenrechnungZulaessig ⟨2004, 1, 7⟩ 30 = .offen := by
+    zwischenrechnungZulaessig ⟨2026, 1, 7⟩ .oeffentlich 29 = .nein ∧ zwischenrechnungZulaessig ⟨2026, 1, 7⟩ .oeffentlich 30 = .ja ∧
+      zwischenrechnungZulaessig ⟨2004, 1, 7⟩ .oeffentlich 30 = .offen ∧
+      zwischenrechnungZulaessig ⟨2026, 1, 7⟩ .privatGemeinnuetzig 30 = .offen := by
   decide +kernel
 
 /-- § 66 Abs 1 Satz 1: bezahlt am `tag`, noch innerhalb der zwei Wochen ab der Übermittlung? Nur die Regelfrist: eine längere
 Frist oder Teilbeträge (§ 66 Abs 2) sind nicht berücksichtigt.
 @key 20000045/p66/abs1/satz1 -/
-def bezahltInRegelfrist (uebermittlung tag : Datum) (rahmen : Option Regel) (k : Fristkalender) : Wertung :=
+def bezahltInRegelfrist (uebermittlung : Datum) (art : Anstaltsart) (tag : Datum) (rahmen : Option Regel) (k : Fristkalender) :
+    Wertung :=
   if Datum.lt uebermittlung ⟨2005, 1, 1⟩ then .offen
+  else if art != .oeffentlich then .offen
   else handlungRechtzeitig (Datum.plusTage uebermittlung 14) tag rahmen k
 
 /-- Übermittelt am Montag, 4. Mai 2026: der 18. Mai ist rechtzeitig, der 19. nicht. -/
 theorem bezahlt_grenze :
-    bezahltInRegelfrist ⟨2026, 5, 4⟩ ⟨2026, 5, 18⟩ none argKalender = .ja ∧
-      bezahltInRegelfrist ⟨2026, 5, 4⟩ ⟨2026, 5, 19⟩ none argKalender = .nein := by
+    bezahltInRegelfrist ⟨2026, 5, 4⟩ .oeffentlich ⟨2026, 5, 18⟩ none argKalender = .ja ∧
+      bezahltInRegelfrist ⟨2026, 5, 4⟩ .oeffentlich ⟨2026, 5, 19⟩ none argKalender = .nein := by
   decide +kernel
 
 /-- Übermittelt am Samstag, 9. Mai 2026: das rechnerische Ende (23. Mai) ist ein Samstag, der 25. Mai der Pfingstmontag; der
 26. Mai ist ohne Rahmen `offen`, mit `keine` zu spät. -/
 theorem bezahlt_wochenende :
-    bezahltInRegelfrist ⟨2026, 5, 9⟩ ⟨2026, 5, 23⟩ none argKalender = .ja ∧
-      bezahltInRegelfrist ⟨2026, 5, 9⟩ ⟨2026, 5, 26⟩ none argKalender = .offen ∧
-      bezahltInRegelfrist ⟨2026, 5, 9⟩ ⟨2026, 5, 26⟩ (some .keine) argKalender = .nein ∧
-      bezahltInRegelfrist ⟨2026, 5, 9⟩ ⟨2026, 5, 27⟩ none argKalender = .nein := by
+    bezahltInRegelfrist ⟨2026, 5, 9⟩ .oeffentlich ⟨2026, 5, 23⟩ none argKalender = .ja ∧
+      bezahltInRegelfrist ⟨2026, 5, 9⟩ .oeffentlich ⟨2026, 5, 26⟩ none argKalender = .offen ∧
+      bezahltInRegelfrist ⟨2026, 5, 9⟩ .oeffentlich ⟨2026, 5, 26⟩ (some .keine) argKalender = .nein ∧
+      bezahltInRegelfrist ⟨2026, 5, 9⟩ .oeffentlich ⟨2026, 5, 27⟩ none argKalender = .nein ∧
+      bezahltInRegelfrist ⟨2026, 5, 9⟩ .privat ⟨2026, 5, 23⟩ none argKalender = .offen := by
   decide +kernel
 
 /-! ## Verzugszinsen und Vollstreckung (§ 67) -/
 
-/-- § 67 Abs 4: dürfen am `tag` Verzugszinsen verrechnet werden? (Befugnis, keine Pflicht.)
+/-- § 67 Abs 4: dürfen am `tag` Verzugszinsen verrechnet werden? (Befugnis, keine Pflicht.) Für private ohne Gemeinnützigkeit gilt die
+Vorschrift nur für Fälligkeiten vor 2013.
 @key 20000045/p67/abs4
 @key 20000045/p67/abs1 -/
-def verzugszinsenZulaessig (faellig tag : Datum) : Wertung :=
-  if Datum.lt faellig ⟨2005, 1, 1⟩ then .offen else .ofBool (Datum.lt (Datum.plusTage faellig 42) tag)
+def verzugszinsenZulaessig (faellig : Datum) (art : Anstaltsart) (tag : Datum) : Wertung :=
+  if Datum.lt faellig ⟨2005, 1, 1⟩ then .offen
+  else if art == .privat && !Datum.lt faellig ⟨2013, 1, 1⟩ then .offen
+  else .ofBool (Datum.lt (Datum.plusTage faellig 42) tag)
 
 theorem verzugszinsen_grenze_sbg :
-    verzugszinsenZulaessig ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ = .nein ∧
-      verzugszinsenZulaessig ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ = .ja ∧
-      verzugszinsenZulaessig ⟨2004, 3, 2⟩ ⟨2026, 4, 14⟩ = .offen := by
+    verzugszinsenZulaessig ⟨2026, 3, 2⟩ .oeffentlich ⟨2026, 4, 13⟩ = .nein ∧
+      verzugszinsenZulaessig ⟨2026, 3, 2⟩ .oeffentlich ⟨2026, 4, 14⟩ = .ja ∧
+      verzugszinsenZulaessig ⟨2004, 3, 2⟩ .oeffentlich ⟨2026, 4, 14⟩ = .offen ∧
+      verzugszinsenZulaessig ⟨2026, 3, 2⟩ .privatGemeinnuetzig ⟨2026, 4, 14⟩ = .ja ∧
+      verzugszinsenZulaessig ⟨2026, 3, 2⟩ .privat ⟨2026, 4, 14⟩ = .offen ∧
+      verzugszinsenZulaessig ⟨2012, 3, 2⟩ .privat ⟨2012, 4, 14⟩ = .ja := by
   decide +kernel
 
 /-- § 67 Abs 3: Verwaltungsvollstreckung im Antragsverfahren. -/
@@ -179,24 +210,33 @@ inductive Vollstreckung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 67 Abs 3.
+/-- § 67 Abs 3; private Anstalten: `offen`.
 @key 20000045/p67/abs3 -/
-def vollstreckung (stichtag : Datum) (antragMitRueckstandsausweis bestritten : Bool) : Vollstreckung :=
+def vollstreckung (stichtag : Datum) (art : Anstaltsart) (antragMitRueckstandsausweis bestritten : Bool) : Vollstreckung :=
   if Datum.lt stichtag ⟨2005, 1, 1⟩ then .offen
+  else if art != .oeffentlich then .offen
   else if bestritten then .einzustellen
   else if antragMitRueckstandsausweis then .zulaessig else .keinAntrag
 
 /-- Wer bestreitet, beendet das Verwaltungsvollstreckungsverfahren, auch mit Antrag und Rückstandsausweis. -/
 theorem bestritten_einstellen (s : Datum) (h : Datum.lt s ⟨2005, 1, 1⟩ = false) (a : Bool) :
-    vollstreckung s a true = .einzustellen := by
+    vollstreckung s .oeffentlich a true = .einzustellen := by
+  have hb : (Anstaltsart.oeffentlich != Anstaltsart.oeffentlich) = false := by decide
   simp [vollstreckung, h]
 
 theorem vollstreckung_faelle :
-    vollstreckung ⟨2026, 1, 7⟩ true false = .zulaessig ∧ vollstreckung ⟨2026, 1, 7⟩ false false = .keinAntrag ∧
-      vollstreckung ⟨2004, 1, 7⟩ true false = .offen := by
+    vollstreckung ⟨2026, 1, 7⟩ .oeffentlich true false = .zulaessig ∧
+      vollstreckung ⟨2026, 1, 7⟩ .oeffentlich false false = .keinAntrag ∧
+      vollstreckung ⟨2004, 1, 7⟩ .oeffentlich true false = .offen ∧
+      vollstreckung ⟨2026, 1, 7⟩ .privatGemeinnuetzig true false = .offen := by
   decide +kernel
 
-example : zahler ⟨2026, 1, 7⟩ true true .nein = .nichtNachAbs1 := teilweise_nicht_selbst ⟨2026, 1, 7⟩ (by decide +kernel) true _
-example : vollstreckung ⟨2026, 1, 7⟩ true true = .einzustellen := bestritten_einstellen ⟨2026, 1, 7⟩ (by decide +kernel) true
+example : zahler ⟨2026, 1, 7⟩ .oeffentlich true true .nein = .nichtNachAbs1 :=
+  teilweise_nicht_selbst ⟨2026, 1, 7⟩ (by decide +kernel) true _
+example : vollstreckung ⟨2026, 1, 7⟩ .oeffentlich true true = .einzustellen :=
+  bestritten_einstellen ⟨2026, 1, 7⟩ (by decide +kernel) true
+/-- Private ohne Gemeinnützigkeit: die Grenze 1. Jänner 2013 beidseitig. -/
+example : verzugszinsenZulaessig ⟨2012, 12, 31⟩ .privat ⟨2013, 3, 1⟩ = .ja ∧
+    verzugszinsenZulaessig ⟨2013, 1, 1⟩ .privat ⟨2013, 3, 1⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.SKAG.Gebuehren

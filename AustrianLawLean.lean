@@ -2961,6 +2961,7 @@ import AustrianLawLean.KOVG.Rente
 import AustrianLawLean.KOVG.RenteAllaussagen
 import AustrianLawLean.KOVG.Schwerstbeschaedigt
 import AustrianLawLean.KOVG.Zusatzrente
+import AustrianLawLean.Krankenanstalten.Anstaltsart
 import AustrianLawLean.Krankenanstalten.Kostenbeitrag
 import AustrianLawLean.Krankenanstalten.Vergleich
 import AustrianLawLean.KryptowaehrungsVO.Anschaffungskosten

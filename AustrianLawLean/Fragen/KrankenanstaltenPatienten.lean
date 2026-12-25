@@ -12,94 +12,76 @@ Keine Rechtsauskunft. Siehe README.
 
 Die Antworten gelten für die am 25. Dezember 2026 geltenden Fassungen des Salzburger Krankenanstaltengesetzes 2000 (SKAG) und des
 Steiermärkischen Krankenanstaltengesetzes 2012 (StKAG). Wo eine Frage eine Krankenanstalt ‚öffentlich‘ nennt, ist eine Anstalt
-mit Öffentlichkeitsrecht gemeint.
+mit Öffentlichkeitsrecht gemeint. Private Spitäler folgen in vielem anderen Regeln.
 -/
 
 namespace AustrianLawLean.Fragen.KrankenanstaltenPatienten
 
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Fristende
+open AustrianLawLean.Krankenanstalten
 
-/-- Frage: Darf ein Salzburger Spital eine im März 2014 abgeschlossene Krankengeschichte im April 2024 wegwerfen?
-
-Nein. Sie ist mindestens dreißig Jahre ab ihrem Abschluss aufzubewahren (§ 35 Abs 8 SKAG). -/
+/-- **Frage:** Sie waren im März 2014 in einem Salzburger Spital in Behandlung. Darf das Spital Ihre Krankengeschichte im April 2024 wegwerfen?
+    **Antwort:** Nein. Salzburger Spitäler müssen Krankengeschichten mindestens dreißig Jahre ab ihrem Abschluss aufbewahren. -/
 theorem krankengeschichte_nach_zehn_jahren :
     SKAG.Patient.mindestfristAbgelaufen .krankengeschichte ⟨2014, 3, 10⟩ ⟨2024, 4, 10⟩ = .nein := by decide +kernel
 
-/-- Frage: Gilt das auch für Aufzeichnungen über eine ambulante Behandlung, also dreißig Jahre?
-
-Nein. In Salzburg sind es für ambulante Untersuchungen und Behandlungen mindestens zehn Jahre (§ 35 Abs 8 SKAG); im April 2024 ist die Frist zu Aufzeichnungen
-aus März 2014 abgelaufen. -/
+/-- **Frage:** Sie wurden in Salzburg im März 2014 nur ambulant behandelt. Darf das Salzburger Spital die Aufzeichnungen darüber im April 2024 vernichten?
+    **Antwort:** Ja. In Salzburg müssen Aufzeichnungen über ambulante Behandlungen mindestens zehn Jahre aufbewahrt werden. Diese Mindestfrist ist im April 2024 abgelaufen. -/
 theorem ambulant_nach_zehn_jahren :
     SKAG.Patient.mindestfristAbgelaufen .ambulant ⟨2014, 3, 10⟩ ⟨2024, 4, 10⟩ = .ja := by decide +kernel
 
-/-- Frage: Darf ein Salzburger Spital ein Röntgenbild, das dreißig Jahre lang verlässlich lesbar bleibt, nach elf Jahren vernichten?
-
-Offen. In Salzburg (§ 35 Abs 8 SKAG) lässt der Satz nicht eindeutig erkennen, ob die kürzere Frist für haltbare Bilder gilt. -/
+/-- **Frage:** Sie haben in einem Salzburger Spital ein Röntgenbild von 2014, das dreißig Jahre lang verlässlich lesbar bleibt. Darf das Salzburger Spital es im April 2025 vernichten?
+    **Antwort:** Offen. Ob in Salzburg für haltbare Bilder zehn oder dreißig Jahre gelten, sagt der Gesetzestext nicht eindeutig. -/
 theorem roentgen_haltbar_offen :
     SKAG.Patient.mindestfristAbgelaufen (.bildOderVideo true) ⟨2014, 3, 10⟩ ⟨2025, 4, 10⟩ = .offen := by decide +kernel
 
-/-- Frage: Muss ein steirisches Spital den Partner aufnehmen, der die Patientin nur begleiten will, wenn Platz ist?
+/-- **Frage:** Sie wollen Ihre Partnerin in einem öffentlichen Spital in der Steiermark begleiten, ohne selbst Spitalspflege zu brauchen, und es ist Platz. Muss das steirische Spital Sie aufnehmen?
+    **Antwort:** Ja. In öffentlichen Spitälern in der Steiermark sind solche Begleitpersonen aufzunehmen, wenn es räumlich möglich ist. -/
+theorem steirische_begleitung : StKAG.Patient.begleitperson ⟨2026, 3, 9⟩ .oeffentlich false true = .muss := by decide +kernel
 
-Ja. Nach § 68 Abs 2 StKAG sind nicht anstaltsbedürftige Begleitpersonen aufzunehmen, wenn dies räumlich möglich ist. -/
-theorem steirische_begleitung : StKAG.Patient.begleitperson ⟨2026, 3, 9⟩ false true = .muss := by decide +kernel
-
-/-- Frage: Und in Salzburg, wenn die ärztliche Leitung zustimmt und Platz ist, aber kein besonderer Grund vorliegt?
-
-Nein. § 55 SKAG lässt das nur in besonders berücksichtigungswürdigen Fällen zu. -/
+/-- **Frage:** Sie wollen Ihren Partner in einem öffentlichen Spital in Salzburg begleiten, die ärztliche Leitung würde zustimmen und Platz ist da, aber es gibt keinen besonderen Grund. Darf das Salzburger Spital Sie aufnehmen?
+    **Antwort:** Nein. In Salzburg darf eine solche Begleitperson nur in besonders berücksichtigungswürdigen Fällen aufgenommen werden. -/
 theorem salzburger_begleitung :
-    SKAG.Patient.begleitperson ⟨2026, 3, 9⟩ false .nein true true = .nichtZulaessig := by decide +kernel
+    SKAG.Patient.begleitperson ⟨2026, 3, 9⟩ .oeffentlich false .nein true true = .nichtZulaessig := by decide +kernel
 
-/-- Frage: Kann ein Salzburger Spital jemanden entlassen, der wiederholt gegen die Anstaltsordnung (Hausordnung) verstößt, obwohl er noch
-Spitalspflege braucht, wenn er nicht unabweisbar ist?
-
-Ja. § 56 Abs 1 SKAG sagt, dass er dann zu entlassen ist. -/
+/-- **Frage:** Sie brauchen in einem öffentlichen Salzburger Spital noch Pflege, verstoßen aber wiederholt gegen die Hausordnung, und ein Notfall sind Sie nicht. Müssen Sie in Salzburg damit rechnen, entlassen zu werden?
+    **Antwort:** Ja. In Salzburg ist dann zu entlassen. Wer sofort im Spital behandelt werden muss, darf deswegen nicht entlassen werden. -/
 theorem hausordnung_salzburg :
-    SKAG.Patient.zuEntlassen ⟨2026, 3, 9⟩ ⟨.nein, false, .ja, .nein, false⟩ = .ja := by decide +kernel
+    SKAG.Patient.zuEntlassen ⟨2026, 3, 9⟩ .oeffentlich ⟨.nein, false, .ja, .nein, false⟩ = .ja := by decide +kernel
 
-/-- Frage: Darf ein behördlich eingewiesener Patient auf eigenen Wunsch früher gehen?
-
-Nein. In Salzburg und in der Steiermark ist die vorzeitige Entlassung dann nicht zulässig. -/
+/-- **Frage:** Sie sind in Salzburg oder der Steiermark von einer Behörde in ein Spital eingewiesen worden. Dürfen Sie auf eigenen Wunsch früher gehen?
+    **Antwort:** Nein. In Salzburg und in der Steiermark ist eine vorzeitige Entlassung dann nicht zulässig. -/
 theorem eingewiesen_nicht_frueher :
     SKAG.Patient.vorzeitig ⟨2026, 3, 9⟩ true = .unzulaessig ∧
       StKAG.Patient.vorzeitig ⟨2026, 3, 9⟩ true = .unzulaessig := by decide +kernel
 
-/-- Frage: Darf ein öffentliches Spital in Salzburg oder der Steiermark eine Leiche obduzieren, wenn es dafür keine Anordnung und kein öffentliches oder
-wissenschaftliches Interesse gibt und weder der Verstorbene noch die Angehörigen zugestimmt haben?
-
-Nein (§ 57 SKAG, § 71 StKAG). -/
+/-- **Frage:** Ein Angehöriger von Ihnen ist in einem öffentlichen Spital in Salzburg oder der Steiermark verstorben, und es gibt keinen Grund für eine Obduktion wie eine Anordnung oder eine unklare Diagnose. Weder der Verstorbene noch Sie als nächste Angehörige haben zugestimmt. Darf das Salzburger oder steirische Spital dennoch obduzieren?
+    **Antwort:** Nein. Ohne einen solchen Grund braucht eine Obduktion in Salzburg und der Steiermark eine Zustimmung. Entweder hat der Verstorbene zu Lebzeiten zugestimmt oder die nächsten Angehörigen stimmen zu. -/
 theorem obduktion_ohne_zustimmung :
-    SKAG.Patient.obduktion ⟨2026, 3, 9⟩ true false .nein false false = .darfNicht ∧
-      StKAG.Patient.obduktion ⟨2026, 3, 9⟩ true false .nein false false = .darfNicht := by decide +kernel
+    SKAG.Patient.obduktion ⟨2026, 3, 9⟩ .oeffentlich false .nein .nein false false = .darfNicht ∧
+      StKAG.Patient.obduktion ⟨2026, 3, 9⟩ .oeffentlich false .nein .nein false false false = .darfNicht := by decide +kernel
 
-/-- Frage: Wird in der Steiermark durch ein Ansuchen um Ratenzahlung die Frist für den Einspruch gegen die Spitalsrechnung
-gewahrt?
-
-Nein. Ansuchen um Zahlungsaufschub oder Teilzahlung gelten nicht als Einspruch (§ 85 Abs 3 StKAG). -/
+/-- **Frage:** Sie haben in der Steiermark eine Rechnung eines öffentlichen Spitals bekommen und nur um Ratenzahlung gebeten. Ist damit die Frist für den Einspruch gewahrt?
+    **Antwort:** Nein. In der Steiermark gilt ein Ansuchen um Zahlungsaufschub oder Raten nicht als Einspruch. Wer Einwände hat, muss rechtzeitig schriftlich und begründet bei der Stelle Einspruch erheben, die die Rechnung ausgestellt hat. -/
 theorem raten_kein_einspruch :
-    StKAG.Gebuehren.wirksamerEinspruch ⟨2026, 3, 9⟩ ⟨⟨2026, 3, 10⟩, true, true, true, true⟩ none argKalender = .nein := by
+    StKAG.Gebuehren.wirksamerEinspruch ⟨2026, 3, 9⟩ .oeffentlich ⟨⟨2026, 3, 10⟩, true, true, true, true⟩ none argKalender = .nein := by
   decide +kernel
 
-/-- Frage: Kostet eine Spitalsrechnung in der Steiermark Verzugszinsen, wenn sie sieben Wochen nach der Vorschreibung noch offen
-ist?
-
-Ja. Nach Ablauf von sechs Wochen sind die gesetzlichen Verzugszinsen zu verrechnen. -/
+/-- **Frage:** Sie haben die Rechnung eines öffentlichen Spitals in der Steiermark sieben Wochen nach ihrer Vorschreibung noch nicht bezahlt. Fallen Verzugszinsen an?
+    **Antwort:** Ja. In der Steiermark sind nach Ablauf von sechs Wochen ab der Fälligkeit die gesetzlichen Verzugszinsen zu verrechnen. -/
 theorem sieben_wochen_zinsen :
-    StKAG.Gebuehren.verzugszinsenPflicht ⟨2026, 3, 2⟩ ⟨2026, 4, 20⟩ = .ja := by decide +kernel
+    StKAG.Gebuehren.verzugszinsenPflicht ⟨2026, 3, 2⟩ .oeffentlich ⟨2026, 4, 20⟩ = .ja := by decide +kernel
 
-/-- Frage: Kann ein Salzburger Spital eine bestrittene Rechnung im Verwaltungsweg eintreiben?
-
-Nein. Das Vollstreckungsverfahren ist einzustellen; der Anspruch kann aber gerichtlich geltend gemacht werden (§ 67 Abs 3 SKAG). -/
+/-- **Frage:** Sie bestreiten in Salzburg die Rechnung eines öffentlichen Spitals. Kann das Salzburger Spital den Betrag trotzdem im Verwaltungsweg eintreiben?
+    **Antwort:** Nein. In Salzburg wird das Vollstreckungsverfahren im Verwaltungsweg dann eingestellt. Das Spital kann den Anspruch aber vor Gericht geltend machen. -/
 theorem bestritten_nicht_verwaltungsweg :
-    SKAG.Gebuehren.vollstreckung ⟨2026, 3, 9⟩ true true = .einzustellen := by decide +kernel
+    SKAG.Gebuehren.vollstreckung ⟨2026, 3, 9⟩ .oeffentlich true true = .einzustellen := by decide +kernel
 
-/-- Frage: Muss ein öffentliches Spital in Salzburg oder der Steiermark jemanden aufnehmen, der gesetzlich (sozial)
-krankenversichert ist, Spitalspflege braucht, kein Notfall (nicht unabweisbar) ist und in Österreich wohnt, wenn es für die Behandlung
-eingerichtet ist und Platz hat?
-
-Ja (§ 54 Abs 2 SKAG, §§ 67 und 87 StKAG). Fehlen Platz oder Einrichtung, bleibt es im Modell offen; Unabweisbare sind immer aufzunehmen. Eine private Versicherung allein genügt dafür nicht. -/
+/-- **Frage:** Sie sind gesetzlich krankenversichert, wohnen in Österreich, brauchen Spitalspflege und sind kein Notfall. Muss ein öffentliches Spital in Salzburg oder der Steiermark Sie aufnehmen, wenn es dafür eingerichtet ist und Platz hat?
+    **Antwort:** Ja. In Salzburg und der Steiermark müssen öffentliche Spitäler gesetzlich Krankenversicherte dann aufnehmen. Eine private Versicherung allein genügt dafür nicht. -/
 theorem sozialversichert_aufnehmen :
-    SKAG.Betrieb.aufnahme ⟨2026, 3, 9⟩ true ⟨.ja, false, .nein, true, .nein, .nein⟩ = .muss ∧
-      StKAG.Betrieb.aufnahme ⟨2026, 3, 9⟩ true ⟨.ja, false, .nein, true, .nein, .nein⟩ = .muss := by decide +kernel
+    SKAG.Betrieb.aufnahme ⟨2026, 3, 9⟩ .oeffentlich ⟨.ja, false, .nein, true, .nein, .nein⟩ = .muss ∧
+      StKAG.Betrieb.aufnahme ⟨2026, 3, 9⟩ .oeffentlich .offen ⟨.ja, false, .nein, true, .nein, .nein⟩ = .muss := by decide +kernel
 
 end AustrianLawLean.Fragen.KrankenanstaltenPatienten

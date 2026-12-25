@@ -33,8 +33,7 @@ Die Funktionen mit `stichtag` rechnen ab dem Inkrafttreten der angegebenen Fassu
 ## Rechtsprechung
 
 Volltextsuche ‚Tiroler Schischulgesetz Schischulinhaber‘ und ‚Tiroler Schischulgesetz Lehrkraft Titel‘ (25. 12. 2026) bei VwGH, VfGH, OGH und
-den Landesverwaltungsgerichten: bei VwGH und VfGH kein Treffer; die Treffer beim OGH betreffen die Exekution, nicht das Schischulrecht. Die
-folgenden Entscheidungen sind solche eines Landesverwaltungsgerichts und binden nur den entschiedenen Fall.
+den Landesverwaltungsgerichten: bei VwGH und VfGH kein Treffer. Die folgenden Entscheidungen sind solche eines Landesverwaltungsgerichts und binden nur den entschiedenen Fall.
 
 * **LVwG Tirol LVwG-2024/47/1223-5, 16. 7. 2024 (`ECLI:AT:LVWGTI:2024:LVwG.2024.47.1223.5`):** ‚Gästeaufnahme‘ ist die Buchung. Eine Buchung, die
   der Gast elektronisch über die Homepage der Schischule selbst vornimmt, ist nicht an den Standort des Schischulbüros gebunden; eine
@@ -42,6 +41,12 @@ folgenden Entscheidungen sind solche eines Landesverwaltungsgerichts und binden 
   um ein anderes Schischulgebiet; der Vorwurf ließ sich nicht nachweisen.
 * **LVwG Tirol LVwG-2017/29/1583-6, 16. 8. 2017 (`ECLI:AT:LVWGTI:2017:LVwG.2017.29.1583.6`):** Waren zum Stichtag keine Lehrkräfte tätig, ist
   keine ‚Leermeldung‘ nach § 9 Abs 4 zu erstatten; das Verfahren wurde insoweit eingestellt.
+
+Beim OGH behandelt 8. 7. 2003, 4Ob93/03k (`ECLI:AT:OGH0002:2003:0040OB00093.03K.0708.000`, UWG, Beschluss im Provisorialverfahren,
+Revisionsrekurs zurückgewiesen) § 5 Abs 2 und § 8 Abs 2: Ein Zusammenschluss mehrerer Schischulen zu einer OEG ist im Gesetz nicht
+geregelt und nicht ausdrücklich verboten; die Ansicht, damit und mit den erweiterten Möglichkeiten zur Aufnahme, Werbung und zum
+Sammeln verstoße der Zusammenschluss nicht gegen das Gesetz, ist »mit guten Gründen vertretbar«. Das ist keine bindende Auslegung
+und entscheidet keine Funktion dieses Moduls.
 
 ## Spannungen
 
@@ -61,8 +66,9 @@ in einem anderen Gebiet zu beurteilen. Für eine persönliche Buchung im eigenen
 
 * **Online buchen geht nach LVwG Tirol von überall (`online_buchung_ueberall`):** Die elektronische Buchung durch den Gast selbst ist nach dem LVwG nicht
   ortsgebunden; persönlich außerhalb des eigenen Schischulgebietes ist die Aufnahme unzulässig (`persoenlich_ausserhalb_gebiet`).
-* **Die Jahresmeldung läuft wegen des Wochenendes später ab (`jahresmeldung_2027_wochenende`):** Der 31. Jänner 2027 ist ein Sonntag; im
-  Modell ist die Meldung noch am 1. Februar 2027 rechtzeitig (**Lesart**, Art 5 EuFrÜb).
+* **Wochenende bei der Jahresmeldung offen (`jahresmeldung_2027_wochenende`):** Der 31. Jänner 2027 ist ein Sonntag. § 9 Abs 4
+  sagt nichts zum Wochenende: Bis 31. Jänner ist die Meldung sicher rechtzeitig, am Montag, 1. Februar, `offen` (Verschiebung nach
+  Art 5 EuFrÜb nur, wenn man sie anwendet).
 
 ## Nicht modelliert
 
@@ -158,33 +164,38 @@ def fassung9Ab : Datum := ⟨2019, 1, 1⟩
 def meldungEndeRechnerisch (amErstenJaenner : Bool) (jahr : Nat) (beginn : Datum) : Datum :=
   if amErstenJaenner then ⟨jahr, 1, 31⟩ else Datum.plusTage beginn 14
 
-/-- § 9 Abs 4: Ist die Meldung am Tag `meldung` rechtzeitig? Die Verschiebung des Fristendes an einem Samstag, Sonntag oder Feiertag folgt der
-    Voreinstellung des Zivilrechts (Art 5 EuFrÜb, **Lesart**; das Landesgesetz sagt dazu nichts). `none` vor der angewandten Fassung. -/
-def meldungRechtzeitig (k : Fristkalender) (amErstenJaenner : Bool) (jahr : Nat) (beginn meldung : Datum) : Option Wertung :=
+/-- § 9 Abs 4: Ist die Meldung am Tag `meldung` rechtzeitig? Ob ein Fristende am Samstag, Sonntag oder Feiertag vorrückt, sagt das
+    Landesgesetz nicht: `rahmen` wählt die Regel, `none` lässt zwischen dem rechnerischen Tag und dem nach der zivilrechtlichen
+    Regel (Art 5 EuFrÜb) verschobenen `offen`. `none` als Ergebnis vor der angewandten Fassung. -/
+def meldungRechtzeitig (k : Fristkalender) (amErstenJaenner : Bool) (jahr : Nat) (beginn meldung : Datum)
+    (rahmen : Option Regel) : Option Wertung :=
   if ab2000 (meldungEndeRechnerisch amErstenJaenner jahr beginn) && Datum.le fassung9Ab meldung then
-    some ((Fristfunktion.zivilrecht.ende k (Datum.toTag (meldungEndeRechnerisch amErstenJaenner jahr beginn))).rechtzeitig (Datum.toTag meldung))
+    let n := Datum.toTag (meldungEndeRechnerisch amErstenJaenner jahr beginn)
+    some (match rahmen with
+      | some r => (r.ende k n).rechtzeitig (Datum.toTag meldung)
+      | none => (Ende.aus n (Regel.zivilrecht.ende k n).spaet).rechtzeitig (Datum.toTag meldung))
   else none
 
 /-- § 9 Abs 4: Ist überhaupt eine Jahresmeldung zu erstatten? Nur wenn am 1. Jänner Lehrkräfte tätig waren (LVwG-2017/29/1583-6: keine
     ‚Leermeldung‘). -/
 def jahresmeldungGeschuldet (lehrkraefteAmErstenJaenner : Nat) : Bool := decide (0 < lehrkraefteAmErstenJaenner)
 
-/-- **Satz (§ 9 Abs 4 Satz 1, Lesart):** Die Jahresmeldung 2027 ist am Montag, 1. Februar 2027 noch rechtzeitig (31. Jänner 2027 ist ein
-    Sonntag), am 2. Februar nicht mehr. -/
+/-- **Satz (§ 9 Abs 4 Satz 1, offene Lesart):** 2027 ist die Jahresmeldung bis Sonntag, 31. Jänner, sicher rechtzeitig, am Montag,
+    1. Februar, offen und am 2. Februar zu spät. -/
 theorem jahresmeldung_2027_wochenende :
-    meldungRechtzeitig argKalender true 2027 ⟨2026, 12, 1⟩ ⟨2027, 2, 1⟩ = some .ja ∧
-    meldungRechtzeitig argKalender true 2027 ⟨2026, 12, 1⟩ ⟨2027, 2, 2⟩ = some .nein := by decide +kernel
+    meldungRechtzeitig argKalender true 2027 ⟨2026, 12, 1⟩ ⟨2027, 1, 31⟩ none = some .ja ∧
+    meldungRechtzeitig argKalender true 2027 ⟨2026, 12, 1⟩ ⟨2027, 2, 1⟩ none = some .offen ∧
+    meldungRechtzeitig argKalender true 2027 ⟨2026, 12, 1⟩ ⟨2027, 2, 2⟩ none = some .nein := by decide +kernel
 
-/-- **Gegenlesart (§ 9 Abs 4):** Ohne Verschiebung (`Fristfunktion.zeitablauf`) wäre die Meldung am 1. Februar 2027 zu spät; das Modell folgt
-    der Verschiebung. -/
+/-- **Die zwei Lesarten:** Mit der zivilrechtlichen Verschiebung wäre der 1. Februar 2027 rechtzeitig, ohne Verschiebung zu spät. -/
 theorem jahresmeldung_gegenlesart :
-    (Fristfunktion.zeitablauf.ende argKalender (Datum.toTag (meldungEndeRechnerisch true 2027 ⟨2026, 12, 1⟩))).rechtzeitig
-      (Datum.toTag ⟨2027, 2, 1⟩) = .nein := by decide +kernel
+    meldungRechtzeitig argKalender true 2027 ⟨2026, 12, 1⟩ ⟨2027, 2, 1⟩ (some Regel.zivilrecht) = some .ja ∧
+    meldungRechtzeitig argKalender true 2027 ⟨2026, 12, 1⟩ ⟨2027, 2, 1⟩ (some Regel.keine) = some .nein := by decide +kernel
 
 /-- **Satz (§ 9 Abs 4 Satz 2, Grenze beidseitig):** Beginn am Montag, 4. Jänner 2027: Meldung am Montag, 18. Jänner rechtzeitig, am 19. nicht. -/
 theorem zwei_wochen_grenze :
-    meldungRechtzeitig argKalender false 2027 ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = some .ja ∧
-    meldungRechtzeitig argKalender false 2027 ⟨2027, 1, 4⟩ ⟨2027, 1, 19⟩ = some .nein := by decide +kernel
+    meldungRechtzeitig argKalender false 2027 ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ none = some .ja ∧
+    meldungRechtzeitig argKalender false 2027 ⟨2027, 1, 4⟩ ⟨2027, 1, 19⟩ none = some .nein := by decide +kernel
 
 /-- **Beispiel:** Keine Lehrkraft am 1. Jänner: keine Meldung; eine: Meldung. -/
 theorem leermeldung_beispiel : jahresmeldungGeschuldet 0 = false ∧ jahresmeldungGeschuldet 1 = true := by decide
@@ -239,5 +250,8 @@ theorem mehr_schadet_nicht (p : Person) (hat : List Gegenstand) (g : Gegenstand)
 
 example : ausgeruestet .lehrkraft [.lichtbildausweis, .abzeichen, .ausweis36] = true :=
   mehr_schadet_nicht _ _ _ (by decide)
+/-- Vor der angewandten Fassung (Meldung vor dem 1. Jänner 2019) rechnet die Funktion nicht. -/
+example : meldungRechtzeitig argKalender true 2019 ⟨2018, 12, 1⟩ ⟨2018, 12, 31⟩ none = none ∧
+    meldungRechtzeitig argKalender true 2019 ⟨2018, 12, 1⟩ ⟨2019, 1, 1⟩ none = some .ja := by decide +kernel
 
 end AustrianLawLean.TSchischG.Pflichten

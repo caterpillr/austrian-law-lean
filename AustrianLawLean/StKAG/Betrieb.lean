@@ -26,6 +26,17 @@ Fassung: RIS, geltende Fassung am 25. Dezember 2026 (Gesetzesnummer 20000106): �
 Die Eingabe `ablehnbarOhneWohnsitz` steht für § 82 Abs 1: „kann die Aufnahme ausgenommen in Fällen der Unabweisbarkeit,
 abgelehnt werden“.
 
+**Öffentlich oder privat:** §§ 67 und 87 stehen bei den öffentlichen Anstalten; § 105 übernimmt sie nicht. Nach § 105 Z 1
+(`LST40025308`, in allen Fassungen seit 2012 gleich) gilt aber: „Von Gebietskörperschaften betriebene Krankenanstalten, in deren
+näheren, vornehmlich durch die Verkehrslage bestimmten Umkreis öffentliche Krankenanstalten nicht bestehen, sind nach Maßgabe
+ihrer Anstaltseinrichtungen verpflichtet, Personen im Sinne des § 67 Abs. 2 bis 4 in Krankenanstaltspflege zu nehmen.“ § 16
+(Erlöschen) und § 115 (Strafen) gelten für alle. Die Erste Hilfe (§ 69, über § 105 Z 3 auch in privaten) und § 48 ÄrzteG
+(`NOR12142686`: „die Erste Hilfe im Falle drohender Lebensgefahr nicht verweigern“) gelten unabhängig davon.
+
+**Gerichtlich strafbare Taten:** Ab 1. Juli 2013 ist eine Tat keine Verwaltungsübertretung, wenn sie den Tatbestand einer
+gerichtlich strafbaren Handlung bildet (§ 22 Abs 1 VStG, `NOR40147707`); davor standen die Strafen nebeneinander (§ 22 VStG,
+`NOR12063105`). § 115 StKAG sagt nichts anderes.
+
 ## Stichtage
 
 * **Erlöschen und Verlängerung:** ab 7. Dezember 2012; für Bewilligungen aus der Zeit davor `offen` (sie bleiben nach § 117 Abs 1
@@ -50,7 +61,8 @@ ohne Treffer; ebenso ‚§ 67‘ und ‚§ 87‘.
 rechtzeitig. (2) ‚Mindestens drei Monate vor Ablauf‘ heißt: Antragstag plus drei Monate liegt nicht nach dem Ablauftag; ob sich
 ein auf einen freien Tag fallender letzter Antragstag verschiebt, sagt der Text nicht, das Modell rechnet den rechnerischen Tag und
 gibt danach bis zum nächsten Werktag `offen`. Am Monatsende (Ablauf 28. Februar, Antrag am 29. November) gehen Vorwärts- und
-Rückwärtsrechnung auseinander, dort ebenfalls `offen`. (3) § 87 gilt für die allgemeine Gebührenklasse. (4) „Bei der
+Rückwärtsrechnung auseinander, dort ebenfalls `offen`. (3) § 87 gilt für die allgemeine Gebührenklasse. Bei der Aufnahmepflicht privater Anstalten (§ 105 Z 1) heißt ‚nach Maßgabe
+ihrer Anstaltseinrichtungen‘: ist offen, ob Zweck oder Umfang entgegenstehen, bleibt das Ergebnis `offen`. (4) „Bei der
 Aufnahme ist auf den Zweck der Krankenanstalt und auf den Umfang der Anstaltseinrichtungen Bedacht zu nehmen.“ (§ 67 Abs 2 Satz 2) Steht das
 entgegen, bleibt die Pflicht nach § 87 `offen` (wie in `SKAG/Betrieb.lean`).
 
@@ -59,6 +71,9 @@ entgegen, bleibt die Pflicht nach § 87 `offen` (wie in `SKAG/Betrieb.lean`).
 Siehe ‚Stichtage‘.
 
 ## Nicht modelliert
+
+**Lücke Frühjahr 2020:** Nicht geprüft, ob die COVID-19-Fristengesetze die Fünfjahresfristen oder die Antragsfrist des § 16
+in der Zeit vom 22. März bis 30. April 2020 gehemmt oder unterbrochen haben.
 
 Die ‚wichtigen Gründe‘ und die Verlängerung selbst (Wertung beim Aufrufer), die Entscheidung der Behörde (die Erstreckung bis dahin
 ist Eingabe), der tagesklinische Eintritt und die Sonderklasse (§ 67 Abs 1 und § 87), die Ersatzfreiheitsstrafe (§ 16 Abs 2 VStG),
@@ -81,6 +96,7 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Fristende
 open AustrianLawLean.SKAG.Betrieb
+open AustrianLawLean.Krankenanstalten
 
 def inKraft : Datum := ⟨2012, 12, 7⟩
 
@@ -103,11 +119,13 @@ def fristende (beginn : Datum) (jahre : Nat) : Antragsstand → Datum
 
 /-- § 16 Abs 1: erlischt die Bewilligung, weil die Betriebsbewilligung nicht innerhalb von fünf Jahren erteilt wurde?
 `betriebsbewilligt`: Tag der Betriebsbewilligung, `none` bis zum `stichtag` keine; `jahre`: 5 oder, verlängert, höchstens 10;
-`antrag`: ist er anhängig, ist die Frist erstreckt, ist er erledigt, endet sie nicht vor dem Tag der Entscheidung.
+`antrag`: ist er anhängig, ist die Frist erstreckt, ist er erledigt, endet sie nicht vor dem Tag der Entscheidung. Eine
+Betriebsbewilligung nach dem `stichtag` ist eine unmögliche Eingabe: `offen`.
 @key 20000106/p16/abs1 -/
 def erloschen (errichtet stichtag : Datum) (betriebsbewilligt : Option Datum) (jahre : Nat)
     (antrag : Antragsstand) : Wertung :=
-  if Datum.lt errichtet inKraft || !(decide (5 ≤ jahre) && decide (jahre ≤ 10)) then .offen
+  if Datum.lt errichtet inKraft || !(decide (5 ≤ jahre) && decide (jahre ≤ 10))
+      || betriebsbewilligt.any (fun t => Datum.lt stichtag t) then .offen
   else match antrag with
     | .anhaengig => .nein
     | a =>
@@ -125,7 +143,9 @@ theorem erloeschen_grenze_stmk :
       erloschen ⟨2020, 3, 2⟩ ⟨2026, 1, 7⟩ none 5 (.entschieden ⟨2025, 9, 1⟩) = .ja ∧
       erloschen ⟨2020, 3, 2⟩ ⟨2025, 3, 3⟩ none 10 .keiner = .nein ∧
       erloschen ⟨2012, 1, 2⟩ ⟨2025, 3, 3⟩ none 5 .keiner = .offen ∧
-      erloschen ⟨2020, 3, 2⟩ ⟨2025, 3, 3⟩ none 11 .keiner = .offen := by
+      erloschen ⟨2020, 3, 2⟩ ⟨2025, 3, 3⟩ none 11 .keiner = .offen ∧
+      erloschen ⟨2020, 3, 2⟩ ⟨2024, 1, 8⟩ (some ⟨2025, 6, 2⟩) 5 .keiner = .offen ∧
+      erloschen ⟨2020, 3, 2⟩ ⟨2025, 6, 2⟩ (some ⟨2025, 6, 2⟩) 5 .keiner = .ja := by
   decide +kernel
 
 /-- § 16 Abs 1 zweiter Fall: Unterbrechung des Betriebs um mehr als fünf Jahre (letzter Betriebstag `zuletzt`). `jahre`: 5 oder,
@@ -182,33 +202,72 @@ theorem antrag_grenzen_stmk :
 
 /-! ## Aufnahme (§§ 67, 87) -/
 
-/-- § 67 Abs 2 und § 87.
-@key 20000106/p67/abs2 -/
-def aufnahme (stichtag : Datum) (oeffentlich : Bool) (p : Person) : Aufnahme :=
-  if Datum.lt stichtag ⟨2018, 1, 9⟩ then .offen else aufnahmeRegel oeffentlich p
+/-- § 105 Z 1: Aufnahmepflicht einer privaten Anstalt einer Gebietskörperschaft ohne öffentliche Anstalt in der Nähe
+(`versorgungsluecke`). Sonst sagt das Gesetz für private nichts (`offen`).
+
+@key 20000106/p105/z1 -/
+def aufnahmeZ1 (versorgungsluecke : Wertung) (p : Person) : Aufnahme :=
+  if versorgungsluecke == .ja && p.zweckOderUmfangEntgegen == .nein &&
+      (p.unabweisbar == .ja || p.anstaltsbeduerftig == .ja || p.operativerEingriff) then .muss
+  else .offen
+
+/-- § 67 Abs 2 und § 87 für öffentliche Anstalten, § 105 Z 1 für private.
+@key 20000106/p67/abs2
+@key 20000106/p105/z1 -/
+def aufnahme (stichtag : Datum) (art : Anstaltsart) (versorgungsluecke : Wertung) (p : Person) : Aufnahme :=
+  if Datum.lt stichtag ⟨2018, 1, 9⟩ then .offen
+  else match art with
+    | .oeffentlich => aufnahmeRegel p
+    | _ => aufnahmeZ1 versorgungsluecke p
 
 theorem aufnahme_faelle_stmk :
-    aufnahme ⟨2026, 1, 7⟩ true ⟨.ja, false, .nein, true, .nein, .nein⟩ = .muss ∧
-      aufnahme ⟨2026, 1, 7⟩ false ⟨.nein, false, .nein, true, .nein, .nein⟩ = .darfNicht ∧
-      aufnahme ⟨2026, 1, 7⟩ true ⟨.ja, false, .nein, true, .nein, .ja⟩ = .offen ∧
-      aufnahme ⟨2018, 1, 8⟩ true ⟨.ja, false, .ja, true, .nein, .nein⟩ = .offen := by
+    aufnahme ⟨2026, 1, 7⟩ .oeffentlich .offen ⟨.ja, false, .nein, true, .nein, .nein⟩ = .muss ∧
+      aufnahme ⟨2026, 1, 7⟩ .oeffentlich .offen ⟨.nein, false, .nein, true, .nein, .nein⟩ = .darfNicht ∧
+      aufnahme ⟨2026, 1, 7⟩ .oeffentlich .offen ⟨.ja, false, .nein, true, .nein, .ja⟩ = .offen ∧
+      aufnahme ⟨2018, 1, 8⟩ .oeffentlich .offen ⟨.ja, false, .ja, true, .nein, .nein⟩ = .offen := by
+  decide +kernel
+
+/-- Private Anstalten: nur die Lage der Z 1 gibt eine Pflicht; sonst `offen`, auch für Unabweisbare. -/
+theorem aufnahme_privat_stmk :
+    aufnahme ⟨2026, 1, 7⟩ .privat .ja ⟨.ja, false, .nein, false, .nein, .nein⟩ = .muss ∧
+      aufnahme ⟨2026, 1, 7⟩ .privatGemeinnuetzig .ja ⟨.nein, true, .nein, false, .nein, .nein⟩ = .muss ∧
+      aufnahme ⟨2026, 1, 7⟩ .privat .ja ⟨.nein, false, .ja, false, .nein, .nein⟩ = .muss ∧
+      aufnahme ⟨2026, 1, 7⟩ .privat .ja ⟨.ja, false, .nein, false, .nein, .ja⟩ = .offen ∧
+      aufnahme ⟨2026, 1, 7⟩ .privat .ja ⟨.nein, false, .nein, false, .nein, .nein⟩ = .offen ∧
+      aufnahme ⟨2026, 1, 7⟩ .privat .offen ⟨.ja, false, .ja, false, .nein, .nein⟩ = .offen ∧
+      aufnahme ⟨2026, 1, 7⟩ .privat .nein ⟨.ja, false, .ja, false, .nein, .nein⟩ = .offen := by
   decide +kernel
 
 /-! ## Strafen (§ 115) -/
 
-/-- Höchstbetrag in Euro nach § 115 Abs 2; `none`: Tat vor dem Inkrafttreten.
+/-- Was die Strafbestimmung ergibt. -/
+inductive Hoechststrafe where
+  | euro (betrag : Nat)
+  /-- gerichtlich strafbar: keine Verwaltungsübertretung. -/
+  | verdraengt
+  /-- Tat vor dem Inkrafttreten. -/
+  | nichtModelliert
+  deriving DecidableEq, Repr
+
+/-- § 115 Abs 2 samt § 22 Abs 1 VStG. `gerichtlichStrafbar`: die Tat bildet den Tatbestand einer gerichtlich strafbaren Handlung.
 @key 20000106/p115/abs2
 @key 20000106/p115/abs1 -/
-def hoechststrafe (tattag : Datum) : Option Nat :=
-  if Datum.lt tattag inKraft then none else some 4500
+def hoechststrafe (tattag : Datum) (gerichtlichStrafbar : Bool) : Hoechststrafe :=
+  if Datum.lt tattag inKraft then .nichtModelliert
+  else if gerichtlichStrafbar && !Datum.lt tattag ⟨2013, 7, 1⟩ then .verdraengt
+  else .euro 4500
 
-theorem strafe_grenze_stmk : hoechststrafe ⟨2012, 12, 6⟩ = none ∧ hoechststrafe ⟨2012, 12, 7⟩ = some 4500 := by
+theorem strafe_grenze_stmk :
+    hoechststrafe ⟨2012, 12, 6⟩ false = .nichtModelliert ∧ hoechststrafe ⟨2012, 12, 7⟩ false = .euro 4500 ∧
+      hoechststrafe ⟨2013, 6, 30⟩ true = .euro 4500 ∧ hoechststrafe ⟨2013, 7, 1⟩ true = .verdraengt := by
   decide +kernel
 
 /-- Vergleich der allgemeinen Rahmen: Salzburg § 93 Abs 2 (2 200 Euro), Steiermark § 115 Abs 2 (4 500 Euro). -/
 theorem strafe_steiermark_salzburg :
-    hoechststrafe ⟨2026, 1, 7⟩ = some 4500 ∧
-      SKAG.Betrieb.strafrahmen ⟨2026, 1, 7⟩ false false = .rahmen ⟨2200, 2⟩ := by
+    hoechststrafe ⟨2026, 1, 7⟩ false = .euro 4500 ∧
+      SKAG.Betrieb.strafrahmen ⟨2026, 1, 7⟩ false false false = .rahmen ⟨2200, 2⟩ := by
   decide +kernel
+/-- Die Grenze 9. Jänner 2018 von der anderen Seite. -/
+example : aufnahme ⟨2018, 1, 9⟩ .oeffentlich .offen ⟨.ja, false, .ja, true, .nein, .nein⟩ = .muss := by decide +kernel
 
 end AustrianLawLean.StKAG.Betrieb

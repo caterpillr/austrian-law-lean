@@ -24,6 +24,10 @@ Fassung: RIS, geltende Fassung am 25. Dezember 2026 (Gesetzesnummer 20000106): �
   oder 3. bei Nichtbezahlung von Teilbeträgen bezüglich des gesamten aushaftenden Betrages nach Ablauf von zwei Wochen nach
   Fälligkeit eines Teilbetrages oder 4. nach Ablauf von zwei Wochen nach rechtskräftiger Entscheidung.“
 
+**Öffentlich oder privat:** §§ 83 und 85 stehen bei den öffentlichen Anstalten. Für private gilt nach § 105 (Z 5) nur § 85 Abs 1
+(Fälligkeit, zwei Wochen, Verzugszinsen), und nur für gemeinnützige (§ 51); § 83 und § 85 Abs 3 und 4 stehen nicht darin. Wo die
+Verweisnorm eine Vorschrift nicht nennt, gibt die Funktion `offen`.
+
 ## Stichtage
 
 § 83 rechnet ab 7. Dezember 2012, § 85 ab 7. Dezember 2012; die Fassung des § 85 bis 31. Dezember 2013 (`LST40001684`)
@@ -54,6 +58,10 @@ Abgefragt am 25. Dezember 2026: Norm ‚StKAG § 85‘ (Justiz, VwGH, LVwG) ohne
 **Annahmen (Lesarten):** (1) Die Einspruchsfrist von zwei Wochen läuft ab der Zustellung; ob sie sich am Wochenende oder Feiertag
 verschiebt, sagt § 85 nicht (`rahmen`, sonst `offen` zwischen beiden Tagen). (2) ‚Nach Ablauf‘ heißt ab dem folgenden Tag.
 
+**Lücke Frühjahr 2020:** Nicht geprüft, ob die COVID-19-Fristengesetze die Zahlungsfrist, die Verzugszinsen oder die
+Einspruchsfrist in der Zeit vom 22. März bis 30. April 2020 gehemmt oder unterbrochen haben; die Antworten für Fristen, die in
+diese Zeit fallen, sind insoweit nicht gesichert.
+
 ## Geltungsbeginn
 
 Siehe ‚Stichtage‘.
@@ -78,6 +86,7 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Fristende
 open AustrianLawLean.SKAG.Gebuehren
+open AustrianLawLean.Krankenanstalten
 
 def inKraft : Datum := ⟨2012, 12, 7⟩
 
@@ -101,21 +110,23 @@ def hoechstTage : Vorauszahlung → Nat
 
 /-- Darf für `tage` Tage Vorauszahlung verlangt werden? Von Patienten, die nicht zahlungsfähig oder nicht zur Tragung verpflichtet
 sind, gibt § 83 keine Befugnis; das Modell sagt dort `offen`. -/
-def vorauszahlungZulaessig (stichtag : Datum) (art : Vorauszahlung) (zahlungsfaehigUndVerpflichtet : Bool) (tage : Nat) :
-    Wertung :=
+def vorauszahlungZulaessig (stichtag : Datum) (anstalt : Anstaltsart) (art : Vorauszahlung)
+    (zahlungsfaehigUndVerpflichtet : Bool) (tage : Nat) : Wertung :=
   if Datum.lt stichtag inKraft then .offen
+  else if anstalt != .oeffentlich then .offen
   else if hoechstTage art < tage then .nein
   else if zahlungsfaehigUndVerpflichtet then .ja else .offen
 
 theorem vorauszahlung_grenzen :
-    vorauszahlungZulaessig ⟨2026, 1, 7⟩ .pflegeAllgemein true 10 = .ja ∧
-      vorauszahlungZulaessig ⟨2026, 1, 7⟩ .pflegeAllgemein true 11 = .nein ∧
-      vorauszahlungZulaessig ⟨2026, 1, 7⟩ .sondergebuehrSonderklasse true 30 = .ja ∧
-      vorauszahlungZulaessig ⟨2026, 1, 7⟩ .sondergebuehrSonderklasse true 31 = .nein ∧
-      vorauszahlungZulaessig ⟨2026, 1, 7⟩ .kostenbeitrag true 28 = .ja ∧
-      vorauszahlungZulaessig ⟨2026, 1, 7⟩ .kostenbeitrag true 29 = .nein ∧
-      vorauszahlungZulaessig ⟨2026, 1, 7⟩ .kostenbeitrag false 1 = .offen ∧
-      vorauszahlungZulaessig ⟨2012, 1, 7⟩ .kostenbeitrag true 1 = .offen := by
+    vorauszahlungZulaessig ⟨2026, 1, 7⟩ .oeffentlich .pflegeAllgemein true 10 = .ja ∧
+      vorauszahlungZulaessig ⟨2026, 1, 7⟩ .oeffentlich .pflegeAllgemein true 11 = .nein ∧
+      vorauszahlungZulaessig ⟨2026, 1, 7⟩ .oeffentlich .sondergebuehrSonderklasse true 30 = .ja ∧
+      vorauszahlungZulaessig ⟨2026, 1, 7⟩ .oeffentlich .sondergebuehrSonderklasse true 31 = .nein ∧
+      vorauszahlungZulaessig ⟨2026, 1, 7⟩ .oeffentlich .kostenbeitrag true 28 = .ja ∧
+      vorauszahlungZulaessig ⟨2026, 1, 7⟩ .oeffentlich .kostenbeitrag true 29 = .nein ∧
+      vorauszahlungZulaessig ⟨2026, 1, 7⟩ .oeffentlich .kostenbeitrag false 1 = .offen ∧
+      vorauszahlungZulaessig ⟨2012, 1, 7⟩ .oeffentlich .kostenbeitrag true 1 = .offen ∧
+      vorauszahlungZulaessig ⟨2026, 1, 7⟩ .privatGemeinnuetzig .kostenbeitrag true 1 = .offen := by
   decide +kernel
 
 /-! ## Zahlungsfrist und Verzugszinsen (§ 85 Abs 1) -/
@@ -123,26 +134,32 @@ theorem vorauszahlung_grenzen :
 /-- § 85 Abs 1: bezahlt am `tag` innerhalb der zwei Wochen ab der Vorschreibung? Nur die Regelfrist: eine Stundung oder
 Teilzahlung (§ 85 Abs 1) ist nicht berücksichtigt.
 @key 20000106/p85/abs1 -/
-def bezahltInRegelfrist (vorschreibung tag : Datum) (rahmen : Option Regel) (k : Fristkalender) : Wertung :=
+def bezahltInRegelfrist (vorschreibung : Datum) (art : Anstaltsart) (tag : Datum) (rahmen : Option Regel) (k : Fristkalender) :
+    Wertung :=
   if Datum.lt vorschreibung inKraft then .offen
+  else if art == .privat then .offen
   else handlungRechtzeitig (Datum.plusTage vorschreibung 14) tag rahmen k
 
-/-- § 85 Abs 1 letzter Satz: sind am `tag` Verzugszinsen zu verrechnen (Pflicht)? -/
-def verzugszinsenPflicht (vorschreibung tag : Datum) : Wertung :=
+/-- § 85 Abs 1 letzter Satz: sind am `tag` Verzugszinsen zu verrechnen (Pflicht)? Für private ohne Gemeinnützigkeit `offen`. -/
+def verzugszinsenPflicht (vorschreibung : Datum) (art : Anstaltsart) (tag : Datum) : Wertung :=
   if Datum.lt vorschreibung inKraft then .offen
+  else if art == .privat then .offen
   else .ofBool (Datum.lt (Datum.plusTage vorschreibung 42) tag)
 
 theorem zahlungsfrist_grenze :
-    bezahltInRegelfrist ⟨2026, 5, 4⟩ ⟨2026, 5, 18⟩ none argKalender = .ja ∧
-      bezahltInRegelfrist ⟨2026, 5, 4⟩ ⟨2026, 5, 19⟩ none argKalender = .nein ∧
-      verzugszinsenPflicht ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ = .nein ∧
-      verzugszinsenPflicht ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ = .ja := by
+    bezahltInRegelfrist ⟨2026, 5, 4⟩ .oeffentlich ⟨2026, 5, 18⟩ none argKalender = .ja ∧
+      bezahltInRegelfrist ⟨2026, 5, 4⟩ .oeffentlich ⟨2026, 5, 19⟩ none argKalender = .nein ∧
+      verzugszinsenPflicht ⟨2026, 3, 2⟩ .oeffentlich ⟨2026, 4, 13⟩ = .nein ∧
+      verzugszinsenPflicht ⟨2026, 3, 2⟩ .privatGemeinnuetzig ⟨2026, 4, 14⟩ = .ja ∧
+      verzugszinsenPflicht ⟨2026, 3, 2⟩ .privat ⟨2026, 4, 14⟩ = .offen ∧
+      bezahltInRegelfrist ⟨2026, 5, 4⟩ .privatGemeinnuetzig ⟨2026, 5, 19⟩ none argKalender = .nein ∧
+      bezahltInRegelfrist ⟨2026, 5, 4⟩ .privat ⟨2026, 5, 18⟩ none argKalender = .offen := by
   decide +kernel
 
 /-- Am selben Tag: Salzburg ‚darf‘, Steiermark ‚muss‘. -/
 theorem zinsen_steiermark_salzburg :
-    verzugszinsenPflicht ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ = .ja ∧
-      SKAG.Gebuehren.verzugszinsenZulaessig ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ = .ja := by
+    verzugszinsenPflicht ⟨2026, 3, 2⟩ .oeffentlich ⟨2026, 4, 14⟩ = .ja ∧
+      SKAG.Gebuehren.verzugszinsenZulaessig ⟨2026, 3, 2⟩ .oeffentlich ⟨2026, 4, 14⟩ = .ja := by
   decide +kernel
 
 /-! ## Einspruch (§ 85 Abs 3) -/
@@ -159,24 +176,29 @@ structure Eingabe where
 
 /-- Ist die Eingabe ein wirksamer Einspruch gegen die am `zustellung` zugestellte Rechnung?
 @key 20000106/p85/abs3 -/
-def wirksamerEinspruch (zustellung : Datum) (e : Eingabe) (rahmen : Option Regel) (k : Fristkalender) : Wertung :=
+def wirksamerEinspruch (zustellung : Datum) (art : Anstaltsart) (e : Eingabe) (rahmen : Option Regel) (k : Fristkalender) :
+    Wertung :=
   if Datum.lt zustellung inKraft then .offen
+  else if art != .oeffentlich then .offen
   else if !(e.schriftlich && e.begruendet && e.beiRechnungsstelle && !e.nurAufschubOderRaten) then .nein
   else if Datum.lt e.tag zustellung then .offen
   else handlungRechtzeitig (Datum.plusTage zustellung 14) e.tag rahmen k
 
 /-- Ein Ansuchen um Raten ist nie ein Einspruch, auch wenn es am selben Tag kommt (ausgewiesen: folgt aus der Definition). -/
 theorem teilzahlungsansuchen_kein_einspruch (z : Datum) (h : Datum.lt z inKraft = false) (e : Eingabe)
-    (hr : e.nurAufschubOderRaten = true) (r : Option Regel) (k : Fristkalender) : wirksamerEinspruch z e r k = .nein := by
+    (hr : e.nurAufschubOderRaten = true) (r : Option Regel) (k : Fristkalender) :
+    wirksamerEinspruch z .oeffentlich e r k = .nein := by
+  have hb : (Anstaltsart.oeffentlich != Anstaltsart.oeffentlich) = false := by decide
   simp [wirksamerEinspruch, h, hr]
 
 theorem einspruch_grenze_stmk :
-    wirksamerEinspruch ⟨2026, 5, 4⟩ ⟨⟨2026, 5, 18⟩, true, true, true, false⟩ none argKalender = .ja ∧
-      wirksamerEinspruch ⟨2026, 5, 4⟩ ⟨⟨2026, 5, 19⟩, true, true, true, false⟩ none argKalender = .nein ∧
-      wirksamerEinspruch ⟨2026, 5, 4⟩ ⟨⟨2026, 5, 11⟩, false, true, true, false⟩ none argKalender = .nein ∧
-      wirksamerEinspruch ⟨2026, 5, 4⟩ ⟨⟨2026, 5, 11⟩, true, false, true, false⟩ none argKalender = .nein ∧
-      wirksamerEinspruch ⟨2026, 5, 4⟩ ⟨⟨2026, 5, 11⟩, true, true, false, false⟩ none argKalender = .nein ∧
-      wirksamerEinspruch ⟨2012, 5, 4⟩ ⟨⟨2012, 5, 11⟩, true, true, true, false⟩ none argKalender = .offen := by
+    wirksamerEinspruch ⟨2026, 5, 4⟩ .oeffentlich ⟨⟨2026, 5, 18⟩, true, true, true, false⟩ none argKalender = .ja ∧
+      wirksamerEinspruch ⟨2026, 5, 4⟩ .oeffentlich ⟨⟨2026, 5, 19⟩, true, true, true, false⟩ none argKalender = .nein ∧
+      wirksamerEinspruch ⟨2026, 5, 4⟩ .oeffentlich ⟨⟨2026, 5, 11⟩, false, true, true, false⟩ none argKalender = .nein ∧
+      wirksamerEinspruch ⟨2026, 5, 4⟩ .oeffentlich ⟨⟨2026, 5, 11⟩, true, false, true, false⟩ none argKalender = .nein ∧
+      wirksamerEinspruch ⟨2026, 5, 4⟩ .oeffentlich ⟨⟨2026, 5, 11⟩, true, true, false, false⟩ none argKalender = .nein ∧
+      wirksamerEinspruch ⟨2012, 5, 4⟩ .oeffentlich ⟨⟨2012, 5, 11⟩, true, true, true, false⟩ none argKalender = .offen ∧
+      wirksamerEinspruch ⟨2026, 5, 4⟩ .privatGemeinnuetzig ⟨⟨2026, 5, 11⟩, true, true, true, false⟩ none argKalender = .offen := by
   decide +kernel
 
 /-- Wirkung einer unbeanstandeten Rechnung. -/
@@ -190,32 +212,38 @@ inductive Wirkung where
 
 /-- § 85 Abs 3 Satz 2 nach Ablauf der Frist, `gegenueberDritten`: die Frage betrifft eine andere Person als den, dem die Rechnung
 zugestellt wurde (VwGH 2006/11/0157, Analogie). -/
-def wirkung (einspruch : Wertung) (gegenueberDritten : Bool) : Wirkung :=
-  if gegenueberDritten then .keineGegenueberDritten
+def wirkung (art : Anstaltsart) (einspruch : Wertung) (gegenueberDritten : Bool) : Wirkung :=
+  if art != .oeffentlich then .offen
+  else if gegenueberDritten then .keineGegenueberDritten
   else match einspruch with
     | .ja => .einspruchErhoben
     | .nein => .endgueltig
     | .offen => .offen
 
 /-- Ausgewiesen: folgt unmittelbar aus der Definition. -/
-theorem dritte_nicht_gebunden (w : Wertung) : wirkung w true = .keineGegenueberDritten := rfl
+theorem dritte_nicht_gebunden (w : Wertung) : wirkung .oeffentlich w true = .keineGegenueberDritten := rfl
 
 theorem wirkung_faelle_stmk :
-    wirkung .nein false = .endgueltig ∧ wirkung .ja false = .einspruchErhoben ∧ wirkung .offen false = .offen := by decide
+    wirkung .oeffentlich .nein false = .endgueltig ∧ wirkung .oeffentlich .ja false = .einspruchErhoben ∧
+      wirkung .oeffentlich .offen false = .offen ∧ wirkung .privat .nein false = .offen ∧
+      wirkung .privatGemeinnuetzig .nein true = .offen := by decide
 
 /-! ## Zuständigkeit der Bezirksverwaltungsbehörde (VwGH Ra 2017/11/0151) -/
 
 /-- Die Behörde entscheidet erst nach Zustellung, fristgerechtem begründetem Einspruch, Nichterledigung durch die Krankenanstalt
 und Vorlage (§ 85 Abs 3 letzte Sätze).
 @key 20000106/p85/abs3 -/
-def behoerdeZustaendig (zugestellt : Bool) (einspruch : Wertung) (vollRechnungGetragen vorgelegt : Bool) : Wertung :=
-  if !zugestellt || vollRechnungGetragen || !vorgelegt then .nein else einspruch
+def behoerdeZustaendig (art : Anstaltsart) (zugestellt : Bool) (einspruch : Wertung) (vollRechnungGetragen vorgelegt : Bool) :
+    Wertung :=
+  if art != .oeffentlich then .offen
+  else if !zugestellt || vollRechnungGetragen || !vorgelegt then .nein else einspruch
 
-theorem ohne_zustellung_keine_behoerde (e : Wertung) (v w : Bool) : behoerdeZustaendig false e v w = .nein := rfl
+theorem ohne_zustellung_keine_behoerde (e : Wertung) (v w : Bool) : behoerdeZustaendig .oeffentlich false e v w = .nein := rfl
 
 theorem behoerde_faelle_stmk :
-    behoerdeZustaendig true .ja false true = .ja ∧ behoerdeZustaendig true .ja true true = .nein ∧
-      behoerdeZustaendig true .ja false false = .nein ∧ behoerdeZustaendig true .nein false true = .nein := by decide
+    behoerdeZustaendig .oeffentlich true .ja false true = .ja ∧ behoerdeZustaendig .oeffentlich true .ja true true = .nein ∧
+      behoerdeZustaendig .oeffentlich true .ja false false = .nein ∧ behoerdeZustaendig .oeffentlich true .nein false true = .nein ∧
+      behoerdeZustaendig .privat true .ja false true = .offen := by decide
 
 /-! ## Vollstreckbarkeit (§ 85 Abs 4) -/
 
@@ -242,8 +270,10 @@ def Ereignis.sperrtag : Ereignis → Datum
 Vollstreckbarkeit. `einspruch`: ist gegen die Rechnung ein Einspruch erhoben (oder noch möglich und unbekannt)? Außer nach
 rechtskräftiger Entscheidung (Z 4) ist das Ergebnis dann `offen`: wie Z 1 bis 3 bei einem Einspruch wirken, sagt § 85 nicht.
 @key 20000106/p85/abs4 -/
-def vollstreckbar (e : Ereignis) (einspruch : Wertung) (tag : Datum) (rahmen : Option Regel) (k : Fristkalender) : Wertung :=
+def vollstreckbar (art : Anstaltsart) (e : Ereignis) (einspruch : Wertung) (tag : Datum) (rahmen : Option Regel)
+    (k : Fristkalender) : Wertung :=
   if Datum.lt e.sperrtag inKraft then .offen
+  else if art != .oeffentlich then .offen
   else
     let w := (handlungRechtzeitig e.sperrtag tag rahmen k).nicht
     match e with
@@ -251,20 +281,21 @@ def vollstreckbar (e : Ereignis) (einspruch : Wertung) (tag : Datum) (rahmen : O
     | _ => if w == .nein || einspruch == .nein then w else .offen
 
 theorem vollstreckbar_grenzen :
-    vollstreckbar (.zahlungsfrist ⟨2026, 3, 2⟩) .nein ⟨2026, 3, 16⟩ none argKalender = .nein ∧
-      vollstreckbar (.zahlungsfrist ⟨2026, 3, 2⟩) .nein ⟨2026, 3, 17⟩ none argKalender = .ja ∧
-      vollstreckbar (.erstreckt ⟨2026, 4, 1⟩) .nein ⟨2026, 4, 15⟩ none argKalender = .nein ∧
-      vollstreckbar (.teilbetrag ⟨2026, 4, 1⟩) .nein ⟨2026, 4, 16⟩ none argKalender = .ja ∧
-      vollstreckbar (.entscheidung ⟨2026, 4, 1⟩) .nein ⟨2026, 4, 16⟩ none argKalender = .ja ∧
-      vollstreckbar (.entscheidung ⟨2011, 4, 1⟩) .nein ⟨2026, 4, 16⟩ none argKalender = .offen ∧
-      vollstreckbar (.zahlungsfrist ⟨2026, 5, 9⟩) .nein ⟨2026, 5, 25⟩ none argKalender = .offen ∧
-      vollstreckbar (.zahlungsfrist ⟨2026, 3, 2⟩) .ja ⟨2026, 3, 17⟩ none argKalender = .offen ∧
-      vollstreckbar (.entscheidung ⟨2026, 4, 1⟩) .ja ⟨2026, 4, 16⟩ none argKalender = .ja := by
+    vollstreckbar .oeffentlich (.zahlungsfrist ⟨2026, 3, 2⟩) .nein ⟨2026, 3, 16⟩ none argKalender = .nein ∧
+      vollstreckbar .oeffentlich (.zahlungsfrist ⟨2026, 3, 2⟩) .nein ⟨2026, 3, 17⟩ none argKalender = .ja ∧
+      vollstreckbar .oeffentlich (.erstreckt ⟨2026, 4, 1⟩) .nein ⟨2026, 4, 15⟩ none argKalender = .nein ∧
+      vollstreckbar .oeffentlich (.teilbetrag ⟨2026, 4, 1⟩) .nein ⟨2026, 4, 16⟩ none argKalender = .ja ∧
+      vollstreckbar .oeffentlich (.entscheidung ⟨2026, 4, 1⟩) .nein ⟨2026, 4, 16⟩ none argKalender = .ja ∧
+      vollstreckbar .oeffentlich (.entscheidung ⟨2011, 4, 1⟩) .nein ⟨2026, 4, 16⟩ none argKalender = .offen ∧
+      vollstreckbar .oeffentlich (.zahlungsfrist ⟨2026, 5, 9⟩) .nein ⟨2026, 5, 25⟩ none argKalender = .offen ∧
+      vollstreckbar .oeffentlich (.zahlungsfrist ⟨2026, 3, 2⟩) .ja ⟨2026, 3, 17⟩ none argKalender = .offen ∧
+      vollstreckbar .oeffentlich (.entscheidung ⟨2026, 4, 1⟩) .ja ⟨2026, 4, 16⟩ none argKalender = .ja ∧
+      vollstreckbar .privatGemeinnuetzig (.entscheidung ⟨2026, 4, 1⟩) .nein ⟨2026, 4, 16⟩ none argKalender = .offen := by
   decide +kernel
 
-example : wirksamerEinspruch ⟨2026, 5, 4⟩ ⟨⟨2026, 5, 5⟩, true, true, true, true⟩ none argKalender = .nein :=
+example : wirksamerEinspruch ⟨2026, 5, 4⟩ .oeffentlich ⟨⟨2026, 5, 5⟩, true, true, true, true⟩ none argKalender = .nein :=
   teilzahlungsansuchen_kein_einspruch _ (by decide +kernel) _ rfl _ _
-example : wirkung .nein true = .keineGegenueberDritten := dritte_nicht_gebunden _
-example : behoerdeZustaendig false .ja false true = .nein := ohne_zustellung_keine_behoerde _ _ _
+example : wirkung .oeffentlich .nein true = .keineGegenueberDritten := dritte_nicht_gebunden _
+example : behoerdeZustaendig .oeffentlich false .ja false true = .nein := ohne_zustellung_keine_behoerde _ _ _
 
 end AustrianLawLean.StKAG.Gebuehren

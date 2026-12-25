@@ -523,5 +523,16 @@
         "AustrianLawLean/TSchischG/Sparte.lean"
       ]
     }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "TSchischG 1995 §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Pflichten.lean"
+      ],
+      "notiz": "OGH 8. 7. 2003, 4Ob93/03k (JJT_20030708_OGH0002_0040OB00093_03K0000_000): Provisorialverfahren, Zusammenschluss mehrerer Schischulen"
+    }
   ]
 }

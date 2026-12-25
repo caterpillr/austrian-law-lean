@@ -7,6 +7,21 @@
   "normen": [
     {
       "kurz": "SKAG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LSB40028704",
+      "hash": "sha256:335c963967a5fc13ec134c78b13ce51b7926333f509fc468953a756336040c72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SKAG/Betrieb.lean",
+        "AustrianLawLean/SKAG/Patient.lean"
+      ]
+    },
+    {
+      "kurz": "SKAG",
       "gesetzesnummer": "20000045",
       "art": "§",
       "nummer": "35",
@@ -135,6 +150,29 @@
       ],
       "notiz": "Hereinbringung, Bestreiten",
       "land": "Salzburg"
+    },
+    {
+      "kurz": "SKAG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "LSB40023179",
+      "hash": "sha256:f751f00642bf25354b3fc47ebdd69a5a720b2dec008ff7a9d493db7e80e7c5b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SKAG/Gebuehren.lean",
+        "AustrianLawLean/SKAG/Kostenbeitrag.lean",
+        "AustrianLawLean/SKAG/Patient.lean"
+      ],
+      "historisch": [
+        "LSB40001014",
+        "LSB40007059",
+        "LSB40007364",
+        "LSB40012568",
+        "LSB40014396"
+      ]
     },
     {
       "kurz": "SKAG",

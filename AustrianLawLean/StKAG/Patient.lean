@@ -25,6 +25,19 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **§ 71 Abs 2:** „Liegt keiner der im Abs. 1 erwähnten Fälle vor und hat die/der Verstorbene nicht schon bei Lebzeiten einer
   Obduktion zugestimmt, darf eine Obduktion nur mit Zustimmung der nächsten Angehörigen vorgenommen werden.“
 
+**Öffentlich oder privat:** §§ 68, 70 und 71 stehen im 3. Teil (öffentliche Anstalten). Für private gilt nach § 105 StKAG
+(`LST40025308`, ab 10. Dezember 2019) davon nur § 70 Abs 2 bis 5 (Abs 2 mit Maßgabe), § 71 mit der Maßgabe der Z 2, sowie § 69.
+§ 68 und § 70 Abs 1 stehen nicht darin. § 36 (2. Teil) gilt für alle. § 69 (`LST40001668`): „Unbedingt notwendige Erste
+ärztliche Hilfe darf in öffentlichen Krankenanstalten niemandem verweigert werden.“ (über § 105 Z 3 auch in privaten).
+
+* **§ 105 Z 2:** „Der § 71 (Leichenöffnungen) mit der Maßgabe, dass Obduktionen durchzuführen sind, wenn diese wegen
+  diagnostischer Unklarheiten des Falles oder wegen eines vorgenommenen operativen Eingriffes erforderlich sind. Über jede
+  Leichenöffnung ist eine Niederschrift aufzunehmen.“
+* **§ 105 Z 2 bis 9. Dezember 2019** (`LST40001704`, `LST40019897`, `LST40022195`): „Leichenöffnungen (§ 71) dürfen nur mit
+  Zustimmung der nächsten Angehörigen der/des Verstorbenen und nur dann, wenn ein geeigneter Raum vorhanden ist, vorgenommen
+  werden. Über jede Leichenöffnung ist eine Niederschrift aufzunehmen.“ Die Z 1 und 3 lauten in allen Fassungen seit 2012
+  gleich.
+
 ## Stichtage
 
 Alle Funktionen rechnen Fassungen ab 7. Dezember 2012 (Inkrafttreten, § 118) und geben davor `offen`. Die Aufbewahrungsfristen
@@ -48,6 +61,8 @@ Suche, kein Beweis, dass es keine gibt.
 
 **Annahmen (Lesarten):** (1) Die Aufbewahrungsfrist endet am gleichen Tag 10 oder 30 Jahre nach dem Abschluss der Behandlung;
 ohne Verschiebung. (2) Bei haltbaren Bildern lässt der Satzbau 10 oder 30 Jahre offen (wie in Salzburg).
+(3) Bei privaten Anstalten ab Dezember 2019: ohne Unklarheit oder Eingriff ist die Obduktion `offen`. Davor entscheidet § 105 Z 2
+(Zustimmung der Angehörigen und geeigneter Raum); eine behördliche oder gerichtliche Anordnung ist dort `offen`.
 
 ## Geltungsbeginn
 
@@ -85,6 +100,7 @@ namespace AustrianLawLean.StKAG.Patient
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.SKAG.Patient
+open AustrianLawLean.Krankenanstalten
 
 /-- Inkrafttreten des StKAG (§ 118). -/
 def inKraft : Datum := ⟨2012, 12, 7⟩
@@ -126,22 +142,24 @@ theorem aufbewahrung_grenze_stmk :
 
 /-! ## Begleitperson (§ 68) -/
 
-/-- § 68 Abs 1 und 2.
+/-- § 68 Abs 1 und 2. § 68 gilt für private Anstalten nicht: dort `offen`.
 @key 20000106/p68 -/
-def begleitperson (stichtag : Datum) (gemeinsamNoetig raeumlichMoeglich : Bool) : Begleitung :=
+def begleitperson (stichtag : Datum) (art : Anstaltsart) (gemeinsamNoetig raeumlichMoeglich : Bool) : Begleitung :=
   if Datum.lt stichtag inKraft then .offen
+  else if art != .oeffentlich then .offen
   else if gemeinsamNoetig || raeumlichMoeglich then .muss else .keinePflicht
 
 /-- Mit Platz, ohne Notwendigkeit, ohne Einwilligung: Steiermark muss aufnehmen, Salzburg darf nicht. Ohne Platz
 sagt § 68 Abs 2 nur, dass keine Pflicht besteht. -/
 theorem begleitung_steiermark_salzburg :
-    begleitperson ⟨2026, 1, 7⟩ false true = .muss ∧
-      SKAG.Patient.begleitperson ⟨2026, 1, 7⟩ false .ja false true = .nichtZulaessig := by
+    begleitperson ⟨2026, 1, 7⟩ .oeffentlich false true = .muss ∧
+      SKAG.Patient.begleitperson ⟨2026, 1, 7⟩ .oeffentlich false .ja false true = .nichtZulaessig := by
   decide +kernel
 
 theorem begleitung_faelle :
-    begleitperson ⟨2026, 1, 7⟩ true false = .muss ∧ begleitperson ⟨2026, 1, 7⟩ false false = .keinePflicht ∧
-      begleitperson ⟨2012, 1, 7⟩ true true = .offen := by
+    begleitperson ⟨2026, 1, 7⟩ .oeffentlich true false = .muss ∧ begleitperson ⟨2026, 1, 7⟩ .oeffentlich false false = .keinePflicht ∧
+      begleitperson ⟨2012, 1, 7⟩ .oeffentlich true true = .offen ∧ begleitperson ⟨2026, 1, 7⟩ .privat false true = .offen ∧
+      begleitperson ⟨2026, 1, 7⟩ .privatGemeinnuetzig true true = .offen := by
   decide +kernel
 
 /-! ## Entlassung (§ 70) -/
@@ -153,27 +171,32 @@ inductive Entlassung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 70 Abs 1 und 3. Einen Verstoß gegen die Anstaltsordnung nennt § 70 nicht.
+/-- § 70 Abs 1 und 3. Einen Verstoß gegen die Anstaltsordnung nennt § 70 nicht. Für private Anstalten gilt Abs 1 nicht: nur die
+Überstellung (Abs 3) ist dort ein Grund, der Umstand ‚nicht mehr anstaltsbedürftig‘ allein ist `offen`.
 @key 20000106/p70/abs1
 @key 20000106/p70/abs3 -/
-def entlassung (stichtag : Datum) (beduerftigNichtMehr : Wertung) (ueberstellung : Bool) : Entlassung :=
+def entlassung (stichtag : Datum) (art : Anstaltsart) (beduerftigNichtMehr : Wertung) (ueberstellung : Bool) : Entlassung :=
   if Datum.lt stichtag inKraft then .offen
-  else match Wertung.oder beduerftigNichtMehr (Wertung.ofBool ueberstellung) with
+  else match Wertung.oder (if art == .oeffentlich || beduerftigNichtMehr == .nein then beduerftigNichtMehr else .offen)
+      (Wertung.ofBool ueberstellung) with
     | .ja => .zuEntlassen
     | .nein => .keinGrundInP70
     | .offen => .offen
 
 theorem verstoss_kein_grund :
-    entlassung ⟨2026, 1, 7⟩ .nein false = .keinGrundInP70 ∧
-      SKAG.Patient.zuEntlassen ⟨2026, 1, 7⟩ ⟨.nein, false, .ja, .nein, false⟩ = .ja := by
+    entlassung ⟨2026, 1, 7⟩ .oeffentlich .nein false = .keinGrundInP70 ∧
+      SKAG.Patient.zuEntlassen ⟨2026, 1, 7⟩ .oeffentlich ⟨.nein, false, .ja, .nein, false⟩ = .ja := by
   decide +kernel
 
 theorem entlassung_faelle :
-    entlassung ⟨2026, 1, 7⟩ .ja false = .zuEntlassen ∧ entlassung ⟨2026, 1, 7⟩ .nein true = .zuEntlassen ∧
-      entlassung ⟨2026, 1, 7⟩ .offen false = .offen ∧ entlassung ⟨2012, 1, 7⟩ .ja true = .offen := by
+    entlassung ⟨2026, 1, 7⟩ .oeffentlich .ja false = .zuEntlassen ∧ entlassung ⟨2026, 1, 7⟩ .oeffentlich .nein true = .zuEntlassen ∧
+      entlassung ⟨2026, 1, 7⟩ .oeffentlich .offen false = .offen ∧ entlassung ⟨2012, 1, 7⟩ .oeffentlich .ja true = .offen ∧
+      entlassung ⟨2026, 1, 7⟩ .privat .ja false = .offen ∧ entlassung ⟨2026, 1, 7⟩ .privat .ja true = .zuEntlassen ∧
+      entlassung ⟨2026, 1, 7⟩ .privatGemeinnuetzig .nein false = .keinGrundInP70 := by
   decide +kernel
 
-/-- § 70 Abs 4: eine behördlich eingewiesene Person darf nicht vorzeitig entlassen werden.
+/-- § 70 Abs 4: eine behördlich eingewiesene Person darf nicht vorzeitig entlassen werden. Er gilt über § 105 Z 3 auch für private
+Anstalten, darum keine Eingabe zur Art der Anstalt.
 @key 20000106/p70/abs4 -/
 def vorzeitig (stichtag : Datum) (eingewiesen : Bool) : Vorzeitig :=
   if Datum.lt stichtag inKraft then .offen else if eingewiesen then .unzulaessig else .mitNiederschrift
@@ -185,19 +208,46 @@ theorem vorzeitig_faelle_stmk :
 
 /-! ## Obduktion (§ 71) -/
 
-/-- § 71 Abs 1 und 2; die Regel ist die des § 57 SKAG.
+/-- § 71 Abs 1 und 2 (die Regel ist die des § 57 SKAG), für private Anstalten § 105 Z 2. `raumVorhanden`: ein geeigneter Raum ist
+vorhanden (nur private bis 9. Dezember 2019).
 @key 20000106/p71/abs1
-@key 20000106/p71/abs2 -/
-def obduktion (stichtag : Datum) (oeffentlich angeordnet : Bool) (interesse : Wertung)
-    (lebzeitenZugestimmt angehoerigeStimmenZu : Bool) : Obduktion :=
+@key 20000106/p71/abs2
+@key 20000106/p105/z2
+
+@key 20000106/p105/t1
+@key 20000106/p105/z2/satz1
+@nicht-modelliert 20000106/p105/z2/satz2: Niederschrift über die Obduktion.
+@key 20000106/p105/z3
+@key 20000106/p105/z5
+@nicht-modelliert 20000106/p105/z4: Konsiliarapotheker in selbstständigen Ambulatorien.
+@nicht-modelliert 20000106/p105/z4a: Arzneimittelkommission, Organisationspflicht.
+@nicht-modelliert 20000106/p105/z6: Abrechnung der Leistungen in gemeinnützigen Anstalten; die Höhe der Gebühren ist nicht Gegenstand. -/
+def obduktion (stichtag : Datum) (art : Anstaltsart) (angeordnet : Bool) (interesse unklarOderEingriff : Wertung)
+    (lebzeitenZugestimmt angehoerigeStimmenZu raumVorhanden : Bool) : Obduktion :=
   if Datum.lt stichtag inKraft then .offen
-  else obduktionRegel oeffentlich angeordnet interesse lebzeitenZugestimmt angehoerigeStimmenZu
+  else match art with
+    | .oeffentlich => obduktionRegel angeordnet interesse unklarOderEingriff lebzeitenZugestimmt angehoerigeStimmenZu
+    | _ =>
+      if Datum.lt stichtag ⟨2019, 12, 10⟩ then
+        if angeordnet then .offen else if angehoerigeStimmenZu && raumVorhanden then .darf else .darfNicht
+      else obduktionMassgabe unklarOderEingriff
 
 theorem obduktion_faelle_stmk :
-    obduktion ⟨2026, 1, 7⟩ true false .nein false false = .darfNicht ∧
-      obduktion ⟨2026, 1, 7⟩ true true .nein false false = .muss ∧
-      obduktion ⟨2026, 1, 7⟩ true false .nein false true = .darf ∧
-      obduktion ⟨2012, 1, 7⟩ true true .ja true true = .offen := by
+    obduktion ⟨2026, 1, 7⟩ .oeffentlich false .nein .nein false false false = .darfNicht ∧
+      obduktion ⟨2026, 1, 7⟩ .oeffentlich true .nein .nein false false false = .muss ∧
+      obduktion ⟨2026, 1, 7⟩ .oeffentlich false .nein .nein false true false = .darf ∧
+      obduktion ⟨2012, 1, 7⟩ .oeffentlich true .ja .ja true true true = .offen := by
+  decide +kernel
+
+/-- Private Anstalten: bis 9. Dezember 2019 nur mit Zustimmung der Angehörigen und geeignetem Raum, seither Pflicht bei
+Unklarheit oder Eingriff. -/
+theorem obduktion_privat_stmk :
+    obduktion ⟨2019, 12, 9⟩ .privat false .ja .ja true true true = .darf ∧
+      obduktion ⟨2019, 12, 9⟩ .privatGemeinnuetzig false .ja .ja true true false = .darfNicht ∧
+      obduktion ⟨2019, 12, 9⟩ .privat false .ja .ja true false true = .darfNicht ∧
+      obduktion ⟨2019, 12, 9⟩ .privat true .nein .nein false true true = .offen ∧
+      obduktion ⟨2019, 12, 10⟩ .privat false .nein .ja false false false = .muss ∧
+      obduktion ⟨2019, 12, 10⟩ .privat false .ja .nein true true true = .offen := by
   decide +kernel
 
 example : mindestfristAbgelaufen (.bildOderVideo true) ⟨2000, 1, 3⟩ (some ⟨2030, 1, 7⟩) ⟨2026, 1, 7⟩ = .nein :=

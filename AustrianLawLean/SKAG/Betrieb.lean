@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Krankenanstalten.Anstaltsart
 
 /-!
 # Salzburger Krankenanstaltengesetz 2000: Aufnahme und Strafen (§§ 54 und 93 SKAG)
@@ -21,6 +22,18 @@ Fassung: RIS, geltende Fassung am 25. Dezember 2026 (Gesetzesnummer 20000045): �
   Verwaltungsübertretungen mit Geld bis zu 2.200 €, im Fall der Uneinbringlichkeit mit Freiheitsstrafe bis zu zwei Wochen zu
   bestrafen.“
 
+**Öffentlich oder privat:** § 54 steht im Abschnitt über öffentliche Krankenanstalten; § 80 SKAG (private) nennt ihn in keiner
+Fassung. Für private Anstalten gibt `aufnahme` `offen`, weder eine Pflicht noch ein Verbot. Die Erste Hilfe gilt dagegen für alle
+Krankenanstalten (§ 27 Abs 1, `LSB40028704`: „Unbedingt notwendige erste ärztliche Hilfe darf in Krankenanstalten niemanden
+verweigert werden.“); außerdem darf nach § 48 ÄrzteG (`NOR12142686`) der Arzt „die Erste Hilfe im Falle drohender Lebensgefahr
+nicht verweigern“.
+
+**Gerichtlich strafbare Taten:** Für die Zeit ab 1. Juli 2013 ist eine Tat keine Verwaltungsübertretung, wenn sie den Tatbestand
+einer gerichtlich strafbaren Handlung bildet (§ 22 Abs 1 VStG, `NOR40147707`: „Soweit die Verwaltungsvorschriften nicht anderes
+bestimmen, ist eine Tat als Verwaltungsübertretung nur dann strafbar, wenn sie nicht den Tatbestand einer in die Zuständigkeit
+der Gerichte fallenden strafbaren Handlung bildet.“). Davor galten die Strafen nebeneinander (§ 22 VStG, `NOR12063105`), außer
+wo das Gesetz selbst die Subsidiarität anordnet (Abs 2).
+
 ## Stichtage
 
 * **Aufnahme (`aufnahme`):** der Tag der Entscheidung, ab 1. Dezember 2019; davor `offen`.
@@ -35,7 +48,7 @@ ohne Treffer). § 93 ist nicht eigens abgefragt.
 ## Befunde
 
 * **Pflicht zur Aufnahme (`aufnahmepflicht_sozialversichert`):** Öffentliche Anstalten müssen auch nicht unabweisbare Personen mit
-  Leistungsansprüchen aus der sozialen Krankenversicherung aufnehmen, private nach § 54 Abs 2 nicht. Ohne Wohnsitz in Österreich
+  Leistungsansprüchen aus der sozialen Krankenversicherung aufnehmen; für private sagt § 54 nichts. Ohne Wohnsitz in Österreich
   kann bei einem Ablehnungsgrund abgelehnt werden, wer nicht unabweisbar ist (§ 54 Abs 8).
 
 **Annahmen (Lesarten):** (1) ‚Unabweisbar‘ und ‚anstaltsbedürftig‘ sind Wertungen. (2) Wer auf Grund besonderer Vorschriften von einer Behörde eingewiesen wird, ist einem Unabweisbaren gleichzuhalten
@@ -73,6 +86,7 @@ namespace AustrianLawLean.SKAG.Betrieb
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Krankenanstalten
 
 /-! ## Aufnahme (§ 54) -/
 
@@ -97,15 +111,15 @@ structure Person where
   StKAG). -/
   zweckOderUmfangEntgegen : Wertung
 
-/-- Die Grundregel des § 54 Abs 2 ohne Stichtag (`StKAG` §§ 67 und 87 sagen in diesen Punkten dasselbe). -/
-def aufnahmeRegel (oeffentlich : Bool) (p : Person) : Aufnahme :=
+/-- Die Grundregel des § 54 Abs 2 für öffentliche Anstalten ohne Stichtag (`StKAG` §§ 67 und 87 sagen in diesen Punkten dasselbe). -/
+def aufnahmeRegel (p : Person) : Aufnahme :=
   match p.unabweisbar with
   | .ja => .muss
   | u =>
     match Wertung.oder p.anstaltsbeduerftig (Wertung.ofBool p.operativerEingriff) with
     | .nein => if u == .nein then .darfNicht else .offen
     | .ja =>
-      if oeffentlich && p.sozialversichert then
+      if p.sozialversichert then
         match p.ablehnbarOhneWohnsitz with
         | .nein => if p.anstaltsbeduerftig == .ja && p.zweckOderUmfangEntgegen == .nein then .muss else .offen
         | .ja => if u == .nein then .darf else .offen
@@ -113,35 +127,40 @@ def aufnahmeRegel (oeffentlich : Bool) (p : Person) : Aufnahme :=
       else if u == .nein then .darf else .offen
     | .offen => .offen
 
-/-- § 54 Abs 2.
+/-- § 54 Abs 2. Private Anstalten: `offen` (§ 80 übernimmt § 54 nicht).
 @key 20000045/p54/abs2 -/
-def aufnahme (stichtag : Datum) (oeffentlich : Bool) (p : Person) : Aufnahme :=
-  if Datum.lt stichtag ⟨2019, 12, 1⟩ then .offen else aufnahmeRegel oeffentlich p
+def aufnahme (stichtag : Datum) (art : Anstaltsart) (p : Person) : Aufnahme :=
+  if Datum.lt stichtag ⟨2019, 12, 1⟩ then .offen
+  else if art != .oeffentlich then .offen
+  else aufnahmeRegel p
 
-theorem unabweisbar_muss (s : Datum) (h : Datum.lt s ⟨2019, 12, 1⟩ = false) (o : Bool) (b : Wertung) (e v : Bool) (w z : Wertung) :
-    aufnahme s o ⟨b, e, .ja, v, w, z⟩ = .muss := by
+theorem unabweisbar_muss (s : Datum) (h : Datum.lt s ⟨2019, 12, 1⟩ = false) (b : Wertung) (e v : Bool) (w z : Wertung) :
+    aufnahme s .oeffentlich ⟨b, e, .ja, v, w, z⟩ = .muss := by
+  have hb : (Anstaltsart.oeffentlich != Anstaltsart.oeffentlich) = false := by decide
   simp [aufnahme, aufnahmeRegel, h]
 
 theorem aufnahmepflicht_sozialversichert :
-    aufnahme ⟨2026, 1, 7⟩ true ⟨.ja, false, .nein, true, .nein, .nein⟩ = .muss ∧
-      aufnahme ⟨2026, 1, 7⟩ false ⟨.ja, false, .nein, true, .nein, .nein⟩ = .darf := by
+    aufnahme ⟨2026, 1, 7⟩ .oeffentlich ⟨.ja, false, .nein, true, .nein, .nein⟩ = .muss ∧
+      aufnahme ⟨2026, 1, 7⟩ .oeffentlich ⟨.ja, false, .nein, false, .nein, .nein⟩ = .darf ∧
+      aufnahme ⟨2026, 1, 7⟩ .privat ⟨.ja, false, .nein, true, .nein, .nein⟩ = .offen ∧
+      aufnahme ⟨2026, 1, 7⟩ .privatGemeinnuetzig ⟨.nein, false, .ja, false, .nein, .nein⟩ = .offen := by
   decide +kernel
 
 /-- Stehen Zweck oder Umfang der Anstalt entgegen oder ist das nicht geklärt, bleibt die Pflicht gegenüber Sozialversicherten `offen`;
 bei Unabweisbaren ändert es nichts. -/
 theorem aufnahme_zweck_umfang :
-    aufnahme ⟨2026, 1, 7⟩ true ⟨.ja, false, .nein, true, .nein, .ja⟩ = .offen ∧
-      aufnahme ⟨2026, 1, 7⟩ true ⟨.ja, false, .nein, true, .nein, .offen⟩ = .offen ∧
-      aufnahme ⟨2026, 1, 7⟩ true ⟨.ja, false, .ja, true, .nein, .ja⟩ = .muss := by
+    aufnahme ⟨2026, 1, 7⟩ .oeffentlich ⟨.ja, false, .nein, true, .nein, .ja⟩ = .offen ∧
+      aufnahme ⟨2026, 1, 7⟩ .oeffentlich ⟨.ja, false, .nein, true, .nein, .offen⟩ = .offen ∧
+      aufnahme ⟨2026, 1, 7⟩ .oeffentlich ⟨.ja, false, .ja, true, .nein, .ja⟩ = .muss := by
   decide +kernel
 
 theorem aufnahme_faelle_sbg :
-    aufnahme ⟨2026, 1, 7⟩ true ⟨.nein, false, .nein, true, .nein, .nein⟩ = .darfNicht ∧
-      aufnahme ⟨2026, 1, 7⟩ true ⟨.nein, true, .nein, false, .nein, .nein⟩ = .darf ∧
-      aufnahme ⟨2026, 1, 7⟩ true ⟨.nein, true, .nein, true, .nein, .nein⟩ = .offen ∧
-      aufnahme ⟨2026, 1, 7⟩ true ⟨.offen, false, .nein, true, .nein, .nein⟩ = .offen ∧
-      aufnahme ⟨2026, 1, 7⟩ false ⟨.ja, false, .offen, true, .nein, .nein⟩ = .offen ∧
-      aufnahme ⟨2019, 11, 30⟩ true ⟨.ja, false, .ja, true, .nein, .nein⟩ = .offen := by
+    aufnahme ⟨2026, 1, 7⟩ .oeffentlich ⟨.nein, false, .nein, true, .nein, .nein⟩ = .darfNicht ∧
+      aufnahme ⟨2026, 1, 7⟩ .oeffentlich ⟨.nein, true, .nein, false, .nein, .nein⟩ = .darf ∧
+      aufnahme ⟨2026, 1, 7⟩ .oeffentlich ⟨.nein, true, .nein, true, .nein, .nein⟩ = .offen ∧
+      aufnahme ⟨2026, 1, 7⟩ .oeffentlich ⟨.offen, false, .nein, true, .nein, .nein⟩ = .offen ∧
+      aufnahme ⟨2026, 1, 7⟩ .oeffentlich ⟨.ja, false, .offen, false, .nein, .nein⟩ = .offen ∧
+      aufnahme ⟨2019, 11, 30⟩ .oeffentlich ⟨.ja, false, .ja, true, .nein, .nein⟩ = .offen := by
   decide +kernel
 
 /-! ## Strafrahmen (§ 93) -/
@@ -160,27 +179,37 @@ inductive Strafbarkeit where
   | nichtModelliert
   deriving DecidableEq, Repr
 
-/-- § 93. `entgegenGesetz`: Errichten oder Betreiben entgegen den Bestimmungen des Gesetzes (Abs 1); `strengerBedroht`: gerichtlich
-strafbar oder nach anderer Vorschrift mit strengerer Strafe bedroht (nur für Abs 2).
+/-- § 93 samt § 22 Abs 1 VStG. `entgegenGesetz`: Errichten oder Betreiben entgegen den Bestimmungen des Gesetzes (Abs 1);
+`gerichtlichStrafbar`: die Tat bildet den Tatbestand einer gerichtlich strafbaren Handlung; `strengerBedroht`: nach einer anderen
+Vorschrift mit strengerer Strafe bedroht (nur für Abs 2).
 @key 20000045/p93/abs1
 @key 20000045/p93/abs2 -/
-def strafrahmen (tattag : Datum) (entgegenGesetz strengerBedroht : Bool) : Strafbarkeit :=
+def strafrahmen (tattag : Datum) (entgegenGesetz gerichtlichStrafbar strengerBedroht : Bool) : Strafbarkeit :=
   if Datum.lt tattag ⟨2002, 1, 1⟩ then .nichtModelliert
+  else if gerichtlichStrafbar && !Datum.lt tattag ⟨2013, 7, 1⟩ then .verdraengt
   else if entgegenGesetz then .rahmen ⟨7300, 6⟩
-  else if strengerBedroht then .verdraengt else .rahmen ⟨2200, 2⟩
+  else if gerichtlichStrafbar || strengerBedroht then .verdraengt else .rahmen ⟨2200, 2⟩
 
-/-- Die Subsidiarität steht nur in Abs 2: beim Errichten oder Betreiben entgegen dem Gesetz bleibt der Rahmen des Abs 1. -/
-theorem abs1_ohne_subsidiaritaet (t : Datum) (s s' : Bool) : strafrahmen t true s = strafrahmen t true s' := rfl
+/-- Die strengere Bedrohung nach einer anderen Vorschrift verdrängt nur Abs 2, nicht den Rahmen des Abs 1. -/
+theorem abs1_ohne_subsidiaritaet (t : Datum) (g s s' : Bool) : strafrahmen t true g s = strafrahmen t true g s' := by
+  cases g <;> cases s <;> cases s' <;> simp [strafrahmen]
 
 theorem strafrahmen_faelle_sbg :
-    strafrahmen ⟨2026, 1, 7⟩ true false = .rahmen ⟨7300, 6⟩ ∧
-      strafrahmen ⟨2026, 1, 7⟩ false false = .rahmen ⟨2200, 2⟩ ∧
-      strafrahmen ⟨2026, 1, 7⟩ false true = .verdraengt ∧
-      strafrahmen ⟨2001, 12, 31⟩ true false = .nichtModelliert := by
+    strafrahmen ⟨2026, 1, 7⟩ true false false = .rahmen ⟨7300, 6⟩ ∧
+      strafrahmen ⟨2026, 1, 7⟩ true true false = .verdraengt ∧
+      strafrahmen ⟨2026, 1, 7⟩ false false false = .rahmen ⟨2200, 2⟩ ∧
+      strafrahmen ⟨2026, 1, 7⟩ false false true = .verdraengt ∧
+      strafrahmen ⟨2013, 7, 1⟩ true true false = .verdraengt ∧
+      strafrahmen ⟨2013, 6, 30⟩ true true false = .rahmen ⟨7300, 6⟩ ∧
+      strafrahmen ⟨2013, 6, 30⟩ false true false = .verdraengt ∧
+      strafrahmen ⟨2001, 12, 31⟩ true false false = .nichtModelliert := by
   decide +kernel
 
-example : aufnahme ⟨2026, 1, 7⟩ false ⟨.nein, false, .ja, false, .nein, .nein⟩ = .muss :=
-  unabweisbar_muss _ (by decide +kernel) _ _ _ _ _ _
-example : strafrahmen ⟨2026, 1, 7⟩ true true = strafrahmen ⟨2026, 1, 7⟩ true false := abs1_ohne_subsidiaritaet _ _ _
+example : aufnahme ⟨2026, 1, 7⟩ .oeffentlich ⟨.nein, false, .ja, false, .nein, .nein⟩ = .muss :=
+  unabweisbar_muss _ (by decide +kernel) _ _ _ _ _
+example : strafrahmen ⟨2026, 1, 7⟩ true false true = strafrahmen ⟨2026, 1, 7⟩ true false false := abs1_ohne_subsidiaritaet _ _ _ _
+/-- Liegt der Ablehnungsgrund ohne Wohnsitz vor und ist die Person nicht unabweisbar: `darf`. -/
+example : aufnahme ⟨2026, 1, 7⟩ .oeffentlich ⟨.ja, false, .nein, true, .ja, .nein⟩ = .darf ∧
+    aufnahme ⟨2026, 1, 7⟩ .oeffentlich ⟨.ja, false, .offen, true, .ja, .nein⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.SKAG.Betrieb

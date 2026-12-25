@@ -40,8 +40,8 @@ und in den Entscheidungstexten. Keine Entscheidung zu § 13 Bgld. RettungsG 2024
   ‚nicht geregelt‘, nie ‚kostenfrei‘.
 * **Eine besondere Regelung geht vor:** Besteht eine besondere gesetzliche Bestimmung oder eine
   Vereinbarung, greift § 13 nicht; die Ersatzpflicht richtet sich nach ihr.
-* **Keine Ausnahme vom Ersatz** (Befund, nicht als Satz): Anders als in Salzburg (§ 4a Abs 2) und Vorarlberg (§ 8 Abs 4) sieht § 13
-  kein Absehen aus Billigkeit und keinen Ausschluss bei fehlendem Verschulden vor. Das Modell führt daher keine solche Wertung.
+* **Keine Ausnahme vom Ersatz** (Befund, nicht als Satz): § 13 sieht kein Absehen aus Billigkeit und keinen Ausschluss bei
+  fehlendem Verschulden vor. Das Modell führt daher keine solche Wertung.
 * **Keine Zahlungsfrist und kein Bescheid im Gesetz**: die Vorschreibung ist nicht geregelt (Befund).
 
 ## Nicht modelliert

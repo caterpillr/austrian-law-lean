@@ -66,6 +66,21 @@
     },
     {
       "kurz": "StKAG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000106",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "LST40001668",
+      "hash": "sha256:ccd5de165a32dfafe70f6377d0aa25c497513261bba6966634cc788c5c123def",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StKAG/Betrieb.lean",
+        "AustrianLawLean/StKAG/Patient.lean"
+      ]
+    },
+    {
+      "kurz": "StKAG",
       "gesetzesnummer": "20000106",
       "art": "§",
       "nummer": "70",
@@ -182,6 +197,28 @@
       "land": "Steiermark",
       "dateien": [
         "AustrianLawLean/StKAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "StKAG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000106",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "LST40025308",
+      "hash": "sha256:a5f2efdcc8e6838263ffb024f75041ad612bb14f2cc0707e86efa0f471587e4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StKAG/Betrieb.lean",
+        "AustrianLawLean/StKAG/Gebuehren.lean",
+        "AustrianLawLean/StKAG/Kostenbeitrag.lean",
+        "AustrianLawLean/StKAG/Patient.lean"
+      ],
+      "historisch": [
+        "LST40001704",
+        "LST40019897",
+        "LST40022195"
       ]
     },
     {
