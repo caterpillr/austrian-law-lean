@@ -724,3 +724,4 @@ im Modell, keine Rechtsauskunft.
 - **Fischen in Kärnten: Die Abgaben stehen nicht mehr im Gesetz.** Das Gesetz nennt noch 39, 7 und 15 Euro. Seit 2024 gelten nach einer Verordnung 43, 8 und 17 Euro.
 - **Psychotherapie: eine Lücke im Übergang.** Manche haben das alte Propädeutikum vor 2025 abgeschlossen, das Fachspezifikum aber noch nicht begonnen. Für sie sagt das Gesetz nicht, bis wann sie nach altem Recht fertig werden können.
 - **Bienen-Belegstellen: Schutzgebiete je nach Land 4 bis 9 km.** Rund um diese Zuchtplätze dürfen fremde Völker oft nicht stehen. Wer mit Bienen wandert, muss in Oberösterreich acht Tage, in Kärnten außerhalb der Heimatgemeinde zwei Wochen vorher anzeigen.
+- **Zivildienst: Geld, Haftung und Vertretung.** Die Frist von drei Tagen für Fahrscheine nennt das Gesetz nicht für die Rückreise am Ende des Dienstes. Vertrauenspersonen werden seit Juli 2024 nicht mehr gewählt, sondern ergeben sich aus dem Alter.

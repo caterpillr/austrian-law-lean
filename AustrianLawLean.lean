@@ -2152,6 +2152,7 @@ import AustrianLawLean.Fragen.Zahlungsdienste
 import AustrianLawLean.Fragen.Zeitkarte
 import AustrianLawLean.Fragen.Zeugengebuehr
 import AustrianLawLean.Fragen.Zivildienst
+import AustrianLawLean.Fragen.ZivildienstBezuege
 import AustrianLawLean.Fragen.Zivilprozess
 import AustrianLawLean.Fragen.Zulassung
 import AustrianLawLean.FreiwG.Dienste
@@ -4982,10 +4983,13 @@ import AustrianLawLean.WWFSG.Mietzins
 import AustrianLawLean.WWFSG.Veraeusserung
 import AustrianLawLean.ZaDiG.NichtAutorisiert
 import AustrianLawLean.ZDG.Aufschub
+import AustrianLawLean.ZDG.Bezuege
 import AustrianLawLean.ZDG.Dauer
 import AustrianLawLean.ZDG.Dienstfreistellung
 import AustrianLawLean.ZDG.Freiwilligendienst
+import AustrianLawLean.ZDG.Pflichten
 import AustrianLawLean.ZDG.Strafen
+import AustrianLawLean.ZDG.Vertretung
 import AustrianLawLean.ZDG.Zivildiensterklaerung
 import AustrianLawLean.ZDG.Zuweisung
 import AustrianLawLean.ZivMediatG.Antrag
