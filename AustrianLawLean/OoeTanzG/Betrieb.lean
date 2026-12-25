@@ -45,11 +45,12 @@ Tanzschule --gericht Vwgh` (9 Treffer, andere Gesetze). Keine Entscheidung zu de
 
 * **Standortwechsel ohne neue Anzeige (`standort_nur_mitteilung`):** Für einen neuen Standort oder neue Räume genügt eine Mitteilung; unterbleibt sie,
   ist das eine Verwaltungsübertretung (§ 13 Abs 1 Z 2).
-* **Witwen und Nachkommen (`uebergang_grenze`):** Das Übergangsrecht endet für die Witwe mit der Wiederverheiratung, für Nachkommen mit dem
+* **Witwen und Nachkommen (`ooe_fortsetzung_grenze`):** Das Übergangsrecht endet für die Witwe mit der Wiederverheiratung, für Nachkommen mit dem
   18. Geburtstag; ohne gleichzeitig bestellte Stellvertretung oder verspätete Anzeige besteht es nicht.
-* **Höchststrafe (`strafrahmen_werte`):** 220 Euro oder zwei Wochen Freiheitsstrafe; ein Jahr Untersagung nur im Wiederholungsfall.
+* **Höchststrafe (`ooe_strafrahmen_werte`):** 220 Euro oder zwei Wochen Freiheitsstrafe; ein Jahr Untersagung nur im Wiederholungsfall.
 
 **Annahmen und Lesarten:**
+* *Offene Lesart (§ 2 Z 2):* Die Dreimonatsgrenze steht im Halbsatz über die Ersatzbescheinigungen; für die behördliche ist sie offen.
 * *Lesart (§ 2 Z 2):* „nicht älter als drei Monate“ heißt: vom Ausstellungstag bis zur Anzeige höchstens drei Monate (Ende nach `Datum.plusMonate`).
   Am rechnerischen Ende selbst `ja`; liegt das Ende an einem freien Tag, ist der Zwischenraum `offen`.
 * *Fristen (§ 10 Abs 1):* Die zwei Monate der Anzeige laufen nach dem Modell ab dem Tod (der Text nennt den Beginn nicht: **Lesart**); ob das Ende
@@ -60,12 +61,13 @@ Tanzschule --gericht Vwgh` (9 Treffer, andere Gesetze). Keine Entscheidung zu de
 
 § 1 (Anzeigepflicht, Formen; Gesellschafts- und Volkstanz), § 3 Abs 1 Sätze 2 und 3 (Prüfung, Qualifikationsniveau), § 4 Abs 2 (Datenverarbeitung), § 5
 (Anerkennung ausländischer Nachweise), § 6 Abs 1 und 2 (Eignung der Räume), § 7 Abs 3 (Anhörung), § 10 Abs 2 (gemeinschaftliche Ausübung, Verzicht),
-§ 11 Abs 2 (Verordnung), § 12 (Zuständigkeit), § 13 Abs 2 im Übrigen.
+§ 11 Abs 2 (Verordnung), § 12 (Zuständigkeit), § 13 Abs 1 Z 1 (Unterricht ohne Berechtigung) und Z 4 (Verstoß gegen § 11 Abs 1), § 13 Abs 2 im
+Übrigen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3, 4, 6, 8, 9, 10, 11, 13, 14 Oö. Tanzschulgesetz 2010 | `standort_nur_mitteilung`, `uebergang_grenze`, `bescheinigung_grenze`, `strafrahmen_werte`
+-- Modultabelle: §§ 2, 3, 4, 6, 8, 9, 10, 11, 13, 14 Oö. Tanzschulgesetz 2010 | `standort_nur_mitteilung`, `ooe_fortsetzung_grenze`, `ooe_tanz_bescheinigung_grenze`, `ooe_strafrahmen_werte`
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -83,13 +85,9 @@ def ab2013 : Datum := ⟨2013, 2, 1⟩
 def ab2017 : Datum := ⟨2017, 7, 21⟩
 def ab2024 : Datum := ⟨2024, 7, 19⟩
 
-/-- § 14: Eine beim Inkrafttreten aufrechte Bewilligung nach dem Tanzschulgesetz 1951 gilt als Berechtigung. -/
-def alteBewilligung (stichtag : Datum) (aufrechtBeiInkrafttreten : Bool) : Option Bool :=
-  abFassung ab2010 stichtag aufrechtBeiInkrafttreten
-
-/-- Vor dem 1. 5. 2010 keine Antwort. -/
-theorem uebergang_alt_grenze :
-    alteBewilligung ⟨2010, 4, 30⟩ true = none ∧ alteBewilligung ⟨2010, 5, 1⟩ true = some true := by decide
+/-- Vor dem 1. 5. 2010 keine Antwort. (§ 14: eine damals aufrechte Bewilligung nach dem Tanzschulgesetz 1951 gilt als Berechtigung; das ist keine
+Rechnung.) -/
+theorem ooe_tanz_fassung_grenze : abFassung ab2010 ⟨2010, 4, 30⟩ true = none ∧ abFassung ab2010 ⟨2010, 5, 1⟩ true = some true := by decide
 
 /-! ## Anzeige (§ 2 Z 2) -/
 
@@ -98,14 +96,20 @@ theorem uebergang_alt_grenze :
 def bescheinigungNoetig (stichtag : Datum) (durchgehendGemeldetFuenfJahre : Bool) : Option Bool :=
   abFassung ab2024 stichtag (!durchgehendGemeldetFuenfJahre)
 
-/-- § 2 Z 2: War die Bescheinigung bei der Anzeige nicht älter als drei Monate? -/
-def bescheinigungAktuell (stichtag ausgestellt anzeige : Datum) : Option Wertung :=
-  abFassung ab2024 stichtag (Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate ausgestellt 3) anzeige)
+/-- § 2 Z 2: War die Bescheinigung bei der Anzeige nicht zu alt? „diese Bescheinigungen dürfen im Zeitpunkt der Anmeldung nicht älter als drei Monate
+sein“ steht im Halbsatz über die Ersatzbescheinigungen (eidesstattliche oder feierliche Erklärung); ob es auch für die Bescheinigung der Behörde gilt,
+ist offen. Für die Ersatzbescheinigung: binnen drei Monaten ab Ausstellung `ja`; für die andere darüber hinaus `offen`. -/
+def bescheinigungAktuell (stichtag : Datum) (ersatz : Bool) (ausgestellt anzeige : Datum) : Option Wertung :=
+  abFassung ab2024 stichtag <|
+    let w := Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate ausgestellt 3) anzeige
+    if ersatz then w else if w = .ja then .ja else .offen
 
-/-- Ausgestellt Montag, 1. 3. 2027: am 1. 6. noch gültig, am 2. 6. nicht; ohne durchgehende Meldung nötig. -/
-theorem bescheinigung_grenze :
-    bescheinigungAktuell ⟨2027, 8, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ = some .ja ∧
-    bescheinigungAktuell ⟨2027, 8, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ = some .nein ∧
+/-- Ersatzbescheinigung, ausgestellt Montag, 1. 3. 2027: am 1. 6. gültig, am 2. 6. nicht; die behördliche ist am 2. 6. offen; ohne durchgehende
+Meldung ist eine Bescheinigung nötig. -/
+theorem ooe_tanz_bescheinigung_grenze :
+    bescheinigungAktuell ⟨2027, 8, 1⟩ true ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ = some .ja ∧
+    bescheinigungAktuell ⟨2027, 8, 1⟩ true ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ = some .nein ∧
+    bescheinigungAktuell ⟨2027, 8, 1⟩ false ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ = some .offen ∧
     bescheinigungNoetig ⟨2027, 1, 1⟩ false = some true ∧ bescheinigungNoetig ⟨2027, 1, 1⟩ true = some false := by decide +kernel
 
 /-! ## Nachsicht (§ 3 Abs 2) -/
@@ -165,28 +169,31 @@ theorem juristische_faelle :
     juristischeKannErhalten ⟨2027, 1, 1⟩ false false true = some true ∧ juristischeKannErhalten ⟨2027, 1, 1⟩ true false true = some false ∧
     juristischeKannErhalten ⟨2027, 1, 1⟩ true true true = some true ∧ juristischeKannErhalten ⟨2027, 1, 1⟩ false true false = some false := by decide
 
-/-- § 9 Abs 1: Die Berechtigung ist persönlich und kann weder unter Lebenden noch im Erbgang übertragen werden. (Das Übergangsrecht des § 10 ist eine
-eigene Befugnis.) -/
-def uebertragbar (stichtag : Datum) : Option Bool :=
-  abFassung ab2010 stichtag false
-
-/-- § 9 Abs 2: Vertreten lassen darf sich die Inhaberin nur durch eine eigenberechtigte und vertrauenswürdige Person mit Befähigung nach § 3, deren
-Bestellung angezeigt ist. -/
-def stellvertretungWirksam (stichtag : Datum) (eigenberechtigt vertrauenswuerdig befaehigt angezeigt : Bool) : Option Bool :=
-  abFassung ab2010 stichtag (eigenberechtigt && vertrauenswuerdig && befaehigt && angezeigt)
+/-- § 9 Abs 2: Vertreten lassen darf sich die Inhaberin durch eine eigenberechtigte und vertrauenswürdige Person mit Befähigung nach § 3, deren
+Bestellung angezeigt ist. § 7 Abs 1 und 2 gelten sinngemäß: Wurde untersagt, sagt der Text nicht, was das bewirkt (`offen`). -/
+def stellvertretungWirksam (stichtag : Datum) (eigenberechtigt vertrauenswuerdig befaehigt angezeigt untersagt : Bool) : Option Wertung :=
+  abFassung ab2010 stichtag <|
+    if eigenberechtigt && vertrauenswuerdig && befaehigt && angezeigt then (if untersagt then .offen else .ja) else .nein
 
 /-- § 9 Abs 1 und § 13 Abs 1 Z 3: Ist die Abwesenheit oder fehlende persönliche Leitung während der Unterrichtszeit eine Verwaltungsübertretung? Nicht,
 wenn eine wirksam angezeigte Stellvertretung vertritt. -/
 def abwesenheitUebertretung (stichtag : Datum) (anwesendUndLeitet stellvertreterVertritt : Bool) : Option Bool :=
   abFassung ab2013 stichtag (!anwesendUndLeitet && !stellvertreterVertritt)
 
-/-- Die Stellvertretung braucht alle vier Voraussetzungen; sie erspart die Anwesenheit. -/
+/-- § 13 Abs 1 Z 2: Keine Mitteilung nach § 6 Abs 3, obwohl sie nötig war. -/
+def mitteilungUnterlassen (stichtag : Datum) (schritt : Schritt) (erstattet : Bool) : Option Bool :=
+  abFassung ab2013 stichtag (schritt == .mitteilung && !erstattet)
+
+/-- Die Stellvertretung braucht alle vier Voraussetzungen; sie erspart die Anwesenheit. Die unterlassene Mitteilung ist eine Übertretung. -/
 theorem stellvertretung_faelle :
-    stellvertretungWirksam ⟨2027, 1, 1⟩ true true true true = some true ∧
-    stellvertretungWirksam ⟨2027, 1, 1⟩ true true true false = some false ∧
-    stellvertretungWirksam ⟨2027, 1, 1⟩ false true true true = some false ∧
+    stellvertretungWirksam ⟨2027, 1, 1⟩ true true true true false = some .ja ∧
+    stellvertretungWirksam ⟨2027, 1, 1⟩ true true true false false = some .nein ∧
+    stellvertretungWirksam ⟨2027, 1, 1⟩ false true true true false = some .nein ∧
+    stellvertretungWirksam ⟨2027, 1, 1⟩ true true true true true = some .offen ∧
     abwesenheitUebertretung ⟨2027, 1, 1⟩ false false = some true ∧ abwesenheitUebertretung ⟨2027, 1, 1⟩ false true = some false ∧
-    abwesenheitUebertretung ⟨2027, 1, 1⟩ true false = some false ∧ uebertragbar ⟨2027, 1, 1⟩ = some false := by decide
+    abwesenheitUebertretung ⟨2027, 1, 1⟩ true false = some false ∧
+    mitteilungUnterlassen ⟨2027, 1, 1⟩ .mitteilung false = some true ∧ mitteilungUnterlassen ⟨2027, 1, 1⟩ .mitteilung true = some false ∧
+    mitteilungUnterlassen ⟨2027, 1, 1⟩ .nichtGeregelt false = some false := by decide
 
 /-! ## Übergang auf Witwe und Nachkommen (§ 10 Abs 1) -/
 
@@ -219,7 +226,7 @@ def fortsetzungErlaubt (stichtag : Datum) (f : Fortsetzer) (anzeige : Wertung) (
 /-- Grenzen: Witwe bis zur Wiederverheiratung; geschieden aus Verschulden nein; Nachkomme (geboren 1. 3. 2011) bis zum Vortag des 18. Geburtstags `ja`,
 am 1. 3. 2029 `offen`, danach `nein`; ohne Stellvertretung nein. Anzeige (Tod Montag, 1. 3. 2027): am 3. 5. 2027 (Montag nach dem Ende am Samstag,
 1. 5.) `offen`, am 4. 5. `nein`. -/
-theorem uebergang_grenze :
+theorem ooe_fortsetzung_grenze :
     fortsetzungErlaubt ⟨2028, 1, 1⟩ (.witwe false false) .ja true = some .ja ∧
     fortsetzungErlaubt ⟨2028, 1, 1⟩ (.witwe true false) .ja true = some .nein ∧
     fortsetzungErlaubt ⟨2028, 1, 1⟩ (.witwe false true) .ja true = some .nein ∧
@@ -257,7 +264,7 @@ def strafrahmen (stichtag : Datum) (wiederholung : Bool) : Option Rahmen :=
   abFassung ab2013 stichtag ⟨22000, 14, wiederholung⟩
 
 /-- 220 Euro, zwei Wochen; die Untersagung nur im Wiederholungsfall. -/
-theorem strafrahmen_werte :
+theorem ooe_strafrahmen_werte :
     strafrahmen ⟨2027, 1, 1⟩ false = some ⟨22000, 14, false⟩ ∧ strafrahmen ⟨2027, 1, 1⟩ true = some ⟨22000, 14, true⟩ ∧
     strafrahmen ⟨2013, 1, 31⟩ true = none := by decide
 
