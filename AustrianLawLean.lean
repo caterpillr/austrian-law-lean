@@ -1822,6 +1822,7 @@ import AustrianLawLean.Fragen.Gerichtsstand
 import AustrianLawLean.Fragen.GerichtsstandBesonders
 import AustrianLawLean.Fragen.Geschwindigkeit
 import AustrianLawLean.Fragen.Gesellschaften
+import AustrianLawLean.Fragen.Gesellschafterausschluss
 import AustrianLawLean.Fragen.Gesundheitsberufe
 import AustrianLawLean.Fragen.GesundheitsberufePflichten
 import AustrianLawLean.Fragen.Gewaehrleistung
@@ -2295,6 +2296,9 @@ import AustrianLawLean.GenG.Rechnungswesen
 import AustrianLawLean.GenG.Strafen
 import AustrianLawLean.GenG.VereinWirdGenossenschaft
 import AustrianLawLean.GenG.Vorstand
+import AustrianLawLean.GesAusG.Abfindung
+import AustrianLawLean.GesAusG.Voraussetzungen
+import AustrianLawLean.GesAusG.Vorbereitung
 import AustrianLawLean.GewO.Adressverlag151
 import AustrianLawLean.GewO.Altanlagen376
 import AustrianLawLean.GewO.Altberechtigungen376

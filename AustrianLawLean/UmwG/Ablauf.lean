@@ -1,3 +1,4 @@
+import AustrianLawLean.GesAusG.Vorbereitung
 import AustrianLawLean.UmwG.Umwandlung
 import AustrianLawLean.AktG.Glaeubiger226
 import AustrianLawLean.AktG.Verschmelzung219
@@ -70,7 +71,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 1 bis 6 UmwG (Justiz und VwGH), g
 * @nicht-modelliert p2/abs2/z3/satz2: Bewertung; Stichtag ist der Tag des Beschlusses.
 * @nicht-modelliert p2/abs2/z3/satz3: Bewertung entzogener Sonderrechte.
 * @nicht-modelliert p2/abs2/z3/satz6: Die Kosten trägt der Hauptgesellschafter; zu rechnen ist nichts.
-* Die Einzelheiten zur Bankgarantie (§ 2 Abs 3 GesAusG) und die Verfahrensregeln der §§ 225f bis 225m AktG (`AktG.Gremium225g`).
+* Die Einzelheiten zur Bankgarantie (`GesAusG.Vorbereitung.gesichert`) und die Verfahrensregeln der §§ 225f bis 225m AktG (`AktG.Gremium225g`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -335,15 +336,16 @@ theorem umwg_auskunft :
 /-- **§ 2 Abs 3 Z 7 mit § 3 Abs 10 GesAusG:** Muss der Hauptgesellschafter einen Treuhänder bestellen? Nicht, wenn alle Gesellschafter schriftlich oder in der Niederschrift verzichten. Ohne Abzufindende `offen`.
     * @key p2/abs3/z7 -/
 def treuhaenderNoetig (alleVerzichten jemandAbzufinden : Bool) : Wertung :=
-  if alleVerzichten then .nein else if jemandAbzufinden then .ja else .offen
+  if !GesAusG.Vorbereitung.vorbereitungNoetig alleVerzichten then .nein else if jemandAbzufinden then .ja else .offen
 
-/-- **§ 2 Abs 3 Z 7 mit § 2 Abs 3 GesAusG:** Ist die Sicherheit rechtzeitig beim richtigen Treuhänder? Er muss Sitz, Wohnsitz oder gewöhnlichen Aufenthalt im EWR haben und das Geld oder die Bankgarantie vor dem Tag der Einberufung bekommen.
+/-- **§ 2 Abs 3 Z 7 mit § 2 Abs 3 GesAusG:** Ist die Sicherheit rechtzeitig beim richtigen Treuhänder? Er muss Sitz, Wohnsitz oder gewöhnlichen Aufenthalt im EWR haben und das Geld oder die Bankgarantie vor der Einberufung bekommen. Am selben Tag kommt es auf die Stunde an (`offen`).
     * @key p2/abs3/z7 -/
-def rechtzeitigHinterlegt (treuhaenderImEWR : Bool) (uebergeben einberufung : KalenderTag) : Bool := treuhaenderImEWR && Datum.lt uebergeben.val einberufung.val
+def rechtzeitigHinterlegt (treuhaenderImEWR : Bool) (uebergeben einberufung : KalenderTag) : Wertung :=
+  Wertung.und (Wertung.ofBool treuhaenderImEWR) (GesAusG.Vorbereitung.vorEinberufung uebergeben einberufung)
 
-/-- Der Treuhänder ist Pflicht, sobald jemand Geld bekommt und nicht alle verzichten. Lädt die Gesellschaft am 2. März ein, muss das Geld am 1. März bei ihm sein. -/
+/-- Der Treuhänder ist Pflicht, sobald jemand Geld bekommt und nicht alle verzichten. Lädt die Gesellschaft am 2. März ein, ist man mit dem Geld beim Treuhänder am 1. März sicher. Am 3. ist es zu spät. -/
 theorem umwg_treuhaender :
-    rechtzeitigHinterlegt true (kt 2026 3 1) (kt 2026 3 2) = true ∧ rechtzeitigHinterlegt true (kt 2026 3 2) (kt 2026 3 2) = false ∧ rechtzeitigHinterlegt false (kt 2026 3 1) (kt 2026 3 2) = false ∧
+    rechtzeitigHinterlegt true (kt 2026 3 1) (kt 2026 3 2) = .ja ∧ rechtzeitigHinterlegt true (kt 2026 3 2) (kt 2026 3 2) = .offen ∧ rechtzeitigHinterlegt true (kt 2026 3 3) (kt 2026 3 2) = .nein ∧ rechtzeitigHinterlegt false (kt 2026 3 1) (kt 2026 3 2) = .nein ∧
     treuhaenderNoetig false true = .ja ∧ treuhaenderNoetig true true = .nein ∧ treuhaenderNoetig false false = .offen ∧ treuhaenderNoetig true false = .nein := by
   decide
 

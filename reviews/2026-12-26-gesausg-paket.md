@@ -1,0 +1,42 @@
+# Bericht: Gesellschafter-Ausschlussgesetz vollständig, 26. 12. 2026
+
+Branch `gesausg-paket`. Kein Mensch hat die rechtliche Richtigkeit geprüft. Das Gesetz war bisher nicht im Repo; `UmwG`, `AktG` und `JN` haben es nur erwähnt. Jetzt sind alle Paragraphen abgedeckt. Was keine Berechnung hergibt, steht unter ‚Nicht modelliert‘.
+
+## Was dazukommt
+
+* `GesAusG/Voraussetzungen.lean` (§§ 1, 4, 7 Abs 1, 2 und 4, 8 bis 11): neun Zehntel, Konzern, Verbot im Vertrag, Beschluss, Übernahmeangebot, Übergangsrecht.
+* `GesAusG/Vorbereitung.lean` (§ 2 Abs 3, § 3): Treuhänder und Garantien, Berichte, Prüfer, Unterlagen, Auskunft, Verzicht.
+* `GesAusG/Abfindung.lean` (§§ 2, 5, 6, 7 Abs 3): Fälligkeit, Zinsen, Verjährung, Eintragung, Klagen, Überprüfung, Preis nach einem Angebot.
+* `Fragen/Gesellschafterausschluss.lean`: 5 Fragen. Eine Fehlerseite: § 3 Abs 4 verweist auf den aufgehobenen Abs 6.
+* `UmwG` verwendet jetzt die Regeln des GesAusG, statt sie nachzubauen: Anteile verbundener Unternehmen, Verzicht auf den Treuhänder, Hinterlegung vor der Einberufung. Geändertes Ergebnis: Hinterlegung am Tag der Einberufung ist `offen` (CORRECTIONS.md).
+
+Die Module `Voraussetzungen` und `Vorbereitung` importieren `UmwG` nicht, damit `UmwG` sie importieren kann. `Abfindung` baut auf `UmwG.Ablauf` auf.
+
+## Wort für Wort mit dem Text verglichen
+
+| Funktion | Stelle | Tragende Worte |
+|---|---|---|
+| `anteileMitVerbundenen` | § 1 Abs 3 | verbundene Unternehmen; durchgehend im letzten Jahr |
+| `hauptgesellschafter` | § 1 Abs 2 | zum Zeitpunkt der Beschlussfassung; neun Zehntel; eigene Anteile abgezogen |
+| `aufheben` | § 1 Abs 4 | Zustimmung aller; ausdrücklich andere Mehrheit; mindestens drei Viertel |
+| `gesichert`, `zusatzgarantie` | § 2 Abs 3 | vor Einberufung; 18,2 Millionen Euro; 50 vom Hundert; zwei Monate |
+| `zinsen` | § 2 Abs 2 | ab dem folgenden Tag; bis zur Fälligkeit; zwei Prozentpunkte über dem Basiszinssatz |
+| `unterlagenRechtzeitig` | § 3 Abs 4, 5, 9 | mindestens einen Monat; mindestens 14 Tage |
+| `beschlussAngenommen` | § 4 Abs 1 | einfache Mehrheit; Zustimmung des Hauptgesellschafters |
+| `inhaberDanach` | § 5 Abs 4 | alle Anteile der Minderheitsgesellschafter |
+| `klageMoeglich` | § 6 Abs 1 | nicht darauf gestützt werden |
+| `umfang7` | § 7 Abs 2 | 90 vom Hundert des stimmberechtigten Kapitals und der Stimmrechte; zusätzlich des gesamten Grundkapitals |
+| `preisNachAngebot` | § 7 Abs 3 | unter dem Wert der höchsten Gegenleistung; mehr als 90 vom Hundert |
+
+## Zweifel
+
+* **§ 4 Abs 1 und die Erläuterungen zu § 1:** Das Gesetz erlaubt dem Vertrag weitere Erfordernisse, die Erläuterungen schließen zusätzliche Bedingungen aus. Beides steht als Sicht im Modell.
+* **§ 7 Abs 1, Nachfrist:** Nach den Erläuterungen zählt sie nicht. Beschlüsse, die nur mit der Nachfrist rechtzeitig wären, sind `offen`.
+* **§ 3 Abs 2, GmbH ohne Aufsichtsrat:** Wer den Antrag auf Bestellung des Prüfers stellt, ist `offen`. Bei der Umwandlung hilft der Verweis auf § 100 Abs 2 GmbHG; hier fehlt er.
+* **§ 5 Abs 3 nach Verzicht aller:** Der Verzicht erfasst § 2 Abs 3, nicht § 5 Abs 3 (`offen`).
+
+## Gesucht
+
+Rechtssätze nach Norm zu §§ 1 bis 11 (Justiz, VwGH, VfGH), abgefragt am 26. Dezember 2026: 15, davon einer nur zu einer Spaltung. Materialien: 1334 BlgNR XXII. GP.
+
+Neu aus dem RIS geholt: das ganze Gesetz samt alten Fassungen. Der `.ris-cache` muss vor dem Gate kopiert werden.
