@@ -124,7 +124,7 @@ structure Verurteilung where
       bedingter Nachsicht die Rechtskraft. `none`, solange sie nicht begonnen hat. -/
   fristbeginn : Option Datum
   /-- § 41 Abs 2 Satz 2: Rechtskraft des Beschlusses, mit dem die bedingte Nachsicht widerrufen wurde. -/
-  widerruf : Option Datum := none
+  widerruf : Option Datum
   deriving DecidableEq, Repr
 
 /-- § 41 Abs 1 Z 1 bis 3: ob die Strafe die Schwelle erreicht. `z3` sagt, ob Z 3 am Stichtag schon gilt. Alle drei
@@ -419,7 +419,7 @@ theorem pruefung_faelle :
 /-- Eine Verurteilung zu sieben Monaten unbedingt wegen einer Tat 2020, Strafe vollstreckt am 1. März 2024. -/
 def beispielUrteil : Verurteilung :=
   { vorsatzOffizialdelikt := true, monate := 7, bedingt := false, teilbedingt := false, korruption := false,
-    rechtsfolgenAusgeschlossen := false, tat := ⟨2020, 1, 1⟩, fristbeginn := some ⟨2024, 3, 1⟩ }
+    rechtsfolgenAusgeschlossen := false, tat := ⟨2020, 1, 1⟩, fristbeginn := some ⟨2024, 3, 1⟩, widerruf := none }
 
 /-- § 41: sechs Monate nach der Vollstreckung endet der Ausschluss; der Tag selbst bleibt offen. Sechs Monate
     Freiheitsstrafe genügen nicht, ebenso zwölf bedingte; sieben Monate teilbedingt ohne Korruption sind offen. -/
