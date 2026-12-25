@@ -697,6 +697,7 @@ import AustrianLawLean.BgldJagdG.Jagdkarte
 import AustrianLawLean.BgldJSchG.Querschnitt
 import AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
 import AustrianLawLean.BgldLBG.Fristen
+import AustrianLawLean.BgldSHG.Ansprueche
 import AustrianLawLean.BgldSHG.Ersatz
 import AustrianLawLean.BgldStrG.Bauabstand
 import AustrianLawLean.BgldStrG.Enteignung
@@ -1390,6 +1391,7 @@ import AustrianLawLean.Faelle.Schulbeihilfe
 import AustrianLawLean.Faelle.SchuleKopftuchRechtsweg
 import AustrianLawLean.Faelle.Schulorganisation
 import AustrianLawLean.Faelle.Sonnenbrot
+import AustrianLawLean.Faelle.SozialhilfeDritte
 import AustrianLawLean.Faelle.Spenderniere
 import AustrianLawLean.Faelle.Steuerbescheid
 import AustrianLawLean.Faelle.Stiefkindadoption
@@ -1922,6 +1924,7 @@ import AustrianLawLean.Fragen.Schulversuche
 import AustrianLawLean.Fragen.Sonderabgaben
 import AustrianLawLean.Fragen.Sozialbeitraege
 import AustrianLawLean.Fragen.Sozialhilfe
+import AustrianLawLean.Fragen.SozialhilfeAnsprueche
 import AustrianLawLean.Fragen.SozialhilfeKaernten
 import AustrianLawLean.Fragen.SozialhilfeLaender
 import AustrianLawLean.Fragen.SozialhilfeLaender3
@@ -2967,6 +2970,7 @@ import AustrianLawLean.NOeMSchG.Schulgeld
 import AustrianLawLean.NOeOeffnV.Offenhaltezeiten
 import AustrianLawLean.NOeProstG.Querschnitt
 import AustrianLawLean.NoeRDG.Rettungsdienst
+import AustrianLawLean.NOeSHAG.Ansprueche
 import AustrianLawLean.NOeSHAG.Ersatz
 import AustrianLawLean.NOeStrG.Bauabstand
 import AustrianLawLean.NOeStrG.Enteignung
@@ -3173,6 +3177,7 @@ import AustrianLawLean.SbgOBG.Strafen
 import AustrianLawLean.SbgOeffnV.Offenhaltezeiten
 import AustrianLawLean.SbgPFG.Foerderung
 import AustrianLawLean.SbgSG.Sammlung
+import AustrianLawLean.SbgSHG.Ansprueche
 import AustrianLawLean.SbgSHG.Ersatz
 import AustrianLawLean.SbgSSchG.Schischulbewilligung
 import AustrianLawLean.SbgStrG.Bauabstand
