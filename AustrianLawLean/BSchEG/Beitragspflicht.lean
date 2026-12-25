@@ -65,7 +65,7 @@ Abfrage `ris.py judikatur "BArbSchlwEntschG" --gericht Vwgh --text` (24. 12. 202
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 7, 12 Abs 2, 4, 6 BSchEG 1957 | `kv_gesamt_wie_vollarbeit`, `dienstnehmer_nur_vom_tatsaechlichen`, `sonderzahlung_hoechstens`, `beitragspflicht_grenze`
+-- Modultabelle: §§ 7, 12 Abs 2, 4, 6 BSchEG 1957 | `kv_gesamt_wie_vollarbeit`, `sonderzahlung_hoechstens`, `beitragspflicht_grenze`
 
 namespace AustrianLawLean.BSchEG.Beitragspflicht
 
@@ -109,7 +109,7 @@ theorem kv_gesamt_wie_vollarbeit (dn dg : Nat) (e : Entgelt) (h : e.tatsaechlich
   rw [← Nat.add_assoc, ← Nat.add_mul, ← Nat.mul_add, hs]
 
 /-- **Rechtsprechungssatz** (VwGH 2008/15/0279, ECLI:AT:VWGH:2009:2008150279.X01): Der Anteil des Arbeitnehmers hängt nicht davon ab,
-    was bei Vollarbeit gebührt hätte. -/
+    was bei Vollarbeit gebührt hätte (ausgewiesen: entfaltet nur die Definition). -/
 theorem dienstnehmer_nur_vom_tatsaechlichen (dn v v' a s : Nat) :
     kvDienstnehmer dn ⟨v, a, s⟩ = kvDienstnehmer dn ⟨v', a, s⟩ := rfl
 
@@ -146,7 +146,7 @@ example : sonderzahlung 23100 0 250000 = 250000 ∧ sonderzahlung 23100 1386000 
 example : (1385999 : Nat) + sonderzahlung 23100 1385999 5 ≤ 60 * 23100 := sonderzahlung_hoechstens _ _ _ (by decide)
 
 /-- § 12 Abs 2: Anteil je Seite (Arbeitgeber und Arbeitnehmer zu gleichen Teilen) bei Satz `satz` in Tausendsteln auf der Grundlage
-    `grundlage` Cent; Ergebnis in Tausendstelcent mal zwei (also `satz * grundlage` geteilt durch 2000). -/
+    `grundlage` Cent; Ergebnis in Cent (`satz * grundlage` geteilt durch 2000). -/
 def anteilJeSeite (satz grundlage : Nat) : Rat := (satz * grundlage : Nat) / 2000
 
 theorem anteile_zusammen (satz g : Nat) : anteilJeSeite satz g + anteilJeSeite satz g = (satz * g : Nat) / 1000 := by
@@ -172,6 +172,8 @@ structure Fall where
   beschaeftigung : Beschaeftigung
   ausgenommen : Wertung
   auslandsbaustelle : Bool
+  /-- `none`: keine Gewerbeberechtigung Metalltechnik; sonst, was der Betrieb montiert (§ 1 Abs 6 und 7). -/
+  metalltechnik : Option Geltung.Montage
   buag : Wertung
 
 /-- § 12 Abs 4 Satz 1 bis 3: Die erfasste Beschäftigung. Ein Betrieb außerhalb des Katalogs bleibt `offen` (§ 1 Abs 4). -/
@@ -180,14 +182,32 @@ def Beschaeftigung.erfasst : Beschaeftigung → Wertung
   | .eigenregie art g arbeiter => ofBool (Geltung.eigenregieNachKatalog art g && arbeiter)
   | .ueberlassung an => ofBool an
 
+/-- § 12 Abs 4 Satz 1: Die Ausnahme der Auslandsbaustellen. Für die Sätze 2 und 3 (Eigenregie, Überlasser) wiederholt der Text sie
+    nicht; dort bleibt eine Auslandsbaustelle `offen` (**Lesart**). -/
+def Fall.inland (f : Fall) : Wertung :=
+  if !f.auslandsbaustelle then .ja
+  else match f.beschaeftigung with
+    | .betrieb _ => .nein
+    | _ => .offen
+
+/-- § 1 Abs 6 und 7 ab 30. 7. 2026: Ein Betrieb mit Gewerbeberechtigung Metalltechnik ist ausgenommen. Nennt Abs 7 seine Montage oder
+    lässt er sie offen, bleibt die Beitragspflicht `offen` (**Lesart:** Ob Abs 7 nur die Montage oder den ganzen Betrieb zurückholt,
+    sagt der Text nicht). Nur für die Betriebe des § 12 Abs 4 Satz 1. -/
+def Fall.ohneMetallausnahme (tag : Datum) (f : Fall) : Wertung :=
+  if tag.lt ⟨2026, 7, 30⟩ then .ja
+  else match f.beschaeftigung, f.metalltechnik with
+    | .betrieb _, some m => if Geltung.abs7 m == .nein then .nein else .offen
+    | _, _ => .ja
+
 /-- § 12 Abs 4 und § 19 Abs 19 Satz 5: Ist der Beitrag zu leisten? `none` vor dem 1. 11. 2024. -/
 def beitragspflichtig (tag : Datum) (f : Fall) : Option Wertung :=
   if tag.lt ⟨2024, 11, 1⟩ then none
-  else some (und (und f.beschaeftigung.erfasst (nicht f.ausgenommen)) (und (ofBool (!f.auslandsbaustelle)) f.buag))
+  else some (und (und (und f.beschaeftigung.erfasst (nicht f.ausgenommen)) (und f.inland f.buag)) (f.ohneMetallausnahme tag))
 
 /-- Muster: Dachdeckerbetrieb, nicht ausgenommen, Baustelle im Inland, BUAG gilt. -/
 def musterFall : Fall :=
-  { beschaeftigung := .betrieb .dachdecker, ausgenommen := .nein, auslandsbaustelle := false, buag := .ja }
+  { beschaeftigung := .betrieb .dachdecker, ausgenommen := .nein, auslandsbaustelle := false, metalltechnik := none,
+    buag := .ja }
 
 /-- Die Beitragspflicht an ihren Grenzen. -/
 theorem beitragspflicht_grenze :
@@ -201,7 +221,11 @@ theorem beitragspflicht_grenze :
     beitragspflichtig ⟨2026, 12, 9⟩ { musterFall with beschaeftigung := .eigenregie .strassenbau false true } = some .ja ∧
     beitragspflichtig ⟨2026, 12, 9⟩ { musterFall with beschaeftigung := .eigenregie .strassenbau false false } = some .nein ∧
     beitragspflichtig ⟨2026, 12, 9⟩ { musterFall with beschaeftigung := .eigenregie .strassenbau true true } = some .nein ∧
-    beitragspflichtig ⟨2026, 12, 9⟩ { musterFall with beschaeftigung := .ueberlassung false } = some .nein := by decide
+    beitragspflichtig ⟨2026, 12, 9⟩ { musterFall with beschaeftigung := .ueberlassung false } = some .nein ∧
+    beitragspflichtig ⟨2026, 12, 9⟩ { musterFall with beschaeftigung := .ueberlassung true, auslandsbaustelle := true } = some .offen ∧
+    beitragspflichtig ⟨2026, 7, 29⟩ { musterFall with metalltechnik := some .sonstige } = some .ja ∧
+    beitragspflichtig ⟨2026, 7, 30⟩ { musterFall with metalltechnik := some .sonstige } = some .nein ∧
+    beitragspflichtig ⟨2026, 12, 9⟩ { musterFall with metalltechnik := some .holzelemente } = some .offen := by decide
 
 /-! ## Änderung des Beitragssatzes (§ 12 Abs 6) -/
 
