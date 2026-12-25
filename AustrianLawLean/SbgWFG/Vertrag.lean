@@ -19,6 +19,9 @@ Zitate (wörtlich, Auszüge in „…“):
 * **§ 49 Abs 1 (`LSB40028990`, Auszug):** „Dieses Gesetz tritt mit 1. Jänner 2025 in Kraft.“
 * **§ 50 Abs 1 (`LSB40030320`, Auszug):** „Auf Förderungen, die vor dem im § 49 Abs 1 bestimmten Zeitpunkt beantragt, zugesagt oder zugesichert worden sind, finden die Bestimmungen des S.WFG 2015 weiterhin Anwendung“, mit den in Z 1 genannten Abweichungen;
   Z 3: „Bei Objektförderungen, die bis 31. Jänner 2025 beantragt werden, ist das Salzburger Wohnbauförderungsgesetz 2015 anzuwenden, wenn der vom Förderwerber angegebene und tatsächliche Baubeginn“ … „bis 31. Mai 2025 erfolgt.“
+  Z 4: „ein bis 22.8.2024 in die Energieausweis-Datenbank des Landes hochgeladener Planungsenergieausweis zugrunde liegt oder vor dem 22.8.2024 die Auftragsvergabe für eine der geförderten Maßnahmen erfolgt ist.“
+  Z 5: „mit dem Ausfüllen des Online-Förderassistenten bereits begonnen wurde oder vor dem 22.8.2024 die Auftragsvergabe“.
+* **§ 50 Abs 4 (`LSB40030320`, Auszug):** „können auch auf noch aufrechte Förderverträge nach früheren Wohnbauförderungsgesetzen angewendet werden, sofern dadurch keine Schlechterstellung für die Förderungsnehmer eintritt.“
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -36,21 +39,27 @@ Abgefragt (25. 12. 2026), siehe `SbgWFG.Personen`: keine Entscheidung zu §§ 37
 * **Altfälle stehen teils unter dem neuen Recht** (`altfall_kuendigung`): Kündigung, Förderungsvertrag (§ 37 Abs 3 und 4),
   Rückzahlung nach Abs 1 Z 1 und Abs 2 Z 2, begünstigte Person, Einkommen, Wohnnutzfläche, Wohnbeihilfe (§ 34) und Datenschutz
   gelten auch für nach dem S.WFG 2015 geförderte Fälle, die Förderungsvoraussetzungen nicht (`eigentum_vor_2025`).
+* **Bei Zwangsversteigerung wird ohne Mahnung gekündigt** (`zwangsversteigerung_ohne_mahnung`, § 39 Abs 5).
 * **Die Zusicherung verfällt ohne schriftliche Annahme nach zwölf Monaten** (`annahme_grenzen`).
 * **Die Kündigung wegen der alten Wohnung setzt erst nach der Jahresfrist an** (`z4_miete_androhung`), bei Mietwohnungen außerdem
   nach Androhung und sechs Monaten.
 
 ## Nicht modelliert
 
-* Die Folgeänderungen im Einzelnen nach § 50 Abs 1 Z 1 (welche Vorschrift welche ersetzt, außer über `gilt2025`), Z 4 und 5
-  (Sanierungsförderungen mit Energieausweis), Abs 3 und 4.
-* § 39 Abs 1 Z 2, 3, 6 bis 8 nur als Tatsachen; die Zinsen ab der Kündigung (Abs 4), die fristlose Kündigung bei
-  Zwangsversteigerung (Abs 5) und die Wirkung des Widerrufs.
+* Die Folgeänderungen im Einzelnen nach § 50 Abs 1 Z 1 (welche Vorschrift welche ersetzt, außer über `gilt2025`) und Abs 3
+  (Miet-Kaufwohnung).
+* § 39 Abs 1 Z 2, 3, 6 bis 8 nur als Tatsachen; die Zinsen ab der Kündigung (Abs 4), die Anmeldung der Forderung im
+  Versteigerungsverfahren (Abs 5) und die Wirkung des Widerrufs.
 
 ## Lesarten
 
 * **Lesart: Die Zwölf-Monats-Frist nach § 37 Abs 3 ist zivilrechtlich** (Art 5 EuFrÜb über `Regel.zivilrecht`; die Annahme ist
   eine Willenserklärung, kein Verfahrensschritt).
+* **Lesart: Abs 6 (Verzicht) gilt auch für Abs 5.** Er nennt ‚eine Kündigung‘ ohne Einschränkung; Abs 4 schließt Abs 5 dagegen
+  ausdrücklich aus. Liegt ein Verzichtsgrund vor, ist die Antwort `offen`.
+* **Lesart: § 50 Abs 1 Z 1 gilt für die Fälle der Z 3 bis 5 nicht ausdrücklich** (dort heißt es nur, das S.WFG 2015 sei
+  anzuwenden): Für die Bestimmungen der Z 1 ist die Antwort in den Fenstern `offen`.
+* **Lesart: Der 31. Mai 2025 war ein Samstag**; ein Baubeginn am 1. oder 2. Juni ist `offen`.
 * **Lesart: ‚vorübergehend abwesend‘ ist eine Tatsache** (`abwesend`).
 * **Lesart: Fristen mit einer Handlung in § 39 rücken nach dem Zivilrecht** (`abgelaufen`): Nachfrist, Bezugsfrist, Frist zur
   Aufgabe, Androhungsfrist und Kündigungsfrist.
@@ -93,24 +102,64 @@ inductive Bestimmung where
   | foerderungsvoraussetzungen
   deriving DecidableEq, Repr
 
-/-- § 50 Abs 1 und 4: Gilt die Bestimmung dieses Gesetzes für eine Förderung, die am Tag `beantragt` beantragt, zugesagt
-    oder zugesichert wurde? Ab 2025 ja. Davor: die Förderungsvoraussetzungen nicht. `aeltererAls2015`: die Förderung stammt
-    aus einem Gesetz vor dem S.WFG 2015; dafür regelt Abs 1 nichts und Abs 4 gibt für Rechtsnachfolge und Kündigung nur eine
-    Befugnis ohne Schlechterstellung (`offen`). Sonst gelten die Bestimmungen der Z 1. Die Fenster der Z 3 bis 5 sind hier
-    nicht berücksichtigt (Z 3: `objektfoerderungNachAltemRecht`); ob für vor 2025 begonnene Wohnbeihilfen Z 2 Satz 2 der
-    Z 1 bei § 34 vorgeht, ist nicht entschieden, das Modell folgt Z 1 (**Lesart**). -/
-def gilt2025 (b : Bestimmung) (beantragt : Datum) (aeltererAls2015 : Bool) : Wertung :=
-  if gilt beantragt then .ja
+/-- § 50 Abs 1 Z 4 und 5: die Angaben zu einem Sanierungsansuchen, das bis zum 30. Juni 2025 gestellt wird. -/
+inductive Sanierungsansuchen where
+  /-- Z 4 (§ 22 Abs 1 Z 1 bis 7 WFV 2015): Tag, an dem der Planungsenergieausweis in die Datenbank hochgeladen wurde, und Tag
+      der Auftragsvergabe (`none`: keine). -/
+  | ziffern1bis7 (energieausweisHochgeladen auftragsvergabe : Option Datum)
+  /-- Z 5 (§ 22 Abs 1 Z 8 bis 13 WFV 2015): Beginn des Online-Förderassistenten und Tag der Auftragsvergabe. -/
+  | ziffern8bis13 (assistentBegonnen auftragsvergabe : Option Datum)
+  deriving Repr
+
+/-- § 50 Abs 1 Z 2 bis 5: die Art der Förderung samt den Tagen, an die die Übergangsregel anknüpft. -/
+inductive Foerderart where
+  /-- Eigentumsförderung: kein eigenes Fenster. -/
+  | eigentum
+  /-- Objektförderung (Z 3): der angegebene und tatsächliche Baubeginn. -/
+  | objekt (baubeginn : Datum)
+  /-- Sanierungsförderung (Z 4 und 5). -/
+  | sanierung (ansuchen : Sanierungsansuchen)
+  /-- Wohnbeihilfe oder Annuitätenzuschuss (Z 2): Beginn des Gewährungs- bzw Berechnungszeitraums. -/
+  | wohnbeihilfe (beginnZeitraum : Datum)
+  deriving Repr
+
+/-- § 50 Abs 1 Z 2 bis 5: Gilt für ein Ansuchen ab 2025 noch das S.WFG 2015? `offen` nur beim Baubeginn am 1. oder 2. Juni 2025
+    (der 31. Mai war ein Samstag). -/
+def altrechtFenster (beantragt : Datum) : Foerderart → Wertung
+  | .eigentum => .nein
+  | .objekt b =>
+      if Datum.lt ⟨2025, 1, 31⟩ beantragt then .nein
+      else if Datum.le b ⟨2025, 5, 31⟩ then .ja
+      else if Datum.le b ⟨2025, 6, 2⟩ then .offen
+      else .nein
+  | .sanierung a =>
+      if Datum.lt ⟨2025, 6, 30⟩ beantragt then .nein
+      else .ofBool (match a with
+        | .ziffern1bis7 e v => e.any (Datum.le · ⟨2024, 8, 22⟩) || v.any (Datum.lt · ⟨2024, 8, 22⟩)
+        | .ziffern8bis13 b v => b.any (Datum.lt · ⟨2025, 1, 1⟩) || v.any (Datum.lt · ⟨2024, 8, 22⟩))
+  | .wohnbeihilfe z => .ofBool (Datum.lt z ⟨2025, 1, 1⟩)
+
+/-- § 50 Abs 1 und 4: Gilt die Bestimmung dieses Gesetzes für eine Förderung der Art `art`, die am Tag `beantragt` beantragt,
+    zugesagt oder zugesichert wurde? Vor 2025: die Förderungsvoraussetzungen nicht, die Bestimmungen der Z 1 ja.
+    `aeltererAls2015`: die Förderung stammt aus einem Gesetz vor dem S.WFG 2015; dafür regelt Abs 1 nichts und Abs 4 gibt für
+    Rechtsnachfolge und Kündigung nur eine Befugnis ohne Schlechterstellung (`offen`). Ab 2025 ja, außer das Ansuchen fällt unter
+    eines der Fenster der Z 2 bis 5 (`altrechtFenster`): dann gelten die Förderungsvoraussetzungen nicht, die übrigen
+    Bestimmungen sind `offen`. Ob für vor 2025 begonnene Wohnbeihilfen Z 2 Satz 2 der Z 1 bei § 34 vorgeht, entscheidet die
+    Z 1 (**Lesart**: die speziellere Aufzählung). -/
+def gilt2025 (b : Bestimmung) (art : Foerderart) (beantragt : Datum) (aeltererAls2015 : Bool) : Wertung :=
+  if gilt beantragt then
+    match altrechtFenster beantragt art with
+    | .nein => .ja
+    | .ja => if b = .foerderungsvoraussetzungen then .nein else .offen
+    | .offen => .offen
   else if b = .foerderungsvoraussetzungen then .nein
   else if aeltererAls2015 then .offen
   else .ja
 
-/-- § 50 Abs 1 Z 3: Objektförderungen, die bis 31. Jänner 2025 beantragt werden und deren Baubeginn bis 31. Mai 2025 erfolgt,
-    fallen ebenfalls unter das S.WFG 2015. Gerechnet ist nach dem Kalendertag; der 31. Mai 2025 war ein Samstag, und ob ein Baubeginn
-    bis Montag, 2. Juni, noch genügt, sagt der Text nicht (`SbgWFG.Mietwohnung` macht dafür keine Aussage). -/
-def objektfoerderungNachAltemRecht (beantragt baubeginn : Datum) : Bool :=
-  Datum.lt beantragt ⟨2025, 1, 1⟩ ||
-    Datum.le beantragt ⟨2025, 1, 31⟩ && Datum.le baubeginn ⟨2025, 5, 31⟩
+/-- § 50 Abs 1 Z 3: Fällt eine Objektförderung noch unter das S.WFG 2015? Für Ansuchen vor 2025 ja, für Ansuchen im Jänner 2025
+    bei Baubeginn bis 31. Mai 2025; am 1. und 2. Juni `offen`. -/
+def objektfoerderungNachAltemRecht (beantragt baubeginn : Datum) : Wertung :=
+  Wertung.nicht (gilt2025 .foerderungsvoraussetzungen (.objekt baubeginn) beantragt false)
 
 /-- Eigentumsförderung (`SbgWFG.Foerderungswerber.ergebnis`) zum Tag des Ansuchens: vor 2025 keine Aussage (§ 50 Abs 1). -/
 def ergebnisAm (ansuchen : Datum) (f : Foerderungswerber.Fall) : Option Wertung :=
@@ -189,11 +238,15 @@ def grundLiegtVor (sanierung : Bool) (stichtag : Datum) : Grund → Wertung
   | .zuschussZweckwidrig => .ja
   | .umgewidmetOderVeraendert => .ja
 
-/-- § 39 Abs 1 und 6: Ist zu kündigen? Nur nach Mahnung und Ablauf der Nachfrist von mindestens drei Monaten (`mahnung`: Tag der
-    Mahnung, `nachfristMonate` die gesetzte Frist). Kann der Verwendungszweck unverschuldet nicht erfüllt werden
-    (`verzichtGrund`), darf verzichtet werden (`offen`). -/
-def kuendigung (grund : Wertung) (mahnung : Option Datum) (nachfristMonate : Nat) (verzichtGrund : Bool) (stichtag : Datum) : Wertung :=
-  match mahnung with
+/-- § 39 Abs 1, 5 und 6: Ist zu kündigen? Bei Zwangsversteigerung der geförderten Wohnung (`zwangsversteigert`, Abs 5) fristlos,
+    ohne Mahnung und ohne Grund nach Abs 1. Sonst nach Abs 1: nur mit Grund, Mahnung und Ablauf der Nachfrist von mindestens drei
+    Monaten (`mahnung`: Tag der Mahnung, `nachfristMonate` die gesetzte Frist). Kann der Verwendungszweck unverschuldet nicht
+    erfüllt werden (`verzichtGrund`, Abs 6), darf verzichtet werden (`offen`; für Abs 5 **Lesart**). Die Kündigungsfrist des Abs 3
+    gilt nicht für die fristlose Kündigung. -/
+def kuendigung (zwangsversteigert : Bool) (grund : Wertung) (mahnung : Option Datum) (nachfristMonate : Nat) (verzichtGrund : Bool)
+    (stichtag : Datum) : Wertung :=
+  if zwangsversteigert then (if verzichtGrund then .offen else .ja)
+  else match mahnung with
   | none => .nein
   | some m =>
     if nachfristMonate < 3 then .nein
@@ -210,19 +263,64 @@ def kuendigungsfristEnde (kuendigung : Datum) : Option Ende :=
 
 /-! ## Sätze -/
 
-/-- § 50 Abs 1: Kündigung, Vertrag, Rückzahlung und Wohnbeihilfe gelten auch für Altfälle, die Förderungsvoraussetzungen nicht. -/
+/-- § 50 Abs 1 Z 1: Kündigung, Vertrag, Rückzahlung, Wohnbeihilfe, begünstigte Person, Einkommen und Fläche gelten auch für
+    Altfälle, die Förderungsvoraussetzungen nicht. -/
 theorem altfall_kuendigung :
-    gilt2025 .kuendigung ⟨2019, 5, 1⟩ false = .ja ∧ gilt2025 .vertrag ⟨2019, 5, 1⟩ false = .ja ∧
-    gilt2025 .rueckzahlungZ1 ⟨2019, 5, 1⟩ false = .ja ∧ gilt2025 .wohnbeihilfe34 ⟨2019, 5, 1⟩ false = .ja ∧ gilt2025 .foerderungsvoraussetzungen ⟨2024, 12, 31⟩ false = .nein ∧
-    gilt2025 .foerderungsvoraussetzungen ⟨2025, 1, 1⟩ false = .ja ∧
-    gilt2025 .kuendigung ⟨1995, 1, 1⟩ true = .offen := by decide
+    gilt2025 .kuendigung .eigentum ⟨2019, 5, 1⟩ false = .ja ∧ gilt2025 .vertrag .eigentum ⟨2019, 5, 1⟩ false = .ja ∧
+    gilt2025 .rueckzahlungZ1 .eigentum ⟨2019, 5, 1⟩ false = .ja ∧ gilt2025 .wohnbeihilfe34 .eigentum ⟨2019, 5, 1⟩ false = .ja ∧
+    gilt2025 .beguenstigt .eigentum ⟨2019, 5, 1⟩ false = .ja ∧ gilt2025 .einkommen .eigentum ⟨2019, 5, 1⟩ false = .ja ∧
+    gilt2025 .wohnnutzflaeche .eigentum ⟨2019, 5, 1⟩ false = .ja ∧
+    gilt2025 .foerderungsvoraussetzungen .eigentum ⟨2024, 12, 31⟩ false = .nein ∧
+    gilt2025 .foerderungsvoraussetzungen .eigentum ⟨2025, 1, 1⟩ false = .ja ∧
+    gilt2025 .kuendigung .eigentum ⟨1995, 1, 1⟩ true = .offen ∧
+    gilt2025 .datenschutz .eigentum ⟨1995, 1, 1⟩ true = .offen ∧
+    gilt2025 .foerderungsvoraussetzungen .eigentum ⟨1995, 1, 1⟩ true = .nein := by decide
 
-/-- § 50 Abs 1 Z 3: Antrag bis 31. Jänner 2025 und Baubeginn bis 31. Mai 2025 bleibt beim alten Recht. -/
+/-- § 50 Abs 1 Z 3: Antrag bis 31. Jänner 2025 mit Baubeginn bis 31. Mai 2025 bleibt beim alten Recht; 1. und 2. Juni sind
+    offen, ab 3. Juni gilt das neue Recht. -/
 theorem objektfoerderung_uebergang :
-    objektfoerderungNachAltemRecht ⟨2025, 1, 31⟩ ⟨2025, 5, 31⟩ = true ∧
-    objektfoerderungNachAltemRecht ⟨2025, 1, 31⟩ ⟨2025, 6, 1⟩ = false ∧
-    objektfoerderungNachAltemRecht ⟨2025, 2, 1⟩ ⟨2025, 5, 1⟩ = false ∧
-    objektfoerderungNachAltemRecht ⟨2024, 12, 31⟩ ⟨2026, 5, 1⟩ = true := by decide
+    objektfoerderungNachAltemRecht ⟨2025, 1, 31⟩ ⟨2025, 5, 31⟩ = .ja ∧
+    objektfoerderungNachAltemRecht ⟨2025, 1, 31⟩ ⟨2025, 6, 1⟩ = .offen ∧
+    objektfoerderungNachAltemRecht ⟨2025, 1, 31⟩ ⟨2025, 6, 2⟩ = .offen ∧
+    objektfoerderungNachAltemRecht ⟨2025, 1, 31⟩ ⟨2025, 6, 3⟩ = .nein ∧
+    objektfoerderungNachAltemRecht ⟨2025, 2, 1⟩ ⟨2025, 5, 1⟩ = .nein ∧
+    objektfoerderungNachAltemRecht ⟨2024, 12, 31⟩ ⟨2026, 5, 1⟩ = .ja := by decide
+
+/-- § 50 Abs 1 Z 3 bis 5: In den Fenstern gelten die neuen Förderungsvoraussetzungen nicht; die Regeln der Z 1 sind dort offen. -/
+theorem fenster_objekt_sanierung :
+    gilt2025 .foerderungsvoraussetzungen (.objekt ⟨2025, 5, 31⟩) ⟨2025, 1, 31⟩ false = .nein ∧
+    gilt2025 .kuendigung (.objekt ⟨2025, 5, 31⟩) ⟨2025, 1, 31⟩ false = .offen ∧
+    gilt2025 .kuendigung (.objekt ⟨2025, 6, 2⟩) ⟨2025, 1, 31⟩ false = .offen ∧
+    gilt2025 .kuendigung (.objekt ⟨2025, 6, 3⟩) ⟨2025, 1, 31⟩ false = .ja := by decide
+
+/-- § 50 Abs 1 Z 4: Energieausweis bis 22. August 2024 oder Auftrag davor, Ansuchen bis 30. Juni 2025. -/
+theorem sanierung_ziffern1bis7 :
+    altrechtFenster ⟨2025, 6, 30⟩ (.sanierung (.ziffern1bis7 (some ⟨2024, 8, 22⟩) none)) = .ja ∧
+    altrechtFenster ⟨2025, 6, 30⟩ (.sanierung (.ziffern1bis7 (some ⟨2024, 8, 23⟩) none)) = .nein ∧
+    altrechtFenster ⟨2025, 6, 30⟩ (.sanierung (.ziffern1bis7 none (some ⟨2024, 8, 21⟩))) = .ja ∧
+    altrechtFenster ⟨2025, 6, 30⟩ (.sanierung (.ziffern1bis7 none (some ⟨2024, 8, 22⟩))) = .nein ∧
+    altrechtFenster ⟨2025, 7, 1⟩ (.sanierung (.ziffern1bis7 (some ⟨2024, 8, 1⟩) none)) = .nein ∧
+    altrechtFenster ⟨2025, 6, 1⟩ (.sanierung (.ziffern1bis7 none none)) = .nein := by decide
+
+/-- § 50 Abs 1 Z 5: Förderassistent vor 2025 begonnen oder Auftrag vor dem 22. August 2024. -/
+theorem sanierung_ziffern8bis13 :
+    altrechtFenster ⟨2025, 6, 30⟩ (.sanierung (.ziffern8bis13 (some ⟨2024, 12, 31⟩) none)) = .ja ∧
+    altrechtFenster ⟨2025, 6, 30⟩ (.sanierung (.ziffern8bis13 (some ⟨2025, 1, 1⟩) none)) = .nein ∧
+    altrechtFenster ⟨2025, 6, 30⟩ (.sanierung (.ziffern8bis13 none (some ⟨2024, 8, 21⟩))) = .ja ∧
+    altrechtFenster ⟨2025, 6, 30⟩ (.sanierung (.ziffern8bis13 none (some ⟨2024, 8, 22⟩))) = .nein ∧
+    altrechtFenster ⟨2025, 7, 1⟩ (.sanierung (.ziffern8bis13 (some ⟨2024, 1, 1⟩) none)) = .nein := by decide
+
+/-- § 50 Abs 1 Z 2: Wohnbeihilfe mit Zeitraumbeginn vor 2025 bleibt beim alten Recht; die Eigentumsförderung hat kein Fenster. -/
+theorem wohnbeihilfe_fenster :
+    gilt2025 .foerderungsvoraussetzungen (.wohnbeihilfe ⟨2024, 12, 31⟩) ⟨2025, 3, 1⟩ false = .nein ∧
+    gilt2025 .foerderungsvoraussetzungen (.wohnbeihilfe ⟨2025, 1, 1⟩) ⟨2025, 3, 1⟩ false = .ja ∧
+    gilt2025 .foerderungsvoraussetzungen .eigentum ⟨2025, 1, 15⟩ false = .ja := by decide
+
+/-- § 39 Abs 5 und 6: Bei Zwangsversteigerung wird ohne Mahnung und ohne Grund nach Abs 1 gekündigt; mit Verzichtsgrund ist es
+    offen. -/
+theorem zwangsversteigerung_ohne_mahnung (g : Wertung) (m : Option Datum) (n : Nat) (t : Datum) :
+    kuendigung true g m n false t = .ja ∧ kuendigung true g m n true t = .offen := by
+  constructor <;> rfl
 
 /-- § 50 Abs 1: Für ein Ansuchen vor 2025 macht das Modell keine Aussage zur Eigentumsförderung, ab 2025 gilt das Ergebnis des
     Grundmoduls. -/
@@ -276,17 +374,17 @@ example : grundLiegtVor false ⟨2026, 1, 1⟩ (.nichtVerwendet false) = .ja ∧
 /-- § 39 Abs 1 und 6: Ohne Mahnung, ohne Grund oder mit zu kurzer Nachfrist keine Kündigung; erst nach Ablauf der Nachfrist; bei
     unverschuldetem Zweckwegfall Ermessen. -/
 theorem kuendigung_voraussetzungen :
-    kuendigung .ja none 3 false ⟨2026, 9, 1⟩ = .nein ∧
-    kuendigung .nein (some ⟨2026, 1, 13⟩) 3 false ⟨2026, 9, 1⟩ = .nein ∧
-    kuendigung .ja (some ⟨2026, 1, 13⟩) 2 false ⟨2026, 9, 1⟩ = .nein ∧
-    kuendigung .ja (some ⟨2026, 1, 13⟩) 3 false ⟨2026, 4, 13⟩ = .nein ∧
-    kuendigung .ja (some ⟨2026, 1, 13⟩) 3 false ⟨2026, 4, 14⟩ = .ja ∧
-    kuendigung .ja (some ⟨2026, 1, 13⟩) 3 true ⟨2026, 4, 14⟩ = .offen := by decide +kernel
+    kuendigung false .ja none 3 false ⟨2026, 9, 1⟩ = .nein ∧
+    kuendigung false .nein (some ⟨2026, 1, 13⟩) 3 false ⟨2026, 9, 1⟩ = .nein ∧
+    kuendigung false .ja (some ⟨2026, 1, 13⟩) 2 false ⟨2026, 9, 1⟩ = .nein ∧
+    kuendigung false .ja (some ⟨2026, 1, 13⟩) 3 false ⟨2026, 4, 13⟩ = .nein ∧
+    kuendigung false .ja (some ⟨2026, 1, 13⟩) 3 false ⟨2026, 4, 14⟩ = .ja ∧
+    kuendigung false .ja (some ⟨2026, 1, 13⟩) 3 true ⟨2026, 4, 14⟩ = .offen := by decide +kernel
 
 /-- § 39 Abs 1: Endet die Nachfrist rechnerisch am Samstag, 10. April 2027, ist am Sonntag noch nicht zu kündigen, am Dienstag schon. -/
 theorem nachfrist_samstag :
-    kuendigung .ja (some ⟨2027, 1, 10⟩) 3 false ⟨2027, 4, 11⟩ = .nein ∧
-    kuendigung .ja (some ⟨2027, 1, 10⟩) 3 false ⟨2027, 4, 13⟩ = .ja := by decide +kernel
+    kuendigung false .ja (some ⟨2027, 1, 10⟩) 3 false ⟨2027, 4, 11⟩ = .nein ∧
+    kuendigung false .ja (some ⟨2027, 1, 10⟩) 3 false ⟨2027, 4, 13⟩ = .ja := by decide +kernel
 
 /-- § 39 Abs 2 und 3: Anteil nach der Fläche ohne Wohnungseigentum; sechs Monate Frist ab dem 31. August 2026 enden rechnerisch am
     28. Februar 2027 (Sonntag), also am 1. März. -/

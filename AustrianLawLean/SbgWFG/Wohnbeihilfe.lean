@@ -11,6 +11,10 @@ Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer 20001522, geltende Fassung am
 Zitate (wörtlich, Auszüge in „…“):
 * **§ 31 Abs 2 (`LSB40028972`, Auszug):** „Keine Wohnbeihilfe wird in den Fällen des § 25 Abs 2 Z 2 bis 4 gewährt, wobei hinsichtlich der Z 4 bei Überlassung im Rahmen eines „Housing First“ eine einmalige Gewährung bis zur Dauer eines Jahres zulässig ist.“
 * **§ 32 Abs 1 (`LSB40028973`, Auszug):** „Die Wohnbeihilfe wird in Höhe der Differenz des maßgeblichen Wohnungsaufwandes zum zumutbaren Wohnungsaufwand gewährt“, „der auf die förderbare Wohnnutzfläche (§ 11) entfällt“.
+* **§ 32 Abs 2 Satz 1 (`LSB40028973`, Auszug):** „Der maßgebliche Wohnungsaufwand setzt sich zusammen aus:“ 1. „dem für die
+  Bau-, Grund- und Aufschließungskosten tatsächlich festgelegten Mietentgelt,“ 2. „dem nach gesetzlichen Vorschriften zu
+  leistenden, mit den Mietern vereinbarten oder durch Gericht festgesetzten Erhaltungs- und Verbesserungsbeitrag,“ 3. „der
+  Rücklage im Sinn des § 14 WGG.“
 * **§ 32 Abs 2 (`LSB40028973`, Auszug):** „Der maßgebliche Wohnungsaufwand vermindert sich um anderweitige Zuschüsse, die zur Minderung der Belastung durch den Wohnungsaufwand gewährt werden.“
 * **§ 32 Abs 3 (`LSB40028973`, Auszug):** „Der Hundertsatz darf 25 % des Haushaltseinkommens nicht übersteigen.“
 * **§ 32 Abs 4 (`LSB40028973`, Auszug):** Die Landesregierung kann „einen Mindestbetrag festsetzen, bei dessen Unterschreitung keine Auszahlung erfolgt.“
@@ -39,9 +43,10 @@ Abgefragt (25. 12. 2026), siehe `SbgWFG.Personen`: keine Entscheidung zu diesen 
 * **Vom maßgeblichen Aufwand bleibt höchstens ein Viertel des Einkommens** (`massgeblicher_rest_hoechstens_viertel`): Weil der
   Hundertsatz 25 % nicht übersteigt, deckt die Beihilfe den Aufwand, der auf die förderbare Fläche entfällt, bis auf höchstens ein
   Viertel des Einkommens (ein Mindestbetrag nach Abs 4 kann das bei kleinen Beträgen durchbrechen).
-* **Der tatsächliche Eigenanteil kann höher sein** (`eigenanteil_ueber_viertel`): Mehrfläche zählt nicht; bei 600 € Aufwand, 80 m²
-  statt 65 m² und 1.500 € Einkommen bleiben 412,50 €, also 27,5 %.
-* **Eine Meldefrist von einem Monat rückt vom Samstag auf den Montag** (`meldefrist_samstag`).
+* **Der tatsächliche Eigenanteil kann höher sein** (`eigenanteil_ueber_viertel`): Mehrfläche zählt nicht; bei 600 € maßgeblichem
+  Aufwand, 80 m² statt 65 m² und 1.500 € Einkommen bleiben 412,50 € davon, also 27,5 %. Betriebskosten und andere Teile der
+  Miete gehören nicht zum maßgeblichen Aufwand und kommen dazu.
+* **Eine Meldefrist (unverzüglich, längstens jedoch innerhalb eines Monats) rückt vom Samstag auf den Montag** (`meldefrist_samstag`).
 
 ## Nicht modelliert
 
@@ -89,6 +94,22 @@ def wohnbeihilfeMoeglich : Ueberlassung → Bool → Nat → Bool
   | .betreuung true, schonGewaehrt, monate => !schonGewaehrt && decide (monate ≤ 12)
   | _, _, _ => false
 
+/-- § 32 Abs 2 Satz 1: die drei Bestandteile des maßgeblichen Wohnungsaufwandes, in Cent. Betriebskosten, Verwaltung und andere
+    Teile der Miete gehören nicht dazu. Ausgangspunkt ist der Mietzins nach § 15 MRG bzw den §§ 13, 14, 39 Abs 8 und 18 WGG
+    (Satz 3; die Aufteilung selbst rechnet das Modell nicht). -/
+structure Wohnungsaufwand where
+  /-- Z 1: das für die Bau-, Grund- und Aufschließungskosten tatsächlich festgelegte Mietentgelt. -/
+  mietentgeltBauGrundCent : Nat
+  /-- Z 2: der Erhaltungs- und Verbesserungsbeitrag. -/
+  erhaltungsbeitragCent : Nat
+  /-- Z 3: die Rücklage im Sinn des § 14 WGG. -/
+  ruecklageCent : Nat
+  deriving Repr
+
+/-- § 32 Abs 2 Satz 1: die Summe der drei Bestandteile. -/
+def Wohnungsaufwand.summeCent (a : Wohnungsaufwand) : Nat :=
+  a.mietentgeltBauGrundCent + a.erhaltungsbeitragCent + a.ruecklageCent
+
 /-- § 32 Abs 1: der auf die förderbare Fläche entfallende Aufwand. -/
 def massgeblich (aufwandCent flaecheM2 foerderbarM2 : Nat) : Nat :=
   if flaecheM2 ≤ foerderbarM2 then aufwandCent else aufwandCent * foerderbarM2 / flaecheM2
@@ -100,11 +121,11 @@ def zumutbar (einkommenCent satz : Nat) : Option Nat :=
 
 /-- § 32 Abs 1, 2 und 4: die Wohnbeihilfe in Cent. `zuschuesse` sind andere Zuschüsse, `mindestbetrag` der Mindestbetrag der
     Verordnung (`none`: keiner festgesetzt). Vor 2025 oder bei einem Satz über 25 gibt es keine Aussage. -/
-def hoehe (stichtag : Datum) (aufwandCent flaecheM2 foerderbarM2 zuschuesse einkommenCent satz : Nat)
+def hoehe (stichtag : Datum) (aufwand : Wohnungsaufwand) (flaecheM2 foerderbarM2 zuschuesse einkommenCent satz : Nat)
     (mindestbetrag : Option Nat) : Option Nat :=
   if !gilt stichtag then none
   else (zumutbar einkommenCent satz).map fun z =>
-    let d := massgeblich aufwandCent flaecheM2 foerderbarM2 - zuschuesse - z
+    let d := massgeblich aufwand.summeCent flaecheM2 foerderbarM2 - zuschuesse - z
     if mindestbetrag.any (fun m => decide (d < m)) then 0 else d
 
 /-- § 33 Abs 1 Z 1 bis 4: die Voraussetzungen der erweiterten Wohnbeihilfe. `nahestehend25` ist der Fall des § 25 Abs 2
@@ -157,8 +178,8 @@ def ratenZulaessig (beginn letzteRate : Datum) (glaubhaft : Wertung) : Wertung :
 
 /-- § 32 Abs 3: Weil der Satz höchstens 25 % ist, deckt eine nicht durch den Mindestbetrag gekürzte Beihilfe den maßgeblichen
     Aufwand (nach Zuschüssen) bis auf höchstens ein Viertel des Einkommens. -/
-theorem massgeblicher_rest_hoechstens_viertel (a f ff z e s h : Nat) (t : Datum)
-    (hh : hoehe t a f ff z e s none = some h) : massgeblich a f ff - z ≤ h + e * 25 / 100 := by
+theorem massgeblicher_rest_hoechstens_viertel (a : Wohnungsaufwand) (f ff z e s h : Nat) (t : Datum)
+    (hh : hoehe t a f ff z e s none = some h) : massgeblich a.summeCent f ff - z ≤ h + e * 25 / 100 := by
   unfold hoehe zumutbar at hh
   by_cases ht : gilt t = true
   · by_cases hs : 25 < s
@@ -169,19 +190,27 @@ theorem massgeblicher_rest_hoechstens_viertel (a f ff z e s h : Nat) (t : Datum)
       omega
   · simp [ht] at hh
 
+/-- Maßgeblicher Aufwand 600 € aus 480 € Mietentgelt, 90 € Erhaltungsbeitrag und 30 € Rücklage (Beispiel). -/
+def beispielAufwand : Wohnungsaufwand := { mietentgeltBauGrundCent := 48000, erhaltungsbeitragCent := 9000, ruecklageCent := 3000 }
+
+/-- § 32 Abs 2: Jeder der drei Bestandteile zählt. -/
+theorem aufwand_drei_bestandteile :
+    beispielAufwand.summeCent = 60000 ∧ (Wohnungsaufwand.summeCent ⟨1, 20, 300⟩) = 321 := by decide
+
 /-- Aufwand 600 €, förderbar 65 von 80 m², 1.500 € Einkommen mit 20 %: 187,50 € Beihilfe. Ein Mindestbetrag von 200 €
     nimmt sie weg; über 25 % keine Aussage; vor 2025 keine Aussage. -/
-theorem hoehe_beispiele :
-    hoehe ⟨2026, 1, 1⟩ 60000 80 65 0 150000 20 none = some 18750 ∧
-    hoehe ⟨2026, 1, 1⟩ 60000 80 65 0 150000 20 (some 20000) = some 0 ∧
-    hoehe ⟨2026, 1, 1⟩ 60000 80 65 0 150000 20 (some 18750) = some 18750 ∧
-    hoehe ⟨2026, 1, 1⟩ 60000 60 65 5000 150000 20 none = some 25000 ∧
-    hoehe ⟨2026, 1, 1⟩ 60000 80 65 0 150000 26 none = none ∧
-    hoehe ⟨2024, 12, 1⟩ 60000 80 65 0 150000 20 none = none := by decide
+theorem swfg_hoehe_beispiele :
+    hoehe ⟨2026, 1, 1⟩ beispielAufwand 80 65 0 150000 20 none = some 18750 ∧
+    hoehe ⟨2026, 1, 1⟩ beispielAufwand 80 65 0 150000 20 (some 20000) = some 0 ∧
+    hoehe ⟨2026, 1, 1⟩ beispielAufwand 80 65 0 150000 20 (some 18750) = some 18750 ∧
+    hoehe ⟨2026, 1, 1⟩ beispielAufwand 60 65 5000 150000 20 none = some 25000 ∧
+    hoehe ⟨2026, 1, 1⟩ beispielAufwand 80 65 0 150000 26 none = none ∧
+    hoehe ⟨2024, 12, 1⟩ beispielAufwand 80 65 0 150000 20 none = none := by decide
 
 /-- § 32 Abs 1: Die Mehrfläche zählt nicht, deshalb bleibt bei 1.500 € Einkommen mehr als ein Viertel (375 €) selbst zu tragen. -/
 theorem eigenanteil_ueber_viertel :
-    hoehe ⟨2026, 1, 1⟩ 60000 80 65 0 150000 20 none = some 18750 ∧ 60000 - 18750 = 41250 ∧ 150000 * 25 / 100 < 41250 := by decide
+    hoehe ⟨2026, 1, 1⟩ beispielAufwand 80 65 0 150000 20 none = some 18750 ∧ 60000 - 18750 = 41250 ∧
+    150000 * 25 / 100 < 41250 := by decide
 
 /-- § 31 Abs 2: Dienstnehmerwohnungen und Betreuung ohne Housing First nie; Housing First einmal bis zwölf Monate. -/
 theorem wohnbeihilfe_ueberlassung :

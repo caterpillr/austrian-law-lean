@@ -228,7 +228,7 @@ theorem erhoehung_nie_negativ (e g k : Nat) (halb : Nat → Bool) (h : e * 10 * 
 
 /-- **Beispiele:** Ereignis im Dezember (Monat 4), 2 000 Euro erhöhte Beihilfe: sechs Monate, 1 200 Euro. Fällt der
 März (Monat 7) wegen zu wenig Unterricht weg, sind es fünf. Schon gewährte 700 Euro werden angerechnet. -/
-theorem erhoehung_beispiele :
+theorem schbg_erhoehung_beispiele :
     erhoehungCent false 2000 0 4 alleMonate = some 120000 ∧
     erhoehungCent false 2000 0 4 (fun m => m != 7) = some 100000 ∧
     erhoehungCent false 2000 70000 4 alleMonate = some 50000 ∧
@@ -293,7 +293,7 @@ theorem zehntel_ohne_ereignis (a : Antrag) : zehntel a (some 10) = zehntel a non
   simp only [zehntel]; omega
 
 /-- **Satz:** Ein früheres Ereignis bringt nie mehr Zehntel. -/
-theorem frueher_nie_mehr (a : Antrag) (k l : Nat) (h : k ≤ l) : zehntel a (some k) ≤ zehntel a (some l) := by
+theorem schbg_frueher_nie_mehr (a : Antrag) (k l : Nat) (h : k ≤ l) : zehntel a (some k) ≤ zehntel a (some l) := by
   simp only [zehntel]; omega
 
 /-- **Beispiele:** Abbruch im Jänner (Monat 5): fünf Zehntel. Antrag im Jänner und Abbruch im März (Monat 7): drei
@@ -303,7 +303,7 @@ theorem zehntel_antrag_und_abbruch :
     zehntel (.imMonat 5) none = 6 := by decide
 
 example : zehntel (.imMonat 5) (some 10) = zehntel (.imMonat 5) none := zehntel_ohne_ereignis _
-example : zehntel .vorBeginn (some 4) ≤ zehntel .vorBeginn (some 5) := frueher_nie_mehr _ 4 5 (by decide)
+example : zehntel .vorBeginn (some 4) ≤ zehntel .vorBeginn (some 5) := schbg_frueher_nie_mehr _ 4 5 (by decide)
 
 /-- § 18 Abs 2 Satz 3 an Semester-Sonderformen: Fünftel der Halbjahresbeihilfe für die Monate des Halbjahres bis
 einschließlich des Ereignismonats (`k` = Monat im Halbjahr, 1 bis 5). `none` für Schuljahre vor 2012 (damals

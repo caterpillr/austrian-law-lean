@@ -1,4 +1,5 @@
 import AustrianLawLean.SbgWFG.Personen
+import AustrianLawLean.SbgWFG.Vertrag
 
 /-!
 # Salzburger Wohnbauförderungsgesetz 2025: Mietwohnungen, Miet-Kauf, Wohnheime und Sanierung (§§ 23, 25, 26, 27, 29, 50, 51)
@@ -25,9 +26,10 @@ Keine Rechtsauskunft. Siehe README.
 ## Geltungsbeginn
 
 Das Gesetz gilt seit 1. Jänner 2025 (§ 49 Abs 1), für früher beantragte Förderungen nach § 50 Abs 1 das S.WFG 2015 (mit
-Ausnahmen, `SbgWFG.Vertrag.gilt2025`). §§ 25 und 27 haben seit dem 16. Juli 2026 eine neue Fassung (LGBl Nr 63/2026): `errichtungFoerderbar`,
+Ausnahmen, `SbgWFG.Vertrag.gilt2025`; dieses entscheidet auch in diesem Modul, welches Recht gilt). §§ 25 und 27 haben seit dem 16. Juli 2026 eine neue Fassung (LGBl Nr 63/2026): `errichtungFoerderbar`,
 `hausstandBefristungJahre`, `wohnheimFoerderbar` und `sanierungFoerderbar` nehmen den Tag als `stichtag` und geben für die Zeit
-vor 2025 `none`. Die übrigen Funktionen setzen eine Förderung nach dem S.WFG 2025 voraus und prüfen keinen Tag.
+vor 2025 und in den Fällen des § 50 Abs 1 `none`. `hausstandBefristungJahre` gilt nach § 51 Abs 2 auch für Förderungszusicherungen
+nach früheren Gesetzen. Die übrigen Funktionen setzen eine Förderung nach dem S.WFG 2025 voraus und prüfen keinen Tag.
 
 ## Rechtsprechung
 
@@ -39,13 +41,14 @@ Abgefragt (25. 12. 2026), siehe `SbgWFG.Personen`: keine Entscheidung zu diesen 
 * **Wohnheime: seit dem 16. Juli 2026 auch natürliche Personen und jede juristische Person des Privatrechts**
   (`wohnheim_fassungen`).
 * **Baurechte vor 2025 genügen bei Mietwohnungen mit 40 Jahren** (`baurecht_uebergang`).
-* **Die Sanierungsfrist von 15 Jahren gilt nicht für barrierefreie Maßnahmen** (`sanierung_15_jahre`).
+* **Die Sanierungsfrist von 15 Jahren gilt nicht für Maßnahmen für Menschen mit Behinderung oder ältere Menschen**
+  (`sanierung_15_jahre`).
 
 ## Nicht modelliert
 
 * § 6 Abs 1 (die behördlichen Genehmigungen müssen vorliegen): Ein `ja` von `errichtungFoerderbar`, `wohnheimFoerderbar` und
   `sanierungFoerderbar` heißt nur, dass die modellierten Voraussetzungen erfüllt sind.
-* § 50 Abs 1 Z 3: Der 31. Mai 2025 war ein Samstag; bei Baubeginn bis Montag, 2. Juni 2025, macht das Modell keine Aussage.
+* § 50 Abs 1 Z 3: Der 31. Mai 2025 war ein Samstag; bei Baubeginn am 1. oder 2. Juni 2025 macht das Modell keine Aussage.
 * § 23 Abs 1 Z 1 bis 4 (wer Mietwohnungen gefördert errichten kann) prüft `errichtungFoerderbar` nicht; § 25 Abs 3 Z 1 (Befristung bei
   Wohnungen mit Anspruch auf Übertragung) hat keine eigene Funktion.
 * § 6 Abs 3 (offene Mängel nach dem WGG), § 20 (Baubeginn vor dem Förderungsvertrag), § 29 Abs 1 (Antragsberechtigte, Zustimmung
@@ -57,6 +60,8 @@ Abgefragt (25. 12. 2026), siehe `SbgWFG.Personen`: keine Entscheidung zu diesen 
 
 ## Lesarten
 
+* **Lesart: ‚höchstens ein kostendeckender Mietzins‘ (§ 25 Abs 2 Z 2) ist Voraussetzung der Vermietung** an Weitergeber; ob der
+  Mietzins kostendeckend ist, ist eine Wertung.
 * **Lesart: Befristung kürzer oder länger als zehn Jahre.** Kürzer nur auf Verlangen der Landesregierung oder in begründeten
   Ausnahmefällen mit ihrer Zustimmung; zu
   einer anderen längeren Dauer schweigt Z 3, das Modell gibt `offen`.
@@ -72,6 +77,7 @@ namespace AustrianLawLean.SbgWFG.Mietwohnung
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.SbgWFG.Personen (gilt)
+open AustrianLawLean.SbgWFG.Vertrag (gilt2025 Sanierungsansuchen)
 
 /-- LGBl Nr 63/2026: §§ 25 und 27 in neuer Fassung ab 16. Juli 2026 (§ 51 Abs 2). -/
 def novelle2026 : Datum := ⟨2026, 7, 16⟩
@@ -90,7 +96,7 @@ def grundOk (grundeigentum : Bool) (baurechtJahre : Option Nat) (vertrag : Datum
     2025: S.WFG 2015; wegen des Samstags bis 2. Juni) `none`. Baubeginn vor Vertrag (§ 20) und offene Mängel (§ 6 Abs 3) prüft das Modell nicht. -/
 def errichtungFoerderbar (stichtag baubeginn : Datum) (wohnungen : Nat) (grund vermietungspflicht : Bool)
     (grundkostenInGrenze mietzinsInGrenze : Wertung) : Option Wertung :=
-  if !gilt stichtag || (Datum.le stichtag ⟨2025, 1, 31⟩ && Datum.le baubeginn ⟨2025, 6, 2⟩) then none
+  if gilt2025 .foerderungsvoraussetzungen (.objekt baubeginn) stichtag false ≠ .ja then none
   else some (if wohnungen < 3 || !grund || !vermietungspflicht then .nein
     else Wertung.und grundkostenInGrenze mietzinsInGrenze)
 
@@ -105,14 +111,27 @@ inductive Mieter where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 25 Abs 2: Zulässig ist die Vermietung nur an die Gruppen der Z 1 bis 4; an nahestehende Personen des Förderungswerbers
-    und an Personen mit maßgeblichem Einfluss (samt deren Nahestehenden) nie (`nahestehendOderEinfluss`). -/
-def vermietungZulaessig (m : Mieter) (nahestehendOderEinfluss : Bool) : Bool :=
-  !nahestehendOderEinfluss && decide (m ≠ .sonstige)
+/-- § 25 Abs 2: Die Vermietung geförderter Mietwohnungen erfolgt „ausschließlich mittels schriftlicher Hauptmietverträge“
+    (`schriftlicherHauptmietvertrag`) und nur an die Gruppen der Z 1 bis 4; an nahestehende Personen des Förderungswerbers und an
+    Personen mit maßgeblichem Einfluss (samt deren Nahestehenden) nie (`nahestehendOderEinfluss`). Bei Z 2 (Weitergabe an
+    Dienstnehmer) darf von diesen höchstens ein kostendeckender Mietzins verlangt werden (`hoechstensKostendeckend`, **Lesart**:
+    Voraussetzung). -/
+def vermietungZulaessig (m : Mieter) (nahestehendOderEinfluss schriftlicherHauptmietvertrag : Bool)
+    (hoechstensKostendeckend : Wertung) : Wertung :=
+  if !schriftlicherHauptmietvertrag || nahestehendOderEinfluss || decide (m = .sonstige) then .nein
+  else if m = .zurWeitergabeAnDienstnehmer then hoechstensKostendeckend
+  else .ja
 
-/-- § 25 Abs 3 Z 2: Dauer der Befristung bei Hausstandgründungen (§ 12), in Jahren. -/
-def hausstandBefristungJahre (stichtag : Datum) : Option Nat :=
-  if !gilt stichtag then none else some (if Datum.lt stichtag novelle2026 then 4 else 5)
+/-- § 25 Abs 3 Z 2 mit § 51 Abs 2: Dauer der Befristung bei Hausstandgründungen (§ 12), in Jahren, für einen am Tag `stichtag`
+    geschlossenen Vertrag. Ab dem 16. Juli 2026 fünf Jahre, auch bei einer Förderungszusicherung nach einem früheren Gesetz
+    (`fruehereZusicherung`); davor vier Jahre nach dem S.WFG 2025, für frühere Zusicherungen keine Aussage (älteres Gesetz nicht
+    gelesen). Vor 2025 keine Aussage. Startwohnungen nach früheren Gesetzen dürfen 15 Jahre Gesamtmietdauer nicht übersteigen
+    (nicht modelliert). -/
+def hausstandBefristungJahre (stichtag : Datum) (fruehereZusicherung : Bool) : Option Nat :=
+  if !gilt stichtag then none
+  else if !Datum.lt stichtag novelle2026 then some 5
+  else if fruehereZusicherung then none
+  else some 4
 
 /-- § 25 Abs 3 Z 3: Befristung sonstiger Wohnungen, vom ersten Miettag `beginn` bis zum letzten `letzterTag`. Zehn Jahre (bis
     zum Vortag des zehnten Jahrestags; Lesart, bei Beginn am 29. Februar ist das der 27. Februar) oder bis zum Ende der Förderung (`foerderungsende`) sind zulässig; kürzer nur mit
@@ -160,7 +179,7 @@ inductive Werber where
     kürzere nennt das Gesetz keine Ersatzdauer (`offen`). Im Fenster des § 50 Abs 1 Z 3 `none`. -/
 def wohnheimFoerderbar (stichtag baubeginn : Datum) (w : Werber) (grundeigentum : Bool) (baurechtJahre : Option Nat) (vertrag : Datum) :
     Option Wertung :=
-  if !gilt stichtag || (Datum.le stichtag ⟨2025, 1, 31⟩ && Datum.le baubeginn ⟨2025, 6, 2⟩) then none
+  if gilt2025 .foerderungsvoraussetzungen (.objekt baubeginn) stichtag false ≠ .ja then none
   else
     let werber := match w with
       | .sonstigeJuristischePerson | .natuerlichePerson => !Datum.lt stichtag novelle2026
@@ -201,10 +220,11 @@ def mietfoerderungJung (s : Sanierung) (stichtag : Datum) : Bool :=
   | some d => Datum.lt stichtag (d.plusJahre 15)
   | none => false
 
-/-- § 29 Abs 2 und 3: Sind die Voraussetzungen und kein Ausschluss erfüllt? Vor 2025 und in den Fällen des § 50 Abs 1 Z 4 und 5
-    (`altrechtZ4Z5`, als Tatsache eingegeben: S.WFG 2015) `none`. Wer antragsberechtigt ist (Abs 1), prüft das Modell nicht. -/
-def sanierungFoerderbar (stichtag : Datum) (altrechtZ4Z5 : Bool) (s : Sanierung) : Option Bool :=
-  if !gilt stichtag || altrechtZ4Z5 then none
+/-- § 29 Abs 2 und 3: Sind die Voraussetzungen und kein Ausschluss erfüllt? `stichtag` ist der Tag des Ansuchens. Vor 2025 und in
+    den Fällen des § 50 Abs 1 Z 4 und 5 (S.WFG 2015, aus den Angaben in `uebergang` gerechnet) `none`. Wer antragsberechtigt ist
+    (Abs 1), prüft das Modell nicht. -/
+def sanierungFoerderbar (stichtag : Datum) (uebergang : Sanierungsansuchen) (s : Sanierung) : Option Bool :=
+  if gilt2025 .foerderungsvoraussetzungen (.sanierung uebergang) stichtag false ≠ .ja then none
   else some (alterOk s stichtag && s.hauptwohnsitz && !(s.mehrheitBundLand && !s.vonWohnungsinhaber) && !s.diplomatisch &&
     !mietfoerderungJung s stichtag)
 
@@ -212,8 +232,9 @@ def sanierungFoerderbar (stichtag : Datum) (altrechtZ4Z5 : Bool) (s : Sanierung)
 
 /-- § 25 Abs 3 Z 2 mit § 51 Abs 2: vier Jahre bis 15. Juli 2026, fünf ab dem 16. Juli 2026. -/
 theorem hausstand_fassungen :
-    hausstandBefristungJahre ⟨2026, 7, 15⟩ = some 4 ∧ hausstandBefristungJahre ⟨2026, 7, 16⟩ = some 5 ∧
-    hausstandBefristungJahre ⟨2024, 12, 31⟩ = none := by decide
+    hausstandBefristungJahre ⟨2026, 7, 15⟩ false = some 4 ∧ hausstandBefristungJahre ⟨2026, 7, 16⟩ false = some 5 ∧
+    hausstandBefristungJahre ⟨2026, 7, 15⟩ true = none ∧ hausstandBefristungJahre ⟨2026, 7, 16⟩ true = some 5 ∧
+    hausstandBefristungJahre ⟨2024, 12, 31⟩ false = none := by decide
 
 /-- § 27 mit § 50 Abs 2: Natürliche und andere juristische Personen ab 16. Juli 2026; Baurecht unter 66 Jahren bei Verträgen ab 2025
     nein, bei älteren offen. -/
@@ -239,34 +260,38 @@ theorem baurecht_uebergang :
     grundOk false none ⟨2024, 1, 1⟩ = false ∧ grundOk true none ⟨2026, 1, 1⟩ = true := by decide
 
 /-- § 23 Abs 1: Zwei Wohnungen reichen nicht, auch bei sonst offenen Grenzen. -/
-theorem drei_wohnungen (s b : Datum) (g v : Bool) (k m : Wertung) (h : gilt s = true)
-    (h3 : (Datum.le s ⟨2025, 1, 31⟩ && Datum.le b ⟨2025, 6, 2⟩) = false) :
-    errichtungFoerderbar s b 2 g v k m = some .nein := by
+theorem drei_wohnungen (s b : Datum) (g v : Bool) (k m : Wertung)
+    (h : gilt2025 .foerderungsvoraussetzungen (.objekt b) s false = .ja) : errichtungFoerderbar s b 2 g v k m = some .nein := by
   unfold errichtungFoerderbar
-  simp [h, h3]
+  simp [h]
 
 example : errichtungFoerderbar ⟨2026, 1, 1⟩ ⟨2026, 3, 1⟩ 2 true true .ja .ja = some .nein := by decide
 
-theorem errichtung_beispiele :
+theorem swfg_errichtung_beispiele :
     errichtungFoerderbar ⟨2026, 1, 1⟩ ⟨2026, 3, 1⟩ 3 true true .ja .ja = some .ja ∧
     errichtungFoerderbar ⟨2026, 1, 1⟩ ⟨2026, 3, 1⟩ 3 true true .offen .ja = some .offen ∧
     errichtungFoerderbar ⟨2026, 1, 1⟩ ⟨2026, 3, 1⟩ 3 false true .ja .ja = some .nein ∧
     errichtungFoerderbar ⟨2026, 1, 1⟩ ⟨2026, 3, 1⟩ 3 true false .ja .ja = some .nein ∧
     errichtungFoerderbar ⟨2024, 1, 1⟩ ⟨2026, 3, 1⟩ 3 true true .ja .ja = none ∧
     errichtungFoerderbar ⟨2025, 1, 31⟩ ⟨2025, 5, 31⟩ 3 true true .ja .ja = none ∧
+    errichtungFoerderbar ⟨2025, 1, 31⟩ ⟨2025, 6, 1⟩ 3 true true .ja .ja = none ∧
     errichtungFoerderbar ⟨2025, 1, 31⟩ ⟨2025, 6, 2⟩ 3 true true .ja .ja = none ∧
     errichtungFoerderbar ⟨2025, 1, 31⟩ ⟨2025, 6, 3⟩ 3 true true .ja .ja = some .ja ∧
     errichtungFoerderbar ⟨2025, 2, 1⟩ ⟨2025, 5, 1⟩ 3 true true .ja .ja = some .ja := by decide
 
-/-- § 25 Abs 2: Begünstigte ja, andere nein, Nahestehende auch dann nein, wenn sie begünstigt sind. -/
+/-- § 25 Abs 2: Begünstigte ja, andere nein, Nahestehende und Verträge ohne schriftlichen Hauptmietvertrag nie; bei Weitergabe an
+    Dienstnehmer entscheidet der kostendeckende Mietzins. -/
 theorem vermietung_an_wen :
-    vermietungZulaessig .beguenstigt false = true ∧ vermietungZulaessig .gemeinnuetzigeBetreuung false = true ∧
-    vermietungZulaessig .zurWeitergabeAnDienstnehmer false = true ∧
-    vermietungZulaessig .dienstnehmerDesFoerderungswerbers false = true ∧
-    vermietungZulaessig .sonstige false = false ∧ vermietungZulaessig .beguenstigt true = false := by decide
+    vermietungZulaessig .beguenstigt false true .offen = .ja ∧ vermietungZulaessig .gemeinnuetzigeBetreuung false true .offen = .ja ∧
+    vermietungZulaessig .dienstnehmerDesFoerderungswerbers false true .offen = .ja ∧
+    vermietungZulaessig .zurWeitergabeAnDienstnehmer false true .ja = .ja ∧
+    vermietungZulaessig .zurWeitergabeAnDienstnehmer false true .offen = .offen ∧
+    vermietungZulaessig .zurWeitergabeAnDienstnehmer false true .nein = .nein ∧
+    vermietungZulaessig .sonstige false true .ja = .nein ∧ vermietungZulaessig .beguenstigt true true .ja = .nein ∧
+    vermietungZulaessig .beguenstigt false false .ja = .nein := by decide
 
 /-- § 25 Abs 3 Z 3: zehn Jahre und Restlaufzeit ja, kürzer nur mit Zustimmung, länger ungeregelt. -/
-theorem befristung_beispiele :
+theorem swfg_befristung_beispiele :
     befristungZulaessig ⟨2026, 1, 1⟩ ⟨2035, 12, 31⟩ ⟨2050, 6, 30⟩ .nein = .ja ∧
     befristungZulaessig ⟨2026, 1, 1⟩ ⟨2050, 6, 30⟩ ⟨2050, 6, 30⟩ .nein = .ja ∧
     befristungZulaessig ⟨2026, 1, 1⟩ ⟨2035, 12, 30⟩ ⟨2050, 6, 30⟩ .nein = .nein ∧
@@ -274,7 +299,7 @@ theorem befristung_beispiele :
     befristungZulaessig ⟨2026, 1, 1⟩ ⟨2036, 1, 1⟩ ⟨2050, 6, 30⟩ .ja = .offen := by decide
 
 /-- § 25 Abs 5: Genau drei Monatsmieten sind zulässig, ein Cent mehr nicht; mit Finanzierungsbeitrag keine Kaution. -/
-theorem kaution_grenze :
+theorem swfg_kaution_grenze :
     kautionZulaessig 180000 60000 false = true ∧ kautionZulaessig 180001 60000 false = false ∧
     kautionZulaessig 0 60000 true = false := by decide
 
@@ -287,24 +312,26 @@ theorem mietkauf_grenzen :
     bankgarantieNoetig false false = true ∧ bankgarantieNoetig true false = false ∧
     bankgarantieNoetig false true = false := by decide
 
+private def neu : Sanierungsansuchen := .ziffern1bis7 none none
+
 private def haus : Sanierung :=
   { vollendungsanzeige := ⟨2011, 3, 1⟩, barrierefrei := false, hauptwohnsitz := true, mehrheitBundLand := false,
     vonWohnungsinhaber := false, diplomatisch := false, mietfoerderungAnsuchen := none }
 
 /-- § 29 Abs 2 Z 1: Am fünfzehnten Jahrestag erfüllt, einen Tag davor nicht; für barrierefreie Maßnahmen gilt keine Frist. -/
 theorem sanierung_15_jahre :
-    sanierungFoerderbar ⟨2026, 3, 1⟩ false haus = some true ∧ sanierungFoerderbar ⟨2026, 2, 28⟩ false haus = some false ∧
-    sanierungFoerderbar ⟨2026, 2, 28⟩ false { haus with barrierefrei := true } = some true := by decide
+    sanierungFoerderbar ⟨2026, 3, 1⟩ neu haus = some true ∧ sanierungFoerderbar ⟨2026, 2, 28⟩ neu haus = some false ∧
+    sanierungFoerderbar ⟨2026, 2, 28⟩ neu { haus with barrierefrei := true } = some true := by decide
 
-/-- § 29 Abs 2 Z 2 und Abs 3: Hauptwohnsitz, Bund-Land-Mehrheit (außer beim Wohnungsinhaber), Diplomaten und eine junge
+/-- § 29 Abs 2 Z 2 und Abs 3 mit § 50 Abs 1 Z 4: Hauptwohnsitz, Bund-Land-Mehrheit (außer beim Wohnungsinhaber), Diplomaten und eine junge
     Mietwohnungsförderung. -/
 theorem sanierung_ausschluesse :
-    sanierungFoerderbar ⟨2026, 3, 1⟩ true haus = none ∧
-    sanierungFoerderbar ⟨2026, 3, 1⟩ false { haus with hauptwohnsitz := false } = some false ∧
-    sanierungFoerderbar ⟨2026, 3, 1⟩ false { haus with mehrheitBundLand := true } = some false ∧
-    sanierungFoerderbar ⟨2026, 3, 1⟩ false { haus with mehrheitBundLand := true, vonWohnungsinhaber := true } = some true ∧
-    sanierungFoerderbar ⟨2026, 3, 1⟩ false { haus with diplomatisch := true } = some false ∧
-    sanierungFoerderbar ⟨2026, 3, 1⟩ false { haus with mietfoerderungAnsuchen := some ⟨2011, 3, 2⟩ } = some false ∧
-    sanierungFoerderbar ⟨2026, 3, 1⟩ false { haus with mietfoerderungAnsuchen := some ⟨2011, 3, 1⟩ } = some true := by decide
+    sanierungFoerderbar ⟨2025, 6, 30⟩ (.ziffern1bis7 (some ⟨2024, 8, 1⟩) none) haus = none ∧
+    sanierungFoerderbar ⟨2026, 3, 1⟩ neu { haus with hauptwohnsitz := false } = some false ∧
+    sanierungFoerderbar ⟨2026, 3, 1⟩ neu { haus with mehrheitBundLand := true } = some false ∧
+    sanierungFoerderbar ⟨2026, 3, 1⟩ neu { haus with mehrheitBundLand := true, vonWohnungsinhaber := true } = some true ∧
+    sanierungFoerderbar ⟨2026, 3, 1⟩ neu { haus with diplomatisch := true } = some false ∧
+    sanierungFoerderbar ⟨2026, 3, 1⟩ neu { haus with mietfoerderungAnsuchen := some ⟨2011, 3, 2⟩ } = some false ∧
+    sanierungFoerderbar ⟨2026, 3, 1⟩ neu { haus with mietfoerderungAnsuchen := some ⟨2011, 3, 1⟩ } = some true := by decide
 
 end AustrianLawLean.SbgWFG.Mietwohnung

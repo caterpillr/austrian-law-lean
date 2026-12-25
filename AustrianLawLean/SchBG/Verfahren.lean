@@ -72,6 +72,7 @@ Behörden anders (Landesschulrat; bis Ende 2013 mit zweiter Instanz beim Bundesm
 * § 16 Abs 2 (Mandatsbescheid), Abs 3 (Berichtigung bei Datenfehlern), Abs 8 (Schriftverkehr).
 
 * @nicht-modelliert 10009531/art2p14/abs1: Jederzeit einbringbar; die Fahrtkostenbeihilfe ohne eigenen Antrag steht in `SchBG/Anspruch.lean`.
+* @nicht-modelliert 10009531/art2p14/abs5/satz1: Formblätter, Ordnungsvorschrift ohne genannte Rechtsfolge.
 * @nicht-modelliert 10009531/art2p14/abs3: Ort der Einbringung und Nachweise, ohne eigene Rechtsfolge im Modell.
 * @nicht-modelliert 10009531/art2p14/abs6: Elektronisches Verfahren, Einführung durch Verordnung.
 * @nicht-modelliert 10009531/art2p15/abs1: Mitwirkungs- und Auskunftspflichten ohne eigene Rechnung.
@@ -138,7 +139,7 @@ theorem bildungsdirektion_nur_uebrige (s : Schulart) (t : Datum) (h : Datum.lt t
   cases s <;> simp [zustaendig, h]
 
 /-- **Grenze beidseitig:** am 31. Dezember 2018 nicht modelliert, am 1. Jänner 2019 die neue Behörde. -/
-theorem zustaendig_grenze :
+theorem schbg_zustaendig_grenze :
     zustaendig .uebrige ⟨2018, 12, 31⟩ = none ∧ zustaendig .uebrige ⟨2019, 1, 1⟩ = some .bildungsdirektion ∧
     zustaendig .forstfachschule ⟨2019, 1, 1⟩ = some .bundesministerBildung ∧
     zustaendig .sonstigeLfw ⟨2019, 1, 1⟩ = some .landeshauptmann := by decide
@@ -270,7 +271,7 @@ def entscheidungsfristEnde (einlangen : Datum) : Option (Datum × Datum) :=
 
 /-- **Beispiele:** Antrag am 30. November: drei Monate später ist der letzte Februar (Klemmregel), ein Sonntag;
 Antrag am 12. September 2026: Ende Samstag, 12. Dezember, verschoben 14. Dezember. -/
-theorem frist_beispiele :
+theorem schbg_frist_beispiele :
     entscheidungsfristEnde ⟨2026, 9, 15⟩ = some (⟨2026, 12, 15⟩, ⟨2026, 12, 15⟩) ∧
     entscheidungsfristEnde ⟨2026, 11, 30⟩ = some (⟨2027, 2, 28⟩, ⟨2027, 3, 1⟩) ∧
     entscheidungsfristEnde ⟨2026, 9, 12⟩ = some (⟨2026, 12, 12⟩, ⟨2026, 12, 14⟩) ∧

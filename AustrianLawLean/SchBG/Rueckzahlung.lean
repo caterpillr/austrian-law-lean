@@ -265,7 +265,7 @@ def faelligkeit (rechtskraft : Datum) : Datum × Datum :=
 
 /-- **Beispiele:** Rechtskraft am Montag, 1. Februar 2027: fällig am 15. Februar. Rechtskraft am Samstag, 2. Jänner
 2027: rechnerisch Samstag, 16. Jänner, verschoben Montag, 18. Jänner. -/
-theorem faelligkeit_beispiele :
+theorem schbg_faelligkeit_beispiele :
     faelligkeit ⟨2027, 2, 1⟩ = (⟨2027, 2, 15⟩, ⟨2027, 2, 15⟩) ∧
     faelligkeit ⟨2027, 1, 2⟩ = (⟨2027, 1, 16⟩, ⟨2027, 1, 18⟩) := by decide +kernel
 
@@ -320,7 +320,7 @@ def verjaehrt (letzteRate heute : Datum) (auslandTage : Nat) : Option Wertung :=
 /-- **Grenze beidseitig:** Letzte Rate im Juni 2026: die Frist läuft bis Montag, 31. Dezember 2029; am 1. Jänner
 2030 ist sie abgelaufen, verschoben auf den nächsten Werktag wird nichts. Letzte Rate 2025: das Ende ist Sonntag, der
 31. Dezember 2028; am Dienstag, 2. Jänner 2029, ist es offen, am Mittwoch verjährt. -/
-theorem verjaehrung_beispiele :
+theorem schbg_verjaehrung_beispiele :
     verjaehrt ⟨2026, 6, 15⟩ ⟨2029, 12, 31⟩ 0 = some .nein ∧ verjaehrt ⟨2026, 6, 15⟩ ⟨2030, 1, 1⟩ 0 = some .ja ∧
     verjaehrt ⟨2025, 6, 15⟩ ⟨2028, 12, 31⟩ 0 = some .nein ∧ verjaehrt ⟨2025, 6, 15⟩ ⟨2029, 1, 2⟩ 0 = some .offen ∧
     verjaehrt ⟨2025, 6, 15⟩ ⟨2029, 1, 3⟩ 0 = some .ja ∧ verjaehrt ⟨1985, 8, 31⟩ ⟨1990, 1, 1⟩ 0 = none := by
@@ -375,7 +375,7 @@ example : strafbar true true .ja .nein ⟨2026, 10, 1⟩ = some .ja ∧
     strafbar true true .ja .nein ⟨2001, 8, 31⟩ = none := by decide
 
 /-- **Grenze beidseitig:** am 31. August 2001 nicht modelliert, ab 1. September 2001 bis 2 180 Euro oder sechs Wochen. -/
-theorem strafrahmen_grenze :
+theorem schbg_strafrahmen_grenze :
     strafrahmen ⟨2001, 8, 31⟩ = none ∧ strafrahmen ⟨2001, 9, 1⟩ = some ⟨2180, 6⟩ := by decide
 
 end AustrianLawLean.SchBG.Rueckzahlung
