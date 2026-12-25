@@ -1534,11 +1534,17 @@ import AustrianLawLean.FinStrG.Zusammentreffen
 import AustrianLawLean.FinStrG.Zustaendigkeit
 import AustrianLawLean.Fischerei
 import AustrianLawLean.Fischerei.Altersgrenze
+import AustrianLawLean.FLAG.Anspruchsberechtigte
+import AustrianLawLean.FLAG.Ausland
 import AustrianLawLean.FLAG.BeitragLandwirtschaft
 import AustrianLawLean.FLAG.Dienstgeberbeitrag
 import AustrianLawLean.FLAG.Familienbeihilfe
 import AustrianLawLean.FLAG.Freiwilligendienst
 import AustrianLawLean.FLAG.Kalender
+import AustrianLawLean.FLAG.Mehrkindzuschlag
+import AustrianLawLean.FLAG.Rueckforderung
+import AustrianLawLean.FLAG.Schulfahrtbeihilfe
+import AustrianLawLean.FLAG.Waisen
 import AustrianLawLean.FlexKapGG.Anteile
 import AustrianLawLean.FlugAbgG.Abgabe
 import AustrianLawLean.FlugAbgG.AbgabeAllaussagen
@@ -1671,6 +1677,7 @@ import AustrianLawLean.Fragen.Fahrpruefung
 import AustrianLawLean.Fragen.Fahrregeln
 import AustrianLawLean.Fragen.FairesVerfahren
 import AustrianLawLean.Fragen.Familie
+import AustrianLawLean.Fragen.FamilienbeihilfeAnspruch
 import AustrianLawLean.Fragen.Familienzeitbonus
 import AustrianLawLean.Fragen.FamilieUndEhe
 import AustrianLawLean.Fragen.Feiertage
