@@ -78,11 +78,12 @@ auf den nächsten Werktag rückt, ist offen; das Modell gibt für die Tage dazwi
 ## Nicht modelliert
 
 * Die Ergänzung von Erklärungen nach § 6 Abs 3.
-* Die Prüfung der Form und der Gleichförmigkeit der Erklärungen (§ 6 Abs 2, § 8 Abs 1 lit a und Abs 4) und der Verweigerung der Bestätigung (§ 8).
-* Der Antrag nach § 3 lit a (Titel und Wortlaut), lit b (vollständiger Entwurf) und lit d sowie § 2 (Vorlage durch den Magistrat): `pruefeMindestanzahl` prüft nur die Zahl.
+* Die Prüfung der Gleichförmigkeit der Erklärungen (§ 6 Abs 2, § 8 Abs 4). Bestätigung, Verweigerung (§§ 7, 8) und der Inhalt des Antrags
+  (§§ 3, 5) stehen in `WrVbegG.Antrag`.
+* § 2 (Vorlage durch den Magistrat): `pruefeMindestanzahl` prüft nur die Zahl.
 * Der Verbesserungsweg und die Berichterstattung des Magistrats (§ 10 Abs 2 und 3; Kompetenzverstoß, Gleichförmigkeit der Texte).
-* Die Verfahrenseinstellung, wenn kein Bevollmächtigter mehr da ist (§ 4 Abs 2). § 9 (keine weiteren Erklärungen nach der Einbringung) steht im Text, ist aber nicht als Funktion modelliert.
-* Die Wirkung der Abweisung für einen erneuten Antrag und die Beschwerde an das Verwaltungsgericht Wien (§ 11 Abs 2, § 8 Abs 3).
+* Die Einstellung nach § 4 Abs 2 steht in `WrVbegG.Antrag`. § 9 (keine weiteren Erklärungen nach der Einbringung) steht im Text, ist aber nicht als Funktion modelliert.
+* Die Wirkung der Abweisung für einen erneuten Antrag und die Beschwerde an das Verwaltungsgericht Wien (§ 11 Abs 2).
 
 Keine Rechtsauskunft. Siehe README.
 -/
