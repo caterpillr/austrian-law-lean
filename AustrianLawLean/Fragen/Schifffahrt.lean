@@ -18,8 +18,8 @@ open AustrianLawLean.Grundlagen.Wertung
 
 open AustrianLawLean.SchFG.Verkehr in
 /-- **Frage:** Ich fahre privat mit meinem Motorboot und habe 0,6 Promille. Gelte ich als durch Alkohol beeinträchtigt, und ist das
-    ein Anlass nach § 125 Abs 2 Z 2? (Auf der Donau.) **Antwort:** Ja und nein: Ab 0,5 g/l gilt der Zustand jedenfalls als
-    beeinträchtigt (§ 6 Abs 1 SchFG), Anlass für die Aussetzung wegen Alkohols ist außerhalb der gewerbsmäßigen Schifffahrt erst
+    ein Anlass nach § 125 Abs 2 Z 2? (Auf der Donau.) **Antwort:** Ja, als beeinträchtigt gilt man ab 0,5 g/l
+    jedenfalls (§ 6 Abs 1 SchFG). Ein Anlass nach Z 2 ist es aber nicht: Anlass für die Aussetzung wegen Alkohols ist außerhalb der gewerbsmäßigen Schifffahrt erst
     0,8 g/l (§ 125 Abs 2 Z 2). Strafbar ist das Führen in diesem Zustand trotzdem (§ 42 Abs 2 Z 2). Ist die Beeinträchtigung offenbar, ist trotzdem nach § 125 Abs 1 auszusetzen (nicht gerechnet). -/
 theorem frage_privatboot_alkohol :
     alkoholBeeintraechtigt ⟨2026, 7, 1⟩ .sonstigeBeteiligte ⟨some 600, none⟩ = .ja ∧

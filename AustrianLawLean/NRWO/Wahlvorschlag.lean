@@ -156,7 +156,7 @@ def nochAusgeschlossen (fristbeginn : Option Datum) (am : Datum) : Option Bool :
 /-- § 41 Abs 1 und 2: ob der Verurteilte am Stichtag `am` von der Wählbarkeit ausgeschlossen ist. Wurde die bedingte
     Nachsicht bis dahin widerrufen, gilt die Strafe ab mehr als sechs Monaten als Ausschlussgrund; darunter ist offen,
     welcher Ausschluss eintreten soll. `none` außerdem: Tat vor 2017, teilbedingte Strafe über sechs Monate ohne
-    Korruptionsdelikt, oder `am` ist der Tag sechs Monate nach Fristbeginn. Vor der Rechtskraft besteht kein Ausschluss. Nach einem Widerruf zählt nur ein Fristbeginn nach dem Widerruf (der frühere, aus der bedingten Nachsicht, ist überholt).
+    Korruptionsdelikt, oder `am` ist der Tag sechs Monate nach Fristbeginn. Vor der Rechtskraft besteht kein Ausschluss. Nach einem Widerruf zählt nur ein Fristbeginn am Tag des Widerrufs oder danach (der frühere, aus der bedingten Nachsicht, ist überholt).
     @key 10001199/p41/abs1
     @key 10001199/p41/abs2 -/
 def ausschlussWaehlbarkeit (v : Verurteilung) (am : Datum) : Option Bool :=
@@ -165,7 +165,7 @@ def ausschlussWaehlbarkeit (v : Verurteilung) (am : Datum) : Option Bool :=
   else if Datum.lt am v.rechtskraft then some false
   else if (v.bedingt || v.teilbedingt) && (v.widerruf.map fun w => Datum.le w am) == some true then
     if 6 < v.monate then
-      nochAusgeschlossen (v.fristbeginn.filter fun b => (v.widerruf.map fun w => Datum.lt w b) == some true) am
+      nochAusgeschlossen (v.fristbeginn.filter fun b => (v.widerruf.map fun w => Datum.le w b) == some true) am
     else none
   else match schwelleErreicht (Datum.le korruptionAb am) v with
     | none => none
@@ -337,7 +337,7 @@ def zurueckziehung (wahltag tag minute abgeordnete unterzeichner unterstuetzer :
 
 /-- § 50 Abs 2 und 3: Verzichten alle Bewerber der Landesparteiliste schriftlich bis zum 55. Tag vor dem Wahltag,
     gilt der Vorschlag als zurückgezogen; verzichten so nur alle einer Regionalliste, nur diese. Ergebnis: (Vorschlag,
-    Regionalliste). `tag`: Tag des letzten Verzichts. `none` vor 2024. (Ausgewiesen: folgt aus der Definition.) (Ausgewiesen: folgt aus der Definition.)
+    Regionalliste). `tag`: Tag des letzten Verzichts. `none` vor 2024. (Ausgewiesen: folgt aus der Definition.)
     @key 10001199/p50/abs2
     @key 10001199/p50/abs3 -/
 def zurueckgezogenDurchVerzicht (wahltag tag : Nat) (schriftlich alleLandesliste alleRegionalliste : Bool) :
@@ -463,6 +463,8 @@ theorem ausschluss_grenzen :
     ausschlussWaehlbarkeit { beispielUrteil with bedingt := true, monate := 6, widerruf := some ⟨2024, 1, 1⟩ }
       ⟨2024, 4, 1⟩ = none ∧
     ausschlussWaehlbarkeit beispielWiderruf ⟨2024, 4, 1⟩ = some true ∧
+    ausschlussWaehlbarkeit { beispielWiderruf with fristbeginn := some ⟨2024, 1, 1⟩ } ⟨2024, 7, 2⟩ = some false ∧
+    ausschlussWaehlbarkeit { beispielWiderruf with fristbeginn := some ⟨2023, 12, 31⟩ } ⟨2024, 7, 2⟩ = some true ∧
     ausschlussWaehlbarkeit { beispielUrteil with rechtskraft := ⟨2024, 8, 1⟩ } ⟨2024, 7, 9⟩ = some false := by decide
 
 theorem waehlbar_faelle :

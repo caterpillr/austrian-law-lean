@@ -225,7 +225,7 @@ theorem antrag_telefon (w a : Nat) (t : Zeitpunkt) (u v : Bool) (h : geltungsbeg
 example : antragRechtzeitig beispielWahltag 0 .telefonisch ⟨beispielWahltag - 30, 0⟩ true false = some false :=
   antrag_telefon _ _ _ _ _ (by decide)
 
-/-- § 39 Abs 1 Satz 3: Auch ein Vertreter kann nicht beantragen. (Ausgewiesen: Beispiele bzw. unmittelbare Folge der Definition.) (Ausgewiesen: Beispiele bzw. unmittelbare Folge der Definition.) -/
+/-- § 39 Abs 1 Satz 3: Auch ein Vertreter kann nicht beantragen. (Ausgewiesen: Beispiele bzw. unmittelbare Folge der Definition.) -/
 theorem antrag_vertreter (w a : Nat) (f : Form) (t : Zeitpunkt) (u : Bool) (h : geltungsbeginn ≤ w) :
     antragRechtzeitig w a f t u true = some false := by
   unfold antragRechtzeitig

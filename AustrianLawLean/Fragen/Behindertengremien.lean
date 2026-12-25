@@ -24,7 +24,8 @@ theorem frage_falscher_traeger : Rehabilitation.giltAls ⟨3, 1, ⟨2026, 2, 2�
 
 /-- **Frage:** Der Pensionsversicherungsträger gewährt eine Reha-Maßnahme nur nach Ermessen. Muss er die Kosten trotzdem vor den übrigen
     Trägern tragen? **Antwort:** Ja. Nach § 7 Abs 2 steht die Gewährung nach pflichtgemäßem Ermessen dem Rechtsanspruch
-    gleich. -/
+    gleich. Besteht auch gegenüber einem anderen Rehabilitationsträger ein Anspruch auf eine gleichartige Maßnahme, tragen sie die
+    Kosten gemeinsam (§ 7 Abs 1). -/
 theorem frage_ermessen : Rehabilitation.kostentraeger [⟨1, false, false⟩, ⟨2, false, true⟩] = [2] := by decide
 
 /-- **Frage:** Ich soll für die Organisationen der Menschen mit Behinderungen in den Bundesbehindertenbeirat und bin
@@ -77,7 +78,8 @@ theorem frage_therapiehund :
     Assistenzhunde.istAssistenzhund .therapiebegleithund = false := by decide
 
 /-- **Frage:** Ausbildung und Gutachten sind da, aber im Gutachtergremium saß niemand, der selbst einen solchen Hund nutzt. Darf
-    mein Servicehund „Assistenzhund“ heißen? **Antwort:** Nein (§ 39a Abs 8). -/
+    mein Servicehund „Assistenzhund“ heißen? **Antwort:** Nein (§ 39a Abs 8). Wurde der Hund schon vor dem 19. Juli 2024 beurteilt,
+    lässt das Modell die Antwort offen. -/
 theorem frage_gremium :
     Assistenzhunde.bezeichnungZulaessig ⟨2026, 12, 25⟩ .servicehund Assistenzhunde.muster = some .nein := by decide
 

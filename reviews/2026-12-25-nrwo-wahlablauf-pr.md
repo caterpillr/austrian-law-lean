@@ -87,7 +87,7 @@ Köpfe der vier Module, `## Befunde`: `antrag_telefon`, `antrag_vertreter`, `dup
 
 | Fund | Erledigt |
 |---|---|
-| 1.1 | Nach einem Widerruf zählt nur ein späterer Fristbeginn; Gegenbeispiel ergänzt. |
+| 1.1 | Nach einem Widerruf zählt nur ein Fristbeginn am Tag des Widerrufs oder danach; Gegenbeispiel ergänzt. |
 | 1.2 | `Verurteilung.rechtskraft`; davor kein Ausschluss. |
 | 1.3 | `mandat` meint nur Mandate aus dieser Liste; Docstring berichtigt. |
 | 2.1 | `Pruefung.nichtEingebracht` ohne Beitrag. |
@@ -99,3 +99,9 @@ Köpfe der vier Module, `## Befunde`: `antrag_telefon`, `antrag_vertreter`, `dup
 | 3.3 | Sätze als ausgewiesen gekennzeichnet, Namen aus Befunden und Modultabelle genommen. |
 | 4.3, 4.4 | Annahme genannt, Beispiel und Antwort ergänzt. |
 | 4.5 | Nicht geändert: Die Lesart ist genannt, das Beispiel `ausschluss_grenzen` mit Korruption vor dem 1. September 2023 zeigt den Unterschied. |
+
+## Nachprüfung der Korrekturen
+
+Ein weiterer Durchgang (KI-Modell) hat die Korrekturen zu 1.1 bis 1.3 am Text der §§ 41, 98, 102, 108 und 111 nachgelesen. 1.2 und 1.3
+entsprechen dem Text. Zu 1.1 war der Tag des Widerrufs selbst ausgenommen: Ist die Strafe mit diesem Tag vollstreckt, etwa durch
+angerechnete Vorhaft, wäre der Ausschluss nie zu Ende gegangen. Der Tag zählt jetzt mit, `ausschluss_grenzen` zeigt beide Seiten.

@@ -54,8 +54,8 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "BBG §39a"` (Justiz), 0 Treffer.
 
 ## Annahmen
 
-Die seit 19. Juli 2024 verlangte Ausbildung wird auch bei früher beurteilten Hunden verlangt (*Lesart*; § 54 Abs 25 nennt keine
-Übergangsregel).
+Ob die seit 19. Juli 2024 verlangte Ausbildung auch für früher beurteilte Hunde gilt, bleibt offen (`altbeurteilung_offen`): § 54
+Abs 25 nennt keine Übergangsregel.
 
 Ob Hund und Halter „ausgebildet“ sind und das Gutachten „positiv“ ist, sind Eingaben.
 
