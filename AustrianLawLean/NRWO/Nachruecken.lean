@@ -219,7 +219,7 @@ theorem weicht_faelle :
     weicht 7 [] = some 7 ∧ weicht 7 [(10, 1)] = some 1 ∧ weicht 7 [(10, 1), (20, 2), (15, 3)] = some 2 ∧
     weicht 7 [(20, 1), (20, 2)] = none ∧ weicht 7 [(20, 2), (20, 1)] = none ∧ weicht 7 [(20, 2), (20, 2)] = some 2 := by decide
 
-theorem doppelt_grenze :
+theorem nrwo_doppelt_grenze :
     wahlbehoerdeEntscheidet 100 (some 108) 200 = false ∧ wahlbehoerdeEntscheidet 100 (some 109) 200 = true ∧
     wahlbehoerdeEntscheidet 100 none 109 = true ∧ wahlbehoerdeEntscheidet 100 none 108 = false := by decide
 
