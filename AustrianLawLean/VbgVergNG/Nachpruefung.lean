@@ -69,13 +69,12 @@ Analogie (nicht Rechtsprechung zu diesem Gesetz): VwGH Ro 2021/04/0035, ECLI:AT:
 
 ## Nicht modelliert
 
-* Die Frist des § 8 (Feststellungsverfahren, 30 Tage ab Kenntnis; sechs Monate nach dem Zuschlag) und das Wechseln des Verfahrens (§ 19).
+* Feststellungsverfahren (§§ 8, 13 bis 16, 19) und einstweilige Verfügung (§ 20) stehen in `LandesVergabe.Verfuegung`, `LandesVergabe.Feststellung` und `LandesVergabe.Rechtsfolgen`.
 * Die Antragslegitimation (§ 3), die Arten der Verfahren (§ 4) und der Inhalt der Anträge (§ 5).
-* Die einstweilige Verfügung und die Entscheidungsfrist dafür (§ 21 Abs 1: zehn Werktage; Werktage sind hier nicht gerechnet).
 * Die Mutwillensstrafen (§ 22) und die Gebühren (§ 23).
 * Die Widerrufsentscheidung und ihre Frist nach der Anlage (§ 25 Abs 6).
 * Die Frist zur Vorlage von Wettbewerbsarbeiten und für Teilnahmeanträge als eigener Bezug: Sie ist als `angebotsfristEnde` einzugeben.
-* Das Feststellungsverfahren nach Zuschlag oder Widerruf (§ 13) und der Fristsetzungsantrag (§ 38 VwGG, siehe gemeinsamer Rahmen).
+* Der Fristsetzungsantrag (§ 38 VwGG, siehe gemeinsamer Rahmen).
 -/
 
 -- Modultabelle: § 7 Abs 1 lit a, b und Abs 2, § 21 Abs 2 Vergabenachprüfungsgesetz: Fristen nach Mitteilungsart, Ausschreibung ohne Schwelle, Entscheidungsfrist | `vbg_veroeffentlichung_zwei_lesarten`, `vbg_ausschreibung_untergrenze`

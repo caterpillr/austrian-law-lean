@@ -34,7 +34,7 @@ und Salzburg (§ 12 Abs 1: „bzw bis zur Widerrufserklärung“); in Vorarlberg
 Nichtigerklärung zuständig (§ 12 Abs 1 lit b, danach Feststellung nach § 13). Jede Datumsfunktion nimmt deshalb den Tag, an dem der Zuschlag erteilt
 oder der Widerruf erklärt wurde (`zuschlagOderWiderruf`, `none`: noch nicht), und den Antragstag: Liegt der Zuschlag davor, lautet das
 Ergebnis ‚Nachprüfung nicht mehr zulässig‘ (`Ausgang.nichtMehrZulaessig`); das Feststellungsverfahren mit seinen eigenen Fristen
-ist hier nicht gerechnet. Am Tag des Zuschlags selbst entscheidet die Uhrzeit, die das Modell nicht kennt (`Ausgang.amZuschlagstag`).
+ist hier nicht gerechnet (siehe `LandesVergabe.Feststellung`). Am Tag des Zuschlags selbst entscheidet die Uhrzeit, die das Modell nicht kennt (`Ausgang.amZuschlagstag`).
 Die Steiermark behandelt einen späten Antrag unter Bedingungen als Feststellungsantrag (§ 5 Abs 2); auch das ist nicht gerechnet.
 
 ## Geltungsbeginn

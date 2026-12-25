@@ -60,8 +60,8 @@ Gesetzes im Treffer. Die Fristen sind nach dem Wortlaut gelesen.
 * § 5 Abs 7 (Antrag bei der unrichtig angegebenen Behörde).
 
 * Der Inhalt des Antrags (§ 7), Bekanntmachungen und Verständigungen (§ 8), Parteien (§ 9), die Nichtigerklärung (§ 10) mit ihren Folgen.
-* Die einstweilige Verfügung (§§ 12 bis 17, Entscheidungsfrist § 17) und die aufschiebende Wirkung (§ 14).
-* Das Feststellungsverfahren (§ 18 ff, Frist § 19: sechs Wochen ab Kenntnis) und die Gebühren.
+* Einstweilige Verfügung und Feststellungsverfahren stehen in `LandesVergabe.Verfuegung`, `LandesVergabe.Feststellung` und `LandesVergabe.Rechtsfolgen`;
+  die Gebühren sind nicht modelliert.
 -/
 
 -- Modultabelle: § 6 Abs 1 und 2, § 11 Abs 1 und 2 StVergRG 2018: Nachprüfungsfristen, Kenntnis-Beginn, Entscheidungsfrist zwei Monate, sechs Wochen bei Dringlichkeit | `stmk_sechs_wochen_nur_dringlich`

@@ -56,9 +56,9 @@ Für § 18 (sechs Wochen) gab es im Treffer keine Entscheidung. Die Lvwg-Treffer
 * § 12 Abs 2 (gemeinsame Anfechtung des Ausscheidens mit der Zuschlagsentscheidung).
 
 * Antragsvoraussetzungen (§ 12 Abs 1: Interesse und Schaden) und der Inhalt des Antrags (§ 14); das Fristmodell setzt sie voraus.
-* Zuschlag und Widerruf nur als Grenze (§ 12 Abs 1); Fristsetzungsantrag (§ 38 VwGG) und Feststellungsverfahren nicht.
+* Zuschlag und Widerruf nur als Grenze (§ 12 Abs 1); Fristsetzungsantrag (§ 38 VwGG) nicht.
 * Die Senate (§ 3), der Einzelrichter (§ 4), die Verfahrenshilfe (§ 9) und die Gebühren (§§ 10, 11).
-* Das Feststellungsverfahren (§§ 23 ff) und die Fristen dafür.
+* Einstweilige Verfügung und Feststellungsverfahren stehen in `LandesVergabe.Verfuegung`, `LandesVergabe.Feststellung` und `LandesVergabe.Rechtsfolgen`.
 -/
 
 -- Modultabelle: § 13 Abs 1 bis 3 und § 18 S.VKG 2018: Nachprüfungsfristen, Direktvergabe, Entscheidungsfrist sechs Wochen | `sbg_sechs_wochen_grenze`
