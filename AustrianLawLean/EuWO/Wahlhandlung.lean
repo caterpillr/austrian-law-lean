@@ -59,7 +59,7 @@ Abs 18) kennt `barrierefreiheit` über das Datum.
 * § 39 Abs 9 spricht von den „gemäß Abs. 7 übermittelten Daten“. Abs 7 regelt die Barrierefreiheit; die Übermittlung
   der gesammelten Daten an die Bundeswahlbehörde steht in Abs 8. Vor der Neunummerierung durch das
   Wahlrechtsänderungsgesetz 2022 (§ 91 Abs 16) stand die Übermittlung in Abs 7; der Verweis wurde offenbar nicht
-  mitgezogen. Die Materialien sind nicht gelesen. `datenBisBundeswahlbehoerde` rechnet mit den Daten nach Abs 8
+  mitgezogen. Auch die Fassung ab 1. Jänner 2028 (`NOR40250923`) verweist noch auf Abs 7. Die Materialien sind nicht gelesen. `datenBisBundeswahlbehoerde` rechnet mit den Daten nach Abs 8
   (*Lesart*).
 
 ## Rechtsprechung

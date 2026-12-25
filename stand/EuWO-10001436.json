@@ -619,7 +619,11 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/EuWO/Wahlhandlung.lean"
-      ]
+      ],
+      "bekannt": [
+        "NOR40250923"
+      ],
+      "notiz": "NOR40250922 gilt bis 31. 12. 2027; ab 1. 1. 2028 NOR40250923 (Abs 7: alle Wahllokale barrierefrei; `barrierefreiheit` in EuWO/Wahlhandlung.lean rechnet ab diesem Tag damit)."
     },
     {
       "kurz": "EuWO",
