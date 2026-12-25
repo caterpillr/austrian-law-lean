@@ -1765,6 +1765,7 @@ FRAGEN_GRUPPE = {
     "LandesVergaberechtsschutz": 5,  # AustrianLawLean/Fragen/LandesVergaberechtsschutz.lean (wie BVergG)
     "Vertragsbedienstete": 2,  # AustrianLawLean/Fragen/Vertragsbedienstete.lean (Landesrecht: Landes-Vertragsbedienstete)
     "Tierrecht": 6,  # AustrianLawLean/Fragen/Tierrecht.lean
+    "Tierversuche": 6,  # AustrianLawLean/Fragen/Tierversuche.lean
     "Alleinerziehende": 2,  # AustrianLawLean/Fragen/Alleinerziehende.lean
     "Angehoerigenbuergschaft": 4,  # AustrianLawLean/Fragen/Angehoerigenbuergschaft.lean (wie Konsumentenschutz)
     "LandesVolksbegehren": 7,  # AustrianLawLean/Fragen/LandesVolksbegehren.lean (Kärnten, Salzburg, Wien)

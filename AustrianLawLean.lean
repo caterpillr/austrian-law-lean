@@ -2022,6 +2022,7 @@ import AustrianLawLean.Fragen.Testament
 import AustrianLawLean.Fragen.TestamentZerstoerung
 import AustrianLawLean.Fragen.Teuerungszuschuesse
 import AustrianLawLean.Fragen.Tierrecht
+import AustrianLawLean.Fragen.Tierversuche
 import AustrianLawLean.Fragen.Tilgung
 import AustrianLawLean.Fragen.TimesharingDokument
 import AustrianLawLean.Fragen.Todeserklaerung
@@ -4114,7 +4115,11 @@ import AustrianLawLean.TSchischG.Lehrkraefte
 import AustrianLawLean.TSchischG.Verband
 import AustrianLawLean.TSchischG.Vorbehalt
 import AustrianLawLean.TTG.Transport
+import AustrianLawLean.TVG.Betriebe
 import AustrianLawLean.TVG.Genehmigung
+import AustrianLawLean.TVG.Projekt
+import AustrianLawLean.TVG.Tierversuch
+import AustrianLawLean.TVG.Uebergang
 import AustrianLawLean.UbG.Aufnahme
 import AustrianLawLean.UbG.AufnahmeAufVerlangen
 import AustrianLawLean.UbG.Behandlung
