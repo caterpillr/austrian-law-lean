@@ -269,9 +269,9 @@ theorem einfluss_umfang :
 /-- **§ 13 Abs 1 Satz 2:** Nur das Gastgewerbe ist gesperrt; getilgt oder nicht verurteilt sperrt nichts, eine ausländische Tat mit offener Vergleichbarkeit bleibt offen. -/
 theorem gastgewerbe_suchtmittel :
     (gastgewerbeAusschluss13 heute true false none).map (fun s => Gewerbe.ausuebung (.reglementiertesGewerbe 26) { weitere := [s] } true true) = some .ausgeschlossen ∧
-    (gastgewerbeAusschluss13 heute true false none).map (fun s => Gewerbe.ausuebung .freiesGewerbe { weitere := [s] } true true) = some .darfAusueben ∧
+    (gastgewerbeAusschluss13 heute true false none).map (fun s => Gewerbe.ausuebung .freiesGewerbe { weitere := [s] } true true) = some .anmeldungBefaehigungUndKeinAusschluss ∧
     (gastgewerbeAusschluss13 heute true false (some .offen)).map (fun s => Gewerbe.ausuebung (.reglementiertesGewerbe 26) { weitere := [s] } true true) = some .ausschlussOffen ∧
-    (gastgewerbeAusschluss13 heute true false (some .nein)).map (fun s => Gewerbe.ausuebung (.reglementiertesGewerbe 26) { weitere := [s] } true true) = some .darfAusueben ∧
+    (gastgewerbeAusschluss13 heute true false (some .nein)).map (fun s => Gewerbe.ausuebung (.reglementiertesGewerbe 26) { weitere := [s] } true true) = some .anmeldungBefaehigungUndKeinAusschluss ∧
     (gastgewerbeAusschluss13 heute true true none).map (·.umfang) = some .nichtAusDiesemAbsatz ∧
     (gastgewerbeAusschluss13 heute false false none).map (·.umfang) = some .nichtAusDiesemAbsatz := by decide
 
@@ -290,15 +290,15 @@ theorem weitere_sperren_binden :
     let v : Sperre13 := ⟨.insolvenzVermittlung, .versicherungsUndKreditvermittlung, .ja⟩
     let n : Sperre13 := ⟨.massgebenderEinfluss, .nurVersicherungsvermittlung, .ja⟩
     Gewerbe.ausuebung .freiesGewerbe { weitere := [v], vermittlungInhalt := some .kredit } true true = .ausgeschlossen ∧
-    Gewerbe.ausuebung .freiesGewerbe { weitere := [v], vermittlungInhalt := some .keine } true true = .darfAusueben ∧
+    Gewerbe.ausuebung .freiesGewerbe { weitere := [v], vermittlungInhalt := some .keine } true true = .anmeldungBefaehigungUndKeinAusschluss ∧
     Gewerbe.ausuebung .freiesGewerbe { weitere := [v] } true true = .ausschlussOffen ∧
     Gewerbe.ausuebung .freiesGewerbe { weitere := [n], vermittlungInhalt := some .versicherung } true true = .ausgeschlossen ∧
-    Gewerbe.ausuebung .freiesGewerbe { weitere := [n], vermittlungInhalt := some .kredit } true true = .darfAusueben ∧
+    Gewerbe.ausuebung .freiesGewerbe { weitere := [n], vermittlungInhalt := some .kredit } true true = .anmeldungBefaehigungUndKeinAusschluss ∧
     Gewerbe.ausuebung .freiesGewerbe { weitere := [n], vermittlungInhalt := some .beides } true true = .ausgeschlossen ∧
     Gewerbe.ausuebung .freiesGewerbe { weitere := [⟨.entziehung, .jedesGewerbe, .offen⟩] } true true = .ausschlussOffen ∧
     Gewerbe.ausuebung .freiesGewerbe { weitere := [⟨.entziehung, .jedesGewerbe, .ja⟩] } true true = .ausgeschlossen ∧
     Gewerbe.ausuebung .freiesGewerbe { verurteilungen := [{ listendelikt := true, ausland := some .offen }] } true true = .ausschlussOffen ∧
-    Gewerbe.ausuebung .freiesGewerbe { verurteilungen := [{ listendelikt := true, ausland := some .nein }] } true true = .darfAusueben ∧
+    Gewerbe.ausuebung .freiesGewerbe { verurteilungen := [{ listendelikt := true, ausland := some .nein }] } true true = .anmeldungBefaehigungUndKeinAusschluss ∧
     Gewerbe.ausuebung .freiesGewerbe { verurteilungen := [{ listendelikt := true, ausland := some .ja }] } true true = .ausgeschlossen ∧
     Gewerbe.ausuebung .freiesGewerbe { finanzvergehen := [{ geldstrafeCent := 100000, jahreSeitBestrafung := 1, ausland := some .offen }] } true true = .ausschlussOffen ∧
     Gewerbe.ausuebung .freiesGewerbe { finanzvergehen := [{ geldstrafeCent := 100000, jahreSeitBestrafung := 1, ausland := some .ja }] } true true = .ausgeschlossen ∧
