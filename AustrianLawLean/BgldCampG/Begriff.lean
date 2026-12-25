@@ -36,7 +36,7 @@ Die heutige Fassung des § 1 gilt seit 17. Juli 2018 (LGBl. Nr. 38/2018, § 32 A
 
 ## Nicht modelliert
 
-Der Wohnmobilstellplatz (§ 1 Abs 3) und der Mikrocampingplatz (§ 1 Abs 4) als eigene Begriffe sowie die Verweise auf das KFG 1967 in der Fassung BGBl. I Nr. 79/2026. Die Übergangsregeln (§ 31) für bereits bestehende Plätze; nach § 31 Abs 1 gelten rechtmäßig bestehende Campingplätze als bewilligt. Aus der Fassung ab 2027 ebenso nicht: § 1 Abs 2 (auf einem Campingplatz Zelte, Wohnwagen, Wohnmobile oder Mobilheime des Inhabers für wechselnde Gäste, höchstens vier Wochen, höchstens 35 % der Standplatzfläche) und § 20 Abs 4 (Mobilheime des Inhabers auf Mobilheimplätzen). Die Verfahren (Bewilligung nach § 5, Anzeige nach §§ 3 und 4).
+Die Verweise auf das KFG 1967 in der Fassung BGBl. I Nr. 79/2026 (‚Wohnmobil‘ ist eine Eingabe). Die Übergangsregeln des § 31 Abs 1 (rechtmäßig bestehende Campingplätze gelten als bewilligt). Wohnmobilstell- und Mikrocampingplätze, § 1 Abs 2, § 20 Abs 4 und die Anzeigepflichten stehen in `BgldCampG.Anzeige`, die Verfahren in `BgldCampG.Verfahren`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
