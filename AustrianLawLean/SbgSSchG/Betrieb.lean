@@ -258,7 +258,10 @@ theorem sbg_fortbildung_grenze :
     fortbildungErfuellt ⟨2024, 3, 10⟩ ⟨2027, 3, 10⟩ (.lehrer true) false = some (.erfuellt ja) ∧
     fortbildungErfuellt ⟨2024, 3, 10⟩ ⟨2028, 1, 1⟩ (.lehrer true) false = some (.erfuellt nein) ∧
     fortbildungErfuellt ⟨2024, 3, 10⟩ ⟨2028, 1, 1⟩ (.lehrer false) false = some .nichtGeregelt ∧
-    fortbildungErfuellt ⟨2024, 3, 10⟩ ⟨2018, 11, 30⟩ .schulleiter false = none := by
+    fortbildungErfuellt ⟨2024, 3, 10⟩ ⟨2018, 11, 30⟩ .schulleiter false = none ∧
+    fortbildungErfuellt ⟨2016, 12, 1⟩ ⟨2018, 12, 1⟩ .schulleiter false = some (.erfuellt ja) ∧
+    fortbildungErfuellt ⟨2024, 3, 10⟩ ⟨2026, 12, 31⟩ .schulleiter false = some (.erfuellt offen) ∧
+    fortbildungErfuellt ⟨2024, 3, 10⟩ ⟨2027, 3, 11⟩ .schulleiter true = some (.erfuellt offen) := by
   decide
 
 /-- Meldung für die Saison 2027/28: der 30. April 2028 ist ein Sonntag, der 1. Mai Feiertag; bis 30. April `ja`, am 2. Mai
