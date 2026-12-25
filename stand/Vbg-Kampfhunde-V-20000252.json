@@ -1,0 +1,37 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000252",
+  "indizes": [
+    "20 Sicherheitspolizei"
+  ],
+  "normen": [
+    {
+      "kurz": "Vbg. Kampfhunde-V",
+      "gesetzesnummer": "20000252",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40003466",
+      "hash": "sha256:fb6fd17d07e0e4098b7b2ff31b97c919a5b0ba5830eb0e973501c24c0e6e355f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgLSG/Hundehaltung.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. Kampfhunde-V",
+      "gesetzesnummer": "20000252",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40003467",
+      "hash": "sha256:995d5ab8044c5042993fda05545e28dc047e61405f3038aca63eaf9a6e01cedb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgLSG/Hundehaltung.lean"
+      ],
+      "land": "Vorarlberg"
+    }
+  ]
+}

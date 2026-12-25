@@ -58,7 +58,144 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/StmkBZG/Bienenstand.lean"
+        "AustrianLawLean/StmkBZG/Bienenstand.lean",
+        "AustrianLawLean/StmkBZG/Wanderung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk BZG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000846",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LST40012029",
+      "hash": "sha256:c08d7c7d3a126aec1a675ec3e7d4a7bb0e3fa9e210ad9684470d409ce93e848a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkBZG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk BZG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000846",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LST40012031",
+      "hash": "sha256:08a154dd13b54142a3cd34dde393ec97bbbed06f3d32bc61cd12c31b87b208e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkBZG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk BZG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000846",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LST40012018",
+      "hash": "sha256:0e1001f72df60da5468d0b697676d3bf1633cdbb593076853992d73f9cfe62fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkBZG/Wanderung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk BZG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000846",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LST40012021",
+      "hash": "sha256:df8e023cf2340259a17aba8fec381fa1ca8b749e5e6c7b7a096da319adad10c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkBZG/Wanderung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk BZG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000846",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LST40012022",
+      "hash": "sha256:3ab74252f5b4e9337fba219da2f4a509243de1c7f7122bfb10319056662d9cf8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkBZG/Wanderung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk BZG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000846",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LST40012026",
+      "hash": "sha256:ba0f2d9df8cb53b05093734d4a49b22c88dce1712c7f38fa8317436f03691789",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkBZG/Wanderung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk BZG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000846",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LST40012027",
+      "hash": "sha256:9c3cb559160efda72619fa23b5dc399c0c59d32b06f244bb9411bde88d1c7fdc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkBZG/Zucht.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk BZG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000846",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LST40012028",
+      "hash": "sha256:5caba3dd096322737dc02c4a99ff17a0a162e97b24e722b38e6e5a4e37746c55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkBZG/Zucht.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk BZG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000846",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LST40012030",
+      "hash": "sha256:2ac19c4f18dd81c63f7361abffecfecd2f0753a3e2510f53251a39dcd8ca0372",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkBZG/Zucht.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Stmk BZG §22",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkBZG/Strafen.lean"
       ]
     }
   ]

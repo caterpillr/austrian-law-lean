@@ -41,7 +41,9 @@ Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und �
 
 ## Nicht modelliert
 
-§ 1 bis § 3, § 4 Abs 4 (Beschränkung der Stockzahl durch Verordnung der Gemeinde), § 5 bis § 18 (Pflichten, Wanderung, Bienenrassen, Belegstellen, Strafen, Herstellung), § 19 Abs 1 und 3 bis 10.
+§ 1 bis § 3, § 4 Abs 4 (Beschränkung der Stockzahl durch Verordnung der Gemeinde), § 6, § 10, § 14 bis § 16, § 18, § 19 Abs 1,
+3 bis 5 und 7 bis 10. Meldepflichten, Wanderung, Belegstellen und Strafen stehen in `KtnBiWG.Wanderung`, `KtnBiWG.Zucht` und
+`KtnBiWG.Strafen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

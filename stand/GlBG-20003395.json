@@ -50,6 +50,7 @@
         "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean",
         "AustrianLawLean/Faelle/KrankenstandKuendigung.lean",
         "AustrianLawLean/GlBG/Beendigung.lean",
+        "AustrianLawLean/GlBG/Bewerbung.lean",
         "AustrianLawLean/GlBG/Fristen.lean"
       ],
       "notiz": "Abs 1a, 2, 3 zitiert"
@@ -98,6 +99,7 @@
       "dateien": [
         "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean",
         "AustrianLawLean/GlBG/Beendigung.lean",
+        "AustrianLawLean/GlBG/Bewerbung.lean",
         "AustrianLawLean/GlBG/Fristen.lean"
       ],
       "notiz": "nur als inhaltsgleich mit § 15 Abs 1a erwähnt"
