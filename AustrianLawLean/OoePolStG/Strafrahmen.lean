@@ -44,9 +44,9 @@ Keine Rechtsprechung zu diesen Strafbestimmungen gefunden. Der einzige Oö-Treff
 
 ## Nicht modelliert
 
-* Die Tatbestände selbst (§§ 1, 1a, 2, 3, 4, 5, 6, 7) stehen nur als Namen im Modell; modelliert ist die
-  Zuordnung in § 10. Der Wortlaut der Tatbestände und der übrigen Absätze von §§ 1a und 2 ist nicht geprüft.
-* § 10 Abs 4 und 5 (Verfall von Tieren und Geld) und die Zuständigkeit (Bezirksverwaltungsbehörde,
+* Die Tatbestände der §§ 1 bis 3 stehen in `OoePolStG.Tatbestaende`, die der §§ 5, 6 und 8 in `OoePolStG.Tierhaltung`.
+* Hier ist nur die Zuordnung in § 10 modelliert; § 4 (Verordnungen der Gemeinden) und § 7 sind nicht modelliert.
+* § 10 Abs 4 und 5 (Verfall von Tieren und Geld: `OoePolStG.Tierhaltung`, `Landespolizeistrafrecht.Tatbestaende`) und die Zuständigkeit (Bezirksverwaltungsbehörde,
   Landespolizeidirektion, Bürgermeister).
 * Die Strafbemessung innerhalb des Rahmens (§ 19 VStG).
 
@@ -87,7 +87,11 @@ theorem Tatbestand.alle_vollstaendig : ∀ t : Tatbestand, t ∈ Tatbestand.alle
   intro t; cases t <;> decide
 
 /-- Die Strafrahmen des § 10. Ersatzfreiheitsstrafen nur dort, wo das Gesetz sie nennt
-(lit b: eine Woche, lit c: sechs Wochen); sonst gilt § 16 Abs 2 VStG. -/
+(lit b: eine Woche, lit c: sechs Wochen); sonst gilt § 16 Abs 2 VStG.
+
+@key 10000161/p10/abs1
+@key 10000161/p10/abs2
+@key 10000161/p10/abs3 -/
 def strafrahmen : Tatbestand → Strafrahmen
   | .paragraph1und3 => ⟨360, .nichtBestimmt⟩
   | .bettelei => ⟨720, .wochen 1⟩
