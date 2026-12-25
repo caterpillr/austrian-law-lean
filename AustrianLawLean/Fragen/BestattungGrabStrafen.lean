@@ -44,7 +44,7 @@ theorem frage_noe_eintritt :
   by decide +kernel
 
 /-- **Frage:** Ist in Oberösterreich das Verstreuen von Asche im eigenen Garten erlaubt, wenn die Gemeinde die Urne dort zu verwahren bewilligt hat?
-**Antwort:** Nein, außerhalb einer Bestattungsanlage ist weder das Versenken in ein Gewässer noch das Verstreuen zulässig (§ 21a Abs 4). -/
+**Antwort:** Nein, außerhalb einer Bestattungsanlage ist weder das Versenken in ein Gewässer noch das Verstreuen zulässig (§ 21a Abs 4). Nur für die kleine Teilmenge, die nahe Angehörige zum Gedenken bekommen können (§ 20 Abs 5), lässt das Modell es an nicht allgemein zugänglichen Orten offen (§ 21a Abs 5). -/
 theorem frage_ooe_verstreuen :
     AustrianLawLean.OoeLBG.Grab.versenkenOderVerstreuenAussen ⟨2026, 1, 1⟩ true = some false :=
   by decide

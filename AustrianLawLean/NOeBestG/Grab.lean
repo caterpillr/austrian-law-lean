@@ -234,10 +234,16 @@ structure Antrag where
   eingang : Datum
   schriftlich : Bool
 
-/-- § 28 Abs 2 Satz 1 und § 13 Abs 1 AVG (LVwG-AV-1073/001-2018): schriftlich und binnen dreier Monate nach dem Tod. -/
+/-- Fällt das (verschobene) Ende der Antragsfrist in oder nach den 22. März 2020 und beginnt sie bis zum 30. April 2020? -/
+def covidBetroffen (tod : Datum) : Bool :=
+  BgldLBG.Grab.zaehlbar tod && decide ((⟨2020, 3, 22⟩ : Datum).toTag ≤ (Regel.avg33.ende (argKalender .offen) (tod.plusMonate 3).toTag).spaet) &&
+    Datum.le tod ⟨2020, 4, 30⟩
+
+/-- § 28 Abs 2 Satz 1 und § 13 Abs 1 AVG (LVwG-AV-1073/001-2018): schriftlich und binnen dreier Monate nach dem Tod.
+`offen` bei einem Tod vor dem 7. Juli 2015 (frühere Fassung) und wenn die Frist in die COVID-19-Zeit fällt (`covidBetroffen`). -/
 def antragWirksam (tod : Datum) (a : Antrag) : Wertung :=
   if !a.schriftlich then .nein
-  else if !(BgldLBG.Grab.zaehlbar tod && BgldLBG.Grab.zaehlbar a.eingang) then .offen
+  else if !Datum.le inKraft tod || covidBetroffen tod || !BgldLBG.Grab.zaehlbar a.eingang then .offen
   else (Regel.avg33.ende (argKalender .offen) (tod.plusMonate 3).toTag).rechtzeitig a.eingang.toTag
 
 /-- Wem das Benützungsrecht nach dem Tod zuzuerkennen ist. -/
@@ -258,11 +264,6 @@ inductive Gebuehr where
   /-- Es besteht keine Gebührenschuld. -/
   | keineSchuld
   deriving DecidableEq, Repr
-
-/-- Fällt das (verschobene) Ende der Antragsfrist in oder nach den 22. März 2020 und beginnt sie bis zum 30. April 2020? -/
-def covidBetroffen (tod : Datum) : Bool :=
-  BgldLBG.Grab.zaehlbar tod && decide ((⟨2020, 3, 22⟩ : Datum).toTag ≤ (Regel.avg33.ende (argKalender .offen) (tod.plusMonate 3).toTag).spaet) &&
-    Datum.le tod ⟨2020, 4, 30⟩
 
 /-- § 28 Abs 2. `gebuehr`: Stand der Grabstellen- oder Verlängerungsgebühr. -/
 def eintritt (tod : Datum) (antraege : List Antrag) (gebuehr : Gebuehr) : Option Eintritt :=
@@ -393,6 +394,15 @@ theorem eintritt_frist :
     eintritt ⟨2026, 2, 10⟩ [] .geschuldetOffen = some .offen ∧
     eintritt ⟨2020, 2, 10⟩ [] .entrichtet = none ∧ eintritt ⟨2019, 12, 21⟩ [] .entrichtet = none ∧
     eintritt ⟨2014, 2, 10⟩ [] .entrichtet = none := by decide +kernel
+
+/-- Tod am 10. Februar 2020 (COVID-19-Zeit) und am 6. Juli 2015 (frühere Fassung): Ob ein schriftlicher Antrag rechtzeitig ist,
+bleibt offen. Beim Tod am 7. Juli 2015 ist er am 7. Oktober rechtzeitig, am 8. nicht. -/
+theorem antrag_offen :
+    antragWirksam ⟨2020, 2, 10⟩ ⟨.kind, ⟨2020, 6, 2⟩, true⟩ = .offen ∧
+    antragWirksam ⟨2015, 7, 6⟩ ⟨.kind, ⟨2015, 8, 3⟩, true⟩ = .offen ∧
+    antragWirksam ⟨2015, 7, 7⟩ ⟨.kind, ⟨2015, 10, 7⟩, true⟩ = .ja ∧
+    antragWirksam ⟨2015, 7, 7⟩ ⟨.kind, ⟨2015, 10, 8⟩, true⟩ = .nein := by
+  decide +kernel
 
 /-- Ein mündlicher Antrag ist nie wirksam. -/
 theorem muendlich_nie (tod : Datum) (a : Antrag) (h : a.schriftlich = false) : antragWirksam tod a = .nein := by
