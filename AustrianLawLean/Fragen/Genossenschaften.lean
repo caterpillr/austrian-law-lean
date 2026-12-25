@@ -167,12 +167,13 @@ theorem frage_genossenschaft_quartalsbericht :
 
 /-! ## Auflösung -/
 
-open GenG.Aufloesung in
-/-- **Frage:** Ihre Genossenschaft löst sich auf. Sie haben 4.000 Euro eingezahlt, eine Kollegin 2.000 Euro. Nach den Schulden bleiben 3.000 Euro. Wie viel bekommen Sie?
-    **Antwort:** 2.000 Euro. Reicht das Geld nicht für alle Einzahlungen, wird im gleichen Verhältnis gekürzt, wenn der Vertrag nichts anderes sagt. Ihre Kollegin bekommt 1.000 Euro. (§ 48 GenG) -/
+open GenG.Aufloesung ZPO.UebergangRegel in
+/-- **Frage:** Ihre Genossenschaft löst sich auf. Sie haben 4.000 Euro eingezahlt, eine Kollegin 2.000 Euro. Nach den Schulden bleiben 3.000 Euro. Wie viel bekommen Sie und wann?
+    **Antwort:** 2.000 Euro. Reicht das Geld nicht für alle Einzahlungen, wird im gleichen Verhältnis gekürzt, wenn der Vertrag nichts anderes sagt. Ihre Kollegin bekommt 1.000 Euro. Ausgezahlt wird erst, wenn seit der Eintragung der Auflösung im Firmenbuch ein Jahr vergangen ist. Ist sie am 2. März 2026 eingetragen, also frühestens am 3. März 2027. (§§ 48, 81 GenG) -/
 theorem frage_genossenschaft_aufgeloest_geld_zurueck :
-    rueckzahlung ⟨1000000, 700000, 0, [400000, 200000]⟩ false = some [200000, 100000] := by
-  decide
+    rueckzahlung ⟨1000000, 700000, 0, [400000, 200000]⟩ false = some [200000, 100000] ∧
+    verteilungErlaubt (kt 2026 3 2) (kt 2027 3 2) = some .ausgeschlossen ∧ verteilungErlaubt (kt 2026 3 2) (kt 2027 3 3) = some .nichtGeregelt := by
+  decide +kernel
 
 open GenG.Aufloesung in
 /-- **Frage:** Ihre Genossenschaft wird abgewickelt. Darf der Vorstand das Grundstück einfach an einen Bekannten verkaufen?

@@ -936,6 +936,22 @@
       "dateien": [
         "AustrianLawLean/GenG/Errichtung.lean"
       ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40248538",
+      "hash": "sha256:ed2c0ad6467f590d53f6f6446f349cf0491d8ef2fa65cb35c1c1329ff3e3b11a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Aufloesung.lean"
+      ],
+      "historisch": [
+        "NOR12019943"
+      ]
     }
   ],
   "judikatur": [
