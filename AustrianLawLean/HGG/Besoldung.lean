@@ -80,7 +80,7 @@ Abgefragt auf der RIS-Webseite (24. 12. 2026): VwGH, Norm HGG 2001 § 6 (11 Tref
 * § 6 Abs 4 setzt Wehrpflichtige voraus; ob jemand wehrpflichtig ist, prüft das Modell nicht.
 * Der Aufschubpräsenzdienst nach § 52 (`HGG.Pflichten.aufschub`); was für ihn statt „Grundwehrdienst“ gilt: Die Eingabe `grundwehrdiener` des
   Einsatzmonatsgeldes entscheidet der Aufrufer.
-* Die Fahrt-, Sach- und Gesundheitsleistungen (§§ 8a, 10, 12 bis 21) stehen in `HGG.Sachleistungen` und `HGG.Gesundheit`.
+* Die Fahrt-, Sach- und Gesundheitsleistungen (§§ 8a, 10, 12 bis 15, 17 bis 21) stehen in `HGG.Sachleistungen` und `HGG.Gesundheit`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

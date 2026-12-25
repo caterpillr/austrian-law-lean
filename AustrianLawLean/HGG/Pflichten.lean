@@ -16,7 +16,7 @@ Gesetzesnummer `20001214`: § 33 (`NOR40155505`), § 34 (`NOR40218288`), § 49b 
 
 Jede Funktion bekommt einen Stichtag und sagt `none` für Tage vor dem abgebildeten Wortlaut. § 33 Abs 2 und § 34 Abs 1 haben
 in der Fassung zum 1. 1. 2010 denselben Regelungsinhalt; § 33 Abs 3 (Beschwerde statt Berufung) und § 51 Abs 5 gelten seit
-1. 1. 2014 (§ 60 Abs 2p), § 50 ebenso (ohne die früheren §§ 47 Abs 3 und 47), § 49b und § 52 (mit dem Einsatzmonatsgeld)
+1. 1. 2014 (§ 60 Abs 2p), § 50 ebenso (die Fassung 2010 erfasste auch Pflichten aus § 47, der mit Ende 2013 außer Kraft trat), § 49b und § 52 (mit dem Einsatzmonatsgeld)
 seit 1. 8. 2021 (Abs 2v).
 
 Zitate:
@@ -42,10 +42,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 * Keine: Die Abfrage der Rechtssätze von OGH und VwGH zu ‚HGG 2001 §33, §34, §49b, §50, §52‘ am 25. 12. 2026 ergab keinen
-  Treffer (§ 51 nicht abgefragt; Entscheidungstexte nicht durchsucht).
+  Treffer Zu § 51 liefert die VwGH-Abfrage drei Rechtssätze (Ro 2020/11/0023, 2001/11/0227), keiner zu
+  Abs 5; Entscheidungstexte nicht durchsucht.
 
 ## Lesarten
 
+0. § 33 Abs 2 Satz 2 ist auf Voraussetzungen bezogen, die schon beim Antritt vorliegen. Entstehen sie erst während des
+   Wehrdienstes, gilt § 24 Abs 1 und 3 (`HGG.Familienunterhalt.beginnBeiAenderung`).
 1. § 33 Abs 2 Satz 2: „Später als drei Monate“ ist ein Tag nach dem Ende der Dreimonatsfrist (wie beim Antrag,
    `AustrianLawLean.HGG.Familienunterhalt.spaeterAlsDreiMonate`); eine Verschiebung auf den nächsten Werktag nimmt das Modell
    nicht an, weil keine Handlung an der Frist hängt. Für eine frühere Kenntnis sagt der Satz nichts (`none`).
@@ -56,10 +59,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Befunde
 
-* Amtswegig eingeleitet wird nur Familienunterhalt und Partnerunterhalt, nicht die Wohnkostenbeihilfe
-  (`wohnkosten_nicht_amtswegig`).
-* Die Vergütung der Wehrpflichtigen im Grundwehrdienst (§ 5 Abs 1 Z 1) zählt nicht zur Bemessung des Vorsorgebeitrags des
-  § 49b, der nur im Ausbildungsdienst ab dem 13. Monat anfällt.
+* § 33 Abs 2 ordnet die amtswegige Einleitung nur für Familienunterhalt und Partnerunterhalt an; zur Einleitung für die
+  Wohnkostenbeihilfe sagt er nichts (`wohnkosten_ohne_aussage`). Einen zuerkannten Anspruch hat die Behörde aber auch bei
+  der Wohnkostenbeihilfe von Amts wegen abzuändern (§ 24 Abs 2).
 
 ## Nicht modelliert
 
@@ -73,6 +75,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * @nicht-modelliert 20001214/p51/abs3: Eintritt des Bundesministers in das Verfahren vor dem Bundesverwaltungsgericht.
 * @nicht-modelliert 20001214/p51/abs4: Revisionsrecht des Bundesministers.
 * @nicht-modelliert 20001214/p51/abs5/satz2: neue Entscheidung über die aufschiebende Wirkung bei wesentlicher Änderung (auf Antrag).
+* §§ 57 und 58 (Abgabenfreiheit der Schriften und Amtshandlungen; Minderjährigkeit beschränkt die Handlungsfähigkeit nicht).
 * Das Verwaltungsstrafverfahren (VStG: Verschulden, Verjährung nach § 31, Bemessung).
 
 Keine Rechtsauskunft. Siehe README.
@@ -110,7 +113,7 @@ def amtswegig (stichtag : Datum) : Leistungsart → Option Bool
   | .partnerunterhalt => ab seit2010 stichtag true
   | .wohnkostenbeihilfe => none
 
-theorem wohnkosten_nicht_amtswegig (s : Datum) : amtswegig s .wohnkostenbeihilfe = none := rfl
+theorem wohnkosten_ohne_aussage (s : Datum) : amtswegig s .wohnkostenbeihilfe = none := rfl
 
 /-- § 33 Abs 2 (Satz 2): Frühester Beginn des Anspruchs, wenn die Behörde erst später als drei Monate nach Antritt Kenntnis
     erlangt: der auf die Kenntnisnahme folgende Monatserste (Lesart 1). Nur Familien- und Partnerunterhalt.
@@ -160,9 +163,10 @@ example : aufschiebendeWirkung ⟨2026, 7, 1⟩ true nein ja = some ja ∧ aufsc
 
 /-! ## § 34: Mitteilungspflicht -/
 
-/-- § 34 Abs 1 (Satz 1): Ist die Mitteilung am Tag `mitteilung` noch innerhalb der zwei Wochen nach Kenntnis (Lesart 2)?
+/-- § 34 Abs 1 (Satz 1): Liegt die Mitteilung am Tag `mitteilung` innerhalb der Höchstfrist von zwei Wochen nach Kenntnis
+    (Lesart 2)? Ob sie auch „ehestmöglich“ war, prüft die Funktion nicht.
     @key 20001214/p34/abs1/satz1 -/
-def mitteilungRechtzeitig (kenntnis mitteilung : Datum) : Option Wertung :=
+def mitteilungInHoechstfrist (kenntnis mitteilung : Datum) : Option Wertung :=
   if le seit2010 kenntnis then
     let r := plusTage kenntnis 14
     some ((Ende.aus r.toTag (endeAvgOderArt5 r).spaet).rechtzeitig mitteilung.toTag)
@@ -171,12 +175,12 @@ def mitteilungRechtzeitig (kenntnis mitteilung : Datum) : Option Wertung :=
 /-- Kenntnis am Dienstag, 1. 6. 2027: rechnerisches Ende Dienstag, 15. 6. 2027 (rechtzeitig), am 16. 6. verspätet. Kenntnis am
     Samstag, 5. 6. 2027: Ende Samstag, 19. 6., Montag, 21. 6. offen, Dienstag verspätet. -/
 theorem mitteilung_grenzen :
-    mitteilungRechtzeitig ⟨2027, 6, 1⟩ ⟨2027, 6, 15⟩ = some ja ∧
-    mitteilungRechtzeitig ⟨2027, 6, 1⟩ ⟨2027, 6, 16⟩ = some nein ∧
-    mitteilungRechtzeitig ⟨2027, 6, 5⟩ ⟨2027, 6, 19⟩ = some ja ∧
-    mitteilungRechtzeitig ⟨2027, 6, 5⟩ ⟨2027, 6, 21⟩ = some offen ∧
-    mitteilungRechtzeitig ⟨2027, 6, 5⟩ ⟨2027, 6, 22⟩ = some nein ∧
-    mitteilungRechtzeitig ⟨2009, 12, 1⟩ ⟨2009, 12, 2⟩ = none := by decide +kernel
+    mitteilungInHoechstfrist ⟨2027, 6, 1⟩ ⟨2027, 6, 15⟩ = some ja ∧
+    mitteilungInHoechstfrist ⟨2027, 6, 1⟩ ⟨2027, 6, 16⟩ = some nein ∧
+    mitteilungInHoechstfrist ⟨2027, 6, 5⟩ ⟨2027, 6, 19⟩ = some ja ∧
+    mitteilungInHoechstfrist ⟨2027, 6, 5⟩ ⟨2027, 6, 21⟩ = some offen ∧
+    mitteilungInHoechstfrist ⟨2027, 6, 5⟩ ⟨2027, 6, 22⟩ = some nein ∧
+    mitteilungInHoechstfrist ⟨2009, 12, 1⟩ ⟨2009, 12, 2⟩ = none := by decide +kernel
 
 /-- § 34 Abs 1 (Satz 2 und 3): nach Antritt auch bei der militärischen Dienststelle, die das Heerespersonalamt unverzüglich
     zu informieren hat.
@@ -203,7 +207,8 @@ def Vorsorgebasis.summe (b : Vorsorgebasis) : Nat :=
     b.journaldienstverguetung + b.auslandsuebungszulage
 
 /-- § 49b (Satz 1): Beitrag des Bundes (Cent) an die BV-Kasse: 1,53 vH der Summe, nur im Ausbildungsdienst ab dem 13. Monat.
-    `ausbildungsdienstSeit` ist `none` für andere Wehrdienste.
+    `ausbildungsdienstSeit` ist auch bei einem anschließenden Aufschubpräsenzdienst der Beginn des Ausbildungsdienstes
+    (§ 52), sonst `none` für andere Wehrdienste.
     @key 20001214/p49b/t1/satz1 -/
 def vorsorgebeitrag (stichtag : Datum) (ausbildungsdienstSeit : Option Datum) (b : Vorsorgebasis) : Option Nat :=
   ab seit2021 stichtag (match ausbildungsdienstSeit with
@@ -254,8 +259,9 @@ inductive Pflichtverletzung where
   | keine
   deriving DecidableEq, Repr
 
-/-- § 50: Höchststrafe (Cent) einer Verwaltungsübertretung; `0` bei keiner Verletzung, `none` (‚keine Verwaltungsübertretung
-    nach § 50‘) bei einem gerichtlich strafbaren Tatbestand oder offener Frage danach, ebenso vor dem 1. 1. 2014.
+/-- § 50: Höchststrafe (Cent) einer Verwaltungsübertretung. `some 0`, wenn keine Pflicht verletzt ist oder die Tat gerichtlich
+    strafbar ist (dann ist es keine Verwaltungsübertretung nach § 50); `none`, wenn das offen ist oder der Stichtag vor dem
+    1. 1. 2014 liegt.
     @key 20001214/p50/t1 -/
 def hoechststrafe (stichtag : Datum) (v : Pflichtverletzung) (gerichtlichStrafbar : Wertung) : Option Nat :=
   if le seit2014 stichtag then
