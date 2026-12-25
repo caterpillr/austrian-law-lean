@@ -116,3 +116,11 @@ Verzugszinsen ab dem 43. Tag, § 67 Abs 3 SKAG, Vorauszahlungsgrenzen, Strafbetr
 | 11 | Behoben: Übergangsfälle 2024 ergeben `offen`. |
 | 12 | Parameter `_verstoss` und `verstoss_unerheblich` gestrichen. |
 | 13 | Länder in den Fragen, `entgegenGesetz`, Einspruch vor Zustellung `offen`, Anordnung nur für Bilder sicher, `@key` § 68, Hinweis zur § 56-Fassung. |
+
+## Nachtrag: Schlussprüfung
+
+* **Klasse 2, behoben (`SKAG.Betrieb.aufnahmeRegel`):** § 54 Abs 2 Satz 3 SKAG und § 67 Abs 2 Satz 2 StKAG verlangen, bei der Aufnahme auf Zweck
+  und Umfang der Anstalt Bedacht zu nehmen; das Modell sagte für Sozialversicherte ohne diese Einschränkung `muss`. Neue Eingabe
+  `zweckOderUmfangEntgegen`; steht etwas entgegen oder ist es ungeklärt, ist das Ergebnis `offen` (`aufnahme_zweck_umfang`). Frage angepasst.
+* **Klasse 4, behoben:** Im Zitat des § 36 Abs 7 StKAG fehlten die Gliederungsbuchstaben a und b; eine Frage zu Röntgenbildern war sprachlich falsch.
+* Rechtsprechung zu § 54 SKAG und §§ 67, 87 StKAG nachgefragt (RIS, 25. 12. 2026): ohne Treffer.

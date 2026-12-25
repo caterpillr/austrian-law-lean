@@ -39,7 +39,7 @@ abgelehnt werden“.
 ## Rechtsprechung
 
 Keine Entscheidung zu § 16 StKAG gefunden (RIS am 25. Dezember 2026): Abfrage nach der Norm ‚StKAG § 16‘ (Justiz, VwGH, LVwG)
-ohne Treffer.
+ohne Treffer; ebenso ‚§ 67‘ und ‚§ 87‘.
 
 ## Befunde
 
@@ -50,7 +50,9 @@ ohne Treffer.
 rechtzeitig. (2) ‚Mindestens drei Monate vor Ablauf‘ heißt: Antragstag plus drei Monate liegt nicht nach dem Ablauftag; ob sich
 ein auf einen freien Tag fallender letzter Antragstag verschiebt, sagt der Text nicht, das Modell rechnet den rechnerischen Tag und
 gibt danach bis zum nächsten Werktag `offen`. Am Monatsende (Ablauf 28. Februar, Antrag am 29. November) gehen Vorwärts- und
-Rückwärtsrechnung auseinander, dort ebenfalls `offen`. (3) § 87 gilt für die allgemeine Gebührenklasse.
+Rückwärtsrechnung auseinander, dort ebenfalls `offen`. (3) § 87 gilt für die allgemeine Gebührenklasse. (4) „Bei der
+Aufnahme ist auf den Zweck der Krankenanstalt und auf den Umfang der Anstaltseinrichtungen Bedacht zu nehmen.“ (§ 67 Abs 2 Satz 2) Steht das
+entgegen, bleibt die Pflicht nach § 87 `offen` (wie in `SKAG/Betrieb.lean`).
 
 ## Geltungsbeginn
 
@@ -186,9 +188,10 @@ def aufnahme (stichtag : Datum) (oeffentlich : Bool) (p : Person) : Aufnahme :=
   if Datum.lt stichtag ⟨2018, 1, 9⟩ then .offen else aufnahmeRegel oeffentlich p
 
 theorem aufnahme_faelle_stmk :
-    aufnahme ⟨2026, 1, 7⟩ true ⟨.ja, false, .nein, true, .nein⟩ = .muss ∧
-      aufnahme ⟨2026, 1, 7⟩ false ⟨.nein, false, .nein, true, .nein⟩ = .darfNicht ∧
-      aufnahme ⟨2018, 1, 8⟩ true ⟨.ja, false, .ja, true, .nein⟩ = .offen := by
+    aufnahme ⟨2026, 1, 7⟩ true ⟨.ja, false, .nein, true, .nein, .nein⟩ = .muss ∧
+      aufnahme ⟨2026, 1, 7⟩ false ⟨.nein, false, .nein, true, .nein, .nein⟩ = .darfNicht ∧
+      aufnahme ⟨2026, 1, 7⟩ true ⟨.ja, false, .nein, true, .nein, .ja⟩ = .offen ∧
+      aufnahme ⟨2018, 1, 8⟩ true ⟨.ja, false, .ja, true, .nein, .nein⟩ = .offen := by
   decide +kernel
 
 /-! ## Strafen (§ 115) -/

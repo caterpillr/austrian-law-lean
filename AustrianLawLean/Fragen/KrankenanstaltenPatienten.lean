@@ -33,7 +33,7 @@ aus März 2014 abgelaufen. -/
 theorem ambulant_nach_zehn_jahren :
     SKAG.Patient.mindestfristAbgelaufen .ambulant ⟨2014, 3, 10⟩ ⟨2024, 4, 10⟩ = .ja := by decide +kernel
 
-/-- Frage: Darf ein Salzburger Spital ein Röntgenbild, das sich dreißig Jahre lang verlässlich lesen lässt, nach elf Jahren vernichtet werden?
+/-- Frage: Darf ein Salzburger Spital ein Röntgenbild, das dreißig Jahre lang verlässlich lesbar bleibt, nach elf Jahren vernichten?
 
 Offen. In Salzburg (§ 35 Abs 8 SKAG) lässt der Satz nicht eindeutig erkennen, ob die kürzere Frist für haltbare Bilder gilt. -/
 theorem roentgen_haltbar_offen :
@@ -94,11 +94,12 @@ theorem bestritten_nicht_verwaltungsweg :
     SKAG.Gebuehren.vollstreckung ⟨2026, 3, 9⟩ true true = .einzustellen := by decide +kernel
 
 /-- Frage: Muss ein öffentliches Spital in Salzburg oder der Steiermark jemanden aufnehmen, der gesetzlich (sozial)
-krankenversichert ist, Spitalspflege braucht, nicht unabweisbar ist und in Österreich wohnt?
+krankenversichert ist, Spitalspflege braucht, kein Notfall (nicht unabweisbar) ist und in Österreich wohnt, wenn es für die Behandlung
+eingerichtet ist und Platz hat?
 
-Ja (§ 54 Abs 2 SKAG, § 87 StKAG). Eine private Versicherung allein genügt dafür nicht. -/
+Ja (§ 54 Abs 2 SKAG, §§ 67 und 87 StKAG). Fehlen Platz oder Einrichtung, bleibt es im Modell offen; Unabweisbare sind immer aufzunehmen. Eine private Versicherung allein genügt dafür nicht. -/
 theorem sozialversichert_aufnehmen :
-    SKAG.Betrieb.aufnahme ⟨2026, 3, 9⟩ true ⟨.ja, false, .nein, true, .nein⟩ = .muss ∧
-      StKAG.Betrieb.aufnahme ⟨2026, 3, 9⟩ true ⟨.ja, false, .nein, true, .nein⟩ = .muss := by decide +kernel
+    SKAG.Betrieb.aufnahme ⟨2026, 3, 9⟩ true ⟨.ja, false, .nein, true, .nein, .nein⟩ = .muss ∧
+      StKAG.Betrieb.aufnahme ⟨2026, 3, 9⟩ true ⟨.ja, false, .nein, true, .nein, .nein⟩ = .muss := by decide +kernel
 
 end AustrianLawLean.Fragen.KrankenanstaltenPatienten

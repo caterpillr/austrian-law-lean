@@ -29,8 +29,8 @@ Fassung: RIS, geltende Fassung am 25. Dezember 2026 (Gesetzesnummer 20000045): �
 
 ## Rechtsprechung
 
-Keine Entscheidung zu §§ 54 und 93 SKAG abgefragt und gefunden (RIS am 25. Dezember 2026: Norm ‚SKAG § 56‘ und ‚§ 67‘ ohne
-Treffer; die Aufnahme- und Strafnormen sind nicht eigens abgefragt).
+Keine Entscheidung zu § 54 SKAG gefunden (RIS am 25. Dezember 2026: Norm ‚SKAG § 54‘ bei Justiz, VwGH und Landesverwaltungsgerichten
+ohne Treffer). § 93 ist nicht eigens abgefragt.
 
 ## Befunde
 
@@ -41,7 +41,9 @@ Treffer; die Aufnahme- und Strafnormen sind nicht eigens abgefragt).
 **Annahmen (Lesarten):** (1) ‚Unabweisbar‘ und ‚anstaltsbedürftig‘ sind Wertungen. (2) Wer auf Grund besonderer Vorschriften von einer Behörde eingewiesen wird, ist einem Unabweisbaren gleichzuhalten
 (§ 54 Abs 5); der Aufrufer gibt ihn als unabweisbar an. (3) Die Aufnahmepflicht für
 Sozialversicherte ist sicher nur für anstaltsbedürftige Personen; wer nur einen operativen Eingriff will, ‚kann‘ aufgenommen
-werden (§ 54 Abs 2 Satz 2), ob die Pflicht auch ihn erfasst, bleibt `offen`.
+werden (§ 54 Abs 2 Satz 2), ob die Pflicht auch ihn erfasst, bleibt `offen`. (4) „Bei der Aufnahme ist auf den Zweck der Krankenanstalt und auf
+den Umfang der Anstaltseinrichtung Bedacht zu nehmen.“ (§ 54 Abs 2 Satz 3) Steht das der Aufnahme entgegen (falsches Fach, kein Platz),
+sagt das Gesetz nicht, ob die Pflicht gegenüber Sozialversicherten weicht: `offen`. Unabweisbare sind trotzdem aufzunehmen.
 
 ## Geltungsbeginn
 
@@ -91,6 +93,9 @@ structure Person where
   eine Verordnung nach § 54 Abs 7, die nicht erhoben ist: dann `offen`; § 82
   Abs 1 StKAG: Versorgungsauftrag oder fehlende Sicherstellung der Gebühren). `nein` bei Wohnsitz in Österreich. -/
   ablehnbarOhneWohnsitz : Wertung
+  /-- Zweck der Krankenanstalt oder Umfang ihrer Einrichtungen stehen der Aufnahme entgegen (§ 54 Abs 2 Satz 3 SKAG, § 67 Abs 2 Satz 2
+  StKAG). -/
+  zweckOderUmfangEntgegen : Wertung
 
 /-- Die Grundregel des § 54 Abs 2 ohne Stichtag (`StKAG` §§ 67 und 87 sagen in diesen Punkten dasselbe). -/
 def aufnahmeRegel (oeffentlich : Bool) (p : Person) : Aufnahme :=
@@ -102,7 +107,7 @@ def aufnahmeRegel (oeffentlich : Bool) (p : Person) : Aufnahme :=
     | .ja =>
       if oeffentlich && p.sozialversichert then
         match p.ablehnbarOhneWohnsitz with
-        | .nein => if p.anstaltsbeduerftig == .ja then .muss else .offen
+        | .nein => if p.anstaltsbeduerftig == .ja && p.zweckOderUmfangEntgegen == .nein then .muss else .offen
         | .ja => if u == .nein then .darf else .offen
         | .offen => .offen
       else if u == .nein then .darf else .offen
@@ -113,22 +118,30 @@ def aufnahmeRegel (oeffentlich : Bool) (p : Person) : Aufnahme :=
 def aufnahme (stichtag : Datum) (oeffentlich : Bool) (p : Person) : Aufnahme :=
   if Datum.lt stichtag ⟨2019, 12, 1⟩ then .offen else aufnahmeRegel oeffentlich p
 
-theorem unabweisbar_muss (s : Datum) (h : Datum.lt s ⟨2019, 12, 1⟩ = false) (o : Bool) (b : Wertung) (e v : Bool) (w : Wertung) :
-    aufnahme s o ⟨b, e, .ja, v, w⟩ = .muss := by
+theorem unabweisbar_muss (s : Datum) (h : Datum.lt s ⟨2019, 12, 1⟩ = false) (o : Bool) (b : Wertung) (e v : Bool) (w z : Wertung) :
+    aufnahme s o ⟨b, e, .ja, v, w, z⟩ = .muss := by
   simp [aufnahme, aufnahmeRegel, h]
 
 theorem aufnahmepflicht_sozialversichert :
-    aufnahme ⟨2026, 1, 7⟩ true ⟨.ja, false, .nein, true, .nein⟩ = .muss ∧
-      aufnahme ⟨2026, 1, 7⟩ false ⟨.ja, false, .nein, true, .nein⟩ = .darf := by
+    aufnahme ⟨2026, 1, 7⟩ true ⟨.ja, false, .nein, true, .nein, .nein⟩ = .muss ∧
+      aufnahme ⟨2026, 1, 7⟩ false ⟨.ja, false, .nein, true, .nein, .nein⟩ = .darf := by
+  decide +kernel
+
+/-- Stehen Zweck oder Umfang der Anstalt entgegen oder ist das nicht geklärt, bleibt die Pflicht gegenüber Sozialversicherten `offen`;
+bei Unabweisbaren ändert es nichts. -/
+theorem aufnahme_zweck_umfang :
+    aufnahme ⟨2026, 1, 7⟩ true ⟨.ja, false, .nein, true, .nein, .ja⟩ = .offen ∧
+      aufnahme ⟨2026, 1, 7⟩ true ⟨.ja, false, .nein, true, .nein, .offen⟩ = .offen ∧
+      aufnahme ⟨2026, 1, 7⟩ true ⟨.ja, false, .ja, true, .nein, .ja⟩ = .muss := by
   decide +kernel
 
 theorem aufnahme_faelle_sbg :
-    aufnahme ⟨2026, 1, 7⟩ true ⟨.nein, false, .nein, true, .nein⟩ = .darfNicht ∧
-      aufnahme ⟨2026, 1, 7⟩ true ⟨.nein, true, .nein, false, .nein⟩ = .darf ∧
-      aufnahme ⟨2026, 1, 7⟩ true ⟨.nein, true, .nein, true, .nein⟩ = .offen ∧
-      aufnahme ⟨2026, 1, 7⟩ true ⟨.offen, false, .nein, true, .nein⟩ = .offen ∧
-      aufnahme ⟨2026, 1, 7⟩ false ⟨.ja, false, .offen, true, .nein⟩ = .offen ∧
-      aufnahme ⟨2019, 11, 30⟩ true ⟨.ja, false, .ja, true, .nein⟩ = .offen := by
+    aufnahme ⟨2026, 1, 7⟩ true ⟨.nein, false, .nein, true, .nein, .nein⟩ = .darfNicht ∧
+      aufnahme ⟨2026, 1, 7⟩ true ⟨.nein, true, .nein, false, .nein, .nein⟩ = .darf ∧
+      aufnahme ⟨2026, 1, 7⟩ true ⟨.nein, true, .nein, true, .nein, .nein⟩ = .offen ∧
+      aufnahme ⟨2026, 1, 7⟩ true ⟨.offen, false, .nein, true, .nein, .nein⟩ = .offen ∧
+      aufnahme ⟨2026, 1, 7⟩ false ⟨.ja, false, .offen, true, .nein, .nein⟩ = .offen ∧
+      aufnahme ⟨2019, 11, 30⟩ true ⟨.ja, false, .ja, true, .nein, .nein⟩ = .offen := by
   decide +kernel
 
 /-! ## Strafrahmen (§ 93) -/
@@ -166,8 +179,8 @@ theorem strafrahmen_faelle_sbg :
       strafrahmen ⟨2001, 12, 31⟩ true false = .nichtModelliert := by
   decide +kernel
 
-example : aufnahme ⟨2026, 1, 7⟩ false ⟨.nein, false, .ja, false, .nein⟩ = .muss :=
-  unabweisbar_muss _ (by decide +kernel) _ _ _ _ _
+example : aufnahme ⟨2026, 1, 7⟩ false ⟨.nein, false, .ja, false, .nein, .nein⟩ = .muss :=
+  unabweisbar_muss _ (by decide +kernel) _ _ _ _ _ _
 example : strafrahmen ⟨2026, 1, 7⟩ true true = strafrahmen ⟨2026, 1, 7⟩ true false := abs1_ohne_subsidiaritaet _ _ _
 
 end AustrianLawLean.SKAG.Betrieb

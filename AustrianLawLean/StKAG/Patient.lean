@@ -9,7 +9,7 @@ Fassung: RIS, geltende Fassung am 25. Dezember 2026 (Gesetzesnummer 20000106): �
 § 68 (`LST40001667`, ab 7. Dezember 2012), § 70 (`LST40025324`, ab 1. Jänner 2020), § 71 (`LST40019886`, ab 26. April 2016).
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-* **§ 36 Abs 7:** „dies grundsätzlich für die Dauer der Behandlung und nach deren Abschluss für mindestens 30 Jahre, bei
+* **§ 36 Abs 7:** „dies a) grundsätzlich für die Dauer der Behandlung und nach deren Abschluss für mindestens 30 Jahre, b) bei
   Röntgenbildern, Videoaufnahmen und anderen Bestandteilen von Krankengeschichten, deren Beweiskraft nicht 30 Jahre hindurch
   gegeben ist, für mindestens zehn Jahre, falls nicht die ärztliche Leitung der Krankenanstalt aus besonderen Gründen für den
   Einzelfall eine längere Aufbewahrung anordnet“
