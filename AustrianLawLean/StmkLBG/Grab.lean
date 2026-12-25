@@ -1,0 +1,330 @@
+import AustrianLawLean.BgldLBG.Grab
+
+/-!
+# Steiermärkisches Leichenbestattungsgesetz 2010: Gräber, Urnen, Enterdigung und Bestattungsanlagen (StLBG)
+
+Keine Rechtsauskunft. Siehe README.
+
+Quelle: RIS, Steiermärkisches Leichenbestattungsgesetz 2010, LGBl. Nr. 78/2010, Gesetzesnummer 20000024, Fassung vom
+25. Dezember 2026, CC BY 4.0. § 16 (`LST40000217`), § 21 (`LST40000222`), § 24 (`LST40000225`), § 29 (`LST40000230`), § 30
+(`LST40000231`), § 32 (`LST40000233`), § 33 (`LST40014881`), § 35 (`LST40035727`; Vorfassung `LST40014883`), § 38
+(`LST40000239`), § 41 (`LST40035729`; Vorfassung `LST40000242`).
+
+**§ 21 Abs 1** Satz 2: „Im Falle der Beerdigung hat die Erddeckung mindestens 1,20 m, bei einem Tiefgrab mindestens 1,80 m,
+jeweils ohne Grabhügel zu betragen.“ Abs 3 (Auszug): „Außerhalb von Friedhöfen dürfen Leichen nur ausnahmsweise beigesetzt
+werden, wenn eine von der Bezirksverwaltungsbehörde bewilligte Begräbnisstätte vorhanden ist. Diese Bewilligung kann nur
+erteilt werden, wenn die Pietät gewahrt wird, gesundheitliche Gefährdungen sowie nachteilige optische Auswirkungen auf
+Nachbargrundstücke ausgeschlossen sind und öffentliche Interessen nicht entgegenstehen.“
+
+**§ 24 Abs 1** Satz 3 und 4: „Das Vermischen der Aschenreste mehrerer eingeäscherter Leichen ist verboten. Dieses Verbot
+gilt nicht bei einer Sammelbestattung nach § 16 Abs. 2.“ Abs 3 (Auszug): „Mit Bewilligung der Gemeinde des Ortes, an dem die
+Urne beigesetzt bzw. verwahrt werden soll, können die Aschenreste (Urne) auch außerhalb eines Friedhofes, eines Urnenhaines
+oder einer Urnenhalle beigesetzt bzw. verwahrt werden. Diese Bewilligung ist zu erteilen, wenn mit Sicherheit erwartet
+werden kann, dass sie nicht missbraucht wird und die beabsichtigte Beisetzungs- bzw. Verwahrungsart nicht gegen Anstand und
+gute Sitten verstößt.“ Abs 5: „Das Vergraben oder Verstreuen der Asche von Verstorbenen ist nur in dafür genehmigten
+Bestattungsanlagen zulässig“.
+
+**§ 29:** Abs 1: „Die Enterdigung einer bereits beigesetzten Leiche zum Zwecke der Umbettung oder Überführung bedarf einer
+Bewilligung der für den Friedhof zuständigen Gemeinde, auf welchem die Leiche bestattet ist; ausgenommen hievon sind
+behördlich angeordnete Enterdigungen.“ Abs 2 Satz 1: „Die Gemeinde darf die Enterdigung einer Leiche nur bewilligen, wenn
+sanitätspolizeiliche Bedenken nicht entgegenstehen.“ **§ 30:** „Enterdigungen dürfen nur von Bestattungsunternehmen
+vorgenommen werden. Grabarbeiten bis zum Sarg dürfen durch vom Rechtsträger beauftragte Personen durchgeführt werden.“
+
+**§ 32 Abs 2:** „Die Gemeinde ist zur Errichtung und zum Betrieb eines Friedhofes verpflichtet, wenn für das Gemeindegebiet
+nicht bereits durch andere Träger oder durch eine Nachbargemeinde ein Friedhof zur Verfügung gestellt ist, auf dem für die
+Bestattung der im Gemeindegebiet Verstorbenen in ausreichendem Maße Vorsorge getroffen ist.“ **§ 33 Abs 6:** Die Übertragung
+der Rechtsträgerschaft ist anzuzeigen; erlässt die Behörde „nicht binnen einer Frist von drei Monaten“ einen anderslautenden
+Bescheid, gilt die Weiterführung des Betriebs als genehmigt.
+
+**§ 35 Abs 1:** „Bestattungsanlagen sind regelmäßig, längstens jedoch in siebenjährigen Intervallen, von der
+Bezirksverwaltungsbehörde auf ihren bewilligungskonformen Betrieb zu überprüfen.“ Die Vorfassung sagte ‚dreijährigen‘.
+
+**§ 38 Abs 3:** „Bei Auflassung eines Friedhofes ist das Gräberverzeichnis samt Übersichtsplan vom Rechtsträger bzw.
+deren/dessen Rechtsnachfolger entweder selbst durch mindestens 30 Jahre weiter zu verwahren oder der örtlich zuständigen
+Bezirksverwaltungsbehörde zur Verwahrung zu übergeben.“
+
+**§ 41 Abs 1** Satz 1: „In Verfahren nach § 24 Abs. 3 und § 36 Abs. 1 gilt die Genehmigung eines Antrages von Gesetzes wegen
+als erteilt, wenn der Bescheid nicht innerhalb der Entscheidungsfrist von drei Monaten erlassen wurde.“ Die Vorfassung
+nannte zusätzlich § 40 Abs 4. Abs 2: einmalige angemessene Verlängerung, mitzuteilen vor Ablauf. Abs 3: die Frist beginnt
+erst mit Einlangen eines mängelfreien Antrags. Abs 4: jede Partei kann binnen vier Wochen nach Zustellung der Bestätigung
+einen Bescheid begehren.
+
+## Geltungsbeginn
+
+Das Gesetz gilt laut § 46 seit 17. September 2010. § 35 in der Fassung mit sieben Jahren und § 41 in der heutigen Fassung
+gelten seit 27. Februar 2026 (§ 46a Abs 5); die Vorfassung des § 35 mit drei Jahren war am 1. Juni 2025 in Kraft (LGBl.
+Nr. 87/2013, seit 1. Jänner 2014). Jede Funktion sagt für Tage davor nichts (`none`); § 33 Abs 6 lautete schon in der
+Stammfassung gleich.
+
+## Rechnung (Lesarten)
+
+* Enterdigung aus anderem Zweck als Umbettung oder Überführung (§ 29 Abs 1 nennt nur diese): `nichtGeregelt`. § 17 Abs 1
+  ist nach Abs 2 Satz 2 sinngemäß anzuwenden (wer bestimmt, siehe `StmkLBG/Angehoerige.lean`), hier nicht gerechnet.
+* § 21 Abs 3: „kann nur erteilt werden, wenn“ nennt notwendige Bedingungen; sind sie erfüllt, sagt das Modell nur
+  `moeglich`.
+* § 24 Abs 3: „ist zu erteilen, wenn“: sind beide Bedingungen erfüllt, ist zu erteilen; sonst sagt das Modell nur, dass
+  dieser Anspruch nicht besteht.
+* Fristende: Ob es nach § 33 Abs 2 AVG auf den nächsten Werktag rückt, sagt das Gesetz nicht (`offen` dazwischen,
+  `BgldLBG.Grab.nachFristende`).
+* § 35: War bei einer letzten Prüfung vor dem 27. Februar 2026 die dreijährige Frist schon vor diesem Tag abgelaufen, sagt
+  das Modell `offen` (keine Übergangsregel).
+* § 41: Für Anträge zur Aufbahrungshalle (§ 40 Abs 4) vor dem 27. Februar 2026, deren Frist erst danach abläuft, sagt das
+  Modell `offen`: § 45 Abs 2 regelt nur den Übergang von 2010.
+
+## Rechtsprechung
+
+Keine Entscheidung zu diesen Bestimmungen gefunden: Abfragen am 25. Dezember 2026 bei Vwgh, Lvwg, Vfgh und Justiz nach
+‚Leichenbestattungsgesetz Steiermark‘ (Treffer nur zum Tiroler Gemeindesanitätsdienstgesetz).
+
+## Befunde
+
+* **Von drei auf sieben Jahre (`pruefintervall_verlaengert`):** Seit 27. Februar 2026 muss eine Bestattungsanlage nur mehr
+  längstens alle sieben statt alle drei Jahre geprüft werden.
+* **Aufbahrungshalle ohne Genehmigungsfiktion (`halle_seit_2026_keine_fiktion`):** Für die Aufbahrungshalle gibt es seit
+  27. Februar 2026 kein Genehmigungsverfahren mehr, nur die Anzeige (§ 40 Abs 4).
+
+## Nicht modelliert
+
+* § 21 Abs 2, 4 und 5 (Totenbeschauschein vor der Beerdigung, Auflassung und Anzeige privater Begräbnisstätten), § 22
+  (Feuerbestattung), § 24 Abs 2 und 4, § 26 bis § 28 (Überführungsverfahren), § 31 (Überführung enterdigter Leichen).
+* § 32 Abs 1 und 3, § 33 Abs 1 bis 5 (Bewilligungsverfahren), § 34 (Enteignung), § 35 Abs 2 und 3 (Sperre), § 36 und § 37
+  (Friedhofsordnung), § 38 Abs 1 und 2, § 39, § 40, § 41 Abs 3 bis 5 im Übrigen.
+* Ein Benützungsrecht an Gräbern mit fester Dauer regelt das StLBG nicht selbst; es verweist auf die Friedhofsordnung (§ 36 Abs 3).
+-/
+
+-- Modultabelle: §§ 16, 21, 24, 29, 30, 32, 33, 35, 38, 41 StLBG (Steiermark) | `pruefintervall_verlaengert`, `halle_seit_2026_keine_fiktion`, `erddeckung_grenzen`
+
+namespace AustrianLawLean.StmkLBG.Grab
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.BgldLBG.Grab (nachFristende)
+
+/-- Inkrafttreten des Gesetzes (§ 46). -/
+def inKraft : Datum := ⟨2010, 9, 17⟩
+
+/-- Inkrafttreten der Fassung LGBl. Nr. 87/2013. -/
+def inKraft2014 : Datum := ⟨2014, 1, 1⟩
+
+/-- Inkrafttreten der Änderungen durch LGBl. Nr. 19/2026 (§ 46a Abs 5). -/
+def inKraft2026 : Datum := ⟨2026, 2, 27⟩
+
+/-- Ergebnis nur für Tage ab `beginn`. -/
+def ab {α : Type} (beginn stichtag : Datum) (f : α) : Option α :=
+  if Datum.le beginn stichtag then some f else none
+
+/-! ## § 21: Beerdigung -/
+
+/-- § 21 Abs 1 Satz 2: Erddeckung in Zentimetern ohne Grabhügel. -/
+def erddeckungGenuegt (stichtag : Datum) (tiefgrab : Bool) (zentimeter : Nat) : Option Bool :=
+  ab inKraft stichtag (decide ((if tiefgrab then 180 else 120) ≤ zentimeter))
+
+/-- Ergebnis eines Antrags auf Bewilligung einer Begräbnisstätte außerhalb eines Friedhofs. -/
+inductive Privatstaette where
+  | zuVersagen
+  /-- Die notwendigen Bedingungen sind erfüllt; die Behörde „kann“ bewilligen. -/
+  | moeglich
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 21 Abs 3 Satz 2: Pietät, keine Gesundheitsgefahr, keine nachteiligen optischen Auswirkungen auf Nachbargrundstücke, keine
+entgegenstehenden öffentlichen Interessen. -/
+def privatstaette (stichtag : Datum) (pietaet gefahrAusgeschlossen optikAusgeschlossen interessenFrei : Wertung) :
+    Option Privatstaette :=
+  ab inKraft stichtag <|
+    match Wertung.und pietaet (Wertung.und gefahrAusgeschlossen (Wertung.und optikAusgeschlossen interessenFrei)) with
+    | .ja => .moeglich
+    | .nein => .zuVersagen
+    | .offen => .offen
+
+/-! ## § 24: Aschenreste -/
+
+/-- § 24 Abs 1 Satz 3 und 4: Dürfen die Aschenreste mehrerer Leichen vermischt werden? `sammelbestattung`: § 16 Abs 2. -/
+def vermischenZulaessig (stichtag : Datum) (sammelbestattung : Bool) : Option Bool :=
+  ab inKraft stichtag sammelbestattung
+
+/-- § 24 Abs 5: Vergraben oder Verstreuen der Asche nur in dafür genehmigten Bestattungsanlagen. -/
+def vergrabenVerstreuenZulaessig (stichtag : Datum) (genehmigteAnlage : Bool) : Option Bool :=
+  ab inKraft stichtag genehmigteAnlage
+
+/-- Ergebnis eines Antrags, die Urne außerhalb von Friedhof, Urnenhain oder Urnenhalle beizusetzen oder zu verwahren. -/
+inductive Urnenantrag where
+  | zuErteilen
+  | keinAnspruch
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 24 Abs 3 Satz 3: `keinMissbrauch`: mit Sicherheit zu erwarten; `anstandGewahrt`: nicht gegen Anstand und gute Sitten. -/
+def urneAusserhalb (stichtag : Datum) (keinMissbrauch anstandGewahrt : Wertung) : Option Urnenantrag :=
+  ab inKraft stichtag <|
+    match Wertung.und keinMissbrauch anstandGewahrt with
+    | .ja => .zuErteilen
+    | .nein => .keinAnspruch
+    | .offen => .offen
+
+/-! ## §§ 29 und 30: Enterdigung -/
+
+/-- Ergebnis zur Enterdigung. -/
+inductive Enterdigung where
+  /-- Behördlich angeordnet: keine Bewilligung der Gemeinde. -/
+  | behoerdlich
+  | zuVersagen
+  /-- Keine sanitätspolizeilichen Bedenken: die Gemeinde darf bewilligen. -/
+  | moeglich
+  | offen
+  /-- Anderer Zweck als Umbettung oder Überführung. -/
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
+/-- § 29 Abs 1 und 2. `bedenken`: sanitätspolizeiliche Bedenken (Wertung). -/
+def enterdigung (stichtag : Datum) (behoerdlich umbettungOderUeberfuehrung : Bool) (bedenken : Wertung) :
+    Option Enterdigung :=
+  ab inKraft stichtag <|
+    if behoerdlich then .behoerdlich
+    else if !umbettungOderUeberfuehrung then .nichtGeregelt
+    else match bedenken with
+      | .nein => .moeglich
+      | .ja => .zuVersagen
+      | .offen => .offen
+
+/-- § 30 Abs 1: Wer darf enterdigen? `grabarbeitenBisZumSarg`: nur Grabarbeiten, `beauftragt`: vom Rechtsträger beauftragt. -/
+def enterdigenDarf (stichtag : Datum) (bestattungsunternehmen grabarbeitenBisZumSarg beauftragt : Bool) : Option Bool :=
+  ab inKraft stichtag (bestattungsunternehmen || (grabarbeitenBisZumSarg && beauftragt))
+
+/-! ## § 32 und § 33: Träger und Betrieb -/
+
+/-- § 32 Abs 2: Muss die Gemeinde einen Friedhof errichten und betreiben? `anderweitigAusreichend`: ein anderer Träger oder die
+Nachbargemeinde stellt ausreichend einen Friedhof für das Gemeindegebiet zur Verfügung (Wertung). -/
+def gemeindeMussFriedhof (stichtag : Datum) (anderweitigAusreichend : Wertung) : Option Wertung :=
+  ab inKraft stichtag (Wertung.nicht anderweitigAusreichend)
+
+/-- § 33 Abs 6: Gilt die Weiterführung durch den neuen Rechtsträger als genehmigt? `andersBescheid`: die Behörde hat binnen drei
+Monaten ab der Anzeige einen anderslautenden Bescheid erlassen. -/
+def uebertragungGenehmigt (stichtag anzeige : Datum) (andersBescheid : Bool) : Option Wertung :=
+  ab inKraft stichtag
+    (if andersBescheid then .nein else nachFristende (anzeige.plusMonate 3) stichtag)
+
+/-! ## § 35: Überprüfung -/
+
+/-- § 35 Abs 1: Ist die Prüfung am Tag `naechste` nach der letzten am Tag `letzte` rechtzeitig? Sieben Jahre seit dem
+27. Februar 2026, davor drei Jahre. -/
+def pruefungRechtzeitig (letzte naechste : Datum) : Option Wertung :=
+  ab inKraft2014 naechste <|
+    if Datum.lt naechste inKraft2026 then Wertung.nicht (nachFristende (letzte.plusJahre 3) naechste)
+    else if Datum.lt (letzte.plusJahre 3) inKraft2026 && Datum.lt (letzte.plusJahre 3) naechste then .offen
+    else Wertung.nicht (nachFristende (letzte.plusJahre 7) naechste)
+
+/-! ## § 38 Abs 3 und § 41: Aufbewahrung und Genehmigungsfiktion -/
+
+/-- § 38 Abs 3: Endet die Verwahrungspflicht des Rechtsträgers am Tag `stichtag`? `uebergeben`: der Bezirksverwaltungsbehörde
+übergeben. -/
+def verwahrungEndet (stichtag auflassung : Datum) (uebergeben : Bool) : Option Wertung :=
+  ab inKraft stichtag (if uebergeben then .ja else nachFristende (auflassung.plusJahre 30) stichtag)
+
+/-- Die Verfahren, für die § 41 gilt (oder galt). -/
+inductive Verfahren where
+  /-- § 24 Abs 3: Urne außerhalb eines Friedhofs. -/
+  | urneAusserhalb
+  /-- § 36 Abs 1: Friedhofsordnung (nicht-kommunale Friedhöfe). -/
+  | friedhofsordnung
+  /-- § 40 Abs 4: Aufbahrungshalle (nur Vorfassung). -/
+  | aufbahrungshalle
+  deriving DecidableEq, Repr
+
+/-- § 41 Abs 1 bis 3: Gilt der Antrag am Tag `stichtag` als genehmigt? `antrag`: Einlangen des mängelfreien Antrags;
+`bescheid`: innerhalb der Frist wurde ein Bescheid erlassen; `verlaengertBis`: rechtzeitig mitgeteilte einmalige
+Verlängerung (Abs 2); `zustellbar`: Abgabestelle im Inland oder eine der Alternativen des Abs 1 Satz 2. -/
+def genehmigt (v : Verfahren) (stichtag antrag : Datum) (bescheid zustellbar : Bool) (verlaengertBis : Option Datum) :
+    Option Wertung :=
+  ab inKraft antrag <|
+    let ende := verlaengertBis.getD (antrag.plusMonate 3)
+    let lauf : Wertung := if bescheid || !zustellbar then .nein else nachFristende ende stichtag
+    match v with
+    | .aufbahrungshalle =>
+      if Datum.le inKraft2026 antrag then .nein
+      else if Datum.lt ende inKraft2026 then lauf
+      else Wertung.und lauf .offen
+    | _ => lauf
+
+/-- § 41 Abs 4: Bescheidbegehren binnen vier Wochen nach Zustellung der Bestätigung. -/
+def bescheidbegehrenRechtzeitig (zustellung begehren : Datum) : Option Wertung :=
+  ab inKraft zustellung
+    (Wertung.und (Wertung.ofBool (Datum.le zustellung begehren))
+      (Fristende.rechtzeitigMitOderOhneVerschiebung (zustellung.plusTage 28) begehren))
+
+/-! ## Sätze und Beispiele -/
+
+/-- § 21 Abs 1: 120 cm im Grab, 180 cm im Tiefgrab, jeweils an der Grenze. -/
+theorem erddeckung_grenzen :
+    erddeckungGenuegt ⟨2026, 12, 25⟩ false 119 = some false ∧ erddeckungGenuegt ⟨2026, 12, 25⟩ false 120 = some true ∧
+    erddeckungGenuegt ⟨2026, 12, 25⟩ true 179 = some false ∧ erddeckungGenuegt ⟨2026, 12, 25⟩ true 180 = some true := by decide
+
+/-- Ohne ausgeschlossene Gesundheitsgefahr wird die private Begräbnisstätte versagt. -/
+theorem gefahr_versagt_privatstaette (d : Datum) (p o i : Wertung) (h : Datum.le inKraft d = true) :
+    privatstaette d p .nein o i = some .zuVersagen := by
+  have e : Wertung.und p (Wertung.und .nein (Wertung.und o i)) = .nein := by
+    cases p <;> cases o <;> cases i <;> rfl
+  simp [privatstaette, ab, h, e]
+
+/-- Private Begräbnisstätte, Aschenreste und Urne. -/
+example : privatstaette ⟨2026, 3, 1⟩ .ja .ja .ja .ja = some .moeglich ∧
+    privatstaette ⟨2026, 3, 1⟩ .ja .ja .nein .ja = some .zuVersagen ∧
+    privatstaette ⟨2026, 3, 1⟩ .ja .offen .ja .ja = some .offen ∧
+    vermischenZulaessig ⟨2026, 3, 1⟩ false = some false ∧ vermischenZulaessig ⟨2026, 3, 1⟩ true = some true ∧
+    vergrabenVerstreuenZulaessig ⟨2026, 3, 1⟩ false = some false ∧ vergrabenVerstreuenZulaessig ⟨2026, 3, 1⟩ true = some true ∧
+    urneAusserhalb ⟨2026, 3, 1⟩ .ja .ja = some .zuErteilen ∧
+    urneAusserhalb ⟨2026, 3, 1⟩ .ja .nein = some .keinAnspruch ∧
+    urneAusserhalb ⟨2026, 3, 1⟩ .offen .ja = some .offen ∧
+    urneAusserhalb ⟨2010, 9, 16⟩ .ja .ja = none := by decide
+
+/-- § 29 und § 30. -/
+example : enterdigung ⟨2026, 3, 1⟩ false true .nein = some .moeglich ∧
+    enterdigung ⟨2026, 3, 1⟩ false true .ja = some .zuVersagen ∧
+    enterdigung ⟨2026, 3, 1⟩ false true .offen = some .offen ∧
+    enterdigung ⟨2026, 3, 1⟩ false false .nein = some .nichtGeregelt ∧
+    enterdigung ⟨2026, 3, 1⟩ true false .ja = some .behoerdlich ∧
+    enterdigenDarf ⟨2026, 3, 1⟩ false true true = some true ∧
+    enterdigenDarf ⟨2026, 3, 1⟩ false false true = some false ∧
+    gemeindeMussFriedhof ⟨2026, 3, 1⟩ .nein = some .ja ∧
+    gemeindeMussFriedhof ⟨2026, 3, 1⟩ .ja = some .nein := by decide
+
+/-- § 33 Abs 6: Anzeige am 2. März 2026, drei Monate bis 2. Juni 2026. -/
+example : uebertragungGenehmigt ⟨2026, 6, 2⟩ ⟨2026, 3, 2⟩ false = some .nein ∧
+    uebertragungGenehmigt ⟨2026, 6, 3⟩ ⟨2026, 3, 2⟩ false = some .ja ∧
+    uebertragungGenehmigt ⟨2026, 6, 3⟩ ⟨2026, 3, 2⟩ true = some .nein := by decide +kernel
+
+/-- § 35 Abs 1: Die Prüfung nach dem 3. Mai 2022: am 3. Mai 2025 noch rechtzeitig, am 4. Mai 2025 nicht; nach dem 27. Februar
+2026 ist die alte Frist schon abgelaufen (`offen`). Nach dem 1. März 2025 gelten sieben Jahre. -/
+theorem pruefintervall_verlaengert :
+    pruefungRechtzeitig ⟨2022, 5, 3⟩ ⟨2025, 5, 3⟩ = some .ja ∧
+    pruefungRechtzeitig ⟨2022, 5, 3⟩ ⟨2025, 5, 6⟩ = some .nein ∧
+    pruefungRechtzeitig ⟨2022, 5, 3⟩ ⟨2026, 3, 2⟩ = some .offen ∧
+    pruefungRechtzeitig ⟨2025, 3, 3⟩ ⟨2032, 3, 3⟩ = some .ja ∧
+    pruefungRechtzeitig ⟨2025, 3, 3⟩ ⟨2032, 3, 4⟩ = some .nein ∧
+    pruefungRechtzeitig ⟨2009, 3, 3⟩ ⟨2013, 3, 3⟩ = none := by decide +kernel
+
+/-- § 38 Abs 3: 30 Jahre oder Übergabe. -/
+example : verwahrungEndet ⟨2057, 1, 4⟩ ⟨2027, 1, 4⟩ false = some .nein ∧
+    verwahrungEndet ⟨2057, 1, 5⟩ ⟨2027, 1, 4⟩ false = some .ja ∧
+    verwahrungEndet ⟨2027, 1, 5⟩ ⟨2027, 1, 4⟩ true = some .ja := by decide +kernel
+
+/-- § 41: Antrag am 2. März 2026, drei Monate bis 2. Juni 2026. -/
+example : genehmigt .urneAusserhalb ⟨2026, 6, 2⟩ ⟨2026, 3, 2⟩ false true none = some .nein ∧
+    genehmigt .urneAusserhalb ⟨2026, 6, 3⟩ ⟨2026, 3, 2⟩ false true none = some .ja ∧
+    genehmigt .friedhofsordnung ⟨2026, 6, 3⟩ ⟨2026, 3, 2⟩ true true none = some .nein ∧
+    genehmigt .friedhofsordnung ⟨2026, 6, 3⟩ ⟨2026, 3, 2⟩ false false none = some .nein ∧
+    genehmigt .urneAusserhalb ⟨2026, 6, 3⟩ ⟨2026, 3, 2⟩ false true (some ⟨2026, 8, 3⟩) = some .nein ∧
+    genehmigt .aufbahrungshalle ⟨2025, 6, 4⟩ ⟨2025, 3, 3⟩ false true none = some .ja ∧
+    genehmigt .aufbahrungshalle ⟨2026, 3, 3⟩ ⟨2025, 12, 1⟩ false true none = some .offen ∧
+    genehmigt .urneAusserhalb ⟨2026, 6, 3⟩ ⟨2010, 9, 16⟩ false true none = none := by decide +kernel
+
+/-- § 41 Abs 1: Für Anträge zur Aufbahrungshalle seit dem 27. Februar 2026 gibt es keine Genehmigungsfiktion. -/
+theorem halle_seit_2026_keine_fiktion (s a : Datum) (b z : Bool) (v : Option Datum) (h : Datum.le inKraft2026 a = true)
+    (h' : Datum.le inKraft a = true) : genehmigt .aufbahrungshalle s a b z v = some .nein := by
+  simp [genehmigt, ab, h, h']
+
+/-- § 41 Abs 4: vier Wochen nach Zustellung am 2. März 2026 (30. März, Montag). -/
+example : bescheidbegehrenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = some .ja ∧
+    bescheidbegehrenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ = some .nein := by decide +kernel
+
+end AustrianLawLean.StmkLBG.Grab
