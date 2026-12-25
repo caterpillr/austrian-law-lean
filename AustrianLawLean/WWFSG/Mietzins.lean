@@ -85,7 +85,8 @@ Einkommen, Wohnbeihilfe und Widmung, nicht den Mietzins).
   §§ 62 ff die Mietzinsbildung für die Förderungsdauer bindend; § 64 Abs 2 gilt auch für eine durch Dachgeschossausbau neu
   geschaffene Wohnung. Der Rechtssatz betrifft das Verhältnis zum Wohnungsgemeinnützigkeitsgesetz.
 * **OGH RS0131182** (5 Ob 126/16i, ECLI:AT:OGH0002:2016:RS0131182): Die Einhebung eines Betrags für künftige Arbeiten nach
-  § 64 Abs 2 »setzt eine entsprechende Vereinbarung voraus«; deshalb ist `vereinbart` in `evbSanierungZulaessig` Pflichtfeld.
+  § 64 Abs 2 braucht eine Vereinbarung: »setzt die Einhebung eines Betrags zur Finanzierung künftiger Erhaltungs- und
+  Verbesserungsarbeiten eine entsprechende Vereinbarung voraus«; deshalb ist `vereinbart` in `evbSanierungZulaessig` Pflichtfeld.
 
 ## Befunde
 
@@ -184,7 +185,7 @@ structure Lage where
   /-- Die Förderung läuft noch (OGH RS0119201). -/
   inFoerderungsdauer : Bool
   /-- Gesamte Nutzfläche aller geförderten Wohnungen und Geschäftsräume in Hundertstel m² (§ 63 Abs 1 nennt einen Betrag
-      »von insgesamt«). -/
+      „von insgesamt“). -/
   gesamtflaeche : Nat
   /-- Nutzwert dieser Wohnung (§ 63 Abs 4 Satz 1, § 8 WEG 2002); bei aufrechten Bestandverhältnissen nach Satz 2 ihr Gewicht
       nach dem Aufteilungsschlüssel der Liegenschaft. -/

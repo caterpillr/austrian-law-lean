@@ -76,10 +76,10 @@ Treffer, ebenso `WohnhaussanierungsG Wr 1989 §13`; die Suchworte `WWFSG` bei Ju
 
 **Lesarten und Annahmen:** (1) *Lesart:* Die sechs Monate der Z 3 bis 5 werden nach § 902 Abs 2 ABGB gerechnet; endet die Frist
 an einem Samstag, Sonntag oder Feiertag, ist die Verschiebung offen. (2) *Lesart:* Bei Z 5 führt ein wichtiger Grund nicht schon
-zur Erstreckung (»möglich«): Das Ergebnis ist dann offen. (3) *Lesart:* Bei Abs 1 Z 5 macht die Zustimmung des Landes die
+zur Erstreckung („möglich“): Das Ergebnis ist dann offen. (3) *Lesart:* Bei Abs 1 Z 5 macht die Zustimmung des Landes die
 Umwandlung, Vereinigung und Trennung zulässig; ob sie auch wertmindernde Änderungen deckt, ist offen. (4) *Lesart:* Die
 Verzinsung nach Abs 4 rechnet das Modell nur für volle Jahre; für angebrochene Jahre sagt das Gesetz keine Zählweise. (5)
-*Lesart:* Ein am Tag des Eintritts des Einstellungsgrundes gezahlter Zuschuss ist nicht »nach Eintritt« ausbezahlt.
+*Lesart:* Ein am Tag des Eintritts des Einstellungsgrundes gezahlter Zuschuss ist nicht „nach Eintritt“ ausbezahlt.
 
 ## Nicht modelliert
 
