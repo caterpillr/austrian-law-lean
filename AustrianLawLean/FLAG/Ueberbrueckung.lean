@@ -35,7 +35,7 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "FamLAG 1967 §2 Abs1 litd" --geric
   dort genannte Berufsausbildung auch der positive Abschluss der Schulausbildung vorausgesetzt wird.
 * **VwGH Ra 2023/16/0125, 28. 8. 2025** (`ECLI:AT:VWGH:2025:RA2023160125.L03`): Endet ein Dienst während eines Monats, besteht der
   Anspruch für den ganzen Monat, in dem die Beendigung erfolgt ist.
-* **VwGH Ra 2025/16/0072** (`ECLI:AT:VWGH:2026:RA2025160072.L08`, Stammrechtssatz 2011/16/0057): lit e verlangt den tatsächlichen
+* **VwGH Ra 2025/16/0072, 19. 3. 2026** (`ECLI:AT:VWGH:2026:RA2025160072.L08`, Stammrechtssatz 2011/16/0057): lit e verlangt den tatsächlichen
   Beginn oder die tatsächliche Fortsetzung der Ausbildung.
 * **VwGH Ra 2024/16/0039, 28. 4. 2025** (`ECLI:AT:VWGH:2025:RA2024160039.L02`): Ob zum frühestmöglichen Zeitpunkt begonnen wird,
   ist nach dem Anspruchszeitraum zu prüfen (Betrachtung im Nachhinein). Ist der Beginn noch offen, ist das Ergebnis hier `offen`.

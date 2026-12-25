@@ -33,7 +33,7 @@ Sätze zum Nachweis über die Studieneingangsphase gelten nach § 55 Abs 27 lit 
 
 ## Rechtsprechung
 
-* **VwGH Ra 2023/16/0067** (`ECLI:AT:VWGH:2026:RA2023160067.L03`), Rechtssatz: »Eine Studienbehinderung bewirkt nur dann eine
+* **VwGH Ra 2023/16/0067, 21. 4. 2026** (`ECLI:AT:VWGH:2026:RA2023160067.L03`), Rechtssatz: »Eine Studienbehinderung bewirkt nur dann eine
   Verlängerung der Studienzeit, wenn die Studienbehinderung während der gesetzlich festgelegten Studiendauer, für die ein Anspruch auf
   Familienbeihilfe besteht, vorgelegen ist«.
 * **VwGH Ro 2023/16/0020, 1. 2. 2024** (`ECLI:AT:VWGH:2024:RO2023160020.J03`): Bachelor- und Masterstudium sind eigenständige
