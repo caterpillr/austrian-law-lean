@@ -31,7 +31,7 @@ open AustrianLawLean.TirGVBG.Entgeltfortzahlung in
 Dienstverhältnis endet. Endet es dann trotzdem am Ablauftag?
     **Antwort:** Nein, erst drei Monate nach der Verständigung. Läuft das Jahr am 29. Februar 2028 ab und kommt die Nachricht am
     10. Jänner 2028, endet es am 10. April 2028. Das gilt, wenn Sie dienstunfähig und nicht begünstigt behindert sind und keine
-    andere zumutbare Aufgabe möglich war. Sie dürfen auch nicht wieder antreten oder eine Verlängerung vereinbaren. -/
+    andere zumutbare Aufgabe möglich war. Treten Sie vorher den Dienst wieder an oder vereinbaren Sie eine Verlängerung, endet es nicht. -/
 theorem frage_tir_spaete_verstaendigung :
     endeAbs8 ⟨2028, 2, 29⟩ .krankheit false false .ja .nein (some ⟨2028, 1, 10⟩) .nichtBeguenstigt = .nachVerstaendigung ⟨2028, 4, 10⟩ := by
   decide +kernel
@@ -64,8 +64,8 @@ theorem frage_tir_austritt :
   decide
 
 open AustrianLawLean.TirGVBG.Ende in
-/-- **Frage:** Sie sind seit 2000 bei einer Tiroler Gemeinde und kündigen 2027 selbst. Heirat, Kind, Karenz, Teilzeit, Pension und Pensionsalter spielen keine Rolle. Bekommen Sie eine Abfertigung?
-    **Antwort:** Nein. Wer selbst kündigt, bekommt sie nur in diesen besonderen Fällen. -/
+/-- **Frage:** Sie sind seit 2000 bei einer Tiroler Gemeinde und kündigen 2027 selbst. Einen besonderen Anlass wie Heirat, Kind, Karenz, Teilzeit oder Pension gibt es nicht. Bekommen Sie eine Abfertigung?
+    **Antwort:** Nein. Wer selbst kündigt, bekommt sie nur bei einem solchen Anlass. -/
 theorem frage_tir_abfertigung_eigenkuendigung :
     abfertigungDemGrunde ⟨2027, 3, 31⟩ ⟨2000, 1, 1⟩ 326 .kuendigungDienstnehmer .nein .nein false false false = some .nein := by
   decide
