@@ -122,9 +122,10 @@ Zivilrecht gilt neben dem TNG weiter), keine Aussage des OGH zum TNG 2011.
 
 ## Nicht modelliert
 
-* § 2 Abs 1 Z 6 (akzessorische Verträge) nur als Begriff in `TNG/Ruecktritt.lean`; § 3 und § 4 (Werbung,
-  Verkaufsveranstaltungen), § 5 (Formblätter nach den Anhängen der Richtlinie), § 6 Abs 1 bis 3 und Abs 6 (Form und
-  Inhalt des Vertragsdokuments), § 7 (Vertragssprache) und § 17 (Fälle mit Drittstaatsrecht).
+* § 2 Abs 1 Z 6 (akzessorische Verträge) nur als Begriff in `TNG/Ruecktritt.lean`. Werbung und Verkaufsveranstaltungen
+  (§§ 3, 4) stehen in `TNG/Werbung.lean`, Vorabinformation, Vertragsform und Sprache (§§ 5 bis 7) in `TNG/Vertrag.lean`,
+  Fälle mit Drittstaatsrecht (§ 17) in `TNG/Drittstaat.lean`; der Inhalt der Formblätter (Anhänge der Richtlinie)
+  ist nicht modelliert.
 * Die Begriffe „Unternehmer“ und „Verbraucher“ (§ 1 KSchG; siehe `KSchG/Geltungsbereich.lean`), „wiederkehrend“ und
   „begrenzter Zeitraum“: Parameter.
 * Das TNG 1997 selbst (nur als Ergebnis von `fassung`).
