@@ -183,3 +183,46 @@ K1: 3. K2: 9. K3: 5. K4: 6.
 - K4-6 Salzburg: wer verdient, zählt nicht.
 
 **Urteil: ‚nicht reif‘.** Nach Behebung von K1-1 bis K1-3 und K2-1 bis K2-7 wäre die Seite reif; der Aufwand ist überschaubar.
+
+## Erledigung
+
+Jeder Befund wurde am Normtext nachgelesen (RIS, 25. Dezember 2026); alle 23 tragen, Abweichungen vom Vorschlag stehen dabei.
+
+| Befund | Erledigung |
+|---|---|
+| K1-1 | `VbgKJG.aufenthaltErlaubt` erfasst öffentliche Veranstaltungen (§ 12 gilt für allgemein zugängliche Orte, §§ 2 bis 4 und 15 nennen nichts anderes); Satz `veranstaltung_vorarlberg` umgekehrt, `vbg_veranstaltung_ausgehzeit` neu, Zelle und CORRECTIONS. |
+| K1-2 | `TJG.naechtigungVerboten`: unter 14 ohne Ausnahme; Sätze für 13, 14, 15, 16; Seite. Keine CORRECTIONS-Zeile: Die falsche Fassung war nie veröffentlicht. |
+| K1-3 | Zelle, Befunde-Seite, `Fragen.JugendschutzLaender` und ein Docstring in `Jugendschutz.Allaussagen` (dort als Zitat) berichtigt; CORRECTIONS. |
+| K2-1 | Zelle: für Kinder unter 14 ausnahmsweise und vorübergehend, mindestens zwei Jahre älter; `ausnahmeAufsichtFuerKind` genannt. |
+| K2-2 | Lesart gekennzeichnet; `Uebersicht.gasthaus` gibt in Kärnten bei triftigem Grund `none` (`gasthaus_kaernten_grund`). Bei Veranstaltungen bleibt die bisherige Lesart des Moduls (kein Grund). |
+| K2-3 | `SJG.filmErlaubt` (§ 28) mit Sätzen, Satz in der Einleitung und unter der Tabelle, Docstring und CORRECTIONS-Zeile zu den Eltern ergänzt. |
+| K2-4 | Satz: Offen heißt nicht erlaubt. |
+| K2-5 | Spaltenkopf mit Mischgetränken und Alkopops. |
+| K2-6 | Satz vor der ersten Tabelle, dazu: an Wochenenden und in den Ferien keine anderen Zeiten (in den neun Gesamtfassungen kein Treffer zu Sonntag, Feiertag, Ferien, Samstag bei den Ausgehzeiten). |
+| K2-7 | Einleitung sagt, wo 5 Uhr eine Annahme ist (Tirol Gasthaus und Veranstaltung, Salzburg Kino und Theater). |
+| K2-8 | „Im Zweifel müssen Sie Ihr Alter nachweisen“, Vermutung in Kärnten. |
+| K2-9 | Altersgrenzen-Seite (nur diese Stelle, Test), Docstrings in `Altersgrenzen.Uebersicht.rauchen_ab` und `TNRSG.Jugendliche`, Befunde-Seite; CORRECTIONS. |
+| K3-1 | Test bindet die Spalten Begleitung, „Allein länger draußen“, Gasthaus und Veranstaltungen an Listen und jeden Satz mit Zahl; keine weitere Ziffer außerhalb. |
+| K3-2 | `VbgKJG.jugendleitungZaehlt` mit Veranstaltung und Ausbildung (`none`: unbekannt); `istAufsichtsperson` nennt die Annahme. |
+| K3-3 | `VbgKJG.uebertretung16` mit ärztlicher Verschreibung und Testkauf. |
+| K3-4 | `SJG.aufenthaltErlaubtW` und `TJG.aufenthaltErlaubtW` werten `behoerdlichBeschraenkt` für unter 18-Jährige wie Wien; § 25 Abs 2 S.JG unter „Nicht modelliert“. |
+| K3-5 | `SJG.filmErlaubt`, `OoeJSchG.begleitungMitErklaerung`, `StJG.aufenthaltErlaubtMitAusnahmen`; Promillegrenze verlinkt. |
+| K4-1 bis K4-6 | `FRAGEN_GRUPPE`, Docstring, „Mit 16 und 17“, Tanzveranstaltungen, Tirol begleitet ohne Uhrzeit, Salzburg „nicht daran verdienen“, „Betraute“ in Alltagssprache. |
+| Fehlendes 3 | Satz zur Weitergabe durch Ältere. |
+| Fehlendes 4 | Ein Satz mit Link; im Tiroler Gesetz keine solche Regel gefunden. |
+| Fehlendes 5 | Glücksspiel weggelassen, kein Modul. |
+
+**Dasselbe Muster wie K1-1 in den anderen Ländern** (liefert eine Veranstaltung oder ein Gasthaus nur deshalb „erlaubt“, weil `allgemeinZugaenglich` falsch ist?):
+Burgenland, Kärnten, Niederösterreich, Oberösterreich, Steiermark, Wien: nein, die Module prüfen Veranstaltungen mit. Salzburg: nein, § 33 S.JG greift
+(außerhalb der Zeiten allein `none`). Tirol: nein, § 14 TJG greift. Vorarlberg: ja, behoben. Gasthäuser sind in allen Ländern `Ort.strasse` (allgemein
+zugänglich) oder eigene Funktionen.
+
+**Offen:** Burgenland, Kärnten, Niederösterreich, Steiermark und Vorarlberg werten `behoerdlichBeschraenkt` weiterhin nicht (nicht Teil der Befunde);
+Ausschlüsse nach § 15 Vbg. KJG sind nicht modelliert. `SJG.istAufsichtsperson` prüft das wirtschaftliche Eigeninteresse nicht (nur auf der Seite
+genannt). Keine Entscheidungen abgerufen.
+
+**Mutation der geänderten und neuen Definitionen** (`-j 1`, gültig/getötet): `VbgKJG.Querschnitt` 21/21, `VbgKJG.Uebertretung` 8/8, `TJG.Aufenthalt`
+23/23, `SJG.Aufenthalt` alle getötet (nach neuen Sätzen zu Altersstufen, Uhrzeitbeginn und Alleinsein), `StJG.Querschnitt` 13/13,
+`Jugendschutz.Uebersicht` 23/19, `OoeJSchG.Querschnitt` 14/10. Überlebende: in `Uebersicht.gasthaus` nur Felder der gedachten Begleitperson
+„Elternteil, 40“, die am Ergebnis nichts ändern; in `OoeJSchG.aufenthaltErlaubt` (unverändert, nur mitgelaufen) Ort, Bescheid und
+fehlende Begleitung, weil dessen Sätze teils in `QuerschnittAllaussagen` liegen.

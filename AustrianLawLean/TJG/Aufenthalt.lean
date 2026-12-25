@@ -104,6 +104,11 @@ theorem tirol_grenzfaelle_naechtigung :
     naechtigungVerboten 16 false false false = false := by
   decide
 
+/-- § 14 Abs 1: Ohne Begleitung endet es für Kinder um 23 Uhr. -/
+theorem tirol_allein_veranstaltung :
+    aufenthaltErlaubtW ⟨13, Ort.veranstaltung, Uhrzeit.um 23 30, none, false, false⟩ = some false := by
+  decide
+
 /-- § 14 Abs 3: Ein Ausschluss durch die Behörde gilt auch mit Aufsichtsperson; ab 18 und außerhalb einer Veranstaltung wirkt
     die Eingabe nicht. -/
 theorem tirol_behoerdlicher_ausschluss :

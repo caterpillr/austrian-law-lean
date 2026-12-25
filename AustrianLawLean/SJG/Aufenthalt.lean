@@ -127,7 +127,8 @@ theorem gasthaus_ab_16 : gasthausErlaubt 16 (Uhrzeit.um 3 0) false = true := by
 theorem salzburg_grenzfaelle_naechtigung :
     naechtigungVerboten 13 false .ja = .ja ∧ naechtigungVerboten 14 false .ja = .nein ∧
     naechtigungVerboten 14 false .nein = .ja ∧ naechtigungVerboten 14 false .offen = .offen ∧
-    naechtigungVerboten 13 true .nein = .nein := by
+    naechtigungVerboten 13 true .nein = .nein ∧ naechtigungVerboten 16 false .nein = .nein ∧
+    naechtigungVerboten 15 false .nein = .ja := by
   decide
 
 /-- § 33: Begleitete und ab 16 immer; bis 6 Jahre allein ist die Art der Veranstaltung entscheidend. -/
@@ -147,11 +148,22 @@ theorem film_mit_eltern_begrenzt :
     filmErlaubt 15 (Uhrzeit.um 1 1) false false = false ∧ filmErlaubt 15 (Uhrzeit.um 1 0) false false = true := by
   decide
 
+/-- § 28: die Altersstufen 12 und 14 und der Beginn um 5 Uhr (Annahme des Modells). -/
+theorem film_altersstufen_und_beginn :
+    filmErlaubt 12 (Uhrzeit.um 21 30) false false = true ∧ filmErlaubt 14 (Uhrzeit.um 23 30) false false = true ∧
+    filmErlaubt 10 (Uhrzeit.um 5 0) false false = true ∧ filmErlaubt 10 (Uhrzeit.um 4 59) false false = false := by
+  decide
+
 /-- § 28: Bis sechs nur begleitet, ab 16 keine Uhrzeit; eine unzulässige Vorstellung bleibt unter 18 verboten. -/
 theorem film_grenzfaelle :
     filmErlaubt 6 (Uhrzeit.um 12 0) false false = false ∧ filmErlaubt 7 (Uhrzeit.um 12 0) false false = true ∧
     filmErlaubt 6 (Uhrzeit.um 12 0) true false = true ∧ filmErlaubt 16 (Uhrzeit.um 3 0) false false = true ∧
     filmErlaubt 17 (Uhrzeit.um 12 0) true true = false ∧ filmErlaubt 18 (Uhrzeit.um 12 0) false true = true := by
+  decide
+
+/-- Ohne Begleitung zählt keine: Ein Sechsjähriger allein auf einer Veranstaltung hängt von deren Art ab. -/
+theorem salzburg_allein_veranstaltung :
+    aufenthaltErlaubtW ⟨6, Ort.veranstaltung, Uhrzeit.um 12 0, none, false, false⟩ = none := by
   decide
 
 /-- Ein behördlicher Ausschluss gilt auch mit Aufsichtsperson; ab 18 und außerhalb einer Veranstaltung wirkt die Eingabe nicht. -/

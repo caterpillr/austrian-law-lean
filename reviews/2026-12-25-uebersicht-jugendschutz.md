@@ -22,20 +22,20 @@ Seite `site/jugendschutz.md`, Modul `Jugendschutz/Uebersicht.lean`, Fragen `Frag
 
 ## Auslegungen
 
-* Alle Zeiten laufen ab 5 Uhr wieder; § 14 TJG nennt keinen Beginn, gerechnet wird wie bei § 13.
+* Alle Zeiten laufen ab 5 Uhr wieder; §§ 14 und 16 TJG und § 28 S.JG nennen keinen Beginn, das ist eine Annahme.
+* Kärnten: Ob der triftige Grund im Gasthaus hilft, ist offen (§ 8 Abs 2 K-JSG nennt nur allgemein zugängliche Orte).
 * Nikotinbeutel: „offen“ in Burgenland und Niederösterreich (statischer Verweis auf das TNRSG in der Fassung BGBl. I Nr. 37/2018, die
   tabakfreie Erzeugnisse nicht kennt), Kärnten und Vorarlberg (nicht genannt); die Klauseln zu süchtig machenden Stoffen bleiben Wertung.
 * Tirol § 13 („ohne Begleitung … oder ohne wichtigen Grund“): Begleitung oder wichtiger Grund genügt.
-* Wo keine Uhrzeit für Veranstaltungen steht (Vorarlberg) oder eine Ausnahme vom Veranstalter abhängt (Salzburg § 33 Abs 3, Tirol § 14
-  Abs 2), bleibt es bei „keine Uhrzeit“ bzw. `none`.
+* Vorarlberg: Veranstaltungen sind allgemein zugängliche Orte, es gilt § 12. Wo eine Ausnahme vom Veranstalter abhängt (Salzburg § 33
+  Abs 3, Tirol § 14 Abs 2), bleibt es bei `none`.
 * Aufenthaltsort: Keines der neun Gesetze sagt, welches Land für Auswärtige gilt; der Rat, sich nach dem Aufenthaltsland zu richten, ist
   ein Rat, keine Gesetzesaussage.
 
 ## Nur RIS, ohne Modell
 
-Bestimmungsrecht der Eltern in der Steiermark (§ 15 Abs 1 StJG), Ausnahmen beaufsichtigter Bereich und Arbeitsweg (§ 15 StJG), schriftliche Zustimmung
-(§ 5 Abs 1a Oö. JSchG), Lokalverbote, Kino/Theater (§ 28 S.JG), Grenzen beim Trinken ab 16, Ausweis, Strafen, Sonderregeln für
-Verheiratete, Bundesheer, Zivildienst, § 27 VStG.
+Bestimmungsrecht der Eltern in der Steiermark (§ 15 Abs 1 StJG), Lokalverbote, Grenzen beim Trinken in Salzburg, Steiermark und
+Vorarlberg, Ausweis, Strafen, Sonderregeln für Verheiratete, Bundesheer, Zivildienst, § 27 VStG.
 
 ## Nicht auf der Seite
 
@@ -49,6 +49,8 @@ Keine Karte: Die vorhandene Österreich-Karte hängt an den Gesetzesgruppen.
 | `Jugendschutz.aufenthaltErlaubt` (Tirol, Salzburg) | auf Veranstaltungen immer erlaubt | §§ 14 TJG, 33 S.JG |
 | `eltern_begleitung_ausgehzeit_erlaubt` | mit Eltern überall erlaubt | außer Veranstaltungen in Tirol |
 | `Stoff.nikotin` | schließe Nikotinprodukte in allen Ländern ein | Beutel je Land (`nikotinbeutelVerboten`) |
+| `VbgKJG.aufenthaltErlaubt` | Veranstaltungen immer erlaubt | Ausgehzeiten wie draußen |
+| Befunde-Seite, Fragen (NÖ) | Heimweg ausdrücklich genannt | nur „rechtfertigender Grund“ |
 
 ## Mutation (`tools/mutiere.py`, `-j 1`)
 
@@ -57,7 +59,8 @@ getötet, 4 überlebt (Felder der gedachten Begleitperson „Elternteil, 40“, 
 
 ## Probeänderungen am Test (alle schlagen an)
 
-Uhrzeit Oberösterreich, Uhrzeit Salzburg unter 12, NOR in einem Link, Modulpfad, Paragraph im Linktext, Datum 20. August, Promillewert,
+Uhrzeit Oberösterreich, Uhrzeit Salzburg unter 12, Heimweg beim Salzburger Gasthaus, Tiroler Übernachten „Unter 12“, Alter „ab 30“
+bei der Burgenländer Jugendleitung (auch nach erneuerten Prüfsummen), NOR in einem Link, Modulpfad, Paragraph im Linktext, Datum 20. August, Promillewert,
 Zeile Tirol gelöscht, Land umbenannt, Nikotinbeutel „offen“, Alter der Jugendleitung, Satz unter einer Tabelle gestrichen, Uhrzeit im Modul.
 
 ## Geprüft
