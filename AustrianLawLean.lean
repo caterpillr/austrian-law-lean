@@ -2046,6 +2046,7 @@ import AustrianLawLean.Fragen.Verwaltungsverfahren
 import AustrianLawLean.Fragen.Volksanwaltschaft
 import AustrianLawLean.Fragen.VolksanwaltschaftAllaussagen
 import AustrianLawLean.Fragen.Volksbegehren
+import AustrianLawLean.Fragen.VolksrechteLaender
 import AustrianLawLean.Fragen.Vormerkungen
 import AustrianLawLean.Fragen.VwGGAufwandersatzAllaussagen
 import AustrianLawLean.Fragen.Waehlerevidenz
@@ -2920,6 +2921,9 @@ import AustrianLawLean.KtnStrG.Strafen
 import AustrianLawLean.KtnVAG.Anzeige
 import AustrianLawLean.KtnVAG.Geltung
 import AustrianLawLean.KtnVAG.Verfahren
+import AustrianLawLean.KtnVbegG.Anmeldung
+import AustrianLawLean.KtnVbegG.Eintragung
+import AustrianLawLean.KtnVbegG.Ergebnis
 import AustrianLawLean.KtnVbegG.Volksbegehren
 import AustrianLawLean.KtnVergRSG.Nachpruefung
 import AustrianLawLean.KtnWBFG.Foerderungswerber
@@ -3419,6 +3423,8 @@ import AustrianLawLean.SbgSSchG.Strafen
 import AustrianLawLean.SbgStrG.Bauabstand
 import AustrianLawLean.SbgStrG.Enteignung
 import AustrianLawLean.SbgVAG.Anmeldung
+import AustrianLawLean.SbgVAVbG.Antrag
+import AustrianLawLean.SbgVAVbG.Volksabstimmung
 import AustrianLawLean.SbgVAVbG.Volksbegehren
 import AustrianLawLean.SbgVergKG.Nachpruefung
 import AustrianLawLean.SbgWFG.Foerderungswerber
@@ -4688,6 +4694,7 @@ import AustrianLawLean.WrTHG.Leinenpflicht
 import AustrianLawLean.WrTHG.Pflichthunde
 import AustrianLawLean.WrTHG.Pruefung
 import AustrianLawLean.WrTHG.Strafen
+import AustrianLawLean.WrVbegG.Antrag
 import AustrianLawLean.WrVbegG.Volksbegehren
 import AustrianLawLean.WrVG.Anmeldung
 import AustrianLawLean.WrVG.Betrieb
