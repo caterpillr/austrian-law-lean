@@ -175,17 +175,19 @@ def ohneVersuch (glaubhaft : Wertung) (nachgeholt : Bool) (nachfristAbgelaufen :
 
 /-- **§ 6 Abs 6 Z 4 AStG:** Ist die zulässige (mindestens einjährige) Einreichfrist versäumt? Fällt das rechnerische Ende auf einen
     freien Tag, ist zwischen ihm und dem verschobenen Ende `offen` (wie in `AStG.Verfahren.fristende`). Eine kürzere Frist trägt nichts.
+    Daten vor 2000 rechnet das Modell nicht (`offen`).
 
     @key 20009242/p6/abs6/z4 -/
 def versaeumt (vorgebracht eingereicht : Datum) (monate : Nat) : Wertung :=
-  if Verfahren.einreichfristZulaessig monate then
+  if vorgebracht.jahr < 2000 || eingereicht.jahr < 2000 then .offen
+  else if Verfahren.einreichfristZulaessig monate then
     Wertung.nicht ((Verfahren.fristende (Datum.plusMonate vorgebracht monate)).rechtzeitig eingereicht.toTag)
   else .nein
 
 /-- Ende Samstag, 15. Jänner 2028: am Samstag nicht versäumt, am Montag offen, am Dienstag versäumt; unter zwölf Monaten nie. -/
 theorem versaeumt_freier_tag :
     versaeumt ⟨2027, 1, 15⟩ ⟨2028, 1, 15⟩ 12 = .nein ∧ versaeumt ⟨2027, 1, 15⟩ ⟨2028, 1, 17⟩ 12 = .offen ∧
-    versaeumt ⟨2027, 1, 15⟩ ⟨2028, 1, 18⟩ 12 = .ja ∧ versaeumt ⟨2027, 1, 15⟩ ⟨2030, 1, 1⟩ 11 = .nein := by decide +kernel
+    versaeumt ⟨2027, 1, 15⟩ ⟨2028, 1, 18⟩ 12 = .ja ∧ versaeumt ⟨2027, 1, 15⟩ ⟨2030, 1, 1⟩ 11 = .nein ∧ versaeumt ⟨1999, 1, 15⟩ ⟨2027, 1, 1⟩ 12 = .offen := by decide +kernel
 
 /-- Ob der Tatbestand der Ziffer vorliegt.
 
