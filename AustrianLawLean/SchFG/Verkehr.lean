@@ -265,4 +265,35 @@ theorem auskunft_ende :
     auskunftBis ⟨2026, 7, 4⟩ .art5 {} = some (.am (Datum.toTag ⟨2026, 7, 20⟩)) ∧
     auskunftBis ⟨2022, 1, 16⟩ .keine {} = none := by decide
 
+/-! ### Bewusst offen gelassene Stellen
+
+* @nicht-modelliert p5/abs1: Offene Lücke: ausreichende Besatzung nach Zahl und Befähigung, eine Wertung
+* @nicht-modelliert p5/abs2: Offene Lücke: Eignung und Befähigung des Schiffsführers
+* @nicht-modelliert p5/abs2a: Offene Lücke: nautische Kenntnisse und Streckenkenntnis
+* @nicht-modelliert p5/abs2c: Offene Lücke: Erstreckung der Abs 2 und 2a auf Fahrzeuge ohne vorgeschriebenen Befähigungsausweis
+* @nicht-modelliert p5/abs3: Offene Lücke: Pflichten des Schiffsführers an Bord und Sicherheitsrolle
+* @nicht-modelliert p5/abs4: Offene Lücke: Befolgungspflicht und Stellvertreter
+* @nicht-modelliert p5/abs5: Offene Lücke: Gehorsamspflicht der Besatzung
+* @nicht-modelliert p5/abs6: Offene Lücke: Gehorsamspflicht der Fahrgäste
+* @nicht-modelliert p5/abs7: Offene Lücke: Hilfspersonen unter Aufsicht
+* @nicht-modelliert p5/abs9: Verfassungsbestimmung zum Auskunftsverweigerungsrecht, ohne eigene Rechnung
+* @nicht-modelliert p5/abs10: Verordnungsermächtigung; die Verordnungen sind nicht modelliert
+* @nicht-modelliert p6/abs2: Offene Lücke: Alkohol-Vortest
+* @nicht-modelliert p6/abs3: Offene Lücke: Atemluftuntersuchung und ärztliche Vorführung mit ihren Voraussetzungen
+* @nicht-modelliert p6/abs4: Offene Lücke: Messgerät
+* @nicht-modelliert p6/abs5: Offene Lücke: Duldungspflicht
+* @nicht-modelliert p6/abs6: Offene Lücke: Hinderung an der Führung
+* @nicht-modelliert p6/abs7: Offene Lücke: ärztliche Untersuchung, Blutabnahme und Kosten
+* @nicht-modelliert p6/abs8: Verordnungsermächtigung
+* @nicht-modelliert p125/abs1: Offene Lücke: Aussetzung aus Gründen der Sicherheit oder öffentlichen Ordnung, auch unter den Werten des Abs 2
+* @nicht-modelliert p125/abs3: Offene Lücke: Aussetzung für die Dauer einer Entziehung nach Eisenbahn-, Luftfahrt- oder Kraftfahrrecht
+* @nicht-modelliert p125/abs4: Offene Lücke: Sicherstellung durch Organe
+* @nicht-modelliert p125/abs5: Übermittlung an die Behörde, Verfahren
+* @nicht-modelliert p125/abs6: Übermittlung an die Behörde, Verfahren
+* @nicht-modelliert p125/abs7: Offene Lücke: Entscheidung nach der Sicherstellung und ihre Wirkung
+* @nicht-modelliert p125/abs8: Vermerk im Register
+* @nicht-modelliert p125/abs9: Offene Lücke: Wiederausfolgung bei Erregung oder Ermüdung, Frist von zwei Tagen
+* @nicht-modelliert p125/abs10: Offene Lücke: Fahrverbot bis zur Wiederausfolgung
+-/
+
 end AustrianLawLean.SchFG.Verkehr

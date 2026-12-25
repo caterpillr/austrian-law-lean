@@ -299,4 +299,28 @@ theorem betriebsleiter_grenzen :
     ohneBetriebsleiterBis ⟨2026, 3, 15⟩ = some ⟨2026, 4, 15⟩ ∧ ohneBetriebsleiterBis ⟨2026, 1, 31⟩ = some ⟨2026, 2, 28⟩ ∧
     ohneBetriebsleiterBis ⟨2025, 7, 23⟩ = none := by decide
 
+/-! ### Bewusst offen gelassene Stellen
+
+* @nicht-modelliert p75/abs1: Offene Lücke: Konzessionspflicht auf den Gewässern des § 74
+* @nicht-modelliert p75/abs3: Offene Lücke: Anbieten steht der Ausübung gleich
+* @nicht-modelliert p76/abs3: Offene Lücke: Anzeige des Werkverkehrs
+* @nicht-modelliert p76/abs3a: Offene Lücke: Anzeige der Schulung, Frist von zwei Wochen
+* @nicht-modelliert p76/abs3b: Offene Lücke: Anzeige des Rafting, Frist von zwei Wochen
+* @nicht-modelliert p76/abs3c: Offene Lücke: Prüfung und Untersagung durch die Behörde
+* @nicht-modelliert p76/abs4: Offene Lücke: Grenzen der Ausnahme für ausländische Unternehmen
+* @nicht-modelliert p78/abs1: Offene Lücke: persönliche Voraussetzungen und Anteilsverhältnisse
+* @nicht-modelliert p78/abs3: Offene Lücke: nur teilweise abgebildet, als Eingabe nurAbs2Z5 bei der finanziellen Leistungsfähigkeit
+* @nicht-modelliert p78/abs4: Gleichstellung der Gebietskörperschaften als Gesellschafter, gehört zum nicht abgebildeten Abs 1
+* @nicht-modelliert p78/abs5: Offene Lücke: Gleichstellung bei der finanziellen Leistungsfähigkeit
+* @nicht-modelliert p79/abs2: Offene Lücke: Nachweise der Verlässlichkeit, Frist von einem Jahr
+* @nicht-modelliert p79/abs3: Offene Lücke: Nachweise nicht älter als drei Monate
+* @nicht-modelliert p79/abs4: Offene Lücke: Nachsicht vom Ausschluss
+* @nicht-modelliert p81/abs2: Beispiele für Nachweise
+* @nicht-modelliert p81/abs3: Offene Lücke: Nachweise nicht älter als drei Monate
+* @nicht-modelliert p83/abs1: Ermessen der Behörde zu Zahl, Art und Tragfähigkeit der Fahrzeuge
+* @nicht-modelliert p83/abs2: Ermessen der Behörde zu Einschränkungen und Auflagen
+* @nicht-modelliert p83/abs3: Offene Lücke: Anforderungen an die verwendeten Fahrzeuge
+* @nicht-modelliert p83/abs4: Offene Lücke: erforderliche Schifffahrtsanlagen
+-/
+
 end AustrianLawLean.SchFG.Konzession
