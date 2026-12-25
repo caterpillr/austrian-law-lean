@@ -4,9 +4,9 @@ import AustrianLawLean.BgldJSchG.Querschnitt
 import AustrianLawLean.KJSG.Querschnitt
 import AustrianLawLean.NOeJG.Querschnitt
 import AustrianLawLean.OoeJSchG.Querschnitt
-import AustrianLawLean.SJG.Querschnitt
+import AustrianLawLean.SJG.Aufenthalt
 import AustrianLawLean.StJG.Querschnitt
-import AustrianLawLean.TJG.Querschnitt
+import AustrianLawLean.TJG.Aufenthalt
 import AustrianLawLean.VbgKJG.Querschnitt
 import AustrianLawLean.WrJSchG.Ausgehzeiten
 import AustrianLawLean.WrJSchG.Verbote
@@ -47,6 +47,9 @@ acht Länder weiterhin `none`.
   Länder (Kärnten, Oberösterreich, Salzburg, Steiermark, Tirol, Vorarlberg) enthalten keine solche
   Ortsbeschränkung: Nach ihrem Wortlaut sind Erwerb, Besitz, Konsum und Abgabe auch in einer
   Privatwohnung verboten.
+* **Öffentliche Veranstaltungen:** Salzburg (§ 33 S.JG) und Tirol (§ 14 TJG) regeln sie eigens; dort rechnet
+  `aufenthaltErlaubt` mit `SJG.aufenthaltErlaubtW` und `TJG.aufenthaltErlaubtW`. In Tirol müssen Kinder auch mit
+  Eltern um 24 Uhr gehen (`TJG.kinder_begleitet_bis_24`).
 * **Ausgehzeiten ab 16 überall frei (`ab_16_ueberall_keine_ausgehzeit`):** In allen neun Ländern
   enden die gesetzlichen Ausgehzeiten mit dem vollendeten 16. Lebensjahr.
 * **Ausreißer bei den Ausgehzeiten unter 16:**
@@ -119,16 +122,17 @@ def darfAbgeben (land : Bundesland) (alter : Nat) (s : Stoff) (o : Ort) : Option
   | .vorarlberg       => some (!VbgKJG.abgabeVerboten alter s o)
   | .wien             => some (!WrJSchG.abgabeVerboten alter s o)
 
-/-- Ist der Aufenthalt erlaubt (Ausgehzeiten)? -/
+/-- Ist der Aufenthalt erlaubt (Ausgehzeiten)? `none`: In Salzburg und Tirol kommt es bei manchen öffentlichen
+    Veranstaltungen auf den Veranstalter an (§ 33 Abs 3 S.JG, § 14 Abs 2 TJG). -/
 def aufenthaltErlaubt (land : Bundesland) (a : Aufenthalt) : Option Bool :=
   match land with
   | .burgenland       => some (BgldJSchG.aufenthaltErlaubt a)
   | .kaernten         => some (KJSG.aufenthaltErlaubt a)
   | .niederoesterreich => some (NOeJG.aufenthaltErlaubt a)
   | .oberoesterreich  => some (OoeJSchG.aufenthaltErlaubt a)
-  | .salzburg         => some (SJG.aufenthaltErlaubt a)
+  | .salzburg         => SJG.aufenthaltErlaubtW a
   | .steiermark       => some (StJG.aufenthaltErlaubt a)
-  | .tirol            => some (TJG.aufenthaltErlaubt a)
+  | .tirol            => TJG.aufenthaltErlaubtW a
   | .vorarlberg       => some (VbgKJG.aufenthaltErlaubt a)
   | .wien             => some (WrJSchG.aufenthaltErlaubt a)
 
@@ -144,15 +148,15 @@ def istOstregion : Bundesland → Bool
   | .burgenland | .niederoesterreich | .wien => true
   | _ => false
 
-/-- Für alle neun Bundesländer liefern Ausgehzeiten sowie Alkohol- und Tabakregeln ein Ergebnis
+/-- Für alle neun Bundesländer liefern Ausgehzeiten (außerhalb öffentlicher Veranstaltungen) sowie Alkohol- und Tabakregeln ein Ergebnis
     (sonstige Rauschmittel sind teils noch `none`, siehe `rauschmittel_abgabe_unmodelliert`). -/
 theorem alle_laender_erfasst (land : Bundesland) (alter : Nat) (s : Stoff) (hs : s ≠ .rauschmittel)
-    (h : Handlung) (o : Ort) (a : Aufenthalt) :
+    (h : Handlung) (o : Ort) (a : Aufenthalt) (hv : a.ort.oeffentlicheVeranstaltung = false) :
     (darf land alter s h o).isSome = true ∧
     (darfAbgeben land alter s o).isSome = true ∧
     (aufenthaltErlaubt land a).isSome = true := by
   cases land <;> cases s <;> simp_all [darf, darfAbgeben, abgabeModelliert, erwerbRauschmittelUngeregelt, aufenthaltErlaubt,
-    TJG.stoffVerboten, TJG.abgabeVerboten]
+    TJG.stoffVerboten, TJG.abgabeVerboten, TJG.aufenthaltErlaubtW, SJG.aufenthaltErlaubtW]
 
 /-- Grundsatz „weiß das Modell nicht“ statt „erlaubt“: Für sonstige Rauschmittel in Tirol liefert
     das Modell ehrlich `none`. -/
@@ -230,9 +234,9 @@ theorem ab_16_ueberall_keine_ausgehzeit (land : Bundesland) (a : Aufenthalt) (h1
   · simp [aufenthaltErlaubt, KJSG.ab_16_keine_ausgehzeit a h16]
   · simp [aufenthaltErlaubt, NOeJG.ab_16_keine_ausgehzeit a h16]
   · simp [aufenthaltErlaubt, OoeJSchG.ab_16_keine_ausgehzeit a h16 hb]
-  · simp [aufenthaltErlaubt, SJG.ab_16_keine_ausgehzeit a h16]
+  · simp [aufenthaltErlaubt, SJG.aufenthaltErlaubtW, SJG.veranstaltungErlaubt, h16, SJG.ab_16_keine_ausgehzeit a h16, hb]
   · simp [aufenthaltErlaubt, StJG.ab_16_keine_ausgehzeit a h16]
-  · simp [aufenthaltErlaubt, TJG.ab_16_keine_ausgehzeit a h16]
+  · simp [aufenthaltErlaubt, TJG.aufenthaltErlaubtW, TJG.veranstaltungErlaubt, h16, TJG.ab_16_keine_ausgehzeit a h16, hb]
   · simp [aufenthaltErlaubt, VbgKJG.ab_16_keine_ausgehzeit a h16]
   · simp [aufenthaltErlaubt, WrJSchG.ab_16_keine_ausgehzeit a h16 hb]
 

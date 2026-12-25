@@ -38,6 +38,34 @@
       "land": "Tirol",
       "gesetzesnummer": "20000174",
       "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LTI40054370",
+      "hash": "sha256:bdb5cf3ade302ad331481f15c725b2f7da7e53c8b6dbe524107bbc1bf3a86a41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TJG/Aufenthalt.lean"
+      ]
+    },
+    {
+      "kurz": "TJG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000174",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LTI40038244",
+      "hash": "sha256:86f95a19cb4bc4d9967f148160efc5988e6dbc2a130f0f868c77741575b76ff2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TJG/Aufenthalt.lean"
+      ]
+    },
+    {
+      "kurz": "TJG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000174",
+      "art": "§",
       "nummer": "18",
       "dokumentnummer": "LTI40054373",
       "hash": "sha256:5e8bf4ff54e391ad073c6c424543120902e87faad70d7bfd97ea59f21a3bacda",
