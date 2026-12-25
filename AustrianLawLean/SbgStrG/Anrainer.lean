@@ -1,0 +1,234 @@
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
+
+/-!
+# Salzburger Landesstraßengesetz 1972: Vorarbeiten, Planungsgebiet, Kostenanteile der Gemeinden, Einmündungen, Strafe (§§ 16, 20 bis 22, 26, 44)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer 10000206, Abruf des Gesamttextes am 26. Dezember 2026. Dokumentnummern: § 16
+`LSB12002278`, § 20 `LSB12002282` (beide in der Stammfassung der Wiederverlautbarung), § 21 `LSB40002896` (seit 1. 10. 2001),
+§ 22 `LSB12002284`, § 26 `LSB40002897` (seit 1. 10. 2001), § 44 `LSB40006744` (Abs 1 seit 1. 7. 2005). Quelle aller Zitate:
+Rechtsinformationssystem des Bundes (RIS), Landesrecht Salzburg.
+
+Zitate:
+* **§ 16 Abs 2 Satz 2:** „Vor der Bezirksverwaltungsbehörde kann ein Ersatzanspruch nur innerhalb von sechs Monaten vom Tag, an dem der Geschädigte vom Schaden Kenntnis erlangt hat, geltend gemacht werden.“
+* **§ 20 Abs 2 Satz 4:** „Die Straßenrechtsbehörde hat jedoch nach Anhörung der Landesstraßenverwaltung solche Maßnahmen im Landesstraßenplanungsgebiet zuzulassen, wenn diese nicht wesentlich wertsteigernd sind oder den geplanten Straßenbau nicht erheblich erschweren.“
+* **§ 20 Abs 4 Satz 1:** „Die Rechtswirksamkeit einer Verordnung gemäß Abs. 1 dauert drei Jahre.“
+* **§ 20 Abs 5:** „Grundstücke, die zum Straßenplanungsgebiet erklärt werden, dürfen erst wieder nach Ablauf von fünf Jahren neuerlich zum Straßenplanungsgebiet erklärt werden.“
+* **§ 22 Abs 1:** „werden wenigstens zu einem Drittel von den Gemeinden getragen“
+* **§ 44 Abs 1:** „Die nur fahrlässige Beschädigung einer unter dieses Gesetz fallenden Straße, der dazugehörigen baulichen Anlagen, Bäume udgl bildet, wenn sie nicht unverzüglich der nächsten Dienststelle der Bundespolizei oder der Straßenverwaltung vom Beschädiger oder einer von ihm dazu veranlassten Person mitgeteilt wird, eine Verwaltungsübertretung und ist mit Geldstrafe bis zu 2.200 € zu ahnden.“
+
+## Rechtsprechung
+
+Abgefragt am 26. 12. 2026 (Norm ‚LStG Slbg 1972‘, §§ 20, 26, 44; VwGH und Justiz). Zu §§ 20 und 44 keine Treffer. VwGH 19. 8. 1993,
+93/06/0150, ECLI:AT:VWGH:1993:1993060150.X03, zu § 26 Abs 2 in der Fassung vor 2001: »Eine Verpflichtung zur Erteilung der Zustimmung zu
+jeder Einbindung besteht nicht«. Das entspricht dem Wortlaut (keine Pflicht bei Beeinträchtigung); die Aussage des Rechtssatzes zu
+erforderlichen zusätzlichen Bauarbeiten ist nicht modelliert.
+
+## Geltungsbeginn
+
+§ 26: vor dem 1. 10. 2001 `none`. § 44 Abs 1: vor dem 1. 7. 2005 `none`. § 21 Abs 1: nach § 47 Abs 4 nur für Grundeinlösen nach dem
+1. 10. 2001. §§ 16, 20 und 22: Stammfassung von 1972; das Modell nimmt keine Fassung vor dem 12. 12. 1972 an. Die Frist des § 16 Abs 2 rechnet das
+Modell nur ab Kenntnis im Jahr 2001 oder später (`none` davor).
+
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* § 20 Abs 2 Satz 4 verbindet die beiden Voraussetzungen der Zulassung mit „oder“ (nicht wesentlich wertsteigernd **oder** nicht erheblich
+  erschwerend). Das Modell liest das wörtlich; ob „und“ gemeint ist, ist offen.
+* § 20 Abs 5: Ob die fünf Jahre ab der früheren Erklärung oder ab deren Außerkrafttreten laufen, sagt das Gesetz nicht. Das Modell rechnet
+  beide und gibt dazwischen `offen`.
+
+## Nicht modelliert
+
+* § 16 Abs 1 und 3 (Bewilligung der Vorarbeiten), Abs 2 Sätze 1, 3 bis 5 (gerichtlicher Weg nach Zustellung des Bescheids).
+* § 20 Abs 1 (Verordnung nur in Gemeinden ohne Flächenwidmungsplan) als Eingabe `ohneFlaechenwidmungsplan`, Stellungnahme der Gemeinden;
+  Abs 3 (Beseitigung), Abs 4 Satz 2 (Aufhebung bei Wegfall des Grundes, als Eingabe).
+* § 26 Abs 1 (Zustimmungsbedürftigkeit), Abs 2 Satz 2 (Bedingungen und Auflagen) und Satz 3 (Antrag an die Straßenrechtsbehörde bei Verweigerung).
+* § 21 Abs 2, § 22 Abs 2 bis 4, § 41 (Feststellung der Verkehrsbedeutung), § 44 Abs 2 (Ansprüche im Straferkenntnis).
+-/
+
+-- Modultabelle: §§ 16, 20, 21, 22, 26, 44 Sbg. LStG 1972 (Vorarbeiten, Planungsgebiet, Kostenanteile, Einmündungen, Meldepflicht bei Beschädigung) | `drei_jahre_grenze`, `gemeinde_mindestens_ein_drittel`, `vorsatz_nicht_nach_44`
+
+namespace AustrianLawLean.SbgStrG.Anrainer
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel Ende)
+
+/-! ## § 16 Abs 2: Ersatz für Schäden durch Vorarbeiten -/
+
+/-- Ende der sechs Monate ab Kenntnis: rechnerischer Monatstag, spätestens nach der Regel `r` verschoben. -/
+def antragFristEnde (r : Regel) (k : Fristkalender) (kenntnis : Datum) : Ende :=
+  Ende.aus (kenntnis.plusMonate 6).toTag (r.ende k (kenntnis.plusMonate 6).toTag).spaet
+
+/-- § 16 Abs 2 Satz 2: Ist die Geltendmachung vor der Bezirksverwaltungsbehörde am Tag `antrag` rechtzeitig? `none`: Kenntnis oder Antrag vor 2001 (das Modell rechnet ältere Fristen nicht). -/
+def antragRechtzeitig (r : Regel) (k : Fristkalender) (kenntnis antrag : Datum) : Option Wertung :=
+  if Datum.lt kenntnis ⟨2001, 1, 1⟩ || Datum.lt antrag ⟨2001, 1, 1⟩ then none
+  else some ((antragFristEnde r k kenntnis).rechtzeitig antrag.toTag)
+
+/-- Am letzten Tag der sechs Monate rechtzeitig, am Tag danach nicht. -/
+example :
+    antragRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 1, 14⟩ ⟨2026, 7, 14⟩ = some ja
+      ∧ antragRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 1, 14⟩ ⟨2026, 7, 15⟩ = some nein := by
+  decide +kernel
+
+/-! ## § 20: Landesstraßenplanungsgebiet -/
+
+/-- § 20 Abs 1: Die Verordnung ist nur in Gemeinden ohne Flächenwidmungsplan zulässig. -/
+def verordnungZulaessig (ohneFlaechenwidmungsplan : Bool) : Bool := ohneFlaechenwidmungsplan
+
+/-- § 20 Abs 4: Gilt die Verordnung am Tag `s`? Drei Jahre ab Wirksamkeit (bis einschließlich zum Jahrestag, § 903 ABGB); nicht mehr ab
+    Aufhebung. -/
+def inKraft (wirksam s : Datum) (aufgehoben : Option Datum) : Bool :=
+  Datum.le wirksam s && Datum.le s (wirksam.plusJahre 3)
+    && (match aufgehoben with
+        | none => true
+        | some a => Datum.lt s a)
+
+/-- Grenzen der drei Jahre. -/
+theorem drei_jahre_grenze :
+    inKraft ⟨2023, 5, 2⟩ ⟨2026, 5, 2⟩ none = true ∧ inKraft ⟨2023, 5, 2⟩ ⟨2026, 5, 3⟩ none = false
+      ∧ inKraft ⟨2023, 5, 2⟩ ⟨2023, 5, 1⟩ none = false ∧ inKraft ⟨2023, 5, 2⟩ ⟨2024, 1, 1⟩ (some ⟨2024, 1, 1⟩) = false
+      ∧ inKraft ⟨2023, 5, 2⟩ ⟨2023, 12, 31⟩ (some ⟨2024, 1, 1⟩) = true := by decide +kernel
+
+/-- § 20 Abs 5: Darf dasselbe Grundstück am Tag `neu` wieder erklärt werden? Gerechnet ab der früheren Wirksamkeit und ab deren
+    Außerkrafttreten; dazwischen `offen`. -/
+def neuerlichZulaessig (frueherWirksam frueherAusserKraft neu : Datum) : Wertung :=
+  if Datum.lt (frueherAusserKraft.plusJahre 5) neu then ja
+  else if Datum.le neu (frueherWirksam.plusJahre 5) then nein
+  else offen
+
+/-- Die drei Ausgänge an einem Beispiel: früher wirksam 2. 5. 2016, außer Kraft seit 3. 5. 2019. -/
+example :
+    neuerlichZulaessig ⟨2016, 5, 2⟩ ⟨2019, 5, 3⟩ ⟨2021, 5, 2⟩ = nein
+      ∧ neuerlichZulaessig ⟨2016, 5, 2⟩ ⟨2019, 5, 3⟩ ⟨2022, 1, 1⟩ = offen
+      ∧ neuerlichZulaessig ⟨2016, 5, 2⟩ ⟨2019, 5, 3⟩ ⟨2024, 5, 4⟩ = ja := by decide +kernel
+
+/-- Arbeiten im Planungsgebiet nach § 20 Abs 2. -/
+structure Arbeiten where
+  /-- Rechtlich zulässig vor der Erklärung begonnene Veränderung, Erhaltungsarbeit oder Fortführung der bisherigen Nutzung
+      (Abs 2 letzter Satz). -/
+  unberuehrt : Bool
+  /-- Ist die Maßnahme wesentlich wertsteigernd? -/
+  wertsteigernd : Wertung
+  /-- Erschwert sie den geplanten Straßenbau erheblich? -/
+  erschwert : Wertung
+
+/-- § 20 Abs 2: Ist die Maßnahme zulässig? Unberührte Arbeiten ja; sonst Zulassung, wenn nicht wesentlich wertsteigernd **oder** nicht
+    erheblich erschwerend (Wortlaut). -/
+def zulassungPflicht (a : Arbeiten) : Wertung :=
+  if a.unberuehrt then ja else oder (nicht a.wertsteigernd) (nicht a.erschwert)
+
+/-- Nach dem Wortlaut genügt eine der beiden Voraussetzungen: Wertsteigernd und nicht erschwerend ist zuzulassen. -/
+theorem eine_genuegt (a : Arbeiten) (h : a.erschwert = nein) : zulassungPflicht a = ja := by
+  unfold zulassungPflicht
+  split
+  · rfl
+  · rw [h]
+    cases a.wertsteigernd <;> rfl
+
+/-- Muster: wesentlich wertsteigernd und erheblich erschwerend. -/
+def musterArbeiten : Arbeiten := { unberuehrt := false, wertsteigernd := ja, erschwert := ja }
+
+example : zulassungPflicht musterArbeiten = nein
+    ∧ zulassungPflicht { musterArbeiten with unberuehrt := true } = ja
+    ∧ zulassungPflicht { musterArbeiten with erschwert := nein } = ja
+    ∧ zulassungPflicht { musterArbeiten with wertsteigernd := nein } = ja
+    ∧ zulassungPflicht { musterArbeiten with erschwert := offen } = offen
+    ∧ verordnungZulaessig false = false := by decide
+
+/-! ## § 21 Abs 1 und § 22 Abs 1: Kostenanteile der Gemeinden -/
+
+/-- § 47 Abs 4: Ab diesem Tag gilt § 21 Abs 1 in der Fassung LGBl Nr 92/2001 für Grundeinlösen. -/
+def geltung21 : Datum := ⟨2001, 10, 1⟩
+
+/-- § 21 Abs 1 Satz 1: Anteil der Gemeinde an den Kosten des Grunderwerbs in Cent (Hälfte, auf halbe Cent nach unten gerundet; Rundung ist
+    Lesart), wenn die Gemeindevertretung den Bau verlangt hat. `none`: Einlösung vor dem 1. 10. 2001. -/
+def grundkostenAnteil (verlangtVonGemeindevertretung : Bool) (einloesung : Datum) (kostenCent : Nat) : Option Nat :=
+  if Datum.lt einloesung geltung21 then none
+  else some (if verlangtVonGemeindevertretung then kostenCent / 2 else 0)
+
+/-- Ohne Verlangen der Gemeindevertretung trägt die Gemeinde nichts nach § 21 Abs 1. -/
+example : grundkostenAnteil false ⟨2026, 1, 1⟩ 1000000 = some 0 ∧ grundkostenAnteil true ⟨2026, 1, 1⟩ 1000000 = some 500000
+    ∧ grundkostenAnteil true ⟨2001, 9, 30⟩ 1000000 = none ∧ grundkostenAnteil true ⟨2001, 10, 1⟩ 1000001 = some 500000 := by
+  decide +kernel
+
+/-- § 22 Abs 1: Darf die Gemeinde an den Kosten (Durchzugsstrecken in geschlossenen Ortschaften, ortsbedingte Einrichtungen) mit diesem
+    Anteil beteiligt werden? „wenigstens zu einem Drittel“ ist eine Untergrenze; den Rest trägt das Land. -/
+def anteilNach22Zulaessig (gemeindeCent gesamtCent : Nat) : Bool :=
+  decide (gesamtCent ≤ 3 * gemeindeCent) && decide (gemeindeCent ≤ gesamtCent)
+
+/-- Der zulässige Gemeindeanteil ist mindestens ein Drittel. -/
+theorem gemeinde_mindestens_ein_drittel (g k : Nat) (h : anteilNach22Zulaessig g k = true) : k ≤ 3 * g := by
+  simp [anteilNach22Zulaessig] at h
+  exact h.1
+
+/-- § 22 Abs 1 Ende: Anteil des Landes = Rest. -/
+def landAnteil (gemeindeCent gesamtCent : Nat) : Nat := gesamtCent - gemeindeCent
+
+example : anteilNach22Zulaessig 100 300 = true ∧ anteilNach22Zulaessig 99 300 = false ∧ anteilNach22Zulaessig 300 300 = true
+    ∧ anteilNach22Zulaessig 301 300 = false ∧ landAnteil 100 300 = 200 := by decide
+
+/-! ## § 26: Einmündungen und Zufahrten in Landesstraßen -/
+
+/-- Beginn der geltenden Fassung von § 26. -/
+def geltung26 : Datum := ⟨2001, 10, 1⟩
+
+/-- § 26 Abs 2: Muss die Landesstraßenverwaltung zustimmen? Ja, wenn Interessen des Straßenbaus und Sicherheit, Leichtigkeit und
+    Flüssigkeit des Verkehrs durch die Maßnahme nicht beeinträchtigt werden (Wertung). `none`: vor dem 1. 10. 2001. -/
+def zustimmungZuErteilen (beeintraechtigt : Wertung) (stichtag : Datum) : Option Wertung :=
+  if Datum.lt stichtag geltung26 then none
+  else some (nicht beeintraechtigt)
+
+example : zustimmungZuErteilen nein ⟨2026, 1, 1⟩ = some ja ∧ zustimmungZuErteilen ja ⟨2026, 1, 1⟩ = some nein
+    ∧ zustimmungZuErteilen offen ⟨2001, 10, 1⟩ = some offen ∧ zustimmungZuErteilen nein ⟨2001, 9, 30⟩ = none := by
+  decide +kernel
+
+/-! ## § 44 Abs 1: Meldung einer fahrlässigen Beschädigung -/
+
+/-- Beginn der geltenden Fassung des § 44 Abs 1. -/
+def geltung44 : Datum := ⟨2005, 7, 1⟩
+
+/-- Verschuldensgrad der Beschädigung. -/
+inductive Verschulden where
+  /-- vorsätzlich (nicht Gegenstand des § 44 Abs 1) -/
+  | vorsatz
+  /-- nur fahrlässig -/
+  | fahrlaessig
+  /-- ohne Verschulden -/
+  | keines
+  deriving DecidableEq, Repr
+
+/-- Höchststrafe in Euro. -/
+def hoechstEuro : Nat := 2200
+
+/-- § 44 Abs 1: Höchststrafe in Euro, wenn die nicht unverzüglich mitgeteilte fahrlässige Beschädigung strafbar ist. `some none`: § 44 Abs 1
+    erfasst den Fall nicht; `some (some n)`: bis zu `n` Euro; `none`: vor dem 1. 7. 2005. Ob die Mitteilung unverzüglich war, ist eine
+    Wertung; `offen` bleibt offen (zweiter Wert). -/
+def strafbar44 (v : Verschulden) (unverzueglichMitgeteilt : Wertung) (stichtag : Datum) : Option Wertung :=
+  if Datum.lt stichtag geltung44 then none
+  else some (if v = .fahrlaessig then nicht unverzueglichMitgeteilt else nein)
+
+/-- Die vorsätzliche Beschädigung fällt nicht unter § 44 Abs 1 („nur fahrlässige“). -/
+theorem vorsatz_nicht_nach_44 (w : Wertung) (s : Datum) (hg : Datum.lt s geltung44 = false) :
+    strafbar44 .vorsatz w s = some nein := by
+  simp [strafbar44, hg]
+
+/-- Wer die fahrlässige Beschädigung unverzüglich meldet (auch durch eine veranlasste Person), begeht keine Übertretung. -/
+theorem meldung_befreit (s : Datum) (hg : Datum.lt s geltung44 = false) : strafbar44 .fahrlaessig ja s = some nein := by
+  simp [strafbar44, hg, nicht]
+
+/-- Höchstbetrag in Euro, falls die Übertretung feststeht. -/
+def hoechststrafe (w : Wertung) : Option Nat := if w = ja then some hoechstEuro else none
+
+example : strafbar44 .fahrlaessig nein ⟨2026, 1, 1⟩ = some ja
+    ∧ strafbar44 .fahrlaessig offen ⟨2026, 1, 1⟩ = some offen
+    ∧ strafbar44 .keines nein ⟨2026, 1, 1⟩ = some nein
+    ∧ strafbar44 .fahrlaessig nein ⟨2005, 6, 30⟩ = none
+    ∧ hoechststrafe ja = some 2200 ∧ hoechststrafe offen = none := by decide +kernel
+
+end AustrianLawLean.SbgStrG.Anrainer
