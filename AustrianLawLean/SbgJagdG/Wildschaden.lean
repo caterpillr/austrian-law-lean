@@ -234,7 +234,7 @@ inductive Ergebnis where
   | zurueckgezogen
   deriving DecidableEq, Repr
 
-/-- § 98 Abs 2 und 3: Wer die Amtskosten trägt. `none`: verhältnismäßig zu teilen (das Modell rechnet die Quote nicht). -/
+/-- § 98 Abs 2 und 3: Wer die Amtskosten trägt (`true`: der Geschädigte). `none`: verhältnismäßig zu teilen (das Modell rechnet die Quote nicht). -/
 def amtskostenTraeger : Ergebnis → Option Bool
   | .obsiegt => some false
   | .abgewiesen => some true
