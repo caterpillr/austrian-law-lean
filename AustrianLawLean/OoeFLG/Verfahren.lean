@@ -79,7 +79,8 @@ zum Oö. FLG (etwa § 102 Abs 2 zur Zuständigkeit der Agrarbehörde, RS0058985)
 * § 9 Abs 5 Satz 4 bis 6 (Genehmigung durch die Agrarbehörde, die als erteilt gilt, wenn nicht binnen zwei Monaten nach
   Einlangen der Mitteilung versagt wird): nicht modelliert; der Monat ist kein Frist-Baustein im Modell, und zwei Monate
   sind hier nicht gerechnet. Der Unterschied zu Kärnten (ein Monat) ist im Wortlaut belegt.
-* § 22 Abs 1 Z 1 bis 5 (Voraussetzungen der vorläufigen Übernahme, Schlichtungstermin): nicht modelliert; Z 6 ist nur das Quorum.
+* § 22 Abs 1 Z 1 bis 5 (Voraussetzungen der vorläufigen Übernahme, Schlichtungstermin) stehen in
+  `AustrianLawLean/OoeFLG/Abfindung.lean`.
 * § 16 Abs 2 Satz 2 (Befreiung von Parteien mit geringem Vorteil): Wertung, nicht modelliert.
 * § 105 Abs 2 (Geldstrafe bis zu 1.000 Euro): nicht modelliert.
 * Übergangsbestimmungen und die Anmerkungen zu den Änderungen (LGBl. Nr. 3/1995, 90/2013 und weitere): über das unter Geltungsbeginn Genannte

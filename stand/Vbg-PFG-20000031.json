@@ -30,7 +30,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/VbgPFG/Foerderung.lean"
+        "AustrianLawLean/VbgPFG/Foerderung.lean",
+        "AustrianLawLean/VbgPFG/Sanktionen.lean"
       ]
     },
     {
@@ -44,7 +45,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/VbgPFG/Foerderung.lean"
+        "AustrianLawLean/VbgPFG/Foerderung.lean",
+        "AustrianLawLean/VbgPFG/Wahl.lean"
       ]
     },
     {
@@ -58,7 +60,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/VbgPFG/Foerderung.lean"
+        "AustrianLawLean/VbgPFG/Foerderung.lean",
+        "AustrianLawLean/VbgPFG/Wahl.lean"
       ]
     },
     {
@@ -86,7 +89,148 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/VbgPFG/Foerderung.lean"
+        "AustrianLawLean/VbgPFG/Foerderung.lean",
+        "AustrianLawLean/VbgPFG/Sanktionen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. PFG",
+      "gesetzesnummer": "20000031",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40000456",
+      "hash": "sha256:c3c0a4a93cba92c3ee3acd8d45a28fcf7d536c43ee02af3f8697a5fe9518631f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgPFG/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. PFG",
+      "gesetzesnummer": "20000031",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40000457",
+      "hash": "sha256:f6a6a0c762c9523045586e298314c0d2596e71546fa182f9953f87367923f813",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgPFG/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. PFG",
+      "gesetzesnummer": "20000031",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LVB40042918",
+      "hash": "sha256:a1ea936930ddebd9123b25541203996d777220fcf8ee6cad06a7c3a08fe0054f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgPFG/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. PFG",
+      "gesetzesnummer": "20000031",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "1b",
+      "dokumentnummer": "LVB40042928",
+      "hash": "sha256:2119983958416c28a123c5a1b9b30924cea357372efd29a48747def879d71c87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgPFG/Sanktionen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. PFG",
+      "gesetzesnummer": "20000031",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "1c",
+      "dokumentnummer": "LVB40042929",
+      "hash": "sha256:218f257c2db320aecd77dbbc887b8bed60d0fd00b1eb641ce512be352d0e5066",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgPFG/Sanktionen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. PFG",
+      "gesetzesnummer": "20000031",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LVB40042919",
+      "hash": "sha256:cf73b53c2a38e4814e207cae9a55ce5ac383d820890aa7bb4b67ffc5f9d6d9ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgPFG/Sanktionen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. PFG",
+      "gesetzesnummer": "20000031",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "10b",
+      "dokumentnummer": "LVB40042932",
+      "hash": "sha256:7e418bae6feedf8d61dbf9b939954d01cb2fec0fe2584dc020a707e705e9e6bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgPFG/Sanktionen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. PFG",
+      "gesetzesnummer": "20000031",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "10c",
+      "dokumentnummer": "LVB40042933",
+      "hash": "sha256:74a918e0acb51362130576de0c11a4c84bb282237691b806c8b2de86a38f0a70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgPFG/Sanktionen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. PFG",
+      "gesetzesnummer": "20000031",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LVB40042920",
+      "hash": "sha256:41ffa9cd999e2b5f8a3f9a1b9b36a27ca958aced0afa8929a69a59b0a69a4244",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgPFG/Sanktionen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. PFG",
+      "gesetzesnummer": "20000031",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LVB40045591",
+      "hash": "sha256:9e6c26033d5d7a9130ed00dbba1e9d6511a5e94afdde10939c2ba3cc5695a09c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgPFG/Sanktionen.lean"
       ]
     }
   ]
