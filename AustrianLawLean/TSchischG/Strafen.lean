@@ -65,7 +65,7 @@ geht die gerichtliche Strafbarkeit vor (§ 22 Abs 1 VStG).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 57 Abs 1 lit b bis h und j Tiroler Schischulgesetz 1995 | `rettung_und_betriebsordnung_nicht_im_katalog`, `verein_nur_sorgfalt`, `kinderbetreuung_hilfe_offen`, `skischule_offen`
+-- Modultabelle: § 57 Abs 1 lit b bis h und j Tiroler Schischulgesetz 1995 | `befugt_oder_privat_nie`, `titel_ohne_pruefung`
 
 namespace AustrianLawLean.TSchischG.Strafen
 

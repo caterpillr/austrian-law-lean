@@ -74,7 +74,7 @@ in einem anderen Gebiet zu beurteilen. Für eine persönliche Buchung im eigenen
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 8 Abs 2, § 9 Abs 3, 4 und 7, § 10 Abs 2 und 3 Tiroler Schischulgesetz 1995 | `online_buchung_ueberall`, `persoenlich_ausserhalb_gebiet`, `jahresmeldung_2027_wochenende`, `gebietswechsel_grenze`
+-- Modultabelle: § 8 Abs 2, § 9 Abs 3, 4 und 7, § 10 Abs 2 und 3 Tiroler Schischulgesetz 1995 | `jahresmeldung_2027_wochenende`, `gebietswechsel_grenze`
 
 namespace AustrianLawLean.TSchischG.Pflichten
 
