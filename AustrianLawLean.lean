@@ -2153,7 +2153,10 @@ import AustrianLawLean.GemVBG.Frist
 import AustrianLawLean.GemVBG.Vergleich
 import AustrianLawLean.GenG.Genossenschaft
 import AustrianLawLean.GewO.Adressverlag151
+import AustrianLawLean.GewO.Amtshilfe373i
+import AustrianLawLean.GewO.Anerkennung373c
 import AustrianLawLean.GewO.Arbeitskraefte135
+import AustrianLawLean.GewO.Aufbewahrung365y
 import AustrianLawLean.GewO.Ausnahmen3
 import AustrianLawLean.GewO.Aussage
 import AustrianLawLean.GewO.AusserHaus50
@@ -2161,10 +2164,12 @@ import AustrianLawLean.GewO.Baumeister99
 import AustrianLawLean.GewO.Befaehigung17
 import AustrianLawLean.GewO.Behoerden333
 import AustrianLawLean.GewO.Beratung118
+import AustrianLawLean.GewO.BeratungStattStrafe371b
 import AustrianLawLean.GewO.Bestattung101
 import AustrianLawLean.GewO.Bestellungen54
 import AustrianLawLean.GewO.Betriebsstaetten46
 import AustrianLawLean.GewO.Bezeichnung63
+import AustrianLawLean.GewO.Dienstleistung373a
 import AustrianLawLean.GewO.Endigung85
 import AustrianLawLean.GewO.Entziehung87
 import AustrianLawLean.GewO.EntzugNachWegfall
@@ -2174,6 +2179,7 @@ import AustrianLawLean.GewO.Fortbetrieb41
 import AustrianLawLean.GewO.FortbetriebDauer42
 import AustrianLawLean.GewO.Gastgarten76a
 import AustrianLawLean.GewO.Gastgewerbe111
+import AustrianLawLean.GewO.GeldwaescheStrafen366b
 import AustrianLawLean.GewO.Genehmigung77
 import AustrianLawLean.GewO.Genehmigungspflicht74
 import AustrianLawLean.GewO.Geschaeftsfuehrer39
@@ -2205,10 +2211,13 @@ import AustrianLawLean.GewO.Schutz69
 import AustrianLawLean.GewO.Sicherheitspersonal130
 import AustrianLawLean.GewO.Sperrstunde113
 import AustrianLawLean.GewO.Sprengung132
+import AustrianLawLean.GewO.Strafen366
 import AustrianLawLean.GewO.Uebergang11
 import AustrianLawLean.GewO.Unfallbetrieb84b
 import AustrianLawLean.GewO.UnfallInspektion84k
 import AustrianLawLean.GewO.UnfallPflichten84d
+import AustrianLawLean.GewO.Verantwortung370
+import AustrianLawLean.GewO.Verdachtsmeldung365t
 import AustrianLawLean.GewO.Vermittler151a
 import AustrianLawLean.GewO.Vermoegensberatung136
 import AustrianLawLean.GewO.VersicherungsvermittlerPflichten137b
