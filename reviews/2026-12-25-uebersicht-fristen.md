@@ -86,3 +86,7 @@ Eingabe, Ergebnis als Paar der beiden Zählreihenfolgen). Siehe `CORRECTIONS.md`
 * Nur die geänderten Module und ihre Aufrufer gebaut (`--wfail`), kein Vollbau, kein Gate. Die Seite wurde nicht gebaut und nicht im Browser
   angesehen.
 * Nachgeprüft nach der Überarbeitung: siehe `reviews/2026-12-25-uebersicht-fristen-review.md`, „Erledigung“.
+
+## Gate
+
+Volles Gate am 25. Dezember 2026 auf `9242a22ff`: alle Spalten 0, auch die Negativkontrollen (gelaufen, weil `site/build.py` geändert ist).
