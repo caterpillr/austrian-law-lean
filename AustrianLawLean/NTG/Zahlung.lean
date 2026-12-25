@@ -135,8 +135,10 @@ def vonPersonVerlangbar (gebuehr : Nat) (p : Person) : Option Nat :=
 
 /-! ## § 13: Fälligkeit und Zurückbehaltung -/
 
-/-- § 13 Abs 1: verlangbar nach beendeter Tätigkeit. -/
-def faellig (taetigkeitBeendet : Bool) : Bool := taetigkeitBeendet
+/-- § 13 Abs 1: Nach beendeter Tätigkeit kann der Notar die Zahlung verlangen; über die Zeit davor sagt der Satz
+nichts (`offen`; ein Vorschuss ist § 16). -/
+def faellig (taetigkeitBeendet : Bool) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
+  if taetigkeitBeendet then .ja else .offen
 
 /-- § 13 Abs 2 mit RS0070820: Die Urkunde darf zurückbehalten werden, wenn die für diese Urkunde aufgelaufenen
 Gebühren offen sind; andere offene Gebühren zählen nicht. -/
@@ -238,7 +240,7 @@ example : zahlungspflichtig ⟨true, false, false⟩ = .ja ∧ zahlungspflichtig
   decide
 
 /-- § 13 und § 14. -/
-example : faellig true = true ∧ faellig false = false ∧ anteilDesSuspendierten 3000 true = 0 ∧
+example : faellig true = .ja ∧ faellig false = .offen ∧ anteilDesSuspendierten 3000 true = 0 ∧
     anteilDesSuspendierten 3000 false = 3000 := by decide
 
 /-- § 33: Empfangsbestätigung frei, Abschrift auf Verlangen nicht. -/

@@ -41,7 +41,7 @@ theorem frage_ein_personen_gmbh :
 Zeitgebühr?
 **Antwort:** Ja, § 28 Z 1 NTG: bei 90 Minuten sind das 116,10 Euro (dreimal drei halbe Stunden zu 12,90 Euro). Das gilt
 nur, wenn eine Zeitgebühr zu entrichten ist. -/
-theorem frage_testament : Zeitgebuehr.vervielfacht ⟨2024, 1, 1⟩ .letztwillig 90 none = some 11610 := by decide
+theorem frage_testament_zeitgebuehr : Zeitgebuehr.vervielfacht ⟨2024, 1, 1⟩ .letztwillig 90 none = some 11610 := by decide
 
 /-- **Frage:** Der Notar kommt auf meinen Wunsch am Samstag, dem 26. Dezember 2026, um 10 Uhr. Darf er mehr verlangen?
 **Antwort:** Ja. Die tarifmäßige Wert- oder Zeitgebühr erhöht sich um die Hälfte (§ 3 Abs 2 NTG). -/

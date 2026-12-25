@@ -31,7 +31,7 @@ Zitate (Wortlaut der Norm; die Beträge stehen in den Anmerkungen des RIS):
 Alle Beträge sind die der Anmerkungen „ab 1.5.2023“ (BGBl. II Nr. 132/2023, Gesetzesnummer 20012556,
 `NOR40260886`: „ein weiterer Zuschlag von 30 vH“ auf die festen Beträge in der Fassung BGBl. II Nr. 218/2010, auf
 den Höchstbetrag des § 20a Abs 1 Z 14 ein Zuschlag von 33 vH). `zuschlag_2023_stimmt` rechnet für jeden
-transkribierten Betrag nach, dass er das Dreißigprozentige des Betrags 2010 ist, auf volle 10 Cent aufgerundet
+transkribierten Betrag nach, dass er 130 vH des Betrags 2010 ist, auf volle 10 Cent aufgerundet
 (§ 35 NTG). Die Anlage der Verordnung ist als PDF dokumentiert und nicht gelesen. Die Beträge gelten nach § 2 Abs 2
 der Verordnung für Tätigkeiten nach dem 30. April 2023 (`Tarif.geltend`); davor geben die Funktionen `none`.
 
@@ -39,7 +39,7 @@ der Verordnung für Tätigkeiten nach dem 30. April 2023 (`Tarif.geltend`); davo
 
 Die Beträge gelten für Tätigkeiten ab dem 1. Mai 2023 (BGBl. II Nr. 132/2023 § 2); die Funktionen mit Stichtag geben davor `none`,
 die reinen Rechenfunktionen (`t22`, `Stufentarif.betrag`, `feilbietungAbs1`, `durchfuehrung`) kennen keinen Tag. Die §§ 17a, 19, 20,
-22 bis 25 stehen in der Fassung BGBl. I Nr. 132/2001 (seit 1. Jänner 2002), §§ 20a und 21 in der Fassung BGBl. I
+22 bis 25 stehen in der Fassung BGBl. I Nr. 98/2001 (seit 1. Jänner 2002), §§ 20a und 21 in der Fassung BGBl. I
 Nr. 141/2009 (seit 2010). Anträge auf freiwillige Feilbietung, die vor dem 1. Jänner 2009 bei Gericht eingelangt
 sind, bleiben nach altem Recht (Art. XII § 1 Abs 2 BGBl. I Nr. 68/2008); das Modell prüft das nicht. § 21 gilt für
 Eingaben nach dem 31. Dezember 2006 (Art. 10 § 2).
@@ -270,7 +270,8 @@ def durchfuehrung (b entlohnung : Nat) : Nat :=
   if b ≤ 727000 then aufrunden10 (entlohnung * 2 / 3 + (if entlohnung * 2 % 3 = 0 then 0 else 1))
   else aufrunden10 ((entlohnung + 1) / 2)
 
-/-- § 21 Satz 2: Werden sämtliche Urkunden im elektronischen Rechtsverkehr übermittelt, kommen 9,10 Euro dazu. -/
+/-- § 21 Satz 2: Werden sämtliche Urkunden im elektronischen Rechtsverkehr übermittelt, kommen 9,10 Euro dazu. Nur für die Fälle des § 21; bei
+der Feilbietung (§ 20a Abs 3) gibt es diesen Zuschlag nicht, der Aufrufer nimmt dort `durchfuehrung`. -/
 def durchfuehrungMitErv (bewirkt : Datum) (b entlohnung : Nat) (alleImErv : Bool) : Option Nat :=
   abStichtag bewirkt (durchfuehrung b entlohnung + (if alleImErv then 910 else 0))
 

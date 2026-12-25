@@ -6,8 +6,8 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, § 5 NTG (Gesetzesnummer 10002267), CC BY 4.0, Fassung vom 25. Dezember 2026 (`NOR40258435`,
 BGBl. I Nr. 179/2023, in Kraft seit 1. Jänner 2024). Frühere Fassungen gelesen: `NOR12029171` (bis 31. Dezember
-2008), `NOR40097938` (ab 1. Jänner 2009), `NOR40152098` (ab 1. Juli 2013), `NOR40192167` (ab 1. Juli 2017). Sie
-unterscheiden sich nur in Abs 8 und 8a; Abs 10 kommt mit der Fassung ab 2009 hinzu. § 36a `NOR40258437`.
+2008), `NOR40097938` (ab 1. Jänner 2009), `NOR40152098` (ab 1. Juli 2013), `NOR40161281` (ab 1. März 2014),
+`NOR40192167` (ab 1. Juli 2017). Sie unterscheiden sich nur in Abs 8 und 8a; Abs 10 kommt mit der Fassung ab 2009 hinzu. § 36a `NOR40258437`.
 
 Zitate:
 * **§ 5 Abs 1 NTG:** „Die Gebühr wird, soweit nicht anderes bestimmt ist, nach dem Wert des Gegenstandes, auf den
@@ -33,9 +33,19 @@ Die Abs 1 bis 7 und 9 sind in allen gelesenen Fassungen seit 1. Jänner 1974 gle
 Die Funktionen zu Abs 8 und 8a nehmen den Tag der Beurkundung bzw. Beglaubigung. Art VI BGBl. I Nr. 109/2013:
 die geänderte Bestimmung (§ 5 Abs 8) ist auf Beurkundungen nach dem 30. Juni 2013 anzuwenden; § 36a Abs 1: § 5
 Abs 8 dritter Satz und Abs 8a (Fassung BGBl. I Nr. 40/2017) ab dem 1. Juli 2017; § 36a Abs 2: Abs 8a neu ab dem
-1. Jänner 2024.
+1. Jänner 2024. Art 25 und 29 BGBl. I Nr. 13/2014: Seit 1. März 2014 entfällt in Abs 8 Satz 3 die Grenze von
+35 000 Euro Stammkapital und der Entwurf darf eine Gründungsprivilegierung enthalten; anzuwenden ‚auf Anträge
+…, die nach dem 28. Februar 2014 bei Gericht eingebracht werden‘.
+
+`feilbietungGrundlage` nimmt den Tag, an dem dem Notar der Auftrag erteilt wird (Art. XII § 1 BGBl. I Nr. 68/2008:
+anzuwenden auf Aufträge nach dem 31. Dezember 2008).
 
 ## Lesarten
+
+* **Abs 8, Stichtag der Novelle 2014.** Art 29 BGBl. I Nr. 13/2014 knüpft an bei Gericht eingebrachte Anträge an.
+  Das Modell nimmt den Tag der Beurkundung oder Beglaubigung. Wo davor nur die Grenze von 35 000 Euro die
+  1 000 Euro ausschließt (Stammkapital darüber, Juli 2013 bis Februar 2014), ist das Ergebnis `none`, weil ein
+  Antrag nach dem 28. Februar 2014 die neue Fassung auslösen könnte.
 
 * **Abs 8, Fassung 2013 bis 2017, Beglaubigung.** „Entsprechendes gilt für die Beglaubigung“ übernimmt die
   Voraussetzungen des ersten Halbsatzes (Entwurf, Neugründungsförderung, Stammkapital unter 35 000 Euro).
@@ -55,7 +65,7 @@ Abs 8 dritter Satz und Abs 8a (Fassung BGBl. I Nr. 40/2017) ab dem 1. Juli 2017;
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 5 NTG (Bemessungsgrundlage: Leistungen, Dauerverträge, Übergabe, Gesellschaftsgründung samt Fassungen seit 2013, nicht notierte Wertpapiere, Feilbietung) | `gruendung_halbes_stammkapital`, `mindestinhalt_500`, `uebergabe_ehepakt`, `dauer_unbestimmt_dreifach`
+-- Modultabelle: § 5 NTG (Bemessungsgrundlage: Leistungen, Dauerverträge, Übergabe, Gesellschaftsgründung samt Fassungen seit 2013 und 2014, nicht notierte Wertpapiere, Feilbietung) | `gruendung_halbes_stammkapital`, `mindestinhalt_500`, `uebergabe_ehepakt`, `dauer_unbestimmt_dreifach`
 
 namespace AustrianLawLean.NTG.Bemessung
 
@@ -111,8 +121,10 @@ def feilbietungGrundlage (tag : Datum) (erloes : Option Nat) (ausrufpreis : Nat)
 inductive Fassung where
   /-- Bis 30. Juni 2013: nur Nennbetrag bzw. Ausgabebetrag. -/
   | nennbetrag
-  /-- 1. Juli 2013 bis 30. Juni 2017: 1 000 Euro für begünstigte Neugründung. -/
+  /-- 1. Juli 2013 bis 28. Februar 2014: 1 000 Euro für begünstigte Neugründung unter 35 000 Euro Stammkapital. -/
   | neugruendung2013
+  /-- 1. März 2014 bis 30. Juni 2017: 1 000 Euro, ohne Grenze beim Stammkapital. -/
+  | neugruendung2014
   /-- 1. Juli 2017 bis 31. Dezember 2023: halbes Stammkapital, 500 Euro (mit Regelung nach § 10b GmbHG). -/
   | halb2017
   /-- Seit 1. Jänner 2024: halbes Stammkapital, 500 Euro (ohne § 10b GmbHG). -/
@@ -124,6 +136,7 @@ def fassung (tag : Datum) : Option Fassung :=
   if ¬ tag.gueltig ∨ Datum.lt tag ⟨1974, 1, 1⟩ then none
   else if Datum.le ⟨2024, 1, 1⟩ tag then some .seit2024
   else if Datum.le ⟨2017, 7, 1⟩ tag then some .halb2017
+  else if Datum.le ⟨2014, 3, 1⟩ tag then some .neugruendung2014
   else if Datum.le ⟨2013, 7, 1⟩ tag then some .neugruendung2013
   else some .nennbetrag
 
@@ -145,10 +158,11 @@ structure Gruendung where
   nurMindestinhalt : Bool
   /-- Die Erklärung regelt zusätzlich die Gründungsprivilegierung nach § 10b GmbHG (in Abs 8a nur bis 2023). -/
   mitGruendungsprivileg : Bool
-  /-- Fassung 2013: die Gesellschaft erfüllt die Voraussetzungen des Neugründungs-Förderungsgesetzes. -/
+  /-- Fassungen 2013 und 2014: die Gesellschaft erfüllt die Voraussetzungen des Neugründungs-Förderungsgesetzes. -/
   neufoeg : Bool
-  /-- Fassung 2013: die Partei stellt einen endgültigen Entwurf, der sich auf Mindestinhalt, Geschäftsführer und
-  Gründungskosten beschränkt und keine Änderung erfordert. -/
+  /-- Fassungen 2013 und 2014: die Partei stellt einen endgültigen Entwurf, der sich auf Mindestinhalt,
+  Geschäftsführer und Gründungskosten (seit 1. März 2014 auch die Gründungsprivilegierung) beschränkt und keine
+  Änderung erfordert. -/
   entwurfOhneAenderung : Bool
 
 /-- Abs 8 Satz 1 und 2: Nennbetrag, im Fall eines Ausgabebetrags dieser. -/
@@ -161,19 +175,23 @@ def Gruendung.mindestinhaltFall (g : Gruendung) (f : Fassung) : Bool :=
   | .seit2024 => g.gmbhBisVierNatuerliche && g.einPersonenErklaerung && g.nurMindestinhalt && !g.mitGruendungsprivileg
   | _ => false
 
-/-- § 5 Abs 8 und 8a: Bemessungsgrundlage für die Beurkundung oder Beglaubigung am Tag `tag`. -/
+/-- § 5 Abs 8 und 8a: Bemessungsgrundlage für die Beurkundung oder Beglaubigung am Tag `tag`. Die Grundregel
+(Nennbetrag, Ausgabebetrag) nennt nur die Beurkundung; das Modell wendet sie auch auf die Beglaubigung an (Lesart).
+`none`: Tag nicht erfasst, oder Juli 2013 bis Februar 2014 mit mindestens 35 000 Euro Stammkapital (Kopf, Lesarten). -/
 def gruendungsGrundlage (tag : Datum) (g : Gruendung) : Option Nat :=
   match fassung tag with
   | none => none
   | some f =>
-    some <|
-      if g.mindestinhaltFall f then 50000
-      else match f with
-        | .nennbetrag => g.kapitalGrundlage
-        | .neugruendung2013 =>
-          if g.einPersonenErklaerung && g.neufoeg && g.entwurfOhneAenderung && decide (g.stammkapital < 3500000)
-          then 100000 else g.kapitalGrundlage
-        | _ => if g.gmbhBisVierNatuerliche then g.stammkapital / 2 else g.kapitalGrundlage
+    if g.mindestinhaltFall f then some 50000
+    else match f with
+      | .nennbetrag => some g.kapitalGrundlage
+      | .neugruendung2013 =>
+        if g.einPersonenErklaerung && g.neufoeg && g.entwurfOhneAenderung then
+          if g.stammkapital < 3500000 then some 100000 else none
+        else some g.kapitalGrundlage
+      | .neugruendung2014 =>
+        some (if g.einPersonenErklaerung && g.neufoeg && g.entwurfOhneAenderung then 100000 else g.kapitalGrundlage)
+      | _ => some (if g.gmbhBisVierNatuerliche then g.stammkapital / 2 else g.kapitalGrundlage)
 
 /-- Eine Ein-Personen-GmbH mit 10 000 Euro Stammkapital, nur Mindestinhalt. -/
 def beispielGmbH : Gruendung :=
@@ -183,7 +201,8 @@ def beispielGmbH : Gruendung :=
 
 /-- Die Fassungsgrenzen. -/
 example : fassung ⟨2013, 6, 30⟩ = some .nennbetrag ∧ fassung ⟨2013, 7, 1⟩ = some .neugruendung2013 ∧
-    fassung ⟨2017, 6, 30⟩ = some .neugruendung2013 ∧ fassung ⟨2017, 7, 1⟩ = some .halb2017 ∧
+    fassung ⟨2014, 2, 28⟩ = some .neugruendung2013 ∧ fassung ⟨2014, 3, 1⟩ = some .neugruendung2014 ∧
+    fassung ⟨2017, 6, 30⟩ = some .neugruendung2014 ∧ fassung ⟨2017, 7, 1⟩ = some .halb2017 ∧
     fassung ⟨2023, 12, 31⟩ = some .halb2017 ∧ fassung ⟨2024, 1, 1⟩ = some .seit2024 ∧
     fassung ⟨1973, 12, 31⟩ = none := by decide
 
@@ -204,9 +223,12 @@ example : feilbietungGrundlage ⟨2024, 1, 1⟩ (some 900) 500 = some 900 ∧
 def beispielNeu (k : Nat) : Gruendung :=
   ⟨k, none, true, true, k, true, false, true, true⟩
 
-/-- An der Grenze 35 000 Euro („nicht erreicht“): 34 999,99 Euro ergeben 1 000 Euro, 35 000 Euro nicht. -/
-example : gruendungsGrundlage ⟨2015, 1, 1⟩ (beispielNeu 3499999) = some 100000 ∧
-    gruendungsGrundlage ⟨2015, 1, 1⟩ (beispielNeu 3500000) = some 3500000 := by decide
+/-- An der Grenze 35 000 Euro („nicht erreicht“, bis Februar 2014): 34 999,99 Euro ergeben 1 000 Euro, 35 000 Euro
+sind offen; seit März 2014 gibt es die Grenze nicht mehr. -/
+example : gruendungsGrundlage ⟨2014, 2, 28⟩ (beispielNeu 3499999) = some 100000 ∧
+    gruendungsGrundlage ⟨2014, 2, 28⟩ (beispielNeu 3500000) = none ∧
+    gruendungsGrundlage ⟨2014, 3, 1⟩ (beispielNeu 3500000) = some 100000 ∧
+    gruendungsGrundlage ⟨2015, 1, 1⟩ (beispielNeu 7000000) = some 100000 := by decide
 
 /-- Ohne Ein-Personen-Erklärung und ohne GmbH-Fall: Ausgabebetrag vor Nennbetrag. -/
 example : gruendungsGrundlage ⟨2024, 5, 1⟩ ⟨100000, some 150000, false, false, 100000, false, false, false, false⟩ =

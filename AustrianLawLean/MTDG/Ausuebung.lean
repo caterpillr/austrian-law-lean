@@ -120,7 +120,7 @@ theorem ohne_regelbeispiel_gesamtwertung (a b : Wertung) (v : Verurteilung) (h :
   cases a <;> cases b <;> simp [vertrauenswuerdig, h, Wertung.und, Wertung.nicht, Wertung.ofBool]
 
 /-- Die Grenze: genau ein Jahr genügt nicht, ein Tag mehr genügt. -/
-theorem ein_jahr_grenze :
+theorem ausuebung_ein_jahr_grenze :
     schwereVerurteilung ⟨true, 12, 0, false⟩ = false ∧ schwereVerurteilung ⟨true, 12, 1, false⟩ = true ∧
     schwereVerurteilung ⟨false, 24, 0, false⟩ = false ∧ schwereVerurteilung ⟨true, 24, 0, true⟩ = false := by
   decide
@@ -163,7 +163,7 @@ structure Voraussetzungen where
   sprachkenntnisse : Wertung
   imRegister : Bool
 
-/-- § 27 Abs 1: alle fünf Voraussetzungen; ein feststehender Mangel entscheidet vor offenen Wertungen.
+/-- § 27 Abs 1: alle fünf Voraussetzungen (`nein` heißt nur „nicht nach § 27“; §§ 49 und 50 berechtigen ohne ihn); ein feststehender Mangel entscheidet vor offenen Wertungen.
 @key 20012653/p27/abs1 -/
 def berechtigt27 (v : Voraussetzungen) : Wertung :=
   Wertung.und v.handlungsfaehig (Wertung.und v.gesundheitlichGeeignet (Wertung.und v.vertrauenswuerdig
@@ -345,11 +345,12 @@ structure Offenbarungsgruende where
   abrechnung : Wertung
   /-- Abs 3: soweit damit eine Anzeige nach § 37 oder eine Mitteilung nach § 37 B-KJHG 2013 erfüllt wird. -/
   anzeigeOderMitteilung : Wertung
-  /-- Die Offenbarung ist nach § 35 Abs 2 (Auskunft an Behandelnde) oder § 33 Abs 2 (Information der Ärztin / des Arztes) geboten. -/
-  gebotenNach35oder33 : Wertung
+  /-- Die Offenbarung ist gesetzlich geboten: Auskunft nach § 35 Abs 1 (Betroffene und Vertretung) oder Abs 2
+  (Behandelnde), Einsicht nach § 34 Abs 2 oder Information nach § 33 Abs 2. -/
+  gebotenNachGesetz : Wertung
 
 /-- § 36 Abs 1 bis 3: verletzt die Offenbarung eines beruflich anvertrauten Geheimnisses die Verschwiegenheit? `nein` heißt nur, dass
-§ 36 nicht entgegensteht (andere Gesetze sind nicht geprüft). § 36 Abs 2 und 3 nennen die nach § 35 Abs 2 oder § 33 Abs 2 gebotene
+§ 36 nicht entgegensteht (andere Gesetze sind nicht geprüft). § 36 Abs 2 und 3 nennen die nach §§ 33 bis 35 gebotene
 Auskunft nicht; greift kein genannter Grund, ist in diesem Fall offen, ob die gebotene Auskunft verletzt (*Lesart*: ein Gebot und ein
 Verbot zugleich soll das Modell nicht behaupten).
 @key 20012653/p36/abs1
@@ -357,7 +358,7 @@ Verbot zugleich soll das Modell nicht behaupten).
 @key 20012653/p36/abs3 -/
 def verletztVerschwiegenheit (g : Offenbarungsgruende) : Wertung :=
   match Wertung.nicht (Wertung.oder (Wertung.ofBool g.entbunden) (Wertung.oder g.notwendig (Wertung.oder g.abrechnung g.anzeigeOderMitteilung))) with
-  | .ja => if g.gebotenNach35oder33 = .nein then .ja else .offen
+  | .ja => if g.gebotenNachGesetz = .nein then .ja else .offen
   | w => w
 
 /-- Keiner der Gründe und keine gebotene Auskunft: die Offenbarung verletzt die Verschwiegenheit. -/
@@ -380,20 +381,24 @@ structure Werbung where
   diskriminierend : Wertung
   unsachlich : Wertung
 
-/-- § 39 Abs 1: verboten ist eine dem Ansehen abträgliche Werbung, „insbesondere jede“ vergleichende, diskriminierende oder
-unsachliche (die drei sind darum immer verboten).
+/-- § 39 Abs 1: „Im Zusammenhang mit der freiberuflichen Berufsausübung“ ist eine dem Ansehen abträgliche Werbung
+verboten, „insbesondere jede“ vergleichende, diskriminierende oder unsachliche (die drei sind darum immer verboten).
+`none`: kein Zusammenhang mit freiberuflicher Ausübung, § 39 sagt dazu nichts.
 @key 20012653/p39/abs1 -/
-def werbungVerboten (w : Werbung) : Wertung :=
-  Wertung.oder w.abtraeglich (Wertung.oder w.vergleichend (Wertung.oder w.diskriminierend w.unsachlich))
+def werbungVerboten (freiberuflich : Bool) (w : Werbung) : Option Wertung :=
+  if freiberuflich then
+    some (Wertung.oder w.abtraeglich (Wertung.oder w.vergleichend (Wertung.oder w.diskriminierend w.unsachlich)))
+  else none
 
 /-- Vergleichende Werbung ist verboten, auch wenn sie dem Ansehen nicht abträglich wäre. -/
-theorem vergleichende_immer_verboten (w : Werbung) (h : w.vergleichend = .ja) : werbungVerboten w = .ja := by
+theorem vergleichende_immer_verboten (w : Werbung) (h : w.vergleichend = .ja) : werbungVerboten true w = some .ja := by
   obtain ⟨a, v, d, u⟩ := w
   subst h
   cases a <;> cases d <;> cases u <;> rfl
 
-example : werbungVerboten ⟨.nein, .nein, .nein, .nein⟩ = .nein ∧ werbungVerboten ⟨.ja, .nein, .nein, .nein⟩ = .ja ∧
-    werbungVerboten ⟨.nein, .nein, .offen, .nein⟩ = .offen := by decide
+example : werbungVerboten true ⟨.nein, .nein, .nein, .nein⟩ = some .nein ∧ werbungVerboten true ⟨.ja, .nein, .nein, .nein⟩ = some .ja ∧
+    werbungVerboten true ⟨.nein, .nein, .offen, .nein⟩ = some .offen ∧
+    werbungVerboten false ⟨.ja, .ja, .ja, .ja⟩ = none := by decide
 
 /-- § 39 Abs 2: Vergütungen „für die Zuweisung von Personen an sie oder durch sie“ sind verboten; das Rechtsgeschäft ist nichtig und
 Leistungen daraus können zurückgefordert werden. `fuerZuweisung`: die Vergütung ist für eine Zuweisung; `vonOderAnAngehoerige`: die

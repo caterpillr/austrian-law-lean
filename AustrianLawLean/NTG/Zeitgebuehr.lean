@@ -22,7 +22,7 @@ Zitate:
 ## Geltungsbeginn
 
 Die Beträge gelten für Tätigkeiten ab dem 1. Mai 2023 (BGBl. II Nr. 132/2023 § 2); davor `none`. Die §§ 6, 27 und
-28 gelten seit 1. Jänner 1974 unverändert (§ 36 NTG), § 26 in der Fassung BGBl. I Nr. 132/2001.
+28 gelten seit 1. Jänner 1974 unverändert (§ 36 NTG), § 26 in der Fassung BGBl. I Nr. 98/2001.
 
 ## Lesarten
 
@@ -70,12 +70,15 @@ structure Zeitaufwand where
   mitFesterGebuehr : Nat
 
 /-- § 6 Abs 2 und 3: die anzurechnende Zeit. Mehr Minuten mit fester Gebühr als insgesamt sind eine unmögliche
-Eingabe und zählen als 0. -/
+Eingabe; `minuten` zählt dann 0, `zeitgebuehrAus` gibt `none`. -/
 def Zeitaufwand.minuten (z : Zeitaufwand) : Nat :=
   z.verfassen + z.besprechungen + z.vorarbeiten + z.wege - z.mitFesterGebuehr
 
-/-- § 6 Abs 1 bis 3: Zeitgebühr am Tag `bewirkt`; `none` vor dem 1. Mai 2023. -/
-def zeitgebuehrAus (stichtag : Datum) (z : Zeitaufwand) : Option Nat := zeitgebuehr stichtag z.minuten
+/-- § 6 Abs 1 bis 3: Zeitgebühr am Tag `bewirkt`; `none` vor dem 1. Mai 2023 und bei mehr Minuten mit fester
+Gebühr als insgesamt. -/
+def zeitgebuehrAus (stichtag : Datum) (z : Zeitaufwand) : Option Nat :=
+  if z.verfassen + z.besprechungen + z.vorarbeiten + z.wege < z.mitFesterGebuehr then none
+  else zeitgebuehr stichtag z.minuten
 
 /-- § 6 Abs 4: Wertgebühr (oder feste Gebühr) samt Wegzeit, wenn die gewöhnlich in der Kanzlei vorgenommene Tätigkeit
 auf Verlangen der Partei auswärts vorgenommen wird. -/
@@ -180,10 +183,13 @@ theorem beurkundung_nie_unter_wertgebuehr (m w : Nat) : w ≤ vervielfachtBetrag
   simp only [vervielfachtBetrag]
   exact Nat.le_max_right _ _
 
-/-- Nur die Beurkundung (Z 4) weicht auf die Wertgebühr aus, ein Vertrag (Z 3) nicht. -/
-theorem wertgebuehr_nur_bei_beurkundung :
-    vervielfachtBetrag .sonstigerVertrag 30 (some 100000) = 7740 ∧
-    vervielfachtBetrag .beurkundung 30 (some 100000) = 100000 := by
-  decide
+/-- Nur die Beurkundung (Z 4) weicht auf die Wertgebühr aus: Bei jeder anderen Tätigkeit ändert die Wertgebühr
+nichts. -/
+theorem wertgebuehr_nur_bei_beurkundung (t : Taetigkeit) (h : t ≠ .beurkundung) (m w : Nat) :
+    vervielfachtBetrag t m (some w) = vervielfachtBetrag t m none := by
+  cases t <;> first | rfl | exact absurd rfl h
+
+example : vervielfachtBetrag .sonstigerVertrag 30 (some 100000) = 7740 ∧
+    vervielfachtBetrag .beurkundung 30 (some 100000) = 100000 := by decide
 
 end AustrianLawLean.NTG.Zeitgebuehr

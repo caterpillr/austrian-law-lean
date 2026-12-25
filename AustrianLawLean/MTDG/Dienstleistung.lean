@@ -58,7 +58,7 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.HebG.Pflichten (abStichtag)
 
-/-- § 50 Abs 1: berechtigt sind Staatsangehörige eines EWR-Staates oder der Schweiz mit Qualifikationsnachweis nach § 44 Abs 1 bis 3, die
+/-- § 50 Abs 1 (nicht § 50 Abs 8 Z 1 und Abs 9, die den partiellen Zugang voraussetzen): berechtigt sind Staatsangehörige eines EWR-Staates oder der Schweiz mit Qualifikationsnachweis nach § 44 Abs 1 bis 3, die
 in einem anderen solchen Staat rechtmäßig niedergelassen sind.
 @key 20012653/p50/abs1 -/
 def dienstleistungsBefugt (staatsangehoerigEwrCh qualifikation44 rechtmaessigNiedergelassen : Bool) : Bool :=
@@ -87,11 +87,11 @@ def meldungVollstaendig (m : Meldung) : Bool :=
 example : meldepflichtig true true = true ∧ meldepflichtig false true = false ∧ meldungVollstaendig ⟨true, true, true, true⟩ = true ∧
     meldungVollstaendig ⟨true, true, true, false⟩ = false := by decide
 
-/-- § 50 Abs 3 Satz 1: Die „Meldung gemäß Abs. 2“ ist einmal jährlich zu erneuern, wenn in dem Jahr Leistungen beabsichtigt sind. Wo
-keine Meldung nach Abs 2 nötig war (kein Aufenthalt erforderlich), gibt es nichts zu erneuern.
+/-- § 50 Abs 3 Satz 1: Die „Meldung gemäß Abs. 2“ ist einmal jährlich zu erneuern, wenn in dem Jahr Leistungen beabsichtigt
+sind. `meldungNachAbs2`: eine solche Meldung war nach Abs 2 zu erstatten; sonst gibt es nichts zu erneuern.
 @key 20012653/p50/abs3/satz1 -/
-def erneuerungNoetig (erfordertAufenthalt leistungImJahrBeabsichtigt meldungFuerDasJahr : Bool) : Bool :=
-  erfordertAufenthalt && leistungImJahrBeabsichtigt && !meldungFuerDasJahr
+def erneuerungNoetig (meldungNachAbs2 leistungImJahrBeabsichtigt meldungFuerDasJahr : Bool) : Bool :=
+  meldungNachAbs2 && leistungImJahrBeabsichtigt && !meldungFuerDasJahr
 
 example : erneuerungNoetig true true false = true ∧ erneuerungNoetig true true true = false ∧ erneuerungNoetig true false false = false ∧
     erneuerungNoetig false true false = false := by decide
@@ -128,9 +128,12 @@ def darfAufgenommenWerden (vollstaendig tag : Datum) (e : Entscheidung) : Option
     | .positiv => .ja
     | .untersagt => .nein
     | .unterschied zustellung =>
-      match (Anerkennung.behoerdenfristEnde zustellung 1).rechtzeitig tag.toTag with
-      | .nein => .offen
-      | _ => .nein
+      -- Kam die Entscheidung erst nach der Zweimonatsfrist, ist nach Abs 7 offen, ob schon begonnen werden durfte.
+      if abgelaufen vollstaendig zustellung 2 = .nein then
+        match (Anerkennung.behoerdenfristEnde zustellung 1).rechtzeitig tag.toTag with
+        | .nein => .offen
+        | _ => .nein
+      else .offen
     | .keine =>
       match abgelaufen vollstaendig tag 2, abgelaufen vollstaendig tag 1 with
       | .ja, _ => .ja
@@ -157,7 +160,7 @@ theorem untersagung_sperrt (v t : Datum) (hv : Datum.lt v ⟨2024, 9, 1⟩ = fal
 
 /-- Beispiel: vollständige Meldung am Montag, 2. März 2026. Die Zweimonatsfrist endet rechnerisch am Samstag, 2. Mai, nach § 33 Abs 2 AVG
 am Montag, 4. Mai; die Monatsfrist am Donnerstag, 2. April. -/
-theorem beispiel_fristen :
+theorem dienstleistung_beispiel_fristen :
     darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ .keine = some .nein ∧
     darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ .keine = some .offen ∧
     darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2026, 5, 3⟩ .keine = some .offen ∧
@@ -167,6 +170,7 @@ theorem beispiel_fristen :
     darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ (.unterschied ⟨2026, 3, 16⟩) = some .nein ∧
     darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2026, 4, 17⟩ (.unterschied ⟨2026, 3, 16⟩) = some .offen ∧
     darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ .untersagt = some .nein ∧
+    darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2026, 6, 20⟩ (.unterschied ⟨2026, 6, 10⟩) = some .offen ∧
     darfAufgenommenWerden ⟨2024, 8, 1⟩ ⟨2025, 1, 1⟩ .keine = none := by decide +kernel
 
 /-- § 50 Abs 6 Satz 1: Die Monatsfrist für die Eignungsprüfung läuft ab Zustellung der Entscheidung; `ja`: sie ist noch nicht abgelaufen. -/
@@ -174,13 +178,13 @@ def pruefungsfristOffen (zustellung tag : Datum) : Option Wertung :=
   abStichtag ⟨2024, 9, 1⟩ zustellung ((Anerkennung.behoerdenfristEnde zustellung 1).rechtzeitig tag.toTag)
 
 /-- § 50 Abs 6 Satz 1 und 2: Zu untersagen ist, wenn ein wesentlicher Unterschied besteht, **der die Gesundheit gefährden könnte**, und
-der Nachweis in der Eignungsprüfung nicht erbracht wird.
+der Nachweis in der Eignungsprüfung nicht erbracht wird. `nachweisErbracht = .offen`: die Prüfung steht noch aus.
 @key 20012653/p50/abs6/satz2 -/
-def zuUntersagen (wesentlicherUnterschied gesundheitsgefaehrdend : Wertung) (nachweisErbracht : Bool) : Wertung :=
-  Wertung.und wesentlicherUnterschied (Wertung.und gesundheitsgefaehrdend (Wertung.ofBool (!nachweisErbracht)))
+def zuUntersagen (wesentlicherUnterschied gesundheitsgefaehrdend nachweisErbracht : Wertung) : Wertung :=
+  Wertung.und wesentlicherUnterschied (Wertung.und gesundheitsgefaehrdend (Wertung.nicht nachweisErbracht))
 
 example : pruefungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some .ja ∧ pruefungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ = some .nein ∧
-    zuUntersagen .ja .ja false = .ja ∧ zuUntersagen .ja .nein false = .nein ∧ zuUntersagen .ja .ja true = .nein ∧
-    zuUntersagen .ja .offen false = .offen := by decide +kernel
+    zuUntersagen .ja .ja .nein = .ja ∧ zuUntersagen .ja .nein .nein = .nein ∧ zuUntersagen .ja .ja .ja = .nein ∧
+    zuUntersagen .ja .offen .nein = .offen ∧ zuUntersagen .ja .ja .offen = .offen := by decide +kernel
 
 end AustrianLawLean.MTDG.Dienstleistung

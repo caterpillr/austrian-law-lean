@@ -34,7 +34,7 @@ Zitate:
 
 ## Geltungsbeginn
 
-Die §§ 2, 3, 7, 8 und 9 stehen seit 1. Jänner 1974 unverändert (§ 36 NTG), § 4a in der Fassung BGBl. I Nr. 132/2001
+Die §§ 2, 3, 7, 8 und 9 stehen seit 1. Jänner 1974 unverändert (§ 36 NTG), § 4a in der Fassung BGBl. I Nr. 98/2001
 (seit 1. Jänner 2002). `gebuehrBeiBehinderung` sagt nichts über Tätigkeiten davor. Feiertage nach § 7 Abs 2 ARG
 gelten in der heutigen Fassung; frühere Fassungen der Feiertagsliste sind nicht nachgebildet.
 
@@ -78,7 +78,7 @@ Abfrage: Oberster Gerichtshof, Rechtssätze mit der Norm „NTG“ (27 Treffer, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 4a, 7, 8, 9 NTG (Erhöhung bis zum Doppelten, Nacht- und Wochenendzuschlag, mehrere Geschäfte, unvollendet, unwirksam) | `zuschlag_zeitfenster`, `behinderung_unerheblich`, `mehrere_geschaefte_summe`, `pensionierung_kein_verschulden`
+-- Modultabelle: §§ 3, 4a, 7, 8, 9 NTG (Erhöhung bis zum Doppelten, Nacht- und Wochenendzuschlag, mehrere Geschäfte, unvollendet, unwirksam) | `zuschlag_zeitfenster`, `behinderung_unerheblich`, `mehrere_geschaefte_ohne_eigene`
 
 namespace AustrianLawLean.NTG.Zuschlaege
 
@@ -88,10 +88,10 @@ open AustrianLawLean.NTG.Tarif
 
 /-! ## § 3 Abs 1: höhere Wertgebühr bis zum Doppelten -/
 
-/-- § 3 Abs 1: Überschreitet die Gebühr `verlangt` die Obergrenze nicht? Ob weniger als die tarifmäßige Gebühr
-verlangt werden darf, prüft das Modell nicht. Ist sie innerhalb des Ausmaßes, das bei erhöhtem Aufwand zulässig ist? `merkmal` ist
-die Wertung, ob die Tätigkeit ungewöhnlich umfangreich, schwierig, verantwortlich oder zeitaufwendig ist. Ohne
-Merkmal gilt genau die tarifmäßige Gebühr, mit Merkmal bis zum Doppelten. -/
+/-- § 3 Abs 1 (nur Wertgebühr): Ist die verlangte Gebühr zulässig? `merkmal` ist die Wertung, ob die Tätigkeit
+ungewöhnlich umfangreich, schwierig, verantwortlich oder zeitaufwendig ist. Bis zur tarifmäßigen Gebühr ja, mit
+Merkmal bis zum Doppelten, darüber nie. Ob weniger als die tarifmäßige Gebühr verlangt werden darf, prüft das
+Modell nicht. -/
 def erhoehungZulaessig (merkmal : Wertung) (tarif verlangt : Nat) : Wertung :=
   if verlangt ≤ tarif then .ja
   else if 2 * tarif < verlangt then .nein
@@ -99,9 +99,10 @@ def erhoehungZulaessig (merkmal : Wertung) (tarif verlangt : Nat) : Wertung :=
 
 /-! ## § 3 Abs 2: Nacht, Wochenende, Feiertag -/
 
-/-- Ob die Uhrzeit (Minute des Tages) in die Zeit von 18 Uhr bis 8 Uhr fällt; die beiden Randminuten sind offen. -/
+/-- Ob die Uhrzeit (Minute des Tages) in die Zeit von 18 Uhr bis 8 Uhr fällt; die beiden Randminuten sind offen, ebenso Werte, die keine
+Minute eines Tages sind. -/
 def nachtzeit (minute : Nat) : Wertung :=
-  if minute = 18 * 60 ∨ minute = 8 * 60 then .offen
+  if 1440 ≤ minute ∨ minute = 18 * 60 ∨ minute = 8 * 60 then .offen
   else if 18 * 60 < minute ∨ minute < 8 * 60 then .ja else .nein
 
 /-- Samstag, Sonntag oder gesetzlicher Feiertag (§ 7 ARG). -/
@@ -179,7 +180,8 @@ def keineGebuehrUnwirksam (unwirksam verschuldenNotar : Bool) : Bool := unwirksa
 unbrauchbar sind: keine Gebühr (ohne Frage nach dem Verschulden). -/
 def keineGebuehrUnbrauchbar (unbrauchbarWegenMangel : Bool) : Bool := unbrauchbarWegenMangel
 
-/-- § 9: die geschuldete Gebühr. -/
+/-- § 9: die geschuldete Gebühr. `urkunde`: es geht um die errichtete Urkunde selbst (Fall 1), sonst um eine
+Ausfertigung, Abschrift, ein Zeugnis oder eine Beurkundung im Sinn des Falls 2; der Aufrufer ordnet zu. -/
 def nachParagraph9 (gebuehr : Nat) (urkunde unwirksam verschuldenNotar unbrauchbar : Bool) : Nat :=
   if urkunde && keineGebuehrUnwirksam unwirksam verschuldenNotar then 0
   else if !urkunde && keineGebuehrUnbrauchbar unbrauchbar then 0
@@ -262,7 +264,7 @@ theorem behinderung_unerheblich (g m n : Nat) : gebuehrBeiBehinderung g m = gebu
 example : gebuehrBeiBehinderung 5000 9000 = 5000 := by decide
 
 /-- § 7: Ohne weitere eigenständige Geschäfte bleibt es bei der Gebühr des Hauptgeschäfts. -/
-theorem mehrere_geschaefte_summe (haupt : Nat) (weitere : List Geschaeft)
+theorem mehrere_geschaefte_ohne_eigene (haupt : Nat) (weitere : List Geschaeft)
     (h : ∀ g ∈ weitere, g.eigeneGebuehr = false) : urkundeGebuehr haupt weitere = haupt := by
   unfold urkundeGebuehr
   rw [List.filter_eq_nil_iff.mpr (fun g hg => by simp [h g hg])]
@@ -271,7 +273,8 @@ theorem mehrere_geschaefte_summe (haupt : Nat) (weitere : List Geschaeft)
 example : urkundeGebuehr 100 [⟨9, true, false, false⟩, ⟨7, false, true, false⟩, ⟨3, false, false, true⟩] = 100 := by
   decide
 
-/-- § 8 (RS0038401): Die Pensionierung ist kein Verschulden: Der Anspruch besteht nach dem erbrachten Teil. -/
+/-- § 8 (RS0038401): Die Pensionierung ist kein Verschulden: Der Anspruch besteht nach dem erbrachten Teil.
+Ausgewiesen: entfaltet nur `unvollendet`. -/
 theorem pensionierung_kein_verschulden (g p : Nat) (v : Bool) :
     unvollendet g p false v = aufrunden10 ((g * min p 100 + 99) / 100) := by
   simp [unvollendet]

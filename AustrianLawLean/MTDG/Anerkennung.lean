@@ -162,7 +162,10 @@ der Aufrufer als `eapBeginn` an (ob der Samstag als Werktag zählt, ist offen).
 @key 20012653/p44/abs6/satz2
 @key 20012653/p44/abs6/satz3 -/
 def entscheidungsfristOffen (vollstaendig : Datum) (eapBeginn : Option Datum) (tag : Datum) : Option Wertung :=
-  let beginn := eapBeginn.getD vollstaendig
+  -- Die Frist läuft ab vollständiger Vorlage, beim Einheitlichen Ansprechpartner nicht vor `eapBeginn`.
+  let beginn := match eapBeginn with
+    | some e => if Datum.lt vollstaendig e then e else vollstaendig
+    | none => vollstaendig
   abStichtag ⟨2024, 9, 1⟩ vollstaendig ((behoerdenfristEnde beginn 4).rechtzeitig tag.toTag)
 
 /-- § 44 Abs 7: Nach einer Aussetzung von länger als sechs Monaten sind mit dem Fortsetzungsantrag neue Nachweise vorzulegen.
@@ -183,7 +186,7 @@ def einzustellen (aussetzungsantrag : Datum) (fortsetzung : Option Datum) (tag :
     | none => Wertung.nicht (ende.rechtzeitig tag.toTag)
 
 /-- Die Sechsmonatsgrenze: am Tag sechs Monate nach dem Antrag genügt der alte Nachweis, am Tag danach nicht mehr (Beispieldatum). -/
-theorem sechs_monate_grenze :
+theorem anerkennung_sechs_monate_grenze :
     neueNachweise ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ = false ∧ neueNachweise ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ = true := by decide +kernel
 
 /-- Fällt der Jahrestag auf einen Sonntag (1. November 2026), läuft die Frist erst am Montag ab. -/
@@ -196,6 +199,7 @@ example : einzustellen ⟨2025, 11, 1⟩ (some ⟨2026, 5, 1⟩) ⟨2027, 1, 1�
     bestaetigungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some .ja ∧ bestaetigungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ = some .nein ∧
     entscheidungsfristOffen ⟨2026, 3, 2⟩ none ⟨2026, 7, 2⟩ = some .ja ∧ entscheidungsfristOffen ⟨2026, 3, 2⟩ none ⟨2026, 7, 3⟩ = some .nein ∧
     entscheidungsfristOffen ⟨2026, 3, 2⟩ (some ⟨2026, 3, 5⟩) ⟨2026, 7, 3⟩ = some .ja ∧
+    entscheidungsfristOffen ⟨2026, 6, 1⟩ (some ⟨2026, 3, 5⟩) ⟨2026, 9, 1⟩ = some .ja ∧
     entscheidungsfristOffen ⟨2024, 8, 1⟩ none ⟨2024, 9, 2⟩ = none := by decide +kernel
 
 /-! ## § 44 Abs 11 und 12, § 52 Abs 2 und 3: vorläufige Assistenztätigkeit -/
@@ -215,7 +219,8 @@ def assistenzBeruf : Beruf → Option Assistenz
   | _ => none
 
 /-- § 44 Abs 11 und 12, § 52 Abs 2 und 3: Darf am Tag `tag` die Assistenz ausgeübt werden? `bescheid` ist der Anerkennungs- oder
-Nostrifizierungsbescheid, `mitAusgleich` sagt, dass die Anerkennung unter der Bedingung von Ausgleichsmaßnahmen erfolgte (bei der
+Nostrifizierungsbescheid; `false` heißt nur: nicht mehr nach diesen Absätzen (ein abgeschlossener Lehrgang oder
+das MABG können weiter berechtigen). `mitAusgleich` sagt, dass die Anerkennung unter der Bedingung von Ausgleichsmaßnahmen erfolgte (bei der
 Nostrifizierung: nur Ergänzungen fehlen). Zwei Jahre ab Erlassung, nicht verlängerbar. `none` vor dem 1. September 2024.
 @key 20012653/p52/abs2
 @key 20012653/p52/abs3 -/
@@ -252,6 +257,8 @@ theorem antritte_grenze : antrittZulaessig 0 = true ∧ antrittZulaessig 2 = tru
 
 /-- Die Voraussetzungen des § 49 Abs 1: Nachweis in einem Teilgebiet (in EWR oder Schweiz erworben), Antrag und Z 1 bis 5. -/
 structure Teilzugang where
+  /-- Nachweis in einem Teilgebiet, in EWR oder Schweiz erworben; nach § 49 Abs 2 mit § 44 Abs 2 bis 10 zählen auch die
+  dort gleichgestellten Nachweise (Drittstaat, Vereinigtes Königreich), was der Aufrufer hier einträgt. -/
   nachweisTeilgebietEwrCh : Bool
   antragGestellt : Bool
   imHerkunftsstaatUneingeschraenkt : Wertung
@@ -288,16 +295,17 @@ example : nachweisAusserhalbEwr false true true = true ∧ nachweisAusserhalbEwr
 
 /-- § 53 Abs 1 und 2: Kommt eine Bewilligung zu Fortbildungszwecken in Betracht? Fehlen Grundlagenwissen oder Deutsch, ist sie
 ausgeschlossen; sonst entscheidet die Behörde „unter Bedachtnahme“ auf Kenntnisse und Deutsch (offen).
+Gleichwertigkeit, fehlende Grundlagen und fehlendes Deutsch sind Wertungen.
 @key 20012653/p53/abs1
 @key 20012653/p53/abs2 -/
-def bewilligungMoeglich (gleichwertigeAusbildung grundlagenFehlen deutschFehlt : Bool) : Wertung :=
-  if !gleichwertigeAusbildung || grundlagenFehlen || deutschFehlt then .nein else .offen
+def bewilligungMoeglich (gleichwertigeAusbildung grundlagenFehlen deutschFehlt : Wertung) : Wertung :=
+  Wertung.und (Wertung.und gleichwertigeAusbildung (Wertung.und (Wertung.nicht grundlagenFehlen) (Wertung.nicht deutschFehlt))) .offen
 
-theorem deutsch_schliesst_aus (g f : Bool) : bewilligungMoeglich g f true = .nein := by
+theorem deutsch_schliesst_aus (g f : Wertung) : bewilligungMoeglich g f .ja = .nein := by
   cases g <;> cases f <;> rfl
 
-example : bewilligungMoeglich true false false = .offen ∧ bewilligungMoeglich true true false = .nein ∧
-    bewilligungMoeglich false false false = .nein := by decide
+example : bewilligungMoeglich .ja .nein .nein = .offen ∧ bewilligungMoeglich .ja .ja .nein = .nein ∧
+    bewilligungMoeglich .nein .nein .nein = .nein := by decide
 
 /-- § 53 Abs 1: „bis zur Höchstdauer von zwei Jahren“.
 Erster und letzter Tag der Tätigkeit zählen mit (*Lesart*).

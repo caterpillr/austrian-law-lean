@@ -29,7 +29,7 @@ theorem frage_bestand : Ausuebung.sitzeZulaessig ⟨2026, 12, 25⟩ ⟨3, 3, 0, 
 /-- **Frage:** Darf eine Diätologin in ihrer Praxis mit dem Vergleich werben, sie sei besser als die Kollegin nebenan?
     **Antwort:** Nein. Vergleichende Werbung im Zusammenhang mit der freiberuflichen Ausübung ist verboten (§ 39 Abs 1
     MTD-Gesetz 2024). Angenommen ist, dass die Aussage wirklich vergleichend ist. -/
-theorem frage_werbung : Ausuebung.werbungVerboten ⟨.offen, .ja, .offen, .offen⟩ = .ja := by decide
+theorem frage_werbung : Ausuebung.werbungVerboten true ⟨.offen, .ja, .offen, .offen⟩ = some .ja := by decide
 
 /-- **Frage:** Ein Ergotherapeut erzählt ohne Entbindung und ohne einen anderen gesetzlichen Grund beim Abendessen
     von der Krankheit einer Klientin. Verletzt er seine Verschwiegenheit?
@@ -37,7 +37,7 @@ theorem frage_werbung : Ausuebung.werbungVerboten ⟨.offen, .ja, .offen, .offen
     Ausnahmen greift, und die Auskunft ist auch nicht gegenüber anderen Behandelnden geboten (§ 36 MTD-Gesetz 2024). -/
 theorem frage_geheimnis : Ausuebung.verletztVerschwiegenheit ⟨false, .nein, .nein, .nein, .nein⟩ = .ja := by decide
 
-/-- **Frage:** Sie haben Klinische Linguistik studiert und arbeiten seit 2023 in einem Krankenhaus unter Anordnung und
+/-- **Frage:** Sie haben Klinische Linguistik studiert und arbeiten seit Jänner 2025 in einem Krankenhaus unter Anordnung und
     Aufsicht in der Logopädie. Gilt Ihre Ausnahme auch noch im Februar 2035?
     **Antwort:** Nein. Die Ausnahme tritt mit Ablauf des 1. Jänner 2035 außer Kraft (§ 60 Abs 5 MTD-Gesetz 2024). -/
 theorem frage_logopaedie : Ausuebung.logopaedieAusgenommen ⟨2035, 2, 1⟩ Ausuebung.musterLogopaedie = some false := by decide +kernel
