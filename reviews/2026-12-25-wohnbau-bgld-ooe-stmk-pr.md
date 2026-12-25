@@ -92,3 +92,4 @@ Klassen: 1 verdrehte Ungleichung oder Rundung, 2 sachlicher Widerspruch, 3 über
 | 2 (Leerstand) | Behoben: Eingabe `inDarlehenslaufzeit` mit Grenzbeispiel. |
 | 3 bis 5 (Stellen) | Behoben: Schlüssel auf den Satz eingeschränkt, Rest als nicht modelliert ausgewiesen. |
 | Klasse 4 | Sätze als ausgewiesen gekennzeichnet; Fondsdarlehen, Lesart zum Umbau, Eigentumsantrag und Bauzuschüsse in Kopf bzw. Doc-Kommentar ergänzt. |
+| Nachtrag aus der Schlussdurchsicht | `nachlassZulaessig` gibt für Förderungen nach dem Gesetz 2018 `none` statt `some false`: § 17 Abs 5 sagt dazu nichts. |

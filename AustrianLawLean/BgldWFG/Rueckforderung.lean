@@ -237,18 +237,17 @@ def verfuegungMoeglich (stichtag : Datum) (unterLebenden : Bool) : Option Bool :
 def vorzeitigeTilgungMoeglich (recht : Recht) (stichtag : Datum) (vollZugezaehlt inKuendigungsfrist : Bool) : Option Bool :=
   if Datum.lt stichtag fassung || !anwendbar recht vollZugezaehlt then none else some (!inKuendigungsfrist)
 
-/-- § 17 Abs 5 Satz 2 und Abs 6: Ein Nachlass bei vorzeitiger Tilgung kann nur für die Förderungen der genannten früheren Gesetze bewilligt werden,
+/-- § 17 Abs 5 Satz 2 und Abs 6: Ein Nachlass bei vorzeitiger Tilgung kann für die Förderungen der genannten früheren Gesetze bewilligt werden,
     höchstens 50 % des aushaftenden Betrags; ausgeschlossen bei Zinsenzuschüssen zu einem Fremddarlehen nach § 21 des Gesetzes 2005 oder § 22 des
     Gesetzes 1991. Während der Kündigungsfrist ist keine vorzeitige Tilgung und damit kein Nachlass möglich (§ 6 Abs 6). `none` vor dem
-    1. September 2018 oder bei einem älteren, noch nicht zur Gänze zugezählten Darlehen.
+    1. September 2018, bei einem älteren, noch nicht zur Gänze zugezählten Darlehen und bei Förderungen nach diesem Gesetz: Für sie sagt der
+    Text zum Nachlass nichts.
     @key p17/abs5
     @key p17/abs6 -/
 def nachlassZulaessig (recht : Recht) (stichtag : Datum) (vollZugezaehlt inKuendigungsfrist zinsenzuschussFremddarlehen : Bool)
     (aushaftendCent nachlassCent : Nat) : Option Bool :=
-  if Datum.lt stichtag fassung || (recht != .bgldWfg2018 && !vollZugezaehlt) then none
-  else some (match recht with
-    | .bgldWfg2018 => false
-    | _ => !inKuendigungsfrist && !zinsenzuschussFremddarlehen && decide (2 * nachlassCent ≤ aushaftendCent))
+  if Datum.lt stichtag fassung || recht = .bgldWfg2018 || !vollZugezaehlt then none
+  else some (!inKuendigungsfrist && !zinsenzuschussFremddarlehen && decide (2 * nachlassCent ≤ aushaftendCent))
 
 /-- § 19 Abs 1 und 2: Fremddarlehen, zu dem Zinsenzuschüsse gewährt werden können. `laufzeitMonate`: höchstens 32,5 Jahre = 390 Monate.
     @key p19/abs1
@@ -373,7 +372,7 @@ example : nachlassZulaessig .wfg1984 ⟨2026, 3, 2⟩ true false false 1000000 5
     ∧ nachlassZulaessig .wfg1984 ⟨2026, 3, 2⟩ true false false 1000000 500001 = some false
     ∧ nachlassZulaessig .wfg1954 ⟨2026, 3, 2⟩ true false false 1000000 1 = some true
     ∧ nachlassZulaessig .bgldWfg2005 ⟨2026, 3, 2⟩ true false true 1000000 1 = some false
-    ∧ nachlassZulaessig .bgldWfg2018 ⟨2026, 3, 2⟩ true false false 1000000 1 = some false := by decide
+    ∧ nachlassZulaessig .bgldWfg2018 ⟨2026, 3, 2⟩ true false false 1000000 1 = none := by decide
 example : nachlassZulaessig .wfg1984 ⟨2026, 3, 2⟩ true true false 1000000 1 = some false
     ∧ nachlassZulaessig .wfg1984 ⟨2026, 3, 2⟩ false false false 1000000 1 = none := by decide
 example : widerrufPflicht .wfg1984 ⟨2026, 3, 2⟩ true false = none

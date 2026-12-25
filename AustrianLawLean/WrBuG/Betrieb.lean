@@ -149,10 +149,13 @@ def preisregelErfuellt (stichtag : Datum) (alkoholfrei alkoholisch : List Getrae
 def hoechststrafeCent : Nat := 140000
 
 /-- § 12 Abs 1: Die aufgezählten Bestimmungen; `absatz` als Zeichenkette, weil § 4 Buchstabenabsätze hat. Strafbar ist
-    auch, wer den auf Grund des Gesetzes ergangenen Verordnungen und Bescheiden zuwiderhandelt: Für § 7 Abs 4 (Ausschankzeit
-    durch Bescheid) und § 9 Abs 2 und 3 entscheidet der Paragraph allein daher nicht (`none`). -/
+    auch, wer den auf Grund des Gesetzes ergangenen Verordnungen und Bescheiden zuwiderhandelt. Wo ein Absatz
+    selbst nicht aufgezählt ist, aber eine Verordnung oder einen Bescheid trägt, entscheidet er allein daher nicht (`none`):
+    § 4 Abs 3b und 3d, § 11 Abs 3 und 5 und § 12 Abs 2 (Untersagung), § 7 Abs 2 und 4 (Ausschankzeit), § 9 Abs 2 und 3. -/
 def strafbar (stichtag : Datum) (paragraph : Nat) (absatz : String) : Option Bool :=
-  if decide (paragraph = 7 ∧ absatz = "4") || decide (paragraph = 9 ∧ absatz ∈ ["2", "3"]) then none else
+  if decide (paragraph = 4 ∧ absatz ∈ ["3b", "3d"]) || decide (paragraph = 7 ∧ absatz ∈ ["2", "4"]) ||
+      decide (paragraph = 9 ∧ absatz ∈ ["2", "3"]) || decide (paragraph = 11 ∧ absatz ∈ ["3", "5"]) ||
+      decide (paragraph = 12 ∧ absatz = "2") then none else
   abFassung ⟨2023, 4, 1⟩ stichtag
     (decide (paragraph = 2 ∧ absatz ∈ ["1", "2"]) || decide (paragraph = 3) || decide (paragraph = 8) ||
       decide (paragraph = 10) || decide (paragraph = 4 ∧ absatz ∈ ["1", "3", "3c", "3e", "3f", "3g"]) ||
@@ -233,7 +236,10 @@ example : alkoholAusschankVerboten ⟨2026, 1, 1⟩ true = some true ∧
 theorem strafe_grenze : strafbar ⟨2026, 1, 1⟩ 4 "3c" = some true ∧ strafbar ⟨2026, 1, 1⟩ 4 "3a" = some false ∧
     strafbar ⟨2026, 1, 1⟩ 11 "4" = some true ∧ strafbar ⟨2026, 1, 1⟩ 11 "1" = some false ∧
     strafbar ⟨2026, 1, 1⟩ 2 "3" = some false ∧ strafbar ⟨2026, 1, 1⟩ 7 "4" = none ∧
-    strafbar ⟨2026, 1, 1⟩ 9 "2" = none ∧
+    strafbar ⟨2026, 1, 1⟩ 9 "2" = none ∧ strafbar ⟨2026, 1, 1⟩ 9 "3" = none ∧
+    strafbar ⟨2026, 1, 1⟩ 4 "3b" = none ∧ strafbar ⟨2026, 1, 1⟩ 4 "3d" = none ∧
+    strafbar ⟨2026, 1, 1⟩ 7 "2" = none ∧ strafbar ⟨2026, 1, 1⟩ 11 "3" = none ∧
+    strafbar ⟨2026, 1, 1⟩ 11 "5" = none ∧ strafbar ⟨2026, 1, 1⟩ 12 "2" = none ∧
     strafbar ⟨2023, 3, 31⟩ 3 "2" = none ∧
     geldstrafeZulaessig ⟨2026, 1, 1⟩ 140000 = some true ∧ geldstrafeZulaessig ⟨2026, 1, 1⟩ 140001 = some false ∧
     folgeNachStrafe ⟨2026, 1, 1⟩ 1 = some .androhung ∧ folgeNachStrafe ⟨2026, 1, 1⟩ 2 = some .untersagung ∧

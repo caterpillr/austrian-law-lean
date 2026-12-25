@@ -42,7 +42,7 @@ open AustrianLawLean.Grundlagen.Fristende
 def abFassung {α : Type} (inkraft stichtag : Datum) (x : α) : Option α :=
   if Datum.le inkraft stichtag then some x else none
 
-/-- Anmeldung „spätestens `tage` Tage vor Beginn“: rückwaerts gerechnet, mit offener Lesart an freien Tagen.
+/-- Anmeldung ‚spätestens `tage` Tage vor Beginn‘: rückwaerts gerechnet, mit offener Lesart an freien Tagen.
     Vor dem Jahr 2000 `offen`. -/
 def rueckwaertsRechtzeitig (beginn : Datum) (tage : Nat) (anmeldung : Datum) : Wertung :=
   if beginn.jahr < 2000 ∨ anmeldung.jahr < 2000 then .offen

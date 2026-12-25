@@ -70,3 +70,4 @@ Keine Rechtsauskunft.
 | 2 (Pflichtpraktikum Kärnten) | Behoben: beide Bedingungen im Doc-Kommentar. |
 | 3, 4 (Fragen Wien) | Behoben: Annahme zu anderen Getränken und Land in den Fragen genannt. |
 | Klasse 4 | Ort des Verbots genannt, Entfaltungssätze gekennzeichnet, „Verurteilungen“ gestrichen, Weingarten-Frage neu gefasst. |
+| Nachtrag aus der Schlussdurchsicht | `strafbar` gibt auch für § 4 Abs 3b und 3d, § 7 Abs 2, § 11 Abs 3 und 5 und § 12 Abs 2 `none`: Diese Absätze tragen selbst Bescheide oder Untersagungen. |
