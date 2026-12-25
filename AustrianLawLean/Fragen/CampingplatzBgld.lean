@@ -15,7 +15,7 @@ namespace AustrianLawLean.Fragen.CampingplatzBgld
 open AustrianLawLean.BgldCampG
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- **Frage:** Sie wohnen im Burgenland 50 m neben der Fläche, auf der ein Campingplatz bewilligt werden soll, und die Behörde entscheidet im März 2027. Sind Sie im Verfahren noch Nachbar?
+/-- **Frage:** Ihnen gehört im Burgenland ein Grundstück 50 m neben der Fläche, auf der ein Campingplatz bewilligt werden soll, und die Behörde entscheidet im März 2027. Sind Sie im Verfahren noch Nachbar?
     **Antwort:** Nein. Ab 1. Jänner 2027 zählen nur Grundstücke im Umkreis von 15 m als Nachbargrundstücke. Bei einer Entscheidung im Jahr 2026 wären Sie Nachbar gewesen, weil damals 100 m galten. Das Modell stellt auf den Tag der Entscheidung ab; eine Übergangsregel für laufende Verfahren nennt das Gesetz nicht. -/
 theorem frage_bgld_nachbar :
     Verfahren.istNachbar ⟨2027, 3, 1⟩ 50 = some false ∧ Verfahren.istNachbar ⟨2026, 3, 1⟩ 50 = some true := by
@@ -29,7 +29,7 @@ theorem frage_bgld_dreimal_bestraft :
   decide
 
 /-- **Frage:** Sie führen im Burgenland einen Heurigen und wollen ab 2027 daneben sechs Stellplätze für höchstens zehn Gäste anbieten. Ist das noch ein Mikrocampingplatz?
-    **Antwort:** Offen. Das Gesetz erlaubt „höchstens fünf Standplätze oder zehn Personen“. Sie halten eine Grenze ein und überschreiten die andere; ob eine reicht, sagt der Text nicht. -/
+    **Antwort:** Offen. Das Gesetz erlaubt „höchstens fünf Standplätze oder zehn Personen“. Sie halten eine Grenze ein und überschreiten die andere; ob eine reicht, sagt der Text nicht. Außerdem passt ab sechs Standplätzen auch die Beschreibung des bewilligungspflichtigen Campingplatzes; was vorgeht, regelt das Gesetz nicht. -/
 theorem frage_bgld_mikro_sechs :
     Anzeige.istMikrocampingplatz ⟨2027, 1, 1⟩ 6 10 30 7 true = .offen := by
   decide
@@ -37,21 +37,20 @@ theorem frage_bgld_mikro_sechs :
 /-- **Frage:** Sie haben am 4. Jänner 2027 einen Wohnmobilstellplatz im Burgenland angezeigt und nichts gehört. Dürfen Sie am 15. Februar 2027 Gäste aufnehmen?
     **Antwort:** Nein. Die sechs Wochen laufen bis einschließlich 15. Februar. Ab dem 16. Februar dürfen Sie, wenn die Behörde den Betrieb bis dahin nicht untersagt hat. -/
 theorem frage_bgld_wartefrist :
-    Anzeige.betriebsaufnahmeErlaubt .wohnmobilstellplatz ⟨2027, 1, 4⟩ ⟨2027, 2, 15⟩ false = .nein ∧
-      Anzeige.betriebsaufnahmeErlaubt .wohnmobilstellplatz ⟨2027, 1, 4⟩ ⟨2027, 2, 16⟩ false = .ja := by
+    Anzeige.betriebsaufnahmeErlaubt .wohnmobilstellplatz ⟨2027, 1, 4⟩ ⟨2027, 2, 15⟩ false false = .nein ∧
+      Anzeige.betriebsaufnahmeErlaubt .wohnmobilstellplatz ⟨2027, 1, 4⟩ ⟨2027, 2, 16⟩ false false = .ja := by
   decide +kernel
 
 /-- **Frage:** Ihr Jugendverein will im Burgenland mit zehn Kindern drei Tage zelten. Müssen Sie das Lager anmelden?
-    **Antwort:** Nein, bei höchstens zehn Personen und höchstens drei Tagen nicht. Ab der elften Person oder ab dem vierten Tag müssen Sie spätestens eine Woche vorher bei der Gemeinde anmelden. Zählen Sie auch die Betreuer mit, das Gesetz spricht von Personen. -/
+    **Antwort:** Ja, in der Regel. Bei Kindern unter 18 muss eine Begleitperson da sein, und mit ihr sind es elf Personen; ab mehr als zehn Personen ist spätestens eine Woche vorher bei der Gemeinde anzumelden. Das setzt voraus, dass die Begleitperson mitzählt (das Gesetz spricht von Personen). -/
 theorem frage_bgld_zeltlager :
-    Betrieb.anmeldungNoetig ⟨2026, 12, 26⟩ 10 3 false = some false ∧
+    Betrieb.begleitpersonNoetig .jugendorganisation 10 = true ∧
       Betrieb.anmeldungNoetig ⟨2026, 12, 26⟩ 11 3 false = some true ∧
-      Betrieb.anmeldungNoetig ⟨2026, 12, 26⟩ 10 4 false = some true ∧
       Betrieb.zustaendig .jugendorganisation = .gemeinde := by
   decide
 
 /-- **Frage:** Ihre Hecke am Mobilheimplatz ist 1,80 m hoch. Ist das zulässig?
-    **Antwort:** Offen. Lebende Zäune und Hecken dürfen bis zwei Meter hoch sein, aber nur, wenn sie das einheitliche Erscheinungsbild des Platzes nicht beeinträchtigen. Ein Holzzaun dürfte nur einen Meter hoch sein. -/
+    **Antwort:** Offen. Lebende Zäune und Hecken dürfen bis zwei Meter hoch sein, aber nur, wenn sie das einheitliche Erscheinungsbild des Platzes nicht beeinträchtigen. Ein Holzzaun dürfte nur einen Meter hoch sein. Zusätzlich können die Gestaltungsrichtlinien des Platzbetreibers strenger sein. -/
 theorem frage_bgld_hecke :
     Mobilheimplatz.einfriedungZulaessig ⟨2026, 12, 26⟩ .lebend 180 false = some true ∧
       Mobilheimplatz.einfriedungZulaessig ⟨2026, 12, 26⟩ .lebend 180 true = some false ∧

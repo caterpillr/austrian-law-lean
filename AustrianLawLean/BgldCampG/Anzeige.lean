@@ -21,7 +21,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Stichtage
 
-Alle Regeln gelten seit 1. Jänner 2027 (§ 32 Abs 5). Vorher antworten die Funktionen mit `none`; ein Mikrocampingplatz oder Wohnmobilstellplatz als eigener Begriff besteht vorher nicht.
+Alle Regeln gelten seit 1. Jänner 2027 (§ 32 Abs 5). Vorher antworten die Funktionen mit `none` bzw. `offen`; ein Mikrocampingplatz oder Wohnmobilstellplatz als eigener Begriff besteht vorher nicht.
 
 ## Rechtsprechung
 
@@ -29,10 +29,10 @@ Zu diesen Bestimmungen gibt es noch keine Entscheidung (sie gelten erst ab 1. J�
 
 ## Befunde
 
-* **Fünf Standplätze „oder“ zehn Personen (`mikro_oder_offen`):** Wer beide Grenzen einhält, ist im Rahmen, wer beide überschreitet, nicht; wer genau eine überschreitet (sechs Standplätze mit zehn Personen), ist offen.
+* **Fünf Standplätze „oder“ zehn Personen (`mikro_oder_offen`):** Wer beide Grenzen einhält, ist im Rahmen, wer beide überschreitet, nicht; wer genau eine überschreitet (sechs Standplätze mit zehn Personen), ist offen. Daneben können die Merkmale des Campingplatzes (§ 1 Abs 1) erfüllt sein; das Verhältnis regelt der Text nicht.
 * **Sechs Wochen Wohnmobil, vier Wochen Mikrocamping (`wartefrist_beispiel`):** Vor dem Ablauf darf nicht betrieben werden; endet die Frist an einem freien Tag, ist der Zeitraum bis zum nächsten Werktag offen.
-* **Ein zweiter Platz in 500 m Nähe wird untersagt (`untersagung_nachbarschaft`):** Beim Wohnmobilstellplatz zählt jeder Wohnmobilstellplatz oder Mikrocampingplatz im Umkreis von 500 m (Inhaber, Angehörige, Einflussperson); beim Mikrocampingplatz nur ein Wohnmobilstellplatz dort oder ein zweiter Mikrocampingplatz im Verbund mit demselben Betrieb in der Standortgemeinde.
-* **Bestehende Plätze müssen angezeigt werden (`bestand_anzeigepflicht`):** § 31 Abs 4 erstreckt die Anzeigepflicht auf schon bestehende Wohnmobilstell- und Mikrocampingplätze; Objekte nach § 1 Abs 2 und § 20 Abs 4 gelten als bewilligt.
+* **Ein zweiter Platz in 500 m Nähe wird untersagt (`untersagung_nachbarschaft`):** Beim Wohnmobilstellplatz zählt ein Wohnmobilstellplatz oder Mikrocampingplatz, den der Inhaber, seine Angehörigen oder eine Einflussperson im Umkreis von 500 m betreiben; beim Mikrocampingplatz nur ein Wohnmobilstellplatz dort oder ein zweiter Mikrocampingplatz im Verbund mit demselben Betrieb in der Standortgemeinde.
+* **Bestehende Plätze müssen angezeigt werden (`bestand_anzeigepflicht`):** § 31 Abs 4 erstreckt die Anzeigepflicht auf schon bestehende Wohnmobilstell- und Mikrocampingplätze; rechtmäßig bestehende und betriebene Objekte nach § 1 Abs 2 und § 20 Abs 4 gelten als bewilligt. Ob ein bestehender Platz während der Wartefrist weiter betrieben werden darf, sagt der Text nicht: `betriebsaufnahmeErlaubt` gibt dafür `offen`.
 
 **Annahmen (Lesarten):** (1) „maximale Verweildauer von einer Woche“ sind 7 Tage, „vier Wochen“ 28 Tage. (2) „höchstens 35%“ wird auf die Standplatzfläche gerechnet. (3) Alle Abstandsgrenzen (100 m, 250 m, 500 m) schließen die Grenze ein. (4) Die Wartefrist läuft ab dem Tag der Anzeige in ganzen Wochen; die Verschiebung eines Endes auf einen Werktag ist offen. (5) Die Zählung ‚im Umkreis von 500 m vom Inhaber‘ nimmt die Entfernung als Eingabe.
 
@@ -42,7 +42,7 @@ Zu diesen Bestimmungen gibt es noch keine Entscheidung (sie gelten erst ab 1. J�
 
 ## Nicht modelliert
 
-Die KFG-Begriffe ‚Wohnmobil‘ (§ 2 Z 28a KFG 1967) als Eingabe, das Verfahren der Anzeige, die Gestaltungsverordnung nach § 2 Abs 5, die Kennzeichnung im Einzelnen, die Verständigungsfristen nach § 3 Abs 4 und § 4 Abs 4 sind nur als Zahl gerechnet; die sinngemäße Anwendung der §§ 11 bis 17 (§ 3 Abs 5) und der §§ 12, 14 bis 17 (§ 4 Abs 5) nur als Liste.
+Die KFG-Begriffe ‚Wohnmobil‘ (§ 2 Z 28a KFG 1967) als Eingabe, das Verfahren der Anzeige, die Gestaltungsverordnung nach § 2 Abs 5, die Kennzeichnung im Einzelnen, die Verständigungsfristen nach § 3 Abs 4 und § 4 Abs 4 und die sinngemäße Anwendung der §§ 11 bis 17 (§ 3 Abs 5) und der §§ 12, 14 bis 17 (§ 4 Abs 5) sind nicht gerechnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -80,7 +80,7 @@ theorem wohnmobil_grenze :
       istWohnmobilstellplatz ⟨2026, 12, 31⟩ 20 8 7 true true = none := by
   decide
 
-/-- § 1 Abs 4: Mikrocampingplatz. Die Grenzen „höchstens fünf Standplätze oder zehn Personen“ sind durch „oder“ verbunden: beide eingehalten ja, beide überschritten nein, sonst offen. -/
+/-- § 1 Abs 4: Mikrocampingplatz. Die Grenzen „höchstens fünf Standplätze oder zehn Personen“ sind durch „oder“ verbunden: beide eingehalten ja, beide überschritten nein, sonst offen. Geprüft ist nur Abs 4: Bei zehn Personen oder sechs Standplätzen für mehr als eine Woche pro Jahr sind auch die Merkmale des Campingplatzes (Abs 1) erfüllt, und das Gesetz sagt nicht, was vorgeht (`Begriff.campingplatzAb2027`). -/
 def istMikrocampingplatz (stichtag : Datum) (standplaetze personen tageProJahr verweilTageMax : Nat)
     (staendigWechselndeGaeste : Bool) : Wertung :=
   if !ab2027 stichtag then .offen
@@ -128,17 +128,18 @@ theorem verweildauer_grenze :
       verweildauerUeberschritten ⟨2026, 6, 1⟩ .mikrocampingplatz 8 = none := by
   decide
 
-/-- § 1 Abs 2: Aufstellung für wechselnde Gäste durch den Inhaber auf höchstens 35 % der Standplatzfläche, bei höchstens 28 Tagen Verweildauer. `flaecheWechselnde` und `flaecheGesamt` in m². -/
+/-- § 1 Abs 2: Aufstellung für wechselnde Gäste durch den Inhaber auf höchstens 35 % der Standplatzfläche, bei höchstens 28 Tagen Verweildauer. Über die eigenen Zelte und Fahrzeuge der Gäste sagt Abs 2 nichts (`ortDurchInhaber = false` ergibt `none`). `flaecheWechselnde` und `flaecheGesamt` in m². -/
 def wechselndeAufstellungZulaessig (stichtag : Datum) (flaecheWechselnde flaecheGesamt verweilTage : Nat)
     (ortDurchInhaber : Bool) : Option Bool :=
   if !ab2027 stichtag then none
-  else some (ortDurchInhaber && decide (100 * flaecheWechselnde ≤ 35 * flaecheGesamt) && decide (verweilTage ≤ 28))
+  else if !ortDurchInhaber then none
+  else some (decide (100 * flaecheWechselnde ≤ 35 * flaecheGesamt) && decide (verweilTage ≤ 28))
 
 theorem anteil_grenze :
     wechselndeAufstellungZulaessig ⟨2027, 1, 1⟩ 350 1000 28 true = some true ∧
       wechselndeAufstellungZulaessig ⟨2027, 1, 1⟩ 351 1000 28 true = some false ∧
       wechselndeAufstellungZulaessig ⟨2027, 1, 1⟩ 350 1000 29 true = some false ∧
-      wechselndeAufstellungZulaessig ⟨2027, 1, 1⟩ 350 1000 28 false = some false := by
+      wechselndeAufstellungZulaessig ⟨2027, 1, 1⟩ 350 1000 28 false = none := by
   decide
 
 /-! ## Lage und Ausstattung (§ 2 Abs 2 und 3) -/
@@ -202,29 +203,32 @@ def wartefristWochen : Platz → Nat
   | .wohnmobilstellplatz => 6
   | .mikrocampingplatz => 4
 
-/-- § 3 Abs 2, § 4 Abs 2: Darf der Betrieb am Tag `heute` aufgenommen werden? `untersagt`: eine Untersagung ist erfolgt. `.ja` nur, wenn die Frist sicher verstrichen ist. -/
-def betriebsaufnahmeErlaubt (p : Platz) (anzeige heute : Datum) (untersagt : Bool) : Wertung :=
+/-- § 3 Abs 2, § 4 Abs 2: Darf der Betrieb am Tag `heute` aufgenommen werden? `untersagt`: eine Untersagung ist erfolgt. `bestandBeimInkrafttreten`: der Platz bestand am 1. Jänner 2027 (§ 31 Abs 4 ordnet nur die Anzeige an, keine Wartefrist): `offen`. Eine Anzeige vor 2027: `offen`. `.ja` nur, wenn die Frist sicher verstrichen ist. -/
+def betriebsaufnahmeErlaubt (p : Platz) (anzeige heute : Datum) (untersagt bestandBeimInkrafttreten : Bool) : Wertung :=
   if !ab2027 heute then .offen
   else if untersagt then .nein
+  else if bestandBeimInkrafttreten || !ab2027 anzeige then .offen
   else
     let ende := Datum.plusTage anzeige (7 * wartefristWochen p)
     if Datum.lt (fristendeAvg33 ende) heute then .ja else if Datum.le heute ende then .nein else .offen
 
 /-- Anzeige am 4. Jänner 2027: Die sechs Wochen enden am 15. Februar 2027, einem Montag; die vier Wochen am 1. Februar 2027. Anzeige am 6. Februar 2027 (Samstag): vier Wochen enden am Samstag, 6. März; bis Montag, 8. März, ist es offen. -/
 theorem wartefrist_beispiel :
-    betriebsaufnahmeErlaubt .wohnmobilstellplatz ⟨2027, 1, 4⟩ ⟨2027, 2, 15⟩ false = .nein ∧
-      betriebsaufnahmeErlaubt .wohnmobilstellplatz ⟨2027, 1, 4⟩ ⟨2027, 2, 16⟩ false = .ja ∧
-      betriebsaufnahmeErlaubt .mikrocampingplatz ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ false = .ja ∧
-      betriebsaufnahmeErlaubt .mikrocampingplatz ⟨2027, 2, 6⟩ ⟨2027, 3, 6⟩ false = .nein ∧
-      betriebsaufnahmeErlaubt .mikrocampingplatz ⟨2027, 2, 6⟩ ⟨2027, 3, 8⟩ false = .offen ∧
-      betriebsaufnahmeErlaubt .mikrocampingplatz ⟨2027, 2, 6⟩ ⟨2027, 3, 9⟩ false = .ja ∧
-      betriebsaufnahmeErlaubt .mikrocampingplatz ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ true = .nein := by
+    betriebsaufnahmeErlaubt .wohnmobilstellplatz ⟨2027, 1, 4⟩ ⟨2027, 2, 15⟩ false false = .nein ∧
+      betriebsaufnahmeErlaubt .wohnmobilstellplatz ⟨2027, 1, 4⟩ ⟨2027, 2, 16⟩ false false = .ja ∧
+      betriebsaufnahmeErlaubt .mikrocampingplatz ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ false false = .ja ∧
+      betriebsaufnahmeErlaubt .mikrocampingplatz ⟨2027, 2, 6⟩ ⟨2027, 3, 6⟩ false false = .nein ∧
+      betriebsaufnahmeErlaubt .mikrocampingplatz ⟨2027, 2, 6⟩ ⟨2027, 3, 8⟩ false false = .offen ∧
+      betriebsaufnahmeErlaubt .mikrocampingplatz ⟨2027, 2, 6⟩ ⟨2027, 3, 9⟩ false false = .ja ∧
+      betriebsaufnahmeErlaubt .mikrocampingplatz ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ true false = .nein ∧
+      betriebsaufnahmeErlaubt .wohnmobilstellplatz ⟨2027, 1, 4⟩ ⟨2027, 3, 1⟩ false true = .offen ∧
+      betriebsaufnahmeErlaubt .wohnmobilstellplatz ⟨2026, 12, 1⟩ ⟨2027, 3, 1⟩ false false = .offen := by
   decide +kernel
 
 /-- Tatsachen zur Untersagung. `andererPlatzIm500m`: im Umkreis von 500 m betreiben Inhaber, Angehörige (§ 36a AVG) oder eine Einflussperson einen Wohnmobilstellplatz bzw. (beim Wohnmobilstellplatz auch) einen Mikrocampingplatz. -/
 structure Anzeigefall where
   widmungPasstOderMikro : Bool
-  anlageVoraussetzungen : Bool
+  anlageVoraussetzungen : Wertung
   interessenStehenEntgegen : Wertung
   wohnmobilstellplatzIm500m : Bool
   mikrocampingplatzIm500m : Bool
@@ -237,11 +241,11 @@ def zuUntersagen (stichtag : Datum) (p : Platz) (f : Anzeigefall) : Wertung :=
     let nachbar := match p with
       | .wohnmobilstellplatz => f.wohnmobilstellplatzIm500m || f.mikrocampingplatzIm500m
       | .mikrocampingplatz => f.wohnmobilstellplatzIm500m || f.mikrocampingplatzImVerbundMitBetriebInGemeinde
-    Wertung.oder (Wertung.ofBool (!f.widmungPasstOderMikro || !f.anlageVoraussetzungen || nachbar))
-      f.interessenStehenEntgegen
+    Wertung.oder (Wertung.oder (Wertung.ofBool (!f.widmungPasstOderMikro || nachbar))
+      (Wertung.nicht f.anlageVoraussetzungen)) f.interessenStehenEntgegen
 
 /-- Ein Platz ohne Mängel und ohne Konkurrenz. -/
-def beispielFall : Anzeigefall := ⟨true, true, .nein, false, false, false⟩
+def beispielFall : Anzeigefall := ⟨true, .ja, .nein, false, false, false⟩
 
 theorem untersagung_nachbarschaft :
     zuUntersagen ⟨2027, 1, 1⟩ .wohnmobilstellplatz beispielFall = .nein ∧
@@ -250,7 +254,7 @@ theorem untersagung_nachbarschaft :
       zuUntersagen ⟨2027, 1, 1⟩ .mikrocampingplatz
         { beispielFall with mikrocampingplatzImVerbundMitBetriebInGemeinde := true } = .ja ∧
       zuUntersagen ⟨2027, 1, 1⟩ .mikrocampingplatz { beispielFall with wohnmobilstellplatzIm500m := true } = .ja ∧
-      zuUntersagen ⟨2027, 1, 1⟩ .wohnmobilstellplatz { beispielFall with anlageVoraussetzungen := false } = .ja ∧
+      zuUntersagen ⟨2027, 1, 1⟩ .wohnmobilstellplatz { beispielFall with anlageVoraussetzungen := .nein } = .ja ∧
       zuUntersagen ⟨2027, 1, 1⟩ .wohnmobilstellplatz { beispielFall with interessenStehenEntgegen := .offen }
         = .offen := by
   decide
@@ -273,7 +277,7 @@ theorem unterlagen_beispiel :
 
 /-! ## Übergang (§ 31 Abs 4) -/
 
-/-- § 31 Abs 4: Ein an diesem Tag bestehender Platz ist ebenfalls anzuzeigen. `bestandAm2026Ende`: der Platz bestand beim Inkrafttreten. -/
+/-- § 31 Abs 4: Ein an diesem Tag bestehender Platz ist ebenfalls anzuzeigen. `bestandBeimInkrafttreten`: der Platz bestand am 1. Jänner 2027. -/
 def anzeigepflicht (stichtag : Datum) (bestandBeimInkrafttreten neuErrichtet : Bool) : Option Bool :=
   if !ab2027 stichtag then none else some (bestandBeimInkrafttreten || neuErrichtet)
 

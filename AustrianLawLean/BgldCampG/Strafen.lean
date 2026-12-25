@@ -27,8 +27,8 @@ Keine Entscheidung zu § 29 gefunden (Abfragen wie in `BgldCampG.Verfahren`).
 
 ## Befunde
 
-* **Neue Platzarten, unvollständige Strafliste (`mikro_wechsel_nicht_genannt`, `wohnmobil_pflicht_nicht_genannt`):** § 4 Abs 5 lässt § 12 (Anzeige des Inhaberwechsels) sinngemäß auch für Mikrocampingplätze gelten, Z 2a nennt § 12 aber nicht, und Z 2 nennt nur Camping- und Mobilheimplätze. Ebenso nennt keine Ziffer den Inhaber eines Wohnmobilstellplatzes wegen der nach § 3 Abs 5 anzuwendenden §§ 12 bis 17. Das Ergebnis ‚nicht genannt‘ ist eine Aussage über den Wortlaut des § 29; ob Auslegung eine Strafe trägt, entscheidet das Modell nicht.
-* **Benützer anderer Plätze ab 2027 (`benuetzer_2027`):** Bis 2026 trifft Abs 2 nur den Benützer eines Mobilheimplatzes, ab 2027 jeden Benützer.
+* **Neue Platzarten, unvollständige Strafliste (`mikro_wechsel_nicht_genannt`, `wohnmobil_pflicht_nicht_genannt`):** § 4 Abs 5 lässt § 12 (Anzeige des Inhaberwechsels) sinngemäß auch für Mikrocampingplätze gelten, Z 2a nennt § 12 aber nicht, und Z 2 nennt nur Camping- und Mobilheimplätze. Ebenso nennt keine Ziffer den Inhaber eines Wohnmobilstellplatzes wegen der nach § 3 Abs 5 anzuwendenden §§ 12 bis 17. Das Ergebnis ‚nicht genannt‘ ist eine Aussage über den Wortlaut des § 29; ob Auslegung eine Strafe trägt (etwa über das Wort ‚Verantwortlicher‘ oder über § 3 Abs 5), entscheidet das Modell nicht.
+* **Benützer ab 2027 (`benuetzer_2027`):** Bis 2026 nennt Abs 2 den Benützer eines Mobilheimplatzes, ab 2027 nur noch den Benützer; weil die genannten Vorschriften Mobilheime und Zeltlager betreffen, bleibt für andere Platzarten offen, was das ändert.
 * **Dauerparken wird strafbar (`abstellen_2027`):** Ab 2027 ist das nicht nur kurzzeitige Abstellen von Wohnwagen oder Wohnmobilen auf Flächen des ruhenden Verkehrs eine Übertretung; vorher nach § 29 nicht.
 * **Die wiederkehrenden Mängel bleiben straffrei, wenn sie rechtzeitig behoben werden (§ 27 Abs 7):** siehe `BgldCampG.Betrieb`.
 
@@ -69,11 +69,12 @@ inductive Pflicht where
   | zustandBeiEinstellung17
   deriving DecidableEq
 
-/-- Ergebnis: eine Ziffer des § 29 Abs 1, keine Ziffer für diese Platzart genannt, oder (vor dem Stichtag) unbeantwortet. -/
+/-- Ergebnis: eine Ziffer des § 29 Abs 1, die Pflicht gilt für die Platzart nicht (§ 13 für Mikrocampingplätze, § 4 Abs 5), keine Ziffer für diese Platzart genannt, oder (vor dem Stichtag) unbeantwortet. -/
 inductive Ziffer where
   | z2
   | z2a
   | z3
+  | pflichtGiltNicht
   | nichtGenannt
   | unbeantwortet
   deriving DecidableEq
@@ -87,7 +88,7 @@ def ziffer (tatzeit : Datum) (a : Platzart) (p : Pflicht) : Ziffer :=
     | .mikrocamping, true =>
       if p = .zustandBeiEinstellung17 then .z3
       else if p = .platzordnung14 ∨ p = .ueberpruefungDulden15 ∨ p = .einstellungAnzeigen17 then .z2a
-      else .nichtGenannt
+      else if p = .erreichbarkeit13 then .pflichtGiltNicht else .nichtGenannt
     | .wohnmobil, true => .nichtGenannt
 
 theorem camping_ziffern :
@@ -100,6 +101,7 @@ theorem camping_ziffern :
 
 theorem mikro_wechsel_nicht_genannt :
     ziffer ⟨2027, 1, 1⟩ .mikrocamping .wechselAnzeigen12 = .nichtGenannt ∧
+      ziffer ⟨2027, 1, 1⟩ .mikrocamping .erreichbarkeit13 = .pflichtGiltNicht ∧
       ziffer ⟨2027, 1, 1⟩ .mikrocamping .platzordnung14 = .z2a ∧
       ziffer ⟨2027, 1, 1⟩ .mikrocamping .ueberpruefungDulden15 = .z2a ∧
       ziffer ⟨2027, 1, 1⟩ .mikrocamping .einstellungAnzeigen17 = .z2a ∧
@@ -116,39 +118,30 @@ example : ziffer ⟨2027, 6, 1⟩ .wohnmobil .platzordnung14 = .nichtGenannt :=
 
 /-! ## Neue Tatbestände ab 2027 (Abs 1 Z 1a, 1b, 1c, 6a) -/
 
-/-- Die neuen Tatbestände des Abs 1. -/
-inductive NeueTat where
-  | zuFruehOderTrotzUntersagung
-  | verweildauerUeberschritten
-  | platzzahlUeberschritten
-  | entgegenPar2
-  deriving DecidableEq
-
-/-- Höchststrafe in Euro für eine der neuen Taten; vor 2027 `none` (kein solcher Tatbestand). -/
-def neueTatHoechststrafe (tatzeit : Datum) (_ : NeueTat) : Option Nat :=
+/-- Höchststrafe in Euro für die neuen Tatbestände des Abs 1 (zu früh oder trotz Untersagung betrieben, Verweildauer oder Platzzahl überschritten, entgegen § 2); vor 2027 `none` (es gibt sie nicht). -/
+def neueTatHoechststrafe (tatzeit : Datum) : Option Nat :=
   if Datum.lt tatzeit ⟨2027, 1, 1⟩ then none else some 2200
 
-theorem neue_taten_erst_2027 (t : NeueTat) :
-    neueTatHoechststrafe ⟨2026, 12, 31⟩ t = none ∧ neueTatHoechststrafe ⟨2027, 1, 1⟩ t = some 2200 := by
-  cases t <;> decide
-
-example : neueTatHoechststrafe ⟨2027, 3, 1⟩ .verweildauerUeberschritten = some 2200 := by decide
+theorem neue_taten_erst_2027 :
+    neueTatHoechststrafe ⟨2026, 12, 31⟩ = none ∧ neueTatHoechststrafe ⟨2027, 1, 1⟩ = some 2200 := by
+  decide
 
 /-! ## Benützer und Abstellen (Abs 2) -/
 
-/-- § 29 Abs 2 (Z 1 ab 2027): Trifft Abs 2 den Benützer dieser Platzart wegen Verstoßes gegen die dort genannten Vorschriften? Bis 2026 nur den Benützer eines Mobilheimplatzes. Vor dem 17. Juli 2018 `none`. -/
+/-- § 29 Abs 2 (Z 1 ab 2027): Trifft Abs 2 den Benützer dieser Platzart wegen Verstoßes gegen die dort genannten Vorschriften? Bis 2026 nennt der Text den Benützer eines Mobilheimplatzes. Ab 2027 nennt Z 1 nur den Benützer; die genannten Vorschriften (§ 18 Abs 3, §§ 23 bis 26) betreffen aber Zeltlager und Mobilheime, sodass für andere Platzarten `none` steht. Vor dem 17. Juli 2018 `none`. -/
 def benuetzerErfasst (tatzeit : Datum) (a : Platzart) : Option Bool :=
   if Datum.lt tatzeit ⟨2018, 7, 17⟩ then none
-  else if Datum.lt tatzeit ⟨2027, 1, 1⟩ then some (a == .mobilheim) else some true
+  else if a = .mobilheim then some true
+  else if Datum.lt tatzeit ⟨2027, 1, 1⟩ then some false else none
 
 theorem benuetzer_2027 :
     benuetzerErfasst ⟨2026, 12, 31⟩ .camping = some false ∧
       benuetzerErfasst ⟨2026, 12, 31⟩ .mobilheim = some true ∧
-      benuetzerErfasst ⟨2027, 1, 1⟩ .camping = some true ∧
-      benuetzerErfasst ⟨2027, 1, 1⟩ .mikrocamping = some true := by
+      benuetzerErfasst ⟨2027, 1, 1⟩ .mobilheim = some true ∧
+      benuetzerErfasst ⟨2027, 1, 1⟩ .camping = none := by
   decide
 
-/-- § 29 Abs 2 Z 3: Nicht nur kurzzeitiges Abstellen von Wohnwagen oder Wohnmobilen auf Flächen des ruhenden Verkehrs. `nurKurzzeitig` ist eine Feststellung (das Gesetz nennt keine Stundenzahl). Vor 2027 gibt es diesen Tatbestand nicht. -/
+/-- § 29 Abs 2 Z 3: Nicht nur kurzzeitiges Abstellen von Wohnwagen oder Wohnmobilen auf Flächen des ruhenden Verkehrs. `false` sagt nur, dass Z 3 nicht greift (Z 2 ist nicht geprüft). `nurKurzzeitig` ist eine Feststellung (das Gesetz nennt keine Stundenzahl). Vor 2027 gibt es diesen Tatbestand nicht. -/
 def abstellenStrafbar (tatzeit : Datum) (flaecheDesRuhendenVerkehrs nurKurzzeitig : Bool) : Bool :=
   Datum.le ⟨2027, 1, 1⟩ tatzeit && flaecheDesRuhendenVerkehrs && !nurKurzzeitig
 
