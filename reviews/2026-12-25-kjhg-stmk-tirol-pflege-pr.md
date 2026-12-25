@@ -112,3 +112,6 @@ nennen.
 | 4.3, 4.4 | Docstring bzw. Antwort ergänzt. |
 | 4.5 | Befund auf den belegten Inhalt gekürzt. |
 | 4.6 | Sätze als Entfaltung gekennzeichnet. |
+
+**Nachtrag (letzte Durchsicht vor dem PR, KI-Modell):** § 12 Abs 3 StKJHG beschränkt die Auskunft nach der Volljährigkeit nicht auf das
+eigene Privat- und Familienleben; die Annahme im Docstring von `auskunftKind` ist entsprechend eingeschränkt (Klasse 4).

@@ -86,4 +86,15 @@ Beträge 171,80 € und 361,00 €.
 | 3.3 | Kopf der Fragen nennt die Ausschlüsse nach § 3 und § 5 Abs 2 bis 4 als Annahme. |
 | 4.1, 4.5 | Antworten in Alltagssprache ergänzt. |
 | 4.2, 4.4 | Lesart und Doc-Kommentar ergänzt. |
-| 4.3 | Nicht geändert: `FLAG/Familienbeihilfe.lean` wird von einem anderen offenen Beitrag bearbeitet; die Liste dort wird danach gekürzt. |
+| 4.3 | Die Liste in `FLAG/Familienbeihilfe.lean` verweist auf die neuen Module. |
+
+## Nachtrag: letzte Durchsicht vor dem PR
+
+Eine weitere Durchsicht durch ein KI-Modell fand vier Punkte, alle behoben:
+
+| Klasse | Fund | Was geschah |
+|---|---|---|
+| 2 | Der Befund „Grundversorgung erst ab Oktober 2026“ war zu weit: Subsidiär Schutzberechtigte brauchten schon nach § 3 Abs 4 (bis 16. Oktober 2026, `NOR40272259`) einen Anspruch ohne Grundversorgung. | Befund, Satzname (`abs10_schliesst_erst_ab_oktober_2026_aus`) und Docstring auf § 2 Abs 10 beschränkt, § 3 unter „Nicht modelliert“. |
+| 2 | Die Antwort zur Grundversorgung nannte nicht, dass Unionsrecht ungeprüft ist. | In Antwort und Dateikopf genannt. |
+| 3 | `litJ` gab bei überschrittener Studiendauer `nein`, auch wenn § 2 Abs 9 lit b (COVID-19, ein weiteres Semester) in Betracht kommt. | Ergebnis `offen`, zwei Beispiele. |
+| 4 | Die Beschreibung der Beispiele zu lit i widersprach der Lesart (Geburt am Vollendungstag zählt). | Berichtigt. |

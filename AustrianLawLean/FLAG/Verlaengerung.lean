@@ -39,7 +39,8 @@ Alle Funktionen geben vor dem 1. Juni 2022 `none`. Die Buchstaben g, i, j und k 
 das Modell setzt für alle Module dieses Pakets einheitlich den 1. Juni 2022 (§ 55 Abs 52, Fassung der lit d), ab dem es die
 Buchstaben unverändert gelesen hat. Die Verlängerung wegen COVID-19 (§ 2 Abs 9) rechnet das Modell nicht: Kommt sie in Betracht und
 ist die Altersgrenze überschritten, ist das Ergebnis bei lit g, i und j bis zwölf Monate danach `offen` (§ 2 Abs 9 verlängert um
-höchstens sechs Monate oder um ein Semester bzw. Ausbildungsjahr), später `nein`. Lit c und k nennt § 2 Abs 9 nicht.
+höchstens sechs Monate oder um ein Semester bzw. Ausbildungsjahr), später `nein`; bei lit j ebenso `offen`, wenn die Studiendauer
+überschritten ist (§ 2 Abs 9 lit b). Lit c und k nennt § 2 Abs 9 nicht.
 
 ## Rechtsprechung
 
@@ -180,11 +181,13 @@ structure Langstudium where
   studiertImMonat : Wertung
 
 /-- § 2 Abs 1 lit j sublit aa bis cc FLAG: nach Vollendung des 24. Lebensjahres bis zur Vollendung des 25., längstens bis zum Monat
-    des erstmöglichen Abschlusses; Studienbeginn spätestens in dem Kalenderjahr, in dem das 19. Lebensjahr vollendet wurde. -/
+    des erstmöglichen Abschlusses; Studienbeginn spätestens in dem Kalenderjahr, in dem das 19. Lebensjahr vollendet wurde. Ist die
+    Studiendauer überschritten und kommt § 2 Abs 9 lit b in Betracht (ein weiteres Semester), ist das Ergebnis `offen`. -/
 def litJ (l : Lage) (f : Langstudium) : Option Wertung :=
+  let inDerDauer := if !f.dauerUeberschritten && decide (l.monat ≤ monatVon f.erstmoeglicherAbschluss) then Wertung.ja
+    else if l.covidMoeglich then .offen else .nein
   mitAltersgrenze l 25 ((Wertung.ofBool (l.ab 24 && decide (f.beginnJahr ≤ (vollendungstag l.r l.geb 19).jahr) &&
-    decide (10 ≤ f.gesetzlicheSemester) && !f.dauerUeberschritten &&
-    decide (l.monat ≤ monatVon f.erstmoeglicherAbschluss))).und f.studiertImMonat)
+    decide (10 ≤ f.gesetzlicheSemester))).und (inDerDauer.und f.studiertImMonat))
 
 /-! ## lit k: freiwillige praktische Hilfstätigkeit -/
 
@@ -252,11 +255,9 @@ theorem litG_ohne_ausbildung_bei_24 :
     Beginn und Abschluss (es ergibt sich nie `ja`). -/
 theorem litJ_kurzes_studium (l : Lage) (f : Langstudium) (h : f.gesetzlicheSemester < 10) : litJ l f ≠ some .ja := by
   have h' : decide (10 ≤ f.gesetzlicheSemester) = false := by simp; omega
+  have hu (w : Wertung) : Wertung.nein.und w = .nein := by cases w <;> rfl
   unfold litJ mitAltersgrenze
-  rw [h']
-  simp only [Bool.and_false, Bool.false_and, Wertung.ofBool]
-  have hu : Wertung.nein.und f.studiertImMonat = .nein := by cases f.studiertImMonat <;> rfl
-  rw [hu]
+  simp only [h', Bool.and_false, Wertung.ofBool, hu]
   split
   · simp
   · split
@@ -275,7 +276,7 @@ theorem toleranzsemester_hilft_nicht_bei_litJ :
 
 /-- Beispiele zu lit g und i an den Grenzen: Geboren am 15. März 2002 (24 im März 2026). Verlängerung im März 2027 noch, im April 2027
     nicht mehr; Dienstbeginn im April 2026 (nach dem Monat der Vollendung) zählt nicht; während des Dienstes nicht; lit l vor 24 und
-    § 12c ZDG schließt aus; Kind am Vollendungstag geboren zählt nicht, am Vortag schon; schwanger am 24. Geburtstag zählt. -/
+    § 12c ZDG schließt aus; Kind am Vollendungstag geboren zählt (Lesart), am Tag danach nicht; schwanger am 24. Geburtstag zählt. -/
 example :
     let l (s : Datum) : Lage := ⟨.amGeburtstag, ⟨2002, 3, 15⟩, s, false⟩
     let g : Dienstfall := ⟨some ⟨2025, 1, 1⟩, false, .ja, false, .nein, false, false⟩
@@ -309,6 +310,8 @@ example :
     litJ l { j with gesetzlicheSemester := 10 } = some .ja ∧ litJ l { j with gesetzlicheSemester := 9 } = some .nein ∧
     litJ l { j with erstmoeglicherAbschluss := ⟨2026, 11, 30⟩ } = some .nein ∧
     litJ l { j with dauerUeberschritten := true } = some .nein ∧
+    litJ { l with covidMoeglich := true } { j with dauerUeberschritten := true } = some .offen ∧
+    litJ { l with covidMoeglich := true } j = some .ja ∧
     litK l k = some .ja ∧ litK l { k with dauerMonate := 12 } = some .ja ∧ litK l { k with dauerMonate := 7 } = some .nein ∧
     litK l { k with dauerMonate := 13 } = some .nein ∧ litK l { k with ende := ⟨2026, 3, 15⟩ } = some .nein ∧
     litK l { k with einmalig := false } = some .nein ∧

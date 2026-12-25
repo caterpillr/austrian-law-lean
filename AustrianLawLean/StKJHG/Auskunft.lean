@@ -77,8 +77,8 @@ structure EigeneAuskunft where
   interessenGefaehrdet : Wertung
 
 /-- § 12 Abs 1 bis 3: Ist die Auskunft über diese Tatsache der betreuten Person zu erteilen? Ab der Volljährigkeit (§ 21 Abs 2
-ABGB: 18) entfällt die Zumutbarkeit. **Annahme:** Es geht um eine dem Träger oder der Einrichtung bekannte Tatsache des eigenen
-Privat- und Familienlebens; andere Tatsachen erfasst § 12 nicht. -/
+ABGB: 18) entfällt die Zumutbarkeit. **Annahme:** Es geht um eine dem Träger oder der Einrichtung bekannte Tatsache, vor der
+Volljährigkeit eine des eigenen Privat- und Familienlebens (Abs 1; Abs 3 nennt diese Beschränkung nicht). -/
 def auskunftKind (stichtag : Datum) (l : EigeneAuskunft) : Wertung :=
   if Datum.lt stichtag ⟨2013, 12, 31⟩ then .offen
   else if Datum.vollendetAmAnfang l.geburt stichtag 18 then Wertung.nicht l.interessenGefaehrdet

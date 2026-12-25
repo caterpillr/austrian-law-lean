@@ -76,7 +76,8 @@ open FLAG.Ausschluss in
 /-- **Frage:** Wir leben mit unserem Kind seit 2025 in der Grundversorgung und haben bisher Familienbeihilfe bezogen. Gibt es sie noch
     für November 2026?
     **Antwort:** Nein. Seit 17. Oktober 2026 schließt die Grundversorgung die Familienbeihilfe aus (§ 2 Abs 10 FLAG); der bestehende
-    Anspruch läuft noch bis Ende Oktober (§ 10 Abs 2 FLAG) und endet dann, außer das Kind ist erheblich behindert. Lebt im Haushalt auch ein anderes, erheblich behindertes Kind, ist es offen. -/
+    Anspruch läuft noch bis Ende Oktober (§ 10 Abs 2 FLAG) und endet dann, außer das Kind ist erheblich behindert. Lebt im Haushalt auch ein anderes, erheblich behindertes Kind, ist es offen.
+    Das ist der Wortlaut des österreichischen Gesetzes; ob Unionsrecht für Schutzberechtigte oder Vertriebene etwas anderes verlangt, ist nicht geprüft. -/
 theorem frage_grundversorgung :
     grundversorgungSchliesstAus ⟨2026, 11, 1⟩ ⟨some ⟨2025, 1, 1⟩, some ⟨2025, 1, 1⟩, false, false, true⟩ = .ja ∧
     grundversorgungSchliesstAus ⟨2026, 10, 1⟩ ⟨some ⟨2025, 1, 1⟩, some ⟨2025, 1, 1⟩, false, false, true⟩ = .nein ∧

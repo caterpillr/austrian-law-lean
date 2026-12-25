@@ -73,12 +73,21 @@ gezeigt).
 
 ## Befunde
 
-* **Grundversorgung erst ab Oktober 2026 (`grundversorgung_erst_ab_oktober_2026`):** Für frühere Monate schließt § 2 Abs 10 nicht aus.
+* **Allgemeiner Ausschluss erst ab Oktober 2026 (`abs10_schliesst_erst_ab_oktober_2026_aus`):** Für frühere Monate schließt § 2 Abs 10
+  nicht aus. Das heißt nicht, dass Grundversorgung davor nie schadete: Für subsidiär Schutzberechtigte verlangte schon § 3 Abs 4
+  (bis 16. Oktober 2026), dass sie keine Leistungen daraus erhalten.
 * **Ausgenommenes Einkommen kürzt nie (`ausgenommene_einkuenfte_kuerzen_nie`):** Einkommen außerhalb der Anspruchszeiträume,
   Lehrlingsentschädigung, Waisenpension, Ausgleichs- und Ergänzungszulage zählen nicht zur Grenze.
 
+## Unionsrecht
+
+§ 2 Abs 10 steht hier nur nach seinem Wortlaut. Ob Unionsrecht dem Ausschluss für einzelne Gruppen entgegensteht (etwa für Personen mit
+internationalem Schutz oder aus der Ukraine Vertriebene), ist nicht geprüft; ein `ja` von `grundversorgungSchliesstAus` sagt dazu nichts.
+
 ## Nicht modelliert
 
+* § 3 (Anspruch von Personen ohne österreichische Staatsbürgerschaft), auch die frühere Voraussetzung in § 3 Abs 4, keine Grundversorgung zu
+  erhalten.
 * Die Feststellung des Grades der Behinderung (Einschätzungsverordnung, Bescheinigung, § 8 Abs 6), die Neufeststellung alle fünf Jahre.
 * § 2 Abs 3, 3a, 4, 7, 8 (Kindbegriff, Krisenpflege, Kosten, Ausgedinge, Mittelpunkt der Lebensinteressen), die Aufteilung bei
   gemeinsamem Haushalt (§ 2a) und die Ausschlüsse nach § 5 Abs 2 bis 4.
@@ -87,7 +96,7 @@ gezeigt).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2 Abs 5, 6, 10, 5 Abs 1, 8 Abs 5, 6a FLAG 1967: Haushalt, Grundversorgung, Einkommensausnahmen, erhebliche Behinderung | `grundversorgung_erst_ab_oktober_2026`, `ausgenommene_einkuenfte_kuerzen_nie`, `anstaltspflege_grenze`
+-- Modultabelle: §§ 2 Abs 5, 6, 10, 5 Abs 1, 8 Abs 5, 6a FLAG 1967: Haushalt, Grundversorgung, Einkommensausnahmen, erhebliche Behinderung | `abs10_schliesst_erst_ab_oktober_2026_aus`, `ausgenommene_einkuenfte_kuerzen_nie`, `anstaltspflege_grenze`
 
 namespace AustrianLawLean.FLAG.Ausschluss
 
@@ -159,7 +168,8 @@ def bezugSchliesstAus (stichtag : Datum) (anspruchVorher : Bool) : Option Datum 
     else if monatVon stichtag = hinzuMonat seit then (if anspruchVorher then .nein else .offen)
     else .ja
 
-/-- § 2 Abs 10 FLAG mit § 10 Abs 2: Schließt die Grundversorgung die Familienbeihilfe im Kalendermonat des `stichtag` aus? Nicht, wenn
+/-- § 2 Abs 10 FLAG mit § 10 Abs 2, nur nach dem Wortlaut (ohne § 3 und Unionsrecht): Schließt die Grundversorgung die Familienbeihilfe
+    im Kalendermonat des `stichtag` aus? Nicht, wenn
     das Kind erheblich behindert ist; bei einem weiteren erheblich behinderten Kind der Person ist die Reichweite von Satz 3 `offen`. -/
 def grundversorgungSchliesstAus (stichtag : Datum) (f : Grundversorgung) : Wertung :=
   if f.kindErheblichBehindert then .nein
@@ -207,7 +217,7 @@ def erhoehungBleibt (jahr einkommenEuro : Nat) : Option Bool :=
 
 /-- **Befund:** Für einen Kalendermonat vor Oktober 2026 schließt § 2 Abs 10 niemanden aus, auch nicht bei Bezug von
     Grundversorgung. -/
-theorem grundversorgung_erst_ab_oktober_2026 (s : Datum) (f : Grundversorgung) (h : monatVon s < monatVon ⟨2026, 10, 17⟩) :
+theorem abs10_schliesst_erst_ab_oktober_2026_aus (s : Datum) (f : Grundversorgung) (h : monatVon s < monatVon ⟨2026, 10, 17⟩) :
     grundversorgungSchliesstAus s f = .nein := by
   have key : ∀ o, bezugSchliesstAus s f.anspruchVorher o = .nein := by
     intro o
