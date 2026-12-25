@@ -12,7 +12,7 @@ Zitate (wörtlich):
 Das Gesetz gilt seit 1. Jänner 2021. Die Novelle LGBl. Nr. 29/2023 tritt nach ihrem Art. IV Abs. 1 an dem der Kundmachung folgenden
 Monatsersten in Kraft; das RIS führt die geänderten Paragraphen ab 1. Mai 2023. Die Novelle LGBl. Nr. 82/2024 tritt nach ihrem Art. V
 in Teilen am 1. Jänner 2025 und am 1. April 2025 in Kraft; die hier modellierten Paragraphen führt das RIS ab 1. Jänner 2025. Die
-Fassungen davor wurden im RIS mit Stichtag 1. Juni 2021 und 1. Juni 2024 abgerufen. Spätere Änderungen (LGBl. Nr. 47/2025) betreffen
+Fassungen davor wurden im RIS mit Stichtag 1. Juni 2021 und 1. Juni 2024 abgerufen. Spätere Änderungen (LGBl. Nr. 47/2025 und 71/2025; das RIS führt §§ 30, 40, 42 und Anlage 1 neu) betreffen
 keine der in diesem Verzeichnis modellierten Bestimmungen.
 
 ## Rechtsprechung

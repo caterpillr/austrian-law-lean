@@ -95,21 +95,28 @@ theorem ueberbrueckung_grenze :
     ueberbrueckung ⟨2026, 1, 1⟩ true ja 3 = some ja ∧ ueberbrueckung ⟨2026, 1, 1⟩ true ja 4 = some nein ∧
     ueberbrueckung ⟨2026, 1, 1⟩ false offen 1 = some nein ∧ ueberbrueckung ⟨2023, 4, 30⟩ true ja 1 = none := by decide
 
-/-- § 21 Abs 2 Satz 1 und 3: Darf eine Leistung ab dem Tag `beginn` gewährt werden? Ab der Antragstellung immer; früher seit 1. Mai 2023
-    höchstens sechs Monate, wenn zur Vermeidung sozialer Härten erforderlich (Befugnis: `ja` heißt „darf“). Der `stichtag` ist der Tag
-    der Antragstellung. -/
-def abWannZulaessig (antrag beginn : Datum) (haerte : Wertung) : Option Wertung :=
-  match fassung antrag with
+/-- § 21 Abs 2 Satz 1 und 3 und § 4: Darf eine Leistung ab dem Tag `beginn` gewährt werden? `anknuepfung` = Antragstellung oder Kenntnis
+    der sozialen Notlage von Amts wegen, `erstantrag` = erstmalige Antragstellung. Ab der Anknüpfung immer; früher seit 1. Mai 2023
+    höchstens sechs Monate, wenn zur Vermeidung sozialer Härten erforderlich (Befugnis: `ja` heißt „darf“). Vor der erstmaligen
+    Antragstellung beginnt der Bedarfszeitraum nach § 4 noch nicht; wie sich das zur Rückwirkung verhält, sagt das Gesetz nicht: `offen`,
+    soweit nicht schon `nein` feststeht. -/
+def abWannZulaessig (anknuepfung erstantrag beginn : Datum) (haerte : Wertung) : Option Wertung :=
+  match fassung anknuepfung with
   | none => none
-  | some f => some (
-      if Datum.le antrag beginn then ja
-      else if f = .stamm then nein
-      else und (ofBool (Datum.le (DatumZurueck.monateZurueck antrag 6) beginn)) haerte)
+  | some f =>
+      let nach21 : Wertung :=
+        if Datum.le anknuepfung beginn then ja
+        else if f = .stamm then nein
+        else und (ofBool (Datum.le (DatumZurueck.monateZurueck anknuepfung 6) beginn)) haerte
+      some (if Datum.lt beginn erstantrag then und nach21 offen else nach21)
 
 theorem rueckwirkung_grenze :
-    abWannZulaessig ⟨2026, 9, 15⟩ ⟨2026, 3, 15⟩ ja = some ja ∧ abWannZulaessig ⟨2026, 9, 15⟩ ⟨2026, 3, 14⟩ ja = some nein ∧
-    abWannZulaessig ⟨2026, 9, 15⟩ ⟨2026, 3, 15⟩ offen = some offen ∧ abWannZulaessig ⟨2023, 4, 30⟩ ⟨2023, 4, 29⟩ ja = some nein ∧
-    abWannZulaessig ⟨2026, 9, 15⟩ ⟨2026, 9, 15⟩ nein = some ja := by decide
+    abWannZulaessig ⟨2026, 9, 15⟩ ⟨2025, 1, 1⟩ ⟨2026, 3, 15⟩ ja = some ja ∧
+    abWannZulaessig ⟨2026, 9, 15⟩ ⟨2025, 1, 1⟩ ⟨2026, 3, 14⟩ ja = some nein ∧
+    abWannZulaessig ⟨2026, 9, 15⟩ ⟨2025, 1, 1⟩ ⟨2026, 3, 15⟩ offen = some offen ∧
+    abWannZulaessig ⟨2023, 4, 30⟩ ⟨2022, 1, 1⟩ ⟨2023, 4, 29⟩ ja = some nein ∧
+    abWannZulaessig ⟨2026, 9, 15⟩ ⟨2026, 9, 15⟩ ⟨2026, 9, 15⟩ nein = some ja ∧
+    abWannZulaessig ⟨2026, 9, 15⟩ ⟨2026, 9, 15⟩ ⟨2026, 9, 14⟩ ja = some offen := by decide
 
 /-- § 21 Abs 2 in der Stammfassung: Tage des Antragsmonats bei einem Monat zu 30 Tagen, ab dem Tag der Antragstellung. `none` ab 1. Mai
     2023 (kein Teiler genannt) und für den 31. (die Stammfassung sagt nicht, was mit ihm ist). -/
@@ -167,8 +174,8 @@ theorem entscheidungsfrist :
     entscheidungRechtzeitig ⟨2025, 12, 14⟩ ⟨2026, 3, 14⟩ = some ja ∧ entscheidungRechtzeitig ⟨2025, 12, 14⟩ ⟨2026, 3, 16⟩ = some offen ∧
     entscheidungRechtzeitig ⟨2025, 12, 14⟩ ⟨2026, 3, 17⟩ = some nein := by decide +kernel
 
-/-- § 34 Abs 2: Sind Abwesenheiten anzuzeigen? Aufenthalte in Kranken- oder Kuranstalten immer, sonstige nur, wenn sie länger als zwei
-    Wochen dauern. -/
+/-- § 34 Abs 2: Sind Abwesenheiten anzuzeigen? Aufenthalte in Kranken- oder Kuranstalten immer (**Lesart:** die Zweiwochengrenze
+    bezieht sich nur auf die sonstigen Abwesenheiten), sonstige nur, wenn sie länger als zwei Wochen dauern. -/
 def abwesenheitAnzeigepflichtig (stichtag : Datum) (krankenanstalt : Bool) (tage : Nat) : Option Bool :=
   (fassung stichtag).map (fun _ => krankenanstalt || decide (14 < tage))
 

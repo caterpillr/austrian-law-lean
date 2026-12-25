@@ -27,7 +27,7 @@ theorem frage_drei_erwachsene_je_person :
 
 /-- **Frage:** Ich bin alleinerziehend mit acht Kindern. Bekomme ich mehr als ein Paar mit denselben acht Kindern?
     **Antwort:** Ja, nach dem Rechenweg der Modelllesart (Z 1, 3 und 4 gegen Z 2 und 3): 310 gegen 308 v. H. des Richtsatzes; bei sieben Kindern nein
-    (286 gegen 287). Das Gesetz vergleicht beide Haushalte nicht; die Deckelung nach § 13 ist nicht modelliert und kann das Ergebnis ändern. -/
+    (286 gegen 287). Das Gesetz vergleicht beide Haushalte nicht; die Deckelung nach § 13 (`KtnSHG.Zuschlaege`) ist hier nicht eingerechnet und kann das Ergebnis ändern. -/
 theorem frage_alleinerziehend_acht_kinder :
     haushaltErwachsenPct 2 + minderjaehrigPct 8 < alleinerziehendPct 8 ∧
     alleinerziehendPct 7 < haushaltErwachsenPct 2 + minderjaehrigPct 7 := by
@@ -35,7 +35,7 @@ theorem frage_alleinerziehend_acht_kinder :
 
 /-- **Frage:** Der Richtsatz beträgt 1 000 Euro. Geht die Rechnung nach § 12 Abs 2 für drei Erwachsene ohne Rest auf?
     **Antwort:** Ja, bei einem Richtsatz in vollen Euro: 1 850 Euro (`summe_voller_euro`); das Gesetz regelt keine Rundung (Lesart: nach unten),
-    sie spielt hier nicht. Das ist die Summe nach § 12 Abs 2; sind es Geldleistungen ohne Ausnahme nach § 13, werden sie bei drei Erwachsenen nach § 13 Abs 1 (`LKT40018062`, Stand 22. Dezember 2026) auf 175 v. H. gekürzt, also auf 1 750 Euro (die Kürzung ist nicht modelliert). -/
+    sie spielt hier nicht. Das ist die Summe nach § 12 Abs 2; sind es Geldleistungen ohne Ausnahme nach § 13, werden sie bei drei Erwachsenen nach § 13 Abs 1 (`LKT40018062`, Stand 22. Dezember 2026) auf 175 v. H. gekürzt, also auf 1 750 Euro (die Kürzung steht in `KtnSHG.Zuschlaege`). -/
 theorem frage_rundung_voller_euro :
     summe 100000 (haushaltErwachsenPct 3) = 185000 ∧ 100000 * haushaltErwachsenPct 3 % 100 = 0 :=
   by decide
@@ -43,7 +43,7 @@ theorem frage_rundung_voller_euro :
 /-- **Frage:** Ich beziehe Sozialhilfe und habe 5 000 Euro auf dem Sparbuch. Wird das angerechnet? (Richtsatz 1 000 Euro, Jänner 2026)
     **Antwort:** Nein, im Modell: Bis 600 v. H. des Richtsatzes (hier 6 000 Euro) bleibt sonstiges Vermögen frei (§ 8 Abs 6 Z 3). -/
 theorem frage_sparbuch :
-    AustrianLawLean.KtnSHG.Einsatz.vermoegenAnzurechnen ⟨2026, 1, 15⟩ 500000 100000 = some 0 := by decide
+    AustrianLawLean.KtnSHG.Einsatz.vermoegenAnzurechnen ⟨2026, 1, 15⟩ 500000 0 100000 = some 0 := by decide
 
 /-- **Frage:** Ich nehme während des Bezugs eine Arbeit an und verdiene 900 Euro netto. Bleibt mir ein Teil davon? (Richtsatz 1 000 Euro, 2026)
     **Antwort:** Ja: 200 Euro im Monat, zwölf Monate lang (35 v. H. wären 315 Euro, der Deckel sind 20 v. H. des Richtsatzes; § 8 Abs 5). -/
@@ -76,12 +76,12 @@ theorem frage_ermahnung :
 /-- **Frage:** Wir sind zu dritt erwachsen, eine Person ist über dem Regelpensionsalter. Wird bei allen gleich gekürzt, wenn wir über
     175 v. H. kommen?
     **Antwort:** Nein: Die Person nach § 10 Abs 5 wird nicht gekürzt (§ 13 Abs 2). Wie viel die beiden anderen dann tragen, sagt der Text
-    nicht: im Beispiel (je 700 Euro, Richtsatz 1 000 Euro) 525 oder gut 583 Euro. -/
+    nicht: im Beispiel (je 616,66 Euro, Richtsatz 1 000 Euro) gut 566 oder gut 583 Euro. -/
 theorem frage_deckel_mit_schutz :
-    let l := [AustrianLawLean.KtnSHG.Zuschlaege.musterBezieher, AustrianLawLean.KtnSHG.Zuschlaege.musterBezieher,
-      { AustrianLawLean.KtnSHG.Zuschlaege.musterBezieher with geschuetzt := true }]
-    AustrianLawLean.KtnSHG.Zuschlaege.kuerzungBisGrenze 100000 l AustrianLawLean.KtnSHG.Zuschlaege.musterBezieher = 52500 ∧
-    AustrianLawLean.KtnSHG.Zuschlaege.kuerzungAnteil 100000 l AustrianLawLean.KtnSHG.Zuschlaege.musterBezieher = 58333 := by decide
+    let l := [AustrianLawLean.KtnSHG.Zuschlaege.musterVonDreien, AustrianLawLean.KtnSHG.Zuschlaege.musterVonDreien,
+      { AustrianLawLean.KtnSHG.Zuschlaege.musterVonDreien with geschuetzt := true }]
+    AustrianLawLean.KtnSHG.Zuschlaege.kuerzungBisGrenze 100000 l AustrianLawLean.KtnSHG.Zuschlaege.musterVonDreien = 56667 ∧
+    AustrianLawLean.KtnSHG.Zuschlaege.kuerzungAnteil 100000 l AustrianLawLean.KtnSHG.Zuschlaege.musterVonDreien = 58333 := by decide
 
 /-- **Frage:** Ich erhalte Wohnbeihilfe von 100 Euro, die Sozialhilfe wäre 1 000 Euro. Werden 900 Euro ausgezahlt?
     **Antwort:** Ja, 900 Euro werden ausgezahlt, weil die Beihilfe unter dem Wohnbedarf von 250 Euro liegt und nur sie abgezogen wird (§ 12
@@ -94,8 +94,8 @@ theorem frage_wohnbeihilfe :
 theorem frage_beschwerdefrist :
     AustrianLawLean.KtnSHG.Verfahren.beschwerdeEnde ⟨2026, 2, 14⟩ = some ⟨2026, 3, 30⟩ := by decide +kernel
 
-/-- **Frage:** Muss meine Mutter die Sozialhilfe ersetzen, die ich mit 25 Jahren bezogen habe (2026)?
-    **Antwort:** Nein, für gesetzlichen Unterhalt nicht: ab dem 25. Lebensjahr sind Eltern frei (§ 24 Abs 2 Z 4 lit b). -/
+/-- **Frage:** Muss meine Mutter die Sozialhilfe ersetzen, die ich mit 25 Jahren ab Vollendung des 25. Lebensjahres bezogen habe (2026)?
+    **Antwort:** Nein, für gesetzlichen Unterhalt nicht: für Leistungen ab Vollendung des 25. Lebensjahres sind Eltern frei (§ 24 Abs 2 Z 4 lit b). -/
 theorem frage_eltern_25 :
     AustrianLawLean.KtnSHG.Ersatz.keinErsatz ⟨2026, 1, 1⟩ (AustrianLawLean.KtnSHG.Ersatz.musterEltern 300) = some .ja := by decide
 

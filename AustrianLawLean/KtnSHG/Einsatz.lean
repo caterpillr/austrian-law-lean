@@ -42,6 +42,8 @@ Siehe `KtnSHG.Fassungen` (keine Treffer). Zusätzlich `judikatur "K-SHG 2021 §8
   Messung 24 Monate erreicht, sonst `offen`.
 
 ## Nicht modelliert
+* § 7 Abs 1 Satz 2 (keine soziale Notlage bei ausreichender Vorsorge durch andere Gesetze oder bei dort zugelassenen Zugriffen Dritter
+  unter das Leistungsniveau) und die Subsidiarität nach § 7 Abs 2.
 * Die Verordnung über Form und Zeitpunkt des Zuflusses (§ 8 Abs 2 Satz 2) und die Verordnung nach Abs 4 Z 8 (nur als Tatsache ‚benannt‘).
 * Die Sicherstellung von Liegenschaftsvermögen nach § 8 Abs 7 in der Stammfassung.
 * § 9 Abs 2 und 3 (Anspruchsübergang, siehe `KtnSHG.Ersatz`; unmittelbare Unterstützung).
@@ -229,18 +231,27 @@ theorem schonvermoegen_je_grund :
     schonvermoegen ⟨2026, 1, 1⟩ musterSparbuch = some nein ∧
     schonvermoegen ⟨2026, 1, 1⟩ { musterSparbuch with notlageGefaehrdet := offen } = some offen := by decide
 
-/-- § 8 Abs 6 Z 3: Vom sonstigen verwertbaren Vermögen zählt nur, was 600 v. H. des Richtsatzes übersteigt. -/
-def vermoegenAnzurechnen (stichtag : Datum) (verwertbarCent richtsatzCent : Nat) : Option Nat :=
-  (fassung stichtag).map (fun _ => verwertbarCent - 6 * richtsatzCent)
+/-- § 8 Abs 6 Z 3: Vom sonstigen verwertbaren Vermögen zählt nur, was 600 v. H. des Richtsatzes übersteigt. `ausZ12Cent` ist der Teil des
+    Vermögens aus Zahlungen nach § 8 Abs 4 Z 12 (Schmerzengeld, Versehrtenrente und weitere); seit 1. Jänner 2025 ist er nach dem
+    Schlussteil der Z 12 nicht als Vermögen zu berücksichtigen. -/
+def vermoegenAnzurechnen (stichtag : Datum) (verwertbarCent ausZ12Cent richtsatzCent : Nat) : Option Nat :=
+  (fassung stichtag).map (fun f =>
+    verwertbarCent - (if f = .novelle2025 then ausZ12Cent else 0) - 6 * richtsatzCent)
 
-/-- Nichts ist anzurechnen genau dann, wenn das Vermögen den Wert von sechs Richtsätzen nicht übersteigt. -/
-theorem vermoegen_grenze (d : Datum) (v r a : Nat) (h : vermoegenAnzurechnen d v r = some a) : a = 0 ↔ v ≤ 6 * r := by
+/-- Ohne Zahlungen nach Z 12 ist nichts anzurechnen genau dann, wenn das Vermögen den Wert von sechs Richtsätzen nicht übersteigt. -/
+theorem vermoegen_grenze (d : Datum) (v r a : Nat) (h : vermoegenAnzurechnen d v 0 r = some a) : a = 0 ↔ v ≤ 6 * r := by
   simp only [vermoegenAnzurechnen, Option.map_eq_some_iff] at h
   obtain ⟨_, _, rfl⟩ := h
+  simp only [ite_self, Nat.sub_zero]
   omega
 
-example : vermoegenAnzurechnen ⟨2026, 1, 1⟩ 600000 100000 = some 0 ∧
-    vermoegenAnzurechnen ⟨2026, 1, 1⟩ 600001 100000 = some 1 := by decide
+/-- Die Zahlungen nach Z 12 bleiben erst seit 1. Jänner 2025 außer Betracht. -/
+theorem vermoegen_z12 :
+    vermoegenAnzurechnen ⟨2024, 12, 31⟩ 900000 300000 100000 = some 300000 ∧
+    vermoegenAnzurechnen ⟨2025, 1, 1⟩ 900000 300000 100000 = some 0 := by decide
+
+example : vermoegenAnzurechnen ⟨2026, 1, 1⟩ 600000 0 100000 = some 0 ∧
+    vermoegenAnzurechnen ⟨2026, 1, 1⟩ 600001 0 100000 = some 1 := by decide
 example : (0 : Nat) = 0 ↔ 500000 ≤ 6 * 100000 := vermoegen_grenze ⟨2026, 1, 1⟩ 500000 100000 0 (by decide)
 
 /-- § 9 Abs 1 und § 24 Abs 2: Tatsachen zu einem Anspruch gegen Dritte. -/

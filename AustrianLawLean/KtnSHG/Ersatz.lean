@@ -34,7 +34,8 @@ Keine; `judikatur "K-SHG 2021 §23"`, `§24`, `§25` bei `Vwgh` und `Lvwg` (25. 
 * **Der Verweis des § 25 Abs 1 passt seit 2023 nicht mehr zur Zählung des § 23 Abs 1 (`verjaehrung_vermoegenserwerb_nicht_genannt`):**
   Die Stammfassung hatte drei Ziffern (Sicherstellung, Vermögenserwerb, nachträglich bekannt) und § 25 nannte Z 2 und 3. Die Novelle
   strich die Sicherstellung; der Vermögenserwerb ist seither Z 1, das nachträglich Bekanntwerden Z 2, und eine Z 3 gibt es nicht. Nach
-  dem Wortlaut unterliegt der Anspruch aus dem Vermögenserwerb der Dreijahresfrist nicht mehr. Das Modell gibt dort `none`.
+  dem Wortlaut unterliegt der Anspruch aus dem Vermögenserwerb der Dreijahresfrist nicht mehr; nach der Gegenlesart ist es ein Redaktionsversehen
+  und Z 1 gemeint. Das Modell gibt dort `none`.
 * **Die Haftung der Erben ist nach dem Wortlaut an das erworbene Vermögen geknüpft, auch wo der Ersatz auf nachträglich bekanntem
   Einkommen beruht (`erben_nur_einkommen_offen`):** Dann wäre die Grenze null; das Modell entscheidet nicht.
 
@@ -104,18 +105,27 @@ theorem bezug_grenze :
 example : (50000 : Nat) ≤ 100000 ∧ (50000 : Nat) ≤ 50000 :=
   ersatz_hoechstens ⟨2026, 1, 1⟩ false 3 100000 50000 50000 nein (by decide)
 
-/-- § 23 Abs 2: Haftung der Erben eines Beziehers von Dauerleistungen in Cent: höchstens der Wert des innerhalb der Frist erworbenen
-    Vermögens und höchstens der Nachlass, nichts bei sozialer Härte. Beruht der Ersatz nur auf nachträglich bekanntem Einkommen
-    (`erworbenCent = none`), gibt das Modell `none`. -/
-def haftungErben (kostenCent nachlassCent : Nat) (erworbenCent : Option Nat) (haerte : Bool) : Option Nat :=
-  if haerte then some 0 else erworbenCent.map (fun e => min kostenCent (min e nachlassCent))
+/-- § 23 Abs 2: Haftung der Erben eines Beziehers von Dauerleistungen in Cent: höchstens der Nachlass und, „sofern für sie nicht § 24 zur
+    Anwendung gelangt“ (`unter24`), höchstens der Wert des innerhalb der Frist erworbenen Vermögens; nichts bei sozialer Härte. Beruht der
+    Ersatz nur auf nachträglich bekanntem Einkommen (`erworbenCent = none`), gibt das Modell ohne § 24 `none`. -/
+def haftungErben (kostenCent nachlassCent : Nat) (erworbenCent : Option Nat) (unter24 : Bool) (haerte : Wertung) : Option Nat :=
+  let ohneHaerte := if unter24 then some (min kostenCent nachlassCent) else erworbenCent.map (fun e => min kostenCent (min e nachlassCent))
+  match haerte with
+  | .ja => some 0
+  | .nein => ohneHaerte
+  | .offen => if ohneHaerte = some 0 then some 0 else none
 
-theorem erben_grenzen (k n e : Nat) (b : Nat) (h : haftungErben k n (some e) false = some b) : b ≤ k ∧ b ≤ e ∧ b ≤ n := by
+theorem erben_grenzen (k n e b : Nat) (h : haftungErben k n (some e) false nein = some b) : b ≤ k ∧ b ≤ e ∧ b ≤ n := by
   simp [haftungErben] at h; omega
 
 theorem erben_nur_einkommen_offen :
-    haftungErben 100000 50000 none false = none ∧ haftungErben 100000 50000 (some 30000) false = some 30000 ∧
-    haftungErben 100000 50000 (some 80000) false = some 50000 ∧ haftungErben 100000 50000 (some 80000) true = some 0 := by decide
+    haftungErben 100000 50000 none false nein = none ∧ haftungErben 100000 50000 (some 30000) false nein = some 30000 ∧
+    haftungErben 100000 50000 (some 80000) false nein = some 50000 ∧ haftungErben 100000 50000 (some 80000) false ja = some 0 ∧
+    haftungErben 100000 50000 (some 80000) false offen = none := by decide
+
+/-- Gilt für die Erben § 24, begrenzt nur der Nachlass, nicht das erworbene Vermögen. -/
+theorem erben_unter_24 :
+    haftungErben 100000 50000 (some 30000) true nein = some 50000 ∧ haftungErben 100000 50000 none true nein = some 50000 := by decide
 
 example : (30000 : Nat) ≤ 100000 ∧ (30000 : Nat) ≤ 30000 ∧ (30000 : Nat) ≤ 50000 := erben_grenzen 100000 50000 30000 30000 (by decide)
 
@@ -228,7 +238,9 @@ inductive Anspruchsart where
 
 /-- § 25 Abs 1 Satz 1: Ist der Anspruch am Tag `geltend` noch nicht verjährt? Die Frist endet drei Jahre nach Ablauf des Jahres der
     Leistung; ob sich ein 31. Dezember an einem freien Tag verschiebt (§ 903 ABGB), rechnet das Modell beidseitig. `none` für den
-    Vermögenserwerb in der geltenden Fassung (vom Verweis nicht erfasst) und vor 2021. -/
+    Vermögenserwerb in der geltenden Fassung (vom Verweis nicht erfasst) und vor 2021. **Lesart:** Die Fassung des § 25 richtet sich
+    nach dem Tag der Leistung; eine Übergangsregel dafür fehlt. Nach der Gegenlesart (Fassung bei Geltendmachung) wäre auch für
+    Leistungen vor dem 1. Mai 2023 beim Vermögenserwerb nichts angeordnet. -/
 def rechtzeitig (stichtag geltend : Datum) (a : Anspruchsart) : Option Wertung :=
   match fassung stichtag with
   | none => none
@@ -258,21 +270,26 @@ theorem verjaehrung_vermoegenserwerb_nicht_genannt :
 /-- § 26 Abs 1 bis 3: Ersatz an eine Person, die so dringend helfen musste, dass die Behörde nicht vorher verständigt werden konnte: Kosten
     aus den drei (Krankenanstalt: fünf) Monaten vor der Geltendmachung, danach entstandene nur, soweit vor der Entscheidung aufgewendet,
     jeweils höchstens was der Träger selbst aufgewendet hätte. -/
-def ersatzHelfer (dringend : Bool) (krankenanstalt : Bool) (kostentag geltendmachung entscheidung : Datum) (kostenCent eigenCent : Nat) :
+def ersatzHelfer (dringend : Wertung) (krankenanstalt : Bool) (kostentag geltendmachung entscheidung : Datum) (kostenCent eigenCent : Nat) :
     Option Nat :=
-  (fassung kostentag).map (fun _ =>
+  (fassung kostentag).bind (fun _ =>
     let monate := if krankenanstalt then 5 else 3
     let imZeitraum :=
       if Datum.le kostentag geltendmachung then Datum.le (DatumZurueck.monateZurueck geltendmachung monate) kostentag
       else Datum.lt kostentag entscheidung
-    if dringend && imZeitraum then min kostenCent eigenCent else 0)
+    let betrag := if imZeitraum then min kostenCent eigenCent else 0
+    match dringend with
+    | .ja => some betrag
+    | .nein => some 0
+    | .offen => if betrag = 0 then some 0 else none)
 
 theorem helfer_grenzen :
-    ersatzHelfer true false ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ 100 500 = some 100 ∧
-    ersatzHelfer true false ⟨2026, 2, 28⟩ ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ 100 500 = some 0 ∧
-    ersatzHelfer true true ⟨2026, 1, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ 100 500 = some 100 ∧
-    ersatzHelfer true false ⟨2026, 8, 31⟩ ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ 900 500 = some 500 ∧
-    ersatzHelfer true false ⟨2026, 9, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ 100 500 = some 0 ∧
-    ersatzHelfer false false ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ 100 500 = some 0 := by decide
+    ersatzHelfer ja false ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ 100 500 = some 100 ∧
+    ersatzHelfer ja false ⟨2026, 2, 28⟩ ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ 100 500 = some 0 ∧
+    ersatzHelfer ja true ⟨2026, 1, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ 100 500 = some 100 ∧
+    ersatzHelfer ja false ⟨2026, 8, 31⟩ ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ 900 500 = some 500 ∧
+    ersatzHelfer ja false ⟨2026, 9, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ 100 500 = some 0 ∧
+    ersatzHelfer nein false ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ 100 500 = some 0 ∧
+    ersatzHelfer offen false ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ 100 500 = none := by decide
 
 end AustrianLawLean.KtnSHG.Ersatz
