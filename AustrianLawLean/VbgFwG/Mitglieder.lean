@@ -15,6 +15,10 @@ Gesetzesnummer 20000264), Gesamtfassung abgerufen am 25. Dezember 2026. Dokument
 §§ 30, 36 und 37 in der Fassung LGBl. Nr. 44/2013, in Kraft seit 1. Jänner 2014 (§ 59 Abs 2); §§ 14, 16 und 41 ohne
 spätere Änderung. Die Funktionen mit Stichtag geben vor dem 1. Jänner 2014 `none`.
 
+Verglichen am 25. Dezember 2026 mit den Fassungen vom 31. Dezember 2013 (§§ 30, 36, 37): Damals bestand die Feuerwehr
+nur aus Männern, die Heranziehung reichte nur bis 50 Jahre, und wählbar waren nur Männer. Die Funktionen ohne Stichtag
+bilden unverändert gebliebene Regeln ab.
+
 **§ 14 Abs 1 Feuerpolizeiordnung (Auszug):** „… verpflichtet, ihre Arbeitskraft für die Rettungs- und Löscharbeiten
 unentgeltlich zur Verfügung zu stellen, soweit ihr eigener Besitz dadurch nicht gefährdet wird.“
 **§ 36 Abs 2 Feuerpolizeiordnung (Auszug):** „Wenn die vorgeschriebene Mindeststärke der Ortsfeuerwehr auf diesem Wege
@@ -37,8 +41,9 @@ drei Jahre gewählt.“
 
 ## Rechtsprechung
 
-Abfragen im RIS am 25. Dezember 2026 zu §§ 14, 36 und 37 der Feuerpolizeiordnung ergaben keine Entscheidung, die eine der
-modellierten Regeln auslegt. Das Modell folgt dem Wortlaut.
+Abfragen im RIS am 25. Dezember 2026 in den Entscheidungstexten (Suchworte ‚Feuerpolizeiordnung Vorarlberg
+Feuerwehr‘: VwGH 4, LVwG 4, ordentliche Gerichte 1, VfGH 0 Treffer). Die Treffer betreffen Bau- und andere Fragen (etwa
+§§ 6, 7, 9 und 17); keine legt die hier modellierten Regeln aus. Das Modell folgt dem Wortlaut.
 
 ## Befunde
 
@@ -98,11 +103,13 @@ def heranziehbar (p : Person) (mindeststaerkeNichtErreicht : Bool) (stichtag : D
     (Wertung.und (vbgPersonenkreis p.maennlich p.staendigWohnhaft p.alter) (Wertung.nicht (befreit p.befreiung))))
 
 /-- § 30 Abs 1: Die Feuerwehr nimmt neben den Dienstpflichtigen freiwillig gemeldete männliche Jugendliche von 16 bis 18
-und Frauen von 16 bis 60 auf (beim Alter 60 offen; männlich 18 und älter fällt unter § 15 Abs 1). -/
-def freiwilligMeldbar (maennlich staendigWohnhaft gemeldet : Bool) (alter : Nat) : Wertung :=
-  Wertung.und (Wertung.ofBool (staendigWohnhaft && gemeldet))
+und Frauen von 16 bis 60 auf (beim Alter 60 offen; männlich 18 und älter fällt unter § 15 Abs 1). Vor dem
+1. Jänner 2014 (damals bestand die Feuerwehr nur aus Männern) `none`. -/
+def freiwilligMeldbar (maennlich staendigWohnhaft gemeldet : Bool) (alter : Nat) (stichtag : Datum) : Option Wertung :=
+  if Datum.lt stichtag giltAb then none else
+  some (Wertung.und (Wertung.ofBool (staendigWohnhaft && gemeldet))
     (if maennlich then Wertung.ofBool (decide (16 ≤ alter) && decide (alter < 18))
-     else if alter < 16 then .nein else if alter < 60 then .ja else if alter = 60 then .offen else .nein)
+     else if alter < 16 then .nein else if alter < 60 then .ja else if alter = 60 then .offen else .nein))
 
 /-- § 37 Abs 1: rechnerisches Ende der dreijährigen Funktionsdauer des Kommandanten. -/
 def funktionBis (wahl : Datum) : Datum := Datum.plusJahre wahl 3
@@ -155,10 +162,14 @@ theorem heranziehen_grenzen :
     heranziehbar mann true ⟨2013, 12, 31⟩ = none := by decide
 
 theorem freiwillig_grenzen :
-    freiwilligMeldbar false true true 16 = .ja ∧ freiwilligMeldbar false true true 15 = .nein ∧
-    freiwilligMeldbar false true true 60 = .offen ∧ freiwilligMeldbar false true true 61 = .nein ∧
-    freiwilligMeldbar true true true 16 = .ja ∧ freiwilligMeldbar true true true 18 = .nein ∧
-    freiwilligMeldbar false true false 30 = .nein := by decide
+    freiwilligMeldbar false true true 16 ⟨2027, 1, 1⟩ = some .ja ∧
+    freiwilligMeldbar false true true 15 ⟨2027, 1, 1⟩ = some .nein ∧
+    freiwilligMeldbar false true true 60 ⟨2027, 1, 1⟩ = some .offen ∧
+    freiwilligMeldbar false true true 61 ⟨2027, 1, 1⟩ = some .nein ∧
+    freiwilligMeldbar true true true 16 ⟨2027, 1, 1⟩ = some .ja ∧
+    freiwilligMeldbar true true true 18 ⟨2027, 1, 1⟩ = some .nein ∧
+    freiwilligMeldbar false true false 30 ⟨2027, 1, 1⟩ = some .nein ∧
+    freiwilligMeldbar false true true 30 ⟨2013, 12, 31⟩ = none := by decide
 
 example : funktionBis ⟨2027, 3, 1⟩ = ⟨2030, 3, 1⟩ ∧ wahlGueltig true true true = true ∧
     wahlGueltig true true false = false ∧ wahlGueltig true false true = false ∧

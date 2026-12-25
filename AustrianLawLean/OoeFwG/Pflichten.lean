@@ -40,8 +40,9 @@ Ausbildungs- und Bildungsveranstaltung … zu beantragen.“
 
 ## Rechtsprechung
 
-Abfragen im RIS am 25. Dezember 2026 zu §§ 6, 21, 22 und 51 Oö. FWG 2015 ergaben keine Entscheidung, die eine der
-modellierten Regeln auslegt. Das Modell folgt dem Wortlaut.
+Abfragen im RIS am 25. Dezember 2026 in den Entscheidungstexten (Suchworte ‚Oö. Feuerwehrgesetz‘ oder ‚Oö.
+FWG‘: VwGH 2, LVwG 1, ordentliche Gerichte 8, VfGH 0 Treffer). Die Treffer betreffen die früheren Gesetze, andere
+Bestimmungen oder die Unfallversicherung; keine legt die hier modellierten Regeln aus. Das Modell folgt dem Wortlaut.
 
 ## Befunde
 
