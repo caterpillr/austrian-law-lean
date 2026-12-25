@@ -25,9 +25,10 @@ theorem frage_tirol_gastkarte_fuenfzehnter_tag :
   decide +kernel
 
 open AustrianLawLean.TirFischG in
-/-- **Frage:** Meine Tochter ist 9 und soll in Tirol ohne eigene Fischerkarte mit mir fischen. Geht das? **Antwort:** Ja,
+/-- **Frage:** Meine Tochter ist 9 und soll in Tirol an einem Fischwasser (kein Angelteich) ohne eigene Fischerkarte mit mir fischen. Geht das? **Antwort:** Ja,
 wenn der Fischereiausübungsberechtigte schriftlich zustimmt und ich selbst rechtmäßig fische (§ 28 Abs 2 lit a); ich bin als
-Begleitperson für die Weidgerechtigkeit mitverantwortlich. Ohne schriftliche Zustimmung: Nein. -/
+Begleitperson für die Weidgerechtigkeit mitverantwortlich. Ohne schriftliche Zustimmung: Nein. Im Angelteich gilt § 35
+Abs 4. -/
 theorem frage_tirol_kind_begleitet :
     begleitfischen ⟨2017, 3, 1⟩ ⟨2026, 6, 1⟩ nein true true = ja ∧
     begleitfischen ⟨2017, 3, 1⟩ ⟨2026, 6, 1⟩ nein false true = nein := by
@@ -36,13 +37,13 @@ theorem frage_tirol_kind_begleitet :
 /-! ## Kärnten -/
 
 open AustrianLawLean.KtnFischG in
-/-- **Frage:** Was kostet die Kärntner Jahresfischerkartenabgabe 2026? Im Gesetz steht 39 Euro. **Antwort:** Nein, es sind
-43 Euro: Die Kärntner Fischerkartenabgabeverordnung 2024 hat den Betrag neu festgesetzt (Stand 25. Dezember 2026). -/
+/-- **Frage:** Was kostet die Kärntner Jahresfischerkartenabgabe 2026? Im Gesetz steht 39 Euro. **Antwort:** 43 Euro, nicht
+39: Die Kärntner Fischerkartenabgabeverordnung 2024 hat den Betrag neu festgesetzt (Stand 25. Dezember 2026). -/
 theorem frage_kaernten_abgabe : jahresabgabeCent 2026 = some 4300 := by decide
 
 open AustrianLawLean.KtnFischG in
 /-- **Frage:** Ich habe 2017, 2018 und 2019 eine Kärntner Jahresfischerkarte gehabt und beantrage 2026 wieder eine. Muss ich
-die achtstündige Unterweisung neu machen? **Antwort:** Nein, für die fachliche Eignung genügt nach § 26 Abs 5 lit b, dass man
+die achtstündige Unterweisung neu machen? **Antwort:** Nein, der Nachweis gilt nach § 26 Abs 5 lit b als erbracht, wenn man
 in drei der letzten zehn Jahre eine Kärntner Karte hatte. Die Verlässlichkeit (§ 26 Abs 3) und die Verweigerungsgründe (§ 27)
 sind eigens zu prüfen. -/
 theorem frage_kaernten_drei_jahre :
@@ -52,13 +53,15 @@ theorem frage_kaernten_drei_jahre :
 open AustrianLawLean.KtnFischG in
 /-- **Frage:** Reicht es, wenn die drei Jahre 2016, 2017 und 2018 waren und ich 2026 beantrage? **Antwort:** Offen. Das Jahr
 2016 liegt nur zum Teil in den letzten zehn Jahren vor der Antragstellung; das Gesetz sagt nicht, wie ein angebrochenes Jahr
-zählt. -/
+zählt. Ob nach früheren Karten überhaupt ein Nachweis verlangt ist (Abs 4: ‚erstmalige Antragstellung‘), ist ebenfalls
+offen. -/
 theorem frage_kaernten_randjahr : litB [2016, 2017, 2018] 2026 = offen := by decide
 
 open AustrianLawLean.KtnFischG in
 /-- **Frage:** Ich wurde wegen Fischens in der Schonzeit bestraft und habe damit gegen die Weidgerechtigkeit verstoßen. Kann
 ich in Kärnten trotzdem als verlässlich gelten? **Antwort:** Nein, nach § 26 Abs 3 lit b ist man dann „keinesfalls“
-verlässlich. Ob und wann die Bestrafung nicht mehr zählt, sagt die Bestimmung nicht. -/
+verlässlich, solange die Strafe nicht getilgt ist. Nach fünf Jahren ab Rechtskraft gilt sie als getilgt (§ 55 Abs 1
+VStG); ob sie dann noch zählt, ist offen. -/
 theorem frage_kaernten_bestraft :
     keinesfallsVerlaesslich { AustrianLawLean.KtnFischG.musterVorleben with bestraftGegenWeidgerechtigkeit := true } = ja := by
   decide
@@ -70,7 +73,7 @@ open AustrianLawLean.SbgFischG in
 Tageskarte gilt 24 Stunden ab Geltungsbeginn (§ 16 Abs 1 Z 2). Anders die Karte für Angelteiche: Sie gilt nur für den
 Kalendertag. -/
 theorem frage_salzburg_tageskarte :
-    tageskarteGueltig 18 41 = true ∧ teichkarteGueltig ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ = nein := by
+    tageskarteGueltig 1080 2460 = true ∧ teichkarteGueltig ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ = nein := by
   decide
 
 open AustrianLawLean.SbgFischG in

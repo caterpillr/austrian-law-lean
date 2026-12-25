@@ -57,7 +57,9 @@ Abfragen am 25. Dezember 2026 (Norm ‚Slbg FischereiG 2002‘ §§ 17, 20, 51 b
   Verhalten; ob das Jahr der Entziehung mitzählt, ist offen (`neueKarte_jahre`).
 * **Kostenersatz (`kostenersatz_grenze`):** Unter 80 Euro Rückstand sind es immer 8 Euro, darüber 10 %.
 
-**Lesarten:** ‚Kalenderjahr‘ der Jahreskarte (§ 16 Abs 1 Z 1) ist das Jahr, für das die Umlage gezahlt ist. Eine Zahlung im Lauf
+**Lesarten:** § 17 Abs 1: Wer keine Karte aus 1998 bis 2002 nachweist, bewirbt sich ‚auch‘ erstmals. Wörtlich träfe das auch
+jemanden, dem schon nach diesem Gesetz eine Karte ausgestellt wurde; nach dem Zweck (‚erstmalige Bewerbung‘) nicht. Dort
+antwortet `erstmalig` `offen`. Eine abgewiesene Bewerbung ist keine Ausstellung. ‚Kalenderjahr‘ der Jahreskarte (§ 16 Abs 1 Z 1) ist das Jahr, für das die Umlage gezahlt ist. Eine Zahlung im Lauf
 des Jahres wirkt für dessen restliche Dauer ab dem Zahlungstag. Für die Zahlungsfrist des § 50 Abs 4 gilt § 210 Abs 3 BAO
 (Verschiebung auf den nächsten Werktag, dieselben freien Tage wie `fristendeAvg33`).
 
@@ -65,7 +67,8 @@ des Jahres wirkt für dessen restliche Dauer ab dem Zahlungstag. Für die Zahlun
 
 * § 15 Abs 2 (Erlaubnis des Bewirtschafters), Abs 5 (Elektrobefischung); § 16 Abs 2 (Zuständigkeit); § 17 Abs 2 Z 3 und 4
   (im Ausland erworbene Qualifikationen, nur als `anerkannt`), Abs 3 (Übersetzung); § 18 Abs 1, 3 und 5.
-* § 19 Abs 2 (Auskunft); § 20 Abs 1 Zuständigkeit und Mitteilung; § 43 Abs 3 Z 1 und 2, Abs 4, 5 und 7.
+* § 19 Abs 2 (Auskunft); § 20 Abs 1 Voraussetzung der Entziehung (Wertung über das Verhalten), Zuständigkeit und Mitteilung;
+  § 50 Abs 3 (Höhe, 10 % der Umlage); § 43 Abs 3 Z 1 und 2, Abs 4, 5 und 7.
 * Die Tatbestände des § 51 Abs 1 im Einzelnen (nur der gemeinsame Rahmen), § 52 (Verfall), das Verwaltungsstrafrecht (VStG,
   etwa Verfolgungsverjährung und Strafmündigkeit).
 -/
@@ -79,13 +82,15 @@ open AustrianLawLean.Grundlagen.Fristende (fristendeAvg33)
 
 /-! ## § 15 Abs 3 Z 2 und 3: ohne Karte -/
 
-/-- § 15 Abs 3 Z 2 und Z 3: Darf ohne gültige Fischerkarte gefischt werden? `begleiterBerechtigt` heißt: entscheidungsfähiger
+/-- § 15 Abs 3 Z 2 und Z 3 in der gelesenen Fassung (seit 24. März 2020, ohne Stichtag): Darf ohne gültige Fischerkarte gefischt werden? `begleiterBerechtigt` heißt: entscheidungsfähiger
 volljähriger Fischereiausübungsberechtigter (bei Z 3 der anwesende Ausbildner). Z 1 rechnet `fischenSbg`. -/
 def ohneKarteZ2Z3 (behindertOhneNachweisfaehigkeit imUnterricht begleiterBerechtigt : Bool) : Bool :=
   begleiterBerechtigt && (behindertOhneNachweisfaehigkeit || imUnterricht)
 
 /-- § 15 Abs 3 Z 2 und 3: Ohne berechtigte Begleitung oder Ausbildner trägt keine der beiden Ziffern. -/
 theorem ohneKarteZ2Z3_ohne_begleitung (b u : Bool) : ohneKarteZ2Z3 b u false = false := by simp [ohneKarteZ2Z3]
+
+example : ohneKarteZ2Z3 true true false = false := ohneKarteZ2Z3_ohne_begleitung _ _
 
 example : ohneKarteZ2Z3 true false true = true := by decide
 example : ohneKarteZ2Z3 false true true = true := by decide
@@ -122,12 +127,12 @@ example : pruefungBestanden 4 = none := by decide
 
 /-! ## § 16 Abs 1: Geltungsdauer der Gastfischerkarten -/
 
-/-- § 16 Abs 1 Z 2: Tageskarte, „24 Stunden ab Geltungsbeginn“. Zeiten sind Stunden ab einem gemeinsamen Nullpunkt
-(Stunde 0 ist Mitternacht eines Tages). -/
-def tageskarteGueltig (beginnStunde stunde : Nat) : Bool := decide (beginnStunde ≤ stunde ∧ stunde < beginnStunde + 24)
+/-- § 16 Abs 1 Z 2: Tageskarte, „24 Stunden ab Geltungsbeginn“. Zeiten sind Minuten ab einem gemeinsamen Nullpunkt
+(Minute 0 ist Mitternacht eines Tages). -/
+def tageskarteGueltig (beginnMinute minute : Nat) : Bool := decide (beginnMinute ≤ minute ∧ minute < beginnMinute + 1440)
 
 /-- § 16 Abs 1 Z 2: Die Tageskarte gilt 24 Stunden ab Geltungsbeginn. -/
-theorem tageskarte_gdw (b s : Nat) : tageskarteGueltig b s = true ↔ b ≤ s ∧ s - b < 24 := by
+theorem tageskarte_gdw (b s : Nat) : tageskarteGueltig b s = true ↔ b ≤ s ∧ s - b < 1440 := by
   simp [tageskarteGueltig]; omega
 
 /-- § 16 Abs 1 Z 3: die Karte für Angelteiche gilt für einen Kalendertag; vor dem 24. März 2020 `offen` (damals 24 Stunden). -/
@@ -163,9 +168,12 @@ theorem wochenkarte_letzter_tag :
 theorem wochenkarte_andere (n : Nat) (h1 : n ≠ 1) (h2 : n ≠ 2) (b t : Datum) : wochenkarteGueltig n b t = none := by
   simp [wochenkarteGueltig, h1, h2]
 
-example : tageskarteGueltig 18 41 = true := by decide
-example : tageskarteGueltig 18 42 = false := by decide
-example : tageskarteGueltig 18 17 = false := by decide
+-- Beginn 18:30 (Minute 1110): bis 18:29 des nächsten Tages.
+example : tageskarteGueltig 1110 2549 = true := (tageskarte_gdw _ _).2 (by decide)
+example : tageskarteGueltig 1110 2550 = false := by decide
+example : tageskarteGueltig 1110 1109 = false := by decide
+example : teichkarteGueltig ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ = ja := (teichkarte_gdw _ _ (by decide)).2 rfl
+example : pruefungBestanden 2 = some true := (pruefungBestanden_gdw _).2 (Or.inl rfl)
 example : teichkarteGueltig ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ = nein := by decide
 example : teichkarteGueltig ⟨2020, 3, 23⟩ ⟨2020, 3, 23⟩ = offen := by decide
 example : wochenkarteGueltig 2 ⟨2026, 6, 1⟩ ⟨2026, 6, 14⟩ = some ja := by decide +kernel
@@ -185,38 +193,42 @@ inductive Zeugnis where
   | hochschulstudium
   deriving DecidableEq, Repr
 
-/-- § 17 Abs 1 Satz 3: Erstmals bewirbt sich, wer noch nie beworben hat oder keine gültige Jahresfischerkarte in den letzten
-fünf Jahren vor dem 1. Jänner 2003 (1998 bis 2002) nachweisen kann. `frueherBeworben` ist eine frühere Bewerbung nach diesem
-Gesetz, `kartenjahre` die nachgewiesenen Jahre mit gültiger Karte. -/
-def erstmalig (frueherBeworben : Bool) (kartenjahre : List Nat) : Bool :=
-  !frueherBeworben && !(kartenjahre.any (fun j => decide (1998 ≤ j ∧ j ≤ 2002)))
+/-- § 17 Abs 1 letzter Satz: Ist es eine erstmalige Bewerbung? `kartenjahre` sind die nachgewiesenen Jahre mit gültiger
+Jahresfischerkarte, `schonAusgestellt` eine frühere Ausstellung nach diesem Gesetz. Mit Karte aus den fünf Jahren 1998 bis
+2002 `nein`; sonst `ja`, nach früherer Ausstellung `offen` (Lesart im Kopf). -/
+def erstmalig (schonAusgestellt : Bool) (kartenjahre : List Nat) : Wertung :=
+  if kartenjahre.any (fun j => decide (1998 ≤ j ∧ j ≤ 2002)) then nein
+  else if schonAusgestellt then offen else ja
 
-/-- § 17 Abs 1, 2 und § 55 Abs 4: Gilt die Eignung als nachgewiesen? `altesZeugnis` ist ein Prüfungszeugnis des
-Landesfischereiverbandes aus der Zeit vor dem Gesetz, `anerkannt` eine nach § 17 Abs 2 anerkannte oder abgeschlossene
-Qualifikation. Ist die Bewerbung nicht erstmalig, verlangt § 17 Abs 1 keinen Nachweis (`ja`). Vor dem 24. März 2020 `offen`. -/
-def eignungSbg (tag : Datum) (erst : Bool) (zeugnis : Option Zeugnis) (altesZeugnis anerkannt : Bool) : Wertung :=
+/-- § 17 Abs 1, 2 und § 55 Abs 4: Gilt die Eignung als nachgewiesen (oder ist kein Nachweis verlangt)? `erst` ist die
+erstmalige Bewerbung, `altesZeugnis` ein Prüfungszeugnis des Landesfischereiverbandes aus der Zeit vor dem Gesetz,
+`anerkannt` eine nach § 17 Abs 2 anerkannte oder abgeschlossene Qualifikation. Vor dem 24. März 2020 `offen`. -/
+def eignungSbg (tag : Datum) (erst : Wertung) (zeugnis : Option Zeugnis) (altesZeugnis anerkannt : Bool) : Wertung :=
   if sbgVorStand tag then offen
-  else ofBool (!erst || zeugnis.isSome || altesZeugnis || anerkannt)
+  else oder (nicht erst) (ofBool (zeugnis.isSome || altesZeugnis || anerkannt))
 
 /-- § 17 Abs 1: Wer erstmals bewirbt, ohne Zeugnis, alten Nachweis oder Anerkennung, hat die Eignung nicht nachgewiesen. -/
 theorem eignungSbg_ohne_nachweis (tag : Datum) (h : sbgVorStand tag = false) :
-    eignungSbg tag true none false false = nein := by
-  simp [eignungSbg, h, ofBool]
+    eignungSbg tag ja none false false = nein := by
+  simp [eignungSbg, h, ofBool, nicht, oder]
 
 /-- § 55 Abs 4: Ein altes Prüfungszeugnis des Landesfischereiverbandes genügt. -/
-theorem eignungSbg_altes_zeugnis (tag : Datum) (h : sbgVorStand tag = false) (e : Bool) (z : Option Zeugnis) (a : Bool) :
+theorem eignungSbg_altes_zeugnis (tag : Datum) (h : sbgVorStand tag = false) (e : Wertung) (z : Option Zeugnis) (a : Bool) :
     eignungSbg tag e z true a = ja := by
-  cases e <;> cases a <;> simp [eignungSbg, h, ofBool]
+  cases e <;> cases a <;> simp [eignungSbg, h, ofBool, nicht, oder]
 
-example : erstmalig false [] = true := by decide
-example : erstmalig false [1997] = true := by decide
-example : erstmalig false [1998] = false := by decide
-example : erstmalig false [2002] = false := by decide
-example : erstmalig false [2003] = true := by decide
-example : erstmalig true [] = false := by decide
+example : erstmalig false [] = ja := by decide
+example : erstmalig false [1997] = ja := by decide
+example : erstmalig false [1998] = nein := by decide
+example : erstmalig false [2002] = nein := by decide
+example : erstmalig false [2003] = ja := by decide
+example : erstmalig true [] = offen := by decide
 example : eignungSbg ⟨2026, 5, 1⟩ (erstmalig false []) (some .hochschulstudium) false false = ja := by decide
-example : eignungSbg ⟨2020, 3, 23⟩ true (some .fischerpruefung) false false = offen := by decide
-example : eignungSbg ⟨2026, 5, 1⟩ true none false false = nein := eignungSbg_ohne_nachweis _ (by decide)
+example : eignungSbg ⟨2026, 5, 1⟩ (erstmalig true []) none false false = offen := by decide
+example : eignungSbg ⟨2026, 5, 1⟩ (erstmalig false [2000]) none false false = ja := by decide
+example : eignungSbg ⟨2020, 3, 23⟩ ja (some .fischerpruefung) false false = offen := by decide
+example : eignungSbg ⟨2026, 5, 1⟩ ja none false false = nein := eignungSbg_ohne_nachweis _ (by decide)
+example : eignungSbg ⟨2026, 5, 1⟩ ja none true false = ja := eignungSbg_altes_zeugnis _ (by decide) _ _ _
 
 /-! ## §§ 19, 20: Verlängerung, Ungültigwerden, Entziehung -/
 
@@ -224,8 +236,8 @@ example : eignungSbg ⟨2026, 5, 1⟩ true none false false = nein := eignungSbg
 structure Jahreskarte where
   /-- Kalenderjahr der Ausstellung. -/
   ausgestellt : Nat
-  /-- Die Tage, an denen die Fischereiumlage für das Kalenderjahr des Tages eingezahlt wurde. -/
-  umlagen : List Datum
+  /-- Die Zahlungen der Fischereiumlage: das Jahr, für das gezahlt wurde, und der Zahltag. -/
+  umlagen : List (Nat × Datum)
   /-- § 20 Abs 2 lit b: Eintragungen unkenntlich, Lichtbild fehlt oder Beschädigungen. -/
   beschaedigt : Bool
   /-- § 20 Abs 2 lit c: das Ehrengericht hat das Recht auf Ausstellung aberkannt. -/
@@ -234,8 +246,8 @@ structure Jahreskarte where
   entzogen : Bool
 
 /-- § 19 Abs 1: Ist für das Kalenderjahr des Tages `tag` die Umlage bis zu diesem Tag gezahlt? -/
-def umlageGezahlt (umlagen : List Datum) (tag : Datum) : Bool :=
-  umlagen.any (fun z => z.jahr == tag.jahr && Datum.le z tag)
+def umlageGezahlt (umlagen : List (Nat × Datum)) (tag : Datum) : Bool :=
+  umlagen.any (fun z => z.1 == tag.jahr && Datum.le z.2 tag)
 
 /-- §§ 16 Abs 1, 19, 20: Ist die Jahresfischerkarte am Tag `tag` gültig? Das Ausstellungsjahr setzt die Umlage voraus
 (§ 16 Abs 3 lit d), jedes weitere Jahr ihre Zahlung. -/
@@ -257,21 +269,22 @@ theorem jahreskarte_ungueltig (k : Jahreskarte) (tag : Datum) (h0 : Datum.lt tag
     · simp [jahreskarteGueltig, h0, h'']
   · simp [jahreskarteGueltig, h0, h']
 
-/-- Karte von 2026 mit am 15. März 2027 gezahlter Umlage für 2027. -/
+/-- Karte von 2026, Umlage für 2026 im Dezember 2025 gezahlt, für 2027 am 15. März 2027. -/
 def musterKarte : Jahreskarte :=
-  { ausgestellt := 2026, umlagen := [⟨2026, 4, 1⟩, ⟨2027, 3, 15⟩], beschaedigt := false, aberkannt := false,
+  { ausgestellt := 2026, umlagen := [(2026, ⟨2025, 12, 10⟩), (2027, ⟨2027, 3, 15⟩)], beschaedigt := false, aberkannt := false,
     entzogen := false }
 
+example : jahreskarteGueltig musterKarte ⟨2026, 6, 1⟩ = some true := by decide
+example : jahreskarteGueltig musterKarte ⟨2025, 12, 20⟩ = some false := by decide
+example : jahreskarteGueltig musterKarte ⟨2028, 6, 1⟩ = some false := jahreskarte_ohne_umlage _ _ (by decide) (by decide)
+example : jahreskarteGueltig { musterKarte with aberkannt := true } ⟨2026, 6, 1⟩ = some false :=
+  jahreskarte_ungueltig _ _ (by decide) (by decide)
 example : jahreskarteGueltig musterKarte ⟨2026, 12, 31⟩ = some true := by decide
 example : jahreskarteGueltig musterKarte ⟨2027, 3, 14⟩ = some false := by decide
 example : jahreskarteGueltig musterKarte ⟨2027, 3, 15⟩ = some true := by decide
 example : jahreskarteGueltig musterKarte ⟨2028, 6, 1⟩ = some false := by decide
 example : jahreskarteGueltig { musterKarte with entzogen := true } ⟨2027, 6, 1⟩ = some false := by decide
 example : jahreskarteGueltig musterKarte ⟨2002, 6, 1⟩ = none := by decide
-
-/-- § 20 Abs 1: Muss die Jahresfischerkarte entzogen werden? `keineGewaehr` ist die Wertung, dass das bisherige Verhalten
-keine Gewähr mehr für eine ordnungsgemäße Ausübung bietet. -/
-def mussEntziehenSbg (keineGewaehr : Wertung) : Wertung := keineGewaehr
 
 /-- § 20 Abs 1: Ist eine Entziehung für `jahre` Kalenderjahre unterschritten? `nein` unter zwei Jahren; ab zwei hängt die
 Dauer davon ab, dass keine Bedenken gegen die neuerliche Ausstellung mehr bestehen: `offen`. -/
@@ -289,11 +302,11 @@ def neueKarteFruehestens (jahr dauer : Nat) : Nat × Nat := (jahr + dauer, jahr 
 theorem neueKarte_jahre (jahr dauer : Nat) (h : 2 ≤ dauer) : jahr + 2 ≤ (neueKarteFruehestens jahr dauer).1 := by
   simp [neueKarteFruehestens]; omega
 
-example : entziehungsdauerAusreichend 1 = nein := by decide
+example : entziehungsdauerAusreichend 1 = nein := entziehungsdauer_unter_zwei _ (by decide)
+example : wochenkarteGueltig 3 ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ = none := wochenkarte_andere _ (by decide) (by decide) _ _
 example : entziehungsdauerAusreichend 2 = offen := by decide
 example : neueKarteFruehestens 2026 2 = (2028, 2029) := by decide
 example : 2028 ≤ (neueKarteFruehestens 2026 3).1 := neueKarte_jahre 2026 3 (by decide)
-example : mussEntziehenSbg offen = offen := by decide
 
 /-! ## §§ 43, 50: Umlage, Kostenersatz, Fischereiabgabe -/
 
@@ -316,9 +329,6 @@ theorem kostenersatz_grenze (b : Nat) : (b ≤ 8000 → kostenersatzZehntelCent 
     (8000 ≤ b → kostenersatzZehntelCent b = b) := by
   unfold kostenersatzZehntelCent; omega
 
-/-- § 50 Abs 3: Fischereiabgabe in Zehntelcent: 10 % der Fischereiumlage in Cent. -/
-def fischereiabgabeZehntelCent (umlageCent : Nat) : Nat := umlageCent
-
 /-- § 50 Abs 4: Ende der Frist für Erklärung und Zahlung der Abgabe für das Kalenderjahr `jahr`: 15. Juli des Folgejahres,
 an einem freien Tag am nächsten Werktag (§ 210 Abs 3 BAO, Lesart im Kopf). -/
 def abgabefrist (jahr : Nat) : Datum := fristendeAvg33 ⟨jahr + 1, 7, 15⟩
@@ -330,7 +340,6 @@ example : gastbetragZulaessig false 1001 1000 = false := by decide
 example : gastbetragZulaessig false 500 1000 = true := gastbetrag_tag_folgt_woche 500 1000 (by decide)
 example : kostenersatzZehntelCent 5000 = 8000 := (kostenersatz_grenze 5000).1 (by decide)
 example : kostenersatzZehntelCent 20000 = 20000 := (kostenersatz_grenze 20000).2 (by decide)
-example : fischereiabgabeZehntelCent 10000 = 10000 := by decide
 example : abgabefrist 2026 = ⟨2027, 7, 15⟩ := by decide +kernel
 -- 15. Juli 2028 ist ein Samstag.
 example : abgabefrist 2027 = ⟨2028, 7, 17⟩ := by decide +kernel

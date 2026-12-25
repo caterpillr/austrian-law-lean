@@ -45,8 +45,9 @@ Die gelesenen Fassungen: §§ 26, 29, 30, 63 seit 23. September 2022, §§ 28, 3
 Verweise auf die Berufsausbildungsordnung in lit d Z 4 und 6 unterscheiden sich); `eignung` rechnet deshalb ab dem 3. August 2010
 (Stand von § 27). § 29 Satz 2 gab es vorher nicht (`erwerbGesperrt` gibt für frühere Tage `none`). Die Höchststrafen waren zum
 22. September 2022 gleich hoch; die frühere Liste der Tatbestände ist nicht verglichen, `hoechststrafeCent` gibt davor `none`.
-Die Abgabensätze: `jahresabgabeCent` kennt 2023 (Gesetz) sowie 2024 bis 2027 (Verordnung, Stand 25. Dezember 2026); davor und
-danach `none` (die Verordnung von 2020 ist nicht gelesen, eine neue Verordnung kann die Sätze ändern).
+Die Abgabensätze: `jahresabgabeCent` kennt 2024 bis 2027 (Verordnung, Stand 25. Dezember 2026); davor und danach `none` (bis
+Ende 2023 galt nach § 3 Abs 2 K-FV 2024 die nicht gelesene Verordnung LGBl Nr 79/2019, eine neue Verordnung kann die Sätze
+ändern).
 
 ## Rechtsprechung
 
@@ -58,8 +59,6 @@ modellierten Regeln.
 
 * **Die Abgaben stehen nicht mehr im Gesetz (`abgaben_verordnung`):** §§ 28 und 31 nennen 39, 7 und 15 Euro, seit 2024 gelten nach
   der Verordnung 43, 8 und 17 Euro.
-* **Drei aufeinanderfolgende Jahre genügen auch für lit b (`litC_folgt_litB`):** Wer die Voraussetzung der Folge in lit c
-  sicher erfüllt, erfüllt die Zahl in lit b sicher (lit b zählt aber nur Kärntner Karten, lit c nur andere).
 * **Das Zehnjahresfenster am Rand (`litB_rand`):** Ein Kalenderjahr, das nur teilweise in die letzten zehn Jahre fällt (das
   Antragsjahr und das zehnte davor), zählt `offen`, nicht „nein“.
 * **Gastkarte: der letzte Tag ist offen (`gastGueltigKtn_letzter_tag`):** § 30 Abs 2 sagt nur „gerechnet vom Tag der
@@ -68,21 +67,25 @@ modellierten Regeln.
 
 **Lesarten:** ‚Jahre‘ in lit b und c sind Kalenderjahre (die Jahresfischerkarte gilt je Jahr in Verbindung mit der Abgabe,
 § 26 Abs 9). ‚Letzte zehn Jahre vor der Antragstellung‘: die neun vollen Jahre vor dem Antragsjahr zählen sicher, das zehnte davor
-und das Antragsjahr nur teilweise. Für die Meldefrist ist offen, ob § 33 Abs 2 AVG oder Art 5 EuFrÜb die Verschiebung an freien
+und das Antragsjahr nur teilweise. § 26 Abs 5 bis 6a sagen nur, wann der Nachweis ‚als erbracht‘ gilt; ein anderer
+Nachweis der Kenntnisse nach Abs 4 ist damit nicht ausgeschlossen, und Abs 4 verlangt ihn nur ‚bei der erstmaligen
+Antragstellung‘ (ob wer früher eine Karte hatte, noch erstmalig beantragt, ist offen, denn sonst liefe lit b weitgehend leer).
+`eignung` antwortet deshalb ohne erfüllten Weg `offen`, nie `nein`. Ob eine nach § 55 Abs 1 VStG getilgte Verwaltungsstrafe
+für § 26 Abs 3 lit b und c noch zählt, ist offen. Für die Meldefrist ist offen, ob § 33 Abs 2 AVG oder Art 5 EuFrÜb die Verschiebung an freien
 Tagen trägt (`Grundlagen.Fristende.endeAvgOderArt5`).
 
 ## Nicht modelliert
 
 * Der Geltungsbereich (§ 2): Für die ausgenommenen künstlichen Wasseransammlungen gelten die Regeln nicht; das Modell setzt ein
   Fischgewässer im Geltungsbereich voraus.
-* § 26 Abs 1 Lichtbild und Abs 2 Zuständigkeit; Abs 4 (Kenntnisse), Abs 6, 6a (nur die vierstündige Unterweisung),
+* § 26 Abs 1 Lichtbild und Abs 2 Zuständigkeit; Abs 4 (Kenntnisse), die Anerkennung nach Abs 6 und 6a (als Tatsache),
   Abs 7 bis 8b (Verordnung, Fernunterricht), Abs 9 (Gültigkeit mit Abgabennachweis, hier Tatsache).
-* § 28 Abs 2 und 4, § 31 Abs 1 und 3 (Zahlung, Abfuhr), § 30 Abs 3 und 4 (Formulare), Abs 6 Einziehung von Formularen.
+* § 28 Abs 2 und 4, § 31 Abs 1 und 3 (Zahlung, Abfuhr), § 30 Abs 3 im Einzelnen (nur als Tatsache `entsprichtAbs3`) und Abs 4, Abs 6 Einziehung von Formularen.
 * Die Tatbestände des § 63 außer den in `Uebertretung` genannten, Verfall (§ 64), Verwaltungsstrafrecht (VStG, etwa
   Verfolgungsverjährung und Strafmündigkeit) und anhängige Verfahren nach Art II LGBl Nr 55/2010.
 -/
 
--- Modultabelle: K-FG §§ 25, 26, 29, 30, 63 und K-FV 2024 (Eignung, Verlässlichkeit, Gastkarte, Abgaben, Strafen) | `eignung`, `litC_folgt_litB`, `gastGueltigKtn`
+-- Modultabelle: K-FG §§ 25, 26, 29, 30, 63 und K-FV 2024 (Eignung, Verlässlichkeit, Gastkarte, Abgaben, Strafen) | `eignung`, `keinesfallsVerlaesslich_litB`, `gastGueltigKtn_letzter_tag`
 
 namespace AustrianLawLean.KtnFischG
 
@@ -144,14 +147,20 @@ structure Nachweis where
   beruf : Option Beruf
   /-- lit e: einschlägige Studien, in denen die Kenntnisse nach Abs 4 vermittelt werden. -/
   studium : Bool
+  /-- Abs 6 und 6a: Bescheid der Landesregierung, der eine auswärtige Unterweisung, Studien oder Berufsausbildung anerkennt. -/
+  anerkannt : Bool
 
-/-- § 26 Abs 5: Gilt der Nachweis der fachlichen Eignung als erbracht? Die litterae sind Alternativen („oder“). `tag` ist der
-Antragstag; vor dem 3. August 2010 `offen`. -/
+/-- § 26 Abs 5 bis 6a: Gilt der Nachweis der fachlichen Eignung als erbracht? Die litterae sind Alternativen („oder“). Die Anerkennung nach Abs 6 und
+6a trägt nur mit der vierstündigen Unterweisung. `ja` oder `offen`: Ohne erfüllten Weg ist ein anderer Nachweis nicht
+ausgeschlossen und bei nicht erstmaligem Antrag keiner verlangt (Lesart im Kopf). `tag` ist der Antragstag; vor dem 3. August
+2010 `offen`. -/
 def eignung (n : Nachweis) (tag : Datum) : Wertung :=
   if ktnVorStand tag then offen
-  else oder (ofBool (decide (8 ≤ n.unterweisungStunden) || n.beruf.isSome || n.studium))
-    (oder (litB n.kaerntnerJahre tag.jahr)
-      (und (litCKarten n.andereJahre tag.jahr) (ofBool (decide (4 ≤ n.kaerntenRechtStunden)))))
+  else if oder (ofBool (decide (8 ≤ n.unterweisungStunden) || n.beruf.isSome || n.studium
+        || (n.anerkannt && decide (4 ≤ n.kaerntenRechtStunden))))
+      (oder (litB n.kaerntnerJahre tag.jahr)
+        (und (litCKarten n.andereJahre tag.jahr) (ofBool (decide (4 ≤ n.kaerntenRechtStunden))))) == ja then ja
+  else offen
 
 /-- § 26 Abs 5 lit a: eine mindestens achtstündige Unterweisung genügt allein, gleich was sonst vorliegt. -/
 theorem eignung_unterweisung (n : Nachweis) (tag : Datum) (h0 : ktnVorStand tag = false) (h : 8 ≤ n.unterweisungStunden) :
@@ -160,42 +169,6 @@ theorem eignung_unterweisung (n : Nachweis) (tag : Datum) (h0 : ktnVorStand tag 
   simp only [eignung, h0, h8, Bool.true_or, Bool.false_eq_true, ↓reduceIte, ofBool]
   cases oder (litB n.kaerntnerJahre tag.jahr)
     (und (litCKarten n.andereJahre tag.jahr) (ofBool (decide (4 ≤ n.kaerntenRechtStunden)))) <;> rfl
-
-/-- Die Folge von drei Jahren in den neun vollen Jahren enthält drei Kartenjahre. -/
-theorem dreiInFolge_zaehlt (jahre : List Nat) (a : Nat) (h : dreiInFolge jahre a 7 = true) :
-    3 ≤ jahreMitKarte jahre a 9 := by
-  simp only [dreiInFolge, List.any_eq_true, List.mem_range'_1, Bool.and_eq_true] at h
-  obtain ⟨s, ⟨hs1, hs2⟩, ⟨h0, h1⟩, h2⟩ := h
-  have hsplit : List.range' a 9 = List.range' a (s - a) ++ (List.range' s 3 ++ List.range' (s + 3) (a + 6 - s)) := by
-    have e1 : List.range' s 3 ++ List.range' (s + 3) (a + 6 - s) = List.range' s (3 + (a + 6 - s)) := by
-      rw [List.range'_append_1]
-    have e2 : List.range' a (s - a) ++ List.range' s (3 + (a + 6 - s)) = List.range' a ((s - a) + (3 + (a + 6 - s))) := by
-      have e := @List.range'_append_1 a (s - a) (3 + (a + 6 - s))
-      rwa [show a + (s - a) = s by omega] at e
-    rw [e1, e2]
-    congr 1
-    omega
-  have hmitte : (List.range' s 3).countP (fun j => jahre.contains j) = 3 := by
-    have h : (List.range' s 3).countP (fun j => jahre.contains j) = (List.range' s 3).length := by
-      rw [List.countP_eq_length]
-      intro x hx
-      rw [List.mem_range'_1] at hx
-      have : x = s ∨ x = s + 1 ∨ x = s + 2 := by omega
-      rcases this with rfl | rfl | rfl <;> assumption
-    simpa using h
-  unfold jahreMitKarte
-  rw [hsplit, List.countP_append, List.countP_append, hmitte]
-  omega
-
-/-- § 26 Abs 5 lit b und c: Wer die Folge nach lit c sicher hat, erfüllt mit denselben Jahren auch die Zahl nach lit b. -/
-theorem litC_folgt_litB (jahre : List Nat) (antragsjahr : Nat)
-    (hc : litCKarten jahre antragsjahr = ja) : litB jahre antragsjahr = ja := by
-  have hd : dreiInFolge jahre (antragsjahr - 9) 7 = true := by
-    unfold litCKarten at hc
-    split at hc
-    · assumption
-    · split at hc <;> exact absurd hc (by simp)
-  simp [litB, dreiInFolge_zaehlt jahre _ hd]
 
 /-- Antrag 2026: die Jahre 2016 und 2026 liegen nur teilweise im Fenster, deshalb `offen`; 2017 bis 2019 zählen sicher,
 2015 gar nicht. -/
@@ -208,20 +181,21 @@ example : litCKarten [2017, 2018, 2019] 2026 = ja := by decide
 example : litCKarten [2016, 2017, 2018] 2026 = offen := by decide
 example : litCKarten [2017, 2019, 2021] 2026 = nein := by decide
 example : litB [2017, 2019, 2021] 2026 = ja := by decide
-example : litB [2017, 2018, 2019] 2026 = ja := litC_folgt_litB _ _ (by decide)
 
 /-- Antrag ohne jeden Nachweis. -/
 def musterNachweis : Nachweis :=
   { unterweisungStunden := 0, kaerntnerJahre := [], andereJahre := [], kaerntenRechtStunden := 0, beruf := none,
-    studium := false }
+    studium := false, anerkannt := false }
 
-example : eignung musterNachweis ⟨2026, 5, 1⟩ = nein := by decide
+example : eignung musterNachweis ⟨2026, 5, 1⟩ = offen := by decide
 example : eignung { musterNachweis with unterweisungStunden := 8 } ⟨2026, 5, 1⟩ = ja := by decide
-example : eignung { musterNachweis with unterweisungStunden := 7 } ⟨2026, 5, 1⟩ = nein := by decide
+example : eignung { musterNachweis with unterweisungStunden := 7 } ⟨2026, 5, 1⟩ = offen := by decide
 example : eignung { musterNachweis with andereJahre := [2020, 2021, 2022], kaerntenRechtStunden := 4 } ⟨2026, 5, 1⟩ = ja := by
   decide
-example : eignung { musterNachweis with andereJahre := [2020, 2021, 2022], kaerntenRechtStunden := 3 } ⟨2026, 5, 1⟩ = nein := by
+example : eignung { musterNachweis with andereJahre := [2020, 2021, 2022], kaerntenRechtStunden := 3 } ⟨2026, 5, 1⟩ = offen := by
   decide
+example : eignung { musterNachweis with anerkannt := true, kaerntenRechtStunden := 4 } ⟨2026, 5, 1⟩ = ja := by decide
+example : eignung { musterNachweis with anerkannt := true, kaerntenRechtStunden := 3 } ⟨2026, 5, 1⟩ = offen := by decide
 example : eignung { musterNachweis with beruf := some .foerster } ⟨2026, 5, 1⟩ = ja := by decide
 example : eignung { musterNachweis with unterweisungStunden := 8 } ⟨2010, 8, 2⟩ = offen := by decide
 example : eignung { musterNachweis with unterweisungStunden := 8 } ⟨2026, 5, 1⟩ = ja :=
@@ -242,6 +216,8 @@ structure Vorleben where
   bestraftGegenWeidgerechtigkeit : Bool
   /-- lit c: wiederholt wegen anderer solcher Übertretungen bestraft. -/
   wiederholtBestraft : Bool
+  /-- lit b und c: die maßgeblichen Verwaltungsstrafen sind nach § 55 Abs 1 VStG getilgt. -/
+  verwaltungsstrafeGetilgt : Bool
   /-- lit a und c: die neuerliche Begehung ist nach Eigenart und Persönlichkeit zu befürchten. -/
   rueckfallBefuerchtet : Wertung := .offen
 
@@ -249,27 +225,35 @@ structure Vorleben where
 nicht, dass die Verlässlichkeit bejaht ist. -/
 def keinesfallsVerlaesslich (v : Vorleben) : Wertung :=
   oder (und (ofBool (v.verurteilt137bis140 && !v.getilgt && !v.beschraenkteAuskunft)) v.rueckfallBefuerchtet)
-    (oder (ofBool v.bestraftGegenWeidgerechtigkeit) (und (ofBool v.wiederholtBestraft) v.rueckfallBefuerchtet))
+    (und (if v.verwaltungsstrafeGetilgt then offen else ja)
+      (oder (ofBool v.bestraftGegenWeidgerechtigkeit) (und (ofBool v.wiederholtBestraft) v.rueckfallBefuerchtet)))
 
-/-- § 26 Abs 3 lit b braucht keine Befürchtung: Eine Bestrafung mit Verstoß gegen die Weidgerechtigkeit schließt immer aus. -/
-theorem keinesfallsVerlaesslich_litB (v : Vorleben) (h : v.bestraftGegenWeidgerechtigkeit = true) :
-    keinesfallsVerlaesslich v = ja := by
-  obtain ⟨a, g, b, c, d, w⟩ := v
-  subst h
+/-- § 26 Abs 3 lit b braucht keine Befürchtung: Eine nicht getilgte Bestrafung mit Verstoß gegen die Weidgerechtigkeit schließt
+immer aus. -/
+theorem keinesfallsVerlaesslich_litB (v : Vorleben) (h : v.bestraftGegenWeidgerechtigkeit = true)
+    (ht : v.verwaltungsstrafeGetilgt = false) : keinesfallsVerlaesslich v = ja := by
+  obtain ⟨a, g, b, c, d, t, w⟩ := v
+  subst h ht
   cases a <;> cases g <;> cases b <;> cases d <;> cases w <;> rfl
 
 /-- § 26 Abs 3 lit a: Ist die Verurteilung getilgt, trägt lit a nichts mehr bei. -/
 theorem keinesfallsVerlaesslich_getilgt (v : Vorleben) (hb : v.bestraftGegenWeidgerechtigkeit = false)
     (hw : v.wiederholtBestraft = false) (hg : v.getilgt = true) : keinesfallsVerlaesslich v = nein := by
-  obtain ⟨a, g, b, c, d, w⟩ := v
+  obtain ⟨a, g, b, c, d, t, w⟩ := v
   subst hb hw hg
-  cases a <;> cases b <;> cases w <;> rfl
+  cases a <;> cases b <;> cases t <;> cases w <;> rfl
 
 /-- Unbescholten. -/
 def musterVorleben : Vorleben :=
   { verurteilt137bis140 := false, getilgt := false, beschraenkteAuskunft := false, bestraftGegenWeidgerechtigkeit := false,
-    wiederholtBestraft := false }
+    wiederholtBestraft := false, verwaltungsstrafeGetilgt := false }
 
+example : keinesfallsVerlaesslich { musterVorleben with bestraftGegenWeidgerechtigkeit := true } = ja :=
+  keinesfallsVerlaesslich_litB _ rfl rfl
+example : keinesfallsVerlaesslich
+    { musterVorleben with bestraftGegenWeidgerechtigkeit := true, verwaltungsstrafeGetilgt := true } = offen := by decide
+example : keinesfallsVerlaesslich { musterVorleben with getilgt := true, verurteilt137bis140 := true } = nein :=
+  keinesfallsVerlaesslich_getilgt _ rfl rfl rfl
 example : keinesfallsVerlaesslich musterVorleben = nein := by decide
 example : keinesfallsVerlaesslich { musterVorleben with verurteilt137bis140 := true } = offen := by decide
 example : keinesfallsVerlaesslich { musterVorleben with verurteilt137bis140 := true, rueckfallBefuerchtet := ja } = ja := by
@@ -303,11 +287,13 @@ theorem erwerbGesperrt_ohne (tag : Datum) (h : Datum.lt tag ⟨2022, 9, 23⟩ = 
     erwerbGesperrt none tag = some false := by
   simp [erwerbGesperrt, h]
 
+example : erwerbGesperrt none ⟨2026, 6, 1⟩ = some false := erwerbGesperrt_ohne _ (by decide)
 example : erwerbGesperrt (some ⟨2027, 3, 31⟩) ⟨2027, 3, 31⟩ = some true := by decide
 example : erwerbGesperrt (some ⟨2027, 3, 31⟩) ⟨2027, 4, 1⟩ = some false := by decide
 example : erwerbGesperrt (some ⟨2027, 3, 31⟩) ⟨2022, 9, 22⟩ = none := by decide
 example : mussEntziehen nein false = nein := by decide
 example : mussEntziehen offen false = offen := by decide
+example : mussEntziehen offen true = ja := mussEntziehen_litAB _
 
 /-! ## § 30: Fischergastkarte -/
 
@@ -325,9 +311,11 @@ def Dauer.tage : Dauer → Nat
   | .vierWochen => 28
 
 /-- § 30 Abs 2: Gilt die Gastkarte am Tag `tag`, weitergegeben am Tag `weitergabe`? Die ersten `tage` Kalendertage ab der
-Weitergabe `ja`; der Tag genau eine bzw. vier Wochen danach `offen`; sonst `nein`. Vor dem 3. August 2010 `offen`. -/
-def gastGueltigKtn (d : Dauer) (weitergabe tag : Datum) : Wertung :=
+Weitergabe `ja`; `entsprichtAbs3` heißt, die Karte
+erfüllt § 30 Abs 3 (Eintragungen, Nummer), sonst ist sie ungültig (vor dem 23. September 2022 nicht verglichen). Der Tag genau eine bzw. vier Wochen danach `offen`; sonst `nein`. Vor dem 3. August 2010 `offen`. -/
+def gastGueltigKtn (d : Dauer) (weitergabe tag : Datum) (entsprichtAbs3 : Bool) : Wertung :=
   if ktnVorStand weitergabe then offen
+  else if !entsprichtAbs3 then (if Datum.lt weitergabe ⟨2022, 9, 23⟩ then offen else nein)
   else if Datum.lt tag weitergabe then nein
   else if Datum.lt tag (Datum.plusTage weitergabe d.tage) then ja
   else if tag == Datum.plusTage weitergabe d.tage then offen
@@ -335,37 +323,45 @@ def gastGueltigKtn (d : Dauer) (weitergabe tag : Datum) : Wertung :=
 
 /-- § 30 Abs 2: Vor der Weitergabe gilt die Karte nicht. -/
 theorem gastGueltigKtn_vorher (d : Dauer) (w t : Datum) (h0 : ktnVorStand w = false) (h : Datum.lt t w = true) :
-    gastGueltigKtn d w t = nein := by
+    gastGueltigKtn d w t true = nein := by
   simp [gastGueltigKtn, h0, h]
 
 /-- § 30 Abs 2: eine Woche ab 1. Juni 2026: der 7. Juni ist gedeckt, der 8. (gleicher Wochentag) offen, der 9. nicht. -/
 theorem gastGueltigKtn_letzter_tag :
-    gastGueltigKtn .eineWoche ⟨2026, 6, 1⟩ ⟨2026, 6, 7⟩ = ja ∧
-    gastGueltigKtn .eineWoche ⟨2026, 6, 1⟩ ⟨2026, 6, 8⟩ = offen ∧
-    gastGueltigKtn .eineWoche ⟨2026, 6, 1⟩ ⟨2026, 6, 9⟩ = nein := by
+    gastGueltigKtn .eineWoche ⟨2026, 6, 1⟩ ⟨2026, 6, 7⟩ true = ja ∧
+    gastGueltigKtn .eineWoche ⟨2026, 6, 1⟩ ⟨2026, 6, 8⟩ true = offen ∧
+    gastGueltigKtn .eineWoche ⟨2026, 6, 1⟩ ⟨2026, 6, 9⟩ true = nein := by
   decide +kernel
 
-example : gastGueltigKtn .vierWochen ⟨2026, 6, 1⟩ ⟨2026, 6, 28⟩ = ja := by decide +kernel
-example : gastGueltigKtn .vierWochen ⟨2026, 6, 1⟩ ⟨2026, 6, 29⟩ = offen := by decide +kernel
-example : gastGueltigKtn .vierWochen ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = nein := by decide +kernel
-example : gastGueltigKtn .eineWoche ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ = ja := by decide +kernel
-example : gastGueltigKtn .eineWoche ⟨2026, 6, 1⟩ ⟨2026, 5, 31⟩ = nein :=
+example : gastGueltigKtn .vierWochen ⟨2026, 6, 1⟩ ⟨2026, 6, 28⟩ true = ja := by decide +kernel
+example : gastGueltigKtn .vierWochen ⟨2026, 6, 1⟩ ⟨2026, 6, 29⟩ true = offen := by decide +kernel
+example : gastGueltigKtn .vierWochen ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ true = nein := by decide +kernel
+example : gastGueltigKtn .eineWoche ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ true = ja := by decide +kernel
+example : gastGueltigKtn .eineWoche ⟨2026, 6, 1⟩ ⟨2026, 5, 31⟩ true = nein :=
   gastGueltigKtn_vorher _ _ _ (by decide) (by decide)
 
-/-- § 30 Abs 1: Darf die Gastkarte weitergegeben werden? Das Gesetz verweist auf die Verweigerungsgründe des § 27 lit a und b
-(Alter und Zustimmung des gesetzlichen Vertreters). -/
-def gastWeitergabeW (geb tag : Datum) (zustimmung : Bool) : Wertung := nicht (litABVerweigernW geb tag zustimmung)
+example : gastGueltigKtn .eineWoche ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ false = nein := by decide +kernel
 
-/-- § 30 Abs 1 und § 27 lit a, b: Die Gastkarte darf genau dann weitergegeben werden, wenn die Jahreskarte aus diesen Gründen
-nicht zu verweigern wäre; offen bleibt offen. -/
+/-- § 30 Abs 1: Darf die Gastkarte weitergegeben werden? Das Gesetz verweist auf die Verweigerungsgründe des § 27 lit a und b
+(Alter und Zustimmung des gesetzlichen Vertreters); nach § 29 Satz 2 kann während einer Entziehung (bis `entzogenBis`)
+keine gültige Gastkarte erworben werden. -/
+def gastWeitergabeW (geb tag : Datum) (zustimmung : Bool) (entzogenBis : Option Datum) : Wertung :=
+  if erwerbGesperrt entzogenBis tag == some true then nein else nicht (litABVerweigernW geb tag zustimmung)
+
+/-- § 30 Abs 1 und § 27 lit a, b: Ohne Entziehung darf die Gastkarte genau dann weitergegeben werden, wenn die Jahreskarte aus
+diesen Gründen nicht zu verweigern wäre. -/
 theorem gastWeitergabeW_ja_gdw (geb tag : Datum) (z : Bool) :
-    gastWeitergabeW geb tag z = ja ↔ litABVerweigernW geb tag z = nein := by
-  unfold gastWeitergabeW
+    gastWeitergabeW geb tag z none = ja ↔ litABVerweigernW geb tag z = nein := by
+  have h : erwerbGesperrt none tag ≠ some true := by unfold erwerbGesperrt; split <;> simp
+  simp only [gastWeitergabeW, beq_iff_eq, h, ↓reduceIte]
   cases litABVerweigernW geb tag z <;> simp [nicht]
 
-example : gastWeitergabeW ⟨2017, 5, 15⟩ ⟨2026, 6, 1⟩ true = nein := by decide
-example : gastWeitergabeW ⟨2014, 5, 15⟩ ⟨2026, 6, 1⟩ true = ja := by decide
-example : gastWeitergabeW ⟨2014, 5, 15⟩ ⟨2026, 6, 1⟩ false = nein := by decide
+example : gastWeitergabeW ⟨2017, 5, 15⟩ ⟨2026, 6, 1⟩ true none = nein := by decide
+example : gastWeitergabeW ⟨2014, 5, 15⟩ ⟨2026, 6, 1⟩ true none = ja := by decide
+example : gastWeitergabeW ⟨2014, 5, 15⟩ ⟨2026, 6, 1⟩ false none = nein := by decide
+example : gastWeitergabeW ⟨1990, 5, 15⟩ ⟨2026, 6, 1⟩ false (some ⟨2027, 3, 31⟩) = nein := by decide
+example : gastWeitergabeW ⟨1990, 5, 15⟩ ⟨2026, 6, 1⟩ false none = ja :=
+  (gastWeitergabeW_ja_gdw _ _ _).2 (by decide)
 
 /-- § 30 Abs 6: Ist eine Untersagung von `monate` Monaten zulässig? Sie setzt eine rechtskräftige Bestrafung wegen
 Übertretung der Vorschriften über die Gastkarten voraus und darf drei Jahre nicht übersteigen (sie ist Ermessen, „kann“). -/
@@ -376,6 +372,7 @@ def untersagungZulaessig (rechtskraeftigBestraft : Bool) (monate : Nat) : Bool :
 theorem untersagungZulaessig_gdw (b : Bool) (m : Nat) : untersagungZulaessig b m = true ↔ b = true ∧ m ≤ 36 := by
   simp [untersagungZulaessig]
 
+example : untersagungZulaessig true 12 = true := (untersagungZulaessig_gdw _ _).2 ⟨rfl, by decide⟩
 example : untersagungZulaessig true 36 = true := by decide
 example : untersagungZulaessig true 37 = false := by decide
 example : untersagungZulaessig false 1 = false := by decide
@@ -392,24 +389,21 @@ example : meldungRechtzeitig 2023 ⟨2024, 1, 30⟩ = nein := by decide +kernel
 
 /-! ## §§ 28, 31 und die Verordnung: Abgaben -/
 
-/-- Höhe der Jahresfischerkartenabgabe in Cent für das Kalenderjahr: 2023 nach § 28 Abs 3, 2024 bis 2027 nach § 1 K-FV 2024
-(Stand 25. Dezember 2026). -/
+/-- Höhe der Jahresfischerkartenabgabe in Cent für das Kalenderjahr: 2024 bis 2027 nach § 1 K-FV 2024 (Stand 25. Dezember
+2026). Bis 2023 galt eine nicht gelesene Verordnung: `none`. -/
 def jahresabgabeCent (jahr : Nat) : Option Nat :=
-  if jahr == 2023 then some 3900
-  else if 2024 ≤ jahr && jahr ≤ 2027 then some 4300
+  if 2024 ≤ jahr && jahr ≤ 2027 then some 4300
   else none
 
-/-- Höhe der Fischergastkartenabgabe in Cent: 2023 nach § 31 Abs 2, 2024 bis 2027 nach § 2 K-FV 2024. -/
+/-- Höhe der Fischergastkartenabgabe in Cent: 2024 bis 2027 nach § 2 K-FV 2024. -/
 def gastabgabeCent (d : Dauer) (jahr : Nat) : Option Nat :=
-  if jahr == 2023 then some (match d with | .eineWoche => 700 | .vierWochen => 1500)
-  else if 2024 ≤ jahr && jahr ≤ 2027 then some (match d with | .eineWoche => 800 | .vierWochen => 1700)
+  if 2024 ≤ jahr && jahr ≤ 2027 then some (match d with | .eineWoche => 800 | .vierWochen => 1700)
   else none
 
-/-- Seit 2024 gelten nach der Verordnung höhere Sätze als im Gesetz genannt. -/
+/-- Seit 2024 gelten nach der Verordnung 43, 8 und 17 Euro statt der im Gesetz genannten 39, 7 und 15 Euro. -/
 theorem abgaben_verordnung :
-    jahresabgabeCent 2023 = some 3900 ∧ jahresabgabeCent 2024 = some 4300 ∧
-    gastabgabeCent .eineWoche 2024 = some 800 ∧ gastabgabeCent .vierWochen 2024 = some 1700 ∧
-    gastabgabeCent .vierWochen 2023 = some 1500 := by
+    jahresabgabeCent 2024 = some 4300 ∧ gastabgabeCent .eineWoche 2024 = some 800 ∧
+    gastabgabeCent .vierWochen 2024 = some 1700 ∧ jahresabgabeCent 2023 = none := by
   decide
 
 /-- Die Gastabgabe für vier Wochen ist in jedem Jahr, für das beide bekannt sind, mindestens das Doppelte der für eine
@@ -419,9 +413,7 @@ theorem gastabgabe_staffel (jahr a b : Nat) (ha : gastabgabeCent .eineWoche jahr
   unfold gastabgabeCent at ha hb
   split at ha
   · simp_all; omega
-  · split at ha
-    · simp_all; omega
-    · exact absurd ha (by simp)
+  · exact absurd ha (by simp)
 
 example : jahresabgabeCent 2022 = none := by decide
 example : jahresabgabeCent 2028 = none := by decide
@@ -455,6 +447,8 @@ example : erlaubnisErteilbar 8 false true false = true := by decide
 example : erlaubnisErteilbar 10 false true false = false := by decide
 example : erlaubnisErteilbar 6 false true false = false := by decide
 example : erlaubnisErteilbar 40 true false false = true := by decide
+example : erlaubnisErteilbar 8 false true false = true := (erlaubnisErteilbar_ohne_karte _ _).2 ⟨by decide, by decide, rfl⟩
+example : behinderungAusnahme true false true true = false := behinderungAusnahme_ohne_erlaubnisschein _ _ _
 example : behinderungAusnahme true true true true = true := by decide
 example : behinderungAusnahme true true true false = false := by decide
 
