@@ -83,9 +83,10 @@ def anschlusspflichtBesteht (tag : Datum) (l : Liegenschaft) : Option Bool :=
 def antragEnde (k : Fristkalender) (zustellung : Datum) : Option Ende :=
   if fassungGilt zustellung then some (Regel.avg33.ende k (zustellung.plusMonate 1).toTag) else none
 
-/-- Ob der Antrag, aufgegeben am `tag` (§ 33 Abs 3 AVG: Übergabe an den Zustelldienst), fristgerecht ist. -/
+/-- Ob der Antrag, aufgegeben am `tag` (§ 33 Abs 3 AVG: Übergabe an den Zustelldienst), fristgerecht ist. Ein Antrag vor der Zustellung der
+    Verständigung ist offen (der Text rechnet „ab Zustellung“). -/
 def antragRechtzeitig (k : Fristkalender) (zustellung tag : Datum) : Option Wertung :=
-  (antragEnde k zustellung).map (·.rechtzeitig tag.toTag)
+  (antragEnde k zustellung).map fun e => if Datum.lt tag zustellung then .offen else e.rechtzeitig tag.toTag
 
 /-- Das Ergebnis eines Antrags auf Entbindung von der Andienungspflicht (§ 6 Abs 3). -/
 inductive Entbindung where
@@ -145,7 +146,8 @@ theorem antrag_ende_februar :
 
 theorem antrag_ende_wochentag :
     antragRechtzeitig Grundlagen.Fristende.kalender2026 ⟨2026, 6, 10⟩ ⟨2026, 7, 10⟩ = some .ja ∧
-      antragRechtzeitig Grundlagen.Fristende.kalender2026 ⟨2026, 6, 10⟩ ⟨2026, 7, 11⟩ = some .nein := by
+      antragRechtzeitig Grundlagen.Fristende.kalender2026 ⟨2026, 6, 10⟩ ⟨2026, 7, 11⟩ = some .nein ∧
+      antragRechtzeitig Grundlagen.Fristende.kalender2026 ⟨2026, 6, 10⟩ ⟨2026, 6, 9⟩ = some .offen := by
   decide +kernel
 
 theorem entbindung_beispiele :

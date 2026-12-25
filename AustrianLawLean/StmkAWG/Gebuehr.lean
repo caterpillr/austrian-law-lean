@@ -50,12 +50,12 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- § 13 Abs 5: Die Grenze mit Grundgebühr und variabler Gebühr gilt ab dem 1. Jänner 2017. -/
-def grenzeGilt (festsetzung : Datum) : Bool :=
-  Datum.le ⟨2017, 1, 1⟩ festsetzung
+def grenzeGilt (stichtag : Datum) : Bool :=
+  Datum.le ⟨2017, 1, 1⟩ stichtag
 
 /-- § 13 Abs 5 Satz 1: Übersteigt der voraussichtliche Jahresertrag (Cent) das Doppelte des Jahreserfordernisses (Cent) nicht? `none` vor 2017. -/
-def ertragZulaessig (festsetzung : Datum) (ertragCent erfordernisCent : Nat) : Option Bool :=
-  if grenzeGilt festsetzung then some (decide (ertragCent ≤ 2 * erfordernisCent)) else none
+def ertragZulaessig (stichtag : Datum) (ertragCent erfordernisCent : Nat) : Option Bool :=
+  if grenzeGilt stichtag then some (decide (ertragCent ≤ 2 * erfordernisCent)) else none
 
 /-- § 13 Abs 2 und 3: Gebührenpflicht am `tag`: `nein` ohne Anschlusspflicht (VwGH Ra 2021/13/0116), `ja` mit Anschlusspflicht ab der Beistellung der
     Behälter; anschlusspflichtig ohne beigestellten Behälter (außerhalb des Abfuhrbereichs) ist offen, weil Abs 2 nur an die Beistellung knüpft.
@@ -78,6 +78,7 @@ inductive Einspruch where
 def einspruch (k : AustrianLawLean.AVG.Fristen.Kalender) (zustellung tag : Datum) : Option Einspruch :=
   if Datum.le ⟨2024, 1, 1⟩ zustellung then some .entfallen
   else if !grenzeGilt zustellung then none
+  else if Datum.lt tag zustellung then none
   else some (if tag.toTag ≤ BAO.Fristen.fristEnde k (.wochen 2) zustellung then .rechtzeitig else .verspaetet)
 
 /-! ## Sätze -/
