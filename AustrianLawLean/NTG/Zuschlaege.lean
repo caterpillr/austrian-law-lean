@@ -1,0 +1,263 @@
+import AustrianLawLean.ARG.Feiertage
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.NTG.Tarif
+
+/-!
+# Notariatstarifgesetz (NTG): Erhöhung und Ausnahmen (§§ 2, 3, 4a, 7, 8, 9)
+
+Fassung: RIS, Gesamte Rechtsvorschrift für Notariatstarifgesetz (Gesetzesnummer 10002267), Fassung vom
+25. Dezember 2026, CC BY 4.0. Dokumentnummern: § 2 `NOR12029168`; § 3 `NOR12029169`; § 4a `NOR40022018`;
+§ 7 `NOR12029173`; § 8 `NOR12029174`; § 9 `NOR12029175`.
+
+Zitate:
+* **§ 2 NTG:** „Die tarifmäßige Gebühr für die im § 1 genannten Tätigkeiten ist die Entlohnung für alle gewöhnlich
+  damit verbundenen Verrichtungen in der Kanzlei des Notars.“
+* **§ 3 Abs 1 NTG:** „Für eine Tätigkeit, die von ungewöhnlichem Umfang, besonderer Schwierigkeit,
+  Verantwortlichkeit oder mit besonderem Zeitaufwand verbunden ist, hat der Notar Anspruch auf eine Wertgebühr in
+  einem entsprechend höheren als dem tarifmäßigen Ausmaß, jedoch nicht mehr als auf das Doppelte der tarifmäßigen
+  Gebühr.“
+* **§ 3 Abs 2 NTG:** „Für Tätigkeiten die der Notar in der Zeit von 18 Uhr bis 8 Uhr oder an Samstagen, Sonntagen
+  oder gesetzlichen Feiertagen aus gerechtfertigten Gründen vornehmen muß oder auf Verlangen der Partei vornimmt,
+  erhöht sich die tarifmäßige Wert- oder Zeitgebühr um die Hälfte.“
+* **§ 4a NTG:** „Ergibt sich bei sonst gleichen Voraussetzungen für die Erfüllung eines Auftrages aus der
+  Behinderung einer Partei ein zusätzliches oder strengeres Beurkundungserfordernis, ist dieser Umstand bei
+  Berechnung der tarifmäßigen Gebühr außer acht zu lassen.“
+* **§ 7 NTG:** „Enthält eine Urkunde mehrere Rechtsgeschäfte derselben oder verschiedener Art, die nicht
+  zusammenhängende Bestandteile des Hauptgeschäfts sind, so ist die Gebühr für jedes einzelne Rechtsgeschäft zu
+  entrichten.“
+* **§ 8 NTG:** „so hat der Notar Anspruch auf den Teil der tarifmäßigen Gebühr, der seiner bereits erbrachten
+  Leistung entspricht, soweit ihn kein Verschulden an der Nichtvollendung trifft oder die erbrachte Leistung für den
+  Zahlungspflichtigen (§ 12) verwertbar ist.“
+* **§ 9 NTG:** „Für eine wegen Formgebrechen oder sonst aus Verschulden des Notars unwirksame Urkunde, für
+  Ausfertigungen, Auszüge, Abschriften, Zeugnisse und Beurkundungen, die wegen eines Mangels unbrauchbar sind, ist
+  keine Gebühr zu entrichten.“
+
+## Geltungsbeginn
+
+Die §§ 2, 3, 7, 8 und 9 stehen seit 1. Jänner 1974 unverändert (§ 36 NTG), § 4a in der Fassung BGBl. I Nr. 132/2001
+(seit 1. Jänner 2002). `gebuehrBeiBehinderung` sagt nichts über Tätigkeiten davor. Feiertage nach § 7 Abs 2 ARG
+gelten in der heutigen Fassung; frühere Fassungen der Feiertagsliste sind nicht nachgebildet.
+
+## Lesarten
+
+* **§ 3 Abs 2, Uhrzeit:** Die Zeit „von 18 Uhr bis 8 Uhr“ zählt von 18:00 (ausschließlich) bis 8:00
+  (ausschließlich). Genau 18:00 und genau 8:00 sind offen (beide Lesarten sind vertretbar).
+* **§ 3 Abs 2, Anlass:** Die Erhöhung setzt voraus, dass der Notar „aus gerechtfertigten Gründen vornehmen muß“
+  oder „auf Verlangen der Partei vornimmt“.
+* **§ 3 Abs 1 und Abs 2 nebeneinander:** Ob die Verdoppelungsgrenze des Abs 1 auch die Erhöhung des Abs 2 erfasst,
+  sagt der Text nicht. Das Modell rechnet jede Erhöhung für sich und gibt die Summe nicht an (`kombiniert` nennt die
+  beiden Lesarten).
+* **§ 3 Abs 1:** Die konkrete Höhe zwischen der einfachen und der doppelten Gebühr ist Ermessen; das Modell prüft nur
+  die Grenzen.
+* **§ 8:** „soweit ihn kein Verschulden … trifft oder die erbrachte Leistung … verwertbar ist“: Es genügt eine der
+  beiden Voraussetzungen. Der Teil ist eine Eingabe in Hundertsteln.
+* **§ 9:** „wegen Formgebrechen oder sonst aus Verschulden“: auch das Formgebrechen setzt Verschulden des Notars
+  voraus („sonst“; so auch die Formulierung ‚verschuldetes Formgebrechen‘ in RS0070811).
+
+## Rechtsprechung
+
+Abfrage: Oberster Gerichtshof, Rechtssätze mit der Norm „NTG“ (27 Treffer, alle gelesen, 25. Dezember 2026).
+
+* **RS0070800** (1 Ob 597/93 u. a., ECLI:AT:OGH0002:1993:RS0070800): »Der im § 3 NTG der Erhöhung der Wertgebühr vorausgesetzte "ungewöhnliche Umfang" bezieht sich nicht auf den Wert des Gegenstands, sondern auf die Weitläufigkeit der Tätigkeit«.
+* **RS0070775** (1 Ob 597/93 u. a., ECLI:AT:OGH0002:1993:RS0070775): Verrichtungen, die zwar umfangreich oder schwierig sind, ihrer Art nach aber
+  gewöhnlich mit der Urkunde verbunden sind, sind durch die Erhöhung nach § 3 Abs 1 abgegolten (keine eigene
+  Vergütung).
+* **RS0070807** (7 Ob 636/92, ECLI:AT:OGH0002:1992:RS0070807): Wird ein inhaltsgleicher Kaufvertrag zweimal abgeschlossen, können nicht zwei
+  Urkunden völlig unabhängiger Geschäfte honoriert werden; in Analogie zu § 7 Satz 2 ist eine Erhöhung nach § 3
+  vorgesehen.
+* **RS0038401** (5 Ob 506/89, ECLI:AT:OGH0002:1989:RS0038401): »Hat das Unvollendetbleiben des Auftrags seinen Grund in der Pensionierung des Notars, liegt ein "Verschulden" desselben im Sinne des § 8 NTG nicht vor.«
+* **RS0070811** (4 Ob 541/92, ECLI:AT:OGH0002:1992:RS0070811): Steht nicht fest, dass ein Entwurf als endgültige Urkunde beabsichtigt war und durch ein
+  vom Verfasser verschuldetes Formgebrechen unwirksam geblieben ist, besteht Anspruch auf (anteilmäßige) Entlohnung.
+
+## Nicht modelliert
+
+* Ob eine Tätigkeit „ungewöhnlich“ umfangreich, schwierig, verantwortlich oder zeitaufwendig ist und ob ein Grund
+  „gerechtfertigt“ ist: Wertungen.
+* § 2: welche Verrichtungen „gewöhnlich“ verbunden sind (RS0070769, RS0070781).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 3, 4a, 7, 8, 9 NTG (Erhöhung bis zum Doppelten, Nacht- und Wochenendzuschlag, mehrere Geschäfte, unvollendet, unwirksam) | `zuschlag_zeitfenster`, `behinderung_unerheblich`, `mehrere_geschaefte_summe`, `pensionierung_kein_verschulden`
+
+namespace AustrianLawLean.NTG.Zuschlaege
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.NTG.Tarif
+
+/-! ## § 3 Abs 1: höhere Wertgebühr bis zum Doppelten -/
+
+/-- § 3 Abs 1: Ist die Gebühr `verlangt` innerhalb des Ausmaßes, das bei erhöhtem Aufwand zulässig ist? `merkmal` ist
+die Wertung, ob die Tätigkeit ungewöhnlich umfangreich, schwierig, verantwortlich oder zeitaufwendig ist. Ohne
+Merkmal gilt genau die tarifmäßige Gebühr, mit Merkmal bis zum Doppelten. -/
+def erhoehungZulaessig (merkmal : Wertung) (tarif verlangt : Nat) : Wertung :=
+  if verlangt ≤ tarif then .ja
+  else if 2 * tarif < verlangt then .nein
+  else merkmal
+
+/-! ## § 3 Abs 2: Nacht, Wochenende, Feiertag -/
+
+/-- Ob die Uhrzeit (Minute des Tages) in die Zeit von 18 Uhr bis 8 Uhr fällt; die beiden Randminuten sind offen. -/
+def nachtzeit (minute : Nat) : Wertung :=
+  if minute = 18 * 60 ∨ minute = 8 * 60 then .offen
+  else if 18 * 60 < minute ∨ minute < 8 * 60 then .ja else .nein
+
+/-- Samstag, Sonntag oder gesetzlicher Feiertag (§ 7 ARG). -/
+def freierTag (d : Datum) : Bool :=
+  d.wochentag == 5 || d.wochentag == 6 || AustrianLawLean.ARG.Feiertage.istFeiertag d
+
+/-- Anlass der Vornahme zu dieser Zeit. -/
+structure Anlass where
+  /-- Der Notar muss „aus gerechtfertigten Gründen“ zu dieser Zeit tätig werden. -/
+  gerechtfertigtNoetig : Wertung
+  /-- Die Partei hat die Vornahme zu dieser Zeit verlangt. -/
+  aufVerlangen : Bool
+
+def Anlass.liegtVor (a : Anlass) : Wertung :=
+  Wertung.oder a.gerechtfertigtNoetig (Wertung.ofBool a.aufVerlangen)
+
+/-- § 3 Abs 2: Ob der Zuschlag um die Hälfte anfällt. `stichtag` ist der Tag der Vornahme; vor dem Geltungsbeginn
+des NTG am 1. Jänner 1974 (§ 36) offen. -/
+def zeitzuschlag (stichtag : Datum) (minute : Nat) (a : Anlass) : Wertung :=
+  if Datum.lt stichtag ⟨1974, 1, 1⟩ then .offen
+  else Wertung.und (Wertung.oder (Wertung.ofBool (freierTag stichtag)) (nachtzeit minute)) a.liegtVor
+
+/-- § 3 Abs 2 mit § 11: Wert- oder Zeitgebühr um die Hälfte erhöht, auf volle 10 Cent aufgerundet. -/
+def mitZeitzuschlag (gebuehr : Nat) : Nat := aufrunden10 (gebuehr + (gebuehr + 1) / 2)
+
+/-- § 3 Abs 1 und 2 nebeneinander, zwei Lesarten: (Erhöhungen addiert bis höchstens das Doppelte,
+Abs 2 erst auf die nach Abs 1 erhöhte Gebühr). -/
+def kombiniert (tarif erhoeht : Nat) : Nat × Nat :=
+  (min (erhoeht + (tarif + 1) / 2) (2 * tarif), mitZeitzuschlag erhoeht)
+
+/-! ## § 4a: Behinderung einer Partei -/
+
+/-- § 4a: Die Gebühr rechnet ohne das zusätzliche Erfordernis, das aus der Behinderung folgt. -/
+def gebuehrBeiBehinderung (ohneErfordernis _mitErfordernis : Nat) : Nat := ohneErfordernis
+
+/-! ## § 7: mehrere Rechtsgeschäfte in einer Urkunde -/
+
+/-- Ein in der Urkunde enthaltenes weiteres Rechtsgeschäft. -/
+structure Geschaeft where
+  /-- Die Gebühr, die für dieses Geschäft für sich zu entrichten wäre (Cent). -/
+  gebuehr : Nat
+  /-- Zusammenhängender Bestandteil des Hauptgeschäfts (Satz 1). -/
+  bestandteil : Bool
+  /-- Nebengeschäft oder Nebenverabredung zur Sicherung oder Erfüllung des Hauptgeschäfts, zwischen denselben
+  Parteien, in der Urkunde über das Hauptgeschäft (Satz 2). -/
+  sicherungOderErfuellung : Bool
+  /-- Zweiter, inhaltsgleicher Abschluss desselben Geschäfts (RS0070807: kein eigener Anspruch; § 3). -/
+  inhaltsgleicheWiederholung : Bool
+
+/-- § 7: Für dieses weitere Geschäft ist eine eigene Gebühr zu entrichten. -/
+def Geschaeft.eigeneGebuehr (g : Geschaeft) : Bool :=
+  !g.bestandteil && !g.sicherungOderErfuellung && !g.inhaltsgleicheWiederholung
+
+/-- § 7: Gebühr der Urkunde: Hauptgeschäft und alle weiteren mit eigener Gebühr. -/
+def urkundeGebuehr (haupt : Nat) (weitere : List Geschaeft) : Nat :=
+  haupt + ((weitere.filter (·.eigeneGebuehr)).map (·.gebuehr)).foldr (· + ·) 0
+
+/-! ## § 8: nicht vollendete Tätigkeiten, § 9: unwirksame Urkunden -/
+
+/-- § 8: Anspruch bei unvollendeter Tätigkeit: Teil der Gebühr entsprechend der erbrachten Leistung (in
+Hundertsteln), wenn den Notar kein Verschulden trifft oder die Leistung verwertbar ist. -/
+def unvollendet (gebuehr erbrachtProzent : Nat) (verschuldet verwertbar : Bool) : Nat :=
+  if !verschuldet || verwertbar then gebuehr * min erbrachtProzent 100 / 100 else 0
+
+/-- § 9 Fall 1: Die Urkunde ist unwirksam, und das liegt am Verschulden des Notars (auch Formgebrechen). -/
+def keineGebuehrUnwirksam (unwirksam verschuldenNotar : Bool) : Bool := unwirksam && verschuldenNotar
+
+/-- § 9 Fall 2: Ausfertigungen, Auszüge, Abschriften, Zeugnisse und Beurkundungen, die wegen eines Mangels
+unbrauchbar sind: keine Gebühr (ohne Frage nach dem Verschulden). -/
+def keineGebuehrUnbrauchbar (unbrauchbarWegenMangel : Bool) : Bool := unbrauchbarWegenMangel
+
+/-- § 9: die geschuldete Gebühr. -/
+def nachParagraph9 (gebuehr : Nat) (urkunde unwirksam verschuldenNotar unbrauchbar : Bool) : Nat :=
+  if urkunde && keineGebuehrUnwirksam unwirksam verschuldenNotar then 0
+  else if !urkunde && keineGebuehrUnbrauchbar unbrauchbar then 0
+  else gebuehr
+
+/-! ## Beispiele -/
+
+/-- § 3 Abs 1: einfache Gebühr immer, bis zum Doppelten nur mit Merkmal, darüber nie. -/
+example : erhoehungZulaessig .nein 10000 10000 = .ja ∧ erhoehungZulaessig .nein 10000 10001 = .nein ∧
+    erhoehungZulaessig .ja 10000 20000 = .ja ∧ erhoehungZulaessig .ja 10000 20001 = .nein ∧
+    erhoehungZulaessig .offen 10000 15000 = .offen := by decide
+
+/-- § 3 Abs 2: Samstag 26. Dezember 2026, Sonntag 27. Dezember, Feiertag 25. Dezember (Freitag), Werktag 28. -/
+example : freierTag ⟨2026, 12, 26⟩ = true ∧ freierTag ⟨2026, 12, 27⟩ = true ∧ freierTag ⟨2026, 12, 25⟩ = true ∧
+    freierTag ⟨2026, 12, 28⟩ = false := by decide
+
+/-- Uhrzeiten an den Grenzen. -/
+example : nachtzeit (18 * 60) = .offen ∧ nachtzeit (18 * 60 + 1) = .ja ∧ nachtzeit (18 * 60 - 1) = .nein ∧
+    nachtzeit (8 * 60) = .offen ∧ nachtzeit (8 * 60 - 1) = .ja ∧ nachtzeit (8 * 60 + 1) = .nein ∧
+    nachtzeit 0 = .ja := by decide
+
+/-- § 8: kein Verschulden oder verwertbar genügt. -/
+example : unvollendet 10000 40 false false = 4000 ∧ unvollendet 10000 40 true true = 4000 ∧
+    unvollendet 10000 40 true false = 0 ∧ unvollendet 10000 150 false false = 10000 := by decide
+
+/-- § 9: ohne Verschulden bleibt die unwirksame Urkunde gebührenpflichtig; die unbrauchbare Abschrift nie. -/
+example : nachParagraph9 500 true true false false = 500 ∧ nachParagraph9 500 true true true false = 0 ∧
+    nachParagraph9 500 false false false true = 0 ∧ nachParagraph9 500 false false false false = 500 := by decide
+
+/-- § 7: Kaufvertrag mit Pfandbestellung zur Sicherung und zusätzlicher Vollmacht. -/
+example : urkundeGebuehr 17430 [⟨1000, false, true, false⟩, ⟨860, false, false, false⟩] = 18290 := by decide
+
+/-! ## Sätze -/
+
+/-- § 3 Abs 2: Werktags zwischen 8 und 18 Uhr fällt kein Zuschlag an, egal aus welchem Anlass. -/
+theorem zuschlag_zeitfenster (d : Datum) (m : Nat) (a : Anlass) (hd : Datum.lt d ⟨1974, 1, 1⟩ = false)
+    (h : freierTag d = false) (h1 : 8 * 60 < m) (h2 : m < 18 * 60) : zeitzuschlag d m a = .nein := by
+  have hn : nachtzeit m = .nein := by
+    unfold nachtzeit
+    rw [ite_eq_right (by omega), ite_eq_right (by omega)]
+  simp only [zeitzuschlag, hd, h, hn]
+  cases a.liegtVor <;> rfl
+
+example : zeitzuschlag ⟨2026, 12, 28⟩ (10 * 60) ⟨.ja, true⟩ = .nein := by decide
+
+/-- § 3 Abs 2: Am freien Tag fällt der Zuschlag an, wenn die Partei die Zeit verlangt, zu jeder Uhrzeit. -/
+theorem zuschlag_freier_tag (d : Datum) (m : Nat) (g : Wertung) (hd : Datum.lt d ⟨1974, 1, 1⟩ = false)
+    (h : freierTag d = true) : zeitzuschlag d m ⟨g, true⟩ = .ja := by
+  simp only [zeitzuschlag, hd, h, Anlass.liegtVor]
+  cases g <;> cases hn : nachtzeit m <;> rfl
+
+example : zeitzuschlag ⟨2026, 12, 26⟩ (10 * 60) ⟨.nein, true⟩ = .ja ∧
+    zeitzuschlag ⟨2026, 12, 26⟩ (10 * 60) ⟨.nein, false⟩ = .nein := by decide
+
+/-- Vor dem 1. Jänner 1974 sagt das Modell nichts. -/
+example : zeitzuschlag ⟨1973, 12, 31⟩ (20 * 60) ⟨.nein, true⟩ = .offen ∧
+    zeitzuschlag ⟨1974, 1, 1⟩ (20 * 60) ⟨.nein, true⟩ = .ja := by decide
+
+/-- § 3 Abs 2 erhöht nie weniger als um die Hälfte (nach § 11 aufgerundet). -/
+theorem zeitzuschlag_mindestens_haelfte (g : Nat) : g + g / 2 ≤ mitZeitzuschlag g := by
+  unfold mitZeitzuschlag aufrunden10
+  omega
+
+example : mitZeitzuschlag 17430 = 26150 := by decide
+
+/-- § 4a: Die Behinderung einer Partei ändert die Gebühr nie. -/
+theorem behinderung_unerheblich (g m n : Nat) : gebuehrBeiBehinderung g m = gebuehrBeiBehinderung g n := rfl
+
+example : gebuehrBeiBehinderung 5000 9000 = 5000 := by decide
+
+/-- § 7: Ohne weitere eigenständige Geschäfte bleibt es bei der Gebühr des Hauptgeschäfts. -/
+theorem mehrere_geschaefte_summe (haupt : Nat) (weitere : List Geschaeft)
+    (h : ∀ g ∈ weitere, g.eigeneGebuehr = false) : urkundeGebuehr haupt weitere = haupt := by
+  unfold urkundeGebuehr
+  rw [List.filter_eq_nil_iff.mpr (fun g hg => by simp [h g hg])]
+  rfl
+
+example : urkundeGebuehr 100 [⟨9, true, false, false⟩, ⟨7, false, true, false⟩, ⟨3, false, false, true⟩] = 100 := by
+  decide
+
+/-- § 8 (RS0038401): Die Pensionierung ist kein Verschulden: Der Anspruch besteht nach dem erbrachten Teil. -/
+theorem pensionierung_kein_verschulden (g p : Nat) (v : Bool) :
+    unvollendet g p false v = g * min p 100 / 100 := by
+  simp [unvollendet]
+
+example : unvollendet 100000 75 false false = 75000 := by decide
+
+end AustrianLawLean.NTG.Zuschlaege
