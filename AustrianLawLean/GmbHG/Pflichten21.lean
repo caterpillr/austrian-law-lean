@@ -2,6 +2,7 @@ import AustrianLawLean.ZPO.Revisionszulaessigkeit502
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.GmbHG.Geschaeftsfuehrer15
 import AustrianLawLean.UGB.EigenkapitalGuV
+import AustrianLawLean.AktG.VerkehrsunternehmenBauvereinigungen259
 
 /-!
 # Geschäftsführung, Rechnungswesen, Wettbewerbsverbot und Auskunft (§§ 21 bis 24a GmbHG)
@@ -292,10 +293,8 @@ def aufloesungZulaessig23 (k : Klasse) (bilanzverlustOhneAufloesung : Int) : Opt
 /-- **§ 23 mit § 260 AktG (sinngemäß):** § 260 AktG ordnet für gemeinnützige Bauvereinigungen an, dass die §§ 201 bis 211, 260, 274 und 275 UGB sinngemäß gelten und die §§ 268 bis 273 und 276 UGB nicht gelten. Für eine große Gesellschaft, die als gemeinnützige Bauvereinigung anerkannt ist: `besteht` (gilt) für die erste Gruppe, `ausgeschlossen` für die zweite, für andere Paragraphen ‚nicht geregelt‘; für andere Gesellschaften ‚nicht geregelt‘. Paragraphen mit Buchstaben (etwa § 206a) unterscheidet das Modell nicht (Eingabe ist die Nummer). Die Inhalte der genannten Paragraphen des UGB rechnet dieses Modul nicht.
     * @key 10001720/p23/t1 -/
 def bauvereinigungUgb23 (k : Klasse) (gemeinnuetzigeBauvereinigung : Bool) (ugbParagraph : Nat) : Ausgang :=
-  if k ≠ .gross || !gemeinnuetzigeBauvereinigung then .nichtGeregelt
-  else if (201 ≤ ugbParagraph ∧ ugbParagraph ≤ 211) ∨ ugbParagraph = 260 ∨ ugbParagraph = 274 ∨ ugbParagraph = 275 then .besteht
-  else if (268 ≤ ugbParagraph ∧ ugbParagraph ≤ 273) ∨ ugbParagraph = 276 then .ausgeschlossen
-  else .nichtGeregelt
+  if k ≠ .gross then .nichtGeregelt
+  else AktG.VerkehrsunternehmenBauvereinigungen259.bauvereinigungRegel260 gemeinnuetzigeBauvereinigung ugbParagraph
 
 /-! ## Wettbewerbsverbot (§ 24) -/
 

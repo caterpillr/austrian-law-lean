@@ -1,4 +1,5 @@
 import AustrianLawLean.AktG.EinberufungFristen
+import AustrianLawLean.AktG.Inkrafttreten262
 import AustrianLawLean.ZPO.Prozessfaehigkeit
 
 /-!
@@ -9,6 +10,8 @@ nicht zustimmen. Gehört sie ihr ganz (Tochter auf Mutter), entfallen auch Beric
 
 Fassung: RIS, geltende Fassung vom 25. Dezember 2026, CC BY 4.0, AktG (Gesetzesnummer `10002070`): § 231 (`NOR40109390`), § 232 (`NOR40130158`). § 231 gilt seit 1. August 2009, § 232 seit 1. August 2011;
 nach § 262 Abs 24 gilt für Verschmelzungen, deren Unterlagen oder Verzicht vor dem 1. August 2011 bereit standen oder wirksam wurden, das bisherige Recht (`NOR12038751`): hier keine Antwort.
+Maßgeblich ist dieser Tag, nicht der Tag der Frage: Die Funktionen zu § 232 nehmen als `bereitstellung` den Tag, an dem die Unterlagen bereitgestellt wurden oder der Verzicht darauf wirksam
+wurde, und fragen dort `Inkrafttreten262.altesRechtVerschmelzung262_24` (`seit232`).
 
 Zitate:
 * **§ 231 AktG:**
@@ -72,8 +75,10 @@ open AustrianLawLean.AktG.EinberufungFristen (seitTag)
 
 /-- Beginn der gelesenen Fassung des § 231. -/
 def fassung231 : Datum := ⟨2009, 8, 1⟩
-/-- Beginn der gelesenen Fassung des § 232. -/
-def fassung232 : Datum := ⟨2011, 8, 1⟩
+/-- Antwort nur, wenn nicht nach § 262 Abs 24 das alte Recht gilt: `bereitstellung` ist der Tag, an dem die Unterlagen bereitgestellt wurden oder der
+    Verzicht darauf wirksam wurde. -/
+def seit232 {α : Type} (bereitstellung : Datum) (x : α) : Option α :=
+  if Inkrafttreten262.altesRechtVerschmelzung262_24 (some bereitstellung) none = .besteht then none else some x
 
 /-! ## § 231 -/
 
@@ -152,10 +157,10 @@ inductive Fristbeginn231 where
   | verzichtWirksam
   deriving DecidableEq, Repr
 
-/-- **§ 231 Abs 3 Satz 1 mit § 232 Abs 1a Satz 2:** Welcher Fristbeginn gilt? Ohne jede Versammlung die Bereitstellung, bei Verzicht dessen Wirksamkeit; sonst der Beschluss der übertragenden Versammlung. Vor dem 1. August 2011 (§ 232 alt) `none`.
+/-- **§ 231 Abs 3 Satz 1 mit § 232 Abs 1a Satz 2:** Welcher Fristbeginn gilt? Ohne jede Versammlung die Bereitstellung, bei Verzicht dessen Wirksamkeit; sonst der Beschluss der übertragenden Versammlung. `bereitstellung` wie im Kopf; bei altem Recht (vor dem 1. August 2011) `none`.
     * @key 10002070/p232/abs1a/satz2 -/
-def fristbeginn231 (tag : Datum) (keineVersammlung verzichtNach232Abs2 : Bool) : Option Fristbeginn231 :=
-  seitTag fassung232 tag (if !keineVersammlung then .beschlussUebertragende
+def fristbeginn231 (bereitstellung : Datum) (keineVersammlung verzichtNach232Abs2 : Bool) : Option Fristbeginn231 :=
+  seit232 bereitstellung (if !keineVersammlung then .beschlussUebertragende
     else if verzichtNach232Abs2 then .verzichtWirksam
     else .bereitstellung)
 
@@ -171,8 +176,8 @@ def alleAktien232 (direkt indirekt gesamt : Nat) : Bool := decide (gesamt = dire
 
 /-- **§ 232 Abs 1 Satz 1:** Angaben über den Umtausch, Berichte und Prüfungen sind nicht erforderlich, ‚soweit‘ sie nur die Aufnahme dieser Gesellschaft betreffen (für alle vier gleich).
     * @key 10002070/p232/abs1/satz1 -/
-def erforderlich232 (tag : Datum) (alle : Bool) (betrifftNurDieseAufnahme : Bool) : Option Ausgang :=
-  seitTag fassung232 tag (if alle && betrifftNurDieseAufnahme then .ausgeschlossen else .nichtGeregelt)
+def erforderlich232 (bereitstellung : Datum) (alle : Bool) (betrifftNurDieseAufnahme : Bool) : Option Ausgang :=
+  seit232 bereitstellung (if alle && betrifftNurDieseAufnahme then .ausgeschlossen else .nichtGeregelt)
 
 /-- Wem gegenüber gehaftet würde. -/
 inductive Gegenueber232 where
@@ -186,20 +191,20 @@ inductive Gegenueber232 where
 
 /-- **§ 232 Abs 1 Satz 2:** Keine Haftung der Organe der übertragenden Gesellschaft und des Verschmelzungsprüfers gegenüber dieser Gesellschaft und ihrem Aktionär.
     * @key 10002070/p232/abs1/satz2 -/
-def haftung232 (tag : Datum) (alle : Bool) (g : Gegenueber232) : Option Ausgang :=
-  seitTag fassung232 tag (match g with
+def haftung232 (bereitstellung : Datum) (alle : Bool) (g : Gegenueber232) : Option Ausgang :=
+  seit232 bereitstellung (match g with
     | .andere => .nichtGeregelt
     | _ => if alle then .ausgeschlossen else .nichtGeregelt)
 
 /-- **§ 232 Abs 1a Satz 1:** Bei alleinigem Aktienbesitz ist die Zustimmung der Versammlung der übertragenden Gesellschaft nicht erforderlich.
     * @key 10002070/p232/abs1a/satz1 -/
-def zustimmungUebertragendeErforderlich232 (tag : Datum) (alle : Bool) : Option Ausgang :=
-  seitTag fassung232 tag (if alle then .ausgeschlossen else .nichtGeregelt)
+def zustimmungUebertragendeErforderlich232 (bereitstellung : Datum) (alle : Bool) : Option Ausgang :=
+  seit232 bereitstellung (if alle then .ausgeschlossen else .nichtGeregelt)
 
 /-- **§ 232 Abs 1a Satz 2:** Findet in keiner Gesellschaft eine Versammlung statt, darf erst eingetragen werden, wenn seit der Veröffentlichung oder Bereitstellung ein Monat vergangen ist: Ein bloßer Zeitablauf, erster zulässiger Tag ist der Tag nach dem Monatstag.
     * @key 10002070/p232/abs1a/satz2 -/
 def eintragungNachWartefrist232 (keineVersammlung : Bool) (veroeffentlichung eintragung : KalenderTag) : Option Ausgang :=
-  seitTag fassung232 veroeffentlichung.val (if !keineVersammlung then .nichtGeregelt
+  seit232 veroeffentlichung.val (if !keineVersammlung then .nichtGeregelt
     else if (Datum.plusMonate veroeffentlichung.val 1).toTag < eintragung.val.toTag then .besteht else .ausgeschlossen)
 
 /-- Vorschriften, die ein Verzicht aller Aktionäre ausschaltet. -/
@@ -214,20 +219,20 @@ inductive Vorschrift232 where
 
 /-- **§ 232 Abs 2:** Nicht anzuwenden, wenn sämtliche Aktionäre aller beteiligten Gesellschaften schriftlich oder zur Niederschrift verzichten.
     * @key 10002070/p232/abs2 -/
-def anwendbarTrotzVerzicht232 (tag : Datum) (alleAktionaereAllerGesellschaften schriftlichOderNiederschrift : Bool) (v : Vorschrift232) : Option Ausgang :=
-  seitTag fassung232 tag (match v with
+def anwendbarTrotzVerzicht232 (bereitstellung : Datum) (alleAktionaereAllerGesellschaften schriftlichOderNiederschrift : Bool) (v : Vorschrift232) : Option Ausgang :=
+  seit232 bereitstellung (match v with
     | .p221aAbs4bis6 => .nichtGeregelt
     | _ => if alleAktionaereAllerGesellschaften && schriftlichOderNiederschrift then .ausgeschlossen else .nichtGeregelt)
 
 /-- **§ 232 Abs 3 Satz 1:** Ohne Prüfung durch den Aufsichtsrat hat der Vorstand ihn unverzüglich zu informieren.
     * @key 10002070/p232/abs3/satz1 -/
-def informationAufsichtsrat232 (tag : Datum) (aufsichtsratPrueft : Bool) : Option Ausgang :=
-  seitTag fassung232 tag (if aufsichtsratPrueft then .nichtGeregelt else .besteht)
+def informationAufsichtsrat232 (bereitstellung : Datum) (aufsichtsratPrueft : Bool) : Option Ausgang :=
+  seit232 bereitstellung (if aufsichtsratPrueft then .nichtGeregelt else .besteht)
 
 /-- **§ 232 Abs 3 Satz 2:** Gehören dem Aufsichtsrat nach § 110 ArbVG entsandte Mitglieder an, ist auch über die Auswirkungen auf die Arbeitnehmer zu informieren. ‚Gegebenenfalls‘: wenn solche Auswirkungen zu erwarten sind (Wertung).
     * @key 10002070/p232/abs3/satz2 -/
-def arbeitnehmerInfo232 (tag : Datum) (aufsichtsratPrueft arbvgMitglieder : Bool) (auswirkungen : Wertung) : Option Wertung :=
-  seitTag fassung232 tag (Wertung.und (Wertung.ofBool (!aufsichtsratPrueft && arbvgMitglieder)) auswirkungen)
+def arbeitnehmerInfo232 (bereitstellung : Datum) (aufsichtsratPrueft arbvgMitglieder : Bool) (auswirkungen : Wertung) : Option Wertung :=
+  seit232 bereitstellung (Wertung.und (Wertung.ofBool (!aufsichtsratPrueft && arbvgMitglieder)) auswirkungen)
 
 /-! ## Sätze -/
 
