@@ -106,8 +106,12 @@ def entschaedigungsSchuldner (freiwilligeFeuerwehr betriebsfeuerwehrAusserhalb u
     some (if ueberoertlich then .land else .gemeindeDesEinsatzes)
   else none
 
-/-- § 39 Abs 3 mit §§ 32 Abs 2, 33 Abs 2 AVG: letzter Tag der drei Monate nach Beendigung der Hilfeleistung. -/
-def antragsfristEnde (ende : Datum) : Datum := fristendeAvg33 (Datum.plusMonate ende 3)
+/-- § 39 Abs 3 mit §§ 32 Abs 2, 33 Abs 2 AVG: letzter Tag der drei Monate nach Beendigung der Hilfeleistung.
+Berührt die Frist die Zeit vom 22. März bis 30. April 2020 (Fristenunterbrechung nach dem COVID-19-VwBG, nicht
+modelliert), `none`. -/
+def antragsfristEnde (ende : Datum) : Option Datum :=
+  if Datum.le ende ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (Datum.plusMonate ende 3) then none
+  else some (fristendeAvg33 (Datum.plusMonate ende 3))
 
 /-- § 48 Abs 1 Z 1 bis 3. -/
 inductive Delikt where
@@ -165,7 +169,8 @@ theorem schuldner_beispiele :
 /-- **Frist am freien Tag:** Ende der Hilfeleistung am 25. September 2026, drei Monate führen auf den 25. Dezember; die
 Frist endet am Montag, 28. Dezember. -/
 theorem antragsfrist_beispiel :
-    antragsfristEnde ⟨2026, 9, 25⟩ = ⟨2026, 12, 28⟩ ∧ antragsfristEnde ⟨2027, 1, 15⟩ = ⟨2027, 4, 15⟩ := by
+    antragsfristEnde ⟨2026, 9, 25⟩ = some ⟨2026, 12, 28⟩ ∧ antragsfristEnde ⟨2027, 1, 15⟩ = some ⟨2027, 4, 15⟩ ∧
+    antragsfristEnde ⟨2020, 1, 15⟩ = none ∧ antragsfristEnde ⟨2020, 5, 4⟩ = some ⟨2020, 8, 4⟩ := by
   decide +kernel
 
 example : hoechststrafe .mutwilligeAlarmierung ⟨2027, 1, 1⟩ = some 363400 ∧
