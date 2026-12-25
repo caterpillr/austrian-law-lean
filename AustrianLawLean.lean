@@ -2087,6 +2087,7 @@ import AustrianLawLean.Fragen.Tierrecht
 import AustrianLawLean.Fragen.Tierversuche
 import AustrianLawLean.Fragen.Tilgung
 import AustrianLawLean.Fragen.TimesharingDokument
+import AustrianLawLean.Fragen.TirGemeindedienst
 import AustrianLawLean.Fragen.Todeserklaerung
 import AustrianLawLean.Fragen.Tourismusabgaben
 import AustrianLawLean.Fragen.Umgruendung
@@ -4235,9 +4236,13 @@ import AustrianLawLean.TirFischG.Gastkarte
 import AustrianLawLean.TirFischG.Versagung
 import AustrianLawLean.TirGO.Gemeinderat
 import AustrianLawLean.TirGO.Sitzung
+import AustrianLawLean.TirGVBG.Arbeitszeit
+import AustrianLawLean.TirGVBG.Ausscheiden
 import AustrianLawLean.TirGVBG.Dienstverhaeltnis
 import AustrianLawLean.TirGVBG.Ende
 import AustrianLawLean.TirGVBG.Entgeltfortzahlung
+import AustrianLawLean.TirGVBG.Freistellung
+import AustrianLawLean.TirGVBG.Karenz
 import AustrianLawLean.TirGVBG.Urlaub
 import AustrianLawLean.TirHPG.Anwendungsbereich
 import AustrianLawLean.TirHPG.Anzeige
