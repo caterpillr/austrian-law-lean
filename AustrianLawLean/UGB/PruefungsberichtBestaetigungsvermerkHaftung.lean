@@ -2,6 +2,7 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.UGB.RechnungslegungBausteine
 import AustrianLawLean.UGB.Rechnungslegung
 import AustrianLawLean.UGB.RechnungslegungFristen
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Prüfungsbericht, Bestätigungs- und Zusicherungsvermerk und Verantwortlichkeit des Abschlussprüfers (§§ 272, 273, 274, 274a, 275, 276 UGB)
@@ -528,9 +529,14 @@ inductive Anknuepfung where
 def anknuepfung (vorsatz : Bool) : Anknuepfung := if vorsatz then .subjektiv else .objektiv
 
 /-- Ob der Anspruch am Tag `tag` verjährt ist, wenn die Frist am Tag `beginn` (je nach `anknuepfung` der Tag der Handlung oder der Kenntnis) zu laufen begonnen hat: fünf Jahre als sechzig Monate, Ende bei freiem
-    Tag auf den nächsten Werktag verschoben (`rechtzeitigBis`; offen nur am Karfreitag). Nach dem Ende `ja`, davor `nein`.
+    Tag auf den nächsten Werktag verschoben (`rechtzeitigBis`; offen nur am Karfreitag). Die Tage vom 22. März bis 30. April 2020 zählen nach § 2 1. COVID-19-JuBG
+    nicht mit (`Grundlagen.HemmungFruehjahr2020`); gehen die Zählungen auseinander, `offen`. Nach dem Ende `ja`, davor `nein`.
+    @key 20011087/p2/t1
     -/
-def verjaehrt (beginn tag : Datum) : Wertung := Wertung.nicht (rechtzeitigBis (beginn.plusMonate 60) tag)
+def verjaehrt (beginn tag : Datum) : Wertung :=
+  Wertung.nicht (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.beideEnden
+    (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endenMonate (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) beginn (fun d => d.plusMonate 60))
+    (fun e => rechtzeitigBis e tag))
 
 theorem pruefung_verjaehrung_beispiele :
     anknuepfung false = .objektiv ∧ anknuepfung true = .subjektiv ∧
@@ -647,5 +653,8 @@ theorem pruefung_mutationstest :
     verschwiegenheit .andere .aufsichtsratDerPruefungsgesellschaft true = none ∧
     zugangZuInformationen true true = true ∧ zugangZuInformationen true false = false ∧ zugangZuInformationen false true = false ∧
     zugangZuInformationen false false = false := by decide +kernel
+
+/-- Frühjahr 2020: Beginn am 1. April 2015: die fünf Jahre enden rechnerisch am 1. April 2020, mit den 40 Tagen am 11. Mai. -/
+theorem pruefung_verjaehrung_fruehjahr2020 : verjaehrt ⟨2015, 4, 1⟩ ⟨2020, 5, 11⟩ = .nein ∧ verjaehrt ⟨2015, 4, 1⟩ ⟨2020, 5, 12⟩ = .ja := by decide +kernel
 
 end AustrianLawLean.UGB.PruefungsberichtBestaetigungsvermerkHaftung

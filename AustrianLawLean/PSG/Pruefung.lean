@@ -42,7 +42,7 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 18, 21, 29 und 32
 ## Zeitlicher Bereich
 
 §§ 18, 21, 29 und 32 gelten unverändert seit 1. September 1993. Die Bestimmungen des UGB, auf die sie verweisen, sind hier in der heutigen Fassung gerechnet.
-Die Sonderregel von 2020 für Bilanzen (§ 3a des Gesellschaftsrechtlichen COVID-19-Gesetzes) nennt die Privatstiftung nicht und verlängert nur das Aufstellen und Vorlegen. Die drei Monate des § 21 blieben gleich.
+Die Sonderregel von 2020 für Bilanzen (§ 3a des Gesellschaftsrechtlichen COVID-19-Gesetzes) nennt die Privatstiftung nicht und verlängert nur das Aufstellen und Vorlegen. Die drei Monate des § 21 blieben gleich. Bei der Verjährung gegen den Prüfer zählen die Tage vom 22. März bis 30. April 2020 nicht mit (`UGB.PruefungsberichtBestaetigungsvermerkHaftung.verjaehrt`). Lief damals eine Frist gegen ein anderes Mitglied, ist das Ergebnis nach ihrem rechnerischen Ende `offen` (`liefImFruehjahr2020`).
 
 ## Nicht modelliert
 
@@ -52,7 +52,7 @@ Die Sonderregel von 2020 für Bilanzen (§ 3a des Gesellschaftsrechtlichen COVID
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 18, 21, 29 und 32 PSG, OGH RS0124997, RS0120444, RS0128621, RS0134172 (Rechnungslegung, Prüfung in drei Monaten, Verschwiegenheit, Streit vor Gericht, Haftung der Organe und Verjährung, Geschäftsbriefe) | `psg_rechnungslegung`, `psg_pruefungsfrist`, `psg_verschwiegenheit`, `psg_streit_mit_pruefer`, `psg_organhaftung`, `psg_haftungsgrenze`, `psg_verjaehrung`, `psg_geschaeftsbriefe`
+-- Modultabelle: §§ 18, 21, 29 und 32 PSG, OGH RS0124997, RS0120444, RS0128621, RS0134172 (Rechnungslegung, Prüfung in drei Monaten, Verschwiegenheit, Streit vor Gericht, Haftung der Organe und Verjährung, Geschäftsbriefe) | `psg_rechnungslegung`, `psg_pruefungsfrist`, `psg_verschwiegenheit`, `psg_streit_mit_pruefer`, `psg_organhaftung`, `psg_haftungsgrenze`, `psg_verjaehrung`, `psg_verjaehrung_karfreitag`, `psg_verjaehrung_fruehjahr2020`, `psg_geschaeftsbriefe`
 
 namespace AustrianLawLean.PSG.Pruefung
 
@@ -197,10 +197,17 @@ def Organmitglied.hoechstbetrag (o : Organmitglied) (groesse : UGB.Rechnungslegu
     * @key p21/abs2/satz2 -/
 def verjaehrtGegenPruefer (beginn tag : KalenderTag) : Wertung := UGB.PruefungsberichtBestaetigungsvermerkHaftung.verjaehrt beginn.1 tag.1
 
+/-- Lief die Frist im Frühjahr 2020, als die Tage vom 22. März bis 30. April nicht mitzählten? Geprüft für drei Jahre ab jeder Kenntnis und für dreißig Jahre ab der Handlung. Der
+    21. März 2020 war ein Samstag: Eine Frist, die dort endete, wäre erst am Montag abgelaufen. -/
+def liefImFruehjahr2020 (f : ABGB.VerjaehrungSchadenersatz.Fall) (klage : KalenderTag) : Bool :=
+  let betroffen (beginn ende : Datum) : Bool := Datum.le beginn ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 21⟩ ende
+  ([f.schaden, f.schaediger, f.ursache].filterMap (·.tatsaechlich)).any (fun d => betroffen d (d.plusJahre 3)) ||
+    (betroffen f.handlung (f.handlung.plusJahre 30) && Datum.lt (f.handlung.plusJahre 30) klage.1)
+
 /-- **§ 29 mit § 1489 ABGB, OGH RS0134172:** Ist der Anspruch gegen ein anderes Mitglied verjährt? Drei Jahre ab Kenntnis von Schaden und Schädiger, sonst dreißig.
     * @key p29/t1 -/
 def verjaehrtGegenAndere (f : ABGB.VerjaehrungSchadenersatz.Fall) (klage : KalenderTag) (hemmungBehauptet : Bool) : Wertung :=
-  nicht (ABGB.VerjaehrungSchadenersatz.klageRechtzeitig (Grundlagen.Fristende.argKalender .offen) f klage.1 hemmungBehauptet)
+  nicht (ABGB.VerjaehrungSchadenersatz.klageRechtzeitig (Grundlagen.Fristende.argKalender .offen) f klage.1 (hemmungBehauptet || liefImFruehjahr2020 f klage))
 
 /-! ## Geschäftsbriefe (§ 32) -/
 
@@ -276,16 +283,18 @@ theorem psg_haftungsgrenze :
     Organmitglied.anderes.hoechstbetrag klein true false = .unbeschraenkt := by
   decide
 
-/-- Ein Schaden vom 2. März 2020, den die Privatstiftung am 1. März 2023 entdeckt. -/
+/-- Ein Schaden vom 2. März 2021, den die Privatstiftung am 1. März 2024 entdeckt. -/
 def schadenSpaetEntdeckt : ABGB.VerjaehrungSchadenersatz.Fall :=
-  { handlung := ⟨2020, 3, 2⟩, schadenseintritt := ⟨2020, 3, 2⟩, schaden := { tatsaechlich := some ⟨2023, 3, 1⟩ }, schaediger := { tatsaechlich := some ⟨2023, 3, 1⟩ },
-    ursache := { tatsaechlich := some ⟨2023, 3, 1⟩ }, geburt := .volljaehrig, hindernis := .keines }
+  { handlung := ⟨2021, 3, 2⟩, schadenseintritt := ⟨2021, 3, 2⟩, schaden := { tatsaechlich := some ⟨2024, 3, 1⟩ }, schaediger := { tatsaechlich := some ⟨2024, 3, 1⟩ },
+    ursache := { tatsaechlich := some ⟨2024, 3, 1⟩ }, geburt := .volljaehrig, hindernis := .keines }
 
-/-- **OGH RS0134172:** Fahrlässiger Fehler am 2. März 2020, entdeckt am 1. März 2023. Gegen den Prüfer ist es ab 4. März 2025 zu spät (der 2. war ein Sonntag), gegen den Vorstand erst nach dem 2. März 2026. -/
+/-- **OGH RS0134172:** Fahrlässiger Fehler am 2. März 2021, entdeckt am 1. März 2024. Gegen den Prüfer ist es ab 3. März 2026 zu spät, gegen den Vorstand erst ab 2. März 2027. Liegt der
+    Fehler am 2. März 2020, kommen für den Prüfer die 40 Tage aus dem Frühjahr 2020 dazu: zu spät ab 12. April 2025. -/
 theorem psg_verjaehrung :
-    verjaehrtGegenPruefer (kt 2020 3 2) (kt 2025 3 3) = .nein ∧ verjaehrtGegenPruefer (kt 2020 3 2) (kt 2025 3 4) = .ja ∧
-    verjaehrtGegenAndere schadenSpaetEntdeckt (kt 2025 3 4) false = .nein ∧ verjaehrtGegenAndere schadenSpaetEntdeckt (kt 2026 3 2) false = .nein ∧
-    verjaehrtGegenAndere schadenSpaetEntdeckt (kt 2026 3 3) false = .ja ∧ verjaehrtGegenAndere schadenSpaetEntdeckt (kt 2026 3 3) true = .offen := by
+    verjaehrtGegenPruefer (kt 2021 3 2) (kt 2026 3 2) = .nein ∧ verjaehrtGegenPruefer (kt 2021 3 2) (kt 2026 3 3) = .ja ∧
+    verjaehrtGegenPruefer (kt 2020 3 2) (kt 2025 4 11) = .nein ∧ verjaehrtGegenPruefer (kt 2020 3 2) (kt 2025 4 12) = .ja ∧
+    verjaehrtGegenAndere schadenSpaetEntdeckt (kt 2026 3 3) false = .nein ∧ verjaehrtGegenAndere schadenSpaetEntdeckt (kt 2027 3 1) false = .nein ∧
+    verjaehrtGegenAndere schadenSpaetEntdeckt (kt 2027 3 2) false = .ja ∧ verjaehrtGegenAndere schadenSpaetEntdeckt (kt 2027 3 2) true = .offen := by
   decide +kernel
 
 /-- **§ 29 mit § 1489 ABGB:** Endet die Frist gegen den Vorstand am Karfreitag 2026, ist offen, ob eine Klage am Dienstag nach Ostern noch rechtzeitig ist. -/
@@ -293,6 +302,21 @@ theorem psg_verjaehrung_karfreitag :
     let am : ABGB.VerjaehrungSchadenersatz.Wissen := { tatsaechlich := some ⟨2023, 4, 3⟩ }
     let f := { schadenSpaetEntdeckt with schaden := am, schaediger := am, ursache := am }
     verjaehrtGegenAndere f (kt 2026 4 3) false = .nein ∧ verjaehrtGegenAndere f (kt 2026 4 7) false = .offen ∧ verjaehrtGegenAndere f (kt 2026 4 8) false = .ja := by
+  decide +kernel
+
+/-- **§ 29 mit § 1489 ABGB, Frühjahr 2020:** Wer den Schaden am 2. März 2020 kannte, hatte mehr als drei Jahre Zeit. Wie lange genau, rechnet dieses Modul nicht: Am 3. März 2023 ist es
+    `offen`. War die Frist am 20. März 2020 schon vorbei oder begann sie erst am 1. Mai 2020, ändert sich nichts. -/
+theorem psg_verjaehrung_fruehjahr2020 :
+    let f (jahr monat tag : Nat) : ABGB.VerjaehrungSchadenersatz.Fall :=
+      let am : ABGB.VerjaehrungSchadenersatz.Wissen := { tatsaechlich := some ⟨jahr, monat, tag⟩ }
+      { schadenSpaetEntdeckt with handlung := ⟨2010, 3, 2⟩, schadenseintritt := ⟨2010, 3, 2⟩, schaden := am, schaediger := am, ursache := am }
+    verjaehrtGegenAndere (f 2020 3 2) (kt 2023 3 2) false = .nein ∧ verjaehrtGegenAndere (f 2020 3 2) (kt 2023 3 3) false = .offen ∧
+    verjaehrtGegenAndere (f 2020 4 30) (kt 2023 5 3) false = .offen ∧ verjaehrtGegenAndere (f 2020 5 1) (kt 2023 5 3) false = .ja ∧
+    verjaehrtGegenAndere (f 2017 3 20) (kt 2020 3 24) false = .ja ∧ verjaehrtGegenAndere (f 2017 3 21) (kt 2020 3 24) false = .offen ∧
+    liefImFruehjahr2020 { f 2024 3 1 with handlung := ⟨1994, 3, 2⟩ } (kt 2024 3 4) = true ∧ liefImFruehjahr2020 { f 2024 3 1 with handlung := ⟨1994, 3, 2⟩ } (kt 2024 3 2) = false ∧
+    liefImFruehjahr2020 { f 2024 3 1 with handlung := ⟨1990, 3, 21⟩ } (kt 2024 3 4) = true ∧ liefImFruehjahr2020 { f 2024 3 1 with handlung := ⟨1990, 3, 20⟩ } (kt 2024 3 4) = false ∧
+    liefImFruehjahr2020 { f 2024 3 1 with schaden := { tatsaechlich := some ⟨2020, 3, 2⟩ } } (kt 2024 3 4) = true ∧
+    liefImFruehjahr2020 { f 2024 3 1 with ursache := { tatsaechlich := some ⟨2020, 3, 2⟩ } } (kt 2024 3 4) = true := by
   decide +kernel
 
 /-- **§ 32:** Zu den Angaben, die jedes eingetragene Unternehmen macht, kommen Zustellanschrift und Vorstand. In der Abwicklung muss auch das auf dem Brief stehen. -/

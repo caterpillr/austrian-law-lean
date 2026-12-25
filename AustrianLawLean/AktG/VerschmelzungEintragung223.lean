@@ -2,6 +2,7 @@ import AustrianLawLean.AktG.ErwerbFinanzierung
 import AustrianLawLean.GmbHG.Verschmelzung96
 import AustrianLawLean.Grundlagen.DatumZurueck
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Aktiengesellschaft: Verschmelzung, Kapitalerhöhung, Anmeldung und Wirkungen (§§ 223 bis 225b AktG)
@@ -265,7 +266,7 @@ inductive Klagestand225 where
 
 /-- **§ 225 Abs 2 Satz 1:** Ende des Monats nach der Beschlussfassung, binnen dessen die Klage erhoben sein müsste. -/
 def klagemonatEnde225 (k : Fristkalender) (beschluss : KalenderTag) : Ende :=
-  Regel.zivilrecht.ende k (Datum.plusMonate beschluss.val 1).toTag
+  AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate .zivilrecht k beschluss.val (fun d => Datum.plusMonate d 1)
 
 /-- **§ 225 Abs 2 Satz 1:** Kann der Vorstand am Tag `tag` die Erklärung abgeben? Ja bei Verzicht aller Aktionäre in notariell beurkundeter Erklärung oder bei zurückgezogener Klage; ohne Klage erst nach
     Ablauf des Monats (bis zum Ende `nein`, am freien Tag offen); eine anhängige Klage, die binnen des Monats erhoben wurde, hindert (`nein`); eine danach erhobene nicht (nach dem Monat `ja`); ist offen,
@@ -526,5 +527,10 @@ theorem fassung225a_grenzen :
     formmangelGeheilt225a ⟨1996, 6, 30⟩ true = none ∧ formmangelGeheilt225a ⟨1996, 7, 1⟩ true = some .besteht ∧
     umtausch225a ⟨1996, 6, 30⟩ false .p67 = none ∧ umtausch225a ⟨1996, 7, 1⟩ false .p67 = some .besteht ∧
     anfechtungsgrund225b ⟨1996, 6, 30⟩ .andere = none ∧ anfechtungsgrund225b ⟨1996, 7, 1⟩ .andere = some .nichtGeregelt := by decide +kernel
+
+/-- Frühjahr 2020 (§ 2 1. COVID-19-JuBG), beide Grenztage. -/
+example :
+    klagemonatEnde225 argKalender (kt 2020 3 2) = .am (AustrianLawLean.AVG.Fristen.tagNr 2020 5 12) ∧
+    klagemonatEnde225 argKalender (kt 2020 2 19) = .am (AustrianLawLean.AVG.Fristen.tagNr 2020 3 19) := by decide +kernel
 
 end AustrianLawLean.AktG.VerschmelzungEintragung223

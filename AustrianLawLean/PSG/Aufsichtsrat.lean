@@ -8,7 +8,7 @@ import AustrianLawLean.PSG.Stiftungsvorstand
 
 Fassung: RIS, Privatstiftungsgesetz (Gesetzesnummer `10003154`), geltende Fassung am 25. Dezember 2026, CC BY 4.0. § 22 (`NOR12037028`), § 23 (`NOR40124538`), § 24 (`NOR12037030`), § 25 (`NOR12037031`), § 26 (`NOR12037032`).
 
-* **Die meisten Privatstiftungen brauchen keinen Aufsichtsrat.** Pflicht ist er ab 301 Arbeitnehmern: in der Privatstiftung selbst oder in den Unternehmen, die sie leitet oder an denen sie mehr als die Hälfte hält.
+* **Die meisten Privatstiftungen brauchen keinen Aufsichtsrat.** Pflicht ist er bei mehr als 300 Arbeitnehmern im Durchschnitt des Vorjahrs: in der Privatstiftung selbst oder in den Unternehmen, die sie leitet oder an denen sie mehr als die Hälfte hält.
 * **Der Stifter kann freiwillig einen vorsehen.**
 * **Begünstigte und ihre Angehörigen** dürfen darin sitzen, aber nicht die Mehrheit haben.
 * **Das Gericht bestellt die Mitglieder,** nur den ersten Aufsichtsrat bestellt der Stifter.
@@ -29,7 +29,7 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 22 bis 26 (Justiz
 ## Befunde
 
 * **Genau 300 Arbeitnehmer sind noch zu wenig** (`psg_aufsichtsrat_300`), genau 50 Prozent auch (`psg_aufsichtsrat_beteiligung`).
-* **Einmal über 300 heißt drei Jahre Pflicht** (`psg_aufsichtsrat_feststellung`), auch wenn die Zahl gleich wieder sinkt.
+* **Einmal über 300 heißt drei Jahre Pflicht** (`psg_aufsichtsrat_feststellung`, `psg_aufsichtsrat_drei_jahre`), auch wenn die Zahl gleich wieder sinkt.
 * **Die Hälfte ist keine Mehrheit** (`psg_aufsichtsrat_mehrheit`): Drei von sechs Mitgliedern dürfen Begünstigte sein.
 * **§ 26 weicht von § 19 ab** (`psg_verguetung_aufsichtsrat`): Beim Vorstand entscheidet das Gericht nicht, wenn die Stiftungserklärung die Höhe regelt. Beim Aufsichtsrat fehlt dieser Vorbehalt; ob das Gericht auch dann entscheiden muss, ist offen.
 
@@ -37,9 +37,11 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 22 bis 26 (Justiz
 
 * **§ 22 Abs 1 Z 2:** Die Arbeitnehmer aller geleiteten und beherrschten Gesellschaften sind zusammengezählt, die der Privatstiftung selbst nicht. § 29 Abs 1 Z 3 GmbHG zählt sie dagegen mit.
 * **§ 22 Abs 1 Z 2, bloße Verwaltung von Anteilen:** Wer nur Anteile verwaltet, leitet nicht (6 Ob 217/05p). Diese Eingabe entscheidet deshalb für beide Fälle.
+* **§ 22 Abs 3 Satz 3:** Nur eine Änderung der Arbeitnehmerzahl ist drei Jahre lang gleichgültig. Fällt in dieser Zeit die letzte geleitete oder beherrschte Gesellschaft weg, ist offen, ob die Pflicht bleibt.
 * **§ 23 Abs 2 Satz 3:** Zusammen über der Hälfte, getrennt aber nicht: Ob Begünstigte und ihre Beauftragten zusammenzuzählen sind, sagt Satz 3 anders als § 14 Abs 4 nicht. Das Ergebnis ist offen.
 * **§ 24 Abs 2:** Sieht die Stiftungserklärung weiter einen Aufsichtsrat vor, bleibt er auch ohne gesetzliche Pflicht. So lesen es die Erläuterungen.
 * **§ 24 Abs 3:** Mit wichtigem Grund kann ein Mitglied vielleicht auch sofort gehen; das sagt Abs 3 nicht ausdrücklich.
+* **§ 24 Abs 3, vier Wochen:** Das Amt endet, weil die Zeit abläuft, nicht weil jemand etwas tut. Gerechnet ist deshalb der 28. Tag nach dem Zugang, auch wenn er auf einen Sonntag oder Feiertag fällt. Wer die Regeln für Fristen heranzieht, an deren Ende etwas zu tun ist, käme auf den nächsten Werktag. Das Mitglied kann auch einen späteren Tag nennen.
 * **§ 25 Abs 1:** § 95 Abs 5 Z 3 AktG (Zweigniederlassungen) und alles ab Z 7 gelten nicht.
 
 ## Zeitlicher Bereich
@@ -55,7 +57,7 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 22 bis 26 (Justiz
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 22 bis 26 PSG mit §§ 94 und 95 AktG, OGH RS0120356, RS0123562 (Aufsichtsratspflicht, Feststellung der Arbeitnehmerzahl, Zusammensetzung, Bestellung und Ende, Aufgaben, Vergütung) | `psg_aufsichtsrat_300`, `psg_aufsichtsrat_beteiligung`, `psg_aufsichtsrat_leitung`, `psg_aufsichtsrat_feststellung`, `psg_aufsichtsrat_besetzung`, `psg_aufsichtsrat_mehrheit`, `psg_aufsichtsrat_bestellung`, `psg_aufsichtsrat_ruecktritt`, `psg_aufsichtsrat_zustimmung`, `psg_aufsichtsrat_einberufung`, `psg_verguetung_aufsichtsrat`
+-- Modultabelle: §§ 22 bis 26 PSG mit §§ 94 und 95 AktG, OGH RS0120356, RS0123562 (Aufsichtsratspflicht, Feststellung der Arbeitnehmerzahl, Zusammensetzung, Bestellung und Ende, Aufgaben, Vergütung) | `psg_aufsichtsrat_300`, `psg_aufsichtsrat_beteiligung`, `psg_aufsichtsrat_leitung`, `psg_aufsichtsrat_feststellung`, `psg_aufsichtsrat_drei_jahre`, `psg_aufsichtsrat_besetzung`, `psg_aufsichtsrat_mehrheit`, `psg_aufsichtsrat_bestellung`, `psg_aufsichtsrat_ruecktritt`, `psg_aufsichtsrat_zustimmung`, `psg_aufsichtsrat_einberufung`, `psg_verguetung_aufsichtsrat`
 
 namespace AustrianLawLean.PSG.Aufsichtsrat
 
@@ -65,7 +67,7 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ofBool)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
-open AustrianLawLean.GmbHG.Aufsichtsrat29 (Tochter29 durchschnittUebersteigt29 z3_29 naechsteFeststellung29 feststellungFaellig29 uebersteigtNachFeststellung29)
+open AustrianLawLean.GmbHG.Aufsichtsrat29 (Tochter29 erfasst29 durchschnittUebersteigt29 z3_29 naechsteFeststellung29 feststellungFaellig29 uebersteigtNachFeststellung29)
 open AustrianLawLean.GmbHG.Aufsichtsrat30h (Geschaeft30j Grenzen30j Verlangender30j Gegenstand30j)
 open AustrianLawLean.AktG.AufsichtsratAufgaben (Einsehender95)
 open AustrianLawLean.AktG.AufsichtsratSitzungen (Verlangende94)
@@ -91,17 +93,36 @@ structure Tochter where
 def Tochter.wieGmbH (t : Tochter) : Tochter29 :=
   ⟨if t.inlaendischeKapitalgesellschaftOderGenossenschaft then .aktiengesellschaft else .andere, t.einheitlichGeleitet, t.anteil, t.kapital, t.monatsletzte⟩
 
-/-- **§ 22 Abs 1 und 2:** Muss es einen Aufsichtsrat geben? Z 1: mehr als 300 eigene Arbeitnehmer im Durchschnitt. Z 2: mehr als 300 in den inländischen
-    Gesellschaften, die sie leitet oder mit mehr als 50 Prozent beherrscht, außer sie verwaltet nur ihre Anteile. `none` bei unmöglichen Eingaben, etwa wenn
-    nicht zwölf Monatszahlen vorliegen.
+/-- Was die letzte Feststellung zum 1. Jänner ergeben hat (§ 22 Abs 3). -/
+inductive LetzteFeststellung where
+  /-- Nicht mehr als 300, oder es gab noch keine. Dann zählen die Zahlen des Vorjahrs. -/
+  | nichtUeber300
+  /-- Mehr als 300 eigene Arbeitnehmer (Abs 1 Z 1), und die drei Jahre laufen noch. -/
+  | eigeneUeber300
+  /-- Mehr als 300 in geleiteten oder beherrschten Gesellschaften (Abs 1 Z 2), und die drei Jahre laufen noch. -/
+  | konzernUeber300
+  deriving DecidableEq, Repr
+
+/-- **§ 22 Abs 1, 2 und 3 Satz 3:** Muss es am Tag `tag` einen Aufsichtsrat geben? Z 1: mehr als 300 eigene Arbeitnehmer im Durchschnitt. Z 2: mehr als 300 in den inländischen
+    Gesellschaften, die sie leitet oder mit mehr als 50 Prozent beherrscht, außer sie verwaltet nur ihre Anteile. Hat die letzte
+    Feststellung mehr als 300 ergeben, ist die Zahl drei Jahre lang gleichgültig. `none` vor dem 1. September 1993 und bei unmöglichen Eingaben, etwa wenn nicht
+    zwölf Monatszahlen vorliegen oder wenn sie eine Gesellschaft leitet und zugleich nur Anteile verwaltet.
     * @key p22/abs1/satz1
     * @key p22/abs1/z1
     * @key p22/abs1/z2
-    * @key p22/abs2 -/
-def aufsichtsratspflicht (eigene : List Nat) (toechter : List Tochter) (verwaltetNurAnteile : Wertung) : Option Wertung := do
-  let z1 ← durchschnittUebersteigt29 eigene 300
-  let z2 ← z3_29 (List.replicate 12 0) (toechter.map Tochter.wieGmbH)
-  pure (oder (ofBool z1) (und z2 (nicht verwaltetNurAnteile)))
+    * @key p22/abs2
+    * @key p22/abs3/satz3 -/
+def aufsichtsratspflicht (tag : KalenderTag) (letzte : LetzteFeststellung) (eigene : List Nat) (toechter : List Tochter) (verwaltetNurAnteile : Wertung) :
+    Option Wertung :=
+  if Datum.lt tag.1 ⟨1993, 9, 1⟩ || (verwaltetNurAnteile = .ja && toechter.any (·.einheitlichGeleitet = .ja)) then none
+  else do
+    let z1 ← durchschnittUebersteigt29 eigene 300
+    let z2 ← z3_29 (List.replicate 12 0) (toechter.map Tochter.wieGmbH)
+    let erfasst ← toechter.mapM fun t => erfasst29 t.wieGmbH
+    let konzern := match letzte with
+      | .konzernUeber300 => oder .offen (erfasst.foldl oder .nein)
+      | _ => z2
+    pure (oder (ofBool (z1 || letzte = .eigeneUeber300)) (und konzern (nicht verwaltetNurAnteile)))
 
 /-- **§ 22 Abs 3 Satz 1, 2 und 4:** Muss der Vorstand zum 1. Jänner dieses Jahres die Arbeitnehmerzahl feststellen? Nach einer Zahl über 300 erst wieder nach drei
     Jahren, sonst jedes Jahr. `ueber300`: je Jahr, ob der Durchschnitt des Vorjahrs 300 übersteigt. Vor der ersten Feststellung `none`.
@@ -120,7 +141,7 @@ def giltAlsUeber300 (erste : Nat) (ueber300 : Nat → Bool) (jahr : Nat) : Optio
 /-- **§ 22 Abs 3 Satz 5:** Müssen die Organe der Tochter dem Vorstand Auskunft geben? Auf Verlangen, wenn sie eine Gesellschaft nach Abs 1 Z 2 ist.
     * @key p22/abs3/satz5 -/
 def auskunftspflicht (t : Tochter) (verlangt : Bool) : Option Ausgang :=
-  (GmbHG.Aufsichtsrat29.erfasst29 t.wieGmbH).map fun w => folgeWenn (und w (ofBool verlangt))
+  (erfasst29 t.wieGmbH).map fun w => folgeWenn (und w (ofBool verlangt))
 
 /-! ## Wer hineindarf (§ 23) -/
 
@@ -163,10 +184,11 @@ def mehrheitDerBegunstigten (tag : KalenderTag) (ms : List Mitglied) : Wertung :
   else if istMehrheit (a + b) ms.length then .offen
   else .nein
 
-/-- **§ 23:** Ist der Aufsichtsrat richtig besetzt?
+/-- **§ 23:** Ist der Aufsichtsrat richtig besetzt? Vor dem 1. September 1993 `none`.
     * @key p23/abs1 -/
-def richtigBesetzt (tag : KalenderTag) (ms : List Mitglied) : Wertung :=
-  und (ofBool (decide (3 ≤ ms.length) && ms.all Mitglied.zulaessig)) (nicht (mehrheitDerBegunstigten tag ms))
+def richtigBesetzt (tag : KalenderTag) (ms : List Mitglied) : Option Wertung :=
+  if Datum.lt tag.1 ⟨1993, 9, 1⟩ then none
+  else some (und (ofBool (decide (3 ≤ ms.length) && ms.all Mitglied.zulaessig)) (nicht (mehrheitDerBegunstigten tag ms)))
 
 /-! ## Bestellung und Ende (§ 24) -/
 
@@ -180,10 +202,11 @@ inductive Besteller where
   deriving DecidableEq, Repr
 
 /-- **§ 24 Abs 1:** Kann er den Aufsichtsrat bestellen? Den ersten bei der Errichtung der Stifter oder der Stiftungskurator, jeden anderen nur das Gericht.
+    Fehlen im ersten Aufsichtsrat Mitglieder, bestellt sie das Gericht nach § 27 Abs 1 (`PSG.Organe.gerichtMussBestellen`); § 24 Abs 1 regelt das nicht.
     * @key p24/abs1 -/
 def Besteller.kannBestellen (b : Besteller) (ersterBeiErrichtung : Bool) : Ausgang :=
   match b with
-  | .gericht => if ersterBeiErrichtung then .ausgeschlossen else .besteht
+  | .gericht => if ersterBeiErrichtung then .nichtGeregelt else .besteht
   | .stifter | .stiftungskurator => if ersterBeiErrichtung then .besteht else .ausgeschlossen
   | .andereStelle => .ausgeschlossen
 
@@ -193,7 +216,7 @@ def gerichtMussAbberufen (gesetzlichePflicht : Wertung) (stiftungserklaerungVerl
   folgeWenn (nicht (oder gesetzlichePflicht (ofBool stiftungserklaerungVerlangtIhn)))
 
 /-- **§ 24 Abs 3:** Der früheste Tag, an dem ein Rücktritt ohne wichtigen Grund wirkt: vier Wochen, nachdem die schriftliche Anzeige bei der Privatstiftung und beim
-    Gericht ist. `none`, solange sie bei einem von beiden fehlt.
+    Gericht ist. Lesart: Das Amt endet durch Zeitablauf, der Tag verschiebt sich an Wochenenden und Feiertagen nicht. `none`, solange sie bei einem von beiden fehlt.
     * @key p24/abs3 -/
 def ruecktrittWirktAb (beiDerPrivatstiftung beimGericht : Option KalenderTag) : Option Datum := do
   let p ← beiDerPrivatstiftung
@@ -213,12 +236,12 @@ inductive Grund where
   deriving DecidableEq, Repr
 
 /-- **§ 25 Abs 1 Satz 1, Abs 2 und 4:** Fällt die Angelegenheit in seine Aufgaben? Im Fall der Z 2 nur, was die Leitung oder Beherrschung der Gesellschaften
-    betrifft, außer die Stiftungserklärung gibt ihm mehr.
+    betrifft, außer die Stiftungserklärung hat seine Aufgaben erweitert und die Erweiterung erfasst diese Angelegenheit (`erweiterungErfasstSie`).
     * @key p25/abs1/satz1
     * @key p25/abs2
     * @key p25/abs4 -/
-def Grund.zustaendig (g : Grund) (betrifftLeitungDerGesellschaften : Wertung) (erweitert : Bool) : Wertung :=
-  if g = .konzern && !erweitert then betrifftLeitungDerGesellschaften else .ja
+def Grund.zustaendig (g : Grund) (betrifftLeitungDerGesellschaften : Wertung) (erweiterungErfasstSie : Bool) : Wertung :=
+  if g = .konzern && !erweiterungErfasstSie then betrifftLeitungDerGesellschaften else .ja
 
 /-- § 25 Abs 1 Satz 2: Fällt das Geschäft unter § 95 Abs 5 Z 1, 2, 4, 5 oder 6 AktG? -/
 def genannt25 : Geschaeft30j → Bool
@@ -229,11 +252,11 @@ def genannt25 : Geschaeft30j → Bool
     Zustimmung nötig ist. Die Betragsgrenzen rechnet `AktG.AufsichtsratAufgaben.zustimmungspflichtig95`.
     * @key p25/abs1/satz2
     * @key p25/abs2 -/
-def zustimmungNoetig (g : Grund) (betrifftLeitungDerGesellschaften : Wertung) (erweitert : Bool) (tag : KalenderTag) (grenzen : Grenzen30j)
+def zustimmungNoetig (g : Grund) (betrifftLeitungDerGesellschaften : Wertung) (erweiterungErfasstSie : Bool) (tag : KalenderTag) (grenzen : Grenzen30j)
     (geschaeft : Geschaeft30j) : Option Ausgang :=
   if !genannt25 geschaeft then some .nichtGeregelt
   else (AktG.AufsichtsratAufgaben.zustimmungspflichtig95 tag.1 grenzen (.wieGmbH geschaeft)).map fun a =>
-    match g.zustaendig betrifftLeitungDerGesellschaften erweitert, a with
+    match g.zustaendig betrifftLeitungDerGesellschaften erweiterungErfasstSie, a with
     | .nein, _ => .nichtGeregelt
     | .ja, a => a
     | .offen, .nichtGeregelt => .nichtGeregelt
@@ -256,15 +279,14 @@ inductive Gegenueber where
   | sonst
   deriving DecidableEq, Repr
 
-/-- **§ 25 Abs 3 und 4:** Vertritt der Aufsichtsrat die Privatstiftung? Bei Geschäften mit Mitgliedern des Vorstands immer, sonst nur, wenn es die Stiftungserklärung
-    vorsieht. Im Prozess gegen den Vorstand bestellt nach den Erläuterungen das Gericht einen Kurator.
+/-- **§ 25 Abs 3 und 4:** Vertritt der Aufsichtsrat die Privatstiftung? Bei Geschäften mit Mitgliedern des Vorstands immer, sonst nur, wenn die Stiftungserklärung
+    seine Aufgaben um gerade diese Vertretung erweitert (`erweiterungErfasstDieseVertretung`). Im Prozess gegen den Vorstand bestellt nach den Erläuterungen das Gericht einen Kurator.
     * @key p25/abs3
     * @key p25/abs4 -/
-def Gegenueber.vertrittAufsichtsrat (g : Gegenueber) (stiftungserklaerungErweitert : Bool) : Ausgang :=
-  if g = .geschaeftMitVorstandsmitglied || stiftungserklaerungErweitert then .besteht else .nichtGeregelt
+def Gegenueber.vertrittAufsichtsrat (g : Gegenueber) (erweiterungErfasstDieseVertretung : Bool) : Ausgang :=
+  if g = .geschaeftMitVorstandsmitglied || erweiterungErfasstDieseVertretung then .besteht else .nichtGeregelt
 
-/-- **§ 25 Abs 5 mit § 94 Abs 1 AktG:** Muss der Vorsitzende auf Verlangen einberufen? Nur beim Aufsichtsrat, den das Gesetz verlangt; beim freiwilligen regelt es die
-    Stiftungserklärung.
+/-- **§ 25 Abs 5 mit § 94 Abs 1 AktG:** Muss der Vorsitzende auf Verlangen einberufen? Nur beim Aufsichtsrat, den das Gesetz verlangt.
     * @key p25/abs5 -/
 def Grund.einberufungspflicht (g : Grund) (tag : KalenderTag) (v : Verlangende94) (mitglieder : Nat) (zweckUndGruendeAngegeben : Bool) : Option Ausgang :=
   if g = .freiwillig then some .nichtGeregelt
@@ -289,28 +311,29 @@ private def jahr (n : Nat) : List Nat := List.replicate 12 n
 
 /-- **§ 22 Abs 1 Z 1 und Abs 2:** 300 Arbeitnehmer im Durchschnitt sind zu wenig. Ein einziger mehr in einem Monat reicht. -/
 theorem psg_aufsichtsrat_300 :
-    aufsichtsratspflicht (jahr 300) [] .nein = some .nein ∧ aufsichtsratspflicht (301 :: List.replicate 11 300) [] .nein = some .ja ∧
-    aufsichtsratspflicht (jahr 0) [] .nein = some .nein ∧ aufsichtsratspflicht [301] [] .nein = none := by
+    aufsichtsratspflicht (kt 2026 3 2) .nichtUeber300 (jahr 300) [] .nein = some .nein ∧ aufsichtsratspflicht (kt 2026 3 2) .nichtUeber300 (301 :: List.replicate 11 300) [] .nein = some .ja ∧
+    aufsichtsratspflicht (kt 2026 3 2) .nichtUeber300 (jahr 0) [] .nein = some .nein ∧ aufsichtsratspflicht (kt 2026 3 2) .nichtUeber300 [301] [] .nein = none := by
   decide
 
 /-- **§ 22 Abs 1 Z 2:** Eine GmbH mit 400 Arbeitnehmern: Bei genau der Hälfte der Anteile keine Pflicht, darüber schon, außer die Privatstiftung verwaltet nur die
-    Anteile. Eine ausländische Gesellschaft zählt nicht. -/
+    Anteile. Eine ausländische Gesellschaft zählt nicht. Leiten und zugleich nur Anteile verwalten geht nicht zusammen. -/
 theorem psg_aufsichtsrat_beteiligung :
     let t : Tochter := ⟨true, .nein, 5001, 10000, jahr 400⟩
-    aufsichtsratspflicht (jahr 0) [t] .nein = some .ja ∧ aufsichtsratspflicht (jahr 0) [{ t with anteil := 5000 }] .nein = some .nein ∧
-    aufsichtsratspflicht (jahr 0) [t] .ja = some .nein ∧ aufsichtsratspflicht (jahr 0) [t] .offen = some .offen ∧
-    aufsichtsratspflicht (jahr 0) [{ t with inlaendischeKapitalgesellschaftOderGenossenschaft := false }] .nein = some .nein ∧
-    aufsichtsratspflicht (jahr 0) [{ t with monatsletzte := jahr 300 }] .nein = some .nein ∧
-    aufsichtsratspflicht (jahr 0) [{ t with anteil := 10001 }] .nein = none := by
+    aufsichtsratspflicht (kt 2026 3 2) .nichtUeber300 (jahr 0) [t] .nein = some .ja ∧ aufsichtsratspflicht (kt 2026 3 2) .nichtUeber300 (jahr 0) [{ t with anteil := 5000 }] .nein = some .nein ∧
+    aufsichtsratspflicht (kt 2026 3 2) .nichtUeber300 (jahr 0) [t] .ja = some .nein ∧ aufsichtsratspflicht (kt 2026 3 2) .nichtUeber300 (jahr 0) [t] .offen = some .offen ∧
+    aufsichtsratspflicht (kt 2026 3 2) .nichtUeber300 (jahr 0) [{ t with inlaendischeKapitalgesellschaftOderGenossenschaft := false }] .nein = some .nein ∧
+    aufsichtsratspflicht (kt 2026 3 2) .nichtUeber300 (jahr 0) [{ t with monatsletzte := jahr 300 }] .nein = some .nein ∧
+    aufsichtsratspflicht (kt 2026 3 2) .nichtUeber300 (jahr 0) [{ t with anteil := 10001 }] .nein = none ∧
+    aufsichtsratspflicht (kt 2026 3 2) .nichtUeber300 (jahr 0) [{ t with einheitlichGeleitet := .ja }] .ja = none ∧ aufsichtsratspflicht (kt 2026 3 2) .nichtUeber300 (jahr 0) [{ t with einheitlichGeleitet := .offen }] .ja = some .nein := by
   decide
 
 /-- **§ 22 Abs 1 Z 2, OGH RS0120356:** Zwei geleitete Gesellschaften mit 160 und 150 Arbeitnehmern zählen zusammen. Die eigenen Arbeitnehmer kommen nicht dazu. -/
 theorem psg_aufsichtsrat_leitung :
     let a : Tochter := ⟨true, .ja, 0, 10000, jahr 160⟩
     let b : Tochter := ⟨true, .ja, 0, 10000, jahr 150⟩
-    aufsichtsratspflicht (jahr 0) [a, b] .nein = some .ja ∧ aufsichtsratspflicht (jahr 200) [a] .nein = some .nein ∧
-    aufsichtsratspflicht (jahr 0) [a, { b with einheitlichGeleitet := .offen }] .nein = some .offen ∧
-    aufsichtsratspflicht (jahr 0) [a, { b with einheitlichGeleitet := .nein }] .nein = some .nein ∧
+    aufsichtsratspflicht (kt 2026 3 2) .nichtUeber300 (jahr 0) [a, b] .nein = some .ja ∧ aufsichtsratspflicht (kt 2026 3 2) .nichtUeber300 (jahr 200) [a] .nein = some .nein ∧
+    aufsichtsratspflicht (kt 2026 3 2) .nichtUeber300 (jahr 0) [a, { b with einheitlichGeleitet := .offen }] .nein = some .offen ∧
+    aufsichtsratspflicht (kt 2026 3 2) .nichtUeber300 (jahr 0) [a, { b with einheitlichGeleitet := .nein }] .nein = some .nein ∧
     auskunftspflicht a true = some .besteht ∧ auskunftspflicht a false = some .nichtGeregelt ∧
     auskunftspflicht { a with einheitlichGeleitet := .nein } true = some .nichtGeregelt := by
   decide
@@ -324,15 +347,26 @@ theorem psg_aufsichtsrat_feststellung :
     giltAlsUeber300 2026 u 2028 = some true ∧ giltAlsUeber300 2026 u 2029 = some false := by
   decide
 
+/-- **§ 22 Abs 3 Satz 3:** Hat die letzte Feststellung mehr als 300 ergeben, bleibt die Pflicht, auch wenn es nur noch 200 sind. Ist die GmbH inzwischen ganz verkauft, ist
+    es offen. Vor dem 1. September 1993 gab es das Gesetz nicht. -/
+theorem psg_aufsichtsrat_drei_jahre :
+    let t : Tochter := ⟨true, .nein, 5001, 10000, jahr 200⟩
+    aufsichtsratspflicht (kt 2026 3 2) .nichtUeber300 (jahr 200) [] .nein = some .nein ∧ aufsichtsratspflicht (kt 2026 3 2) .eigeneUeber300 (jahr 200) [] .nein = some .ja ∧
+    aufsichtsratspflicht (kt 2026 3 2) .nichtUeber300 (jahr 0) [t] .nein = some .nein ∧ aufsichtsratspflicht (kt 2026 3 2) .konzernUeber300 (jahr 0) [t] .nein = some .ja ∧
+    aufsichtsratspflicht (kt 2026 3 2) .konzernUeber300 (jahr 0) [] .nein = some .offen ∧ aufsichtsratspflicht (kt 2026 3 2) .konzernUeber300 (jahr 0) [t] .ja = some .nein ∧
+    aufsichtsratspflicht (kt 1993 9 1) .nichtUeber300 (jahr 301) [] .nein = some .ja ∧ aufsichtsratspflicht (kt 1993 8 31) .nichtUeber300 (jahr 301) [] .nein = none := by
+  decide
+
 private def frei : Mitglied := ⟨true, false, .unabhaengig, 0⟩
 
 /-- **§ 23 Abs 1, Abs 2 Satz 1 und Abs 3:** Mindestens drei Menschen. Wer im Vorstand sitzt, einen Angehörigen dort hat oder schon zehn andere Mandate hat, darf nicht. -/
 theorem psg_aufsichtsrat_besetzung :
-    richtigBesetzt (kt 2026 3 2) [frei, frei, frei] = .ja ∧ richtigBesetzt (kt 2026 3 2) [frei, frei] = .nein ∧
-    richtigBesetzt (kt 2026 3 2) [frei, frei, { frei with natuerlichePerson := false }] = .nein ∧
-    richtigBesetzt (kt 2026 3 2) [frei, frei, { frei with selbstOderAngehoerigerInVorstandOderPruefer := true }] = .nein ∧
-    richtigBesetzt (kt 2026 3 2) [frei, frei, { frei with andereMandate := 9 }] = .ja ∧
-    richtigBesetzt (kt 2026 3 2) [frei, frei, { frei with andereMandate := 10 }] = .nein := by
+    richtigBesetzt (kt 2026 3 2) [frei, frei, frei] = some .ja ∧ richtigBesetzt (kt 2026 3 2) [frei, frei] = some .nein ∧
+    richtigBesetzt (kt 2026 3 2) [frei, frei, { frei with natuerlichePerson := false }] = some .nein ∧
+    richtigBesetzt (kt 2026 3 2) [frei, frei, { frei with selbstOderAngehoerigerInVorstandOderPruefer := true }] = some .nein ∧
+    richtigBesetzt (kt 2026 3 2) [frei, frei, { frei with andereMandate := 9 }] = some .ja ∧
+    richtigBesetzt (kt 2026 3 2) [frei, frei, { frei with andereMandate := 10 }] = some .nein ∧
+    richtigBesetzt (kt 1993 9 1) [frei, frei, frei] = some .ja ∧ richtigBesetzt (kt 1993 8 31) [frei, frei, frei] = none := by
   decide
 
 /-- **§ 23 Abs 2 Satz 2 und 3:** Drei Begünstigte von sechs gehen, zwei von drei nicht. Für Beauftragte gilt das seit 31. Dezember 2010. Ein Begünstigter und ein
@@ -340,16 +374,16 @@ theorem psg_aufsichtsrat_besetzung :
 theorem psg_aufsichtsrat_mehrheit :
     let b : Mitglied := { frei with lager := .begunstigterOderAngehoeriger }
     let a : Mitglied := { frei with lager := .beauftragter }
-    richtigBesetzt (kt 2026 3 2) [b, b, b, frei, frei, frei] = .ja ∧ richtigBesetzt (kt 2026 3 2) [b, b, frei] = .nein ∧
-    richtigBesetzt (kt 2010 12 31) [a, a, frei] = .nein ∧ richtigBesetzt (kt 2010 12 30) [a, a, frei] = .offen ∧
-    richtigBesetzt (kt 2026 3 2) [a, b, frei] = .offen ∧ richtigBesetzt (kt 2026 3 2) [a, frei, frei] = .ja := by
+    richtigBesetzt (kt 2026 3 2) [b, b, b, frei, frei, frei] = some .ja ∧ richtigBesetzt (kt 2026 3 2) [b, b, frei] = some .nein ∧
+    richtigBesetzt (kt 2010 12 31) [a, a, frei] = some .nein ∧ richtigBesetzt (kt 2010 12 30) [a, a, frei] = some .offen ∧
+    richtigBesetzt (kt 2026 3 2) [a, b, frei] = some .offen ∧ richtigBesetzt (kt 2026 3 2) [a, frei, frei] = some .ja := by
   decide
 
 /-- **§ 24 Abs 1 und 2:** Den ersten Aufsichtsrat bestellt der Stifter, die späteren das Gericht. Fällt die Pflicht weg, geht der Aufsichtsrat, außer die
     Stiftungserklärung sieht ihn vor. -/
 theorem psg_aufsichtsrat_bestellung :
     Besteller.stifter.kannBestellen true = .besteht ∧ Besteller.stiftungskurator.kannBestellen true = .besteht ∧
-    Besteller.gericht.kannBestellen true = .ausgeschlossen ∧ Besteller.gericht.kannBestellen false = .besteht ∧
+    Besteller.gericht.kannBestellen true = .nichtGeregelt ∧ Besteller.gericht.kannBestellen false = .besteht ∧
     Besteller.stifter.kannBestellen false = .ausgeschlossen ∧ Besteller.stiftungskurator.kannBestellen false = .ausgeschlossen ∧
     Besteller.andereStelle.kannBestellen true = .ausgeschlossen ∧ Besteller.andereStelle.kannBestellen false = .ausgeschlossen ∧
     gerichtMussAbberufen .nein false = .besteht ∧ gerichtMussAbberufen .nein true = .nichtGeregelt ∧ gerichtMussAbberufen .ja false = .nichtGeregelt ∧

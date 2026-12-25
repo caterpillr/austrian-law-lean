@@ -2,6 +2,7 @@ import AustrianLawLean.ABGB.Schadenersatz
 import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Amtshaftung (§§ 1, 2, 3, 6, 8, 9 AHG)
@@ -715,16 +716,16 @@ def klageVorFristablauf (aufforderung : Datum) (klage : Tag) : Option Bool :=
     else none
 
 /-- Erster Tag der Hemmung nach § 2 1. COVID-19-JuBG: der Tag seines Inkrafttretens (22. März 2020). -/
-def covidVon : Tag := tagNr 2020 3 22
+abbrev covidVon : Tag := AustrianLawLean.Grundlagen.HemmungFruehjahr2020.von
 
 /-- Letzter Tag der Hemmung nach § 2 1. COVID-19-JuBG: „bis zum Ablauf des 30. April 2020“. -/
-def covidBis : Tag := tagNr 2020 4 30
+abbrev covidBis : Tag := AustrianLawLean.Grundlagen.HemmungFruehjahr2020.bis
 
 /-- § 2 1. COVID-19-JuBG (`NOR40221458`): „Die Zeit vom Inkrafttreten dieses Bundesgesetzes bis zum Ablauf des 30. April 2020 wird in die Zeit, in der bei einem Gericht eine Klage oder ein Antrag
     zu erheben […] ist, nicht eingerechnet.“ Zahl der Tage, um die eine Frist mit dem Beginn `beginn` und dem rechnerischen Ende `ende` dadurch länger wird (Fortlaufhemmung, 1 Ob 87/23k):
     die Tage des Zeitraums nach `beginn`, wenn die Frist in ihn reicht. `guenstig` lässt dafür auch ein auf den nächsten Werktag verschobenes Ende genügen (Ende am 21. März 2020). -/
 def covidTage (r : Regel) (k : Fristkalender) (kf guenstig : Bool) (beginn ende : Nat) : Nat :=
-  if covidVon ≤ (if guenstig then r.verschiebe k kf ende else ende) then covidBis - max beginn (covidVon - 1) else 0
+  AustrianLawLean.Grundlagen.HemmungFruehjahr2020.tageMit r k kf guenstig beginn ende
 
 /-- § 6 Abs 1 Satz 3: Tag, bis zu dem die Aufforderung vom Tag `a` hemmt: Ende der drei Monate, bei einer die Hemmung beendenden Antwort (`beendet`) ihre Zustellung, falls sie früher liegt.
     `guenstig` rückt das Ende der drei Monate auf den nächsten Werktag (ob es rückt, ist nicht entschieden). -/
@@ -837,7 +838,7 @@ theorem hemmung_hoechstens_drei_monate (r : Regel) (k : Fristkalender) (kf b g :
 /-- Die Tage nach § 2 1. COVID-19-JuBG sind keine oder alle des Zeitraums nach dem Beginn. -/
 theorem covidTage_oder (r : Regel) (k : Fristkalender) (kf g : Bool) (beginn ende : Nat) :
     covidTage r k kf g beginn ende = 0 ∨ covidTage r k kf g beginn ende = covidBis - max beginn (covidVon - 1) := by
-  unfold covidTage
+  unfold covidTage AustrianLawLean.Grundlagen.HemmungFruehjahr2020.tageMit
   by_cases h : covidVon ≤ (if g then r.verschiebe k kf ende else ende)
   · exact Or.inr (ite_eq_left h)
   · exact Or.inl (ite_eq_right h)
@@ -849,7 +850,7 @@ theorem covidTage_mono (r : Regel) (k : Fristkalender) (kf g : Bool) {beginn beg
     cases g
     · exact he
     · exact verschiebeP_mono _ _ _ _ he
-  unfold covidTage
+  unfold covidTage AustrianLawLean.Grundlagen.HemmungFruehjahr2020.tageMit
   by_cases h : covidVon ≤ (if g then r.verschiebe k kf ende else ende)
   · rw [ite_eq_left h, ite_eq_left (Nat.le_trans h hx)]
     omega
@@ -859,7 +860,7 @@ theorem covidTage_mono (r : Regel) (k : Fristkalender) (kf g : Bool) {beginn beg
 /-- Die günstigere Zählung ergibt nie weniger Tage nach § 2 1. COVID-19-JuBG. -/
 theorem covidTage_guenstig (r : Regel) (k : Fristkalender) (kf : Bool) (beginn ende : Nat) :
     covidTage r k kf false beginn ende ≤ covidTage r k kf true beginn ende := by
-  unfold covidTage
+  unfold covidTage AustrianLawLean.Grundlagen.HemmungFruehjahr2020.tageMit
   by_cases h : covidVon ≤ ende
   · have h' : covidVon ≤ r.verschiebe k kf ende := Nat.le_trans h (verschiebe_nie_frueher r k kf ende)
     simp [h, h']
@@ -1093,7 +1094,7 @@ theorem zehnjahresschranke (v : Verjaehrung) (r : Regel) (k : Fristkalender) (kf
     endeUnter v 0 r k kf false b false g ≤ r.verschiebe k kf (plusJahre v.entstehung 10).toTag := by
   have hc : ∀ t, covidTage r k kf g v.entstehung.toTag t = 0 := fun t => by
     have h0 : covidBis - max v.entstehung.toTag (covidVon - 1) = 0 := Nat.sub_eq_zero_of_le (Nat.le_trans h (Nat.le_max_left _ _))
-    unfold covidTage
+    unfold covidTage AustrianLawLean.Grundlagen.HemmungFruehjahr2020.tageMit
     repeat' split
     all_goals first | exact h0 | rfl
   have hz : mitHemmung v r k kf b g v.entstehung.toTag ((plusJahre v.entstehung 10).toTag + 0) = (plusJahre v.entstehung 10).toTag := by
@@ -1112,7 +1113,7 @@ theorem zehnjahresschranke (v : Verjaehrung) (r : Regel) (k : Fristkalender) (kf
       Nat.le_trans (verschiebeP_le_add (r.frei k kf) maxVerschiebung 0) (Nat.le_of_eq (Nat.zero_add _))
     have hv' : ¬ covidVon ≤ r.verschiebe k kf 0 := fun h =>
       absurd (Nat.le_trans h h0) (by decide)
-    cases g <;> simp [covidTage, hv, hv']
+    cases g <;> simp [covidTage, AustrianLawLean.Grundlagen.HemmungFruehjahr2020.tageMit, hv, hv']
   unfold endeUnter
   apply verschiebeP_mono
   simp only [ha, hm, hcm, ite_self, Nat.add_zero, Nat.max_zero]

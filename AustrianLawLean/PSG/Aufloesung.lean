@@ -31,7 +31,7 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 35 bis 37 (Justiz
 
 ## Befunde
 
-* **Eine Gegenstimme verhindert die Auflösung** (`psg_einstimmig`), eine Enthaltung nicht. Dann bleibt der Weg zum Gericht.
+* **Eine Gegenstimme verhindert die Auflösung** (`psg_einstimmig`). Dann bleibt der Weg zum Gericht. Bei einer Enthaltung ist es offen.
 * **Eine Sanierung löst nicht auf** (`psg_aufloesungsgruende`): Das Gesetz nennt nur das Konkursverfahren.
 * **Ein Jahr Wartezeit ab einem einzigen Aufruf** (`psg_verteilung`): Bei der Aktiengesellschaft zählt der dritte Aufruf, hier gibt es nur einen.
 * **Nach einem Widerruf bekommt der Stifter alles zurück** (`psg_restvermoegen`), außer er hat es anders geregelt.
@@ -40,7 +40,8 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 35 bis 37 (Justiz
 
 * **§ 35 Abs 2 Z 3:** Die 100 Jahre zählen ab dem Entstehen, also ab der Eintragung. Am Jahrestag selbst ist es `offen`. Eine Verlängerung um mehr als 100 Jahre auf einmal ist unzulässig;
   ob sie wenigstens für 100 Jahre gilt, sagt das Gesetz nicht (`none`).
-* **§ 35 Abs 2:** Gezählt werden die gültig abgegebenen Stimmen; Enthaltungen zählen nicht (Erläuterungen).
+* **§ 35 Abs 2:** Ob alle Mitglieder zustimmen müssen oder nur alle, die abstimmen, sagt das Gesetz nicht, und die Erläuterungen widersprechen sich: Zu § 28 verlangen sie einen einstimmigen Beschluss
+  ‚aller Mitglieder‘, zu § 35 zählen sie Enthaltungen nicht mit. Enthält sich jemand oder fehlt er, ist das Ergebnis offen.
 * **§ 36 Abs 1:** Das Gesetz nennt das „Amtsblatt zur Wiener Zeitung“. Seit 1. Juli 2023 wird stattdessen auf der Plattform EVI veröffentlicht (§ 12 Abs 2 WZEVI-Gesetz, siehe `NO.Amtsantritt.kundmachungsort16`).
 * **§ 36 Abs 1:** Wer sich als Gläubiger zu spät meldet, verliert seine Forderung nicht; das sagt das Gesetz jedenfalls nirgends.
 * **§ 36 Abs 2:** § 213 AktG ist aus `AktG.Verteilung212` übernommen; dort ist er ab 1. August 2009 gerechnet, vorher `none`.
@@ -164,10 +165,13 @@ def Lage.aufloesungsgrund (l : Lage) (tag : KalenderTag) : Wertung :=
     * @key p35/abs2/satz1 -/
 def Lage.vorstandMussAufloesen (l : Lage) (tag : KalenderTag) : Ausgang := folgeWenn (l.aufloesungsgrund tag)
 
-/-- **§ 35 Abs 1 Z 4 und Abs 2:** Ist der Beschluss einstimmig? Es zählen nur Stimmen dafür und dagegen. `none` bei unmöglichen Zahlen.
+/-- **§ 35 Abs 1 Z 4 und Abs 2:** Ist der Beschluss einstimmig? Eine Gegenstimme genügt zum Nein. Haben nicht alle Mitglieder dafür gestimmt und keines dagegen, ist es
+    offen (siehe Auslegung). `none` bei unmöglichen Zahlen.
     * @key p35/abs1/z4
     * @key p35/abs2/satz1 -/
-def einstimmig (a : Organe.Abstimmung) : Option Bool := if a.moeglich then some (0 < a.dafuer && a.dagegen = 0) else none
+def einstimmig (a : Organe.Abstimmung) : Option Wertung :=
+  if !a.moeglich then none
+  else some (if a.dafuer = 0 || 0 < a.dagegen then .nein else if a.dafuer = a.mitglieder then .ja else .offen)
 
 /-! ## Das Gericht (§ 35 Abs 3 und 4) -/
 
@@ -327,10 +331,11 @@ theorem psg_hundert_jahre :
     hundertJahreVorbei (kt 1994 3 2) [100, 101] (kt 2194 3 1) = .nein ∧ hundertJahreVorbei (kt 1994 3 2) [100, 101] (kt 2194 3 3) = .offen := by
   decide +kernel
 
-/-- **§ 35 Abs 2:** Zwei dafür und eine Enthaltung genügen. Zwei dafür und eine dagegen genügen nicht, und nur Enthaltungen auch nicht. -/
+/-- **§ 35 Abs 2:** Stimmen alle drei dafür, ist der Beschluss einstimmig. Zwei dafür und eine dagegen genügen nicht, und nur Enthaltungen auch nicht. Bei
+    zwei dafür und einer Enthaltung ist es offen. -/
 theorem psg_einstimmig :
-    einstimmig ⟨3, 3, 0, 0⟩ = some true ∧ einstimmig ⟨3, 2, 0, 1⟩ = some true ∧ einstimmig ⟨3, 1, 0, 0⟩ = some true ∧ einstimmig ⟨3, 2, 1, 0⟩ = some false ∧
-    einstimmig ⟨3, 0, 0, 3⟩ = some false ∧ einstimmig ⟨3, 4, 0, 0⟩ = none := by
+    einstimmig ⟨3, 3, 0, 0⟩ = some .ja ∧ einstimmig ⟨3, 2, 0, 1⟩ = some .offen ∧ einstimmig ⟨3, 1, 0, 0⟩ = some .offen ∧ einstimmig ⟨1, 1, 0, 0⟩ = some .ja ∧
+    einstimmig ⟨3, 2, 1, 0⟩ = some .nein ∧ einstimmig ⟨3, 0, 0, 3⟩ = some .nein ∧ einstimmig ⟨3, 4, 0, 0⟩ = none := by
   decide
 
 /-- **§ 35 Abs 3 und 4:** Bleibt der Vorstand untätig, kann schon ein einziger Begünstigter zum Gericht gehen. Umgekehrt kann er eine grundlose Auflösung bekämpfen. -/
@@ -351,13 +356,15 @@ theorem psg_glaeubigeraufruf :
     aufrufErscheintIn (kt 2023 6 30) = .amtsblattZurWienerZeitung ∧ aufrufErscheintIn (kt 2023 7 1) = .evi ∧ aufrufErscheintIn (kt 1999 1 4) = .amtsblattZurWienerZeitung := by
   decide +kernel
 
-/-- **§ 36 Abs 2:** Nach dem Aufruf vom 3. März 2025 darf erst ab 4. März 2026 übertragen werden. Ist eine Schuld strittig, braucht es dazu eine Sicherheit. -/
+/-- **§ 36 Abs 2:** Nach dem Aufruf vom 3. März 2025 darf erst ab 4. März 2026 übertragen werden. Ist eine Schuld strittig, braucht es dazu eine Sicherheit.
+    Endet das Jahr am Karfreitag, ist der nächste Tag offen. -/
 theorem psg_verteilung :
     uebertragungErlaubt (some (kt 2025 3 3)) (kt 2026 3 3) .nein .nein false = some .ausgeschlossen ∧
     uebertragungErlaubt (some (kt 2025 3 3)) (kt 2026 3 4) .nein .nein false = some .nichtGeregelt ∧
     uebertragungErlaubt (some (kt 2025 3 3)) (kt 2026 3 4) .nein .ja false = some .ausgeschlossen ∧
     uebertragungErlaubt (some (kt 2025 3 3)) (kt 2026 3 4) .nein .ja true = some .nichtGeregelt ∧
     uebertragungErlaubt (some (kt 2025 3 3)) (kt 2026 3 4) .ja .nein false = some .ausgeschlossen ∧
+    uebertragungErlaubt (some (kt 2025 4 3)) (kt 2026 4 4) .nein .nein false = some .offen ∧
     uebertragungErlaubt none (kt 2026 3 4) .nein .nein true = some .ausgeschlossen := by
   decide +kernel
 

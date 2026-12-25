@@ -1,5 +1,6 @@
 import AustrianLawLean.EO.Anfechtungsfolgen447
 import AustrianLawLean.IO.AnfechtungKrise
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Wer anficht, was zurückzugeben ist und bis wann (§§ 37 bis 43 IO)
@@ -238,17 +239,20 @@ inductive Sanierungsplan where
   | versagt (am rechtskraft : Datum)
   deriving DecidableEq, Repr
 
-/-- § 43 Abs 2 Satz 1 und 2: Letzter Tag der Jahresfrist, gerechnet ab dem Tag `ab`, vor der Verschiebung auf einen Werktag, nach der kürzeren und der längeren Zählung der Hemmung (siehe Auslegung). `none`: Sie steht still.
+/-- § 43 Abs 2 Satz 1 und 2: Letzter Tag der Jahresfrist, gerechnet ab dem Tag `ab`, vor der Verschiebung auf einen Werktag, nach der kürzeren und der längeren Zählung der Hemmung (siehe Auslegung). `none`: Sie steht still. Im Frühjahr 2020 kommen die nicht eingerechneten Tage des § 2 1. COVID-19-JuBG dazu (OGH 17 Ob 5/23v rechnet die Fristenhemmung bei § 43 Abs 2 IO mit); überschneidet sich der Stillstand des Sanierungsplans damit, bleibt das untere Ende ohne sie.
+    * @key 20011087/p2/t1
     * @key p43/abs2/satz1
     * @key p43/abs2/satz2 -/
-def jahresfristEnde (ab : Datum) : Sanierungsplan → Option (Datum × Datum)
-  | .keiner => some (ab.plusMonate 12, ab.plusMonate 12)
-  | .angenommen d => if Datum.le d (ab.plusMonate 12) then none else some (ab.plusMonate 12, ab.plusMonate 12)
+def jahresfristEnde (ab : Datum) (s : Sanierungsplan) : Option (Datum × Datum) :=
+  let p := AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endenMonate argKalender ab (fun d => d.plusMonate 12)
+  match s with
+  | .keiner => some p
+  | .angenommen d => if Datum.le d p.1 then none else some p
   | .versagt d r =>
-    if Datum.le d (ab.plusMonate 12) then
-      let e := (ab.plusMonate 12).toTag + (r.toTag - d.toTag)
-      some (Datum.ofTag e, Datum.ofTag (e + 1))
-    else some (ab.plusMonate 12, ab.plusMonate 12)
+    if Datum.le d p.1 then
+      let q := if Datum.lt d ⟨2020, 5, 1⟩ && Datum.le ⟨2020, 3, 22⟩ r then (ab.plusMonate 12, p.2) else p
+      some (Datum.ofTag (q.1.toTag + (r.toTag - d.toTag)), Datum.ofTag (q.2.toTag + (r.toTag - d.toTag) + 1))
+    else some p
 
 /-- Hemmung vom 1. März bis 15. April 2027: 45 oder 46 Tage dazu. -/
 theorem io_anfechtungsfrist_ende :
@@ -273,7 +277,9 @@ def verschoben (ende : Datum) : Datum := Datum.ofTag (Regel.zivilrecht.ende argK
 /-- Wurde der Plan erst nach dem rechnerischen Ende der Jahresfrist angenommen, aber noch bevor der Tag vorbei war, auf den es rückt? -/
 def angenommenAmRand (ab : Datum) : Sanierungsplan → Bool
   | .keiner => false
-  | .angenommen d | .versagt d _ => Datum.lt (ab.plusMonate 12) d && Datum.le d (verschoben (ab.plusMonate 12))
+  | .angenommen d | .versagt d _ =>
+    let p := AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endenMonate argKalender ab (fun x => x.plusMonate 12)
+    Datum.lt p.1 d && Datum.le d (verschoben p.2)
 
 /-- § 43 Abs 2: Ist die Klage am Tag rechtzeitig, wenn die Frist ab `ab` läuft? `verlaengerbar`: Für das Verfahren gelten schon die Sätze 3 und 4. -/
 def rechtzeitigAb (ab tag : Datum) (s : Sanierungsplan) (v : Verlaengerung) (verlaengerbar : Bool) : Wertung :=
@@ -363,5 +369,21 @@ def nurInsolvenzgericht (verwalterOderNach189 eintrittInAnhaengigen : Bool) : Au
 /-- Neue Klage, Eintritt, Klage eines Absonderungsgläubigers. -/
 theorem io_anfechtung_zustaendigkeit : nurInsolvenzgericht true false = .besteht ∧ nurInsolvenzgericht true true = .nichtGeregelt ∧ nurInsolvenzgericht false false = .nichtGeregelt := by
   decide
+
+/-- Frühjahr 2020 (§ 2 1. COVID-19-JuBG): Bekanntmachung am 1. Juni 2019: die Jahresfrist endet rechnerisch am Pfingstmontag, 1. Juni 2020, mit den 40 Tagen am
+    11. Juli (Samstag), also am 13. Juli. Annahme des Plans zwischen dem rechnerischen und dem verlängerten Ende: die Frist steht still. -/
+theorem io_anfechtungsfrist_fruehjahr2020 :
+    rechtzeitig ⟨2019, 6, 1⟩ ⟨2020, 7, 13⟩ .keiner .keine .nein .klage = .ja ∧
+    rechtzeitig ⟨2019, 6, 1⟩ ⟨2020, 7, 14⟩ .keiner .keine .nein .klage = .nein ∧
+    jahresfristEnde ⟨2019, 6, 1⟩ (.angenommen ⟨2020, 6, 15⟩) = none ∧
+    jahresfristEnde ⟨2019, 6, 1⟩ .keiner = some (⟨2020, 7, 11⟩, ⟨2020, 7, 11⟩) := by decide +kernel
+
+/-- Zehn Tage Stillstand durch einen versagten Plan: Fällt er in das Frühjahr 2020, bleibt das untere Ende ohne die Verlängerung (Ränder: Vorschlag vor dem 1. Mai,
+    Rechtskraft der Versagung ab dem 22. März). -/
+example :
+    jahresfristEnde ⟨2019, 6, 1⟩ (.versagt ⟨2020, 4, 30⟩ ⟨2020, 5, 10⟩) = some (⟨2020, 6, 11⟩, ⟨2020, 7, 22⟩) ∧
+    jahresfristEnde ⟨2019, 6, 1⟩ (.versagt ⟨2020, 5, 1⟩ ⟨2020, 5, 11⟩) = some (⟨2020, 7, 21⟩, ⟨2020, 7, 22⟩) ∧
+    jahresfristEnde ⟨2019, 6, 1⟩ (.versagt ⟨2020, 3, 12⟩ ⟨2020, 3, 22⟩) = some (⟨2020, 6, 11⟩, ⟨2020, 7, 22⟩) ∧
+    jahresfristEnde ⟨2019, 6, 1⟩ (.versagt ⟨2020, 3, 11⟩ ⟨2020, 3, 21⟩) = some (⟨2020, 7, 21⟩, ⟨2020, 7, 22⟩) := by decide +kernel
 
 end AustrianLawLean.IO.Anfechtungsanspruch

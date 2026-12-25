@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.MaterielleFrist
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Scheidung: Verschulden, Zerrüttung, Einvernehmen (§§ 49, 55, 55a, 57, 60 EheG)
@@ -266,25 +267,44 @@ def sechsMonateEnde57 (kenntnis : Datum) (stillstandTage : Nat) (aufforderung : 
 /-- § 57 Abs 2 EheG mit § 902 Abs 2 ABGB: Das rechnerische Ende der zehn Jahre seit dem Eintritt des Scheidungsgrundes. -/
 def zehnJahreEnde57 (eintritt : Datum) : Datum := eintritt.plusJahre 10
 
+/-- **§ 57 Abs 1 EheG mit § 2 1. COVID-19-JuBG:** die beiden rechnerischen letzten Tage der sechs Monate (ab Kenntnis oder ab der Aufforderung) mit den nicht
+    eingerechneten Tagen. Sind Stillstandstage angegeben, können sie sich mit diesen Tagen überschneiden; dann bleibt das untere Ende ohne die Verlängerung. -/
+def sechsMonatsEnden57 (k : Fristkalender) (kenntnis : Datum) (stillstandTage : Nat) (aufforderung : Option Datum) : Datum × Datum :=
+  let s := sechsMonateEnde57 kenntnis stillstandTage aufforderung
+  let p := AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endenMonate k (aufforderung.getD kenntnis)
+    (fun d => sechsMonateEnde57 d stillstandTage (aufforderung.map (fun _ => d)))
+  if stillstandTage > 0 && aufforderung.isNone then (s, p.2) else p
+
+/-- **§ 57 Abs 2 EheG mit § 2 1. COVID-19-JuBG:** die beiden rechnerischen letzten Tage der zehn Jahre. Ob § 2 eine Zehnjahresfrist hemmt, ließ OGH 4 Ob 199/22a
+    Rz 22 offen, darum ohne und mit den nicht eingerechneten Tagen. -/
+def zehnJahresEnden57 (k : Fristkalender) (eintritt : Datum) : Datum × Datum :=
+  (zehnJahreEnde57 eintritt, (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.enden k eintritt (zehnJahreEnde57 eintritt)).2)
+
 /-- **§ 57 EheG mit §§ 902, 903 ABGB:** Ist die Verschuldensklage, am Tag `klage` bei Gericht eingelangt, noch zulässig? Sie muss
     in der Sechsmonatsfrist (Abs 1) und in den zehn Jahren (Abs 2) liegen. Fällt ein Ende auf einen Samstag, Sonntag oder
     Feiertag, genügt der nächste Werktag; am Karfreitag ist das `offen` (`Grundlagen.MaterielleFrist.inFrist`, dort auch zu
     einem Ende vor 2000). `hemmungBehauptet`: Wird behauptet, dass die Sechsmonatsfrist durch einen unabwendbaren Zufall gehemmt war
     oder mangels gesetzlichen Vertreters später endet (Abs 4 mit § 40 Abs 3 und 4)? Dann ist nach ihrem Ende `offen`, was sonst
-    `nein` wäre. Für die zehn Jahre gilt Abs 4 nicht. -/
+    `nein` wäre. Für die zehn Jahre gilt Abs 4 nicht. Im Frühjahr 2020 zählen die Tage nach § 2 1. COVID-19-JuBG nicht mit (`sechsMonatsEnden57`, `zehnJahresEnden57`). -/
 def verschuldensklageZulaessig (k : Fristkalender) (kenntnis : Datum) (stillstandTage : Nat) (aufforderung : Option Datum)
     (eintritt klage : Datum) (hemmungBehauptet : Bool) : Wertung :=
-  Wertung.und (inFristMitHemmung k (sechsMonateEnde57 kenntnis stillstandTage aufforderung) klage hemmungBehauptet)
-    (inFrist k (zehnJahreEnde57 eintritt) klage)
+  Wertung.und
+    (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.beideEnden (sechsMonatsEnden57 k kenntnis stillstandTage aufforderung)
+      (fun e => inFristMitHemmung k e klage hemmungBehauptet))
+    (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.beideEnden (zehnJahresEnden57 k eintritt) (fun e => inFrist k e klage))
 
 /-- Befund (§ 57 Abs 2): Nach zehn Jahren (und einer Verschiebung an einem freien Tag) ist die Verschuldensklage nie zulässig, wie
-    lange die häusliche Gemeinschaft auch aufgehoben war, ob aufgefordert wurde und ob eine Hemmung behauptet ist. -/
+    lange die häusliche Gemeinschaft auch aufgehoben war, ob aufgefordert wurde und ob eine Hemmung behauptet ist. `hc`: Die zehn Jahre reichen nicht in das Frühjahr 2020. -/
 theorem verschuldensklage_nach_zehn_jahren_nie (k : Fristkalender) (n : Datum) (s : Nat) (a : Option Datum) (e t : Datum) (b : Bool)
     (h2000 : 2000 ≤ (zehnJahreEnde57 e).jahr) (hr : Datum.lt (zehnJahreEnde57 e) t = true)
-    (hs : (Regel.zivilrecht.ende k (zehnJahreEnde57 e).toTag).spaet < t.toTag) :
+    (hs : (Regel.zivilrecht.ende k (zehnJahreEnde57 e).toTag).spaet < t.toTag)
+    (hc : zehnJahresEnden57 k e = (zehnJahreEnde57 e, zehnJahreEnde57 e)) :
     verschuldensklageZulaessig k n s a e t b = .nein := by
-  rw [verschuldensklageZulaessig, nach_verschiebung_abgelaufen k _ t h2000 hr hs]
-  cases inFristMitHemmung k (sechsMonateEnde57 n s a) t b <;> rfl
+  have h : AustrianLawLean.Grundlagen.HemmungFruehjahr2020.beideEnden (zehnJahresEnden57 k e) (fun x => inFrist k x t) = .nein := by
+    rw [hc]
+    simp [AustrianLawLean.Grundlagen.HemmungFruehjahr2020.beideEnden, nach_verschiebung_abgelaufen k _ t h2000 hr hs]
+  rw [verschuldensklageZulaessig, h]
+  cases AustrianLawLean.Grundlagen.HemmungFruehjahr2020.beideEnden (sechsMonatsEnden57 k n s a) (fun x => inFristMitHemmung k x t b) <;> rfl
 
 /-- Beispiele zum rechnerischen Ende: Kenntnis am 10. Jänner 2027, Ende am 10. Juli; 40 Tage aufgehobene Gemeinschaft schieben es
     auf den 19. August; nach einer Aufforderung am 1. Februar 2028 ist es der 1. August 2028. -/
@@ -308,13 +328,15 @@ theorem sechsmonatsfrist_beispiele :
   decide +kernel
 
 /-- Beispiele zu den zehn Jahren (die Sechsmonatsfrist ruht 400 Tage). Eintritt am 5. Mai 2017, Ende am Mittwoch, 5. Mai 2027: an
-    diesem Tag `ja`, am 7. Mai `nein`. Eintritt am 9. Mai 2017, Ende am Sonntag, 9. Mai 2027: am Montag `ja`, am Dienstag `nein`, auch
-    mit behaupteter Hemmung. Vor 2000: Kenntnis am 1. Juli 1998, Ende am 1. Jänner 1999, am 5. Jänner `offen`, am 6. `nein`. -/
+    diesem Tag `ja`; die zehn Jahre reichen über das Frühjahr 2020, darum ist der 7. Mai `offen` und erst nach den 40 Tagen (15. Juni) `nein`. Eintritt am
+    9. Mai 2017, Ende am Sonntag, 9. Mai 2027: am Montag `ja`, am Dienstag `offen`, am 19. Juni `nein`. Vor 2000: Kenntnis am 1. Juli 1998, Ende am 1. Jänner 1999, am 5. Jänner `offen`, am 6. `nein`. -/
 theorem zehn_jahre_und_vor_2000_beispiele :
     verschuldensklageZulaessig (argKalender .offen) ⟨2027, 1, 10⟩ 400 none ⟨2017, 5, 5⟩ ⟨2027, 5, 5⟩ false = .ja ∧
-    verschuldensklageZulaessig (argKalender .offen) ⟨2027, 1, 10⟩ 400 none ⟨2017, 5, 5⟩ ⟨2027, 5, 7⟩ false = .nein ∧
+    verschuldensklageZulaessig (argKalender .offen) ⟨2027, 1, 10⟩ 400 none ⟨2017, 5, 5⟩ ⟨2027, 5, 7⟩ false = .offen ∧
+    verschuldensklageZulaessig (argKalender .offen) ⟨2027, 1, 10⟩ 400 none ⟨2017, 5, 5⟩ ⟨2027, 6, 15⟩ false = .nein ∧
     verschuldensklageZulaessig (argKalender .offen) ⟨2027, 1, 10⟩ 400 none ⟨2017, 5, 9⟩ ⟨2027, 5, 10⟩ false = .ja ∧
-    verschuldensklageZulaessig (argKalender .offen) ⟨2027, 1, 10⟩ 400 none ⟨2017, 5, 9⟩ ⟨2027, 5, 11⟩ true = .nein ∧
+    verschuldensklageZulaessig (argKalender .offen) ⟨2027, 1, 10⟩ 400 none ⟨2017, 5, 9⟩ ⟨2027, 5, 11⟩ true = .offen ∧
+    verschuldensklageZulaessig (argKalender .offen) ⟨2027, 1, 10⟩ 400 none ⟨2017, 5, 9⟩ ⟨2027, 6, 19⟩ true = .nein ∧
     verschuldensklageZulaessig (argKalender .offen) ⟨1998, 7, 1⟩ 0 none ⟨1998, 6, 1⟩ ⟨1999, 1, 5⟩ false = .offen ∧
     verschuldensklageZulaessig (argKalender .offen) ⟨1998, 7, 1⟩ 0 none ⟨1998, 6, 1⟩ ⟨1999, 1, 6⟩ false = .nein := by
   decide +kernel
@@ -350,5 +372,18 @@ example :
     schuldausspruch true (some true) = .beklagterUeberwiegt ∧
     schuldausspruch true (some false) = .klaegerUeberwiegt := by
   decide
+
+/-- Frühjahr 2020: Kenntnis am 1. Oktober 2019: die sechs Monate enden rechnerisch am 1. April 2020, mit den 40 Tagen am 11. Mai. Zehnjahresgrenze ab dem
+    1. April 2010: rechnerisch 1. April 2020, ob sie gehemmt wird, ist offen. -/
+theorem verschuldensklage_fruehjahr2020 :
+    verschuldensklageZulaessig (argKalender .offen) ⟨2019, 10, 1⟩ 0 none ⟨2019, 9, 1⟩ ⟨2020, 5, 11⟩ false = .ja ∧
+    verschuldensklageZulaessig (argKalender .offen) ⟨2019, 10, 1⟩ 0 none ⟨2019, 9, 1⟩ ⟨2020, 5, 12⟩ false = .nein ∧
+    verschuldensklageZulaessig (argKalender .offen) ⟨2019, 12, 1⟩ 0 none ⟨2010, 4, 1⟩ ⟨2020, 4, 1⟩ false = .ja ∧
+    verschuldensklageZulaessig (argKalender .offen) ⟨2019, 12, 1⟩ 0 none ⟨2010, 4, 1⟩ ⟨2020, 4, 2⟩ false = .offen ∧
+    verschuldensklageZulaessig (argKalender .offen) ⟨2019, 12, 1⟩ 0 none ⟨2010, 4, 1⟩ ⟨2020, 5, 12⟩ false = .nein := by decide +kernel
+
+/-- Schon ein Stillstandstag genügt, dass er sich mit dem Frühjahr 2020 überschneiden kann: dann `offen`. -/
+example :
+    verschuldensklageZulaessig (argKalender .offen) ⟨2019, 10, 1⟩ 1 none ⟨2019, 9, 1⟩ ⟨2020, 5, 1⟩ false = .offen := by decide +kernel
 
 end AustrianLawLean.EheG.Scheidung

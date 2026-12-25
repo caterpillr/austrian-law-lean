@@ -158,7 +158,7 @@ def antragstellerHaften (antragUnbegruendet : Bool) (v : Verschulden) (schadenDa
 
 /-- **§ 31 Abs 4 mit § 20 Abs 2 und 3:** Kann diese Person Sonderprüfer werden? Es gilt dasselbe wie für den Stiftungsprüfer.
     * @key p31/abs4/satz1 -/
-def alsSonderprueferBestellbar (k : Stiftungspruefer.Kandidat) (konzernMitAktiengesellschaft : Bool) (tag : KalenderTag) : Wertung :=
+def alsSonderprueferBestellbar (k : Stiftungspruefer.Kandidat) (konzernMitAktiengesellschaft : Bool) (tag : KalenderTag) : Option Wertung :=
   k.bestellbar konzernMitAktiengesellschaft tag
 
 /-- **§ 31 Abs 4 mit § 21 Abs 2 und § 272 UGB:** Muss der Sonderprüfer schweigen? Wie der Stiftungsprüfer.
@@ -221,9 +221,9 @@ theorem psg_sonderpruefung_haftung :
 /-- **§ 31 Abs 3 bis 5:** Sicherheit und Kosten nur auf Antrag. Sonderprüfer muss jemand vom Fach und unabhängig sein. Bestätigt sich der Verdacht, muss das Gericht handeln. -/
 theorem psg_sonderpruefung_ablauf :
     sicherheitMoeglich true = .besteht ∧ sicherheitMoeglich false = .nichtGeregelt ∧ moeglicheKostenentscheidung true = [.antragsteller, .privatstiftung, .aufgeteilt] ∧
-    moeglicheKostenentscheidung false = [] ∧ alsSonderprueferBestellbar Stiftungspruefer.unabhaengig false (kt 2026 3 2) = .ja ∧
-    alsSonderprueferBestellbar { Stiftungspruefer.unabhaengig with stellungen := [(.begunstigter, none)] } false (kt 2026 3 2) = .nein ∧
-    alsSonderprueferBestellbar { Stiftungspruefer.unabhaengig with beruf := .buchpruefer } true (kt 2026 3 2) = .nein ∧
+    moeglicheKostenentscheidung false = [] ∧ alsSonderprueferBestellbar Stiftungspruefer.unabhaengig false (kt 2026 3 2) = some .ja ∧
+    alsSonderprueferBestellbar { Stiftungspruefer.unabhaengig with stellungen := [(.begunstigter, none)] } false (kt 2026 3 2) = some .nein ∧
+    alsSonderprueferBestellbar { Stiftungspruefer.unabhaengig with beruf := .buchpruefer } true (kt 2026 3 2) = some .nein ∧
     sonderprueferMussSchweigen .anderesStiftungsorgan = .ausgeschlossen ∧ sonderprueferMussSchweigen .aussenstehender = .besteht ∧
     auskunftsrechtDesSonderpruefers .einsicht .nein = some .ja ∧ auskunftsrechtDesSonderpruefers .aufklaerung .offen = some .offen ∧
     abschluss true = [.feststellung, .massnahmen] ∧ abschluss false = [.feststellung] := by

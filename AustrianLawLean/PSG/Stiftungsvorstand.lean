@@ -8,7 +8,7 @@ import AustrianLawLean.ZPO.UebergangRegel
 Fassung: RIS, Privatstiftungsgesetz (Gesetzesnummer `10003154`), geltende Fassung am 25. Dezember 2026, CC BY 4.0. § 15 (`NOR40124537`), § 16 (`NOR12037022`), § 17 (`NOR12037023`), § 19 (`NOR12037025`), dazu § 9 Abs 2 Z 11 (`NOR12037015`).
 
 * **Mindestens drei Personen,** zwei davon müssen in der EU oder im EWR leben.
-* **Begünstigte dürfen nicht hinein,** auch ihre nahen Angehörigen nicht und niemand, der in ihrem Auftrag im Vorstand sitzt. Der Stifter darf, wenn er nicht selbst begünstigt ist.
+* **Begünstigte dürfen nicht hinein,** auch ihre nahen Angehörigen nicht und niemand, der in ihrem Auftrag im Vorstand sitzt. Der Stifter darf, wenn er weder begünstigt noch naher Angehöriger oder Beauftragter eines Begünstigten ist.
 * **Unterschreiben müssen alle gemeinsam,** wenn die Stiftungserklärung nichts anderes sagt.
 * **Geschäfte mit sich selbst:** Will ein Mitglied mit der Privatstiftung einen Vertrag schließen, müssen alle anderen und das Gericht zustimmen, solange es keinen Aufsichtsrat gibt.
 * **Bezahlung:** Regelt die Stiftungserklärung sie nicht, bestimmt das Gericht die Höhe.
@@ -25,9 +25,10 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 15 bis 19 (Justiz
 * **OGH RS0131522 und RS0131523:** § 17 Abs 5 gilt auch für eine Gesellschaft, die einem Mitglied allein gehört und die es allein führt. Erst müssen die anderen Mitglieder zustimmen, dann das Gericht.
 * **OGH 6 Ob 135/12i:** Er gilt nicht für Verträge einer Tochter-GmbH mit Angehörigen eines Mitglieds.
 * **OGH 6 Ob 35/18t und RS0131960:** Für die Vergütung und eine Haftpflichtversicherung des Vorstands gilt § 19, nicht § 17 Abs 5.
-* **OGH RS0128828 und RS0128829:** Vor der Entscheidung des Gerichts besteht »kein Anspruch auf die Auszahlung einer Vergütung«. Auch ehemalige Mitglieder dürfen den Antrag stellen.
+* **OGH RS0128828:** Vor der Entscheidung des Gerichts besteht »kein Anspruch auf die Auszahlung einer Vergütung«.
+* **OGH RS0128829:** Auch ehemalige Mitglieder dürfen den Antrag stellen.
 * **OGH RS0112927:** Gibt die Stiftungserklärung einen konkreten Rahmen vor, entscheidet das Gericht nicht.
-* **OGH RS0132609:** Jedes Mitglied kann eine Sitzung über grundlegende Angelegenheiten verlangen.
+* **OGH RS0132609:** Jedes Mitglied kann eine Sitzung über grundlegende Angelegenheiten verlangen. Umgesetzt in `kannSitzungVerlangen`.
 
 **Materialien** (Auslegungshilfe): ErläutRV 1132 BlgNR XVIII. GP zu §§ 15 bis 17, ErläutRV 981 BlgNR XXIV. GP zu Art. 28.
 
@@ -36,7 +37,7 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 15 bis 19 (Justiz
 * **Der Cousin darf, der Neffe nicht** (`psg_vorstand_angehoerige`): Die Grenze ist der dritte Grad in der Seitenlinie.
 * **Lebensgefährten waren zuerst nur halb erfasst** (`psg_vorstand_lebensgefaehrte`): Vom 1. Jänner bis 30. Dezember 2010 war die Lebensgefährtin einer Person ausgeschlossen, die an einer begünstigten Gesellschaft beteiligt war, nicht aber die des Begünstigten selbst. Die Erläuterungen nennen das ein ‚Redaktionsversehen‘.
 * **Wer beide Genehmigungen in der falschen Reihenfolge holt, hat keine** (`psg_geschaeft_mit_mitglied`).
-* **Zwei von drei Mitgliedern können einberufen, eines nur in wichtigen Fällen** (`psg_einberufung`).
+* **Zwei von drei Mitgliedern können einberufen, eines kann in wichtigen Fällen eine Sitzung verlangen** (`psg_einberufung`).
 
 ## Auslegung
 
@@ -44,6 +45,8 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 15 bis 19 (Justiz
 * **§ 15 Abs 3a:** Die Regel gilt seit 31. Dezember 2010. Für die Zeit davor bleibt offen, ob Beauftragte ausgeschlossen waren.
 * **§ 15 Abs 5:** Die Musterzeichnung ist hier nur bei neuen Mitgliedern verlangt.
 * **§ 17 Abs 2 Satz 2:** Gerechnet ist, was nach Abzug der Schulden übrig bleibt. Eine Leistung kann Gläubiger auch sonst schädigen, etwa wenn danach das Geld auf dem Konto fehlt; das ist eine Wertung.
+* **§ 9 Abs 2 Z 11, Mindeststand:** Gerechnet ist, dass er zusätzlich zu den Schulden übrig bleiben muss. Eine Stiftungserklärung kann ihn auch anders messen, etwa am Vermögen vor Abzug der Schulden; dann darf mehr ausgeschüttet werden.
+* **§ 17 Abs 4:** Ob ein einzelnes Mitglied die Sitzung über Grundlegendes selbst einberufen darf oder nur verlangen kann, dass sie einberufen wird, ist nach RS0132609 offen.
 * **§ 17 Abs 3:** Fehlt ein vorgeschriebenes Mitglied und müssen alle gemeinsam handeln, ist offen, ob die Übrigen genügen.
 
 ## Zeitlicher Bereich
@@ -170,13 +173,13 @@ inductive Besteller where
   deriving DecidableEq, Repr
 
 /-- **§ 15 Abs 4:** Kann er den Vorstand bestellen? Den ersten nur der Stifter oder der Stiftungskurator. Später kommt es auf die Stiftungserklärung an
-    (§ 9 Abs 2 Z 1).
+    (§ 9 Abs 2 Z 1); den Kurator nennt § 15 Abs 4 dafür nicht. Fehlt ein Mitglied, bestellt es das Gericht (§ 27 Abs 1).
     * @key p15/abs4 -/
 def Besteller.kannBestellen (b : Besteller) (ersterVorstand stiftungserklaerungSiehtEsVor : Bool) : Ausgang :=
   match b, ersterVorstand with
   | .andereStelle, true => .ausgeschlossen
   | _, true => .besteht
-  | .stiftungskurator, false => .ausgeschlossen
+  | .stiftungskurator, false => .nichtGeregelt
   | _, false => if stiftungserklaerungSiehtEsVor then .besteht else .nichtGeregelt
 
 /-- **OGH RS0126677:** Ist die Dauer der Bestellung unbedenklich? Ab drei Jahren und ohne Befristung ja. Darunter ist es offen, weil der OGH nur von einem
@@ -210,22 +213,22 @@ def beilagen : Aenderung → List Beilage
 
 /-! ## Zuwendungen und Gläubiger (§ 17 Abs 2 Satz 2) -/
 
-/-- **§ 17 Abs 2 Satz 2, § 9 Abs 2 Z 11:** Wie viel kann die Privatstiftung an Begünstigte höchstens ausschütten (Cent)? Das Vermögen abzüglich der
-    Schulden und eines Mindeststands, den die Stiftungserklärung festlegt (sonst 0).
+/-- **§ 17 Abs 2 Satz 2, § 9 Abs 2 Z 11:** Wie viel kann die Privatstiftung an Begünstigte ausschütten, ohne dass Schulden oder der Mindeststand ungedeckt
+    bleiben (Cent)? Lesart: Der Mindeststand der Stiftungserklärung (sonst 0) muss zusätzlich zu den Schulden übrig bleiben.
     * @key p17/abs2/satz2
     * @key p9/abs2/z11 -/
 def hoechsteZuwendung (vermoegen schulden mindeststand : Nat) : Nat := vermoegen - schulden - mindeststand
 
-/-- **§ 17 Abs 2 Satz 2:** Darf der Vorstand so viel ausschütten? Über dem Höchstbetrag nie. Sonst kommt es darauf an, ob die Leistung Gläubiger auf andere
-    Weise schädigt.
+/-- **§ 17 Abs 2 Satz 2:** Steht der Schutz der Gläubiger und des Mindeststands dieser Auszahlung nicht entgegen? Über dem Höchstbetrag schon. Sonst kommt es darauf
+    an, ob die Leistung Gläubiger auf andere Weise schädigt. Ob sie dem Stiftungszweck und der Stiftungserklärung entspricht, ist hier nicht geprüft.
     * @key p17/abs2/satz2 -/
-def zuwendungErlaubt (betrag vermoegen schulden mindeststand : Nat) (schaedigtGlaeubigerSonst : Wertung) : Wertung :=
+def glaeubigerschutzGewahrt (betrag vermoegen schulden mindeststand : Nat) (schaedigtGlaeubigerSonst : Wertung) : Wertung :=
   und (ofBool (decide (betrag ≤ hoechsteZuwendung vermoegen schulden mindeststand))) (nicht schaedigtGlaeubigerSonst)
 
 /-! ## Vertretung (§ 16, § 17 Abs 3) -/
 
 /-- **§ 16:** Ist richtig gezeichnet? Name der Privatstiftung und Unterschrift. Zur gleichen Regel der GmbH sagt der OGH, sie sei »nur eine
-    Ordnungsvorschrift« (RS0014561); ein Fehler macht das Geschäft also nicht unwirksam.
+    Ordnungsvorschrift« (RS0014561). Überträgt man das auf § 16, macht ein Fehler das Geschäft nicht unwirksam; das ist eine Analogie.
     * @key p16/t1 -/
 def richtigGezeichnet (nameDerPrivatstiftung unterschrift : Bool) : Bool := nameDerPrivatstiftung && unterschrift
 
@@ -262,14 +265,17 @@ inductive Einberufender where
   | mitglieder (anzahl : Nat)
   deriving DecidableEq, Repr
 
-/-- **§ 17 Abs 4 mit OGH RS0132609:** Kann er die Sitzung einberufen? Vorsitz, Stellvertretung oder zwei Drittel der Mitglieder, in angemessener Frist. Weniger
-    Mitglieder können es bei grundlegenden Angelegenheiten.
+/-- **§ 17 Abs 4 mit OGH RS0132609:** Kann er die Sitzung einberufen? Vorsitz, Stellvertretung oder zwei Drittel der Mitglieder, in angemessener Frist. Ob
+    weniger Mitglieder bei grundlegenden Angelegenheiten selbst einberufen dürfen, ist offen (siehe `kannSitzungVerlangen`).
     * @key p17/abs4 -/
 def Einberufender.kannEinberufen (e : Einberufender) (mitglieder : Nat) (angemesseneFrist grundlegend : Wertung) : Option Ausgang :=
   let befugt : Option Wertung := match e with
     | .vorsitzender | .stellvertreter => some .ja
-    | .mitglieder n => if n = 0 ∨ mitglieder < n then none else some (if 2 * mitglieder ≤ 3 * n then .ja else grundlegend)
+    | .mitglieder n => if n = 0 ∨ mitglieder < n then none else some (if 2 * mitglieder ≤ 3 * n then .ja else if grundlegend = .nein then .nein else .offen)
   befugt.map fun b => folgeWenn (und b angemesseneFrist)
+
+/-- **OGH RS0132609:** Kann ein einzelnes Mitglied eine Sitzung verlangen? Ja, um grundlegende Angelegenheiten zu besprechen und zu entscheiden. -/
+def kannSitzungVerlangen (grundlegend : Wertung) : Ausgang := folgeWenn grundlegend
 
 /-! ## Geschäfte mit einem Mitglied (§ 17 Abs 5) -/
 
@@ -407,7 +413,7 @@ theorem psg_vorstand_bestellung :
     Besteller.stifter.kannBestellen true false = .besteht ∧ Besteller.stiftungskurator.kannBestellen true false = .besteht ∧
     Besteller.andereStelle.kannBestellen true true = .ausgeschlossen ∧ Besteller.andereStelle.kannBestellen false true = .besteht ∧
     Besteller.stifter.kannBestellen false true = .besteht ∧ Besteller.stifter.kannBestellen false false = .nichtGeregelt ∧
-    Besteller.stiftungskurator.kannBestellen false true = .ausgeschlossen ∧
+    Besteller.stiftungskurator.kannBestellen false true = .nichtGeregelt ∧
     bestelldauerUnbedenklich (some 36) = .ja ∧ bestelldauerUnbedenklich (some 35) = .offen ∧ bestelldauerUnbedenklich none = .ja ∧
     beilagen .neuesMitglied = [.nachweis, .musterzeichnung] ∧ beilagen .ausscheiden = [.nachweis] ∧ beilagen .andereVertretungsbefugnis = [.nachweis] := by
   decide
@@ -415,9 +421,9 @@ theorem psg_vorstand_bestellung :
 /-- **§ 17 Abs 2 Satz 2:** Bei 500 000 Euro Vermögen, 200 000 Euro Schulden und 100 000 Euro Mindeststand sind höchstens 200 000 Euro möglich. Bei mehr Schulden als
     Vermögen nichts. -/
 theorem psg_zuwendung_grenze :
-    hoechsteZuwendung 50000000 20000000 10000000 = 20000000 ∧ zuwendungErlaubt 20000000 50000000 20000000 10000000 .nein = .ja ∧
-    zuwendungErlaubt 20000001 50000000 20000000 10000000 .nein = .nein ∧ zuwendungErlaubt 20000000 50000000 20000000 10000000 .ja = .nein ∧
-    zuwendungErlaubt 20000000 50000000 20000000 10000000 .offen = .offen ∧ zuwendungErlaubt 1 10000000 20000000 0 .nein = .nein := by
+    hoechsteZuwendung 50000000 20000000 10000000 = 20000000 ∧ glaeubigerschutzGewahrt 20000000 50000000 20000000 10000000 .nein = .ja ∧
+    glaeubigerschutzGewahrt 20000001 50000000 20000000 10000000 .nein = .nein ∧ glaeubigerschutzGewahrt 20000000 50000000 20000000 10000000 .ja = .nein ∧
+    glaeubigerschutzGewahrt 20000000 50000000 20000000 10000000 .offen = .offen ∧ glaeubigerschutzGewahrt 1 10000000 20000000 0 .nein = .nein := by
   decide
 
 /-- **§ 16, § 17 Abs 3, OGH RS0132490:** Ohne Regel müssen alle drei unterschreiben. Genügen zwei, können sie auch handeln, wenn der dritte Platz leer ist. Eine
@@ -431,10 +437,13 @@ theorem psg_vertretung :
     richtigGezeichnet true true = true ∧ richtigGezeichnet false true = false ∧ richtigGezeichnet true false = false := by
   decide
 
-/-- **§ 17 Abs 4, OGH RS0132609:** Zwei von drei Mitgliedern reichen, zwei von vier nicht. Einer allein kann es nur bei Grundlegendem. -/
+/-- **§ 17 Abs 4, OGH RS0132609:** Zwei von drei Mitgliedern reichen, zwei von vier nicht. Bei Grundlegendem kann auch einer allein eine Sitzung
+    verlangen; ob er sie selbst einberufen darf, ist offen. -/
 theorem psg_einberufung :
     (Einberufender.mitglieder 2).kannEinberufen 3 .ja .nein = some .besteht ∧ (Einberufender.mitglieder 2).kannEinberufen 4 .ja .nein = some .nichtGeregelt ∧
-    (Einberufender.mitglieder 3).kannEinberufen 4 .ja .nein = some .besteht ∧ (Einberufender.mitglieder 1).kannEinberufen 3 .ja .ja = some .besteht ∧
+    (Einberufender.mitglieder 3).kannEinberufen 4 .ja .nein = some .besteht ∧ (Einberufender.mitglieder 1).kannEinberufen 3 .ja .ja = some .offen ∧
+    (Einberufender.mitglieder 1).kannEinberufen 3 .ja .nein = some .nichtGeregelt ∧ (Einberufender.mitglieder 1).kannEinberufen 3 .nein .ja = some .nichtGeregelt ∧
+    kannSitzungVerlangen .ja = .besteht ∧ kannSitzungVerlangen .nein = .nichtGeregelt ∧ kannSitzungVerlangen .offen = .offen ∧
     Einberufender.stellvertreter.kannEinberufen 3 .ja .nein = some .besteht ∧ Einberufender.vorsitzender.kannEinberufen 3 .nein .nein = some .nichtGeregelt ∧
     Einberufender.vorsitzender.kannEinberufen 3 .offen .nein = some .offen ∧ (Einberufender.mitglieder 4).kannEinberufen 3 .ja .nein = none ∧
     (Einberufender.mitglieder 0).kannEinberufen 3 .ja .ja = none ∧ (Einberufender.mitglieder 3).kannEinberufen 3 .ja .nein = some .besteht := by
