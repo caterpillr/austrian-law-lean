@@ -36,7 +36,7 @@ Erweitert wurden die bestehende Seite, das bestehende Modul und der bestehende T
 | 18 | `keimzellspende` | `keimzellspende_alter`, `keimzellspende_samen` | `FMedG.Spende.spenderinAlterPasst`, `FMedG.Spende.spendeZulaessig` | § 2b Fortpflanzungsmedizingesetz | NOR40168513 |
 | 18 | `landtagWaehlbar` | `landtagWaehlbar_hoechstens` | `Grundlagen.Bundesland`, `Landesverfassung.Wahlrecht.passivesWahlalter`, `Landesverfassung.Wahlrecht.passiv_hoechstens_18` | Art 95 B-VG | NOR40180898 |
 | 18 | `lebendspende` | `lebendspende_ab` | `OTPG.Lebendspende.Spende`, `OTPG.Lebendspende.Spende.ergebnis` | § 8 Organtransplantationsgesetz | NOR40144657 |
-| 18 | `solarium` | `solarium_ab` | `GewO.Koerper.solariumErlaubt`, `GewO.Koerper.solarium_ab` | § 1 Solarien-Verordnung | NOR40116925 |
+| 18 | `solarium` | `solarium_ab` | `GewO.Koerper.solariumErlaubt`, `GewO.Koerper.solariumErlaubt_gdw` | § 1 Solarien-Verordnung | NOR40116925 |
 | 18 | `spitalsbeitrag` | `spitalsbeitrag_ab` | `KAKuG.Kostenbeitrag.Pflegling`, `KAKuG.Kostenbeitrag.Pflegling.kostenbeitragPflichtig`, `KAKuG.Kostenbeitrag.Pflegling.entschaedigungPflichtig` | § 27a Krankenanstaltengesetz | NOR40190593 |
 | 18 | `sterbeverfuegung` | `sterbeverfuegung_ab` | `StVfG.Errichtung.pruefe`, `StVfG.Errichtung.beispiel` | § 6 Sterbeverfügungsgesetz | NOR40279540 |
 | 18 | `wetten` | `wetten_ab` | `WrWettG.Spielerschutz.volljaehrig` | § 19 Wiener Wettengesetz + § 25 Wiener Wettengesetz | LWI40012705 LWI40012683 |

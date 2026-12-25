@@ -61,6 +61,6 @@ theorem stufen :
     taetowierenZulaessig 18 false true = true ∧ piercenZulaessig 14 false true true = true ∧
     piercenZulaessig 14 false true false = false ∧ piercenZulaessig 14 true true false = true := by decide
 
-theorem solarium_ab (n : Nat) : solariumErlaubt n = true ↔ 18 ≤ n := by simp [solariumErlaubt]
+theorem solariumErlaubt_gdw (n : Nat) : solariumErlaubt n = true ↔ 18 ≤ n := by simp [solariumErlaubt]
 
 end AustrianLawLean.GewO.Koerper

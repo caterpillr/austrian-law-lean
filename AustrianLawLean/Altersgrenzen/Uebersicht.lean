@@ -1146,7 +1146,7 @@ theorem spitalsbeitrag_ab (p : KAKuG.Kostenbeitrag.Pflegling) (h : p.alter < alt
 
 /-- § 1 Solarienverordnung 2010: Solarium erst ab 18. -/
 theorem solarium_ab (n : Nat) : GewO.Koerper.solariumErlaubt n = true ↔ alter .solarium ≤ n :=
-  GewO.Koerper.solarium_ab n
+  GewO.Koerper.solariumErlaubt_gdw n
 
 /-- Art 95 Abs 2 B-VG: Kein Land darf das Alter für die Wählbarkeit zum Landtag über 18 heben. -/
 theorem landtagWaehlbar_hoechstens (l : Grundlagen.Bundesland) (n : Nat)

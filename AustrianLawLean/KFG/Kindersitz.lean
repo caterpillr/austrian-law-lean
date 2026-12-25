@@ -61,6 +61,6 @@ theorem kind_ohne_sitz (a g : Nat) : sicherung a g = .nichtGeregelt ↔ 14 ≤ a
   · by_cases hg : 135 ≤ g <;> simp [h, hg]
 
 /-- Die Größe 135 cm entscheidet. -/
-theorem groesse_grenze : sicherung 8 134 = .rueckhalteeinrichtung ∧ sicherung 8 135 = .gurt := by decide
+theorem kindersitz_groesse_grenze : sicherung 8 134 = .rueckhalteeinrichtung ∧ sicherung 8 135 = .gurt := by decide
 
 end AustrianLawLean.KFG.Kindersitz
