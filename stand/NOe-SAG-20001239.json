@@ -16,6 +16,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/NOeSHAG/Ansprueche.lean",
         "AustrianLawLean/NOeSHAG/Ersatz.lean"
       ]
     },
@@ -72,7 +73,109 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/NOeSHAG/Ansprueche.lean",
         "AustrianLawLean/NOeSHAG/Ersatz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LNO40042710",
+      "hash": "sha256:b36f26d0d86723135487f62ef783ba5b43021f9e8cbd461cfc744ad131aa2c1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Ansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LNO40042717",
+      "hash": "sha256:0475a54600e9c6e0c2345a463204f5c9a1448656e32c1b03b80c1dbf49ceea58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Ansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LNO40042718",
+      "hash": "sha256:c46aa45085e3b9dfc85a7d7ef53ac9340150dde9246c87af94a7e80ed98bfb74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Ansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LNO40042719",
+      "hash": "sha256:76209df019d22c3a639fead72632bc1630adaba67de13d4270564e824c8ae86c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Ansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LNO40042734",
+      "hash": "sha256:2ef4a240b72653d66e71b05d5e7c05cc480dfcfde30d058ef41a59734e5d8c99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Ansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LNO40063200",
+      "hash": "sha256:a950209199d4c6444f074d568890add32bf8e488e288259a81d7e9f9648574db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Ansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LNO40083713",
+      "hash": "sha256:43681f70272b981976496bbc3e1cecf889fd6291d6da17832d4ff3ad638c822a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Ansprueche.lean"
+      ],
+      "historisch": [
+        "LNO40042726"
       ]
     }
   ]
