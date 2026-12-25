@@ -93,3 +93,7 @@ Die Tabelle hat drei Zeilen, die COVID-Tabelle drei Zeiträume. Steuererklärung
 * Materialien zu BGBl I 224/2022 (IA 2982/A, AB 1850) nicht gelesen. Zu 72/2022 ist AB 1466 gelesen (26. Dezember 2026).
 * Zwangsstrafen nach verlängerten Fristen, virtuelle Versammlung (§ 1), § 2 Abs 4 nicht modelliert.
 * Fristen der Steuererklärung nicht auf der Seite.
+
+## Gate
+
+Volles Gate am 26. Dezember 2026 auf `6df734070`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).

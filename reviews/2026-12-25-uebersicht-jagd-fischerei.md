@@ -59,3 +59,7 @@ An den vorhandenen Modulen wurde nichts geändert.
 
 15 Änderungen an der Seite (Alter, Gastkartentage, Eigenjagd, Meldefrist, Ruhen, NOR-Nummer, Schonzeit-Link, Modulpfad,
 Stand-Datum, Land, gelöschte Zeile): alle vom Test gemeldet.
+
+## Gate
+
+Volles Gate am 26. Dezember 2026 auf `6df734070`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
