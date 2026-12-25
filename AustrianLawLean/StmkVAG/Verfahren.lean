@@ -78,7 +78,7 @@ Abgefragt am 25. Dezember 2026 (`ris.py judikatur "VeranstaltungsG Stmk 2012"`, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 8, 9, 10, 11, 15, 16, 18, 20, 23 Stmk. Veranstaltungsgesetz 2012 | `bewilligungsfiktion`, `verspaetet_ist_anzeige`, `laerm_grenzen`, `gemeindeZustaendig`
+-- Modultabelle: §§ 8, 9, 10, 11, 15, 16, 18, 20, 23 Stmk. Veranstaltungsgesetz 2012 | `bewilligungsfiktion`, `verspaetet_ist_anzeige`, `laerm_grenzen`, `zustaendigkeit_grenze`
 
 namespace AustrianLawLean.StmkVAG.Verfahren
 
