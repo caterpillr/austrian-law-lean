@@ -72,6 +72,8 @@ Aufgelöst ist die Aktiengesellschaft noch nicht weg: Es folgt die Abwicklung, i
 
 **Annahmen:** (1) Die Zeit der Satzung läuft mit dem Ende des bestimmten Tages ab. (2) Die fünf Prozent werden aus den Beträgen der Anteile gerechnet. (3) Die eidesstättige Versicherung vor einem Notar genügt zur Glaubhaftmachung. (4) Gelesen sind die Fassungen: §§ 203 bis 205 ab 1. August 2010, §§ 206 bis 208 ab 1. August 2009.
 
+**Stimmenmehrheit:** Gerechnet ist die Kapitalmehrheit; die daneben nötige Stimmenmehrheit (§ 121 Abs 2 AktG) rechnet dieses Modul nicht, ein `ja` ist insoweit nur notwendig.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p203/abs2: Anwendungsbefehl: Die Regeln über die Abwicklung gelten auch bei anderen Auflösungsgründen; die Funktionen fragen nicht nach dem Grund.
@@ -122,8 +124,8 @@ def aufgeloestDurchZeitablauf203 (letzterTag : Option Datum) (tag : Datum) : Opt
     @key 10002070/p203/abs1/z2/satz2 -/
 def aufloesungsBeschluss203 (tag : Datum) (satzung : Option (Nat × Nat)) (jaKapital vertreten : Nat)
     (weitereErfordernisse : Wertung) : Option Wertung :=
-  ab ab203 tag
-    (Wertung.und (Wertung.ofBool (kapitalMehrheit .nurGroessere satzung jaKapital vertreten)) weitereErfordernisse)
+  (kapitalMehrheit .nurGroessere satzung jaKapital vertreten).bind fun k =>
+    ab ab203 tag (Wertung.und k weitereErfordernisse)
 
 /-- **§ 203 Abs 1 Z 3 und 4:** Löst das Insolvenzereignis auf? Die Rechnung ist die des GmbH-Rechts
     (`GmbHG.Aufloesung84.insolvenz84`) mit zwei Sichten: die Konkurseröffnung ja, die Nichteröffnung oder Aufhebung mangels

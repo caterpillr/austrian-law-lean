@@ -1,5 +1,6 @@
 import AustrianLawLean.AktG.ErwerbFinanzierung
 import AustrianLawLean.AktG.Inkrafttreten262
+import AustrianLawLean.AktG.Kapitalerhoehung149
 
 /-!
 # Aktiengesellschaft: Fortsetzung einer aufgelösten Gesellschaft (§ 215 AktG)
@@ -46,6 +47,8 @@ Abfragen (24. Dezember 2026), `--gericht Justiz`: Rechtssätze ‚AktG §215‘ 
 
 **Annahmen:** (1) Kodierung: `besteht` = Befugnis, `ausgeschlossen` = eine Schranke greift, `nichtGeregelt` = die notwendige Bedingung ist erfüllt und der Text sagt nicht mehr, `offen` = nicht geregelt oder unbekannt.
 (2) Der Sitz und die Zuständigkeit des Firmenbuchs werden nicht geprüft.
+
+**Stimmenmehrheit:** Gerechnet ist die Kapitalmehrheit; die daneben nötige Stimmenmehrheit (§ 121 Abs 2 AktG) rechnet dieses Modul nicht, ein `ja` ist insoweit nur notwendig.
 
 ## Nicht modelliert
 
@@ -115,12 +118,13 @@ structure Quote215 where
   nenner : Nat
   deriving DecidableEq, Repr
 
-/-- Ist die Mehrheit von mindestens drei Vierteln erreicht, und bei größerer Satzungsmehrheit auch diese? Eine kleinere Satzungsmehrheit ändert nichts. -/
+/-- Ist die Mehrheit von mindestens drei Vierteln erreicht, und bei größerer Satzungsmehrheit auch diese? Eine kleinere oder unmögliche Satzungsmehrheit ändert nichts; mehr Ja-Kapital als vertretenes ist nichts erreicht. Gerechnet mit
+    `Kapitalerhoehung149.kapitalErreicht` und `nurGroesser`. -/
 def mehrheitErreicht215 (ja vertreten : Nat) (satzung : Option Quote215) : Bool :=
-  decide (0 < vertreten ∧ 3 * vertreten ≤ 4 * ja) &&
-  (match satzung with
-    | none => true
-    | some q => decide (q.zaehler * vertreten ≤ ja * q.nenner))
+  AktG.Kapitalerhoehung149.kapitalErreicht (AktG.Kapitalerhoehung149.nurGroesser
+    (match satzung with
+      | none => .gesetzlich
+      | some q => .bruch q.zaehler q.nenner)) ja vertreten == some .ja
 
 /-- **§ 215 Abs 1 Satz 2:** Der Fortsetzungsbeschluss bedarf drei Vierteln des vertretenen Grundkapitals; die Satzung kann eine größere Mehrheit und weitere Erfordernisse verlangen.
     Notwendige Bedingungen: verfehlt `ausgeschlossen`, erfüllt ‚nicht geregelt‘. Mehr Ja-Kapital als vertretenes: `none`.

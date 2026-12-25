@@ -42,12 +42,12 @@ Die übrigen zwei Treffer sind nicht zitiert.
 Eine Wandelschuldverschreibung ist ein Wertpapier über ein Darlehen an die Gesellschaft mit dem Recht, es in Aktien umzutauschen oder Aktien dazu zu beziehen. Ein Genussrecht ist ein vertragliches Recht auf Geld, etwa auf einen Anteil am Gewinn, ohne Stimmrecht und ohne Mitgliedschaft.
 
 * **Nur die Hauptversammlung (`ohne_beschluss_unzulaessig174`):** Die Ausgabe braucht einen Beschluss der Hauptversammlung, auch bei Genussrechten.
-* **Mehrheit änderbar (`mehrheit174_andere`):** Anders als beim genehmigten Kapital darf die Satzung hier auch eine kleinere Kapitalmehrheit vorsehen.
+* **Mehrheit änderbar (`mehrheit174_andere`):** Anders als beim genehmigten Kapital darf die Satzung hier auch eine kleinere Kapitalmehrheit vorsehen (über der Hälfte; die Hälfte genau reicht nie, zwischen Hälfte und drei Vierteln bleibt eine Klausel von höchstens der Hälfte `offen`, gerechnet wie bei § 149 Abs 1).
 * **Fünf Jahre (`dauer174_nur_wandel`):** Die Ermächtigung des Vorstands für Wandelschuldverschreibungen ist auf fünf Jahre begrenzt.
 * **Erklärung binnen eines Monats:** Nach jedem Geschäftsjahr muss der Vorstand bei Gericht hinterlegen, in welchem Umfang er Wandelschuldverschreibungen ausgegeben hat; veröffentlicht werden ein Hinweis auf den Beschluss und die Erklärung (`erklaerung_und_veroeffentlichung174`).
 * **Bezugsrecht:** Die Aktionäre haben ein Vorrecht auf den Bezug; ausgeschlossen werden kann es nur wie bei neuen Aktien (§ 153).
 
-**Annahmen:** (1) Die Ermächtigung des Vorstands durch die Hauptversammlung genügt als Beschluss für die Ausgabe. (2) Die Monatsfrist rückt für eine Erklärung im Zivilrecht nach `Regel.zivilrecht` über ein freies Ende; der Rahmen ist Eingabe. (3) Gelesen ist nur die Fassung ab 1. August 2009.
+**Annahmen:** (1) Die Ermächtigung des Vorstands durch die Hauptversammlung genügt als Beschluss für die Ausgabe. (2) Die Monatsfrist rückt für eine Erklärung im Zivilrecht nach `Regel.zivilrecht` über ein freies Ende; der Rahmen ist Eingabe. (3) Gelesen ist nur die Fassung ab 1. August 2009. (4) Gerechnet ist die Kapitalmehrheit; die daneben nötige Stimmenmehrheit (§ 121 Abs 2) rechnet das Modul nicht.
 
 ## Nicht modelliert
 
@@ -92,9 +92,9 @@ def ausgabeZulaessig174 (tag : Datum) (beschlussDerHauptversammlung : Bool) : Op
     @key 10002070/p174/abs1/satz4 -/
 def beschlussAusgabe174 (tag : Datum) (satzung : Option (Nat × Nat)) (jaKapital vertreten : Nat) (gattungen : List Sonderabstimmung)
     (weitereErfordernisse : Wertung) : Option Wertung :=
-  gelesen tag
-    (Wertung.und (Wertung.ofBool (kapitalMehrheit .andere satzung jaKapital vertreten && alleGattungen .andere satzung gattungen))
-      weitereErfordernisse)
+  (kapitalMehrheit .andere satzung jaKapital vertreten).bind fun k =>
+    (alleGattungen .andere satzung gattungen).bind fun g =>
+      gelesen tag (Wertung.und (Wertung.und k g) weitereErfordernisse)
 
 /-- **§ 174 Abs 2 Satz 1:** Ist eine Ermächtigung des Vorstands mit `monate` Dauer zulässig? Bei Wandelschuldverschreibungen höchstens
     fünf Jahre; für die anderen Titel regelt der Satz nichts.
@@ -145,8 +145,12 @@ theorem ohne_beschluss_unzulaessig174 :
 
 /-- Die Satzung kann eine kleinere Kapitalmehrheit vorsehen: einfache Mehrheit genügt dann, ohne Satzung nicht. -/
 theorem mehrheit174_andere :
-    beschlussAusgabe174 ⟨2026, 1, 2⟩ (some (1, 2)) 60 100 [] .ja = some .ja ∧
-      beschlussAusgabe174 ⟨2026, 1, 2⟩ none 60 100 [] .ja = some .nein := by decide
+    beschlussAusgabe174 ⟨2026, 1, 2⟩ (some (2, 3)) 70 100 [] .ja = some .ja ∧
+      beschlussAusgabe174 ⟨2026, 1, 2⟩ none 70 100 [] .ja = some .nein ∧
+      beschlussAusgabe174 ⟨2026, 1, 2⟩ (some (1, 2)) 60 100 [] .ja = some .offen ∧
+      beschlussAusgabe174 ⟨2026, 1, 2⟩ (some (1, 2)) 50 100 [] .ja = some .nein ∧
+      beschlussAusgabe174 ⟨2026, 1, 2⟩ none 101 100 [] .ja = none ∧
+      beschlussAusgabe174 ⟨2026, 1, 2⟩ (some (0, 1)) 60 100 [] .ja = none := by decide
 
 /-- Die Fünfjahresgrenze gilt für Wandelschuldverschreibungen, 60 Monate sind noch zulässig, 61 nicht; für Genussrechte keine. -/
 theorem dauer174_nur_wandel :

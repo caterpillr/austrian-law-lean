@@ -128,8 +128,10 @@ inductive Kapitalmehrheit where
 
 /-- Ist die Kapitalmehrheit erreicht? Ein unmöglicher Bruch (Nenner null, über eins oder null) gilt nicht (`none`). Ein Bruch von höchstens der Hälfte
     ist keine Kapitalmehrheit: Ab drei Vierteln ja (auch nach dem Gesetz), bis zur Hälfte nein, dazwischen `offen` (ob die Klausel dann wegfällt und
-    das Gesetz gilt, sagt der Text nicht). -/
+    das Gesetz gilt, sagt der Text nicht). Mehr Ja-Kapital als vertretenes ist eine unmögliche Eingabe (`none`). Der gemeinsame Baustein für die
+    Kapitalmehrheiten der §§ 146, 149, 153, 160, 169, 174, 175, 203, 215, 221, 237, 238 und 239. -/
 def kapitalErreicht (m : Kapitalmehrheit) (jaKapital vertreten : Nat) : Option Wertung :=
+  if vertreten < jaKapital then none else
   match m with
   | .gesetzlich => some (Wertung.ofBool (dreiViertelKapital jaKapital vertreten))
   | .einfach => some (Wertung.ofBool (decide (0 < vertreten) && decide (vertreten < 2 * jaKapital)))
@@ -441,6 +443,7 @@ def grund153 (vorrangigAnMitarbeiter : Bool) (sachlichGerechtfertigt : Wertung) 
     * @key p153/abs4/satz3 -/
 def ausschlussZulaessig153 (einberufen tag : Datum) (a : Ausschluss153) (satzung : Kapitalmehrheit) (jaKapital vertreten : Nat) (grund : Wertung) :
     Option Ausgang :=
+  if vertreten < jaKapital then none else
   seitHV einberufen tag
     (if !(a.imErhoehungsbeschluss && a.angekuendigt && a.bericht && a.ausgabebetragBegruendet &&
           (!a.bedientOptionen || a.optionenBerichtEntsprechend) && decide ((kapitalErreicht (nurGroesser satzung) jaKapital vertreten) = some .ja)) then
@@ -477,11 +480,13 @@ def zusicherung154 (tag : Datum) (vorbehalt vorBeschluss : Bool) : Option Ausgan
 
 /-! ## Sätze -/
 
-/-- § 149 Abs 1 und § 146: Ohne Satzungsklausel ist der Erhöhungsbeschluss dasselbe wie die Satzungsänderung im Regelfall. -/
-theorem erhoehung_wie_satzungsaenderung_ag149 (ja nein jaK v : Nat) :
+/-- § 149 Abs 1 und § 146: Ohne Satzungsklausel ist der Erhöhungsbeschluss dasselbe wie die Satzungsänderung im Regelfall (für jedes mögliche
+    Verhältnis: Ja-Kapital höchstens das vertretene). -/
+theorem erhoehung_wie_satzungsaenderung_ag149 (ja nein jaK v : Nat) (h : jaK ≤ v) :
     erhoehungBeschlossen149 ⟨2027, 1, 1⟩ .gesetzlich ja nein jaK v =
       some (some (Wertung.ofBool (satzungsaenderungBeschlossen ja nein jaK v))) := by
-  simp [erhoehungBeschlossen149, mehrheit149, kapitalErreicht, satzungsaenderungBeschlossen, seit, fassung2009, Datum.lt, Wertung.und, Wertung.ofBool]
+  have h' : ¬ v < jaK := by omega
+  simp [erhoehungBeschlossen149, mehrheit149, kapitalErreicht, satzungsaenderungBeschlossen, seit, fassung2009, Datum.lt, Wertung.und, Wertung.ofBool, h']
   cases einfacheMehrheit ja nein <;> cases dreiViertelKapital jaK v <;> rfl
 
 /-- § 149 Abs 1: Drei Viertel genau genügen, 74 Prozent nicht; die Satzung kann auf die einfache Mehrheit senken (RS0118262), beim Ausschluss des
@@ -498,6 +503,18 @@ theorem mehrheiten_ag149 :
       kapitalErreicht (.bruch 1 2) 75 100 = some .ja ∧ kapitalErreicht (.bruch 1 2) 1 1 = some .ja ∧ kapitalErreicht (.bruch 51 100) 51 100 = some .ja ∧
       erhoehungBeschlossen149 ⟨2027, 1, 1⟩ (.bruch 1 10) 1 10 80 100 = some (some .nein) ∧
       erhoehungBeschlossen149 ⟨2027, 1, 1⟩ (.bruch 1 10) 10 1 60 100 = some (some .offen) := by
+  decide
+
+/-- § 146 und § 149 Abs 1 an den Grenzen: genau drei Viertel ja, ein Cent darunter nein, nichts vertreten nein, mehr Ja-Kapital als vertretenes
+    keine Antwort (auch beim Ausschluss des Bezugsrechts). -/
+theorem kapital_grenzen_ag149 :
+    kapitalErreicht .gesetzlich 75000000 100000000 = some .ja ∧ kapitalErreicht .gesetzlich 74999999 100000000 = some .nein ∧
+      kapitalErreicht .gesetzlich 0 0 = some .nein ∧ kapitalErreicht .gesetzlich 101 100 = none ∧ kapitalErreicht .einfach 101 100 = none ∧
+      kapitalErreicht (.bruch 1 2) 101 100 = none ∧ kapitalErreicht (.bruch 9 10) 101 100 = none ∧
+      dreiViertelKapital 101 100 = false ∧ kapitalErreicht (.bruch 9 10) 0 0 = some .nein ∧
+      ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨true, true, true, true, false, false⟩ .gesetzlich 100 100 .ja = some .nichtGeregelt ∧
+      erhoehungBeschlossen149 ⟨2027, 1, 1⟩ .gesetzlich 10 1 101 100 = some none ∧
+      ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨true, true, true, true, false, false⟩ .gesetzlich 101 100 .ja = none := by
   decide
 
 /-- § 149 Abs 2: Jede Gattung entscheidet für sich; eine ohne Mehrheit verhindert den Beschluss. -/

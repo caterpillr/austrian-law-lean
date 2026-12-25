@@ -5,6 +5,7 @@ import AustrianLawLean.Grundlagen.DatumZurueck
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.AktG.AblaufStimmrecht
 import AustrianLawLean.AktG.Grundzuege
+import AustrianLawLean.AktG.Kapitalerhoehung149
 
 /-!
 # Aktiengesellschaft: Verschmelzung, Hauptversammlung (§§ 221 bis 222 AktG)
@@ -16,7 +17,7 @@ Fristen des Repositorys (`Grundlagen.Fristende`, `Fristfunktion.rueckwaerts`: zw
 
 Neben der Kapitalmehrheit braucht der Beschluss die einfache Stimmenmehrheit (§ 121 Abs 2 AktG, `AktG.Grundzuege.einfacheMehrheit`); bei Sonderbeschlüssen der Gattungen ist sie Teil der Eingabe `stimmenmehrheit`.
 
-Die Kapitalmehrheit rechnet wie `UmgrStG.Gesellschaftsrecht.beschlussAG`, die Zustimmungen und die Form wie `GmbHG.Verschmelzung96` (`vertragWirksam96`, `formVertrag96`, `zwischenbilanzNoetig97`).
+Die Kapitalmehrheit rechnet mit dem gemeinsamen Baustein `AktG.Kapitalerhoehung149.kapitalErreicht` (`kapital221`), die Zustimmungen und die Form wie `GmbHG.Verschmelzung96` (`vertragWirksam96`, `formVertrag96`, `zwischenbilanzNoetig97`).
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, AktG (Gesetzesnummer `10002070`): § 221 (`NOR40109366`), seit 1. August 2009, § 221a (`NOR40194646`), seit 3. Jänner 2018, § 222 (`NOR12038728`), seit 1. Juli 1996.
 Die Vorfassungen werden nicht gerechnet.
@@ -128,28 +129,33 @@ def ab222 : Datum := ⟨1996, 7, 1⟩
 def wirksam221 (tag : Datum) (zustimmungen : List Wertung) : Option Ausgang :=
   (AustrianLawLean.GmbHG.Verschmelzung96.vertragWirksam96 zustimmungen).bind fun a => giltAb ab221 tag a
 
+/-- Die Kapitalmehrheit des § 221 Abs 2: drei Viertel, die Satzung kann sie nur durch eine größere (`satzungProzent`) ersetzen; eine kleinere oder
+    unmögliche Angabe ist unbeachtlich. -/
+def kapital221 (zustimmend vertreten satzungProzent : Nat) : Bool :=
+  AktG.Kapitalerhoehung149.kapitalErreicht (AktG.Kapitalerhoehung149.nurGroesser (.bruch satzungProzent 100)) zustimmend vertreten == some .ja
+
 /-- **§ 221 Abs 2:** Kommt der Beschluss zustande? Die einfache Mehrheit der abgegebenen Stimmen (§ 121 Abs 2; `stimmenmehrheit`), mindestens drei Viertel des vertretenen Grundkapitals
-    (`UmgrStG.Gesellschaftsrecht.beschlussAG`; `satzungProzent` eine größere Mehrheit der Satzung) und die weiteren Erfordernisse der Satzung (Wertung). `besteht`, wenn er zustande kommt, sonst
+    (`kapital221`; `satzungProzent` eine größere Mehrheit der Satzung) und die weiteren Erfordernisse der Satzung (Wertung). `besteht`, wenn er zustande kommt, sonst
     `ausgeschlossen`. Mehr zustimmendes als vertretenes Kapital: `none`.
     * @key 10002070/p221/abs2/satz1
     * @key 10002070/p221/abs2/satz2 -/
 def beschluss221 (tag : Datum) (zustimmend vertreten satzungProzent : Nat) (stimmenmehrheit weitereErfordernisse : Wertung) : Option Ausgang :=
   if vertreten < zustimmend then none
   else
-    let kapital : Wertung := Wertung.ofBool (AustrianLawLean.UmgrStG.Gesellschaftsrecht.beschlussAG zustimmend vertreten satzungProzent == .zustande)
+    let kapital : Wertung := Wertung.ofBool (kapital221 zustimmend vertreten satzungProzent)
     giltAb ab221 tag (match Wertung.und kapital (Wertung.und stimmenmehrheit weitereErfordernisse) with
       | .ja => .besteht
       | .nein => .ausgeschlossen
       | .offen => .offen)
 
 /-- **§ 221 Abs 3:** Mit den Sonderbeschlüssen der Gattungen: Gibt es mehrere Gattungen stimmberechtigter Aktien (`gattungen`: je Gattung zustimmendes und vertretenes Kapital), braucht es neben dem Beschluss
-    der Hauptversammlung für jede einen gesonderten Beschluss mit den Mehrheiten des Abs 2 (`UmgrStG.Gesellschaftsrecht.gattungenBeschluss`). Mehr zustimmendes als vertretenes Kapital: `none`.
+    der Hauptversammlung für jede einen gesonderten Beschluss mit den Mehrheiten des Abs 2 (`kapital221`). Mehr zustimmendes als vertretenes Kapital: `none`.
     * @key 10002070/p221/abs3 -/
 def beschlussMitGattungen221 (tag : Datum) (zustimmend vertreten satzungProzent : Nat) (stimmenmehrheit weitereErfordernisse : Wertung) (gattungen : List (Nat × Nat)) : Option Ausgang :=
   if gattungen.any (fun g => g.2 < g.1) then none
   else (beschluss221 tag zustimmend vertreten satzungProzent stimmenmehrheit weitereErfordernisse).map fun h =>
     if gattungen.length < 2 then h
-    else if AustrianLawLean.UmgrStG.Gesellschaftsrecht.gattungenBeschluss gattungen satzungProzent then h else .ausgeschlossen
+    else if gattungen.all (fun g => kapital221 g.1 g.2 satzungProzent) then h else .ausgeschlossen
 
 /-- **§ 221 Abs 4:** Ist die Niederschrift in Ordnung? Der Vertrag (Entwurf) steht in der Niederschrift oder ist als Anlage beigefügt.
     * @key 10002070/p221/abs4 -/
@@ -286,7 +292,7 @@ theorem beschluss221_beispiele :
 theorem stimmenmehrheit221_beispiele :
     beschluss221 ⟨2026, 12, 25⟩ 100 100 75 .ja .ja = some .besteht ∧ beschlussMitGattungen221 ⟨2026, 12, 25⟩ 100 100 75 .ja .ja [(60, 60), (40, 40)] = some .besteht ∧
     beschluss221 ⟨2026, 12, 25⟩ 90 100 75 .nein .ja = some .ausgeschlossen ∧ beschluss221 ⟨2026, 12, 25⟩ 90 100 75 .offen .ja = some .offen ∧
-    beschluss221 ⟨2026, 12, 25⟩ 101 100 75 .ja .ja = none ∧ beschlussMitGattungen221 ⟨2026, 12, 25⟩ 90 100 75 .ja .ja [(101, 100), (50, 50)] = none := by decide
+    beschluss221 ⟨2026, 12, 25⟩ 101 100 75 .ja .ja = none ∧ beschluss221 ⟨2026, 12, 25⟩ 80 100 120 .ja .ja = some .besteht ∧ beschluss221 ⟨2026, 12, 25⟩ 74 100 0 .ja .ja = some .ausgeschlossen ∧ beschluss221 ⟨2026, 12, 25⟩ 799 1000 80 .ja .ja = some .ausgeschlossen ∧ beschluss221 ⟨2026, 12, 25⟩ 800 1000 80 .ja .ja = some .besteht ∧ beschlussMitGattungen221 ⟨2026, 12, 25⟩ 90 100 75 .ja .ja [(101, 100), (50, 50)] = none := by decide
 
 /-- **§ 221a Abs 1 und 1a:** Versammlung am 15. April 2026: letzter Tag 15. März, ein Sonntag: bis Freitag, 13. März, gewahrt, am 16. März nicht, dazwischen offen. Ohne Aufsichtsratsprüfung oder Rechtshinweis nicht. -/
 theorem vorbereitung221a_beispiele :

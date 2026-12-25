@@ -1,5 +1,6 @@
 import AustrianLawLean.AktG.ErwerbFinanzierung
 import AustrianLawLean.GmbHG.Pflichten21
+import AustrianLawLean.AktG.Inkrafttreten262
 
 /-!
 # Aktiengesellschaft: Wettbewerbsverbot, Kredite, Berichte, Kontrollsystem und Verlust des halben Grundkapitals (§§ 79 bis 83 AktG)
@@ -96,17 +97,17 @@ open AustrianLawLean.AktG.ErwerbFinanzierung (giltAb)
 open AustrianLawLean.GmbHG.Pflichten21 (kenntnisSaemtlicher24 erloeschensfrist24)
 
 /-- Beginn der Fassung 2015 des § 79. -/
-def beginn79 : Datum := ⟨2015, 7, 20⟩
+def beginn79 : Datum := AktG.Inkrafttreten262.inKraftAb262 .abs34
 
 /-- **§ 262 Abs 34:** § 79 in der Fassung 2015 ist nur auf Geschäftsjahre anzuwenden, die nach dem 31. Dezember 2015 beginnen; davor gilt die alte
     Fassung, die das Modul nicht kennt (`none`).
     * @key p262/abs34/satz1
     * @key p262/abs34/satz2 -/
 def gilt79 {α : Type} (tag gjBeginn : Datum) (x : α) : Option α :=
-  if Datum.lt ⟨2015, 12, 31⟩ gjBeginn then giltAb beginn79 tag x else none
+  if AktG.Inkrafttreten262.anwendbarNach262 .abs34Satz1 gjBeginn = .besteht then giltAb beginn79 tag x else none
 
 /-- Beginn der Fassungen der §§ 80 und 83 (AktRÄG 2009). -/
-def beginn80 : Datum := ⟨2009, 8, 1⟩
+def beginn80 : Datum := AktG.Inkrafttreten262.inKraftAb262 .abs15
 
 /-- Beginn der Fassung des § 81. -/
 def beginn81 : Datum := ⟨1997, 10, 1⟩

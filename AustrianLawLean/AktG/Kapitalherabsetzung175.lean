@@ -79,6 +79,8 @@ Bei der ordentlichen Kapitalherabsetzung verringert die Aktiengesellschaft ihr G
 
 **Annahmen:** (1) Beträge in Cent. (2) Alle Aktien haben denselben Nennbetrag oder anteiligen Betrag. (3) Die Meldung nach § 178 ist eine Erklärung im Zivilrecht; ihr freies Ende rückt nach `Regel.zivilrecht` (Art 5 EuFrÜb), der Rahmen ist Eingabe. Anders liegt es bei der Eintragungsfrist des § 181: Dort handelt das Gericht, und ein freies Ende bleibt offen. Die Sechsmonatssperre für Zahlungen läuft mit dem Ablauf der sechs Monate selbst ab. (4) Die Fassungen gelten ab 1. August 2009 (§ 178: ab 1. Dezember 2022). (5) Die Gläubiger werden in der Veröffentlichung hingewiesen; das ist Sache des Gerichts.
 
+**Stimmenmehrheit:** Gerechnet ist die Kapitalmehrheit; die daneben nötige Stimmenmehrheit (§ 121 Abs 2 AktG) rechnet dieses Modul nicht, ein `ja` ist insoweit nur notwendig.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p176/t1: Vorstand und Vorsitzender des Aufsichtsrats haben anzumelden; an die Verletzung knüpft § 176 keine Folge.
@@ -123,9 +125,9 @@ private def gelesen178 {α : Type} (eintragung : Datum) (x : α) : Option α := 
     @key 10002070/p175/abs2 -/
 def beschlussHerabsetzung175 (tag : Datum) (satzung : Option (Nat × Nat)) (jaKapital vertreten : Nat) (gattungen : List Sonderabstimmung)
     (weitereErfordernisse : Wertung) : Option Wertung :=
-  gelesen tag
-    (Wertung.und (Wertung.ofBool (kapitalMehrheit .nurGroessere satzung jaKapital vertreten
-      && alleGattungen .nurGroessere satzung gattungen)) weitereErfordernisse)
+  (kapitalMehrheit .nurGroessere satzung jaKapital vertreten).bind fun k =>
+    (alleGattungen .nurGroessere satzung gattungen).bind fun g =>
+      gelesen tag (Wertung.und (Wertung.und k g) weitereErfordernisse)
 
 /-- Was im Beschluss fehlen kann. -/
 inductive Mangel175 where

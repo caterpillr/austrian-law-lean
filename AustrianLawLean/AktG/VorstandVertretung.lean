@@ -80,7 +80,7 @@ Dagegen die jüngere Formel in OGH 6Ob35/19v (2019): schwebend unwirksam nur, we
 
 **Annahmen:** (1) Als mitwirkend zählt, wessen Erklärung sich nach RS0052927 als Gesamtakt darstellt. (2) Die Stellvertreter zählen wie Vorstandsmitglieder (§ 85), auch in der Zahl der Vorstandsmitglieder.
 (3) Bei Einzelvertretung durch die Satzung gibt der Fall an, ob unter den Handelnden ein berechtigtes Mitglied ist.
-(4) Anders als beim GmbHG (`GmbHG.Vertretung18.wirkungGegenDritte20`, erkannter Missbrauch ohne Zusammenwirken `offen`, weil dort RS0026587 entgegensteht) genügt für die AG das Wissen: Die ältere und die jüngere Entscheidung im Abschnitt Rechtsprechung sind sich darin einig.
+(4) Wie beim GmbHG (`GmbHG.Vertretung18.wirkungGegenDritte20`, 6Ob35/19v und 9ObA32/20a) genügt das Wissen oder geradezu Aufdrängen; `wirkung74_wie_gmbh20` zeigt, dass beide Module dabei gleich rechnen.
 
 ## Nicht modelliert
 
@@ -320,6 +320,14 @@ def wirkungGegenDritte74 (tag : Datum) (bekanntOderAufgedraengt beiNachfrageErfa
      | .ja => .schwebendUnwirksam
      | .offen => .offen
      | .nein => if beiNachfrageErfahrbar = .nein then .bindet else .offen)
+
+/-- **§ 74 Abs 2 AktG und § 20 Abs 2 GmbHG (6Ob35/19v, 9ObA32/20a):** Weiß der Dritte um die Überschreitung oder musste sie sich ihm aufdrängen, wirkt die Beschränkung in beiden Gesellschaften: bei der AG schwebend
+    unwirksam, bei der GmbH `besteht`. Ist er ohne jedes Wissen und gibt es kein Zusammenwirken, bindet der Vertrag in beiden. -/
+theorem wirkung74_wie_gmbh20 :
+    wirkungGegenDritte74 ⟨2027, 1, 1⟩ .ja .nein = some .schwebendUnwirksam ∧
+    GmbHG.Vertretung18.wirkungGegenDritte20 .zustimmungEinesOrgans .nein .ja = .besteht ∧
+    wirkungGegenDritte74 ⟨2027, 1, 1⟩ .nein .nein = some .bindet ∧
+    GmbHG.Vertretung18.wirkungGegenDritte20 .zustimmungEinesOrgans .nein .nein = .ausgeschlossen := by decide
 
 /-! ## Notvorstand (§ 76) -/
 

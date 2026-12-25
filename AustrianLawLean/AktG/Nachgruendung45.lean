@@ -206,11 +206,12 @@ def pruefpunkte45 (tag : Datum) : Option (List Pruefpunkt26) :=
 
 /-- **§ 45 Abs 4:** Ist der Beschluss zustande gekommen? Einfache Stimmenmehrheit, mindestens drei Viertel des vertretenen
     Grundkapitals, bei Abschluss im ersten Jahr zusätzlich Ja-Kapital von mindestens einem Viertel des Grundkapitals, und
-    was die Satzung darüber hinaus verlangt (größere Kapitalmehrheit, weitere Erfordernisse).
+    was die Satzung darüber hinaus verlangt (größere Kapitalmehrheit, weitere Erfordernisse). Mehr Ja-Kapital als vertretenes: `none`.
     @key 10002070/p45/abs4/satz1
     @key 10002070/p45/abs4/satz2 -/
 def beschlussZustande45 (v : Vertrag45) (ja nein jaKapital vertretenesKapital : Nat) (satzungErfuellt : Bool) :
     Option Bool :=
+  if vertretenesKapital < jaKapital then none else
   gelesen ab45 v.tag
     (einfacheMehrheit ja nein && dreiViertelKapital jaKapital vertretenesKapital && satzungErfuellt &&
       (!Datum.le v.tag (Datum.plusJahre v.eintragung 1) || decide (v.grundkapital ≤ 4 * jaKapital)))
@@ -366,7 +367,8 @@ theorem mehrheit_erstes_jahr_ag45 :
     beschlussZustande45 { beispiel45 with tag := ⟨2024, 1, 1⟩ } 10 0 1500000 2000000 true = some false ∧
     beschlussZustande45 beispiel45 10 0 1500000 2000001 true = some false ∧
     beschlussZustande45 beispiel45 5 5 1750000 2000000 true = some false ∧
-    beschlussZustande45 beispiel45 10 0 1750000 2000000 false = some false := by
+    beschlussZustande45 beispiel45 10 0 1750000 2000000 false = some false ∧
+    beschlussZustande45 beispiel45 10 0 2000001 2000000 true = none := by
   decide
 
 /-- Das Gericht lehnt erst ab, wenn es Gelegenheit zur Abhilfe gegeben hat und nichts abgeholfen wurde. -/

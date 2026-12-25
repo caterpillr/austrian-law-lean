@@ -78,6 +78,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 25 (111 T
 * § 28, OGH **RS0059856** (`ECLI:AT:OGH0002:1952:RS0059856`, 1Ob133/52; 1952-02-20): »Bei der GmbH bedarf die Bestellung eines Prokuristen anders als bei der OHG für die Wirkung nach außen der Bestellung durch sämtliche Geschäftsführer, für das Innenverhältnis eines Gesellschafterbeschlusses.« Einordnung: Bestellung eines Prokuristen nach außen durch sämtliche Geschäftsführer, im Innenverhältnis Gesellschafterbeschluss; das Modell rechnet das Außenverhältnis (`prokuraBestellung28`), der Beschluss ist nicht modelliert.
 * § 25 Abs 6, OGH **RS0121358** (`ECLI:AT:OGH0002:2006:RS0121358`, 9ObA148/05p; 2006-09-27): »Die Verjährungsfrist des § 25 Abs 6 GmbHG ist eine subjektive Frist, die entsprechend der Grundregel des § 1489 ABGB erst ab Kenntnis des Schadens und der Person des Schädigers zu laufen beginnt.« Einordnung: Die Frist beginnt mit Kenntnis von Schaden und Schädiger (§ 1489 ABGB); siehe Spannung, `verjaehrungsende25AusFall`.
 * § 25 Abs 6, OGH **RS0133277** (`ECLI:AT:OGH0002:2020:RS0133277`, 9ObA136/19v; 2020-08-26): »Bei § 25 GmbHG handelt es sich um eine gesetzlich zwingende Regelung, sodass die vertragliche Vereinbarung einer Verkürzung der in Abs 6 für die Geltendmachung von Ansprüchen vorgesehenen Frist von fünf Jahren unzulässig ist.« Einordnung: Eine vertragliche Verkürzung der fünf Jahre ist unzulässig; siehe Spannung, `fristvereinbarung25`.
+* § 25 Abs 6, OGH **RS0034409** (`ECLI:AT:OGH0002:1966:RS0034409`, 8Ob276/66; 2Ob356/74; 6Ob3/15g), zum gleich gebauten § 84 Abs 6 AktG: »Bei Vorliegen der Voraussetzungen der dreißigjährigen Verjährung nach § 1489 ABGB findet die Verjährung nach § 84 Abs 6 AktG nicht statt.« Einordnung: Zum AktG; für § 25 Abs 6 GmbHG nicht entschieden (siehe Spannungen, `klageRechtzeitig25`). Am 25. Dezember 2026 ohne Treffer zur Frage für § 25 Abs 6: Rechtssätze ‚GmbHG §25‘ mit ‚dreißig‘, ‚dreißigjährige‘, ‚strafbar‘ (0), ‚1489‘ (2: RS0121358, RS0034493, beide ohne Antwort).
 * § 25 Abs 6, OGH **RS0130665** (`ECLI:AT:OGH0002:2016:RS0130665`, 6Ob171/15p; 6Ob198/15h; 2016-08-30): »Auf Ersatzansprüche einer GmbH & Co KG gegen den Geschäftsführer der Komplementärgesellschaft kommt analog die fünfjährige Verjährungsfrist des § 25 Abs 6 GmbHG zur Anwendung.« Einordnung: Analoge Anwendung auf die GmbH & Co KG; nicht modelliert.
 * § 25 Abs 5, OGH **RS0118354** (`ECLI:AT:OGH0002:2003:RS0118354`, 3Ob287/02f; 2003-10-22): »Voraussetzung für die Freistellung des Geschäftsführers von der Haftung gegenüber der Gesellschaft wegen Befolgung einer Weisung der Gesellschafter ist, dass es sich um keine rechtswidrige Weisung handelt. Im Fall eines Gesetzesverstoßes, der zur Nichtigkeit des Weisungsbeschlusses führt, ist der Geschäftsführer nicht gebunden. Nichtige Weisungsbeschlüsse lassen demnach die Haftung, weil nicht verbindlich, unberührt. Offen gelassen wurde hier, ob auch keine Folgepflicht bei Weisungen besteht, welche den Geschäftsführerpflichten widerstreiten oder gar die Existenz der Gesellschaft vernichten oder auch nur stark gefährden oder ob ein bloß anfechtbarer Weisungsbeschluss folgepflichtig macht.« Einordnung: Nichtige Weisungsbeschlüsse lassen die Haftung unberührt; siehe Spannung zu Abs 5, `befreiungDurchWeisung25`.
 * § 25 Abs 5, OGH **RS0019361** (`ECLI:AT:OGH0002:1991:RS0019361`, 8Ob527/91; 1991-11-28): »Nachträgliche stillschweigende Genehmigung eines Insichgeschäfts: Die Genehmigung der übrigen Geschäftsführer genügt gemäß § 25 Abs 4 GmbHG; nicht notwendig ist es, daß alle Gesellschafter das Geschäft genehmigen.« Einordnung: Nachträgliche Genehmigung eines Insichgeschäfts durch die übrigen Geschäftsführer; betrifft die Wirksamkeit, Abs 4 verlangt für die Haftung ‚vorher‘ (Wortlautfrage, `haftungAbs4_25`).
@@ -110,6 +111,15 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 25 (111 T
 **Rechtsprechung:** OGH RS0133277, Entscheidung von 2020: »Bei § 25 GmbHG handelt es sich um eine gesetzlich zwingende Regelung, sodass die vertragliche Vereinbarung einer Verkürzung der in Abs 6 für die Geltendmachung von Ansprüchen vorgesehenen Frist von fünf Jahren unzulässig ist.«
 
 **Modell:** `fristvereinbarung25` gibt `ausgeschlossen` für eine vereinbarte Frist, die vor dem Tag fünf Jahre nach dem Beginn endet, und `offen`, wenn sie zwischen diesem Tag und dem spätesten verschobenen Ende (Samstag, Sonntag, Feiertag) endet; `fristvereinbarung25_grenze` zeigt die Grenzen auf den Tag.
+
+### Die dreißig Jahre bei vorsätzlichen Straftaten
+**Art:** Analogie
+
+**Wortlaut:** § 25 Abs 6 GmbHG: „Die Ersatzansprüche verjähren in fünf Jahren.“ (`NOR40173820`). § 1489 Satz 2 ABGB lässt das Klagerecht erst nach dreißig Jahren erlöschen, wenn der Schade aus gerichtlich strafbaren Handlungen entstanden ist, die nur vorsätzlich begangen werden können und mit mehr als einjähriger Freiheitsstrafe bedroht sind.
+
+**Rechtsprechung:** OGH RS0034409 zum gleich gebauten § 84 Abs 6 AktG (zuletzt 6Ob3/15g, 2015): »Bei Vorliegen der Voraussetzungen der dreißigjährigen Verjährung nach § 1489 ABGB findet die Verjährung nach § 84 Abs 6 AktG nicht statt.« Zu § 25 Abs 6 GmbHG selbst wurde keine Entscheidung gefunden.
+
+**Modell:** Die Übertragung auf § 25 Abs 6 ist eine Analogie, die kein Gericht entschieden hat: `klageRechtzeitig25` gibt nach fünf Jahren `offen`, wenn die Tat nicht sicher ausscheidet, und `nein` nur, wenn sie ausscheidet. Die AG-Seite rechnet `AktG.SchaedlicherEinfluss.verjaehrungRechtzeitig101` ebenso.
 
 ### Der einzige Geschäftsführer ohne Aufsichtsrat braucht die Gesellschafter
 **Art:** Ergänzung
@@ -343,15 +353,23 @@ def fuenfJahreAb25 (k : Fristkalender) (beginn : Datum) : Ende :=
 def verjaehrungsende25 (k : Fristkalender) (kenntnis : Datum) : Ende :=
   fuenfJahreAb25 k kenntnis
 
-/-- **§ 25 Abs 6 mit § 1489 ABGB:** Der Tag der Kenntnis ‚entsprechend der Grundregel des § 1489 ABGB‘ aus dem Sachverhalt des Moduls `ABGB.VerjaehrungSchadenersatz`: Kenntnis von Schaden und Schädiger, nie vor dem Schadenseintritt (`VerjaehrungSchadenersatz.kenntnisWortlaut`; die Erweiterungen der Rechtsprechung zu § 1489 um Ursache und Erkundigung nennt RS0121358 nicht). `none`, solange Schaden oder Schädiger nicht bekannt sind (die Frist läuft nicht).
+/-- **§ 25 Abs 6 mit § 1489 ABGB:** Der Tag der Kenntnis ‚entsprechend der Grundregel des § 1489 ABGB‘ aus dem Sachverhalt des Moduls `ABGB.VerjaehrungSchadenersatz`: Kenntnis von Schaden und Schädiger, nie vor dem Schadenseintritt (`VerjaehrungSchadenersatz.kenntnisWortlaut`; die Erweiterungen der Rechtsprechung zu § 1489 um Ursache und Erkundigung nennt RS0121358 nicht). `none`, solange Schaden oder Schädiger nicht bekannt sind (die Frist läuft nicht). Gerechnet sind nur die fünf Jahre; die vorsätzliche Straftat nach § 1489 Satz 2 berücksichtigt `klageRechtzeitig25`.
     * @key p25/abs6 -/
 def verjaehrungsende25AusFall (k : Fristkalender) (f : ABGB.VerjaehrungSchadenersatz.Fall) : Option Ende :=
   (ABGB.VerjaehrungSchadenersatz.kenntnisWortlaut f).map (verjaehrungsende25 k)
 
-/-- **§ 25 Abs 6:** Ist die Klage am Tag `klage` vor Ablauf der Verjährung erhoben? `ja` bis zum frühesten Ende, `nein` nach dem spätesten, `offen` dazwischen (Hemmung und Unterbrechung nicht gerechnet). Eine Klage vor dem Beginn (vor der Kenntnis) ist eine unmögliche Eingabe: `none` (dieselbe Linie für alle Fristen der §§ 24 bis 33 GmbHG, die ab einem Tag laufen).
-    * @key p25/abs6 -/
-def klageRechtzeitig25 (k : Fristkalender) (kenntnis klage : Datum) : Option Wertung :=
+/-- Die fünf Jahre allein: `ja` bis zum frühesten Ende, `nein` nach dem spätesten, `offen` dazwischen (Hemmung und Unterbrechung nicht gerechnet). Eine Klage vor dem Beginn (vor der Kenntnis) ist eine unmögliche
+    Eingabe: `none` (dieselbe Linie für alle Fristen der §§ 24 bis 33 GmbHG, die ab einem Tag laufen). Auch für die fünfjährigen Fristen, die keine Ersatzansprüche der §§ 25 und 33 sind (§ 64 Abs 2, § 83 Abs 5).
+    * Keine Stelle allein; Baustein für `klageRechtzeitig25`. -/
+def fuenfJahreRechtzeitig25 (k : Fristkalender) (kenntnis klage : Datum) : Option Wertung :=
   if klage.toTag < kenntnis.toTag then none else some ((verjaehrungsende25 k kenntnis).rechtzeitig klage.toTag)
+
+/-- **§ 25 Abs 6:** Ist die Klage am Tag `klage` vor Ablauf der Verjährung erhoben? Bis zum Ende der fünf Jahre wie `fuenfJahreRechtzeitig25`. Danach `nein`, wenn feststeht, dass der Schade nicht aus einer nur vorsätzlich
+    begehbaren, mit mehr als einjähriger Freiheitsstrafe bedrohten Handlung entstanden ist (`straftat1489 = .nein`, § 1489 Satz 2 ABGB), sonst `offen`: Ob die dreißigjährige Frist die fünf Jahre des § 25 Abs 6
+    verdrängt, ist für die GmbH nicht entschieden (siehe Spannungen). Das Ende der dreißig Jahre wird nicht gerechnet. Klage vor der Kenntnis: `none`.
+    * @key p25/abs6 -/
+def klageRechtzeitig25 (k : Fristkalender) (kenntnis klage : Datum) (straftat1489 : Wertung) : Option Wertung :=
+  (fuenfJahreRechtzeitig25 k kenntnis klage).map fun r => if r = .nein && straftat1489 ≠ .nein then .offen else r
 
 /-- **OGH RS0133277:** »Bei § 25 GmbHG handelt es sich um eine gesetzlich zwingende Regelung, sodass die vertragliche Vereinbarung einer Verkürzung der in Abs 6 für die Geltendmachung von Ansprüchen vorgesehenen Frist von fünf Jahren unzulässig ist.« Endet die vereinbarte Frist vor dem rechnerischen Ende der fünf Jahre, ist die Vereinbarung `ausgeschlossen`. Endet sie am rechnerischen Ende oder danach, aber vor dem spätesten verschobenen Ende (`fuenfJahreAb25`, Ende am Samstag, Sonntag oder Feiertag), ist sie `offen`: Ob das gesetzliche Ende dann verschoben ist und ob die vereinbarte Frist ebenso verschoben würde, sagen weder Text noch Rechtssatz. Ab dem spätesten Ende regelt der Rechtssatz nichts (‚nicht geregelt‘: eine Verlängerung nennt er nicht).
     * @key p25/abs6 -/
@@ -655,10 +673,10 @@ theorem weisung25_wortlaut_und_rechtsprechung :
 /-- **§ 25 Abs 6, Fristende auf einem Feiertag und einem Sonntag:** Kenntnis am Dienstag, 8. 12. 2026: rechnerisches Ende am Feiertag, Montag, 8. 12. 2031; beide Rahmen verschieben auf Dienstag, 9. 12. 2031; Klage am 9. 12. rechtzeitig, am 10. 12. nicht mehr. Kenntnis am Montag, 2. 3. 2026: Ende am Sonntag, 2. 3. 2031, verschoben auf Montag, 3. 3. 2031. Kenntnis am 29. 2. 2028: Ende am Montag, 28. 2. 2033 (Klemmregel). -/
 theorem verjaehrung25_beispiele :
     verjaehrungsende25 (argKalender .offen) ⟨2026, 12, 8⟩ = .am (tagNr 2031 12 9) ∧
-    klageRechtzeitig25 (argKalender .offen) ⟨2026, 12, 8⟩ ⟨2031, 12, 9⟩ = some .ja ∧
-    klageRechtzeitig25 (argKalender .offen) ⟨2026, 12, 8⟩ ⟨2031, 12, 10⟩ = some .nein ∧
-    klageRechtzeitig25 (argKalender .offen) ⟨2026, 12, 8⟩ ⟨2026, 12, 7⟩ = none ∧
-    klageRechtzeitig25 (argKalender .offen) ⟨2026, 12, 8⟩ ⟨2026, 12, 8⟩ = some .ja ∧
+    klageRechtzeitig25 (argKalender .offen) ⟨2026, 12, 8⟩ ⟨2031, 12, 9⟩ .nein = some .ja ∧
+    klageRechtzeitig25 (argKalender .offen) ⟨2026, 12, 8⟩ ⟨2031, 12, 10⟩ .nein = some .nein ∧
+    klageRechtzeitig25 (argKalender .offen) ⟨2026, 12, 8⟩ ⟨2026, 12, 7⟩ .nein = none ∧
+    klageRechtzeitig25 (argKalender .offen) ⟨2026, 12, 8⟩ ⟨2026, 12, 8⟩ .nein = some .ja ∧
     verjaehrungsende25 (argKalender .offen) ⟨2026, 3, 2⟩ = .am (tagNr 2031 3 3) ∧
     verjaehrungsende25 (argKalender .offen) ⟨2028, 2, 29⟩ = .am (tagNr 2033 2 28) := by decide +kernel
 
@@ -667,9 +685,13 @@ theorem verjaehrung25_samstag :
     fuenfJahreAbNach25 .abgb903 (argKalender .offen) ⟨2026, 6, 14⟩ = .am (tagNr 2031 6 14) ∧
     fuenfJahreAbNach25 .art5 (argKalender .offen) ⟨2026, 6, 14⟩ = .am (tagNr 2031 6 16) ∧
     verjaehrungsende25 (argKalender .offen) ⟨2026, 6, 14⟩ = .offen (tagNr 2031 6 14) (tagNr 2031 6 16) ∧
-    klageRechtzeitig25 (argKalender .offen) ⟨2026, 6, 14⟩ ⟨2031, 6, 14⟩ = some .ja ∧
-    klageRechtzeitig25 (argKalender .offen) ⟨2026, 6, 14⟩ ⟨2031, 6, 16⟩ = some .offen ∧
-    klageRechtzeitig25 (argKalender .offen) ⟨2026, 6, 14⟩ ⟨2031, 6, 17⟩ = some .nein := by decide +kernel
+    klageRechtzeitig25 (argKalender .offen) ⟨2026, 6, 14⟩ ⟨2031, 6, 14⟩ .nein = some .ja ∧
+    klageRechtzeitig25 (argKalender .offen) ⟨2026, 6, 14⟩ ⟨2031, 6, 16⟩ .nein = some .offen ∧
+    klageRechtzeitig25 (argKalender .offen) ⟨2026, 6, 14⟩ ⟨2031, 6, 17⟩ .nein = some .nein ∧
+    klageRechtzeitig25 (argKalender .offen) ⟨2026, 6, 14⟩ ⟨2031, 6, 17⟩ .ja = some .offen ∧
+    klageRechtzeitig25 (argKalender .offen) ⟨2026, 6, 14⟩ ⟨2031, 6, 17⟩ .offen = some .offen ∧
+    klageRechtzeitig25 (argKalender .offen) ⟨2026, 6, 14⟩ ⟨2031, 6, 14⟩ .ja = some .ja ∧
+    klageRechtzeitig25 (argKalender .offen) ⟨2026, 6, 14⟩ ⟨2026, 6, 13⟩ .ja = none := by decide +kernel
 
 /-- **Satz (§ 25 Abs 6 rechnet wie § 10 Abs 5, für alle Eingaben):** Ab demselben Tag enden beide fünfjährigen Fristen am selben Tag. Ausgewiesen: Die Definitionen haben denselben Rumpf; der Unterschied liegt im Beginn (Kenntnis hier, Eintragung dort). -/
 theorem verjaehrung25_wie_10 (k : Fristkalender) (d : Datum) : verjaehrungsende25 k d = Anmeldung9.verjaehrungsende10 k d := rfl

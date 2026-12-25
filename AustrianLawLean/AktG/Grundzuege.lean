@@ -210,9 +210,10 @@ def einfacheMehrheit (ja nein : Nat) : Bool := decide (nein < ja)
 
 /-- § 146 Abs 1: Das Ja-Kapital muss mindestens drei Viertel des bei der Beschlussfassung vertretenen
     Grundkapitals umfassen (Regelfall, durch die Satzung abänderbar). Ist kein Kapital vertreten, gibt es
-    keinen Beschluss (0 von 0 genügt nicht). -/
+    keinen Beschluss (0 von 0 genügt nicht). Mehr Ja-Kapital als vertretenes gibt es nicht; dann ist nichts erreicht (die Funktionen mit drei
+    Antworten geben dafür `none`). -/
 def dreiViertelKapital (jaKapital vertretenesKapital : Nat) : Bool :=
-  decide (0 < vertretenesKapital) && decide (3 * vertretenesKapital ≤ 4 * jaKapital)
+  decide (0 < vertretenesKapital) && decide (jaKapital ≤ vertretenesKapital) && decide (3 * vertretenesKapital ≤ 4 * jaKapital)
 
 /-- § 146 Abs 1 mit § 121 Abs 2: Eine Satzungsänderung ist beschlossen, wenn die einfache Stimmenmehrheit und
     drei Viertel des vertretenen Grundkapitals erreicht sind (Regelfall). -/
@@ -319,7 +320,7 @@ theorem mehrheiten_beispiele :
     einberufungVerlangen 350000 7000000 2 = false ∧
     vorstandHaftet true false = true ∧ vorstandHaftet true true = false ∧
     vorstandHaftet false false = false ∧
-    satzungsaenderungBeschlossen 1 0 0 0 = false ∧ dreiViertelKapital 0 0 = false ∧
+    satzungsaenderungBeschlossen 1 0 0 0 = false ∧ dreiViertelKapital 0 0 = false ∧ dreiViertelKapital 101 100 = false ∧ dreiViertelKapital 100 100 = true ∧ dreiViertelKapital 1 1 = true ∧
     einberufungVerlangen 0 0 3 = false := by
   decide
 
