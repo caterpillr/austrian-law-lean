@@ -80,9 +80,10 @@ open AustrianLawLean.Grundlagen.Wertung
 /-- Fassung von §§ 39 und 43 seit dem 16. Juli 2026. -/
 def geltungsbeginn : Datum := ⟨2026, 7, 16⟩
 
-/-- § 38 Abs 2: Kalenderjahr, ab dem 36 Werktage gebühren. -/
+/-- § 38 Abs 2: Kalenderjahr, ab dem 36 Werktage gebühren: das Lebensjahr ist mit Ablauf des Tages vor dem Geburtstag vollendet,
+also „bis spätestens 30. Juni“ auch bei Geburt am 1. Juli. -/
 def jahrMit36 (geburt : Datum) : Nat :=
-  if geburt.monat ≤ 6 then geburt.jahr + 43 else geburt.jahr + 44
+  if geburt.monat ≤ 6 ∨ (geburt.monat = 7 ∧ geburt.tag = 1) then geburt.jahr + 43 else geburt.jahr + 44
 
 /-- §§ 38 Abs 2 und 129 Abs 5: Ausmaß in Werktagen im Urlaubsjahr. `altfall`: Dienstbeginn vor dem 1. Dezember 2006 und die
 Dienstklasse bzw. Erfahrungsstufe des § 129 Abs 5 ist erreicht. `none` vor 2016 und in der offenen Lage (Altfall ab 43). -/
@@ -132,11 +133,12 @@ def verfallen (stichtag : Datum) (jahr : Nat) (dienstlich : Bool) (karenzEnde kr
 
 /-! ## Sätze -/
 
-/-- Grenze beidseitig (§ 38 Abs 2): wer bis 30. Juni 43 wird, hat 36 Werktage schon in diesem Jahr, wer am 1. Juli, erst im
-nächsten. -/
+/-- Grenze beidseitig (§ 38 Abs 2): wer am 1. Juli 43 wird, hat das 43. Lebensjahr mit Ablauf des 30. Juni vollendet und damit
+36 Werktage schon in diesem Jahr; wer am 2. Juli 43 wird, erst im nächsten. -/
 theorem sbg_urlaub_grenze :
-    werktage 2027 ⟨1984, 6, 30⟩ false = some 36 ∧ werktage 2027 ⟨1984, 7, 1⟩ false = some 30 ∧
-    werktage 2028 ⟨1984, 7, 1⟩ false = some 36 ∧ werktage 2015 ⟨1960, 1, 1⟩ false = none := by
+    werktage 2027 ⟨1984, 6, 30⟩ false = some 36 ∧ werktage 2027 ⟨1984, 7, 1⟩ false = some 36 ∧
+    werktage 2027 ⟨1984, 7, 2⟩ false = some 30 ∧ werktage 2028 ⟨1984, 7, 2⟩ false = some 36 ∧
+    werktage 2015 ⟨1960, 1, 1⟩ false = none := by
   decide
 
 /-- § 129 Abs 5: Altfälle haben unter 43 32 Werktage statt 30; ab 43 ist offen, was gilt. -/

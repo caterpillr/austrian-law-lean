@@ -134,10 +134,15 @@ def innerhalbZweiJahre (ereignis kuendigung : Datum) : Bool :=
   Datum.le ereignis kuendigung && Datum.le kuendigung (Datum.plusJahre ereignis 2)
 
 /-- § 38 Abs 3 Z 2: Kündigung spätestens drei Monate vor Ablauf des Karenzurlaubes (`karenzEnde`: letzter Tag). Liegen die drei
-Monate genau einen Tag über dem Ende, ist die Zählweise offen. -/
+Monate genau einen Tag über dem Ende, ist die Zählweise offen; ebenso an einem Montag, wenn der letzte rechtzeitige Tag auf das
+Wochenende davor fiel (offene Lesart zur Verschiebung einer rückwärts gerechneten Frist). -/
 def rechtzeitigVorKarenzEnde (kuendigung karenzEnde : Datum) : Wertung :=
   let e := Datum.plusMonate kuendigung 3
-  if Datum.le e karenzEnde then .ja else if e = Datum.folgetag karenzEnde then .offen else .nein
+  if Datum.le e karenzEnde then .ja
+  else if e = Datum.folgetag karenzEnde then .offen
+  else if Datum.wochentag kuendigung = 0 ∧
+      Datum.le (Datum.plusMonate (Datum.vortag (Datum.vortag kuendigung)) 3) karenzEnde = true then .offen
+  else .nein
 
 /-- § 38 Abs 2 und 3: Besteht der Anspruch auf Abfertigung dem Grunde nach? `sonder` ist, ob ein Tatbestand des Abs 3 erfüllt
 ist (nur bei Eigenkündigung maßgeblich), `uebernahme` die unmittelbare Übernahme in ein anderes öffentliches Dienstverhältnis
@@ -274,12 +279,14 @@ theorem stmk_zwei_jahre_grenze :
     innerhalbZweiJahre ⟨2028, 2, 29⟩ ⟨2028, 2, 28⟩ = false := by
   decide
 
-/-- Grenze beidseitig (§ 38 Abs 3 Z 2): Karenz endet am 31. Oktober 2027: Kündigung am 31. Juli rechtzeitig, am 1. August
-offen (drei Monate danach ist der 1. November), am 2. August verspätet. -/
+/-- Grenze beidseitig (§ 38 Abs 3 Z 2): Karenz endet am 31. Oktober 2027: Kündigung am 31. Juli (ein Samstag) rechtzeitig, am
+1. August offen (drei Monate danach ist der 1. November), am Montag, 2. August, offen (Verschiebung vom Wochenende), am
+3. August verspätet. -/
 theorem stmk_karenz_grenze :
     rechtzeitigVorKarenzEnde ⟨2027, 7, 31⟩ ⟨2027, 10, 31⟩ = .ja ∧
     rechtzeitigVorKarenzEnde ⟨2027, 8, 1⟩ ⟨2027, 10, 31⟩ = .offen ∧
-    rechtzeitigVorKarenzEnde ⟨2027, 8, 2⟩ ⟨2027, 10, 31⟩ = .nein := by
+    rechtzeitigVorKarenzEnde ⟨2027, 8, 2⟩ ⟨2027, 10, 31⟩ = .offen ∧
+    rechtzeitigVorKarenzEnde ⟨2027, 8, 3⟩ ⟨2027, 10, 31⟩ = .nein := by
   decide
 
 /-- Grenze (§ 38 Abs 6): unter drei Jahren ein Monatsentgelt (zwei Halbe), ab drei Jahren die Hälfte der Abfertigung. -/
