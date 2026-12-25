@@ -17,7 +17,8 @@ open AustrianLawLean.SbgKBBG.Besuchspflicht in
 /-- **Frage:** Muss ein Kind mit Hauptwohnsitz in Salzburg, das am 1. September 2020 geboren ist, ab September 2025 eine
 Kinderbetreuungseinrichtung besuchen?
 **Antwort:** Ja. Das Kind vollendet das fünfte Lebensjahr mit Ablauf des 31. August 2025 (§ 22 Abs 1); die Besuchspflicht
-beginnt mit dem zweiten Montag im September 2025 (§ 22 Abs 3). Annahme: keine Befreiung nach Abs 5 oder 6. Die Pflicht kann auf Antrag auch in häuslicher Erziehung oder nach einer
+beginnt mit dem zweiten Montag im September 2025 (§ 22 Abs 3). So zählt der VwGH das Alter (95/08/0240, zu einem
+anderen Gesetz); zu diesem Gesetz gibt es keine Entscheidung. Annahme: keine Befreiung nach Abs 5 oder 6. Die Pflicht kann auf Antrag auch in häuslicher Erziehung oder nach einer
 Anzeige bei Tageseltern erfüllt werden (§ 22 Abs 2a, 2b). -/
 theorem frage_sbg_1_september : pflicht musterKind = .beginntIn 2025 := by
   decide
@@ -38,8 +39,9 @@ open AustrianLawLean.StmkKBBG.Besuchspflicht in
 /-- **Frage:** Ist ein Kind mit Hauptwohnsitz in der Steiermark, das am 1. September 2020 geboren ist, ab September 2025
 im Betriebsjahr pflichtig?
 **Antwort:** Ja. In der Steiermark zählt, wer das fünfte Lebensjahr zwischen 1. September 2024 und 31. August 2025 vollendet
-(§ 36 Abs 1); die Pflicht beginnt dann mit dem zweiten Montag im September 2025.
-Annahme: keine Ausnahme nach § 37. -/
+(§ 36 Abs 1); die Pflicht beginnt dann mit dem zweiten Montag im September 2025. Das Lebensjahr endet am Tag vor dem Geburtstag.
+So zählt der VwGH das Alter (95/08/0240, zu einem
+anderen Gesetz); zu diesem Gesetz gibt es keine Entscheidung. Annahme: keine Ausnahme nach § 37. -/
 theorem frage_stmk_1_september : pflicht musterKind = .beginntIn 2025 := by
   decide
 
@@ -56,7 +58,8 @@ theorem frage_stmk_vier_tage : umfang 4 20 = false := by
 open AustrianLawLean.BgldKBBG.Besuchspflicht in
 /-- **Frage:** Ist ein Kind mit Hauptwohnsitz im Burgenland, das am 1. September 2020 geboren und im Folgejahr schulpflichtig
 wird, im Kindergartenjahr 2025 besuchspflichtig?
-**Antwort:** Ja. Das Kind hat das fünfte Lebensjahr mit Ablauf des 31. August 2025 vollendet (§ 24 Abs 4). Annahme: die
+**Antwort:** Ja. Das Kind hat das fünfte Lebensjahr mit Ablauf des 31. August 2025 vollendet (§ 24 Abs 4). So zählt der VwGH das Alter (95/08/0240, zu einem
+anderen Gesetz); zu diesem Gesetz gibt es keine Entscheidung. Annahme: die
 Schulpflicht im Folgejahr ist gegeben und keine Ausnahme nach Abs 6 ist bewilligt. -/
 theorem frage_bgld_1_september : pflichtig musterKindErsterSeptember 2025 = true := by
   decide
