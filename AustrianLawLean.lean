@@ -1972,6 +1972,7 @@ import AustrianLawLean.Fragen.Produkthaftung
 import AustrianLawLean.Fragen.ProstitutionLaender
 import AustrianLawLean.Fragen.ProstitutionVerfahren
 import AustrianLawLean.Fragen.Pruefungsfahrzeug
+import AustrianLawLean.Fragen.PsychotherapieAusbildung
 import AustrianLawLean.Fragen.Raumordnung
 import AustrianLawLean.Fragen.RechnungshofPruefung
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
@@ -3424,7 +3425,10 @@ import AustrianLawLean.PStG.Urkunden
 import AustrianLawLean.PStG.Vornamen
 import AustrianLawLean.PStG.Zustaendigkeit
 import AustrianLawLean.PsychG.Berechtigung
+import AustrianLawLean.PsychThG.Ausbildung
+import AustrianLawLean.PsychThG.AusbildungUebergang
 import AustrianLawLean.PsychThG.Berechtigung
+import AustrianLawLean.PsychThG.Eintragung
 import AustrianLawLean.PsychThG.Pflichten
 import AustrianLawLean.PunzG.Gebuehren
 import AustrianLawLean.RAO.Eintragung

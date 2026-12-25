@@ -53,7 +53,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/PsychThG/Berechtigung.lean"
+        "AustrianLawLean/PsychThG/Berechtigung.lean",
+        "AustrianLawLean/PsychThG/Eintragung.lean"
       ]
     },
     {
@@ -66,6 +67,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/PsychThG/AusbildungUebergang.lean",
         "AustrianLawLean/PsychThG/Berechtigung.lean"
       ]
     },
@@ -79,7 +81,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/PsychThG/Berechtigung.lean"
+        "AustrianLawLean/PsychThG/Ausbildung.lean",
+        "AustrianLawLean/PsychThG/AusbildungUebergang.lean",
+        "AustrianLawLean/PsychThG/Berechtigung.lean",
+        "AustrianLawLean/PsychThG/Eintragung.lean"
       ]
     },
     {
@@ -209,6 +214,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/PsychThG/Eintragung.lean",
         "AustrianLawLean/PsychThG/Pflichten.lean"
       ]
     },
@@ -222,7 +228,203 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/PsychThG/Eintragung.lean",
         "AustrianLawLean/PsychThG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40261781",
+      "hash": "sha256:45e586e346eb72b71828ee463a7693fc743ce1b741d62966fe10712a62d8670b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40261784",
+      "hash": "sha256:1e3df7b8d21d19eb22213cb04e2908106232f3edf2fbb10e1c5ff551391a5766",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40261785",
+      "hash": "sha256:bfc2426827e6d4011556ebf84dba9290e8175b7bf412cdaa498969223fd96e6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40261787",
+      "hash": "sha256:5954d8429de5a48a0c1f2f2e5e3ebbd32a3dd657fc45428f4a3057c6294488b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40261788",
+      "hash": "sha256:bf3e88a4437b2b7759936c9acf8291a035101aafa299a93751ac31fefc9cd9e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40261789",
+      "hash": "sha256:ae0a889382faf6f44571084adda650e3dd61ee3ed02bd07b6e8eb66e9092fa00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40261791",
+      "hash": "sha256:4a24e07ad675006da1a736a987b7253bf7fc645f5acc18a5a279f7451ca3a07c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40261792",
+      "hash": "sha256:00fac797f636db07e88e53a6b9835454f723b9b0010da049806da80e6d4609a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40261793",
+      "hash": "sha256:7aa0e8bb354d91d5440ffce22df61036f8ffb689fef9b2f6f52e7aa4e721b45f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Eintragung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40261796",
+      "hash": "sha256:5e048b5968f1b0cba737a588eb252c8fd8042ab3aa280bfa5ab1fc00f46e8d9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Eintragung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40261797",
+      "hash": "sha256:a11d30673b54da2d14b719b020221dedcb27bb3454f23aaf782a663a05579d5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Eintragung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40261798",
+      "hash": "sha256:70baa7b9a9bcd7daaa15092d43f7e912a8617873aa8965a57878227908db6fa5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Eintragung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40261831",
+      "hash": "sha256:343e6f7824397df68103d90d37b088a7288d29618f361a648923c0f5b2504e8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychThG/AusbildungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40261832",
+      "hash": "sha256:8d0266334cd89c507ef04201ab0d44bd4bb9a2e5d4f89683fbb4dcb1d46cc5de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychThG/AusbildungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40261833",
+      "hash": "sha256:f7c284e018fd1423e2405e1360a9d67761df5e136c497f4e015eb83d450df3b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychThG/AusbildungUebergang.lean"
       ]
     }
   ],

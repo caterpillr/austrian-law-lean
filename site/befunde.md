@@ -701,3 +701,4 @@ im Modell, keine Rechtsauskunft.
 - **Tierschutzgremium auch ohne Belegschaft.** Nach § 21 Abs 1 TVG 2012 reicht bei Versuchseinrichtungen schon die Verwendung von mehr als 50 Tieren im Jahr, unabhängig von der Zahl der Arbeitnehmer.
 - **Wer ein Fischereirevier verpachtet, hat je nach Land andere Spielräume.** In Vorarlberg hat die Pacht zehn Jahre zu dauern. In Wien sind Eigenreviere auf mindestens zehn Jahre zu verpachten, Ausnahmen gibt es nur in besonderen Fällen.
 - **Ein fehlender Vollzugssatz schadet nicht, ein Kuvert mit Ja und Nein schon.** In Wien macht es nichts, wenn dem Entwurf eines Volksbegehrens die Schlussklauseln fehlen. In Salzburg zählt ein Stimmkuvert mit ‚ja‘ und ‚nein‘ als eine ungültige Stimme.
+- **Psychotherapie: eine Lücke im Übergang.** Wer das alte Propädeutikum schon vor 2025 abgeschlossen, das Fachspezifikum aber noch nicht begonnen hatte, ist in § 60 Abs 4 PThG 2024 nicht genannt; das Modell antwortet dort mit „nicht geregelt“.
