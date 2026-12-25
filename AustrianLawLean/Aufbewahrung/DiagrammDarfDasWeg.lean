@@ -23,7 +23,7 @@ Kauf ist mit ‚nicht für die Steuer‘ gestellt, damit die kürzere Gewährlei
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Entscheidungsbaum ‚Darf das weg?‘ als Diagramm | `streit_geht_vor`, `unbekannt_behalten`, `jede_antwort_hat_pfeil`
+-- Modultabelle: Entscheidungsbaum ‚Darf das weg?‘ als Diagramm | `streit_geht_vor`, `unbekannt_behalten`, `darfDasWeg_antwort_hat_pfeil`
 
 set_option autoImplicit false
 
@@ -217,7 +217,7 @@ def diagramm : Diagramm where
   kanten := baum.kanten
 
 /-- **Satz (jede Antwort hat ihren Pfeil):** Zu jeder Frage führt für ‚ja‘ und ‚nein‘ ein Pfeil zum Teilbaum, mit dem die Auswertung weiterrechnet. -/
-theorem jede_antwort_hat_pfeil :
+theorem darfDasWeg_antwort_hat_pfeil :
     (baum.teilbaeume.all fun t => match t with
       | .blatt _ => true
       | .frage f _ _ => [Wertung.ja, Wertung.nein].all fun w => hatKante diagramm f.id (t.kind w).kennung) = true := by
@@ -230,12 +230,12 @@ theorem unbekannt_und_anfang :
   decide +kernel
 
 /-- Jeder Knoten ist ein Link. -/
-theorem diagramm_verlinkt : alleKnotenVerlinkt diagramm = true := by decide +kernel
+theorem darfDasWeg_verlinkt : alleKnotenVerlinkt diagramm = true := by decide +kernel
 
 /-- Das Diagramm ist wohlgeformt. -/
-theorem diagramm_wohlgeformt : diagramm.Wohlgeformt := by decide +kernel
+theorem darfDasWeg_wohlgeformt : diagramm.Wohlgeformt := by decide +kernel
 
 /-- **15 Knoten:** sieben Fragen und acht Enden. -/
-theorem diagramm_zaehlen : diagramm.knoten.length = 15 ∧ diagramm.endknoten.length = 8 := by decide +kernel
+theorem darfDasWeg_zaehlen : diagramm.knoten.length = 15 ∧ diagramm.endknoten.length = 8 := by decide +kernel
 
 end AustrianLawLean.Aufbewahrung.DiagrammDarfDasWeg
