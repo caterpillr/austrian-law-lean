@@ -24,7 +24,7 @@ SOLL_ZEILEN: list[str] = [
     "165f15ae2a", "6a07a96179", "7ca53d22f7", "3ee092fbf4", "678bd485e6", "52df7f7133", "222e7489af", "8612c7eaa8", "4ea735e9cf",
 ]
 # SHA-256 des Textes außerhalb der Tabellen (Einleitung, Hinweise, Verweise, Zahlen).
-SOLL_REST = "b9dae3b6cf"
+SOLL_REST = "a813934cfa"
 
 # Zellen, die nicht aus dem Modul folgen, wörtlich (nach neuem Lesen am RIS ändern; `--summen` erneuert sie nicht).
 SOLL_LAENGER: dict[str, tuple[str, ...]] = {
@@ -60,7 +60,8 @@ SOLL_ZAHLSAETZE = [
     'Jugendliche, die vor 5 Uhr zum Betrieb oder zur Ausbildung unterwegs sein müssen, sind ebenfalls ausgenommen (§ 15 StJG, Modell).',
     '## Gasthaus und Veranstaltungen In Salzburg müssen Kinder bis 6 Jahre bei Veranstaltungen und im Kino und Theater immer begleitet sein, außer bei Kinderveranstaltungen ohne Film und Theater, die spätestens um 20 Uhr enden (§ 33 S.JG); die Ausnahme für Tanzveranstaltungen gilt ab 14 (Modell).',
     'In Tirol sind 14- und 15-Jährige auch bei Veranstaltungen von Schulen, Gemeinden, Kirchen und Jugendarbeit ohne Uhrzeit (§ 14 TJG).',
-    'Kino- und Theatervorstellungen müssen in Salzburg allein für unter 12-Jährige bis 21 Uhr, für 12 und 13 bis 23 Uhr, für 14 und 15 bis 1 Uhr enden, begleitet jeweils eine Stunde später (§ 28 S.JG).',
+    'Wer in Salzburg allein ins Kino oder Theater geht, darf nur in Vorstellungen, die rechtzeitig enden: unter 12 bis 21 Uhr, mit 12 und 13 bis 23 Uhr, mit 14 und 15 bis 1 Uhr.',
+    'In Begleitung ist es jeweils eine Stunde später (§ 28 S.JG).',
     'Nachtlokale und ähnliche Betriebe sind in mehreren Ländern auch mit Eltern verboten, etwa nach § 8 K-JSG, § 5 Oö.',
     'JSchG, § 16 NÖ JG und § 25 S.JG.',
     'Verkauft werden dürfen sie an unter 18-Jährige trotzdem nicht:',
