@@ -1,0 +1,45 @@
+# Bericht: Spaltungsgesetz vollständig, 26. 12. 2026
+
+Branch `spaltg-paket`. Kein Mensch hat die rechtliche Richtigkeit geprüft. Das Spaltungsgesetz war bisher nicht im Repo; nur die Steuerseite stand in `UmgrStG/Spaltung.lean` (unverändert). Jetzt sind alle Paragraphen abgedeckt. Was keine Berechnung hergibt, steht unter ‚Nicht modelliert‘.
+
+## Was dazukommt
+
+* `SpaltG/Spaltungsplan.lean` (§§ 1 bis 3): Aufspaltung und Abspaltung, Inhalt des Plans, Zuzahlung, Schlussbilanz, Kapital, Haftung der Organe.
+* `SpaltG/Vorbereitung.lean` (§§ 4 bis 7, 16a): Bericht, Prüfung, Verzicht, Veröffentlichung, Unterlagen, Zwischenbilanz.
+* `SpaltG/Beschluss.lean` (§§ 8, 10): drei Viertel, neun Zehntel, Zustimmung aller, Nachreichen, Sonderrechte.
+* `SpaltG/Barabfindung.lean` (§§ 9, 11): Austritt gegen Geld, Annahme, Zahlung, Überprüfung.
+* `SpaltG/Eintragung.lean` (§§ 12 bis 14, 16): Anmeldung, Beilagen, Wirkungen, Klagen danach, Auskunft.
+* `SpaltG/Glaeubiger.lean` (§ 15): Mithaftung, Sicherheit, unbeschränkte Haftung ab der Klage, Anleihen.
+* `SpaltG/Aufnahme.lean` (§§ 17, 19): Spaltung zur Aufnahme, Übergangsrecht.
+* `Fragen/Spaltung.lean`: 5 Fragen. Zwei Fehlerseiten: § 3 Abs 5 und § 17 Z 3a.
+
+## Wort für Wort mit dem Text verglichen
+
+| Funktion | Stelle | Tragende Worte |
+|---|---|---|
+| `zuzahlungZulaessig` | § 2 Abs 1 Z 3 | zehn Prozent des anteiligen Nennkapitals; Dritte beglaubigt |
+| `kapitalErhalten` | § 3 Abs 1, 2 | Summe der Nennkapitalien mindestens; gebundene Rücklagen; insoweit bei ordentlicher Herabsetzung |
+| `entbehrlich` | §§ 4 Abs 2, 5 Abs 6, 6 Abs 2, 16a | schriftlich oder zur Niederschrift; gesonderte Erklärung; verhältniswahrend |
+| `veroeffentlicht` | § 7 Abs 1, 1a | mindestens einen Monat vor dem Tag der Beschlussfassung |
+| `kleineGruppe` | § 8 Abs 3 Z 1, 2 | insgesamt nicht mehr als ein Zehntel; überwiegend |
+| `austrittsrecht` | §§ 9 Abs 1, 11 | nicht zugestimmt; Widerspruch zur Niederschrift |
+| `annahmeRechtzeitig` | § 9 Abs 1, 2 | binnen zwei Monaten; einen Monat nach der letzten Bekanntmachung |
+| `anmeldbarBoerse` | § 12 Abs 3 | Beendigung oder vergleichbare Auswirkungen; nur bei der Aufnahme |
+| `zuKlagen`, `umstellen` | § 14 Abs 3 | gegen die neuen Gesellschaften, bei der Abspaltung gegen alle |
+| `haftung`, `unbeschraenkt` | § 15 Abs 1, 3 | bis zur Höhe des Nettoaktivvermögens; gerichtlich geltend gemacht |
+| `eintragbar` | § 17 Z 7 | ein Monat; 14 Tage |
+| `neueFassung` | § 19 | Beschluss, Bestellung, Einberufung, Bereitstellung |
+
+## Zweifel
+
+* **Alte Mindestbeteiligung (§ 3 Abs 5):** Für kleine Beteiligungen `offen`.
+* **§ 15 Abs 1, Tag der Eintragung selbst:** Gesetz ‚bis zur Eintragung‘, OGH ‚vor dem Tag‘. Das Modell sagt `offen`.
+* **§ 9 Abs 2, erst annehmen, dann überprüfen lassen:** folgt aus dem Text („die das Angebot nach Abs. 1 angenommen haben“); die Folge ist hart, weil dafür nur ein Monat bleibt.
+* **§ 19 Abs 4, 7 und 8:** ohne Übergangsregel; gewählt ist der Tag der Eintragung oder der Anmeldung.
+* **§ 18 (bis 31. Dezember 2015):** Der alte Straftatbestand ist nicht nachgebaut, nur sein Ende.
+
+## Gesucht
+
+Rechtssätze nach Norm zu §§ 1 bis 19 (Justiz, VwGH, VfGH), abgefragt am 25. Dezember 2026. Materialien: 32 BlgNR XX. GP, 1334 BlgNR XXII. GP, 1252 BlgNR XXIV. GP.
+
+Neu aus dem RIS geholt: das ganze Spaltungsgesetz samt alten Fassungen. Der `.ris-cache` muss vor dem Gate kopiert werden.
