@@ -46,6 +46,9 @@ Gesucht am 25. Dezember 2026 im RIS (Norm ‚VeranstaltungsG Tir 2003 §7‘, LV
   angemeldeten Sportveranstaltung wurde aufgehoben.
 * LVwG Tirol 16. 2. 2015, LVwG-2014/26/3293-6, ECLI:AT:LVWGTI:2015:LVwG.2014.26.3293.6: Die vier Tage sind eine »„grundsätzliche“
   Frist«; die Untersagung bis unmittelbar vor Beginn ist nicht ausgeschlossen, wenn eine Beurteilung nicht früher möglich ist.
+* LVwG Tirol 27. 9. 2017, LVwG-2017/26/2126-2, ECLI:AT:LVWGTI:2017:LVwG.2017.26.2126.2: Beschwerde gegen die Untersagung des
+  weiteren Betriebs einer Paintball-Anlage (§ 7 Abs 2 lit b) abgewiesen. Die Untersagung eines laufenden Betriebs ist nicht
+  modelliert.
 * VwGH 30. 9. 2024, Ra 2023/02/0164, ECLI:AT:VWGH:2024:RA2023020164.L01: Nachbarn haben im Verfahren nach dem Gesetz von 2003 keine
   Parteistellung; nicht modelliert.
 
@@ -54,8 +57,8 @@ Gesucht am 25. Dezember 2026 im RIS (Norm ‚VeranstaltungsG Tir 2003 §7‘, LV
 1. **„sofern“ in § 7 Abs 2 lit a** gilt für beide Fälle, also auch für die verspätete Anmeldung (LVwG-2022/30/1696-5). Gegenlesart:
    nur für die unvollständige.
 2. **Vier Tage:** Spätestens am vierten Tag vor dem Beginn (`beginn` minus 4). Fällt dieser Tag auf einen freien Tag, ist zwischen
-   ihm und dem vorangehenden Werktag `offen` (`Grundlagen.Fristende.Fristfunktion.rueckwaertsBehoerde`, wie bei der Anmeldefrist). Am
-   Tag des Beginns ist `offen`, weil das Modell keine Uhrzeit kennt.
+   ihm und dem vorangehenden Werktag `offen` (`Grundlagen.Fristende.Fristfunktion.rueckwaertsBehoerde`, wie bei der Anmeldefrist). Am Tag des Beginns ist die Antwort `offen`, wenn die
+   Beurteilung nicht früher möglich war (keine Uhrzeit im Modell), sonst `nein`.
 3. **Nicht ausgeübt „durch mehr als zwei Jahre“:** Gerechnet vom letzten Tag der Ausübung; am zweiten Jahrestag sind es genau zwei
    Jahre, erloschen ist die Berechtigung am Tag danach. Die nie ausgeübte Berechtigung zählt vom Tag, den der Aufrufer angibt.
 
@@ -69,6 +72,7 @@ Gesucht am 25. Dezember 2026 im RIS (Norm ‚VeranstaltungsG Tir 2003 §7‘, LV
 
 ## Nicht modelliert
 
+* Befristung und Bedingungen der Berechtigung nach § 8 Abs 3: Sie kann auch ohne einen Fall des § 9 Abs 1 enden.
 * § 7 Abs 1 lit a (Vollständigkeit) außer über die Eingaben zu Abs 2 lit a, Bescheinigung, Abs 3 (Beschränkung), Abs 4 (Hinterlegung).
 * § 9 Abs 3 bis 5 (Zustellung, Feststellungsbescheid, Schutzmaßnahmen nach dem Erlöschen) und die Androhung der Entziehung.
 * Die Ersatzansprüche des Grundeigentümers.
@@ -113,7 +117,8 @@ structure Anmeldung where
   grundsaetze : Wertung
   /-- Die Voraussetzungen nach § 5 Abs 1 bis 3 liegen vor. -/
   person : Wertung
-  /-- Die Voraussetzungen nach § 5 Abs 4 (juristische Person) liegen vor. -/
+  /-- Die Voraussetzungen für juristische Personen (§ 5 Abs 4, bis 23. Mai 2025 Abs 3) liegen vor; `ja`, wenn eine natürliche
+  Person anmeldet. -/
   juristischePerson : Wertung
   /-- § 6 Abs 1: eine der drei Arten der Anmeldung. -/
   anmeldeart : Wertung
@@ -132,14 +137,19 @@ def grundLitB (a : Anmeldung) : Wertung :=
 /-- § 7 Abs 2 lit c. -/
 def grundLitC (a : Anmeldung) : Wertung := Wertung.oder a.verbotNach19 a.gegenBeschraenkungNach20
 
-/-- Fehlt allein eine Voraussetzung nach § 5 Abs 4, nennt lit b sie nicht (Befund): `offen`. -/
-def offenWegenVerweis (a : Anmeldung) : Wertung :=
-  if a.juristischePerson = .ja then .nein else .offen
+/-- Inkrafttreten der Umnummerierung in § 5 (LGBl. Nr. 39/2025). -/
+def umnummerierung5 : Datum := { jahr := 2025, monat := 5, tag := 24 }
+
+/-- Die Voraussetzungen der juristischen Person. Bis 23. Mai 2025 standen sie in § 5 Abs 3 und waren von lit b erfasst. Seither nennt
+lit b sie nicht (Befund): Fehlen sie, ist die Antwort `offen`. -/
+def grundJuristisch (stichtag : Datum) (a : Anmeldung) : Wertung :=
+  if Datum.lt stichtag umnummerierung5 then Wertung.nicht a.juristischePerson
+  else if a.juristischePerson = .ja then .nein else .offen
 
 /-- § 7 Abs 2: Muss die Behörde untersagen? -/
 def mussUntersagen (stichtag : Datum) (a : Anmeldung) : Option Wertung :=
   if Datum.le fassung7 stichtag then
-    some (Wertung.oder (grundLitA a) (Wertung.oder (grundLitB a) (Wertung.oder (grundLitC a) (offenWegenVerweis a))))
+    some (Wertung.oder (grundLitA a) (Wertung.oder (grundLitB a) (Wertung.oder (grundLitC a) (grundJuristisch stichtag a))))
   else none
 
 /-- § 9 Abs 1 lit a bis h: Ereignisse, die die Berechtigung erlöschen lassen. -/
@@ -156,7 +166,7 @@ inductive Ereignis where
   | insolvenz (am : Datum)
   deriving Repr
 
-/-- § 9 Abs 1: Ist die Berechtigung am Tag `tag` erloschen? Am Tag des Ereignisses selbst bleibt das Ende der Veranstaltung offen,
+/-- § 9 Abs 1: Ist die Berechtigung am Tag `tag` nach diesem Ereignis erloschen (`nein`: nicht danach, § 8 Abs 3 bleibt)? Am Tag des Ereignisses selbst bleibt das Ende der Veranstaltung offen,
 weil das Modell keine Uhrzeit kennt. -/
 def erloschen (tag : Datum) : Ereignis → Option Wertung
   | .einzelOderWiederkehrend ende =>
@@ -186,7 +196,8 @@ def auftragAnEigentuemer (stichtag : Datum) (ausfall zugestimmt geduldet abwehrU
 /-- Der Beginn der Beispielveranstaltung: Dienstag, 15. Juni 2027. -/
 def beispielBeginn : Datum := { jahr := 2027, monat := 6, tag := 15 }
 
-/-- § 7 Abs 1 lit b: Nach dem angegebenen Beginn ist nie mehr zu untersagen. -/
+/-- § 7 Abs 1 lit b: Ein Bescheid nach dem angegebenen Beginn wahrt diese Frist nie. Über die Untersagung des weiteren Betriebs sagt
+der Satz nichts. -/
 theorem nie_nach_beginn (beginn bescheid : Datum) (w : Wertung) (hf : Datum.le fassung7 bescheid = true)
     (h : Datum.lt beginn bescheid = true) : untersagungRechtzeitig beginn bescheid w = some .nein := by
   simp [untersagungRechtzeitig, hf, h]
@@ -195,7 +206,7 @@ example : untersagungRechtzeitig beispielBeginn { jahr := 2027, monat := 6, tag 
   nie_nach_beginn _ _ _ (by decide +kernel) (by decide +kernel)
 
 /-- Die vier Tage: Freitag, 11. Juni, ist der vierte Tag vor dem 15. Juni. Bis dahin ja, danach nur, wenn die Beurteilung nicht früher
-möglich war; am Tag des Beginns selbst offen. -/
+möglich war; am Tag des Beginns selbst dann offen, sonst nein. -/
 theorem vier_tage_grenzen :
     untersagungRechtzeitig beispielBeginn { jahr := 2027, monat := 6, tag := 11 } .nein = some .ja ∧
     untersagungRechtzeitig beispielBeginn { jahr := 2027, monat := 6, tag := 12 } .nein = some .nein ∧
@@ -233,6 +244,9 @@ theorem untersagen_beispiele :
     mussUntersagen beispielBeginn { musterAnmeldung with verbotNach19 := .ja } = some .ja ∧
     mussUntersagen beispielBeginn { musterAnmeldung with gegenBeschraenkungNach20 := .ja } = some .ja ∧
     mussUntersagen beispielBeginn { musterAnmeldung with juristischePerson := .nein } = some .offen ∧
+    mussUntersagen { jahr := 2025, monat := 5, tag := 24 } { musterAnmeldung with juristischePerson := .nein } = some .offen ∧
+    mussUntersagen { jahr := 2025, monat := 5, tag := 23 } { musterAnmeldung with juristischePerson := .nein } = some .ja ∧
+    mussUntersagen { jahr := 2025, monat := 5, tag := 23 } musterAnmeldung = some .nein ∧
     mussUntersagen { jahr := 2023, monat := 12, tag := 31 } musterAnmeldung = none := by
   decide +kernel
 

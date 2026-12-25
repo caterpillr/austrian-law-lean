@@ -45,7 +45,7 @@ Personen war Abs 3. Das Übergangsrecht (§ 33) betrifft Berechtigungen aus den 
 
 ## Rechtsprechung
 
-Gesucht am 25. Dezember 2026 im RIS (Rechtssätze VwGH, Suchworte ‚Tiroler Veranstaltungsgesetz‘: 14 Treffer; LVwG: 50 Treffer, nach
+Gesucht am 25. Dezember 2026 im RIS (Rechtssätze VwGH, Suchworte ‚Tiroler Veranstaltungsgesetz‘: 14 Treffer; LVwG, Suchworte ‚Tiroler Veranstaltungsgesetz 2003‘: 50 Treffer, nach
 Normen gefiltert). Zu § 5 Abs 2 und § 16 Abs 1 gibt es nur VwGH 6. 7. 2005, AW 2005/05/0070 (ECLI:AT:VWGH:2005:AW2005050070.A01),
 eine Entscheidung über die aufschiebende Wirkung ohne Aussage zum Inhalt der Verlässlichkeit. Zu §§ 6a und 18 kein Treffer.
 

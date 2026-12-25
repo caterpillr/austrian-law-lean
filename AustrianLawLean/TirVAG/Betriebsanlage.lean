@@ -39,7 +39,7 @@ Abs 5 verlangt für ältere Betriebsanlagen den Stand der Technik ihrer Errichtu
 
 ## Rechtsprechung
 
-Gesucht am 25. Dezember 2026 im RIS (Rechtssätze VwGH, Suchworte ‚Tiroler Veranstaltungsgesetz‘: 14 Treffer; LVwG: 50 Treffer, nach
+Gesucht am 25. Dezember 2026 im RIS (Rechtssätze VwGH, Suchworte ‚Tiroler Veranstaltungsgesetz‘: 14 Treffer; LVwG, Suchworte ‚Tiroler Veranstaltungsgesetz 2003‘: 50 Treffer, nach
 Normen gefiltert): zu §§ 11 bis 15 des Gesetzes von 2003 kein Treffer.
 
 ## Annahmen und Lesarten
@@ -97,7 +97,7 @@ def nachkontrolleRechtzeitig (festgestellt tag : Datum) : Option Wertung :=
 def ausserBetriebZuNehmen (stichtag : Datum) (erheblichBeeintraechtigt erkanntOderGeprueft : Wertung) : Option Wertung :=
   if Datum.le fassung stichtag then some (Wertung.und erheblichBeeintraechtigt erkanntOderGeprueft) else none
 
-/-- § 14 Abs 2: Darf die Anlage wieder in Betrieb genommen werden? `durchPruefung`: Der Mangel wurde durch eine Überprüfung
+/-- § 14 Abs 2: Steht § 14 Abs 2 der Wiederinbetriebnahme nicht entgegen? Eine Untersagung nach § 15 Abs 1 bleibt außer Betracht. `durchPruefung`: Der Mangel wurde durch eine Überprüfung
 festgestellt. -/
 def wiederInbetriebnahme (stichtag : Datum) (behoben durchPruefung neuePruefungBefugt : Bool) : Option Bool :=
   if Datum.le fassung stichtag then some (behoben && (!durchPruefung || neuePruefungBefugt)) else none

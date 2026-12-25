@@ -2,10 +2,10 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Vorarlberger Veranstaltungsgesetz: Veranstalter, Anordnung und Untersagung, Widerruf, Überwachung, Strafen (§§ 2, 3, 6, 7, 10, 14)
+# Vorarlberger Veranstaltungsgesetz: Veranstalter, Anordnung und Untersagung, Widerruf, Überwachung, Strafen (§§ 2, 3, 7, 10, 14)
 
 Fassung: RIS, Landesrecht konsolidiert, Gesetzesnummer 20000253; § 2 LVB40040854 (in Kraft seit 18. April 2020), § 3 LVB40003474
-(seit 17. Juli 2002), § 6 LVB40003476 (seit 1. Jänner 2014), § 7 LVB40003477 (seit 1. Jänner 2014), § 10 LVB40003480 (seit
+(seit 17. Juli 2002), § 7 LVB40003477 (seit 1. Jänner 2014), § 10 LVB40003480 (seit
 1. September 2007), § 14 LVB40032986 (seit 1. Jänner 2018); abgerufen am 25. Dezember 2026. CC BY 4.0.
 
 Wortlaut (RIS, Auszug):
@@ -62,14 +62,14 @@ Gesucht am 25. Dezember 2026 im RIS (Rechtssätze VwGH, Suchworte ‚Vorarlberge
 
 ## Nicht modelliert
 
-* § 2 Abs 3 (Pflichtenkatalog der Sicherheit) und Abs 5, § 4, § 6 Abs 2 (Verwendung der Sicherheit), § 10 Abs 1 bis 4 und 6,
-  §§ 11 bis 13, § 14 Abs 4 nur für den Verfall nach dem Eigentum.
+* § 2 Abs 3 (Pflichtenkatalog der Sicherheit) und Abs 5, § 4, § 6 (Sicherheitsleistung), § 10 Abs 1 bis 3 und 6, §§ 11 bis 13.
+* § 14 Abs 4: ob die Gegenstände tatsächlich für verfallen erklärt werden (Ermessen); § 14 Abs 1 lit a bis h.
 * Das Maß der Geldstrafe (bis 2.000 Euro in `VbgVAG.Bewilligung`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3, 6, 7, 10, 14 Vorarlberger Veranstaltungsgesetz | `ohne_gefahr_und_mangel_keine_massnahme`, `widerruf_jeder_grund`, `untersagung_nur_befugnis`
+-- Modultabelle: §§ 2, 3, 7, 10, 14 Vorarlberger Veranstaltungsgesetz | `ohne_gefahr_und_mangel_keine_massnahme`, `widerruf_jeder_grund`, `untersagung_nur_befugnis`
 
 namespace AustrianLawLean.VbgVAG.Pflichten
 
@@ -83,7 +83,7 @@ def fassung2 : Datum := { jahr := 2020, monat := 4, tag := 18 }
 /-- Inkrafttreten der modellierten Fassung des § 3. -/
 def fassung3 : Datum := { jahr := 2002, monat := 7, tag := 17 }
 
-/-- Inkrafttreten der modellierten Fassungen der §§ 6 und 7. -/
+/-- Inkrafttreten der modellierten Fassung des § 7. -/
 def fassung7 : Datum := { jahr := 2014, monat := 1, tag := 1 }
 
 /-- Inkrafttreten der modellierten Fassung des § 10. -/
@@ -155,11 +155,6 @@ def massnahme (stichtag : Datum) (l : Lage) : Option Massnahme :=
       | .nein, _ => befugnis l)
   else none
 
-/-- § 6 Abs 1: Die Behörde kann eine Sicherheit verlangen; sie haftet nur für Auflagen zur Wiederherstellung des bisherigen
-Zustandes. -/
-def sicherheitHaftet (stichtag : Datum) (auflageZurWiederherstellung : Bool) : Option Bool :=
-  if Datum.le fassung7 stichtag then some auflageZurWiederherstellung else none
-
 /-- § 7: Ist die Bewilligung zu widerrufen? -/
 def widerrufPflicht (stichtag : Datum) (weggefallen anfangsFehlten wiederholtMissachtet beharrlichNichtErfuellt : Wertung) :
     Option Wertung :=
@@ -167,11 +162,13 @@ def widerrufPflicht (stichtag : Datum) (weggefallen anfangsFehlten wiederholtMis
     some (Wertung.oder weggefallen (Wertung.oder anfangsFehlten (Wertung.oder wiederholtMissachtet beharrlichNichtErfuellt)))
   else none
 
-/-- § 10 Abs 5 Satz 1: Darf verhindert oder abgebrochen werden? `verbotNachSpielen` ist § 9 Abs 1, `verbotNachVerordnung` § 9 Abs 5. -/
-def abbruchZulaessig (stichtag : Datum) (entgegenUntersagung ohneBewilligung verbotNachSpielen verbotNachVerordnung : Bool) :
-    Option Bool :=
+/-- § 10 Abs 4 Satz 2 und Abs 5 Satz 1: Darf abgebrochen werden? `maengelErfordern` ist die Notwendigkeit des Abbruchs, bis Mängel
+im Sinne des § 2 Abs 3 behoben sind (Abs 4); `verbotNachSpielen` ist § 9 Abs 1, `verbotNachVerordnung` § 9 Abs 5. -/
+def abbruchZulaessig (stichtag : Datum) (entgegenUntersagung ohneBewilligung verbotNachSpielen verbotNachVerordnung : Bool)
+    (maengelErfordern : Wertung) : Option Wertung :=
   if Datum.le fassung10 stichtag then
-    some (entgegenUntersagung || ohneBewilligung || verbotNachSpielen || verbotNachVerordnung)
+    some (Wertung.oder (Wertung.ofBool (entgegenUntersagung || ohneBewilligung || verbotNachSpielen || verbotNachVerordnung))
+      maengelErfordern)
   else none
 
 /-- § 14 Abs 1 lit i: Begeht die verfügungsberechtigte Person eine Übertretung, die eine Liegenschaft zur Verfügung stellt? -/
@@ -248,15 +245,15 @@ theorem widerruf_jeder_grund :
     widerrufPflicht { jahr := 2013, monat := 12, tag := 31 } .ja .ja .ja .ja = none := by
   decide +kernel
 
-/-- §§ 6, 10 und 14 an Beispielen. -/
+/-- §§ 10 und 14 an Beispielen. -/
 theorem abbruch_und_verfall :
-    sicherheitHaftet beispielTag true = some true ∧
-    sicherheitHaftet beispielTag false = some false ∧
-    abbruchZulaessig beispielTag true false false false = some true ∧
-    abbruchZulaessig beispielTag false true false false = some true ∧
-    abbruchZulaessig beispielTag false false true false = some true ∧
-    abbruchZulaessig beispielTag false false false true = some true ∧
-    abbruchZulaessig beispielTag false false false false = some false ∧
+    abbruchZulaessig beispielTag true false false false .nein = some .ja ∧
+    abbruchZulaessig beispielTag false true false false .nein = some .ja ∧
+    abbruchZulaessig beispielTag false false true false .nein = some .ja ∧
+    abbruchZulaessig beispielTag false false false true .nein = some .ja ∧
+    abbruchZulaessig beispielTag false false false false .nein = some .nein ∧
+    abbruchZulaessig beispielTag false false false false .ja = some .ja ∧
+    abbruchZulaessig beispielTag false false false false .offen = some .offen ∧
     liegenschaftUebertretung beispielTag true .ja = some .ja ∧
     liegenschaftUebertretung beispielTag false .ja = some .nein ∧
     verfallMoeglich beispielTag true true false .nein = some .ja ∧

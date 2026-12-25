@@ -34,7 +34,7 @@ modellierten Fassung `none`. Die früheren Fassungen der §§ 19, 21 und 26a sin
 
 ## Rechtsprechung
 
-Gesucht am 25. Dezember 2026 im RIS (Rechtssätze VwGH, Suchworte ‚Tiroler Veranstaltungsgesetz‘: 14 Treffer; LVwG: 50 Treffer, nach
+Gesucht am 25. Dezember 2026 im RIS (Rechtssätze VwGH, Suchworte ‚Tiroler Veranstaltungsgesetz‘: 14 Treffer; LVwG, Suchworte ‚Tiroler Veranstaltungsgesetz 2003‘: 50 Treffer, nach
 Normen gefiltert): zu § 19 Abs 1 lit d und Abs 2, § 21 und § 26a des geltenden Textes kein Treffer. VwGH 24. 4. 2007, 2004/05/0268,
 ECLI:AT:VWGH:2007:2004050268.X01, betrifft die Beschlagnahme von Glücksspielautomaten vor § 26a und ist nicht angewandt.
 
