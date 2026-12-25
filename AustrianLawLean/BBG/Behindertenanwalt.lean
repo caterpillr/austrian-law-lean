@@ -52,6 +52,8 @@ Bestellungen vor dem 1. Juli 2018 antwortet `periodeEnde` mit `none`.
 * @nicht-modelliert p13c/abs2: Bezahlung nach dem GehG und dem VBG, Ersatz der Reisekosten: Verweise auf Dienstrecht.
 * @nicht-modelliert p13c/abs3: befristetes Dienstverhältnis zum Bund bei Bestellung von außen.
 * @nicht-modelliert p13c/abs4: Ausschreibung nach dem Ausschreibungsgesetz 1989 und Einladung an Menschen mit Behinderungen.
+* @nicht-modelliert p13c/abs7/satz2-5: Übermittlung der Unterlagen, Kommission des Behindertenrats und deren Zusammensetzung, unabhängiges Hearing.
+* @nicht-modelliert p13c/abs7/satz7-8: Datenschutz und Löschung.
 * @nicht-modelliert p13c/abs8: Inhalt des Gutachtens.
 * @nicht-modelliert p13c/abs9: Inhalt der Veröffentlichung.
 * @nicht-modelliert p13c/abs10: kein Rechtsanspruch auf Bestellung, keine Parteistellung, Verständigung.
@@ -101,17 +103,20 @@ structure Bewerbung where
   deriving Repr
 
 /-- Voraussetzungen der Bestellung im Modell. @key p13c/abs5 p13c/abs12 -/
-def bestellbar (b : Bewerbung) : Wertung :=
-  Wertung.und b.handlungsfaehig (Wertung.ofBool (b.hearing && b.beiratAngehoert))
+def bestellbar (stichtag : Datum) (b : Bewerbung) : Option Wertung :=
+  if Datum.lt stichtag reform then none
+  else some (Wertung.und b.handlungsfaehig (Wertung.ofBool (b.hearing && b.beiratAngehoert)))
 
-theorem ohne_anhoerung_nie (h : Wertung) (hr : Bool) : bestellbar ⟨h, hr, false⟩ = .nein := by
-  cases h <;> cases hr <;> rfl
+theorem ohne_anhoerung_nie (h : Wertung) (hr : Bool) : bestellbar ⟨2026, 1, 1⟩ ⟨h, hr, false⟩ = some .nein := by
+  cases h <;> cases hr <;> decide
 
-theorem handlungsunfaehig_nie (hr ba : Bool) : bestellbar ⟨.nein, hr, ba⟩ = .nein := by cases hr <;> cases ba <;> rfl
+theorem handlungsunfaehig_nie (hr ba : Bool) : bestellbar ⟨2026, 1, 1⟩ ⟨.nein, hr, ba⟩ = some .nein := by
+  cases hr <;> cases ba <;> decide
 
-example : bestellbar ⟨.ja, true, true⟩ = .ja := by decide
-example : bestellbar ⟨.ja, false, true⟩ = .nein := by decide
-example : bestellbar ⟨.offen, true, true⟩ = .offen := by decide
+example : bestellbar ⟨2026, 1, 1⟩ ⟨.ja, true, true⟩ = some .ja := by decide
+example : bestellbar ⟨2026, 1, 1⟩ ⟨.ja, false, true⟩ = some .nein := by decide
+example : bestellbar ⟨2026, 1, 1⟩ ⟨.offen, true, true⟩ = some .offen := by decide
+example : bestellbar ⟨2024, 7, 18⟩ ⟨.ja, true, true⟩ = none := by decide
 
 /-- Bewerber mit Rang der Eignung (größer ist besser) und Behinderung. -/
 structure Bewerber where
@@ -144,11 +149,16 @@ def gutachtenRechtzeitig (ablaufBewerbung vorlage : Datum) : Wertung :=
 example : gutachtenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = .ja := by decide +kernel
 example : gutachtenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ = .nein := by decide +kernel
 
-/-- § 13c Abs 11 Satz 2: Die Veröffentlichung bleibt mindestens einen und höchstens sechs Monate ersichtlich. @key p13c/abs11 -/
-def veroeffentlichungZulaessig (monate : Nat) : Bool := decide (1 ≤ monate ∧ monate ≤ 6)
+/-- § 13c Abs 11 Satz 2: Eine Veröffentlichung, die am `ab` erschien und am `bis` entfernt wird, war mindestens einen und höchstens
+    sechs Monate ersichtlich (Monate nach `Datum.plusMonate`); `none` vor dem 19. 7. 2024. @key p13c/abs11 -/
+def veroeffentlichungZulaessig (ab bis : Datum) : Option Bool :=
+  if Datum.lt ab reform then none
+  else some (Datum.le (Datum.plusMonate ab 1) bis && Datum.le bis (Datum.plusMonate ab 6))
 
-example : veroeffentlichungZulaessig 0 = false ∧ veroeffentlichungZulaessig 1 = true ∧ veroeffentlichungZulaessig 6 = true ∧
-    veroeffentlichungZulaessig 7 = false := by decide
+example : veroeffentlichungZulaessig ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ = some false ∧
+    veroeffentlichungZulaessig ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some true ∧ veroeffentlichungZulaessig ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ = some true ∧
+    veroeffentlichungZulaessig ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ = some false ∧ veroeffentlichungZulaessig ⟨2024, 1, 1⟩ ⟨2024, 3, 1⟩ = none := by
+  decide +kernel
 
 /-- Letzter Tag des Monats von `d`. -/
 def monatsende (d : Datum) : Datum := ⟨d.jahr, d.monat, Datum.tageImMonat d.jahr d.monat⟩
@@ -179,38 +189,43 @@ structure Funktionslage where
   geburt : Datum
   deriving Repr
 
-/-- § 13d Abs 1 Z 1 bis 5: `ja`, wenn die Funktion am Tag `tag` beendet ist; die Z 2 bis 4 wirken ab ihrem Eintritt (Eingabe als
+/-- § 13d Abs 1 Z 1 bis 5: `none` vor dem 19. 7. 2024 (die Aufzählung und die Altersgrenze stehen erst in dieser Fassung);
+    sonst `ja`, wenn die Funktion am Tag `tag` beendet ist; die Z 2 bis 4 wirken ab ihrem Eintritt (Eingabe als
     Wahrheitswert für den Tag). `offen` nur im Band der Zählweise nach Z 5. @key p13d/abs1 -/
-def beendet (l : Funktionslage) (tag : Datum) : Wertung :=
-  Wertung.oder
+def beendet (l : Funktionslage) (tag : Datum) : Option Wertung :=
+  if Datum.lt tag reform then none else some (Wertung.oder
     (Wertung.ofBool (l.dienstverhaeltnisAufgeloest || l.ausgeschieden || l.enthoben ||
       (!l.weiterbestellt && Datum.lt l.periodeEnde tag)))
     (if Datum.lt (altersende l.geburt).2 tag then .ja
-     else if Datum.lt (altersende l.geburt).1 tag then .offen else .nein)
+     else if Datum.lt (altersende l.geburt).1 tag then .offen else .nein))
 
 def muster : Funktionslage :=
   { periodeEnde := ⟨2029, 10, 1⟩, weiterbestellt := false, dienstverhaeltnisAufgeloest := false, ausgeschieden := false,
     enthoben := false, geburt := ⟨1961, 6, 1⟩ }
 
 /-- Die Altersgrenze beendet die Funktion vor Ablauf der Periode. -/
-theorem altersgrenze_vor_periode : beendet muster ⟨2026, 7, 1⟩ = .ja ∧ beendet muster ⟨2026, 5, 31⟩ = .nein ∧
-    beendet muster ⟨2026, 6, 30⟩ = .offen := by decide +kernel
+theorem altersgrenze_vor_periode : beendet muster ⟨2026, 7, 1⟩ = some .ja ∧ beendet muster ⟨2026, 5, 31⟩ = some .nein ∧
+    beendet muster ⟨2026, 6, 30⟩ = some .offen ∧ beendet muster ⟨2024, 7, 18⟩ = none := by decide +kernel
 
-theorem enthoben_beendet (l : Funktionslage) (t : Datum) (h : l.enthoben = true) : beendet l t = .ja := by
+theorem enthoben_beendet (l : Funktionslage) (t : Datum) (hs : Datum.lt t reform = false) (h : l.enthoben = true) :
+    beendet l t = some .ja := by
   unfold beendet
-  rw [h]
+  rw [h, hs]
   simp [Wertung.ofBool, Wertung.oder]
 
-theorem anwalt_ohne_weiterfuehrung :
-    beendet { muster with geburt := ⟨1990, 1, 1⟩ } ⟨2029, 10, 2⟩ = .ja ∧
-    beendet { muster with geburt := ⟨1990, 1, 1⟩ } ⟨2029, 10, 1⟩ = .nein ∧
-    beendet { muster with geburt := ⟨1990, 1, 1⟩, weiterbestellt := true } ⟨2029, 10, 2⟩ = .nein := by decide +kernel
+example : beendet { muster with enthoben := true } ⟨2026, 1, 1⟩ = some .ja :=
+  enthoben_beendet _ _ (by decide) rfl
 
-example : beendet { muster with ausgeschieden := true } ⟨2025, 1, 1⟩ = .ja ∧
-    beendet { muster with dienstverhaeltnisAufgeloest := true } ⟨2025, 1, 1⟩ = .ja := by decide +kernel
+theorem anwalt_ohne_weiterfuehrung :
+    beendet { muster with geburt := ⟨1990, 1, 1⟩ } ⟨2029, 10, 2⟩ = some .ja ∧
+    beendet { muster with geburt := ⟨1990, 1, 1⟩ } ⟨2029, 10, 1⟩ = some .nein ∧
+    beendet { muster with geburt := ⟨1990, 1, 1⟩, weiterbestellt := true } ⟨2029, 10, 2⟩ = some .nein := by decide +kernel
+
+example : beendet { muster with ausgeschieden := true } ⟨2025, 1, 1⟩ = some .ja ∧
+    beendet { muster with dienstverhaeltnisAufgeloest := true } ⟨2025, 1, 1⟩ = some .ja := by decide +kernel
 
 /-- § 13e Abs 1 Satz 1 mit § 55 Abs 7: Ende der fünfjährigen Periode der Stellvertretung; eine vor der Novelle auf unbestimmte Zeit
-    erfolgte Bestellung beginnt am 19. 7. 2024. @key p13e/abs1/satz1 -/
+    erfolgte Bestellung beginnt am 19. 7. 2024. @key p13e/abs1/satz1 p55/abs7/satz2 -/
 def stellvertretungEnde (bestellt : Datum) : Datum :=
   Datum.plusJahre (if Datum.lt bestellt reform then reform else bestellt) 5
 
@@ -221,9 +236,11 @@ example : stellvertretungEnde ⟨2025, 3, 1⟩ = ⟨2030, 3, 1⟩ := by decide +
 def stellvertretungImAmt (abgelaufen neueBestellt : Bool) : Bool := !abgelaufen || !neueBestellt
 
 /-- § 13e Abs 2 Satz 1: Vertretung nur bei längerfristiger, durchgehender Verhinderung. @key p13e/abs2/satz1 -/
-def vertritt (laengerfristig durchgehend : Wertung) : Wertung := Wertung.und laengerfristig durchgehend
+def vertritt (stichtag : Datum) (laengerfristig durchgehend : Wertung) : Option Wertung :=
+  if Datum.lt stichtag reform then none else some (Wertung.und laengerfristig durchgehend)
 
 example : stellvertretungImAmt true false = true ∧ stellvertretungImAmt true true = false := by decide
-example : vertritt .ja .ja = .ja ∧ vertritt .ja .nein = .nein ∧ vertritt .offen .ja = .offen := by decide
+example : vertritt ⟨2026, 1, 1⟩ .ja .ja = some .ja ∧ vertritt ⟨2026, 1, 1⟩ .ja .nein = some .nein ∧
+    vertritt ⟨2026, 1, 1⟩ .offen .ja = some .offen ∧ vertritt ⟨2024, 1, 1⟩ .ja .ja = none := by decide
 
 end AustrianLawLean.BBG.Behindertenanwalt
