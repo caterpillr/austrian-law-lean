@@ -283,6 +283,10 @@ def musterLage : Lage :=
     indexNeu := 1000, indexBasis := 1000, hochhaus := false, zusicherungsBetrag := none, baugruppenZuschlag := none,
     neben := 0, befristung := .unbefristet }
 
+/-- Der Zuschlag kommt schon am 1. Jänner 2025 in Betracht. -/
+example : zuschlagMoeglich { musterLage with
+    tag := ⟨2025, 1, 1⟩, zusicherung := ⟨2025, 1, 1⟩, baugruppenZuschlag := some 25 } = 25 := by decide
+
 /-- Das Muster mit dem von der Stadt Wien für 2026 veröffentlichten Höchstwert von 6,55 Euro je m² (siehe Kopf). -/
 def musterLage2026 : Lage := { musterLage with indexNeu := 655, indexBasis := 497 }
 
@@ -418,6 +422,10 @@ example : evbAltZulaessig ⟨2000, 6, 1⟩ ⟨2013, 12, 31⟩ true .unbefristet 
     evbAltZulaessig ⟨2015, 6, 1⟩ ⟨2025, 5, 31⟩ true .unbefristet 10000 10000 300 = some false ∧
     evbAltZulaessig ⟨2015, 6, 1⟩ ⟨2025, 5, 31⟩ true .unbefristet 6000 10000 300 = some true := by decide
 
+/-- Einen Cent über dem Drittel und über dem Fünftel nicht mehr. -/
+example : evbAltZulaessig ⟨2015, 6, 1⟩ ⟨2025, 6, 1⟩ true .unbefristet 10001 10000 300 = some false ∧
+    evbAltZulaessig ⟨2015, 6, 1⟩ ⟨2025, 5, 31⟩ true .unbefristet 6001 10000 300 = some false := by decide
+
 /-- § 62 Abs 1 Z 4: der Betrag aus dem Einheitswert, jährlich höchstens 6 vH, nur wenn die Grundkosten nicht nach § 69 Abs 1
     überwälzt wurden, auf Förderungsdauer; bei Befristung um 25 vH gemindert (§ 64 Abs 3). `none` außerhalb der Förderungsdauer
     und vor dem 1. Jänner 2014. -/
@@ -499,6 +507,14 @@ example : rueckforderungUnverjaehrt ⟨2015, 5, 31⟩ false ⟨2030, 1, 1⟩ = .
 /-- Beginn 2. Jänner 2018, Ende 2. Jänner 2021: ein Monat später offen, ein Jahr später verjährt. -/
 example : rueckforderungUnverjaehrt ⟨2018, 1, 2⟩ false ⟨2021, 2, 1⟩ = .offen ∧
     rueckforderungUnverjaehrt ⟨2018, 1, 2⟩ false ⟨2022, 1, 3⟩ = .nein := by decide +kernel
+
+/-- Ränder der Lesart (5): Beginn bis 30. April 2020, Fristende ab 22. März 2020, höchstens 45 Tage darüber. -/
+example : rueckforderungUnverjaehrt ⟨2020, 4, 30⟩ false ⟨2023, 5, 30⟩ = .offen ∧
+    rueckforderungUnverjaehrt ⟨2020, 5, 1⟩ false ⟨2023, 5, 30⟩ = .nein ∧
+    rueckforderungUnverjaehrt ⟨2017, 3, 22⟩ false ⟨2020, 4, 6⟩ = .offen ∧
+    rueckforderungUnverjaehrt ⟨2017, 3, 21⟩ false ⟨2020, 4, 6⟩ = .nein ∧
+    rueckforderungUnverjaehrt ⟨2018, 1, 2⟩ false ⟨2021, 2, 16⟩ = .offen ∧
+    rueckforderungUnverjaehrt ⟨2018, 1, 2⟩ false ⟨2021, 2, 17⟩ = .nein := by decide +kernel
 
 /-! ## Aufteilung nach Anteilen (§ 62 Abs 2, § 63 Abs 4, § 64 Abs 4) -/
 

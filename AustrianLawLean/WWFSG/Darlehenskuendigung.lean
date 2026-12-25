@@ -228,6 +228,10 @@ example : nichtverwendung ⟨2026, 1, 1⟩ ⟨2020, 1, 1⟩ .ja .keine = some .n
     nichtverwendung ⟨2026, 1, 1⟩ ⟨2026, 1, 2⟩ .nein .keine = none ∧
     nichtverwendung ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ .nein .keine = some .ja := by decide
 
+/-- Die Ränder 1. Jänner 2014 (gelesene Fassung) und 1. Jänner 2025 (neue Ausnahmen). -/
+example : nichtverwendung ⟨2014, 1, 1⟩ ⟨2010, 1, 1⟩ .nein .keine = some .ja ∧
+    nichtverwendung ⟨2025, 1, 1⟩ ⟨2025, 1, 1⟩ .nein .stadtWien = some .nein := by decide
+
 /-- Ist der Beurteilungstag vor 2025, wirken die neuen Ausnahmen auch bei sonst neuem Recht nicht. -/
 example : nichtverwendung ⟨2024, 12, 31⟩ ⟨2024, 1, 1⟩ .nein .stadtWien = some .ja := by decide
 

@@ -228,6 +228,8 @@ example : monatlichCent ⟨2026, 12, 25⟩ { musterLage with wegMeter := 1999 } 
 example : anspruch { musterLage with wegMeter := 500, behindert := true, ohneVerkehrsmittelUnzumutbar := true } = true := by
   decide
 example : anspruch { musterLage with wegMeter := 500, behindert := true } = false := by decide
+example : anspruch { musterLage with wegMeter := 0, behindert := true, ohneVerkehrsmittelUnzumutbar := true } = false ∧
+    anspruch { musterLage with wegMeter := 1, behindert := true, ohneVerkehrsmittelUnzumutbar := true } = true := by decide
 example : anspruch { musterLage with familienbeihilfeGewaehrt := false, nurWegenAuslandsbeihilfeKeine := true } = true := by
   decide
 example : anspruch { musterLage with familienbeihilfeGewaehrt := false } = false := by decide
