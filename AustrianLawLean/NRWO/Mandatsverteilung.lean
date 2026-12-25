@@ -88,7 +88,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * Wiederholung bei Überhangmandaten im 1. und 2. Verfahren (§ 107 Abs 7) sowie Parteien ohne
   Bundeswahlvorschlag (§ 106 Abs 1).
 * Verteilung der 183 Mandate auf die neun Landes- und 39 Regionalwahlkreise nach der Volkszählung
-  (§ 4 NRWO) und Vorzugsstimmen (§§ 98, 102, 108 NRWO).
+  (§ 4 NRWO). Die Vorzugsstimmen (§§ 98, 102, 108 NRWO) stehen in `NRWO.Vorzugsstimmen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

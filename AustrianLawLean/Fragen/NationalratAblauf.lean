@@ -47,13 +47,13 @@ theorem frage_vorzugsstimmen :
     schwelle (AVG.Fristen.tagNr 2024 9 29) .region 10000 1399 = some false := by decide
 
 open NRWO.Nachruecken NRWO.Vorzugsstimmen in
-/-- **Frage:** Auf der Bundesliste hat der dritte Kandidat die meisten Vorzugsstimmen. Rückt er als Erster nach, wenn
-    später ein Mandat dieser Liste frei wird?
-    **Antwort:** Nein, nicht wegen der Vorzugsstimmen. Beim Nachrücken auf der Bundesliste zählt allein die
-    Reihenfolge der Liste; die Vorzugsstimmen zählen nur bei der Vergabe nach der Wahl. Das Beispiel nimmt an, dass
-    noch niemand von der Liste ein Mandat hat. -/
+/-- **Frage:** Auf der Bundesliste hat der dritte Kandidat mehr Vorzugsstimmen als der zweite, aber weniger als 7
+    Prozent. Der erste hat ein Mandat. Nun wird ein weiteres Mandat dieser Liste frei. Rückt der dritte vor dem
+    zweiten nach?
+    **Antwort:** Nein. Beim Nachrücken auf der Bundesliste zählt allein die Reihenfolge der Liste; es rückt der zweite
+    nach. -/
 theorem frage_nachruecken_bund :
-    berufen (AVG.Fristen.tagNr 2024 9 29) .bund 1000 [0, 0, 500] [] [] [] [] = some (some 0) := by decide
+    berufen (AVG.Fristen.tagNr 2024 9 29) .bund 1000 [0, 0, 60] [0] [] [] [] [] = some (some 1) := by decide
 
 open NRWO.Wahlvorschlag in
 /-- **Frage:** Wir wollen in Vorarlberg antreten und haben keine Abgeordneten. Reichen 100 Unterstützer auch in Wien?
@@ -64,11 +64,12 @@ theorem frage_unterstuetzung :
 
 open NRWO.Wahlvorschlag in
 /-- **Frage:** Jemand wurde wegen einer vorsätzlichen Tat aus dem Jahr 2020 zu sieben Monaten unbedingt verurteilt und
-    hat die Strafe am 1. März 2024 verbüßt. Darf er bei der Wahl am 29. September 2024 kandidieren?
-    **Antwort:** Ja, was den Ausschluss betrifft: Er endet sechs Monate nach der Vollstreckung, also Anfang September.
-    Vorausgesetzt sind Staatsbürgerschaft, 18 Jahre und keine weitere Verurteilung. -/
+    hat die Strafe am 1. März 2024 verbüßt. Kann er bei der Wahl am 29. September 2024 (Stichtag 9. Juli)
+    kandidieren?
+    **Antwort:** Nein. Es kommt auf den Stichtag an, nicht auf den Wahltag. Der Ausschluss endet erst sechs Monate nach
+    der Vollstreckung, also Anfang September, und dauert am 9. Juli noch an. -/
 theorem frage_kandidatur_nach_haft :
-    ausschlussWaehlbarkeit beispielUrteil ⟨2024, 9, 29⟩ = some false ∧
-    waehlbar true 30 (ausschlussWaehlbarkeit beispielUrteil ⟨2024, 9, 29⟩) = some true := by decide
+    ausschlussWaehlbarkeit beispielUrteil ⟨2024, 7, 9⟩ = some true ∧
+    waehlbar true 30 (ausschlussWaehlbarkeit beispielUrteil ⟨2024, 7, 9⟩) = some false := by decide
 
 end AustrianLawLean.Fragen.NationalratAblauf
