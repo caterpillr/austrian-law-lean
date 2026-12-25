@@ -74,7 +74,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.UmwG.Ablauf
 
-open AustrianLawLean.Grundlagen (Datum Tag)
+open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
@@ -249,8 +249,9 @@ inductive Berichtspunkt where
     * @key p2/abs3/z3/satz1
     * @key p2/abs3/z3/satz2 -/
 def berichtFehlt (besondereSchwierigkeiten : Bool) (enthalten : List Berichtspunkt) : List Berichtspunkt :=
-  ([.angemessenheit, .hinweisAufAbfindung, .hinweisAufUeberpruefung] ++ (if besondereSchwierigkeiten then [.bewertungsschwierigkeiten] else [])).filter
-    (fun p => !enthalten.contains p)
+  let noetig : List Berichtspunkt :=
+    [.angemessenheit, .hinweisAufAbfindung, .hinweisAufUeberpruefung] ++ (if besondereSchwierigkeiten then [.bewertungsschwierigkeiten] else [])
+  noetig.filter (fun p => !enthalten.contains p)
 
 /-- Wer für die Gesellschaft den Antrag auf Bestellung des Prüfers stellt. -/
 inductive AntragDerGesellschaft where
@@ -457,6 +458,7 @@ theorem umwg_klagefrei_wie_verschmelzung (k : Fristkalender) (beschluss tag : Ka
   by_cases h : tag.val.toTag < beschluss.val.toTag
   · simp [h]
   · simp [h, hb, AustrianLawLean.AktG.ErwerbFinanzierung.giltAb, AustrianLawLean.AktG.VerschmelzungEintragung223.ab225, ht]
+    cases klage <;> rfl
 
 /-! ## Firma (§ 4) und Schlussbilanz -/
 
