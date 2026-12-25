@@ -81,7 +81,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 33, 34, 49b, 50, 51 Abs 5, 52 HGG 2001 | `wohnkosten_nicht_amtswegig`, `vorsorgebeitrag_monoton`, `verspaetete_kenntnis_monatserster`
+-- Modultabelle: §§ 33, 34, 49b, 50, 51 Abs 5, 52 HGG 2001 | `wohnkosten_ohne_aussage`, `vorsorgebeitrag_monoton`, `verspaetete_kenntnis_monatserster`
 
 namespace AustrianLawLean.HGG.Pflichten
 
