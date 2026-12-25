@@ -503,8 +503,9 @@ theorem geng_abgeordnete :
 theorem geng_jahresversammlung :
     jahresversammlungRechtzeitig (kt 2026 1 1) (kt 2026 8 31) = some .ja ∧ jahresversammlungRechtzeitig (kt 2026 1 1) (kt 2026 9 1) = some .nein ∧
     jahresversammlungRechtzeitig (kt 2021 1 1) (kt 2021 12 31) = some .ja ∧ jahresversammlungRechtzeitig (kt 2021 1 1) (kt 2022 1 5) = some .nein ∧
-    jahresversammlungRechtzeitig (kt 2022 10 1) (kt 2023 6 30) = some .ja ∧ jahresversammlungRechtzeitig (kt 2022 10 1) (kt 2023 7 3) = some .nein ∧
-    jahresversammlungRechtzeitig (kt 2019 7 1) (kt 2020 3 20) = some .nein ∧ jahresversammlungRechtzeitig (kt 2019 7 1) (kt 2020 3 23) = some .offen ∧ jahresversammlungRechtzeitig (kt 2019 8 1) (kt 2020 6 2) = some .ja ∧
+    jahresversammlungRechtzeitig (kt 2022 10 1) (kt 2023 6 30) = some .ja ∧ jahresversammlungRechtzeitig (kt 2022 10 1) (kt 2023 7 1) = some .nein ∧
+    jahresversammlungRechtzeitig (kt 2019 7 1) (kt 2020 3 21) = some .nein ∧ jahresversammlungRechtzeitig (kt 2019 7 1) (kt 2020 3 22) = some .offen ∧ jahresversammlungRechtzeitig (kt 2019 7 22) (kt 2020 3 24) = some .offen ∧ jahresversammlungRechtzeitig (kt 2019 7 23) (kt 2020 3 24) = some .ja ∧
+    jahresversammlungRechtzeitig (kt 2026 1 1) (kt 2026 1 1) = some .ja ∧ jahresversammlungRechtzeitig (kt 2019 8 1) (kt 2020 6 2) = some .ja ∧
     jahresversammlungRechtzeitig (kt 1997 12 31) (kt 1998 3 2) = none ∧ jahresversammlungRechtzeitig (kt 1998 1 1) (kt 1998 3 2) = some .ja ∧ jahresversammlungRechtzeitig (kt 2026 1 1) (kt 2025 12 31) = none ∧
     offenePunkte true [] = [.abschluss, .berichtDesVorstands, .gewinnverwendung, .entlastungVorstand, .entlastungAufsichtsrat] ∧ offenePunkte false [.abschluss, .berichtDesVorstands] = [.gewinnverwendung, .entlastungVorstand] := by
   decide +kernel
@@ -564,6 +565,7 @@ theorem geng_mehrheiten :
 /-- **§ 33 Abs 4:** Steht der Beschluss am Montag, 2. März 2026, im Protokollbuch, ist der 16. März der letzte Tag für die Kündigung. Wer nur dagegen gestimmt, aber nicht widersprochen hat, ist gebunden. -/
 theorem geng_erhoehung_entgehen :
     erhoehungGiltNicht .abwesend (kt 2026 3 2) (some (kt 2026 3 16)) true = some .ja ∧ erhoehungGiltNicht .abwesend (kt 2026 3 2) (some (kt 2026 3 17)) true = some .nein ∧ erhoehungGiltNicht (.dagegen true) (kt 2026 3 2) (some (kt 2026 3 16)) true = some .ja ∧
+    erhoehungGiltNicht .abwesend (kt 2026 3 3) (some (kt 2026 3 17)) true = some .ja ∧
     erhoehungGiltNicht (.dagegen false) (kt 2026 3 2) (some (kt 2026 3 16)) true = some .nein ∧ erhoehungGiltNicht .nichtDagegen (kt 2026 3 2) (some (kt 2026 3 16)) true = some .nein ∧ erhoehungGiltNicht .abwesend (kt 2026 3 2) none true = some .nein ∧
     erhoehungGiltNicht .abwesend (kt 2026 3 2) (some (kt 2026 3 16)) false = some .nein ∧ erhoehungGiltNicht .abwesend (kt 1999 12 31) (some (kt 2000 1 3)) true = none ∧ erhoehungGiltNicht .abwesend (kt 2000 1 1) (some (kt 2000 1 3)) true = some .ja := by
   decide +kernel
@@ -572,7 +574,7 @@ theorem geng_erhoehung_entgehen :
 theorem geng_beschluss_wirkung :
     beschlussWirkt false (kt 2026 3 2) none (kt 2026 3 2) = true ∧ beschlussWirkt false (kt 2026 3 2) none (kt 2026 3 1) = false ∧ beschlussWirkt true (kt 2026 3 2) none (kt 2026 3 20) = false ∧ beschlussWirkt true (kt 2026 3 2) (some (kt 2026 3 20)) (kt 2026 3 19) = false ∧
     beschlussWirkt true (kt 2026 3 2) (some (kt 2026 3 20)) (kt 2026 3 20) = true ∧
-    anfechtungRechtzeitig (kt 2026 3 2) (kt 2026 4 2) = some .ja ∧ anfechtungRechtzeitig (kt 2026 3 2) (kt 2026 4 8) = some .nein ∧ anfechtungRechtzeitig (kt 2026 3 2) (kt 2026 3 1) = none := by
+    anfechtungRechtzeitig (kt 2026 3 2) (kt 2026 4 2) = some .ja ∧ anfechtungRechtzeitig (kt 2026 3 2) (kt 2026 4 8) = some .nein ∧ anfechtungRechtzeitig (kt 2026 3 2) (kt 2026 3 1) = none ∧ anfechtungRechtzeitig (kt 2026 3 3) (kt 2026 4 7) = some .offen := by
   decide +kernel
 
 /-- **Ausschluss:** Nennt der Vertrag die Generalversammlung, kann der Vorstand nicht ausschließen. Es braucht einen Grund aus dem Vertrag. Vor der Klage muss man in der Regel erst die Berufung in der Genossenschaft nützen. -/

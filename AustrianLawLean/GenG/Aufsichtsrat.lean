@@ -147,12 +147,19 @@ def waehlbar (tag : KalenderTag) (natuerlichePerson imVorstand alsFinanzexperte 
       | .keiner => if alsFinanzexperte && Datum.le neufassungAb tag.1 then .besteht else .ausgeschlossen)
 
 /-- **§ 24 Abs 1 Satz 3 mit § 86 Abs 7 bis 9 AktG und § 94i:** Ist die Wahl nichtig, weil zu wenige Frauen oder Männer im Aufsichtsrat sind? Die Quote gilt bei dauernd mehr als 1 000 Arbeitnehmern und mindestens sechs gewählten Mitgliedern, für Wahlen seit 2018.
-    `getrennt`: Gewählte und Arbeitnehmervertreter erfüllen sie getrennt, weil eine Seite rechtzeitig widersprochen hat.
+    `getrennt`: Gewählte und Arbeitnehmervertreter erfüllen sie getrennt, weil eine Seite rechtzeitig widersprochen hat. Dann kommt es für diese Wahl nur auf die Gewählten an.
     * @key p24/abs1/satz3
     * @key p94i/t1/satz1 -/
 def quoteMachtNichtig (wahl : KalenderTag) (mehrAls1000 belegschaftJe20Prozent getrennt : Wertung) (gewaehlte arbeitnehmervertreter : Besetzung30) : Option Ausgang :=
   if Datum.lt wahl.1 ⟨2018, 1, 1⟩ then some .nichtGeregelt
-  else (quoteErfuellt30 getrennt gewaehlte arbeitnehmervertreter).map (wahlNichtig30 (quoteAnwendbar30 mehrAls1000 gewaehlte.mitglieder belegschaftJe20Prozent))
+  else do
+    let gemeinsam ← quoteErfuellt30 .nein gewaehlte arbeitnehmervertreter
+    let allein ← quoteErfuellt30 .ja gewaehlte ⟨0, 0, 0⟩
+    let erfuellt : Wertung := match getrennt with
+      | .ja => allein
+      | .nein => gemeinsam
+      | .offen => if gemeinsam = allein then allein else .offen
+    pure (wahlNichtig30 (quoteAnwendbar30 mehrAls1000 gewaehlte.mitglieder belegschaftJe20Prozent) erfuellt)
 
 /-- **§ 94i Satz 2:** Muss die Quote beachtet werden, wenn ein vor 2018 gewähltes Ersatzmitglied nachrückt? Wer schon im Amt ist, bleibt es unabhängig davon.
     * @key p94i/t1/satz2 -/
@@ -570,7 +577,7 @@ theorem geng_mitteilung :
 theorem geng_aufsichtsrat_zahl :
     zahlGenuegt .pflicht none 3 = .ja ∧ zahlGenuegt .pflicht none 2 = .nein ∧ zahlGenuegt .pflicht none 4 = .nein ∧ zahlGenuegt .pflicht (some 5) 5 = .ja ∧ zahlGenuegt .pflicht (some 5) 3 = .nein ∧ zahlGenuegt .pflicht (some 2) 2 = .nein ∧
     zahlGenuegt .pflicht (some 2) 3 = .ja ∧
-    zahlGenuegt .freiwillig (some 2) 2 = .ja ∧ zahlGenuegt .freiwillig (some 2) 3 = .nein ∧ zahlGenuegt .freiwillig none 2 = .offen ∧ zahlGenuegt .freiwillig none 0 = .nein ∧ zahlGenuegt .freiwillig (some 0) 0 = .nein := by
+    zahlGenuegt .freiwillig (some 2) 2 = .ja ∧ zahlGenuegt .freiwillig (some 1) 1 = .ja ∧ zahlGenuegt .freiwillig (some 2) 3 = .nein ∧ zahlGenuegt .freiwillig none 2 = .offen ∧ zahlGenuegt .freiwillig none 0 = .nein ∧ zahlGenuegt .freiwillig (some 0) 0 = .nein := by
   decide
 
 /-- **§ 24 Abs 1 Satz 4:** Auch wer im Aufsichtsrat eines Mitglieds sitzt, ist wählbar (seit Oktober 2008), in den Vorstand dagegen nicht. Wer im Vorstand ist, ist ausgeschlossen. Außenstehende können nur als Finanzexperten gewählt werden. -/
@@ -579,15 +586,17 @@ theorem geng_aufsichtsrat_waehlbar :
     Vorstand.waehlbar (kt 2026 3 2) true .anderesOrgan = some .ausgeschlossen ∧
     waehlbar (kt 2026 3 2) true true false .mitglied = some .ausgeschlossen ∧ waehlbar (kt 2026 3 2) false false false .mitglied = some .ausgeschlossen ∧
     waehlbar (kt 2026 3 2) true false false .keiner = some .ausgeschlossen ∧ waehlbar (kt 2026 3 2) true false true .keiner = some .besteht ∧
-    waehlbar (kt 2008 9 30) true false false .anderesOrgan = some .offen ∧ waehlbar (kt 2008 10 1) true false false .anderesOrgan = some .besteht ∧ waehlbar (kt 2008 9 30) true false true .keiner = some .ausgeschlossen ∧
+    waehlbar (kt 2008 9 30) true false false .anderesOrgan = some .offen ∧ waehlbar (kt 2008 10 1) true false false .anderesOrgan = some .besteht ∧ waehlbar (kt 2008 9 30) true false true .keiner = some .ausgeschlossen ∧ waehlbar (kt 2008 10 1) true false true .keiner = some .besteht ∧
     waehlbar (kt 1990 12 31) true false false .mitglied = none ∧ waehlbar (kt 1991 1 1) true false false .mitglied = some .besteht := by
   decide
 
-/-- **§ 24 Abs 1 Satz 3, § 94i:** Mit mehr als 1 000 Arbeitnehmern braucht es bei sechs Gewählten mindestens zwei Frauen und zwei Männer. Eine Wahl, die das verfehlt, ist nichtig, wenn sie seit 2018 stattfand. Bei fünf Gewählten gilt die Quote nicht. -/
+/-- **§ 24 Abs 1 Satz 3, § 94i:** Mit mehr als 1 000 Arbeitnehmern braucht es bei sechs Gewählten mindestens zwei Frauen und zwei Männer. Eine Wahl, die das verfehlt, ist nichtig, wenn sie seit 2018 stattfand. Bei fünf Gewählten gilt die Quote nicht. Wird sie getrennt erfüllt, schadet es dieser Wahl nicht, wenn die Arbeitnehmerseite sie verfehlt. -/
 theorem geng_quote :
     quoteMachtNichtig (kt 2026 3 2) .ja .ja .nein ⟨6, 1, 5⟩ ⟨0, 0, 0⟩ = some .besteht ∧ quoteMachtNichtig (kt 2026 3 2) .ja .ja .nein ⟨6, 2, 4⟩ ⟨0, 0, 0⟩ = some .nichtGeregelt ∧
     quoteMachtNichtig (kt 2026 3 2) .ja .ja .nein ⟨5, 0, 5⟩ ⟨0, 0, 0⟩ = some .nichtGeregelt ∧ quoteMachtNichtig (kt 2026 3 2) .nein .ja .nein ⟨6, 1, 5⟩ ⟨0, 0, 0⟩ = some .nichtGeregelt ∧ quoteMachtNichtig (kt 2026 3 2) .ja .nein .nein ⟨6, 1, 5⟩ ⟨0, 0, 0⟩ = some .nichtGeregelt ∧
     quoteMachtNichtig (kt 2026 3 2) .ja .ja .nein ⟨6, 1, 5⟩ ⟨3, 2, 1⟩ = some .nichtGeregelt ∧ quoteMachtNichtig (kt 2026 3 2) .ja .ja .ja ⟨6, 1, 5⟩ ⟨3, 2, 1⟩ = some .besteht ∧
+    quoteMachtNichtig (kt 2026 3 2) .ja .ja .ja ⟨6, 2, 4⟩ ⟨3, 0, 3⟩ = some .nichtGeregelt ∧ quoteMachtNichtig (kt 2026 3 2) .ja .ja .nein ⟨6, 2, 4⟩ ⟨3, 0, 3⟩ = some .besteht ∧
+    quoteMachtNichtig (kt 2026 3 2) .ja .ja .offen ⟨6, 2, 4⟩ ⟨3, 0, 3⟩ = some .offen ∧ quoteMachtNichtig (kt 2026 3 2) .ja .ja .offen ⟨6, 1, 5⟩ ⟨3, 0, 3⟩ = some .besteht ∧
     quoteMachtNichtig (kt 2017 12 31) .ja .ja .nein ⟨6, 1, 5⟩ ⟨0, 0, 0⟩ = some .nichtGeregelt ∧ quoteMachtNichtig (kt 2018 1 1) .ja .ja .nein ⟨6, 1, 5⟩ ⟨0, 0, 0⟩ = some .besteht ∧
     quoteBeiAltemMandat true = .besteht ∧ quoteBeiAltemMandat false = .nichtGeregelt := by
   decide
@@ -610,7 +619,7 @@ theorem geng_einspringen :
 theorem geng_gericht_bestellt :
     gerichtsschritt .pflicht none 2 false false = .fristDreiMonate 1 ∧ gerichtsschritt .pflicht none 2 false true = .ernennen 1 ∧ gerichtsschritt .pflicht none 3 false false = .nichts ∧
     gerichtsschritt .pflicht (some 5) 3 false false = .nichts ∧ gerichtsschritt .pflicht (some 5) 3 true false = .fristDreiMonate 2 ∧ gerichtsschritt .pflicht (some 5) 2 false false = .fristDreiMonate 1 ∧ gerichtsschritt .pflicht (some 5) 3 true true = .ernennen 2 ∧
-    gerichtsschritt .pflicht none 0 true false = .fristDreiMonate 3 ∧ gerichtsschritt .freiwillig (some 3) 0 true true = .nichts := by
+    gerichtsschritt .pflicht none 0 true false = .fristDreiMonate 3 ∧ gerichtsschritt .pflicht (some 2) 2 true false = .fristDreiMonate 1 ∧ gerichtsschritt .freiwillig (some 3) 0 true true = .nichts := by
   decide
 
 /-- **§ 24b:** Nach einer Wahl muss der Vorstand veröffentlichen, einreichen und Namen und Geburtsdatum nennen. -/
@@ -660,7 +669,7 @@ theorem geng_finanzexperte :
     finanzexperteAusgeschlossen (kt 2027 6 29) [⟨.vorstandsmitglied, ⟨2015, 1, 1⟩, .endeteAm ⟨2024, 6, 30⟩⟩] .mitgliedschaft = some .ausgeschlossen ∧
     finanzexperteAusgeschlossen (kt 2027 6 30) [⟨.vorstandsmitglied, ⟨2015, 1, 1⟩, .endeteAm ⟨2024, 6, 30⟩⟩] .mitgliedschaft = some .offen ∧
     finanzexperteAusgeschlossen (kt 2027 7 1) [⟨.vorstandsmitglied, ⟨2015, 1, 1⟩, .endeteAm ⟨2024, 6, 30⟩⟩] .mitgliedschaft = some .nichtGeregelt ∧
-    finanzexperteAusgeschlossen (kt 2026 3 2) [] .mitgliedschaft = some .nichtGeregelt ∧ finanzexperteAusgeschlossen (kt 2026 3 2) [] .geschaeftsbeziehung = some .nichtGeregelt ∧
+    finanzexperteAusgeschlossen (kt 2026 3 2) [⟨.geschaeftsfuehrer, ⟨2015, 1, 1⟩, .endeteAm ⟨2024, 6, 30⟩⟩] .mitgliedschaft = some .nichtGeregelt ∧ finanzexperteAusgeschlossen (kt 2026 3 2) [] .mitgliedschaft = some .nichtGeregelt ∧ finanzexperteAusgeschlossen (kt 2026 3 2) [] .geschaeftsbeziehung = some .nichtGeregelt ∧
     finanzexperteAusgeschlossen (kt 2026 3 2) [] (.anderes .ja) = some .ausgeschlossen ∧ finanzexperteAusgeschlossen (kt 2026 3 2) [] (.anderes .offen) = some .offen := by
   decide
 
@@ -676,7 +685,7 @@ theorem geng_einberufung :
     mussEinberufen (.geschaeftsfuehrer 3) 3 2 true = none ∧
     selbstEinberufen (.aufsichtsratsmitglieder 1) 3 2 .ja true = some .nichtGeregelt ∧ selbstEinberufen (.aufsichtsratsmitglieder 2) 3 2 .ja true = some .besteht ∧ selbstEinberufen (.aufsichtsratsmitglieder 2) 3 2 .ja false = some .nichtGeregelt ∧
     selbstEinberufen (.geschaeftsfuehrer 2) 3 2 .ja true = some .besteht ∧ selbstEinberufen (.geschaeftsfuehrer 3) 3 2 .ja true = none ∧
-    sitzungRechtzeitig (kt 2026 3 2) (kt 2026 3 16) = some .ja ∧ sitzungRechtzeitig (kt 2026 3 2) (kt 2026 3 17) = some .nein ∧ sitzungRechtzeitig (kt 2026 3 2) (kt 2026 3 1) = none := by
+    sitzungRechtzeitig (kt 2026 3 2) (kt 2026 3 16) = some .ja ∧ sitzungRechtzeitig (kt 2026 3 2) (kt 2026 3 17) = some .nein ∧ sitzungRechtzeitig (kt 2026 3 2) (kt 2026 3 1) = none ∧ sitzungRechtzeitig (kt 2026 3 20) (kt 2026 4 7) = some .offen := by
   decide +kernel
 
 /-- **§ 24d Abs 3:** Eine Sitzung in jedem Quartal genügt. Zwei im Jahr genügen nicht, außer in einem Geschäftsjahr, in das der März oder April 2020 fällt: Dort bleibt es offen. -/
