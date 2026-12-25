@@ -49,7 +49,7 @@ Abgefragt am 25. 12. 2026: VwGH zu `ZivMediatG 2003 §11` (2 Rechtssätze: Ra 20
 * **Die Strafregisterbescheinigung entfällt nur, wo der andere Beruf die Vertrauenswürdigkeit selbst verlangt**
   (`strafregister_entfaellt`); Verurteilungen, die das Vertrauen nicht in Zweifel ziehen, schaden nicht (`strafregisterGenuegt`).
 * **Wessen Fortbildungszeitraum vom 16. März 2020 bis 31. Dezember 2020 endete, hatte bis 31. Dezember 2021 Zeit**
-  (`zeitraum_grenzen`).
+  (`zeitraum_grenzen_mediat`).
 
 ## Nicht modelliert
 
@@ -61,7 +61,7 @@ Abgefragt am 25. 12. 2026: VwGH zu `ZivMediatG 2003 §11` (2 Rechtssätze: Ra 20
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 8, 9 Abs 2, 11, 12, 20, 33 ZivMediatG | `antrag_vollstaendig_gdw`, `strafregister_grenzen`, `zurueckgezogen_gdw`, `zeitraum_grenzen`
+-- Modultabelle: §§ 8, 9 Abs 2, 11, 12, 20, 33 ZivMediatG | `antrag_vollstaendig_gdw`, `strafregister_grenzen`, `zurueckgezogen_gdw`, `zeitraum_grenzen_mediat`
 
 namespace AustrianLawLean.ZivMediatG.Antrag
 
@@ -210,7 +210,7 @@ theorem zurueckgezogen_beispiele :
     vorliegt; sonst `none` (Abs 2 sagt dazu nichts). -/
 def gutachtenBefugnis (offensichtlich : Bool) : Option Bool := if offensichtlich then none else some true
 
-theorem gutachten_faelle : gutachtenBefugnis false = some true ∧ gutachtenBefugnis true = none := by decide
+theorem gutachten_faelle_mediat : gutachtenBefugnis false = some true ∧ gutachtenBefugnis true = none := by decide
 
 /-! ## Wirksamkeit der Eintragung (§ 33 Abs 4) -/
 
@@ -220,7 +220,7 @@ def wirksamAb (bewilligt : Datum) : Option Datum :=
   if Datum.lt bewilligt ⟨2004, 3, 1⟩ then none
   else if Datum.lt bewilligt ⟨2004, 5, 1⟩ then some ⟨2004, 5, 1⟩ else some bewilligt
 
-theorem wirksam_grenzen :
+theorem wirksam_grenzen_mediat :
     wirksamAb ⟨2004, 2, 29⟩ = none ∧ wirksamAb ⟨2004, 3, 1⟩ = some ⟨2004, 5, 1⟩ ∧ wirksamAb ⟨2004, 4, 30⟩ = some ⟨2004, 5, 1⟩ ∧
     wirksamAb ⟨2004, 5, 1⟩ = some ⟨2004, 5, 1⟩ ∧ wirksamAb ⟨2026, 12, 14⟩ = some ⟨2026, 12, 14⟩ := by decide
 
@@ -233,7 +233,7 @@ def zeitraumEnde (ende : Datum) : Datum :=
 
 /-- **Grenzen (beide Seiten):** 15. 3. 2020 (abgelaufen) und 1. 1. 2021 bleiben; 16. 3. 2020 und 31. 12. 2020 werden bis
     31. 12. 2021 verlängert. -/
-theorem zeitraum_grenzen :
+theorem zeitraum_grenzen_mediat :
     zeitraumEnde ⟨2020, 3, 15⟩ = ⟨2020, 3, 15⟩ ∧ zeitraumEnde ⟨2020, 3, 16⟩ = ⟨2021, 12, 31⟩ ∧
     zeitraumEnde ⟨2020, 12, 31⟩ = ⟨2021, 12, 31⟩ ∧ zeitraumEnde ⟨2021, 1, 1⟩ = ⟨2021, 1, 1⟩ ∧
     zeitraumEnde ⟨2026, 6, 30⟩ = ⟨2026, 6, 30⟩ := by decide

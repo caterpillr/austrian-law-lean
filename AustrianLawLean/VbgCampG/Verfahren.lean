@@ -8,6 +8,7 @@ Fassung: RIS, Landesrecht Vorarlberg, Fassung vom 25. Dezember 2026, CC BY 4.0. 
 
 Zitate (wörtlich, heutige Fassung):
 * **§ 7 Abs 1 VbgCampG (erster Satz, Anfang):** „Der Inhaber muss volljährig und entscheidungsfähig sein und die Zuverlässigkeit, die für den ordnungsgemäßen Betrieb eines Campingplatzes erforderlich ist, besitzen.“
+* **§ 9 Abs 1 VbgCampG (Schlussteil, Anfang):** „sofern sie keine Fundamente haben – ausgenommen kleine Punktfundamente – und demontierbar sind.“
 * **§ 9 Abs 2 VbgCampG:** „Die Zelte und Wohnwagen dürfen auf dem Campingplatz nur auf Dauerstandplätzen länger als acht Wochen aufgestellt bleiben. Der Ablauf der Frist wird durch kurze Unterbrechungen der Aufstellung nicht beeinflusst.“
 * **§ 9 Abs 3 VbgCampG:** „Einfriedungen im Sinne des § 2 Abs. 1 lit. e des Baugesetzes sind auf Standplätzen nicht zulässig.“
 * **§ 12 Abs 1 VbgCampG (zweiter Satz):** „Wird dem Auftrag zur Behebung der Mängel nicht entsprochen, hat die Behörde den Campingplatz oder die betroffenen Teile desselben bis zur Behebung der Mängel zu sperren.“
@@ -20,7 +21,7 @@ Die Übergangsbestimmungen (§§ 20 bis 25) sind gelesen; § 24 Abs 2 (Dauerstan
 
 * **Zuverlässigkeit (§ 7):** ab 18. April 2020; davor `none`.
 * **Aufstellen länger als acht Wochen (§ 9 Abs 2) und Sperre (§ 12):** ab 1. Jänner 2018; davor `none`.
-* **Bauteile (§ 9 Abs 1):** ab 11. Juli 2026 die heutigen Ausnahmen, vom 1. Jänner 2021 bis 10. Juli 2026 die engeren (Unterbauten und Anbauten nur im Eingangsbereich, Dächer ‚leicht demontierbar‘); davor `none`.
+* **Bauteile (§ 9 Abs 1):** ab 11. Juli 2026 die heutigen Ausnahmen (demontierbar), vom 1. Jänner 2021 bis 10. Juli 2026 die engeren (Unterbauten und Anbauten nur im Eingangsbereich, alle drei nur ‚leicht demontierbar‘); davor `none`.
 
 ## Rechtsprechung
 
@@ -30,11 +31,12 @@ Abgefragt am 25. Dezember 2026 im RIS (VwGH, VfGH und LVwG, Suchwort ‚Campingp
 
 * **Ein getilgtes Urteil zählt nicht (`urteil_getilgt`):** Ein Urteil nach lit a schadet nur, wenn es weder getilgt ist noch der beschränkten Auskunft unterliegt.
 * **Drei Strafen allein reichen nicht (`drei_strafen`):** Lit b braucht zusätzlich die Befürchtung weiteren vorschriftswidrigen Verhaltens; bei lit b kann die Behörde mit Androhung oder Befristung auskommen.
-* **Acht Wochen (`dauer_grenze`):** 56 Tage sind auf jedem Standplatz zulässig, 57 nur auf einem Dauerstandplatz.
+* **Acht Wochen (`dauer_grenze_vbgcamp`):** 56 Tage sind auf jedem Standplatz zulässig, 57 nur auf einem Dauerstandplatz.
 * **Ein Bodenbelag ist eine bauliche Anlage (`bodenbelag_anlage`):** nach VwGH Ra 2024/06/0105 zulässig nur, soweit er unter eine Ausnahme fällt (die Einordnung als Anlage ist Rechtsprechung, die Folge ergibt sich aus § 9 Abs 1).
 * **Seit Juli 2026 sind Unterbauten und Anbauten nicht mehr an den Eingang gebunden (`anbau_eingang`).**
+* **Fundament und Demontierbarkeit gelten für alle drei Ausnahmen (`schlussteil_alle_drei`):** nicht nur für Schutzdächer.
 
-**Annahmen (Lesarten):** (1) Bei § 9 Abs 2 sind kurze Unterbrechungen Teil der Tagezahl. (2) ‚Bauteil‘ und seine Eigenschaften (Fundamente, demontierbar, Lage) sind Tatsachen des Aufrufers; die Flächengrenzen (`VbgCampG.Bewilligung`, § 2 Abs 7 und eine Verordnung nach § 2 Abs 8) prüft dieses Modul nicht. (3) § 12 Abs 2 lit a erfasst auch ‚Teile desselben‘; das Modell spricht von der Sperre des Betroffenen. (4) Ob ‚sofern sie keine Fundamente haben und demontierbar sind‘ auch Unterbauten (lit a) und Anbauten (lit b) betrifft, ist nach dem Satzbau nicht eindeutig; fehlt die Bedingung, ist die Zulässigkeit dort `offen` (VwGH Ra 2024/06/0105 nennt betonierte Fundamente bei Anbauten, zur früheren Fassung, nicht erlaubt).
+**Annahmen (Lesarten):** (1) Bei § 9 Abs 2 sind kurze Unterbrechungen Teil der Tagezahl. (2) ‚Bauteil‘ und seine Eigenschaften (Fundamente, demontierbar, Lage) sind Tatsachen des Aufrufers; die Flächengrenzen (`VbgCampG.Bewilligung`, § 2 Abs 7 und eine Verordnung nach § 2 Abs 8) prüft dieses Modul nicht. (3) § 12 Abs 2 lit a erfasst auch ‚Teile desselben‘; das Modell spricht von der Sperre des Betroffenen. (4) Der Nachsatz ‚sofern sie keine Fundamente haben – ausgenommen kleine Punktfundamente – und demontierbar sind‘ steht im RIS nach der Aufzählung als eigener Absatz; das Modell rechnet ihn für alle drei Ausnahmen. Bei Anbauten passt das zum Rechtssatz VwGH Ra 2024/06/0105 (zur früheren Fassung), nach dem betonierte Platten- oder Streifenfundamente nach den Erläuterungen nicht erlaubt sind.
 
 ## Nicht modelliert
 
@@ -43,7 +45,7 @@ Die Flächengrenze von 45 m² je Wohnwagen samt Bestandteilen und Anlagen, die �
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 7 Abs 1 und 2, § 9 Abs 1 bis 3, § 12 Abs 1 und 2 VbgCampG | `urteil_getilgt`, `drei_strafen`, `dauer_grenze`, `anbau_eingang`, `sperre_stufen`
+-- Modultabelle: § 7 Abs 1 und 2, § 9 Abs 1 bis 3, § 12 Abs 1 und 2 VbgCampG | `urteil_getilgt`, `drei_strafen`, `dauer_grenze_vbgcamp`, `anbau_eingang`, `schlussteil_alle_drei`, `sperre_stufen`
 
 namespace AustrianLawLean.VbgCampG.Verfahren
 
@@ -141,66 +143,94 @@ theorem drei_strafen :
 def aufstelldauerZulaessig (stichtag : Datum) (tage : Nat) (dauerstandplatz : Bool) : Option Bool :=
   if Datum.lt stichtag ⟨2018, 1, 1⟩ then none else some (decide (tage ≤ 56) || dauerstandplatz)
 
-theorem dauer_grenze :
+theorem dauer_grenze_vbgcamp :
     aufstelldauerZulaessig ⟨2026, 1, 1⟩ 56 false = some true ∧ aufstelldauerZulaessig ⟨2026, 1, 1⟩ 57 false = some false ∧
       aufstelldauerZulaessig ⟨2026, 1, 1⟩ 57 true = some true ∧ aufstelldauerZulaessig ⟨2017, 12, 31⟩ 10 true = none := by
   decide
 
 /-! ## Bauteile auf dem Standplatz (§ 9 Abs 1 und 3) -/
 
+/-- Die Eigenschaften, an die der Schlussteil des § 9 Abs 1 die drei Ausnahmen knüpft. -/
+structure Bauweise where
+  /-- Hat der Bauteil Fundamente, gleich welcher Art? -/
+  fundamente : Bool
+  /-- Falls ja: nur kleine Punktfundamente? (‚klein‘ ist eine Wertung.) -/
+  nurKleinePunktfundamente : Wertung
+  /-- Demontierbar (Fassung seit 11. Juli 2026). (Wertung.) -/
+  demontierbar : Wertung
+  /-- Leicht demontierbar (Fassung 2021 bis 10. Juli 2026). (Wertung.) -/
+  leichtDemontierbar : Wertung
+  deriving DecidableEq, Repr
+
 /-- Was auf einem Standplatz gebaut werden soll. -/
 inductive Bauteil where
-  /-- Fester Unterbau innerhalb eines Vorzelts zu einem Wohnwagen. `ohneFundamentDemontierbar`: keine Fundamente (außer kleinen Punktfundamenten) und
-      demontierbar. -/
-  | unterbauImVorzelt (imEingangsbereich ohneFundamentDemontierbar : Bool)
+  /-- Fester Unterbau innerhalb eines Vorzelts zu einem Wohnwagen. -/
+  | unterbauImVorzelt (imEingangsbereich : Bool) (w : Bauweise)
   /-- Fester Anbau an einen Wohnwagen. -/
-  | anbau (imEingangsbereich ohneFundamentDemontierbar : Bool)
+  | anbau (imEingangsbereich : Bool) (w : Bauweise)
   /-- Festes flaches Schutzdach für Wohnwagen oder Anbau. -/
-  | schutzdach (fundamente punktfundamenteNur leichtDemontierbar demontierbar : Bool)
+  | schutzdach (w : Bauweise)
   /-- Sonstige feste An-, Unter- oder Überbauten, auch ein Bodenbelag ohne Ausnahme. -/
   | sonstigeAnlage
   /-- Einfriedung (§ 9 Abs 3). -/
   | einfriedung
   deriving DecidableEq, Repr
 
-/-- § 9 Abs 1 und 3: Ist der Bauteil zulässig? Heutige Fassung seit 11. Juli 2026; davor (seit 2021) nur im Eingangsbereich und mit leicht
-    demontierbaren Dächern. Früher `none`. -/
+/-- Der Schlussteil nach der Aufzählung: keine Fundamente (kleine Punktfundamente ausgenommen) und demontierbar, in der Fassung 2021 leicht
+    demontierbar. -/
+def schlussteil (neu : Bool) (w : Bauweise) : Wertung :=
+  (if w.fundamente then w.nurKleinePunktfundamente else .ja).und (if neu then w.demontierbar else w.leichtDemontierbar)
+
+/-- § 9 Abs 1 und 3: Ist der Bauteil zulässig? Heutige Fassung seit 11. Juli 2026; davor (seit 2021) Unterbauten und Anbauten nur im
+    Eingangsbereich und alle drei Ausnahmen nur leicht demontierbar. Früher `none`. -/
 def bauteilZulaessig (stichtag : Datum) (b : Bauteil) : Option Wertung :=
   if Datum.lt stichtag ⟨2021, 1, 1⟩ then none
   else
     let neu := !Datum.lt stichtag ⟨2026, 7, 11⟩
     some (match b with
-      | .unterbauImVorzelt eingang ohne | .anbau eingang ohne =>
-        if !(neu || eingang) then .nein else if ohne then .ja else .offen
-      | .schutzdach fundamente punkt leicht demontierbar =>
-        Wertung.ofBool ((!fundamente || punkt) && (if neu then demontierbar else leicht))
+      | .unterbauImVorzelt eingang w | .anbau eingang w =>
+        if !(neu || eingang) then .nein else schlussteil neu w
+      | .schutzdach w => schlussteil neu w
       | .sonstigeAnlage => .nein
       | .einfriedung => .nein)
 
+/-- Ohne Fundament, demontierbar und leicht demontierbar. -/
+def musterBauweise : Bauweise := ⟨false, .nein, .ja, .ja⟩
+
 theorem anbau_eingang :
-    bauteilZulaessig ⟨2026, 7, 11⟩ (.anbau false true) = some .ja ∧ bauteilZulaessig ⟨2026, 7, 10⟩ (.anbau false true) = some .nein ∧
-      bauteilZulaessig ⟨2026, 7, 10⟩ (.anbau true true) = some .ja ∧ bauteilZulaessig ⟨2026, 7, 11⟩ (.unterbauImVorzelt false true) = some .ja ∧
-      bauteilZulaessig ⟨2026, 7, 10⟩ (.unterbauImVorzelt false true) = some .nein ∧ bauteilZulaessig ⟨2020, 12, 31⟩ (.anbau true true) = none := by
+    bauteilZulaessig ⟨2026, 7, 11⟩ (.anbau false musterBauweise) = some .ja ∧ bauteilZulaessig ⟨2026, 7, 10⟩ (.anbau false musterBauweise) = some .nein ∧
+      bauteilZulaessig ⟨2026, 7, 10⟩ (.anbau true musterBauweise) = some .ja ∧
+      bauteilZulaessig ⟨2026, 7, 11⟩ (.unterbauImVorzelt false musterBauweise) = some .ja ∧
+      bauteilZulaessig ⟨2026, 7, 10⟩ (.unterbauImVorzelt false musterBauweise) = some .nein ∧
+      bauteilZulaessig ⟨2020, 12, 31⟩ (.anbau true musterBauweise) = none ∧
+      bauteilZulaessig ⟨2021, 1, 1⟩ (.anbau true musterBauweise) = some .ja := by
   decide
 
-/-- Mit Fundament oder nicht demontierbar ist beim Anbau und Unterbau offen, ob der Nachsatz zu lit c auch hier gilt (Annahme 4). -/
-theorem anbau_fundament_offen :
-    bauteilZulaessig ⟨2026, 8, 1⟩ (.anbau false false) = some .offen ∧ bauteilZulaessig ⟨2026, 8, 1⟩ (.unterbauImVorzelt false false) = some .offen := by
+/-- Der Schlussteil gilt auch für Unterbauten und Anbauten: Fundament (außer kleinen Punktfundamenten) oder nicht demontierbar ist unzulässig. -/
+theorem schlussteil_alle_drei :
+    bauteilZulaessig ⟨2026, 8, 1⟩ (.anbau false { musterBauweise with fundamente := true }) = some .nein ∧
+      bauteilZulaessig ⟨2026, 8, 1⟩ (.unterbauImVorzelt false { musterBauweise with fundamente := true }) = some .nein ∧
+      bauteilZulaessig ⟨2026, 8, 1⟩ (.anbau false { musterBauweise with demontierbar := .nein }) = some .nein ∧
+      bauteilZulaessig ⟨2026, 8, 1⟩ (.anbau false { musterBauweise with fundamente := true, nurKleinePunktfundamente := .ja }) = some .ja ∧
+      bauteilZulaessig ⟨2026, 8, 1⟩ (.anbau false { musterBauweise with demontierbar := .offen }) = some .offen ∧
+      bauteilZulaessig ⟨2025, 8, 1⟩ (.anbau true { musterBauweise with leichtDemontierbar := .nein }) = some .nein ∧
+      bauteilZulaessig ⟨2025, 8, 1⟩ (.unterbauImVorzelt true { musterBauweise with leichtDemontierbar := .nein }) = some .nein ∧
+      bauteilZulaessig ⟨2026, 8, 1⟩ (.anbau false { musterBauweise with leichtDemontierbar := .nein }) = some .ja := by
   decide
 
 theorem dach_fundamente :
-    bauteilZulaessig ⟨2026, 8, 1⟩ (.schutzdach true true false true) = some .ja ∧
-      bauteilZulaessig ⟨2026, 8, 1⟩ (.schutzdach true false true true) = some .nein ∧
-      bauteilZulaessig ⟨2026, 8, 1⟩ (.schutzdach false false false true) = some .ja ∧
-      bauteilZulaessig ⟨2025, 8, 1⟩ (.schutzdach false false false true) = some .nein ∧
-      bauteilZulaessig ⟨2025, 8, 1⟩ (.schutzdach false false true true) = some .ja ∧
+    bauteilZulaessig ⟨2026, 8, 1⟩ (.schutzdach ⟨true, .ja, .ja, .nein⟩) = some .ja ∧
+      bauteilZulaessig ⟨2026, 8, 1⟩ (.schutzdach ⟨true, .nein, .ja, .ja⟩) = some .nein ∧
+      bauteilZulaessig ⟨2025, 8, 1⟩ (.schutzdach ⟨false, .nein, .ja, .nein⟩) = some .nein ∧
+      bauteilZulaessig ⟨2025, 8, 1⟩ (.schutzdach ⟨false, .nein, .ja, .ja⟩) = some .ja ∧
+      bauteilZulaessig ⟨2026, 8, 1⟩ (.schutzdach ⟨true, .offen, .ja, .ja⟩) = some .offen ∧
       bauteilZulaessig ⟨2026, 8, 1⟩ .einfriedung = some .nein := by
   decide
 
 /-- VwGH Ra 2024/06/0105: ein Bodenbelag ist eine bauliche Anlage; er ist nur zulässig, soweit er unter eine Ausnahme fällt (der Rechtssatz nennt
     als Beispiel aus den Materialien den Sitzplatz mit Bodenbelag im Eingangsbereich als Anbau nach lit b). Ausgewiesen: folgt aus der Definition. -/
 theorem bodenbelag_anlage :
-    bauteilZulaessig ⟨2025, 1, 1⟩ .sonstigeAnlage = some .nein ∧ bauteilZulaessig ⟨2025, 1, 1⟩ (.anbau true true) = some .ja := by
+    bauteilZulaessig ⟨2025, 1, 1⟩ .sonstigeAnlage = some .nein ∧ bauteilZulaessig ⟨2025, 1, 1⟩ (.anbau true musterBauweise) = some .ja := by
   decide
 
 /-! ## Mängel und Sperre (§ 12) -/

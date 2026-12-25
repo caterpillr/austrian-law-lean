@@ -59,7 +59,7 @@ Abgefragt am 25. 12. 2026: VwGH und BVwG zu `ZivMediatG 2003` §§ 24, 25, 28 un
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 24, 25, 27, 28 ZivMediatG | `eintragung_einrichtung_gdw`, `dauer_grenzen`, `bericht_grenzen`, `berichtsgrund_nur_einrichtung`
+-- Modultabelle: §§ 24, 25, 27, 28 ZivMediatG | `eintragung_einrichtung_gdw`, `dauer_grenzen_mediat`, `bericht_grenzen_mediat`, `berichtsgrund_nur_einrichtung`
 
 namespace AustrianLawLean.ZivMediatG.Ausbildungseinrichtung
 
@@ -114,13 +114,15 @@ theorem eintragung_beispiele :
   decide
 
 /-- § 24 Abs 3: Ist eine Eintragung bis `ende`, begonnen am `beginn`, mit der Höchstdauer vereinbar? „längstens fünf Jahren“
-    (Ende nach § 902 Abs 2 ABGB, `plusJahre`). -/
-def dauerZulaessig (beginn ende : Datum) : Bool := Datum.le ende (Datum.plusJahre beginn 5)
+    (Ende nach § 902 Abs 2 ABGB, `plusJahre`). `none`, wenn das Ende vor dem Beginn liegt (unmögliche Eingabe). -/
+def dauerZulaessig (beginn ende : Datum) : Option Bool :=
+  if Datum.lt ende beginn then none else some (Datum.le ende (Datum.plusJahre beginn 5))
 
 /-- **Höchstdauer (beide Seiten):** Fünf Jahre sind zulässig, ein Tag mehr nicht, ein kürzeres Ende auch. -/
-theorem dauer_grenzen :
-    dauerZulaessig ⟨2026, 3, 1⟩ ⟨2031, 3, 1⟩ = true ∧ dauerZulaessig ⟨2026, 3, 1⟩ ⟨2031, 3, 2⟩ = false ∧
-    dauerZulaessig ⟨2026, 3, 1⟩ ⟨2028, 1, 1⟩ = true ∧ dauerZulaessig ⟨2028, 2, 29⟩ ⟨2033, 2, 28⟩ = true := by decide
+theorem dauer_grenzen_mediat :
+    dauerZulaessig ⟨2026, 3, 1⟩ ⟨2031, 3, 1⟩ = some true ∧ dauerZulaessig ⟨2026, 3, 1⟩ ⟨2031, 3, 2⟩ = some false ∧
+    dauerZulaessig ⟨2026, 3, 1⟩ ⟨2028, 1, 1⟩ = some true ∧ dauerZulaessig ⟨2028, 2, 29⟩ ⟨2033, 2, 28⟩ = some true ∧
+    dauerZulaessig ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = none ∧ dauerZulaessig ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = some true := by decide
 
 /-! ## Aufrechterhaltung (§ 25) -/
 
@@ -135,7 +137,7 @@ theorem lehrgang_nicht_geregelt (ende antrag : Datum) : antragRechtzeitig .lehrg
 
 /-- **Fenster (beide Seiten):** Endet die Eintragung am 15. 6. 2032, ist ein Antrag am 15. 6. 2031 und am 15. 3. 2032 (Montag)
     rechtzeitig, am 14. 6. 2031 zu früh und am 16. 3. 2032 zu spät. -/
-theorem fenster_beispiele :
+theorem fenster_beispiele_mediat :
     antragRechtzeitig .einrichtung ⟨2032, 6, 15⟩ ⟨2031, 6, 15⟩ = some .ja ∧
     antragRechtzeitig .einrichtung ⟨2032, 6, 15⟩ ⟨2032, 3, 15⟩ = some .ja ∧
     antragRechtzeitig .einrichtung ⟨2032, 6, 15⟩ ⟨2031, 6, 14⟩ = some .nein ∧
@@ -201,7 +203,7 @@ theorem gruende_beide :
 
 /-- **Ablauf (beide Seiten):** Am letzten Tag ist nicht zu streichen, am Tag danach schon; ein anhängiger Antrag hält die
     Einrichtung, beim Lehrgang bleibt es offen; der Verzicht streicht immer. -/
-theorem ablauf_grenzen :
+theorem ablauf_grenzen_mediat :
     streichungAbs2 .einrichtung false ⟨2031, 3, 1⟩ ⟨2031, 3, 1⟩ false = .nein ∧
     streichungAbs2 .einrichtung false ⟨2031, 3, 1⟩ ⟨2031, 3, 2⟩ false = .ja ∧
     streichungAbs2 .einrichtung false ⟨2031, 3, 1⟩ ⟨2031, 3, 2⟩ true = .nein ∧
@@ -240,7 +242,7 @@ def berichtRechtzeitig (art : Art) (jahr : Nat) (eingang : Datum) : Option Wertu
 
 /-- **Grenzen (beide Seiten):** Für das Jahr 2025 ist der 1. 7. 2026 (Mittwoch) rechtzeitig, der 2. 7. zu spät. Der 1. 7. 2029 ist
     ein Sonntag: am Montag, 2. 7., noch rechtzeitig, am 3. 7. zu spät. -/
-theorem bericht_grenzen :
+theorem bericht_grenzen_mediat :
     berichtRechtzeitig .einrichtung 2025 ⟨2026, 7, 1⟩ = some .ja ∧ berichtRechtzeitig .einrichtung 2025 ⟨2026, 7, 2⟩ = some .nein ∧
     berichtRechtzeitig .einrichtung 2028 ⟨2029, 7, 2⟩ = some .ja ∧ berichtRechtzeitig .einrichtung 2028 ⟨2029, 7, 3⟩ = some .nein ∧
     berichtRechtzeitig .einrichtung 2003 ⟨2004, 7, 1⟩ = none ∧ berichtRechtzeitig .einrichtung 2004 ⟨2005, 7, 1⟩ = some .ja ∧

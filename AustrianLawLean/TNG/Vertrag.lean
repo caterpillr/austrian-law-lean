@@ -214,39 +214,50 @@ structure Formblatt where
   vollstaendig : Wertung
   deriving DecidableEq, Repr
 
-/-- § 5 Abs 1 und 2: Erfüllt das Formblatt die Anforderungen? Das richtige Formblatt und die Kostenfreiheit sind
-    Tatsachen; ein feststehender Mangel schlägt offene Wertungen. `none` vor dem 23. Februar 2011.
+/-- § 5 Abs 1 bis 3: Erfüllt das Formblatt die Anforderungen? Das richtige Formblatt, die Kostenfreiheit und die gewählte Sprache
+    (`spracheEingehalten`, Abs 3, siehe `spracheGewahrt`) sind Tatsachen; ein feststehender Mangel schlägt offene Wertungen. `none` vor
+    dem 23. Februar 2011.
 
-    @key 20007145/p5/abs1 -/
-def formblattGenuegt (stichtag : Datum) (art : Vertragsart) (f : Formblatt) : Option Wertung :=
+    @key 20007145/p5/abs1
+    @key 20007145/p5/abs3 -/
+def formblattGenuegt (stichtag : Datum) (art : Vertragsart) (spracheEingehalten : Bool) (f : Formblatt) : Option Wertung :=
   if inGeltung stichtag then
-    some (und (ofBool (decide (f.anhang = formblattAnhang art) && f.kostenfrei))
+    some (und (ofBool (decide (f.anhang = formblattAnhang art) && f.kostenfrei && spracheEingehalten))
       (und f.vollstaendig (und f.rechtzeitig (und f.traeger (und f.deutlich f.verstaendlich)))))
   else none
 
 /-- **Das falsche Formblatt genügt nie**, gleich wie die Wertungen stehen. -/
-theorem falsches_formblatt (t : Datum) (ht : inGeltung t = true) (art : Vertragsart) (f : Formblatt)
-    (h : f.anhang ≠ formblattAnhang art) : formblattGenuegt t art f = some .nein := by
+theorem falsches_formblatt (t : Datum) (ht : inGeltung t = true) (art : Vertragsart) (sp : Bool) (f : Formblatt)
+    (h : f.anhang ≠ formblattAnhang art) : formblattGenuegt t art sp f = some .nein := by
   simp [formblattGenuegt, ht, h, ofBool, und]
 
 /-- **Ein Entgelt schadet immer.** -/
-theorem entgeltliches_formblatt (t : Datum) (ht : inGeltung t = true) (art : Vertragsart) (f : Formblatt)
-    (h : f.kostenfrei = false) : formblattGenuegt t art f = some .nein := by
+theorem entgeltliches_formblatt (t : Datum) (ht : inGeltung t = true) (art : Vertragsart) (sp : Bool) (f : Formblatt)
+    (h : f.kostenfrei = false) : formblattGenuegt t art sp f = some .nein := by
   simp [formblattGenuegt, ht, h, ofBool, und]
+
+/-- **Die falsche Sprache genügt nie** (§ 5 Abs 3). -/
+theorem formblatt_falsche_sprache (t : Datum) (ht : inGeltung t = true) (art : Vertragsart) (f : Formblatt) :
+    formblattGenuegt t art false f = some .nein := by
+  simp [formblattGenuegt, ht, ofBool, und]
 
 /-- Musterformblatt eines Teilzeitnutzungsvertrags, richtig übergeben. -/
 def musterFormblatt : Formblatt := ⟨1, .ja, true, .ja, .ja, .ja, .ja⟩
 
-example : formblattGenuegt ⟨2027, 7, 10⟩ .teilzeitnutzung musterFormblatt = some .ja ∧
-    formblattGenuegt ⟨2027, 7, 10⟩ .teilzeitnutzung { musterFormblatt with deutlich := .offen } = some .offen ∧
-    formblattGenuegt ⟨2027, 7, 10⟩ .teilzeitnutzung { musterFormblatt with vollstaendig := .nein } = some .nein ∧
-    formblattGenuegt ⟨2011, 2, 22⟩ .teilzeitnutzung musterFormblatt = none := by decide
+example : formblattGenuegt ⟨2027, 7, 10⟩ .teilzeitnutzung true musterFormblatt = some .ja ∧
+    formblattGenuegt ⟨2027, 7, 10⟩ .teilzeitnutzung false musterFormblatt = some .nein ∧
+    formblattGenuegt ⟨2027, 7, 10⟩ .teilzeitnutzung true { musterFormblatt with deutlich := .offen } = some .offen ∧
+    formblattGenuegt ⟨2027, 7, 10⟩ .teilzeitnutzung true { musterFormblatt with vollstaendig := .nein } = some .nein ∧
+    formblattGenuegt ⟨2011, 2, 22⟩ .teilzeitnutzung true musterFormblatt = none := by decide
 
-example : formblattGenuegt ⟨2027, 7, 10⟩ .tauschsystem musterFormblatt = some .nein :=
-  falsches_formblatt _ (by decide) .tauschsystem musterFormblatt (by decide)
+example : formblattGenuegt ⟨2027, 7, 10⟩ .tauschsystem true musterFormblatt = some .nein :=
+  falsches_formblatt _ (by decide) .tauschsystem true musterFormblatt (by decide)
 
-example : formblattGenuegt ⟨2027, 7, 10⟩ .teilzeitnutzung { musterFormblatt with kostenfrei := false } = some .nein :=
-  entgeltliches_formblatt _ (by decide) _ _ rfl
+example : formblattGenuegt ⟨2027, 7, 10⟩ .teilzeitnutzung true { musterFormblatt with kostenfrei := false } = some .nein :=
+  entgeltliches_formblatt _ (by decide) _ _ _ rfl
+
+example : formblattGenuegt ⟨2027, 7, 10⟩ .teilzeitnutzung false musterFormblatt = some .nein :=
+  formblatt_falsche_sprache _ (by decide) _ _
 
 /-- `offen`, wenn die Wertung nicht sicher `ja` ist: für Anforderungen, die die Ziffer des § 18 nicht sicher nennt. -/
 def zweifel (w : Wertung) : Wertung := if w = .ja then .nein else .offen
@@ -313,7 +324,7 @@ def unterschriftenFormGewahrt (stichtag : Datum) (d : Dokument) : Option Bool :=
 
 /-- **Beide Unterschriften:** Ab dem 23. Februar 2011 ist die Form genau dann gewahrt, wenn beide Parteien
     unterschrieben haben. -/
-theorem form_gdw (t : Datum) (h : inGeltung t = true) (d : Dokument) :
+theorem form_gdw_tng (t : Datum) (h : inGeltung t = true) (d : Dokument) :
     unterschriftenFormGewahrt t d = some true ↔
       d.unterschriftUnternehmer = true ∧ d.unterschriftVerbraucher = true := by
   simp [unterschriftenFormGewahrt, h]
@@ -386,7 +397,7 @@ example : maengel ⟨2027, 7, 10⟩ musterDokument = some [] ∧
     maengel ⟨2027, 7, 10⟩ { musterDokument with gesondertUnterzeichnet := false } = some [.gesonderteUnterschriftFehlt] := by decide
 
 example : unterschriftenFormGewahrt ⟨2027, 7, 10⟩ musterDokument = some true :=
-  (form_gdw _ (by decide) _).2 ⟨rfl, rfl⟩
+  (form_gdw_tng _ (by decide) _).2 ⟨rfl, rfl⟩
 
 /-- **Befund:** Die fehlende gesonderte Unterzeichnung nach Abs 4 Satz 2 nennt keine Ziffer des § 18 Abs 1 sicher, der
     fehlende Hinweis nach Satz 1 fällt unter Z 5. -/
@@ -512,19 +523,22 @@ inductive Uebersetzung where
 
 /-- § 7 Abs 2: `objekt`: Sprachen des Mitgliedstaats, in dem das unbewegliche Nutzungsobjekt liegt (`none`: es liegt in
     keinem Mitgliedstaat); `bestimmtesUnbewegliches`: Der Vertrag betrifft ein bestimmtes unbewegliches Objekt.
+    `none` für eine unmögliche Eingabe: Jeder Mitgliedstaat hat eine Amtssprache der Union, also ist eine Liste ohne
+    eine solche Sprache keine.
 
     @key 20007145/p7/abs2 -/
 def uebersetzungNach7 (stichtag : Datum) (amtssprache : String → Bool)
     (bestimmtesUnbewegliches wohnsitzOesterreich : Bool) (objekt : Option (List String)) (dokument : List String) :
-    Uebersetzung :=
+    Option Uebersetzung :=
   if inGeltung stichtag then
     match objekt with
-    | none => .nichtAusAbs2
+    | none => some .nichtAusAbs2
     | some sprachen =>
       let ziel := sprachen.filter amtssprache
-      if bestimmtesUnbewegliches && wohnsitzOesterreich && !dokument.any (· ∈ ziel) then .pflicht ziel
-      else .nichtAusAbs2
-  else .vorGeltung
+      if ziel.isEmpty then none
+      else if bestimmtesUnbewegliches && wohnsitzOesterreich && !dokument.any (· ∈ ziel) then some (.pflicht ziel)
+      else some .nichtAusAbs2
+  else some .vorGeltung
 
 /-- § 18 Abs 1 Z 6: Wurde es unterlassen, die nach § 7 Abs 2 nötige beglaubigte Übersetzung auszufolgen? `none` vor dem
     23. Februar 2011.
@@ -538,37 +552,49 @@ def tatbestandZ6 (u : Uebersetzung) (ausgefolgt : Bool) : Option Wertung :=
 
 /-- **Wohnsitz in Österreich ist Voraussetzung.** -/
 theorem uebersetzung_nur_fuer_oesterreich (t : Datum) (ht : inGeltung t = true) (a : String → Bool) (b : Bool)
-    (o : Option (List String)) (d : List String) : uebersetzungNach7 t a b false o d = .nichtAusAbs2 := by
-  cases o <;> simp [uebersetzungNach7, ht]
+    (o : Option (List String)) (d : List String) (ho : ∀ sp, o = some sp → (sp.filter a).isEmpty = false) :
+    uebersetzungNach7 t a b false o d = some .nichtAusAbs2 := by
+  cases o with
+  | none => simp [uebersetzungNach7, ht]
+  | some sp => simp [uebersetzungNach7, ht, ho sp rfl]
 
 /-- **Ist das Dokument schon in einer Amtssprache des Objektstaats abgefasst, braucht es keine Übersetzung.** -/
 theorem uebersetzung_entfaellt (t : Datum) (ht : inGeltung t = true) (a : String → Bool) (b w : Bool)
     (sp d : List String) (s : String) (hd : s ∈ d) (hs : s ∈ sp) (ha : a s = true) :
-    uebersetzungNach7 t a b w (some sp) d = .nichtAusAbs2 := by
+    uebersetzungNach7 t a b w (some sp) d = some .nichtAusAbs2 := by
   have h : d.any (· ∈ sp.filter a) = true := by
     simp only [List.any_eq_true]
     exact ⟨s, hd, by simp [List.mem_filter, hs, ha]⟩
-  simp only [uebersetzungNach7, ht, ite_true]
+  have h2 : (sp.filter a).isEmpty = false := by
+    cases hf : sp.filter a with
+    | nil =>
+      have hm : s ∈ sp.filter a := List.mem_filter.mpr ⟨hs, ha⟩
+      rw [hf] at hm
+      simp at hm
+    | cons _ _ => rfl
+  simp only [uebersetzungNach7, ht, ite_true, h2, Bool.false_eq_true, ite_false]
   rw [h]
   simp
 
 /-- Ferienwohnung in Italien, Vertrag nur auf Deutsch; Objekt in Luxemburg, Vertrag nur auf Luxemburgisch. -/
-example : uebersetzungNach7 ⟨2027, 7, 10⟩ beispielAmtssprache true true (some ["it"]) ["de"] = .pflicht ["it"] ∧
-    uebersetzungNach7 ⟨2027, 7, 10⟩ beispielAmtssprache true true (some ["it"]) ["de", "it"] = .nichtAusAbs2 ∧
-    uebersetzungNach7 ⟨2027, 7, 10⟩ beispielAmtssprache false true (some ["it"]) ["de"] = .nichtAusAbs2 ∧
-    uebersetzungNach7 ⟨2027, 7, 10⟩ beispielAmtssprache true true none ["de"] = .nichtAusAbs2 ∧
+example : uebersetzungNach7 ⟨2027, 7, 10⟩ beispielAmtssprache true true (some ["it"]) ["de"] = some (.pflicht ["it"]) ∧
+    uebersetzungNach7 ⟨2027, 7, 10⟩ beispielAmtssprache true true (some ["it"]) ["de", "it"] = some .nichtAusAbs2 ∧
+    uebersetzungNach7 ⟨2027, 7, 10⟩ beispielAmtssprache false true (some ["it"]) ["de"] = some .nichtAusAbs2 ∧
+    uebersetzungNach7 ⟨2027, 7, 10⟩ beispielAmtssprache true true none ["de"] = some .nichtAusAbs2 ∧
     uebersetzungNach7 ⟨2027, 7, 10⟩ beispielAmtssprache true true (some ["lb", "fr", "de"]) ["lb"] =
-      .pflicht ["fr", "de"] ∧
-    uebersetzungNach7 ⟨2011, 2, 22⟩ beispielAmtssprache true true (some ["it"]) ["de"] = .vorGeltung := by
+      some (.pflicht ["fr", "de"]) ∧
+    uebersetzungNach7 ⟨2011, 2, 22⟩ beispielAmtssprache true true (some ["it"]) ["de"] = some .vorGeltung ∧
+    uebersetzungNach7 ⟨2027, 7, 10⟩ beispielAmtssprache true true (some []) ["de"] = none ∧
+    uebersetzungNach7 ⟨2027, 7, 10⟩ beispielAmtssprache true true (some ["lb"]) ["de"] = none := by
   decide
 
 example : tatbestandZ6 (.pflicht ["it"]) false = some .ja ∧ tatbestandZ6 (.pflicht ["it"]) true = some .nein ∧
     tatbestandZ6 .nichtAusAbs2 false = some .nein ∧ tatbestandZ6 .vorGeltung false = none := by decide
 
-example : uebersetzungNach7 ⟨2027, 7, 10⟩ beispielAmtssprache true true (some ["it"]) ["it"] = .nichtAusAbs2 :=
+example : uebersetzungNach7 ⟨2027, 7, 10⟩ beispielAmtssprache true true (some ["it"]) ["it"] = some .nichtAusAbs2 :=
   uebersetzung_entfaellt _ (by decide) _ _ _ _ _ "it" (by decide) (by decide) (by decide)
 
-example : uebersetzungNach7 ⟨2027, 7, 10⟩ beispielAmtssprache true false (some ["it"]) ["de"] = .nichtAusAbs2 :=
-  uebersetzung_nur_fuer_oesterreich _ (by decide) _ _ _ _
+example : uebersetzungNach7 ⟨2027, 7, 10⟩ beispielAmtssprache true false (some ["it"]) ["de"] = some .nichtAusAbs2 :=
+  uebersetzung_nur_fuer_oesterreich _ (by decide) _ _ _ _ (fun _ h => by cases h; decide)
 
 end AustrianLawLean.TNG.Vertrag

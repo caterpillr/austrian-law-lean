@@ -31,6 +31,8 @@ Abgefragt am 25. Dezember 2026 im RIS (VwGH, VfGH und LVwG, Suchwort ‚Campingp
 * **Vier Wochen für Wohnmobil-Campingplätze (`wohnmobil_vier_wochen`).**
 * **Alte Anlagen dürfen während des Verfahrens weiterbetrieben werden (`uebergang_vorlaeufig`):** nur bei Ansuchen bis 1. Dezember 2026. Wer noch kein Ansuchen gestellt hat, ist in der offenen Frist `offen`.
 
+**Angemessene Frist (§ 12 Abs 2):** Die Beseitigung innerhalb der Höchstfrist ist nur rechtzeitig, wenn sie auch die angemessene Frist wahrt; das ist eine Wertung (`beseitigungRechtzeitig`).
+
 **Annahmen (Lesarten):** (1) Ein Fristende an einem Wochenende oder Feiertag: ob es sich verschiebt, ist offen (beide Enden, dazwischen `offen`). (2) Mehr als drei Jahre heißt mehr als 36 angefangene Monate: genau drei Jahre sind 36, jeder Tag darüber beginnt den 37. (3) Bei § 11 Abs 3 Z 4 zählen Bestrafungen für Taten ab dem 1. August 2026 sicher; ältere (nach den damaligen Strafgruppen) sind `offen`. (4) Die Einstellung nach § 11 Abs 3 bleibt Ermessen: `ja` heißt nur, dass ein Grund vorliegt.
 
 ## Nicht modelliert
@@ -81,7 +83,7 @@ structure Gruende where
   gefahr : Wertung
   /-- Z 3: keine Bewilligung oder wesentlich abgewichen. -/
   ohneBewilligung : Bool
-  /-- Ein Wohnmobil-Campingplatz braucht keine Bewilligung (§ 12a Abs 1): Z 3 greift dann nicht. -/
+  /-- Ein Wohnmobil-Campingplatz braucht keine Bewilligung (§ 12a Abs 1): Z 3 greift dann nicht, außer im Altverfahren (§ 16 Abs 11). -/
   wohnmobilPlatz : Bool
   /-- Z 4: Bestrafungen (ohne getilgte, § 55 VStG) mit Rahmen 10 000 Euro für Taten ab dem 1. August 2026. -/
   strafen10 : Nat
@@ -99,11 +101,11 @@ def z4Schwelle (g : Gruende) : Wertung :=
   else if 0 < g.aeltereStrafen then .offen else .nein
 
 /-- § 11 Abs 3: liegt ein Grund vor, die Einstellung anzuordnen? `none` vor 2013. `verfahrenAlt`: das Verfahren war am 1. August 2026
-    anhängig (§ 16 Abs 11); Z 4 gilt dann nicht, wie vor dem 1. August 2026. -/
+    anhängig (§ 16 Abs 11); dann gelten weder Z 4 noch die Wohnmobil-Ausnahme des § 12a, wie vor dem 1. August 2026. -/
 def einstellungsgrund (stichtag : Datum) (verfahrenAlt : Bool) (g : Gruende) : Option Wertung :=
   if Datum.lt stichtag inKraft then none
   else
-    let ohne := g.ohneBewilligung && !(g.wohnmobilPlatz && !Datum.lt stichtag novelle2026)
+    let ohne := g.ohneBewilligung && !(g.wohnmobilPlatz && !Datum.lt stichtag novelle2026 && !verfahrenAlt)
     let alt := Wertung.oder (Wertung.ofBool (g.auftragNichtEntsprochen || ohne)) g.gefahr
     some (if Datum.lt stichtag novelle2026 || verfahrenAlt then alt
       else alt.oder ((z4Schwelle g).und g.weiteresBefuerchtet))
@@ -119,7 +121,9 @@ theorem z4_schwelle :
       einstellungsgrund ⟨2026, 7, 31⟩ false { musterGruende with strafen25 := 1 } = some .nein ∧
       einstellungsgrund ⟨2026, 9, 1⟩ true { musterGruende with strafen25 := 1 } = some .nein ∧
       einstellungsgrund ⟨2026, 9, 1⟩ false { musterGruende with aeltereStrafen := 3 } = some .offen ∧
-      einstellungsgrund ⟨2013, 6, 30⟩ false musterGruende = none := by
+      einstellungsgrund ⟨2013, 6, 30⟩ false musterGruende = none ∧
+      einstellungsgrund ⟨2013, 7, 1⟩ false musterGruende = some .nein ∧
+      einstellungsgrund ⟨2026, 8, 1⟩ false { musterGruende with strafen25 := 1 } = some .ja := by
   decide +kernel
 
 theorem andere_gruende :
@@ -128,6 +132,15 @@ theorem andere_gruende :
       einstellungsgrund ⟨2015, 1, 1⟩ false { musterGruende with gefahr := .offen } = some .offen ∧
       einstellungsgrund ⟨2026, 9, 1⟩ false { musterGruende with ohneBewilligung := true, wohnmobilPlatz := true } = some .nein ∧
       einstellungsgrund ⟨2015, 1, 1⟩ false musterGruende = some .nein := by
+  decide +kernel
+
+/-- § 16 Abs 10 und 11, Grenztage: Der Wohnmobilplatz ohne Bewilligung ist bis 31. Juli 2026 ein Grund nach Z 3, ab 1. August 2026 nur im
+    Altverfahren. -/
+theorem altverfahren_grenze :
+    einstellungsgrund ⟨2026, 7, 31⟩ false { musterGruende with ohneBewilligung := true, wohnmobilPlatz := true } = some .ja ∧
+      einstellungsgrund ⟨2026, 7, 31⟩ true { musterGruende with ohneBewilligung := true, wohnmobilPlatz := true } = some .ja ∧
+      einstellungsgrund ⟨2026, 8, 1⟩ false { musterGruende with ohneBewilligung := true, wohnmobilPlatz := true } = some .nein ∧
+      einstellungsgrund ⟨2026, 8, 1⟩ true { musterGruende with ohneBewilligung := true, wohnmobilPlatz := true } = some .ja := by
   decide +kernel
 
 /-! ## Erlöschen des Betriebsrechts (§ 12) -/
@@ -157,15 +170,22 @@ theorem erloeschen_durch_einstellung :
       betriebsrechtErloschen (.einstellungAngeordnet true true) = .offen := by
   decide
 
-/-- § 12 Abs 2 und 3: sind die Einrichtungen am `beseitigt` rechtzeitig entfernt? Längstens drei Jahre ab Erlöschen, verlängert fünf. Die
-    ‚angemessene Frist‘ der Behörde kann kürzer sein (nicht modelliert). -/
-def beseitigungRechtzeitig (erloschen beseitigt : Datum) (verlaengert : Bool) : Wertung :=
+/-- § 12 Abs 2 und 3: sind die Einrichtungen am `beseitigt` rechtzeitig entfernt? Sie sind binnen angemessener Frist, längstens binnen drei
+    (verlängert fünf) Jahren ab Erlöschen zu beseitigen. `binnenAngemessenerFrist`: hat die Beseitigung die im Einzelfall angemessene Frist
+    gewahrt? (Wertung.) Nach der Höchstfrist ist die Antwort `nein`, davor entscheidet diese Wertung. -/
+def beseitigungRechtzeitig (erloschen beseitigt : Datum) (verlaengert : Bool) (binnenAngemessenerFrist : Wertung) : Wertung :=
   if Datum.lt erloschen inKraft || Datum.lt beseitigt inKraft then .offen
-  else (endeMitOderOhne (Datum.plusJahre erloschen (if verlaengert then 5 else 3))).rechtzeitig beseitigt.toTag
+  else ((endeMitOderOhne (Datum.plusJahre erloschen (if verlaengert then 5 else 3))).rechtzeitig beseitigt.toTag).und binnenAngemessenerFrist
 
 theorem beseitigung_grenze :
-    beseitigungRechtzeitig ⟨2023, 4, 10⟩ ⟨2026, 4, 10⟩ false = .ja ∧ beseitigungRechtzeitig ⟨2023, 4, 10⟩ ⟨2026, 4, 13⟩ false = .nein ∧
-      beseitigungRechtzeitig ⟨2023, 4, 10⟩ ⟨2028, 4, 10⟩ true = .ja ∧ beseitigungRechtzeitig ⟨2023, 4, 10⟩ ⟨2028, 4, 11⟩ true = .nein := by
+    beseitigungRechtzeitig ⟨2023, 4, 10⟩ ⟨2026, 4, 10⟩ false .ja = .ja ∧ beseitigungRechtzeitig ⟨2023, 4, 10⟩ ⟨2026, 4, 13⟩ false .ja = .nein ∧
+      beseitigungRechtzeitig ⟨2023, 4, 10⟩ ⟨2024, 1, 10⟩ false .nein = .nein ∧
+      beseitigungRechtzeitig ⟨2023, 4, 10⟩ ⟨2024, 1, 10⟩ false .offen = .offen ∧
+      beseitigungRechtzeitig ⟨2023, 4, 10⟩ ⟨2026, 4, 13⟩ false .offen = .nein ∧
+      beseitigungRechtzeitig ⟨2023, 4, 10⟩ ⟨2028, 4, 10⟩ true .ja = .ja ∧ beseitigungRechtzeitig ⟨2023, 4, 10⟩ ⟨2028, 4, 11⟩ true .ja = .nein ∧
+      beseitigungRechtzeitig ⟨2013, 7, 1⟩ ⟨2013, 7, 1⟩ false .ja = .ja ∧
+      beseitigungRechtzeitig ⟨2012, 1, 1⟩ ⟨2014, 1, 1⟩ false .ja = .offen ∧
+      beseitigungRechtzeitig ⟨2014, 1, 1⟩ ⟨2012, 1, 1⟩ false .ja = .offen := by
   decide +kernel
 
 /-! ## Wohnmobil-Campingplätze (§ 12a) -/

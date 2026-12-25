@@ -69,9 +69,9 @@ Vorgängergesetzes (TNG 1997) und zum allgemeinen Zivilrecht:
   Der Volltext der ersten Entscheidung (OGH 1 Ob 176/98h, 25. 8. 1998, SZ 71/141,
   JJT_19980825_OGH0002_0010OB00176_98H0000_000; Vereinsmodell, Grund aus der Sphäre der Nutzungsberechtigten: ein Herzinfarkt; Aufhebung und Zurückverweisung) führt hypothetisch aus, was gilt, wenn der Grund für sich vorläge: »Wären derartige Prämissen einer vorzeitigen Auflösung des Dauerschuldverhältnisses verwirklicht, hätten die Kläger - wie bereits erwähnt - aber auch noch darzutun, daß es ihnen an einer zumutbaren Möglichkeit fehlte, ihre Teilzeitnutzungsrechte zu derzeit marktgerechten Bedingungen zu veräußern.« Zugleich: »Einer Auflösung aus wichtigem Grund kann im konkreten Fall überdies der Umstand entgegenstehen,
   daß die Teilzeitnutzungsrechte übertragbar sind.« Für Gründe außerhalb der Sphäre der Nutzungsberechtigten sagt die
-  Entscheidung das nicht; der Beisatz T1 (OGH 2 Ob 122/05p, 1. 12. 2005) lautet: „Die vertrags- und statutenwidrigen Löschung des
+  Entscheidung das nicht; der Beisatz T1 (OGH 2 Ob 122/05p, 1. 12. 2005) lautet: »Die vertrags- und statutenwidrigen Löschung des
   Fruchtgenussrechts führt zum Verlust der grundbücherlichen Absicherung der Ferienwohnrechte, was zur Auflösung des
-  Vertragsverhältnisses aus wichtigem Grund berechtigt.“ (Volltext von 2 Ob 122/05p nicht gelesen.) Das Modell wendet
+  Vertragsverhältnisses aus wichtigem Grund berechtigt.« (Volltext von 2 Ob 122/05p nicht gelesen.) Das Modell wendet
   den Vorbehalt der Veräußerung daher nur auf Gründe aus der Sphäre des Nutzungsberechtigten an (*Lesart*: der
   Rechtssatz selbst nennt keine Einschränkung) und gibt sonst bei zumutbarer Veräußerung `offen` aus
   (`fremde_sphaere_nie_nein`). Die Kette des Rechtssatzes endet mit 3 Ob 132/15f (20. 1. 2016); eine spätere

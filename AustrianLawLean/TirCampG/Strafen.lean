@@ -90,12 +90,12 @@ inductive Rahmen where
 
 /-- § 16 Abs 1: der Strafrahmen der am `stichtag` (Tattag) begangenen Tat. -/
 def strafrahmen (stichtag : Datum) (tat : Tat) : Rahmen :=
-  match tat with
-  | .mobilheimOhneAnzeige false => .keinTatbestand
-  | _ =>
-    match hoechststrafeEuro stichtag (ausLitAB tat) with
-    | some e => .bisEuro e
-    | none => .unbekannt
+  match hoechststrafeEuro stichtag (ausLitAB tat) with
+  | none => .unbekannt
+  | some e =>
+    match tat with
+    | .mobilheimOhneAnzeige false => .keinTatbestand
+    | _ => .bisEuro e
 
 /-- § 16 Abs 3: Geldstrafen nach lit a und b fließen der Gemeinde zu. -/
 def fliesstGemeindeZu (tat : Tat) : Bool := ausLitAB tat
@@ -108,7 +108,8 @@ theorem strafrahmen_je_tat :
 
 theorem mobilheim_ohne_anzeige_straflos :
     strafrahmen ⟨2026, 6, 1⟩ (.mobilheimOhneAnzeige false) = .keinTatbestand ∧
-      strafrahmen ⟨2026, 6, 1⟩ (.mobilheimOhneAnzeige true) = .bisEuro 7300 := by
+      strafrahmen ⟨2026, 6, 1⟩ (.mobilheimOhneAnzeige true) = .bisEuro 7300 ∧
+      strafrahmen ⟨2001, 6, 1⟩ (.mobilheimOhneAnzeige false) = .unbekannt := by
   decide
 
 theorem gemeinde_nur_ab :

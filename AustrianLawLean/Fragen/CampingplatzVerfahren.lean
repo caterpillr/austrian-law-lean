@@ -16,64 +16,70 @@ namespace AustrianLawLean.Fragen.CampingplatzVerfahren
 /-! ## Tirol -/
 
 open AustrianLawLean.TirCampG.Verfahren in
-/-- **Frage:** Ich habe am 2. März 2026 in Tirol vollständig angezeigt, dass ich meinen Campingplatz wesentlich ändere, und nichts gehört. Darf ich am 3. Juli bauen?
-    **Antwort:** Ja. Die Behörde hat vier Monate Zeit (bis 2. Juli); erledigt sie die Anzeige bis dahin nicht, darf das Vorhaben ausgeführt werden (§ 4 Abs 4 und 5). Am 2. Juli noch nicht. -/
-theorem frage_tirol_schweigen :
+/-- **Frage:** Sie haben am 2. März 2026 in Tirol vollständig angezeigt, dass Sie Ihren Campingplatz wesentlich ändern, und nichts gehört. Dürfen Sie am 3. Juli bauen?
+    **Antwort:** Ja. Die Behörde hat vier Monate Zeit, hier bis 2. Juli. Meldet sie sich bis dahin nicht, dürfen Sie das Vorhaben ausführen. Am 2. Juli dürfen Sie noch nicht beginnen. -/
+theorem frage_tirol_schweigen_camp :
     ausfuehrung ⟨2026, 3, 2⟩ ⟨2026, 7, 3⟩ .keine ⟨2026, 3, 2⟩ false false = .erlaubt ∧
       ausfuehrung ⟨2026, 3, 2⟩ ⟨2026, 7, 2⟩ .keine ⟨2026, 3, 2⟩ false false = .verboten := by decide +kernel
 
 open AustrianLawLean.TirCampG.Strafen in
-/-- **Frage:** Ich habe in Tirol ein Mobilheim aufgestellt, ohne es anzuzeigen, am Campingplatz hat sich sonst nichts wesentlich geändert. Droht mir dafür eine Geldstrafe?
-    **Antwort:** Nein, nach dem LVwG Tirol (2024) gibt es dafür keinen Straftatbestand; die Anzeigepflicht besteht trotzdem, und die Größen- und Flächengrenzen für Mobilheime gelten. -/
+/-- **Frage:** Sie haben in Tirol ein Mobilheim ohne Anzeige aufgestellt, am Campingplatz hat sich sonst nichts wesentlich geändert. Droht Ihnen dafür eine Geldstrafe, und können Sie es einfach stehen lassen?
+    **Antwort:** Nein, eine Geldstrafe droht nach der Rechtsprechung nicht. Stehen lassen können Sie es aber nicht einfach: Die Behörde muss Ihnen die Fortsetzung und einen Betrieb untersagen. Zeigen Sie das Mobilheim nicht binnen eines Monats nach der Untersagung nachträglich an, muss sie Ihnen die Wiederherstellung des früheren Zustands auftragen. Das gilt auch, wenn sie Ihre nachträgliche Anzeige untersagt. -/
 theorem frage_tirol_mobilheim_ohne_anzeige :
-    strafrahmen ⟨2026, 6, 1⟩ (.mobilheimOhneAnzeige false) = .keinTatbestand := by decide
+    strafrahmen ⟨2026, 6, 1⟩ (.mobilheimOhneAnzeige false) = .keinTatbestand ∧
+      TirCampG.Verfahren.ohneAnzeige ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ none false = .fortsetzungUntersagen ∧
+      TirCampG.Verfahren.ohneAnzeige ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ none false = .wiederherstellen ∧
+      TirCampG.Verfahren.ohneAnzeige ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ (some ⟨2026, 3, 3⟩) true = .wiederherstellen := by decide +kernel
 
 open AustrianLawLean.TirCampG.Verfahren in
-/-- **Frage:** Ich will meinen Tiroler Campingplatz für 13 Monate zusperren und dann wieder aufmachen. Muss ich das der Behörde sagen?
-    **Antwort:** Ja. Unterbrechungen von mehr als einem Jahr sind unverzüglich schriftlich anzuzeigen, bei genau zwölf Monaten nicht (§ 6 Abs 2 lit a). -/
+/-- **Frage:** Sie wollen Ihren Campingplatz in Tirol für 13 Monate zusperren und dann wieder aufmachen. Müssen Sie das der Behörde sagen?
+    **Antwort:** Ja. Eine Unterbrechung von mehr als einem Jahr müssen Sie unverzüglich schriftlich anzeigen. Bei genau zwölf Monaten müssen Sie das nicht. -/
 theorem frage_tirol_unterbrechung :
     anzeigepflichtig (.unterbrechung 13) = true ∧ anzeigepflichtig (.unterbrechung 12) = false := by decide
 
 /-! ## Vorarlberg -/
 
 open AustrianLawLean.VbgCampG.Verfahren in
-/-- **Frage:** Darf mein Wohnwagen auf einem normalen Standplatz in Vorarlberg zwölf Wochen stehen?
-    **Antwort:** Nein, nur auf einem Dauerstandplatz; acht Wochen (56 Tage) gehen überall, und kurze Unterbrechungen unterbrechen die Frist nicht (§ 9 Abs 2). -/
+/-- **Frage:** Darf Ihr Wohnwagen auf einem normalen Standplatz in Vorarlberg zwölf Wochen stehen?
+    **Antwort:** Nein, so lange geht das nur auf einem Dauerstandplatz. Acht Wochen, also 56 Tage, darf er auf jedem Standplatz stehen. Kurze Unterbrechungen ändern am Ablauf dieser Frist nichts. -/
 theorem frage_vbg_acht_wochen :
     aufstelldauerZulaessig ⟨2026, 12, 25⟩ 84 false = some false ∧ aufstelldauerZulaessig ⟨2026, 12, 25⟩ 84 true = some true ∧
       aufstelldauerZulaessig ⟨2026, 12, 25⟩ 56 false = some true := by decide
 
 open AustrianLawLean.VbgCampG.Verfahren in
-/-- **Frage:** Darf ich in Vorarlberg neben meinen Wohnwagen einen festen Anbau bauen, der nicht beim Eingang steht?
-    **Antwort:** Ja, seit 11. Juli 2026 (LGBl.Nr. 34/2026), wenn er keine Fundamente (außer kleinen Punktfundamenten) hat und demontierbar ist; vorher nur im Eingangsbereich. Mit Betonfundament ist es offen, und der VwGH hat es zur früheren Fassung verneint. Die Flächengrenzen prüft diese Antwort nicht. -/
+/-- **Frage:** Dürfen Sie in Vorarlberg neben Ihren Wohnwagen einen festen Anbau bauen, der nicht beim Eingang steht?
+    **Antwort:** Ja, grundsätzlich seit 11. Juli 2026, wenn er demontierbar ist und keine Fundamente hat. Kleine Punktfundamente sind erlaubt, eine Betonplatte nicht. Vor dem 11. Juli 2026 ging ein Anbau nur im Eingangsbereich. -/
 theorem frage_vbg_anbau :
-    bauteilZulaessig ⟨2026, 12, 25⟩ (.anbau false true) = some .ja ∧ bauteilZulaessig ⟨2026, 7, 10⟩ (.anbau false true) = some .nein ∧
-      bauteilZulaessig ⟨2026, 12, 25⟩ (.anbau false false) = some .offen := by decide
+    bauteilZulaessig ⟨2026, 12, 25⟩ (.anbau false musterBauweise) = some .ja ∧
+      bauteilZulaessig ⟨2026, 7, 10⟩ (.anbau false musterBauweise) = some .nein ∧
+      bauteilZulaessig ⟨2026, 12, 25⟩ (.anbau false { musterBauweise with fundamente := true }) = some .nein ∧
+      bauteilZulaessig ⟨2026, 12, 25⟩ (.anbau false { musterBauweise with fundamente := true, nurKleinePunktfundamente := .ja }) = some .ja := by decide
 
 open AustrianLawLean.VbgCampG.Strafen in
-/-- **Frage:** Ein Gast stellt trotz Untersagung des Bürgermeisters ein Zelt außerhalb des Campingplatzes in Vorarlberg auf. Droht ihm höchstens 700 Euro Strafe, solange das Zelt steht?
-    **Antwort:** Ja: höchstens 700 Euro (lit g), und als Dauerdelikt dauert die Tat an, solange das Zelt steht (§ 19 Abs 2 und 4). -/
+/-- **Frage:** Sie stellen in Vorarlberg trotz Untersagung des Bürgermeisters ein Zelt außerhalb eines Campingplatzes auf. Müssen Sie mit bis zu 700 Euro Strafe rechnen, und läuft die Tat weiter, solange das Zelt steht?
+    **Antwort:** Ja, beides. Die Höchststrafe beträgt 700 Euro. Die Tat ist ein Dauerdelikt, sie dauert also an, solange das Zelt steht. -/
 theorem frage_vbg_zelt :
     hoechststrafe ⟨2026, 12, 25⟩ .g = some 700 ∧ dauerdelikt ⟨2026, 12, 25⟩ .g = some true := by decide
 
 /-! ## Salzburg -/
 
 open AustrianLawLean.SbgCampG.Verfahren in
-/-- **Frage:** Ich betreibe seit Jahren einen kostenlosen Zeltplatz in Salzburg, der seit 1. August 2026 bewilligungspflichtig ist. Darf ich ihn 2027 weiter betreiben, wenn ich am 1. Dezember 2026 um die Bewilligung angesucht habe?
-    **Antwort:** Ja, vorläufig, bis über das Ansuchen rechtskräftig entschieden ist. Ein Ansuchen am 2. Dezember wäre zu spät (§ 16 Abs 12). -/
+/-- **Frage:** Sie betreiben seit Jahren einen kostenlosen Zeltplatz in Salzburg, der seit 1. August 2026 als Campingplatz bewilligungspflichtig ist. Dürfen Sie ihn 2027 weiter betreiben, wenn Sie am 1. Dezember 2026 um die Bewilligung angesucht haben?
+    **Antwort:** Ja, vorläufig, bis über das Ansuchen rechtskräftig entschieden ist. Wer erst am 2. Dezember einbringt oder aufgibt, ist zu spät. -/
 theorem frage_sbg_uebergang :
     vorlaeufigZulaessig true ⟨2027, 6, 1⟩ (some ⟨2026, 12, 1⟩) none = some .ja ∧
       vorlaeufigZulaessig true ⟨2027, 6, 1⟩ (some ⟨2026, 12, 2⟩) none = some .nein := by decide +kernel
 
 open AustrianLawLean.SbgCampG.Verfahren in
-/-- **Frage:** Mein Salzburger Campingplatz war vier Jahre geschlossen. Ist mein Betriebsrecht deshalb schon erloschen?
-    **Antwort:** Nein, solange die Behörde das nicht mit Bescheid festgestellt hat. Mit Bescheid ist es nach mehr als drei Jahren erloschen (jeder Tag über drei Jahre genügt), ohne Verlängerung (§ 12 Abs 1 lit c). -/
+/-- **Frage:** Ihr Campingplatz in Salzburg war vier Jahre geschlossen. Ist Ihr Betriebsrecht deshalb schon erloschen?
+    **Antwort:** Nein, nicht von selbst. Erloschen ist es erst, wenn die Behörde mit Bescheid feststellt, dass Sie mehr als drei Jahre nicht betrieben haben. Diese drei Jahre können auf Ihr Ansuchen einmal um zwei Jahre verlängert werden. -/
 theorem frage_sbg_erloschen :
-    betriebsrechtErloschen (.nichtAusgeuebt 48 false false) = .nein ∧ betriebsrechtErloschen (.nichtAusgeuebt 48 true false) = .ja := by decide
+    betriebsrechtErloschen (.nichtAusgeuebt 48 false false) = .nein ∧ betriebsrechtErloschen (.nichtAusgeuebt 48 true false) = .ja ∧
+      betriebsrechtErloschen (.nichtAusgeuebt 48 true true) = .nein := by decide
 
 open AustrianLawLean.SbgCampG.Strafen in
-/-- **Frage:** Kann ich in Salzburg dafür bestraft werden, dass für die Gäste niemand Verantwortlicher erreichbar ist?
-    **Antwort:** Offen. Nach dem Wortlaut bestraft § 15 Abs 1 Z 7 das Sorgen dafür, dass jemand erreichbar ist; gemeint ist offensichtlich das Gegenteil. Ob die allgemeine Ziffer 9 (Vorgaben dieses Gesetzes nicht erfüllt) den Fall erfasst, ist nicht entschieden. Die Pflicht zur Erreichbarkeit (§ 9 Abs 2) besteht jedenfalls. -/
+/-- **Frage:** Können Sie in Salzburg bestraft werden, wenn auf Ihrem Campingplatz für die Gäste niemand als Verantwortlicher erreichbar ist?
+    **Antwort:** Offen. Nach dem Wortlaut wird nämlich bestraft, dass jemand erreichbar ist; gemeint ist offensichtlich das Gegenteil. Ob die allgemeine Strafe für verletzte Pflichten greift, ist nicht entschieden. Die Pflicht, erreichbar zu sein, besteht in jedem Fall. -/
 theorem frage_sbg_verantwortlicher :
     ergebnis ⟨2026, 12, 25⟩ .verantwortlicherUnerreichbar = some .offen := by decide
 

@@ -43,7 +43,7 @@ Die Unterlagen nach § 4 Abs 2, 3 und 11, die elektronische Einbringung (§ 4a; 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 4 Abs 4, 5, 8 und 9, § 6 Abs 2, § 9, § 17 Abs 3 und 5 TirCampG | `schweigen_erlaubt`, `vorher_verboten`, `spaete_untersagung`, `meldung_sonntag`, `hemmung_verlaengert`
+-- Modultabelle: § 4 Abs 4, 5, 8 und 9, § 6 Abs 2, § 9, § 17 Abs 3 und 5 TirCampG | `schweigen_erlaubt`, `vorher_verboten`, `spaete_untersagung`, `meldung_sonntag`, `hemmung_verlaengert_tircamp`
 
 namespace AustrianLawLean.TirCampG.Verfahren
 
@@ -232,17 +232,18 @@ def anzeigepflichtig : Betriebsvorgang → Bool
   | .unterbrechung m => decide (12 < m)
   | .stilllegung => true
 
-theorem unterbrechung_grenze :
+theorem unterbrechung_grenze_tircamp :
     anzeigepflichtig (.unterbrechung 12) = false ∧ anzeigepflichtig (.unterbrechung 13) = true ∧
       anzeigepflichtig .aufnahme = true ∧ anzeigepflichtig .stilllegung = true := by
   decide
 
 /-! ## Untersagung des Betriebes (§ 9) -/
 
-/-- § 9 Abs 1: Hat die Behörde den Betrieb zu untersagen? `auftragNichtErfuellt`: ein Auftrag nach § 6 Abs 3 oder § 8 Abs 2 wurde nicht
-    rechtzeitig oder nicht vollständig erfüllt (lit a); `vorschreibungVerletzt`: Vorschreibungen nach § 4 Abs 4 lit b werden nicht eingehalten
-    (lit b). Vor dem 26. November 2014 `none`. -/
-def betriebZuUntersagen (stichtag : Datum) (auftragNichtErfuellt vorschreibungVerletzt : Bool) : Option Bool :=
+/-- § 9 Abs 1: Hat die Behörde den Betrieb nach diesem Absatz zu untersagen? `auftragNichtErfuellt`: ein Auftrag nach § 6 Abs 3 oder § 8 Abs 2
+    wurde nicht rechtzeitig oder nicht vollständig erfüllt (lit a); `vorschreibungVerletzt`: Vorschreibungen nach § 4 Abs 4 lit b werden nicht
+    eingehalten (lit b). `some false` heißt nur ‚nicht nach § 9 Abs 1‘: Untersagungen ordnen auch § 4 Abs 8 (`ohneAnzeige`) und Abs 9 an.
+    Vor dem 26. November 2014 `none`. -/
+def untersagungNachPar9Abs1 (stichtag : Datum) (auftragNichtErfuellt vorschreibungVerletzt : Bool) : Option Bool :=
   if Datum.lt stichtag vierMonateSeit then none else some (auftragNichtErfuellt || vorschreibungVerletzt)
 
 /-- § 9 Abs 3: Ist die Schließung aufzutragen? Erhebliche Beeinträchtigung und Behebung technisch nicht möglich oder wirtschaftlich nicht
@@ -251,8 +252,9 @@ def schliessungAuftragen (erhebliche technischUnmoeglich wirtschaftlichUnvertret
   erhebliche.und (technischUnmoeglich.oder wirtschaftlichUnvertretbar)
 
 theorem untersagung_gruende :
-    betriebZuUntersagen ⟨2026, 1, 1⟩ false false = some false ∧ betriebZuUntersagen ⟨2026, 1, 1⟩ true false = some true ∧
-      betriebZuUntersagen ⟨2026, 1, 1⟩ false true = some true ∧ betriebZuUntersagen ⟨2014, 11, 25⟩ true true = none := by
+    untersagungNachPar9Abs1 ⟨2026, 1, 1⟩ false false = some false ∧ untersagungNachPar9Abs1 ⟨2026, 1, 1⟩ true false = some true ∧
+      untersagungNachPar9Abs1 ⟨2026, 1, 1⟩ false true = some true ∧ untersagungNachPar9Abs1 ⟨2014, 11, 25⟩ true true = none ∧
+      untersagungNachPar9Abs1 ⟨2014, 11, 26⟩ false false = some false := by
   decide
 
 theorem schliessung_beispiel :
@@ -292,17 +294,23 @@ def nachHemmung (endeAlt vollstaendig : Datum) (tage : Nat) : Datum :=
 def gehemmteTage (auftrag vollstaendig : Datum) : Nat × Nat :=
   (vollstaendig.toTag - auftrag.toTag, vollstaendig.toTag - auftrag.toTag + 1)
 
-/-- § 17 Abs 5: die beiden Enden der gehemmten Frist (`Ende.offen`, wenn die Randtage den Ausschlag geben). -/
-def hemmungsEnde (endeAlt auftrag vollstaendig : Datum) : Ende :=
-  let t := gehemmteTage auftrag vollstaendig
-  Ende.aus (nachHemmung endeAlt vollstaendig t.1).toTag (fristendeAvg33 (nachHemmung endeAlt vollstaendig t.2)).toTag
+/-- § 17 Abs 5: die beiden Enden der gehemmten Frist (`Ende.offen`, wenn die Randtage den Ausschlag geben). `none` für unmögliche Eingaben:
+    ein Auftrag nach Ablauf der Frist kann sie nicht mehr hemmen, und die Unterlagen liegen nicht vor dem Auftrag vollständig vor. -/
+def hemmungsEnde (endeAlt auftrag vollstaendig : Datum) : Option Ende :=
+  if Datum.lt endeAlt auftrag || Datum.lt vollstaendig auftrag then none
+  else
+    let t := gehemmteTage auftrag vollstaendig
+    some (Ende.aus (nachHemmung endeAlt vollstaendig t.1).toTag (fristendeAvg33 (nachHemmung endeAlt vollstaendig t.2)).toTag)
 
-theorem hemmung_verlaengert :
-    hemmungsEnde ⟨2021, 5, 10⟩ ⟨2021, 5, 3⟩ ⟨2021, 5, 10⟩ = .am (Datum.toTag ⟨2021, 6, 10⟩) ∧
-      hemmungsEnde ⟨2021, 7, 30⟩ ⟨2021, 4, 1⟩ ⟨2021, 4, 15⟩ = .offen (Datum.toTag ⟨2021, 8, 13⟩) (Datum.toTag ⟨2021, 8, 16⟩) := by
+theorem hemmung_verlaengert_tircamp :
+    hemmungsEnde ⟨2021, 5, 10⟩ ⟨2021, 5, 3⟩ ⟨2021, 5, 10⟩ = some (.am (Datum.toTag ⟨2021, 6, 10⟩)) ∧
+      hemmungsEnde ⟨2021, 7, 30⟩ ⟨2021, 4, 1⟩ ⟨2021, 4, 15⟩ = some (.offen (Datum.toTag ⟨2021, 8, 13⟩) (Datum.toTag ⟨2021, 8, 16⟩)) ∧
+      hemmungsEnde ⟨2021, 5, 10⟩ ⟨2021, 5, 11⟩ ⟨2021, 5, 20⟩ = none ∧ hemmungsEnde ⟨2021, 5, 10⟩ ⟨2021, 5, 3⟩ ⟨2021, 5, 2⟩ = none ∧
+      (hemmungsEnde ⟨2021, 5, 10⟩ ⟨2021, 5, 10⟩ ⟨2021, 5, 20⟩).isSome = true ∧
+      (hemmungsEnde ⟨2021, 5, 10⟩ ⟨2021, 5, 3⟩ ⟨2021, 5, 3⟩).isSome = true := by
   decide +kernel
 
-theorem auftragsfrist_grenze : auftragsfristZulaessig 28 = true ∧ auftragsfristZulaessig 29 = false := by
+theorem auftragsfrist_grenze_tircamp : auftragsfristZulaessig 28 = true ∧ auftragsfristZulaessig 29 = false := by
   decide
 
 end AustrianLawLean.TirCampG.Verfahren

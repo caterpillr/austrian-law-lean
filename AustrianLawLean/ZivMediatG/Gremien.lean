@@ -38,7 +38,7 @@ Verfahren nach § 13; siehe `ZivMediatG.Eintragung`).
 ## Befunde
 
 * **Vorschläge für 27 Sitze** (`vorschlaege_summe`).
-* **Stimmengleichheit lehnt ab** (`gleichstand_abgelehnt`).
+* **Stimmengleichheit lehnt ab** (`gleichstand_abgelehnt_mediat`).
 
 ## Nicht modelliert
 
@@ -49,7 +49,7 @@ Verfahren nach § 13; siehe `ZivMediatG.Eintragung`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4, 6, 7 ZivMediatG | `vorschlaege_summe`, `beschlussfaehig_grenzen`, `gleichstand_abgelehnt`
+-- Modultabelle: §§ 4, 6, 7 ZivMediatG | `vorschlaege_summe`, `beschlussfaehig_grenzen_mediat`, `gleichstand_abgelehnt_mediat`
 
 namespace AustrianLawLean.ZivMediatG.Gremien
 
@@ -76,7 +76,7 @@ theorem funktionsende_beispiele :
 def beschlussfaehig (mitglieder anwesend : Nat) : Bool := decide (mitglieder ≤ 2 * anwesend)
 
 /-- **Grenzen:** Von 27 reichen 14, 13 nicht; von 5 (Ausschuss) reichen 3, 2 nicht; von 12 genau 6. -/
-theorem beschlussfaehig_grenzen :
+theorem beschlussfaehig_grenzen_mediat :
     beschlussfaehig 27 14 = true ∧ beschlussfaehig 27 13 = false ∧ beschlussfaehig 5 3 = true ∧ beschlussfaehig 5 2 = false ∧
     beschlussfaehig 12 6 = true ∧ beschlussfaehig 12 5 = false := by decide
 
@@ -91,14 +91,14 @@ def beschlossen (mitglieder anwesend ja nein : Nat) : Option Wertung :=
   else some .offen
 
 /-- **Gleichstand ergibt nie eine Annahme** (bei möglichen Zahlen: Ablehnung). -/
-theorem gleichstand_abgelehnt (m a s : Nat) (h : a ≤ m) (hs : s + s ≤ a) : beschlossen m a s s = some .nein := by
+theorem gleichstand_abgelehnt_mediat (m a s : Nat) (h : a ≤ m) (hs : s + s ≤ a) : beschlossen m a s s = some .nein := by
   unfold beschlossen
   rw [ite_eq_right (by omega)]
   split <;> simp
 
 /-- Beispiele: 14 von 27 anwesend, 8 zu 6 ist angenommen; 7 zu 6 mit einer Enthaltung `offen`; ohne Quorum nicht; 20 Stimmen
     bei 14 Anwesenden gibt es nicht. -/
-theorem beschluss_beispiele :
+theorem beschluss_beispiele_mediat :
     beschlossen 27 14 8 6 = some .ja ∧ beschlossen 27 14 7 6 = some .offen ∧ beschlossen 27 14 6 8 = some .nein ∧
     beschlossen 27 13 13 0 = some .nein ∧ beschlossen 5 3 2 1 = some .ja ∧ beschlossen 27 14 20 0 = none ∧
     beschlossen 27 28 9 0 = none := by decide

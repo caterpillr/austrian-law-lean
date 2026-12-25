@@ -304,7 +304,7 @@ theorem strafe_subsidiaer (t x : Wertung) :
 
 /-- Die Strafbarkeit ist monoton in den drei Wertungen: Wird eine offene Wertung entschieden, ändert sich ein schon
     bestimmtes Ergebnis nicht. -/
-theorem strafbar_monoton {t t' g g' s s' : Wertung} (ht : t ⊑ t') (hg : g ⊑ g') (hs : s ⊑ s') :
+theorem strafbar_monoton_tng {t t' g g' s s' : Wertung} (ht : t ⊑ t') (hg : g ⊑ g') (hs : s ⊑ s') :
     strafbarAbs1 t g s ⊑ strafbarAbs1 t' g' s' :=
   und_mono ht (und_mono (nicht_mono hg) (nicht_mono hs))
 

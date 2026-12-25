@@ -189,7 +189,7 @@ def imPraxisRahmen (n : Nat) : Bool := decide (100 ≤ n) && decide (n ≤ 200)
 
 /-- **Beide Grenzen beider Rahmen:** 199 und 301 liegen außerhalb des Theorierahmens, 200 und 300 innerhalb; 99 und 201 außerhalb
     des Praxisrahmens, 100 und 200 innerhalb. -/
-theorem rahmen_grenzen :
+theorem rahmen_grenzen_mediat :
     imTheorieRahmen 199 = false ∧ imTheorieRahmen 200 = true ∧ imTheorieRahmen 300 = true ∧ imTheorieRahmen 301 = false ∧
     imPraxisRahmen 99 = false ∧ imPraxisRahmen 100 = true ∧ imPraxisRahmen 200 = true ∧ imPraxisRahmen 201 = false := by decide
 
@@ -328,17 +328,21 @@ theorem anrechnung_beides :
 
 /-- § 34: Gilt die Person wegen der Übergangsausbildung als fachlich qualifiziert? Antrag spätestens am 30. Dezember 2004, eine
     theoretische **und** eine anwendungsorientierte Ausbildung von zusammen mindestens 200 Einheiten, inhaltlich gleichzuhalten
-    (Wertung). `nein` heißt nur: § 34 verschafft die Qualifikation nicht; die Qualifikation nach § 10 bleibt unberührt. -/
-def uebergang34 (antragstag : Datum) (theorie anwendung : Nat) (inhaltlichGleich : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool (Datum.le antragstag ⟨2004, 12, 30⟩ && decide (0 < theorie) && decide (0 < anwendung)
-    && decide (200 ≤ theorie + anwendung))) inhaltlichGleich
+    (Wertung). `nein` heißt nur: § 34 verschafft die Qualifikation nicht; die Qualifikation nach § 10 bleibt unberührt. `none` für
+    einen Antragstag vor dem 1. März 2004: Anträge nach § 11 konnten erst ab diesem Tag gestellt werden (§ 33 Abs 4). -/
+def uebergang34 (antragstag : Datum) (theorie anwendung : Nat) (inhaltlichGleich : Wertung) : Option Wertung :=
+  if Datum.lt antragstag ⟨2004, 3, 1⟩ then none
+  else some (Wertung.und (Wertung.ofBool (Datum.le antragstag ⟨2004, 12, 30⟩ && decide (0 < theorie) && decide (0 < anwendung)
+    && decide (200 ≤ theorie + anwendung))) inhaltlichGleich)
 
 /-- **Grenzen des § 34 (beide Seiten):** Antrag am 30. 12. 2004 und 200 Einheiten; einen Tag später, mit 199 Einheiten oder ohne
     einen der beiden Teile `nein`, auch wenn die inhaltliche Gleichwertigkeit offen ist. -/
 theorem uebergang34_grenzen :
-    uebergang34 ⟨2004, 12, 30⟩ 120 80 .ja = .ja ∧ uebergang34 ⟨2004, 12, 31⟩ 120 80 .ja = .nein ∧
-    uebergang34 ⟨2004, 12, 30⟩ 120 79 .offen = .nein ∧ uebergang34 ⟨2004, 3, 1⟩ 120 80 .offen = .offen ∧
-    uebergang34 ⟨2004, 3, 1⟩ 200 0 .ja = .nein ∧ uebergang34 ⟨2004, 3, 1⟩ 0 200 .ja = .nein ∧
-    uebergang34 ⟨2026, 1, 15⟩ 300 200 .ja = .nein := by decide
+    uebergang34 ⟨2004, 12, 30⟩ 120 80 .ja = some .ja ∧ uebergang34 ⟨2004, 12, 31⟩ 120 80 .ja = some .nein ∧
+    uebergang34 ⟨2004, 12, 30⟩ 120 79 .offen = some .nein ∧ uebergang34 ⟨2004, 3, 1⟩ 120 80 .offen = some .offen ∧
+    uebergang34 ⟨2004, 3, 1⟩ 200 0 .ja = some .nein ∧ uebergang34 ⟨2004, 3, 1⟩ 0 200 .ja = some .nein ∧
+    uebergang34 ⟨2004, 2, 29⟩ 120 80 .ja = none ∧ uebergang34 ⟨2002, 6, 1⟩ 120 80 .ja = none ∧
+    uebergang34 ⟨2004, 3, 1⟩ 1 199 .ja = some .ja ∧ uebergang34 ⟨2004, 3, 1⟩ 199 1 .ja = some .ja ∧
+    uebergang34 ⟨2026, 1, 15⟩ 300 200 .ja = some .nein := by decide
 
 end AustrianLawLean.ZivMediatG.Ausbildung
