@@ -44,7 +44,9 @@ Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und �
 
 ## Nicht modelliert
 
-§ 1, § 2 (Begriffe; die Ausnahme vom Begriff der Neuaufstellung in Abs 2 ist in die Eingabe `neuaufstellung` zu nehmen), § 4 bis § 8, § 10 Abs 1 (Zustimmung des Verfügungsberechtigten über das Grundstück), § 11, § 12, § 14 bis § 17a, § 19, § 20; die übrigen Vorschriften, etwa des Baurechts.
+§ 1, § 2 (Begriffe; die Ausnahme vom Begriff der Neuaufstellung in Abs 2 ist in die Eingabe `neuaufstellung` zu nehmen), § 4 bis § 7,
+§ 16 Abs 1 bis 4 (Anerkennung), § 17a und § 20; die übrigen Vorschriften, etwa des Baurechts. Wanderung, Anmeldung,
+Schutzgebiete und Strafen stehen in `BgldBZG.Wanderung`, `BgldBZG.Zucht` und `BgldBZG.Strafen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

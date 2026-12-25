@@ -29,7 +29,7 @@ gesondert abgefragt.
 ## Befunde
 
 * **Alle Länder und der Bund stimmen bei 18 überein (`laender_stimmen_mit_bund_ueberein`):** Für jedes
-  Bundesland und jedes Alter unter 18 ist die Abgabe von Nikotinprodukten an einem allgemein
+  Bundesland und jedes Alter unter 18 ist die Abgabe von Tabak und E-Zigaretten an einem allgemein
   zugänglichen Ort im Modell von `Jugendschutz` verboten; ab 18 ist sie dort erlaubt. Die Grenze
   des Bundes (`verkaufVerboten`) ist dieselbe.
 * **Der Bund ist beim Ort strenger (`bund_strenger_beim_ort`):** § 2b gilt unabhängig vom Ort; die
@@ -101,7 +101,7 @@ def alleLaender : List Bundesland :=
 theorem alleLaender_vollstaendig (l : Bundesland) : l ∈ alleLaender := by
   cases l <;> decide
 
-/-- Die Landesgesetze (Modell `Jugendschutz`) verbieten die Abgabe von Nikotinprodukten an einem
+/-- Die Landesgesetze (Modell `Jugendschutz`, ohne Nikotinbeutel) verbieten die Abgabe von Tabak und E-Zigaretten an einem
     allgemein zugänglichen Ort an unter 18-Jährige und erlauben sie ab 18: genau die Grenze des § 2b. -/
 theorem laender_stimmen_mit_bund_ueberein :
     alleLaender.all (fun l => (List.range 40).all fun a =>

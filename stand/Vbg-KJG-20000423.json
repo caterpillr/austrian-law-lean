@@ -60,6 +60,20 @@
       "dateien": [
         "AustrianLawLean/VbgKJG/Querschnitt.lean"
       ]
+    },
+    {
+      "kurz": "Vbg. KJG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000423",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LVB40043360",
+      "hash": "sha256:6ff149b47e50eaa848fbb2a1f3b5092ad3cffc506e123ec4ce77217584fe4941",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgKJG/Uebertretung.lean"
+      ]
     }
   ],
   "abdeckung": [

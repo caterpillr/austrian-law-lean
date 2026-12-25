@@ -44,7 +44,9 @@ Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und �
 
 ## Nicht modelliert
 
-§ 1 (Allgemeines, Begriffe; das Verbot unzumutbarer Belästigungen in Abs 1), § 2 Abs 5 bis 7 (Anspruch des Nachbarn, Kennzeichnung, Aufsicht), § 3 Abs 4 (Anspruch auf Herstellung), § 4 (Beförderung), § 5 (Raubbienen), § 6 (Reinzuchtbelegstellen), § 7 (Überwachung), § 8 (Strafen), § 9 (Herstellung des rechtmäßigen Zustandes), Widerruf der Zustimmung.
+§ 1 (Allgemeines, Begriffe; das Verbot unzumutbarer Belästigungen in Abs 1), § 2 Abs 5 bis 7 (Anspruch des Nachbarn,
+Kennzeichnung, Aufsicht), § 3 Abs 4 (Anspruch auf Herstellung), § 7 (Überwachung), Widerruf der Zustimmung. Beförderung,
+Raubbienen, Reinzuchtbelegstellen, Strafen und Herstellung stehen in `VbgBZG.Zucht` und `VbgBZG.Strafen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Jugendschutz
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Tiroler Jugendgesetz (Querschnitt: Ausgehzeiten, Alkohol, Tabak)
@@ -138,5 +139,9 @@ theorem ab_16_keine_ausgehzeit (a : Aufenthalt) (h16 : 16 ≤ a.alter) :
   have h14 : ¬ a.alter < 14 := by omega
   have h16' : ¬ a.alter < 16 := by omega
   simp [aufenthaltErlaubt, erlaubteZeit, h14, h16']
+
+/-- § 18b Abs 2 in Verbindung mit Abs 1 nennt „Nikotinbeutel“. -/
+def nikotinbeutelVerboten (alter : Nat) : Grundlagen.Wertung.Wertung :=
+  if jung alter then .ja else .nein
 
 end AustrianLawLean.TJG
