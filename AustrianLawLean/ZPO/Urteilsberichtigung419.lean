@@ -1,4 +1,5 @@
 import AustrianLawLean.ZPO.Bevollmaechtigte34
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Berichtigung und Ergänzung des Urteils (§§ 419, 423, 424 ZPO)
@@ -113,6 +114,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 419, 423, 424 ZPO, OGH RS0041362, RS0041519, RS0041527, RS0041601, RS0041760, RS0041797, RS0039606, RS0041490, RS0041531, RS0041577, RS0041765, RS0041786 | `berichtigung_beispiele`, `berichtigung_monoton`, `urschrift_beispiele`, `rechtsmittelfrist_lesarten`, `rechtsmittelfrist_monoton`, `ergaenzung_beispiele`, `ergaenzungsantragsfrist_beispiele`, `ergaenzung_form_beispiele`
 
 namespace AustrianLawLean.ZPO.Urteilsberichtigung419
+
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -247,8 +250,10 @@ def luecke423Vorhanden : Luecke423 → Ausgang
 
 /-- **§ 423 Abs 2:** Ende der Frist von vierzehn Tagen nach Zustellung des Urteils (der Zustellungstag zählt nicht mit, § 125 Abs 1), binnen der der Antrag auf Ergänzung beim Prozessgericht anzubringen ist; fällt das Ende auf einen
     Samstag, Sonntag, Feiertag oder Karfreitag, ist der nächste andere Tag der letzte (§ 126 Abs 2; Parteifrist).
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     * @key p423/abs2 -/
-def ergaenzungsfristEnde (k : Fristkalender) (zustellung : Tag) : Tag := tagesfristEnde k zustellung 14
+def ergaenzungsfristEnde (k : Fristkalender) (zustellung : Tag) : Tag := letzterTag (fun a => tagesfristEnde k a 14) zustellung
 
 /-- **§ 423 Abs 2:** Ist der Antrag am Tag `eingebracht` beim Prozessgericht innerhalb der Frist angebracht (`besteht`) oder nicht (`ausgeschlossen`)? Wurde er nicht beim Prozessgericht angebracht, `ausgeschlossen`.
     * @key p423/abs2 -/

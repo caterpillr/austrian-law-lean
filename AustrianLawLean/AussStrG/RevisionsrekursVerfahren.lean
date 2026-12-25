@@ -4,6 +4,7 @@ import AustrianLawLean.ZPO.Prozessfaehigkeit
 import AustrianLawLean.AussStrG.Fristen
 import AustrianLawLean.AussStrG.Rekurs
 import AustrianLawLean.AussStrG.RekursAusspruch
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Beantwortung, Vorlage, Entscheidung und Verfahren beim Revisionsrekurs (§§ 68 bis 71 AußStrG)
@@ -91,6 +92,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.AussStrG.RevisionsrekursVerfahren
 
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
+
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
@@ -133,9 +136,11 @@ def fristbeginn68 (a : Beantwortungsart68) (e : Ereignisse68) : Option Tag :=
   | .ausserordentlich => e.mitteilungOGH
 
 /-- **§ 68 Abs 1 Satz 2:** Letzter Tag der Beantwortungsfrist: vierzehn Tage ab Beginn (‚none‘: noch nicht begonnen).
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     * @key 20003047/p68/abs1/satz2 -/
 def beantwortungsfristEnde68 (k : Fristkalender) (a : Beantwortungsart68) (e : Ereignisse68) : Option Tag :=
-  (fristbeginn68 a e).map (fun b => tagesfrist23 k b 14)
+  (fristbeginn68 a e).map (fun b => letzterTag (fun a => tagesfrist23 k a 14) b)
 
 /-- Wo die Beantwortung einzubringen ist. -/
 inductive Einbringungsstelle68 where

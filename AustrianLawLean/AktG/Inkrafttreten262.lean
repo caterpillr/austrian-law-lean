@@ -376,7 +376,7 @@ def einreichungRechtzeitig262 (satzungEntsprichtNicht : Bool) (tag : Datum) : Op
     * @key p262/abs2/satz2 -/
 def anpassungsbeschlussMehrheit262 (jaKapital vertretenesKapital : Nat) : Bool := decide (vertretenesKapital < 2 * jaKapital)
 
-/-! ## Stichtagsregeln: eine Tabelle, ein Rechenkern (Abs 6, 7, 10 Satz 5, 13, 14, 21, 24, 25, 36, 37, 41, 46, 49) -/
+/-! ## Stichtagsregeln: eine Tabelle, ein Rechenkern (Abs 6, 7, 10 Satz 5, 13, 14, 21, 24, 25, 31, 34, 36, 37, 41, 46, 49) -/
 
 /-- Die Sätze des § 262, die an einem Stichtag hängen. -/
 inductive Stichtag262 where
@@ -408,6 +408,10 @@ inductive Stichtag262 where
   | abs24Satz2
   /-- Abs 25: Inhaberaktien auf Grund alter Satzungsregeln. -/
   | abs25
+  /-- Abs 31 Satz 2: Wahlen in den Aufsichtsrat und Vergütungsvereinbarungen mit dem Vorstand. -/
+  | abs31Satz2
+  /-- Abs 34 Satz 1 und 2: Geschäftsjahre. -/
+  | abs34Satz1
   /-- Abs 36 Halbsatz 2: zusätzlicher Bericht. -/
   | abs36
   /-- Abs 37: Unterlagen. -/
@@ -466,6 +470,8 @@ def stichtag262 : Stichtag262 → Richtung262
   | .abs24Satz1 => .vor ⟨2011, 8, 1⟩
   | .abs24Satz2 => .bis .abs23Satz1 ⟨2012, 7, 31⟩
   | .abs25 => .bis .abs23Satz1 ⟨2013, 12, 31⟩
+  | .abs31Satz2 => .nach ⟨2012, 8, 31⟩ .nichtGeregelt
+  | .abs34Satz1 => .nach ⟨2015, 12, 31⟩ .nichtGeregelt
   | .abs36 => .nach ⟨2016, 6, 16⟩ .ausgeschlossen
   | .abs37 => .nach ⟨2016, 12, 31⟩ .ausgeschlossen
   | .abs41Satz5 => .nach ⟨2019, 7, 31⟩ .nichtGeregelt

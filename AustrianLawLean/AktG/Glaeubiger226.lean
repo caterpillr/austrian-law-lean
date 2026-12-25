@@ -1,6 +1,7 @@
 import AustrianLawLean.AktG.Ueberpruefung225c
 import AustrianLawLean.GmbHG.Verschmelzung96
 import AustrianLawLean.AktG.Vereinfacht231
+import AustrianLawLean.AktG.Verteilung212
 
 /-!
 # Aktiengesellschaft: Gläubigerschutz, Haftung und Anfechtung nach der Verschmelzung (§§ 226 bis 230 AktG)
@@ -92,6 +93,7 @@ Abfragen (25. Dezember 2026), `--gericht Justiz`: ‚AktG §226‘ 11 Treffer, �
 * **Vorstand und Aufsichtsrat haften, wenn sie ihre Sorgfalt nicht beweisen; gehören alle Aktien der übernehmenden Gesellschaft, nicht gegenüber der untergehenden Gesellschaft und ihrem Aktionär (`haftung_227`).**
 * **Fünf Jahre ab der Bekanntmachung der Eintragung, nicht ab Kenntnis (`verjaehrung_227`).**
 * **Erst die Gläubiger, dann die Aktionäre; wer sich nicht meldet, geht leer aus (`verteilung_228`).**
+* **Reicht das Geld nicht einmal für die Einlagen, wird keine Nachzahlung errechnet (`verteilung_ungleiche_einlagen_228`).** Ob der Vertreter sie einfordern kann, ist offen; ausgewiesen wird nur, was jeder jedenfalls bekommt.
 * **Nach der Eintragung bleibt die Verschmelzung; neu anfechten kann man nach der Rechtsprechung nicht mehr (`anfechtung_230`).**
 
 **Annahmen:** (1) Die Fünfjahresfrist wird wie eine Frist für eine Handlung verschoben (§ 903 ABGB, Art 5 EuFrÜb). (2) Schaden und Kausalität sind festgestellt.
@@ -99,7 +101,10 @@ Abfragen (25. Dezember 2026), `--gericht Justiz`: ‚AktG §226‘ 11 Treffer, �
 ## Nicht modelliert
 
 * Die Höhe des Schadens, das Verhältnis zu allgemeinen Haftungsregeln, die Entlohnung des besonderen Vertreters (Gericht), der Klagewechsel im Einzelnen (§ 235 ZPO) und die Anfechtungsgründe (§§ 195 ff).
-  Die Verteilung bei verschiedenen Aktiengattungen oder ungleichen Einlagen (§ 212 Abs 2 und 3) wird nicht gerechnet (`Anteile228.nichtGerechnet`).
+  Die Verteilung bei Gattungen mit verschiedenen Rechten bei der Verteilung wird nicht gerechnet (`Anteile228.nichtGerechnet`; § 212 Abs 2 sagt nicht, wie).
+  Bei ungleichen Einlagen rechnet `verteilung228` mit `AktG.Verteilung212.verteilung212` (§ 212 Abs 3 sinngemäß), berücksichtigt aber nur die gemeldeten Aktionäre (§ 228 Abs 3 Satz 3)
+  auch beim Verlust nach Anteilen (Lesart). Ob der besondere Vertreter ausstehende Einlagen einziehen kann, sagt § 228 nicht ausdrücklich; wo nach § 212 Abs 3 Satz 2
+  nachzuzahlen wäre, gibt `Anteile228.nachzahlungOffen` keine Forderung aus, sondern nur, was jeder Aktionär jedenfalls bekommt.
 * @nicht-modelliert p228/abs4/satz2: Festsetzung der Beträge durch das Gericht.
 * @nicht-modelliert p228/abs4/satz3: Ermessen des Gerichts, wie weit Aktionäre und Gläubiger die Auslagen und die Entlohnung tragen.
 
@@ -265,6 +270,8 @@ structure Glaeubiger228 where
 structure Aktionaer228 where
   /-- Anteiliger Betrag am Grundkapital in Cent. -/
   anteil : Nat
+  /-- Darauf geleistete Einlage in Cent (ohne Aufgeld). -/
+  geleistet : Nat
   /-- Fristgemäß gemeldet. -/
   gemeldet : Bool
   deriving DecidableEq, Repr
@@ -276,7 +283,11 @@ def offeneForderung228 (g : Glaeubiger228) : Nat := if g.gemeldet then g.forderu
 inductive Anteile228 where
   /-- Je Aktionär in Cent. -/
   | gerechnet (cent : List Nat)
-  /-- Nicht gerechnet: ungleiche Einlagen oder Gattungen (§ 212 Abs 2 und 3 sinngemäß). -/
+  /-- Der Rest reicht nicht für die geleisteten Einlagen, und nach § 212 Abs 3 Satz 2 müsste nachgezahlt werden. Ob der besondere Vertreter
+      einziehen kann, sagt § 228 nicht: Ob und was nachzuzahlen ist, ist offen; `sicher` ist je Aktionär nur, was er jedenfalls bekommt (in Cent),
+      auch wenn keine Nachzahlung eingeht. -/
+  | nachzahlungOffen (sicher : List Nat)
+  /-- Nicht gerechnet: Gattungen mit verschiedenen Rechten (§ 212 Abs 2 sinngemäß). -/
   | nichtGerechnet
   deriving DecidableEq, Repr
 
@@ -286,26 +297,44 @@ structure Verteilung228 where
   anGlaeubiger : Nat
   /-- Je Gläubiger; `none`, wenn das Geld nicht für alle reicht (Reihenfolge nicht geregelt). -/
   jeGlaeubiger : Option (List Nat)
-  /-- Je Aktionär; bei ungleichen Einlagen oder Gattungen (§ 212 Abs 3 und Abs 2) nicht gerechnet. -/
+  /-- Je Aktionär; bei Gattungen mit verschiedenen Rechten nicht gerechnet. -/
   jeAktionaer : Anteile228
   deriving DecidableEq, Repr
 
-/-- **§ 228 Abs 3:** Zuerst die Gläubiger (nur gemeldete, soweit nicht durch die übernehmende Gesellschaft befriedigt oder sichergestellt), höchstens ihre Forderungen; der Rest an die gemeldeten Aktionäre nach Anteilen am Grundkapital (§ 212 Abs 2 sinngemäß, abgerundet). Säumige bekommen nichts.
+/-- Beträge der gemeldeten Aktionäre wieder an die Stelle aller Aktionäre setzen; wer nicht gemeldet ist, bekommt null. -/
+def aufAlle228 : List Aktionaer228 → List Nat → List Nat
+  | [], _ => []
+  | a :: rest, werte =>
+    if a.gemeldet then werte.headD 0 :: aufAlle228 rest werte.tail else 0 :: aufAlle228 rest werte
+
+/-- **§ 228 Abs 3 Satz 2 und 3 mit § 212 Abs 2 und 3:** Verteilung des Rests unter die gemeldeten Aktionäre, gerechnet mit `Verteilung212.verteilung212`. Mehr geleistet als der Anteil (bei
+    einem gemeldeten Aktionär): `none`. Kein gemeldetes Grundkapital: alle bekommen null. Müsste nachgezahlt werden, ist dieser Teil offen: keine
+    Forderung wird ausgegeben, je Aktionär nur der Betrag, den er ohne jede Nachzahlung jedenfalls bekommt (Ergebnis nach § 212 Abs 3 abzüglich
+    der ganzen Nachzahlungssumme, nicht unter null). -/
+def anteile228 (tag : Datum) (verschiedeneGattungsrechte : Bool) (rest : Nat) (aktionaere : List Aktionaer228) : Option Anteile228 :=
+  let gemeldete := (aktionaere.filter (·.gemeldet)).map (fun a => (⟨a.anteil, a.geleistet, 0⟩ : AktG.Verteilung212.Aktionaer212))
+  if AktG.Verteilung212.grundkapital212 gemeldete = 0 then some (.gerechnet (aktionaere.map (fun _ => 0)))
+  else (AktG.Verteilung212.verteilung212 tag verschiedeneGattungsrechte rest gemeldete).map fun
+    | .nichtGeregelt => .nichtGerechnet
+    | .verteilt e =>
+      if e.nachzahlung.all (· = 0) then .gerechnet (aufAlle228 aktionaere e.auszahlung)
+      else .nachzahlungOffen (aufAlle228 aktionaere (e.auszahlung.map (· - e.nachzahlung.foldl (· + ·) 0)))
+
+/-- **§ 228 Abs 3:** Zuerst die Gläubiger (nur gemeldete, soweit nicht durch die übernehmende Gesellschaft befriedigt oder sichergestellt), höchstens ihre Forderungen; der Rest an die gemeldeten Aktionäre
+    (§ 212 Abs 2 und 3 sinngemäß, `anteile228`, abgerundet). Säumige bekommen nichts. Mehr geleistet als der Anteil: `none`.
     * @key 10002070/p228/abs3/satz1
     * @key 10002070/p228/abs3/satz2
     * @key 10002070/p228/abs3/satz3 -/
 def verteilung228 (tag : Datum) (erloes : Nat) (glaeubiger : List Glaeubiger228) (aktionaere : List Aktionaer228)
-    (gleicheEinlagenUndGattung : Bool) : Option Verteilung228 :=
-  seitTag fassung228 tag
-    (let offen := glaeubiger.map offeneForderung228
-     let summe := offen.foldl (· + ·) 0
-     let anGl := min erloes summe
-     let rest := erloes - anGl
-     let anteile := (aktionaere.filter (·.gemeldet)).foldl (fun s a => s + a.anteil) 0
-     { anGlaeubiger := anGl,
-       jeGlaeubiger := if summe ≤ erloes then some offen else none,
-       jeAktionaer := if gleicheEinlagenUndGattung then
-         .gerechnet (aktionaere.map (fun a => if a.gemeldet then rest * a.anteil / anteile else 0)) else .nichtGerechnet })
+    (verschiedeneGattungsrechte : Bool) : Option Verteilung228 :=
+  let offen := glaeubiger.map offeneForderung228
+  let summe := offen.foldl (· + ·) 0
+  let anGl := min erloes summe
+  (anteile228 tag verschiedeneGattungsrechte (erloes - anGl) aktionaere).bind fun an' =>
+    seitTag fassung228 tag
+      { anGlaeubiger := anGl,
+        jeGlaeubiger := if summe ≤ erloes then some offen else none,
+        jeAktionaer := an' }
 
 /-- **§ 228 Abs 4 Satz 1:** Ersatz der ‚notwendigen‘ baren Auslagen: die Summe (Cent) der als notwendig festgestellten; dazu kommt die Belohnung, die das Gericht bestimmt (Satz 2).
     * @key 10002070/p228/abs4/satz1 -/
@@ -439,13 +468,23 @@ theorem aufforderung_228 :
     aufforderungInOrdnung228 (kt 2026 3 10) false (kt 2026 5 10) .ja = some .nein ∧
     aufforderungInOrdnung228 (kt 2026 3 10) true (kt 2026 5 10) .offen = some .offen := by decide +kernel
 
-/-- **§ 228 Abs 3:** 1000 Euro Erlös, gemeldete Gläubigerin 700 (200 schon gedeckt), säumiger Gläubiger 400: 500 an die Gläubigerin, 500 an die Aktionäre nach Anteilen (3 : 1), die Säumige nichts. Reicht das Geld nicht, ist die Aufteilung unter den Gläubigern nicht geregelt. -/
+/-- **§ 228 Abs 3:** 1000 Cent Erlös, gemeldete Gläubigerin 700 (200 schon gedeckt), säumiger Gläubiger 400: 500 an die Gläubigerin, 500 an die Aktionäre nach Anteilen (3 : 1), die Säumige nichts. Reicht das Geld nicht, ist die Aufteilung unter den Gläubigern nicht geregelt. -/
 theorem verteilung_228 :
-    verteilung228 ⟨2026, 12, 25⟩ 1000 [⟨700, 200, true⟩, ⟨400, 0, false⟩] [⟨300, true⟩, ⟨100, true⟩, ⟨500, false⟩] true
+    verteilung228 ⟨2026, 12, 25⟩ 1000 [⟨700, 200, true⟩, ⟨400, 0, false⟩] [⟨300, 300, true⟩, ⟨100, 100, true⟩, ⟨500, 500, false⟩] false
       = some ⟨500, some [500, 0], .gerechnet [375, 125, 0]⟩ ∧
-    verteilung228 ⟨2026, 12, 25⟩ 400 [⟨300, 0, true⟩, ⟨300, 0, true⟩] [⟨100, true⟩] true = some ⟨400, none, .gerechnet [0]⟩ ∧
-    verteilung228 ⟨2026, 12, 25⟩ 1000 [] [⟨100, true⟩] false = some ⟨0, some [], .nichtGerechnet⟩ ∧
-    verteilung228 ⟨2009, 7, 31⟩ 1000 [] [] true = none := by decide
+    verteilung228 ⟨2026, 12, 25⟩ 400 [⟨300, 0, true⟩, ⟨300, 0, true⟩] [⟨100, 100, true⟩] false = some ⟨400, none, .gerechnet [0]⟩ ∧
+    verteilung228 ⟨2026, 12, 25⟩ 1000 [] [⟨100, 100, true⟩] true = some ⟨0, some [], .nichtGerechnet⟩ ∧
+    verteilung228 ⟨2009, 7, 31⟩ 1000 [] [] false = none := by decide
+
+/-- **§ 228 Abs 3 Satz 2 mit § 212 Abs 3:** Ungleiche Einlagen (50 von 50 und 25 von 50): Bei 85 Rest bekommt jeder die Einlage zurück und die Hälfte des Überschusses, bei 25 bekommt nur A etwas, bei 15
+    zahlt B nach. Wer nicht gemeldet ist, bleibt außer Betracht; eine Einlage über dem Anteil ergibt keine Antwort. -/
+theorem verteilung_ungleiche_einlagen_228 :
+    verteilung228 ⟨2026, 12, 25⟩ 85 [] [⟨50, 50, true⟩, ⟨50, 25, true⟩, ⟨50, 10, false⟩] false = some ⟨0, some [], .gerechnet [55, 30, 0]⟩ ∧
+    verteilung228 ⟨2026, 12, 25⟩ 25 [] [⟨50, 50, true⟩, ⟨50, 25, true⟩] false = some ⟨0, some [], .gerechnet [25, 0]⟩ ∧
+    verteilung228 ⟨2026, 12, 25⟩ 15 [] [⟨50, 25, false⟩, ⟨50, 50, true⟩, ⟨50, 25, true⟩] false = some ⟨0, some [], .nachzahlungOffen [0, 15, 0]⟩ ∧
+    verteilung228 ⟨2026, 12, 25⟩ 0 [] [⟨50, 50, true⟩, ⟨50, 25, true⟩] false = some ⟨0, some [], .nachzahlungOffen [0, 0]⟩ ∧
+    verteilung228 ⟨2026, 12, 25⟩ 100 [] [⟨50, 51, true⟩] false = none ∧
+    verteilung228 ⟨2026, 12, 25⟩ 100 [] [⟨50, 51, false⟩] false = some ⟨0, some [], .gerechnet [0]⟩ := by decide
 
 /-- **§ 230:** Nach der Eintragung gegen die übernehmende Gesellschaft, Wirkungen bleiben, Änderung ohne § 235 ZPO, neue Klage nach der Rechtsprechung ausgeschlossen. -/
 theorem anfechtung_230 :
@@ -483,11 +522,11 @@ theorem geltung_226 :
     (antragGlaeubiger228 ⟨2009, 7, 31⟩ .nein).isNone = true ∧ (antragGlaeubiger228 ⟨2009, 8, 1⟩ .nein).isSome = true ∧
     (aufforderungInOrdnung228 (kt 2009 7 31) true (kt 2009 10 1) .ja).isNone = true ∧
     (aufforderungInOrdnung228 (kt 2009 8 1) true (kt 2009 10 1) .ja).isSome = true ∧
-    (verteilung228 ⟨2009, 8, 1⟩ 1 [] [] true).isSome = true ∧
+    (verteilung228 ⟨2009, 8, 1⟩ 1 [] [] false).isSome = true ∧
     (auslagenErsatz228 ⟨2009, 8, 1⟩ [] 0).isSome = true := by decide +kernel
 
 /-- **§ 228 Abs 3:** Reicht das Geld genau, steht fest, wer was bekommt. -/
 theorem verteilung_genau_228 :
-    verteilung228 ⟨2026, 12, 25⟩ 300 [⟨300, 0, true⟩] [] true = some ⟨300, some [300], .gerechnet []⟩ := by decide
+    verteilung228 ⟨2026, 12, 25⟩ 300 [⟨300, 0, true⟩] [] false = some ⟨300, some [300], .gerechnet []⟩ := by decide
 
 end AustrianLawLean.AktG.Glaeubiger226

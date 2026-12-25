@@ -136,7 +136,7 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 468 (32 T
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Sinngemäße Anwendung von § 464 Abs 3 (§ 468 Abs 3):** Der Verweis lautet ‚sinngemäß‘; § 464 Abs 3 Satz 1 spricht vom Beginn der Berufungsfrist mit der Zustellung des Bescheids über die Bestellung des Rechtsanwalts und einer schriftlichen Urteilsausfertigung. Für die Berufungsbeantwortung ersetzt das Modell die Urteilsausfertigung durch die Berufungsschrift (`beantwortungsfristBeginn`); der Text sagt das nicht ausdrücklich. Wer die Berufungsschrift nicht verlangt, kommt zu einem früheren Beginn; die Eingabe ist der Zeitpunkt der Zustellung der Berufungsschrift an den Rechtsanwalt.
-* **Sinngemäße Anwendung von § 467 Z 4 (§ 468 Abs 3):** Z 4 verlangt für die Berufungsschrift das tatsächliche Vorbringen und die Beweismittel zu den Berufungsgründen; ob und was eine Berufungsbeantwortung entsprechend enthalten muss, sagt der Text nicht. Das Modell führt das als Eingabe `z4SinngemaessErfuellt`.
+* **Sinngemäße Anwendung von § 467 Z 4 (§ 468 Abs 3):** Z 4 verlangt für die Berufungsschrift das tatsächliche Vorbringen und die Beweismittel zu den Berufungsgründen; ob und was eine Berufungsbeantwortung entsprechend enthalten muss, sagt der Text nicht. Das Modell führt das als Eingabe ‚Z 4 sinngemäß erfüllt‘.
 * **Reichweite von § 471 Z 3:** Der Wortlaut nennt drei Mängel der Berufungsschrift in einer Ziffer; ob das Urteil, der Antrag und die Gründe je für sich zu prüfen sind, folgt erst aus § 474 Abs 2; das Modell führt sie als drei Eingaben.
 * **‚Insbesondere‘ in § 472 Abs 1:** Die Aufzählung der Unzulässigkeitsgründe (nicht zustehendes Rechtsmittel, gültiger Verzicht) ist nicht abschließend; das Modell sagt deshalb bei Fehlen beider Gründe nicht, die Berufung sei zulässig (‚nicht geregelt‘).
 
@@ -620,10 +620,11 @@ theorem beantwortungsfrist468_hemmung222 :
   decide
 
 /-- Brücke zu `Fristberechnung125`: Das Ende der Beantwortungsfrist ist das Ende, das `notfristEndeImVerfahren` für das Berufungsverfahren liefert;
-    ohne Hemmung ist es die Tagesfrist (`Bevollmaechtigte34.tagesfristEnde`), mit der Lage `Notfristlage.ohneHemmung` immer. -/
+    ohne Hemmung ist es die Tagesfrist (`Bevollmaechtigte34.tagesfristEnde`, mit dem Neubeginn nach § 1 1. COVID-19-JuBG), mit der Lage `Notfristlage.ohneHemmung` immer. -/
 theorem beantwortungsfristEnde_wie_notfrist (k : Fristkalender) (l : Notfristlage) (z : Tag) :
     Fristberechnung125.notfristEndeImVerfahren k .berufung l.art l.gegenVersaeumnisOderAnerkenntnisurteil z 28 = .am (beantwortungsfristEnde k l z) ∧
-    beantwortungsfristEnde k .ohneHemmung z = Bevollmaechtigte34.tagesfristEnde k z 28 :=
+    beantwortungsfristEnde k .ohneHemmung z =
+      Grundlagen.GerichtsfristFruehjahr2020.letzterTag (fun a => Bevollmaechtigte34.tagesfristEnde k a 28) z :=
   ⟨Fristberechnung125.notfristEndeTag_wie_im_verfahren k .berufung l z 28,
    Fristberechnung125.notfristEndeTag_ohne_hemmung k .berufung .ohneHemmung z 28 (by decide)⟩
 

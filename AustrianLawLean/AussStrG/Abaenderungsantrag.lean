@@ -4,6 +4,8 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.ZPO.Prozessfaehigkeit
 import AustrianLawLean.AussStrG.Fristen
 import AustrianLawLean.AussStrG.Geltung
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
+import AustrianLawLean.AHG.Haftung
 
 /-!
 # Abänderungsantrag (§§ 72 bis 77 AußStrG)
@@ -85,6 +87,7 @@ Gelesen und ohne Beitrag: Schiedsverfahren und Wiederaufnahme im Zivilprozess (R
 
 ## Befunde
 
+* **Befund:** Beim Abänderungsantrag ist für das Frühjahr 2020 nicht entschieden, ob die Frist neu lief oder nur pausierte; wer dazwischen lag, bekommt die Antwort `offen` (`ausstr_frist74_fruehjahr2020`).
 * **Die Zehnjahresgrenze lässt nur Z 1 und 2 (`ausstr_frist74_zehn_jahre`).**
 * **Die Frist beginnt nie vor der Rechtskraft (`ausstr_frist74_nie_vor_rechtskraft`) und nie vor dem Ereignis nach Abs 2 (`ausstr_frist74_nie_vor_ereignis`).** Die Zurückweisung nach Abs 3 schiebt nur auf („erst mit“); Abs 3 nennt keine Beschränkung auf einzelne Gründe des Abs 2.
 * **Fünf Stellen des Gesetzes schließen die Abänderung für einzelne Verfahren aus (`ausstr_verfahrensart72`).** § 139 Abs 2 steht im Abschnitt über die Vermögensrechte von Personen unter gesetzlicher Vertretung, nicht bei der Bestellung des Erwachsenenvertreters.
@@ -93,7 +96,11 @@ Gelesen und ohne Beitrag: Schiedsverfahren und Wiederaufnahme im Zivilprozess (R
 ## Annahmen
 
 * Ob die Wirkungen anders beseitigt werden können, ob die Voraussetzungen des § 530 Abs 1 Z 1 bis 5 ZPO vorliegen und ob die Partei ohne Verschulden war, sind Wertungen.
-* Die vier Wochen rechnet `AussStrG.Fristen.wochenfrist23` (§ 23), ein Ende an einem freien Tag rückt; das Zehnjahresende am Kalendertag rückt nicht sicher, dazwischen offen.
+* Die vier Wochen rechnet `AussStrG.Fristen.wochenfrist23` (§ 23), ein Ende an einem freien Tag rückt. Für das Frühjahr 2020 rechnet `fristende74` den Neubeginn am 1. Mai (§ 1 1. COVID-19-JuBG), `fristende74Gehemmt` die bloße Hemmung (§ 2); welche gilt, ist nicht entschieden (Lesart § 1 liegt näher, weil der Antrag ein gerichtliches Verfahren fortsetzt; § 2 nennt aber ‚einen Antrag zu erheben‘), `rechtzeitig74` sagt dazwischen `offen`; das Zehnjahresende am Kalendertag rückt nicht sicher, dazwischen offen.
+
+## Mutationstest
+
+Nachlauf 25. Dezember 2026 (Fristen im Frühjahr 2020, nur die geänderten Definitionen, `-j 1`): `fristende74Gehemmt`, `rechtzeitig74`: 15 Mutanten, 12 gültig, 11 getötet, 1 überlebt, 3 ungültig. Der Überlebende ändert den Karfreitag-Schalter, der bei `zpo126` keine Wirkung hat (gleichwertig).
 
 ## Nicht modelliert
 
@@ -110,6 +117,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 72 bis 77 AußStrG, §§ 90, 107, 111d, 139, 180, 203 Abs 8 AußStrG, OGH RS0129368, RS0124752, RS0122775 (Abänderungsantrag: Subsidiarität, Gründe, Fristen, Entscheidung) | `ausstr_frist74_zehn_jahre`, `ausstr_grund73`, `ausstr_entscheidung77`
 
 namespace AustrianLawLean.AussStrG.Abaenderungsantrag
+
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen (Datum)
@@ -224,8 +233,27 @@ def fristbeginn74 (l : Fristlage74) : Tag :=
   max e l.rechtskraft
 
 /-- **§ 74 Abs 1:** Letzter Tag der Vierwochenfrist, berechnet nach § 23.
+    Das ist das Ende nach § 1 Abs 1 1. COVID-19-JuBG (im Frühjahr 2020 unterbrochene Frist läuft ab 1. Mai 2020 neu; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert), also das spätere der beiden möglichen Enden. Ob der Abänderungsantrag nur nach § 2 gehemmt war, ist nicht entschieden (`fristende74Gehemmt`); das Urteil über die Rechtzeitigkeit gibt `rechtzeitig74`.
+    * @key 20011087/p1/abs1
     * @key 20003047/p74/abs1 -/
-def fristende74 (k : Fristkalender) (l : Fristlage74) : Tag := wochenfrist23 k (fristbeginn74 l) 4
+def fristende74 (k : Fristkalender) (l : Fristlage74) : Tag :=
+  letzterTag (fun a => wochenfrist23 k a 4) (fristbeginn74 l)
+
+/-- **§ 74 Abs 1 mit § 2 1. COVID-19-JuBG:** Letzter Tag, wäre die Frist im Frühjahr 2020 nur gehemmt worden: Die Tage vom 22. März bis 30. April 2020, in die sie reicht, sind nicht eingerechnet (`AHG.Haftung.covidTage`); dann Verschiebung nach § 126 Abs 2 ZPO. Das Ende der Frist vor der Verschiebung entscheidet, ob sie in den Zeitraum reicht (enger gelesen als § 1).
+    * @key 20011087/p2
+    * @key 20003047/p74/abs1 -/
+def fristende74Gehemmt (k : Fristkalender) (l : Fristlage74) : Tag :=
+  let a := fristbeginn74 l
+  wochenfrist23 k (a + AHG.Haftung.covidTage .zpo126 k true false a (a + 28)) 4
+
+/-- **§ 74 Abs 1:** Ist der Antrag am Tag `einbringung` rechtzeitig? Bis zum Ende bei bloßer Hemmung (`fristende74Gehemmt`) `besteht`, nach dem Ende nach § 1 (`fristende74`) `ausgeschlossen`, dazwischen `offen` (§ 1 oder § 2 1. COVID-19-JuBG nicht entschieden). Außerhalb des Frühjahrs 2020 fallen beide Enden zusammen.
+    * @key 20003047/p74/abs1
+    * @key 20011087/p1/abs1
+    * @key 20011087/p2 -/
+def rechtzeitig74 (k : Fristkalender) (l : Fristlage74) (einbringung : Tag) : Ausgang :=
+  if einbringung ≤ fristende74Gehemmt k l then .besteht
+  else if einbringung ≤ fristende74 k l then .offen
+  else .ausgeschlossen
 
 /-- **§ 74 Abs 5:** Ist der Antrag nach Ablauf von zehn Jahren ab Rechtskraft noch möglich? Nur in den Fällen des § 73 Abs 1 Z 1 und 2. ‚zehnJahreEnde‘ ist der letzte Tag der zehn Jahre, ‚k‘ dient der Verschiebung
     eines Endes an einem freien Tag, die der Gesetzestext nicht anordnet: dazwischen offen.
@@ -359,5 +387,23 @@ theorem ausstr_entscheidung77 :
     entscheidung77 true .ja true .ja = .zurueckweisen ∧ entscheidung77 false .nein false .ja = .abweisen ∧ entscheidung77 false .offen true .ja = .offen ∧
     entscheidung77 false .ja true .nein = .abaendern ∧ entscheidung77 false .ja false .ja = .abaendern ∧ entscheidung77 false .ja false .nein = .abweisen ∧
     entscheidung77 false .ja false .offen = .offen ∧ rueckwirkungGegenDritte77 true = .ausgeschlossen ∧ rueckwirkungGegenDritte77 false = .nichtGeregelt := by decide
+
+/-- **Frühjahr 2020, § 74 Abs 1:** Ereignis am 9. 3.: bei Hemmung Ende 18. 5. (28 Tage und 40 nicht eingerechnete, Samstag, 16. 5., verschoben), nach § 1 bis 29. 5.; dazwischen offen. Ereignis am 10. 4.: 28. 5. bzw. 29. 5. War die Frist am 22. 3. abgelaufen (Ereignis am 17. 2.: 16. 3.) oder lag das Ereignis nach dem 30. 4., gibt es keine offene Spanne. -/
+theorem ausstr_frist74_fruehjahr2020 :
+    fristende74Gehemmt (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨(AustrianLawLean.AVG.Fristen.tagNr 2020 3 9), (AustrianLawLean.AVG.Fristen.tagNr 2020 1 2), none⟩ = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 18) ∧
+    fristende74 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨(AustrianLawLean.AVG.Fristen.tagNr 2020 3 9), (AustrianLawLean.AVG.Fristen.tagNr 2020 1 2), none⟩ = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 29) ∧
+    rechtzeitig74 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨(AustrianLawLean.AVG.Fristen.tagNr 2020 3 9), (AustrianLawLean.AVG.Fristen.tagNr 2020 1 2), none⟩ (AustrianLawLean.AVG.Fristen.tagNr 2020 5 18) = .besteht ∧
+    rechtzeitig74 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨(AustrianLawLean.AVG.Fristen.tagNr 2020 3 9), (AustrianLawLean.AVG.Fristen.tagNr 2020 1 2), none⟩ (AustrianLawLean.AVG.Fristen.tagNr 2020 5 19) = .offen ∧
+    rechtzeitig74 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨(AustrianLawLean.AVG.Fristen.tagNr 2020 3 9), (AustrianLawLean.AVG.Fristen.tagNr 2020 1 2), none⟩ (AustrianLawLean.AVG.Fristen.tagNr 2020 5 29) = .offen ∧
+    rechtzeitig74 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨(AustrianLawLean.AVG.Fristen.tagNr 2020 3 9), (AustrianLawLean.AVG.Fristen.tagNr 2020 1 2), none⟩ (AustrianLawLean.AVG.Fristen.tagNr 2020 5 30) = .ausgeschlossen ∧
+    fristende74Gehemmt (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨(AustrianLawLean.AVG.Fristen.tagNr 2020 4 10), (AustrianLawLean.AVG.Fristen.tagNr 2020 1 2), none⟩ = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 28) ∧
+    fristende74Gehemmt (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨(AustrianLawLean.AVG.Fristen.tagNr 2020 2 17), (AustrianLawLean.AVG.Fristen.tagNr 2020 1 2), none⟩ = (AustrianLawLean.AVG.Fristen.tagNr 2020 3 16) ∧
+    fristende74 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨(AustrianLawLean.AVG.Fristen.tagNr 2020 2 17), (AustrianLawLean.AVG.Fristen.tagNr 2020 1 2), none⟩ = (AustrianLawLean.AVG.Fristen.tagNr 2020 3 16) ∧
+    fristende74Gehemmt (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨(AustrianLawLean.AVG.Fristen.tagNr 2020 5 4), (AustrianLawLean.AVG.Fristen.tagNr 2020 1 2), none⟩ = fristende74 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨(AustrianLawLean.AVG.Fristen.tagNr 2020 5 4), (AustrianLawLean.AVG.Fristen.tagNr 2020 1 2), none⟩ := by decide +kernel
+
+/-- **§ 2 1. COVID-19-JuBG, Grenztage:** Vier Wochen ab 22. 2. enden rechnerisch am Samstag, 21. 3., also vor dem Zeitraum (verschoben auf den 23. 3., nichts hinzugerechnet); ab 23. 2. rechnerisch am 22. 3.: 40 Tage dazu, 1. 5., letzter Tag 4. 5. -/
+theorem ausstr_frist74_gehemmt_grenze :
+    fristende74Gehemmt (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨(AustrianLawLean.AVG.Fristen.tagNr 2020 2 22), (AustrianLawLean.AVG.Fristen.tagNr 2020 1 2), none⟩ = (AustrianLawLean.AVG.Fristen.tagNr 2020 3 23) ∧
+    fristende74Gehemmt (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨(AustrianLawLean.AVG.Fristen.tagNr 2020 2 23), (AustrianLawLean.AVG.Fristen.tagNr 2020 1 2), none⟩ = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 4) := by decide +kernel
 
 end AustrianLawLean.AussStrG.Abaenderungsantrag

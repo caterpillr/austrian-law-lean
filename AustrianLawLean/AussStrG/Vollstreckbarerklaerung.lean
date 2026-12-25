@@ -6,6 +6,7 @@ import AustrianLawLean.AussStrG.Geltung
 import AustrianLawLean.AussStrG.Fristen
 import AustrianLawLean.AussStrG.Rekurs
 import AustrianLawLean.AussStrG.AuslandsAnerkennung
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 /-!
 # Vollstreckbarerklärung ausländischer Obsorge- und Kontaktentscheidungen (§§ 112 bis 116 AußStrG)
 
@@ -80,6 +81,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 112 bis 116 AußStrG, § 23, OGH RS0127066, RS0127067 (Vollstreckbarerklärung, Gründe, Rekursfrist) | `ausstr_vollstreck_gruende`, `ausstr_vollstreck_rekursfrist`, `ausstr_vollstreck_zulaessig`
 
 namespace AustrianLawLean.AussStrG.Vollstreckbarerklaerung
+
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -196,9 +199,11 @@ def rekursmonate114 (l : Rekurslage114) : Nat :=
   if l.antragsgegner && l.gewoehnlicherAufenthaltImAusland && l.ersteBeteiligungsmoeglichkeit then 2 else 1
 
 /-- **§ 114 Abs 3 Satz 1 mit § 23:** Die eigene Frist für das Rekursmodul, nur gegen Entscheidungen erster Instanz (sonst keine eigene Frist). `zustellung` ist der Beginn der jeweiligen Frist: für den Rekurs die Zustellung der Entscheidung, für die Beantwortung die der Gleichschrift des Rekurses an die Partei, die beantwortet (§ 48 Abs 2).
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     * @key 20003047/p114/abs3/satz1 -/
 def eigenfrist114 (k : Fristkalender) (zustellung : Datum) (gegenEntscheidungErsterInstanz : Bool) (l : Rekurslage114) : Eigenfrist46 :=
-  if gegenEntscheidungErsterInstanz then .endet (monatsfrist23 k zustellung (rekursmonate114 l)) else .keine
+  if gegenEntscheidungErsterInstanz then .endet (letzterTag (fun a => monatsfrist23 k (Datum.ofTag a) (rekursmonate114 l)) zustellung.toTag) else .keine
 
 /-- **§ 114 Abs 3 mit § 48 Abs 2:** Letzter Tag der Rekursbeantwortung gegen den Rekurs gegen eine Entscheidung erster Instanz, ab der Zustellung der Gleichschrift an diese Partei (`rekursmonate114` Monate). Sonst ‚none‘: § 114 sagt dazu nichts (Fristen des Revisionsrekurses sind hier nicht gerechnet). -/
 def beantwortungsfrist114 (k : Fristkalender) (zustellungDerGleichschrift : Datum) (gegenEntscheidungErsterInstanz : Bool) (l : Rekurslage114) : Option Tag :=
@@ -301,5 +306,10 @@ theorem ausstr_vollstreck_geltungsbeginn :
     (unterbrechungMoeglich114 ⟨2004, 12, 31⟩ false true).isNone ∧ (unterbrechungMoeglich114 ⟨2005, 1, 1⟩ false true).isSome ∧
     (zugleichEntscheiden114 ⟨2004, 12, 31⟩ true).isNone ∧ (zugleichEntscheiden114 ⟨2005, 1, 1⟩ true).isSome ∧
     (kostenersatz114 ⟨2004, 12, 31⟩ .anderes).isNone ∧ (kostenersatz114 ⟨2005, 1, 1⟩ .anderes).isSome := by decide
+
+/-- **Frühjahr 2020:** Zustellung am 2. 3.: ein Monat bis 2. 6., zwei Monate bis 1. 7. -/
+theorem eigenfrist114_fruehjahr2020 :
+    eigenfrist114 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (⟨2020, 3, 2⟩ : AustrianLawLean.Grundlagen.Datum) true ⟨true, false, true⟩ = .endet (AustrianLawLean.AVG.Fristen.tagNr 2020 6 2) ∧
+    eigenfrist114 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (⟨2020, 3, 2⟩ : AustrianLawLean.Grundlagen.Datum) true ⟨true, true, true⟩ = .endet (AustrianLawLean.AVG.Fristen.tagNr 2020 7 1) := by decide +kernel
 
 end AustrianLawLean.AussStrG.Vollstreckbarerklaerung

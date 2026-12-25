@@ -849,23 +849,23 @@ theorem frist48_schaltjahr :
 theorem minderheitsklage48_geschaeftsfuehrer :
     let b := (befugnis48 .geschaeftsfuehrer 350000 3500000 none .abgelehnt).getD .nichtGeregelt
     minderheitsklage48 b (Haftung25.ersatzpflicht25 .geschaeftsfuehrer .ja .ja)
-      (klageRechtzeitig48 kalender2026 ⟨2025, 12, 8⟩ ⟨2026, 12, 9⟩) (Haftung25.klageRechtzeitig25 kalender2026 ⟨2025, 6, 1⟩ ⟨2026, 12, 9⟩) = .besteht ∧
+      (klageRechtzeitig48 kalender2026 ⟨2025, 12, 8⟩ ⟨2026, 12, 9⟩) (Haftung25.klageRechtzeitig25 kalender2026 ⟨2025, 6, 1⟩ ⟨2026, 12, 9⟩ .nein) = .besteht ∧
     minderheitsklage48 b (Haftung25.ersatzpflicht25 .geschaeftsfuehrer .ja .ja)
-      (klageRechtzeitig48 kalender2026 ⟨2025, 12, 8⟩ ⟨2026, 12, 10⟩) (Haftung25.klageRechtzeitig25 kalender2026 ⟨2025, 6, 1⟩ ⟨2026, 12, 10⟩) = .ausgeschlossen ∧
-    Haftung25.klageRechtzeitig25 kalender2026 ⟨2025, 6, 1⟩ ⟨2026, 12, 10⟩ = some .ja ∧
+      (klageRechtzeitig48 kalender2026 ⟨2025, 12, 8⟩ ⟨2026, 12, 10⟩) (Haftung25.klageRechtzeitig25 kalender2026 ⟨2025, 6, 1⟩ ⟨2026, 12, 10⟩ .nein) = .ausgeschlossen ∧
+    Haftung25.klageRechtzeitig25 kalender2026 ⟨2025, 6, 1⟩ ⟨2026, 12, 10⟩ .nein = some .ja ∧
     minderheitsklage48 b (Haftung25.ersatzpflicht25 .geschaeftsfuehrer .nein .ja)
-      (klageRechtzeitig48 kalender2026 ⟨2025, 12, 8⟩ ⟨2026, 12, 9⟩) (Haftung25.klageRechtzeitig25 kalender2026 ⟨2025, 6, 1⟩ ⟨2026, 12, 9⟩) = .nichtGeregelt ∧
+      (klageRechtzeitig48 kalender2026 ⟨2025, 12, 8⟩ ⟨2026, 12, 9⟩) (Haftung25.klageRechtzeitig25 kalender2026 ⟨2025, 6, 1⟩ ⟨2026, 12, 9⟩ .nein) = .nichtGeregelt ∧
     minderheitsklage48 b (Haftung25.ersatzpflicht25 .geschaeftsfuehrer .ja .ja)
-      (klageRechtzeitig48 kalender2026 ⟨2025, 12, 8⟩ ⟨2025, 12, 1⟩) (Haftung25.klageRechtzeitig25 kalender2026 ⟨2025, 6, 1⟩ ⟨2025, 12, 1⟩) = .nichtGeregelt := by
+      (klageRechtzeitig48 kalender2026 ⟨2025, 12, 8⟩ ⟨2025, 12, 1⟩) (Haftung25.klageRechtzeitig25 kalender2026 ⟨2025, 6, 1⟩ ⟨2025, 12, 1⟩ .nein) = .nichtGeregelt := by
   decide
 
 /-- **Verbindung mit `GmbHG.Aufsichtsrat30k` (§ 48 mit § 33):** Gegen ein Mitglied des obligatorischen Aufsichtsrats mit feststehender Verletzung und Schaden: Erfolg bei rechtzeitiger Klage; beim fakultativen Aufsichtsrat bleibt die Anwendbarkeit des § 33 offen, also `offen`; ist der Anspruch verjährt, `ausgeschlossen`. -/
 theorem minderheitsklage48_aufsichtsrat :
     let b := (befugnis48 .aufsichtsratsmitglied 350000 3500000 none .abgelehnt).getD .nichtGeregelt
     minderheitsklage48 b (Aufsichtsrat30k.ersatzpflicht33 (.mitglied .obligatorisch) .ja .ja)
-      (some .ja) (Aufsichtsrat30k.klageRechtzeitig33 kalender2026 ⟨2025, 6, 1⟩ ⟨2026, 12, 9⟩) = .besteht ∧
+      (some .ja) (Aufsichtsrat30k.klageRechtzeitig33 kalender2026 ⟨2025, 6, 1⟩ ⟨2026, 12, 9⟩ .nein) = .besteht ∧
     minderheitsklage48 b (Aufsichtsrat30k.ersatzpflicht33 (.mitglied .fakultativ) .ja .ja)
-      (some .ja) (Aufsichtsrat30k.klageRechtzeitig33 kalender2026 ⟨2025, 6, 1⟩ ⟨2026, 12, 9⟩) = .offen ∧
+      (some .ja) (Aufsichtsrat30k.klageRechtzeitig33 kalender2026 ⟨2025, 6, 1⟩ ⟨2026, 12, 9⟩ .nein) = .offen ∧
     minderheitsklage48 b (Aufsichtsrat30k.ersatzpflicht33 (.mitglied .obligatorisch) .ja .ja)
       (some .ja) (some .nein) = .ausgeschlossen ∧
     minderheitsklage48 b (Aufsichtsrat30k.ersatzpflicht33 (.mitglied .obligatorisch) .ja .ja)

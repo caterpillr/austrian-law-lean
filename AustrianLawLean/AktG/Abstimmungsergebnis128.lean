@@ -307,7 +307,7 @@ theorem vorbehalt_zeitpunkt_ag129 :
     Satzungsänderung nach § 146 drei Viertel des Kapitals braucht. -/
 theorem sonderbeschluss_stimmen_ag129 :
     sonderbeschlussAngenommen129 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ 75 25 = some true ∧ sonderbeschlussAngenommen129 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ 74 26 = some false ∧
-      sonderbeschlussAngenommen129 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ 0 0 = some false ∧ dreiViertelKapital 74 100 = false := by
+      sonderbeschlussAngenommen129 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ 0 0 = some false ∧ dreiViertelKapital 74 100 = some false := by
   decide
 
 /-- § 129 Abs 1: Ohne Zustimmung keine Wirkung bei Aufhebung; mit Zustimmung nicht schon deshalb Wirkung. -/

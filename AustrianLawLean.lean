@@ -1718,6 +1718,7 @@ import AustrianLawLean.Fragen.FamilieUndEhe
 import AustrianLawLean.Fragen.Feiertage
 import AustrianLawLean.Fragen.Feuerwehr
 import AustrianLawLean.Fragen.FeuerwehrLaender
+import AustrianLawLean.Fragen.FeuerwehrVertiefung
 import AustrianLawLean.Fragen.Finanzstrafrecht
 import AustrianLawLean.Fragen.FinanzstrafrechtAllgemein
 import AustrianLawLean.Fragen.FinanzstrafrechtBeweise
@@ -2446,6 +2447,7 @@ import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.DiagrammLinks
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.FristendeWerktag
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 import AustrianLawLean.Grundlagen.GrundverkehrFrist
 import AustrianLawLean.Grundlagen.Hoechstdauer
 import AustrianLawLean.Grundlagen.Jugendschutz
@@ -2909,6 +2911,8 @@ import AustrianLawLean.KtnFischG.Fischkarte
 import AustrianLawLean.KtnFLG.Abfindung
 import AustrianLawLean.KtnFLG.Verfahren
 import AustrianLawLean.KtnFwG.Dienstpflicht
+import AustrianLawLean.KtnFwG.Mitglieder
+import AustrianLawLean.KtnFwG.Pflichten
 import AustrianLawLean.KtnHG.Aenderungen
 import AustrianLawLean.KtnHG.Anwendungsbereich
 import AustrianLawLean.KtnHG.Bewilligung
@@ -3194,6 +3198,8 @@ import AustrianLawLean.NOeCPG.Errichtung
 import AustrianLawLean.NOeFischG.Fischereirecht
 import AustrianLawLean.NOeFischG.Fischerkarte
 import AustrianLawLean.NOeFwG.Dienstpflicht
+import AustrianLawLean.NOeFwG.Mitglieder
+import AustrianLawLean.NOeFwG.Pflichten
 import AustrianLawLean.NOeGO.Gemeinderat
 import AustrianLawLean.NOeGO.Sitzung
 import AustrianLawLean.NoeGVG.Genehmigung
@@ -3252,6 +3258,8 @@ import AustrianLawLean.OoeFischG.Schonzeit
 import AustrianLawLean.OoeFLG.Abfindung
 import AustrianLawLean.OoeFLG.Verfahren
 import AustrianLawLean.OoeFwG.Dienstpflicht
+import AustrianLawLean.OoeFwG.Mitglieder
+import AustrianLawLean.OoeFwG.Pflichten
 import AustrianLawLean.OoeGO.Gemeinderat
 import AustrianLawLean.OoeGO.Sitzung
 import AustrianLawLean.OoeGVG.Genehmigung
@@ -3695,6 +3703,8 @@ import AustrianLawLean.StmkBZG.Bienenstand
 import AustrianLawLean.StmkFischG.Fangregeln
 import AustrianLawLean.StmkFischG.Fischerkarte
 import AustrianLawLean.StmkFwG.Dienstpflicht
+import AustrianLawLean.StmkFwG.Mitglieder
+import AustrianLawLean.StmkFwG.Pflichten
 import AustrianLawLean.StmkGO.Gemeinderat
 import AustrianLawLean.StmkGO.Sitzung
 import AustrianLawLean.StmkGVBG.Dienstverhaeltnis
@@ -4415,6 +4425,8 @@ import AustrianLawLean.VbgCampG.Bewilligung
 import AustrianLawLean.VbgFischG.Fischkarte
 import AustrianLawLean.VbgFLG.Verfahren
 import AustrianLawLean.VbgFwG.Dienstpflicht
+import AustrianLawLean.VbgFwG.Mitglieder
+import AustrianLawLean.VbgFwG.Pflichten
 import AustrianLawLean.VbgJagdG.Jagdgebiet
 import AustrianLawLean.VbgJagdG.Jagdkarte
 import AustrianLawLean.VbgJagdG.Pacht

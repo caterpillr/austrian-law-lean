@@ -72,6 +72,8 @@ Aufgelöst ist die Aktiengesellschaft noch nicht weg: Es folgt die Abwicklung, i
 
 **Annahmen:** (1) Die Zeit der Satzung läuft mit dem Ende des bestimmten Tages ab. (2) Die fünf Prozent werden aus den Beträgen der Anteile gerechnet. (3) Die eidesstättige Versicherung vor einem Notar genügt zur Glaubhaftmachung. (4) Gelesen sind die Fassungen: §§ 203 bis 205 ab 1. August 2010, §§ 206 bis 208 ab 1. August 2009.
 
+**Stimmenmehrheit:** Die neben der Kapitalmehrheit nötige einfache Stimmenmehrheit (§ 121 Abs 2 AktG) ist die Eingabe `stimmenmehrheit`. Eine Klausel zur Kapitalmehrheit mit Nenner oder Zähler null gibt keine Antwort (ein Zähler null zählt hier als kleinere Klausel), eine über eins `offen`.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p203/abs2: Anwendungsbefehl: Die Regeln über die Abwicklung gelten auch bei anderen Auflösungsgründen; die Funktionen fragen nicht nach dem Grund.
@@ -92,7 +94,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
-open AustrianLawLean.AktG.GenehmigtesKapital169 (kapitalMehrheit)
+open AustrianLawLean.AktG.GenehmigtesKapital169 (kapitalMehrheit klausel169)
 open AustrianLawLean.GmbHG.Aufloesung84 (Sicht84)
 open AustrianLawLean.UGB.OGAufloesung (Insolvenzereignis)
 
@@ -117,13 +119,13 @@ def aufgeloestDurchZeitablauf203 (letzterTag : Option Datum) (tag : Datum) : Opt
       | none => false))
 
 /-- **§ 203 Abs 1 Z 2:** Ist der Auflösungsbeschluss gefasst? Drei Viertel des vertretenen Grundkapitals, die Satzung nur strenger,
-    dazu die weiteren Erfordernisse der Satzung.
+    dazu die weiteren Erfordernisse der Satzung. Daneben die einfache Mehrheit der abgegebenen Stimmen (§ 121 Abs 2): `stimmenmehrheit`.
     @key 10002070/p203/abs1/z2/satz1
     @key 10002070/p203/abs1/z2/satz2 -/
 def aufloesungsBeschluss203 (tag : Datum) (satzung : Option (Nat × Nat)) (jaKapital vertreten : Nat)
-    (weitereErfordernisse : Wertung) : Option Wertung :=
-  ab ab203 tag
-    (Wertung.und (Wertung.ofBool (kapitalMehrheit .nurGroessere satzung jaKapital vertreten)) weitereErfordernisse)
+    (stimmenmehrheit weitereErfordernisse : Wertung) : Option Wertung :=
+  (kapitalMehrheit .nurGroessere (klausel169 satzung) jaKapital vertreten).bind fun k =>
+    ab ab203 tag (Wertung.und (Wertung.und k stimmenmehrheit) weitereErfordernisse)
 
 /-- **§ 203 Abs 1 Z 3 und 4:** Löst das Insolvenzereignis auf? Die Rechnung ist die des GmbH-Rechts
     (`GmbHG.Aufloesung84.insolvenz84`) mit zwei Sichten: die Konkurseröffnung ja, die Nichteröffnung oder Aufhebung mangels
@@ -290,7 +292,7 @@ theorem aufruf_dreimal208 :
 /-- Beide Grenztage der gelesenen Fassungen (§§ 203 bis 205: 1. August 2010; §§ 206 bis 208: 1. August 2009). -/
 theorem fassung_grenztage203 :
     (aufgeloestDurchZeitablauf203 none ⟨2010, 8, 1⟩).isSome ∧ (aufgeloestDurchZeitablauf203 none ⟨2010, 7, 31⟩).isNone ∧
-    (aufloesungsBeschluss203 ⟨2010, 8, 1⟩ none 3 4 .ja).isSome ∧ (aufloesungsBeschluss203 ⟨2010, 7, 31⟩ none 3 4 .ja).isNone ∧
+    (aufloesungsBeschluss203 ⟨2010, 8, 1⟩ none 3 4 .ja .ja).isSome ∧ (aufloesungsBeschluss203 ⟨2010, 7, 31⟩ none 3 4 .ja .ja).isNone ∧
     (aufloesungInsolvenz203 ⟨2010, 8, 1⟩ .wortlaut .andere).isSome ∧ (aufloesungInsolvenz203 ⟨2010, 7, 31⟩ .wortlaut .andere).isNone ∧
     (anmeldung204 ⟨2010, 8, 1⟩ .beschluss).isSome ∧ (anmeldung204 ⟨2010, 7, 31⟩ .beschluss).isNone ∧
     (abwicklungFindetStatt205 ⟨2010, 8, 1⟩ true false).isSome ∧ (abwicklungFindetStatt205 ⟨2010, 7, 31⟩ true false).isNone ∧
@@ -306,12 +308,15 @@ theorem aufloesung_und_anmeldung :
     aufgeloestDurchZeitablauf203 (some ⟨2026, 3, 5⟩) ⟨2026, 3, 5⟩ = some .nein ∧
     aufgeloestDurchZeitablauf203 (some ⟨2026, 3, 5⟩) ⟨2026, 3, 6⟩ = some .ja ∧
     aufgeloestDurchZeitablauf203 none ⟨2026, 3, 6⟩ = some .nein ∧
-    aufloesungsBeschluss203 ⟨2026, 1, 2⟩ none 3 4 .ja = some .ja ∧ aufloesungsBeschluss203 ⟨2026, 1, 2⟩ none 2 4 .ja = some .nein ∧
-    aufloesungsBeschluss203 ⟨2026, 1, 2⟩ none 3 4 .nein = some .nein ∧
+    aufloesungsBeschluss203 ⟨2026, 1, 2⟩ none 3 4 .ja .ja = some .ja ∧ aufloesungsBeschluss203 ⟨2026, 1, 2⟩ none 2 4 .ja .ja = some .nein ∧
+    aufloesungsBeschluss203 ⟨2026, 1, 2⟩ none 3 4 .ja .nein = some .nein ∧
     anmeldung204 ⟨2026, 1, 2⟩ .konkurseroeffnung = some .gerichtVonAmtsWegen ∧
     anmeldung204 ⟨2026, 1, 2⟩ .mangelsVermoegen = some .gerichtVonAmtsWegen ∧
     anmeldung204 ⟨2026, 1, 2⟩ .beschluss = some .vorstandMeldetAn ∧ anmeldung204 ⟨2026, 1, 2⟩ .zeitablauf = some .vorstandMeldetAn ∧
-    anmeldung204 ⟨2026, 1, 2⟩ .anderer = some .vorstandMeldetAn := by decide
+    anmeldung204 ⟨2026, 1, 2⟩ .anderer = some .vorstandMeldetAn ∧
+    aufloesungsBeschluss203 ⟨2026, 1, 2⟩ none 3 4 .nein .ja = some .nein ∧
+    aufloesungsBeschluss203 ⟨2026, 1, 2⟩ none 3 4 .offen .ja = some .offen ∧
+    aufloesungsBeschluss203 ⟨2026, 1, 2⟩ (some (5, 4)) 3 4 .ja .ja = some .offen := by decide
 
 /-- Abwicklung, Abwickler, Anmeldung. -/
 theorem abwickler_und_anmeldung :

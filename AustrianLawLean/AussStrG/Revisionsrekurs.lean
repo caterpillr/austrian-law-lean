@@ -7,6 +7,7 @@ import AustrianLawLean.AussStrG.Geltung
 import AustrianLawLean.AussStrG.Fristen
 import AustrianLawLean.AussStrG.Rekurs
 import AustrianLawLean.AussStrG.RekursAusspruch
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Revisionsrekurs und Zulassungsvorstellung (§§ 62 bis 67 AußStrG)
@@ -122,6 +123,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.AussStrG.Revisionsrekurs
 
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
+
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -222,9 +225,12 @@ def erheblicheRechtsfrage62 (entscheidungHaengtDavonAb abweichtVomOGH rechtsprec
   else sonstigeBedeutung
 
 /-- **§ 63 Abs 2 Satz 1:** Letzter Tag für die Zulassungsvorstellung samt ordentlichem Revisionsrekurs: vierzehn Tage ab Zustellung der Entscheidung des Rekursgerichts.
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     * @key 20003047/p63/abs2/satz1
     * @key 20003047/p63/abs2/satz2 -/
-def zulassungsfristEnde63 (k : Fristkalender) (zustellung : Tag) : Tag := tagesfrist23 k zustellung 14
+def zulassungsfristEnde63 (k : Fristkalender) (zustellung : Tag) : Tag :=
+  letzterTag (fun a => tagesfrist23 k a 14) zustellung
 
 /-- Was das Rekursgericht mit der Zulassungsvorstellung tut. -/
 inductive Erledigung63 where
@@ -273,9 +279,12 @@ def fortsetzungErsterInstanz64 (zulassungAusgesprochen rechtskraeftig : Bool) : 
   if zulassungAusgesprochen && !rechtskraeftig then .ausgeschlossen else .nichtGeregelt
 
 /-- **§ 65 Abs 1:** Letzter Tag der Revisionsrekursfrist: vierzehn Tage ab Zustellung der Entscheidung des Rekursgerichts.
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     * @key 20003047/p65/abs1/satz1
     * @key 20003047/p65/abs1/satz2 -/
-def revisionsrekursfristEnde65 (k : Fristkalender) (zustellung : Tag) : Tag := tagesfrist23 k zustellung 14
+def revisionsrekursfristEnde65 (k : Fristkalender) (zustellung : Tag) : Tag :=
+  letzterTag (fun a => tagesfrist23 k a 14) zustellung
 
 /-- **§ 65 Abs 1 Satz 3:** Die nicht aktenkundige Partei, der nicht zugestellt wurde: bis zum letzten Zeitpunkt einer aktenkundigen (`Rekurs.nichtAktenkundigBis`).
     * @key 20003047/p65/abs1/satz3 -/

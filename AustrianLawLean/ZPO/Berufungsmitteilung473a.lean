@@ -1,4 +1,5 @@
 import AustrianLawLean.ZPO.Berufungsbeantwortung468
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Mitteilung nach § 473a, Folgen von Mängeln und Nichtigkeit der Berufung (§§ 473a bis 478 ZPO)
@@ -133,7 +134,7 @@ Abgefragt am 18. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 473a (15 
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚Dies gilt nicht‘ (§ 473a Abs 1 Satz 2):** Der Satz nennt drei Ausnahmen; ob ‚zu rügen gehalten‘ nach § 468 Abs 2 zweiter Satz auch dann vorliegt, wenn der Berufungswerber sich nur mittelbar auf Feststellungen bezieht, sagt der Text nicht; das Modell führt sie als Eingabe `zuRuegenGehalten` ohne Voreinstellung.
+* **‚Dies gilt nicht‘ (§ 473a Abs 1 Satz 2):** Der Satz nennt drei Ausnahmen; ob ‚zu rügen gehalten‘ nach § 468 Abs 2 zweiter Satz auch dann vorliegt, wenn der Berufungswerber sich nur mittelbar auf Feststellungen bezieht, sagt der Text nicht; das Modell führt sie als Eingabe ‚zur Rüge gehalten‘ ohne Voreinstellung.
 * **‚Den Umständen angemessen‘ (§ 473a Abs 2):** Die Frist darf vier Wochen nicht überschreiten und muss den Umständen des Falles angemessen sein; das Modell prüft die Höchstdauer (28 Tage) als Tatsache und die Angemessenheit als Wertung der Eingabe (`mitteilungsfristZulaessig`).
 * **Gleichzeitigkeit der Fristbestimmung (§ 473a Abs 2):** Die Frist ist ‚gleichzeitig mit der Mitteilung‘ zu bestimmen; was bei einer späteren Bestimmung gilt, sagt der Text nicht, das Modell regelt es nicht.
 * **‚Sinngemäß‘ Berufungsbeantwortung (§ 473a Abs 3 Satz 2):** ‚Im übrigen sind die Bestimmungen über die Berufungsbeantwortung anzuwenden‘ ist ohne ‚sinngemäß‘ formuliert; welche Bestimmungen im Einzelnen gelten (Frist, Unterschrift, Verständigung des Berufungswerbers), sagt der Text nicht; das Modell nimmt die Erfordernisse des § 468 Abs 3 (`schriftsatzNach473aErfuellt`) auf und lässt anderes aus.
@@ -175,6 +176,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 473a bis 478 ZPO, OGH RS0113473, RS0111842, RS0115460, RS0111366, RS0036173, RS0041886, RS0107779, RS0040259, RS0041916, RS0041943 | `mitteilung_wortlaut_und_rechtsprechung`, `mitteilungsfrist473a_beispiele`, `folge474_beispiele`, `nichtigkeit473a_beispiele`, `teilrechtskraft_nur_nach_rechtssatz`, `folge478_beispiele`
 
 namespace AustrianLawLean.ZPO.Berufungsmitteilung473a
+
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (letzterTag)
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -236,9 +239,11 @@ def mitteilungsfristZulaessig (gesetzteTage : Nat) (denUmstaendenAngemessen : We
   if 28 < gesetzteTage then .ausgeschlossen else befugnis denUmstaendenAngemessen
 
 /-- Das Ende der vom Berufungsgericht bestimmten Frist: `gesetzteTage` Tage ab der Zustellung der Mitteilung (der Zustellungstag zählt nicht mit; fällt das Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag, endet sie am nächsten anderen Tag; `Bevollmaechtigte34.tagesfristEnde`).
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1
     * @key p473a/abs2 -/
 def mitteilungsfristEnde (k : Fristkalender) (zustellungDerMitteilung : Tag) (gesetzteTage : Nat) : Tag :=
-  tagesfristEnde k zustellungDerMitteilung gesetzteTage
+  letzterTag (fun a => tagesfristEnde k a gesetzteTage) zustellungDerMitteilung
 
 /-- **§ 473a Abs 3 Satz 1:** Der Schriftsatz kann nicht durch ein gerichtliches Protokoll ersetzt werden: `ausgeschlossen`, wenn die Rüge zu Protokoll erklärt wird; sonst regelt Satz 1 nichts (‚nicht geregelt‘).
     * @key p473a/abs3/satz1 -/
