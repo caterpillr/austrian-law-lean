@@ -65,13 +65,13 @@ theorem frage_tir_acht_von_vierzehn :
 
 /-! ## Burgenland: acht Tage und der Vorsitz bei Bescheiden -/
 
-/-- **Frage:** Im Burgenland wird der Gemeinderat sieben Tage vor der Sitzung eingeladen, und ein Mitglied erscheint nicht.
-Reicht das?
+/-- **Frage:** Im Burgenland wird der Gemeinderat sieben Tage vor der Sitzung am 17. März 2027 eingeladen, und ein Mitglied
+erscheint nicht. Reicht das?
 **Antwort:** Nein, die Einberufung muss spätestens am achten Tag vor der Sitzung zukommen (§ 36 Abs 3 BgldGO). Rechtzeitiges
 Erscheinen würde den Mangel beheben (§ 41 Abs 1), das ist hier nicht der Fall. -/
 theorem frage_bgld_sieben_tage :
-    AustrianLawLean.BgldGO.Gemeinderat.vorlauf 7 false = .nein := by
-  decide
+    AustrianLawLean.BgldGO.Gemeinderat.vorlauf ⟨2027, 3, 17⟩ ⟨2027, 3, 10⟩ false = .nein := by
+  decide +kernel
 
 /-- **Frage:** Im Burgenland geht es um einen Bescheid. Fünf von zehn Anwesenden, einschließlich der Bürgermeisterin, stimmen dafür. Ist der Antrag beschlossen?
 **Antwort:** Ja, bei Stimmengleichheit in einer Bescheid-Angelegenheit gilt als beschlossen, wofür der Vorsitz gestimmt hat

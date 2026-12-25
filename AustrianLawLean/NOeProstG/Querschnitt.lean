@@ -40,7 +40,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * Abgefragt: `ris.py judikatur` mit den Suchworten „Prostitution“ (VfGH, VwGH, LVwG) und „Bordellbewilligung“
   (VwGH, LVwG). Die Ergebnisse zu Niederösterreich betreffen Gewerbe- und Güterbeförderungsrecht; kein
-  Rechtssatz zu § 3, § 4 oder § 6 NÖ ProstG.
+  Rechtssatz zu § 3, § 4 oder § 6 NÖ ProstG zu den hier modellierten Fragen. Rechtssätze zu früheren Fassungen nennt
+  `NOeProstG.Verfahren`.
 
 ## Befunde
 
@@ -78,7 +79,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Tatsache der Eingabe.
 * § 6 Abs 2 („Keine Verwaltungsübertretung liegt vor, wenn die jeweilige Tathandlung (Unterlassung) zugleich den Tatbestand einer in
   die Zuständigkeit der Gerichte fallenden strafbaren Handlung bildet.“, `LNO40055598`): Der Strafrahmen des Abs 1 gilt also nur, wenn keine
-  gerichtlich strafbare Handlung vorliegt; das Modell prüft das nicht (die Funktion `hoechststrafe` gilt unter dieser Annahme). § 6 Abs 1 Z 1 bis 7 im Einzelnen:
+  gerichtlich strafbare Handlung vorliegt; die Funktion `hoechststrafe` gilt unter dieser Annahme (`NOeProstG.Verfahren.hoechststrafeNebenStrafrecht` nimmt sie als Eingabe). § 6 Abs 1 Z 1 bis 7 im Einzelnen:
   Die Höchststrafe ist für alle Tatbestände gleich; der Tatbestand selbst wird nicht geprüft.
 
 Keine Rechtsauskunft. Siehe README.
