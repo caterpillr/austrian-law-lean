@@ -114,7 +114,7 @@ theorem frage_geldbusse_nachfolger :
   decide
 
 open KartG.GeldbusseSchuldner ZPO.UebergangRegel in
-/-- **Frage:** Ihr Branchenverband kann eine Geldbuße wegen eines Verstoßes gegen das EU-Kartellrecht nicht zahlen. Ihr Betrieb mit 10 Millionen Euro Umsatz war im Vorstand vertreten. Müssen Sie einspringen?
+/-- **Frage:** Ihr Branchenverband kann eine Geldbuße wegen eines Verstoßes gegen das EU-Kartellrecht nicht zahlen, die nach den Umsätzen der Mitglieder bemessen ist. Ihr Betrieb mit 10 Millionen Euro Umsatz war beim Verstoß im Vorstand vertreten. Müssen Sie einspringen?
     **Antwort:** Ja, wenn die Beiträge der Mitglieder nicht reichen und eine Amtspartei es beantragt. Sie zahlen höchstens 10 % Ihres Umsatzes, also 1 Million Euro. Ausgenommen sind Sie, wenn Sie den Beschluss des Verbands nicht umgesetzt haben und außerdem nichts davon wussten oder sich vor dem Verfahren aktiv distanziert haben. (§ 31 KartG) -/
 theorem frage_geldbusse_verband :
     Stufe.beitraegeReichenNicht.folge ⟨1000000000, true, true⟩ (kt 2026 3 2) true true = .zahlungspflicht ∧ Stufe.beitraegeReichenNicht.folge ⟨1000000000, true, true⟩ (kt 2026 3 2) true false = .nichts ∧

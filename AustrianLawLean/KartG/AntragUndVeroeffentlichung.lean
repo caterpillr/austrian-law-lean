@@ -28,7 +28,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 36 und 37 (Justiz, VwGH, VfGH). 1
 
 ### § 36 Abs 2a gegen § 28a Satz 2: Wer kann feststellen lassen, dass die Marktbeherrschung vorbei ist?
 **Art:** Zwei Bestimmungen desselben Gesetzes passen wörtlich nicht zusammen.
-**Wortlaut:** § 36 Abs 2a: „Zum Antrag auf eine Feststellung nach § 28a sind nur die Bundeswettbewerbsbehörde, der Bundeskartellanwalt und die durch bundesgesetzliche Vorschriften zur Regulierung bestimmter Wirtschaftszweige eingerichteten Behörden (Regulatoren) berechtigt.“ § 28a Satz 2 verlangt dagegen den „Antrag des betroffenen Unternehmers“.
+**Wortlaut:** § 36 Abs 2a: „Zum Antrag auf eine Feststellung nach § 28a sind nur die Bundeswettbewerbsbehörde, der Bundeskartellanwalt und die durch bundesgesetzliche Vorschriften zur Regulierung bestimmter Wirtschaftszweige eingerichteten Behörden (Regulatoren) berechtigt.“ § 28a Satz 2 verlangt dagegen, dass der betroffene Unternehmer den Antrag stellt.
 **Rechtsprechung:** Keine gefunden.
 **Modell:** Der betroffene Unternehmer kann den Antrag stellen; § 28a Satz 2 ist die besondere Regel, und die Erläuterungen sagen es ausdrücklich. Ob auch die Behörden es können, ist `offen`.
 
@@ -300,6 +300,7 @@ theorem kartg_veroeffentlichung :
 
 /-- Bei Anträgen bis 28. Februar 2013 konnte nur die obsiegende Partei die Veröffentlichung verlangen. Danach kam die Ediktsdatei, zuerst nicht für einstweilige Verfügungen, und für Zusagen erst ab 10. September 2021. -/
 theorem kartg_veroeffentlichung_frueher :
+    ([.abstellung, .feststellung, .geldbusse] : List Entscheidung).all (fun e => e.veroeffentlichung (kt 2013 2 28) (kt 2014 3 3) true true = some .durchObsiegendePartei) = true ∧ Entscheidung.marktmacht.veroeffentlichung (kt 2020 3 2) (kt 2021 9 9) true true = some .nichtVorgesehen ∧
     Entscheidung.geldbusse.veroeffentlichung (kt 2013 2 28) (kt 2014 3 3) true true = some .durchObsiegendePartei ∧ Entscheidung.pruefung.veroeffentlichung (kt 2013 2 28) (kt 2014 3 3) true true = some .nichtVorgesehen ∧ Entscheidung.geldbusse.veroeffentlichung (kt 2013 3 1) (kt 2014 3 3) true true = some .ediktsdatei ∧ Entscheidung.geldbusse.veroeffentlichung (kt 2013 2 28) (kt 2021 9 10) true true = some .offen ∧ Entscheidung.geldbusse.veroeffentlichung (kt 2013 2 28) (kt 2021 9 9) true true = some .durchObsiegendePartei ∧
     Entscheidung.geldbusse.veroeffentlichung (kt 2015 3 2) (kt 2017 4 30) true false = some .offen ∧ Entscheidung.geldbusse.veroeffentlichung (kt 2015 3 2) (kt 2017 5 1) true false = some .ediktsdatei ∧ Entscheidung.pruefung.veroeffentlichung (kt 2015 3 2) (kt 2017 4 30) true false = some .ediktsdatei ∧ Entscheidung.einstweiligeVerfuegung.veroeffentlichung (kt 2015 3 2) (kt 2017 4 30) true true = some .nichtVorgesehen ∧ Entscheidung.einstweiligeVerfuegung.veroeffentlichung (kt 2015 3 2) (kt 2017 5 1) true true = some .ediktsdatei ∧
     Entscheidung.zusage.veroeffentlichung (kt 2020 3 2) (kt 2021 9 9) true true = some .nichtVorgesehen ∧ Entscheidung.zusage.veroeffentlichung (kt 2020 3 2) (kt 2021 9 10) true true = some .ediktsdatei ∧ Entscheidung.geldbusse.veroeffentlichung (kt 2005 3 1) (kt 2005 12 31) true true = none ∧ Entscheidung.geldbusse.veroeffentlichung (kt 2006 1 1) (kt 2006 1 1) true true = some .durchObsiegendePartei := by

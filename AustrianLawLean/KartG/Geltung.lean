@@ -20,7 +20,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 3, 18, 20, 21, 23, 24 und 25 (Jus
 * **OGH RS0124671** (zu § 23): »Entscheidend ist die (funktionelle) Austauschbarkeit der Waren bzw Leistungen aus Sicht der Marktgegenseite.«
 * **OGH RS0124421:** Wo der Markt endet, ist »Tatfrage«, soweit es um überprüfbare Kriterien geht, und »Rechtsfrage«, soweit es um die Bewertung der Methode geht.
 * **OGH RS0120555** (16 Ok 1/06): Die Ausnahme für Verkehrsunternehmen gilt nur, »wenn diese aufgrund gesetzlicher Bestimmungen der Aufsicht des ressortmäßig zuständigen Bundesministers unterliegen«. Bei Buslinien in einem einzigen Bundesland war das nach der Entscheidung der Landeshauptmann. Die Ausnahme galt dort nicht.
-* **OGH RS0123878:** Das »„Auswirkungsprinzip"« gilt auch für Sachverhalte nach dem Nahversorgungsgesetz.
+* **OGH RS0123878:** Dass die Wirkung im Inland zählt, »ist auch auf Sachverhalte anzuwenden, die dem NahversG unterliegen«, also dem Nahversorgungsgesetz.
 
 **Materialien** (Auslegungshilfe): ErläutRV 926 BlgNR XXII. GP zu §§ 20 bis 25.
 
@@ -112,9 +112,9 @@ structure Anbieter where
   /-- Menge oder Umsatz im Inland. -/
   inland : Nat
   /-- § 23: Die Ware deckt unter den gegebenen Marktverhältnissen denselben Bedarf. -/
-  selberBedarf : Bool := true
+  selberBedarf : Bool
   /-- Das Unternehmen hat seinen Sitz im Ausland. Das ändert nichts (§ 21 Z 3). -/
-  auslaendisch : Bool := false
+  auslaendisch : Bool
   deriving DecidableEq, Repr
 
 /-- § 23, § 21 Z 1 und 3: Alles, was auf dem Markt für diese Ware im Inland abgesetzt wird. Ausländische Anbieter zählen mit.
@@ -186,11 +186,11 @@ def faktorMoeglich (gefahr andereMassnahmen : Wertung) : Ausgang := folgeWenn (u
     * @key p18/abs1 -/
 def umsatzMitFaktor (faktor aufMarktCent sonstCent : Nat) : Nat := faktor * aufMarktCent + sonstCent
 
-/-- Zwei Unternehmen setzen im Inland je 4 Millionen Euro um, 3 davon auf einem kleinen Markt. Ohne Verordnung erreichen sie die Schwelle von 30 Millionen im Inland nicht, mit einem Faktor von 10 schon. -/
+/-- Zwei Unternehmen setzen im Inland je 4 Millionen Euro um, 3 davon auf einem kleinen Markt. Ohne Verordnung erreichen sie die Schwelle von 30 Millionen im Inland nicht, mit einem Faktor von 10 schon: Dann zählen je 31 Millionen. -/
 theorem kartg_umsatzfaktor :
     let je (f : Nat) : Anmeldeschwellen.Beteiligter := ⟨Anmeldeschwellen.millionen 200, umsatzMitFaktor f (Anmeldeschwellen.millionen 3) (Anmeldeschwellen.millionen 1), .keine⟩
     Anmeldeschwellen.abs1Schwellen .keiner [je 1, je 1] = false ∧ Anmeldeschwellen.abs1Schwellen .keiner [je 10, je 10] = true ∧
-    faktorMoeglich .ja .nein = .besteht ∧ faktorMoeglich .ja .ja = .nichtGeregelt ∧ faktorMoeglich .nein .nein = .nichtGeregelt ∧ faktorMoeglich .ja .offen = .offen := by
+    umsatzMitFaktor 10 300000000 100000000 = 3100000000 ∧ faktorMoeglich .ja .nein = .besteht ∧ faktorMoeglich .ja .ja = .nichtGeregelt ∧ faktorMoeglich .nein .nein = .nichtGeregelt ∧ faktorMoeglich .ja .offen = .offen := by
   decide
 
 end AustrianLawLean.KartG.Geltung

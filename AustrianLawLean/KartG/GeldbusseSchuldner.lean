@@ -103,7 +103,7 @@ theorem kartg_wer_haftet :
 /-- Bei Verstößen bis 9. September 2021 kann die Mutter jedenfalls dann eine Geldbuße bekommen, wenn sie konkret mitgewirkt hat. Sonst ist es offen, ebenso bei Nachfolgern. -/
 theorem kartg_wer_haftet_frueher :
     Beziehung.betreiberDamals.haftet (kt 2021 9 9) = some .besteht ∧ (Beziehung.mutter .ja .ja).haftet (kt 2021 9 9) = some .besteht ∧ (Beziehung.mutter .ja .nein).haftet (kt 2021 9 9) = some .offen ∧ (Beziehung.mutter .nein .ja).haftet (kt 2021 9 9) = some .nichtGeregelt ∧ (Beziehung.mutter .offen .ja).haftet (kt 2021 9 9) = some .offen ∧
-    Beziehung.rechtlicherNachfolger.haftet (kt 2021 9 9) = some .offen ∧ Beziehung.wirtschaftlicheKontinuitaet.haftet (kt 2021 9 9) = some .offen ∧ Beziehung.betreiberDamals.haftet (kt 2005 12 31) = none := by
+    Beziehung.rechtlicherNachfolger.haftet (kt 2021 9 9) = some .offen ∧ Beziehung.wirtschaftlicheKontinuitaet.haftet (kt 2021 9 9) = some .offen ∧ Beziehung.betreiberDamals.haftet (kt 2006 1 1) = some .besteht ∧ Beziehung.betreiberDamals.haftet (kt 2005 12 31) = none := by
   decide
 
 /-! ## Verbände (§ 31) -/
@@ -115,7 +115,7 @@ structure Mitglied where
   /-- War auf dem Markt tätig, auf dem sich der Verstoß auswirkte. -/
   aufMarkt : Bool
   /-- Ein Vertreter gehörte beim Verstoß den Entscheidungsgremien des Verbands an. -/
-  imGremium : Bool := false
+  imGremium : Bool
   deriving DecidableEq, Repr
 
 /-- § 31 Abs 1 Satz 1: Der Umsatz, nach dem sich der Höchstbetrag für einen Verband richtet. `zusammenhang`: Der Verstoß hängt mit der Tätigkeit der Mitglieder zusammen. `gesetzlicheMitgliedschaft`: zum Beispiel eine Kammer; bei Verstößen bis 9. September 2021 zählte dann nur der eigene Umsatz.
