@@ -27,7 +27,8 @@ Fassung: RIS, geltende Fassung am 25. Dezember 2026 (Gesetzesnummer 20000106): �
 ## Stichtage
 
 § 83 rechnet ab 7. Dezember 2012, § 85 ab 7. Dezember 2012; die Fassung des § 85 bis 31. Dezember 2013 (`LST40001684`)
-unterscheidet sich in diesen Sätzen nicht. Davor `offen`. Für Gebührenrechnungen nach dem KAG 1999 siehe ‚Rechtsprechung‘.
+unterscheidet sich in diesen Sätzen nur in Abs 4 Z 4 (‚rechtskräftige
+Entscheidung im behördlichen Verfahren‘); das Ereignis `entscheidung` meint in beiden Fassungen diese Entscheidung. Davor `offen`. Für Gebührenrechnungen nach dem KAG 1999 siehe ‚Rechtsprechung‘.
 
 ## Rechtsprechung
 

@@ -24,7 +24,8 @@ Fassung: RIS, geltende Fassung am 25. Dezember 2026 (Gesetzesnummer 20000106): �
 
 ## Stichtage
 
-* **Erlöschen und Verlängerung:** ab 7. Dezember 2012. Die Frist des Antrags richtet sich nach dem Tag seiner Einbringung: bis
+* **Erlöschen und Verlängerung:** ab 7. Dezember 2012; für Bewilligungen aus der Zeit davor `offen` (sie bleiben nach § 117 Abs 1
+  aufrecht und sind nach diesem Gesetz zu beurteilen, ab wann ihre Frist läuft, sagt er nicht). Die Frist des Antrags richtet sich nach dem Tag seiner Einbringung: bis
   14. November 2024 genügt ein Antrag vor Ablauf, ab 15. November 2024 muss er mindestens drei Monate davor eingebracht sein
   (LGBl. Nr. 123/2024, § 118a; keine Übergangsbestimmung für laufende Fristen gefunden, **Lesart**).
 * **Aufnahme:** ab 1. Jänner 2014. **Strafrahmen:** Tattag ab 7. Dezember 2012.
@@ -42,7 +43,8 @@ ohne Treffer.
 **Annahmen (Lesarten):** (1) ‚Nicht innerhalb von fünf Jahren‘: eine Betriebsbewilligung am fünften Jahrestag ist noch
 rechtzeitig. (2) ‚Mindestens drei Monate vor Ablauf‘ heißt: Antragstag plus drei Monate liegt nicht nach dem Ablauftag; ob sich
 ein auf einen freien Tag fallender letzter Antragstag verschiebt, sagt der Text nicht, das Modell rechnet den rechnerischen Tag und
-gibt danach bis zum nächsten Werktag `offen`. (3) § 87 gilt für die allgemeine Gebührenklasse.
+gibt danach bis zum nächsten Werktag `offen`. Am Monatsende (Ablauf 28. Februar, Antrag am 29. November) gehen Vorwärts- und
+Rückwärtsrechnung auseinander, dort ebenfalls `offen`. (3) § 87 gilt für die allgemeine Gebührenklasse.
 
 ## Geltungsbeginn
 
@@ -50,8 +52,8 @@ Siehe ‚Stichtage‘.
 
 ## Nicht modelliert
 
-Die ‚wichtigen Gründe‘ und die Verlängerung selbst (Wertung beim Aufrufer), die Entscheidung der Behörde und die Erstreckung bis
-dahin, der tagesklinische Eintritt und die Sonderklasse (§ 67 Abs 1 und § 87), die Ersatzfreiheitsstrafe (§ 16 Abs 2 VStG),
+Die ‚wichtigen Gründe‘ und die Verlängerung selbst (Wertung beim Aufrufer), die Entscheidung der Behörde (die Erstreckung bis dahin
+ist Eingabe), der tagesklinische Eintritt und die Sonderklasse (§ 67 Abs 1 und § 87), die Ersatzfreiheitsstrafe (§ 16 Abs 2 VStG),
 die Verjährung, der Verfall der Werbemittel und die Mitteilung an die Landesregierung (§ 115 Abs 3 bis 5).
 -/
 
@@ -70,10 +72,13 @@ def inKraft : Datum := ⟨2012, 12, 7⟩
 
 /-- § 16 Abs 1: erlischt die Bewilligung, weil die Betriebsbewilligung nicht innerhalb von fünf Jahren erteilt wurde?
 `betriebsbewilligt`: Tag der Betriebsbewilligung, `none` bis zum `stichtag` keine; `bis`: die geltende (allenfalls verlängerte)
-Frist endet so viele Jahre nach der Errichtungsbewilligung (5 oder, verlängert, höchstens 10).
+Frist endet so viele Jahre nach der Errichtungsbewilligung (5 oder, verlängert, höchstens 10). `antragAnhaengig`: am `stichtag`
+ist ein rechtzeitiger Verlängerungsantrag noch nicht rechtskräftig erledigt, die Frist ist dann erstreckt (§ 16 Abs 2 letzter Satz).
 @key 20000106/p16/abs1 -/
-def erloschen (errichtet stichtag : Datum) (betriebsbewilligt : Option Datum) (jahre : Nat) : Wertung :=
+def erloschen (errichtet stichtag : Datum) (betriebsbewilligt : Option Datum) (jahre : Nat)
+    (antragAnhaengig : Bool) : Wertung :=
   if Datum.lt errichtet inKraft || !(decide (5 ≤ jahre) && decide (jahre ≤ 10)) then .offen
+  else if antragAnhaengig then .nein
   else
     let ende := Datum.plusJahre errichtet jahre
     match betriebsbewilligt with
@@ -81,23 +86,25 @@ def erloschen (errichtet stichtag : Datum) (betriebsbewilligt : Option Datum) (j
     | none => .ofBool (Datum.lt ende stichtag)
 
 theorem erloeschen_grenze :
-    erloschen ⟨2020, 3, 2⟩ ⟨2030, 1, 7⟩ (some ⟨2025, 3, 2⟩) 5 = .nein ∧
-      erloschen ⟨2020, 3, 2⟩ ⟨2030, 1, 7⟩ (some ⟨2025, 3, 3⟩) 5 = .ja ∧
-      erloschen ⟨2020, 3, 2⟩ ⟨2025, 3, 2⟩ none 5 = .nein ∧
-      erloschen ⟨2020, 3, 2⟩ ⟨2025, 3, 3⟩ none 5 = .ja ∧
-      erloschen ⟨2020, 3, 2⟩ ⟨2025, 3, 3⟩ none 10 = .nein ∧
-      erloschen ⟨2012, 1, 2⟩ ⟨2025, 3, 3⟩ none 5 = .offen ∧
-      erloschen ⟨2020, 3, 2⟩ ⟨2025, 3, 3⟩ none 11 = .offen := by
+    erloschen ⟨2020, 3, 2⟩ ⟨2030, 1, 7⟩ (some ⟨2025, 3, 2⟩) 5 false = .nein ∧
+      erloschen ⟨2020, 3, 2⟩ ⟨2030, 1, 7⟩ (some ⟨2025, 3, 3⟩) 5 false = .ja ∧
+      erloschen ⟨2020, 3, 2⟩ ⟨2025, 3, 2⟩ none 5 false = .nein ∧
+      erloschen ⟨2020, 3, 2⟩ ⟨2025, 3, 3⟩ none 5 false = .ja ∧
+      erloschen ⟨2020, 3, 2⟩ ⟨2025, 3, 3⟩ none 5 true = .nein ∧
+      erloschen ⟨2020, 3, 2⟩ ⟨2025, 3, 3⟩ none 10 false = .nein ∧
+      erloschen ⟨2012, 1, 2⟩ ⟨2025, 3, 3⟩ none 5 false = .offen ∧
+      erloschen ⟨2020, 3, 2⟩ ⟨2025, 3, 3⟩ none 11 false = .offen := by
   decide +kernel
 
 /-- § 16 Abs 1 zweiter Fall: Unterbrechung des Betriebs um mehr als fünf Jahre (letzter Betriebstag `zuletzt`).
 @key 20000106/p16/abs1 -/
-def erloschenUnterbrechung (zuletzt tag : Datum) : Wertung :=
-  if Datum.lt zuletzt inKraft then .offen else .ofBool (Datum.lt (Datum.plusJahre zuletzt 5) tag)
+def erloschenUnterbrechung (zuletzt tag : Datum) (antragAnhaengig : Bool) : Wertung :=
+  if Datum.lt zuletzt inKraft then .offen else if antragAnhaengig then .nein else .ofBool (Datum.lt (Datum.plusJahre zuletzt 5) tag)
 
 theorem unterbrechung_grenze :
-    erloschenUnterbrechung ⟨2020, 3, 2⟩ ⟨2025, 3, 2⟩ = .nein ∧
-      erloschenUnterbrechung ⟨2020, 3, 2⟩ ⟨2025, 3, 3⟩ = .ja := by
+    erloschenUnterbrechung ⟨2020, 3, 2⟩ ⟨2025, 3, 2⟩ false = .nein ∧
+      erloschenUnterbrechung ⟨2020, 3, 2⟩ ⟨2025, 3, 3⟩ false = .ja ∧
+      erloschenUnterbrechung ⟨2020, 3, 2⟩ ⟨2025, 3, 3⟩ true = .nein := by
   decide +kernel
 
 /-- Liegt `n` Tage vor `antrag` noch ein zulässiger Antragstag (plus drei Monate nicht nach `ablauf`), und sind alle Tage von ihm
@@ -111,7 +118,8 @@ def folgtAufFreieTage (antrag ablauf : Datum) (k : Fristkalender) (n : Nat) : Bo
 def antragRechtzeitig (antrag ablauf : Datum) (k : Fristkalender) : Wertung :=
   if Datum.lt antrag inKraft then .offen
   else if Datum.lt antrag ⟨2024, 11, 15⟩ then .ofBool (Datum.le antrag ablauf)
-  else if Datum.le (Datum.plusMonate antrag 3) ablauf then .ja
+  else if Datum.le (Datum.plusMonate antrag 3) ablauf then
+    if Datum.le ablauf (Datum.plusMonate antrag 3) && (Datum.plusMonate antrag 3).tag != antrag.tag then .offen else .ja
   else if (List.range 6).any (fun n => folgtAufFreieTage antrag ablauf k (n + 1)) then .offen
   else .nein
 
@@ -127,7 +135,9 @@ theorem antrag_grenzen :
       antragRechtzeitig ⟨2025, 4, 8⟩ ⟨2025, 4, 8⟩ argKalender = .nein ∧
       antragRechtzeitig ⟨2025, 1, 9⟩ ⟨2025, 4, 6⟩ argKalender = .nein ∧
       antragRechtzeitig ⟨2025, 1, 7⟩ ⟨2025, 4, 6⟩ argKalender = .offen ∧
-      antragRechtzeitig ⟨2012, 1, 9⟩ ⟨2025, 4, 8⟩ argKalender = .offen := by
+      antragRechtzeitig ⟨2012, 1, 9⟩ ⟨2025, 4, 8⟩ argKalender = .offen ∧
+      antragRechtzeitig ⟨2024, 11, 28⟩ ⟨2025, 2, 28⟩ argKalender = .ja ∧
+      antragRechtzeitig ⟨2024, 11, 29⟩ ⟨2025, 2, 28⟩ argKalender = .offen := by
   decide +kernel
 
 /-! ## Aufnahme (§§ 67, 87) -/
