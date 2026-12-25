@@ -67,6 +67,8 @@ hier modellierten Bestimmungen wurde keine Entscheidung gefunden.
 
 ## Lesarten
 
+* **Kirchliche Betreiber (§ 20):** `verwendungNachParagraph9`, `vorzuziehen`, `ruhenDerHauptpflichten` und `platzPflicht`
+  setzen voraus, dass § 20 nicht eingreift (`Schlichtung.giltUneingeschraenkt`).
 * **Fehlende Angaben (§ 5 Abs 2) und Formmangel (Abs 1):** Das Gesetz nennt keine Rechtsfolge. Das Modell listet nur, was fehlt;
   es sagt nicht, dass der Vertrag unwirksam ist.
 * **Mehr als die Hälfte (§ 9 Abs 1):** Gemessen wird die Summe der Subventionen am Gesamtaufwand der Errichtung oder der
@@ -86,7 +88,7 @@ hier modellierten Bestimmungen wurde keine Entscheidung gefunden.
 ## Befunde
 
 * Eine Förderung von genau der Hälfte des Aufwandes begründet keine Betriebspflicht (`betriebspflicht_grenze`).
-* Ohne sozialen Förderzweck gibt § 11 Abs 1 keinen Vorrang für Beihilfenbezieher (`vorrang_ohne_sozialzweck`).
+* Ohne sozialen Förderzweck gibt § 11 Abs 1 keinen Vorrang für Beihilfenbezieher (`vorrang_ohne_sozialzweck`, ausgewiesen).
 * Der Betreiber kann die Zustimmung der Heimvertretung nicht allein übergehen: ohne Befassung des Schlichters ist kein
   Alleinerlass möglich (`statut_ohne_schlichter_nicht_allein`).
 
@@ -103,7 +105,7 @@ hier modellierten Bestimmungen wurde keine Entscheidung gefunden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5, 9, 11, 15 StudHG | `betriebspflicht_grenze`, `vorrang_ohne_sozialzweck`, `statut_ohne_schlichter_nicht_allein`
+-- Modultabelle: §§ 5, 9, 11, 15 StudHG | `betriebspflicht_grenze`, `vorrang_ohne_sozialzweck` (ausgewiesen), `statut_ohne_schlichter_nicht_allein`
 
 namespace AustrianLawLean.StudHG.Statut
 
@@ -147,7 +149,7 @@ def formUndBeilageErfuellt (schriftlich beigelegtElektronischOderPapier : Bool) 
   schriftlich && beigelegtElektronischOderPapier
 
 /-- Beide Seiten: mündlich genügt nicht, ohne Statut genügt nicht. -/
-theorem form_beispiele :
+theorem form_beispiele_studhg :
     formUndBeilageErfuellt true true = true ∧ formUndBeilageErfuellt false true = false ∧
     formUndBeilageErfuellt true false = false := by decide
 
@@ -186,7 +188,7 @@ inductive Verwendung where
   | kurzfristigAnAndere
   /-- Fallweise Veranstaltung von Nichtheimbewohnern in Gemeinschaftseinrichtungen. -/
   | veranstaltungFallweise
-  /-- Betriebsschließung zur Instandhaltung oder Renovierung. -/
+  /-- Schließung für ‚notwendige‘ Instandhaltungsarbeiten (§ 9 Abs 3); die Notwendigkeit ist vorausgesetzt. -/
   | schliessungInstandhaltung
   /-- Jede andere Verwendung. -/
   | andere
@@ -202,7 +204,7 @@ def verwendungNachParagraph9 (subventionen gesamtaufwand : Nat) (v : Verwendung)
   !betriebspflicht subventionen gesamtaufwand || verwendungZulaessig v
 
 /-- Beide Seiten: Büronutzung scheidet bei Förderung über der Hälfte aus, bei der Hälfte nicht (nach § 9). -/
-theorem verwendung_beispiele :
+theorem verwendung_beispiele_studhg :
     verwendungNachParagraph9 60 100 .andere = false ∧ verwendungNachParagraph9 50 100 .andere = true ∧
     verwendungNachParagraph9 60 100 .kurzfristigAnAndere = true ∧ verwendungNachParagraph9 60 100 .schliessungInstandhaltung = true := by
   decide
@@ -213,7 +215,7 @@ def rueckzahlungDemGrundeNach (bundesgefoerdert einstellungFuerAndereVerwendung 
   bundesgefoerdert && einstellungFuerAndereVerwendung
 
 /-- Beide Seiten. -/
-theorem rueckzahlung_beispiele :
+theorem rueckzahlung_beispiele_studhg :
     rueckzahlungDemGrundeNach true true = true ∧ rueckzahlungDemGrundeNach true false = false ∧
     rueckzahlungDemGrundeNach false true = false := by decide
 
@@ -242,7 +244,7 @@ def vorzuziehen (bundesgefoerdert sozialerZweck : Bool) (a b : Bewerbung) : Wert
     | _, _ => .offen
   else .offen
 
-/-- **Satz:** Ohne sozialen Förderzweck ordnet § 11 Abs 1 keinen Vorrang an. -/
+/-- **Satz:** Ohne sozialen Förderzweck ordnet § 11 Abs 1 keinen Vorrang an. Ausgewiesen. -/
 theorem vorrang_ohne_sozialzweck (g : Bool) (a b : Bewerbung) : vorzuziehen g false a b = .offen := by
   cases g <;> rfl
 
@@ -253,7 +255,7 @@ theorem ohne_beihilfe_kein_vorrang (f s : Bool) (w h : Wertung) (b : Bewerbung) 
 
 /-- Beispiel: Beihilfenbezieher mit Wohnbedürfnis vor einer Bewerbung ohne Beihilfe; zwei Beihilfenbezieher bleiben unter sich
     offen; ein Bezieher ohne Wohnbedürfnis hat keinen Vorrang. -/
-theorem vorrang_beispiele :
+theorem vorrang_beispiele_studhg :
     vorzuziehen true true ⟨true, .ja, .ja⟩ ⟨false, .ja, .ja⟩ = .ja ∧
     vorzuziehen true true ⟨true, .ja, .ja⟩ ⟨true, .ja, .ja⟩ = .offen ∧
     vorzuziehen true true ⟨true, .ja, .nein⟩ ⟨false, .ja, .ja⟩ = .offen := by decide
@@ -375,7 +377,7 @@ theorem aenderung_nie_spaeter (b t : Datum) (v : Option Datum) (h : aenderungWir
 
 /-- Beispiel: Im Jahr ab 1. 9. 2026 gilt ohne Vereinbarung der 1. 9. 2028; vereinbart 1. 9. 2027 gilt dieser; ein Tag nach dem
     1. 9. 2028 ist nicht geregelt. -/
-theorem aenderung_beispiele :
+theorem aenderung_beispiele_studhg :
     aenderungWirksamAb ⟨2026, 9, 1⟩ none = some ⟨2028, 9, 1⟩ ∧
     aenderungWirksamAb ⟨2026, 9, 1⟩ (some ⟨2027, 9, 1⟩) = some ⟨2027, 9, 1⟩ ∧
     aenderungWirksamAb ⟨2026, 9, 1⟩ (some ⟨2028, 9, 2⟩) = none := by decide

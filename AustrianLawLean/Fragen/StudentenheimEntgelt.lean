@@ -24,7 +24,8 @@ theorem frage_erhoehung_einrichtung : erhoehungVereinbar true .anderer 3000 5000
 open StudHG.Entgelt in
 /-- **Frage:** Eine Gebühr, die auf meinen Heimplatz entfällt, steigt um 4 € im Monat. Kann im Vertrag eine Erhöhung um 6 €
     vereinbart werden?
-    **Antwort:** Nein, im Modell (Lesart: „zur Abgeltung“ begrenzt den Betrag auf die Mehrbelastung von 4 €); um 4 € schon.
+    **Antwort:** Nein, im Modell (Lesart: „zur Abgeltung“ begrenzt den Betrag auf die Mehrbelastung von 4 €). Einer Erhöhung um
+    4 € steht § 13 Abs 3 nicht entgegen; ob sie sonst zulässig ist, ist damit nicht gesagt.
     Vorausgesetzt ist eine Vereinbarung; eine einseitige Erhöhung sieht Satz 2 nicht vor. -/
 theorem frage_erhoehung_gebuehr :
     erhoehungVereinbar true .gebuehren 600 400 = false ∧ erhoehungVereinbar true .gebuehren 400 400 = true := by decide
@@ -33,7 +34,8 @@ open StudHG.Entgelt in
 /-- **Frage:** Bekomme ich die Kautionszinsen zurück, wenn es in meinem Heim keine Heimvertretung gibt, das Heimstatut die Zinsen
     aber an sie gehen lässt?
     **Antwort:** Ja, im Modell. Die Abweichung nach § 14 Abs 2 gilt nur, wo eine Heimvertretung eingerichtet ist; sonst sind
-    Kaution und Zinsen nach Ende des Vertrags zurückzustellen (§ 16b Abs 2 MRG). -/
+    Kaution und Zinsen nach Ende des Vertrags zurückzustellen, soweit sie nicht zur Tilgung berechtigter Forderungen dienen
+    (§ 16b Abs 2 MRG). -/
 theorem frage_kautionszinsen : zustehendeZinsen [⟨1800, false, true⟩] = 1800 := by decide
 
 open StudHG.Entgelt in
@@ -67,7 +69,7 @@ theorem frage_statut_aenderung : aenderungWirksamAb ⟨2026, 9, 1⟩ none = some
 
 open StudHG.Statut in
 /-- **Frage:** Ich beziehe Studienbeihilfe. Habe ich in jedem Studentenheim Vorrang?
-    **Antwort:** Offen. Die Vorzugsregel des § 11 Abs 1 StudHG verlangt, dass die Aufnahme dem Widmungszweck entspricht und das
+    **Antwort:** Offen. Jedenfalls nicht ohne weitere Voraussetzungen: Die Vorzugsregel des § 11 Abs 1 StudHG verlangt, dass die Aufnahme dem Widmungszweck entspricht und das
     Wohnbedürfnis auf der Entfernung beruht. Das Modell liest sie als Regel für bundesgeförderte Heime mit sozialem
     Förderzweck (Lesart); für andere Heime entscheidet es nichts, ob sie dort auch gilt, sagt es nicht. -/
 theorem frage_vorrang : vorzuziehen true false ⟨true, .ja, .ja⟩ ⟨false, .ja, .ja⟩ = .offen := by decide
@@ -85,12 +87,12 @@ open StudHG.Schlichtung in
 theorem frage_schlichtung_kosten : kostenlos .heimbewohner = some true ∧ kostenlos .betreiber = none := by decide
 
 open StudHG.Schlichtung in
-/-- **Frage:** Meine Frist zur Klage endet am 30. April 2027, ich habe am 1. März den Schlichter schriftlich ersucht, und die
+/-- **Frage:** Meine Frist zur Klage endet am 30. April 2027, ich habe am 1. März den dauerhaft bestellten Schlichter schriftlich ersucht, und die
     Beendigung wurde am 31. März bestätigt. Läuft die Frist länger?
     **Antwort:** Ja, im Modell (Anrufung zulässig und Verfahren gehörig fortgesetzt, § 18 Abs 9 StudHG): Sie endet zwischen dem
     30. und dem 31. Mai 2027. Die Zählweise ordnet das Gesetz nicht an; die obere Grenze rechnet die Verschiebung von einem
     Wochenende oder Feiertag mit (hier: ein Kalender ohne Feiertag in diesen Tagen). -/
-theorem frage_hemmung :
+theorem frage_hemmung_studhg :
     gehemmtesEnde { karfreitagNotifiziert := .nein } ⟨2024, 4, 30⟩ ⟨2027, 4, 30⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ true
       = some (⟨2027, 5, 30⟩, ⟨2027, 5, 31⟩) := by decide +kernel
 

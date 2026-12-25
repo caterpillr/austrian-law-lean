@@ -65,9 +65,8 @@ davor sagt das Modell nichts (`none`).
 * § 3 Abs 2 sagt „zwingend geboten“; diese Wertung ist eine eigene Eingabe neben der Unerlässlichkeit der lit b. Der zwingende
   Grund deckt nach dem Wortlaut die Veränderung der Lage; ob auch die Verbringung vom Sterbe- oder Fundort, sagt Abs 2 nicht
   eindeutig (`offen`).
-* § 15 Abs 2: Gibt es eine Halle und sind Hausaufbahrungen nicht ortsüblich, liest das Modell, dass keine Bewilligung in
-  Betracht kommt, weil Satz 3 sonst leer liefe. Gegenlesart: Satz 3 nennt nur einen Fall, in dem bewilligt werden darf, und
-  schließt andere nicht aus.
+* § 15 Abs 2: Gibt es eine Halle und sind Hausaufbahrungen nicht ortsüblich, ist offen, ob bewilligt werden darf: Satz 3 nennt
+  einen Fall, in dem bewilligt werden darf; ob er die übrigen ausschließt, sagt der Text nicht.
 * § 6 Abs 1: Die Stunden sind angefangene Stunden (24 Stunden und eine Minute zählen als 25); für die 36 Stunden des § 14 Abs 1
   sind es volle Stunden.
 * § 6 Abs 1: Die Stundenzahl ist die Zeit seit Erhalt der Anzeige; „ehestmöglich“ wird nicht gerechnet.
@@ -80,6 +79,8 @@ davor sagt das Modell nichts (`none`).
 * **VwGH 7. 5. 2020, Ra 2018/04/0146** (ECLI:AT:VWGH:2020:RA2018040146.L06): »Das Kärntner Bestattungsgesetz - K-BStG enthält
   keine Bestimmungen über die Lagerung von Leichen.« Die Lagerung in einem Kühlcontainer ist dem Geschäftsführer eines
   Bestattungsunternehmens danach »insofern gesetzlich nicht verboten«; die Funktionen hier regeln sie nicht.
+* **LVwG Kärnten 22. 5. 2018, KLVwG-981/5/2018** (ECLI:AT:LVWGKA:2018:KLVwG.981.5.2018): Gewerbesache zur Lagerung und
+  Kühlung von Leichen; sie gibt § 14 Abs 1 letzter Satz und § 8 Abs 4 K-BStG als Schranken des Bestattungszeitpunkts wieder.
 
 Abfragen am 25. Dezember 2026 bei Vwgh, Lvwg, Vfgh und Justiz nach ‚Kärntner Bestattungsgesetz‘ (nur Rechtssätze bzw.
 die dort gezeigten Volltexte) sowie bei Vwgh nach der Norm ‚BestattungsG Krnt 1971‘; VwGH 5. 9. 2022, Ra 2022/04/0104,
@@ -98,7 +99,7 @@ betrifft nur die aufschiebende Wirkung in einer Gewerbesache. Sonst zu diesen Be
   Abs 1, 4 und 6, § 23, § 23a Abs 1 und 3.
 -/
 
--- Modultabelle: §§ 2, 3, 6, 8, 10, 14 Abs 6, 15, 16, 23a K-BStG (Kärnten) | `verdacht_nur_notfall`, `litD_in_litB`, `ein_nein_genuegt`
+-- Modultabelle: §§ 2, 3, 6, 8, 10, 14 Abs 6, 15, 16, 23a K-BStG (Kärnten) | `litD_in_litB`, `ein_nein_genuegt`
 
 namespace AustrianLawLean.KtnBStG.Totenbeschau
 
@@ -146,7 +147,8 @@ def pflichtige (stichtag : Datum) (anstalt : Bool) (vorhanden : Anzeigender → 
 /-- § 3 Abs 1 und 2: Darf die Leiche vor der Totenbeschau verändert (`verbringung = false`) oder verbracht (`true`) werden?
 `wiederbelebung`: lit a; `unerlaesslich`:
 lit b; `beschauerZustimmt`: lit c (Tod festgestellt, kein Zweifel, ausdrückliche Zustimmung); `arztZustimmt`: lit d (Tod
-festgestellt, kein Zweifel, ausdrückliche Zustimmung; die Unerlässlichkeit ist `unerlaesslich`); `zwingend`: Abs 2. -/
+festgestellt, kein Zweifel, ausdrückliche Zustimmung; die Unerlässlichkeit ist `unerlaesslich`); `zwingend`: Abs 2.
+`verdacht`: Verdacht fremden Verschuldens, solange die behördlichen Erhebungen nicht durchgeführt sind (danach `false`). -/
 def veraenderungZulaessig (stichtag : Datum) (verdacht verbringung : Bool) (wiederbelebung unerlaesslich beschauerZustimmt
     arztZustimmt zwingend : Wertung) : Option Wertung :=
   ab inKraft2019 stichtag <|
@@ -166,13 +168,15 @@ def zustimmungFuerGemeindewechsel (stichtag : Datum) (ausserhalbGemeinde fallDes
 def totenbeschauFristgerecht (stichtag : Datum) (stunden : Nat) : Option Bool :=
   ab inKraft2019 stichtag (decide (stunden ≤ 24))
 
-/-- § 8 Abs 4 und § 14 Abs 1: Die Bestattung darf erfolgen, wenn Eintritt und Ursache des Todes beurkundet und 36 Stunden um
+/-- § 8 Abs 4 und § 14 Abs 1: Sind diese beiden Voraussetzungen erfüllt? (Nur notwendig, nicht: die Bestattung darf erfolgen.)
+Verlangt ist, dass Eintritt und Ursache des Todes beurkundet und 36 Stunden um
 sind (`KtnBStG.Fristen.fruehestensZulaessig`). Sanitäre Interessen (§ 14 Abs 1 Satz 4) sind nicht gerechnet. `stundenSeitTod`: volle Stunden. -/
 def bestattungNichtZuFrueh (stichtag : Datum) (beurkundet : Bool) (stundenSeitTod : Nat) : Option Bool :=
   ab inKraft14 stichtag (beurkundet && AustrianLawLean.KtnBStG.Fristen.fruehestensZulaessig stundenSeitTod)
 
-/-- § 14 Abs 6 letzter Satz: Beseitigung einer Fehlgeburt in Krankenanstalt oder Ordination frühestens nach zwei Tagen. -/
-def fehlgeburtBeseitigungZulaessig (stichtag : Datum) (tageSeit : Nat) : Option Bool :=
+/-- § 14 Abs 6 letzter Satz: Sind die zwei Tage um, die vor der Beseitigung einer Fehlgeburt in Krankenanstalt oder Ordination
+mindestens vergehen müssen? (Nicht: ob die Beseitigung sonst zulässig ist.) -/
+def fehlgeburtFruehestensErreicht (stichtag : Datum) (tageSeit : Nat) : Option Bool :=
   ab inKraft14 stichtag (decide (2 ≤ tageSeit))
 
 /-! ## § 10 Abs 3: private Obduktion -/
@@ -193,7 +197,7 @@ inductive Aufbahrung where
   | zuErteilen
   /-- Ortsüblich ohne sanitäre Bedenken: die Bewilligung darf erteilt werden. -/
   | darfErteiltWerden
-  /-- Weder Satz 2 noch Satz 3 trifft zu: keine Ermächtigung zur Bewilligung. -/
+  /-- Sanitäre Bedenken: weder Satz 2 noch Satz 3 trifft zu. -/
   | nichtZuErteilen
   | offen
   deriving DecidableEq, Repr
@@ -209,7 +213,7 @@ def aufbahrungAusserhalb (stichtag : Datum) (halleVorhanden : Bool) (bedenkenfre
       if !halleVorhanden then .zuErteilen
       else match ortsueblich with
         | .ja => .darfErteiltWerden
-        | .nein => .nichtZuErteilen
+        | .nein => .offen
         | .offen => .offen
 
 /-! ## § 16: Transport -/
@@ -255,16 +259,18 @@ def doppelabdichtungGenuegt (stichtag : Datum) (stunden : Nat) (doppeltAbgedicht
 
 /-- § 23a Abs 2a: Darf die Menge `entnommen` (in derselben Einheit wie `gesamt`) entnommen werden? `gegenteiligerWille`:
 der Verstorbene hat sich dagegen erklärt; `verlangt`: ein Angehöriger verlangt es; `beiAufnahme`: die Entnahme geschieht bei der
-Aufnahme der Asche in die Urne; `klein`: Wertung ‚kleine‘ Teilmenge. -/
+Aufnahme der Asche in die Urne; `klein`: Wertung ‚kleine‘ Teilmenge; `entnommen` ist die Summe aller Verlangen;
+`vorgehendesWidersprechendesErsuchen`: ein in der Reihenfolge des § 14 Abs 3 vorgehender Verwandter verlangt Widersprechendes. -/
 def entnahmeZulaessig (stichtag : Datum) (gegenteiligerWille verlangt beiAufnahme : Bool) (klein : Wertung)
-    (entnommen gesamt : Nat) : Option Wertung :=
+    (entnommen gesamt : Nat) (vorgehendesWidersprechendesErsuchen : Bool) : Option Wertung :=
   ab inKraft2019 stichtag
-    (Wertung.und (Wertung.ofBool (!gegenteiligerWille && verlangt && beiAufnahme && decide (2 * entnommen < gesamt))) klein)
+    (Wertung.und (Wertung.ofBool (!gegenteiligerWille && verlangt && beiAufnahme && decide (2 * entnommen < gesamt)
+      && !vorgehendesWidersprechendesErsuchen)) klein)
 
 /-! ## Sätze und Beispiele -/
 
 /-- § 3 Abs 2: Bei Verdacht fremden Verschuldens kommt es nur noch auf Wiederbelebung und zwingende Gründe an; Zustimmungen
-helfen nicht. -/
+helfen nicht. Ausgewiesen: folgt aus der Definition. -/
 theorem verdacht_nur_notfall (d : Datum) (v : Bool) (w u b a z : Wertung) :
     veraenderungZulaessig d true v w u b a z = veraenderungZulaessig d true v w .nein .nein .nein z := by
   rfl
@@ -295,8 +301,8 @@ example : totenbeschauFristgerecht ⟨2026, 3, 1⟩ 24 = some true ∧ totenbesc
     bestattungNichtZuFrueh ⟨2026, 3, 1⟩ true 36 = some true ∧ bestattungNichtZuFrueh ⟨2026, 3, 1⟩ true 35 = some false ∧
     bestattungNichtZuFrueh ⟨2026, 3, 1⟩ false 100 = some false ∧
     bestattungNichtZuFrueh ⟨2022, 12, 31⟩ true 100 = none ∧
-    fehlgeburtBeseitigungZulaessig ⟨2026, 3, 1⟩ 1 = some false ∧
-    fehlgeburtBeseitigungZulaessig ⟨2026, 3, 1⟩ 2 = some true ∧
+    fehlgeburtFruehestensErreicht ⟨2026, 3, 1⟩ 1 = some false ∧
+    fehlgeburtFruehestensErreicht ⟨2026, 3, 1⟩ 2 = some true ∧
     zustimmungFuerGemeindewechsel ⟨2026, 3, 1⟩ true false = some true ∧
     zustimmungFuerGemeindewechsel ⟨2026, 3, 1⟩ true true = some false := by decide
 
@@ -312,10 +318,10 @@ example : zustimmungErteilt [true, true] = true ∧ zustimmungErteilt [true, fal
     privateObduktionZulaessig ⟨2026, 3, 1⟩ false [true] = some true ∧
     privateObduktionZulaessig ⟨2026, 3, 1⟩ false [] = some false := by decide
 
-/-- § 15 Abs 2: ohne Halle ohne Bedenken zu erteilen; mit Halle nur nach Ortsüblichkeit; mit Bedenken nie. -/
+/-- § 15 Abs 2: ohne Halle ohne Bedenken zu erteilen; mit Halle bei Ortsüblichkeit, sonst offen; mit Bedenken nie. -/
 example : aufbahrungAusserhalb ⟨2026, 3, 1⟩ false .ja .nein = some .zuErteilen ∧
     aufbahrungAusserhalb ⟨2026, 3, 1⟩ true .ja .ja = some .darfErteiltWerden ∧
-    aufbahrungAusserhalb ⟨2026, 3, 1⟩ true .ja .nein = some .nichtZuErteilen ∧
+    aufbahrungAusserhalb ⟨2026, 3, 1⟩ true .ja .nein = some .offen ∧
     aufbahrungAusserhalb ⟨2026, 3, 1⟩ false .nein .ja = some .nichtZuErteilen ∧
     aufbahrungAusserhalb ⟨2026, 3, 1⟩ false .offen .ja = some .offen ∧
     aufbahrungAusserhalb ⟨2012, 3, 31⟩ false .ja .ja = none := by decide
@@ -331,11 +337,12 @@ example : transportPflicht ⟨2026, 3, 1⟩ false .ausKaernten = some .bewilligu
     doppelabdichtungGenuegt ⟨2026, 3, 1⟩ 13 true = some true := by decide
 
 /-- § 23a Abs 2a: weniger als die Hälfte. -/
-example : entnahmeZulaessig ⟨2026, 3, 1⟩ false true true .ja 49 100 = some .ja ∧
-    entnahmeZulaessig ⟨2026, 3, 1⟩ false true true .ja 50 100 = some .nein ∧
-    entnahmeZulaessig ⟨2026, 3, 1⟩ true true true .ja 1 100 = some .nein ∧
-    entnahmeZulaessig ⟨2026, 3, 1⟩ false false true .ja 1 100 = some .nein ∧
-    entnahmeZulaessig ⟨2026, 3, 1⟩ false true false .ja 1 100 = some .nein ∧
-    entnahmeZulaessig ⟨2026, 3, 1⟩ false true true .offen 1 100 = some .offen := by decide
+example : entnahmeZulaessig ⟨2026, 3, 1⟩ false true true .ja 49 100 false = some .ja ∧
+    entnahmeZulaessig ⟨2026, 3, 1⟩ false true true .ja 50 100 false = some .nein ∧
+    entnahmeZulaessig ⟨2026, 3, 1⟩ true true true .ja 1 100 false = some .nein ∧
+    entnahmeZulaessig ⟨2026, 3, 1⟩ false false true .ja 1 100 false = some .nein ∧
+    entnahmeZulaessig ⟨2026, 3, 1⟩ false true false .ja 1 100 false = some .nein ∧
+    entnahmeZulaessig ⟨2026, 3, 1⟩ false true true .ja 1 100 true = some .nein ∧
+    entnahmeZulaessig ⟨2026, 3, 1⟩ false true true .offen 1 100 false = some .offen := by decide
 
 end AustrianLawLean.KtnBStG.Totenbeschau

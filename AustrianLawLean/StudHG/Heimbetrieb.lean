@@ -27,7 +27,7 @@ Zitate:
   vorgesehen ist, ohne diese vornehmen.“
 * **§ 14 Abs 1 StudHG:** „Der Studentenheimbetreiber kann für die ihm aus dem Benützungsvertrag künftig entstehenden Ansprüche
   gegen den Heimbewohner eine Kaution verlangen, die die Höhe des zweifachen Benützungsentgelts nicht überschreiten darf.“
-* **§ 15 Abs 3 Satz 3 und 4 StudHG:** „Sie werden, sofern nicht der Studentenheimbetreiber und die Heimvertretung einen früheren
+* **§ 15 Abs 3 Satz 4 und 5 StudHG:** „Sie werden, sofern nicht der Studentenheimbetreiber und die Heimvertretung einen früheren
   Zeitpunkt vereinbaren, mit Beginn des übernächsten Studentenheimjahres wirksam. Eine Änderung des Heimstatuts ist den
   Heimbewohnern vom Studentenheimbetreiber rechtzeitig vor Vertragsverlängerung zur Kenntnis zu bringen.“ („Sie“: Änderungen des
   Heimstatuts, Satz 1.)
@@ -213,7 +213,7 @@ theorem jahresabschluss_grenze :
 
 /-! ## Änderung des Heimstatuts (§ 15 Abs 3) -/
 
-/-- § 15 Abs 3 Satz 3: Wirksamkeit einer Änderung des Heimstatuts ohne frühere Vereinbarung: der Beginn des übernächsten
+/-- § 15 Abs 3 Satz 4: Wirksamkeit einer Änderung des Heimstatuts ohne frühere Vereinbarung: der Beginn des übernächsten
     Studentenheimjahres (Lesart: Beginntag des laufenden Jahres plus 24 Monate). -/
 def aenderungWirksam (laufendesJahrBeginn : Datum) : Datum := plusMonate laufendesJahrBeginn 24
 

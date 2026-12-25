@@ -54,8 +54,8 @@ einen Bescheid begehren.
 ## Geltungsbeginn
 
 Das Gesetz gilt laut § 46 seit 17. September 2010. § 35 in der Fassung mit sieben Jahren und § 41 in der heutigen Fassung
-gelten seit 27. Februar 2026 (§ 46a Abs 5); die Vorfassung des § 35 mit drei Jahren war am 1. Juni 2025 in Kraft (LGBl.
-Nr. 87/2013, seit 1. Jänner 2014). Jede Funktion sagt für Tage davor nichts (`none`); § 33 Abs 6 lautete schon in der
+gelten seit 27. Februar 2026 (§ 46a Abs 5); die Vorfassung des § 35 mit drei Jahren galt vom 1. Jänner 2014 bis 26. Februar
+2026 (LGBl. Nr. 87/2013). Jede Funktion sagt für Tage davor nichts (`none`); § 33 Abs 6 lautete schon in der
 Stammfassung gleich.
 
 ## Rechnung (Lesarten)
@@ -93,13 +93,13 @@ Zum **Vorgängergesetz 1992** (nicht zur geltenden Fassung ergangen):
 
 * **Von drei auf sieben Jahre (`pruefintervall_verlaengert`):** Seit 27. Februar 2026 muss eine Bestattungsanlage nur mehr
   längstens alle sieben statt alle drei Jahre geprüft werden.
-* **Aufbahrungshalle ohne Genehmigungsfiktion (`halle_seit_2026_keine_fiktion`):** Für die Aufbahrungshalle gibt es seit
-  27. Februar 2026 kein Genehmigungsverfahren mehr, nur die Anzeige (§ 40 Abs 4).
+* **Aufbahrungshalle ohne Genehmigungsfiktion (`halle_seit_2026_keine_fiktion`):** Für die Aufbahrungshalle gibt es nach § 40 Abs 4 seit
+  27. Februar 2026 kein Genehmigungsverfahren mehr, nur die Anzeige.
 
 ## Nicht modelliert
 
 * § 21 Abs 2, 4 und 5 (Totenbeschauschein vor der Beerdigung, Auflassung und Anzeige privater Begräbnisstätten), § 22
-  (Feuerbestattung), § 24 Abs 2 und 4, § 26 bis § 28 (Überführungsverfahren), § 31 (Überführung enterdigter Leichen).
+  (Feuerbestattung), § 24 Abs 1 Satz 1 und 2 (Material, Kennzeichnung), Abs 3 im Übrigen (Auflagen) und Abs 4, § 26 bis § 28 (Überführungsverfahren), § 31 (Überführung enterdigter Leichen).
 * § 32 Abs 1 und 3, § 33 Abs 1 bis 5 (Bewilligungsverfahren), § 34 (Enteignung), § 35 Abs 2 und 3 (Sperre), § 36 und § 37
   (Friedhofsordnung), § 38 Abs 1 und 2, § 39, § 40, § 41 Abs 3 bis 5 im Übrigen.
 * Ein Benützungsrecht an Gräbern mit fester Dauer regelt das StLBG nicht selbst; es verweist auf die Friedhofsordnung (§ 36 Abs 3).
@@ -159,9 +159,10 @@ Aschenreste von Leichenteilen oder abgetrennten Körperteilen (Abs 2). -/
 def vermischenZulaessig (stichtag : Datum) (sammelbestattung vergrabenOderVerstreuen nurLeichenteile : Bool) : Option Bool :=
   ab inKraft stichtag (sammelbestattung || vergrabenOderVerstreuen || nurLeichenteile)
 
-/-- § 24 Abs 5: Vergraben oder Verstreuen der Asche nur in dafür genehmigten Bestattungsanlagen. -/
-def vergrabenVerstreuenZulaessig (stichtag : Datum) (genehmigteAnlage : Bool) : Option Bool :=
-  ab inKraft stichtag genehmigteAnlage
+/-- § 24 Abs 5: Vergraben oder Verstreuen der Asche ‚nur in‘ dafür genehmigten Bestattungsanlagen. Ohne Anlage verboten; in
+der Anlage ist nur diese Voraussetzung erfüllt (`offen`). -/
+def vergrabenVerstreuenZulaessig (stichtag : Datum) (genehmigteAnlage : Bool) : Option Wertung :=
+  ab inKraft stichtag (if genehmigteAnlage then .offen else .nein)
 
 /-- Ergebnis eines Antrags, die Urne außerhalb von Friedhof, Urnenhain oder Urnenhalle beizusetzen oder zu verwahren. -/
 inductive Urnenantrag where
@@ -217,9 +218,9 @@ def gemeindeMussFriedhof (stichtag : Datum) (anderweitigAusreichend : Wertung) :
   ab inKraft stichtag (Wertung.nicht anderweitigAusreichend)
 
 /-- § 33 Abs 6: Gilt die Weiterführung durch den neuen Rechtsträger als genehmigt? `andersBescheid`: die Behörde hat binnen drei
-Monaten ab der Anzeige einen anderslautenden Bescheid erlassen. -/
+Monaten ab der Anzeige einen anderslautenden Bescheid erlassen. Anzeigen vor dem Inkrafttreten: `none`. -/
 def uebertragungGenehmigt (stichtag anzeige : Datum) (andersBescheid : Bool) : Option Wertung :=
-  ab inKraft stichtag
+  ab inKraft anzeige
     (if andersBescheid then .nein else nachFristende (anzeige.plusMonate 3) stichtag)
 
 /-! ## § 35: Überprüfung -/
@@ -235,9 +236,9 @@ def pruefungRechtzeitig (letzte naechste : Datum) : Option Wertung :=
 /-! ## § 38 Abs 3 und § 41: Aufbewahrung und Genehmigungsfiktion -/
 
 /-- § 38 Abs 3: Endet die Verwahrungspflicht des Rechtsträgers am Tag `stichtag`? `uebergeben`: der Bezirksverwaltungsbehörde
-übergeben. -/
+übergeben (die Auflassung ist erfolgt). Auflassungen vor dem Inkrafttreten: `none`. -/
 def verwahrungEndet (stichtag auflassung : Datum) (uebergeben : Bool) : Option Wertung :=
-  ab inKraft stichtag (if uebergeben then .ja else nachFristende (auflassung.plusJahre 30) stichtag)
+  ab inKraft auflassung (if uebergeben then .ja else nachFristende (auflassung.plusJahre 30) stichtag)
 
 /-- Die Verfahren, für die § 41 gilt (oder galt). -/
 inductive Verfahren where
@@ -297,7 +298,7 @@ example : privatstaette ⟨2026, 3, 1⟩ .ja .ja .ja .ja .ja = some .moeglich �
     vermischenZulaessig ⟨2026, 3, 1⟩ true false false = some true ∧
     vermischenZulaessig ⟨2026, 3, 1⟩ false true false = some true ∧
     vermischenZulaessig ⟨2026, 3, 1⟩ false false true = some true ∧
-    vergrabenVerstreuenZulaessig ⟨2026, 3, 1⟩ false = some false ∧ vergrabenVerstreuenZulaessig ⟨2026, 3, 1⟩ true = some true ∧
+    vergrabenVerstreuenZulaessig ⟨2026, 3, 1⟩ false = some .nein ∧ vergrabenVerstreuenZulaessig ⟨2026, 3, 1⟩ true = some .offen ∧
     urneAusserhalb ⟨2026, 3, 1⟩ .ja .ja .ja = some .zuErteilen ∧
     urneAusserhalb ⟨2026, 3, 1⟩ .ja .nein .ja = some .keinAnspruch ∧
     urneAusserhalb ⟨2026, 3, 1⟩ .ja .ja .nein = some .keinAnspruch ∧

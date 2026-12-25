@@ -53,7 +53,7 @@ Zitate:
 § 21 Abs 4 StudHG setzt die Fassung der BGBl. I Nr. 15/2019 mit dem 1. September 2019 in Kraft und enthält für sie keine
 Übergangsbestimmung (die Übergangsregel des § 21 Abs 3 Satz 2 betrifft die Novelle 1999). Die Funktionen mit `…Am` geben für
 frühere Stichtage `none` bzw. `offen`: § 13 lautete bis 31. 8. 2019 (`NOR12121598`) anders (Heimträger statt
-Studentenheimbetreiber, kein eigener Absatz für gemeinnützige Heime und keine Rücklagen), und die heutige § 14 gab es so nicht
+Studentenheimbetreiber, kein eigener Absatz für gemeinnützige Heime und keine Rücklagen), und den heutigen § 14 gab es so nicht
 (§ 14 alt, `NOR12121599`, regelte das Heimstatut). Der Stichtag ist der Tag der jeweiligen Handlung oder Vereinbarung. Ob die
 heutige Fassung auf davor geschlossene Verträge für spätere Handlungen anzuwenden ist, sagt das Gesetz nicht; das Modell
 beurteilt nach dem Tag der Handlung (Lesart).
@@ -70,6 +70,7 @@ Endreinigungspauschale und entscheidet über § 14 nichts.
 
 ## Lesarten
 
+* **Kirchliche Betreiber (§ 20):** Die Funktionen zu §§ 9 bis 11 setzen voraus, dass § 20 nicht eingreift.
 * **Kostendeckung (§ 13 Abs 2):** Ob ein Entgelt dem Grundsatz entspricht, ist eine Wertung; eine Formel nennt das Gesetz nicht.
 * **Zuwendungen ohne Widmung (Abs 2 Satz 3):** Das Gesetz ordnet das Einrechnen nur für gewidmete an; für ungewidmete sagt es
   nichts, das Ergebnis ist `offen`.
@@ -85,11 +86,11 @@ Endreinigungspauschale und entscheidet über § 14 nichts.
 
 ## Befunde
 
-* Was zurückzuzahlen ist und was zur Tilgung dient, ergibt zusammen Kaution und zustehende Zinsen (`rueckzahlung_erhaltung`).
-* Eine Heimstatut-Klausel bindet die Zinsen nur mit Heimvertretung (`zinsen_ohne_heimvertretung`); Mehrforderungen machen die
+* Was zurückzuzahlen ist und was zur Tilgung dient, ergibt zusammen Kaution und zustehende Zinsen (`rueckzahlung_erhaltung`, ausgewiesen).
+* Eine Heimstatut-Klausel bindet die Zinsen nur mit Heimvertretung (`zinsen_ohne_heimvertretung`, ausgewiesen); Mehrforderungen machen die
   Rückzahlung nie negativ.
 * Eine Erhöhung aus anderem Grund als Tarif, Steuer oder Gebühr ist im laufenden Studienjahr nie vereinbar, auch wenn sie
-  klein ist (`erhoehung_anderer_grund`).
+  klein ist (`erhoehung_anderer_grund`, ausgewiesen).
 
 ## Nicht modelliert
 
@@ -105,7 +106,7 @@ Endreinigungspauschale und entscheidet über § 14 nichts.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 10, 13, 14 Abs 2 und 3 StudHG, § 16b MRG | `rueckzahlung_erhaltung`, `zinsen_ohne_heimvertretung`, `erhoehung_anderer_grund`
+-- Modultabelle: §§ 10, 13, 14 Abs 2 und 3 StudHG, § 16b MRG | `rueckzahlung_erhaltung` (ausgewiesen), `zinsen_ohne_heimvertretung` (ausgewiesen), `erhoehung_anderer_grund` (ausgewiesen)
 
 namespace AustrianLawLean.StudHG.Entgelt
 
@@ -125,7 +126,7 @@ theorem angaben_ohne_zusatz (a b : Bool) : angabenErfuellt a false b = a := by
   cases a <;> cases b <;> rfl
 
 /-- Beide Seiten: Zusatzleistungen ohne Preise verletzen die Pflicht, mit Preisen nicht. -/
-theorem angaben_beispiele :
+theorem angaben_beispiele_studhg :
     angabenErfuellt true true true = true ∧ angabenErfuellt true true false = false ∧
     angabenErfuellt false false false = false := by decide
 
@@ -205,12 +206,12 @@ inductive Erhoehungsgrund where
 /-- § 13 Abs 3 Satz 2: Wirkt eine Erhöhung des Entgelts während des Studienjahres, weil sie vereinbart ist und so vereinbart
     werden darf? `mehrbelastung` ist die
     zwischenzeitliche Erhöhung bei dem genannten Posten, soweit sie auf den Heimplatz entfällt (Cent je Zahlungszeitraum). Lesart:
-    „zur Abgeltung“ begrenzt den Betrag. -/
+    „zur Abgeltung“ begrenzt den Betrag. `true` heißt nur: § 13 Abs 3 steht nicht entgegen; § 13 Abs 2 und das Konsumentenschutzrecht sind nicht geprüft. -/
 def erhoehungVereinbar (vereinbart : Bool) (grund : Erhoehungsgrund) (erhoehung mehrbelastung : Nat) : Bool :=
   vereinbart && decide (grund ≠ .anderer) && decide (erhoehung ≤ mehrbelastung)
 
 /-- **Satz (§ 13 Abs 3 Satz 2):** Aus einem anderen Grund ist im laufenden Studienjahr keine Erhöhung vereinbar, gleich wie
-    klein. -/
+    klein. Ausgewiesen. -/
 theorem erhoehung_anderer_grund (v : Bool) (e m : Nat) : erhoehungVereinbar v .anderer e m = false := by
   cases v <;> simp [erhoehungVereinbar]
 
@@ -276,19 +277,19 @@ def zustehendeZinsen (jahre : List Zinsjahr) : Nat :=
 def rueckzahlung (kaution : Nat) (jahre : List Zinsjahr) (berechtigteForderungen : Nat) : Nat :=
   kaution + zustehendeZinsen jahre - berechtigteForderungen
 
-/-- **Satz:** Rückzahlung und getilgter Teil ergeben zusammen Kaution und zustehende Zinsen. -/
+/-- **Satz:** Rückzahlung und getilgter Teil ergeben zusammen Kaution und zustehende Zinsen. Ausgewiesen. -/
 theorem rueckzahlung_erhaltung (k f : Nat) (js : List Zinsjahr) :
     rueckzahlung k js f + min f (k + zustehendeZinsen js) = k + zustehendeZinsen js := by
   unfold rueckzahlung; omega
 
-/-- **Satz:** Ohne Heimvertretung bleiben die Zinsen beim Heimbewohner, gleich was das Heimstatut sagt. -/
+/-- **Satz:** Ohne Heimvertretung bleiben die Zinsen beim Heimbewohner, gleich was das Heimstatut sagt. Ausgewiesen. -/
 theorem zinsen_ohne_heimvertretung (z : Nat) (s : Bool) :
     zustehendeZinsen [⟨z, false, s⟩] = z := by
   cases s <;> simp [zustehendeZinsen, zinsenAnHeimvertretung]
 
 /-- Beispiel: Kaution 700 €, Zinsen 2025 (mit Klausel und Heimvertretung) 14 € und 2026 (ohne Klausel) 12 €, berechtigte
     Forderung 100 €: zurück gehen 612 €. -/
-theorem rueckzahlung_beispiel :
+theorem rueckzahlung_beispiel_studhg :
     rueckzahlung 70000 [⟨1400, true, true⟩, ⟨1200, true, false⟩] 10000 = 61200 := by decide
 
 /-- § 14 Abs 2 gilt in der heutigen Form erst ab dem 1. 9. 2019; davor `none`. -/
@@ -307,7 +308,7 @@ def klauselUnwirksam (betrifftVorschrift : Bool) (nachteilig : Wertung) : Wertun
   if betrifftVorschrift then nachteilig else .nein
 
 /-- Ausgewiesen: Eine nachteilige Abweichung ist unwirksam, eine nicht einschlägige Klausel erfasst Abs 3 nicht. -/
-theorem klausel_beispiele :
+theorem klausel_beispiele_studhg :
     klauselUnwirksam true .ja = .ja ∧ klauselUnwirksam true .nein = .nein ∧ klauselUnwirksam true .offen = .offen ∧
     klauselUnwirksam false .ja = .nein := by decide
 
@@ -341,7 +342,7 @@ def ueberschussVerwendbar (gemeinnuetzig zweckStudentenheim eigenesHeim mehrereH
   if gemeinnuetzig then some (zweckStudentenheim && (eigenesHeim || mehrereHeime)) else none
 
 /-- Beide Seiten: ein anderes Heim nur bei mehreren Heimen desselben Betreibers. -/
-theorem ueberschuss_beispiele :
+theorem ueberschuss_beispiele_studhg :
     ueberschussVerwendbar true true true false = some true ∧ ueberschussVerwendbar true true false false = some false ∧
     ueberschussVerwendbar true true false true = some true ∧ ueberschussVerwendbar true false true true = some false ∧
     ueberschussVerwendbar false false false false = none := by decide

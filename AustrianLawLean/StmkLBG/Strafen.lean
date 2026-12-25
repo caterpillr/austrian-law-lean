@@ -48,11 +48,11 @@ Vorgängergesetz 1992, keine zu seinen Strafbestimmungen).
 
 ## Befunde
 
-* **Z 8 verweist offenbar auf den falschen Absatz (`ausserhalb_ohne_bewilligung_offen`):** § 43 Abs 1 Z 8 nennt die
+* **Z 8 verweist offenbar auf den falschen Absatz (`ausserhalb_ohne_bewilligung_offen`, ausgewiesen):** § 43 Abs 1 Z 8 nennt die
   Bewilligung „nach § 21 Abs. 4“, § 21 Abs 4 regelt aber die Auflassung; die Beisetzung außerhalb eines Friedhofs
   bewilligt Abs 3. Gleich lautet schon die Stammfassung (`LST40000244`). Ob ein Redaktionsversehen vorliegt, ist nicht
   belegt (Materialien nicht gelesen).
-* **Kein Tatbestand für die Frist (`frist_nicht_im_katalog`):** Die 14-Tage-Frist und der Totenbeschauschein des § 23 stehen
+* **Kein Tatbestand für die Frist (`frist_nicht_im_katalog`, ausgewiesen):** Die 14-Tage-Frist und der Totenbeschauschein des § 23 stehen
   in keiner Ziffer; Verstöße dagegen nennt der Katalog nicht ausdrücklich (Anordnungen nach Z 15 bleiben).
 
 ## Nicht modelliert
@@ -60,7 +60,7 @@ Vorgängergesetz 1992, keine zu seinen Strafbestimmungen).
 * § 43 Abs 2 (Mitteilung an die Landesregierung), Verschulden (§ 5 VStG), Strafbemessung und Verjährung (§ 31 VStG).
 -/
 
--- Modultabelle: § 43 StLBG (Steiermark), § 22 VStG | `ausserhalb_ohne_bewilligung_offen`, `frist_nicht_im_katalog`, `subsidiaer`
+-- Modultabelle: § 43 StLBG (Steiermark), § 22 VStG | `ausserhalb_ohne_bewilligung_offen` (ausgewiesen), `frist_nicht_im_katalog` (ausgewiesen), `subsidiaer` (ausgewiesen)
 
 namespace AustrianLawLean.StmkLBG.Strafen
 
@@ -115,19 +115,19 @@ def folge (tattag : Datum) (t : Tat) (gerichtlich : Bool) : Option Folge :=
 
 /-! ## Sätze und Beispiele -/
 
-/-- § 22 Abs 1 VStG: Gerichtlich Strafbares ist nie eine Übertretung nach § 43. -/
+/-- § 22 Abs 1 VStG: Gerichtlich Strafbares ist nie eine Übertretung nach § 43. Ausgewiesen: folgt aus der Definition. -/
 theorem subsidiaer (d : Datum) (t : Tat) (n w : Nat) : folge d t true ≠ some (.uebertretung n w) := by
   unfold folge
   split
   · split <;> simp
   · simp
 
-/-- Befund: Die Bestattung außerhalb eines Friedhofs ohne die Bewilligung nach § 21 Abs 3 ist `offen` (Z 8 nennt Abs 4). -/
+/-- Befund: Die Bestattung außerhalb eines Friedhofs ohne die Bewilligung nach § 21 Abs 3 ist `offen` (Z 8 nennt Abs 4). Ausgewiesen. -/
 theorem ausserhalb_ohne_bewilligung_offen (d : Datum) (h : Datum.le inKraft d = true) :
     folge d .bestattungAusserhalbOhneBewilligung false = some .offen := by
   simp [folge, h]
 
-/-- Befund: Die Frist des § 23 steht in keiner Ziffer. -/
+/-- Befund: Die Frist des § 23 steht in keiner Ziffer. Ausgewiesen. -/
 theorem frist_nicht_im_katalog (d : Datum) (g : Bool) (h : Datum.le inKraft d = true) :
     folge d .zeitpunktBestattung g = some .nichtImKatalog := by
   simp [folge, h]

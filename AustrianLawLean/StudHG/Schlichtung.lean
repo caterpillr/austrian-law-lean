@@ -75,9 +75,9 @@ Entscheidungstexte (Justiz) nach ‚Studentenheim UND Schlichtung‘ 0 Treffer. 
 ## Befunde
 
 * In Heimen mit Heimvertretung kann der Bewohner den Schlichter nicht sofort anrufen; erst nach gescheiterter Einigung unter
-  Beiziehung der Heimvertretung (`anrufung_mit_heimvertretung`).
+  Beiziehung der Heimvertretung (`anrufung_mit_heimvertretung`, ausgewiesen).
 * Ohne gehörige Fortsetzung oder bei Einleitung nach dem rechnerischen Fristende gibt das Modell keine gehemmte Frist an
-  (`hemmung_nicht_gehoerig`, `hemmung_nach_fristende`); das heißt nicht, dass die Frist nicht gehemmt ist.
+  (`hemmung_nicht_gehoerig`, `hemmung_nach_fristende`, ausgewiesen); das heißt nicht, dass die Frist nicht gehemmt ist.
 
 ## Nicht modelliert
 
@@ -90,7 +90,7 @@ Entscheidungstexte (Justiz) nach ‚Studentenheim UND Schlichtung‘ 0 Treffer. 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 18, 20 StudHG | `anrufung_mit_heimvertretung`, `hemmung_nach_fristende`, `hemmung_spanne`
+-- Modultabelle: §§ 18, 20 StudHG | `hemmung_spanne`, `anrufung_mit_heimvertretung` (ausgewiesen)
 
 namespace AustrianLawLean.StudHG.Schlichtung
 
@@ -128,7 +128,7 @@ theorem funktionsperiode_grenze : funktionsperiodeZulaessig 2 = true ∧ funktio
 def anrufungZulaessig (heimvertretung einigungGescheitertMitVertretung wunsch : Bool) : Bool :=
   if heimvertretung then einigungGescheitertMitVertretung && wunsch else wunsch
 
-/-- **Satz:** Mit Heimvertretung setzt die Anrufung das Scheitern der Einigung voraus. -/
+/-- **Satz:** Mit Heimvertretung setzt die Anrufung das Scheitern der Einigung voraus. Ausgewiesen. -/
 theorem anrufung_mit_heimvertretung (g w : Bool) (h : anrufungZulaessig true g w = true) : g = true := by
   cases g
   · simp [anrufungZulaessig] at h
@@ -168,7 +168,7 @@ def einleitungstag (l : Lage) (einlangen bekanntgabe : Datum) : Option Datum :=
   | .ombudsstelleErsatz => if einlangen = bekanntgabe then some einlangen else none
 
 /-- Die drei Lagen. -/
-theorem einleitung_beispiele :
+theorem einleitung_beispiele_studhg :
     einleitungstag .dauerschlichter ⟨2027, 3, 5⟩ ⟨2027, 3, 1⟩ = some ⟨2027, 3, 5⟩ ∧
     einleitungstag .anlassbezogen ⟨2027, 3, 5⟩ ⟨2027, 3, 1⟩ = some ⟨2027, 3, 1⟩ ∧
     einleitungstag .ombudsstelleErsatz ⟨2027, 3, 5⟩ ⟨2027, 3, 1⟩ = none ∧
@@ -208,7 +208,7 @@ theorem ohne_bestaetigung_nicht_beendet (g : Option Grund) : beendet g false = f
   cases g <;> rfl
 
 /-- Beispiel: Einigung mit Bestätigung beendet, ohne Grund nichts. -/
-theorem beendet_beispiele : beendet (some .einigung) true = true ∧ beendet none true = false := by decide
+theorem beendet_beispiele_studhg : beendet (some .einigung) true = true ∧ beendet none true = false := by decide
 
 /-! ## Hemmung (§ 18 Abs 9) -/
 
@@ -219,17 +219,21 @@ theorem beendet_beispiele : beendet (some .einigung) true = true ∧ beendet non
     das Modell nicht“): Einleitung nach dem rechnerischen Ende oder vor dem Beginn, unmögliche Daten, nicht gehörig
     fortgesetzt oder Beginn vor dem Jahr 2000 (die Tageszählung reicht nicht weiter zurück). -/
 def gehemmtesEnde (k : Fristkalender) (beginn ende einleitung bestaetigung : Datum) (gehoerig : Bool) : Option (Datum × Datum) :=
-  if gehoerig && decide (2000 ≤ beginn.jahr) && Datum.le beginn einleitung && Datum.le einleitung ende && Datum.le einleitung bestaetigung then
+  if beginn.gueltig && ende.gueltig && einleitung.gueltig && bestaetigung.gueltig && gehoerig && decide (2000 ≤ beginn.jahr) && Datum.le beginn einleitung && Datum.le einleitung ende && Datum.le einleitung bestaetigung then
     let roh := Datum.toTag ende + (Datum.toTag bestaetigung - Datum.toTag einleitung)
     some (Datum.ofTag roh, Datum.ofTag (Regel.zivilrecht.ende k (roh + 1)).spaet)
   else none
 
-/-- **Satz:** Liegt die Einleitung nach dem rechnerischen Fristende, gibt das Modell kein gehemmtes Ende an. -/
+/-- **Satz:** Liegt die Einleitung nach dem rechnerischen Fristende, gibt das Modell kein gehemmtes Ende an. Ausgewiesen. -/
 theorem hemmung_nach_fristende (k : Fristkalender) (b e i s : Datum) (g : Bool) (h : Datum.le i e = false) :
     gehemmtesEnde k b e i s g = none := by
   simp [gehemmtesEnde, h]
 
-/-- **Satz:** Ohne gehörige Fortsetzung gibt das Modell kein Ende an. -/
+/-- Ein unmögliches Datum (31. Februar 2027) gibt kein Ergebnis. -/
+theorem hemmung_unmoegliches_datum :
+    gehemmtesEnde {} ⟨2024, 4, 30⟩ ⟨2027, 4, 30⟩ ⟨2027, 2, 31⟩ ⟨2027, 3, 31⟩ true = none := by decide +kernel
+
+/-- **Satz:** Ohne gehörige Fortsetzung gibt das Modell kein Ende an. Ausgewiesen. -/
 theorem hemmung_nicht_gehoerig (k : Fristkalender) (b e i s : Datum) : gehemmtesEnde k b e i s false = none := by
   simp [gehemmtesEnde]
 
@@ -242,7 +246,7 @@ theorem hemmung_spanne :
       = some (⟨2027, 5, 29⟩, ⟨2027, 5, 31⟩) := by decide +kernel
 
 /-- Beide Seiten: am rechnerisch letzten Tag eingelangt gibt es ein Ergebnis, einen Tag später keines. -/
-theorem hemmung_grenze :
+theorem hemmung_grenze_studhg :
     (gehemmtesEnde {} ⟨2024, 4, 30⟩ ⟨2027, 4, 30⟩ ⟨2027, 4, 30⟩ ⟨2027, 4, 30⟩ true).isSome = true ∧
     gehemmtesEnde {} ⟨2024, 4, 30⟩ ⟨2027, 4, 30⟩ ⟨2027, 5, 1⟩ ⟨2027, 5, 1⟩ true = none := by decide +kernel
 

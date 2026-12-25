@@ -78,7 +78,7 @@ Keine Entscheidung zu diesen Bestimmungen gefunden: Abfragen am 25. Dezember 202
 
 ## Befunde
 
-* **Gruft länger als Grab (`dauer_grenzen`):** Die Friedhofsordnung muss für Grüfte mindestens 25, für Gräber mindestens
+* **Gruft länger als Grab (`benuetzungsdauer_grenzen_ktn`):** Die Friedhofsordnung muss für Grüfte mindestens 25, für Gräber mindestens
   zehn Jahre festlegen.
 * **Auflassung einer Sonderanlage nie versagbar (`sonderanlage_nie_versagen`).**
 
@@ -90,7 +90,7 @@ Keine Entscheidung zu diesen Bestimmungen gefunden: Abfragen am 25. Dezember 202
   (Entgelt), § 27a sonst (Enteignungsverfahren).
 -/
 
--- Modultabelle: §§ 8, 20, 24, 25, 26, 26a, 27a K-BStG (Kärnten) | `dauer_grenzen`, `sonderanlage_nie_versagen`, `gemeinschaftsgrab_grenze_ktn`
+-- Modultabelle: §§ 8, 20, 24, 25, 26, 26a, 27a K-BStG (Kärnten) | `benuetzungsdauer_grenzen_ktn`, `sonderanlage_nie_versagen`, `gemeinschaftsgrab_grenze_ktn`
 
 namespace AustrianLawLean.KtnBStG.Grab
 
@@ -261,7 +261,7 @@ def weiterbetriebImRahmen (stichtag : Datum) (monate : Nat) : Option Bool :=
 /-! ## §§ 26a, 8, 27a: Aufbewahrung und Antrag -/
 
 /-- § 26a Abs 5: Ist am Tag `stichtag` die Mindestzeit um, für die der Rechtsträger Verzeichnis und Plan nach der Auflassung am Tag
-`auflassung` verwahren muss? `uebergeben`: der Gemeinde zur Verwahrung übergeben; dann trifft ihn die Pflicht nicht mehr. -/
+`auflassung` verwahren muss? `uebergeben`: nach der Auflassung der Gemeinde zur Verwahrung übergeben; dann trifft ihn die Pflicht nicht mehr. -/
 def verwahrungEndet (stichtag auflassung : Datum) (uebergeben : Bool) : Option Wertung :=
   ab inKraft26a stichtag
     (if uebergeben then .ja else nachFristende (auflassung.plusJahre 30) stichtag)
@@ -295,7 +295,7 @@ example : exhumierung ⟨2026, 12, 25⟩ false .ja .umbettung .ja = some .moegli
     exhumierung ⟨1971, 12, 31⟩ false .ja .umbettung .ja = none := by decide
 
 /-- § 26 Abs 4: Grab zehn Jahre, Gruft 25 Jahre, jeweils an der Grenze. -/
-theorem dauer_grenzen :
+theorem benuetzungsdauer_grenzen_ktn :
     dauerZulaessig ⟨2026, 12, 25⟩ .grab 9 = some false ∧ dauerZulaessig ⟨2026, 12, 25⟩ .grab 10 = some true ∧
     dauerZulaessig ⟨2026, 12, 25⟩ .gruft 24 = some false ∧ dauerZulaessig ⟨2026, 12, 25⟩ .gruft 25 = some true := by decide
 
