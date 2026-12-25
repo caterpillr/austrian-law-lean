@@ -186,10 +186,10 @@ inductive Geschaedigter227 where
   | glaeubiger
   deriving DecidableEq, Repr
 
-/-- **§ 227 Abs 1:** Die Organe schulden den Schaden der Gesellschaft, ihrer Aktionäre und Gläubiger, wenn sie nicht beweisen, ihre Sorgfaltspflicht beobachtet zu haben (Wertung). Ein Beschluss der Hauptversammlung ist keine Befreiung (§ 84 Abs 4 Satz 1 gilt nicht) und darum keine Eingabe. Gehören alle Aktien der übernehmenden Gesellschaft, haften sie nach § 232 Abs 1 Satz 2 nicht gegenüber der Gesellschaft und ihrem Aktionär (`Vereinfacht231.haftung232`, ab 1. August 2011; davor in diesem Fall `none`).
+/-- **§ 227 Abs 1:** Die Organe schulden den Schaden der Gesellschaft, ihrer Aktionäre und Gläubiger, wenn sie nicht beweisen, ihre Sorgfaltspflicht beobachtet zu haben (Wertung). Ein Beschluss der Hauptversammlung ist keine Befreiung (§ 84 Abs 4 Satz 1 gilt nicht) und darum keine Eingabe. Gehören alle Aktien der übernehmenden Gesellschaft, haften sie nach § 232 Abs 1 Satz 2 nicht gegenüber der Gesellschaft und ihrem Aktionär (`Vereinfacht231.haftung232`). Ob § 232 gilt, hängt nach § 262 Abs 24 am Tag `bereitstellung` (Unterlagen bereitgestellt oder Verzicht wirksam); vor dem 1. August 2011 in diesem Fall `none`.
     * @key 10002070/p227/abs1/satz1
     * @key 10002070/p227/abs1/satz2 -/
-def ersatz227 (tag : Datum) (organ : Organ227) (geschaedigt : Geschaedigter227) (alleAktien : Bool) (sorgfaltBewiesen : Wertung)
+def ersatz227 (tag bereitstellung : Datum) (organ : Organ227) (geschaedigt : Geschaedigter227) (alleAktien : Bool) (sorgfaltBewiesen : Wertung)
     (schadenCent : Nat) : Option Ersatz227 :=
   let grund : Ersatz227 := match organ with
     | .anderer => .nichtErfasst
@@ -202,7 +202,7 @@ def ersatz227 (tag : Datum) (organ : Organ227) (geschaedigt : Geschaedigter227) 
     | .aktionaer => .aktionaer
     | .glaeubiger => .andere
   if organ ≠ .anderer ∧ alleAktien ∧ gegenueber ≠ .andere then
-    (haftung232 tag alleAktien gegenueber).map (fun h => if h = .ausgeschlossen then .keineHaftung else grund)
+    (haftung232 bereitstellung alleAktien gegenueber).map (fun h => if h = .ausgeschlossen then .keineHaftung else grund)
   else seitTag fassung227 tag grund
 
 /-- **§ 227 Abs 2:** Für diese und weitere Ansprüche gilt die übertragende Gesellschaft als fortbestehend; insoweit vereinigen sich Forderungen und Schulden nicht.
@@ -380,17 +380,18 @@ theorem sicherheit_226 :
 
 /-- **§ 227 Abs 1 und 2:** Wer den Sorgfaltsbeweis nicht führt, schuldet den Schaden. Gehört alles der übernehmenden Gesellschaft, entfällt die Haftung gegenüber der Gesellschaft und ihrem Aktionär, nicht gegenüber Gläubigern. Die übertragende Gesellschaft besteht für diese Ansprüche fort. -/
 theorem haftung_227 :
-    ersatz227 ⟨2026, 12, 25⟩ .vorstand .gesellschaft false .nein 500 = some (.schuldet 500) ∧
-    ersatz227 ⟨2026, 12, 25⟩ .aufsichtsrat .glaeubiger false .ja 500 = some .befreit ∧
-    ersatz227 ⟨2026, 12, 25⟩ .vorstand .aktionaer false .offen 500 = some .offen ∧
-    ersatz227 ⟨2026, 12, 25⟩ .anderer .gesellschaft false .nein 500 = some .nichtErfasst ∧
-    ersatz227 ⟨2026, 12, 25⟩ .anderer .gesellschaft true .nein 500 = some .nichtErfasst ∧
-    ersatz227 ⟨2026, 12, 25⟩ .vorstand .gesellschaft true .nein 500 = some .keineHaftung ∧
-    ersatz227 ⟨2026, 12, 25⟩ .aufsichtsrat .aktionaer true .nein 500 = some .keineHaftung ∧
-    ersatz227 ⟨2026, 12, 25⟩ .vorstand .glaeubiger true .nein 500 = some (.schuldet 500) ∧
-    ersatz227 ⟨2011, 7, 31⟩ .vorstand .gesellschaft true .nein 500 = none ∧
-    ersatz227 ⟨2011, 7, 31⟩ .vorstand .gesellschaft false .nein 500 = some (.schuldet 500) ∧
-    ersatz227 ⟨1996, 6, 30⟩ .vorstand .gesellschaft false .nein 500 = none ∧
+    ersatz227 ⟨2026, 12, 25⟩ ⟨2026, 12, 25⟩ .vorstand .gesellschaft false .nein 500 = some (.schuldet 500) ∧
+    ersatz227 ⟨2026, 12, 25⟩ ⟨2026, 12, 25⟩ .aufsichtsrat .glaeubiger false .ja 500 = some .befreit ∧
+    ersatz227 ⟨2026, 12, 25⟩ ⟨2026, 12, 25⟩ .vorstand .aktionaer false .offen 500 = some .offen ∧
+    ersatz227 ⟨2026, 12, 25⟩ ⟨2026, 12, 25⟩ .anderer .gesellschaft false .nein 500 = some .nichtErfasst ∧
+    ersatz227 ⟨2026, 12, 25⟩ ⟨2026, 12, 25⟩ .anderer .gesellschaft true .nein 500 = some .nichtErfasst ∧
+    ersatz227 ⟨2026, 12, 25⟩ ⟨2026, 12, 25⟩ .vorstand .gesellschaft true .nein 500 = some .keineHaftung ∧
+    ersatz227 ⟨2026, 12, 25⟩ ⟨2026, 12, 25⟩ .aufsichtsrat .aktionaer true .nein 500 = some .keineHaftung ∧
+    ersatz227 ⟨2026, 12, 25⟩ ⟨2026, 12, 25⟩ .vorstand .glaeubiger true .nein 500 = some (.schuldet 500) ∧
+    ersatz227 ⟨2011, 7, 31⟩ ⟨2011, 7, 31⟩ .vorstand .gesellschaft true .nein 500 = none ∧
+    ersatz227 ⟨2012, 1, 10⟩ ⟨2011, 7, 31⟩ .vorstand .gesellschaft true .nein 500 = none ∧
+    ersatz227 ⟨2011, 7, 31⟩ ⟨2011, 7, 31⟩ .vorstand .gesellschaft false .nein 500 = some (.schuldet 500) ∧
+    ersatz227 ⟨1996, 6, 30⟩ ⟨1996, 6, 30⟩ .vorstand .gesellschaft false .nein 500 = none ∧
     vereinigung227 ⟨2026, 12, 25⟩ true = some .ausgeschlossen ∧
     vereinigung227 ⟨2026, 12, 25⟩ false = some .nichtGeregelt := by decide
 
@@ -469,7 +470,7 @@ theorem geltung_226 :
     (sicherheit226 (argKalender .offen) (kt 2022 12 1) none (kt 2022 12 30) false .ja .nein).isSome = true ∧
     (hinweisInVeroeffentlichung226 ⟨2010, 7, 31⟩ true).isNone = true ∧ (hinweisInVeroeffentlichung226 ⟨2010, 8, 1⟩ true).isSome = true ∧
     (sonderrechteGewahrt226 ⟨2010, 8, 1⟩ .ja .ja .ja).isSome = true ∧
-    (ersatz227 ⟨1996, 6, 30⟩ .vorstand .gesellschaft false .ja 1).isNone = true ∧ (ersatz227 ⟨1996, 7, 1⟩ .vorstand .gesellschaft false .ja 1).isSome = true ∧
+    (ersatz227 ⟨1996, 6, 30⟩ ⟨1996, 6, 30⟩ .vorstand .gesellschaft false .ja 1).isNone = true ∧ (ersatz227 ⟨1996, 7, 1⟩ ⟨1996, 7, 1⟩ .vorstand .gesellschaft false .ja 1).isSome = true ∧
     (vereinigung227 ⟨1996, 6, 30⟩ true).isNone = true ∧ (vereinigung227 ⟨1996, 7, 1⟩ true).isSome = true ∧
     (rechtzeitig227 (argKalender .offen) ⟨1996, 7, 1⟩ ⟨2001, 7, 1⟩ .nein).isSome = true ∧
     (klagegegner230 ⟨1996, 6, 30⟩ true).isNone = true ∧ (klagegegner230 ⟨1996, 7, 1⟩ true).isSome = true ∧

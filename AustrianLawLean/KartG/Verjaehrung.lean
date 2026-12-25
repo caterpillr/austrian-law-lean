@@ -60,6 +60,7 @@ Abgefragt: `ris.py judikatur "KartG 2005 §33" --gericht Justiz --text` (ein Rec
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20004174/p33/abs2/satz2, 20004174/p33/abs2/satz3: Beginn und Ende der Hemmung und für wen sie gilt; die gehemmten Tage sind Eingabe.
 * Die Zurechnung der Unterbrechung auf alle Beteiligten (Abs 1: es genügt die Bekanntgabe an einen), die Verjährung von Zwangsgeldern und Strafen der Bundeswettbewerbsbehörde (WettbG § 11a),
   die Verjährung der Vollstreckung der Geldbuße, Beginn und Ende der Hemmung im Einzelnen, Verschiebung eines Fristendes auf einen Werktag.
 
@@ -73,16 +74,16 @@ namespace AustrianLawLean.KartG.Verjaehrung
 open AustrianLawLean.AVG.Fristen
 
 /-- § 33 Abs 1 KartG: Das Ende der fünfjährigen Frist ohne Hemmung, wenn sie am Tag `beginn` beginnt und die Unterbrechungen `us` (aufsteigend) eintreten: Jede Unterbrechung innerhalb der laufenden
-    Frist lässt die Frist neu beginnen. -/
-def fristEnde5 (beginn : Tag) : List Tag → Tag
+    Frist lässt die Frist neu beginnen.
+    * @key 20004174/p33/abs1/satz1, 20004174/p33/abs1/satz2, 20004174/p33/abs1/satz3 -/def fristEnde5 (beginn : Tag) : List Tag → Tag
   | [] => (plusJahre (Datum.ofTag beginn) 5).toTag
   | u :: us =>
     if u ≤ (plusJahre (Datum.ofTag beginn) 5).toTag then fristEnde5 u us
     else (plusJahre (Datum.ofTag beginn) 5).toTag
 
 /-- § 33 Abs 1 und 2 KartG: Das Ende der Verjährungsfrist: das Ende der Fünfjahresfrist (mit Unterbrechungen), verlängert um die Tage, die nicht eingerechnet werden (Gerichtsverfahren)
-    oder die gehemmt sind (Abs 2), höchstens aber der Tag zehn Jahre nach Beendigung der Rechtsverletzung. -/
-def verjaehrungsEnde (ende : Tag) (unterbrechungen : List Tag) (nichtEingerechnetTage : Nat) : Tag :=
+    oder die gehemmt sind (Abs 2), höchstens aber der Tag zehn Jahre nach Beendigung der Rechtsverletzung.
+    * @key 20004174/p33/abs1/satz3, 20004174/p33/abs1/satz4, 20004174/p33/abs2/satz1, 20004174/p33/abs2/satz4 -/def verjaehrungsEnde (ende : Tag) (unterbrechungen : List Tag) (nichtEingerechnetTage : Nat) : Tag :=
   min (fristEnde5 ende unterbrechungen + nichtEingerechnetTage) (plusJahre (Datum.ofTag ende) 10).toTag
 
 /-- Gegenlesart zu § 33 Abs 1 letzter Satz: Die Dauer eines Gerichtsverfahrens (`gerichtTage`) schiebt auch die absolute Zehnjahresgrenze hinaus (so die Materialien zum Ministerialentwurf 230/ME XXV. GP
@@ -99,8 +100,8 @@ inductive Antrag where
   | verjaehrt
   deriving DecidableEq, Repr
 
-/-- § 33 Abs 1 KartG: Der Antrag am Tag antragAm ist rechtzeitig, wenn er nicht nach dem Ende der Verjährungsfrist gestellt wird. -/
-def pruefe (ende : Tag) (unterbrechungen : List Tag) (nichtEingerechnetTage : Nat) (antragAm : Tag) : Antrag :=
+/-- § 33 Abs 1 KartG: Der Antrag am Tag antragAm ist rechtzeitig, wenn er nicht nach dem Ende der Verjährungsfrist gestellt wird.
+    * @key 20004174/p33/abs1/satz1 -/def pruefe (ende : Tag) (unterbrechungen : List Tag) (nichtEingerechnetTage : Nat) (antragAm : Tag) : Antrag :=
   if antragAm ≤ verjaehrungsEnde ende unterbrechungen nichtEingerechnetTage then .rechtzeitig else .verjaehrt
 
 /-- Die absolute Grenze: Ein Antrag nach Ablauf von zehn Jahren seit der Beendigung der Rechtsverletzung ist immer verjährt, was auch unterbrochen oder gehemmt wurde

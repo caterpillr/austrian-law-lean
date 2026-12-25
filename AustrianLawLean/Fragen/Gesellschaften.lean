@@ -2,6 +2,7 @@ import AustrianLawLean.ABGB.Gesellschaft
 import AustrianLawLean.UGB.Personengesellschaften
 import AustrianLawLean.VerG.Organe
 import AustrianLawLean.AktG.Aktienbuch61
+import AustrianLawLean.AktG.Zwangsstrafen258
 import AustrianLawLean.AktG.Anfechtung195
 import AustrianLawLean.AktG.Ersatzansprueche134
 import AustrianLawLean.AktG.Kapitalerhoehung149
@@ -18,6 +19,8 @@ import AustrianLawLean.AktG.Aktionaersantraege
 import AustrianLawLean.AktG.AblaufStimmrecht
 import AustrianLawLean.AktG.Nachgruendung45
 import AustrianLawLean.AktG.Stimmrecht
+import AustrianLawLean.AktG.EuroUmstellung
+import AustrianLawLean.AktG.Inhaberaktien
 import AustrianLawLean.AktG.Fortsetzung215
 import AustrianLawLean.AktG.UmwandlungGmbH239
 import AustrianLawLean.AktG.VerschmelzungEintragung223
@@ -433,6 +436,35 @@ theorem frage_klage_gegen_vorstand_ag134 :
     haftungGegenueberBeklagtem135 ⟨2027, 6, 1⟩ .ja .nein .ja = some .besteht ∧
     haftungGegenueberBeklagtem135 ⟨2027, 6, 1⟩ .ja .nein .nein = some .nichtGeregelt := by
   decide +kernel
+
+open UGB.UebergangSchillingKapital ZPO.UebergangRegel AktG.Inhaberaktien in
+/-- **Frage:** Die Aktien Ihrer Firma lauten noch auf Schilling. Darf das so bleiben, und gilt Ihr altes Papier noch?
+    **Antwort:** Ja, die Aktien dürfen auf Schilling bleiben, wenn die Aktiengesellschaft vor 1999 eingetragen oder angemeldet war, manchmal auch
+    später. Ein altes Inhaberpapier kann trotzdem seit Oktober 2014 ungültig sein. Ihren Anteil verlieren Sie dadurch nicht: Er läuft als Aktie auf
+    Ihren Namen weiter. Will die Firma ihr Kapital erhöhen oder senken, muss spätestens dann ihre Satzung, also ihr Regelwerk, an das neue Recht
+    angepasst sein (Art. 10 §§ 3 und 4, § 262 Abs 28 und 33 AktG). -/
+theorem frage_aktien_in_schilling_ag_a10 :
+    fall (.ag true) (kt 1998 12 31) none = some .p3 ∧ schilling .p3 = .besteht ∧
+    fall (.ag true) (kt 1999 1 1) (some (kt 2001 12 31)) = some .p4 ∧ schilling .p4 = .besteht ∧
+    urkundeKraftlos262 ⟨2026, 12, 25⟩ .ja = some .besteht ∧
+    giltAlsNamensaktie262 ⟨2026, 12, 25⟩ false true .nein = some .besteht ∧
+    eintragung .p3 .kapitalbeschluss (kt 2026 12 25) .nein = .ausgeschlossen := by
+  decide +kernel
+
+open AktG.Zwangsstrafen258 in
+/-- **Frage:** Der Vorstand Ihrer AG legt dem Aufsichtsrat den Jahresabschluss nicht vor. Kann das Gericht ihn dazu zwingen?
+    **Antwort:** Ja. Das Firmenbuchgericht hält die Vorstandsmitglieder mit Geldstrafen dazu an (§ 258 AktG). Jede Strafe beträgt höchstens
+    3 600 Euro, ab der dritten bei größeren Gesellschaften mehr. Es braucht aber ein Verschulden, wobei leichte Fahrlässigkeit genügt. Wer die
+    Pflicht gar nicht erfüllen kann, wird nicht bestraft. -/
+theorem frage_zwangsstrafe_vorstand :
+    anzuhalten258 ⟨2026, 3, 1⟩ false .vorstandsmitglied .p96Abs1 = some .besteht ∧
+    betrag258 ⟨2026, 3, 1⟩ false .vorstandsmitglied .p96Abs1 .ja .ja .klein 1 360000 = some .besteht ∧
+    betrag258 ⟨2026, 3, 1⟩ false .vorstandsmitglied .p96Abs1 .ja .ja .klein 1 360001 = some .ausgeschlossen ∧
+    betrag258 ⟨2026, 3, 1⟩ false .vorstandsmitglied .p96Abs1 .ja .ja .gross 3 2160000 = some .besteht ∧
+    betrag258 ⟨2026, 3, 1⟩ false .vorstandsmitglied .p96Abs1 .ja .ja .gross 2 360001 = some .ausgeschlossen ∧
+    betrag258 ⟨2026, 3, 1⟩ false .vorstandsmitglied .p96Abs1 .nein .ja .klein 1 100 = some .ausgeschlossen ∧
+    betrag258 ⟨2026, 3, 1⟩ false .vorstandsmitglied .p96Abs1 .ja .nein .klein 1 100 = some .ausgeschlossen := by
+  decide
 
 open AktG.UmwandlungGmbH239 (anspruch244) in
 open AktG.VerschmelzungGmbH234a (annahmefrist234b) in

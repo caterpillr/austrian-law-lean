@@ -99,7 +99,9 @@ open AustrianLawLean.GmbHG.Pflichten21 (kenntnisSaemtlicher24 erloeschensfrist24
 def beginn79 : Datum := ⟨2015, 7, 20⟩
 
 /-- **§ 262 Abs 34:** § 79 in der Fassung 2015 ist nur auf Geschäftsjahre anzuwenden, die nach dem 31. Dezember 2015 beginnen; davor gilt die alte
-    Fassung, die das Modul nicht kennt (`none`). -/
+    Fassung, die das Modul nicht kennt (`none`).
+    * @key p262/abs34/satz1
+    * @key p262/abs34/satz2 -/
 def gilt79 {α : Type} (tag gjBeginn : Datum) (x : α) : Option α :=
   if Datum.lt ⟨2015, 12, 31⟩ gjBeginn then giltAb beginn79 tag x else none
 

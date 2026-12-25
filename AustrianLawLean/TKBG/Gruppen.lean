@@ -64,10 +64,11 @@ Integration gibt es diese Teilgrenze nicht; dort ist nur die Grundregel geprüft
 
 ## Nicht modelliert
 
-* Abs 2: Teilung von Kinderbetreuungsplätzen (in Kindergartengruppen nur nach 11.30 Uhr; in Hortgruppen höchstens 40 angemeldete Kinder).
+* Waldkindergartengruppen haben eigene Höchstzahlen (§ 21a Abs 4: 16, mit dritter Betreuungsperson 20); die Grenzen dieses
+  Moduls gelten für sie nicht.
+* Abs 2 und Abs 4 bis 7 (Teilung von Plätzen, Überschreitung mit Anzeige und Fiktion, Kleingruppen): in
+  `TKBG.GruppenAusnahmen`.
 * Abs 3: gleich große Gruppen (keine Zahlenregel).
-* Abs 4 bis 6: vorübergehende Überschreitung um ein bis zwei Kinder, Anzeige und Genehmigung mit Fristen.
-* Abs 7: Kleinkinderkrippengruppen mit fünf bis sieben Kindern und Kleinkindergarten- oder Kleinhortgruppen mit fünf bis neun Kindern auf Genehmigung der Landesregierung.
 * §§ 18 ff.: Einzelheiten der Integration (Stützstunden), nicht untersucht.
 
 Keine Rechtsauskunft. Siehe README.
@@ -121,7 +122,7 @@ def krippeObergrenze (unterNeunMonaten unterEineinhalbJahren : Nat) (stuetzstund
 
 /-- § 10 Abs 1 lit a: Krippengruppe, erster zulässiger Wert 8, letzter zulässiger 12, letzter nach der Grundregel nicht
 zulässiger Wert 7, erster nicht zulässiger 13. Abs 7 erlaubt mit Genehmigung Kleinkinderkrippengruppen mit fünf bis sieben
-Kindern; ob 7 zulässig ist, hängt davon ab (nicht modelliert). -/
+Kindern; ob 7 zulässig ist, hängt davon ab (`TKBG.GruppenAusnahmen`). -/
 theorem krippe_grenzen :
     grundregelZulaessig .krippe 7 = false ∧ grundregelZulaessig .krippe 8 = true ∧
       grundregelZulaessig .krippe 12 = true ∧ grundregelZulaessig .krippe 13 = false := by
@@ -129,14 +130,14 @@ theorem krippe_grenzen :
 
 /-- § 10 Abs 1 lit b: Kindergartengruppe, 10 und 20 zulässig, 9 und 21 nach der Grundregel nicht. Beispiel: eine Gruppe mit
 21 Kindern ist nach der Grundregel nicht zulässig; Abs 4 bis 6 (vorübergehende Überschreitung, Anzeige) und für 9 Kinder
-Abs 7 (Kleinkindergartengruppen mit fünf bis neun Kindern auf Genehmigung) können das ändern, sie sind nicht modelliert. -/
+Abs 7 (Kleinkindergartengruppen mit fünf bis neun Kindern auf Genehmigung) können das ändern (`TKBG.GruppenAusnahmen`). -/
 theorem kindergarten_grenzen :
     grundregelZulaessig .kindergarten 9 = false ∧ grundregelZulaessig .kindergarten 10 = true ∧
       grundregelZulaessig .kindergarten 20 = true ∧ grundregelZulaessig .kindergarten 21 = false := by
   decide
 
 /-- § 10 Abs 1 lit b: Hortgruppe, dieselben Grenzen 10 und 20 wie die Kindergartengruppe (nach der Grundregel; Ausnahmen
-nach Abs 4 bis 7 sind nicht modelliert). -/
+nach Abs 4 bis 7 stehen in `TKBG.GruppenAusnahmen`). -/
 theorem hort_grenzen :
     grundregelZulaessig .hort 9 = false ∧ grundregelZulaessig .hort 10 = true ∧
       grundregelZulaessig .hort 20 = true ∧ grundregelZulaessig .hort 21 = false := by
