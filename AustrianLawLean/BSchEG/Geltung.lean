@@ -73,6 +73,9 @@ Abfrage `ris.py judikatur "BArbSchlwEntschG" --gericht Vwgh` (62 Rechtssätze, 2
 * § 1 Abs 4 (Einbeziehung durch Verordnung) und Abs 6 Satz 2 (Abgrenzung des Gewerbeumfangs nach Ausbildungs- und
   Meisterprüfungsordnung): Ob eine Gewerbeberechtigung Metalltechnik vorliegt, ist Eingabe.
 * Was eine ‚auftragsbezogene Ergänzungsarbeit‘ ist: Eingabe.
+* Spenglerbetriebe, die unter § 40 Abs 52 BUAG fallen: `arbeitErfasst` wendet auf sie nur § 1 Abs 6 und 7 an. Ob das Gesetz für sie
+  bis zum Ende der Einbeziehung in das BUAG weiter gilt (§ 19 Abs 19 Satz 4 und 5), ist offen; beim Beitrag führt
+  `BSchEG.Beitragspflicht.beitragspflichtig` das als `offen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

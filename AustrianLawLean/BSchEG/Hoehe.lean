@@ -79,7 +79,7 @@ der von ihm hiefür ausgelegten Beträge.« (Strafsache, ohne Aussage zur Höhe;
 * Der Beitragssatz kann nach § 12 Abs 6 durch Verordnung des für Arbeit zuständigen Bundesministers geändert werden. Eine solche
   Verordnung wurde im RIS nicht gefunden (Abfragen nach `Schlechtwetterentschädigungsbeitrag` und `Schlechtwetterentschädigungsverordnung`
   ergaben nichts); der Satz ist deshalb ein Parameter in Promille, und `satzGesetz` hält nur den Wert des Gesetzestextes fest.
-  Sonderzahlungen (§ 12 Abs 2 Satz 3) und die Beitragspflicht nach Abs 4 stehen in `BSchEG/Beitragspflicht.lean`; die
+  Sonderzahlungen (§ 12 Abs 2 Satz 2) und die Beitragspflicht nach Abs 4 stehen in `BSchEG/Beitragspflicht.lean`; die
   Aufbringung aus der Gebarung Arbeitsmarktpolitik (Abs 3) ist nicht modelliert.
 * Auslandsbaustellen bei Rückerstattung und Antragsfrist: Nach § 4 Abs 4 sind § 8 und § 10 Abs 1 und 2 dort nicht anzuwenden;
   `pauschbetrag`, `erstattung`, `antragFristEnde` und `antragRechtzeitig` gelten daher nur für Baustellen im Inland, ohne dass das
