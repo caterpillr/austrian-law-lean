@@ -1,3 +1,4 @@
+import AustrianLawLean.GewO.EntzugNachWegfall
 import AustrianLawLean.GewO.Handwerk100
 import AustrianLawLean.Grundlagen.Fristende
 
@@ -92,6 +93,7 @@ open AustrianLawLean.GewO.Handwerk100 (Berechtigung)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende
+open AustrianLawLean.GewO.EntzugNachWegfall (entzugBinnenZweiMonaten)
 
 def fassung117 : Datum := ⟨2017, 7, 18⟩
 
@@ -260,11 +262,9 @@ inductive Entzug117 where
     @key 10007517/p117/abs10/satz1 -/
 def entzug (tag wegfall einleitung bescheid : Datum) (neueUnverzueglichNachgewiesen : Bool) : Option Entzug117 :=
   seit fassung117 tag (
-    if neueUnverzueglichNachgewiesen then .offen
-    else
-      let abWegfall := rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate wegfall 2) bescheid
-      let abEinleitung := rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate einleitung 2) bescheid
-      .entzugInDerFrist (if abWegfall = .ja then .ja else if abEinleitung = .nein then .nein else .offen))
+    match entzugBinnenZweiMonaten wegfall einleitung bescheid neueUnverzueglichNachgewiesen with
+    | .offen => .offen
+    | .entzugInDerFrist w => .entzugInDerFrist w)
 
 /-! ## Sätze -/
 
