@@ -80,7 +80,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Art:** Einschränkung
 
-**Wortlaut:** § 87 Abs 1 Z 4d verlangt die Entziehung, wenn »eine Haftpflichtversicherung für Personen-, Sach- oder Vermögensschäden wegfällt«. § 99 Abs 10 verlangt sie nur, wenn nicht unverzüglich eine neue
+**Wortlaut:** § 87 Abs 1 Z 4d verlangt die Entziehung, wenn „eine Haftpflichtversicherung für Personen-, Sach- oder Vermögensschäden wegfällt“. § 99 Abs 10 verlangt sie nur, wenn nicht unverzüglich eine neue
 Versicherung nachgewiesen wird.
 
 **Modell:** Nach der einen Lesart ist § 99 Abs 10 die speziellere Regel mit Ausnahme, die Z 4d einschränkt. Nach der Gegenlesart verweist Z 4d auf die Versicherung im Sinn des § 99 Abs 7 und greift mit dem

@@ -65,8 +65,8 @@ gefunden; die übrigen sechs Treffer wurden nicht gelesen.
 
 * Das Verfahren nach § 5 (Inhalt und Zulässigkeit des Antrags) und die Parteistellung (§ 6); die Frist der Bieter, Einwendungen zu erheben
   (zehn Tage ab Bekanntmachung der Verfahrenseinleitung).
-* Die einstweilige Verfügung (§§ 8 bis 11) und die Entscheidungsfrist dafür (§ 20 Abs 2: zehn Tage, verbessern 15 Tage).
-* Das Feststellungsverfahren (§§ 12 ff, Frist nach § 13: sechs Monate) und die Gebühren (§ 22).
+* Einstweilige Verfügung und Feststellungsverfahren stehen in `LandesVergabe.Verfuegung`, `LandesVergabe.Feststellung` und `LandesVergabe.Rechtsfolgen`;
+  die Gebühren (§ 22) sind nicht modelliert.
 * § 20 Abs 1 Satz 2 (Ausfertigung einer mündlich verkündeten Entscheidung spätestens zwei Monate nach der Verkündung).
 -/
 
@@ -88,17 +88,20 @@ def frist (eingeleitet : Datum) (w : Zustellweg) : Option Nat :=
 Widerruf (siehe `LandesVergabe.Nachpruefung.mitZuschlagsgrenze`). -/
 def fristEnde (eingeleitet beginn : Datum) (w : Zustellweg) (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
   if beginn.jahr < inkraft.jahr then none else
-  (frist eingeleitet w).map fun t => antragsEnde beginn t zuschlagOderWiderruf antragstag
+  (frist eingeleitet w).bind fun t =>
+    covidFreiAntrag beginn t (some (antragsEnde beginn t zuschlagOderWiderruf antragstag))
 
 /-- § 4 Abs 2 (Lesart, siehe Kopf): ohne Übermittlung, Bereitstellung und Bekanntmachung beginnt die Frist mit der Kenntnis oder dem
 Kennenmüssen (`kenntnisTag`); die Dauer bleibt zwischen den zehn und 15 Tagen des Abs 1 offen. -/
 def kenntnisFristende (eingeleitet kenntnisTag : Datum) (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
-  abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag
-    (.bis (Fristende.Ende.aus (fristende kenntnisTag 10).frueh (fristende kenntnisTag 15).spaet)))
+  covidFreiAntrag kenntnisTag 15 <|
+    abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag
+      (.bis (Fristende.Ende.aus (fristende kenntnisTag 10).frueh (fristende kenntnisTag 15).spaet)))
 
 /-- § 20 Abs 1 Bgld. VergRSG: Liegt die Entscheidung innerhalb von sechs Wochen (42 Tagen) nach Einlangen? -/
 def entscheidungInnerhalb (eingeleitet einlangen entscheidung : Datum) : Option Wertung.Wertung :=
-  abInkraft inkraft eingeleitet (innerhalbTage einlangen entscheidung 42)
+  covidFrei einlangen 42 <|
+    abInkraft inkraft eingeleitet (innerhalbTage einlangen entscheidung 42)
 
 /-- § 4 Abs 3 Bgld. VergRSG und § 33 AVG: die Anfechtung der Ausschreibung als Kalenderdatum (`ausschreibungsEnde` im gemeinsamen Modul: letzter sicherer
 Tag acht Tage vor Ablauf der Angebotsfrist, der siebte Tag davor nur offen, freie Tage beidseitig), begrenzt durch Zuschlag oder Widerruf.
@@ -106,9 +109,10 @@ Tag acht Tage vor Ablauf der Angebotsfrist, der siebte Tag davor nur offen, frei
 2018 oder ein Ende der Angebotsfrist nicht nach ihr. -/
 def ausschreibungEnde (eingeleitet bekanntmachung angebotsfristEnde : Datum) (direktMitBek elektronisch : Bool) (w : Zustellweg)
     (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
-  if bekanntmachung.jahr < inkraft.jahr || Datum.le angebotsfristEnde bekanntmachung then none else
-  abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag
-    (.bis (ausschreibungsEnde bekanntmachung angebotsfristEnde direktMitBek elektronisch w)))
+  covidFreiAntrag bekanntmachung (max (antragsfristTage w) (angebotsfristEnde.toTag - bekanntmachung.toTag - 7)) <|
+    if bekanntmachung.jahr < inkraft.jahr || Datum.le angebotsfristEnde bekanntmachung then none else
+    abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag
+      (.bis (ausschreibungsEnde bekanntmachung angebotsfristEnde direktMitBek elektronisch w)))
 
 /-- § 4 Abs 3 Bgld. VergRSG: Angebotsfrist bis Montag, 30. März 2026: sicher bis Freitag, 20. März, offen bis Montag, 23. März; nach dem Zuschlag nicht mehr. -/
 example : ausschreibungEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ false true .elektronischOderBekanntmachung none ⟨2026, 3, 10⟩ =
@@ -152,6 +156,18 @@ example :
       some (.bis (.am (⟨2026, 3, 12⟩ : Datum).toTag)) ∧
     (ausschreibungEnde ⟨2018, 12, 18⟩ ⟨2018, 12, 19⟩ ⟨2019, 1, 31⟩ false true .elektronischOderBekanntmachung none
       ⟨2018, 12, 20⟩).isSome = true := by
+  decide +kernel
+
+/-- COVID-19: Grenzen der Fenster, je ein Tag davor mit Ergebnis und am ersten Tag des Fensters ohne. -/
+example :
+    (kenntnisFristende ⟨2019, 1, 7⟩ ⟨2020, 3, 1⟩ none ⟨2020, 2, 3⟩).isSome = true ∧
+    kenntnisFristende ⟨2019, 1, 7⟩ ⟨2020, 3, 2⟩ none ⟨2020, 2, 3⟩ = none ∧
+    (entscheidungInnerhalb ⟨2019, 1, 7⟩ ⟨2020, 2, 3⟩ ⟨2020, 6, 30⟩).isSome = true ∧
+    entscheidungInnerhalb ⟨2019, 1, 7⟩ ⟨2020, 2, 4⟩ ⟨2020, 6, 30⟩ = none ∧
+    (ausschreibungEnde ⟨2019, 1, 7⟩ ⟨2020, 3, 6⟩ ⟨2020, 3, 16⟩ false true .elektronischOderBekanntmachung none ⟨2020, 1, 20⟩).isSome = true ∧
+    ausschreibungEnde ⟨2019, 1, 7⟩ ⟨2020, 3, 7⟩ ⟨2020, 3, 17⟩ false true .elektronischOderBekanntmachung none ⟨2020, 1, 20⟩ = none ∧
+    (ausschreibungEnde ⟨2019, 1, 7⟩ ⟨2020, 2, 12⟩ ⟨2020, 3, 23⟩ false true .elektronischOderBekanntmachung none ⟨2020, 1, 20⟩).isSome = true ∧
+    ausschreibungEnde ⟨2019, 1, 7⟩ ⟨2020, 2, 13⟩ ⟨2020, 3, 24⟩ false true .elektronischOderBekanntmachung none ⟨2020, 1, 20⟩ = none := by
   decide +kernel
 
 end AustrianLawLean.BgldVergRSG.Nachpruefung
