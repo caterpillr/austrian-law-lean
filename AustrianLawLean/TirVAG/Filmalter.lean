@@ -48,6 +48,8 @@ ECLI:AT:VWGH:2007:2004050268.X01, betrifft die Beschlagnahme von Glücksspielaut
    vollendeten Jahren kommt es darauf nicht mehr an (Satz `ab_14_begleitung_egal`).
 4. **Frist nach § 26a:** Sie beginnt mit dem Tag, den der Aufrufer angibt (Kundmachung; das Gesetz nennt keinen Beginn, **Lesart**).
    Ob sie verfahrensrechtlich ist, ist offen (`Grundlagen.Fristende.rechtzeitigAvgOderArt5`).
+5. **COVID-19:** 2020 waren Fristen in Verwaltungsverfahren vom 22. März bis 30. April unterbrochen. Ob das die Frist des § 26a
+   erfasst, ist nicht geprüft; das Modell gibt für Kundmachungen vom 22. Februar bis 30. April 2020 `offen`.
 
 ## Nicht modelliert
 
@@ -103,9 +105,13 @@ def spielVerboten (stichtag : Datum) (erwerbsmaessig vermoegenswert : Bool) (ger
     else .nein)
   else none
 
-/-- § 26a Abs 2: Meldet sich die Person am Tag `meldung` rechtzeitig, damit der Gegenstand nicht verfällt? -/
+/-- § 26a Abs 2: Meldet sich die Person am Tag `meldung` rechtzeitig, damit der Gegenstand nicht verfällt? Läuft der Monat in die
+COVID-19-Fristenunterbrechung 2020 (22. März bis 30. April), ist die Antwort `offen` (Annahme 5). -/
 def meldungRechtzeitig (kundmachung meldung : Datum) : Option Wertung :=
-  if Datum.le fassung26a kundmachung then some (rechtzeitigAvgOderArt5 (Datum.plusMonate kundmachung 1) meldung) else none
+  if Datum.le fassung26a kundmachung then
+    some (if Datum.le { jahr := 2020, monat := 2, tag := 22 } kundmachung && Datum.le kundmachung { jahr := 2020, monat := 4, tag := 30 }
+      then .offen else rechtzeitigAvgOderArt5 (Datum.plusMonate kundmachung 1) meldung)
+  else none
 
 /-- Der Tag der Beispiele. -/
 def beispielTag : Datum := { jahr := 2027, monat := 6, tag := 15 }
@@ -170,7 +176,11 @@ theorem warenausspielung_grenze :
 theorem meldefrist_grenzen :
     meldungRechtzeitig { jahr := 2027, monat := 5, tag := 15 } beispielTag = some .ja ∧
     meldungRechtzeitig { jahr := 2027, monat := 5, tag := 15 } { jahr := 2027, monat := 6, tag := 16 } = some .nein ∧
-    meldungRechtzeitig { jahr := 2019, monat := 12, tag := 31 } { jahr := 2020, monat := 1, tag := 2 } = none := by
+    meldungRechtzeitig { jahr := 2019, monat := 12, tag := 31 } { jahr := 2020, monat := 1, tag := 2 } = none ∧
+    meldungRechtzeitig { jahr := 2020, monat := 2, tag := 21 } { jahr := 2020, monat := 3, tag := 20 } = some .ja ∧
+    meldungRechtzeitig { jahr := 2020, monat := 2, tag := 22 } { jahr := 2020, monat := 3, tag := 1 } = some .offen ∧
+    meldungRechtzeitig { jahr := 2020, monat := 4, tag := 30 } { jahr := 2020, monat := 7, tag := 1 } = some .offen ∧
+    meldungRechtzeitig { jahr := 2020, monat := 5, tag := 1 } { jahr := 2020, monat := 7, tag := 1 } = some .nein := by
   decide +kernel
 
 end AustrianLawLean.TirVAG.Filmalter
