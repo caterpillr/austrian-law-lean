@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.KtnVbegG.Volksbegehren
 
 /-!
-# Kärntner Volksbegehren: Ergebnis, Vorlage an den Landtag und Kosten (§§ 14, 15, 17, 19, 22 K-VbegG 2023)
+# Kärntner Volksbegehren: Ergebnis, Vorlage an den Landtag und Kosten (§§ 15, 19, 22 K-VbegG 2023)
 
 Fassung: RIS, Landesrecht in der geltenden Fassung am 25. Dezember 2026 (abgefragt über die Programmierschnittstelle), CC BY 4.0.
 Gesetzesnummer `20000574`. Dokumentnummern: § 14 `LKT40017754`, § 15 `LKT40017755`, § 17 `LKT40017757`, § 19 `LKT40017759`,
@@ -33,9 +33,9 @@ Abgefragt am 25. Dezember 2026 im RIS beim Verfassungsgerichtshof, beim Verwaltu
 
 ## Befunde
 
-* **Unterstützungen und Eintragungen zählen zusammen, keine doppelt (`jede_person_einmal`):** Wer unterstützt hat, gilt als eingetragen (§ 6 Abs 5);
-  die Summe zählt Personen.
-* **7 500 reichen, 7 499 nicht (`ergebnis_grenze`).**
+* **Unterstützungen und Eintragungen zählen zusammen (`jede_person_einmal`):** Wer unterstützt hat, gilt als eingetragen (§ 6 Abs 5);
+  `personenzahl` zählt jede Person einmal (an Beispielen gezeigt).
+* **7 500 Personen, Unterstützer und Eingetragene zusammen, reichen, 7 499 nicht (`ergebnis_grenze`).**
 
 **Annahmen (Lesarten):**
 (1) „vorliegt … im Sinne des Art. 31 Abs. 2 K-LVG“: mindestens 7 500 gültige Eintragungen einschließlich der Unterstützungserklärungen.
@@ -100,17 +100,17 @@ def landesanteilDrittel : Kostenart → Nat
 example : landesanteilDrittel .papierUndAnwendung = 3 ∧ landesanteilDrittel .sonstige = 1 := by decide
 
 /-- § 19 Abs 3 Satz 1: Ersatz binnen acht Wochen nach Durchführung. Rechnerisch der 56. Tag; fällt er auf einen freien Tag, bleibt es bis zum
-    nächsten Werktag offen (Lesart, ob § 33 Abs 2 AVG gilt). Vor dem 1. Juli 2025 (altes Gesetz) `offen`. -/
-def ersatzRechtzeitig (durchfuehrung zahlung : Datum) : Wertung :=
-  if Datum.le geltungsbeginn durchfuehrung then Fristende.rechtzeitigMitOderOhneVerschiebung (durchfuehrung.plusTage 56) zahlung
+    nächsten Werktag offen (Lesart, ob § 33 Abs 2 AVG gilt). Für Einleitungsanträge vor dem 1. Juli 2025 (altes Gesetz, § 22 Abs 3) `offen`. -/
+def ersatzRechtzeitig (einleitungsantrag durchfuehrung zahlung : Datum) : Wertung :=
+  if Datum.le geltungsbeginn einleitungsantrag then Fristende.rechtzeitigMitOderOhneVerschiebung (durchfuehrung.plusTage 56) zahlung
   else .offen
 
 /-- Durchführung am 1. März 2027: letzter Tag 26. April (Montag); eine Zahlung danach ist verspätet. Ende am Samstag (Durchführung 6. März,
     Ende 1. Mai 2027): bis Montag offen. Ende am Feiertag (Durchführung 11. März, Ende 6. Mai 2027, Christi Himmelfahrt): am 7. Mai offen. -/
 theorem ersatz_grenze :
-    ersatzRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = .ja ∧ ersatzRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ = .nein ∧
-    ersatzRechtzeitig ⟨2027, 3, 6⟩ ⟨2027, 5, 3⟩ = .offen ∧ ersatzRechtzeitig ⟨2027, 3, 6⟩ ⟨2027, 5, 4⟩ = .nein ∧
-    ersatzRechtzeitig ⟨2027, 3, 11⟩ ⟨2027, 5, 7⟩ = .offen ∧ ersatzRechtzeitig ⟨2027, 3, 11⟩ ⟨2027, 5, 8⟩ = .nein ∧ ersatzRechtzeitig ⟨2025, 6, 30⟩ ⟨2025, 7, 1⟩ = .offen := by
+    ersatzRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = .ja ∧ ersatzRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ = .nein ∧
+    ersatzRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 6⟩ ⟨2027, 5, 3⟩ = .offen ∧ ersatzRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 6⟩ ⟨2027, 5, 4⟩ = .nein ∧
+    ersatzRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 11⟩ ⟨2027, 5, 7⟩ = .offen ∧ ersatzRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 11⟩ ⟨2027, 5, 8⟩ = .nein ∧ ersatzRechtzeitig ⟨2025, 6, 30⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = .offen := by
   decide +kernel
 
 end AustrianLawLean.KtnVbegG.Ergebnis

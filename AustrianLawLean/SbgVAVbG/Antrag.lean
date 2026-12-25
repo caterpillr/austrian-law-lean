@@ -35,8 +35,8 @@ die Entscheidungstexte sind nicht gelesen.
 ## Befunde
 
 * **Ein Mangel, der den Inhalt ändern würde oder die Unterstützungserklärungen betrifft, lässt sich nicht beheben (`nicht_behebbar_scheitert`).**
-  Auch wenn er nachgereicht wurde, liegt im Modell kein Volksbegehren vor (Annahme 1).
-* **Ein behebbarer Mangel schadet nur, solange er offen ist (`feststellung_gdw`).**
+  Verletzt er ein Erfordernis, liegt auch nach einer Nachreichung im Modell kein Volksbegehren vor (Annahme 1).
+* **Ein Mangel schadet nur, wenn er ein Erfordernis verletzt (`feststellung_gdw`).** Ob er das tut, ist eine Eingabe.
 
 **Annahmen (Lesarten):**
 (1) „allenfalls nach erfolgter Verbesserung“ meint nur die Verbesserung nach Abs 1 Satz 2, also bei behebbaren Mängeln. Gegenlesart: auch eine
@@ -88,6 +88,8 @@ theorem form_grenzen :
 structure Mangel where
   aendertInhalt : Bool
   betrifftErklaerungen : Bool
+  /-- § 19 Abs 2 Satz 1: Der Antrag erfüllt wegen des Mangels ein gesetzliches Erfordernis nicht. -/
+  verletztErfordernis : Bool
   /-- Der Mangel wurde verbessert. -/
   behoben : Bool
 
@@ -114,47 +116,49 @@ def erfordernisse (a : Antrag) : Wertung.Wertung :=
   then .nein
   else stellvertreterZulaessig a.stellvertreter
 
+/-- § 19 Abs 2 Satz 1: Ein Mangel steht nicht entgegen, wenn er kein Erfordernis verletzt oder behebbar und behoben ist. -/
+def unschaedlich (m : Mangel) : Bool := !m.verletztErfordernis || (behebbar m && m.behoben)
+
 /-- § 19 Abs 2 Satz 1: liegt nach allfälliger Verbesserung ein Volksbegehren vor? `none` vor dem 1. Jänner 2014. -/
 def feststellung (einbringung : Datum) (a : Antrag) (maengel : List Mangel) : Option Wertung.Wertung :=
   if Datum.le geltungsbeginnFeststellung einbringung then
-    some (if maengel.all (fun m => behebbar m && m.behoben) then erfordernisse a else .nein)
+    some (if maengel.all unschaedlich then erfordernisse a else .nein)
   else none
 
-/-- § 19 Abs 1 und 2: `ja` genau, wenn alle Mängel behebbar und behoben sind und die Erfordernisse erfüllt sind. -/
+/-- § 19 Abs 1 und 2: `ja` genau, wenn kein Mangel entgegensteht und die Erfordernisse erfüllt sind. -/
 theorem feststellung_gdw (t : Datum) (a : Antrag) (ms : List Mangel) (h : Datum.le geltungsbeginnFeststellung t = true) :
-    feststellung t a ms = some .ja ↔
-      (∀ m ∈ ms, m.aendertInhalt = false ∧ m.betrifftErklaerungen = false ∧ m.behoben = true) ∧ erfordernisse a = .ja := by
-  have hall : ms.all (fun m => behebbar m && m.behoben) = true ↔
-      ∀ m ∈ ms, m.aendertInhalt = false ∧ m.betrifftErklaerungen = false ∧ m.behoben = true := by
-    simp [List.all_eq_true, behebbar, and_assoc]
+    feststellung t a ms = some .ja ↔ (∀ m ∈ ms, unschaedlich m = true) ∧ erfordernisse a = .ja := by
   simp only [feststellung, h, ite_true, Option.some.injEq]
   split
-  · next hb => exact ⟨fun hc => ⟨hall.mp hb, hc⟩, fun hc => hc.2⟩
+  · next hb => exact ⟨fun hc => ⟨List.all_eq_true.mp hb, hc⟩, fun hc => hc.2⟩
   · next hb =>
     constructor
     · intro hc; cases hc
-    · intro hc; exact absurd (hall.mpr hc.1) hb
+    · intro hc; exact absurd (List.all_eq_true.mpr hc.1) hb
 
-/-- § 19 Abs 1: ein nicht behebbarer Mangel führt zum Nein, auch wenn er nachgereicht wurde (Annahme 1). -/
+/-- § 19 Abs 1: ein nicht behebbarer Mangel, der ein Erfordernis verletzt, führt zum Nein, auch wenn er nachgereicht wurde (Annahme 1). -/
 theorem nicht_behebbar_scheitert (t : Datum) (a : Antrag) (ms : List Mangel) (m : Mangel) (hm : m ∈ ms)
-    (hn : behebbar m = false) (h : Datum.le geltungsbeginnFeststellung t = true) : feststellung t a ms = some .nein := by
-  have : ms.all (fun m => behebbar m && m.behoben) = false := by
+    (hv : m.verletztErfordernis = true) (hn : behebbar m = false) (h : Datum.le geltungsbeginnFeststellung t = true) :
+    feststellung t a ms = some .nein := by
+  have : ms.all unschaedlich = false := by
     rw [List.all_eq_false]
-    exact ⟨m, hm, by simp [hn]⟩
+    exact ⟨m, hm, by simp [unschaedlich, hv, hn]⟩
   simp [feststellung, h, this]
 
 /-- Ein vollständiger Antrag mit 10 000 Unterstützungen. -/
 def beispielAntrag : Antrag :=
   ⟨true, .entwurf, false, 2, true, 10000⟩
 
-/-- Grenzen: behebbarer und behobener Mangel schadet nicht, ein offener schon; 9 999 reichen nicht; ein Stellvertreter zu wenig; drei sind
-    offen; vor 2014 `none`. -/
+/-- Grenzen: behebbarer und behobener Mangel schadet nicht, ein offener schon; ein Mangel ohne verletztes Erfordernis (eine einzelne
+    fehlerhafte Erklärung neben genügend gültigen) schadet nicht; 9 999 reichen nicht; ein Stellvertreter zu wenig; drei sind offen;
+    vor 2014 `none`. -/
 theorem feststellung_grenzen :
     feststellung ⟨2027, 3, 1⟩ beispielAntrag [] = some .ja ∧
-    feststellung ⟨2027, 3, 1⟩ beispielAntrag [⟨false, false, true⟩] = some .ja ∧
-    feststellung ⟨2027, 3, 1⟩ beispielAntrag [⟨false, false, false⟩] = some .nein ∧
-    feststellung ⟨2027, 3, 1⟩ beispielAntrag [⟨true, false, true⟩] = some .nein ∧
-    feststellung ⟨2027, 3, 1⟩ beispielAntrag [⟨false, true, true⟩] = some .nein ∧
+    feststellung ⟨2027, 3, 1⟩ beispielAntrag [⟨false, false, true, true⟩] = some .ja ∧
+    feststellung ⟨2027, 3, 1⟩ beispielAntrag [⟨false, false, true, false⟩] = some .nein ∧
+    feststellung ⟨2027, 3, 1⟩ beispielAntrag [⟨true, false, true, true⟩] = some .nein ∧
+    feststellung ⟨2027, 3, 1⟩ beispielAntrag [⟨false, true, true, true⟩] = some .nein ∧
+    feststellung ⟨2027, 3, 1⟩ beispielAntrag [⟨false, true, false, false⟩] = some .ja ∧
     feststellung ⟨2027, 3, 1⟩ { beispielAntrag with unterstuetzungen := 9999 } [] = some .nein ∧
     feststellung ⟨2027, 3, 1⟩ { beispielAntrag with stellvertreter := 1 } [] = some .nein ∧
     feststellung ⟨2027, 3, 1⟩ { beispielAntrag with stellvertreter := 3 } [] = some .offen ∧

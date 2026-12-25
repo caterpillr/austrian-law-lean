@@ -30,10 +30,11 @@ Abgefragt am 25. Dezember 2026 im RIS beim Verfassungsgerichtshof, beim Verwaltu
 
 * **Wer bereits unterstützt hat, trägt sich nicht noch einmal ein (`unterstuetzt_nicht_nochmals`):** Die Unterstützungserklärung gilt als
   Eintragung (§ 6 Abs 5 Satz 2).
-* **Online endet der letzte Tag um 20 Uhr (`online_grenze`)**, auf dem Gemeindeamt während der Eintragungszeiten.
+* **Online endet der letzte Tag um 20 Uhr (`online_grenze`)**, 20.00 Uhr selbst ist offen; auf dem Gemeindeamt gelten die Eintragungszeiten.
 
 **Annahmen (Lesarten):**
-(1) „bis um 20 Uhr des letzten Tages“ (§ 12 Abs 1 Z 1): 20 Uhr selbst gilt noch.
+(1) „bis um 20 Uhr des letzten Tages“ (§ 12 Abs 1 Z 1): nach § 8 Abs 4 wird die Online-Möglichkeit „um 20 Uhr“ deaktiviert; ob 20.00 Uhr
+selbst noch gilt, ist offen. Den Beginn des Eintragungszeitraums prüft `rechtzeitig` nicht: `tag` liegt nach Voraussetzung nicht davor.
 (2) Außerhalb des in § 11 Abs 2 genannten Mindestöffnens sagt das Gesetz nichts; was kundgemacht ist, ist eine Eingabe. `mindestoeffnung` sagt
 nur, was offen sein muss.
 (3) Die Kundmachungsfrist (§ 11 Abs 1) wird zurückgerechnet (`Fristfunktion.rueckwaerts`); ob ein freier Tag sie vorverlegt, sagt der Text nicht.
@@ -65,11 +66,13 @@ structure Person where
   unterstuetzt : Bool
   /-- § 10 Abs 2: hat für dieses Volksbegehren schon eine Eintragung getätigt. -/
   eingetragen : Bool
+  /-- § 12 Abs 2 und 4: Identität nachgewiesen, Zweifel behoben. -/
+  identitaetGeklaert : Bool
 
 /-- § 10 und § 12 Abs 2: Darf die Person eine Eintragung tätigen? `none`, wenn der Einleitungsantrag vor dem 1. Juli 2025 eingebracht wurde. -/
 def berechtigt (einleitungsantrag : Datum) (p : Person) : Option Bool :=
   if Datum.le geltungsbeginn einleitungsantrag then
-    some (p.wahlberechtigtLetzterTag && p.inEvidenzAmStichtag && !p.unterstuetzt && !p.eingetragen)
+    some (p.wahlberechtigtLetzterTag && p.inEvidenzAmStichtag && !p.unterstuetzt && !p.eingetragen && p.identitaetGeklaert)
   else none
 
 /-- § 6 Abs 5: Wer unterstützt hat, trägt sich nicht noch einmal ein. -/
@@ -79,12 +82,13 @@ theorem unterstuetzt_nicht_nochmals (t : Datum) (p : Person) (h : p.unterstuetzt
 
 /-- Beispiele für das Eintragungsrecht und den Stichtag des Gesetzes. -/
 theorem berechtigt_grenzen :
-    berechtigt ⟨2027, 3, 1⟩ ⟨true, true, false, false⟩ = some true ∧
-    berechtigt ⟨2027, 3, 1⟩ ⟨true, false, false, false⟩ = some false ∧
-    berechtigt ⟨2027, 3, 1⟩ ⟨false, true, false, false⟩ = some false ∧
-    berechtigt ⟨2027, 3, 1⟩ ⟨true, true, true, false⟩ = some false ∧
-    berechtigt ⟨2027, 3, 1⟩ ⟨true, true, false, true⟩ = some false ∧
-    berechtigt ⟨2025, 6, 30⟩ ⟨true, true, false, false⟩ = none := by
+    berechtigt ⟨2027, 3, 1⟩ ⟨true, true, false, false, true⟩ = some true ∧
+    berechtigt ⟨2027, 3, 1⟩ ⟨true, false, false, false, true⟩ = some false ∧
+    berechtigt ⟨2027, 3, 1⟩ ⟨false, true, false, false, true⟩ = some false ∧
+    berechtigt ⟨2027, 3, 1⟩ ⟨true, true, true, false, true⟩ = some false ∧
+    berechtigt ⟨2027, 3, 1⟩ ⟨true, true, false, true, true⟩ = some false ∧
+    berechtigt ⟨2027, 3, 1⟩ ⟨true, true, false, false, false⟩ = some false ∧
+    berechtigt ⟨2025, 6, 30⟩ ⟨true, true, false, false, true⟩ = none := by
   decide +kernel
 
 /-- Wege der Eintragung (§ 12 Abs 1). -/
@@ -93,25 +97,29 @@ inductive Weg where
   | gemeinde
   deriving DecidableEq, Repr
 
-/-- § 12 Abs 1: Ist die Handlung noch innerhalb des Zeitraums? `tag` ist der Tag im Zeitraum (nicht danach), `minute` die Uhrzeit in Minuten
-    nach Mitternacht, `imLokalOffen` ob das Lokal zu dieser Zeit offen ist (Eintragungszeiten nach § 11). -/
-def rechtzeitig (weg : Weg) (tag letzterTag : Datum) (minute : Nat) (imLokalOffen : Bool) : Bool :=
-  Datum.le tag letzterTag &&
-    match weg with
-    | .online => Datum.lt tag letzterTag || decide (minute ≤ 20 * 60)
-    | .gemeinde => imLokalOffen
+/-- § 12 Abs 1 und § 8 Abs 4: Ist die Handlung noch innerhalb des Zeitraums? `tag` ist der Tag im Zeitraum (nicht danach), `minute` die Uhrzeit
+    in Minuten nach Mitternacht, `imLokalOffen` ob das Lokal zu dieser Zeit offen ist (Eintragungszeiten nach § 11). Online um 20.00 Uhr des
+    letzten Tages ist `offen`. -/
+def rechtzeitig (weg : Weg) (tag letzterTag : Datum) (minute : Nat) (imLokalOffen : Bool) : Wertung :=
+  if !Datum.le tag letzterTag then .nein
+  else match weg with
+    | .online =>
+      if Datum.lt tag letzterTag || decide (minute < 20 * 60) then .ja else if minute = 20 * 60 then .offen else .nein
+    | .gemeinde => if imLokalOffen then .ja else .nein
 
-/-- Am letzten Tag online bis 20:00, nicht um 20:01; davor zu jeder Zeit; auf dem Gemeindeamt nur, wenn es offen ist. -/
+/-- Am letzten Tag online bis 19:59, um 20:00 offen, ab 20:01 nicht; davor zu jeder Zeit; auf dem Gemeindeamt nur, wenn es offen ist. -/
 theorem online_grenze :
-    rechtzeitig .online ⟨2027, 3, 8⟩ ⟨2027, 3, 8⟩ 1200 false = true ∧
-    rechtzeitig .online ⟨2027, 3, 8⟩ ⟨2027, 3, 8⟩ 1201 false = false ∧
-    rechtzeitig .online ⟨2027, 3, 7⟩ ⟨2027, 3, 8⟩ 1400 false = true ∧
-    rechtzeitig .online ⟨2027, 3, 9⟩ ⟨2027, 3, 8⟩ 0 true = false ∧
-    rechtzeitig .gemeinde ⟨2027, 3, 8⟩ ⟨2027, 3, 8⟩ 600 true = true ∧
-    rechtzeitig .gemeinde ⟨2027, 3, 8⟩ ⟨2027, 3, 8⟩ 600 false = false := by
+    rechtzeitig .online ⟨2027, 3, 8⟩ ⟨2027, 3, 8⟩ 1199 false = .ja ∧
+    rechtzeitig .online ⟨2027, 3, 8⟩ ⟨2027, 3, 8⟩ 1200 false = .offen ∧
+    rechtzeitig .online ⟨2027, 3, 8⟩ ⟨2027, 3, 8⟩ 1201 false = .nein ∧
+    rechtzeitig .online ⟨2027, 3, 7⟩ ⟨2027, 3, 8⟩ 1400 false = .ja ∧
+    rechtzeitig .online ⟨2027, 3, 9⟩ ⟨2027, 3, 8⟩ 0 true = .nein ∧
+    rechtzeitig .gemeinde ⟨2027, 3, 8⟩ ⟨2027, 3, 8⟩ 600 true = .ja ∧
+    rechtzeitig .gemeinde ⟨2027, 3, 8⟩ ⟨2027, 3, 8⟩ 600 false = .nein := by
   decide +kernel
 
-/-- § 11 Abs 2: Die Öffnungszeiten (Schlussminute je Tag Montag bis Freitag, 0 = nicht offen; alle ab spätestens 8 Uhr) genügen, wenn jeder
+/-- § 11 Abs 2: Die Öffnungszeiten (Schlussminute je Tag Montag bis Freitag, 0 = nicht offen; alle ab spätestens 8 Uhr) genügen (für eine volle Woche
+    Montag bis Freitag ohne Feiertag), wenn jeder
     der fünf Tage bis mindestens 16 Uhr und wenigstens einer bis mindestens 20 Uhr offen ist. -/
 def mindestoeffnung (oeffnetUm8 : Bool) (schluss : List Nat) : Bool :=
   oeffnetUm8 && decide (schluss.length = 5) && schluss.all (fun s => decide (16 * 60 ≤ s)) && schluss.any (fun s => decide (20 * 60 ≤ s))
@@ -124,18 +132,18 @@ theorem mindestoeffnung_grenzen :
   decide
 
 /-- § 11 Abs 1: Die Kundmachung der Orte und Stunden erfolgt spätestens sechs Wochen vor Beginn des Eintragungszeitraums. Zurückgerechnete
-    Frist: Fällt der rechnerische Tag auf einen Sonn- oder Feiertag, ist zwischen ihm und dem vorangehenden Werktag `offen`; vor dem 1. Juli 2025 (altes Gesetz) ist alles `offen`. -/
-def kundmachungRechtzeitig (kundmachung beginn : Datum) : Wertung :=
-  if Datum.le geltungsbeginn beginn then
+    Frist: Fällt der rechnerische Tag auf einen Sonn- oder Feiertag, ist zwischen ihm und dem vorangehenden Werktag `offen`; für Einleitungsanträge vor dem 1. Juli 2025 (altes Gesetz, § 22 Abs 3) ist alles `offen`. -/
+def kundmachungRechtzeitig (einleitungsantrag kundmachung beginn : Datum) : Wertung :=
+  if Datum.le geltungsbeginn einleitungsantrag && Datum.le geltungsbeginn beginn then
     (Fristfunktion.rueckwaerts.ende argKalender (beginn.toTag - 42)).rechtzeitig kundmachung.toTag
   else .offen
 
 /-- Beginn Freitag, 15. Oktober 2027: spätestens am 3. September. Beginn Donnerstag, 8. Juli 2027: der 42. Tag davor ist Fronleichnam
     (27. Mai); am 26. ja, am 27. offen, am 28. nein. -/
 theorem kundmachung_grenze :
-    kundmachungRechtzeitig ⟨2027, 9, 3⟩ ⟨2027, 10, 15⟩ = .ja ∧ kundmachungRechtzeitig ⟨2027, 9, 4⟩ ⟨2027, 10, 15⟩ = .nein ∧
-    kundmachungRechtzeitig ⟨2027, 5, 26⟩ ⟨2027, 7, 8⟩ = .ja ∧ kundmachungRechtzeitig ⟨2027, 5, 27⟩ ⟨2027, 7, 8⟩ = .offen ∧
-    kundmachungRechtzeitig ⟨2027, 5, 28⟩ ⟨2027, 7, 8⟩ = .nein ∧ kundmachungRechtzeitig ⟨2025, 5, 1⟩ ⟨2025, 6, 30⟩ = .offen := by
+    kundmachungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 9, 3⟩ ⟨2027, 10, 15⟩ = .ja ∧ kundmachungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 9, 4⟩ ⟨2027, 10, 15⟩ = .nein ∧
+    kundmachungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 5, 26⟩ ⟨2027, 7, 8⟩ = .ja ∧ kundmachungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 5, 27⟩ ⟨2027, 7, 8⟩ = .offen ∧
+    kundmachungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 5, 28⟩ ⟨2027, 7, 8⟩ = .nein ∧ kundmachungRechtzeitig ⟨2025, 6, 30⟩ ⟨2027, 9, 3⟩ ⟨2027, 10, 15⟩ = .offen := by
   decide +kernel
 
 end AustrianLawLean.KtnVbegG.Eintragung

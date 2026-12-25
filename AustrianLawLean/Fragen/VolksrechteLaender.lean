@@ -32,19 +32,21 @@ open KtnVbegG.Eintragung in
     **Antwort:** Nein. Die Unterstützungserklärung gilt als Eintragung (§ 6 Abs 5 und § 10 Abs 2 K-VbegG 2023); im Beispiel mit einem
     Einleitungsantrag am 1. März 2027. -/
 theorem frage_kaernten_nochmals :
-    berechtigt ⟨2027, 3, 1⟩ ⟨true, true, true, false⟩ = some false := by
+    berechtigt ⟨2027, 3, 1⟩ ⟨true, true, true, false, true⟩ = some false := by
   decide +kernel
 
 open KtnVbegG.Eintragung in
 /-- **Frage:** Kann ich mich am letzten Tag des Kärntner Eintragungszeitraums um 20.00 Uhr noch online eintragen?
-    **Antwort:** Ja (Annahme: 20 Uhr gilt noch, § 12 Abs 1 Z 1 K-VbegG 2023); eine Minute später nicht mehr. -/
+    **Antwort:** Offen: § 12 Abs 1 Z 1 K-VbegG 2023 sagt „bis um 20 Uhr“, § 8 Abs 4 deaktiviert die Möglichkeit „um 20 Uhr“. Um 19.59 Uhr geht
+    es noch, um 20.01 Uhr nicht mehr. -/
 theorem frage_kaernten_online :
-    rechtzeitig .online ⟨2027, 3, 8⟩ ⟨2027, 3, 8⟩ 1200 false = true ∧
-    rechtzeitig .online ⟨2027, 3, 8⟩ ⟨2027, 3, 8⟩ 1201 false = false := by
+    rechtzeitig .online ⟨2027, 3, 8⟩ ⟨2027, 3, 8⟩ 1200 false = .offen ∧
+    rechtzeitig .online ⟨2027, 3, 8⟩ ⟨2027, 3, 8⟩ 1199 false = .ja ∧
+    rechtzeitig .online ⟨2027, 3, 8⟩ ⟨2027, 3, 8⟩ 1201 false = .nein := by
   decide +kernel
 
 open KtnVbegG.Ergebnis in
-/-- **Frage:** Reichen in Kärnten 7 499 Eintragungen für ein Volksbegehren?
+/-- **Frage:** Reichen in Kärnten insgesamt 7 499 Personen (Unterstützer und Eingetragene zusammen) für ein Volksbegehren?
     **Antwort:** Nein, es braucht 7 500 (§ 15 Abs 2 K-VbegG 2023 mit Art 31 Abs 2 K-LVG); mit 7 500 liegt eines vor. -/
 theorem frage_kaernten_ergebnis :
     liegtVor ⟨2027, 3, 1⟩ 7499 = some false ∧ liegtVor ⟨2027, 3, 1⟩ 7500 = some true := by
@@ -69,10 +71,10 @@ theorem frage_salzburg_gleichstand :
 
 open SbgVAVbG.Antrag in
 /-- **Frage:** Kann ich bei einem Salzburger Volksbegehren nachträglich fehlende Unterstützungserklärungen als Mangel beheben?
-    **Antwort:** Nein. Ein Mangel, der die Unterstützungserklärungen betrifft, ist nicht behebbar (§ 19 Abs 1 Sbg. VAVbG); im Beispiel liegt auch
-    mit nachgereichten Erklärungen kein Volksbegehren vor (Annahme: nur behebbare Mängel werden verbessert). -/
+    **Antwort:** Nein. Ein Mangel, der die Unterstützungserklärungen betrifft, ist nicht behebbar (§ 19 Abs 1 Sbg. VAVbG); im Beispiel fehlen
+    Erklärungen, und auch mit nachgereichten liegt kein Volksbegehren vor (Annahme: nur behebbare Mängel werden verbessert). -/
 theorem frage_salzburg_verbesserung :
-    feststellung ⟨2027, 3, 1⟩ beispielAntrag [⟨false, true, true⟩] = some .nein := by
+    feststellung ⟨2027, 3, 1⟩ { beispielAntrag with unterstuetzungen := 9999 } [⟨false, true, true, true⟩] = some .nein := by
   decide +kernel
 
 /-! ## Wien -/

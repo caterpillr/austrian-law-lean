@@ -45,7 +45,7 @@ die Entscheidungstexte sind nicht gelesen.
 
 ## Befunde
 
-* **Fehlende Promulgations- oder Vollzugsklauseln schaden nicht (`klausel_unbeachtlich`).**
+* **Fehlende Promulgations- oder Vollzugsklauseln schaden nicht (`antrag_grenzen`).**
 * **Die Wählerevidenz kann nachgeholt werden (`eintragung_nachgeholt`).** Wer noch nicht eingetragen ist, aber Belege für die Eintragung vorlegt,
   bekommt die Bestätigung nur zugleich mit der Eintragung (§ 8 Abs 2).
 
@@ -55,6 +55,8 @@ lit b auf; die anderen Gründe und die Voraussetzungen des § 7 Abs 1 bleiben (�
 (2) Ein Identitätsnachweis mit Lichtbildausweis ist nach § 7 Abs 1 Satz 3 beim persönlichen Erscheinen vorgeschrieben; fehlt er, gibt das Modell
 `verweigern` (Lesart, § 8 Abs 1 nennt diesen Grund nicht ausdrücklich).
 (3) Ob „begründete Zweifel“ bestehen, ist eine Wertung; ohne Entscheidung darüber bleibt das Ergebnis `offen`.
+(4) `bestaetigung` gilt für Erklärungen vor der Einbringung des Antrags; danach endet die Pflicht zur Bestätigung (§ 9).
+(5) § 3 lit c: dass jede bevollmächtigte Person mit Name, Beruf, Anschrift und eigenhändiger Unterschrift bezeichnet ist, ist vorausgesetzt.
 
 ## Nicht modelliert
 
@@ -67,7 +69,7 @@ lit b auf; die anderen Gründe und die Voraussetzungen des § 7 Abs 1 bleiben (�
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 4, 5, 7, 8 WVBegG (Antrag, Bestätigung, Einstellung) | `klausel_unbeachtlich`, `eintragung_nachgeholt`, `bestaetigung_grenzen`, `einstellung_gdw`
+-- Modultabelle: §§ 3, 4, 5, 7, 8 WVBegG (Antrag, Bestätigung, Einstellung) | `antrag_grenzen`, `eintragung_nachgeholt`, `bestaetigung_grenzen`, `einstellung_gdw`
 
 namespace AustrianLawLean.WrVbegG.Antrag
 
@@ -95,7 +97,7 @@ structure Antrag where
 def antragVollstaendig (a : Antrag) : Bool :=
   a.begehrenBenannt && a.textVollstaendig && bevollmaechtigteZulaessig a.bevollmaechtigte && decide (a.mindest ≤ a.erklaerungen)
 
-/-- § 5: Ob Promulgations- oder Vollzugsklauseln fehlen, ändert nichts. -/
+/-- § 5: Ob Promulgations- oder Vollzugsklauseln fehlen, ändert nichts (ausgewiesen: folgt aus der Definition). -/
 theorem klausel_unbeachtlich (a : Antrag) (k : Bool) : antragVollstaendig { a with klauseln := k } = antragVollstaendig a := rfl
 
 /-- Ein vollständiger Antrag ohne Klauseln, mit drei Bevollmächtigten und 5 000 Erklärungen. -/
@@ -123,6 +125,8 @@ structure Erklaerung where
   beglaubigt : Bool
   /-- § 7 Abs 1 Satz 3: beim persönlichen Erscheinen mit Lichtbildausweis. -/
   lichtbildausweis : Bool
+  /-- § 7 Abs 2a: die Unterschrift wird bei einem Besuch des Magistrats geleistet. -/
+  besuch : Bool
   /-- § 8 Abs 1 lit a: in der Form nach der Anlage abgegeben. -/
   inForm : Bool
   /-- § 7 Abs 1 Satz 1 und § 8 Abs 1 lit b: in der Wählerevidenz als wahlberechtigt eingetragen. -/
@@ -146,8 +150,13 @@ inductive Ausgang where
 
 /-- § 7 Abs 1 und 2, § 8 Abs 1 und 2: die Voraussetzungen, die unabhängig von der Identitätswertung feststehen. -/
 def formalErfuellt (e : Erklaerung) : Bool :=
-  e.angabenVollstaendig && e.inForm && (e.persoenlich && e.lichtbildausweis || !e.persoenlich && e.beglaubigt)
+  e.angabenVollstaendig && e.inForm && (e.persoenlich && e.lichtbildausweis || !e.persoenlich && e.beglaubigt || e.besuch)
     && (e.inEvidenz || e.belegeVorgelegt) && !e.schonAusgefertigt
+
+/-- § 7 Abs 1 Satz 3 und Abs 2a: Unterschrift beim Besuch ohne Lichtbildausweis und ohne anderen Weg; der Ausweis ist nur für das Erscheinen
+    beim Magistrat verlangt, darum ist der Fall offen. -/
+def besuchOhneAusweis (e : Erklaerung) : Bool :=
+  e.besuch && !e.lichtbildausweis && !(!e.persoenlich && e.beglaubigt)
 
 /-- § 7 und § 8: Feststehende Mängel gehen offenen Zweifeln vor. -/
 def bestaetigung (vorlage : Datum) (e : Erklaerung) : Option Ausgang :=
@@ -156,16 +165,19 @@ def bestaetigung (vorlage : Datum) (e : Erklaerung) : Option Ausgang :=
       else match e.zweifel with
         | .ja => .verweigern
         | .offen => .offen
-        | .nein => if e.inEvidenz then .bestaetigen else .bestaetigenMitEintragung)
+        | .nein => if besuchOhneAusweis e then .offen else if e.inEvidenz then .bestaetigen else .bestaetigenMitEintragung)
   else none
 
-/-- § 7 und § 8: `bestaetigen` genau dann, wenn alles erfüllt ist, keine Zweifel bestehen und die Person eingetragen ist. -/
+/-- § 7 und § 8: `bestaetigen` genau dann, wenn alles erfüllt ist, keine Zweifel bestehen, die Person eingetragen ist und kein Besuch ohne
+    Ausweis vorliegt. -/
 theorem bestaetigen_gdw (t : Datum) (e : Erklaerung) (h : Datum.le geltungsbeginnVerfahren t = true) :
-    bestaetigung t e = some .bestaetigen ↔ formalErfuellt e = true ∧ e.zweifel = .nein ∧ e.inEvidenz = true := by
-  cases hf : formalErfuellt e <;> cases hz : e.zweifel <;> cases hi : e.inEvidenz <;> simp [bestaetigung, h, hf, hz, hi]
+    bestaetigung t e = some .bestaetigen ↔
+      formalErfuellt e = true ∧ e.zweifel = .nein ∧ e.inEvidenz = true ∧ besuchOhneAusweis e = false := by
+  cases hf : formalErfuellt e <;> cases hz : e.zweifel <;> cases hi : e.inEvidenz <;> cases hb : besuchOhneAusweis e <;>
+    simp [bestaetigung, h, hf, hz, hi, hb]
 
 /-- Eine vollständige Erklärung, persönlich mit Ausweis, eingetragen, ohne Zweifel. -/
-def beispielErklaerung : Erklaerung := ⟨true, true, false, true, true, true, false, .nein, false⟩
+def beispielErklaerung : Erklaerung := ⟨true, true, false, true, false, true, true, false, .nein, false⟩
 
 /-- Grenzen: Ausweis fehlt, Unterschrift weder vor dem Magistrat noch beglaubigt, schon ausgefertigt, Zweifel ja oder offen, falsche Form, vor dem
     20. April 2016 keine Antwort. -/
@@ -179,6 +191,8 @@ theorem bestaetigung_grenzen :
     bestaetigung ⟨2027, 3, 1⟩ { beispielErklaerung with zweifel := .ja } = some .verweigern ∧
     bestaetigung ⟨2027, 3, 1⟩ { beispielErklaerung with zweifel := .offen } = some .offen ∧
     bestaetigung ⟨2027, 3, 1⟩ { beispielErklaerung with inForm := false, zweifel := .offen } = some .verweigern ∧
+    bestaetigung ⟨2027, 3, 1⟩ { beispielErklaerung with persoenlich := false, besuch := true, lichtbildausweis := false } = some .offen ∧
+    bestaetigung ⟨2027, 3, 1⟩ { beispielErklaerung with persoenlich := false, besuch := true } = some .bestaetigen ∧
     bestaetigung ⟨2016, 4, 19⟩ beispielErklaerung = none ∧
     bestaetigung ⟨2016, 4, 20⟩ beispielErklaerung = some .bestaetigen := by
   decide +kernel
