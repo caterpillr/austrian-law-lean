@@ -50,7 +50,7 @@ Abgefragt: VwGH zu § 360 (102 Treffer, sieben gelesen), VfGH zu § 360 (1 Treff
 
 ### Der Gastgarten-Verweis auf den letzten Satz des Abs 4 trifft seit Ende 2025 einen anderen Satz
 
-**Art:** Erweiterung
+**Art:** Novelle
 
 **Wortlaut:** § 76a Abs 5 Satz 3 lautet: „§ 360 Abs. 4 letzter Satz und Abs. 5 sind sinngemäß anzuwenden.“ Als § 76a diese Fassung bekam (23. Juli 2024), war der letzte Satz von § 360 Abs 4 der Satz über die Zustellung nach § 19 ZustG;
 seit 24. Dezember 2025 ist es der Satz über IPPC-Anlagen und Umwelt.
@@ -65,7 +65,7 @@ seit 24. Dezember 2025 ist es der Satz über IPPC-Anlagen und Umwelt.
 
 ## Befunde
 
-* **Die Behörde darf nicht sofort schließen, wenn nur der Verdacht der Z 2 oder 3 besteht: zuerst die Aufforderung (`erst_auffordern_dann_bescheid`).**
+* **Allein wegen dieses Verdachts fordert die Behörde zuerst auf; bei Gefahr kann Abs 4 sofortiges Handeln erlauben (`erst_auffordern_dann_bescheid`).**
 * **Ohne Anlagengenehmigung kann man sich retten, wenn die Behörde keine Bedenken hat und in der gesetzten Frist angesucht wird; nicht bei Anlagen der Anlage 3 (`legalisierung_grenzen`).**
 * **Ein offenkundiger Fall ohne Gewerbeberechtigung verpflichtet zur Schließung an Ort und Stelle (`sofortmassnahmen`).**
 * **Ohne schriftlichen Bescheid binnen eines Monats gilt die Maßnahme als aufgehoben (`bescheid_binnen_monat`).**

@@ -161,17 +161,14 @@ Nicht abgefragt.
 
 ## Spannungen
 
-### Der Tag, an dem ein gelöschter Eintrag verschwinden muss, ist nicht für alle gleich beschrieben
+**Wortlautfragen ohne eigenen Rechtssatz (nicht als Spannung geführt)**
 
-**Art:** Unbestimmt
-
-**Wortlaut:** Die Sätze über gescheiterte Verfahren sagen ‚nach Ablauf eines Jahres nach der Eintragung‘, die Sätze über Ausschlüsse ‚am Folgetag‘.
-
-**Modell:** Beim Jahr ist die Löschung ab dem Tag nach dem Jahrestag fällig; beim Ausschluss genau am Folgetag.
+* Die Sätze über gescheiterte Verfahren sagen ‚nach Ablauf eines Jahres nach der Eintragung‘, die Sätze über Ausschlüsse ‚am Folgetag‘. Beim Jahr ist die Löschung im Modell ab dem Tag nach dem Jahrestag fällig, beim
+  Ausschluss genau am Folgetag.
 
 ## Befunde
 
-* **Ins Register kommen Geburtsdatum, Standort und GISA-Zahl jeder eingetragenen Person; die Versicherungsdaten nur bei Vermittlern (`datenumfang`).**
+* **Ins Register kommen bei natürlichen Personen das Geburtsdatum, bei allen Standort und GISA-Zahl; die Versicherungsdaten nur bei Vermittlern (`datenumfang`).**
 * **Abgewiesene oder zurückgezogene Nachsichtsanträge stehen höchstens ein Jahr im Register (`loeschung_nach_einem_jahr`).**
 * **Strafdaten dürfen nicht eingetragen werden, nur für höchstens drei Tage gespeichert (`strafdaten_drei_tage`).**
 * **Wer wissen will, wer für seine Daten verantwortlich ist, bekommt die Auskunft binnen zwölf Wochen (`zustaendigen_verantwortlichen_erfragen`).**
@@ -188,6 +185,7 @@ Die Organisation der Datenverarbeitung (Abs 1 Satz 1 und 2, Abs 3 Satz 1, 2 und 
 
 @nicht-modelliert 10007517/p365/abs1/satz1: Beschreibung der Registerführung, keine Rechtsfolge für Betriebe
 @nicht-modelliert 10007517/p365/abs1/satz2: gemeinsame Verantwortlichkeit, Organisation der Behörden
+@nicht-modelliert 10007517/p365/abs1/satz3: Verweis auf die §§ 365a, 365b und 365d, die die Eintragung regeln und dort gerechnet sind
 @nicht-modelliert 10007517/p365/abs3/satz1: Auftragsverarbeiterfunktion der Stadt Wien
 @nicht-modelliert 10007517/p365/abs3/satz2: Datenschutzpflichten der Stadt Wien als Auftragsverarbeiter
 @nicht-modelliert 10007517/p365/abs3/satz4: Datensicherheit, Organisation der Stadt Wien
@@ -199,7 +197,7 @@ Die Organisation der Datenverarbeitung (Abs 1 Satz 1 und 2, Abs 3 Satz 1, 2 und 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 365, 365a, 365b, 365d GewO 1994 | `datenumfang`, `loeschung_nach_einem_jahr`, `loeschung_nach_ausschluss`, `strafdaten_drei_tage`, `zustaendigen_verantwortlichen_erfragen`
+-- Modultabelle: §§ 365, 365a, 365b, 365d GewO 1994 | `datenumfang`, `haftung_je_gewerbe`, `loeschung_nach_einem_jahr`, `loeschung_nach_ausschluss`, `strafdaten_drei_tage`, `zustaendigen_verantwortlichen_erfragen`
 
 namespace AustrianLawLean.GewO.Gisa365
 
@@ -218,7 +216,12 @@ def fassung365d : Datum := ⟨2018, 10, 1⟩
 /-- § 365a Abs 1 Z 1 bis 20: natürliche Personen in Funktionen. -/
 inductive NatAbs1 where
   | z1Funktion | z2Name | z3Grade | z4Geburtsdatum | z5Gewerbe | z6Standorte | z7Entstehen | z8Bestellung | z9BeginnEnde | z10Fortbetriebsart
-  | z11GisaZahlGln | z12Firma | z13Haftungsangaben | z14Form | z15Agenturverhaeltnisse | z16Empfangsberechtigung | z17Haftpflicht | z18Ruhen | z19Kreditvermittlung | z20Vermerke
+  | z11GisaZahlGln | z12Firma
+  /-- Z 13: Haftungsabsicherung des Immobilientreuhänders (§ 117 Abs 7). -/
+  | z13Haftung117
+  /-- Z 13 lit a bis g, nur bei Vermittlern. -/
+  | z13aEwr | z13bHaftendeUnternehmen | z13cHinweis137c | z13dHaftung136a | z13eWertpapierOderGebunden | z13fEntziehungsvermerk | z13gVerstaendigungen137b
+  | z14Form | z15Agenturverhaeltnisse | z16Empfangsberechtigung | z17Haftpflicht | z18Ruhen | z19Kreditvermittlung | z20Vermerke
   deriving DecidableEq, Repr
 
 /-- § 365a Abs 2 Z 1 bis 13. -/
@@ -229,7 +232,11 @@ inductive NatAbs2 where
 
 /-- § 365b Abs 1 Z 1 bis 17: andere Rechtsträger. -/
 inductive RtAbs1 where
-  | z1Funktion | z2Gewerbe | z3Standorte | z4Geschaeftsanschrift | z5Entstehen | z6Fortbetriebsart | z7Rechtsform | z8GisaZahlGln | z9Firma | z10Haftungsangaben
+  | z1Funktion | z2Gewerbe | z3Standorte | z4Geschaeftsanschrift | z5Entstehen | z6Fortbetriebsart | z7Rechtsform | z8GisaZahlGln | z9Firma
+  /-- Z 10: Haftungsabsicherung des Immobilientreuhänders (§ 117 Abs 7). -/
+  | z10Haftung117
+  /-- Z 10 lit a bis h, nur bei Vermittlern. -/
+  | z10aLeitungsorgan | z10bEwr | z10cHaftendeUnternehmen | z10dHinweis137c | z10eHaftung136a | z10fWertpapierOderGebunden | z10gEntziehungsvermerk | z10hVerstaendigungen137b
   | z11Form | z12Agenturverhaeltnisse | z13Empfangsberechtigung | z14Haftpflicht | z15Ruhen | z16Kreditvermittlung | z17Vermerke
   deriving DecidableEq, Repr
 
@@ -255,19 +262,20 @@ inductive NatFunktion where
   | andere
   deriving DecidableEq, Repr
 
-/-- **§ 365a Abs 1 Satz 1:** Einzutragen sind natürliche Personen, die als Gewerbeinhaber, Fortbetriebsberechtigte, Geschäftsführer oder Filialgeschäftsführer tätig sind.
+/-- **§ 365a Abs 1 Satz 1:** Einzutragen sind natürliche Personen, die als Gewerbeinhaber, Fortbetriebsberechtigte, Geschäftsführer oder Filialgeschäftsführer tätig sind; für andere sagt der Satz nichts
+    (weitere Personen nennen Abs 2 und § 365b Abs 2).
     * @key 10007517/p365a/abs1/satz1 -/
-def natuerlichEinzutragen (tag : Datum) (f : NatFunktion) : Option Bool :=
+def natuerlichEinzutragen (tag : Datum) (f : NatFunktion) : Option (Aussage Bool) :=
   seit fassung365a tag (match f with
-    | .andere => false
-    | _ => true)
+    | .andere => .nichtGeregelt
+    | _ => .gilt true)
 
 /-- **§ 365b Abs 1 Satz 1:** Andere Rechtsträger nur als Gewerbeinhaber oder Fortbetriebsberechtigte.
     * @key 10007517/p365b/abs1/satz1 -/
-def rechtstraegerEinzutragen (tag : Datum) (f : NatFunktion) : Option Bool :=
+def rechtstraegerEinzutragen (tag : Datum) (f : NatFunktion) : Option (Aussage Bool) :=
   seit fassung365a tag (match f with
-    | .gewerbeinhaber | .fortbetriebsberechtigt => true
-    | _ => false)
+    | .gewerbeinhaber | .fortbetriebsberechtigt => .gilt true
+    | _ => .nichtGeregelt)
 
 /-- Die Merkmale des Gewerbes, an die die besonderen Daten anknüpfen. -/
 structure Merkmale where
@@ -288,7 +296,10 @@ structure Merkmale where
 /-- Versicherungsvermittelnd nach Z 13, 14 und 16: eigens oder über die Vermögensberatung. -/
 def Merkmale.vermittelt (m : Merkmale) : Bool := m.versicherungsvermittlung || (m.vermoegensberatung && !m.versicherungAusgeschlossen)
 
-/-- **§ 365a Abs 1 Z 1 bis 20:** Gehört die Datenart zum Eintrag einer natürlichen Person? Z 13 bis 19 nur bei den genannten Gewerben.
+/-- Die Stelle sagt ja, wenn die Voraussetzung erfüllt ist, sonst nichts. -/
+def wenn (b : Bool) : Aussage Bool := if b then .gilt true else .nichtGeregelt
+
+/-- **§ 365a Abs 1 Z 1 bis 20:** Gehört die Datenart zum Eintrag einer natürlichen Person? Z 13 bis 19 nur bei den genannten Gewerben; sonst sagt der Satz nichts.
     * @key 10007517/p365a/abs1/satz2
     * @key 10007517/p365a/abs1/z1
     * @key 10007517/p365a/abs1/z2
@@ -317,16 +328,18 @@ def Merkmale.vermittelt (m : Merkmale) : Bool := m.versicherungsvermittlung || (
     * @key 10007517/p365a/abs1/z18
     * @key 10007517/p365a/abs1/z19
     * @key 10007517/p365a/abs1/z20 -/
-def gehoertZuNatuerlich (tag : Datum) (m : Merkmale) (d : NatAbs1) : Option Bool :=
-  seit fassung365a tag (match d with
-    | .z13Haftungsangaben => m.immobilientreuhaender || m.vermittelt
+def gehoertZuNatuerlich (tag : Datum) (m : Merkmale) (d : NatAbs1) : Option (Aussage Bool) :=
+  seit fassung365a tag (wenn (match d with
+    | .z13Haftung117 => m.immobilientreuhaender
+    | .z13aEwr | .z13bHaftendeUnternehmen | .z13cHinweis137c | .z13eWertpapierOderGebunden | .z13fEntziehungsvermerk | .z13gVerstaendigungen137b => m.vermittelt
+    | .z13dHaftung136a => m.vermittelt && m.vermoegensberatung
     | .z14Form => m.vermittelt
-    | .z15Agenturverhaeltnisse => m.versicherungsvermittlung
+    | .z15Agenturverhaeltnisse => m.vermittelt
     | .z16Empfangsberechtigung => m.vermittelt && m.empfangsberechtigt
     | .z17Haftpflicht => m.baumeister
     | .z18Ruhen => m.versicherungsvermittlung || m.immobilientreuhaender || m.baumeister || m.vermoegensberatung
     | .z19Kreditvermittlung => m.kreditvermittler
-    | _ => true)
+    | _ => true))
 
 /-- **§ 365b Abs 1 Z 1 bis 17:** Gehört die Datenart zum Eintrag eines anderen Rechtsträgers?
     * @key 10007517/p365b/abs1/satz2
@@ -355,16 +368,18 @@ def gehoertZuNatuerlich (tag : Datum) (m : Merkmale) (d : NatAbs1) : Option Bool
     * @key 10007517/p365b/abs1/z15
     * @key 10007517/p365b/abs1/z16
     * @key 10007517/p365b/abs1/z17 -/
-def gehoertZuRechtstraeger (tag : Datum) (m : Merkmale) (d : RtAbs1) : Option Bool :=
-  seit fassung365a tag (match d with
-    | .z10Haftungsangaben => m.immobilientreuhaender || m.vermittelt
+def gehoertZuRechtstraeger (tag : Datum) (m : Merkmale) (d : RtAbs1) : Option (Aussage Bool) :=
+  seit fassung365a tag (wenn (match d with
+    | .z10Haftung117 => m.immobilientreuhaender
+    | .z10aLeitungsorgan | .z10bEwr | .z10cHaftendeUnternehmen | .z10dHinweis137c | .z10fWertpapierOderGebunden | .z10gEntziehungsvermerk | .z10hVerstaendigungen137b => m.vermittelt
+    | .z10eHaftung136a => m.vermittelt && m.vermoegensberatung
     | .z11Form => m.vermittelt
-    | .z12Agenturverhaeltnisse => m.versicherungsvermittlung
+    | .z12Agenturverhaeltnisse => m.vermittelt
     | .z13Empfangsberechtigung => m.vermittelt && m.empfangsberechtigt
     | .z14Haftpflicht => m.baumeister
     | .z15Ruhen => m.versicherungsvermittlung || m.immobilientreuhaender || m.baumeister || m.vermoegensberatung
     | .z16Kreditvermittlung => m.kreditvermittler
-    | _ => true)
+    | _ => true))
 
 /-- Die Anlässe der weiteren Eintragungen (§ 365a Abs 2, § 365b Abs 2). -/
 inductive Anlass2 where
@@ -396,11 +411,11 @@ inductive Anlass2 where
     * @key 10007517/p365a/abs2/z13/lita
     * @key 10007517/p365a/abs2/z13/litb
     * @key 10007517/p365a/abs2/z13/litc -/
-def weitereNatuerlich (tag : Datum) (a : Anlass2) (d : NatAbs2) : Option Bool :=
-  seit fassung365a tag (match d with
+def weitereNatuerlich (tag : Datum) (a : Anlass2) (d : NatAbs2) : Option (Aussage Bool) :=
+  seit fassung365a tag (wenn (match d with
     | .z10Verfahrensdaten => a == .verfahrenOhneEintragung
     | .z13Ausschlussdaten => a == .ausschluss13Abs8
-    | _ => a == .eingetragen)
+    | _ => a == .eingetragen))
 
 /-- **§ 365b Abs 2:** Weitere Angaben bei anderen Rechtsträgern.
     * @key 10007517/p365b/abs2/satz1
@@ -426,13 +441,13 @@ def weitereNatuerlich (tag : Datum) (a : Anlass2) (d : NatAbs2) : Option Bool :=
     * @key 10007517/p365b/abs2/z7/lite
     * @key 10007517/p365b/abs2/z7/litf
     * @key 10007517/p365b/abs2/z7/litg -/
-def weitereRechtstraeger (tag : Datum) (a : Anlass2) (d : RtAbs2) : Option Bool :=
-  seit fassung365a tag (match d with
+def weitereRechtstraeger (tag : Datum) (a : Anlass2) (d : RtAbs2) : Option (Aussage Bool) :=
+  seit fassung365a tag (wenn (match d with
     | .z5Nachsichtsverfahren => a == .verfahrenOhneEintragung
     | .z7Ausschlussdaten => a == .ausschluss13Abs8
-    | _ => a == .eingetragen)
+    | _ => a == .eingetragen))
 
-/-- **§ 365d:** Bei Pauschalreisen und verbundenen Reiseleistungen die Daten Z 1 bis 6 (näher durch Verordnung).
+/-- **§ 365d:** Bei Pauschalreisen und verbundenen Reiseleistungen sind die Daten Z 1 bis 6 einzutragen (näher durch Verordnung).
     * @key 10007517/p365d/t1/satz1
     * @key 10007517/p365d/z1
     * @key 10007517/p365d/z2
@@ -440,15 +455,10 @@ def weitereRechtstraeger (tag : Datum) (a : Anlass2) (d : RtAbs2) : Option Bool 
     * @key 10007517/p365d/z4
     * @key 10007517/p365d/z5
     * @key 10007517/p365d/z6 -/
-def reiseEinzutragen (tag : Datum) (veranstaltetPauschalreisenOderVermitteltVerbundene : Bool) (d : Reise) : Option (Aussage Bool) :=
+def reiseDaten (tag : Datum) (veranstaltetPauschalreisenOderVermitteltVerbundene : Bool) : Option (Aussage (List Reise)) :=
   seit fassung365d tag (
-    if !veranstaltetPauschalreisenOderVermitteltVerbundene then .nichtGeregelt
-    else match d with
-      | .z1Berechtigung | .z2Umsatz | .z3Sicherheit | .z4Versicherer | .z5Abwickler | .z6Zahlungsmodalitaeten => .gilt true)
-
-/-- **§ 365 Abs 1 Satz 3:** Die Behörde trägt Daten und Änderungen ein.
-    * @key 10007517/p365/abs1/satz3 -/
-def aenderungEinzutragen (tag : Datum) (datenGeaendert : Bool) : Option Bool := seit fassung365 tag datenGeaendert
+    if veranstaltetPauschalreisenOderVermitteltVerbundene then .gilt [.z1Berechtigung, .z2Umsatz, .z3Sicherheit, .z4Versicherer, .z5Abwickler, .z6Zahlungsmodalitaeten]
+    else .nichtGeregelt)
 
 /-! ## Löschung -/
 
@@ -573,56 +583,74 @@ def auskunftRechtzeitig (tag : Datum) (antrag erledigt : Datum) : Option Wertung
 /-- Ein Gewerbe ohne besondere Merkmale. -/
 def ohneMerkmale : Merkmale := ⟨false, false, false, false, false, false, false⟩
 
-/-- **§§ 365a, 365b Abs 1:** Grunddaten immer, besondere Daten nur beim passenden Gewerbe. -/
+/-- **§§ 365a, 365b Abs 1:** Grunddaten immer, besondere Daten nur beim passenden Gewerbe; wen ein Satz nicht nennt, dazu sagt er nichts. -/
 theorem datenumfang :
     let t := fassung365a
     let v : Merkmale := { ohneMerkmale with versicherungsvermittlung := true }
-    natuerlichEinzutragen t .geschaeftsfuehrer = some true ∧ natuerlichEinzutragen t .andere = some false ∧
-    rechtstraegerEinzutragen t .gewerbeinhaber = some true ∧ rechtstraegerEinzutragen t .geschaeftsfuehrer = some false ∧
-    gehoertZuNatuerlich t ohneMerkmale .z4Geburtsdatum = some true ∧ gehoertZuNatuerlich t ohneMerkmale .z14Form = some false ∧
-    gehoertZuNatuerlich t v .z14Form = some true ∧ gehoertZuNatuerlich t v .z16Empfangsberechtigung = some false ∧
-    gehoertZuNatuerlich t { v with empfangsberechtigt := true } .z16Empfangsberechtigung = some true ∧
-    gehoertZuNatuerlich t { ohneMerkmale with vermoegensberatung := true } .z14Form = some true ∧
-    gehoertZuNatuerlich t { ohneMerkmale with vermoegensberatung := true, versicherungAusgeschlossen := true } .z14Form = some false ∧
-    gehoertZuNatuerlich t { ohneMerkmale with vermoegensberatung := true, versicherungAusgeschlossen := true } .z18Ruhen = some true ∧
-    gehoertZuRechtstraeger t { ohneMerkmale with baumeister := true } .z14Haftpflicht = some true ∧
-    gehoertZuRechtstraeger t { ohneMerkmale with kreditvermittler := true } .z16Kreditvermittlung = some true ∧
-    weitereNatuerlich t .eingetragen .z4Wohnanschrift = some true ∧ weitereNatuerlich t .eingetragen .z13Ausschlussdaten = some false ∧
-    weitereNatuerlich t .ausschluss13Abs8 .z13Ausschlussdaten = some true ∧
-    weitereRechtstraeger t .verfahrenOhneEintragung .z5Nachsichtsverfahren = some true ∧
-    reiseEinzutragen t true .z2Umsatz = some (.gilt true) ∧ reiseEinzutragen t false .z2Umsatz = some .nichtGeregelt ∧
-    aenderungEinzutragen t true = some true ∧ gehoertZuNatuerlich ⟨2024, 7, 22⟩ v .z14Form = none := by decide
+    let g : Merkmale := { ohneMerkmale with vermoegensberatung := true }
+    natuerlichEinzutragen t .geschaeftsfuehrer = some (.gilt true) ∧ natuerlichEinzutragen t .andere = some .nichtGeregelt ∧
+    rechtstraegerEinzutragen t .gewerbeinhaber = some (.gilt true) ∧ rechtstraegerEinzutragen t .geschaeftsfuehrer = some .nichtGeregelt ∧
+    gehoertZuNatuerlich t ohneMerkmale .z4Geburtsdatum = some (.gilt true) ∧ gehoertZuNatuerlich t ohneMerkmale .z14Form = some .nichtGeregelt ∧
+    gehoertZuNatuerlich t v .z14Form = some (.gilt true) ∧ gehoertZuNatuerlich t v .z16Empfangsberechtigung = some .nichtGeregelt ∧
+    gehoertZuNatuerlich t { v with empfangsberechtigt := true } .z16Empfangsberechtigung = some (.gilt true) ∧
+    gehoertZuNatuerlich t g .z14Form = some (.gilt true) ∧ gehoertZuNatuerlich t g .z15Agenturverhaeltnisse = some (.gilt true) ∧
+    gehoertZuNatuerlich t { g with versicherungAusgeschlossen := true } .z14Form = some .nichtGeregelt ∧
+    gehoertZuNatuerlich t { g with versicherungAusgeschlossen := true } .z15Agenturverhaeltnisse = some .nichtGeregelt ∧
+    gehoertZuNatuerlich t { g with versicherungAusgeschlossen := true } .z18Ruhen = some (.gilt true) ∧
+    gehoertZuRechtstraeger t { ohneMerkmale with baumeister := true } .z14Haftpflicht = some (.gilt true) ∧
+    gehoertZuRechtstraeger t { ohneMerkmale with kreditvermittler := true } .z16Kreditvermittlung = some (.gilt true) ∧
+    weitereNatuerlich t .eingetragen .z4Wohnanschrift = some (.gilt true) ∧ weitereNatuerlich t .eingetragen .z13Ausschlussdaten = some .nichtGeregelt ∧
+    weitereNatuerlich t .ausschluss13Abs8 .z13Ausschlussdaten = some (.gilt true) ∧
+    weitereRechtstraeger t .eingetragen .z3PersonenMitEinfluss = some (.gilt true) ∧
+    weitereRechtstraeger t .verfahrenOhneEintragung .z5Nachsichtsverfahren = some (.gilt true) ∧
+    reiseDaten t true = some (.gilt [.z1Berechtigung, .z2Umsatz, .z3Sicherheit, .z4Versicherer, .z5Abwickler, .z6Zahlungsmodalitaeten]) ∧
+    reiseDaten t false = some .nichtGeregelt ∧ gehoertZuNatuerlich ⟨2024, 7, 22⟩ v .z14Form = none := by decide
 
-set_option maxRecDepth 10000 in
-/-- Jedes Merkmal öffnet seine Datenarten für sich allein; Grunddaten brauchen keines. -/
+set_option maxRecDepth 20000 in
+/-- Jedes Merkmal öffnet seine Datenarten für sich allein; Grunddaten brauchen keines. Die Buchstaben der Z 13 bzw. Z 10 gelten nur für Vermittler, die Haftung nach § 117 Abs 7 nur für Immobilientreuhänder. -/
 theorem merkmale_einzeln :
+    let t := fassung365a
+    let i : Merkmale := { ohneMerkmale with immobilientreuhaender := true }
+    let v : Merkmale := { ohneMerkmale with versicherungsvermittlung := true }
+    let g : Merkmale := { ohneMerkmale with vermoegensberatung := true }
+    let nat : List NatAbs1 := [.z13aEwr, .z13bHaftendeUnternehmen, .z13cHinweis137c, .z13eWertpapierOderGebunden, .z13fEntziehungsvermerk, .z13gVerstaendigungen137b, .z14Form, .z15Agenturverhaeltnisse]
+    let rt : List RtAbs1 := [.z10aLeitungsorgan, .z10bEwr, .z10cHaftendeUnternehmen, .z10dHinweis137c, .z10fWertpapierOderGebunden, .z10gEntziehungsvermerk, .z10hVerstaendigungen137b, .z11Form, .z12Agenturverhaeltnisse]
+    nat.map (gehoertZuNatuerlich t v) = List.replicate 8 (some (.gilt true)) ∧ nat.map (gehoertZuNatuerlich t g) = List.replicate 8 (some (.gilt true)) ∧
+    nat.map (gehoertZuNatuerlich t i) = List.replicate 8 (some .nichtGeregelt) ∧ nat.map (gehoertZuNatuerlich t ohneMerkmale) = List.replicate 8 (some .nichtGeregelt) ∧
+    rt.map (gehoertZuRechtstraeger t v) = List.replicate 9 (some (.gilt true)) ∧ rt.map (gehoertZuRechtstraeger t g) = List.replicate 9 (some (.gilt true)) ∧
+    rt.map (gehoertZuRechtstraeger t i) = List.replicate 9 (some .nichtGeregelt) ∧ rt.map (gehoertZuRechtstraeger t ohneMerkmale) = List.replicate 9 (some .nichtGeregelt) := by decide +kernel
+
+set_option maxRecDepth 20000 in
+/-- Die Haftung nach § 117 Abs 7 und nach § 136a Abs 12 und die übrigen bedingten Datenarten. -/
+theorem haftung_je_gewerbe :
     let t := fassung365a
     let i : Merkmale := { ohneMerkmale with immobilientreuhaender := true }
     let v : Merkmale := { ohneMerkmale with versicherungsvermittlung := true }
     let b : Merkmale := { ohneMerkmale with baumeister := true }
     let g : Merkmale := { ohneMerkmale with vermoegensberatung := true }
-    [NatAbs1.z13Haftungsangaben, .z14Form, .z15Agenturverhaeltnisse, .z16Empfangsberechtigung, .z17Haftpflicht, .z18Ruhen, .z19Kreditvermittlung].map (gehoertZuNatuerlich t ohneMerkmale) =
-      List.replicate 7 (some false) ∧
-    [RtAbs1.z10Haftungsangaben, .z11Form, .z12Agenturverhaeltnisse, .z13Empfangsberechtigung, .z14Haftpflicht, .z15Ruhen, .z16Kreditvermittlung].map (gehoertZuRechtstraeger t ohneMerkmale) =
-      List.replicate 7 (some false) ∧
-    gehoertZuRechtstraeger t ohneMerkmale .z2Gewerbe = some true ∧
-    gehoertZuNatuerlich t i .z13Haftungsangaben = some true ∧ gehoertZuRechtstraeger t i .z10Haftungsangaben = some true ∧
-    gehoertZuNatuerlich t v .z13Haftungsangaben = some true ∧ gehoertZuRechtstraeger t v .z10Haftungsangaben = some true ∧
-    gehoertZuRechtstraeger t v .z11Form = some true ∧ gehoertZuRechtstraeger t v .z12Agenturverhaeltnisse = some true ∧
-    gehoertZuRechtstraeger t v .z13Empfangsberechtigung = some false ∧
-    gehoertZuRechtstraeger t { v with empfangsberechtigt := true } .z13Empfangsberechtigung = some true ∧
-    gehoertZuRechtstraeger t { ohneMerkmale with empfangsberechtigt := true } .z13Empfangsberechtigung = some false ∧
-    [i, v, b, g].map (fun m => gehoertZuNatuerlich t m .z18Ruhen) = List.replicate 4 (some true) ∧
-    [i, v, b, g].map (fun m => gehoertZuRechtstraeger t m .z15Ruhen) = List.replicate 4 (some true) := by decide
+    gehoertZuNatuerlich t i .z13Haftung117 = some (.gilt true) ∧ gehoertZuRechtstraeger t i .z10Haftung117 = some (.gilt true) ∧
+    gehoertZuNatuerlich t v .z13Haftung117 = some .nichtGeregelt ∧ gehoertZuRechtstraeger t v .z10Haftung117 = some .nichtGeregelt ∧
+    gehoertZuNatuerlich t g .z13dHaftung136a = some (.gilt true) ∧ gehoertZuRechtstraeger t g .z10eHaftung136a = some (.gilt true) ∧
+    gehoertZuNatuerlich t v .z13dHaftung136a = some .nichtGeregelt ∧ gehoertZuRechtstraeger t v .z10eHaftung136a = some .nichtGeregelt ∧
+    gehoertZuNatuerlich t { g with versicherungAusgeschlossen := true } .z13dHaftung136a = some .nichtGeregelt ∧
+    gehoertZuRechtstraeger t { g with versicherungAusgeschlossen := true } .z10eHaftung136a = some .nichtGeregelt ∧
+    [NatAbs1.z16Empfangsberechtigung, .z17Haftpflicht, .z19Kreditvermittlung].map (gehoertZuNatuerlich t ohneMerkmale) = List.replicate 3 (some .nichtGeregelt) ∧
+    [RtAbs1.z13Empfangsberechtigung, .z14Haftpflicht, .z15Ruhen, .z16Kreditvermittlung].map (gehoertZuRechtstraeger t ohneMerkmale) = List.replicate 4 (some .nichtGeregelt) ∧
+    gehoertZuNatuerlich t ohneMerkmale .z18Ruhen = some .nichtGeregelt ∧ gehoertZuRechtstraeger t ohneMerkmale .z2Gewerbe = some (.gilt true) ∧
+    gehoertZuRechtstraeger t v .z13Empfangsberechtigung = some .nichtGeregelt ∧
+    gehoertZuRechtstraeger t { v with empfangsberechtigt := true } .z13Empfangsberechtigung = some (.gilt true) ∧
+    gehoertZuRechtstraeger t { ohneMerkmale with empfangsberechtigt := true } .z13Empfangsberechtigung = some .nichtGeregelt ∧
+    [i, v, b, g].map (fun m => gehoertZuNatuerlich t m .z18Ruhen) = List.replicate 4 (some (.gilt true)) ∧
+    [i, v, b, g].map (fun m => gehoertZuRechtstraeger t m .z15Ruhen) = List.replicate 4 (some (.gilt true)) := by decide +kernel
 
 /-- Weitere Angaben: Jede Datenart gehört zu genau einem Anlass. -/
 theorem weitere_angaben_je_anlass :
     let t := fassung365a
-    weitereNatuerlich t .verfahrenOhneEintragung .z10Verfahrensdaten = some true ∧ weitereNatuerlich t .eingetragen .z10Verfahrensdaten = some false ∧
-    weitereNatuerlich t .verfahrenOhneEintragung .z2Geschlecht = some false ∧
-    weitereRechtstraeger t .eingetragen .z7Ausschlussdaten = some false ∧ weitereRechtstraeger t .ausschluss13Abs8 .z7Ausschlussdaten = some true ∧
-    weitereRechtstraeger t .eingetragen .z6Kur = some true ∧ weitereRechtstraeger t .verfahrenOhneEintragung .z6Kur = some false ∧
-    weitereRechtstraeger t .ausschluss13Abs8 .z6Kur = some false ∧
+    weitereNatuerlich t .verfahrenOhneEintragung .z10Verfahrensdaten = some (.gilt true) ∧ weitereNatuerlich t .eingetragen .z10Verfahrensdaten = some .nichtGeregelt ∧
+    weitereNatuerlich t .verfahrenOhneEintragung .z2Geschlecht = some .nichtGeregelt ∧
+    weitereRechtstraeger t .eingetragen .z7Ausschlussdaten = some .nichtGeregelt ∧ weitereRechtstraeger t .ausschluss13Abs8 .z7Ausschlussdaten = some (.gilt true) ∧
+    weitereRechtstraeger t .eingetragen .z6Kur = some (.gilt true) ∧ weitereRechtstraeger t .verfahrenOhneEintragung .z6Kur = some .nichtGeregelt ∧
+    weitereRechtstraeger t .ausschluss13Abs8 .z6Kur = some .nichtGeregelt ∧
     loeschenRechtstraegerVerfahren t .stattgegeben ⟨2027, 3, 1⟩ ⟨2030, 1, 1⟩ = some (.gilt false) ∧
     loeschenRechtstraegerVerfahren t .abweisung ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = some (.gilt false) := by decide
 
@@ -681,8 +709,7 @@ theorem beginn_365_bis_365d :
     (strafdatenSpeicherbar ⟨2024, 7, 23⟩ true ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩).isSome = true ∧ (strafdatenSpeicherbar ⟨2024, 7, 22⟩ true ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩).isSome = false ∧
     (svNummerAnzugeben ⟨2024, 7, 23⟩ true .andere true).isSome = true ∧ (svNummerAnzugeben ⟨2024, 7, 22⟩ true .andere true).isSome = false ∧
     (abfrageDaten ⟨2024, 7, 23⟩ .strafregister true).isSome = true ∧ (abfrageDaten ⟨2024, 7, 22⟩ .strafregister true).isSome = false ∧
-    (reiseEinzutragen ⟨2018, 10, 1⟩ true .z1Berechtigung).isSome = true ∧ (reiseEinzutragen ⟨2018, 9, 30⟩ true .z1Berechtigung).isSome = false ∧
-    (aenderungEinzutragen ⟨2018, 10, 1⟩ true).isSome = true ∧ (aenderungEinzutragen ⟨2018, 9, 30⟩ true).isSome = false ∧
+    (reiseDaten ⟨2018, 10, 1⟩ true).isSome = true ∧ (reiseDaten ⟨2018, 9, 30⟩ true).isSome = false ∧
     (dsgvoAnfrage ⟨2018, 10, 1⟩ true).isSome = true ∧ (dsgvoAnfrage ⟨2018, 9, 30⟩ true).isSome = false ∧
     (auskunftRechtzeitig ⟨2018, 10, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩).isSome = true ∧ (auskunftRechtzeitig ⟨2018, 9, 30⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩).isSome = false := by decide +kernel
 

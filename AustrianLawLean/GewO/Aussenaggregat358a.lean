@@ -40,13 +40,13 @@ Zu § 358a nicht abgefragt: Die Bestimmung ist erst seit 30. Oktober 2026 in Kra
 ## Spannungen
 
 **Wortlautfragen:**
-* Abs 7 nennt ‚§ 366 Z 11‘; die Ziffer steht in § 366 Abs 1 (»wer in Bescheiden gemäß § 358a Abs. 3 auferlegte Maßnahmen nicht trifft«). Der Absatz fehlt im Verweis; eine andere Z 11 gibt es in § 366 nicht.
+* Abs 7 nennt ‚§ 366 Z 11‘; die Ziffer steht in § 366 Abs 1 (`NOR40281314`: „wer in Bescheiden gemäß § 358a Abs. 3 auferlegte Maßnahmen nicht trifft“). Der Absatz fehlt im Verweis; eine andere Z 11 gibt es in § 366 nicht.
 * Die Übertretung nach § 366 Abs 1 Z 11 besteht darin, auferlegte Maßnahmen nicht zu treffen. Ein Bescheid ohne Maßnahmen kann so nicht übertreten werden.
 
 ## Befunde
 
 * **Nur der Lärm zählt: Kommt eine Störung auch von etwas anderem, braucht die Anlage eine Genehmigung (`andere_auswirkungen_genehmigungspflichtig`).**
-* **Wer schon eine Genehmigung hat, ein Verfahren offen hat oder eine Aufforderung der Behörde nach § 360 bekommen hat, dessen Antrag wird zurückgewiesen (`zurueckweisung_geht_vor`).**
+* **Wer schon eine Genehmigung hat, ein Verfahren offen hat oder eine Aufforderung der Behörde nach § 360 bekommen hat, dessen Antrag wird zurückgewiesen (`aussenaggregat_zurueckweisung_geht_vor`).**
 * **Eine später erteilte Genehmigung hebt die Feststellung auf (`genehmigung_hebt_feststellung_auf`).**
 
 ## Annahmen
@@ -61,7 +61,7 @@ Die Unterlagen nach § 353 sind hier nur gezählt; ihr Inhalt steht in § 353 (a
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 358a GewO 1994 | `andere_auswirkungen_genehmigungspflichtig`, `zurueckweisung_geht_vor`, `genehmigung_hebt_feststellung_auf`
+-- Modultabelle: § 358a GewO 1994 | `andere_auswirkungen_genehmigungspflichtig`, `aussenaggregat_zurueckweisung_geht_vor`, `genehmigung_hebt_feststellung_auf`
 
 namespace AustrianLawLean.GewO.Aussenaggregat358a
 
@@ -196,7 +196,7 @@ theorem drei_ausgaenge :
     ausLaerm { musterPruefung with zumutbarOhneMassnahmen := .offen } = .offen := by decide
 
 /-- Jeder der fünf Umstände des Abs 5 führt zur Zurückweisung, auch wenn der Lärm unbedenklich wäre. -/
-theorem zurueckweisung_geht_vor :
+theorem aussenaggregat_zurueckweisung_geht_vor :
     let t := fassung358a
     let p := { musterPruefung with zumutbarOhneMassnahmen := .ja }
     zurueckzuweisen muster = false ∧
@@ -208,7 +208,7 @@ theorem zurueckweisung_geht_vor :
     ausgang t false { muster with genehmigungBesteht := true } p = some .keinVerfahren := by decide
 
 /-- Grenztage und einzelne Unterlagen. -/
-theorem unterlagen :
+theorem aussenaggregat_unterlagen :
     let t := fassung358a
     unterlagenReichen t 1 true true true true = some true ∧ unterlagenReichen t 0 true true true true = some false ∧
     unterlagenReichen t 1 false true true true = some false ∧ unterlagenReichen t 1 true false true true = some false ∧

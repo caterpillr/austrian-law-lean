@@ -1,4 +1,5 @@
 import AustrianLawLean.GewO.Geldwaesche365m
+import AustrianLawLean.FMGwG.Sorgfaltspflichten
 import AustrianLawLean.Grundlagen.Datum
 
 /-!
@@ -7,6 +8,9 @@ import AustrianLawLean.Grundlagen.Datum
 Wer unter die Geldwäsche-Regeln fällt, muss bei bestimmten Anlässen den Kunden und den wirtschaftlich Berechtigten feststellen und prüfen: vor einer Geschäftsbeziehung, bei größeren Zahlungen, bei Verdacht
 (dann ohne jede Betragsgrenze). Kann er das nicht, darf er das Geschäft nicht machen und muss prüfen, ob er eine Verdachtsmeldung erstattet. Bei hohem Risiko muss er mehr tun, bei geringem Risiko darf er
 weniger tun.
+
+Die Anlässe des § 365o setzen voraus, dass der Betrieb nach § 365m1 Abs 2 verpflichtet ist (`AustrianLawLean.GewO.Geldwaesche365m`). Ein Handelsgewerbetreibender ist das nur, soweit er Zahlungen ab 10 000 Euro in
+bar tätigt oder entgegennimmt; für einen Händler hat deshalb die Grenze von 15 000 Euro (Z 2) keine eigene Wirkung, weil dann schon die Bargrenze (Z 3 lit a) greift.
 
 Fassung: RIS, geltende Fassung vom 25. Dezember 2026, CC BY 4.0, GewO 1994 (Gesetzesnummer `10007517`): § 365o (`NOR40224728`), § 365p (`NOR40224729`), § 365q (`NOR40224730`), § 365s1 (`NOR40224744`) seit
 22. Juli 2020, § 365r (`NOR40272182`) und § 365s (`NOR40272183`) seit 1. November 2025.
@@ -116,34 +120,29 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Nicht abgefragt.
+Abgefragt: VwGH zu § 365s1.
+
+* **Kein Rückgriff für verstärkte Pflichten und Meldekanal** (VwGH Ra 2023/04/0269, ECLI:AT:VWGH:2025:RA2023040269.L01): »Die in § 365s1 Abs. 1 GewO 1994 vorgesehene Möglichkeit, auf Dritte, wie etwa Notare und
+  Rechtsanwälte zurückzugreifen, bezieht sich weder auf die verstärkten Sorgfaltspflichten gegenüber Kunden iSd § 365s GewO 1994, wie etwa die Verpflichtung nach § 365s Abs. 1 Z 1 GewO 1994, noch auf die Pflicht
+  gemäß § 365t Abs. 2 GewO 1994.«
 
 ## Spannungen
 
-### Aufbewahrung fünf Jahre hier, zehn Jahre im Finanzmarkt
+**Wortlautfragen ohne eigenen Rechtssatz (nicht als Spannung geführt)**
 
-**Art:** Verteilte Regel
-
-**Wortlaut:** § 365r Abs 4 Satz 2: „Entsprechende Unterlagen zur Risikoanalyse und deren Ergebnis sind mindestens fünf Jahre aufzubewahren.“ Das FM-GwG verlangt eine Aufbewahrung von zehn Jahren, aber für andere Unterlagen und Verpflichtete.
-
-**Modell:** `unterlagenBis` rechnet fünf Jahre; `AustrianLawLean.FMGwG.Sorgfaltspflichten` rechnet für seine Verpflichteten die eigene Frist.
-
-### Die Aufzeichnung zur erhöhten Risikoanalyse hat keine Frist
-
-**Art:** Unbestimmt
-
-**Wortlaut:** § 365s Abs 5 Satz 3 verlangt Aufbewahrung ‚zur jederzeitigen Einsichtnahme‘ ohne Dauer.
-
-**Modell:** `unterlagenErhoehtRisiko` sagt nur, dass sie aufzubewahren sind.
+* § 365r Abs 4 Satz 2 verlangt, die Unterlagen zur Risikoanalyse mindestens fünf Jahre aufzubewahren; das FM-GwG verlangt zehn Jahre, aber für andere Unterlagen und Verpflichtete.
+* § 365s Abs 5 Satz 3 verlangt die Aufbewahrung ‚zur jederzeitigen Einsichtnahme‘ ohne Dauer.
+* § 365s Abs 7 Satz 1 nennt ‚komplexen und ungewöhnlich großen Transaktionen‘; das Modell liest das ‚und‘ als ‚oder‘ (jedes Merkmal genügt), wie bei Art 18 Abs 2 der Richtlinie.
 
 ## Befunde
 
-* **Bei Verdacht gelten die Pflichten unabhängig von jeder Schwelle (`verdacht_ohne_schwelle`).**
+* **Bei Verdacht gelten die Pflichten eines verpflichteten Betriebs unabhängig von jeder Schwelle (`gewerbe_verdacht_ohne_schwelle`).**
+* **Wer nur per Überweisung verkauft, ist als Händler nicht verpflichtet; die Grenze von 15 000 Euro hat für Händler neben der Bargrenze keine Wirkung (`haendler_nur_bei_bargeld`).**
 * **Die Identität ist vor Beginn zu prüfen; die Ausnahme braucht beide Voraussetzungen (`identitaet_vor_beginn`).**
 * **Kann nicht geprüft werden, darf der Gewerbetreibende nicht abschließen und muss die Verdachtsmeldung prüfen (`kein_geschaeft_ohne_pruefung`).**
 * **Ein ehemaliger Amtsträger bleibt mindestens zwölf Monate lang politisch exponiert zu behandeln (`zwoelf_monate_nach_dem_amt`).**
 * **Bei Drittländern mit hohem Risiko sind alle sechs Maßnahmen zu treffen (`hochrisikoland_alle_sechs`).**
-* **Auf Dritte darf man zurückgreifen, aber die Verantwortung bleibt (`dritte_verantwortung_bleibt`).**
+* **Auf Dritte darf man nur für die allgemeinen Sorgfaltspflichten zurückgreifen, nicht für die verstärkten und nicht für den Meldekanal; die Verantwortung bleibt (`dritte_verantwortung_bleibt`).**
 
 ## Annahmen
 
@@ -152,7 +151,7 @@ Nicht abgefragt.
 
 ## Nicht modelliert
 
-Die Verordnungsermächtigungen (§ 365r Abs 5, § 365s Abs 6, 9 bis 12) und die Faktorlisten der Anlagen 7 und 8 (spätere Pakete). Der Verweis auf §§ 14 und 15 FM-GwG (§ 365s1 Abs 5) ist als Verweis geführt.
+Die Verordnungsermächtigungen (§ 365r Abs 5, § 365s Abs 6, 9 bis 12) und die Faktorlisten der Anlagen 7 und 8 (spätere Pakete).
 
 @nicht-modelliert 10007517/p365r/abs5/satz1: Verordnungsermächtigung
 @nicht-modelliert 10007517/p365r/abs5/satz2: Verordnungsermächtigung
@@ -172,12 +171,11 @@ Die Verordnungsermächtigungen (§ 365r Abs 5, § 365s Abs 6, 9 bis 12) und die 
 @nicht-modelliert 10007517/p365s/abs11: Pflichten des Ministers beim Verordnungserlass
 @nicht-modelliert 10007517/p365s/abs12: Information der Europäischen Kommission durch den Minister
 @nicht-modelliert 10007517/p365s1/abs2/satz3: Klarstellung zu elektronischen Mitteln der Identitätsfeststellung
-@nicht-modelliert 10007517/p365s1/abs5: Verweis auf §§ 14 und 15 FM-GwG
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 365o bis 365s1 GewO 1994 | `verdacht_ohne_schwelle`, `identitaet_vor_beginn`, `kein_geschaeft_ohne_pruefung`, `begruenstigte_und_vereinfacht`, `zwoelf_monate_nach_dem_amt`, `hochrisikoland_alle_sechs`, `dritte_verantwortung_bleibt`
+-- Modultabelle: §§ 365o bis 365s1 GewO 1994 | `gewerbe_verdacht_ohne_schwelle`, `haendler_nur_bei_bargeld`, `identitaet_vor_beginn`, `kein_geschaeft_ohne_pruefung`, `begruenstigte_und_vereinfacht`, `zwoelf_monate_nach_dem_amt`, `hochrisikoland_alle_sechs`, `dritte_verantwortung_bleibt`
 
 namespace AustrianLawLean.GewO.Sorgfalt365o
 
@@ -218,7 +216,17 @@ inductive Anlass where
   | z5Zweifel
   deriving DecidableEq, Repr
 
-/-- **§ 365o:** Die Anlässe. Z 2 gilt für jede gelegentliche Transaktion ab 15 000 Euro, auch die Bar- und Kunstfälle; Verdacht (Z 4) und Zweifel an Identifikationsdaten (Z 5) unabhängig von Schwellen.
+/-- Was für einen Betrieb aus § 365o folgt. -/
+inductive Pflichtenlage where
+  /-- Der Betrieb ist verpflichtet; diese Anlässe liegen vor (die Liste kann leer sein). -/
+  | anlaesse (liste : List Anlass)
+  /-- Offen, ob der Betrieb verpflichtet ist; wäre er es, lägen diese Anlässe vor. -/
+  | verpflichtungOffen (liste : List Anlass)
+  /-- Der Betrieb ist nicht verpflichtet: Der Abschnitt stellt keine Pflichten. -/
+  | nichtVerpflichtet
+  deriving DecidableEq, Repr
+
+/-- **§ 365o:** Die Anlässe für einen Betrieb, der nach § 365m1 Abs 2 verpflichtet ist (`verpflichtet` aus `haendlerBar`, `makler`, `dienstErfasst` und so weiter). Z 2 gilt für jede gelegentliche Transaktion ab 15 000 Euro, auch die Bar- und Kunstfälle; Verdacht (Z 4) und Zweifel an Identifikationsdaten (Z 5) unabhängig von Schwellen.
     * @key 10007517/p365o/t1/satz1
     * @key 10007517/p365o/z1
     * @key 10007517/p365o/z2
@@ -227,14 +235,18 @@ inductive Anlass where
     * @key 10007517/p365o/z3/litc
     * @key 10007517/p365o/z4
     * @key 10007517/p365o/z5 -/
-def anlaesse (tag : Datum) (v : Vorgang) (verdacht zweifel : Bool) : Option (List Anlass) :=
+def anlaesse (tag : Datum) (verpflichtet : Wertung) (v : Vorgang) (verdacht zweifel : Bool) : Option Pflichtenlage :=
   seit fassung365o tag (
-    (match v with
+    let liste : List Anlass := (match v with
       | .geschaeftsbeziehung => [.z1Geschaeftsbeziehung]
       | .gelegentlich s => if gelegentlichCent ≤ s then [.z2Gelegentlich] else []
       | .handelBar s | .kunst s => (if gelegentlichCent ≤ s then [.z2Gelegentlich] else []) ++ (if handelCent ≤ s then [.z3Handel] else [])
       | .keiner => [])
-    ++ (if verdacht then [.z4Verdacht] else []) ++ (if zweifel then [.z5Zweifel] else []))
+    ++ (if verdacht then [.z4Verdacht] else []) ++ (if zweifel then [.z5Zweifel] else [])
+    match verpflichtet with
+    | .ja => .anlaesse liste
+    | .offen => .verpflichtungOffen liste
+    | .nein => .nichtVerpflichtet)
 
 /-! ## § 365p: Die Sorgfaltspflichten -/
 
@@ -276,6 +288,21 @@ def lichtbildausweis (tag : Datum) (a : Ausweis) : Option Bool :=
   seit fassung365o tag (
     let ohnePflicht := a.reisedokumentFremder && a.staatVerlangtSieNicht
     a.vonStaatlicherBehoerde && a.nichtAustauschbaresKopfbild && a.name && a.ausstellendeBehoerde && (ohnePflicht || (a.geburtsdatum && a.unterschrift)))
+
+/-- Wie die Identität einer natürlichen Person geprüft wird. -/
+inductive Identitaetsweg where
+  | ausweis (a : Ausweis)
+  /-- Ein elektronisches oder anderes sicheres Fernverfahren, soweit verfügbar (§ 6 Abs 4 FM-GwG). -/
+  | elektronisch (verfuegbar persoenlicherKontakt : Bool) (v : AustrianLawLean.FMGwG.Sorgfaltspflichten.Verfahren)
+
+/-- **§ 365p Abs 1 Z 1 lit a, zweiter Teil:** Neben dem amtlichen Lichtbildausweis sind, soweit verfügbar, die elektronischen und anderen sicheren Verfahren des § 6 Abs 4 FM-GwG zugelassen
+    (Zulässigkeit nach `AustrianLawLean.FMGwG.Sorgfaltspflichten.pruefung`).
+    * @key 10007517/p365p/abs1/z1/lita -/
+def identitaetNatuerlich (tag : Datum) (w : Identitaetsweg) : Option AustrianLawLean.FMGwG.Sorgfaltspflichten.Zulaessigkeit :=
+  (match w with
+    | .ausweis a => (lichtbildausweis tag a).map (fun gueltig => if gueltig then .zulaessig else .nichtZulaessig)
+    | .elektronisch verfuegbar kontakt v =>
+      seit fassung365o tag (if verfuegbar then AustrianLawLean.FMGwG.Sorgfaltspflichten.pruefung kontakt v else .nichtZulaessig))
 
 /-- Die bei juristischen Personen jedenfalls zu prüfenden Angaben. -/
 inductive JuristischeAngabe where
@@ -327,11 +354,19 @@ def beguenstigtenpflichten (tag : Datum) (b : Beguenstigter) : Option (List Begu
 def beiAbtretungFeststellen (tag : Datum) (unterrichtetVonAbtretung : Bool) : Option (Aussage Bool) :=
   seit fassung365o tag (if unterrichtetVonAbtretung then .gilt true else .nichtGeregelt)
 
+/-- Was für anonyme Konten, Sparbücher und Schließfächer gilt. -/
+inductive AnonymFolge where
+  /-- Satz 1: Das Führen ist verboten. -/
+  | fuehrenVerboten
+  /-- Satz 2: Auf Inhaber und Begünstigte bestehender sind die Sorgfaltspflichten anzuwenden. -/
+  | sorgfaltspflichtenAnzuwenden
+  deriving DecidableEq, Repr
+
 /-- **§ 365p Abs 4a:** Versicherungsvermittler führen keine anonymen Konten, Sparbücher oder Schließfächer; auf bestehende sind die Sorgfaltspflichten anzuwenden.
     * @key 10007517/p365p/abs4a/satz1
     * @key 10007517/p365p/abs4a/satz2 -/
-def anonymeFuehrung (tag : Datum) (schonBestehend : Bool) : Option (Aussage Bool) :=
-  seit fassung365o tag (if schonBestehend then .gilt true else .gilt false)
+def anonymeFuehrung (tag : Datum) (schonBestehend : Bool) : Option (List AnonymFolge) :=
+  seit fassung365o tag ([.fuehrenVerboten] ++ (if schonBestehend then [.sorgfaltspflichtenAnzuwenden] else []))
 
 /-- Warum bestehende Kunden erneut zu prüfen sind. -/
 inductive Anlass6 where
@@ -366,12 +401,14 @@ inductive Zeitpunkt where
   | offen
   deriving DecidableEq, Repr
 
-/-- **§ 365q Abs 1 Satz 1 und Abs 2:** Vor der Geschäftsbeziehung oder Transaktion; später nur, wenn für den Geschäftsablauf notwendig und das Risiko gering ist.
+/-- **§ 365q Abs 1 Satz 1 und Abs 2:** Vor der Geschäftsbeziehung oder Transaktion; die Ausnahme (Abschluss während der Begründung) gibt es nur für die Geschäftsbeziehung, wenn sie für den Geschäftsablauf notwendig
+    und das Risiko gering ist.
     * @key 10007517/p365q/abs1/satz1
     * @key 10007517/p365q/abs2/satz1
     * @key 10007517/p365q/abs2/satz2 -/
-def zeitpunkt (tag : Datum) (notwendigFuerAblauf geringesRisiko : Wertung) : Option Zeitpunkt :=
-  seit fassung365o tag (match Wertung.und notwendigFuerAblauf geringesRisiko with
+def zeitpunkt (tag : Datum) (geschaeftsbeziehung : Bool) (notwendigFuerAblauf geringesRisiko : Wertung) : Option Zeitpunkt :=
+  seit fassung365o tag (if !geschaeftsbeziehung then .vorBeginnOderAusfuehrung else
+    match Wertung.und notwendigFuerAblauf geringesRisiko with
     | .ja => .waehrendDerBegruendung
     | .nein => .vorBeginnOderAusfuehrung
     | .offen => .offen)
@@ -458,11 +495,11 @@ def verstaerktePflicht (tag : Datum) (fallDerRichtlinie erhoehtesRisikoFestgeleg
 def unterlagenErhoehtRisiko (tag : Datum) (verstaerktePflichtBesteht : Bool) : Option (Aussage Bool) :=
   seit fassung365r tag (if verstaerktePflichtBesteht then .gilt true else .nichtGeregelt)
 
-/-- **§ 365s Abs 7:** Komplexe, ungewöhnlich große oder ungewöhnliche Transaktionsmuster ohne offensichtlichen Zweck sind zu untersuchen; dann die Überwachung verstärken.
+/-- **§ 365s Abs 7:** Komplexe, ungewöhnlich große oder ungewöhnliche Transaktionsmuster ohne offensichtlichen Zweck sind zu untersuchen, „soweit dies im angemessenen Rahmen möglich ist“; dann die Überwachung verstärken.
     * @key 10007517/p365s/abs7/satz1
     * @key 10007517/p365s/abs7/satz2 -/
-def zuUntersuchen (tag : Datum) (komplex ungewoehnlichGross ungewoehnlichesMusterOhneZweck : Wertung) : Option Wertung :=
-  seit fassung365r tag (Wertung.oder komplex (Wertung.oder ungewoehnlichGross ungewoehnlichesMusterOhneZweck))
+def zuUntersuchen (tag : Datum) (komplex ungewoehnlichGross ungewoehnlichesMusterOhneZweck imAngemessenenRahmenMoeglich : Wertung) : Option Wertung :=
+  seit fassung365r tag (Wertung.und (Wertung.oder komplex (Wertung.oder ungewoehnlichGross ungewoehnlichesMusterOhneZweck)) imAngemessenenRahmenMoeglich)
 
 /-- Die sechs Maßnahmen bei Drittländern mit hohem Risiko. -/
 inductive Hochrisiko where
@@ -482,6 +519,16 @@ def hochrisikoMassnahmen (tag : Datum) (drittlandHohesRisikoBeteiligt : Bool) : 
 
 /-! ## § 365s1: Dritte -/
 
+/-- Wofür zurückgegriffen werden soll. -/
+inductive Rueckgriffpflicht where
+  /-- Die Sorgfaltspflichten des § 365p Abs 1. -/
+  | allgemeinP365p
+  /-- Die verstärkten Sorgfaltspflichten des § 365s. -/
+  | verstaerktP365s
+  /-- Der Meldekanal des § 365t Abs 2. -/
+  | meldekanalP365t
+  deriving DecidableEq, Repr
+
 /-- Wo und wer der Dritte ist. -/
 inductive Dritter where
   /-- Inländisches Kredit- oder Finanzinstitut (nicht nur Wechselstube), freie Berufe nach der Richtlinie oder Versicherungsvermittler. -/
@@ -491,24 +538,33 @@ inductive Dritter where
   /-- In einem Drittland mit hohem Risiko niedergelassen. -/
   | hochrisikoland (zweigstelleOderTochterEinesEuOderInlandsDritten gruppenstrategienEingehalten : Bool)
   | nurWechselstube
+  /-- Ein Dritter derselben Gruppe mit Gruppenprogramm (§ 14 FM-GwG). -/
+  | gruppenangehoerig (selbeGruppe regelnImEinklang aufsichtAufGruppenebene : Bool)
+  /-- Auslagerung oder Vertretung, bei der der Dienstleister als Teil des Verpflichteten gilt (§ 15 FM-GwG). -/
+  | auslagerungOderVertretung
   deriving DecidableEq, Repr
 
-/-- **§ 365s1 Abs 1, 3 und 4:** Darf auf den Dritten zurückgegriffen werden? Nicht bei Zweifeln an der gleichwertigen Erfüllung; Drittländer mit hohem Risiko sind ausgeschlossen, außer Zweigstellen und
-    Töchter von Dritten mit Sitz im Inland oder EU, die die Gruppenstrategien uneingeschränkt einhalten.
+/-- **§ 365s1 Abs 1, 3 bis 5:** Darf auf den Dritten zurückgegriffen werden? Nur für die Pflichten des § 365p (VwGH Ra 2023/04/0269), nicht bei Zweifeln an der gleichwertigen Erfüllung; Drittländer mit hohem
+    Risiko sind ausgeschlossen, außer Zweigstellen und Töchter von Dritten mit Sitz im Inland oder EU, die die Gruppenstrategien uneingeschränkt einhalten. §§ 14 und 15 FM-GwG gelten sinngemäß: Das
+    Gruppenprogramm genügt nur mit allen drei Voraussetzungen (sonst sagt § 14 nichts), und bei Auslagerung oder Vertretung als Teil des Verpflichteten gelten die Regeln über Dritte nicht.
     * @key 10007517/p365s1/abs1/satz1
     * @key 10007517/p365s1/abs3
     * @key 10007517/p365s1/abs4/satz1
     * @key 10007517/p365s1/abs4/z1
     * @key 10007517/p365s1/abs4/z2
     * @key 10007517/p365s1/abs4/s1/satz1
-    * @key 10007517/p365s1/abs4/s1/satz2 -/
-def rueckgriff (tag : Datum) (zweifelAnGleichwertigkeit : Bool) (d : Dritter) : Option Bool :=
+    * @key 10007517/p365s1/abs4/s1/satz2
+    * @key 10007517/p365s1/abs5 -/
+def rueckgriff (tag : Datum) (pflicht : Rueckgriffpflicht) (zweifelAnGleichwertigkeit : Bool) (d : Dritter) : Option (Aussage Bool) :=
   seit fassung365o tag (
-    !zweifelAnGleichwertigkeit && match d with
-    | .inlandsInstitutOderBerufOderVermittler => true
-    | .auslaendisch p b => p && b
-    | .hochrisikoland z g => z && g
-    | .nurWechselstube => false)
+    let erlaubt : Bool := pflicht == .allgemeinP365p && !zweifelAnGleichwertigkeit
+    match d with
+    | .auslagerungOderVertretung => .nichtGeregelt
+    | .gruppenangehoerig g r a => if g && r && a then .gilt erlaubt else .nichtGeregelt
+    | .inlandsInstitutOderBerufOderVermittler => .gilt erlaubt
+    | .auslaendisch p b => .gilt (erlaubt && p && b)
+    | .hochrisikoland z g => .gilt (erlaubt && z && g)
+    | .nurWechselstube => .gilt false)
 
 /-- **§ 365s1 Abs 1 Satz 2 und Abs 2:** Die Verantwortung bleibt beim Gewerbetreibenden; Informationen sind unverzüglich einzuholen und Kopien sicherzustellen.
     * @key 10007517/p365s1/abs1/satz2
@@ -519,25 +575,33 @@ def verantwortungBleibt (tag : Datum) (rueckgegriffen : Bool) : Option (Aussage 
 
 /-! ## Sätze -/
 
-/-- **§ 365o:** Grenzen 10 000 und 15 000 Euro, Verdacht ohne Schwelle. -/
-theorem verdacht_ohne_schwelle :
+/-- **§ 365o:** Grenzen 10 000 und 15 000 Euro, Verdacht ohne Schwelle; nicht verpflichtet und offen sind eigene Ergebnisse. -/
+theorem gewerbe_verdacht_ohne_schwelle :
     let t := fassung365o
-    anlaesse t (.gelegentlich 1499999) false false = some [] ∧ anlaesse t (.gelegentlich 1500000) false false = some [.z2Gelegentlich] ∧
-    anlaesse t (.handelBar 999999) false false = some [] ∧ anlaesse t (.handelBar 1000000) false false = some [.z3Handel] ∧
-    anlaesse t (.handelBar 1200000) false false = some [.z3Handel] ∧
-    anlaesse t (.handelBar 1500000) false false = some [.z2Gelegentlich, .z3Handel] ∧ anlaesse t (.kunst 1000000) false false = some [.z3Handel] ∧
-    anlaesse t .keiner true false = some [.z4Verdacht] ∧ anlaesse t (.gelegentlich 100) true true = some [.z4Verdacht, .z5Zweifel] ∧
-    anlaesse t .geschaeftsbeziehung false false = some [.z1Geschaeftsbeziehung] ∧
-    anlaesse ⟨2020, 7, 21⟩ .keiner true true = none := by decide
+    anlaesse t .ja (.gelegentlich 1499999) false false = some (.anlaesse []) ∧ anlaesse t .ja (.gelegentlich 1500000) false false = some (.anlaesse [.z2Gelegentlich]) ∧
+    anlaesse t .ja (.handelBar 999999) false false = some (.anlaesse []) ∧ anlaesse t .ja (.handelBar 1000000) false false = some (.anlaesse [.z3Handel]) ∧
+    anlaesse t .ja (.handelBar 1500000) false false = some (.anlaesse [.z2Gelegentlich, .z3Handel]) ∧ anlaesse t .ja (.kunst 1000000) false false = some (.anlaesse [.z3Handel]) ∧
+    anlaesse t .ja .keiner true false = some (.anlaesse [.z4Verdacht]) ∧ anlaesse t .ja (.gelegentlich 100) true true = some (.anlaesse [.z4Verdacht, .z5Zweifel]) ∧
+    anlaesse t .ja .geschaeftsbeziehung false false = some (.anlaesse [.z1Geschaeftsbeziehung]) ∧
+    anlaesse t .nein .keiner true true = some .nichtVerpflichtet ∧ anlaesse t .offen .keiner true false = some (.verpflichtungOffen [.z4Verdacht]) ∧
+    anlaesse ⟨2020, 7, 21⟩ .ja .keiner true true = none := by decide
 
-/-- **§ 365q:** Beide Voraussetzungen der Ausnahme. -/
+/-- **§ 365m1 Abs 2 Z 1 lit a mit § 365o:** Der Händler bei 12 000 Euro bar ist verpflichtet, bei reiner Überweisung nicht; ab 15 000 Euro bar greift immer schon die Bargrenze. -/
+theorem haendler_nur_bei_bargeld :
+    let t := fassung365r
+    (AustrianLawLean.GewO.Geldwaesche365m.haendlerBar t .bargeld [1200000] .nein).bind (fun w => anlaesse t w (.handelBar 1200000) false false) = some (.anlaesse [.z3Handel]) ∧
+    (AustrianLawLean.GewO.Geldwaesche365m.haendlerBar t .unbar [2000000] .nein).bind (fun w => anlaesse t w (.gelegentlich 2000000) false false) = some .nichtVerpflichtet ∧
+    (AustrianLawLean.GewO.Geldwaesche365m.haendlerBar t .bargeld [1600000] .nein).bind (fun w => anlaesse t w (.handelBar 1600000) false false) = some (.anlaesse [.z2Gelegentlich, .z3Handel]) := by decide
+
+/-- **§ 365q:** Beide Voraussetzungen der Ausnahme, und nur bei der Geschäftsbeziehung. -/
 theorem identitaet_vor_beginn :
     let t := fassung365o
-    zeitpunkt t .ja .ja = some .waehrendDerBegruendung ∧ zeitpunkt t .ja .nein = some .vorBeginnOderAusfuehrung ∧
-    zeitpunkt t .nein .ja = some .vorBeginnOderAusfuehrung ∧ zeitpunkt t .offen .ja = some .offen ∧
+    zeitpunkt t true .ja .ja = some .waehrendDerBegruendung ∧ zeitpunkt t true .ja .nein = some .vorBeginnOderAusfuehrung ∧
+    zeitpunkt t true .nein .ja = some .vorBeginnOderAusfuehrung ∧ zeitpunkt t true .offen .ja = some .offen ∧
+    zeitpunkt t false .ja .ja = some .vorBeginnOderAusfuehrung ∧
     registerauszugEinholen t true true false false = some (.gilt true) ∧ registerauszugEinholen t true false true true = some (.gilt true) ∧
     registerauszugEinholen t true false true false = some (.gilt false) ∧ registerauszugEinholen t false true false false = some .nichtGeregelt ∧
-    zeitpunkt ⟨2020, 7, 21⟩ .ja .ja = none := by decide
+    zeitpunkt ⟨2020, 7, 21⟩ true .ja .ja = none := by decide
 
 /-- **§ 365p Abs 7:** Ohne Erfüllung keine Geschäfte und Verdachtsmeldung prüfen. -/
 theorem kein_geschaeft_ohne_pruefung :
@@ -549,6 +613,11 @@ theorem kein_geschaeft_ohne_pruefung :
     lichtbildausweis t ⟨true, true, true, false, false, true, true, true⟩ = some true ∧
     lichtbildausweis t ⟨true, true, true, false, true, true, false, true⟩ = some false ∧
     lichtbildausweis t ⟨true, false, true, true, true, true, false, false⟩ = some false ∧
+    identitaetNatuerlich t (.ausweis ⟨true, true, true, true, true, true, false, false⟩) = some .zulaessig ∧
+    identitaetNatuerlich t (.ausweis ⟨true, false, true, true, true, true, false, false⟩) = some .nichtZulaessig ∧
+    identitaetNatuerlich t (.elektronisch true false .onlineIdentifikation) = some .zulaessig ∧
+    identitaetNatuerlich t (.elektronisch false false .onlineIdentifikation) = some .nichtZulaessig ∧
+    identitaetNatuerlich t (.elektronisch true true .onlineIdentifikation) = some .nichtZulaessig ∧
     (angabenJuristisch t).map List.length = some 5 ∧ registereinsichtAngemessen t true = some (.gilt true) ∧
     registereinsichtAngemessen t false = some .nichtGeregelt ∧ angemessenheitNachgewiesen t .ja .nein = some .nein ∧
     ohnePruefung ⟨2020, 7, 21⟩ false = none := by decide
@@ -560,7 +629,7 @@ theorem begruenstigte_und_vereinfacht :
     beguenstigtenpflichten t .namentlich = some [.nameFesthalten, .identitaetBeiAuszahlungPruefen] ∧
     beguenstigtenpflichten t .nachMerkmalenOderKategorie = some [.informationenEinholen, .identitaetBeiAuszahlungPruefen] ∧
     beiAbtretungFeststellen t true = some (.gilt true) ∧ beiAbtretungFeststellen t false = some .nichtGeregelt ∧
-    anonymeFuehrung t true = some (.gilt true) ∧ anonymeFuehrung t false = some (.gilt false) ∧
+    anonymeFuehrung t true = some [.fuehrenVerboten, .sorgfaltspflichtenAnzuwenden] ∧ anonymeFuehrung t false = some [.fuehrenVerboten] ∧
     bestandskundenPruefen t [] = some .nichtGeregelt ∧ bestandskundenPruefen t [.umstaendeGeaendert] = some (.gilt true) ∧
     vereinfachtZulaessig r .ja .nein = some .nein ∧ vereinfachtZulaessig r .ja .ja = some .ja ∧ vereinfachtZulaessig t .ja .ja = none ∧
     trotzVereinfachung r .ja .nein = some .nein ∧ unterlagenBis r ⟨2026, 3, 1⟩ = some ⟨2031, 3, 1⟩ := by decide
@@ -574,7 +643,8 @@ theorem zwoelf_monate_nach_dem_amt :
     pepMassnahmen r .keiner = some [.feststellungssystem] ∧ (pepMassnahmen r .exponiertOderFamilieOderNahestehend).map List.length = some 4 ∧
     versicherungPflichten r false = some [.beguenstigteAufPepPruefen] ∧ (versicherungPflichten r true).map List.length = some 3 ∧
     verstaerktePflicht r .nein .ja = some .ja ∧ unterlagenErhoehtRisiko r true = some (.gilt true) ∧
-    unterlagenErhoehtRisiko r false = some .nichtGeregelt ∧ zuUntersuchen r .nein .nein .ja = some .ja ∧
+    unterlagenErhoehtRisiko r false = some .nichtGeregelt ∧ zuUntersuchen r .nein .nein .ja .ja = some .ja ∧
+    zuUntersuchen r .nein .nein .ja .nein = some .nein ∧ zuUntersuchen r .nein .nein .nein .ja = some .nein ∧
     pepMassnahmen ⟨2025, 10, 31⟩ .keiner = none := by decide
 
 /-- **§ 365s Abs 8:** Alle sechs. -/
@@ -586,24 +656,29 @@ theorem hochrisikoland_alle_sechs :
 /-- **§ 365s1:** Rückgriff und Verantwortung. -/
 theorem dritte_verantwortung_bleibt :
     let t := fassung365o
-    rueckgriff t false .inlandsInstitutOderBerufOderVermittler = some true ∧ rueckgriff t true .inlandsInstitutOderBerufOderVermittler = some false ∧
-    rueckgriff t false (.auslaendisch true true) = some true ∧ rueckgriff t false (.auslaendisch true false) = some false ∧
-    rueckgriff t false (.auslaendisch false true) = some false ∧ rueckgriff t false (.hochrisikoland true true) = some true ∧
-    rueckgriff t false (.hochrisikoland true false) = some false ∧ rueckgriff t false (.hochrisikoland false true) = some false ∧
-    rueckgriff t false .nurWechselstube = some false ∧ verantwortungBleibt t true = some (.gilt true) ∧
-    verantwortungBleibt t false = some .nichtGeregelt ∧ rueckgriff ⟨2020, 7, 21⟩ false .nurWechselstube = none := by decide
+    let a := Rueckgriffpflicht.allgemeinP365p
+    rueckgriff t a false .inlandsInstitutOderBerufOderVermittler = some (.gilt true) ∧ rueckgriff t a true .inlandsInstitutOderBerufOderVermittler = some (.gilt false) ∧
+    rueckgriff t .verstaerktP365s false .inlandsInstitutOderBerufOderVermittler = some (.gilt false) ∧ rueckgriff t .meldekanalP365t false .inlandsInstitutOderBerufOderVermittler = some (.gilt false) ∧
+    rueckgriff t a false (.auslaendisch true true) = some (.gilt true) ∧ rueckgriff t a false (.auslaendisch true false) = some (.gilt false) ∧
+    rueckgriff t a false (.auslaendisch false true) = some (.gilt false) ∧ rueckgriff t a false (.hochrisikoland true true) = some (.gilt true) ∧
+    rueckgriff t a false (.hochrisikoland true false) = some (.gilt false) ∧ rueckgriff t a false (.hochrisikoland false true) = some (.gilt false) ∧
+    rueckgriff t a false .nurWechselstube = some (.gilt false) ∧ rueckgriff t a false .auslagerungOderVertretung = some .nichtGeregelt ∧
+    rueckgriff t a false (.gruppenangehoerig true true true) = some (.gilt true) ∧ rueckgriff t a true (.gruppenangehoerig true true true) = some (.gilt false) ∧
+    rueckgriff t a false (.gruppenangehoerig false true true) = some .nichtGeregelt ∧ rueckgriff t a false (.gruppenangehoerig true false true) = some .nichtGeregelt ∧
+    rueckgriff t a false (.gruppenangehoerig true true false) = some .nichtGeregelt ∧
+    verantwortungBleibt t true = some (.gilt true) ∧ verantwortungBleibt t false = some .nichtGeregelt ∧ rueckgriff ⟨2020, 7, 21⟩ a false .nurWechselstube = none := by decide
 
 set_option maxRecDepth 20000 in
 /-- Beginn der Fassungen: §§ 365o bis 365q und 365s1 ab 22. Juli 2020, §§ 365r und 365s ab 1. November 2025. -/
 theorem beginn_365o_bis_365s1 :
-    (anlaesse ⟨2020, 7, 22⟩ .keiner false false).isSome = true ∧ (anlaesse ⟨2020, 7, 21⟩ .keiner false false).isSome = false ∧
-    (zeitpunkt ⟨2020, 7, 22⟩ .ja .ja).isSome = true ∧ (zeitpunkt ⟨2020, 7, 21⟩ .ja .ja).isSome = false ∧
+    (anlaesse ⟨2020, 7, 22⟩ .ja .keiner false false).isSome = true ∧ (anlaesse ⟨2020, 7, 21⟩ .ja .keiner false false).isSome = false ∧
+    (zeitpunkt ⟨2020, 7, 22⟩ true .ja .ja).isSome = true ∧ (zeitpunkt ⟨2020, 7, 21⟩ true .ja .ja).isSome = false ∧
     (trotzVereinfachung ⟨2025, 11, 1⟩ .ja .ja).isSome = true ∧ (trotzVereinfachung ⟨2025, 10, 31⟩ .ja .ja).isSome = false ∧
     (unterlagenBis ⟨2025, 11, 1⟩ ⟨2027, 1, 1⟩).isSome = true ∧ (unterlagenBis ⟨2025, 10, 31⟩ ⟨2027, 1, 1⟩).isSome = false ∧
     (versicherungPflichten ⟨2025, 11, 1⟩ true).isSome = true ∧ (versicherungPflichten ⟨2025, 10, 31⟩ true).isSome = false ∧
     (nachDemAmtBeruecksichtigen ⟨2025, 11, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ .ja).isSome = true ∧ (nachDemAmtBeruecksichtigen ⟨2025, 10, 31⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ .ja).isSome = false ∧
     (verstaerktePflicht ⟨2025, 11, 1⟩ .ja .ja).isSome = true ∧ (verstaerktePflicht ⟨2025, 10, 31⟩ .ja .ja).isSome = false ∧
     (unterlagenErhoehtRisiko ⟨2025, 11, 1⟩ true).isSome = true ∧ (unterlagenErhoehtRisiko ⟨2025, 10, 31⟩ true).isSome = false ∧
-    (zuUntersuchen ⟨2025, 11, 1⟩ .ja .ja .ja).isSome = true ∧ (zuUntersuchen ⟨2025, 10, 31⟩ .ja .ja .ja).isSome = false := by decide +kernel
+    (zuUntersuchen ⟨2025, 11, 1⟩ .ja .ja .ja .ja).isSome = true ∧ (zuUntersuchen ⟨2025, 10, 31⟩ .ja .ja .ja .ja).isSome = false := by decide +kernel
 
 end AustrianLawLean.GewO.Sorgfalt365o

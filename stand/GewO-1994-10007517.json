@@ -3562,6 +3562,28 @@
       ]
     },
     {
+      "gesichtet": [
+        "JWR_2019040038_20220428L01@2026-12-25",
+        "JWR_2020040179_20211011L01@2026-12-25",
+        "JWR_2020040179_20211011L02@2026-12-25"
+      ],
+      "norm": "GewO 1994 §359b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GewO/Vereinfacht359b.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2023040269_20250116L01@2026-12-25"
+      ],
+      "norm": "GewO 1994 §365s1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GewO/Sorgfalt365o.lean"
+      ]
+    },
+    {
       "gesichtet": [],
       "norm": "GewO 1994 §86",
       "gericht": "Vwgh",

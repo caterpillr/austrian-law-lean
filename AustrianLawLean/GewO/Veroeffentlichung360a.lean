@@ -51,17 +51,14 @@ Nicht abgefragt.
 
 ## Spannungen
 
-### Wer betroffen ist, wird verschieden bestimmt
+**Wortlautfragen ohne eigenen Rechtssatz (nicht als Spannung geführt)**
 
-**Art:** Erweiterung
-
-**Wortlaut:** Abs 1 nennt ‚die verantwortliche Person‘, Abs 5 gilt nur beim Vertrieb von Versicherungsanlageprodukten, Abs 6 Z 5 beim Vertrieb anderer Produkte.
-
-**Modell:** `Verstoss` hält die Fälle getrennt; `massnahmenAbs5Und6` ordnet sie zu.
+* Abs 1 nennt ‚die verantwortliche Person‘, Abs 5 gilt nur beim Vertrieb von Versicherungsanlageprodukten, Abs 6 Z 5 beim Vertrieb anderer Produkte. `Verstoss` hält die Fälle getrennt; `massnahmenAbs5Und6` ordnet sie zu.
 
 ## Befunde
 
-* **Vor Rechtskraft wird nichts veröffentlicht, Ermittlungsmaßnahmen nie (`veroeffentlichung_erst_rechtskraeftig`).**
+* **Die Entscheidung selbst wird erst nach Rechtskraft veröffentlicht, Ermittlungsmaßnahmen nie (`veroeffentlichung_erst_rechtskraeftig`).**
+* **Ein Rechtsmittel und sein Ergebnis gibt die Behörde aber unverzüglich bekannt, also auch schon vor Rechtskraft (`rechtsmittel_sofort_bekannt`).**
 * **Wäre das Nennen des Namens unverhältnismäßig, hat die Behörde drei Wege (`drei_wege`).**
 * **Spätestens fünf Jahre nach Rechtskraft muss der Eintrag weg (`nach_fuenf_jahren_weg`).**
 
@@ -83,7 +80,7 @@ Die Unterrichtung der EIOPA (Abs 4 und Abs 7) ist eine Meldung unter Behörden o
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 360a GewO 1994 | `veroeffentlichung_erst_rechtskraeftig`, `drei_wege`, `nach_fuenf_jahren_weg`, `unterlassungsanordnung`
+-- Modultabelle: § 360a GewO 1994 | `veroeffentlichung_erst_rechtskraeftig`, `rechtsmittel_sofort_bekannt`, `drei_wege`, `nach_fuenf_jahren_weg`, `unterlassungsanordnung`
 
 namespace AustrianLawLean.GewO.Veroeffentlichung360a
 
@@ -182,12 +179,14 @@ inductive Ereignis where
   | frueherBekanntgemachteFuerUngueltigErklaert
   deriving DecidableEq, Repr
 
-/-- **§ 360a Abs 3:** Rechtsmittel, ihr Ergebnis und Ungültigerklärungen sind bekannt zu machen.
+/-- **§ 360a Abs 3:** Was bekannt zu machen ist. Satz 1: Ist gegen die Entscheidung ein Rechtsmittel eingelegt, das Rechtsmittel und sein Ergebnis, „unverzüglich“ und ohne Rücksicht auf die Rechtskraft. Satz 2: die
+    Entscheidung, die eine früher bekannt gemachte für ungültig erklärt.
     * @key 10007517/p360a/abs3/satz1
     * @key 10007517/p360a/abs3/satz2 -/
-def bekanntzumachen (tag : Datum) (e : Ereignis) : Option Bool :=
-  seit fassung360a tag (match e with
-    | .rechtsmittelEingelegt | .ergebnisRechtsmittel | .frueherBekanntgemachteFuerUngueltigErklaert => true)
+def bekanntmachungenAbs3 (tag : Datum) (rechtsmittelEingelegt ergebnisLiegtVor fruehereFuerUngueltigErklaert : Bool) : Option (List Ereignis) :=
+  seit fassung360a tag (
+    (if rechtsmittelEingelegt then [.rechtsmittelEingelegt] ++ (if ergebnisLiegtVor then [.ergebnisRechtsmittel] else []) else [])
+    ++ (if fruehereFuerUngueltigErklaert then [.frueherBekanntgemachteFuerUngueltigErklaert] else []))
 
 /-! ## Abs 5 und 6: Anordnungen -/
 
@@ -242,6 +241,15 @@ theorem veroeffentlichung_erst_rechtskraeftig :
     mindestangaben t = some [.artUndWesenDesVerstosses, .identitaet] ∧
     veroeffentlichungspflicht ⟨2019, 1, 27⟩ ⟨true, true, false⟩ = none ∧ mindestangaben ⟨2019, 1, 27⟩ = none := by decide
 
+/-- **§ 360a Abs 3:** Das Rechtsmittel wird bekannt gemacht, solange es noch offen ist; das Ergebnis, sobald es vorliegt. -/
+theorem rechtsmittel_sofort_bekannt :
+    let t := fassung360a
+    bekanntmachungenAbs3 t true false false = some [.rechtsmittelEingelegt] ∧
+    bekanntmachungenAbs3 t true true false = some [.rechtsmittelEingelegt, .ergebnisRechtsmittel] ∧
+    bekanntmachungenAbs3 t false false false = some [] ∧ bekanntmachungenAbs3 t false true false = some [] ∧
+    bekanntmachungenAbs3 t false false true = some [.frueherBekanntgemachteFuerUngueltigErklaert] ∧
+    bekanntmachungenAbs3 ⟨2019, 1, 27⟩ true true true = none := by decide
+
 /-- **§ 360a Abs 1 Satz 4:** Eine der beiden Voraussetzungen genügt. -/
 theorem drei_wege :
     let t := fassung360a
@@ -259,7 +267,7 @@ theorem nach_fuenf_jahren_weg :
     korrektur t true true false = some .richtigstellen ∧ korrektur t true true true = some .widerrufenOderEntfernen ∧
     korrektur t true false true = some .nichtNachDiesemSatz ∧ korrektur t false true true = some .nichtNachDiesemSatz ∧
     einleitungBekanntzumachen t true = some (.gilt true) ∧ einleitungBekanntzumachen t false = some .nichtGeregelt ∧
-    bekanntzumachen t .rechtsmittelEingelegt = some true ∧ korrektur ⟨2019, 1, 27⟩ true true true = none := by decide
+    korrektur ⟨2019, 1, 27⟩ true true true = none := by decide
 
 /-- **§ 360a Abs 5 und 6:** Nur beim Vertrieb von Versicherungsanlageprodukten wird auch öffentlich bekannt gegeben. -/
 theorem unterlassungsanordnung :

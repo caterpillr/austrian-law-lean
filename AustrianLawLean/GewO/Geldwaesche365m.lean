@@ -119,28 +119,17 @@ Abgefragt: VwGH zu § 365m1 (0 Treffer). Die übrigen Paragrafen nicht abgefragt
 
 ### Beim Immobilienmakler nennt der Satz eine Mietschwelle, beim Kauf keine
 
-**Art:** Unbestimmt
+**Art:** Unionsrecht
 
 **Wortlaut:** § 365m1 Abs 2 Z 2: „Immobilienmakler, insbesondere im Hinblick sowohl auf Käufer als auch auf Verkäufer bzw. sowohl auf Mieter als auch auf Vermieter, aber nur in Bezug auf Transaktionen, bei denen sich die monatliche Miete auf 10 000 Euro oder mehr beläuft;“
 
 **Modell:** Bei Kaufgeschäften rechnet `makler` ‚offen‘. Nach der Lesart der Richtlinie (‚auch in ihrer Tätigkeit bei der Vermietung von Immobilien, aber nur in Bezug auf Transaktionen, bei denen sich die monatliche Miete auf 10 000 EUR oder mehr beläuft‘, Art 2 Abs 1 Z 3 lit d der Richtlinie (EU) 2015/849
 in der Fassung der Richtlinie (EU) 2018/843) gilt die Schwelle nur für die Vermietung (`maklerNachRichtlinie`); liest man ‚aber nur‘ auf alle Transaktionen, fällt der Kauf heraus (`maklerNachWortlaut`).
 
-### Die Geldwäsche-Schwelle für Händler ist eine andere als für gelegentliche Transaktionen
+**Wortlautfragen ohne eigenen Rechtssatz (nicht als Spannung geführt)**
 
-**Art:** Verteilte Regel
-
-**Wortlaut:** Ein Händler ist nach § 365m1 Abs 2 Z 1 lit a ab 10 000 Euro in bar erfasst; § 365o Z 2 nennt für gelegentliche Transaktionen 15 000 Euro.
-
-**Modell:** § 365o Z 3 lit a ergänzt für die Händler den Anlass bei 10 000 Euro in bar; das Modul über die Sorgfaltspflichten rechnet beide.
-
-### Versicherungsagenten: Der Verweis auf die Nebengewerbe
-
-**Art:** Redaktionell
-
-**Wortlaut:** § 365m1 Abs 2 Z 4 lit b nennt ‚nebengewerblich (§ 376 Z 18 Abs. 11)‘ und endet mit zwei Punkten.
-
-**Modell:** Der Verweis trifft die Übergangsregel für die Ausübung als Nebengewerbe; die Schreibweise ändert nichts.
+* Ein Händler ist nach § 365m1 Abs 2 Z 1 lit a ab 10 000 Euro in bar erfasst; § 365o Z 2 nennt für gelegentliche Transaktionen 15 000 Euro, Z 3 lit a für Händler wieder 10 000 Euro in bar.
+* § 365m1 Abs 2 Z 4 lit b nennt ‚nebengewerblich (§ 376 Z 18 Abs. 11)‘ und endet mit zwei Punkten; der Verweis trifft die Übergangsregel für die Ausübung als Nebengewerbe.
 
 ## Befunde
 
@@ -165,6 +154,8 @@ Die Verordnungsermächtigungen, die Aufsicht der Behörde (§ 365m1 Abs 3 Satz 3
 @nicht-modelliert 10007517/p365m1/abs1/z1: Verordnungsermächtigung
 @nicht-modelliert 10007517/p365m1/abs1/z2: Verordnungsermächtigung
 @nicht-modelliert 10007517/p365m1/abs1/z3: Verordnungsermächtigung
+@nicht-modelliert 10007517/p365m1/abs2/satz1: Die Rechtsform ändert nichts: Der Abschnitt gilt für natürliche und juristische Personen und eingetragene Personengesellschaften gleich
+@nicht-modelliert 10007517/p365m1/abs5/s1: Zugangspflicht zu allen relevanten Informationen über die Risiken ohne weitere Voraussetzung, nichts zu rechnen
 @nicht-modelliert 10007517/p365m1/abs3/satz3: Aufsicht der Behörde ohne Folge für den Betrieb
 @nicht-modelliert 10007517/p365m1/abs3/satz4: Befugnisse der Behörde, die § 338 regelt
 @nicht-modelliert 10007517/p365m1/abs4/satz1: Zusammenarbeit zwischen Behörden der Mitgliedstaaten
@@ -198,7 +189,7 @@ Die Verordnungsermächtigungen, die Aufsicht der Behörde (§ 365m1 Abs 3 Satz 3
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 365m, 365m1, 365n, 365n1 GewO 1994 | `haendler_zehntausend_bar`, `makler_kauf_offen`, `berater_und_buero`, `versicherungsvermittler_ausnahme`, `begriffe`, `risiko_und_verfahren`
+-- Modultabelle: §§ 365m, 365m1, 365n, 365n1 GewO 1994 | `haendler_zehntausend_bar`, `makler_kauf_offen`, `berater_und_buero`, `versicherungsvermittler_ausnahme`, `geldwaesche_begriffe`, `risiko_und_verfahren`
 
 namespace AustrianLawLean.GewO.Geldwaesche365m
 
@@ -325,20 +316,7 @@ structure Vermittler where
 def vermittlerErfasst (tag : Datum) (v : Vermittler) : Option Bool :=
   seit fassung365m1 tag (v.lebensOderAnlagezweck && !(v.agent && !v.empfaengtGelder && (!v.konkurrierendeProdukte || v.nebentaetig)))
 
-/-! ## § 365m1 Abs 2 Satz 1, Abs 3, 5 und 11 -/
-
-/-- Die Rechtsform des Gewerbetreibenden. -/
-inductive Rechtsform where
-  | natuerlich
-  | juristisch
-  | eingetragenePersonengesellschaft
-  deriving DecidableEq, Repr
-
-/-- **§ 365m1 Abs 2 Satz 1:** Der Abschnitt gilt für alle drei Rechtsformen.
-    * @key 10007517/p365m1/abs2/satz1 -/
-def abschnittGiltFuer (tag : Datum) (form : Rechtsform) : Option Bool :=
-  seit fassung365m1 tag (match form with
-    | .natuerlich | .juristisch | .eingetragenePersonengesellschaft => true)
+/-! ## § 365m1 Abs 3 und 11 -/
 
 /-- Wer für eine Aufgabe zuständig ist. -/
 inductive Stelle where
@@ -351,10 +329,6 @@ inductive Stelle where
     * @key 10007517/p365m1/abs3/satz2 -/
 def zustaendig (tag : Datum) (verdachtsmeldung : Bool) : Option Stelle :=
   seit fassung365m1 tag (if verdachtsmeldung then .geldwaeschemeldestelle else .gewerbebehoerde333)
-
-/-- **§ 365m1 Abs 5 Schlussteil:** Der Gewerbetreibende gewährt der Behörde vor Ort Zugang zu allen relevanten Informationen über die Risiken.
-    * @key 10007517/p365m1/abs5/s1 -/
-def zugangZuGewaehren (tag : Datum) (informationRelevant : Wertung) : Option Wertung := seit fassung365m1 tag informationRelevant
 
 /-- Der interne Meldekanal des Betriebs. -/
 structure Kanal where
@@ -480,9 +454,15 @@ inductive Pflicht where
   | strategienUndKontrollen
   /-- Abs 3 Satz 2: Risiko der Umgehung gezielter Sanktionen mindern. -/
   | sanktionsumgehungMindern
+  /-- Abs 3 Satz 4: in angemessenem Verhältnis zu Art und Größe des Unternehmens. -/
+  | verhaeltnismaessig
+  /-- Abs 3 Satz 4: durch die Führungsebene genehmigen. -/
+  | genehmigungDurchFuehrungsebene
+  /-- Abs 3 Satz 4: getroffene Maßnahmen bei Bedarf überwachen und verbessern. -/
+  | ueberwachenUndVerbessern
   deriving DecidableEq, Repr
 
-/-- **§ 365n1 Abs 1 bis 3:** Die vier Pflichten; die Risikobewertung und die Verfahren stehen in Verhältnis zu Art und Größe.
+/-- **§ 365n1 Abs 1 bis 3:** Die Pflichten, samt Verhältnismäßigkeit, Genehmigung durch die Führungsebene und Überwachung.
     * @key 10007517/p365n1/abs1/satz1
     * @key 10007517/p365n1/abs1/satz2
     * @key 10007517/p365n1/abs2/satz1
@@ -490,7 +470,8 @@ inductive Pflicht where
     * @key 10007517/p365n1/abs3/satz2
     * @key 10007517/p365n1/abs3/satz4 -/
 def pflichtenN1 (tag : Datum) (erfasst : Bool) : Option (List Pflicht) :=
-  seit fassung365m tag (if erfasst then [.risikenBewerten, .bewertungAufzeichnen, .strategienUndKontrollen, .sanktionsumgehungMindern] else [])
+  seit fassung365m tag (if erfasst then
+    [.risikenBewerten, .bewertungAufzeichnen, .strategienUndKontrollen, .sanktionsumgehungMindern, .verhaeltnismaessig, .genehmigungDurchFuehrungsebene, .ueberwachenUndVerbessern] else [])
 
 /-- Wer die Einhaltung der internen Vorschriften überwacht. -/
 inductive Ueberwacher where
@@ -503,19 +484,40 @@ inductive Ueberwacher where
 def ueberwacher (tag : Datum) (beauftragterBenannt : Bool) : Option Ueberwacher :=
   seit fassung365m tag (if beauftragterBenannt then .beauftragter else .gewerbetreibender)
 
-/-- Die Bestandteile des § 365n1 Abs 4, die nur bei Angemessenheit nötig sind. -/
-structure Bestandteile where
-  /-- Ein zuständiger Beauftragter auf Führungsebene. -/
-  beauftragter : Wertung
-  /-- Unabhängige Prüfung. -/
-  unabhaengigePruefung : Wertung
+/-- Die Bestandteile des § 365n1 Abs 4. -/
+inductive Bestandteil where
+  | grundsaetzeKontrollenVerfahren
+  | risikomanagementpraxis
+  | sorgfaltspflichtenAuchBeiNeuenProdukten
+  | verdachtsmeldungen
+  | aufbewahrungVonUnterlagen
+  | interneKontrolle
+  | einhaltungDerVorschriften
+  | regelmaessigeUeberpruefungDerArbeit
+  | zuverlaessigkeitspruefungDerBeschaeftigten
+  /-- Nur bei Angemessenheit: Beauftragter auf Führungsebene. -/
+  | beauftragterAufFuehrungsebene
+  /-- Nur bei Angemessenheit (Z 2): unabhängige Prüfung. -/
+  | unabhaengigePruefung
+  deriving DecidableEq, Repr
 
-/-- **§ 365n1 Abs 4:** Beauftragter und unabhängige Prüfung nur, wenn es nach Art und Umfang angemessen ist.
+/-- Was jedenfalls dazugehört und was von einer offenen Angemessenheit abhängt. -/
+structure Umfang where
+  jedenfalls : List Bestandteil
+  offen : List Bestandteil
+  deriving DecidableEq, Repr
+
+/-- **§ 365n1 Abs 4:** Die Bestandteile; Beauftragter und unabhängige Prüfung nur, wenn es nach Art und Umfang angemessen ist.
     * @key 10007517/p365n1/abs4/satz1
     * @key 10007517/p365n1/abs4/z1
     * @key 10007517/p365n1/abs4/z2 -/
-def bestandteileAbs4 (tag : Datum) (beauftragterAngemessen pruefungAngemessen : Wertung) : Option Bestandteile :=
-  seit fassung365m tag ⟨beauftragterAngemessen, pruefungAngemessen⟩
+def bestandteileAbs4 (tag : Datum) (beauftragterAngemessen pruefungAngemessen : Wertung) : Option Umfang :=
+  seit fassung365m tag (
+    let bedingt : List (Wertung × Bestandteil) := [(beauftragterAngemessen, .beauftragterAufFuehrungsebene), (pruefungAngemessen, .unabhaengigePruefung)]
+    ⟨[.grundsaetzeKontrollenVerfahren, .risikomanagementpraxis, .sorgfaltspflichtenAuchBeiNeuenProdukten, .verdachtsmeldungen, .aufbewahrungVonUnterlagen, .interneKontrolle,
+        .einhaltungDerVorschriften, .regelmaessigeUeberpruefungDerArbeit, .zuverlaessigkeitspruefungDerBeschaeftigten]
+        ++ (bedingt.filter (fun b => b.1 == .ja)).map (·.2),
+      (bedingt.filter (fun b => b.1 == .offen)).map (·.2)⟩)
 
 /-! ## Sätze -/
 
@@ -554,14 +556,13 @@ theorem versicherungsvermittler_ausnahme :
     vermittlerErfasst t { a with nebentaetig := true, empfaengtGelder := true } = some true ∧
     vermittlerErfasst t { a with agent := false, konkurrierendeProdukte := false } = some true ∧
     vermittlerErfasst t { a with lebensOderAnlagezweck := false } = some false ∧
-    vermittlerErfasst ⟨2025, 10, 31⟩ a = none ∧ abschnittGiltFuer t .eingetragenePersonengesellschaft = some true ∧
+    vermittlerErfasst ⟨2025, 10, 31⟩ a = none ∧
     zustaendig t true = some .geldwaeschemeldestelle ∧ zustaendig t false = some .gewerbebehoerde333 ∧
-    zugangZuGewaehren t .ja = some .ja ∧ zugangZuGewaehren t .nein = some .nein ∧
     kanalGenuegt t ⟨true, true, true, .ja, .ja⟩ = some .ja ∧ kanalGenuegt t ⟨true, true, false, .ja, .ja⟩ = some .nein ∧
     kanalGenuegt t ⟨true, true, true, .offen, .ja⟩ = some .offen := by decide
 
 /-- Begriffe: Ämter, Familie, Nahestehende, Sanktionen. -/
-theorem begriffe :
+theorem geldwaesche_begriffe :
     let t := fassung365m
     wichtigesAmt t false .regierung = some .ja ∧ wichtigesAmt t true .regierung = some .nein ∧
     wichtigesAmt t false (.offizier true true false) = some .ja ∧ wichtigesAmt t false (.offizier true false false) = some .offen ∧
@@ -579,9 +580,14 @@ theorem begriffe :
 /-- Risiko, Überwacher, Bestandteile. -/
 theorem risiko_und_verfahren :
     let t := fassung365m
-    pflichtenN1 t false = some [] ∧ pflichtenN1 t true = some [.risikenBewerten, .bewertungAufzeichnen, .strategienUndKontrollen, .sanktionsumgehungMindern] ∧
+    pflichtenN1 t false = some [] ∧
+    pflichtenN1 t true = some [.risikenBewerten, .bewertungAufzeichnen, .strategienUndKontrollen, .sanktionsumgehungMindern, .verhaeltnismaessig, .genehmigungDurchFuehrungsebene, .ueberwachenUndVerbessern] ∧
     ueberwacher t true = some .beauftragter ∧ ueberwacher t false = some .gewerbetreibender ∧
-    (bestandteileAbs4 t .ja .nein).map (fun b => (b.beauftragter, b.unabhaengigePruefung)) = some (.ja, .nein) ∧
+    (bestandteileAbs4 t .nein .nein).map (fun u => (u.jedenfalls.length, u.offen)) = some (9, []) ∧
+    (bestandteileAbs4 t .ja .nein).map (fun u => (u.jedenfalls.length, u.jedenfalls.getLast?)) = some (10, some .beauftragterAufFuehrungsebene) ∧
+    (bestandteileAbs4 t .nein .ja).map (fun u => (u.jedenfalls.length, u.jedenfalls.getLast?)) = some (10, some .unabhaengigePruefung) ∧
+    (bestandteileAbs4 t .offen .ja).map (fun u => (u.jedenfalls.length, u.offen)) = some (10, [.beauftragterAufFuehrungsebene]) ∧
+    (bestandteileAbs4 t .ja .offen).map (fun u => (u.jedenfalls.length, u.offen)) = some (10, [.unabhaengigePruefung]) ∧
     pflichtenN1 ⟨2024, 12, 13⟩ true = none := by decide
 
 set_option maxRecDepth 20000 in
@@ -589,9 +595,7 @@ set_option maxRecDepth 20000 in
 theorem beginn_365m_bis_365n1 :
     (kunst ⟨2025, 11, 1⟩ .handelOderVermittlung 1).isSome = true ∧ (kunst ⟨2025, 10, 31⟩ .handelOderVermittlung 1).isSome = false ∧
     (makler ⟨2025, 11, 1⟩ (.miete 1)).isSome = true ∧ (makler ⟨2025, 10, 31⟩ (.miete 1)).isSome = false ∧
-    (abschnittGiltFuer ⟨2025, 11, 1⟩ .juristisch).isSome = true ∧ (abschnittGiltFuer ⟨2025, 10, 31⟩ .juristisch).isSome = false ∧
     (zustaendig ⟨2025, 11, 1⟩ true).isSome = true ∧ (zustaendig ⟨2025, 10, 31⟩ true).isSome = false ∧
-    (zugangZuGewaehren ⟨2025, 11, 1⟩ .ja).isSome = true ∧ (zugangZuGewaehren ⟨2025, 10, 31⟩ .ja).isSome = false ∧
     (kanalGenuegt ⟨2025, 11, 1⟩ ⟨true, true, true, .ja, .ja⟩).isSome = true ∧ (kanalGenuegt ⟨2025, 10, 31⟩ ⟨true, true, true, .ja, .ja⟩).isSome = false ∧
     (wichtigesAmt ⟨2024, 12, 14⟩ false .regierung).isSome = true ∧ (wichtigesAmt ⟨2024, 12, 13⟩ false .regierung).isSome = false ∧
     (pflichtenN1 ⟨2024, 12, 14⟩ true).isSome = true ∧ (pflichtenN1 ⟨2024, 12, 13⟩ true).isSome = false := by decide +kernel

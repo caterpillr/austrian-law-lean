@@ -74,7 +74,8 @@ Abgefragt: VwGH zu § 365e (3 Treffer), VfGH zu § 365e (0 Treffer). Kein Treffe
 
 * **Geburtsdatum bekommt jeder, die Wohnanschrift nur bei berechtigtem Interesse, die Gründe der Beendigung niemand (`geburtsdatum_wohnanschrift_gruende`).**
 * **Die Kammern sehen alles, was eingetragen ist, wenn sie es für ihre Aufgaben wesentlich brauchen; die Sicherheitsbehörden unbeschränkt (`kammer_und_sicherheitsbehoerden`).**
-* **Ein Auskunftsbegehren muss sich auf eine Person oder einen Betrieb richten (`nur_einzelne`).**
+* **Die Schriftform kann nur verlangt werden, wenn mündlich oder telefonisch angefragt wurde (`schriftform_nur_muendlich`).**
+* **Direkt abfragen dürfen Behörden, Wirtschaftskammer, Sicherheitsbehörden und Arbeiterkammer im Rahmen ihrer Möglichkeiten, andere nicht nach diesem Absatz (`abfrage_nur_bestimmte_stellen`).**
 
 ## Annahmen
 
@@ -93,9 +94,7 @@ Die Übermittlungen der Behörden, Gerichte und Kammern untereinander und die in
 @nicht-modelliert 10007517/p365f/abs4/satz1: Verständigung der Behörden durch Datenübermittlung
 @nicht-modelliert 10007517/p365f/abs4/satz2: Zuständiges Ministerium statt Arbeitsinspektorat bei Übermittlung
 @nicht-modelliert 10007517/p365f/abs4/satz3: Übermittlungspflicht zwischen Behörden
-@nicht-modelliert 10007517/p365f/abs5/satz1: Abfragebefugnis der Behörden und Kammern
-@nicht-modelliert 10007517/p365f/abs5/satz2: Abfragebefugnis der Sicherheitsbehörden
-@nicht-modelliert 10007517/p365f/abs5/satz3: Abfragebefugnis der Bundesarbeitskammer
+@nicht-modelliert 10007517/p365e/abs3/satz3: Formvoraussetzung ohne weitere Rechnung: Das Begehren muss sich auf eine einzelne Person oder einen einzelnen Betrieb richten
 @nicht-modelliert 10007517/p365e/abs3/satz1: jede technisch mögliche Weise der Einbringung ist zulässig, nichts zu rechnen
 @nicht-modelliert 10007517/p365g/t1/satz1: Abfragen aus dem Firmenbuch, Pflicht der Gerichte gegenüber der Behörde
 @nicht-modelliert 10007517/p365g/t1/satz2: Datenübertragung an das GISA zwischen Behörden
@@ -113,7 +112,7 @@ Die Übermittlungen der Behörden, Gerichte und Kammern untereinander und die in
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 365c, 365e bis 365k GewO 1994 | `geburtsdatum_wohnanschrift_gruende`, `kammer_und_sicherheitsbehoerden`, `nur_einzelne`, `auszuege`
+-- Modultabelle: §§ 365c, 365e bis 365k GewO 1994 | `geburtsdatum_wohnanschrift_gruende`, `kammer_und_sicherheitsbehoerden`, `schriftform_nur_muendlich`, `abfrage_nur_bestimmte_stellen`, `auszuege`
 
 namespace AustrianLawLean.GewO.GisaAuskunft365c
 
@@ -125,6 +124,7 @@ open AustrianLawLean.GewO.Gisa365 (NatAbs1 NatAbs2 RtAbs1 RtAbs2 Reise)
 
 def fassung365e : Datum := ⟨2024, 7, 23⟩
 def fassung365c : Datum := ⟨2018, 5, 1⟩
+def fassung365f : Datum := ⟨2017, 4, 1⟩
 
 /-- Jede Datenart aus den §§ 365a, 365b und 365d. -/
 inductive Datenart where
@@ -200,14 +200,37 @@ def schriftlichVerlangbar (tag : Datum) (e : Einbringung) (inhaltUnklar : Wertun
     | .muendlich | .telefonisch => .gilt inhaltUnklar
     | _ => .nichtGeregelt)
 
-/-- **§ 365e Abs 3 Satz 3:** Nur über eine einzelne Person oder einen einzelnen Betrieb.
-    * @key 10007517/p365e/abs3/satz3 -/
-def begehrenZulaessig (tag : Datum) (einzelnePersonOderBetrieb : Bool) : Option Bool := seit fassung365e tag einzelnePersonOderBetrieb
-
 /-- **§ 365e Abs 4 Satz 1 und 2:** Die Daten der Stufe jedermann stehen unentgeltlich im Internet; auf andere Anfragen wird nach Maßgabe der technischen Möglichkeiten ebenfalls kostenlos Auskunft gegeben.
     * @key 10007517/p365e/abs4/satz1
     * @key 10007517/p365e/abs4/satz2 -/
 def imInternetFrei (tag : Datum) (d : Datenart) : Option Bool := (stufe tag d).map (fun s => s == .jedermann)
+
+/-! ## § 365f Abs 5: Die Abfrage -/
+
+/-- Wer abfragen will. -/
+inductive Abfrager where
+  | behoerde
+  | wirtschaftskammerOesterreich
+  /-- Empfänger der nach § 365f Abs 4 zu übermittelnden Daten. -/
+  | empfaengerAbs4
+  | sicherheitsbehoerde (sicherheitsverwaltungOderStrafrechtspflege : Bool)
+  | bundesarbeitskammer (wesentlicheVoraussetzung : Wertung)
+  | anderer
+  deriving DecidableEq, Repr
+
+/-- **§ 365f Abs 5:** Darf die Stelle die einzutragenden Daten automationsunterstützt abfragen? Behörden, Wirtschaftskammer Österreich und Empfänger nach Abs 4 sowie die Sicherheitsbehörden (für
+    Sicherheitsverwaltung und Strafrechtspflege) nach Maßgabe der technischen und personellen Möglichkeiten; die Bundesarbeitskammer außerdem nur bei wesentlicher Voraussetzung. Für andere sagt der
+    Absatz nichts.
+    * @key 10007517/p365f/abs5/satz1
+    * @key 10007517/p365f/abs5/satz2
+    * @key 10007517/p365f/abs5/satz3 -/
+def abfragebefugt (tag : Datum) (a : Abfrager) (moeglich : Wertung) : Option (Aussage Wertung) :=
+  seit fassung365f tag (match a with
+    | .behoerde | .wirtschaftskammerOesterreich | .empfaengerAbs4 => .gilt moeglich
+    | .sicherheitsbehoerde true => .gilt moeglich
+    | .sicherheitsbehoerde false => .nichtGeregelt
+    | .bundesarbeitskammer w => .gilt (Wertung.und w moeglich)
+    | .anderer => .nichtGeregelt)
 
 /-! ## § 365c: Auszüge -/
 
@@ -312,12 +335,21 @@ theorem kammer_und_sicherheitsbehoerden :
     auskunft t (.kammerOderEmpfaenger .nein) (.natuerlichAbs2 .z4Wohnanschrift) = some .offen ∧
     auskunft t (.sicherheitsbehoerde false) (.natuerlichAbs2 .z4Wohnanschrift) = some .offen := by decide
 
-/-- **§ 365e Abs 3:** Ein Begehren über eine einzelne Person oder einen Betrieb; Schriftform nur bei mündlich oder telefonisch. -/
-theorem nur_einzelne :
+/-- **§ 365e Abs 3:** Schriftform nur bei mündlich oder telefonisch. -/
+theorem schriftform_nur_muendlich :
     let t := fassung365e
-    begehrenZulaessig t true = some true ∧ begehrenZulaessig t false = some false  ∧
     schriftlichVerlangbar t .telefonisch .ja = some (.gilt .ja) ∧ schriftlichVerlangbar t .muendlich .nein = some (.gilt .nein) ∧
-    schriftlichVerlangbar t .schriftlich .ja = some .nichtGeregelt ∧ begehrenZulaessig ⟨2024, 7, 22⟩ true = none := by decide
+    schriftlichVerlangbar t .schriftlich .ja = some .nichtGeregelt ∧ schriftlichVerlangbar ⟨2024, 7, 22⟩ .muendlich .ja = none := by decide
+
+/-- **§ 365f Abs 5:** Wer abfragen darf. -/
+theorem abfrage_nur_bestimmte_stellen :
+    let t := fassung365f
+    abfragebefugt t .behoerde .ja = some (.gilt .ja) ∧ abfragebefugt t .wirtschaftskammerOesterreich .nein = some (.gilt .nein) ∧
+    abfragebefugt t .empfaengerAbs4 .offen = some (.gilt .offen) ∧
+    abfragebefugt t (.sicherheitsbehoerde true) .ja = some (.gilt .ja) ∧ abfragebefugt t (.sicherheitsbehoerde false) .ja = some .nichtGeregelt ∧
+    abfragebefugt t (.bundesarbeitskammer .ja) .ja = some (.gilt .ja) ∧ abfragebefugt t (.bundesarbeitskammer .nein) .ja = some (.gilt .nein) ∧
+    abfragebefugt t (.bundesarbeitskammer .ja) .nein = some (.gilt .nein) ∧
+    abfragebefugt t .anderer .ja = some .nichtGeregelt ∧ abfragebefugt ⟨2017, 3, 31⟩ .behoerde .ja = none := by decide
 
 /-- **§ 365c:** Die fünf Auszüge. -/
 theorem auszuege :
@@ -332,11 +364,11 @@ theorem auszuege :
     lizenzinhalt ⟨2018, 4, 30⟩ true = none := by decide
 
 set_option maxRecDepth 20000 in
-/-- Beginn der Fassungen der §§ 365c, 365e und 365i. -/
+/-- Beginn der Fassungen der §§ 365c, 365e, 365f und 365i. -/
 theorem beginn_365c_bis_365i :
     (stufe ⟨2024, 7, 23⟩ (.reise .z2Umsatz)).isSome = true ∧ (stufe ⟨2024, 7, 22⟩ (.reise .z2Umsatz)).isSome = false ∧
     (schriftlichVerlangbar ⟨2024, 7, 23⟩ .muendlich .ja).isSome = true ∧ (schriftlichVerlangbar ⟨2024, 7, 22⟩ .muendlich .ja).isSome = false ∧
-    (begehrenZulaessig ⟨2024, 7, 23⟩ true).isSome = true ∧ (begehrenZulaessig ⟨2024, 7, 22⟩ true).isSome = false ∧
+    (abfragebefugt ⟨2017, 4, 1⟩ .behoerde .ja).isSome = true ∧ (abfragebefugt ⟨2017, 3, 31⟩ .behoerde .ja).isSome = false ∧
     (auszugBrauchtInteresse ⟨2018, 5, 1⟩ .z4Interesse).isSome = true ∧ (auszugBrauchtInteresse ⟨2018, 4, 30⟩ .z4Interesse).isSome = false ∧
     (lizenzinhalt ⟨2018, 5, 1⟩ true).isSome = true ∧ (lizenzinhalt ⟨2018, 4, 30⟩ true).isSome = false ∧
     (anMinisterMitzuteilen ⟨2000, 8, 11⟩ .anderes .ja).isSome = true ∧ (anMinisterMitzuteilen ⟨2000, 8, 10⟩ .anderes .ja).isSome = false := by decide +kernel

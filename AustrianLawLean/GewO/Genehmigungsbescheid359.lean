@@ -11,7 +11,7 @@ Was im Genehmigungsbescheid für eine Betriebsanlage stehen muss, wem er zugeste
 nach einer Aufhebung durch den Verwaltungsgerichtshof weiterlaufen darf.
 
 Fassung: RIS, geltende Fassung vom 25. Dezember 2026, CC BY 4.0, GewO 1994 (Gesetzesnummer `10007517`): § 359 (`NOR40150294`), seit 1. Jänner 2014, § 359a (`NOR40194335`), seit 18. Juli 2017, § 359c
-(`NOR40150297`), seit 1. Jänner 2014. Das Modul gibt vor dem jeweiligen Beginn keine Antwort. Die zwei Monate im vereinfachten Verfahren stehen in § 359b Abs 4 (`Vereinfacht359b`, seit 1. Juli 2024).
+(`NOR40150297`), seit 1. Jänner 2014. Das Modul gibt vor dem jeweiligen Beginn keine Antwort. Die zwei Monate im vereinfachten Verfahren stehen in § 359b Abs 4 (`NOR40254243`, `Vereinfacht359b`, seit 1. Juli 2024).
 
 Zitate:
 * **§ 359 GewO 1994:**
@@ -196,7 +196,7 @@ inductive Verfahren where
   | keinAnlagenverfahren
   deriving DecidableEq, Repr
 
-/-- **§§ 359a Abs 1 und 2, 359b Abs 4 Sätze 2 und 3:** Die Monate der Entscheidungsfrist, für die Behörde und für das Landesverwaltungsgericht gleich (sie unterscheiden sich nur im Beginn: Einlangen des Anbringens bzw. der Beschwerde). ‚Soweit dieses Bundesgesetz nicht anderes bestimmt‘: § 359b Abs 4 bestimmt zwei Monate für das vereinfachte Verfahren; ob eine
+/-- **§§ 359a Abs 1 und 2, 359b Abs 4 Sätze 2 und 3:** Die Monate der Entscheidungsfrist, für die Behörde und für das Landesverwaltungsgericht gleich (sie unterscheiden sich nur im Beginn: Einlangen des Anbringens bzw. der Beschwerde; im vereinfachten Verfahren läuft die Frist der Behörde erst ab dem „Einlangen des Genehmigungsansuchens und dessen Beilagen (§ 353)“, die Unterlagen müssen also vollständig sein). ‚Soweit dieses Bundesgesetz nicht anderes bestimmt‘: § 359b Abs 4 bestimmt zwei Monate für das vereinfachte Verfahren; ob eine
     weitere Bestimmung etwas anderes sagt, ist Eingabe.
     * @key 10007517/p359a/abs1
     * @key 10007517/p359a/abs2
@@ -209,15 +209,17 @@ def entscheidungsfristMonate (tag : Datum) (v : Verfahren) (andereBestimmung : W
     | .betriebsanlage, .nein => .gilt (some 4)
     | .betriebsanlage, _ => .gilt none)
 
-/-- Das rechnerische Ende: die Monate ab dem Einlangen (des Anbringens bei der Behörde bzw. der Beschwerde beim Gericht). -/
+/-- Das rechnerische Ende: die Monate ab dem Einlangen (des Anbringens bei der Behörde bzw. der Beschwerde beim Gericht; im vereinfachten Verfahren des vollständigen Ansuchens samt den Beilagen nach § 353). -/
 def fristEndeRechnerisch (einlangen : Datum) (monate : Nat) : Datum := Datum.plusMonate einlangen monate
 
 /-- **§§ 359a, 359b Abs 4:** Wurde am Tag `entschieden` noch innerhalb der Frist entschieden? Fällt das Ende auf einen freien Tag, ist der Tag danach bis zum nächsten Werktag offen. Gibt es keine Frist aus diesen
-    Bestimmungen, ist die Antwort `none`. -/
-def rechtzeitigEntschieden (tag : Datum) (v : Verfahren) (andereBestimmung : Wertung) (einlangen entschieden : Datum) : Option Wertung :=
-  match entscheidungsfristMonate tag v andereBestimmung with
-  | some (.gilt (some m)) => some (rechtzeitigMitOderOhneVerschiebung (fristEndeRechnerisch einlangen m) entschieden)
-  | _ => none
+    Bestimmungen (kein Anlagenverfahren, oder eine andere Bestimmung bestimmt anderes), sagen sie nichts; ist offen, ob eine andere Bestimmung etwas anderes sagt, ist auch die Rechtzeitigkeit offen.
+    `none` nur vor dem Beginn der gelesenen Fassung. -/
+def rechtzeitigEntschieden (tag : Datum) (v : Verfahren) (andereBestimmung : Wertung) (einlangen entschieden : Datum) : Option (Aussage Wertung) :=
+  (entscheidungsfristMonate tag v andereBestimmung).map fun
+    | .nichtGeregelt => .nichtGeregelt
+    | .gilt (some m) => .gilt (rechtzeitigMitOderOhneVerschiebung (fristEndeRechnerisch einlangen m) entschieden)
+    | .gilt none => if andereBestimmung == .ja then .nichtGeregelt else .gilt .offen
 
 /-! ## § 359c: Weiterbetrieb nach Aufhebung durch den Verwaltungsgerichtshof -/
 
@@ -296,25 +298,27 @@ theorem beschwerde_der_nachbarn :
 theorem frist_zwei_oder_vier_monate :
     let t := fassung359a
     entscheidungsfristMonate t .betriebsanlage .nein = some (.gilt (some 4)) ∧
-    entscheidungsfristMonate t .betriebsanlage .nein = some (.gilt (some 4)) ∧
     entscheidungsfristMonate t .vereinfacht .nein = some (.gilt (some 2)) ∧
     entscheidungsfristMonate t .vereinfacht .offen = some (.gilt (some 2)) ∧
     entscheidungsfristMonate t .betriebsanlage .offen = some (.gilt none) ∧
     entscheidungsfristMonate t .keinAnlagenverfahren .nein = some .nichtGeregelt ∧
     entscheidungsfristMonate ⟨2017, 7, 17⟩ .vereinfacht .nein = none := by decide
 
-/-- Mit Daten: Antrag am Montag, 1. März 2027 (Ende Donnerstag, 1. Juli) und am Freitag, 7. Mai 2027: das Ende 7. September ist ein Werktag; beim Antrag am 3. Mai 2027 endet die Frist vereinfacht am Samstag, 3. Juli. -/
+set_option maxRecDepth 10000 in
+/-- Mit Daten: Antrag am Montag, 1. März 2027 (Ende Donnerstag, 1. Juli, vereinfacht Montag, 3. Mai, ein freier Tag nach dem Ende); beim Antrag am 3. Mai 2027 endet die Frist vereinfacht am Samstag, 3. Juli. -/
 theorem fristen_mit_daten :
     let t : Datum := ⟨2027, 3, 1⟩
-    rechtzeitigEntschieden t .betriebsanlage .nein t ⟨2027, 7, 1⟩ = some .ja ∧
-    rechtzeitigEntschieden t .betriebsanlage .nein t ⟨2027, 7, 2⟩ = some .nein ∧
-    rechtzeitigEntschieden t .vereinfacht .nein t ⟨2027, 5, 3⟩ = some .offen ∧
-    rechtzeitigEntschieden t .vereinfacht .nein t ⟨2027, 5, 4⟩ = some .nein ∧
-    rechtzeitigEntschieden t .vereinfacht .nein ⟨2027, 5, 3⟩ ⟨2027, 7, 3⟩ = some .ja ∧
-    rechtzeitigEntschieden t .vereinfacht .nein ⟨2027, 5, 3⟩ ⟨2027, 7, 5⟩ = some .offen ∧
-    rechtzeitigEntschieden t .vereinfacht .nein ⟨2027, 5, 3⟩ ⟨2027, 7, 6⟩ = some .nein ∧
-    rechtzeitigEntschieden t .keinAnlagenverfahren .nein t t = none ∧
-    rechtzeitigEntschieden t .betriebsanlage .offen t t = none := by decide
+    rechtzeitigEntschieden t .betriebsanlage .nein t ⟨2027, 7, 1⟩ = some (.gilt .ja) ∧
+    rechtzeitigEntschieden t .betriebsanlage .nein t ⟨2027, 7, 2⟩ = some (.gilt .nein) ∧
+    rechtzeitigEntschieden t .vereinfacht .nein t ⟨2027, 5, 3⟩ = some (.gilt .offen) ∧
+    rechtzeitigEntschieden t .vereinfacht .nein t ⟨2027, 5, 4⟩ = some (.gilt .nein) ∧
+    rechtzeitigEntschieden t .vereinfacht .nein ⟨2027, 5, 3⟩ ⟨2027, 7, 3⟩ = some (.gilt .ja) ∧
+    rechtzeitigEntschieden t .vereinfacht .nein ⟨2027, 5, 3⟩ ⟨2027, 7, 5⟩ = some (.gilt .offen) ∧
+    rechtzeitigEntschieden t .vereinfacht .nein ⟨2027, 5, 3⟩ ⟨2027, 7, 6⟩ = some (.gilt .nein) ∧
+    rechtzeitigEntschieden t .keinAnlagenverfahren .nein t t = some .nichtGeregelt ∧
+    rechtzeitigEntschieden t .betriebsanlage .offen t t = some (.gilt .offen) ∧
+    rechtzeitigEntschieden t .betriebsanlage .ja t t = some .nichtGeregelt ∧
+    rechtzeitigEntschieden ⟨2017, 7, 17⟩ .vereinfacht .nein t t = none := by decide
 
 /-- Die Umstände eines zulässigen Weiterbetriebs. -/
 def musterAufhebung : Aufhebung := { durchVwGH := true, aufschiebendeWirkung := false, wieImBescheid := .ja }

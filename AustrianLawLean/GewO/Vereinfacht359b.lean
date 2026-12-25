@@ -51,6 +51,9 @@ G124/2003 zur Verordnung nach Abs 5) sind nicht gelesen.
   Ra 2017/04/0138, ECLI:AT:VWGH:2019:RA2017040138.L01, und Ra 2023/04/0277, ECLI:AT:VWGH:2024:RA2023040277.L01).
 * **Verlust der Parteistellung zur alten Fassung** (VwGH Ra 2014/04/0014, ECLI:AT:VWGH:2015:RA2014040014.L03, vor der Neufassung 2017): »Ein Verlust dieser Parteistellung kann gemäß § 42 Abs. 1 AVG nur im Fall der Durchführung einer ordnungsgemäß kundgemachten
   Verhandlung (in Verbindung mit dem Unterlassen der Erhebung von Einwendungen) eintreten«. Seit 2017 ordnet § 359b Abs 2 Satz 4 das Ende selbst an.
+* **Feststellungsbescheid von Amts wegen** (VwGH Ra 2020/04/0179, ECLI:AT:VWGH:2021:RA2020040179.L03): Ergibt ein den Anforderungen des § 353 entsprechendes Ansuchen, dass der Tatbestand des § 359b Abs 1 vorliegt,
+  ist »von Amts wegen einen Feststellungsbescheid im Sinne dieser Gesetzesstelle zu erlassen«; die Parteistellung der Nachbarn beschränkt sich auf die Frage, ob ein solcher Fall vorliegt (ebenda, ECLI:AT:VWGH:2021:RA2020040179.L04).
+* **800 m² ohne Außenmauern** (VwGH Ra 2019/04/0038, ECLI:AT:VWGH:2022:RA2019040038.L01): Der Wortlaut »gibt keinerlei Anlass dafür, die Außenmauern in die Betrachtung miteinzubeziehen.«
 
 ## Spannungen
 
@@ -62,7 +65,7 @@ G124/2003 zur Verordnung nach Abs 5) sind nicht gelesen.
 ## Befunde
 
 * **Schon bei 800,01 m² oder 300,001 kW greift die Z 2 nicht mehr (`grenzen_800_und_300`).**
-* **IPPC-Anlagen und Seveso-Betriebe kommen nie in das vereinfachte Verfahren (`ausschluss_geht_vor`).**
+* **IPPC-Anlagen und Seveso-Betriebe kommen nie in das vereinfachte Verfahren (`vereinfacht_ausschluss_geht_vor`).**
 * **Wer als Nachbar nicht in der Frist einwendet, verliert die Parteistellung, wenn auf die Folge hingewiesen wurde (`parteistellung_endet_ohne_einwendung`).**
 * **Vor dem 1. Juli 2024 genügte auch eine Spezialgenehmigung (`spezialgenehmigung_bis_juni_2024`).**
 
@@ -75,13 +78,14 @@ G124/2003 zur Verordnung nach Abs 5) sind nicht gelesen.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10007517/p359b/abs2/satz2: Verweis auf die Regeln des § 356 Abs 1 über die Bekanntmachung.
 * @nicht-modelliert 10007517/p359b/abs5: Verordnungsermächtigung; was in der Verordnung steht, ist Eingabe.
 * @nicht-modelliert 10007517/p359b/abs6: Verordnungsermächtigung; der Ausschluss durch Verordnung ist Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 359b GewO 1994 | `grenzen_800_und_300`, `ausschluss_geht_vor`, `parteistellung_endet_ohne_einwendung`, `spezialgenehmigung_bis_juni_2024`
+-- Modultabelle: § 359b GewO 1994 | `grenzen_800_und_300`, `vereinfacht_ausschluss_geht_vor`, `parteistellung_endet_ohne_einwendung`, `spezialgenehmigung_bis_juni_2024`
 
 namespace AustrianLawLean.GewO.Vereinfacht359b
 
@@ -148,11 +152,13 @@ def spezialgenehmigungTraegt (tag : Datum) (spezialgenehmigung : Bool) : Option 
 
 /-! ## § 359b Abs 2: Bekanntmachung und Nachbarn -/
 
-/-- **§ 359b Abs 2 Satz 1:** Der Zeitraum zur Einsichtnahme darf drei Wochen nicht überschreiten; die Bekanntgabe setzt voraus, dass mindestens eine Voraussetzung des Abs 1 erfüllt ist.
-    * @key 10007517/p359b/abs2/satz1
-    * @key 10007517/p359b/abs2/satz2 -/
-def bekanntgabeZulaessig (tag : Datum) (vorausgesetzt : Wertung) (tage : Nat) : Option Wertung :=
-  seit fassung359b tag (Wertung.und vorausgesetzt (Wertung.ofBool (decide (tage ≤ 21))))
+/-- **§ 359b Abs 2 Satz 1:** Bekanntgegeben wird nur, wenn sich aus dem Ansuchen ergibt, dass zumindest eine Voraussetzung des Abs 1 erfüllt ist (und keine Ausschlussregel greift); der Zeitraum zur
+    Einsichtnahme darf drei Wochen nicht überschreiten.
+    * @key 10007517/p359b/abs2/satz1 -/
+def bekanntgabeZulaessig (tag : Datum) (anlage : Anlage) (tage : Nat) : Option Wertung :=
+  seit fassung359b tag (Wertung.und
+    (if anlage.ippc || anlage.seveso || anlage.ausgeschlossenDurchVerordnung then .nein else tatbestandZ1bis3 anlage)
+    (Wertung.ofBool (decide (tage ≤ 21))))
 
 /-- Der letzte Tag der Frist: die Tage ab der Bekanntgabe, an einem freien Tag verschoben nach § 33 Abs 2 AVG. -/
 def fristEnde (bekanntgabe : Datum) (tage : Nat) : Datum := fristendeAvg33 (Datum.plusTage bekanntgabe tage)
@@ -245,7 +251,7 @@ theorem grenzen_800_und_300 :
     durchzufuehren ⟨2024, 6, 30⟩ .neueAnlage muster = none := by decide
 
 /-- IPPC, Seveso und die Verordnung schließen aus, auch wenn ein Tatbestand erfüllt ist. -/
-theorem ausschluss_geht_vor :
+theorem vereinfacht_ausschluss_geht_vor :
     let t := fassung359b
     durchzufuehren t .neueAnlage { muster with ippc := true } = some (.gilt .nein) ∧
     durchzufuehren t .neueAnlage { muster with seveso := true } = some (.gilt .nein) ∧
@@ -261,9 +267,12 @@ theorem spezialgenehmigung_bis_juni_2024 :
 /-- Höchstens drei Wochen, und nur wenn eine Voraussetzung des Abs 1 erfüllt ist. -/
 theorem bekanntgabe_hoechstens_drei_wochen :
     let t := fassung359b
-    bekanntgabeZulaessig t .ja 21 = some .ja ∧ bekanntgabeZulaessig t .ja 22 = some .nein ∧
-    bekanntgabeZulaessig t .nein 14 = some .nein ∧ bekanntgabeZulaessig t .offen 14 = some .offen ∧
-    bekanntgabeZulaessig ⟨2024, 6, 30⟩ .ja 14 = none := by decide
+    bekanntgabeZulaessig t muster 21 = some .ja ∧ bekanntgabeZulaessig t muster 22 = some .nein ∧
+    bekanntgabeZulaessig t { muster with flaecheQdm := 80001 } 14 = some .nein ∧
+    bekanntgabeZulaessig t { muster with flaecheQdm := 80001, nurGeraeteNachZ1 := .offen } 14 = some .offen ∧
+    bekanntgabeZulaessig t { muster with ippc := true } 14 = some .nein ∧ bekanntgabeZulaessig t { muster with seveso := true } 14 = some .nein ∧
+    bekanntgabeZulaessig t { muster with ausgeschlossenDurchVerordnung := true } 14 = some .nein ∧
+    bekanntgabeZulaessig ⟨2024, 6, 30⟩ muster 14 = none := by decide
 
 /-- Ohne Einwendung in der Frist endet die Parteistellung; ohne Hinweis bleibt es offen. Bekanntgabe Freitag, 8. 1. 2027, drei Wochen: Ende Freitag, 29. 1. -/
 theorem parteistellung_endet_ohne_einwendung :
@@ -296,7 +305,7 @@ theorem abschluss_nach_fristablauf :
     abschluss ⟨2024, 6, 30⟩ b 21 .ja ⟨2027, 1, 30⟩ = none := by decide
 
 /-- Die Nachholung nach § 42 Abs 3 AVG: zwei Wochen ab Wegfall des Hindernisses (Freitag, 5. 2. 2027 bis Freitag, 19. 2.). -/
-theorem nachtrag_zwei_wochen :
+theorem nachtrag_vereinfacht_zwei_wochen :
     let k := AustrianLawLean.AVG.Fristen.kalender2026
     nachtrag k .ja .ja .ja ⟨2027, 2, 5⟩ ⟨2027, 2, 19⟩ none = .ja ∧ nachtrag k .ja .ja .ja ⟨2027, 2, 5⟩ ⟨2027, 2, 20⟩ none = .nein ∧
     nachtrag k .ja .ja .ja ⟨2027, 2, 5⟩ ⟨2027, 2, 19⟩ (some ⟨2027, 2, 18⟩) = .nein ∧ nachtrag k .nein .ja .ja ⟨2027, 2, 5⟩ ⟨2027, 2, 19⟩ none = .nein := by decide

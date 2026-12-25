@@ -6,8 +6,8 @@ import AustrianLawLean.GewO.Ausnahmen3
 /-!
 # Gewerbeordnung: Wer entzieht, wer vorher gehört wird und wann ein Gewerbeschein nichtig ist (§§ 361 bis 364 GewO 1994)
 
-Bevor eine Gewerbeberechtigung entzogen wird, hört die Behörde die Kammern. Ein Fehler beim Gewerbeschein führt nicht einfach zur Wiederaufnahme oder Aufhebung: Nur bestimmte, abschließend aufgezählte Fehler
-machen einen Bescheid nichtig, und bei manchen Fehlern (den persönlichen Voraussetzungen) nur, wenn der Mangel noch besteht. Ungültig gewordene Gewerbescheine sind zurückzugeben.
+Bevor eine Gewerbeberechtigung entzogen wird, hört die Behörde die Kammern. Ein Fehler beim Gewerbeschein führt nicht einfach zur Wiederaufnahme oder Aufhebung: Nur bei bestimmten, abschließend aufgezählten Fehlern
+ist ein Bescheid „mit Nichtigkeit im Sinne des § 68 Abs. 4 Z 4 AVG bedroht“ (er kann dann für nichtig erklärt werden), und bei manchen Fehlern (den persönlichen Voraussetzungen) nur, wenn der Mangel noch besteht. Ungültig gewordene Gewerbescheine sind zurückzugeben.
 
 Fassung: RIS, geltende Fassung vom 25. Dezember 2026, CC BY 4.0, GewO 1994 (Gesetzesnummer `10007517`): § 361 (`NOR40150299`) seit 1. Jänner 2014, § 362 (`NOR12082631`) seit 19. März 1994, § 363 (`NOR40263425`)
 seit 23. Juli 2024, § 364 (`NOR40247754`) seit 1. Jänner 2025. Das Modul rechnet jede Regel ab dem Beginn ihrer Fassung.
@@ -55,9 +55,9 @@ Abgefragt: VwGH zu § 361 (8 Treffer), § 362 (0 Treffer), § 363 (25 Treffer). 
 
 ### Der Ausschluss der Anhörung nach § 99 Abs 10 und § 117 Abs 10 steht nicht in § 361
 
-**Art:** Verteilte Regel
+**Art:** Einschränkung
 
-**Wortlaut:** § 361 Abs 2 schließt die Anhörung nur für die Insolvenzfälle aus. § 99 Abs 10 und § 117 Abs 10 schließen § 361 Abs 2 für Baumeister und Immobilientreuhänder aus.
+**Wortlaut:** § 361 Abs 2 schließt die Anhörung nur für die Insolvenzfälle aus. § 99 Abs 10 und § 117 Abs 10 schließen § 361 Abs 2 für Baumeister und Immobilientreuhänder aus, § 136b Abs 3 für Wertpapiervermittler nur den ersten Satz.
 
 **Modell:** `anhoerung` nimmt diesen Ausschluss als eigene Eingabe und zählt ihn mit.
 
@@ -132,7 +132,7 @@ inductive Anzuhoerende where
   deriving DecidableEq, Repr
 
 /-- **§ 361 Abs 2:** Vor Entziehung oder Maßnahmen nach § 91 sind die Landeskammer und, wenn Arbeitnehmer beschäftigt sind, die zuständige Kammer zu hören; nicht im Insolvenzfall und nicht, wenn ein anderes Gesetz
-    (`spezialAusschluss`: § 99 Abs 10, § 117 Abs 10) den Absatz ausschließt. Die Feststellung nach § 90 ist keine Entziehung oder Maßnahme nach § 91.
+    (`spezialAusschluss`: § 99 Abs 10, § 117 Abs 10, § 136b Abs 3; dort ist nur Abs 2 erster Satz ausgeschlossen, am Ergebnis ändert das nichts) den Absatz ausschließt. Die Feststellung nach § 90 ist keine Entziehung oder Maßnahme nach § 91.
     * @key 10007517/p361/abs2/satz1
     * @key 10007517/p361/abs2/satz2 -/
 def anhoerung (tag : Datum) (g : Verfahrensgegenstand) (arbeitnehmerBeschaeftigt spezialAusschluss : Bool) : Option (List Anzuhoerende) :=
@@ -264,10 +264,10 @@ inductive Ausweis where
 
 /-- **§ 364 Satz 1:** Zurückzustellen sind Ausweispapiere, die nicht mehr den Tatsachen entsprechen oder ungültig sind.
     * @key 10007517/p364/t1/satz1 -/
-def zurueckzustellen (tag : Datum) (a : Ausweis) : Option Bool :=
+def zurueckzustellen (tag : Datum) (a : Ausweis) : Option (Aussage Bool) :=
   seit fassung364 tag (match a with
-    | .stimmt => false
-    | .entsprichtNichtMehr | .ungueltig => true)
+    | .stimmt => .nichtGeregelt
+    | .entsprichtNichtMehr | .ungueltig => .gilt true)
 
 /-- **§ 364 Satz 2:** Auf Verlangen bekommt man sie mit deutlichem Ungültigkeitsvermerk zurück.
     * @key 10007517/p364/t1/satz2 -/
@@ -326,7 +326,7 @@ theorem loeschung_braucht_beides :
 /-- **§ 364:** Zurückstellen und Rückgabe mit Vermerk. -/
 theorem ausweispapiere_zurueck :
     let t := fassung364
-    zurueckzustellen t .stimmt = some false ∧ zurueckzustellen t .entsprichtNichtMehr = some true ∧ zurueckzustellen t .ungueltig = some true ∧
+    zurueckzustellen t .stimmt = some .nichtGeregelt ∧ zurueckzustellen t .entsprichtNichtMehr = some (.gilt true) ∧ zurueckzustellen t .ungueltig = some (.gilt true) ∧
     zurueckzustellen ⟨2024, 12, 31⟩ .ungueltig = none ∧ rueckgabeMitVermerk t true = some (.gilt true) ∧
     rueckgabeMitVermerk t false = some .nichtGeregelt := by decide
 
