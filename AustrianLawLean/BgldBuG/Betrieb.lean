@@ -35,12 +35,14 @@ der Norm „BuschenschankG Bgld 1979“: je 0 Treffer.
 * **„Werktage“ (§ 8 Abs 3, offene Lesart).** Ob der Samstag ein Werktag ist, sagt das Gesetz nicht; er ist Eingabe mit
   der Voreinstellung `.offen`. Sonntage und Feiertage nach dem ARG sind keine Werktage; der Beginntag zählt nicht mit,
   und die Anzeige am fünften Werktag davor ist noch rechtzeitig.
+* **Speisen (§ 7 Abs 2).** Das Herkommen verlangt nur der zweite Satz; das Verbot gewerblicher Angebote (dritter Satz)
+  gilt für das ganze Angebot (`speise_saetze`).
 * **Entfernung bei Teilflächen (§ 2 Abs 3).** Die Eingabe ist der Abstand des nächsten Teils des Grundstücks zur
   Gemeindegrenze; liegt er innerhalb, gilt nach dem zweiten Satz das ganze Grundstück als innerhalb.
 
 ## Geltungsbeginn
 
-Jede Funktion nimmt einen Stichtag (Tag des Ausschanks, des Zukaufs, der Tat) und gibt vor dem Inkrafttreten der oben
+Jede Funktion mit Stichtag (Tag des Ausschanks, des Zukaufs, der Tat) gibt vor dem Inkrafttreten der oben
 genannten Fassung `none`. Frühere Fassungen (vor LGBl. Nr. 68/2016 und 6/2019) sind nicht modelliert. § 11 Abs 3 lässt die
 Fassung LGBl. Nr. 6/2019 „mit dem der Kundmachung folgenden Tag“ in Kraft treten.
 
@@ -55,15 +57,15 @@ Fassung LGBl. Nr. 6/2019 „mit dem der Kundmachung folgenden Tag“ in Kraft tr
   feuerpolizeiliche Anforderungen, Wertung).
 * § 2 Abs 1 Z 2 und 3 (Zusammensetzung von Obstwein und Saft, Gemüse aus heimischem Anbau, Destillate aus eigener
   Erzeugung).
-* § 5 (Buschenschankzeichen), § 7 Abs 1 und der Katalog der kalten Speisen in Abs 2 bis auf das Herkommen und das
-  Verbot gewerblicher Angebote.
+* § 5 (Zeichen und Führungsrecht), § 7 Abs 1 und die einzelnen Waren der Aufzählung in Abs 2 Satz 1 (die Einordnung ist
+  Eingabe).
 * § 6 Abs 2 (Ausnahmen der Gemeinde) und § 9 (Untersagung, siehe `BgldBuG.Ausschank`).
 * § 11 (Schlussbestimmungen) außer dem Inkrafttreten.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3, 4, 7, 8, 10 Bgld BuG | `zukaufHoechstmengeKg_le`, `aenderungsanzeige_frueh_genug`
+-- Modultabelle: §§ 2, 3, 4, 7, 8, 10 Bgld BuG | `zukaufHoechstmengeKg_le`, `aenderungsanzeige_grenzen`
 
 namespace AustrianLawLean.BgldBuG
 
@@ -111,6 +113,8 @@ structure MietraumLage where
   betriebsstaetteUngeeignet : Bool
   /-- Schwere Erkrankung eines Familienmitglieds in häuslicher Pflege. -/
   schwereErkrankung : Bool
+  /-- Die Räume sind nur für diesen Zweck gemietet. -/
+  nurDafuerGemietet : Bool
   /-- Die Räume entsprechen den bau-, gesundheits- und feuerpolizeilichen Anforderungen. -/
   raeumeEntsprechen : Bool
   /-- Kleinster Abstand zu einem Gastgewerbebetrieb des Ausschankortes in Metern. -/
@@ -121,25 +125,43 @@ structure MietraumLage where
     Der Fall der Erkrankung („Dies gilt auch“) verweist auf die Bewilligung mit denselben Bedingungen an die Räume. -/
 def mietraumBewilligungMoeglich (stichtag : Datum) (l : MietraumLage) : Option Bool :=
   abFassung ⟨1979, 9, 27⟩ stichtag
-    ((l.betriebsstaetteUngeeignet || l.schwereErkrankung) && l.raeumeEntsprechen &&
+    ((l.betriebsstaetteUngeeignet || l.schwereErkrankung) && l.nurDafuerGemietet && l.raeumeEntsprechen &&
       decide (150 ≤ l.abstandGastgewerbeMeter))
 
 /-! ## Speisen und Unterhaltung (§ 7) -/
 
+/-- Wohin eine Speise nach § 7 Abs 2 gehört. Die Einordnung trifft die Aufruferin. -/
+inductive Speiseart where
+  /-- Im ersten Satz genannt (Schinken, Speck, heimische Wurst- und Käsesorten, Brot, Grammeln, rohes heimisches Obst
+      usw.). -/
+  | genannt
+  /-- Zweiter Satz: selbst zubereitete kalte Speise aus landwirtschaftlichen Produkten oder selbst hergestellte Süßspeise
+      nach bäuerlichem Rezept. -/
+  | selbstZubereitet
+  /-- In keinem der beiden Sätze genannt (etwa Zugekauftes, das der erste Satz nicht aufzählt). -/
+  | sonstige
+  deriving Repr, DecidableEq
+
 /-- Eine Speise nach § 7 Abs 2 und 3. -/
 structure Speise where
   warm : Bool
-  /-- Entspricht dem Herkommen in Buschenschenken im Burgenland. -/
+  art : Speiseart
+  /-- Entspricht dem Herkommen in Buschenschenken im Burgenland (nur für den zweiten Satz verlangt). -/
   herkoemmlich : Wertung := .offen
   /-- Das Angebot entspräche dem eines gewerblichen, insbesondere gastgewerblichen Betriebs oder ließe ihn annehmen. -/
   wieGewerbe : Wertung := .offen
   deriving Repr, DecidableEq
 
-/-- § 7 Abs 2 und 3: Warme Speisen sind verboten; kalte nur, soweit sie dem Herkommen entsprechen und das Angebot keinem
-    Gewerbebetrieb gleicht (Lesart: beide Bedingungen gelten für das ganze Angebot, nicht nur für die selbst zubereiteten). -/
+/-- § 7 Abs 2 und 3: Warme Speisen sind verboten. Die im ersten Satz genannten sind gestattet, selbst zubereitete nur,
+    soweit sie dem Herkommen entsprechen; anderes nicht. Das Angebot darf in keinem Fall einem Gewerbebetrieb gleichen
+    (dritter Satz). -/
 def speiseZulaessig (stichtag : Datum) (s : Speise) : Option Wertung :=
   abFassung ⟨2019, 2, 1⟩ stichtag
-    (if s.warm then .nein else Wertung.und s.herkoemmlich (Wertung.nicht s.wieGewerbe))
+    (if s.warm then .nein else
+      match s.art with
+      | .genannt => Wertung.nicht s.wieGewerbe
+      | .selbstZubereitet => Wertung.und s.herkoemmlich (Wertung.nicht s.wieGewerbe)
+      | .sonstige => .nein)
 
 /-- Unterhaltung im Buschenschank. -/
 inductive Unterhaltung where
@@ -235,24 +257,32 @@ theorem herkunft_grenze : herkunftZulaessig ⟨2026, 6, 1⟩ ⟨false, true, tru
     herkunftZulaessig ⟨2016, 10, 5⟩ ⟨true, true, false, 0⟩ = none := by decide
 
 /-- § 4 Abs 2: 150 m Abstand reichen, 149 m nicht; ohne Grund und ohne geeignete Räume keine Bewilligung. -/
-theorem mietraum_grenze : mietraumBewilligungMoeglich ⟨2026, 6, 1⟩ ⟨true, false, true, 150⟩ = some true ∧
-    mietraumBewilligungMoeglich ⟨2026, 6, 1⟩ ⟨true, false, true, 149⟩ = some false ∧
-    mietraumBewilligungMoeglich ⟨2026, 6, 1⟩ ⟨false, true, true, 200⟩ = some true ∧
-    mietraumBewilligungMoeglich ⟨2026, 6, 1⟩ ⟨false, false, true, 200⟩ = some false ∧
-    mietraumBewilligungMoeglich ⟨2026, 6, 1⟩ ⟨true, false, false, 200⟩ = some false ∧
+theorem mietraum_grenze : mietraumBewilligungMoeglich ⟨2026, 6, 1⟩ ⟨true, false, true, true, 150⟩ = some true ∧
+    mietraumBewilligungMoeglich ⟨2026, 6, 1⟩ ⟨true, false, true, true, 149⟩ = some false ∧
+    mietraumBewilligungMoeglich ⟨2026, 6, 1⟩ ⟨false, true, true, true, 200⟩ = some true ∧
+    mietraumBewilligungMoeglich ⟨2026, 6, 1⟩ ⟨false, false, true, true, 200⟩ = some false ∧
+    mietraumBewilligungMoeglich ⟨2026, 6, 1⟩ ⟨true, false, true, false, 200⟩ = some false ∧
+    mietraumBewilligungMoeglich ⟨2026, 6, 1⟩ ⟨true, false, false, true, 200⟩ = some false ∧
     gemeindeZulaessig ⟨2026, 6, 1⟩ false false true = some true ∧
     gemeindeZulaessig ⟨2026, 6, 1⟩ false false false = some false := by decide
 
 /-- § 7 Abs 3: Eine warme Speise ist immer verboten, auch wenn sie herkömmlich wäre. -/
-theorem warm_verboten (h w : Wertung) :
-    speiseZulaessig ⟨2026, 6, 1⟩ ⟨true, h, w⟩ = some .nein := by
-  cases h <;> cases w <;> rfl
+theorem warm_verboten (a : Speiseart) (h w : Wertung) :
+    speiseZulaessig ⟨2026, 6, 1⟩ ⟨true, a, h, w⟩ = some .nein := by
+  cases a <;> cases h <;> cases w <;> rfl
 
-/-- Beispiele zu § 7: kalte herkömmliche Speise ja, offenes Herkommen offen; Kartenspiel ja, Tanz und andere Spiele nein. -/
-example : speiseZulaessig ⟨2026, 6, 1⟩ ⟨false, .ja, .nein⟩ = some .ja ∧
-    speiseZulaessig ⟨2026, 6, 1⟩ ⟨false, .offen, .nein⟩ = some .offen ∧
-    speiseZulaessig ⟨2026, 6, 1⟩ ⟨false, .ja, .ja⟩ = some .nein ∧
-    unterhaltungErlaubt ⟨2026, 6, 1⟩ .erlaubtesKartenspiel = some true ∧
+/-- § 7 Abs 2: Das Herkommen zählt nur für selbst Zubereitetes: Ein Käsebrot ist auch ohne Herkommen gestattet, eine
+    selbst gemachte Speise ohne Herkommen nicht, eine nicht genannte nie. -/
+theorem speise_saetze :
+    speiseZulaessig ⟨2026, 6, 1⟩ ⟨false, .genannt, .nein, .nein⟩ = some .ja ∧
+    speiseZulaessig ⟨2026, 6, 1⟩ ⟨false, .selbstZubereitet, .nein, .nein⟩ = some .nein ∧
+    speiseZulaessig ⟨2026, 6, 1⟩ ⟨false, .selbstZubereitet, .ja, .nein⟩ = some .ja ∧
+    speiseZulaessig ⟨2026, 6, 1⟩ ⟨false, .selbstZubereitet, .offen, .nein⟩ = some .offen ∧
+    speiseZulaessig ⟨2026, 6, 1⟩ ⟨false, .sonstige, .ja, .nein⟩ = some .nein ∧
+    speiseZulaessig ⟨2026, 6, 1⟩ ⟨false, .genannt, .ja, .ja⟩ = some .nein := by decide
+
+/-- Beispiele zu § 7 Abs 4: Kartenspiel ja, Tanz und andere Spiele nein. -/
+example : unterhaltungErlaubt ⟨2026, 6, 1⟩ .erlaubtesKartenspiel = some true ∧
     unterhaltungErlaubt ⟨2026, 6, 1⟩ .tanz = some false ∧
     unterhaltungErlaubt ⟨2026, 6, 1⟩ .anderesSpiel = some false ∧
     unterhaltungErlaubt ⟨2019, 1, 31⟩ .tanz = none := by decide
@@ -270,7 +300,7 @@ theorem aenderungsanzeige_grenzen :
     aenderungsanzeigeRechtzeitig ⟨2019, 1, 31⟩ ⟨2019, 1, 1⟩ = none := by decide +kernel
 
 /-- Beispiel: Feiertage zählen nicht: vor dem 9. Juni 2026 liegt Fronleichnam (4. Juni). -/
-theorem aenderungsanzeige_frueh_genug :
+theorem aenderungsanzeige_feiertag :
     aenderungsanzeigeLetzterTag false ⟨2026, 6, 9⟩ = some ⟨2026, 6, 1⟩ := by decide +kernel
 
 /-- § 10: 360 Euro sind zulässig, 360,01 nicht; § 9 und § 11 sind keine Tatbestände des Abs 1; vor 2002 `none`. -/

@@ -37,7 +37,7 @@ Abgefragt am 25. Dezember 2026: VwGH und LVwG nach den Normen „BuschenschankG 
 
 ## Geltungsbeginn
 
-Jede Funktion nimmt einen Stichtag und gibt vor dem Inkrafttreten der angewendeten Fassung `none`. Für §§ 1 und 2 führt
+Jede Funktion mit Stichtag gibt vor dem Inkrafttreten der angewendeten Fassung `none`. Für §§ 1 und 2 führt
 das RIS den 1. 8. 1984 an, ihr Wortlaut wurde aber später geändert (Anl. 1, Übergangsbestimmungen von 1999, 2003 und
 2010); das Modell beginnt für sie vorsichtig am 10. 8. 2021, dem Tag der jüngsten Fassung der §§ 3 und 5. Die
 Übergangsbestimmungen betreffen damals anhängige Strafverfahren und Meldungen alter Ausschankzeiten.
@@ -59,7 +59,7 @@ das RIS den 1. 8. 1984 an, ihr Wortlaut wurde aber später geändert (Anl. 1, Ü
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 bis 6 K-BuG | `aenderung_nach_zwei_wochen`, `anmeldung_vollstaendig_gdw`
+-- Modultabelle: §§ 1 bis 6 K-BuG | `aenderung_nach_zwei_wochen`, `zukauf_grenze`
 
 namespace AustrianLawLean.KtnBuG
 
@@ -132,20 +132,24 @@ inductive Bezug where
 
 /-- Art der Speise nach § 4 Abs 1. -/
 inductive SpeiseArt where
-  /-- Kalte Speise, Süßspeise, Obst oder Gemüse. -/
+  /-- Kalte Speise, Obst oder Gemüse. -/
   | kalteSpeise (bezug : Bezug) (heimisch : Bool)
+  /-- Süßspeise; `baeuerlich` sagt, ob sie regionsspezifisch bäuerlich ist. -/
+  | suessspeise (bezug : Bezug) (heimisch baeuerlich : Bool)
   /-- Butter, hartgekochte Eier, Essiggemüse, Brot oder Gebäck. -/
   | beilage
   | warm
   deriving Repr, DecidableEq
 
-/-- § 4 Abs 1: Ist die Speise gestattet? -/
+/-- § 4 Abs 1: Ist die Speise gestattet? Zu Süßspeisen, die nicht regionsspezifisch bäuerlich sind, sagt der Satz nichts
+    Ausdrückliches (`none`). -/
 def speiseZulaessig (stichtag : Datum) (s : SpeiseArt) : Option Bool :=
-  abFassung ⟨2020, 8, 1⟩ stichtag
-    (match s with
-     | .kalteSpeise b h => h && decide (b ≠ .handel)
-     | .beilage => true
-     | .warm => false)
+  match s with
+  | .suessspeise b h true => abFassung ⟨2020, 8, 1⟩ stichtag (h && decide (b ≠ .handel))
+  | .suessspeise _ _ false => none
+  | .kalteSpeise b h => abFassung ⟨2020, 8, 1⟩ stichtag (h && decide (b ≠ .handel))
+  | .beilage => abFassung ⟨2020, 8, 1⟩ stichtag true
+  | .warm => abFassung ⟨2020, 8, 1⟩ stichtag false
 
 /-- § 4 Abs 2: Muss der landwirtschaftliche Produzent gut sichtbar ausgewiesen werden? Bei zugekauften heimischen kalten
     Speisen ja. -/
@@ -153,6 +157,7 @@ def produzentAuszuweisen (stichtag : Datum) (s : SpeiseArt) : Option Bool :=
   abFassung ⟨2020, 8, 1⟩ stichtag
     (match s with
      | .kalteSpeise .regionalerProduzent true => true
+     | .suessspeise .regionalerProduzent true true => true
      | _ => false)
 
 /-! ## Arbeitskräfte und Unterhaltung (§ 5 Abs 2 und 3) -/
@@ -192,9 +197,22 @@ def angebotVerboten (stichtag : Datum) (a : Angebot) : Option Bool :=
 /-- Höchststrafe des § 6 Abs 1 in Cent. -/
 def hoechststrafeCent : Nat := 218000
 
-/-- § 6 Abs 1: Zulässige Höhe der Geldstrafe für eine Übertretung am `tattag`. -/
-def geldstrafeZulaessig (tattag : Datum) (cent : Nat) : Option Bool :=
-  abFassung ⟨2020, 8, 1⟩ tattag (decide (cent ≤ hoechststrafeCent))
+/-- Die Tatbestände des § 6 Abs 1 lit a bis g; `anderes` steht für alles, was keine litera nennt. -/
+inductive Tatbestand where
+  | befugnisUeberschritten
+  | ohneAnmeldung
+  | ueberAngabenHinaus
+  | trotzUntersagung
+  | paragraphFuenf
+  | zukaufNichtGemeldet
+  | aenderungMeldung
+  | anderes
+  deriving Repr, DecidableEq
+
+/-- § 6 Abs 1: Ist für diesen Tatbestand am `tattag` eine Geldstrafe von `cent` zulässig? Zu anderem sagt er nichts
+    (`none`). -/
+def geldstrafeZulaessig (tattag : Datum) (t : Tatbestand) (cent : Nat) : Option Bool :=
+  if t = .anderes then none else abFassung ⟨2020, 8, 1⟩ tattag (decide (cent ≤ hoechststrafeCent))
 
 /-- § 6 Abs 2: Die Untersagung ist geboten, wenn eine rechtskräftige Verwaltungsstrafe (nach Abs 1 oder wegen
     unbefugten Gastgewerbes) vorliegt und Umstände eine Wiederholungsgefahr erkennen lassen. Eine Höchstdauer nennt das
@@ -215,7 +233,7 @@ theorem zukauf_grenze : zukaufEigeneFechsung ⟨2026, 9, 1⟩ .trauben 500 500 =
     nachmeldungNoetig ⟨2026, 9, 1⟩ true false = some false := by decide
 
 /-- § 2 Abs 2: Vollständig ist die Anmeldung genau dann, wenn alle Angaben da sind und bei fremder Liegenschaft der
-    Nachweis der Nutzungsberechtigung. -/
+    Nachweis der Nutzungsberechtigung. Ausgewiesen: entfaltet die Definition. -/
 theorem anmeldung_vollstaendig_gdw (a : Anmeldung) :
     anmeldungVollstaendig ⟨2026, 1, 1⟩ a = some true ↔
       a.nameUndWohnort = true ∧ a.erzeugungsort = true ∧ (a.pacht = true → a.nutzungsnachweis = true) ∧
@@ -251,6 +269,10 @@ theorem speise_grenzen : speiseZulaessig ⟨2026, 1, 1⟩ .warm = some false ∧
     speiseZulaessig ⟨2026, 1, 1⟩ (.kalteSpeise .handel true) = some false ∧
     speiseZulaessig ⟨2026, 1, 1⟩ (.kalteSpeise .selbstErzeugt false) = some false ∧
     speiseZulaessig ⟨2020, 7, 31⟩ .beilage = none ∧
+    speiseZulaessig ⟨2026, 1, 1⟩ (.suessspeise .selbstErzeugt true true) = some true ∧
+    speiseZulaessig ⟨2026, 1, 1⟩ (.suessspeise .handel true true) = some false ∧
+    speiseZulaessig ⟨2026, 1, 1⟩ (.suessspeise .selbstErzeugt true false) = none ∧
+    produzentAuszuweisen ⟨2026, 1, 1⟩ (.suessspeise .regionalerProduzent true true) = some true ∧
     produzentAuszuweisen ⟨2026, 1, 1⟩ (.kalteSpeise .regionalerProduzent true) = some true ∧
     produzentAuszuweisen ⟨2026, 1, 1⟩ (.kalteSpeise .selbstErzeugt true) = some false := by decide
 
@@ -263,8 +285,9 @@ theorem arbeitskraefte : arbeitskraftZulaessig ⟨2026, 1, 1⟩ .pflichtpraktiku
     angebotVerboten ⟨2026, 1, 1⟩ .anderes = none ∧ angebotVerboten ⟨2021, 8, 9⟩ .tanz = none := by decide
 
 /-- § 6: 2 180 Euro zulässig, 2 180,01 nicht; Untersagung nur bei Rechtskraft und Wiederholungsgefahr. -/
-theorem strafe_grenze : geldstrafeZulaessig ⟨2026, 1, 1⟩ 218000 = some true ∧
-    geldstrafeZulaessig ⟨2026, 1, 1⟩ 218001 = some false ∧ geldstrafeZulaessig ⟨2020, 7, 31⟩ 100 = none ∧
+theorem strafe_grenze : geldstrafeZulaessig ⟨2026, 1, 1⟩ .ohneAnmeldung 218000 = some true ∧
+    geldstrafeZulaessig ⟨2026, 1, 1⟩ .paragraphFuenf 218001 = some false ∧ geldstrafeZulaessig ⟨2020, 7, 31⟩ .trotzUntersagung 100 = none ∧
+    geldstrafeZulaessig ⟨2026, 1, 1⟩ .anderes 1 = none ∧
     untersagungNachStrafeGeboten false .ja = .nein ∧ untersagungNachStrafeGeboten true .ja = .ja ∧
     untersagungNachStrafeGeboten true .offen = .offen := by decide
 

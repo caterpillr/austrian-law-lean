@@ -40,19 +40,23 @@ frühere Fassung des § 5 Abs 2 mit 300 Ausschanktagen, die es nicht mehr gibt.
 
 ## Geltungsbeginn
 
-Jede Funktion nimmt einen Stichtag und gibt vor dem Inkrafttreten der angewendeten Fassung `none`.
+Jede Funktion, deren Antwort von der Fassung abhängt, nimmt einen Stichtag oder Ereignistag und gibt vor dem
+Inkrafttreten der angewendeten Fassung `none` (reine Vergleiche wie `untersagungsdauerZulaessig` tun das nicht).
+`strafbar` beginnt am 1. 4. 2023, weil erst seit dann die aufgezählten Absätze des § 4 in dieser Fassung stehen.
 
 ## Befunde
 
 * **Ein Liter gegen den anderen.** Ein kleines Glas kann billiger und trotzdem zu teuer sein: Entscheidend ist der Preis
   je Liter (`preisregel_je_liter`).
-* **Zukauf sperrt zwei Jahre, Aufgabe der Betriebsstätte endgültig** (`zukauf_sperrt_zwei_jahre`, `erloschen`).
+* **Zukauf sperrt zwei Jahre; bei Aufgabe der Betriebsstätte nennt das Gesetz keine Frist**
+  (`zukauf_sperrt_zwei_jahre`, `erloschen_grenzen`).
 
 ## Nicht modelliert
 
 * § 3 Abs 1 (nur die Berechtigten des § 1), § 6 (Zeichen und Tafel), § 9 (Zustand der Räume, Aufträge), § 14.
 * § 2 Abs 1 (Zusammensetzung von Obstwein, Destillate aus eigener Erzeugung).
 * § 8 Abs 2 (Anschlag mit dem Jugendschutzhinweis).
+* § 10 Abs 1: die besondere Kennzeichnung des günstigen alkoholfreien Getränkes; `preisregelErfuellt` prüft nur den Preis.
 * Die Aufzählung der kalten Speisen in § 10 Abs 2 im Einzelnen und das Verbot von Spielen und Tanzveranstaltungen
   (§ 10 Abs 3).
 
@@ -118,9 +122,10 @@ def speiseZulaessig (stichtag : Datum) (warm : Bool) (genannt : Wertung := .offe
 
 /-! ## Ausschank an Störende und Preisregel (§§ 8, 10) -/
 
-/-- § 8 Abs 1: Alkohol an eine Person, die die Ruhe und Ordnung stört, ist verboten; die Ursache ist gleich. -/
+/-- § 8 Abs 1: Alkohol an eine Person, die (festgestellt) durch Trunkenheit, Verhalten oder Zustand die Ruhe und
+    Ordnung stört, ist verboten. Für andere Personen sagt der Absatz nichts (`none`); das Jugendschutzrecht bleibt. -/
 def alkoholAusschankVerboten (stichtag : Datum) (stoertRuheUndOrdnung : Bool) : Option Bool :=
-  abFassung ⟨2013, 10, 25⟩ stichtag stoertRuheUndOrdnung
+  if stoertRuheUndOrdnung then abFassung ⟨2013, 10, 25⟩ stichtag true else none
 
 /-- Ein kaltes Getränk der Karte. -/
 structure Getraenk where
@@ -131,10 +136,12 @@ structure Getraenk where
 /-- Ist `a` je Liter nicht teurer als `b`? Kreuzweise gerechnet, ohne zu runden. -/
 def jeLiterNichtTeurer (a b : Getraenk) : Bool := decide (a.preisCent * b.milliliter ≤ b.preisCent * a.milliliter)
 
-/-- § 10 Abs 1: Mindestens ein kaltes alkoholfreies Getränk ist je Liter nicht teurer als jedes kalte alkoholische
-    Getränk ohne Obstwein. -/
+/-- § 10 Abs 1 (nur der Preis): Mindestens ein kaltes alkoholfreies Getränk ist je Liter nicht teurer als jedes kalte
+    alkoholische Getränk ohne Obstwein. Die Kennzeichnungspflicht ist nicht geprüft. Ein Getränk mit 0 ml ist keine
+    gültige Eingabe (`none`). -/
 def preisregelErfuellt (stichtag : Datum) (alkoholfrei alkoholisch : List Getraenk) : Option Bool :=
-  abFassung ⟨2019, 2, 19⟩ stichtag (alkoholfrei.any fun n => alkoholisch.all fun a => jeLiterNichtTeurer n a)
+  if (alkoholfrei ++ alkoholisch).any (fun g => g.milliliter == 0) then none
+  else abFassung ⟨2019, 2, 19⟩ stichtag (alkoholfrei.any fun n => alkoholisch.all fun a => jeLiterNichtTeurer n a)
 
 /-! ## Strafen (§ 12) -/
 
@@ -213,11 +220,12 @@ theorem preisregel_je_liter :
     preisregelErfuellt ⟨2026, 1, 1⟩ [⟨900, 1000⟩, ⟨250, 100⟩] [⟨300, 125⟩, ⟨1400, 1000⟩] = some true ∧
     preisregelErfuellt ⟨2026, 1, 1⟩ [] [] = some false ∧
     preisregelErfuellt ⟨2026, 1, 1⟩ [⟨100, 250⟩] [] = some true ∧
+    preisregelErfuellt ⟨2026, 1, 1⟩ [⟨100, 0⟩] [] = none ∧
     preisregelErfuellt ⟨2019, 2, 18⟩ [⟨100, 250⟩] [] = none := by decide
 
 /-- Beispiel zu § 8: nur wer stört, bekommt keinen Alkohol mehr. -/
 example : alkoholAusschankVerboten ⟨2026, 1, 1⟩ true = some true ∧
-    alkoholAusschankVerboten ⟨2026, 1, 1⟩ false = some false := by decide
+    alkoholAusschankVerboten ⟨2026, 1, 1⟩ false = none := by decide
 
 /-- § 12: § 4 Abs 3a selbst steht nicht in der Strafbestimmung, Abs 3c schon; § 11 Abs 4 ja, Abs 1 nein. -/
 theorem strafe_grenze : strafbar ⟨2026, 1, 1⟩ 4 "3c" = some true ∧ strafbar ⟨2026, 1, 1⟩ 4 "3a" = some false ∧

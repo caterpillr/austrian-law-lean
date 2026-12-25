@@ -6,7 +6,9 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Gemeinsam für die Buschenschankgesetze von Burgenland, Kärnten, Niederösterreich, Steiermark und Wien. Enthält nur, was
 in mehreren Gesetzen gleich gerechnet wird: eine Anmeldung „spätestens … vor Beginn“, die Untersagungsfrist einer Behörde
-nach dem Einlangen der Anmeldung und die Beschränkung auf die modellierte Fassung.
+nach dem Einlangen der Anmeldung und die Beschränkung auf die modellierte Fassung. Die älteren Module
+`BgldBuG.Ausschank` und `NOeBuG.Ausschank` rechnen ihre Anmeldefrist noch selbst in Tagen vor Beginn und lassen die
+Frage des freien Tages nicht offen.
 
 ## Lesarten
 

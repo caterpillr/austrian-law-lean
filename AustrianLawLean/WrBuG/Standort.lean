@@ -29,7 +29,7 @@ ergangen vor der heutigen Fassung:
 * VwGH 19. 6. 1996, 95/01/0233 (ECLI:AT:VWGH:1996:1995010233.X05): Die Belästigung auch nur eines einzigen Nachbarn
   rechtfertigt die Vorschreibung.
 * VwGH 17. 9. 1986, 84/01/0032 (ECLI:AT:VWGH:1986:1984010032.X01): Eine nicht befristete Beschränkung der
-  Ausschankzeit gilt über das Ausschankjahr hinaus bis zu ihrem Widerruf.
+  Ausschankzeit gilt grundsätzlich über das Ausschankjahr hinaus bis zu ihrem Widerruf.
 Zu § 4 Abs 4: VwGH 10. 4. 1984, 83/04/0295 (ECLI:AT:VWGH:1984:1983040295.X05) betrifft das Gewerberecht.
 
 ## Lesarten
@@ -42,7 +42,7 @@ Zu § 4 Abs 4: VwGH 10. 4. 1984, 83/04/0295 (ECLI:AT:VWGH:1984:1983040295.X05) b
 
 ## Geltungsbeginn
 
-Jede Funktion nimmt einen Stichtag und gibt vor dem Inkrafttreten der angewendeten Fassung `none`.
+Jede Funktion, deren Antwort von der Fassung abhängt, nimmt einen Stichtag oder Ereignistag und gibt vor dem Inkrafttreten der angewendeten Fassung `none`.
 
 ## Befunde
 
@@ -52,9 +52,10 @@ Jede Funktion nimmt einen Stichtag und gibt vor dem Inkrafttreten der angewendet
 ## Nicht modelliert
 
 * § 4 Abs 2 (Ersatzräume) außer der Voraussetzung des Mangels, Abs 3 (bau-, gesundheits- und feuerpolizeiliche
-  Anforderungen), Abs 3b bis 3d (Untersagung), Abs 3f (Inhalt der Anmeldung) und 3g (andere Rechtsvorschriften).
+  Anforderungen), die weiteren Voraussetzungen des Abs 3a (besondere Gelegenheit in einem Heurigengebiet, nur für deren
+  Dauer, Inhalt der Anmeldung), Abs 3b bis 3d (Untersagung), Abs 3f (Inhalt der Anmeldung) und 3g (andere Rechtsvorschriften).
 * § 7 Abs 1 und 2 (Verordnung, siehe `WrBuG.Ausschank`; Verlängerung im Einzelfall), Abs 3 (Schließen, Gäste),
-  Abs 4a bis 4d (wer Nachbar ist, Maßstab, später zugezogene Nachbarn, Widerruf).
+  Abs 4a, 4b und 4d (wer Nachbar ist, Maßstab, Widerruf).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -76,14 +77,32 @@ def heurigengebiet (stichtag : Datum) (bezirk : Nat) (imTeilgebiet : Wertung := 
     (if bezirk = 19 then .ja
      else if bezirk ∈ [10, 16, 17, 18, 21, 22, 23] then imTeilgebiet else .nein)
 
-/-- § 4 Abs 1 und 2: Regelstandort: im Heurigengebiet und im Betriebsstandort oder auf betriebseigenen Flächen; wer
-    nachweist, dass ihm eigene geeignete Betriebsräume fehlen, darf für diese Dauer auch andere Räume in einem
-    Heurigengebiet nutzen. -/
-def regelstandortZulaessig (stichtag : Datum) (imGebiet : Wertung) (betrieblich eigeneRaeumeFehlen : Bool) : Option Wertung :=
-  abFassung ⟨2023, 4, 1⟩ stichtag (Wertung.und imGebiet (Wertung.ofBool (betrieblich || eigeneRaeumeFehlen)))
+/-- Die Räume oder Flächen des Regelstandortes. -/
+structure Raeume where
+  /-- Betriebsstandort oder andere zum landwirtschaftlichen Betrieb gehörende Fläche (Abs 1 Satz 1). -/
+  betrieblich : Bool
+  /-- Es wird nachgewiesen, dass eigene geeignete Betriebsräume nicht zur Verfügung stehen (Abs 2). -/
+  eigeneRaeumeFehlen : Bool
+  /-- Die Räume dienen anderen als landwirtschaftlichen Erwerbszwecken (Abs 1 Satz 2). -/
+  andereErwerbszwecke : Wertung := .offen
+  /-- Sie lassen im äußeren Erscheinungsbild einen gewerblichen, insbesondere gastgewerblichen Betrieb annehmen. -/
+  gewerblichesBild : Wertung := .offen
+  /-- Ausnahme des Abs 1 Satz 3: gleichzeitig ausgeübtes Gastgewerbe der dort genannten Arten, als Heurigenbuffet. -/
+  heurigenbuffetAusnahme : Bool
 
-/-- § 5 Abs 1: Zur selben Zeit nur ein Standort, außer in den Fällen des § 4 Abs 3a (Feste) und 3e (Weingarten). -/
-def zweiterStandortZulaessig (stichtag : Datum) (fest weingarten : Bool) : Option Bool :=
+/-- § 4 Abs 1 und 2: Regelstandort: im Heurigengebiet und im Betriebsstandort oder auf betriebseigenen Flächen (oder,
+    bei nachgewiesenem Fehlen eigener Räume, in anderen Räumen eines Heurigengebiets), und nicht in Räumen, die anderen
+    als landwirtschaftlichen Erwerbszwecken dienen und gewerblich wirken, außer beim Heurigenbuffet nach Satz 3. Die
+    Anforderungen des Abs 3 sind nicht geprüft. -/
+def regelstandortZulaessig (stichtag : Datum) (imGebiet : Wertung) (r : Raeume) : Option Wertung :=
+  abFassung ⟨2023, 4, 1⟩ stichtag
+    (Wertung.und (Wertung.und imGebiet (Wertung.ofBool (r.betrieblich || r.eigeneRaeumeFehlen)))
+      (Wertung.oder (Wertung.ofBool r.heurigenbuffetAusnahme)
+        (Wertung.nicht (Wertung.und r.andereErwerbszwecke r.gewerblichesBild))))
+
+/-- § 5 Abs 1: Ist ein zweiter gleichzeitiger Standort vom Gebot „nur in einem Standort“ ausgenommen? Nur in den Fällen
+    des § 4 Abs 3a (Feste) und 3e (Weingarten); ob dort die übrigen Voraussetzungen vorliegen, prüft das nicht. -/
+def gleichzeitigerStandortAusgenommen (stichtag : Datum) (fest weingarten : Bool) : Option Bool :=
   abFassung ⟨2013, 10, 25⟩ stichtag (fest || weingarten)
 
 /-! ## Feste (§ 4 Abs 3a) -/
@@ -116,12 +135,13 @@ def weingartenAusschankZulaessig (a : Weingartenausschank) : Option Wertung :=
         a.imFreien && a.eigenerWeinOderObstgarten)))
 
 /-- § 4 Abs 3e: Sind die Ausschanktage einer Kalenderwoche zulässig? Höchstens vier Tage, die keine Feiertage sind.
-    Die Liste enthält jeden Tag höchstens einmal und nur Tage derselben Woche; vor dem Jahr 2000 rechnet der Kalender
-    nicht (`none`). -/
+    Doppelt genannte Tage zählen einmal. Liegen die Tage nicht in derselben Kalenderwoche (Montag bis Sonntag) oder vor
+    dem Jahr 2000, rechnet das Modell nicht (`none`). -/
 def wochentageZulaessig (stichtag : Datum) (tage : List Datum) : Option Bool :=
-  if stichtag.jahr < 2000 then none
+  if stichtag.jahr < 2000 ∨ tage.any (fun d => decide (d.jahr < 2000)) then none
+  else if (tage.map fun d => d.toTag - d.wochentag).eraseDups.length > 1 then none
   else abFassung ⟨2023, 4, 1⟩ stichtag
-    (decide ((tage.filter fun d => !(ARG.Feiertage.istFeiertag d)).length ≤ 4))
+    (decide ((tage.eraseDups.filter fun d => !(ARG.Feiertage.istFeiertag d)).length ≤ 4))
 
 /-- § 4 Abs 3e letzter Satz: Anmeldung spätestens drei Wochen vor Beginn. -/
 def weingartenAnmeldungRechtzeitig (beginn anmeldung : Datum) : Option Wertung :=
@@ -129,12 +149,15 @@ def weingartenAnmeldungRechtzeitig (beginn anmeldung : Datum) : Option Wertung :
 
 /-! ## Nachbarschutz (§ 7 Abs 4) -/
 
-/-- § 7 Abs 4: Steht dem Magistrat die Vorschreibung eines späteren Beginns oder früheren Endes offen? Es braucht
-    mindestens einen betroffenen Nachbarn (VwGH 95/01/0233), wiederholte Belästigung und Unzumutbarkeit. -/
-def vorschreibungOffensteht (stichtag : Datum) (betroffeneNachbarn : Nat) (wiederholt : Bool)
-    (unzumutbar : Wertung := .offen) : Option Wertung :=
+/-- § 7 Abs 4 und 4c: Steht dem Magistrat die Vorschreibung eines späteren Beginns oder früheren Endes offen? Es
+    braucht mindestens einen betroffenen Nachbarn (VwGH 95/01/0233), wiederholte Belästigung und Unzumutbarkeit.
+    Zugunsten erst nach Errichtung des Buschenschankes zugezogener Nachbarn (`spaeterZugezogen`) nur, soweit es zur
+    Vermeidung einer Gefährdung des Lebens oder der Gesundheit notwendig ist. -/
+def vorschreibungOffensteht (stichtag : Datum) (betroffeneNachbarn : Nat) (wiederholt spaeterZugezogen : Bool)
+    (unzumutbar : Wertung := .offen) (gesundheitsschutzNoetig : Wertung := .offen) : Option Wertung :=
   abFassung ⟨2019, 2, 19⟩ stichtag
-    (Wertung.und (Wertung.ofBool (decide (1 ≤ betroffeneNachbarn) && wiederholt)) unzumutbar)
+    (Wertung.und (Wertung.und (Wertung.ofBool (decide (1 ≤ betroffeneNachbarn) && wiederholt)) unzumutbar)
+      (if spaeterZugezogen then gesundheitsschutzNoetig else .ja))
 
 /-! ## Sätze und Beispiele -/
 
@@ -142,11 +165,20 @@ def vorschreibungOffensteht (stichtag : Datum) (betroffeneNachbarn : Nat) (wiede
 theorem standort_grenzen : heurigengebiet ⟨2026, 6, 1⟩ 19 .nein = some .ja ∧
     heurigengebiet ⟨2026, 6, 1⟩ 1 .ja = some .nein ∧ heurigengebiet ⟨2026, 6, 1⟩ 21 = some .offen ∧
     heurigengebiet ⟨2026, 6, 1⟩ 10 .ja = some .ja ∧ heurigengebiet ⟨2023, 3, 31⟩ 19 = none ∧
-    regelstandortZulaessig ⟨2026, 6, 1⟩ .ja false false = some .nein ∧
-    regelstandortZulaessig ⟨2026, 6, 1⟩ .ja false true = some .ja ∧
-    regelstandortZulaessig ⟨2026, 6, 1⟩ .nein true true = some .nein ∧
-    zweiterStandortZulaessig ⟨2026, 6, 1⟩ false false = some false ∧
-    zweiterStandortZulaessig ⟨2026, 6, 1⟩ false true = some true := by decide
+    regelstandortZulaessig ⟨2026, 6, 1⟩ .ja { betrieblich := false, eigeneRaeumeFehlen := false, andereErwerbszwecke := .nein, heurigenbuffetAusnahme := false } = some .nein ∧
+    regelstandortZulaessig ⟨2026, 6, 1⟩ .ja
+      { betrieblich := false, eigeneRaeumeFehlen := true, andereErwerbszwecke := .nein, heurigenbuffetAusnahme := false } = some .ja ∧
+    regelstandortZulaessig ⟨2026, 6, 1⟩ .nein { betrieblich := true, eigeneRaeumeFehlen := false, andereErwerbszwecke := .nein, heurigenbuffetAusnahme := false } = some .nein ∧
+    regelstandortZulaessig ⟨2026, 6, 1⟩ .ja
+      { betrieblich := true, eigeneRaeumeFehlen := false, andereErwerbszwecke := .ja, gewerblichesBild := .ja, heurigenbuffetAusnahme := false } = some .nein ∧
+    regelstandortZulaessig ⟨2026, 6, 1⟩ .ja
+      { betrieblich := true, eigeneRaeumeFehlen := false, andereErwerbszwecke := .ja, gewerblichesBild := .ja, heurigenbuffetAusnahme := true }
+      = some .ja ∧
+    regelstandortZulaessig ⟨2026, 6, 1⟩ .ja
+      { betrieblich := true, eigeneRaeumeFehlen := false, andereErwerbszwecke := .ja, gewerblichesBild := .nein, heurigenbuffetAusnahme := false } = some .ja ∧
+    regelstandortZulaessig ⟨2026, 6, 1⟩ .ja { betrieblich := true, eigeneRaeumeFehlen := false, heurigenbuffetAusnahme := false } = some .offen ∧
+    gleichzeitigerStandortAusgenommen ⟨2026, 6, 1⟩ false false = some false ∧
+    gleichzeitigerStandortAusgenommen ⟨2026, 6, 1⟩ false true = some true := by decide
 
 /-- § 4 Abs 3a: Fest ab Samstag, 4. Juli 2026: spätestens am Samstag, 13. Juni; der vorangehende Werktag ist Freitag,
     der 12. Juni. -/
@@ -172,13 +204,18 @@ theorem weingarten_grenzen :
 theorem fuenf_tage_mit_feiertag :
     wochentageZulaessig ⟨2026, 6, 1⟩ [⟨2026, 6, 1⟩, ⟨2026, 6, 2⟩, ⟨2026, 6, 3⟩, ⟨2026, 6, 4⟩, ⟨2026, 6, 5⟩] = some true ∧
     wochentageZulaessig ⟨2026, 6, 8⟩ [⟨2026, 6, 8⟩, ⟨2026, 6, 9⟩, ⟨2026, 6, 10⟩, ⟨2026, 6, 11⟩, ⟨2026, 6, 12⟩] = some false ∧
-    wochentageZulaessig ⟨2026, 6, 8⟩ [⟨2026, 6, 8⟩, ⟨2026, 6, 9⟩, ⟨2026, 6, 10⟩, ⟨2026, 6, 11⟩] = some true := by decide +kernel
+    wochentageZulaessig ⟨2026, 6, 8⟩ [⟨2026, 6, 8⟩, ⟨2026, 6, 9⟩, ⟨2026, 6, 10⟩, ⟨2026, 6, 11⟩, ⟨2026, 6, 11⟩] = some true ∧
+    wochentageZulaessig ⟨2026, 6, 8⟩ [⟨2026, 6, 8⟩, ⟨2026, 6, 15⟩] = none := by decide +kernel
 
-/-- § 7 Abs 4: Ein Nachbar genügt; ohne Wiederholung oder ohne Nachbar steht nichts offen. -/
-theorem nachbarschutz : vorschreibungOffensteht ⟨2026, 1, 1⟩ 1 true .ja = some .ja ∧
-    vorschreibungOffensteht ⟨2026, 1, 1⟩ 0 true .ja = some .nein ∧
-    vorschreibungOffensteht ⟨2026, 1, 1⟩ 5 false .ja = some .nein ∧
-    vorschreibungOffensteht ⟨2026, 1, 1⟩ 1 true = some .offen ∧
-    vorschreibungOffensteht ⟨2019, 2, 18⟩ 1 true .ja = none := by decide
+/-- § 7 Abs 4 und 4c: Ein Nachbar genügt; ohne Wiederholung oder ohne Nachbar steht nichts offen; bei später
+    Zugezogenen nur zum Schutz von Leben und Gesundheit. -/
+theorem nachbarschutz : vorschreibungOffensteht ⟨2026, 1, 1⟩ 1 true false .ja = some .ja ∧
+    vorschreibungOffensteht ⟨2026, 1, 1⟩ 0 true false .ja = some .nein ∧
+    vorschreibungOffensteht ⟨2026, 1, 1⟩ 5 false false .ja = some .nein ∧
+    vorschreibungOffensteht ⟨2026, 1, 1⟩ 1 true false = some .offen ∧
+    vorschreibungOffensteht ⟨2026, 1, 1⟩ 1 true true .ja .nein = some .nein ∧
+    vorschreibungOffensteht ⟨2026, 1, 1⟩ 1 true true .ja .ja = some .ja ∧
+    vorschreibungOffensteht ⟨2026, 1, 1⟩ 1 true true .ja = some .offen ∧
+    vorschreibungOffensteht ⟨2019, 2, 18⟩ 1 true false .ja = none := by decide
 
 end AustrianLawLean.WrBuG
