@@ -1,5 +1,6 @@
 import AustrianLawLean.BSchEG.Anspruch
 import AustrianLawLean.ASVG.Beitragsgrundlage
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Datum
 
 /-!
@@ -47,7 +48,12 @@ Zitate:
 
 Abfrage `ris.py judikatur "BSchEG"` (Justiz, Vwgh, Vfgh) und Suchwörter `Schlechtwetterentschädigung` und
 `Schlechtwetterentschädigungsbeitrag` (Justiz, Vwgh), am 13. 12. 2026: Rechtssätze nur unter `BArbSchlwEntschG`, siehe
-`Anspruch.lean`. Zu Höhe, Rückerstattung und Beitrag wurde keine Entscheidung gefunden. Zu OGH 11 Os 160/70 (RS0052179) lautet der Rechtssatz nur: »Zum Anspruch der Bauarbeiter auf Schlechtwetterentschädigung und zum Anspruch des Dienstgebers auf Rückerstattung
+`Anspruch.lean`. Zur Höhe und zum Beitragssatz wurde dabei keine Entscheidung gefunden. Zur Antragsfrist des § 10 Abs 1 (früherer
+Fassungen, Abfrage `BArbSchlwEntschG` am 25. 12. 2026):
+* **VwGH 22. 11. 1990, 89/09/0018** (ECLI:AT:VWGH:1990:1989090018.X02): Die Frist ist eine »(materiell-rechtlichen) Präklusivfrist nach § 10 Abs 1 erster Satz«. Die damals mögliche Nachsicht in Härtefällen kennt die geltende Fassung nicht.
+* **VwGH 9. 10. 1985, 84/09/0202** (ECLI:AT:VWGH:1985:1984090202.X03): »Bei der im § 10 Abs 1 BSchEG festgesetzten Frist, bei deren Überschreitung grundsätzlich Rechtsverlust eintritt, kommt eine Wiedereinsetzung in den vorigen Stand iS des AVG 1950 nicht in Betracht.«
+
+Zu OGH 11 Os 160/70 (RS0052179) lautet der Rechtssatz nur: »Zum Anspruch der Bauarbeiter auf Schlechtwetterentschädigung und zum Anspruch des Dienstgebers auf Rückerstattung
 der von ihm hiefür ausgelegten Beträge.« (Strafsache, ohne Aussage zur Höhe; nicht modelliert).
 
 ## Befunde
@@ -74,8 +80,8 @@ der von ihm hiefür ausgelegten Beträge.« (Strafsache, ohne Aussage zur Höhe;
   Satz 5, Abs 2), Auskunftspflichten (§ 6 Abs 3).
 * Sozialversicherung während des Ausfalls (§ 7, siehe `BSchEG/Beitragspflicht.lean`), Verfahren der Rückerstattung (§ 10 Abs 2
   und 3, § 11, siehe `BSchEG/Rueckerstattung.lean`; § 9 und § 10 Abs 4 nicht modelliert)
-  und die Folgen eines verspäteten Antrags: das Gesetz nennt sie in § 10 Abs 1 nicht, das Modell stellt nur fest, ob der Antrag
-  innerhalb der Frist liegt (`antragRechtzeitig`).
+  und die Folgen eines verspäteten Antrags: Nach der Rechtsprechung zur früheren Fassung geht der Anspruch verloren, das Modell stellt
+  nur fest, ob der Antrag innerhalb der Frist liegt (`antragRechtzeitig`).
 * Der Beitragssatz kann nach § 12 Abs 6 durch Verordnung des für Arbeit zuständigen Bundesministers geändert werden. Eine solche
   Verordnung wurde im RIS nicht gefunden (Abfragen nach `Schlechtwetterentschädigungsbeitrag` und `Schlechtwetterentschädigungsverordnung`
   ergaben nichts); der Satz ist deshalb ein Parameter in Promille, und `satzGesetz` hält nur den Wert des Gesetzestextes fest.
@@ -94,6 +100,8 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.BSchEG.Hoehe
 
 open Grundlagen (Datum)
+open Grundlagen.Wertung (Wertung)
+open Grundlagen.Fristende (Regel argKalender)
 
 /-! ## Stunden und Schlechtwetterjahr (§ 4 Abs 3 und 4) -/
 
@@ -235,23 +243,36 @@ theorem erstattung_ge_entschaedigung (lohn h : Nat) : entschaedigung lohn h ≤ 
 
 /-! ## Antragsfrist (§ 10 Abs 1) -/
 
-/-- § 10 Abs 1 Satz 1: Letzter Tag der Frist von drei Monaten nach Ablauf des Abrechnungszeitraums. Lesart: Die Frist von drei Monaten
+/-- § 10 Abs 1 Satz 1: Rechnerisch letzter Tag der Frist von drei Monaten nach Ablauf des Abrechnungszeitraums. Lesart: Die Frist von drei Monaten
     endet mit dem Tag, der durch seine Zahl dem letzten Tag des Abrechnungszeitraums entspricht, sonst am Monatsletzten
     (`Datum.plusMonate`); das Gesetz sagt das nicht ausdrücklich. -/
 def antragFristEnde (letzterTagAbrechnungszeitraum : Datum) : Datum := letzterTagAbrechnungszeitraum.plusMonate 3
 
-/-- § 10 Abs 1 Satz 1: Liegt der Eingang des Erstattungsantrags innerhalb der Frist? Festgestellt wird nur das; die Folge einer
-    Verspätung nennt § 10 Abs 1 nicht und ist nicht modelliert. -/
-def antragRechtzeitig (letzterTagAbrechnungszeitraum eingang : Datum) : Bool :=
-  eingang.le (antragFristEnde letzterTagAbrechnungszeitraum)
+/-- § 10 Abs 1 Satz 1: Ist der Eingang des Erstattungsantrags rechtzeitig? Die Frist ist materiellrechtlich (VwGH 89/09/0018, zur
+    früheren Fassung) und der Anspruch ist beim Arbeits- und Sozialgericht geltend zu machen (§ 10 Abs 4); § 33 Abs 2 AVG gilt
+    deshalb nicht, ein Ende an einem Samstag, Sonntag oder Feiertag rückt nach Art 5 EuFrÜb auf den nächsten Werktag
+    (`Grundlagen.Fristende.Regel.zivilrecht`); ob der Karfreitag so zählt, bleibt `offen`. `none` vor dem 1. 11. 2014 (diese
+    Fassung). Eine Nachsicht wie in früheren Fassungen nennt der Text nicht. -/
+def antragRechtzeitig (letzterTagAbrechnungszeitraum eingang : Datum) : Option Wertung :=
+  if letzterTagAbrechnungszeitraum.lt ⟨2014, 11, 1⟩ then none
+  else some ((Regel.zivilrecht.ende (argKalender .offen) (antragFristEnde letzterTagAbrechnungszeitraum).toTag).rechtzeitig eingang.toTag)
 
 /-- Grenzen der Antragsfrist (beidseitig, Lesart siehe `antragFristEnde`): Abrechnungszeitraum Dezember 2026: der Antrag am 31. März
     2027 ist rechtzeitig, am 1. April 2027 nicht mehr; Abrechnungszeitraum November 2026: Fristende am 28. Februar 2027 (Monatsletzter,
-    weil es den 30. Februar nicht gibt). -/
+    weil es den 30. Februar nicht gibt, ein Sonntag: auch der 1. März reicht). -/
 theorem antragsfrist_grenze :
     antragFristEnde ⟨2026, 12, 31⟩ = ⟨2027, 3, 31⟩ ∧
-    antragRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 3, 31⟩ = true ∧ antragRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 4, 1⟩ = false ∧
-    antragFristEnde ⟨2026, 11, 30⟩ = ⟨2027, 2, 28⟩ := by decide
+    antragRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 3, 31⟩ = some .ja ∧ antragRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 4, 1⟩ = some .nein ∧
+    antragFristEnde ⟨2026, 11, 30⟩ = ⟨2027, 2, 28⟩ ∧
+    antragRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = some .ja ∧ antragRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 3, 2⟩ = some .nein ∧
+    antragRechtzeitig ⟨2014, 10, 31⟩ ⟨2015, 1, 1⟩ = none := by decide +kernel
+
+/-- Fristende an freien Tagen: Samstag (31. 10. 2026) rückt auf Montag, den 2. November; ein Feiertag (6. 1. 2027) auf den 7.; fällt
+    das Ende auf den Karfreitag (26. 3. 2027), sind die Tage danach bis nach Ostern offen; der 24. Dezember zählt nicht als frei. -/
+example : antragRechtzeitig ⟨2026, 7, 31⟩ ⟨2026, 11, 2⟩ = some .ja ∧ antragRechtzeitig ⟨2026, 7, 31⟩ ⟨2026, 11, 3⟩ = some .nein ∧
+    antragRechtzeitig ⟨2026, 10, 6⟩ ⟨2027, 1, 7⟩ = some .ja ∧ antragRechtzeitig ⟨2026, 10, 6⟩ ⟨2027, 1, 8⟩ = some .nein ∧
+    antragRechtzeitig ⟨2026, 12, 26⟩ ⟨2027, 3, 26⟩ = some .ja ∧ antragRechtzeitig ⟨2026, 12, 26⟩ ⟨2027, 3, 30⟩ = some .offen ∧
+    antragRechtzeitig ⟨2026, 9, 24⟩ ⟨2026, 12, 25⟩ = some .nein := by decide +kernel
 
 /-! ## Beitrag (§ 12 Abs 2) -/
 

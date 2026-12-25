@@ -1,4 +1,5 @@
 import AustrianLawLean.BSchEG.Hoehe
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Bauarbeiter-Schlechtwetterentschädigung: Prüfung des Erstattungsantrags, Rückforderung und Ausscheiden aus dem BUAG (§§ 5, 10, 11, 19 BSchEG 1957)
@@ -46,7 +47,8 @@ nach den alten Vorschriften erledigt.
 
 Abfrage `ris.py judikatur "BArbSchlwEntschG" --gericht Vwgh --text` (62 Rechtssätze, 24. 12. 2026). Die Entscheidungen von 1995
 ergingen zur früheren Gliederung (§ 9 Unterlagen, § 10 Abs 3 Rückforderung); sie sind keine harte Bedingung des geltenden Textes.
-* **VwGH 13. 6. 1995, 95/08/0007** (ECLI:AT:VWGH:1995:1995080007.X05): »Das Gesetz knüpft hinsichtlich des Rückforderungsanspruches der Behörde nicht an eine strafgerichtliche Verurteilung«. Er sehe entweder die Rückzahlung des zu Unrecht geleisteten Betrags vor, sofern dieser aus den Aufzeichnungen zu errechnen ist, oder die Rückforderung der gesamten Summe (`rueckforderungRechtssatz`).
+* **VwGH 13. 6. 1995, 95/08/0007** (ECLI:AT:VWGH:1995:1995080007.X05): »Das Gesetz knüpft hinsichtlich des Rückforderungsanspruches der Behörde nicht an eine strafgerichtliche Verurteilung«. Er sehe entweder die Rückzahlung des zu Unrecht geleisteten Betrags vor, sofern dieser aus den Aufzeichnungen zu errechnen ist, oder »die Rückforderung der gesamten Summe (ungeachtet der Frage, ob nicht ein Teil davon tatsächlich zurecht geleistet wurde) als Sanktion für die Nichtvorlage (oder das Nichtvorhandensein) der maßgeblichen Unterlagen« (`rueckforderungRechtssatz`).
+* **VwGH 13. 6. 1995, 95/08/0007** (ECLI:AT:VWGH:1995:1995080007.X03): »Nur in diesem Fall kann nämlich ziffernmäßig festgestellt werden, inwiefern die Angaben nicht den Tatsachen entsprechen und IN DIESEM UMFANG eine Verpflichtung zur Rückzahlung ausgesprochen werden.« Er stützt die Untergrenze (nur der unrichtige Teil), wenn die Unterlagen vorhanden sind.
 * **VwGH 13. 6. 1995, 95/08/0007** (ECLI:AT:VWGH:1995:1995080007.X04): Sind die Unterlagen nicht mehr vorhanden, verliert der Dienstgeber
   den Anspruch rückwirkend und hat zur Gänze zurückzuzahlen; bei Anerkennung durch rechtskräftigen Bescheid erst nach Wiederaufnahme.
 * **VwGH 13. 6. 1995, 95/08/0007** (ECLI:AT:VWGH:1995:1995080007.X02): Eine Verjährung sieht das Gesetz nicht vor; die Verjährungsregeln
@@ -63,7 +65,7 @@ ergingen zur früheren Gliederung (§ 9 Unterlagen, § 10 Abs 3 Rückforderung);
   Einsicht nicht gewährt, verliert die Rückerstattung; bereits Erstattetes kann zur Gänze zurückgefordert werden.
 * **Bei bloß unrichtigen Angaben lässt der Wortlaut den Umfang offen** (`rueckforderung_unrichtig_spanne`): „der bereits erstatteten
   Beträge“ kann den unrichtigen Teil oder alles meinen. Die Rechtsprechung zur früheren Fassung beschränkt auf den errechenbaren
-  unrichtigen Teil.
+  unrichtigen Teil; die ganze Summe nennt sie nur als Sanktion dafür, dass die Unterlagen fehlen.
 
 ## Lesarten
 
@@ -71,14 +73,16 @@ ergingen zur früheren Gliederung (§ 9 Unterlagen, § 10 Abs 3 Rückforderung);
 * **Klarstellung ohne Frist:** Das Gesetz nennt keine Frist für die Klarstellung; eine ausstehende Klarstellung ist nicht „keine“.
 * **Anrechnung (§ 5 Abs 3 Satz 1):** Wer auf Grund eines Kollektivvertrags mehr erhält, erhält den höheren Betrag, nicht die Summe.
 * **Antragsfrist des § 40 Abs 52 BUAG:** Der 31. 10. 2026 ist ein Samstag, der 31. 10. 2027 ein Sonntag, der 1. November ein Feiertag.
-  Ob die Frist auf den 2. November rückt, ist offen.
+  Ob die Frist auf den 2. November rückt, ist offen (`Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung`).
+* **Antrag vor dem 30. 7. 2026:** BGBl. I Nr. 66/2026 ist am 29. 7. 2026 kundgemacht; § 40 Abs 52 BUAG nennt kein eigenes
+  Inkrafttreten. `ausscheideJahr` gibt für frühere Tage `none`, `buagGiltNoch` behandelt sie wie ohne Antrag.
 * **„mit Ablauf des Zuschlagszeitraumes Dezember“:** Das Modell rechnet nur mit dem Kalenderjahr des Ausscheidens; ein Zeitraum ab dem
   Folgejahr ist ‚ohne BUAG‘.
 
 ## Nicht modelliert
 
-* Der Fall, dass die Unterlagen nicht mehr vorhanden sind (95/08/0007, Rechtssatz X04, zur früheren Gliederung), hat keine eigene
-  Eingabe in `Nachpruefung`.
+* Ob Unterlagen außerhalb der Aufbewahrungsfrist fehlen dürfen (95/08/0007, X03: ‚jedenfalls dann‘, wenn die Überprüfung innerhalb
+  der Frist liegt) und dass nach X04 ein rechtskräftiger Bescheid erst in einem Wiederaufnahmsverfahren zu beseitigen ist.
 * § 5 Abs 3 Satz 2 als eigene Funktion: Dass über das Höchstausmaß hinaus Gewährtes nicht rückerstattet wird, folgt für Baustellen
   im Inland aus der Kappung der Stunden in `Hoehe.kappung`.
 * § 9 (Durchführung durch die Kasse, Weisungen, Verwaltungskosten), § 10 Abs 1 Satz 2 (Webanwendung; keine Folge genannt), § 10 Abs 2
@@ -95,6 +99,7 @@ namespace AustrianLawLean.BSchEG.Rueckerstattung
 
 open Grundlagen (Datum)
 open Grundlagen.Wertung (Wertung)
+open Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
 /-! ## Anrechnung kollektivvertraglicher Ansprüche (§ 5 Abs 3 Satz 1) -/
 
@@ -213,6 +218,8 @@ structure Nachpruefung where
   erstattet : Nat
   /-- Der aus den Aufzeichnungen errechenbare unrichtige Teil; `none`, wenn er nicht errechenbar ist. -/
   unrichtigerTeil : Option Nat
+  /-- Die für die Überprüfung maßgebenden Unterlagen sind nicht (mehr) vorhanden (95/08/0007, X04 und X05, zur früheren Fassung). -/
+  unterlagenFehlen : Bool
 
 /-- Rückforderbarer Betrag als Spanne: `mindestens` und `hoechstens` in Cent. -/
 structure Spanne where
@@ -222,57 +229,63 @@ structure Spanne where
 
 /-- § 11 Abs 1 Satz 1 nach dem Wortlaut. Ohne Grund (weder unrichtige Angaben noch verweigerte Prüfung) nichts; bei verweigerter
     Prüfung alles (§ 10 Abs 3: Verlust des Anspruchs); bei unrichtigen Angaben vom errechenbaren Teil bis alles (**Lesart:** der
-    Wortlaut nennt den Umfang nicht); ist der Teil nicht errechenbar, von null bis alles. `none` vor dem 1. 5. 1996. -/
+    Wortlaut nennt den Umfang nicht); ist der Teil nicht errechenbar, von null bis alles. Fehlen die Unterlagen, ohne dass Angaben als
+    unrichtig feststehen, ist auch nichts nicht gesichert (null bis alles; 95/08/0007, X04). `none` vor dem 1. 5. 1996. -/
 def rueckforderung (stichtag : Datum) (p : Nachpruefung) : Option Spanne :=
   if stichtag.lt ⟨1996, 5, 1⟩ then none
   else some <|
     if p.pruefungVerweigert then ⟨p.erstattet, p.erstattet⟩
     else if p.angabenUnrichtig then ⟨min (p.unrichtigerTeil.getD 0) p.erstattet, p.erstattet⟩
+    else if p.unterlagenFehlen then ⟨0, p.erstattet⟩
     else ⟨0, 0⟩
 
-/-- Die Lesart der Rechtsprechung zur früheren Fassung (95/08/0007, ECLI:AT:VWGH:1995:1995080007.X05): der errechenbare unrichtige
-    Teil, sonst die gesamte Summe. -/
-def rueckforderungRechtssatz (p : Nachpruefung) : Nat :=
-  if p.pruefungVerweigert then p.erstattet
-  else if p.angabenUnrichtig then
-    match p.unrichtigerTeil with
-    | some t => min t p.erstattet
-    | none => p.erstattet
-  else 0
+/-- Die Lesart der Rechtsprechung zur früheren Fassung (95/08/0007, ECLI:AT:VWGH:1995:1995080007.X05 und X04): Bei verweigerter
+    Prüfung oder fehlenden Unterlagen die gesamte Summe (Sanktion), sonst der errechenbare unrichtige Teil. `none`, wenn Angaben
+    unrichtig sind, die Unterlagen vorhanden sind und der Teil nicht errechenbar ist: Dazu sagt die Rechtsprechung nichts. -/
+def rueckforderungRechtssatz (p : Nachpruefung) : Option Nat :=
+  if p.pruefungVerweigert || p.unterlagenFehlen then some p.erstattet
+  else if p.angabenUnrichtig then p.unrichtigerTeil.map (min · p.erstattet)
+  else some 0
 
 /-- **Satz (Sanktion):** Bei verweigerter Prüfung ist die ganze erstattete Summe rückforderbar. -/
 theorem rueckforderung_verweigert_alles (z : Datum) (hz : z.lt ⟨1996, 5, 1⟩ = false) (p : Nachpruefung)
     (h : p.pruefungVerweigert = true) : rueckforderung z p = some ⟨p.erstattet, p.erstattet⟩ := by
   simp [rueckforderung, hz, h]
 
-/-- Muster: 1 000 Euro erstattet, davon 200 Euro nachweislich unrichtig. -/
+/-- Muster: 1 000 Euro erstattet, davon 200 Euro nachweislich unrichtig, Unterlagen vorhanden. -/
 def musterNachpruefung : Nachpruefung :=
-  { angabenUnrichtig := true, pruefungVerweigert := false, erstattet := 100000, unrichtigerTeil := some 20000 }
+  { angabenUnrichtig := true, pruefungVerweigert := false, erstattet := 100000, unrichtigerTeil := some 20000,
+    unterlagenFehlen := false }
 
 example : rueckforderung ⟨2026, 12, 31⟩ { musterNachpruefung with pruefungVerweigert := true } = some ⟨100000, 100000⟩ :=
   rueckforderung_verweigert_alles _ (by decide) _ rfl
 
-/-- § 11: Die Spanne nach dem Wortlaut und der Wert nach der Rechtsprechung im Muster, ohne Grund nichts, und der Geltungsbeginn. -/
+/-- § 11: Die Spanne nach dem Wortlaut und der Wert nach der Rechtsprechung im Muster, ohne Grund nichts, fehlende Unterlagen, und der
+    Geltungsbeginn. -/
 theorem rueckforderung_unrichtig_spanne :
     rueckforderung ⟨2026, 12, 31⟩ musterNachpruefung = some ⟨20000, 100000⟩ ∧
-    rueckforderungRechtssatz musterNachpruefung = 20000 ∧
+    rueckforderungRechtssatz musterNachpruefung = some 20000 ∧
     rueckforderung ⟨2026, 12, 31⟩ { musterNachpruefung with unrichtigerTeil := none } = some ⟨0, 100000⟩ ∧
-    rueckforderungRechtssatz { musterNachpruefung with unrichtigerTeil := none } = 100000 ∧
+    rueckforderungRechtssatz { musterNachpruefung with unrichtigerTeil := none } = none ∧
+    rueckforderungRechtssatz { musterNachpruefung with unrichtigerTeil := none, unterlagenFehlen := true } = some 100000 ∧
     rueckforderung ⟨2026, 12, 31⟩ { musterNachpruefung with angabenUnrichtig := false } = some ⟨0, 0⟩ ∧
+    rueckforderungRechtssatz { musterNachpruefung with angabenUnrichtig := false } = some 0 ∧
+    rueckforderung ⟨2026, 12, 31⟩ { musterNachpruefung with angabenUnrichtig := false, unterlagenFehlen := true } = some ⟨0, 100000⟩ ∧
+    rueckforderungRechtssatz { musterNachpruefung with angabenUnrichtig := false, unterlagenFehlen := true } = some 100000 ∧
     rueckforderung ⟨1996, 4, 30⟩ musterNachpruefung = none ∧
     rueckforderung ⟨1996, 5, 1⟩ musterNachpruefung = some ⟨20000, 100000⟩ := by decide
 
-/-- **Satz (Rechtsprechung im Rahmen des Wortlauts):** Der Wert der Rechtsprechung liegt immer in der Spanne des Wortlauts. -/
-theorem rechtssatz_in_spanne (z : Datum) (hz : z.lt ⟨1996, 5, 1⟩ = false) (p : Nachpruefung) (s : Spanne)
-    (h : rueckforderung z p = some s) : s.mindestens ≤ rueckforderungRechtssatz p ∧ rueckforderungRechtssatz p ≤ s.hoechstens := by
+/-- **Satz (Rechtsprechung im Rahmen des Wortlauts):** Sagt die Rechtsprechung einen Betrag, liegt er in der Spanne des Wortlauts. -/
+theorem rechtssatz_in_spanne (z : Datum) (hz : z.lt ⟨1996, 5, 1⟩ = false) (p : Nachpruefung) (s : Spanne) (r : Nat)
+    (h : rueckforderung z p = some s) (hr : rueckforderungRechtssatz p = some r) : s.mindestens ≤ r ∧ r ≤ s.hoechstens := by
   unfold rueckforderung at h
   rw [hz] at h
-  unfold rueckforderungRechtssatz
-  cases hv : p.pruefungVerweigert <;> cases ha : p.angabenUnrichtig <;> cases ht : p.unrichtigerTeil <;>
-    simp [hv, ha, ht] at h ⊢ <;> subst h <;> simp <;> omega
+  unfold rueckforderungRechtssatz at hr
+  cases hv : p.pruefungVerweigert <;> cases ha : p.angabenUnrichtig <;> cases hu : p.unterlagenFehlen <;>
+    cases ht : p.unrichtigerTeil <;> simp [hv, ha, hu, ht] at h hr ⊢ <;> subst h <;> subst hr <;> simp <;> omega
 
-example : (20000 : Nat) ≤ rueckforderungRechtssatz musterNachpruefung ∧ rueckforderungRechtssatz musterNachpruefung ≤ 100000 :=
-  rechtssatz_in_spanne ⟨2026, 12, 31⟩ (by decide) musterNachpruefung ⟨20000, 100000⟩ (by decide)
+example : (20000 : Nat) ≤ 20000 ∧ (20000 : Nat) ≤ 100000 :=
+  rechtssatz_in_spanne ⟨2026, 12, 31⟩ (by decide) musterNachpruefung ⟨20000, 100000⟩ 20000 (by decide) (by decide)
 
 /-! ## Aufrechnung (§ 11 Abs 1 Satz 2) -/
 
@@ -292,13 +305,16 @@ example : (aufgerechnet 100000 30000).1 = 0 ∨ (aufgerechnet 100000 30000).2 = 
 
 /-- § 40 Abs 52 BUAG: Das Kalenderjahr, mit dessen Zuschlagszeitraum Dezember die Einbeziehung endet, bei Antrag am Tag `antrag` und
     erfüllten Voraussetzungen. `some (2026, 2026)`: fest; `some (2026, 2027)`: offen zwischen beiden (Fristende am Wochenende);
-    `none`: zu spät. -/
+    `none`: zu spät, oder vor dem 30. 7. 2026 (vor Inkrafttreten, kein Antrag nach dieser Bestimmung). -/
 def ausscheideJahr (antrag : Datum) : Option (Nat × Nat) :=
-  if antrag.le ⟨2026, 10, 31⟩ then some (2026, 2026)
-  else if antrag.le ⟨2026, 11, 2⟩ then some (2026, 2027)
-  else if antrag.le ⟨2027, 10, 31⟩ then some (2027, 2027)
-  else if antrag.le ⟨2027, 11, 2⟩ then some (2027, 9999)
-  else none
+  if antrag.lt ⟨2026, 7, 30⟩ then none
+  else
+    match rechtzeitigMitOderOhneVerschiebung ⟨2026, 10, 31⟩ antrag, rechtzeitigMitOderOhneVerschiebung ⟨2027, 10, 31⟩ antrag with
+    | .ja, _ => some (2026, 2026)
+    | .offen, _ => some (2026, 2027)
+    | .nein, .ja => some (2027, 2027)
+    | .nein, .offen => some (2027, 9999)
+    | .nein, .nein => none
 
 /-- § 19 Abs 19 Satz 4 und 5: Ist der Zeitraum im Kalenderjahr `jahr` noch einer, für den das BUAG gilt (dann Rückerstattung nach § 8
     möglich und Beitragspflicht)? `voraussetzungen`: die Voraussetzungen des § 40 Abs 52 BUAG; `antrag`: Tag des Antrags, `none` ohne
@@ -315,16 +331,18 @@ def buagGiltNoch (voraussetzungen : Wertung) (antrag : Option Datum) (jahr : Nat
 
 /-- Die Antragsfristen: 31. 10. 2026 (Samstag) und 31. 10. 2027 (Sonntag), dazwischen und danach. -/
 theorem ausscheiden_grenze :
+    ausscheideJahr ⟨2000, 1, 1⟩ = none ∧ ausscheideJahr ⟨2026, 7, 29⟩ = none ∧ ausscheideJahr ⟨2026, 7, 30⟩ = some (2026, 2026) ∧
+    ausscheideJahr ⟨2026, 11, 1⟩ = some (2026, 2027) ∧ ausscheideJahr ⟨2027, 11, 1⟩ = some (2027, 9999) ∧
     ausscheideJahr ⟨2026, 10, 31⟩ = some (2026, 2026) ∧ ausscheideJahr ⟨2026, 11, 2⟩ = some (2026, 2027) ∧
     ausscheideJahr ⟨2026, 11, 3⟩ = some (2027, 2027) ∧ ausscheideJahr ⟨2027, 10, 31⟩ = some (2027, 2027) ∧
-    ausscheideJahr ⟨2027, 11, 2⟩ = some (2027, 9999) ∧ ausscheideJahr ⟨2027, 11, 3⟩ = none := by decide
+    ausscheideJahr ⟨2027, 11, 2⟩ = some (2027, 9999) ∧ ausscheideJahr ⟨2027, 11, 3⟩ = none := by decide +kernel
 
 /-- Nach dem Ausscheiden gilt für den Betrieb weder die Rückerstattung noch die Beitragspflicht; ohne Antrag bleibt alles. -/
 theorem buag_ende :
     buagGiltNoch .ja (some ⟨2026, 10, 30⟩) 2026 = .ja ∧ buagGiltNoch .ja (some ⟨2026, 10, 30⟩) 2027 = .nein ∧
     buagGiltNoch .ja (some ⟨2026, 11, 2⟩) 2027 = .offen ∧ buagGiltNoch .ja (some ⟨2026, 11, 2⟩) 2028 = .nein ∧
     buagGiltNoch .ja (some ⟨2027, 3, 1⟩) 2027 = .ja ∧ buagGiltNoch .ja (some ⟨2027, 3, 1⟩) 2028 = .nein ∧
-    buagGiltNoch .offen (some ⟨2026, 3, 1⟩) 2027 = .offen ∧ buagGiltNoch .nein (some ⟨2026, 3, 1⟩) 2027 = .ja ∧
-    buagGiltNoch .ja none 2030 = .ja ∧ buagGiltNoch .ja (some ⟨2027, 11, 3⟩) 2030 = .ja := by decide
+    buagGiltNoch .offen (some ⟨2026, 8, 1⟩) 2027 = .offen ∧ buagGiltNoch .nein (some ⟨2026, 8, 1⟩) 2027 = .ja ∧
+    buagGiltNoch .ja none 2030 = .ja ∧ buagGiltNoch .ja (some ⟨2027, 11, 3⟩) 2030 = .ja := by decide +kernel
 
 end AustrianLawLean.BSchEG.Rueckerstattung

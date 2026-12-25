@@ -106,7 +106,7 @@ open AustrianLawLean.AStG
 def anwendbarAm (stichtag : Datum) : Bool := Datum.le ⟨2016, 1, 9⟩ stichtag
 
 /-- **Satz (Grenze):** Am 8. Jänner 2016 noch nicht, am 9. Jänner 2016 schon. -/
-theorem anwendbar_grenze :
+theorem astg_anwendbar_grenze :
     anwendbarAm ⟨2016, 1, 8⟩ = false ∧ anwendbarAm ⟨2016, 1, 9⟩ = true := by decide
 
 /-! ## § 6 Abs 6: Ablehnungsgründe -/
@@ -239,7 +239,7 @@ theorem irgendeine_ja {ws : List Wertung} (h : Wertung.ja ∈ ws) : irgendeine w
 
 /-- **Satz (ein feststehender Grund genügt):** Trägt eine Ziffer feststehend, ist die Beschwerde ablehnbar, gleich wie die übrigen
     Wertungen ausfallen. -/
-theorem ein_grund_genuegt (d : Datum) (b : Beschwerde) (g : Grund) (hd : anwendbarAm d = true)
+theorem ablehnung_ein_grund_genuegt (d : Datum) (b : Beschwerde) (g : Grund) (hd : anwendbarAm d = true)
     (he : anwendbarAm b.eingereicht = true) (h : traegt b g = .ja) :
     ablehnbar d b = some .ja := by
   have hm : Wertung.ja ∈ alleGruende.map (traegt b) := by
@@ -381,10 +381,11 @@ def zuSchliessen (stichtag : Datum) (v : Verlauf) : Option Wertung :=
 
 /-- **§ 17 Abs 2 AStG:** Mit der Mitteilung des Ergebnisses gilt das Verfahren als beendet: am Tag der Mitteilung und später `ja`. Ohne
     Mitteilung bis zum Stichtag `offen`: Abs 2 sagt nicht, dass nur die Mitteilung das Verfahren beendet (Schließung nach Abs 1).
+    `none` vor dem 9. Jänner 2016, auch wenn die Mitteilung davor liegt (§ 31 Abs 1).
 
     @key 20009242/p17/abs2 -/
 def beendet (stichtag : Datum) (mitteilung : Option Datum) : Option Wertung :=
-  if anwendbarAm stichtag then
+  if anwendbarAm stichtag && mitteilung.all anwendbarAm then
     some (match mitteilung with | some m => if Datum.le m stichtag then .ja else .offen | none => .offen)
   else none
 
@@ -417,6 +418,7 @@ example : zuSchliessen ⟨2027, 1, 1⟩ laufend = some .nein ∧
     zuSchliessen ⟨2027, 1, 1⟩ { laufend with ablehnungsgrund := .offen } = some .offen ∧
     beendet ⟨2027, 4, 6⟩ (some ⟨2027, 4, 6⟩) = some .ja ∧
     beendet ⟨2027, 4, 5⟩ (some ⟨2027, 4, 6⟩) = some .offen ∧
-    beendet ⟨2027, 4, 6⟩ none = some .offen ∧ beendet ⟨2015, 4, 6⟩ none = none := by decide
+    beendet ⟨2027, 4, 6⟩ none = some .offen ∧ beendet ⟨2015, 4, 6⟩ none = none ∧
+    beendet ⟨2027, 1, 1⟩ (some ⟨2015, 1, 1⟩) = none ∧ beendet ⟨2027, 1, 1⟩ (some ⟨2016, 1, 9⟩) = some .ja := by decide
 
 end AustrianLawLean.AStG.Ablehnung

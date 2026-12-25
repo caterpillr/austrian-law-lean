@@ -47,29 +47,71 @@ Abfrage `ris.py judikatur "BArbSchlwEntschG" --gericht Vwgh` (62 Rechtssätze, 2
   nicht unter § 1 Abs 1. Sie ergingen vor § 1 Abs 5 (in Kraft seit 1. 8. 1998, § 19 Abs 2) und sind durch ihn überholt; das Modell
   folgt dem geltenden Abs 5.
 
+## Materialien
+
+Ausschussbericht 574 BlgNR XXVIII. GP (Initiativantrag 917/A, gelesen auf parlament.gv.at am 25. 12. 2026), Begründung des
+Abänderungsantrags Pöttinger, Muchitsch, Gasser:
+* Zu Artikel 4 Z 1 (§ 1 Abs 6 und 7 BSchEG): ‚Die in § 2 Abs. 5 BUAG geschaffene Ausnahmebestimmung vom Geltungsbereich für
+  Metalltechnikbetriebe soll für den Bereich des BSchEG nachvollzogen werden.‘
+* Zu Artikel 2 Z 1, 2 und 16 (BUAG), Ergänzungsarbeiten: ‚Abs. 5 stellt klar, dass auftragsbezogene Ergänzungsarbeiten bei
+  vorgehängten hinterlüfteten Fassaden (insbesondere Abschlussleisten, Rand- und Abdeckprofile, Attika-Bleche, Abdichtungsarbeiten bei
+  Fensterbänken, Insektenschutzgitter, Ergänzungen von abgebrochenem Mauerwerk, usw.), die typischerweise auch Betriebsarten im Sinne
+  des BUAG zukommen, für Betriebe gemäß Abs. 5 außer Betracht bleiben und diese Arbeiten daher nicht zur Anwendung des BUAG führen.‘
+* Ebenda, zur Fassade: Liegt die Materialstärke von Naturstein, Kunststein oder Beton nicht über 2 cm, ‚(ohne Trägerplatte und
+  Kleber)‘, so ‚unterliegen die Betriebe nicht dem Anwendungsbereich des BUAG‘. Die Flächengrenze steht dort nur beim Faserzement
+  (‚unabhängig von der Materialstärke (Wandschindel) mit einer Flächengröße von bis zu 0,25 m²‘). ‚Messtoleranzen bis zu 0,1 cm
+  werden toleriert.‘ Und: ‚Die Mischbetriebsregelung des § 3 BUAG findet dabei Anwendung.‘
+
+## Spannungen
+
+### Die Materialien nennen die Ausnahme der Ergänzungsarbeiten nur für Metalltechnikbetriebe
+**Art:** Materialien
+
+**Wortlaut:** § 1 Abs 6 Satz 3 BSchEG: „Ferner finden die Bestimmungen dieses Bundesgesetzes im Rahmen von auftragsbezogenen
+Ergänzungsarbeiten bei vorgehängten hinterlüfteten Fassaden keine Anwendung, auch wenn es sich um Tätigkeiten der in Abs. 1, 1a, 2,
+2a und 3 des Bauarbeiter-Urlaubs- und Abfertigungsgesetzes – BUAG, BGBl. Nr. 414/1972, aufgezählten Betriebsarten handelt.“
+(`NOR40279684`). Der Satz nennt keine Betriebe.
+
+**Materialien:** AB 574 BlgNR XXVIII. GP: Die Ergänzungsarbeiten bleiben ‚für Betriebe gemäß Abs. 5‘ (die Metalltechnikbetriebe
+des § 2 Abs 5 BUAG) außer Betracht; die ‚Ausnahmebestimmung vom Geltungsbereich für Metalltechnikbetriebe‘ soll im BSchEG
+nachvollzogen werden.
+
+**Modell:** Ohne Metalltechnik ist das Ergebnis `offen` (`ergaenzungsarbeit_offen`): Der Wortlaut ist weiter, die Materialien sind ein
+starkes Argument dafür, dass die Arbeit erfasst bleibt. Mit Metalltechnik ist es `nein`.
+
 ## Befunde
 
 * **Ein Metalltechnikbetrieb ist nicht einfach draußen** (`holz_erfasst`, `stein_grenze`, `faserzement_grenze`,
   `metallplatten_grenze`): Abs 6 Satz 1 nimmt Betriebe mit Gewerbeberechtigung Metalltechnik aus, Abs 7 holt bestimmte Montagen
   zurück: Stein oder Beton über 2 cm, Faserzement bis 0,7 cm oder bis 0,25 m², Holz, fremd hergestellte Sandwichpaneele und kleine
-  Metallplatten außerhalb einer hinterlüfteten Fassade.
-* **Ohne Metalltechnik fällt die Ergänzungsarbeit immer heraus** (`ergaenzungsarbeit_nein`): auch bei einem Betrieb aus dem
-  Katalog. Bei einem Metalltechnikbetrieb mit einer Montage, die Abs 7 nennt oder offen lässt, bleibt es offen.
+  Metallplatten außerhalb einer hinterlüfteten Fassade. Bei Stärken nahe an 2 cm oder 0,7 cm (innerhalb der Messtoleranz von 0,1 cm)
+  ist das Ergebnis offen.
+* **Ergänzungsarbeiten** (`ergaenzungsarbeit_metalltechnik_nein`, `ergaenzungsarbeit_offen`): Ein Metalltechnikbetrieb ist dafür nicht
+  erfasst. Ob das auch ohne Metalltechnik gilt, ist offen (siehe Spannungen).
 
 ## Lesarten
 
 * **Aufbau des Abs 7:** Die Relativsätze („die … errichten“, „die … montieren“, dreimal) werden als Aufzählung von Fällen gelesen,
   von denen einer genügt. Die Maßangaben gehören nur zum ersten Fall.
 * **Faserzement:** „oder eine maximale Flächengröße von 0,25 m² aufweisen“ wird auf Faserzement bezogen. Ob ein kleines Element aus
-  einem anderen Werkstoff als „Wandschindel“ genügt, bleibt `offen` (`anderer_werkstoff_klein_offen`).
+  einem anderen Werkstoff als „Wandschindel“ genügt, bleibt `offen` (`anderer_werkstoff_klein_offen`, `stein_grenze`): Der Satzbau
+  lässt beide Lesarten zu. Gegenargument: Nach den Materialien steht die Flächengrenze nur beim Faserzement, Stein oder Beton bis 2 cm
+  ist nicht erfasst.
 * **Je Arbeit:** Abs 7 spricht von ‚Metalltechnikbetrieben‘. `arbeitErfasst` beurteilt die einzelne Montage; ob Abs 7 nur sie oder
-  den ganzen Betrieb zurückholt, sagt der Text nicht (beim Beitrag deshalb `offen`, `BSchEG.Beitragspflicht.beitragspflichtig`).
-* **Ergänzungsarbeit ohne Metalltechnik:** Satz 3 wird auf alle Betriebe bezogen (‚Ferner‘, mit den Betriebsarten des BUAG). Gegenlesart:
-  Er knüpft an die Metalltechnikbetriebe des Satzes 1 an.
-* **Ergänzungsarbeit und Abs 7 zugleich:** Trifft beides zu, bleibt das Ergebnis `offen`; welcher Satz vorgeht, sagt der Text nicht.
+  den ganzen Betrieb zurückholt, sagt der Text nicht (beim Beitrag deshalb `offen`, `BSchEG.Beitragspflicht.beitragspflichtig`). Die
+  Materialien verweisen für Mischbetriebe auf § 3 BUAG.
+* **Ergänzungsarbeit ohne Metalltechnik:** Zwei Lesarten: Satz 3 gilt für alle Betriebe (‚Ferner‘, mit den Betriebsarten des BUAG),
+  dann ist die Arbeit nicht erfasst; oder er knüpft an die Metalltechnikbetriebe des Satzes 1 an, dann entscheidet der Katalog. Für die
+  zweite Lesart sprechen die Materialien. Das Ergebnis ist `offen`.
+* **Ergänzungsarbeit eines Metalltechnikbetriebs:** `nein`, auch bei einer Montage, die Abs 7 nennt: Satz 3 gilt jedenfalls für sie,
+  und die Materialien lassen diese Arbeiten außer Betracht.
 
 ## Nicht modelliert
 
+* Die Messtoleranz von 0,1 cm (Materialien, nicht im Gesetzestext) ist nur als Band um 2 cm und 0,7 cm berücksichtigt: Bei Stärken
+  darin ist das Ergebnis `offen`, gemessen wird nicht.
+* Gemessen wird die Stärke nach den Materialien ‚ohne Trägerplatte und Kleber‘; die Eingabe ist diese Stärke, das Modell rechnet sie
+  nicht aus.
 * § 1 Abs 4 (Einbeziehung durch Verordnung) und Abs 6 Satz 2 (Abgrenzung des Gewerbeumfangs nach Ausbildungs- und
   Meisterprüfungsordnung): Ob eine Gewerbeberechtigung Metalltechnik vorliegt, ist Eingabe.
 * Was eine ‚auftragsbezogene Ergänzungsarbeit‘ ist: Eingabe.
@@ -80,7 +122,7 @@ Abfrage `ris.py judikatur "BArbSchlwEntschG" --gericht Vwgh` (62 Rechtssätze, 2
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 1 Abs 3, 5, 6, 7 BSchEG 1957 | `stein_grenze`, `faserzement_grenze`, `ergaenzungsarbeit_nein`, `holz_erfasst`
+-- Modultabelle: § 1 Abs 3, 5, 6, 7 BSchEG 1957 | `stein_grenze`, `faserzement_grenze`, `ergaenzungsarbeit_offen`, `holz_erfasst`
 
 namespace AustrianLawLean.BSchEG.Geltung
 
@@ -135,7 +177,7 @@ theorem ueberlassung_grenze :
 /-! ## Metalltechnik und Fassaden (§ 1 Abs 6 und 7) -/
 
 /-- Was ein Metalltechnikbetrieb montiert. Stärken in Zehntelmillimetern (2 cm = 200, 0,7 cm = 70), Flächen in Quadratzentimetern
-    (0,25 m² = 2500). -/
+    (0,25 m² = 2500). Die Stärke ist die nach den Materialien maßgebliche, ‚ohne Trägerplatte und Kleber‘; gemessen wird sie nicht. -/
 inductive Montage where
   /-- Vorgehängte hinterlüftete Fassade mit Elementen aus Naturstein, Kunststein oder Beton. -/
   | fassadeStein (staerke flaeche : Nat)
@@ -155,10 +197,11 @@ inductive Montage where
   deriving DecidableEq, Repr
 
 /-- § 1 Abs 7: Holt der Absatz diese Montage eines Metalltechnikbetriebs in den Geltungsbereich zurück? `nein`: Es bleibt bei der
-    Ausnahme des Abs 6 Satz 1. -/
+    Ausnahme des Abs 6 Satz 1. Stärken innerhalb der Messtoleranz der Materialien (0,1 cm) um 2 cm bzw. 0,7 cm geben `offen`; ohne
+    Trägerplatte und Kleber ist die Eingabe gemessen (nicht gerechnet). -/
 def abs7 : Montage → Wertung
-  | .fassadeStein s f => if 200 < s then .ja else if f ≤ 2500 then .offen else .nein
-  | .fassadeFaserzement s f => Wertung.ofBool (decide (s ≤ 70) || decide (f ≤ 2500))
+  | .fassadeStein s f => if 210 < s then .ja else if 190 < s || f ≤ 2500 then .offen else .nein
+  | .fassadeFaserzement s f => if f ≤ 2500 || s ≤ 60 then .ja else if s ≤ 80 then .offen else .nein
   | .fassadeAnderes f => if f ≤ 2500 then .offen else .nein
   | .holzelemente => .ja
   | .sandwichpaneele v => Wertung.ofBool v
@@ -168,48 +211,54 @@ def abs7 : Montage → Wertung
 /-- § 1 Abs 6 und 7: Ist die Arbeit erfasst? `metalltechnik`: Der Betrieb hat eine Gewerbeberechtigung Metalltechnik;
     `ergaenzungsarbeit`: auftragsbezogene Ergänzungsarbeit bei einer vorgehängten hinterlüfteten Fassade; `art` und `montage` die
     Betriebsart und, bei Metalltechnik, die Montage. `none` vor dem 30. 7. 2026. Ohne Metalltechnik gilt der Katalog des Abs 1; ein
-    Betrieb außerhalb bleibt `offen` (Abs 4: Verordnung). -/
+    Betrieb außerhalb bleibt `offen` (Abs 4: Verordnung). Ergänzungsarbeit: mit Metalltechnik `nein`, ohne `offen` (Wortlaut gegen
+    Materialien). -/
 def arbeitErfasst (stichtag : Datum) (metalltechnik ergaenzungsarbeit : Bool) (art : Betriebsart) (montage : Montage) : Option Wertung :=
   if stichtag.lt ⟨2026, 7, 30⟩ then none
   else
     let sonst : Wertung := if metalltechnik then abs7 montage else if imKatalog art then .ja else .offen
     if ergaenzungsarbeit then
-      some (if metalltechnik && abs7 montage != .nein then .offen else .nein)
+      some (if metalltechnik then .nein else .offen)
     else some sonst
 
 /-- § 1 Abs 6 und 7 gelten ab 30. 7. 2026. -/
-theorem geltungsbeginn :
+theorem fassaden_geltungsbeginn :
     arbeitErfasst ⟨2026, 7, 29⟩ true false .sonstige .holzelemente = none ∧
     arbeitErfasst ⟨2026, 7, 30⟩ true false .sonstige .holzelemente = some .ja := by decide
 
-/-- **Satz (Ergänzungsarbeit, Abs 6 Satz 3):** Bei einem Betrieb ohne Gewerbeberechtigung Metalltechnik fällt die Ergänzungsarbeit
-    heraus, welche Betriebsart auch immer. -/
-theorem ergaenzungsarbeit_nein (tag : Datum) (h : tag.lt ⟨2026, 7, 30⟩ = false) (art : Betriebsart) (m : Montage) :
-    arbeitErfasst tag false true art m = some .nein := by
+/-- **Satz (Ergänzungsarbeit, Abs 6 Satz 3):** Ohne Gewerbeberechtigung Metalltechnik ist sie offen, welche Betriebsart auch immer:
+    Der Wortlaut nennt keine Betriebe, die Materialien nur die Metalltechnikbetriebe. -/
+theorem ergaenzungsarbeit_offen (tag : Datum) (h : tag.lt ⟨2026, 7, 30⟩ = false) (art : Betriebsart) (m : Montage) :
+    arbeitErfasst tag false true art m = some .offen := by
   simp [arbeitErfasst, h]
 
-example : arbeitErfasst ⟨2026, 12, 9⟩ false true .dachdecker .sonstige = some .nein :=
-  ergaenzungsarbeit_nein _ (by decide) .dachdecker .sonstige
+example : arbeitErfasst ⟨2026, 12, 9⟩ false true .dachdecker .sonstige = some .offen :=
+  ergaenzungsarbeit_offen _ (by decide) .dachdecker .sonstige
 
-/-- Ergänzungsarbeit eines Metalltechnikbetriebs: `nein`, wenn Abs 7 die Montage nicht nennt, sonst `offen`. -/
-theorem ergaenzungsarbeit_metalltechnik :
-    arbeitErfasst ⟨2026, 12, 9⟩ true true .sonstige (.fassadeAnderes 100) = some .offen ∧
-    arbeitErfasst ⟨2026, 12, 9⟩ true true .sonstige .sonstige = some .nein ∧
-    arbeitErfasst ⟨2026, 12, 9⟩ true true .sonstige .holzelemente = some .offen := by decide
+/-- **Satz (Ergänzungsarbeit eines Metalltechnikbetriebs):** nie erfasst, welche Montage auch immer. -/
+theorem ergaenzungsarbeit_metalltechnik_nein (tag : Datum) (h : tag.lt ⟨2026, 7, 30⟩ = false) (art : Betriebsart) (m : Montage) :
+    arbeitErfasst tag true true art m = some .nein := by
+  simp [arbeitErfasst, h]
+
+example : arbeitErfasst ⟨2026, 12, 9⟩ true true .sonstige .holzelemente = some .nein :=
+  ergaenzungsarbeit_metalltechnik_nein _ (by decide) .sonstige .holzelemente
 
 /-- Holzelemente, fremd hergestellte Sandwichpaneele: erfasst; eigene Paneele und andere Arbeiten: nicht. -/
 theorem holz_erfasst :
     arbeitErfasst ⟨2026, 12, 9⟩ true false .sonstige .holzelemente = some .ja ∧
     abs7 (.sandwichpaneele true) = .ja ∧ abs7 (.sandwichpaneele false) = .nein ∧ abs7 .sonstige = .nein := by decide
 
-/-- Stein und Beton: genau 2 cm genügt nicht („überschreiten“); ein kleines dünnes Element bleibt offen (Lesart „Wandschindel“). -/
+/-- Stein und Beton: bis 1,9 cm nicht (bei kleinen Elementen offen, Lesart „Wandschindel“), um 2 cm offen (Messtoleranz), über
+    2,1 cm ja. -/
 theorem stein_grenze :
-    abs7 (.fassadeStein 200 2501) = .nein ∧ abs7 (.fassadeStein 200 2500) = .offen ∧ abs7 (.fassadeStein 201 9000) = .ja := by decide
+    abs7 (.fassadeStein 190 2501) = .nein ∧ abs7 (.fassadeStein 191 2501) = .offen ∧ abs7 (.fassadeStein 200 2501) = .offen ∧
+    abs7 (.fassadeStein 210 2501) = .offen ∧ abs7 (.fassadeStein 211 9000) = .ja ∧ abs7 (.fassadeStein 190 2500) = .offen := by decide
 
-/-- Faserzement: bis 0,7 cm oder bis 0,25 m²; erst wenn beides überschritten ist, nicht. -/
+/-- Faserzement: bis 0,25 m² immer; größer bis 0,6 cm ja, um 0,7 cm offen (Messtoleranz), über 0,8 cm nicht. -/
 theorem faserzement_grenze :
-    abs7 (.fassadeFaserzement 70 9000) = .ja ∧ abs7 (.fassadeFaserzement 71 2500) = .ja ∧
-    abs7 (.fassadeFaserzement 71 2501) = .nein := by decide
+    abs7 (.fassadeFaserzement 60 9000) = .ja ∧ abs7 (.fassadeFaserzement 61 9000) = .offen ∧
+    abs7 (.fassadeFaserzement 70 9000) = .offen ∧ abs7 (.fassadeFaserzement 80 9000) = .offen ∧
+    abs7 (.fassadeFaserzement 81 2501) = .nein ∧ abs7 (.fassadeFaserzement 81 2500) = .ja := by decide
 
 /-- Ein kleines Element aus einem anderen Werkstoff bleibt offen (Lesart zur „Wandschindel“), ein großes nicht erfasst. -/
 theorem anderer_werkstoff_klein_offen : abs7 (.fassadeAnderes 2500) = .offen ∧ abs7 (.fassadeAnderes 2501) = .nein := by decide

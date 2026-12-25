@@ -41,6 +41,8 @@ Abfrage `ris.py judikatur "BArbSchlwEntschG" --gericht Vwgh --text` (24. 12. 202
 * **VwGH 18. 9. 2012, 2012/11/0101** (ECLI:AT:VWGH:2012:2012110101.X01): Für die Beitragspflicht kommt es nicht auf die Tätigkeit der
   Arbeitnehmer an und nicht darauf, ob sie dem Schlechtwetter ausgesetzt sind, sondern auf den Betrieb nach § 1. `beitragspflichtig`
   hat deshalb keine solche Eingabe.
+* **VwGH 2. 12. 1981, 81/01/0178** (ECLI:AT:VWGH:1981:1981010178.X01), zu § 12 Abs 4 und § 8 Abs 1 in der Fassung 1977: »Die Regelung im Bauarbeiter-Schlechtwetterentschädigungsgesetz ist nicht auf Arbeitnehmer beschränkt, die auf Baustellen im Inland eingesetzt werden.« Er erging zu einer früheren Fassung.
+* **VwGH 17. 10. 1995, 95/08/0071** (ECLI:AT:VWGH:1995:1995080071.X02): »Anknüpfungspunkt für den Geltungsbereich des BArbSchlwEntschG ist das Unternehmen als Dienstgeber, nicht jedoch der Ort der Arbeitsleistung«.
 
 ## Befunde
 
@@ -53,6 +55,11 @@ Abfrage `ris.py judikatur "BArbSchlwEntschG" --gericht Vwgh --text` (24. 12. 202
 * **Entschädigung als Entgelt:** Das tatsächlich erzielte Entgelt enthält die Schlechtwetterentschädigung (§ 6 Abs 2 Satz 2).
 * **Höchstbeitragsgrundlage in § 7:** Die Vergleichsbeträge gehen ohne Deckel ein; wie die Höchstbeitragsgrundlage auf den
   Differenzbetrag wirkt, regelt § 7 nicht.
+
+* **Auslandsbaustellen bei Eigenregie und Überlassern:** § 12 Abs 4 Satz 1 nimmt sie aus, die Sätze 2 und 3 wiederholen das nicht;
+  das Ergebnis ist `offen`. Die Entscheidungen 81/01/0178 und 95/08/0071 (zum Ort der Arbeit) sprechen dafür, dass der Ort allein nicht
+  entscheidet; sie ergingen zu früheren Fassungen.
+* **§ 19 Abs 19 Satz 4 und 5** gilt nur für Betriebe, die unter § 40 Abs 52 BUAG fallen: Nur für sie wirkt `buag` (`buag_ohne_wirkung`).
 
 ## Nicht modelliert
 
@@ -168,7 +175,8 @@ inductive Beschaeftigung where
   /-- Satz 3: Überlasser für nach § 1 Abs 5 einbezogene Arbeitnehmer. -/
   | ueberlassung (anKatalogbetrieb : Bool)
 
-/-- Ein Fall. `ausgenommen` ist die Ausnahme des § 2, `buag` ob das BUAG für den Zeitraum noch gilt (§ 19 Abs 19). -/
+/-- Ein Fall. `ausgenommen` ist die Ausnahme des § 2, `buag` ob das BUAG für den Zeitraum noch gilt (§ 19 Abs 19; wirkt nur bei
+    Betrieben nach § 40 Abs 52 BUAG). -/
 structure Fall where
   beschaeftigung : Beschaeftigung
   ausgenommen : Wertung
@@ -203,10 +211,25 @@ def Fall.ohneMetallausnahme (stichtag : Datum) (f : Fall) : Wertung :=
     | .betrieb _, some m => if Geltung.abs7 m == .nein && f.nach40Abs52 == .nein then .nein else .offen
     | _, _ => .ja
 
+/-- § 19 Abs 19 Satz 4 und 5: Die Wirkung des `buag`-Felds. Sie trifft nur Betriebe nach § 40 Abs 52 BUAG; ist offen, ob ein Betrieb
+    darunter fällt, und gilt das BUAG nicht, bleibt es offen. -/
+def Fall.buagWirkt (f : Fall) : Wertung :=
+  match f.nach40Abs52 with
+  | .nein => .ja
+  | .ja => f.buag
+  | .offen => if f.buag == .ja then .ja else .offen
+
 /-- § 12 Abs 4 und § 19 Abs 19 Satz 5: Ist der Beitrag zu leisten? `none` vor dem 1. 11. 2024. -/
 def beitragspflichtig (stichtag : Datum) (f : Fall) : Option Wertung :=
   if stichtag.lt ⟨2024, 11, 1⟩ then none
-  else some (und (und (und f.beschaeftigung.erfasst (nicht f.ausgenommen)) (und f.inland f.buag)) (f.ohneMetallausnahme stichtag))
+  else some (und (und (und f.beschaeftigung.erfasst (nicht f.ausgenommen)) (und f.inland f.buagWirkt)) (f.ohneMetallausnahme stichtag))
+
+/-- **Satz (ohne § 40 Abs 52 ist `buag` ohne Wirkung):** Fällt der Betrieb nicht unter § 40 Abs 52 BUAG, hängt die Beitragspflicht
+    nicht davon ab, ob das BUAG gilt. -/
+theorem buag_ohne_wirkung (t : Datum) (f : Fall) (b b' : Wertung) (h : f.nach40Abs52 = .nein) :
+    beitragspflichtig t { f with buag := b } = beitragspflichtig t { f with buag := b' } := by
+  unfold beitragspflichtig Fall.buagWirkt Fall.ohneMetallausnahme Fall.inland
+  simp [h]
 
 /-- Muster: Dachdeckerbetrieb, nicht ausgenommen, Baustelle im Inland, BUAG gilt. -/
 def musterFall : Fall :=
@@ -219,7 +242,7 @@ theorem beitragspflicht_grenze :
     beitragspflichtig ⟨2026, 12, 9⟩ { musterFall with auslandsbaustelle := true } = some .nein ∧
     beitragspflichtig ⟨2026, 12, 9⟩ { musterFall with ausgenommen := .ja } = some .nein ∧
     beitragspflichtig ⟨2026, 12, 9⟩ { musterFall with ausgenommen := .offen } = some .offen ∧
-    beitragspflichtig ⟨2027, 1, 9⟩ { musterFall with buag := Rueckerstattung.buagGiltNoch .ja (some ⟨2026, 10, 1⟩) 2027 } =
+    beitragspflichtig ⟨2027, 1, 9⟩ { musterFall with nach40Abs52 := .ja, buag := Rueckerstattung.buagGiltNoch .ja (some ⟨2026, 10, 1⟩) 2027 } =
       some .nein ∧
     beitragspflichtig ⟨2026, 12, 9⟩ { musterFall with beschaeftigung := .betrieb .sonstige } = some .offen ∧
     beitragspflichtig ⟨2026, 12, 9⟩ { musterFall with beschaeftigung := .eigenregie .strassenbau false true } = some .ja ∧
@@ -233,6 +256,15 @@ theorem beitragspflicht_grenze :
     beitragspflichtig ⟨2026, 9, 1⟩ { musterFall with metalltechnik := some .sonstige, nach40Abs52 := .ja } = some .offen ∧
     beitragspflichtig ⟨2027, 1, 9⟩ { musterFall with metalltechnik := some .sonstige, nach40Abs52 := .ja, buag := .nein } =
       some .nein := by decide
+
+/-- `buag` an seinen Grenzen: Ohne § 40 Abs 52 ändert es nichts, auch bei Eigenregie und Überlassern; ist § 40 Abs 52 offen, wirkt es
+    höchstens als offen. -/
+example : beitragspflichtig ⟨2026, 12, 9⟩ { musterFall with buag := .nein } = some .ja ∧
+    beitragspflichtig ⟨2026, 12, 9⟩ { musterFall with beschaeftigung := .eigenregie .strassenbau false true, buag := .nein } = some .ja ∧
+    beitragspflichtig ⟨2026, 12, 9⟩ { musterFall with beschaeftigung := .ueberlassung true, buag := .nein } = some .ja ∧
+    beitragspflichtig ⟨2026, 12, 9⟩ { musterFall with nach40Abs52 := .offen, buag := .nein } = some .offen ∧
+    beitragspflichtig ⟨2026, 12, 9⟩ { musterFall with nach40Abs52 := .offen } = some .ja ∧
+    beitragspflichtig ⟨2026, 12, 9⟩ { musterFall with nach40Abs52 := .ja, buag := .nein } = some .nein := by decide
 
 /-! ## Änderung des Beitragssatzes (§ 12 Abs 6) -/
 

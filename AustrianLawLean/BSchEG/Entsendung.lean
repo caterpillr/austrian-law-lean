@@ -35,7 +35,7 @@ Abfrage `ris.py judikatur "BArbSchlwEntschG §12a"` (Justiz) und `"BArbSchlwEnts
 
 ## Befunde
 
-* **Ein Jahr, mit begründeter Mitteilung achtzehn Monate** (`zwoelf_monate_grenze`, `mitteilung_grenze`): Erst wenn die Entsendung
+* **Ein Jahr, mit begründeter Mitteilung achtzehn Monate** (`zwoelf_monate_grenze`, `entsendung_mitteilung_grenze`): Erst wenn die Entsendung
   länger dauert, gilt der Abschnitt für Arbeitnehmer ohne gewöhnlichen Arbeitsort in Österreich.
 * **Die Ablöse rechnet mit** (`abloese_zaehlt`): Wer einen Kollegen ersetzt, übernimmt dessen Entsendungsdauer.
 * **60 vH sind nur die Untergrenze** (`genuegt_grenze`).
@@ -47,7 +47,7 @@ Abfrage `ris.py judikatur "BArbSchlwEntschG §12a"` (Justiz) und `"BArbSchlwEnts
 * **Erste zwölf Monate einer längeren Entsendung:** Ob der Abschnitt dann schon gilt oder erst ab dem dreizehnten Monat, sagt der Text
   nicht; das Modell gibt `offen`.
 * **Ersetzte Arbeitnehmer:** Die Kette wird als lückenlos angenommen; `kettenbeginn` ist der erste Tag der Entsendung des ersten
-  ersetzten Arbeitnehmers.
+  ersetzten Arbeitnehmers. Ein Kettenbeginn nach dem eigenen Beginn ist eine unmögliche Eingabe: `none`.
 * **Entsendung der Kette vor dem 1. 4. 2021:** Ob § 12b für den Ersatz gilt, dessen eigene Entsendung später begann: Das Modell
   stellt auf den eigenen Beginn ab, wie § 19 Abs 17 von Entsendungen spricht, die „begonnen haben“.
 
@@ -62,7 +62,7 @@ Abfrage `ris.py judikatur "BArbSchlwEntschG §12a"` (Justiz) und `"BArbSchlwEnts
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 12a, 12b BSchEG 1957 | `zwoelf_monate_grenze`, `mitteilung_grenze`, `abloese_zaehlt`, `genuegt_grenze`
+-- Modultabelle: §§ 12a, 12b BSchEG 1957 | `zwoelf_monate_grenze`, `entsendung_mitteilung_grenze`, `abloese_zaehlt`, `genuegt_grenze`
 
 namespace AustrianLawLean.BSchEG.Entsendung
 
@@ -103,9 +103,11 @@ def ueber (von : Datum) (n : Nat) (tag : Datum) : Wertung :=
 
 /-- § 12a: Gilt der Abschnitt für diesen Arbeitnehmer am Tag `tag`? `none` vor dem 1. 4. 2021. Abs 2 (gewöhnlicher Arbeitsort in
     Österreich, Arbeitgeber im Ausland) braucht keine Dauer, nur dass der Tag in der Beschäftigung liegt (`beginn` bis `ende`). Abs 1 setzt eine Entsendung voraus, die die Schwelle überschreitet; an
-    Tagen innerhalb der Schwelle einer solchen Entsendung ist das Ergebnis `offen`, an Tagen vor `beginn` oder nach `ende` `nein`. -/
+    Tagen innerhalb der Schwelle einer solchen Entsendung ist das Ergebnis `offen`, an Tagen vor `beginn` oder nach `ende` `nein`.
+    `none` auch, wenn die Kette nach der eigenen Entsendung beginnt (Abs 1). -/
 def abschnittGilt (tag : Datum) (f : Fall) : Option Wertung :=
   if tag.lt ⟨2021, 4, 1⟩ then none
+  else if !f.arbeitsortOesterreich && f.beginn.lt f.kettenbeginn then none
   else some <|
     if f.arbeitsortOesterreich then
       und f.betriebParagraph1 (ofBool (f.sitzAusland && f.beginn.le tag && tag.le f.ende))
@@ -134,7 +136,7 @@ example : abschnittGilt ⟨2026, 6, 1⟩ { musterFall with arbeitsortOesterreich
     abschnittGilt ⟨2030, 1, 1⟩ { musterFall with arbeitsortOesterreich := true } = some .nein := by decide
 
 /-- Mit Mitteilung 18 Monate: Ende am 30. 6. 2027 genügt nicht, am 1. 7. 2027 schon. -/
-theorem mitteilung_grenze :
+theorem entsendung_mitteilung_grenze :
     abschnittGilt ⟨2027, 3, 1⟩ { musterFall with mitteilung := true } = some .nein ∧
     abschnittGilt ⟨2027, 7, 1⟩ { musterFall with mitteilung := true, ende := ⟨2027, 6, 30⟩ } = some .nein ∧
     abschnittGilt ⟨2027, 7, 1⟩ { musterFall with mitteilung := true, ende := ⟨2027, 7, 1⟩ } = some .ja := by decide
@@ -149,6 +151,11 @@ theorem schalttag_offen :
 theorem abloese_zaehlt :
     abschnittGilt ⟨2027, 1, 1⟩ { musterFall with beginn := ⟨2026, 10, 1⟩ } = some .ja ∧
     abschnittGilt ⟨2027, 1, 1⟩ { musterFall with beginn := ⟨2026, 10, 1⟩, kettenbeginn := ⟨2026, 10, 1⟩ } = some .nein := by decide
+
+/-- Beginnt die Kette erst nach der eigenen Entsendung, ist die Eingabe unmöglich; am selben Tag nicht. -/
+example : abschnittGilt ⟨2027, 1, 1⟩ { musterFall with ende := ⟨2027, 6, 1⟩, kettenbeginn := ⟨2027, 1, 1⟩ } = none ∧
+    abschnittGilt ⟨2027, 1, 1⟩ { musterFall with kettenbeginn := ⟨2026, 1, 2⟩ } = none ∧
+    abschnittGilt ⟨2027, 1, 1⟩ { musterFall with kettenbeginn := ⟨2026, 1, 1⟩ } = some .ja := by decide
 
 /-- § 12a Abs 2 und die übrigen Voraussetzungen, und der Geltungsbeginn. -/
 theorem abs2_und_voraussetzungen :

@@ -235,6 +235,56 @@
         "AustrianLawLean/BSchEG/Anspruch.lean",
         "AustrianLawLean/BSchEG/Hoehe.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BSchEG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Geltung.lean",
+        "AustrianLawLean/BSchEG/Beitragspflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BSchEG §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Rueckerstattung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BSchEG §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Beitragspflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BSchEG §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Hoehe.lean",
+        "AustrianLawLean/BSchEG/Rueckerstattung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BSchEG §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Rueckerstattung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BSchEG §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BSchEG/Beitragspflicht.lean"
+      ]
     }
   ]
 }

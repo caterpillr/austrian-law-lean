@@ -139,6 +139,9 @@
         "AustrianLawLean/AStG/Verfahren.lean",
         "AustrianLawLean/AStG/VerfahrenAllaussagen.lean",
         "AustrianLawLean/Fragen/StreitbeilegungFristen.lean"
+      ],
+      "historisch": [
+        "NOR40173789"
       ]
     },
     {

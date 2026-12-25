@@ -179,14 +179,13 @@ example : benachrichtigungFaellig ⟨2027, 3, 1⟩ (some ⟨2027, 3, 1⟩) = som
 /-- **§ 12 Abs 6 AStG:** Ist die Stellungnahme vom Recht der Partei gedeckt? `ja`, wenn sie innerhalb der von der Stelle festgesetzten
     Frist eingeht (`fristende`, letzter Tag). Endet die Frist an einem freien Tag, sagt das Gesetz zur Verschiebung nichts: Bis zum
     nächsten Werktag ist das Ergebnis `offen` (`AStG.Verfahren.fristende`, wie bei den anderen Fristen des Gesetzes). Danach `nein`, wenn
-    die Frist angemessen ist (ob die Stelle die Stellungnahme trotzdem berücksichtigen darf, sagt das Gesetz nicht), sonst `offen`. Bei
-    einem Fristende vor 2000 rechnet das Modell die Verschiebung nicht (`offen`).
+    die Frist angemessen ist (ob die Stelle die Stellungnahme trotzdem berücksichtigen darf, sagt das Gesetz nicht), sonst `offen`.
+    `none`, wenn Stichtag, Eingang oder Fristende vor dem 9. Jänner 2016 liegen (§ 31 Abs 1).
 
     @key 20009242/p12/abs6 -/
 def stellungnahmeGedeckt (stichtag : Datum) (eingang fristende : Datum) (angemessen : Wertung) : Option Wertung :=
-  if anwendbarAm stichtag then
+  if anwendbarAm stichtag && anwendbarAm eingang && anwendbarAm fristende then
     some (if Datum.le eingang fristende then .ja
-      else if fristende.jahr < 2000 then .offen
       else match (Verfahren.fristende fristende).rechtzeitig eingang.toTag, angemessen with
         | .ja, _ => .ja
         | .nein, .ja => .nein
@@ -195,12 +194,12 @@ def stellungnahmeGedeckt (stichtag : Datum) (eingang fristende : Datum) (angemes
 
 /-- **Satz (ausgewiesen: Entfaltung der Definition):** Feststehend nicht vom Recht gedeckt ist eine Stellungnahme genau dann, wenn
     sie nach dem rechnerischen und auch nach dem verschobenen Fristende eingeht und die Frist angemessen ist. -/
-theorem nicht_gedeckt_gdw (s e f : Datum) (a : Wertung) (hd : anwendbarAm s = true) :
+theorem nicht_gedeckt_gdw (s e f : Datum) (a : Wertung) (hd : anwendbarAm s = true) (he : anwendbarAm e = true)
+    (hf : anwendbarAm f = true) :
     stellungnahmeGedeckt s e f a = some .nein ↔
-      Datum.le e f = false ∧ ¬ f.jahr < 2000 ∧ (Verfahren.fristende f).rechtzeitig e.toTag = .nein ∧ a = .ja := by
+      Datum.le e f = false ∧ (Verfahren.fristende f).rechtzeitig e.toTag = .nein ∧ a = .ja := by
   unfold stellungnahmeGedeckt
-  cases h : Datum.le e f <;> by_cases hj : f.jahr < 2000 <;> cases hr : (Verfahren.fristende f).rechtzeitig e.toTag <;>
-    cases a <;> simp [hd, hj]
+  cases h : Datum.le e f <;> cases hr : (Verfahren.fristende f).rechtzeitig e.toTag <;> cases a <;> simp [hd, he, hf]
 
 /-- Fristende Samstag, 15. Jänner 2028: Eingang am Montag, dem 17., ist offen, am Dienstag nicht mehr gedeckt. -/
 theorem stellungnahme_freier_tag :
@@ -211,7 +210,9 @@ theorem stellungnahme_freier_tag :
 example : stellungnahmeGedeckt ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ .nein = some .ja ∧
     stellungnahmeGedeckt ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ .ja = some .nein ∧
     stellungnahmeGedeckt ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ .nein = some .offen ∧
-    stellungnahmeGedeckt ⟨2016, 1, 8⟩ ⟨2016, 1, 8⟩ ⟨2016, 1, 8⟩ .ja = none := by decide +kernel
+    stellungnahmeGedeckt ⟨2016, 1, 8⟩ ⟨2016, 1, 8⟩ ⟨2016, 1, 8⟩ .ja = none ∧
+    stellungnahmeGedeckt ⟨2027, 3, 1⟩ ⟨2015, 3, 1⟩ ⟨2027, 3, 1⟩ .ja = none ∧
+    stellungnahmeGedeckt ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2015, 3, 1⟩ .ja = none := by decide +kernel
 
 /-! ## § 15: Vertraulichkeit -/
 

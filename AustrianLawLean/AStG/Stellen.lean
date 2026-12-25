@@ -42,8 +42,8 @@ und ist mit Geldstrafe bis zu 3 000 Euro zu bestrafen.“
 
 § 31 Abs 1 AStG: Die §§ 7 bis 11 und 30 sind erst ab dem 9. Jänner 2016 anzuwenden (`Ablehnung.anwendbarAm`); jede Funktion nimmt
 den `stichtag` und liefert davor `none`. Die §§ 7, 9, 10, 11 und 30 führt das RIS in einer Fassung. § 8 steht in der Fassung
-BGBl. I Nr. 32/2018; die Änderung betrifft Abs 2 (§ 31 Abs 2), die frühere Fassung des Abs 1 wurde nicht gelesen, das Modell gibt
-Abs 1 für alle Tage ab 2016 in der geltenden Fassung aus (**Annahme**).
+BGBl. I Nr. 32/2018; die Änderung betrifft Abs 2 (§ 31 Abs 2). Abs 1 lautet in der früheren Fassung (`NOR40173789`, Stichtag
+1. 1. 2017) gleich.
 
 ## Annahmen und Lesarten
 
@@ -66,7 +66,7 @@ Kurztitel stehen in `AStG.Ablehnung`. Materialien nicht gelesen.
 
 ## Befunde
 
-* **Eine Bestellung unter drei Jahren genügt nicht (`bestellung_grenze`):** Ab 1. Jänner 2027 reicht das Ende am 31. Dezember 2029, ein
+* **Eine Bestellung unter drei Jahren genügt nicht (`schlichter_bestellung_grenze`):** Ab 1. Jänner 2027 reicht das Ende am 31. Dezember 2029, ein
   Ende am 30. Dezember 2029 nicht.
 * **Ein Gremium aus zwei Lagern hat eine gerade Zahl von Interessenvertretern (`paritaet_gerade`).**
 
@@ -86,7 +86,7 @@ Kurztitel stehen in `AStG.Ablehnung`. Materialien nicht gelesen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 7, 8 Abs 1, 9, 10, 11, 30 AStG (Veröffentlichungs- und Berichtspflichten, Schlichter, Zeichen; keine Rechtsprechung im RIS) | `bestellung_grenze`, `paritaet_gerade`
+-- Modultabelle: §§ 7, 8 Abs 1, 9, 10, 11, 30 AStG (Veröffentlichungs- und Berichtspflichten, Schlichter, Zeichen; keine Rechtsprechung im RIS) | `schlichter_bestellung_grenze`, `paritaet_gerade`
 
 namespace AustrianLawLean.AStG.Stellen
 
@@ -224,7 +224,7 @@ def bestellungsdauerGenuegt (von : Datum) (bis : Option Datum) : Option Bool :=
   else none
 
 /-- **Satz (Grenze):** Ab 1. Jänner 2027 genügt ein Ende am 31. Dezember 2029, ein Ende am 30. Dezember 2029 nicht. -/
-theorem bestellung_grenze :
+theorem schlichter_bestellung_grenze :
     bestellungsdauerGenuegt ⟨2027, 1, 1⟩ (some ⟨2029, 12, 31⟩) = some true ∧
     bestellungsdauerGenuegt ⟨2027, 1, 1⟩ (some ⟨2029, 12, 30⟩) = some false ∧
     bestellungsdauerGenuegt ⟨2027, 1, 1⟩ none = some true ∧
@@ -301,14 +301,14 @@ example : paritaetisch ⟨2027, 1, 1⟩ 2 2 = some true ∧ paritaetisch ⟨2027
 
 /-! ## § 30: AS-Stellen-Zeichen -/
 
-/-- **§ 30 AStG:** Obergrenze der Geldstrafe in Cent für das Führen des Zeichens ohne Berechtigung; `some 0`, wenn berechtigt.
-    `none` vor dem 9. Jänner 2016.
+/-- **§ 30 AStG:** Obergrenze der Geldstrafe in Cent für das Führen des Zeichens ohne Berechtigung. `none`, wenn berechtigt (§ 30
+    ist nicht anwendbar) und vor dem 9. Jänner 2016.
 
     @key 20009242/p30 -/
 def zeichenHoechststrafeCent (stichtag : Datum) (berechtigt : Bool) : Option Nat :=
-  if anwendbarAm stichtag then some (if berechtigt then 0 else 300000) else none
+  if anwendbarAm stichtag && !berechtigt then some 300000 else none
 
-example : zeichenHoechststrafeCent ⟨2027, 1, 1⟩ false = some 300000 ∧ zeichenHoechststrafeCent ⟨2027, 1, 1⟩ true = some 0 ∧
+example : zeichenHoechststrafeCent ⟨2027, 1, 1⟩ false = some 300000 ∧ zeichenHoechststrafeCent ⟨2027, 1, 1⟩ true = none ∧
     zeichenHoechststrafeCent ⟨2016, 1, 8⟩ false = none := by decide
 
 end AustrianLawLean.AStG.Stellen
