@@ -27,7 +27,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/SchVG/Landesvertretung.lean"
+        "AustrianLawLean/SchVG/Landesvertretung.lean",
+        "AustrianLawLean/SchVG/Wahl.lean"
       ]
     },
     {
@@ -40,7 +41,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/SchVG/Landesvertretung.lean"
+        "AustrianLawLean/SchVG/Landesvertretung.lean",
+        "AustrianLawLean/SchVG/Wahl.lean"
       ]
     },
     {
@@ -53,7 +55,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/SchVG/Landesvertretung.lean"
+        "AustrianLawLean/SchVG/Landesvertretung.lean",
+        "AustrianLawLean/SchVG/Wahl.lean"
       ]
     },
     {
@@ -66,7 +69,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/SchVG/Landesvertretung.lean"
+        "AustrianLawLean/SchVG/Landesvertretung.lean",
+        "AustrianLawLean/SchVG/Wahl.lean"
       ]
     },
     {
@@ -80,6 +84,300 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/SchVG/Landesvertretung.lean"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40204215",
+      "hash": "sha256:c963141e14bdfbc889e2788102bcc315b44c648e73bd924dc9e0278ba96aba7c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchVG/Sitzungen.lean"
+      ],
+      "historisch": [
+        "NOR12122928"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40197179",
+      "hash": "sha256:3e2fa406d306e232a51ea3a582300a255931149bc565eb9190bdda97ba95b5b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchVG/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12122937",
+      "hash": "sha256:c5910e54f7b3cdeaaf2acecccb2dd3e5d06a9d166fd394bdcb34f3773bbd2214",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchVG/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12122938",
+      "hash": "sha256:8450557d86eb72892a7391406a2dfb998b927cf17f5776cf75c6a82860b6d404",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchVG/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12122940",
+      "hash": "sha256:f79ff9e192d2bcce48b40d5d15edcf4a179266c1479391d233dab39675c31c2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchVG/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40197180",
+      "hash": "sha256:1e014caf56de366f70c85ce515a9f5836b0fb9c0554463344188e4109041395a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchVG/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40197181",
+      "hash": "sha256:f6cf48d66a192097457d8ff0cc94eba5c264d047baea2ef10a112bae40f62617",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchVG/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12122943",
+      "hash": "sha256:322f6631a324a87d7a77e7989f334a8f569e2f77cde21086c0174de3a74cee6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchVG/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12122944",
+      "hash": "sha256:c7a56beccb982453bd4992170cd644f1e659eeb554651a952823aef59ff11a36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchVG/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40204216",
+      "hash": "sha256:0aecce9354cf229c3a990cfe0fde85a5c020c6ad588e6b49cf4e4a5c0bd8d6eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchVG/Bund.lean"
+      ],
+      "historisch": [
+        "NOR12122945"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR12122946",
+      "hash": "sha256:30e0ef4c7f586891501f8842b8ff2096d5f74557ab7b7ff0464bb294e25018f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchVG/Bund.lean"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR12122947",
+      "hash": "sha256:e674bc62e0f208792a2f6a43008c8941cb4abe32a883897d9667760eca79e0e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchVG/Bund.lean"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40204217",
+      "hash": "sha256:2dbd4f4f4e418091f3a9b26a4f3868072e534c606e1b0423d90ce69dd20b64e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchVG/Bund.lean"
+      ],
+      "historisch": [
+        "NOR40150816",
+        "NOR12122948"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40204218",
+      "hash": "sha256:bffae60f351f6a0d0f7cec0ca2bbf047b03ac8aa8af3d8c72064fc809bf478ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchVG/Bund.lean"
+      ],
+      "historisch": [
+        "NOR12122949"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR12122950",
+      "hash": "sha256:94b8ceab341e2c43bae57a976586dc8f9e32169f85246bfe9a518e9e4c373936",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchVG/Bund.lean"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40204220",
+      "hash": "sha256:9d8f04f3a7df698a46131df04438be6d71f51f6e51c65e2006655cc2ded94433",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchVG/Wahl.lean",
+        "AustrianLawLean/SchVG/Bund.lean"
+      ],
+      "historisch": [
+        "NOR40204219"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR12122952",
+      "hash": "sha256:3e888278e29c1c73cbfbb6f70d86ce35361b794391a3f8a1cc9b33a639868e8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchVG/Bund.lean"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40204225",
+      "hash": "sha256:d30e449e8065c10a9052783d6ffb1a89bc1966171de489f5821e80a1355aaa8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchVG/Sitzungen.lean"
+      ],
+      "historisch": [
+        "NOR12122954",
+        "NOR40197183"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "30a",
+      "dokumentnummer": "NOR40204223",
+      "hash": "sha256:b39e8e7468e225ed71407c89095f7b81add96c8830290f43ea9a806fb6dbf318",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchVG/Sitzungen.lean"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR12122957",
+      "hash": "sha256:22964a9535a654c65158b8a881802cc5c96664403d1c757fb0c2619207b70c7c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchVG/Sitzungen.lean"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40204229",
+      "hash": "sha256:98d41241cb144af125bcd7418f6998f138072b0aa962fad732a1316e0e2688b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SchVG/Sitzungen.lean"
       ]
     }
   ]
