@@ -1,11 +1,11 @@
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
-# Wiener Jagdgesetz: Ersatz von Jagd- und Wildschäden (§§ 95 bis 97, 99 bis 101, 105 bis 107, 112)
+# Wiener Jagdgesetz: Ersatz von Jagd- und Wildschäden (§§ 95 bis 97, 99 bis 101, 105 bis 107, 110, 112)
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026 (CC BY 4.0). Wiener Jagdgesetz (Gesetzesnummer 20000437), alle
 Bestimmungen ab 1. Jänner 2014: § 95 (`LWI40008281`), § 96 (`LWI40008282`), § 97 (`LWI40008283`), § 99 (`LWI40008285`),
-§ 100 (`LWI40008286`), § 101 (`LWI40008287`), § 105 (`LWI40008291`), § 106 (`LWI40008292`), § 107 (`LWI40008293`),
+§ 100 (`LWI40008286`), § 101 (`LWI40008287`), § 105 (`LWI40008291`), § 106 (`LWI40008292`), § 107 (`LWI40008293`), § 110 (`LWI40008296`),
 § 112 (`LWI40008298`).
 
 Zitate:
@@ -68,7 +68,7 @@ Abfrage der Rechtssätze (`ris.py judikatur "JagdG Wr §106"`: 1 LVwG-Treffer, J
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 95 bis 97, 99 bis 101, 105 bis 107, 112 Wiener Jagdgesetz | `andere_arten_nie`
+-- Modultabelle: §§ 95 bis 97, 99 bis 101, 105 bis 107, 110, 112 Wiener Jagdgesetz | `andere_arten_nie`
 
 namespace AustrianLawLean.WrJagdG.Wildschaden
 
