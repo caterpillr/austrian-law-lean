@@ -292,7 +292,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/KSchG/GemischterZweck.lean"
+        "AustrianLawLean/KSchG/GemischterZweck.lean",
+        "AustrianLawLean/UGB/GeschaefteAufbewahrung.lean"
       ],
       "notiz": "Abs 2 zitiert"
     },
@@ -306,8 +307,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Fragen/GemischterZweck.lean",
         "AustrianLawLean/KSchG/GemischterZweck.lean",
-        "AustrianLawLean/Fragen/GemischterZweck.lean"
+        "AustrianLawLean/UGB/GeschaefteAufbewahrung.lean"
       ]
     },
     {
@@ -321,7 +323,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean",
-        "AustrianLawLean/PKG/Information.lean"
+        "AustrianLawLean/PKG/Information.lean",
+        "AustrianLawLean/UGB/GeschaefteAufbewahrung.lean"
       ],
       "notiz": "nur Abs 2 Satz 1 als Parallelnorm zitiert (Beginn der Aufbewahrungsfrist; Issue #326, Analogie)"
     },

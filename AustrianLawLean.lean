@@ -1742,6 +1742,7 @@ import AustrianLawLean.Fragen.FinanzstrafrechtVollzug
 import AustrianLawLean.Fragen.FirmenbuchGericht
 import AustrianLawLean.Fragen.Fischerei
 import AustrianLawLean.Fragen.FischereiLaender
+import AustrianLawLean.Fragen.FischereiReviere
 import AustrianLawLean.Fragen.FischereiSteiermark
 import AustrianLawLean.Fragen.Flugabgabe
 import AustrianLawLean.Fragen.Flurverfassung
@@ -2072,6 +2073,7 @@ import AustrianLawLean.Fragen.Verwaltungsverfahren
 import AustrianLawLean.Fragen.Volksanwaltschaft
 import AustrianLawLean.Fragen.VolksanwaltschaftAllaussagen
 import AustrianLawLean.Fragen.Volksbegehren
+import AustrianLawLean.Fragen.VolksrechteLaender
 import AustrianLawLean.Fragen.Vormerkungen
 import AustrianLawLean.Fragen.VwGGAufwandersatzAllaussagen
 import AustrianLawLean.Fragen.Waehlerevidenz
@@ -2292,6 +2294,7 @@ import AustrianLawLean.GewO.Pruefung82b
 import AustrianLawLean.GewO.Rauchfangkehrer120
 import AustrianLawLean.GewO.Reisebuero126
 import AustrianLawLean.GewO.RuhenUndVersicherung93
+import AustrianLawLean.GewO.SchlussUndAnlagen
 import AustrianLawLean.GewO.Schutz69
 import AustrianLawLean.GewO.Sicherheitspersonal130
 import AustrianLawLean.GewO.Sorgfalt365o
@@ -2309,6 +2312,7 @@ import AustrianLawLean.GewO.Vermittler151a
 import AustrianLawLean.GewO.Vermittler376
 import AustrianLawLean.GewO.Vermoegensberatung136
 import AustrianLawLean.GewO.Veroeffentlichung360a
+import AustrianLawLean.GewO.Verschwiegenheit160
 import AustrianLawLean.GewO.VersicherungsvermittlerPflichten137b
 import AustrianLawLean.GewO.Versicherungsvermittlung137
 import AustrianLawLean.GewO.Voraussetzungen8
@@ -2324,6 +2328,7 @@ import AustrianLawLean.GGG.Eintragungsgebuehr
 import AustrianLawLean.GGG.Entrichtung
 import AustrianLawLean.GGG.ErwerbVonTodesWegen
 import AustrianLawLean.GGG.Exekution
+import AustrianLawLean.GGG.ExekutionVerlassenschaft
 import AustrianLawLean.GGG.Gebuehrenfreiheit
 import AustrianLawLean.GGG.Gebuehrenpflicht
 import AustrianLawLean.GGG.Grundbuch
@@ -2962,6 +2967,9 @@ import AustrianLawLean.KtnStrG.Strafen
 import AustrianLawLean.KtnVAG.Anzeige
 import AustrianLawLean.KtnVAG.Geltung
 import AustrianLawLean.KtnVAG.Verfahren
+import AustrianLawLean.KtnVbegG.Anmeldung
+import AustrianLawLean.KtnVbegG.Eintragung
+import AustrianLawLean.KtnVbegG.Ergebnis
 import AustrianLawLean.KtnVbegG.Volksbegehren
 import AustrianLawLean.KtnVergRSG.Nachpruefung
 import AustrianLawLean.KtnWBFG.Foerderungswerber
@@ -3192,6 +3200,7 @@ import AustrianLawLean.NO.Uebergangsrecht
 import AustrianLawLean.NO.Uebernahme
 import AustrianLawLean.NO.Verdachtsmeldung
 import AustrianLawLean.NO.VersammlungProtokoll
+import AustrianLawLean.NO.Verschwiegenheit37
 import AustrianLawLean.NO.Vertretungsverzeichnis
 import AustrianLawLean.NO.VerwahrungUndPflichten
 import AustrianLawLean.NO.VollstreckbarerNotariatsakt
@@ -3479,6 +3488,8 @@ import AustrianLawLean.SbgSSchG.Strafen
 import AustrianLawLean.SbgStrG.Bauabstand
 import AustrianLawLean.SbgStrG.Enteignung
 import AustrianLawLean.SbgVAG.Anmeldung
+import AustrianLawLean.SbgVAVbG.Antrag
+import AustrianLawLean.SbgVAVbG.Volksabstimmung
 import AustrianLawLean.SbgVAVbG.Volksbegehren
 import AustrianLawLean.SbgVergKG.Nachpruefung
 import AustrianLawLean.SbgWFG.Foerderungswerber
@@ -3570,6 +3581,7 @@ import AustrianLawLean.StGB.Analogieverbot
 import AustrianLawLean.StGB.AngriffeStaatsorgane
 import AustrianLawLean.StGB.AnmerkungsartikelUebergang
 import AustrianLawLean.StGB.AnmerkungsartikelUmsetzung
+import AustrianLawLean.StGB.AntragsdelikteFamilie
 import AustrianLawLean.StGB.Aufnahmen
 import AustrianLawLean.StGB.Autoritaetsverhaeltnis
 import AustrianLawLean.StGB.Bausteine
@@ -3607,6 +3619,7 @@ import AustrianLawLean.StGB.Gefangenenmisshandlung
 import AustrianLawLean.StGB.Geldfaelschung
 import AustrianLawLean.StGB.Geltungsbereich
 import AustrianLawLean.StGB.Gemeingefaehrdung
+import AustrianLawLean.StGB.Gluecksspiel168
 import AustrianLawLean.StGB.Hausfriedensbruch
 import AustrianLawLean.StGB.Hehlerei
 import AustrianLawLean.StGB.Hochverrat
@@ -3630,6 +3643,7 @@ import AustrianLawLean.StGB.Nachstellung
 import AustrianLawLean.StGB.NachtraeglicheVerurteilung
 import AustrianLawLean.StGB.Organhandel
 import AustrianLawLean.StGB.Partnerschaftstaeuschung
+import AustrianLawLean.StGB.Probezeit48
 import AustrianLawLean.StGB.Prostitution
 import AustrianLawLean.StGB.PyramidenspielVergabe
 import AustrianLawLean.StGB.Quaelen
@@ -3686,6 +3700,7 @@ import AustrianLawLean.StGB.Wertzeichenfaelschung
 import AustrianLawLean.StGB.Widerruf
 import AustrianLawLean.StGB.Wilderei
 import AustrianLawLean.StGB.Wucher
+import AustrianLawLean.StGB.ZusammentreffenVorhaft
 import AustrianLawLean.StGG.Aemter
 import AustrianLawLean.StGG.Art12
 import AustrianLawLean.StGG.Eigentum
@@ -3860,6 +3875,7 @@ import AustrianLawLean.StPO.Rechtsmittelgerichte
 import AustrianLawLean.StPO.RechtsmittelGeschworenengericht
 import AustrianLawLean.StPO.Rechtsmittelschranken
 import AustrianLawLean.StPO.Rechtsschutzbeauftragter
+import AustrianLawLean.StPO.RollenAussageverweigerung
 import AustrianLawLean.StPO.RueckstellungOpfer
 import AustrianLawLean.StPO.SachlicheZustaendigkeit
 import AustrianLawLean.StPO.SachverstaendigeDolmetscherLeichenbeschau
@@ -4205,6 +4221,7 @@ import AustrianLawLean.UGB.Frachtgeschaeft
 import AustrianLawLean.UGB.FrachtvertragSeetuechtigkeitLadeplatz
 import AustrianLawLean.UGB.FrachtvertragZufall
 import AustrianLawLean.UGB.FreizeichnungsverbotVerfrachter
+import AustrianLawLean.UGB.GeschaefteAufbewahrung
 import AustrianLawLean.UGB.Geschaeftsbriefe
 import AustrianLawLean.UGB.GeschaeftsjahrUndGroesse
 import AustrianLawLean.UGB.Gesetzeskopf
@@ -4440,7 +4457,9 @@ import AustrianLawLean.VbgBestG.Fristen
 import AustrianLawLean.VbgBZG.Bienenstand
 import AustrianLawLean.VbgCampG.Begriff
 import AustrianLawLean.VbgCampG.Bewilligung
+import AustrianLawLean.VbgFischG.Aufsicht
 import AustrianLawLean.VbgFischG.Fischkarte
+import AustrianLawLean.VbgFischG.Revier
 import AustrianLawLean.VbgFLG.Verfahren
 import AustrianLawLean.VbgFwG.Dienstpflicht
 import AustrianLawLean.VbgFwG.Mitglieder
@@ -4739,7 +4758,9 @@ import AustrianLawLean.WrBO.Querschnitt
 import AustrianLawLean.WrBuG.Ausschank
 import AustrianLawLean.WrBuG.Betrieb
 import AustrianLawLean.WrBuG.Standort
+import AustrianLawLean.WrFischG.Aufsicht
 import AustrianLawLean.WrFischG.Fischkarte
+import AustrianLawLean.WrFischG.Pacht
 import AustrianLawLean.WrFwG.Betrieb
 import AustrianLawLean.WrFwG.Mitglieder
 import AustrianLawLean.WRG.Anlagen
@@ -4777,6 +4798,7 @@ import AustrianLawLean.WrTHG.Leinenpflicht
 import AustrianLawLean.WrTHG.Pflichthunde
 import AustrianLawLean.WrTHG.Pruefung
 import AustrianLawLean.WrTHG.Strafen
+import AustrianLawLean.WrVbegG.Antrag
 import AustrianLawLean.WrVbegG.Volksbegehren
 import AustrianLawLean.WrVG.Anmeldung
 import AustrianLawLean.WrVG.Betrieb

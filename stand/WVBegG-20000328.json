@@ -17,6 +17,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/WrVbegG/Antrag.lean",
         "AustrianLawLean/WrVbegG/Volksbegehren.lean"
       ]
     },
@@ -31,6 +32,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/WrVbegG/Antrag.lean",
         "AustrianLawLean/WrVbegG/Volksbegehren.lean"
       ]
     },
@@ -59,6 +61,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/WrVbegG/Antrag.lean",
         "AustrianLawLean/WrVbegG/Volksbegehren.lean"
       ]
     },
@@ -116,6 +119,34 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/WrVbegG/Volksbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "WVBegG",
+      "gesetzesnummer": "20000328",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40006267",
+      "hash": "sha256:8f477e4630b8cdf3d4ff9760d1e32e8f9a60b4bfe22a8f8fdb58d3eeabc8687a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrVbegG/Antrag.lean"
+      ]
+    },
+    {
+      "kurz": "WVBegG",
+      "gesetzesnummer": "20000328",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40011078",
+      "hash": "sha256:c1d4d3a780314f97018e3e8fa717ec5dc5e1488a24360068a5f59129ff0d73dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrVbegG/Antrag.lean"
       ]
     }
   ]
