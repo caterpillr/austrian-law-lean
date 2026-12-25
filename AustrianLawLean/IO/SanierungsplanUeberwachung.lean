@@ -2,6 +2,7 @@ import AustrianLawLean.IO.Entlohnung
 import AustrianLawLean.IO.Verwalterbestellung
 import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.ZPO.FristenFestsetzung
+import AustrianLawLean.IO.FristenFruehjahr2020
 
 /-!
 # Ein Treuhänder überwacht den Sanierungsplan (§§ 157 bis 157f IO)
@@ -56,6 +57,8 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 157 0/18, § 157c 0/1
 
 * §§ 157 bis 157f gelten so, wenn der Antrag auf einen Sanierungsplan nach dem 30. Juni 2010 eingelangt ist (§ 273 Abs 5, `NOR40118062`; `IO.SanierungsplanAntrag.neuesRecht`). Davor war die Überwachung in §§ 157 ff KO anders gegliedert (etwa § 157 `NOR40073782`, § 157e `NOR40070490`). Die Funktionen kennen diesen Stichtag nicht.
 
+**Frühjahr 2020:** Die 14 Tage für den Antrag rechnen über `IO.FristenFruehjahr2020.tagesfristEnde`: In Insolvenzverfahren gilt die Unterbrechung des § 1 1. COVID-19-JuBG nicht; eine davon erfasste Frist läuft ab der Kundmachung des 2. COVID-19-JuBG am 4. April 2020 neu (§ 7 Abs 1 2. COVID-19-JuBG, `NOR40222511`).
+
 ## Nicht modelliert
 
 * Übergabe von Vermögen (§§ 157g bis 157m), Haftung und Aufsicht im Einzelnen, Einsicht und Auskunft, Bekanntmachungen und Anmerkungen in Registern.
@@ -71,7 +74,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Fristende (argKalender)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.IO.Verwalterbestellung (Antragsteller enthebungsantrag)
-open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
+open AustrianLawLean.IO.FristenFruehjahr2020 (tagesfristEnde)
 open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 

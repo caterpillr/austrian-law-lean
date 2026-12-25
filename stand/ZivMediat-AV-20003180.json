@@ -1,0 +1,100 @@
+{
+  "gesetzesnummer": "20003180",
+  "indizes": [
+    "22/04 Sonstiges Zivilprozess, Außerstreitiges Verfahren"
+  ],
+  "normen": [
+    {
+      "kurz": "ZivMediat-AV",
+      "gesetzesnummer": "20003180",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40049502",
+      "hash": "sha256:ffb2f2dbe19f29e7e1be5cb86f7dbe5626dc49b93b8b498cb8b5eccb7a431192",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediat-AV",
+      "gesetzesnummer": "20003180",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40049503",
+      "hash": "sha256:a1b5afa33992640471c27af657854bb4061b83acb64f18d74b12063289aab56e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediat-AV",
+      "gesetzesnummer": "20003180",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40049504",
+      "hash": "sha256:d7ab2735918c6530f5ac086f81056f0657f64057e3c7803697b2b88e53edb92f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediat-AV",
+      "gesetzesnummer": "20003180",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40049505",
+      "hash": "sha256:c5f0e8ffb634f052b88b5627675b22841fc920e90fcf21a585bf384d2865d487",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediat-AV",
+      "gesetzesnummer": "20003180",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40049506",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediat-AV",
+      "gesetzesnummer": "20003180",
+      "art": "Anl.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40049507",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediat-AV",
+      "gesetzesnummer": "20003180",
+      "art": "Anl.",
+      "nummer": "3",
+      "dokumentnummer": "NOR40049508",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediat-AV",
+      "gesetzesnummer": "20003180",
+      "art": "Anl.",
+      "nummer": "4",
+      "dokumentnummer": "NOR40049509",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Ausbildung.lean"
+      ]
+    }
+  ]
+}

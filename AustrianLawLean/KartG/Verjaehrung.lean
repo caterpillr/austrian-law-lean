@@ -195,7 +195,7 @@ def pruefe (f : Fall) (antragAm : Tag) : Option Antrag :=
 /-- Die Tage des Frühjahrs 2020 verlängern eine Frist um höchstens 40 Tage. -/
 theorem mitFruehjahr2020_hoechstens (beginn ende : Tag) : mitFruehjahr2020 beginn ende ≤ ende + 40 := by
   refine Nat.add_le_add_left ?_ ende
-  simp only [covidTage, Bool.false_eq_true, ite_false]
+  simp only [covidTage, AustrianLawLean.Grundlagen.HemmungFruehjahr2020.tageMit, Bool.false_eq_true, ite_false]
   split
   · exact Nat.le_trans (Nat.sub_le_sub_left (Nat.le_max_right _ _) _) (by decide)
   · exact Nat.zero_le _
@@ -203,7 +203,7 @@ theorem mitFruehjahr2020_hoechstens (beginn ende : Tag) : mitFruehjahr2020 begin
 /-- Beginnt eine Frist am 30. April 2020 oder später, ändert sich nichts. -/
 theorem mitFruehjahr2020_danach (beginn ende : Tag) (h : covidBis ≤ beginn) : mitFruehjahr2020 beginn ende = ende := by
   have h0 : covidBis - max beginn (covidVon - 1) = 0 := Nat.sub_eq_zero_of_le (Nat.le_trans h (Nat.le_max_left _ _))
-  simp only [mitFruehjahr2020, covidTage, Bool.false_eq_true, ite_false, h0, ite_self]
+  simp only [mitFruehjahr2020, covidTage, AustrianLawLean.Grundlagen.HemmungFruehjahr2020.tageMit, Bool.false_eq_true, ite_false, h0, ite_self]
   rfl
 
 /-- Endet eine Frist ohne die Tage des Frühjahrs 2020 später, endet sie auch mit ihnen später. -/

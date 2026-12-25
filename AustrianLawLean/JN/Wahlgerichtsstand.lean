@@ -2,6 +2,7 @@ import AustrianLawLean.Grundlagen.Bundesland
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.JN.AusschliesslicherGerichtsstand
 import AustrianLawLean.WGG.UebergangBestand
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Wahlgerichtsstände (§§ 86a bis 92a JN)
@@ -176,10 +177,12 @@ structure Warenklage where
   zusammenhangMitNiederlassung : Wertung
 
 /-- Die Zweijahresfrist des § 87a ab der letzten Bestellung. Rechtzeitig bis zum Tag, der im zweiten Jahr danach dem Tag der Bestellung
-entspricht; nach dem verschobenen Ende eines freien Tags `nein`, dazwischen `offen`. -/
+entspricht; nach dem verschobenen Ende eines freien Tags `nein`, dazwischen `offen`. Die Tage vom 22. März bis 30. April 2020 zählen nach § 2 1. COVID-19-JuBG nicht mit.
+* @key 20011087/p2/t1 -/
 def klagefrist87a (letzteBestellung klage : Datum) : Wertung :=
-  let ende := Datum.plusJahre letzteBestellung 2
-  fristBis (Datum.folgetag ende) ende klage
+  AustrianLawLean.Grundlagen.HemmungFruehjahr2020.beideEnden
+    (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endenMonate (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) letzteBestellung (fun d => Datum.plusJahre d 2))
+    (fun ende => fristBis (Datum.folgetag ende) ende klage)
 
 /-- § 87a: Kann am Ort der Niederlassung des Klägers geklagt werden? Verlangt die Voraussetzungen beider Sätze. Die Feldnamen
 (‚Unternehmer‘) folgen dem Wortlaut für Klagen ab 2007; die Vorfassung sprach von ‚Kaufleuten‘ und ist nicht gesondert gerechnet.
@@ -299,5 +302,8 @@ theorem jnWarenklageBeispiele :
       gerichtsstand87a ⟨false, true, true, true, true, false, false, ⟨2024, 3, 4⟩, ⟨2025, 1, 1⟩, .ja⟩ = .nein ∧
       gerichtsstand87a ⟨true, true, true, true, true, false, false, ⟨2024, 3, 4⟩, ⟨2027, 1, 1⟩, .ja⟩ = .nein ∧
       gerichtsstand87a ⟨true, true, true, true, true, false, false, ⟨2024, 3, 4⟩, ⟨2025, 1, 1⟩, .offen⟩ = .offen := by decide
+
+/-- Frühjahr 2020: letzte Bestellung am 1. April 2018: die zwei Jahre enden rechnerisch am 1. April 2020, mit den 40 Tagen am 11. Mai. -/
+theorem jnFrist87a_fruehjahr2020 : klagefrist87a ⟨2018, 4, 1⟩ ⟨2020, 5, 11⟩ = .ja ∧ klagefrist87a ⟨2018, 4, 1⟩ ⟨2020, 5, 12⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.JN.Wahlgerichtsstand

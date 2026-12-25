@@ -851,14 +851,15 @@ theorem verjaehrung33_freie_tage :
     klageRechtzeitig33 kalender2026 (tag30k 2021 11 28) (tag30k 2026 11 30) .nein = some .offen ∧
     klageRechtzeitig33 kalender2026 (tag30k 2021 11 28) (tag30k 2026 12 1) .nein = some .nein := by decide
 
-/-- § 33 Abs 1 mit § 25 Abs 6, Karfreitag (`argKalender`, Karfreitag offen): Beginn 6. 4. 2018, Ende Donnerstag 6. 4. 2023 (Ostern 2023 ist der 9. 4.); Beginn 7. 4. 2018, Ende Karfreitag 7. 4. 2023: ob er frei ist, ist offen, darum offen zwischen Freitag und Dienstag 11. 4. (Samstag, Sonntag, Ostermontag). -/
+/-- § 33 Abs 1 mit § 25 Abs 6, Karfreitag (`argKalender`, Karfreitag offen): Beginn 2. 4. 2021, Ende Donnerstag 2. 4. 2026 (Ostern 2026 ist der 5. 4.); Beginn 3. 4. 2021, Ende Karfreitag 3. 4. 2026: ob er frei ist, ist offen, darum offen zwischen Freitag und Dienstag 7. 4. (Samstag, Sonntag, Ostermontag). Beginn 6. 4. 2018: Die Frist lief im Frühjahr 2020, die 40 Tage nach § 2 1. COVID-19-JuBG sind nicht eingerechnet, Ende 16. 5. 2023. -/
 theorem verjaehrung33_karfreitag :
-    verjaehrungsende33 argKalender (tag30k 2018 4 6) = .am (tagNr 2023 4 6) ∧
-    verjaehrungsende33 argKalender (tag30k 2018 4 7) = .offen (tagNr 2023 4 7) (tagNr 2023 4 11) ∧
-    klageRechtzeitig33 argKalender (tag30k 2018 4 7) (tag30k 2023 4 7) .nein = some .ja ∧
-    klageRechtzeitig33 argKalender (tag30k 2018 4 7) (tag30k 2023 4 11) .nein = some .offen ∧
-    klageRechtzeitig33 argKalender (tag30k 2018 4 7) (tag30k 2023 4 12) .nein = some .nein ∧
-    klageRechtzeitig33 argKalender (tag30k 2018 4 7) (tag30k 2023 4 12) .ja = some .offen := by decide
+    verjaehrungsende33 argKalender (tag30k 2021 4 2) = .am (tagNr 2026 4 2) ∧
+    verjaehrungsende33 argKalender (tag30k 2021 4 3) = .offen (tagNr 2026 4 3) (tagNr 2026 4 7) ∧
+    klageRechtzeitig33 argKalender (tag30k 2021 4 3) (tag30k 2026 4 3) .nein = some .ja ∧
+    klageRechtzeitig33 argKalender (tag30k 2021 4 3) (tag30k 2026 4 7) .nein = some .offen ∧
+    klageRechtzeitig33 argKalender (tag30k 2021 4 3) (tag30k 2026 4 8) .nein = some .nein ∧
+    klageRechtzeitig33 argKalender (tag30k 2021 4 3) (tag30k 2026 4 8) .ja = some .offen ∧
+    verjaehrungsende33 argKalender (tag30k 2018 4 6) = .am (tagNr 2023 5 16) := by decide +kernel
 
 /-- § 33 Abs 2: Beide ersatzpflichtig für denselben Schaden: `besteht`; eine Pflicht offen: `offen`; ein Teil nicht ersatzpflichtig: nicht geregelt. -/
 theorem ungeteilteHand33_beispiele :

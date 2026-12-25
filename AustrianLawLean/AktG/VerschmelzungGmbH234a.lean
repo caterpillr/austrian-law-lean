@@ -1,5 +1,6 @@
 import AustrianLawLean.GmbHG.Verschmelzung96
 import AustrianLawLean.UGB.FirmenbuchFuehrung
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Verschmelzung einer Aktiengesellschaft mit einer GmbH und Barabfindung (§§ 234a, 234b AktG)
@@ -261,12 +262,14 @@ def zahlungFaellig234b (k : Fristkalender) (beschluss zugang : Datum) : Option E
   nachStichtag234 beschluss (Regel.zivilrecht.ende k (Datum.plusMonate zugang 2).toTag)
 
 /-- **§ 234b Abs 3 Satz 3 zweiter Halbsatz:** Verjährung in drei Jahren. Ab wann, sagt der Satz nicht: frühestens drei Jahre ab Zugang, spätestens drei
-    Jahre ab dem spätesten Fälligkeitstag; dazwischen offen. Für Verschmelzungsbeschlüsse bis 15. Dezember 2007 keine Antwort.
-    * @key p234b/abs3/satz3 -/
+    Jahre ab dem spätesten Fälligkeitstag; dazwischen offen. Für Verschmelzungsbeschlüsse bis 15. Dezember 2007 keine Antwort. Die Tage vom 22. März bis
+    30. April 2020 zählen nach § 2 1. COVID-19-JuBG nicht mit.
+    * @key p234b/abs3/satz3
+    * @key 20011087/p2/t1 -/
 def verjaehrungEnde234b (k : Fristkalender) (beschluss zugang : Datum) : Option Ende :=
   (zahlungFaellig234b k beschluss zugang).map (fun z =>
-    Ende.aus (Regel.zivilrecht.ende k (Datum.plusJahre zugang 3).toTag).frueh
-      (Regel.zivilrecht.ende k (Datum.plusJahre (Datum.ofTag z.spaet) 3).toTag).spaet)
+    Ende.aus (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate .zivilrecht k zugang (fun d => Datum.plusJahre d 3)).frueh
+      (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate .zivilrecht k (Datum.ofTag z.spaet) (fun d => Datum.plusJahre d 3)).spaet)
 
 /-- **§ 234b Abs 3 Satz 5:** Sicherheit ist für die angebotene Barabfindung **einschließlich** der Übertragungskosten zu leisten (in Cent).
     * @key p234b/abs3/satz5 -/
@@ -448,5 +451,9 @@ theorem stichtage234b_grenzen :
       pruefangaben234b ⟨2026, 1, 1⟩ false = some [.erklaerungAngemessenheit, .methoden, .angemessenheitDerMethoden, .gewichtung, .bewertungsschwierigkeiten] ∧
       ausschlussDurchAenderung234b ⟨2007, 12, 15⟩ 3 3 .ja = some .besteht ∧ ausschlussDurchAenderung234b ⟨2007, 12, 14⟩ 3 3 .ja = none ∧
       annahmeRechtzeitig234b k26 ⟨2026, 6, 1⟩ ⟨2026, 8, 10⟩ none ⟨2026, 8, 10⟩ false none = some .ja := by decide +kernel
+
+/-- Frühjahr 2020: Zugang am 1. März 2017, fällig am 2. Mai 2017: frühestens 1. März 2020 (Montag, 2. März), spätestens drei Jahre ab der Fälligkeit, 2. Mai 2020, mit den 40 Tagen am 12. Juni. -/
+theorem verjaehrung234b_fruehjahr2020 :
+    verjaehrungEnde234b (argKalender .offen) ⟨2017, 1, 1⟩ ⟨2017, 3, 1⟩ = some (.offen (tagNr 2020 3 2) (tagNr 2020 6 12)) := by decide +kernel
 
 end AustrianLawLean.AktG.VerschmelzungGmbH234a

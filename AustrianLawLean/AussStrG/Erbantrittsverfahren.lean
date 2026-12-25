@@ -5,6 +5,8 @@ import AustrianLawLean.ZPO.Prozessfaehigkeit
 import AustrianLawLean.AussStrG.Geltung
 import AustrianLawLean.AussStrG.Fristen
 import AustrianLawLean.ABGB.Erbantritt
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Verlassenschaftskurator, Aufforderung zum Erbantritt und Erbantrittserklärung (§§ 156 bis 160a AußStrG)
@@ -221,9 +223,26 @@ def bekanntmachung158 (erbenBekannt : Bool) (anhaltspunkteFuerWeitere : Wertung)
     | .nein => .nichtGeregelt
     | .offen => .offen
 
-/-- **§ 158 Abs 1:** Letzter Tag der Frist: sechs Monate ab der Bekanntmachung; ein Ende an einem freien Tag rückt nach § 23 AußStrG auf den nächsten Werktag.
+/-- **§ 158 Abs 1:** Letzter Tag der Frist: sechs Monate ab der Bekanntmachung; ein Ende an einem freien Tag rückt nach § 23 AußStrG auf den nächsten Werktag. Frühjahr 2020: Das ist die
+    spätere Lesart (§ 1 Abs 1 1. COVID-19-JuBG: War die Frist am 22. März noch offen, begann sie am 1. Mai neu); die frühere rechnet `fristEnde158Gehemmt`.
+    * @key 20003047/p158/abs1
+    * @key 20011087/p1/abs1 -/
+def fristEnde158 (k : Fristkalender) (bekanntgemacht : Datum) : Nat :=
+  let e := Fristen.monatsfrist23 k bekanntgemacht 6
+  if Datum.le bekanntgemacht ⟨2020, 4, 30⟩ && decide (AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020.inKraft ≤ e) then Fristen.monatsfrist23 k ⟨2020, 5, 1⟩ 6 else e
+
+/-- **§ 2 1. COVID-19-JuBG:** die frühere Lesart: Die Zeit vom 22. März bis zum 30. April 2020 wird nicht eingerechnet.
+    * @key 20011087/p2/t1 -/
+def fristEnde158Gehemmt (k : Fristkalender) (bekanntgemacht : Datum) : Grundlagen.Fristende.Ende :=
+  AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate .zpo126 k bekanntgemacht (fun d => d.plusMonate 6)
+
+/-- **§ 158 Abs 1:** Ist die Frist am Tag `tag` abgelaufen? Bis zum Ende nach § 2 1. COVID-19-JuBG `nein`, nach dem Ende `fristEnde158` `ja`, dazwischen `offen`.
     * @key 20003047/p158/abs1 -/
-def fristEnde158 (k : Fristkalender) (bekanntgemacht : Datum) : Nat := Fristen.monatsfrist23 k bekanntgemacht 6
+def fristAbgelaufen158 (k : Fristkalender) (bekanntgemacht tag : Datum) : Wertung :=
+  if fristEnde158 k bekanntgemacht < tag.toTag then .ja
+  else match (fristEnde158Gehemmt k bekanntgemacht).rechtzeitig tag.toTag with
+    | .ja => .nein
+    | _ => .offen
 
 /-- **§ 158 Abs 2:** Darf die Verlassenschaft ohne Rücksicht auf die Ansprüche unbekannter Erben oder Pflichtteilsberechtigter den bekannten Erben eingeantwortet oder für erblos erklärt werden („kann“)? Wenn die Frist
     versäumt wurde (`fristVersaeumt`: abgelaufen, ohne dass ein Anspruch geltend gemacht wurde). Fehlt in der Bekanntmachung der Hinweis, ist es offen: Satz 2 ordnet ihn an, nennt aber keine Folge seines Fehlens.
@@ -351,5 +370,17 @@ theorem ausstr_widerspruch160 :
     widerspruch160 true false = .hinwirken ∧ widerspruch160 true true = .aktAnGericht ∧ widerspruch160 false true = .keinWiderspruch ∧
     verfahren160a ⟨2015, 8, 17⟩ true false = some .besteht ∧ verfahren160a ⟨2015, 8, 17⟩ false true = some .besteht ∧ verfahren160a ⟨2015, 8, 17⟩ false false = some .nichtGeregelt ∧
     verfahren160a ⟨2015, 8, 16⟩ true true = none := by decide
+
+/-- Frühjahr 2020: Bekanntmachung am 2. März. Nach § 2 1. COVID-19-JuBG endet die Frist am 12. Oktober, nach § 1 (neu ab 1. Mai) am 2. November; dazwischen `offen`. -/
+example :
+    fristAbgelaufen158 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 3, 2⟩ ⟨2020, 10, 12⟩ = .nein ∧ fristAbgelaufen158 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 3, 2⟩ ⟨2020, 10, 13⟩ = .offen ∧
+    fristAbgelaufen158 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 3, 2⟩ ⟨2020, 11, 2⟩ = .offen ∧ fristAbgelaufen158 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 3, 2⟩ ⟨2020, 11, 3⟩ = .ja := by decide +kernel
+
+/-- Frühjahr 2020, § 1: War die Frist am 22. März noch offen und die Bekanntmachung spätestens am 30. April, läuft sie ab dem 1. Mai neu (2. November); sonst nicht. -/
+example :
+    fristEnde158 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2019, 9, 20⟩ = AustrianLawLean.AVG.Fristen.tagNr 2020 3 20 ∧
+    fristEnde158 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2019, 9, 23⟩ = AustrianLawLean.AVG.Fristen.tagNr 2020 11 2 ∧
+    fristEnde158 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 4, 30⟩ = AustrianLawLean.AVG.Fristen.tagNr 2020 11 2 ∧
+    fristEnde158 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2021, 3, 1⟩ = AustrianLawLean.AVG.Fristen.tagNr 2021 9 1 := by decide +kernel
 
 end AustrianLawLean.AussStrG.Erbantrittsverfahren

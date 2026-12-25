@@ -1,5 +1,6 @@
 import AustrianLawLean.GBG.Grundbuchsfristen
 import AustrianLawLean.GBG.Rangordnung
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Aufkündigung, Hypothekarklage und Streitanmerkung (GBG §§ 60, 61, 65, 67 bis 71)
@@ -197,9 +198,13 @@ def strafurteil67 (loeschungErkannt schuldspruch aufZivilrechtswegVerwiesen : Bo
   else .offen
 
 /-- § 67 Satz 2: Ist die Klage rechtzeitig? Binnen 60 Tagen nach Rechtskraft der Entscheidung; ein freier Endtag rückt (`fristGB`, eine Folgerung aus RS0060996).
-    * Stelle § 67 Satz 2. -/
+    Die Tage vom 22. März bis 30. April 2020 zählen nach § 2 1. COVID-19-JuBG nicht mit (`Grundlagen.HemmungFruehjahr2020`); gehen die Zählungen auseinander, `offen`.
+    * Stelle § 67 Satz 2.
+    * @key 20011087/p2/t1 -/
 def klage67InFrist (rechtskraft klage : Datum) : Wertung :=
-  fristGB (tageSpaeter rechtskraft 60) klage
+  AustrianLawLean.Grundlagen.HemmungFruehjahr2020.beideEnden
+    (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.enden (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) rechtskraft (tageSpaeter rechtskraft 60))
+    (fun e => fristGB e klage)
 
 /-- § 68: Muss die Streitanmerkung gelöscht werden, weil die Klage nicht innerhalb der Frist der §§ 63, 67 erhoben sein soll? Ist dem Grundbuchsgericht das
     Gegenteil bekannt, keine Tagsatzung; sonst kommt es in der Tagsatzung auf den Beweis des Anmerkungswerbers an (`beweisRechtzeitig`).
@@ -290,5 +295,8 @@ theorem ersitzung_und_vertrauen :
       wirktGegen71 20 30 .ja true = .ja ∧ wirktGegen71 20 20 .offen true = .offen ∧
       wirktGegen71 20 20 .ja true = .offen ∧ wirktGegen71 20 19 .ja true = .nein ∧ wirktGegen71 20 21 .ja true = .ja ∧ zuLoeschen71 20 21 true = true ∧
       zuLoeschen71 20 20 true = false ∧ zuLoeschen71 20 21 false = false := by decide
+
+/-- Frühjahr 2020: Rechtskraft am 1. März 2020, die 60 Tage enden rechnerisch am 30. April, mit den 40 Tagen am 9. Juni. -/
+theorem klage67_fruehjahr2020 : klage67InFrist ⟨2020, 3, 1⟩ ⟨2020, 6, 9⟩ = .ja ∧ klage67InFrist ⟨2020, 3, 1⟩ ⟨2020, 6, 10⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.GBG.Streitanmerkung

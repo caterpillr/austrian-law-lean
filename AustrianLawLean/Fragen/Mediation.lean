@@ -1,3 +1,7 @@
+import AustrianLawLean.ZivMediatG.Antrag
+import AustrianLawLean.ZivMediatG.Ausbildung
+import AustrianLawLean.ZivMediatG.Ausbildungseinrichtung
+import AustrianLawLean.ZivMediatG.Gremien
 import AustrianLawLean.ZivMediatG.Eintragung
 import AustrianLawLean.ZivMediatG.Hemmung
 import AustrianLawLean.ZivMediatG.Pflichten
@@ -6,7 +10,8 @@ import AustrianLawLean.ZivMediatG.Pflichten
 # Fragen: Mediation in Zivilrechtssachen
 
 Beispielfragen an die Module zum Zivilrechts-Mediations-Gesetz (`ZivMediatG/Eintragung.lean`, `ZivMediatG/Hemmung.lean`,
-`ZivMediatG/Pflichten.lean`). Die Antworten gelten im Modell (siehe Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
+`ZivMediatG/Pflichten.lean`, `ZivMediatG/Antrag.lean`, `ZivMediatG/Ausbildung.lean`, `ZivMediatG/Ausbildungseinrichtung.lean`,
+`ZivMediatG/Gremien.lean`). Die Antworten gelten im Modell (siehe Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.Mediation
@@ -54,5 +59,56 @@ theorem frage_verschwiegenheit_ohne_anzeige :
     { musterOffenbarung with verlangen := false }.strafbar = .ja ∧
     { musterOffenbarung with verlangen := false }.verfolgbar = .nein ∧
     musterOffenbarung.verfolgbar = .ja ∧ hoechstTagessaetze = 360 ∧ hoechstFreiheitsstrafeMonate = 6 := by decide
+
+/-! ## Ausbildung, Antrag und Ausbildungseinrichtungen -/
+
+open ZivMediatG.Ausbildung in
+/-- **Frage:** Sie sind Rechtsanwältin und haben die Anwaltsprüfung abgelegt. Brauchen Sie in Mediation weniger Ausbildungseinheiten als andere?
+    **Antwort:** Ja. Für Sie gelten mindestens 136 Einheiten Theorie und 84 in der Anwendung, zusammen 220. In der Grundausbildung sind es 365. Verlangt sind außerdem Mindestzahlen je Inhalt, darunter drei Einzelsupervisionen. Ohne abgelegte Berufsprüfung gelten die 365. -/
+theorem frage_ausbildung_rechtsanwaeltin :
+    (⟨.rechtsberuf, true, false, 0⟩ : Berufslage).anlage = .zwei ∧ summe .zwei false theorieInhalte = 136 ∧
+    summe .zwei false praxisInhalte = 84 ∧ summe .eins false theorieInhalte + summe .eins false praxisInhalte = 365 ∧
+    (⟨.rechtsberuf, false, false, 0⟩ : Berufslage).anlage = .eins ∧
+    genuegt .zwei false (mindest .zwei false) 2 .nein = .nein ∧ genuegt .zwei false (mindest .zwei false) 3 .nein = .ja := by decide
+
+open ZivMediatG.Ausbildung in
+/-- **Frage:** Sie haben nach der Grundausbildung bei den ‚Grundzügen rechtlicher Bestimmungen‘ eine Einheit zu wenig. Reicht das?
+    **Antwort:** Offen. Verlangt sind in der Grundausbildung 40 Einheiten. Kenntnisse aus Ihrem Beruf oder Ihrer Konfliktpraxis können diese Zahl vermindern, darüber wird im Einzelfall entschieden. Wird Ihnen nichts angerechnet, reicht es nicht. -/
+theorem frage_eine_einheit_zu_wenig :
+    genuegt .eins false einRechtZuWenig 3 .offen = .offen ∧ genuegt .eins false einRechtZuWenig 3 .nein = .nein := by decide
+
+open ZivMediatG.Ausbildung in
+/-- **Frage:** Sie haben 2004 eine Ausbildung mit 200 Einheiten gemacht, den Antrag aber erst 2026 gestellt. Hilft Ihnen die Übergangsregel noch?
+    **Antwort:** Nein. Die Übergangsregel gilt nur für Anträge bis 30. Dezember 2004. Für spätere Anträge zählt die heutige Ausbildung nach Gesetz und Verordnung. -/
+theorem frage_uebergang_spaet : uebergang34 ⟨2026, 3, 1⟩ 120 80 .ja = some .nein := by decide
+
+open ZivMediatG.Antrag in
+/-- **Frage:** Sie stellen am 16. Dezember 2026 den Antrag auf Eintragung als Mediatorin und legen eine Strafregisterbescheinigung vom 15. September bei. Geht das?
+    **Antwort:** Nein, außer Ihre Vertrauenswürdigkeit ist schon Voraussetzung Ihres sonstigen Berufs. Die Bescheinigung darf nämlich nicht älter als drei Monate sein. Am Tag des Antrags sind die drei Monate schon vorbei. -/
+theorem frage_strafregister_zu_alt :
+    strafregisterGenuegt false (some musterBescheinigung) ⟨2026, 12, 16⟩ = some .nein ∧
+    strafregisterGenuegt true none ⟨2026, 12, 16⟩ = none := by decide
+
+open ZivMediatG.Antrag in
+/-- **Frage:** Ihr Fortbildungszeitraum als eingetragene Mediatorin wäre im Juni 2020 geendet. Hatten Sie länger Zeit?
+    **Antwort:** Ja, bis 31. Dezember 2021. Das galt für Zeiträume, die am 16. März 2020 noch liefen und vor dem 1. Jänner 2021 geendet hätten. Ein Zeitraum, der erst 2021 endete, wurde nicht verlängert. -/
+theorem frage_fortbildung_2020 :
+    zeitraumEnde ⟨2020, 6, 30⟩ = ⟨2021, 12, 31⟩ ∧ zeitraumEnde ⟨2021, 6, 30⟩ = ⟨2021, 6, 30⟩ := by decide
+
+open ZivMediatG.Ausbildungseinrichtung in
+/-- **Frage:** Sie führen eine eingetragene Ausbildungseinrichtung für Mediation. Reicht es, wenn Ihr Bericht über das Jahr 2028 am 2. Juli 2029 einlangt?
+    **Antwort:** Ja. Die Frist läuft eigentlich bis 1. Juli. Weil das 2029 ein Sonntag ist, endet sie erst am Montag, dem 2. Juli. -/
+theorem frage_jahresbericht :
+    berichtRechtzeitig .einrichtung 2028 ⟨2029, 7, 2⟩ = some .ja ∧ berichtRechtzeitig .einrichtung 2028 ⟨2029, 7, 3⟩ = some .nein := by decide +kernel
+
+open ZivMediatG.Ausbildungseinrichtung in
+/-- **Frage:** Sie führen nur einen eingetragenen Mediationslehrgang, keine Ausbildungseinrichtung. Können Sie ihn für weitere zehn Jahre verlängern lassen?
+    **Antwort:** Offen. Die Verlängerung um zehn Jahre nennt das Gesetz nur für Ausbildungseinrichtungen. Zu Lehrgängen sagt es an dieser Stelle nichts. -/
+theorem frage_lehrgang_verlaengern : antragRechtzeitig .lehrgang ⟨2031, 3, 1⟩ ⟨2030, 6, 1⟩ = none := rfl
+
+open ZivMediatG.Gremien in
+/-- **Frage:** Sie sitzen im Beirat für Mediation, und bei einer Abstimmung steht es 6 zu 6. Ist der Vorschlag angenommen?
+    **Antwort:** Nein. Bei Stimmengleichheit ist ein Vorschlag abgelehnt. Der Vorsitzende hat kein Stimmrecht. -/
+theorem frage_beirat_gleichstand : beschlossen 27 14 6 6 = some .nein := by decide
 
 end AustrianLawLean.Fragen.Mediation

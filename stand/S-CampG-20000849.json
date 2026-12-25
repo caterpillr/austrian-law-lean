@@ -42,7 +42,8 @@
       "nummer": "7",
       "dokumentnummer": "LSB40014882",
       "dateien": [
-        "AustrianLawLean/SbgCampG/Begriff.lean"
+        "AustrianLawLean/SbgCampG/Begriff.lean",
+        "AustrianLawLean/SbgCampG/Verfahren.lean"
       ],
       "hash": "sha256:0ac78bf957274181f7c6ff4e8ae2cffe3c6fb75fdd4e349b5ba208594484a2f2",
       "hash_art": "norm-text-v1",
@@ -78,17 +79,68 @@
     },
     {
       "kurz": "S.CampG",
+      "gesetzesnummer": "20000849",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LSB40031104",
+      "hash": "sha256:497f6a332feb1d17a7db4d853350b19309e28b048a2ad5821213536f9ece16b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "historisch": [
+        "LSB40014886",
+        "LSB40026100"
+      ],
+      "dateien": [
+        "AustrianLawLean/SbgCampG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "S.CampG",
       "land": "Salzburg",
       "gesetzesnummer": "20000849",
       "art": "§",
       "nummer": "12",
       "dokumentnummer": "LSB40014887",
       "dateien": [
-        "AustrianLawLean/SbgCampG/Begriff.lean"
+        "AustrianLawLean/SbgCampG/Begriff.lean",
+        "AustrianLawLean/SbgCampG/Verfahren.lean"
       ],
       "hash": "sha256:d63a680890a146e82070473d3e6c44415ba8223868104084ccde3600c00fdf28",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14"
+    },
+    {
+      "kurz": "S.CampG",
+      "gesetzesnummer": "20000849",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "LSB40031107",
+      "hash": "sha256:83f76bedcea49a0f5f1a912b8ed35e0b309b2c31e86fedd08545e2a692f953c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgCampG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "S.CampG",
+      "gesetzesnummer": "20000849",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LSB40031105",
+      "hash": "sha256:bef43549ba6d98b98173e56fc97753778708d179d9268d2ba373f4f625c9f528",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "historisch": [
+        "LSB40014890",
+        "LSB40026101"
+      ],
+      "dateien": [
+        "AustrianLawLean/SbgCampG/Strafen.lean"
+      ]
     },
     {
       "kurz": "S.CampG",
@@ -98,7 +150,8 @@
       "nummer": "16",
       "dokumentnummer": "LSB40031106",
       "dateien": [
-        "AustrianLawLean/SbgCampG/Begriff.lean"
+        "AustrianLawLean/SbgCampG/Begriff.lean",
+        "AustrianLawLean/SbgCampG/Verfahren.lean"
       ],
       "hash": "sha256:c94e79cea9f919bdf9a261fc664d373c85c28ccee9bab905c8c10822ea85e769",
       "hash_art": "norm-text-v1",

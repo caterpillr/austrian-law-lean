@@ -1,5 +1,6 @@
 import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.IO.Verwertungsgeschaefte
+import AustrianLawLean.IO.FristenFruehjahr2020
 
 /-!
 # Verwertung über das Gericht, Freigabe und Verkauf von Pfandsachen (§§ 119, 120, 120a IO)
@@ -48,6 +49,8 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 119 5/92, § 120 6/36
 
 * §§ 119, 120 und 120a galten der Sache nach schon in der KO; für Verfahren ab 1. Juli 2010 gilt die IO (§ 273 Abs 1, `NOR40118062`). § 119 Abs 2 verweist seit 1. Juli 2021 auf die neu nummerierte Exekutionsordnung. Die Funktionen kennen diese Stichtage nicht.
 
+**Frühjahr 2020:** Die 14 Tage für den Widerspruch rechnen über `IO.FristenFruehjahr2020.tagesfristEnde`: In Insolvenzverfahren gilt die Unterbrechung des § 1 1. COVID-19-JuBG nicht; eine davon erfasste Frist läuft ab der Kundmachung des 2. COVID-19-JuBG am 4. April 2020 neu (§ 7 Abs 1 2. COVID-19-JuBG, `NOR40222511`).
+
 ## Nicht modelliert
 
 * Die Sperre nach § 11 Abs 2 und 3 (`IO.Absonderung`): Gefährdet die Verwertung des Pfandes die Fortführung des Unternehmens, kann der Pfandgläubiger bis zu sechs Monate warten müssen. § 120a ist also nicht der einzige Aufschub.
@@ -64,7 +67,7 @@ open AustrianLawLean.Grundlagen.Fristende (argKalender)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.IO.Glaeubigerausschuss (ausschussOderGericht)
-open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
+open AustrianLawLean.IO.FristenFruehjahr2020 (tagesfristEnde)
 open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
