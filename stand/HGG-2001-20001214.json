@@ -305,7 +305,8 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/HGG/Besoldung.lean",
-        "AustrianLawLean/HGG/Einkommen.lean"
+        "AustrianLawLean/HGG/Einkommen.lean",
+        "AustrianLawLean/HGG/Gesundheit.lean"
       ]
     },
     {
@@ -476,6 +477,227 @@
       "dateien": [
         "AustrianLawLean/HGG/Verjaehrung.lean"
       ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "NOR40262488",
+      "hash": "sha256:a44c01c6976c6d347a9a60892354bf4fccb470b7add66bf799d62f3a86ede91c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HGG/Sachleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40047502",
+      "hash": "sha256:19e7dbe0518bd0c678d476ac83d3f62b810b538db04693df2eb63a66970a5999",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HGG/Sachleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40218280",
+      "hash": "sha256:fbb29ba31b34793eb53dd66c71d8d9c7c53dd2fd73ea6649e16698bbf6c40168",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HGG/Sachleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40218281",
+      "hash": "sha256:25787e2ebfcf0dcbab753e95f892e1212c91ad48402f71ff65ca442c7723a7c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HGG/Sachleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40218282",
+      "hash": "sha256:76282a66bb4a82aa5b12978dad0ffbbc2c6a9a811e7ba65411c64b2d2ad62be0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HGG/Sachleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40218283",
+      "hash": "sha256:ee21c52c431c05be09be2e9b2eb322a847ffe6b86f0b740a104b1964c63140d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HGG/Sachleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40096125",
+      "hash": "sha256:0d676c2f6f8f6bed5f6b0a359693616abc6b4fc76ecef606a1e005645a304a05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HGG/Sachleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40218285",
+      "hash": "sha256:f04dff49b489104c36ce44ba53d5aa9ebf221be4b6e560389de56dd8b8825c8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HGG/Gesundheit.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40214953",
+      "hash": "sha256:e176ef9e68b359a726d978c8c4c4dbc8b666c945df57a89ba4c9ab7d0c1cec18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HGG/Gesundheit.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40017188",
+      "hash": "sha256:bdfaef7b9ffbb538baa13ebcd46d3503119dbd9743ed9229cc8b541269a31bcd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HGG/Gesundheit.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40218286",
+      "hash": "sha256:374acbc380f5ee3c099c79b4d307340e8cad3858d732234eb693bdac02a22f9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HGG/Gesundheit.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40155505",
+      "hash": "sha256:b9e3080bb0771d9940692b930fabc9944174669f90558050caf57914688e2bca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HGG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40218288",
+      "hash": "sha256:75f833c28dc17379dce2045be167f019ae8f344bbe00a5961a32d183d86330c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HGG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "49b",
+      "dokumentnummer": "NOR40235227",
+      "hash": "sha256:2e0995837c20e8a4e1ccd01e68736c466d0ee85ebbf9ba4ab44b632c730a4fbf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HGG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40155511",
+      "hash": "sha256:559116f0108e4ae054cf7c53b868f1baa39d6c468071011557a09098d56b704f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HGG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40218294",
+      "hash": "sha256:9b0553def2fdc1f49e6ec059bd2dc36f6561f3bc41cab42acc2ada404c573ecf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HGG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40235228",
+      "hash": "sha256:08fe9982b1dcfcac4abfc9f667fd945972a66cd606c454a98e4c7db34719ef76",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HGG/Pflichten.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -541,6 +763,14 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/HGG/Verjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HGG 2001 §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/HGG/Sachleistungen.lean"
       ]
     }
   ]

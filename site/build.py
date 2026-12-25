@@ -1853,6 +1853,7 @@ FRAGEN_GRUPPE = {
     "Baurecht": 3,  # AustrianLawLean/Fragen/Baurecht.lean
     "Rechtsanwaltstarif": 7,  # AustrianLawLean/Fragen/Rechtsanwaltstarif.lean
     "Heeresgebuehren": 7,  # AustrianLawLean/Fragen/Heeresgebuehren.lean
+    "HeeresgebuehrenLeistungen": 7,  # AustrianLawLean/Fragen/HeeresgebuehrenLeistungen.lean
     "BeitragsgrundlageAllaussagen": 2,  # AustrianLawLean/Fragen/BeitragsgrundlageAllaussagen.lean
     "Hinterbliebenenrenten": 2,  # AustrianLawLean/Fragen/Hinterbliebenenrenten.lean
     "NotarAmt": 7,  # AustrianLawLean/Fragen/NotarAmt.lean

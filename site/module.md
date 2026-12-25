@@ -2108,6 +2108,9 @@
 | [`HGG/Einkommen.lean`](AustrianLawLean/HGG/Einkommen.lean) | §§ 26 bis 28, 30 Abs 4 und 5, 38, 61 Abs 10 HGG 2001 | `ohne_erklaerung_unterschied`, `kuerzen_nie_ueber_grenze`, `zweiter_hoechstens_eigener` |
 | [`HGG/Entschaedigung.lean`](AustrianLawLean/HGG/Entschaedigung.lean) | §§ 36, 37, 39 bis 43 HGG 2001 | `zusatz_hoechstens`, `gemischt_lesarten_beispiel`, `entschaedigung_antragsfristen` |
 | [`HGG/Familienunterhalt.lean`](AustrianLawLean/HGG/Familienunterhalt.lean) | §§ 23 bis 26, 29 bis 32, 35, 54 HGG 2001, VwGH Ra 2020/11/0191, 2012/11/0150 | `verspaetet_nach_antrag`, `viertes_kind_bringt_nichts`, `mehr_im_haushalt_nie_weniger`, `mehrkosten_lesarten`, `wkb_und_familienunterhalt`, `anspruch_offen_gdw` |
+| [`HGG/Gesundheit.lean`](AustrianLawLean/HGG/Gesundheit.lean) | §§ 18 bis 21 und 61 Abs 5 HGG 2001 | `ausbildungsdienst_ab_dem_13_monat`, `zustimmung_hoechstens`, `fortsetzung_nie_verweigern` |
+| [`HGG/Pflichten.lean`](AustrianLawLean/HGG/Pflichten.lean) | §§ 33, 34, 49b, 50, 51 Abs 5, 52 HGG 2001 | `wohnkosten_ohne_aussage`, `vorsorgebeitrag_monoton`, `verspaetete_kenntnis_monatserster` |
+| [`HGG/Sachleistungen.lean`](AustrianLawLean/HGG/Sachleistungen.lean) | §§ 8a, 10, 12 bis 15, 17 HGG 2001, VwGH Ra 2020/10/0055 | `netzkarte_laesst_zwei`, `pflege_nur_erstmals`, `verteidigung_hoechstens` |
 | [`HGG/Verjaehrung.lean`](AustrianLawLean/HGG/Verjaehrung.lean) | §§ 55, 56, 56a HGG 2001 | `rueckforderung_vor_2019`, `verjaehrung_grenzen`, `haerte_hoechstens_ausmass` |
 | [`HOG/Anspruch.lean`](AustrianLawLean/HOG/Anspruch.lean) | § 1 HOG, OGH RS0143764, RS0133504, RS0133915 | `anspruchDemGrunde`, `nachweis_genuegt_ohne_entschaedigung`, `zeitraum_grenzen` |
 | [`HOG/Rente.lean`](AustrianLawLean/HOG/Rente.lean) | § 2 und § 5 Abs 6 HOG | `rund_grenze`, `rente_mono_faktor`, `ruht_nicht_bei_hausarrest` |
