@@ -30,7 +30,7 @@ Die Erklärung für Unionsbürger (§ 38 Abs 3), Ausschluss und Verurteilungsfol
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 17, 38 GWO Graz, § 21 Statut (Gemeindewahl Graz) | `graz_buergermeister_vom_gemeinderat`, `eu_buerger_waehlen`
+-- Modultabelle: §§ 1, 17, 38 GWO Graz, § 21 Statut (Gemeindewahl Graz) | `graz_buergermeister_vom_gemeinderat`, `graz_eu_buerger_waehlen`
 
 namespace AustrianLawLean.GrazGWO.Wahlrecht
 
@@ -54,12 +54,12 @@ def buergermeisterWahl : Wahlorgan := .gemeinderat
 /-! ## Sätze -/
 
 /-- **Satz (ohne Hauptwohnsitz):** Ein weiterer Wohnsitz reicht weder zum Wählen noch zum Gewähltwerden. -/
-theorem weiterer_wohnsitz_reicht_nicht (w : Waehler) (h : w.hauptwohnsitz = false) :
+theorem graz_weiterer_wohnsitz_reicht_nicht (w : Waehler) (h : w.hauptwohnsitz = false) :
     wahlberechtigt w = false ∧ waehlbar w = false := by
   simp [wahlberechtigt, waehlbar, h]
 
 /-- **Satz (Unionsbürger):** Wie Österreicher, Drittstaatsangehörige nicht. -/
-theorem eu_buerger_waehlen :
+theorem graz_eu_buerger_waehlen :
     wahlberechtigt (Waehler.mitHauptwohnsitz 30 .euMitgliedstaat) = true ∧
       waehlbar (Waehler.mitHauptwohnsitz 30 .euMitgliedstaat) = true ∧
       wahlberechtigt (Waehler.mitHauptwohnsitz 30 .andere) = false := by

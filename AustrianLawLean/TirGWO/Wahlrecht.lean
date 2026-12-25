@@ -22,7 +22,7 @@ Am 25. Dezember 2026 im RIS beim VfGH, VwGH und bei den Landesverwaltungsgericht
 ## Befunde
 
 * **Kurzer, nur vorübergehender Aufenthalt (`tir_kurz_voruebergehend_nicht`):** Trotz Hauptwohnsitz kein Wahlrecht, in Tirol und in Innsbruck.
-* **Unionsbürger ohne österreichische Staatsbürgerschaft wählen mit (`eu_buerger_waehlen`).**
+* **Unionsbürger ohne österreichische Staatsbürgerschaft wählen mit (`tir_eu_buerger_waehlen`).**
 
 ## Nicht modelliert
 
@@ -65,12 +65,12 @@ def buergermeisterWahl : Wahlorgan := .volk
 /-! ## Sätze -/
 
 /-- **Satz (ohne Hauptwohnsitz):** Ein weiterer Wohnsitz reicht weder zum Wählen noch zum Gewähltwerden. -/
-theorem weiterer_wohnsitz_reicht_nicht (w : Waehler) (h : w.hauptwohnsitz = false) :
+theorem tir_weiterer_wohnsitz_reicht_nicht (w : Waehler) (h : w.hauptwohnsitz = false) :
     wahlberechtigt w = false ∧ waehlbar w = false := by
   simp [wahlberechtigt, waehlbar, h]
 
 /-- **Satz (Unionsbürger):** Wie Österreicher, Drittstaatsangehörige nicht. -/
-theorem eu_buerger_waehlen :
+theorem tir_eu_buerger_waehlen :
     wahlberechtigt (Waehler.mitHauptwohnsitz 30 .euMitgliedstaat) = true ∧
       waehlbar (Waehler.mitHauptwohnsitz 30 .euMitgliedstaat) = true ∧
       wahlberechtigt (Waehler.mitHauptwohnsitz 30 .andere) = false := by

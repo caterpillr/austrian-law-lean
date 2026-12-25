@@ -20,7 +20,7 @@ Am 25. Dezember 2026 im RIS beim VfGH, VwGH und bei den Landesverwaltungsgericht
 
 ## Befunde
 
-* **Kein Wahlrecht aus dem Ausland (`ohne_hauptwohnsitz_nichts`):** Das Gesetz verlangt den Hauptwohnsitz im Land.
+* **Kein Wahlrecht aus dem Ausland (`ooe_lt_ohne_hauptwohnsitz_nichts`):** Das Gesetz verlangt den Hauptwohnsitz im Land.
 
 ## Nicht modelliert
 
@@ -29,7 +29,7 @@ Wahlausschreibung, Wählerverzeichnis, Ausschluss und Verurteilungsfolgen (Einga
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 20, 27 Oö. LWO (Wahlrecht, Stichtag) | `ohne_hauptwohnsitz_nichts`
+-- Modultabelle: §§ 1, 20, 27 Oö. LWO (Wahlrecht, Stichtag) | `ooe_lt_ohne_hauptwohnsitz_nichts`
 
 namespace AustrianLawLean.OoeLTWO.Wahlrecht
 
@@ -50,7 +50,7 @@ def waehlbar (w : Waehler) : Bool :=
 /-! ## Sätze -/
 
 /-- **Satz (ohne Hauptwohnsitz im Land, § 20 Abs 1 Z 2):** Weder wahlberechtigt noch wählbar. -/
-theorem ohne_hauptwohnsitz_nichts (w : Waehler) (h : w.hauptwohnsitz = false) :
+theorem ooe_lt_ohne_hauptwohnsitz_nichts (w : Waehler) (h : w.hauptwohnsitz = false) :
     wahlberechtigt w = false ∧ waehlbar w = false := by
   simp [wahlberechtigt, waehlbar, h]
 

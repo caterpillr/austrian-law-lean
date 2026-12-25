@@ -30,7 +30,7 @@ Ausschluss und Verurteilungsfolgen (§§ 18, 39 Abs 1 und 3; Eingabe `ausgeschlo
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 17, 39 K-GBWO, §§ 19, 23 K-AGO (Gemeindewahl Kärnten) | `ktn_buergermeister_vom_volk`, `eu_buerger_waehlen`
+-- Modultabelle: §§ 17, 39 K-GBWO, §§ 19, 23 K-AGO (Gemeindewahl Kärnten) | `ktn_buergermeister_vom_volk`, `ktn_eu_buerger_waehlen`
 
 namespace AustrianLawLean.KtnGBWO.Wahlrecht
 
@@ -54,12 +54,12 @@ def buergermeisterWahl : Wahlorgan := .volk
 /-! ## Sätze -/
 
 /-- **Satz (ohne Hauptwohnsitz):** Ein weiterer Wohnsitz reicht weder zum Wählen noch zum Gewähltwerden. -/
-theorem weiterer_wohnsitz_reicht_nicht (w : Waehler) (h : w.hauptwohnsitz = false) :
+theorem ktn_weiterer_wohnsitz_reicht_nicht (w : Waehler) (h : w.hauptwohnsitz = false) :
     wahlberechtigt w = false ∧ waehlbar w = false := by
   simp [wahlberechtigt, waehlbar, h]
 
 /-- **Satz (Unionsbürger):** Wie Österreicher, Drittstaatsangehörige nicht. -/
-theorem eu_buerger_waehlen :
+theorem ktn_eu_buerger_waehlen :
     wahlberechtigt (Waehler.mitHauptwohnsitz 30 .euMitgliedstaat) = true ∧
       waehlbar (Waehler.mitHauptwohnsitz 30 .euMitgliedstaat) = true ∧
       wahlberechtigt (Waehler.mitHauptwohnsitz 30 .andere) = false := by

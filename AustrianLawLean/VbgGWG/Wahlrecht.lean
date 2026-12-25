@@ -31,7 +31,7 @@ Wählbarkeit zum Bürgermeister (§ 9 Abs 3), Ausnahmen der direkten Bürgermeis
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 7, 8, 9 GWG, § 35 Gemeindegesetz (Gemeindewahl Vorarlberg) | `vbg_kurz_voruebergehend_nicht`, `eu_buerger_waehlen`
+-- Modultabelle: §§ 2, 7, 8, 9 GWG, § 35 Gemeindegesetz (Gemeindewahl Vorarlberg) | `vbg_kurz_voruebergehend_nicht`, `vbg_eu_buerger_waehlen`
 
 namespace AustrianLawLean.VbgGWG.Wahlrecht
 
@@ -55,12 +55,12 @@ def buergermeisterWahl : Wahlorgan := .volk
 /-! ## Sätze -/
 
 /-- **Satz (ohne Hauptwohnsitz):** Ein weiterer Wohnsitz reicht weder zum Wählen noch zum Gewähltwerden. -/
-theorem weiterer_wohnsitz_reicht_nicht (w : Waehler) (h : w.hauptwohnsitz = false) :
+theorem vbg_weiterer_wohnsitz_reicht_nicht (w : Waehler) (h : w.hauptwohnsitz = false) :
     wahlberechtigt w = false ∧ waehlbar w = false := by
   simp [wahlberechtigt, waehlbar, h]
 
 /-- **Satz (Unionsbürger):** Wie Österreicher, Drittstaatsangehörige nicht. -/
-theorem eu_buerger_waehlen :
+theorem vbg_eu_buerger_waehlen :
     wahlberechtigt (Waehler.mitHauptwohnsitz 30 .euMitgliedstaat) = true ∧
       waehlbar (Waehler.mitHauptwohnsitz 30 .euMitgliedstaat) = true ∧
       wahlberechtigt (Waehler.mitHauptwohnsitz 30 .andere) = false := by

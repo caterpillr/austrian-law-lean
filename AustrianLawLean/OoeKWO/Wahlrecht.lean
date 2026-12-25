@@ -30,7 +30,7 @@ Ausnahmen der Bürgermeisterwahl (§ 2 Abs 3), Ausschluss und Verurteilungsfolge
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 2, 17, 24 Oö. KWO (Gemeindewahl OÖ) | `ooe_sechs_jahre`, `eu_buerger_waehlen`
+-- Modultabelle: §§ 1, 2, 17, 24 Oö. KWO (Gemeindewahl OÖ) | `ooe_sechs_jahre`, `ooe_eu_buerger_waehlen`
 
 namespace AustrianLawLean.OoeKWO.Wahlrecht
 
@@ -54,12 +54,12 @@ def buergermeisterWahl : Wahlorgan := .volk
 /-! ## Sätze -/
 
 /-- **Satz (ohne Hauptwohnsitz):** Ein weiterer Wohnsitz reicht weder zum Wählen noch zum Gewähltwerden. -/
-theorem weiterer_wohnsitz_reicht_nicht (w : Waehler) (h : w.hauptwohnsitz = false) :
+theorem ooe_weiterer_wohnsitz_reicht_nicht (w : Waehler) (h : w.hauptwohnsitz = false) :
     wahlberechtigt w = false ∧ waehlbar w = false := by
   simp [wahlberechtigt, waehlbar, h]
 
 /-- **Satz (Unionsbürger):** Wie Österreicher, Drittstaatsangehörige nicht. -/
-theorem eu_buerger_waehlen :
+theorem ooe_eu_buerger_waehlen :
     wahlberechtigt (Waehler.mitHauptwohnsitz 30 .euMitgliedstaat) = true ∧
       waehlbar (Waehler.mitHauptwohnsitz 30 .euMitgliedstaat) = true ∧
       wahlberechtigt (Waehler.mitHauptwohnsitz 30 .andere) = false := by

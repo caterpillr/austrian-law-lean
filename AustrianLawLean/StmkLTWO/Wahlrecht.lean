@@ -20,7 +20,7 @@ Am 25. Dezember 2026 im RIS beim VfGH, VwGH und bei den Landesverwaltungsgericht
 
 ## Befunde
 
-* **Landesbürger heißt Hauptwohnsitz (`ohne_hauptwohnsitz_nichts`):** Wer keinen Hauptwohnsitz in der Steiermark hat, ist kein Landesbürger.
+* **Landesbürger heißt Hauptwohnsitz (`stmk_lt_ohne_hauptwohnsitz_nichts`):** Wer keinen Hauptwohnsitz in der Steiermark hat, ist kein Landesbürger.
 
 ## Nicht modelliert
 
@@ -29,7 +29,7 @@ Wählerverzeichnis, Ausschluss und Verurteilungsfolgen (§§ 21, 37 Abs 2 bis 4;
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 20, 37 LTWO Steiermark, Art 3 L-VG (Wahlrecht) | `ohne_hauptwohnsitz_nichts`
+-- Modultabelle: §§ 20, 37 LTWO Steiermark, Art 3 L-VG (Wahlrecht) | `stmk_lt_ohne_hauptwohnsitz_nichts`
 
 namespace AustrianLawLean.StmkLTWO.Wahlrecht
 
@@ -51,7 +51,7 @@ def waehlbar (w : Waehler) : Bool :=
 /-! ## Sätze -/
 
 /-- **Satz (Landesbürger, § 20 Abs 1, Art 3 L-VG):** Ohne Hauptwohnsitz im Land weder wahlberechtigt noch wählbar. -/
-theorem ohne_hauptwohnsitz_nichts (w : Waehler) (h : w.hauptwohnsitz = false) :
+theorem stmk_lt_ohne_hauptwohnsitz_nichts (w : Waehler) (h : w.hauptwohnsitz = false) :
     wahlberechtigt w = false ∧ waehlbar w = false := by
   simp [wahlberechtigt, waehlbar, landesbuerger, h]
 
