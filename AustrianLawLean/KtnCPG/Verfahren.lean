@@ -40,7 +40,7 @@ Abgefragt am 25. Dezember 2026 im RIS (Norm ‚CampingplatzG Krnt 1970‘, VwGH,
 
 * VwGH 89/04/0230, ECLI:AT:VWGH:1990:1989040230.X01: »Nicht nur im Falle der (Neu-) Errichtung, sondern auch im Falle einer Änderung
   eines Campingplatzes ist im Sinne des § 6 Krnt CampingplatzG die Zustimmung des Grundstückseigentümers erforderlich.«
-  (`eigentumsnachweisNoetig`)
+  (`ansuchenVollstaendig` verlangt ihn unabhängig vom Vorhaben)
 * VwGH 1178/65, ECLI:AT:VWGH:1967:1965001178.X03 (zum Gesetz von 1963): »Die Widmung des Grundstückes als Campingplatz nach dem
   Flächenwidmungsplan ist Voraussetzung für die Bewilligung des Campingplatzes nach dem Campingplatzgesetz 1963 für Kärnten«. § 8
   nennt die Widmung nicht; das Modell führt sie nicht als Voraussetzung, sagt aber nie, die Bewilligung sei zu erteilen
@@ -50,18 +50,22 @@ Abgefragt am 25. Dezember 2026 im RIS (Norm ‚CampingplatzG Krnt 1970‘, VwGH,
 
 ## Befunde
 
-* **Ein ungeeigneter Standort steht fest, ein geeigneter nie (`bewilligung_nie_ja`):** § 8 sagt „darf nur erteilt werden“; das Modell
+* **Eine Bewilligung wird nie zugesagt (`bewilligung_nie_ja`):** § 8 sagt „darf nur erteilt werden“; das Modell
   antwortet „nein“, wenn der Standort ausscheidet oder Einrichtungen fehlen, sonst „offen“.
 * **Steilhang und Seeufer (`standort_steilhang`, `standort_see`):** Am Steilhang oder an seinem Fuß scheidet das Grundstück aus, auch
   wenn alles andere passt; am See braucht es eine Badegelegenheit.
 * **Die Fertigstellungsfrist kann am freien Tag enden (`frist_feiertag`):** Bei Rechtskraft am 26. Oktober 2023 ist der rechnerisch
   letzte Tag der Nationalfeiertag 2025, ein Sonntag; ob eine Anzeige am 27. Oktober genügt, lässt das Modell offen.
-* **Betrieb ohne Anzeige (`betrieb_haengt_nicht_an_anzeige`):** § 11 Abs 1 knüpft die Aufnahme des Betriebs an die Fertigstellung,
-  nicht an Anzeige oder Überprüfung; die unterlassene Anzeige ist nach § 15 Abs 1 lit d strafbar (`KtnCPG.Strafen`).
+* **Betrieb ohne Anzeige nur, solange die Bewilligung wirkt (`betrieb_haengt_nicht_an_anzeige`, `betrieb_nach_fristablauf`):**
+  § 11 Abs 1 knüpft die Aufnahme des Betriebs an die Fertigstellung, nicht an die Überprüfung. Wird die Fertigstellung aber nicht binnen
+  der Frist des § 10 angezeigt, wird die Bewilligung unwirksam. Die nicht unverzügliche Anzeige ist außerdem nach § 15 Abs 1 lit d
+  strafbar (`KtnCPG.Strafen`).
 
 **Annahmen (Lesarten):** (1) Die Jahresfristen des § 10 enden am gleichen Tag (`Datum.plusJahre`); ob ein Ende am freien Tag
 verschoben wird, ist offen (zwischen rechnerischem Tag und dem spätesten Tag nach § 33 Abs 2 AVG oder Art 5 EuFrÜb). (2) Eine
-Verlängerung nach Ablauf der Frist: Der Text sagt nichts, das Modell antwortet „offen“.
+Verlängerung nach Ablauf der Frist: Der Text sagt nichts, das Modell antwortet „offen“. (3) Bei Rechtskraft an einem 29. Februar
+rechnet das Ende einer verlängerten Frist entweder von der Rechtskraft oder vom Ende der ersten Frist (28. Februar) weiter; dazwischen
+ist das Ergebnis offen.
 
 ## Nicht modelliert
 
@@ -70,7 +74,7 @@ der fehlenden Punkte geführt (§ 9 Abs 3: Bepflanzungsauflage, Ermessen); Art I
 für am 15. Jänner 1970 bestehende Plätze); § 16 (eigener Wirkungsbereich der Gemeinde bei § 7 Abs 1).
 -/
 
--- Modultabelle: §§ 2, 3, 6 bis 11 K-CPG, VwGH 89/04/0230 | `standort_steilhang`, `bewilligung_nie_ja`, `frist_feiertag`, `verlaengerung_dritte`, `betrieb_haengt_nicht_an_anzeige`
+-- Modultabelle: §§ 2, 3, 6 bis 11 K-CPG, VwGH 89/04/0230 | `standort_steilhang`, `bewilligung_nie_ja`, `frist_feiertag`, `verlaengerung_dritte`, `betrieb_nach_fristablauf`
 
 namespace AustrianLawLean.KtnCPG.Verfahren
 
@@ -167,12 +171,8 @@ structure Ansuchen where
   /-- Zustimmung des Eigentümers ist nachgewiesen. -/
   zustimmung : Bool
 
-/-- § 6 (VwGH 89/04/0230): Der Nachweis von Eigentum oder Zustimmung ist auch bei einer Änderung nötig. -/
-def eigentumsnachweisNoetig : Vorhaben → Bool
-  | .errichtung => true
-  | .aenderung => true
-
-/-- § 6: Ist das Ansuchen vollständig belegt? -/
+/-- § 6: Ist das Ansuchen vollständig belegt? Nach VwGH 89/04/0230 ist die Zustimmung des Eigentümers auch bei einer Änderung nötig;
+    die Funktion unterscheidet darum nicht nach dem Vorhaben. -/
 def ansuchenVollstaendig (a : Ansuchen) : Bool :=
   (a.lageplanMassstab == 500) && decide (2 ≤ a.ausfertigungen) && a.grenzenUndEinrichtungen &&
     (if a.eigentuemer then a.eigentumsnachweis else a.zustimmung)
@@ -260,7 +260,8 @@ def anzeigeInFrist (rechtskraft anzeige : Datum) (verlaengerungen : Nat) : Wertu
   match rechnerischesEnde rechtskraft verlaengerungen with
   | none => .offen
   | some e =>
-    (Ende.aus e.toTag
+    let frueh := Datum.plusJahre (Datum.plusJahre rechtskraft 2) (2 * verlaengerungen)
+    (Ende.aus frueh.toTag
       (Nat.max (Regel.ende .avg33 (argKalender .offen) e.toTag).spaet
         (Regel.ende .art5 (argKalender .offen) e.toTag).spaet)).rechtzeitig anzeige.toTag
 
@@ -276,6 +277,11 @@ theorem frist_grenze :
 theorem frist_feiertag :
     anzeigeInFrist ⟨2023, 10, 26⟩ ⟨2025, 10, 26⟩ 0 = .ja ∧ anzeigeInFrist ⟨2023, 10, 26⟩ ⟨2025, 10, 27⟩ 0 = .offen ∧
       anzeigeInFrist ⟨2023, 10, 26⟩ ⟨2025, 10, 28⟩ 0 = .nein := by
+  decide +kernel
+
+/-- Ein 29. Februar: verlängert wird von der Rechtskraft (29. 2. 2028) oder vom Ende der ersten Frist (28. 2. 2028) aus. -/
+theorem frist_schalttag :
+    anzeigeInFrist ⟨2024, 2, 29⟩ ⟨2028, 2, 28⟩ 1 = .ja ∧ anzeigeInFrist ⟨2024, 2, 29⟩ ⟨2028, 2, 29⟩ 1 = .offen := by
   decide +kernel
 
 /-- § 10 Abs 2: Hat der Inhaber Anspruch auf eine (weitere) Verlängerung um zwei Jahre? „höchstens zwei Mal“, schriftlicher Antrag,
@@ -303,10 +309,10 @@ theorem verlaengerung_beispiele :
 
 /-! ## Fertigstellung, Anzeige, Betrieb (§ 11) -/
 
-/-- § 11 Abs 1: Der Betrieb kann aufgenommen werden, wenn die Errichtung fertiggestellt ist und der Platz Gesetz und Bewilligung
-    entspricht. -/
-def betriebAufnehmbar (fertiggestellt : Bool) (entspricht : Wertung) : Wertung :=
-  (Wertung.ofBool fertiggestellt).und entspricht
+/-- § 11 Abs 1 mit § 10 Abs 1: Der Betrieb kann aufgenommen werden, wenn die Errichtung fertiggestellt ist, der Platz Gesetz und
+    Bewilligung entspricht und die Bewilligung noch wirkt. -/
+def betriebAufnehmbar (fertiggestellt : Bool) (entspricht wirksam : Wertung) : Wertung :=
+  (Wertung.ofBool fertiggestellt).und (entspricht.und wirksam)
 
 /-- Stand einer Fertigstellung. -/
 structure Fertigstellung where
@@ -314,21 +320,31 @@ structure Fertigstellung where
   fertig : Bool
   /-- Entspricht Gesetz und Bewilligung. -/
   entspricht : Wertung := .offen
+  /-- Die Errichtungsbewilligung ist wirksam (§ 10; ohne Anzeige: `anzeigeInFrist` mit dem heutigen Tag). -/
+  wirksam : Wertung := .offen
   /-- Anzeige an die Bezirksverwaltungsbehörde erstattet (§ 11 Abs 2). -/
   angezeigt : Bool
 
 /-- § 11 Abs 1 angewendet auf den Stand einer Fertigstellung. -/
-def betriebNach (f : Fertigstellung) : Wertung := betriebAufnehmbar f.fertig f.entspricht
+def betriebNach (f : Fertigstellung) : Wertung := betriebAufnehmbar f.fertig f.entspricht f.wirksam
 
-/-- § 11 Abs 1: Ob die Anzeige schon erstattet ist, ändert nichts an der Befugnis zum Betrieb. -/
+/-- § 11 Abs 1: Bei gegebener Wirksamkeit der Bewilligung ändert die Anzeige nichts an der Befugnis zum Betrieb. -/
 theorem betrieb_haengt_nicht_an_anzeige (f : Fertigstellung) (b : Bool) :
     betriebNach { f with angezeigt := b } = betriebNach f := rfl
 
 theorem betrieb_beispiele :
-    betriebNach { fertig := true, entspricht := .ja, angezeigt := false } = .ja ∧
-      betriebNach { fertig := false, entspricht := .ja, angezeigt := true } = .nein ∧
-      betriebNach { fertig := true, angezeigt := true } = .offen := by
+    betriebNach { fertig := true, entspricht := .ja, wirksam := .ja, angezeigt := false } = .ja ∧
+      betriebNach { fertig := false, entspricht := .ja, wirksam := .ja, angezeigt := true } = .nein ∧
+      betriebNach { fertig := true, wirksam := .ja, angezeigt := true } = .offen ∧
+      betriebNach { fertig := true, entspricht := .ja, angezeigt := true } = .offen := by
   decide
+
+/-- Rechtskraft 4. März 2020, nie angezeigt: Am 1. Juli 2026 wirkt die Bewilligung nicht mehr, und der Betrieb darf nicht
+    aufgenommen werden. -/
+theorem betrieb_nach_fristablauf :
+    betriebNach { fertig := true, entspricht := .ja, wirksam := anzeigeInFrist ⟨2020, 3, 4⟩ ⟨2026, 7, 1⟩ 0,
+                  angezeigt := false } = .nein := by
+  decide +kernel
 
 /-- Was mit einem am 1. Oktober 2011 anhängigen Verfahren nach § 11 alter Fassung geschieht (Art II Abs 2 und 3 LGBl Nr 77/2011). -/
 inductive Altverfahren where

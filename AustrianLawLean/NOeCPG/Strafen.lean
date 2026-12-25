@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.VStG.Verjaehrung
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # NÖ Campingplatzgesetz 1999: Instandhaltung, Beseitigungsauftrag, Verwaltungsübertretungen, Altbestand (§§ 10, 11, 12 Abs 1 NÖ CPG)
@@ -18,6 +19,9 @@ Zitate:
   zugleich für den Fall ihrer Uneinbringlichkeit mit einer Ersatzfreiheitsstrafe bis zu 2 Wochen zu bestrafen.“
 * **§ 12 Abs 1:** „sind innerhalb von 10 Jahren nach Inkrafttreten dieses Gesetzes an diese Bestimmungen anzupassen.“
 * **§ 12 Abs 2:** „Wird der Verpflichtung nach Abs. 1 nicht entsprochen, gilt § 10 sinngemäß.“
+
+* **§ 20 VStG (`NOR12063103`):** „Überwiegen die Milderungsgründe die Erschwerungsgründe beträchtlich oder ist der Beschuldigte ein
+  Jugendlicher, so kann die Mindeststrafe bis zur Hälfte unterschritten werden.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -38,12 +42,15 @@ Keine Entscheidung zu §§ 10 bis 12 NÖ CPG gefunden. Abgefragt am 25. Dezember
   sind Alternativen.
 * **Nach der Betriebseinstellung ein Jahr (`einstellung_jahr`):** Erst wenn der Betreiber die Herstellung nicht innerhalb eines Jahres
   ausführt, ist sie anzuordnen.
-* **Mindeststrafe 220 Euro (`strafrahmen_grenzen`):** Anders als in Kärnten gibt es eine Untergrenze und eine Ersatzfreiheitsstrafe.
+* **Mindeststrafe 220 Euro, ausnahmsweise 110 (`strafrahmen_grenzen`):** Anders als § 15 K-CPG nennt § 11 eine Untergrenze; sie
+  kann nach § 20 VStG bis zur Hälfte unterschritten werden.
 * **Verjährung nach einem Jahr ohne Verfolgungshandlung (`verjaehrung_beispiele`).**
 
 **Annahmen (Lesarten):** (1) Ein Jahr nach der Einstellung endet am gleichen Tag (`Datum.plusJahre`); am Tag selbst läuft die Frist noch.
 (2) Die Entscheidung, ob ein Platz unzulässig ist, ist eine Wertung. (3) Der Betrieb ohne Feststellung ist ein fortgesetztes Verhalten;
-die Verjährung beginnt mit seinem Ende (Eingabe `beendet`).
+die Verjährung beginnt mit seinem Ende (Eingabe `beendet`). (4) Ob das Ende einer Jahres- oder Zehnjahresfrist an einem freien Tag
+auf den nächsten Werktag rückt, ist offen (§ 33 Abs 2 AVG oder Art 5 EuFrÜb). (5) Ob § 11 Abs 1 Z 2 einen Altbestand ohne
+Feststellung nach § 4 erfasst, sagt der Text nicht: offen.
 
 ## Nicht modelliert
 
@@ -57,7 +64,14 @@ namespace AustrianLawLean.NOeCPG.Strafen
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (argKalender)
+open AustrianLawLean.Grundlagen.Fristende (argKalender Ende Regel)
+
+/-- Ist die Frist mit dem rechnerisch letzten Tag `ende` am Tag `stichtag` sicher vorbei? An den Tagen, bis zu denen § 33 Abs 2 AVG
+    oder Art 5 EuFrÜb das Ende verschieben könnten, `offen`. -/
+def fristVorbei (ende stichtag : Datum) : Wertung :=
+  ((Ende.aus ende.toTag
+    (Nat.max (Regel.ende .avg33 (argKalender .offen) ende.toTag).spaet
+      (Regel.ende .art5 (argKalender .offen) ende.toTag).spaet)).rechtzeitig stichtag.toTag).nicht
 
 /-! ## Instandhaltung und Auftrag (§ 10 Abs 1 und 2) -/
 
@@ -102,12 +116,13 @@ theorem z1_faelle :
 
 /-- § 10 Abs 3 Z 2: Ist nach dauernder Einstellung des Betriebs die Herstellung anzuordnen? Erst nach Ablauf eines Jahres ab der
     Einstellung, wenn der Betreiber sie nicht ausgeführt hat. -/
-def beseitigungZ2 (einstellung stichtag : Datum) (hergestellt : Bool) : Bool :=
-  !hergestellt && Datum.lt (Datum.plusJahre einstellung 1) stichtag
+def beseitigungZ2 (einstellung stichtag : Datum) (hergestellt : Bool) : Wertung :=
+  (Wertung.ofBool (!hergestellt)).und (fristVorbei (Datum.plusJahre einstellung 1) stichtag)
 
 theorem einstellung_jahr :
-    beseitigungZ2 ⟨2026, 3, 4⟩ ⟨2027, 3, 4⟩ false = false ∧ beseitigungZ2 ⟨2026, 3, 4⟩ ⟨2027, 3, 5⟩ false = true ∧
-      beseitigungZ2 ⟨2026, 3, 4⟩ ⟨2028, 1, 1⟩ true = false := by
+    beseitigungZ2 ⟨2026, 3, 4⟩ ⟨2027, 3, 4⟩ false = .nein ∧ beseitigungZ2 ⟨2026, 3, 4⟩ ⟨2027, 3, 5⟩ false = .ja ∧
+      beseitigungZ2 ⟨2026, 3, 4⟩ ⟨2028, 1, 1⟩ true = .nein ∧ beseitigungZ2 ⟨2026, 3, 6⟩ ⟨2027, 3, 7⟩ false = .offen ∧
+      beseitigungZ2 ⟨2026, 3, 6⟩ ⟨2027, 3, 9⟩ false = .ja := by
   decide +kernel
 
 /-! ## Verwaltungsübertretungen (§ 11) -/
@@ -116,8 +131,8 @@ theorem einstellung_jahr :
 inductive Tat where
   /-- Z 1: ohne Anzeige oder trotz Untersagung errichtet oder erweitert (§ 3) -/
   | errichtetOhneAnzeige (angezeigt untersagt : Bool)
-  /-- Z 2: vor Feststellung nach § 4 betrieben -/
-  | betriebVorFeststellung
+  /-- Z 2: vor Feststellung nach § 4 betrieben (`altbestand`: aus der Zeit vor dem Gesetz, ohne je eine solche Feststellung) -/
+  | betriebVorFeststellung (altbestand : Bool)
   /-- Z 3: Auftrag nach § 10 Abs 2 oder 3 nicht befolgt -/
   | auftragNichtBefolgt
   /-- Z 4: Zutritt nicht ermöglicht oder Auskunft nicht erteilt (§ 10 Abs 4) -/
@@ -125,28 +140,32 @@ inductive Tat where
   deriving DecidableEq, Repr
 
 /-- § 11 Abs 1: Ist die Handlung am Tattag strafbar? `none` vor dem 1. Jänner 2015. -/
-def strafbar (tattag : Datum) (t : Tat) : Option Bool :=
+def strafbar (tattag : Datum) (t : Tat) : Option Wertung :=
   if Datum.lt tattag ⟨2015, 1, 1⟩ then none
   else some <| match t with
-    | .errichtetOhneAnzeige a u => !a || u
-    | _ => true
+    | .errichtetOhneAnzeige a u => Wertung.ofBool (!a || u)
+    | .betriebVorFeststellung alt => if alt then .offen else .ja
+    | _ => .ja
 
 theorem tat_faelle :
-    strafbar ⟨2026, 7, 1⟩ (.errichtetOhneAnzeige false false) = some true ∧
-      strafbar ⟨2026, 7, 1⟩ (.errichtetOhneAnzeige true true) = some true ∧
-      strafbar ⟨2026, 7, 1⟩ (.errichtetOhneAnzeige true false) = some false ∧
-      strafbar ⟨2026, 7, 1⟩ .betriebVorFeststellung = some true ∧ strafbar ⟨2026, 7, 1⟩ .auftragNichtBefolgt = some true ∧
-      strafbar ⟨2026, 7, 1⟩ .zutrittOderAuskunftVerweigert = some true ∧ strafbar ⟨2014, 12, 31⟩ .auftragNichtBefolgt = none ∧
-      strafbar ⟨2015, 1, 1⟩ .auftragNichtBefolgt = some true := by
+    strafbar ⟨2026, 7, 1⟩ (.errichtetOhneAnzeige false false) = some .ja ∧
+      strafbar ⟨2026, 7, 1⟩ (.errichtetOhneAnzeige true true) = some .ja ∧
+      strafbar ⟨2026, 7, 1⟩ (.errichtetOhneAnzeige true false) = some .nein ∧
+      strafbar ⟨2026, 7, 1⟩ (.betriebVorFeststellung false) = some .ja ∧
+      strafbar ⟨2026, 7, 1⟩ (.betriebVorFeststellung true) = some .offen ∧
+      strafbar ⟨2026, 7, 1⟩ .auftragNichtBefolgt = some .ja ∧ strafbar ⟨2026, 7, 1⟩ .zutrittOderAuskunftVerweigert = some .ja ∧
+      strafbar ⟨2014, 12, 31⟩ .auftragNichtBefolgt = none ∧ strafbar ⟨2015, 1, 1⟩ .auftragNichtBefolgt = some .ja := by
   decide
 
-/-- § 11 Abs 2: Geldstrafe 220 bis 7.300 Euro, Ersatzfreiheitsstrafe bis zu zwei Wochen (in Tagen). -/
-def strafeZulaessig (euro ersatzTage : Nat) : Bool :=
-  decide (220 ≤ euro) && decide (euro ≤ 7300) && decide (ersatzTage ≤ 14)
+/-- § 11 Abs 2 mit § 20 VStG: Liegt die Strafe im Rahmen? 220 bis 7.300 Euro, Ersatzfreiheitsstrafe bis zu zwei Wochen (in Tagen);
+    bei außerordentlicher Milderung oder Jugendlichen (`milderung`) darf die Geldstrafe bis auf 110 Euro sinken. -/
+def strafeImRahmen (euro ersatzTage : Nat) (milderung : Bool) : Bool :=
+  decide ((if milderung then 110 else 220) ≤ euro) && decide (euro ≤ 7300) && decide (ersatzTage ≤ 14)
 
 theorem strafrahmen_grenzen :
-    strafeZulaessig 220 14 = true ∧ strafeZulaessig 7300 1 = true ∧ strafeZulaessig 219 1 = false ∧
-      strafeZulaessig 7301 1 = false ∧ strafeZulaessig 500 15 = false := by
+    strafeImRahmen 220 14 false = true ∧ strafeImRahmen 7300 1 false = true ∧ strafeImRahmen 219 1 false = false ∧
+      strafeImRahmen 7301 1 false = false ∧ strafeImRahmen 500 15 false = false ∧ strafeImRahmen 110 1 true = true ∧
+      strafeImRahmen 109 1 true = false ∧ strafeImRahmen 7301 1 true = false := by
   decide
 
 /-- § 31 Abs 1 und 2 VStG für eine Tat nach § 11; `none` für Taten vor dem 1. Jänner 2015. -/
@@ -179,14 +198,14 @@ theorem anpassung_faelle :
 def anpassungsfristEnde (inkraft : Datum) : Datum := Datum.plusJahre inkraft 10
 
 /-- § 12 Abs 2: Nach Ablauf der Frist ohne Anpassung gilt § 10 sinngemäß. -/
-def paragraf10Sinngemaess (inkraft stichtag : Datum) (angepasst : Bool) : Bool :=
-  !angepasst && Datum.lt (anpassungsfristEnde inkraft) stichtag
+def paragraf10Sinngemaess (inkraft stichtag : Datum) (angepasst : Bool) : Wertung :=
+  (Wertung.ofBool (!angepasst)).und (fristVorbei (anpassungsfristEnde inkraft) stichtag)
 
 theorem anpassung_frist :
     anpassungsfristEnde ⟨2000, 1, 1⟩ = ⟨2010, 1, 1⟩ ∧
-      paragraf10Sinngemaess ⟨2000, 1, 1⟩ ⟨2010, 1, 1⟩ false = false ∧
-      paragraf10Sinngemaess ⟨2000, 1, 1⟩ ⟨2010, 1, 2⟩ false = true ∧
-      paragraf10Sinngemaess ⟨2000, 1, 1⟩ ⟨2026, 1, 1⟩ true = false := by
+      paragraf10Sinngemaess ⟨2000, 6, 1⟩ ⟨2010, 6, 1⟩ false = .nein ∧
+      paragraf10Sinngemaess ⟨2000, 6, 1⟩ ⟨2010, 6, 2⟩ false = .ja ∧
+      paragraf10Sinngemaess ⟨2000, 6, 1⟩ ⟨2026, 1, 1⟩ true = .nein := by
   decide +kernel
 
 end AustrianLawLean.NOeCPG.Strafen

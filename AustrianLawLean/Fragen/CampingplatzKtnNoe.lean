@@ -18,7 +18,7 @@ open AustrianLawLean.Grundlagen (Datum)
 
 /-- **Frage:** Wir wollen am 1. Juni 2026 mit der Errichtung eines Campingplatzes in Niederösterreich beginnen und zeigen das am
     17. April 2026 an. Reicht das?
-    **Antwort:** Ja. Seit 1. Jänner 2026 sind es mindestens sechs Wochen (§ 3 Abs 1); bis Ende 2025 waren es acht, dann wäre derselbe
+    **Antwort:** Ja, die Frist ist gewahrt (Plan, Beschreibung und weitere Bewilligungen sind damit nicht geprüft). Seit 1. Jänner 2026 sind es mindestens sechs Wochen (§ 3 Abs 1); bis Ende 2025 waren es acht, dann wäre derselbe
     Abstand zu knapp gewesen. -/
 theorem frage_noe_anzeige :
     NOeCPG.Verfahren.anzeigeRechtzeitig ⟨2026, 4, 17⟩ ⟨2026, 6, 1⟩ = .ja ∧
@@ -29,17 +29,18 @@ theorem frage_noe_anzeige :
     Behörde ihre Feststellung getroffen hat?
     **Antwort:** Nein. Wer vor der Feststellung nach § 4 betreibt, begeht eine Verwaltungsübertretung (§ 11 Abs 1 Z 2). -/
 theorem frage_noe_betrieb :
-    NOeCPG.Verfahren.betriebStrafbar { abgeschlossen := true, angezeigt := true, festgestellt := false } = true := by
+    NOeCPG.Verfahren.betriebStrafbar { abgeschlossen := true, angezeigt := true, festgestellt := false } false = .ja := by
   decide
 
-/-- **Frage:** Unser Platz in Kärnten ist fertig und entspricht Gesetz und Bewilligung, angezeigt haben wir die Fertigstellung noch
-    nicht. Dürfen wir aufsperren?
-    **Antwort:** Ja, der Betrieb kann nach § 11 Abs 1 mit der Fertigstellung aufgenommen werden. Die Anzeige ist aber unverzüglich zu
-    erstatten, sonst droht eine Strafe (§ 15 Abs 1 lit d). -/
+/-- **Frage:** Unsere Bewilligung in Kärnten ist seit 4. März 2025 rechtskräftig. Der Platz ist fertig und entspricht Gesetz und
+    Bewilligung, angezeigt haben wir die Fertigstellung noch nicht. Dürfen wir am 1. Juli 2026 aufsperren?
+    **Antwort:** Ja, die Bewilligung wirkt noch, und der Betrieb kann mit der Fertigstellung aufgenommen werden (§ 11 Abs 1). Die
+    Anzeige ist aber unverzüglich zu erstatten, sonst droht eine Strafe (§ 15 Abs 1 lit d), und ohne sie erlischt die Wirkung der
+    Bewilligung nach zwei Jahren (§ 10 Abs 1). -/
 theorem frage_ktn_aufsperren :
-    KtnCPG.Verfahren.betriebNach { fertig := true, entspricht := .ja, angezeigt := false } = .ja ∧
+    KtnCPG.Verfahren.betriebAufnehmbar true .ja (KtnCPG.Verfahren.anzeigeInFrist ⟨2025, 3, 4⟩ ⟨2026, 7, 1⟩ 0) = .ja ∧
       KtnCPG.Strafen.strafbar ⟨2026, 7, 1⟩ .fertigstellungNichtAngezeigt = some true := by
-  decide
+  decide +kernel
 
 /-- **Frage:** Unsere Bewilligung in Kärnten wurde schon zweimal verlängert. Geht eine dritte Verlängerung?
     **Antwort:** Nein, höchstens zwei Verlängerungen um je zwei Jahre (§ 10 Abs 2). -/
@@ -49,7 +50,8 @@ theorem frage_ktn_dritte_verlaengerung :
 
 /-- **Frage:** Ein Stellplatz für Wohnmobile in Kärnten mit Stromanschluss ist für zwölf Personen gedacht. Müssen wir ihn anzeigen?
     **Antwort:** Ja, wenn die Fahrzeuge dort in der Regel nur kurz stehen: mehr als zehn Personen und andere Leistungen neben der
-    Stellfläche (§ 1 Abs 5 und 6). -/
+    Stellfläche (§ 1 Abs 5 und 6). Angenommen ist, dass der Stromanschluss als andere infrastrukturelle Leistung genügt; das sagt der
+    Text nicht ausdrücklich. -/
 theorem frage_ktn_abstellplatz :
     KtnCPG.Betrieb.anzeigepflichtig ⟨2026, 7, 1⟩ KtnCPG.Betrieb.musterFlaeche = some true := by
   decide
