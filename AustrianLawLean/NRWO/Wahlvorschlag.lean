@@ -6,8 +6,8 @@ import AustrianLawLean.Grundlagen.Datum
 # Nationalratswahl: Wählbarkeit und Landeswahlvorschlag (§§ 41 bis 43 und 46 bis 50 NRWO 1992)
 
 Fassung: RIS, geltende Fassungen am 25. Dezember 2026 (Gesetzesnummer 10001199): § 41 (`NOR40254279`), § 42
-(`NOR40250836`), § 43 (`NOR40250837`), § 46 (`NOR40202836`), § 47 (`NOR40148869`), § 48 (`NOR40152575`), § 50
-(`NOR40148872`). Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+(`NOR40250836`), § 43 (`NOR40250837`), § 46 (`NOR40202836`), § 47 (`NOR40148869`), § 48 (`NOR40152575`), § 49
+(`NOR40250838`), § 50 (`NOR40148872`). Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 § 42 Abs 2 NRWO 1992: „(2) Der Landeswahlvorschlag muss von wenigstens drei Mitgliedern des Nationalrates
 unterschrieben oder von Personen, die am Stichtag in einer Gemeinde des Landeswahlkreises in der Wählerevidenz
@@ -28,7 +28,11 @@ Regionalparteiliste durch Nennung eines anderen Bewerbers ergänzen oder die feh
 ## Geltungsbeginn
 
 §§ 42 und 43 gelten in der heutigen Fassung ab 1. Jänner 2024 (§ 129 Abs 14), die §§ 46 bis 50 im Wortlaut seit 2013
-bzw. 2018; die Funktionen mit Wahltag geben vor dem 1. Jänner 2024 `none`. § 41 Abs 1 und 2 in der Fassung
+bzw. 2018; die Funktionen mit Wahltag geben vor dem 1. Jänner 2024 `none` (`erklaerungsfrist` rechnet nur eine Tageszahl und
+kennt keine Geltungsgrenze). Die Voraussetzungen der Wählbarkeit bestimmen sich nach dem Stichtag (§ 1 Abs 2), deshalb ist `am` bei
+`ausschlussWaehlbarkeit` der Stichtag, nicht der Wahltag; das 18. Lebensjahr zählt am Wahltag. Z 3 (§§ 304 bis 307b
+StGB) gilt ab 1. September 2023 (§ 129 Abs 16); dass es dann auch ältere Taten erfasst, ist eine Lesart.
+§ 41 Abs 1 und 2 in der Fassung
 BGBl. I Nr. 41/2016 ist nach § 129 Abs 9 nur auf nach dem 31. Dezember 2016 begangene Taten anzuwenden; für frühere
 Taten gibt `ausschlussWaehlbarkeit` `none` (die frühere Fassung ist nicht modelliert).
 
@@ -53,29 +57,38 @@ Nach § 123 Abs 1 verschieben Sonn- und Feiertage kein Fristende. Die 17-Uhr-Fri
 * **Die Zahl der Unterstützer hängt am Land, nicht an der Zahl der Mandate:** Niederösterreich und Wien brauchen das
   Fünffache von Burgenland und Vorarlberg (`unterstuetzung_stufen`). Drei Abgeordnete ersetzen die Unterstützungen
   überall (`drei_abgeordnete_genuegen`).
-* **Wer wegen einer Doppelkandidatur gestrichen wird (§ 48), darf nach dem Wortlaut des § 47 nicht durch einen
-  Ergänzungsvorschlag ersetzt werden** (`ergaenzung_nicht_nach_doppelkandidatur`): § 47 zählt die Anlässe auf, die
-  Streichung nach § 48 nennt er nicht. Ob das eine Lücke ist oder Absicht, ist offen; das Modell folgt dem Wortlaut.
+* **Ob für jemanden, der wegen einer Doppelkandidatur gestrichen wird (§ 48), ein Ergänzungsvorschlag möglich
+  ist, ist offen** (`ergaenzung_nach_doppelkandidatur_offen`): § 47 zählt die Anlässe
+  auf, die Streichung nach § 48 nennt er nicht.
 
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * § 43 Abs 1 Z 2: „höchstens zwölf oder doppelt so vielen Bewerbern“. Ob die größere oder die kleinere Zahl gilt,
-  sagt der Text nicht; `regionalliste` gibt zwischen beiden `none`.
+  sagt der Text nicht; `regionallisteNachStreichung` gibt über der kleineren Grenze `none`, wenn die beiden verschieden
+  sind.
 
 ## Nicht modelliert
 
 * Die Form der Unterstützungserklärung nach Anlage 4 und die Pflichten der Gemeinde (§ 42 Abs 3 und 4) außer den
   Voraussetzungen der Bestätigung; die Unterschrift des zustellungsbevollmächtigten Vertreters und der Inhalt der
   Listen (§ 43 Abs 1 Z 1 und 3, Abs 2 und 3); § 45.
-* § 44 (unterscheidende Parteibezeichnung), § 49 (Veröffentlichung und Reihung der Parteien), § 106
-  (Bundeswahlvorschlag).
-* § 41 Abs 2 Satz 2 (Widerruf der bedingten Nachsicht) und die Strafregisterauskunft.
+* § 44 (unterscheidende Parteibezeichnung, mit eigenen Regeln zu zehn Jahren und zur Nichteinbringung) und § 45
+  (Vertreter, Unterschrift von mehr als der Hälfte der Bewerber), § 49 außer der Streichung überzähliger Bewerber,
+  § 106 (Bundeswahlvorschlag).
+* Die Strafregisterauskunft.
 * @nicht-modelliert 10001199/p42/abs4: Pflicht der Gemeinde, die Bestätigung unverzüglich und gebührenfrei auszustellen und Vermerke zu löschen; Verfahren der Gemeinde.
 * @nicht-modelliert 10001199/p43/abs2: Schriftliche Zustimmung jedes Bewerbers; ihr Fehlen ist Eingabe von `bewerberStreichen`.
 * @nicht-modelliert 10001199/p43/abs3: Übermittlung von Abschriften zwischen den Wahlbehörden.
 * @nicht-modelliert 10001199/p48/abs2: Doppelkandidatur in zwei Landeswahlkreisen: Einvernehmen der Behörden, sonst Entscheidung der Bundeswahlbehörde; keine Regel, nach der sie zu entscheiden ist.
+* @nicht-modelliert 10001199/p49/abs2: Mängel nach der Veröffentlichung berühren die Gültigkeit nicht: keine Rechenregel hier.
+* @nicht-modelliert 10001199/p49/abs3: Reihung der im Nationalrat vertretenen Parteien.
+* @nicht-modelliert 10001199/p49/abs4: Reihung der übrigen Parteien.
+* @nicht-modelliert 10001199/p49/abs5: Listennummern.
+* @nicht-modelliert 10001199/p49/abs6: Form der Veröffentlichung.
+* @nicht-modelliert 10001199/p49/abs7: Druckbild.
+* @nicht-modelliert 10001199/p49/abs8: Aufstellungen und Abdrucke für die Behörden.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -110,35 +123,49 @@ structure Verurteilung where
   /-- § 41 Abs 1 letzter Satz: Beginn der sechs Monate: Vollstreckung der Strafe, bei Vorhaft oder gänzlich
       bedingter Nachsicht die Rechtskraft. `none`, solange sie nicht begonnen hat. -/
   fristbeginn : Option Datum
+  /-- § 41 Abs 2 Satz 2: Rechtskraft des Beschlusses, mit dem die bedingte Nachsicht widerrufen wurde. -/
+  widerruf : Option Datum := none
   deriving DecidableEq, Repr
 
-/-- § 41 Abs 1 Z 1 bis 3: ob die Strafe die Schwelle erreicht. `none` bei teilbedingter Strafe, die Z 1 und 2
-    nicht eindeutig erfassen. -/
-def schwelleErreicht (v : Verurteilung) : Option Bool :=
-  if v.korruption && 6 < v.monate then some true
+/-- § 41 Abs 1 Z 1 bis 3: ob die Strafe die Schwelle erreicht. `z3` sagt, ob Z 3 am Stichtag schon gilt. Alle drei
+    Ziffern verlangen mehr als sechs Monate. `none` bei teilbedingter Strafe darüber, die Z 1 und 2 nicht eindeutig
+    erfassen. -/
+def schwelleErreicht (z3 : Bool) (v : Verurteilung) : Option Bool :=
+  if v.monate ≤ 6 then some false
+  else if z3 && v.korruption then some true
   else if v.teilbedingt then none
   else if v.bedingt then some (decide (12 < v.monate))
-  else some (decide (6 < v.monate))
+  else some true
 
-/-- Erster Tag, ab dem die heutige Fassung des § 41 gilt: Taten nach dem 31. Dezember 2016. -/
+/-- Erste Tat, auf die die heutige Fassung des § 41 anzuwenden ist: nach dem 31. Dezember 2016. -/
 def neuesRecht : Datum := ⟨2017, 1, 1⟩
 
-/-- § 41 Abs 1 und 2: ob der Verurteilte am Tag `am` von der Wählbarkeit ausgeschlossen ist. `none`: Tat vor 2017,
-    teilbedingte Strafe ohne Korruptionsdelikt, oder `am` ist der Tag sechs Monate nach Fristbeginn (ob er noch
-    erfasst ist, sagt der Text nicht).
+/-- Inkrafttreten der Z 3 (§ 129 Abs 16). -/
+def korruptionAb : Datum := ⟨2023, 9, 1⟩
+
+/-- Ob seit dem Beginn der sechs Monate der Ausschluss noch besteht; der Tag sechs Monate danach ist offen. -/
+def nochAusgeschlossen (fristbeginn : Option Datum) (am : Datum) : Option Bool :=
+  match fristbeginn with
+  | none => some true
+  | some b =>
+    let ende := Datum.plusMonate b 6
+    if Datum.lt am ende then some true else if am = ende then none else some false
+
+/-- § 41 Abs 1 und 2: ob der Verurteilte am Stichtag `am` von der Wählbarkeit ausgeschlossen ist. Wurde die bedingte
+    Nachsicht bis dahin widerrufen, gilt die Strafe ab mehr als sechs Monaten als Ausschlussgrund; darunter ist offen,
+    welcher Ausschluss eintreten soll. `none` außerdem: Tat vor 2017, teilbedingte Strafe über sechs Monate ohne
+    Korruptionsdelikt, oder `am` ist der Tag sechs Monate nach Fristbeginn.
     @key 10001199/p41/abs1
     @key 10001199/p41/abs2 -/
 def ausschlussWaehlbarkeit (v : Verurteilung) (am : Datum) : Option Bool :=
   if Datum.lt v.tat neuesRecht then none
   else if !v.vorsatzOffizialdelikt || v.rechtsfolgenAusgeschlossen then some false
-  else match schwelleErreicht v with
+  else if (v.bedingt || v.teilbedingt) && (v.widerruf.map fun w => Datum.le w am) == some true then
+    if 6 < v.monate then nochAusgeschlossen v.fristbeginn am else none
+  else match schwelleErreicht (Datum.le korruptionAb am) v with
     | none => none
     | some false => some false
-    | some true => match v.fristbeginn with
-      | none => some true
-      | some b =>
-        let ende := Datum.plusMonate b 6
-        if Datum.lt am ende then some true else if am = ende then none else some false
+    | some true => nochAusgeschlossen v.fristbeginn am
 
 /-- § 41 Abs 1 Satz 1: Staatsbürgerschaft am Stichtag, 18 Jahre am Tag der Wahl, kein Ausschluss. -/
 def waehlbar (staatsbuergerAmStichtag : Bool) (alterAmWahltag : Nat) (ausgeschlossen : Option Bool) : Option Bool :=
@@ -178,12 +205,12 @@ def bestaetigt (e : Erklaerung) : Bool :=
 
 /-- § 46 Abs 1: Von den Wahlvorschlägen, die dieselbe Person unterstützt hat, zählt nur der zuerst eingelangte.
     `eingelangt`: Eingangszeitpunkte (Minuten) der unterstützten Vorschläge; Ergebnis: Index, für den die
-    Unterstützung gilt. Gleiche Eingangszeit: der erste in der Liste (nicht geregelt).
+    Unterstützung gilt. `none` ohne Vorschlag und bei gleichzeitigem Einlangen der ersten (nicht geregelt).
     @key 10001199/p46/abs1/satz3-4 -/
 def unterstuetzungZaehltFuer (eingelangt : List Nat) : Option Nat :=
   match eingelangt.min? with
   | none => none
-  | some m => some (eingelangt.idxOf m)
+  | some m => if eingelangt.count m = 1 then some (eingelangt.idxOf m) else none
 
 /-- § 46 Abs 2: Eine Zurückziehung nach dem Einlangen des Vorschlags wirkt nur bei glaubhaft gemachtem Irrtum,
     arglistiger Täuschung oder Drohung, spätestens am 55. Tag vor dem Wahltag.
@@ -215,19 +242,22 @@ def kostenbeitragCent : Nat := 43500
 def beitragErlegt (betragCent : Nat) (bar gleichzeitig : Bool) : Bool :=
   decide (kostenbeitragCent ≤ betragCent) && bar && gleichzeitig
 
-/-- § 43 Abs 1 Z 1: Die Kurzbezeichnung hat höchstens fünf Buchstaben.
+/-- § 43 Abs 1 Z 1: Die Kurzbezeichnung hat höchstens fünf Buchstaben (ob sie „ein Wort ergeben können“, ist nicht
+    geprüft).
     @key 10001199/p43/abs1/z1 -/
 def kurzbezeichnungZulaessig (buchstaben : Nat) : Bool := decide (buchstaben ≤ 5)
 
-/-- § 43 Abs 1 Z 2: Die Landesparteiliste hat höchstens doppelt so viele Bewerber wie im Landeswahlkreis Mandate. -/
-def landeslisteZulaessig (bewerber mandate : Nat) : Bool := decide (bewerber ≤ 2 * mandate)
+/-- § 43 Abs 1 Z 2 und § 49 Abs 1 Satz 2: Überzählige Bewerber der Landesparteiliste werden gestrichen (die Liste
+    wird nicht zurückgewiesen); Ergebnis: Zahl der verbleibenden Bewerber.
+    @key 10001199/p43/abs1/z2
+    @key 10001199/p49/abs1/satz2 -/
+def landeslisteNachStreichung (bewerber mandate : Nat) : Nat := min bewerber (2 * mandate)
 
-/-- § 43 Abs 1 Z 2: Regionalparteiliste „höchstens zwölf oder doppelt so vielen“: innerhalb beider Grenzen ja,
-    über beiden nein, dazwischen offen.
-    @key 10001199/p43/abs1/z2 -/
-def regionalliste (bewerber mandate : Nat) : Option Bool :=
-  if bewerber ≤ min 12 (2 * mandate) then some true
-  else if max 12 (2 * mandate) < bewerber then some false
+/-- Dasselbe für eine Regionalparteiliste, „höchstens zwölf oder doppelt so vielen“: Bis zur kleineren Grenze bleiben
+    alle; sind beide Grenzen gleich, wird darauf gekürzt; sonst ist über der kleineren Grenze offen. -/
+def regionallisteNachStreichung (bewerber mandate : Nat) : Option Nat :=
+  if bewerber ≤ min 12 (2 * mandate) then some bewerber
+  else if 2 * mandate = 12 then some 12
   else none
 
 /-- Ergebnis der Prüfung nach § 46 Abs 3. -/
@@ -239,11 +269,15 @@ inductive Pruefung where
   | zulassen
   deriving DecidableEq, Repr
 
-/-- § 46 Abs 3: fehlende Unterstützung oder Mängel außerhalb der Regionallisten führen zur Zurückweisung.
+/-- § 46 Abs 3: Fehlende Unterstützung, Mängel außerhalb der Regionallisten oder der fehlende Beitrag führen zur
+    Zurückweisung. Mangelhafte Regionallisten gelten als nicht eingebracht. Bleibt keine Regionalliste übrig, ist offen
+    (`none`): § 43 Abs 1 Z 2 verlangt „zumindest eine“, § 46 Abs 3 nimmt die Regionallisten aber von der
+    Zurückweisung aus.
     @key 10001199/p46/abs3/satz1-2 -/
-def pruefe (unterstuetzt sonstigeVoraussetzungen beitrag regionallistenInOrdnung : Bool) : Pruefung :=
-  if !unterstuetzt || !sonstigeVoraussetzungen || !beitrag then .zurueckweisen
-  else if regionallistenInOrdnung then .zulassen else .zulassenOhneRegionallisten
+def pruefe (unterstuetzt sonstigeVoraussetzungen beitrag : Bool) (regionallisten mangelhafte : Nat) : Option Pruefung :=
+  if !unterstuetzt || !sonstigeVoraussetzungen || !beitrag then some .zurueckweisen
+  else if regionallisten ≤ mangelhafte then none
+  else if mangelhafte = 0 then some .zulassen else some .zulassenOhneRegionallisten
 
 /-- § 46 Abs 3 Satz 3: Bewerber, die nicht wählbar sind oder deren Zustimmung fehlt, werden gestrichen.
     @key 10001199/p46/abs3/satz3 -/
@@ -259,11 +293,12 @@ inductive Anlass where
   deriving DecidableEq, Repr
 
 /-- § 47: ob ein Ergänzungsvorschlag (oder das Nachbringen der Erklärung) möglich ist, rechtzeitig bis zum 55. Tag
-    vor dem Wahltag, 17 Uhr. `none` in der Minute 17:00 und vor 2024.
+    vor dem Wahltag, 17 Uhr. `none` in der Minute 17:00, vor 2024 und nach einer Streichung wegen Doppelkandidatur,
+    zu der § 47 schweigt.
     @key 10001199/p47 -/
 def ergaenzung (wahltag : Nat) (anlass : Anlass) (tag minute : Nat) : Option Bool :=
   if wahltag < geltungsbeginn then none
-  else if anlass = .doppelkandidatur then some false
+  else if anlass = .doppelkandidatur then none
   else bis17 (wahltag - 55) tag minute
 
 /-- § 48 Abs 1 Satz 1: Frist für die Erklärung: acht Tage ab der Aufforderung, spätestens am 55. Tag vor dem
@@ -289,12 +324,17 @@ def zurueckziehung (wahltag tag minute abgeordnete unterzeichner unterstuetzer :
     bis17 (wahltag - 55) tag minute
   else some false
 
-/-- § 50 Abs 2 und 3: Verzichten alle Bewerber der Landesparteiliste (bis zum 55. Tag), gilt der Vorschlag als
-    zurückgezogen; verzichten nur alle einer Regionalliste, nur diese.
+/-- § 50 Abs 2 und 3: Verzichten alle Bewerber der Landesparteiliste schriftlich bis zum 55. Tag vor dem Wahltag,
+    gilt der Vorschlag als zurückgezogen; verzichten so nur alle einer Regionalliste, nur diese. Ergebnis: (Vorschlag,
+    Regionalliste). `tag`: Tag des letzten Verzichts. `none` vor 2024.
     @key 10001199/p50/abs2
     @key 10001199/p50/abs3 -/
-def zurueckgezogenDurchVerzicht (alleLandesliste alleRegionalliste : Bool) : Bool × Bool :=
-  (alleLandesliste, alleLandesliste || alleRegionalliste)
+def zurueckgezogenDurchVerzicht (wahltag tag : Nat) (schriftlich alleLandesliste alleRegionalliste : Bool) :
+    Option (Bool × Bool) :=
+  if wahltag < geltungsbeginn then none
+  else
+    let wirksam := schriftlich && decide (tag + 55 ≤ wahltag)
+    some (wirksam && alleLandesliste, wirksam && (alleLandesliste || alleRegionalliste))
 
 /-! ## Sätze -/
 
@@ -321,7 +361,8 @@ theorem bestaetigung_faelle :
 
 theorem unterstuetzung_erster :
     unterstuetzungZaehltFuer [30, 10, 20] = some 1 ∧ unterstuetzungZaehltFuer [] = none ∧
-    verbleibt none [30, 10] = some 1 ∧ verbleibt (some 0) [30, 10] = some 0 := by decide
+    unterstuetzungZaehltFuer [10, 10] = none ∧ verbleibt none [30, 10] = some 1 ∧
+    verbleibt (some 0) [30, 10] = some 0 := by decide
 
 /-- Ein Wahltag nach 2024 für die Beispiele: 29. September 2024. -/
 def beispielWahltag : Nat := AVG.Fristen.tagNr 2024 9 29
@@ -341,14 +382,13 @@ theorem frist_grenzen :
     zurueckziehung beispielWahltag (beispielWahltag - 55) 0 2 249 500 = some false ∧
     einbringungRechtzeitig (geltungsbeginn - 1) 0 0 = none := by decide
 
-/-- § 47 zählt die Anlässe auf; die Streichung wegen Doppelkandidatur ist nicht darunter. -/
-theorem ergaenzung_nicht_nach_doppelkandidatur (w t m : Nat) (h : geltungsbeginn ≤ w) :
-    ergaenzung w .doppelkandidatur t m = some false := by
+/-- § 47 zählt die Anlässe auf; die Streichung wegen Doppelkandidatur ist nicht darunter, der Text schweigt. -/
+theorem ergaenzung_nach_doppelkandidatur_offen (w t m : Nat) :
+    ergaenzung w .doppelkandidatur t m = none := by
   unfold ergaenzung
-  simp [show ¬ w < geltungsbeginn by omega]
+  split <;> simp
 
-example : ergaenzung beispielWahltag .doppelkandidatur 0 0 = some false :=
-  ergaenzung_nicht_nach_doppelkandidatur _ _ _ (by decide)
+example : ergaenzung beispielWahltag .doppelkandidatur 0 0 = none := ergaenzung_nach_doppelkandidatur_offen _ _ _
 
 theorem erklaerungsfrist_faelle :
     erklaerungsfrist 1000 900 = 908 ∧ erklaerungsfrist 1000 940 = 945 := by decide
@@ -359,16 +399,21 @@ theorem beitrag_faelle :
 
 theorem listen_faelle :
     kurzbezeichnungZulaessig 5 = true ∧ kurzbezeichnungZulaessig 6 = false ∧
-    landeslisteZulaessig 72 36 = true ∧ landeslisteZulaessig 73 36 = false ∧
-    regionalliste 8 4 = some true ∧ regionalliste 10 4 = none ∧ regionalliste 13 4 = some false ∧
-    regionalliste 12 4 = none ∧ regionalliste 14 8 = none ∧ regionalliste 17 8 = some false := by decide
+    landeslisteNachStreichung 72 36 = 72 ∧ landeslisteNachStreichung 73 36 = 72 ∧
+    regionallisteNachStreichung 8 4 = some 8 ∧ regionallisteNachStreichung 9 4 = none ∧
+    regionallisteNachStreichung 13 6 = some 12 ∧ regionallisteNachStreichung 13 8 = none ∧
+    regionallisteNachStreichung 12 8 = some 12 := by decide
 
 theorem pruefung_faelle :
-    pruefe false true true true = .zurueckweisen ∧ pruefe true false true true = .zurueckweisen ∧
-    pruefe true true false true = .zurueckweisen ∧ pruefe true true true false = .zulassenOhneRegionallisten ∧
-    pruefe true true true true = .zulassen ∧ bewerberStreichen true true = false ∧
+    pruefe false true true 1 0 = some .zurueckweisen ∧ pruefe true false true 1 0 = some .zurueckweisen ∧
+    pruefe true true false 1 0 = some .zurueckweisen ∧ pruefe true true true 2 1 = some .zulassenOhneRegionallisten ∧
+    pruefe true true true 2 0 = some .zulassen ∧ pruefe true true true 1 1 = none ∧
+    pruefe true true true 0 0 = none ∧ bewerberStreichen true true = false ∧
     bewerberStreichen false true = true ∧ bewerberStreichen true false = true ∧
-    zurueckgezogenDurchVerzicht false true = (false, true) ∧ zurueckgezogenDurchVerzicht true false = (true, true) := by
+    zurueckgezogenDurchVerzicht beispielWahltag (beispielWahltag - 55) true false true = some (false, true) ∧
+    zurueckgezogenDurchVerzicht beispielWahltag (beispielWahltag - 55) true true false = some (true, true) ∧
+    zurueckgezogenDurchVerzicht beispielWahltag (beispielWahltag - 54) true true true = some (false, false) ∧
+    zurueckgezogenDurchVerzicht beispielWahltag (beispielWahltag - 55) false true true = some (false, false) := by
   decide
 
 /-- Eine Verurteilung zu sieben Monaten unbedingt wegen einer Tat 2020, Strafe vollstreckt am 1. März 2024. -/
@@ -390,7 +435,14 @@ theorem ausschluss_grenzen :
     ausschlussWaehlbarkeit { beispielUrteil with rechtsfolgenAusgeschlossen := true } ⟨2024, 4, 1⟩ = some false ∧
     ausschlussWaehlbarkeit { beispielUrteil with vorsatzOffizialdelikt := false } ⟨2024, 4, 1⟩ = some false ∧
     ausschlussWaehlbarkeit { beispielUrteil with tat := ⟨2016, 12, 31⟩ } ⟨2024, 4, 1⟩ = none ∧
-    ausschlussWaehlbarkeit { beispielUrteil with fristbeginn := none } ⟨2030, 1, 1⟩ = some true := by decide
+    ausschlussWaehlbarkeit { beispielUrteil with fristbeginn := none } ⟨2030, 1, 1⟩ = some true ∧
+    ausschlussWaehlbarkeit { beispielUrteil with bedingt := true, korruption := true } ⟨2023, 8, 31⟩ = some false ∧
+    ausschlussWaehlbarkeit { beispielUrteil with teilbedingt := true, monate := 6 } ⟨2024, 4, 1⟩ = some false ∧
+    ausschlussWaehlbarkeit { beispielUrteil with bedingt := true, monate := 9 } ⟨2024, 4, 1⟩ = some false ∧
+    ausschlussWaehlbarkeit { beispielUrteil with bedingt := true, monate := 9, widerruf := some ⟨2024, 1, 1⟩ }
+      ⟨2024, 4, 1⟩ = some true ∧
+    ausschlussWaehlbarkeit { beispielUrteil with bedingt := true, monate := 6, widerruf := some ⟨2024, 1, 1⟩ }
+      ⟨2024, 4, 1⟩ = none := by decide
 
 theorem waehlbar_faelle :
     waehlbar true 18 (some false) = some true ∧ waehlbar true 17 (some false) = some false ∧

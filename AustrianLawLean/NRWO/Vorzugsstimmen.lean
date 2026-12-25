@@ -41,18 +41,20 @@ Datum, die Grenze ist deshalb die erste im RIS geführte Fassung (Lesart).
 
 ## Befunde
 
-* **Die Vorzugsstimmenschwelle sinkt mit der Ebene nicht in Stimmen, nur in Prozent:** 14 % im Regionalwahlkreis, 10 %
-  im Landeswahlkreis (oder die Wahlzahl), 7 % im Bundesgebiet, jeweils der Parteistimmen dieser Ebene.
+* **Die Schwellen:** 14 % im Regionalwahlkreis, 10 % im Landeswahlkreis (oder die Wahlzahl), 7 % im Bundesgebiet,
+  jeweils der Parteistimmen dieser Ebene.
 * **Im Landeswahlkreis genügt die Wahlzahl auch unter 10 %** (`wahlzahl_genuegt`).
 * **Wer die Schwelle erreicht, steht vor jedem, der sie nicht erreicht**, und die Reihung enthält jeden Listenplatz
-  genau so oft wie die Liste (`schwelle_vor_liste`, `reihung_laenge`).
+  genau einmal (`schwelle_vor_liste`, `reihung_perm`).
 
 ## Nicht modelliert
 
 * Die Zählung der Vorzugsstimmen in Protokollen (§ 98 Abs 2, § 102 Abs 2, § 108 Abs 1, § 91) und die Niederschriften
   (§§ 99, 108 Abs 4 bis 7): Verfahren der Behörden.
+* Die Gültigkeit des Stimmzettels selbst und die Vorzugsstimme auf einem Stimmzettel ohne Parteibezeichnung
+  (§§ 80 bis 83, 91).
 * Wann eine Eintragung eindeutig ist (§ 79 Abs 2 und 4): Wertung, hier Eingabe.
-* Die Wahlzahl und die Zahl der Mandate kommen aus `NRWO.Mandatsverteilung`.
+* Die Wahlzahl und die Zahl der Mandate sind Eingaben (zur Berechnung siehe `NRWO.Mandatsverteilung`).
 * @nicht-modelliert 10001199/p79/abs2: Wann eine Eintragung auf der Bundes- oder Landesliste eindeutig ist: Wertung, hier in der Eingabe `bezeichnet`.
 * @nicht-modelliert 10001199/p79/abs3: Zeichen für eine Regionalvorzugsstimme: Wertung, Eingabe.
 * @nicht-modelliert 10001199/p79/abs4: Andere eindeutige Kennzeichnung: Wertung, Eingabe.
@@ -123,8 +125,8 @@ def gewaehlt (wahltag : Nat) (e : Ebene) (partei mandate : Nat) (vorzuege vergeb
   else some (((reihung e partei vorzuege).filter fun i => !vergeben.contains i).take mandate)
 
 /-- § 79 Abs 1 und 5: Aus den Bezeichnungen auf einem Stimmzettel für eine Parteiliste wird eine Vorzugsstimme nur,
-    wenn genau ein Bewerber bezeichnet ist und er der gewählten Partei angehört. `bezeichnet`: je Bezeichnung, ob der
-    Bewerber auf der Liste der gewählten Partei steht.
+    wenn genau ein Bewerber bezeichnet ist und er der gewählten Partei angehört. `bezeichnet`: je bezeichnetem
+    Bewerber (nicht je Eintragung), ob er auf der Liste der gewählten Partei steht.
     @key 10001199/p79/abs1
     @key 10001199/p79/abs5 -/
 def vorzugsstimmeZaehlt (bezeichnet : List Bool) : Bool := bezeichnet == [true]
@@ -160,41 +162,39 @@ example : schwelle geltungsbeginn (.land 20000) 500000 20000 = some true ∧ 100
 theorem vor_geltungsbeginn :
     schwelle (geltungsbeginn - 1) .region 1000 500 = none ∧ schwelle geltungsbeginn .region 1000 500 ≠ none := by decide
 
-/-- Für jede Liste: In der Reihung steht jeder Bewerber mit Schwelle vor jedem ohne: Die Reihung beginnt mit den
-    sortierten Bewerbern mit Schwelle, danach folgen nur Bewerber ohne. -/
-theorem schwelle_vor_liste (e : Ebene) (partei : Nat) (vorzuege : List Nat) :
-    ∃ mit ohne, reihung e partei vorzuege = mit ++ ohne ∧
-      mit = ((List.range vorzuege.length).filter fun i => erreicht e partei (vorzuege.getD i 0)).foldr
-        (einfuegen vorzuege) [] ∧
-      ∀ i ∈ ohne, erreicht e partei (vorzuege.getD i 0) = false := by
-  refine ⟨_, _, rfl, rfl, ?_⟩
-  intro i hi
-  simpa using (List.mem_filter.mp hi).2
-
-/-- Einfügen verlängert die Liste um genau eins. -/
-theorem einfuegen_laenge (l : List Nat) (x : Nat) (ys : List Nat) : (einfuegen l x ys).length = ys.length + 1 := by
+/-- Einfügen ändert nur die Reihenfolge. -/
+theorem einfuegen_perm (l : List Nat) (x : Nat) (ys : List Nat) : (einfuegen l x ys).Perm (x :: ys) := by
   induction ys with
-  | nil => rfl
+  | nil => exact List.Perm.refl _
   | cons y ys ih =>
     unfold einfuegen
-    split <;> simp [ih]
+    split
+    · exact List.Perm.refl _
+    · exact (ih.cons y).trans (List.Perm.swap x y ys)
 
-/-- Für jede Liste hat die Reihung so viele Plätze wie die Liste. -/
-theorem reihung_laenge (e : Ebene) (partei : Nat) (vorzuege : List Nat) :
-    (reihung e partei vorzuege).length = vorzuege.length := by
-  have hs : ∀ xs : List Nat, (xs.foldr (einfuegen vorzuege) []).length = xs.length := by
-    intro xs
-    induction xs with
-    | nil => rfl
-    | cons x xs ih => simp [einfuegen_laenge, ih]
-  have hf : ∀ (p : Nat → Bool) (xs : List Nat), (xs.filter p).length + (xs.filter fun i => !p i).length = xs.length := by
-    intro p xs
-    induction xs with
-    | nil => rfl
-    | cons x xs ih =>
-      cases h : p x <;> simp [h] <;> omega
+theorem sortiert_perm (l xs : List Nat) : (xs.foldr (einfuegen l) []).Perm xs := by
+  induction xs with
+  | nil => exact List.Perm.refl _
+  | cons x xs ih => exact (einfuegen_perm l x _).trans (ih.cons x)
+
+/-- Für jede Liste enthält die Reihung jeden Listenplatz genau einmal. -/
+theorem reihung_perm (e : Ebene) (partei : Nat) (vorzuege : List Nat) :
+    (reihung e partei vorzuege).Perm (List.range vorzuege.length) := by
   unfold reihung
-  rw [List.length_append, hs, hf, List.length_range]
+  exact ((sortiert_perm _ _).append_right _).trans (List.filter_append_perm _ _)
+
+/-- Für jede Liste: Die Reihung zerfällt in Bewerber mit Schwelle und danach Bewerber ohne. -/
+theorem schwelle_vor_liste (e : Ebene) (partei : Nat) (vorzuege : List Nat) :
+    ∃ mit ohne, reihung e partei vorzuege = mit ++ ohne ∧
+      (∀ i ∈ mit, erreicht e partei (vorzuege.getD i 0) = true) ∧
+      ∀ i ∈ ohne, erreicht e partei (vorzuege.getD i 0) = false := by
+  refine ⟨_, _, rfl, ?_, ?_⟩
+  · intro i hi
+    exact (List.mem_filter.mp ((sortiert_perm _ _).mem_iff.mp hi)).2
+  · intro i hi
+    simpa using (List.mem_filter.mp hi).2
+
+example : (reihung .region 1000 [10, 139, 200, 0]).Perm (List.range 4) := reihung_perm _ _ _
 
 /-- Beispiel (§ 98): Platz 3 (Index 2) hat 200 von 1 000 Stimmen als Vorzugsstimmen und rückt nach vorne; Platz 2 mit
     139 bleibt an seiner Stelle. -/

@@ -26,10 +26,9 @@ Erledigung von Mandaten von der Landeswahlbehörde auf freiwerdende Mandate zu b
 
 ## Geltungsbeginn
 
-§ 111 in der geltenden Fassung gilt ab 1. Jänner 2024 (§ 129 Abs 14); der Satz über das unvereinbare Amt in Abs 3 ist
-dort neu gefasst. Die Funktion `berufen` gibt für Wahltage vor dem 1. Jänner 2024 `none`. § 112 gilt seit 1993.
-§ 129 Abs 14 knüpft nicht an den Wahltag an; dass ab 2024 gewählte Nationalräte gemeint sind, ist eine Lesart, die
-Berufungen aus dem 2019 gewählten Nationalrat nach dem 1. Jänner 2024 offen lässt.
+§ 111 gilt in der Fassung ab 12. Juli 2013 (`NOR40152585`) mit demselben Inhalt wie heute; die Fassung ab 2024 ändert
+nur ‚zurückgelegt‘ in ‚zurücklegt‘. Die Funktion `berufen` gibt für Wahltage vor dem 12. Juli 2013 `none`. § 112 gilt
+seit 1993.
 
 ## Rechtsprechung
 
@@ -58,30 +57,34 @@ namespace AustrianLawLean.NRWO.Nachruecken
 
 open AustrianLawLean.NRWO.Vorzugsstimmen (Ebene reihung)
 
-/-- Geltung der heutigen Fassung des § 111: 1. Jänner 2024, als Tageszahl. -/
-def geltungsbeginn : Nat := AVG.Fristen.tagNr 2024 1 1
+/-- Beginn der inhaltlich heutigen Fassung des § 111: 12. Juli 2013, als Tageszahl. -/
+def geltungsbeginn : Nat := AVG.Fristen.tagNr 2013 7 12
 
 /-- Die Reihe, aus der berufen wird: auf Regional- und Landeslisten nach den Vorzugsstimmen (§ 98 Abs 5, § 102
-    Abs 5), auf der Bundesparteiliste nach der Liste. Wer ein Mandat hat, die Streichung verlangt hat oder gerade
-    ausscheidet, ist nicht dabei.
+    Abs 5), auf der Bundesparteiliste nach der Liste. Wer ein Mandat hat, die Streichung verlangt hat, gerade
+    ausscheidet oder verstorben ist (`tot`), ist nicht dabei.
     @key 10001199/p111/abs1/satz1
     @key 10001199/p111/abs2/satz1-2
     @key 10001199/p111/abs4
     @key 10001199/p98/abs5/satz1-2
     @key 10001199/p102/abs5
     @key 10001199/p108/abs3/satz3-4 -/
-def reihe (e : Ebene) (partei : Nat) (vorzuege mandat gestrichen ausscheidend : List Nat) : List Nat :=
+def reihe (e : Ebene) (partei : Nat) (vorzuege mandat gestrichen ausscheidend tot : List Nat) : List Nat :=
   let grund := match e with
     | .bund => List.range vorzuege.length
     | _ => reihung e partei vorzuege
-  grund.filter fun i => !mandat.contains i && !gestrichen.contains i && !ausscheidend.contains i
+  grund.filter fun i =>
+    !mandat.contains i && !gestrichen.contains i && !ausscheidend.contains i && !tot.contains i
 
 /-- § 111 Abs 3 Satz 1: berufen wird der erste der Reihe, der nicht bei dieser Besetzung ablehnt.
+    Das gilt für jedes freie Mandat, auch nach dem Verzicht eines Regierungsmitglieds (§ 111 Abs 1 Satz 2).
+    @key 10001199/p111/abs1/satz2
     @key 10001199/p111/abs3/satz1 -/
-def berufen (wahltag : Nat) (e : Ebene) (partei : Nat) (vorzuege mandat gestrichen ablehnend ausscheidend : List Nat) :
+def berufen (wahltag : Nat) (e : Ebene) (partei : Nat)
+    (vorzuege mandat gestrichen ablehnend ausscheidend tot : List Nat) :
     Option (Option Nat) :=
   if wahltag < geltungsbeginn then none
-  else some ((reihe e partei vorzuege mandat gestrichen ausscheidend).find? fun i => !ablehnend.contains i)
+  else some ((reihe e partei vorzuege mandat gestrichen ausscheidend tot).find? fun i => !ablehnend.contains i)
 
 /-- § 111 Abs 3 Satz 2: Wer ein unvereinbares Amt innehat und es nicht binnen acht Tagen ab Freiwerden des Mandats
     nachweislich zurücklegt, gilt als ablehnend. `zurueckgelegt`: Tag des Nachweises, `none` ohne Nachweis;
@@ -132,11 +135,6 @@ def wahlbehoerdeEntscheidet (aufgefordert : Nat) (erklaert : Option Nat) (heute 
   | some t => decide (aufgefordert + 8 < t)
   | none => decide (aufgefordert + 8 < heute)
 
-/-- § 111 Abs 1 Satz 2: Verzichtet ein Mitglied der Bundesregierung oder ein Staatssekretär auf sein Mandat, wird ein
-    nicht gewählter Bewerber berufen. Für sonstige Verzichtende gilt die Berufung ohne Rückkehr.
-    @key 10001199/p111/abs1/satz2 -/
-def rueckkehrrecht (regierungsmitgliedOderStaatssekretaer : Bool) : Bool := regierungsmitgliedOderStaatssekretaer
-
 /-- § 112 Abs 1: Ist die Landesparteiliste durch Tod oder Streichung erschöpft, fordert die Behörde zur Nennung von
     Wahlwerbern anderer Landeswahlvorschläge auf. Erschöpft ist die Liste, wenn jeder nicht gewählte Bewerber tot
     oder gestrichen ist; Ablehnende bleiben auf der Liste (§ 111 Abs 3).
@@ -149,15 +147,18 @@ def landeslisteErschoepft (nichtGewaehlt : List Nat) (tot gestrichen : List Nat)
 def nennungRechtzeitig (aufgefordert einlangen : Nat) : Bool := decide (einlangen ≤ aufgefordert + 14)
 
 /-- Wer bei Erschöpfung eines Bundeswahlvorschlags zu berufen ist (§ 112 Abs 2): Der Vertreter ergänzt um Bewerber
-    der Landeswahlkreise, die noch nicht auf dem Bundeswahlvorschlag stehen.
+    der Landeswahlkreise, die noch nicht auf dem Bundeswahlvorschlag stehen. `aufLandeswahlvorschlag`: auf der Landes-
+    oder einer Regionalparteiliste dieser Partei.
     @key 10001199/p112/abs2 -/
-def ergaenzungZulaessig (aufLandesliste aufBundesliste : Bool) : Bool := aufLandesliste && !aufBundesliste
+def ergaenzungZulaessig (aufLandeswahlvorschlag aufBundesliste : Bool) : Bool :=
+  aufLandeswahlvorschlag && !aufBundesliste
 
-/-- § 111 Abs 1 und 4, für jede Liste: Wer ein Mandat hat, gestrichen ist, ablehnt oder gerade ausscheidet, wird nie
-    berufen. -/
-theorem berufen_nicht (wahltag : Nat) (e : Ebene) (partei : Nat) (vorzuege mandat gestrichen ablehnend aus : List Nat)
-    (i : Nat) (h : berufen wahltag e partei vorzuege mandat gestrichen ablehnend aus = some (some i)) :
-    i ∉ mandat ∧ i ∉ gestrichen ∧ i ∉ ablehnend ∧ i ∉ aus := by
+/-- § 111 Abs 1 und 4, für jede Liste: Wer ein Mandat hat, gestrichen ist, ablehnt, gerade ausscheidet oder tot ist,
+    wird nie berufen. -/
+theorem berufen_nicht (wahltag : Nat) (e : Ebene) (partei : Nat)
+    (vorzuege mandat gestrichen ablehnend aus tot : List Nat) (i : Nat)
+    (h : berufen wahltag e partei vorzuege mandat gestrichen ablehnend aus tot = some (some i)) :
+    i ∉ mandat ∧ i ∉ gestrichen ∧ i ∉ ablehnend ∧ i ∉ aus ∧ i ∉ tot := by
   unfold berufen at h
   split at h
   · cases h
@@ -165,25 +166,26 @@ theorem berufen_nicht (wahltag : Nat) (e : Ebene) (partei : Nat) (vorzuege manda
     have h1 := List.find?_some h
     have h2 := List.mem_of_find?_eq_some h
     simp [reihe, List.mem_filter] at h1 h2
-    exact ⟨h2.2.1.1, h2.2.1.2, h1, h2.2.2⟩
+    exact ⟨h2.2.1.1.1, h2.2.1.1.2, h1, h2.2.1.2, h2.2.2⟩
 
 /-- Am selben Wahltag: Nach der Wahl reiht § 108 den Bewerber mit den meisten Vorzugsstimmen nach vorne, beim
     Nachrücken auf der Bundesparteiliste gilt nach § 111 Abs 2 die Liste. -/
 theorem bund_nach_liste :
     Vorzugsstimmen.reihung .bund 1000 [0, 0, 500] = [2, 0, 1] ∧
-    berufen geltungsbeginn .bund 1000 [0, 0, 500] [] [] [] [] = some (some 0) ∧
-    berufen geltungsbeginn .region 1000 [0, 0, 500] [] [] [] [] = some (some 2) := by decide
+    berufen geltungsbeginn .bund 1000 [0, 0, 500] [] [] [] [] [] = some (some 0) ∧
+    berufen geltungsbeginn .region 1000 [0, 0, 500] [] [] [] [] [] = some (some 2) := by decide
 
-example : ∀ i, berufen geltungsbeginn .bund 1000 [0, 0, 500] [] [0] [] [] = some (some i) → i ∉ [0] :=
-  fun i h => (berufen_nicht _ _ _ _ _ _ _ _ i h).2.1
+example : ∀ i, berufen geltungsbeginn .bund 1000 [0, 0, 500] [] [0] [] [] [] = some (some i) → i ∉ [0] :=
+  fun i h => (berufen_nicht _ _ _ _ _ _ _ _ _ i h).2.1
 
 /-- § 111 Abs 3 Satz 1: Lehnt der Erste ab, kommt der Nächste; bei der nächsten Erledigung ist er wieder Erster. -/
 theorem ablehnung_bleibt :
-    berufen geltungsbeginn .region 1000 [10, 200, 0] [] [] [1] [] = some (some 0) ∧
-    berufen geltungsbeginn .region 1000 [10, 200, 0] [0] [] [] [] = some (some 1) := by decide
+    berufen geltungsbeginn .region 1000 [10, 200, 0] [] [] [1] [] [] = some (some 0) ∧
+    berufen geltungsbeginn .region 1000 [10, 200, 0] [0] [] [] [] [] = some (some 1) ∧
+    berufen geltungsbeginn .region 1000 [10, 200, 0] [] [] [] [] [1] = some (some 0) := by decide
 
 theorem vor_geltungsbeginn :
-    berufen (geltungsbeginn - 1) .region 1000 [10] [] [] [] [] = none := by decide
+    berufen (geltungsbeginn - 1) .region 1000 [10] [] [] [] [] [] = none := by decide
 
 /-- § 111 Abs 3 Satz 2 beidseitig: Nachweis am achten Tag rettet, am neunten nicht mehr. -/
 theorem unvereinbar_grenze :
@@ -211,7 +213,5 @@ theorem erschoepfung_faelle :
     nennungRechtzeitig 100 114 = true ∧ nennungRechtzeitig 100 115 = false ∧
     ergaenzungZulaessig true false = true ∧ ergaenzungZulaessig true true = false ∧
     ergaenzungZulaessig false false = false := by decide
-
-example : rueckkehrrecht true = true ∧ rueckkehrrecht false = false := by decide
 
 end AustrianLawLean.NRWO.Nachruecken

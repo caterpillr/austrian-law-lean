@@ -41,8 +41,8 @@ Abfrage im VfGH zu „NRWO §60“: 0 Rechtssätze (25. 12. 2026); zu §§ 38, 3
 
 * **Ein telefonischer Antrag und ein Antrag durch einen Vertreter, auch einen Erwachsenenvertreter, zählen nie**
   (`antrag_telefon`, `antrag_vertreter`).
-* **Eine verlorene Wahlkarte wird nicht ersetzt, eine verschriebene schon**, solange sie nicht zugeklebt und die
-  Erklärung nicht unterschrieben ist (`duplikat_faelle`).
+* **Für eine verlorene Wahlkarte gibt es keinen Ersatz; für eine verschriebene darf die Gemeinde ein Duplikat
+  ausstellen**, wenn sie nicht zugeklebt, die Erklärung nicht unterschrieben und sie zurückgegeben ist (`duplikat_faelle`).
 * **Für eine Briefwahlkarte zählt das Einlangen, nicht der Poststempel** (`brief_faelle`).
 
 ## Nicht modelliert
@@ -121,8 +121,8 @@ def antragRechtzeitig (wahltag ausschreibung : Nat) (form : Form) (t : Zeitpunkt
         else if uebergabeAnBevollmaechtigte then bisUhr mittags t else some false
     | .telefonisch => some false
 
-/-- § 39 Abs 7: Ein Duplikat gibt es nur für eine unbrauchbar gewordene, zurückgegebene Wahlkarte, die noch nicht
-    zugeklebt und deren Erklärung noch nicht unterschrieben ist, nie für eine abhanden gekommene.
+/-- § 39 Abs 7: Ein Duplikat darf die Gemeinde (kein Anspruch) nur für eine unbrauchbar gewordene, zurückgegebene Wahlkarte, die noch nicht
+    zugeklebt und deren Erklärung noch nicht unterschrieben ist, ausstellen, nie für eine abhanden gekommene.
     @key 10001199/p39/abs7 -/
 def duplikat (abhanden unbrauchbar zugeklebt unterschrieben zurueckgegeben : Bool) : Bool :=
   !abhanden && unbrauchbar && !zugeklebt && !unterschrieben && zurueckgegeben
@@ -182,14 +182,25 @@ def nichtig (wahltag : Nat) (k : Briefkarte) : Option Bool :=
   else if !(gruende k).isEmpty then some true
   else (rechtzeitig wahltag k).map (!·)
 
-/-- § 60 Abs 2 Sätze 5 und 6: Bei Vertretungsbehörden und österreichischen Einheiten im Ausland einlangende Wahlkarten
-    sind bis zum sechsten Tag vor dem Wahltag, außerhalb von EWR und Schweiz bis zum neunten, weiterzuleiten; danach
-    ist die Weiterleitung zulässig, wenn rechtzeitiges Einlangen noch gewährleistet erscheint oder der Wähler
-    informiert wird. `some true`: Pflicht, `some false`: nur zulässig.
-    @key 10001199/p60/abs2/satz5-6 -/
-def weiterleitungPflicht (wahltag eingelangt : Nat) (ausserhalbEwrSchweiz : Bool) : Option Bool :=
+/-- § 60 Abs 2 Satz 6 und 7: Bei einer Vertretungsbehörde oder österreichischen Einheit im Ausland einlangende
+    Wahlkarten sind weiterzuleiten, wenn sie bis zum sechsten Tag vor dem Wahltag einlangen; bei einer
+    Vertretungsbehörde außerhalb von EWR und Schweiz bis zum neunten. Für eine Einheit bleibt es beim sechsten Tag.
+    @key 10001199/p60/abs2/satz6 -/
+def weiterleitungPflicht (wahltag eingelangt : Nat) (vertretungsbehoerde ausserhalbEwrSchweiz : Bool) : Option Bool :=
   if wahltag < geltungsbeginn then none
-  else some (decide (eingelangt + (if ausserhalbEwrSchweiz then 9 else 6) ≤ wahltag))
+  else some (decide (eingelangt + (if vertretungsbehoerde && ausserhalbEwrSchweiz then 9 else 6) ≤ wahltag))
+
+/-- § 60 Abs 2 Satz 7: Eine später einlangende Wahlkarte darf nur weitergeleitet werden, wenn rechtzeitiges
+    Einlangen noch gewährleistet erscheint oder der Wahlberechtigte über das Risiko informiert wird.
+    @key 10001199/p60/abs2/satz7 -/
+def spaeteWeiterleitungZulaessig (einlangenGewaehrleistet waehlerInformiert : Bool) : Bool :=
+  einlangenGewaehrleistet || waehlerInformiert
+
+/-- § 39 Abs 1 letzter Satz: Das Ersuchen um die besondere Wahlbehörde kann nach dem Antrag bis zum zweiten Tag vor
+    dem Wahltag, 12.00 Uhr, nachgeholt werden.
+    @key 10001199/p39/abs1/satz14 -/
+def besuchsersuchenRechtzeitig (wahltag : Nat) (t : Zeitpunkt) : Option Bool :=
+  if wahltag < geltungsbeginn then none else bisUhr ⟨wahltag - 2, 720⟩ t
 
 /-- Ein Wahltag nach 2024 für die Beispiele: Sonntag, 29. September 2024. -/
 def beispielWahltag : Nat := AVG.Fristen.tagNr 2024 9 29
@@ -259,10 +270,14 @@ theorem brief_faelle :
     nichtig (geltungsbeginn - 1) beispielKarte = none := by decide
 
 theorem weiterleitung_grenzen :
-    weiterleitungPflicht beispielWahltag (beispielWahltag - 6) false = some true ∧
-    weiterleitungPflicht beispielWahltag (beispielWahltag - 5) false = some false ∧
-    weiterleitungPflicht beispielWahltag (beispielWahltag - 9) true = some true ∧
-    weiterleitungPflicht beispielWahltag (beispielWahltag - 8) true = some false := by decide
+    weiterleitungPflicht beispielWahltag (beispielWahltag - 6) true false = some true ∧
+    weiterleitungPflicht beispielWahltag (beispielWahltag - 5) true false = some false ∧
+    weiterleitungPflicht beispielWahltag (beispielWahltag - 9) true true = some true ∧
+    weiterleitungPflicht beispielWahltag (beispielWahltag - 8) true true = some false ∧
+    weiterleitungPflicht beispielWahltag (beispielWahltag - 7) false true = some true ∧
+    spaeteWeiterleitungZulaessig false false = false ∧ spaeteWeiterleitungZulaessig false true = true ∧
+    besuchsersuchenRechtzeitig beispielWahltag ⟨beispielWahltag - 2, 719⟩ = some true ∧
+    besuchsersuchenRechtzeitig beispielWahltag ⟨beispielWahltag - 2, 721⟩ = some false := by decide
 
 example : anspruch true false false false = true ∧ anspruch false true true false = true ∧
     anspruch false true true true = false ∧ anspruch false true false false = false ∧
