@@ -101,8 +101,10 @@ def abInKraft {α : Type} (stichtag : Datum) (f : α) : Option α :=
 
 /-- Was enterdigt wird. -/
 inductive Gegenstand where
-  /-- Leiche, Gebeine oder sonstige Gewebereste. -/
+  /-- Leiche. -/
   | leiche
+  /-- Gebeine oder sonstige Gewebereste. -/
+  | gebeine
   /-- Urne oder Aschenkapsel: keine Mindestruhefrist (§ 19 Abs 2). -/
   | urne
   deriving DecidableEq, Repr
@@ -159,7 +161,8 @@ def enterdigung (stichtag beisetzung : Datum) (ordnungJahre : Nat) (g : Gegensta
 
 /-- § 19 Abs 7: Vor Ablauf der Mindestruhefrist darf eine Leiche nur ein befugtes Bestattungsunternehmen enterdigen. -/
 def nurBestattungsunternehmen (stichtag beisetzung : Datum) (ordnungJahre : Nat) (g : Gegenstand) : Option Bool :=
-  abInKraft stichtag
+  if g == .gebeine then none  -- § 19 Abs 7 nennt nur die Leiche
+  else abInKraft stichtag
     (g == .leiche && !Datum.lt (beisetzung.plusJahre (ruhejahre ordnungJahre)) stichtag)
 
 /-- Art der Grabstelle (§ 27 Abs 5). -/
@@ -276,13 +279,14 @@ def eintritt (tod : Datum) (antraege : List Antrag) (gebuehr : Gebuehr) : Option
       | .keineSchuld => .verlassenschaft
 
 /-- § 30 Abs 1: Zulässige Dauer eines Ehrengrabs in Jahren (`none`: auf Friedhofsdauer). -/
-def ehrengrabDauer : Option Nat → Bool
-  | none => true
-  | some n => decide (40 ≤ n)
+def ehrengrabDauer (stichtag : Datum) (dauer : Option Nat) : Option Bool :=
+  if !Datum.le ⟨2015, 1, 1⟩ stichtag then none
+  else some (dauer.all (fun n => decide (40 ≤ n)))
 
 /-- § 30 Abs 3 und 5: Zustimmung von drei Vierteln der anwesenden Mitglieder des Gemeinderates. -/
-def ehrengrabBeschluss (dafuer anwesend : Nat) : Bool :=
-  decide (0 < anwesend) && decide (dafuer ≤ anwesend) && decide (3 * anwesend ≤ 4 * dafuer)
+def ehrengrabBeschluss (stichtag : Datum) (dafuer anwesend : Nat) : Option Bool :=
+  if !Datum.le ⟨2015, 1, 1⟩ stichtag then none
+  else some (decide (0 < anwesend) && decide (dafuer ≤ anwesend) && decide (3 * anwesend ≤ 4 * dafuer))
 
 /-- § 33 Abs 1: Hält die Instandsetzungsfrist die Höchstdauer ein (vier Monate, in begründeten Fällen sechs)? Ob sie
 angemessen ist, prüft die Funktion nicht. -/
@@ -354,7 +358,8 @@ theorem enterdigung_antrag :
     enterdigung ⟨2015, 7, 6⟩ ⟨2000, 5, 3⟩ 10 .urne .berechtigte .ja = none ∧
     nurBestattungsunternehmen ⟨2025, 1, 2⟩ ⟨2020, 5, 3⟩ 10 .leiche = some true ∧
     nurBestattungsunternehmen ⟨2031, 1, 2⟩ ⟨2020, 5, 3⟩ 10 .leiche = some false ∧
-    nurBestattungsunternehmen ⟨2025, 1, 2⟩ ⟨2020, 5, 3⟩ 10 .urne = some false := by decide
+    nurBestattungsunternehmen ⟨2025, 1, 2⟩ ⟨2020, 5, 3⟩ 10 .urne = some false ∧
+    nurBestattungsunternehmen ⟨2025, 1, 2⟩ ⟨2020, 5, 3⟩ 10 .gebeine = none := by decide
 
 /-- Die Verständigung sechs Monate vor dem 31. Dezember: am 30. Juni 2030 (einem Sonntag) rechtzeitig, am 1. Juli
 offen (das Ende könnte auf den Montag rücken), am 2. Juli nicht. -/
@@ -399,9 +404,9 @@ example : antragWirksam ⟨2026, 2, 10⟩ ⟨.ehegatte, ⟨2026, 2, 11⟩, false
 /-- Ehrengrab: 40 Jahre ja, 39 nein; bei 20 Anwesenden reichen 15 Stimmen, 14 nicht. Instandsetzung: vier Monate, mit
 Begründung sechs. -/
 theorem ehrengrab_und_instandsetzung :
-    ehrengrabDauer (some 40) = true ∧ ehrengrabDauer (some 39) = false ∧ ehrengrabDauer none = true ∧
-    ehrengrabBeschluss 15 20 = true ∧ ehrengrabBeschluss 14 20 = false ∧ ehrengrabBeschluss 0 0 = false ∧
-    ehrengrabBeschluss 21 20 = false ∧
+    ehrengrabDauer ⟨2026, 1, 1⟩ (some 40) = some true ∧ ehrengrabDauer ⟨2026, 1, 1⟩ (some 39) = some false ∧ ehrengrabDauer ⟨2026, 1, 1⟩ none = some true ∧
+    ehrengrabBeschluss ⟨2026, 1, 1⟩ 15 20 = some true ∧ ehrengrabBeschluss ⟨2026, 1, 1⟩ 14 20 = some false ∧ ehrengrabBeschluss ⟨2026, 1, 1⟩ 0 0 = some false ∧
+    ehrengrabBeschluss ⟨2026, 1, 1⟩ 21 20 = some false ∧
     instandsetzungsfristZulaessig ⟨2026, 1, 1⟩ 4 false = some true ∧
     instandsetzungsfristZulaessig ⟨2026, 1, 1⟩ 5 false = some false ∧
     instandsetzungsfristZulaessig ⟨2026, 1, 1⟩ 6 true = some true ∧

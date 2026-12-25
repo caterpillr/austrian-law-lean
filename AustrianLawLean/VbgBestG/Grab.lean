@@ -47,6 +47,8 @@ davor nichts (`none`).
 
 ## Rechnung (Lesarten)
 
+* Fristen, nach deren Ablauf eine Handlung der bisher berechtigten Person zu spät ist oder etwas verfällt (`nachFristende`): Ob das
+  Ende nach § 33 Abs 2 AVG auf den nächsten Werktag rückt, sagt das Gesetz nicht; dazwischen ist das Ergebnis `offen`.
 * „Mindestens sechs Monate vor“: `BgldLBG.Grab.mindestensMonateVor`, mit offenem Bereich, wenn das zurückgerechnete Ende auf
   einen Werktag rücken könnte.
 * § 35 Abs 2 Satz 1 nennt „wenn die letzte Bestattung mindestens 20 Jahre zurückliegt, für die Aufrechterhaltung der Anlage
@@ -105,6 +107,12 @@ def Zweck.traegt : Zweck → Wertung
   | .sondergrabAsche => .ja
   | .sonstige w => w
 
+/-- § 26 Abs 2 verweist auf das Sondergrab „nach Abs. 4“; dort dürfen Aschenreste nur beigesetzt werden, „wenn die für den
+Friedhof festgelegte Mindestruhezeit abgelaufen ist“. -/
+def Zweck.nurNachRuhezeit : Zweck → Bool
+  | .sondergrabAsche => true
+  | _ => false
+
 /-- Ergebnis (§ 26 Abs 1 bis 3). -/
 inductive Enterdigung where
   /-- Behördlich angeordnet: keine Genehmigung nötig. -/
@@ -113,7 +121,7 @@ inductive Enterdigung where
   Mindestruhezeit ist sie dem Bürgermeister anzuzeigen. -/
   | ohneGenehmigung (anzeigen : Bool)
   | zuGenehmigen
-  /-- Die Genehmigungspflicht greift nicht: eine Voraussetzung fehlt. -/
+  /-- Keine Genehmigung: Eine Voraussetzung fehlt, die Enterdigung ist so nicht zu bewilligen. -/
   | keinAnspruch
   | offen
   deriving DecidableEq, Repr
@@ -125,7 +133,8 @@ def enterdigung (stichtag : Datum) (behoerdlich verwaltungsUmbettung vorRuhezeit
   ab inKraft2009 stichtag <|
     if behoerdlich then .behoerdlich
     else if verwaltungsUmbettung then .ohneGenehmigung vorRuhezeit
-    else if !zustimmung || zweck.traegt = .nein || verletzt = .ja then .keinAnspruch
+    else if !zustimmung || (vorRuhezeit && zweck.nurNachRuhezeit) || zweck.traegt = .nein || verletzt = .ja then
+      .keinAnspruch
     else if zweck.traegt = .offen || verletzt = .offen then .offen
     else .zuGenehmigen
 
@@ -160,13 +169,15 @@ def mitteilungRechtzeitig (stichtag mitteilung ende : Datum) : Option Wertung :=
 
 /-- § 40 Abs 4: Gehen die von der Gemeinde entfernten Gegenstände in ihr Eigentum über? Die Gemeinde durfte sie nach den drei
 Monaten entfernen; dann läuft ein Monat für die Übernahme. `entfernt`: Tag der Entfernung durch die Gemeinde. -/
-def eigentumDerGemeinde (stichtag entfernt : Datum) (uebernommen : Bool) : Option Bool :=
-  ab inKraft stichtag (!uebernommen && Datum.lt (entfernt.plusMonate 1) stichtag)
+def eigentumDerGemeinde (stichtag entfernt : Datum) (uebernommen : Bool) : Option Wertung :=
+  ab inKraft stichtag (Wertung.und (Wertung.ofBool (!uebernommen))
+    (BgldLBG.Grab.nachFristende (entfernt.plusMonate 1) stichtag))
 
 /-- § 40 Abs 4 Satz 1 und 2: Darf die Gemeinde Grabgegenstände entfernen? Erst nach den drei Monaten ab dem Erlöschen und nicht
 bei Gegenständen, die sie selbst beigestellt hat (für diese greift die Vorschrift nicht). -/
-def gemeindeDarfEntfernen (stichtag erloschen : Datum) (vonGemeindeBeigestellt : Bool) : Option Bool :=
-  ab inKraft stichtag (!vonGemeindeBeigestellt && Datum.lt (erloschen.plusMonate 3) stichtag)
+def gemeindeDarfEntfernen (stichtag erloschen : Datum) (vonGemeindeBeigestellt : Bool) : Option Wertung :=
+  ab inKraft stichtag (Wertung.und (Wertung.ofBool (!vonGemeindeBeigestellt))
+    (BgldLBG.Grab.nachFristende (erloschen.plusMonate 3) stichtag))
 
 /-- § 45 Abs 1 (die anteilige Gebühr nach Abs 2 ist nicht modelliert): Verlängerungsgebühr nicht höher als die Grabstättengebühr (Cent). -/
 def verlaengerungsgebuehrZulaessig (stichtag : Datum) (grabstaette verlaengerung : Nat) : Option Bool :=
@@ -199,6 +210,7 @@ theorem genehmigung_gebunden :
     enterdigung ⟨2026, 1, 1⟩ false false false true (.sonstige .nein) .nein = some .keinAnspruch ∧
     enterdigung ⟨2026, 1, 1⟩ false false false true .todesursache .ja = some .keinAnspruch ∧
     enterdigung ⟨2026, 1, 1⟩ false false false true .sondergrabAsche .offen = some .offen ∧
+    enterdigung ⟨2026, 1, 1⟩ false false true true .sondergrabAsche .nein = some .keinAnspruch ∧
     enterdigung ⟨2026, 1, 1⟩ false false false true (.sonstige .offen) .nein = some .offen := by decide
 
 /-- Ohne Genehmigung: die behördliche Anordnung und die Umbettung durch die Verwaltung, die vor Ablauf der Mindestruhezeit
@@ -223,12 +235,13 @@ theorem erloeschen_und_gebuehr :
     uebergangNachTod ⟨2026, 1, 1⟩ true = some .anordnung ∧ uebergangNachTod ⟨2026, 1, 1⟩ false = some .gesetzlicheErben ∧
     mitteilungRechtzeitig ⟨2026, 6, 30⟩ ⟨2026, 6, 30⟩ ⟨2026, 12, 31⟩ = some .ja ∧
     mitteilungRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 7, 1⟩ ⟨2026, 12, 31⟩ = some .nein ∧
-    gemeindeDarfEntfernen ⟨2027, 4, 1⟩ ⟨2026, 12, 31⟩ false = some true ∧
-    gemeindeDarfEntfernen ⟨2027, 3, 31⟩ ⟨2026, 12, 31⟩ false = some false ∧
-    gemeindeDarfEntfernen ⟨2027, 4, 1⟩ ⟨2026, 12, 31⟩ true = some false ∧
-    eigentumDerGemeinde ⟨2027, 5, 2⟩ ⟨2027, 4, 1⟩ false = some true ∧
-    eigentumDerGemeinde ⟨2027, 5, 1⟩ ⟨2027, 4, 1⟩ false = some false ∧
-    eigentumDerGemeinde ⟨2027, 5, 2⟩ ⟨2027, 4, 1⟩ true = some false ∧
+    gemeindeDarfEntfernen ⟨2027, 4, 1⟩ ⟨2026, 12, 31⟩ false = some .ja ∧
+    gemeindeDarfEntfernen ⟨2027, 3, 31⟩ ⟨2026, 12, 31⟩ false = some .nein ∧
+    gemeindeDarfEntfernen ⟨2027, 4, 1⟩ ⟨2026, 12, 31⟩ true = some .nein ∧
+    eigentumDerGemeinde ⟨2027, 5, 2⟩ ⟨2027, 4, 1⟩ false = some .offen ∧
+    eigentumDerGemeinde ⟨2027, 5, 4⟩ ⟨2027, 4, 1⟩ false = some .ja ∧
+    eigentumDerGemeinde ⟨2027, 5, 1⟩ ⟨2027, 4, 1⟩ false = some .nein ∧
+    eigentumDerGemeinde ⟨2027, 5, 2⟩ ⟨2027, 4, 1⟩ true = some .nein ∧
     verlaengerungsgebuehrZulaessig ⟨2026, 1, 1⟩ 30000 30000 = some true ∧
     verlaengerungsgebuehrZulaessig ⟨2026, 1, 1⟩ 30000 30001 = some false := by decide
 

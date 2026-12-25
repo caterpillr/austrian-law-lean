@@ -37,7 +37,7 @@ theorem frage_noe_erdgrab :
     AustrianLawLean.NOeBestG.Grab.endeJahr ⟨2020, 5, 1⟩ .erdgrab = some 2030 :=
   by decide
 
-/-- **Frage:** In Niederösterreich ist die Grabberechtigte am 10. Februar 2026 gestorben. Kann ihr Kind noch am 11. Mai 2026 schriftlich den Eintritt in das Benützungsrecht beantragen?
+/-- **Frage:** Auf einem Gemeindefriedhof in Niederösterreich ist die Grabberechtigte am 10. Februar 2026 gestorben. Kann ihr Kind noch am 11. Mai 2026 schriftlich den Eintritt in das Benützungsrecht beantragen?
 **Antwort:** Ja, die drei Monate enden am Sonntag, dem 10. Mai, und die Frist läuft bis zum nächsten Werktag (§ 28 Abs 2, § 33 Abs 2 AVG). Ein mündlicher Antrag wäre nicht wirksam (LVwG-AV-1073/001-2018). -/
 theorem frage_noe_eintritt :
     AustrianLawLean.NOeBestG.Grab.antragWirksam ⟨2026, 2, 10⟩ ⟨.kind, ⟨2026, 5, 11⟩, true⟩ = .ja :=

@@ -47,14 +47,15 @@ zur Vermittlungsbedingung des Abs 3), `"WettenG Wr §5"` (6 Treffer: Zuverlässi
 * **Tabaktrafiken brauchen keine Eignungsfeststellung (`trafik_ohne_eignung`):** § 6 Abs 6 nimmt Betriebsstätten, die unter das
   Tabakmonopolgesetz fallen und § 19 Abs 8 erfüllen, von § 4 Abs 1 lit f aus (seit 7. August 2019).
 * **Juristische Personen (Lesart):** § 4 Abs 2 lit c verlangt „die in Abs. 1 lit. d bis h geforderten Voraussetzungen“, aber nicht
-  Abs 1 lit a bis c; eine eigene Zuverlässigkeit der juristischen Person nennt Abs 2 nicht, das Modell verlangt sie beim
-  Geschäftsführer.
+  Abs 1 lit a bis c. Abs 2 nennt keine Zuverlässigkeit der Gesellschaft selbst; § 11 (Abs 3, Insolvenz) und § 8 Abs 2 lit a
+  setzen sie voraus, daher verlangt das Modell sie zusätzlich zu der der Geschäftsführung.
 
 ## Nicht modelliert
 
 * Die Inhalte der Konzepte nach § 4 Abs 1 lit g und h und der Stand der Technik (§ 5 Abs 1 lit b Satz 2 und 3): Eingaben.
 * Die Gleichstellung von Drittstaatsangehörigen nach Unionsrecht und der Zweckumfang des Aufenthaltstitels: Tatsachen (Eingabe).
 * § 6 Abs 2 (Spruchinhalt), die Auflagen und Bedingungen; die Kenntnisnahme und das Verfahren.
+* § 11 Abs 4: Die Nachweise zur Zuverlässigkeit dürfen bei der Vorlage nicht älter als zwei Monate sein.
 * Angaben in § 10 Abs 1 Z 1 bis 3 (Namen, Geburtsdaten, Wohnsitze) und der Lageplan: Nur ob die Anlage da ist.
 
 Keine Rechtsauskunft. Siehe README.
@@ -98,7 +99,8 @@ structure Unterlagen where
 /-- § 6 Abs 6 steht erst seit der Fassung ab 7. August 2019 im Gesetz. -/
 def trafikAusnahmeAb : Datum := ⟨2019, 8, 7⟩
 
-/-- § 6 Abs 6: Betriebsstätte, die unter das Tabakmonopolgesetz fällt und § 19 Abs 8 erfüllt (`Spielerschutz.ausnahmeGilt`). -/
+/-- § 6 Abs 6: Betriebsstätte, die unter das Tabakmonopolgesetz fällt und § 19 Abs 8 erfüllt (`Spielerschutz.ausnahmeGilt`). `trafikAusnahme` ist nur `ja`, wenn
+    beides zutrifft; sie gilt je Betriebsstätte. -/
 def unterlagenErfuellt (stichtag : Datum) (u : Unterlagen) (trafikAusnahme : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool (u.bonitaetsnachweis && u.wettreglement && u.schulungskonzept && u.warnsystemkonzept))
     (Wertung.oder (if Datum.lt stichtag trafikAusnahmeAb then .nein else trafikAusnahme) u.eignungFestgestellt)
@@ -114,11 +116,13 @@ structure Geschaeftsfuehrung where
   anordnungsbefugnis : Bool
 
 /-- § 4 Abs 2: Voraussetzungen für eine juristische Person oder Personengesellschaft. `sitz`: Sitz im Inland, in EU oder EWR, in der
-    Schweiz oder in einem gleichzustellenden Drittstaat (lit a). Es genügt eine Geschäftsführung, die alles erfüllt (lit b). -/
-def juristischePerson (stichtag : Datum) (sitz : Bool) (gf : List Geschaeftsfuehrung) (u : Unterlagen)
+    Schweiz oder in einem gleichzustellenden Drittstaat (lit a). `gesellschaftZuverlaessig`: § 11 spricht auch von der
+    Zuverlässigkeit der Bewilligungswerberin selbst (Abs 3: Insolvenz); bei einer Gesellschaft ist das eine Eingabe. Es genügt eine Geschäftsführung, die alles erfüllt (lit b). -/
+def juristischePerson (stichtag : Datum) (sitz : Bool) (gesellschaftZuverlaessig : Wertung)
+    (gf : List Geschaeftsfuehrung) (u : Unterlagen)
     (trafikAusnahme : Wertung) : Option Wertung :=
   if Datum.lt stichtag geltungAb then none
-  else some (Wertung.und (Wertung.ofBool sitz)
+  else some (Wertung.und (Wertung.und (Wertung.ofBool sitz) gesellschaftZuverlaessig)
     (Wertung.und (gf.foldr (fun g w => Wertung.oder
         (Wertung.und (Wertung.ofBool g.anordnungsbefugnis) (persoenlich g.person)) w) .nein)
       (unterlagenErfuellt stichtag u trafikAusnahme)))
@@ -154,12 +158,13 @@ def antragZiffern (juristisch vermittlung : Bool) : List Nat :=
   [1, 3, 4, 5, 6, 7, 8, 9, 10] ++ (if juristisch then [2] else []) ++ (if vermittlung then [11] else [])
 
 /-- § 10 Abs 1 und 2: Der schriftliche Antrag ist vollständig: alle Ziffern, bei Wettterminals außerdem das technische Gutachten
-    mit Typenbezeichnung und Seriennummer (Abs 2). -/
-def antragVollstaendig (stichtag : Datum) (schriftlich juristisch vermittlung terminal gutachtenMitSeriennummer : Bool)
+    mit Typenbezeichnung und Seriennummer und die übrigen Unterlagen zu § 5 Abs 2 (`terminalUnterlagen`, etwa zur
+    Verfügungsberechtigung; Abs 2). -/
+def antragVollstaendig (stichtag : Datum) (schriftlich juristisch vermittlung terminal gutachtenMitSeriennummer terminalUnterlagen : Bool)
     (vorhanden : List Nat) : Option Bool :=
   if Datum.lt stichtag geltungAb then none
   else some (schriftlich && (antragZiffern juristisch vermittlung).all vorhanden.contains
-    && (!terminal || gutachtenMitSeriennummer))
+    && (!terminal || (gutachtenMitSeriennummer && terminalUnterlagen)))
 
 /-! ## Sätze -/
 
@@ -185,8 +190,8 @@ theorem vermittler_braucht_bewilligten_abnehmer (s : Datum) :
   split <;> simp
 
 /-- Ein Antrag ohne die Zustimmungserklärung der verantwortlichen Person (Z 4) ist nie vollständig. -/
-theorem ohne_zustimmung_unvollstaendig (s : Datum) (a b c d e : Bool) (v : List Nat) (h : v.contains 4 = false) :
-    antragVollstaendig s a b c d e v ≠ some true := by
+theorem ohne_zustimmung_unvollstaendig (s : Datum) (a b c d e f : Bool) (v : List Nat) (h : v.contains 4 = false) :
+    antragVollstaendig s a b c d e f v ≠ some true := by
   unfold antragVollstaendig
   split
   · simp
@@ -219,10 +224,11 @@ example : natuerlichePerson ⟨2026, 3, 1⟩ musterPerson musterUnterlagen .nein
 example : persoenlich ⟨true, false, true, .ja⟩ = .ja ∧ persoenlich ⟨true, false, false, .ja⟩ = .nein := by decide
 
 /-- Juristische Person: eine passende Geschäftsführung genügt neben einer unpassenden. -/
-example : juristischePerson ⟨2026, 3, 1⟩ true [⟨musterPerson, false⟩, ⟨musterPerson, true⟩] musterUnterlagen .nein = some .ja ∧
-    juristischePerson ⟨2026, 3, 1⟩ true [⟨musterPerson, false⟩] musterUnterlagen .nein = some .nein ∧
-    juristischePerson ⟨2026, 3, 1⟩ false [⟨musterPerson, true⟩] musterUnterlagen .nein = some .nein ∧
-    juristischePerson ⟨2026, 3, 1⟩ true [] musterUnterlagen .nein = some .nein := by decide
+example : juristischePerson ⟨2026, 3, 1⟩ true .ja [⟨musterPerson, false⟩, ⟨musterPerson, true⟩] musterUnterlagen .nein = some .ja ∧
+    juristischePerson ⟨2026, 3, 1⟩ true .ja [⟨musterPerson, false⟩] musterUnterlagen .nein = some .nein ∧
+    juristischePerson ⟨2026, 3, 1⟩ false .ja [⟨musterPerson, true⟩] musterUnterlagen .nein = some .nein ∧
+    juristischePerson ⟨2026, 3, 1⟩ true .ja [] musterUnterlagen .nein = some .nein ∧
+    juristischePerson ⟨2026, 3, 1⟩ true .nein [⟨musterPerson, true⟩] musterUnterlagen .nein = some .nein := by decide
 
 /-- Zwei Lokale im 10. und eines im 3. Bezirk: je eine Benennung in beiden Bezirken genügt; der 3. allein nicht. -/
 example : staettenAbgedeckt [10, 3] [10, 10, 3] = true ∧ staettenAbgedeckt [3] [10, 10, 3] = false := by decide
@@ -236,10 +242,11 @@ example : neuerlicheEignungNoetig true .ja = .ja ∧ neuerlicheEignungNoetig fal
 
 /-- Vollständiger Antrag einer natürlichen Person, die bucht: Z 1, 3 bis 10; ohne Z 10 unvollständig; mit Terminal ohne Gutachten
     unvollständig. -/
-example : antragVollstaendig ⟨2026, 3, 1⟩ true false false false false [1, 3, 4, 5, 6, 7, 8, 9, 10] = some true ∧
-    antragVollstaendig ⟨2026, 3, 1⟩ true false false false false [1, 3, 4, 5, 6, 7, 8, 9] = some false ∧
-    antragVollstaendig ⟨2026, 3, 1⟩ true false false true false [1, 3, 4, 5, 6, 7, 8, 9, 10] = some false ∧
-    antragVollstaendig ⟨2026, 3, 1⟩ true false true false false [1, 3, 4, 5, 6, 7, 8, 9, 10] = some false ∧
-    antragVollstaendig ⟨2026, 3, 1⟩ false false false false false [1, 3, 4, 5, 6, 7, 8, 9, 10] = some false := by decide
+example : antragVollstaendig ⟨2026, 3, 1⟩ true false false false false true [1, 3, 4, 5, 6, 7, 8, 9, 10] = some true ∧
+    antragVollstaendig ⟨2026, 3, 1⟩ true false false false false true [1, 3, 4, 5, 6, 7, 8, 9] = some false ∧
+    antragVollstaendig ⟨2026, 3, 1⟩ true false false true false true [1, 3, 4, 5, 6, 7, 8, 9, 10] = some false ∧
+    antragVollstaendig ⟨2026, 3, 1⟩ true false true false false true [1, 3, 4, 5, 6, 7, 8, 9, 10] = some false ∧
+    antragVollstaendig ⟨2026, 3, 1⟩ true false false true true false [1, 3, 4, 5, 6, 7, 8, 9, 10] = some false ∧
+    antragVollstaendig ⟨2026, 3, 1⟩ false false false false false true [1, 3, 4, 5, 6, 7, 8, 9, 10] = some false := by decide
 
 end AustrianLawLean.WrWettG.Voraussetzungen

@@ -38,6 +38,8 @@ darf früher liegen.
 
 ## Rechnung (Lesarten)
 
+* Fristen, nach deren Ablauf eine Handlung der bisher berechtigten Person zu spät ist oder etwas verfällt (`nachFristende`): Ob das
+  Ende nach § 33 Abs 2 AVG auf den nächsten Werktag rückt, sagt das Gesetz nicht; dazwischen ist das Ergebnis `offen`.
 * „Erst nach Ablauf“ von zehn Jahren: Die Frist endet mit dem Ablauf des zehnten Jahrestages der Beisetzung; die Enterdigung ist
   erst am Tag danach zulässig. „Frühestens 30 Jahre nach“ der letzten Bestattung schließt den dreißigsten Jahrestag ein.
   Beide Lesarten rücken das Ende nicht auf einen Werktag (bloßer Zeitablauf).
@@ -152,24 +154,32 @@ def erneuerungBinnenFrist (stichtag anzeige erneuerung : Datum) : Option Wertung
       (Regel.avg33.ende (argKalender .offen) (anzeige.plusMonate 3).toTag).rechtzeitig erneuerung.toTag
      else .offen)
 
+/-- Ist die Frist, die rechnerisch am Tag `ende` endet, am Tag `tag` abgelaufen? `offen`, solange offen ist, ob das Ende nach
+§ 33 Abs 2 AVG auf den nächsten Werktag rückt (an diesen Fristen hängt eine Handlung der berechtigten Person). -/
+def nachFristende (ende tag : Datum) : Wertung :=
+  Wertung.nicht (Fristende.rechtzeitigMitOderOhneVerschiebung ende tag)
+
 /-- § 38 Abs 1: Lässt die bisher berechtigte Person die Leichenreste und Urnen nicht binnen sechs Monaten nach dem Erlöschen
 anderweitig beisetzen, dürfen sie in ein Gemeinschaftsgrab. Am letzten Tag der sechs Monate noch nicht. -/
-def gemeinschaftsgrabZulaessig (stichtag erloschen : Datum) (andersBeigesetzt : Bool) : Option Bool :=
-  abInKraft stichtag (!andersBeigesetzt && Datum.lt (erloschen.plusMonate 6) stichtag)
+def gemeinschaftsgrabZulaessig (stichtag erloschen : Datum) (andersBeigesetzt : Bool) : Option Wertung :=
+  abInKraft stichtag (Wertung.und (Wertung.ofBool (!andersBeigesetzt)) (nachFristende (erloschen.plusMonate 6) stichtag))
 
 /-- § 38 Abs 2 Satz 2: Darf die Gemeinde Denkmäler und andere Gegenstände entfernen? Nach den sechs Monaten, wenn sie nicht
 nachweislich an eine neue berechtigte Person übergeben sind und die Grabstelle nicht erhaltungswürdig ist (Lesart, siehe
 Kopf). -/
-def gemeindeDarfEntfernen (stichtag erloschen : Datum) (uebergeben erhaltungswuerdig : Bool) : Option Bool :=
-  abInKraft stichtag (!uebergeben && !erhaltungswuerdig && Datum.lt (erloschen.plusMonate 6) stichtag)
+def gemeindeDarfEntfernen (stichtag erloschen : Datum) (uebergeben erhaltungswuerdig : Bool) : Option Wertung :=
+  abInKraft stichtag (Wertung.und (Wertung.ofBool (!uebergeben && !erhaltungswuerdig))
+    (nachFristende (erloschen.plusMonate 6) stichtag))
 
 /-- § 38 Abs 2 letzter Satz: Gelagerte Gegenstände verfallen nach sechs Monaten Lagerung, wenn die bisher berechtigte Person sie
 trotz schriftlicher Aufforderung nicht an sich genommen hat. -/
-def verfallen (stichtag lagerbeginn : Datum) (aufgefordert abgeholt : Bool) : Option Bool :=
-  abInKraft stichtag (aufgefordert && !abgeholt && Datum.lt (lagerbeginn.plusMonate 6) stichtag)
+def verfallen (stichtag lagerbeginn : Datum) (aufgefordert abgeholt : Bool) : Option Wertung :=
+  abInKraft stichtag (Wertung.und (Wertung.ofBool (aufgefordert && !abgeholt))
+    (nachFristende (lagerbeginn.plusMonate 6) stichtag))
 
 /-- § 38 Abs 4: Urnen, die länger als zwölf Monate beim Bestattungsunternehmen liegen oder niemandem zugeordnet werden
-können, dürfen in ein Sammelgrab. -/
+können, dürfen in ein Sammelgrab. **Annahme:** Es ist keine Beisetzung erfolgt („ohne dass eine Beisetzung erfolgt ist“);
+die Funktion fragt das nicht ab. -/
 def sammelgrabZulaessig (stichtag uebernahme : Datum) (zuordenbar : Bool) : Option Bool :=
   abInKraft stichtag (!zuordenbar || Datum.lt (uebernahme.plusJahre 1) stichtag)
 
@@ -287,17 +297,17 @@ theorem erneuerung_grenze :
 /-- Sechs Monate nach dem Erlöschen (§ 38), sechs Monate Lagerung mit Aufforderung ohne Abholung, zwölf Monate für Urnen: am letzten Tag noch
 nicht, am Tag danach schon. -/
 theorem raeumung_grenzen :
-    gemeinschaftsgrabZulaessig ⟨2027, 6, 30⟩ ⟨2026, 12, 30⟩ false = some false ∧
-    gemeinschaftsgrabZulaessig ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ false = some true ∧
-    gemeinschaftsgrabZulaessig ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ true = some false ∧
-    gemeindeDarfEntfernen ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ false false = some true ∧
-    gemeindeDarfEntfernen ⟨2027, 6, 30⟩ ⟨2026, 12, 30⟩ false false = some false ∧
-    gemeindeDarfEntfernen ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ true false = some false ∧
-    gemeindeDarfEntfernen ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ false true = some false ∧
-    verfallen ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ true false = some true ∧
-    verfallen ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ false false = some false ∧
-    verfallen ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ true true = some false ∧
-    verfallen ⟨2027, 6, 30⟩ ⟨2026, 12, 30⟩ true false = some false ∧
+    gemeinschaftsgrabZulaessig ⟨2027, 6, 30⟩ ⟨2026, 12, 30⟩ false = some .nein ∧
+    gemeinschaftsgrabZulaessig ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ false = some .ja ∧
+    gemeinschaftsgrabZulaessig ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ true = some .nein ∧
+    gemeindeDarfEntfernen ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ false false = some .ja ∧
+    gemeindeDarfEntfernen ⟨2027, 6, 30⟩ ⟨2026, 12, 30⟩ false false = some .nein ∧
+    gemeindeDarfEntfernen ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ true false = some .nein ∧
+    gemeindeDarfEntfernen ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ false true = some .nein ∧
+    verfallen ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ true false = some .ja ∧
+    verfallen ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ false false = some .nein ∧
+    verfallen ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ true true = some .nein ∧
+    verfallen ⟨2027, 6, 30⟩ ⟨2026, 12, 30⟩ true false = some .nein ∧
     sammelgrabZulaessig ⟨2027, 3, 1⟩ ⟨2026, 3, 1⟩ true = some false ∧
     sammelgrabZulaessig ⟨2027, 3, 2⟩ ⟨2026, 3, 1⟩ true = some true ∧
     sammelgrabZulaessig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ false = some true := by decide

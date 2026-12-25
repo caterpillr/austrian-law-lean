@@ -51,14 +51,15 @@ Abgefragt: `ris.py judikatur "WettenG Wr §27" --gericht Vwgh` (6 Treffer, alle 
 
 * **Heute gibt es keine Tätigkeit mehr auf Grund einer Berechtigung von 1919 (`alt_seit_2021_aus`):** Spätestens mit Ende 2020 ist die
   Übergangszeit vorbei, gleich welche Befristung die alte Berechtigung hatte.
-* **Ohne fristgerechte Vorlage ist sie früher erloschen (`ohne_vorlage_erloschen`).** Der letzte Tag der Frist (13. oder 14. November
+* **Wer das Wettreglement nie vorlegte, dessen Berechtigung ist früher erloschen (`ohne_vorlage_erloschen`).** Der letzte Tag der Frist (13. oder 14. November
   2016) ist wegen des Sonntags `offen` (Lesart: materielle Frist, ob § 903 Satz 3 ABGB sinngemäß gilt, ist nicht entschieden).
 
 ## Nicht modelliert
 
 * § 27 Abs 2 (Anpassung des Wettreglements an § 15 Abs 2 lit c und d): keine eigene Funktion; die Frist ist die des Abs 3.
 * § 27 Abs 5 (anhängige Verfahren führt der Magistrat weiter) und die Zuständigkeitswechsel.
-* Welche Berechtigung welcher Fassung angehört: Eingabe.
+* Welche Berechtigung welcher Fassung angehört: **Annahme.** § 27 Abs 1 nennt bestimmte Fassungen des Gesetzes von 1919
+  (im Zitat mit […] gekürzt); `Altberechtigung` setzt voraus, dass die Berechtigung nach einer davon erteilt wurde.
 
 Keine Rechtsauskunft. Siehe README.
 -/

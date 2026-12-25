@@ -39,6 +39,8 @@ Die §§ 23, 29, 33 und 38 bis 40 gelten seit 1. Oktober 1986, § 32 seit 1. Apr
 
 ## Rechnung (Lesarten)
 
+* Fristen, nach deren Ablauf eine Handlung der bisher berechtigten Person zu spät ist oder etwas verfällt (`nachFristende`): Ob das
+  Ende nach § 33 Abs 2 AVG auf den nächsten Werktag rückt, sagt das Gesetz nicht; dazwischen ist das Ergebnis `offen`.
 * „Mindestens sechs Monate vor“: `BgldLBG.Grab.mindestensMonateVor`, mit offenem Bereich, wenn das zurückgerechnete Ende auf
   einen Werktag rücken könnte.
 * § 29 Abs 4: Die Mindestruhefrist läuft ab der Bestattung; reicht die offene Dauer nicht bis zum Ablauf des zehnten
@@ -184,13 +186,16 @@ def benachrichtigungRechtzeitig (stichtag zustellung ablauf : Datum) : Option We
 def anschlagRichtig (stichtag anschlag : Datum) (ablaufjahr : Nat) (ganzjaehrig : Bool) : Option Bool :=
   ab inKraft32 stichtag (anschlag.jahr + 1 == ablaufjahr && anschlag.monat == 12 && ganzjaehrig)
 
-/-- § 33 Abs 1: Nach sechs Monaten können Leichenreste und Urnen in ein Gemeinschaftsgrab. -/
-def gemeinschaftsgrabZulaessig (stichtag ende : Datum) : Option Bool :=
-  ab inKraft stichtag (Datum.lt (ende.plusMonate 6) stichtag)
+/-- § 33 Abs 1: Leichenreste und Urnen können in ein Gemeinschaftsgrab, „sofern sie der bisher Benutzungsberechtigte nicht
+innerhalb einer Frist von 6 Monaten anderweitig beisetzen läßt“ (`andersBeigesetzt`). -/
+def gemeinschaftsgrabZulaessig (stichtag ende : Datum) (andersBeigesetzt : Bool) : Option Wertung :=
+  ab inKraft stichtag (Wertung.und (Wertung.ofBool (!andersBeigesetzt))
+    (BgldLBG.Grab.nachFristende (ende.plusMonate 6) stichtag))
 
 /-- § 33 Abs 2: Verfall nach dreijähriger Lagerung, wenn die Gegenstände trotz schriftlicher Aufforderung nicht abgeholt wurden. -/
-def verfallen (stichtag lagerbeginn : Datum) (aufgefordert abgeholt : Bool) : Option Bool :=
-  ab inKraft stichtag (aufgefordert && !abgeholt && Datum.lt (lagerbeginn.plusJahre 3) stichtag)
+def verfallen (stichtag lagerbeginn : Datum) (aufgefordert abgeholt : Bool) : Option Wertung :=
+  ab inKraft stichtag (Wertung.und (Wertung.ofBool (aufgefordert && !abgeholt))
+    (BgldLBG.Grab.nachFristende (lagerbeginn.plusJahre 3) stichtag))
 
 /-- § 39: Beisetzungsgebühr innerhalb der Grenze (halbe Grabstellengebühr für zehn Jahre). -/
 def beisetzungImRahmen (stichtag : Datum) (grabstellengebuehr beisetzung : Nat) : Option Bool :=
@@ -249,12 +254,14 @@ theorem fristen_nach_ablauf :
     anschlagRichtig ⟨2026, 12, 1⟩ ⟨2026, 12, 1⟩ 2027 false = some false ∧
     anschlagRichtig ⟨2026, 11, 30⟩ ⟨2026, 11, 30⟩ 2027 true = some false ∧
     anschlagRichtig ⟨2027, 1, 2⟩ ⟨2027, 1, 2⟩ 2027 true = some false ∧
-    gemeinschaftsgrabZulaessig ⟨2027, 7, 1⟩ ⟨2026, 12, 31⟩ = some true ∧
-    gemeinschaftsgrabZulaessig ⟨2027, 6, 30⟩ ⟨2026, 12, 31⟩ = some false ∧
-    verfallen ⟨2030, 1, 2⟩ ⟨2027, 1, 1⟩ true false = some true ∧
-    verfallen ⟨2030, 1, 1⟩ ⟨2027, 1, 1⟩ true false = some false ∧
-    verfallen ⟨2030, 1, 2⟩ ⟨2027, 1, 1⟩ false false = some false ∧
-    verfallen ⟨2030, 1, 2⟩ ⟨2027, 1, 1⟩ true true = some false ∧
+    gemeinschaftsgrabZulaessig ⟨2027, 7, 1⟩ ⟨2026, 12, 31⟩ false = some .ja ∧
+    gemeinschaftsgrabZulaessig ⟨2027, 7, 1⟩ ⟨2026, 12, 31⟩ true = some .nein ∧
+    gemeinschaftsgrabZulaessig ⟨2027, 6, 30⟩ ⟨2026, 12, 31⟩ false = some .nein ∧
+    verfallen ⟨2030, 1, 2⟩ ⟨2027, 1, 1⟩ true false = some .offen ∧
+    verfallen ⟨2030, 1, 3⟩ ⟨2027, 1, 1⟩ true false = some .ja ∧
+    verfallen ⟨2030, 1, 1⟩ ⟨2027, 1, 1⟩ true false = some .nein ∧
+    verfallen ⟨2030, 1, 2⟩ ⟨2027, 1, 1⟩ false false = some .nein ∧
+    verfallen ⟨2030, 1, 2⟩ ⟨2027, 1, 1⟩ true true = some .nein ∧
     benachrichtigungRechtzeitig ⟨2027, 6, 30⟩ ⟨2027, 6, 30⟩ ⟨2027, 12, 31⟩ = some .ja ∧
     benachrichtigungRechtzeitig ⟨2027, 7, 1⟩ ⟨2027, 7, 1⟩ ⟨2027, 12, 31⟩ = some .nein := by decide
 

@@ -120,7 +120,8 @@ def anzeigeVorher (anzeige : Option Datum) (vorgang : Datum) : Wertung :=
   | some a => if Datum.lt a vorgang then .ja else if Datum.lt vorgang a then .nein else .offen
 
 /-- § 14 Abs 5: Darf ein hinzugenommenes oder ausgetauschtes Terminal am Tag `betrieb` betrieben werden? Erst **nach** der
-    schriftlichen Kenntnisnahme; am selben Tag `offen`. `none` vor dem 14. Mai 2016. -/
+    schriftlichen Kenntnisnahme; am selben Tag `offen`. `ja` heißt nur: § 14 Abs 5 steht nicht entgegen. `none` vor dem
+    14. Mai 2016. -/
 def terminalBetrieb (kenntnisnahme : Option Datum) (betrieb : Datum) : Option Wertung :=
   if vor betrieb ⟨2016, 5, 14⟩ then none else some (anzeigeVorher kenntnisnahme betrieb)
 
@@ -187,11 +188,13 @@ def wettscheinVollstaendig (stichtag : Datum) (vorhanden : List Nat) : Option Bo
 /-! ## §§ 17 und 18: Kennzeichnung und Zugaben -/
 
 /-- § 17 Abs 2 und 3: äußere Bezeichnung. Bei Vermittlung ist zusätzlich der Name der Abnehmerin oder des Abnehmers außerhalb
-    **und** innen anzubringen. `none` vor dem 7. Juli 2018. -/
-def bezeichnungGenuegt (stichtag : Datum) (name gegenstand : Bool) (vermittlung abnehmerAussen abnehmerInnen : Bool) :
-    Option Bool :=
+    **und** innen anzubringen. `deutlichLesbar`: „deutlich und dauerhaft“, „in gut sichtbarer Schrift“ (Wertung).
+    `none` vor dem 7. Juli 2018. -/
+def bezeichnungGenuegt (stichtag : Datum) (name gegenstand : Bool) (vermittlung abnehmerAussen abnehmerInnen : Bool)
+    (deutlichLesbar : Wertung) : Option Wertung :=
   if vor stichtag ⟨2018, 7, 7⟩ then none
-  else some (name && gegenstand && (!vermittlung || (abnehmerAussen && abnehmerInnen)))
+  else some (Wertung.und (Wertung.ofBool (name && gegenstand && (!vermittlung || (abnehmerAussen && abnehmerInnen))))
+    deutlichLesbar)
 
 /-- § 18 Abs 2: Darf man Wettkundinnen und Wettkunden etwas Geldwertes unentgeltlich geben? Nein. -/
 def unentgeltlicheZugabeErlaubt (stichtag : Datum) : Option Bool :=
@@ -213,7 +216,8 @@ def coronaBeruehrt (beginn ende : Datum) : Bool :=
 
 /-- § 23 Abs 4: Ist der Bescheid am Tag `bescheid` rechtzeitig, wenn die Verfügung am Tag `verfuegung` erging? Ein Monat; fällt der
     letzte Tag auf einen freien Tag, ist offen, ob er rückt (§ 33 Abs 2 AVG sinngemäß oder nicht). `nein`: die Verfügung gilt als
-    aufgehoben. `none` vor dem 14. Mai 2016. -/
+    aufgehoben. `bescheid` ist der Tag, an dem der Bescheid als erlassen gilt: „auch dann […], wenn er gemäß § 19 des
+    Zustellgesetzes wegen Unzustellbarkeit an die Behörde zurückgestellt worden ist“. `none` vor dem 14. Mai 2016. -/
 def bescheidRechtzeitig (verfuegung bescheid : Datum) : Option Wertung :=
   let ende := Datum.plusMonate verfuegung 1
   if vor verfuegung ⟨2016, 5, 14⟩ then none
@@ -222,9 +226,11 @@ def bescheidRechtzeitig (verfuegung bescheid : Datum) : Option Wertung :=
 
 /-! ## § 24: Beauftragte und höhere Strafe -/
 
-/-- § 24 Abs 5: Ist die Bestellung verantwortlicher Beauftragter am Tag `tag` wirksam? Erst **nachdem** Mitteilung **und** Nachweis
+/-- § 24 Abs 5: Steht diese Bestimmung der Bestellung verantwortlicher Beauftragter am Tag `tag` nicht entgegen? `ja` heißt
+    nicht, dass die Bestellung wirksam ist: § 9 Abs 4 VStG (Zustimmung, Anordnungsbefugnis, Wohnsitz, abgegrenzter Bereich) ist
+    nicht modelliert. Erst **nachdem** Mitteilung **und** Nachweis
     der Zustimmung eingelangt sind; am Tag des späteren Einlangens `offen`. -/
-def beauftragteWirksam (mitteilung zustimmung : Option Datum) (tag : Datum) : Option Wertung :=
+def beauftragteAbs5 (mitteilung zustimmung : Option Datum) (tag : Datum) : Option Wertung :=
   if vor tag ⟨2016, 5, 14⟩ then none
   else some (Wertung.und (anzeigeVorher mitteilung tag) (anzeigeVorher zustimmung tag))
 
@@ -345,10 +351,11 @@ example : wettscheinVollstaendig ⟨2026, 1, 1⟩ [0, 1, 2, 3, 4, 5, 6, 7] = som
     wettscheinVollstaendig ⟨2026, 1, 1⟩ [0, 1, 2, 3, 4, 5, 6] = some false ∧
     wettscheinVollstaendig ⟨2018, 10, 6⟩ [0, 1, 2, 3, 4, 5, 6] = none := by decide
 
-example : bezeichnungGenuegt ⟨2026, 1, 1⟩ true true false false false = some true ∧
-    bezeichnungGenuegt ⟨2026, 1, 1⟩ true true true true false = some false ∧
-    bezeichnungGenuegt ⟨2026, 1, 1⟩ true true true true true = some true ∧
-    bezeichnungGenuegt ⟨2026, 1, 1⟩ true false false false false = some false := by decide
+example : bezeichnungGenuegt ⟨2026, 1, 1⟩ true true false false false .ja = some .ja ∧
+    bezeichnungGenuegt ⟨2026, 1, 1⟩ true true true true false .ja = some .nein ∧
+    bezeichnungGenuegt ⟨2026, 1, 1⟩ true true true true true .ja = some .ja ∧
+    bezeichnungGenuegt ⟨2026, 1, 1⟩ true true false false false .offen = some .offen ∧
+    bezeichnungGenuegt ⟨2026, 1, 1⟩ true false false false false .ja = some .nein := by decide
 
 example : unentgeltlicheZugabeErlaubt ⟨2026, 1, 1⟩ = some false ∧ unentgeltlicheZugabeErlaubt ⟨2016, 5, 13⟩ = none := by decide
 
@@ -366,9 +373,9 @@ example : bescheidRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some .ja ∧ b
 example : bescheidRechtzeitig ⟨2020, 3, 2⟩ ⟨2020, 5, 20⟩ = some .offen ∧ bescheidRechtzeitig ⟨2020, 3, 2⟩ ⟨2020, 4, 2⟩ = some .ja ∧
     bescheidRechtzeitig ⟨2019, 3, 4⟩ ⟨2019, 5, 20⟩ = some .nein := by decide
 
-example : beauftragteWirksam (some ⟨2026, 3, 1⟩) (some ⟨2026, 3, 5⟩) ⟨2026, 3, 6⟩ = some .ja ∧
-    beauftragteWirksam (some ⟨2026, 3, 1⟩) (some ⟨2026, 3, 5⟩) ⟨2026, 3, 5⟩ = some .offen ∧
-    beauftragteWirksam (some ⟨2026, 3, 1⟩) none ⟨2026, 3, 6⟩ = some .nein := by decide
+example : beauftragteAbs5 (some ⟨2026, 3, 1⟩) (some ⟨2026, 3, 5⟩) ⟨2026, 3, 6⟩ = some .ja ∧
+    beauftragteAbs5 (some ⟨2026, 3, 1⟩) (some ⟨2026, 3, 5⟩) ⟨2026, 3, 5⟩ = some .offen ∧
+    beauftragteAbs5 (some ⟨2026, 3, 1⟩) none ⟨2026, 3, 6⟩ = some .nein := by decide
 
 /-- Gewinn 800 000 Euro: bis 1 Million ja, bis 1,6 Millionen offen, darüber nein. Gewinn 200 000 Euro: bis 400 000 ja, bis
     1 Million offen. Gewinn nicht bezifferbar: 1 Million. -/

@@ -30,6 +30,8 @@ zählen.
 
 ## Nicht modelliert
 
+* Verschulden und Zurechnungsfähigkeit (§§ 3 bis 6 VStG): `uebertretung` setzt voraus, dass beides vorliegt und kein
+  Rechtfertigungsgrund greift.
 * § 41 Abs 3 (Herstellung des gesetzmäßigen Zustands), Verfall, Verjährung, Strafbemessung.
 -/
 

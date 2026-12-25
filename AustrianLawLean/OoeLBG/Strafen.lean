@@ -30,6 +30,8 @@ Fällen oder bei wiederholter Übertretung daneben Arrest bis zu einer Woche. `s
 
 ## Nicht modelliert
 
+* Verschulden und Zurechnungsfähigkeit (§§ 3 bis 6 VStG): `uebertretung` setzt voraus, dass beides vorliegt und kein
+  Rechtfertigungsgrund greift.
 * § 39 Abs 3 (Herstellung des gesetzmäßigen Zustands), Strafbemessung, Verjährung.
 -/
 
@@ -79,12 +81,12 @@ example : strafbarkeit ⟨2026, 1, 1⟩ ⟨false, false, true, false, false, fal
   nur_groeblich _ (by decide)
 
 /-- Eine strengere Strafdrohung oder Gerichtszuständigkeit schließt die Übertretung aus. -/
-theorem strengere_verdraengt (d : Datum) (t : Tat) (h : t.strengereStrafe = true) (n : Nat) :
+theorem strengere_verdraengt (d : Datum) (t : Tat) (h : (t.strengereStrafe || t.gerichtlich) = true) (n : Nat) :
     strafbarkeit d t ≠ some (.uebertretung n) := by
   unfold strafbarkeit
   split
   · simp
-  · split <;> simp [h]
+  · split <;> simp_all
 
 /-- Anwendung: zugleich strenger bedroht. -/
 example : strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, false, false, false, false, false, true, false⟩ ≠ some (.uebertretung 300000) :=

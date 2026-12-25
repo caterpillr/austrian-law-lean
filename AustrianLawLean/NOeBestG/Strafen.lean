@@ -33,6 +33,8 @@ für die übrigen Übertretungen höchstens 500 Euro vor. `strafbarkeit` sagt f�
 
 ## Nicht modelliert
 
+* Verschulden und Zurechnungsfähigkeit (§§ 3 bis 6 VStG): `uebertretung` setzt voraus, dass beides vorliegt und kein
+  Rechtfertigungsgrund greift.
 * Die Tatbestandsmerkmale der einzelnen Ziffern, § 40 in früheren Fassungen, VStG im Übrigen.
 -/
 

@@ -59,9 +59,10 @@ open Betrieb in
 theorem frage_gratisgetraenk : unentgeltlicheZugabeErlaubt ⟨2026, 1, 1⟩ = some false := by decide
 
 open Betrieb in
-/-- **Frage:** Der Magistrat hat am 4. März 2026 die Beschlagnahme meiner Wettterminals angeordnet (§ 23 Abs 2). Gilt die Beschlagnahme als aufgehoben, wenn ich bis
-    8. April keinen Bescheid habe?
-    **Antwort:** Ja. Der schriftliche Bescheid muss binnen eines Monats ergehen (§ 23 Abs 4); der 4. April 2026 ist ein Samstag.
+/-- **Frage:** Der Magistrat in Wien hat am 4. März 2026 die Beschlagnahme meiner Wettterminals angeordnet (§ 23 Abs 2 Wiener
+    Wettengesetz). Gilt die Beschlagnahme als aufgehoben, wenn bis 8. April kein Bescheid erlassen wurde?
+    **Antwort:** Ja. Dass ich keinen erhalten habe, genügt aber nicht: Ein als unzustellbar an die Behörde zurückgestellter
+    Bescheid gilt als erlassen (§ 23 Abs 4). Der schriftliche Bescheid muss binnen eines Monats ergehen (§ 23 Abs 4); der 4. April 2026 ist ein Samstag.
     Ein am 7. April erlassener Bescheid ist im Modell offen (je nachdem, ob das Ende auf den Werktag rückt), ein am 8. April
     erlassener ist zu spät. -/
 theorem frage_beschlagnahme :

@@ -47,7 +47,7 @@ Abgefragt (VwGH): `ris.py judikatur "WettenG Wr §7"`, `"… §8"`, `"… §9"`:
 ## Nicht modelliert
 
 * „unverzüglich“ in § 7 Abs 1 (Wertung ohne Tageszahl) und die Folgen, wenn die Behörde die zwei Monate versäumt (nicht geregelt).
-* Ob die zwei Monate des § 7 Abs 2 und 3 auf einen Werktag rücken (§ 33 Abs 2 AVG): Die Funktion nennt nur den rechnerischen Tag, an
+* Ob die zwei Monate des § 7 Abs 2 und 3 auf einen Werktag rücken (§ 33 Abs 2 AVG), ist offen: Die Funktion nennt nur den rechnerischen Tag, an
   dem keine Handlung der Partei hängt. Ebenso die Sonderregeln der COVID-19-Zeit 2020 (nicht geprüft).
 * § 9 Abs 1 (Ruhen ist der Behörde und der Fachorganisation der Wirtschaftskammer bekannt zu geben): ohne Frist und Rechtsfolge.
 * § 8 Abs 2 lit a bis c: Ob eine Voraussetzung weggefallen ist, ist Eingabe (§§ 4, 5 und 11: `Voraussetzungen`, `Bewilligung`).
@@ -114,6 +114,9 @@ structure Bewilligungsstand where
   neuerNachweisBis : Option Datum
   /-- lit e: Tag der Rechtskraft der Entziehung. -/
   entzogenAm : Option Datum
+  /-- Tag, an dem die Bewilligung nach der Stammfassung erloschen ist (dort § 8 Abs 1 lit f und g: zwei Bestrafungen,
+  versäumte Anzeige; 14. Mai 2016 bis 6. Juli 2018). Eine so erloschene Bewilligung bleibt erloschen. -/
+  frueherErloschenAm : Option Datum
 
 /-- § 8 Abs 1 in der geltenden Fassung (LGBl. Nr. 40/2018, § 30 Abs 6). -/
 def erloeschenGeltungAb : Datum := ⟨2018, 7, 7⟩
@@ -133,7 +136,8 @@ def bonitaetAbgelaufen (b : Bewilligungsstand) (stichtag : Datum) : Bool :=
 def erloschen (b : Bewilligungsstand) (stichtag : Datum) : Option Bool :=
   if Datum.lt stichtag erloeschenGeltungAb then none
   else some (Datum.lt b.befristetBis stichtag || eingetreten b.zurueckgelegtAm stichtag || eingetreten b.untergangAm stichtag
-    || bonitaetAbgelaufen b stichtag || eingetreten b.entzogenAm stichtag)
+    || bonitaetAbgelaufen b stichtag || eingetreten b.entzogenAm stichtag
+    || b.frueherErloschenAm.any (fun e => Datum.lt e erloeschenGeltungAb))
 
 /-- § 8 Abs 2 lit a, b, c und f: die Entziehungsgründe (lit d und e stehen in `Bewilligung`). -/
 structure Entziehungslage where
@@ -230,7 +234,7 @@ example : entscheidungBis ⟨2026, 3, 2⟩ = some ⟨2026, 5, 2⟩ ∧ entscheid
 example : nachweise .verantwortlichePerson = (true, true) ∧ nachweise .geschaeftsfuehrung = (true, false) := by decide
 
 /-- Bewilligt bis 30. 6. 2027, Bonitätsnachweis bis 30. 6. 2026. -/
-def musterStand : Bewilligungsstand := ⟨⟨2027, 6, 30⟩, none, none, some ⟨2026, 6, 30⟩, none, none, none⟩
+def musterStand : Bewilligungsstand := ⟨⟨2027, 6, 30⟩, none, none, some ⟨2026, 6, 30⟩, none, none, none, none⟩
 
 /-- Am letzten Tag des Nachweises besteht die Bewilligung, am Tag danach nicht; ein Nachweis am letzten Tag erhält sie, einer am
     nächsten Tag nicht. -/
@@ -243,6 +247,9 @@ example : erloschen musterStand ⟨2026, 6, 30⟩ = some false ∧ erloschen mus
     erloschen { musterStand with untergangAm := some ⟨2026, 5, 1⟩ } ⟨2026, 5, 1⟩ = some true ∧
     erloschen { musterStand with entzogenAm := some ⟨2026, 5, 1⟩ } ⟨2026, 5, 2⟩ = some true ∧
     erloschen musterStand ⟨2018, 7, 6⟩ = none ∧ erloschen musterStand ⟨2018, 7, 7⟩ = some false := by decide
+
+/-- Nach der Stammfassung erloschen bleibt erloschen. -/
+example : erloschen { musterStand with frueherErloschenAm := some ⟨2017, 3, 1⟩ } ⟨2026, 1, 1⟩ = some true := by decide
 
 /-- Auch der neue Nachweis läuft ab: bis 31. Dezember 2026 bewilligt, am 1. Jänner 2027 erloschen. -/
 example : erloschen { musterStand with neuerNachweisAm := some ⟨2026, 6, 1⟩, neuerNachweisBis := some ⟨2026, 12, 31⟩ }

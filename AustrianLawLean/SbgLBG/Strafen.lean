@@ -28,6 +28,8 @@ Fällen oder bei wiederholter Übertretung daneben Arrest bis zu zwei Wochen. `s
 
 ## Nicht modelliert
 
+* Verschulden und Zurechnungsfähigkeit (§§ 3 bis 6 VStG): `uebertretung` setzt voraus, dass beides vorliegt und kein
+  Rechtfertigungsgrund greift.
 * Strafbemessung, Verjährung, die einzelnen Gebote und Verbote.
 -/
 

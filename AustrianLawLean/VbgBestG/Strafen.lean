@@ -35,6 +35,8 @@ Diese Fassung gilt seit 1. Jänner 2018. `strafbarkeit` sagt für frühere Taten
 
 ## Nicht modelliert
 
+* Verschulden und Zurechnungsfähigkeit (§§ 3 bis 6 VStG): `uebertretung` setzt voraus, dass beides vorliegt und kein
+  Rechtfertigungsgrund greift.
 * Die Aufzählung der Paragraphen in lit a wird nicht geprüft: ob eine Bestimmung darunter fällt, ist Eingabe (`verstossLitA`).
 * § 65 Abs 2, § 22 Abs 2 VStG, Strafbemessung, Verjährung.
 -/
