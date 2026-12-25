@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.GewO.Aussage
 import AustrianLawLean.GewO.Ausnahmen3
 
 /-!
@@ -55,12 +56,14 @@ Zu den §§ 84p, 84q und 84r ist im RIS nichts abgefragt.
 ## Annahmen
 
 * ‚Bis längstens vier Wochen nach der rechtskräftigen Genehmigung‘ sind 28 Tage ab dem Tag der Rechtskraft. Es ist eine Pflicht, keine Verfahrensfrist: Fällt der letzte Tag auf einen freien Tag, ist zwischen beiden Tagen offen.
-* Eine Altanlage ist eine, die am 1. Jänner 2006 (beziehungsweise 1. Jänner 2011) bereits genehmigt war.
+* Eine Altanlage ist eine, die am 1. Jänner 2006 (beziehungsweise 1. Jänner 2011) bereits genehmigt war. Wird eine Altanlage später wesentlich geändert, gilt für die Änderung die Vier-Wochen-Frist (Abs 1
+  beziehungsweise 2 Satz 1); dann ist `genehmigtVorStichtag` nicht zu setzen, der Termin für den Altbestand ist daneben gesondert zu prüfen.
 * Die Werte sind in Zehntel-Dezibel A-bewertet.
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10007517/p84p/t1/satz4: Verordnungsermächtigung an den Bundesminister (Behördenpflicht ohne Folge).
+* @nicht-modelliert 10007517/p84p/t1/satz4: Verordnungsermächtigung an den Bundesminister. Eine Verordnung kann Messungen und Aufzeichnungen auch für bereits genehmigte Anlagen festlegen; welche, ist nicht gelesen. Eine solche
+  Pflicht geht als `verpflichtet` in `datenUebermittlung` ein.
 * @nicht-modelliert 10007517/p84q/abs1/satz3: Plausibilitätsprüfung und Weiterleitung durch die Behörde, ohne Folge für den Inhaber.
 * @nicht-modelliert 10007517/p84q/abs2/satz3: Plausibilitätsprüfung und Weiterleitung durch die Behörde, ohne Folge für den Inhaber.
 
@@ -118,9 +121,11 @@ inductive Stadtstufe where
   | klein
   deriving DecidableEq, Repr
 
-/-- **§ 84q Abs 1 Satz 1, Abs 2 Satz 1:** Die Einwohnerzahl muss die Schwelle übersteigen. -/
-def stadtstufe (einwohner : Nat) : Stadtstufe :=
+private def stufeNachEinwohnern (einwohner : Nat) : Stadtstufe :=
   if 250000 < einwohner then .gross else if 100000 < einwohner then .mittel else .klein
+
+/-- **§ 84q Abs 1 Satz 1, Abs 2 Satz 1:** Die Einwohnerzahl muss die Schwelle übersteigen. -/
+def stadtstufe (tag : Datum) (einwohner : Nat) : Option Stadtstufe := seit fassung84p tag (stufeNachEinwohnern einwohner)
 
 /-- Die Meldepflicht einer Anlage. -/
 inductive Meldepflicht84q where
@@ -141,15 +146,16 @@ inductive Meldepflicht84q where
 def meldefrist (tag : Datum) (anlage3 : Bool) (einwohner : Nat) (genehmigtVorStichtag : Bool) (rechtskraft : Datum) : Option Meldepflicht84q :=
   seit fassung84p tag (
     if !anlage3 then .keine
-    else match stadtstufe einwohner with
+    else match stufeNachEinwohnern einwohner with
       | .klein => .keine
       | .gross => if genehmigtVorStichtag then .altanlage ⟨2006, 12, 1⟩ else .neu (Datum.plusTage rechtskraft 28)
       | .mittel => if genehmigtVorStichtag then .altanlage ⟨2011, 3, 1⟩ else .neu (Datum.plusTage rechtskraft 28))
 
-/-- Ob die Meldung am Tag `am` rechtzeitig war; freie Endtage sind offen. -/
-def meldungRechtzeitig : Meldepflicht84q → Datum → Option Wertung
-  | .keine, _ => none
-  | .altanlage b, am | .neu b, am => some (rechtzeitigMitOderOhneVerschiebung b am)
+/-- Ob die Meldung am Tag `am` rechtzeitig war; freie Endtage sind offen. Ohne Meldepflicht sagt die Frist nichts. -/
+def meldungRechtzeitig (tag : Datum) (m : Meldepflicht84q) (am : Datum) : Option (Aussage Wertung) :=
+  seit fassung84p tag (match m with
+    | .keine => .nichtGeregelt
+    | .altanlage b | .neu b => .gilt (rechtzeitigMitOderOhneVerschiebung b am))
 
 /-- **§ 84q Abs 3 Satz 1 und 2:** An einem Punkt der Betriebsanlagengrenze ist der Wert anzugeben, wenn Lden 55 dB oder Lnight 50 dB erreicht oder übersteigt; sonst genügt die begründete Angabe, dass sie unterschritten
     werden (Werte in Zehntel-Dezibel).
@@ -240,7 +246,7 @@ private def heute : Datum := ⟨2026, 12, 25⟩
 
 /-- **§ 84q Abs 1 und 2:** 100 000 und 250 000 selbst reichen nicht. -/
 theorem einwohnerschwelle_uebersteigt :
-    stadtstufe 100000 = .klein ∧ stadtstufe 100001 = .mittel ∧ stadtstufe 250000 = .mittel ∧ stadtstufe 250001 = .gross ∧
+    stadtstufe heute 100000 = some .klein ∧ stadtstufe heute 100001 = some .mittel ∧ stadtstufe heute 250000 = some .mittel ∧ stadtstufe heute 250001 = some .gross ∧
     meldefrist heute true 100000 false ⟨2026, 1, 1⟩ = some .keine ∧ meldefrist heute false 300000 false ⟨2026, 1, 1⟩ = some .keine := by decide
 
 set_option maxRecDepth 100000 in
@@ -248,9 +254,9 @@ set_option maxRecDepth 100000 in
 theorem vier_wochen_und_altanlagen :
     meldefrist heute true 300000 false ⟨2026, 3, 24⟩ = some (.neu ⟨2026, 4, 21⟩) ∧ meldefrist heute true 150000 false ⟨2026, 3, 24⟩ = some (.neu ⟨2026, 4, 21⟩) ∧
     meldefrist heute true 300000 true ⟨2026, 3, 24⟩ = some (.altanlage ⟨2006, 12, 1⟩) ∧ meldefrist heute true 150000 true ⟨2026, 3, 24⟩ = some (.altanlage ⟨2011, 3, 1⟩) ∧
-    meldungRechtzeitig (.neu ⟨2026, 4, 21⟩) ⟨2026, 4, 21⟩ = some .ja ∧ meldungRechtzeitig (.neu ⟨2026, 4, 21⟩) ⟨2026, 4, 22⟩ = some .nein ∧
-    meldungRechtzeitig (.altanlage ⟨2006, 12, 1⟩) ⟨2006, 12, 2⟩ = some .nein ∧ meldungRechtzeitig .keine heute = none ∧
-    meldungRechtzeitig (.neu ⟨2026, 4, 18⟩) ⟨2026, 4, 20⟩ = some .offen ∧ meldefrist ⟨2015, 7, 9⟩ true 300000 false ⟨2015, 1, 1⟩ = none := by decide
+    meldungRechtzeitig heute (.neu ⟨2026, 4, 21⟩) ⟨2026, 4, 21⟩ = some (.gilt .ja) ∧ meldungRechtzeitig heute (.neu ⟨2026, 4, 21⟩) ⟨2026, 4, 22⟩ = some (.gilt .nein) ∧
+    meldungRechtzeitig heute (.altanlage ⟨2006, 12, 1⟩) ⟨2006, 12, 2⟩ = some (.gilt .nein) ∧ meldungRechtzeitig heute .keine heute = some .nichtGeregelt ∧ stadtstufe ⟨2015, 7, 9⟩ 1 = none ∧ meldungRechtzeitig ⟨2015, 7, 9⟩ .keine heute = none ∧
+    meldungRechtzeitig heute (.neu ⟨2026, 4, 18⟩) ⟨2026, 4, 20⟩ = some (.gilt .offen) ∧ meldefrist ⟨2015, 7, 9⟩ true 300000 false ⟨2015, 1, 1⟩ = none := by decide
 
 /-- **§ 84q Abs 3 Satz 2:** Genau 55 dB oder genau 50 dB reichen. -/
 theorem pegel_erreicht_genuegt :

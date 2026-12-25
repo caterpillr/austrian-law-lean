@@ -1,3 +1,4 @@
+import AustrianLawLean.GewO.Aussage
 import AustrianLawLean.GewO.UnfallPflichten84d
 
 /-!
@@ -67,6 +68,8 @@ Zu den §§ 84k, 84l und 84n ist im RIS nichts abgefragt.
 
 * **Ein und drei Jahre sind Höchstabstände, von denen die Behörde abweichen darf (`hoechstabstand_inspektion`).** Nur mit einer systematischen Bewertung der Gefahren, im Inspektionsprogramm festgelegt.
 * **Nach einem bedeutenden Verstoß muss die zweite Inspektion binnen sechs Monaten stattfinden (`zusatzinspektion_sechs_monate`).**
+* **Nach einem schweren Unfall kommt die Inspektion jedenfalls, ohne dass die Behörde sie für angemessen halten müsste (`unfall_inspektion_jedenfalls`).**
+* **Bei einer Überprüfung dürfen Betriebsangehörige zum Sicherheitsmanagement befragt und gefährliche Stoffe nachgezählt werden (`befragung_und_bestandskontrolle`).**
 * **Untersagen muss die Behörde bei eindeutig unzureichenden Maßnahmen, nicht umgesetzten Inspektionsmaßnahmen oder fehlenden Unterlagen, die eine Beurteilung verhindern (`untersagung_drei_wege`).**
 * **§ 84l Abs 1 nennt ‚§ 84d Abs. 1 Z 1, und Z 5‘:** Das Komma ist vermutlich ein Schreibfehler; gelesen ist Z 1 und Z 5.
 
@@ -78,6 +81,10 @@ Zu den §§ 84k, 84l und 84n ist im RIS nichts abgefragt.
 ## Nicht modelliert
 
 * @nicht-modelliert 10007517/p84k/abs1: Behördenpflicht ohne Folge für den Betrieb (ein System erstellen und überwachen).
+* @nicht-modelliert 10007517/p84k/abs3: Inhalt des Inspektionsplans (Z 1 bis 8), Behördenpflicht ohne Folge für den Betrieb.
+* @nicht-modelliert 10007517/p84k/abs4/satz3: Kriterien der behördlichen Bewertung samt Z 1 und 2; ob die Behörde anderes festgelegt hat, ist Eingabe.
+* @nicht-modelliert 10007517/p84k/abs4/z1: Kriterium der behördlichen Bewertung (Auswirkung auf Gesundheit und Umwelt).
+* @nicht-modelliert 10007517/p84k/abs4/z2: Kriterium der behördlichen Bewertung (Einhaltung der Anforderungen).
 * @nicht-modelliert 10007517/p84k/abs6/satz1: Niederschrift, Behördenpflicht ohne Folge.
 * @nicht-modelliert 10007517/p84k/abs6/satz5: Geheimhaltung, Behördenpflicht ohne Folge.
 * @nicht-modelliert 10007517/p84l/abs1: Weiterleitung an den Bundesminister, Behördenpflicht.
@@ -85,7 +92,6 @@ Zu den §§ 84k, 84l und 84n ist im RIS nichts abgefragt.
 * @nicht-modelliert 10007517/p84l/abs3/satz2: Behördenpflicht (Angaben einholen und verwenden).
 * @nicht-modelliert 10007517/p84l/abs3/satz4: Behördenpflicht (Informationen an den Inhaber geben).
 * @nicht-modelliert 10007517/p84l/abs5: Weiterleitung an die Raumplanung, Behördenpflicht.
-* @nicht-modelliert 10007517/p84l/abs6: Prüfung und Weiterleitung der Unfallmeldung, Behördenpflicht.
 * @nicht-modelliert 10007517/p84l/abs7/satz2: Inhalt der Analyse, Behördenpflicht.
 * @nicht-modelliert 10007517/p84l/abs7/satz3: Überprüfung und Empfehlungen der Behörde.
 * @nicht-modelliert 10007517/p84l/abs7/satz4: Zusammenfassung an den Bundesminister, Behördenpflicht.
@@ -126,32 +132,39 @@ structure Pruefthemen where
   oeffentlichkeit : Bool
   deriving Repr
 
-/-- **§ 84k Abs 2:** Das System besteht aus Plan und Programm; die Überprüfung muss diese vier Punkte erfassen, und Betriebsangehörige dürfen befragt und Stoffbestände kontrolliert werden.
-    * @key 10007517/p84k/abs2/satz1
-    * @key 10007517/p84k/abs2/satz2 -/
+/-- **§ 84k Abs 2 Satz 1:** Das System besteht aus Plan und Programm; die Überprüfung muss die vier Punkte erfassen.
+    * @key 10007517/p84k/abs2/satz1 -/
 def systemVollstaendig (tag : Datum) (plan programm : Bool) (themen : Pruefthemen) : Option Bool :=
   seit fassung84k tag (plan && programm && themen.verhuetung && themen.begrenzung && themen.berichtStimmt && themen.oeffentlichkeit)
 
-/-- Die acht Einzelheiten des Inspektionsplans (Abs 3 Z 1 bis 8). -/
-def planZiffern : List Nat := [1, 2, 3, 4, 5, 6, 7, 8]
+/-- Was bei einer Überprüfung nach § 338 gemacht werden soll. -/
+inductive Massnahme84k where
+  /-- Eine Person als Auskunftsperson befragen. -/
+  | befragung (betriebsangehoerig ueberSicherheitsmanagement : Bool)
+  /-- Den Bestand an gefährlichen Stoffen kontrollieren. -/
+  | bestandskontrolle
+  deriving DecidableEq, Repr
 
-/-- **§ 84k Abs 3:** Die Ziffern, die im Plan fehlen.
-    * @key 10007517/p84k/abs3/satz1
-    * @key 10007517/p84k/abs3/z1
-    * @key 10007517/p84k/abs3/z2
-    * @key 10007517/p84k/abs3/z3
-    * @key 10007517/p84k/abs3/z4
-    * @key 10007517/p84k/abs3/z5
-    * @key 10007517/p84k/abs3/z6
-    * @key 10007517/p84k/abs3/z7
-    * @key 10007517/p84k/abs3/z8 -/
-def planLuecken (tag : Datum) (enthalten : List Nat) : Option (List Nat) :=
-  seit fassung84k tag (planZiffern.filter fun z => !enthalten.contains z)
+/-- Ob § 84k Abs 2 Satz 2 die Maßnahme erlaubt. -/
+inductive Befugnis84k where
+  | darf
+  /-- Aus diesem Satz folgt die Befugnis nicht. -/
+  | nichtAusDiesemSatz
+  deriving DecidableEq, Repr
+
+/-- **§ 84k Abs 2 Satz 2:** Im Rahmen einer Überprüfung dürfen Betriebsangehörige über ihre Tätigkeiten im Sicherheitsmanagement befragt und der Stoffbestand kontrolliert werden.
+    * @key 10007517/p84k/abs2/satz2 -/
+def befugnis84k (tag : Datum) (imRahmenEinerUeberpruefung : Bool) (m : Massnahme84k) : Option Befugnis84k :=
+  seit fassung84k tag (
+    if !imRahmenEinerUeberpruefung then .nichtAusDiesemSatz
+    else match m with
+      | .befragung angehoerig thema => if angehoerig && thema then .darf else .nichtAusDiesemSatz
+      | .bestandskontrolle => .darf)
 
 /-! ## § 84k Abs 4: Abstände der Vor-Ort-Überprüfung -/
 
-/-- Der Höchstabstand in Jahren; `none`: keine Vor-Ort-Pflicht aus dem Satz. -/
-def hoechstabstandJahre : Klasse84 → Option Nat
+/-- Der Höchstabstand in Jahren; ohne Vor-Ort-Pflicht aus dem Satz kein Wert. -/
+private def hoechstabstandJahre : Klasse84 → Option Nat
   | .obere => some 1
   | .untere => some 3
   | _ => none
@@ -160,18 +173,11 @@ def hoechstabstandJahre : Klasse84 → Option Nat
     dazu aus diesem Satz nichts zu sagen).
     * @key 10007517/p84k/abs4/satz1
     * @key 10007517/p84k/abs4/satz2 -/
-def inspektionUeberfaellig (tag letzte : Datum) (k : Klasse84) (andersFestgelegt : Bool) : Option Wertung :=
-  match hoechstabstandJahre k with
-  | none => none
-  | some n => if andersFestgelegt then none else
-      seit fassung84k tag (Wertung.nicht (rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre letzte n) tag))
-
-/-- **§ 84k Abs 4 Satz 3:** Bei der Bewertung sind mögliche Auswirkung und nachweisliche Einhaltung in Betracht zu ziehen; ob eine Abweichung darauf gestützt ist.
-    * @key 10007517/p84k/abs4/satz3
-    * @key 10007517/p84k/abs4/z1
-    * @key 10007517/p84k/abs4/z2 -/
-def bewertungVollstaendig (tag : Datum) (auswirkungBetrachtet einhaltungBetrachtet : Bool) : Option Bool :=
-  seit fassung84k tag (auswirkungBetrachtet && einhaltungBetrachtet)
+def inspektionUeberfaellig (tag letzte : Datum) (k : Klasse84) (andersFestgelegt : Bool) : Option (Aussage Wertung) :=
+  seit fassung84k tag (match hoechstabstandJahre k with
+  | none => .nichtGeregelt
+  | some n => if andersFestgelegt then .nichtGeregelt
+      else .gilt (Wertung.nicht (rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre letzte n) tag)))
 
 /-! ## § 84k Abs 5 und 6: zusätzliche Inspektionen und Schlussfolgerungen -/
 
@@ -181,23 +187,24 @@ structure Anlass where
   unfallOderZwischenfall : Bool
   beinaheUnfall : Bool
   nichteinhaltung : Bool
+  /-- Ein schwerer Unfall ist eingetreten (§ 84l Abs 7 Satz 1). -/
+  schwererUnfall : Bool
   deriving Repr
 
-/-- **§ 84k Abs 5 Satz 1:** Nicht routinemäßige Inspektion, wenn die Behörde sie wegen eines dieser Anlässe für angemessen hält; ohne Anlass folgt aus dem Satz keine.
-    * @key 10007517/p84k/abs5/satz1 -/
-def nichtRoutinemaessigeNoetig (tag : Datum) (a : Anlass) (angemessen : Wertung) : Option Wertung :=
-  seit fassung84k tag (
-    Wertung.und (.ofBool (a.beschwerdenSchwerwiegend || a.unfallOderZwischenfall || a.beinaheUnfall || a.nichteinhaltung)) angemessen)
-
-/-- **§ 84k Abs 5 Satz 2 und § 84l Abs 7 Satz 1:** Nach einem bedeutenden Verstoß bei einer Programm-Inspektion die zusätzliche längstens sechs Monate später; der späteste Tag.
-    * @key 10007517/p84k/abs5/satz2 -/
-def zusatzinspektionBis (tag vorige : Datum) (bedeutenderVerstoss : Bool) : Option (Option Datum) :=
-  seit fassung84k tag (if bedeutenderVerstoss then some (Datum.plusMonate vorige 6) else none)
-
-/-- **§ 84l Abs 7 Satz 1:** Nach einem schweren Unfall jedenfalls eine Inspektion zur Analyse der Ursachen.
+/-- **§ 84k Abs 5 Satz 1 und § 84l Abs 7 Satz 1:** Nach einem schweren Unfall ist jedenfalls zu inspizieren (Analyse der Ursachen). Sonst: nicht routinemäßige Inspektion, wenn die Behörde sie wegen eines der
+    Anlässe für angemessen hält; ohne Anlass folgt aus dem Satz keine.
+    * @key 10007517/p84k/abs5/satz1
     * @key 10007517/p84l/abs7/satz1 -/
-def unfallinspektion (tag : Datum) (schwererUnfall : Bool) : Option Bool :=
-  seit fassung84l tag schwererUnfall
+def nichtRoutinemaessigeNoetig (tag : Datum) (a : Anlass) (angemessen : Wertung) : Option Wertung :=
+  if a.schwererUnfall && !Datum.le fassung84l tag then none else
+  seit fassung84k tag (
+    if a.schwererUnfall then .ja
+    else Wertung.und (.ofBool (a.beschwerdenSchwerwiegend || a.unfallOderZwischenfall || a.beinaheUnfall || a.nichteinhaltung)) angemessen)
+
+/-- **§ 84k Abs 5 Satz 2:** Nach einem bedeutenden Verstoß bei einer Programm-Inspektion die zusätzliche längstens sechs Monate später; der späteste Tag.
+    * @key 10007517/p84k/abs5/satz2 -/
+def zusatzinspektionBis (tag vorige : Datum) (bedeutenderVerstoss : Bool) : Option (Aussage Datum) :=
+  seit fassung84k tag (if bedeutenderVerstoss then .gilt (Datum.plusMonate vorige 6) else .nichtGeregelt)
 
 /-- **§ 84k Abs 6 Satz 2 und 4:** Schlussfolgerungen an den Inhaber und Bekanntgabe im Internet, je längstens vier Monate nach der Inspektion; der späteste Tag.
     * @key 10007517/p84k/abs6/satz2
@@ -207,9 +214,16 @@ def behoerdeBis (tag inspektion : Datum) : Option Datum :=
 
 /-- **§ 84k Abs 6 Satz 3:** Der Inhaber leitet die Maßnahmen innerhalb angemessener Zeit nach Erhalt ein.
     * @key 10007517/p84k/abs6/satz3 -/
-def massnahmenEingeleitet (tag : Datum) (schlussfolgerungenErhalten eingeleitet : Bool) (inAngemessenerZeit : Wertung) : Option Wertung :=
-  if !schlussfolgerungenErhalten then none else
-    seit fassung84k tag (Wertung.und (.ofBool eingeleitet) inAngemessenerZeit)
+def massnahmenEingeleitet (tag : Datum) (schlussfolgerungenErhalten eingeleitet : Bool) (inAngemessenerZeit : Wertung) : Option (Aussage Wertung) :=
+  seit fassung84k tag (if !schlussfolgerungenErhalten then .nichtGeregelt else .gilt (Wertung.und (.ofBool eingeleitet) inAngemessenerZeit))
+
+/-! ## § 84l Abs 6: Meldung eines schweren Unfalls -/
+
+/-- **§ 84l Abs 6:** Nach Einlangen der Unfallmeldung (oder ihrer Aktualisierung) prüft die Behörde die Vollständigkeit und fordert den Betriebsinhaber erforderlichenfalls zur Vervollständigung auf:
+    `true` heißt, er ist aufzufordern.
+    * @key 10007517/p84l/abs6 -/
+def aufforderungZurVervollstaendigung (tag : Datum) (meldungEingelangt vollstaendig : Bool) : Option (Aussage Bool) :=
+  seit fassung84l tag (if meldungEingelangt then .gilt (!vollstaendig) else .nichtGeregelt)
 
 /-! ## § 84l Abs 2 bis 4: Überprüfung des Berichts und Untersagung -/
 
@@ -275,20 +289,19 @@ private def heute : Datum := ⟨2026, 12, 25⟩
 
 /-- **§ 84k Abs 4:** Ein Jahr oben, drei unten; bei abweichender Festlegung keine Antwort. -/
 theorem hoechstabstand_inspektion :
-    inspektionUeberfaellig heute ⟨2025, 12, 17⟩ .obere false = some .ja ∧ inspektionUeberfaellig heute ⟨2026, 1, 7⟩ .obere false = some .nein ∧
-    inspektionUeberfaellig heute ⟨2025, 12, 17⟩ .untere false = some .nein ∧ inspektionUeberfaellig heute ⟨2023, 12, 17⟩ .untere false = some .ja ∧
-    inspektionUeberfaellig heute ⟨2024, 1, 7⟩ .untere false = some .nein ∧ inspektionUeberfaellig heute ⟨2025, 1, 1⟩ .obere true = none ∧
-    inspektionUeberfaellig heute ⟨2025, 1, 1⟩ .keine false = none ∧ inspektionUeberfaellig ⟨2015, 7, 9⟩ ⟨2014, 1, 1⟩ .obere false = none := by decide
+    inspektionUeberfaellig heute ⟨2025, 12, 17⟩ .obere false = some (.gilt .ja) ∧ inspektionUeberfaellig heute ⟨2026, 1, 7⟩ .obere false = some (.gilt .nein) ∧
+    inspektionUeberfaellig heute ⟨2025, 12, 17⟩ .untere false = some (.gilt .nein) ∧ inspektionUeberfaellig heute ⟨2023, 12, 17⟩ .untere false = some (.gilt .ja) ∧
+    inspektionUeberfaellig heute ⟨2024, 1, 7⟩ .untere false = some (.gilt .nein) ∧ inspektionUeberfaellig heute ⟨2025, 1, 1⟩ .obere true = some .nichtGeregelt ∧
+    inspektionUeberfaellig heute ⟨2025, 1, 1⟩ .keine false = some .nichtGeregelt ∧ inspektionUeberfaellig ⟨2015, 7, 9⟩ ⟨2014, 1, 1⟩ .obere false = none := by decide +kernel
 
 /-- **§ 84k Abs 5:** Die zusätzliche Inspektion nach bedeutendem Verstoß binnen sechs Monaten; Anlass und Angemessenheit für die nicht routinemäßige. -/
 theorem zusatzinspektion_sechs_monate :
-    zusatzinspektionBis heute ⟨2026, 3, 1⟩ true = some (some ⟨2026, 9, 1⟩) ∧ zusatzinspektionBis heute ⟨2026, 3, 1⟩ false = some none ∧
-    nichtRoutinemaessigeNoetig heute ⟨true, false, false, false⟩ .ja = some .ja ∧ nichtRoutinemaessigeNoetig heute ⟨false, true, false, false⟩ .ja = some .ja ∧
-    nichtRoutinemaessigeNoetig heute ⟨false, false, true, false⟩ .ja = some .ja ∧ nichtRoutinemaessigeNoetig heute ⟨false, false, false, true⟩ .offen = some .offen ∧
-    nichtRoutinemaessigeNoetig heute ⟨false, false, false, false⟩ .ja = some .nein ∧ unfallinspektion heute true = some true ∧ unfallinspektion heute false = some false ∧
-    unfallinspektion ⟨2017, 7, 17⟩ true = none ∧ behoerdeBis heute ⟨2026, 1, 10⟩ = some ⟨2026, 5, 10⟩ ∧
-    massnahmenEingeleitet heute true true .ja = some .ja ∧ massnahmenEingeleitet heute true false .ja = some .nein ∧
-    massnahmenEingeleitet heute true true .offen = some .offen ∧ massnahmenEingeleitet heute false true .ja = none := by decide
+    zusatzinspektionBis heute ⟨2026, 3, 1⟩ true = some (.gilt ⟨2026, 9, 1⟩) ∧ zusatzinspektionBis heute ⟨2026, 3, 1⟩ false = some .nichtGeregelt ∧
+    nichtRoutinemaessigeNoetig heute ⟨true, false, false, false, false⟩ .ja = some .ja ∧ nichtRoutinemaessigeNoetig heute ⟨false, true, false, false, false⟩ .ja = some .ja ∧
+    nichtRoutinemaessigeNoetig heute ⟨false, false, true, false, false⟩ .ja = some .ja ∧ nichtRoutinemaessigeNoetig heute ⟨false, false, false, true, false⟩ .offen = some .offen ∧
+    nichtRoutinemaessigeNoetig heute ⟨false, false, false, false, false⟩ .ja = some .nein ∧ behoerdeBis heute ⟨2026, 1, 10⟩ = some ⟨2026, 5, 10⟩ ∧
+    massnahmenEingeleitet heute true true .ja = some (.gilt .ja) ∧ massnahmenEingeleitet heute true false .ja = some (.gilt .nein) ∧
+    massnahmenEingeleitet heute true true .offen = some (.gilt .offen) ∧ massnahmenEingeleitet heute false true .ja = some .nichtGeregelt := by decide
 
 /-- **§ 84l Abs 4:** Drei Wege zur Untersagung; die nicht fristgerechten Unterlagen nur, wenn die Beurteilung deshalb fehlt. -/
 theorem untersagung_drei_wege :
@@ -301,27 +314,37 @@ theorem untersagung_drei_wege :
     pruefzeitpunkt heute .aktualisiert = some .angemesseneFrist ∧
     informationFuerAustausch heute true .ja = some .ja ∧ informationFuerAustausch heute false .ja = some .nein := by decide
 
-/-- **§ 84k Abs 2 und 3:** System und Plan. -/
+/-- **§ 84k Abs 2 Satz 1:** Plan, Programm und alle vier Punkte. -/
 theorem system_und_plan :
     systemVollstaendig heute true true ⟨true, true, true, true⟩ = some true ∧ systemVollstaendig heute false true ⟨true, true, true, true⟩ = some false ∧
     systemVollstaendig heute true false ⟨true, true, true, true⟩ = some false ∧ systemVollstaendig heute true true ⟨false, true, true, true⟩ = some false ∧
     systemVollstaendig heute true true ⟨true, false, true, true⟩ = some false ∧ systemVollstaendig heute true true ⟨true, true, false, true⟩ = some false ∧
-    systemVollstaendig heute true true ⟨true, true, true, false⟩ = some false ∧
-    planLuecken heute [1, 2, 3, 4, 5, 6, 7, 8] = some [] ∧ planLuecken heute [2, 4, 6, 8] = some [1, 3, 5, 7] ∧
-    planLuecken heute [1, 3, 5, 7] = some [2, 4, 6, 8] ∧ bewertungVollstaendig heute true true = some true ∧
-    bewertungVollstaendig heute false true = some false ∧ bewertungVollstaendig heute true false = some false := by decide
+    systemVollstaendig heute true true ⟨true, true, true, false⟩ = some false := by decide
+
+/-- **§ 84l Abs 7 Satz 1:** Nach einem schweren Unfall ohne Rücksicht auf die Einschätzung der Behörde. -/
+theorem unfall_inspektion_jedenfalls :
+    nichtRoutinemaessigeNoetig heute ⟨false, false, false, false, true⟩ .nein = some .ja ∧
+    nichtRoutinemaessigeNoetig ⟨2017, 7, 17⟩ ⟨false, false, false, false, true⟩ .nein = none := by decide
+
+/-- **§ 84k Abs 2 Satz 2 und § 84l Abs 6:** Befragung nur Betriebsangehöriger zum Sicherheitsmanagement, Bestandskontrolle immer im Rahmen der Überprüfung; unvollständige Meldung führt zur Aufforderung. -/
+theorem befragung_und_bestandskontrolle :
+    befugnis84k heute true (.befragung true true) = some .darf ∧ befugnis84k heute true (.befragung false true) = some .nichtAusDiesemSatz ∧
+    befugnis84k heute true (.befragung true false) = some .nichtAusDiesemSatz ∧ befugnis84k heute true .bestandskontrolle = some .darf ∧
+    befugnis84k heute false .bestandskontrolle = some .nichtAusDiesemSatz ∧ befugnis84k ⟨2015, 7, 9⟩ true .bestandskontrolle = none ∧
+    aufforderungZurVervollstaendigung heute true false = some (.gilt true) ∧ aufforderungZurVervollstaendigung heute true true = some (.gilt false) ∧
+    aufforderungZurVervollstaendigung heute false false = some .nichtGeregelt ∧ aufforderungZurVervollstaendigung ⟨2017, 7, 17⟩ true false = none := by decide
 
 /-- **Stichtage:** jede Funktion antwortet ab ihrer gelesenen Fassung. -/
 theorem stichtage_unfallinspektion84k :
-    (((planLuecken ⟨2015, 7, 9⟩ []).isNone && (planLuecken ⟨2015, 7, 10⟩ []).isSome) &&
+    (((befugnis84k ⟨2015, 7, 9⟩ true .bestandskontrolle).isNone && (befugnis84k ⟨2015, 7, 10⟩ true .bestandskontrolle).isSome) &&
     ((pruefzeitpunkt ⟨2017, 7, 17⟩ .neu).isNone && (pruefzeitpunkt ⟨2017, 7, 18⟩ .neu).isSome)) = true := by decide
 
-/-- **§§ 84k und 84n antworten seit 10. Juli 2015, § 84l erst seit 18. Juli 2017.** -/
+/-- **§ 84k antwortet seit 10. Juli 2015, § 84l erst seit 18. Juli 2017.** -/
 theorem beginn_je_funktion_84k :
     ((systemVollstaendig ⟨2016, 1, 1⟩ true true ⟨true, true, true, true⟩).isSome &&
     (inspektionUeberfaellig ⟨2016, 1, 1⟩ ⟨2016, 1, 1⟩ .obere false).isSome &&
-    (bewertungVollstaendig ⟨2016, 1, 1⟩ true true).isSome &&
-    (nichtRoutinemaessigeNoetig ⟨2016, 1, 1⟩ ⟨true, false, false, false⟩ .ja).isSome &&
+    (befugnis84k ⟨2016, 1, 1⟩ true .bestandskontrolle).isSome &&
+    (nichtRoutinemaessigeNoetig ⟨2016, 1, 1⟩ ⟨true, false, false, false, false⟩ .ja).isSome &&
     (zusatzinspektionBis ⟨2016, 1, 1⟩ ⟨2016, 1, 1⟩ true).isSome &&
     (behoerdeBis ⟨2016, 1, 1⟩ ⟨2016, 1, 1⟩).isSome &&
     (massnahmenEingeleitet ⟨2016, 1, 1⟩ true true .ja).isSome) = true := by decide +kernel

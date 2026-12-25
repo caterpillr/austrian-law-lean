@@ -1,5 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.GewO.Aussage
+import AustrianLawLean.GewO.Ausnahmen3
 import AustrianLawLean.GewO.Uebergang11
 
 /-!
@@ -9,7 +11,7 @@ Eine Gewerbeberechtigung endet aus zwölf Gründen, und jeder hat seinen eigenen
 der Behörde (‚Entziehung‘, also Wegnahme durch Bescheid). Wer sein Gewerbe freiwillig aufgibt, zeigt die ‚Zurücklegung‘ an.
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0, Gewerbeordnung 1994 (Gesetzesnummer `10007517`): § 85 (`NOR40140947`), § 86 (`NOR40120002`), § 90 (`NOR12082353`), § 96 (`NOR40032603`). § 85 seit 14. September 2012, § 86 seit 1. August 2010, § 96
-seit 1. August 2002. Für die übrige Fassung des § 90 ist der Beginn im RIS mit 19. März 1994 angegeben; die Funktion antwortet ab 1. Jänner 2000. Das Modul gibt vor dem jeweiligen Beginn keine Antwort.
+seit 1. August 2002, § 90 seit 19. März 1994. §§ 90 und 96 sind zitiert, aber nicht gerechnet. Das Modul gibt vor dem jeweiligen Beginn keine Antwort.
 
 Zitate:
 * **§ 85 GewO 1994:**
@@ -43,23 +45,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* **Zurücklegung ist unwiderruflich.** VwGH Ro 2014/04/0045 (ECLI:AT:VWGH:2015:RO2014040045.J02): Die Gewerbeberechtigung endet mit der Zurücklegung; die Anzeige kann nicht zurückgenommen werden.
+* **Zurücklegung ist unwiderruflich.** VwGH Ro 2014/04/0045 (ECLI:AT:VWGH:2016:RO2014040045.J02): Die Gewerbeberechtigung endet mit der Zurücklegung; die Anzeige kann nicht zurückgenommen werden.
 * **Wirkung mit dem Einlangen.** VwGH 2011/04/0186 (ECLI:AT:VWGH:2013:2011040186.X03); eine Zurücklegung nur eines Teils ist möglich (ECLI:AT:VWGH:2013:2011040186.X02).
-
-## Spannungen
-
-* § 85 Z 2 nennt nur § 13 Abs 3 und den ersten Satz des § 13 Abs 5. Die Ausschlussgründe des § 13 Abs 4 und des zweiten Satzes des § 13 Abs 5 führen nicht von selbst zum Ende, sondern nur zur Entziehung
-  nach § 87 Abs 1 Z 2. Derselbe Ausschlussgrund wirkt also je nach Absatz sofort oder erst mit einem Bescheid.
 
 ## Befunde
 
-* **Bei manchen Ausschlussgründen endet die Berechtigung von selbst, bei anderen erst durch Entziehung (`von_selbst_oder_entziehung`).**
+* **Bei manchen Ausschlussgründen endet die Berechtigung von selbst, bei anderen erst durch Entziehung (`von_selbst_oder_entziehung`, `ausschlussgrund_endet_mit_eintritt`).** § 85 Z 2 nennt nur § 13 Abs 3 und den ersten Satz des § 13 Abs 5.
 * **Stirbt der Inhaber und wird der Betrieb fortgeführt, endet die Berechtigung erst mit dem Ende des Fortbetriebsrechts (`tod_mit_fortbetrieb`).**
 * **Bei Umgründung und beim letzten Gesellschafter gilt dieselbe Antwort wie bei der Frage, ob die Berechtigung übergeht (`sechs_monate_wie_uebergang`).**
 * **Wer die Zurücklegung an die Bedingung knüpft, dass eine bestimmte Person die gleiche Berechtigung erhält, ist frei, wenn diese Person die Anmeldung zurückzieht, stirbt, untergeht oder rechtskräftig abgewiesen wird
   (`bedingung_hinfaellig`).**
 * **Die Zurücklegung beeinflusst weder die Berechtigung des Nachfolgeunternehmers noch das Fortbetriebsrecht der Insolvenzmasse, des Zwangsverwalters oder Zwangspächters (`zuruecklegung_wirkt_nicht_auf_andere`).**
-* **Auch wenn ein Urteil das Gewerbe nur für eine Zeit entzieht, stellt die Behörde das Erlöschen fest (`urteil_befristet_wie_unbefristet`).**
 
 ## Annahmen
 
@@ -70,6 +66,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Nicht modelliert
 
 * @nicht-modelliert 10007517/p85/t1/satz1: Einleitungssatz; die Gründe stehen in den Ziffern.
+* @nicht-modelliert 10007517/p90/abs1/satz1: Die Feststellung folgt aus jedem Urteil, das das Gewerbe nimmt; einzige Eingabe ist das Urteil selbst. Das Ende rechnet `standNachEreignisgrund` (§ 85 Z 9).
+* @nicht-modelliert 10007517/p90/abs1/satz2: Auch das befristete Urteil; die Befristung ändert nichts, die Folge ist dieselbe wie in Satz 1.
+* @nicht-modelliert 10007517/p96/t1: Ob die Tätigkeit schon vor der Neueinstufung vom Umfang umfasst war, ist genau die Frage, die der Satz beantwortet; sie ist aus den Gewerbewortlauten zu prüfen, nicht zu rechnen.
 * @nicht-modelliert 10007517/p90/abs2: Vorbehalt für andere Bundesgesetze ohne eigene Rechtsfolge.
 
 Die §§ 347 Abs 1 und 363 Abs 1 (Pakete 8 und 9) sind hier Eingabe und nicht gelesen.
@@ -77,7 +76,7 @@ Die §§ 347 Abs 1 und 363 Abs 1 (Pakete 8 und 9) sind hier Eingabe und nicht ge
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 85, 86, 90, 96 GewO 1994 | `von_selbst_oder_entziehung`, `tod_mit_fortbetrieb`, `sechs_monate_wie_uebergang`, `bedingung_hinfaellig`, `zuruecklegung_wirkt_nicht_auf_andere`, `urteil_befristet_wie_unbefristet`
+-- Modultabelle: §§ 85, 86, 90, 96 GewO 1994 | `von_selbst_oder_entziehung`, `tod_mit_fortbetrieb`, `sechs_monate_wie_uebergang`, `bedingung_hinfaellig`, `zuruecklegung_wirkt_nicht_auf_andere`, `spaeterer_zeitpunkt_zaehlt`
 
 namespace AustrianLawLean.GewO.Endigung85
 
@@ -91,10 +90,6 @@ open AustrianLawLean.GewO.Uebergang11 (Stand11 Folge11 Folgedaten11 Uebergang11F
 def fassung85 : Datum := ⟨2012, 9, 14⟩
 /-- Beginn der gelesenen Fassung des § 86. -/
 def fassung86 : Datum := ⟨2010, 8, 1⟩
-/-- Ab hier antwortet das Modul zu § 90; die gelesene Fassung gilt seit 19. März 1994. -/
-def fassung90 : Datum := ⟨2000, 1, 1⟩
-/-- Beginn der gelesenen Fassung des § 96. -/
-def fassung96 : Datum := ⟨2002, 8, 1⟩
 
 /-! ## § 85 Z 2: welcher Ausschlussgrund von selbst wirkt -/
 
@@ -120,9 +115,17 @@ inductive Wirkweise where
 
 /-- **§ 85 Z 2:** Nur § 13 Abs 3 und Abs 5 erster Satz beenden die Berechtigung von selbst; § 13 Abs 4 und Abs 5 zweiter Satz brauchen die Entziehung nach § 87 Abs 1 Z 2.
     * @key 10007517/p85/z2 -/
-def finanzgrundWirkung : Finanzgrund → Wirkweise
-  | .abs3 | .abs5Satz1 => .endetVonSelbst
-  | .abs4 | .abs5Satz2 => .entziehungNoetig
+def finanzgrundWirkung (tag : Datum) (g : Finanzgrund) : Option Wirkweise :=
+  seit fassung85 tag (match g with
+    | .abs3 | .abs5Satz1 => .endetVonSelbst
+    | .abs4 | .abs5Satz2 => .entziehungNoetig)
+
+/-- **§ 85 Z 2:** Der Stand am Tag `tag`, wenn der Ausschlussgrund am Tag `eintritt` eingetreten ist: bei § 13 Abs 3 und Abs 5 erster Satz endet die Berechtigung mit dem Eintritt, bei den anderen besteht sie insoweit fort.
+    * @key 10007517/p85/z2 -/
+def standNachAusschluss (tag eintritt : Datum) (g : Finanzgrund) : Option Stand11 :=
+  seit fassung85 tag (match g with
+    | .abs3 | .abs5Satz1 => nachEreignis tag eintritt
+    | .abs4 | .abs5Satz2 => .besteht)
 
 /-! ## § 85: die übrigen Gründe mit ihrem Zeitpunkt -/
 
@@ -187,28 +190,38 @@ structure Zuruecklegung where
   bedingung : Option (Option Datum)
   deriving DecidableEq, Repr
 
-/-- **§ 86 Abs 1:** Der Tag, an dem die Zurücklegung wirkt: das Einlangen, sofern kein späterer Tag angezeigt ist; bei einer Bedingung deren Eintritt (`none`: noch nicht eingetreten). Ein früherer Tag
+/-- Wann die Zurücklegung wirkt. -/
+inductive Wirkung86 where
+  | am (tag : Datum)
+  /-- Die Bedingung ist noch nicht eingetreten. -/
+  | bedingungAusstehend
+  deriving DecidableEq, Repr
+
+/-- **§ 86 Abs 1:** Die Zurücklegung wirkt mit dem Einlangen, mit einem angezeigten späteren Tag oder mit dem Eintritt der Bedingung; ist beides angegeben, mit dem späteren der beiden Zeitpunkte. Ein früherer Tag
     ändert nichts.
     * @key 10007517/p86/abs1 -/
-def wirksamAm (z : Zuruecklegung) : Option Datum :=
-  match z.bedingung with
-  | some eintritt => eintritt.map (fun e => if Datum.lt e z.einlangen then z.einlangen else e)
-  | none => match z.spaetererTag with
-    | some t => if Datum.lt z.einlangen t then some t else some z.einlangen
-    | none => some z.einlangen
+def wirksamAm (tag : Datum) (z : Zuruecklegung) : Option Wirkung86 :=
+  seit fassung86 tag (
+    let frueh := match z.spaetererTag with
+      | some t => if Datum.lt z.einlangen t then t else z.einlangen
+      | none => z.einlangen
+    match z.bedingung with
+    | some none => .bedingungAusstehend
+    | some (some e) => .am (if Datum.lt frueh e then e else frueh)
+    | none => .am frueh)
 
 /-- **§ 85 Z 7:** Die Berechtigung endigt mit der Zurücklegung; bei Fortbetrieb nach § 41 Abs 1 Z 1 bis 3 ist es die Zurücklegung des Fortbetriebsrechts, mit demselben Zeitpunkt.
     * @key 10007517/p85/z7 -/
 def standNachZuruecklegung (tag : Datum) (z : Zuruecklegung) : Option Stand11 :=
-  seit fassung86 tag (match wirksamAm z with
-    | none => .besteht
-    | some t => nachEreignis tag t)
+  seit fassung85 tag () |>.bind (fun _ => (wirksamAm tag z).map (fun w => match w with
+    | .bedingungAusstehend => .besteht
+    | .am t => nachEreignis tag t))
 
 /-- **§ 86 Abs 2 Satz 1:** Nach dem Einlangen ist die Anzeige unwiderruflich. Am Tag des Einlangens ist es offen; vorher regelt der Satz nichts.
     * @key 10007517/p86/abs2/satz1 -/
-def widerrufbar (tag einlangen : Datum) : Option Wertung :=
-  seit fassung86 tag () |>.bind (fun _ =>
-    if Datum.lt einlangen tag then some .nein else if tag = einlangen then some .offen else none)
+def widerrufbar (tag einlangen : Datum) : Option (Aussage Wertung) :=
+  seit fassung86 tag (
+    if Datum.lt einlangen tag then .gilt .nein else if tag = einlangen then .gilt .offen else .nichtGeregelt)
 
 /-- Was aus der Person wird, deren Berechtigung die Bedingung ist. -/
 inductive Schicksal86 where
@@ -240,40 +253,24 @@ inductive Betroffen where
     Für andere Rechte sagen diese Sätze nichts.
     * @key 10007517/p86/abs2/satz3
     * @key 10007517/p86/abs3 -/
-def zuruecklegungBeruehrt (tag : Datum) (b : Betroffen) : Option Wertung :=
-  seit fassung86 tag () |>.bind (fun _ => match b with
-    | .nachfolger | .fortbetriebInsolvenzOderZwang => some .nein
-    | .sonst => none)
-
-/-! ## § 90: Verlust durch Urteil -/
-
-/-- Wie das Urteil das Gewerbe nimmt. -/
-inductive Urteilsverlust where
-  | unbefristet
-  | fuerBestimmteZeit
-  deriving DecidableEq, Repr
-
-/-- **§ 90 Abs 1:** Die Behörde stellt mit Bescheid fest, dass die Berechtigung auf Grund des Urteils erloschen ist, auch wenn das Urteil nur für eine bestimmte Zeit gilt. Ohne Urteil stellt sie nach diesem
-    Absatz nichts fest (`none`).
-    * @key 10007517/p90/abs1/satz1
-    * @key 10007517/p90/abs1/satz2 -/
-def feststellungErloschen (tag : Datum) (urteil : Option Urteilsverlust) : Option Bool :=
-  seit fassung90 tag () |>.bind (fun _ => urteil.map (fun _ => true))
-
-/-! ## § 96: Neueinstufung -/
-
-/-- **§ 96:** Wird eine Tätigkeit neu als reglementiertes Gewerbe eingestuft, bleibt der Umfang anderer reglementierter Gewerbe unberührt, die sie vor dem Inkrafttreten schon umfassten. Sonst sagt die
-    Bestimmung nichts.
-    * @key 10007517/p96/t1 -/
-def umfangBleibt (tag : Datum) (vorherSchonUmfasst : Bool) : Option Bool :=
-  seit fassung96 tag () |>.bind (fun _ => if vorherSchonUmfasst then some true else none)
+def zuruecklegungBeruehrt (tag : Datum) (b : Betroffen) : Option (Aussage Wertung) :=
+  seit fassung86 tag (match b with
+    | .nachfolger | .fortbetriebInsolvenzOderZwang => .gilt .nein
+    | .sonst => .nichtGeregelt)
 
 /-! ## Sätze -/
 
 /-- § 85 Z 2 und § 87 Abs 1 Z 2: nur § 13 Abs 3 und Abs 5 erster Satz wirken von selbst. -/
 theorem von_selbst_oder_entziehung :
-    finanzgrundWirkung .abs3 = .endetVonSelbst ∧ finanzgrundWirkung .abs5Satz1 = .endetVonSelbst ∧
-    finanzgrundWirkung .abs4 = .entziehungNoetig ∧ finanzgrundWirkung .abs5Satz2 = .entziehungNoetig := by decide
+    finanzgrundWirkung ⟨2026, 1, 1⟩ .abs3 = some .endetVonSelbst ∧ finanzgrundWirkung ⟨2026, 1, 1⟩ .abs5Satz1 = some .endetVonSelbst ∧
+    finanzgrundWirkung ⟨2026, 1, 1⟩ .abs4 = some .entziehungNoetig ∧ finanzgrundWirkung ⟨2026, 1, 1⟩ .abs5Satz2 = some .entziehungNoetig ∧
+    finanzgrundWirkung ⟨2012, 9, 14⟩ .abs3 = some .endetVonSelbst ∧ finanzgrundWirkung ⟨2012, 9, 13⟩ .abs3 = none := by decide
+
+/-- § 85 Z 2: mit dem Eintritt; am Tag selbst offen, davor besteht sie; bei den anderen Gründen endet sie nicht von selbst. -/
+theorem ausschlussgrund_endet_mit_eintritt :
+    standNachAusschluss ⟨2026, 5, 31⟩ ⟨2026, 6, 1⟩ .abs3 = some .besteht ∧ standNachAusschluss ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ .abs3 = some .offen ∧
+    standNachAusschluss ⟨2026, 6, 2⟩ ⟨2026, 6, 1⟩ .abs5Satz1 = some .beendet ∧ standNachAusschluss ⟨2026, 6, 2⟩ ⟨2026, 6, 1⟩ .abs4 = some .besteht ∧
+    standNachAusschluss ⟨2026, 6, 2⟩ ⟨2026, 6, 1⟩ .abs5Satz2 = some .besteht ∧ standNachAusschluss ⟨2012, 9, 13⟩ ⟨2012, 1, 1⟩ .abs3 = none := by decide
 
 /-- § 85 Z 1: ohne Fortbetrieb endet die Berechtigung mit dem Tod, mit Fortbetrieb erst mit dessen Ende. -/
 theorem tod_mit_fortbetrieb :
@@ -306,17 +303,26 @@ theorem sechs_monate_wie_uebergang :
 
 /-- § 86 Abs 1: Einlangen, späterer Tag, Bedingung. -/
 theorem wirksamkeit_der_zuruecklegung :
-    wirksamAm ⟨⟨2026, 5, 4⟩, none, none⟩ = some ⟨2026, 5, 4⟩ ∧
-    wirksamAm ⟨⟨2026, 5, 4⟩, some ⟨2026, 7, 1⟩, none⟩ = some ⟨2026, 7, 1⟩ ∧
-    wirksamAm ⟨⟨2026, 5, 4⟩, some ⟨2026, 4, 1⟩, none⟩ = some ⟨2026, 5, 4⟩ ∧
-    wirksamAm ⟨⟨2026, 5, 4⟩, none, some none⟩ = none ∧
+    wirksamAm ⟨2026, 5, 4⟩ ⟨⟨2026, 5, 4⟩, none, none⟩ = some (.am ⟨2026, 5, 4⟩) ∧
+    wirksamAm ⟨2026, 5, 4⟩ ⟨⟨2026, 5, 4⟩, some ⟨2026, 7, 1⟩, none⟩ = some (.am ⟨2026, 7, 1⟩) ∧
+    wirksamAm ⟨2026, 5, 4⟩ ⟨⟨2026, 5, 4⟩, some ⟨2026, 4, 1⟩, none⟩ = some (.am ⟨2026, 5, 4⟩) ∧
+    wirksamAm ⟨2026, 5, 4⟩ ⟨⟨2026, 5, 4⟩, none, some none⟩ = some .bedingungAusstehend ∧
     standNachZuruecklegung ⟨2026, 6, 30⟩ ⟨⟨2026, 5, 4⟩, some ⟨2026, 7, 1⟩, none⟩ = some .besteht ∧
-    standNachZuruecklegung ⟨2026, 7, 2⟩ ⟨⟨2026, 5, 4⟩, some ⟨2026, 7, 1⟩, none⟩ = some .beendet := by decide
+    standNachZuruecklegung ⟨2026, 7, 2⟩ ⟨⟨2026, 5, 4⟩, some ⟨2026, 7, 1⟩, none⟩ = some .beendet ∧
+    standNachZuruecklegung ⟨2026, 7, 2⟩ ⟨⟨2026, 5, 4⟩, none, some none⟩ = some .besteht := by decide
+
+/-- § 86 Abs 1: Sind ein späterer Tag und eine Bedingung angegeben, wirkt die Zurücklegung mit dem späteren Zeitpunkt. -/
+theorem spaeterer_zeitpunkt_zaehlt :
+    wirksamAm ⟨2026, 5, 4⟩ ⟨⟨2026, 5, 4⟩, some ⟨2026, 7, 1⟩, some (some ⟨2026, 6, 1⟩)⟩ = some (.am ⟨2026, 7, 1⟩) ∧
+    wirksamAm ⟨2026, 5, 4⟩ ⟨⟨2026, 5, 4⟩, some ⟨2026, 7, 1⟩, some (some ⟨2026, 8, 1⟩)⟩ = some (.am ⟨2026, 8, 1⟩) ∧
+    wirksamAm ⟨2026, 5, 4⟩ ⟨⟨2026, 5, 4⟩, some ⟨2026, 7, 1⟩, some none⟩ = some .bedingungAusstehend ∧
+    wirksamAm ⟨2026, 5, 4⟩ ⟨⟨2026, 5, 4⟩, none, some (some ⟨2026, 6, 1⟩)⟩ = some (.am ⟨2026, 6, 1⟩) ∧
+    wirksamAm ⟨2026, 5, 4⟩ ⟨⟨2026, 5, 4⟩, none, some (some ⟨2026, 4, 1⟩)⟩ = some (.am ⟨2026, 5, 4⟩) := by decide
 
 /-- § 86 Abs 2: widerrufen kann man nach dem Einlangen nicht mehr. -/
 theorem unwiderruflich :
-    widerrufbar ⟨2026, 5, 5⟩ ⟨2026, 5, 4⟩ = some .nein ∧ widerrufbar ⟨2026, 5, 4⟩ ⟨2026, 5, 4⟩ = some .offen ∧
-    widerrufbar ⟨2026, 5, 3⟩ ⟨2026, 5, 4⟩ = none := by decide
+    widerrufbar ⟨2026, 5, 5⟩ ⟨2026, 5, 4⟩ = some (.gilt .nein) ∧ widerrufbar ⟨2026, 5, 4⟩ ⟨2026, 5, 4⟩ = some (.gilt .offen) ∧
+    widerrufbar ⟨2026, 5, 3⟩ ⟨2026, 5, 4⟩ = some .nichtGeregelt := by decide
 
 /-- § 86 Abs 2 Satz 2: vier Fälle machen die bedingte Anzeige hinfällig. -/
 theorem bedingung_hinfaellig :
@@ -327,24 +333,17 @@ theorem bedingung_hinfaellig :
 
 /-- § 86 Abs 2 Satz 3 und Abs 3: kein Einfluss auf Nachfolger und auf den Fortbetrieb der Masse. -/
 theorem zuruecklegung_wirkt_nicht_auf_andere :
-    zuruecklegungBeruehrt ⟨2026, 5, 4⟩ .nachfolger = some .nein ∧
-    zuruecklegungBeruehrt ⟨2026, 5, 4⟩ .fortbetriebInsolvenzOderZwang = some .nein ∧
-    zuruecklegungBeruehrt ⟨2026, 5, 4⟩ .sonst = none := by decide
+    zuruecklegungBeruehrt ⟨2026, 5, 4⟩ .nachfolger = some (.gilt .nein) ∧
+    zuruecklegungBeruehrt ⟨2026, 5, 4⟩ .fortbetriebInsolvenzOderZwang = some (.gilt .nein) ∧
+    zuruecklegungBeruehrt ⟨2026, 5, 4⟩ .sonst = some .nichtGeregelt := by decide
 
-/-- § 90: auch bei befristetem Verlust wird das Erlöschen festgestellt. -/
-theorem urteil_befristet_wie_unbefristet :
-    feststellungErloschen ⟨2026, 5, 4⟩ (some .fuerBestimmteZeit) = some true ∧
-    feststellungErloschen ⟨2026, 5, 4⟩ (some .unbefristet) = some true ∧
-    feststellungErloschen ⟨2026, 5, 4⟩ none = none ∧
-    feststellungErloschen ⟨1999, 12, 31⟩ (some .unbefristet) = none := by decide
-
-/-- § 96: schon umfasste Tätigkeiten bleiben; sonst keine Aussage. -/
+/-- § 86 und § 85 Z 7: vor den gelesenen Fassungen keine Antwort; die Zurücklegung braucht die Fassung des § 85. -/
 theorem stichtage_endigung :
-    umfangBleibt ⟨2002, 8, 1⟩ true = some true ∧ umfangBleibt ⟨2002, 7, 31⟩ true = none ∧
-    umfangBleibt ⟨2026, 1, 1⟩ false = none ∧ widerrufbar ⟨2010, 7, 31⟩ ⟨2010, 1, 1⟩ = none ∧
-    standNachZuruecklegung ⟨2010, 7, 31⟩ ⟨⟨2010, 1, 1⟩, none, none⟩ = none := by decide
+    widerrufbar ⟨2010, 7, 31⟩ ⟨2010, 1, 1⟩ = none ∧ wirksamAm ⟨2010, 7, 31⟩ ⟨⟨2010, 1, 1⟩, none, none⟩ = none ∧
+    standNachZuruecklegung ⟨2012, 9, 13⟩ ⟨⟨2012, 1, 1⟩, none, none⟩ = none ∧
+    standNachZuruecklegung ⟨2012, 9, 14⟩ ⟨⟨2012, 1, 1⟩, none, none⟩ = some .beendet := by decide
 
-/-- **Jede Funktion antwortet ab ihrer Fassung; eine Bedingung vor dem Einlangen wirkt mit dem Einlangen, eine spätere mit ihrem Eintritt.** -/
+/-- **Jede Funktion antwortet ab ihrer Fassung.** -/
 theorem beginn_und_bedingung_85 :
     ((standNachEreignisgrund ⟨2012, 9, 14⟩ none).isSome &&
     (standNachEreignisgrund ⟨2012, 9, 13⟩ none).isNone &&
@@ -357,10 +356,7 @@ theorem beginn_und_bedingung_85 :
     (standNachUmgruendung ⟨2012, 9, 14⟩ ⟨⟨.ja, none, false, none, false, none, false⟩, .verschmelzung, ⟨2012, 1, 1⟩⟩).isSome &&
     (standNachUmgruendung ⟨2012, 9, 13⟩ ⟨⟨.ja, none, false, none, false, none, false⟩, .verschmelzung, ⟨2012, 1, 1⟩⟩).isNone &&
     (anzeigeHinfaellig ⟨2010, 8, 1⟩ .ausstehend).isSome &&
-    (zuruecklegungBeruehrt ⟨2010, 8, 1⟩ .nachfolger).isSome &&
-    (feststellungErloschen ⟨2000, 1, 1⟩ (some .unbefristet)).isSome &&
-    decide (wirksamAm ⟨⟨2026, 5, 4⟩, none, some (some ⟨2026, 6, 1⟩)⟩ = some ⟨2026, 6, 1⟩) &&
-    decide (wirksamAm ⟨⟨2026, 5, 4⟩, none, some (some ⟨2026, 4, 1⟩)⟩ = some ⟨2026, 5, 4⟩)) = true := by decide +kernel
+    (zuruecklegungBeruehrt ⟨2010, 8, 1⟩ .nachfolger).isSome) = true := by decide +kernel
 
 /-- **Am Tag vor der Fassung des § 86 gibt es keine Antwort.** -/
 theorem vorher_keine_antwort_86 :

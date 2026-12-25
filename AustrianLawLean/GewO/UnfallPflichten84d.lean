@@ -1,3 +1,4 @@
+import AustrianLawLean.GewO.Aussage
 import AustrianLawLean.GewO.Unfallbetrieb84b
 
 /-!
@@ -93,6 +94,7 @@ Zu den §§ 84c bis 84m ist im RIS nichts abgefragt.
 
 * **Neue Betriebe melden vor der Inbetriebnahme, die anderen haben je nach Unterlage ein oder zwei Jahre (`fristtabelle`).** Mitteilung und Konzept: ein Jahr; Sicherheitsbericht: sonstige zwei Jahre, bestehende bis
   1. Juni 2016; Notfallplan: sonstige ein Jahr, bestehende bis 1. Juni 2016.
+* **Wer die Stoffliste später ändert, hat wie ein neuer Betrieb vor der Inbetriebnahme zu liefern (`verzeichnisaenderung_vor_inbetriebnahme`).** Das gilt auch für bestehende und sonstige Betriebe.
 * **Sicherheitsbericht und Notfallplan braucht nur die obere Klasse (`nur_obere_klasse`).**
 * **Die Überprüfung von Konzept und Bericht ist spätestens alle fünf Jahre fällig, nach einem schweren Unfall beim Bericht sofort, der Notfallplan alle drei Jahre (`ueberpruefungsabstaende`).**
 * **Seit 24. Dezember 2025 reicht für die Aktualisierung des Berichts auf Aufforderung auch ein neuer Sachverhalt, vorher nur eine neue Erkenntnis (`aufforderung_neue_sachverhalte`).**
@@ -211,8 +213,12 @@ inductive Frist84 where
   | vorInbetriebnahme
   /-- Spätestens am Tag (rechnerisch). -/
   | bis (ende : Datum)
+  /-- Mitteilung eines bestehenden Betriebs: Die Frist hängt an der Ziffer des § 84d Abs 1; sie rechnet `Unfallbetrieb84b.bestandMeldung` (§ 84o). -/
+  | nachZiffern
   /-- Keine Frist aus diesen Bestimmungen: die Unterlage braucht dieser Betrieb nicht, oder die Art ist nicht beschrieben. -/
   | keine
+  /-- Die Betriebsart ist offen. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- Ob eine Unterlage nur die obere Klasse braucht. -/
@@ -220,8 +226,17 @@ def nurObere : Unterlage → Bool
   | .bericht | .notfallplan => true
   | _ => false
 
-/-- **§§ 84d Abs 2, 84e Abs 2, 84f Abs 2, 84h Abs 2:** Die Fristen als Tabelle. `eintritt`: der Tag, ab dem der Betrieb unter den Abschnitt fällt. Neue Betriebe: vor Inbetriebnahme. Sonst Mitteilung und Konzept ein Jahr;
-    Sicherheitsbericht bei bestehenden bis 1. Juni 2016, bei sonstigen zwei Jahre; Notfallplan bei bestehenden bis 1. Juni 2016, bei sonstigen ein Jahr.
+/-- Wodurch die Frist ausgelöst wird. -/
+inductive Anlass84d where
+  /-- Der Betrieb fällt ab `eintritt` unter den Abschnitt, als Betrieb der Art `art`. -/
+  | betrieb (art : Betriebsart) (eintritt : Datum)
+  /-- Eine Änderung am Tag `am`, die eine Änderung des Verzeichnisses gefährlicher Stoffe zur Folge hat, auch bei einem bestehenden oder sonstigen Betrieb. -/
+  | verzeichnisAenderung (am : Datum)
+  deriving DecidableEq, Repr
+
+/-- **§§ 84d Abs 2, 84e Abs 2, 84f Abs 2, 84h Abs 2:** Die Fristen als Tabelle. Neue Betriebe und Änderungen des Verzeichnisses gefährlicher Stoffe: vor Inbetriebnahme (§§ 84d, 84e, 84f, 84h je in Z 1). Sonst
+    Mitteilung und Konzept ein Jahr; Sicherheitsbericht bei bestehenden bis 1. Juni 2016, bei sonstigen zwei Jahre; Notfallplan bei bestehenden bis 1. Juni 2016, bei sonstigen ein Jahr. Die Mitteilung bestehender
+    Betriebe richtet sich nach den Ziffern (§ 84o). Eine Änderung vor der gelesenen Fassung (10. Juli 2015) wird nicht beantwortet.
     * @key 10007517/p84d/abs2/satz1
     * @key 10007517/p84d/abs2/z1
     * @key 10007517/p84d/abs2/z2
@@ -236,18 +251,23 @@ def nurObere : Unterlage → Bool
     * @key 10007517/p84h/abs2/z1
     * @key 10007517/p84h/abs2/z2
     * @key 10007517/p84h/abs2/z3 -/
-def frist (tag : Datum) (u : Unterlage) (art : Betriebsart) (klasse : Klasse84) (eintritt : Datum) : Option Frist84 :=
+def frist (tag : Datum) (u : Unterlage) (anlass : Anlass84d) (klasse : Klasse84) : Option Frist84 :=
+  if (match anlass with | .verzeichnisAenderung am => Datum.lt am fassung84c | .betrieb _ _ => false) then none else
   seit fassung84c tag (
     if (nurObere u && klasse ≠ .obere) || klasse = .keine || klasse = .unmoeglicheSchwellen then .keine
-    else match art with
-      | .neu => .vorInbetriebnahme
-      | .nichtBeschrieben => .keine
-      | .bestehend => (match u with
-        | .mitteilung | .konzept => .bis (Datum.plusJahre eintritt 1)
-        | .bericht | .notfallplan => .bis ⟨2016, 6, 1⟩)
-      | .sonstig => (match u with
-        | .mitteilung | .konzept | .notfallplan => .bis (Datum.plusJahre eintritt 1)
-        | .bericht => .bis (Datum.plusJahre eintritt 2)))
+    else match anlass with
+      | .verzeichnisAenderung _ => .vorInbetriebnahme
+      | .betrieb art eintritt => (match art with
+        | .neu => .vorInbetriebnahme
+        | .nichtBeschrieben => .keine
+        | .offen => .offen
+        | .bestehend => (match u with
+          | .mitteilung => .nachZiffern
+          | .konzept => .bis (Datum.plusJahre eintritt 1)
+          | .bericht | .notfallplan => .bis ⟨2016, 6, 1⟩)
+        | .sonstig => (match u with
+          | .mitteilung | .konzept | .notfallplan => .bis (Datum.plusJahre eintritt 1)
+          | .bericht => .bis (Datum.plusJahre eintritt 2))))
 
 /-- Der Stand einer Unterlage. -/
 inductive Uebermittlung where
@@ -256,31 +276,37 @@ inductive Uebermittlung where
   /-- Die Frist läuft noch: nichts ist versäumt. -/
   | laeuftNoch
   | offen
+  /-- Aus der Tabelle folgt keine Frist. -/
+  | keineFrist
+  /-- Je Ziffer verschieden: `Unfallbetrieb84b.bestandMeldung`. -/
+  | jeZiffer
   deriving DecidableEq, Repr
 
 /-- Ob eine Unterlage mit der Frist `f` rechtzeitig übermittelt ist; `am`: Tag der Übermittlung, `inbetriebnahme`: Tag der Inbetriebnahme, `abstandAngemessen`: die Wertung zum Abstand vor der Inbetriebnahme. -/
 def uebermittlung (f : Frist84) (heute : Datum) (am inbetriebnahme : Option Datum) (abstandAngemessen : Wertung) : Option Uebermittlung :=
-  match f with
-  | .keine => none
+  seit fassung84c heute (match f with
+  | .keine => .keineFrist
+  | .nachZiffern => .jeZiffer
+  | .offen => .offen
   | .bis ende => (match am with
     | some a => (match rechtzeitigMitOderOhneVerschiebung ende a with
-      | .ja => some .rechtzeitig
-      | .nein => some .versaeumt
-      | .offen => some .offen)
+      | .ja => .rechtzeitig
+      | .nein => .versaeumt
+      | .offen => .offen)
     | none => (match rechtzeitigMitOderOhneVerschiebung ende heute with
-      | .ja => some .laeuftNoch
-      | .nein => some .versaeumt
-      | .offen => some .offen))
+      | .ja => .laeuftNoch
+      | .nein => .versaeumt
+      | .offen => .offen))
   | .vorInbetriebnahme => (match am, inbetriebnahme with
-    | _, none => some .laeuftNoch
-    | none, some i => some (if Datum.lt heute i then .laeuftNoch else if heute = i then .offen else .versaeumt)
+    | _, none => .laeuftNoch
+    | none, some i => if Datum.lt heute i then .laeuftNoch else if heute = i then .offen else .versaeumt
     | some a, some i =>
-      if Datum.lt i a then some .versaeumt
-      else if a = i then some .offen
-      else some (match abstandAngemessen with
+      if Datum.lt i a then .versaeumt
+      else if a = i then .offen
+      else (match abstandAngemessen with
         | .ja => .rechtzeitig
         | .nein => .versaeumt
-        | .offen => .offen))
+        | .offen => .offen)))
 
 /-! ## § 84d Abs 3 bis 5: Änderungen, Schließung, Unfall -/
 
@@ -300,9 +326,10 @@ inductive Meldefall where
 
 /-- **§ 84d Abs 4:** Diese Änderungen sind im Voraus mitzuteilen: ob die Mitteilung am Tag `mitgeteilt` vor dem Ereignis `ereignis` war (am selben Tag offen). Für andere Fälle sagt der Absatz nichts.
     * @key 10007517/p84d/abs4 -/
-def imVorausMitgeteilt (tag : Datum) (fall : Meldefall) (mitgeteilt ereignis : Datum) : Option Wertung :=
-  if fall = .anderes then none else
-    seit fassung84c tag (if Datum.lt mitgeteilt ereignis then .ja else if mitgeteilt = ereignis then .offen else .nein)
+def imVorausMitgeteilt (tag : Datum) (fall : Meldefall) (mitgeteilt ereignis : Datum) : Option (Aussage Wertung) :=
+  seit fassung84c tag (
+    if fall = .anderes then .nichtGeregelt
+    else .gilt (if Datum.lt mitgeteilt ereignis then .ja else if mitgeteilt = ereignis then .offen else .nein))
 
 /-- Die Pflichten nach einem schweren Unfall. -/
 inductive Unfallpflicht where
@@ -335,12 +362,13 @@ def konzeptPflichtErfuellt (tag : Datum) (ausgearbeitet verwirklicht bereitgehal
 /-- **§ 84e Abs 3:** Umsetzung durch ein Sicherheitsmanagementsystem; die untere Klasse darf andere angemessene Mittel benutzen, die dessen Grundsätzen Rechnung tragen.
     * @key 10007517/p84e/abs3/satz1
     * @key 10007517/p84e/abs3/satz2 -/
-def umsetzungZulaessig (tag : Datum) (klasse : Klasse84) (managementsystem : Bool) (andereMittelAngemessen grundsaetzeBeachtet : Wertung) : Option Wertung :=
-  if klasse = .keine || klasse = .unmoeglicheSchwellen then none else
-    seit fassung84c tag (
+def umsetzungZulaessig (tag : Datum) (klasse : Klasse84) (managementsystem : Bool) (andereMittelAngemessen grundsaetzeBeachtet : Wertung) : Option (Aussage Wertung) :=
+  seit fassung84c tag (
+    if klasse = .keine || klasse = .unmoeglicheSchwellen then .nichtGeregelt
+    else .gilt (
       if managementsystem then .ja
       else if klasse = .untere then Wertung.und andereMittelAngemessen grundsaetzeBeachtet
-      else .nein)
+      else .nein))
 
 /-! ## § 84f Abs 1: Inhalt des Sicherheitsberichts -/
 
@@ -365,23 +393,25 @@ structure Berichtsinhalt where
     * @key 10007517/p84f/abs1/z3
     * @key 10007517/p84f/abs1/z4
     * @key 10007517/p84f/abs1/z5 -/
-def berichtLuecken (tag : Datum) (klasse : Klasse84) (i : Berichtsinhalt) : Option (List Nat) :=
-  if klasse ≠ .obere then none else
-    seit fassung84c tag (
+def berichtLuecken (tag : Datum) (klasse : Klasse84) (i : Berichtsinhalt) : Option (Aussage (List Nat)) :=
+  seit fassung84c tag (
+    if klasse ≠ .obere then .nichtGeregelt
+    else .gilt (
       (if i.konzeptUndSystem then [] else [1]) ++ (if i.gefahrenUndMassnahmen then [] else [2]) ++
-      (if i.anlagenSicher then [] else [3]) ++ (if i.notfallplan then [] else [4]) ++ (if i.raumplanung then [] else [5]))
+      (if i.anlagenSicher then [] else [3]) ++ (if i.notfallplan then [] else [4]) ++ (if i.raumplanung then [] else [5])))
 
 /-! ## § 84g: Überprüfung und Änderung -/
 
 /-- **§ 84g Abs 1 Satz 1:** Ob eine Überprüfung von Konzept oder Bericht jetzt nötig ist: bei Erfordernis durch neue Sachverhalte oder Erkenntnisse, spätestens fünf Jahre nach der letzten, und der Bericht nach einem
     schweren Unfall jedenfalls.
     * @key 10007517/p84g/abs1/satz1 -/
-def ueberpruefungFaellig (tag letzte : Datum) (u : Unterlage) (neuesErfordert : Wertung) (schwererUnfallSeither : Bool) : Option Wertung :=
-  if u ≠ .konzept && u ≠ .bericht then none else
-    seit fassung84c tag (
+def ueberpruefungFaellig (tag letzte : Datum) (u : Unterlage) (neuesErfordert : Wertung) (schwererUnfallSeither : Bool) : Option (Aussage Wertung) :=
+  seit fassung84c tag (
+    if u ≠ .konzept && u ≠ .bericht then .nichtGeregelt
+    else .gilt (
       Wertung.oder neuesErfordert
         (Wertung.oder (.ofBool (u == .bericht && schwererUnfallSeither))
-          (Wertung.nicht (rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre letzte 5) tag))))
+          (Wertung.nicht (rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre letzte 5) tag)))))
 
 /-- **§ 84g Abs 1 Satz 2:** Der Sicherheitsbericht ist auf Aufforderung der Behörde zu aktualisieren, wenn neue Erkenntnisse (seit 24. Dezember 2025 auch neue Sachverhalte) das rechtfertigen.
     * @key 10007517/p84g/abs1/satz2 -/
@@ -433,10 +463,10 @@ structure Beteiligte where
 /-- **§ 84h Abs 1 Satz 1 und 2:** Plan der oberen Klasse nach Beteiligung von Betriebsrat (wenn er besteht) und Beschäftigten; der Behörde anzuzeigen und auf Verlangen vorzulegen.
     * @key 10007517/p84h/abs1/satz1
     * @key 10007517/p84h/abs1/satz2 -/
-def notfallplanOrdnungsgemaess (tag : Datum) (klasse : Klasse84) (b : Beteiligte) (erstellt angezeigt verlangt vorgelegt : Bool) : Option Bool :=
-  if klasse ≠ .obere then none else
-    seit fassung84c tag (
-      erstellt && (!b.betriebsratBesteht || b.betriebsratBeteiligt) && b.beschaeftigteBeteiligt && angezeigt && (!verlangt || vorgelegt))
+def notfallplanOrdnungsgemaess (tag : Datum) (klasse : Klasse84) (b : Beteiligte) (erstellt angezeigt verlangt vorgelegt : Bool) : Option (Aussage Bool) :=
+  seit fassung84c tag (
+    if klasse ≠ .obere then .nichtGeregelt
+    else .gilt (erstellt && (!b.betriebsratBesteht || b.betriebsratBeteiligt) && b.beschaeftigteBeteiligt && angezeigt && (!verlangt || vorgelegt)))
 
 /-- **§ 84h Abs 1 Satz 3:** Spätestens alle drei Jahre überprüfen, erproben und bei Bedarf aktualisieren.
     * @key 10007517/p84h/abs1/satz3 -/
@@ -461,26 +491,45 @@ private def heute : Datum := ⟨2026, 12, 25⟩
 
 /-- **Die Fristtabelle.** Bei Eintritt am 1. Jänner 2024. -/
 theorem fristtabelle :
-    frist heute .mitteilung .neu .obere ⟨2024, 1, 1⟩ = some .vorInbetriebnahme ∧
-    frist heute .mitteilung .sonstig .untere ⟨2024, 1, 1⟩ = some (.bis ⟨2025, 1, 1⟩) ∧
-    frist heute .konzept .sonstig .untere ⟨2024, 1, 1⟩ = some (.bis ⟨2025, 1, 1⟩) ∧
-    frist heute .bericht .sonstig .obere ⟨2024, 1, 1⟩ = some (.bis ⟨2026, 1, 1⟩) ∧
-    frist heute .notfallplan .sonstig .obere ⟨2024, 1, 1⟩ = some (.bis ⟨2025, 1, 1⟩) ∧
-    frist heute .bericht .bestehend .obere ⟨2015, 6, 1⟩ = some (.bis ⟨2016, 6, 1⟩) ∧
-    frist heute .notfallplan .bestehend .obere ⟨2015, 6, 1⟩ = some (.bis ⟨2016, 6, 1⟩) ∧
-    frist heute .mitteilung .bestehend .untere ⟨2015, 6, 1⟩ = some (.bis ⟨2016, 6, 1⟩) ∧
-    frist heute .konzept .nichtBeschrieben .obere ⟨2024, 1, 1⟩ = some .keine ∧
-    frist heute .mitteilung .neu .keine ⟨2024, 1, 1⟩ = some .keine ∧
-    frist ⟨2015, 7, 9⟩ .mitteilung .neu .obere ⟨2024, 1, 1⟩ = none ∧
-    frist ⟨2015, 7, 10⟩ .mitteilung .neu .obere ⟨2024, 1, 1⟩ = some .vorInbetriebnahme := by decide
+    frist heute .mitteilung (.betrieb .neu ⟨2024, 1, 1⟩) .obere = some .vorInbetriebnahme ∧
+    frist heute .mitteilung (.betrieb .sonstig ⟨2024, 1, 1⟩) .untere = some (.bis ⟨2025, 1, 1⟩) ∧
+    frist heute .konzept (.betrieb .sonstig ⟨2024, 1, 1⟩) .untere = some (.bis ⟨2025, 1, 1⟩) ∧
+    frist heute .bericht (.betrieb .sonstig ⟨2024, 1, 1⟩) .obere = some (.bis ⟨2026, 1, 1⟩) ∧
+    frist heute .notfallplan (.betrieb .sonstig ⟨2024, 1, 1⟩) .obere = some (.bis ⟨2025, 1, 1⟩) ∧
+    frist heute .bericht (.betrieb .bestehend ⟨2015, 6, 1⟩) .obere = some (.bis ⟨2016, 6, 1⟩) ∧
+    frist heute .notfallplan (.betrieb .bestehend ⟨2015, 6, 1⟩) .obere = some (.bis ⟨2016, 6, 1⟩) ∧
+    frist heute .mitteilung (.betrieb .bestehend ⟨2015, 6, 1⟩) .untere = some .nachZiffern ∧
+    frist heute .konzept (.betrieb .bestehend ⟨2015, 6, 1⟩) .untere = some (.bis ⟨2016, 6, 1⟩) ∧
+    frist heute .konzept (.betrieb .offen ⟨2024, 1, 1⟩) .untere = some .offen ∧
+    frist heute .konzept (.betrieb .nichtBeschrieben ⟨2024, 1, 1⟩) .obere = some .keine ∧
+    frist heute .mitteilung (.betrieb .neu ⟨2024, 1, 1⟩) .keine = some .keine ∧
+    frist ⟨2015, 7, 9⟩ .mitteilung (.betrieb .neu ⟨2024, 1, 1⟩) .obere = none ∧
+    frist ⟨2015, 7, 10⟩ .mitteilung (.betrieb .neu ⟨2024, 1, 1⟩) .obere = some .vorInbetriebnahme := by decide
+
+/-- **§§ 84d, 84e, 84f, 84h je Z 1:** Eine spätere Änderung des Verzeichnisses verlangt jede Unterlage vor der Inbetriebnahme, auch bei bestehenden Betrieben. -/
+theorem verzeichnisaenderung_vor_inbetriebnahme :
+    frist heute .mitteilung (.verzeichnisAenderung ⟨2024, 1, 1⟩) .untere = some .vorInbetriebnahme ∧
+    frist heute .konzept (.verzeichnisAenderung ⟨2024, 1, 1⟩) .untere = some .vorInbetriebnahme ∧
+    frist heute .bericht (.verzeichnisAenderung ⟨2024, 1, 1⟩) .obere = some .vorInbetriebnahme ∧
+    frist heute .notfallplan (.verzeichnisAenderung ⟨2024, 1, 1⟩) .obere = some .vorInbetriebnahme ∧
+    frist heute .bericht (.verzeichnisAenderung ⟨2024, 1, 1⟩) .untere = some .keine ∧
+    frist heute .mitteilung (.verzeichnisAenderung ⟨2015, 7, 9⟩) .obere = none ∧
+    frist heute .mitteilung (.verzeichnisAenderung ⟨2015, 7, 10⟩) .obere = some .vorInbetriebnahme := by decide
+
+/-- **§ 84d Abs 2 und § 84o:** Die Tabelle setzt für die Mitteilung bestehender Betriebe kein eigenes Datum; die Angaben Z 2 und 5 enden wie das Konzept am 1. Juni 2016, Z 1, 3 und 4 früher. -/
+theorem mitteilung_bestand_nach_ziffern :
+    frist heute .mitteilung (.betrieb .bestehend ⟨2015, 6, 1⟩) .obere = some .nachZiffern ∧
+    frist heute .konzept (.betrieb .bestehend ⟨2015, 6, 1⟩) .obere = some (.bis AustrianLawLean.GewO.Unfallbetrieb84b.fristSatz3) ∧
+    AustrianLawLean.GewO.Unfallbetrieb84b.bestandMeldung heute 2 true ⟨2016, 6, 1⟩ = some .ja ∧
+    AustrianLawLean.GewO.Unfallbetrieb84b.bestandMeldung heute 1 true ⟨2016, 6, 1⟩ = some .nein := by decide
 
 /-- **§§ 84f und 84h:** Bericht und Notfallplan verlangen die obere Klasse. -/
 theorem nur_obere_klasse :
-    frist heute .bericht .neu .untere ⟨2024, 1, 1⟩ = some .keine ∧ frist heute .notfallplan .sonstig .untere ⟨2024, 1, 1⟩ = some .keine ∧
-    frist heute .mitteilung .neu .untere ⟨2024, 1, 1⟩ = some .vorInbetriebnahme ∧
-    frist heute .bericht .neu .unmoeglicheSchwellen ⟨2024, 1, 1⟩ = some .keine ∧
-    berichtLuecken heute .untere ⟨true, true, true, true, true⟩ = none ∧
-    notfallplanOrdnungsgemaess heute .untere ⟨false, false, true⟩ true true false false = none := by decide
+    frist heute .bericht (.betrieb .neu ⟨2024, 1, 1⟩) .untere = some .keine ∧ frist heute .notfallplan (.betrieb .sonstig ⟨2024, 1, 1⟩) .untere = some .keine ∧
+    frist heute .mitteilung (.betrieb .neu ⟨2024, 1, 1⟩) .untere = some .vorInbetriebnahme ∧
+    frist heute .bericht (.betrieb .neu ⟨2024, 1, 1⟩) .unmoeglicheSchwellen = some .keine ∧
+    berichtLuecken heute .untere ⟨true, true, true, true, true⟩ = some .nichtGeregelt ∧
+    notfallplanOrdnungsgemaess heute .untere ⟨false, false, true⟩ true true false false = some .nichtGeregelt := by decide
 
 /-- **Übermittlung:** rechtzeitig, versäumt, läuft noch; bei Inbetriebnahme mit Angemessenheit. Der 1. Jänner 2025 ist ein Feiertag: die Frist endet offen bis 2. Jänner. -/
 theorem uebermittlung_faelle :
@@ -499,17 +548,19 @@ theorem uebermittlung_faelle :
     uebermittlung .vorInbetriebnahme heute (some ⟨2026, 1, 1⟩) (some ⟨2026, 6, 1⟩) .offen = some .offen ∧
     uebermittlung .vorInbetriebnahme heute (some ⟨2026, 6, 1⟩) (some ⟨2026, 6, 1⟩) .ja = some .offen ∧
     uebermittlung .vorInbetriebnahme heute (some ⟨2026, 6, 2⟩) (some ⟨2026, 6, 1⟩) .ja = some .versaeumt ∧
-    uebermittlung .keine heute none none .ja = none := by decide
+    uebermittlung .keine heute none none .ja = some .keineFrist ∧
+    uebermittlung .nachZiffern heute none none .ja = some .jeZiffer ∧ uebermittlung .offen heute none none .ja = some .offen ∧
+    uebermittlung .keine ⟨2015, 7, 9⟩ none none .ja = none ∧ uebermittlung (.bis ⟨2027, 1, 4⟩) ⟨2015, 7, 10⟩ none none .ja = some .laeuftNoch := by decide
 
 /-- **Überprüfung:** fünf Jahre (Konzept, Bericht), Bericht nach Unfall sofort, Notfallplan drei Jahre. -/
 theorem ueberpruefungsabstaende :
-    ueberpruefungFaellig heute ⟨2022, 1, 7⟩ .konzept .nein false = some .nein ∧
-    ueberpruefungFaellig heute ⟨2021, 12, 17⟩ .konzept .nein false = some .ja ∧
-    ueberpruefungFaellig heute ⟨2021, 12, 25⟩ .konzept .nein false = some .nein ∧
-    ueberpruefungFaellig heute ⟨2026, 1, 1⟩ .konzept .nein true = some .nein ∧
-    ueberpruefungFaellig heute ⟨2026, 1, 1⟩ .bericht .nein true = some .ja ∧
-    ueberpruefungFaellig heute ⟨2026, 1, 1⟩ .konzept .ja false = some .ja ∧
-    ueberpruefungFaellig heute ⟨2026, 1, 1⟩ .mitteilung .ja false = none ∧
+    ueberpruefungFaellig heute ⟨2022, 1, 7⟩ .konzept .nein false = some (.gilt .nein) ∧
+    ueberpruefungFaellig heute ⟨2021, 12, 17⟩ .konzept .nein false = some (.gilt .ja) ∧
+    ueberpruefungFaellig heute ⟨2021, 12, 25⟩ .konzept .nein false = some (.gilt .nein) ∧
+    ueberpruefungFaellig heute ⟨2026, 1, 1⟩ .konzept .nein true = some (.gilt .nein) ∧
+    ueberpruefungFaellig heute ⟨2026, 1, 1⟩ .bericht .nein true = some (.gilt .ja) ∧
+    ueberpruefungFaellig heute ⟨2026, 1, 1⟩ .konzept .ja false = some (.gilt .ja) ∧
+    ueberpruefungFaellig heute ⟨2026, 1, 1⟩ .mitteilung .ja false = some .nichtGeregelt ∧
     notfallplanUeberfaellig heute ⟨2024, 1, 7⟩ = some .nein ∧ notfallplanUeberfaellig heute ⟨2023, 12, 17⟩ = some .ja := by decide
 
 /-- **§ 84g Abs 1 Satz 2:** Vor dem 24. Dezember 2025 genügt ein neuer Sachverhalt nicht. -/
@@ -522,9 +573,9 @@ theorem aufforderung_neue_sachverhalte :
 
 /-- **§ 84e Abs 3:** Andere Mittel nur bei der unteren Klasse. -/
 theorem andere_mittel_nur_unten :
-    umsetzungZulaessig heute .untere false .ja .ja = some .ja ∧ umsetzungZulaessig heute .untere false .ja .nein = some .nein ∧
-    umsetzungZulaessig heute .untere false .offen .ja = some .offen ∧ umsetzungZulaessig heute .obere false .ja .ja = some .nein ∧
-    umsetzungZulaessig heute .obere true .nein .nein = some .ja ∧ umsetzungZulaessig heute .keine true .ja .ja = none := by decide
+    umsetzungZulaessig heute .untere false .ja .ja = some (.gilt .ja) ∧ umsetzungZulaessig heute .untere false .ja .nein = some (.gilt .nein) ∧
+    umsetzungZulaessig heute .untere false .offen .ja = some (.gilt .offen) ∧ umsetzungZulaessig heute .obere false .ja .ja = some (.gilt .nein) ∧
+    umsetzungZulaessig heute .obere true .nein .nein = some (.gilt .ja) ∧ umsetzungZulaessig heute .keine true .ja .ja = some .nichtGeregelt := by decide
 
 /-- **§ 84c, § 84d Abs 1:** Pflicht und Lücken in den Angaben. -/
 theorem pflicht_und_angaben :
@@ -536,19 +587,19 @@ theorem pflicht_und_angaben :
     fehlendeAngaben heute false ⟨true, true, false, true, true, true, true⟩ = some [3] ∧
     fehlendeAngaben heute false ⟨true, true, true, true, false, true, true⟩ = some [3] ∧
     fehlendeAngaben ⟨2025, 12, 23⟩ false ⟨true, true, true, true, true, true, true⟩ = none ∧
-    berichtLuecken heute .obere ⟨true, true, true, true, true⟩ = some [] ∧
-    berichtLuecken heute .obere ⟨false, true, false, true, false⟩ = some [1, 3, 5] ∧
-    berichtLuecken heute .obere ⟨true, false, true, false, true⟩ = some [2, 4] := by decide
+    berichtLuecken heute .obere ⟨true, true, true, true, true⟩ = some (.gilt []) ∧
+    berichtLuecken heute .obere ⟨false, true, false, true, false⟩ = some (.gilt [1, 3, 5]) ∧
+    berichtLuecken heute .obere ⟨true, false, true, false, true⟩ = some (.gilt [2, 4]) := by decide
 
 /-- **§ 84d Abs 3 bis 5:** Änderungen vorher, Unfallpflichten sofort, Aktualisierung bei neuen Tatsachen. -/
 theorem aenderungen_und_unfall :
     aenderungsmitteilungNoetig heute .nein .nein .nein .nein = some .nein ∧ aenderungsmitteilungNoetig heute .ja .nein .nein .nein = some .ja ∧
     aenderungsmitteilungNoetig heute .nein .offen .nein .nein = some .offen ∧ aenderungsmitteilungNoetig heute .nein .nein .ja .nein = some .ja ∧
     aenderungsmitteilungNoetig heute .nein .nein .nein .ja = some .ja ∧
-    imVorausMitgeteilt heute .unterbrechung ⟨2026, 1, 1⟩ ⟨2026, 2, 1⟩ = some .ja ∧
-    imVorausMitgeteilt heute .angabenZ1Z2 ⟨2026, 2, 1⟩ ⟨2026, 2, 1⟩ = some .offen ∧
-    imVorausMitgeteilt heute .endgueltigeSchliessung ⟨2026, 3, 1⟩ ⟨2026, 2, 1⟩ = some .nein ∧
-    imVorausMitgeteilt heute .anderes ⟨2026, 1, 1⟩ ⟨2026, 2, 1⟩ = none ∧
+    imVorausMitgeteilt heute .unterbrechung ⟨2026, 1, 1⟩ ⟨2026, 2, 1⟩ = some (.gilt .ja) ∧
+    imVorausMitgeteilt heute .angabenZ1Z2 ⟨2026, 2, 1⟩ ⟨2026, 2, 1⟩ = some (.gilt .offen) ∧
+    imVorausMitgeteilt heute .endgueltigeSchliessung ⟨2026, 3, 1⟩ ⟨2026, 2, 1⟩ = some (.gilt .nein) ∧
+    imVorausMitgeteilt heute .anderes ⟨2026, 1, 1⟩ ⟨2026, 2, 1⟩ = some .nichtGeregelt ∧
     unfallpflichten heute false true = some [] ∧ unfallpflichten heute true false = some [.mitteilen, .schritteBerichten] ∧
     unfallpflichten heute true true = some [.mitteilen, .schritteBerichten, .aktualisieren] := by decide
 
@@ -564,13 +615,13 @@ theorem konzept_aenderung_plan_auskunft :
     unterrichtungVorDurchfuehrung heute ⟨2026, 1, 1⟩ ⟨2026, 2, 1⟩ = some .ja ∧
     unterrichtungVorDurchfuehrung heute ⟨2026, 2, 1⟩ ⟨2026, 2, 1⟩ = some .offen ∧
     unterrichtungVorDurchfuehrung heute ⟨2026, 3, 1⟩ ⟨2026, 2, 1⟩ = some .nein ∧
-    notfallplanOrdnungsgemaess heute .obere ⟨false, false, true⟩ true true false false = some true ∧
-    notfallplanOrdnungsgemaess heute .obere ⟨true, false, true⟩ true true false false = some false ∧
-    notfallplanOrdnungsgemaess heute .obere ⟨false, false, false⟩ true true false false = some false ∧
-    notfallplanOrdnungsgemaess heute .obere ⟨false, false, true⟩ false true false false = some false ∧
-    notfallplanOrdnungsgemaess heute .obere ⟨false, false, true⟩ true false false false = some false ∧
-    notfallplanOrdnungsgemaess heute .obere ⟨false, false, true⟩ true true true false = some false ∧
-    notfallplanOrdnungsgemaess heute .obere ⟨false, false, true⟩ true true true true = some true ∧
+    notfallplanOrdnungsgemaess heute .obere ⟨false, false, true⟩ true true false false = some (.gilt true) ∧
+    notfallplanOrdnungsgemaess heute .obere ⟨true, false, true⟩ true true false false = some (.gilt false) ∧
+    notfallplanOrdnungsgemaess heute .obere ⟨false, false, false⟩ true true false false = some (.gilt false) ∧
+    notfallplanOrdnungsgemaess heute .obere ⟨false, false, true⟩ false true false false = some (.gilt false) ∧
+    notfallplanOrdnungsgemaess heute .obere ⟨false, false, true⟩ true false false false = some (.gilt false) ∧
+    notfallplanOrdnungsgemaess heute .obere ⟨false, false, true⟩ true true true false = some (.gilt false) ∧
+    notfallplanOrdnungsgemaess heute .obere ⟨false, false, true⟩ true true true true = some (.gilt true) ∧
     austauschNoetig heute true .ja = some .ja ∧ austauschNoetig heute false .ja = some .nein ∧ austauschNoetig heute true .offen = some .offen ∧
     auskunftPflicht heute true .ja = some .ja ∧ auskunftPflicht heute false .ja = some .nein ∧ auskunftPflicht heute true .offen = some .offen := by decide
 

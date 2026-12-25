@@ -2145,6 +2145,7 @@ import AustrianLawLean.GemVBG.Frist
 import AustrianLawLean.GemVBG.Vergleich
 import AustrianLawLean.GenG.Genossenschaft
 import AustrianLawLean.GewO.Ausnahmen3
+import AustrianLawLean.GewO.Aussage
 import AustrianLawLean.GewO.AusserHaus50
 import AustrianLawLean.GewO.Baumeister99
 import AustrianLawLean.GewO.Befaehigung17

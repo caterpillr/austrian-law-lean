@@ -207,6 +207,8 @@ inductive Betriebsart where
   | sonstig
   /-- Keine der drei Definitionen passt (etwa Wechsel vor dem 1. Juni 2015). -/
   | nichtBeschrieben
+  /-- Die Eingabe sagt nicht genug. -/
+  | offen
   deriving DecidableEq, Repr
 
 private def abStichtag (d : Datum) : Bool := Datum.le stichtag2015 d
@@ -228,7 +230,7 @@ def betriebsart (tag : Datum) (a : Anlass84) : Option Betriebsart :=
     | .errichtetOderInBetrieb am => if abStichtag am then .neu else .nichtBeschrieben
     | .neuErfasst am v => if !abStichtag am then .nichtBeschrieben else if v then .neu else .sonstig
     | .klasseWechselt am v => if !abStichtag am then .nichtBeschrieben else if v then .neu else .sonstig
-    | .altesRecht ohne => if ohne then .bestehend else .nichtBeschrieben)
+    | .altesRecht ohne => if ohne then .bestehend else .offen)
 
 /-! ## § 84b Z 12: Begriffe -/
 
@@ -279,10 +281,14 @@ theorem additionsregel_genuegt :
 theorem neu_ab_stichtag :
     betriebsart heute (.errichtetOderInBetrieb ⟨2015, 5, 31⟩) = some .nichtBeschrieben ∧
     betriebsart heute (.errichtetOderInBetrieb ⟨2015, 6, 1⟩) = some .neu ∧
-    betriebsart heute (.altesRecht true) = some .bestehend ∧ betriebsart heute (.altesRecht false) = some .nichtBeschrieben ∧
+    betriebsart heute (.altesRecht true) = some .bestehend ∧ betriebsart heute (.altesRecht false) = some .offen ∧
     betriebsart heute (.klasseWechselt ⟨2015, 5, 31⟩ true) = some .nichtBeschrieben ∧
     betriebsart heute (.neuErfasst ⟨2015, 5, 31⟩ false) = some .nichtBeschrieben ∧
     betriebsart ⟨2015, 12, 28⟩ (.altesRecht true) = none := by decide
+
+/-- **§ 84o und § 84d Abs 2 Z 2:** Die Frist der ergänzten Angaben ist ein Jahr ab dem Stichtag, die Angaben nach Satz 1 sind früher fällig; beides widerspricht sich nicht. -/
+theorem bestandsfrist_wie_jahresfrist :
+    fristSatz3 = Datum.plusJahre stichtag2015 1 ∧ Datum.lt fristSatz1 fristSatz3 = true := by decide
 
 /-- **§ 84b Z 5 lit b bis d, Z 7:** Verzeichnisänderung: neu; andere Ursache: sonstig. -/
 theorem ursache_entscheidet :

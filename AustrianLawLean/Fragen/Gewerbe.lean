@@ -244,19 +244,33 @@ theorem frage_tischler_malt_aus :
 
 open GewO.Entziehung87 in
 /-- **Frage:** Sie wurden wegen Betrugs verurteilt. Verlieren Sie Ihre Gewerbeberechtigung automatisch?
-    **Antwort:** Nein, erst ein Bescheid der Behörde nimmt sie Ihnen weg. Sie tut das, wenn die Verurteilung Sie vom Gewerbe ausschließt und bei der Arbeit wieder so eine Tat zu befürchten ist. Diese
-    Befürchtung muss sie selbst begründen. Dass das Gericht die Strafe bedingt nachgesehen hat, bindet sie nicht. -/
+    **Antwort:** Nein. Die Verurteilung allein genügt nicht: Sie muss Sie vom Gewerbe ausschließen, und es muss zu befürchten sein, dass Sie bei der Arbeit wieder so eine Tat begehen. Trifft beides zu,
+    hat die Behörde Ihnen die Berechtigung in der Regel zu entziehen. -/
 theorem frage_verurteilung_betrug :
-    grundZ1 ⟨2026, 12, 25⟩ .ja .nein = some .nein ∧ grundZ1 ⟨2026, 12, 25⟩ .ja .ja = some .ja := by
+    grundZ1 ⟨2026, 12, 25⟩ .ja .nein = some .nein ∧ grundZ1 ⟨2026, 12, 25⟩ .nein .ja = some .nein ∧
+    grundZ1 ⟨2026, 12, 25⟩ .ja .ja = some .ja ∧
+    entziehungFolge ⟨2026, 12, 25⟩ .z1 .nein ⟨false, false, .nein⟩ none = some .nichtAusDieserZiffer ∧
+    entziehungFolge ⟨2026, 12, 25⟩ .z1 .ja ⟨false, false, .nein⟩ none = some .muss := by
   decide
 
 open GewO.RuhenUndVersicherung93 in
 /-- **Frage:** Sie wollen mit Ihrem Betrieb ein Jahr pausieren. Müssen Sie das melden?
-    **Antwort:** Ja. Als Versicherungsvermittler, Immobilientreuhänder, Baumeister oder Vermögensberater zeigen Sie es vorher der Behörde an, nachträglich ist das unwirksam. Alle anderen melden es binnen
-    drei Wochen der Wirtschaftskammer. Auch den Wiederbeginn müssen Sie melden. -/
+    **Antwort:** Ja. Als Versicherungsvermittler, Immobilientreuhänder, Baumeister (auch mit Teilgewerbe daraus) oder Vermögensberater zeigen Sie es vorher der Behörde an, nachträglich ist das unwirksam.
+    Alle anderen melden es binnen drei Wochen der Wirtschaftskammer. Für den Wiederbeginn gilt dasselbe. -/
 theorem frage_pause_melden :
+    zustaendigeStelle93 ⟨2026, 12, 25⟩ .versicherungsvermittler = some .behoerde ∧
+    zustaendigeStelle93 ⟨2026, 12, 25⟩ .immobilientreuhaender = some .behoerde ∧
+    zustaendigeStelle93 ⟨2026, 12, 25⟩ .baumeisterOderTeilgewerbe = some .behoerde ∧
+    zustaendigeStelle93 ⟨2026, 12, 25⟩ .vermoegensberater = some .behoerde ∧
+    zustaendigeStelle93 ⟨2026, 12, 25⟩ .sonstige = some .landeskammer ∧
+    -- Ruhen ab 4. Jänner 2027
     anzeigeOrdnungsgemaess ⟨2026, 12, 25⟩ .baumeisterOderTeilgewerbe ⟨2027, 1, 4⟩ ⟨2027, 1, 5⟩ = some .nein ∧
-    anzeigeOrdnungsgemaess ⟨2026, 12, 25⟩ .sonstige ⟨2027, 1, 4⟩ ⟨2027, 1, 5⟩ = some .ja := by
+    anzeigeOrdnungsgemaess ⟨2026, 12, 25⟩ .sonstige ⟨2027, 1, 4⟩ ⟨2027, 1, 25⟩ = some .ja ∧
+    anzeigeOrdnungsgemaess ⟨2026, 12, 25⟩ .sonstige ⟨2027, 1, 4⟩ ⟨2027, 1, 26⟩ = some .nein ∧
+    -- Wiederaufnahme am 1. Juli 2027
+    anzeigeOrdnungsgemaess ⟨2026, 12, 25⟩ .baumeisterOderTeilgewerbe ⟨2027, 7, 1⟩ ⟨2027, 6, 30⟩ = some .ja ∧
+    anzeigeOrdnungsgemaess ⟨2026, 12, 25⟩ .baumeisterOderTeilgewerbe ⟨2027, 7, 1⟩ ⟨2027, 7, 2⟩ = some .nein ∧
+    anzeigeOrdnungsgemaess ⟨2026, 12, 25⟩ .sonstige ⟨2027, 7, 1⟩ ⟨2027, 7, 22⟩ = some .ja := by
   decide +kernel
 
 open GewO.Nichtausuebung90a in
@@ -269,13 +283,15 @@ theorem frage_alter_mieter_eingetragen :
     antragZurueckweisen ⟨2026, 12, 25⟩ .verweigert = some true := by
   decide
 
-open GewO.Baumeister99 in
-/-- **Frage:** Darf ein Baumeister auch die Elektroleitungen selbst verlegen?
-    **Antwort:** Nein, als Baumeister grundsätzlich nicht. Er darf solche Arbeiten bei seinem Bau übernehmen, planen und leiten. Verlegen muss sie ein befugter Elektrobetrieb. Ob ihm seine allgemeinen
-    Nebenrechte im Einzelfall kleine Ergänzungen erlauben, ist eine eigene Frage. -/
+open GewO.Baumeister99 GewO.Nebenrechte32 in
+/-- **Frage:** Sie sind Baumeister. Dürfen Sie auch die Elektroleitungen selbst verlegen?
+    **Antwort:** Nein. Sie dürfen diese Arbeiten bei Ihrem Bau übernehmen, planen und leiten, verlegen muss sie aber ein befugter Elektrobetrieb. Kleine Ergänzungen zu Ihrer eigenen Leistung können als
+    Nebenrecht erlaubt sein. -/
 theorem frage_baumeister_elektro :
-    uebernehmenPlanenLeiten ⟨2026, 12, 25⟩ true = some true ∧
-    ausfuehrungsrecht ⟨2026, 12, 25⟩ .anderes true = some .ueberBefugte := by
+    uebernehmenPlanenLeiten ⟨2026, 12, 25⟩ true = some (.gilt true) ∧
+    ausfuehrungsrecht ⟨2026, 12, 25⟩ .anderes true = some .ueberBefugte ∧
+    ergaenzungZulaessig ⟨2026, 12, 25⟩
+      ⟨.ja, 3000000, 10000000, true, 150000, 1000000, .ziel (some ⟨2026, 12, 1⟩), ⟨2026, 11, 2⟩⟩ = some .ja := by
   decide
 
 end AustrianLawLean.Fragen.Gewerbe

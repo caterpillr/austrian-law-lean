@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.GewO.Aussage
 import AustrianLawLean.GewO.Ausnahmen3
 
 /-!
@@ -50,7 +51,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Befunde
 
 * **Die vier Gruppen müssen im Vorhinein anzeigen, eine nachträgliche Anzeige ist unwirksam (`vier_gruppen_im_vorhinein`).**
-* **Alle anderen haben drei Wochen (`sonstige_drei_wochen`).**
+* **Alle anderen haben drei Wochen (`sonstige_drei_wochen`) und melden der Landeskammer statt der Behörde (`stelle_je_gruppe`).**
 * **Während des eingetragenen Ruhens darf in den vier Gruppen nicht gearbeitet werden, und die Versicherungspflicht fällt weg (`ruhen_wirkung`).**
 * **Beim Vermögensberater läuft auch die Frist für die Schulungsnachweise nicht weiter (`vermoegensberater_schulung_gehemmt`).**
 * **Die Behörde löscht das Ruhen nur, wenn Versicherung und übrige Erfordernisse spätestens ab Ende des Ruhens nachgewiesen sind (`loeschung_braucht_nachweise`).**
@@ -70,7 +71,7 @@ Die §§ 99 Abs 7, 117 Abs 7, 136a, 137, 137a, 137c und 366 sind hier Eingabe.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 92, 93 GewO 1994 | `vier_gruppen_im_vorhinein`, `sonstige_drei_wochen`, `ruhen_wirkung`, `vermoegensberater_schulung_gehemmt`, `loeschung_braucht_nachweise`, `ohne_versicherung_keine_ausuebung`
+-- Modultabelle: §§ 92, 93 GewO 1994 | `vier_gruppen_im_vorhinein`, `stelle_je_gruppe`, `sonstige_drei_wochen`, `ruhen_wirkung`, `vermoegensberater_schulung_gehemmt`, `loeschung_braucht_nachweise`, `ohne_versicherung_keine_ausuebung`
 
 namespace AustrianLawLean.GewO.RuhenUndVersicherung93
 
@@ -78,6 +79,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 open AustrianLawLean.GewO.Ausnahmen3 (seit)
+open AustrianLawLean.GewO (Aussage)
 
 /-- Beginn der gelesenen Fassung des § 92. -/
 def fassung92 : Datum := ⟨2013, 5, 29⟩
@@ -88,8 +90,8 @@ def fassung93 : Datum := ⟨2020, 7, 22⟩
 
 /-- **§ 92 Abs 1:** Ohne die vorgeschriebene Versicherung in ausreichender Höhe darf nicht ausgeübt und die Anlage nicht betrieben werden. Besteht sie ausreichend, sagt der Absatz nichts.
     * @key 10007517/p92/abs1 -/
-def ausuebungOhneVersicherung (tag : Datum) (bestehtAusreichend : Bool) : Option Wertung :=
-  seit fassung92 tag () |>.bind (fun _ => if bestehtAusreichend then none else some .nein)
+def ausuebungOhneVersicherung (tag : Datum) (bestehtAusreichend : Bool) : Option (Aussage Wertung) :=
+  seit fassung92 tag (if bestehtAusreichend then .nichtGeregelt else .gilt .nein)
 
 /-- Was das Versicherungsunternehmen erfährt. -/
 inductive Umstand92 where
@@ -111,10 +113,10 @@ structure Anzeige92 where
     nach Umsatz abgestuften Summen.
     * @key 10007517/p92/abs2/satz1
     * @key 10007517/p92/abs2/satz2 -/
-def anzeigeVersicherer (tag : Datum) (u : Umstand92) (nachUmsatzAbgestuft : Bool) : Option Anzeige92 :=
-  seit fassung92 tag () |>.bind (fun _ => match u with
-    | .stufengrenzeErreicht => if nachUmsatzAbgestuft then some ⟨true, true⟩ else none
-    | _ => some ⟨true, false⟩)
+def anzeigeVersicherer (tag : Datum) (u : Umstand92) (nachUmsatzAbgestuft : Bool) : Option (Aussage Anzeige92) :=
+  seit fassung92 tag (match u with
+    | .stufengrenzeErreicht => if nachUmsatzAbgestuft then .gilt ⟨true, true⟩ else .nichtGeregelt
+    | _ => .gilt ⟨true, false⟩)
 
 /-! ## § 93: Ruhen und Wiederaufnahme -/
 
@@ -147,12 +149,23 @@ structure Ruhensdaten where
   deriving DecidableEq, Repr
 
 /-- Die Tabelle der vier Absätze 2 bis 5 (`none`: Abs 1, die anderen Gewerbe). -/
-def ruhensdaten : Gruppe93 → Option Ruhensdaten
+private def ruhensdaten : Gruppe93 → Option Ruhensdaten
   | .versicherungsvermittler => some ⟨.paragraf137c, true, false, true⟩
   | .immobilientreuhaender => some ⟨.paragraf117Abs7, false, false, false⟩
   | .baumeisterOderTeilgewerbe => some ⟨.paragraf99Abs7, false, false, false⟩
   | .vermoegensberater => some ⟨.paragraf136aAbs12, true, true, false⟩
   | .sonstige => none
+
+/-- Wo Ruhen und Wiederaufnahme anzuzeigen sind. -/
+inductive Stelle93 where
+  | behoerde
+  | landeskammer
+  deriving DecidableEq, Repr
+
+/-- **§ 93 Abs 1 und jeweils Satz 1 der Abs 2 bis 5:** Die vier Gruppen zeigen der Behörde an, alle anderen der Landeskammer der gewerblichen Wirtschaft. Das gilt für das Ruhen und für die Wiederaufnahme.
+    * @key 10007517/p93/abs1 -/
+def zustaendigeStelle93 (tag : Datum) (g : Gruppe93) : Option Stelle93 :=
+  seit fassung93 tag (if (ruhensdaten g).isSome then .behoerde else .landeskammer)
 
 /-- **§ 93 Abs 1 und jeweils Satz 1 der Abs 2 bis 5:** Ob die Anzeige von Ruhen oder Wiederaufnahme ordnungsgemäß ist: in den vier Gruppen nur im Vorhinein (am Tag selbst offen), sonst binnen drei Wochen ab
     Beginn des Ruhens oder der Wiederaufnahme (`beginn`).
@@ -179,9 +192,9 @@ inductive Ausuebung93 where
     * @key 10007517/p93/abs4/satz5
     * @key 10007517/p93/abs5/satz2
     * @key 10007517/p93/abs5/satz5 -/
-def ausuebungImRuhen (tag : Datum) (g : Gruppe93) (ruhenBeruecksichtigt : Bool) : Option Ausuebung93 :=
-  seit fassung93 tag () |>.bind (fun _ =>
-    if ruhenBeruecksichtigt && (ruhensdaten g).isSome then some .unzulaessigUndStrafbar else none)
+def ausuebungImRuhen (tag : Datum) (g : Gruppe93) (ruhenBeruecksichtigt : Bool) : Option (Aussage Ausuebung93) :=
+  seit fassung93 tag (
+    if ruhenBeruecksichtigt && (ruhensdaten g).isSome then .gilt .unzulaessigUndStrafbar else .nichtGeregelt)
 
 /-- **§ 93 Abs 2 bis 5, jeweils Satz 3:** Während des berücksichtigten Ruhens entfallen die Versicherungspflicht der Gruppe und die sonstigen mit der Ausübung verbundenen gewerberechtlichen Pflichten
     (beim Vermögensberater ist außerdem der Ablauf der Schulungsnachweise gehemmt).
@@ -189,8 +202,10 @@ def ausuebungImRuhen (tag : Datum) (g : Gruppe93) (ruhenBeruecksichtigt : Bool) 
     * @key 10007517/p93/abs3/satz3
     * @key 10007517/p93/abs4/satz3
     * @key 10007517/p93/abs5/satz3 -/
-def entfallendes (tag : Datum) (g : Gruppe93) (ruhenBeruecksichtigt : Bool) : Option Ruhensdaten :=
-  seit fassung93 tag () |>.bind (fun _ => if ruhenBeruecksichtigt then ruhensdaten g else none)
+def entfallendes (tag : Datum) (g : Gruppe93) (ruhenBeruecksichtigt : Bool) : Option (Aussage Ruhensdaten) :=
+  seit fassung93 tag (match ruhenBeruecksichtigt, ruhensdaten g with
+    | true, some d => .gilt d
+    | _, _ => .nichtGeregelt)
 
 /-- Wessen Befähigung. -/
 inductive Person93 where
@@ -198,16 +213,16 @@ inductive Person93 where
   | frueherBeschaeftigterMitarbeiter
   deriving DecidableEq, Repr
 
-/-- **§ 93 Abs 2 bis 5, jeweils Satz 4:** Ob die Befähigung bei der Wiederaufnahme erneut nachzuweisen ist; `none`, wo das Gesetz keine Ausnahme nennt.
+/-- **§ 93 Abs 2 bis 5, jeweils Satz 4:** Ob die Befähigung bei der Wiederaufnahme erneut nachzuweisen ist; `nichtGeregelt`, wo das Gesetz keine Ausnahme nennt.
     * @key 10007517/p93/abs2/satz4
     * @key 10007517/p93/abs3/satz4
     * @key 10007517/p93/abs4/satz4
     * @key 10007517/p93/abs5/satz4 -/
-def befaehigungErneut (tag : Datum) (g : Gruppe93) (p : Person93) : Option Wertung :=
-  seit fassung93 tag () |>.bind (fun _ => match ruhensdaten g, p with
-    | some _, .gewerbetreibender => some .nein
-    | some d, .frueherBeschaeftigterMitarbeiter => if d.fruehereMitarbeiterBefreit then some .nein else none
-    | none, _ => none)
+def befaehigungErneut (tag : Datum) (g : Gruppe93) (p : Person93) : Option (Aussage Wertung) :=
+  seit fassung93 tag (match ruhensdaten g, p with
+    | some _, .gewerbetreibender => .gilt .nein
+    | some d, .frueherBeschaeftigterMitarbeiter => if d.fruehereMitarbeiterBefreit then .gilt .nein else .nichtGeregelt
+    | none, _ => .nichtGeregelt)
 
 /-- **§ 93 Abs 2 bis 5, jeweils Satz 4:** Die Eintragung des Ruhens ist ab Einlangen der Meldung der Wiederaufnahme zu löschen, wenn gleichzeitig Versicherung und übrige Eintragungserfordernisse mit Wirkung
     spätestens ab Ende des Ruhens nachgewiesen werden.
@@ -215,23 +230,33 @@ def befaehigungErneut (tag : Datum) (g : Gruppe93) (p : Person93) : Option Wertu
     * @key 10007517/p93/abs3/satz4
     * @key 10007517/p93/abs4/satz4
     * @key 10007517/p93/abs5/satz4 -/
-def ruhenZuLoeschen (tag : Datum) (g : Gruppe93) (versicherungNachgewiesen uebrigeNachgewiesen wirksamSpaetestensAbEnde : Bool) : Option Bool :=
-  seit fassung93 tag () |>.bind (fun _ => (ruhensdaten g).map (fun _ =>
-    versicherungNachgewiesen && uebrigeNachgewiesen && wirksamSpaetestensAbEnde))
+def ruhenZuLoeschen (tag : Datum) (g : Gruppe93) (versicherungNachgewiesen uebrigeNachgewiesen wirksamSpaetestensAbEnde : Bool) : Option (Aussage Bool) :=
+  seit fassung93 tag (match ruhensdaten g with
+    | some _ => .gilt (versicherungNachgewiesen && uebrigeNachgewiesen && wirksamSpaetestensAbEnde)
+    | none => .nichtGeregelt)
 
 /-! ## Sätze -/
 
 theorem ohne_versicherung_keine_ausuebung :
-    ausuebungOhneVersicherung ⟨2026, 1, 1⟩ false = some .nein ∧ ausuebungOhneVersicherung ⟨2026, 1, 1⟩ true = none ∧
-    anzeigeVersicherer ⟨2026, 1, 1⟩ .beendigung false = some ⟨true, false⟩ ∧
-    anzeigeVersicherer ⟨2026, 1, 1⟩ .stufengrenzeErreicht true = some ⟨true, true⟩ ∧
-    anzeigeVersicherer ⟨2026, 1, 1⟩ .stufengrenzeErreicht false = none := by decide
+    ausuebungOhneVersicherung ⟨2026, 1, 1⟩ false = some (.gilt .nein) ∧ ausuebungOhneVersicherung ⟨2026, 1, 1⟩ true = some .nichtGeregelt ∧
+    anzeigeVersicherer ⟨2026, 1, 1⟩ .beendigung false = some (.gilt ⟨true, false⟩) ∧
+    anzeigeVersicherer ⟨2026, 1, 1⟩ .stufengrenzeErreicht true = some (.gilt ⟨true, true⟩) ∧
+    anzeigeVersicherer ⟨2026, 1, 1⟩ .stufengrenzeErreicht false = some .nichtGeregelt := by decide
 
 theorem vier_gruppen_im_vorhinein :
     anzeigeOrdnungsgemaess ⟨2026, 1, 1⟩ .baumeisterOderTeilgewerbe ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = some .ja ∧
     anzeigeOrdnungsgemaess ⟨2026, 1, 1⟩ .immobilientreuhaender ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = some .offen ∧
     anzeigeOrdnungsgemaess ⟨2026, 1, 1⟩ .versicherungsvermittler ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ = some .nein ∧
     anzeigeOrdnungsgemaess ⟨2026, 1, 1⟩ .vermoegensberater ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ = some .nein := by decide
+
+/-- § 93 Abs 1 bis 5: zuständig ist in den vier Gruppen die Behörde, sonst die Landeskammer; die Wiederaufnahme am 3. März 2026 ist binnen drei Wochen anzuzeigen oder, in den vier Gruppen, im Vorhinein. -/
+theorem stelle_je_gruppe :
+    zustaendigeStelle93 ⟨2026, 1, 1⟩ .sonstige = some .landeskammer ∧
+    zustaendigeStelle93 ⟨2026, 1, 1⟩ .versicherungsvermittler = some .behoerde ∧
+    zustaendigeStelle93 ⟨2026, 1, 1⟩ .immobilientreuhaender = some .behoerde ∧
+    zustaendigeStelle93 ⟨2026, 1, 1⟩ .baumeisterOderTeilgewerbe = some .behoerde ∧
+    zustaendigeStelle93 ⟨2026, 1, 1⟩ .vermoegensberater = some .behoerde ∧
+    zustaendigeStelle93 ⟨2020, 7, 21⟩ .sonstige = none := by decide
 
 /-- § 93 Abs 1: drei Wochen ab Dienstag, 3. März 2026, das ist Dienstag, 24. März 2026. -/
 theorem sonstige_drei_wochen :
@@ -240,23 +265,25 @@ theorem sonstige_drei_wochen :
     anzeigeOrdnungsgemaess ⟨2026, 1, 1⟩ .sonstige ⟨2026, 3, 7⟩ ⟨2026, 3, 29⟩ = some .offen := by decide +kernel
 
 theorem ruhen_wirkung :
-    ausuebungImRuhen ⟨2026, 1, 1⟩ .immobilientreuhaender true = some .unzulaessigUndStrafbar ∧
-    ausuebungImRuhen ⟨2026, 1, 1⟩ .immobilientreuhaender false = none ∧ ausuebungImRuhen ⟨2026, 1, 1⟩ .sonstige true = none ∧
-    (entfallendes ⟨2026, 1, 1⟩ .baumeisterOderTeilgewerbe true).map (·.versicherung) = some .paragraf99Abs7 ∧
-    entfallendes ⟨2026, 1, 1⟩ .sonstige true = none := by decide
+    ausuebungImRuhen ⟨2026, 1, 1⟩ .immobilientreuhaender true = some (.gilt .unzulaessigUndStrafbar) ∧
+    ausuebungImRuhen ⟨2026, 1, 1⟩ .immobilientreuhaender false = some .nichtGeregelt ∧ ausuebungImRuhen ⟨2026, 1, 1⟩ .sonstige true = some .nichtGeregelt ∧
+    entfallendes ⟨2026, 1, 1⟩ .baumeisterOderTeilgewerbe true = some (.gilt ⟨.paragraf99Abs7, false, false, false⟩) ∧
+    entfallendes ⟨2026, 1, 1⟩ .immobilientreuhaender true = some (.gilt ⟨.paragraf117Abs7, false, false, false⟩) ∧
+    entfallendes ⟨2026, 1, 1⟩ .baumeisterOderTeilgewerbe false = some .nichtGeregelt ∧
+    entfallendes ⟨2026, 1, 1⟩ .sonstige true = some .nichtGeregelt := by decide
 
 theorem vermoegensberater_schulung_gehemmt :
-    (entfallendes ⟨2026, 1, 1⟩ .vermoegensberater true).map (·.schulungGehemmt) = some true ∧
-    (entfallendes ⟨2026, 1, 1⟩ .versicherungsvermittler true).map (·.schulungGehemmt) = some false ∧
-    befaehigungErneut ⟨2026, 1, 1⟩ .versicherungsvermittler .frueherBeschaeftigterMitarbeiter = some .nein ∧
-    befaehigungErneut ⟨2026, 1, 1⟩ .baumeisterOderTeilgewerbe .frueherBeschaeftigterMitarbeiter = none ∧
-    befaehigungErneut ⟨2026, 1, 1⟩ .baumeisterOderTeilgewerbe .gewerbetreibender = some .nein := by decide
+    entfallendes ⟨2026, 1, 1⟩ .vermoegensberater true = some (.gilt ⟨.paragraf136aAbs12, true, true, false⟩) ∧
+    entfallendes ⟨2026, 1, 1⟩ .versicherungsvermittler true = some (.gilt ⟨.paragraf137c, true, false, true⟩) ∧
+    befaehigungErneut ⟨2026, 1, 1⟩ .versicherungsvermittler .frueherBeschaeftigterMitarbeiter = some (.gilt .nein) ∧
+    befaehigungErneut ⟨2026, 1, 1⟩ .baumeisterOderTeilgewerbe .frueherBeschaeftigterMitarbeiter = some .nichtGeregelt ∧
+    befaehigungErneut ⟨2026, 1, 1⟩ .baumeisterOderTeilgewerbe .gewerbetreibender = some (.gilt .nein) := by decide
 
 theorem loeschung_braucht_nachweise :
-    ruhenZuLoeschen ⟨2026, 1, 1⟩ .immobilientreuhaender true true true = some true ∧
-    ruhenZuLoeschen ⟨2026, 1, 1⟩ .immobilientreuhaender false true true = some false ∧
-    ruhenZuLoeschen ⟨2026, 1, 1⟩ .immobilientreuhaender true true false = some false ∧
-    ruhenZuLoeschen ⟨2026, 1, 1⟩ .sonstige true true true = none := by decide
+    ruhenZuLoeschen ⟨2026, 1, 1⟩ .immobilientreuhaender true true true = some (.gilt true) ∧
+    ruhenZuLoeschen ⟨2026, 1, 1⟩ .immobilientreuhaender false true true = some (.gilt false) ∧
+    ruhenZuLoeschen ⟨2026, 1, 1⟩ .immobilientreuhaender true true false = some (.gilt false) ∧
+    ruhenZuLoeschen ⟨2026, 1, 1⟩ .sonstige true true true = some .nichtGeregelt := by decide
 
 theorem stichtage_ruhen :
     ausuebungOhneVersicherung ⟨2013, 5, 28⟩ false = none ∧ anzeigeOrdnungsgemaess ⟨2020, 7, 21⟩ .sonstige ⟨2020, 1, 1⟩ ⟨2020, 1, 1⟩ = none := by decide
@@ -270,6 +297,7 @@ theorem beginn_und_tabelle_93 :
     (befaehigungErneut ⟨2020, 7, 22⟩ .vermoegensberater .gewerbetreibender).isSome &&
     (ruhenZuLoeschen ⟨2020, 7, 22⟩ .vermoegensberater true true true).isSome &&
     (anzeigeOrdnungsgemaess ⟨2020, 7, 22⟩ .sonstige ⟨2020, 7, 1⟩ ⟨2020, 7, 2⟩).isSome &&
+    (zustaendigeStelle93 ⟨2020, 7, 22⟩ .sonstige).isSome &&
     decide (ruhensdaten .versicherungsvermittler = some ⟨.paragraf137c, true, false, true⟩) &&
     decide (ruhensdaten .immobilientreuhaender = some ⟨.paragraf117Abs7, false, false, false⟩) &&
     decide (ruhensdaten .baumeisterOderTeilgewerbe = some ⟨.paragraf99Abs7, false, false, false⟩) &&

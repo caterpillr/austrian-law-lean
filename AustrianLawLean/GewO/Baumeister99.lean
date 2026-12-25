@@ -5,6 +5,7 @@ import AustrianLawLean.GewO.Gewerbe
 import AustrianLawLean.GewO.Entziehung87
 import AustrianLawLean.GewO.Uebergang11
 import AustrianLawLean.UGB.Rechnungslegung
+import AustrianLawLean.GewO.Aussage
 
 /-!
 # Gewerbeordnung: Zuverlässigkeitsgewerbe, Augenoptik und Baumeister (§§ 95, 98, 99 GewO 1994)
@@ -67,19 +68,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* **Die Nebenrechte bleiben dem Baumeister.** VwGH 2006/04/0148 (ECLI:AT:VWGH:2006:2006040148.X01): § 99 Abs 2 sagt ‚weiters‘; § 32 gilt daneben.
-* **Die Bezeichnungsregel des § 99 Abs 5 gilt nur für Anmeldungen nach der Novelle BGBl. I Nr. 85/2012.** VwGH Ro 2017/04/0016 (ECLI:AT:VWGH:2017:RO2017040016.J07).
-* **Die individuelle Befähigung nach § 19 genügt auch bei der Genehmigung des Geschäftsführers nach § 95 Abs 2.** VwGH Ro 2015/04/0007 (ECLI:AT:VWGH:2015:RO2015040007.J01).
+* **Die Nebenrechte bleiben dem Baumeister.** VwGH 2006/04/0148 (ECLI:AT:VWGH:2010:2006040148.X01): § 99 Abs 2 sagt ‚weiters‘; § 32 gilt daneben.
+* **Die Bezeichnungsregel des § 99 Abs 5 gilt nur für Anmeldungen nach der Novelle BGBl. I Nr. 85/2012.** VwGH Ro 2017/04/0016 (ECLI:AT:VWGH:2018:RO2017040016.J07).
+* **Die individuelle Befähigung nach § 19 genügt auch bei der Genehmigung des Geschäftsführers nach § 95 Abs 2.** VwGH Ro 2015/04/0007 (ECLI:AT:VWGH:2017:RO2015040007.J01).
 
-Zu § 98 fand die Abfrage im RIS keine Entscheidung (auch nicht zu Fertiglesebrillen).
-
-## Spannungen
-
-* § 99 Abs 10 verlangt die Entziehung nur, wenn die neue Versicherung nicht unverzüglich nachgewiesen wird; § 87 Abs 1 Z 4d kennt diese Ausnahme nicht. Der Wegfall mit sofort nachgewiesener neuer
-  Versicherung bleibt hier offen.
+* **Der Verkauf von Korrektionsbrillen war nach früherer Rechtslage nicht zwingend vorbehalten.** VwGH 97/04/0120 (ECLI:AT:VWGH:1997:1997040120.X02) zum damaligen § 96; der heutige § 98 nennt die Abgabe
+  ausdrücklich.
 
 ## Befunde
 
+* **‚Baugewerbetreibender‘ muss sich nur nennen, wer sein Gewerbe ab 14. September 2012 ohne umfassende Planung angemeldet hat (`bezeichnungspflicht_ab_anmeldung`).**
 * **Alle Gewerbe des § 95 sind reglementierte Gewerbe (`paragraf95_alle_reglementiert`).**
 * **Bei diesen Gewerben darf erst nach rechtskräftigem Bescheid begonnen werden (`beginn_erst_mit_rechtskraft`).**
 * **Estrich und Trockenausbau darf der Baumeister auch ohne eigene Bauführung ausführen; andere Arbeiten wie Elektroinstallationen muss er befugten Gewerbetreibenden überlassen (`ausfuehren_oder_befugte`).**
@@ -89,23 +87,28 @@ Zu § 98 fand die Abfrage im RIS keine Entscheidung (auch nicht zu Fertiglesebri
 
 ## Annahmen
 
+* Zum Wegfall der Versicherung mit sofort nachgewiesener neuer Versicherung steht die Spannung zwischen § 99 Abs 10 und § 87 Abs 1 Z 4d im Modul zur Entziehung; `entzugInDerFrist` sagt dazu nichts.
 * Die zwei Monate des § 99 Abs 10 zählen ab dem Wegfall oder ab der Einleitung des Verfahrens; zwischen beiden Rechnungen ist offen.
 * Die zwei Monate gegenüber Dritten (§ 99 Abs 9) laufen ohne Verschiebung; am Tag des Ablaufs selbst wirkt der Umstand noch nicht.
 * Der Selbstbehalt von fünf vH bezieht sich auf die vorgeschriebene Mindestsumme je Schadensfall.
-* ‚Höchstens … Umsatz‘ wird wie in § 221 Abs 4 UGB nach zwei aufeinanderfolgenden Stichtagen beurteilt; bei neu gegründeten Unternehmen schon nach dem ersten.
+* ‚Höchstens … Umsatz‘ wird wie in § 221 Abs 4 UGB nach zwei aufeinanderfolgenden Stichtagen beurteilt; nach Neugründung oder Umgründung schon nach dem ersten.
 
 ## Nicht modelliert
 
 * @nicht-modelliert 10007517/p99/abs4: Vorbehalt zugunsten anderer Gewerbetreibender ohne eigene Rechtsfolge.
+* @nicht-modelliert 10007517/p99/abs2/satz5: Tiefbohrungen aller Art darf der Baumeister immer; der Satz hat keine Eingabe.
+* @nicht-modelliert 10007517/p99/abs10/satz3: Beschwerden gegen den Entziehungsbescheid haben nie aufschiebende Wirkung; der Satz hat keine Eingabe.
 * @nicht-modelliert 10007517/p99/abs10/satz2: Ausschluss des § 361 Abs 2 (Verweis auf das Verfahren).
 * @nicht-modelliert 10007517/p99/abs10/satz4: Vermerk im Gewerbeinformationssystem (GISA).
+
+Aus § 221 Abs 4 UGB sind die Ausnahme für rechtsformwechselnde Umwandlungen und der Fall der Betriebsaufgabe nicht gerechnet; für die erste zählt man als `laufend`.
 
 Die §§ 13 Abs 7, 32, 39, 47, 158b bis 158i VersVG und 340 (Paket 8) sind hier Eingabe oder nicht gelesen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 95, 98, 99 GewO 1994, § 221 UGB | `paragraf95_alle_reglementiert`, `beginn_erst_mit_rechtskraft`, `ausfuehren_oder_befugte`, `versicherung_nach_umsatz`, `ein_jahr_aendert_nichts`, `gewerblicher_architekt`
+-- Modultabelle: §§ 95, 98, 99 GewO 1994, § 221 UGB | `paragraf95_alle_reglementiert`, `beginn_erst_mit_rechtskraft`, `ausfuehren_oder_befugte`, `versicherung_nach_umsatz`, `ein_jahr_aendert_nichts`, `gewerblicher_architekt`, `bezeichnungspflicht_ab_anmeldung`
 
 namespace AustrianLawLean.GewO.Baumeister99
 
@@ -113,6 +116,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 open AustrianLawLean.GewO.Ausnahmen3 (seit)
+open AustrianLawLean.GewO (Aussage)
 
 /-- Beginn der gelesenen Fassung des § 95. -/
 def fassung95 : Datum := ⟨2007, 1, 1⟩
@@ -134,18 +138,18 @@ def zuverlaessigkeitZuPruefen (tag : Datum) (ziffer : Nat) : Option Bool :=
   seit fassung95 tag (paragraf95Ziffern.contains ziffer)
 
 /-- **§ 95 Abs 1 Satz 2:** Bei diesen Gewerben darf erst mit der Rechtskraft des Bescheides nach § 340 begonnen werden (`none` bei `rechtskraft`: noch nicht rechtskräftig). Für andere Gewerbe sagt der Satz
-    nichts.
+    nichts (`nichtGeregelt`).
     * @key 10007517/p95/abs1/satz2 -/
-def beginnErlaubt (tag : Datum) (ziffer : Nat) (rechtskraft : Option Datum) : Option Wertung :=
-  seit fassung95 tag () |>.bind (fun _ =>
+def beginnErlaubt (tag : Datum) (ziffer : Nat) (rechtskraft : Option Datum) : Option (Aussage Wertung) :=
+  seit fassung95 tag (
     if paragraf95Ziffern.contains ziffer then
-      some (Wertung.ofBool ((rechtskraft.map (Datum.le · tag)).getD false))
-    else none)
+      .gilt (Wertung.ofBool ((rechtskraft.map (Datum.le · tag)).getD false))
+    else .nichtGeregelt)
 
 /-- **§ 95 Abs 2 Satz 1:** Bei diesen Gewerben ist die Bestellung eines (Filial-)Geschäftsführers genehmigungspflichtig.
     * @key 10007517/p95/abs2/satz1 -/
-def bestellungGenehmigungspflichtig (tag : Datum) (ziffer : Nat) : Option Wertung :=
-  seit fassung95 tag () |>.bind (fun _ => if paragraf95Ziffern.contains ziffer then some .ja else none)
+def bestellungGenehmigungspflichtig (tag : Datum) (ziffer : Nat) : Option (Aussage Wertung) :=
+  seit fassung95 tag (if paragraf95Ziffern.contains ziffer then .gilt .ja else .nichtGeregelt)
 
 /-- **§ 95 Abs 2 Satz 2:** Die Genehmigung ist auf Ansuchen des Gewerbeinhabers zu erteilen, wenn § 39 Abs 2 oder § 47 Abs 2 erfüllt ist.
     * @key 10007517/p95/abs2/satz2 -/
@@ -182,13 +186,13 @@ def vorbehalten (tag : Datum) (l : Leistung98) : Option Vorbehalt98 :=
 
 /-- **§ 98 Abs 1 Satz 2:** Augenoptiker haben die Arbeiten durch ausgebildete Fachkräfte ausführen zu lassen.
     * @key 10007517/p98/abs1/satz2 -/
-def ausfuehrungOhneFachkraft (tag : Datum) (ausgebildeteFachkraft : Bool) : Option Wertung :=
-  seit fassung98 tag () |>.bind (fun _ => if ausgebildeteFachkraft then none else some .nein)
+def ausfuehrungOhneFachkraft (tag : Datum) (ausgebildeteFachkraft : Bool) : Option (Aussage Wertung) :=
+  seit fassung98 tag (if ausgebildeteFachkraft then .nichtGeregelt else .gilt .nein)
 
 /-- **§ 98 Abs 3:** Wer beide Befähigungsnachweise erbringt, darf sich ‚Optometrist‘ nennen. Zu anderen sagt der Absatz nichts.
     * @key 10007517/p98/abs3 -/
-def optometrist (tag : Datum) (befaehigungAugenoptik befaehigungKontaktlinsen : Bool) : Option Bool :=
-  seit fassung98 tag () |>.bind (fun _ => if befaehigungAugenoptik && befaehigungKontaktlinsen then some true else none)
+def optometrist (tag : Datum) (befaehigungAugenoptik befaehigungKontaktlinsen : Bool) : Option (Aussage Bool) :=
+  seit fassung98 tag (if befaehigungAugenoptik && befaehigungKontaktlinsen then .gilt true else .nichtGeregelt)
 
 /-! ## § 99 Abs 1 und 3: die Rechte des Baumeisters -/
 
@@ -217,17 +221,17 @@ inductive Taetigkeit99 where
     * @key 10007517/p99/abs1/z4
     * @key 10007517/p99/abs1/z5
     * @key 10007517/p99/abs1/z6 -/
-def berechtigtNachAbs1 (tag : Datum) (t : Taetigkeit99) : Option Bool :=
-  seit fassung99 tag () |>.bind (fun _ => match t with
-    | .andere => none
-    | _ => some true)
+def berechtigtNachAbs1 (tag : Datum) (t : Taetigkeit99) : Option (Aussage Bool) :=
+  seit fassung99 tag (match t with
+    | .andere => .nichtGeregelt
+    | _ => .gilt true)
 
 /-- **§ 99 Abs 3:** Für Planen, Berechnen, Leiten und Bauaufsicht kann die Befähigung nur über § 18 Abs 1 erbracht werden, nicht individuell. Sonst sagt der Absatz nichts.
     * @key 10007517/p99/abs3 -/
-def nurBefaehigungsnachweis18 (tag : Datum) (t : Taetigkeit99) : Option Bool :=
-  seit fassung99 tag () |>.bind (fun _ => match t with
-    | .planenBerechnen | .leitenBauaufsicht => some true
-    | _ => none)
+def nurBefaehigungsnachweis18 (tag : Datum) (t : Taetigkeit99) : Option (Aussage Bool) :=
+  seit fassung99 tag (match t with
+    | .planenBerechnen | .leitenBauaufsicht => .gilt true
+    | _ => .nichtGeregelt)
 
 /-! ## § 99 Abs 2: Arbeiten anderer Gewerbe -/
 
@@ -268,13 +272,8 @@ def ausfuehrungsrecht (tag : Datum) (g : Gewerk99) (imRahmenDerBaufuehrung : Boo
 
 /-- **§ 99 Abs 2 Satz 1:** Im Rahmen der Bauführung darf er Arbeiten anderer Gewerbe übernehmen, planen, berechnen und leiten.
     * @key 10007517/p99/abs2/satz1 -/
-def uebernehmenPlanenLeiten (tag : Datum) (imRahmenDerBaufuehrung : Bool) : Option Bool :=
-  seit fassung99 tag () |>.bind (fun _ => if imRahmenDerBaufuehrung then some true else none)
-
-/-- **§ 99 Abs 2 Satz 5:** Tiefbohrungen aller Art, unbeschadet der Rechte der Brunnenmeister.
-    * @key 10007517/p99/abs2/satz5 -/
-def tiefbohrungen (tag : Datum) : Option Wertung :=
-  seit fassung99 tag .ja
+def uebernehmenPlanenLeiten (tag : Datum) (imRahmenDerBaufuehrung : Bool) : Option (Aussage Bool) :=
+  seit fassung99 tag (if imRahmenDerBaufuehrung then .gilt true else .nichtGeregelt)
 
 /-! ## § 99 Abs 5 und 6: die Bezeichnungen -/
 
@@ -288,13 +287,17 @@ structure Bezeichnung99 where
   planungseindruckVerboten : Bool
   deriving DecidableEq, Repr
 
+/-- Inkrafttreten der Novelle BGBl. I Nr. 85/2012, mit der Abs 5 Satz 1 eingefügt wurde. -/
+def bezeichnungspflichtAb : Datum := ⟨2012, 9, 14⟩
+
 /-- **§ 99 Abs 5:** ‚Baumeister‘ nur mit dem Recht zur umfassenden Planung; ohne dieses Recht ‚Baugewerbetreibender‘ mit Einschränkung; wer auf die Ausführung eingeschränkt ist, darf keinen Planungseindruck
-    erwecken. Das Modul stellt auf den Anmeldeumfang ab.
+    erwecken. Das Modul stellt auf den Anmeldeumfang ab. Die Pflicht zur Bezeichnung
+    ‚Baugewerbetreibender‘ trifft nur Anmeldungen ab dem Inkrafttreten der Novelle BGBl. I Nr. 85/2012; für ältere folgt aus Satz 1 keine Pflicht.
     * @key 10007517/p99/abs5/satz1
     * @key 10007517/p99/abs5/satz2
     * @key 10007517/p99/abs5/satz3 -/
-def bezeichnung (tag : Datum) (umfassendePlanung nurAusfuehrung : Bool) : Option Bezeichnung99 :=
-  seit fassung99 tag ⟨Wertung.ofBool umfassendePlanung, !umfassendePlanung, nurAusfuehrung⟩
+def bezeichnung (tag anmeldung : Datum) (umfassendePlanung nurAusfuehrung : Bool) : Option Bezeichnung99 :=
+  seit fassung99 tag ⟨Wertung.ofBool umfassendePlanung, !umfassendePlanung && !Datum.lt anmeldung bezeichnungspflichtAb, nurAusfuehrung⟩
 
 /-- Die Ausbildung für die Bezeichnung ‚Gewerblicher Architekt‘. -/
 inductive Ausbildung99 where
@@ -339,8 +342,8 @@ def ueberSchwelle (umsatz : Nat) : Bool :=
 
 /-- Die Umsatzlage an den Abschlussstichtagen. -/
 inductive Umsatzlage99 where
-  /-- Neu gegründet: Umsatz am ersten Stichtag. -/
-  | neugruendung (erstes : Nat)
+  /-- Neu gegründet oder umgegründet (§ 221 Abs 4 UGB): Umsatz am ersten Stichtag. -/
+  | neugruendungOderUmgruendung (erstes : Nat)
   /-- Die bisherige Stufe und die Umsätze der letzten zwei Stichtage. -/
   | laufend (bisher : Stufe99) (vorletzter letzter : Nat)
   deriving DecidableEq, Repr
@@ -350,7 +353,7 @@ inductive Umsatzlage99 where
     * @key 10007517/p99/abs7/z2 -/
 def stufe (tag : Datum) (l : Umsatzlage99) : Option Stufe99 :=
   seit schwellenAb tag (match l with
-    | .neugruendung u => if ueberSchwelle u then .ueberSchwelle else .bisSchwelle
+    | .neugruendungOderUmgruendung u => if ueberSchwelle u then .ueberSchwelle else .bisSchwelle
     | .laufend bisher u1 u2 =>
       if ueberSchwelle u1 && ueberSchwelle u2 then .ueberSchwelle
       else if !ueberSchwelle u1 && !ueberSchwelle u2 then .bisSchwelle
@@ -389,8 +392,8 @@ def vertragGenuegt (tag : Datum) (s : Stufe99) (v : Vertrag99) : Option Bool :=
 
 /-- **§ 99 Abs 8:** Bei der Anmeldung ist der Nachweis der Versicherung zu erbringen.
     * @key 10007517/p99/abs8 -/
-def anmeldungOhneNachweis (tag : Datum) (nachweisErbracht : Bool) : Option Wertung :=
-  seit fassung99 tag () |>.bind (fun _ => if nachweisErbracht then none else some .nein)
+def anmeldungOhneNachweis (tag : Datum) (nachweisErbracht : Bool) : Option (Aussage Wertung) :=
+  seit fassung99 tag (if nachweisErbracht then .nichtGeregelt else .gilt .nein)
 
 /-- **§ 99 Abs 9:** Gegenüber Dritten wirkt das Nichtbestehen oder die Beendigung erst nach Ablauf von zwei Monaten nach der Anzeige des Versicherers bei der Behörde.
     * @key 10007517/p99/abs9/satz1
@@ -399,21 +402,16 @@ def wirktGegenDritte (tag anzeigeDesVersicherers : Datum) : Option Bool :=
   seit fassung99 tag (Datum.lt (Datum.plusMonate anzeigeDesVersicherers 2) tag)
 
 /-- **§ 99 Abs 10 Satz 1:** Wird keine neue Versicherung unverzüglich nachgewiesen, ist längstens binnen zwei Monaten zu entziehen (ab Wegfall gerechnet: ja; nur ab Einleitung gerechnet: offen). Mit sofort
-    nachgewiesener neuer Versicherung verlangt Abs 10 keine Entziehung (`none`, vergleiche § 87 Abs 1 Z 4d).
+    nachgewiesener neuer Versicherung verlangt Abs 10 keine Entziehung (`nichtGeregelt`, vergleiche § 87 Abs 1 Z 4d).
     * @key 10007517/p99/abs10/satz1 -/
-def entzugInDerFrist (tag wegfall einleitung bescheid : Datum) (neueUnverzueglichNachgewiesen : Bool) : Option Wertung :=
-  seit fassung99 tag () |>.bind (fun _ =>
-    if neueUnverzueglichNachgewiesen then none
-    else some (match rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate wegfall 2) bescheid with
+def entzugInDerFrist (tag wegfall einleitung bescheid : Datum) (neueUnverzueglichNachgewiesen : Bool) : Option (Aussage Wertung) :=
+  seit fassung99 tag (
+    if neueUnverzueglichNachgewiesen then .nichtGeregelt
+    else .gilt (match rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate wegfall 2) bescheid with
       | .ja => .ja
       | _ => match rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate einleitung 2) bescheid with
         | .nein => .nein
         | _ => .offen))
-
-/-- **§ 99 Abs 10 Satz 3:** Beschwerden gegen den Entziehungsbescheid haben keine aufschiebende Wirkung.
-    * @key 10007517/p99/abs10/satz3 -/
-def beschwerdeAufschiebend (tag : Datum) : Option Wertung :=
-  seit fassung99 tag .nein
 
 /-! ## Sätze -/
 
@@ -422,10 +420,11 @@ theorem paragraf95_alle_reglementiert :
     paragraf95Ziffern.all (fun z => AustrianLawLean.GewO.Gewerbe.reglementiertZiffern.contains z) = true ∧ paragraf95Ziffern.length = 13 := by decide
 
 theorem beginn_erst_mit_rechtskraft :
-    beginnErlaubt ⟨2026, 3, 2⟩ 5 none = some .nein ∧ beginnErlaubt ⟨2026, 3, 2⟩ 5 (some ⟨2026, 3, 2⟩) = some .ja ∧
-    beginnErlaubt ⟨2026, 3, 1⟩ 5 (some ⟨2026, 3, 2⟩) = some .nein ∧ beginnErlaubt ⟨2026, 3, 2⟩ 2 none = none ∧
+    beginnErlaubt ⟨2026, 3, 2⟩ 5 none = some (.gilt .nein) ∧ beginnErlaubt ⟨2026, 3, 2⟩ 5 (some ⟨2026, 3, 2⟩) = some (.gilt .ja) ∧
+    beginnErlaubt ⟨2026, 3, 1⟩ 5 (some ⟨2026, 3, 2⟩) = some (.gilt .nein) ∧ beginnErlaubt ⟨2026, 3, 2⟩ 2 none = some .nichtGeregelt ∧
     zuverlaessigkeitZuPruefen ⟨2026, 3, 2⟩ 75 = some true ∧ zuverlaessigkeitZuPruefen ⟨2026, 3, 2⟩ 2 = some false ∧
-    bestellungGenehmigungspflichtig ⟨2026, 3, 2⟩ 75 = some .ja ∧
+    bestellungGenehmigungspflichtig ⟨2026, 3, 2⟩ 75 = some (.gilt .ja) ∧
+    bestellungGenehmigungspflichtig ⟨2026, 3, 2⟩ 2 = some .nichtGeregelt ∧
     genehmigungZuErteilen ⟨2026, 3, 2⟩ true true = some true ∧ genehmigungZuErteilen ⟨2026, 3, 2⟩ true false = some false := by decide
 
 /-- § 11: Ob ein Gewerbe des § 95 vorliegt, ist dort Eingabe; die Liste hier liefert sie. -/
@@ -436,21 +435,27 @@ theorem uebergang_braucht_dieselbe_liste :
 
 theorem brillen_und_kontaktlinsen :
     vorbehalten ⟨2026, 1, 1⟩ .brillenglasbestimmung = some .augenoptik ∧ vorbehalten ⟨2026, 1, 1⟩ .kontaktlinsenKleinhandel = some .kontaktlinsenoptik ∧
-    vorbehalten ⟨2026, 1, 1⟩ .fertiglesebrillen = some .offen ∧ ausfuehrungOhneFachkraft ⟨2026, 1, 1⟩ false = some .nein ∧
-    optometrist ⟨2026, 1, 1⟩ true true = some true ∧ optometrist ⟨2026, 1, 1⟩ true false = none := by decide
+    vorbehalten ⟨2026, 1, 1⟩ .fertiglesebrillen = some .offen ∧ ausfuehrungOhneFachkraft ⟨2026, 1, 1⟩ false = some (.gilt .nein) ∧
+    ausfuehrungOhneFachkraft ⟨2026, 1, 1⟩ true = some .nichtGeregelt ∧
+    optometrist ⟨2026, 1, 1⟩ true true = some (.gilt true) ∧ optometrist ⟨2026, 1, 1⟩ true false = some .nichtGeregelt := by decide
 
 theorem rechte_nach_absatz1 :
-    berechtigtNachAbs1 ⟨2026, 1, 1⟩ .planenBerechnen = some true ∧ berechtigtNachAbs1 ⟨2026, 1, 1⟩ .andere = none ∧
-    nurBefaehigungsnachweis18 ⟨2026, 1, 1⟩ .leitenBauaufsicht = some true ∧ nurBefaehigungsnachweis18 ⟨2026, 1, 1⟩ .gerueste = none := by decide
+    berechtigtNachAbs1 ⟨2026, 1, 1⟩ .planenBerechnen = some (.gilt true) ∧ berechtigtNachAbs1 ⟨2026, 1, 1⟩ .andere = some .nichtGeregelt ∧
+    nurBefaehigungsnachweis18 ⟨2026, 1, 1⟩ .leitenBauaufsicht = some (.gilt true) ∧ nurBefaehigungsnachweis18 ⟨2026, 1, 1⟩ .gerueste = some .nichtGeregelt := by decide
 
 theorem ausfuehren_oder_befugte :
     ausfuehrungsrecht ⟨2026, 1, 1⟩ .anderes true = some .ueberBefugte ∧ ausfuehrungsrecht ⟨2026, 1, 1⟩ .anderes false = some .nichtAusDiesemAbsatz ∧
     ausfuehrungsrecht ⟨2026, 1, 1⟩ .estrichhersteller false = some .selbst ∧ ausfuehrungsrecht ⟨2026, 1, 1⟩ .schwarzdecker false = some .nichtAusDiesemAbsatz ∧
-    ausfuehrungsrecht ⟨2026, 1, 1⟩ .schwarzdecker true = some .selbst ∧ uebernehmenPlanenLeiten ⟨2026, 1, 1⟩ false = none ∧
-    tiefbohrungen ⟨2026, 1, 1⟩ = some .ja := by decide
+    ausfuehrungsrecht ⟨2026, 1, 1⟩ .schwarzdecker true = some .selbst ∧ uebernehmenPlanenLeiten ⟨2026, 1, 1⟩ false = some .nichtGeregelt ∧
+    uebernehmenPlanenLeiten ⟨2026, 1, 1⟩ true = some (.gilt true) := by decide
 
 theorem bezeichnungen :
-    bezeichnung ⟨2026, 1, 1⟩ false true = some ⟨.nein, true, true⟩ ∧ bezeichnung ⟨2026, 1, 1⟩ true false = some ⟨.ja, false, false⟩ := by decide
+    bezeichnung ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ false true = some ⟨.nein, true, true⟩ ∧ bezeichnung ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ true false = some ⟨.ja, false, false⟩ := by decide
+
+/-- § 99 Abs 5 Satz 1: die Pflicht zur Bezeichnung ‚Baugewerbetreibender‘ trifft Anmeldungen ab 14. September 2012. -/
+theorem bezeichnungspflicht_ab_anmeldung :
+    bezeichnung ⟨2026, 1, 1⟩ ⟨2012, 9, 13⟩ false false = some ⟨.nein, false, false⟩ ∧
+    bezeichnung ⟨2026, 1, 1⟩ ⟨2012, 9, 14⟩ false false = some ⟨.nein, true, false⟩ := by decide
 
 theorem gewerblicher_architekt :
     gewerblicherArchitektZulaessig ⟨2026, 1, 1⟩ true (.htlHochbau 10) true false = some true ∧
@@ -467,8 +472,8 @@ theorem ein_jahr_aendert_nichts :
     stufe ⟨2026, 1, 1⟩ (.laufend .bisSchwelle 60000000 60000000) = some .ueberSchwelle ∧
     stufe ⟨2026, 1, 1⟩ (.laufend .ueberSchwelle 40000000 60000000) = some .ueberSchwelle ∧
     stufe ⟨2026, 1, 1⟩ (.laufend .ueberSchwelle 50000000 50000000) = some .bisSchwelle ∧
-    stufe ⟨2026, 1, 1⟩ (.neugruendung 50000001) = some .ueberSchwelle ∧
-    stufe ⟨2023, 12, 31⟩ (.neugruendung 50000001) = none := by decide
+    stufe ⟨2026, 1, 1⟩ (.neugruendungOderUmgruendung 50000001) = some .ueberSchwelle ∧
+    stufe ⟨2023, 12, 31⟩ (.neugruendungOderUmgruendung 50000001) = none := by decide
 
 theorem versicherung_nach_umsatz :
     vertragGenuegt ⟨2026, 1, 1⟩ .bisSchwelle ⟨1000000, some 3000000, 50000, true⟩ = some true ∧
@@ -478,16 +483,15 @@ theorem versicherung_nach_umsatz :
     vertragGenuegt ⟨2026, 1, 1⟩ .ueberSchwelle ⟨5000000, some 15000000, 250000, true⟩ = some true ∧
     vertragGenuegt ⟨2026, 1, 1⟩ .ueberSchwelle ⟨1000000, none, 0, true⟩ = some false ∧
     vertragGenuegt ⟨2026, 1, 1⟩ .ueberSchwelle ⟨5000000, none, 0, false⟩ = some false ∧
-    anmeldungOhneNachweis ⟨2026, 1, 1⟩ false = some .nein := by decide
+    anmeldungOhneNachweis ⟨2026, 1, 1⟩ false = some (.gilt .nein) ∧ anmeldungOhneNachweis ⟨2026, 1, 1⟩ true = some .nichtGeregelt := by decide
 
-/-- § 99 Abs 9 und 10: Dritte sind noch zwei Monate geschützt; ohne neue Versicherung ist binnen zwei Monaten zu entziehen, Beschwerden halten das nicht auf. -/
+/-- § 99 Abs 9 und 10: Dritte sind noch zwei Monate geschützt; ohne neue Versicherung ist binnen zwei Monaten zu entziehen. -/
 theorem wegfall_der_versicherung :
     wirktGegenDritte ⟨2026, 5, 4⟩ ⟨2026, 3, 4⟩ = some false ∧ wirktGegenDritte ⟨2026, 5, 5⟩ ⟨2026, 3, 4⟩ = some true ∧
-    entzugInDerFrist ⟨2026, 1, 1⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 11⟩ ⟨2026, 5, 4⟩ false = some .ja ∧
-    entzugInDerFrist ⟨2026, 1, 1⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 11⟩ ⟨2026, 5, 8⟩ false = some .offen ∧
-    entzugInDerFrist ⟨2026, 1, 1⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 11⟩ ⟨2026, 5, 13⟩ false = some .nein ∧
-    entzugInDerFrist ⟨2026, 1, 1⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 11⟩ ⟨2026, 5, 4⟩ true = none ∧
-    beschwerdeAufschiebend ⟨2026, 1, 1⟩ = some .nein ∧
+    entzugInDerFrist ⟨2026, 1, 1⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 11⟩ ⟨2026, 5, 4⟩ false = some (.gilt .ja) ∧
+    entzugInDerFrist ⟨2026, 1, 1⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 11⟩ ⟨2026, 5, 8⟩ false = some (.gilt .offen) ∧
+    entzugInDerFrist ⟨2026, 1, 1⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 11⟩ ⟨2026, 5, 13⟩ false = some (.gilt .nein) ∧
+    entzugInDerFrist ⟨2026, 1, 1⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 11⟩ ⟨2026, 5, 4⟩ true = some .nichtGeregelt ∧
     AustrianLawLean.GewO.Entziehung87.grundZ4d ⟨2026, 1, 1⟩ true false true = some .offen := by decide +kernel
 
 theorem stichtage_baumeister :
@@ -509,17 +513,15 @@ theorem beginn_je_funktion_99 :
     (berechtigtNachAbs1 ⟨2017, 7, 18⟩ .gerueste).isSome &&
     (nurBefaehigungsnachweis18 ⟨2017, 7, 18⟩ .planenBerechnen).isSome &&
     (ausfuehrungsrecht ⟨2017, 7, 18⟩ .gaertner true).isSome &&
-    decide (uebernehmenPlanenLeiten ⟨2017, 7, 18⟩ true = some true) &&
-    (tiefbohrungen ⟨2017, 7, 18⟩).isSome &&
-    (bezeichnung ⟨2017, 7, 18⟩ true false).isSome &&
+    (uebernehmenPlanenLeiten ⟨2017, 7, 18⟩ true).isSome &&
+    (bezeichnung ⟨2017, 7, 18⟩ ⟨2017, 7, 18⟩ true false).isSome &&
     (gewerblicherArchitektZulaessig ⟨2017, 7, 18⟩ true .andere true false).isSome &&
     (feststellungRechtzeitig ⟨2017, 7, 18⟩ ⟨2017, 7, 18⟩ ⟨2017, 7, 18⟩).isSome &&
     (vertragGenuegt ⟨2017, 7, 18⟩ .bisSchwelle ⟨1000000, none, 0, true⟩).isSome &&
     (anmeldungOhneNachweis ⟨2017, 7, 18⟩ false).isSome &&
     (wirktGegenDritte ⟨2017, 7, 18⟩ ⟨2017, 7, 18⟩).isSome &&
     (entzugInDerFrist ⟨2017, 7, 18⟩ ⟨2017, 7, 18⟩ ⟨2017, 7, 18⟩ ⟨2017, 7, 18⟩ false).isSome &&
-    (beschwerdeAufschiebend ⟨2017, 7, 18⟩).isSome &&
-    (stufe ⟨2024, 1, 1⟩ (.neugruendung 1)).isSome) = true := by decide +kernel
+    (stufe ⟨2024, 1, 1⟩ (.neugruendungOderUmgruendung 1)).isSome) = true := by decide +kernel
 
 /-- **Studium genügt, andere Ausbildung nicht; die unbegrenzte Jahressumme genügt; die Jahresgrenze über der Schwelle.** -/
 theorem grenzfaelle_99 :
@@ -527,7 +529,7 @@ theorem grenzfaelle_99 :
     decide (gewerblicherArchitektZulaessig ⟨2026, 1, 1⟩ true .andere true false = some false) &&
     decide (vertragGenuegt ⟨2026, 1, 1⟩ .bisSchwelle ⟨1000000, none, 0, true⟩ = some true) &&
     decide (vertragGenuegt ⟨2026, 1, 1⟩ .ueberSchwelle ⟨5000000, some 14999999, 0, true⟩ = some false) &&
-    decide (stufe ⟨2026, 1, 1⟩ (.neugruendung 40000000) = some .bisSchwelle)) = true := by decide +kernel
+    decide (stufe ⟨2026, 1, 1⟩ (.neugruendungOderUmgruendung 40000000) = some .bisSchwelle)) = true := by decide +kernel
 
 /-- **Am Tag vor der Fassung des § 95 gibt es keine Antwort.** -/
 theorem vorher_keine_antwort_95 :

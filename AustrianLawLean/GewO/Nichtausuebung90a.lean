@@ -3,6 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.ARG.Feiertage
 import AustrianLawLean.ZustG.Zustellung
+import AustrianLawLean.GewO.Aussage
 import AustrianLawLean.GewO.Ausnahmen3
 
 /-!
@@ -81,6 +82,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung argKalender Fristfunktion)
 open AustrianLawLean.GewO.Ausnahmen3 (seit)
+open AustrianLawLean.GewO (Aussage)
 
 /-- Inkrafttreten des § 90a. -/
 def fassung90a : Datum := ⟨2026, 10, 30⟩
@@ -136,15 +138,10 @@ def augenscheinRechtzeitig (tag einlangenVollstaendig augenschein : Datum) : Opt
 def terminRechtzeitigBekannt (tag termin bekanntgabe : Datum) : Option Wertung :=
   seit fassung90a tag ((Fristfunktion.rueckwaerts.ende argKalender (termin.toTag - 7)).rechtzeitig bekanntgabe.toTag)
 
-/-- **§ 90a Abs 2 Satz 2:** Dem Antragsteller sind keine Augenscheinkosten vorzuschreiben, außer im Fall des Abs 6 letzter Satz.
-    * @key 10007517/p90a/abs2/satz2 -/
-def kostenAntragsteller (tag : Datum) (augenscheinVerhindert : Bool) : Option Bool :=
-  seit fassung90a tag augenscheinVerhindert
-
 /-- **§ 90a Abs 9:** Dem Gewerbeinhaber sind bei Abweisung oder Zurückweisung keine Augenscheinkosten vorzuschreiben; sonst sagt der Absatz nichts.
     * @key 10007517/p90a/abs9 -/
-def kostenGewerbeinhaber (tag : Datum) (abgewiesenOderZurueckgewiesen : Bool) : Option Wertung :=
-  seit fassung90a tag () |>.bind (fun _ => if abgewiesenOderZurueckgewiesen then some .nein else none)
+def kostenGewerbeinhaber (tag : Datum) (abgewiesenOderZurueckgewiesen : Bool) : Option (Aussage Wertung) :=
+  seit fassung90a tag (if abgewiesenOderZurueckgewiesen then .gilt .nein else .nichtGeregelt)
 
 /-- Wie der Antragsteller das Betreten und die Ermittlungen gewährt. -/
 inductive Zutritt where
@@ -153,7 +150,9 @@ inductive Zutritt where
   | verweigert
   deriving DecidableEq, Repr
 
-/-- **§ 90a Abs 6:** Zum bekannt gegebenen Termin ist Betreten und Ermitteln zu gewähren; sonst ist der Antrag ohne weiteres Verfahren zurückzuweisen.
+/-- **§ 90a Abs 6:** Zum bekannt gegebenen Termin ist Betreten und Ermitteln zu gewähren; sonst ist der Antrag ohne weiteres Verfahren zurückzuweisen. Unter derselben Bedingung trägt der Antragsteller die Kosten des
+    verhinderten Augenscheins, sonst keine (Abs 2 Satz 2).
+    * @key 10007517/p90a/abs2/satz2
     * @key 10007517/p90a/abs6/satz1
     * @key 10007517/p90a/abs6/satz2 -/
 def antragZurueckweisen (tag : Datum) (z : Zutritt) : Option Bool :=
@@ -183,10 +182,10 @@ inductive Zustellhindernis where
 /-- **§ 90a Abs 5 Satz 2 und 4:** Abwesenheit oder Unmöglichkeit des Einlegens verhindern die physische Zustellung nicht, und § 26 Abs 2 Satz 2 ZustG gilt nicht. Zu anderen Hindernissen sagt der Absatz nichts.
     * @key 10007517/p90a/abs5/satz2
     * @key 10007517/p90a/abs5/satz4 -/
-def hindernisSchadet (tag : Datum) (h : Zustellhindernis) : Option Wertung :=
-  seit fassung90a tag () |>.bind (fun _ => match h with
-    | .empfaengerAbwesend | .nichtEinlegbar => some .nein
-    | .anderes => none)
+def hindernisSchadet (tag : Datum) (h : Zustellhindernis) : Option (Aussage Wertung) :=
+  seit fassung90a tag (match h with
+    | .empfaengerAbwesend | .nichtEinlegbar => .gilt .nein
+    | .anderes => .nichtGeregelt)
 
 /-- Ein Werktag: kein Sonntag, kein gesetzlicher Feiertag, und der Samstag je nach Lesart. -/
 def werktag (samstagZaehlt : Bool) (t : Nat) : Bool :=
@@ -210,10 +209,10 @@ def zustelltag (tag uebergabe : Datum) : Option Zustelltag :=
 /-! ## Abs 7: Bescheid und Eintragung -/
 
 /-- **§ 90a Abs 7 Satz 1:** Wird nicht ausgeübt und hindert weder Antragsteller noch Dritter die Ausübung entgegen einer rechtskräftigen zivilgerichtlichen Entscheidung, ist die Nichtausübung festzustellen.
-    Sonst folgt die Feststellung nicht aus diesem Satz (`none`).
+    Sonst folgt die Feststellung nicht aus diesem Satz (`nichtGeregelt`).
     * @key 10007517/p90a/abs7/satz1 -/
-def nichtausuebungFeststellen (tag : Datum) (ausgeuebt hinderungEntgegenRechtskraft : Bool) : Option Bool :=
-  seit fassung90a tag () |>.bind (fun _ => if !ausgeuebt && !hinderungEntgegenRechtskraft then some true else none)
+def nichtausuebungFeststellen (tag : Datum) (ausgeuebt hinderungEntgegenRechtskraft : Bool) : Option (Aussage Bool) :=
+  seit fassung90a tag (if !ausgeuebt && !hinderungEntgegenRechtskraft then .gilt true else .nichtGeregelt)
 
 /-- **§ 90a Abs 7 Satz 1:** Der Bescheid ist innerhalb von zwei Wochen nach dem Augenschein zu erlassen.
     * @key 10007517/p90a/abs7/satz1 -/
@@ -222,13 +221,13 @@ def bescheidRechtzeitig (tag augenschein bescheid : Datum) : Option Wertung :=
 
 /-- **§ 90a Abs 7 Satz 2:** Nimmt der Inhaber am Augenschein nicht teil, muss ihn die Behörde nicht vorher vom Ergebnis verständigen; für den Teilnehmer sagt der Satz nichts.
     * @key 10007517/p90a/abs7/satz2 -/
-def vorherVerstaendigenPflicht (tag : Datum) (teilgenommen : Bool) : Option Wertung :=
-  seit fassung90a tag () |>.bind (fun _ => if teilgenommen then none else some .nein)
+def vorherVerstaendigenPflicht (tag : Datum) (teilgenommen : Bool) : Option (Aussage Wertung) :=
+  seit fassung90a tag (if teilgenommen then .nichtGeregelt else .gilt .nein)
 
-/-- **§ 90a Abs 7 Satz 3:** Nach Rechtskraft wird die Ausübung mit Wirksamkeit ab Erlassung des erstinstanzlichen Bescheides als beendet eingetragen (`none`: noch nicht rechtskräftig).
+/-- **§ 90a Abs 7 Satz 3:** Nach Rechtskraft wird die Ausübung mit Wirksamkeit ab Erlassung des erstinstanzlichen Bescheides als beendet eingetragen (vor der Rechtskraft sagt der Satz nichts).
     * @key 10007517/p90a/abs7/satz3 -/
-def beendetAb (tag erlassung : Datum) (rechtskraeftig : Bool) : Option (Option Datum) :=
-  seit fassung90a tag (if rechtskraeftig then some erlassung else none)
+def beendetAb (tag erlassung : Datum) (rechtskraeftig : Bool) : Option (Aussage Datum) :=
+  seit fassung90a tag (if rechtskraeftig then .gilt erlassung else .nichtGeregelt)
 
 /-! ## Abs 8: neuer Standort -/
 
@@ -271,8 +270,8 @@ theorem antrag_nur_bestimmte_personen :
 
 theorem verfahren_sperrt :
     antragZulaessig ⟨2026, 11, 2⟩ ⟨.paechter, true, true, true⟩ = some .gesperrt ∧
-    nichtausuebungFeststellen ⟨2026, 11, 2⟩ false false = some true ∧
-    nichtausuebungFeststellen ⟨2026, 11, 2⟩ false true = none ∧ nichtausuebungFeststellen ⟨2026, 11, 2⟩ true false = none := by decide
+    nichtausuebungFeststellen ⟨2026, 11, 2⟩ false false = some (.gilt true) ∧
+    nichtausuebungFeststellen ⟨2026, 11, 2⟩ false true = some .nichtGeregelt ∧ nichtausuebungFeststellen ⟨2026, 11, 2⟩ true false = some .nichtGeregelt := by decide
 
 /-- § 90a Abs 3: Termin am Dienstag 17. November 2026, die Bekanntgabe am Dienstag davor genügt, einen Tag später nicht mehr. -/
 theorem termin_eine_woche_vorher :
@@ -294,17 +293,17 @@ theorem dritter_werktag_samstag :
 theorem zustellung_ohne_anwesenheit :
     zustellweg ⟨2026, 11, 2⟩ true = some .elektronischOhneNachweis ∧
     zustellweg ⟨2026, 11, 2⟩ false = some .physischAnStandortUndFirmenbuchanschrift ∧
-    hindernisSchadet ⟨2026, 11, 2⟩ .empfaengerAbwesend = some .nein ∧ hindernisSchadet ⟨2026, 11, 2⟩ .anderes = none := by decide
+    hindernisSchadet ⟨2026, 11, 2⟩ .empfaengerAbwesend = some (.gilt .nein) ∧ hindernisSchadet ⟨2026, 11, 2⟩ .nichtEinlegbar = some (.gilt .nein) ∧
+    hindernisSchadet ⟨2026, 11, 2⟩ .anderes = some .nichtGeregelt := by decide
 
 theorem zutritt_verweigert :
     antragZurueckweisen ⟨2026, 11, 2⟩ .unvollstaendig = some true ∧ antragZurueckweisen ⟨2026, 11, 2⟩ .verweigert = some true ∧
-    antragZurueckweisen ⟨2026, 11, 2⟩ .vollstaendig = some false ∧ kostenAntragsteller ⟨2026, 11, 2⟩ true = some true ∧
-    kostenAntragsteller ⟨2026, 11, 2⟩ false = some false ∧ kostenGewerbeinhaber ⟨2026, 11, 2⟩ true = some .nein ∧
-    kostenGewerbeinhaber ⟨2026, 11, 2⟩ false = none := by decide
+    antragZurueckweisen ⟨2026, 11, 2⟩ .vollstaendig = some false ∧ kostenGewerbeinhaber ⟨2026, 11, 2⟩ true = some (.gilt .nein) ∧
+    kostenGewerbeinhaber ⟨2026, 11, 2⟩ false = some .nichtGeregelt := by decide
 
 theorem bescheid_und_eintragung :
-    vorherVerstaendigenPflicht ⟨2026, 11, 2⟩ false = some .nein ∧ vorherVerstaendigenPflicht ⟨2026, 11, 2⟩ true = none ∧
-    beendetAb ⟨2026, 12, 1⟩ ⟨2026, 11, 20⟩ true = some (some ⟨2026, 11, 20⟩) ∧ beendetAb ⟨2026, 12, 1⟩ ⟨2026, 11, 20⟩ false = some none := by decide
+    vorherVerstaendigenPflicht ⟨2026, 11, 2⟩ false = some (.gilt .nein) ∧ vorherVerstaendigenPflicht ⟨2026, 11, 2⟩ true = some .nichtGeregelt ∧
+    beendetAb ⟨2026, 12, 1⟩ ⟨2026, 11, 20⟩ true = some (.gilt ⟨2026, 11, 20⟩) ∧ beendetAb ⟨2026, 12, 1⟩ ⟨2026, 11, 20⟩ false = some .nichtGeregelt := by decide
 
 /-- § 90a Abs 8: acht Wochen ab der Aufforderung am Dienstag 1. Dezember 2026, das ist Dienstag 26. Jänner 2027. -/
 theorem acht_wochen :
