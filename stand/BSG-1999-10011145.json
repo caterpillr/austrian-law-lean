@@ -14,7 +14,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/BSG/Spende.lean"
+        "AustrianLawLean/BSG/Spende.lean",
+        "AustrianLawLean/BSG/Spender.lean"
+      ],
+      "historisch": [
+        "NOR12143066"
       ]
     },
     {
@@ -53,6 +57,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/BSG/Einrichtung.lean",
         "AustrianLawLean/BSG/Strafen.lean"
       ]
     },
@@ -67,6 +72,165 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/BSG/Spende.lean"
+      ]
+    },
+    {
+      "kurz": "BSG 1999",
+      "gesetzesnummer": "10011145",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40061665",
+      "hash": "sha256:acddd9a93ec4d36e2a799e0d248b999bd455a09b85962ca947945f807e216d0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BSG/Einrichtung.lean"
+      ]
+    },
+    {
+      "kurz": "BSG 1999",
+      "gesetzesnummer": "10011145",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40217467",
+      "hash": "sha256:b855d6663416caae6c417f413897dbd60dcb88c9d96f3f8e9b1f3494e1860bb2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BSG/Einrichtung.lean"
+      ],
+      "historisch": [
+        "NOR40061666",
+        "NOR40068875"
+      ]
+    },
+    {
+      "kurz": "BSG 1999",
+      "gesetzesnummer": "10011145",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40061667",
+      "hash": "sha256:6435fd6c2b7d539ea6d45fdf0c9c5eb52bde014313294c195507de1b5f5d32c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BSG/Einrichtung.lean"
+      ],
+      "historisch": [
+        "NOR12143068"
+      ]
+    },
+    {
+      "kurz": "BSG 1999",
+      "gesetzesnummer": "10011145",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "NOR40111105",
+      "hash": "sha256:562b70da0105fd35e28590446e37e99679b3b0f7ea30c8a65141a386b07aaec9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BSG/Einrichtung.lean"
+      ]
+    },
+    {
+      "kurz": "BSG 1999",
+      "gesetzesnummer": "10011145",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40068876",
+      "hash": "sha256:ad0c8f330e438e79f695d8c29d71d049b2d71e8d006e21fa5d2703325d8b66d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BSG/Einrichtung.lean"
+      ],
+      "historisch": [
+        "NOR12143072"
+      ]
+    },
+    {
+      "kurz": "BSG 1999",
+      "gesetzesnummer": "10011145",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR12143086",
+      "hash": "sha256:d23f74f51c92495f527eb66faaafb3a483d82a9f18270a9b93a5611f65982d49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BSG/Einrichtung.lean"
+      ]
+    },
+    {
+      "kurz": "BSG 1999",
+      "gesetzesnummer": "10011145",
+      "art": "§",
+      "nummer": "28a",
+      "dokumentnummer": "NOR40061672",
+      "hash": "sha256:bc2bff2abc5d4ba30bf248bc8e472e4c88d20718cb5bcb2691af2b19e02b17f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BSG/Einrichtung.lean"
+      ]
+    },
+    {
+      "kurz": "BSG 1999",
+      "gesetzesnummer": "10011145",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40217468",
+      "hash": "sha256:92bd59815b416cffbe387703ded8af47d3cf6d2ec35a98b0949894a8194187d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BSG/Spender.lean"
+      ],
+      "historisch": [
+        "NOR12143067"
+      ]
+    },
+    {
+      "kurz": "BSG 1999",
+      "gesetzesnummer": "10011145",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12143070",
+      "hash": "sha256:4a0e44169d7bd356735b98d55a5199e602a4dbd60735a6ee0f4cdee0f9c76857",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BSG/Spender.lean"
+      ]
+    },
+    {
+      "kurz": "BSG 1999",
+      "gesetzesnummer": "10011145",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40061668",
+      "hash": "sha256:5b8efb1575c1492e0b983a4510433b14d299d09693168fc126d17e9ef0e71269",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BSG/Dokumentation.lean"
+      ],
+      "historisch": [
+        "NOR12143069"
+      ]
+    },
+    {
+      "kurz": "BSG 1999",
+      "gesetzesnummer": "10011145",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12143071",
+      "hash": "sha256:27177fa99bf65340e7d925aa6b84cf8c873bf80cbd583494b2bcabfcc676e843",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BSG/Dokumentation.lean"
       ]
     }
   ]

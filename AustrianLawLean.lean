@@ -773,7 +773,10 @@ import AustrianLawLean.BSchEG.Entsendung
 import AustrianLawLean.BSchEG.Geltung
 import AustrianLawLean.BSchEG.Hoehe
 import AustrianLawLean.BSchEG.Rueckerstattung
+import AustrianLawLean.BSG.Dokumentation
+import AustrianLawLean.BSG.Einrichtung
 import AustrianLawLean.BSG.Spende
+import AustrianLawLean.BSG.Spender
 import AustrianLawLean.BSG.Strafen
 import AustrianLawLean.BSpG.Begriffe
 import AustrianLawLean.BSpG.Geschaeft
@@ -1671,6 +1674,7 @@ import AustrianLawLean.Fragen.Betriebsratswahl
 import AustrianLawLean.Fragen.Betriebsvereinbarung
 import AustrianLawLean.Fragen.Bienen
 import AustrianLawLean.Fragen.Biersteuer
+import AustrianLawLean.Fragen.BlutEinrichtungen
 import AustrianLawLean.Fragen.BPGGAnspruchsuebergang
 import AustrianLawLean.Fragen.BPraesWahlTag
 import AustrianLawLean.Fragen.Bundesgebuehren
@@ -2510,6 +2514,8 @@ import AustrianLawLean.Gruppen.VfghKundmachungenDaten
 import AustrianLawLean.Gruppen.VfghKundmachungenPruefung
 import AustrianLawLean.GSchG.Berufung
 import AustrianLawLean.GSchG.Listen
+import AustrianLawLean.GSG.Dokumentation
+import AustrianLawLean.GSG.Einrichtung
 import AustrianLawLean.GSG.Spende
 import AustrianLawLean.GSG.Strafen
 import AustrianLawLean.GSpG.Abgabenschuld
