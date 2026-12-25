@@ -20,6 +20,9 @@ Diese Fassung gilt seit 19. April 2024. Die Fassung davor (`LOO40003435`) sah h�
 Fällen oder bei wiederholter Übertretung daneben Arrest bis zu einer Woche. `strafbarkeit` sagt für frühere Taten nichts
 (`none`).
 
+§ 8 VStG (`NOR12063090`): Versuch nur bei Vorsatz (Abs 1), straflos bei freiwilligem Rücktritt (Abs 2). Daher die Eingaben
+`vorsatz` und `ruecktritt`, die nur beim Versuch zählen.
+
 ## Lesarten
 
 * Die Pietätsverletzung zählt nur, wenn sie gröblich ist.
@@ -49,25 +52,30 @@ structure Tat where
   /-- Die Pietätsverletzung ist gröblich. -/
   groeblich : Bool
   versuch : Bool
+  /-- Vorsätzlich (zählt nur beim Versuch). -/
+  vorsatz : Bool
+  /-- Freiwillig zurückgetreten (zählt nur beim Versuch). -/
+  ruecktritt : Bool
   /-- Nach anderen Vorschriften mit strengerer Strafe bedroht. -/
   strengereStrafe : Bool
   gerichtlich : Bool
 
-/-- § 39 Abs 1 und 2: Höchststrafe 3 000 Euro, der Versuch ist strafbar. -/
+/-- § 39 Abs 1 und 2: Höchststrafe 3 000 Euro, der Versuch ist strafbar, mit den Grenzen des § 8 VStG. -/
 def strafbarkeit (tattag : Datum) (t : Tat) : Option Strafbarkeit :=
   if !Datum.le inKraft tattag then none else
   some <|
-    if !(t.zuwiderhandlung || t.ohneBewilligung || (t.pietaetVerletzt && t.groeblich)) then .nichtErfasst
+    if !(t.zuwiderhandlung || t.ohneBewilligung || (t.pietaetVerletzt && t.groeblich)) ||
+        (t.versuch && (!t.vorsatz || t.ruecktritt)) then .nichtErfasst
     else if t.strengereStrafe || t.gerichtlich then .verdraengt
     else .uebertretung 300000
 
 /-- Eine bloß leichte Pietätsverletzung ohne anderen Verstoß ist nicht erfasst. -/
 theorem nur_groeblich (d : Datum) (h : Datum.le inKraft d = true) :
-    strafbarkeit d ⟨false, false, true, false, false, false, false⟩ = some .nichtErfasst := by
+    strafbarkeit d ⟨false, false, true, false, false, false, false, false, false⟩ = some .nichtErfasst := by
   simp [strafbarkeit, h]
 
 /-- Anwendung: 2026. -/
-example : strafbarkeit ⟨2026, 1, 1⟩ ⟨false, false, true, false, false, false, false⟩ = some .nichtErfasst :=
+example : strafbarkeit ⟨2026, 1, 1⟩ ⟨false, false, true, false, false, false, false, false, false⟩ = some .nichtErfasst :=
   nur_groeblich _ (by decide)
 
 /-- Eine strengere Strafdrohung oder Gerichtszuständigkeit schließt die Übertretung aus. -/
@@ -79,16 +87,22 @@ theorem strengere_verdraengt (d : Datum) (t : Tat) (h : t.strengereStrafe = true
   · split <;> simp [h]
 
 /-- Anwendung: zugleich strenger bedroht. -/
-example : strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, false, false, false, true, false⟩ ≠ some (.uebertretung 300000) :=
+example : strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, false, false, false, false, false, true, false⟩ ≠ some (.uebertretung 300000) :=
   strengere_verdraengt _ _ rfl _
+
+/-- Versuch: ohne Vorsatz oder nach Rücktritt nicht strafbar. -/
+theorem versuch_faelle :
+    strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, false, false, true, true, false, false, false⟩ = some (.uebertretung 300000) ∧
+    strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, false, false, true, false, false, false, false⟩ = some .nichtErfasst ∧
+    strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, false, false, true, true, true, false, false⟩ = some .nichtErfasst := by decide
 
 /-- Fälle: jede der drei Tatvarianten, die Grenze des Inkrafttretens, die Verdrängung. -/
 theorem straf_faelle :
-    strafbarkeit ⟨2024, 4, 19⟩ ⟨false, true, false, false, false, false, false⟩ = some (.uebertretung 300000) ∧
-    strafbarkeit ⟨2024, 4, 18⟩ ⟨false, true, false, false, false, false, false⟩ = none ∧
-    strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, false, false, true, false, false⟩ = some (.uebertretung 300000) ∧
-    strafbarkeit ⟨2026, 1, 1⟩ ⟨false, false, true, true, false, false, false⟩ = some (.uebertretung 300000) ∧
-    strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, false, false, false, true, false⟩ = some .verdraengt ∧
-    strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, false, false, false, false, true⟩ = some .verdraengt := by decide
+    strafbarkeit ⟨2024, 4, 19⟩ ⟨false, true, false, false, false, false, false, false, false⟩ = some (.uebertretung 300000) ∧
+    strafbarkeit ⟨2024, 4, 18⟩ ⟨false, true, false, false, false, false, false, false, false⟩ = none ∧
+    strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, false, false, true, true, false, false, false⟩ = some (.uebertretung 300000) ∧
+    strafbarkeit ⟨2026, 1, 1⟩ ⟨false, false, true, true, false, false, false, false, false⟩ = some (.uebertretung 300000) ∧
+    strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, false, false, false, false, false, true, false⟩ = some .verdraengt ∧
+    strafbarkeit ⟨2026, 1, 1⟩ ⟨true, false, false, false, false, false, false, false, true⟩ = some .verdraengt := by decide
 
 end AustrianLawLean.OoeLBG.Strafen

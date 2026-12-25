@@ -20,6 +20,9 @@ letzten Bestattung erfolgen.“
 **§ 35 Abs 2:** „Das Benützungsrecht wird einer Person auf eine bestimmte Dauer verliehen und kann jeweils auf zehn Jahre oder
 ein Vielfaches von zehn Jahren erneuert werden.“
 
+§§ 35 bis 38 stehen im 6. Abschnitt „Benützung von Grabstellen der Gemeinden“: Die Regeln zum Benützungsrecht gelten nur für
+Friedhöfe, die die Gemeinde errichtet hat oder erhält (§ 35 Abs 1), nicht für kirchliche oder andere.
+
 **§ 37 Abs 2:** „Die gemäß Abs. 1 Z 1 erlöschenden Benützungsrechte sind jeweils mindestens sechs Monate vor Ablauf des
 Benützungsrechtes schriftlich der oder dem bisherigen Benützungsberechtigten zwecks allfälliger Erneuerung des
 Benützungsrechtes anzuzeigen. Erfolgt binnen drei Monaten ab erfolgter Anzeige keine Erneuerung des Benützungsrechtes, hat
@@ -42,6 +45,12 @@ darf früher liegen.
 * „Mindestens sechs Monate vor Ablauf“ wird von beiden Enden gezählt (`mindestensMonateVor`): Stimmen die Rechnungen an
   Monatsenden nicht überein, ist das Ergebnis `offen`.
 * „Binnen drei Monaten“: Ende nach § 33 Abs 2 AVG verschoben (Verfahren nach dem AVG, § 35 Abs 1).
+* § 38 Abs 2 sagt wörtlich „sofern nicht eine nachweisliche Übergabe an eine oder einen neuen Benützungsberechtigten erfolgt
+  oder es sich nicht um erhaltungswürdige Grabstellen handelt“. Die zweite Verneinung würde beim Wort genommen die Pflicht
+  auf erhaltungswürdige Grabstellen beschränken. Das Modell liest: Die Gemeinde darf nur entfernen, wenn weder übergeben
+  wurde noch die Grabstelle erhaltungswürdig ist.
+* § 11 Abs 3 nennt „die Eltern und Geschwister“ in einem Glied; das Modell stellt die Eltern vor die Geschwister (Lesart nach
+  „in der Reihenfolge später Genannte“).
 
 ## Rechtsprechung
 
@@ -51,9 +60,11 @@ dieses Gesetz.
 
 ## Nicht modelliert
 
+* § 29: Die Bezirksverwaltungsbehörde kann für die staatliche Kriegsgräberfürsorge Ausnahmen von den §§ 24 bis 27 zulassen,
+  also auch von der Mindestruhefrist. `enterdigung` gilt nur außerhalb solcher Ausnahmen.
 * §§ 1 bis 10 (Totenbeschau), §§ 12 bis 19 (Obduktion, Aufbahrung, Bestattungspflicht; die Frist in `BgldLBG/Fristen.lean`).
 * § 20 Abs 3 bis 5 (Anatomie, Sammelbestattung), §§ 21 bis 26 (Beisetzung, Urne, Überführung, Versargung).
-* § 28 bis § 30, § 31 Abs 1 und 3 bis 5, §§ 32 bis 34 (Bestattungsanlagen, Enteignung, Friedhofsordnung, Aufbahrungshalle).
+* § 28, § 30, § 31 Abs 1 und 3 bis 5, §§ 32 bis 34 (Bestattungsanlagen, Enteignung, Friedhofsordnung, Aufbahrungshalle).
 * § 36 (Übertragung), § 38 Abs 3 (erhaltungswürdige Grabstellen), §§ 39, 40 (Entgelte), § 43 Abs 1, 3 und 4.
 -/
 
@@ -99,7 +110,7 @@ inductive Enterdigung where
 def ruhefristAbgelaufen (beisetzung stichtag : Datum) : Bool :=
   Datum.lt (beisetzung.plusJahre 10) stichtag
 
-/-- § 27 Abs 1 und 2 für den Antrag naher Angehöriger. `gruende`: hinreichende Gründe glaubhaft gemacht; `bedenken`:
+/-- § 27 Abs 1 und 2 für den Antrag naher Angehöriger (ohne Ausnahme nach § 29, Kriegsgräberfürsorge). `gruende`: hinreichende Gründe glaubhaft gemacht; `bedenken`:
 sanitätspolizeiliche Bedenken. Feststehende Ausschlüsse gehen offenen Wertungen vor. -/
 def enterdigung (stichtag beisetzung : Datum) (behoerdlich : Bool) (gruende bedenken : Wertung) : Option Enterdigung :=
   abInKraft stichtag <|
@@ -110,8 +121,9 @@ def enterdigung (stichtag beisetzung : Datum) (behoerdlich : Bool) (gruende bede
     else if gruende = .offen || bedenken = .offen then .offen
     else .bewilligungMoeglich
 
-/-- § 31 Abs 2 Satz 3: Freigabe des Grundstücks zu anderer Verwendung am Tag `stichtag`. -/
-def freigabeZulaessig (stichtag letzteBestattung : Datum) : Option Bool :=
+/-- § 31 Abs 2 Satz 3: Sind am Tag `stichtag` die 30 Jahre seit der letzten Bestattung um? Nur diese Mindestfrist, nicht die
+übrigen Voraussetzungen der Auflassung. -/
+def freigabeFristGewahrt (stichtag letzteBestattung : Datum) : Option Bool :=
   abInKraft stichtag (Datum.le (letzteBestattung.plusJahre 30) stichtag)
 
 /-- § 35 Abs 2: Dauer in Jahren einer **Erneuerung** („zehn Jahre oder ein Vielfaches“). -/
@@ -128,15 +140,21 @@ def erneuerungBinnenFrist (stichtag anzeige erneuerung : Datum) : Option Wertung
   abInKraft stichtag
     ((Regel.avg33.ende (argKalender .offen) (anzeige.plusMonate 3).toTag).rechtzeitig erneuerung.toTag)
 
-/-- § 38 Abs 1 und 2: Nach dem Erlöschen hat die bisher berechtigte Person sechs Monate; danach dürfen die Leichenreste in ein
-Gemeinschaftsgrab und die Gemeinde darf Gegenstände entfernen. Am letzten Tag der sechs Monate ist das noch nicht so. -/
-def raeumungDurchGemeinde (stichtag erloschen : Datum) : Option Bool :=
-  abInKraft stichtag (Datum.lt (erloschen.plusMonate 6) stichtag)
+/-- § 38 Abs 1: Lässt die bisher berechtigte Person die Leichenreste und Urnen nicht binnen sechs Monaten nach dem Erlöschen
+anderweitig beisetzen, dürfen sie in ein Gemeinschaftsgrab. Am letzten Tag der sechs Monate noch nicht. -/
+def gemeinschaftsgrabZulaessig (stichtag erloschen : Datum) (andersBeigesetzt : Bool) : Option Bool :=
+  abInKraft stichtag (!andersBeigesetzt && Datum.lt (erloschen.plusMonate 6) stichtag)
+
+/-- § 38 Abs 2 Satz 2: Darf die Gemeinde Denkmäler und andere Gegenstände entfernen? Nach den sechs Monaten, wenn sie nicht
+nachweislich an eine neue berechtigte Person übergeben sind und die Grabstelle nicht erhaltungswürdig ist (Lesart, siehe
+Kopf). -/
+def gemeindeDarfEntfernen (stichtag erloschen : Datum) (uebergeben erhaltungswuerdig : Bool) : Option Bool :=
+  abInKraft stichtag (!uebergeben && !erhaltungswuerdig && Datum.lt (erloschen.plusMonate 6) stichtag)
 
 /-- § 38 Abs 2 letzter Satz: Gelagerte Gegenstände verfallen nach sechs Monaten Lagerung, wenn die bisher berechtigte Person sie
 trotz schriftlicher Aufforderung nicht an sich genommen hat. -/
-def verfallen (stichtag lagerbeginn : Datum) (aufgefordert : Bool) : Option Bool :=
-  abInKraft stichtag (aufgefordert && Datum.lt (lagerbeginn.plusMonate 6) stichtag)
+def verfallen (stichtag lagerbeginn : Datum) (aufgefordert abgeholt : Bool) : Option Bool :=
+  abInKraft stichtag (aufgefordert && !abgeholt && Datum.lt (lagerbeginn.plusMonate 6) stichtag)
 
 /-- § 38 Abs 4: Urnen, die länger als zwölf Monate beim Bestattungsunternehmen liegen oder niemandem zugeordnet werden
 können, dürfen in ein Sammelgrab. -/
@@ -209,7 +227,8 @@ theorem ruhefrist_grenze :
     ruhefristAbgelaufen ⟨2020, 5, 3⟩ ⟨2030, 5, 3⟩ = false ∧ ruhefristAbgelaufen ⟨2020, 5, 3⟩ ⟨2030, 5, 4⟩ = true := by
   decide
 
-/-- Vor dem Ablauf der Ruhefrist ist jede nicht behördliche Enterdigung ausgeschlossen, auch bei offenen Wertungen. -/
+/-- Vor dem Ablauf der Ruhefrist ist jede nicht behördliche Enterdigung ausgeschlossen, auch bei offenen Wertungen (im Modell
+ohne die Ausnahmen des § 29). -/
 theorem ruhefrist_schliesst_aus (stichtag beisetzung : Datum) (g b : Wertung) (h : Datum.le inKraft stichtag = true)
     (hr : ruhefristAbgelaufen beisetzung stichtag = false) :
     enterdigung stichtag beisetzung false g b = some .ruhefrist := by
@@ -230,8 +249,9 @@ theorem bedenken_schliessen_aus :
 
 /-- Die Freigabe: am dreißigsten Jahrestag der letzten Bestattung zulässig, am Tag davor nicht. -/
 theorem freigabe_grenze :
-    freigabeZulaessig ⟨2050, 6, 30⟩ ⟨2020, 6, 30⟩ = some true ∧ freigabeZulaessig ⟨2050, 6, 29⟩ ⟨2020, 6, 30⟩ = some false ∧
-    freigabeZulaessig ⟨2018, 6, 30⟩ ⟨1980, 6, 30⟩ = none := by decide
+    freigabeFristGewahrt ⟨2050, 6, 30⟩ ⟨2020, 6, 30⟩ = some true ∧
+    freigabeFristGewahrt ⟨2050, 6, 29⟩ ⟨2020, 6, 30⟩ = some false ∧
+    freigabeFristGewahrt ⟨2018, 6, 30⟩ ⟨1980, 6, 30⟩ = none := by decide
 
 /-- Eine Erneuerung auf 10 oder 20 Jahre ist möglich, auf 0, 5 oder 25 Jahre nicht. -/
 theorem erneuerung_vielfache :
@@ -251,13 +271,20 @@ theorem erneuerung_grenze :
     erneuerungBinnenFrist ⟨2026, 12, 28⟩ ⟨2026, 9, 27⟩ ⟨2026, 12, 28⟩ = some .ja ∧
     erneuerungBinnenFrist ⟨2026, 12, 29⟩ ⟨2026, 9, 27⟩ ⟨2026, 12, 29⟩ = some .nein := by decide +kernel
 
-/-- Sechs Monate nach dem Erlöschen (§ 38), sechs Monate Lagerung mit Aufforderung, zwölf Monate für Urnen: am letzten Tag noch
+/-- Sechs Monate nach dem Erlöschen (§ 38), sechs Monate Lagerung mit Aufforderung ohne Abholung, zwölf Monate für Urnen: am letzten Tag noch
 nicht, am Tag danach schon. -/
 theorem raeumung_grenzen :
-    raeumungDurchGemeinde ⟨2027, 6, 30⟩ ⟨2026, 12, 30⟩ = some false ∧
-    raeumungDurchGemeinde ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ = some true ∧
-    verfallen ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ true = some true ∧ verfallen ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ false = some false ∧
-    verfallen ⟨2027, 6, 30⟩ ⟨2026, 12, 30⟩ true = some false ∧
+    gemeinschaftsgrabZulaessig ⟨2027, 6, 30⟩ ⟨2026, 12, 30⟩ false = some false ∧
+    gemeinschaftsgrabZulaessig ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ false = some true ∧
+    gemeinschaftsgrabZulaessig ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ true = some false ∧
+    gemeindeDarfEntfernen ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ false false = some true ∧
+    gemeindeDarfEntfernen ⟨2027, 6, 30⟩ ⟨2026, 12, 30⟩ false false = some false ∧
+    gemeindeDarfEntfernen ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ true false = some false ∧
+    gemeindeDarfEntfernen ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ false true = some false ∧
+    verfallen ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ true false = some true ∧
+    verfallen ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ false false = some false ∧
+    verfallen ⟨2027, 7, 1⟩ ⟨2026, 12, 30⟩ true true = some false ∧
+    verfallen ⟨2027, 6, 30⟩ ⟨2026, 12, 30⟩ true false = some false ∧
     sammelgrabZulaessig ⟨2027, 3, 1⟩ ⟨2026, 3, 1⟩ true = some false ∧
     sammelgrabZulaessig ⟨2027, 3, 2⟩ ⟨2026, 3, 1⟩ true = some true ∧
     sammelgrabZulaessig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ false = some true := by decide
