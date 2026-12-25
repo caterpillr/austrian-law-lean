@@ -47,7 +47,10 @@
         "AustrianLawLean/TNG/OhneDokument.lean",
         "AustrianLawLean/TNG/Ruecktritt.lean"
       ],
-      "notiz": "nur Abs 4 und 5 zitiert"
+      "notiz": "nur Abs 4 und 5 zitiert",
+      "historisch": [
+        "NOR40126619"
+      ]
     },
     {
       "kurz": "TNG 2011",
@@ -185,8 +188,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/TNG/Zahlung.lean",
-        "AustrianLawLean/Faelle/Timesharing.lean"
+        "AustrianLawLean/Faelle/Timesharing.lean",
+        "AustrianLawLean/TNG/Vertrag.lean",
+        "AustrianLawLean/TNG/Werbung.lean",
+        "AustrianLawLean/TNG/Zahlung.lean"
       ],
       "notiz": "Abs 1 nur Z 5 und Strafdrohung, Abs 2 ganz"
     },
@@ -230,7 +235,60 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-18",
       "dateien": [
-        "AustrianLawLean/TNG/Abgrenzung.lean"
+        "AustrianLawLean/TNG/Abgrenzung.lean",
+        "AustrianLawLean/TNG/Werbung.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40126616",
+      "hash": "sha256:4f5234ecc33703a7a9d4c1021c2b078b9f2db31fd9726e6b27db4de631475395",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TNG/Werbung.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40126618",
+      "hash": "sha256:c90f737944d80dad91d150acd7521b00fd271e644528bc27c253c591c7ccc35b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TNG/Vertrag.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40126620",
+      "hash": "sha256:49145b91bac9e0032b3dfcc82c532229b3641c41f70d696ad7337c28094a3a2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TNG/Vertrag.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40126630",
+      "hash": "sha256:86f76f150afe95777a5334c705e812fbeb48467a13d57d410d9b8afe3801eb5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TNG/Drittstaat.lean"
       ]
     }
   ],
