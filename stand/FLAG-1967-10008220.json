@@ -31,14 +31,21 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/FLAG/Ausschluss.lean",
         "AustrianLawLean/FLAG/Familienbeihilfe.lean",
         "AustrianLawLean/FLAG/Freiwilligendienst.lean",
+        "AustrianLawLean/FLAG/Kalender.lean",
+        "AustrianLawLean/FLAG/Studienzeit.lean",
+        "AustrianLawLean/FLAG/Ueberbrueckung.lean",
+        "AustrianLawLean/FLAG/Verlaengerung.lean",
         "AustrianLawLean/Faelle/EinKindKommt.lean",
-        "AustrianLawLean/Faelle/Freiwilligenjahr.lean",
-        "AustrianLawLean/FLAG/Kalender.lean"
+        "AustrianLawLean/Faelle/Freiwilligenjahr.lean"
       ],
       "historisch": [
-        "NOR40136851"
+        "NOR40136851",
+        "NOR40176587",
+        "NOR40240732",
+        "NOR40240736"
       ],
       "notiz": "NOR40136851: Fassung vom 31.12.2012 (lit l schon mit dem Verweis auf BGBl. I Nr. 17/2012), zitiert in FLAG/Freiwilligendienst.lean"
     },
@@ -53,6 +60,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/FLAG/Ausland.lean",
+        "AustrianLawLean/FLAG/Ausschluss.lean",
         "AustrianLawLean/FLAG/Familienbeihilfe.lean",
         "AustrianLawLean/FLAG/Kalender.lean"
       ]
@@ -68,6 +76,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/EO/VorlaeufigerUnterhalt382a.lean",
+        "AustrianLawLean/FLAG/Ausschluss.lean",
         "AustrianLawLean/FLAG/Familienbeihilfe.lean",
         "AustrianLawLean/FLAG/Kalender.lean",
         "AustrianLawLean/Faelle/EinKindKommt.lean"
