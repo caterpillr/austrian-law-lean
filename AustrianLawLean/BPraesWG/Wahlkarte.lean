@@ -53,7 +53,7 @@ nach dessen Abs 1 Sonn- und Feiertage Beginn und Lauf einer Frist nicht behinder
 ## Geltungsbeginn
 
 § 28 Abs 16 BPräsWG (`NOR40256589`): § 5a Abs 2, 4, 6 bis 8 und 13 in der Fassung BGBl. I Nr. 7/2023 treten mit
-1. Jänner 2024 in Kraft. Für einen Wahltag davor geben die Funktionen `none`; die frühere Fassung (`NOR40188305`,
+1. Jänner 2024 in Kraft. Für einen Wahltag davor geben die Funktionen (auch für die unveränderten Absätze) `none`; die frühere Fassung (`NOR40188305`,
 RIS-Stand 1. Juni 2023) enthielt etwa den Satz über den Vertreter in Abs 4 nicht.
 
 ## Rechtsprechung
@@ -64,7 +64,7 @@ betrifft die Briefwahl und die Anfechtung, keine der hier modellierten Regeln zu
 
 ## Befunde
 
-* Wer noch mündlich beantragen kann, hat mehr Zeit als schriftlich: Jeder rechtzeitige schriftliche Antrag ohne
+* Mündlich bleibt mindestens so viel Zeit wie schriftlich: Jeder rechtzeitige schriftliche Antrag ohne
   Übergabe an Bevollmächtigte wäre auch mündlich rechtzeitig (`muendlich_weiter`).
 * Die Auskunft über die Ausstellung endet, bevor die Vermerke gelöscht werden dürfen
   (`auskunft_vor_loeschung`).
@@ -82,6 +82,9 @@ betrifft die Briefwahl und die Anfechtung, keine der hier modellierten Regeln zu
 * § 5a Abs 3 (Verzicht auf die besondere Wahlbehörde), Abs 5 (Verständigung der Auslandswähler), Abs 6 (Herstellung
   der Wahlkarten), Abs 8 Z 1, 3 und 5 bis 7 (Übernahmebestätigungen, Ausfolgung), Abs 9, 11, 12, 14 (Verfahren der
   Behörden). Abs 16 bis 18 stehen zum Teil in `BPraesWG/Briefwahl.lean`.
+* Die Zuständigkeit (die Gemeinde des Wählerverzeichnisses) und die besonderen Erfordernisse der Fälle des Abs 2
+  (Ersuchen um die besondere Wahlbehörde, Angabe der Räumlichkeiten, Bestätigung bei öffentlichem Gewahrsam):
+  `antragZulaessig` setzt sie als erfüllt voraus.
 * Die Glaubhaftmachung der Identität (Abs 4) und die Amtsstunden am letzten Tag.
 * Die Teilnahme an der Wahl nach § 5 und der NRWO (Wählerverzeichnis).
 -/
@@ -109,26 +112,36 @@ structure Lage where
   deriving DecidableEq, Repr
 
 /-- § 5a Abs 1 und 2: Anspruch auf eine Wahlkarte. -/
-def anspruch (l : Lage) : Wertung :=
-  l.verhindert.oder (l.wahllokalUnmoeglich.und ((ofBool l.willBesondereWahlbehoerde).und l.ueber72oder74.nicht))
+def anspruch (wahltag : Nat) (l : Lage) : Option Wertung :=
+  if wahltag < inkrafttreten then none
+  else some (l.verhindert.oder
+    (l.wahllokalUnmoeglich.und ((ofBool l.willBesondereWahlbehoerde).und l.ueber72oder74.nicht)))
 
 /-- Niemand ist verhindert, das Wahllokal ist erreichbar. -/
 def musterLage : Lage :=
   { verhindert := .nein, wahllokalUnmoeglich := .nein, willBesondereWahlbehoerde := false, ueber72oder74 := .nein }
 
 /-- **Satz (§ 5a Abs 1):** Wer voraussichtlich verhindert ist, hat Anspruch, gleich was sonst gilt. -/
-theorem verhindert_genuegt (l : Lage) (h : l.verhindert = .ja) : anspruch l = .ja := by
-  simp [anspruch, h, oder]
+theorem verhindert_genuegt (w : Nat) (hw : inkrafttreten ≤ w) (l : Lage) (h : l.verhindert = .ja) :
+    anspruch w l = some .ja := by
+  have : ¬ w < inkrafttreten := by omega
+  simp [anspruch, this, h, oder]
 
-example : anspruch musterLage = .nein ∧ anspruch { musterLage with verhindert := .ja } = .ja ∧
-    anspruch { musterLage with wahllokalUnmoeglich := .ja, willBesondereWahlbehoerde := true } = .ja ∧
-    anspruch { musterLage with wahllokalUnmoeglich := .ja } = .nein ∧
-    anspruch { musterLage with wahllokalUnmoeglich := .ja, willBesondereWahlbehoerde := true, ueber72oder74 := .ja }
-      = .nein ∧
-    anspruch { musterLage with verhindert := .offen } = .offen := by decide
+/-- Ein Wahltag nach dem Inkrafttreten: 23. April 2028. -/
+def beispielWahltag : Nat := AVG.Fristen.tagNr 2028 4 23
 
-example : anspruch { musterLage with verhindert := .ja, ueber72oder74 := .ja } = .ja :=
-  verhindert_genuegt _ rfl
+example : anspruch beispielWahltag musterLage = some .nein ∧
+    anspruch beispielWahltag { musterLage with verhindert := .ja } = some .ja ∧
+    anspruch beispielWahltag { musterLage with wahllokalUnmoeglich := .ja, willBesondereWahlbehoerde := true }
+      = some .ja ∧
+    anspruch beispielWahltag { musterLage with wahllokalUnmoeglich := .ja } = some .nein ∧
+    anspruch beispielWahltag { musterLage with wahllokalUnmoeglich := .ja, willBesondereWahlbehoerde := true, ueber72oder74 := .ja }
+      = some .nein ∧
+    anspruch beispielWahltag { musterLage with verhindert := .offen } = some .offen ∧
+    anspruch (AVG.Fristen.tagNr 2023 12 31) musterLage = none := by decide
+
+example : anspruch beispielWahltag { musterLage with verhindert := .ja, ueber72oder74 := .ja } = some .ja :=
+  verhindert_genuegt _ (by decide) _ rfl
 
 /-! ## Antrag (§ 5a Abs 4) -/
 
@@ -157,7 +170,9 @@ structure Antrag where
 def bisZweiterTagMittag (wahltag tag minute : Nat) : Bool :=
   decide (tag + 2 < wahltag) || (decide (tag + 2 = wahltag) && decide (minute ≤ 12 * 60))
 
-/-- § 5a Abs 4: rechtzeitig nach der Form. -/
+/-- § 5a Abs 4: rechtzeitig nach der Form. Die längere schriftliche Frist gilt nach dem Wortlaut bei möglicher
+    Übergabe an eine bevollmächtigte Person; zur Selbstabholung schweigt er, das Modell wendet sie dort nicht an
+    (Lesart). -/
 def rechtzeitig (wahltag : Nat) (a : Antrag) : Bool :=
   match a.form with
   | .schriftlich =>
@@ -210,9 +225,7 @@ def beispielAntrag : Antrag :=
   { form := .schriftlich, tag := AVG.Fristen.tagNr 2028 4 19, minute := 15 * 60, grundAngegeben := true,
     selbst := true, uebergabeAnBevollmaechtigte := false }
 
-/-- Wahltag 23. April 2028, Ausschreibung am 14. Februar 2028. -/
-def beispielWahltag : Nat := AVG.Fristen.tagNr 2028 4 23
-/-- Tag der Ausschreibung zum Beispiel. -/
+/-- Ausschreibung zum Beispiel: 14. Februar 2028. -/
 def beispielAusschreibung : Nat := AVG.Fristen.tagNr 2028 2 14
 
 example : antragZulaessig beispielWahltag beispielAusschreibung beispielAntrag = some true ∧
@@ -311,19 +324,30 @@ inductive Duplikat where
   deriving DecidableEq, Repr
 
 /-- § 5a Abs 10: abhanden gekommen nie; unbrauchbar, offen, nicht unterschrieben und retourniert: die Gemeinde
-    kann. -/
-def duplikat (abhanden unbrauchbar zugeklebt unterschrieben retourniert : Bool) : Duplikat :=
-  if abhanden then .ausgeschlossen
-  else if unbrauchbar && !zugeklebt && !unterschrieben && retourniert then .gemeindeKann
-  else .nichtGeregelt
+    kann. Vor der Retournierung ist noch nichts geregelt (`.nichtGeregelt`): Das Duplikat setzt sie voraus. -/
+def duplikat (wahltag : Nat) (abhanden unbrauchbar zugeklebt unterschrieben retourniert : Bool) :
+    Option Duplikat :=
+  if wahltag < inkrafttreten then none
+  else some (if abhanden then .ausgeschlossen
+    else if unbrauchbar && !zugeklebt && !unterschrieben && retourniert then .gemeindeKann
+    else .nichtGeregelt)
 
 /-- **Satz (§ 5a Abs 10 Satz 1):** Für eine abhanden gekommene Karte gibt es kein Duplikat. -/
-theorem abhanden_nie (u z s r : Bool) : duplikat true u z s r = .ausgeschlossen := rfl
+theorem abhanden_nie (w : Nat) (hw : inkrafttreten ≤ w) (u z s r : Bool) :
+    duplikat w true u z s r = some .ausgeschlossen := by
+  have : ¬ w < inkrafttreten := by omega
+  simp [duplikat, this]
 
-example : duplikat false true false false true = .gemeindeKann ∧ duplikat false true true false true = .nichtGeregelt ∧
-    duplikat false true false true true = .nichtGeregelt ∧ duplikat false true false false false = .nichtGeregelt ∧
-    duplikat false false false false true = .nichtGeregelt ∧ duplikat true true false false true = .ausgeschlossen := by
-  decide
+example : duplikat beispielWahltag false true false false true = some .gemeindeKann ∧
+    duplikat beispielWahltag false true true false true = some .nichtGeregelt ∧
+    duplikat beispielWahltag false true false true true = some .nichtGeregelt ∧
+    duplikat beispielWahltag false true false false false = some .nichtGeregelt ∧
+    duplikat beispielWahltag false false false false true = some .nichtGeregelt ∧
+    duplikat beispielWahltag true true false false true = some .ausgeschlossen ∧
+    duplikat (AVG.Fristen.tagNr 2023 12 31) true true false false true = none := by decide
+
+example : duplikat beispielWahltag true false false false false = some .ausgeschlossen :=
+  abhanden_nie _ (by decide) _ _ _ _
 
 /-! ## Auskunft und Löschung (§ 5a Abs 13 und 15) -/
 

@@ -35,9 +35,11 @@ theorem frage_bemerkung : urteil .namen { musterZettel with bemerkungen := true 
   decide
 
 /-- **Frage:** Ich habe mein blaues Wahlkuvert beschriftet. Zählt meine Stimme?
-    **Antwort:** Nein, abgesehen vom Aufdruck beschriftete Wahlkuverts zählen als ungültige Stimmzettel (§ 13
-    Abs 2 BPräsWG, nach dem Wortlaut). -/
-theorem frage_kuvert_beschriftet : kuvertUrteil .erster .namen ⟨true, [musterZettel]⟩ = .ungueltig := by decide
+    **Antwort:** Nein. In der Briefwahl ist die Stimmabgabe dann nichtig (§ 10 Abs 5 Z 12 BPräsWG), im Wahllokal
+    zählt das Kuvert als ungültiger Stimmzettel (§ 13 Abs 2 BPräsWG, nach dem Wortlaut). -/
+theorem frage_kuvert_beschriftet :
+    kuvertUrteil .erster .namen ⟨true, true, [musterZettel]⟩ = .nichtig ∧
+    kuvertUrteil .erster .namen ⟨false, true, [musterZettel]⟩ = .ungueltig := by decide
 
 /-- **Frage:** In der Stichwahl kreuze ich auf einem Stimmzettel aus dem ersten Wahlgang einen ausgeschiedenen
     Kandidaten an. Zählt das?
@@ -56,7 +58,7 @@ theorem frage_vertreter :
 /-- **Frage:** Es ist Freitag vor der Wahl, 11 Uhr. Bekomme ich noch eine Wahlkarte?
     **Antwort:** Ja, mündlich bis Freitag 12.00 Uhr, mit Grund und durch Sie selbst (§ 5a Abs 4 BPräsWG), wenn Sie
     Anspruch haben; schriftlich nur, wenn die Karte persönlich an eine bevollmächtigte Person übergeben werden
-    kann. -/
+    kann (ob eine Selbstabholung genügt, sagt der Text nicht; das Modell verneint es, Lesart). -/
 theorem frage_freitag :
     antragZulaessig beispielWahltag beispielAusschreibung
       { beispielAntrag with form := .muendlich, tag := AVG.Fristen.tagNr 2028 4 21, minute := 660 } = some true ∧
@@ -65,7 +67,8 @@ theorem frage_freitag :
 
 /-- **Frage:** Meine Wahlkarte ist verloren gegangen. Bekomme ich eine neue?
     **Antwort:** Nein, Duplikate für abhanden gekommene Wahlkarten gibt es nicht (§ 5a Abs 10 BPräsWG). -/
-theorem frage_verloren : duplikat true false false false false = .ausgeschlossen := rfl
+theorem frage_verloren :
+    duplikat beispielWahltag true false false false false = some .ausgeschlossen := by decide
 
 /-- **Frage:** Ich habe als Wahlberechtigter gegen die Zahlen der Landeswahlbehörde etwas einzuwenden. Kann ich
     selbst Einspruch erheben?
