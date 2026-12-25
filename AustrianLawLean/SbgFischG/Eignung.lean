@@ -53,12 +53,12 @@ Abfragen am 25. Dezember 2026 (Norm ‚Slbg FischereiG 2002‘ §§ 17, 20, 51 b
 
 * **Gastkarte mit 12, Prüfung mit 11 (`gastSbg_ab_zwoelf_nicht_pruefung`):** Die Prüfung kann man ein Jahr vor dem Alter für
   die Karte ablegen.
-* **Die Tageskarte rechnet in Stunden, die Teichkarte in Tagen (`tageskarte_gdw`, `teichkarte_gdw`):** Eine um 18 Uhr beginnende
+* **Die Tageskarte rechnet in Stunden, die Teichkarte in Tagen (`tageskarte_gdw`, `teichkarte_gdw`, ausgewiesen):** Eine um 18 Uhr beginnende
   Tageskarte reicht in den nächsten Tag, eine Teichkarte nicht.
 * **Wochenkarte: der letzte Tag ist offen (`wochenkarte_letzter_tag`):** Das Gesetz sagt nur „Geltung für … einer Woche“.
 * **Entziehung: nie unter zwei Kalenderjahren (`entziehungsdauer_unter_zwei`):** Ab zwei entscheidet die Behörde nach dem
-  Verhalten; ob das Jahr der Entziehung mitzählt, ist offen (`neueKarte_jahre`).
-* **Kostenersatz (`kostenersatz_grenze`):** Unter 80 Euro Rückstand sind es immer 8 Euro, darüber 10 %.
+  Verhalten; ob das Jahr der Entziehung mitzählt, ist offen (`neueKarte_jahre`, ausgewiesen).
+* **Kostenersatz (`kostenersatz_grenze`, ausgewiesen):** Unter 80 Euro Rückstand sind es immer 8 Euro, darüber 10 %.
 
 **Lesarten:** § 17 Abs 1: Wer keine Karte aus 1998 bis 2002 nachweist, bewirbt sich ‚auch‘ erstmals. Wörtlich träfe das auch
 jemanden, dem schon nach diesem Gesetz eine Karte ausgestellt wurde; nach dem Zweck (‚erstmalige Bewerbung‘) nicht. Dort
@@ -76,7 +76,7 @@ des Jahres wirkt für dessen restliche Dauer ab dem Zahlungstag. Für die Zahlun
   etwa Verfolgungsverjährung und Strafmündigkeit).
 -/
 
--- Modultabelle: Fischereigesetz 2002 §§ 15 bis 20, 43, 50, 51 (Eignung, Gastkarte, Verlängerung, Entziehung, Abgaben, Strafen) | `tageskarte_gdw`, `kostenersatz_grenze`, `neueKarte_jahre`
+-- Modultabelle: Fischereigesetz 2002 §§ 15 bis 20, 43, 50, 51 (Eignung, Gastkarte, Verlängerung, Entziehung, Abgaben, Strafen) | `gastSbg_ab_zwoelf_nicht_pruefung`, `eignungSbg_altes_zeugnis`, `gastErwerbSbg_entzogen`
 
 namespace AustrianLawLean.SbgFischG
 
@@ -102,8 +102,25 @@ example : ohneKarteZ2Z3 false false true = false := by decide
 /-! ## § 16 Abs 5, § 18 Abs 4: Alter -/
 
 /-- § 16 Abs 5: Ist die Person alt genug für eine Gastfischerkarte? Notwendige Bedingung; das Bewirtschaftungsermessen ist
-nicht geprüft. -/
+nicht geprüft, ebenso wenig die Sperre während einer Entziehung (§ 20 Abs 1, `gastErwerbSbg`). -/
 def gastAlterErfuellt (geb tag : Datum) : Bool := Datum.vollendetAmAnfang geb tag 12
+
+/-- § 16 Abs 5, § 20 Abs 1: Kann die Person am Tag `tag` eine gültige Gastfischerkarte erwerben? `entziehungLaeuft` sagt, ob
+die Dauer einer Entziehung der Jahresfischerkarte läuft. `ja` heißt nur, dass Alter und Entziehung nicht entgegenstehen. Vor
+dem 24. März 2020 `offen`. -/
+def gastErwerbSbg (geb tag : Datum) (entziehungLaeuft : Wertung) : Wertung :=
+  if sbgVorStand tag then offen
+  else und (ofBool (gastAlterErfuellt geb tag)) (nicht entziehungLaeuft)
+
+/-- § 20 Abs 1: Während der Entziehung kann man auch keine Gastfischerkarte erwerben. -/
+theorem gastErwerbSbg_entzogen (geb tag : Datum) (h : sbgVorStand tag = false) : gastErwerbSbg geb tag ja = nein := by
+  simp only [gastErwerbSbg, h, Bool.false_eq_true, ↓reduceIte]
+  cases gastAlterErfuellt geb tag <;> rfl
+
+example : gastErwerbSbg ⟨1990, 1, 1⟩ ⟨2026, 5, 15⟩ ja = nein := gastErwerbSbg_entzogen _ _ (by decide)
+example : gastErwerbSbg ⟨1990, 1, 1⟩ ⟨2026, 5, 15⟩ nein = ja := by decide
+example : gastErwerbSbg ⟨1990, 1, 1⟩ ⟨2026, 5, 15⟩ offen = offen := by decide
+example : gastErwerbSbg ⟨2020, 1, 1⟩ ⟨2026, 5, 15⟩ nein = nein := by decide
 
 /-- § 18 Abs 4: Kann die Prüfung am Tag `tag` abgelegt werden? -/
 def pruefungsalterErfuellt (geb tag : Datum) : Bool := Datum.vollendetAmAnfang geb tag 11
@@ -134,7 +151,7 @@ example : pruefungBestanden 4 = none := by decide
 (Minute 0 ist Mitternacht eines Tages). -/
 def tageskarteGueltig (beginnMinute minute : Nat) : Bool := decide (beginnMinute ≤ minute ∧ minute < beginnMinute + 1440)
 
-/-- § 16 Abs 1 Z 2: Die Tageskarte gilt 24 Stunden ab Geltungsbeginn. -/
+/-- § 16 Abs 1 Z 2: Die Tageskarte gilt 24 Stunden ab Geltungsbeginn (ausgewiesen: entfaltet die Definition). -/
 theorem tageskarte_gdw (b s : Nat) : tageskarteGueltig b s = true ↔ b ≤ s ∧ s - b < 1440 := by
   simp [tageskarteGueltig]; omega
 
@@ -142,7 +159,7 @@ theorem tageskarte_gdw (b s : Nat) : tageskarteGueltig b s = true ↔ b ≤ s �
 def teichkarteGueltig (kartentag tag : Datum) : Wertung :=
   if sbgVorStand kartentag then offen else ofBool (kartentag == tag)
 
-/-- § 16 Abs 1 Z 3: Die Teichkarte gilt genau am Kartentag. -/
+/-- § 16 Abs 1 Z 3: Die Teichkarte gilt genau am Kartentag (ausgewiesen: entfaltet die Definition). -/
 theorem teichkarte_gdw (k t : Datum) (h : sbgVorStand k = false) : teichkarteGueltig k t = ja ↔ k = t := by
   simp only [teichkarteGueltig, h, Bool.false_eq_true, ↓reduceIte]
   by_cases he : k = t
@@ -303,7 +320,8 @@ theorem entziehungsdauer_unter_zwei (j : Nat) (h : j < 2) : entziehungsdauerAusr
 Kalenderjahre: Es ist offen, ob das Jahr der Entziehung mitzählt, daher ein frühestes und ein spätestes erstes Jahr. -/
 def neueKarteFruehestens (jahr dauer : Nat) : Nat × Nat := (jahr + dauer, jahr + dauer + 1)
 
-/-- § 20 Abs 1: Bei mindestens zwei Jahren Dauer ist die neue Karte nie vor dem zweiten Folgejahr möglich. -/
+/-- § 20 Abs 1: Bei mindestens zwei Jahren Dauer ist die neue Karte nie vor dem zweiten Folgejahr möglich (ausgewiesen:
+folgt unmittelbar aus der Definition). -/
 theorem neueKarte_jahre (jahr dauer : Nat) (h : 2 ≤ dauer) : jahr + 2 ≤ (neueKarteFruehestens jahr dauer).1 := by
   simp [neueKarteFruehestens]; omega
 
@@ -329,7 +347,7 @@ theorem gastbetrag_tag_folgt_woche (b g : Nat) (h : gastbetragZulaessig true b g
 in Zehntelcent), mindestens 8 Euro. -/
 def kostenersatzZehntelCent (betragCent : Nat) : Nat := max betragCent 8000
 
-/-- § 43 Abs 6: Bis 80 Euro Rückstand sind es 8 Euro, darüber 10 %. -/
+/-- § 43 Abs 6: Bis 80 Euro Rückstand sind es 8 Euro, darüber 10 % (ausgewiesen: entfaltet die Definition). -/
 theorem kostenersatz_grenze (b : Nat) : (b ≤ 8000 → kostenersatzZehntelCent b = 8000) ∧
     (8000 ≤ b → kostenersatzZehntelCent b = b) := by
   unfold kostenersatzZehntelCent; omega

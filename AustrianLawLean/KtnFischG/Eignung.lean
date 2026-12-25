@@ -60,7 +60,7 @@ modellierten Regeln.
 
 ## Befunde
 
-* **Die Abgaben stehen nicht mehr im Gesetz (`abgaben_verordnung`):** §§ 28 und 31 nennen 39, 7 und 15 Euro, seit 2024 gelten nach
+* **Die Abgaben stehen nicht mehr im Gesetz (`abgaben_verordnung`, ausgewiesen):** §§ 28 und 31 nennen 39, 7 und 15 Euro, seit 2024 gelten nach
   der Verordnung 43, 8 und 17 Euro.
 * **Das Zehnjahresfenster am Rand (`litB_rand`):** Ein Kalenderjahr, das nur teilweise in die letzten zehn Jahre fällt (das
   Antragsjahr und das zehnte davor), zählt `offen`, nicht „nein“.
@@ -277,23 +277,41 @@ def mussEntziehen (verlaesslichkeitWeggefallen : Wertung) (grundLitAB : Bool) : 
 Verlässlichkeit bewertet ist. -/
 theorem mussEntziehen_litAB (w : Wertung) : mussEntziehen w true = ja := by cases w <;> rfl
 
-/-- § 29 Satz 2: Ist der Erwerb einer Jahres- oder Gastkarte während der Entziehung gesperrt? `tag` ist der Tag des Erwerbs,
-`entzogenBis` der letzte Tag der Entziehung (`none`: nicht entzogen). Vor dem 23. September 2022 `none`. -/
-def erwerbGesperrt (entzogenBis : Option Datum) (tag : Datum) : Option Bool :=
+/-- § 29: Stand der Entziehung. § 29 nennt keine Dauer; eine eingegebene Entziehung gilt am Tag des Erwerbs als bereits
+wirksam (Annahme). -/
+inductive Entziehung where
+  /-- Keine Entziehung. -/
+  | keine
+  /-- Entzogen, `letzterTag` ist der letzte Tag der Entziehung. -/
+  | bis (letzterTag : Datum)
+  /-- Entzogen ohne bestimmtes Ende. -/
+  | ohneEnde
+  deriving DecidableEq
+
+/-- § 29 Satz 2: Ist der Erwerb einer Jahres- oder Gastkarte während der Entziehung gesperrt? `tag` ist der Tag des Erwerbs.
+Vor dem 23. September 2022 `none`. -/
+def erwerbGesperrt (e : Entziehung) (tag : Datum) : Option Bool :=
   if Datum.lt tag ⟨2022, 9, 23⟩ then none
-  else some (match entzogenBis with
-    | none => false
-    | some ende => Datum.le tag ende)
+  else some (match e with
+    | .keine => false
+    | .bis ende => Datum.le tag ende
+    | .ohneEnde => true)
 
 /-- § 29 Satz 2: Ohne Entziehung keine Sperre nach dieser Regel. -/
 theorem erwerbGesperrt_ohne (tag : Datum) (h : Datum.lt tag ⟨2022, 9, 23⟩ = false) :
-    erwerbGesperrt none tag = some false := by
+    erwerbGesperrt .keine tag = some false := by
   simp [erwerbGesperrt, h]
 
-example : erwerbGesperrt none ⟨2026, 6, 1⟩ = some false := erwerbGesperrt_ohne _ (by decide)
-example : erwerbGesperrt (some ⟨2027, 3, 31⟩) ⟨2027, 3, 31⟩ = some true := by decide
-example : erwerbGesperrt (some ⟨2027, 3, 31⟩) ⟨2027, 4, 1⟩ = some false := by decide
-example : erwerbGesperrt (some ⟨2027, 3, 31⟩) ⟨2022, 9, 22⟩ = none := by decide
+/-- § 29 Satz 2: Eine Entziehung ohne bestimmtes Ende sperrt an jedem Tag ab dem 23. September 2022. -/
+theorem erwerbGesperrt_ohneEnde (tag : Datum) (h : Datum.lt tag ⟨2022, 9, 23⟩ = false) :
+    erwerbGesperrt .ohneEnde tag = some true := by
+  simp [erwerbGesperrt, h]
+
+example : erwerbGesperrt .keine ⟨2026, 6, 1⟩ = some false := erwerbGesperrt_ohne _ (by decide)
+example : erwerbGesperrt .ohneEnde ⟨2030, 6, 1⟩ = some true := erwerbGesperrt_ohneEnde _ (by decide)
+example : erwerbGesperrt (.bis ⟨2027, 3, 31⟩) ⟨2027, 3, 31⟩ = some true := by decide
+example : erwerbGesperrt (.bis ⟨2027, 3, 31⟩) ⟨2027, 4, 1⟩ = some false := by decide
+example : erwerbGesperrt (.bis ⟨2027, 3, 31⟩) ⟨2022, 9, 22⟩ = none := by decide
 example : mussEntziehen nein false = nein := by decide
 example : mussEntziehen offen false = offen := by decide
 example : mussEntziehen offen true = ja := mussEntziehen_litAB _
@@ -346,24 +364,32 @@ example : gastGueltigKtn .eineWoche ⟨2026, 6, 1⟩ ⟨2026, 5, 31⟩ true = ne
 example : gastGueltigKtn .eineWoche ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ false = nein := by decide +kernel
 
 /-- § 30 Abs 1: Darf die Gastkarte weitergegeben werden? Das Gesetz verweist auf die Verweigerungsgründe des § 27 lit a und b
-(Alter und Zustimmung des gesetzlichen Vertreters); nach § 29 Satz 2 kann während einer Entziehung (bis `entzogenBis`)
-keine gültige Gastkarte erworben werden. -/
-def gastWeitergabeW (geb tag : Datum) (zustimmung : Bool) (entzogenBis : Option Datum) : Wertung :=
-  if erwerbGesperrt entzogenBis tag == some true then nein else nicht (litABVerweigernW geb tag zustimmung)
+(Alter und Zustimmung des gesetzlichen Vertreters); nach § 29 Satz 2 kann während einer Entziehung keine gültige Gastkarte
+erworben werden. Ist eine Entziehung eingegeben und der Tag vor dem 23. September 2022 (Fassung nicht verglichen), bleibt die
+Sperre `offen`. -/
+def gastWeitergabeW (geb tag : Datum) (zustimmung : Bool) (e : Entziehung) : Wertung :=
+  und
+    (match erwerbGesperrt e tag with
+      | some true => nein
+      | some false => ja
+      | none => if e = .keine then ja else offen)
+    (nicht (litABVerweigernW geb tag zustimmung))
 
 /-- § 30 Abs 1 und § 27 lit a, b: Ohne Entziehung darf die Gastkarte genau dann weitergegeben werden, wenn die Jahreskarte aus
 diesen Gründen nicht zu verweigern wäre. -/
 theorem gastWeitergabeW_ja_gdw (geb tag : Datum) (z : Bool) :
-    gastWeitergabeW geb tag z none = ja ↔ litABVerweigernW geb tag z = nein := by
-  have h : erwerbGesperrt none tag ≠ some true := by unfold erwerbGesperrt; split <;> simp
-  simp only [gastWeitergabeW, beq_iff_eq, h, ↓reduceIte]
-  cases litABVerweigernW geb tag z <;> simp [nicht]
+    gastWeitergabeW geb tag z .keine = ja ↔ litABVerweigernW geb tag z = nein := by
+  by_cases h : Datum.lt tag ⟨2022, 9, 23⟩ = true <;>
+    simp [gastWeitergabeW, erwerbGesperrt, h] <;>
+    cases litABVerweigernW geb tag z <;> simp [nicht, und]
 
-example : gastWeitergabeW ⟨2017, 5, 15⟩ ⟨2026, 6, 1⟩ true none = nein := by decide
-example : gastWeitergabeW ⟨2014, 5, 15⟩ ⟨2026, 6, 1⟩ true none = ja := by decide
-example : gastWeitergabeW ⟨2014, 5, 15⟩ ⟨2026, 6, 1⟩ false none = nein := by decide
-example : gastWeitergabeW ⟨1990, 5, 15⟩ ⟨2026, 6, 1⟩ false (some ⟨2027, 3, 31⟩) = nein := by decide
-example : gastWeitergabeW ⟨1990, 5, 15⟩ ⟨2026, 6, 1⟩ false none = ja :=
+example : gastWeitergabeW ⟨2017, 5, 15⟩ ⟨2026, 6, 1⟩ true .keine = nein := by decide
+example : gastWeitergabeW ⟨2014, 5, 15⟩ ⟨2026, 6, 1⟩ true .keine = ja := by decide
+example : gastWeitergabeW ⟨2014, 5, 15⟩ ⟨2026, 6, 1⟩ false .keine = nein := by decide
+example : gastWeitergabeW ⟨1990, 5, 15⟩ ⟨2026, 6, 1⟩ false (.bis ⟨2027, 3, 31⟩) = nein := by decide
+example : gastWeitergabeW ⟨1990, 5, 15⟩ ⟨2026, 6, 1⟩ true .ohneEnde = nein := by decide
+example : gastWeitergabeW ⟨1990, 5, 15⟩ ⟨2022, 9, 22⟩ true .ohneEnde = offen := by decide
+example : gastWeitergabeW ⟨1990, 5, 15⟩ ⟨2026, 6, 1⟩ false .keine = ja :=
   (gastWeitergabeW_ja_gdw _ _ _).2 (by decide)
 
 /-- § 30 Abs 6: Ist eine Untersagung von `monate` Monaten zulässig? Sie setzt eine rechtskräftige Bestrafung wegen
@@ -392,18 +418,19 @@ example : meldungRechtzeitig 2023 ⟨2024, 1, 30⟩ = nein := by decide +kernel
 
 /-! ## §§ 28, 31 und die Verordnung: Abgaben -/
 
-/-- Höhe der Jahresfischerkartenabgabe in Cent für das Kalenderjahr: 2024 bis 2027 nach § 1 K-FV 2024 (Stand 25. Dezember
-2026). Bis 2023 galt eine nicht gelesene Verordnung: `none`. -/
+/-- Höhe der Jahresfischerkartenabgabe in Cent für das Kalenderjahr: 2024 bis 2026 nach § 1 K-FV 2024 (Stand 25. Dezember
+2026). Bis 2023 galt eine nicht gelesene Verordnung, für 2027 kann noch bis Jahresende neu verordnet werden (§ 28 Abs 5): `none`. -/
 def jahresabgabeCent (jahr : Nat) : Option Nat :=
-  if 2024 ≤ jahr && jahr ≤ 2027 then some 4300
+  if 2024 ≤ jahr && jahr ≤ 2026 then some 4300
   else none
 
-/-- Höhe der Fischergastkartenabgabe in Cent: 2024 bis 2027 nach § 2 K-FV 2024. -/
+/-- Höhe der Fischergastkartenabgabe in Cent: 2024 bis 2026 nach § 2 K-FV 2024. -/
 def gastabgabeCent (d : Dauer) (jahr : Nat) : Option Nat :=
-  if 2024 ≤ jahr && jahr ≤ 2027 then some (match d with | .eineWoche => 800 | .vierWochen => 1700)
+  if 2024 ≤ jahr && jahr ≤ 2026 then some (match d with | .eineWoche => 800 | .vierWochen => 1700)
   else none
 
-/-- Seit 2024 gelten nach der Verordnung 43, 8 und 17 Euro statt der im Gesetz genannten 39, 7 und 15 Euro. -/
+/-- Seit 2024 gelten nach der Verordnung 43, 8 und 17 Euro statt der im Gesetz genannten 39, 7 und 15 Euro (ausgewiesen:
+entfaltet die Definition). -/
 theorem abgaben_verordnung :
     jahresabgabeCent 2024 = some 4300 ∧ gastabgabeCent .eineWoche 2024 = some 800 ∧
     gastabgabeCent .vierWochen 2024 = some 1700 ∧ jahresabgabeCent 2023 = none := by
@@ -419,8 +446,8 @@ theorem gastabgabe_staffel (jahr a b : Nat) (ha : gastabgabeCent .eineWoche jahr
   · exact absurd ha (by simp)
 
 example : jahresabgabeCent 2022 = none := by decide
-example : jahresabgabeCent 2028 = none := by decide
-example : gastabgabeCent .eineWoche 2028 = none := by decide
+example : jahresabgabeCent 2027 = none := by decide
+example : gastabgabeCent .eineWoche 2027 = none := by decide
 example : 2 * 800 ≤ 1700 ∧ 1700 < 4 * 800 := gastabgabe_staffel 2026 800 1700 (by decide) (by decide)
 
 /-! ## § 25 Abs 2b, § 32: Fischen mit Behinderung, Erlaubnisschein -/

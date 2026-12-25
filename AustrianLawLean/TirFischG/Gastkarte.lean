@@ -1,4 +1,5 @@
 import AustrianLawLean.Fischerei.Altersgrenze
+import AustrianLawLean.TirFischG.Versagung
 
 /-!
 # Tiroler Fischereigesetz 2020: Gastfischerkarte, Begleitfischen, Fischerprüfung, Geldstrafen
@@ -31,8 +32,9 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 
 Das Gesetz trat mit 1. Jänner 2021 in Kraft (§ 66 Abs 1). Die gelesenen Fassungen: §§ 28, 31, 62 seit 1. Jänner 2021, § 17 seit
 25. August 2021 (die Vorfassung ist in § 17 Abs 5 gleich, abgerufen zum 24. August 2021). Die Funktionen mit Datum geben für Tage
-vor dem 1. Jänner 2021 `none` bzw. `offen`. Die Übergangsregel des § 65 Abs 6 über alte Eignungsnachweise bis 2023 betrifft die
-Tiroler Fischerkarte, nicht die Gastfischerkarte, und ist nicht modelliert.
+vor dem 1. Jänner 2021 `none` bzw. `offen`. Die Übergangsregel des § 65 Abs 6 ist nicht modelliert: Ihr
+zweiter Satz nennt die Tiroler Fischerkarte; ob der erste (Nachweise bis 2023) auch die Glaubhaftmachung nach § 31 Abs 2 lit b
+erfasst, ist offen und in der Wertung `glaubhaft` enthalten.
 
 ## Rechtsprechung
 
@@ -41,13 +43,13 @@ Abfragen am 25. Dezember 2026 (Norm ‚Tir FischereiG 2020‘ §§ 17, 31, 62 be
 
 ## Befunde
 
-* **Die Gastkarte gilt genau 14 Kalendertage (`gastGueltig_gdw`):** Der bezeichnete Tag zählt mit („beginnend mit“); der
+* **Die Gastkarte gilt genau 14 Kalendertage (`gastGueltig_gdw`, ausgewiesen):** Der bezeichnete Tag zählt mit („beginnend mit“); der
   fünfzehnte Tag ist nicht mehr gedeckt.
 * **Am 14. Geburtstag offen (`begleitfischen_geburtstag`):** § 28 Abs 2 lit a verlangt „noch nicht vollendet“; ob der 14.
   Geburtstag noch darunter fällt, lassen die Vollendungsregeln auseinandergehen (`Fischerei.unterBisVollendet`).
 * **Prüfung am Jahresrand (`pruefungsZulassung_neujahr`):** Für eine am 1. Jänner geborene Person ist das Jahr, in dem sie
   nach der einen Zählung das 14. Lebensjahr vollendet, nach der anderen erst das folgende; das Modell antwortet dort `offen`.
-* **Drei Antritte (`antrittZulaessig_gdw`):** Die Prüfung und höchstens zwei Wiederholungen.
+* **Drei Antritte (`antrittZulaessig_gdw`, ausgewiesen):** Die Prüfung und höchstens zwei Wiederholungen.
 
 **Lesarten:** ‚Vollendet haben‘ (§ 31 Abs 2 lit a) gilt am Geburtstag (§ 903 Satz 1 ABGB). Zum Jahr der Vollendung in § 17 Abs 5
 siehe oben.
@@ -59,11 +61,10 @@ siehe oben.
 * § 17 Abs 1 bis 4, 6, 9 und 10 (Kurse, Entgelt, Prüfungskommission, Verordnung, Ersatz durch Berufsausbildung).
 * § 28 Abs 4 (Vorweisen) und die Haftung der Begleitperson (Abs 2 letzter Satz); Fanglizenzen (§§ 29, 30).
 * § 31 Abs 1, 3, 4, 7 und 8 (Formulare, Ausfolgung, Aufbewahrung zwei Jahre, Verordnung).
-* Die Tatbestände des § 62 außer den in `Uebertretung` genannten, Verfall (Abs 3), Verlust der Kartenfähigkeit (Abs 5, siehe
-  `TirFischG/Versagung.lean`) sowie das Verwaltungsstrafrecht (VStG, etwa Verfolgungsverjährung und Strafmündigkeit).
+* Die Tatbestände des § 62 außer den in `Uebertretung` genannten, Verfall (Abs 3), die Verhängung des Verlusts der Kartenfähigkeit (Abs 5, als Tatsache `verlust`) sowie das Verwaltungsstrafrecht (VStG, etwa Verfolgungsverjährung und Strafmündigkeit).
 -/
 
--- Modultabelle: Tiroler Fischereigesetz 2020 §§ 17, 28, 31, 62 (Gastfischerkarte, Begleitfischen, Prüfung, Strafen) | `gastGueltig_gdw`, `pruefungsZulassung_neujahr`
+-- Modultabelle: Tiroler Fischereigesetz 2020 §§ 17, 28, 31, 62 (Gastfischerkarte, Begleitfischen, Prüfung, Strafen) | `begleitfischen_geburtstag`, `pruefungsZulassung_neujahr`
 
 namespace AustrianLawLean.TirFischG
 
@@ -77,17 +78,26 @@ def vorInkrafttreten (d : Datum) : Bool := Datum.lt d ⟨2021, 1, 1⟩
 
 /-! ## § 31: Gastfischerkarte -/
 
-/-- § 31 Abs 2 lit a und b: Darf eine Gastfischerkarte ausgegeben werden? Notwendige Bedingungen („dürfen nur … ausgegeben
-werden“): `ja` heißt, lit a und b stehen nicht entgegen, nicht, dass eine Karte ausgegeben werden muss. `glaubhaft` ist die
-Glaubhaftmachung der fachlichen Eignung gegenüber dem Fischereiausübungsberechtigten (Wertung). -/
-def gastAusgabe (geb tag : Datum) (glaubhaft : Wertung) : Wertung :=
+/-- § 31 Abs 2 lit a und b, § 62 Abs 5: Darf eine Gastfischerkarte ausgegeben werden? Notwendige Bedingungen („dürfen nur …
+ausgegeben werden“): `ja` heißt, lit a und b und ein Verlust der Fähigkeit stehen nicht entgegen, nicht, dass eine Karte
+ausgegeben werden muss. `glaubhaft` ist die Glaubhaftmachung der fachlichen Eignung gegenüber dem
+Fischereiausübungsberechtigten (Wertung), `verlust` der Ausspruch im Straferkenntnis (§ 62 Abs 5, gerechnet wie in
+`litB`). -/
+def gastAusgabe (geb tag : Datum) (glaubhaft : Wertung) (verlust : Option Verlust) : Wertung :=
   if vorInkrafttreten tag then offen
-  else und (ofBool (Datum.vollendetAmAnfang geb tag 14)) glaubhaft
+  else und (ofBool (Datum.vollendetAmAnfang geb tag 14)) (und glaubhaft (nicht (litB verlust tag)))
 
 /-- § 31 Abs 2 lit a: Vor dem 14. Geburtstag steht fest, dass nicht ausgegeben werden darf, gleich wie glaubhaft die Eignung ist. -/
-theorem gastAusgabe_unter_vierzehn (geb tag : Datum) (g : Wertung) (h0 : vorInkrafttreten tag = false)
-    (h : Datum.vollendetAmAnfang geb tag 14 = false) : gastAusgabe geb tag g = nein := by
-  cases g <;> simp [gastAusgabe, h0, h, und, ofBool]
+theorem gastAusgabe_unter_vierzehn (geb tag : Datum) (g : Wertung) (v : Option Verlust) (h0 : vorInkrafttreten tag = false)
+    (h : Datum.vollendetAmAnfang geb tag 14 = false) : gastAusgabe geb tag g v = nein := by
+  simp only [gastAusgabe, h0, h, Bool.false_eq_true, ↓reduceIte, ofBool]
+  cases und g (nicht (litB v tag)) <;> rfl
+
+/-- § 62 Abs 5: Steht der Verlust der Fähigkeit am Tag fest, wird keine Gastfischerkarte ausgegeben. -/
+theorem gastAusgabe_verlust (geb tag : Datum) (g : Wertung) (v : Option Verlust) (h0 : vorInkrafttreten tag = false)
+    (h : litB v tag = ja) : gastAusgabe geb tag g v = nein := by
+  simp only [gastAusgabe, h0, h, Bool.false_eq_true, ↓reduceIte]
+  cases Datum.vollendetAmAnfang geb tag 14 <;> cases g <;> rfl
 
 /-- § 31 Abs 5: Gilt die Gastfischerkarte am Tag `tag`? `beginn` ist der in der Karte bezeichnete Tag. -/
 def gastGueltig (beginn tag : Datum) (lesbarUndVollstaendig : Bool) : Option Bool :=
@@ -95,7 +105,7 @@ def gastGueltig (beginn tag : Datum) (lesbarUndVollstaendig : Bool) : Option Boo
   else some (lesbarUndVollstaendig && Datum.le beginn tag && Datum.lt tag (Datum.plusTage beginn 14))
 
 /-- § 31 Abs 5 und 6: Die Karte gilt genau dann, wenn sie lesbar und vollständig ist, der Tag nicht vor dem bezeichneten Tag
-liegt und vor dem Tag 14 Tage danach. -/
+liegt und vor dem Tag 14 Tage danach (ausgewiesen: entfaltet die Definition). -/
 theorem gastGueltig_gdw (beginn tag : Datum) (l : Bool) (h : vorInkrafttreten beginn = false) :
     gastGueltig beginn tag l = some true ↔
       l = true ∧ Datum.le beginn tag = true ∧ Datum.lt tag (Datum.plusTage beginn 14) = true := by
@@ -117,11 +127,13 @@ example : gastGueltig ⟨2020, 6, 1⟩ ⟨2020, 6, 1⟩ true = none := by decide
 example : gastGueltig ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ true = some true :=
   (gastGueltig_gdw _ _ _ (by decide)).2 (by decide +kernel)
 example : gastGueltig ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ false = some false := gastGueltig_unlesbar _ _ (by decide)
-example : gastAusgabe ⟨2013, 1, 1⟩ ⟨2026, 5, 15⟩ offen = nein := gastAusgabe_unter_vierzehn _ _ _ (by decide) (by decide)
-example : gastAusgabe ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ ja = ja := by decide
-example : gastAusgabe ⟨2012, 5, 15⟩ ⟨2026, 5, 14⟩ ja = nein := by decide
-example : gastAusgabe ⟨2000, 1, 1⟩ ⟨2026, 5, 15⟩ offen = offen := by decide
-example : gastAusgabe ⟨2000, 1, 1⟩ ⟨2026, 5, 15⟩ nein = nein := by decide
+example : gastAusgabe ⟨2013, 1, 1⟩ ⟨2026, 5, 15⟩ offen none = nein := gastAusgabe_unter_vierzehn _ _ _ _ (by decide) (by decide)
+example : gastAusgabe ⟨2000, 1, 1⟩ ⟨2026, 5, 15⟩ ja (some ⟨⟨2025, 1, 1⟩, none⟩) = nein := gastAusgabe_verlust _ _ _ _ (by decide) (by decide)
+example : gastAusgabe ⟨2000, 1, 1⟩ ⟨2026, 5, 15⟩ ja (some ⟨⟨2025, 1, 1⟩, some ⟨2025, 12, 31⟩⟩) = ja := by decide
+example : gastAusgabe ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ ja none = ja := by decide
+example : gastAusgabe ⟨2012, 5, 15⟩ ⟨2026, 5, 14⟩ ja none = nein := by decide
+example : gastAusgabe ⟨2000, 1, 1⟩ ⟨2026, 5, 15⟩ offen none = offen := by decide
+example : gastAusgabe ⟨2000, 1, 1⟩ ⟨2026, 5, 15⟩ nein none = nein := by decide
 
 /-! ## § 28: Begleitfischen ohne eigene Karte -/
 
@@ -205,7 +217,7 @@ example : pruefungsZulassung ⟨2000, 1, 1⟩ 2026 false false = nein := pruefun
 /-- § 17 Abs 8: Ist der `antritt`-te Antritt (der erste ist 1) zulässig? Höchstens zwei Wiederholungen. -/
 def antrittZulaessig (antritt : Nat) : Bool := decide (1 ≤ antritt ∧ antritt ≤ 3)
 
-/-- § 17 Abs 8: zulässig sind genau der erste Antritt und zwei Wiederholungen. -/
+/-- § 17 Abs 8: zulässig sind genau der erste Antritt und zwei Wiederholungen (ausgewiesen: entfaltet die Definition). -/
 theorem antrittZulaessig_gdw (n : Nat) : antrittZulaessig n = true ↔ n = 1 ∨ n = 2 ∨ n = 3 := by
   simp [antrittZulaessig]; omega
 

@@ -37,8 +37,8 @@ theorem frage_tirol_kind_begleitet :
 /-! ## Kärnten -/
 
 open AustrianLawLean.KtnFischG in
-/-- **Frage:** Was kostet die Kärntner Jahresfischerkartenabgabe 2026? Im Gesetz steht 39 Euro. **Antwort:** 43 Euro, nicht
-39: Die Kärntner Fischerkartenabgabeverordnung 2024 hat den Betrag neu festgesetzt (Stand 25. Dezember 2026). -/
+/-- **Frage:** Kostet die Kärntner Jahresfischerkartenabgabe 2026 noch die 39 Euro aus dem Gesetz? **Antwort:** Nein, in
+Kärnten sind es 43 Euro: Die Kärntner Fischerkartenabgabeverordnung 2024 hat den Betrag neu festgesetzt (Stand 25. Dezember 2026). -/
 theorem frage_kaernten_abgabe : jahresabgabeCent 2026 = some 4300 := by decide
 
 open AustrianLawLean.KtnFischG in
@@ -51,7 +51,7 @@ theorem frage_kaernten_drei_jahre :
   decide
 
 open AustrianLawLean.KtnFischG in
-/-- **Frage:** Reicht es, wenn die drei Jahre 2016, 2017 und 2018 waren und ich 2026 beantrage? **Antwort:** Offen. Das Jahr
+/-- **Frage:** Reicht es, wenn die drei Jahre 2016, 2017 und 2018 waren und ich 2026 in Kärnten beantrage? **Antwort:** Offen. Das Jahr
 2016 liegt nur zum Teil in den letzten zehn Jahren vor der Antragstellung; das Gesetz sagt nicht, wie ein angebrochenes Jahr
 zählt. Ob nach früheren Karten überhaupt ein Nachweis verlangt ist (Abs 4: ‚erstmalige Antragstellung‘), ist ebenfalls
 offen. -/
