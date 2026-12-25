@@ -182,8 +182,10 @@ theorem pflicht_uebergang_faelle :
 
 /-- § 15: Darf der Bescheid am `bescheid` ergehen, wenn dem Bezirksvorsteher am `gelegenheit` Gelegenheit zur Stellungnahme mit
     zwei Wochen Frist gegeben wurde und `stellungnahme` sagt, ob sie schon eingelangt ist? Das Fristende verschiebt sich nach § 33
-    Abs 2 AVG (*Lesart*: Verfahrensfrist). Nach Ablauf `ja`; vorher ohne Stellungnahme `nein`, mit Stellungnahme `offen`. -/
+    Abs 2 AVG (*Lesart*: Verfahrensfrist). Nach Ablauf `ja`; vorher ohne Stellungnahme `nein`, mit Stellungnahme `offen`. Für eine Gelegenheit vor 2014 (nicht belegt)
+    `offen`. -/
 def bescheidNachAnhoerung (gelegenheit bescheid : Datum) (stellungnahme : Bool) : Wertung :=
+  if Datum.lt gelegenheit ⟨2014, 1, 1⟩ then .offen else
   let ende := Grundlagen.Fristende.Regel.avg33.ende Grundlagen.Fristende.argKalender (Datum.toTag (gelegenheit.plusTage 14))
   if ende.spaet < Datum.toTag bescheid then .ja
   else if stellungnahme then .offen
@@ -196,7 +198,8 @@ theorem anhoerung_grenze :
     bescheidNachAnhoerung ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ false = .ja ∧
     bescheidNachAnhoerung ⟨2026, 3, 7⟩ ⟨2026, 3, 23⟩ false = .nein ∧
     bescheidNachAnhoerung ⟨2026, 3, 7⟩ ⟨2026, 3, 24⟩ false = .ja ∧
-    bescheidNachAnhoerung ⟨2026, 3, 2⟩ ⟨2026, 3, 10⟩ true = .offen := by
+    bescheidNachAnhoerung ⟨2026, 3, 2⟩ ⟨2026, 3, 10⟩ true = .offen ∧
+    bescheidNachAnhoerung ⟨1999, 3, 2⟩ ⟨1999, 6, 1⟩ false = .offen := by
   decide +kernel
 
 /-! ## § 4 Abs 3 und § 10 -/
