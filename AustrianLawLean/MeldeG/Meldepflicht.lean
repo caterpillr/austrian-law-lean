@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.MaterielleFrist
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
@@ -203,6 +204,11 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.MeldeG.Meldepflicht
 
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFristVerschiebungOffen)
+
 /-! ## § 1: Wohnung und Hauptwohnsitz -/
 
 /-- Art der Unterkunft (§ 1 Abs 3 und 4 MeldeG). -/
@@ -389,8 +395,10 @@ example :
 /-! ## § 11 Abs 4 und § 22: Ummeldung bei geänderter Wohnsitzqualität, Strafe -/
 
 /-- § 11 Abs 4 MeldeG: Ändert sich die Wohnsitzqualität (Hauptwohnsitz wird weiterer Wohnsitz oder
-    umgekehrt), hat die Ummeldung innerhalb eines Monats zu erfolgen (`monate` seit der Änderung). -/
-def ummeldungQualitaetRechtzeitig (monate : Nat) : Bool := monate ≤ 1
+    umgekehrt), hat die Ummeldung „innerhalb eines Monates zu erfolgen“: bis zum Tag, der dem Tag der Änderung einen Monat später entspricht. Ob ein
+    Ende an einem freien Tag rückt, sagt das Gesetz nicht (`offen` bis zum spätesten Ende der Verschiebung). -/
+def ummeldungQualitaetRechtzeitig (k : Fristkalender) (aenderung ummeldung : Datum) : Wertung :=
+  inFristVerschiebungOffen k (aenderung.plusMonate 1) ummeldung
 
 /-- § 22 Abs 1 MeldeG: Höchstbetrag der Geldstrafe in Cent bei Nichterfüllung der Meldepflicht nach
     §§ 3, 4, 5 oder 6: 726 Euro, im Wiederholungsfall 2 180 Euro. -/
@@ -401,10 +409,12 @@ def hoechststrafeCent (wiederholung : Bool) : Nat :=
 theorem wiederholung_nie_milder : hoechststrafeCent false ≤ hoechststrafeCent true := by
   decide
 
-/-- Beispiele (beide Ausgänge): Die Ummeldung wegen geänderter Wohnsitzqualität ist nach einem Monat
-    noch, nach zwei Monaten nicht mehr rechtzeitig; die Strafobergrenze ist 726 bzw. 2 180 Euro. -/
+/-- Beispiele (beide Ausgänge): Die Ummeldung wegen geänderter Wohnsitzqualität am 10. März 2027 ist am 10. April (Samstag)
+    noch, am 13. April nicht mehr rechtzeitig, am 12. April `offen`; die Strafobergrenze ist 726 bzw. 2 180 Euro. -/
 example :
-    ummeldungQualitaetRechtzeitig 1 = true ∧ ummeldungQualitaetRechtzeitig 2 = false ∧
+    ummeldungQualitaetRechtzeitig argKalender ⟨2027, 3, 10⟩ ⟨2027, 4, 10⟩ = .ja ∧
+    ummeldungQualitaetRechtzeitig argKalender ⟨2027, 3, 10⟩ ⟨2027, 4, 12⟩ = .offen ∧
+    ummeldungQualitaetRechtzeitig argKalender ⟨2027, 3, 10⟩ ⟨2027, 4, 13⟩ = .nein ∧
     hoechststrafeCent false = 72600 ∧ hoechststrafeCent true = 218000 := by
   decide
 

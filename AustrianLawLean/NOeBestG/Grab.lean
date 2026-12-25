@@ -54,7 +54,7 @@ nicht modelliert. § 30 gilt seit 1. Jänner 2015. § 44 Abs 2 führt die Rechte
   Jahres `Jahr der Begründung + Dauer`.
 * § 27 Abs 6: Eine Belegung verlängert „auf zehn Jahre“; ein längeres laufendes Recht wird nicht verkürzt (Lesart).
 * § 28 Abs 2: „binnen dreier Monate“, Ende nach § 33 Abs 2 AVG verschoben. Für die Gebühren (§ 27 Abs 7, § 33 Abs 5), die
-  Gemeindeabgaben sind, gilt § 108 Abs 3 BAO; er nennt dieselben Tage, das Modell rechnet deshalb mit derselben Regel.
+  Gemeindeabgaben sind, gilt § 108 Abs 3 BAO (`Regel.bao108`); er nennt dieselben Tage wie § 33 Abs 2 AVG, den 24. Dezember aber auch vor 2013.
 * Die Frist des § 28 Abs 2 ist eine Antragsfrist. Fiele sie in die Zeit vom 22. März bis 30. April 2020, wird sie nach § 2 Abs 1
   Z 1 Verwaltungsrechtliches COVID-19-Begleitgesetz (`NOR40222503`) nicht eingerechnet; dieser Fall ist nicht gerechnet
   (`none`).
@@ -314,11 +314,11 @@ def instandsetzungsfristZulaessig (stichtag : Datum) (monate : Nat) (begruendet 
   abInKraft stichtag (decide (monate ≤ 4) || (begruendet && decide (monate ≤ 6)))
 
 /-- § 33 Abs 5: Das Jahr, mit dessen Ablauf das Recht als entzogen gilt, wenn die Gebühr nach der nachweislichen Mahnung am
-Tag `mahnung` nicht binnen zwei Wochen bezahlt wird (Ende nach § 33 Abs 2 AVG). -/
+Tag `mahnung` nicht binnen zwei Wochen bezahlt wird (Ende nach § 108 Abs 3 BAO, die Gebühr ist eine Gemeindeabgabe). -/
 def entzugMitEndeVon (mahnung : Datum) : Option Nat :=
   if !BgldLBG.Grab.zaehlbar mahnung then none else
   abInKraft mahnung
-    (Datum.ofTag (Regel.avg33.ende (argKalender .offen) (mahnung.plusTage 14).toTag).spaet).jahr
+    (Datum.ofTag (Regel.bao108.ende (argKalender .offen) (mahnung.plusTage 14).toTag).spaet).jahr
 
 /-! ## Sätze -/
 

@@ -45,7 +45,7 @@ Abgefragt am 23. Dezember 2026: die VwGH-Rechtssätze zu „GrEStG 1987 §1 Abs4
 ## Spannungen
 
 ### Anrechnung bei der Treuhand
-**Art:** Rechtsprechung gegen Rechtsprechung
+**Art:** Gerichte
 **Wortlaut:** § 1 Abs 4 Satz 3 knüpft an den späteren Rechtsvorgang an und nennt keine Personengleichheit.
 **Rechtsprechung:** VwGH 98/16/0377 verlangt dieselben Personen und wendet die Kürzung auf den Treugeber nicht an; ein älterer Rechtssatz
 (ECLI:AT:VWGH:1989:1988160220.X05) rechnet dort an.

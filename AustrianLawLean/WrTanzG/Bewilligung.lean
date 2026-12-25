@@ -19,7 +19,7 @@ Zitate (Dokumentnummern `LWI…`):
 * **§ 13 Abs 1 Z 3** (`LWI40017097`, Auszug): „den Kindern und Wahlkindern sowie den Kindern der
   Wahlkinder der Tanzschulinhaberin bzw. des Tanzschulinhabers bis zur Vollendung des 24. Lebensjahres
   unter den Voraussetzungen der Z 2“. Die Voraussetzungen der Z 2 (Rechtsnachfolge von Todes wegen oder
-  Schenkung auf den Todesfall) sind nicht modelliert.
+  Schenkung auf den Todesfall) sind nicht modelliert (die übrigen Fälle des § 13 stehen in `WrTanzG.Betrieb`).
 * **§ 29 Abs 1 und 2** (`LWI40017104`, Auszug): Abs 1 „… mit einer Geldstrafe bis zu 3 500 Euro …“,
   Abs 2 „… mit einer Geldstrafe bis zu 2 100 Euro …“.
 
@@ -52,7 +52,7 @@ Wortlaut gebildet.
   Bedingung, die hier modelliert ist; es rechnet aus Geburtstag und Stichtag (`Gemeinsam.fortfuehrungAlter`). Bis zum Tag vor dem 24. Geburtstag steht das Alter
   nicht entgegen, nach dem 24. Geburtstag steht es entgegen, am 24. Geburtstag selbst ist es offen. Ob die Altersgrenze für alle drei Gruppen oder nur für die zuletzt genannte gilt,
   sagt der Satzbau nicht; die Lesart ist eine Eingabe. Enkel nennt die Z 3 nicht, aus ihr allein folgt weder ja noch nein (`offen`).
-* **Höchstbeträge:** § 29 Abs 1 droht bis zu 3 500 Euro, Abs 2 bis zu 2 100 Euro; die Beträge sind nur zitiert (nicht modelliert).
+* **Höchstbeträge:** § 29 Abs 1 droht bis zu 3 500 Euro, Abs 2 bis zu 2 100 Euro; hier sind die Beträge nur zitiert (gerechnet in `WrTanzG.Betrieb.strafrahmen`).
 
 **Annahmen und Lesarten:**
 * *Annahme (Freiheitsstrafe):* Die Freiheitsstrafe geht in ganzen Monaten und überzähligen Tagen ein (Tage unter einem Monat, höchstens 27). „Drei Monate übersteigend“
@@ -63,19 +63,11 @@ Wortlaut gebildet.
 
 ## Nicht modelliert
 
-Die folgenden Paragraphen und Absätze sind nicht modelliert. Ihr Text ist nicht ausgewertet, soweit er
-oben nicht zitiert oder unten als gelesen genannt ist; die Aufzählung nennt nur ihre Stellen, keine Inhalte:
-* § 2 Abs 2 und 3, §§ 3, 5, § 4 Abs 1 Z 2 (Insolvenz), Abs 2 (Sanierungsplan), Abs 3 (juristische Personen) und Abs 4 („Die Gründe
-  für den Ausschluss der Zuverlässigkeit liegen auch bei Verwirklichung vergleichbarer gerichtlicher
-  Straftatbestände im Ausland vor.“, `LWI40017088`), §§ 6, 8, 10, 12, § 13 Abs 1 Z 1, 2, 4, 5 und
-  Abs 2 und 3 (Anzeige des Fortführungsrechts, auf das § 29 Abs 1 Z 1 verweist), §§ 14 bis 15a, §§ 16
-  bis 26, § 29 Abs 1 Z 1 bis 3 und Ersatzfreiheitsstrafe, Abs 2 bis auf den Höchstbetrag von 2 100 Euro
-  und Abs 3, § 30.
-* Gelesen (Gesamtfassung vom 20. Dezember 2026) und ohne Einfluss auf die modellierten Stellen: § 1 (Geltungsbereich: gewerbsmäßiger
-  Unterricht in Gesellschaftstänzen, nicht künstlerische Tänze und Pflege traditioneller Volkstänze), § 7 und § 9 (entfallen,
-  LGBl. Nr. 40/2024), § 11 (Verlegung), §§ 27, 28 (Wirkungsbereich, Zuständigkeit), § 31 (frühere Bewilligungen), § 32 (Inkrafttreten),
-  § 33 (Umsetzungshinweis).
-* §§ 3 und 14 sind nicht modelliert; die Befugnis nach § 2 Abs 1 fragt deshalb nach beiden zusammen als einer Eingabe (Tatsache).
+Dieses Modul rechnet § 2 Abs 1, § 4 Abs 1 Z 1, § 13 Abs 1 Z 3 und § 29 (Höchstbeträge nur zitiert). § 3, § 4 Abs 1 Z 2 bis Abs 3, § 5 Abs 1, § 10,
+§ 12 Abs 2 bis 5, § 13 Abs 2 und 3, § 14 Abs 6, § 23, § 29 Abs 1 bis 3 und § 31 Abs 4 stehen in `WrTanzG.Betrieb` (dort auch der Rest unter „Nicht modelliert“).
+§ 4 Abs 4 („Die Gründe für den Ausschluss der Zuverlässigkeit liegen auch bei Verwirklichung vergleichbarer gerichtlicher Straftatbestände im
+Ausland vor.“, `LWI40017088`) ist nicht modelliert. § 2 Abs 1 verlangt die persönlichen Voraussetzungen und die Eignung der Unterrichtsstätte; die
+Befugnis nach § 2 Abs 1 fragt nach beiden als einer Eingabe (Tatsache).
 
 Keine Rechtsauskunft. Siehe README.
 -/

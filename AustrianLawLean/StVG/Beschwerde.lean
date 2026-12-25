@@ -65,11 +65,9 @@ Abgefragt am 23. Dezember 2026: RIS Justiz unter den Normen § 119, § 121 und �
 
 ## Spannungen
 
-### Fristende an einem freien Tag
-§ 120 Abs 2 sagt nicht, was gilt, wenn der vierzehnte Tag auf einen Samstag, Sonntag oder Feiertag fällt. Das StVG verweist für das Ordnungsstrafverfahren und das gerichtliche Verfahren auf AVG und VStG (§ 107 Abs 4, § 17 Abs 2, § 22 Abs 3); danach verschiebt § 33 Abs 2 AVG das Ende. Die Gegenlesart: Das StVG regelt die Frist selbst, und eine Verschiebung steht nicht darin. Das Modell rechnet beide Lesarten und gibt bei Abweichung ‚offen‘ aus.
-
-### Beginn der Frist gegen das Vollzugsgericht
-§ 121 Abs 5 nennt ‚binnen sechs Wochen‘ ohne Beginn; das Modell rechnet ab dem Tag der Zustellung (Lesart).
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* **Beginn der Frist gegen das Vollzugsgericht.** § 121 Abs 5 nennt ‚binnen sechs Wochen‘ ohne Beginn; das Modell rechnet ab dem Tag der Zustellung (Lesart).
+* **Fristende an einem freien Tag.** § 120 Abs 2 sagt nicht, was gilt, wenn der vierzehnte Tag auf einen Samstag, Sonntag oder Feiertag fällt. Das StVG verweist für das Ordnungsstrafverfahren und das gerichtliche Verfahren auf AVG und VStG (§ 107 Abs 4, § 17 Abs 2, § 22 Abs 3); danach verschiebt § 33 Abs 2 AVG das Ende. Die Gegenlesart: Das StVG regelt die Frist selbst, und eine Verschiebung steht nicht darin. Das Modell rechnet beide Lesarten und gibt bei Abweichung ‚offen‘ aus.
 
 ## Befunde
 

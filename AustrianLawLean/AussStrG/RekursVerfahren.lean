@@ -53,6 +53,7 @@ Gelesen und ohne Beitrag: Beweisrüge und Aktenwidrigkeit im Zivilprozess (RS004
 ## Spannungen
 
 ### offene-rechtsfrage: Ob § 55 Abs 3 die von Amts wegen wahrzunehmenden Mängel abschließend aufzählt
+**Art:** Ergänzung
 
 § 55 Abs 3 nennt Mängel nach §§ 56 Abs 1, 57 Z 1, 58 Abs 1 Z 1 und 2 und Abs 4. OGH RS0126182 nimmt wegen des Untersuchungsgrundsatzes darüber hinaus alle Rechtsmittelgründe von Amts wegen wahr. Das Modell rechnet den Wortlaut und gibt für andere Mängel ‚nicht geregelt‘ aus (RS0126182: ja).
 

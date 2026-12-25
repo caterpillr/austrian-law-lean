@@ -19,7 +19,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Befunde
 
-* Im modellierten Bundesrecht treten genau zehn Altersstufen auf: **7, 13, 14, 15, 16, 17, 18, 20, 21
+* In den acht hier importierten Modulen treten genau zehn Altersstufen auf: **7, 13, 14, 15, 16, 17, 18, 20, 21
   und 24** Jahre. In den Zwischenjahren (etwa 8 bis 12, 19, 22 und 23) ändert sich im Modell keine
   einzige Rechtsstellung (`zwischen_7_und_12_unveraendert`, `mit_18_und_19_gleich`,
   `mit_21_bis_23_gleich`).
@@ -46,8 +46,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Nicht modelliert
 
 * Altersgrenzen im Landesrecht (insbesondere Jugendschutz: siehe `Jugendschutz` und `WrJSchG`).
-* Weitere Bundesgesetze mit Altersgrenzen (etwa Wehrpflicht, Pensionsantrittsalter, StGB-Schutzalter,
-  Familienbeihilfe, Bundespräsidentenwahl nach Art 60 Abs 3 B-VG ab 35).
+* Weitere Gesetze mit Altersgrenzen (etwa Wehrpflicht, Pensionsantrittsalter, StGB-Schutzalter, Familienbeihilfe,
+  Bundespräsidentenwahl ab 35): Diese Zeilen stehen in `Altersgrenzen.Uebersicht`, nicht in dieser Datei.
 * Alle nicht vom Alter abhängigen Voraussetzungen der einzelnen Rechte (Entscheidungsfähigkeit,
   Staatsbürgerschaft, Schulpflichtende, Reife, Vorbesitz) werden hier in den jeweiligen Standardfällen
   auf „erfüllt“ gesetzt; die vollen Bedingungen stehen in den Einzelmodulen.

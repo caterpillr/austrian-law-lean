@@ -16,7 +16,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/KtnHG/Anwendungsbereich.lean"
+        "AustrianLawLean/KtnHG/Anwendungsbereich.lean",
+        "AustrianLawLean/KtnHG/Bewohner.lean"
       ]
     },
     {
@@ -73,6 +74,51 @@
       "dateien": [
         "AustrianLawLean/KtnHG/Bewilligung.lean",
         "AustrianLawLean/KtnHG/Anwendungsbereich.lean"
+      ]
+    },
+    {
+      "kurz": "K-HG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000206",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LKT40017114",
+      "hash": "sha256:32cc4646d73585658fc00596758dce00f3483f0021459948a8abdfff8cd6b4bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnHG/Strafen.lean"
+      ],
+      "historisch": [
+        "LKT40011766"
+      ]
+    },
+    {
+      "kurz": "K-HG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000206",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40011760",
+      "hash": "sha256:c2ffc52be424c194a006090f3d391b8e1a47e7923941dfe6fea086db1699abe2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnHG/Bewohner.lean"
+      ]
+    },
+    {
+      "kurz": "K-HG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000206",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT12003935",
+      "hash": "sha256:6229e361951871a2a9a69d934981c605fbad2fe90321d7480fcb2bb1079c9c8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnHG/Bewohner.lean"
       ]
     }
   ]

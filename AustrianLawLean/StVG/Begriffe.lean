@@ -47,13 +47,9 @@ Abgefragt: `ris.py judikatur "StVG §1"` (14 Treffer) und `"StVG §2"` (keine Tr
 
 ## Spannungen
 
-### Reihenfolge und Zusammenrechnung
-§ 1 Z 5 Satz 5 ordnet den Vollzug „nach der Reihenfolge des Einlangens“ der Vollzugsanordnungen; die Grenzfälle gleichen Einlangens und gleicher
-Rechtskraft regelt das Gesetz nicht (`stvgReihungGleichzeitigUndGleichRechtskraeftigNichtGeregelt`).
-
-### Frühere Fassung
-Bis 31. Oktober 2026 stand in § 1 Z 5 nichts über die Reihenfolge (die früheren vier Sätze enden bei den Bruchteilen); `reihung` sagt für solche Tage
-„keine Regel in § 1“, nicht, dass es keine Reihenfolge gab.
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* **Frühere Fassung.** Bis 31. Oktober 2026 stand in § 1 Z 5 nichts über die Reihenfolge (die früheren vier Sätze enden bei den Bruchteilen); `reihung` sagt für solche Tage „keine Regel in § 1“, nicht, dass es keine Reihenfolge gab.
+* **Reihenfolge und Zusammenrechnung.** § 1 Z 5 Satz 5 ordnet den Vollzug „nach der Reihenfolge des Einlangens“ der Vollzugsanordnungen; die Grenzfälle gleichen Einlangens und gleicher Rechtskraft regelt das Gesetz nicht (`stvgReihungGleichzeitigUndGleichRechtskraeftigNichtGeregelt`).
 
 ## Befunde
 

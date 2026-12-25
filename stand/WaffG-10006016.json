@@ -268,6 +268,20 @@
       "kurz": "WaffG",
       "gesetzesnummer": "10006016",
       "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40271917",
+      "hash": "sha256:028d4782be12b84c67ad71613361bc1f11ab9e4bf0761bdd24e4efa455ae71c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WaffG/Dokumente.lean"
+      ],
+      "notiz": "Abs 1"
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
       "nummer": "41a",
       "dokumentnummer": "NOR40271922",
       "hash": "sha256:63f37b3c604608f1cfbdef5f941ea54a8616019410bcc93caaca9468f048a09e",

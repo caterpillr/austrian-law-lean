@@ -124,8 +124,7 @@ SEITEN = [
     ("site/praxisfaelle.md", "praxisfaelle.html"),
     ("site/steuern.md", "steuern.html"),
     ("site/koerperschaften.md", "koerperschaften.html"),
-    ("site/pflichtexemplare.md", "pflichtexemplare.html"),
-    ("site/feiertage.md", "feiertage.html"),
+    ("site/uebersichten.md", "uebersichten.html"),
     ("site/richtlinien.md", "richtlinien.html"),
     ("site/pruefungen.md", "pruefungen.html"),
     ("site/ausprobieren.md", "ausprobieren.html"),
@@ -136,6 +135,27 @@ SEITEN = [
     ("site/ueber.md", "ueber.html"),
     ("site/impressum.md", "impressum.html"),
 ]
+# Übersichtsseiten (eine Alltagsfrage quer über Gesetze oder Länder): (Quelle, Ausgabe, Name im Menü, Satz). Einzige Quelle für
+# den Bau, das Untermenü „Übersichten“ und die Tabelle auf `uebersichten.html`; eine neue Seite braucht nur eine Zeile hier.
+UEBERSICHT_SEITEN = [
+    ("site/altersgrenzen.md", "altersgrenzen.html", "Altersgrenzen", "Was ab welchem Geburtstag gilt, von der Geburt bis zur Pension."),
+    ("site/feiertage.md", "feiertage.html", "Feiertage", "Welches Gesetz welchen Tag als Feiertag zählt, Bund und Länder."),
+    ("site/pflichtexemplare.md", "pflichtexemplare.html", "Pflichtexemplare", "Buch oder Zeitschrift herausgeben: wohin wie viele Stücke."),
+]
+SEITEN += [(quelle, ausgabe) for quelle, ausgabe, _, _ in UEBERSICHT_SEITEN]
+
+
+def uebersicht_untermenue() -> list[tuple]:
+    """Untermenü „Übersichten“: zuerst „Alle Übersichten“ mit Trennstrich, dann je Seite aus `UEBERSICHT_SEITEN`."""
+    return [("uebersichten.html", "Alle Übersichten", True)] + [(ausgabe, name) for _, ausgabe, name, _ in UEBERSICHT_SEITEN]
+
+
+def uebersichten_tabelle() -> str:
+    """Die Tabelle der Seite `uebersichten.html` (Markdown)."""
+    return "\n".join(["| Übersicht | Worum es geht |", "|---|---|"]
+                     + [f"| [{name}]({ausgabe}) | {satz} |" for _, ausgabe, name, satz in UEBERSICHT_SEITEN])
+
+
 # Das Menü: einzige Quelle für die Navigation jeder Seite und für die Übersicht auf der Startseite (`<!-- EINSTIEG -->`).
 # Gruppe: (Titel, Satz auf der Startseite, Einträge); Eintrag: (Ziel, Name im Menü, Beschreibung auf der Startseite[, Untermenü]).
 # Das Untermenü (dritte Ebene, optional) ist eine Liste von (Ziel, Name[, Trenner]); es klappt im Kopf seitlich auf und fehlt auf der
@@ -167,8 +187,7 @@ MENUE = [
         ("praxisfaelle.html", "Praxisfälle", "Entscheidungen von OGH, VwGH und VfGH, nachgerechnet und mit dem Spruch verglichen."),
         ("pruefungen.html", "Dokumente prüfen", "Mietvertrag, Arbeitsvertrag oder Vereinsstatuten gegen zwingendes Recht."),
         ("ausprobieren.html", "Selbst ausprobieren", "Einen Vertrag selbst prüfen lassen, Schritt für Schritt."),
-        ("pflichtexemplare.html", "Pflichtexemplare", "Buch oder Zeitschrift herausgeben: wohin wie viele Stücke."),
-        ("feiertage.html", "Feiertage", "Welches Gesetz welchen Tag als Feiertag zählt, Bund und Länder."),
+        ("uebersichten.html", "Übersichten", "Eine Frage quer über Gesetze oder Länder, als Tabelle.", uebersicht_untermenue()),
     ]),
     ("Erkenntnisse", "Was beim genauen Lesen der Gesetze sichtbar wird.", [
         ("befunde.html", "Befunde", "Stichtage, Rundungen und Grenzfälle, die beim Lesen untergehen."),
@@ -1515,7 +1534,8 @@ def api_links(body: str, basis: str, seite: str, eigenes_modul: str = "", import
 
 
 # Markdown-Tabellen, die sortier- und filterbar werden (`web/src/scripts/tabelle.ts`, AGENTS.md 3c): Kopfzeile → Filter je Spalte
-SORTIERBARE_MD_TABELLEN = {("Datei", "Bestimmungen", "Beispiele für Sätze"): ("text", "text", "text"),
+SORTIERBARE_MD_TABELLEN = {("Alter", "Was sich ändert", "Ab wann", "Gesetz und Modell"): ("zahl", "text", "wahl", "text"),
+                           ("Datei", "Bestimmungen", "Beispiele für Sätze"): ("text", "text", "text"),
                            ("Bereich", "Merkmal", "Offenes Recht", "dieses Projekt"): ("wahl", "text", "text", "text")}
 
 
@@ -1750,8 +1770,10 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "AbfallGemeinden": 4,
     "Feiertage": 2,  # AustrianLawLean/Fragen/Feiertage.lean
     "Opferfuersorge": 2,  # AustrianLawLean/Fragen/Opferfuersorge.lean
+    "AlterAbWann": 1,  # AustrianLawLean/Fragen/AlterAbWann.lean (Mitversicherung, Religion)
     "Zivildienst": 7,  # AustrianLawLean/Fragen/Zivildienst.lean (wie Wehrpflicht)
     "Aufzugsbetrieb": 2,  # AustrianLawLean/Fragen/Aufzugsbetrieb.lean (Landesrecht: Betrieb von Aufzügen)
     "FamilienbeihilfeAnspruch": 1,  # AustrianLawLean/Fragen/FamilienbeihilfeAnspruch.lean
@@ -1762,6 +1784,7 @@ FRAGEN_GRUPPE = {
     "SchischulVerband": 2,  # AustrianLawLean/Fragen/SchischulVerband.lean
     "SchischulenBetrieb": 2,  # AustrianLawLean/Fragen/SchischulenBetrieb.lean
     "Koerpermaterial": 1,  # AustrianLawLean/Fragen/Koerpermaterial.lean (wie Organspende)
+    "BlutEinrichtungen": 1,  # AustrianLawLean/Fragen/BlutEinrichtungen.lean (wie Koerpermaterial)
     "LandesVergaberechtsschutz": 5,  # AustrianLawLean/Fragen/LandesVergaberechtsschutz.lean (wie BVergG)
     "Vertragsbedienstete": 2,  # AustrianLawLean/Fragen/Vertragsbedienstete.lean (Landesrecht: Landes-Vertragsbedienstete)
     "Tierrecht": 6,  # AustrianLawLean/Fragen/Tierrecht.lean
@@ -1803,11 +1826,13 @@ FRAGEN_GRUPPE = {
     "ProstitutionVerfahren": 7,  # AustrianLawLean/Fragen/ProstitutionVerfahren.lean
     "Entschaedigungen": 1,  # AustrianLawLean/Fragen/Entschaedigungen.lean
     "Tanzschulen": 5,  # AustrianLawLean/Fragen/Tanzschulen.lean
+    "TanzschulenAusbau": 5,  # AustrianLawLean/Fragen/TanzschulenAusbau.lean
     "Musikschulen": 5,  # AustrianLawLean/Fragen/Musikschulen.lean
     "Feuerwehr": 6, "Jagdgesetze": 4, "Bienen": 4,
     "FeuerwehrLaender": 6, "FeuerwehrVertiefung": 6,  # AustrianLawLean/Fragen/FeuerwehrLaender.lean
     "GemeindeVertragsbedienstete": 2,  # AustrianLawLean/Fragen/GemeindeVertragsbedienstete.lean
     "GemeindeBediensteteBezug": 2,  # AustrianLawLean/Fragen/GemeindeBediensteteBezug.lean
+    "GemeindeBediensteteTirol": 2,  # AustrianLawLean/Fragen/GemeindeBediensteteTirol.lean
     "Todeserklaerung": 1,  # AustrianLawLean/Fragen/Todeserklaerung.lean
     "GemeindeSitzung": 7,  # AustrianLawLean/Fragen/GemeindeSitzung.lean (Landesrecht: Gemeindeorgane)
     "Verschollenheitsfristen": 1,  # AustrianLawLean/Fragen/Verschollenheitsfristen.lean
@@ -1848,10 +1873,12 @@ FRAGEN_GRUPPE = {
     "Buschenschank": 5,  # AustrianLawLean/Fragen/Buschenschank.lean
     "BuschenschankBetrieb": 5,  # AustrianLawLean/Fragen/BuschenschankBetrieb.lean
     "Landespolizeistrafrecht": 6,  # AustrianLawLean/Fragen/Landespolizeistrafrecht.lean
+    "PolizeistrafTatbestaende": 6,  # AustrianLawLean/Fragen/PolizeistrafTatbestaende.lean
     "Strassen": 3,  # AustrianLawLean/Fragen/Strassen.lean (Bauen neben Landesstraßen)
     "StrassenRest": 3,  # AustrianLawLean/Fragen/StrassenRest.lean (Bauen neben Landesstraßen, vier weitere Länder)
     "StrassenEnteignung": 3,  # AustrianLawLean/Fragen/StrassenEnteignung.lean (Enteignung für Landesstraßen)
     "Heime": 2,  # AustrianLawLean/Fragen/Heime.lean (Landes-Heimrecht: Anzeigen, Fristen, Anwendungsbereich)
+    "HeimeVertiefung": 2,  # AustrianLawLean/Fragen/HeimeVertiefung.lean (wie Heime)
     # Wiener Garagengesetz (Stellplätze, Ladepunkte, Aufstiegshilfe): wie Parken
     "Garagen": 6,
     "GaragenUmfang": 6,
@@ -2159,8 +2186,12 @@ def menue_pruefen() -> None:
     unter = [z for _, _, eintraege in MENUE for e in eintraege for z, *_ in (e[3] if len(e) > 3 else [])]
     for z in {z for z in unter if unter.count(z) > 1}:
         raise SystemExit(f"FEHLER: {z} steht mehrfach in einem Untermenü von MENUE (site/build.py)")
+    nur_unter = {ausgabe for _, ausgabe, _, _ in UEBERSICHT_SEITEN}  # stehen nur im Untermenü
+    for z in nur_unter:
+        if unter.count(z) != 1 or z in ziele:
+            raise SystemExit(f"FEHLER: {z} muss genau einmal im Untermenü „Übersichten“ von MENUE stehen (site/build.py)")
     for _, ausgabe, *_ in [*SEITEN, *LESER_SEITEN]:
-        if ausgabe != "index.html" and ziele.count(ausgabe) != 1:
+        if ausgabe != "index.html" and ausgabe not in nur_unter and ziele.count(ausgabe) != 1:
             raise SystemExit(f"FEHLER: {ausgabe} steht {ziele.count(ausgabe)}-mal in MENUE (site/build.py), erwartet: genau einmal")
 
 
@@ -3097,6 +3128,7 @@ def main() -> None:
             "AUSPROBIEREN_BEISPIELE": lambda: ausprobieren_tabelle(ausprobieren_liste),
             "UMFANG_KARTE": umfang_karte_block,
             "KATALOGE": kataloge_block,
+            "UEBERSICHTEN": uebersichten_tabelle,
             **{f"GRUNDRECHTE_{name}": block for name, block in grundrechte_bloecke.items()},
         }
         for name, erzeugen in platzhalter.items():  # nur erzeugen, wo der Platzhalter steht (jeder setzt Einschübe)
@@ -3145,10 +3177,12 @@ def main() -> None:
         einschuebe, EINSCHUEBE = EINSCHUEBE, None
         titel, teile = einschub_teile(text, einschuebe, ausgabe in MIT_INHALTSVERZEICHNIS, "", ausgabe)
         teile = [{"html": nach_md(x["html"])} if "html" in x else x for x in teile]
+        # Seiten, die nur im Untermenü stehen, gehören zur Hauptseite „Übersichten“
+        aktuell = "uebersichten.html" if any(ausgabe == u[1] for u in UEBERSICHT_SEITEN) else ausgabe
         if einschuebe:
-            eintragen(titel, ausgabe, teile=teile)
+            eintragen(titel, aktuell, pfad=ausgabe, teile=teile)
         else:
-            eintragen(titel, ausgabe, body=teile[0]["html"])
+            eintragen(titel, aktuell, pfad=ausgabe, body=teile[0]["html"])
 
     # Eigene Unterseiten (je Fall, Prüfung, Frage, Spannung …); Steuern und Grundrechte baut Astro aus eigenen Daten
     for sammlung, aktuell in ((faelle, "faelle.html"), (praxisfaelle, "praxisfaelle.html"),

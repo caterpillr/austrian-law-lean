@@ -91,6 +91,7 @@ Gelesen und ohne Beitrag: erhebliche Rechtsfrage und Einzelfall (RS0115637, RS01
 ## Spannungen
 
 ### offene-rechtsfrage: Neuerungen zum Kindeswohl im Revisionsrekursverfahren
+**Art:** Einschränkung
 
 § 66 Abs 2 lässt neue Tatsachen nur zur Stützung oder Bekämpfung der Gründe zu; nach OGH RS0122192 sind aktenkundige Entwicklungen im Obsorgeverfahren dennoch zu berücksichtigen. Das Modell gibt für solche Kindeswohlfälle ‚offen‘.
 

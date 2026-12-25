@@ -72,12 +72,12 @@ Abgefragt am 23. Dezember 2026: RIS Justiz unter den Normen § 109 (2 Rechtssät
 
 ## Spannungen
 
-### § 112 Abs 4 und der Hausarrest
-§ 112 Abs 4 schützt den Verkehr mit den Stellen der §§ 90b Abs 4 bis 6 vor jeder Beschränkung oder Entziehung der Rechte auf Briefverkehr, Telefonie und Besuch; § 114 Abs 2 entzieht während des Hausarrestes die in § 109 Z 3 genannten Rechte, ohne diese Ausnahme zu nennen. Ob der Schutz auch dort gilt, ist offen (`bleibtUnberuehrtImHausarrest`).
-
 **Formulierungsfragen ohne erkennbare Folge:**
 * § 112 Abs 2 Satz 3 nennt für den Besuch keine Wochen, sondern ‚bis zu dreimal in ununterbrochener Folge‘.
 * § 114 Abs 2 Satz 2 gilt für einfachen und strengen Hausarrest; bis 31. Oktober 2026 war das Aufrechterhalten nur beim einfachen möglich.
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* **§ 112 Abs 4 und der Hausarrest.** § 112 Abs 4 schützt den Verkehr mit den Stellen der §§ 90b Abs 4 bis 6 vor jeder Beschränkung oder Entziehung der Rechte auf Briefverkehr, Telefonie und Besuch; § 114 Abs 2 entzieht während des Hausarrestes die in § 109 Z 3 genannten Rechte, ohne diese Ausnahme zu nennen. Ob der Schutz auch dort gilt, ist offen (`bleibtUnberuehrtImHausarrest`).
 
 ## Befunde
 
