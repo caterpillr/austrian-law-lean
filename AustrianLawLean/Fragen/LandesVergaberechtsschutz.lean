@@ -133,8 +133,8 @@ theorem frage_bgld_fortfuehrung_nein :
   decide +kernel
 
 /-- **Frage:** In Vorarlberg wurde im Unterschwellenbereich rechtswidrig vergeben. Ordnet das Gesetz dafür eine Geldbuße an?
-**Antwort:** Offen. § 16 ordnet eine Geldbuße nur für den Oberschwellenbereich an; für den Unterschwellenbereich nennt er nichts. -/
-theorem frage_vbg_geldbusse_offen :
+**Antwort:** Nein. § 16 ordnet eine Geldbuße nur für den Oberschwellenbereich an; für den Unterschwellenbereich nennt er nichts. -/
+theorem frage_vbg_geldbusse_nein :
     AustrianLawLean.LandesVergabe.Rechtsfolgen.geldbusseVorarlberg ⟨2026, 1, 5⟩ false .nichtig false = none := by
   decide +kernel
 
@@ -165,8 +165,8 @@ theorem frage_stmk_spaet_geldbusse_offen :
 
 /-- **Frage:** Die Zuschlagsentscheidung kam in Kärnten am 16. März 2020 elektronisch. Welcher war der letzte Tag für den
 Nachprüfungsantrag?
-**Antwort:** Offen. Im März und April 2020 waren die Fristen durch die COVID-19-Gesetze unterbrochen oder nicht eingerechnet; das
-Modell rechnet dafür kein Datum. -/
+**Antwort:** Offen. Im März und April 2020 waren die Fristen durch die COVID-19-Gesetze unterbrochen oder nicht eingerechnet; ein
+genaues Datum lässt sich hier nicht angeben. -/
 theorem frage_covid_frist_offen :
     AustrianLawLean.KtnVergRSG.Nachpruefung.fristEnde ⟨2020, 3, 2⟩ ⟨2020, 3, 16⟩ false .elektronischOderBekanntmachung none none
       ⟨2020, 3, 20⟩ = none := by

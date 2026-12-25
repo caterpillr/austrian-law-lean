@@ -44,7 +44,8 @@ Verfahrens vor dem Verfassungsgerichtshof oder vor dem Verwaltungsgerichtshof is
 
 Wie in `LandesVergabe.Verfuegung`: `none` für Vergabeverfahren, die vor dem Inkrafttreten des Landesgesetzes eingeleitet wurden. Die
 Übergangsbestimmungen (Burgenland § 25 Abs 4, Vorarlberg § 25 Abs 11, Steiermark § 36, Kärnten § 33 Abs 2, Salzburg § 30 Abs 2)
-knüpfen auch für Feststellungsverfahren an die Einleitung des Vergabeverfahrens an. Die Vorarlberger §§ 10 und 19 stammen aus früheren
+knüpfen an die Einleitung des Vergabeverfahrens an (Kärnten und Salzburg nur für damals schon beim Landesverwaltungsgericht anhängige
+Verfahren und beendete Vergabeverfahren; das Modell gibt für früher eingeleitete Verfahren stets `none`). Die Vorarlberger §§ 10 und 19 stammen aus früheren
 Novellen (ältere Dokumentnummern) und gelten unverändert weiter.
 
 ## COVID-19
@@ -87,16 +88,18 @@ Die Entscheidungen zur Antragslegitimation und zum Prüfungsmaßstab sind nicht 
 * **Sechs Monate, sechs Wochen, 30 Tage (`vergaberecht_feststellung_fristen_verschieden`):** Am 1. April 2026 ist bei Kenntnis am
   2. März 2026 der Antrag in Kärnten, Salzburg und dem Burgenland noch rechtzeitig, in Vorarlberg (ab 2. April) und der Steiermark
   (ab 14. April) später nicht mehr.
-* **Weiterführung nach einem Jahr Kenntnis (`vergaberecht_fortfuehrung_hoechstrahmen`):** Erfährt der Antragsteller erst neun Monate
+* **Kenntnis erst neun Monate nach dem Zuschlag (`vergaberecht_fortfuehrung_hoechstrahmen`):** Erfährt der Antragsteller erst neun Monate
   nach dem Zuschlag davon, ist die Weiterführung in Kärnten, Salzburg und dem Burgenland ausgeschlossen, in der Steiermark und in
   Vorarlberg nach dem Wortlaut noch möglich.
 
 ## Nicht modelliert
 
 * Inhalt des Antrags, Parteien, das Ruhen bis zum Fortführungsantrag und die formlose Einstellung; die Verbindung mehrerer Verfahren.
-* Ob dem Antragsteller ein Schaden droht und ob die Rechtswidrigkeit im Nachprüfungsverfahren geltend gemacht werden konnte (Eingaben).
-* Die Feststellung der Fortführungspflicht (Abs 2, § 18 Abs 3 StVergRG) und die Fälle der §§ 23 Abs 3, 26 Abs 3 K-VergRG (unrichtig
-  angegebene Kontrollbehörde).
+* Das Interesse am Vertragsabschluss und der entstandene oder drohende Schaden: Sie sind vorausgesetzt und werden nicht geprüft. Ob die
+  Rechtswidrigkeit im Nachprüfungsverfahren geltend gemacht werden konnte, ist eine Eingabe.
+* Der Fristbeginn nach Abweisung eines Antrags auf Verfahrenshilfe.
+* Die Feststellung der Fortführungspflicht (Abs 2, § 18 Abs 3 StVergRG) und die Fristwahrung bei unrichtig angegebener Kontrollbehörde
+  (K § 26 Abs 3, S § 24 Abs 3, Bgld § 14 Abs 2, Stmk § 18 Abs 8).
 -/
 
 -- Modultabelle: §§ 13, 25 bis 27 K-VergRG 2018, §§ 9, 23 bis 25 S.VKG 2018, §§ 4a, 8, 10, 19 Vergabenachprüfungsgesetz, §§ 12 bis 14, 18b, 20 Bgld. VergRSG, §§ 18, 19, 23, 26 StVergRG 2018: Antragsfristen der Feststellungsanträge, Weiterführung, Unzulässigkeit, Entscheidungsfristen | `vergaberecht_feststellung_fristen_verschieden`, `vergaberecht_fortfuehrung_hoechstrahmen`
@@ -124,7 +127,8 @@ def antragsfristEnde (l : Land) (eingeleitet kenntnis : Datum) : Option Fristend
 
 /-- Verfahrenshilfe (K § 13, S § 9, Vbg § 4a, Bgld § 18b, Stmk § 26): Wurde sie innerhalb der Antragsfrist beantragt, beginnt die
 Frist für den Feststellungsantrag mit der Zustellung des Beschlusses über die Bestellung der Vertretung samt Unterlagen
-(`zustellung`). Für einen später gestellten Antrag auf Verfahrenshilfe gibt es kein Ergebnis. -/
+(`zustellung`). Für einen später gestellten Antrag auf Verfahrenshilfe gibt es kein Ergebnis. Die Abweisung der Verfahrenshilfe ist
+nicht modelliert. -/
 def antragsfristEndeNachVerfahrenshilfe (l : Land) (eingeleitet kenntnis vhAntrag zustellung : Datum) : Option Fristende.Ende :=
   if !ab2000 vhAntrag then none else
   (antragsfristEnde l eingeleitet kenntnis).bind fun e =>
@@ -134,7 +138,7 @@ def antragsfristEndeNachVerfahrenshilfe (l : Land) (eingeleitet kenntnis vhAntra
 
 /-- Ein Feststellungsantrag nach Abs 1 (ohne Verfahrenshilfe, sonst `antragsfristEndeNachVerfahrenshilfe`): fristgerecht und nicht deshalb unzulässig, weil der Verstoß im Nachprüfungsverfahren geltend
 gemacht werden konnte (K § 26 Abs 4, S § 24 Abs 4, Bgld § 14 Abs 3, Stmk § 18 Abs 6, Vbg § 10 Abs 2 lit b). `verbessernVersaeumt`: Trotz
-Aufforderung nicht ordnungsgemäß vergebührt (Abs 5 bzw. 4, 7, Vbg lit c). `Wertung` für die Rechtsfrage, ob er geltend zu machen war. -/
+Aufforderung nicht ordnungsgemäß vergebührt (Abs 5 bzw. 4, 7, Vbg lit c). `Wertung` für die Rechtsfrage, ob er geltend zu machen war. Interesse am Vertragsabschluss und Schaden sind vorausgesetzt. -/
 def antragZulaessig (l : Land) (eingeleitet kenntnis antragstag : Datum) (imNachpruefungsverfahrenGeltendZuMachen : Wertung)
     (verbessernVersaeumt : Bool) : Option Wertung :=
   if !ab2000 antragstag then none else
@@ -171,6 +175,7 @@ def fortfuehrungEnde (l : Land) (eingeleitet kenntnis zuschlag : Datum) (gericht
 dem Einlangen getroffen? Vorarlberg nennt keine (`none`). -/
 def entscheidungInnerhalb (l : Land) (eingeleitet einlangen entscheidung : Datum) : Option Wertung :=
   if l = .vorarlberg then none else
+  if !ab2000 einlangen || !ab2000 entscheidung then none else
   covidFrei einlangen 70 <| abInkraft l.inkraft eingeleitet
     (match l with
      | .salzburg | .burgenland => innerhalbTage einlangen entscheidung 42

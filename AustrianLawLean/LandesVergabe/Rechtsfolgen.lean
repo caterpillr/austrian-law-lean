@@ -65,6 +65,8 @@ Wie in `LandesVergabe.Verfuegung`: `none` für Vergabeverfahren, die vor dem Ink
 * **Abs 7, Zeitschranke:** Ob sich die 30-Tage-Frist nur an Bieter mit Mitteilung bzw. Nicht-Bieter mit Bekanntgabe richtet, folgt aus
   dem Einschub; fehlt die Mitteilung oder Bekanntgabe, gilt die Sechsmonatsfrist. „Ab dem auf die Zuschlagserteilung folgenden Tag“
   lässt den ersten und den zweiten Tag als Anfang zu: Das Ende ist eine Spanne.
+* **Vorarlberg ohne Antrag auf Unwirksamerklärung:** § 4 Abs 4 lässt ihn im Feststellungsantrag zu, § 14 Abs 1 nennt ihn nicht. Ohne
+  Antrag (`unwirksamkeitBeantragt`) ist die Unwirksamkeit `offen`.
 * **Geldbuße ohne Offenkundigkeit:** Bleibt der Vertrag im Unterschwellenbereich, weil Abs 3 nicht greift, ist offen, ob das ein
   Absehen im Sinn der Geldbußen-Bestimmung ist (`nichtOffenkundig`).
 * **Steiermark, verspäteter Antrag:** Abs 2 bis 6 gelten dann nicht; anders als K § 28 Abs 9 Satz 2 (Sbg § 26 Abs 9, Bgld § 16 Abs 9)
@@ -216,10 +218,14 @@ structure VertragsfallVbg where
   nichtRueckstellbar : Wertung
   /-- Hat der Auftraggeber die Aufhebung beantragt, und überwiegt sein Interesse (§ 15 Abs 2)? -/
   aufhebungUeberwiegt : Wertung
+  /-- Hat der Antragsteller im Feststellungsantrag beantragt, den Vertrag für unwirksam zu erklären (§ 4 Abs 4; nach sechs Monaten
+  nicht mehr möglich, § 8 Abs 3)? -/
+  unwirksamkeitBeantragt : Bool
   deriving DecidableEq, Repr
 
 /-- Vbg §§ 14 und 15: Unwirksamerklärung von Anfang an, sonst Aufhebung. § 14 Abs 2 lit a und b und Abs 3 hindern die Unwirksamkeit und
-nach § 15 Abs 3 auch die Aufhebung; § 15 Abs 2 geht Abs 1 vor. -/
+nach § 15 Abs 3 auch die Aufhebung; § 15 Abs 2 geht Abs 1 vor. Ohne Antrag nach § 4 Abs 4 ist offen, ob unwirksam zu erklären ist
+(§ 14 Abs 1 nennt den Antrag nicht). -/
 def vertragsfolgeVorarlberg (eingeleitet : Datum) (f : VertragsfallVbg) : Option Vertragsfolge :=
   abInkraft Land.vorarlberg.inkraft eingeleitet
     (let hindert : Wertung :=
@@ -235,7 +241,7 @@ def vertragsfolgeVorarlberg (eingeleitet : Datum) (f : VertragsfallVbg) : Option
        | .nein =>
          match f.nichtRueckstellbar with
          | .ja => .teilweise
-         | .nein => .nichtig
+         | .nein => if f.unwirksamkeitBeantragt then .nichtig else .offen
          | .offen => .offen)
 
 /-- K § 28 Abs 7, S § 26 Abs 7, Bgld § 16 Abs 7, Stmk § 19 Abs 2: Wurde der Antrag nach Abs 1 Z 2 bis 4 früh genug eingebracht, dass die
@@ -306,9 +312,10 @@ def geldbusseBasis (l : Land) (gesamt nichtAufgehoben : Nat) : Nat × Nat :=
   | .vorarlberg => (gesamt, gesamt)
 
 /-- Ob eine Geldbuße von `betrag` Cent die Höchstgrenze nicht übersteigt (ganzzahlig verglichen). Ob sie im Einzelfall richtig bemessen
-ist, sagt das nicht. -/
+ist, sagt das nicht. In Vorarlberg gibt es im Unterschwellenbereich keine Geldbuße (§ 16 Abs 1, `none`). -/
 def geldbusseUnterHoechstgrenze (l : Land) (eingeleitet : Datum) (oberschwelle : Bool) (gesamt nichtAufgehoben betrag : Nat) :
     Option Wertung :=
+  if l = .vorarlberg && !oberschwelle then none else
   abInkraft l.inkraft eingeleitet
     (let satz := geldbusseSatz l oberschwelle
      let basis := geldbusseBasis l gesamt nichtAufgehoben
@@ -434,11 +441,15 @@ theorem vergaberecht_geldbusse_basis :
 theorem vergaberecht_vorarlberg_geldbusse_unterschwelle (f : Vertragsfolge) (z : Bool) :
     geldbusseVorarlberg ⟨2026, 1, 5⟩ false f z = none := rfl
 
+/-- Dort gibt es auch keine Höchstgrenze, die ein Betrag einhalten könnte. -/
+example : geldbusseUnterHoechstgrenze .vorarlberg ⟨2026, 1, 5⟩ false 100000000 100000000 10000000 = none := by decide +kernel
+
 /-- Vorarlberg: zwingende Gründe halten den Vertrag (mit Geldbuße); die beantragte und überwiegende Aufhebung führt zur Aufhebung ab
 Zeitpunkt, sonst bei nicht rückstellbarer Leistung zur teilweisen, sonst zur Unwirksamkeit. -/
 theorem vergaberecht_vorarlberg_vertrag :
-    let f : VertragsfallVbg := ⟨true, .nein, .nein, .nein, .nein, .nein, .nein⟩
+    let f : VertragsfallVbg := ⟨true, .nein, .nein, .nein, .nein, .nein, .nein, true⟩
     vertragsfolgeVorarlberg ⟨2026, 1, 5⟩ f = some .nichtig ∧
+    vertragsfolgeVorarlberg ⟨2026, 1, 5⟩ { f with unwirksamkeitBeantragt := false } = some .offen ∧
     vertragsfolgeVorarlberg ⟨2026, 1, 5⟩ { f with zwingendeGruende := .ja } = some .aufrecht ∧
     vertragsfolgeVorarlberg ⟨2026, 1, 5⟩ { f with keineEchteChance := .ja } = some .aufrecht ∧
     vertragsfolgeVorarlberg ⟨2026, 1, 5⟩ { f with aufhebungUeberwiegt := .ja } = some .abZeitpunkt ∧

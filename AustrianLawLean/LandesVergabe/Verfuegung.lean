@@ -106,8 +106,10 @@ Verfügungen nach diesen Gesetzen im Treffer. Die Regeln sind nach dem Wortlaut 
   Vollstreckung.
 * Ob die Antragsvoraussetzungen offensichtlich fehlen und ob die Nachteile überwiegen (Eingaben als `Wertung`) und welche Maßnahme
   „die gelindeste“ ist.
-* Unterbleiben des Nachprüfungsantrags und Zurückziehung nach Fristablauf führen zur formlosen Einstellung; das Modell rechnet nur,
-  ob die Verfügung noch wirkt.
+* Die formlose Einstellung des Verfahrens, wenn kein Nachprüfungsantrag folgt oder er nach Fristablauf zurückgezogen wird; dass die
+  Verfügung dann außer Kraft tritt, ist eine Eingabe von `verfuegungWirkt`.
+* Die Nichtigkeit oder Unwirksamkeit eines Zuschlags, Abschlusses oder Widerrufs, der gegen eine erlassene Verfügung verstößt
+  (K § 23 Abs 2, S § 21 Abs 2, Bgld § 11 Abs 2, Stmk § 16 Abs 5).
 -/
 
 -- Modultabelle: §§ 21 bis 24 K-VergRG 2018, §§ 19 bis 22 S.VKG 2018, §§ 20 bis 22 Vergabenachprüfungsgesetz, §§ 8 bis 11, 20, 21 Bgld. VergRSG, §§ 12 bis 17, 32 StVergRG 2018: einstweilige Verfügung, aufschiebende Wirkung, Abwägung, Entscheidungsfrist, Ende, Mutwillensstrafen | `vergaberecht_rahmenvereinbarung_salzburg`, `vergaberecht_sperre_nur_beantragtes`, `vergaberecht_mutwillen_konzession_kaernten`
@@ -283,13 +285,22 @@ def innerhalbWerktage (einlangen absendung : Datum) (tage : Nat) : Wertung :=
   let n := absendung.toTag - einlangen.toTag
   let ohneSa := decide (werktageNach false einlangen.toTag n ≤ tage)
   let mitSa := decide (werktageNach true einlangen.toTag n ≤ tage)
-  if ohneSa && mitSa then .ja else if !ohneSa && !mitSa then .nein else .offen
+  -- § 33 Abs 2 AVG: Fällt der letzte Werktag auf den Karfreitag, den 24. Dezember oder (Lesart mit Samstag) auf einen Samstag, kann
+  -- das Ende weiterrücken; bis dahin ist es `offen`.
+  let verschoben (samstag : Bool) : Bool :=
+    match (List.range (n + 1)).find? (fun m => werktageNach samstag einlangen.toTag m == tage) with
+    | some m => decide (absendung.toTag ≤ (Fristende.fristendeAvg33 (Datum.ofTag (einlangen.toTag + m))).toTag)
+    | none => false
+  if ohneSa && mitSa then .ja
+  else if !ohneSa && !mitSa then (if verschoben false || verschoben true then .offen else .nein)
+  else .offen
 
 /-- K § 24 Abs 2, S § 22 Abs 3, Bgld § 20 Abs 2, Stmk § 17, Vbg § 21 Abs 1: Ist die Frist für die Entscheidung über den Antrag gewahrt?
 `absendung` ist der Tag, an dem die Erledigung an alle Parteien abgesendet wurde; `verbesserung`, dass der Antrag zur Verbesserung
 zurückgestellt werden musste (15 statt zehn Tage). In Vorarlberg zehn Werktage, eine Verlängerung bei Verbesserung nennt das Gesetz dort
 nicht. -/
 def entscheidungGewahrt (l : Land) (eingeleitet einlangen absendung : Datum) (verbesserung : Bool) : Option Wertung :=
+  if !ab2000 einlangen || !ab2000 absendung then none else
   covidFrei einlangen 25 <| abInkraft l.inkraft eingeleitet
     (match l with
      | .vorarlberg => innerhalbWerktage einlangen absendung 10
@@ -297,8 +308,11 @@ def entscheidungGewahrt (l : Land) (eingeleitet einlangen absendung : Datum) (ve
 
 /-- K § 23 Abs 4, S § 21 Abs 4, Bgld § 11 Abs 4, Stmk § 16 Abs 3, Vbg § 20 Abs 6: Wirkt eine erlassene Verfügung am Tag `tag` noch?
 `bisZeit` ist der letzte Tag der bestimmten Zeit, `npEntschieden` der Tag der Entscheidung über den Antrag auf Nichtigerklärung (`none`:
-noch keine). Die Entscheidung beendet die Verfügung spätestens; an ihrem Tag ist es offen. -/
-def verfuegungWirkt (l : Land) (eingeleitet bisZeit : Datum) (npEntschieden : Option Datum) (tag : Datum) : Option Wertung :=
+noch keine). Die Entscheidung beendet die Verfügung spätestens; an ihrem Tag ist es offen. `npEntfallen` (K § 22 Abs 4, S § 20 Abs 4,
+Bgld § 8 Abs 4, Stmk § 12 Abs 4, Vbg § 20 Abs 2): Ist die Verfügung außer Kraft getreten, weil bis zum Ende der Nachprüfungsfrist kein
+Antrag auf Nichtigerklärung gestellt oder ein gestellter danach zurückgezogen wurde? -/
+def verfuegungWirkt (l : Land) (eingeleitet bisZeit : Datum) (npEntschieden : Option Datum) (npEntfallen : Wertung)
+    (tag : Datum) : Option Wertung :=
   abInkraft l.inkraft eingeleitet
     (let zeit : Wertung :=
        if Datum.le tag bisZeit then .ja
@@ -309,7 +323,7 @@ def verfuegungWirkt (l : Land) (eingeleitet bisZeit : Datum) (npEntschieden : Op
        match npEntschieden with
        | none => .ja
        | some e => if Datum.lt tag e then .ja else if tag = e then .offen else .nein
-     zeit.und np)
+     (zeit.und np).und npEntfallen.nicht)
 
 /-- Das Verfahren, für das eine Mutwillensstrafe bemessen wird. -/
 inductive Verfahren where
@@ -372,7 +386,7 @@ theorem vergaberecht_sperre_nur_beantragtes :
   intro l h
   cases l <;> first | exact absurd rfl h | decide +kernel
 
-/-- Ohne Antrag auf eine der vier Untersagungen oder ohne Zugang der Verständigung gibt es für keine Handlung eine Sperre. -/
+/-- Ohne Zugang der Verständigung gibt es für keine Handlung eine Sperre. -/
 theorem vergaberecht_ohne_zugang_keine_sperre (l : Land) (begehrt : List Handlung) (e : Option Datum) (h : Handlung) (tag : Datum) (w : Wertung)
     (hi : abInkraft l.inkraft ⟨2026, 1, 5⟩ () = some ()) :
     verstossFolge l ⟨2026, 1, 5⟩ begehrt none e h tag w = some .nichtErfasst := by
@@ -432,6 +446,14 @@ theorem vergaberecht_vorarlberg_werktage :
     entscheidungGewahrt .vorarlberg ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ false = some .nein := by
   decide +kernel
 
+/-- Fällt der zehnte Werktag auf den Karfreitag (3. April 2026), ist die Absendung am Dienstag nach Ostern nicht schon verspätet; und
+Tage vor 2000 geben kein Ergebnis. -/
+example :
+    entscheidungGewahrt .vorarlberg ⟨2026, 1, 5⟩ ⟨2026, 3, 20⟩ ⟨2026, 4, 7⟩ false = some .offen ∧
+    entscheidungGewahrt .vorarlberg ⟨2026, 1, 5⟩ ⟨2026, 3, 20⟩ ⟨2026, 4, 8⟩ false = some .nein ∧
+    entscheidungGewahrt .kaernten ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨1999, 12, 31⟩ false = none := by
+  decide +kernel
+
 /-- Die aufschiebende Wirkung: vor dem Zugang keine, am Tag des Zugangs und der Entscheidung offen, dazwischen ja, danach keine. -/
 theorem vergaberecht_wirkung_grenzen :
     waehrendWirkung (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 10⟩) ⟨2026, 3, 1⟩ = .nein ∧
@@ -451,11 +473,13 @@ theorem vergaberecht_abwaegung_feststehend (w : Wertung) :
 /-- Nach Ablauf der bestimmten Zeit wirkt die Verfügung in Vorarlberg nur noch `offen`, in Salzburg nicht mehr; mit der Entscheidung
 über die Nichtigerklärung endet sie überall. -/
 theorem vergaberecht_ende_verfuegung :
-    verfuegungWirkt .salzburg ⟨2026, 1, 5⟩ ⟨2026, 3, 31⟩ none ⟨2026, 4, 1⟩ = some .nein ∧
-    verfuegungWirkt .vorarlberg ⟨2026, 1, 5⟩ ⟨2026, 3, 31⟩ none ⟨2026, 4, 1⟩ = some .offen ∧
-    verfuegungWirkt .salzburg ⟨2026, 1, 5⟩ ⟨2026, 3, 31⟩ (some ⟨2026, 3, 20⟩) ⟨2026, 3, 19⟩ = some .ja ∧
-    verfuegungWirkt .salzburg ⟨2026, 1, 5⟩ ⟨2026, 3, 31⟩ (some ⟨2026, 3, 20⟩) ⟨2026, 3, 20⟩ = some .offen ∧
-    verfuegungWirkt .vorarlberg ⟨2026, 1, 5⟩ ⟨2026, 3, 31⟩ (some ⟨2026, 3, 20⟩) ⟨2026, 3, 21⟩ = some .nein := by
+    verfuegungWirkt .salzburg ⟨2026, 1, 5⟩ ⟨2026, 3, 31⟩ none .nein ⟨2026, 4, 1⟩ = some .nein ∧
+    verfuegungWirkt .vorarlberg ⟨2026, 1, 5⟩ ⟨2026, 3, 31⟩ none .nein ⟨2026, 4, 1⟩ = some .offen ∧
+    verfuegungWirkt .salzburg ⟨2026, 1, 5⟩ ⟨2026, 3, 31⟩ (some ⟨2026, 3, 20⟩) .nein ⟨2026, 3, 19⟩ = some .ja ∧
+    verfuegungWirkt .salzburg ⟨2026, 1, 5⟩ ⟨2026, 3, 31⟩ (some ⟨2026, 3, 20⟩) .nein ⟨2026, 3, 20⟩ = some .offen ∧
+    verfuegungWirkt .vorarlberg ⟨2026, 1, 5⟩ ⟨2026, 3, 31⟩ (some ⟨2026, 3, 20⟩) .nein ⟨2026, 3, 21⟩ = some .nein ∧
+    verfuegungWirkt .salzburg ⟨2026, 1, 5⟩ ⟨2026, 3, 31⟩ none .ja ⟨2026, 3, 19⟩ = some .nein ∧
+    verfuegungWirkt .salzburg ⟨2026, 1, 5⟩ ⟨2026, 3, 31⟩ none .offen ⟨2026, 3, 19⟩ = some .offen := by
   decide +kernel
 
 /-- Vor dem Nachprüfungsantrag nur innerhalb der Nachprüfungsfrist; in Vorarlberg nur bei bekämpfbarer Rechtswidrigkeit. -/

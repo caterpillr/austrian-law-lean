@@ -154,7 +154,7 @@ ist offen, ob der zurückgerechnete Tag gehemmt wird (siehe Kopf). `bekanntmachu
 Ergebnis für ein früher eingeleitetes Verfahren, eine Bekanntmachung vor 2018 oder ein Ende der Angebotsfrist nicht nach ihr. -/
 def ausschreibungEnde (eingeleitet bekanntmachung angebotsfristEnde : Datum) (direktMitBek elektronisch : Bool) (w : Zustellweg)
     (eigenesVorverfahren : Bool) (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
-  covidFrei bekanntmachung (angebotsfristEnde.toTag - bekanntmachung.toTag) <|
+  covidFrei bekanntmachung (max 15 (angebotsfristEnde.toTag - bekanntmachung.toTag)) <|
     if bekanntmachung.jahr < inkraft.jahr || Datum.le angebotsfristEnde bekanntmachung then none else
     let ohne := ausschreibungsEnde bekanntmachung angebotsfristEnde direktMitBek elektronisch w
     abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag

@@ -134,7 +134,7 @@ Verfahren `ohneBekanntmachung` (lit c) ist darüber hinaus bis zur Zuschlagserte
 zwischen beiden Tagen. -/
 def ausschreibungEnde (eingeleitet bekanntmachung angebotsfristEnde : Datum) (art : Mitteilungsart) (ohneBekanntmachung : Bool)
     (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
-  covidFrei bekanntmachung (angebotsfristEnde.toTag - bekanntmachung.toTag) <|
+  covidFrei bekanntmachung (max 15 (angebotsfristEnde.toTag - bekanntmachung.toTag)) <|
     if bekanntmachung.jahr < inkraft.jahr || angebotsfristEnde.toTag - bekanntmachung.toTag < 7 then none else
     let siebter := Fristende.Ende.aus
       (Fristende.vorangehenderTagAvg (Fristende.argKalender .offen) (angebotsfristEnde.toTag - 7))
