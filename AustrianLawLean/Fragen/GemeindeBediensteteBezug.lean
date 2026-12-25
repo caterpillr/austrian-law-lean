@@ -86,7 +86,7 @@ Geburt. Hat sie Anspruch auf Abfertigung?
     (§ 120 Abs 4). Die Kündigung liegt innerhalb der sechs Monate nach der Geburt (§ 120 Abs 3 Z 2). -/
 theorem frage_sbg_abfertigung_nach_geburt :
     innerhalbSechsMonate ⟨2027, 1, 10⟩ ⟨2027, 4, 10⟩ = .ja ∧
-    abfertigungDemGrunde ⟨2027, 5, 31⟩ ⟨1998, 4, 1⟩ .kuendigungDienstnehmer .ja false = some .ja := by
+    abfertigungDemGrunde ⟨2027, 9, 30⟩ ⟨1998, 4, 1⟩ .kuendigungDienstnehmer .ja false = some .ja := by
   decide +kernel
 
 open AustrianLawLean.SbgGVBG.Ende in
@@ -95,8 +95,8 @@ open AustrianLawLean.SbgGVBG.Ende in
     Mitarbeitervorsorge (§ 120a). Anders, wenn das Dienstverhältnis unmittelbar an ein vor 2003 begonnenes
     Ausbildungsverhältnis zur Gemeinde angeschlossen hat (§ 120 Abs 1a). -/
 theorem frage_sbg_abfertigung_ab_2003 :
-    abfertigungDemGrunde ⟨2027, 5, 31⟩ ⟨2005, 4, 1⟩ .kuendigungDienstnehmer .ja false = none ∧
-    abfertigungDemGrunde ⟨2027, 5, 31⟩ ⟨2005, 4, 1⟩ .kuendigungDienstnehmer .ja true = some .ja := by decide
+    abfertigungDemGrunde ⟨2027, 9, 30⟩ ⟨2005, 4, 1⟩ .kuendigungDienstnehmer .ja false = none ∧
+    abfertigungDemGrunde ⟨2027, 9, 30⟩ ⟨2005, 4, 1⟩ .kuendigungDienstnehmer .ja true = some .ja := by decide
 
 open AustrianLawLean.StmkGVBG.Ende in
 /-- **Frage:** Eine steirische Gemeinde kündigt nach zwölf Jahren. Sind das vier Monatsentgelte Abfertigung, wenn kein

@@ -49,6 +49,9 @@ RIS die Ersterlassung 1962.
   Tag des Zugangs plus der Frist liegt (§ 902 Abs 2 ABGB analog). Eine Verschiebung wegen Wochenende findet nicht statt: Das
   Ende des Dienstverhältnisses ist keine Handlung.
 * **Jahreslänge:** Der Anteil des Kalenderjahres wird nach Tagen gerechnet (Tage der Dienstzeit durch 365 oder 366).
+* **Kein Stichtag für die Abfertigung:** § 38 gilt nach seinem Wortlaut auch für Dienstverhältnisse, die ab 2003 begonnen haben
+  (anders § 120 Gem-VBG in Salzburg); § 1 Abs 2 Z 1 BMSVG nimmt Arbeitsverhältnisse zu Gemeinden von der betrieblichen
+  Vorsorge aus.
 * **Abfertigung unter drei Jahren:** Abs 4 bestimmt keine Höhe; das Modell gibt `none` und nicht null.
 * **Zwei Jahre (§ 38 Abs 3 Z 1):** Die Kündigung ist eine Erklärung innerhalb einer Frist; ihr Ende an einem freien Tag rückt
   auf den nächsten Werktag (`Grundlagen.Fristende`, `Regel.zivilrecht`).

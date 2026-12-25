@@ -35,7 +35,7 @@ ab der Dienstklasse V (Entlohnungsgruppe d ab Erfahrungsstufe 6 der Dienstklasse
 
 **§ 130 Abs 9 Gem-VBG** (LSB40031494, letzter Satz): Für Dienstverhältnisse, die vor dem 1. Jänner 2016 begonnen haben, bleibt § 38 Abs 2
 in der früheren Fassung mit der Maßgabe anwendbar, dass 36 Werktage spätestens ab dem Jahr mit dem
-43. Geburtstag (bis 30. Juni) gebühren. Die bisherige Fassung (LSB40016139, Fassung vom 1. Juni 2015): „36 Werktage bei einem
+43. Geburtstag (bis 30. Juni) gebühren. Die bisherige Fassung (LSB40016139, in Kraft vom 1. Juni 2014 bis 31. Dezember 2015): „36 Werktage bei einem
 Dienstalter von 25 Jahren“, erstmals in dem Jahr, in dem dieses bis zum 30. September vollendet wird.
 
 ## Geltungsbeginn
@@ -51,9 +51,11 @@ das Jahresausmaß gibt es ab dem Urlaubsjahr 2016.
 * **Mehrere Verschiebungen (§ 43 Abs 1 bis 3):** Trifft mehr als ein Grund zu, gilt der späteste Tag.
 * **§ 129 Abs 5:** Ab 43 gelten 36 Werktage (§ 130 Abs 9). Wie die 32 Werktage zu den 36 nach 25 Jahren Dienstalter vor dem
   43. Lebensjahr stehen, sagt der Text nicht; das Modell gibt dort `none`.
+* **43. Lebensjahr (§ 38 Abs 2):** Vollendet mit Ablauf des Tages vor dem 43. Geburtstag; wer am 1. Juli geboren ist, hat es
+  also „bis spätestens 30. Juni“ vollendet.
 * **Dienstalter:** Vollendet sind 25 Jahre mit Ablauf des Vortags des 25. Jahrestags des Beginns der für die Vorrückung
   maßgebenden Zeit.
-* **§ 43 Abs 5 und früher verfallener Urlaub:** Liegt der Verfallstag vor dem 16. Juli 2026, gab es Abs 5 noch nicht; ob der
+* **§ 43 Abs 5 und früher verfallener Urlaub:** Die Abs 1 bis 3 lauteten in der Fassung davor gleich. Liegt der Verfallstag vor dem 16. Juli 2026, gab es Abs 5 noch nicht; ob der
   Urlaub ohne Hinwirken dennoch besteht (Unionsrecht), gibt das Modell als `offen` aus.
 
 ## Rechtsprechung
