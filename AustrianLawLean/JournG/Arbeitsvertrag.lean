@@ -135,7 +135,8 @@ theorem zeitpunkt_faelle :
 
     @key 10008068/p12/abs1
 
-    @nicht-modelliert 10008068/p12/abs4: Bindung des Gerichts an den Schiedsspruch, Verfahrensrecht ohne eigene Prüfung. -/
+    @nicht-modelliert 10008068/p12/abs4: Bindung des Gerichts an den Schiedsspruch, Verfahrensrecht ohne eigene Prüfung.
+    @nicht-modelliert 10008068/p12/abs3/satz1: Allgemeiner Verweis auf das schiedsrichterliche Verfahren der ZPO; die Verfahrensregeln stehen dort. -/
 def besetzungRichtig (redakteur unternehmung obmaenner : Nat) : Bool :=
   redakteur == 2 && unternehmung == 2 && obmaenner == 1
 

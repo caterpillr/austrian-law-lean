@@ -452,7 +452,7 @@ example : beschlossen ⟨2027, 1, 4⟩ true true false 3 0 = some false :=
   nicht_alle_anwesend_kein_beschluss _ _ _ _ _ _ (by decide) (by decide +kernel)
 
 /-- Grenztag des Geltungsbeginns: am 31. März 2014 nichts geregelt. -/
-theorem vor_geltungsbeginn_keine_antwort :
+theorem ktn_verfahren_vor_geltungsbeginn_keine_antwort :
     anzeigepflichtig ⟨2014, 3, 31⟩ .anstrich true = none ∧ erstrecken ⟨2014, 3, 31⟩ ⟨2014, 4, 30⟩ 12 .nein .nein .nein = none ∧
     verfallen ⟨2014, 3, 31⟩ true none ⟨2014, 6, 1⟩ = none ∧
     wiederherstellungspflichtig ⟨2014, 3, 31⟩ .abweichung .ja = none ∧

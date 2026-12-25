@@ -28,7 +28,7 @@ theorem frage_nachwirkung : wirktNach ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ musterNa
 open JournG.Gesamtvertraege in
 /-- **Frage:** Der Gesamtvertrag schließt Sondervereinbarungen aus. Darf ich trotzdem ein höheres Honorar einzeln vereinbaren?
     **Antwort:** Nein, der Ausschluss geht der Günstigkeit vor (§ 17 Abs 3 Satz 2). -/
-theorem frage_ausschluss : sondervereinbarungZulaessigNach17 true .nein .ja .nein = .nein := by decide
+theorem frage_journg_ausschluss : sondervereinbarungZulaessigNach17 true .nein .ja .nein = .nein := by decide
 
 open JournG.Arbeitsvertrag in
 /-- **Frage:** Ich habe am ersten Arbeitstag als Redakteurin oder Redakteur nur mündlich erfahren, was in meinem Vertrag steht.

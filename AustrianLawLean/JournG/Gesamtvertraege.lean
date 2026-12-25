@@ -124,7 +124,7 @@ theorem abschluss_faelle :
 def gesetzlicheVertretungBefugt (mitgliedDerVereinigung vertragGilt imGeltungsbereich : Bool) : Bool :=
   !(mitgliedDerVereinigung && vertragGilt && imGeltungsbereich)
 
-theorem vertretung_faelle :
+theorem gesamtvertrag_vertretung_faelle :
     gesetzlicheVertretungBefugt true true true = false ∧ gesetzlicheVertretungBefugt false true true = true ∧
     gesetzlicheVertretungBefugt true false true = true ∧ gesetzlicheVertretungBefugt true true false = true := by decide
 
@@ -260,6 +260,17 @@ theorem kundmachung_woche :
     erloeschensKundmachungRechtzeitig .offen ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = some .ja ∧
     erloeschensKundmachungRechtzeitig .offen ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = some .nein ∧
     erloeschensKundmachungRechtzeitig .offen ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = none := by decide +kernel
+
+/-- § 22 Abs 5 Satz 2: Der Anteil jeder Vertragspartei an den Kosten der Kundmachung in Cent, „zu gleichen Teilen“.
+    `none` ohne Vertragspartei.
+
+    @key 10008068/p22/abs5/satz2 -/
+def kundmachungskostenAnteil (kostenCent : Int) (parteien : Nat) : Option Rat :=
+  if parteien = 0 then none else some ((kostenCent : Rat) / (parteien : Rat))
+
+theorem kundmachungskosten_faelle :
+    kundmachungskostenAnteil 10000 2 = some 5000 ∧ kundmachungskostenAnteil 101 2 = some (101 / 2) ∧
+    kundmachungskostenAnteil 10000 0 = none := by decide +kernel
 
 /-- Endet die Woche am Samstag, ist der Montag noch rechtzeitig (6. März 2027 ist ein Samstag). -/
 theorem kundmachung_samstag :

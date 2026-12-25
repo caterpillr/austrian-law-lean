@@ -366,7 +366,7 @@ example : let t : Datum := ⟨2027, 1, 4⟩
     instandsetzungsauftrag t false false false .nein = some .nein := by decide +kernel
 
 /-- Grenztag des Geltungsbeginns: am 6. Juli 2026 nichts geregelt. -/
-theorem vor_geltungsbeginn_keine_antwort :
+theorem tir_verfahren_vor_geltungsbeginn_keine_antwort :
     solarfiktion ⟨2026, 7, 6⟩ 5000 1 1 none ⟨2027, 1, 1⟩ = none ∧ abbruchZone ⟨2026, 7, 6⟩ true false .nein = none ∧
     auftragBeiAusfuehrung ⟨2026, 7, 6⟩ true none none false = none ∧
     erteilenZone ⟨2026, 7, 6⟩ .gebaeude false .nein .ja .ja .ja = none ∧

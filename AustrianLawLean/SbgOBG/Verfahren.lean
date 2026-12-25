@@ -350,7 +350,7 @@ example : let t : Datum := ⟨2027, 1, 4⟩
     besichtigungRechtzeitig ⟨2027, 1, 4⟩ ⟨2030, 1, 8⟩ = some .nein := by decide +kernel
 
 /-- Grenztag des Geltungsbeginns: am 31. Juli 2025 nichts geregelt. -/
-theorem vor_geltungsbeginn_keine_antwort :
+theorem sbg_verfahren_vor_geltungsbeginn_keine_antwort :
     zuVerhindern ⟨2025, 7, 31⟩ .sonstiges .ja .ja = none ∧ behebung ⟨2025, 7, 31⟩ true true true = none ∧
     verlaengern ⟨2025, 7, 31⟩ ⟨2025, 7, 31⟩ ⟨2026, 1, 1⟩ false false .nein .nein .nein = none ∧
     entfernenDarf ⟨2025, 7, 31⟩ .abgelaufen false = none ∧

@@ -70,7 +70,7 @@ abgefragt.
 
 ## Befunde
 
-* **Ein Bausparer muss einer Bestandsübertragung nicht zustimmen** (`zustimmung_unerheblich`), die Bewilligung der FMA ist
+* **Ein Bausparer muss einer Bestandsübertragung nicht zustimmen** (`bausparkasse_zustimmung_unerheblich`), die Bewilligung der FMA ist
   aber Wirksamkeitsvoraussetzung (`ohne_bewilligung_unwirksam`).
 * **Gebührenänderungen brauchen nur eine Anzeige** (`gebuehren_nur_anzeige`): § 7 Abs 1 nennt § 4 Abs 1 Z 1 bis 7, nicht Z 8.
 
@@ -86,7 +86,7 @@ abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 4, 5, 7 Abs 1 und 2, 13 BSpG | `monatsende_offen`, `mangel_bedingungen_hindert_konzession`, `zustimmung_unerheblich`
+-- Modultabelle: §§ 3, 4, 5, 7 Abs 1 und 2, 13 BSpG | `monatsende_offen`, `mangel_bedingungen_hindert_konzession`, `bausparkasse_zustimmung_unerheblich`
 
 set_option autoImplicit false
 
@@ -293,7 +293,7 @@ def bewilligungZuErteilen (dientFunktionsfaehigkeit belangeBeruecksichtigt : Wer
   | .ja => .ja
   | _ => .offen
 
-theorem bewilligung_faelle :
+theorem bausparkasse_bewilligung_faelle :
     bewilligungZuErteilen .ja .ja = .ja ∧ bewilligungZuErteilen .ja .nein = .offen ∧
     bewilligungZuErteilen .offen .ja = .offen := by decide
 
@@ -308,7 +308,7 @@ def anzeigeRechtzeitig (anzeige inkrafttreten : Datum) : Option Wertung :=
   some (if vor && rueck then .ja else if vor || rueck then .offen else .nein)
 
 /-- Im Regelfall fallen beide Zählweisen zusammen: Anzeige am 15. Februar, Inkrafttreten am 15. März. -/
-theorem anzeige_grenze :
+theorem bausparkasse_anzeige_grenze :
     anzeigeRechtzeitig ⟨2027, 2, 15⟩ ⟨2027, 3, 15⟩ = some .ja ∧
     anzeigeRechtzeitig ⟨2027, 2, 16⟩ ⟨2027, 3, 15⟩ = some .nein ∧
     anzeigeRechtzeitig ⟨2026, 12, 15⟩ ⟨2027, 1, 15⟩ = some .ja ∧
@@ -327,11 +327,12 @@ theorem monatsende_offen :
     @key 10004829/p13/abs1
     @key 10004829/p13/abs2/satz1
 
-    @nicht-modelliert 10004829/p13/abs3: Übergang der Rechte und Pflichten mit der Bewilligung; keine eigene Prüfung. -/
+    @nicht-modelliert 10004829/p13/abs3: Übergang der Rechte und Pflichten mit der Bewilligung; keine eigene Prüfung.
+    @nicht-modelliert 10004829/p13/abs2/satz3: Veröffentlichung der Bewilligung durch die übernehmende Bausparkasse, ohne Frist und ohne genannte Rechtsfolge. -/
 def uebertragungWirksam (aufBausparkasse schriftlicherVertrag bewilligtDurchFma _zustimmung : Bool) : Bool :=
   aufBausparkasse && schriftlicherVertrag && bewilligtDurchFma
 
-theorem zustimmung_unerheblich (a v b : Bool) : uebertragungWirksam a v b true = uebertragungWirksam a v b false := rfl
+theorem bausparkasse_zustimmung_unerheblich (a v b : Bool) : uebertragungWirksam a v b true = uebertragungWirksam a v b false := rfl
 
 theorem ohne_bewilligung_unwirksam (a v z : Bool) : uebertragungWirksam a v false z = false := by
   cases a <;> cases v <;> rfl
@@ -340,5 +341,19 @@ example : uebertragungWirksam true true true false = true := by decide
 example : uebertragungWirksam true false true true = false := by decide
 example : uebertragungWirksam false true true true = false := by decide
 example : uebertragungWirksam true true false true = false := ohne_bewilligung_unwirksam _ _ _
+
+/-- § 13 Abs 2 Satz 2: Muss die FMA die Bestandsübertragung bewilligen? Sind die Interessen der Bausparer und der Gläubiger
+    ausreichend gewahrt und ist eine nachteilige Auswirkung bei der übernehmenden Bausparkasse auszuschließen, dann ja.
+    Sonst `offen`: Der Satz sagt „wenn“ und ordnet für den anderen Fall nichts an.
+
+    @key 10004829/p13/abs2/satz2 -/
+def uebertragungZuBewilligen (interessenGewahrt nachteilAusgeschlossen : Wertung) : Wertung :=
+  match Wertung.und interessenGewahrt nachteilAusgeschlossen with
+  | .ja => .ja
+  | _ => .offen
+
+theorem uebertragungZuBewilligen_faelle :
+    uebertragungZuBewilligen .ja .ja = .ja ∧ uebertragungZuBewilligen .nein .ja = .offen ∧
+    uebertragungZuBewilligen .ja .nein = .offen ∧ uebertragungZuBewilligen .offen .ja = .offen := by decide
 
 end AustrianLawLean.BSpG.Konzession

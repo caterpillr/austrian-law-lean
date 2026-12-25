@@ -179,7 +179,7 @@ theorem anderes_unzulaessig (s : Datum) (h : Datum.lt s ⟨2022, 7, 8⟩ = false
 
 example : zulaessig ⟨2026, 12, 25⟩ .anderes = some false := anderes_unzulaessig _ (by decide)
 
-theorem zulaessig_beispiele :
+theorem geschaeft_zulaessig_beispiele :
     zulaessig ⟨2026, 12, 25⟩ .bauspargeschaeft = some true ∧
     zulaessig ⟨2026, 12, 25⟩ (.sonstigesDarlehen true false) = some false ∧
     zulaessig ⟨2026, 12, 25⟩ (.sonstigesDarlehen false true) = some false ∧

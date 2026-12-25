@@ -209,7 +209,7 @@ example : ausserhalbBeseitigungsverbot ⟨2027, 1, 4⟩ .bauteil .nein .ja .nein
   bauteil_keine_einsturzausnahme _ _ _ _ _
 
 /-- Grenztag des Geltungsbeginns. -/
-theorem vor_geltungsbeginn_keine_antwort :
+theorem sbg_ensemble_vor_geltungsbeginn_keine_antwort :
     charakteristisch ⟨true, false, false, none⟩ ⟨2020, 1, 1⟩ ⟨2025, 7, 31⟩ = none ∧
     ausserhalbBeseitigungsverbot ⟨2025, 7, 31⟩ .abbruchBau .ja .ja .ja = none ∧ ankuendigungZuUntersagen ⟨2025, 7, 31⟩ .ja .ja = none ∧
     ankuendigungZuUntersagen ⟨2025, 8, 1⟩ .ja .ja = some .ja := by decide +kernel

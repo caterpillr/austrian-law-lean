@@ -18,7 +18,7 @@ open BSpG.Strafe in
     Sparer zu bevorzugen. Kann die Strafe heute bis zu 60 000 Euro betragen?
     **Antwort:** Nein. Für eine Tat im Jänner 2012 galt eine Höchststrafe von 30 000 Euro; die 60 000 Euro gelten für Taten ab
     1. Mai 2012 (Tatzeitrecht, § 1 Abs 2 VStG). -/
-theorem frage_alte_tat : hoechststrafe ⟨2012, 1, 15⟩ = some (.euro 30000) := by decide
+theorem frage_bspg_alte_tat : hoechststrafe ⟨2012, 1, 15⟩ = some (.euro 30000) := by decide
 
 open BSpG.Geschaeft in
 /-- **Frage:** Eine Bausparkasse vergibt sonstige Wohnbaudarlehen, refinanziert aus der Zuteilungsmasse, im Ausmaß des
