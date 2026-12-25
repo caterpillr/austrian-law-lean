@@ -12,8 +12,8 @@ Nr. 57/1996, Gesetzesnummer `20000061`: § 12 (`LWI40016494`, Fassung ab 14. 12.
 
 Jede Funktion nimmt den Tag der Bauführung bzw. der Vorlage (`stichtag`) und gibt für frühere Tage `none`: § 12 ab 14. 12. 2023, § 15 ab 22. 12. 2018, § 14 ab 1. 1. 2014 (früher führt das RIS keine
 Fassung). Die früheren Fassungen des § 12 Abs 5 (`LWI40001409`, `LWI40013151`) nannten weder Lichtschächte noch eine Breite
-der Kellerabgänge: Nicht überdachte Kellerabgänge waren ganz frei. § 15 Abs 2 nahm vor dem 22. 12. 2018 Nebengebäude nicht
-ausdrücklich aus. Maßgeblich ist bei einer Bauführung mit Bewilligung die Rechtslage bei Vorlage der vollständigen
+der Kellerabgänge: Nicht überdachte Kellerabgänge waren ganz frei. § 15 Abs 2 erfasste vor dem 22. 12. 2018 Nebengebäude
+gar nicht. Maßgeblich ist bei einer Bauführung mit Bewilligung die Rechtslage bei Vorlage der vollständigen
 Unterlagen (§ 8 Abs 10 Satz 2).
 Die Schlussbestimmung § 25 ist gelesen (Abs 3 betrifft Verfahren, die am 1. Jänner 1997 anhängig waren); Übergangsbestimmungen
 in den Änderungsgesetzen (LGBl.) selbst sind nicht gelesen.
@@ -52,12 +52,17 @@ Zitate:
 
 ## Rechtsprechung
 
-Abfrage beim VwGH (`ris.py judikatur` mit den Normen „KlGG Wr 1996 §12“ (14 Treffer), „§14“ (keiner), „§15“ (25 Treffer),
-25. 12. 2026). Übernommen:
+Abfrage beim VwGH (`ris.py judikatur` mit den Normen „KlGG Wr 1996 §12“ (14 Treffer), „§14“ (keiner), „§15“ (25 Treffer, alle
+abgerufen und zu den Absätzen 2 und 6 bis 9 durchsucht), 25. 12. 2026). Übernommen:
 
 * **VwGH 27. 8. 2014, 2013/05/0169** (`ECLI:AT:VWGH:2014:2013050169.X07`): »§ 15 Abs. 6 Wr KlGG 1996 stellt auf das
   anschließende Gelände beim Anschluss der Terrasse an das Kleingartenwohnhaus ab.« Darum ist `terrasseUeberGelaende` die
   Höhe der Terrasse über dem Gelände an diesem Anschluss (ihr höchster Wert, „an keiner Stelle“).
+* **VwGH 27. 8. 2014, 2013/05/0169** (`ECLI:AT:VWGH:2014:2013050169.X08`): »Nach den Materialien des Wr KlGG 1996 zur
+  Novelle LGBl. Nr. 13/2006 ist der begünstigende Tatbestand des § 15 Abs. 6 Wr KlGG 1996 schon bei Ausgraben des Kellers
+  auch nur an einer Front nicht erfüllt«. Eingabe `ausgegraben`.
+* **VwGH 4. 3. 2008, 2005/05/0316** (`ECLI:AT:VWGH:2008:2005050316.X02`): Die erlaubte Erstreckung unter die Terrasse
+  betrifft »selbstverständlich nur genehmigte Terrassen«. Eingabe `terrasseGenehmigt`.
 
 ## Befunde
 
@@ -108,6 +113,8 @@ inductive Zurechnung
   | unzulaessig
   /-- Der Text nennt kein Maß. -/
   | ungeregelt
+  /-- Das Modell hat keine Eingabe, mit der das Maß zu rechnen wäre. -/
+  | nichtBerechnet
   deriving DecidableEq, Repr
 
 /-- Lichtschacht (Maße in cm): `vorKellerwand` die Ausladung vor die Kelleraußenwand, `breite` entlang der Wand,
@@ -120,12 +127,13 @@ structure Lichtschacht where
 
 /-- § 12 Abs 5 Satz 1 und 2: Ein Lichtschacht in der Größe der Fensteröffnung bis 1,0 m Ausladung zählt nicht; darüber zählt
     die Ausladung über 1,0 m mal Breite (**Lesart** für „im Ausmaß der Überschreitung“, wie beim Balkon in `WKlG.Bebauung`).
-    Ist er größer als die Fensteröffnung, nennt der Text kein Maß der Überschreitung (`ungeregelt`). -/
+    Ist er größer als die Fensteröffnung, wäre der Überschuss über deren Größe zuzurechnen; dafür hat das Modell keine Maße
+    (`nichtBerechnet`). -/
 def lichtschacht (stichtag : Datum) (l : Lichtschacht) : Option Zurechnung :=
   if le abPar12 stichtag then
     some (if l.inFenstergroesse then
       (if l.vorKellerwand ≤ 100 then .nichts else .flaeche ((l.vorKellerwand - 100) * l.breite))
-    else .ungeregelt)
+    else .nichtBerechnet)
   else none
 
 /-- § 12 Abs 5: Kellerabgang bis 1,20 m Breite zählt nicht, darüber die Breite über 1,20 m mal Länge (**Lesart** wie oben). -/
@@ -153,11 +161,13 @@ def dach (stichtag : Datum) (d : Dach) : Option Zurechnung :=
           else if 2 * d.wand ≤ d.umfang then .nichts else .ungeregelt)
   else none
 
-/-- Die Gegenlesart zu `dach`: Auch beim Dach wird nach Satz 2 nur die Überschreitung der 7 m² zugerechnet. -/
+/-- Die Gegenlesart zu `dach`: Auch beim Dach wird nach Satz 2 die Überschreitung zugerechnet; gerechnet wird nur die über
+    7 m². Lädt das Dach weiter als 1,20 m aus, fehlen die Maße für den Überschuss (`nichtBerechnet`). -/
 def dachNachSatz2 (stichtag : Datum) (d : Dach) : Option Zurechnung :=
   if le abPar12 stichtag then
     some (if 2 * d.wand ≤ d.umfang then
-            (if d.flaeche ≤ quadratmeter 7 then .nichts else .flaeche (d.flaeche - quadratmeter 7))
+            (if 120 < d.ausladung then .nichtBerechnet
+             else if d.flaeche ≤ quadratmeter 7 then .nichts else .flaeche (d.flaeche - quadratmeter 7))
           else .ungeregelt)
   else none
 
@@ -170,7 +180,7 @@ def erker (stichtag : Datum) (flaeche : Nat) : Option Zurechnung :=
 theorem lichtschacht_grenzen :
     lichtschacht ⟨2027, 3, 1⟩ ⟨100, 80, true⟩ = some .nichts ∧
     lichtschacht ⟨2027, 3, 1⟩ ⟨101, 80, true⟩ = some (.flaeche 80) ∧
-    lichtschacht ⟨2027, 3, 1⟩ ⟨90, 80, false⟩ = some .ungeregelt ∧
+    lichtschacht ⟨2027, 3, 1⟩ ⟨90, 80, false⟩ = some .nichtBerechnet ∧
     lichtschacht ⟨2023, 12, 14⟩ ⟨100, 80, true⟩ = some .nichts ∧
     lichtschacht ⟨2023, 12, 13⟩ ⟨100, 80, true⟩ = none := by decide
 
@@ -195,24 +205,31 @@ theorem dach_waende_grenzen :
 /-- Bei 7,5 m² Überdachung gehen die zwei Lesarten auseinander: unzulässig oder nur 0,5 m² zugerechnet. -/
 theorem dach_ueber_maß_lesarten :
     dach ⟨2027, 3, 1⟩ ⟨120, 75000, 1000, 500⟩ = some .unzulaessig ∧
-    dachNachSatz2 ⟨2027, 3, 1⟩ ⟨120, 75000, 1000, 500⟩ = some (.flaeche 5000) := by decide
+    dachNachSatz2 ⟨2027, 3, 1⟩ ⟨120, 75000, 1000, 500⟩ = some (.flaeche 5000) ∧
+    dachNachSatz2 ⟨2027, 3, 1⟩ ⟨200, 70000, 1000, 500⟩ = some .nichtBerechnet := by decide
 
 /-! ## Keller unter der Terrasse (§ 15 Abs 6) -/
 
-/-- § 15 Abs 6: `ragtGelaendebedingt`: der Keller ragt im Bereich der Terrasse geländebedingt über das anschließende
-    Gelände; `terrasseUeberGelaende`: höchste Höhe der Terrasse über dem Gelände beim Anschluss an das Haus (cm). Ergebnis:
-    ist der Kellerteil von der bebauten Fläche und der Gesamtkubatur ausgenommen? `offen`, wenn der Keller ragt und die
+/-- § 15 Abs 6: `terrasseGenehmigt`: die Terrasse ist genehmigt (VwGH 2005/05/0316); `ausgegraben`: der Keller ist an
+    zumindest einer Front ausgegraben (VwGH 2013/05/0169 nach den Materialien: dann ist der Tatbestand nicht erfüllt);
+    `ragtGelaendebedingt`: er ragt im Bereich der Terrasse geländebedingt über das anschließende Gelände;
+    `terrasseUeberGelaende`: höchste Höhe der Terrasse über dem Gelände beim Anschluss an das Haus (cm). Ergebnis: Ist der
+    Kellerteil nach Abs 6 von der bebauten Fläche und der Gesamtkubatur ausgenommen? `offen`, wenn der Keller ragt und die
     Terrasse höher liegt (der Text sagt dann nicht „anzurechnen“) oder wenn er nicht ragt (dazu sagt Satz 2 nichts). -/
-def kellerOhneAnrechnung (stichtag : Datum) (ragtGelaendebedingt : Bool) (terrasseUeberGelaende : Nat) : Option Wertung :=
+def kellerOhneAnrechnung (stichtag : Datum) (terrasseGenehmigt ausgegraben ragtGelaendebedingt : Bool)
+    (terrasseUeberGelaende : Nat) : Option Wertung :=
   if le abPar15 stichtag then
-    some (if ragtGelaendebedingt && decide (terrasseUeberGelaende ≤ 10) then .ja else .offen)
+    some (if !terrasseGenehmigt || ausgegraben then .nein
+          else if ragtGelaendebedingt && decide (terrasseUeberGelaende ≤ 10) then .ja else .offen)
   else none
 
 theorem keller_grenzen :
-    kellerOhneAnrechnung ⟨2027, 3, 1⟩ true 10 = some .ja ∧
-    kellerOhneAnrechnung ⟨2027, 3, 1⟩ true 11 = some .offen ∧
-    kellerOhneAnrechnung ⟨2027, 3, 1⟩ false 0 = some .offen ∧
-    kellerOhneAnrechnung ⟨2018, 12, 21⟩ true 0 = none := by decide
+    kellerOhneAnrechnung ⟨2027, 3, 1⟩ true false true 10 = some .ja ∧
+    kellerOhneAnrechnung ⟨2027, 3, 1⟩ true false true 11 = some .offen ∧
+    kellerOhneAnrechnung ⟨2027, 3, 1⟩ true false false 0 = some .offen ∧
+    kellerOhneAnrechnung ⟨2027, 3, 1⟩ false false true 0 = some .nein ∧
+    kellerOhneAnrechnung ⟨2027, 3, 1⟩ true true true 0 = some .nein ∧
+    kellerOhneAnrechnung ⟨2018, 12, 21⟩ true false true 0 = none := by decide
 
 /-! ## Abstände zu Verkehrsflächen und Wegen (§ 14 Abs 1 und 2) -/
 

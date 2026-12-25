@@ -40,9 +40,9 @@ Treffer, „§7“ 7 Treffer, keiner zur Dauer oder zum Widerruf.
 
 ## Befunde
 
-* **Unzustellbar heißt nicht verspätet (`unzustellbar_rechtzeitig`):** Wird der Untersagungsbescheid innerhalb der Frist
-  abgesandt und kommt er als unzustellbar zurück, gilt er als rechtzeitig zugestellt. Zum Absenden nach Fristende sagt
-  Abs 7 nichts (`offen`).
+* **Unzustellbar heißt nicht verspätet (`unzustellbar_rechtzeitig`):** Scheitert die Zustellung des
+  Untersagungsbescheids in der Frist und kommt er als unzustellbar zurück, gilt er als rechtzeitig zugestellt (Lesart: es
+  zählt der Tag des Zustellversuchs). Für einen Versuch nach Fristende: `offen`.
 * **Wegfall der Verhältnisse beendet die Bewilligung nicht von selbst (`widerruf_noetig`):** Fallen die persönlichen
   Verhältnisse weg, „ist die Bewilligung zu widerrufen“; bis zum Widerruf bleibt sie bestehen.
 
@@ -67,23 +67,20 @@ open AustrianLawLean.WKlG.Verfahren (einwendungsfristEnde untersagungsfristEnde 
 
 /-! ## Nachbarn bei nachträglicher Bewilligung (§ 8 Abs 8 Satz 5) -/
 
-/-- § 8 Abs 8 Satz 1 und 5: Bei einer nachträglichen Bewilligung beginnt die Dreimonatsfrist der Nachbarn mit ihrer
-    nachweislichen Kenntnis von der Einreichung. `ja`/`nein` nach § 33 Abs 2 AVG und Art 5 EuFrÜb übereinstimmend, sonst
-    `offen`; eine Einwendung vor der Kenntnis liegt vor dem Fristbeginn, und ob sie zählt, sagt der Text nicht (`offen`).
+/-- § 8 Abs 8 Satz 1 und 5: Bei einer nachträglichen Bewilligung läuft die Dreimonatsfrist der Nachbarn ab ihrer
+    nachweislichen Kenntnis von der Einreichung; erheben können sie Einwendungen „ab Einreichung“ und „bis längstens“ zum
+    Fristende, also auch vor der Kenntnis. `ja`/`nein` nach § 33 Abs 2 AVG und Art 5 EuFrÜb übereinstimmend, sonst `offen`.
     `none`: nicht modelliert. -/
 def einwendungNachtraeglich (einreichung kenntnis einwendung : Datum) : Option Wertung :=
-  if modelliert einreichung einwendung && decide (2000 ≤ kenntnis.jahr) && le einreichung kenntnis then
-    some (if le kenntnis einwendung then
-      Grundlagen.Fristende.rechtzeitigAvgOderArt5 (einwendungsfristEnde kenntnis) einwendung
-    else .offen)
-  else none
+  if le einreichung kenntnis then Verfahren.einwendungRechtzeitigW einreichung kenntnis einwendung else none
 
 /-- Grenzen: Kenntnis am 10. 3. 2027, Einwendung bis 10. 6. 2027 (Donnerstag) rechtzeitig, am 11. 6. nicht mehr; eine
     Kenntnis vor der Einreichung ist nicht modelliert. -/
 theorem nachtraeglich_grenzen :
     einwendungNachtraeglich ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ ⟨2027, 6, 10⟩ = some .ja ∧
     einwendungNachtraeglich ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ ⟨2027, 6, 11⟩ = some .nein ∧
-    einwendungNachtraeglich ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ ⟨2027, 3, 9⟩ = some .offen ∧
+    einwendungNachtraeglich ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ ⟨2027, 3, 9⟩ = some .ja ∧
+    einwendungNachtraeglich ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ ⟨2027, 2, 28⟩ = some .nein ∧
     einwendungNachtraeglich ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ ⟨2027, 3, 9⟩ = none ∧
     einwendungNachtraeglich ⟨2023, 12, 13⟩ ⟨2024, 1, 2⟩ ⟨2024, 2, 1⟩ = none := by decide +kernel
 
@@ -99,18 +96,19 @@ theorem nachtraeglich_wochenende :
 inductive Zustellung
   /-- Zugestellt am Tag `tag`. -/
   | zugestellt (tag : Datum)
-  /-- Abgesandt am Tag `versuch`, wegen Unzustellbarkeit zurückgestellt. -/
+  /-- Zustellversuch am Tag `versuch`, wegen Unzustellbarkeit an die Behörde zurückgestellt. -/
   | unzustellbar (versuch : Datum)
 
 /-- § 8 Abs 6 und 7: Gilt der Bescheid als rechtzeitig zugestellt? Zugestellt: wie `Verfahren.untersagungRechtzeitigW`.
-    Unzustellbar zurückgestellt: `ja`, wenn der Versuch innerhalb der Frist lag (**Lesart**: Abs 7 knüpft an eine sonst
-    rechtzeitige Zustellung); lag er danach, sagt Abs 7 nichts dazu (`offen`). -/
+    Unzustellbar zurückgestellt: `ja`, wenn der Zustellversuch innerhalb der Frist lag (**Lesart**: Abs 7 sagt „auch dann
+    als rechtzeitig zugestellt“ und nennt keinen Tag; maßgeblich ist hier der Tag des Zustellversuchs, nicht der der
+    Absendung oder der Rückkunft); lag er danach, `offen`. -/
 def bescheidRechtzeitig (vorlage : Datum) : Zustellung → Option Wertung
   | .zugestellt tag => Verfahren.untersagungRechtzeitigW vorlage tag
   | .unzustellbar versuch =>
     (Verfahren.untersagungRechtzeitigW vorlage versuch).map fun w => if w = .ja then .ja else .offen
 
-/-- **Innerhalb der Frist abgesandt und zurückgekommen gilt als rechtzeitig**, für jede Vorlage und jeden Tag. -/
+/-- **Zustellversuch in der Frist, zurückgestellt: rechtzeitig** (in der Lesart zum maßgeblichen Tag), für jede Vorlage und jeden Tag. -/
 theorem unzustellbar_rechtzeitig (vorlage versuch : Datum)
     (h : Verfahren.untersagungRechtzeitigW vorlage versuch = some .ja) :
     bescheidRechtzeitig vorlage (.unzustellbar versuch) = some .ja := by

@@ -62,7 +62,7 @@ Abfrage beim VwGH (`ris.py judikatur` mit den Normen „KlGG Wr 1996 §6“ (3 T
 
 ## Befunde
 
-* **Ein Kanal nach dem Haus zählt auch (`spaeterer_kanal_unerheblich`):** Liegt der neue Kanal bis 30 m entfernt, entsteht
+* **Ein Kanal nach dem Haus zählt auch (ausgewiesen, `spaeterer_kanal_unerheblich`):** Liegt der neue Kanal bis 30 m entfernt, entsteht
   die Einmündungspflicht auch für längst bestehende Häuser.
 * **Beratung statt Strafe nur für die Tore (`beratung_nur_par17`):** § 33a VStG gilt nach § 22 Abs 2 nur für § 17 (offene
   Eingänge), nicht für Überschreitungen der Bauvorschriften.
@@ -72,6 +72,8 @@ Abfrage beim VwGH (`ris.py judikatur` mit den Normen „KlGG Wr 1996 §6“ (3 T
 * § 6 Abs 1 Satz 3 und 4 (wer die Wege herstellt und erhält), Abs 3 (die Behörde kann aus öffentlichen Rücksichten die
   Einleitung verlangen; nur als Eingabe `verlangt`), Abs 4 Satz 2 (Auflassen alter Anlagen nach dem Anschluss), Abs 6
   (Anliegerbeitrag).
+* § 5 (Anforderungen an Kleingärten: Verbindung zur öffentlichen Verkehrsfläche, Versagung der Abteilungsbewilligung,
+  Gestalt und Größe) und § 21 Abs 2 (Beschwerde an das Verwaltungsgericht Wien).
 * § 7 Abs 2 und 5 (Ort der Gemeinschaftsanlagen und Baulichkeiten auf Weggrundstücken); § 7 Abs 3 Satz 3 bis 5 (Dauer,
   Widerruf, Meldung; Widerruf und Dauer stehen in `AustrianLawLean.WKlG.Fristen`), Satz 8 (nicht auf die Stellplatzpflicht
   anzurechnen).
@@ -81,7 +83,7 @@ Abfrage beim VwGH (`ris.py judikatur` mit den Normen „KlGG Wr 1996 §6“ (3 T
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6, 7 Abs 3 und 4, 13 Abs 4, 17, 22 Wiener Kleingartengesetz 1996, VwGH 2011/05/0086, Ra 2017/05/0228, 2008/05/0133 | `spaeterer_kanal_unerheblich`, `gemeinschaftsanlage_grenzen`, `oeffnung_grenzen`
+-- Modultabelle: §§ 6, 7 Abs 3 und 4, 13 Abs 4, 17, 22 Wiener Kleingartengesetz 1996, VwGH 2011/05/0086, Ra 2017/05/0228, 2008/05/0133 | `kanal_grenzen`, `gemeinschaftsanlage_grenzen`, `oeffnung_grenzen`
 
 namespace AustrianLawLean.WKlG.Gemeinschaft
 
@@ -129,13 +131,14 @@ structure Kanallage where
   deriving DecidableEq, Repr
 
 /-- § 6 Abs 2 und 4: Einmündungspflicht, wenn ein Straßenkanal ohne Verbindung über eine andere Liegenschaft höchstens 30 m
-    entfernt ist (auch ein später errichteter, Satz 3) oder die Behörde es verlangt (Abs 3); sonst Senkgrube. Nur in den
-    beiden Kleingartengebieten (`none` für vorübergehend genutzte Flächen, die Abs 2 nicht nennt). -/
+    entfernt ist (auch ein später errichteter, Satz 3) oder die Behörde die Einleitung in einen vorhandenen Straßenkanal
+    verlangt (Abs 3); sonst Senkgrube. Nur in den beiden Kleingartengebieten: für vorübergehend genutzte Flächen `none`,
+    weil Abs 2 sie nicht nennt und § 6 von Kleingärten handelt (ob Abs 3 und 4 dort gelten, entscheidet das Modell nicht). -/
 def entsorgung (stichtag : Datum) (g : Gebiet) (l : Kanallage) : Option Entsorgung :=
   if le ab2014 stichtag && g.istKleingarten then
     some (if (match l.kanal with
-              | some d => !l.ueberAndereLiegenschaft && decide (d ≤ 3000)
-              | none => false) || l.verlangt then .kanal else .senkgrube)
+              | some d => (!l.ueberAndereLiegenschaft && decide (d ≤ 3000)) || l.verlangt
+              | none => false) then .kanal else .senkgrube)
   else none
 
 /-- **Grenzen** der 30 m beidseitig, der Anlagenvorbehalt und die vorübergehend genutzten Flächen. -/
@@ -145,10 +148,11 @@ theorem kanal_grenzen :
     entsorgung ⟨2027, 3, 1⟩ .ganzjaehrigesWohnen ⟨some 100, true, false, false⟩ = some .senkgrube ∧
     entsorgung ⟨2027, 3, 1⟩ .kleingartengebiet ⟨none, false, false, false⟩ = some .senkgrube ∧
     entsorgung ⟨2027, 3, 1⟩ .kleingartengebiet ⟨some 9000, false, false, true⟩ = some .kanal ∧
+    entsorgung ⟨2027, 3, 1⟩ .kleingartengebiet ⟨none, false, false, true⟩ = some .senkgrube ∧
     entsorgung ⟨2027, 3, 1⟩ .voruebergehend ⟨some 100, false, false, false⟩ = none ∧
     entsorgung ⟨2013, 12, 31⟩ .kleingartengebiet ⟨some 100, false, false, false⟩ = none := by decide
 
-/-- **Wann der Kanal entstand, ändert nichts** (VwGH 2011/05/0086), für jede Lage. -/
+/-- *Ausgewiesen:* `entsorgung` liest `nachBauErrichtet` nicht (§ 6 Abs 2 Satz 3, VwGH 2011/05/0086). -/
 theorem spaeterer_kanal_unerheblich (s : Datum) (g : Gebiet) (l : Kanallage) (b : Bool) :
     entsorgung s g { l with nachBauErrichtet := b } = entsorgung s g l := rfl
 
@@ -176,18 +180,20 @@ structure Stellplatzantrag where
   stellungnahme : Bool
   deriving Repr
 
-/-- § 7 Abs 3: Ergebnis für einen Stellplatz außerhalb der Gemeinschaftsanlagen. `nein`: eine Voraussetzung fehlt fest (der
-    Stellplatz ist dann nur in Gemeinschaftsanlagen möglich, Satz 1). `offen`: die Zumutbarkeit ist offen. `ja`: Die
+/-- § 7 Abs 3: Ergebnis für einen Stellplatz außerhalb der Gemeinschaftsanlagen. `nein`: Antragsrecht, Erreichbarkeit oder
+    Unzumutbarkeit fehlen fest (der Stellplatz ist dann nur in Gemeinschaftsanlagen möglich, Satz 1). `offen`: die
+    Zumutbarkeit ist offen, oder die Stellungnahme fehlt: „ist … anzuschließen“ nennt keine Rechtsfolge. `ja`: Die
     Voraussetzungen sind erfüllt; die Behörde „kann“ dann bewilligen (**kein** Anspruch daraus). -/
 def stellplatzBewilligbar (stichtag : Datum) (a : Stellplatzantrag) : Option Wertung :=
   if le ab2014 stichtag then
-    some ((Wertung.ofBool (a.alleEigentuemer && a.erreichbarBis3500 && a.stellungnahme)).und a.andersUnzumutbar)
+    some (((Wertung.ofBool (a.alleEigentuemer && a.erreichbarBis3500)).und a.andersUnzumutbar).und
+      (if a.stellungnahme then .ja else .offen))
   else none
 
 theorem stellplatz_beispiele :
     stellplatzBewilligbar ⟨2027, 3, 1⟩ ⟨true, .ja, true, true⟩ = some .ja ∧
     stellplatzBewilligbar ⟨2027, 3, 1⟩ ⟨true, .offen, true, true⟩ = some .offen ∧
-    stellplatzBewilligbar ⟨2027, 3, 1⟩ ⟨true, .offen, true, false⟩ = some .nein ∧
+    stellplatzBewilligbar ⟨2027, 3, 1⟩ ⟨true, .ja, true, false⟩ = some .offen ∧
     stellplatzBewilligbar ⟨2027, 3, 1⟩ ⟨false, .ja, true, true⟩ = some .nein ∧
     stellplatzBewilligbar ⟨2027, 3, 1⟩ ⟨true, .nein, true, true⟩ = some .nein := by decide
 
