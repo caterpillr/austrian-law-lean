@@ -4,8 +4,8 @@ import AustrianLawLean.Grundlagen.Fristende
 # Bgld. Jagdgesetz 2017: Ersatz von Jagd- und Wildschäden (§§ 105, 109, 110, 112)
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026 (CC BY 4.0). Burgenländisches Jagdgesetz 2017 (Gesetzesnummer 20001124):
-§ 105 (`LBG40018993`), § 109 (`LBG40018997`), § 110 (`LBG40018998`), § 112 (`LBG40019000`), § 171 Abs 3 und 7 (`LBG40026699`). Das RIS führt für jede dieser
-Bestimmungen außer § 171 die Fassung ab 1. Mai 2017.
+§ 105 (`LBG40018993`), § 109 (`LBG40018997`), § 110 (`LBG40018998`), § 112 (`LBG40019000`), § 170 Abs 4 (`LBG40026698`), § 171 Abs 3 und 7 (`LBG40026699`). Das RIS führt für jede dieser
+Bestimmungen außer §§ 170 und 171 die Fassung ab 1. Mai 2017.
 
 Zitate:
 * **§ 105 Abs 2 Satz 2:** „Diese Höchsthaftungsgrenze für den zu ersetzenden Wildschaden für ein Jagdjahr errechnet sich pro
@@ -26,13 +26,15 @@ Zitate:
   voraussichtlichen Erntezeitpunkt nachweislich zu verständigen.“
 * **§ 171 Abs 7:** „Hasendichte Zäune mit einer Höhe von mindestens 120 cm, die am 1. Mai 2017 bereits bestanden haben, gelten bis
   1. Jänner 2023 als Vorkehrungen im Sinne des § 109 Abs. 3.“
+* **§ 170 Abs 4:** „§ 105 Abs. 2 und 3 treten mit 1. Jänner 2018 in Kraft.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Die §§ 105, 109, 110 und 112 stehen seit dem 1. Mai 2017 in dieser Fassung; § 171 Abs 3 und 7 (Übergang) ist gelesen. Die
-Funktionen mit Datum geben für frühere Schäden `none`.
+Die §§ 105, 109, 110 und 112 stehen seit dem 1. Mai 2017 in dieser Fassung; § 105 Abs 2 und 3 (Höchstgrenze und
+Hundertsätze) treten aber erst mit 1. Jänner 2018 in Kraft (§ 170 Abs 4). § 171 Abs 3 und 7 (Übergang) ist gelesen. Die
+Funktionen mit Datum geben für frühere Schäden `none` (**Lesart:** maßgeblich ist der Tag des Schadens).
 
 ## Rechtsprechung
 
@@ -40,19 +42,22 @@ Abfrage der Rechtssätze (`ris.py judikatur "JagdG Bgld §105"` und `§112`, Jus
 §112"`: 4 Treffer, `§105`: 1 Treffer), 25. Dezember 2026.
 * LVwG Burgenland E 025/10/2021.012/009 vom 24. März 2022 (`ECLI:AT:LVWGBU:2022:E.025.10.2021.012.009`): »Die im Bgld. JagdG
   vorgesehenen Fristen zur Geltendmachung von Jagd- und Wildschäden sind keine Ordnungsfristen«.
-* LVwG Burgenland E 025/15/2024.003/002 vom 29. Mai 2024 (`ECLI:AT:LVWGBU:2024:E.025.15.2024.003.002`): Eine Eingabe binnen
+* LVwG Burgenland E 025/15/2024.003/002 vom 29. Mai 2024 (`ECLI:AT:LVWGBU:2024:E.025.15.2024.003.002`): Eine Eingabe an die Behörde binnen
   sechs Monaten ohne die Angaben und den Nachweis des § 112 Abs 1 wahrte den Anspruch nicht (nur im Entscheidungstext).
 
 ## Befunde
 
-* **Ab zwei Wochen ist der Anspruch weg, außer bei Verhinderung (`versaeumte_meldung_ohne_entschuldigung`):** Die Meldefrist
-  ist eine Ausschlussfrist. Ohne unvorhergesehenes oder unabwendbares Ereignis ohne eigenes Verschulden erlischt der Anspruch.
-* **Sechs oder zwölf Monate ohne Nachsicht (`nach_hoechstfrist_nie`):** Nach der Höchstfrist hilft auch eine Verhinderung nicht.
+* **Nach zwei Wochen, bei Wald nach vier, ist der Anspruch weg, außer bei Verhinderung:** Die Meldefrist ist eine
+  Ausschlussfrist. Ohne unvorhergesehenes oder unabwendbares Ereignis ohne eigenes Verschulden erlischt der Anspruch.
+* **Sechs oder zwölf Monate ohne Nachsicht:** Nach der Höchstfrist hilft auch eine Verhinderung nicht.
 * **Höchstens 30 Euro je Hektar und Jagdjahr (`aliquot_summe_le`):** Übersteigen die Beiträge eines Jagdreviers die
-  Höchsthaftungsgrenze, wird jeder Anspruch anteilig gekürzt; die Summe der Zahlungen bleibt darunter.
+  Höchsthaftungsgrenze, wird jeder Anspruch anteilig gekürzt; die Summe der Zahlungen bleibt darunter. Ob die Grenze auch
+  gilt, wo der Schaden nach Abs 3 zur Gänze zu tragen ist, sagt der Text nicht.
 
 ## Nicht modelliert
 
+* `haftet` prüft die Vorkehrungen und Ausschlüsse der §§ 109 und 110 Abs 3 nicht; `kulturErsatz` und `ernteAusschluss` stehen
+  für sich.
 * Schäden durch Wechselwild (§ 106) und aus Gehegen ausgebrochenes Wild (§ 107), Rückgriff (§ 108), abweichende Übereinkommen
   mit den einzelnen Grundbesitzern (§ 105 Abs 4; dann ordentlicher Rechtsweg).
 * § 109 Abs 4 und 5 (Schneelage, Abschuss in Baumschulen auf Aufforderung), Abs 6 (Verständigung von der Aussaat; nur als
@@ -68,16 +73,18 @@ Abfrage der Rechtssätze (`ris.py judikatur "JagdG Bgld §105"` und `§112`, Jus
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 105, 109, 110, 112 Bgld. Jagdgesetz 2017 | `versaeumte_meldung_ohne_entschuldigung`, `nach_hoechstfrist_nie`, `aliquot_summe_le`
+-- Modultabelle: §§ 105, 109, 110, 112 Bgld. Jagdgesetz 2017 | `aliquot_summe_le`, `aliquot_le_eigen`
 
 namespace AustrianLawLean.BgldJagdG.Wildschaden
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (argKalender Fristfunktion)
+open AustrianLawLean.Grundlagen.Fristende (argKalender Fristfunktion Ende)
 
 /-- Beginn der modellierten Fassung der §§ 105, 109, 110 und 112. -/
 def geltungsbeginn : Datum := ⟨2017, 5, 1⟩
+/-- § 170 Abs 4: Inkrafttreten des § 105 Abs 2 und 3. -/
+def beginnQuote : Datum := ⟨2018, 1, 1⟩
 
 /-! ## Haftung (§ 105 Abs 1) -/
 
@@ -104,7 +111,7 @@ structure Schaden where
   deriving DecidableEq, Repr
 
 /-- § 105 Abs 1: Ist der Schaden nach diesem Gesetz zu ersetzen? `none` vor dem 1. Mai 2017; `some false` heißt nur, dass
-    § 105 ihn nicht erfasst. -/
+    § 105 ihn nicht erfasst. Die Vorkehrungen und Ausschlüsse der §§ 109 und 110 sind hier nicht geprüft. -/
 def haftet (tag : Datum) (s : Schaden) : Option Bool :=
   if Datum.lt tag geltungsbeginn then none
   else some (s.anGrundOderErzeugnissen && match s.verursacher with
@@ -176,20 +183,24 @@ structure Quotenfall where
 def grundsatz (q : Quotenfall) : Nat :=
   if q.siedlungsnah then q.pachtvertrag.getD 50 else 90
 
-/-- § 105 Abs 2 und 3: der Hundertsatz des Wildschadens, den die oder der Jagdausübungsberechtigte leistet. `none`, wenn beide
+/-- § 105 Abs 2 und 3: der Hundertsatz des Wildschadens am Tag `tag`, den die oder der Jagdausübungsberechtigte leistet.
+    `none` vor dem 1. Jänner 2018; ebenso, wenn beide
     Seiten säumig sind (das Gesetz regelt das Zusammentreffen nicht) oder wenn die Säumnis des Bewirtschafters auf einen Satz unter 80
     trifft (der Text sagt „reduziert sich … auf 80%“, was einen niedrigeren Satz nicht heben kann). -/
-def hundertsatz (q : Quotenfall) : Option Nat :=
-  match q.jaegerSaeumig, q.bewirtschafterSaeumig with
-  | true, true => none
-  | true, false => some 100
-  | false, true => if 80 ≤ grundsatz q then some 80 else none
-  | false, false => some (grundsatz q)
+def hundertsatz (tag : Datum) (q : Quotenfall) : Option Nat :=
+  if Datum.lt tag beginnQuote then none
+  else match q.jaegerSaeumig, q.bewirtschafterSaeumig with
+    | true, true => none
+    | true, false => some 100
+    | false, true => if 80 ≤ grundsatz q then some 80 else none
+    | false, false => some (grundsatz q)
 
 /-! ## Höchsthaftungsgrenze (§ 105 Abs 2) -/
 
-/-- § 105 Abs 2 Satz 2 und 3: Jagdgebietsfläche in Hektar mal 30 ist die Grenze in Euro. Eingabe in Ar, Ergebnis in Cent. -/
-def hoechstgrenzeCent (flaecheAr : Nat) : Nat := flaecheAr * 30
+/-- § 105 Abs 2 Satz 2 und 3: Jagdgebietsfläche in Hektar mal 30 ist die Grenze in Euro. Eingabe in Ar, Ergebnis in Cent; `none`
+    vor dem 1. Jänner 2018. -/
+def hoechstgrenzeCent (tag : Datum) (flaecheAr : Nat) : Option Nat :=
+  if Datum.lt tag beginnQuote then none else some (flaecheAr * 30)
 
 /-- § 105 Abs 2 letzte Sätze: Der Beitrag `eigen` (Cent) eines Geschädigten, wenn alle Beiträge des Reviers und Jagdjahres
     zusammen `summe` sind: voll bis zur Grenze, sonst anteilig (abgerundet; die Rundung sagt das Gesetz nicht). -/
@@ -203,6 +214,12 @@ def aliquot (grenze summe eigen : Nat) : Nat :=
 def bis (ende tag : Datum) : Wertung :=
   if ende.jahr < 2000 || tag.jahr < 2000 then .offen
   else (Fristfunktion.zivilrecht.ende argKalender ende.toTag).rechtzeitig tag.toTag
+
+/-- Höchst- und Verjährungsfrist: Ob ein Ende an einem freien Tag vorrückt, ist offen (**Lesart** mit Gegenlesart). `ja` bis zum
+    rechnerischen Ende `ende`, `nein` nach dem verschobenen, dazwischen `offen`. -/
+def bisHoechst (ende tag : Datum) : Wertung :=
+  if ende.jahr < 2000 || tag.jahr < 2000 then .offen
+  else (Ende.aus ende.toTag (Fristfunktion.zivilrecht.ende argKalender ende.toTag).spaet).rechtzeitig tag.toTag
 
 /-- § 112 Abs 1: Meldefrist in Tagen. -/
 def meldefristTage (wald : Bool) : Nat := if wald then 28 else 14
@@ -233,7 +250,7 @@ def gewahrt (m : Meldung) : Option Wertung :=
   if Datum.lt m.eintritt geltungsbeginn then none
   else some <|
     if !m.angabenUndNachweis then .nein
-    else (bis (m.eintritt.plusMonate (hoechstfristMonate m.wald)) m.gemeldet).und
+    else (bisHoechst (m.eintritt.plusMonate (hoechstfristMonate m.wald)) m.gemeldet).und
       ((bis (m.bekannt.plusTage (meldefristTage m.wald)) m.gemeldet).oder m.entschuldigt)
 
 /-- § 112 Abs 2 Satz 1: Besteht kein Einvernehmen, ist binnen zwei Wochen ein Schlichtungsorgan zu verständigen. -/
@@ -248,7 +265,7 @@ def ernteanzeigeRechtzeitig (ernte verstaendigt : Datum) : Wertung :=
 
 /-! ## Sätze -/
 
-/-- Eine verspätete Meldung ohne Entschuldigung wahrt den Anspruch nicht. -/
+/-- Eine verspätete Meldung ohne Entschuldigung wahrt den Anspruch nicht (ausgewiesen: entfaltet die Definition). -/
 theorem versaeumte_meldung_ohne_entschuldigung (m : Meldung) (h : Datum.lt m.eintritt geltungsbeginn = false)
     (hs : bis (m.bekannt.plusTage (meldefristTage m.wald)) m.gemeldet = .nein) (he : m.entschuldigt = .nein) :
     gewahrt m = some .nein := by
@@ -256,11 +273,11 @@ theorem versaeumte_meldung_ohne_entschuldigung (m : Meldung) (h : Datum.lt m.ein
   simp only [h, hs, he, Bool.false_eq_true, ↓reduceIte, Option.some.injEq]
   split
   · rfl
-  · cases bis (m.eintritt.plusMonate (hoechstfristMonate m.wald)) m.gemeldet <;> rfl
+  · cases bisHoechst (m.eintritt.plusMonate (hoechstfristMonate m.wald)) m.gemeldet <;> rfl
 
-/-- Nach Ablauf der Höchstfrist ist der Anspruch verloren, auch bei Verhinderung. -/
+/-- Nach Ablauf der Höchstfrist ist der Anspruch verloren, auch bei Verhinderung (ausgewiesen: entfaltet die Definition). -/
 theorem nach_hoechstfrist_nie (m : Meldung) (h : Datum.lt m.eintritt geltungsbeginn = false)
-    (hh : bis (m.eintritt.plusMonate (hoechstfristMonate m.wald)) m.gemeldet = .nein) :
+    (hh : bisHoechst (m.eintritt.plusMonate (hoechstfristMonate m.wald)) m.gemeldet = .nein) :
     gewahrt m = some .nein := by
   unfold gewahrt
   simp only [h, hh, Bool.false_eq_true, ↓reduceIte, Option.some.injEq]
@@ -357,20 +374,21 @@ example :
 def musterQuote : Quotenfall := { siedlungsnah := false, pachtvertrag := none, bewirtschafterSaeumig := false, jaegerSaeumig := false }
 
 example :
-    hundertsatz musterQuote = some 90 ∧
-    hundertsatz { musterQuote with siedlungsnah := true } = some 50 ∧
-    hundertsatz { musterQuote with siedlungsnah := true, pachtvertrag := some 70 } = some 70 ∧
-    hundertsatz { musterQuote with pachtvertrag := some 70 } = some 90 ∧
-    hundertsatz { musterQuote with bewirtschafterSaeumig := true } = some 80 ∧
-    hundertsatz { musterQuote with siedlungsnah := true, bewirtschafterSaeumig := true } = none ∧
-    hundertsatz { musterQuote with siedlungsnah := true, pachtvertrag := some 80, bewirtschafterSaeumig := true } = some 80 ∧
-    hundertsatz { musterQuote with jaegerSaeumig := true } = some 100 ∧
-    hundertsatz { musterQuote with jaegerSaeumig := true, bewirtschafterSaeumig := true } = none := by
+    hundertsatz ⟨2026, 6, 1⟩ musterQuote = some 90 ∧
+    hundertsatz ⟨2026, 6, 1⟩ { musterQuote with siedlungsnah := true } = some 50 ∧
+    hundertsatz ⟨2026, 6, 1⟩ { musterQuote with siedlungsnah := true, pachtvertrag := some 70 } = some 70 ∧
+    hundertsatz ⟨2026, 6, 1⟩ { musterQuote with pachtvertrag := some 70 } = some 90 ∧
+    hundertsatz ⟨2026, 6, 1⟩ { musterQuote with bewirtschafterSaeumig := true } = some 80 ∧
+    hundertsatz ⟨2026, 6, 1⟩ { musterQuote with siedlungsnah := true, bewirtschafterSaeumig := true } = none ∧
+    hundertsatz ⟨2026, 6, 1⟩ { musterQuote with siedlungsnah := true, pachtvertrag := some 80, bewirtschafterSaeumig := true } = some 80 ∧
+    hundertsatz ⟨2026, 6, 1⟩ { musterQuote with jaegerSaeumig := true } = some 100 ∧
+    hundertsatz ⟨2026, 6, 1⟩ { musterQuote with jaegerSaeumig := true, bewirtschafterSaeumig := true } = none ∧
+    hundertsatz ⟨2018, 1, 1⟩ musterQuote = some 90 ∧ hundertsatz ⟨2017, 12, 31⟩ musterQuote = none := by
   decide
 
 /-- 500 ha Jagdgebiet: 15 000 Euro Grenze. Zwei Beiträge zu je 10 000 Euro werden auf je 7 500 Euro gekürzt. -/
 example :
-    hoechstgrenzeCent 50000 = 1500000 ∧
+    hoechstgrenzeCent ⟨2026, 6, 1⟩ 50000 = some 1500000 ∧ hoechstgrenzeCent ⟨2017, 12, 31⟩ 50000 = none ∧
     aliquot 1500000 2000000 1000000 = 750000 ∧
     aliquot 1500000 1500000 1000000 = 1000000 ∧
     aliquot 1500000 1500001 1000000 = 999999 ∧
@@ -411,6 +429,11 @@ example : gewahrt { musterMeldung with gemeldet := ⟨2026, 6, 16⟩ } = some .n
   versaeumte_meldung_ohne_entschuldigung _ (by decide) (by decide +kernel) rfl
 example : gewahrt { spaeteKenntnis with gemeldet := ⟨2026, 12, 2⟩, entschuldigt := .ja } = some .nein :=
   nach_hoechstfrist_nie _ (by decide) (by decide +kernel)
+
+/-- Schaden am Freitag, 29. Mai 2026: Sechs Monate enden am Sonntag, 29. November; ob bis Montag, 30. November, ist offen. -/
+example :
+    gewahrt { musterMeldung with eintritt := ⟨2026, 5, 29⟩, bekannt := ⟨2026, 11, 29⟩, gemeldet := ⟨2026, 11, 30⟩ } = some .offen := by
+  decide +kernel
 
 /-- Schlichter binnen zwei Wochen; Ernte am 20. September 2026: Die Woche davor endet rechnerisch am Sonntag, 13. September. -/
 example :

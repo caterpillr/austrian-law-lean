@@ -34,9 +34,9 @@ Jagdgesetz Baumschule Vorkehrungen‘: 0 Treffer), 25. Dezember 2026. Keine ziti
 
 ## Befunde
 
-* **Seit April 2022 kein Ersatz für ganzjährig geschonte Tiere (`geschont_seit_2022_nicht`):** Für einen Schaden durch ein
+* **Seit April 2022 kein Ersatz für ganzjährig geschonte Tiere:** Für einen Schaden durch ein
   ganzjährig geschontes Tier gibt § 54 Abs 1 seit dem 1. April 2022 keinen Anspruch mehr; davor war „allen entstandenen“ Schaden zu
-  ersetzen (`geschont_davor_ersetzt`).
+  ersetzen. Die Änderung nimmt im Modell nur Ansprüche weg (`novelle_2022_nur_enger`).
 * **Keine Meldefrist in §§ 54 bis 56:** Anders als in Burgenland, der Steiermark und Vorarlberg nennen diese Paragraphen keine
   Frist zur Meldung an die Jagdausübungsberechtigte; das Modell hat darum keine.
 
@@ -52,7 +52,7 @@ Jagdgesetz Baumschule Vorkehrungen‘: 0 Treffer), 25. Dezember 2026. Keine ziti
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 54, 55 Tiroler Jagdgesetz 2004 | `geschont_seit_2022_nicht`, `geschont_davor_ersetzt`, `vereitelt_verliert`
+-- Modultabelle: §§ 54, 55 Tiroler Jagdgesetz 2004 | `novelle_2022_nur_enger`
 
 namespace AustrianLawLean.TirJagdG.Wildschaden
 
@@ -122,24 +122,37 @@ def ernteschadenCent (verlust ersparterAufwand ausgleichDurchWiederanbau : Nat) 
 
 /-! ## Sätze -/
 
-/-- Seit dem 1. April 2022 gibt es für den Schaden durch ein ganzjährig geschontes Tier keinen Ersatz nach § 54. -/
+/-- Seit dem 1. April 2022 gibt es für den Schaden durch ein ganzjährig geschontes Tier keinen Ersatz nach § 54 (ausgewiesen:
+    entfaltet die Definition). -/
 theorem geschont_seit_2022_nicht (tag : Datum) (s : Schaden) (h : Datum.lt tag geltungsbeginn = false) (hv : s.vereinbarung = false)
     (h22 : Datum.lt tag beginn2022 = false) (hw : s.verursacher = .wild) (hg : s.ganzjaehrigGeschont = true) :
     ersatz tag s = some .nein := by
   simp [ersatz, h, hv, h22, hw, hg]
 
 /-- Zwischen dem 1. Oktober 2015 und dem 31. März 2022 war auch dieser Schaden zu ersetzen, wenn das Tier jagdbar war, der
-    Geschädigte nichts vereitelt hatte und kein Fall des § 55 Abs 3 oder 4 vorlag. -/
+    Geschädigte nichts vereitelt hatte und kein Fall des § 55 Abs 3 oder 4 vorlag (ausgewiesen: entfaltet die Definition). -/
 theorem geschont_davor_ersetzt (tag : Datum) (s : Schaden) (h : Datum.lt tag geltungsbeginn = false) (hv : s.vereinbarung = false)
     (h22 : Datum.lt tag beginn2022 = true) (hw : s.verursacher = .wild) (hj : s.jagdbar = true)
     (hm : s.massnahmeUnwirksam = false) (hs : s.gegenstand = .sonstiges) : ersatz tag s = some .ja := by
   simp [ersatz, h, hv, h22, hw, hj, hm, hs]
 
 /-- Wer die Abwehrmaßnahmen unwirksam macht, verliert den Anspruch auf Ersatz des Wildschadens, auch wenn alle Vorkehrungen
-    getroffen waren. -/
+    getroffen waren (ausgewiesen: entfaltet die Definition). -/
 theorem vereitelt_verliert (tag : Datum) (s : Schaden) (h : Datum.lt tag geltungsbeginn = false) (hv : s.vereinbarung = false)
     (hw : s.verursacher = .wild) (hm : s.massnahmeUnwirksam = true) : ersatz tag s = some .nein := by
   simp [ersatz, h, hv, hw, hm]
+
+/-- Was nach der Fassung ab 1. April 2022 zu ersetzen ist, war bei gleichem Sachverhalt auch davor zu ersetzen. -/
+theorem novelle_2022_nur_enger (alt neu : Datum) (s : Schaden) (ha : Datum.lt alt geltungsbeginn = false)
+    (h1 : Datum.lt alt beginn2022 = true) (h2 : Datum.lt neu beginn2022 = false) (h : ersatz neu s = some .ja) :
+    ersatz alt s = some .ja := by
+  unfold ersatz at h ⊢
+  cases hv : s.vereinbarung
+  · cases hw : s.verursacher
+    · simp [ha]
+    · cases hj : s.jagdbar <;> cases hg : s.ganzjaehrigGeschont <;> cases hm : s.massnahmeUnwirksam <;>
+        simp_all
+  · simp [hv] at h
 
 /-! ## Beispiele -/
 
@@ -164,6 +177,9 @@ example :
   decide
 
 example : ernteschadenCent 100000 20000 30000 = 50000 ∧ ernteschadenCent 100000 120000 0 = 0 := by decide
+
+example : ersatz ⟨2020, 6, 1⟩ musterSchaden = some .ja :=
+  novelle_2022_nur_enger _ ⟨2026, 6, 1⟩ _ (by decide) (by decide) (by decide) (by decide)
 
 /-- Anwendung der drei Sätze. -/
 example : ersatz ⟨2026, 6, 1⟩ { musterSchaden with ganzjaehrigGeschont := true } = some .nein :=
