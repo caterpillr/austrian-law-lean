@@ -1945,6 +1945,7 @@ import AustrianLawLean.Fragen.Mietvertragscheck
 import AustrianLawLean.Fragen.Minderheitenrechte
 import AustrianLawLean.Fragen.MindestsicherungTirol
 import AustrianLawLean.Fragen.Monatsfrist
+import AustrianLawLean.Fragen.MtdBerufsausuebung
 import AustrianLawLean.Fragen.Musikschulen
 import AustrianLawLean.Fragen.Mutterschutz
 import AustrianLawLean.Fragen.Nachbarn
@@ -1957,6 +1958,7 @@ import AustrianLawLean.Fragen.Naturabgaben
 import AustrianLawLean.Fragen.NotarAmt
 import AustrianLawLean.Fragen.Notargebuehren
 import AustrianLawLean.Fragen.Notariatstarif
+import AustrianLawLean.Fragen.NotariatstarifWeitere
 import AustrianLawLean.Fragen.NotstandshilfeAllaussagen
 import AustrianLawLean.Fragen.Oeffnungszeiten
 import AustrianLawLean.Fragen.OehBeitrag
@@ -3163,7 +3165,10 @@ import AustrianLawLean.MSchG.KarenzSchutz
 import AustrianLawLean.MSchG.Mutterschutz
 import AustrianLawLean.MSchG.Schutzfristen
 import AustrianLawLean.MSchG.SchutzfristenAllgemein
+import AustrianLawLean.MTDG.Anerkennung
+import AustrianLawLean.MTDG.Ausuebung
 import AustrianLawLean.MTDG.Berechtigung
+import AustrianLawLean.MTDG.Dienstleistung
 import AustrianLawLean.MTDG.Pflichten
 import AustrianLawLean.NAeG.Namensaenderung
 import AustrianLawLean.NAG.DauerFamilie
@@ -3307,7 +3312,12 @@ import AustrianLawLean.NRWO.Wahlvorschlag
 import AustrianLawLean.NSchG.Begriffe
 import AustrianLawLean.NSchG.Monat
 import AustrianLawLean.NSchG.Sonderruhegeld
+import AustrianLawLean.NTG.Bemessung
+import AustrianLawLean.NTG.Sondertarife
 import AustrianLawLean.NTG.Tarif
+import AustrianLawLean.NTG.Zahlung
+import AustrianLawLean.NTG.Zeitgebuehr
+import AustrianLawLean.NTG.Zuschlaege
 import AustrianLawLean.NVG.Beitrag
 import AustrianLawLean.NVG.Hinterbliebene
 import AustrianLawLean.NVG.Pension
