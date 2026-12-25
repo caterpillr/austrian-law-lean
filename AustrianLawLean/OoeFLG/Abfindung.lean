@@ -72,6 +72,9 @@ Abfrage gemacht.
 
 ## Lesarten
 
+* **Bergbauberechtigte (Lesart):** Ihre Zustimmung verlangt das Modell auch dort, wo es ohne Zustimmung der Eigentümer geht; der
+  Wortlaut hebt nur die der Eigentümer ausdrücklich auf.
+
 * **Geldabfindung ist Pflicht:** „ist … abzugelten“, wenn alle Zustimmungen vorliegen (Burgenland und Kärnten sagen „kann“).
 * **Aufteilung nur auf Antrag aller:** „von allen Miteigentümern“; für die Vereinigung mehrerer Ansprüche nennt § 19 keine Regel.
 * **Fünf Prozent beim besonderen Wert:** Die Grenze gilt nach dem Wortlaut nur „ohne Zustimmung der Partei“ und nur für eine
@@ -147,7 +150,7 @@ def zuteilbar (stichtag : Datum) (vollstaendigeUmstellung : Wertung) (zustimmung
 def verhaeltnisOk (stichtag : Datum) (flaecheAlt wertAlt flaecheNeu wertNeu : Nat) (unvermeidlich : Wertung) : Option Wertung :=
   if gilt ⟨2001, 9, 1⟩ stichtag then verhaeltnis flaecheAlt wertAlt flaecheNeu wertNeu unvermeidlich else none
 
-/-- § 19 Abs 9: höchstens fünf Prozent Unterschied. -/
+/-- § 19 Abs 9: höchstens fünf Prozent Unterschied. `anspruch` ist der Abfindungsanspruch nach Abzug der Geldabfindung und der Grundaufbringung (§ 19 Abs 1 und 9), nicht der volle Anspruch. -/
 def unterschiedOk (stichtag : Datum) (anspruch wert : Nat) : Wertung :=
   if gilt ⟨2001, 9, 1⟩ stichtag then .ofBool (unterschiedZulaessig anspruch wert) else .offen
 
@@ -241,14 +244,15 @@ def schadenersatz (gesetzwidrig : Wertung) (rechtskraft beschwerde : Datum) : Op
   else if Datum.le beschwerde (vierWochenEnde rechtskraft) then some gesetzwidrig
   else some .nein
 
-/-- § 20a Abs 2 letzter Satz: Bereits gewährte Ausgleichsbeträge sind anzurechnen (Beträge in Cent; nie unter null). -/
+/-- § 20a Abs 2 letzter Satz: Bereits gewährte Ausgleichsbeträge sind anzurechnen (Beträge in Cent; nie unter null). Rechnet nur; ob § 20a am Stichtag gilt, prüft `schadenersatz`. -/
 def ersatzBetrag (schaden bereitsGewaehrt : Nat) : Nat := schaden - bereitsGewaehrt
 
 /-! ## § 25: Pacht und Miete -/
 
 /-- § 25 Abs 2 und 4: Frist zur Kündigung ab Rechtskraft (Pacht drei Monate, Miete ein Monat). -/
 def kuendigungsfrist (miete : Bool) (rechtskraft kuendigung : Datum) : Option Wertung :=
-  if gilt ⟨1979, 9, 13⟩ rechtskraft && !aussetzung2020 rechtskraft (rechtskraft.plusMonate (if miete then 1 else 3)) then
+  if gilt ⟨1979, 9, 13⟩ rechtskraft && !aussetzung2020 rechtskraft
+      (AustrianLawLean.Grundlagen.Fristende.fristendeAvg33 (rechtskraft.plusMonate (if miete then 1 else 3))) then
     some (if Datum.lt kuendigung rechtskraft then .offen
       else kuendigungRechtzeitig (if miete then 1 else 3) rechtskraft kuendigung) else none
 
@@ -258,6 +262,14 @@ def vertragsende (miete : Bool) (kuendigung laufendEnde : Datum) (vereinbart : O
   if gilt ⟨1979, 9, 13⟩ kuendigung then vertragsEnde (if miete then 1 else 3) kuendigung laufendEnde vereinbart else none
 
 /-! ## Sätze und Beispiele -/
+
+/-- Voraussetzungen der Übernahme: ohne Plan der gemeinsamen Anlagen und nach Rechtskraft des Zusammenlegungsplanes nicht. -/
+example : uebernahmeZulaessig ⟨2026, 12, 25⟩ { musterUebernahme with planErlassen := false } = .nein ∧
+    uebernahmeZulaessig ⟨2026, 12, 25⟩ { musterUebernahme with vorRechtskraftDesPlanes := false } = .nein := by decide
+
+/-- Rechtskraft 21. 12. 2019: das Ende rückt in die Aussetzung 2020, die nicht gerechnet wird. -/
+example : kuendigungsfrist false ⟨2019, 12, 21⟩ ⟨2020, 3, 24⟩ = none := by decide +kernel
+
 
 /-- Mit allen Zustimmungen ist die Geldabfindung in Oberösterreich Pflicht, ohne die Zustimmung eines Rechtsinhabers nie. -/
 theorem geldabfindung_oe_pflicht :
@@ -280,7 +292,8 @@ theorem schlichtungstermin_noetig :
 /-- § 22 Abs 1 Z 3 nach der Rechtsprechung: Maßgeblich ist, ob die Bewirtschaftung unmöglich ist, nicht ob die Zufahrt günstig ist. -/
 def bewirtschaftbarBeiZufahrt (dadurchUnmoeglich : Wertung) : Wertung := dadurchUnmoeglich.nicht
 
-/-- **Rechtsprechungssatz** (VwGH 99/07/0020, ECLI:AT:VWGH:1999:1999070020.X01): Eine ungünstige Zufahrt, die die Bewirtschaftung
+/-- Ausgewiesen (Wortlaut § 22 Abs 1 Z 3; der Satz ist die Verneinung der Eingabe). Lesart nach VwGH 99/07/0020
+(ECLI:AT:VWGH:1999:1999070020.X01, zu einer Fassung vor 2014): Eine ungünstige Zufahrt, die die Bewirtschaftung
 nicht unmöglich macht, steht der vorläufigen Übernahme nicht entgegen; macht sie sie unmöglich, ist sie nicht zulässig. -/
 theorem unguenstige_zufahrt_hindert_nicht :
     uebernahmeZulaessig ⟨2026, 12, 25⟩ { musterUebernahme with bewirtschaftbar := bewirtschaftbarBeiZufahrt .nein } = .ja ∧

@@ -31,8 +31,8 @@ Dieser Baustein hat keinen eigenen Geltungsbeginn; die Module der Länder prüfe
 
 ## Befunde
 
-* **Verschobenes Ende (`antragsfrist_wochenende`):** Endet die zweimonatige Antragsfrist auf einem Samstag, ist der Montag
-  noch rechtzeitig.
+* **Verschobenes Ende (`antragsfrist_wochenende`):** Endet die zweimonatige Antragsfrist auf einem Samstag, ist zum Beispiel der
+  folgende Montag noch rechtzeitig (allgemein: der nächste Werktag).
 * **Ende des Vertrages bei später Kündigung (`ende_naechstes_jahr_offen`):** Endet das laufende Pachtjahr früher als drei Monate
   nach der Kündigung, sagt der Wortlaut nur, dass das Verhältnis frühestens nach drei Monaten endet; wann danach, bleibt offen.
 
@@ -53,7 +53,7 @@ unterbrochen oder gehemmt waren. Das Modell rechnet diese Unterbrechung nicht; d
 def aussetzung2020 (beginn ende : Datum) : Bool := Datum.le beginn ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende
 
 /-- Grenztage der Aussetzung 2020: eine Frist, die am 21. März 2020 endet oder am 1. Mai 2020 beginnt, ist nicht berührt. -/
-theorem aussetzung_grenzen :
+theorem flurAussetzung_grenzen :
     aussetzung2020 ⟨2020, 1, 1⟩ ⟨2020, 3, 21⟩ = false ∧ aussetzung2020 ⟨2020, 1, 1⟩ ⟨2020, 3, 22⟩ = true ∧
       aussetzung2020 ⟨2020, 4, 30⟩ ⟨2020, 6, 30⟩ = true ∧ aussetzung2020 ⟨2020, 5, 1⟩ ⟨2020, 6, 30⟩ = false := by decide
 
@@ -83,9 +83,11 @@ def kuendigungRechtzeitig (monate : Nat) (rechtskraft tag : Datum) : Wertung :=
 
 /-- Ende des Vertrages nach der Kündigung: mit dem laufenden Pachtjahr (oder dem sonst maßgebenden Zeitraum) `laufendEnde`,
 jedoch frühestens `minMonate` Monate nach der Kündigung. Eine abweichende Vereinbarung geht vor. Endet das laufende Jahr zu
-früh, ist das Ergebnis offen zwischen dem frühesten Tag und dem Ende des folgenden Jahres. `none`, wenn ein Datum vor 2000 liegt. -/
+früh, ist das Ergebnis offen zwischen dem frühesten Tag und dem Ende des folgenden Jahres. `none`, wenn ein Datum vor 2000 liegt oder
+auch das folgende Jahr vor dem frühesten Tag endet (dann passt `laufendEnde` nicht zur Kündigung). -/
 def vertragsEnde (minMonate : Nat) (kuendigung laufendEnde : Datum) (vereinbart : Option Datum) : Option Ende :=
-  if zaehlbar kuendigung && zaehlbar laufendEnde && vereinbart.all zaehlbar then
+  if zaehlbar kuendigung && zaehlbar laufendEnde && vereinbart.all zaehlbar
+      && (vereinbart.isSome || !Datum.lt (laufendEnde.plusJahre 1) (kuendigung.plusMonate minMonate)) then
     some (match vereinbart with
     | some d => .am d.toTag
     | none =>
@@ -93,12 +95,14 @@ def vertragsEnde (minMonate : Nat) (kuendigung laufendEnde : Datum) (vereinbart 
       else .offen (kuendigung.plusMonate minMonate).toTag (laufendEnde.plusJahre 1).toTag)
   else none
 
-/-- Ist das laufende Jahr lang genug, endet der Vertrag mit ihm, für jedes Datum. -/
+/-- Ist das laufende Jahr lang genug, endet der Vertrag mit ihm, für jedes Datum ab dem Jahr 2000 und, soweit das folgende Jahr
+nicht vor dem frühesten Tag endet. -/
 theorem ende_mit_laufendem_jahr (m : Nat) (k l : Datum) (hk : zaehlbar k = true) (hl : zaehlbar l = true)
-    (h : Datum.le (k.plusMonate m) l = true) : vertragsEnde m k l none = some (.am l.toTag) := by
-  simp [vertragsEnde, hk, hl, h]
+    (h : Datum.le (k.plusMonate m) l = true) (hp : Datum.lt (l.plusJahre 1) (k.plusMonate m) = false) :
+    vertragsEnde m k l none = some (.am l.toTag) := by
+  simp [vertragsEnde, hk, hl, h, hp]
 
-/-- Eine Vereinbarung geht vor, für jedes Datum. -/
+/-- Eine Vereinbarung geht vor, für jedes Datum ab dem Jahr 2000. -/
 theorem ende_vereinbart (m : Nat) (k l d : Datum) (hk : zaehlbar k = true) (hl : zaehlbar l = true) (hd : zaehlbar d = true) :
     vertragsEnde m k l (some d) = some (.am d.toTag) := by
   simp [vertragsEnde, hk, hl, hd]
@@ -112,7 +116,7 @@ theorem ende_naechstes_jahr_offen :
 /-- Vor 2000 wird keine Frist gerechnet. -/
 example : antragRechtzeitig ⟨1999, 12, 31⟩ ⟨2000, 1, 3⟩ = none ∧ antragRechtzeitig ⟨2000, 1, 3⟩ ⟨2000, 1, 4⟩ = some true ∧
     kuendigungRechtzeitig 3 ⟨1999, 12, 31⟩ ⟨2000, 1, 3⟩ = .offen ∧
-    vertragsEnde 3 ⟨1999, 12, 31⟩ ⟨2000, 12, 31⟩ none = none := by decide +kernel
+    vertragsEnde 3 ⟨1999, 12, 31⟩ ⟨2000, 12, 31⟩ none = none ∧ vertragsEnde 3 ⟨2026, 10, 1⟩ ⟨2025, 6, 30⟩ none = none := by decide +kernel
 
 /-- Zwei Monate nach dem 5. August 2026 enden am Montag, 5. Oktober 2026. -/
 example : antragsfristEnde ⟨2026, 8, 5⟩ = ⟨2026, 10, 5⟩ := by decide +kernel

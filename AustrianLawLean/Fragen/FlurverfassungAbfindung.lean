@@ -40,7 +40,7 @@ gesetzwidrig. Ist eine Beschwerde auf Schadenersatz, die Sie erst am 30. Juni zu
 theorem frage_ktn_schadenersatz_frist : schadenersatz .ja ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = some .nein := by decide +kernel
 
 open AustrianLawLean.OoeFLG.Abfindung in
-/-- **Frage:** In Oberösterreich wollen Sie statt eines Grundstücks Geld. Alle, die daran ein Recht haben, sind einverstanden.
+/-- **Frage:** In Oberösterreich wollen Sie statt eines Grundstücks Geld. Sie und alle, die daran ein Recht haben, stimmen schriftlich zu, auch der Höhe.
 Kann die Behörde das ablehnen?
     **Antwort:** Nein, nach § 19 Abs 2 ist der Anspruch dann in Geld abzugelten. -/
 theorem frage_ooe_geld_pflicht : geldabfindungOoe ⟨2026, 12, 25⟩ true true = some .pflicht := by decide

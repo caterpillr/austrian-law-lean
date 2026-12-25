@@ -114,7 +114,7 @@ def aufzuteilen (stichtag : Datum) (dientZweck : Wertung) (antraege : Nat) : Wer
 def zuVereinigen (stichtag : Datum) (dientZweck : Wertung) (alleBegehren : Bool) : Wertung :=
   if gilt ⟨1979, 8, 8⟩ stichtag then dientZweck.und (.ofBool alleBegehren) else .offen
 
-/-- § 25 Abs 8: höchstens fünf Prozent Unterschied; `offen` vor dem 8. August 1979. -/
+/-- § 25 Abs 8: höchstens fünf Prozent Unterschied; `offen` vor dem 8. August 1979. `anspruch` ist der Abfindungsanspruch nach Abzug der Geldabfindung und der Grundaufbringung (§ 25 Abs 7), nicht der volle Anspruch. -/
 def unterschiedOk (stichtag : Datum) (anspruch wert : Nat) : Wertung :=
   if gilt ⟨1979, 8, 8⟩ stichtag then .ofBool (unterschiedZulaessig anspruch wert) else .offen
 
@@ -186,7 +186,8 @@ def schadenersatz (gesetzwidrig : Wertung) (rechtskraft beschwerde : Datum) : Op
 
 /-- § 35 Abs 2 und 4: Frist zur Kündigung ab Rechtskraft (Pacht drei Monate, Miete ein Monat). -/
 def kuendigungsfrist (miete : Bool) (rechtskraft kuendigung : Datum) : Option Wertung :=
-  if gilt ⟨2014, 1, 1⟩ rechtskraft && !aussetzung2020 rechtskraft (rechtskraft.plusMonate (if miete then 1 else 3)) then
+  if gilt ⟨2014, 1, 1⟩ rechtskraft && !aussetzung2020 rechtskraft
+      (AustrianLawLean.Grundlagen.Fristende.fristendeAvg33 (rechtskraft.plusMonate (if miete then 1 else 3))) then
     some (if Datum.lt kuendigung rechtskraft then .offen
       else kuendigungRechtzeitig (if miete then 1 else 3) rechtskraft kuendigung) else none
 
@@ -196,6 +197,14 @@ def vertragsende (miete : Bool) (kuendigung laufendEnde : Datum) (vereinbart : O
   if gilt ⟨2014, 1, 1⟩ kuendigung then vertragsEnde (if miete then 1 else 3) kuendigung laufendEnde vereinbart else none
 
 /-! ## Sätze und Beispiele -/
+
+/-- Voraussetzungen der Übernahme: ohne Plan der gemeinsamen Anlagen und nach Rechtskraft des Zusammenlegungsplanes nicht. -/
+example : uebernahmeZulaessig ⟨2026, 12, 25⟩ { musterUebernahme with planErlassen := false } = .nein ∧
+    uebernahmeZulaessig ⟨2026, 12, 25⟩ { musterUebernahme with vorRechtskraftDesPlanes := false } = .nein := by decide
+
+/-- Rechtskraft 21. 12. 2019: das Ende rückt in die Aussetzung 2020, die nicht gerechnet wird. -/
+example : kuendigungsfrist false ⟨2019, 12, 21⟩ ⟨2020, 3, 24⟩ = none := by decide +kernel
+
 
 /-- Eine vollständige Umstellung braucht die Zustimmung; ohne Umstellung ist die Zuteilung nach diesem Satz frei; bei offener
 Wertung ohne Zustimmung offen. -/

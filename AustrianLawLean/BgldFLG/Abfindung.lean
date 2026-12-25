@@ -42,9 +42,9 @@ Wortlaut (Auszug):
 ## Geltungsbeginn
 
 Nach RIS „ab“: § 15 seit 22. Oktober 1970; § 29 seit 8. September 1979; § 21 und § 22 seit 9. Juli 1996; § 20, § 26 und § 27b
-seit 1. Jänner 2014 (§ 109 Abs 1 Bgld. FLG nennt § 26 Abs 1 und § 27b Abs 1). Für einen Stichtag davor geben die
+seit 1. Jänner 2014 (§ 109 Abs 1 Bgld. FLG nennt § 20 Abs 5, § 26 Abs 1 und § 27b Abs 1). Für einen Stichtag davor geben die
 Funktionen `offen` oder `none`; frühere Fassungen sind nicht gelesen. Bei § 26 Abs 5 und 6 ist die Grenze 2014 eine
-vorsichtige **Lesart**: Die Änderung von 2014 betraf nach § 109 Abs 1 nur Abs 1.
+vorsichtige **Lesart**: Die Änderung von 2014 betraf nach § 109 Abs 1 von § 26 nur Abs 1.
 
 ## Rechtsprechung
 
@@ -55,6 +55,9 @@ Verwaltungsgerichtshof nach dem Flächen-Wert-Verhältnis (66 Treffer) behandelt
 Abweichung. Zu §§ 15, 20, 22, 26 Abs 5 und 6, 27b und 29 ist keine eigene Abfrage gemacht.
 
 ## Lesarten
+
+* **Bergbauberechtigte (Lesart):** Ihre Zustimmung verlangt das Modell auch dort, wo es ohne Zustimmung der Eigentümer geht; der
+  Wortlaut hebt nur die der Eigentümer ausdrücklich auf.
 
 * **Geldabfindung ist Ermessen:** „kann … abgegolten werden“; die Zustimmungen sind notwendig, nicht hinreichend.
 * **Aufteilung und Vereinigung:** „sind … aufzuteilen“ ist eine Pflicht, wenn beide Voraussetzungen vorliegen; ob die Aufteilung
@@ -197,8 +200,8 @@ def musterUebernahme : Uebernahme :=
 /-- Schweigen allein genügt (§ 26 Abs 1 lit e). -/
 theorem uebernahme_nur_schweigende : uebernahmeZulaessig ⟨2026, 12, 25⟩ musterUebernahme = .ja := by decide
 
-/-- Fehlt die Rechtskraft des Bewertungsplans oder die Absteckung, ist die Übernahme nicht zulässig, auch wenn alle
-zustimmen und die Wertungen offen sind. -/
+/-- Fehlt die Rechtskraft des Bewertungsplans oder die Absteckung, ist die Übernahme nicht zulässig; gezeigt an
+zwei Fällen mit drei Schweigenden. -/
 theorem uebernahme_ohne_rechtskraft :
     uebernahmeZulaessig ⟨2026, 12, 25⟩ { musterUebernahme with erforderlich := .offen, ausweisUndPlanRechtskraeftig := false } = .nein ∧
       uebernahmeZulaessig ⟨2026, 12, 25⟩ { musterUebernahme with abgestecktUndGehoert := false } = .nein := by decide
@@ -266,7 +269,8 @@ theorem schadenersatz_nach_frist :
 /-- § 29 Abs 2 und 4: Frist zur Kündigung ab Rechtskraft des Bescheides (Pacht drei Monate, Miete ein Monat). `none` vor dem
 8. September 1979. -/
 def kuendigungsfrist (miete : Bool) (rechtskraft kuendigung : Datum) : Option Wertung :=
-  if gilt ⟨1979, 9, 8⟩ rechtskraft && !aussetzung2020 rechtskraft (rechtskraft.plusMonate (if miete then 1 else 3)) then
+  if gilt ⟨1979, 9, 8⟩ rechtskraft && !aussetzung2020 rechtskraft
+      (AustrianLawLean.Grundlagen.Fristende.fristendeAvg33 (rechtskraft.plusMonate (if miete then 1 else 3))) then
     some (if Datum.lt kuendigung rechtskraft then .offen
       else kuendigungRechtzeitig (if miete then 1 else 3) rechtskraft kuendigung) else none
 
@@ -283,6 +287,13 @@ theorem kuendigung_frist_unterschied :
   decide +kernel
 
 /-! ## Vergleich und Beispiele -/
+
+/-- § 26 Abs 1: ohne Plan der gemeinsamen Anlagen und nach Rechtskraft des Zusammenlegungsplanes keine Übernahme. -/
+example : uebernahmeZulaessig ⟨2026, 12, 25⟩ { musterUebernahme with planErlassen := false } = .nein ∧
+    uebernahmeZulaessig ⟨2026, 12, 25⟩ { musterUebernahme with vorRechtskraftDesPlanes := false } = .nein := by decide
+
+/-- Rechtskraft 21. 12. 2019: das Ende rückt in die Aussetzung 2020, die nicht gerechnet wird. -/
+example : kuendigungsfrist false ⟨2019, 12, 21⟩ ⟨2020, 3, 24⟩ = none := by decide +kernel
 
 /-- Eine einzige Miteigentümerin genügt für die Aufteilung (§ 20 Abs 5). -/
 theorem aufteilung_ein_antrag_bgld : aufzuteilen ⟨2026, 12, 25⟩ .ja 1 = .ja ∧ aufzuteilen ⟨2026, 12, 25⟩ .ja 0 = .nein ∧
