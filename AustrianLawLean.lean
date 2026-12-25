@@ -1276,8 +1276,11 @@ import AustrianLawLean.EStG.Zuschlaege
 import AustrianLawLean.EStG.Zuzugsbeguenstigung
 import AustrianLawLean.EuWO.Mandatsverteilung
 import AustrianLawLean.EuWO.Nachruecken
+import AustrianLawLean.EuWO.Stimmabgabe
 import AustrianLawLean.EuWO.Stimmzettel
 import AustrianLawLean.EuWO.Waehlerverzeichnis
+import AustrianLawLean.EuWO.Wahlbehoerden
+import AustrianLawLean.EuWO.Wahlhandlung
 import AustrianLawLean.EuWO.Wahlkarte
 import AustrianLawLean.EuWO.Wahlrecht
 import AustrianLawLean.EuWO.Wahlvorschlag
@@ -1742,6 +1745,7 @@ import AustrianLawLean.Fragen.ErstattungGesamt
 import AustrianLawLean.Fragen.Erwachsenenschutz
 import AustrianLawLean.Fragen.Europawahl
 import AustrianLawLean.Fragen.EuropawahlAblauf
+import AustrianLawLean.Fragen.EuropawahlWahltag
 import AustrianLawLean.Fragen.Fachhochschule
 import AustrianLawLean.Fragen.Fahrgastrechte
 import AustrianLawLean.Fragen.FahrlaessigeToetung
@@ -1835,6 +1839,7 @@ import AustrianLawLean.Fragen.HaltenParkenAllgemein
 import AustrianLawLean.Fragen.Hausbesorger
 import AustrianLawLean.Fragen.Heeresgebuehren
 import AustrianLawLean.Fragen.Heimarbeit
+import AustrianLawLean.Fragen.HeimarbeitTarife
 import AustrianLawLean.Fragen.Heime
 import AustrianLawLean.Fragen.HeimeVertiefung
 import AustrianLawLean.Fragen.Heimopfer
@@ -1899,6 +1904,7 @@ import AustrianLawLean.Fragen.Kinderschutz
 import AustrianLawLean.Fragen.Kinderwunsch
 import AustrianLawLean.Fragen.Kinderzuschlag
 import AustrianLawLean.Fragen.Kleingarten
+import AustrianLawLean.Fragen.KleingartenAnlagen
 import AustrianLawLean.Fragen.KleingartenFristen
 import AustrianLawLean.Fragen.Kleingartengesetz
 import AustrianLawLean.Fragen.KleingartenRueckforderung
@@ -2608,8 +2614,12 @@ import AustrianLawLean.HbG.Raeumung
 import AustrianLawLean.HebG.Berechtigung
 import AustrianLawLean.HebG.Pflichten
 import AustrianLawLean.HeimarbG.Aufloesung
+import AustrianLawLean.HeimarbG.Ausgabe
 import AustrianLawLean.HeimarbG.Entgelt
+import AustrianLawLean.HeimarbG.Gesamtvertrag
+import AustrianLawLean.HeimarbG.Nachweise
 import AustrianLawLean.HeimarbG.Pflichten
+import AustrianLawLean.HeimarbG.Tarif
 import AustrianLawLean.HeimarbG.Urlaub
 import AustrianLawLean.HeimarbG.UrlaubEnde
 import AustrianLawLean.HeimAufG.Aufhebung
@@ -4904,7 +4914,11 @@ import AustrianLawLean.WKG.Grundumlage
 import AustrianLawLean.WKG.Kammerumlage
 import AustrianLawLean.WKG.Neugruendung
 import AustrianLawLean.WKJHG.JungeErwachsene
+import AustrianLawLean.WKlG.Altbestand
+import AustrianLawLean.WKlG.Anlagen
 import AustrianLawLean.WKlG.Bebauung
+import AustrianLawLean.WKlG.Fristen
+import AustrianLawLean.WKlG.Gemeinschaft
 import AustrianLawLean.WKlG.Verfahren
 import AustrianLawLean.WLSG.Strafrahmen
 import AustrianLawLean.WLSG.Tatbestaende
