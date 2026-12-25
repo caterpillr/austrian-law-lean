@@ -2,6 +2,7 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.LandesProstitution.Gemeinsam
+import AustrianLawLean.Grundlagen.DatumZurueck
 
 /-!
 # Steiermärkisches Prostitutionsgesetz (Verfahren: Verlässlichkeit, Entziehung, Schließung, Versuch, Fristen, Übergang)
@@ -124,9 +125,10 @@ example : ({ beispielVerurteilung with tagessaetze := 181, getilgt := true }).sc
 example : ({ beispielVerurteilung with tagessaetze := 181, auskunftBeschraenkt := true }).schliesstAus = false := by decide
 example : ({ beispielVerurteilung with tagessaetze := 181, einschlaegig := false }).schliesstAus = false := by decide
 
-/-- Liegt die Strafe vom `t` innerhalb der letzten fünf Jahre vor dem Stichtag (bis einschließlich des Jahrestags)? -/
+/-- Liegt die Strafe vom `t` innerhalb der letzten fünf Jahre vor dem Stichtag (bis einschließlich des Jahrestags)?
+Zurückgerechnet wird über `DatumZurueck.monateZurueck` (60 Monate). -/
 def inFuenfJahren (stichtag t : Datum) : Bool :=
-  Datum.le t stichtag && Datum.le stichtag (Datum.plusJahre t 5)
+  Datum.le t stichtag && Datum.le (DatumZurueck.monateZurueck stichtag 60) t
 
 /-- § 6 Z 3 lit b: mehr als zweimal bestraft innerhalb von fünf Jahren. Eingaben: der Stichtag und die Tage der Bestrafungen
 nach § 15 Abs 1 Z 1 bis 8. Lesart A zählt die letzten fünf Jahre vor dem Stichtag, Lesart B irgendeinen Fünfjahreszeitraum
