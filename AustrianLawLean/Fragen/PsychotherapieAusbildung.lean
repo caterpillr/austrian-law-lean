@@ -17,7 +17,7 @@ open AustrianLawLean.PsychThG.AusbildungUebergang in
 /-- **Frage:** Ich habe das alte Propädeutikum im Jahr 2024 begonnen. Kann ich es am 1. Oktober 2030 noch nach altem Recht abschließen?
     **Antwort:** Nein. Der Abschluss nach altem Recht geht bis längstens 30. September 2030 (§ 60 Abs 1 PThG 2024). -/
 theorem frage_propaedeutikum_oktober_2030 :
-    propaedeutikumAbschliessbar ⟨some ⟨2024, 3, 1⟩, none, none⟩ ⟨2030, 10, 1⟩ = some false := by decide
+    propaedeutikumAbschliessbar ⟨some ⟨2024, 3, 1⟩, none, none, none⟩ ⟨2030, 10, 1⟩ = some false := by decide
 
 open AustrianLawLean.PsychThG.AusbildungUebergang in
 /-- **Frage:** Ich habe das Propädeutikum schon 2024 abgeschlossen und beginne das alte Fachspezifikum erst 2025. Darf ich die
@@ -25,7 +25,7 @@ open AustrianLawLean.PsychThG.AusbildungUebergang in
     **Antwort:** Offen. § 60 Abs 4 nennt nur, wer vor 2025 begonnen hat oder das Propädeutikum erst nach dem Inkrafttreten
     abschließt; mein Fall steht in keiner Ziffer. Das Modell sagt „nicht geregelt“. -/
 theorem frage_propaedeutikum_vor_2025 :
-    fachspezifikumBis ⟨none, some ⟨2024, 6, 1⟩, some ⟨2025, 9, 1⟩⟩ = .nichtGeregelt := by decide
+    fachspezifikumBis ⟨none, some ⟨2024, 6, 1⟩, some ⟨2025, 9, 1⟩, none⟩ = .nichtGeregelt := by decide
 
 open AustrianLawLean.PsychThG.AusbildungUebergang in
 /-- **Frage:** Ich möchte im November 2030 neu in ein altes Fachspezifikum aufgenommen werden. Geht das noch?

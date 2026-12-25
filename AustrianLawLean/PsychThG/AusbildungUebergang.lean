@@ -66,7 +66,7 @@ Abgefragt am 25. Dezember 2026 mit `ris.py judikatur "PThG 2024 §60"` bei VwGH 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 60, 61, 62, 63 PThG 2024 | `propaedeutikum_bis_2030`, `vorAbgeschlossenNichtGeregelt`, `antrag_ohne_nachweis_bis_maerz_2039`, `neuaufnahme_bis_oktober_2030`
+-- Modultabelle: §§ 60, 61, 62, 63 PThG 2024 | `vorAbgeschlossenNichtGeregelt`, `antrag_ohne_nachweis_bis_maerz_2039`, `neuaufnahme_bis_oktober_2030`
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
 
@@ -80,6 +80,8 @@ structure Ausbildung where
   propaedeutikumBeginn : Option Datum
   propaedeutikumAbschluss : Option Datum
   fachspezifikumBeginn : Option Datum
+  /-- § 61 Abs 3: Tag der Neuaufnahme in das Fachspezifikum (`none`: nicht bekannt). -/
+  fachspezifikumAufnahme : Option Datum
 
 /-- § 60 Abs 1: Das Propädeutikum kann nach altem Recht bis 30. September 2030 abgeschlossen werden (Z 1 und 3 decken
     Beginn vor und nach dem Inkrafttreten; Z 2 ist ein Sonderfall von Z 3).
@@ -92,13 +94,14 @@ def propaedeutikumAbschliessbar (a : Ausbildung) (abschluss : Datum) : Option Bo
 
 /-- § 60 Abs 2, 3: Wer ab dem Inkrafttreten das alte Propädeutikum absolviert, braucht die Handlungsfähigkeit und die
     Voraussetzungen eines Bachelorstudiums; Personen nach Abs 1 Z 1 und 2 (Beginn vorher oder Voraussetzungen nach altem § 10
-    Abs 1 Z 2, 4 oder 5) brauchen die zweite nicht. `tag` ist der Tag des Absolvierens; `none` vor dem Inkrafttreten.
+    Abs 1 Z 2, 4 oder 5) brauchen die zweite nicht. `tag` ist der Tag des Absolvierens; `none` vor dem Inkrafttreten, nach dem
+    30. September 2030 `some false` (§ 60 Abs 1).
     @key 20012578/p60/abs2
     @key 20012578/p60/abs3 -/
 def propaedeutikumVoraussetzungenErfuellt (tag beginn : Datum) (handlungsfaehig bachelorReif altVoraussetzungen : Bool) :
     Option Bool :=
   if Datum.lt tag inkraft then none
-  else some (handlungsfaehig && (bachelorReif || Datum.lt beginn inkraft || altVoraussetzungen))
+  else some (Datum.le tag propaedeutikumBis && handlungsfaehig && (bachelorReif || Datum.lt beginn inkraft || altVoraussetzungen))
 
 /-- Ergebnis für den Abschluss des Fachspezifikums nach altem Recht. -/
 inductive Erfasst where
@@ -108,17 +111,27 @@ inductive Erfasst where
   | nichtGeregelt
   deriving DecidableEq
 
-/-- § 60 Abs 4: Bis wann kann die Ausbildung nach altem Recht abgeschlossen werden?
+/-- § 60 Abs 4: Bis wann kann die Ausbildung nach altem Recht abgeschlossen werden? Die Sperre des § 61 Abs 3 wird an der
+    Aufnahme gemessen; ohne bekannte Aufnahme und mit Beginn nach dem 1. Oktober 2030 ist es `nichtGeregelt`. Ein Propädeutikum
+    nach dem 30. September 2030 oder nach dem Beginn des Fachspezifikums und ein Beginn nach dem 30. September 2038 sind nicht
+    erfasst (`nichtGeregelt`).
     @key 20012578/p60/abs4 -/
 def fachspezifikumBis (a : Ausbildung) : Erfasst :=
   match a.fachspezifikumBeginn with
   | none => .nichtGeregelt
   | some f =>
     if Datum.lt f inkraft then .bis ⟨2038, 9, 30⟩
-    else if Datum.lt ⟨2030, 10, 1⟩ f then .aufnahmeUnzulaessig
-    else match a.propaedeutikumAbschluss with
-      | some p => if Datum.le inkraft p then .bis ⟨2038, 9, 30⟩ else .nichtGeregelt
-      | none => .nichtGeregelt
+    else
+      let weiter : Erfasst :=
+        match a.propaedeutikumAbschluss with
+        | some p =>
+          if Datum.le inkraft p && Datum.le p propaedeutikumBis && Datum.le p f && Datum.le f ⟨2038, 9, 30⟩ then
+            .bis ⟨2038, 9, 30⟩
+          else .nichtGeregelt
+        | none => .nichtGeregelt
+      match a.fachspezifikumAufnahme with
+      | some d => if Datum.le d ⟨2030, 10, 1⟩ then weiter else .aufnahmeUnzulaessig
+      | none => if Datum.lt ⟨2030, 10, 1⟩ f then .nichtGeregelt else weiter
 
 /-- § 60 Abs 5: Das Fachspezifikum darf ab Inkrafttreten nur absolvieren, wer handlungsfähig ist und das Propädeutikum
     erfolgreich abgeschlossen hat.
@@ -170,7 +183,7 @@ def altesVerfahrenZulaessig (antrag : Datum) : Bool := Datum.lt antrag inkraft
 
 /-! ## Sätze -/
 
-/-- Ein begonnenes Propädeutikum ist genau bis zum 30. September 2030 abschließbar. -/
+/-- Ausgewiesen (entfaltet die Definition): Ein begonnenes Propädeutikum ist genau bis zum 30. September 2030 abschließbar. -/
 theorem propaedeutikum_bis_2030 (a : Ausbildung) (b : Datum) (h : a.propaedeutikumBeginn = some b) (t : Datum) :
     propaedeutikumAbschliessbar a t = some (Datum.le t ⟨2030, 9, 30⟩) := by
   simp [propaedeutikumAbschliessbar, propaedeutikumBis, h]
@@ -178,8 +191,8 @@ theorem propaedeutikum_bis_2030 (a : Ausbildung) (b : Datum) (h : a.propaedeutik
 /-- Lücke des Wortlauts: Propädeutikum vor 2025 abgeschlossen, Fachspezifikum erst danach begonnen: nicht genannt. -/
 theorem vorAbgeschlossenNichtGeregelt (a : Ausbildung) (p f : Datum) (hp : a.propaedeutikumAbschluss = some p)
     (hf : a.fachspezifikumBeginn = some f) (hpa : Datum.le inkraft p = false) (hfa : Datum.lt f inkraft = false)
-    (hfe : Datum.lt ⟨2030, 10, 1⟩ f = false) : fachspezifikumBis a = .nichtGeregelt := by
-  simp [fachspezifikumBis, hf, hp, hfa, hfe, hpa]
+    (hfe : Datum.lt ⟨2030, 10, 1⟩ f = false) (ha : a.fachspezifikumAufnahme = none) : fachspezifikumBis a = .nichtGeregelt := by
+  simp [fachspezifikumBis, hf, hp, hfa, hfe, hpa, ha]
 
 /-- Neuaufnahme nach dem 1. Oktober 2030 ist nicht mehr zulässig, am Tag selbst schon. -/
 theorem neuaufnahme_bis_oktober_2030 :
@@ -197,25 +210,33 @@ theorem vor_2025_begonnen (a : Ausbildung) (f : Datum) (hf : a.fachspezifikumBeg
 
 /-! ## Beispiele -/
 
-example : propaedeutikumAbschliessbar ⟨some ⟨2024, 1, 1⟩, none, none⟩ ⟨2030, 9, 30⟩ = some true := by
+example : propaedeutikumAbschliessbar ⟨some ⟨2024, 1, 1⟩, none, none, none⟩ ⟨2030, 9, 30⟩ = some true := by
   rw [propaedeutikum_bis_2030 _ ⟨2024, 1, 1⟩ rfl]; decide
-example : propaedeutikumAbschliessbar ⟨some ⟨2024, 1, 1⟩, none, none⟩ ⟨2030, 10, 1⟩ = some false := by decide
-example : propaedeutikumAbschliessbar ⟨none, none, none⟩ ⟨2026, 1, 1⟩ = none := by decide
+example : propaedeutikumAbschliessbar ⟨some ⟨2024, 1, 1⟩, none, none, none⟩ ⟨2030, 10, 1⟩ = some false := by decide
+example : propaedeutikumAbschliessbar ⟨none, none, none, none⟩ ⟨2026, 1, 1⟩ = none := by decide
 example : propaedeutikumVoraussetzungenErfuellt ⟨2025, 1, 1⟩ ⟨2025, 1, 1⟩ true true false = some true ∧
     propaedeutikumVoraussetzungenErfuellt ⟨2025, 1, 1⟩ ⟨2025, 1, 1⟩ true false true = some true ∧
     propaedeutikumVoraussetzungenErfuellt ⟨2025, 1, 1⟩ ⟨2025, 1, 1⟩ true false false = some false ∧
     propaedeutikumVoraussetzungenErfuellt ⟨2025, 3, 1⟩ ⟨2024, 10, 1⟩ true false false = some true ∧
     propaedeutikumVoraussetzungenErfuellt ⟨2025, 3, 1⟩ ⟨2024, 10, 1⟩ false true true = some false ∧
     propaedeutikumVoraussetzungenErfuellt ⟨2024, 12, 31⟩ ⟨2024, 10, 1⟩ true true true = none := by decide
-example : fachspezifikumBis ⟨none, some ⟨2024, 6, 1⟩, some ⟨2025, 6, 1⟩⟩ = .nichtGeregelt :=
-  vorAbgeschlossenNichtGeregelt _ _ _ rfl rfl (by decide) (by decide) (by decide)
-example : fachspezifikumBis ⟨none, some ⟨2025, 6, 1⟩, some ⟨2025, 9, 1⟩⟩ = .bis ⟨2038, 9, 30⟩ := by decide
-example : fachspezifikumBis ⟨none, none, some ⟨2024, 9, 1⟩⟩ = .bis ⟨2038, 9, 30⟩ :=
+example : propaedeutikumVoraussetzungenErfuellt ⟨2030, 9, 30⟩ ⟨2025, 1, 1⟩ true true false = some true ∧
+    propaedeutikumVoraussetzungenErfuellt ⟨2030, 10, 1⟩ ⟨2025, 1, 1⟩ true true false = some false := by decide
+example : fachspezifikumBis ⟨none, some ⟨2024, 6, 1⟩, some ⟨2025, 6, 1⟩, none⟩ = .nichtGeregelt :=
+  vorAbgeschlossenNichtGeregelt _ _ _ rfl rfl (by decide) (by decide) (by decide) rfl
+example : fachspezifikumBis ⟨none, some ⟨2025, 6, 1⟩, some ⟨2025, 9, 1⟩, none⟩ = .bis ⟨2038, 9, 30⟩ := by decide
+example : fachspezifikumBis ⟨none, none, some ⟨2024, 9, 1⟩, none⟩ = .bis ⟨2038, 9, 30⟩ :=
   vor_2025_begonnen _ _ rfl (by decide)
-example : fachspezifikumBis ⟨none, some ⟨2025, 1, 1⟩, some ⟨2025, 1, 1⟩⟩ = .bis ⟨2038, 9, 30⟩ := by decide
-example : fachspezifikumBis ⟨none, none, none⟩ = .nichtGeregelt := by decide
-example : fachspezifikumBis ⟨none, some ⟨2029, 1, 1⟩, some ⟨2030, 10, 1⟩⟩ = .bis ⟨2038, 9, 30⟩ ∧
-    fachspezifikumBis ⟨none, some ⟨2029, 1, 1⟩, some ⟨2030, 10, 2⟩⟩ = .aufnahmeUnzulaessig := by decide
+example : fachspezifikumBis ⟨none, some ⟨2025, 1, 1⟩, some ⟨2025, 1, 1⟩, none⟩ = .bis ⟨2038, 9, 30⟩ := by decide
+example : fachspezifikumBis ⟨none, none, none, none⟩ = .nichtGeregelt := by decide
+-- § 61 Abs 3 zählt die Aufnahme, nicht den Beginn.
+example : fachspezifikumBis ⟨none, some ⟨2029, 1, 1⟩, some ⟨2030, 10, 15⟩, some ⟨2030, 9, 30⟩⟩ = .bis ⟨2038, 9, 30⟩ ∧
+    fachspezifikumBis ⟨none, some ⟨2029, 1, 1⟩, some ⟨2030, 10, 15⟩, some ⟨2030, 10, 1⟩⟩ = .bis ⟨2038, 9, 30⟩ ∧
+    fachspezifikumBis ⟨none, some ⟨2029, 1, 1⟩, some ⟨2030, 10, 15⟩, some ⟨2030, 10, 2⟩⟩ = .aufnahmeUnzulaessig ∧
+    fachspezifikumBis ⟨none, some ⟨2029, 1, 1⟩, some ⟨2030, 10, 15⟩, none⟩ = .nichtGeregelt := by decide
+-- Propädeutikum nach dem 30. September 2030 oder erst nach dem Beginn des Fachspezifikums.
+example : fachspezifikumBis ⟨none, some ⟨2031, 1, 1⟩, some ⟨2029, 1, 1⟩, none⟩ = .nichtGeregelt ∧
+    fachspezifikumBis ⟨none, some ⟨2026, 1, 1⟩, some ⟨2025, 6, 1⟩, none⟩ = .nichtGeregelt := by decide
 example : fachspezifikumVoraussetzungenErfuellt true true = true ∧ fachspezifikumVoraussetzungenErfuellt true false = false := by decide
 example : meldungNach60Abs7 ⟨200, 300, 100, 200, 300, 600⟩ = true ∧ meldungNach60Abs7 ⟨199, 300, 100, 200, 300, 600⟩ = false ∧
     meldungNach60Abs7 ⟨200, 300, 99, 200, 300, 600⟩ = false ∧ meldungNach60Abs7 ⟨200, 300, 100, 200, 299, 600⟩ = false := by

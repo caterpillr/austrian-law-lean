@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Berufsberechtigung, Eintragung und Wiedereintragung (§§ 22, 24, 25, 26, 27 PThG 2024)
@@ -50,10 +51,9 @@ Psychotherapeutenliste stand, ist nach § 59 Abs 1 eingetragen und berechtigt (`
 
 ## Lesarten
 
-* **Drei Monate (§ 24 Abs 3, 4):** Ein Nachweis mit Datum `d` ist am Antragstag `a` nicht älter als drei Monate, wenn `a` nicht nach
-  `d` plus drei Kalendermonate liegt (Klemmregel am Monatsende). Ein Alterserfordernis an einen Nachweis, keine Frist: Es wird nicht
-  auf einen Werktag verschoben. Gegenlesart: Verschiebung eines auf Samstag, Sonntag oder Feiertag fallenden letzten Tages wie bei
-  einer Frist (§ 33 Abs 2 AVG); dann wäre der Nachweis noch am folgenden Werktag tauglich.
+* **Drei Monate (§ 24 Abs 3, 4):** Ein Nachweis mit Datum `d` ist am Antragstag `a` sicher nicht älter als drei Monate, wenn `a`
+  nicht nach `d` plus drei Kalendermonate liegt (Klemmregel am Monatsende). Fällt dieser Tag auf einen Samstag, Sonntag oder
+  Feiertag, ist offen, ob wie bei einer Frist (§ 33 Abs 2 AVG) bis zum nächsten Werktag verschoben wird; danach `nein`.
 * **Jahresgrenze (§ 25 Abs 2):** Am Jahrestag selbst lässt das Modell offen, ob „zumindest ein Jahr verstrichen“ ist und ob ein Besuch
   genau ein Jahr vorher noch „innerhalb des letzten Jahres“ liegt.
 * **Strafregister (§ 24 Abs 4):** Jeder Staat mit mehr als sechs Monaten Aufenthalt braucht seinen eigenen Nachweis; auf die
@@ -86,7 +86,7 @@ Keine Rechtsauskunft. Siehe README.
 
 -- Modultabelle: §§ 22, 24, 25, 27 PThG 2024 | `ohne_eintragung_nein`, `ohne_versicherung_nein`, `altliste_berechtigt`, `wiedereintragung_vor_jahr_ohne_fortbildung`
 
-open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Fristende
 
 namespace AustrianLawLean.PsychThG.Eintragung
 
@@ -158,11 +158,12 @@ def somatischZulaessig (a : Aussteller) : Bool := a == .allgemeinmedizin
 def psychischZulaessig (a : Aussteller) : Bool :=
   a == .facharztPsychiatrie || a == .klinischePsychologie || a == .psychotherapie
 
-/-- § 24 Abs 3 Satz 3, Abs 4 Satz 2: nicht älter als drei Monate im Zeitpunkt des Antrags (Lesart im Kopf).
+/-- § 24 Abs 3 Satz 3, Abs 4 Satz 2: nicht älter als drei Monate im Zeitpunkt des Antrags (Lesart im Kopf: `offen`, wenn nur
+    die Verschiebung eines freien letzten Tages den Antrag noch erfasst).
     @key 20012578/p24/abs3/satz3
     @key 20012578/p24/abs4/satz2 -/
-def nichtAelterAlsDreiMonate (nachweisTag antragTag : Datum) : Bool :=
-  Datum.le antragTag (nachweisTag.plusMonate 3)
+def nichtAelterAlsDreiMonate (nachweisTag antragTag : Datum) : Wertung :=
+  rechtzeitigMitOderOhneVerschiebung (nachweisTag.plusMonate 3) antragTag
 
 /-- Dauer eines Aufenthalts in den letzten fünf Jahren: volle Monate und Resttage. -/
 structure Aufenthalt where
@@ -260,7 +261,7 @@ def wiedereintragung (p : Person) (altAusbildungsnachweise nichtausuebungGemelde
 
 /-- § 25 Abs 3: Das Ergebnis „ja“ heißt: kein weiterer Nachweis nach dieser Bestimmung. Ist die Unterbrechung länger als fünf Jahre, braucht es innerhalb des letzten Jahres vor Aufnahme 2,5 ECTS
     (in Zehnteln: 25). Unter fünf Jahren wird nichts verlangt. Am Jahrestag des Besuchs bleibt es offen. `none` vor dem
-    Inkrafttreten. Die Für diese Funktion stehen in `Besuch.einheiten` Zehntel-ECTS statt Fortbildungseinheiten.
+    Inkrafttreten. Für diese Funktion stehen in `Besuch.einheiten` Zehntel-ECTS statt Fortbildungseinheiten.
     @key 20012578/p25/abs3 -/
 def wiederaufnahme (beginnUnterbrechung aufnahme : Datum) (l : List Besuch) : Option Wertung :=
   if Datum.lt aufnahme inkraft then none
@@ -341,7 +342,8 @@ theorem wiedereintragung_vor_jahr_ohne_fortbildung (streichung antrag : Datum) (
     fortbildungFuerWiedereintragung streichung antrag l = some .ja := by
   simp [fortbildungFuerWiedereintragung, h0, h]
 
-/-- Bei der Wiedereintragung zählen die Sprachkenntnisse nicht (§ 25 Abs 2 nennt Z 4 nicht). -/
+/-- Ausgewiesen (entfaltet die Definition): Bei der Wiedereintragung verlangt § 25 Abs 2 keinen neuen Sprachnachweis (Lesart); die
+    Berechtigung setzt die Kenntnisse weiter voraus (`berechtigt`). -/
 theorem sprache_unerheblich (p : Person) (a n : Bool) (s t : Datum) (l : List Besuch) :
     wiedereintragung { p with sprache := false } a n s t l = wiedereintragung { p with sprache := true } a n s t l := rfl
 
@@ -375,12 +377,14 @@ example : qualifikationsnachweis true false = true ∧ qualifikationsnachweis fa
     qualifikationsnachweis false false = false := by decide
 example : somatischZulaessig .allgemeinmedizin = true ∧ somatischZulaessig .facharztPsychiatrie = false := by decide
 example : psychischZulaessig .klinischePsychologie = true ∧ psychischZulaessig .allgemeinmedizin = false := by decide
--- Drei Monate: am 1. Oktober 2026 ausgestellt, bis einschließlich 1. Jänner 2027 nicht älter.
-example : nichtAelterAlsDreiMonate ⟨2026, 10, 1⟩ ⟨2027, 1, 1⟩ = true ∧
-    nichtAelterAlsDreiMonate ⟨2026, 10, 1⟩ ⟨2027, 1, 2⟩ = false := by decide
--- Monatsende: 30. November plus drei Monate ist der 28. Februar.
-example : nichtAelterAlsDreiMonate ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = true ∧
-    nichtAelterAlsDreiMonate ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = false := by decide
+-- Drei Monate: der 1. Jänner 2027 ist ein Feiertag (Freitag); bis Montag, 4. Jänner, ist es offen.
+example : nichtAelterAlsDreiMonate ⟨2026, 10, 1⟩ ⟨2027, 1, 1⟩ = .ja ∧
+    nichtAelterAlsDreiMonate ⟨2026, 10, 1⟩ ⟨2027, 1, 4⟩ = .offen ∧
+    nichtAelterAlsDreiMonate ⟨2026, 10, 1⟩ ⟨2027, 1, 5⟩ = .nein := by decide +kernel
+-- Monatsende: 30. November plus drei Monate ist der 28. Februar 2027, ein Sonntag.
+example : nichtAelterAlsDreiMonate ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = .ja ∧
+    nichtAelterAlsDreiMonate ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = .offen ∧
+    nichtAelterAlsDreiMonate ⟨2026, 11, 30⟩ ⟨2027, 3, 2⟩ = .nein := by decide +kernel
 example : mehrAlsSechsMonate ⟨6, 0, false⟩ = false ∧ mehrAlsSechsMonate ⟨6, 1, false⟩ = true ∧
     mehrAlsSechsMonate ⟨7, 0, false⟩ = true := by decide
 example : nachweiseVollstaendig [⟨6, 0, false⟩, ⟨40, 0, true⟩] = true ∧ nachweiseVollstaendig [⟨6, 1, false⟩, ⟨40, 0, true⟩] = false ∧

@@ -36,7 +36,8 @@ Funktionen mit Tag geben vorher `none`. Wer noch nach altem Recht ausgebildet wi
 ## Lesarten
 
 * **Stundenverhältnis:** 1:5 (§ 13 Abs 2 Z 3) und 1:4 (§ 14 Abs 2) sind Mindestanzahlen: Supervisionsstunden mal 5 bzw. 4 erreichen
-  mindestens die Behandlungsstunden.
+  mindestens die Behandlungsstunden. § 13 Abs 2 Z 3 nennt keine Bezugsgröße; dass 1:5 wie 1:4 zu den Behandlungsstunden steht
+  (§ 14 Abs 2), ist eine Lesart.
 * **Dreimalige Wiederholung (§ 18 Abs 5):** bis zu vier Antritte insgesamt.
 * **Stunden des § 17 Abs 1:** Der RIS-Text liest „auf sonstige gleichwertige Art. 5 000 Stunden“; der Satz ist so nicht
   flüssig lesbar (ob ein Text- oder Abkürzungsfehler vorliegt, ist nicht geprüft). Ob die Stunden absolviert sind, ist deshalb eine
@@ -80,7 +81,7 @@ Ausbildung gelten erst seit 1. Oktober 2026.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 10, 13, 14, 16, 17, 18, 20, 21 PThG 2024 | `vor_oktober_2026_keine_antwort`, `niedergelassen_strenger`, `vierter_antritt_letzter`, `nichts_auf_approbation_anrechenbar`
+-- Modultabelle: §§ 10, 13, 14, 16, 17, 18, 20, 21 PThG 2024 | `vor_oktober_2026_keine_antwort`, `niedergelassen_strenger`, `vierter_antritt_letzter`, `abs2_ersetzt_master_nicht`
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
 
@@ -97,7 +98,7 @@ structure Vorbildung where
   bachelorPsychotherapie : Nat
   /-- § 10 Abs 1 Z 2: Master der Psychotherapie nach § 12 an inländischer Einrichtung, ECTS (0: keiner). -/
   masterPsychotherapie : Nat
-  /-- Abs 2 Z 1: Studium der Humanmedizin. -/
+  /-- Abs 2 Z 1: abgeschlossenes Bachelor- und Master- oder Diplomstudium der Humanmedizin (ein Bachelor allein genügt nicht). -/
   humanmedizin : Bool
   /-- Abs 2 Z 2: Bachelor Psychologie (ECTS). -/
   bachelorPsychologie : Nat
@@ -229,12 +230,17 @@ def kommissionZulaessig (vorsitz beisitz ausEigenerGesellschaft befangenOhneVert
     (Wertung `vetoGrund`). -/
 def bestanden (positivBeurteilt vetoGrund : Wertung) : Wertung := Wertung.und positivBeurteilt (Wertung.nicht vetoGrund)
 
-/-- § 18 Abs 4 Z 1: Bestellt wird auf fünf Jahre; am fünften Jahrestag bleibt offen, ob die Bestellung noch läuft. -/
-def bestellungLaeuft (bestellt tag : Datum) : Wertung :=
-  if Datum.lt tag (bestellt.plusJahre 5) then .ja else if tag = bestellt.plusJahre 5 then .offen else .nein
+/-- § 18 Abs 4 Z 1: Bestellt wird auf fünf Jahre; vor der Bestellung läuft sie nicht, am fünften Jahrestag bleibt offen, ob sie
+    noch läuft. `none` vor dem Inkrafttreten. -/
+def bestellungLaeuft (bestellt tag : Datum) : Option Wertung :=
+  if Datum.lt tag inkraft then none
+  else some (if Datum.lt tag bestellt then .nein else if Datum.lt tag (bestellt.plusJahre 5) then .ja
+    else if tag = bestellt.plusJahre 5 then .offen else .nein)
 
-/-- § 18 Abs 4 Z 1: Im Zeitpunkt der Bestellung seit zumindest fünf Jahren in der Berufsliste eingetragen. -/
-def vorsitzBestellbar (eingetragenSeit bestellung : Datum) : Bool := Datum.le (eingetragenSeit.plusJahre 5) bestellung
+/-- § 18 Abs 4 Z 1: Im Zeitpunkt der Bestellung seit zumindest fünf Jahren in der Berufsliste eingetragen. `none` vor dem
+    Inkrafttreten. -/
+def vorsitzBestellbar (eingetragenSeit bestellung : Datum) : Option Bool :=
+  if Datum.lt bestellung inkraft then none else some (Datum.le (eingetragenSeit.plusJahre 5) bestellung)
 
 /-- § 18 Abs 4 Z 1: Der Kreis der Vorsitzenden umfasst zumindest 20 Personen. -/
 def vorsitzKreisGross (n : Nat) : Bool := n ≥ 20
@@ -249,7 +255,8 @@ def pruefungsgesellschaftRichtig (geprueftBei beendetBei : String) : Bool := gep
     @key 20012578/p20/abs2 -/
 def fortbildungVoraussetzungErfuellt (ausbildungAbgeschlossen inBerufsliste : Bool) : Bool := ausbildungAbgeschlossen || inBerufsliste
 
-/-- § 21 Abs 3: Weiterbildung setzt den erfolgreichen zweiten Abschnitt oder die Eintragung voraus.
+/-- § 21 Abs 3: Weiterbildung setzt den erfolgreichen zweiten Abschnitt oder die Eintragung voraus. Geprüft wird nur Abs 3;
+    Abs 1 nennt als Berechtigte nur Berufsangehörige und Personen in Fachausbildung.
     @key 20012578/p21/abs3 -/
 def weiterbildungVoraussetzungErfuellt (abschnittZweiErfolgreich inBerufsliste : Bool) : Bool := abschnittZweiErfolgreich || inBerufsliste
 
@@ -284,7 +291,7 @@ theorem mehr_supervision_genuegt (o : Ort) (b s t : Nat) (hst : s ≤ t) (h : mi
 theorem vierter_antritt_letzter (n : Nat) (h : 4 < n) : antrittNummerZulaessig n = false := by
   simp [antrittNummerZulaessig]; omega
 
-/-- Auch ohne jeden wesentlichen Unterschied wird auf die Approbationsprüfung nichts angerechnet (§ 16 Abs 3). -/
+/-- Ausgewiesen (entfaltet die Definition): Auch ohne jeden wesentlichen Unterschied wird auf die Approbationsprüfung nichts angerechnet (§ 16 Abs 3). -/
 theorem nichts_auf_approbation_anrechenbar (u : Wertung) : anrechnungZulaessig true u = .nein := rfl
 
 /-- Ein Studium nach § 10 Abs 2 allein ersetzt den zweiten Abschnitt nicht. -/
@@ -360,9 +367,11 @@ example : kommissionZulaessig 1 2 1 0 = true ∧ kommissionZulaessig 1 2 2 0 = f
     kommissionZulaessig 1 2 0 1 = false := by decide
 example : bestanden .ja .nein = .ja ∧ bestanden .ja .ja = .nein ∧ bestanden .nein .nein = .nein ∧ bestanden .ja .offen = .offen := by
   decide
-example : bestellungLaeuft ⟨2027, 3, 1⟩ ⟨2032, 2, 29⟩ = .ja ∧ bestellungLaeuft ⟨2027, 3, 1⟩ ⟨2032, 3, 1⟩ = .offen ∧
-    bestellungLaeuft ⟨2027, 3, 1⟩ ⟨2032, 3, 2⟩ = .nein := by decide
-example : vorsitzBestellbar ⟨2025, 1, 1⟩ ⟨2030, 1, 1⟩ = true ∧ vorsitzBestellbar ⟨2025, 1, 1⟩ ⟨2029, 12, 31⟩ = false := by decide
+example : bestellungLaeuft ⟨2027, 3, 1⟩ ⟨2032, 2, 29⟩ = some .ja ∧ bestellungLaeuft ⟨2027, 3, 1⟩ ⟨2032, 3, 1⟩ = some .offen ∧
+    bestellungLaeuft ⟨2027, 3, 1⟩ ⟨2032, 3, 2⟩ = some .nein ∧ bestellungLaeuft ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = some .nein ∧
+    bestellungLaeuft ⟨2027, 3, 1⟩ ⟨2026, 9, 30⟩ = none := by decide
+example : vorsitzBestellbar ⟨2025, 1, 1⟩ ⟨2030, 1, 1⟩ = some true ∧ vorsitzBestellbar ⟨2025, 1, 1⟩ ⟨2029, 12, 31⟩ = some false ∧
+    vorsitzBestellbar ⟨2020, 1, 1⟩ ⟨2026, 9, 30⟩ = none := by decide
 example : vorsitzKreisGross 20 = true ∧ vorsitzKreisGross 19 = false := by decide
 example : pruefungsgesellschaftRichtig "B" "B" = true ∧ pruefungsgesellschaftRichtig "A" "B" = false := by decide
 example : fortbildungVoraussetzungErfuellt false true = true ∧ fortbildungVoraussetzungErfuellt false false = false := by decide
