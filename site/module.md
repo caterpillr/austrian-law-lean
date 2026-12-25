@@ -742,6 +742,8 @@
 | [`BgldLBG/Grab.lean`](AustrianLawLean/BgldLBG/Grab.lean) | §§ 20 Abs 2, 27, 31 Abs 2, 35, 37, 38 BgldLBG (Burgenland) | `ruhefrist_grenze`, `freigabe_grenze`, `bedenken_schliessen_aus` |
 | [`BgldLBG/Strafen.lean`](AustrianLawLean/BgldLBG/Strafen.lean) | § 41 BgldLBG (Burgenland), Verwaltungsstrafen | `gericht_geht_vor_bgld`, `versuch_strafbar` |
 | [`BgldLSG/Hundehaltung.lean`](AustrianLawLean/BgldLSG/Hundehaltung.lean) | §§ 16, 19, 26 Bgld. Landessicherheitsgesetz | `bgld_keine_allgemeine_leinenpflicht` |
+| [`BgldRDG/Kosten.lean`](AustrianLawLean/BgldRDG/Kosten.lean) | § 13 Bgld. RettungsG 2024 (Kostenersatz beim Begünstigten, besondere Regelungen gehen vor, Geltungsbeginn 1. 7. 2024) | `kein_nutzen_nicht_nein`, `besondere_regel_vorrang` (beide liest die Definition ab) |
+| [`BgldRDG/Strafen.lean`](AustrianLawLean/BgldRDG/Strafen.lean) | § 20 Bgld. RettungsG 2024 (Verwaltungsübertretungen, Höchstbetrag 2 200 Euro, Vorrang gerichtlicher Strafbarkeit, Geltungsbeginn 1. 7. 2024) | `gericht_geht_vor_bgld_rettung`, `nichtGeregelt_vor_inkrafttreten` |
 | [`BgldSHG/Ansprueche.lean`](AustrianLawLean/BgldSHG/Ansprueche.lean) | §§ 8, 20, 23, 24, 26, 47 Bgld. SHG 2024 (Kostenbeitrag, Rückerstattung, Übergang, Ersatzansprüche Dritter, Strafen) | `uebergang_hoechstens_sechs_monate` |
 | [`BgldSHG/Ersatz.lean`](AustrianLawLean/BgldSHG/Ersatz.lean) | §§ 22, 23 Bgld. SHG 2024 (Ersatz durch Hilfeempfangende, Erben und Dritte, Fristen) | `dreijahresfrist_grenze`, `erbenfrist_grenze`, `erbe_frist_laenger`, `kind_ausgenommen_nur_im_pflegebereich` |
 | [`BgldStrG/Bauabstand.lean`](AustrianLawLean/BgldStrG/Bauabstand.lean) | § 32 Abs 1 bis 3 Bgld. StraßenG 2005 | `bgld_pflicht_ja_gdw`, `bgld_pflicht_nein_gdw`, `bgld_zone_15m` |
@@ -3179,7 +3181,10 @@
 | [`SHGG/Bezugsberechtigung.lean`](AustrianLawLean/SHGG/Bezugsberechtigung.lean) | § 4 SH-GG (Bezugsberechtigung, Ausschlüsse) | `ausschluss_geht_vor`, `fuenf_jahre_grenze`, `mehr_jahre_nie_schlechter` |
 | [`SHGG/Hoechstsaetze.lean`](AustrianLawLean/SHGG/Hoechstsaetze.lean) | § 5 SH-GG (Höchstsätze, Deckel 175 %) | `drei_erwachsene_ueber_deckel`, `gedeckelt_le_grenze`, `erwachsene_mono` |
 | [`SJG/Aufenthalt.lean`](AustrianLawLean/SJG/Aufenthalt.lean) | §§ 25, 26, 33, 40 S.JG (Gasthaus, Übernachten, Veranstaltungen, Strafbarkeit) | `tabak_ab_16_straffrei` |
+| [`SKAG/Betrieb.lean`](AustrianLawLean/SKAG/Betrieb.lean) | §§ 54 und 93 SKAG (Aufnahme, Strafrahmen) | `aufnahmepflicht_sozialversichert` |
+| [`SKAG/Gebuehren.lean`](AustrianLawLean/SKAG/Gebuehren.lean) | §§ 65 bis 67 SKAG (wer zahlt, Gebührenrechnung, Verzugszinsen, Vollstreckung) | `verzugszinsen_grenze_sbg` |
 | [`SKAG/Kostenbeitrag.lean`](AustrianLawLean/SKAG/Kostenbeitrag.lean) | § 62 SKAG (Kostenbeitrag je Verpflegstag, verringert bei geringem Einkommen) | `verringert_unter_voll` |
+| [`SKAG/Patient.lean`](AustrianLawLean/SKAG/Patient.lean) | §§ 35, 55 bis 57 SKAG (Aufbewahrung, Begleitperson, Entlassung, Obduktion) | `verstoss_unabweisbar_bleibt` |
 | [`SMG/Anzeigepflicht.lean`](AustrianLawLean/SMG/Anzeigepflicht.lean) | § 14 SMG (Anzeigepflicht der Gesundheitsbehörde) | `smgOhneVerweigerungKeineAnzeige`, `smgUntersuchungVerweigert`, `smgStellungnahmeStatt`, `smgSubstitutionsmeldungSchuetzt` |
 | [`SMG/Aufschub.lean`](AustrianLawLean/SMG/Aufschub.lean) | § 39 SMG, OGH RS0132035, RS0133637 | `smg39Dauer`, `smg39AntragUebernahme`, `smg39Gefaehrlichkeit`, `smg39WiderrufBrauchtGebotenheit` |
 | [`SMG/Auskunft.lean`](AustrianLawLean/SMG/Auskunft.lean) | § 42 SMG, § 6 TilgG | `smg42Grenze` |
@@ -3362,7 +3367,10 @@
 | [`StGG/Volksstaemme.lean`](AustrianLawLean/StGG/Volksstaemme.lean) | Art 19 StGG (Gleichberechtigung der Volksstämme): Lesarten der Fortgeltung (VfGH B160/52 und B251/61 „derogiert“, B161/58 „dahingestellt“, RIS „Geltung fraglich“), nie anwendbar `ja`; Spannung Höchstgericht | `keine_lesart_ja`, `nie_ableitbar`, `derogiert_ableitung_nein`, `rechtsprechung_strenger` |
 | [`StiftEG/Eingangssteuer.lean`](AustrianLawLean/StiftEG/Eingangssteuer.lean) | §§ 1, 2, 3, 5 StiftEG (3,5 vH, 25 vH bei Mangel; Grundstücke frei), VwGH 2012/17/0055 | `grundstueck_keine_stiftungseingangssteuer`, `erhoeht_siebenfach`, `schulden_mindern`, `steuer_hoechstens_ein_viertel` |
 | [`StiftEG/Fassungen.lean`](AustrianLawLean/StiftEG/Fassungen.lean) | StiftEG §§ 1, 2, 5 in den Fassungen seit 1. 8. 2008 (2,5 vH, Grundstückszuschlag bis 2011, 3,5 vH ab 2026) | `erhoeht_zehnfach`, `satz_springt_2026`, `vor_august_2008_kein_stiftEG`, `grundstueck_bis_2011`, `grundstueck_ab_2012`, `satz_2026_wie_modell` |
+| [`StKAG/Betrieb.lean`](AustrianLawLean/StKAG/Betrieb.lean) | §§ 16, 67, 87 und 115 StKAG (Erlöschen der Errichtungsbewilligung, Aufnahme, Strafrahmen) | `antrag_alt_neu` |
+| [`StKAG/Gebuehren.lean`](AustrianLawLean/StKAG/Gebuehren.lean) | §§ 83 und 85 StKAG (Vorauszahlung, Zahlungsfrist, Einspruch, Vollstreckbarkeit) | `einspruch_grenze_stmk` |
 | [`StKAG/Kostenbeitrag.lean`](AustrianLawLean/StKAG/Kostenbeitrag.lean) | § 74 StKAG (Kostenbeitrag je Verpflegstag) | `stmk_hoechstens_2026` |
+| [`StKAG/Patient.lean`](AustrianLawLean/StKAG/Patient.lean) | §§ 36, 68, 70 und 71 StKAG (Aufbewahrung, Begleitperson, Entlassung, Obduktion) | `begleitung_steiermark_salzburg` |
 | [`StKJHG/Auskunft.lean`](AustrianLawLean/StKJHG/Auskunft.lean) | §§ 10, 12, 36 Abs 6 StKJHG | `stkjhg_volljaehrig_ohne_zumutbarkeit` |
 | [`StKJHG/JungeErwachsene.lean`](AustrianLawLean/StKJHG/JungeErwachsene.lean) | §§ 3 Z 2, 31, 44 StKJHG | `stkjhg_grenze_21`, `stmk_tirol_grosseltern_unterschied` |
 | [`StKJHG/Pflege.lean`](AustrianLawLean/StKJHG/Pflege.lean) | §§ 33 bis 35 StKJHG | `stkjhg_erstausstattung_gutglaeubig_kein_grund`, `stkjhg_ab_14_keine_bewilligung`, `stkjhg_junge_erwachsene_wie_volle_erziehung`, `stkjhg_zusatzbeitrag_ohne_verbrauch_nie_ja` |
@@ -3823,6 +3831,10 @@
 | [`TSchischG/Disziplin.lean`](AustrianLawLean/TSchischG/Disziplin.lean) | § 50, § 58 Abs 3 Tiroler Schischulgesetz 1995, Disziplinarrecht des Schilehrerverbandes | `verjaehrt_keine_strafe` |
 | [`TSchischG/Fortbildung.lean`](AustrianLawLean/TSchischG/Fortbildung.lean) | § 40 Tiroler Schischulgesetz 1995, LVwG Tirol LVwG-2024/24/2763-1 | `wortlaut_und_lvwg_verschieden` |
 | [`TSchischG/Lehrkraefte.lean`](AustrianLawLean/TSchischG/Lehrkraefte.lean) | § 9, §§ 18 bis 32b, § 39 Tiroler Schischulgesetz 1995 | `anwaerter_nur_auf_pisten_und_loipen`, `tour_nur_fuehrer`, `ohne_fortbildung_nie`, `zu_jung_nie_zugelassen`, `diplom_alter_genuegt_fuer_landes`, `wochen_gegen_monate` |
+| [`TSchischG/Pflichten.lean`](AustrianLawLean/TSchischG/Pflichten.lean) | § 8 Abs 2, § 9 Abs 3, 4 und 7, § 10 Abs 2 und 3 Tiroler Schischulgesetz 1995 | `jahresmeldung_2027_wochenende`, `gebietswechsel_grenze` |
+| [`TSchischG/Sparte.lean`](AustrianLawLean/TSchischG/Sparte.lean) | § 5 Abs 6a bis 6c, 9 und 10, § 56d Abs 1 und 2 Tiroler Schischulgesetz 1995 | `langlauf_ohne_schifuehrer`, `verordnung_offen`, `unterlagen_grenze`, `bezirk_ohne_wohnsitz` |
+| [`TSchischG/Strafen.lean`](AustrianLawLean/TSchischG/Strafen.lean) | § 57 Abs 1 lit b bis h und j Tiroler Schischulgesetz 1995 | `befugt_oder_privat_nie`, `titel_ohne_pruefung` |
+| [`TSchischG/Titel.lean`](AustrianLawLean/TSchischG/Titel.lean) | § 36 Abs 1 bis 7, § 58 Abs 2 Tiroler Schischulgesetz 1995 | `snowboard_diplom_nicht_diplomschilehrer`, `altes_recht_diplomlanglauf_offen`, `ergaenzungspruefung_sperrt`, `ausweis_anwaerter_nur_bei_taetigkeit` |
 | [`TSchischG/Verband.lean`](AustrianLawLean/TSchischG/Verband.lean) | §§ 41, 44, 45, 47, 48 Tiroler Schischulgesetz 1995, Tiroler Schilehrerverband | `umlauf_kann_abweichen`, `umlauf_nur_strenger`, `beitrag_gedeckelt` |
 | [`TSchischG/Vorbehalt.lean`](AustrianLawLean/TSchischG/Vorbehalt.lean) | §§ 1 bis 3, § 57 Abs 1 lit a Tiroler Schischulgesetz 1995, LVwG Tirol LVwG-2018/28/1562-3 | `unentgeltlich_nicht_erfasst`, `vereinsausnahme_nein_trotz_umgehung_offen`, `vorbehalt_braucht_entschiedene_freistellung`, `strafrahmen_grenze`, `lvwg_gesbr_gesellschafter` |
 | [`TTG/Transport.lean`](AustrianLawLean/TTG/Transport.lean) | §§ 18, 19, 20a, 21 TTG 2007, Anlage 2 | `schlacht_ueber_verlaengerung_nein`, `kaelber_regel_gdw`, `strafklasse_vollstaendig` |

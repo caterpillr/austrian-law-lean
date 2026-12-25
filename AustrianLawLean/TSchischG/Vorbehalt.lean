@@ -87,9 +87,9 @@ nicht zulässig:
   modelliert (Ergebnis `offen`).
 * Die Bewilligung selbst (`TSchischG.Bewilligung`), wer „Berg- und Schiführer“ nach dem Tiroler Bergsportführergesetz ist (Tatsache der Eingabe),
   die Rechtspersönlichkeit von Gesellschaften (die Eingabe nimmt nur, ob die Tätigkeit im Rahmen einer bewilligten Schischule erfolgt),
-  Spartenschischulen (§ 5 Abs 1 Satz 2) und der Berechtigungsumfang.
+  Spartenschischulen (§ 5 Abs 1 Satz 2; Befähigung und Name: `TSchischG.Sparte`) und der Berechtigungsumfang.
 * Die sinngemäße Geltung von § 8 Abs 4 und § 9 Abs 5 und 6 für ausgenommene Vereinstätigkeit (§ 2 Abs 2) und das übrige Strafrecht
-  (§ 57 Abs 1 lit b bis j, Strafzumessung, Verjährung).
+  (Strafzumessung, Verjährung; § 57 Abs 1 lit b bis h und j stehen in `TSchischG/Strafen.lean`).
 * Der Versuch (§ 57 Abs 2) und was als „Anbieten“ gilt: `Handlung.anbieten` ist eine Tatsache der Eingabe.
 
 Keine Rechtsauskunft. Siehe README.

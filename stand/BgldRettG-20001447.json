@@ -1,0 +1,51 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001447",
+  "indizes": [
+    "9430 Hubschrauberdienst, Krankenbeförderung, Rettung"
+  ],
+  "normen": [
+    {
+      "kurz": "BgldRettG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001447",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LBG40026282",
+      "hash": "sha256:a1fbe10958927316586e638491f988df99948c35b8334e905a93bc9922bf54e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldRDG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "BgldRettG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001447",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LBG40026289",
+      "hash": "sha256:51139d3ecd2fd85e8b6405461fd4359748bac90b24da8b726fd1e33721bca312",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldRDG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "BgldRettG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001447",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LBG40029852",
+      "hash": "sha256:1e2a722ce4c4bb82b189ce3d419324f0df9953fd55bb5a223ecf976e54121999",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldRDG/Strafen.lean"
+      ]
+    }
+  ]
+}
