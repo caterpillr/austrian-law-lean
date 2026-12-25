@@ -179,9 +179,9 @@ structure Kante where
   nachGruppe : Option String := none
   /-- Link der Kante und ihrer Beschriftung (`URL` in DOT). Leer: kein Link, und die DOT-Zeile bleibt wie ohne dieses Feld. -/
   url : String := ""
-  /-- Gewicht für die Zeichnung (`weight` in DOT): Kanten mit hohem Gewicht laufen möglichst gerade, das hält lange Ketten schmal. Bei 1 bleibt
-      die DOT-Zeile wie ohne dieses Feld. -/
-  gewicht : Nat := 1
+  /-- Hauptweg: Die Kante läuft möglichst gerade (`weight=20` in DOT); das hält lange Ketten schmal. Bei `false` bleibt die DOT-Zeile wie ohne
+      dieses Feld. -/
+  hauptweg : Bool := false
   deriving Repr
 
 /-- Eine Gruppe: ein Rahmen mit Titel um eine Auswahl von Knoten (in DOT ein `cluster`). `knoten` sind Kennungen. -/
@@ -239,7 +239,7 @@ def Knoten.zeile (k : Knoten) : String :=
   s!"  \"{maskiere k.id}\" [label=\"{maskiere k.beschriftung}\"{k.linkTeil}, fillcolor=\"{maskiere farbe}\"{rand}{dick}];"
 
 /-- Der Anfang der DOT-Zeile einer Kante bis vor das Link-Attribut: Beschriftung, gestrichelt bei einer Frist oder Linienart gestrichelt, punktiert
-    bei Linienart punktiert, dazu je nach Feldern ohne Pfeilspitze, Farbe, lose, Rahmen von und zu Gruppen und Gewicht. -/
+    bei Linienart punktiert, dazu je nach Feldern ohne Pfeilspitze, Farbe, lose, Rahmen von und zu Gruppen und Hauptweg. -/
 @[irreducible] def Kante.vorLink (e : Kante) : String :=
   let stil := if e.frist || e.linie == .gestrichelt then ", style=dashed" else if e.linie == .punktiert then ", style=dotted" else ""
   let pfeil := if e.spitze == .ohne then ", dir=none" else ""
@@ -253,7 +253,7 @@ def Knoten.zeile (k : Knoten) : String :=
   let nachG := match e.nachGruppe with
     | none => ""
     | some g => s!", lhead=\"cluster_{maskiere g}\""
-  let gew := if e.gewicht == 1 then "" else s!", weight={e.gewicht}"
+  let gew := if e.hauptweg then ", weight=20" else ""
   s!"  \"{maskiere e.von}\" -> \"{maskiere e.nach}\" [label=\"{maskiere e.beschriftung}\"{stil}{pfeil}{farbe}{lose}{vonG}{nachG}{gew}"
 
 /-- Das Link-Attribut einer Kante: `, URL="…", tooltip="…"` bei nichtleerem `url` (Hinweistext: die Beschriftung in einer Zeile), sonst der leere Text. -/
