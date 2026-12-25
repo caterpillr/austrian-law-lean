@@ -18,9 +18,11 @@ import AustrianLawLean.AktG.Aktionaersantraege
 import AustrianLawLean.AktG.AblaufStimmrecht
 import AustrianLawLean.AktG.Nachgruendung45
 import AustrianLawLean.AktG.Stimmrecht
-import AustrianLawLean.AktG.Verteilung212
 import AustrianLawLean.AktG.Fortsetzung215
+import AustrianLawLean.AktG.UmwandlungGmbH239
 import AustrianLawLean.AktG.VerschmelzungEintragung223
+import AustrianLawLean.AktG.Verteilung212
+import AustrianLawLean.AktG.Zweigniederlassung254
 import AustrianLawLean.GenG.Genossenschaft
 import AustrianLawLean.UGB.UebergangHandelsrechtsaenderung
 import AustrianLawLean.AktG.Ueberpruefung225c
@@ -290,8 +292,8 @@ theorem frage_verschmelzung_zu_wenig_aktien :
     antragsberechtigt225c ⟨2026, 12, 24⟩ false .ja false ⟨1, 100000000, false⟩ = some .besteht ∧
     antragsberechtigt225c ⟨2026, 12, 24⟩ false .ja true ⟨1, 100000000, false⟩ = some .ausgeschlossen ∧
     antragsberechtigt225c ⟨2026, 12, 24⟩ false .nein false ⟨1, 100000000, false⟩ = some .ausgeschlossen ∧
-    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none .ja (tagNr 2026 4 10) (tagNr 2026 4 10) true = some .ja ∧
-    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none .ja (tagNr 2026 4 11) (tagNr 2026 4 11) true = some .nein ∧
+    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none none .ja (tagNr 2026 4 10) (tagNr 2026 4 10) true = some .ja ∧
+    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none none .ja (tagNr 2026 4 11) (tagNr 2026 4 11) true = some .nein ∧
     anspruch225c ⟨2026, 12, 24⟩ .ja false = some .besteht ∧
     ermaechtigungsantrag225e ⟨2026, 12, 24⟩ true = some .besteht := by
   decide +kernel
@@ -431,6 +433,28 @@ theorem frage_klage_gegen_vorstand_ag134 :
     haftungGegenueberBeklagtem135 ⟨2027, 6, 1⟩ .ja .nein .ja = some .besteht ∧
     haftungGegenueberBeklagtem135 ⟨2027, 6, 1⟩ .ja .nein .nein = some .nichtGeregelt := by
   decide +kernel
+
+open AktG.UmwandlungGmbH239 (anspruch244) in
+open AktG.VerschmelzungGmbH234a (annahmefrist234b) in
+open Grundlagen.Fristende (argKalender) in
+open AVG.Fristen (tagNr) in
+/-- **Frage:** Ihre AG wird in eine GmbH umgewandelt und Sie wollen nicht mitmachen. Bekommen Sie Geld für Ihre Anteile?
+    **Antwort:** Ja, wenn Sie in der Hauptversammlung Widerspruch zu Protokoll gegeben haben. Sie dürfen Ihre Anteile bis zu Ihrer Forderung nicht weggeben. Dann können Sie diese gegen eine angemessene Barabfindung hergeben. Für die Annahme haben Sie zwei Monate ab dem Tag, an dem die Eintragung als bekannt gemacht gilt. -/
+theorem frage_umwandlung_barabfindung :
+    anspruch244 ⟨2026, 1, 1⟩ true true .keiner = some .besteht ∧ anspruch244 ⟨2026, 1, 1⟩ false true .keiner = some .ausgeschlossen ∧
+    anspruch244 ⟨2026, 1, 1⟩ true false .keiner = some .ausgeschlossen ∧
+    annahmefrist234b (argKalender .offen) ⟨2026, 6, 1⟩ ⟨2026, 8, 10⟩ none false none = some (.endet (.am (tagNr 2026 10 12))) := by
+  decide +kernel
+
+open AktG.Zweigniederlassung254 (bestellpflicht254 beschraenkung254) in
+/-- **Frage:** Eine Aktiengesellschaft aus den USA eröffnet eine Niederlassung in Österreich. Braucht sie hier einen Vertreter?
+    **Antwort:** Ja, sie muss mindestens eine Person mit gewöhnlichem Aufenthalt in Österreich als ständigen Vertreter bestellen. Er vertritt die Gesellschaft für alle Geschäfte der Niederlassung. Eine Beschränkung seiner Vollmacht wirkt nicht gegenüber Dritten. Firmen aus der EU oder dem EWR dürfen das, müssen es aber nicht. -/
+theorem frage_zweigniederlassung_vertreter :
+    bestellpflicht254 ⟨2026, 1, 1⟩ .drittstaat ⟨.einzel, 0, 0, true, true⟩ = some .besteht ∧
+    bestellpflicht254 ⟨2026, 1, 1⟩ .drittstaat ⟨.einzel, 1, 1, true, false⟩ = some .besteht ∧
+    beschraenkung254 ⟨2026, 1, 1⟩ .drittstaat .umfang = some .ausgeschlossen ∧
+    bestellpflicht254 ⟨2026, 1, 1⟩ .euEwr ⟨.einzel, 0, 0, true, true⟩ = some .nichtGeregelt := by
+  decide
 
 /-! ## Genossenschaft -/
 
