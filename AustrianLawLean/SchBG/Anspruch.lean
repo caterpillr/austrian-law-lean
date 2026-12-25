@@ -204,9 +204,10 @@ das Modell nimmt die Angaben als gegeben.
 * § 1a Z 2 („soweit es sich aus diesen Übereinkommen ergibt“): Eingabe als `Wertung`; Z 3: die fünf Jahre als Tatsache
   (ob die Einkommensteuerpflicht nach § 1 EStG 1988 bestand, prüft das Modell nicht), der Mittelpunkt der Lebensbeziehungen als
   `Wertung`.
-* Verfahren (§§ 13 bis 16), Meldungen (§ 19), Minderung nach Schätzung (§ 20), Rückzahlung (§ 21), Gebührenfreiheit
-  (§ 22), Strafbestimmung (§ 23), Schulversuche zur neuen Oberstufe (§ 23b), Schlussbestimmungen (§§ 24 bis 26),
-  außerordentliche Unterstützung (§ 20a, Privatwirtschaftsverwaltung, kein Anspruch).
+* Verfahren (§§ 13 bis 16) stehen in `SchBG/Verfahren.lean`, Erhöhung, Wegfall, Meldung und Minderung (§§ 17 bis 20) in
+  `SchBG/Aenderung.lean`, Unterstützung, Rückzahlung und Strafe (§§ 20a, 21, 23) in `SchBG/Rueckzahlung.lean`.
+  Nicht modelliert: Gebührenfreiheit (§ 22), Schulversuche zur neuen Oberstufe (§ 23b), Schlussbestimmungen (§§ 24
+  bis 26) außer als Stichtage.
 * § 1 Abs 2 (die Beihilfe berührt den Unterhaltsanspruch nicht), § 3 Abs 2 (maßgeblich ist der Zeitpunkt der
   Antragstellung: die Eingaben gelten für diesen Zeitpunkt), § 12 Abs 2 letzter Satz (Präsenz-, Ausbildungs- und Zivildienst zählen zum Selbsterhalt: Eingabe).
 
