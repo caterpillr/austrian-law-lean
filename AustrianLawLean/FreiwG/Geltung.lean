@@ -16,6 +16,10 @@ Zitate:
 * **§ 46 Abs 18 FreiwG:** „§ 4 Abs. 4 in der Fassung des Budgetbegleitgesetzes 2027-2028, BGBl. I Nr. 62/2026,
   tritt mit 1. Oktober 2026 in Kraft.“
 
+## Geltungsbeginn
+
+§ 46 Abs 1: in Kraft seit 1. 6. 2012; die Funktionen nehmen den Stichtag, für den gefragt wird.
+
 ## Lesarten
 
 * **„Mit dem der Kundmachung folgenden Tag“ (Abs 10 und 11):** BGBl. I Nr. 23/2020 wurde am 4. April 2020
@@ -52,24 +56,24 @@ namespace AustrianLawLean.FreiwG.Geltung
 open Grundlagen
 
 /-- § 46 Abs 1: Das Gesetz ist am Tag `t` in Kraft (seit 1. 6. 2012). -/
-def gesetzGilt (t : Datum) : Bool := Datum.le ⟨2012, 6, 1⟩ t
+def gesetzGilt (stichtag : Datum) : Bool := Datum.le ⟨2012, 6, 1⟩ stichtag
 
 /-- § 46 Abs 4: Gilt ein am 31. 12. 2015 nach dem ZDG anerkannter Träger am Tag `t` als Träger nach Abschnitt 4?
     Sie endet mit dem 31. 12. 2018; der Beginn am 1. 1. 2016 ist Lesart (siehe Dateikopf). -/
-def altTraegerGilt (am31Dezember2015Anerkannt : Bool) (t : Datum) : Bool :=
-  am31Dezember2015Anerkannt && Datum.le ⟨2016, 1, 1⟩ t && Datum.le t ⟨2018, 12, 31⟩
+def altTraegerGilt (am31Dezember2015Anerkannt : Bool) (stichtag : Datum) : Bool :=
+  am31Dezember2015Anerkannt && Datum.le ⟨2016, 1, 1⟩ stichtag && Datum.le stichtag ⟨2018, 12, 31⟩
 
 /-- § 46 Abs 10, 11 und 15: Gelten § 27 Z 2 (Fortsetzung im Inland) und § 27a Abs 1 letzter Satz für den Tag `t`?
     Ursprünglich vom 5. 4. 2020 bis 31. 12. 2022, seit der Novelle 2023 rückwirkend ab 1. 1. 2023 weiter. -/
-def notstandsregelGilt (t : Datum) : Bool :=
-  (Datum.le ⟨2020, 4, 5⟩ t && Datum.le t ⟨2022, 12, 31⟩) || Datum.le ⟨2023, 1, 1⟩ t
+def notstandsregelGilt (stichtag : Datum) : Bool :=
+  (Datum.le ⟨2020, 4, 5⟩ stichtag && Datum.le stichtag ⟨2022, 12, 31⟩) || Datum.le ⟨2023, 1, 1⟩ stichtag
 
 /-- § 46 Abs 17: § 13a gilt seit 1. 10. 2023. -/
-def freifahrtGilt (t : Datum) : Bool := Datum.le ⟨2023, 10, 1⟩ t
+def freifahrtGilt (stichtag : Datum) : Bool := Datum.le ⟨2023, 10, 1⟩ stichtag
 
 /-- § 46 Abs 6 bis 9: Die auf die COVID-Zeit befristeten Worte und Absätze der §§ 5, 6, 7 und 12 (ab 5. 4. 2020)
     galten bis 31. 8. 2021. -/
-def covidRegelnGelten (t : Datum) : Bool := Datum.le ⟨2020, 4, 5⟩ t && Datum.le t ⟨2021, 8, 31⟩
+def covidRegelnGelten (stichtag : Datum) : Bool := Datum.le ⟨2020, 4, 5⟩ stichtag && Datum.le stichtag ⟨2021, 8, 31⟩
 
 /-- **Satz (keine Lücke):** Ab dem 5. April 2020 gilt die Notstandsregel an jedem gültigen Tag. -/
 theorem notstandsregel_lueckenlos (t : Datum) (g : t.gueltig = true) (h : Datum.le ⟨2020, 4, 5⟩ t = true) :

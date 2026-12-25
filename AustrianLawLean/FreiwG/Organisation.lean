@@ -29,6 +29,12 @@ Zitate:
   für Aufwendungen für Informationsarbeit und für Bewusstseins- und Aufklärungsarbeit zur Aufarbeitung der
   Verbrechen des Nationalsozialismus gewähren.“
 
+## Geltungsbeginn
+
+Das Gesetz gilt seit 1. 6. 2012 (§ 46 Abs 1); §§ 2 bis 4b, 21 und 27a in der geltenden Fassung seit 1. 9. 2023
+(§ 46 Abs 16), § 4 Abs 4 ohne „jährlich“ seit 1. 10. 2026 (Abs 18). Frühere Tage: eigene alte Fassung, wo gelesen
+(`foerderbedingungenAm`, `zuwendungCent`), sonst `none` (`passErfuellt`, `berichtRechtzeitig`).
+
 ## Lesarten
 
 * **Beide Ziffern des § 3 Abs 3 (seit 1. 9. 2023):** Die alte Fassung sagte zweimal „nur dann“; die geltende
@@ -153,42 +159,64 @@ example : foerderbedingungenAm ⟨2023, 8, 31⟩ true false = some .nein ∧
 
 /-! ## Der Freiwilligenpass (§ 3 Abs 3 Z 2) -/
 
-/-- § 3 Abs 3 Z 2: das Ende der sechs Monate nach Beendigung der Tätigkeit (Lesart: Frist für das Ausstellen). -/
-def passEnde (k : Fristkalender) (beendigung : Datum) : Ende :=
-  Regel.zivilrecht.ende k (Datum.toTag (Datum.plusMonate beendigung 6))
+/-- Ab diesem Tag rechnet das Modell die Fristen der geltenden Fassung (§ 46 Abs 16: 1. 9. 2023). -/
+def zaehlbar (tag : Datum) : Bool := Datum.le ⟨2023, 9, 1⟩ tag
+
+/-- § 3 Abs 3 Z 2: das Ende der sechs Monate nach Beendigung der Tätigkeit (Lesart: Frist für das Ausstellen);
+    `none` bei Beendigung vor dem 1. 9. 2023. -/
+def passEnde (k : Fristkalender) (beendigung : Datum) : Option Ende :=
+  if zaehlbar beendigung then
+    some (Regel.zivilrecht.ende k (Datum.toTag (Datum.plusMonate beendigung 6)))
+  else none
 
 /-- § 3 Abs 3 Z 2: Ist die Bedingung bei einer freiwilligen Person erfüllt? Ohne Verlangen ist sie nicht berührt.
     Ein Verlangen nach Ablauf der sechs Monate: `offen`. Sonst: nie ausgestellt (`none`) nein, rechtzeitig ja,
-    verspätet `offen` (Lesart, siehe Dateikopf). Ohne Stichtag: die seit 1. 9. 2023 geltende Fassung. -/
-def passErfuellt (k : Fristkalender) (beendigung : Datum) (verlangt ausgestellt : Option Datum) : Wertung :=
-  match verlangt with
-  | none => .ja
-  | some v =>
-    match (passEnde k beendigung).rechtzeitig (Datum.toTag v) with
-    | .ja =>
-      match ausgestellt with
-      | none => .nein
-      | some a => if (passEnde k beendigung).rechtzeitig (Datum.toTag a) = .ja then .ja else .offen
-    | _ => .offen
+    verspätet `offen` (Lesart, siehe Dateikopf). Stichtag ist das Ende der Tätigkeit: davor `none` (auch bei
+    Verlangen oder Ausstellung vor dem 1. 9. 2023). -/
+def passErfuellt (k : Fristkalender) (beendigung : Datum) (verlangt ausgestellt : Option Datum) : Option Wertung :=
+  if !zaehlbar beendigung || !(verlangt.all zaehlbar) || !(ausgestellt.all zaehlbar) then none
+  else
+    match verlangt, passEnde k beendigung with
+    | none, _ => some .ja
+    | _, none => none
+    | some v, some e =>
+      if zaehlbar v then
+        match e.rechtzeitig (Datum.toTag v) with
+        | .ja =>
+          match ausgestellt with
+          | none => some .nein
+          | some a => some (if zaehlbar a && e.rechtzeitig (Datum.toTag a) = .ja then .ja else .offen)
+        | _ => some .offen
+      else none
 
 /-- Ohne Verlangen kommt es auf die Ausstellung nicht an. -/
-theorem ohne_verlangen (k : Fristkalender) (b : Datum) (a : Option Datum) : passErfuellt k b none a = .ja := rfl
+theorem ohne_verlangen (k : Fristkalender) (b : Datum) (h : zaehlbar b = true) :
+    passErfuellt k b none none = some .ja := by
+  simp [passErfuellt, h]
 
 /-- Verlangt und nie ausgestellt heißt, sobald das Verlangen rechtzeitig war: nicht erfüllt. -/
-theorem verlangt_nie_ausgestellt (k : Fristkalender) (b v : Datum)
-    (h : (passEnde k b).rechtzeitig (Datum.toTag v) = .ja) : passErfuellt k b (some v) none = .nein := by
-  simp [passErfuellt, h]
+theorem verlangt_nie_ausgestellt (k : Fristkalender) (b v : Datum) (e : Ende) (hb : zaehlbar b = true)
+    (hv : zaehlbar v = true) (he : passEnde k b = some e) (h : e.rechtzeitig (Datum.toTag v) = .ja) :
+    passErfuellt k b (some v) none = some .nein := by
+  simp [passErfuellt, hb, hv, he, h]
+
+example : passErfuellt kalender2026 ⟨2026, 4, 1⟩ none none = some .ja := ohne_verlangen _ _ (by decide)
+
+example : passErfuellt kalender2026 ⟨2026, 4, 1⟩ (some ⟨2026, 5, 1⟩) none = some .nein := by decide
+
+example : passErfuellt kalender2026 ⟨2023, 8, 31⟩ none none = none ∧ passEnde kalender2026 ⟨2023, 8, 31⟩ = none ∧
+    passErfuellt kalender2026 ⟨2023, 9, 1⟩ none none = some .ja := by decide
 
 /-- Ende am Werktag: Tätigkeit beendet am 1. 4. 2026, Pass am 1. 10. 2026 rechtzeitig, am 2. 10. offen. -/
 theorem pass_ende_werktag :
-    passErfuellt kalender2026 ⟨2026, 4, 1⟩ (some ⟨2026, 5, 1⟩) (some ⟨2026, 10, 1⟩) = .ja ∧
-    passErfuellt kalender2026 ⟨2026, 4, 1⟩ (some ⟨2026, 5, 1⟩) (some ⟨2026, 10, 2⟩) = .offen ∧
-    passErfuellt kalender2026 ⟨2026, 4, 1⟩ (some ⟨2026, 10, 2⟩) (some ⟨2026, 10, 2⟩) = .offen := by decide
+    passErfuellt kalender2026 ⟨2026, 4, 1⟩ (some ⟨2026, 5, 1⟩) (some ⟨2026, 10, 1⟩) = some .ja ∧
+    passErfuellt kalender2026 ⟨2026, 4, 1⟩ (some ⟨2026, 5, 1⟩) (some ⟨2026, 10, 2⟩) = some .offen ∧
+    passErfuellt kalender2026 ⟨2026, 4, 1⟩ (some ⟨2026, 10, 2⟩) (some ⟨2026, 10, 2⟩) = some .offen := by decide
 
 /-- Ende am Nationalfeiertag: beendet am 26. 4. 2026, die sechs Monate enden am 26. 10., also am 27. 10. -/
 theorem pass_ende_am_nationalfeiertag :
-    passErfuellt kalender2026 ⟨2026, 4, 26⟩ (some ⟨2026, 6, 1⟩) (some ⟨2026, 10, 27⟩) = .ja ∧
-    passErfuellt kalender2026 ⟨2026, 4, 26⟩ (some ⟨2026, 6, 1⟩) (some ⟨2026, 10, 28⟩) = .offen := by decide
+    passErfuellt kalender2026 ⟨2026, 4, 26⟩ (some ⟨2026, 6, 1⟩) (some ⟨2026, 10, 27⟩) = some .ja ∧
+    passErfuellt kalender2026 ⟨2026, 4, 26⟩ (some ⟨2026, 6, 1⟩) (some ⟨2026, 10, 28⟩) = some .offen := by decide
 
 /-! ## Berichte und Staatspreis (§ 4, § 4a Abs 3) -/
 
@@ -210,14 +238,18 @@ theorem staatspreis_nicht_mehr_jaehrlich :
     berichtsAbstandJahre ⟨2023, 9, 1⟩ = some 5 := by decide
 
 /-- § 4a Abs 3: Sind Tätigkeitsbericht und Tätigkeitsprogramm für das Jahr am Tag `tag` rechtzeitig vorgelegt
-    („spätestens bis Ende September“)? Ohne Stichtag: § 4a gilt seit 1. 9. 2023. -/
-def berichtRechtzeitig (k : Fristkalender) (jahr : Nat) (tag : Datum) : Wertung :=
-  (Regel.zivilrecht.ende k (Datum.toTag ⟨jahr, 9, 30⟩)).rechtzeitig (Datum.toTag tag)
+    („spätestens bis Ende September“)? § 4a gilt seit 1. 9. 2023: für
+    frühere Jahre `none`. -/
+def berichtRechtzeitig (k : Fristkalender) (jahr : Nat) (tag : Datum) : Option Wertung :=
+  if zaehlbar ⟨jahr, 9, 30⟩ && zaehlbar tag then
+    some ((Regel.zivilrecht.ende k (Datum.toTag ⟨jahr, 9, 30⟩)).rechtzeitig (Datum.toTag tag))
+  else none
 
 /-- Grenzen 2026: der 30. 9. ist ein Mittwoch. -/
 theorem bericht_grenzen_2026 :
-    berichtRechtzeitig kalender2026 2026 ⟨2026, 9, 30⟩ = .ja ∧
-    berichtRechtzeitig kalender2026 2026 ⟨2026, 10, 1⟩ = .nein := by decide
+    berichtRechtzeitig kalender2026 2026 ⟨2026, 9, 30⟩ = some .ja ∧
+    berichtRechtzeitig kalender2026 2026 ⟨2026, 10, 1⟩ = some .nein ∧
+    berichtRechtzeitig kalender2026 2022 ⟨2026, 9, 30⟩ = none := by decide
 
 /-! ## Förderbeträge (§§ 4a, 4b, 21, 27a, 41 Z 3) -/
 
