@@ -51,7 +51,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * Abgefragt am 25. 12. 2026: die Rechtssätze von OGH und VwGH zu ‚HGG 2001 §8a, §10, §12, §13, §14, §15, §17‘; Treffer nur
   zu §§ 13 und 14 (die genannte Entscheidung). Entscheidungstexte sind nicht durchsucht.
 
-**Annahmen.** Die Person ist anspruchsberechtigt (§ 1 Abs 1) und die Zeit in die Dienstzeit einzurechnen (§ 2 Abs 1); bei
+**Annahmen.** Der Bezugsansatz für § 17 Abs 4 ist eine Eingabe; welcher Tag maßgeblich ist (Tat, Antrag, Ersatz), sagt
+der Text nicht. 2026 gilt ab 1. Juli 3 522,35 Euro, davor 3 409,83 Euro.
+
+Die Person ist anspruchsberechtigt (§ 1 Abs 1) und die Zeit in die Dienstzeit einzurechnen (§ 2 Abs 1); bei
 Desertion oder unerlaubter Abwesenheit gibt es die Leistungen des 3. Hauptstückes erst ab Stellung oder Aufgreifen (§ 2 Abs 2
 Z 2), was die Funktionen nicht prüfen.
 
@@ -78,7 +81,7 @@ Z 2), was die Funktionen nicht prüfen.
 * @nicht-modelliert 20001214/p12/abs4/s1/satz1: Zuständigkeit des Bundesministers für die Zuerkennung.
 * @nicht-modelliert 20001214/p14/abs1/satz4: Verordnungsermächtigung für die Höhe des Tageskostgeldes.
 * @nicht-modelliert 20001214/p10/abs2: Auszahlung und Vorschuss nach §§ 12 und 14 AZHG, das nicht modelliert ist.
-* Eine Einstellung des Verfahrens erst nach Anklage nennt § 17 Abs 4 Z 1 nicht; dafür gibt es keine Eingabe.
+* Eine Einstellung oder Diversion erst nach Anklage nennt § 17 Abs 4 Z 1 nicht; dafür gibt es keine Eingabe.
 * § 16 (Betreuungseinrichtungen): Zutritt und Preisbildung der Einrichtung, keine Ansprüche in Geld oder Frist.
 * Die Höhe des Tageskostgeldes (Verordnung), der Verpflegs- und Sanitätszuschläge, der Nächtigungsgebühr und des Zuschusses
   nach der Reisegebührenvorschrift 1955 (Eingaben), die Werteinheiten des AZHG in Euro.
@@ -229,7 +232,8 @@ example : eigentumDerPerson ⟨2026, 7, 1⟩ .waffe = some false ∧ eigentumDer
 
 /-! ## § 13: Unterbringung -/
 
-/-- Wer eine Unterkunft benützt. -/
+/-- Wer eine Unterkunft unentgeltlich nützt (Abs 1 bis 3). Bedienstete nach Abs 4 haben keinen Anspruch, ihnen kann nur
+    gegen Vergütung zugewiesen werden (`zuweisungGegenVerguetung`). -/
 inductive Person where
   /-- Anspruchsberechtigte nach § 1 Abs 1. -/
   | anspruchsberechtigt
@@ -237,8 +241,6 @@ inductive Person where
   | organ
   /-- In einer verwaltungsbehördlichen Eignungsprüfung (Abs 3). -/
   | prueferling
-  /-- Soldat in einem Dienstverhältnis nach § 1 Abs 3 Z 2 WG 2001 oder sonstiger Bediensteter im Ressort (Abs 4). -/
-  | bediensteter
   deriving DecidableEq, Repr
 
 /-- Der Tag, für den eine Prüfungsperson übernachtet oder isst. -/
@@ -249,21 +251,12 @@ inductive Prueftag where
   | sonst
   deriving DecidableEq, Repr
 
-inductive Entgeltlich where
-  | unentgeltlich
-  | gegenVerguetung
-  | keinAnspruch
-  deriving DecidableEq, Repr
-
-/-- § 13 Abs 1 und 2: Anspruchsberechtigte haben Anspruch auf unentgeltliche Unterbringung; Organe dürfen eine zur Verfügung
-    gestellte Unterkunft unentgeltlich benützen.
+/-- § 13 Abs 1 und 2: Anspruchsberechtigte und Prüflinge haben Anspruch auf unentgeltliche Unterbringung; Organe dürfen eine zur
+    Verfügung gestellte Unterkunft unentgeltlich benützen.
     @key 20001214/p13/abs1
     @key 20001214/p13/abs2 -/
-def unterkunft (stichtag : Datum) : Person → Option Entgeltlich
-  | .anspruchsberechtigt => ab seit2010 stichtag .unentgeltlich
-  | .organ => ab seit2010 stichtag .unentgeltlich
-  | .prueferling => ab seit2010 stichtag .unentgeltlich
-  | .bediensteter => ab seit2019 stichtag .gegenVerguetung
+def unentgeltlicheUnterkunft (stichtag : Datum) : Person → Option Bool
+  | _ => ab seit2010 stichtag true
 
 /-- § 13 Abs 3 (Satz 1 und 2): Umfasst der Anspruch der Prüfungsperson diese Nacht? Während der Prüfung stets; am Tag davor
     oder danach nur, wenn die Reise an diesem Tag nicht zumutbar ist.
@@ -294,8 +287,8 @@ theorem pruefungsnacht_waehrend (s : Datum) (h : le seit2010 s = true) (w : Wert
       pruefungsnacht s .amTagVorher nein = some ja ∧ pruefungsnacht s .amTagNachher ja = some nein := by
   simp [pruefungsnacht, ab, h, Wertung.nicht]
 
-example : unterkunft ⟨2019, 11, 30⟩ .bediensteter = none ∧ unterkunft ⟨2019, 12, 1⟩ .bediensteter = some .gegenVerguetung ∧
-    unterkunft ⟨2026, 7, 1⟩ .anspruchsberechtigt = some .unentgeltlich ∧ pruefungsnacht ⟨2026, 7, 1⟩ .amTagVorher = some offen ∧
+example : zuweisungGegenVerguetung ⟨2019, 11, 30⟩ ja = none ∧
+    unentgeltlicheUnterkunft ⟨2026, 7, 1⟩ .anspruchsberechtigt = some true ∧ pruefungsnacht ⟨2026, 7, 1⟩ .amTagVorher = some offen ∧
     prueflingErsatzUnterkunft ⟨2026, 7, 1⟩ true = some false ∧ prueflingErsatzUnterkunft ⟨2026, 7, 1⟩ false = none ∧
     zuweisungGegenVerguetung ⟨2026, 7, 1⟩ ja = some ja ∧ bestandsverhaeltnisDurchZuweisung ⟨2026, 7, 1⟩ = some false := by
   decide
@@ -330,9 +323,10 @@ example : verpflegszuschlag ⟨2026, 7, 1⟩ ja = some ja ∧ sanitaetszuschlag 
 
 /-- § 14 Abs 3: Organe dürfen unentgeltlich an der Verpflegung teilnehmen.
     @key 20001214/p14/abs3 -/
-def organVerpflegung (stichtag : Datum) : Option Entgeltlich := ab seit2010 stichtag .unentgeltlich
+def organDarfUnentgeltlichTeilnehmen (stichtag : Datum) : Option Bool := ab seit2010 stichtag true
 
-/-- § 14 Abs 4: Ein Prüfling hat Anspruch auf Verpflegung, auch auf das Abendessen vor dem ersten und das Frühstück nach dem
+/-- § 14 Abs 4: `.amTagVorher` meint das Abendessen vor dem ersten, `.amTagNachher` das Frühstück nach dem letzten Prüfungstag;
+    andere Mahlzeiten dieser Tage sind nicht erfasst. Ein Prüfling hat Anspruch auf Verpflegung, auch auf das Abendessen vor dem ersten und das Frühstück nach dem
     letzten Tag, wenn die Reise an diesen Tagen nicht zumutbar ist.
     @key 20001214/p14/abs4/satz1
     @key 20001214/p14/abs4/satz2 -/
@@ -351,7 +345,7 @@ def pruefungsersatz (stichtag : Datum) (teilnahmeGesundheitlichUnzumutbar : Bool
 example : zustimmungZuErteilen ⟨2026, 7, 1⟩ ja nein = some ja ∧ zustimmungZuErteilen ⟨2026, 7, 1⟩ ja ja = some nein ∧
     zustimmungZuErteilen ⟨2026, 7, 1⟩ nein nein = some offen ∧ tageskostgeld ⟨2026, 7, 1⟩ false true 500 = some 500 ∧
     tageskostgeld ⟨2026, 7, 1⟩ false false 500 = some 0 ∧ tageskostgeld ⟨2026, 7, 1⟩ true true 500 = some 0 ∧
-    tageskostgeld ⟨2009, 12, 31⟩ false true 500 = none ∧ organVerpflegung ⟨2026, 7, 1⟩ = some .unentgeltlich ∧
+    tageskostgeld ⟨2009, 12, 31⟩ false true 500 = none ∧ organDarfUnentgeltlichTeilnehmen ⟨2026, 7, 1⟩ = some true ∧
     pruefungsmahlzeit ⟨2026, 7, 1⟩ .amTagNachher nein = some ja ∧ pruefungsersatz ⟨2026, 7, 1⟩ true 500 = some 2000 ∧
     pruefungsersatz ⟨2026, 7, 1⟩ false 500 = some 0 := by decide
 
@@ -443,7 +437,8 @@ def beweismittelersatz (stichtag : Datum) (zwingendErforderlich : Wertung) (kost
 inductive Ausgang where
   /-- Einstellung des Ermittlungsverfahrens nach Mitteilung der Staatsanwaltschaft. -/
   | eingestellt
-  /-- Beendigung nach dem 11. Hauptstück der StPO (Rücktritt von der Verfolgung). -/
+  /-- Beendigung des Ermittlungsverfahrens nach dem 11. Hauptstück der StPO (Rücktritt von der Verfolgung). Ein Rücktritt erst
+      durch das Gericht nach Anklage ist damit nicht gemeint und hat keine Eingabe. -/
   | diversion
   | freispruch
   | schuldspruch
@@ -476,9 +471,11 @@ theorem verteidigung_hoechstens (s : Datum) (a b : Bool) (x : Ausgang) (k r n : 
   · split at h <;> (cases h; omega)
   · cases h
 
-/-- Mit dem Bezugsansatz 2026 (3 522,35 Euro, Verordnung BGBl. II Nr. 220/2026) liegt die Grenze bei 10 567,05 Euro. -/
+/-- Mit dem ab 1. 7. 2026 festgestellten Bezugsansatz (3 522,35 Euro, BGBl. II Nr. 220/2026) liegt die Grenze bei 10 567,05 Euro,
+    mit dem ab 1. 1. 2025 festgestellten (3 409,83 Euro) bei 10 229,49 Euro. -/
 example : verteidigungskosten ⟨2026, 7, 1⟩ true true .freispruch 2000000 HGG.Bezuege.feststellung2026.bezugsansatz =
-    some 1056705 ∧ verteidigungskosten ⟨2026, 7, 1⟩ true true .diversion 100000 352235 = some 100000 ∧
+    some 1056705 ∧ verteidigungskosten ⟨2026, 6, 30⟩ true true .freispruch 2000000 HGG.Bezuege.feststellung2025.bezugsansatz =
+    some 1022949 ∧ verteidigungskosten ⟨2026, 7, 1⟩ true true .diversion 100000 352235 = some 100000 ∧
     verteidigungskosten ⟨2026, 7, 1⟩ true true .schuldspruch 100000 352235 = some 0 ∧
     verteidigungskosten ⟨2026, 7, 1⟩ true false .freispruch 100000 352235 = some 0 ∧
     verteidigungskosten ⟨2007, 12, 31⟩ true true .freispruch 100000 352235 = none ∧
