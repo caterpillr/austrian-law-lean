@@ -68,6 +68,413 @@
       "dateien": [
         "AustrianLawLean/NTG/Tarif.lean"
       ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12029168",
+      "hash": "sha256:3f69300f41b8d68df6b312e55b257a78a67cec55f2362efe461abc7b5a87137e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Zuschlaege.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12029169",
+      "hash": "sha256:86dd2ad8c823b7d7c4f780a8181887c22a6a4c6d4b2731bff2065140fad7a6fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Zuschlaege.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "NOR40022018",
+      "hash": "sha256:cc2b5d2d40f98002ae7ce308b6bd8cb0d6f21c7aa94519a78a4d83c230509a52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Zuschlaege.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40258435",
+      "hash": "sha256:f7c7e4c6df2a3a90148b3cf870860d6d9cbfe9ab3ed898f568aefef9ddc4b462",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Bemessung.lean"
+      ],
+      "historisch": [
+        "NOR12029171",
+        "NOR40097938",
+        "NOR40152098",
+        "NOR40192167"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12029172",
+      "hash": "sha256:d7454774a428300bcfeefcc77423d94e7dc786832b285b9b3b4311131a957330",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Zeitgebuehr.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12029173",
+      "hash": "sha256:c04cf2a4e2df66a0da444fc50c4c04af0a0f8233cdfc991cb41a4f66f8b1f776",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Zuschlaege.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12029174",
+      "hash": "sha256:13ee5d39cd59f3f95ed6e13eaa8b49a4f3895b78dd0d8ac3f4d9087d983716b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Zuschlaege.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12029175",
+      "hash": "sha256:42816517a9afa68962bb09cc22d9f97adc56d7ead3d15f4091df9d602e21e2d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Zuschlaege.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12029176",
+      "hash": "sha256:d607ebc01966038d6569c0055e2f617550c322e22968f1424bab9bd26b0b9ac6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Zahlung.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12029178",
+      "hash": "sha256:dc8c2ebeb46aa1a478c0f9ca5463d6187ae286f0f124f255849e57195aeb7327",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Zahlung.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12029179",
+      "hash": "sha256:c8dbc1cbe24dca47384d90a866894b7d9e9de8dc9bb55d0116b6b067f0e68e65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Zahlung.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12029180",
+      "hash": "sha256:8f31caa4d4b8ae11acfa61fd318c123b89879b549267b43d9fa2469fec0edf6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Zahlung.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12029182",
+      "hash": "sha256:4a95cccbd91852e841e3f800877b2f4bcc92c28acf02de418102383aa2547c74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Zahlung.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40022021",
+      "hash": "sha256:d899a9edb69806b9bf034573a62f4990ef0070ff3622ecc78db2bb72f976d8a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Sondertarife.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40022022",
+      "hash": "sha256:2f2e7af6b9c18ef1f8365e7c6e49509067f19e52cbcb978afb3e78f0ec08a9ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Sondertarife.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "20a",
+      "dokumentnummer": "NOR40114200",
+      "hash": "sha256:abf89f3a776137b2e3b37cc054d2ad18c8e60bc4a125a25350b2752330e70d53",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Sondertarife.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40114201",
+      "hash": "sha256:ff018214b10f4b2d786f6066d3b9811309e1b83de3bc5873991d121944a6161c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Sondertarife.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40022025",
+      "hash": "sha256:efe55838f680d283d3d124c4c64ee61f631bcd1c5ea4916855c722696ff746e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Sondertarife.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40023534",
+      "hash": "sha256:7dca996d0f3e386588fab3d557dcb9108fd43e79c6cf370390b8c237ad9c9e05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Sondertarife.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40022034",
+      "hash": "sha256:97cc303854218ae89d9da8c78d1bafeab1034b07c07f4f85b561c7f8e1ec52a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Sondertarife.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40022035",
+      "hash": "sha256:72770cc176c74c6f077370c5b23e1b80189843c1d4308b330f108ce5263104ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Sondertarife.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR12029193",
+      "hash": "sha256:d10dd657594f39029ae879339fed479788357f64ee097aea43d12475a4a22ad3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Zeitgebuehr.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR12029194",
+      "hash": "sha256:09b3f0cb98b7a82c2bcb4c114a4dc968381132c664c781b5d3e340f8f9773a58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Zeitgebuehr.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40022039",
+      "hash": "sha256:76a9d19849d37d1703130179f33a72f24a25625bf699065b8949a7ba96046964",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Zahlung.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR12029196",
+      "hash": "sha256:451375699d47091181a3f783053b2c0cde62fdfe6ccb4128046c3fa4836f734e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Zahlung.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR12029197",
+      "hash": "sha256:735af7f1c60c79f130d641df02d769c3a15943d4cbe3a99244f5ab9ded471d0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Zahlung.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40022040",
+      "hash": "sha256:8a8eadbca7653db72d1f7c7cc4a5b52e3f9172878b16589935721007982d6c1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Zahlung.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR12029199",
+      "hash": "sha256:a444dff0950a7a71ec5eb72b5f7494c8d33e49068c85e7beedbc3957ce5387dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Zahlung.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR12029200",
+      "hash": "sha256:6ce740e637675607f390859e1b8d33b9ca47757949b0f7b85ebfa53d43614778",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Zahlung.lean"
+      ]
+    },
+    {
+      "kurz": "NTG",
+      "gesetzesnummer": "10002267",
+      "art": "§",
+      "nummer": "36a",
+      "dokumentnummer": "NOR40258437",
+      "hash": "sha256:aaa46a314b78e18ed78ccc79e560433effd853cac542835bcb2c4d7e22c4b1ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NTG/Bemessung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "NTG",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NTG/Zuschlaege.lean",
+        "AustrianLawLean/NTG/Zahlung.lean"
+      ]
     }
   ]
 }

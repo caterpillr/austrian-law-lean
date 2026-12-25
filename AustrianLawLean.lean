@@ -1934,6 +1934,7 @@ import AustrianLawLean.Fragen.Naturabgaben
 import AustrianLawLean.Fragen.NotarAmt
 import AustrianLawLean.Fragen.Notargebuehren
 import AustrianLawLean.Fragen.Notariatstarif
+import AustrianLawLean.Fragen.NotariatstarifWeitere
 import AustrianLawLean.Fragen.NotstandshilfeAllaussagen
 import AustrianLawLean.Fragen.Oeffnungszeiten
 import AustrianLawLean.Fragen.OehBeitrag
@@ -3266,7 +3267,12 @@ import AustrianLawLean.NRWO.Wahlrecht
 import AustrianLawLean.NSchG.Begriffe
 import AustrianLawLean.NSchG.Monat
 import AustrianLawLean.NSchG.Sonderruhegeld
+import AustrianLawLean.NTG.Bemessung
+import AustrianLawLean.NTG.Sondertarife
 import AustrianLawLean.NTG.Tarif
+import AustrianLawLean.NTG.Zahlung
+import AustrianLawLean.NTG.Zeitgebuehr
+import AustrianLawLean.NTG.Zuschlaege
 import AustrianLawLean.NVG.Beitrag
 import AustrianLawLean.NVG.Hinterbliebene
 import AustrianLawLean.NVG.Pension
