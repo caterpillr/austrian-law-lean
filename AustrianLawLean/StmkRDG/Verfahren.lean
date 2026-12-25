@@ -83,9 +83,12 @@ theorem beitragJeEinwohner_grenze :
 def antragsfristEnde (zustellung : Datum) : Ende :=
   endeAvgOderArt5 (zustellung.plusTage 42)
 
-/-- Ob ab dem 1. Jänner 2016. -/
+/-- Ab diesem Tag beantwortet das Modell § 11 Abs 4. -/
+def geltungsbeginnAntrag : Datum := ⟨2016, 1, 1⟩
+
+/-- Antwort nur ab `geltungsbeginnAntrag`. -/
 def geltend {α : Type} (tag : Datum) (antwort : α) : Option α :=
-  if Datum.le ⟨2016, 1, 1⟩ tag then some antwort else none
+  if Datum.le geltungsbeginnAntrag tag then some antwort else none
 
 /-- Ob die sechs Wochen in die Unterbrechung der Verfahrensfristen vom 22. März bis 30. April 2020 (Verwaltungsrechtliches
 COVID-19-Begleitgesetz) fallen (maßgeblich ist das nach § 33 Abs 2 AVG verschobene Ende); dann rechnet das Modell nicht. -/

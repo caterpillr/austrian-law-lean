@@ -79,7 +79,7 @@ open AustrianLawLean.KtnRDG.Rettungsdienst
 /-! ## Entschädigung (§ 7) -/
 
 /-- Seit diesem Tag gilt § 7 in der verwendeten Fassung (`LKT40016692`); davor zahlte das Land nur bei Flugrettung. -/
-def beginnEntschaedigung : Datum := ⟨2022, 6, 28⟩
+def geltungsbeginnEntschaedigung : Datum := ⟨2022, 6, 28⟩
 
 /-- Art des Einsatzes für die Zahlerin der Entschädigung. -/
 inductive Einsatzart where
@@ -122,7 +122,7 @@ inductive Entschaedigung where
 
 /-- § 7 Abs 1 und 2. -/
 def entschaedigung (tag : Datum) (art : Einsatzart) (f : Schadensfall) : Option Entschaedigung :=
-  if Datum.le beginnEntschaedigung tag then
+  if Datum.le geltungsbeginnEntschaedigung tag then
     some <|
       if !(f.duldungspflichtig && f.ordnungsgemaesserEinsatz && f.schadenEntstanden) || f.anspruchGegenDritten then .keinAnspruch
       else if f.imEigenenInteresse || f.mitZustimmung then .ausgeschlossen
@@ -161,7 +161,7 @@ example : ersatzfaehigCent 10000 3000 = 7000 := by decide
 
 /-- § 7 Abs 4: Rückgriff gegen die Person, die durch rechtswidriges und schuldhaftes Verhalten Anlass gab (Wertungen). -/
 def regress (tag : Datum) (anlassGegeben : Bool) (rechtswidrig schuldhaft : Wertung) : Option Wertung :=
-  if Datum.le beginnEntschaedigung tag then
+  if Datum.le geltungsbeginnEntschaedigung tag then
     some (if !anlassGegeben then .nein else rechtswidrig.und schuldhaft)
   else none
 
