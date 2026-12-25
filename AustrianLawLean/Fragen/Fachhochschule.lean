@@ -59,7 +59,8 @@ open FHG.Studium in
     **Antwort:** Ja, für ein Studienjahr seit 1. Oktober 2021 (§ 3 Abs 2 Z 2 FHG). Am Tag davor nannte der Satz nur Bachelorstudiengänge; dort
     antwortet das Modell offen. -/
 theorem frage_berufsbegleitend_ects :
-    jahresEctsZulaessig .master true 45 ⟨2026, 10, 1⟩ = some .ja ∧ jahresEctsZulaessig .master true 45 ⟨2021, 9, 30⟩ = some .offen := by
+    jahresEctsZulaessig .master true false 45 ⟨2026, 10, 1⟩ = some .ja ∧
+    jahresEctsZulaessig .master true false 45 ⟨2021, 9, 30⟩ = some .offen := by
   decide
 
 open FHG.Studium in
@@ -80,7 +81,8 @@ theorem frage_sperre_masterarbeit :
 
 open FHG.Abschluss in
 /-- **Frage:** Kann ich zur abschließenden Gesamtprüfung antreten, wenn meine Masterarbeit noch nicht approbiert ist?
-    **Antwort:** Nein, die Approbation ist Voraussetzung (§ 19 Abs 2 FHG); die Arbeit geht mit einer Frist zur Korrektur zurück. -/
+    **Antwort:** Nein, die Approbation ist Voraussetzung (§ 19 Abs 2 FHG). Wird die Arbeit nicht approbiert, geht sie mit einer
+    Frist zur Korrektur zurück. -/
 theorem frage_ohne_approbation : zulassungGesamtpruefung false = .nein := by decide
 
 open FHG.Antritte in

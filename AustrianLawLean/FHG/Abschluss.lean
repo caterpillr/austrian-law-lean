@@ -43,7 +43,7 @@ jeweils 0 Treffer.
 ## Befunde
 
 * **Ohne Approbation keine kommissionelle Prüfung (`ohne_approbation_nein`):** Die Approbation ist notwendig, nicht hinreichend.
-* **Sperre der Masterarbeit (`sperre_grenze`):** Längstens fünf Jahre nach Ablieferung; ein Antrag bis zum fünften Jahrestag ist zulässig, einen
+* **Sperre der Masterarbeit (`sperre_grenze`):** Längstens fünf Jahre nach Ablieferung; eine beantragte Sperre bis zum fünften Jahrestag ist zulässig, einen
   Tag später nicht. Ob dann auf fünf Jahre gekürzt wird, sagt der Text nicht (Ergebnis `laengerAlsZulaessig`).
 * **Glaubhaftmachung (`sperre_stattgeben_gdw`):** Stattzugeben ist, wenn die Arbeit positiv beurteilt ist (**Lesart**, siehe `sperre`), der Antrag anlässlich der Ablieferung
   kommt, die Dauer innerhalb der fünf Jahre liegt und die Gefährdung glaubhaft ist.
@@ -179,7 +179,7 @@ inductive Beurteilung where
 
 /-- § 17 Abs 1 FHG: Darf die Beurteilung so lauten? `ziffernUnmoeglichOderUnzweckmaessig` ist eine Wertung. Die Noten 1 bis 5 gelten,
     solange Ziffern möglich und zweckmäßig sind; sonst muss die positive Beurteilung mit Worten lauten. Die negative Ersatzbeurteilung
-    nennt der Text nicht (Note 5 dann `offen`). -/
+    nennt der Text nicht (Note 5 dann `offen`). Die abschließende Gesamtprüfung ist nicht erfasst (Stufen des § 17 Abs 2). -/
 def beurteilungZulaessig (b : Beurteilung) (ziffernUnmoeglichOderUnzweckmaessig : Wertung) : Wertung :=
   match b with
   | .note n =>

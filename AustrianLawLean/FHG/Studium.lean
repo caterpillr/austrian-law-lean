@@ -146,27 +146,34 @@ theorem reduktion_nie_enger (art : Studienart) (n : Nat) (t : Datum) (h : ectsZu
 example : ectsZulaessig .master 120 true ⟨2026, 9, 1⟩ = some .ja := reduktion_nie_enger _ _ _ (by decide)
 
 /-- § 3 Abs 2 Z 2 FHG: Darf einem **vollen** Studienjahr die Zahl `n` an Anrechnungspunkten zugeteilt werden? 60 stets. Weniger: nur
-    berufsbegleitend (bis 30. September 2021 nur Bachelor). Wo der Text nichts sagt, `offen`; ab 2. Juli 2026 steht die Zahl 60 im Gesetz,
+    berufsbegleitend (bis 30. September 2021 nur Bachelor). Bei beschränktem Zugang (`zielgruppeBeschraenkt`) darf der Gesamtumfang
+    reduziert werden; wie sich das auf die Studienjahre verteilt, sagt der Text nicht (`offen`). Wo der Text sonst nichts sagt, `offen`; ab 2. Juli 2026 steht die Zahl 60 im Gesetz,
     Abweichungen ohne Erlaubnis sind dann `nein`. -/
-def jahresEctsZulaessig (art : Studienart) (berufsbegleitend : Bool) (n : Nat) (stichtag : Datum) : Option Wertung :=
+def jahresEctsZulaessig (art : Studienart) (berufsbegleitend zielgruppeBeschraenkt : Bool) (n : Nat) (stichtag : Datum) : Option Wertung :=
   if stichtag.lt abJaenner2021 then none
   else some <|
     let sonst : Wertung := if stichtag.lt abJuli2026 then .offen else .nein
     if n = 60 then .ja
     else if n < 60 && berufsbegleitend then
       if art == .bachelor || abOktober2021.le stichtag then .ja else .offen
+    else if n < 60 && zielgruppeBeschraenkt then .offen
     else sonst
 
 /-- Seit 1. Oktober 2021 darf auch ein berufsbegleitender Master unterschreiten; davor sagt der Text es nur für den Bachelor. -/
 theorem master_berufsbegleitend_fassungen :
-    jahresEctsZulaessig .master true 45 ⟨2021, 9, 30⟩ = some .offen ∧ jahresEctsZulaessig .master true 45 ⟨2021, 10, 1⟩ = some .ja ∧
-    jahresEctsZulaessig .bachelor true 45 ⟨2021, 9, 30⟩ = some .ja := by decide
+    jahresEctsZulaessig .master true false 45 ⟨2021, 9, 30⟩ = some .offen ∧
+    jahresEctsZulaessig .master true false 45 ⟨2021, 10, 1⟩ = some .ja ∧
+    jahresEctsZulaessig .bachelor true false 45 ⟨2021, 9, 30⟩ = some .ja := by decide
 
 /-- Überschreiten und Unterschreiten ohne Erlaubnis: bis 1. Juli 2026 offen, ab 2. Juli 2026 nein. -/
 theorem jahr_abweichung :
-    jahresEctsZulaessig .bachelor false 59 ⟨2026, 7, 1⟩ = some .offen ∧ jahresEctsZulaessig .bachelor false 59 ⟨2026, 7, 2⟩ = some .nein ∧
-    jahresEctsZulaessig .bachelor true 61 ⟨2026, 7, 2⟩ = some .nein ∧ jahresEctsZulaessig .bachelor false 60 ⟨2026, 7, 2⟩ = some .ja ∧
-    jahresEctsZulaessig .bachelor false 60 ⟨2020, 12, 31⟩ = none := by decide
+    jahresEctsZulaessig .bachelor false false 59 ⟨2026, 7, 1⟩ = some .offen ∧
+    jahresEctsZulaessig .bachelor false false 59 ⟨2026, 7, 2⟩ = some .nein ∧
+    jahresEctsZulaessig .bachelor false true 50 ⟨2026, 7, 2⟩ = some .offen ∧
+    jahresEctsZulaessig .bachelor false true 61 ⟨2026, 7, 2⟩ = some .nein ∧
+    jahresEctsZulaessig .bachelor true false 61 ⟨2026, 7, 2⟩ = some .nein ∧
+    jahresEctsZulaessig .bachelor false false 60 ⟨2026, 7, 2⟩ = some .ja ∧
+    jahresEctsZulaessig .bachelor false false 60 ⟨2020, 12, 31⟩ = none := by decide
 
 /-- § 3 Abs 2 Z 2a FHG: Darf ein Bachelorstudiengang eingerichtet werden? „nur in Verbindung“ ist eine notwendige Bedingung: ohne
     Masterstudiengang derselben Fachhochschule nein; mit ihm entscheidet der übrige Akkreditierungsweg (offen). -/

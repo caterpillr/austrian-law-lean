@@ -40,6 +40,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
+Fachhochschul-Diplomstudiengänge, die bis 31. Dezember 2021 nach der früheren Fassung abzuschließen waren (§ 27 Abs 17 FHG), sind
+nicht erfasst; die Antworten setzen einen Bachelor- oder Masterstudiengang voraus.
+
 Die Zählung (`weitererAntritt`) gilt im Modell ab dem 1. März 2012 (BGBl. I Nr. 74/2011, § 26 Abs 6 FHG), davor `offen`.
 `termineGenuegen`, `abweichendeMethode`, `immanent` und `neuaufnahme` haben keinen Stichtag (§ 13 Abs 2 und 3 lauten am 31. Dezember 2020
 gleich; § 18 Abs 2 nannte damals „automatisch“ eine kommissionelle Prüfung, mit denselben Stufen). `modalitaetenRechtzeitig` rechnet ab
@@ -52,12 +55,13 @@ COVID-19-Pandemie für Prüfungen an Fachhochschulen (Studienjahre ab 2019/20) s
 ## Rechtsprechung
 
 Abgefragt am 25. 12. 2026: `ris.py judikatur "FHG §13"`, `"FHG §20"` und `"FHStG §20"` bei VwGH, Justiz, VfGH und LVwG; `"FHStG §13"`,
-`"FHG §13a"`, `"FHG §18"` und `"FHG §21"` bei VwGH und Justiz (`FHG §18`: Justiz 0, sonst ohne Treffer); `"FHStG §18"` bei VwGH und Justiz. `FHStG §13` trifft nur die alte Akkreditierungsnorm (VwGH 2009/10/0223), `FHStG §18`
+`"FHG §13a"`, `"FHG §18"` und `"FHG §21"` bei VwGH und Justiz (ohne Treffer bei `FHG §18` in der Justiz und bei den übrigen dieser Abfragen); `"FHStG §18"` bei VwGH und Justiz. `FHStG §13` trifft nur die alte Akkreditierungsnorm (VwGH 2009/10/0223), `FHStG §18`
 nur 4 Ob 93/19h (Studienjahr, siehe `FHG.Pruefungen`).
 
 * **VwGH 27. 3. 2014, Ro 2014/10/0034** (`ECLI:AT:VWGH:2014:RO2014100034.J02`), Rechtssatz zu § 20 FHStG: »Ein "Recht auf Durchführung eines
   studienrechtlichen Verfahrens zur Ungültigerklärung der Diplomarbeit und Aberkennung des akademischen Grades", ist aus dieser Bestimmung
-  nicht ableitbar.« Die Bestimmung des Zitats ist § 126 StPO, nicht § 20 FHStG; das Modell macht daraus nichts.
+  nicht ableitbar.« Mit ‚dieser Bestimmung‘ ist § 126 StPO gemeint, nicht § 20 FHStG; das Modell macht
+  daraus nichts.
 
 ## Befunde
 
