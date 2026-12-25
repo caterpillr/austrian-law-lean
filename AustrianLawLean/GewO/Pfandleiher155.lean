@@ -1,3 +1,4 @@
+import AustrianLawLean.GewO.Aussage
 import AustrianLawLean.GewO.Holzbau149
 import AustrianLawLean.Grundlagen.Fristende
 
@@ -73,7 +74,7 @@ Abfrage im RIS am 25. Dezember 2026: VwGH zu § 158 kein Rechtssatz; Entscheidun
 
 * § 4 Abs 4 des Gesetzes vom 23. März 1885, RGBl. Nr. 48 (Ausschluss der Eigentumsklage gegen den gutgläubigen Pfandleiher): Die Vorschrift steht nicht in diesem Gesetz; im RIS nicht gesucht.
 * @nicht-modelliert 10007517/p155/abs4: Klarstellung, dass eine andere Vorschrift unberührt bleibt; nichts zu rechnen.
-* @nicht-modelliert 10007517/p158/abs2: Unberührte Vorschriften (Verbote, Gemeindebefugnisse, Befugnisse bestimmter Berufe, Einzelbewilligung, Kommissär, Gebühren); nichts zu rechnen.
+* Aus § 158 Abs 2 nur die Befugnisse bestimmter Berufe und Unternehmen (Eingabe); Verbote, Gemeindebefugnisse, Einzelbewilligung, Kommissär und Gebühren werden nicht gerechnet.
 * Die §§ 87a bis 87e NO und § 2 NotariatsaktG (nur der Verweis).
 
 Keine Rechtsauskunft. Siehe README.
@@ -88,6 +89,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 open AustrianLawLean.GewO.Ausnahmen3 (seit)
 open AustrianLawLean.GewO.Holzbau149 (Befugnis)
+open AustrianLawLean.GewO (Aussage)
 
 /-- Beginn der gelesenen Fassung des § 155. -/
 def fassung155 : Datum := ⟨2002, 8, 1⟩
@@ -100,17 +102,27 @@ def fassung158 : Datum := ⟨2009, 1, 1⟩
 
 /-- **§ 155 Abs 1 erster Halbsatz:** Darlehen gegen Übergabe beweglicher Sachen braucht die Berechtigung als Pfandleiher.
     * @key 10007517/p155/abs1 -/
-def brauchtPfandleiherGewerbe (tag : Datum) (darlehen uebergabeBeweglicherSachen : Bool) : Option (Option Bool) :=
-  seit fassung155 tag (if darlehen && uebergabeBeweglicherSachen then some true else none)
+def brauchtPfandleiherGewerbe (tag : Datum) (darlehen uebergabeBeweglicherSachen : Bool) : Option (Aussage Bool) :=
+  seit fassung155 tag (if darlehen && uebergabeBeweglicherSachen then .gilt true else .nichtGeregelt)
 
-/-- **§ 155 Abs 1 zweiter Halbsatz:** Versteigern des Faustpfands ohne Versteigerergewerbe, wenn das Darlehen nicht zur bestimmten Zeit zurückgezahlt wird (`rueckzahlung`: Tag der Zahlung, `none`: noch
-    nicht).
+/-- Was auf das Darlehen gezahlt ist. Eine Teilzahlung ist keine Rückzahlung des Darlehens. -/
+inductive Zahlung where
+  | keine
+  | teilweise
+  /-- Das Darlehen ist samt allem, was geschuldet ist, am Tag `am` zurückgezahlt. -/
+  | vollstaendig (am : Datum)
+
+/-- Ist das Darlehen am Tag nicht zur bestimmten Zeit zurückgezahlt? -/
+def verzug (tag bestimmteZeit : Datum) : Wertung := (rechtzeitigMitOderOhneVerschiebung bestimmteZeit tag).nicht
+
+/-- **§ 155 Abs 1 zweiter Halbsatz:** Versteigern des Faustpfands ohne Versteigerergewerbe, um sich schadlos zu halten, wenn das Darlehen nicht zur bestimmten Zeit zurückgezahlt wird. Ist inzwischen alles
+    bezahlt, auch verspätet, gibt es nichts mehr schadlos zu halten.
     * @key 10007517/p155/abs1 -/
-def versteigernErlaubt (tag bestimmteZeit : Datum) (pfandleiher : Bool) (rueckzahlung : Option Datum) : Option Befugnis :=
+def versteigernErlaubt (tag bestimmteZeit : Datum) (pfandleiher : Bool) (zahlung : Zahlung) : Option Befugnis :=
   seit fassung155 tag (.aus (Wertung.und (.ofBool pfandleiher)
-    (match rueckzahlung with
-     | some z => (rechtzeitigMitOderOhneVerschiebung bestimmteZeit z).nicht
-     | none => (rechtzeitigMitOderOhneVerschiebung bestimmteZeit tag).nicht)))
+    (match zahlung with
+     | .vollstaendig am => if Datum.le am tag then .nein else verzug tag bestimmteZeit
+     | _ => verzug tag bestimmteZeit)))
 
 /-- Die Themen, die die Geschäftsordnung nach Abs 2 jedenfalls regeln muss, und die Bedingungen mit den Grundsätzen für das Entgelt. -/
 structure Geschaeftsordnung where
@@ -174,13 +186,13 @@ def ausuebungErlaubt (tag : Datum) (genehmigtSeit : Option Datum) : Option Wertu
 
 /-- **§ 155 Abs 2 Schlussteil Satz 3:** Die genehmigte Geschäftsordnung ist in den Kundenräumen ersichtlich zu machen.
     * @key 10007517/p155/abs2/s1/satz3 -/
-def aushangErfuellt (tag : Datum) (genehmigt ersichtlichGemacht : Bool) : Option (Option Bool) :=
-  seit fassung155 tag (if genehmigt then some ersichtlichGemacht else none)
+def aushangErfuellt (tag : Datum) (genehmigt ersichtlichGemacht : Bool) : Option (Aussage Bool) :=
+  seit fassung155 tag (if genehmigt then .gilt ersichtlichGemacht else .nichtGeregelt)
 
 /-- **§ 155 Abs 2 Schlussteil Satz 4:** Jede Änderung ist genehmigungspflichtig; ohne Änderung sagt der Satz nichts.
     * @key 10007517/p155/abs2/s1/satz4 -/
-def aenderungGenehmigungspflichtig (tag : Datum) (geaendert : Bool) : Option (Option Bool) :=
-  seit fassung155 tag (if geaendert then some true else none)
+def aenderungGenehmigungspflichtig (tag : Datum) (geaendert : Bool) : Option (Aussage Bool) :=
+  seit fassung155 tag (if geaendert then .gilt true else .nichtGeregelt)
 
 /-- Wer eine Auskunft über die Verpfänder verlangt. -/
 inductive Frager where
@@ -207,8 +219,8 @@ def mitteilungenOrdnung (tag : Datum) (geordnet nachschaubereit : Bool) : Option
 /-- **§ 156 Satz 1:** Betroffen ist, wer Personen mit Anhängern befördert, deren Zugmaschine nicht dem KFG unterliegt oder von den Haftpflichtbestimmungen nach § 1 Abs 2 lit a, b und Abs 3 KFG
     ausgenommen ist; die Versicherung muss die Höchstbeträge des EKHG decken, die beim Abschluss gelten.
     * @key 10007517/p156/t1/satz1 -/
-def versicherungGenuegt (tag : Datum) (personenInAnhaengern nichtNachKfgOderAusgenommen : Bool) (deckungCent hoechstbetragBeimAbschlussCent : Nat) : Option (Option Bool) :=
-  seit fassung156 tag (if personenInAnhaengern && nichtNachKfgOderAusgenommen then some (decide (hoechstbetragBeimAbschlussCent ≤ deckungCent)) else none)
+def versicherungGenuegt (tag : Datum) (personenInAnhaengern nichtNachKfgOderAusgenommen : Bool) (deckungCent hoechstbetragBeimAbschlussCent : Nat) : Option (Aussage Bool) :=
+  seit fassung156 tag (if personenInAnhaengern && nichtNachKfgOderAusgenommen then .gilt (decide (hoechstbetragBeimAbschlussCent ≤ deckungCent)) else .nichtGeregelt)
 
 /-- **§ 156 Satz 2:** Nach einer Erhöhung ist die Versicherung innerhalb eines Jahres nach deren Inkrafttreten anzupassen.
     * @key 10007517/p156/t1/satz2 -/
@@ -222,16 +234,29 @@ inductive Gegenstand where
   | beweglicheSache | liegenschaftSuperaedifikatBaurecht
   deriving DecidableEq, Repr
 
-/-- **§ 158 Abs 1 Satz 1:** Öffentliche Versteigerung auf eigene oder fremde Rechnung braucht die Berechtigung, auch im Rahmen eines anderen Gewerbes. Ausgenommen ist das eigene Faustpfand des
-    Pfandleihers (§ 155 Abs 1). Für nichtöffentliche Verkäufe sagt der Satz nichts.
-    * @key 10007517/p158/abs1/satz1 -/
-def brauchtVersteigererGewerbe (tag : Datum) (oeffentlicheVersteigerung eigenesFaustpfandDesPfandleihers : Bool) : Option (Option Bool) :=
-  seit fassung158 tag (if oeffentlicheVersteigerung then some (!eigenesFaustpfandDesPfandleihers) else none)
+/-- Ob die Versteigerung die Berechtigung als Versteigerer braucht. -/
+inductive Berechtigungserfordernis where
+  | braucht
+  /-- Das eigene Faustpfand des Pfandleihers (§ 155 Abs 1). -/
+  | nichtNoetigFaustpfand
+  /-- Eine Befugnis nach anderer Vorschrift (etwa eines Berufs wie der Notare) bleibt unberührt und ist nicht nach diesem Gewerbe zu beurteilen. -/
+  | ueberAndereVorschrift
+  deriving DecidableEq, Repr
+
+/-- **§ 158 Abs 1 Satz 1 und Abs 2:** Öffentliche Versteigerung auf eigene oder fremde Rechnung braucht die Berechtigung, auch im Rahmen eines anderen Gewerbes. Ausgenommen ist das eigene Faustpfand des
+    Pfandleihers (§ 155 Abs 1); Befugnisse bestimmter Unternehmen oder Berufe nach anderen Vorschriften bleiben unberührt (Abs 2, für Notare etwa `AustrianLawLean.NO.FreiwilligeFeilbietung`). Für
+    nichtöffentliche Verkäufe sagt der Satz nichts.
+    * @key 10007517/p158/abs1/satz1
+    * @key 10007517/p158/abs2 -/
+def brauchtVersteigererGewerbe (tag : Datum) (oeffentlicheVersteigerung eigenesFaustpfandDesPfandleihers befugnisNachAndererVorschrift : Bool) : Option (Aussage Berechtigungserfordernis) :=
+  seit fassung158 tag (if oeffentlicheVersteigerung then
+      .gilt (if befugnisNachAndererVorschrift then .ueberAndereVorschrift else if eigenesFaustpfandDesPfandleihers then .nichtNoetigFaustpfand else .braucht)
+    else .nichtGeregelt)
 
 /-- **§ 158 Abs 1 Satz 2:** Für Liegenschaften, Superädifikate und Baurechte gelten die §§ 87a bis 87e NO und § 2 NotariatsaktG.
     * @key 10007517/p158/abs1/satz2 -/
-def notariatsregelnGelten (tag : Datum) (g : Gegenstand) : Option (Option Bool) :=
-  seit fassung158 tag (match g with | .liegenschaftSuperaedifikatBaurecht => some true | .beweglicheSache => none)
+def notariatsregelnGelten (tag : Datum) (g : Gegenstand) : Option (Aussage Bool) :=
+  seit fassung158 tag (match g with | .liegenschaftSuperaedifikatBaurecht => .gilt true | .beweglicheSache => .nichtGeregelt)
 
 /-- **§ 158 Abs 3:** Versteigerer bedienen sich einer Geschäftsordnung und machen sie in den Kundenräumen ersichtlich.
     * @key 10007517/p158/abs3/satz1
@@ -241,12 +266,13 @@ def versteigererPflichtenErfuellt (tag : Datum) (hatGeschaeftsordnung ersichtlic
 
 /-! ## Sätze -/
 
-/-- Zur bestimmten Zeit 1. Juni 2026 (Montag) bezahlt: nicht versteigern; am Tag danach nicht bezahlt: versteigern. -/
+/-- Zur bestimmten Zeit 1. Juni 2026 (Montag): am Tag danach nicht bezahlt: versteigern; verspätet, aber bezahlt: nicht mehr. Eine Teilzahlung ändert nichts. -/
 theorem versteigern_nur_bei_verzug :
-    versteigernErlaubt ⟨2026, 6, 10⟩ ⟨2026, 6, 1⟩ true (some ⟨2026, 6, 1⟩) = some .ausDieserStelleNicht ∧
-    versteigernErlaubt ⟨2026, 6, 10⟩ ⟨2026, 6, 1⟩ true (some ⟨2026, 6, 2⟩) = some .ja ∧
-    versteigernErlaubt ⟨2026, 6, 2⟩ ⟨2026, 6, 1⟩ true none = some .ja ∧
-    versteigernErlaubt ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ true none = some .ausDieserStelleNicht := by
+    versteigernErlaubt ⟨2026, 6, 10⟩ ⟨2026, 6, 1⟩ true (.vollstaendig ⟨2026, 6, 1⟩) = some .ausDieserStelleNicht ∧
+    versteigernErlaubt ⟨2026, 6, 10⟩ ⟨2026, 6, 1⟩ true (.vollstaendig ⟨2026, 6, 2⟩) = some .ausDieserStelleNicht ∧
+    versteigernErlaubt ⟨2026, 6, 10⟩ ⟨2026, 6, 1⟩ true .teilweise = some .ja ∧
+    versteigernErlaubt ⟨2026, 6, 2⟩ ⟨2026, 6, 1⟩ true .keine = some .ja ∧
+    versteigernErlaubt ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ true .keine = some .ausDieserStelleNicht := by
   decide
 
 /-- Ohne Genehmigung keine Ausübung, am Tag davor nicht. -/
@@ -257,8 +283,9 @@ theorem ohne_genehmigung_keine_ausuebung :
 
 /-- Öffentlich versteigern braucht die Berechtigung; nur das Faustpfand des Pfandleihers nicht. -/
 theorem oeffentlich_versteigern_braucht_gewerbe :
-    brauchtVersteigererGewerbe ⟨2026, 12, 25⟩ true false = some (some true) ∧
-    brauchtVersteigererGewerbe ⟨2026, 12, 25⟩ true true = some (some false) := by
+    brauchtVersteigererGewerbe ⟨2026, 12, 25⟩ true false false = some (.gilt .braucht) ∧
+    brauchtVersteigererGewerbe ⟨2026, 12, 25⟩ true true false = some (.gilt .nichtNoetigFaustpfand) ∧
+    brauchtVersteigererGewerbe ⟨2026, 12, 25⟩ true false true = some (.gilt .ueberAndereVorschrift) := by
   decide
 
 /-! ## Grenzfälle -/
@@ -269,10 +296,12 @@ def vollstaendigeOrdnung : Geschaeftsordnung := ⟨true, true, true, true, true,
 theorem grenze_pfandleiher :
     let t : Datum := ⟨2002, 8, 1⟩
     let v : Datum := ⟨2002, 7, 31⟩
-    brauchtPfandleiherGewerbe t true true = some (some true) ∧ brauchtPfandleiherGewerbe t false true = some none ∧
-    brauchtPfandleiherGewerbe t true false = some none ∧ brauchtPfandleiherGewerbe v true true = none ∧
-    versteigernErlaubt ⟨2026, 6, 10⟩ ⟨2026, 6, 1⟩ false none = some .ausDieserStelleNicht ∧ versteigernErlaubt v ⟨2002, 1, 1⟩ true none = none ∧
-    versteigernErlaubt ⟨2026, 6, 10⟩ ⟨2026, 6, 6⟩ true (some ⟨2026, 6, 8⟩) = some .offen ∧
+    brauchtPfandleiherGewerbe t true true = some (.gilt true) ∧ brauchtPfandleiherGewerbe t false true = some .nichtGeregelt ∧
+    brauchtPfandleiherGewerbe t true false = some .nichtGeregelt ∧ brauchtPfandleiherGewerbe v true true = none ∧
+    versteigernErlaubt ⟨2026, 6, 10⟩ ⟨2026, 6, 1⟩ false .keine = some .ausDieserStelleNicht ∧ versteigernErlaubt v ⟨2002, 1, 1⟩ true .keine = none ∧
+    versteigernErlaubt ⟨2026, 6, 8⟩ ⟨2026, 6, 6⟩ true .keine = some .offen ∧
+    versteigernErlaubt ⟨2026, 6, 8⟩ ⟨2026, 6, 6⟩ true (.vollstaendig ⟨2026, 6, 8⟩) = some .ausDieserStelleNicht ∧
+    versteigernErlaubt ⟨2026, 6, 10⟩ ⟨2026, 6, 1⟩ true (.vollstaendig ⟨2026, 6, 11⟩) = some .ja ∧
     inhaltVollstaendig vollstaendigeOrdnung = true ∧
     inhaltVollstaendig { vollstaendigeOrdnung with bedingungen := false } = false ∧
     inhaltVollstaendig { vollstaendigeOrdnung with grundsaetzeEntgelt := false } = false ∧
@@ -291,29 +320,30 @@ theorem grenze_pfandleiher_ordnung :
     let g := vollstaendigeOrdnung
     genehmigung t g .ja .ja = some .zuGenehmigen ∧ genehmigung t g .nein .ja = some .keinAnspruch ∧ genehmigung t g .ja .nein = some .keinAnspruch ∧
     genehmigung t g .offen .ja = some .offen ∧ genehmigung t { g with pfandscheine := false } .ja .ja = some .keinAnspruch ∧ genehmigung v g .ja .ja = none ∧
-    ausuebungErlaubt v none = none ∧ aushangErfuellt t true true = some (some true) ∧ aushangErfuellt t true false = some (some false) ∧
-    aushangErfuellt t false true = some none ∧ aushangErfuellt v true true = none ∧
-    aenderungGenehmigungspflichtig t true = some (some true) ∧ aenderungGenehmigungspflichtig t false = some none ∧ aenderungGenehmigungspflichtig v true = none ∧
+    ausuebungErlaubt v none = none ∧ aushangErfuellt t true true = some (.gilt true) ∧ aushangErfuellt t true false = some (.gilt false) ∧
+    aushangErfuellt t false true = some .nichtGeregelt ∧ aushangErfuellt v true true = none ∧
+    aenderungGenehmigungspflichtig t true = some (.gilt true) ∧ aenderungGenehmigungspflichtig t false = some .nichtGeregelt ∧ aenderungGenehmigungspflichtig v true = none ∧
     auskunftUeberVerpfaender t .privatperson true = some .nein ∧ auskunftUeberVerpfaender t .sicherheitsbehoerde true = some .ja ∧
     auskunftUeberVerpfaender t .sicherheitsbehoerde false = some .offen ∧ auskunftUeberVerpfaender t .sonstige true = some .offen ∧ auskunftUeberVerpfaender v .privatperson true = none ∧
     mitteilungenOrdnung t true true = some true ∧ mitteilungenOrdnung t false true = some false ∧ mitteilungenOrdnung t true false = some false ∧ mitteilungenOrdnung v true true = none := by decide
 
 theorem grenze_versicherung_versteigerung :
     let t : Datum := ⟨2009, 1, 1⟩
-    versicherungGenuegt t true true 100 100 = some (some true) ∧ versicherungGenuegt t true true 99 100 = some (some false) ∧
-    versicherungGenuegt t false true 99 100 = some none ∧ versicherungGenuegt t true false 99 100 = some none ∧ versicherungGenuegt ⟨2008, 2, 26⟩ true true 100 100 = none ∧
+    versicherungGenuegt t true true 100 100 = some (.gilt true) ∧ versicherungGenuegt t true true 99 100 = some (.gilt false) ∧
+    versicherungGenuegt t false true 99 100 = some .nichtGeregelt ∧ versicherungGenuegt t true false 99 100 = some .nichtGeregelt ∧ versicherungGenuegt ⟨2008, 2, 26⟩ true true 100 100 = none ∧
     anpassungRechtzeitig t ⟨2026, 1, 1⟩ ⟨2027, 1, 4⟩ = some .offen ∧ anpassungRechtzeitig t ⟨2026, 6, 1⟩ ⟨2027, 6, 1⟩ = some .ja ∧
     anpassungRechtzeitig t ⟨2026, 6, 1⟩ ⟨2027, 6, 2⟩ = some .nein ∧ anpassungRechtzeitig ⟨2008, 2, 26⟩ ⟨2007, 1, 1⟩ ⟨2007, 2, 1⟩ = none ∧
-    brauchtVersteigererGewerbe t false false = some none ∧ brauchtVersteigererGewerbe t true true = some (some false) ∧
-    brauchtVersteigererGewerbe ⟨2008, 12, 31⟩ true false = none ∧
-    notariatsregelnGelten t .liegenschaftSuperaedifikatBaurecht = some (some true) ∧ notariatsregelnGelten t .beweglicheSache = some none ∧
+    brauchtVersteigererGewerbe t false false false = some .nichtGeregelt ∧ brauchtVersteigererGewerbe t false false true = some .nichtGeregelt ∧
+    brauchtVersteigererGewerbe t true true true = some (.gilt .ueberAndereVorschrift) ∧
+    brauchtVersteigererGewerbe ⟨2008, 12, 31⟩ true false false = none ∧
+    notariatsregelnGelten t .liegenschaftSuperaedifikatBaurecht = some (.gilt true) ∧ notariatsregelnGelten t .beweglicheSache = some .nichtGeregelt ∧
     notariatsregelnGelten ⟨2008, 12, 31⟩ .beweglicheSache = none ∧
     versteigererPflichtenErfuellt t true true = some true ∧ versteigererPflichtenErfuellt t false true = some false ∧ versteigererPflichtenErfuellt t true false = some false ∧
     versteigererPflichtenErfuellt ⟨2008, 12, 31⟩ true true = none := by decide
 
 /-- Am ersten Tag der jeweiligen Fassung wird schon gerechnet. -/
 theorem grenze_pfandleiher_beginn :
-    versteigernErlaubt ⟨2002, 8, 1⟩ ⟨2002, 8, 1⟩ true none = some .ausDieserStelleNicht ∧ ausuebungErlaubt ⟨2002, 8, 1⟩ none = some .nein ∧
-    versicherungGenuegt ⟨2008, 2, 27⟩ true true 100 100 = some (some true) ∧ anpassungRechtzeitig ⟨2008, 2, 27⟩ ⟨2008, 2, 27⟩ ⟨2008, 3, 3⟩ = some .ja := by decide
+    versteigernErlaubt ⟨2002, 8, 1⟩ ⟨2002, 8, 1⟩ true .keine = some .ausDieserStelleNicht ∧ ausuebungErlaubt ⟨2002, 8, 1⟩ none = some .nein ∧
+    versicherungGenuegt ⟨2008, 2, 27⟩ true true 100 100 = some (.gilt true) ∧ anpassungRechtzeitig ⟨2008, 2, 27⟩ ⟨2008, 2, 27⟩ ⟨2008, 3, 3⟩ = some .ja := by decide
 
 end AustrianLawLean.GewO.Pfandleiher155

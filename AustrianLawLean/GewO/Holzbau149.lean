@@ -1,4 +1,5 @@
 import AustrianLawLean.GewO.Ausnahmen3
+import AustrianLawLean.GewO.Baumeister99
 
 /-!
 # Gewerbeordnung: der Holzbau-Meister (§ 149) und das Aufräumen auf Baustellen (§ 150 Abs 2a GewO 1994)
@@ -48,7 +49,8 @@ VwGH zur gleich gebauten Bezeichnungsregel des Baumeisters (§ 99 Abs 5), hier n
 **Wortlaut:** Abs 8 Satz 1 verpflichtet den ‚Gewerbeanmelder‘. Er kam mit BGBl. I Nr. 85/2012 (in Kraft am 14. September 2012) ins Gesetz. Zur gleich gebauten Regel des § 99 Abs 5 sagt der VwGH,
 sie erfasse nur spätere Anmeldungen. Zu § 149 selbst ist keine Entscheidung gefunden.
 
-**Modell:** Für eine Anmeldung vor dem 14. September 2012 antwortet `bezeichnung149` mit ‚offen‘.
+**Modell:** `bezeichnung149` rechnet mit `AustrianLawLean.GewO.Baumeister99.bezeichnung`: Nur die Pflicht zu ‚Holzbaugewerbetreibender‘ (Satz 1, ‚Gewerbeanmelder‘) trifft Anmeldungen erst ab dem 14. September
+2012, wie dort als Analogie zum VwGH. Die Sätze 2 und 3 gelten unabhängig vom Anmeldetag.
 
 **Wortlautfragen:**
 
@@ -87,8 +89,6 @@ open AustrianLawLean.GewO.Ausnahmen3 (seit)
 def fassung149 : Datum := ⟨2017, 7, 18⟩
 /-- Beginn der gelesenen Fassung des § 150. -/
 def fassung150 : Datum := ⟨2017, 10, 17⟩
-/-- Inkrafttreten des Abs 8 (BGBl. I Nr. 85/2012). -/
-def bezeichnungAb : Datum := ⟨2012, 9, 14⟩
 
 /-- Was eine Stelle zu einem Recht sagt. -/
 inductive Befugnis where
@@ -104,6 +104,20 @@ inductive Befugnis where
 def Befugnis.aus : Wertung → Befugnis
   | .ja => .ja
   | .nein => .ausDieserStelleNicht
+  | .offen => .offen
+
+/-- Ergebnis einer Stelle, die nur eine Schranke setzt (‚nur, wenn‘): Ist die Bedingung erfüllt, steht **diese** Bestimmung nicht entgegen; eine Erlaubnis ist das nicht. -/
+inductive Schranke where
+  | stehtNichtEntgegen
+  /-- Die Bedingung der Stelle fehlt. -/
+  | verletzt
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Die Schranke zu einer notwendigen Bedingung. -/
+def Schranke.nur : Wertung → Schranke
+  | .ja => .stehtNichtEntgegen
+  | .nein => .verletzt
   | .offen => .offen
 
 /-! ## § 149 Abs 1, 2, 5 und 6: was der Holzbau-Meister ausführt -/
@@ -200,16 +214,15 @@ structure Bezeichnung where
   keinEindruckVonAbs4 : Wertung
   deriving DecidableEq, Repr
 
-/-- **§ 149 Abs 8:** Bei Anmeldungen vor dem 14. September 2012 ist offen, ob die Regel gilt (Analogie zum VwGH zu § 99 Abs 5); sonst zählt, ob die Berechtigung das Planen nach Abs 4 enthält und ob
-    sie auf die Arbeiten der Abs 1 und 2 beschränkt ist.
+/-- **§ 149 Abs 8:** Die Regel ist gleich gebaut wie § 99 Abs 5 und wird mit dessen Funktion gerechnet: ‚Holzbau-Meister‘ nur mit dem Planungsrecht nach Abs 4 (Satz 2), kein Planungseindruck bei
+    Beschränkung auf die Abs 1 und 2 (Satz 3). Die Pflicht zu ‚Holzbaugewerbetreibender‘ (Satz 1) trifft nur Anmeldungen ab dem 14. September 2012 (Analogie zum VwGH zu § 99 Abs 5).
     * @key 10007517/p149/abs8/satz1
     * @key 10007517/p149/abs8/satz2
     * @key 10007517/p149/abs8/satz3 -/
 def bezeichnung149 (tag anmeldung : Datum) (umfassendePlanung nurAbs1und2 : Bool) : Option Bezeichnung :=
-  seit fassung149 tag (
-    if Datum.le bezeichnungAb anmeldung then
-      ⟨.ofBool umfassendePlanung, .ofBool (!umfassendePlanung), .ofBool nurAbs1und2⟩
-    else ⟨.offen, .offen, .offen⟩)
+  (seit fassung149 tag ()).bind fun _ =>
+    (Baumeister99.bezeichnung tag anmeldung umfassendePlanung nurAbs1und2).map fun b =>
+      ⟨b.baumeister, .ofBool b.baugewerbetreibenderPflicht, .ofBool b.planungseindruckVerboten⟩
 
 /-! ## § 150 Abs 2a: Aufräumen, Ausbauen, Fugen -/
 
@@ -291,7 +304,8 @@ theorem grenze_holzbau_bezeichnung :
     let t : Datum := ⟨2026, 12, 25⟩
     bezeichnung149 t ⟨2012, 9, 14⟩ true false = some ⟨.ja, .nein, .nein⟩ ∧
     bezeichnung149 t ⟨2012, 9, 14⟩ false true = some ⟨.nein, .ja, .ja⟩ ∧
-    bezeichnung149 t ⟨2012, 9, 13⟩ false true = some ⟨.offen, .offen, .offen⟩ ∧
+    bezeichnung149 t ⟨2012, 9, 13⟩ false true = some ⟨.nein, .nein, .ja⟩ ∧
+    bezeichnung149 t ⟨2012, 9, 13⟩ true false = some ⟨.ja, .nein, .nein⟩ ∧
     bezeichnung149 ⟨2017, 7, 17⟩ ⟨2015, 1, 1⟩ true false = none := by decide
 
 theorem grenze_holzbau_2a :

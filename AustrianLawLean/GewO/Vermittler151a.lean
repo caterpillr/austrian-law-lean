@@ -1,3 +1,4 @@
+import AustrianLawLean.GewO.Aussage
 import AustrianLawLean.GewO.Holzbau149
 
 /-!
@@ -33,26 +34,24 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Die A
 
 ## Rechtsprechung
 
-Zu §§ 151a, 152 und 153 nicht abgefragt.
+Abfrage im RIS am 25. Dezember 2026: VwGH-Rechtssätze zu § 151a fünf Treffer (Ra 2025/04/0169, Entscheidungstext gelesen); §§ 152 und 153 nicht abgefragt, OGH nicht abgefragt.
+
+* VwGH Ra 2025/04/0169, ECLI:AT:VWGH:2025:RA2025040169.L03: »Bei Tätigkeiten, die der Zusammenführung nachgelagert sind (wie etwa im Bereich der Vertragsabwicklung bzw. beim Vertragsabschluss selbst), liegt daher im Umkehrschluss keine Arbeitsvermittlung (mehr) vor.«
+  Nach L04 ist es auch keine Arbeitsvermittlung, Arbeitskräften gegen Provision mit der Kündigung zu drohen.
 
 ## Spannungen
 
-### Vernichten bei Ende der Gewerbeberechtigung, aufbewahren nach Steuer- und Unternehmensrecht
-**Art:** Unstimmigkeit
+**Wortlautfragen ohne eigenen Rechtssatz (nicht als Spannung geführt)**
 
-**Wortlaut:** § 152 Abs 2 Satz 3 verlangt das Vernichten von Schriftwechsel und Geschäftsbüchern, auch wenn die sieben Jahre nicht um sind. § 212 Abs 1 UGB und § 132 Abs 1 BAO verlangen für Bücher und
-Geschäftsbriefe sieben Jahre Aufbewahrung, auch ohne Ausnahme für das Ende einer Gewerbeberechtigung.
-
-**Modell:** `aufbewahrung` rechnet nur § 152; den Widerspruch löst das Modell nicht.
-
-**Wortlautfragen:**
-
+* § 152 Abs 2 Satz 3 verlangt das Vernichten von Schriftwechsel und Geschäftsbüchern, auch wenn die sieben Jahre nicht um sind. § 212 Abs 1 UGB und § 132 Abs 1 BAO verlangen für Bücher und Geschäftsbriefe
+  sieben Jahre Aufbewahrung, ohne Ausnahme für das Ende einer Gewerbeberechtigung. `aufbewahrung` rechnet nur § 152; den Widerspruch löst das Modell nicht.
 * § 151a Abs 2 Z 2 lit b verlangt Staatsangehörigkeit und Wohnsitz bei den Mitgliedern der vertretungsbefugten Organe. Ob Schweizer und daueraufenthaltsberechtigte Drittstaatsangehörige gleichstehen, sagt
   der Paragraph nicht; Unionsrecht und Abkommen können es verlangen.
 
 ## Befunde
 
 * **Bei einer Gesellschaft müssen alle Geschäftsführer die Voraussetzungen erfüllen, nicht nur einer (`alle_organmitglieder`).**
+* **Wer erst nach der Zusammenführung tätig wird, etwa beim Vertragsabschluss selbst, vermittelt keine Arbeit (`nachgelagert_keine_vermittlung`).**
 * **Mit dem Ende der Gewerbeberechtigung muss die Kreditauskunftei ihre Unterlagen vernichten, auch nach einem Jahr (`ende_vernichtet_sofort`).**
 * **Die sieben Jahre zählen ab dem Jahresende (`sieben_jahre_ab_jahresende`).**
 
@@ -68,14 +67,15 @@ Geschäftsbriefe sieben Jahre Aufbewahrung, auch ohne Ausnahme für das Ende ein
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 151a, 152, 153 GewO | `alle_organmitglieder`, `ende_vernichtet_sofort`, `sieben_jahre_ab_jahresende`
+-- Modultabelle: §§ 151a, 152, 153 GewO, VwGH Ra 2025/04/0169 | `alle_organmitglieder`, `nachgelagert_keine_vermittlung`, `ende_vernichtet_sofort`, `sieben_jahre_ab_jahresende`
 
 namespace AustrianLawLean.GewO.Vermittler151a
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.GewO.Ausnahmen3 (seit)
-open AustrianLawLean.GewO.Holzbau149 (Befugnis)
+open AustrianLawLean.GewO.Holzbau149 (Befugnis Schranke)
+open AustrianLawLean.GewO (Aussage)
 
 /-- Beginn der gelesenen Fassung des § 151a. -/
 def fassung151a : Datum := ⟨2017, 10, 17⟩
@@ -92,14 +92,19 @@ inductive Zusammenfuehrung where
   | heimarbeit
   /-- Arbeitsuchende oder Au-pair-Kräfte ins Ausland oder aus dem Ausland. -/
   | grenzueberschreitend
+  /-- Tätigkeit nach der Zusammenführung (Vertragsabwicklung, Vertragsabschluss selbst). -/
+  | nachgelagert
   | anderes
   deriving DecidableEq, Repr
 
-/-- **§ 151a Abs 1 und 3:** Ist es Arbeitsvermittlung? Zu anderem sagen die Sätze nichts (`none` im Inneren).
+/-- **§ 151a Abs 1 und 3:** Ist es Arbeitsvermittlung? Nachgelagerte Tätigkeiten sind es nach VwGH Ra 2025/04/0169 (L03) nicht. Zu anderem sagen die Sätze nichts (`.nichtGeregelt`).
     * @key 10007517/p151a/abs1
     * @key 10007517/p151a/abs3 -/
-def arbeitsvermittlung (tag : Datum) (z : Zusammenfuehrung) : Option (Option Bool) :=
-  seit fassung151a tag (match z with | .anderes => none | _ => some true)
+def arbeitsvermittlung (tag : Datum) (z : Zusammenfuehrung) : Option (Aussage Bool) :=
+  seit fassung151a tag (match z with
+    | .arbeitgeber | .heimarbeit | .grenzueberschreitend => .gilt true
+    | .nachgelagert => .gilt false
+    | .anderes => .nichtGeregelt)
 
 /-- Eine Person nach ihrer Staatsangehörigkeit. -/
 inductive Status where
@@ -136,9 +141,13 @@ def voraussetzungGesellschaft (tag : Datum) (sitzOderHauptniederlassungImEwr : W
     let alle := organe.foldl (fun w o => Wertung.und w (Wertung.und o.status.genuegt o.wohnsitzImEwr)) .ja
     Wertung.und sitzOderHauptniederlassungImEwr (if organe.isEmpty then .offen else alle))
 
-/-- **§ 151a Abs 4:** Ausübung nur unter Einhaltung des Arbeitsmarktförderungsgesetzes.
+/-- **§ 151a Abs 4:** Die Tätigkeit der Arbeitsvermittlung ist nur unter Einhaltung des Arbeitsmarktförderungsgesetzes zulässig. Eingehalten steht dieser Absatz nicht entgegen (mehr sagt er nicht); was
+    keine Arbeitsvermittlung nach den Abs 1 und 3 ist, erfasst er nicht.
     * @key 10007517/p151a/abs4 -/
-def ausuebungZulaessig (tag : Datum) (amfgEingehalten : Wertung) : Option Wertung := seit fassung151a tag amfgEingehalten
+def amfgSchranke (tag : Datum) (z : Zusammenfuehrung) (amfgEingehalten : Wertung) : Option (Aussage Schranke) :=
+  seit fassung151a tag (match z with
+    | .arbeitgeber | .heimarbeit | .grenzueberschreitend => .gilt (.nur amfgEingehalten)
+    | .nachgelagert | .anderes => .nichtGeregelt)
 
 /-- **§ 151a Abs 5:** Die Künstlervermittlung weiter im Umfang vom Tag vor BGBl. I Nr. 94/2017, wenn man am 30. Juni 2002 nach § 18 oder § 49 AMFG berechtigt war.
     * @key 10007517/p151a/abs5 -/
@@ -200,18 +209,27 @@ theorem sieben_jahre_ab_jahresende :
     aufbewahrung ⟨2033, 12, 31⟩ 2026 false = some .aufbewahren ∧ aufbewahrung ⟨2034, 1, 1⟩ 2026 false = some .keinePflichtAus152 := by
   decide
 
+/-- Nach der Zusammenführung ist es keine Arbeitsvermittlung mehr, und Abs 4 erfasst es nicht. -/
+theorem nachgelagert_keine_vermittlung :
+    arbeitsvermittlung ⟨2026, 12, 25⟩ .nachgelagert = some (.gilt false) ∧
+    amfgSchranke ⟨2026, 12, 25⟩ .nachgelagert .nein = some .nichtGeregelt ∧
+    amfgSchranke ⟨2026, 12, 25⟩ .arbeitgeber .nein = some (.gilt .verletzt) ∧
+    amfgSchranke ⟨2026, 12, 25⟩ .arbeitgeber .ja = some (.gilt .stehtNichtEntgegen) := by
+  decide
+
 /-! ## Grenzfälle -/
 
 theorem grenze_vermittlung :
     let t : Datum := ⟨2017, 10, 17⟩
     let v : Datum := ⟨2017, 10, 16⟩
-    arbeitsvermittlung t .arbeitgeber = some (some true) ∧ arbeitsvermittlung t .heimarbeit = some (some true) ∧
-    arbeitsvermittlung t .grenzueberschreitend = some (some true) ∧ arbeitsvermittlung t .anderes = some none ∧ arbeitsvermittlung v .arbeitgeber = none ∧
+    arbeitsvermittlung t .arbeitgeber = some (.gilt true) ∧ arbeitsvermittlung t .heimarbeit = some (.gilt true) ∧
+    arbeitsvermittlung t .grenzueberschreitend = some (.gilt true) ∧ arbeitsvermittlung t .anderes = some .nichtGeregelt ∧ arbeitsvermittlung v .arbeitgeber = none ∧
     voraussetzungNatuerlich t .ewr .ja = some .ja ∧ voraussetzungNatuerlich t .ewr .nein = some .nein ∧ voraussetzungNatuerlich t .andere .ja = some .nein ∧
     voraussetzungNatuerlich t (.gleichstellungOffen .offen) .ja = some .offen ∧ voraussetzungNatuerlich v .ewr .ja = none ∧
     voraussetzungGesellschaft t .nein [⟨.ewr, .ja⟩] = some .nein ∧ voraussetzungGesellschaft t .ja [] = some .offen ∧
     voraussetzungGesellschaft t .nein [] = some .nein ∧ voraussetzungGesellschaft v .ja [⟨.ewr, .ja⟩] = none ∧
-    ausuebungZulaessig t .nein = some .nein ∧ ausuebungZulaessig t .ja = some .ja ∧ ausuebungZulaessig v .ja = none ∧
+    amfgSchranke t .heimarbeit .offen = some (.gilt .offen) ∧ amfgSchranke t .grenzueberschreitend .nein = some (.gilt .verletzt) ∧
+    amfgSchranke t .anderes .nein = some .nichtGeregelt ∧ amfgSchranke v .arbeitgeber .ja = none ∧
     kuenstlervermittlungBestand t true true = some .ja ∧ kuenstlervermittlungBestand t false true = some .ausDieserStelleNicht ∧
     kuenstlervermittlungBestand t true false = some .ausDieserStelleNicht ∧ kuenstlervermittlungBestand v true true = none := by decide
 

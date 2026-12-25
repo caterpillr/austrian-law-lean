@@ -1,3 +1,4 @@
+import AustrianLawLean.GewO.Aussage
 import AustrianLawLean.GewO.Holzbau149
 
 /-!
@@ -51,6 +52,7 @@ Zu §§ 154 und 157 nicht abgefragt.
 ## Befunde
 
 * **Acht Imbissplätze beim Lebensmittelhändler gehen, neun nicht (`acht_plaetze`).**
+* **Getränke sind ein eigenes Recht, auch ohne Speisen (`getraenke_ohne_speisen`).**
 * **Frischfleisch zerteilt und verkauft der Händler nur bis zehn Kilogramm je Stück (`zehn_kilo`).**
 * **Getränke an der Tankstelle nur in Kleinmengen und verschlossen (`tankstelle_getraenke`).**
 * **Ein eigener Raum nur für den Warenverkauf ist an der Tankstelle nur bei Heizöl erlaubt (`eigener_raum_nur_heizoel`).**
@@ -66,7 +68,7 @@ Zu §§ 154 und 157 nicht abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 154, 157 GewO | `acht_plaetze`, `zehn_kilo`, `tankstelle_getraenke`, `eigener_raum_nur_heizoel`
+-- Modultabelle: §§ 154, 157 GewO | `acht_plaetze`, `getraenke_ohne_speisen`, `zehn_kilo`, `tankstelle_getraenke`, `eigener_raum_nur_heizoel`
 
 namespace AustrianLawLean.GewO.Handel154
 
@@ -74,6 +76,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.GewO.Ausnahmen3 (seit)
 open AustrianLawLean.GewO.Holzbau149 (Befugnis)
+open AustrianLawLean.GewO (Aussage)
 
 /-- Beginn der gelesenen Fassung des § 154. -/
 def fassung154 : Datum := ⟨2008, 2, 27⟩
@@ -82,10 +85,15 @@ def fassung157 : Datum := ⟨2003, 8, 1⟩
 
 /-! ## § 154: Handel -/
 
-/-- **§ 154 Abs 1 Satz 1:** Kleinhändler mit Lebensmitteln dürfen Speisen in einfacher Art verabreichen und alkoholfreie Getränke und Bier ausschenken, mit höchstens acht Verabreichungsplätzen.
+/-- **§ 154 Abs 1 Satz 1:** Kleinhändler mit Lebensmitteln dürfen Speisen in einfacher Art verabreichen, mit höchstens acht Verabreichungsplätzen.
     * @key 10007517/p154/abs1/satz1 -/
-def imbiss (tag : Datum) (kleinhandelMitLebensmitteln : Bool) (speisenInEinfacherArt : Wertung) (plaetze : Nat) : Option Befugnis :=
+def imbissSpeisen (tag : Datum) (kleinhandelMitLebensmitteln : Bool) (speisenInEinfacherArt : Wertung) (plaetze : Nat) : Option Befugnis :=
   seit fassung154 tag (.aus (Wertung.und (.ofBool (kleinhandelMitLebensmitteln && decide (plaetze ≤ 8))) speisenInEinfacherArt))
+
+/-- **§ 154 Abs 1 Satz 1:** Sie dürfen auch alkoholfreie Getränke und Bier ausschenken, ein eigenes Recht neben den Speisen, mit höchstens acht Verabreichungsplätzen.
+    * @key 10007517/p154/abs1/satz1 -/
+def imbissGetraenke (tag : Datum) (kleinhandelMitLebensmitteln alkoholfreiOderBier : Bool) (plaetze : Nat) : Option Befugnis :=
+  seit fassung154 tag (.aus (.ofBool (kleinhandelMitLebensmitteln && alkoholfreiOderBier && decide (plaetze ≤ 8))))
 
 /-- **§ 154 Abs 1 Satz 2:** Vorparierte Stücke Frischfleisch bis zehn Kilogramm zerteilen und verkaufen.
     * @key 10007517/p154/abs1/satz2 -/
@@ -101,15 +109,15 @@ inductive Haendler where
     hinaus). Außerhalb der Geschäftsstunden und für andere Händler sagt die Ziffer nichts.
     * @key 10007517/p154/abs2/satz1
     * @key 10007517/p154/abs2/z1 -/
-def nachschauPflicht (tag : Datum) (h : Haendler) (waehrendGeschaeftsstunden : Bool) : Option (Option Bool) :=
+def nachschauPflicht (tag : Datum) (h : Haendler) (waehrendGeschaeftsstunden : Bool) : Option (Aussage Bool) :=
   seit fassung154 tag (match h with
-    | .anderer => none
-    | _ => if waehrendGeschaeftsstunden then some true else none)
+    | .anderer => .nichtGeregelt
+    | _ => if waehrendGeschaeftsstunden then .gilt true else .nichtGeregelt)
 
 /-- **§ 154 Abs 2 Z 2:** Mitteilungen über verlorene oder entzogene Gegenstände geordnet und nachschaubereit aufbewahren; wird das getan?
     * @key 10007517/p154/abs2/z2 -/
-def mitteilungenOrdnung (tag : Datum) (h : Haendler) (geordnet nachschaubereit : Bool) : Option (Option Bool) :=
-  seit fassung154 tag (match h with | .anderer => none | _ => some (geordnet && nachschaubereit))
+def mitteilungenOrdnung (tag : Datum) (h : Haendler) (geordnet nachschaubereit : Bool) : Option (Aussage Bool) :=
+  seit fassung154 tag (match h with | .anderer => .nichtGeregelt | _ => .gilt (geordnet && nachschaubereit))
 
 /-- Die Zusatzrechte der Händler von Schmuck und von Parfumeriewaren. -/
 inductive Zusatzrecht where
@@ -151,7 +159,9 @@ def handelsagentengeschaeft (tag : Datum) (vermittelnOderAbschliessen warenhande
 inductive Ware where
   | heizoelGrillkohleAnzuender
   | ersatzteilZubehoer (notwendig : Wertung)
-  | pflegemittelVerbandzeug
+  | pflegemittel
+  /-- Verbandzeug nur in Behältern im Sinne des § 102 Abs 10 KFG. -/
+  | verbandzeug (inBehaeltnisNachParagraf102Abs10 : Bool)
   | reisebedarf (ueblich : Wertung)
   | lebensmittelVorverpackt (vorverpackt : Bool)
   | heimtierfutterLoeslicherKaffee
@@ -162,7 +172,8 @@ inductive Ware where
 def wareErfasst : Ware → Wertung
   | .heizoelGrillkohleAnzuender => .ja
   | .ersatzteilZubehoer n => n
-  | .pflegemittelVerbandzeug => .ja
+  | .pflegemittel => .ja
+  | .verbandzeug b => .ofBool b
   | .reisebedarf u => u
   | .lebensmittelVorverpackt v => .ofBool v
   | .heimtierfutterLoeslicherKaffee => .ja
@@ -194,14 +205,21 @@ def tankstelleEinrichtungZulaessig (tag : Datum) (charakterTankstelle : Wertung)
 
 /-- **§ 157 Abs 2 Satz 3:** Zusätzliche Arbeitnehmer für den Warenverkauf, soweit ein Kollektivvertrag das zulässt; ohne ihn sagt der Satz nichts.
     * @key 10007517/p157/abs2/satz3 -/
-def zusaetzlicheArbeitnehmer (tag : Datum) (fuerWarenverkauf kollektivvertragLaesstZu : Bool) : Option (Option Bool) :=
-  seit fassung157 tag (if fuerWarenverkauf && kollektivvertragLaesstZu then some true else none)
+def zusaetzlicheArbeitnehmer (tag : Datum) (fuerWarenverkauf kollektivvertragLaesstZu : Bool) : Option (Aussage Bool) :=
+  seit fassung157 tag (if fuerWarenverkauf && kollektivvertragLaesstZu then .gilt true else .nichtGeregelt)
 
 /-! ## Sätze -/
 
 /-- Acht Plätze gehen, neun nicht. -/
 theorem acht_plaetze :
-    imbiss ⟨2026, 12, 25⟩ true .ja 8 = some .ja ∧ imbiss ⟨2026, 12, 25⟩ true .ja 9 = some .ausDieserStelleNicht := by
+    imbissSpeisen ⟨2026, 12, 25⟩ true .ja 8 = some .ja ∧ imbissSpeisen ⟨2026, 12, 25⟩ true .ja 9 = some .ausDieserStelleNicht ∧
+    imbissGetraenke ⟨2026, 12, 25⟩ true true 8 = some .ja ∧ imbissGetraenke ⟨2026, 12, 25⟩ true true 9 = some .ausDieserStelleNicht := by
+  decide
+
+/-- Getränke darf der Händler auch ausschenken, wo die Speisen nicht in einfacher Art sind; Wein nicht. -/
+theorem getraenke_ohne_speisen :
+    imbissSpeisen ⟨2026, 12, 25⟩ true .nein 4 = some .ausDieserStelleNicht ∧ imbissGetraenke ⟨2026, 12, 25⟩ true true 4 = some .ja ∧
+    imbissGetraenke ⟨2026, 12, 25⟩ true false 4 = some .ausDieserStelleNicht := by
   decide
 
 /-- Zehn Kilogramm gehen, ein Gramm mehr nicht. -/
@@ -229,12 +247,13 @@ theorem eigener_raum_nur_heizoel :
 theorem grenze_handel :
     let t : Datum := ⟨2008, 2, 27⟩
     let v : Datum := ⟨2008, 2, 26⟩
-    imbiss t false .ja 1 = some .ausDieserStelleNicht ∧ imbiss t true .nein 1 = some .ausDieserStelleNicht ∧ imbiss t true .offen 8 = some .offen ∧ imbiss v true .ja 1 = none ∧
+    imbissSpeisen t false .ja 1 = some .ausDieserStelleNicht ∧ imbissSpeisen t true .nein 1 = some .ausDieserStelleNicht ∧ imbissSpeisen t true .offen 8 = some .offen ∧ imbissSpeisen v true .ja 1 = none ∧
+    imbissGetraenke t false true 1 = some .ausDieserStelleNicht ∧ imbissGetraenke t true false 1 = some .ausDieserStelleNicht ∧ imbissGetraenke v true true 1 = none ∧
     frischfleisch t false true 100 = some .ausDieserStelleNicht ∧ frischfleisch t true false 100 = some .ausDieserStelleNicht ∧ frischfleisch v true true 100 = none ∧
-    nachschauPflicht t .antiquitaetenKunst true = some (some true) ∧ nachschauPflicht t .altwaren true = some (some true) ∧
-    nachschauPflicht t .altwaren false = some none ∧ nachschauPflicht t .anderer true = some none ∧ nachschauPflicht v .altwaren true = none ∧
-    mitteilungenOrdnung t .altwaren true true = some (some true) ∧ mitteilungenOrdnung t .altwaren false true = some (some false) ∧
-    mitteilungenOrdnung t .antiquitaetenKunst true false = some (some false) ∧ mitteilungenOrdnung t .anderer true true = some none ∧ mitteilungenOrdnung v .altwaren true true = none ∧
+    nachschauPflicht t .antiquitaetenKunst true = some (.gilt true) ∧ nachschauPflicht t .altwaren true = some (.gilt true) ∧
+    nachschauPflicht t .altwaren false = some .nichtGeregelt ∧ nachschauPflicht t .anderer true = some .nichtGeregelt ∧ nachschauPflicht v .altwaren true = none ∧
+    mitteilungenOrdnung t .altwaren true true = some (.gilt true) ∧ mitteilungenOrdnung t .altwaren false true = some (.gilt false) ∧
+    mitteilungenOrdnung t .antiquitaetenKunst true false = some (.gilt false) ∧ mitteilungenOrdnung t .anderer true true = some .nichtGeregelt ∧ mitteilungenOrdnung v .altwaren true true = none ∧
     haendlerZusatz t true false (.ohrlochstechen .ja) = some .ja ∧ haendlerZusatz t true false (.ohrlochstechen .nein) = some .ausDieserStelleNicht ∧
     haendlerZusatz t false true (.ohrlochstechen .ja) = some .ausDieserStelleNicht ∧ haendlerZusatz t true false .zahnHautschmuck = some .ja ∧
     haendlerZusatz t false true .zahnHautschmuck = some .ausDieserStelleNicht ∧ haendlerZusatz t false true .schminken = some .ja ∧
@@ -256,13 +275,13 @@ theorem grenze_tankstelle :
     let v : Datum := ⟨2003, 7, 31⟩
     let f := tankstellenVerkauf t true true
     f .heizoelGrillkohleAnzuender = some .ja ∧ f (.ersatzteilZubehoer .ja) = some .ja ∧ f (.ersatzteilZubehoer .nein) = some .ausDieserStelleNicht ∧
-    f (.ersatzteilZubehoer .offen) = some .offen ∧ f .pflegemittelVerbandzeug = some .ja ∧ f (.reisebedarf .ja) = some .ja ∧
+    f (.ersatzteilZubehoer .offen) = some .offen ∧ f .pflegemittel = some .ja ∧ f (.verbandzeug true) = some .ja ∧ f (.verbandzeug false) = some .ausDieserStelleNicht ∧ f (.reisebedarf .ja) = some .ja ∧
     f (.reisebedarf .nein) = some .ausDieserStelleNicht ∧ f (.lebensmittelVorverpackt true) = some .ja ∧ f (.lebensmittelVorverpackt false) = some .ausDieserStelleNicht ∧
     f .heimtierfutterLoeslicherKaffee = some .ja ∧ f .andereWare = some .ausDieserStelleNicht ∧
     tankstellenVerkauf t false true .heizoelGrillkohleAnzuender = some .ausDieserStelleNicht ∧
     tankstellenVerkauf t true false .heizoelGrillkohleAnzuender = some .ausDieserStelleNicht ∧ tankstellenVerkauf v true true .heizoelGrillkohleAnzuender = none ∧
     tankstellenDienst t true .ja = some .ja ∧ tankstellenDienst t true .nein = some .ausDieserStelleNicht ∧ tankstellenDienst t false .ja = some .ausDieserStelleNicht ∧ tankstellenDienst v true .ja = none ∧
     tankstelleEinrichtungZulaessig t .nein false false 100 = some .nein ∧ tankstelleEinrichtungZulaessig v .ja false false 100 = none ∧
-    zusaetzlicheArbeitnehmer t true true = some (some true) ∧ zusaetzlicheArbeitnehmer t true false = some none ∧ zusaetzlicheArbeitnehmer t false true = some none ∧ zusaetzlicheArbeitnehmer v true true = none := by decide
+    zusaetzlicheArbeitnehmer t true true = some (.gilt true) ∧ zusaetzlicheArbeitnehmer t true false = some .nichtGeregelt ∧ zusaetzlicheArbeitnehmer t false true = some .nichtGeregelt ∧ zusaetzlicheArbeitnehmer v true true = none := by decide
 
 end AustrianLawLean.GewO.Handel154

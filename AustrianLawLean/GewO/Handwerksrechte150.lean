@@ -1,3 +1,4 @@
+import AustrianLawLean.GewO.Aussage
 import AustrianLawLean.GewO.Holzbau149
 
 /-!
@@ -109,31 +110,16 @@ Abfrage im RIS am 25. Dezember 2026 nach Rechtssätzen: VwGH zu § 150 ein Treff
 
 ## Spannungen
 
-### § 150 Abs 13 nennt für die Mechatroniker die falsche Zahl
-**Art:** Unstimmigkeit
+**Wortlautfragen ohne eigenen Rechtssatz (nicht als Spannung geführt)**
 
-**Wortlaut:** § 150 Abs 13: ‚Mechatroniker für Maschinen- und Fertigungstechnik (§ 94 Z 39)‘. § 94 Z 39 ist die Kommunikationselektronik; die Mechatroniker stehen in Z 49 (so auch Abs 15 Satz 1). Der Verweis
-steht so schon in BGBl. I Nr. 111/2002 und in den älteren Fassungen.
-
-**Modell:** Maßgeblich ist das genannte Gewerbe, nicht die Zahl (`darfAuch` gibt die Rechte der Mechatroniker für Maschinen- und Fertigungstechnik).
-
-### Darf der Tischler Steingutfliesen verlegen?
-**Art:** Unstimmigkeit
-
-**Wortlaut:** Abs 20 (Tapezierer) nimmt ‚Kunststein-, Naturstein-, Steingut- und keramischen Belägen‘ aus, Abs 22 (Tischler) nur ‚Kunststein-, Naturstein- und keramischen Belägen‘. Steingut ist eine Art
-Keramik.
-
-**Modell:** Für Steingut beim Tischler ‚offen‘ (`tischler_steingut_offen`).
-
-### Gilt ‚an Kraftfahrzeugen‘ für alle Fächer des Kraftfahrzeugtechnikers?
-**Art:** Auslegung
-
-**Wortlaut:** Abs 12 Satz 2: ‚… der Metalltechnik für Land- und Baumaschinen sowie der Tapezierer und Sattler an Kraftfahrzeugen berechtigt.‘
-
-**Modell:** Die Tätigkeiten von Tapezierern und Sattlern nur an Kraftfahrzeugen; bei den davor genannten Metall- und Karosseriefächern ist abseits von Kraftfahrzeugen ‚offen‘.
-
-**Wortlautfragen:**
-
+* § 150 Abs 13 nennt ‚Mechatroniker für Maschinen- und Fertigungstechnik (§ 94 Z 39)‘; § 94 Z 39 ist die Kommunikationselektronik, die Mechatroniker stehen in Z 49 (so auch Abs 15 Satz 1). Der Verweis steht
+  so schon in BGBl. I Nr. 111/2002. Gerechnet wird nach dem genannten Gewerbe, nicht nach der Zahl (Seite `site/fehler/gewo-150-abs-13-verweis-94-z-39.md`).
+* Abs 20 (Tapezierer) nimmt ‚Kunststein-, Naturstein-, Steingut- und keramischen Belägen‘ aus, Abs 22 (Tischler) nur ‚Kunststein-, Naturstein- und keramischen Belägen‘. Steingut ist eine Art Keramik; für
+  Steingut beim Tischler gibt `darfAuch` ‚offen‘.
+* Abs 12 Satz 2 endet mit ‚sowie der Tapezierer und Sattler an Kraftfahrzeugen‘. Die Tätigkeiten von Tapezierern und Sattlern zählen nur an Kraftfahrzeugen; ob die Worte auch die davor genannten Metall- und
+  Karosseriefächer beschränken, ist offen.
+* Abs 2c nennt unter den Dämmern auch den Schutz gegen ‚Zugluft‘, Abs 3 den Dachdeckern nur Schwarzdecker und Abdichter gegen Feuchtigkeit und Druckwasser; für das Bauwerksabdichten insgesamt gibt
+  `darfAuch` beim Dachdecker ‚offen‘.
 * Abs 11 sagt ‚bei Ausübung dieser Rechte‘ muss der Charakter als Konditorerzeugungsbetrieb gewahrt bleiben. Ob das auch für das Gebäck gilt, ist offen.
 * Abs 12 Satz 1 nennt andere Gewerbe nur als ‚unbeschadet‘; ihre Rechte folgen aus dieser Stelle nicht.
 
@@ -141,6 +127,7 @@ Keramik.
 
 * **Ein Bäcker darf zum belegten Brot Flaschenbier verkaufen, Kaffee in der Tasse aber nicht aus diesem Recht (`baecker_offener_kaffee`).**
 * **Wer an Fingernägeln modelliert oder Kleidung ändert, braucht keine Meisterprüfung (`nagelstudio_frei`).**
+* **Der Bäcker darf nur seine eigenen Erzeugnisse verabreichen (`baecker_nur_eigene_erzeugnisse`); beim Konditor sind Getränke ein eigenes Recht neben den Speisen (`konditor_getraenke_ohne_speisen`).**
 * **Die Rechte werden nicht weitergereicht (`kein_weiterreichen`).**
 * **Ein Schuhmacher darf orthopädische Schuhe erst nach einer Zusatzprüfung (`schuhmacher_braucht_zusatzpruefung`).**
 
@@ -157,7 +144,7 @@ Keramik.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 150, 162 GewO, VwGH 2008/11/0126 | `baecker_offener_kaffee`, `nagelstudio_frei`, `kein_weiterreichen`, `schuhmacher_braucht_zusatzpruefung`, `tischler_steingut_offen`
+-- Modultabelle: §§ 150, 162 GewO, VwGH 2008/11/0126 | `baecker_offener_kaffee`, `nagelstudio_frei`, `baecker_nur_eigene_erzeugnisse`, `konditor_getraenke_ohne_speisen`, `tischler_parkett_dachdecker_teilweise`, `kein_weiterreichen`, `schuhmacher_braucht_zusatzpruefung`, `tischler_steingut_offen`
 
 namespace AustrianLawLean.GewO.Handwerksrechte150
 
@@ -165,13 +152,14 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.GewO.Ausnahmen3 (seit)
 open AustrianLawLean.GewO.Holzbau149 (Befugnis fassung150)
+open AustrianLawLean.GewO (Aussage)
 
 /-- Beginn der gelesenen Fassung des § 162. -/
 def fassung162 : Datum := ⟨2017, 10, 17⟩
 
 /-- Die Handwerke und Gewerbe der §§ 150 und 162. -/
 inductive Handwerk where
-  | baecker | bodenleger | stuckateurTrockenausbauer | daemmer | dachdecker | fleischer | berufsfotograf | goldSilberschmied | metallschlaeger
+  | baecker | keramiker | bodenleger | stuckateurTrockenausbauer | daemmer | dachdecker | fleischer | berufsfotograf | goldSilberschmied | metallschlaeger
   | hafner | heizungLueftung | kaelteKlima | kommunikationselektroniker | konditor | kraftfahrzeugtechniker | landBaumaschinen | maler | mechMaschinen
   | mechElektroAutomatisierung | mechElektronik | mechMedizingeraete | metalldesigner | orthopaedieschuhmacher | schuhmacher | plattenFliesenleger
   | metallMaschinenbau | schmiedeFahrzeugbau | karosserie | tapezierer | textilreiniger | tischler | damenkleidermacher | herrenkleidermacher
@@ -189,7 +177,8 @@ inductive Zusatz where
   /-- Alle Tätigkeiten eines anderen Gewerbes. -/
   | taetigkeitenVon (gewerbe : Handwerk)
   | konditorbackwarenMehlspeisen
-  | baeckerImbisseVerabreichen (inVerkaufsraeumen charakterErzeugungsbetrieb : Wertung)
+  /-- Abs 1 Satz 2: nur die eigenen Erzeugnisse (auch garniert als Imbisse), einschließlich der Konditorwaren. -/
+  | baeckerImbisseVerabreichen (eigeneErzeugnisse : Bool) (inVerkaufsraeumen charakterErzeugungsbetrieb : Wertung)
   | verschlosseneGetraenkeUndBier (inVerkaufsraeumen verschlossenesGefaess charakterErzeugungsbetrieb : Wertung)
   /-- Fleischer Z 1: Zubereiten in einfacher Art. -/
   | fleischerZubereiten (inEinfacherArt : Wertung)
@@ -200,6 +189,8 @@ inductive Zusatz where
   /-- Fleischer Z 4: Ausschank. -/
   | fleischerAusschank (verschlossenesGefaess inVerkaufsraeumen : Wertung)
   | belag (b : Belag)
+  /-- Abs 2 Satz 1: der für das Verlegen eines solchen Belags nötige Untergrund. -/
+  | untergrundFuerBelag (b : Belag) (noetig : Wertung)
   | parkett
   | belagAmBoden (b : Belag)
   | videofilme
@@ -209,7 +200,10 @@ inductive Zusatz where
   | rauchgasflaechenReinigen (imZusammenhangMitInstandhaltung : Wertung)
   | stromanschlussEigeneAnlagen (selbstHergestelltOderErrichtet : Bool) (ausreichendDimensioniert : Wertung)
   | gebaeckUndWeissbrot (charakterKonditorei : Wertung)
-  | konditorSpeisenUndGetraenke (inVerkaufsraeumen kleineSpeisen charakterKonditorei : Wertung)
+  /-- Abs 11: kleine kalte und warme Speisen. -/
+  | konditorSpeisen (inVerkaufsraeumen kleineSpeisen charakterKonditorei : Wertung)
+  /-- Abs 11: Getränke, ein eigenes Recht neben den Speisen. -/
+  | konditorGetraenke (inVerkaufsraeumen charakterKonditorei : Wertung)
   | kraftfahrzeugeErzeugenInstandsetzen
   | motorraederInstandsetzen
   | wandDeckeMitTapeten
@@ -239,7 +233,7 @@ def unterDen (gewerbe : List Handwerk) (g : Handwerk) : Befugnis := if gewerbe.c
 def ganzeFaecher : Handwerk → List Handwerk
   | .goldSilberschmied => [.metalldesigner]
   | .metallschlaeger => [.metalldesigner]
-  | .hafner => [.plattenFliesenleger]
+  | .hafner => [.keramiker, .plattenFliesenleger]
   | .heizungLueftung => [.kaelteKlima]
   | .kaelteKlima => [.mechElektroAutomatisierung, .mechElektronik, .heizungLueftung]
   | .kommunikationselektroniker => [.mechElektroAutomatisierung, .mechElektronik]
@@ -259,7 +253,7 @@ def mechatroniker : List Handwerk := [.mechMaschinen, .mechElektroAutomatisierun
 def einzelrecht (g : Handwerk) (z : Zusatz) : Befugnis :=
   match z, g with
   | .konditorbackwarenMehlspeisen, .baecker => .ja
-  | .baeckerImbisseVerabreichen r c, .baecker => .aus (Wertung.und r c)
+  | .baeckerImbisseVerabreichen e r c, .baecker => .aus (Wertung.und (.ofBool e) (Wertung.und r c))
   | .verschlosseneGetraenkeUndBier r v c, .baecker => .aus (Wertung.und r (Wertung.und v c))
   | .fleischerZubereiten e, .fleischer => .aus e
   | .fleischerVerabreichen e r, .fleischer => .aus (Wertung.und e r)
@@ -267,7 +261,10 @@ def einzelrecht (g : Handwerk) (z : Zusatz) : Befugnis :=
   | .fleischerAusschank v r, .fleischer => .aus (Wertung.und v r)
   | .belag b, .bodenleger =>
       (match b with | .kunststein | .naturstein | .steingut | .keramisch | .tapete | .wandbespannung => .ausDieserStelleNicht | .andererBelag => .ja)
+  | .untergrundFuerBelag b n, .bodenleger =>
+      (match b with | .kunststein | .naturstein | .steingut | .keramisch | .tapete | .wandbespannung => .ausDieserStelleNicht | .andererBelag => .aus n)
   | .parkett, .bodenleger => .ja
+  | .parkett, .tischler => .ja
   | .parkett, .tapezierer => .ja
   | .belagAmBoden b, .tapezierer =>
       (match b with | .kunststein | .naturstein | .steingut | .keramisch => .ausDieserStelleNicht | .andererBelag => .ja | .tapete | .wandbespannung => .ausDieserStelleNicht)
@@ -280,7 +277,8 @@ def einzelrecht (g : Handwerk) (z : Zusatz) : Befugnis :=
   | .rauchgasflaechenReinigen i, .heizungLueftung => .aus i
   | .stromanschlussEigeneAnlagen s a, g => if g == .kaelteKlima || mechatroniker.contains g then .aus (Wertung.und (.ofBool s) a) else .ausDieserStelleNicht
   | .gebaeckUndWeissbrot c, .konditor => (match c with | .ja => .ja | _ => .offen)
-  | .konditorSpeisenUndGetraenke r k c, .konditor => .aus (Wertung.und r (Wertung.und k c))
+  | .konditorSpeisen r k c, .konditor => .aus (Wertung.und r (Wertung.und k c))
+  | .konditorGetraenke r c, .konditor => .aus (Wertung.und r c)
   | .kraftfahrzeugeErzeugenInstandsetzen, .kraftfahrzeugtechniker => .ja
   | .motorraederInstandsetzen, .mechMaschinen => .ja
   | .motorraederInstandsetzen, .metallMaschinenbau => .ja
@@ -288,6 +286,7 @@ def einzelrecht (g : Handwerk) (z : Zusatz) : Befugnis :=
   | .waermeisolierendeBeschichtungen, .maler => .ja
   | .verspachtelnGipskarton, .stuckateurTrockenausbauer => .ja
   | .bauwerksabdichten, .daemmer => .ja
+  | .bauwerksabdichten, .dachdecker => .offen
   | .schwarzdeckerAbdichtenFeuchtigkeitDruckwasser, .dachdecker => .ja
   | .schwarzdeckerAbdichtenFeuchtigkeitDruckwasser, .daemmer => .ja
   | .zimmermalen, .tapezierer => .ja
@@ -369,7 +368,7 @@ inductive Freiheit where
   | uebernahmeFuerTextilreiniger
   | andere
 
-/-- **§ 162 Abs 1, § 150 Abs 5 Satz 2 und Abs 21:** Sagt eine dieser Stellen, dass es kein reglementiertes Gewerbe ist? Für anderes sagen sie nichts (`none` im Inneren).
+/-- **§ 162 Abs 1, § 150 Abs 5 Satz 2 und Abs 21:** Sagt eine dieser Stellen, dass es kein reglementiertes Gewerbe ist? Für anderes sagen sie nichts (`.nichtGeregelt`).
     * @key 10007517/p162/abs1/satz1
     * @key 10007517/p162/abs1/z1
     * @key 10007517/p162/abs1/z2
@@ -392,10 +391,10 @@ inductive Freiheit where
     * @key 10007517/p162/abs1/z19
     * @key 10007517/p150/abs5/satz2
     * @key 10007517/p150/abs21 -/
-def keinReglementiertesGewerbe (tag : Datum) (f : Freiheit) : Option (Option Bool) :=
+def keinReglementiertesGewerbe (tag : Datum) (f : Freiheit) : Option (Aussage Bool) :=
   seit (match f with | .liste162 _ => fassung162 | _ => fassung150) tag (match f with
-    | .liste162 _ | .pressefotografieUndDesign | .uebernahmeFuerTextilreiniger => some true
-    | .andere => none)
+    | .liste162 _ | .pressefotografieUndDesign | .uebernahmeFuerTextilreiniger => .gilt true
+    | .andere => .nichtGeregelt)
 
 /-- Die Gewerbe des § 162 Abs 2 je Tätigkeit. -/
 def jedenfallsBerechtigte : Frei → List Handwerk
@@ -448,7 +447,7 @@ def pressefotografFuer (tag : Datum) (a : Auftraggeber) (ausschliesslichZurEigen
 
 /-- Der Bäcker darf Imbisse im Verkaufsraum verabreichen und verschlossene Getränke ausschenken; offener Kaffee folgt daraus nicht. -/
 theorem baecker_offener_kaffee :
-    darfAuch ⟨2026, 12, 25⟩ .baecker (.baeckerImbisseVerabreichen .ja .ja) false false = some .ja ∧
+    darfAuch ⟨2026, 12, 25⟩ .baecker (.baeckerImbisseVerabreichen true .ja .ja) false false = some .ja ∧
     darfAuch ⟨2026, 12, 25⟩ .baecker (.verschlosseneGetraenkeUndBier .ja .ja .ja) false false = some .ja ∧
     darfAuch ⟨2026, 12, 25⟩ .baecker (.verschlosseneGetraenkeUndBier .ja .nein .ja) false false = some .ausDieserStelleNicht := by
   decide
@@ -461,8 +460,8 @@ theorem baecker_mit_charakter_fleischer_ohne :
 
 /-- Nagelstudio und Änderungsschneiderei sind kein reglementiertes Gewerbe; wer Kosmetik bzw. Damenkleidermacher ist, darf sie jedenfalls auch. -/
 theorem nagelstudio_frei :
-    keinReglementiertesGewerbe ⟨2026, 12, 25⟩ (.liste162 .fingernaegelModellieren) = some (some true) ∧
-    keinReglementiertesGewerbe ⟨2026, 12, 25⟩ (.liste162 .aenderungsschneiderei) = some (some true) ∧
+    keinReglementiertesGewerbe ⟨2026, 12, 25⟩ (.liste162 .fingernaegelModellieren) = some (.gilt true) ∧
+    keinReglementiertesGewerbe ⟨2026, 12, 25⟩ (.liste162 .aenderungsschneiderei) = some (.gilt true) ∧
     jedenfallsAuch ⟨2026, 12, 25⟩ .kosmetik .fingernaegelModellieren = some .ja ∧
     jedenfallsAuch ⟨2026, 12, 25⟩ .damenkleidermacher .aenderungsschneiderei = some .ja ∧
     jedenfallsAuch ⟨2026, 12, 25⟩ .baecker .fingernaegelModellieren = some .ausDieserStelleNicht := by
@@ -495,14 +494,34 @@ theorem kfz_tapezieren_nur_am_fahrzeug :
     darfAuch ⟨2026, 12, 25⟩ .kraftfahrzeugtechniker (.taetigkeitenVon .karosserie) false false = some .offen := by
   decide
 
+/-- Der Bäcker darf nur seine Erzeugnisse verabreichen; fremde Ware folgt aus dieser Stelle nicht. -/
+theorem baecker_nur_eigene_erzeugnisse :
+    darfAuch ⟨2026, 12, 25⟩ .baecker (.baeckerImbisseVerabreichen true .ja .ja) false false = some .ja ∧
+    darfAuch ⟨2026, 12, 25⟩ .baecker (.baeckerImbisseVerabreichen false .ja .ja) false false = some .ausDieserStelleNicht := by
+  decide
+
+/-- Speisen und Getränke sind zwei Rechte: Getränke darf der Konditor auch dort ausschenken, wo er keine Speisen gibt. -/
+theorem konditor_getraenke_ohne_speisen :
+    darfAuch ⟨2026, 12, 25⟩ .konditor (.konditorGetraenke .ja .ja) false false = some .ja ∧
+    darfAuch ⟨2026, 12, 25⟩ .konditor (.konditorSpeisen .ja .nein .ja) false false = some .ausDieserStelleNicht := by
+  decide
+
+/-- Der Tischler darf Parkett verlegen, ein Belag am Boden, und der Dachdecker das Bauwerksabdichten nur zum Teil (ohne Zugluft). -/
+theorem tischler_parkett_dachdecker_teilweise :
+    darfAuch ⟨2026, 12, 25⟩ .tischler .parkett false false = some .ja ∧
+    darfAuch ⟨2026, 12, 25⟩ .dachdecker .bauwerksabdichten false false = some .offen ∧
+    darfAuch ⟨2026, 12, 25⟩ .dachdecker .schwarzdeckerAbdichtenFeuchtigkeitDruckwasser false false = some .ja := by
+  decide
+
 /-! ## Grenzfälle -/
 
 theorem grenze_handwerksrechte_ess :
     let t : Datum := ⟨2017, 10, 17⟩
     let f := darfAuch t
     f .baecker .konditorbackwarenMehlspeisen false false = some .ja ∧ f .fleischer .konditorbackwarenMehlspeisen false false = some .ausDieserStelleNicht ∧
-    f .baecker (.baeckerImbisseVerabreichen .nein .ja) false false = some .ausDieserStelleNicht ∧
-    f .baecker (.baeckerImbisseVerabreichen .ja .offen) false false = some .offen ∧
+    f .baecker (.baeckerImbisseVerabreichen true .nein .ja) false false = some .ausDieserStelleNicht ∧
+    f .baecker (.baeckerImbisseVerabreichen true .ja .offen) false false = some .offen ∧
+    f .baecker (.baeckerImbisseVerabreichen false .ja .ja) false false = some .ausDieserStelleNicht ∧
     f .baecker (.verschlosseneGetraenkeUndBier .nein .ja .ja) false false = some .ausDieserStelleNicht ∧
     f .fleischer (.fleischerZubereiten .nein) false false = some .ausDieserStelleNicht ∧ f .fleischer (.fleischerZubereiten .ja) false false = some .ja ∧
     f .fleischer (.fleischerVerabreichen .ja .nein) false false = some .ausDieserStelleNicht ∧
@@ -510,10 +529,15 @@ theorem grenze_handwerksrechte_ess :
     f .fleischer (.fleischerVerkaufen .ja) false false = some .ja ∧ f .fleischer (.fleischerVerkaufen .nein) false false = some .ausDieserStelleNicht ∧
     f .fleischer (.fleischerAusschank .nein .ja) false false = some .ausDieserStelleNicht ∧ f .fleischer (.fleischerAusschank .ja .nein) false false = some .ausDieserStelleNicht ∧
     f .konditor (.gebaeckUndWeissbrot .ja) false false = some .ja ∧ f .konditor (.gebaeckUndWeissbrot .nein) false false = some .offen ∧
-    f .konditor (.konditorSpeisenUndGetraenke .ja .ja .ja) false false = some .ja ∧
-    f .konditor (.konditorSpeisenUndGetraenke .ja .nein .ja) false false = some .ausDieserStelleNicht ∧
-    f .konditor (.konditorSpeisenUndGetraenke .nein .ja .ja) false false = some .ausDieserStelleNicht ∧
-    f .konditor (.konditorSpeisenUndGetraenke .ja .ja .nein) false false = some .ausDieserStelleNicht := by decide
+    f .konditor (.konditorSpeisen .ja .ja .ja) false false = some .ja ∧
+    f .konditor (.konditorSpeisen .ja .nein .ja) false false = some .ausDieserStelleNicht ∧
+    f .konditor (.konditorSpeisen .nein .ja .ja) false false = some .ausDieserStelleNicht ∧
+    f .konditor (.konditorSpeisen .ja .ja .nein) false false = some .ausDieserStelleNicht ∧
+    f .konditor (.konditorGetraenke .ja .ja) false false = some .ja ∧
+    f .konditor (.konditorGetraenke .nein .ja) false false = some .ausDieserStelleNicht ∧
+    f .konditor (.konditorGetraenke .ja .nein) false false = some .ausDieserStelleNicht ∧
+    f .konditor (.konditorGetraenke .ja .offen) false false = some .offen ∧
+    f .baecker (.konditorGetraenke .ja .ja) false false = some .ausDieserStelleNicht := by decide
 
 theorem grenze_handwerksrechte_bau :
     let t : Datum := ⟨2017, 10, 17⟩
@@ -522,7 +546,13 @@ theorem grenze_handwerksrechte_bau :
     f .bodenleger (.belag .naturstein) false false = some .ausDieserStelleNicht ∧ f .bodenleger (.belag .steingut) false false = some .ausDieserStelleNicht ∧
     f .bodenleger (.belag .keramisch) false false = some .ausDieserStelleNicht ∧ f .bodenleger (.belag .tapete) false false = some .ausDieserStelleNicht ∧
     f .bodenleger (.belag .wandbespannung) false false = some .ausDieserStelleNicht ∧
-    f .bodenleger .parkett false false = some .ja ∧ f .tapezierer .parkett false false = some .ja ∧ f .tischler .parkett false false = some .ausDieserStelleNicht ∧
+    f .bodenleger .parkett false false = some .ja ∧ f .tapezierer .parkett false false = some .ja ∧ f .tischler .parkett false false = some .ja ∧
+    f .bodenleger (.untergrundFuerBelag .andererBelag .ja) false false = some .ja ∧
+    f .bodenleger (.untergrundFuerBelag .andererBelag .nein) false false = some .ausDieserStelleNicht ∧
+    f .bodenleger (.untergrundFuerBelag .andererBelag .offen) false false = some .offen ∧
+    f .bodenleger (.untergrundFuerBelag .keramisch .ja) false false = some .ausDieserStelleNicht ∧
+    f .bodenleger (.untergrundFuerBelag .tapete .ja) false false = some .ausDieserStelleNicht ∧
+    f .tischler (.untergrundFuerBelag .andererBelag .ja) false false = some .ausDieserStelleNicht ∧
     f .tapezierer (.belagAmBoden .kunststein) false false = some .ausDieserStelleNicht ∧ f .tapezierer (.belagAmBoden .naturstein) false false = some .ausDieserStelleNicht ∧
     f .tapezierer (.belagAmBoden .keramisch) false false = some .ausDieserStelleNicht ∧ f .tapezierer (.belagAmBoden .andererBelag) false false = some .ja ∧
     f .tischler (.belagAmBoden .kunststein) false false = some .ausDieserStelleNicht ∧ f .tischler (.belagAmBoden .naturstein) false false = some .ausDieserStelleNicht ∧
@@ -531,7 +561,8 @@ theorem grenze_handwerksrechte_bau :
     f .tapezierer .zimmermalen false false = some .ja ∧ f .maler .wandDeckeMitTapeten false false = some .ja ∧
     f .maler .waermeisolierendeBeschichtungen false false = some .ja ∧ f .stuckateurTrockenausbauer .verspachtelnGipskarton false false = some .ja ∧
     f .daemmer .bauwerksabdichten false false = some .ja ∧ f .dachdecker .schwarzdeckerAbdichtenFeuchtigkeitDruckwasser false false = some .ja ∧
-    f .daemmer .schwarzdeckerAbdichtenFeuchtigkeitDruckwasser false false = some .ja ∧ f .dachdecker .bauwerksabdichten false false = some .ausDieserStelleNicht ∧
+    f .daemmer .schwarzdeckerAbdichtenFeuchtigkeitDruckwasser false false = some .ja ∧ f .dachdecker .bauwerksabdichten false false = some .offen ∧
+    f .fleischer .bauwerksabdichten false false = some .ausDieserStelleNicht ∧
     f .plattenFliesenleger .plattenNaturUndKunststein false false = some .ja ∧ f .metallMaschinenbau (.metallbauInBauführung .ja) false false = some .ja ∧
     f .metallMaschinenbau (.metallbauInBauführung .nein) false false = some .ausDieserStelleNicht ∧
     f .metallMaschinenbau (.planenUndAusfuehrenOhneBaumeister .ja) false false = some .ja ∧
@@ -562,6 +593,7 @@ theorem grenze_handwerksrechte_faecher :
     let t : Datum := ⟨2017, 10, 17⟩
     let f := fun g z => darfAuch t g (.taetigkeitenVon z) false true
     f .goldSilberschmied .metalldesigner = some .ja ∧ f .metallschlaeger .metalldesigner = some .ja ∧ f .hafner .plattenFliesenleger = some .ja ∧
+    f .hafner .keramiker = some .ja ∧ f .plattenFliesenleger .keramiker = some .ausDieserStelleNicht ∧
     f .heizungLueftung .kaelteKlima = some .ja ∧ f .kaelteKlima .mechElektroAutomatisierung = some .ja ∧ f .kaelteKlima .mechElektronik = some .ja ∧
     f .kommunikationselektroniker .mechElektroAutomatisierung = some .ja ∧ f .kommunikationselektroniker .mechElektronik = some .ja ∧
     f .landBaumaschinen .kraftfahrzeugtechniker = some .ja ∧ f .landBaumaschinen .mechMaschinen = some .ja ∧
@@ -577,8 +609,8 @@ theorem grenze_handwerksrechte_faecher :
 
 theorem grenze_frei :
     let t : Datum := ⟨2017, 10, 17⟩
-    keinReglementiertesGewerbe t .pressefotografieUndDesign = some (some true) ∧
-    keinReglementiertesGewerbe t .uebernahmeFuerTextilreiniger = some (some true) ∧ keinReglementiertesGewerbe t .andere = some none ∧
+    keinReglementiertesGewerbe t .pressefotografieUndDesign = some (.gilt true) ∧
+    keinReglementiertesGewerbe t .uebernahmeFuerTextilreiniger = some (.gilt true) ∧ keinReglementiertesGewerbe t .andere = some .nichtGeregelt ∧
     keinReglementiertesGewerbe ⟨2017, 10, 16⟩ .andere = none ∧
     pressefotografFuer t .unternehmer true = some .ja ∧ pressefotografFuer t .selbstverwaltungstraeger true = some .ja ∧
     pressefotografFuer t .gebietskoerperschaft true = some .ja ∧ pressefotografFuer t .unternehmer false = some .ausDieserStelleNicht ∧

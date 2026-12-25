@@ -1,10 +1,11 @@
+import AustrianLawLean.GewO.Aussage
 import AustrianLawLean.GewO.Holzbau149
 
 /-!
 # Gewerbeordnung: Behörden und Verfahren (§§ 333 bis 336a GewO 1994)
 
 Erste Instanz ist, wenn nichts anderes bestimmt ist, die Bezirksverwaltungsbehörde. Schriften und Zeugnisse nach der Gewerbeordnung sind von Stempelgebühren und Bundesverwaltungsabgaben befreit;
-Beilagen dürfen auf Englisch sein. Liegt eine Betriebsanlage in mehreren Bezirken, entscheidet der größte Teil der Grundfläche. Die Polizei wirkt nur bei bestimmten Übertretungen mit, und die
+Beilagen zu Eingaben um solche Schriften dürfen auf Englisch sein. Liegt eine Betriebsanlage in mehreren Bezirken, entscheidet der größte Teil der Grundfläche. Die Polizei wirkt nur bei bestimmten Übertretungen mit, und die
 Gewerbebehörde überwacht für Versicherungsvermittler bestimmte Rechtsakte der EU.
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0, Gewerbeordnung 1994 (Gesetzesnummer `10007517`): § 333 (`NOR40215010`) seit 1. Jänner 2020, § 333a (`NOR40194333`) seit 18. Juli 2017,
@@ -79,15 +80,10 @@ Abfrage im RIS am 25. Dezember 2026: VwGH zu § 333 vier Rechtssätze (keiner zu
 
 ## Spannungen
 
-### § 335a Abs 3 Z 8 nennt für die Verordnung (EU) 2023/2486 die Fundstelle 2023/2485
-**Art:** Unstimmigkeit
+**Wortlautfragen ohne eigenen Rechtssatz (nicht als Spannung geführt)**
 
-**Wortlaut:** § 335a Abs 3 Z 8 nennt die „Delegierten Verordnung (EU) 2023/2486“ und am Ende „ABl. L Nr. 2023/2485, 21.11.2023“.
-
-**Modell:** `ueberwacht` kennt den Rechtsakt nach seiner Nummer; die Fundstelle ist nicht geprüft.
-
-**Wortlautfragen:**
-
+* § 335a Abs 3 Z 8 nennt die „Delegierten Verordnung (EU) 2023/2486“ und am Ende „ABl. L Nr. 2023/2485, 21.11.2023“; das ist die Nummer der Z 7. `ueberwacht` kennt den Rechtsakt nach seiner Nummer; die
+  Fundstelle ist nicht geprüft.
 * § 335 Satz 1 sagt nicht, was bei gleich großen Teilen der Grundfläche gilt; `zustaendigBetriebsanlage` gibt dann offen.
 * § 336 Abs 4 gilt nur für die Aufgaben des Abs 1; für die Aufgaben der Abs 2 und 3 ist die Nachrangigkeit offen.
 
@@ -96,6 +92,7 @@ Abfrage im RIS am 25. Dezember 2026: VwGH zu § 333 vier Rechtssätze (keiner zu
 * **Ohne andere Bestimmung ist die Bezirksverwaltungsbehörde erste Instanz (`bvb_im_zweifel`).**
 * **Beilagen sind von den Gebühren nicht nach § 333a befreit (`beilagen_nicht_genannt`).**
 * **Die Polizei wirkt bei Verstößen gegen Sperrstunden mit, bei den meisten anderen Übertretungen nicht (`polizei_nur_genannte`).**
+* **Die Sicherheitsbehörde darf Bedenken gegen die Zuverlässigkeit der Gewerbebehörde nur in den Fällen des Abs 1 mitteilen (`mitteilung_nur_in_faellen_des_abs1`).**
 
 ## Annahmen
 
@@ -106,19 +103,19 @@ Abfrage im RIS am 25. Dezember 2026: VwGH zu § 333 vier Rechtssätze (keiner zu
 
 * @nicht-modelliert 10007517/p333b/abs2: Weitergehende Sprachrechte bleiben unberührt; nichts zu rechnen.
 * @nicht-modelliert 10007517/p334/t1/satz2: Gesetzliche Mitwirkungs- und Anhörungsrechte bleiben unberührt; nichts zu rechnen.
-* @nicht-modelliert 10007517/p336a/abs2: Ermächtigung zur Datenverarbeitung und Mitteilung; Datenschutz wird hier nicht gerechnet.
 * Die Pflichten zur Zusammenarbeit mit anderen Behörden (§ 335a Abs 3 und 4 Schlussteil) und die in § 335a Abs 4 Z 1 genannten zu beachtenden Artikel.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 333 bis 336a GewO | `bvb_im_zweifel`, `beilagen_nicht_genannt`, `polizei_nur_genannte`
+-- Modultabelle: §§ 333 bis 336a GewO | `bvb_im_zweifel`, `beilagen_nicht_genannt`, `polizei_nur_genannte`, `mitteilung_nur_in_faellen_des_abs1`
 
 namespace AustrianLawLean.GewO.Behoerden333
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.GewO.Ausnahmen3 (seit)
+open AustrianLawLean.GewO (Aussage)
 open AustrianLawLean.GewO.Holzbau149 (Befugnis)
 
 /-- Beginn der gelesenen Fassung des § 333. -/
@@ -167,8 +164,8 @@ inductive Empfaenger where
 /-- **§ 333 Abs 2:** Diese Meldung und Anzeige können auch bei der Gewerbebehörde automationsunterstützt eingebracht werden; sie leitet unverzüglich weiter.
     * @key 10007517/p333/abs2/satz1
     * @key 10007517/p333/abs2/satz2 -/
-def weiterleitung (tag : Datum) (m : Meldung) : Option (Option Empfaenger) :=
-  seit fassung333 tag (match m with | .pflichtversicherung => some .sozialversicherung | .abgaben => some .finanzamt | .sonstige => none)
+def weiterleitung (tag : Datum) (m : Meldung) : Option (Aussage Empfaenger) :=
+  seit fassung333 tag (match m with | .pflichtversicherung => .gilt .sozialversicherung | .abgaben => .gilt .finanzamt | .sonstige => .nichtGeregelt)
 
 /-- Was eingereicht oder ausgestellt wird. -/
 inductive Schriftstueck where
@@ -184,22 +181,23 @@ inductive Schriftstueck where
 def gebuehrenfrei (tag : Datum) (s : Schriftstueck) : Option Befugnis :=
   seit fassung333a tag (match s with | .schriftOderZeugnis | .eingabeAufSchrift => .ja | .beilage => .ausDieserStelleNicht | .sonstiges => .ausDieserStelleNicht)
 
-/-- **§ 333b Abs 1 Satz 1 und 2:** Beilagen dürfen englisch sein und sind so zu Grunde zu legen; bei begründeten Bedenken kann die Behörde eine Übersetzung verlangen.
+/-- **§ 333b Abs 1 Satz 1 und 2:** Beilagen zu Eingaben, die auf das Erstellen und Ausstellen von Schriften nach der GewO gerichtet sind, dürfen englisch sein und sind so zu Grunde zu legen; bei
+    begründeten Bedenken kann die Behörde eine Übersetzung verlangen. Für andere Beilagen sagt der Absatz nichts.
     * @key 10007517/p333b/abs1/satz1
     * @key 10007517/p333b/abs1/satz2 -/
-def uebersetzungVerlangbar (tag : Datum) (beilageEnglisch begruendeteBedenken : Bool) : Option (Option Bool) :=
-  seit fassung333b tag (if beilageEnglisch then some begruendeteBedenken else none)
+def uebersetzungVerlangbar (tag : Datum) (beilageZuSchriftEingabe beilageEnglisch begruendeteBedenken : Bool) : Option (Aussage Bool) :=
+  seit fassung333b tag (if beilageZuSchriftEingabe && beilageEnglisch then .gilt begruendeteBedenken else .nichtGeregelt)
 
 /-- Variante der englischen Sprache. -/
 inductive Englisch where
   | britisch | andere
   deriving DecidableEq, Repr
 
-/-- **§ 333b Abs 1 Satz 3 und 4:** Zu verstehen in der Variante der ausstellenden Person; ist sie nicht unmittelbar erkennbar, britisches Englisch.
+/-- **§ 333b Abs 1 Satz 3 und 4:** Zu verstehen in der Variante der ausstellenden Person; ist sie nicht unmittelbar erkennbar, britisches Englisch. Nur für Beilagen nach Satz 1.
     * @key 10007517/p333b/abs1/satz3
     * @key 10007517/p333b/abs1/satz4 -/
-def zugrundeZuLegendeVariante (tag : Datum) (erkennbar : Option Englisch) : Option Englisch :=
-  seit fassung333b tag (erkennbar.getD .britisch)
+def zugrundeZuLegendeVariante (tag : Datum) (beilageZuSchriftEingabe : Bool) (erkennbar : Option Englisch) : Option (Aussage Englisch) :=
+  seit fassung333b tag (if beilageZuSchriftEingabe then .gilt (erkennbar.getD .britisch) else .nichtGeregelt)
 
 /-- **§ 334 Satz 1:** Ist der Bundesminister in erster Instanz zuständig, kann er die nachgeordnete Behörde betrauen und ermächtigen, in seinem Namen zu entscheiden.
     * @key 10007517/p334/t1/satz1 -/
@@ -338,8 +336,23 @@ inductive Mitwirkende where
     die dort genannten Behörden.
     * @key 10007517/p336a/abs1/satz1
     * @key 10007517/p336a/abs1/satz2 -/
-def mitwirkungZuverlaessigkeit (tag : Datum) (s : Zuverlaessigkeitssache) : Option (Option Mitwirkende) :=
-  seit fassung336a tag (match s with | .gewerbeNach95 => some .bvbOderLpd | .verfahrenMitMitwirkung => some .innenministerOderLpd | .sonstiges => none)
+def mitwirkungZuverlaessigkeit (tag : Datum) (s : Zuverlaessigkeitssache) : Option (Aussage Mitwirkende) :=
+  seit fassung336a tag (match s with | .gewerbeNach95 => .gilt .bvbOderLpd | .verfahrenMitMitwirkung => .gilt .innenministerOderLpd | .sonstiges => .nichtGeregelt)
+
+/-- Was die Sicherheitsbehörde mit den Daten tun will. -/
+inductive Datenvorgang where
+  | verarbeiten
+  /-- An die Gewerbebehörde mitteilen. -/
+  | mitteilen (begruendetBedenken : Bool) (sache : Zuverlaessigkeitssache)
+
+/-- **§ 336a Abs 2:** Die Behörden nach Abs 1, die die Zuverlässigkeit sicherheitspolizeilich zu überprüfen haben, dürfen die Daten verarbeiten, die sie bei der Vollziehung von Bundes- oder
+    Landesgesetzen über die Person ermittelt haben, und Daten, die Bedenken an der Zuverlässigkeit begründen, in den Fällen des Abs 1 der Gewerbebehörde mitteilen. Datenschutzrecht ist nicht
+    mitgerechnet.
+    * @key 10007517/p336a/abs2 -/
+def datenErmaechtigung (tag : Datum) (behoerdeNachAbs1 mussZuverlaessigkeitPruefen beiGesetzesvollziehungErmittelt : Bool) (v : Datenvorgang) : Option Befugnis :=
+  seit fassung336a tag (.aus (.ofBool (behoerdeNachAbs1 && mussZuverlaessigkeitPruefen && beiGesetzesvollziehungErmittelt && (match v with
+    | .verarbeiten => true
+    | .mitteilen bedenken sache => bedenken && sache != .sonstiges))))
 
 /-! ## Sätze -/
 
@@ -358,21 +371,40 @@ theorem polizei_nur_genannte :
     polizeiWirktMit ⟨2026, 12, 25⟩ (.p367 25 true) = some .ja ∧ polizeiWirktMit ⟨2026, 12, 25⟩ .sonstiger = some .ausDieserStelleNicht := by
   decide
 
+/-- Mitteilen darf die Behörde nur Daten, die Bedenken begründen, und nur in den Fällen des Abs 1. -/
+theorem mitteilung_nur_in_faellen_des_abs1 :
+    datenErmaechtigung ⟨2026, 12, 25⟩ true true true (.mitteilen true .gewerbeNach95) = some .ja ∧
+    datenErmaechtigung ⟨2026, 12, 25⟩ true true true (.mitteilen true .sonstiges) = some .ausDieserStelleNicht ∧
+    datenErmaechtigung ⟨2026, 12, 25⟩ true true true (.mitteilen false .gewerbeNach95) = some .ausDieserStelleNicht := by
+  decide
+
+/-- Ohne Versicherungsvermittler folgt aus § 335a für keinen Rechtsakt eine Überwachung. -/
+theorem ueberwacht_nur_vermittler (r : Rechtsakt) : ueberwacht ⟨2026, 12, 25⟩ false r = some .ausDieserStelleNicht := by
+  rfl
+
 /-! ## Grenzfälle -/
+
+theorem grenze_datenermaechtigung :
+    let t : Datum := ⟨2012, 9, 1⟩
+    datenErmaechtigung t true true true .verarbeiten = some .ja ∧ datenErmaechtigung t false true true .verarbeiten = some .ausDieserStelleNicht ∧
+    datenErmaechtigung t true false true .verarbeiten = some .ausDieserStelleNicht ∧ datenErmaechtigung t true true false .verarbeiten = some .ausDieserStelleNicht ∧
+    datenErmaechtigung t true true true (.mitteilen true .verfahrenMitMitwirkung) = some .ja ∧ datenErmaechtigung ⟨2012, 8, 31⟩ true true true .verarbeiten = none := by decide
 
 theorem grenze_behoerde_sprache :
     let t : Datum := ⟨2026, 10, 30⟩
     ersteInstanz ⟨2019, 12, 31⟩ false = none ∧ ersteInstanz ⟨2020, 1, 1⟩ false = some .bezirksverwaltungsbehoerde ∧
-    weiterleitung t .pflichtversicherung = some (some .sozialversicherung) ∧ weiterleitung t .abgaben = some (some .finanzamt) ∧
-    weiterleitung t .sonstige = some none ∧ weiterleitung ⟨2019, 12, 31⟩ .abgaben = none ∧
+    weiterleitung t .pflichtversicherung = some (.gilt .sozialversicherung) ∧ weiterleitung t .abgaben = some (.gilt .finanzamt) ∧
+    weiterleitung t .sonstige = some .nichtGeregelt ∧ weiterleitung ⟨2019, 12, 31⟩ .abgaben = none ∧
     gebuehrenfrei t .schriftOderZeugnis = some .ja ∧ gebuehrenfrei t .sonstiges = some .ausDieserStelleNicht ∧ gebuehrenfrei ⟨2017, 7, 17⟩ .beilage = none ∧
-    uebersetzungVerlangbar t true true = some (some true) ∧ uebersetzungVerlangbar t true false = some (some false) ∧
-    uebersetzungVerlangbar t false true = some none ∧ uebersetzungVerlangbar ⟨2026, 10, 29⟩ true true = none ∧
-    zugrundeZuLegendeVariante t none = some .britisch ∧ zugrundeZuLegendeVariante t (some .andere) = some .andere ∧
-    zugrundeZuLegendeVariante t (some .britisch) = some .britisch ∧ zugrundeZuLegendeVariante ⟨2026, 10, 29⟩ none = none ∧
+    uebersetzungVerlangbar t true true true = some (.gilt true) ∧ uebersetzungVerlangbar t true true false = some (.gilt false) ∧
+    uebersetzungVerlangbar t true false true = some .nichtGeregelt ∧ uebersetzungVerlangbar t false true true = some .nichtGeregelt ∧
+    uebersetzungVerlangbar ⟨2026, 10, 29⟩ true true true = none ∧
+    zugrundeZuLegendeVariante t true none = some (.gilt .britisch) ∧ zugrundeZuLegendeVariante t true (some .andere) = some (.gilt .andere) ∧
+    zugrundeZuLegendeVariante t true (some .britisch) = some (.gilt .britisch) ∧ zugrundeZuLegendeVariante t false none = some .nichtGeregelt ∧
+    zugrundeZuLegendeVariante ⟨2026, 10, 29⟩ true none = none ∧
     betrauungZulaessig t true = some .ja ∧ betrauungZulaessig t false = some .ausDieserStelleNicht ∧ betrauungZulaessig ⟨2002, 7, 31⟩ true = none := by decide
 
-theorem grenze_betriebsanlage :
+theorem grenze_groesster_grundflaechenteil :
     let t : Datum := ⟨2014, 1, 1⟩
     zustaendigBetriebsanlage t [(1, 100), (2, 99)] = some (.bezirk 1) ∧ zustaendigBetriebsanlage t [(1, 99), (2, 100)] = some (.bezirk 2) ∧
     zustaendigBetriebsanlage t [(1, 100), (2, 100)] = some .offen ∧ zustaendigBetriebsanlage t [] = some .offen ∧
@@ -407,14 +439,14 @@ theorem grenze_mitwirkung :
     polizeiWirktMit ⟨2018, 4, 30⟩ .sperrstunden = none ∧
     andereOrganeStattPolizei t true true = some .ja ∧ andereOrganeStattPolizei t true false = some .nein ∧
     andereOrganeStattPolizei t false true = some .offen ∧ andereOrganeStattPolizei ⟨2018, 4, 30⟩ true true = none ∧
-    mitwirkungZuverlaessigkeit t .gewerbeNach95 = some (some .bvbOderLpd) ∧
-    mitwirkungZuverlaessigkeit t .verfahrenMitMitwirkung = some (some .innenministerOderLpd) ∧
-    mitwirkungZuverlaessigkeit t .sonstiges = some none ∧ mitwirkungZuverlaessigkeit ⟨2012, 8, 31⟩ .gewerbeNach95 = none := by decide
+    mitwirkungZuverlaessigkeit t .gewerbeNach95 = some (.gilt .bvbOderLpd) ∧
+    mitwirkungZuverlaessigkeit t .verfahrenMitMitwirkung = some (.gilt .innenministerOderLpd) ∧
+    mitwirkungZuverlaessigkeit t .sonstiges = some .nichtGeregelt ∧ mitwirkungZuverlaessigkeit ⟨2012, 8, 31⟩ .gewerbeNach95 = none := by decide
 
 /-- Am ersten Tag der jeweiligen Fassung wird schon gerechnet. -/
 theorem grenze_behoerden_beginn :
     gebuehrenfrei ⟨2017, 7, 18⟩ .beilage = some .ausDieserStelleNicht ∧ gebuehrenfrei ⟨2017, 7, 18⟩ .eingabeAufSchrift = some .ja ∧
-    betrauungZulaessig ⟨2002, 8, 1⟩ true = some .ja ∧ mitwirkungZuverlaessigkeit ⟨2012, 9, 1⟩ .sonstiges = some none := by decide
+    betrauungZulaessig ⟨2002, 8, 1⟩ true = some .ja ∧ mitwirkungZuverlaessigkeit ⟨2012, 9, 1⟩ .sonstiges = some .nichtGeregelt := by decide
 
 /-- Genau diese Artikel der PEPP-Verordnung. -/
 theorem grenze_pepp_artikel :

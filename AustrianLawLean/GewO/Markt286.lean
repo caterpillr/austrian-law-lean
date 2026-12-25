@@ -1,11 +1,13 @@
+import AustrianLawLean.GewO.Aussage
 import AustrianLawLean.GewO.Holzbau149
 
 /-!
 # Gewerbeordnung: Märkte (§§ 286 bis 293 GewO 1994)
 
-Ein Markt ist, wo regelmäßig viele Verkäufer an einem Ort zusammenkommen. Ob eine Veranstaltung ‚Flohmarkt‘ heißt, ist gleichgültig. Regelmäßige Märkte brauchen eine Verordnung der Gemeinde,
+Ein Markt ist, wo auf einem bestimmten Gebiet zu bestimmten Tagen und Zeiten Waren feilgeboten und verkauft werden. Ob eine Veranstaltung ‚Flohmarkt‘ heißt, ist gleichgültig. Regelmäßige Märkte brauchen eine Verordnung der Gemeinde,
 ein gelegentlicher Markt aus besonderem Anlass (Gelegenheitsmarkt) eine Bewilligung der Gemeinde. Ohne Grundlage ist der Verkauf in der Art eines Marktes verboten. Die Gemeinde erlässt die
-Marktordnung. Privatrechtliche Entgelte für die Markteinrichtungen darf sie nur verlangen, wenn sie dafür keine Abgaben einhebt, und nur so hoch, wie Verzinsung und Tilgung es erfordern.
+Marktordnung. Privatrechtliche Entgelte für die Markteinrichtungen darf sie nur verlangen, wenn sie dafür keine Abgaben einhebt, und nur so hoch, wie Verzinsung und Tilgung es erfordern. Bauernmärkte, herkömmliche Wohltätigkeitsveranstaltungen von kurzer Dauer und Messen sind keine Märkte. Nach § 288 Abs 1
+gelten die §§ 286 bis 294 auch für die von der Gewerbeordnung ausgenommenen Tätigkeiten; `einordnung`, `untersagt` und `marktordnungNoetig` fragen deshalb nicht nach einer Gewerbeberechtigung.
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0, Gewerbeordnung 1994 (Gesetzesnummer `10007517`): § 286 (`NOR40096346`) seit 27. Februar 2008, § 287 (`NOR12082550`) seit
 19. März 1994, § 288 (`NOR40168102`) seit 27. März 2015, § 289 (`NOR40096347`) seit 27. Februar 2008, §§ 290 bis 293 (`NOR12082553`, `NOR12082554`, `NOR12082555`, `NOR12082556`) seit
@@ -81,7 +83,8 @@ Verwendet:
 
 **Wortlautfragen:**
 
-* § 287 Abs 1 verbietet den Verkauf in der Art eines Marktes ohne Verordnung und ohne bewilligten Gelegenheitsmarkt; Messen nimmt der Absatz nicht ausdrücklich aus. `untersagt` gibt für eine Messe offen.
+* § 286 Abs 1 und 2 nennen keine Mindestzahl von Verkäufern. Ob der Verkauf eines einzelnen Betriebs eine ‚Veranstaltung‘ ist, setzt die Eingabe voraus.
+* § 287 Abs 1 verbietet den Verkauf in der Art eines Marktes ohne Verordnung und ohne bewilligten Gelegenheitsmarkt; Messen nimmt der Absatz nicht ausdrücklich aus. `untersagt` gibt für eine Messe offen; ebenso, wenn bei Abs 4 kurze Dauer oder herkömmliche Art offen sind.
 * § 286 Abs 2 Satz 2 verlangt für den Gelegenheitsmarkt eine Bewilligung; § 287 Abs 1 nennt Verordnung oder Bewilligung. Gelesen als: Ein Gelegenheitsmarkt braucht die Bewilligung, eine Verordnung allein
   genügt nicht.
 * § 288 Abs 2 verlangt Gegenseitigkeit für Personen, die im Ausland eine Erwerbstätigkeit befugt ausüben; für Staaten des EWR geht Unionsrecht vor (Lesart, nicht gerechnet).
@@ -90,17 +93,20 @@ Verwendet:
 
 * **Ein regelmäßiger Markt ohne Verordnung ist verboten, ein Gelegenheitsmarkt ohne Bewilligung auch (`ohne_grundlage_verboten`).**
 * **Wer eine Veranstaltung Flohmarkt nennt, ändert nichts (`name_flohmarkt_zaehlt_nicht`).**
+* **Bauernmärkte und herkömmliche Wohltätigkeitsveranstaltungen von kurzer Dauer brauchen weder Verordnung noch Bewilligung (`bauernmarkt_und_wohltaetigkeit`).**
 * **Privatrechtliche Entgelte neben Abgaben darf die Gemeinde nicht verlangen (`entgelt_nur_ohne_abgabe`).**
 
 ## Annahmen
 
 * Bedarf, Beeinträchtigungen, wirtschaftliche Auswirkungen, Gegenseitigkeit, die Erforderlichkeit einer Marktordnung und die angemessene Vertretung der Warengruppen sind Wertungen.
-* Messen, Bauernmärkte (§ 286 Abs 3) und Wohltätigkeitsveranstaltungen (§ 286 Abs 4) sind keine Märkte; `einordnung` unterscheidet Abs 3 und 4 nicht voneinander.
+* Bauernmärkte (§ 286 Abs 3), Wohltätigkeitsveranstaltungen (§ 286 Abs 4) und Messen (§ 286 Abs 5) sind keine Märkte. Dass die Veranstaltung ‚marktähnlich‘ ist, setzt die Eingabe voraus.
 
 ## Nicht modelliert
 
 * @nicht-modelliert 10007517/p287/abs3: Auftrag an den Bundesminister, die Waren des Abs 2 zu bezeichnen; die Bezeichnung ist hier Eingabe.
-* @nicht-modelliert 10007517/p288/abs1: Erstreckung der §§ 286 bis 294 auf die vom Gesetz ausgenommenen Tätigkeiten; nichts zu rechnen.
+* @nicht-modelliert 10007517/p288/abs1: Erstreckung der §§ 286 bis 294, 368 Z 13 und 14 auf die vom Gesetz ausgenommenen Tätigkeiten; die Funktionen zu §§ 286 bis 293 haben keine Eingabe zur Gewerblichkeit und gelten so auch für
+  diese Tätigkeiten. §§ 294 und 368 sind nicht Gegenstand dieses Moduls.
+* @nicht-modelliert 10007517/p289/abs1/satz2: Die Verordnung ‚darf‘ zur Betrauung eines Dritten ermächtigen; der Satz ordnet keine Folge an, die zu rechnen wäre.
 * @nicht-modelliert 10007517/p294/t1/satz1: Veterinärrechtliche Vorschriften bleiben unberührt; nichts zu rechnen.
 * @nicht-modelliert 10007517/p294/t1/satz2: Ende des Verweises auf das III. Hauptstück (Satzteilung).
 * § 295 ist entfallen.
@@ -108,13 +114,14 @@ Verwendet:
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 286 bis 293 GewO, VfGH B 769/03, VfGH G 329/2016 | `ohne_grundlage_verboten`, `name_flohmarkt_zaehlt_nicht`, `entgelt_nur_ohne_abgabe`
+-- Modultabelle: §§ 286 bis 293 GewO, VfGH B 769/03, VfGH G 329/2016 | `ohne_grundlage_verboten`, `name_flohmarkt_zaehlt_nicht`, `bauernmarkt_und_wohltaetigkeit`, `entgelt_nur_ohne_abgabe`
 
 namespace AustrianLawLean.GewO.Markt286
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.GewO.Ausnahmen3 (seit)
+open AustrianLawLean.GewO (Aussage)
 
 /-- Beginn der gelesenen Fassung des § 286. -/
 def fassung286 : Datum := ⟨2008, 2, 27⟩
@@ -129,26 +136,33 @@ def fassung289 : Datum := ⟨2008, 2, 27⟩
 
 /-- Merkmale einer Veranstaltung. `name` (Flohmarkt und dergleichen) zählt nach dem Wortlaut nicht. -/
 structure Veranstaltung where
-  /-- Örtlich begrenztes Zusammentreffen von Käufern und Verkäufern. -/
+  /-- Auf einem örtlich bestimmten Gebiet (Marktplatz, Markthalle) werden Waren feilgeboten und verkauft. -/
   oertlichBegrenzt : Bool
-  /-- Mehrere Gewerbetreibende oder sonstige Personen bieten Waren feil. -/
-  mehrereVerkaeufer : Bool
   /-- Regelmäßig, zu bestimmten Zeiten. -/
   regelmaessig : Bool
   /-- Nicht regelmäßig oder in größeren Zeitabschnitten, aus besonderem Anlass. -/
   ausBesonderemAnlass : Bool
-  /-- Messen und messeähnliche Veranstaltungen (Abs 3 und 4). -/
+  /-- Messen und messeähnliche Veranstaltungen (Abs 5). -/
   messe : Bool
-  /-- Veranstaltung nach Abs 3 (Wohltätigkeit und dergleichen). -/
-  nachAbs3 : Bool
+  /-- Land- oder Forstwirte verkaufen aus eigener Produktion Erzeugnisse, wie sie nach § 2 Abs 3 und 4 auf den Markt gebracht werden (Abs 3, Bauernmarkt). -/
+  landForstwirteEigeneProduktion : Bool
+  /-- Von kurzer Dauer (Abs 4). -/
+  kurzeDauer : Wertung
+  /-- In herkömmlicher Art und Weise veranstaltet (Abs 4). -/
+  herkoemmlich : Wertung
+  /-- Zu wohltätigen Zwecken (Abs 4). -/
+  wohltaetig : Bool
   bezeichnungFlohmarkt : Bool
 
 /-- Einordnung nach § 286. -/
 inductive Einordnung where
-  | markt | gelegenheitsmarkt | messe | veranstaltungNachAbs3 | keinMarkt
+  | markt | gelegenheitsmarkt | bauernmarkt | wohltaetigkeit | messe | keinMarkt
+  /-- Ob die Ausnahme des Abs 4 greift, ist offen. -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- **§ 286 Abs 1, 2 und 6:** Märkte sind regelmäßige, örtlich begrenzte Zusammenkünfte mehrerer Verkäufer und Käufer; Gelegenheitsmärkte solche aus besonderem Anlass.
+/-- **§ 286 Abs 1 bis 6:** Märkte sind regelmäßige Verkaufsveranstaltungen auf bestimmtem Gebiet, Gelegenheitsmärkte solche aus besonderem Anlass. Bauernmärkte, herkömmliche Wohltätigkeitsveranstaltungen von
+    kurzer Dauer und Messen sind keine Märkte.
     * @key 10007517/p286/abs1/satz1
     * @key 10007517/p286/abs2/satz1
     * @key 10007517/p286/abs3
@@ -157,12 +171,18 @@ inductive Einordnung where
     * @key 10007517/p286/abs6 -/
 def einordnung (tag : Datum) (v : Veranstaltung) : Option Einordnung :=
   seit fassung286 tag (
-    if v.nachAbs3 then .veranstaltungNachAbs3
+    let abs4 := Wertung.und v.kurzeDauer (Wertung.und v.herkoemmlich (.ofBool v.wohltaetig))
+    let grund : Einordnung :=
+      if !v.oertlichBegrenzt then .keinMarkt
+      else if v.regelmaessig then .markt
+      else if v.ausBesonderemAnlass then .gelegenheitsmarkt
+      else .keinMarkt
+    if v.landForstwirteEigeneProduktion then .bauernmarkt
+    else if abs4 == .ja then .wohltaetigkeit
     else if v.messe then .messe
-    else if !(v.oertlichBegrenzt && v.mehrereVerkaeufer) then .keinMarkt
-    else if v.regelmaessig then .markt
-    else if v.ausBesonderemAnlass then .gelegenheitsmarkt
-    else .keinMarkt)
+    else if grund == .keinMarkt then .keinMarkt
+    else if abs4 == .offen then .offen
+    else grund)
 
 /-! ## § 287 und § 288: Grundlage und Teilnahme -/
 
@@ -174,25 +194,25 @@ def untersagt (tag : Datum) (e : Einordnung) (verordnung bewilligung : Bool) : O
   seit fassungAlt tag (match e with
     | .markt => .ofBool (!verordnung)
     | .gelegenheitsmarkt => .ofBool (!bewilligung)
-    | .veranstaltungNachAbs3 => .nein
+    | .bauernmarkt | .wohltaetigkeit => .nein
     | .keinMarkt => .nein
-    | .messe => .offen)
+    | .messe | .offen => .offen)
 
 /-- **§ 286 Abs 1 Satz 3 und § 287 Abs 2:** Auf Märkten aufgrund einer Verordnung dürfen die Waren feilgeboten werden, die die Marktordnung zulässt, außer sie sind aus Sicherheitsgründen verboten.
     * @key 10007517/p286/abs1/satz3
     * @key 10007517/p287/abs2 -/
-def wareZulaessig (tag : Datum) (markt inMarktordnungZugelassen verbotenAusSicherheit : Bool) : Option (Option Bool) :=
-  seit fassungAlt tag (if markt then some (inMarktordnungZugelassen && !verbotenAusSicherheit) else none)
+def wareZulaessig (tag : Datum) (markt inMarktordnungZugelassen verbotenAusSicherheit : Bool) : Option (Aussage Bool) :=
+  seit fassungAlt tag (if markt then .gilt (inMarktordnungZugelassen && !verbotenAusSicherheit) else .nichtGeregelt)
 
 /-- **§ 288 Abs 2:** Wer im Ausland befugt erwerbstätig ist, darf auf Märkten Waren feilhalten und verkaufen, soweit Gegenseitigkeit gewährleistet ist; sonst regelt der Absatz nichts.
     * @key 10007517/p288/abs2 -/
-def auslaenderDuerfen (tag : Datum) (befugtImAusland : Bool) (gegenseitigkeit : Wertung) : Option (Option Wertung) :=
-  seit fassung288 tag (if befugtImAusland then some gegenseitigkeit else none)
+def auslaenderDuerfen (tag : Datum) (befugtImAusland : Bool) (gegenseitigkeit : Wertung) : Option (Aussage Wertung) :=
+  seit fassung288 tag (if befugtImAusland then .gilt gegenseitigkeit else .nichtGeregelt)
 
-/-- **§ 288 Abs 3:** Wer eine Gewerbeberechtigung hat, muss die Verständigung aus dem GISA mitführen.
+/-- **§ 288 Abs 3:** Gewerbetreibende müssen beim Verkauf auf einem Markt oder Gelegenheitsmarkt die Verständigung über die Eintragung im GISA mitführen und auf Verlangen vorweisen. Ist das eingehalten?
     * @key 10007517/p288/abs3 -/
-def nachweisMitgefuehrt (tag : Datum) (hatGewerbeberechtigung gisaVerstaendigungMit : Bool) : Option (Option Bool) :=
-  seit fassung288 tag (if hatGewerbeberechtigung then some gisaVerstaendigungMit else none)
+def nachweisMitgefuehrt (tag : Datum) (aufMarktOderGelegenheitsmarkt gewerbetreibend mitgefuehrt verlangt vorgewiesen : Bool) : Option (Aussage Bool) :=
+  seit fassung288 tag (if aufMarktOderGelegenheitsmarkt && gewerbetreibend then .gilt (mitgefuehrt && (!verlangt || vorgewiesen)) else .nichtGeregelt)
 
 /-! ## § 289: Verordnung der Gemeinde -/
 
@@ -201,10 +221,6 @@ def nachweisMitgefuehrt (tag : Datum) (hatGewerbeberechtigung gisaVerstaendigung
     * @key 10007517/p289/abs1/satz1 -/
 def verordnungZuErlassen (tag : Datum) (bedarf keineBeeintraechtigung keineUnguenstigeWirkung : Wertung) : Option Wertung :=
   seit fassung289 tag (Wertung.und bedarf (Wertung.und keineBeeintraechtigung keineUnguenstigeWirkung))
-
-/-- **§ 289 Abs 1 Satz 2:** Mit der Durchführung darf ein Dritter nur aufgrund einer Ermächtigung in der Verordnung betraut werden.
-    * @key 10007517/p289/abs1/satz2 -/
-def drittbetrauungZulaessig (tag : Datum) (verordnungEnthaeltErmaechtigung : Bool) : Option Bool := seit fassung289 tag verordnungEnthaeltErmaechtigung
 
 /-- Der Inhalt, den die Verordnung nach Abs 2 enthalten muss. -/
 structure Verordnungsinhalt where
@@ -229,8 +245,8 @@ def anhoerungVerordnung (tag : Datum) (wirtschaftskammer arbeiterkammer landwirt
 
 /-- **§ 290 Abs 2:** Wird ein vorgesehener Markt nicht abgehalten, sind die drei Kammern zu verständigen.
     * @key 10007517/p290/abs2 -/
-def verstaendigungBeiAusfall (tag : Datum) (vorgesehenerMarktEntfaellt verstaendigt : Bool) : Option (Option Bool) :=
-  seit fassungAlt tag (if vorgesehenerMarktEntfaellt then some verstaendigt else none)
+def verstaendigungBeiAusfall (tag : Datum) (vorgesehenerMarktEntfaellt verstaendigt : Bool) : Option (Aussage Bool) :=
+  seit fassungAlt tag (if vorgesehenerMarktEntfaellt then .gilt verstaendigt else .nichtGeregelt)
 
 /-- **§ 291 Abs 1 und 3:** Vor der Bewilligung eines Gelegenheitsmarktes sind die drei Kammern zu hören; von der Erteilung sind sie zu verständigen.
     * @key 10007517/p291/abs1
@@ -300,27 +316,35 @@ def darfEnthalten (tag : Datum) (i : Zusatzinhalt) : Option Wertung :=
   seit fassungAlt tag (match i with | .standfesteBauten | .reinhaltung | .markthelfer | .ausschankUndSpeisen => .ja | .anderes => .offen)
 
 /-- **§ 293 Abs 1 und 3:** Für Märkte hat die Gemeinde eine Marktordnung zu erlassen; für einen Gelegenheitsmarkt, wenn Eigenart, Dauer und Bedeutung oder das Interesse der Besucher und Käufer es
-    erfordern, und dann gelten die Abs 1 und 2 sinngemäß. Für andere Einordnungen sagen die Absätze nichts, für Messen offen.
+    erfordern, und dann gelten die Abs 1 und 2 sinngemäß. Für andere Einordnungen sagen die Absätze nichts; für Messen und eine offene Einordnung offen.
     * @key 10007517/p293/abs3/satz1
     * @key 10007517/p293/abs3/satz2 -/
 def marktordnungNoetig (tag : Datum) (e : Einordnung) (wegenEigenartDauerBedeutung imInteresseDerBesucher : Wertung) : Option Wertung :=
   seit fassungAlt tag (match e with
     | .markt => .ja
     | .gelegenheitsmarkt => Wertung.oder wegenEigenartDauerBedeutung imInteresseDerBesucher
-    | .veranstaltungNachAbs3 => .nein
+    | .bauernmarkt | .wohltaetigkeit => .nein
     | .keinMarkt => .nein
-    | .messe => .offen)
+    | .messe | .offen => .offen)
 
 /-! ## Sätze -/
 
-/-- Ein wöchentlicher Verkauf mehrerer Personen auf einer Wiese. -/
-def wiese : Veranstaltung := ⟨true, true, true, false, false, false, true⟩
+/-- Ein wöchentlicher Verkauf auf einer Wiese. -/
+def wiese : Veranstaltung := ⟨true, true, false, false, false, .nein, .nein, false, true⟩
 
 /-- Regelmäßiger Markt ohne Verordnung: verboten, auch mit Bewilligung. Gelegenheitsmarkt ohne Bewilligung: verboten, auch mit Verordnung. -/
 theorem ohne_grundlage_verboten :
     (einordnung ⟨2026, 12, 25⟩ wiese) = some .markt ∧ untersagt ⟨2026, 12, 25⟩ .markt false true = some .ja ∧
     untersagt ⟨2026, 12, 25⟩ .markt true false = some .nein ∧ untersagt ⟨2026, 12, 25⟩ .gelegenheitsmarkt true false = some .ja ∧
     untersagt ⟨2026, 12, 25⟩ .gelegenheitsmarkt false true = some .nein := by
+  decide
+
+/-- Bauernmarkt und herkömmliche Wohltätigkeitsveranstaltung von kurzer Dauer: keine Märkte, ohne Grundlage nicht verboten. Fehlt der wohltätige Zweck, bleibt es ein Markt. -/
+theorem bauernmarkt_und_wohltaetigkeit :
+    einordnung ⟨2026, 12, 25⟩ { wiese with landForstwirteEigeneProduktion := true } = some .bauernmarkt ∧
+    einordnung ⟨2026, 12, 25⟩ { wiese with kurzeDauer := .ja, herkoemmlich := .ja, wohltaetig := true } = some .wohltaetigkeit ∧
+    einordnung ⟨2026, 12, 25⟩ { wiese with kurzeDauer := .ja, herkoemmlich := .ja, wohltaetig := false } = some .markt ∧
+    untersagt ⟨2026, 12, 25⟩ .bauernmarkt false false = some .nein ∧ untersagt ⟨2026, 12, 25⟩ .wohltaetigkeit false false = some .nein := by
   decide
 
 /-- Der Name ändert nichts. -/
@@ -340,24 +364,33 @@ theorem grenze_markt_einordnung :
     let t : Datum := ⟨2008, 2, 27⟩
     einordnung t wiese = some .markt ∧ einordnung t { wiese with regelmaessig := false, ausBesonderemAnlass := true } = some .gelegenheitsmarkt ∧
     einordnung t { wiese with regelmaessig := false } = some .keinMarkt ∧ einordnung t { wiese with oertlichBegrenzt := false } = some .keinMarkt ∧
-    einordnung t { wiese with mehrereVerkaeufer := false } = some .keinMarkt ∧ einordnung t { wiese with messe := true } = some .messe ∧
-    einordnung t { wiese with nachAbs3 := true } = some .veranstaltungNachAbs3 ∧ einordnung ⟨2008, 2, 26⟩ wiese = none ∧
+    einordnung t { wiese with messe := true } = some .messe ∧ einordnung t { wiese with landForstwirteEigeneProduktion := true, messe := true } = some .bauernmarkt ∧
+    einordnung t { wiese with kurzeDauer := .ja, herkoemmlich := .ja, wohltaetig := true, messe := true } = some .wohltaetigkeit ∧
+    einordnung t { wiese with kurzeDauer := .nein, herkoemmlich := .ja, wohltaetig := true } = some .markt ∧
+    einordnung t { wiese with kurzeDauer := .ja, herkoemmlich := .nein, wohltaetig := true } = some .markt ∧
+    einordnung t { wiese with kurzeDauer := .offen, herkoemmlich := .ja, wohltaetig := true } = some .offen ∧
+    einordnung t { wiese with kurzeDauer := .ja, herkoemmlich := .offen, wohltaetig := true } = some .offen ∧
+    einordnung t { wiese with regelmaessig := false, kurzeDauer := .offen, herkoemmlich := .ja, wohltaetig := true } = some .keinMarkt ∧
+    einordnung ⟨2008, 2, 26⟩ wiese = none ∧
     marktordnungNoetig t .markt .nein .nein = some .ja ∧ marktordnungNoetig t .gelegenheitsmarkt .ja .nein = some .ja ∧
     marktordnungNoetig t .gelegenheitsmarkt .nein .ja = some .ja ∧
-    marktordnungNoetig t .gelegenheitsmarkt .nein .nein = some .nein ∧ marktordnungNoetig t .veranstaltungNachAbs3 .ja .ja = some .nein ∧
+    marktordnungNoetig t .gelegenheitsmarkt .nein .nein = some .nein ∧ marktordnungNoetig t .bauernmarkt .ja .ja = some .nein ∧
+    marktordnungNoetig t .wohltaetigkeit .ja .ja = some .nein ∧ marktordnungNoetig t .offen .ja .ja = some .offen ∧
     marktordnungNoetig t .keinMarkt .ja .ja = some .nein ∧ marktordnungNoetig t .messe .ja .ja = some .offen ∧ marktordnungNoetig ⟨1994, 3, 18⟩ .markt .ja .ja = none ∧
-    untersagt t .veranstaltungNachAbs3 false false = some .nein ∧ untersagt t .keinMarkt false false = some .nein ∧
+    untersagt t .offen false false = some .offen ∧ untersagt t .keinMarkt false false = some .nein ∧
     untersagt t .messe false false = some .offen ∧ untersagt ⟨1994, 3, 18⟩ .markt false false = none := by decide
 
 theorem grenze_markt_teilnahme :
     let t : Datum := ⟨2015, 3, 27⟩
     let v : Datum := ⟨2015, 3, 26⟩
-    wareZulaessig t true true false = some (some true) ∧ wareZulaessig t true true true = some (some false) ∧
-    wareZulaessig t true false false = some (some false) ∧ wareZulaessig t false true false = some none ∧ wareZulaessig ⟨1994, 3, 18⟩ true true false = none ∧
-    auslaenderDuerfen t true .ja = some (some .ja) ∧ auslaenderDuerfen t true .nein = some (some .nein) ∧ auslaenderDuerfen t false .ja = some none ∧
+    wareZulaessig t true true false = some (.gilt true) ∧ wareZulaessig t true true true = some (.gilt false) ∧
+    wareZulaessig t true false false = some (.gilt false) ∧ wareZulaessig t false true false = some .nichtGeregelt ∧ wareZulaessig ⟨1994, 3, 18⟩ true true false = none ∧
+    auslaenderDuerfen t true .ja = some (.gilt .ja) ∧ auslaenderDuerfen t true .nein = some (.gilt .nein) ∧ auslaenderDuerfen t false .ja = some .nichtGeregelt ∧
     auslaenderDuerfen v true .ja = none ∧
-    nachweisMitgefuehrt t true true = some (some true) ∧ nachweisMitgefuehrt t true false = some (some false) ∧ nachweisMitgefuehrt t false false = some none ∧
-    nachweisMitgefuehrt v true true = none := by decide
+    nachweisMitgefuehrt t true true true true true = some (.gilt true) ∧ nachweisMitgefuehrt t true true true false false = some (.gilt true) ∧
+    nachweisMitgefuehrt t true true true true false = some (.gilt false) ∧ nachweisMitgefuehrt t true true false false false = some (.gilt false) ∧
+    nachweisMitgefuehrt t false true false false false = some .nichtGeregelt ∧ nachweisMitgefuehrt t true false false false false = some .nichtGeregelt ∧
+    nachweisMitgefuehrt v true true true true true = none := by decide
 
 theorem grenze_markt_verfahren :
     let t : Datum := ⟨2008, 2, 27⟩
@@ -365,13 +398,12 @@ theorem grenze_markt_verfahren :
     let a : Datum := ⟨1994, 3, 18⟩
     verordnungZuErlassen t .ja .ja .ja = some .ja ∧ verordnungZuErlassen t .nein .ja .ja = some .nein ∧ verordnungZuErlassen t .ja .nein .ja = some .nein ∧
     verordnungZuErlassen t .ja .ja .nein = some .nein ∧ verordnungZuErlassen t .offen .ja .ja = some .offen ∧ verordnungZuErlassen v .ja .ja .ja = none ∧
-    drittbetrauungZulaessig t true = some true ∧ drittbetrauungZulaessig t false = some false ∧ drittbetrauungZulaessig v true = none ∧
     verordnungVollstaendig t ⟨true, true, true⟩ = some true ∧ verordnungVollstaendig t ⟨false, true, true⟩ = some false ∧
     verordnungVollstaendig t ⟨true, false, true⟩ = some false ∧ verordnungVollstaendig t ⟨true, true, false⟩ = some false ∧ verordnungVollstaendig v ⟨true, true, true⟩ = none ∧
     anhoerungVerordnung t true true true = some true ∧ anhoerungVerordnung t false true true = some false ∧ anhoerungVerordnung t true false true = some false ∧
     anhoerungVerordnung t true true false = some false ∧ anhoerungVerordnung a true true true = none ∧
-    verstaendigungBeiAusfall t true true = some (some true) ∧ verstaendigungBeiAusfall t true false = some (some false) ∧
-    verstaendigungBeiAusfall t false false = some none ∧ verstaendigungBeiAusfall a true true = none ∧
+    verstaendigungBeiAusfall t true true = some (.gilt true) ∧ verstaendigungBeiAusfall t true false = some (.gilt false) ∧
+    verstaendigungBeiAusfall t false false = some .nichtGeregelt ∧ verstaendigungBeiAusfall a true true = none ∧
     verfahrenBewilligung t true true true = some true ∧ verfahrenBewilligung t false true true = some false ∧ verfahrenBewilligung t true true false = some false ∧
     verfahrenBewilligung t true false false = some true ∧ verfahrenBewilligung a true true true = none ∧
     bewilligungVollstaendig t ⟨⟨true, true, true⟩, true⟩ = some true ∧ bewilligungVollstaendig t ⟨⟨false, true, true⟩, true⟩ = some false ∧
@@ -394,6 +426,6 @@ theorem grenze_marktordnung :
 
 /-- Am ersten Tag der Fassung von 1994 wird schon gerechnet. -/
 theorem grenze_markt_beginn :
-    wareZulaessig ⟨1994, 3, 19⟩ true true false = some (some true) ∧ entgeltZulaessig ⟨1994, 3, 19⟩ false true 0 0 = some true := by decide
+    wareZulaessig ⟨1994, 3, 19⟩ true true false = some (.gilt true) ∧ entgeltZulaessig ⟨1994, 3, 19⟩ false true 0 0 = some true := by decide
 
 end AustrianLawLean.GewO.Markt286

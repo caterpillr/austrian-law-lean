@@ -1,11 +1,12 @@
+import AustrianLawLean.GewO.Aussage
 import AustrianLawLean.GewO.Holzbau149
 
 /-!
 # Gewerbeordnung: 24-Stunden-Betreuung und ihre Vermittlung (§§ 159, 161 GewO 1994)
 
 Eine selbständige Betreuungskraft (‚Personenbetreuung‘) kocht, putzt, leistet Gesellschaft und hilft beim Alltag. Bei Körperpflege und Essen darf sie helfen, solange nichts Medizinisches dagegen
-spricht. Weitere Pflege und ärztliche Aufgaben, etwa eine Insulinspritze unter die Haut, darf sie nur, wenn sie ihr nach Gesundheits- und Ärzterecht übertragen wurden, und dann nicht
-überwiegend. Wer selbständige Betreuungskräfte an betreuungsbedürftige Menschen vermittelt, braucht dafür ein eigenes Gewerbe.
+spricht. Spricht etwas dagegen, ist das eine einzelne pflegerische Tätigkeit wie jede weitere. Pflege darüber hinaus und ärztliche Aufgaben, etwa eine Insulinspritze unter die Haut, darf sie nur
+im Einzelfall, wenn sie ihr nach Gesundheits- und Ärzterecht übertragen wurden, und dann nicht überwiegend. Wer selbständige Betreuungskräfte an betreuungsbedürftige Menschen vermittelt, braucht dafür ein eigenes Gewerbe.
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0, Gewerbeordnung 1994 (Gesetzesnummer `10007517`): § 159 (`NOR40172629`) und § 161 (`NOR40172631`) seit 10. Juli 2015. Vor dem Beginn gibt das Modul keine Antwort.
 
@@ -57,24 +58,21 @@ Abfrage im RIS am 25. Dezember 2026: VwGH zu § 159 zwei Rechtssätze; OGH-Recht
 
 ## Spannungen
 
-### § 159 Abs 3 nennt einen Absatz des GuKG, den es nicht mehr gibt
-**Art:** Unstimmigkeit
+**Wortlautfragen ohne eigenen Rechtssatz (nicht als Spannung geführt)**
 
-**Wortlaut:** § 159 Abs 3 Z 2 verweist neben § 50b Ärztegesetz 1998 auf „§ 15 Abs. 7 GuKG“. § 15 GuKG hat heute nur fünf Absätze; die Übertragung an Betreuungskräfte steht in
-§ 15 Abs 5 Z 1 (`NOR40264587`). In der Fassung von 2015 (`NOR40155711`) war sie § 15 Abs 7.
-
-**Modell:** `darf` rechnet mit der Übertragung nach § 50b ÄrzteG und dem heutigen GuKG, als Eingabe.
-
-**Wortlautfragen:**
-
-* Abs 2 zählt die Tätigkeiten des § 3b Abs 2 Z 1 bis 5 GuKG zur Lebensführung, ‚solange nicht Umstände vorliegen‘; § 3b Abs 2 GuKG nennt sie heute umgekehrt als pflegerische Tätigkeiten,
-  ‚sobald‘ solche Umstände vorliegen.
-* Die Grenze ‚nicht überwiegend‘ steht nur im Schlussteil des Abs 3. Gelesen als: Sie gilt nicht für die Tätigkeiten des Abs 2; sprechen medizinische Umstände, kommt es dort allein auf § 3b GuKG an.
+* § 159 Abs 3 Z 2 verweist neben § 50b Ärztegesetz 1998 auf „§ 15 Abs. 7 GuKG“. § 15 GuKG hat heute nur fünf Absätze; die Übertragung an Betreuungskräfte steht in § 15 Abs 5 Z 1 (`NOR40264587`). In der
+  Fassung von 2015 (`NOR40155711`) war sie § 15 Abs 7. Seit wann der Verweis ins Leere geht, ist nicht am Bundesgesetzblatt belegt. `darf` rechnet mit der Übertragung nach § 50b ÄrzteG und dem heutigen
+  GuKG, als Eingabe.
+* Abs 2 zählt die Tätigkeiten des § 3b Abs 2 Z 1 bis 5 GuKG zur Lebensführung, ‚solange nicht Umstände vorliegen‘; § 3b Abs 2 GuKG nennt sie heute umgekehrt als pflegerische Tätigkeiten, ‚sobald‘ solche
+  Umstände vorliegen.
+* Die Grenze ‚nicht überwiegend‘ und ‚im Einzelfall‘ stehen nur in Abs 3. Gelesen als: Liegen medizinische Umstände vor, fällt die Tätigkeit nicht mehr unter Abs 2, sondern als einzelne pflegerische
+  Tätigkeit unter Abs 3 Z 1 samt ‚im Einzelfall‘ und ‚nicht überwiegend‘.
 
 ## Befunde
 
-* **Unter die Haut spritzen darf die Betreuungskraft Insulin nur, wenn es ihr übertragen wurde und sie es nicht überwiegend macht (`insulin_nur_mit_uebertragung`).**
-* **Bei der Körperpflege darf sie helfen, solange nichts Medizinisches dagegen spricht (`koerperpflege_ohne_medizinische_umstaende`).**
+* **Unter die Haut spritzen darf die Betreuungskraft Insulin nur im Einzelfall, wenn es ihr übertragen wurde und sie es nicht überwiegend macht (`insulin_nur_mit_uebertragung`).**
+* **Die Übertragung braucht Arzt oder, nach ärztlicher Anordnung, eine diplomierte Pflegekraft, unter Bedingungen wie Privathaushalt, höchstens drei Personen und Befristung (`insulin_uebertragung_bedingungen`).**
+* **Bei der Körperpflege darf sie helfen, solange nichts Medizinisches dagegen spricht; sonst nur als übertragene Tätigkeit im Einzelfall und nicht überwiegend (`koerperpflege_ohne_medizinische_umstaende`).**
 * **Die Vermittlung selbständiger Betreuungskräfte braucht ein eigenes Gewerbe (`vermittlung_braucht_gewerbe`).**
 
 ## Annahmen
@@ -84,13 +82,14 @@ Abfrage im RIS am 25. Dezember 2026: VwGH zu § 159 zwei Rechtssätze; OGH-Recht
 
 ## Nicht modelliert
 
-* Die Voraussetzungen der §§ 3b und 50b selbst (Einwilligung, Anleitung, Schriftform, Zahl der Betreuten); hier als eine Wertung je Gesetz.
+* Die Voraussetzungen der §§ 3b und 50b selbst rechnet nur `uebertragungErfuellt` (Kernbedingungen); Dokumentations- und Widerrufspflichten nicht. `uebertragungErfuellt` gilt ab dem Abrufdatum der
+  gelesenen Fassungen (25. Dezember 2026); ihr Beginn ist nicht nachgeprüft.
 * Die Berechtigung als Angehörige eines Pflege- oder Sozialbetreuungsberufs (§ 3b Abs 1 letzter Halbsatz GuKG).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 159, 161 GewO, VwGH 2013/04/0085 | `insulin_nur_mit_uebertragung`, `koerperpflege_ohne_medizinische_umstaende`, `vermittlung_braucht_gewerbe`
+-- Modultabelle: §§ 159, 161 GewO, VwGH 2013/04/0085 | `insulin_nur_mit_uebertragung`, `insulin_uebertragung_bedingungen`, `koerperpflege_ohne_medizinische_umstaende`, `vermittlung_braucht_gewerbe`
 
 namespace AustrianLawLean.GewO.Personenbetreuung159
 
@@ -98,6 +97,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.GewO.Ausnahmen3 (seit)
 open AustrianLawLean.GewO.Holzbau149 (Befugnis)
+open AustrianLawLean.GewO (Aussage)
 
 /-- Beginn der gelesenen Fassung der §§ 159 und 161. -/
 def fassung159 : Datum := ⟨2015, 7, 10⟩
@@ -139,6 +139,8 @@ structure Umstaende where
   uebertragen : Wertung
   /-- Werden die pflegerischen und ärztlichen Tätigkeiten insgesamt nicht überwiegend erbracht? -/
   nichtUeberwiegend : Wertung
+  /-- Geschieht es im Einzelfall (Abs 3)? -/
+  imEinzelfall : Wertung
 
 /-- **§ 159 Abs 1:** Die beispielhaft genannten Unterstützungen. Andere sind offen (‚insbesondere‘).
     * @key 10007517/p159/abs1/satz1
@@ -169,17 +171,55 @@ structure Umstaende where
     * @key 10007517/p159/abs3/z2
     * @key 10007517/p159/abs3/s1 -/
 def darf (tag : Datum) (t : Taetigkeit) (u : Umstaende) : Option Befugnis :=
+  let einzelnePflege := Wertung.und u.nachParagraf3bGukg (Wertung.und u.nichtUeberwiegend u.imEinzelfall)
   seit fassung159 tag (match t with
     | .ausAbs1 => .ja
     | .andereUnterstuetzung => .offen
     | .pflegeNachAbs2 _ =>
         (match u.medizinischeUmstaende with
          | .nein => .ja
-         | .ja => .aus u.nachParagraf3bGukg
-         | .offen => (match u.nachParagraf3bGukg with | .ja => .ja | _ => .offen))
-    | .sonstigePflege => .aus (Wertung.und u.nachParagraf3bGukg u.nichtUeberwiegend)
+         | .ja => .aus einzelnePflege
+         | .offen => (match einzelnePflege with | .ja => .ja | _ => .offen))
+    | .sonstigePflege => .aus einzelnePflege
     | .aerztlich a =>
-        .aus (Wertung.und (match a with | .weitere v => v | _ => .ja) (Wertung.und u.uebertragen u.nichtUeberwiegend)))
+        .aus (Wertung.und (match a with | .weitere v => v | _ => .ja) (Wertung.und u.uebertragen (Wertung.und u.nichtUeberwiegend u.imEinzelfall))))
+
+/-! ## Die Übertragung einer ärztlichen Tätigkeit (§ 50b ÄrzteG, § 15 Abs 5 Z 1 GuKG) -/
+
+/-- Wer überträgt. -/
+inductive Uebertragende where
+  | arzt
+  /-- Angehörige des gehobenen Dienstes für Gesundheits- und Krankenpflege, nur nach ärztlicher Anordnung. -/
+  | gehobenerDienst (aerztlicheAnordnung : Bool)
+  | andere
+
+/-- Die Kernbedingungen der Übertragung. -/
+structure Bedingungen where
+  /-- Im Privathaushalt der betreuten Person (in begründeten Ausnahmen zwei Haushalte). -/
+  privathaushalt : Bool
+  /-- Dauernd oder regelmäßig, täglich oder mehrmals wöchentlich über längere Zeit anwesend. -/
+  regelmaessigAnwesend : Bool
+  betreuteImHaushalt : Nat
+  anleitungUndFaehigkeit : Bool
+  ablehnungshinweis : Bool
+  befristet : Bool
+  /-- Schriftlich, in begründeten Ausnahmefällen mündlich mit Dokumentation. -/
+  schriftlichOderBegruendeteAusnahme : Wertung
+  /-- Einwilligung (nur § 3b Abs 3 GuKG, also wenn die Pflege überträgt). -/
+  einwilligung : Bool
+
+/-- Beginn, ab dem gerechnet wird: das Abrufdatum der gelesenen Fassungen. -/
+def fassungUebertragung : Datum := ⟨2026, 12, 25⟩
+
+/-- **§ 50b Abs 1, 4, 5 ÄrzteG; § 15 Abs 5 Z 1 GuKG mit § 3b Abs 3 bis 5 GuKG:** Sind die Kernbedingungen der Übertragung erfüllt? -/
+def uebertragungErfuellt (tag : Datum) (von : Uebertragende) (b : Bedingungen) : Option Wertung :=
+  seit fassungUebertragung tag (
+    let kern := Wertung.und (.ofBool (b.privathaushalt && b.regelmaessigAnwesend && decide (b.betreuteImHaushalt ≤ 3) && b.anleitungUndFaehigkeit && b.ablehnungshinweis && b.befristet))
+      b.schriftlichOderBegruendeteAusnahme
+    match von with
+    | .arzt => kern
+    | .gehobenerDienst anordnung => Wertung.und (.ofBool (anordnung && b.einwilligung)) kern
+    | .andere => .nein)
 
 /-! ## § 161: Organisation von Personenbetreuung -/
 
@@ -193,10 +233,10 @@ inductive Vermittelte where
 
 /-- **§ 161 Abs 1:** Die Vermittlung selbständiger Personenbetreuer an betreuungsbedürftige Personen braucht die Berechtigung zur Organisation von Personenbetreuung.
     * @key 10007517/p161/abs1 -/
-def vermittlungBrauchtGewerbe (tag : Datum) (vermittelte : Vermittelte) (anBetreuungsbeduerftige : Bool) : Option (Option Bool) :=
+def vermittlungBrauchtGewerbe (tag : Datum) (vermittelte : Vermittelte) (anBetreuungsbeduerftige : Bool) : Option (Aussage Bool) :=
   seit fassung159 tag (match vermittelte with
-    | .selbststaendigeBetreuer => if anBetreuungsbeduerftige then some true else none
-    | .arbeitnehmer => none)
+    | .selbststaendigeBetreuer => if anBetreuungsbeduerftige then .gilt true else .nichtGeregelt
+    | .arbeitnehmer => .nichtGeregelt)
 
 /-- **§ 161 Abs 2:** Die Organisation umfasst auch Beratung und Betreuung für diese Geschäfte.
     * @key 10007517/p161/abs2 -/
@@ -206,7 +246,10 @@ def organisationUmfasst (tag : Datum) (beratungOderBetreuungFuerVermittlung : Bo
 /-! ## Sätze -/
 
 /-- Alles übertragen und nicht überwiegend. -/
-def uebertragenUndUntergeordnet : Umstaende := ⟨.nein, .ja, .ja, .ja⟩
+def uebertragenUndUntergeordnet : Umstaende := ⟨.nein, .ja, .ja, .ja, .ja⟩
+
+/-- Alle Kernbedingungen der Übertragung erfüllt, drei Betreute. -/
+def alleBedingungen : Bedingungen := ⟨true, true, 3, true, true, true, .ja, true⟩
 
 /-- Ohne Übertragung keine Insulinspritze, mit Übertragung ja, überwiegend nicht. -/
 theorem insulin_nur_mit_uebertragung :
@@ -215,16 +258,27 @@ theorem insulin_nur_mit_uebertragung :
     darf ⟨2026, 12, 25⟩ (.aerztlich .subkutaneInjektion) { uebertragenUndUntergeordnet with nichtUeberwiegend := .nein } = some .ausDieserStelleNicht := by
   decide
 
-/-- Körperpflege: ohne medizinische Umstände ja, auch ohne Anordnung; mit Umständen nur nach § 3b. -/
+/-- Der Arzt überträgt, die Pflege nur nach ärztlicher Anordnung; mit vier Betreuten nicht. Ohne Übertragung keine Spritze. -/
+theorem insulin_uebertragung_bedingungen :
+    uebertragungErfuellt ⟨2026, 12, 25⟩ .arzt alleBedingungen = some .ja ∧
+    uebertragungErfuellt ⟨2026, 12, 25⟩ (.gehobenerDienst true) alleBedingungen = some .ja ∧
+    uebertragungErfuellt ⟨2026, 12, 25⟩ (.gehobenerDienst false) alleBedingungen = some .nein ∧
+    uebertragungErfuellt ⟨2026, 12, 25⟩ .arzt { alleBedingungen with betreuteImHaushalt := 4 } = some .nein ∧
+    darf ⟨2026, 12, 25⟩ (.aerztlich .subkutaneInjektion) { uebertragenUndUntergeordnet with uebertragen := .nein } = some .ausDieserStelleNicht := by
+  decide
+
+/-- Körperpflege: ohne medizinische Umstände ja, auch ohne Anordnung; mit Umständen nur als einzelne pflegerische Tätigkeit nach Abs 3, also nicht überwiegend. -/
 theorem koerperpflege_ohne_medizinische_umstaende :
-    darf ⟨2026, 12, 25⟩ (.pflegeNachAbs2 .koerperpflege) ⟨.nein, .nein, .nein, .nein⟩ = some .ja ∧
-    darf ⟨2026, 12, 25⟩ (.pflegeNachAbs2 .koerperpflege) ⟨.ja, .nein, .nein, .ja⟩ = some .ausDieserStelleNicht := by
+    darf ⟨2026, 12, 25⟩ (.pflegeNachAbs2 .koerperpflege) ⟨.nein, .nein, .nein, .nein, .nein⟩ = some .ja ∧
+    darf ⟨2026, 12, 25⟩ (.pflegeNachAbs2 .koerperpflege) ⟨.ja, .nein, .nein, .ja, .ja⟩ = some .ausDieserStelleNicht ∧
+    darf ⟨2026, 12, 25⟩ (.pflegeNachAbs2 .koerperpflege) ⟨.ja, .ja, .nein, .nein, .ja⟩ = some .ausDieserStelleNicht ∧
+    darf ⟨2026, 12, 25⟩ (.pflegeNachAbs2 .koerperpflege) ⟨.ja, .ja, .nein, .ja, .nein⟩ = some .ausDieserStelleNicht := by
   decide
 
 /-- Nur die Vermittlung selbständiger Betreuer verlangt dieses Gewerbe. -/
 theorem vermittlung_braucht_gewerbe :
-    vermittlungBrauchtGewerbe ⟨2026, 12, 25⟩ .selbststaendigeBetreuer true = some (some true) ∧
-    vermittlungBrauchtGewerbe ⟨2026, 12, 25⟩ .arbeitnehmer true = some none := by
+    vermittlungBrauchtGewerbe ⟨2026, 12, 25⟩ .selbststaendigeBetreuer true = some (.gilt true) ∧
+    vermittlungBrauchtGewerbe ⟨2026, 12, 25⟩ .arbeitnehmer true = some .nichtGeregelt := by
   decide
 
 /-! ## Grenzfälle -/
@@ -234,16 +288,32 @@ theorem grenze_betreuung :
     let v : Datum := ⟨2015, 7, 9⟩
     let u := uebertragenUndUntergeordnet
     darf t .ausAbs1 u = some .ja ∧ darf t .andereUnterstuetzung u = some .offen ∧ darf v .ausAbs1 u = none ∧
-    darf t (.pflegeNachAbs2 .anAuskleiden) ⟨.ja, .ja, .nein, .nein⟩ = some .ja ∧
-    darf t (.pflegeNachAbs2 .anAuskleiden) ⟨.ja, .nein, .ja, .ja⟩ = some .ausDieserStelleNicht ∧
-    darf t (.pflegeNachAbs2 .aufstehenGehen) ⟨.offen, .ja, .nein, .ja⟩ = some .ja ∧
-    darf t (.pflegeNachAbs2 .aufstehenGehen) ⟨.offen, .nein, .nein, .ja⟩ = some .offen ∧
-    darf t .sonstigePflege ⟨.nein, .ja, .nein, .ja⟩ = some .ja ∧ darf t .sonstigePflege ⟨.nein, .nein, .ja, .ja⟩ = some .ausDieserStelleNicht ∧
-    darf t .sonstigePflege ⟨.nein, .ja, .nein, .offen⟩ = some .offen ∧
+    darf t (.pflegeNachAbs2 .anAuskleiden) ⟨.ja, .ja, .nein, .ja, .ja⟩ = some .ja ∧
+    darf t (.pflegeNachAbs2 .anAuskleiden) ⟨.ja, .nein, .ja, .ja, .ja⟩ = some .ausDieserStelleNicht ∧
+    darf t (.pflegeNachAbs2 .anAuskleiden) ⟨.ja, .ja, .nein, .offen, .ja⟩ = some .offen ∧
+    darf t (.pflegeNachAbs2 .aufstehenGehen) ⟨.offen, .ja, .nein, .ja, .ja⟩ = some .ja ∧
+    darf t (.pflegeNachAbs2 .aufstehenGehen) ⟨.offen, .nein, .nein, .ja, .ja⟩ = some .offen ∧
+    darf t (.pflegeNachAbs2 .aufstehenGehen) ⟨.offen, .ja, .nein, .nein, .ja⟩ = some .offen ∧
+    darf t .sonstigePflege ⟨.nein, .ja, .nein, .ja, .ja⟩ = some .ja ∧ darf t .sonstigePflege ⟨.nein, .nein, .ja, .ja, .ja⟩ = some .ausDieserStelleNicht ∧
+    darf t .sonstigePflege ⟨.nein, .ja, .nein, .offen, .ja⟩ = some .offen ∧ darf t .sonstigePflege ⟨.nein, .ja, .nein, .ja, .nein⟩ = some .ausDieserStelleNicht ∧
     darf t (.aerztlich (.weitere .ja)) u = some .ja ∧ darf t (.aerztlich (.weitere .nein)) u = some .ausDieserStelleNicht ∧
     darf t (.aerztlich (.weitere .offen)) u = some .offen ∧ darf t (.aerztlich .kapillarblutZucker) u = some .ja ∧
-    vermittlungBrauchtGewerbe t .selbststaendigeBetreuer false = some none ∧ vermittlungBrauchtGewerbe v .selbststaendigeBetreuer true = none ∧
+    darf t (.aerztlich .kapillarblutZucker) { u with imEinzelfall := .nein } = some .ausDieserStelleNicht ∧
+    vermittlungBrauchtGewerbe t .selbststaendigeBetreuer false = some .nichtGeregelt ∧ vermittlungBrauchtGewerbe v .selbststaendigeBetreuer true = none ∧
     organisationUmfasst t true = some .ja ∧ organisationUmfasst t false = some .ausDieserStelleNicht ∧ organisationUmfasst v true = none := by decide
+
+theorem grenze_uebertragung :
+    let t : Datum := ⟨2026, 12, 25⟩
+    let a := alleBedingungen
+    uebertragungErfuellt t .arzt { a with privathaushalt := false } = some .nein ∧
+    uebertragungErfuellt t .arzt { a with regelmaessigAnwesend := false } = some .nein ∧
+    uebertragungErfuellt t .arzt { a with anleitungUndFaehigkeit := false } = some .nein ∧
+    uebertragungErfuellt t .arzt { a with ablehnungshinweis := false } = some .nein ∧
+    uebertragungErfuellt t .arzt { a with befristet := false } = some .nein ∧
+    uebertragungErfuellt t .arzt { a with schriftlichOderBegruendeteAusnahme := .offen } = some .offen ∧
+    uebertragungErfuellt t .arzt { a with einwilligung := false } = some .ja ∧
+    uebertragungErfuellt t (.gehobenerDienst true) { a with einwilligung := false } = some .nein ∧
+    uebertragungErfuellt t .andere a = some .nein ∧ uebertragungErfuellt ⟨2026, 12, 24⟩ .arzt a = none := by decide
 
 /-- Mit übertragenen, untergeordneten Aufgaben ist auch sonstige Pflege erlaubt; ohne medizinische Umstände braucht Abs 2 keine Anordnung. -/
 theorem grenze_betreuung_uebertragen :
