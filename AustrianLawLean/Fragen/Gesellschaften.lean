@@ -275,20 +275,23 @@ theorem frage_alte_depotbestaetigung :
     alterDerDepotbestaetigung10a ⟨2026, 12, 24⟩ ⟨2026, 12, 17⟩ ⟨2026, 12, 24⟩ true none false = some .nichtGeregelt := by
   decide +kernel
 
-open AktG.Verteilung212 ZPO.UebergangRegel in
+open AktG.Verteilung212 ZPO.UebergangRegel Grundlagen.Fristende in
 /-- **Frage:** Ihre AG wird aufgelöst. Wann bekommen Sie als Aktionär Geld?
-    **Antwort:** Frühestens nach Ablauf eines Jahres seit dem dritten Aufruf an die Gläubiger (§ 213 AktG). Bei strittigen oder noch nicht fälligen Schulden muss vorher Sicherheit geleistet werden. Was
-    übrig bleibt, wird nach den Anteilen am Grundkapital verteilt (§ 212 AktG). Kam der dritte Aufruf am 15. Jänner 2026, ist frühestens am 16. Jänner 2027 zu verteilen. -/
+    **Antwort:** Das Vermögen darf in der Regel frühestens ein Jahr nach dem dritten Aufruf an die Gläubiger verteilt werden (§ 213 AktG). Bei strittigen oder noch nicht fälligen Schulden muss vorher
+    Sicherheit geleistet werden. Was übrig bleibt, wird in der Regel nach den Anteilen am Grundkapital aufgeteilt (§ 212 AktG). Kam der dritte Aufruf am 15. Jänner 2026, darf frühestens am 16. Jänner
+    2027 verteilt werden. -/
 theorem frage_ag_aufloesung_geld :
-    verteilungZulaessig213 (some (kt 2026 1 15)) (kt 2027 1 15) .nein .nein false = some .ausgeschlossen ∧
-    verteilungZulaessig213 (some (kt 2026 1 15)) (kt 2027 1 16) .nein .nein false = some .nichtGeregelt ∧
-    verteilungZulaessig213 (some (kt 2026 1 15)) (kt 2027 1 16) .nein .ja false = some .ausgeschlossen := by
+    verteilungZulaessig213 argKalender (some (kt 2026 1 15)) (kt 2027 1 15) .nein .nein false = some .ausgeschlossen ∧
+    verteilungZulaessig213 argKalender (some (kt 2026 1 15)) (kt 2027 1 16) .nein .nein false = some .nichtGeregelt ∧
+    verteilungZulaessig213 argKalender (some (kt 2026 1 15)) (kt 2027 1 16) .nein .ja false = some .ausgeschlossen ∧
+    verteilung212 ⟨2027, 1, 16⟩ false 900 [⟨100, 100, 0⟩, ⟨200, 200, 0⟩] = some (.verteilt ⟨[300, 600], [0, 0], 0⟩) := by
   decide +kernel
 
 open AktG.VerschmelzungEintragung223 ZPO.UebergangRegel in
 /-- **Frage:** Ihre AG wird mit einer anderen verschmolzen. Was wird aus Ihren Aktien?
-    **Antwort:** Mit der Eintragung werden Sie in der Regel Aktionär der übernehmenden Gesellschaft (§ 225a Abs 3 AktG). Das Umtauschverhältnis steht im Verschmelzungsvertrag. Halten Sie es für zu niedrig,
-    können Sie den Beschluss deshalb nicht anfechten (§ 225b AktG). Dafür gibt es eine eigene gerichtliche Überprüfung (§§ 225c ff AktG), die hier nicht gerechnet ist. -/
+    **Antwort:** Mit der Eintragung werden Sie in der Regel Aktionär der übernehmenden Gesellschaft (§ 225a Abs 3 AktG). Das Umtauschverhältnis steht im Verschmelzungsvertrag. Halten Sie es für zu
+    niedrig, können Sie den Beschluss deshalb nicht anfechten (§ 225b AktG). Sie können aber bei Gericht eine Überprüfung mit barer Zuzahlung beantragen, wenn Sie seit dem Beschluss Aktionär sind (§ 225c
+    AktG). Dafür haben Sie nur einen Monat, ab dem Tag, an dem die Eintragung als bekanntgemacht gilt (§ 225e Abs 2 AktG). -/
 theorem frage_ag_verschmelzung_aktien :
     wirdAktionaer225a ⟨2026, 12, 25⟩ true false = some .besteht ∧
     anfechtungsgrund225b ⟨2026, 12, 25⟩ .umtauschverhaeltnisUnangemessen = some .ausgeschlossen := by
@@ -303,6 +306,7 @@ theorem frage_ag_fortsetzung :
     fortsetzbar215 ⟨2026, 12, 25⟩ .hauptversammlung true false = some .ausgeschlossen ∧
     fortsetzungsBeschluss215 ⟨2026, 12, 25⟩ 75 100 none .ja = some .nichtGeregelt ∧
     fortsetzungsBeschluss215 ⟨2026, 12, 25⟩ 74 100 none .ja = some .ausgeschlossen ∧
+    fortsetzungsBeschluss215 ⟨2026, 12, 25⟩ 79 100 (some ⟨4, 5⟩) .ja = some .ausgeschlossen ∧
     wirkung215 ⟨2026, 12, 25⟩ none = some .ausgeschlossen := by
   decide
 

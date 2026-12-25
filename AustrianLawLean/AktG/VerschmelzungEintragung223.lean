@@ -93,8 +93,8 @@ Abfragen (24. und 25. Dezember 2026), `--gericht Justiz`, Rechtssätze: ‚AktG 
 ## Befunde
 
 * **Bei der Kapitalerhöhung für die Verschmelzung gelten einige Vorschriften über Kapitalerhöhungen nicht (`vorschriften223_beispiele`).**
-* **Für Aktien, die die übernehmende oder die übertragende Gesellschaft selbst hält, gibt es keine neuen Aktien; bare Zuzahlungen sind auf ein Zehntel begrenzt (`aktien224_beispiele`).**
-* **Die Erklärung, dass nicht geklagt wurde, kann erst nach einem Monat abgegeben werden (`anmeldung225_beispiele`).**
+* **Für Aktien der übertragenden Gesellschaft, die die übernehmende oder die übertragende selbst hält, gibt es keine neuen Aktien; bare Zuzahlungen sind auf ein Zehntel begrenzt (`aktien224_beispiele`).**
+* **Die Erklärung, dass nicht geklagt wurde, kann erst nach einem Monat abgegeben werden (`anmeldung225_beispiele`).** Eine erst nach diesem Monat erhobene Klage hindert sie nicht.
 * **Eine börsennotierte übertragende Gesellschaft braucht zuvor ein Übernahmeangebot (`boerse225_beispiele`).**
 * **Eingetragen wird erst, wenn der Treuhänder die Aktien und das Geld hat (`eintragung225a_beispiele`).**
 * **Mit der Eintragung geht alles über, die übertragende Gesellschaft erlischt; die fehlende Form wird geheilt (`wirkung225a_beispiele`).**
@@ -106,7 +106,7 @@ Abfragen (24. und 25. Dezember 2026), `--gericht Justiz`, Rechtssätze: ‚AktG 
 
 * Die §§ 25 bis 27, 42 und 44 (Prüfer), § 19 FBG, das ÜbG, § 67 und § 179 im Einzelnen; §§ 225c bis 234 (Paket 7b).
 * @nicht-modelliert 10002070/p225a/abs1/satz2: Angabe der Firmen und Firmenbuchnummern in der Eintragung (Register).
-* @nicht-modelliert 10002070/p225a/abs2/satz3: §§ 158 und 164 stehen der Ausgabe an den Treuhänder nicht entgegen (nicht modellierte Sperren der Paket 5).
+* @nicht-modelliert 10002070/p225a/abs2/satz3: §§ 158 und 164 stehen der Ausgabe an den Treuhänder nicht entgegen (nicht modellierte Sperren aus Paket 5).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -183,7 +183,8 @@ def ohneAktienGewaehrung224 (tag : Datum) (gesamt uebernehmende uebernehmendeDri
   giltAb ab224 tag (min gesamt (uebernehmende + uebernehmendeDritte + eigene + eigeneDritte))
 
 /-- **§ 224 Abs 2:** Darf die übernehmende Gesellschaft von der Gewährung absehen? Bei Verzicht der Gesellschafter der übertragenden (Z 2) oder bei gleichem unmittelbarem oder mittelbarem Verhältnis, außer das
-    widerspräche dem Verbot der Einlagenrückgewähr oder der Befreiung von Einlagepflichten (Z 1; Wertung, OGH RS0125870: nur bei Österreichbezug). Sonst sagt der Absatz nichts.
+    widerspräche dem Verbot der Einlagenrückgewähr oder der Befreiung von Einlagepflichten (Z 1; Wertung, OGH RS0125870: nur bei Österreichbezug). Sonst sagt der Absatz nichts. Das Gesetz sagt
+    ‚soweit‘: Die Antwort gilt nur für die Aktien, auf die der Grund zutrifft (beim Verzicht: die der verzichtenden Gesellschafter); die Funktion rechnet je Gruppe.
     * @key 10002070/p224/abs2/satz1
     * @key 10002070/p224/abs2/z1
     * @key 10002070/p224/abs2/z2 -/
@@ -258,8 +259,8 @@ inductive Klagestand225 where
   | keine
   /-- Erhoben und wieder zurückgezogen. -/
   | zurueckgezogen
-  /-- Erhoben und anhängig. -/
-  | anhaengig
+  /-- Am Tag `erhoben` erhoben und anhängig. -/
+  | anhaengig (erhoben : KalenderTag)
   deriving DecidableEq, Repr
 
 /-- **§ 225 Abs 2 Satz 1:** Ende des Monats nach der Beschlussfassung, binnen dessen die Klage erhoben sein müsste. -/
@@ -267,7 +268,8 @@ def klagemonatEnde225 (k : Fristkalender) (beschluss : KalenderTag) : Ende :=
   Regel.zivilrecht.ende k (Datum.plusMonate beschluss.val 1).toTag
 
 /-- **§ 225 Abs 2 Satz 1:** Kann der Vorstand am Tag `tag` die Erklärung abgeben? Ja bei Verzicht aller Aktionäre in notariell beurkundeter Erklärung oder bei zurückgezogener Klage; ohne Klage erst nach
-    Ablauf des Monats (bis zum Ende `nein`, am freien Tag offen); bei anhängiger Klage nein. Tag vor dem Beschluss: `none`.
+    Ablauf des Monats (bis zum Ende `nein`, am freien Tag offen); eine anhängige Klage, die binnen des Monats erhoben wurde, hindert (`nein`); eine danach erhobene nicht (nach dem Monat `ja`); ist offen,
+    ob sie noch im Monat lag, ist die Antwort `offen`. Tag vor dem Beschluss: `none`.
     * @key 10002070/p225/abs2/satz1 -/
 def erklaerungMoeglich225 (k : Fristkalender) (beschluss tag : KalenderTag) (klage : Klagestand225) (verzichtAllerNotariell : Bool) : Option Wertung :=
   if tag.val.toTag < beschluss.val.toTag then none
@@ -275,7 +277,8 @@ def erklaerungMoeglich225 (k : Fristkalender) (beschluss tag : KalenderTag) (kla
     if verzichtAllerNotariell then .ja
     else match klage with
       | .zurueckgezogen => .ja
-      | .anhaengig => .nein
+      | .anhaengig erhoben => Wertung.und (Wertung.nicht ((klagemonatEnde225 k beschluss).rechtzeitig erhoben.val.toTag))
+          (Wertung.nicht ((klagemonatEnde225 k beschluss).rechtzeitig tag.val.toTag))
       | .keine => Wertung.nicht ((klagemonatEnde225 k beschluss).rechtzeitig tag.val.toTag))
 
 /-- **§ 225 Abs 2 Satz 2:** Muss das Gericht nach § 19 FBG vorgehen? Wenn die Erklärungen nicht vorgelegt werden können.
@@ -441,8 +444,9 @@ theorem anmeldung225_beispiele :
     erklaerungMoeglich225 argKalender (kt 2026 4 15) (kt 2026 5 15) .keine false = some .nein ∧
     erklaerungMoeglich225 argKalender (kt 2026 4 15) (kt 2026 5 16) .keine false = some .ja ∧
     erklaerungMoeglich225 argKalender (kt 2026 4 15) (kt 2026 4 16) .zurueckgezogen false = some .ja ∧
-    erklaerungMoeglich225 argKalender (kt 2026 4 15) (kt 2026 9 1) .anhaengig false = some .nein ∧
-    erklaerungMoeglich225 argKalender (kt 2026 4 15) (kt 2026 4 16) .anhaengig true = some .ja ∧
+    erklaerungMoeglich225 argKalender (kt 2026 4 15) (kt 2026 9 1) (.anhaengig (kt 2026 5 15)) false = some .nein ∧
+    erklaerungMoeglich225 argKalender (kt 2026 4 15) (kt 2026 9 1) (.anhaengig (kt 2026 5 16)) false = some .ja ∧
+    erklaerungMoeglich225 argKalender (kt 2026 4 15) (kt 2026 4 16) (.anhaengig (kt 2026 4 16)) true = some .ja ∧
     erklaerungMoeglich225 argKalender (kt 2026 4 15) (kt 2026 4 14) .keine true = none ∧
     vorgehenNach19FBG225 ⟨2026, 12, 25⟩ .nein = some .besteht ∧ vorgehenNach19FBG225 ⟨2026, 12, 25⟩ .ja = some .nichtGeregelt ∧
     weitereErklaerung225 ⟨2026, 12, 25⟩ true true false = some .besteht ∧ weitereErklaerung225 ⟨2026, 12, 25⟩ true false true = some .besteht ∧

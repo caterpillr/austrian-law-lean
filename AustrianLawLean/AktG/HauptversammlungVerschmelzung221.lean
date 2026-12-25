@@ -3,6 +3,8 @@ import AustrianLawLean.GmbHG.Verschmelzung96
 import AustrianLawLean.UmgrStG.Gesellschaftsrecht
 import AustrianLawLean.Grundlagen.DatumZurueck
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.AktG.AblaufStimmrecht
+import AustrianLawLean.AktG.Grundzuege
 
 /-!
 # Aktiengesellschaft: Verschmelzung, Hauptversammlung (§§ 221 bis 222 AktG)
@@ -12,7 +14,9 @@ auch jede Gattung für sich. Vorher sind Unterlagen mindestens einen Monat lang 
 Jede Funktion bekommt den Tag, für den sie antworten soll; vor dem Beginn der gelesenen Fassung ist die Antwort `none`. Rückwärts gerechnete Fristen („mindestens einen Monat vor“) rechnen wie die anderen
 Fristen des Repositorys (`Grundlagen.Fristende`, `Fristfunktion.rueckwaerts`: zwischen dem rechnerischen Ende und dem vorangehenden Werktag offen).
 
-Die Mehrheit rechnet wie `UmgrStG.Gesellschaftsrecht.beschlussAG`, die Zustimmungen und die Form wie `GmbHG.Verschmelzung96` (`vertragWirksam96`, `formVertrag96`, `zwischenbilanzNoetig97`).
+Neben der Kapitalmehrheit braucht der Beschluss die einfache Stimmenmehrheit (§ 121 Abs 2 AktG, `AktG.Grundzuege.einfacheMehrheit`); bei Sonderbeschlüssen der Gattungen ist sie Teil der Eingabe `stimmenmehrheit`.
+
+Die Kapitalmehrheit rechnet wie `UmgrStG.Gesellschaftsrecht.beschlussAG`, die Zustimmungen und die Form wie `GmbHG.Verschmelzung96` (`vertragWirksam96`, `formVertrag96`, `zwischenbilanzNoetig97`).
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, AktG (Gesetzesnummer `10002070`): § 221 (`NOR40109366`), seit 1. August 2009, § 221a (`NOR40194646`), seit 3. Jänner 2018, § 222 (`NOR12038728`), seit 1. Juli 1996.
 Die Vorfassungen werden nicht gerechnet.
@@ -73,7 +77,9 @@ Abfragen (24. Dezember 2026), `--gericht Justiz`, Rechtssätze: ‚AktG §221‘
 
 ## Befunde
 
-* **Ohne die Zustimmung jeder Hauptversammlung ist der Vertrag nicht wirksam (`beschluss221_beispiele`).**
+* **Ohne die Zustimmung jeder Hauptversammlung ist der Vertrag nicht wirksam (`beschluss221_beispiele`).** Bei der vereinfachten Verschmelzung (§ 231) braucht die übernehmende Gesellschaft keine; das rechnet dieses Modul nicht.
+* **Drei Viertel des Kapitals genügen nicht ohne die Mehrheit der Stimmen (`beschluss221_beispiele`).**
+* **Der Vorstand darf eine Auskunft verweigern, wenn sie erheblich schaden oder strafbar wäre (`auskunft221a_beispiele`).**
 * **Bei mehreren Gattungen braucht jede ihre eigene Mehrheit (`beschluss221_beispiele`).**
 * **Die Unterlagen und der Hinweis müssen einen Monat vor der Versammlung bereitstehen; die Ediktsdatei ersetzt die Einreichung bei Gericht (`vorbereitung221a_beispiele`).**
 * **Eine Zwischenbilanz braucht es nur, wenn der letzte Abschluss zu alt ist und kein Halbjahresfinanzbericht vorliegt (`unterlagen221a_beispiele`).**
@@ -84,18 +90,17 @@ Abfragen (24. Dezember 2026), `--gericht Justiz`, Rechtssätze: ‚AktG §221‘
 
 ## Nicht modelliert
 
-* Die Aufstellung der Zwischenbilanz (§ 221a Abs 3), die Geheimhaltung nach § 118 Abs 3 und die technische Verordnung zur Ediktsdatei.
+* Die Aufstellung der Zwischenbilanz (§ 221a Abs 3), die technische Verordnung zur Ediktsdatei und das Entfallen der Zustimmung der übernehmenden Gesellschaft nach § 231 (Paket 7b).
 * @nicht-modelliert 10002070/p221a/abs1a/satz2: Verordnungsermächtigung, keine Fallregel.
 * @nicht-modelliert 10002070/p221a/abs3/satz1: Bewertungsvorschriften für die Zwischenbilanz.
 * @nicht-modelliert 10002070/p221a/abs3/satz2: Keine körperliche Bestandsaufnahme (Aufstellungsregel).
 * @nicht-modelliert 10002070/p221a/abs3/satz3: Übernahme der Wertansätze (Aufstellungsregel).
 * @nicht-modelliert 10002070/p221a/abs3/satz4: Abschreibungen und wesentliche Veränderungen (Aufstellungsregel).
-* @nicht-modelliert 10002070/p221a/abs6/satz2: Verweis auf § 118 Abs 3.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 221, 221a, 222 AktG, OGH RS0116195 und RS0129327 | `beschluss221_beispiele`, `vorbereitung221a_beispiele`, `unterlagen221a_beispiele`, `unterrichtung221a_beispiele`, `form222_beispiele`
+-- Modultabelle: §§ 221, 221a, 222 AktG, OGH RS0116195 und RS0129327 | `beschluss221_beispiele`, `vorbereitung221a_beispiele`, `unterlagen221a_beispiele`, `unterrichtung221a_beispiele`, `auskunft221a_beispiele`, `form222_beispiele`
 
 namespace AustrianLawLean.AktG.HauptversammlungVerschmelzung221
 
@@ -117,27 +122,32 @@ def ab222 : Datum := ⟨1996, 7, 1⟩
 
 /-! ## Beschluss (§ 221) -/
 
-/-- **§ 221 Abs 1:** Wird der Vertrag wirksam? Nur, wenn die Hauptversammlung jeder Gesellschaft zustimmt (je eine Wertung); weniger als zwei Gesellschaften: `none`. Rechnet wie `vertragWirksam96`.
+/-- **§ 221 Abs 1:** Wird der Vertrag wirksam? Nur, wenn die Hauptversammlung jeder Gesellschaft zustimmt (je eine Wertung); weniger als zwei Gesellschaften: `none`. Rechnet wie `vertragWirksam96`. Vorbehalt: Bei der vereinfachten
+    Verschmelzung (§ 231 Abs 1) ist die Zustimmung der übernehmenden Gesellschaft nicht erforderlich; diesen Fall rechnet die Funktion nicht.
     * @key 10002070/p221/abs1 -/
 def wirksam221 (tag : Datum) (zustimmungen : List Wertung) : Option Ausgang :=
   (AustrianLawLean.GmbHG.Verschmelzung96.vertragWirksam96 zustimmungen).bind fun a => giltAb ab221 tag a
 
-/-- **§ 221 Abs 2:** Kommt der Beschluss zustande? Mindestens drei Viertel des vertretenen Grundkapitals (`UmgrStG.Gesellschaftsrecht.beschlussAG`; `satzungProzent` eine größere Mehrheit der Satzung) und die
-    weiteren Erfordernisse der Satzung (Wertung). `besteht`, wenn er zustande kommt, sonst `ausgeschlossen`.
+/-- **§ 221 Abs 2:** Kommt der Beschluss zustande? Die einfache Mehrheit der abgegebenen Stimmen (§ 121 Abs 2; `stimmenmehrheit`), mindestens drei Viertel des vertretenen Grundkapitals
+    (`UmgrStG.Gesellschaftsrecht.beschlussAG`; `satzungProzent` eine größere Mehrheit der Satzung) und die weiteren Erfordernisse der Satzung (Wertung). `besteht`, wenn er zustande kommt, sonst
+    `ausgeschlossen`. Mehr zustimmendes als vertretenes Kapital: `none`.
     * @key 10002070/p221/abs2/satz1
     * @key 10002070/p221/abs2/satz2 -/
-def beschluss221 (tag : Datum) (zustimmend vertreten satzungProzent : Nat) (weitereErfordernisse : Wertung) : Option Ausgang :=
-  let kapital : Wertung := Wertung.ofBool (AustrianLawLean.UmgrStG.Gesellschaftsrecht.beschlussAG zustimmend vertreten satzungProzent == .zustande)
-  giltAb ab221 tag (match Wertung.und kapital weitereErfordernisse with
-    | .ja => .besteht
-    | .nein => .ausgeschlossen
-    | .offen => .offen)
+def beschluss221 (tag : Datum) (zustimmend vertreten satzungProzent : Nat) (stimmenmehrheit weitereErfordernisse : Wertung) : Option Ausgang :=
+  if vertreten < zustimmend then none
+  else
+    let kapital : Wertung := Wertung.ofBool (AustrianLawLean.UmgrStG.Gesellschaftsrecht.beschlussAG zustimmend vertreten satzungProzent == .zustande)
+    giltAb ab221 tag (match Wertung.und kapital (Wertung.und stimmenmehrheit weitereErfordernisse) with
+      | .ja => .besteht
+      | .nein => .ausgeschlossen
+      | .offen => .offen)
 
 /-- **§ 221 Abs 3:** Mit den Sonderbeschlüssen der Gattungen: Gibt es mehrere Gattungen stimmberechtigter Aktien (`gattungen`: je Gattung zustimmendes und vertretenes Kapital), braucht es neben dem Beschluss
-    der Hauptversammlung für jede einen gesonderten Beschluss mit den Mehrheiten des Abs 2 (`UmgrStG.Gesellschaftsrecht.gattungenBeschluss`).
+    der Hauptversammlung für jede einen gesonderten Beschluss mit den Mehrheiten des Abs 2 (`UmgrStG.Gesellschaftsrecht.gattungenBeschluss`). Mehr zustimmendes als vertretenes Kapital: `none`.
     * @key 10002070/p221/abs3 -/
-def beschlussMitGattungen221 (tag : Datum) (zustimmend vertreten satzungProzent : Nat) (weitereErfordernisse : Wertung) (gattungen : List (Nat × Nat)) : Option Ausgang :=
-  (beschluss221 tag zustimmend vertreten satzungProzent weitereErfordernisse).map fun h =>
+def beschlussMitGattungen221 (tag : Datum) (zustimmend vertreten satzungProzent : Nat) (stimmenmehrheit weitereErfordernisse : Wertung) (gattungen : List (Nat × Nat)) : Option Ausgang :=
+  if gattungen.any (fun g => g.2 < g.1) then none
+  else (beschluss221 tag zustimmend vertreten satzungProzent stimmenmehrheit weitereErfordernisse).map fun h =>
     if gattungen.length < 2 then h
     else if AustrianLawLean.UmgrStG.Gesellschaftsrecht.gattungenBeschluss gattungen satzungProzent then h else .ausgeschlossen
 
@@ -220,19 +230,27 @@ def unterlagen221a (tag : Datum) (cgBerichte stichtagWeichtAb schlussbilanzGepru
 def inDerVersammlung221a (tag : Datum) (unterlagenAufgelegt muendlichErlaeutert : Bool) : Option Ausgang :=
   giltAb ab221a tag (notwendigeBedingung (Wertung.ofBool (unterlagenAufgelegt && muendlichErlaeutert)))
 
-/-- **§ 221a Abs 5 Satz 3 und 4:** Muss der Vorstand die Aktionäre unterrichten (und der betroffene Vorstand die der anderen Gesellschaften)? Über jede wesentliche Veränderung der Vermögens- oder Ertragslage
-    zwischen der Aufstellung des Vertrags und dem Beschluss; wesentlich ist insbesondere, was ein anderes Umtauschverhältnis rechtfertigt (beides Wertungen). Außerhalb dieses Zeitraums sagt der Satz nichts.
-    * @key 10002070/p221a/abs5/satz3
-    * @key 10002070/p221a/abs5/satz4 -/
+/-- **§ 221a Abs 5 Satz 3:** Muss der Vorstand die Aktionäre unterrichten? Über jede wesentliche Veränderung der Vermögens- oder Ertragslage zwischen der Aufstellung des Vertrags und dem
+    Beschluss; wesentlich ist insbesondere, was ein anderes Umtauschverhältnis rechtfertigt (beides Wertungen). Außerhalb dieses Zeitraums sagt der Satz nichts.
+    * @key 10002070/p221a/abs5/satz3 -/
 def unterrichtung221a (aufstellung aenderung beschluss : KalenderTag) (wesentlich rechtfertigtAnderesVerhaeltnis : Wertung) : Option Ausgang :=
   giltAb ab221a beschluss.val (folgeWenn (Wertung.und
     (Wertung.ofBool (decide (aufstellung.val.toTag ≤ aenderung.val.toTag ∧ aenderung.val.toTag ≤ beschluss.val.toTag)))
     (Wertung.oder wesentlich rechtfertigtAnderesVerhaeltnis)))
 
-/-- **§ 221a Abs 6 Satz 1:** Hat der Aktionär in der Versammlung ein Auskunftsrecht über die anderen Gesellschaften? Auf Verlangen über alle für die Verschmelzung wesentlichen Angelegenheiten.
-    * @key 10002070/p221a/abs6/satz1 -/
-def auskunft221a (tag : Datum) (verlangt inDerHauptversammlung : Bool) (wesentlich : Wertung) : Option Ausgang :=
-  giltAb ab221a tag (folgeWenn (Wertung.und (Wertung.ofBool (verlangt && inDerHauptversammlung)) wesentlich))
+/-- **§ 221a Abs 5 Satz 4:** Muss der Vorstand dieser Gesellschaft die Vorstände der anderen unterrichten? Wenn es bei ihr (`veraenderungHier`) zu der Veränderung nach Satz 3 gekommen ist.
+    * @key 10002070/p221a/abs5/satz4 -/
+def vorstaendeUnterrichten221a (aufstellung aenderung beschluss : KalenderTag) (wesentlich rechtfertigtAnderesVerhaeltnis : Wertung) (veraenderungHier : Bool) : Option Ausgang :=
+  (unterrichtung221a aufstellung aenderung beschluss wesentlich rechtfertigtAnderesVerhaeltnis).map fun a => if veraenderungHier then a else .nichtGeregelt
+
+/-- **§ 221a Abs 6:** Hat der Aktionär in der Versammlung ein Auskunftsrecht über die anderen Gesellschaften, und darf die Auskunft verweigert werden? Auf Verlangen über alle für die Verschmelzung
+    wesentlichen Angelegenheiten; § 118 Abs 3 gilt sinngemäß (erheblicher Nachteil oder Strafbarkeit: `ausgeschlossen`, gerechnet wie `AktG.AblaufStimmrecht.auskunft118`). Ohne Verlangen, außerhalb der
+    Versammlung oder zu nicht Wesentlichem sagt Satz 1 nichts.
+    * @key 10002070/p221a/abs6/satz1
+    * @key 10002070/p221a/abs6/satz2 -/
+def auskunft221a (tag : Datum) (verlangt inDerHauptversammlung : Bool) (wesentlich erheblicherNachteil strafbar : Wertung) : Option Ausgang :=
+  if !(verlangt && inDerHauptversammlung) || wesentlich = .nein then giltAb ab221a tag .nichtGeregelt
+  else (AustrianLawLean.AktG.AblaufStimmrecht.auskunft118 tag .angelegenheitDerGesellschaft false wesentlich erheblicherNachteil strafbar none false 0).bind (giltAb ab221a tag)
 
 /-! ## Form (§ 222) -/
 
@@ -255,14 +273,20 @@ def form222 (tag : Datum) (f : Form222) (eingetragen : Bool) : Option Ausgang :=
 theorem beschluss221_beispiele :
     wirksam221 ⟨2026, 12, 25⟩ [.ja, .ja] = some .nichtGeregelt ∧ wirksam221 ⟨2026, 12, 25⟩ [.ja, .nein] = some .ausgeschlossen ∧
     wirksam221 ⟨2026, 12, 25⟩ [.ja, .offen] = some .offen ∧ wirksam221 ⟨2026, 12, 25⟩ [.ja] = none ∧
-    beschluss221 ⟨2026, 12, 25⟩ 75 100 75 .ja = some .besteht ∧ beschluss221 ⟨2026, 12, 25⟩ 74 100 75 .ja = some .ausgeschlossen ∧
-    beschluss221 ⟨2026, 12, 25⟩ 75 100 80 .ja = some .ausgeschlossen ∧ beschluss221 ⟨2026, 12, 25⟩ 80 100 80 .nein = some .ausgeschlossen ∧
-    beschluss221 ⟨2026, 12, 25⟩ 80 100 75 .offen = some .offen ∧
-    beschluss221 ⟨2026, 12, 25⟩ 60 100 50 .ja = some .ausgeschlossen ∧
-    beschlussMitGattungen221 ⟨2026, 12, 25⟩ 100 140 75 .ja [(80, 100), (20, 40)] = some .ausgeschlossen ∧
-    beschlussMitGattungen221 ⟨2026, 12, 25⟩ 110 140 75 .ja [(80, 100), (30, 40)] = some .besteht ∧
-    beschlussMitGattungen221 ⟨2026, 12, 25⟩ 80 100 75 .ja [(80, 100)] = some .besteht ∧
+    beschluss221 ⟨2026, 12, 25⟩ 75 100 75 .ja .ja = some .besteht ∧ beschluss221 ⟨2026, 12, 25⟩ 74 100 75 .ja .ja = some .ausgeschlossen ∧
+    beschluss221 ⟨2026, 12, 25⟩ 75 100 80 .ja .ja = some .ausgeschlossen ∧ beschluss221 ⟨2026, 12, 25⟩ 80 100 80 .ja .nein = some .ausgeschlossen ∧
+    beschluss221 ⟨2026, 12, 25⟩ 80 100 75 .ja .offen = some .offen ∧
+    beschluss221 ⟨2026, 12, 25⟩ 60 100 50 .ja .ja = some .ausgeschlossen ∧
+    beschlussMitGattungen221 ⟨2026, 12, 25⟩ 100 140 75 .ja .ja [(80, 100), (20, 40)] = some .ausgeschlossen ∧
+    beschlussMitGattungen221 ⟨2026, 12, 25⟩ 110 140 75 .ja .ja [(80, 100), (30, 40)] = some .besteht ∧
+    beschlussMitGattungen221 ⟨2026, 12, 25⟩ 80 100 75 .ja .ja [(80, 100)] = some .besteht ∧
     niederschrift221 ⟨2026, 12, 25⟩ false true = some .nichtGeregelt ∧ niederschrift221 ⟨2026, 12, 25⟩ false false = some .ausgeschlossen := by decide
+
+/-- **§ 221 Abs 2:** Ohne einfache Stimmenmehrheit kein Beschluss, offen bleibt offen; mehr Zustimmung als vertretenes Kapital ist keine Frage. -/
+theorem stimmenmehrheit221_beispiele :
+    beschluss221 ⟨2026, 12, 25⟩ 100 100 75 .ja .ja = some .besteht ∧ beschlussMitGattungen221 ⟨2026, 12, 25⟩ 100 100 75 .ja .ja [(60, 60), (40, 40)] = some .besteht ∧
+    beschluss221 ⟨2026, 12, 25⟩ 90 100 75 .nein .ja = some .ausgeschlossen ∧ beschluss221 ⟨2026, 12, 25⟩ 90 100 75 .offen .ja = some .offen ∧
+    beschluss221 ⟨2026, 12, 25⟩ 101 100 75 .ja .ja = none ∧ beschlussMitGattungen221 ⟨2026, 12, 25⟩ 90 100 75 .ja .ja [(101, 100), (50, 50)] = none := by decide
 
 /-- **§ 221a Abs 1 und 1a:** Versammlung am 15. April 2026: letzter Tag 15. März, ein Sonntag: bis Freitag, 13. März, gewahrt, am 16. März nicht, dazwischen offen. Ohne Aufsichtsratsprüfung oder Rechtshinweis nicht. -/
 theorem vorbereitung221a_beispiele :
@@ -295,8 +319,17 @@ theorem unterrichtung221a_beispiele :
     unterrichtung221a (kt 2026 3 1) (kt 2026 2 20) (kt 2026 4 15) .ja .ja = some .nichtGeregelt ∧
     unterrichtung221a (kt 2026 3 1) (kt 2026 4 16) (kt 2026 4 15) .ja .ja = some .nichtGeregelt ∧
     inDerVersammlung221a ⟨2026, 12, 25⟩ true false = some .ausgeschlossen ∧ inDerVersammlung221a ⟨2026, 12, 25⟩ true true = some .nichtGeregelt ∧
-    auskunft221a ⟨2026, 12, 25⟩ true true .ja = some .besteht ∧ auskunft221a ⟨2026, 12, 25⟩ false true .ja = some .nichtGeregelt ∧
-    auskunft221a ⟨2026, 12, 25⟩ true false .ja = some .nichtGeregelt := by decide +kernel
+    auskunft221a ⟨2026, 12, 25⟩ true true .ja .nein .nein = some .besteht ∧ auskunft221a ⟨2026, 12, 25⟩ false true .ja .nein .nein = some .nichtGeregelt ∧
+    auskunft221a ⟨2026, 12, 25⟩ true false .ja .nein .nein = some .nichtGeregelt := by decide +kernel
+
+/-- **§ 221a Abs 5 Satz 4 und Abs 6:** Unterrichten muss der Vorstand der Gesellschaft, bei der sich die Lage geändert hat; die Auskunft darf wegen Nachteil oder Strafbarkeit verweigert werden. -/
+theorem auskunft221a_beispiele :
+    vorstaendeUnterrichten221a (kt 2026 3 1) (kt 2026 3 20) (kt 2026 4 15) .ja .nein true = some .besteht ∧
+    vorstaendeUnterrichten221a (kt 2026 3 1) (kt 2026 3 20) (kt 2026 4 15) .ja .nein false = some .nichtGeregelt ∧
+    vorstaendeUnterrichten221a (kt 2026 3 1) (kt 2026 2 20) (kt 2026 4 15) .ja .ja true = some .nichtGeregelt ∧
+    auskunft221a ⟨2026, 12, 25⟩ true true .ja .ja .nein = some .ausgeschlossen ∧ auskunft221a ⟨2026, 12, 25⟩ true true .ja .nein .ja = some .ausgeschlossen ∧
+    auskunft221a ⟨2026, 12, 25⟩ true true .ja .offen .nein = some .offen ∧ auskunft221a ⟨2026, 12, 25⟩ true true .offen .nein .nein = some .offen ∧
+    auskunft221a ⟨2026, 12, 25⟩ true true .nein .nein .nein = some .nichtGeregelt := by decide +kernel
 
 /-- **§ 222:** Nur der Notariatsakt genügt; die Eintragung heilt. -/
 theorem form222_beispiele :
@@ -307,7 +340,7 @@ theorem form222_beispiele :
 /-- **Fassungsgrenzen (§§ 221 bis 222):** Am Tag vor dem Beginn der Fassung keine Antwort, am ersten Tag eine. -/
 theorem fassung221_grenzen :
     wirksam221 ⟨2009, 7, 31⟩ [.ja, .ja] = none ∧ wirksam221 ⟨2009, 8, 1⟩ [.ja, .ja] = some .nichtGeregelt ∧
-    beschluss221 ⟨2009, 7, 31⟩ 75 100 75 .ja = none ∧ beschluss221 ⟨2009, 8, 1⟩ 75 100 75 .ja = some .besteht ∧
+    beschluss221 ⟨2009, 7, 31⟩ 75 100 75 .ja .ja = none ∧ beschluss221 ⟨2009, 8, 1⟩ 75 100 75 .ja .ja = some .besteht ∧
     niederschrift221 ⟨2009, 7, 31⟩ true true = none ∧ niederschrift221 ⟨2009, 8, 1⟩ true true = some .nichtGeregelt ∧
     bekanntmachung221a argKalender (kt 2018 1 2) (.ediktsdatei (kt 2017 11 1)) true = none ∧
     (bekanntmachung221a argKalender (kt 2018 1 3) (.ediktsdatei (kt 2017 11 1)) true).isSome ∧
@@ -317,13 +350,13 @@ theorem fassung221_grenzen :
     unterlagen221a ⟨2018, 1, 3⟩ false false false false false false false false ≠ none ∧
     inDerVersammlung221a ⟨2018, 1, 2⟩ true true = none ∧ inDerVersammlung221a ⟨2018, 1, 3⟩ true true = some .nichtGeregelt ∧
     unterrichtung221a (kt 2017 12 1) (kt 2017 12 2) (kt 2018 1 2) .ja .ja = none ∧ unterrichtung221a (kt 2017 12 1) (kt 2017 12 2) (kt 2018 1 3) .ja .ja = some .besteht ∧
-    auskunft221a ⟨2018, 1, 2⟩ true true .ja = none ∧ auskunft221a ⟨2018, 1, 3⟩ true true .ja = some .besteht ∧
+    auskunft221a ⟨2018, 1, 2⟩ true true .ja .nein .nein = none ∧ auskunft221a ⟨2018, 1, 2⟩ false false .nein .nein .nein = none ∧ auskunft221a ⟨2018, 1, 3⟩ true true .ja .nein .nein = some .besteht ∧
     form222 ⟨1996, 7, 1⟩ .notariatsakt false = some .nichtGeregelt := by decide +kernel
 
 /-- **§ 221 Abs 3 und § 221a Abs 5:** Eine einzige Gattung braucht keinen Sonderbeschluss; zwei brauchen ihn auch dann, wenn die Hauptversammlung zustimmt; die Grenztage der Unterrichtung zählen mit. -/
 theorem gattungen221_randfaelle :
-    beschlussMitGattungen221 ⟨2026, 12, 25⟩ 110 140 75 .ja [(0, 100)] = some .besteht ∧
-    beschlussMitGattungen221 ⟨2026, 12, 25⟩ 110 140 75 .ja [(80, 100), (20, 40)] = some .ausgeschlossen ∧
+    beschlussMitGattungen221 ⟨2026, 12, 25⟩ 110 140 75 .ja .ja [(0, 100)] = some .besteht ∧
+    beschlussMitGattungen221 ⟨2026, 12, 25⟩ 110 140 75 .ja .ja [(80, 100), (20, 40)] = some .ausgeschlossen ∧
     unterrichtung221a (kt 2026 3 1) (kt 2026 3 1) (kt 2026 4 15) .ja .nein = some .besteht ∧
     unterrichtung221a (kt 2026 3 1) (kt 2026 4 15) (kt 2026 4 15) .ja .nein = some .besteht := by decide +kernel
 

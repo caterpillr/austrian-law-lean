@@ -8,6 +8,9 @@ Grundkapitals. Wirkung hat der Beschluss erst mit der Eintragung. Jede Funktion 
 
 Fassung: RIS, geltende Fassung am 24. Dezember 2026, AktG (Gesetzesnummer `10002070`): § 215 (`NOR40119930`), seit 1. August 2010. Die Vorfassung (1. Juli bis 31. Juli 2010, mit Konkurs, Zwangsausgleich und den §§ 157, 166, 167 Insolvenzordnung) wird nicht gerechnet.
 
+Übergang (§ 262 Abs 21 Satz 2 AktG): § 215 Abs 2 in der gelesenen Fassung gilt, wenn das Insolvenzverfahren nach dem 30. Juni 2010 eröffnet oder wieder aufgenommen wurde. Für ein älteres
+Verfahren ist die Antwort `none`.
+
 Zitate:
 * **§ 215 AktG:**
   * § 215 Abs 1 Satz 1 AktG: „Ist eine Aktiengesellschaft durch Zeitablauf oder durch Beschluß der Hauptversammlung aufgelöst worden, so kann die Hauptversammlung, solange noch nicht mit der Verteilung des Vermögens unter die Aktionäre begonnen ist, die Fortsetzung der Gesellschaft beschließen.“
@@ -73,29 +76,34 @@ inductive Aufhebung215 where
   | andere
   deriving DecidableEq, Repr
 
+/-- Letzter Eröffnungstag, für den die alte Fassung des § 215 Abs 2 weitergilt (§ 262 Abs 21 Satz 2 AktG). -/
+def alteInsolvenzBis215 : Datum := ⟨2010, 6, 30⟩
+
 /-- Wodurch die Gesellschaft aufgelöst wurde. -/
 inductive Grund215 where
   /-- Zeitablauf. -/
   | zeitablauf
   /-- Beschluss der Hauptversammlung. -/
   | hauptversammlung
-  /-- Eröffnung des Konkursverfahrens. -/
-  | konkurs (a : Aufhebung215)
+  /-- Eröffnung des Konkursverfahrens am Tag `eroeffnet` (oder Wiederaufnahme, § 158 Abs 2 IO). -/
+  | konkurs (eroeffnet : Datum) (a : Aufhebung215)
   /-- Ein anderer Grund. -/
   | andererGrund
   deriving DecidableEq, Repr
 
 /-- **§ 215 Abs 1 Satz 1 und Abs 2:** Kann die Hauptversammlung die Fortsetzung beschließen? Nach der Löschung `ausgeschlossen` (OGH RS0120497). Für die genannten Gründe: bis mit der
-    Verteilung begonnen ist `besteht`, danach `ausgeschlossen`. Für andere Gründe und andere Aufhebungen des Konkursverfahrens `offen`: § 215 sagt nichts.
+    Verteilung begonnen ist `besteht`, danach `ausgeschlossen`. Für andere Gründe und andere Aufhebungen des Konkursverfahrens `offen`: § 215 sagt nichts. Ein bis 30. Juni 2010
+    eröffnetes Insolvenzverfahren: `none` (§ 262 Abs 21 Satz 2, alte Fassung).
     * @key 10002070/p215/abs1/satz1
     * @key 10002070/p215/abs2 -/
 def fortsetzbar215 (tag : Datum) (g : Grund215) (verteilungBegonnen geloescht : Bool) : Option Ausgang :=
-  giltAb ab215 tag (
+  if (match g with | .konkurs e _ => !Datum.lt alteInsolvenzBis215 e | _ => false) then none
+  else giltAb ab215 tag (
     if geloescht then .ausgeschlossen
     else match g with
-      | .zeitablauf | .hauptversammlung | .konkurs .sanierungsplan | .konkurs .einverstaendnis =>
+      | .zeitablauf | .hauptversammlung | .konkurs _ .sanierungsplan | .konkurs _ .einverstaendnis =>
         if verteilungBegonnen then .ausgeschlossen else .besteht
-      | .konkurs .andere | .andererGrund => .offen)
+      | .konkurs _ .andere | .andererGrund => .offen)
 
 /-- Eine Mehrheit als Bruch des vertretenen Grundkapitals, wie die Satzung sie verlangt. -/
 structure Quote215 where
@@ -154,16 +162,19 @@ theorem fortsetzbar215_beispiele :
 
 /-- **§ 215 Abs 2:** Nach der Insolvenz nur bei Sanierungsplan oder Einverständnis; andere Gründe sind offen. -/
 theorem fortsetzbar215_insolvenz :
-    fortsetzbar215 ⟨2026, 12, 24⟩ (.konkurs .sanierungsplan) false false = some .besteht ∧
-    fortsetzbar215 ⟨2026, 12, 24⟩ (.konkurs .einverstaendnis) false false = some .besteht ∧
-    fortsetzbar215 ⟨2026, 12, 24⟩ (.konkurs .sanierungsplan) true false = some .ausgeschlossen ∧
-    fortsetzbar215 ⟨2026, 12, 24⟩ (.konkurs .andere) false false = some .offen ∧
+    fortsetzbar215 ⟨2026, 12, 24⟩ (.konkurs ⟨2010, 6, 30⟩ .sanierungsplan) false false = none ∧
+    fortsetzbar215 ⟨2026, 12, 24⟩ (.konkurs ⟨2010, 7, 1⟩ .sanierungsplan) false false = some .besteht ∧
+    fortsetzbar215 ⟨2026, 12, 24⟩ (.konkurs ⟨2020, 1, 1⟩ .sanierungsplan) false false = some .besteht ∧
+    fortsetzbar215 ⟨2026, 12, 24⟩ (.konkurs ⟨2020, 1, 1⟩ .einverstaendnis) false false = some .besteht ∧
+    fortsetzbar215 ⟨2026, 12, 24⟩ (.konkurs ⟨2020, 1, 1⟩ .sanierungsplan) true false = some .ausgeschlossen ∧
+    fortsetzbar215 ⟨2026, 12, 24⟩ (.konkurs ⟨2020, 1, 1⟩ .andere) false false = some .offen ∧
     fortsetzbar215 ⟨2026, 12, 24⟩ .andererGrund false false = some .offen ∧
     fortsetzbar215 ⟨2026, 12, 24⟩ .andererGrund true false = some .offen ∧
     fortsetzbar215 ⟨2026, 12, 24⟩ .andererGrund false true = some .ausgeschlossen := by decide
 
 /-- **§ 215 Abs 1 Satz 2:** Genau drei Viertel genügen; knapp darunter nicht; die Satzung kann 80 Prozent verlangen; eine Satzungsmehrheit von 50 Prozent ändert nichts. -/
 theorem beschluss215_mehrheit :
+    fortsetzungsBeschluss215 ⟨2010, 7, 31⟩ 1 1 none .ja = none ∧ maengelAnmeldung215 ⟨2010, 7, 31⟩ true true true = none ∧
     fortsetzungsBeschluss215 ⟨2026, 12, 24⟩ 1 1 none .ja = some .nichtGeregelt ∧
     fortsetzungsBeschluss215 ⟨2026, 12, 24⟩ 75 100 none .ja = some .nichtGeregelt ∧
     fortsetzungsBeschluss215 ⟨2026, 12, 24⟩ 74 100 none .ja = some .ausgeschlossen ∧

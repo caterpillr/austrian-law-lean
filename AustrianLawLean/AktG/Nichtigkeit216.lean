@@ -37,7 +37,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfragen (24. Dezember 2026), `--gericht Justiz`, Rechtssätze: ‚AktG §216‘ drei Treffer (alle gelesen), ‚AktG §217‘ keine, ‚AktG §218‘ einer (gelesen). Die Entscheidungstexte wurden zu §§ 216 bis 218 nicht durchsucht.
 
 * **OGH RS0130661** (6Ob207/15g, `ECLI:AT:OGH0002:2016:RS0130661`): »Die Nichtigkeitsgründe, aus denen eine Aktiengesellschaft oder eine Gesellschaft mit beschränkter Haftung amtswegig beendet werden kann, sind in § 10 Abs 3 FBG iVm § 216 AktG abschließend geregelt. Die unterbliebene Wahrnehmung von Formmängeln im Eintragungsverfahren wird durch die rechtskräftige Eintragung im Firmenbuch geheilt.«
-  Deshalb zählt ein anderer Mangel nicht (`andererMangel216_unerheblich`).
+  Deshalb kennt `klagegrund216` nur die genannten Gründe.
 * **OGH RS0049474** (5Ob151/58, `ECLI:AT:OGH0002:1958:RS0049474`, früheres Recht): »Wenn die Voraussetzungen der §§ 216 ff AktG nicht vorliegen, die Eintragung der Aktiengesellschaft aber von Anfang unzulässig war, hat das Registergericht nach §§ 142, 143 FGG - nicht nach § 144 FGG - einzuschreiten.«
   Altes Verfahrensrecht; nicht gerechnet.
 * **OGH RS0107697** (3Ob4/97b, `ECLI:AT:OGH0002:1997:RS0107697`) steht unter § 216 Abs 4 und § 197 Abs 4: »Auch eine befristete Bankgarantie ist als Sicherheitsleistung geeignet, wenn sie weder zusätzliche Bedingungen noch Effektivklauseln enthält.«
@@ -51,22 +51,23 @@ Abfragen (24. Dezember 2026), `--gericht Justiz`, Rechtssätze: ‚AktG §216‘
 
 * **Heilbarkeit beim Gegenstand (§ 217):** Geheilt werden kann ein Mangel, der ‚die Bestimmungen über‘ Firma oder Gegenstand betrifft. Ein rechtswidriger Gegenstand, der in der Satzung umschrieben ist, betrifft die Bestimmungen; ob auch ein nur tatsächlich verfolgter rechtswidriger Gegenstand so heilbar ist, sagt der Text nicht: `offen`.
 * **Drei Monate nach dem Jahr (§ 216 Abs 2 und 3):** Endet die Frist zur Abhilfe erst nach dem Jahr, ist die Klage nach dem Jahr `offen`; bis dahin ist sie ausgeschlossen, weil die Aufforderung noch läuft.
+* **Ende der Offenheit (§ 216 Abs 3):** Für die späte Aufforderung nennt der Text kein Ende, bis zu dem die Klage nach dem Jahr noch möglich wäre. Als Lesart bleibt sie ohne zeitliche Grenze `offen`.
 * **Freier letzter Tag (§ 216 Abs 3):** Die Jahresfrist wird wie andere Klagefristen verschoben (Art 5 EuFrÜb, ebenso die drei Monate der Abhilfe als Handlung der Gesellschaft).
 
 ## Befunde
 
-* **Nur die genannten Gründe (`klagegrund216_beispiele`, `andererMangel216_unerheblich`).**
+* **Nur die genannten Gründe tragen die Klage (`klagegrund216_beispiele`).**
 * **Behebbar sind nur Fehler bei Firma und Gegenstand, nicht das fehlende Grundkapital (`heilbar217_beispiele`).**
 * **Vor der Klage muss man bei behebbaren Fehlern auffordern und drei Monate warten; die Klage ist nur ein Jahr lang möglich (`klage216_beispiele`).** Kommt die Aufforderung zu spät, um die drei Monate noch im Jahr abzuwarten, ist eine spätere Klage `offen`.
+* **Ein vor der Klage behobener Mangel zählt nur, wenn er überhaupt heilbar ist (`klage216_randfaelle`):** Fehlt das Grundkapital, hilft eine spätere Änderung nicht.
 * **Der Ablauf des Jahres verhindert keine Löschung von Amts wegen (`amtsloeschung216_beispiele`).**
 * **Die Rechtsgeschäfte bleiben wirksam; Einlagen nur, soweit man sie für die Schulden braucht (`folgen218_beispiele`).**
 
-**Annahmen:** (1) Kodierung: `besteht` = Klage, Folge oder Pflicht besteht, `ausgeschlossen` = sie ist ausgeschlossen, `nichtGeregelt` = der Text sagt nichts, `offen` = Wertung oder Lesart fehlt. (2) Ein vor der Klage behobener Mangel trägt die Klage nicht mehr. (3) Gerechnet wird nur die Klage; die Gründe für das Gericht selbst (§ 10 FBG) sind nicht modelliert.
+**Annahmen:** (1) Kodierung: `besteht` = Klage, Folge oder Pflicht besteht, `ausgeschlossen` = sie ist ausgeschlossen, `nichtGeregelt` = der Text sagt nichts, `offen` = Wertung oder Lesart fehlt. (2) Ein vor der Klage behobener heilbarer Mangel (§ 217) trägt die Klage nicht mehr; bei nicht heilbarem Mangel ändert eine Behebung nichts, bei offener Heilbarkeit ist die Klage dann höchstens `offen`. (3) Gerechnet wird nur die Klage; die Gründe für das Gericht selbst (§ 10 FBG) sind nicht modelliert.
 
 ## Nicht modelliert
 
 * Die Klage selbst (Zuständigkeit, Sicherheit, Streitwert: §§ 197, 198, 201 AktG in Paket 6) und die Löschung nach § 10 FBG.
-* @nicht-modelliert 10002070/p216/abs1/satz1: Einleitungssatz; die Klagebefugnis rechnet `klaegerBefugt216`, die Gründe `klagegrund216` (die Ziffern sind eigene Stellen).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -114,8 +115,6 @@ structure Lage216 where
   satzungsgegenstandVerwerflich : Wertung
   /-- Der tatsächlich verfolgte Gegenstand ist rechts- oder sittenwidrig (Wertung). -/
   taetigkeitVerwerflich : Wertung
-  /-- Ein anderer Mangel (etwa bei der Einzahlung). -/
-  andererMangel : Bool
   deriving DecidableEq, Repr
 
 /-- **§ 216 Abs 1 Z 1 und 2:** Liegt dieser Grund vor?
@@ -129,7 +128,7 @@ def liegtVor216 (g : Grund216) (l : Lage216) : Wertung :=
   | .gegenstandSatzung => l.satzungsgegenstandVerwerflich
   | .gegenstandTatsaechlich => l.taetigkeitVerwerflich
 
-/-- **§ 216 Abs 1 Z 1, Z 2 Satz 1 und 2:** Liegt irgendein Klagegrund vor? Ein anderer Mangel trägt die Klage nicht (‚Auf andere Gründe kann die Klage nicht gestützt werden‘).
+/-- **§ 216 Abs 1 Z 1, Z 2 Satz 1 und 2:** Liegt irgendein Klagegrund vor? Nur die fünf genannten zählen (‚Auf andere Gründe kann die Klage nicht gestützt werden‘).
     * @key 10002070/p216/abs1/z1
     * @key 10002070/p216/abs1/z2/satz1
     * @key 10002070/p216/abs1/z2/satz2 -/
@@ -146,7 +145,7 @@ inductive Person216 where
   deriving DecidableEq, Repr
 
 /-- **§ 216 Abs 1 Satz 1:** Ist die Person klagebefugt? Aktionärinnen, Aktionäre und Mitglieder von Vorstand und Aufsichtsrat; über andere sagt der Satz nichts.
-    * Keine eigene Stelle; der Einleitungssatz ist als Ganzes eine Stelle ohne eigene Funktion. -/
+    * @key 10002070/p216/abs1/satz1 -/
 def klaegerBefugt216 (tag : Datum) (p : Person216) : Option Ausgang :=
   giltAb ab216 tag (folgeWenn (Wertung.ofBool (p != .andere)))
 
@@ -191,24 +190,27 @@ def abhilfeUeberJahr216 (k : Fristkalender) (eintragung : KalenderTag) (aufforde
 /-- **§ 216 Abs 2 und 3:** Kann am Tag `klage` aus diesem Grund auf Nichtigerklärung geklagt werden? `liegtVor`: der Grund liegt vor (Wertung). Ein bis dahin behobener Mangel trägt die Klage nicht.
     Bei heilbarem Mangel ist die Aufforderung mit verstrichenen drei Monaten nötig. Nach dem Jahr ausgeschlossen, außer die Aufforderung kam im Jahr und die drei Monate enden erst danach: `offen`.
     Klage vor der Eintragung: `none`.
+    Eine Behebung bis zur Klage zählt nur beim heilbaren Mangel; bei offener Heilbarkeit ist das Ergebnis dann höchstens `offen`.
     * @key 10002070/p216/abs2
     * @key 10002070/p216/abs3/satz1 -/
 def klage216 (k : Fristkalender) (g : Grund216) (liegtVor : Wertung) (eintragung : KalenderTag) (aufforderung beseitigt : Option KalenderTag) (klage : KalenderTag) : Option Ausgang :=
   if klage.val.toTag < eintragung.val.toTag then none
   else (heilbar217 klage.val g).bind fun h => giltAb ab216 klage.val (
-    if (match beseitigt with | some b => decide (b.val.toTag ≤ klage.val.toTag) | none => false) then .ausgeschlossen
-    else
-      let req : Wertung := match h with
-        | .nein => .ja
-        | .ja => abhilfeVerstrichen216 k aufforderung klage
-        | .offen => Wertung.oder (abhilfeVerstrichen216 k aufforderung klage) .offen
-      let frist := (klagefristEnde216 k eintragung).rechtzeitig klage.val.toTag
-      let erg := Wertung.und liegtVor req
-      match Wertung.und erg frist with
+    let behoben : Bool := match beseitigt with | some b => decide (b.val.toTag ≤ klage.val.toTag) | none => false
+    let req : Wertung := match h with
+      | .nein => .ja
+      | .ja => abhilfeVerstrichen216 k aufforderung klage
+      | .offen => Wertung.oder (abhilfeVerstrichen216 k aufforderung klage) .offen
+    let frist := (klagefristEnde216 k eintragung).rechtzeitig klage.val.toTag
+    let erg := Wertung.und liegtVor req
+    let ohneBehebung : Ausgang := match Wertung.und erg frist with
       | .ja => .besteht
       | .offen => .offen
-      | .nein =>
-        if erg != .nein && h != .nein && abhilfeUeberJahr216 k eintragung aufforderung then .offen else .ausgeschlossen)
+      | .nein => if erg != .nein && h != .nein && abhilfeUeberJahr216 k eintragung aufforderung then .offen else .ausgeschlossen
+    match behoben, h with
+    | true, .ja => .ausgeschlossen
+    | true, .offen => if ohneBehebung = .ausgeschlossen then .ausgeschlossen else .offen
+    | _, _ => ohneBehebung)
 
 /-- **§ 216 Abs 3 Satz 2:** Ist die Löschung von Amts wegen aus einem Klagegrund oder wegen Vermögenslosigkeit durch den Zeitablauf ausgeschlossen? `besteht`, wenn sie trotz des Ablaufs
     möglich bleibt, weil einer der Gründe vorliegt; ohne Grund sagt der Satz nichts.
@@ -274,19 +276,16 @@ def einlagenZuLeisten218 (tag : Datum) (ausstehend noetig : Nat) : Option Nat :=
 
 /-! ## Sätze -/
 
-/-- **§ 216 Abs 1 Satz 2 (Z 2 Satz 2):** Ein anderer Mangel trägt nichts bei. -/
-theorem andererMangel216_unerheblich (tag : Datum) (l : Lage216) : klagegrund216 tag { l with andererMangel := true } = klagegrund216 tag { l with andererMangel := false } := rfl
-
-/-- **§ 216 Abs 1:** Ohne Grund keine Klage, auch bei anderem Mangel; jeder genannte Grund genügt. -/
+/-- **§ 216 Abs 1:** Ohne einen der genannten Gründe keine Klage; jeder genannte Grund genügt. Andere Mängel kommen in `Lage216` nicht vor. -/
 theorem klagegrund216_beispiele :
-    klagegrund216 ⟨2026, 12, 24⟩ ⟨false, false, false, .nein, .nein, true⟩ = some .nein ∧
-    klagegrund216 ⟨2026, 12, 24⟩ ⟨true, false, false, .nein, .nein, false⟩ = some .ja ∧
-    klagegrund216 ⟨2026, 12, 24⟩ ⟨false, true, false, .nein, .nein, false⟩ = some .ja ∧
-    klagegrund216 ⟨2026, 12, 24⟩ ⟨false, false, true, .nein, .nein, false⟩ = some .ja ∧
-    klagegrund216 ⟨2026, 12, 24⟩ ⟨false, false, false, .ja, .nein, false⟩ = some .ja ∧
-    klagegrund216 ⟨2026, 12, 24⟩ ⟨false, false, false, .nein, .ja, false⟩ = some .ja ∧
-    klagegrund216 ⟨2026, 12, 24⟩ ⟨false, false, false, .nein, .offen, false⟩ = some .offen ∧
-    klagegrund216 ⟨2009, 7, 31⟩ ⟨true, false, false, .nein, .nein, false⟩ = none ∧
+    klagegrund216 ⟨2026, 12, 24⟩ ⟨false, false, false, .nein, .nein⟩ = some .nein ∧
+    klagegrund216 ⟨2026, 12, 24⟩ ⟨true, false, false, .nein, .nein⟩ = some .ja ∧
+    klagegrund216 ⟨2026, 12, 24⟩ ⟨false, true, false, .nein, .nein⟩ = some .ja ∧
+    klagegrund216 ⟨2026, 12, 24⟩ ⟨false, false, true, .nein, .nein⟩ = some .ja ∧
+    klagegrund216 ⟨2026, 12, 24⟩ ⟨false, false, false, .ja, .nein⟩ = some .ja ∧
+    klagegrund216 ⟨2026, 12, 24⟩ ⟨false, false, false, .nein, .ja⟩ = some .ja ∧
+    klagegrund216 ⟨2026, 12, 24⟩ ⟨false, false, false, .nein, .offen⟩ = some .offen ∧
+    klagegrund216 ⟨2009, 7, 31⟩ ⟨true, false, false, .nein, .nein⟩ = none ∧
     klaegerBefugt216 ⟨2026, 12, 24⟩ .aktionaer = some .besteht ∧ klaegerBefugt216 ⟨2026, 12, 24⟩ .vorstandsmitglied = some .besteht ∧
     klaegerBefugt216 ⟨2026, 12, 24⟩ .aufsichtsratsmitglied = some .besteht ∧ klaegerBefugt216 ⟨2026, 12, 24⟩ .andere = some .nichtGeregelt := by decide
 
@@ -338,7 +337,7 @@ theorem folgen218_beispiele :
 /-- **Fassungsgrenzen (§§ 216 bis 218):** Am Tag vor dem Beginn der Fassung keine Antwort, am ersten Tag eine. -/
 theorem fassung216_grenzen :
     klaegerBefugt216 ⟨2009, 7, 31⟩ .aktionaer = none ∧ klaegerBefugt216 ⟨2009, 8, 1⟩ .aktionaer = some .besteht ∧
-    klagegrund216 ⟨2009, 8, 1⟩ ⟨true, false, false, .nein, .nein, false⟩ = some .ja ∧
+    klagegrund216 ⟨2009, 8, 1⟩ ⟨true, false, false, .nein, .nein⟩ = some .ja ∧
     heilbar217 ⟨1996, 7, 1⟩ .firmaFehlt = some .ja ∧ geheilt217 ⟨1996, 6, 30⟩ .firmaFehlt .ja = none ∧
     amtsloeschungTrotzAblauf216 ⟨2009, 7, 31⟩ .ja .ja = none ∧ amtsloeschungTrotzAblauf216 ⟨2009, 8, 1⟩ .ja .ja = some .besteht ∧
     verweis216 ⟨2009, 7, 31⟩ .p197abs1 = none ∧ verweis216 ⟨2009, 8, 1⟩ .p197abs1 = some .besteht ∧
@@ -354,6 +353,8 @@ theorem fassung216_grenzen :
 /-- **§ 216 Abs 2 und 3, Randfälle:** Klage am Tag der Eintragung möglich; endet die Abhilfefrist am oder nach dem letzten Tag des Jahres, ist die spätere Klage offen; fehlt die Aufforderung bei
     strittiger Heilbarkeit, ist sie nach dem Jahr ausgeschlossen, ebenso bei fehlendem Grundkapital trotz später Aufforderung. -/
 theorem klage216_randfaelle :
+    klage216 argKalender .grundkapitalFehlt .ja (kt 2026 2 10) none (some (kt 2026 3 1)) (kt 2026 6 2) = some .besteht ∧
+    klage216 argKalender .gegenstandTatsaechlich .ja (kt 2026 2 10) (some (kt 2026 3 1)) (some (kt 2026 6 2)) (kt 2026 6 2) = some .offen ∧
     klage216 argKalender .grundkapitalFehlt .ja (kt 2026 2 10) none none (kt 2026 2 10) = some .besteht ∧
     klage216 argKalender .gegenstandTatsaechlich .ja (kt 2026 2 10) none none (kt 2027 3 3) = some .ausgeschlossen ∧
     klage216 argKalender .firmaFehlt .ja (kt 2026 2 10) (some (kt 2026 11 10)) none (kt 2027 6 1) = some .offen ∧

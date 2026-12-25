@@ -213,3 +213,35 @@ Klasse 1: 3 (Nr. 1 bis 3). Klasse 2: 6 (Nr. 4 bis 9). Klasse 3: 5 (Nr. 10 bis 14
 20. K4: Kleinigkeiten in Doc-Text und Befund.
 
 **Urteil: nach kleinem Fix.** Vor dem Merge mindestens Nr. 1 bis 5 und 15.
+
+## Erledigung
+
+Alle 20 Befunde am Normtext geprüft; alle tragen. Eine Berichtigung zu Nr. 18: § 262 Abs 34 nennt von § 211 nur den Abs 2, nicht die Abs 2 bis 4.
+
+1. `erforderlich220` und `fehlend220` haben das zweite Merkmal `fuerEinenTeilKeine` (`teilweiseKeine220_beispiele`).
+2. `auskunft221a` hat `erheblicherNachteil` und `strafbar` und rechnet über `AblaufStimmrecht.auskunft118`; § 220a Satz 3 und § 220c Satz 1 ebenso in `angabeBericht220`.
+3. `klage216`: Behebung zählt nur bei heilbarem Mangel, bei offener Heilbarkeit höchstens `offen`.
+4. `wirksamMitErmaechtigung210`: `offen` mit Ermächtigung ergibt `besteht`.
+5. `jahresEnde213`; `jahrVerstrichen213` gibt eine `Wertung`, der freie Jahrestag lässt die Folgetage offen.
+6. `pruefungsfristEnde211` und `hauptversammlungRechtzeitig211` schließen die §§ 96 und 104 an (ab 19. Februar 2026). Tagesordnung und Feststellung sind nicht angeschlossen.
+7. `Klagestand225.anhaengig` trägt den Tag der Erhebung; eine nach dem Monat erhobene Klage hindert nicht.
+8. `beschluss221` und `beschlussMitGattungen221` verlangen die einfache Stimmenmehrheit als Eingabe.
+9. `vorstaendeUnterrichten221a` rechnet Satz 4.
+10. Der Parameter ist entfernt; Satz 2 steht in `gemeinsamerBericht220b`.
+11. `aufgeld212_unerheblich` gilt jetzt allgemein; `andererMangel216_unerheblich` und das ungelesene Feld sind entfernt.
+12. Mehr zustimmendes als vertretenes Kapital: `none` (auch je Gattung).
+13. `Vorschrift220b` und `Empfaenger220b` statt Zeichenketten.
+14. und 16. Die Sätze der Fragen belegen jetzt die Verteilung nach Anteilen und die größere Satzungsmehrheit.
+15. Verschmelzungsfrage ohne Modellsatz, mit Überprüfungsantrag und Monatsfrist (§ 225e Abs 2).
+17. `klaegerBefugt216` trägt den `@key`.
+18. § 262 Abs 16, 21 und 34 gelesen: Abs 34 sperrt in `ugbVorschrift211` die Vorschriften für den Jahresabschluss für Geschäftsjahre vor 2016, Abs 21 Satz 2 in `fortsetzbar215` die bis 30. Juni 2010 eröffneten Insolvenzverfahren; Abs 16 steht im Modulkopf von `Verschmelzung219`.
+19. Vorbehalt § 231 im Doc-Text, Befund und „Nicht modelliert“.
+20. Erledigt; zum ‚soweit‘ in § 224 Abs 2 nur ein Hinweis im Doc-Text, die Funktion rechnet je Aktionärsgruppe.
+
+Zusatzfrage 4 (Ende der Offenheit) und 5 (Richtung der neun Monate) stehen als Lesart im jeweiligen Modulkopf.
+
+Geänderte Signaturen (alle in neuen Modulen des Pakets): `erforderlich220`, `fehlend220`, `verweis220b`, `pruefungsberichtForm220b`, `vorlage220b`, `beschluss221`, `beschlussMitGattungen221`, `auskunft221a`, `jahrVerstrichen213`, `verteilungZulaessig213`, `ugbVorschrift211`, `Grund215.konkurs`, `Klagestand225.anhaengig`, `Lage216`.
+
+Mutation nach den Fixes: 583 gültige Mutanten, 25 verbleibende Überlebende, alle beurteilt (Paketbericht, „Mutationstest“).
+
+Offen: Tagesordnung und Feststellung nach § 104 Abs 2 und 3 in der Abwicklung; `wirksamVertreten210` gibt auch ohne Handelnde `offen`, wenn der Aufsichtsrat eine Gesamtvertretung festlegt (außerhalb der Befunde); Zusammenlegung der Rechnungen zur Kapitalmehrheit.

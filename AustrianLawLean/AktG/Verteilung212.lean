@@ -1,5 +1,6 @@
 import AustrianLawLean.AktG.ErwerbFinanzierung
 import AustrianLawLean.GmbHG.Liquidation89
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Aktiengesellschaft: Verteilung, Gläubigerschutz und Schluss der Abwicklung (§§ 212 bis 214 AktG)
@@ -50,7 +51,8 @@ Entscheidungstexte; Suche ‚Nachtragsliquidation UND Aktiengesellschaft‘ kein
 
 * **Gattungen (§ 212 Abs 2):** Die Verteilung ‚nach den Anteilen am Grundkapital‘ gilt nur, ‚wenn nicht‘ Gattungen mit verschiedenen Rechten bei der Verteilung vorhanden sind. Was dann gilt, sagt § 212 nicht (die Satzung, § 11): ‚nicht geregelt‘.
 * **Beginn der sieben Jahre (§ 214 Abs 2):** Der Text nennt keinen Anfang; gerechnet wird ab der Hinterlegung. § 93 Abs 3 GmbHG beginnt mit dem Schluss des Kalenderjahres.
-* **Freier Tag am Ende des Jahres (§ 213 Abs 1):** Das Jahr ist ein bloßer Zeitablauf; es wird nicht verschoben. Gegenlesart: Verschiebung auf den nächsten Werktag, dann wäre an einem solchen Tag noch nicht zu verteilen.
+* **Freier Tag am Ende des Jahres (§ 213 Abs 1):** Fällt der Jahrestag auf ein Wochenende oder einen Feiertag, kommen die Verschiebung auf den nächsten Werktag und der bloße Zeitablauf in Betracht.
+  Die Tage nach dem Jahrestag bis einschließlich dieses Werktags sind `offen`, gleich wie bei der Sperrfrist der GmbH (`GmbHG.Liquidation89.sperrfristEnde91`).
 
 ## Befunde
 
@@ -79,6 +81,7 @@ namespace AustrianLawLean.AktG.Verteilung212
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende argKalender)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn notwendigeBedingung)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
@@ -160,23 +163,31 @@ def verteilung212 (tag : Datum) (verschiedeneGattungsrechte : Bool) (vermoegen :
 
 /-! ## Gläubigerschutz (§ 213) -/
 
-/-- **§ 213 Abs 1:** Ist das Jahr seit der dritten Veröffentlichung des Aufrufs am Tag `tag` verstrichen? Das Jahr endet mit dem Jahrestag; erster zulässiger Tag ist der folgende.
+/-- **§ 213 Abs 1:** Ende des Jahres seit der dritten Veröffentlichung des Aufrufs. Ein freier Jahrestag lässt offen, ob es auf den nächsten Werktag rückt (wie
+    `GmbHG.Liquidation89.sperrfristEnde91`).
+    * @key 10002070/p213/abs1 -/
+def jahresEnde213 (k : Fristkalender) (dritteVeroeffentlichung : KalenderTag) : Ende :=
+  AustrianLawLean.GmbHG.Kapitalherabsetzung54.rahmenOffen54 .keine .art5 k (Datum.plusJahre dritteVeroeffentlichung.val 1).toTag
+
+/-- **§ 213 Abs 1:** Ist das Jahr am Tag `tag` verstrichen? Bis zum Jahrestag `nein`, danach `ja`; bei freiem Jahrestag bis zum nächsten Werktag `offen`.
     Ohne dritte Veröffentlichung läuft nichts.
     * @key 10002070/p213/abs1 -/
-def jahrVerstrichen213 (dritteVeroeffentlichung : Option KalenderTag) (tag : KalenderTag) : Bool :=
+def jahrVerstrichen213 (k : Fristkalender) (dritteVeroeffentlichung : Option KalenderTag) (tag : KalenderTag) : Wertung :=
   match dritteVeroeffentlichung with
-  | none => false
-  | some v => Datum.lt (Datum.plusJahre v.val 1) tag.val
+  | none => .nein
+  | some v => Wertung.nicht ((jahresEnde213 k v).rechtzeitig tag.val.toTag)
 
 /-- **§ 213 Abs 1 und 3:** Darf das Vermögen am Tag `tag` verteilt werden? Vor Ablauf des Jahres `ausgeschlossen`. Ist eine Verbindlichkeit zurzeit nicht zu berichtigen oder streitig,
-    ist zusätzlich die Sicherheit für den Gläubiger eine notwendige Bedingung. Sind die Bedingungen erfüllt, ‚nicht geregelt‘ (nur notwendige Bedingungen).
+    ist zusätzlich die Sicherheit für den Gläubiger eine notwendige Bedingung. Sind die Bedingungen erfüllt, ‚nicht geregelt‘ (nur notwendige Bedingungen). Ist offen, ob das
+    Jahr abgelaufen ist, und steht keine andere Bedingung entgegen: `offen`.
     * @key 10002070/p213/abs1
     * @key 10002070/p213/abs3 -/
-def verteilungZulaessig213 (dritteVeroeffentlichung : Option KalenderTag) (tag : KalenderTag) (nichtZuBerichtigen streitig : Wertung) (sicherheitGeleistet : Bool) : Option Ausgang :=
-  giltAb ab212 tag.val (
-    if jahrVerstrichen213 dritteVeroeffentlichung tag then
-      notwendigeBedingung (Wertung.oder (Wertung.nicht (Wertung.oder nichtZuBerichtigen streitig)) (Wertung.ofBool sicherheitGeleistet))
-    else .ausgeschlossen)
+def verteilungZulaessig213 (k : Fristkalender) (dritteVeroeffentlichung : Option KalenderTag) (tag : KalenderTag) (nichtZuBerichtigen streitig : Wertung) (sicherheitGeleistet : Bool) : Option Ausgang :=
+  let sicher : Ausgang := notwendigeBedingung (Wertung.oder (Wertung.nicht (Wertung.oder nichtZuBerichtigen streitig)) (Wertung.ofBool sicherheitGeleistet))
+  giltAb ab212 tag.val (match jahrVerstrichen213 k dritteVeroeffentlichung tag with
+    | .nein => .ausgeschlossen
+    | .ja => sicher
+    | .offen => if sicher = .ausgeschlossen then .ausgeschlossen else .offen)
 
 /-- **§ 213 Abs 2:** Ist der Betrag für einen bekannten Gläubiger, der sich nicht meldet, zu hinterlegen? ‚wenn ein Recht zur Hinterlegung besteht‘ (§ 1425 ABGB; Wertung): sonst sagt der Absatz nichts.
     * @key 10002070/p213/abs2 -/
@@ -240,9 +251,24 @@ theorem ausgleich212_beispiel :
     verteilung212 ⟨2026, 12, 24⟩ false 85 [⟨50, 50, 0⟩, ⟨50, 25, 0⟩] = some (.verteilt ⟨[55, 30], [0, 0], 0⟩) ∧
     verteilung212 ⟨2026, 12, 24⟩ false 0 [⟨50, 50, 0⟩, ⟨50, 25, 0⟩] = some (.verteilt ⟨[12, 0], [0, 13], 1⟩) := by decide
 
-/-- **§ 212 Abs 3 Satz 1 (‚auf Grundkapital geleisteten Einlagen‘):** Ein Aufgeld ändert an der Verteilung nichts. -/
-theorem aufgeld212_unerheblich :
-    verteilung212 ⟨2026, 12, 24⟩ false 85 [⟨50, 50, 1000⟩, ⟨50, 25, 0⟩] = verteilung212 ⟨2026, 12, 24⟩ false 85 [⟨50, 50, 0⟩, ⟨50, 25, 0⟩] := by decide
+/-- **§ 212 Abs 3 Satz 1 (‚auf Grundkapital geleisteten Einlagen‘):** Ein Aufgeld ändert an der Verteilung nichts, für jede Gesellschaft. -/
+theorem aufgeld212_unerheblich (tag : Datum) (gattungen : Bool) (vermoegen : Nat) (as : List Aktionaer212) :
+    verteilung212 tag gattungen vermoegen (as.map fun a => { a with aufgeld := 0 }) = verteilung212 tag gattungen vermoegen as := by
+  have hg : grundkapital212 (as.map fun a => { a with aufgeld := 0 }) = grundkapital212 as := by
+    simp [grundkapital212, List.map_map, Function.comp_def]
+  have hl : geleistet212 (as.map fun a => { a with aufgeld := 0 }) = geleistet212 as := by
+    simp [geleistet212, List.map_map, Function.comp_def]
+  have hq : gleicheQuote212 (as.map fun a => { a with aufgeld := 0 }) = gleicheQuote212 as := by
+    simp [gleicheQuote212, List.all_map, Function.comp_def]
+  have ha : ((as.map fun a => { a with aufgeld := 0 }).any fun a => decide (a.anteil < a.geleistet)) = as.any fun a => decide (a.anteil < a.geleistet) := by
+    simp [List.any_map, Function.comp_def]
+  have hn : nachAnteilen212 vermoegen (as.map fun a => { a with aufgeld := 0 }) = nachAnteilen212 vermoegen as := by
+    simp only [nachAnteilen212, hg, List.map_map, Function.comp_def]
+  have hu : mitUeberschuss212 vermoegen (as.map fun a => { a with aufgeld := 0 }) = mitUeberschuss212 vermoegen as := by
+    simp only [mitUeberschuss212, hg, hl, List.map_map, Function.comp_def]
+  have hv : mitVerlust212 vermoegen (as.map fun a => { a with aufgeld := 0 }) = mitVerlust212 vermoegen as := by
+    simp only [mitVerlust212, hg, hl, List.map_map, Function.comp_def]
+  simp only [verteilung212, hg, hl, hq, ha, hn, hu, hv]
 
 /-- Zwei abgerundete Quotienten sind zusammen nie mehr als der abgerundete Quotient der Summe. -/
 theorem div_add_div_le212 (a b g : Nat) : a / g + b / g ≤ (a + b) / g := by
@@ -276,23 +302,30 @@ theorem summe212_nach_anteilen_hoechstens_vermoegen (vermoegen : Nat) (as : List
   omega
 
 /-- **§ 213 Abs 1:** Dritte Veröffentlichung am 15. Jänner 2026: Am Jahrestag noch nicht, ab 16. Jänner 2027 darf verteilt werden. Bei der GmbH (eine Veröffentlichung, drei
-    Monate) endet die Sperrfrist schon am 15. April 2026. -/
+    Monate) endet die Sperrfrist schon am 15. April 2026. Dritte Veröffentlichung am 16. Jänner 2026: Der Jahrestag ist ein Samstag, der 17. und 18. Jänner 2027 sind offen,
+    ab 19. Jänner steht der Ablauf fest. -/
 theorem jahr213_ag_gegen_gmbh :
-    jahrVerstrichen213 (some (kt 2026 1 15)) (kt 2027 1 15) = false ∧
-    jahrVerstrichen213 (some (kt 2026 1 15)) (kt 2027 1 16) = true ∧
-    jahrVerstrichen213 none (kt 2030 1 1) = false ∧
-    AustrianLawLean.GmbHG.Liquidation89.verteilung91 AustrianLawLean.Grundlagen.Fristende.argKalender (some (kt 2026 1 15)) (kt 2026 4 16) .ja = some .nichtGeregelt ∧
-    verteilungZulaessig213 (some (kt 2026 1 15)) (kt 2026 4 16) .nein .nein false = some .ausgeschlossen := by decide +kernel
+    jahrVerstrichen213 argKalender (some (kt 2026 1 15)) (kt 2027 1 15) = .nein ∧
+    jahrVerstrichen213 argKalender (some (kt 2026 1 15)) (kt 2027 1 16) = .ja ∧
+    jahrVerstrichen213 argKalender none (kt 2030 1 1) = .nein ∧
+    jahrVerstrichen213 argKalender (some (kt 2026 1 16)) (kt 2027 1 16) = .nein ∧
+    jahrVerstrichen213 argKalender (some (kt 2026 1 16)) (kt 2027 1 17) = .offen ∧
+    jahrVerstrichen213 argKalender (some (kt 2026 1 16)) (kt 2027 1 18) = .offen ∧
+    jahrVerstrichen213 argKalender (some (kt 2026 1 16)) (kt 2027 1 19) = .ja ∧
+    verteilungZulaessig213 argKalender (some (kt 2026 1 16)) (kt 2027 1 18) .nein .nein false = some .offen ∧
+    verteilungZulaessig213 argKalender (some (kt 2026 1 16)) (kt 2027 1 18) .nein .ja false = some .ausgeschlossen ∧
+    AustrianLawLean.GmbHG.Liquidation89.verteilung91 argKalender (some (kt 2026 1 15)) (kt 2026 4 16) .ja = some .nichtGeregelt ∧
+    verteilungZulaessig213 argKalender (some (kt 2026 1 15)) (kt 2026 4 16) .nein .nein false = some .ausgeschlossen := by decide +kernel
 
 /-- **§ 213 Abs 3:** Nach Ablauf des Jahres sperrt eine streitige oder noch nicht fällige Schuld, bis Sicherheit geleistet ist; ohne Ablauf hilft die Sicherheit nicht. -/
 theorem sicherheit213_beispiele :
-    verteilungZulaessig213 (some (kt 2026 1 15)) (kt 2027 1 16) .nein .nein false = some .nichtGeregelt ∧
-    verteilungZulaessig213 (some (kt 2026 1 15)) (kt 2027 1 16) .nein .ja false = some .ausgeschlossen ∧
-    verteilungZulaessig213 (some (kt 2026 1 15)) (kt 2027 1 16) .ja .nein false = some .ausgeschlossen ∧
-    verteilungZulaessig213 (some (kt 2026 1 15)) (kt 2027 1 16) .nein .ja true = some .nichtGeregelt ∧
-    verteilungZulaessig213 (some (kt 2026 1 15)) (kt 2027 1 16) .offen .nein false = some .offen ∧
-    verteilungZulaessig213 (some (kt 2026 1 15)) (kt 2027 1 15) .nein .nein true = some .ausgeschlossen ∧
-    verteilungZulaessig213 (some (kt 2008 1 15)) (kt 2009 7 31) .nein .nein true = none ∧
+    verteilungZulaessig213 argKalender (some (kt 2026 1 15)) (kt 2027 1 16) .nein .nein false = some .nichtGeregelt ∧
+    verteilungZulaessig213 argKalender (some (kt 2026 1 15)) (kt 2027 1 16) .nein .ja false = some .ausgeschlossen ∧
+    verteilungZulaessig213 argKalender (some (kt 2026 1 15)) (kt 2027 1 16) .ja .nein false = some .ausgeschlossen ∧
+    verteilungZulaessig213 argKalender (some (kt 2026 1 15)) (kt 2027 1 16) .nein .ja true = some .nichtGeregelt ∧
+    verteilungZulaessig213 argKalender (some (kt 2026 1 15)) (kt 2027 1 16) .offen .nein false = some .offen ∧
+    verteilungZulaessig213 argKalender (some (kt 2026 1 15)) (kt 2027 1 15) .nein .nein true = some .ausgeschlossen ∧
+    verteilungZulaessig213 argKalender (some (kt 2008 1 15)) (kt 2009 7 31) .nein .nein true = none ∧
     hinterlegung213 ⟨2026, 12, 24⟩ true false .ja = some .besteht ∧ hinterlegung213 ⟨2026, 12, 24⟩ true false .nein = some .nichtGeregelt ∧
     hinterlegung213 ⟨2026, 12, 24⟩ true false .offen = some .offen ∧ hinterlegung213 ⟨2026, 12, 24⟩ true true .ja = some .nichtGeregelt ∧
     hinterlegung213 ⟨2026, 12, 24⟩ false false .ja = some .nichtGeregelt := by decide +kernel
@@ -313,7 +346,7 @@ theorem schluss214_beispiele :
 /-- **Fassungsgrenzen (§§ 212 bis 214):** Am Tag vor dem Beginn der Fassung keine Antwort, am ersten Tag eine. -/
 theorem fassung212_grenzen :
     (verteilung212 ⟨2009, 7, 31⟩ false 100 [⟨100, 100, 0⟩]).isNone ∧ (verteilung212 ⟨2009, 8, 1⟩ false 100 [⟨100, 100, 0⟩]).isSome ∧
-    verteilungZulaessig213 none (kt 2009 7 31) .nein .nein false = none ∧ verteilungZulaessig213 none (kt 2009 8 1) .nein .nein false = some .ausgeschlossen ∧
+    verteilungZulaessig213 argKalender none (kt 2009 7 31) .nein .nein false = none ∧ verteilungZulaessig213 argKalender none (kt 2009 8 1) .nein .nein false = some .ausgeschlossen ∧
     hinterlegung213 ⟨2009, 7, 31⟩ true false .ja = none ∧ hinterlegung213 ⟨2009, 8, 1⟩ true false .ja = some .besteht ∧
     schlussAnmeldung214 ⟨2009, 7, 31⟩ .ja .ja = none ∧ schlussAnmeldung214 ⟨2009, 8, 1⟩ .ja .ja = some .besteht ∧
     loeschung214 ⟨2009, 7, 31⟩ .ja .ja true = none ∧ loeschung214 ⟨2009, 8, 1⟩ .ja .ja true = some .besteht ∧

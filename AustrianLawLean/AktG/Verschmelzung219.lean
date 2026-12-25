@@ -1,6 +1,7 @@
 import AustrianLawLean.AktG.ErwerbFinanzierung
 import AustrianLawLean.GmbHG.Verschmelzung96
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.AktG.AblaufStimmrecht
 
 /-!
 # Aktiengesellschaft: Verschmelzung, Vertrag, Bericht und Prüfung (§§ 219 bis 220c AktG)
@@ -15,6 +16,9 @@ Die Verschmelzung von Gesellschaften mit beschränkter Haftung verweist auf dies
 
 Fassung: RIS, geltende Fassung am 24. Dezember 2026, AktG (Gesetzesnummer `10002070`): § 219 (`NOR12038721`), seit 1. Juli 1996, § 220 (`NOR40070163`), seit 1. Jänner 2007, § 220a (`NOR40109363`), § 220b (`NOR40109364`), beide seit 1. August 2009, § 220c (`NOR40130154`), seit 1. August 2011.
 Die Vorfassungen werden nicht gerechnet.
+
+Übergang (§ 262 Abs 16 AktG): Auf Hauptversammlungen, die vor dem 1. August 2009 einberufen wurden, sind §§ 220a, 220b Abs 5 und 220c in der alten Fassung anzuwenden. Die Funktionen fragen
+nur nach dem Tag; wann einberufen wurde, ist nicht Eingabe.
 
 Zitate:
 * **§ 219 AktG:**
@@ -74,12 +78,16 @@ Abfragen (24. Dezember 2026), `--gericht Justiz`, Rechtssätze: ‚AktG §219‘
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Keine Aktien (§ 220 Abs 2 Z 3):** Werden keine Aktien gewährt, sind die Gründe anzugeben; `erforderlich220` liest, dass dann Umtauschverhältnis, Zuzahlungen und Einzelheiten der Gewährung (und der Gewinnanspruch nach Z 4) wegfallen.
+* **Richtung der neun Monate (§ 220 Abs 3 Satz 3):** ‚einen höchstens neun Monate vor der Anmeldung … liegenden Stichtag‘ lässt sich vom Stichtag vorwärts (so gerechnet, `schlussbilanzFrist96`) oder
+  von der Anmeldung zurück lesen; die beiden Richtungen können an Monatsenden und freien Tagen abweichen. OGH 5Ob137/01k liest die ähnlich gebaute Frist des § 221a Abs 2 Z 3 als Rückrechnung.
+* **Schutzklausel im Bericht (§ 220a Satz 3, § 220c Satz 1):** § 118 Abs 3 ‚sinngemäß‘: gelesen, dass eine Angabe im Bericht wegbleiben darf, soweit die Auskunft verweigert werden dürfte (`angabeBericht220`, ab 20. Juli 2015).
 * **Frist an einem freien Tag:** Endet das Neunmonatsende an einem Samstag, Sonntag oder Feiertag, ist offen, ob es sich verschiebt (siehe `UmgrStG.Gesellschaftsrecht`).
 
 ## Befunde
 
 * **Verschmolzen werden kann durch Aufnahme oder durch Neugründung, ohne Abwicklung (`verschmelzung219_beispiele`).**
-* **Der Vertrag braucht sieben Punkte; fehlende werden aufgezählt (`vertragsinhalt220_beispiele`).** Was bei einem fehlenden Punkt folgt, sagt § 220 nicht.
+* **Der Vertrag braucht sieben Punkte; fehlende werden aufgezählt (`vertragsinhalt220_beispiele`).** Was bei einem fehlenden Punkt folgt, sagt § 220 nicht. Gibt es nur für einen Teil Aktien, braucht er das Umtauschverhältnis und die Gründe für den Rest.
+* **Was der Gesellschaft erheblich schadet oder strafbar wäre, darf im Bericht wegbleiben (`angabeBericht220_beispiele`).**
 * **Die Schlussbilanz darf bei der Anmeldung höchstens neun Monate alt sein (`schlussbilanz220_beispiele`).** Ein Stichtag 31. Dezember verlangt die Anmeldung bis 30. September.
 * **Der gemeinsame Verschmelzungsprüfer wird nur vom Gericht bestellt (`pruefer220b_beispiele`).**
 * **Der Aufsichtsrat der übernehmenden Gesellschaft muss nur dann nicht prüfen, wenn eine Betragsgrenze festgesetzt ist und der Buchwert sie nicht überschreitet (`aufsichtsrat220c_beispiele`).**
@@ -88,8 +96,7 @@ Abfragen (24. Dezember 2026), `--gericht Justiz`, Rechtssätze: ‚AktG §219‘
 
 ## Nicht modelliert
 
-* Der Inhalt der verwiesenen UGB-Vorschriften (§§ 268 Abs 4, 270 Abs 5, 271, 271a, 272 und 275 UGB) und der Rechnungslegung für die Schlussbilanz; § 118 Abs 3 (Geheimhaltung im Bericht) und der Verzicht nach § 232 (Paket 7b).
-* @nicht-modelliert 10002070/p220a/t1/satz3: Verweis auf § 118 Abs 3 (Schutzklausel für den Bericht, Paket 5).
+* Der Inhalt der verwiesenen UGB-Vorschriften (§§ 268 Abs 4, 270 Abs 5, 271, 271a, 272 und 275 UGB) und der Rechnungslegung für die Schlussbilanz; der Verzicht nach § 232 (Paket 7b).
 * @nicht-modelliert 10002070/p220b/abs2/satz3: Verweis auf § 270 Abs 5 UGB.
 
 Keine Rechtsauskunft. Siehe README.
@@ -156,8 +163,9 @@ inductive Inhalt220 where
   | besondereVorteile
   deriving DecidableEq, Repr
 
-/-- **§ 220 Abs 2:** Welche Punkte muss Vertrag oder Entwurf mindestens enthalten? `aktienGewaehrt`: ob Aktien der übernehmenden Gesellschaft gewährt werden (sonst die Gründe, § 224); `barzuzahlung`, `rechte`
-    (Z 6: für einzelne Aktionäre oder Inhaber von Vorzugsaktien, Schuldverschreibungen oder Genussrechten), `vorteil` (Z 7) nur, soweit es solche gibt.
+/-- **§ 220 Abs 2:** Welche Punkte muss Vertrag oder Entwurf mindestens enthalten? `aktienGewaehrt`: ob Aktien der übernehmenden Gesellschaft gewährt werden; `fuerEinenTeilKeine`: ob für einen Teil
+    keine gewährt werden (§ 224), dann zusätzlich die Gründe (ohne jede Gewährung ohne Bedeutung: nur die Gründe). `barzuzahlung`, `rechte` (Z 6: die für einzelne Aktionäre oder Inhaber von
+    Vorzugsaktien, Schuldverschreibungen oder Genussrechten gewährten Rechte oder die für sie vorgesehenen Maßnahmen), `vorteil` (Z 7) nur, soweit es solche gibt.
     * @key 10002070/p220/abs2/satz1
     * @key 10002070/p220/abs2/z1
     * @key 10002070/p220/abs2/z2
@@ -166,15 +174,16 @@ inductive Inhalt220 where
     * @key 10002070/p220/abs2/z5
     * @key 10002070/p220/abs2/z6
     * @key 10002070/p220/abs2/z7 -/
-def erforderlich220 (tag : Datum) (aktienGewaehrt barzuzahlung rechte vorteil : Bool) : Option (List Inhalt220) :=
+def erforderlich220 (tag : Datum) (aktienGewaehrt fuerEinenTeilKeine barzuzahlung rechte vorteil : Bool) : Option (List Inhalt220) :=
   giltAb ab220 tag ([.firmaUndSitz, .uebertragungsvereinbarung] ++
-    (if aktienGewaehrt then [.umtauschverhaeltnis] ++ (if barzuzahlung then [.barzuzahlungHoehe] else []) ++ [.gewaehrungsEinzelheiten, .gewinnanspruch] else [.gruendeKeineAktien]) ++
+    (if aktienGewaehrt then [.umtauschverhaeltnis] ++ (if barzuzahlung then [.barzuzahlungHoehe] else []) ++ [.gewaehrungsEinzelheiten, .gewinnanspruch] ++
+      (if fuerEinenTeilKeine then [.gruendeKeineAktien] else []) else [.gruendeKeineAktien]) ++
     [.verschmelzungsstichtag] ++ (if rechte then [.rechteEinzelner] else []) ++ (if vorteil then [.besondereVorteile] else []))
 
 /-- **§ 220 Abs 2:** Welche erforderlichen Punkte fehlen im Vertrag (`enthalten`)? Leere Liste: keiner. Die Folge eines fehlenden Punktes nennt der Absatz nicht.
     * @key 10002070/p220/abs2/satz1 -/
-def fehlend220 (tag : Datum) (aktienGewaehrt barzuzahlung rechte vorteil : Bool) (enthalten : List Inhalt220) : Option (List Inhalt220) :=
-  (erforderlich220 tag aktienGewaehrt barzuzahlung rechte vorteil).map fun l => l.filter fun i => !enthalten.contains i
+def fehlend220 (tag : Datum) (aktienGewaehrt fuerEinenTeilKeine barzuzahlung rechte vorteil : Bool) (enthalten : List Inhalt220) : Option (List Inhalt220) :=
+  (erforderlich220 tag aktienGewaehrt fuerEinenTeilKeine barzuzahlung rechte vorteil).map fun l => l.filter fun i => !enthalten.contains i
 
 /-- **§ 220 Abs 3 Satz 1:** Muss diese Gesellschaft eine Schlussbilanz auf den Verschmelzungsstichtag aufstellen? Jede übertragende ja; über die übernehmende sagt der Satz nichts.
     * @key 10002070/p220/abs3/satz1 -/
@@ -226,6 +235,13 @@ def berichtspunkte220a (tag : Datum) (barzuzahlung massnahmen besondereSchwierig
 def bericht220a (tag : Datum) (schriftlich : Bool) (ausfuehrlich rechtlichUndWirtschaftlich : Wertung) : Option Ausgang :=
   giltAb ab220a tag (notwendigeBedingung (Wertung.und (Wertung.ofBool schriftlich) (Wertung.und ausfuehrlich rechtlichUndWirtschaftlich)))
 
+/-- **§ 220a Satz 3 und § 220c Satz 1 zweiter Halbsatz:** Gehört eine Angabe in den Bericht, oder darf sie wegbleiben? § 118 Abs 3 sinngemäß: erheblicher Nachteil oder Strafbarkeit (Wertungen) erlauben das
+    Weglassen (`ausgeschlossen`), sonst `besteht`; fehlt eine Wertung `offen`. Rechnet wie `AktG.AblaufStimmrecht.auskunft118` (ab 20. Juli 2015).
+    * @key 10002070/p220a/t1/satz3
+    * @key 10002070/p220c/t1/satz1 -/
+def angabeBericht220 (tag : Datum) (erheblicherNachteil strafbar : Wertung) : Option Ausgang :=
+  AustrianLawLean.AktG.AblaufStimmrecht.auskunft118 tag .angelegenheitDerGesellschaft false .ja erheblicherNachteil strafbar none false 0
+
 /-! ## Verschmelzungsprüfer (§ 220b) -/
 
 /-- **§ 220b Abs 1:** Ist der Vertrag oder Entwurf für jede Gesellschaft zu prüfen? Ja. (Der Verzicht nach § 232 liegt in Paket 7b.)
@@ -265,13 +281,17 @@ def verhaeltnis220b (tag : Datum) (haftung : Bool) (g : Gegenueber220b) : Option
     | .aktionaer => if haftung then .besteht else .nichtGeregelt
     | .andere => .nichtGeregelt)
 
-/-- Die verwiesenen Vorschriften (§ 220b Abs 3 Satz 1). -/
-def verweis220bParagraphen : List String := ["§ 268 Abs 4 UGB", "§ 271 UGB", "§ 271a UGB", "§ 272 UGB", "§ 275 UGB"]
+/-- Eine Vorschrift des UGB, nach deren Geltung für den Prüfer gefragt wird. -/
+inductive Vorschrift220b where
+  | p268abs4 | p271 | p271a | p272 | p275
+  /-- Eine andere. -/
+  | andere
+  deriving DecidableEq, Repr
 
 /-- **§ 220b Abs 3 Satz 1:** Gilt die Vorschrift für Auswahl, Auskunftsrecht und Verantwortlichkeit sinngemäß? Die aufgezählten ja.
     * @key 10002070/p220b/abs3/satz1 -/
-def verweis220b (tag : Datum) (vorschrift : String) : Option Ausgang :=
-  giltAb ab220a tag (if verweis220bParagraphen.contains vorschrift then .besteht else .nichtGeregelt)
+def verweis220b (tag : Datum) (v : Vorschrift220b) : Option Ausgang :=
+  giltAb ab220a tag (if v = .andere then .nichtGeregelt else .besteht)
 
 /-- Angaben im Prüfungsbericht. -/
 inductive Angabe220b where
@@ -294,19 +314,26 @@ def pruefungsberichtAngaben220b (tag : Datum) (mehrereMethoden : Bool) : Option 
   giltAb ab220a tag ([.angemessenheitserklaerung, .methoden, .gruendeDerAngemessenheit] ++
     (if mehrereMethoden then [.ergebnisJeMethode, .gewichtung] else []) ++ [.bewertungsschwierigkeiten])
 
-/-- **§ 220b Abs 4 Satz 1 und 2:** Muss der Bericht schriftlich sein, und darf er gemeinsam sein? Schriftlich notwendig; gemeinsam ist zulässig.
-    * @key 10002070/p220b/abs4/satz1
-    * @key 10002070/p220b/abs4/satz2 -/
-def pruefungsberichtForm220b (tag : Datum) (schriftlich _gemeinsam : Bool) : Option Ausgang :=
+/-- **§ 220b Abs 4 Satz 1:** Genügt die Form des Prüfungsberichts? Er muss schriftlich sein.
+    * @key 10002070/p220b/abs4/satz1 -/
+def pruefungsberichtForm220b (tag : Datum) (schriftlich : Bool) : Option Ausgang :=
   giltAb ab220a tag (notwendigeBedingung (Wertung.ofBool schriftlich))
 
-/-- Wem der Prüfungsbericht vorzulegen ist. -/
-def vorlageAn220b : List String := ["Vorstände der beteiligten Gesellschaften", "Aufsichtsratsmitglieder der beteiligten Gesellschaften"]
+/-- **§ 220b Abs 4 Satz 2:** Darf der Bericht gemeinsam für die beteiligten Gesellschaften erstattet werden? Ja.
+    * @key 10002070/p220b/abs4/satz2 -/
+def gemeinsamerBericht220b (tag : Datum) : Option Ausgang := giltAb ab220a tag .besteht
+
+/-- Wem der Prüfungsbericht vorgelegt werden soll. -/
+inductive Empfaenger220b where
+  | vorstaendeDerBeteiligten
+  | aufsichtsratsmitgliederDerBeteiligten
+  | andere
+  deriving DecidableEq, Repr
 
 /-- **§ 220b Abs 4 Schlussteil:** Ist der Bericht diesem Kreis vorzulegen? Den Vorständen und den Mitgliedern der Aufsichtsräte.
     * @key 10002070/p220b/abs4/s1 -/
-def vorlage220b (tag : Datum) (empfaenger : String) : Option Ausgang :=
-  giltAb ab220a tag (folgeWenn (Wertung.ofBool (vorlageAn220b.contains empfaenger)))
+def vorlage220b (tag : Datum) (e : Empfaenger220b) : Option Ausgang :=
+  giltAb ab220a tag (folgeWenn (Wertung.ofBool (e != .andere)))
 
 /-- **§ 220b Abs 5:** Muss der Prüfer auch eine Fassung mit Bedacht auf die Geheimhaltung vorlegen (zur Einsicht der Aktionäre)? Bei einem Geheimhaltungsinteresse (§ 133 Abs 3 Satz 2 sinngemäß, Wertung).
     * @key 10002070/p220b/abs5 -/
@@ -337,12 +364,25 @@ theorem verschmelzung219_beispiele :
 /-- **§ 220 Abs 1 und 2:** Vertrag oder Entwurf; ohne Aktien Gründe statt Umtauschverhältnis; fehlende Punkte. -/
 theorem vertragsinhalt220_beispiele :
     vertragsgrundlage220 ⟨2026, 12, 24⟩ false true = some true ∧ vertragsgrundlage220 ⟨2026, 12, 24⟩ true false = some true ∧ vertragsgrundlage220 ⟨2026, 12, 24⟩ false false = some false ∧
-    erforderlich220 ⟨2026, 12, 24⟩ true true true true = some [.firmaUndSitz, .uebertragungsvereinbarung, .umtauschverhaeltnis, .barzuzahlungHoehe, .gewaehrungsEinzelheiten, .gewinnanspruch,
+    erforderlich220 ⟨2026, 12, 24⟩ true false true true true = some [.firmaUndSitz, .uebertragungsvereinbarung, .umtauschverhaeltnis, .barzuzahlungHoehe, .gewaehrungsEinzelheiten, .gewinnanspruch,
       .verschmelzungsstichtag, .rechteEinzelner, .besondereVorteile] ∧
-    erforderlich220 ⟨2026, 12, 24⟩ false true false false = some [.firmaUndSitz, .uebertragungsvereinbarung, .gruendeKeineAktien, .verschmelzungsstichtag] ∧
-    fehlend220 ⟨2026, 12, 24⟩ true false false false [.firmaUndSitz, .uebertragungsvereinbarung, .umtauschverhaeltnis, .gewaehrungsEinzelheiten, .gewinnanspruch] = some [.verschmelzungsstichtag] ∧
-    fehlend220 ⟨2026, 12, 24⟩ false false false false [.firmaUndSitz, .uebertragungsvereinbarung, .gruendeKeineAktien, .verschmelzungsstichtag] = some [] ∧
-    erforderlich220 ⟨2006, 12, 31⟩ true false false false = none := by decide
+    erforderlich220 ⟨2026, 12, 24⟩ false false true false false = some [.firmaUndSitz, .uebertragungsvereinbarung, .gruendeKeineAktien, .verschmelzungsstichtag] ∧
+    fehlend220 ⟨2026, 12, 24⟩ true false false false false [.firmaUndSitz, .uebertragungsvereinbarung, .umtauschverhaeltnis, .gewaehrungsEinzelheiten, .gewinnanspruch] = some [.verschmelzungsstichtag] ∧
+    fehlend220 ⟨2026, 12, 24⟩ false false false false false [.firmaUndSitz, .uebertragungsvereinbarung, .gruendeKeineAktien, .verschmelzungsstichtag] = some [] ∧
+    erforderlich220 ⟨2006, 12, 31⟩ true false false false false = none := by decide
+
+/-- **§ 220 Abs 2 Z 3:** Bekommt nur ein Teil Aktien, stehen Umtauschverhältnis und Gründe nebeneinander. -/
+theorem teilweiseKeine220_beispiele :
+    erforderlich220 ⟨2026, 12, 24⟩ true true false false false = some [.firmaUndSitz, .uebertragungsvereinbarung, .umtauschverhaeltnis, .gewaehrungsEinzelheiten, .gewinnanspruch,
+      .gruendeKeineAktien, .verschmelzungsstichtag] ∧
+    fehlend220 ⟨2026, 12, 24⟩ true true false false false [.firmaUndSitz, .uebertragungsvereinbarung, .umtauschverhaeltnis, .gewaehrungsEinzelheiten, .gewinnanspruch, .verschmelzungsstichtag]
+      = some [.gruendeKeineAktien] := by decide
+
+/-- **§ 220a Satz 3 und § 220c Satz 1:** Nur erheblicher Nachteil oder Strafbarkeit erlauben das Weglassen. -/
+theorem angabeBericht220_beispiele :
+    angabeBericht220 ⟨2026, 12, 24⟩ .nein .nein = some .besteht ∧ angabeBericht220 ⟨2026, 12, 24⟩ .ja .nein = some .ausgeschlossen ∧
+    angabeBericht220 ⟨2026, 12, 24⟩ .nein .ja = some .ausgeschlossen ∧ angabeBericht220 ⟨2026, 12, 24⟩ .offen .nein = some .offen ∧
+    angabeBericht220 ⟨2015, 7, 19⟩ .nein .nein = none := by decide
 
 /-- **§ 220 Abs 3:** Stichtag 31. Dezember 2025: Anmeldung am 30. September 2026 wahrt, am 1. Oktober nicht. Stichtag 28. Februar 2026: Ende Samstag 28. November, Montag 30. November offen.
     Ein schwerwiegender Mangel wahrt nicht. -/
@@ -371,11 +411,12 @@ theorem pruefer220b_beispiele :
     bestellungZulaessig220b ⟨2026, 12, 24⟩ (.gemeinsamDurchGericht true false) = some .ausgeschlossen ∧
     verhaeltnis220b ⟨2026, 12, 24⟩ false .beteiligteGesellschaft = some .besteht ∧ verhaeltnis220b ⟨2026, 12, 24⟩ false .aktionaer = some .nichtGeregelt ∧
     verhaeltnis220b ⟨2026, 12, 24⟩ true .aktionaer = some .besteht ∧ verhaeltnis220b ⟨2026, 12, 24⟩ true .andere = some .nichtGeregelt ∧
-    verweis220b ⟨2026, 12, 24⟩ "§ 275 UGB" = some .besteht ∧ verweis220b ⟨2026, 12, 24⟩ "§ 270 UGB" = some .nichtGeregelt ∧
+    verweis220b ⟨2026, 12, 24⟩ .p275 = some .besteht ∧ verweis220b ⟨2026, 12, 24⟩ .andere = some .nichtGeregelt ∧
     pruefungsberichtAngaben220b ⟨2026, 12, 24⟩ false = some [.angemessenheitserklaerung, .methoden, .gruendeDerAngemessenheit, .bewertungsschwierigkeiten] ∧
     pruefungsberichtAngaben220b ⟨2026, 12, 24⟩ true = some [.angemessenheitserklaerung, .methoden, .gruendeDerAngemessenheit, .ergebnisJeMethode, .gewichtung, .bewertungsschwierigkeiten] ∧
-    pruefungsberichtForm220b ⟨2026, 12, 24⟩ true true = some .nichtGeregelt ∧ pruefungsberichtForm220b ⟨2026, 12, 24⟩ false false = some .ausgeschlossen ∧
-    vorlage220b ⟨2026, 12, 24⟩ "Vorstände der beteiligten Gesellschaften" = some .besteht ∧ vorlage220b ⟨2026, 12, 24⟩ "Aktionäre" = some .nichtGeregelt ∧
+    pruefungsberichtForm220b ⟨2026, 12, 24⟩ true = some .nichtGeregelt ∧ pruefungsberichtForm220b ⟨2026, 12, 24⟩ false = some .ausgeschlossen ∧
+    gemeinsamerBericht220b ⟨2026, 12, 24⟩ = some .besteht ∧
+    vorlage220b ⟨2026, 12, 24⟩ .vorstaendeDerBeteiligten = some .besteht ∧ vorlage220b ⟨2026, 12, 24⟩ .andere = some .nichtGeregelt ∧
     aktionaersfassung220b ⟨2026, 12, 24⟩ .ja = some .besteht ∧ aktionaersfassung220b ⟨2026, 12, 24⟩ .nein = some .nichtGeregelt := by decide
 
 /-- **§ 220c:** Die übernehmende Gesellschaft mit Grenze 1 000 000 Cent: Buchwert an der Grenze entfällt, darüber nicht; die übertragende prüft immer. -/
@@ -391,7 +432,7 @@ theorem fassung219_grenzen :
     verschmelzbar219 ⟨1996, 7, 1⟩ true .bestehendeGesellschaft 1 = some .besteht ∧
     abwicklungAusgeschlossen219 ⟨1996, 6, 30⟩ true .bestehendeGesellschaft 1 = none ∧
     vertragsgrundlage220 ⟨2006, 12, 31⟩ true true = none ∧ vertragsgrundlage220 ⟨2007, 1, 1⟩ true true = some true ∧
-    erforderlich220 ⟨2007, 1, 1⟩ true false false false ≠ none ∧
+    erforderlich220 ⟨2007, 1, 1⟩ true false false false false ≠ none ∧
     schlussbilanzPflichtig220 ⟨2006, 12, 31⟩ true = none ∧ schlussbilanzPflichtig220 ⟨2007, 1, 1⟩ true = some .besteht ∧
     schlussbilanzRegel220 ⟨2006, 12, 31⟩ .veroeffentlichung = none ∧ schlussbilanzRegel220 ⟨2007, 1, 1⟩ .veroeffentlichung = some .ausgeschlossen ∧
     schlussbilanzFrist220 argKalender (kt 2006 1 31) (kt 2006 12 31) false = none ∧ (schlussbilanzFrist220 argKalender (kt 2006 6 30) (kt 2007 1 1) false).isSome ∧
@@ -400,18 +441,19 @@ theorem fassung219_grenzen :
     pruefung220b ⟨2009, 7, 31⟩ = none ∧ pruefung220b ⟨2009, 8, 1⟩ = some .besteht ∧
     bestellungZulaessig220b ⟨2009, 7, 31⟩ .aufsichtsratJeGesellschaft = none ∧ bestellungZulaessig220b ⟨2009, 8, 1⟩ .aufsichtsratJeGesellschaft = some .besteht ∧
     verhaeltnis220b ⟨2009, 7, 31⟩ true .aktionaer = none ∧ verhaeltnis220b ⟨2009, 8, 1⟩ true .aktionaer = some .besteht ∧
-    verweis220b ⟨2009, 7, 31⟩ "§ 275 UGB" = none ∧ verweis220b ⟨2009, 8, 1⟩ "§ 275 UGB" = some .besteht ∧
+    verweis220b ⟨2009, 7, 31⟩ .p275 = none ∧ verweis220b ⟨2009, 8, 1⟩ .p275 = some .besteht ∧
     pruefungsberichtAngaben220b ⟨2009, 7, 31⟩ true = none ∧ pruefungsberichtAngaben220b ⟨2009, 8, 1⟩ true ≠ none ∧
-    pruefungsberichtForm220b ⟨2009, 7, 31⟩ true true = none ∧ pruefungsberichtForm220b ⟨2009, 8, 1⟩ true true = some .nichtGeregelt ∧
-    vorlage220b ⟨2009, 7, 31⟩ "Aktionäre" = none ∧ vorlage220b ⟨2009, 8, 1⟩ "Aktionäre" = some .nichtGeregelt ∧
+    pruefungsberichtForm220b ⟨2009, 7, 31⟩ true = none ∧ pruefungsberichtForm220b ⟨2009, 8, 1⟩ true = some .nichtGeregelt ∧
+    gemeinsamerBericht220b ⟨2009, 7, 31⟩ = none ∧ gemeinsamerBericht220b ⟨2009, 8, 1⟩ = some .besteht ∧
+    vorlage220b ⟨2009, 7, 31⟩ .andere = none ∧ vorlage220b ⟨2009, 8, 1⟩ .andere = some .nichtGeregelt ∧
     aktionaersfassung220b ⟨2009, 7, 31⟩ .ja = none ∧ aktionaersfassung220b ⟨2009, 8, 1⟩ .ja = some .besteht ∧
     aufsichtsratPrueft220c ⟨2011, 8, 1⟩ true none 0 = some .besteht := by decide +kernel
 
 /-- **§ 220b Abs 3 und 4:** Jede genannte Vorschrift und beide Empfängerkreise. -/
 theorem verweis220b_beispiele :
-    verweis220bParagraphen.all (fun p => verweis220b ⟨2026, 12, 25⟩ p == some .besteht) = true ∧
-    verweis220b ⟨2026, 12, 25⟩ "§ 268 Abs 4 UGB" = some .besteht ∧ verweis220b ⟨2026, 12, 25⟩ "§ 271a UGB" = some .besteht ∧
-    verweis220b ⟨2026, 12, 25⟩ "§ 272 UGB" = some .besteht ∧ verweis220b ⟨2026, 12, 25⟩ "§ 271 UGB" = some .besteht ∧
-    vorlage220b ⟨2026, 12, 25⟩ "Aufsichtsratsmitglieder der beteiligten Gesellschaften" = some .besteht := by decide
+    [Vorschrift220b.p268abs4, .p271, .p271a, .p272, .p275].all (fun p => verweis220b ⟨2026, 12, 25⟩ p == some .besteht) = true ∧
+    verweis220b ⟨2026, 12, 25⟩ .p268abs4 = some .besteht ∧ verweis220b ⟨2026, 12, 25⟩ .p271a = some .besteht ∧
+    verweis220b ⟨2026, 12, 25⟩ .p272 = some .besteht ∧ verweis220b ⟨2026, 12, 25⟩ .p271 = some .besteht ∧
+    vorlage220b ⟨2026, 12, 25⟩ .aufsichtsratsmitgliederDerBeteiligten = some .besteht := by decide
 
 end AustrianLawLean.AktG.Verschmelzung219

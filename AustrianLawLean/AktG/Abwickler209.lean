@@ -1,6 +1,7 @@
 import AustrianLawLean.AktG.VorstandVertretung
 import AustrianLawLean.AktG.VorstandPflichten
 import AustrianLawLean.GmbHG.Liquidation89
+import AustrianLawLean.AktG.JahresabschlussFeststellung
 
 /-!
 # Aktiengesellschaft: die Abwickler, ihre Vertretung und ihre Bilanzen (§§ 209 bis 211 AktG)
@@ -12,6 +13,10 @@ Beginn der gelesenen Fassung ist die Antwort `none`.
 
 Fassung: RIS, geltende Fassung am 24. Dezember 2026, AktG (Gesetzesnummer `10002070`): § 209 (`NOR40109351`), seit 1. August 2009, § 210 (`NOR40109352`), seit 1. August 2009,
 § 211 (`NOR40167757`), seit 20. Juli 2015. Die Vorfassungen (§ 209 bis 31. Juli 2009, § 210 von 1. Juli 2006 bis 31. Juli 2009, § 211 vom 1. August 2009 bis 19. Juli 2015) werden nicht gerechnet.
+
+Übergang (§ 262 Abs 34 AktG, BGBl. I Nr. 22/2015): § 211 Abs 2 in der neuen Fassung gilt erstmals für Geschäftsjahre, die nach dem 31. Dezember 2015 beginnen; für ältere gilt die alte
+Fassung weiter. Sie unterscheidet sich in Satz 2 in den genannten Paragraphen des UGB; diese Frage wird für ein älteres Geschäftsjahr nicht beantwortet (`ugbVorschrift211`). Satz 1 und der
+Verweis auf die §§ 96 Abs 1 und 104 Abs 1 bis 3 lauten in der alten Fassung gleich. Für die §§ 96 und 104 gilt die gelesene Fassung ab 19. Februar 2026 (`AktG.JahresabschlussFeststellung`).
 
 Zitate:
 * **§ 209 AktG:**
@@ -64,6 +69,7 @@ Abfragen (24. Dezember 2026), `--gericht Justiz`, Rechtssätze: ‚AktG §209‘
 * **Für Erklärungen an die Gesellschaft genügt ein Abwickler (`passiv210_beispiele`).**
 * **Eine neue Prokura gibt es nicht, eine bestehende wird zur Handlungsvollmacht (`prokura210_beispiele`):** Die §§ 89 bis 95 GmbHG (`GmbHG.Liquidation89`) nennen die Prokura nicht; dieser Satz gilt nur für die AG.
 * **Das Wettbewerbsverbot des § 79 gilt für Abwickler nicht (`wettbewerb209_abwickler`),** für den Vorstand weiter.
+* **Auch in der Abwicklung muss der Aufsichtsrat in zwei Monaten prüfen und die Hauptversammlung in den ersten acht Monaten tagen (`fristen211_beispiele`).**
 * **Eine Prüfung der Abwicklungsbilanz verlangt eine Minderheit mit 5 Prozent oder 350 000 Euro anteiligem Betrag und einem wichtigen Grund (`pruefung211_beispiele`).** Sonst wird nicht geprüft.
 
 **Annahmen:** (1) Kodierung: `besteht` = Pflicht, Befugnis oder Rechtsfolge, `ausgeschlossen` = ausdrücklich ausgeschlossen oder eine notwendige Bedingung fehlt, `nichtGeregelt` = der Text sagt nichts, `offen` = eine Wertung oder Lesart fehlt. (2) Die Gesellschaft ist aufgelöst und wird abgewickelt; wann das so ist, regeln §§ 203 bis 205 (hier nicht).
@@ -76,12 +82,13 @@ Abfragen (24. Dezember 2026), `--gericht Justiz`, Rechtssätze: ‚AktG §209‘
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 209, 210, 211 AktG, OGH RS0121129, RS0049328 | `vertretung210_aufsichtsrat`, `prokura210_beispiele`, `wettbewerb209_abwickler`, `pruefung211_beispiele`
+-- Modultabelle: §§ 209, 210, 211 AktG, OGH RS0121129, RS0049328 | `vertretung210_aufsichtsrat`, `fristen211_beispiele`, `prokura210_beispiele`, `wettbewerb209_abwickler`, `pruefung211_beispiele`
 
 namespace AustrianLawLean.AktG.Abwickler209
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende argKalender)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn notwendigeBedingung)
 open AustrianLawLean.AktG.ErwerbFinanzierung (giltAb)
@@ -152,7 +159,7 @@ def wirksamVertreten210 (tag : Datum) (q : Quelle210) (abwickler handelnde : Nat
       | .aufsichtsrat (.gemeinsam _) e => if e then .offen else .ausgeschlossen)
 
 /-- **§ 210 Abs 2 Satz 3:** Hat ein Beschluss der Abwickler einen von ihnen zu diesem Geschäft oder dieser Art von Geschäften ermächtigt, bindet sein Handeln, wo die Regel sonst
-    ausschließt. Ob die Ermächtigung vorliegt, kann offen sein.
+    ausschließt oder offen ist. Ob die Ermächtigung vorliegt, kann offen sein.
     * @key 10002070/p210/abs2/satz3 -/
 def wirksamMitErmaechtigung210 (tag : Datum) (q : Quelle210) (abwickler handelnde : Nat) (berechtigterDabei : Bool) (ermaechtigt : Wertung) : Option Ausgang :=
   match wirksamVertreten210 tag q abwickler handelnde berechtigterDabei with
@@ -163,6 +170,7 @@ def wirksamMitErmaechtigung210 (tag : Datum) (q : Quelle210) (abwickler handelnd
         | .nein => .ausgeschlossen
         | .offen => .offen)
     else some .ausgeschlossen
+  | some .offen => if 0 < handelnde && ermaechtigt = .ja then some .besteht else some .offen
   | x => x
 
 /-- **§ 210 Abs 2 Satz 4:** Für eine Erklärung gegenüber der Gesellschaft genügt die Abgabe an einen Abwickler; bei anderen Empfängern sagt der Satz nichts.
@@ -251,13 +259,31 @@ inductive Gegenstand211 where
 def beschlussGegenstand211 (tag : Datum) (g : Gegenstand211) : Option Ausgang :=
   giltAb ab211 tag (if g = .anderer then .nichtGeregelt else .besteht)
 
+/-- Erster Geschäftsjahresbeginn, für den die neue Fassung des § 211 Abs 2 gilt (§ 262 Abs 34 AktG). -/
+def ab211Geschaeftsjahr : Datum := ⟨2016, 1, 1⟩
+
 /-- **§ 211 Abs 2 Satz 2, Abs 3 Satz 1, Abs 4 und 5:** Gilt die Vorschrift des UGB? Wie `GmbHG.Liquidation89.ugbVorschrift91`, das dieselben Sätze für die GmbH sinngemäß rechnet.
+    `gjBeginn` ist der Beginn des betroffenen Geschäftsjahrs: Die Vorschriften für den Jahresabschluss aus Abs 2 Satz 2 werden für vor 2016 begonnene Geschäftsjahre nicht
+    beantwortet (§ 262 Abs 34: alte Fassung).
     * @key 10002070/p211/abs2/satz2
     * @key 10002070/p211/abs3/satz1
     * @key 10002070/p211/abs4
     * @key 10002070/p211/abs5 -/
-def ugbVorschrift211 (tag : Datum) (u : Unterlage91) (v : VorschriftUgb91) (pruefungAngeordnet : Bool) : Option Ausgang :=
-  giltAb ab211 tag (ugbVorschrift91 u v pruefungAngeordnet)
+def ugbVorschrift211 (tag gjBeginn : Datum) (u : Unterlage91) (v : VorschriftUgb91) (pruefungAngeordnet : Bool) : Option Ausgang :=
+  if v = .jahresabschlussVorschriften && Datum.lt gjBeginn ab211Geschaeftsjahr then none
+  else giltAb ab211 tag (ugbVorschrift91 u v pruefungAngeordnet)
+
+/-- **§ 211 Abs 2 Satz 2 mit § 96 Abs 1:** Bis wann prüft der Aufsichtsrat Jahresabschluss und Lagebericht der Abwicklung und berichtet? Sinngemäß zwei Monate nach der Vorlage
+    (`AktG.JahresabschlussFeststellung.pruefungsfristEnde96`, ab 19. Februar 2026).
+    * @key 10002070/p211/abs2/satz2 -/
+def pruefungsfristEnde211 (k : Fristkalender) (vorlage : Datum) : Option Ende :=
+  AustrianLawLean.AktG.JahresabschlussFeststellung.pruefungsfristEnde96 k vorlage
+
+/-- **§ 211 Abs 2 Satz 2 mit § 104 Abs 1:** Ist die Hauptversammlung in den ersten acht Monaten des Geschäftsjahrs der Abwicklung? Gerechnet wie bei der werbenden Gesellschaft
+    (`AktG.JahresabschlussFeststellung.hauptversammlungRechtzeitig104`, ab 19. Februar 2026). Die Tagesordnung (§ 104 Abs 2) und die Feststellung (§ 104 Abs 3) rechnet das Modul nicht.
+    * @key 10002070/p211/abs2/satz2 -/
+def hauptversammlungRechtzeitig211 (k : Fristkalender) (beginnGeschaeftsjahr versammlung : Datum) : Option Wertung :=
+  AustrianLawLean.AktG.JahresabschlussFeststellung.hauptversammlungRechtzeitig104 k beginnGeschaeftsjahr versammlung
 
 /-- **§ 211 Abs 3 Satz 2:** Hat das Gericht eine Prüfung des Jahresabschlusses anzuordnen? Antragsteller mit 5 Prozent des Grundkapitals oder dem anteiligen Betrag von
     350 000 Euro (Beträge in Cent) und ein wichtiger Grund (Wertung), gerechnet wie `GmbHG.Liquidation89.pruefung91`. Ohne Antrag oder unter der Schwelle sagt der Satz nichts.
@@ -290,6 +316,10 @@ theorem vertretung210_aufsichtsrat :
 
 /-- **§ 210 Abs 2 Satz 3:** Die Ermächtigung durch Beschluss der Abwickler heilt den Ausschluss für den Handelnden. -/
 theorem ermaechtigung210_beispiele :
+    wirksamMitErmaechtigung210 ⟨2026, 12, 24⟩ (.aufsichtsrat (.gemeinsam 2) true) 3 0 true .ja ≠ some .besteht ∧
+    wirksamMitErmaechtigung210 ⟨2026, 12, 24⟩ (.aufsichtsrat (.gemeinsam 2) true) 3 1 true .ja = some .besteht ∧
+    wirksamMitErmaechtigung210 ⟨2026, 12, 24⟩ (.aufsichtsrat (.gemeinsam 2) true) 3 1 true .nein = some .offen ∧
+    wirksamMitErmaechtigung210 ⟨2026, 12, 24⟩ (.aufsichtsrat (.gemeinsam 2) true) 3 1 true .offen = some .offen ∧
     wirksamMitErmaechtigung210 ⟨2026, 12, 24⟩ .gesetz 3 1 false .ja = some .besteht ∧
     wirksamMitErmaechtigung210 ⟨2026, 12, 24⟩ .gesetz 3 1 false .nein = some .ausgeschlossen ∧
     wirksamMitErmaechtigung210 ⟨2026, 12, 24⟩ .gesetz 3 1 false .offen = some .offen ∧
@@ -326,9 +356,21 @@ theorem aufstellung211_beispiele :
     aufstellung211 ⟨2015, 7, 19⟩ .jahresabschluss .ja = none ∧ aufstellung211 ⟨2015, 7, 20⟩ .jahresabschluss .ja = some .besteht ∧
     beschlussGegenstand211 ⟨2026, 12, 24⟩ .entlastungDerAbwickler = some .besteht ∧ beschlussGegenstand211 ⟨2026, 12, 24⟩ .anderer = some .nichtGeregelt ∧
     ersterSchluss211 ⟨2026, 12, 24⟩ (kt 2026 3 1) none = some ⟨2027, 2, 28⟩ ∧ ersterSchluss211 ⟨2026, 12, 24⟩ (kt 2026 3 1) (some (kt 2026 12 31)) = some ⟨2026, 12, 31⟩ ∧
-    ugbVorschrift211 ⟨2026, 12, 24⟩ .eroeffnungsbilanz .wertansaetze false = some .ausgeschlossen ∧
-    ugbVorschrift211 ⟨2026, 12, 24⟩ .jahresabschluss .buecher false = some .besteht ∧
-    ugbVorschrift211 ⟨2026, 12, 24⟩ .lagebericht .jahresabschlussVorschriften false = some .besteht := by decide +kernel
+    ugbVorschrift211 ⟨2026, 12, 24⟩ ⟨2026, 1, 1⟩ .eroeffnungsbilanz .wertansaetze false = some .ausgeschlossen ∧
+    ugbVorschrift211 ⟨2026, 12, 24⟩ ⟨2026, 1, 1⟩ .jahresabschluss .buecher false = some .besteht ∧
+    ugbVorschrift211 ⟨2026, 12, 24⟩ ⟨2026, 1, 1⟩ .lagebericht .jahresabschlussVorschriften false = some .besteht := by decide +kernel
+
+/-- **§ 211 Abs 2 Satz 2:** Für ein 2015 begonnenes Geschäftsjahr keine Antwort zu den Vorschriften für den Jahresabschluss; die §§ 96 und 104 wirken in der Abwicklung mit
+    zwei Monaten Prüfung und acht Monaten für die Hauptversammlung. -/
+theorem fristen211_beispiele :
+    ugbVorschrift211 ⟨2026, 12, 24⟩ ⟨2015, 12, 31⟩ .jahresabschluss .jahresabschlussVorschriften false = none ∧
+    ugbVorschrift211 ⟨2026, 12, 24⟩ ⟨2016, 1, 1⟩ .jahresabschluss .jahresabschlussVorschriften false = some .besteht ∧
+    ugbVorschrift211 ⟨2026, 12, 24⟩ ⟨2015, 1, 1⟩ .jahresabschluss .buecher false = some .besteht ∧
+    pruefungsfristEnde211 argKalender ⟨2026, 3, 10⟩ = AustrianLawLean.AktG.JahresabschlussFeststellung.pruefungsfristEnde96 argKalender ⟨2026, 3, 10⟩ ∧
+    (pruefungsfristEnde211 argKalender ⟨2026, 3, 10⟩).map (·.rechtzeitig (Datum.toTag ⟨2026, 5, 11⟩)) = some .ja ∧
+    (pruefungsfristEnde211 argKalender ⟨2026, 3, 10⟩).map (·.rechtzeitig (Datum.toTag ⟨2026, 5, 12⟩)) = some .nein ∧
+    hauptversammlungRechtzeitig211 argKalender ⟨2026, 3, 1⟩ ⟨2026, 10, 15⟩ = some .ja ∧
+    hauptversammlungRechtzeitig211 argKalender ⟨2026, 3, 1⟩ ⟨2026, 12, 15⟩ = some .nein := by decide +kernel
 
 /-- **§ 211 Abs 3 Satz 2:** Genau 5 Prozent reichen (50 000 von 1 000 000 Euro), ein Cent weniger nicht; genau 350 000 Euro reichen auch bei großem Grundkapital; ohne wichtigen Grund oder Antrag nichts. -/
 theorem pruefung211_beispiele :
@@ -355,8 +397,8 @@ theorem fassung209_grenzen :
     (ersterSchluss211 ⟨2015, 7, 19⟩ (kt 2015 1 1) none).isNone ∧ (ersterSchluss211 ⟨2015, 7, 20⟩ (kt 2015 1 1) none).isSome ∧
     beschlussGegenstand211 ⟨2015, 7, 19⟩ .jahresabschluss = none ∧ beschlussGegenstand211 ⟨2015, 7, 20⟩ .jahresabschluss = some .besteht ∧
     beschlussGegenstand211 ⟨2015, 7, 20⟩ .anderer = some .nichtGeregelt ∧
-    ugbVorschrift211 ⟨2015, 7, 19⟩ .jahresabschluss .pruefung true = none ∧ ugbVorschrift211 ⟨2015, 7, 20⟩ .jahresabschluss .pruefung true = some .besteht ∧
-    ugbVorschrift211 ⟨2015, 7, 20⟩ .jahresabschluss .pruefung false = some .ausgeschlossen ∧
+    ugbVorschrift211 ⟨2015, 7, 19⟩ ⟨2026, 1, 1⟩ .jahresabschluss .pruefung true = none ∧ ugbVorschrift211 ⟨2015, 7, 20⟩ ⟨2026, 1, 1⟩ .jahresabschluss .pruefung true = some .besteht ∧
+    ugbVorschrift211 ⟨2015, 7, 20⟩ ⟨2026, 1, 1⟩ .jahresabschluss .pruefung false = some .ausgeschlossen ∧
     pruefung211 ⟨2015, 7, 19⟩ true 1 10 .ja = none ∧ pruefung211 ⟨2015, 7, 20⟩ true 1 10 .ja = some .besteht := by decide +kernel
 
 /-- **§ 210 Abs 1 und 2:** Wer allein handelt, braucht die Einzelbefugnis; eine Quote ab eins; die Ermächtigung ersetzt, was die Regel schon gibt, nicht. -/
