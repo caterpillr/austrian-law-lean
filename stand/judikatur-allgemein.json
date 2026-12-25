@@ -1911,6 +1911,30 @@
       "dateien": [
         "AustrianLawLean/FLAG/Schulfahrtbeihilfe.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchBeihG 1983 §14",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchBG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchBeihG 1983 §21",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/SchBG/Rueckzahlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchBeihG 1983 §18",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/SchBG/Aenderung.lean"
+      ]
     }
   ]
 }

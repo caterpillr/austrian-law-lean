@@ -89,9 +89,13 @@
       "dateien": [
         "AustrianLawLean/Faelle/Behandlung.lean",
         "AustrianLawLean/Fragen/Patientenrechte.lean",
-        "AustrianLawLean/GuKG/Kompetenz.lean"
+        "AustrianLawLean/GuKG/Kompetenz.lean",
+        "AustrianLawLean/GewO/Personenbetreuung159.lean"
       ],
-      "notiz": "Medizinische Diagnostik und Therapie nach ärztlicher Anordnung, Delegierbarkeit"
+      "notiz": "Medizinische Diagnostik und Therapie nach ärztlicher Anordnung, Delegierbarkeit",
+      "historisch": [
+        "NOR40155711"
+      ]
     },
     {
       "kurz": "GuKG",
@@ -162,6 +166,19 @@
         "AustrianLawLean/GuKG/Pflichten.lean"
       ],
       "notiz": "Pflegeassistenz: Ausbildung in Stunden und Jahren"
+    },
+    {
+      "kurz": "GuKG",
+      "gesetzesnummer": "10011026",
+      "art": "§",
+      "nummer": "3b",
+      "dokumentnummer": "NOR40254186",
+      "hash": "sha256:fa677d2dfea7bb88d212c54c93e72163f607da31935a24e8efe7ee3b3ae210e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Personenbetreuung159.lean"
+      ]
     }
   ],
   "judikatur": [
