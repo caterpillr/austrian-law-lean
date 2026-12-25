@@ -29,7 +29,8 @@ Keine Rechtsauskunft. Siehe README.
 
 Das Gesetz gilt seit 1. Jänner 2025 (§ 49 Abs 1); §§ 3, 11 und 12 wurden seither nicht geändert. Für früher beantragte oder
 zugesicherte Förderungen gilt nach § 50 Abs 1 weiter das S.WFG 2015, die förderbare Wohnnutzfläche aber nach §§ 11 und 12 dieses
-Gesetzes (`SbgWFG.Vertrag.gilt2025`). Die Funktionen mit `stichtag` (Tag des Ansuchens) geben davor `none`.
+Gesetzes (`SbgWFG.Vertrag.gilt2025`). Nur `wohnraeume` fragt nach einem Tag (dem der Vergabe) und gibt vor 2025 `none`; die
+Begriffe des § 3 rechnen mit dem Tag, der eingegeben wird.
 
 ## Rechtsprechung
 
@@ -45,7 +46,7 @@ Rückzahlung‘, ‚… Rückzahlung Zuschuss Übertragung nahestehende Person�
 * **Bei Alleinerziehern mit mehreren Kindern sagt § 11 Abs 2 Z 2 nicht, ob weitere Kinder die 80 m² erhöhen**
   (`alleinerzieher_kinder_offen`): Die Z 1 nennt Kinder und sonstige Personen getrennt, die Z 2 nur die „weitere sonstige nahestehende
   Person“. Das Modell gibt deshalb eine Spanne.
-* **Pflegegeld oder Behinderung erhöhen um höchstens 10 m², ein Gutachten kann mehr tragen** (`erhoehung_ohne_gutachten`,
+* **Pflegegeld oder Behinderung erhöhen um höchstens 10 m², ein Gutachten kann mehr tragen** (`erhoehung_je_nachweis`,
   `deckel_150`): immer bis höchstens 150 m².
 
 ## Nicht modelliert
@@ -56,6 +57,7 @@ Rückzahlung‘, ‚… Rückzahlung Zuschuss Übertragung nahestehende Person�
 
 ## Lesarten
 
+* **Lesart: Wer am 29. Februar geboren ist, vollendet ein Lebensjahr im Nichtschaltjahr mit dem 27. Februar** (`Datum.plusJahre`).
 * **Lesart: Bei § 12 gilt für einen Haushalt, der in mehrere Zeilen fällt, die höchste Zahl der Wohnräume.** Die Tabelle nennt
   keine Rangfolge.
 * **Lesart: Im Randmonat zählt der Tag nach dem Datum.** Drei Monate nach dem Beginn (`Datum.plusMonate`) sind noch nicht ‚mehr als
@@ -111,17 +113,24 @@ def flaecheWachsendeFamilie (kinder sonstige : Nat) : Nat :=
 def flaecheAlleinerzieher (kinder sonstige : Nat) : Nat × Nat :=
   (min 150 (80 + 10 * sonstige), min 150 (80 + 10 * sonstige + 10 * (kinder - 1)))
 
-/-- § 11 Abs 3: Höchstmaß der Erhöhung auf Ansuchen. `pflegestufe` ist 0, wenn kein Pflegegeld bezogen wird; `gutachtenFlaeche`
-    ist die durch Gutachten (Z 2) nachgewiesene zusätzliche Fläche. Ohne Z 1 oder Z 2 gibt es keine Erhöhung. Die Erhöhung ist eine
-    Befugnis („kann“). -/
-def erhoehungMax (pflegestufe : Nat) (gutachtenFlaeche : Option Nat) : Nat :=
-  match gutachtenFlaeche with
-  | some f => f
-  | none => if 3 ≤ pflegestufe then 10 else 0
+/-- § 11 Abs 3 Z 2: das Gutachten eines Amts- oder Facharztes, das die Notwendigkeit der größeren Fläche bestätigt. -/
+inductive Gutachten where
+  | keines
+  | ohneFlaeche
+  | mitFlaeche (m2 : Nat)
+  deriving DecidableEq, Repr
+
+/-- § 11 Abs 3: Höchstmaß der Erhöhung auf Ansuchen. `pflegestufe` ist 0, wenn kein Pflegegeld bezogen wird. Die durch Gutachten
+    ausgewiesene Fläche begrenzt, „ansonsten“ 10 m²; liegt zugleich Z 1 vor, gilt der höhere Wert (Lesart). Ohne Z 1 und Z 2 gibt
+    es keine Erhöhung. Die Erhöhung ist eine Befugnis („kann“). -/
+def erhoehungMax (pflegestufe : Nat) : Gutachten → Nat
+  | .keines => if 3 ≤ pflegestufe then 10 else 0
+  | .ohneFlaeche => 10
+  | .mitFlaeche f => if 3 ≤ pflegestufe then max 10 f else f
 
 /-- § 11 Abs 3 und 4: Höchstfläche nach Erhöhung; die Obergrenze 150 m² gilt für die Abs 1 bis 3 zusammen. -/
-def flaecheMitErhoehung (grundflaeche pflegestufe : Nat) (gutachtenFlaeche : Option Nat) : Nat :=
-  min 150 (grundflaeche + erhoehungMax pflegestufe gutachtenFlaeche)
+def flaecheMitErhoehung (grundflaeche pflegestufe : Nat) (gutachten : Gutachten) : Nat :=
+  min 150 (grundflaeche + erhoehungMax pflegestufe gutachten)
 
 /-- Der Haushalt für die Wohnraumzahl nach § 12. -/
 structure Haushalt where
@@ -159,11 +168,17 @@ def raeumeBesonders (h : Haushalt) : Nat :=
         else if decide (2 ≤ h.kinder) || decide (1 ≤ h.kinder) && decide (1 ≤ h.weitere) then 4 else 0
       else 0))
 
-/-- § 12: Förderbare Wohnraumzahl beim Zugang zu einer Mietwohnung mit mehr als 70 m². Bei höchstens 70 m² gilt die
-    Bemessung nach Wohnräumen nicht (`none`). Vor dem 1. Jänner 2025 `none`. -/
-def wohnraeume (stichtag : Datum) (nutzflaecheM2 : Nat) (h : Haushalt) : Option Nat :=
-  if !gilt stichtag || nutzflaecheM2 ≤ 70 then none
-  else some (max (raeumeNachGroesse h.personen) (raeumeBesonders h))
+/-- § 12: Die Spanne der förderbaren Wohnräume beim Zugang zu einer Mietwohnung mit mehr als 70 m² (bei höchstens 70 m²
+    `none`). Bei Alleinerziehern, deren Haushalt größer ist als die Zeile mit fünf Räumen, ist offen, ob „für jede weitere Person 1
+    Wohnraum mehr“ auch ab dieser Zeile zählt: unteres Ende ohne, oberes mit (Lesart). `vergabe` ist der Tag der Vergabe: §§ 11 und
+    12 gelten nach § 50 Abs 1 Z 1 auch für Altförderungen; vor dem 1. Jänner 2025 `none`. -/
+def wohnraeume (vergabe : Datum) (nutzflaecheM2 : Nat) (h : Haushalt) : Option (Nat × Nat) :=
+  if !gilt vergabe || nutzflaecheM2 ≤ 70 then none
+  else
+    let unten := max (raeumeNachGroesse h.personen) (raeumeBesonders h)
+    let oben := if h.alleinerziehend && (decide (3 ≤ h.kinder) || decide (2 ≤ h.kinder) && decide (1 ≤ h.weitere))
+      then max unten (5 + (h.kinder + h.weitere - 3)) else unten
+    some (unten, oben)
 
 /-! ## Sätze und Beispiele -/
 
@@ -205,36 +220,39 @@ theorem alleinerzieher_kinder_offen :
     flaecheAlleinerzieher 1 0 = (80, 80) ∧ flaecheAlleinerzieher 2 0 = (80, 90) ∧ flaecheAlleinerzieher 1 1 = (90, 90) := by
   decide
 
-/-- § 11 Abs 3 ohne Gutachten: ab Pflegegeldstufe 3 höchstens 10 m², darunter nichts; mit Gutachten die nachgewiesene Fläche. -/
-theorem erhoehung_ohne_gutachten :
-    erhoehungMax 2 none = 0 ∧ erhoehungMax 3 none = 10 ∧ erhoehungMax 7 none = 10 ∧ erhoehungMax 0 (some 14) = 14 := by decide
+/-- § 11 Abs 3: ab Pflegegeldstufe 3 höchstens 10 m², darunter ohne Gutachten nichts; ein Gutachten ohne Flächenangabe trägt 10 m²,
+    eines mit Flächenangabe diese Fläche. -/
+theorem erhoehung_je_nachweis :
+    erhoehungMax 2 .keines = 0 ∧ erhoehungMax 3 .keines = 10 ∧ erhoehungMax 0 .ohneFlaeche = 10 ∧
+    erhoehungMax 0 (.mitFlaeche 14) = 14 ∧ erhoehungMax 0 (.mitFlaeche 7) = 7 ∧ erhoehungMax 3 (.mitFlaeche 7) = 10 := by decide
 
 /-- § 11 Abs 4: Die Fläche nach Erhöhung ist nie größer als 150 m², für jede Grundfläche, Stufe und jedes Gutachten. -/
-theorem deckel_150 (g s : Nat) (o : Option Nat) : flaecheMitErhoehung g s o ≤ 150 :=
+theorem deckel_150 (g s : Nat) (o : Gutachten) : flaecheMitErhoehung g s o ≤ 150 :=
   Nat.min_le_left 150 _
 
-example : flaecheMitErhoehung 145 3 none = 150 := by decide
-example : flaecheMitErhoehung 90 3 none = 100 := by decide
+example : flaecheMitErhoehung 145 3 .keines = 150 := by decide
+example : flaecheMitErhoehung 90 3 .keines = 100 := by decide
 
 /-- § 12: Die Tabelle beginnt erst über 70 m²: bei 70 m² `none`, bei 71 m² gilt sie. -/
 theorem raeume_ab_71 (h : Haushalt) : wohnraeume ⟨2026, 1, 1⟩ 70 h = none := by
   simp [wohnraeume]
 
-/-- § 12 an Haushalten: eine Person 2, eine Person mit Pflegegeld 3, zwei Personen 3, vier Personen 4, fünf 5, sieben 7,
-    wachsende Familie ohne Kind 4, Alleinerzieherin mit zwei Kindern 4, mit drei Kindern 5; vor 2025 `none`. -/
+/-- § 12 an Haushalten: eine Person 2, mit Pflegegeld 3, zwei 3, vier 4, fünf 5, sieben 7, wachsende Familie ohne Kind 4,
+    Alleinerzieherin mit zwei Kindern 4, mit drei 5, mit vier Kindern offen 5 oder 6; Vergabe vor 2025 `none`. -/
 theorem raeume_beispiele :
-    wohnraeume ⟨2026, 1, 1⟩ 71 ⟨1, false, false, false, false, 0, 0⟩ = some 2 ∧
-    wohnraeume ⟨2026, 1, 1⟩ 71 ⟨1, true, false, false, false, 0, 0⟩ = some 3 ∧
-    wohnraeume ⟨2026, 1, 1⟩ 71 ⟨2, false, false, false, false, 0, 1⟩ = some 3 ∧
-    wohnraeume ⟨2026, 1, 1⟩ 71 ⟨4, false, false, false, false, 2, 1⟩ = some 4 ∧
-    wohnraeume ⟨2026, 1, 1⟩ 71 ⟨5, false, false, false, false, 3, 1⟩ = some 5 ∧
-    wohnraeume ⟨2026, 1, 1⟩ 71 ⟨7, false, false, false, false, 5, 1⟩ = some 7 ∧
-    wohnraeume ⟨2026, 1, 1⟩ 71 ⟨2, false, false, true, false, 0, 1⟩ = some 4 ∧
-    wohnraeume ⟨2026, 1, 1⟩ 71 ⟨3, false, false, false, true, 2, 0⟩ = some 4 ∧
-    wohnraeume ⟨2026, 1, 1⟩ 71 ⟨4, false, false, false, true, 3, 0⟩ = some 5 ∧
-    wohnraeume ⟨2026, 1, 1⟩ 71 ⟨4, false, false, false, true, 2, 1⟩ = some 5 ∧
-    wohnraeume ⟨2026, 1, 1⟩ 71 ⟨3, false, false, false, true, 1, 1⟩ = some 4 ∧
-    wohnraeume ⟨2026, 1, 1⟩ 71 ⟨2, false, true, false, false, 0, 1⟩ = some 3 ∧
+    wohnraeume ⟨2026, 1, 1⟩ 71 ⟨1, false, false, false, false, 0, 0⟩ = some (2, 2) ∧
+    wohnraeume ⟨2026, 1, 1⟩ 71 ⟨1, true, false, false, false, 0, 0⟩ = some (3, 3) ∧
+    wohnraeume ⟨2026, 1, 1⟩ 71 ⟨2, false, false, false, false, 0, 1⟩ = some (3, 3) ∧
+    wohnraeume ⟨2026, 1, 1⟩ 71 ⟨4, false, false, false, false, 2, 1⟩ = some (4, 4) ∧
+    wohnraeume ⟨2026, 1, 1⟩ 71 ⟨5, false, false, false, false, 3, 1⟩ = some (5, 5) ∧
+    wohnraeume ⟨2026, 1, 1⟩ 71 ⟨7, false, false, false, false, 5, 1⟩ = some (7, 7) ∧
+    wohnraeume ⟨2026, 1, 1⟩ 71 ⟨2, false, false, true, false, 0, 1⟩ = some (4, 4) ∧
+    wohnraeume ⟨2026, 1, 1⟩ 71 ⟨3, false, false, false, true, 2, 0⟩ = some (4, 4) ∧
+    wohnraeume ⟨2026, 1, 1⟩ 71 ⟨4, false, false, false, true, 3, 0⟩ = some (5, 5) ∧
+    wohnraeume ⟨2026, 1, 1⟩ 71 ⟨4, false, false, false, true, 2, 1⟩ = some (5, 5) ∧
+    wohnraeume ⟨2026, 1, 1⟩ 71 ⟨5, false, false, false, true, 4, 0⟩ = some (5, 6) ∧
+    wohnraeume ⟨2026, 1, 1⟩ 71 ⟨3, false, false, false, true, 1, 1⟩ = some (4, 4) ∧
+    wohnraeume ⟨2026, 1, 1⟩ 71 ⟨2, false, true, false, false, 0, 1⟩ = some (3, 3) ∧
     wohnraeume ⟨2024, 12, 31⟩ 71 ⟨1, false, false, false, false, 0, 0⟩ = none := by decide
 
 end AustrianLawLean.SbgWFG.Personen
