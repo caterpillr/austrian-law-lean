@@ -18,7 +18,7 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 11 und 20 (Justiz
 * **OGH RS0117218:** »Die Stiftungserklärung kann kein anderes Organ wirksam mit seiner Bestellung betrauen.« Vorschläge sind möglich, binden das Gericht aber nicht.
 * **OGH 6 Ob 239/08b:** Der Stiftungsprüfer prüft auch den Konzernabschluss. Gehören Aktiengesellschaften zum Konzern, muss er Wirtschaftsprüfer sein.
 * **OGH RS0130073:** Eine Höchstdauer gibt es nicht.
-* **OGH RS0130075:** Wem die Bescheinigung nach § 15 A-QSG fehlt, der kann nicht bestellt werden. An die Stelle des A-QSG ist 2016 das APAG getreten; die Bescheinigung ist hier eine Eingabe.
+* **OGH RS0130075:** Wem die Bescheinigung nach § 15 A-QSG fehlt, der kann nicht bestellt werden. An die Stelle des A-QSG ist 2016 das APAG getreten. Ob der Satz dafür ebenso gilt, ist nicht entschieden; die Bescheinigung ist hier eine Wertung.
 
 **Materialien** (Auslegungshilfe): ErläutRV 1132 BlgNR XVIII. GP zu §§ 11 und 20.
 
@@ -30,6 +30,7 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 11 und 20 (Justiz
 ## Auslegung
 
 * **§ 20 Abs 2** nennt die Berufe mit ihren Namen von 1993. Wirtschaftsprüfer und ihre Gesellschaften sind hier auch dann erfasst, wenn sie nicht zugleich Steuerberater sind; so versteht es auch 6 Ob 239/08b.
+* **§ 20 Abs 2, Bescheinigung:** Das Gesetz nennt sie nicht. Hat jemand heute keine Bescheinigung nach dem APAG, ist `offen` einzugeben: RS0130075 betrifft nur das frühere A-QSG.
 * **§ 20 Abs 3:** Ob die Privatstiftung auf ein Unternehmen „maßgeblichen Einfluß“ hat, ist eine Wertung.
 * **§ 20 Abs 4** verweist noch auf das HGB. Gemeint ist § 270 Abs 5 UGB. Er spricht nur vom gerichtlich bestellten Prüfer. Was für einen Prüfer gilt, den der Aufsichtsrat bestellt, sagt er nicht (`none`).
 
@@ -131,8 +132,8 @@ def Stellung.sperrt (s : Stellung) (endete : Option KalenderTag) (bestellung : K
 /-- Jemand, der Prüfer werden soll. -/
 structure Kandidat where
   beruf : Beruf
-  /-- Hat er die nötige Bescheinigung über die Qualitätssicherung? -/
-  bescheinigung : Bool
+  /-- Erfüllt er, was die Regeln der Qualitätssicherung für die Bestellung verlangen? Ob dafür nach dem APAG eine Bescheinigung nötig ist, ist offen. -/
+  bescheinigung : Wertung
   /-- Heutige und frühere Stellungen mit ihrem letzten Tag. -/
   stellungen : List (Stellung × Option KalenderTag)
   /-- Übt er seinen Beruf zusammen mit einer ausgeschlossenen Person aus? -/
@@ -148,16 +149,17 @@ def Kandidat.ausgeschlossen (k : Kandidat) (bestellung : KalenderTag) : Wertung 
   oder (ofBool (k.berufMitAusgeschlossenem || k.naeheZuAusgeschlossenem.schliesstAus .begunstigter bestellung))
     (k.stellungen.foldl (fun w s => oder w (s.1.sperrt s.2 bestellung)) .nein)
 
-/-- **§ 20 Abs 2 und 3, § 11 Abs 2 Satz 2:** Kann er bestellt werden?
+/-- **§ 20 Abs 2 und 3, § 11 Abs 2 Satz 2:** Kann er bestellt werden? Vor dem 1. September 1993 `none`.
     * @key p20/abs2
     * @key p20/abs3 -/
-def Kandidat.bestellbar (k : Kandidat) (konzernMitAktiengesellschaft : Bool) (bestellung : KalenderTag) : Wertung :=
-  und (ofBool (k.beruf.passt konzernMitAktiengesellschaft && k.bescheinigung)) (nicht (k.ausgeschlossen bestellung))
+def Kandidat.bestellbar (k : Kandidat) (konzernMitAktiengesellschaft : Bool) (bestellung : KalenderTag) : Option Wertung :=
+  if Datum.lt bestellung.1 ⟨1993, 9, 1⟩ then none
+  else some (und (und (ofBool (k.beruf.passt konzernMitAktiengesellschaft)) k.bescheinigung) (nicht (k.ausgeschlossen bestellung)))
 
 /-! ## Sätze und Beispiele -/
 
 /-- Eine unabhängige Wirtschaftsprüferin. -/
-def unabhaengig : Kandidat := ⟨.wirtschaftspruefer, true, [], false, .keine⟩
+def unabhaengig : Kandidat := ⟨.wirtschaftspruefer, .ja, [], false, .keine⟩
 
 /-- **§ 20 Abs 1 und 4, § 11 Abs 2:** Den Stiftungsprüfer bestellt der Aufsichtsrat, wenn es einen gibt; den Gründungsprüfer immer das Gericht. -/
 theorem psg_pruefer_bestellung :
@@ -165,33 +167,36 @@ theorem psg_pruefer_bestellung :
     (∀ a, Amt.gruendungspruefer.besteller a = .gericht) ∧ verguetungsanspruch false = some true ∧ verguetungsanspruch true = none := by
   decide
 
-/-- **§ 20 Abs 2:** Wer nur Steuerberaterin ist, kann nicht prüfen. Ein Buchprüfer kann es, außer im Konzern steckt eine Aktiengesellschaft. -/
+/-- **§ 20 Abs 2:** Wer nur Steuerberaterin ist, kann nicht prüfen. Ein Buchprüfer kann es, außer im Konzern steckt eine Aktiengesellschaft. Ist
+    unklar, ob eine Bescheinigung nötig ist, ist auch das Ergebnis offen. -/
 theorem psg_pruefer_beruf :
-    unabhaengig.bestellbar true (kt 2026 3 2) = .ja ∧ { unabhaengig with beruf := .andere }.bestellbar false (kt 2026 3 2) = .nein ∧
-    { unabhaengig with beruf := .buchpruefer }.bestellbar false (kt 2026 3 2) = .ja ∧ { unabhaengig with beruf := .buchpruefer }.bestellbar true (kt 2026 3 2) = .nein ∧
-    { unabhaengig with beruf := .buchpruefungsgesellschaft }.bestellbar true (kt 2026 3 2) = .nein ∧
-    { unabhaengig with beruf := .wirtschaftspruefungsgesellschaft }.bestellbar true (kt 2026 3 2) = .ja ∧
-    { unabhaengig with bescheinigung := false }.bestellbar false (kt 2026 3 2) = .nein := by
+    unabhaengig.bestellbar true (kt 2026 3 2) = some .ja ∧ { unabhaengig with beruf := .andere }.bestellbar false (kt 2026 3 2) = some .nein ∧
+    { unabhaengig with beruf := .buchpruefer }.bestellbar false (kt 2026 3 2) = some .ja ∧ { unabhaengig with beruf := .buchpruefer }.bestellbar true (kt 2026 3 2) = some .nein ∧
+    { unabhaengig with beruf := .buchpruefungsgesellschaft }.bestellbar true (kt 2026 3 2) = some .nein ∧
+    { unabhaengig with beruf := .wirtschaftspruefungsgesellschaft }.bestellbar true (kt 2026 3 2) = some .ja ∧
+    { unabhaengig with bescheinigung := .nein }.bestellbar false (kt 2026 3 2) = some .nein ∧
+    { unabhaengig with bescheinigung := .offen }.bestellbar false (kt 2026 3 2) = some .offen ∧
+    unabhaengig.bestellbar false (kt 1993 9 1) = some .ja ∧ unabhaengig.bestellbar false (kt 1993 8 31) = none := by
   decide
 
 /-- **§ 20 Abs 3:** Wer bis 2. März 2023 im Vorstand war, ist bis 1. März 2026 gesperrt. Am 2. März 2026 ist es offen, am 3. März kann er bestellt werden. -/
 theorem psg_pruefer_drei_jahre :
     let k : Kandidat := { unabhaengig with stellungen := [(.mitgliedEinesAnderenOrgans, some (kt 2023 3 2))] }
-    k.bestellbar false (kt 2026 3 1) = .nein ∧ k.bestellbar false (kt 2026 3 2) = .offen ∧ k.bestellbar false (kt 2026 3 3) = .ja := by
+    k.bestellbar false (kt 2026 3 1) = some .nein ∧ k.bestellbar false (kt 2026 3 2) = some .offen ∧ k.bestellbar false (kt 2026 3 3) = some .ja := by
   decide
 
 /-- **§ 20 Abs 3:** Begünstigte, Angestellte und wer in einem abhängigen Unternehmen arbeitet, scheiden aus, ebenso ihre Kinder und Kanzleipartner. Ein Cousin nicht. -/
 theorem psg_pruefer_unabhaengig :
-    { unabhaengig with stellungen := [(.begunstigter, none)] }.bestellbar false (kt 2026 3 2) = .nein ∧
-    { unabhaengig with stellungen := [(.arbeitnehmerDerPrivatstiftung, none)] }.bestellbar false (kt 2026 3 2) = .nein ∧
-    { unabhaengig with stellungen := [(.beschaeftigtImUnternehmen .ja, none)] }.bestellbar false (kt 2026 3 2) = .nein ∧
-    { unabhaengig with stellungen := [(.beschaeftigtImUnternehmen .nein, none)] }.bestellbar false (kt 2026 3 2) = .ja ∧
-    { unabhaengig with stellungen := [(.beschaeftigtImUnternehmen .offen, none)] }.bestellbar false (kt 2026 3 2) = .offen ∧
-    { unabhaengig with stellungen := [(.beschaeftigtImUnternehmen .nein, none), (.begunstigter, none)] }.bestellbar false (kt 2026 3 2) = .nein ∧
-    { unabhaengig with stellungen := [(.begunstigter, none), (.beschaeftigtImUnternehmen .nein, none)] }.bestellbar false (kt 2026 3 2) = .nein ∧
-    { unabhaengig with berufMitAusgeschlossenem := true }.bestellbar false (kt 2026 3 2) = .nein ∧
-    { unabhaengig with naeheZuAusgeschlossenem := .geradeLinie }.bestellbar false (kt 2026 3 2) = .nein ∧
-    { unabhaengig with naeheZuAusgeschlossenem := .seitenlinie 4 }.bestellbar false (kt 2026 3 2) = .ja := by
+    { unabhaengig with stellungen := [(.begunstigter, none)] }.bestellbar false (kt 2026 3 2) = some .nein ∧
+    { unabhaengig with stellungen := [(.arbeitnehmerDerPrivatstiftung, none)] }.bestellbar false (kt 2026 3 2) = some .nein ∧
+    { unabhaengig with stellungen := [(.beschaeftigtImUnternehmen .ja, none)] }.bestellbar false (kt 2026 3 2) = some .nein ∧
+    { unabhaengig with stellungen := [(.beschaeftigtImUnternehmen .nein, none)] }.bestellbar false (kt 2026 3 2) = some .ja ∧
+    { unabhaengig with stellungen := [(.beschaeftigtImUnternehmen .offen, none)] }.bestellbar false (kt 2026 3 2) = some .offen ∧
+    { unabhaengig with stellungen := [(.beschaeftigtImUnternehmen .nein, none), (.begunstigter, none)] }.bestellbar false (kt 2026 3 2) = some .nein ∧
+    { unabhaengig with stellungen := [(.begunstigter, none), (.beschaeftigtImUnternehmen .nein, none)] }.bestellbar false (kt 2026 3 2) = some .nein ∧
+    { unabhaengig with berufMitAusgeschlossenem := true }.bestellbar false (kt 2026 3 2) = some .nein ∧
+    { unabhaengig with naeheZuAusgeschlossenem := .geradeLinie }.bestellbar false (kt 2026 3 2) = some .nein ∧
+    { unabhaengig with naeheZuAusgeschlossenem := .seitenlinie 4 }.bestellbar false (kt 2026 3 2) = some .ja := by
   decide
 
 end AustrianLawLean.PSG.Stiftungspruefer

@@ -134,14 +134,14 @@ theorem ehegBuergeNurFuerDenAusfall :
     buergeBelangbar 10000 3000 .offenGeblieben .offenGeblieben .offenGeblieben true = 7000 ∧
     buergeBelangbar 10000 20000 .erledigt .erledigt .erledigt false = 0 := by decide
 
-/-- Nach Fristablauf ist bei rechtzeitig eingeleitetem Verfahren offen; in der Frist ja. Rechtskraft 2. März 2020: letzter Tag ist
-    der 2. März 2021 (Dienstag), der 3. ist zu spät. Rechtskraft 6. Jänner 2025: Das Jahr endet an Dreikönig 2026 (Feiertag), es
+/-- Nach Fristablauf ist bei rechtzeitig eingeleitetem Verfahren offen; in der Frist ja. Rechtskraft 2. März 2020: Das Jahr reichte in das Frühjahr 2020, die 40 Tage vom 22. März bis
+    30. April 2020 sind nicht eingerechnet (§ 2 1. COVID-19-JuBG): letzter Tag ist Montag, der 12. April 2021, der 13. ist zu spät. Rechtskraft 6. Jänner 2025: Das Jahr endet an Dreikönig 2026 (Feiertag), es
     rückt auf den 7. Jänner. Rechtskraft 3. April 2025: Das Jahr endet am Karfreitag 2026, deshalb bleibt der Dienstag nach Ostern
     offen. -/
 theorem ehegAntragNachFrist :
-    antragRechtzeitig AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2020, 3, 2⟩ ⟨2021, 3, 2⟩ false false = .ja ∧
-    antragRechtzeitig AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2020, 3, 2⟩ ⟨2021, 3, 3⟩ false false = .nein ∧
-    antragRechtzeitig AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2020, 3, 2⟩ ⟨2021, 3, 3⟩ true false = .offen ∧
+    antragRechtzeitig AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2020, 3, 2⟩ ⟨2021, 4, 12⟩ false false = .ja ∧
+    antragRechtzeitig AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2020, 3, 2⟩ ⟨2021, 4, 13⟩ false false = .nein ∧
+    antragRechtzeitig AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2020, 3, 2⟩ ⟨2021, 4, 13⟩ true false = .offen ∧
     antragRechtzeitig AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2025, 1, 6⟩ ⟨2026, 1, 6⟩ false false = .ja ∧
     antragRechtzeitig AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2025, 1, 6⟩ ⟨2026, 1, 7⟩ false false = .ja ∧
     antragRechtzeitig AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2025, 1, 6⟩ ⟨2026, 1, 8⟩ false false = .nein ∧

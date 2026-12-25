@@ -34,6 +34,8 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 2 bis 10 (Justiz)
 ## Auslegung
 
 * **§ 3 Abs 2:** Für „einige Tage“ nennt der OGH keine Zahl. Am selben Tag ist es sicher gemeinsam, bei mehr als 31 Tagen Abstand sicher nicht. Dazwischen ist das Ergebnis offen.
+* **§ 3 Abs 2, Mehrheit genügt:** Ersetzt die Stiftungsurkunde nur die Einstimmigkeit, sagt sie nichts zur Zeit. Kommen die nötigen Erklärungen nicht am selben Tag zusammen, ist das Ergebnis offen.
+* **§ 10 Abs 2:** Darf eine Regelung in der Zusatzurkunde stehen, widerspricht sie aber der Stiftungsurkunde, sagen weder das Gesetz noch RS0127119, welche gilt. Das Ergebnis ist offen.
 * **§ 4:** Welcher Tag bei der Umstellung auf Euro zählt, die Errichtung oder die Eintragung, sagt § 4 nicht. Der Tag ist eine Eingabe.
 * **§ 9 Abs 2:** Die Liste beginnt mit „insbesondere“. Was sie nicht nennt, darf nach den Erläuterungen auch in der Zusatzurkunde stehen; § 10 Abs 2 schließt nur Abs 1 und Abs 2 Z 1 bis 8 aus.
 
@@ -169,11 +171,12 @@ def Regelung.zulaessigIn (r : Regelung) (hinweisInStiftungsurkunde : Bool) : Urk
   | .zusatzurkunde => if hinweisInStiftungsurkunde && !r.nurInStiftungsurkunde then .besteht else .ausgeschlossen
 
 /-- **§ 10 Abs 2 mit OGH RS0127119:** Zählt eine Regelung, die in der Zusatzurkunde steht? Ohne Hinweis in der Stiftungsurkunde nie. Gehört sie in
-    die Stiftungsurkunde und widerspricht sie ihr, zählt sie nicht; ohne Widerspruch hat der OGH es nicht entschieden.
+    die Stiftungsurkunde und widerspricht sie ihr, zählt sie nicht; ohne Widerspruch hat der OGH es nicht entschieden. Darf sie in der
+    Zusatzurkunde stehen, zählt sie, wenn sie der Stiftungsurkunde nicht widerspricht; sonst ist es offen.
     * @key p10/abs2/satz1 -/
 def Regelung.beachtlich (r : Regelung) (hinweisInStiftungsurkunde : Bool) (widersprichtStiftungsurkunde : Wertung) : Wertung :=
   if !hinweisInStiftungsurkunde then .nein
-  else if !r.nurInStiftungsurkunde then .ja
+  else if !r.nurInStiftungsurkunde then (if widersprichtStiftungsurkunde = .nein then .ja else .offen)
   else if widersprichtStiftungsurkunde = .ja then .nein else .offen
 
 /-- **§ 10 Abs 2 Satz 2, § 12 Abs 2 Z 1:** Muss die Urkunde dem Firmenbuchgericht vorgelegt werden?
@@ -193,12 +196,15 @@ private def spanne : List KalenderTag → Nat
 
 /-- **§ 3 Abs 2 mit OGH RS0131284 und RS0134096:** Haben mehrere Stifter ein Recht wirksam ausgeübt? `erklaerungen`: die Tage, an denen Stifter
     zugestimmt haben, je Stifter einer. `genuegen`: wie viele nach der Stiftungsurkunde reichen, wenn sie das deutlich regelt; `none`: keine Regel,
-    dann müssen alle gemeinsam handeln. Mehr Erklärungen als Stifter sind unmöglich (`none`).
+    dann müssen alle gemeinsam handeln. Kommen so viele nicht am selben Tag zusammen, ist es offen. Mehr Erklärungen als Stifter sind unmöglich (`none`).
     * @key p3/abs2 -/
 def gemeinsamAusgeuebt (stifter : Nat) (genuegen : Option Nat) (erklaerungen : List KalenderTag) : Option Wertung :=
   if stifter = 0 ∨ stifter < erklaerungen.length then none
   else match genuegen with
-    | some n => some (ofBool (decide (max 1 n ≤ erklaerungen.length)))
+    | some n =>
+      if erklaerungen.length < max 1 n then some .nein
+      else if erklaerungen.any fun t => decide (n ≤ (erklaerungen.filter (·.1 = t.1)).length) then some .ja
+      else some .offen
     | none =>
       if erklaerungen.length < stifter then some .nein
       else if spanne erklaerungen = 0 then some .ja
@@ -233,25 +239,28 @@ theorem psg_zusatzurkunde :
   decide
 
 /-- **§ 10 Abs 2, OGH RS0127119:** Ein Widerrufsvorbehalt in der Zusatzurkunde zählt nicht, wenn die Stiftungsurkunde etwas anderes sagt. Schweigt sie,
-    ist es offen. Eine Regel über Vergütungen zählt. -/
+    ist es offen. Eine Regel über Vergütungen zählt, solange sie der Stiftungsurkunde nicht widerspricht. -/
 theorem psg_zusatzurkunde_widerspruch :
     Regelung.widerrufsvorbehalt.beachtlich true .ja = .nein ∧ Regelung.widerrufsvorbehalt.beachtlich true .nein = .offen ∧
-    Regelung.verguetungen.beachtlich true .nein = .ja ∧ Regelung.verguetungen.beachtlich false .nein = .nein := by
+    Regelung.widerrufsvorbehalt.beachtlich true .offen = .offen ∧ Regelung.verguetungen.beachtlich true .nein = .ja ∧
+    Regelung.verguetungen.beachtlich true .ja = .offen ∧ Regelung.verguetungen.beachtlich true .offen = .offen ∧ Regelung.verguetungen.beachtlich false .nein = .nein := by
   decide
 
-/-- **§ 10 Abs 2:** Was in der Zusatzurkunde stehen darf, zählt dort auch; was dort zählt, darf dort stehen. -/
+/-- **§ 10 Abs 2:** Was in der Zusatzurkunde stehen darf und der Stiftungsurkunde nicht widerspricht, zählt dort auch. Was dort zählt, darf dort stehen. -/
 theorem psg_zulaessig_ist_beachtlich (r : Regelung) (h : Bool) (w : Wertung) :
-    r.zulaessigIn h .zusatzurkunde = .besteht ↔ r.beachtlich h w = .ja := by
+    (r.zulaessigIn h .zusatzurkunde = .besteht ↔ r.beachtlich h .nein = .ja) ∧
+    (r.beachtlich h w = .ja → r.zulaessigIn h .zusatzurkunde = .besteht) := by
   cases r <;> cases h <;> cases w <;> decide
 
 /-- **§ 3 Abs 2, OGH RS0131284:** Zwei Stifter: Einer allein reicht nicht. Am selben Tag reicht es, nach drei Tagen ist es offen, nach fünf Jahren zu spät.
-    Lässt die Stiftungsurkunde einen genügen, reicht einer. -/
+    Lässt die Stiftungsurkunde einen genügen, reicht einer. Genügen zwei von drei, reichen zwei am selben Tag; liegt ein halbes Jahr dazwischen, ist es offen. -/
 theorem psg_stifter_gemeinsam :
     gemeinsamAusgeuebt 2 none [kt 2026 3 2] = some .nein ∧ gemeinsamAusgeuebt 2 none [kt 2026 3 2, kt 2026 3 2] = some .ja ∧
     gemeinsamAusgeuebt 2 none [kt 2026 3 5, kt 2026 3 2] = some .offen ∧ gemeinsamAusgeuebt 2 none [kt 2026 3 1, kt 2026 4 1] = some .offen ∧
     gemeinsamAusgeuebt 2 none [kt 2026 3 1, kt 2026 4 2] = some .nein ∧ gemeinsamAusgeuebt 2 none [kt 2021 3 2, kt 2026 3 2] = some .nein ∧
     gemeinsamAusgeuebt 2 (some 1) [kt 2026 3 2] = some .ja ∧ gemeinsamAusgeuebt 3 (some 2) [kt 2026 3 2] = some .nein ∧
-    gemeinsamAusgeuebt 3 (some 2) [kt 2026 3 2, kt 2026 9 2] = some .ja ∧ gemeinsamAusgeuebt 2 (some 0) [] = some .nein ∧
+    gemeinsamAusgeuebt 3 (some 2) [kt 2026 3 2, kt 2026 9 2] = some .offen ∧ gemeinsamAusgeuebt 3 (some 2) [kt 2026 3 2, kt 2026 3 3] = some .offen ∧
+    gemeinsamAusgeuebt 3 (some 2) [kt 2026 3 1, kt 2026 3 2, kt 2026 3 2] = some .ja ∧ gemeinsamAusgeuebt 2 (some 1) [kt 2026 3 2, kt 2026 9 2] = some .ja ∧ gemeinsamAusgeuebt 2 (some 0) [] = some .nein ∧
     gemeinsamAusgeuebt 1 none [kt 2026 3 2, kt 2026 3 2] = none ∧ gemeinsamAusgeuebt 0 none [] = none := by
   decide +kernel
 

@@ -36,6 +36,7 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 7 bis 13 (Justiz)
 * **§ 8 Abs 3:** Ist noch kein Vorstand bestellt, ist die Eintragung in der Regel nicht rechtzeitig zu erwarten. Das Modell nimmt die Erwartung als Eingabe.
 * **§ 8 Abs 5, § 11 Abs 4:** Solange nicht feststeht, ob die Privatstiftung entsteht, steht der Schuldner nicht fest (`none`).
 * **§ 11 Abs 4:** Der Gründungsprüfer bekommt „Barauslagen“ ersetzt, nach § 27 Abs 2 AktG nur die notwendigen. Das Gericht bestimmt die Beträge, und gegen die Entscheidung zweiter Instanz gibt es kein Rechtsmittel (`AktG.PruefungAnmeldung.rekursGegenEntlohnung27`). Die Erläuterungen sprechen dagegen von einer Klage.
+* **§ 12 Abs 2 Z 3:** Das Gesetz verlangt die Bestätigung der Bank für den „Geldbetrag“. Ob das auch Fremdwährung meint, sagt es nicht. Fehlt sie dafür, meldet das Modell einen offenen Punkt.
 * **§ 12 Abs 2:** Die Liste ist nach den Erläuterungen nicht vollständig: Dazu kommen der Nachweis der Bestellung und die Musterzeichnung (`PSG.Stiftungsvorstand.beilagen`).
 
 ## Zeitlicher Bereich
@@ -127,16 +128,18 @@ inductive Aufgabe where
   | vorstandBestellen
   /-- Z 1: den ersten Aufsichtsrat bestellen. -/
   | aufsichtsratBestellen
+  /-- Den schon bestellten ersten Vorstand überwachen (OGH RS0130466). -/
+  | vorstandUeberwachen
   /-- Z 2: das gewidmete Vermögen einfordern und verwalten. -/
   | vermoegenEinfordernUndVerwalten
   deriving DecidableEq, Repr
 
 /-- **§ 8 Abs 3 Z 1 und 2 mit OGH RS0130465 und RS0130466:** Die Aufgaben des Stiftungskurators. Ist der Vorstand bestellt, darf er das Vermögen nicht mehr
-    einfordern oder verwalten.
+    einfordern oder verwalten; dafür überwacht er ihn.
     * @key p8/abs3/z1
     * @key p8/abs3/z2 -/
 def aufgabenDesKurators (vorstandBestellt aufsichtsratNoetig aufsichtsratBestellt : Bool) : List Aufgabe :=
-  [.entstehungFoerdern] ++ (if vorstandBestellt then [] else [.vorstandBestellen]) ++
+  [.entstehungFoerdern] ++ (if vorstandBestellt then [.vorstandUeberwachen] else [.vorstandBestellen]) ++
   (if aufsichtsratNoetig && !aufsichtsratBestellt then [.aufsichtsratBestellen] else []) ++
   (if vorstandBestellt then [] else [.vermoegenEinfordernUndVerwalten])
 
@@ -234,6 +237,13 @@ structure Bankbestaetigung where
   freieVerfuegung : Bool
   deriving DecidableEq, Repr
 
+/-- Ob auch Fremdwährung gewidmet ist und ob eine Bank sie bestätigt. -/
+inductive Fremdwaehrung where
+  | keine
+  | bestaetigt
+  | nichtBestaetigt
+  deriving DecidableEq, Repr
+
 /-- Was mit der Anmeldung vorgelegt wird. -/
 structure Anmeldung where
   /-- Vom ersten Stiftungsvorstand angemeldet (Abs 1). -/
@@ -245,7 +255,9 @@ structure Anmeldung where
   /-- Mitglieder, die öffentlich beglaubigt erklärt haben, dass sie frei über das Vermögen verfügen. -/
   erklaerungen : Nat
   widmung : Widmung
+  /-- Für das Geld in Euro. -/
   bankbestaetigung : Option Bankbestaetigung
+  fremdwaehrung : Fremdwaehrung
   /-- Prüfungsbericht des Gründungsprüfers. -/
   pruefungsbericht : Bool
   deriving DecidableEq, Repr
@@ -256,22 +268,26 @@ inductive Mangel where
   | stiftungsurkunde
   | erklaerungAllerMitglieder
   | bankbestaetigung
+  /-- Offen, ob eine Bestätigung für die Fremdwährung nötig ist. -/
+  | bankbestaetigungFremdwaehrungOffen
   | pruefungsbericht
   deriving DecidableEq, Repr
 
 /-- **§ 12 Abs 1 und 2 Z 1 bis 4:** Was fehlt der Anmeldung? Die Bankbestätigung braucht es nur für gewidmetes Geld, den Prüfungsbericht nur bei einer
-    Gründungsprüfung.
+    Gründungsprüfung. `none` bei mehr Erklärungen als Mitgliedern oder Fremdwährung ohne anderes Vermögen als Euro.
     * @key p12/abs1
     * @key p12/abs2/satz1
     * @key p12/abs2/z1
     * @key p12/abs2/z2
     * @key p12/abs2/z3
     * @key p12/abs2/z4 -/
-def Anmeldung.maengel (a : Anmeldung) : List Mangel :=
+def Anmeldung.maengel (a : Anmeldung) : Option (List Mangel) :=
+  if a.mitglieder < a.erklaerungen || (a.fremdwaehrung ≠ .keine && a.widmung.anderesVermoegen = 0) then none else some <|
   (if a.durchErstenVorstand then [] else [.nichtVomErstenVorstand]) ++
   (if a.stiftungsurkunde then [] else [.stiftungsurkunde]) ++
-  (if 0 < a.mitglieder && a.mitglieder ≤ a.erklaerungen then [] else [.erklaerungAllerMitglieder]) ++
+  (if 0 < a.mitglieder && a.mitglieder = a.erklaerungen then [] else [.erklaerungAllerMitglieder]) ++
   (if a.widmung.geldInEuro = 0 || a.bankbestaetigung = some ⟨true, true, true⟩ then [] else [.bankbestaetigung]) ++
+  (if a.fremdwaehrung = .nichtBestaetigt then [.bankbestaetigungFremdwaehrungOffen] else []) ++
   (if a.widmung.gruendungspruefungNoetig && !a.pruefungsbericht then [.pruefungsbericht] else [])
 
 /-! ## Eintragungen (§ 13 Abs 3) -/
@@ -327,11 +343,12 @@ theorem psg_kurator :
     vorstandVerstaendigen false true = .nichtGeregelt := by
   decide
 
-/-- **§ 8 Abs 3, OGH RS0130465 und RS0130466:** Hat der Stifter schon einen Vorstand bestellt, soll der Kurator nur noch auf die Eintragung hinwirken. -/
+/-- **§ 8 Abs 3, OGH RS0130465 und RS0130466:** Hat der Stifter schon einen Vorstand bestellt, überwacht ihn der Kurator und wirkt auf die Eintragung hin. -/
 theorem psg_kurator_aufgaben :
-    aufgabenDesKurators true false false = [.entstehungFoerdern] ∧
+    aufgabenDesKurators true false false = [.entstehungFoerdern, .vorstandUeberwachen] ∧
     aufgabenDesKurators false false false = [.entstehungFoerdern, .vorstandBestellen, .vermoegenEinfordernUndVerwalten] ∧
-    aufgabenDesKurators true true false = [.entstehungFoerdern, .aufsichtsratBestellen] ∧ aufgabenDesKurators true true true = [.entstehungFoerdern] := by
+    aufgabenDesKurators true true false = [.entstehungFoerdern, .vorstandUeberwachen, .aufsichtsratBestellen] ∧
+    aufgabenDesKurators true true true = [.entstehungFoerdern, .vorstandUeberwachen] := by
   decide
 
 /-- **§ 8 Abs 5, § 11 Abs 4:** Scheitert die Gründung, zahlt den Kurator der Erbe und den Gründungsprüfer der Stifter. -/
@@ -356,18 +373,21 @@ theorem psg_gruendungspruefung :
   decide
 
 /-- **§ 12:** Bei 70 000 Euro in Geld genügen Urkunde, Erklärungen aller Mitglieder und Bankbestätigung. Bei einem Grundstück braucht es statt der Bestätigung den
-    Prüfungsbericht. -/
+    Prüfungsbericht. Bei Dollar ist offen, ob es beides braucht. -/
 theorem psg_anmeldung :
-    let a : Anmeldung := ⟨true, true, 3, 3, ⟨7000000, 0⟩, some ⟨true, true, true⟩, false⟩
-    a.maengel = [] ∧ { a with bankbestaetigung := none }.maengel = [.bankbestaetigung] ∧
-    { a with bankbestaetigung := some ⟨false, true, true⟩ }.maengel = [.bankbestaetigung] ∧
-    { a with bankbestaetigung := some ⟨true, false, true⟩ }.maengel = [.bankbestaetigung] ∧
-    { a with bankbestaetigung := some ⟨true, true, false⟩ }.maengel = [.bankbestaetigung] ∧
-    { a with erklaerungen := 2 }.maengel = [.erklaerungAllerMitglieder] ∧ { a with mitglieder := 0, erklaerungen := 0 }.maengel = [.erklaerungAllerMitglieder] ∧
-    { a with mitglieder := 1, erklaerungen := 1 }.maengel = [] ∧
-    { a with durchErstenVorstand := false, stiftungsurkunde := false }.maengel = [.nichtVomErstenVorstand, .stiftungsurkunde] ∧
-    { a with widmung := ⟨0, 9000000⟩, bankbestaetigung := none }.maengel = [.pruefungsbericht] ∧
-    { a with widmung := ⟨0, 9000000⟩, bankbestaetigung := none, pruefungsbericht := true }.maengel = [] := by
+    let a : Anmeldung := ⟨true, true, 3, 3, ⟨7000000, 0⟩, some ⟨true, true, true⟩, .keine, false⟩
+    a.maengel = some [] ∧ { a with bankbestaetigung := none }.maengel = some [.bankbestaetigung] ∧
+    { a with bankbestaetigung := some ⟨false, true, true⟩ }.maengel = some [.bankbestaetigung] ∧
+    { a with bankbestaetigung := some ⟨true, false, true⟩ }.maengel = some [.bankbestaetigung] ∧
+    { a with bankbestaetigung := some ⟨true, true, false⟩ }.maengel = some [.bankbestaetigung] ∧
+    { a with erklaerungen := 2 }.maengel = some [.erklaerungAllerMitglieder] ∧ { a with mitglieder := 0, erklaerungen := 0 }.maengel = some [.erklaerungAllerMitglieder] ∧
+    { a with mitglieder := 1, erklaerungen := 1 }.maengel = some [] ∧
+    { a with durchErstenVorstand := false, stiftungsurkunde := false }.maengel = some [.nichtVomErstenVorstand, .stiftungsurkunde] ∧
+    { a with widmung := ⟨0, 9000000⟩, bankbestaetigung := none }.maengel = some [.pruefungsbericht] ∧
+    { a with widmung := ⟨0, 9000000⟩, bankbestaetigung := none, pruefungsbericht := true }.maengel = some [] ∧
+    { a with widmung := ⟨0, 9000000⟩, bankbestaetigung := none, fremdwaehrung := .nichtBestaetigt, pruefungsbericht := true }.maengel = some [.bankbestaetigungFremdwaehrungOffen] ∧
+    { a with widmung := ⟨0, 9000000⟩, bankbestaetigung := none, fremdwaehrung := .bestaetigt, pruefungsbericht := true }.maengel = some [] ∧
+    { a with fremdwaehrung := .bestaetigt }.maengel = none ∧ { a with erklaerungen := 4 }.maengel = none := by
   decide
 
 /-- **§ 13 Abs 3:** Gibt es eine Zusatzurkunde, steht ihr Datum im Firmenbuch. -/

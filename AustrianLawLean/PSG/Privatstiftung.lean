@@ -101,6 +101,8 @@ Abfragen: `ris.py judikatur "PSG §34" --gericht Justiz` (7 Treffer) und `"PSG �
   `feststellung_stelle_untaetig`):** Die Bezeichnung in der Erklärung geht beiden vor, dann kommt die berufene Stelle. Wird sie nicht
   tätig oder entscheidet sie ganz offensichtlich gegen den Stiftungszweck, stellt der Vorstand fest. So lesen es die Erläuterungen
   (1132 BlgNR XVIII. GP, zu § 5): ‚Wird die Stelle nicht tätig, so hat der Stiftungsvorstand den Begünstigten festzustellen.‘
+  Die Erläuterungen gehen dabei davon aus, dass die Stelle kein Stiftungsorgan ist und der Vorstand keine Kontrollrechte über sie hat.
+  Gibt ihm die Stiftungserklärung solche Rechte, kommt es auf sie an; das rechnet das Modell nicht.
   Rechtsprechung dazu wurde nicht gefunden (Volltextsuche am 25. Dezember 2026).
 * **Stirbt einer von mehreren Stiftern, endet das Widerrufsrecht (`widerruf_nach_wegfall_eines_stifters`),** wenn die
   Stiftungsurkunde nichts anderes sagt (OGH RS0125390).
@@ -306,6 +308,7 @@ inductive Feststellung where
 
 /-- § 5 Satz 2 „sonst“: Darf der Stiftungsvorstand den Begünstigten feststellen? Ja, wenn keine Stelle berufen ist. Nach den
     Erläuterungen auch dann, wenn die Stelle nicht tätig wird oder ihre Entscheidung ganz offensichtlich nicht zum Zweck passt.
+    Gerechnet ist der Normalfall, dass die Stiftungserklärung dem Vorstand keine Kontrolle über die Stelle gibt.
     * @key p5/t1/satz2 -/
 def Stelle5.vorstandAnDerReihe : Stelle5 → Wertung
   | .keineBerufen | .bleibtUntaetig => .ja
@@ -358,7 +361,7 @@ def vorstandOk (ms : List Mitglied) : Bool :=
     ms.all (fun m => !m.ausgeschlossen)
 
 /-- § 1 Abs 2: Verstößt die Privatstiftung gegen eines der drei Verbote? Die Einordnung als
-    „gewerbsmäßig über eine bloße Nebentätigkeit hinaus“ ist Eingabe.
+    ‚gewerbsmäßig und mehr als eine bloße Nebentätigkeit‘ ist Eingabe.
     * @key p1/abs2/satz1
     * @key p1/abs2/z1
     * @key p1/abs2/z2

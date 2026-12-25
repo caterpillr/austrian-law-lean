@@ -4,6 +4,7 @@ import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.VersG.Begriff
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Vereinsbeschlüsse, Vereinsversammlungen, Ausschluss (§§ 7, 10 VerG 2002)
@@ -121,8 +122,7 @@ der Ausschließung“ im ordentlichen Rechtsweg, ohne eine Frist zu nennen).
   solange die Mitgliederversammlung es nicht abberufen hat; nur dort gelesen, nicht modelliert), Ausschlussgründe
   einzelner Vereinsarten (Berufsverbände, politische Parteien).
 * Die Versammlung eines Vereins im Einzelnen (Anzeige, Untersagung): `VersG/Anzeige.lean`, `VersG/Untersagung.lean`.
-* Die Hemmung von Fristen im Frühjahr 2020 (COVID-19-Gesetzgebung): Für Beschlüsse, deren Jahresfrist in diese
-  Zeit reichte, gilt das Ergebnis des Modells nicht ohne Prüfung.
+* Die Hemmung im Frühjahr 2020 rechnet `anfechtungsfristEnde` nach § 2 1. COVID-19-JuBG (die Zeit vom 22. März bis 30. April 2020 wird nicht eingerechnet).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -155,7 +155,7 @@ inductive Wirkung where
     Sonntag oder Feiertag, rückt das Ende auf den nächsten Werktag (`Grundlagen.Fristende`, `Regel.zivilrecht`;
     Annahme 2); am Karfreitag ist es bei offener Notifikation offen. -/
 def anfechtungsfristEnde (k : Fristkalender) (beschluss : Datum) : Ende :=
-  Regel.zivilrecht.ende k (plusJahre beschluss 1).toTag
+  AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate .zivilrecht k beschluss (fun d => plusJahre d 1)
 
 /-- Ist eine Anfechtungsklage, die am Tag `klage` bei Gericht einlangt, rechtzeitig? `offen` nur, wenn das Ende am Karfreitag
     liegt und es darauf ankommt. -/
@@ -187,7 +187,7 @@ def wirkung (verstoss nichtigkeitGeboten : Wertung) (beschluss : Datum) (heute :
 theorem anfechtung_bis_rechnerisch_rechtzeitig (k : Fristkalender) (beschluss : Datum) (klage : Tag)
     (h : klage ≤ (plusJahre beschluss 1).toTag) : anfechtungRechtzeitig beschluss klage k = .ja :=
   Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh _ _
-    (Nat.le_trans h (Grundlagen.Fristende.ende_frueh_nie_frueher _ _ _))
+    (Grundlagen.HemmungFruehjahr2020.le_endeMonate_frueh _ _ _ _ _ h)
 
 /-- Anwendung: Beschluss am 7. 3. 2026, Klage am Freitag, 5. 3. 2027. -/
 example : anfechtungRechtzeitig ⟨2026, 3, 7⟩ (tagNr 2027 3 5) = .ja :=
@@ -395,5 +395,10 @@ theorem ausschluss_alle_ausgaenge :
 theorem rechtsweg_ausschluss :
     rechtswegAusschluss 6 false = true ∧ rechtswegAusschluss 5 false = false ∧ rechtswegAusschluss 1 true = true := by
   decide
+
+/-- Frühjahr 2020: Beschluss am 25. März 2019, das Jahr endet mit den 40 Tagen am 4. Mai 2020. -/
+example :
+    anfechtungRechtzeitig ⟨2019, 3, 25⟩ (AustrianLawLean.AVG.Fristen.tagNr 2020 5 4) (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) = .ja ∧
+    anfechtungRechtzeitig ⟨2019, 3, 25⟩ (AustrianLawLean.AVG.Fristen.tagNr 2020 5 5) (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) = .nein := by decide +kernel
 
 end AustrianLawLean.VerG.Mitgliedschaft

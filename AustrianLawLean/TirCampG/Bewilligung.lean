@@ -58,7 +58,7 @@ Sätze, die nur die Definition an ihren Grenzen entfalten (`*_grenze`, `*_sticht
 
 ## Nicht modelliert
 
-Die Freihaltung des Kurzzeitstandplatzes selbst (lit b, erster Teil) und die sichtbare Abgrenzung (lit a, Satz 2). Die Anzeige nach § 4 (Unterlagen, vier Monate Frist, Zustimmung, Untersagung), § 5 Abs 2, § 6 Abs 2, die §§ 8, 9, 11, 13 und das Verbot des Kampierens außerhalb (§ 3). Die Entfernungspflicht nach § 17 Abs 4 Sätze 3 bis 5 ist nur als Grenze ab 2041 gerechnet. Nach § 17 Abs 2 bleiben Bewilligungen nach dem früheren Campingplatzgesetz unberührt; ob ein alter Bestand die Größen- oder Flächengrenzen einhalten muss, rechnet das Modell nicht.
+Die Freihaltung des Kurzzeitstandplatzes selbst (lit b, erster Teil) und die sichtbare Abgrenzung (lit a, Satz 2). Das Anzeigeverfahren, die Untersagung des Betriebes und die Fristen des § 17 Abs 3 und 5 stehen in `TirCampG.Verfahren`, die Zuordnung der Tatbestände in `TirCampG.Strafen`; § 5 Abs 2, die §§ 8, 11, 13 und das Verbot des Kampierens außerhalb (§ 3) fehlen. Die Entfernungspflicht nach § 17 Abs 4 Sätze 3 bis 5 ist nur als Grenze ab 2041 gerechnet. Nach § 17 Abs 2 bleiben Bewilligungen nach dem früheren Campingplatzgesetz unberührt; ob ein alter Bestand die Größen- oder Flächengrenzen einhalten muss, rechnet das Modell nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/

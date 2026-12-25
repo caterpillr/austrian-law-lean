@@ -196,10 +196,11 @@ theorem zustaendigkeit_ag145 :
       zustaendig145 ⟨2027, 1, 1⟩ .sonstiges .ja true .offen = some .ausgeschlossen := by
   decide
 
-/-- § 145 Abs 3: Eintragung am 15. März 2019 (Freitag); die fünf Jahre enden Freitag, 15. März 2024. Am 15. noch nicht, am 18. ja. -/
+/-- § 145 Abs 3: Eintragung am 15. März 2019; die fünf Jahre des § 44 enden rechnerisch am 15. März 2024, die 40 Tage vom 22. März bis 30. April 2020 sind aber nicht eingerechnet (§ 2 1. COVID-19-JuBG,
+    die Verjährungsfrist war gehemmt): Ende Mittwoch, 24. April 2024. Am 24. noch nicht, am 25. ja. -/
 theorem festsetzung_beispiel_ag145 :
-    festsetzungAenderbar145 (argKalender .offen) ⟨2019, 3, 15⟩ ⟨2024, 3, 15⟩ = some .nein ∧
-      festsetzungAenderbar145 (argKalender .offen) ⟨2019, 3, 15⟩ ⟨2024, 3, 18⟩ = some .ja := by
+    festsetzungAenderbar145 (argKalender .offen) ⟨2019, 3, 15⟩ ⟨2024, 4, 24⟩ = some .nein ∧
+      festsetzungAenderbar145 (argKalender .offen) ⟨2019, 3, 15⟩ ⟨2024, 4, 25⟩ = some .ja := by
   decide +kernel
 
 /-- § 147: Alle betroffenen müssen zustimmen. -/

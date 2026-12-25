@@ -3,6 +3,7 @@ import AustrianLawLean.ZPO.NichtigkeitWiederaufnahme529
 import AustrianLawLean.ZPO.Wiederaufnahmsklage532
 import AustrianLawLean.ZPO.ZustaendigkeitSchiedsgericht592
 import AustrianLawLean.ZPO.BeendigungSchiedsverfahrens608
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Rechtsbehelf gegen den Schiedsspruch: Aufhebungsklage, Feststellung und Wahrnehmung von Aufhebungsgründen in anderen Verfahren (§§ 611 bis 613 ZPO)
@@ -93,7 +94,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 611 (38 T
 
 * **Z 3, trennbarer Teil:** Betrifft der Mangel nur einen trennbaren Teil, ist ‚dieser Teil‘ aufzuheben. `aufhebung611` unterscheidet `ganz`, `nurTrennbarerTeil` und ‚nicht geregelt‘; trifft Z 3 mit einem anderen Grund zusammen, ist der ganze Schiedsspruch aufzuheben (Satz `aufhebung611_anderer_grund_geht_vor`).
 * **Z 6, Verweis auf § 530 Abs 1 Z 1 bis 5:** Der Grund rechnet `grundeZ1bis5_530` (Modul `NichtigkeitWiederaufnahme529`); die Frist nach Abs 4 Satz 4 rechnet `klageRechtzeitig534` (Lesart 534 als Eingabe, Fristbeginn nach § 534 Abs 2).
-* **Frist (Abs 4 Satz 1 und 2):** Die Frist ‚beginnt mit dem Tag‘ des Empfangs; das Modell zählt den Empfangstag nicht mit und rechnet drei Monate mit der Klemmregel (Annahme); die Verschiebung des Endes ist offen (`schiedsMonatsfristEnde`). Eine Klage vor dem Empfang behandelt der Text nicht (`offen`).
+* **Frist (Abs 4 Satz 1 und 2):** Die Frist ‚beginnt mit dem Tag‘ des Empfangs; das Modell zählt den Empfangstag nicht mit und rechnet drei Monate mit der Klemmregel (Annahme); die Verschiebung des Endes ist offen (`aufhebungsklageFristEnde611`). Die Zeit vom 22. März bis 30. April 2020 wird nach § 2 1. COVID-19-JuBG nicht eingerechnet (`Grundlagen.HemmungFruehjahr2020`), denn die Klage ist bei Gericht zu erheben. Im Fall der Z 6 rechnet `klageRechtzeitig534`; ob § 2 die Zehnjahresgrenze des § 534 Abs 3 hemmt, ist offen (OGH 4 Ob 199/22a Rz 22, siehe `ZPO.Wiederaufnahmsklage532.zehnJahresEnde534`). Eine Klage vor dem Empfang behandelt der Text nicht (`offen`).
 * **Antrag nach § 610 Abs 1 Z 1 oder 2 (Satz 3):** Die Berichtigung und die Erläuterung verlängern die Frist nicht (`ausgeschlossen`); zur Ergänzung sagt Satz 3 nichts (‚nicht geregelt‘), der ergänzende Schiedsspruch hat nach Satz 2 einen eigenen Beginn.
 * **‚Bereits zweimal‘ (Abs 5 Satz 2):** Ob drei oder mehr frühere Aufhebungen mitgemeint sind, sagt der Text nicht; `unwirksamerklaerung611` gibt dort `offen`, wo sonst `besteht` stünde.
 * **Feststellungsklage (§ 612) und Abs 1:** Ob die Klage auf Feststellung des Bestehens oder Nichtbestehens ein ‚Rechtsbehelf gegen einen Schiedsspruch‘ im Sinn des Abs 1 ist, sagt der Text nicht; `rechtsbehelfGegenSchiedsspruch611` gibt dafür ‚nicht geregelt‘.
@@ -105,6 +106,7 @@ Das Modul `RechtsbehelfGegenSchiedsspruch611` bildet §§ 611 bis 613 in Definit
 * **Rechtsbehelf (`rechtsbehelf611_beispiele`, `rechtsbehelf611_art_unerheblich`):** Gegen den Schiedsspruch besteht nur die Aufhebungsklage; die Art des Schiedsspruchs (in der Sache oder über die Zuständigkeit) ändert daran nichts.
 * **Aufhebungsgründe (`aufhebung611_beispiele`, `aufhebung611_z3`, `aufhebung611_anderer_grund_geht_vor`, `aufhebung611_z1_lesarten_gehen_auseinander`):** Die acht Gründe der Z 1 bis 8 mit Wertungen ohne Voreinstellung, Aufhebung ganz oder nur eines trennbaren Teils (Z 3), Lesart zu Z 1 nach RS0143692; Amtswegigkeit der Gründe Z 7 und 8 (`vonAmtsWegen611_beispiele`).
 * **Frist (`fristbeginn611_beispiele`, `klageRechtzeitig611_beispiele`, `fristartFuerGrund611_bindet_z6`, `klageRechtzeitigFuerGrund611_beispiele`, `klageRechtzeitigFuerGrund611_grenzen`, `antragVerlaengertFrist611_beispiele`):** Drei Monate ab Empfang des Schiedsspruchs oder des ergänzenden Schiedsspruchs; im Fall der Z 6 nach den Bestimmungen über die Wiederaufnahmsklage (`klageRechtzeitig534`); die Fristart folgt aus dem Aufhebungsgrund (`fristartFuerGrund611`), der Aufrufer wählt sie nicht.
+* **Befund:** Wer den Schiedsspruch im Winter 2019/20 bekam, hatte wegen der Frühjahrspause 2020 bis zu 40 Tage länger Zeit für die Aufhebungsklage (`klageRechtzeitig611_fruehjahr2020`).
 * **Wirkung (`wirksamkeit611_beispiele`, `unwirksamerklaerung611_beispiele`):** Die Aufhebung berührt die Schiedsvereinbarung nicht; nach zwei früheren rechtskräftigen Aufhebungen über denselben Gegenstand erklärt das Gericht auf Antrag die Schiedsvereinbarung für unwirksam.
 * **Feststellung und andere Verfahren (`feststellung612_beispiele`, `beachtung613_beispiele`):** Feststellung bei rechtlichem Interesse; Nichtbeachtung des Schiedsspruchs in einem anderen Verfahren bei festgestelltem Grund nach Z 7 oder 8.
 
@@ -135,7 +137,7 @@ Nicht abgebildet sind die Glaubhaftmachung der Rechtzeitigkeit im Vorprüfungsve
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 611 bis 613 ZPO, OGH RS0006048, RS0111662, RS0005915, RS0133251, RS0133250, RS0143692, RS0131051, RS0143691, RS0110743, RS0117067, LG RWZ0000243 | `rechtsbehelf611_beispiele`, `rechtsbehelf611_art_unerheblich`, `aufhebung611_beispiele`, `aufhebung611_z3`, `aufhebung611_anderer_grund_geht_vor`, `aufhebung611_z1_lesarten_gehen_auseinander`, `vonAmtsWegen611_beispiele`, `fristbeginn611_beispiele`, `klageRechtzeitig611_beispiele`, `fristartFuerGrund611_bindet_z6`, `klageRechtzeitigFuerGrund611_beispiele`, `klageRechtzeitigFuerGrund611_grenzen`, `antragVerlaengertFrist611_beispiele`, `wirksamkeit611_beispiele`, `unwirksamerklaerung611_beispiele`, `feststellung612_beispiele`, `beachtung613_beispiele`
+-- Modultabelle: §§ 611 bis 613 ZPO, OGH RS0006048, RS0111662, RS0005915, RS0133251, RS0133250, RS0143692, RS0131051, RS0143691, RS0110743, RS0117067, LG RWZ0000243 | `rechtsbehelf611_beispiele`, `rechtsbehelf611_art_unerheblich`, `aufhebung611_beispiele`, `aufhebung611_z3`, `aufhebung611_anderer_grund_geht_vor`, `aufhebung611_z1_lesarten_gehen_auseinander`, `vonAmtsWegen611_beispiele`, `fristbeginn611_beispiele`, `klageRechtzeitig611_beispiele`, `fristartFuerGrund611_bindet_z6`, `klageRechtzeitigFuerGrund611_beispiele`, `klageRechtzeitigFuerGrund611_grenzen`, `klageRechtzeitig611_fruehjahr2020`, `antragVerlaengertFrist611_beispiele`, `wirksamkeit611_beispiele`, `unwirksamerklaerung611_beispiele`, `feststellung612_beispiele`, `beachtung613_beispiele`
 
 namespace AustrianLawLean.ZPO.RechtsbehelfGegenSchiedsspruch611
 
@@ -145,7 +147,6 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn notwendigeBedingung)
-open AustrianLawLean.ZPO.Schiedsverfahren577 (schiedsMonatsfristEnde)
 open AustrianLawLean.ZPO.NichtigkeitWiederaufnahme529 (Lage530 grundeZ1bis5_530)
 open AustrianLawLean.ZPO.Wiederaufnahmsklage532 (Anfang534 Lesart534 klageRechtzeitig534)
 open AustrianLawLean.ZPO.ZustaendigkeitSchiedsgericht592 (einredeImAufhebungsverfahrenBeachtlich592)
@@ -317,10 +318,16 @@ def fristbeginn611 (b : Bezug611) (empfangSchiedsspruch : Datum) (empfangErgaenz
   | .schiedsspruch => some empfangSchiedsspruch
   | .ergaenzenderSchiedsspruch => empfangErgaenzenderSchiedsspruch
 
-/-- **§ 611 Abs 4 Satz 1:** Das Ende der Dreimonatsfrist ab dem Beginn nach Satz 2 (der Empfangstag selbst zählt nicht mit; die Monate zählen nach `Datum.plusMonate`; Annahme im Modulkopf), wenn der Beginn feststeht; die Verschiebung des Endes ist offen (`schiedsMonatsfristEnde`).
-    * @key p611/abs4/satz1 -/
+/-- **§ 611 Abs 4 Satz 1:** Das Ende der Dreimonatsfrist ab dem Beginn nach Satz 2 (der Empfangstag selbst zählt nicht mit; die Monate zählen nach `Datum.plusMonate`; Annahme im Modulkopf), wenn der Beginn feststeht; die Verschiebung des Endes ist offen (die drei Rahmen wie `Schiedsverfahren577.schiedsMonatsfristEnde`); nach § 2 1. COVID-19-JuBG zählen die Tage vom 22. März bis 30. April 2020 nicht mit.
+    * @key p611/abs4/satz1
+    * @key 20011087/p2/t1 -/
 def aufhebungsklageFristEnde611 (k : Fristkalender) (b : Bezug611) (empfangSchiedsspruch : Datum) (empfangErgaenzenderSchiedsspruch : Option Datum) : Option Ende :=
-  (fristbeginn611 b empfangSchiedsspruch empfangErgaenzenderSchiedsspruch).map (fun d => schiedsMonatsfristEnde k d 3)
+  (fristbeginn611 b empfangSchiedsspruch empfangErgaenzenderSchiedsspruch).map (fun d =>
+    let plus := fun x : Datum => x.plusMonate 3
+    let a := AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate .keine k d plus
+    let b := AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate .abgb903 k d plus
+    let c := AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate .zpo126 k d plus
+    Ende.aus (min a.frueh (min b.frueh c.frueh)) (max a.spaet (max b.spaet c.spaet)))
 
 /-- **§ 611 Abs 4 Satz 1, 2 und 4:** Ob die Aufhebungsklage, am Tag `klageAm` erhoben, rechtzeitig ist: `ja`, wenn sie am Tag des Beginns oder später, spätestens am Ende der Frist erhoben wird, `nein` danach, `offen`, wenn das Fristende offen ist; eine Klage vor dem Beginn der Frist (oder gegen einen noch nicht empfangenen ergänzenden Schiedsspruch) behandelt der Text nicht (`offen`). Im Fall der Z 6 gelten die Bestimmungen über die Wiederaufnahmsklage (`klageRechtzeitig534`: Vierwochenfrist und Zehnjahresgrenze; ‚nicht geregelt‘ gibt hier `offen`).
     * @key p611/abs4/satz4 -/
@@ -512,8 +519,8 @@ theorem aufhebungsklageFristEnde611_beispiele :
 /-- Z 6: Die Frist richtet sich nach § 534 (Vierwochenfrist, Zehnjahresgrenze): Die Rechtzeitigkeit nach § 534 gibt `ja`, der Ausschluss `nein`, ein offenes Ergebnis `offen`. -/
 theorem klageRechtzeitig611_z6_beispiele :
     klageRechtzeitig611 kalender2026 (.wiederaufnahmeZ6 .wortlaut (.z2Vertretung (tagNr 2026 3 3) (tagNr 2016 3 1)) (tagNr 2016 3 1)) (tagNr 2026 3 3) = .ja ∧
-    klageRechtzeitig611 kalender2026 (.wiederaufnahmeZ6 .wortlaut (.z3Strafentscheidung (tagNr 2026 3 3)) (tagNr 2016 3 1)) (tagNr 2026 3 3) = .nein ∧
-    klageRechtzeitig611 kalender2026 (.wiederaufnahmeZ6 .wortlaut (.z3Strafentscheidung (tagNr 2026 3 2)) (tagNr 2016 3 1)) (tagNr 2026 3 2) = .offen := by decide
+    klageRechtzeitig611 kalender2026 (.wiederaufnahmeZ6 .wortlaut (.z3Strafentscheidung (tagNr 2026 3 3)) (tagNr 2010 3 1)) (tagNr 2026 3 3) = .nein ∧
+    klageRechtzeitig611 kalender2026 (.wiederaufnahmeZ6 .wortlaut (.z3Strafentscheidung (tagNr 2020 2 10)) (tagNr 2010 3 1)) (tagNr 2020 3 2) = .offen := by decide
 
 /-- Die Fristart folgt aus dem Grund: Z 6 bindet an die Wiederaufnahmefrist, jeder andere Grund an die Dreimonatsfrist; der Aufrufer kann sie nicht frei wählen. -/
 theorem fristartFuerGrund611_bindet_z6 (d : Fristdaten611) :
@@ -577,5 +584,22 @@ theorem beachtung613_beispiele :
     beachtung613 true .z8 .offen = .offen ∧
     beachtung613 true .z5 .ja = .nichtGeregelt ∧
     beachtung613 false .z7 .ja = .nichtGeregelt := by decide
+
+/-- Frühjahr 2020: Schiedsspruch am 24. Jänner 2020 empfangen: rechnerisch bis 24. April, mit den 40 Tagen bis 3. Juni; Empfang am 19. Dezember 2019: die drei Monate
+    enden am 19. März 2020, vor dem Inkrafttreten. Z 6 mit Rechtskraft 1. März 2016: zwischen 2. März und 10. April 2026 `offen`, danach nein. -/
+theorem klageRechtzeitig611_fruehjahr2020 :
+    klageRechtzeitig611 kalender2026 (.dreiMonate .schiedsspruch ⟨2020, 1, 24⟩ none) (tagNr 2020 6 3) = .ja ∧
+    klageRechtzeitig611 kalender2026 (.dreiMonate .schiedsspruch ⟨2020, 1, 24⟩ none) (tagNr 2020 6 4) = .nein ∧
+    klageRechtzeitig611 kalender2026 (.dreiMonate .schiedsspruch ⟨2019, 12, 19⟩ none) (tagNr 2020 3 19) = .ja ∧
+    klageRechtzeitig611 kalender2026 (.dreiMonate .schiedsspruch ⟨2019, 12, 19⟩ none) (tagNr 2020 3 20) = .nein ∧
+    klageRechtzeitig611 kalender2026 (.wiederaufnahmeZ6 .wortlaut (.z3Strafentscheidung (tagNr 2026 4 1)) (tagNr 2016 3 1)) (tagNr 2026 4 10) = .offen ∧
+    klageRechtzeitig611 kalender2026 (.wiederaufnahmeZ6 .wortlaut (.z3Strafentscheidung (tagNr 2026 4 1)) (tagNr 2016 3 1)) (tagNr 2026 4 11) = .nein := by
+  decide +kernel
+
+/-- Drei Monate ab dem 10. April 2027 enden am Samstag, 10. Juli: nach § 126 ZPO erst am Montag, 12. Juli, darum dort `offen`. -/
+example :
+    klageRechtzeitig611 kalender2026 (.dreiMonate .schiedsspruch ⟨2027, 4, 10⟩ none) (tagNr 2027 7 10) = .ja ∧
+    klageRechtzeitig611 kalender2026 (.dreiMonate .schiedsspruch ⟨2027, 4, 10⟩ none) (tagNr 2027 7 12) = .offen ∧
+    klageRechtzeitig611 kalender2026 (.dreiMonate .schiedsspruch ⟨2027, 4, 10⟩ none) (tagNr 2027 7 13) = .nein := by decide +kernel
 
 end AustrianLawLean.ZPO.RechtsbehelfGegenSchiedsspruch611
