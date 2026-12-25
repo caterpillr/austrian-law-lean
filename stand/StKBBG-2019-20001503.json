@@ -1,0 +1,105 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001503",
+  "indizes": [
+    "5060 Kinderbetreuung, Hort"
+  ],
+  "normen": [
+    {
+      "kurz": "StKBBG 2019",
+      "gesetzesnummer": "20001503",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40036574",
+      "hash": "sha256:d0abeef570f170af1e5dfe18f4ae2b8ac1fc6b506bc1da7f476556a4f8edca73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "historisch": [
+        "LST40025087"
+      ],
+      "dateien": [
+        "AustrianLawLean/StmkKBBG/Besuchspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "StKBBG 2019",
+      "gesetzesnummer": "20001503",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LST40036585",
+      "hash": "sha256:c99cbff8e1418dbc59d2ea744fe82f25e938b7c8d8a13188677ce89dac1eca6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "historisch": [
+        "LST40025113"
+      ],
+      "dateien": [
+        "AustrianLawLean/StmkKBBG/Besuchspflicht.lean",
+        "AustrianLawLean/Fragen/Kinderbetreuung.lean"
+      ]
+    },
+    {
+      "kurz": "StKBBG 2019",
+      "gesetzesnummer": "20001503",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LST40036586",
+      "hash": "sha256:d316a2956c4cd633405851bcf82f22673e1a9542964a83ad442b346e8e74f683",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "historisch": [
+        "LST40025114"
+      ],
+      "dateien": [
+        "AustrianLawLean/StmkKBBG/Besuchspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "StKBBG 2019",
+      "gesetzesnummer": "20001503",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LST40025115",
+      "hash": "sha256:f92f7b441838a9e8019de0e8e4072214adc9f738c15cdda37a9d17c70d7479b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkKBBG/Besuchspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "StKBBG 2019",
+      "gesetzesnummer": "20001503",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "68c",
+      "dokumentnummer": "LST40036599",
+      "hash": "sha256:548d934aefa01540188bc562631072ff769f30c272ccc3f37c5345e5c026e90f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "notiz": "Übergang zur Novelle 83/2026 (Betriebe); für die Besuchspflicht ohne Wirkung",
+      "dateien": [
+        "AustrianLawLean/StmkKBBG/Besuchspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "StKBBG 2019",
+      "gesetzesnummer": "20001503",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "69a",
+      "dokumentnummer": "LST40036597",
+      "hash": "sha256:ea65890749603fe9b70dae38a184f4a2c0b0127df988e0e36dc8f28c0122f5b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "notiz": "Inkrafttreten der Novellen, Abs 11 nennt § 10, § 36 Abs 3 und § 37 Abs 2 mit 14. 9. 2026",
+      "dateien": [
+        "AustrianLawLean/StmkKBBG/Besuchspflicht.lean"
+      ]
+    }
+  ]
+}

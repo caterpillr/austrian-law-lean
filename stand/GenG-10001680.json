@@ -28,7 +28,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GenG/Genossenschaft.lean"
+        "AustrianLawLean/GenG/Genossenschaft.lean",
+        "AustrianLawLean/GenG/Nachschuss.lean"
+      ],
+      "historisch": [
+        "NOR12019861",
+        "NOR40014545"
       ]
     },
     {
@@ -122,7 +127,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GenG/Genossenschaft.lean"
+        "AustrianLawLean/GenG/Genossenschaft.lean",
+        "AustrianLawLean/GenG/Nachschuss.lean"
+      ],
+      "historisch": [
+        "NOR12019938"
       ]
     },
     {
@@ -284,7 +293,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/GenG/Errichtung.lean"
+        "AustrianLawLean/GenG/Errichtung.lean",
+        "AustrianLawLean/GenG/Nachschuss.lean"
+      ],
+      "historisch": [
+        "NOR12019949"
       ]
     },
     {
@@ -453,7 +466,9 @@
       ],
       "historisch": [
         "NOR40098047",
-        "NOR40181431"
+        "NOR40181431",
+        "NOR12039221",
+        "NOR40070230"
       ]
     },
     {
@@ -466,7 +481,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/GenG/Rechnungswesen.lean"
+        "AustrianLawLean/GenG/Rechnungswesen.lean",
+        "AustrianLawLean/GenG/Strafen.lean"
       ]
     },
     {
@@ -921,7 +937,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/GenG/Errichtung.lean"
+        "AustrianLawLean/GenG/Errichtung.lean",
+        "AustrianLawLean/GenG/Nachschuss.lean"
       ]
     },
     {
@@ -958,13 +975,31 @@
       "kurz": "GenG",
       "gesetzesnummer": "10001680",
       "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR40263652",
+      "hash": "sha256:ebde97bfb1fd30f09fba3ecf8a0809d8a88065b6d69c67ab9a9cf9eab798eb72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Nachschuss.lean"
+      ],
+      "historisch": [
+        "NOR12019940",
+        "NOR40078742"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
       "nummer": "80",
       "dokumentnummer": "NOR12019942",
       "hash": "sha256:22a838a6b14eb32fb85fac9e36960779db0fcb2fe26df4845da8decb84f4c066",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/GenG/Aufloesung.lean"
+        "AustrianLawLean/GenG/Aufloesung.lean",
+        "AustrianLawLean/GenG/Nachschuss.lean"
       ]
     },
     {
@@ -978,6 +1013,220 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/GenG/Aufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR12019945",
+      "hash": "sha256:10840ffaf78016b86832c428fc97652ffc088577be8ac6b501725b16f8cd984f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Nachschuss.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR12019946",
+      "hash": "sha256:4f238816b920d6fbe13a67b40372569d854a40829e0c548bffd155cdffb4403c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Nachschuss.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "94b",
+      "dokumentnummer": "NOR40014548",
+      "hash": "sha256:85f3c11750ce6b5dde0e878049e7ff66fd120db98f3e52c9d35413cd29594915",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Nachschuss.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "Art. 11 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40098054",
+      "hash": "sha256:81cc2012efa42ab83a3b4d93a31d1088dc2be03066537eddcbd92b12ff3ce7c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Nachschuss.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR40263653",
+      "hash": "sha256:0f2ec19842b19df4a225d50c8d99f18a91dc0e892c2638df6e2792b3831c2515",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/VereinWirdGenossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR12019954",
+      "hash": "sha256:b1c9be50ac5a6e6f02b6899f512a03860a134e1444322e4c80774622a3d229a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/VereinWirdGenossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "91a",
+      "dokumentnummer": "NOR40263655",
+      "hash": "sha256:d93ff41b5ed79c6cf8cbb169b0ce86da3d7a18391da929d6480ae40427baafc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/VereinWirdGenossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR12019955",
+      "hash": "sha256:11d7205bebd739032de2469defec184047176a02e3ac205438e36829264d460c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/VereinWirdGenossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR12019957",
+      "hash": "sha256:63554b37d6e421202da193d088e8f4e6f8a74f84fc1401d02da0939f839406b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/VereinWirdGenossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "94a",
+      "dokumentnummer": "NOR40263654",
+      "hash": "sha256:6dd34df4411808c959aa5cf87d1975ff9076045be53e1e73d4a6abfc1e398369",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/VereinWirdGenossenschaft.lean"
+      ],
+      "historisch": [
+        "NOR12019956"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR12019958",
+      "hash": "sha256:14ca49ed82d8d7887d19e1411df80a98804baa0c82dfc7772d63b950869b7865",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/VereinWirdGenossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR40275604",
+      "hash": "sha256:e3806c575b9e8b21cd1fb9d340f72b5fde43ab174d470966ec4571c61844ca5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Strafen.lean"
+      ],
+      "historisch": [
+        "NOR40014547"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "94g",
+      "dokumentnummer": "NOR40173823",
+      "hash": "sha256:d2b2c7e4d95dac1fb69ccb846b2b22accc5a20baa8c1de0f739413694acea1c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "94j",
+      "dokumentnummer": "NOR40233216",
+      "hash": "sha256:7901445988e3344a89f742ae74ef68d9f9d0b878da4d186ffda05be044b839da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "Art. 3 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR12160138",
+      "hash": "sha256:11220d842cf13830a0dc3bfe1a14e134ffd3f2e16226a687f8c1c08925e45f8c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Nachschuss.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "Art. 3 §",
+      "nummer": "3",
+      "dokumentnummer": "NOR12160139",
+      "hash": "sha256:d16a5d5b63264336796f4423e5968644a7e8df31f357ce8a4789e7315b7da570",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GenG/Nachschuss.lean"
       ]
     }
   ],
