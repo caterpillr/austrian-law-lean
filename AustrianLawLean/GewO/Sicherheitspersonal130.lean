@@ -1,3 +1,4 @@
+import AustrianLawLean.GewO.Aussage
 import AustrianLawLean.GewO.Ausnahmen3
 import AustrianLawLean.GewO.Gewerbe
 import AustrianLawLean.GewO.Bestellungen54
@@ -39,11 +40,12 @@ RIS-Abfrage vom 25. Dezember 2026 (Rechtssätze): VwGH ‚GewO 1994 § 130‘ 12
 * **VwGH Ra 2025/11/0065** (28. April 2026) und **Ra 2026/01/0089** (3. August 2026): Die Sicherheitsgewerbe geben keine Befugnis zur Parteienvertretung vor Behörden:
   ECLI:AT:VWGH:2026:RA2026010089.L01 »Mangels ausdrücklicher Regelung einer Befugnis zur Parteienvertretung vor Verwaltungsbehörden und Gerichten ist die Parteienvertretung«
   dort für Auskünfte aus der Zulassungsevidenz nicht vom Berechtigungsumfang erfasst. Nicht gerechnet.
+* **VwGH Ro 2025/04/0021** (25. November 2025, § 130 Abs 8 bis 10): ECLI:AT:VWGH:2025:RO2025040021.J03 »zeitigt weder für den Gewerbeinhaber noch für den betreffenden Arbeitnehmer unmittelbare Rechtsfolgen«. Die Ergebnisse ändert das nicht.
 
 ## Befunde
 
-* **Ein Bewacher darf keine fremden Aufgaben an sich ziehen; in allen anderen Fragen gilt nur, was der Absatz nennt.** Was nicht genannt ist, ist ‚aus dieser Stelle nicht‘, nicht verboten.
-* **Für die Gewerbelegitimation gelten andere Versagungsgründe als sonst (`legitimation_abweichend`).** Bei Sicherheitsgewerben zählt eine Verurteilung anders als in § 62 Abs 4.
+* **Berufsdetektive dürfen bewegliche Sachen auch bewachen, wenn das mit dem Schutz von Personen zusammenhängt (`detektiv_bewacht_beim_personenschutz`).** Für andere Fälle folgt aus der Stelle nichts.
+* **Für die Gewerbelegitimation gelten andere Versagungsgründe als sonst (`legitimation_abweichend`).** Bei Arbeitnehmern von Berufsdetektiven zählt eine Verurteilung anders als in § 62 Abs 4.
 
 ## Annahmen
 
@@ -58,10 +60,11 @@ RIS-Abfrage vom 25. Dezember 2026 (Rechtssätze): VwGH ‚GewO 1994 § 130‘ 12
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 130 GewO | `detektiv_bewacht_nur_beim_personenschutz`, `bezeichnungen130`, `untersuchungsgrenze_nur_z2_z4`, `verschwiegenheit_und_legitimation`, `legitimation_abweichend`, `verwendbare_arbeitnehmer`
+-- Modultabelle: § 130 GewO | `detektiv_bewacht_beim_personenschutz`, `bezeichnungen130`, `untersuchungsgrenze_nur_z2_z4`, `verschwiegenheit_und_legitimation`, `legitimation_abweichend`, `verwendbare_arbeitnehmer`
 
 namespace AustrianLawLean.GewO.Sicherheitspersonal130
 
+open AustrianLawLean.GewO (Aussage)
 open AustrianLawLean.GewO.Ausnahmen3 (seit)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -153,10 +156,11 @@ def untersuchungsgrenze (tag : Datum) (t : Taetigkeit129) (beeintraechtigt : Wer
     | .andere => .nichtGeregelt
     | _ => match beeintraechtigt with | .ja => .verboten | .nein => .gestattet | .offen => .offen)
 
-/-- **§ 130 Abs 4 Satz 2:** Anordnungen der Organe des öffentlichen Sicherheitsdienstes zu dieser Grenze ist unverzüglich Folge zu leisten (`true`: Pflicht).
+/-- **§ 130 Abs 4 Satz 2:** Anordnungen der Organe des öffentlichen Sicherheitsdienstes zu dieser Grenze ist unverzüglich Folge zu leisten (`true`: Pflicht). Ohne eine solche
+    Anordnung und bei anderen Tätigkeiten regelt der Satz nichts.
     * @key 10007517/p130/abs4/satz2 -/
-def anordnungZuBefolgen (tag : Datum) (t : Taetigkeit129) (anordnungOrganSicherheitsdienst : Bool) : Option Bool :=
-  seit fassung130 tag (decide (t ≠ .andere) && anordnungOrganSicherheitsdienst)
+def anordnungZuBefolgen (tag : Datum) (t : Taetigkeit129) (anordnungOrganSicherheitsdienst : Bool) : Option (Aussage Bool) :=
+  seit fassung130 tag (if decide (t ≠ .andere) && anordnungOrganSicherheitsdienst then .gilt true else .nichtGeregelt)
 
 /-- Wer über eine Angelegenheit schweigen soll. -/
 inductive Geheimnistraeger where
@@ -191,12 +195,11 @@ structure Legitimationspflicht where
   deriving DecidableEq, Repr
 
 /-- **§ 130 Abs 6:** Berufsdetektive und ihre Arbeitnehmer führen bei den Tätigkeiten des § 129 Abs 1 die Legitimation mit (§ 62, Paket 2); auf Verlangen eines Organs weisen sie sie
-    vor und händigen sie aus. Privaten gegenüber sagt der Absatz nichts.
+    vor und händigen sie aus. Privaten gegenüber und außerhalb dieser Tätigkeiten sagt der Absatz nichts.
     * @key 10007517/p130/abs6 -/
-def legitimationspflicht (tag : Datum) (p : Geheimnistraeger) (beiTaetigkeit129Abs1 verlangtVonOrgan : Bool) : Option Legitimationspflicht :=
+def legitimationspflicht (tag : Datum) (p : Geheimnistraeger) (beiTaetigkeit129Abs1 verlangtVonOrgan : Bool) : Option (Aussage Legitimationspflicht) :=
   seit fassung130 tag (
-    let pflichtig := decide (p ≠ .andere) && beiTaetigkeit129Abs1
-    ⟨pflichtig, pflichtig && verlangtVonOrgan⟩)
+    if decide (p = .andere) || !beiTaetigkeit129Abs1 then .nichtGeregelt else .gilt ⟨true, verlangtVonOrgan⟩)
 
 /-- **§ 130 Abs 7:** ‚Abweichend von § 62 Abs. 4 zweiter Satz‘ ist die Legitimation eines Arbeitnehmers zu versagen, wenn eine dem § 13 Abs 1 entsprechende Verurteilung
     vorliegt (die Schwellen des § 13 Abs 1, nicht die drei Monate des § 62) und die gleiche oder eine ähnliche Straftat bei den Tätigkeiten des § 129 Abs 1 zu befürchten ist. Dieselben
@@ -271,7 +274,7 @@ def mitteilungUnzuverlaessig (tag : Datum) (nachAbs9BekanntGegeben : Bool) (unzu
 
 def tag0 : Datum := ⟨2026, 12, 25⟩
 
-theorem detektiv_bewacht_nur_beim_personenschutz :
+theorem detektiv_bewacht_beim_personenschutz :
     bewachungDurchDetektiv tag0 true true .ja = some .nebenrecht ∧ bewachungDurchDetektiv tag0 true true .nein = some .ausDieserStelleNicht ∧
     bewachungDurchDetektiv tag0 true false .ja = some .ausDieserStelleNicht ∧ bewachungDurchDetektiv tag0 false true .ja = some .ausDieserStelleNicht ∧
     bewachungDurchDetektiv tag0 true true .offen = some .offen ∧ fahrzeugbegleitung tag0 true = some .nebenrecht ∧
@@ -287,17 +290,18 @@ theorem bezeichnungen130 :
 
 theorem untersuchungsgrenze_nur_z2_z4 :
     untersuchungsgrenze tag0 .z2 .ja = some .verboten ∧ untersuchungsgrenze tag0 .z4 .nein = some .gestattet ∧
-    untersuchungsgrenze tag0 .andere .ja = some .nichtGeregelt ∧ anordnungZuBefolgen tag0 .z2 true = some true ∧
-    anordnungZuBefolgen tag0 .andere true = some false ∧ anordnungZuBefolgen tag0 .z4 false = some false := by decide
+    untersuchungsgrenze tag0 .andere .ja = some .nichtGeregelt ∧ anordnungZuBefolgen tag0 .z2 true = some (.gilt true) ∧
+    anordnungZuBefolgen tag0 .andere true = some .nichtGeregelt ∧ anordnungZuBefolgen tag0 .z4 false = some .nichtGeregelt := by decide
 
 theorem verschwiegenheit_und_legitimation :
     verschwiegenheit tag0 .arbeitnehmerDesDetektivs true false = some .verschwiegen ∧
     verschwiegenheit tag0 .berufsdetektivGewerbetreibender true true = some .entbunden ∧
     verschwiegenheit tag0 .berufsdetektivGewerbetreibender false false = some .keinePflichtNachAbs5 ∧
     verschwiegenheit tag0 .andere true false = some .keinePflichtNachAbs5 ∧
-    legitimationspflicht tag0 .arbeitnehmerDesDetektivs true true = some ⟨true, true⟩ ∧
-    legitimationspflicht tag0 .berufsdetektivGewerbetreibender true false = some ⟨true, false⟩ ∧
-    legitimationspflicht tag0 .berufsdetektivGewerbetreibender false true = some ⟨false, false⟩ := by decide
+    legitimationspflicht tag0 .arbeitnehmerDesDetektivs true true = some (.gilt ⟨true, true⟩) ∧
+    legitimationspflicht tag0 .berufsdetektivGewerbetreibender true false = some (.gilt ⟨true, false⟩) ∧
+    legitimationspflicht tag0 .berufsdetektivGewerbetreibender false true = some .nichtGeregelt ∧
+    legitimationspflicht tag0 .andere true true = some .nichtGeregelt := by decide
 
 /-- Ein Listendelikt mit einem Tag Freiheitsstrafe: Nach § 62 Abs 4 (Paket 2) kein Versagungsgrund, nach § 130 Abs 7 bei Wiederholungsgefahr sehr wohl. -/
 theorem legitimation_abweichend :

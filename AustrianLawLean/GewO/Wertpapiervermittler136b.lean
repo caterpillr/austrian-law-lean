@@ -63,6 +63,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.GewO.Sicherheitspersonal130 (Berechtigung ausW)
 open AustrianLawLean.GewO.Vermoegensberatung136
+open AustrianLawLean.GewO.EntzugNachWegfall (Entzug entzugBinnenZweiMonaten)
 open AustrianLawLean.Grundlagen.Fristende
 open AustrianLawLean.GewO.Bestellungen54 (Erlaubnis)
 

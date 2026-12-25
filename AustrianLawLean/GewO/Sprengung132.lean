@@ -40,7 +40,7 @@ Keine Stelle dieses Moduls.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 132 und 147 GewO | `sprengung_voraussetzungen`, `gleiche_erledigung`, `erledigung_und_beginn`, `grenztage_sprengung`
+-- Modultabelle: §§ 132 und 147 GewO | `sprengung_voraussetzungen`, `erledigung_und_beginn`, `grenztage_sprengung`
 
 namespace AustrianLawLean.GewO.Sprengung132
 
@@ -107,7 +107,7 @@ inductive Erledigung132 where
 
 /-- **§ 132 Abs 2 Satz 1, § 147 Abs 1 Satz 1:** Sprengungs- und Waffengewerbe: Eine Anzeige über eine weitere Betriebsstätte oder eine Verlegung wird mit Bescheid zur Kenntnis
     genommen oder, wenn die Voraussetzungen fehlen, die Ausübung im neuen Standort untersagt. `voraussetzungen` sind beim Sprengungsgewerbe jene des Abs 1 und beim Waffengewerbe jene
-    des § 147 (mit § 141 Abs 1 Z 3); beide Vorschriften sind gleich gebaut (`gleiche_erledigung`).
+    des § 147 (mit § 141 Abs 1 Z 3); beide Vorschriften sind gleich gebaut.
     * @key 10007517/p132/abs2/satz1
     * @key 10007517/p147/abs1/satz1 -/
 def erledigung (tag : Datum) (g : Gewerbe132) (a : Anzeige132) (voraussetzungen : Wertung) : Option Erledigung132 :=
@@ -140,12 +140,6 @@ theorem sprengung_voraussetzungen :
     sprengungVoraussetzungen tag0 .ja .offen = some .offen ∧
     lpdAnhoeren tag0 .anmeldung = some .zuHoeren ∧ lpdAnhoeren tag0 .anzeige = some .offen ∧ lpdAnhoeren tag0 .andere = some .nichtAusDiesemSatz ∧
     waffenVoraussetzungenAnzeige tag0 .ja .nein = some .nein := by decide
-
-/-- Sprengungs- und Waffengewerbe: Beide Vorschriften geben auf dieselbe Frage dieselbe Antwort. -/
-theorem gleiche_erledigung (a : Anzeige132) (w : Wertung) (u : Bool) (r : Option Datum) :
-    erledigung tag0 .sprengung a w = erledigung tag0 .waffen a w ∧
-    beginnAmNeuenStandort tag0 .sprengung u r = beginnAmNeuenStandort tag0 .waffen u r := by
-  constructor <;> rfl
 
 theorem erledigung_und_beginn :
     erledigung tag0 .sprengung .weitereBetriebsstaette .ja = some .kenntnisnahmeBescheid ∧

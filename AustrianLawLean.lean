@@ -2157,6 +2157,7 @@ import AustrianLawLean.GewO.Betriebsstaetten46
 import AustrianLawLean.GewO.Bezeichnung63
 import AustrianLawLean.GewO.Endigung85
 import AustrianLawLean.GewO.Entziehung87
+import AustrianLawLean.GewO.EntzugNachWegfall
 import AustrianLawLean.GewO.Erloeschen80
 import AustrianLawLean.GewO.Feilbieten53
 import AustrianLawLean.GewO.Fortbetrieb41

@@ -74,6 +74,8 @@ RIS-Abfrage vom 25. Dezember 2026 (Rechtssätze): VwGH ‚GewO 1994 § 137‘ 16
 
 ### § 137a Abs 2 Z 1: oder
 
+**Art:** Unionsrecht
+
 Die Ausnahme der Z 1 nennt zwei Buchstaben mit ‚oder‘; die Richtlinie (EU) 2016/97 (Art 2 Abs 2 lit a) verlangt sie dem Wortlaut nach gemeinsam. `nichtAnzuwenden` gibt ein Ergebnis nur, wenn beide Lesarten übereinstimmen.
 
 ## Befunde
@@ -340,9 +342,11 @@ def istAufnahmestaat (tag : Datum) (herkunft staat : Nat) (praesenzOderDienstlei
 def istZweigniederlassung (tag : Datum) (herkunft staat : Nat) (agenturOderZweig : Bool) : Option Bool :=
   seit fassung137 tag (agenturOderZweig && decide (staat ≠ herkunft))
 
-/-- **§ 137 Abs 5 Z 6:** Beratung: eine persönliche Empfehlung an einen Kunden, auf dessen Wunsch oder auf Initiative des Vermittlers.
+/-- **§ 137 Abs 5 Z 6:** Beratung: die Abgabe einer persönlichen Empfehlung an einen Kunden, auf dessen Wunsch oder auf Initiative des Vermittlers, hinsichtlich eines
+    oder mehrerer Versicherungsverträge. Alle vier Merkmale müssen vorliegen.
     * @key 10007517/p137/abs5/z6 -/
-def istBeratung (tag : Datum) (persoenlicheEmpfehlung : Bool) : Option Bool := seit fassung137 tag persoenlicheEmpfehlung
+def istBeratung (tag : Datum) (persoenlicheEmpfehlung anEinenKunden aufWunschDesKundenOderInitiativeDesVermittlers zuVersicherungsvertraegen : Bool) : Option Bool :=
+  seit fassung137 tag (persoenlicheEmpfehlung && anEinenKunden && aufWunschDesKundenOderInitiativeDesVermittlers && zuVersicherungsvertraegen)
 
 /-- Die Produkte, die kein Versicherungsanlageprodukt sind (lit a bis e). -/
 inductive Anlageausnahme where
@@ -433,7 +437,8 @@ theorem definitionen_137 :
     herkunftsstaat tag0 ⟨true, 1, some 2, 3⟩ = some 1 ∧ herkunftsstaat tag0 ⟨false, 1, some 2, 3⟩ = some 2 ∧
     herkunftsstaat tag0 ⟨false, 1, none, 3⟩ = some 3 ∧ istAufnahmestaat tag0 1 2 true = some true ∧ istAufnahmestaat tag0 1 1 true = some false ∧
     istAufnahmestaat tag0 1 2 false = some false ∧ istZweigniederlassung tag0 1 2 true = some true ∧ istZweigniederlassung tag0 1 1 true = some false ∧
-    istZweigniederlassung tag0 1 2 false = some false ∧ istBeratung tag0 true = some true ∧ istBeratung tag0 false = some false ∧
+    istZweigniederlassung tag0 1 2 false = some false ∧ istBeratung tag0 true true true true = some true ∧ istBeratung tag0 false true true true = some false ∧ istBeratung tag0 true false true true = some false ∧
+    istBeratung tag0 true true false true = some false ∧ istBeratung tag0 true true true false = some false ∧
     versicherungsanlageprodukt tag0 true true .keine = some true ∧ versicherungsanlageprodukt tag0 true true .nichtleben = some false ∧
     versicherungsanlageprodukt tag0 false true .keine = some false ∧ versicherungsanlageprodukt tag0 true false .keine = some false ∧
     dauerhafterDatentraeger tag0 .ja true = some .ja ∧ dauerhafterDatentraeger tag0 .ja false = some .nein ∧

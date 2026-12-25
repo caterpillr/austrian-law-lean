@@ -64,13 +64,19 @@ RIS-Abfrage vom 25. Dezember 2026 (Rechtssätze): VwGH ‚GewO 1994 § 139‘ 12
 
 ## Befunde
 
-* **Waffen und Munition dürfen nur in der Werkstatt oder im Verkaufslokal verkauft werden (`ort_waffen`).** Ausnahmen: die Schießstätte und, für Druckluftwaffen, Volksbelustigungen.
+* **Waffen und Munition dürfen nur in der Werkstatt oder im Verkaufslokal verkauft werden (`ort_waffen`).** Ausnahmen: auf der Schießstätte Vermieten und Instandsetzen von Schusswaffen und der Schießbedarf, bei Volksbelustigungen das Vermieten von Druckluftwaffen und der Verkauf ihrer Munition.
 * **Schusswaffen, die vor 1871 erzeugt wurden, sind ein Fall ohne Waffengewerbe: 1870 ja, 1871 nein (`waffengewerbe_tabelle`).**
 * **Wer eine Voraussetzung verliert, muss den Betrieb einstellen, bis er sie wieder erfüllt (`voraussetzungen_141`).**
 
 ## Annahmen
 
 * Ob eine Waffe militärisch ist, folgt aus der Verordnung BGBl. Nr. 624/1977 (Kriegsmaterial) und dem WaffG; die Zuordnung ist Eingabe.
+* Druckluft-, CO2-Waffen und Zimmerstutzen sind Schusswaffen; die Munition ist auf der Schießstätte ‚dazugehöriger Schießbedarf‘.
+
+**Wortlautfragen ohne eigenen Rechtssatz (nicht als Spannung geführt)**
+
+* § 139 Abs 4 Satz 1 nennt als Berechtigte auch Inhaber nur einer Berechtigung für nichtmilitärische Gegenstände (Z 1 lit a bis c). Ob sie auf der Schießstätte auch militärische Waffen vermieten dürfen, regelt der Satz nicht ausdrücklich; das Modell folgt dem Wortlaut.
+* § 139 Abs 4 nennt den ‚Verkauf‘, § 139 Abs 3 daneben das ‚Feilbieten‘; ob das Feilbieten auf der Schießstätte oder bei der Volksbelustigung mitgemeint ist, ist `offen`.
 
 ## Nicht modelliert
 
@@ -116,12 +122,27 @@ inductive Gegenstand where
   | alteOderDekoWaffe
   | hiebOderStichwaffe
   | nichtmilitaerischeMunition
-  | militaerischeWaffeOderMunition
+  | militaerischeSchusswaffe
+  | andereMilitaerischeWaffe
+  | militaerischeMunition
   | druckluftCO2Zimmerstutzen
+  /-- Die zu Druckluft-, CO2-Waffen und Zimmerstutzen gehörende Munition. -/
+  | munitionDruckluft
   deriving DecidableEq, Repr
 
 /-- **§ 139 Abs 2 Z 2:** Vor dem Jahr 1871 erzeugt. -/
 def vor1871 (erzeugungsjahr : Nat) : Bool := decide (erzeugungsjahr < 1871)
+
+/-- Munition (nichtmilitärisch, militärisch, für Druckluftwaffen). -/
+def istMunition (g : Gegenstand) : Bool :=
+  decide (g = .nichtmilitaerischeMunition ∨ g = .militaerischeMunition ∨ g = .munitionDruckluft)
+
+/-- Militärische Waffen (ohne Munition). -/
+def istMilitaerischeWaffe (g : Gegenstand) : Bool := decide (g = .militaerischeSchusswaffe ∨ g = .andereMilitaerischeWaffe)
+
+/-- Schusswaffen (ohne die alten und Dekorationswaffen des Abs 2 Z 2). -/
+def istSchusswaffe (g : Gegenstand) : Bool :=
+  decide (g = .schusswaffeNichtMilitaerisch ∨ g = .militaerischeSchusswaffe ∨ g = .druckluftCO2Zimmerstutzen)
 
 /-- **§ 139 Abs 2 Z 1 bis 5:** Ist die Tätigkeit nach Abs 2 kein reglementiertes Gewerbe? Z 5 ist nur mit Verwendung bei der Volksbelustigung erfüllt.
     * @key 10007517/p139/abs2/satz1
@@ -134,9 +155,10 @@ def nichtReglementiert (t : Waffentaetigkeit) (g : Gegenstand) (beiVolksbelustig
   match g with
   | .hiebOderStichwaffe => decide (t = .erzeugung ∨ t = .bearbeitung ∨ t = .instandsetzung ∨ t = .vermieten ∨ t = .handel ∨ t = .vermittlung)
   | .alteOderDekoWaffe => decide (t = .instandsetzung ∨ t = .vermieten ∨ t = .handel ∨ t = .vermittlung ∨ t = .gravierenZiselieren)
-  | .schusswaffeNichtMilitaerisch => decide (t = .gravierenZiselieren)
-  | .druckluftCO2Zimmerstutzen => beiVolksbelustigung && decide (t = .vermieten)
-  | .nichtmilitaerischeMunition | .militaerischeWaffeOderMunition => false
+  | .schusswaffeNichtMilitaerisch | .militaerischeSchusswaffe => decide (t = .gravierenZiselieren)
+  | .druckluftCO2Zimmerstutzen => decide (t = .gravierenZiselieren) || (beiVolksbelustigung && decide (t = .vermieten))
+  | .munitionDruckluft => beiVolksbelustigung && decide (t = .handel)
+  | .nichtmilitaerischeMunition | .andereMilitaerischeWaffe | .militaerischeMunition => false
 
 /-- **§ 139 Abs 1 und 2:** Braucht es das reglementierte Waffengewerbe (§ 94 Z 80)? Abs 2 geht vor. Sonst die Liste des Abs 1; militärische Gegenstände kennen kein Vermieten.
     * @key 10007517/p139/abs1/satz1
@@ -154,14 +176,15 @@ def brauchtWaffengewerbe (tag : Datum) (t : Waffentaetigkeit) (g : Gegenstand) (
     if nichtReglementiert t g beiVolksbelustigung then .keinReglementiertes
     else match t with
       | .erzeugung | .bearbeitung | .instandsetzung | .handel | .vermittlung => .brauchtGewerbe
-      | .vermieten => if decide (g = .militaerischeWaffeOderMunition) then .ausDieserStelleNicht else .brauchtGewerbe
+      | .vermieten => if istMilitaerischeWaffe g || decide (g = .militaerischeMunition) then .ausDieserStelleNicht else .brauchtGewerbe
       | .gravierenZiselieren | .andere => .ausDieserStelleNicht)
 
 /-- Der Ort der Tätigkeit. -/
 inductive Ort139 where
   | betriebsstaette
   | genehmigteSchiessstaette
-  | volksbelustigung
+  /-- Veranstaltung zur Volksbelustigung; `zurVerwendungDort`: zur Verwendung bei dieser Veranstaltung. -/
+  | volksbelustigung (zurVerwendungDort : Bool)
   | sonstwoAussen
   deriving DecidableEq, Repr
 
@@ -177,32 +200,40 @@ structure Waffenberechtigungen where
 
 /-- Die Handlungen der Abs 3 und 4. -/
 inductive Handlung139 where
-  | erzeugungBearbeitungInstandsetzung
-  | feilbietenVerkaufen
-  | vermietenNichtmilitaerisch
-  | vermietenMilitaerisch
-  /-- Vermieten und Instandsetzung von Schusswaffen und Verkauf des dazugehörigen Schießbedarfes. -/
-  | schiessstaettenbetrieb
+  | erzeugung
+  | bearbeitung
+  | instandsetzung
+  | feilbieten
+  | verkaufen
+  | vermieten
   deriving DecidableEq, Repr
 
-/-- **§ 139 Abs 3 und 4:** Was ist außerhalb der Betriebsstätte erlaubt? Auf einer behördlich genehmigten Schießstätte dürfen die nach Abs 1 Z 1 lit a, b oder c oder Z 2 lit a oder b
-    Berechtigten Schusswaffen vermieten, instand setzen und Schießbedarf verkaufen; sonst ist das Vermieten militärischer Waffen unzulässig und das Übrige nur in der Betriebsstätte,
-    ausgenommen die Volksbelustigung (Abs 2 Z 5). In der Betriebsstätte regeln diese Sätze nichts Weiteres.
+/-- **§ 139 Abs 3:** Außerhalb der Betriebsstätte: Erzeugung, Bearbeitung, Instandsetzung, Feilbieten und Verkauf von Waffen und Munition und das Vermieten von nichtmilitärischen
+    Waffen sind unzulässig, ebenso nach Abs 4 Satz 2 das Vermieten militärischer Waffen. Zum Vermieten von Munition sagen die Sätze nichts. -/
+def ortAussen (h : Handlung139) (g : Gegenstand) : Erlaubnis :=
+  if decide (h = .vermieten) && istMunition g then .nichtGeregelt else .verboten
+
+/-- **§ 139 Abs 3 und 4:** Was ist wo erlaubt? Auf einer behördlich genehmigten Schießstätte dürfen die nach Abs 1 Z 1 lit a, b oder c oder Z 2 lit a oder b Berechtigten
+    Schusswaffen vermieten und instand setzen und den dazugehörigen Schießbedarf verkaufen. Bei der Volksbelustigung (Abs 2 Z 5) sind nur das Vermieten von Druckluftwaffen und
+    der Verkauf ihrer Munition zur Verwendung dort ausgenommen. Sonst ist außerhalb der Betriebsstätte verboten, was die Sätze nennen; in der Betriebsstätte verbieten sie nur das
+    Vermieten militärischer Waffen (Abs 4 Satz 2).
     * @key 10007517/p139/abs3
     * @key 10007517/p139/abs4/satz1
     * @key 10007517/p139/abs4/satz2 -/
 def ortErlaubt (tag : Datum) (h : Handlung139) (ort : Ort139) (b : Waffenberechtigungen) (g : Gegenstand) : Option Erlaubnis :=
   seit fassung139 tag (
     match ort with
-    | .betriebsstaette => match h with
-      | .vermietenMilitaerisch => .verboten
-      | _ => .nichtGeregelt
-    | .genehmigteSchiessstaette => match h with
-      | .schiessstaettenbetrieb => if b.z1a || b.z1b || b.z1c || b.z2a || b.z2b then .gestattet else .nichtGeregelt
-      | .erzeugungBearbeitungInstandsetzung | .feilbietenVerkaufen | .vermietenNichtmilitaerisch | .vermietenMilitaerisch => .verboten
-    | .volksbelustigung =>
-      if decide (g = .druckluftCO2Zimmerstutzen) && decide (h = .vermietenNichtmilitaerisch ∨ h = .feilbietenVerkaufen) then .gestattet else .verboten
-    | .sonstwoAussen => .verboten)
+    | .betriebsstaette => if decide (h = .vermieten) && istMilitaerischeWaffe g then .verboten else .nichtGeregelt
+    | .genehmigteSchiessstaette =>
+      if !(b.z1a || b.z1b || b.z1c || b.z2a || b.z2b) then ortAussen h g
+      else if (decide (h = .vermieten ∨ h = .instandsetzung) && istSchusswaffe g) || (decide (h = .verkaufen) && istMunition g) then .gestattet
+      else if (decide (h = .vermieten ∨ h = .instandsetzung) && decide (g = .alteOderDekoWaffe)) || (decide (h = .feilbieten) && istMunition g) then .offen
+      else ortAussen h g
+    | .volksbelustigung dort =>
+      if dort && ((decide (h = .vermieten) && decide (g = .druckluftCO2Zimmerstutzen)) || (decide (h = .verkaufen) && decide (g = .munitionDruckluft))) then .gestattet
+      else if dort && decide (h = .feilbieten) && decide (g = .munitionDruckluft) then .offen
+      else ortAussen h g
+    | .sonstwoAussen => ortAussen h g)
 
 /-! ## § 140: Begriffe -/
 
@@ -290,7 +321,15 @@ def tag0 : Datum := ⟨2026, 12, 25⟩
 
 theorem waffengewerbe_tabelle :
     brauchtWaffengewerbe tag0 .handel .schusswaffeNichtMilitaerisch false = some .brauchtGewerbe ∧
-    brauchtWaffengewerbe tag0 .vermieten .militaerischeWaffeOderMunition false = some .ausDieserStelleNicht ∧
+    brauchtWaffengewerbe tag0 .vermieten .militaerischeSchusswaffe false = some .ausDieserStelleNicht ∧
+    brauchtWaffengewerbe tag0 .vermieten .andereMilitaerischeWaffe false = some .ausDieserStelleNicht ∧
+    brauchtWaffengewerbe tag0 .vermieten .militaerischeMunition false = some .ausDieserStelleNicht ∧
+    brauchtWaffengewerbe tag0 .gravierenZiselieren .militaerischeSchusswaffe false = some .keinReglementiertes ∧
+    brauchtWaffengewerbe tag0 .gravierenZiselieren .andereMilitaerischeWaffe false = some .ausDieserStelleNicht ∧
+    brauchtWaffengewerbe tag0 .gravierenZiselieren .druckluftCO2Zimmerstutzen false = some .keinReglementiertes ∧
+    brauchtWaffengewerbe tag0 .handel .munitionDruckluft true = some .keinReglementiertes ∧
+    brauchtWaffengewerbe tag0 .handel .munitionDruckluft false = some .brauchtGewerbe ∧
+    brauchtWaffengewerbe tag0 .handel .druckluftCO2Zimmerstutzen true = some .brauchtGewerbe ∧
     brauchtWaffengewerbe tag0 .vermieten .schusswaffeNichtMilitaerisch false = some .brauchtGewerbe ∧
     brauchtWaffengewerbe tag0 .erzeugung .hiebOderStichwaffe false = some .keinReglementiertes ∧
     brauchtWaffengewerbe tag0 .instandsetzung .alteOderDekoWaffe false = some .keinReglementiertes ∧
@@ -304,15 +343,29 @@ theorem waffengewerbe_tabelle :
     vor1871 1870 = true ∧ vor1871 1871 = false := by decide
 
 theorem ort_waffen :
-    ortErlaubt tag0 .feilbietenVerkaufen .sonstwoAussen ⟨true, true, true, true, true⟩ .schusswaffeNichtMilitaerisch = some .verboten ∧
-    ortErlaubt tag0 .schiessstaettenbetrieb .genehmigteSchiessstaette ⟨true, false, false, false, false⟩ .schusswaffeNichtMilitaerisch = some .gestattet ∧
-    ortErlaubt tag0 .schiessstaettenbetrieb .genehmigteSchiessstaette ⟨false, false, false, false, false⟩ .schusswaffeNichtMilitaerisch = some .nichtGeregelt ∧
-    ortErlaubt tag0 .vermietenMilitaerisch .genehmigteSchiessstaette ⟨true, true, true, true, true⟩ .militaerischeWaffeOderMunition = some .verboten ∧
-    ortErlaubt tag0 .vermietenMilitaerisch .betriebsstaette ⟨true, true, true, true, true⟩ .militaerischeWaffeOderMunition = some .verboten ∧
-    ortErlaubt tag0 .feilbietenVerkaufen .betriebsstaette ⟨true, true, true, true, true⟩ .schusswaffeNichtMilitaerisch = some .nichtGeregelt ∧
-    ortErlaubt tag0 .vermietenNichtmilitaerisch .volksbelustigung ⟨true, true, true, false, false⟩ .druckluftCO2Zimmerstutzen = some .gestattet ∧
-    ortErlaubt tag0 .vermietenNichtmilitaerisch .volksbelustigung ⟨true, true, true, false, false⟩ .schusswaffeNichtMilitaerisch = some .verboten ∧
-    ortErlaubt tag0 .erzeugungBearbeitungInstandsetzung .volksbelustigung ⟨true, true, true, false, false⟩ .druckluftCO2Zimmerstutzen = some .verboten := by
+    ortErlaubt tag0 .verkaufen .sonstwoAussen ⟨true, true, true, true, true⟩ .schusswaffeNichtMilitaerisch = some .verboten ∧
+    ortErlaubt tag0 .vermieten .sonstwoAussen ⟨true, true, true, true, true⟩ .militaerischeSchusswaffe = some .verboten ∧
+    ortErlaubt tag0 .vermieten .sonstwoAussen ⟨true, true, true, true, true⟩ .nichtmilitaerischeMunition = some .nichtGeregelt ∧
+    ortErlaubt tag0 .verkaufen .sonstwoAussen ⟨true, true, true, true, true⟩ .militaerischeMunition = some .verboten ∧
+    ortErlaubt tag0 .vermieten .genehmigteSchiessstaette ⟨true, false, false, false, false⟩ .schusswaffeNichtMilitaerisch = some .gestattet ∧
+    ortErlaubt tag0 .vermieten .genehmigteSchiessstaette ⟨false, false, false, true, false⟩ .militaerischeSchusswaffe = some .gestattet ∧
+    ortErlaubt tag0 .instandsetzung .genehmigteSchiessstaette ⟨true, false, false, false, false⟩ .druckluftCO2Zimmerstutzen = some .gestattet ∧
+    ortErlaubt tag0 .verkaufen .genehmigteSchiessstaette ⟨true, false, false, false, false⟩ .militaerischeMunition = some .gestattet ∧
+    ortErlaubt tag0 .feilbieten .genehmigteSchiessstaette ⟨true, false, false, false, false⟩ .nichtmilitaerischeMunition = some .offen ∧
+    ortErlaubt tag0 .instandsetzung .genehmigteSchiessstaette ⟨true, false, false, false, false⟩ .alteOderDekoWaffe = some .offen ∧
+    ortErlaubt tag0 .verkaufen .genehmigteSchiessstaette ⟨true, true, true, true, true⟩ .schusswaffeNichtMilitaerisch = some .verboten ∧
+    ortErlaubt tag0 .erzeugung .genehmigteSchiessstaette ⟨true, true, true, true, true⟩ .schusswaffeNichtMilitaerisch = some .verboten ∧
+    ortErlaubt tag0 .vermieten .genehmigteSchiessstaette ⟨false, false, false, false, false⟩ .schusswaffeNichtMilitaerisch = some .verboten ∧
+    ortErlaubt tag0 .vermieten .betriebsstaette ⟨true, true, true, true, true⟩ .andereMilitaerischeWaffe = some .verboten ∧
+    ortErlaubt tag0 .vermieten .betriebsstaette ⟨true, true, true, true, true⟩ .militaerischeMunition = some .nichtGeregelt ∧
+    ortErlaubt tag0 .verkaufen .betriebsstaette ⟨true, true, true, true, true⟩ .schusswaffeNichtMilitaerisch = some .nichtGeregelt ∧
+    ortErlaubt tag0 .vermieten (.volksbelustigung true) ⟨true, true, true, false, false⟩ .druckluftCO2Zimmerstutzen = some .gestattet ∧
+    ortErlaubt tag0 .vermieten (.volksbelustigung false) ⟨true, true, true, false, false⟩ .druckluftCO2Zimmerstutzen = some .verboten ∧
+    ortErlaubt tag0 .verkaufen (.volksbelustigung true) ⟨true, true, true, false, false⟩ .munitionDruckluft = some .gestattet ∧
+    ortErlaubt tag0 .feilbieten (.volksbelustigung true) ⟨true, true, true, false, false⟩ .munitionDruckluft = some .offen ∧
+    ortErlaubt tag0 .verkaufen (.volksbelustigung true) ⟨true, true, true, false, false⟩ .druckluftCO2Zimmerstutzen = some .verboten ∧
+    ortErlaubt tag0 .vermieten (.volksbelustigung true) ⟨true, true, true, false, false⟩ .schusswaffeNichtMilitaerisch = some .verboten ∧
+    ortErlaubt tag0 .bearbeitung (.volksbelustigung true) ⟨true, true, true, false, false⟩ .druckluftCO2Zimmerstutzen = some .verboten := by
   decide
 
 theorem begriffe_140 :
@@ -355,7 +408,7 @@ theorem fassungsgrenzen_139_141 :
 /-- Jede Funktion antwortet ab dem Beginn ihrer Fassung und am Tag davor nicht. -/
 theorem grenztage_waffen :
     (brauchtWaffengewerbe ⟨2002, 7, 31⟩ .handel .schusswaffeNichtMilitaerisch false).isNone = true ∧ (brauchtWaffengewerbe ⟨2002, 8, 1⟩ .handel .schusswaffeNichtMilitaerisch false).isSome = true ∧
-    (ortErlaubt ⟨2002, 7, 31⟩ .feilbietenVerkaufen .sonstwoAussen ⟨true, true, true, true, true⟩ .schusswaffeNichtMilitaerisch).isNone = true ∧ (ortErlaubt ⟨2002, 8, 1⟩ .feilbietenVerkaufen .sonstwoAussen ⟨true, true, true, true, true⟩ .schusswaffeNichtMilitaerisch).isSome = true ∧
+    (ortErlaubt ⟨2002, 7, 31⟩ .verkaufen .sonstwoAussen ⟨true, true, true, true, true⟩ .schusswaffeNichtMilitaerisch).isNone = true ∧ (ortErlaubt ⟨2002, 8, 1⟩ .verkaufen .sonstwoAussen ⟨true, true, true, true, true⟩ .schusswaffeNichtMilitaerisch).isSome = true ∧
     (istMilitaerisch ⟨2002, 7, 31⟩ true true false).isNone = true ∧ (istMilitaerisch ⟨2002, 8, 1⟩ true true false).isSome = true ∧
     (patronenladenIstErzeugung ⟨2002, 7, 31⟩ .handel true).isNone = true ∧ (patronenladenIstErzeugung ⟨2002, 8, 1⟩ .handel true).isSome = true ∧
     (nebenrecht142 ⟨2002, 7, 31⟩ .patronenLaden ⟨true, true, true, true, true⟩).isNone = true ∧ (nebenrecht142 ⟨2002, 8, 1⟩ .patronenLaden ⟨true, true, true, true, true⟩).isSome = true := by decide +kernel
@@ -374,11 +427,12 @@ theorem jede_taetigkeit_allein :
     nichtReglementiert .handel .alteOderDekoWaffe false = true ∧
     nichtReglementiert .vermittlung .alteOderDekoWaffe false = true ∧
     nichtReglementiert .gravierenZiselieren .alteOderDekoWaffe false = true ∧
-    ortErlaubt tag0 .schiessstaettenbetrieb .genehmigteSchiessstaette ⟨true, false, false, false, false⟩ .schusswaffeNichtMilitaerisch = some .gestattet ∧
-    ortErlaubt tag0 .schiessstaettenbetrieb .genehmigteSchiessstaette ⟨false, true, false, false, false⟩ .schusswaffeNichtMilitaerisch = some .gestattet ∧
-    ortErlaubt tag0 .schiessstaettenbetrieb .genehmigteSchiessstaette ⟨false, false, true, false, false⟩ .schusswaffeNichtMilitaerisch = some .gestattet ∧
-    ortErlaubt tag0 .schiessstaettenbetrieb .genehmigteSchiessstaette ⟨false, false, false, true, false⟩ .schusswaffeNichtMilitaerisch = some .gestattet ∧
-    ortErlaubt tag0 .schiessstaettenbetrieb .genehmigteSchiessstaette ⟨false, false, false, false, true⟩ .schusswaffeNichtMilitaerisch = some .gestattet ∧
-    ortErlaubt tag0 .feilbietenVerkaufen .volksbelustigung ⟨true, true, true, false, false⟩ .druckluftCO2Zimmerstutzen = some .gestattet := by decide +kernel
+    ortErlaubt tag0 .vermieten .genehmigteSchiessstaette ⟨true, false, false, false, false⟩ .schusswaffeNichtMilitaerisch = some .gestattet ∧
+    ortErlaubt tag0 .vermieten .genehmigteSchiessstaette ⟨false, true, false, false, false⟩ .schusswaffeNichtMilitaerisch = some .gestattet ∧
+    ortErlaubt tag0 .vermieten .genehmigteSchiessstaette ⟨false, false, true, false, false⟩ .schusswaffeNichtMilitaerisch = some .gestattet ∧
+    ortErlaubt tag0 .vermieten .genehmigteSchiessstaette ⟨false, false, false, true, false⟩ .schusswaffeNichtMilitaerisch = some .gestattet ∧
+    ortErlaubt tag0 .vermieten .genehmigteSchiessstaette ⟨false, false, false, false, true⟩ .schusswaffeNichtMilitaerisch = some .gestattet ∧
+    nichtReglementiert .gravierenZiselieren .militaerischeSchusswaffe false = true ∧
+    nichtReglementiert .handel .militaerischeSchusswaffe false = false := by decide +kernel
 
 end AustrianLawLean.GewO.Waffen139

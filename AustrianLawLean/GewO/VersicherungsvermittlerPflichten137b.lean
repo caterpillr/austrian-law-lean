@@ -1,4 +1,9 @@
+import AustrianLawLean.GewO.Aussage
 import AustrianLawLean.GewO.Ausnahmen3
+import AustrianLawLean.GewO.Baumeister99
+import AustrianLawLean.GewO.Entziehung87
+import AustrianLawLean.GewO.EntzugNachWegfall
+import AustrianLawLean.GewO.Immobilien117
 import AustrianLawLean.GewO.Sicherheitspersonal130
 import AustrianLawLean.GewO.Vermoegensberatung136
 import AustrianLawLean.Grundlagen.Fristende
@@ -103,15 +108,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-RIS-Abfrage vom 25. Dezember 2026 (Rechtssätze): VwGH ‚GewO 1994 § 137c‘ 7, ‚§ 138‘ keine; Justiz ‚§ 138‘ keine.
+RIS-Abfrage vom 25. Dezember 2026 (Rechtssätze): VwGH ‚GewO 1994 § 137b‘ 8, ‚§ 137c‘ 7, ‚§ 138‘ keine; Justiz ‚§ 138‘ keine.
 
+* **VwGH Ro 2021/04/0021** und **Ro 2024/04/0013** (1. Februar und 20. Dezember 2024, § 137b Abs 1): ‚Leitungsorgan‘ sind die organschaftlichen Vertreter; ein gewerberechtlicher Geschäftsführer ist es als solcher nicht. Betrifft, wie die Eingabe `leitungMassgeblich` zuzuordnen ist.
 * **VwGH 2008/04/0191** und **2008/04/0235** (26. November 2010, zur Fassung vor 2018): Beginn erst mit Eintragung. ECLI:AT:VWGH:2010:2008040235.X01 »darf der Anmelder mit der Gewerbeausübung erst ab dem Zeitpunkt der Eintragung in das Versicherungsvermittlerregister beginnen«.
 
-## Spannungen
+**Wortlautfragen ohne eigenen Rechtssatz (nicht als Spannung geführt)**
 
-### ‚nach der Mitteilung‘
-
-§ 137d Abs 2 und § 137e Abs 2 erlauben den Beginn einen Monat ‚nach der Mitteilung‘, ohne zu sagen, ob die des Vermittlers oder die der Behörde gemeint ist. `auslandAufnahme` gibt ein Ergebnis nur, wenn beide übereinstimmen.
+* § 137d Abs 2 und § 137e Abs 2 erlauben den Beginn einen Monat ‚nach der Mitteilung‘, ohne zu sagen, ob die des Vermittlers oder die der Behörde gemeint ist. `auslandAufnahme` gibt ein Ergebnis nur, wenn beide übereinstimmen.
 
 ## Befunde
 
@@ -126,10 +130,11 @@ RIS-Abfrage vom 25. Dezember 2026 (Rechtssätze): VwGH ‚GewO 1994 § 137c‘ 7
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10007517/p137b/abs3a: Lehrplan.
+* @nicht-modelliert 10007517/p137b/abs3a/satz1: Begriffsbestimmung der Lehrgänge.
+* @nicht-modelliert 10007517/p137b/abs3a/satz2: Aufgabe der Fachorganisationen.
+* @nicht-modelliert 10007517/p137b/abs3a/satz4: Bestätigung durch die Ministerin oder den Minister.
 * @nicht-modelliert 10007517/p137b/abs4: Verordnungsermächtigung.
 * @nicht-modelliert 10007517/p137b/abs6/satz1: Aufgabe der Behörde ohne Rechtsfolge.
-* @nicht-modelliert 10007517/p137b/abs6/satz2: Aufzeichnungspflicht der Behörde.
 * @nicht-modelliert 10007517/p137b/abs7/satz4: Verweis in das VI. Hauptstück.
 * @nicht-modelliert 10007517/p137b/abs7/satz5: Verweis in das VI. Hauptstück.
 * @nicht-modelliert 10007517/p137c/abs6: Vermerk im GISA.
@@ -141,7 +146,7 @@ RIS-Abfrage vom 25. Dezember 2026 (Rechtssätze): VwGH ‚GewO 1994 § 137c‘ 7
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 137b, 137c, 137d, 137e und 138 GewO | `eignung_und_einsatz`, `schulung_137b`, `schulung_wie_136a`, `mindestsummen_nach_stichtag`, `versicherung_genuegt_137c`, `haftungserklaerung`
+-- Modultabelle: §§ 137b, 137c, 137d, 137e und 138 GewO | `eignung_und_einsatz`, `schulung_137b`, `schulung_wie_136a`, `mindestsummen_nach_stichtag`, `versicherung_genuegt_137c`, `haftungserklaerung`, `aufzeichnungen_und_institutionen`, `entzug_ueberall_gleich`
 
 namespace AustrianLawLean.GewO.VersicherungsvermittlerPflichten137b
 
@@ -153,6 +158,8 @@ open AustrianLawLean.Grundlagen.Sammlungsrecht (monatsfristRueckwaerts)
 open AustrianLawLean.GewO.Bestellungen54 (Erlaubnis)
 open AustrianLawLean.GewO.Sicherheitspersonal130 (Berechtigung)
 open AustrianLawLean.GewO.Vermoegensberatung136
+open AustrianLawLean.GewO (Aussage)
+open AustrianLawLean.GewO.EntzugNachWegfall (Entzug entzugBinnenZweiMonaten)
 
 /-- Beginn der gelesenen Fassung der §§ 137b bis 138. -/
 def fassung137b : Datum := ⟨2019, 1, 28⟩
@@ -162,7 +169,8 @@ def fassung137b : Datum := ⟨2019, 1, 28⟩
 /-- Wer die Eignung braucht. -/
 inductive Rolle137b where
   | einzelunternehmer
-  /-- Im Leitungsorgan maßgeblich für die Versicherungsvermittlung verantwortlich. -/
+  /-- Im Leitungsorgan maßgeblich für die Versicherungsvermittlung verantwortlich. Leitungsorgan sind die organschaftlichen Vertreter; ein gewerberechtlicher Geschäftsführer ist es
+      als solcher nicht (VwGH Ro 2021/04/0021, Ro 2024/04/0013). -/
   | leitungMassgeblich
   | direktMitwirkenderBeschaeftigter
   | anderer
@@ -208,6 +216,15 @@ def mindeststunden (a : Vermittlerart) : Nat :=
     * @key 10007517/p137b/abs3/satz2 -/
 def schulung137b (tag : Datum) (a : Vermittlerart) (eintragungsjahr jahr stunden : Nat) : Option Schulungsstand :=
   seit fassung137b tag (jahresschulung (mindeststunden a) eintragungsjahr jahr stunden)
+
+/-- **§ 137b Abs 3a Satz 3:** Mindestens die Hälfte der Pflichtstunden bei bestimmten unabhängigen Bildungsinstitutionen. Der Satz betrifft Einzelunternehmer und die
+    maßgeblich Verantwortlichen im Leitungsorgan (Abs 1 erster und zweiter Satz); für andere regelt er nichts.
+    * @key 10007517/p137b/abs3a/satz3 -/
+def haelfteBeiUnabhaengigen137b (tag : Datum) (r : Rolle137b) (pflichtstunden beiBestimmtenInstitutionen : Nat) : Option (Aussage Bool) :=
+  seit fassung137b tag (
+    match r with
+    | .einzelunternehmer | .leitungMassgeblich => .gilt (decide (pflichtstunden ≤ 2 * beiBestimmtenInstitutionen))
+    | _ => .nichtGeregelt)
 
 /-- **§ 137b Abs 3 Satz 3:** Nachweis mindestens fünf Jahre bereithalten.
     * @key 10007517/p137b/abs3/satz3 -/
@@ -450,6 +467,14 @@ def geldweg (tag : Datum) (g : Geld138) (ueberGetrennteKundenkontenBzwSofortEing
     | .anderes => .nichtGeregelt
     | _ => if ueberGetrennteKundenkontenBzwSofortEingezahlt then .gestattet else .verboten)
 
+/-- **§ 137b Abs 6 Satz 2:** Die zur Versicherungsvermittlung Berechtigten führen die nötigen Aufzeichnungen, halten sie evident und ermöglichen bei Bedarf die Überprüfung.
+    Für andere regelt der Satz nichts.
+    * @key 10007517/p137b/abs6/satz2 -/
+def aufzeichnungspflicht137b (tag : Datum) (berechtigt gefuehrt evidentGehalten bedarfNachUeberpruefung ueberpruefungErmoeglicht : Bool) : Option (Aussage Bool) :=
+  seit fassung137b tag (
+    if !berechtigt then .nichtGeregelt
+    else .gilt (gefuehrt && evidentGehalten && (!bedarfNachUeberpruefung || ueberpruefungErmoeglicht)))
+
 /-- Die Nebenrechte des § 138 Abs 3. -/
 inductive Nebengeschaeft where
   | bausparvertrag
@@ -469,9 +494,10 @@ def nebengeschaefte (tag : Datum) (n : Nebengeschaeft) : Option Berechtigung :=
 def nebenrechtEndet (tag : Datum) (haupttaetigkeitBeendet : Bool) : Option Wertung :=
   seit fassung137b tag (if haupttaetigkeitBeendet then .ja else .offen)
 
-/-- **§ 138 Abs 6:** Jede Änderung der im GISA geführten Daten ist der Behörde unverzüglich anzuzeigen.
+/-- **§ 138 Abs 6:** Jede Änderung der im GISA (Versicherungs- und Kreditvermittlerregister) geführten Daten ist der Behörde unverzüglich anzuzeigen; Änderungen anderer
+    Daten erfasst der Satz nicht.
     * @key 10007517/p138/abs6 -/
-def anzeigepflichtGisa (tag : Datum) (datenGeaendert : Bool) : Option Bool := seit fassung137b tag datenGeaendert
+def anzeigepflichtGisa (tag : Datum) (imRegisterGefuehrt geaendert : Bool) : Option Bool := seit fassung137b tag (imRegisterGefuehrt && geaendert)
 
 /-! ## Sätze -/
 
@@ -531,7 +557,7 @@ theorem haftungserklaerung :
 theorem nachhaftung_und_entzug :
     wirktGegenDritte ⟨2027, 3, 10⟩ ⟨2027, 1, 10⟩ = some false ∧ wirktGegenDritte ⟨2027, 3, 11⟩ ⟨2027, 1, 10⟩ = some true ∧
     entzugVermittlung ⟨2027, 1, 1⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ ⟨2027, 3, 4⟩ false = some (.entzugInDerFrist .ja) ∧
-    entzugVermittlung ⟨2027, 1, 1⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ ⟨2027, 3, 4⟩ true = some .keinEntzug ∧
+    entzugVermittlung ⟨2027, 1, 1⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ ⟨2027, 3, 4⟩ true = some .offen ∧
     auslandUnterrichten tag0 true true = some true ∧ auslandUnterrichten tag0 false true = some false ∧ auslandUnterrichten tag0 true false = some false := by
   decide +kernel
 
@@ -566,7 +592,25 @@ theorem honorar_und_geld :
     geldweg tag0 .bargeldEntgegengenommen false = some .verboten ∧ geldweg tag0 .anderes false = some .nichtGeregelt ∧
     nebengeschaefte tag0 .bausparvertrag = some .nebenrecht ∧ nebengeschaefte tag0 .leasingBeweglicherSachen = some .nebenrecht ∧
     nebengeschaefte tag0 .andere = some .ausDieserStelleNicht ∧ nebenrechtEndet tag0 true = some .ja ∧ nebenrechtEndet tag0 false = some .offen ∧
-    anzeigepflichtGisa tag0 true = some true ∧ anzeigepflichtGisa tag0 false = some false := by decide
+    anzeigepflichtGisa tag0 true true = some true ∧ anzeigepflichtGisa tag0 false true = some false ∧ anzeigepflichtGisa tag0 true false = some false := by decide
+
+/-- Jede Bedingung der Aufzeichnungs- und der Fortbildungsregel allein. -/
+theorem aufzeichnungen_und_institutionen :
+    aufzeichnungspflicht137b tag0 true true true true true = some (.gilt true) ∧ aufzeichnungspflicht137b tag0 true true true false false = some (.gilt true) ∧
+    aufzeichnungspflicht137b tag0 true false true false false = some (.gilt false) ∧ aufzeichnungspflicht137b tag0 true true false false false = some (.gilt false) ∧
+    aufzeichnungspflicht137b tag0 true true true true false = some (.gilt false) ∧ aufzeichnungspflicht137b tag0 false true true true true = some .nichtGeregelt ∧
+    haelfteBeiUnabhaengigen137b tag0 .einzelunternehmer 15 8 = some (.gilt true) ∧ haelfteBeiUnabhaengigen137b tag0 .leitungMassgeblich 15 7 = some (.gilt false) ∧
+    haelfteBeiUnabhaengigen137b tag0 .leitungMassgeblich 20 10 = some (.gilt true) ∧
+    haelfteBeiUnabhaengigen137b tag0 .direktMitwirkenderBeschaeftigter 15 0 = some .nichtGeregelt ∧ haelfteBeiUnabhaengigen137b tag0 .anderer 15 0 = some .nichtGeregelt := by decide
+
+/-- Die Entziehung nach dem Wegfall ist überall gleich beantwortet: hier, bei den Vertretungsverhältnissen (§ 136a Abs 5), bei den Immobilientreuhändern (§ 117) und beim
+    Baumeister (§ 99); die Ergebnistypen unterscheiden sich, die Werte nicht. -/
+theorem entzug_ueberall_gleich (w e b : Datum) (neu : Bool) :
+    entzugVermittlung tag0 w e b neu = some (entzugBinnenZweiMonaten w e b neu) ∧
+    Vermoegensberatung136.vertreterEntzug tag0 w e b neu = some (entzugBinnenZweiMonaten w e b neu) ∧
+    Immobilien117.entzug tag0 w e b neu = some (match entzugBinnenZweiMonaten w e b neu with | .offen => .offen | .entzugInDerFrist x => .entzugInDerFrist x) ∧
+    Baumeister99.entzugInDerFrist tag0 w e b neu = some (match entzugBinnenZweiMonaten w e b neu with | .offen => .gilt .offen | .entzugInDerFrist x => .gilt x) := by
+  cases neu <;> exact ⟨rfl, rfl, rfl, rfl⟩
 
 theorem fassungsgrenzen_137b_138 :
     nebengeschaefte ⟨2019, 1, 27⟩ .andere = none ∧ (nebengeschaefte ⟨2019, 1, 28⟩ .andere).isSome = true := by decide
@@ -590,7 +634,9 @@ theorem grenztage_pflichten :
     (honorarAnspruch ⟨2019, 1, 27⟩ false 0 false none 0).isNone = true ∧ (honorarAnspruch ⟨2019, 1, 28⟩ false 0 false none 0).isSome = true ∧
     (geldweg ⟨2019, 1, 27⟩ .anderes false).isNone = true ∧ (geldweg ⟨2019, 1, 28⟩ .anderes false).isSome = true ∧
     (nebenrechtEndet ⟨2019, 1, 27⟩ true).isNone = true ∧ (nebenrechtEndet ⟨2019, 1, 28⟩ true).isSome = true ∧
-    (anzeigepflichtGisa ⟨2019, 1, 27⟩ true).isNone = true ∧ (anzeigepflichtGisa ⟨2019, 1, 28⟩ true).isSome = true := by decide +kernel
+    (anzeigepflichtGisa ⟨2019, 1, 27⟩ true true).isNone = true ∧ (anzeigepflichtGisa ⟨2019, 1, 28⟩ true true).isSome = true ∧
+    (haelfteBeiUnabhaengigen137b ⟨2019, 1, 27⟩ .einzelunternehmer 15 8).isNone = true ∧ (haelfteBeiUnabhaengigen137b ⟨2019, 1, 28⟩ .einzelunternehmer 15 8).isSome = true ∧
+    (aufzeichnungspflicht137b ⟨2019, 1, 27⟩ true true true true true).isNone = true ∧ (aufzeichnungspflicht137b ⟨2019, 1, 28⟩ true true true true true).isSome = true := by decide +kernel
 
 /-- Der letzte Tag des Monats; fehlende Mitteilungen; anhängiges Verfahren nur bei der Niederlassung. -/
 theorem aufnahme_raender :

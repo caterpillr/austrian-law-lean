@@ -1,3 +1,4 @@
+import AustrianLawLean.GewO.Aussage
 import AustrianLawLean.GewO.Ausnahmen3
 import AustrianLawLean.GewO.Sicherheitspersonal130
 
@@ -43,7 +44,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Zu §§ 131, 133, 134 und 148a ist keine Rechtsprechung abgefragt (außer bei § 134: 12 Treffer, keiner zum gerechneten Inhalt).
+RIS-Abfragen vom 25. Dezember 2026 (Rechtssätze VwGH): ‚§ 131‘ 21 Treffer, ‚§ 134‘ 12 Treffer; § 133 keine.
+
+* **VwGH Ro 2017/04/0001** (3. März 2020, Volltext gelesen, § 134 Abs 1): ECLI:AT:VWGH:2020:RO2017040001.J00 »Die Lehrinhalte der jeweils einschlägigen Studienrichtung bzw. Schulart stecken somit auch den Rahmen des jeweiligen Fachgebietes des Ingenieurbüros ab.« Die Bindung an das Fachgebiet gilt danach für alle Leistungen, nicht nur für Gutachten (`ingenieurumfang`).
+* **VwGH 2005/03/0233** (15. November 2007, § 131 Abs 1 Z 1): Vor- und Nachläufe ohne Güterbeförderungskonzession unter Voraussetzungen zum Frachtbrief. Ergebnisse dieses Moduls ändert das nicht.
 
 ## Befunde
 
@@ -52,7 +56,7 @@ Zu §§ 131, 133, 134 und 148a ist keine Rechtsprechung abgefragt (außer bei §
 
 ## Annahmen
 
-* Die Fachgebiets-Bedingung der Ingenieurbüros nennt § 134 Abs 2 nur für Gutachten; für andere Leistungen ist sie `offen`.
+* Ob ein Fachgebiet eine Tätigkeit umfasst, ist eine Wertung; die Bindung an das Fachgebiet (§ 134 Abs 1) gilt nach VwGH Ro 2017/04/0001 für alle Leistungen.
 * Ein Spediteur, der ohne Frachtbriefbedingung lagert: ob er das darf, ist `offen`.
 
 ## Nicht modelliert
@@ -62,10 +66,11 @@ Zu §§ 131, 133, 134 und 148a ist keine Rechtsprechung abgefragt (außer bei §
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 131, 133, 134 und 148a GewO | `spedition`, `steinmetz_rechte`, `hinterbliebene_und_bezeichnung`, `ingenieure`, `gruendungsverbot`, `abdruck_im_mund`
+-- Modultabelle: §§ 131, 133, 134 und 148a GewO | `spedition`, `steinmetz_rechte`, `hinterbliebene_und_bezeichnung`, `bezeichnungspflicht_ohne_planung`, `ingenieure`, `gruendungsverbot`, `abdruck_im_mund`
 
 namespace AustrianLawLean.GewO.Handwerk131
 
+open AustrianLawLean.GewO (Aussage)
 open AustrianLawLean.GewO.Ausnahmen3 (seit)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -126,8 +131,8 @@ inductive Steinmetzarbeit where
   | steinbauarbeiten (mitStein : Bool)
   /-- Abs 1 Z 2: Grabsteine und Grabmonumente erzeugen, bearbeiten, aufstellen, versetzen. -/
   | grabsteine
-  /-- Abs 1 Z 2: die erforderlichen Ausmauerungen für Grabmonumente und Grüfte. -/
-  | grabausmauerung
+  /-- Abs 1 Z 2: die Ausmauerungsarbeiten für Grabmonumente und Grüfte, soweit erforderlich. -/
+  | grabausmauerung (erforderlich : Bool)
   | grabinschriftGravieren
   /-- Abs 1 Z 3: Kunststeine herstellen und verlegen, Terrazzobeläge herstellen. -/
   | kunststeinOderTerrazzo
@@ -149,8 +154,8 @@ def steinmetzrecht (tag : Datum) (berechtigt : Bool) (a : Steinmetzarbeit) : Opt
   seit fassung133 tag (
     if !berechtigt then .ausDieserStelleNicht
     else match a with
-      | .steinbauarbeiten s | .keramikSteingut s | .geruest s => if s then .nebenrecht else .ausDieserStelleNicht
-      | .grabsteine | .grabausmauerung | .grabinschriftGravieren | .kunststeinOderTerrazzo => .nebenrecht
+      | .steinbauarbeiten s | .grabausmauerung s | .keramikSteingut s | .geruest s => if s then .nebenrecht else .ausDieserStelleNicht
+      | .grabsteine | .grabinschriftGravieren | .kunststeinOderTerrazzo => .nebenrecht
       | .andere => .ausDieserStelleNicht)
 
 /-- Die Aufforderung, auf die hin ein Steinmetz Hinterbliebene aufsucht. -/
@@ -192,9 +197,15 @@ inductive Bezeichnung133 where
   | andere (eindruckPlanungsberechtigung : Wertung)
   deriving DecidableEq, Repr
 
-/-- **§ 133 Abs 5 Satz 1 bis 3:** Ohne Planungsrecht (Abs 1 Z 1) ist ‚Steinmetzgewerbetreibender‘ mit der Einschränkung zu verwenden und ‚Steinmetzmeister‘ verboten; wer auf die
+/-- **§ 133 Abs 5 Satz 1:** Wer ohne Planungsrecht (Abs 1 Z 1) angemeldet hat, hat die Bezeichnung ‚Steinmetzgewerbetreibender‘ mit der Einschränkung zu verwenden:
+    `gilt true`, wenn sie verwendet wird. Mit Planungsrecht verlangt der Satz nichts.
+    * @key 10007517/p133/abs5/satz1 -/
+def bezeichnungspflicht133 (tag : Datum) (planungsrecht : Bool) (verwendet : Bezeichnung133) : Option (Aussage Bool) :=
+  seit fassung133 tag (
+    if planungsrecht then .nichtGeregelt else .gilt (decide (verwendet = .steinmetzgewerbetreibenderMitEinschraenkung)))
+
+/-- **§ 133 Abs 5 Satz 2 und 3:** Ohne Planungsrecht (Abs 1 Z 1) ist ‚Steinmetzmeister‘ verboten; wer auf die
     Ausführung beschränkt ist, darf auch keine Bezeichnung verwenden, die den Eindruck eines Planungsrechts erwecken könnte. Mit Planungsrecht darf ‚Steinmetzmeister‘ verwendet werden.
-    * @key 10007517/p133/abs5/satz1
     * @key 10007517/p133/abs5/satz2
     * @key 10007517/p133/abs5/satz3 -/
 def bezeichnung133 (tag : Datum) (planungsrecht : Bool) (b : Bezeichnung133) : Option Erlaubnis :=
@@ -221,8 +232,8 @@ inductive Ingenieurleistung where
   deriving DecidableEq, Repr
 
 /-- **§ 134 Abs 1, Abs 2 Satz 1:** Gehört die Leistung zum Umfang der Ingenieurbüros (auch der Innenarchitektur)? Verlangt ist ein einschlägiges Fachgebiet, das einer Studienrichtung,
-    einem Aufbaustudium, einer Fachhochschule, einer künstlerischen Hochschule oder einer berufsbildenden höheren Schule entspricht. Der Satzbau knüpft diese Bedingung an die Gutachten; ob sie
-    auch für die anderen Leistungen gilt, ist offen: fehlt die Entsprechung, ist die Antwort dort `offen`.
+    einem Aufbaustudium, einer Fachhochschule, einer künstlerischen Hochschule oder einer berufsbildenden höheren Schule entspricht. Nach VwGH Ro 2017/04/0001 gilt das für alle
+    Leistungen: fehlt die Entsprechung, gibt der Absatz das Recht nicht.
     * @key 10007517/p134/abs1
     * @key 10007517/p134/abs2/satz1 -/
 def ingenieurumfang (tag : Datum) (l : Ingenieurleistung) (fachgebietEntspricht : Wertung) : Option Berechtigung :=
@@ -230,8 +241,8 @@ def ingenieurumfang (tag : Datum) (l : Ingenieurleistung) (fachgebietEntspricht 
     match l, fachgebietEntspricht with
     | .andere, _ => .ausDieserStelleNicht
     | _, .ja => .nebenrecht
-    | .gutachten, .nein => .ausDieserStelleNicht
-    | _, _ => .offen)
+    | _, .nein => .ausDieserStelleNicht
+    | _, .offen => .offen)
 
 /-- **§ 134 Abs 2 Satz 2:** Berührt die Tätigkeit eines Ingenieurbüros für Innenarchitektur statisch relevante Bauteile, muss die konstruktive Bearbeitung und Berechnung durch eine dazu
     befugte Person geschehen.
@@ -321,7 +332,8 @@ theorem spedition :
 
 theorem steinmetz_rechte :
     steinmetzrecht tag0 true (.steinbauarbeiten true) = some .nebenrecht ∧ steinmetzrecht tag0 true (.steinbauarbeiten false) = some .ausDieserStelleNicht ∧
-    steinmetzrecht tag0 true .grabsteine = some .nebenrecht ∧ steinmetzrecht tag0 true .grabausmauerung = some .nebenrecht ∧
+    steinmetzrecht tag0 true .grabsteine = some .nebenrecht ∧ steinmetzrecht tag0 true (.grabausmauerung true) = some .nebenrecht ∧
+    steinmetzrecht tag0 true (.grabausmauerung false) = some .ausDieserStelleNicht ∧
     steinmetzrecht tag0 true .grabinschriftGravieren = some .nebenrecht ∧ steinmetzrecht tag0 true .kunststeinOderTerrazzo = some .nebenrecht ∧
     steinmetzrecht tag0 true (.keramikSteingut true) = some .nebenrecht ∧ steinmetzrecht tag0 true (.keramikSteingut false) = some .ausDieserStelleNicht ∧
     steinmetzrecht tag0 true (.geruest true) = some .nebenrecht ∧ steinmetzrecht tag0 true (.geruest false) = some .ausDieserStelleNicht ∧
@@ -339,9 +351,15 @@ theorem hinterbliebene_und_bezeichnung :
     bezeichnung133 tag0 false (.andere .ja) = some .verboten ∧ bezeichnung133 tag0 false (.andere .nein) = some .nichtGeregelt ∧
     bezeichnung133 tag0 false (.andere .offen) = some .offen ∧ bezeichnung133 tag0 true (.andere .ja) = some .nichtGeregelt := by decide
 
+theorem bezeichnungspflicht_ohne_planung :
+    bezeichnungspflicht133 tag0 false .steinmetzgewerbetreibenderMitEinschraenkung = some (.gilt true) ∧
+    bezeichnungspflicht133 tag0 false .steinmetzmeister = some (.gilt false) ∧ bezeichnungspflicht133 tag0 false (.andere .nein) = some (.gilt false) ∧
+    bezeichnungspflicht133 tag0 true .steinmetzmeister = some .nichtGeregelt ∧
+    (bezeichnungspflicht133 ⟨2012, 9, 13⟩ false .steinmetzmeister).isNone = true ∧ (bezeichnungspflicht133 ⟨2012, 9, 14⟩ false .steinmetzmeister).isSome = true := by decide +kernel
+
 theorem ingenieure :
     ingenieurumfang tag0 .beratung .ja = some .nebenrecht ∧ ingenieurumfang tag0 .gutachten .nein = some .ausDieserStelleNicht ∧
-    ingenieurumfang tag0 .beratung .nein = some .offen ∧ ingenieurumfang tag0 .gutachten .offen = some .offen ∧
+    ingenieurumfang tag0 .beratung .nein = some .ausDieserStelleNicht ∧ ingenieurumfang tag0 .gutachten .offen = some .offen ∧
     ingenieurumfang tag0 .andere .ja = some .ausDieserStelleNicht ∧
     statikDurchBefugten tag0 true false = some .verboten ∧ statikDurchBefugten tag0 true true = some .gestattet ∧
     statikDurchBefugten tag0 false false = some .nichtGeregelt ∧

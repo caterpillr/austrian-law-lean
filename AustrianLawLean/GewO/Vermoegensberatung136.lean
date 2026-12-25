@@ -1,6 +1,8 @@
 import AustrianLawLean.GewO.Ausnahmen3
 import AustrianLawLean.GewO.Sicherheitspersonal130
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.GewO.EntzugNachWegfall
+import AustrianLawLean.GewO.Aussage
 
 /-!
 # Gewerbeordnung: Unternehmensberatung und gewerbliche Vermögensberatung (§§ 136, 136a GewO 1994)
@@ -69,33 +71,43 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-RIS-Abfrage vom 25. Dezember 2026 (Rechtssätze): VwGH ‚GewO 1994 § 136a‘ 5 Treffer; § 136 nicht gezielt abgefragt.
+RIS-Abfrage vom 25. Dezember 2026 (Rechtssätze): VwGH ‚GewO 1994 § 136a‘ 5 Treffer, ‚§ 136‘ 19 Treffer. Von den zu § 136 gelesenen Rechtssätzen ändert keiner ein Ergebnis:
+VwGH Ra 2025/11/0065 verlangt für eine Befugnis zur Parteienvertretung eine ausdrückliche Regelung (§ 136 Abs 3 Z 3 enthält sie), Ra 2026/04/0077 betrifft den Befähigungsnachweis.
 
 * **VwGH Ro 2024/04/0004** (5. Juni 2025, Volltext gelesen): Schuldnerberatung gehört nicht zur Vermögensberatung. ECLI:AT:VWGH:2025:RO2024040004.J01 »keinen Hinweis darauf, dass den Gewerblichen Vermögensberatern die ehemals durch Ausgleichsvermittler ausgeübten Tätigkeiten zustehen sollen«.
 
 ## Spannungen
 
-### Verweis auf das Kapitalmarktgesetz
+### Nach dem Wegfall verlangt § 87 die Entziehung beim Wegfall, diese Absätze erst ohne neuen Nachweis
 
-§ 136a Abs 11 verweist auf das KMG 1991. An seine Stelle ist das KMG 2019 getreten, dessen § 1 Abs 1 Z 3 die Veranlagungen weiterhin bestimmt; der Verweis geht nicht ins Leere.
+**Art:** Einschränkung
+
+**Wortlaut:** § 87 Abs 1 Z 4b und 4c verlangen die Entziehung, wenn das Vertretungsverhältnis bzw. die Haftpflichtversicherung wegfällt. § 136a Abs 5, 10 und 12 (mit § 117 Abs 10) verlangen sie nur, „wenn
+ein Vertretungsverhältnis nicht unverzüglich nachgewiesen wird“.
+
+**Modell:** Nach der einen Lesart sind diese Absätze die speziellere Regel mit Ausnahme, die § 87 einschränkt; nach der Gegenlesart greift § 87 mit dem Wegfall. `vertreterEntzug` und
+`versicherungsentzug` lassen den Fall eines unverzüglich neuen Nachweises offen.
+
+**Wortlautfragen ohne eigenen Rechtssatz (nicht als Spannung geführt)**
+
+* § 136a Abs 11 verweist auf das KMG 1991. An seine Stelle ist das KMG 2019 getreten, dessen § 1 Abs 1 Z 3 die Veranlagungen weiterhin bestimmt; der Verweis geht nicht ins Leere.
 
 ## Befunde
 
 * **Ein Vermögensberater darf beim Wertpapiergeschäft nur Wertpapiervermittler oder gebundener Vermittler sein, nie beides (`nie_beide_formen`).** Gebundener Vermittler heißt: er handelt fest für ein Wertpapierunternehmen und dieses haftet für ihn.
 * **Vermitteln darf er erst ab der Eintragung in das GISA (`anmeldung_und_beginn`), für höchstens drei Unternehmen.** Legt er nicht offen, für wen er handelt, haften alle eingetragenen Geschäftsherren gemeinsam (`drei_unternehmen_und_haftung`).
-* **Ohne Haftungsabsicherung (Versicherung für Schäden aus Beratungsfehlern) wird die Berechtigung binnen zwei Monaten entzogen (`entzug_binnen_zwei`).** Die Mindestsummen werden alle fünf Jahre angepasst; die heutigen Beträge der Kundmachung hat das Modell nicht gefunden und gibt sie deshalb nur auf Eingabe aus.
+* **Ohne Haftungsabsicherung (Versicherung für Schäden aus Beratungsfehlern) wird die Berechtigung binnen zwei Monaten entzogen (`entzug_binnen_zwei`).** Die Mindestsummen werden alle fünf Jahre angepasst; eine Kundmachung der heutigen Beträge wurde nicht gefunden, das Modell nennt sie nur als Angabe des Fachverbands (`versicherung_vermoegensberater`).
 
 ## Annahmen
 
-* Die angepassten Mindestsummen des § 136a Abs 12 sind nicht belegt; ohne Eingabe antwortet `mindestsummen136a` mit `offen` statt mit den alten Zahlen.
+* Die angepassten Mindestsummen des § 136a Abs 12 sind nicht amtlich belegt. `mindestsummen136a` nennt ab dem 15. Jänner 2023 nur die Angabe des Fachverbands, ausdrücklich nicht als Gesetzesstand; nachgerechnet (Verbraucherpreisindex) wurde sie nicht.
 * Der Lehrplan kann eine geringere Stundenzahl vorsehen; dann ist diese Eingabe.
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10007517/p136a/abs6a/satz1: Verordnungsermächtigung.
-* @nicht-modelliert 10007517/p136a/abs6a/satz2: Verordnungsermächtigung.
-* @nicht-modelliert 10007517/p136a/abs6a/satz3: Verordnungsermächtigung.
-* @nicht-modelliert 10007517/p136a/abs6a/satz4: Verordnungsermächtigung.
+* @nicht-modelliert 10007517/p136a/abs6a/satz1: Begriff der Schulung (einschlägige Lehrgänge).
+* @nicht-modelliert 10007517/p136a/abs6a/satz2: Aufgabe der Fachorganisation, einen Lehrplan zu erarbeiten.
+* @nicht-modelliert 10007517/p136a/abs6a/satz4: Möglichkeit für den Lehrplan, sich über mehrere Jahre zu erstrecken.
 * @nicht-modelliert 10007517/p136a/abs6a/satz5: Ministeraufgabe.
 * @nicht-modelliert 10007517/p136a/abs6a/satz6: Ministeraufgabe.
 
@@ -112,33 +124,19 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende
 open AustrianLawLean.GewO.Bestellungen54 (Erlaubnis)
 open AustrianLawLean.GewO.Sicherheitspersonal130 (Berechtigung ausW)
+open AustrianLawLean.GewO.EntzugNachWegfall (Entzug entzugBinnenZweiMonaten)
+open AustrianLawLean.GewO (Aussage)
 
 /-- Beginn der gelesenen Fassung des § 136. -/
 def fassung136 : Datum := ⟨2017, 7, 18⟩
 /-- Beginn der gelesenen Fassung des § 136a. -/
 def fassung136a : Datum := ⟨2019, 1, 28⟩
 
-/-! ## Bausteine: Beginn ab Eintragung, Entziehung in zwei Monaten, Schulung, Nachweis -/
+/-! ## Bausteine: Beginn ab Eintragung, Schulung, Nachweis (Entziehung in zwei Monaten: `GewO/EntzugNachWegfall`) -/
 
 /-- **‚Erst ab der Eintragung‘** (§ 136a Abs 4 und 9, § 136b Abs 2, § 136e, § 137c Abs 3): Ab dem Tag der Eintragung in das Register darf begonnen werden, vorher nicht. -/
 def abEintragung (tag : Datum) (eintragung : Option Datum) : Bool :=
   match eintragung with | some e => Datum.le e tag | none => false
-
-/-- Ergebnis einer Entziehung nach Wegfall. -/
-inductive Entzug where
-  | keinEntzug
-  | entzugInDerFrist (w : Wertung)
-  deriving DecidableEq, Repr
-
-/-- **Entziehung binnen zwei Monaten nach einem Wegfall** (§ 136a Abs 5 und 10, § 136b Abs 3, § 137c Abs 5; gleich gebaut wie § 99 Abs 10 und § 117 Abs 10): Wird nicht unverzüglich
-    neu nachgewiesen, ist längstens binnen zwei Monaten zu entziehen. Die Stellen sagen nicht, ab wann die zwei Monate laufen (Wegfall oder Einleitung des Verfahrens): `ja`, wenn beide
-    Lesarten eingehalten sind, `nein`, wenn keine, sonst `offen`. Ein freier letzter Tag macht ebenfalls `offen`. Spätere Pakete benützen diesen Baustein mit. -/
-def entzugBinnenZweiMonaten (wegfall einleitung bescheid : Datum) (neuNachgewiesenUnverzueglich : Bool) : Entzug :=
-  if neuNachgewiesenUnverzueglich then .keinEntzug
-  else
-    let abWegfall := rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate wegfall 2) bescheid
-    let abEinleitung := rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate einleitung 2) bescheid
-    .entzugInDerFrist (if abWegfall = .ja then .ja else if abEinleitung = .nein then .nein else .offen)
 
 /-- Die Schulungspflicht in einem Kalenderjahr. -/
 inductive Schulungsstand where
@@ -314,6 +312,14 @@ def schulungVermoegensberater (tag : Datum) (eintragungsjahr jahr stunden : Nat)
       | none => 20
     jahresschulung mindest eintragungsjahr jahr stunden)
 
+/-- **§ 136a Abs 6a Satz 3:** Der Lehrplan hat für den Gewerbeinhaber vorzusehen, dass zumindest die Hälfte der Weiterbildungsverpflichtung nur bei bestimmten unabhängigen
+    Bildungsinstitutionen durchgeführt werden darf. `true`: Von den Pflichtstunden (`pflichtstunden`: 20 oder die geringere Zahl des Lehrplans) ist mindestens die Hälfte dort
+    absolviert; der Lehrplan darf mehr verlangen. Für Personal sagt der Satz nichts.
+    * @key 10007517/p136a/abs6a/satz3 -/
+def haelfteBeiUnabhaengigen136a (tag : Datum) (gewerbeinhaber : Bool) (pflichtstunden beiBestimmtenInstitutionen : Nat) : Option (Aussage Bool) :=
+  seit fassung136a tag (
+    if !gewerbeinhaber then .nichtGeregelt else .gilt (decide (pflichtstunden ≤ 2 * beiBestimmtenInstitutionen)))
+
 /-- **§ 136a Abs 6 Satz 4:** Der Nachweis ist am Standort mindestens fünf Jahre bereitzuhalten.
     * @key 10007517/p136a/abs6/satz4 -/
 def schulungsnachweisBereit (tag teilnahme : Datum) : Option Bool :=
@@ -369,24 +375,50 @@ structure Mindestsummen where
 /-- Die im Gesetz genannten Ausgangsbeträge (Cent). -/
 def textsummen136a : Mindestsummen := ⟨111167500, 166751300⟩
 
+/-- Was zu den angepassten Mindestsummen bekannt ist. -/
+inductive Summenstand136a where
+  /-- Nach Angabe des Fachverbands Finanzdienstleister der Wirtschaftskammer (keine Kundmachung gefunden, nicht Gesetzesstand). -/
+  | nachAngabeDesFachverbands (s : Mindestsummen)
+  | unbekannt
+  deriving DecidableEq, Repr
+
+/-- Die Beträge, die der Fachverband Finanzdienstleister seit 15. Jänner 2023 nennt (wko.at, ‚Vermögensschadenhaftpflichtversicherung‘, Seitenstand 29. Oktober 2026,
+    abgerufen am 25. Dezember 2026): 1 503 730 Euro je Schadensfall und 2 255 594 Euro je Jahr; die nächste Anpassung nennt er mit 15. Jänner 2028. -/
+def fachverbandssummen136a : Mindestsummen := ⟨150373000, 225559400⟩
+
+/-- Ab diesem Tag gelten nach dem Fachverband diese Beträge. -/
+def fachverbandAb : Datum := ⟨2023, 1, 15⟩
+/-- Ab diesem Tag steht nach § 136a Abs 12 Satz 3 die nächste Anpassung an. -/
+def fachverbandBis : Datum := ⟨2028, 1, 15⟩
+
 /-- **§ 136a Abs 12 Satz 1 und 3:** Welche Beträge gelten? Ab 15. Jänner 2013 und dann alle fünf Jahre ändern sie sich nach dem Verbraucherpreisindex und werden auf volle Euro
-    aufgerundet. Die angepassten Beträge sind in keiner gelesenen Kundmachung genannt; ohne Eingabe gibt das Modell keine Zahl (`none`), nie die alten Beträge als heutige.
+    aufgerundet. Eine Kundmachung der angepassten Beträge wurde nicht gefunden (Bundesgesetzblatt durchsucht). Für die Zeit vom 15. Jänner 2023 bis zur nächsten Anpassung gibt das Modell
+    die Zahlen des Fachverbands als solche aus, sonst `unbekannt`, nie die Beträge des Gesetzestexts als heutige. `none`: vor der gelesenen Fassung.
     * @key 10007517/p136a/abs12/satz1
     * @key 10007517/p136a/abs12/satz3 -/
-def mindestsummen136a (tag : Datum) (angepasst : Option Mindestsummen) : Option Mindestsummen :=
-  seit fassung136a tag () |>.bind (fun _ => angepasst)
+def mindestsummen136a (tag : Datum) : Option Summenstand136a :=
+  seit fassung136a tag (
+    if Datum.le fachverbandAb tag && Datum.lt tag fachverbandBis then .nachAngabeDesFachverbands fachverbandssummen136a else .unbekannt)
 
 /-- Ergebnis der Versicherungsprüfung. -/
 inductive Versicherungsstand where
+  /-- Reicht für die belegten Beträge (Eingabe). -/
   | genuegt
   | genuegtNicht
+  /-- Reicht für die Beträge, die der Fachverband nennt; nicht Gesetzesstand. -/
+  | genuegtNachFachverband
+  | genuegtNichtNachFachverband
   /-- § 136a Abs 12 Satz 2: Für die Tätigkeit besteht schon eine Haftungsabsicherung. -/
   | nichtNoetig
   | offen
   deriving DecidableEq, Repr
 
+/-- Reichen die Summen? -/
+def summenReichen (m : Mindestsummen) (summeJeFall summeJeJahr : Nat) : Bool := decide (m.jeFall ≤ summeJeFall) && decide (m.jeJahr ≤ summeJeJahr)
+
 /-- **§ 136a Abs 12 Satz 1 bis 3 und 5:** Reicht die Versicherung? Nicht nötig für Tätigkeiten mit Haftungsabsicherung nach Abs 4 oder 9 oder § 137c. Bei Vermittlung von
-    Hypothekarkrediten muss aus den Summen auch die Berufshaftpflicht nach Art 1 der Delegierten Verordnung (EU) 1125/2014 zur Verfügung stehen. Ohne die angepassten Beträge ist offen.
+    Hypothekarkrediten muss aus den Summen auch die Berufshaftpflicht nach Art 1 der Delegierten Verordnung (EU) 1125/2014 zur Verfügung stehen. `angepasst`: belegte Beträge (etwa aus
+    einer Kundmachung). Ohne sie gelten nur als Angabe die Zahlen des Fachverbands (`mindestsummen136a`), sonst ist offen.
     * @key 10007517/p136a/abs12/satz1
     * @key 10007517/p136a/abs12/satz2
     * @key 10007517/p136a/abs12/satz5 -/
@@ -396,16 +428,28 @@ def versicherung136a (tag : Datum) (angepasst : Option Mindestsummen) (andereAbs
     if andereAbsicherung then .nichtNoetig
     else if hypothekarVermittlung && !hypothekarDeckung then .genuegtNicht
     else match angepasst with
-      | none => .offen
-      | some m => if decide (m.jeFall ≤ summeJeFall) && decide (m.jeJahr ≤ summeJeJahr) then .genuegt else .genuegtNicht)
+      | some m => if summenReichen m summeJeFall summeJeJahr then .genuegt else .genuegtNicht
+      | none =>
+        match mindestsummen136a tag with
+        | some (.nachAngabeDesFachverbands m) => if summenReichen m summeJeFall summeJeJahr then .genuegtNachFachverband else .genuegtNichtNachFachverband
+        | _ => .offen)
 
-/-- **§ 136a Abs 12 Satz 4:** § 117 Abs 8 bis 10 (Paket 5) gelten sinngemäß: Nachweis bei der Anmeldung, § 92 und §§ 158b bis 158i VersVG mit zwei Monaten Nachhaftung gegenüber
-    Dritten, Entziehung binnen zwei Monaten nach Wegfall. Gerechnet wie dort: Wirkt der Umstand gegen den Dritten?
+/-- **§ 136a Abs 12 Satz 4, sinngemäß § 117 Abs 8:** Ist die Anmeldung vollständig? Zu den Erfordernissen nach § 339 Abs 3 kommt der Nachweis der Versicherung. Übt der Anmelder nur
+    Tätigkeiten aus, für die eine andere Haftungsabsicherung besteht (Satz 2), ist offen, ob es den Nachweis braucht.
+    * @key 10007517/p136a/abs12/satz4 -/
+def anmeldung136a (tag : Datum) (erfordernisseP339Abs3 versicherungsnachweis nurAbgesicherteTaetigkeiten : Bool) : Option Wertung :=
+  seit fassung136a tag (
+    if !erfordernisseP339Abs3 then .nein
+    else if versicherungsnachweis then .ja
+    else if nurAbgesicherteTaetigkeiten then .offen else .nein)
+
+/-- **§ 136a Abs 12 Satz 4, sinngemäß § 117 Abs 9:** § 92 und §§ 158b bis 158i VersVG mit zwei Monaten Nachhaftung gegenüber Dritten. Gerechnet wie dort: Wirkt der Umstand gegen den
+    Dritten?
     * @key 10007517/p136a/abs12/satz4 -/
 def nachhaftungZweiMonate (tag anzeigeBehoerde : Datum) : Option Bool :=
   seit fassung136a tag (Datum.lt (Datum.plusMonate anzeigeBehoerde 2) tag)
 
-/-- **§ 136a Abs 12 Satz 4, sinngemäß § 117 Abs 8 und 10:** Anmeldung mit Versicherungsnachweis und Entziehung binnen zwei Monaten nach Wegfall.
+/-- **§ 136a Abs 12 Satz 4, sinngemäß § 117 Abs 10:** Entziehung binnen zwei Monaten nach Wegfall der Versicherung.
     * @key 10007517/p136a/abs12/satz4 -/
 def versicherungsentzug (tag wegfall einleitung bescheid : Datum) (neueUnverzueglichNachgewiesen : Bool) : Option Entzug :=
   seit fassung136a tag (entzugBinnenZweiMonaten wegfall einleitung bescheid neueUnverzueglichNachgewiesen)
@@ -446,7 +490,7 @@ theorem entzug_binnen_zwei :
     vertreterEntzug ⟨2027, 1, 1⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ ⟨2027, 3, 4⟩ false = some (.entzugInDerFrist .ja) ∧
     vertreterEntzug ⟨2027, 1, 1⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ ⟨2027, 3, 8⟩ false = some (.entzugInDerFrist .offen) ∧
     vertreterEntzug ⟨2027, 1, 1⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ ⟨2027, 3, 12⟩ false = some (.entzugInDerFrist .nein) ∧
-    vertreterEntzug ⟨2027, 1, 1⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ ⟨2027, 3, 12⟩ true = some .keinEntzug ∧
+    vertreterEntzug ⟨2027, 1, 1⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ ⟨2027, 3, 12⟩ true = some .offen ∧
     versicherungsentzug ⟨2027, 1, 1⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ ⟨2027, 3, 4⟩ false = some (.entzugInDerFrist .ja) := by decide +kernel
 
 theorem schulung_vermoegensberater :
@@ -466,14 +510,28 @@ theorem drei_unternehmen_und_haftung :
     paragraf56WAGGilt tag0 .kredite true = some .offen := by decide
 
 theorem versicherung_vermoegensberater :
-    mindestsummen136a tag0 none = none ∧ mindestsummen136a tag0 (some ⟨1, 2⟩) = some ⟨1, 2⟩ ∧
+    mindestsummen136a tag0 = some (.nachAngabeDesFachverbands fachverbandssummen136a) ∧ mindestsummen136a ⟨2023, 1, 14⟩ = some .unbekannt ∧
+    mindestsummen136a ⟨2023, 1, 15⟩ = some (.nachAngabeDesFachverbands fachverbandssummen136a) ∧ mindestsummen136a ⟨2028, 1, 14⟩ = some (.nachAngabeDesFachverbands fachverbandssummen136a) ∧
+    mindestsummen136a ⟨2028, 1, 15⟩ = some .unbekannt ∧ mindestsummen136a ⟨2019, 1, 27⟩ = none ∧
     versicherung136a tag0 none true 0 0 false false = some .nichtNoetig ∧
-    versicherung136a tag0 none false 999999999 999999999 false false = some .offen ∧
+    versicherung136a tag0 none false 150373000 225559400 false false = some .genuegtNachFachverband ∧
+    versicherung136a tag0 none false 150372999 225559400 false false = some .genuegtNichtNachFachverband ∧
+    versicherung136a tag0 none false 150373000 225559399 false false = some .genuegtNichtNachFachverband ∧
+    versicherung136a ⟨2028, 1, 15⟩ none false 999999999 999999999 false false = some .offen ∧
     versicherung136a tag0 none false 0 0 true false = some .genuegtNicht ∧
     versicherung136a tag0 (some textsummen136a) false 111167500 166751300 true true = some .genuegt ∧
     versicherung136a tag0 (some textsummen136a) false 111167499 166751300 false false = some .genuegtNicht ∧
     versicherung136a tag0 (some textsummen136a) false 111167500 166751299 false false = some .genuegtNicht ∧
     nachhaftungZweiMonate ⟨2027, 3, 10⟩ ⟨2027, 1, 10⟩ = some false ∧ nachhaftungZweiMonate ⟨2027, 3, 11⟩ ⟨2027, 1, 10⟩ = some true := by decide +kernel
+
+/-- Anmeldung mit Versicherungsnachweis; die Hälfte der Weiterbildung bei unabhängigen Instituten. -/
+theorem anmeldung_und_institutionen136a :
+    anmeldung136a tag0 true true false = some .ja ∧ anmeldung136a tag0 true false false = some .nein ∧ anmeldung136a tag0 true false true = some .offen ∧
+    anmeldung136a tag0 false true false = some .nein ∧ anmeldung136a tag0 false false true = some .nein ∧
+    haelfteBeiUnabhaengigen136a tag0 true 20 10 = some (.gilt true) ∧ haelfteBeiUnabhaengigen136a tag0 true 20 9 = some (.gilt false) ∧
+    haelfteBeiUnabhaengigen136a tag0 true 11 5 = some (.gilt false) ∧ haelfteBeiUnabhaengigen136a tag0 true 11 6 = some (.gilt true) ∧
+    haelfteBeiUnabhaengigen136a tag0 false 20 20 = some .nichtGeregelt ∧
+    (anmeldung136a ⟨2019, 1, 27⟩ true true false).isNone = true ∧ (haelfteBeiUnabhaengigen136a ⟨2019, 1, 27⟩ true 20 10).isNone = true := by decide +kernel
 
 theorem fassungsgrenzen_136_136a :
     unternehmensberaterLeistung ⟨2017, 7, 17⟩ .andere = none ∧ (unternehmensberaterLeistung ⟨2017, 7, 18⟩ .andere).isSome = true ∧

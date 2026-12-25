@@ -15,6 +15,8 @@ kurz: Die Waffenbuchpflicht nennt die Kategorien C und D; seit dem 14. Dezember 
 
 ## Was ungereimt ist
 
+Die Kategorie D ist mit der Novelle BGBl. I Nr. 97/2018 (kundgemacht am 22. Dezember 2018) weggefallen: § 30 wurde neu gefasst und § 31 trat außer Kraft, beides mit 14. Dezember 2019.
+
 Alle Schusswaffen, die weder A noch B sind, gehören heute zu C. Eine Kategorie D gibt es nicht; die GewO zählt sie trotzdem auf.
 
 ## Folge

@@ -60,11 +60,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Zu §§ 143 bis 148 ist keine Rechtsprechung abgefragt.
 
-## Spannungen
+**Wortlautfragen ohne eigenen Rechtssatz (nicht als Spannung geführt)**
 
-### Kategorie D
-
-§ 144 Abs 2 Z 3 nennt Schusswaffen der Kategorien C und D. Das Waffengesetz kennt seit dem 14. Dezember 2019 keine Kategorie D mehr. Das Modell verlangt für beide ein Waffenbuch; die Fehlerseite beschreibt den Widerspruch.
+* § 144 Abs 2 Z 3 nennt Schusswaffen der Kategorien C und D. Das Waffengesetz kennt seit dem 14. Dezember 2019 keine Kategorie D mehr. Das Modell verlangt für beide ein Waffenbuch; die Fehlerseite beschreibt den Widerspruch.
 
 ## Befunde
 
@@ -124,10 +122,20 @@ def bescheidMassnahme (tag : Datum) (verordnungsregelVorhanden auftragen antrag 
     if auftragen then .ofBool (!verordnungsregelVorhanden)
     else Wertung.und (.ofBool (verordnungsregelVorhanden && antrag)) gleicherSchutz)
 
-/-- **§ 143 Abs 3 Satz 3:** Betrifft die Maßnahme nur eine weitere Betriebsstätte, ist die für diese zuständige Behörde berufen.
+/-- Wer den Bescheid nach § 143 Abs 3 erlässt. -/
+inductive Behoerde143 where
+  /-- Die zur Erteilung der Gewerbeberechtigung zuständige Behörde. -/
+  | gewerbeberechtigungsbehoerde
+  /-- Die zur Bewilligung der Gewerbeausübung in der weiteren Betriebsstätte zuständige Behörde. -/
+  | behoerdeDerWeiterenBetriebsstaette
+  deriving DecidableEq, Repr
+
+/-- **§ 143 Abs 3 Satz 3:** Bezieht sich die Maßnahme nur auf die Gewerbeausübung in einer weiteren Betriebsstätte, ist die für diese zuständige Behörde berufen; sonst bleibt
+    es bei der Behörde der Gewerbeberechtigung (Satz 1 und 2).
     * @key 10007517/p143/abs3/satz3 -/
-def zustaendigWeitereStaette (tag : Datum) (nurWeitereBetriebsstaette : Bool) : Option Bool :=
-  seit fassung143 tag nurWeitereBetriebsstaette
+def zustaendig143 (tag : Datum) (betrifftWeitereBetriebsstaette betrifftAuchAndereStandorte : Bool) : Option Behoerde143 :=
+  seit fassung143 tag (
+    if betrifftWeitereBetriebsstaette && !betrifftAuchAndereStandorte then .behoerdeDerWeiterenBetriebsstaette else .gewerbeberechtigungsbehoerde)
 
 /-! ## § 144: Waffenbücher -/
 
@@ -306,7 +314,8 @@ theorem bescheid_143 :
     bescheidMassnahme tag0 false true false .nein = some .ja ∧ bescheidMassnahme tag0 true true false .ja = some .nein ∧
     bescheidMassnahme tag0 true false true .ja = some .ja ∧ bescheidMassnahme tag0 true false false .ja = some .nein ∧
     bescheidMassnahme tag0 false false true .ja = some .nein ∧ bescheidMassnahme tag0 true false true .offen = some .offen ∧
-    zustaendigWeitereStaette tag0 true = some true ∧ zustaendigWeitereStaette tag0 false = some false := by decide
+    zustaendig143 tag0 true false = some .behoerdeDerWeiterenBetriebsstaette ∧ zustaendig143 tag0 true true = some .gewerbeberechtigungsbehoerde ∧
+    zustaendig143 tag0 false false = some .gewerbeberechtigungsbehoerde ∧ zustaendig143 tag0 false true = some .gewerbeberechtigungsbehoerde := by decide
 
 theorem waffenbuch_pflicht :
     waffenbuchPflicht tag0 ⟨false, false, false, false, false⟩ = some false ∧ waffenbuchPflicht tag0 ⟨false, false, true, false, false⟩ = some true ∧
@@ -363,7 +372,7 @@ theorem anzeigen_147 :
 /-- Jede Funktion antwortet ab dem Beginn ihrer Fassung und am Tag davor nicht. -/
 theorem grenztage_betrieb :
     (bescheidMassnahme ⟨2002, 7, 31⟩ false true false .nein).isNone = true ∧ (bescheidMassnahme ⟨2002, 8, 1⟩ false true false .nein).isSome = true ∧
-    (zustaendigWeitereStaette ⟨2002, 7, 31⟩ true).isNone = true ∧ (zustaendigWeitereStaette ⟨2002, 8, 1⟩ true).isSome = true ∧
+    (zustaendig143 ⟨2002, 7, 31⟩ true false).isNone = true ∧ (zustaendig143 ⟨2002, 8, 1⟩ true false).isSome = true ∧
     (waffenbuchFuer ⟨2015, 7, 9⟩ .schusswaffeA).isNone = true ∧ (waffenbuchFuer ⟨2015, 7, 10⟩ .schusswaffeA).isSome = true ∧
     (inverkehrbringen ⟨2002, 7, 31⟩ voll145).isNone = true ∧ (inverkehrbringen ⟨2002, 8, 1⟩ voll145).isSome = true ∧
     (nachInstandsetzung ⟨2002, 7, 31⟩ true true true).isNone = true ∧ (nachInstandsetzung ⟨2002, 8, 1⟩ true true true).isSome = true ∧

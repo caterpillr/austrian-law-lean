@@ -19,7 +19,7 @@ Der Verweis zielt auf ein Gesetz, das es nicht mehr gibt. Nach dem Wortlaut ist 
 
 ## Folge
 
-Wer Fachkräfte im Rahmen der Entwicklungszusammenarbeit überlässt, kann sich nicht sicher auf die Ausnahme stützen. Rechtsprechung dazu: nicht gezielt gesucht. Die Materialien sind nicht geprüft.
+Wer Arbeitskräfte im Rahmen der Entwicklungszusammenarbeit überlässt, kann sich nicht sicher auf die Ausnahme stützen. Rechtsprechung dazu: nicht gezielt gesucht. Die Materialien sind nicht geprüft.
 
 ## Was das Modell tut
 

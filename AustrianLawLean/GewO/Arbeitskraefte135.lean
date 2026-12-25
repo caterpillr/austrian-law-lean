@@ -1,3 +1,4 @@
+import AustrianLawLean.GewO.Aussage
 import AustrianLawLean.GewO.Ausnahmen3
 import AustrianLawLean.GewO.Sicherheitspersonal130
 import AustrianLawLean.AUeG.Begriff
@@ -47,22 +48,20 @@ RIS-Abfrage vom 25. Dezember 2026 (Rechtssätze): VwGH ‚GewO 1994 § 135‘ 10
 * **VwGH Ra 2017/09/0005** (24. Juni 2021, Rechtssatz zu grenzüberschreitenden Fällen): ECLI:AT:VWGH:2021:RA2017090005.L04 »es einer Gesamtbeurteilung aller für die Abgrenzung zwischen Werkvertrag und Arbeitskräfteüberlassung maßgebenden Umstände bedarf«. Deshalb ist der grenzüberschreitende Fall `offen`.
 * **OGH RS0129695** (wie in `AUeG/Begriff`): für den Inlandsfall genügt ein Merkmal des § 4 Abs 2 AÜG.
 
-## Spannungen
+**Wortlautfragen ohne eigenen Rechtssatz (nicht als Spannung geführt)**
 
-### Entwicklungshilfegesetz
-
-§ 135 Abs 2 Z 5 nennt Fachkräfte nach dem Entwicklungshilfegesetz. Das Gesetz ist seit dem EZA-Gesetz (BGBl. I Nr. 49/2002) außer Kraft. Der Verweis geht ins Leere; die Fehlerseite beschreibt das.
+* § 135 Abs 2 Z 5 nennt die Überlassung von Arbeitskräften bei der Entwicklungshilfe nach dem Entwicklungshilfegesetz. Dieses Gesetz ist seit dem EZA-Gesetz (BGBl. I Nr. 49/2002) außer Kraft. Der Verweis geht ins Leere; die Fehlerseite beschreibt das.
 
 ## Befunde
 
-* **Wer Mitarbeiter über mehr als sechs Monate im Jahr an Betriebe derselben Branche verleiht, braucht das Gewerbe (`hoechstdauer_grenzen`).** Bei mehreren Zeiträumen zwischen 182 und 184 Tagen ist offen, ob die Grenze eingehalten ist.
+* **Wer Mitarbeiter über mehr als sechs Monate im Jahr an Betriebe derselben Branche verleiht, braucht das Gewerbe (`hoechstdauer_135`).** Bei mehreren Zeiträumen, die keine ganzen Kalendermonate sind, ist zwischen 180 und 186 Tagen offen, ob die Grenze eingehalten ist.
 * **Die Kammer für Arbeiter und Angestellte darf gegen Bescheide Beschwerde erheben, aber nicht vor den Verwaltungsgerichtshof weiterziehen (`kammern`).**
 * **Ob ein Werkvertrag in Wahrheit Überlassung ist, entscheidet bei grenzüberschreitenden Fällen die Gesamtbetrachtung.**
 
 ## Annahmen
 
 * Die Bedingungen der Z 2 (‚erforderlich‘ und ‚Wert der Sachleistung überwiegt‘) gelten nach dem Satzbau für lit a und lit b.
-* Die Sechs-Monats-Grenze ist bei einem Zeitraum exakt nach Kalendermonaten, bei mehreren Zeiträumen an den Grenzen in Tagen `offen`.
+* Die Sechs-Monats-Grenze wird bei einem Zeitraum und bei ganzen Kalendermonaten genau nach Monaten gerechnet. Sonst zählen Tage: Sechs Kalendermonate haben zwischen 179 und 186 Tage.
 
 ## Nicht modelliert
 
@@ -71,10 +70,11 @@ Keine Stelle dieses Moduls.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 135 GewO | `sommerverleih`, `hoechstdauer_grenzen`, `weitere_ausnahmen`, `staatsangehoerigkeit_135`, `zuverlaessigkeit_und_entzug`, `kammern`
+-- Modultabelle: § 135 GewO | `sommerverleih`, `hoechstdauer_135`, `weitere_ausnahmen`, `staatsangehoerigkeit_135`, `zuverlaessigkeit_und_entzug`, `kammern`
 
 namespace AustrianLawLean.GewO.Arbeitskraefte135
 
+open AustrianLawLean.GewO (Aussage)
 open AustrianLawLean.GewO.Ausnahmen3 (seit)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
@@ -125,20 +125,32 @@ def paarweiseUeberschneidet : List Zeitraum → Bool
   | [] => false
   | z :: rest => rest.any (ueberschneidet z) || paarweiseUeberschneidet rest
 
-/-- **§ 135 Abs 2 Z 1, Höchstdauer:** Bleiben die Zeiten im Kalenderjahr unter sechs Monaten (nacheinander folgende Überlassungen verschiedener Kräfte werden zusammengezählt)?
-    Ein einzelner Zeitraum wird nach Monaten gerechnet: höchstens bis zum Tag vor dem sechsten Monatstag. Mehrere werden nach Tagen summiert: bis 181 Tage sicher `ja` (auch bei
-    Überschneidung), ab 185 Tagen ohne Überschneidung sicher `nein`, dazwischen und bei Überschneidung offen.
+/-- Der Zeitraum, soweit er im Kalenderjahr `jahr` liegt; `none`, wenn kein Tag darin liegt. -/
+def imJahrBeschnitten (jahr : Nat) (z : Zeitraum) : Option Zeitraum :=
+  let a : Datum := if Datum.lt z.von ⟨jahr, 1, 1⟩ then ⟨jahr, 1, 1⟩ else z.von
+  let b : Datum := if Datum.lt ⟨jahr, 12, 31⟩ z.bis then ⟨jahr, 12, 31⟩ else z.bis
+  if Datum.lt b a then none else some ⟨a, b⟩
+
+/-- Besteht der Zeitraum aus ganzen Kalendermonaten? -/
+def ganzeMonate (z : Zeitraum) : Bool := z.von.tag == 1 && (z.bis.plusTage 1).tag == 1
+
+/-- Anzahl der Kalendermonate eines im Jahr beschnittenen Zeitraums aus ganzen Monaten. -/
+def monate (z : Zeitraum) : Nat := z.bis.monat - z.von.monat + 1
+
+/-- **§ 135 Abs 2 Z 1, Höchstdauer:** Bleiben die Zeiten im Kalenderjahr bei höchstens sechs Monaten (nacheinander folgende Überlassungen verschiedener Kräfte werden zusammengezählt)?
+    Zeiten außerhalb des Jahres zählen nicht. Ein einzelner Zeitraum wird nach Monaten gerechnet: höchstens bis zum Tag vor dem sechsten Monatstag. Mehrere Zeiträume aus ganzen
+    Kalendermonaten ohne Überschneidung werden nach Monaten gezählt. Sonst zählen Tage: Sechs Kalendermonate haben 179 bis 186 Tage, also bis 179 Tage sicher `ja` (auch bei
+    Überschneidung), über 186 Tage ohne Überschneidung sicher `nein`, dazwischen und bei Überschneidung `offen`.
     * @key 10007517/p135/abs2/z1 -/
-def hoechstdauerGewahrt (jahr : Nat) : List Zeitraum → Wertung
+def hoechstdauerGewahrt (jahr : Nat) (zeitraeume : List Zeitraum) : Wertung :=
+  match zeitraeume.filterMap (imJahrBeschnitten jahr) with
   | [] => .ja
-  | [z] =>
-    let a : Datum := if Datum.lt z.von ⟨jahr, 1, 1⟩ then ⟨jahr, 1, 1⟩ else z.von
-    let b : Datum := if Datum.lt ⟨jahr, 12, 31⟩ z.bis then ⟨jahr, 12, 31⟩ else z.bis
-    if Datum.lt b a then .ja
-    else .ofBool (Datum.lt b (a.plusMonate 6))
+  | [z] => .ofBool (Datum.lt z.bis (z.von.plusMonate 6))
   | zs =>
-    let summe := (zs.map (tageImJahr jahr)).sum
-    if summe ≤ 181 then .ja else if 184 < summe && !paarweiseUeberschneidet zs then .nein else .offen
+    if zs.all ganzeMonate && !paarweiseUeberschneidet zs then .ofBool (decide ((zs.map monate).sum ≤ 6))
+    else
+      let summe := (zs.map (tageImJahr jahr)).sum
+      if summe ≤ 179 then .ja else if 186 < summe && !paarweiseUeberschneidet zs then .nein else .offen
 
 /-- Die Umstände der Überlassung zwischen Betrieben mit gleicher Erwerbstätigkeit. -/
 structure GleicheTaetigkeit where
@@ -337,11 +349,13 @@ def gutachtenEinzuholen (tag : Datum) (k antragsteller : Kammer135) : Option Boo
 def gutachtenFristgerecht (tag aufforderung abgabe : Datum) : Option Bool :=
   seit fassung135 tag (Datum.le abgabe (fristendeAvg33 (aufforderung.plusTage 42)))
 
-/-- **§ 135 Abs 6 Satz 3:** Beschwerderecht einer Kammer gegen den Bescheid auf Grund eines Antrags: wenn er ihrem Antrag oder ihrem fristgerechten Gutachten widerspricht oder sie
-    nicht gehört wurde.
+/-- **§ 135 Abs 6 Satz 3:** Beschwerderecht einer Kammer gegen den Bescheid auf Grund eines Antrags einer der beiden Kammern: wenn er ihrem Antrag oder ihrem fristgerechten
+    Gutachten widerspricht oder sie nicht gehört wurde. Für andere Stellen und für Bescheide ohne solchen Antrag regelt der Satz nichts.
     * @key 10007517/p135/abs6/satz3 -/
-def beschwerderecht (tag : Datum) (k : Kammer135) (widersprichtEigenemAntrag widersprichtFristgerechtemGutachten nichtGehoert : Bool) : Option Bool :=
-  seit fassung135 tag (decide (k ≠ .andere) && (widersprichtEigenemAntrag || widersprichtFristgerechtemGutachten || nichtGehoert))
+def beschwerderecht (tag : Datum) (k : Kammer135) (bescheidAufAntrag widersprichtEigenemAntrag widersprichtFristgerechtemGutachten nichtGehoert : Bool) : Option (Aussage Bool) :=
+  seit fassung135 tag (
+    if !bescheidAufAntrag || decide (k = .andere) then .nichtGeregelt
+    else .gilt (widersprichtEigenemAntrag || widersprichtFristgerechtemGutachten || nichtGehoert))
 
 /-- Ob auch eine Revision an den VwGH offensteht. Für die Arbeiterkammer verneint VwGH Ro 2021/04/0019; zur Wirtschaftskammer liegt nichts Gelesenes vor. -/
 def revisionsrecht (tag : Datum) (k : Kammer135) : Option Wertung :=
@@ -364,11 +378,15 @@ theorem sommerverleih :
     arbeitskraefteUeberlassung tag0 arbeiter { keine with z1 := some ⟨.nein, .ja, .ja, 2027, []⟩ } = some .brauchtGewerbe ∧
     ueberlassungBrauchtGewerbe tag0 { arbeiter with anDrittenZurVerfuegung := false } = some .ausDieserStelleNicht := by decide +kernel
 
-/-- Summierte Zeiten: 181 Tage gewahrt, 185 ohne Überschneidung überschritten, 183 offen; nur die Tage des Kalenderjahres zählen. -/
-theorem hoechstdauer_grenzen :
+/-- Ganze Monate genau; sonst 179 Tage gewahrt, 187 überschritten, dazwischen offen; nur die Tage des Kalenderjahres zählen. -/
+theorem hoechstdauer_135 :
     hoechstdauerGewahrt 2027 [⟨⟨2027, 1, 1⟩, ⟨2027, 3, 31⟩⟩, ⟨⟨2027, 4, 1⟩, ⟨2027, 6, 30⟩⟩] = .ja ∧
     hoechstdauerGewahrt 2027 [⟨⟨2027, 1, 1⟩, ⟨2027, 3, 31⟩⟩, ⟨⟨2027, 4, 1⟩, ⟨2027, 7, 2⟩⟩] = .offen ∧
-    hoechstdauerGewahrt 2027 [⟨⟨2027, 1, 1⟩, ⟨2027, 3, 31⟩⟩, ⟨⟨2027, 4, 1⟩, ⟨2027, 7, 4⟩⟩] = .nein ∧
+    hoechstdauerGewahrt 2027 [⟨⟨2027, 1, 1⟩, ⟨2027, 3, 31⟩⟩, ⟨⟨2027, 4, 1⟩, ⟨2027, 7, 4⟩⟩] = .offen ∧
+    hoechstdauerGewahrt 2027 [⟨⟨2027, 1, 1⟩, ⟨2027, 3, 31⟩⟩, ⟨⟨2027, 4, 1⟩, ⟨2027, 6, 28⟩⟩] = .ja ∧
+    hoechstdauerGewahrt 2027 [⟨⟨2027, 1, 1⟩, ⟨2027, 3, 31⟩⟩, ⟨⟨2027, 4, 1⟩, ⟨2027, 6, 29⟩⟩] = .offen ∧
+    hoechstdauerGewahrt 2027 [⟨⟨2027, 1, 1⟩, ⟨2027, 3, 31⟩⟩, ⟨⟨2027, 4, 1⟩, ⟨2027, 7, 5⟩⟩] = .offen ∧
+    hoechstdauerGewahrt 2027 [⟨⟨2027, 1, 1⟩, ⟨2027, 3, 31⟩⟩, ⟨⟨2027, 4, 1⟩, ⟨2027, 7, 6⟩⟩] = .nein ∧
     hoechstdauerGewahrt 2027 [⟨⟨2027, 1, 1⟩, ⟨2027, 4, 30⟩⟩, ⟨⟨2027, 2, 1⟩, ⟨2027, 6, 30⟩⟩] = .offen ∧
     hoechstdauerGewahrt 2027 [⟨⟨2026, 1, 1⟩, ⟨2027, 3, 31⟩⟩] = .ja ∧ hoechstdauerGewahrt 2027 [⟨⟨2028, 1, 1⟩, ⟨2028, 12, 31⟩⟩] = .ja ∧
     hoechstdauerGewahrt 2027 [] = .ja := by decide +kernel
@@ -406,26 +424,39 @@ theorem kammern :
     gutachtenEinzuholen tag0 .arbeiterkammer .wirtschaftskammerLand = some true ∧
     gutachtenEinzuholen tag0 .wirtschaftskammerLand .wirtschaftskammerLand = some false ∧
     gutachtenFristgerecht tag0 ⟨2027, 3, 1⟩ ⟨2027, 4, 12⟩ = some true ∧ gutachtenFristgerecht tag0 ⟨2027, 3, 1⟩ ⟨2027, 4, 13⟩ = some false ∧
-    beschwerderecht tag0 .arbeiterkammer false true false = some true ∧ beschwerderecht tag0 .arbeiterkammer false false false = some false ∧
-    beschwerderecht tag0 .wirtschaftskammerLand false false true = some true ∧
-    beschwerderecht tag0 .andere true true true = some false ∧
+    beschwerderecht tag0 .arbeiterkammer true false true false = some (.gilt true) ∧ beschwerderecht tag0 .arbeiterkammer true false false false = some (.gilt false) ∧
+    beschwerderecht tag0 .arbeiterkammer true true false false = some (.gilt true) ∧
+    beschwerderecht tag0 .wirtschaftskammerLand true false false true = some (.gilt true) ∧
+    beschwerderecht tag0 .andere true true true true = some .nichtGeregelt ∧ beschwerderecht tag0 .arbeiterkammer false true true true = some .nichtGeregelt ∧
     revisionsrecht tag0 .arbeiterkammer = some .nein ∧ revisionsrecht tag0 .wirtschaftskammerLand = some .offen := by decide +kernel
 
 theorem fassungsgrenzen_135 :
     antragsrecht ⟨2013, 12, 31⟩ .arbeiterkammer = none ∧ (antragsrecht ⟨2014, 1, 1⟩ .arbeiterkammer).isSome = true := by decide
 
-/-- Grenzwerte 181/182/184/185 Tage, Jahreswechsel, ein Tag, gemeinsamer Tag. -/
+/-- Grenzwerte um 181 bis 185 Tage, Jahreswechsel, ein Tag, gemeinsamer Tag. -/
 theorem hoechstdauer_raender :
     hoechstdauerGewahrt 2027 [⟨⟨2027, 1, 1⟩, ⟨2027, 3, 31⟩⟩, ⟨⟨2027, 4, 1⟩, ⟨2027, 7, 1⟩⟩] = .offen ∧
     hoechstdauerGewahrt 2027 [⟨⟨2027, 1, 1⟩, ⟨2027, 3, 31⟩⟩, ⟨⟨2027, 4, 1⟩, ⟨2027, 7, 3⟩⟩] = .offen ∧
     hoechstdauerGewahrt 2027 [⟨⟨2027, 1, 15⟩, ⟨2027, 7, 14⟩⟩] = .ja ∧
     hoechstdauerGewahrt 2027 [⟨⟨2027, 6, 16⟩, ⟨2027, 12, 15⟩⟩] = .ja ∧
-    hoechstdauerGewahrt 2027 [⟨⟨2026, 10, 1⟩, ⟨2027, 3, 31⟩⟩, ⟨⟨2027, 10, 2⟩, ⟨2028, 3, 1⟩⟩] = .ja ∧
-    hoechstdauerGewahrt 2027 [⟨⟨2026, 10, 1⟩, ⟨2027, 3, 31⟩⟩, ⟨⟨2027, 10, 1⟩, ⟨2028, 3, 1⟩⟩] = .offen ∧
+    hoechstdauerGewahrt 2027 [⟨⟨2026, 10, 1⟩, ⟨2027, 3, 31⟩⟩, ⟨⟨2027, 10, 2⟩, ⟨2028, 3, 1⟩⟩] = .offen ∧
+    hoechstdauerGewahrt 2027 [⟨⟨2026, 10, 1⟩, ⟨2027, 3, 31⟩⟩, ⟨⟨2027, 10, 1⟩, ⟨2028, 3, 1⟩⟩] = .ja ∧
     hoechstdauerGewahrt 2027 [⟨⟨2027, 1, 1⟩, ⟨2027, 6, 30⟩⟩, ⟨⟨2027, 8, 1⟩, ⟨2027, 8, 1⟩⟩] = .offen ∧
     hoechstdauerGewahrt 2027 [⟨⟨2027, 1, 1⟩, ⟨2027, 3, 31⟩⟩, ⟨⟨2027, 4, 1⟩, ⟨2027, 6, 30⟩⟩, ⟨⟨2028, 1, 1⟩, ⟨2028, 2, 1⟩⟩] = .ja ∧
     hoechstdauerGewahrt 2027 [⟨⟨2027, 1, 1⟩, ⟨2027, 4, 10⟩⟩, ⟨⟨2027, 4, 10⟩, ⟨2027, 7, 19⟩⟩] = .offen ∧
     hoechstdauerGewahrt 2027 [⟨⟨2027, 4, 10⟩, ⟨2027, 7, 19⟩⟩, ⟨⟨2027, 1, 1⟩, ⟨2027, 4, 10⟩⟩] = .offen := by decide +kernel
+
+/-- Sechs ganze Monate mit 186 oder 179 Tagen sind gewahrt, sieben nicht; zwei Tage mehr als 179 sind offen; ein Zeitraum ohne Tag im Jahr ändert nichts. -/
+theorem ganze_monate_135 :
+    hoechstdauerGewahrt 2027 [⟨⟨2027, 1, 1⟩, ⟨2027, 1, 31⟩⟩, ⟨⟨2027, 3, 1⟩, ⟨2027, 3, 31⟩⟩, ⟨⟨2027, 5, 1⟩, ⟨2027, 5, 31⟩⟩, ⟨⟨2027, 7, 1⟩, ⟨2027, 7, 31⟩⟩,
+      ⟨⟨2027, 8, 1⟩, ⟨2027, 8, 31⟩⟩, ⟨⟨2027, 10, 1⟩, ⟨2027, 10, 31⟩⟩] = .ja ∧
+    hoechstdauerGewahrt 2027 [⟨⟨2027, 1, 1⟩, ⟨2027, 2, 28⟩⟩, ⟨⟨2027, 4, 1⟩, ⟨2027, 4, 30⟩⟩, ⟨⟨2027, 6, 1⟩, ⟨2027, 6, 30⟩⟩, ⟨⟨2027, 9, 1⟩, ⟨2027, 9, 30⟩⟩,
+      ⟨⟨2027, 11, 1⟩, ⟨2027, 11, 30⟩⟩] = .ja ∧
+    hoechstdauerGewahrt 2027 [⟨⟨2027, 1, 1⟩, ⟨2027, 2, 28⟩⟩, ⟨⟨2027, 4, 1⟩, ⟨2027, 4, 30⟩⟩, ⟨⟨2027, 6, 1⟩, ⟨2027, 6, 30⟩⟩, ⟨⟨2027, 9, 1⟩, ⟨2027, 9, 30⟩⟩,
+      ⟨⟨2027, 11, 1⟩, ⟨2027, 11, 30⟩⟩, ⟨⟨2027, 3, 1⟩, ⟨2027, 3, 2⟩⟩] = .offen ∧
+    hoechstdauerGewahrt 2027 [⟨⟨2027, 1, 1⟩, ⟨2027, 4, 30⟩⟩, ⟨⟨2027, 6, 1⟩, ⟨2027, 8, 31⟩⟩] = .nein ∧
+    hoechstdauerGewahrt 2027 [⟨⟨2027, 1, 1⟩, ⟨2027, 7, 1⟩⟩, ⟨⟨2028, 1, 1⟩, ⟨2028, 2, 1⟩⟩] = .nein ∧
+    hoechstdauerGewahrt 2027 [⟨⟨2027, 1, 1⟩, ⟨2027, 3, 31⟩⟩, ⟨⟨2027, 3, 1⟩, ⟨2027, 6, 30⟩⟩] = .offen := by decide +kernel
 
 /-- Ein einzelner Zeitraum zählt nur innerhalb des Kalenderjahres. -/
 theorem zeitraum_ueber_die_jahresgrenze :
