@@ -59,7 +59,7 @@ Abfragen vom 25. Dezember 2026, VwGH, Rechtssätze: `OFG §13a` 48 Treffer, `OFG
   Ansprüchen gegen andere Staaten.
 * **VwGH 1708/65** (ECLI:AT:VWGH:1966:1965001708.X01, 30. 3. 1966): keine Entschädigung nach § 14a Abs 1 für nach dem
   13. März 1928 geborene Personen, die nie österreichische Staatsbürger waren (`judenstern`, Eingabe `berechtigt`).
-* **VwGH 0745/64** (17. 3. 1965): Der Hinterbliebene hat keinen Anspruch, wenn die Entschädigung bereits das Opfer oder ein
+* **VwGH 0745/64** (ECLI:AT:VWGH:1965:1964000745.X01, 17. 3. 1965): Der Hinterbliebene hat keinen Anspruch, wenn die Entschädigung bereits das Opfer oder ein
   anderer Hinterbliebener erhalten hat, »gleichgültig, ob zu Recht oder zu Unrecht« (`andererErhalten`).
 
 ## Befunde

@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.OFG.Tatbestaende
 
 /-!
-# Rentenfürsorge und Sterbegeld: §§ 11 Abs 2, 5, 6, 10 bis 13 und 12a OFG 1947
+# Rentenfürsorge und Sterbegeld: §§ 11 Abs 2, 5, 6, 10 bis 12 und 12a OFG 1947
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026. Opferfürsorgegesetz (OFG), BGBl. Nr. 183/1947, Gesetzesnummer 10008113:
 § 11 (`NOR40170130`, seit 1. 7. 2015), § 12a (`NOR40019740`, seit 1. 1. 2002). Die Jahresbeträge stehen in den Anmerkungen
@@ -69,6 +69,7 @@ ordnet für sie keine Rundung an.
 
 ## Nicht modelliert
 
+* Der Anspruch ohne Staatsbürgerschaft nach § 11 Abs 13 (nur als Voraussetzung genannt, Annahme 2).
 * Die nach § 2 Abs 2 OFG sinngemäß anzuwendenden Bestimmungen des KOVG (etwa zu Beginn, Ende und Ruhen der Renten).
 * Die Opferrente und die Hinterbliebenenrente der Höhe nach (§ 11 Abs 2 und 3, Verweis auf das KOVG), die Zusammenrechnung
   nach Abs 4.
@@ -80,7 +81,7 @@ ordnet für sie keine Rundung an.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 11 Abs 2, 5, 6, 10, 11, 12, 13 und 12a OFG | `unterhaltsrente_2026`, `alleinstehend_ohne_opferrente_offen`, `sterbegeld_2026`
+-- Modultabelle: §§ 11 Abs 2, 5, 6, 10, 11, 12 und 12a OFG | `unterhaltsrente_2026`, `alleinstehend_ohne_opferrente_offen`, `sterbegeld_2026`
 
 namespace AustrianLawLean.OFG.Rentenfuersorge
 

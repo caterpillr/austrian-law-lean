@@ -59,7 +59,7 @@ theorem frage_emigration_drei_jahre :
 open AustrianLawLean.OFG.Tatbestaende in
 /-- **Frage:** Ich bin 2000 geboren und bekomme Leistungen als Kind eines Opfers. Endet die Anspruchsberechtigung schon an
 meinem 24. Geburtstag im Mai 2024?
-**Antwort:** Nein. Sie erlischt mit Ende des Jahres, in dem das 24. Lebensjahr vollendet wird (§ 15 Abs 1 lit c OFG). Eine Erstreckung darüber hinaus kann beantragt werden. -/
+**Antwort:** Nein. Sie erlischt mit Ende des Jahres, in dem das 24. Lebensjahr vollendet wird (§ 15 Abs 1 lit c OFG), hier mit Ende 2024. Eine Erstreckung darüber hinaus kann beantragt werden. -/
 theorem frage_kind_bis_jahresende : erloschen beispielKind = some none := erloeschen_kinder.1
 
 end AustrianLawLean.Fragen.Opferfuersorge

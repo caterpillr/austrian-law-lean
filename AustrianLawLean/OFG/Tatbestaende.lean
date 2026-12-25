@@ -87,7 +87,8 @@ inductive Tod where
   | folgen (todImZeitraum : Bool)
   deriving DecidableEq, Repr
 
-/-- § 1 Abs 1 OFG: Kampfopfer durch Tod. `kampf` ist die Wertung zum Eingangssatz (Kampf oder Einsatz, „hiefür“).
+/-- § 1 Abs 1 OFG: Kampfopfer durch Tod. `kampf` ist die Wertung zum Eingangssatz (Kampf oder Einsatz, „hiefür“);
+bei lit a und b gehört dazu, dass der Tod in den Zeitraum 6. März 1933 bis 9. Mai 1945 fällt.
 **Lesart:** Ob bei lit c auch ein Tod nach dem 9. Mai 1945 zählt, sagt der Satzbau nicht sicher („hiefür in der Zeit“);
 dafür gilt `offen`. -/
 def todAbs1 (kampf : Wertung) : Tod → Wertung
@@ -130,8 +131,8 @@ def erheblich : Schaden → Bool
 /-- § 19 Abs 10 OFG: Die geltende Fassung des § 1 Abs 2 gilt seit 1. Juli 2005. -/
 def abs2Ab : Datum := ⟨2005, 7, 1⟩
 
-/-- § 1 Abs 2 OFG: Opfer der politischen Verfolgung. `verfolgung` (Grund und Maßnahme) und `kausal` sind Wertungen wie in
-`AustrianLawLean.OFG.Anspruch`. Feststehend unter der Schwelle heißt „nein“, vor `abs2Ab` `none`. -/
+/-- § 1 Abs 2 OFG: Opfer der politischen Verfolgung. `verfolgung` (Grund und Maßnahme, hier samt dem Zeitraum 6. März 1933 bis
+9. Mai 1945, den `AustrianLawLean.OFG.Anspruch` eigens prüft) und `kausal` sind Wertungen. Feststehend unter der Schwelle heißt „nein“, vor `abs2Ab` `none`. -/
 def erheblichGeschaedigt (stichtag : Datum) (verfolgung kausal : Wertung) (s : Schaden) : Option Wertung :=
   if Datum.lt stichtag abs2Ab then none
   else if erheblich s then some (Wertung.und verfolgung kausal) else some .nein
@@ -391,6 +392,7 @@ theorem erloeschen_kinder :
     erloschen { beispielKind with stichtag := ⟨2024, 7, 5⟩ } = none ∧
     erloschen { beispielKind with stichtag := ⟨2024, 7, 6⟩ } = some none := by decide
 
+/-- § 15 Abs 1 lit c nennt nur die Kinder nach § 1 Abs 3 lit b: Für die der lit d antwortet das Modell nach § 15 nicht. -/
 theorem erloeschen_kinder_lit_d :
     erloschen { beispielKind with kindNachLitB := false, stichtag := ⟨2030, 1, 1⟩ } = none := by decide
 
