@@ -71,13 +71,13 @@ theorem frage_einsicht_eltern : PsychThG.Pflichten.einsicht ⟨true, false, .nei
 /-- **Frage:** Meine Berufsberechtigung als Psychotherapeutin wurde am 3. März 2026 wegen fehlender Vertrauenswürdigkeit rechtskräftig
     entzogen. Kann ich mich 2030 wieder in die Berufsliste eintragen lassen?
     **Antwort:** Nein. Nach § 54 Abs 11 PThG 2024 geht das frühestens nach Ablauf von fünf Jahren, also erst nach dem 3. März 2031. -/
-theorem frage_wiedereintragung : PsychThG.Pflichten.wiedereintragungMoeglich true ⟨2026, 3, 3⟩ ⟨2030, 12, 31⟩ = some false := by
+theorem frage_wiedereintragung : PsychThG.Pflichten.wiedereintragungMoeglich true ⟨2026, 3, 3⟩ ⟨2030, 12, 31⟩ .ja = some .nein := by
   decide +kernel
 
 /-- **Frage:** In meinen ersten fünf Jahren in der Berufsliste habe ich 6 ECTS Fortbildung gesammelt, davon nur Intervision und Seminare,
     keine Supervision. Ist die Fortbildungspflicht erfüllt?
     **Antwort:** Nein. In den ersten fünf Jahren sind nach § 41 Abs 3 PThG 2024 mindestens 2 ECTS Supervision nötig. -/
 theorem frage_supervision :
-    PsychThG.Pflichten.fortbildungErfuellt ⟨2025, 1, 1⟩ ⟨40, 0, 20, 0, true, false, 0⟩ = some false := by decide +kernel
+    PsychThG.Pflichten.fortbildungErfuellt ⟨2025, 1, 1⟩ ⟨40, 0, 20, 0, true, false, 0, true⟩ = some .nein := by decide +kernel
 
 end AustrianLawLean.Fragen.GesundheitsberufePflichten

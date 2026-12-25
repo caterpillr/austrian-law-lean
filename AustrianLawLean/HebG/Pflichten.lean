@@ -31,7 +31,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine
 
 ## Geltungsbeginn
 
-Die Funktionen rechnen nur die gelesene Fassung und geben für frühere Tage `none`. Die Tage stehen im RIS bei den Dokumenten; § 62a
+Modelliert ist die gelesene Fassung. `anzeigeRechtzeitig`, `aufbewahrungspflicht`, `untersagungHoechstens`, `fortbildungErfuellt` und
+`kursNachUnterbrechung` geben für frühere Tage `none`; die übrigen Funktionen haben kein Datum und gelten nur für die heutige Fassung. Die Tage stehen im RIS bei den Dokumenten; § 62a
 nennt die Novellen dazu: § 9 Abs 1 und 2 seit 25. Oktober 2013 (§ 62a Abs 6 Z 3), § 8 Abs 1 seit 1. November 2013 (Z 1), § 37 in der
 Fassung ohne Abs 2 und 3 seit 27. September 2013 (Z 4, RIS „ab 2013-09-27“), § 6a seit 30. Oktober 2019 (RIS), § 22 seit 18. Jänner
 2016, § 22a seit 1. Juli 2018 (§ 62a Abs 12). Die früheren Fassungen sind nicht gelesen.
@@ -45,7 +46,7 @@ Prüfbericht; keine Entscheidung, die das Modell über den Wortlaut hinaus träg
 
 * Die Ausnahme von der Anzeigepflicht wegen des Vertrauensverhältnisses (§ 6a Abs 3 Z 2) gilt nicht bei unmittelbarer Gefahr
   (`anzeigepflicht_bei_gefahr`). Für Unterschiebung und Aussetzung (Abs 2) nennt das Gesetz keine Ausnahme: Abs 3 nennt nur
-  „eine Pflicht zur Anzeige nach Abs. 1“ (`unterschiebung_ohne_ausnahme`).
+  „eine Pflicht zur Anzeige nach Abs. 1“ (Lesart aus dem Wortlaut; `anzeigeUnterschiebung`).
 * § 9 Abs 2 sagt nicht, wann die zehn Jahre beginnen; der Beginn ist eine Eingabe. Über die zehn Jahre hinaus sagt der Satz nichts
   („mindestens“): das Modell antwortet dort `none`, nicht „darf vernichten“.
 
@@ -55,7 +56,9 @@ Prüfbericht; keine Entscheidung, die das Modell über den Wortlaut hinaus träg
   § 9a (Inhalt der Dokumentation, Aufklärung).
 * § 8 Abs 2 und 3 (Datenkatalog, Porto).
 * § 17, § 19, § 21 (Fortbildungsbewilligung, Berufssitz, vorübergehende Ausübung), § 22 Abs 2 bis 4 (Streichung, Verständigung).
-* § 22a Abs 3 bis 7 (Verständigungen, Rechtsmittel).
+* § 22a Abs 3 bis 7 (Verständigungen, Rechtsmittel); die Dauer der Untersagung nach Abs 1 (bis zum rechtskräftigen Abschluss des
+  Verfahrens). Die Z 1 und 2 des Abs 2 sind in einer Wertung zusammengefasst.
+* @nicht-modelliert 10010804/p9/abs2/satz2: Einsicht in die Dokumentation und Kopien gegen Kostenersatz.
 * Die Strafen des § 54a Abs 1 Z 4 für Verstöße gegen diese Pflichten: nicht Gegenstand dieses Moduls.
 
 * @nicht-modelliert 10010804/p5/abs5: Bezug der Arzneimittel in Apotheken persönlich; Vorgang ohne Voraussetzung über Abs 1 bis 4 hinaus.
@@ -81,10 +84,11 @@ Prüfbericht; keine Entscheidung, die das Modell über den Wortlaut hinaus träg
 ## Annahmen
 
 ‚Zehn Jahre‘, ‚sechs Wochen‘ und ‚zwei Jahre‘ rechnen ab dem Tag der Eingabe mit `Datum.plusJahre` bzw. `plusTage`, der
-entsprechende Tag zählt noch zur Frist (*Lesart*). Daten sind gültige Kalendertage.
+entsprechende Tag zählt noch zur Frist (*Lesart*). Beim zeitweiligen Verzicht (§ 42d) ist `bis` das Ende der Dauer: genau drei
+Jahre danach ist noch nicht ‚mehr‘. Daten sind gültige Kalendertage.
 -/
 
--- Modultabelle: §§ 5, 6a, 8, 9, 22, 22a, 37, 42d HebG | `anzeigepflicht_bei_gefahr`, `unterschiebung_ohne_ausnahme`, `untersagung_hoechstens_zwoelf_wochen`, `meldepflicht_ab_500_gramm`
+-- Modultabelle: §§ 5, 6a, 8, 9, 22, 22a, 37, 42d HebG | `anzeigepflicht_bei_gefahr`, `untersagung_hoechstens_zwoelf_wochen`, `meldepflicht_ab_500_gramm`
 
 namespace AustrianLawLean.HebG.Pflichten
 
@@ -105,7 +109,7 @@ inductive Arzneimittelfall where
   | prophylaxe (unmittelbarNachGeburt vonGesundheitsbehoerdenEmpfohlen : Bool)
 
 /-- § 5 Abs 1 bis 4: ob die Anwendung ohne ärztliche Anordnung nach diesen Absätzen erlaubt ist. `nein` heißt: nicht nach § 5,
-nichts über andere Grundlagen (§ 26 ärztliche Anordnung).
+nichts über andere Grundlagen (etwa eine ärztliche Anordnung).
 @key 10010804/p5/abs1
 @key 10010804/p5/abs2
 @key 10010804/p5/abs3
@@ -186,9 +190,9 @@ def anzeigepflicht (l : Anzeigelage) : Wertung :=
   l.begruendet.und ((z1.oder (z2.oder z3)).oder (darfUnterbleiben l)).nicht
 
 /-- § 6a Abs 2: Unterschiebung eines Kindes oder Aussetzung; unverzügliche Anzeige an die Sicherheitsbehörde. Die Ausnahmen des
-Abs 3 nennen nur Abs 1.
+Abs 3 nennen nur Abs 1; aus der Lage liest die Funktion deshalb nur den begründeten Verdacht.
 @key 10010804/p6a/abs2 -/
-def anzeigeUnterschiebung (begruendet : Wertung) : Wertung := begruendet
+def anzeigeUnterschiebung (l : Anzeigelage) : Wertung := l.begruendet
 
 /-- Bei unmittelbarer Gefahr hebt weder der Wille noch das Vertrauensverhältnis die Pflicht auf; nur Z 3 und Abs 4 bleiben. -/
 theorem anzeigepflicht_bei_gefahr (l : Anzeigelage) (hg : l.gefahr = .ja) (hb : l.begruendet = .ja)
@@ -196,9 +200,9 @@ theorem anzeigepflicht_bei_gefahr (l : Anzeigelage) (hg : l.gefahr = .ja) (hb : 
   cases hv : l.vertrauenBeeintraechtigt <;> cases hw : (l.volljaehrig && l.entscheidungsfaehig && l.widerspricht) <;>
     simp [anzeigepflicht, hg, hb, hd, hu, hv, hw, Wertung.und, Wertung.oder, Wertung.nicht, Wertung.ofBool]
 
-/-- Die Unterschiebungs- und Aussetzungsanzeige hängt an keiner Ausnahme (ausgewiesen: Entfaltung der Definition; der Gehalt ist, dass
-Abs 3 nur Abs 1 nennt). -/
-theorem unterschiebung_ohne_ausnahme : anzeigeUnterschiebung .ja = .ja := rfl
+/-- Wille, Gefahr und Dienstgebermeldung ändern an der Anzeige nach Abs 2 nichts (ausgewiesen: Entfaltung der Definition). -/
+theorem unterschiebung_ignoriert_ausnahmen (l : Anzeigelage) (w d : Bool) (g : Wertung) :
+    anzeigeUnterschiebung { l with widerspricht := w, dienstgeberHatAngezeigt := d, gefahr := g } = anzeigeUnterschiebung l := rfl
 
 /-- Beispiel: Wille der volljährigen entscheidungsfähigen Frau, keine Gefahr: keine Pflicht. -/
 def beispielWille : Anzeigelage :=
@@ -316,7 +320,8 @@ def untersagungAbs1 (erwachsenenvertretung strafverfahrenGrob : Bool) (wohlErfor
 
 /-- § 22a Abs 2 Satz 2 und 3: der späteste letzte Tag der Untersagung nach Abs 2. Erst sechs Wochen (42 Tage); verlängert höchstens um
 weitere sechs Wochen und höchstens bis zum Abschluss des Entziehungsverfahrens. Die Deckelung mit dem Verfahrensende gilt nach dem
-Satzbau nur für die Verlängerung (*Lesart*). `none`: Beginn vor dem 1. Juli 2018. -/
+Satzbau nur für die Verlängerung (*Lesart*). `none`: Beginn vor dem 1. Juli 2018.
+@key 10010804/p22a/abs2 -/
 def untersagungHoechstens (beginn : Datum) (verlaengert : Bool) (verfahrensende : Option Datum) : Option Datum :=
   if Datum.lt beginn ⟨2018, 7, 1⟩ then none
   else
@@ -328,9 +333,30 @@ def untersagungHoechstens (beginn : Datum) (verlaengert : Bool) (verfahrensende 
         | none => weit
         | some v => if Datum.lt v erst then erst else if Datum.lt v weit then v else weit)
 
-/-- Länger als zwölf Wochen ist die Untersagung nach Abs 2 nie (für Beginn am 2. März 2026, mit und ohne Verfahrensende). -/
-theorem untersagung_hoechstens_zwoelf_wochen :
-    untersagungHoechstens ⟨2026, 3, 2⟩ true none = some ⟨2026, 5, 25⟩ ∧
+/-- Länger als zwölf Wochen (84 Tage ab Beginn) ist die Untersagung nach Abs 2 nie: das Ergebnis ist der 42. oder der 84. Tag oder
+liegt vor dem 84. -/
+theorem untersagung_hoechstens_zwoelf_wochen (b e : Datum) (verl : Bool) (v : Option Datum)
+    (h : untersagungHoechstens b verl v = some e) :
+    e = b.plusTage 42 ∨ e = b.plusTage 84 ∨ Datum.lt e (b.plusTage 84) = true := by
+  unfold untersagungHoechstens at h
+  split at h
+  · simp at h
+  · dsimp only at h
+    split at h
+    · exact Or.inl (Option.some.inj h).symm
+    · cases v with
+      | none => exact Or.inr (Or.inl (Option.some.inj h).symm)
+      | some v =>
+        dsimp only at h
+        split at h
+        · exact Or.inl (Option.some.inj h).symm
+        · split at h
+          · rename_i hv
+            exact Or.inr (Or.inr ((Option.some.inj h) ▸ hv))
+          · exact Or.inr (Or.inl (Option.some.inj h).symm)
+
+/-- Beispiel: Beginn 2. März 2026, spätestens 25. Mai 2026, mit und ohne späteres Verfahrensende. -/
+example : untersagungHoechstens ⟨2026, 3, 2⟩ true none = some ⟨2026, 5, 25⟩ ∧
     untersagungHoechstens ⟨2026, 3, 2⟩ true (some ⟨2027, 1, 1⟩) = some ⟨2026, 5, 25⟩ := by decide +kernel
 
 /-- Das Verfahrensende kürzt die Verlängerung, aber nicht die ersten sechs Wochen. -/
