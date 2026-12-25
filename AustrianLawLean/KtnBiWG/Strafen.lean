@@ -26,7 +26,8 @@ Rasse ist nach den zur Tatzeit maßgeblichen Kriterien der Fachleute festzustell
 **Annahmen (Lesarten):** (1) Ob ein Volk der Rasse Carnica angehört und ob eine andere Strafbestimmung strenger ist, stellt der
 Aufrufer fest. (2) Die Voraussetzungen des § 11 Abs 2 lit a bis d sind kumulativ; lit. b bis d sind Wertungen. (3) Bei der
 Straffreiheit des § 19 Abs 6 Satz 2 müssen die drei Bedingungen lit. a bis c alle erfüllt sein. (4) ‚Innerhalb von fünf Jahren … von einer Bestrafung abzusehen‘ bezieht das Modell auf
-den Tattag; nach der Gegenlesart zählt der Tag der Bestrafung.
+den Tattag; nach der Gegenlesart zählt der Tag der Bestrafung. Ob der fünfte Jahrestag (1. Jänner 2013) noch
+dazugehört, ist offen.
 
 ## Geltungsbeginn
 
@@ -73,12 +74,15 @@ oder die Tat vor 2014 liegt. -/
 def strafrahmen (tattag : Datum) (tatbestandErfuellt strengereStrafe : Bool) (_versuch : Bool) : Option Rahmen :=
   if le geltungsbeginn tattag && tatbestandErfuellt && !strengereStrafe then some ⟨5000, false⟩ else none
 
-/-- § 19 Abs 6 Satz 2: Von einer Bestrafung nach § 11 Abs 1 ist abzusehen (Bastardisierung vor dem 1. Jänner 2008, innerhalb
-von fünf Jahren danach), wenn lit. a, b und c vorliegen. -/
+/-- § 19 Abs 6 Satz 2: Ist von einer Bestrafung nach § 11 Abs 1 abzusehen (Bastardisierung vor dem 1. Jänner 2008, Tat innerhalb
+von fünf Jahren danach, Lesart im Kopf), wenn lit. a, b und c vorliegen? Am 1. Jänner 2013, dem fünften Jahrestag, `offen`.
+`nein` heißt nur, dass dieser Satz nicht greift. -/
 def straffreiBastardisierung (tattag : Datum) (vorInkrafttreten wederGrobFahrlaessig anzeigeBinnenWoche
-    bewilligtOderErfuellt : Bool) : Bool :=
-  le ⟨2008, 1, 1⟩ tattag && lt tattag ⟨2013, 1, 1⟩ && vorInkrafttreten && wederGrobFahrlaessig && anzeigeBinnenWoche &&
-    bewilligtOderErfuellt
+    bewilligtOderErfuellt : Bool) : Wertung :=
+  if !(le ⟨2008, 1, 1⟩ tattag && vorInkrafttreten && wederGrobFahrlaessig && anzeigeBinnenWoche && bewilligtOderErfuellt) then .nein
+  else if lt tattag ⟨2013, 1, 1⟩ then .ja
+  else if tattag = ⟨2013, 1, 1⟩ then .offen
+  else .nein
 
 /-- § 17: 5 000 Euro ohne Ersatzfreiheitsstrafe, auch im Versuch; verdrängt durch strengere Strafdrohungen. -/
 theorem ktn_strafrahmen :
@@ -93,13 +97,15 @@ theorem ktn_rassen_bewilligung :
     bewilligbar true .ja .ja .ja = .ja ∧ bewilligbar false .ja .ja .ja = .nein ∧ bewilligbar true .nein .offen .ja = .nein ∧
     bewilligbar true .offen .ja .ja = .offen := by decide
 
-/-- § 19 Abs 6: Die Straffreiheit endet fünf Jahre nach dem Inkrafttreten, und jede Bedingung ist nötig. -/
+/-- § 19 Abs 6: Die Straffreiheit endet fünf Jahre nach dem Inkrafttreten (am Jahrestag offen), und jede Bedingung ist nötig. -/
 theorem ktn_bastardisierung_straffrei :
-    straffreiBastardisierung ⟨2012, 12, 31⟩ true true true true = true ∧
-    straffreiBastardisierung ⟨2013, 1, 1⟩ true true true true = false ∧
-    straffreiBastardisierung ⟨2009, 1, 1⟩ false true true true = false ∧
-    straffreiBastardisierung ⟨2009, 1, 1⟩ true false true true = false ∧
-    straffreiBastardisierung ⟨2009, 1, 1⟩ true true false true = false ∧
-    straffreiBastardisierung ⟨2009, 1, 1⟩ true true true false = false := by decide
+    straffreiBastardisierung ⟨2012, 12, 31⟩ true true true true = .ja ∧
+    straffreiBastardisierung ⟨2013, 1, 1⟩ true true true true = .offen ∧
+    straffreiBastardisierung ⟨2013, 1, 2⟩ true true true true = .nein ∧
+    straffreiBastardisierung ⟨2007, 12, 31⟩ true true true true = .nein ∧
+    straffreiBastardisierung ⟨2009, 1, 1⟩ false true true true = .nein ∧
+    straffreiBastardisierung ⟨2009, 1, 1⟩ true false true true = .nein ∧
+    straffreiBastardisierung ⟨2009, 1, 1⟩ true true false true = .nein ∧
+    straffreiBastardisierung ⟨2009, 1, 1⟩ true true true false = .nein := by decide
 
 end AustrianLawLean.KtnBiWG.Strafen

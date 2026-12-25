@@ -48,7 +48,7 @@ Verweise auf die Berufsausbildungsordnung in lit d Z 4 und 6 unterscheiden sich)
 Einen Stichtag haben `eignung`, `gastGueltigKtn`, `erwerbGesperrt`, `gastWeitergabeW`, `hoechststrafeCent` und die Abgaben (Jahr);
 die übrigen Funktionen rechnen den Text der gelesenen Fassung ohne Stichtag und sind für frühere Sachverhalte nicht zu
 verwenden.
-Die Abgabensätze: `jahresabgabeCent` kennt 2024 bis 2027 (Verordnung, Stand 25. Dezember 2026); davor und danach `none` (bis
+Die Abgabensätze: `jahresabgabeCent` kennt 2024 bis 2026 (Verordnung, Stand 25. Dezember 2026); davor und danach `none` (bis
 Ende 2023 galt nach § 3 Abs 2 K-FV 2024 die nicht gelesene Verordnung LGBl Nr 79/2019, eine neue Verordnung kann die Sätze
 ändern).
 
