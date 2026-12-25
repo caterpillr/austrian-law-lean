@@ -29,6 +29,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/ZivMediatG/Antrag.lean",
         "AustrianLawLean/ZivMediatG/Eintragung.lean"
       ]
     },
@@ -94,7 +95,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/ZivMediatG/Antrag.lean",
         "AustrianLawLean/ZivMediatG/Eintragung.lean"
+      ],
+      "historisch": [
+        "NOR40223002"
       ]
     },
     {
@@ -190,6 +195,214 @@
       "dateien": [
         "AustrianLawLean/ZivMediatG/Pflichten.lean"
       ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40041409",
+      "hash": "sha256:1988735ec00b98eb9d067be71ed629ea1b5085b99a17ecb6a5b76ec771ba67c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Gremien.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40041410",
+      "hash": "sha256:a4a59b8fa00c1d2265b044667006b44c7920d115cffabdcedbafffc7d6717c70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Gremien.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40041411",
+      "hash": "sha256:36afc8e9f502529bc80ea497773a2732c82de3cde9e315f426f6363b25a6acc1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Gremien.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40041412",
+      "hash": "sha256:d82a16a71dbf2ef67728c5172d188093c4a23903ad75a2b7203a5b8b709e29bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Gremien.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40041413",
+      "hash": "sha256:a129fde956631fad517ecb1b3f1784995b534bbbba3255a208a9b6deb637d3c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Antrag.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40041416",
+      "hash": "sha256:3faea70bfda950c8fd210d8f903f04e92040b9323cfcf44e41a118e165d9e657",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Antrag.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40041417",
+      "hash": "sha256:96525839fde4b2e70d3bd2d2895ff50aa1c7054183d43dc9f0e086861dbbb534",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Antrag.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40041428",
+      "hash": "sha256:9acd0267fa2a38ad75c18ce4ce1b0e97f13f035ee613653581dc54bdffdeb1b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Ausbildungseinrichtung.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40041429",
+      "hash": "sha256:d8096b69962a88a19ed2536dd83e41a2f11b69edb0f3cbbb88efc903cbbefd3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Ausbildungseinrichtung.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40041430",
+      "hash": "sha256:7b8c0716f75ba3a457f4d416c762708965cc41239d55e37b3be2de34c11fb6f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Ausbildungseinrichtung.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40041431",
+      "hash": "sha256:446a2bd64fd57a9fa4219c1d4f54ccd7aabb2e57a545cee24bea4739369798fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Ausbildungseinrichtung.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40041432",
+      "hash": "sha256:d86df5d088a9dfdc07092fb9160d662b96b421982c4861120559996a7cf04f93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Ausbildungseinrichtung.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40041433",
+      "hash": "sha256:818922280d4da772fc9966589d4781affc3e4042b265ba3b1a31e3aa6d2c9036",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Ausbildungseinrichtung.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40041434",
+      "hash": "sha256:ed573d2654c7960195fe3d9a2ae9c54c7019faa16862b653a6b82b6c51bc4e6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40240417",
+      "hash": "sha256:3a7459375173f891b1f1ff7b004a72359c8301a4ad776f05445765cc770fb760",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Antrag.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40041439",
+      "hash": "sha256:8e9d74a996e142f27ea24051914812fef1016fc7464eb0374b2337b7a0934c96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Ausbildung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -223,6 +436,30 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/ZivMediatG/Hemmung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZivMediatG 2003 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Antrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZivMediatG 2003 §29",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Ausbildung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZivMediatG 2003 §34",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Ausbildung.lean"
       ]
     }
   ]

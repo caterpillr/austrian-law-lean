@@ -1687,6 +1687,7 @@ import AustrianLawLean.Fragen.Bundespraesidentenwahl
 import AustrianLawLean.Fragen.Buschenschank
 import AustrianLawLean.Fragen.BuschenschankBetrieb
 import AustrianLawLean.Fragen.Campingplatz
+import AustrianLawLean.Fragen.CampingplatzVerfahren
 import AustrianLawLean.Fragen.CampingplatzWeitere
 import AustrianLawLean.Fragen.Datenschutz
 import AustrianLawLean.Fragen.Denkmalschutz
@@ -1968,6 +1969,7 @@ import AustrianLawLean.Fragen.Pflichten
 import AustrianLawLean.Fragen.Pflichtexemplare
 import AustrianLawLean.Fragen.Pickerl
 import AustrianLawLean.Fragen.PraemienAllaussagen
+import AustrianLawLean.Fragen.Privatstiftung
 import AustrianLawLean.Fragen.Produkthaftung
 import AustrianLawLean.Fragen.ProstitutionLaender
 import AustrianLawLean.Fragen.ProstitutionVerfahren
@@ -2466,6 +2468,7 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.FristendeWerktag
 import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 import AustrianLawLean.Grundlagen.GrundverkehrFrist
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 import AustrianLawLean.Grundlagen.Hoechstdauer
 import AustrianLawLean.Grundlagen.Jugendschutz
 import AustrianLawLean.Grundlagen.Lebensalter
@@ -2631,6 +2634,7 @@ import AustrianLawLean.IO.Eroeffnungsantrag
 import AustrianLawLean.IO.ForderungenMitverpflichtete
 import AustrianLawLean.IO.Forderungsanmeldung
 import AustrianLawLean.IO.Forderungspruefung
+import AustrianLawLean.IO.FristenFruehjahr2020
 import AustrianLawLean.IO.Glaeubigerausschuss
 import AustrianLawLean.IO.Glaeubigerversammlung
 import AustrianLawLean.IO.InsolvenzAnerkennung
@@ -3413,8 +3417,14 @@ import AustrianLawLean.Pruefungen.Umlaufbeschluss
 import AustrianLawLean.Pruefungen.Vereinsstatuten
 import AustrianLawLean.Pruefungen.Wohnungseigentumsvertrag
 import AustrianLawLean.Pruefungen.Wohnungskaufvertrag
+import AustrianLawLean.PSG.Aufsichtsrat
+import AustrianLawLean.PSG.Entstehung
 import AustrianLawLean.PSG.Grunderwerb
+import AustrianLawLean.PSG.Organe
 import AustrianLawLean.PSG.Privatstiftung
+import AustrianLawLean.PSG.Stiftungserklaerung
+import AustrianLawLean.PSG.Stiftungspruefer
+import AustrianLawLean.PSG.Stiftungsvorstand
 import AustrianLawLean.PStG.Anzeige
 import AustrianLawLean.PStG.Berichtigung
 import AustrianLawLean.PStG.Eheschliessung
@@ -3459,6 +3469,8 @@ import AustrianLawLean.SbgBSFG.Befugnis
 import AustrianLawLean.SbgBSFG.Bergfuehrer
 import AustrianLawLean.SbgCampG.Begriff
 import AustrianLawLean.SbgCampG.Stellplatz
+import AustrianLawLean.SbgCampG.Strafen
+import AustrianLawLean.SbgCampG.Verfahren
 import AustrianLawLean.SbgFischG.Fischkarte
 import AustrianLawLean.SbgFwG.Kosten
 import AustrianLawLean.SbgFwG.Mitglieder
@@ -4072,6 +4084,8 @@ import AustrianLawLean.TirAWG.Strafen
 import AustrianLawLean.TirBWG.Bienenstand
 import AustrianLawLean.TirCampG.Begriff
 import AustrianLawLean.TirCampG.Bewilligung
+import AustrianLawLean.TirCampG.Strafen
+import AustrianLawLean.TirCampG.Verfahren
 import AustrianLawLean.TirFischG.Fischkarte
 import AustrianLawLean.TirFischG.Versagung
 import AustrianLawLean.TirGO.Gemeinderat
@@ -4127,8 +4141,11 @@ import AustrianLawLean.TMSG.Leistungen
 import AustrianLawLean.TMSG.Mittel
 import AustrianLawLean.TNG.Abgrenzung
 import AustrianLawLean.TNG.Begriffe
+import AustrianLawLean.TNG.Drittstaat
 import AustrianLawLean.TNG.OhneDokument
 import AustrianLawLean.TNG.Ruecktritt
+import AustrianLawLean.TNG.Vertrag
+import AustrianLawLean.TNG.Werbung
 import AustrianLawLean.TNG.Zahlung
 import AustrianLawLean.TNRSG.Jugendliche
 import AustrianLawLean.TNRSG.Rauchverbot
@@ -4469,6 +4486,8 @@ import AustrianLawLean.VbgBestG.Strafen
 import AustrianLawLean.VbgBZG.Bienenstand
 import AustrianLawLean.VbgCampG.Begriff
 import AustrianLawLean.VbgCampG.Bewilligung
+import AustrianLawLean.VbgCampG.Strafen
+import AustrianLawLean.VbgCampG.Verfahren
 import AustrianLawLean.VbgFischG.Aufsicht
 import AustrianLawLean.VbgFischG.Fischkarte
 import AustrianLawLean.VbgFischG.Revier
@@ -4843,7 +4862,11 @@ import AustrianLawLean.ZDG.Freiwilligendienst
 import AustrianLawLean.ZDG.Strafen
 import AustrianLawLean.ZDG.Zivildiensterklaerung
 import AustrianLawLean.ZDG.Zuweisung
+import AustrianLawLean.ZivMediatG.Antrag
+import AustrianLawLean.ZivMediatG.Ausbildung
+import AustrianLawLean.ZivMediatG.Ausbildungseinrichtung
 import AustrianLawLean.ZivMediatG.Eintragung
+import AustrianLawLean.ZivMediatG.Gremien
 import AustrianLawLean.ZivMediatG.Hemmung
 import AustrianLawLean.ZivMediatG.Pflichten
 import AustrianLawLean.ZPO.Akten218

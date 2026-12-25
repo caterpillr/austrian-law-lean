@@ -94,8 +94,8 @@ durch dieses Gesetz besonders geschützt«. Das stützt § 32 Z 1 (`unbefugteBez
 
 * Die Pflicht zur Aufklärung der Parteien, zur Neutralität und zur persönlichen und unmittelbaren Durchführung (§ 16 Abs 2), zum
   Hinweis auf Beratungsbedarf (§ 16 Abs 3) und zur schriftlichen Festhaltung des Ergebnisses (§ 17 Abs 2).
-* Die Haftpflichtversicherung (§ 19, siehe `ZivMediatG.Eintragung`), die Mitteilungspflicht (§ 21), die Berichtspflicht der
-  Ausbildungseinrichtungen (§ 27); die Verfolgung der Verwaltungsübertretung (Zuständigkeit, Verjährung) und die
+* Die Haftpflichtversicherung (§ 19, siehe `ZivMediatG.Eintragung`), die Mitteilungspflicht (§ 21); Frist und Inhalt des Berichts der
+  Ausbildungseinrichtungen (§ 27; die Frist in `ZivMediatG.Ausbildungseinrichtung`); die Verfolgung der Verwaltungsübertretung (Zuständigkeit, Verjährung) und die
   Konkurrenz zu anderen Delikten (etwa § 301 StGB, falls einschlägig).
 * Das Verhältnis des § 18 zu den Aussageverweigerungsrechten im Prozess und zu den Verschwiegenheitspflichten der Quellberufe.
 * Die Nichtigkeit nach § 15 Abs 2 Satz 2 und die Rückforderung (Satz 3) als Rechtsfolge im Zivilrecht; das Modell zeigt nur die
@@ -276,6 +276,8 @@ inductive Verstoss where
   | fortbildung
   /-- § 21: Mitteilungspflicht. -/
   | mitteilung
+  /-- § 27: Berichtspflicht der Ausbildungseinrichtung. -/
+  | bericht
   deriving DecidableEq, Repr
 
 /-- Die Sanktion eines Verstoßes nach §§ 31 und 32. -/
@@ -305,6 +307,7 @@ def sanktion (v : Verstoss) (gerichtlichStrafbar : Wertung) : Sanktion :=
     | .dokumentation => .verwaltung
     | .haftpflicht => .verwaltung
     | .mitteilung => .verwaltung
+    | .bericht => .verwaltung
     | .bezeichnungNichtGefuehrt => .keine
     | .verschwiegenheit => .keine
     | .fortbildung => .keine
@@ -341,12 +344,13 @@ theorem ohne_strafdrohung :
   decide
 
 /-- **Ausgänge der Zuordnung (Nicht-Leerheit):** Die unbefugte Bezeichnung, die Vermittlungsvergütung (§ 15 Abs 2), die Parteienpflicht
-    (§ 16), die Dokumentation (§ 17), die Haftpflicht (§ 19) und die Mitteilungspflicht (§ 21) sind Verwaltungsübertretungen; die
+    (§ 16), die Dokumentation (§ 17), die Haftpflicht (§ 19), die Mitteilungspflicht (§ 21) und die Berichtspflicht (§ 27) sind Verwaltungsübertretungen; die
     Verschwiegenheit mit dem Tatbestand des § 31 ist gerichtlich strafbar. -/
 theorem verwaltung_ausgaenge :
     sanktion .unbefugteBezeichnung .nein = .verwaltung ∧ sanktion .vermittlungsverguetung .nein = .verwaltung ∧
     sanktion .parteienpflicht .nein = .verwaltung ∧ sanktion .dokumentation .nein = .verwaltung ∧
     sanktion .haftpflicht .nein = .verwaltung ∧ sanktion .mitteilung .nein = .verwaltung ∧
+    sanktion .bericht .nein = .verwaltung ∧
     sanktion .verschwiegenheit .ja = .gericht := by
   decide
 

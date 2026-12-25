@@ -1,6 +1,7 @@
 import AustrianLawLean.GmbHG.Kapitalerhaltung82
 import AustrianLawLean.GmbHG.Stammeinlagen61
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Aktiengesellschaft: Gleichbehandlung, Einlagenrückgewähr, Gewinn und Haftung der Aktionäre (§§ 47a bis 56 AktG)
@@ -390,7 +391,7 @@ def rueckforderung56 (tag : Datum) (s : Sicht82) (z : Zahlung56) : Option Ausgan
 /-- **§ 56 Abs 4:** Ist die Geltendmachung am Tag `klage` rechtzeitig? Fünf Jahre seit dem Empfang; ein freies Ende rückt.
     @key 10002070/p56/abs4 -/
 def klageRechtzeitig56 (k : Fristkalender) (empfang klage : Datum) : Option Wertung :=
-  gelesen ab56 klage ((Regel.zivilrecht.ende k (Datum.plusJahre empfang 5).toTag).rechtzeitig klage.toTag)
+  gelesen ab56 klage ((AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate .zivilrecht k empfang (fun d => Datum.plusJahre d 5)).rechtzeitig klage.toTag)
 
 /-! ## Sätze -/
 
@@ -584,5 +585,10 @@ theorem vorweg_schwelle_ag53 :
     verteilung53 ⟨2026, 1, 1⟩ false 365 365 6030 [a, b] = some (.eindeutig { betraege := [4015, 2015], rest := 0 }) ∧
     verteilung53 ⟨2026, 1, 1⟩ false 365 365 6100 [a, b] = some (.eindeutig { betraege := [4050, 2050], rest := 0 }) := by
   decide
+
+/-- Frühjahr 2020 (§ 2 1. COVID-19-JuBG), beide Grenztage. -/
+example :
+    klageRechtzeitig56 argKalender ⟨2015, 4, 1⟩ ⟨2020, 5, 11⟩ = some .ja ∧
+    klageRechtzeitig56 argKalender ⟨2015, 4, 1⟩ ⟨2020, 5, 12⟩ = some .nein := by decide +kernel
 
 end AustrianLawLean.AktG.Kapitalbindung52

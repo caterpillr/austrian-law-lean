@@ -4,6 +4,7 @@ import AustrianLawLean.GmbHG.Gesellschafter
 import AustrianLawLean.GmbHG.Haftung25
 import AustrianLawLean.GmbHG.Pflichten21
 import AustrianLawLean.ZPO.Sicherheitsleistung56
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Niederschrift, Anfechtung von Gesellschafterbeschlüssen, Verfahren und Löschung (§§ 40, 41, 42, 44 GmbHG)
@@ -402,7 +403,7 @@ def fristbeginn41 (s : Sicht41) (absendung : Option Datum) (eingeschrieben erhal
 /-- **§ 41 Abs 4 (Ende, ein Rahmen):** Das rechnerische Ende ist der Tag, der der Zahl nach dem Tag der Absendung entspricht, einen Monat später (`Datum.plusMonate`, Klemmregel: fehlt der Tag, der letzte Tag des Monats; Annahme nach der Zählweise des § 902 ABGB); fällt er auf einen freien Tag, verschiebt ihn der Rahmen `r`.
     * @key p41/abs4 -/
 def fristendeNach41 (r : Regel) (k : Fristkalender) (beginn : Datum) : Ende :=
-  r.ende k (Datum.plusMonate beginn 1).toTag
+  AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate r k beginn (fun d => Datum.plusMonate d 1)
 
 /-- **§ 41 Abs 4 (Ende, offener Rahmen):** Ein Ende am Sonntag oder Feiertag rückt nach beiden Rahmen auf den nächsten Werktag (§ 903 Satz 3 ABGB: `Regel.abgb903`; Art 5 EuFrÜb: `Regel.art5`); ob auch ein Samstag (und der notifizierte Karfreitag) verschiebt, entscheiden weder der Text noch ein gelesener Rechtssatz zu dieser Frist. `Ende.aus` des frühesten und des spätesten Endes, `offen` dazwischen; dieselbe Linie wie `Haftung25.fuenfJahreAb25`.
     * @key p41/abs4 -/
@@ -868,5 +869,10 @@ theorem paragraph44_beispiele :
     fehlendeTeile44 ⟨true, true, true⟩ = [] ∧ fehlendeTeile44 ⟨true, false, false⟩ = [.vollstaendigerWortlaut, .beurkundungEinesNotars] ∧
     fehlendeTeile44 ⟨false, true, true⟩ = [.urteil] := by decide
 
+
+/-- Frühjahr 2020: Die Monatsfrist ab dem 10. Februar endet am 10. März. Ab dem 24. Februar: 40 Tage länger, Sonntag, 3. Mai, also 4. Mai. -/
+example :
+    fristendeNach41 AustrianLawLean.Grundlagen.Fristende.Regel.art5 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 2, 10⟩ = .am (AustrianLawLean.AVG.Fristen.tagNr 2020 3 10) ∧
+    fristendeNach41 AustrianLawLean.Grundlagen.Fristende.Regel.art5 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2020, 2, 24⟩ = .am (AustrianLawLean.AVG.Fristen.tagNr 2020 5 4) := by decide +kernel
 
 end AustrianLawLean.GmbHG.Beschlussanfechtung41

@@ -1,6 +1,7 @@
 import AustrianLawLean.WEG.Frist
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.WEG.Beschluss
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Willensbildung und Minderheitsrechte (§§ 24 bis 25, 29, 30 WEG 2002)
@@ -141,8 +142,8 @@ Abgefragt: `ris.py judikatur "WEG §24"` und `"WEG §30"` (Justiz); Kernbestimmu
 * § 30 Abs 2 Satz 3: Der Stimmenmehrheit eines einzelnen Wohnungseigentümers ist es gleichzuhalten, wenn
   mehrere durch ein familiäres oder wirtschaftliches Naheverhältnis verbundene Personen zusammen über die
   Mehrheit verfügen. `hatMehrheitAllein` rechnet nur die Anteile eines einzelnen.
-* Die Hemmung von Fristen im Frühjahr 2020 (COVID-19-Gesetzgebung) und die Frage, ob ein Antrag bei einem unzuständigen Gericht
-  die Frist wahrt. Der Postlauf wahrt sie nicht: Der Antrag muss innerhalb der Frist bei Gericht einlangen (OGH 5 Ob 183/24h,
+* Die Frage, ob ein Antrag bei einem unzuständigen Gericht
+  die Frist wahrt. Die Hemmung im Frühjahr 2020 (§ 2 1. COVID-19-JuBG) rechnet `antragsfristEnde`. Der Postlauf wahrt sie nicht: Der Antrag muss innerhalb der Frist bei Gericht einlangen (OGH 5 Ob 183/24h,
   Rz 19); `antragInFrist` nimmt als `heute` diesen Tag.
 * Anschläge vor dem 1. Juli 2002 (§ 56 Abs 9: § 13b Abs 4 WEG 1975) und die verfrühte Antragstellung; beides ist `offen`.
 
@@ -171,7 +172,7 @@ open Grundlagen.Fristende (Fristkalender Regel Ende argKalender)
     (RIS-Rechtssätze zur Norm nach Überschriften gesichtet, 24. Dezember 2026). Am Karfreitag ist das Ende bei offener
     Notifikation `offen`. Der Antragstag ist der Tag des Einlangens bei Gericht. -/
 def antragsfristEnde (k : Fristkalender) (start : Tag) (n : Nat) : Ende :=
-  monatsfristEnde k start n
+  AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate .zivilrecht k start (fun d => AustrianLawLean.Grundlagen.Datum.plusMonate d n)
 
 /-- Ist ein Antrag am Tag `heute` in der Frist von `n` Monaten ab `start`? Zwei Fälle bleiben `offen`:
     * Das Ereignis liegt vor dem 1. Juli 2002: Das WEG 2002 galt noch nicht. Für § 24 Abs 6 gilt nach § 56 Abs 9 für früher
@@ -211,10 +212,9 @@ def antragGegenMehrheitseigentuemerInFrist (erkennbar heute : Tag) (k : Fristkal
 theorem antrag_bis_rechnerisch_rechtzeitig (start heute : Tag) (n : Nat) (k : Fristkalender)
     (h2002 : Tag.hoechstens ⟨2002, 7, 1⟩ start = true) (hv : start.hoechstens heute = true) (h : Datum.toTag heute ≤ Datum.toTag (start.fristende n)) :
     antragInFrist start heute n k = .ja := by
-  simp only [antragInFrist, h2002, hv, Bool.not_true, Bool.false_eq_true, ite_true, ite_false, antragsfristEnde,
-    monatsfristEnde]
+  simp only [antragInFrist, h2002, hv, Bool.not_true, Bool.false_eq_true, ite_true, ite_false, antragsfristEnde]
   exact Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh _ _
-    (Nat.le_trans h (Grundlagen.Fristende.ende_frueh_nie_frueher _ _ _))
+    (Grundlagen.HemmungFruehjahr2020.le_endeMonate_frueh _ _ _ _ _ h)
 
 /-- Anwendung: Anschlag am 15. März 2027, Antrag am 9. April. -/
 example : anfechtungInFrist ⟨2027, 3, 15⟩ ⟨2027, 4, 9⟩ = .ja :=
@@ -293,8 +293,9 @@ theorem verstaendigt_hat_nie_mehr_zeit (a h : Tag) (k : Fristkalender) (hg : a.g
         split
         · intro _; assumption
         · split <;> simp
-    have hm := (Grundlagen.Fristende.ende_mono Regel.zivilrecht k _ _
-      (Grundlagen.Datum.plusMonate_mono_monate a 3 6 hg h2000 (by omega))).1
+    have hm := Grundlagen.HemmungFruehjahr2020.endeMonate_frueh_mono Regel.zivilrecht k a (fun d => d.plusMonate 3) (fun d => d.plusMonate 6)
+      (Grundlagen.Datum.plusMonate_mono_monate a 3 6 hg h2000 (by omega))
+      (Grundlagen.Datum.plusMonate_mono_monate ⟨2020, 4, 30⟩ 3 6 (by decide) (by decide) (by omega))
     exact Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh _ _ (Nat.le_trans hle hm)
 
 /-- Anwendung: Anschlag am 15. März 2027, Antrag am 14. Juni. -/
@@ -493,5 +494,9 @@ theorem mehrheitseigentuemer_beispiele :
 theorem hoechstens_haelfte_nie_mehrheit (g a : Nat) (hg : 0 < g) (h : 2 * a ≤ g) : hatMehrheitAllein g a = false := by
   simp [hatMehrheitAllein, Beschluss.beschlossen, Beschluss.mehrheitAller, Beschluss.zweiDrittel]
   omega
+
+/-- Frühjahr 2020: Anschlag am 2. März, der Monat endet mit den 40 Tagen am 12. Mai. -/
+example :
+    anfechtungInFrist ⟨2020, 3, 2⟩ ⟨2020, 5, 12⟩ = .ja ∧ anfechtungInFrist ⟨2020, 3, 2⟩ ⟨2020, 5, 13⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.WEG.Minderheit

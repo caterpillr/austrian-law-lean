@@ -1,4 +1,5 @@
 import AustrianLawLean.GBG.Grundbuchsfristen
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Anmerkung der Rangordnung: Gesuch, Ausfertigung, bestimmte Person (GBG §§ 53, 54, 57a)
@@ -188,7 +189,11 @@ def antrag57a (antragsteller : Antragsteller57a) (einverstaendnisDesEigentuemers
     | .eigentuemer => .ja
     | .dritter => .offen
     | .zuBeguenstigender =>
-      if einverstaendnisDesEigentuemers then fristGB (Datum.plusJahre ausstellung 1) einlangen else .nein
+      if einverstaendnisDesEigentuemers then
+        let e := Datum.plusJahre ausstellung 1
+        let gehemmt := fun guenstig => fristGB (tageSpaeter e (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.tageMit .zivilrecht (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) false guenstig ausstellung.toTag e.toTag)) einlangen
+        if gehemmt false = gehemmt true then gehemmt false else .offen
+      else .nein
 
 /-- § 57a Abs 2a: Ist der Antrag auf Löschung der Anmerkung vor Fristablauf zulässig? Antragsberechtigt sind Eigentümer und Berechtigter; die Löschung bedarf der
     schriftlichen Zustimmung beider mit beglaubigten Unterschriften (auch RS0130594). Gilt ab 1. Oktober 2020; vorher `offen`.
@@ -325,5 +330,15 @@ theorem vertretung_des_treuhaenders :
       vertretungNutzt57a ⟨2026, 1, 1⟩ .notar none (.amtsnachfolger true) = .ja ∧
       vertretungNutzt57a ⟨2026, 1, 1⟩ .notar none (.amtsnachfolger false) = .nein ∧
       vertretungNutzt57a ⟨2020, 9, 30⟩ .notar (some .gestorben) (.notariatssubstitut true) = .offen := by decide
+
+/-- Frühjahr 2020, Grenztage: Ausstellung am 21. März 2019 (Ende 21. März 2020, ein Samstag: `offen` nach dem 23. März), am 22. März 2019 (40 Tage länger, 4. Mai) und am 1. Juni 2019 (13. Juli). -/
+example :
+    antrag57a .zuBeguenstigender true ⟨2019, 3, 21⟩ ⟨2020, 3, 23⟩ = .ja ∧
+    antrag57a .zuBeguenstigender true ⟨2019, 3, 21⟩ ⟨2020, 4, 1⟩ = .offen ∧
+    antrag57a .zuBeguenstigender true ⟨2019, 3, 21⟩ ⟨2020, 5, 4⟩ = .nein ∧
+    antrag57a .zuBeguenstigender true ⟨2019, 3, 22⟩ ⟨2020, 5, 4⟩ = .ja ∧
+    antrag57a .zuBeguenstigender true ⟨2019, 3, 22⟩ ⟨2020, 5, 5⟩ = .nein ∧
+    antrag57a .zuBeguenstigender true ⟨2019, 6, 1⟩ ⟨2020, 7, 13⟩ = .ja ∧
+    antrag57a .zuBeguenstigender true ⟨2019, 6, 1⟩ ⟨2020, 7, 14⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.GBG.RangordnungGesuch

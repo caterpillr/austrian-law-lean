@@ -2,6 +2,7 @@ import AustrianLawLean.Grundlagen.DatumZurueck
 import AustrianLawLean.IO.Eroeffnungsantrag
 import AustrianLawLean.IO.Kostendeckung
 import AustrianLawLean.ZPO.Bevollmaechtigte34
+import AustrianLawLean.IO.FristenFruehjahr2020
 
 /-!
 # Kostenvorschuss der Organe und des Mehrheitsgesellschafters (§§ 72a bis 72d IO)
@@ -53,6 +54,8 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 72a 2/0, § 72b 0/0, 
 
 * § 72d gilt für Anträge, die nach dem 30. Juni 2010 eingelangt sind (§ 273 Abs 3); davor gab es die Pflicht des Gesellschafters nicht. §§ 72a bis 72c gelten seit 1. Oktober 1997; die Grenze von 4.000 Euro gilt seit 1. Jänner 2002 (§ 72a `NOR40021805`), davor in Schilling. Das Modell rechnet in Euro und kennt diesen Wechsel nicht.
 
+**Frühjahr 2020:** Die 14 Tage des Auftrags (als verfahrensrechtliche Frist gelesen; wäre die Zahlung eine Leistungsfrist, liefe sie gewöhnlich) rechnen über `IO.FristenFruehjahr2020.tagesfristEnde`: In Insolvenzverfahren gilt die Unterbrechung des § 1 1. COVID-19-JuBG nicht; eine davon erfasste Frist läuft ab der Kundmachung des 2. COVID-19-JuBG am 4. April 2020 neu (§ 7 Abs 1 2. COVID-19-JuBG, `NOR40222511`).
+
 ## Nicht modelliert
 
 * Ausgleich zwischen mehreren Verpflichteten (§ 896 ABGB), Exekution gegen sie, einstweilige Vorkehrungen gegen sie (§ 72b Abs 3 Satz 2; siehe `IO.Sicherung`), Rückgriff eines Gläubigers, der selbst gezahlt hat (§ 71d, `IO.Kostendeckung`).
@@ -70,7 +73,7 @@ open AustrianLawLean.Grundlagen.Fristende (argKalender)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.IO.Eroeffnungsantrag (Rechtsform)
 open AustrianLawLean.IO.Kostendeckung (Kostenschuldner naechsterSchritt)
-open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
+open AustrianLawLean.IO.FristenFruehjahr2020 (tagesfristEnde)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-! ## Wer zahlen muss (§§ 72a, 72d) -/

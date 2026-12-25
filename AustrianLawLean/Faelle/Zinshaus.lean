@@ -234,9 +234,9 @@ theorem variante_stiftung_pflichten :
     let erkl : Privatstiftung.Erklaerung := ⟨some 80000000, true, false, true, true, true, true, true⟩
     Privatstiftung.vollstaendig erkl = true ∧
     Privatstiftung.fehlt { erkl with widmung := some 6000000 } = [.mindestvermoegen] ∧
-    Privatstiftung.widerrufZulaessig ⟨true, true, false, false, true⟩ = true ∧
-    Privatstiftung.widerrufZulaessig ⟨true, false, false, false, true⟩ = false ∧
-    Privatstiftung.widerrufZulaessig ⟨true, true, true, false, true⟩ = false ∧
+    Privatstiftung.widerrufZulaessig ⟨true, true, false, false, false, true⟩ = true ∧
+    Privatstiftung.widerrufZulaessig ⟨true, false, false, false, false, true⟩ = false ∧
+    Privatstiftung.widerrufZulaessig ⟨true, true, true, false, false, true⟩ = false ∧
     Privatstiftung.ausuebungOk 2 2 false = true ∧ Privatstiftung.ausuebungOk 2 1 false = false ∧
     Privatstiftung.vorstandOk [⟨true, false, false⟩, ⟨true, false, false⟩, ⟨false, false, false⟩]
       = true ∧
