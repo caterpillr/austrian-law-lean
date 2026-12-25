@@ -51,6 +51,17 @@ Siehe ‚Stichtage‘.
 Der Aufnahmevorgang und die tagesklinische Aufnahme (§ 54 Abs 1), die Definition der Unabweisbarkeit im Einzelnen
 (§ 54 Abs 4), die Sonderklasse bei Platzmangel (§ 54 Abs 6), die Beschränkungen für Personen ohne Wohnsitz (§ 54 Abs 7 und die Voraussetzungen des Abs 8 im Einzelnen (Eingabe `ablehnbarOhneWohnsitz`)),
 das Nebeneinander von Geld- und Freiheitsstrafe (§ 93 Abs 3), die Anzeige bei Werbeverstößen (§ 93 Abs 4), Verjährung und Tilgung.
+
+@nicht-modelliert 20000045/p54/abs1: Aufnahme durch die Anstaltsleitung und tagesklinische Aufnahme, Verfahren.
+@nicht-modelliert 20000045/p54/abs3: wer als anstaltsbedürftig gilt, geht als Wertung in `aufnahme` ein.
+@nicht-modelliert 20000045/p54/abs4: Begriff der Unabweisbarkeit, geht als Wertung in `aufnahme` ein.
+@nicht-modelliert 20000045/p54/abs5: behördlich Eingewiesene: der Aufrufer gibt sie als unabweisbar an (Lesart im Kopf).
+@nicht-modelliert 20000045/p54/abs6: Sonderklasse bei Platzmangel.
+@nicht-modelliert 20000045/p54/abs7: Verordnung zur Beschränkung bei Personen ohne Wohnsitz, Verordnung nicht erhoben.
+@nicht-modelliert 20000045/p54/abs8: Ablehnungsrecht bei Personen ohne Wohnsitz, die Voraussetzungen gehen als Wertung `ablehnbarOhneWohnsitz` ein.
+@nicht-modelliert 20000045/p54/abs9: Zurechnung bei dislozierten Betriebsformen.
+@nicht-modelliert 20000045/p93/abs3: Geld- und Freiheitsstrafe nebeneinander bei erschwerenden Umständen, Strafbemessung.
+@nicht-modelliert 20000045/p93/abs4: Anzeige von Verstößen gegen die Werbebeschränkung.
 -/
 
 -- Modultabelle: §§ 54 und 93 SKAG (Aufnahme, Strafrahmen) | `aufnahmepflicht_sozialversichert`

@@ -60,6 +60,14 @@ Siehe ‚Stichtage‘.
 Die ‚wichtigen Gründe‘ und die Verlängerung selbst (Wertung beim Aufrufer), die Entscheidung der Behörde (die Erstreckung bis dahin
 ist Eingabe), der tagesklinische Eintritt und die Sonderklasse (§ 67 Abs 1 und § 87), die Ersatzfreiheitsstrafe (§ 16 Abs 2 VStG),
 die Verjährung, der Verfall der Werbemittel und die Mitteilung an die Landesregierung (§ 115 Abs 3 bis 5).
+
+@nicht-modelliert 20000106/p115/abs3: Verfall der verbotenen Werbemittel.
+@nicht-modelliert 20000106/p115/abs4: Widmung der Geldstrafen an das Land.
+@nicht-modelliert 20000106/p115/abs5: Mitteilung jeder Bestrafung an die Landesregierung.
+@nicht-modelliert 20000106/p67/abs1: Aufnahme durch die Anstaltsleitung und tagesklinische Aufnahme, Verfahren.
+@nicht-modelliert 20000106/p67/abs3: wer als anstaltsbedürftig gilt, geht als Wertung in `aufnahme` ein.
+@nicht-modelliert 20000106/p67/abs4: Begriff der Unabweisbarkeit samt behördlich Eingewiesenen, geht als Wertung in `aufnahme` ein.
+@nicht-modelliert 20000106/p67/abs5: Zurechnung bei dislozierten Betriebsformen.
 -/
 
 -- Modultabelle: §§ 16, 67, 87 und 115 StKAG (Erlöschen der Errichtungsbewilligung, Aufnahme, Strafrahmen) | `antrag_alt_neu`
