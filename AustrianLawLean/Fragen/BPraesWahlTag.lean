@@ -22,8 +22,8 @@ open AustrianLawLean.Grundlagen.Wertung
 theorem frage_zwei_kreuze : urteil .namen { musterZettel with werber := [0, 1] } = .ungueltig := by decide
 
 /-- **Frage:** Ich habe kein Kreuz gemacht, sondern alle Namen bis auf einen durchgestrichen. Ist das gültig?
-    **Antwort:** Ja, wenn daraus eindeutig zu erkennen ist, wen Sie wählen wollten (§ 12 Abs 2 BPräsWG); ob das so
-    ist, entscheidet die Wahlbehörde, und solange das offen ist, ist es auch die Antwort des Modells. -/
+    **Antwort:** Ja, wenn daraus eindeutig zu erkennen ist, wen Sie wählen wollten (§ 12 Abs 2 BPräsWG); das beurteilt die
+    Wahlbehörde. -/
 theorem frage_durchgestrichen :
     urteil .namen { musterZettel with werber := [2] } = .gueltig (.werber 2) ∧
     urteil .namen { musterZettel with werber := [2], eindeutig := .offen } = .offen := by decide
@@ -58,12 +58,16 @@ theorem frage_vertreter :
 /-- **Frage:** Es ist Freitag vor der Wahl, 11 Uhr. Bekomme ich noch eine Wahlkarte?
     **Antwort:** Ja, mündlich bis Freitag 12.00 Uhr, mit Grund und durch Sie selbst (§ 5a Abs 4 BPräsWG), wenn Sie
     Anspruch haben; schriftlich nur, wenn die Karte persönlich an eine bevollmächtigte Person übergeben werden
-    kann (ob eine Selbstabholung genügt, sagt der Text nicht; das Modell verneint es, Lesart). -/
+    kann (ob es genügt, dass Sie die Karte selbst abholen, sagt das Gesetz
+    nicht). -/
 theorem frage_freitag :
     antragZulaessig beispielWahltag beispielAusschreibung
       { beispielAntrag with form := .muendlich, tag := AVG.Fristen.tagNr 2028 4 21, minute := 660 } = some true ∧
     antragZulaessig beispielWahltag beispielAusschreibung
-      { beispielAntrag with tag := AVG.Fristen.tagNr 2028 4 21, minute := 660 } = some false := by decide
+      { beispielAntrag with tag := AVG.Fristen.tagNr 2028 4 21, minute := 660 } = some false ∧
+    antragZulaessig beispielWahltag beispielAusschreibung
+      { beispielAntrag with uebergabeAnBevollmaechtigte := true, tag := AVG.Fristen.tagNr 2028 4 21, minute := 660 }
+      = some true := by decide
 
 /-- **Frage:** Meine Wahlkarte ist verloren gegangen. Bekomme ich eine neue?
     **Antwort:** Nein, Duplikate für abhanden gekommene Wahlkarten gibt es nicht (§ 5a Abs 10 BPräsWG). -/
@@ -75,7 +79,9 @@ theorem frage_verloren :
     **Antwort:** Nein, Einspruch kann nur der zustellungsbevollmächtigte Vertreter eines veröffentlichten
     Wahlvorschlags erheben, binnen 48 Stunden nach der Verlautbarung (§ 16 Abs 1 BPräsWG). -/
 theorem frage_einspruch :
-    einspruchsweg beispielVerlautbarung { beispielEinspruch with vomVertreter := false } .ja = .unzulaessig := by
+    einspruchsweg beispielVerlautbarung { beispielEinspruch with vomVertreter := false } .ja = .unzulaessig ∧
+    einspruchsweg beispielVerlautbarung { beispielEinspruch with eingang := beispielVerlautbarung + 2881 } .ja =
+      .unzulaessig := by
   decide
 
 end AustrianLawLean.Fragen.BPraesWahlTag

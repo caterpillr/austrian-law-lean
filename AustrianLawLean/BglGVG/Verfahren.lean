@@ -66,8 +66,7 @@ namespace AustrianLawLean.BglGVG.Verfahren
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfrist)
-open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfrist behoerdenfrist)
 
 /-- Ab diesem Tag führt das RIS das Gesetz (§ 33: für frühere Verträge gilt das Grundverkehrsgesetz 1995). -/
 def inKraft : Datum := ⟨2007, 4, 6⟩
@@ -166,7 +165,8 @@ def zulassung (k : Kauf) : Zulassung :=
       | .ja => .nichtWegenInteressent
       | .nein => .keinHindernis
       | .offen => .offen
-  | .offen => .offen
+  | .offen =>
+    if k.eintrittsbereit && k.ungeeignet = .ja then .nichtWegenInteressent else .offen
 
 /-- Ohne eintrittsbereite Person scheitert der Erwerb nie an § 6 Abs 4. -/
 theorem interessenten_nur_bei_eintritt (k : Kauf) (h : k.eintrittsbereit = false) :
@@ -176,7 +176,8 @@ theorem interessenten_nur_bei_eintritt (k : Kauf) (h : k.eintrittsbereit = false
 
 /-- Jeder Ausgang wird erreicht. -/
 example : zulassung ⟨.ja, false, .nein⟩ = .nichtWegenPreis ∧ zulassung ⟨.nein, true, .ja⟩ = .nichtWegenInteressent
-    ∧ zulassung ⟨.nein, true, .nein⟩ = .keinHindernis ∧ zulassung ⟨.offen, true, .ja⟩ = .offen := by decide
+    ∧ zulassung ⟨.nein, true, .nein⟩ = .keinHindernis ∧ zulassung ⟨.offen, true, .ja⟩ = .nichtWegenInteressent
+    ∧ zulassung ⟨.offen, true, .nein⟩ = .offen := by decide
 
 /-- § 6 Abs 1 mit Abs 2 und 4: Der Kauf ist trotz § 4 zu genehmigen (`ja`), wenn die Übertragung aus
     berücksichtigungswürdigen Gründen auf Seiten der Veräußerin oder des Veräußerers erforderlich ist und weder der Preis
@@ -241,7 +242,8 @@ inductive Stand where
   | versagt
   deriving DecidableEq, Repr
 
-/-- § 16 Abs 1: Die Parteien sind gebunden, solange nicht versagt ist. -/
+/-- § 16 Abs 1: Die Parteien sind gebunden, solange nicht versagt ist. Das Ende der Bindung durch Fristversäumnis erfasst die Funktion nicht; sie setzt voraus, dass
+    keines vorliegt. -/
 def gebunden (s : Stand) : Bool := s != .versagt
 
 /-- § 16 Abs 1: Durchführung, insbesondere die Eintragung, erst mit Genehmigung oder Erklärung. -/
@@ -262,7 +264,8 @@ example : binnenVierWochen ⟨2026, 6, 1⟩ ⟨2026, 6, 29⟩ = some .ja
     noch wissen musste, dass der Rechtsvorgang einer Genehmigung oder einer Erklärung bedurfte, oder dass die
     Voraussetzungen für die Genehmigung oder die Abgabe der Erklärung nicht vorlagen“. Die Parameter sagen, ob die Person
     das Erfordernis bzw. das Fehlen der Voraussetzungen kannte oder kennen musste. Kannte sie nur eines von beiden, ist
-    offen, ob das „oder“ eine Unkenntnis genügen lässt oder beide verlangt. -/
+    offen, ob das „oder“ eine Unkenntnis genügen lässt oder beide verlangt. Vorausgesetzt ist, dass das Eigentum schon übertragen und das Geschäft durch Versagung oder
+    Fristablauf unwirksam geworden ist. -/
 def rueckabwicklungVerweigerbar (kannteErfordernis kannteFehlen : Bool) : Wertung :=
   match kannteErfordernis, kannteFehlen with
   | false, false => .ja
@@ -304,14 +307,14 @@ theorem schweigen_genehmigt : zuschlagWirksam true .keiner = true := by decide
     noch zulässig. -/
 def versagungZulaessig (einlangen tag : Datum) : Option Wertung :=
   if Datum.lt einlangen inKraft then none
-  else some (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate einlangen 4) tag)
+  else some (behoerdenfrist einlangen (Datum.plusMonate einlangen 4) tag)
 
 /-- Antrag am 2. März 2026 eingelangt: am 2. Juli 2026 noch zulässig, am 3. Juli nicht mehr. -/
 theorem versagung_nach_vier_monaten_unzulaessig :
     versagungZulaessig ⟨2026, 3, 2⟩ ⟨2026, 7, 2⟩ = some .ja
     ∧ versagungZulaessig ⟨2026, 3, 2⟩ ⟨2026, 7, 3⟩ = some .nein := by decide +kernel
 
-/-- § 22 Abs 2: Zwischen Bekanntmachung und neuem Versteigerungstermin mindestens sechs Monate. -/
+/-- § 22 Abs 2: Zwischen Bekanntmachung und neuem Versteigerungstermin mindestens sechs Monate. **Lesart:** Der Termin genau sechs Monate nach der Bekanntmachung genügt. -/
 def terminAbstandGenuegt (bekanntmachung termin : Datum) : Bool :=
   Datum.le (Datum.plusMonate bekanntmachung 6) termin
 
@@ -324,7 +327,7 @@ def antragNeuerTermin (bekanntmachung tag : Datum) : Option Wertung := binnenVie
 /-- § 22 Abs 4 Satz 2: Die Behörde entscheidet innerhalb von acht Wochen (56 Tage) ab Einlangen. -/
 def entscheidungRechtzeitig (einlangen tag : Datum) : Option Wertung :=
   if Datum.lt einlangen inKraft then none
-  else some (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage einlangen 56) tag)
+  else some (behoerdenfrist einlangen (Datum.plusTage einlangen 56) tag)
 
 example : entscheidungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 10, 27⟩ = some .ja
     ∧ entscheidungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 10, 28⟩ = some .nein := by decide +kernel

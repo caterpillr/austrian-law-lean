@@ -26,7 +26,7 @@ theorem frage_stmk_verein_unter_sich : AustrianLawLean.StmkSG.Pflichten.ausnahme
 /-- **Frage:** Wir haben bei unserer bewilligten Sammlung in der Steiermark im Mai 2027 eine Auflage des Bescheids nicht
     eingehalten. Werden wir dafür nach § 10 bestraft?
     **Antwort:** Offen. § 10 Abs 1 nennt § 5 Abs 3 bis 5, nicht den Abs 2 über Auflagen; ob die Sammlung damit ohne Bewilligung
-    durchgeführt wurde (§ 1), entscheidet das Modell nicht. Widerrufen werden muss die Bewilligung aber bei Verstoß gegen
+    durchgeführt wurde (§ 1), ist damit nicht geklärt. Widerrufen werden muss die Bewilligung aber bei Verstoß gegen
     behördliche Anordnungen während der Durchführung (§ 8 Abs 3). -/
 theorem frage_stmk_auflage :
     AustrianLawLean.StmkSG.Pflichten.strafe ⟨2027, 5, 3⟩ .auflage false false = some .nichtAngefuehrt ∧
@@ -37,12 +37,12 @@ theorem frage_stmk_auflage :
 /-- **Frage:** Die Freiwillige Feuerwehr in Salzburg sammelt im Mai 2027. Muss sie der Behörde auf Verlangen eine Abrechnung
     vorlegen?
     **Antwort:** Nein, für Sammlungen der Feuerwehren findet das Gesetz keine Anwendung (§ 3 Abs 1 Z 5), auch die Abrechnung nach § 9
-    nicht. Die Anzeige nach § 3 Abs 2 bleibt davon unberührt (siehe `SbgSG.Sammlung`). -/
+    nicht. Die Anzeige nach § 3 Abs 2 bleibt davon unberührt. -/
 theorem frage_sbg_feuerwehr_abrechnung :
     AustrianLawLean.SbgSG.Pflichten.ausnahme ⟨2027, 5, 3⟩ (.rettung true) = some true ∧
     AustrianLawLean.SbgSG.Pflichten.abrechnung ⟨2027, 5, 3⟩ false false true = some false := by decide
 
-/-- **Frage:** Ich habe im Mai 2027 ohne Bewilligung in Salzburg gesammelt, und die Tat ist nicht nach § 3b des
+/-- **Frage:** Ich habe im Mai 2027 ohne Bewilligung in Salzburg gesammelt, und die Tat ist weder gerichtlich noch nach § 3b des
     Landes-Polizeistrafgesetzes strafbar. Kann ich dafür eingesperrt werden?
     **Antwort:** Ja, statt einer Geldstrafe bis 220 Euro kommt eine Arreststrafe bis zu vier Wochen in Betracht (§ 10 Abs 1). Ob
     im Einzelfall Arrest verhängt wird, richtet sich nach dem Verwaltungsstrafgesetz (§§ 11 und 12 VStG: über zwei Wochen nur bei
@@ -99,7 +99,8 @@ theorem frage_ktn_aberkennung :
 
 /-- **Frage:** Ich helfe im Mai 2027 in Wien nur beim Sammeln mit, die Veranstalterin hat keine Bewilligung. Kann auch ich bestraft
     werden?
-    **Antwort:** Ja, die Teilnahme und Mitwirkung an einer nicht bewilligten Sammlung ist strafbar, mit bis zu 2 100 Euro (§ 8 Abs 1
+    **Antwort:** Ja, wenn die Sammlung eine Bewilligung braucht: Teilnahme und Mitwirkung an
+    einer nicht bewilligten Sammlung sind strafbar, mit bis zu 2 100 Euro (§ 8 Abs 1
     Z 2), sofern keine gerichtlich strafbare Handlung vorliegt. Ob Sie vorsätzlich oder fahrlässig handeln, ist nicht geprüft. -/
 theorem frage_wr_mitwirken :
     AustrianLawLean.WrSG.Pflichten.strafe ⟨2027, 5, 3⟩ .teilnehmenOderMitwirken false false true
@@ -107,8 +108,8 @@ theorem frage_wr_mitwirken :
 
 /-- **Frage:** Wir sammeln im Mai 2027 in unserem Wiener Wohnhaus unter den Parteien für die Hausreinigung. Brauchen wir eine
     Bewilligung?
-    **Antwort:** Offen. Ausgenommen sind nur herkömmliche Sammlungen dieser Art (§ 7 Z 5); ob die Sammlung herkömmlich ist, bleibt
-    eine Wertung. -/
+    **Antwort:** Offen. Ausgenommen sind nur herkömmliche Sammlungen dieser Art (§ 7 Z 5); ob Ihre Sammlung herkömmlich ist, hängt davon ab, was in
+    diesem Haus üblich ist. -/
 theorem frage_wr_wohnhaus :
     AustrianLawLean.WrSG.Pflichten.ausnahme ⟨2027, 5, 3⟩ (.wohnhaus true true .offen) = some .offen := by decide
 

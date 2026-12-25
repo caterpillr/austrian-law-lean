@@ -1,7 +1,7 @@
 import AustrianLawLean.VbgSG.Sammlung
 
 /-!
-# Vorarlberger Sammlungsgesetz: Ausnahmen, Zuständigkeit, Aufsicht, Verwalter, Strafen und Verfall (§§ 3, 5 bis 7, 9 VbgSG)
+# Vorarlberger Sammlungsgesetz: Ausnahmen, Zuständigkeit, Aufsicht, Verwalter, Strafen und Verfall (§§ 3, 5, 7, 9 VbgSG)
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -33,7 +33,7 @@ Zitate (wörtlich, mit […] gekürzt):
 ## Geltungsbeginn
 
 Jede Funktion mit Datum antwortet vor dem Geltungsbeginn der verwendeten Fassung nicht (`none`): §§ 3, 5 und 9 seit 11. 12. 2013,
-§§ 6 und 7 seit 22. 10. 1969 (RIS-Metadaten). Frühere Fassungen sind nicht modelliert.
+§ 7 seit 22. 10. 1969 (RIS-Metadaten). Frühere Fassungen sind nicht modelliert.
 
 ## Rechtsprechung
 
@@ -50,13 +50,13 @@ Rechtssätze und Entscheidungstexte von VwGH, VfGH und Landesverwaltungsgerichte
 ## Nicht modelliert
 
 * § 3 Abs 2 (Betteln bleibt nach dem Landes-Sicherheitsgesetz geregelt), § 5 Abs 2 (Inhalt, Mindestalter in `VbgSG.Sammlung`),
-  § 6 (Rechenschaft auf Verlangen) außer der Pflicht selbst, § 7 Abs 1 (Einsicht), § 8 (eigener Wirkungsbereich).
+  § 6 (Rechenschaft auf Verlangen), § 7 Abs 1 (Einsicht), § 8 (eigener Wirkungsbereich).
 * § 9 Abs 1 bis 3 (Tatbestände, Rahmen, Versuch; Rahmen in `VbgSG.Sammlung`), das Verhältnis zur gerichtlichen Strafbarkeit
   (§ 22 Abs 1 VStG).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 3, 5 bis 7, 9 Vbg. Sammlungsgesetz (Ausnahmen, Zuständigkeit, Aufsicht, Verwalter, Verfall) | `vbg_eintrittsgeld_oder_keine_haussammlung`, `vbg_verwalter_nur_ultima_ratio`
+-- Modultabelle: §§ 3, 5, 7, 9 Vbg. Sammlungsgesetz (Ausnahmen, Zuständigkeit, Aufsicht, Verwalter, Verfall) | `vbg_eintrittsgeld_oder_keine_haussammlung`, `vbg_verwalter_nur_ultima_ratio`
 
 namespace AustrianLawLean.VbgSG.Pflichten
 
@@ -163,7 +163,7 @@ def vorlageGeschuldet (b : Behoerde) : Bool := b == .landesregierung
 example : behoerde ⟨2013, 12, 11⟩ true true = some .buergermeister ∧ behoerde ⟨2013, 12, 10⟩ true true = none ∧
     vorlageGeschuldet (behoerdeRegel true false) = true ∧ vorlageGeschuldet (behoerdeRegel true true) = false := by decide
 
-/-! ## Aufsicht (§ 5 Abs 3, § 6, § 7 Abs 2) -/
+/-! ## Aufsicht (§ 5 Abs 3, § 7 Abs 2) -/
 
 /-- Was die Behörde bei Missständen darf. -/
 structure Befugnisse where
@@ -222,7 +222,7 @@ theorem vbg_verfall_zwingend (z f : Bool) (e : Nat) :
     (verfallRegel true z e f).verfallCent + (verfallRegel true z e f).ersatzstrafeCent = e := by
   cases f <;> simp [verfallRegel]
 
-/-- Ausgewiesen: Die Ersatzstrafe ist nicht an den Rahmen von 700 Euro gebunden, sie folgt dem Ertrag. -/
+/-- Ausgewiesen: Die Ersatzstrafe ist nicht an den Rahmen von 700 Euro gebunden, sie folgt dem Ertrag. Folgt unmittelbar aus der Definition. -/
 theorem vbg_ersatzgeldstrafe_ueber_rahmen (e : Nat) (h : 70000 < e) : 70000 < (verfallRegel true false e false).ersatzstrafeCent := by
   simpa [verfallRegel] using h
 

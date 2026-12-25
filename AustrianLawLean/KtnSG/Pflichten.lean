@@ -47,7 +47,8 @@ VwGH 90/01/0217 siehe `KtnSG.Sammlung`.
   Ausnahme (etwa lit d, e oder f) kann trotzdem greifen.
 * `ktn_kirche_nur_kirchliche_zwecke`: Die Kirchenausnahme gilt nur für kirchliche Zwecke; gemeinnützige oder wohltätige Sammlungen
   der Kirche unter ihren Angehörigen erfasst lit c, anders als in Tirol, nicht.
-* `ktn_verfall_nur_mit_erschwerung_oder_lit_a`: Wie in Tirol, aber ohne eine Bestimmung über den Verfall ohne verfolgbare Person.
+* `ktn_verfall_nur_mit_erschwerung_oder_lit_a`: Wie in Tirol; den Verfall ohne verfolgbare Person regelt das K-SG aber nicht
+  selbst (dafür § 17 Abs 3 VStG, nicht modelliert).
 
 ## Nicht modelliert
 

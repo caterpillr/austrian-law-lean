@@ -43,7 +43,7 @@ für frühere Tage `none`. Die Aufforderung mit Frist des § 17 Abs 1 gab es sch
 ## Nicht modelliert
 
 * § 7 Abs 3 (Genehmigung nach den Verhältnissen im örtlichen Bereich), §§ 8, 9 (Ausländer), § 11, § 16 (Grundbuch),
-  §§ 18, 19, 23 bis 34.
+  § 18 außer Abs 2, §§ 19, 22 bis 34.
 * § 12 Abs 4 (Verfall), Verschulden und Verjährung (§ 31 VStG).
 * Rechtsprechung: Die VwGH-Abfragen nach der Norm ergaben für die modellierten Fristen und Strafen keinen Rechtssatz;
   LVwG und OGH nicht abgefragt.
@@ -57,8 +57,7 @@ namespace AustrianLawLean.OoeGVG.Verfahren
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfrist)
-open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfrist behoerdenfrist)
 
 /-- Geltungsbeginn der modellierten Fassung: Inkrafttreten der Novelle LGBl. Nr. 85/2002. -/
 def inKraft : Datum := ⟨2003, 1, 1⟩
@@ -123,7 +122,7 @@ example : sicherheitHoechstCent none = 7200000 ∧ sicherheitHoechstCent (some 1
 /-- § 12 Abs 2: Die Sicherheit ist innerhalb von drei Monaten nach behördlicher Aufforderung zu leisten. -/
 def sicherheitRechtzeitig (aufforderung tag : Datum) : Option Wertung :=
   if Datum.lt aufforderung inKraft then none
-  else some (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate aufforderung 3) tag)
+  else some (behoerdenfrist aufforderung (Datum.plusMonate aufforderung 3) tag)
 
 example : sicherheitRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ = some .ja
     ∧ sicherheitRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 9, 2⟩ = some .nein := by decide +kernel
@@ -148,7 +147,8 @@ inductive Stand where
   | versagt
   deriving DecidableEq, Repr
 
-/-- § 15 Abs 1: Die Parteien sind gebunden, solange nicht versagt ist. -/
+/-- § 15 Abs 1: Die Parteien sind gebunden, solange nicht versagt ist. Das Ende der Bindung durch Fristversäumnis erfasst die Funktion nicht; sie setzt voraus, dass
+    keines vorliegt. -/
 def gebunden (s : Stand) : Bool := s != .versagt
 
 /-- § 15 Abs 1: Der Rechtstitel darf erst mit Genehmigung ausgeübt werden. -/
@@ -174,7 +174,8 @@ example : nachAufforderungEintragung ⟨2026, 6, 1⟩ ⟨2026, 6, 22⟩ 14 = som
     ∧ nachAufforderung ⟨2005, 6, 1⟩ ⟨2005, 6, 15⟩ = none := by decide +kernel
 
 /-- § 18 Abs 2: Verweigerung der Rückabwicklung. Kannte der Rechtsvorgänger nur eines von beiden (Erfordernis oder
-    Fehlen der Voraussetzungen), ist offen, ob das „oder“ eine Unkenntnis genügen lässt. -/
+    Fehlen der Voraussetzungen), ist offen, ob das „oder“ eine Unkenntnis genügen lässt. Vorausgesetzt ist, dass das Eigentum schon übertragen und das Geschäft durch Versagung oder
+    Fristablauf unwirksam geworden ist. -/
 def rueckabwicklungVerweigerbar (kannteErfordernis kannteFehlen : Bool) : Wertung :=
   match kannteErfordernis, kannteFehlen with
   | false, false => .ja
@@ -184,7 +185,7 @@ def rueckabwicklungVerweigerbar (kannteErfordernis kannteFehlen : Bool) : Wertun
 example : rueckabwicklungVerweigerbar false false = .ja ∧ rueckabwicklungVerweigerbar true true = .nein
     ∧ rueckabwicklungVerweigerbar true false = .offen := by decide
 
-/-! ## Versteigerung und Überbot (§§ 20 bis 22) -/
+/-! ## Versteigerung und Überbot (§§ 20, 21) -/
 
 /-- § 20 Abs 2 und 3: Was innerhalb der Fristen beim Exekutionsgericht vorliegt. -/
 inductive Nachweis where
@@ -210,7 +211,7 @@ theorem saeumnis_macht_wirksam : zuschlagWirksam true .keinBescheid = true := by
 /-- § 20 Abs 2: die vier Monate. -/
 def bescheidInDerFrist (einlangen tag : Datum) : Option Wertung :=
   if Datum.lt einlangen inKraft then none
-  else some (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate einlangen 4) tag)
+  else some (behoerdenfrist einlangen (Datum.plusMonate einlangen 4) tag)
 
 example : bescheidInDerFrist ⟨2026, 4, 1⟩ ⟨2026, 8, 3⟩ = some .offen
     ∧ bescheidInDerFrist ⟨2026, 4, 1⟩ ⟨2026, 8, 4⟩ = some .nein := by decide +kernel
@@ -221,7 +222,7 @@ def antragNeuerTermin (bekanntmachung tag : Datum) : Option Wertung := antragRec
 /-- § 21 Abs 2: Entscheidet die Behörde nicht binnen acht Wochen (56 Tage), gilt die Genehmigung als erteilt. -/
 def giltAlsErteilt (einlangen tag : Datum) : Option Wertung :=
   if Datum.lt einlangen inKraft then none
-  else some (Wertung.nicht (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage einlangen 56) tag))
+  else some (Wertung.nicht (behoerdenfrist einlangen (Datum.plusTage einlangen 56) tag))
 
 /-- Am 57. Tag ohne Entscheidung gilt die Genehmigung als erteilt. -/
 theorem schweigen_gilt_als_genehmigung :
@@ -233,7 +234,7 @@ def bietberechtigt (gebietskoerperschaft nachweis : Bool) : Bool := gebietskoerp
 
 example : bietberechtigt true false = true ∧ bietberechtigt false false = false := by decide
 
-/-- § 21 Abs 3: Mindestens sechs Monate zwischen Bekanntmachung und neuem Termin. -/
+/-- § 21 Abs 3: Mindestens sechs Monate zwischen Bekanntmachung und neuem Termin. **Lesart:** Der Termin genau sechs Monate nach der Bekanntmachung genügt. -/
 def terminAbstandGenuegt (bekanntmachung termin : Datum) : Bool :=
   Datum.le (Datum.plusMonate bekanntmachung 6) termin
 

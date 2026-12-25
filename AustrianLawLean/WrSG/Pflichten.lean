@@ -53,7 +53,7 @@ Ausnahmen, Unterlagen und zur Zurückweisung ist im RIS keine Entscheidung verze
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 4 bis 8 Wr. Sammlungsgesetz (Ausnahmen, Unterlagen, Zurückweisung, Strafen) | `wr_teilnahme_strafbar`, `wr_versuch_nur_erschleichen`
+-- Modultabelle: §§ 4 bis 8 Wr. Sammlungsgesetz (Ausnahmen, Unterlagen, Zurückweisung, Strafen) | `wr_ausnahme_befreit`, `wr_ein_beteiligter_kein_plan`
 
 namespace AustrianLawLean.WrSG.Pflichten
 
@@ -191,7 +191,7 @@ inductive Folge where
     Subsidiarität (‚sofern keine gerichtlich strafbare Handlung vorliegt‘) steht in Abs 1; Abs 2 nennt die ‚unbeschadet einer
     strafgerichtlichen Verfolgung‘ und bleibt daneben. -/
 def strafRegel (v : Verstoss) (versuch gerichtlichStrafbar unbefugteSammlung : Bool) : Folge :=
-  if versuch then .versuchStraflos
+  if versuch && v != .erschleichenVersucht then .versuchStraflos
   else if gerichtlichStrafbar && v != .irrefuehrung then .gerichtlichStrafbar
   else .strafbar ⟨210000, unbefugteSammlung⟩
 
@@ -200,18 +200,18 @@ def strafe (stichtag : Datum) (v : Verstoss) (versuch g u : Bool) : Option Folge
   abGeltung ⟨2014, 4, 16⟩ stichtag (strafRegel v versuch g u)
 
 /-- Befund `wr_teilnahme_strafbar`: Die Teilnahme an einer unbewilligten Sammlung ist mit derselben Höchststrafe bedroht wie das
-    Veranstalten. -/
+    Veranstalten. Folgt unmittelbar aus der Definition. -/
 theorem wr_teilnahme_strafbar (u : Bool) :
     strafRegel .teilnehmenOderMitwirken false false u = strafRegel .veranstaltenOhneBewilligung false false u ∧
     strafRegel .teilnehmenOderMitwirken false false u = .strafbar ⟨210000, u⟩ := by
   cases u <;> decide
 
-/-- Befund `wr_versuch_nur_erschleichen` (ausgewiesen): Der Versuch als solcher ist straflos; der Tatbestand der Z 3 ist selbst der Versuch, die
-    Bewilligung zu erschleichen. -/
-theorem wr_versuch_nur_erschleichen (v : Verstoss) (g u : Bool) :
+/-- Befund `wr_versuch_nur_erschleichen` (ausgewiesen, folgt aus der Definition): Der Versuch als solcher ist straflos;
+    der Tatbestand der Z 3 ist selbst der Versuch, die Bewilligung zu erschleichen, und bleibt deshalb strafbar. -/
+theorem wr_versuch_nur_erschleichen (v : Verstoss) (hv : v ≠ .erschleichenVersucht) (g u : Bool) :
     strafRegel v true g u = .versuchStraflos ∧
-    strafRegel .erschleichenVersucht false false u = .strafbar ⟨210000, u⟩ := by
-  cases v <;> cases g <;> cases u <;> decide
+    strafRegel .erschleichenVersucht true false u = .strafbar ⟨210000, u⟩ := by
+  cases v <;> cases g <;> cases u <;> first | exact absurd rfl hv | decide
 
 /-- Befund `wr_gericht_geht_vor` (ausgewiesen): Außer bei Abs 2 tritt die Verwaltungsstrafe hinter die gerichtliche zurück. -/
 theorem wr_gericht_geht_vor (v : Verstoss) (hv : v ≠ .irrefuehrung) (u : Bool) :

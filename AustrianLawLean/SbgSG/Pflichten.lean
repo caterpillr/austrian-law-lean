@@ -62,11 +62,12 @@ Rechtssätze und Entscheidungstexte von VwGH, VfGH und Landesverwaltungsgerichte
 * § 3 Abs 2 (Anzeigefrist): in `SbgSG.Sammlung`.
 * § 6 Abs 1 lit a, c (nur Form), e (Büchsen) außer der Zustimmung und der Sonderzulassung; Abs 3 in `SbgSG.Sammlung`.
 * § 8 Abs 2 (weitere Vorkehrungen) und § 9 Abs 2 (Belegprüfung) als Befugnisse ohne Voraussetzung.
-* § 10 Abs 1 letzter Satz (Widmung der Strafgelder), § 11 (gegenstandslos).
+* § 10 Abs 1 letzter Satz (Widmung der Strafgelder), § 11 (es gibt zwei: der erste ist gegenstandslos, der zweite regelt das Inkrafttreten, siehe Geltungsbeginn).
+* Der Vorrang gerichtlich strafbarer Handlungen nach § 22 Abs 1 VStG ist nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 2, 3, 6, 8 bis 10 Sbg. Sammlungsgesetz (Ausnahmen, Formen, Ausweise, Abrechnung, Strafen) | `sbg_ausnahme_keine_abrechnung`, `sbg_betrieb_strasse_bleibt_oeffentlich`
+-- Modultabelle: §§ 2, 3, 6, 8 bis 10 Sbg. Sammlungsgesetz (Ausnahmen, Formen, Ausweise, Abrechnung, Strafen) | `sbg_ausnahme_keine_abrechnung`, `sbg_bewilligungsfrei_unerheblich`
 
 namespace AustrianLawLean.SbgSG.Pflichten
 
@@ -100,8 +101,9 @@ theorem sbg_betrieb_fuer_dritte_bleibt_oeffentlich (a d w : Bool) :
     keinOeffentlichesSammeln (.betriebsintern a d w false) = false := by
   cases a <;> cases d <;> cases w <;> rfl
 
-/-- Wer als Betriebsangehöriger nicht nur bei den dort Beschäftigten sammelt, sammelt öffentlich. -/
-theorem sbg_betrieb_strasse_bleibt_oeffentlich (a w b : Bool) : keinOeffentlichesSammeln (.betriebsintern a false w b) = false := by
+/-- Wer als Betriebsangehöriger nicht nur bei den dort Beschäftigten sammelt, fällt nicht unter die Ausnahme des § 2 Abs 3.
+    Folgt unmittelbar aus der Definition. -/
+theorem sbg_betrieb_nicht_nur_beschaeftigte_nicht_ausgenommen (a w b : Bool) : keinOeffentlichesSammeln (.betriebsintern a false w b) = false := by
   cases a <;> cases w <;> cases b <;> rfl
 
 example : keinOeffentlichesSammeln (.presseaufruf true) = true ∧ keinOeffentlichesSammeln (.presseaufruf false) = false ∧

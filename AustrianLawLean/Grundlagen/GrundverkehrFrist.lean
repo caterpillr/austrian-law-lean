@@ -12,6 +12,9 @@ bestimmten Fristen ausgenommen. Ob die Antragsfristen der Grundverkehrsgesetze d
 Überschneidet sich die Frist mit diesem Zeitraum und wäre die Handlung sonst verspätet oder zweifelhaft, sagt das Modell
 `offen` (nie `nein`).
 
+Entscheidungsfristen verlängert § 2 Abs 1 Z 2 desselben Gesetzes um sechs Wochen: Berührt eine Behördenfrist den
+Zeitraum, sagt das Modell nach dem Ende nicht, dass sie abgelaufen ist (`behoerdenfrist`).
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -19,7 +22,7 @@ namespace AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (rechtzeitigAvgOderArt5)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigAvgOderArt5 rechtzeitigMitOderOhneVerschiebung)
 
 /-- Erster Tag des im Frühjahr 2020 ausgenommenen Zeitraums. -/
 def covidBeginn : Datum := ⟨2020, 3, 22⟩
@@ -36,6 +39,30 @@ def antragsfrist (ereignis ende tag : Datum) : Wertung :=
   match rechtzeitigAvgOderArt5 ende tag with
   | .ja => .ja
   | x => if beruehrt2020 ereignis ende then .offen else x
+
+/-- Frist, die der Behörde, dem Gericht oder einer Kammer läuft: Ist die Frist am Tag `tag` noch offen (`ja`)? Verschiebung am
+    freien Tag offen; berührt die Frist das Frühjahr 2020 (§ 2 Abs 1 Z 2 COVID-19-Verwaltungsrechtliches Begleitgesetz:
+    Entscheidungsfristen um sechs Wochen verlängert), ist ein `nein` nicht gesichert (`offen`). -/
+def behoerdenfrist (ereignis ende tag : Datum) : Wertung :=
+  match rechtzeitigMitOderOhneVerschiebung ende tag with
+  | .ja => .ja
+  | x => if beruehrt2020 ereignis ende then .offen else x
+
+/-- Der späteste Tag, auf den ein Ende an einem freien Tag rücken kann (höchstens eine Woche nach dem rechnerischen). -/
+def spaetestesEnde (rechnerisch : Datum) : Datum :=
+  (((List.range 8).map (Datum.plusTage rechnerisch)).filter
+    (fun d => rechtzeitigMitOderOhneVerschiebung rechnerisch d != .nein)).getLastD rechnerisch
+
+/-- Berührt die Frist das Frühjahr 2020, sagt auch die Behördenfrist nie `nein`. -/
+theorem behoerdenfrist_2020_nie_nein (ereignis ende tag : Datum) (h : beruehrt2020 ereignis ende = true) :
+    behoerdenfrist ereignis ende tag ≠ .nein := by
+  unfold behoerdenfrist
+  cases rechtzeitigMitOderOhneVerschiebung ende tag <;> simp [h]
+
+example : behoerdenfrist ⟨2019, 12, 2⟩ ⟨2020, 6, 2⟩ ⟨2020, 6, 3⟩ = .offen
+    ∧ behoerdenfrist ⟨2026, 2, 2⟩ ⟨2026, 6, 2⟩ ⟨2026, 6, 3⟩ = .nein
+    ∧ spaetestesEnde ⟨2026, 6, 29⟩ = ⟨2026, 6, 29⟩ ∧ spaetestesEnde ⟨2024, 6, 29⟩ = ⟨2024, 7, 1⟩ := by
+  decide +kernel
 
 /-- Außerhalb des Frühjahrs 2020 ist `antragsfrist` die Rechnung mit den beiden Verschiebungsregeln. -/
 theorem antragsfrist_ohne_2020 (ereignis ende tag : Datum) (h : beruehrt2020 ereignis ende = false) :

@@ -48,7 +48,7 @@ Gebot nach § 151 Abs 1 EO (`geringstesGebotCent` gibt dafür `none`).
 
 ## Nicht modelliert
 
-* §§ 11, 12 (Kommission, Verwaltungsgericht), §§ 13 bis 17 (Ausländergrundverkehr und zeitliche Beschränkungen), §§ 18, 20,
+* §§ 11, 12 (Kommission, Verwaltungsgericht), §§ 13 bis 16 (Ausländergrundverkehr), §§ 18, 20,
   23, 27 bis 30, 32, 33, 35, 36.
 * § 31 Abs 2 Satz 2 (sechs Monate für das Landesverwaltungsgericht).
 * Verschulden und die Verfolgungsverjährung (§ 31 VStG).
@@ -64,7 +64,7 @@ namespace AustrianLawLean.KGVG.Verfahren
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfrist)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfrist behoerdenfrist beruehrt2020 spaetestesEnde)
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
 /-- § 37 Abs 1: Inkrafttreten. -/
@@ -107,7 +107,8 @@ example : anbotRechtzeitig ⟨2026, 1, 31⟩ ⟨2026, 2, 28⟩ = some .ja
 
 /-- § 10 Abs 2 lit l Z 1: der Preis, den die Eigentümer oder Pächter der aufstockungsbedürftigen Betriebe zahlen können
     müssen, in Cent: der Verkehrswert; ist der Kaufpreis höher, der Kaufpreis, höchstens aber 110 vH des Verkehrswerts.
-    **Lesart:** Der „sofern“-Satz beschränkt nur, welche Betriebe bei Angehörigen zählen, nicht den Preis. -/
+    **Lesart:** Der „sofern“-Satz beschränkt nur, welche Betriebe bei Angehörigen zählen, nicht den Preis. Ein Pächter zählt nach dem
+    „sofern“-Satz nur als Ehegatte oder Nachkomme des Eigentümers; das prüft die Funktion nicht. -/
 def anbotPreisCent (verkehrswert kaufpreis : Nat) : Nat :=
   if kaufpreis ≤ verkehrswert then verkehrswert
   else min kaufpreis (verkehrswert * 110 / 100)
@@ -137,7 +138,8 @@ inductive Stand where
   | versagt
   deriving DecidableEq, Repr
 
-/-- § 19 Abs 1: Die Parteien sind gebunden, solange nicht versagt ist. -/
+/-- § 19 Abs 1: Die Parteien sind gebunden, solange nicht versagt ist. Das Ende der Bindung durch Fristversäumnis erfasst die Funktion nicht; sie setzt voraus, dass
+    keines vorliegt. -/
 def gebunden (s : Stand) : Bool := s != .versagt
 
 /-- § 19 Abs 1: Ausübung, Durchführung und Eintragung erst mit der Genehmigung. -/
@@ -146,15 +148,25 @@ def durchfuehrbar (s : Stand) : Bool := s == .erteilt
 theorem schwebezustand : gebunden .ausstehend = true ∧ durchfuehrbar .ausstehend = false := by decide
 
 /-- § 19 Abs 2: Wird der Antrag nachträglich noch eingebracht (`ja`), bevor zwei Jahre nach Ablauf der Antragsfrist
-    (vier Wochen ab `beginn`) vergangen sind? Bei `nein` ist das Geschäft unwirksam. -/
+    (vier Wochen ab `beginn`) vergangen sind? Bei `nein` ist das Geschäft unwirksam. Offen zwischen dem rechnerischen
+    und dem verschobenen Ende der vier Wochen und, wenn die Frist das Frühjahr 2020 berührt, nach dem Ende. -/
 def nachholungOffen (beginn tag : Datum) : Option Wertung :=
   if Datum.lt beginn inKraft then none
-  else some (rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre (Datum.plusTage beginn 28) 2) tag)
+  else
+    let ende := Datum.plusTage beginn 28
+    let frueh := Datum.plusJahre ende 2
+    let spaet := Datum.plusJahre (spaetestesEnde ende) 2
+    some (match rechtzeitigMitOderOhneVerschiebung frueh tag with
+      | .ja => .ja
+      | x =>
+        if beruehrt2020 beginn frueh || rechtzeitigMitOderOhneVerschiebung spaet tag != .nein then .offen else x)
 
-/-- Vertrag am 1. Juni 2024: die Frist endet am 29. Juni 2024, die zwei Jahre am 29. Juni 2026 (Montag). -/
+/-- Vertrag am 1. Juni 2024: die Frist endet am 29. Juni 2024, die zwei Jahre am 29. Juni 2026 (Montag). Der 29. Juni 2024 ist ein Samstag, deshalb ist
+    zwischen dem 30. Juni und dem 1. Juli 2026 offen. -/
 theorem nachholfrist_zwei_jahre :
     nachholungOffen ⟨2024, 6, 1⟩ ⟨2026, 6, 29⟩ = some .ja
-    ∧ nachholungOffen ⟨2024, 6, 1⟩ ⟨2026, 6, 30⟩ = some .nein := by decide +kernel
+    ∧ nachholungOffen ⟨2024, 6, 1⟩ ⟨2026, 6, 30⟩ = some .offen
+    ∧ nachholungOffen ⟨2024, 6, 1⟩ ⟨2026, 7, 2⟩ = some .nein := by decide +kernel
 
 /-- § 17: Die zivilrechtlichen Bestimmungen der §§ 19 bis 30 sind nicht mehr anzuwenden, wenn der Abschluss mehr als
     fünf Jahre zurückliegt und öffentlich beurkundet nachgewiesen ist. -/
@@ -168,11 +180,11 @@ def unwirksamDurchVersaeumnis (vertrag tag : Datum) (beurkundet : Bool) : Option
   (nachholungOffen vertrag tag).map
     (fun w => if zivilrechtAnwendbar vertrag tag beurkundet then Wertung.nicht w else .offen)
 
-/-- Vertrag am 1. Juni 2019: am 3. Juni 2024 ist er durch Versäumnis unwirksam; ist er öffentlich beurkundet (mehr als
+/-- Vertrag am 1. Juni 2020: am 3. Juni 2025 ist er durch Versäumnis unwirksam; ist er öffentlich beurkundet (mehr als
     fünf Jahre, § 17), ist das offen. -/
 theorem nach_fuenf_jahren_offen :
-    unwirksamDurchVersaeumnis ⟨2019, 6, 1⟩ ⟨2024, 6, 3⟩ false = some .ja
-    ∧ unwirksamDurchVersaeumnis ⟨2019, 6, 1⟩ ⟨2024, 6, 3⟩ true = some .offen := by decide +kernel
+    unwirksamDurchVersaeumnis ⟨2020, 6, 1⟩ ⟨2025, 6, 3⟩ false = some .ja
+    ∧ unwirksamDurchVersaeumnis ⟨2020, 6, 1⟩ ⟨2025, 6, 3⟩ true = some .offen := by decide +kernel
 
 /-- Der Tag, ab dem § 31 Abs 2 in der Fassung mit dem Landesverwaltungsgericht gerechnet wird. -/
 def paragraph31Ab : Datum := ⟨2014, 1, 1⟩
@@ -182,7 +194,7 @@ def paragraph31Ab : Datum := ⟨2014, 1, 1⟩
     Vertragsabschluss (§ 9 Abs 3) sind nicht erfasst. -/
 def giltAlsGenehmigt (einlangen tag : Datum) : Option Wertung :=
   if Datum.lt einlangen paragraph31Ab then none
-  else some (Wertung.nicht (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate einlangen 6) tag))
+  else some (Wertung.nicht (behoerdenfrist einlangen (Datum.plusMonate einlangen 6) tag))
 
 example : giltAlsGenehmigt ⟨2026, 2, 2⟩ ⟨2026, 8, 4⟩ = some .ja ∧ giltAlsGenehmigt ⟨2026, 2, 2⟩ ⟨2026, 8, 3⟩ = some .offen
     ∧ giltAlsGenehmigt ⟨2026, 2, 2⟩ ⟨2026, 8, 2⟩ = some .nein := by decide +kernel
@@ -200,7 +212,8 @@ example : nachAufforderung ⟨2026, 6, 1⟩ ⟨2026, 6, 22⟩ 14 = some .nein
 
 /-- § 22 Abs 2: Die Veräußerin oder der Veräußerer kann die Rückabwicklung verweigern, „wenn er weder wusste noch wissen
     musste, dass der Rechtsvorgang einer Genehmigung bedurfte oder dass die Voraussetzungen für die Genehmigung nicht
-    vorgelegen sind“. Kannte die Person nur eines von beiden, ist offen, ob das „oder“ eine Unkenntnis genügen lässt. -/
+    vorgelegen sind“. Kannte die Person nur eines von beiden, ist offen, ob das „oder“ eine Unkenntnis genügen lässt. Vorausgesetzt ist, dass das Eigentum schon übertragen und das Geschäft durch Versagung oder
+    Fristablauf unwirksam geworden ist. -/
 def rueckabwicklungVerweigerbar (kannteErfordernis kannteFehlen : Bool) : Wertung :=
   match kannteErfordernis, kannteFehlen with
   | false, false => .ja
@@ -235,7 +248,7 @@ theorem ohne_antrag_neu (b : Bescheid) : zuschlagWirksam false b = false := rfl
 /-- § 24 Abs 2: die vier Monate ab Einlangen des Antrags. -/
 def bescheidInDerFrist (einlangen tag : Datum) : Option Wertung :=
   if Datum.lt einlangen inKraft then none
-  else some (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate einlangen 4) tag)
+  else some (behoerdenfrist einlangen (Datum.plusMonate einlangen 4) tag)
 
 example : bescheidInDerFrist ⟨2026, 2, 2⟩ ⟨2026, 6, 2⟩ = some .ja
     ∧ bescheidInDerFrist ⟨2026, 2, 2⟩ ⟨2026, 6, 3⟩ = some .nein := by decide +kernel
@@ -243,11 +256,14 @@ example : bescheidInDerFrist ⟨2026, 2, 2⟩ ⟨2026, 6, 2⟩ = some .ja
 /-- § 25 Abs 2 und 3: Antrag auf Genehmigung oder Negativbestätigung binnen vier Wochen nach der Bekanntmachung. -/
 def antragNeuerTermin (bekanntmachung tag : Datum) : Option Wertung := antragRechtzeitig bekanntmachung tag
 
+/-- Seit diesem Tag ist § 25 Abs 2 in der verglichenen Fassung; frühere verlangten einen vollständigen Antrag. -/
+def paragraph25Ab : Datum := ⟨2014, 1, 1⟩
+
 /-- § 25 Abs 2: Entscheidet die Behörde über den fristgerechten Antrag nicht binnen acht Wochen (56 Tage), gilt die
     Genehmigung als erteilt. -/
 def giltAlsErteilt (einlangen tag : Datum) : Option Wertung :=
-  if Datum.lt einlangen inKraft then none
-  else some (Wertung.nicht (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage einlangen 56) tag))
+  if Datum.lt einlangen paragraph25Ab then none
+  else some (Wertung.nicht (behoerdenfrist einlangen (Datum.plusTage einlangen 56) tag))
 
 /-- Am 57. Tag ohne Entscheidung gilt die Genehmigung als erteilt, am 56. noch nicht. -/
 theorem schweigen_gilt_als_genehmigung :
@@ -258,7 +274,7 @@ theorem schweigen_gilt_als_genehmigung :
 def bietberechtigt (genehmigungOderMitteilung negativbestaetigung : Bool) : Bool :=
   genehmigungOderMitteilung || negativbestaetigung
 
-/-- § 25 Abs 4: Mindestens sechs Monate zwischen Bekanntmachung und neuem Termin. -/
+/-- § 25 Abs 4: Mindestens sechs Monate zwischen Bekanntmachung und neuem Termin. **Lesart:** Der Termin genau sechs Monate nach der Bekanntmachung genügt. -/
 def terminAbstandGenuegt (bekanntmachung termin : Datum) : Bool :=
   Datum.le (Datum.plusMonate bekanntmachung 6) termin
 

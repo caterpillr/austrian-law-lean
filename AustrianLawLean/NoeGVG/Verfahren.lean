@@ -62,14 +62,13 @@ nur deren Datum und setzen einen Vertrag ab dem 7. Mai 2019 voraus.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 10 bis 40 NÖ GVG (Fristen, Interessenten, Ausländer, Versteigerung, Strafen) | `ohne_meldung_genehmigen`, `schweigen_laesst_zu`
+-- Modultabelle: §§ 10 bis 40 NÖ GVG (Fristen, Interessenten, Ausländer, Versteigerung, Strafen) | `strafe_schliesst_aus`, `schweigen_laesst_zu`
 
 namespace AustrianLawLean.NoeGVG.Verfahren
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfrist)
-open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfrist behoerdenfrist spaetestesEnde)
 
 /-- Verträge ab diesem Tag unterliegen der Fassung der Novelle LGBl. Nr. 38/2019 (§ 39 Abs 3). -/
 def novelle2019 : Datum := ⟨2019, 5, 7⟩
@@ -130,7 +129,12 @@ example : anmeldungRechtzeitig ⟨2026, 8, 3⟩ ⟨2026, 8, 24⟩ = some .ja
     (Ende 21 Tage nach der Übermittlung, also 35 Tage). -/
 def stellungnahmeNachAnmeldefrist (uebermittlung tag : Datum) : Option Wertung :=
   if Datum.lt uebermittlung novelle2019 then none
-  else some (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage uebermittlung 35) tag)
+  else
+    let rechnerisch := Datum.plusTage uebermittlung 35
+    let spaet := Datum.plusTage (spaetestesEnde (Datum.plusTage uebermittlung 21)) 14
+    some (match behoerdenfrist uebermittlung rechnerisch tag with
+      | .ja => .ja
+      | x => if behoerdenfrist uebermittlung spaet tag = .nein then x else .offen)
 
 example : stellungnahmeNachAnmeldefrist ⟨2026, 8, 3⟩ ⟨2026, 9, 7⟩ = some .ja
     ∧ stellungnahmeNachAnmeldefrist ⟨2026, 8, 3⟩ ⟨2026, 9, 8⟩ = some .nein := by decide +kernel
@@ -213,8 +217,8 @@ structure Auslaender where
   /-- Z 3 lit b: Jahre mit Hauptwohnsitz in Österreich. -/
   hauptwohnsitzJahre : Nat
 
-/-- § 19: Darf die Genehmigung erteilt werden? `nein`, wenn eine Voraussetzung fehlt. -/
-def genehmigungErlaubt (a : Auslaender) : Wertung :=
+/-- § 19: Darf die Genehmigung erteilt werden? `nein`, wenn eine Voraussetzung fehlt. `ja` heißt nur: § 19 steht nicht entgegen („nur erteilen, wenn“ ist eine notwendige Bedingung). -/
+def keinHindernisParagraph19 (a : Auslaender) : Wertung :=
   if decide (6 < a.freiheitsstrafeMonate) || a.finanzstrafeFreiheit then .nein
   else
     Wertung.und (Wertung.nicht a.interessenBeeintraechtigt)
@@ -222,20 +226,20 @@ def genehmigungErlaubt (a : Auslaender) : Wertung :=
 
 /-- Eine Freiheitsstrafe über sechs Monate oder eine Finanzstrafe mit Freiheitsstrafe schließt immer aus. -/
 theorem strafe_schliesst_aus (a : Auslaender) (h : 6 < a.freiheitsstrafeMonate ∨ a.finanzstrafeFreiheit = true) :
-    genehmigungErlaubt a = .nein := by
-  unfold genehmigungErlaubt
+    keinHindernisParagraph19 a = .nein := by
+  unfold keinHindernisParagraph19
   rcases h with h | h <;> simp [h]
 
 /-- Genau sechs Monate schaden nicht; zehn Jahre Hauptwohnsitz ersetzen das Landesinteresse. -/
-example : genehmigungErlaubt ⟨.nein, 6, false, .nein, 10⟩ = .ja ∧ genehmigungErlaubt ⟨.nein, 7, false, .ja, 10⟩ = .nein
-    ∧ genehmigungErlaubt ⟨.nein, 0, false, .nein, 9⟩ = .nein ∧ genehmigungErlaubt ⟨.nein, 0, false, .ja, 0⟩ = .ja := by
+example : keinHindernisParagraph19 ⟨.nein, 6, false, .nein, 10⟩ = .ja ∧ keinHindernisParagraph19 ⟨.nein, 7, false, .ja, 10⟩ = .nein
+    ∧ keinHindernisParagraph19 ⟨.nein, 0, false, .nein, 9⟩ = .nein ∧ keinHindernisParagraph19 ⟨.nein, 0, false, .ja, 0⟩ = .ja := by
   decide
 
 /-- § 24: Entscheidung bei beruflichem Zweck binnen drei Monaten ab Einlangen; `none`: keine Frist des § 24 (kein
     beruflicher Zweck oder Einlangen vor dem 1. Jänner 2026). -/
 def entscheidungBeruflich (einlangen tag : Datum) (beruflich : Bool) : Option Wertung :=
   if !beruflich || Datum.lt einlangen paragraph24Ab then none
-  else some (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate einlangen 3) tag)
+  else some (behoerdenfrist einlangen (Datum.plusMonate einlangen 3) tag)
 
 /-- Einlangen am 2. Februar 2026: die drei Monate enden am Samstag, dem 2. Mai; bis Montag, den 4. Mai, ist offen, ob das
     Ende verschoben ist, am 5. Mai ist die Frist vorbei. -/
@@ -265,7 +269,7 @@ def antragBeimGericht (ereignis tag : Datum) : Option Wertung := nachAufforderun
 /-- § 30 Abs 2: vier Monate ab Einlangen des vollständigen Antrags für den Bescheid. -/
 def bescheidInDerFrist (einlangen tag : Datum) : Option Wertung :=
   if Datum.lt einlangen novelle2019 then none
-  else some (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate einlangen 4) tag)
+  else some (behoerdenfrist einlangen (Datum.plusMonate einlangen 4) tag)
 
 /-- § 31 Abs 2 und 3: Entscheidet die Behörde nicht binnen zehn Wochen (70 Tage) „nach dem Einlangen eines
     vollständigen Antrages“, gilt die Zulassung als erteilt. Ohne vollständigen Antrag läuft die Frist nicht (`nein`);
@@ -273,7 +277,7 @@ def bescheidInDerFrist (einlangen tag : Datum) : Option Wertung :=
 def zulassungGiltAlsErteilt (einlangen tag : Datum) (fristgerecht vollstaendig : Bool) : Option Wertung :=
   if Datum.lt einlangen novelle2019 || !fristgerecht then none
   else if !vollstaendig then some .nein
-  else some (Wertung.nicht (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage einlangen 70) tag))
+  else some (Wertung.nicht (behoerdenfrist einlangen (Datum.plusTage einlangen 70) tag))
 
 example : zulassungGiltAlsErteilt ⟨2026, 9, 1⟩ ⟨2026, 11, 11⟩ true false = some .nein
     ∧ zulassungGiltAlsErteilt ⟨2026, 9, 1⟩ ⟨2026, 11, 11⟩ false true = none := by decide +kernel
@@ -283,7 +287,7 @@ theorem schweigen_laesst_zu :
     zulassungGiltAlsErteilt ⟨2026, 9, 1⟩ ⟨2026, 11, 11⟩ true true = some .ja
     ∧ zulassungGiltAlsErteilt ⟨2026, 9, 1⟩ ⟨2026, 11, 10⟩ true true = some .nein := by decide +kernel
 
-/-- § 31 Abs 4: mindestens sechs Monate zwischen Bekanntmachung und Versteigerung. -/
+/-- § 31 Abs 4: mindestens sechs Monate zwischen Bekanntmachung und Versteigerung. **Lesart:** Der Termin genau sechs Monate nach der Bekanntmachung genügt. -/
 def terminAbstandGenuegt (bekanntmachung termin : Datum) : Bool :=
   Datum.le (Datum.plusMonate bekanntmachung 6) termin
 

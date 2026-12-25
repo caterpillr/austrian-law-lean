@@ -60,6 +60,7 @@ Rechtssätze und Entscheidungstexte von VwGH, VfGH und Landesverwaltungsgerichte
 * § 4 Abs 3 (Auflagen, soweit erforderlich), § 5 Abs 2 (Verständigungen), § 7 Abs 1 und 3 (Einsicht und Nachweis auf Verlangen, die
   Weigerung ist in § 10 Abs 1 lit f und g erfasst), § 8, § 9.
 * § 10 Abs 4 Satz 2 (selbständiger Verfall; ob Satz 1 dafür gilt, ist nicht gesagt), Abs 5 (Widmung), § 12.
+* Der Vorrang gerichtlich strafbarer Handlungen nach § 22 Abs 1 VStG ist nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/

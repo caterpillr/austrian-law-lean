@@ -75,8 +75,6 @@ darunter ist eine gültige Stimme für diese Partei. Die Übertragung auf § 13 
 
 * Ein Stimmzettel, der zwei verschiedene Wahlwerber anzeichnet, ist auch dann ungültig, wenn die Deutlichkeit
   des Zeichens offen ist (`zwei_werber_ungueltig`).
-* Ungültige Stimmen ändern keine Wahlwerbersumme und damit nicht, wer nach § 17 gewählt ist
-  (`ungueltige_aendern_wahl_nicht`).
 
 ## Spannungen
 
@@ -105,7 +103,7 @@ darunter ist eine gültige Stimme für diese Partei. Die Übertragung auf § 13 
 * § 14 Abs 3 (örtliche und überörtliche Feststellung nach der NRWO), § 14a (Bezirkswahlbehörde).
 -/
 
--- Modultabelle: §§ 10 Abs 5 Z 12, 11 bis 14 und 20 BPräsWG (gültige und ungültige Stimmzettel, Kuvert, Stimmenzählung) | `zwei_werber_ungueltig`, `gueltig_gdw`, `ausgeschieden_ungueltig`, `beschriftet_briefwahl_nichtig`, `abgegeben_eq`
+-- Modultabelle: §§ 10 Abs 5 Z 12, 11 bis 14 und 20 BPräsWG (gültige und ungültige Stimmzettel, Kuvert, Stimmenzählung) | `zwei_werber_ungueltig`, `gueltig_gdw`, `ausgeschieden_ungueltig`, `abgegeben_eq`
 
 namespace AustrianLawLean.BPraesWG.Stimmzettel
 
@@ -248,7 +246,7 @@ theorem zwei_werber_ungueltig (a : Art) (ha : a ≠ .frage) (z : Zettel) (i j : 
   simp [gruende, h]
 
 /-- **Satz (§ 13 Abs 3 Satz 1):** Sonstige Bemerkungen ändern für sich nichts; ergibt sich aus ihnen ein Grund,
-    steht er in den anderen Feldern. -/
+    steht er in den anderen Feldern. Folgt unmittelbar aus der Definition. -/
 theorem bemerkungen_unerheblich (a : Art) (z : Zettel) :
     urteil a { z with bemerkungen := true } = urteil a { z with bemerkungen := false } := by
   cases a <;> rfl
@@ -406,11 +404,11 @@ def beurteileKuvert (wahltag : Nat) (g : Gang) (a : Art) (k : Kuvert) : Option U
   if wahltag < inkrafttreten then none else some (kuvertUrteil g a k)
 
 /-- **Satz (§ 13 Abs 2 Satz 2):** Außerhalb der Briefwahl ist ein beschriftetes Kuvert ein ungültiger
-    Stimmzettel, was immer darin liegt. -/
+    Stimmzettel, was immer darin liegt. Folgt unmittelbar aus der Definition. -/
 theorem beschriftet_ungueltig (g : Gang) (a : Art) (z : List Zettel) :
     kuvertUrteil g a ⟨false, true, z⟩ = .ungueltig := rfl
 
-/-- **Satz (§ 10 Abs 5 Z 12):** In der Briefwahl ist die Stimmabgabe mit beschriftetem Kuvert nichtig. -/
+/-- **Satz (§ 10 Abs 5 Z 12):** In der Briefwahl ist die Stimmabgabe mit beschriftetem Kuvert nichtig. Folgt unmittelbar aus der Definition. -/
 theorem beschriftet_briefwahl_nichtig (g : Gang) (a : Art) (z : List Zettel) :
     kuvertUrteil g a ⟨true, true, z⟩ = .nichtig := rfl
 
@@ -496,7 +494,7 @@ theorem abgegeben_eq (l : List Urteil) (h : ∀ u ∈ l, u ≠ .offen) : abgegeb
       | offen => exact absurd rfl hu
 
 /-- **Satz (§ 14 Abs 1 lit d, § 17):** Eine zusätzliche ungültige Stimme ändert weder die Wahlwerbersummen noch,
-    wer gewählt ist. -/
+    wer gewählt ist. Folgt unmittelbar aus der Definition. -/
 theorem ungueltige_aendern_wahl_nicht (n : Nat) (l : List Urteil) :
     wahlwerberSummen n (.ungueltig :: l) = wahlwerberSummen n l ∧
     Ergebnis.gewaehlt (wahlwerberSummen n (.ungueltig :: l)) = Ergebnis.gewaehlt (wahlwerberSummen n l) := by

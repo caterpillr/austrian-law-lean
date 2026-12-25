@@ -43,11 +43,6 @@ Verlautbarungen sind keine Eingabe.
 Abgefragt (25. 12. 2026) mit `ris.py judikatur "BundespräsidentenwahlG 1971 §1" --gericht Vfgh` und `… §16`: je
 0 Rechtssätze.
 
-## Befunde
-
-* Die Überprüfung nach § 16 Abs 3 setzt einen zulässigen und begründeten Einspruch voraus
-  (`richtigstellung_auf_dem_weg`).
-
 ## Nicht modelliert
 
 * § 1 Abs 2 (Anschlag in den Gemeinden); das Einvernehmen mit dem Hauptausschuss ist eine Tatsache.
@@ -57,7 +52,7 @@ Abgefragt (25. 12. 2026) mit `ris.py judikatur "BundespräsidentenwahlG 1971 §1
   Ende am Sonntag verschiebt sich nicht (§ 24 Abs 1 BPräsWG mit § 123 Abs 1 NRWO).
 -/
 
--- Modultabelle: §§ 1, 16 und 22 BPräsWG (Wahltag und Stichtag, Einspruch gegen die Ermittlungen, Kundmachung) | `richtigstellung_auf_dem_weg`, `nach_anfechtungsfrist`
+-- Modultabelle: §§ 1, 16 und 22 BPräsWG (Wahltag und Stichtag, Einspruch gegen die Ermittlungen, Kundmachung) | `nach_anfechtungsfrist`
 
 namespace AustrianLawLean.BPraesWG.Verfahren
 
@@ -141,7 +136,7 @@ def einspruchsweg (verlautbarung : Nat) (e : Einspruch) (unrichtig : Wertung) : 
 
 /-- **Satz (§ 16 Abs 1 bis 3):** Auf dem Weg des Abs 3 ergibt das Modell eine Richtigstellung nur bei zulässigem,
     begründetem Einspruch und feststehender Unrichtigkeit. Ob die Bundeswahlbehörde einen unbegründeten Einspruch
-    trotzdem prüfen und richtigstellen darf, ist damit nicht verneint (Abs 2: „kann … abgewiesen werden“). -/
+    trotzdem prüfen und richtigstellen darf, ist damit nicht verneint (Abs 2: „kann … abgewiesen werden“). Folgt unmittelbar aus der Definition. -/
 theorem richtigstellung_auf_dem_weg (v : Nat) (e : Einspruch) (u : Wertung)
     (h : einspruchsweg v e u = .richtigstellen) :
     zulaessig v e = true ∧ e.begruendet = .ja ∧ u = .ja := by

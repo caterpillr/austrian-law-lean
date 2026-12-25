@@ -55,7 +55,8 @@ Rechtssätze und Entscheidungstexte von VwGH, VfGH und Landesverwaltungsgerichte
 ## Befunde
 
 * `stmk_auflagen_nicht_in_strafkatalog`: § 10 Abs 1 nennt § 5 Abs 3, 4 und 5, nicht Abs 2 (Auflagen). Ein Verstoß gegen eine Auflage
-  ist im Strafkatalog nicht angeführt; die Folge ist der Widerruf (§ 8 Abs 3). Ob ein Verstoß, der die Bewilligung überschreitet, als
+  ist im Strafkatalog nicht angeführt; während der Durchführung der Sammlung ist die Folge der Widerruf
+  (§ 8 Abs 3). Ob ein Verstoß, der die Bewilligung überschreitet, als
   Sammeln ohne Bewilligung unter § 1 fällt, entscheidet das Modell nicht.
 * `stmk_versuch_nicht_strafbar`: Das Gesetz erklärt den Versuch nicht für strafbar; nach § 8 Abs 1 VStG bleibt er straflos.
 * Nach dem Wortlaut des § 10 Abs 1 stehen die Strafen nur bei erschwerenden Umständen nebeneinander, und der Verfall ist auch ohne
@@ -66,10 +67,11 @@ Rechtssätze und Entscheidungstexte von VwGH, VfGH und Landesverwaltungsgerichte
 * § 5 Abs 1 (Formen), Abs 2 (Inhalt der Bewilligung und Auflagen) und Abs 3 (wer die Legitimationen ausstellt).
 * § 8 Abs 1 (Einsicht und Auskunft) als Befugnis ohne Voraussetzung.
 * § 10 Abs 3 (Widmung der Strafgelder), § 10a (Übergang 2005), § 10b (Bezeichnungen), § 12 (Inkrafttreten der Novellen).
+* Der Vorrang gerichtlich strafbarer Handlungen nach § 22 Abs 1 VStG ist nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 3, 5, 8 bis 11 Stmk. Sammlungsgesetz (Ausnahmen, Zuständigkeit, Unterlagen, Widerruf, Strafen, Altbewilligungen) | `stmk_auflagen_nicht_in_strafkatalog`, `stmk_versuch_nicht_strafbar`
+-- Modultabelle: §§ 3, 5, 8 bis 11 Stmk. Sammlungsgesetz (Ausnahmen, Zuständigkeit, Unterlagen, Widerruf, Strafen, Altbewilligungen) | `stmk_ausnahme_befreit`, `stmk_verstoss_zwingt_widerruf`
 
 namespace AustrianLawLean.StmkSG.Pflichten
 
@@ -315,11 +317,11 @@ def strafe (stichtag : Datum) (v : Verstoss) (versuch erschwerend : Bool) : Opti
   abGeltung ⟨2002, 1, 1⟩ stichtag (strafRegel v versuch erschwerend)
 
 /-- § 10 Abs 1 nennt § 5 Abs 3 bis 5, nicht Abs 2: Der Verstoß gegen eine Auflage ist nicht angeführt, mit oder ohne
-    erschwerende Umstände. -/
+    erschwerende Umstände. Folgt unmittelbar aus der Definition. -/
 theorem stmk_auflagen_nicht_in_strafkatalog (e v : Bool) : strafRegel .auflage v e = .nichtAngefuehrt := by
   simp [strafRegel]
 
-/-- Kein angeführter Verstoß ist im Versuchsstadium strafbar (§ 8 Abs 1 VStG). -/
+/-- Kein angeführter Verstoß ist im Versuchsstadium strafbar (§ 8 Abs 1 VStG). Folgt unmittelbar aus der Definition. -/
 theorem stmk_versuch_nicht_strafbar (v : Verstoss) (hv : v ≠ .auflage) (e : Bool) :
     strafRegel v true e = .versuchStraflos := by
   simp [strafRegel, hv]
