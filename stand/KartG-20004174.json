@@ -284,6 +284,7 @@
       ],
       "notiz": "Verjährung der Antragsberechtigung; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)",
       "historisch": [
+        "NOR40065818",
         "NOR40192501"
       ]
     },
@@ -704,7 +705,8 @@
       "dateien": [
         "AustrianLawLean/KartG/Laienrichter.lean",
         "AustrianLawLean/KartG/Schadenersatz.lean",
-        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+        "AustrianLawLean/KartG/Uebergangsrecht.lean",
+        "AustrianLawLean/KartG/Verjaehrung.lean"
       ]
     },
     {
@@ -1588,7 +1590,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/KartG/Uebergangsrecht.lean"
+        "AustrianLawLean/KartG/Uebergangsrecht.lean",
+        "AustrianLawLean/KartG/Verjaehrung.lean"
       ]
     },
     {
