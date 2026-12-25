@@ -413,6 +413,7 @@ import AustrianLawLean.AktG.Zwangsstrafen258
 import AustrianLawLean.AktG.Zweigniederlassung254
 import AustrianLawLean.AlkStG.Steuer
 import AustrianLawLean.AlkStG.Steuerschuld
+import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.ALSAG.Befreiungen
 import AustrianLawLean.ALSAG.Beitrag
 import AustrianLawLean.Altersgrenzen
@@ -1492,6 +1493,7 @@ import AustrianLawLean.Faelle.ZugangZumAmt
 import AustrianLawLean.Faelle.Zugbegleiterin
 import AustrianLawLean.Faelle.ZweiFuenfer
 import AustrianLawLean.FAGG.OnlineRuecktritt
+import AustrianLawLean.FAGG.Ruecktrittsfrist
 import AustrianLawLean.FAGG.Verbraucherkauf
 import AustrianLawLean.FamZeitbG.Anspruch
 import AustrianLawLean.FamZeitbG.Hoehe
@@ -1638,6 +1640,7 @@ import AustrianLawLean.Fragen.Abschluss2
 import AustrianLawLean.Fragen.Absetzbetraege
 import AustrianLawLean.Fragen.Adoption
 import AustrianLawLean.Fragen.Alleinerziehende
+import AustrianLawLean.Fragen.Alltagsfristen
 import AustrianLawLean.Fragen.AlterAbWann
 import AustrianLawLean.Fragen.Altersteilzeitgeld
 import AustrianLawLean.Fragen.AltersteilzeitUebergang

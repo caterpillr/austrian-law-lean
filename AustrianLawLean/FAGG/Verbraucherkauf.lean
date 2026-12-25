@@ -1,3 +1,5 @@
+import AustrianLawLean.FAGG.Ruecktrittsfrist
+
 /-!
 # Verbraucherkauf, Fernabsatz und Gewährleistung (FAGG, VGG, ABGB, KSchG)
 
@@ -163,12 +165,14 @@ def hatRuecktrittsrecht (k : FernabsatzKauf) : Bool :=
   k.erstabschluss &&
   !ausnahmeGreift k
 
-/-- Rücktrittsfrist in Tagen (vereinfacht: 12 Monate = 365 Tage; § 11 Abs 1: 14 Tage, § 12 Abs 1:
-    +12 Monate bei fehlender Belehrung = 379 Tage; 0 wenn kein Rücktrittsrecht besteht). -/
-def ruecktrittsfristTage (k : FernabsatzKauf) : Nat :=
-  if !hatRuecktrittsrecht k then 0
-  else if k.ueberRuecktrittsrechtBelehrt then 14
-  else 365 + 14
+/-- Rücktrittsfrist in Tagen ab dem Fristbeginn `beginn` (§ 11 Abs 1: 14 Tage; § 12 Abs 1: ohne Belehrung zwölf Monate länger, nach dem
+    Kalender; 0, wenn kein Rücktrittsrecht besteht). Frühester und spätester letzter Tag der beiden Zählreihenfolgen
+    (`Ruecktrittsfrist.rechnerisch`), ohne Verschiebung an freien Tagen; das Ende mit Kalender rechnet `Ruecktrittsfrist.fristende`. -/
+def ruecktrittsfristTage (k : FernabsatzKauf) (beginn : Grundlagen.Datum) : Nat × Nat :=
+  if !hatRuecktrittsrecht k then (0, 0)
+  else if k.ueberRuecktrittsrechtBelehrt then (14, 14)
+  else
+    ((Ruecktrittsfrist.rechnerisch beginn .nie).1 - beginn.toTag, (Ruecktrittsfrist.rechnerisch beginn .nie).2 - beginn.toTag)
 
 /-- Muss der Verbraucher die Rücksendekosten tragen (§ 15 Abs 2 FAGG)?
     Die Kosten entfallen nur, wenn der Unternehmer sie übernimmt oder die Unterrichtung über die
@@ -183,14 +187,24 @@ def wertersatzMoeglich (k : FernabsatzKauf) (ueberPruefungHinausGenutzt : Bool) 
 
 /-- Befund zu §§ 12 Abs 1 und 15 Abs 4 Satz 2 FAGG: Unterlässt der Unternehmer die
     Rücktrittsbelehrung (§ 4 Abs 1 Z 8), genießt der Verbraucher zweifachen Schutz:
-    Fristverlängerung um 12 Monate (im Modell vereinfacht 365 + 14 = 379 Tage) und keinerlei
+    Fristverlängerung um 12 Monate (nach dem Kalender: mit einem 29. Februar dazwischen 380 statt 379 Tage) und keinerlei
     Wertersatzhaftung selbst bei Nutzung über die Prüfung hinaus. -/
 theorem ohne_belehrung_zweifacher_schutz (k : FernabsatzKauf)
     (hr : hatRuecktrittsrecht k = true) (hb : k.ueberRuecktrittsrechtBelehrt = false)
     (nutzen : Bool) :
-    ruecktrittsfristTage k = 379 ∧
+    ruecktrittsfristTage k ⟨2026, 11, 2⟩ = (379, 379) ∧
+    ruecktrittsfristTage k ⟨2027, 3, 1⟩ = (380, 380) ∧
     wertersatzMoeglich k nutzen = false := by
-  simp [ruecktrittsfristTage, wertersatzMoeglich, hr, hb]
+  refine ⟨?_, ?_, ?_⟩
+  · simp only [ruecktrittsfristTage, hr, hb]; decide
+  · simp only [ruecktrittsfristTage, hr, hb]; decide
+  · simp [wertersatzMoeglich, hb]
+
+/-- § 11 Abs 1, § 18: Mit Belehrung sind es 14 Tage, ohne Rücktrittsrecht (vollständig erbrachte Dienstleistung, Erstabschluss fehlt) null. -/
+theorem frist_mit_belehrung_und_ohne_recht :
+    ruecktrittsfristTage ⟨true, .fernabsatz, true, false, .keine, true, true⟩ ⟨2027, 3, 1⟩ = (14, 14) ∧
+    ruecktrittsfristTage ⟨true, .fernabsatz, false, false, .keine, true, true⟩ ⟨2027, 3, 1⟩ = (0, 0) := by
+  decide
 
 /-- Wortlaut von § 15 Abs 2 FAGG: Die Rücksendekosten hängen allein von der Kosteninformation
     (§ 4 Abs 1 Z 9) ab, nicht von der Rücktrittsbelehrung (§ 4 Abs 1 Z 8).
