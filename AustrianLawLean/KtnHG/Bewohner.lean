@@ -32,8 +32,9 @@ Annahmen (Lesarten):
 
 ## Rechtsprechung
 
-Im RIS abgefragt (Lvwg und Vwgh, Rechtssätze und Entscheidungstexte: ‚Kärntner Heimgesetz‘, Stand 25. Dezember 2026): keine
-Treffer.
+Abfrage (RIS, 25. 12. 2026): ‚Kärntner Heimgesetz‘, VwGH (Entscheidungstexte, 44 Treffer) und LVwG (drei Treffer), sowie
+‚K-HG‘ bei den LVwG. Nach den Normenangaben betrifft keine dieser Entscheidungen § 6 Abs 2 lit b, g oder j oder § 8 Abs 2; die
+Texte wurden nicht alle gelesen. Die Entscheidungen zur Strafbestimmung stehen in `KtnHG.Strafen`.
 
 ## Befunde
 
@@ -95,7 +96,8 @@ def traegerGebunden (teilzeit : Bool) (gemeinnuetzig : Wertung) : Wertung :=
   Wertung.nicht (oder (ofBool teilzeit) gemeinnuetzig)
 
 /-- Darf nach dem vorgeschriebenen Vertragsinhalt angenommen werden? Bei geringem Wert (Wertung) oder Notariatsakt (Tatsache)
-    ja; sonst nein, wenn die Person gebunden ist, und offen, wenn lit j sie nicht bindet (lit j erlaubt nichts; KSchG und
+    ja (das heißt hier nur: von dieser Vertragsklausel nicht verboten, nicht dass es nach anderem Recht, etwa für Amtsträger in
+    Gemeindeheimen nach dem Strafrecht, erlaubt ist); sonst nein, wenn die Person gebunden ist, und offen, wenn lit j sie nicht bindet (lit j erlaubt nichts; KSchG und
     andere Gesetze sind nicht geprüft). -/
 def annehmenNachVertrag (gebunden gering : Wertung) (notariatsakt : Bool) : Wertung :=
   if oder gering (ofBool notariatsakt) = .ja then .ja

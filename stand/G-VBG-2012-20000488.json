@@ -248,6 +248,19 @@
       "dateien": [
         "AustrianLawLean/TirGVBG/Ende.lean"
       ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LTI40032321",
+      "ohne_normtext": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Urlaub.lean"
+      ],
+      "notiz": "Gesetzeskopf: LGBl. Nr. 66/2026 Art. 12 Abs 2 zitiert"
     }
   ]
 }

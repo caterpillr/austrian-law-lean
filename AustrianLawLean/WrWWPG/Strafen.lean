@@ -27,8 +27,12 @@ antwortet davor nicht (`none`). Die Verjährung nach § 31 VStG gilt neben dem G
 
 ## Rechtsprechung
 
-Im RIS abgefragt (Lvwg und Vwgh, Rechtssätze und Entscheidungstexte: ‚Wiener Wohn- und Pflegeheimgesetz‘, Stand
-25. Dezember 2026): keine Treffer.
+Abfrage (RIS, 25. 12. 2026): ‚Wiener Wohn- und Pflegeheimgesetz‘ und ‚WWPG‘, VwGH (Entscheidungstexte, drei Treffer) und
+LVwG (ein Treffer, zum Apothekengesetz). Einschlägig:
+VwGH 27. Juni 2017, Ra 2015/10/0118 (ECLI:AT:VWGH:2017:RA2015100118.L00), zu § 4 Abs 1, Abs 2 Z 1 und § 31 Abs 2 Z 5 WWPG,
+tragend: Wird das Recht einer Bewohnerin auf fachgerechte Pflege im Einzelfall nicht beachtet, folgt daraus allein noch nicht,
+dass der Heimträger seine Pflicht zur organisatorischen Vorsorge nach § 4 Abs 1 verletzt hat.
+Darum ist für § 4 Abs 1 die Feststellung zur Vorsorge Eingabe (`abs1Tatbestand`).
 
 ## Befunde
 
@@ -43,7 +47,7 @@ Die Widmung der Erlöse (§ 31 Abs 5), das Verwaltungsstrafverfahren und die Str
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 31 Abs 1 bis 4 WWPG (Landesrecht Wien) | `wwpg_subsidiaritaet`, `stufe_eins_bei_aufsicht`, `verfallsersatz_nur_ohne_verfall`
+-- Modultabelle: § 31 Abs 1 bis 4 WWPG (Landesrecht Wien) | `wwpg_subsidiaritaet`, `stufe_eins_bei_aufsicht`, `verfallsersatz_nur_ohne_verfall`, `wwpg_einzelfall_genuegt_nicht`
 
 namespace AustrianLawLean.WrWWPG.Strafen
 
@@ -105,6 +109,35 @@ theorem zweite_stufe_halb (s t : Tat) (hs : s.stufeEins = true) (ht : t.stufeEin
 example : Tat.stufeEins .modellOhneBewilligung = true ∧ Tat.stufeEins .unterlagenFehlen = false ∧
     Tat.stufeEins .massnahmeTrotzUntersagung = true ∧ Tat.stufeEins .betriebTrotzUntersagung = true ∧
     Tat.stufeEins .sonstigePflicht = false := by decide
+
+/-- Was zur Pflicht nach § 4 Abs 1 festgestellt ist. -/
+inductive Feststellung4 where
+  /-- Nur die Verletzung eines Rechts im Einzelfall. -/
+  | nurEinzelfall
+  /-- Der Heimträger hat die organisatorische Vorsorge unterlassen. -/
+  | vorsorgeUnterlassen
+  /-- Die organisatorische Vorsorge war getroffen. -/
+  | vorsorgeGetroffen
+deriving DecidableEq
+
+/-- § 31 Abs 2 Z 5 mit § 4 Abs 1 (VwGH Ra 2015/10/0118): Ist der Tatbestand erfüllt? Die Verletzung im Einzelfall allein genügt
+    nicht: Dann ist offen, ob die Vorsorge fehlte. -/
+def abs1Tatbestand : Feststellung4 → Wertung
+  | .nurEinzelfall => .offen
+  | .vorsorgeUnterlassen => .ja
+  | .vorsorgeGetroffen => .nein
+
+/-- **Einzelfall allein keine Übertretung:** Die Verletzung eines Bewohnerrechts im Einzelfall macht den Heimträger nicht zum
+    Täter nach § 4 Abs 1. -/
+theorem wwpg_einzelfall_genuegt_nicht (g : Wertung) : abs1Tatbestand .nurEinzelfall ≠ .ja ∧
+    und (abs1Tatbestand .vorsorgeGetroffen) (nicht g) = .nein := by
+  cases g <;> decide
+
+/-- Beispiel: Anwendung ohne gerichtliche Strafbarkeit. -/
+example : und (abs1Tatbestand .vorsorgeGetroffen) (nicht .nein) = .nein := (wwpg_einzelfall_genuegt_nicht .nein).2
+
+example : abs1Tatbestand .nurEinzelfall = .offen ∧ abs1Tatbestand .vorsorgeUnterlassen = .ja ∧
+    abs1Tatbestand .vorsorgeGetroffen = .nein := by decide
 
 /-- § 31 Abs 3: Eine Verwaltungsübertretung liegt nicht vor, wenn die Tat eine gerichtlich strafbare Handlung bildet
     (`gerichtlichStrafbar`, Annahme 3). `tatbestandErfuellt`: eine der Ziffern des Abs 1 oder 2 ist verwirklicht. -/

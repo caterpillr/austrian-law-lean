@@ -36,8 +36,13 @@ das RIS ab dem 1. Jänner 2014. Frühere Fassungen sind nicht geprüft; die Funk
 
 ## Rechtsprechung
 
-Im RIS abgefragt (Lvwg und Vwgh, Rechtssätze und Entscheidungstexte: ‚Wiener Wohn- und Pflegeheimgesetz‘, Stand
-25. Dezember 2026): keine Treffer.
+Abfrage (RIS, 25. 12. 2026): ‚Wiener Wohn- und Pflegeheimgesetz‘ und ‚WWPG‘, VwGH (Entscheidungstexte, drei Treffer) und
+LVwG (ein Treffer, zum Apothekengesetz). Einschlägig:
+VwGH 27. Juni 2017, Ra 2015/10/0118 (ECLI:AT:VWGH:2017:RA2015100118.L00), zu § 4 Abs 1, Abs 2 Z 1 und § 31 Abs 2 Z 5 WWPG,
+tragend: Wird das Recht einer Bewohnerin auf fachgerechte Pflege im Einzelfall nicht beachtet, folgt daraus allein noch nicht,
+dass der Heimträger seine Pflicht zur organisatorischen Vorsorge nach § 4 Abs 1 verletzt hat.
+Die Entscheidung betrifft die Strafe (siehe `WrWWPG.Strafen`); zu den übrigen hier gerechneten Bestimmungen gab die Abfrage
+keine Entscheidung.
 
 ## Spannungen
 

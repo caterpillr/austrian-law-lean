@@ -42,7 +42,9 @@ Frist selbst rechnet `TirHPG.Anzeige` (dort nur in der heutigen Fassung).
 ## Rechtsprechung
 
 Im RIS abgefragt (Lvwg und Vwgh, Entscheidungstexte und Rechtssätze: ‚THPG‘, ‚Tiroler Heim- und Pflegeleistungsgesetz‘,
-Stand 25. Dezember 2026): keine Treffer zu den §§ 6, 7, 9 und 12.
+Stand 25. Dezember 2026): keine Treffer zu den §§ 6, 7, 9 und 12. Nachgeholt: Justiz, Entscheidungstexte (‚THPG‘, ‚Heim- und
+Pflegeleistungsgesetz‘): je ein Treffer, 1 Ob 60/23i (Pflegeregress, siehe `TirHPG.Kostenersatz`); LVwG (‚THPG‘, vier Treffer):
+keiner zu §§ 6, 7, 9 oder 12 (zwei zur Aufsicht nach § 14 Abs 3, die hier nicht gerechnet ist).
 
 ## Befunde
 
@@ -78,23 +80,30 @@ def giltAb : Datum := ⟨2005, 7, 1⟩
 /-! ## Versammlung und Heimbeirat (§ 7 Abs 5) -/
 
 /-- § 7 Abs 5 Satz 1: Eine Versammlung ist zu veranlassen, wenn mindestens ein Zehntel der `bewohner` und nicht weniger als fünf
-    Personen (`verlangen`) sie verlangen (Annahme 1). -/
-def versammlungNoetig (bewohner verlangen : Nat) : Bool :=
-  decide (bewohner ≤ 10 * verlangen ∧ 5 ≤ verlangen)
+    Personen (`verlangen`) sie verlangen (Annahme 1). `none`: mehr Verlangende als Bewohner gibt es nicht. -/
+def versammlungNoetig (bewohner verlangen : Nat) : Option Bool :=
+  if bewohner < verlangen then none else some (decide (bewohner ≤ 10 * verlangen ∧ 5 ≤ verlangen))
 
 /-- § 7 Abs 5 am `stichtag` (Tag des Verlangens): `none` vor dem 1. Juli 2005. -/
 def versammlungZuVeranlassen (stichtag : Datum) (bewohner verlangen : Nat) : Option Bool :=
-  if Datum.lt stichtag giltAb then none else some (versammlungNoetig bewohner verlangen)
+  if Datum.lt stichtag giltAb then none else versammlungNoetig bewohner verlangen
 
 /-- **Fünf als Untergrenze:** Vier Bewohner reichen nie, gleich wie klein das Heim ist. -/
-theorem versammlung_fuenf_minimum (n v : Nat) (h : v < 5) : versammlungNoetig n v = false := by
-  simp only [versammlungNoetig, decide_eq_false_iff_not]; omega
+theorem versammlung_fuenf_minimum (n v : Nat) (h : v < 5) : versammlungNoetig n v ≠ some true := by
+  unfold versammlungNoetig
+  split
+  · simp
+  · simp; omega
+
+/-- Beispiel: Anwendung auf vier Verlangende. -/
+example : versammlungNoetig 20 4 ≠ some true := versammlung_fuenf_minimum 20 4 (by decide)
 
 /-- **Zehntel:** Bei 100 Bewohnern reichen 10, nicht 9; bei 101 braucht es 11. -/
 theorem versammlung_zehntel :
-    versammlungNoetig 100 10 = true ∧ versammlungNoetig 100 9 = false ∧
-      versammlungNoetig 101 10 = false ∧ versammlungNoetig 101 11 = true ∧
-      versammlungNoetig 30 5 = true ∧ versammlungNoetig 50 5 = true ∧ versammlungNoetig 51 5 = false := by
+    versammlungNoetig 100 10 = some true ∧ versammlungNoetig 100 9 = some false ∧
+      versammlungNoetig 101 10 = some false ∧ versammlungNoetig 101 11 = some true ∧
+      versammlungNoetig 30 5 = some true ∧ versammlungNoetig 50 5 = some true ∧ versammlungNoetig 51 5 = some false ∧
+      versammlungNoetig 10 20 = none ∧ versammlungNoetig 10 10 = some true ∧ versammlungNoetig 10 11 = none := by
   decide
 
 example : versammlungZuVeranlassen ⟨2005, 6, 30⟩ 40 20 = none ∧ versammlungZuVeranlassen ⟨2005, 7, 1⟩ 40 20 = some true := by
@@ -102,17 +111,22 @@ example : versammlungZuVeranlassen ⟨2005, 6, 30⟩ 40 20 = none ∧ versammlun
 
 /-- § 7 Abs 5 Satz 2: Die Wahl eines Heimbeirats ist zu organisieren, wenn mindestens ein Drittel der `bewohner` an der Versammlung
     teilnimmt und die einfache Mehrheit der Anwesenden (`dafuer`) es verlangt (Annahme 2). Ob die Versammlung selbst nach Satz 1
-    zustande kam, wird vorausgesetzt. -/
-def beiratswahlZuOrganisieren (bewohner anwesend dafuer : Nat) : Bool :=
-  decide (bewohner ≤ 3 * anwesend ∧ anwesend < 2 * dafuer)
+    zustande kam, wird vorausgesetzt. `none`: mehr Anwesende als Bewohner oder mehr Stimmen als Anwesende. -/
+def beiratswahlZuOrganisieren (bewohner anwesend dafuer : Nat) : Option Bool :=
+  if bewohner < anwesend ∨ anwesend < dafuer then none
+  else some (decide (bewohner ≤ 3 * anwesend ∧ anwesend < 2 * dafuer))
 
 /-- **Beide Bedingungen:** Ohne ein Drittel Teilnahme keine Wahl, auch wenn alle Anwesenden dafür sind; mit Drittel und genau der
     Hälfte Zustimmung ebenfalls nicht. -/
 theorem beirat_braucht_beides :
-    beiratswahlZuOrganisieren 60 19 19 = false ∧ beiratswahlZuOrganisieren 60 20 10 = false ∧
-      beiratswahlZuOrganisieren 60 20 11 = true ∧ beiratswahlZuOrganisieren 61 20 20 = false ∧
-      beiratswahlZuOrganisieren 61 21 11 = true := by
+    beiratswahlZuOrganisieren 60 19 19 = some false ∧ beiratswahlZuOrganisieren 60 20 10 = some false ∧
+      beiratswahlZuOrganisieren 60 20 11 = some true ∧ beiratswahlZuOrganisieren 61 20 20 = some false ∧
+      beiratswahlZuOrganisieren 61 21 11 = some true ∧ beiratswahlZuOrganisieren 30 40 40 = none ∧
+      beiratswahlZuOrganisieren 30 30 31 = none := by
   decide
+
+/-- Nehmen alle Bewohner teil, ist die Eingabe möglich. -/
+example : beiratswahlZuOrganisieren 30 30 16 = some true := by decide
 
 /-- § 7 Abs 5 Satz 2: Der Heimbeirat besteht aus mindestens drei und höchstens fünf Vertretern. -/
 def beiratGroesseZulaessig (vertreter : Nat) : Bool := decide (3 ≤ vertreter ∧ vertreter ≤ 5)

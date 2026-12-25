@@ -169,6 +169,10 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/TirHPG/Hilfeleistung.lean"
+      ],
+      "historisch": [
+        "LTI40047034",
+        "LTI40051092"
       ]
     },
     {
@@ -217,6 +221,20 @@
       ],
       "historisch": [
         "LTI40047042"
+      ]
+    },
+    {
+      "kurz": "THPG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000318",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LTI40051096",
+      "hash": "sha256:655e65eede1012710f6aac738e9790087a9cdfb9c8c86b556264d0122616fdb9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirHPG/Kostenersatz.lean"
       ]
     },
     {

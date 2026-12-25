@@ -29,8 +29,20 @@ Die Funktion antwortet ab dem 1. Oktober 2017 (`LKT40011766`); davor `none`.
 
 ## Rechtsprechung
 
-Im RIS abgefragt (Lvwg und Vwgh, Rechtssätze und Entscheidungstexte: ‚Kärntner Heimgesetz‘, ‚K-HG §20‘, Stand
-25. Dezember 2026): keine Treffer.
+Abfrage (RIS, 25. 12. 2026): ‚Kärntner Heimgesetz‘, VwGH (Entscheidungstexte, 44 Treffer) und LVwG, sowie ‚K-HG‘ bei den LVwG
+(drei Treffer). Zu § 20:
+
+* VwGH 4. Oktober 2021, Ra 2020/10/0158 (ECLI:AT:VWGH:2021:RA2020100158.L01), zu § 20 Abs 1 lit a Z 2 K-HG, Rechtssatz: Eine
+  Bestrafung wegen des Personalstands in einem sogenannten Mischheim scheidet aus, weil die §§ 11 und 24 K-HeimV dem Betreiber
+  nicht entnehmen lassen, welcher Stand zu gewährleisten ist.
+* LVwG Kärnten 27. April 2015, KLVwG-1409/13/2014 (ECLI:AT:LVWGKA:2015:KLVwG.1409.13.2014), Rechtssatz: Wer ohne Bewilligung eine
+  Einrichtung nach § 1 Abs 1 lit a betreibt, ist nach § 20 Abs 1 lit a Z 1 verantwortlich.
+* LVwG Kärnten 4. Februar 2019, KLVwG-2363/14/2018 (ECLI:AT:LVWGKA:2019:KLVwG.2363.14.2018): Der Betrieb ohne Bewilligung ist ein
+  Dauerdelikt, § 20 Abs 4 lässt es erst mit der Bewilligung enden; bei Änderung der Strafdrohung während der Tat gilt das neue
+  Recht (hier Anhebung am 1. Oktober 2017).
+
+Die Stufen rechnen nur Rahmen; ob eine Übertretungsnorm ausreichend bestimmt ist, ist nicht modelliert (Vorbehalt aus Ra
+2020/10/0158).
 
 ## Befunde
 
