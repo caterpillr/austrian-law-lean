@@ -82,23 +82,22 @@ keine Entdeckung.
   erschöpfend; nur Z 1 und Z 4 sind modelliert. Die übrigen Voraussetzungen sind Wertungen oder Tatsachen, die dem Modell fehlen.
 * **§ 3 Abs 5:** Das Österreichische Rote Kreuz, Landesverband Steiermark, gilt kraft Gesetzes als anerkannt; `sitzUndGewinnverbot` ist auf
   diesen Landesverband nicht anzuwenden.
-* **§ 5 bis § 10 (Bergrettung und besondere Rettungsdienste, Anerkennung und Verträge):** Die Verträge und Anerkennungen folgen den §§ 3 und 4
-  sinngemäß; nicht eigens modelliert.
+* **§ 5 bis § 10 (Bergrettung und besondere Rettungsdienste):** Anerkennungsvoraussetzungen und Widerruf (§§ 6, 9) stehen in
+  `StmkRDG.Verfahren`; die Verträge (§§ 7, 10) folgen § 4 Abs 2 sinngemäß und sind nicht eigens modelliert.
 * **§ 4 Abs 2 Z 1 bis 5 (Vertragsinhalt) und Abs 3 Satz 3 (Versagungspflicht):** Die Versagung ist nicht als Funktion gemodelt; ob einer
   der beiden Gründe vorliegt, ist eine Wertung der Eingabe (`keinVersagungsgrund`). Nur die Fiktion ist gemodelt.
 * **Frist des § 4 Abs 3 („binnen sechs Monaten, gerechnet vom Zeitpunkt der Vorlage“):** Die Zählweise (Tag der Vorlage nicht
   mitgerechnet, Ende am Tag mit gleicher Zahl) und ein Fristende auf einem freien Tag sind im Text nicht geregelt. Das Modell wendet § 33
   Abs 2 AVG und Art 5 EuFrÜb an (Lesart) und antwortet offen, wo sie auseinandergehen; Zustellung der Versagung nimmt es als Tag der
   Eingabe.
-* **§ 11 Abs 4 (Antrag auf Entscheidung der Landesregierung innerhalb von sechs Wochen ab Zustellung):** Fristende nicht modelliert.
+* **§ 11 Abs 4** und der Beitrag je Einwohner 2016 bis 2025 stehen in `StmkRDG.Verfahren`.
 * **§ 11 Abs 2 und 5 (Landesleistung, Einwohnerzahl nach Statistik Austria):** Der Gesamtbeitrag des Landes entspricht dem Gesamtbetrag der
   Gemeinden; die Volkszahl ist Eingabe.
 * **§ 12 bis § 15 (Aufsicht, Verständigungs- und Duldungspflicht, Wirkungsbereich):** Keine Zahl oder Frist im Modell; die Duldung ist eine
   Pflicht ohne eigene Rechtsfolge.
 * **§ 16 Abs 1 (Tatbestände: Verständigung, Duldung, Alarmierung, Missbrauch, Bezeichnung):** Die Tatbestände sind hier als fünf Eingaben
   geführt; ob ein Verhalten „mutwillig“ oder „geeignet“ ist, ist eine Wertung.
-* **§ 16a (Übergangsbestimmungen zur Novelle 2009):** Vor der Novelle anerkannte Organisationen gelten als anerkannt (mit Nachweispflicht
-  bis Ende 2010); nicht modelliert. **§ 18 (Inkrafttreten der Novellen):** nur geschichtlich; nicht modelliert.
+* **§ 16a** steht in `StmkRDG.Verfahren`. **§ 18 (Inkrafttreten der Novellen):** nur geschichtlich; nicht modelliert.
   § 18 Abs 11 nennt den Außerkrafttretenszeitpunkt des § 12 Abs 4 (27. Februar 2026); der Abs 4 ist im Modell nicht gelesen.
 -/
 -- Modultabelle: §§ 3, 4, 11, 16 StRDG | `genehmigungFiktiv`, `fiktion_fristende_wochenende`, `fiktion_bei_mangel_offen`, `stmk_strafrahmen_grenzen`, `jede_alternative_allein`

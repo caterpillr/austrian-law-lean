@@ -24,7 +24,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Ausgangsbetrag, nicht der geschuldete Betrag:** Die 4 Euro gelten zum Stand des Inkrafttretens am 1. Oktober 2009 (§ 19
 Abs 1, `LTI40027202`). Nach § 11 Abs 4 wird der Beitrag seither mit dem Verbraucherpreisindex angepasst. Alle Beträge dieses
-Moduls sind deshalb Ausgangsbeträge von 2009; heute ist mehr geschuldet. Die Anpassung ist nicht gerechnet: Die Indexzahlen
+Moduls sind deshalb Ausgangsbeträge von 2009; heute ist mehr geschuldet. Hier ist die Anpassung nicht gerechnet (die Formel steht in `TRDG.Finanzierung`): Die Indexzahlen
 stehen nicht im Gesetz, und im RIS wurde keine Kundmachung der angepassten Beträge gefunden.
 
 ## Rechtsprechung
@@ -66,11 +66,8 @@ ausgewertet.
 
 ## Nicht modelliert
 
-* § 10 TRDG (Kostentragung bei Rettungseinsätzen, mutwillige Veranlassung): nicht Teil dieses Moduls.
-* Die Verteilung des Gesamtbeitrags auf die Gemeinden nach § 11 Abs 2 (Finanzkraft nach § 21 Abs 5 des Tiroler
-  Mindestsicherungsgesetzes): Die Finanzkraft wird hier nicht berechnet; eine Verteilung ist deshalb nicht modelliert.
-* Die vierteljährliche Fälligkeit (25 v. H. zum Quartalsende, § 11 Abs 3) und der Bescheid nach § 11 Abs 3.
-* Die Wertsicherung nach § 11 Abs 4 (siehe oben): Die Beträge sind Ausgangsbeträge von 2009.
+* §§ 9, 10 und 12 sowie die Verteilung, Fälligkeit und Wertsicherung nach § 11 Abs 2 bis 4: siehe `TRDG.Finanzierung`.
+* Die Finanzkraft nach § 21 Abs 5 Tiroler Mindestsicherungsgesetz und der Bescheid nach § 11 Abs 3.
 * Die Abgabepflicht nach dem Tiroler Aufenthaltsabgabegesetz 2003: Die Nächtigungszahl ist eine Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
