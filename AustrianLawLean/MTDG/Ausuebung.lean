@@ -7,7 +7,7 @@ import AustrianLawLean.HebG.Pflichten
 Fassung: RIS, geltende Fassung am 25. Dezember 2026. Bundesgesetz über die gehobenen medizinisch-therapeutisch-diagnostischen
 Gesundheitsberufe (MTD-Gesetz 2024), BGBl. I Nr. 100/2024, Gesetzesnummer `20012653`. Dokumentnummern: § 27 (`NOR40264032`),
 § 28 (`NOR40264033`), § 29 (`NOR40264034`), § 30 (`NOR40264035`), § 35 (`NOR40264040`), § 36 (`NOR40264041`), § 39 (`NOR40264044`),
-§ 57 (`NOR40264062`), § 59 (`NOR40264064`), § 60 (`NOR40264065`).
+§ 45 (`NOR40264050`), § 57 (`NOR40264062`), § 59 (`NOR40264064`), § 60 (`NOR40264065`).
 
 Zitate (am 25. Dezember 2026 gegen den RIS-Text gelesen):
 * **§ 27 Abs 1 Z 5 MTD-Gesetz 2024:** „in das Gesundheitsberuferegister gemäß Gesundheitsberuferegister-Gesetz (GBRG), BGBl. I Nr. 87/2016, eingetragen ist.“
@@ -59,6 +59,8 @@ Eignung, die Sprachkenntnisse und die Handlungsfähigkeit sind Eingaben. Beim Be
 * @nicht-modelliert 20012653/p35/abs3: Informationen über die Berufshaftpflichtversicherung bereitstellen: Informationspflicht ohne Voraussetzung.
 * @nicht-modelliert 20012653/p39/abs3: Aufklärung über Behandlungsablauf, Kosten und Versicherungsschutz: Inhalte ohne Schwelle.
 * @nicht-modelliert 20012653/p57/abs2: Versuch.
+* @nicht-modelliert 20012653/p45/abs1: Beschreibung des Anpassungslehrgangs (Ort, Zusatzausbildung, Bewertung).
+* @nicht-modelliert 20012653/p45/abs2/satz2: Aufzeichnungen über die Tätigkeiten und ihre Abzeichnung.
 * @nicht-modelliert 20012653/p59/abs1: Fortbestand alter Berufsberechtigungen: Eingabe `altberechtigt` in `berechtigt`.
 * @nicht-modelliert 20012653/p59/abs2: Fortbestand alter Bescheide.
 * @nicht-modelliert 20012653/p59/abs3: Anhängige Verfahren.
@@ -74,7 +76,7 @@ Eignung, die Sprachkenntnisse und die Handlungsfähigkeit sind Eingaben. Beim Be
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 27 bis 30, 35, 36, 39, 57 Abs 1, 3 und 4 MTD-Gesetz 2024 | `regelbeispiel_schliesst_aus`, `neuer_sitz_nur_bis_zwei`, `logopaedie_nach_2035_nicht`
+-- Modultabelle: §§ 27 bis 30, 35, 36, 39, 45 Abs 2, 57 Abs 1, 3 und 4 MTD-Gesetz 2024 | `regelbeispiel_schliesst_aus`, `neuer_sitz_nur_bis_zwei`, `logopaedie_nach_2035_nicht`
 
 namespace AustrianLawLean.MTDG.Ausuebung
 
@@ -168,10 +170,12 @@ def berechtigt27 (v : Voraussetzungen) : Wertung :=
     (Wertung.und (Wertung.ofBool (nachweisZaehlt v.nachweis))
       (Wertung.und v.sprachkenntnisse (Wertung.ofBool v.imRegister)))))
 
-/-- § 27 Abs 1 mit § 59 Abs 1: Wer nach dem alten MTD-Gesetz berechtigt ist, braucht die Voraussetzungen nicht neu nachzuweisen (die
-Entziehung nach § 31 bleibt möglich und ist in `MTDG/Pflichten.lean` modelliert). `none` vor dem 1. September 2024. -/
+/-- § 27 Abs 1 mit § 59 Abs 1: Berechtigungen nach dem alten MTD-Gesetz „bleiben aufrecht“. Mit Registereintrag ist das `ja` (die
+Entziehung nach § 31 bleibt möglich, `MTDG/Pflichten.lean`). Ohne Eintrag ist offen, ob § 59 Abs 1 auch von § 27 Abs 1 Z 5 befreit
+(*Lesart*: der Text sagt es nicht). `none` vor dem 1. September 2024. -/
 def berechtigt (stichtag : Datum) (altberechtigt : Bool) (v : Voraussetzungen) : Option Wertung :=
-  abStichtag inkrafttreten stichtag (if altberechtigt then .ja else berechtigt27 v)
+  abStichtag inkrafttreten stichtag
+    (if altberechtigt then (if v.imRegister then .ja else .offen) else berechtigt27 v)
 
 /-- Ohne Eintrag im Register ist niemand neu berechtigt, gleich wie die Wertungen ausgehen. -/
 theorem ohne_register_nicht (v : Voraussetzungen) (h : v.imRegister = false) : berechtigt27 v = .nein := by
@@ -186,22 +190,41 @@ def musterVoll : Voraussetzungen := ⟨.ja, .ja, .ja, .fhBachelor true, .ja, tru
 example : berechtigt27 musterVoll = .ja ∧ berechtigt27 { musterVoll with sprachkenntnisse := .offen } = .offen ∧
     berechtigt27 { musterVoll with sprachkenntnisse := .offen, imRegister := false } = .nein := by decide
 example : berechtigt ⟨2024, 8, 31⟩ false musterVoll = none ∧ berechtigt ⟨2024, 9, 1⟩ false musterVoll = some .ja ∧
-    berechtigt ⟨2024, 9, 1⟩ true { musterVoll with imRegister := false } = some .ja := by decide +kernel
+    berechtigt ⟨2024, 9, 1⟩ true musterVoll = some .ja ∧
+    berechtigt ⟨2024, 9, 1⟩ true { musterVoll with imRegister := false } = some .offen := by decide +kernel
 
-/-! ## §§ 28 und 29: Tätigkeit unter Aufsicht und Hilfspersonen -/
+/-! ## §§ 28, 29 und 45: Tätigkeit unter Aufsicht und Hilfspersonen -/
 
-/-- Wie eine Person tätig wird. -/
-structure Einsatz where
+/-- Einsatz im Anpassungslehrgang. -/
+structure Anpassungseinsatz where
   unselbstaendig : Bool
   unterAnleitungUndAufsicht : Bool
+  durchQualifizierteBerufsangehoerige : Bool
+  inOesterreich : Bool
+  /-- § 45 Abs 2: unmittelbarer Zusammenhang mit den zu erlernenden Fähigkeiten und Fertigkeiten. -/
+  unmittelbarerZusammenhang : Bool
 
-/-- § 29 Abs 1 und 2: Personen im Anpassungslehrgang und Studierende dürfen nur unselbständig unter Anleitung und Aufsicht tätig sein.
+/-- § 29 Abs 1 mit § 45 Abs 2 Satz 1.
 @key 20012653/p29/abs1
-@key 20012653/p29/abs2 -/
-def ausbildungsEinsatzZulaessig (e : Einsatz) : Bool := e.unselbstaendig && e.unterAnleitungUndAufsicht
+@key 20012653/p45/abs2/satz1 -/
+def anpassungsEinsatzZulaessig (e : Anpassungseinsatz) : Bool :=
+  e.unselbstaendig && e.unterAnleitungUndAufsicht && e.durchQualifizierteBerufsangehoerige && e.inOesterreich && e.unmittelbarerZusammenhang
 
-example : ausbildungsEinsatzZulaessig ⟨true, true⟩ = true ∧ ausbildungsEinsatzZulaessig ⟨false, true⟩ = false ∧
-    ausbildungsEinsatzZulaessig ⟨true, false⟩ = false := by decide
+/-- Einsatz von Studierenden. -/
+structure Studierendeneinsatz where
+  unselbstaendig : Bool
+  kompetenzenDesBerufsbildes : Bool
+  unterAnleitungUndAufsicht : Bool
+  fachkompetentePerson : Bool
+
+/-- § 29 Abs 2.
+@key 20012653/p29/abs2 -/
+def studierendenEinsatzZulaessig (e : Studierendeneinsatz) : Bool :=
+  e.unselbstaendig && e.kompetenzenDesBerufsbildes && e.unterAnleitungUndAufsicht && e.fachkompetentePerson
+
+example : anpassungsEinsatzZulaessig ⟨true, true, true, true, true⟩ = true ∧ anpassungsEinsatzZulaessig ⟨true, true, true, true, false⟩ = false ∧
+    studierendenEinsatzZulaessig ⟨true, true, true, true⟩ = true ∧ studierendenEinsatzZulaessig ⟨false, true, true, true⟩ = false ∧
+    studierendenEinsatzZulaessig ⟨true, true, true, false⟩ = false := by decide
 
 /-- § 28 Abs 2: die freiberufliche Ausübung ist persönlich; Hilfspersonen dürfen helfen, wenn sie nach genauen Anordnungen **und** unter
 Aufsicht handeln. `none`: keine freiberufliche Ausübung (Satz 1 und 2 gelten dafür nicht).
@@ -267,33 +290,25 @@ example : sitzeZulaessig ⟨2026, 1, 1⟩ ⟨3, 3, 0, false⟩ = some true ∧ s
 
 /-! ## § 30 Abs 5 und 6: Überprüfung des Berufssitzes -/
 
-/-- Was die Behörde nach der Überprüfung zu tun hat. -/
-inductive Massnahme where
+/-- Was die Behörde nach der Überprüfung zu tun hat; beides kann nebeneinander stehen. -/
+structure Massnahmen where
   /-- Abs 6: Sperre bis zur Behebung. -/
-  | sperre
+  sperre : Wertung
   /-- Abs 5: Aufforderung, die Mängel in angemessener Frist zu beheben. -/
-  | aufforderung
-  /-- Abs 5 und 6 verlangen nichts. -/
-  | keine
-  /-- Eine Wertung ist offen. -/
-  | offen
+  aufforderung : Wertung
   deriving DecidableEq, Repr
 
 /-- § 30 Abs 5 Satz 4 und Abs 6.
 @key 20012653/p30/abs5
 @key 20012653/p30/abs6 -/
-def massnahme (hygienisch gefahrDurchMissstaende : Wertung) : Massnahme :=
-  match gefahrDurchMissstaende, hygienisch with
-  | .ja, _ => .sperre
-  | .offen, _ => .offen
-  | .nein, .ja => .keine
-  | .nein, .nein => .aufforderung
-  | .nein, .offen => .offen
+def massnahme (hygienisch gefahrDurchMissstaende : Wertung) : Massnahmen :=
+  ⟨gefahrDurchMissstaende, Wertung.nicht hygienisch⟩
 
-/-- Eine Gefahr für Leben oder Gesundheit führt zur Sperre, gleich wie die Hygiene beurteilt wird. -/
-theorem gefahr_sperrt (h : Wertung) : massnahme h .ja = .sperre := by cases h <;> rfl
+/-- Fehlt die Hygiene, ist aufzufordern, auch wenn die Gefahr noch offen ist. -/
+theorem aufforderung_steht_fest (g : Wertung) : (massnahme .nein g).aufforderung = .ja := by cases g <;> rfl
 
-example : massnahme .nein .nein = .aufforderung ∧ massnahme .ja .nein = .keine ∧ massnahme .ja .offen = .offen := by decide
+example : massnahme .nein .offen = ⟨.offen, .ja⟩ ∧ massnahme .ja .nein = ⟨.nein, .nein⟩ ∧ (massnahme .offen .ja).sperre = .ja := by
+  decide
 
 /-! ## §§ 35 und 36: Auskunft und Verschwiegenheit -/
 
@@ -330,24 +345,31 @@ structure Offenbarungsgruende where
   abrechnung : Wertung
   /-- Abs 3: soweit damit eine Anzeige nach § 37 oder eine Mitteilung nach § 37 B-KJHG 2013 erfüllt wird. -/
   anzeigeOderMitteilung : Wertung
+  /-- Die Offenbarung ist nach § 35 Abs 2 (Auskunft an Behandelnde) oder § 33 Abs 2 (Information der Ärztin / des Arztes) geboten. -/
+  gebotenNach35oder33 : Wertung
 
 /-- § 36 Abs 1 bis 3: verletzt die Offenbarung eines beruflich anvertrauten Geheimnisses die Verschwiegenheit? `nein` heißt nur, dass
-§ 36 nicht entgegensteht (andere Gesetze sind nicht geprüft).
+§ 36 nicht entgegensteht (andere Gesetze sind nicht geprüft). § 36 Abs 2 und 3 nennen die nach § 35 Abs 2 oder § 33 Abs 2 gebotene
+Auskunft nicht; greift kein genannter Grund, ist in diesem Fall offen, ob die gebotene Auskunft verletzt (*Lesart*: ein Gebot und ein
+Verbot zugleich soll das Modell nicht behaupten).
 @key 20012653/p36/abs1
 @key 20012653/p36/abs2
 @key 20012653/p36/abs3 -/
 def verletztVerschwiegenheit (g : Offenbarungsgruende) : Wertung :=
-  Wertung.nicht (Wertung.oder (Wertung.ofBool g.entbunden) (Wertung.oder g.notwendig (Wertung.oder g.abrechnung g.anzeigeOderMitteilung)))
+  match Wertung.nicht (Wertung.oder (Wertung.ofBool g.entbunden) (Wertung.oder g.notwendig (Wertung.oder g.abrechnung g.anzeigeOderMitteilung))) with
+  | .ja => if g.gebotenNach35oder33 = .nein then .ja else .offen
+  | w => w
 
-/-- Keiner der Gründe: die Offenbarung verletzt die Verschwiegenheit. -/
-theorem ohne_grund_verletzt : verletztVerschwiegenheit ⟨false, .nein, .nein, .nein⟩ = .ja := by decide
+/-- Keiner der Gründe und keine gebotene Auskunft: die Offenbarung verletzt die Verschwiegenheit. -/
+theorem ohne_grund_verletzt : verletztVerschwiegenheit ⟨false, .nein, .nein, .nein, .nein⟩ = .ja := by decide
 
 /-- Die Entbindung genügt, auch wenn alles andere offen ist. -/
-theorem entbindung_genuegt (a b c : Wertung) : verletztVerschwiegenheit ⟨true, a, b, c⟩ = .nein := by
-  cases a <;> cases b <;> cases c <;> rfl
+theorem entbindung_genuegt (a b c d : Wertung) : verletztVerschwiegenheit ⟨true, a, b, c, d⟩ = .nein := by
+  cases a <;> cases b <;> cases c <;> cases d <;> decide
 
-example : verletztVerschwiegenheit ⟨false, .offen, .nein, .nein⟩ = .offen ∧
-    verletztVerschwiegenheit ⟨false, .nein, .nein, .ja⟩ = .nein := by decide
+example : verletztVerschwiegenheit ⟨false, .offen, .nein, .nein, .nein⟩ = .offen ∧
+    verletztVerschwiegenheit ⟨false, .nein, .nein, .ja, .nein⟩ = .nein ∧
+    verletztVerschwiegenheit ⟨false, .nein, .nein, .nein, .ja⟩ = .offen := by decide
 
 /-! ## § 39: Werbung, Provision, Rechnung -/
 
@@ -373,15 +395,18 @@ theorem vergleichende_immer_verboten (w : Werbung) (h : w.vergleichend = .ja) : 
 example : werbungVerboten ⟨.nein, .nein, .nein, .nein⟩ = .nein ∧ werbungVerboten ⟨.ja, .nein, .nein, .nein⟩ = .ja ∧
     werbungVerboten ⟨.nein, .nein, .offen, .nein⟩ = .offen := by decide
 
-/-- § 39 Abs 2: Ein Rechtsgeschäft über eine Vergütung für die Zuweisung von Personen ist nichtig (und Leistungen daraus können
-zurückgefordert werden). `zuweisungsverguetung` sagt, ob die Vergütung für eine Zuweisung versprochen wird.
+/-- § 39 Abs 2: Vergütungen „für die Zuweisung von Personen an sie oder durch sie“ sind verboten; das Rechtsgeschäft ist nichtig und
+Leistungen daraus können zurückgefordert werden. `fuerZuweisung`: die Vergütung ist für eine Zuweisung; `vonOderAnAngehoerige`: die
+zugewiesene Person wird an die Angehörigen des MTD-Berufs oder durch sie zugewiesen.
 @key 20012653/p39/abs2 -/
-def nichtigWegenProvision (zuweisungsverguetung : Wertung) : Wertung := zuweisungsverguetung
+def nichtigWegenProvision (fuerZuweisung vonOderAnAngehoerige : Wertung) : Wertung := Wertung.und fuerZuweisung vonOderAnAngehoerige
 
-example : nichtigWegenProvision .ja = .ja ∧ nichtigWegenProvision .nein = .nein := by decide
+example : nichtigWegenProvision .ja .ja = .ja ∧ nichtigWegenProvision .nein .offen = .nein ∧ nichtigWegenProvision .ja .offen = .offen := by
+  decide
 
 /-- § 39 Abs 4: Rechnung nach erbrachter Leistung, sofern nicht direkt mit Sozialversicherung, Krankenfürsorge oder anderem
-Kostenträger verrechnet wird. `none`: nicht freiberuflich (die Absätze 3 und 4 betreffen die freiberufliche Ausübung).
+Kostenträger verrechnet wird. `none`: nicht freiberuflich (*Lesart*: Abs 4 nennt „freiberuflich“ nicht, wohl aber der Abs 3, an den er
+anschließt; eine angestellte Person stellt keine eigene Rechnung aus).
 @key 20012653/p39/abs4 -/
 def rechnungPflicht (freiberuflich direktVerrechnet : Bool) : Option Bool :=
   if freiberuflich then some (!direktVerrechnet) else none
