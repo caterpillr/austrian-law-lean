@@ -1,0 +1,149 @@
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
+
+/-!
+# Salzburger Krankenanstaltengesetz 2000: Aufnahme und Strafen (§§ 54 und 93 SKAG)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, geltende Fassung am 25. Dezember 2026 (Gesetzesnummer 20000045): § 54 (`LSB40023176`, ab 1. Dezember 2019),
+§ 93 (`LSB40002482`, ab 1. Jänner 2002). Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+* **§ 54 Abs 2:** „Die Aufnahme von Patienten ist auf anstaltsbedürftige Personen beschränkt. Außer solchen aufnahmebedürftigen
+  Personen können auch Patienten aufgenommen werden, die sich einem operativen Eingriff unterziehen.“ „Unabweisbare Kranke müssen
+  in Anstaltspflege genommen werden. Öffentliche Krankenanstalten sind weiters verpflichtet, Personen, für die Leistungsansprüche
+  aus der sozialen Krankenversicherung bestehen, als Patienten aufzunehmen.“
+* **§ 93 Abs 1:** „Wer eine Krankenanstalt entgegen den Bestimmungen dieses Gesetzes errichtet oder betreibt, begeht eine
+  Verwaltungsübertretung und ist mit Geld bis zu 7.300 € und im Fall der Uneinbringlichkeit mit Freiheitsstrafe bis zu sechs
+  Wochen zu bestrafen.“
+* **§ 93 Abs 2:** „Andere Übertretungen dieses Gesetzes und Übertretungen der auf Grund dieses Gesetzes erlassenen Verordnungen
+  sind, sofern die Handlung nicht gerichtlich strafbar oder nach einer anderen Vorschrift mit strengerer Strafe bedroht ist, als
+  Verwaltungsübertretungen mit Geld bis zu 2.200 €, im Fall der Uneinbringlichkeit mit Freiheitsstrafe bis zu zwei Wochen zu
+  bestrafen.“
+
+## Stichtage
+
+* **Aufnahme (`aufnahme`):** der Tag der Entscheidung, ab 1. Dezember 2019; davor `offen`.
+* **Strafrahmen (`strafrahmen`):** der Tag der Tat (§ 1 Abs 2 VStG), ab 1. Jänner 2002; davor Schilling-Beträge, die nicht
+  modelliert sind.
+
+## Rechtsprechung
+
+Keine Entscheidung zu §§ 54 und 93 SKAG abgefragt und gefunden (RIS am 25. Dezember 2026: Norm ‚SKAG § 56‘ und ‚§ 67‘ ohne
+Treffer; die Aufnahme- und Strafnormen sind nicht eigens abgefragt).
+
+## Befunde
+
+* **Pflicht zur Aufnahme (`aufnahmepflicht_sozialversichert`):** Öffentliche Anstalten müssen auch nicht unabweisbare Personen mit
+  Leistungsansprüchen aus der sozialen Krankenversicherung aufnehmen, private nach § 54 Abs 2 nicht.
+
+**Annahmen (Lesarten):** (1) ‚Unabweisbar‘ und ‚anstaltsbedürftig‘ sind Wertungen. (2) Wer auf Grund besonderer Vorschriften von einer Behörde eingewiesen wird, ist einem Unabweisbaren gleichzuhalten
+(§ 54 Abs 5); der Aufrufer gibt ihn als unabweisbar an. (3) Die Aufnahmepflicht für
+Sozialversicherte gilt nur für anstaltsbedürftige oder operationswillige Personen; die Beschränkung des § 54 Abs 2 Satz 1 geht vor.
+
+## Geltungsbeginn
+
+Siehe ‚Stichtage‘.
+
+## Nicht modelliert
+
+Die Aufnahme über den Aufnahmevorgang, die tagesklinische Aufnahme (§ 54 Abs 1), die Definition der Unabweisbarkeit im Einzelnen
+(§ 54 Abs 4), die Sonderklasse bei Platzmangel (§ 54 Abs 6), die Beschränkungen für Personen ohne Wohnsitz (§ 54 Abs 7 und 7a),
+die Verjährung, Tilgung und die Anzeige bei Werbeverstößen (§ 93 Abs 3 und 4).
+-/
+
+-- Modultabelle: §§ 54 und 93 SKAG (Aufnahme, Strafrahmen) | `aufnahmepflicht_sozialversichert`
+
+namespace AustrianLawLean.SKAG.Betrieb
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+
+/-! ## Aufnahme (§ 54) -/
+
+inductive Aufnahme where
+  | muss
+  | darf
+  | darfNicht
+  | offen
+  deriving DecidableEq, Repr
+
+structure Person where
+  anstaltsbeduerftig : Wertung
+  operativerEingriff : Bool
+  unabweisbar : Wertung
+  /-- Leistungsansprüche aus der sozialen Krankenversicherung. -/
+  sozialversichert : Bool
+
+/-- Die Grundregel des § 54 Abs 2 ohne Stichtag (`StKAG` §§ 67 und 87 sagen in diesen Punkten dasselbe). -/
+def aufnahmeRegel (oeffentlich : Bool) (p : Person) : Aufnahme :=
+  match p.unabweisbar with
+  | .ja => .muss
+  | u =>
+    match Wertung.oder p.anstaltsbeduerftig (Wertung.ofBool p.operativerEingriff) with
+    | .nein => if u == .nein then .darfNicht else .offen
+    | .ja => if oeffentlich && p.sozialversichert then .muss else if u == .nein then .darf else .offen
+    | .offen => .offen
+
+/-- § 54 Abs 2.
+@key 20000045/p54/abs2 -/
+def aufnahme (stichtag : Datum) (oeffentlich : Bool) (p : Person) : Aufnahme :=
+  if Datum.lt stichtag ⟨2019, 12, 1⟩ then .offen else aufnahmeRegel oeffentlich p
+
+theorem unabweisbar_muss (s : Datum) (h : Datum.lt s ⟨2019, 12, 1⟩ = false) (o : Bool) (b : Wertung) (e v : Bool) :
+    aufnahme s o ⟨b, e, .ja, v⟩ = .muss := by
+  simp [aufnahme, aufnahmeRegel, h]
+
+theorem aufnahmepflicht_sozialversichert :
+    aufnahme ⟨2026, 1, 7⟩ true ⟨.ja, false, .nein, true⟩ = .muss ∧
+      aufnahme ⟨2026, 1, 7⟩ false ⟨.ja, false, .nein, true⟩ = .darf := by
+  decide +kernel
+
+theorem aufnahme_faelle :
+    aufnahme ⟨2026, 1, 7⟩ true ⟨.nein, false, .nein, true⟩ = .darfNicht ∧
+      aufnahme ⟨2026, 1, 7⟩ true ⟨.nein, true, .nein, false⟩ = .darf ∧
+      aufnahme ⟨2026, 1, 7⟩ true ⟨.offen, false, .nein, true⟩ = .offen ∧
+      aufnahme ⟨2026, 1, 7⟩ false ⟨.ja, false, .offen, true⟩ = .offen ∧
+      aufnahme ⟨2019, 11, 30⟩ true ⟨.ja, false, .ja, true⟩ = .offen := by
+  decide +kernel
+
+/-! ## Strafrahmen (§ 93) -/
+
+/-- Höchststrafe: Geld in Euro, Ersatzfreiheitsstrafe in Wochen. -/
+structure Rahmen where
+  geldEuro : Nat
+  wochen : Nat
+  deriving DecidableEq, Repr
+
+inductive Strafbarkeit where
+  | rahmen (r : Rahmen)
+  /-- gerichtlich strafbar oder nach einer anderen Vorschrift strenger bedroht: § 93 Abs 2 greift nicht. -/
+  | verdraengt
+  /-- Tat vor 2002: Schilling-Fassung, nicht modelliert. -/
+  | nichtModelliert
+  deriving DecidableEq, Repr
+
+/-- § 93. `ohneBewilligung`: Errichten oder Betreiben entgegen den Bestimmungen des Gesetzes (Abs 1); `strengerBedroht`: gerichtlich
+strafbar oder nach anderer Vorschrift mit strengerer Strafe bedroht (nur für Abs 2).
+@key 20000045/p93/abs1
+@key 20000045/p93/abs2 -/
+def strafrahmen (tattag : Datum) (ohneBewilligung strengerBedroht : Bool) : Strafbarkeit :=
+  if Datum.lt tattag ⟨2002, 1, 1⟩ then .nichtModelliert
+  else if ohneBewilligung then .rahmen ⟨7300, 6⟩
+  else if strengerBedroht then .verdraengt else .rahmen ⟨2200, 2⟩
+
+/-- Die Subsidiarität steht nur in Abs 2: beim Errichten oder Betreiben entgegen dem Gesetz bleibt der Rahmen des Abs 1. -/
+theorem abs1_ohne_subsidiaritaet (t : Datum) (s s' : Bool) : strafrahmen t true s = strafrahmen t true s' := rfl
+
+theorem strafrahmen_faelle :
+    strafrahmen ⟨2026, 1, 7⟩ true false = .rahmen ⟨7300, 6⟩ ∧
+      strafrahmen ⟨2026, 1, 7⟩ false false = .rahmen ⟨2200, 2⟩ ∧
+      strafrahmen ⟨2026, 1, 7⟩ false true = .verdraengt ∧
+      strafrahmen ⟨2001, 12, 31⟩ true false = .nichtModelliert := by
+  decide +kernel
+
+example : aufnahme ⟨2026, 1, 7⟩ false ⟨.nein, false, .ja, false⟩ = .muss :=
+  unabweisbar_muss _ (by decide +kernel) _ _ _ _
+example : strafrahmen ⟨2026, 1, 7⟩ true true = strafrahmen ⟨2026, 1, 7⟩ true false := abs1_ohne_subsidiaritaet _ _ _
+
+end AustrianLawLean.SKAG.Betrieb
