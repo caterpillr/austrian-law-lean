@@ -111,3 +111,7 @@ Die geänderten GmbHG-Module sind nicht mutiert; ihre Grenzfälle stehen in `ugb
 
 * Kein Gate, kein Vollbau, kein Link-Check (nach Auftrag, das Gate macht ihn). Gebaut mit `--wfail`: die neuen Module, die geänderten GmbHG-Module, ihre direkten Importeure und `Fragen.Gesellschaften`. Nach den Fixes: die sieben Module, die zwei GmbHG-Module und `Fragen.Gesellschaften`.
 * Vorfassungen der §§ 209 bis 225b werden nicht gerechnet; die Fragen sind nicht in der fertigen Webseite angesehen.
+
+## Gate
+
+Volles Gate am 25. Dezember 2026 auf `544545fa0`: alle Spalten 0, Negativkontrollen nicht gelaufen (neg=-).

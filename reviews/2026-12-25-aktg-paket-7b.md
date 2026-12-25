@@ -267,3 +267,7 @@ Die Tabelle und die Liste oben beschreiben den Stand vor dem Review. Die geände
 * Ältere Fassungen sind nur so weit gelesen, wie sie für die genannten Stichtage nötig waren; Schillingbeträge vor 2000 sind nicht erfasst.
 * RIS: Neben den Dokumenten im Volltext wurden zum Fassungsvergleich die Vorfassungen der Paragraphen abgerufen, zusammen mehr als die vorgesehenen rund 30 Abfragen (mit 3 Sekunden Abstand).
 * Unabhängiges Review steht aus.
+
+## Gate
+
+Volles Gate am 25. Dezember 2026 auf `544545fa0`: alle Spalten 0, Negativkontrollen nicht gelaufen (neg=-).
