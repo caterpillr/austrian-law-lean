@@ -34,12 +34,12 @@ theorem frage_genossenschaft_haftung_im_vertrag :
     fehlendeVertragspunkte (kt 2024 12 31) (alleVertragspunkte.erase .haftung) false false = some [.haftung] := by
   decide
 
-open GenG.Errichtung in
-/-- **Frage:** Sie treten aus der Genossenschaft aus und haben 8.000 Euro Guthaben. Im Vertrag steht ein Sockelbetrag von 90.000 Euro. Bekommen Sie Ihr Geld?
-    **Antwort:** Vielleicht nur zum Teil. War das Kapital vorher 100.000 Euro und treten gleichzeitig Mitglieder mit zusammen 40.000 Euro aus, sind nur 10.000 Euro frei. Sie bekommen dann vorerst 2.000 Euro. Der Rest ist aufgeschoben, bis wieder genug Kapital da ist. (§ 5a Abs 2 Z 2 GenG) -/
+open GenG.Errichtung ZPO.UebergangRegel in
+/-- **Frage:** Sie treten aus der Genossenschaft aus und haben 8.000 Euro Guthaben. Im Vertrag steht ein Sockelbetrag von 90.000 Euro. Bekommen Sie Ihr Geld gleich?
+    **Antwort:** Nein. Austreten können Sie nur zum Ende des Geschäftsjahrs, mit mindestens vier Wochen Kündigungsfrist. Ausgezahlt wird frühestens ein Jahr nach dem Ende dieses Geschäftsjahrs, nach einem Austritt Ende 2026 also ab 1. Jänner 2028. Wegen des Sockelbetrags kann es auch dann nur ein Teil sein: War das Kapital 100.000 Euro und treten Mitglieder mit zusammen 40.000 Euro aus, sind für Sie 2.000 Euro frei. (§ 5a Abs 2, §§ 77, 79 GenG) -/
 theorem frage_genossenschaft_sockelbetrag :
-    sofortAuszahlung 10000000 9000000 4000000 800000 = 200000 ∧ sofortAuszahlung 10000000 9000000 800000 800000 = 800000 := by
-  decide
+    auszahlungErlaubt (kt 2026 12 31) (kt 2027 12 31) = some .ausgeschlossen ∧ auszahlungAb (kt 2026 12 31) = ⟨2028, 1, 1⟩ ∧ auszahlbarerTeil 10000000 9000000 4000000 800000 = some 200000 := by
+  decide +kernel
 
 open GenG.Errichtung in
 /-- **Frage:** Kann Ihre Nachbarin nachsehen, ob Sie Mitglied der Genossenschaft sind und wie viele Anteile Sie haben?
@@ -66,9 +66,9 @@ theorem frage_genossenschaft_geschaeftsfuehrerin_im_vorstand :
 
 open GenG.Vorstand in
 /-- **Frage:** Der Vorstand hat drei Mitglieder, im Vertrag steht nichts zur Vertretung. Zwei unterschreiben einen Mietvertrag. Gilt er?
-    **Antwort:** Nein. Ohne andere Regel müssen alle drei handeln. Der Vertrag kann zwei oder auch eines genügen lassen, und der Vorstand kann ein Mitglied für ein bestimmtes Geschäft ermächtigen. (§ 17 GenG) -/
+    **Antwort:** Noch nicht. Ohne andere Regel im Vertrag müssen alle drei handeln. Er gilt aber, wenn die zwei zu diesem Geschäft ermächtigt waren oder das dritte Mitglied zustimmt. (§ 17 GenG) -/
 theorem frage_genossenschaft_zwei_von_drei :
-    wirksamVertreten .gesetzlich ⟨3, 2, false, false⟩ false = some .ausgeschlossen ∧ wirksamVertreten (.gemeinsam 2) ⟨3, 2, false, false⟩ false = some .besteht ∧ vollmachtFuerMitglied .bestimmteGeschaefte = .besteht := by
+    wirksamVertreten .gesetzlich ⟨3, 2, false, false⟩ .nein .gewoehnlich = some .ausgeschlossen ∧ wirksamVertreten .gesetzlich ⟨3, 2, false, false⟩ .ja .gewoehnlich = some .besteht ∧ wirksamVertreten (.gemeinsam 2) ⟨3, 2, false, false⟩ .nein .gewoehnlich = some .besteht := by
   decide
 
 open GenG.Vorstand in
@@ -89,7 +89,7 @@ theorem frage_genossenschaft_abschluss :
 
 open GenG.Rechnungswesen ZPO.UebergangRegel in
 /-- **Frage:** Ihre Genossenschaft hat 25 Beschäftigte und freiwillig einen Aufsichtsrat. Muss der Vorstand ihm jedes Quartal berichten?
-    **Antwort:** Nein, das Gesetz verlangt es erst ab dauernd 40 Beschäftigten. Der Aufsichtsrat kann aber selbst jederzeit einen Bericht verlangen. (§ 22 Abs 3, § 24e Abs 1 GenG) -/
+    **Antwort:** Nein, das Gesetz verlangt es erst, wenn bei der letzten Zählung zum 1. Jänner mindestens 40 dauernd beschäftigt waren. Der Aufsichtsrat kann aber selbst jederzeit einen Bericht verlangen. (§ 22 Abs 3, § 24e Abs 1 GenG) -/
 theorem frage_genossenschaft_quartalsbericht :
     geschuldet (kt 2026 3 2) .quartalsbericht 25 .nein = some .nichtGeregelt ∧ geschuldet (kt 2026 3 2) .quartalsbericht 40 .nein = some .besteht := by
   decide

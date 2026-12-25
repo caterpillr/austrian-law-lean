@@ -10,7 +10,7 @@ Fassung: RIS, Genossenschaftsgesetz (Gesetzesnummer `10001680`), geltende Fassun
 § 20 (`NOR12019880`), § 21 (`NOR12019881`), § 23 (`NOR12019883`), § 94e (`NOR40098052`), § 94l (`NOR40258379`).
 
 * **Wer wählt:** die Generalversammlung. Der Vertrag kann es dem Aufsichtsrat übertragen.
-* **Wer gewählt werden kann:** Mitglieder, und Personen, die ein Mitglied vertreten, etwa die Geschäftsführerin einer GmbH, die Mitglied ist. Wer wegen bestimmter Straftaten verurteilt ist, drei Jahre lang nicht.
+* **Wer gewählt werden kann:** Mitglieder, und Personen, die ein Mitglied vertreten, etwa die Geschäftsführerin einer GmbH, die Mitglied ist. Wer wegen bestimmter Straftaten rechtskräftig zu mehr als sechs Monaten Freiheitsstrafe verurteilt ist, drei Jahre lang nicht.
 * **Abberufen** geht jederzeit und ohne Grund. Nur den Aufsichtsrat kann der Vertrag an einen wichtigen Grund binden, die Generalversammlung nie.
 * **Vertreten** müssen alle Vorstandsmitglieder gemeinsam, wenn der Vertrag nichts anderes sagt. Empfangen kann eine Erklärung jedes einzelne.
 * **Interne Grenzen** gelten nur innerhalb der Genossenschaft. Einem Vertragspartner kann sie die Genossenschaft nur entgegenhalten, wenn er davon wusste oder es sich ihm aufdrängen musste.
@@ -28,11 +28,11 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 15 bis 23 (Justiz, VwGH). 5 Ob 49
 * **OGH RS0049399 und RS0059488:** Die Stellung im Vorstand und der Anstellungsvertrag sind zweierlei. Den Vertrag schließt die Generalversammlung, wenn sie gewählt hat; sie kann das dem Aufsichtsrat übertragen (`schliesstAnstellungsvertrag`).
 * **OGH RS0059501:** Vertreten kann der Vorstand ab der Wahl, nicht erst ab der Eintragung.
 * **OGH RS0019398 und RS0049331, OLG Innsbruck RI0100015:** Ein Mitglied kann das andere zu einem Geschäft ermächtigen. Prokura für jemanden, der nur gemeinsam vertreten darf, ist nicht erlaubt (`vollmachtFuerMitglied`).
-* **OGH 9 ObA 100/08h und 8 ObA 3/25m:** Die Bankgeschäfte einer Kreditgenossenschaft führen und vertreten nur ihre Geschäftsleiter, nicht der Vorstand.
+* **OGH 9 ObA 100/08h und 8 ObA 3/25m:** Bei Bankgeschäften vertreten eine Kreditgenossenschaft nur ihre Geschäftsleiter, nicht der Vorstand als solcher. Vorstandsmitglieder können zugleich Geschäftsleiter sein. Prokura und Handlungsvollmacht bleiben möglich (`Geschaeftsart`).
 * **OGH RS0125510** (9 ObA 100/08h): Darf sich der Vorstand nach dem Vertrag eine Geschäftsordnung geben, kann er darin festlegen, mit welcher Mehrheit er entscheidet. Nach außen ändert das nichts.
 * **OGH RS0059492 und RS0059480:** Zur Beschlussfähigkeit und zur Einladung, wenn der Vertrag dazu schweigt (`beschlussGefasst`).
 * **OGH RS0023923** (zuletzt 6 Ob 107/25s, 12. August 2026): Nach außen kann niemand die Vertretungsmacht beschränken. Hat ein Mitglied nur einen bestimmten Aufgabenkreis, haftet es in der Regel nur dort (`haftet`).
-* **OGH 6 Ob 107/25s, Rn 59 und 63:** Die Genossenschaft kann sich gegenüber jemandem, der die Überschreitung kannte, auf ihre internen Grenzen berufen. Der andere Teil selbst kann es nicht (`internGrenzeWirkt`).
+* **OGH 6 Ob 107/25s, Rn 59 und 63:** Die Genossenschaft kann sich gegenüber jemandem, der die Überschreitung kannte, auf ihre internen Grenzen berufen. Der Fall lag dort aber nicht vor (Rn 62), der OGH sagt es nur nebenbei. Ob sich der andere Teil selbst darauf berufen kann, wenn er davon wusste, lässt er offen (Rn 64, `internGrenzeWirkt`).
 * **OGH RS0059529 und RS0110518:** Es gilt die Sorgfalt eines ordentlichen Geschäftsmanns. Die Erleichterungen für Arbeitnehmer gelten nicht. Wer die nötigen Kenntnisse nicht hat, darf die Wahl nicht annehmen.
 * **OGH RS0036495** (1952): Klagt ein Vorstandsmitglied die Genossenschaft, vertritt sie ein Kurator und nicht der Aufsichtsrat. Nicht gerechnet, siehe § 25 (Paket 2).
 
@@ -58,26 +58,29 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 15 bis 23 (Justiz, VwGH). 5 Ob 49
 * **§ 15 Abs 2a:** Der Katalog der Straftaten ist derselbe wie in § 15 Abs 1a GmbHG; gerechnet wird mit `GmbHG.Geschaeftsfuehrer15`. Es zählen nur Verurteilungen, die seit 1. Jänner 2024 rechtskräftig sind (§ 94l). Am letzten Tag der drei Jahre bleibt es offen.
 * **§ 15 Abs 3:** Verlangt der Vertrag einen wichtigen Grund, ohne eine Amtszeit festzulegen, ist die Klausel nicht gedeckt (§ 11 Satz 2). Der Aufsichtsrat kann dann ohne Grund abberufen.
 * **§ 17 Abs 3:** Eine Regel, nach der immer ein Prokurist mitwirken muss, ist unzulässig. Was dann gilt, sagt das Gesetz nicht; nur alle Vorstandsmitglieder gemeinsam können jedenfalls vertreten.
+* **§ 17 Abs 2:** Stimmen die übrigen Vorstandsmitglieder nachträglich zu, zählt das wie eine Ermächtigung vorher.
 * **§ 23:** Das Gesetz nennt das Verschulden nicht. Die Rechtsprechung verlangt es.
 
 ## Zeitlicher Bereich
 
-§ 15 ist ab 1. August 1989 gerechnet (Wahl), die Abberufung ab 1. Oktober 2008, die Sperre nach Verurteilungen ab 2024. Davor kein Ergebnis. §§ 17 bis 21 und 23 gelten seit 1989 oder länger unverändert.
+§ 15 ist ab 1. August 1989 gerechnet (Wahl), die Abberufung ab 1. Oktober 2008, die Sperre nach Verurteilungen ab 2024 (`gesperrt`, `hindernisNach15`, `ruecktrittNoetig`). Davor kein Ergebnis. §§ 17 bis 21 und 23 gelten seit 1989 oder länger unverändert.
 
 ## Nicht modelliert
 
 * @nicht-modelliert p20/t1: Eide für die Genossenschaft leistet der Vorstand; ohne eigene Rechenregel.
 * @nicht-modelliert p94e/t1/satz3: Übergang zu § 22 Abs 6 im Jahr 2008.
 * @nicht-modelliert p94e/t1/satz4: Übergang zum Prüfungsausschuss (Paket 2).
+* @nicht-modelliert p24/abs1: Pflicht und Wahl des Aufsichtsrats (Paket 2; die Grenze von 40 Arbeitnehmern in `GenG.Genossenschaft`).
 * @nicht-modelliert p24/abs2: Feststellung der Zahl der Arbeitnehmer (Paket 2).
 * @nicht-modelliert p24/abs3: Freiwilliger Aufsichtsrat (Paket 2).
 * @nicht-modelliert p24e/abs1, p24e/abs3, p24e/abs4, p24e/abs5, p24e/abs6: Aufgaben und Haftung des Aufsichtsrats (Paket 2).
+* Bei der Haftung nach § 23: wann der Anspruch verjährt und wer das Verschulden beweisen muss.
 * Die Unvereinbarkeit von Vorstand und Aufsichtsrat (§ 24, Paket 2) und die Haftung gegenüber Gläubigern (§ 84, Paket 3).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 15 bis 19, 21, 23, 94e und 94l GenG, OGH RS0122087, RS0059472, RS0059488, RS0059501, RS0019398, RS0023923, RS0059529, RS0110518, RS0059492, 6 Ob 107/25s, OLG Innsbruck RI0100015 (Wahl, Wählbarkeit, Sperre nach Verurteilung, Abberufung, Anmeldung, Vertretung, interne Grenzen, Haftung) | `geng_bestellung`, `geng_waehlbar`, `geng_verurteilung`, `geng_funktion_endet`, `geng_widerruf`, `geng_vertretung`, `geng_ermaechtigung`, `geng_interne_grenze`, `geng_vorstand_haftung`
+-- Modultabelle: §§ 15 bis 19, 21, 23, 94e und 94l GenG, OGH RS0122087, RS0059472, RS0059488, RS0059501, RS0019398, RS0023923, RS0059529, RS0110518, RS0059492, 6 Ob 107/25s, OLG Innsbruck RI0100015 (Wahl, Wählbarkeit, Sperre nach Verurteilung, Abberufung, Anmeldung, Vertretung, interne Grenzen, Haftung) | `geng_bestellung`, `geng_waehlbar`, `geng_verurteilung`, `geng_funktion_endet`, `geng_widerruf`, `geng_vertretung`, `geng_vertretung_ermaechtigt`, `geng_bankgeschaeft`, `geng_ermaechtigung`, `geng_interne_grenze`, `geng_vorstand_haftung`
 
 namespace AustrianLawLean.GenG.Vorstand
 
@@ -140,22 +143,21 @@ def waehlbar (tag : KalenderTag) (natuerlichePerson : Bool) (b : Bezug) : Option
     * @key p15/abs2a/satz1
     * @key p15/abs2a/satz2
     * @key p15/abs2b
+    Vor 2024 gab es diese Regel im GenG noch nicht: kein Ergebnis.
     * @key p94l/t1 -/
-def gesperrt (tag : KalenderTag) (verurteilungen : List Verurteilung15) : Wertung :=
-  irgendeineDisqualifiziert15 (verurteilungen.filter fun v => Datum.lt ⟨2023, 12, 31⟩ v.rechtskraft) tag.1
+def gesperrt (tag : KalenderTag) (verurteilungen : List Verurteilung15) : Option Wertung :=
+  if Datum.lt tag.1 ⟨2024, 1, 1⟩ then none
+  else some (irgendeineDisqualifiziert15 (verurteilungen.filter fun v => Datum.lt ⟨2023, 12, 31⟩ v.rechtskraft) tag.1)
 
-/-- **§ 15 Abs 1 bis 2b:** Darf die Person am Tag `tag` im Vorstand sein? -/
-def darfInDenVorstand (tag : KalenderTag) (natuerlichePerson : Bool) (b : Bezug) (verurteilungen : List Verurteilung15) : Option Ausgang :=
-  (waehlbar tag natuerlichePerson b).map fun w =>
-    match w, gesperrt tag verurteilungen with
-    | .ausgeschlossen, _ => .ausgeschlossen
-    | _, .ja => .ausgeschlossen
-    | _, .offen => .offen
-    | w, .nein => w
+/-- **§ 15 Abs 1 bis 2b:** Hindert § 15 die Person am Tag `tag` daran, im Vorstand zu sein? `nichtGeregelt` heißt nur, dass § 15 nicht im Weg steht: Wer im Aufsichtsrat sitzt, darf trotzdem nicht in den Vorstand (§ 24 Abs 1), und der Vertrag kann mehr verlangen. Vor 2024 kein Ergebnis. -/
+def hindernisNach15 (tag : KalenderTag) (natuerlichePerson : Bool) (b : Bezug) (verurteilungen : List Verurteilung15) : Option Ausgang :=
+  match waehlbar tag natuerlichePerson b, gesperrt tag verurteilungen with
+  | some w, some g => some (folgeWenn (oder (ofBool (w == .ausgeschlossen)) g))
+  | _, _ => none
 
-/-- **§ 15 Abs 2c mit § 16a Abs 3 GmbHG:** Muss ein gesperrtes Mitglied sofort zurücktreten? Wirksam wird der Rücktritt nach 14 Tagen (`GmbHG.Geschaeftsfuehrer15.ruecktrittWirksamBeiDisqualifikation16a`).
+/-- **§ 15 Abs 2c mit § 16a Abs 3 GmbHG:** Muss ein gesperrtes Mitglied sofort zurücktreten? Wirksam wird der Rücktritt nach 14 Tagen (`GmbHG.Geschaeftsfuehrer15.ruecktrittWirksamBeiDisqualifikation16a`). Vor 2024 kein Ergebnis.
     * @key p15/abs2c -/
-def ruecktrittNoetig (tag : KalenderTag) (verurteilungen : List Verurteilung15) : Ausgang := GmbHG.Geschaeftsfuehrer15.ruecktrittspflicht16a (gesperrt tag verurteilungen)
+def ruecktrittNoetig (tag : KalenderTag) (verurteilungen : List Verurteilung15) : Option Ausgang := (gesperrt tag verurteilungen).map GmbHG.Geschaeftsfuehrer15.ruecktrittspflicht16a
 
 /-- **OGH RS0059472 und Erläuterungen zu § 15 Abs 1:** Endet die Funktion im Vorstand von selbst? `mitgliedschaftBeendet`: die eigene oder die der vertretenen Gesellschaft; `vertretungBeendet`: Die Person vertritt die Gesellschaft nicht mehr;
     `dortNochGenossenschafter`: Die Gesellschaft ist selbst eine Genossenschaft und die Person dort weiter Mitglied.
@@ -251,8 +253,7 @@ def fehlendeBeilagen (vorhanden : List Beilage) : List Beilage := [Beilage.nachw
 /-- **OGH RS0059501:** Kann ein gewähltes Mitglied schon vertreten, bevor es im Firmenbuch steht? Die Eintragung ist nicht nötig. -/
 def vertretungsmachtVorhanden (gewaehlt _imFirmenbuch : Bool) : Ausgang := erlaubtWenn (ofBool gewaehlt)
 
-/-- Stimmte der Verweis in § 16 Abs 2 auf die vorläufige Entbindung am Tag `tag`? Sie stand bis 17. August 2006 in § 24 Abs 4, dann in § 24 Abs 4a und seit 1. Oktober 2008 in § 24e Abs 2. Vor 1991 kein Ergebnis.
-    * @key p24/abs1 -/
+/-- Stimmte der Verweis in § 16 Abs 2 auf die vorläufige Entbindung am Tag `tag`? Sie stand bis 17. August 2006 in § 24 Abs 4, dann in § 24 Abs 4a und seit 1. Oktober 2008 in § 24e Abs 2. Vor 1991 kein Ergebnis. -/
 def verweisEntbindungStimmt (tag : KalenderTag) : Option Bool :=
   if Datum.lt tag.1 ⟨1991, 1, 1⟩ then none
   else some (Datum.lt tag.1 ⟨2006, 8, 18⟩ || Datum.le ⟨2018, 10, 26⟩ tag.1)
@@ -291,15 +292,20 @@ def regelErlaubt (r : Regel) (vorstandsmitglieder : Nat) : Ausgang :=
   | .einzeln | .mitProkurist => if 2 ≤ vorstandsmitglieder then .besteht else .nichtGeregelt
   | .nurMitProkurist => .ausgeschlossen
 
-/-- **§ 17 Abs 1, Abs 2 Satz 1 und Abs 3:** Ist die Genossenschaft wirksam vertreten? Alle Vorstandsmitglieder gemeinsam können es immer; sonst entscheidet der Vertrag. Bankgeschäfte einer Kreditgenossenschaft schließen nur ihre Geschäftsleiter ab
-    (OGH 9 ObA 100/08h, 8 ObA 3/25m). Mehr Handelnde als Mitglieder gibt es nicht: `none`.
-    * @key p17/abs1
+/-- Um welches Geschäft es geht. -/
+inductive Geschaeftsart where
+  | gewoehnlich
+  /-- Ein Bankgeschäft einer Kreditgenossenschaft (OGH 9 ObA 100/08h, 8 ObA 3/25m). `geschaeftsleiter`: Die Handelnden sind Geschäftsleiter, und es sind so viele, wie für die Vertretung nötig sind.
+      `prokuraOderVollmacht`: Eine gültige Prokura oder Handlungsvollmacht deckt das Geschäft. -/
+  | bankgeschaeft (geschaeftsleiter prokuraOderVollmacht : Wertung)
+  deriving DecidableEq, Repr
+
+/-- **§ 17 Abs 1, Abs 2 Satz 1 und Abs 3:** Können die Handelnden die Genossenschaft nach Gesetz und Vertrag vertreten, ohne eigens ermächtigt zu sein? Alle Vorstandsmitglieder gemeinsam können es immer; sonst entscheidet der Vertrag. Mehr Handelnde als Mitglieder gibt es nicht: `none`.
     * @key p17/abs2/satz1
     * @key p17/abs3 -/
-def wirksamVertreten (r : Regel) (a : Akt) (bankgeschaeftEinerKreditgenossenschaft : Bool) : Option Ausgang :=
+def vertretenOhneErmaechtigung (r : Regel) (a : Akt) : Option Ausgang :=
   let akt : Vertretungsakt18 := ⟨a.vorstandsmitglieder, a.handelnde, a.prokuristDabei, a.prokuristDabei⟩
   if a.vorstandsmitglieder < a.handelnde then none
-  else if bankgeschaeftEinerKreditgenossenschaft then some .ausgeschlossen
   else if 0 < a.handelnde ∧ a.handelnde = a.vorstandsmitglieder then some .besteht
   else match r with
     | .gesetzlich => wirksamVertreten18 .gesetzlich akt
@@ -307,6 +313,21 @@ def wirksamVertreten (r : Regel) (a : Akt) (bankgeschaeftEinerKreditgenossenscha
     | .gemeinsam k => wirksamVertreten18 (.gemeinsam k) akt
     | .mitProkurist => wirksamVertreten18 (if a.berechtigterDabei then .mitProkurist else .gesetzlich) akt
     | .nurMitProkurist => if 0 < a.handelnde ∧ a.prokuristDabei then some .offen else wirksamVertreten18 .gesetzlich akt
+
+/-- **§ 17 Abs 1 bis 3:** Ist die Genossenschaft wirksam vertreten? `ermaechtigt`: Der Vorstand hat die handelnden Mitglieder zu diesem Geschäft oder zu dieser Art von Geschäften ermächtigt, oder die übrigen haben nachträglich zugestimmt.
+    Bei einem Bankgeschäft kommt es nur auf Geschäftsleiter, Prokura und Vollmacht an.
+    * @key p17/abs1
+    * @key p17/abs2/satz2 -/
+def wirksamVertreten (r : Regel) (a : Akt) (ermaechtigt : Wertung) (art : Geschaeftsart) : Option Ausgang :=
+  (vertretenOhneErmaechtigung r a).map fun ohne =>
+    match art with
+    | .bankgeschaeft g p => erlaubtWenn (oder g p)
+    | .gewoehnlich =>
+      if ohne = .besteht ∨ a.handelnde = 0 then ohne
+      else match ermaechtigt with
+        | .ja => .besteht
+        | .offen => .offen
+        | .nein => ohne
 
 /-- Eine Vollmacht für ein Mitglied, das allein nicht vertreten darf. -/
 inductive Vollmacht where
@@ -434,12 +455,14 @@ def untreue (rechtskraft : Datum) : Verurteilung15 := ⟨.inlaendisch, rechtskra
 
 /-- **§ 15 Abs 2a mit § 94l:** Wer seit 2. März 2026 rechtskräftig wegen Untreue zu sieben Monaten verurteilt ist, darf bis Anfang März 2029 nicht in den Vorstand. Eine Verurteilung, die schon am 31. Dezember 2023 rechtskräftig war, zählt nicht. -/
 theorem geng_verurteilung :
-    gesperrt (kt 2026 3 2) [untreue ⟨2026, 3, 2⟩] = .ja ∧ gesperrt (kt 2029 3 1) [untreue ⟨2026, 3, 2⟩] = .ja ∧ gesperrt (kt 2029 3 2) [untreue ⟨2026, 3, 2⟩] = .offen ∧
-    gesperrt (kt 2029 3 3) [untreue ⟨2026, 3, 2⟩] = .nein ∧ gesperrt (kt 2026 3 2) [untreue ⟨2023, 12, 31⟩] = .nein ∧ gesperrt (kt 2026 3 2) [untreue ⟨2024, 1, 1⟩] = .ja ∧
-    gesperrt (kt 2026 3 2) [{ untreue ⟨2026, 3, 2⟩ with strafeMonate := 6 }] = .nein ∧
-    darfInDenVorstand (kt 2026 3 2) true .mitglied [untreue ⟨2026, 3, 2⟩] = some .ausgeschlossen ∧ darfInDenVorstand (kt 2026 3 2) true .mitglied [] = some .besteht ∧
-    darfInDenVorstand (kt 2029 3 2) true .mitglied [untreue ⟨2026, 3, 2⟩] = some .offen ∧ darfInDenVorstand (kt 2029 3 2) true .keiner [untreue ⟨2026, 3, 2⟩] = some .ausgeschlossen ∧
-    ruecktrittNoetig (kt 2026 3 2) [untreue ⟨2026, 3, 2⟩] = .besteht ∧ ruecktrittNoetig (kt 2026 3 2) [] = .nichtGeregelt := by
+    gesperrt (kt 2026 3 2) [untreue ⟨2026, 3, 2⟩] = some .ja ∧ gesperrt (kt 2029 3 1) [untreue ⟨2026, 3, 2⟩] = some .ja ∧ gesperrt (kt 2029 3 2) [untreue ⟨2026, 3, 2⟩] = some .offen ∧
+    gesperrt (kt 2029 3 3) [untreue ⟨2026, 3, 2⟩] = some .nein ∧ gesperrt (kt 2026 3 2) [untreue ⟨2023, 12, 31⟩] = some .nein ∧ gesperrt (kt 2026 3 2) [untreue ⟨2024, 1, 1⟩] = some .ja ∧
+    gesperrt (kt 2026 3 2) [{ untreue ⟨2026, 3, 2⟩ with strafeMonate := 6 }] = some .nein ∧
+    hindernisNach15 (kt 2026 3 2) true .mitglied [untreue ⟨2026, 3, 2⟩] = some .besteht ∧ hindernisNach15 (kt 2026 3 2) true .mitglied [] = some .nichtGeregelt ∧
+    hindernisNach15 (kt 2029 3 2) true .mitglied [untreue ⟨2026, 3, 2⟩] = some .offen ∧ hindernisNach15 (kt 2029 3 2) true .keiner [untreue ⟨2026, 3, 2⟩] = some .besteht ∧
+    hindernisNach15 (kt 2023 12 31) true .keiner [] = none ∧ hindernisNach15 (kt 2024 1 1) true .keiner [] = some .besteht ∧ gesperrt (kt 2023 12 31) [] = none ∧ gesperrt (kt 2024 1 1) [] = some .nein ∧
+    gesperrt (kt 2027 2 28) [untreue ⟨2024, 2, 29⟩] = some .offen ∧ gesperrt (kt 2027 3 1) [untreue ⟨2024, 2, 29⟩] = some .nein ∧ gesperrt (kt 2027 2 27) [untreue ⟨2024, 2, 29⟩] = some .ja ∧
+    ruecktrittNoetig (kt 2026 3 2) [untreue ⟨2026, 3, 2⟩] = some .besteht ∧ ruecktrittNoetig (kt 2026 3 2) [] = some .nichtGeregelt ∧ ruecktrittNoetig (kt 2023 12 31) [] = none := by
   decide
 
 /-- **OGH RS0059472:** Mit der Mitgliedschaft endet die Funktion im Vorstand. Vertritt jemand ein Mitglied, endet sie auch, wenn er es nicht mehr vertritt. -/
@@ -481,19 +504,32 @@ theorem geng_vorstand_anmeldung :
 
 /-- **§ 17:** Bei drei Vorstandsmitgliedern müssen ohne andere Regel alle drei handeln. Der Vertrag kann zwei genügen lassen, eines allein oder eines mit einem Prokuristen. Alle drei gemeinsam können es immer. -/
 theorem geng_vertretung :
-    wirksamVertreten .gesetzlich ⟨3, 2, true, true⟩ false = some .ausgeschlossen ∧ wirksamVertreten .gesetzlich ⟨3, 3, false, false⟩ false = some .besteht ∧
-    wirksamVertreten (.gemeinsam 2) ⟨3, 2, false, false⟩ false = some .besteht ∧ wirksamVertreten (.gemeinsam 2) ⟨3, 1, false, false⟩ false = some .ausgeschlossen ∧
-    wirksamVertreten .einzeln ⟨3, 1, true, false⟩ false = some .besteht ∧ wirksamVertreten .einzeln ⟨3, 1, false, false⟩ false = some .ausgeschlossen ∧
-    wirksamVertreten .mitProkurist ⟨3, 1, true, true⟩ false = some .besteht ∧ wirksamVertreten .mitProkurist ⟨3, 1, true, false⟩ false = some .ausgeschlossen ∧
-    wirksamVertreten .mitProkurist ⟨3, 1, false, true⟩ false = some .ausgeschlossen ∧ wirksamVertreten .mitProkurist ⟨3, 3, false, false⟩ false = some .besteht ∧
-    wirksamVertreten .nurMitProkurist ⟨3, 3, false, false⟩ false = some .besteht ∧ wirksamVertreten .nurMitProkurist ⟨3, 1, true, true⟩ false = some .offen ∧ wirksamVertreten .nurMitProkurist ⟨3, 1, true, false⟩ false = some .ausgeschlossen ∧
-    wirksamVertreten .nurMitProkurist ⟨3, 0, false, true⟩ false = some .ausgeschlossen ∧ wirksamVertreten .gesetzlich ⟨0, 0, false, false⟩ false = some .nichtGeregelt ∧
-    wirksamVertreten .gesetzlich ⟨3, 4, false, false⟩ false = none ∧ wirksamVertreten .gesetzlich ⟨3, 3, true, true⟩ true = some .ausgeschlossen := by
+    wirksamVertreten .gesetzlich ⟨3, 2, true, true⟩ .nein .gewoehnlich = some .ausgeschlossen ∧ wirksamVertreten .gesetzlich ⟨3, 3, false, false⟩ .nein .gewoehnlich = some .besteht ∧
+    wirksamVertreten (.gemeinsam 2) ⟨3, 2, false, false⟩ .nein .gewoehnlich = some .besteht ∧ wirksamVertreten (.gemeinsam 2) ⟨3, 1, false, false⟩ .nein .gewoehnlich = some .ausgeschlossen ∧
+    wirksamVertreten .einzeln ⟨3, 1, true, false⟩ .nein .gewoehnlich = some .besteht ∧ wirksamVertreten .einzeln ⟨3, 1, false, false⟩ .nein .gewoehnlich = some .ausgeschlossen ∧
+    wirksamVertreten .mitProkurist ⟨3, 1, true, true⟩ .nein .gewoehnlich = some .besteht ∧ wirksamVertreten .mitProkurist ⟨3, 1, true, false⟩ .nein .gewoehnlich = some .ausgeschlossen ∧
+    wirksamVertreten .mitProkurist ⟨3, 1, false, true⟩ .nein .gewoehnlich = some .ausgeschlossen ∧ wirksamVertreten .mitProkurist ⟨3, 3, false, false⟩ .nein .gewoehnlich = some .besteht ∧
+    wirksamVertreten .nurMitProkurist ⟨3, 3, false, false⟩ .nein .gewoehnlich = some .besteht ∧ wirksamVertreten .nurMitProkurist ⟨3, 1, true, true⟩ .nein .gewoehnlich = some .offen ∧ wirksamVertreten .nurMitProkurist ⟨3, 1, true, false⟩ .nein .gewoehnlich = some .ausgeschlossen ∧
+    wirksamVertreten .nurMitProkurist ⟨3, 0, false, true⟩ .nein .gewoehnlich = some .ausgeschlossen ∧ wirksamVertreten .gesetzlich ⟨0, 0, false, false⟩ .nein .gewoehnlich = some .nichtGeregelt ∧
+    wirksamVertreten .gesetzlich ⟨3, 4, false, false⟩ .nein .gewoehnlich = none ∧ wirksamVertreten .gesetzlich ⟨0, 0, false, false⟩ .ja .gewoehnlich = some .nichtGeregelt := by
+  decide
+
+/-- **§ 17 Abs 2 Satz 2:** Zwei von drei genügen, wenn sie zu dem Geschäft ermächtigt waren oder das dritte Mitglied nachträglich zustimmt. -/
+theorem geng_vertretung_ermaechtigt :
+    wirksamVertreten .gesetzlich ⟨3, 2, false, false⟩ .ja .gewoehnlich = some .besteht ∧ wirksamVertreten .gesetzlich ⟨3, 2, false, false⟩ .offen .gewoehnlich = some .offen ∧ wirksamVertreten .gesetzlich ⟨3, 0, false, false⟩ .ja .gewoehnlich = some .ausgeschlossen ∧
+    wirksamVertreten .nurMitProkurist ⟨3, 1, true, true⟩ .ja .gewoehnlich = some .besteht ∧ wirksamVertreten .gesetzlich ⟨3, 3, false, false⟩ .offen .gewoehnlich = some .besteht := by
+  decide
+
+/-- **OGH 9 ObA 100/08h, 8 ObA 3/25m:** Bei einem Bankgeschäft einer Kreditgenossenschaft genügt es nicht, dass alle Vorstandsmitglieder handeln. Sind sie zugleich die Geschäftsleiter, genügt es. -/
+theorem geng_bankgeschaeft :
+    wirksamVertreten .gesetzlich ⟨3, 3, true, true⟩ .ja (.bankgeschaeft .nein .nein) = some .ausgeschlossen ∧ wirksamVertreten .gesetzlich ⟨3, 2, false, false⟩ .nein (.bankgeschaeft .ja .nein) = some .besteht ∧
+    wirksamVertreten .gesetzlich ⟨3, 3, false, false⟩ .nein (.bankgeschaeft .offen .nein) = some .offen ∧ wirksamVertreten .gesetzlich ⟨3, 1, false, true⟩ .nein (.bankgeschaeft .nein .ja) = some .besteht ∧
+    wirksamVertreten .gesetzlich ⟨3, 4, false, false⟩ .nein (.bankgeschaeft .ja .nein) = none := by
   decide
 
 /-- **§ 17 Abs 3, für jeden Vertrag:** Handeln alle Vorstandsmitglieder gemeinsam, ist die Genossenschaft vertreten (außer bei Bankgeschäften einer Kreditgenossenschaft). -/
-theorem geng_vertretung_alle (r : Regel) (n : Nat) (b p : Bool) (h : 0 < n) : wirksamVertreten r ⟨n, n, b, p⟩ false = some .besteht := by
-  simp [wirksamVertreten, h]
+theorem geng_vertretung_alle (r : Regel) (n : Nat) (b p : Bool) (e : Wertung) (h : 0 < n) : wirksamVertreten r ⟨n, n, b, p⟩ e .gewoehnlich = some .besteht := by
+  simp [wirksamVertreten, vertretenOhneErmaechtigung, h]
 
 /-- **§ 17 Abs 3:** Eine Regel, nach der immer ein Prokurist mitwirken muss, ist unzulässig. -/
 theorem geng_vertretungsregel :
