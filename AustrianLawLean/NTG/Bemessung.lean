@@ -232,6 +232,13 @@ example : gruendungsGrundlage ⟨2014, 2, 28⟩ (beispielNeu 3499999) = some 100
     gruendungsGrundlage ⟨2014, 3, 1⟩ (beispielNeu 3500000) = some 100000 ∧
     gruendungsGrundlage ⟨2015, 1, 1⟩ (beispielNeu 7000000) = some 100000 := by decide
 
+/-- Die 1 000 Euro verlangen Ein-Personen-Erklärung, Neugründungsförderung und Entwurf, vor und nach März 2014. -/
+example : [⟨2014, 2, 28⟩, ⟨2015, 1, 1⟩].all (fun t =>
+    decide (gruendungsGrundlage t { beispielNeu 3000000 with einPersonenErklaerung := false } = some 3000000) &&
+    decide (gruendungsGrundlage t { beispielNeu 3000000 with neufoeg := false } = some 3000000) &&
+    decide (gruendungsGrundlage t { beispielNeu 3000000 with entwurfOhneAenderung := false } = some 3000000)) = true := by
+  decide
+
 /-- Ohne Ein-Personen-Erklärung und ohne GmbH-Fall: Ausgabebetrag vor Nennbetrag. -/
 example : gruendungsGrundlage ⟨2024, 5, 1⟩ ⟨100000, some 150000, false, false, 100000, false, false, false, false⟩ =
     some 150000 := by decide

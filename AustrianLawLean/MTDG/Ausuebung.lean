@@ -298,6 +298,10 @@ example : sitzeZulaessig ⟨2026, 1, 1⟩ ⟨3, 3, 0, false⟩ = some true ∧ s
     sitzeZulaessig ⟨2026, 1, 1⟩ ⟨0, 0, 1, true⟩ = none ∧ sitzeZulaessig ⟨2026, 1, 1⟩ ⟨1, 1, 0, true⟩ = none := by
   decide +kernel
 
+/-- Nach einem Verlust aller alten Sitze bleibt kein Bestand; ein einzelner Sitz genügt. -/
+example : sitzeZulaessig ⟨2026, 1, 1⟩ ⟨3, 0, 0, false⟩ = some false ∧ sitzeZulaessig ⟨2026, 1, 1⟩ ⟨1, 1, 0, false⟩ = some true := by
+  decide +kernel
+
 /-! ## § 30 Abs 5 und 6: Überprüfung des Berufssitzes -/
 
 /-- Was die Behörde nach der Überprüfung zu tun hat; beides kann nebeneinander stehen. -/
@@ -477,6 +481,10 @@ theorem logopaedie_grenzen :
     logopaedieAusgenommen ⟨2026, 1, 1⟩ { musterLogopaedie with dienstverhaeltnisSeit := none } = none ∧
     logopaedieAusgenommen ⟨2026, 1, 1⟩ { musterLogopaedie with dienstverhaeltnisSeit := some ⟨2026, 1, 1⟩ } = some false ∧
     logopaedieAusgenommen ⟨2026, 1, 1⟩ { musterLogopaedie with aufsicht := false } = some false := by
+  decide +kernel
+
+/-- Am Tag des Inkrafttretens gilt die Ausnahme schon. -/
+example : logopaedieAusgenommen ⟨2024, 9, 1⟩ { musterLogopaedie with dienstverhaeltnisSeit := some ⟨2024, 1, 1⟩ } = some true := by
   decide +kernel
 
 /-- § 57 Abs 1 Z 1 und Abs 3: eine Tätigkeit ohne Berechtigung in der Humanmedizin ist Übertretung, außer bei den §§ 25 und 26 oder der

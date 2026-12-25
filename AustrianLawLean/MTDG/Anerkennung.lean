@@ -252,6 +252,18 @@ theorem anhaengiges_verfahren_fristen :
     einzustellen true ⟨2024, 8, 1⟩ none ⟨2025, 8, 15⟩ = some .offen ∧
     einzustellen true ⟨2024, 8, 1⟩ none ⟨2025, 9, 10⟩ = some .ja := by decide +kernel
 
+/-- Grenztage: der 1. September 2024 selbst, gleiche Tage, und die Frist ab dem 1. September bei anhängigem Verfahren. -/
+example : bestaetigungsfristOffen false ⟨2024, 9, 1⟩ ⟨2024, 9, 1⟩ = some .ja ∧
+    entscheidungsfristOffen false ⟨2024, 9, 1⟩ none ⟨2024, 9, 1⟩ = some .ja ∧
+    bestaetigungsfristOffen true ⟨2024, 8, 1⟩ ⟨2024, 8, 15⟩ = some .ja ∧
+    bestaetigungsfristOffen true ⟨2024, 8, 1⟩ ⟨2024, 10, 1⟩ = some .offen ∧
+    bestaetigungsfristOffen true ⟨2024, 8, 1⟩ ⟨2024, 10, 2⟩ = some .nein ∧
+    neueNachweise ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = some false ∧
+    einzustellen false ⟨2025, 11, 1⟩ none ⟨2025, 11, 1⟩ = some .nein ∧
+    einzustellen false ⟨2025, 11, 1⟩ (some ⟨2025, 11, 1⟩) ⟨2027, 1, 1⟩ = some .nein := by decide +kernel
+
+example : lehrgangsDauerZulaessig ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ = some true := by decide +kernel
+
 /-! ## § 44 Abs 11 und 12, § 52 Abs 2 und 3: vorläufige Assistenztätigkeit -/
 
 /-- Die Assistenzberufe nach dem MABG, die während fehlender Ausgleichsmaßnahmen ausgeübt werden dürfen. -/
@@ -368,5 +380,7 @@ example : bewilligungsDauerZulaessig ⟨2026, 3, 2⟩ ⟨2028, 3, 1⟩ = some tr
     bewilligungsDauerZulaessig ⟨2026, 3, 2⟩ ⟨2028, 3, 2⟩ = some false ∧
     bewilligungsDauerZulaessig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none := by
   decide +kernel
+
+example : bewilligungsDauerZulaessig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = some true := by decide +kernel
 
 end AustrianLawLean.MTDG.Anerkennung

@@ -181,6 +181,13 @@ theorem dienstleistung_beispiel_fristen :
     darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ (.unterschied ⟨2026, 3, 1⟩) = none ∧
     darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2026, 3, 10⟩ (.unterschied ⟨2026, 3, 16⟩) = none := by decide +kernel
 
+/-- Grenzen der Entscheidung mit Unterschied: am Tag der Meldung, am Tag der Zustellung, Zustellung im zweiten und nach dem
+zweiten Monat. -/
+example : darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2026, 3, 10⟩ (.unterschied ⟨2026, 3, 2⟩) = some .nein ∧
+    darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ (.unterschied ⟨2026, 3, 16⟩) = some .nein ∧
+    darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2026, 4, 25⟩ (.unterschied ⟨2026, 4, 20⟩) = some .nein ∧
+    darfAufgenommenWerden ⟨2026, 3, 2⟩ ⟨2026, 5, 15⟩ (.unterschied ⟨2026, 5, 10⟩) = some .offen := by decide +kernel
+
 /-- § 50 Abs 6 Satz 1: Die Monatsfrist für die Eignungsprüfung läuft ab Zustellung der Entscheidung; `ja`: sie ist noch nicht abgelaufen.
 `none` vor dem 1. September 2024 und vor der Zustellung. -/
 def pruefungsfristOffen (zustellung tag : Datum) : Option Wertung :=
@@ -197,5 +204,8 @@ example : pruefungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some .ja ∧ p
     zuUntersagen .ja .ja .nein = .ja ∧ zuUntersagen .ja .nein .nein = .nein ∧ zuUntersagen .ja .ja .ja = .nein ∧
     zuUntersagen .ja .offen .nein = .offen ∧ zuUntersagen .ja .ja .offen = .offen ∧
     pruefungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none := by decide +kernel
+
+example : pruefungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = some .ja ∧ pruefungsfristOffen ⟨2024, 9, 1⟩ ⟨2024, 9, 1⟩ = some .ja ∧
+    pruefungsfristOffen ⟨2024, 8, 31⟩ ⟨2024, 9, 2⟩ = none := by decide +kernel
 
 end AustrianLawLean.MTDG.Dienstleistung
