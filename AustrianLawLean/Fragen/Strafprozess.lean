@@ -2,6 +2,8 @@ import AustrianLawLean.StPO.Diversion
 import AustrianLawLean.StPO.Haft
 import AustrianLawLean.StPO.Rechte
 import AustrianLawLean.StPO.Beendigung
+import AustrianLawLean.StGB.AntragsdelikteFamilie
+import AustrianLawLean.StPO.RollenAussageverweigerung
 
 /-!
 # Fragen: Strafprozess für Beschuldigte und Opfer
@@ -108,5 +110,22 @@ theorem frage_berufung_anmelden :
     anmeldungRechtzeitig (argKalender .offen) .landesgerichtEinzelrichter .nichtigkeitsbeschwerde true
       (tagNr 2026 12 1) (tagNr 2026 12 1) (tagNr 2026 12 4) = none := by
   decide +kernel
+
+open StGB.AntragsdelikteFamilie in
+/-- **Frage:** Ihr Bruder hat Ihnen Geld gestohlen. Verfolgt ihn die Polizei von sich aus?
+    **Antwort:** Nein, bei einem gewöhnlichen Diebstahl unter Geschwistern nur, wenn Sie es verlangen. Die Strafe ist dann auch viel milder als bei einem Fremden. Für schwere Fälle wie einen Diebstahl mit Waffe oder einen Raub gilt das nicht. Es gilt auch nicht, wenn Ihr Bruder für Sie als Vormund oder Kurator bestellt ist. -/
+theorem frage_bruder_stiehlt :
+    verfolgung166 (.diebstahl false) nahLage .nein = .nein ∧
+    verfolgung166 .andere nahLage .nein = .offen ∧
+    beguenstigt166 ⟨.naherAngehoeriger, none, true⟩ = false ∧
+    strafdrohung166 ⟨2026, 12, 25⟩ (.diebstahl false) nahLage (some 6) = some ⟨3, 180⟩ := by
+  decide
+
+open StPO.RollenAussageverweigerung in
+/-- **Frage:** Müssen Sie als Zeuge gegen sich selbst aussagen?
+    **Antwort:** Nein, soweit Sie sich damit der Gefahr aussetzen würden, strafrechtlich verfolgt zu werden. Dasselbe gilt, wenn Sie einen nahen Angehörigen belasten würden. Läuft gegen Sie schon ein Strafverfahren, gilt das auch, wenn Sie sich über Ihre bisherige Aussage hinaus belasten würden. Für die übrigen Fragen bleibt die Pflicht zur Aussage bestehen. -/
+theorem frage_zeuge_gegen_sich :
+    aussagerecht157 .selbstbelastung .ja .nein .nein .nein = .besteht ∧ aussagerecht157 .selbstbelastung .nein .nein .nein .nein = .nichtGeregelt := by
+  decide
 
 end AustrianLawLean.Fragen.Strafprozess

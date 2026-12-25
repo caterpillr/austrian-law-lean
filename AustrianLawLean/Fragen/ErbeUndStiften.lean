@@ -2,6 +2,7 @@ import AustrianLawLean.ErbStG.Altrecht
 import AustrianLawLean.StiftEG.Fassungen
 import AustrianLawLean.GGG.ErwerbVonTodesWegen
 import AustrianLawLean.EStG.GeerbteWohnung
+import AustrianLawLean.GGG.ExekutionVerlassenschaft
 
 /-!
 # Fragen: Erben und Stiften nach altem Recht, Steuern rund ums Erbe
@@ -80,6 +81,14 @@ theorem frage_besitzzeit_alt :
     beurteile .nurErbe { veraeusserung := ⟨2012, 3, 31⟩, erblasserBesitzMonate := 240,
                          erbeDurchgehendSeitErbfall := true, erbeMonateSeitErbfall := 12,
                          erbeLaengsterIn10Jahren := 12, aufgegeben := true } = .befreit .altesRecht := by
+  decide
+
+open GGG.ExekutionVerlassenschaft in
+/-- **Frage:** Senken Pflichtteile und Vermächtnisse die Gerichtsgebühr für die Verlassenschaft?
+    **Antwort:** Nein. Gerechnet wird mit dem reinen Wert des Vermögens am Todestag, und davon werden Pflichtteile, Vermächtnisse und die Kosten der Abhandlung nicht abgezogen. Wer die Gebühr zahlt, kann von den anderen den Teil verlangen, der auf ihr Vermögen entfällt. Das geht nicht, wenn Ihnen der Verstorbene die Gebühr auferlegt hat. -/
+theorem frage_gebuehr_pflichtteil :
+    reinerWert ⟨10000000, 1000000, 2000000, 3000000, 0, 0⟩ = reinerWert ⟨10000000, 1000000, 0, 0, 0, 0⟩ ∧
+    ersatzforderung 90000 1 3 false = 30000 ∧ ersatzforderung 90000 1 3 true = 0 := by
   decide
 
 end AustrianLawLean.Fragen.ErbeUndStiften

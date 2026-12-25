@@ -5,6 +5,7 @@ import AustrianLawLean.NO.EinleitungUndKundmachung
 import AustrianLawLean.NO.Substitutenbestellung
 import AustrianLawLean.NO.SubstitutWirkung
 import AustrianLawLean.NO.Kanzlei
+import AustrianLawLean.NO.Verschwiegenheit37
 
 /-!
 # Fragen: Notar oder nicht? Suspendierte Notare
@@ -48,6 +49,14 @@ theorem frage_notar_suspendiert :
     ereignis32 .suspension = some .rechtskraftDerEntscheidung ∧
     folge32 (fortsetzen32 ⟨2026, 12, 24⟩ (some ⟨2026, 12, 1⟩)) true = ⟨.besteht, .besteht⟩ ∧
     folge32 (fortsetzen32 ⟨2026, 12, 24⟩ none) true = ⟨.nichtGeregelt, .nichtGeregelt⟩ := by
+  decide
+
+open NO.Verschwiegenheit37 in
+/-- **Frage:** Darf Ihr Notar weitererzählen, was Sie bei ihm vereinbart haben?
+    **Antwort:** Nein, er muss über Ihre Verhandlungen schweigen, soweit ihn nicht das Gesetz zu Mitteilungen verpflichtet. Auch seine Mitarbeiter muss er zur Geheimhaltung verpflichten. Bei einem Verdacht auf Geldwäscherei oder Terrorismusfinanzierung gelten eigene Meldepflichten. -/
+theorem frage_notar_schweigt :
+    verschwiegenheit37 ⟨2026, 12, 25⟩ true false = some .besteht ∧
+    auskunftspflicht ⟨2026, 12, 25⟩ true true .ja false .nein = some .ja := by
   decide
 
 end AustrianLawLean.Fragen.NotarAmt
