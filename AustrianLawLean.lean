@@ -1722,6 +1722,7 @@ import AustrianLawLean.Fragen.Freiberufler
 import AustrianLawLean.Fragen.FreieBerufeZugang
 import AustrianLawLean.Fragen.Freiheit
 import AustrianLawLean.Fragen.Freiwilligendienst
+import AustrianLawLean.Fragen.Freiwilligenorganisation
 import AustrianLawLean.Fragen.Fremdenpolizei
 import AustrianLawLean.Fragen.FsvgBeitragAllaussagen
 import AustrianLawLean.Fragen.FuehrerscheinKlassen
@@ -2069,6 +2070,11 @@ import AustrianLawLean.Fragen.Zivildienst
 import AustrianLawLean.Fragen.Zivilprozess
 import AustrianLawLean.Fragen.Zulassung
 import AustrianLawLean.FreiwG.Dienste
+import AustrianLawLean.FreiwG.Fahrtkosten
+import AustrianLawLean.FreiwG.Fonds
+import AustrianLawLean.FreiwG.Geltung
+import AustrianLawLean.FreiwG.Organisation
+import AustrianLawLean.FreiwG.Rat
 import AustrianLawLean.FreiwG.Sozialjahr
 import AustrianLawLean.FreiwG.Traeger
 import AustrianLawLean.FSchStG.Steuer
