@@ -25,10 +25,11 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 26 bis 35 (Justiz, VwGH, VfGH). 6
 * **OGH RS0134480** (6 Ob 246/22b): Der Vertrag kann Stimmen verschieden gewichten, aber keine Gruppe vom Stimmrecht ausschließen, auch nicht bis auf wenige Fragen (`stimmklauselZulaessig`).
 * **OGH RS0059635 und RS0120081:** Ein einzelnes Mitglied kann von der Genossenschaft keine Rechnungslegung verlangen. Wer ausgeschieden ist, bekommt die Auskünfte, die er für seine Geldansprüche braucht.
 * **OGH RS0059729 und RS0059629:** Ausschließen kann ein Mitglied das Organ, das der Vertrag nennt. Die Generalversammlung kann es auch, wenn der Vertrag den Vorstand nennt (`ausschlussDurch`).
-* **OGH RS0059673, RS0059653, RS0045593 und RS0059669:** Ein Grund muss beim Beschluss schon vorliegen und wird streng geprüft. Angehört werden muss das Mitglied nur, wenn der Vertrag es vorsieht (`ausschlussWirksam`).
-* **OGH RS0045598, RS0045811 und RS0059613:** Das Gericht prüft den Ausschluss voll. Vorher muss man in der Regel den Weg gehen, den der Vertrag vorsieht.
+* **OGH RS0059472** (6 Ob 20/79): Mitglieder des Vorstands und des Aufsichtsrats kann nur die Generalversammlung ausschließen, die sie abberufen darf.
+* **OGH RS0059673, RS0059653, RS0045593 und RS0059669:** Ein Grund muss beim Beschluss schon vorliegen und wird streng geprüft. Ohne Regel im Vertrag muss das Mitglied vorher nicht angehört werden. Sieht der Vertrag die Anhörung vor, ist der Ausschluss ohne sie unwirksam (8 Ob 539/86, Beisatz T1 zu RS0059653; `ausschlussWirksam`).
+* **OGH RS0045598, RS0045811 und RS0059613:** Das Gericht prüft den Ausschluss voll. Vorher muss man in der Regel den Weg gehen, den der Vertrag vorsieht. Ob ein Ausnahmefall vorliegt, ist eine Wertung (`gerichtPrueft`).
 * **OGH RS0059413:** Ohne Regel im Vertrag findet die Versammlung am Sitz der Genossenschaft statt.
-* **OGH RS0059648:** Ob der Vorstand von sich aus oder auf Verlangen der Mitglieder einberuft, ist für die Rechte in der Versammlung egal.
+* **OGH RS0059648:** Ob der Vorstand von sich aus oder auf Verlangen der Mitglieder einberuft, ist für die Rechte in der Versammlung egal. Das gilt, sofern die Tagesordnung dem Zweck entspricht, den die Minderheit genannt hat, und richtig bekannt gemacht wurde.
 * **OGH RS0059746 und RS0045597:** Soll der Geschäftsanteil steigen, muss der neue Betrag in der Einladung stehen.
 * **OGH RS0059738 und RS0059741:** Eine falsch einberufene Versammlung kann keine wirksamen Beschlüsse fassen. Eine Heilung kommt nur in Betracht, wenn alle Mitglieder teilnehmen.
 * **OGH RS0059748:** Eine Absage wirkt auch, wenn nicht alle rechtzeitig davon erfahren.
@@ -41,19 +42,39 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 26 bis 35 (Justiz, VwGH, VfGH). 6
 
 * **Ein Zehntel genügt, und nach einer halben Stunde oft noch weniger** (`geng_beschlussfaehig`): Steht es in der Einladung und schließt der Vertrag es nicht aus, kann dann jede Zahl von Mitgliedern entscheiden, sogar über eine höhere Haftung.
 * **Seit 2025 ist eine höhere Haftung schwerer zu beschließen** (`geng_mehrheiten`): Vorher galt das Drittel, das anwesend sein muss, nur beim Senken von Haftung oder Anteilen. Jetzt gilt es auch beim Erhöhen.
-* **Gegen eine höhere Haftung muss man rasch handeln** (`geng_erhoehung_entgehen`): Wer in der Versammlung war, muss dagegen stimmen, noch dort zu Protokoll widersprechen und binnen 14 Tagen kündigen. Wer fehlte, muss nur kündigen.
+* **Gegen eine höhere Haftung muss man rasch handeln** (`geng_erhoehung_entgehen`): Wer in der Versammlung war, muss dagegen stimmen, noch dort zu Protokoll widersprechen, binnen 14 Tagen kündigen und dann auch ausscheiden. Wer fehlte und nicht vertreten war, muss nur kündigen und ausscheiden.
 
 ## Spannungen
 
-* **Falsch einberufene Versammlung:** RS0059738 (1955) hält die Beschlüsse für unwirksam. Seit 1989 wendet der OGH das Aktiengesetz an (RS0059814); danach muss man manche Fehler binnen einem Monat anfechten. Das Modell sagt nur, ob ein Beschluss gefasst werden kann, und nicht, was ohne Klage gilt.
-* **Ausschluss durch die Generalversammlung:** Nach RS0059629 (1927) kann sie ausschließen, auch wenn der Vertrag den Vorstand nennt. Nach RS0059653 bindet die Genossenschaft das Verfahren im Vertrag. Das Modell folgt dem älteren Rechtssatz, weil er genau diesen Fall betrifft.
+### Falsch einberufene Versammlung
+**Art:** Gerichte
+
+**Rechtsprechung:** RS0059738 (1955) hält die Beschlüsse einer falsch einberufenen Versammlung für unwirksam. Seit 1989 wendet der OGH das Aktiengesetz sinngemäß an (RS0059814). Danach muss man manche Fehler binnen einem Monat anfechten.
+
+**Modell:** `kannGeschehen` sagt nur, ob ein Beschluss gefasst werden kann, und nicht, was ohne Klage gilt.
+
+### Ausschluss durch die Generalversammlung, obwohl der Vertrag den Vorstand nennt
+**Art:** Gerichte
+
+**Rechtsprechung:** Nach RS0059629 (3 Ob 1128/27) kann die Generalversammlung ausschließen, auch wenn der Vertrag den Vorstand nennt. 1986 sagte der OGH allgemeiner: »Enthält die Satzung Ausschließungsgründe und Verfahrensbestimmungen über den Ausschluß, dann ist die Genossenschaft daran gebunden.« (8 Ob 539/86, Beisatz T1 zu RS0059653)
+
+**Modell:** `ausschlussDurch` folgt dem älteren Rechtssatz, weil er genau diesen Fall betrifft. In der Entscheidung von 1986 ging es um die Anhörung.
+
+### Weniger als ein Zehntel laut Vertrag
+**Art:** Höchstgericht
+
+**Wortlaut:** § 31 GenG verlangt den zehnten Teil der Mitglieder nur, „insoferne der Genossenschaftsvertrag nichts Anderes bestimmt“ (`NOR12019892`). Danach könnte der Vertrag auch weniger verlangen.
+
+**Rechtsprechung:** Nach OGH RS0059757 (2 Ob 652/35, 3 Ob 572/54) ist das unzulässig, abgesehen vom Fall des § 32.
+
+**Modell:** `genugAnwesend` folgt der Rechtsprechung. Eine Zahl im Vertrag zählt nur, wenn sie mehr verlangt.
 
 ## Auslegung
 
 * **§ 26:** Was der Bevollmächtigte darf, wird hier nur im Verhältnis zur Genossenschaft gerechnet. Der gute Glaube Dritter (§ 54 Abs 3 UGB) fehlt.
 * **§ 29 Abs 2:** Ein Zehntel wird nicht gerundet: Von 95 Mitgliedern braucht es zehn.
 * **§ 30 Abs 2 mit § 32:** Nach dem Warten kann nur über Angekündigtes entschieden werden.
-* **§ 31:** Die Rechtsprechung sagt nur, dass der Vertrag das Zehntel nicht senken darf. Mehr verlangen darf er.
+* **§ 31:** Der Vertrag darf mehr als ein Zehntel verlangen. Das folgt aus dem Wortlaut; RS0059757 verbietet nur, weniger zu verlangen.
 * **§ 32:** Wer genau eine halbe Stunde gewartet hat, hat lange genug gewartet.
 * **§ 33 Abs 2, Erhöhung vor 2025:** Eine höhere Haftung oder höhere Anteile stehen im Vertrag. Der Beschluss war daher eine Vertragsänderung.
 * **§ 33 Abs 3 vor 2025:** Das Drittel war nur „bei dem erstmaligen Zusammentritte“ nötig (`NOR12019894`), und es galt auch, wenn die Haftungsart wechselte. Gerechnet ist nur die erste Versammlung und nur die Herabsetzung. Für eine neu einberufene zweite sagte der Text nichts Ausdrückliches.
@@ -74,7 +95,7 @@ Funktionen ohne Datum (`vollmachtDeckt`, `kannEinberufen`, `eingabeWirkt`, `kann
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 26 bis 35 und 94d GenG, OGH RS0059587, RS0059602, RS0134480, RS0059629, RS0059729, RS0059673, RS0059653, RS0045598, RS0059413, RS0059746, RS0059738, RS0059741, RS0059757, RS0059759, RS0059306, RS0059791, RS0059814 (Vollmacht, Stimmrecht, Abgeordnete, Einberufung, Ankündigung, Beschlussfähigkeit, Mehrheiten, Ausschluss, Herabsetzung mit Gläubigeraufruf, Protokollbuch) | `geng_stimmrecht`, `geng_abgeordnete`, `geng_jahresversammlung`, `geng_minderheit`, `geng_tagesordnung`, `geng_beschlussfaehig`, `geng_mehrheiten`, `geng_erhoehung_entgehen`, `geng_ausschluss`, `geng_herabsetzung`
+-- Modultabelle: §§ 26 bis 35 und 94d GenG, OGH RS0059587, RS0059602, RS0134480, RS0059629, RS0059729, RS0059472, RS0059673, RS0059653, RS0045598, RS0059413, RS0059746, RS0059738, RS0059741, RS0059757, RS0059759, RS0059306, RS0059791, RS0059814 (Vollmacht, Stimmrecht, Abgeordnete, Einberufung, Ankündigung, Beschlussfähigkeit, Mehrheiten, Ausschluss, Herabsetzung mit Gläubigeraufruf, Protokollbuch) | `geng_stimmrecht`, `geng_abgeordnete`, `geng_jahresversammlung`, `geng_minderheit`, `geng_tagesordnung`, `geng_beschlussfaehig`, `geng_mehrheiten`, `geng_erhoehung_entgehen`, `geng_ausschluss`, `geng_herabsetzung`
 
 namespace AustrianLawLean.GenG.Generalversammlung
 
@@ -387,15 +408,17 @@ inductive Ausschliessende where
   | vorstandUndAufsichtsrat
   deriving DecidableEq, Repr
 
-/-- **OGH RS0059729 und RS0059629:** Kann dieses Organ ausschließen, wenn der Vertrag jenes nennt? -/
-def ausschlussDurch (nachVertrag durch : Ausschliessende) : Ausgang := if durch = nachVertrag || durch = .generalversammlung then .besteht else .ausgeschlossen
+/-- **OGH RS0059729, RS0059629 und RS0059472:** Kann dieses Organ ausschließen, wenn der Vertrag jenes nennt? `organmitglied`: Das Mitglied gehört dem Vorstand oder dem Aufsichtsrat an. Dann kann es nur die Generalversammlung. -/
+def ausschlussDurch (organmitglied : Bool) (nachVertrag durch : Ausschliessende) : Ausgang :=
+  if durch = .generalversammlung || (!organmitglied && durch = nachVertrag) then .besteht else .ausgeschlossen
 
 /-- **OGH RS0059673, RS0059653 und RS0059669:** Ist der Ausschluss wirksam? `grund`: Beim Beschluss lag ein Grund vor, den der Vertrag nennt. `gehoerImVertrag`: Der Vertrag sieht vor, dass das Mitglied angehört wird. -/
 def ausschlussWirksam (zustaendig : Ausgang) (grund : Wertung) (gehoerImVertrag angehoert : Bool) : Ausgang :=
   if zustaendig = .ausgeschlossen || (gehoerImVertrag && !angehoert) then .ausgeschlossen else erlaubtWenn (und (if zustaendig = .besteht then .ja else .offen) grund)
 
-/-- **OGH RS0045598 und RS0045811:** Prüft das Gericht den Ausschluss schon? In der Regel erst, wenn der Weg zu Ende ist, den der Vertrag in der Genossenschaft vorsieht, etwa eine Berufung an die Generalversammlung. -/
-def gerichtPrueft (internerWegVorgesehen internerWegBeendet : Bool) : Ausgang := if internerWegVorgesehen && !internerWegBeendet then .ausgeschlossen else .besteht
+/-- **OGH RS0045598 und RS0045811:** Prüft das Gericht den Ausschluss schon? In der Regel erst, wenn der Weg zu Ende ist, den der Vertrag in der Genossenschaft vorsieht, etwa eine Berufung an die Generalversammlung. `ausnahmefall`: Von dieser Regel ist hier abzugehen. Die Rechtssätze sagen nicht, wann. -/
+def gerichtPrueft (internerWegVorgesehen internerWegBeendet : Bool) (ausnahmefall : Wertung) : Ausgang :=
+  if internerWegVorgesehen && !internerWegBeendet then erlaubtWenn ausnahmefall else .besteht
 
 /-! ## Herabsetzung von Haftung oder Anteilen (§ 33a) -/
 
@@ -577,12 +600,13 @@ theorem geng_beschluss_wirkung :
     anfechtungRechtzeitig (kt 2026 3 2) (kt 2026 4 2) = some .ja ∧ anfechtungRechtzeitig (kt 2026 3 2) (kt 2026 4 8) = some .nein ∧ anfechtungRechtzeitig (kt 2026 3 2) (kt 2026 3 1) = none ∧ anfechtungRechtzeitig (kt 2026 3 3) (kt 2026 4 7) = some .offen := by
   decide +kernel
 
-/-- **Ausschluss:** Nennt der Vertrag die Generalversammlung, kann der Vorstand nicht ausschließen. Es braucht einen Grund aus dem Vertrag. Vor der Klage muss man in der Regel erst die Berufung in der Genossenschaft nützen. -/
+/-- **Ausschluss:** Nennt der Vertrag die Generalversammlung, kann der Vorstand nicht ausschließen. Wer selbst im Vorstand oder Aufsichtsrat sitzt, kann nur von der Generalversammlung ausgeschlossen werden. Es braucht einen Grund. Vor der Klage muss man in der Regel erst die Berufung in der Genossenschaft nützen. -/
 theorem geng_ausschluss :
-    ausschlussDurch .generalversammlung .vorstandUndAufsichtsrat = .ausgeschlossen ∧ ausschlussDurch .vorstand .generalversammlung = .besteht ∧ ausschlussDurch .vorstand .vorstand = .besteht ∧
+    ausschlussDurch false .generalversammlung .vorstandUndAufsichtsrat = .ausgeschlossen ∧ ausschlussDurch false .vorstand .generalversammlung = .besteht ∧ ausschlussDurch false .vorstand .vorstand = .besteht ∧
+    ausschlussDurch true .vorstand .vorstand = .ausgeschlossen ∧ ausschlussDurch true .vorstand .generalversammlung = .besteht ∧
     ausschlussWirksam .besteht .ja false false = .besteht ∧ ausschlussWirksam .besteht .nein false false = .ausgeschlossen ∧ ausschlussWirksam .besteht .ja true false = .ausgeschlossen ∧ ausschlussWirksam .besteht .ja true true = .besteht ∧
     ausschlussWirksam .ausgeschlossen .ja false false = .ausgeschlossen ∧ ausschlussWirksam .offen .ja false false = .offen ∧ ausschlussWirksam .besteht .offen false false = .offen ∧
-    gerichtPrueft true false = .ausgeschlossen ∧ gerichtPrueft true true = .besteht ∧ gerichtPrueft false false = .besteht := by
+    gerichtPrueft true false .nein = .ausgeschlossen ∧ gerichtPrueft true false .offen = .offen ∧ gerichtPrueft true false .ja = .besteht ∧ gerichtPrueft true true .nein = .besteht ∧ gerichtPrueft false false .nein = .besteht := by
   decide
 
 /-- **§ 33a:** Nach der Veröffentlichung am 2. März 2026 haben die Gläubiger bis 2. Juni Zeit. Erst danach kann die Herabsetzung eingetragen werden, und nur, wenn alles nachgewiesen ist. -/

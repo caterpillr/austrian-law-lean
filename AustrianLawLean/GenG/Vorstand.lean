@@ -47,8 +47,23 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 15 bis 23 (Justiz, VwGH). 5 Ob 49
 
 ## Spannungen
 
-* **Beschränkung gegen Dritte:** Nach § 19 Satz 2 hat sie „keine rechtliche Wirkung“, ohne Ausnahme. Die Rechtsprechung lässt sie wirken, wenn der andere davon wusste oder es sich aufdrängen musste (6 Ob 107/25s). Das Modell folgt der Rechtsprechung (`internGrenzeWirkt`).
-* **Alleinvertretung durch Ermächtigung:** Nach § 17 Abs 2 kann der Vorstand ein Mitglied nur zu „bestimmter Geschäfte oder bestimmter Arten von Geschäften“ ermächtigen. RS0019398 geht weiter und lässt eine Vollmacht zur Alleinvertretung zu; für die Prokura verneint der OGH das. Das Modell antwortet bei einer allgemeinen Vollmacht mit `offen`.
+### Beschränkung der Vertretung gegenüber Dritten
+**Art:** Einschränkung
+
+**Wortlaut:** Nach § 19 Satz 2 GenG hat eine Beschränkung gegen Dritte „keine rechtliche Wirkung“, ohne Ausnahme.
+
+**Rechtsprechung:** Sie wirkt, wenn der andere davon wusste oder es sich aufdrängen musste (OGH 6 Ob 107/25s).
+
+**Modell:** `internGrenzeWirkt` folgt der Rechtsprechung.
+
+### Alleinvertretung durch Ermächtigung
+**Art:** Höchstgericht
+
+**Wortlaut:** Nach § 17 Abs 2 GenG kann der Vorstand ein Mitglied nur zu „bestimmter Geschäfte oder bestimmter Arten von Geschäften“ ermächtigen.
+
+**Rechtsprechung:** OGH RS0019398 geht weiter und lässt eine Vollmacht zur Alleinvertretung zu. Für die Prokura verneint der OGH das.
+
+**Modell:** Bei einer allgemeinen Vollmacht ist das Ergebnis `offen`.
 
 ## Auslegung
 

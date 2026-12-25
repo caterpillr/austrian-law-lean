@@ -47,7 +47,81 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/VbgBZG/Bienenstand.lean"
+        "AustrianLawLean/VbgBZG/Bienenstand.lean",
+        "AustrianLawLean/VbgBZG/Zucht.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg BZG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000562",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LVB40035287",
+      "hash": "sha256:ccbca1aa4cb53087144078223d9473970199be108c4ea5b953fb5ce800219546",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgBZG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg BZG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000562",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LVB40035288",
+      "hash": "sha256:fbbed8e8545c72435580f6d58a4f3d6d2e1fb42c5a25c2824a877b13f30067f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgBZG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg BZG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000562",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40007288",
+      "hash": "sha256:3e4375cb5bf0a1244b00dd4363e8db91ef6eb8db035e5cf934e4c9c922487a11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgBZG/Zucht.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg BZG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000562",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40035284",
+      "hash": "sha256:126a0ada16814079aad5e9d17489b47181374ed40fae513061a78464d308b175",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgBZG/Zucht.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg BZG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000562",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40035285",
+      "hash": "sha256:eb2821ab70a61d56a8df3fdd066e958276888ab5cad4c8c1896082187f88ffae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgBZG/Zucht.lean"
+      ],
+      "historisch": [
+        "LVB40007292"
       ]
     }
   ]

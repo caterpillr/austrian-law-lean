@@ -33,7 +33,14 @@ Abfrage am 25. Dezember 2026 nach Norm zu § 22 (Justiz, VwGH): kein Rechtssatz,
 
 ## Spannungen
 
-* **Sonderbericht:** Nach § 22 Abs 3 Satz 4 ist nur der Jahresbericht „schriftlich zu erstatten“. Die Erläuterungen sagen das auch vom Sonderbericht. Das Modell antwortet beim Sonderbericht mit `offen` (`schriftlich`).
+### Muss der Sonderbericht schriftlich sein?
+**Art:** Materialien
+
+**Wortlaut:** Nach § 22 Abs 3 Satz 4 GenG ist nur der Jahresbericht „schriftlich zu erstatten“.
+
+**Materialien:** Die Erläuterungen sagen das auch vom Sonderbericht.
+
+**Modell:** `schriftlich` antwortet beim Sonderbericht mit `offen`.
 
 ## Auslegung
 

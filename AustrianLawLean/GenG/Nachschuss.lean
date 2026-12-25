@@ -2,10 +2,10 @@ import AustrianLawLean.GenG.Aufloesung
 import AustrianLawLean.ABGB.VerjaehrungKlage
 
 /-!
-# Nachschüsse, Austritt und Übertragung des Anteils (§§ 2, 76 bis 80, 82 bis 84 GenG)
+# Nachschüsse, Austritt und Übertragung des Anteils (§§ 2, 76 bis 80, 83 und 84 GenG)
 
 Fassung: RIS, Genossenschaftsgesetz (Gesetzesnummer `10001680`), geltende Fassung am 25. Dezember 2026, CC BY 4.0. § 2 (`NOR40263645`), § 76 (`NOR40263651`), § 77 (`NOR12019939`), § 78 (`NOR40263652`), § 80 (`NOR12019942`),
-§ 82 (`NOR12019944`), § 83 (`NOR12019945`), § 84 (`NOR12019946`), § 94b (`NOR40014548`), § 94n (`NOR40263656`), Art. 3 § 2 (`NOR12160138`), Art. 3 § 3 (`NOR12160139`), Art. 11 § 1 (`NOR40098054`).
+§ 83 (`NOR12019945`), § 84 (`NOR12019946`), § 94b (`NOR40014548`), § 94n (`NOR40263656`), Art. 3 § 2 (`NOR12160138`), Art. 3 § 3 (`NOR12160139`), Art. 11 § 1 (`NOR40098054`).
 
 * **Den Gläubigern** der Genossenschaft haften die Mitglieder nicht. Nur im Konkurs oder in der Liquidation müssen sie der Genossenschaft Geld geben: zuerst die Einlage, die sie noch schulden, dann einen Nachschuss.
 * **Der Nachschuss** ist höchstens so hoch wie die Geschäftsanteile, wenn der Vertrag nichts anderes sagt. Seit 2025 kann der Vertrag ihn auch senken oder ganz ausschließen.
@@ -34,7 +34,14 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 2 und 53 bis 84 (Justiz, VwGH, Vf
 
 ## Spannungen
 
-* **Haftung unter dem gesetzlichen Maß.** Wortlaut des § 76 seit 2025: „Im Genossenschaftsvertrag kann ein höherer Haftungsbetrag festgesetzt oder die Nachschusspflicht eingeschränkt oder ausgeschlossen werden.“ Rechtsprechung: OGH RS0134481 »Eine Reduktion der Haftung unter die Grenzen des § 76 GenG durch die Satzung kommt auch für (bloß) investierende Mitglieder iSd § 5a Abs 2 Z 1 GenG nicht in Betracht«. Modell: Der Rechtssatz gilt für den alten Text, bis 31. Dezember 2024.
+### Haftung unter dem gesetzlichen Maß
+**Art:** Novelle
+
+**Wortlaut:** § 76 GenG seit 2025: „Im Genossenschaftsvertrag kann ein höherer Haftungsbetrag festgesetzt oder die Nachschusspflicht eingeschränkt oder ausgeschlossen werden.“ (`NOR40263651`)
+
+**Rechtsprechung:** OGH RS0134481: »Eine Reduktion der Haftung unter die Grenzen des § 76 GenG durch die Satzung kommt auch für (bloß) investierende Mitglieder iSd § 5a Abs 2 Z 1 GenG nicht in Betracht«.
+
+**Modell:** Der Rechtssatz betrifft den alten Text. `regelZulaessig` folgt ihm bis 31. Dezember 2024 und danach dem neuen Wortlaut.
 
 ## Auslegung
 
@@ -42,7 +49,6 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 2 und 53 bis 84 (Justiz, VwGH, Vf
 * **§ 77:** Es zählt der Tag, an dem die Kündigung bei der Genossenschaft ankommt. Der Vertrag kann eine längere, aber keine kürzere Frist vorsehen. Das nächste Geschäftsjahr dauert zwölf Monate.
 * **§ 78 Abs 1:** Die Verjährung richtet sich nach dem Tag der Klage. Freie Tage und die 40 Tage im Frühjahr 2020 rechnet `ABGB.VerjaehrungKlage`.
 * **§ 78 Abs 2:** Die Grenze gilt hier für das einzelne Mitglied. Ob sie auch für alle Ausgeschiedenen zusammen gilt, sagt der Text nicht.
-* **§ 82:** Ob nur haftet, wer schuldhaft zu früh auszahlt, sagt der Text nicht. Ohne Verschulden ist das Ergebnis `offen`. Den Aufsichtsrat nennt § 82 nicht.
 * **§ 84 Abs 1:** Verloren ist, was vom Vermögen nach Abzug der Schulden auf die Einzahlungen fehlt. Reserven fangen Verluste also zuerst auf.
 
 ## Zeitlicher Bereich
@@ -63,7 +69,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 2 und 53 bis 84 (Justiz, VwGH, Vf
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 76 bis 80, 82 bis 84 und 94n GenG, OGH RS0134481, RS0121867, RS0059911, RS0059301 (keine Haftung gegenüber Gläubigern, offene Einlage und Nachschuss in Konkurs und Liquidation, Ausschluss der Nachschusspflicht seit 2025, Kündigung zum Ende des Geschäftsjahrs, drei Jahre Nachhaftung, Ersatz verfrühter Auszahlungen, Übertragung des Anteils, Verlust der halben Einzahlungen) | `geng_haftungsarten`, `geng_nachschuss_regeln`, `geng_nachschuss_zahlung`, `geng_nachschuss_wie_bisher`, `geng_nachschuss_hoechstens`, `geng_austritt`, `geng_nachhaftung`, `geng_nachhaftung_eintrag`, `geng_verfruehte_zahlung`, `geng_uebertragung`, `geng_halber_verlust`
+-- Modultabelle: §§ 2, 76 bis 80, 83, 84 und 94n GenG, OGH RS0134481, RS0121867, RS0059911, RS0059301 (keine Haftung gegenüber Gläubigern, offene Einlage und Nachschuss in Konkurs und Liquidation, Ausschluss der Nachschusspflicht seit 2025, Kündigung zum Ende des Geschäftsjahrs, drei Jahre Nachhaftung, Ersatz verfrühter Auszahlungen, Übertragung des Anteils, Verlust der halben Einzahlungen) | `geng_haftungsarten`, `geng_nachschuss_regeln`, `geng_nachschuss_zahlung`, `geng_nachschuss_wie_bisher`, `geng_nachschuss_hoechstens`, `geng_austritt`, `geng_nachhaftung`, `geng_nachhaftung_eintrag`, `geng_verfruehte_zahlung`, `geng_uebertragung`, `geng_halber_verlust`
 
 namespace AustrianLawLean.GenG.Nachschuss
 
@@ -78,6 +84,7 @@ open AustrianLawLean.PSG.Aenderung (erlaubtWenn)
 open AustrianLawLean.GenG.Rechnungswesen (seit)
 open AustrianLawLean.GenG.Genossenschaft (Regel nachschussHoechstbetrag hoechstbetrag zahlungspflicht)
 open AustrianLawLean.GenG.Errichtung (kuendigungRechtzeitig auszahlungErlaubt)
+open AustrianLawLean.GenG.Aufloesung (ersetzt)
 
 /-! ## Arten der Haftung (§ 2) -/
 
@@ -183,22 +190,6 @@ def nachschussNachAusscheiden (anteile anteilsbetrag schuldenLautBilanz : Nat) (
     * @key p80/t1 -/
 def einzelnerAnteilAuszahlbar (ende tag : KalenderTag) : Option Ausgang := auszahlungErlaubt ende tag
 
-/-! ## Zu früh ausgezahlt (§ 82) -/
-
-/-- Wer ausgezahlt hat. -/
-inductive Zahler where
-  | vorstandsmitglied
-  | liquidator
-  | andere
-  deriving DecidableEq, Repr
-
-/-- **§ 82:** Muss diese Person das Ausgezahlte persönlich ersetzen? `auszahlung`: ob die Auszahlung nach §§ 79 bis 81 erlaubt war, etwa aus `auszahlungErlaubt` oder `Aufloesung.verteilungErlaubt`. Mehrere haften jeweils für alles.
-    * @key p82/t1 -/
-def ersetzt (wer : Zahler) (auszahlung : Option Ausgang) (verschulden : Wertung) : Option Ausgang :=
-  auszahlung.map fun a =>
-    if wer = .andere ∨ a ≠ .ausgeschlossen then .nichtGeregelt
-    else if verschulden = .ja then .besteht else .offen
-
 /-! ## Übertragung (§ 83) -/
 
 /-- Was der Vertrag über die Übertragung von Anteilen sagt. -/
@@ -294,9 +285,7 @@ theorem geng_nachhaftung_eintrag (klage : KalenderTag) (h : Bool) : verjaehrt no
 /-- **§§ 80 und 82:** Ein Anteil ist zum 31. Dezember 2026 gekündigt. Zahlt ein Vorstandsmitglied ihn 2027 schuldhaft aus, muss es das Geld ersetzen. Ab 1. Jänner 2028 gilt das nicht mehr. -/
 theorem geng_verfruehte_zahlung :
     einzelnerAnteilAuszahlbar (kt 2026 12 31) (kt 2027 12 31) = some .ausgeschlossen ∧ einzelnerAnteilAuszahlbar (kt 2026 12 31) (kt 2028 1 1) = some .nichtGeregelt ∧
-    ersetzt .vorstandsmitglied (einzelnerAnteilAuszahlbar (kt 2026 12 31) (kt 2027 12 31)) .ja = some .besteht ∧ ersetzt .vorstandsmitglied (einzelnerAnteilAuszahlbar (kt 2026 12 31) (kt 2028 1 1)) .ja = some .nichtGeregelt ∧
-    ersetzt .liquidator (Aufloesung.verteilungErlaubt (kt 2026 3 2) (kt 2027 3 2)) .ja = some .besteht ∧ ersetzt .liquidator (some .ausgeschlossen) .nein = some .offen ∧ ersetzt .liquidator (some .ausgeschlossen) .offen = some .offen ∧
-    ersetzt .andere (some .ausgeschlossen) .ja = some .nichtGeregelt ∧ ersetzt .liquidator none .ja = none := by
+    ersetzt .vorstandsmitglied (einzelnerAnteilAuszahlbar (kt 2026 12 31) (kt 2027 12 31)) .ja = some .besteht ∧ ersetzt .vorstandsmitglied (einzelnerAnteilAuszahlbar (kt 2026 12 31) (kt 2028 1 1)) .ja = some .nichtGeregelt := by
   decide +kernel
 
 /-- **§ 83:** Ohne Zustimmung des Vorstands geht es nur, wenn der Vertrag es erlaubt. Zahlt der Erwerber den Nachschuss nicht, muss das frühere Mitglied einspringen. -/
