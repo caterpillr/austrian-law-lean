@@ -51,6 +51,9 @@ Abfrage `ris.py judikatur "BArbSchlwEntschG §12a"` (Justiz) und `"BArbSchlwEnts
 * **Entsendung der Kette vor dem 1. 4. 2021:** Ob § 12b für den Ersatz gilt, dessen eigene Entsendung später begann: Das Modell
   stellt auf den eigenen Beginn ab, wie § 19 Abs 17 von Entsendungen spricht, die „begonnen haben“.
 
+* **§ 12b bei § 12a Abs 2:** § 19 Abs 17 spricht nur von Entsendungen und Überlassungen. Im Fall des Abs 2 ohne Entsendung stellt
+  `mindestens` ebenso auf den Beginn (des Arbeitsverhältnisses) nach dem 31. 3. 2021 ab.
+
 ## Nicht modelliert
 
 * § 12a Abs 1 letzter Satz (Übermittlung der Mitteilung mit der Meldung nach § 22 BUAG) und Lücken in einer Ersetzungskette.
@@ -98,13 +101,13 @@ def ueber (von : Datum) (n : Nat) (tag : Datum) : Wertung :=
 
 /-- § 12a: Gilt der Abschnitt für diesen Arbeitnehmer am Tag `tag`? `none` vor dem 1. 4. 2021. Abs 2 (gewöhnlicher Arbeitsort in
     Österreich, Arbeitgeber im Ausland) braucht keine Dauer. Abs 1 setzt eine Entsendung voraus, die die Schwelle überschreitet; an
-    Tagen innerhalb der Schwelle einer solchen Entsendung ist das Ergebnis `offen`. -/
+    Tagen innerhalb der Schwelle einer solchen Entsendung ist das Ergebnis `offen`, an Tagen vor `beginn` oder nach `ende` `nein`. -/
 def abschnittGilt (tag : Datum) (f : Fall) : Option Wertung :=
   if tag.lt ⟨2021, 4, 1⟩ then none
   else some <|
     if f.arbeitsortOesterreich then und f.betriebParagraph1 (ofBool f.sitzAusland)
     else
-      und (und f.betriebParagraph1 (ofBool f.entsandt)) <|
+      und (und f.betriebParagraph1 (ofBool (f.entsandt && f.beginn.le tag && tag.le f.ende))) <|
         match ueber f.kettenbeginn f.monate f.ende with
         | .nein => .nein
         | e => match ueber f.kettenbeginn f.monate tag with
@@ -143,6 +146,8 @@ theorem abloese_zaehlt :
 /-- § 12a Abs 2 und die übrigen Voraussetzungen, und der Geltungsbeginn. -/
 theorem abs2_und_voraussetzungen :
     abschnittGilt ⟨2021, 3, 31⟩ musterFall = none ∧
+    abschnittGilt ⟨2025, 12, 31⟩ musterFall = some .nein ∧
+    abschnittGilt ⟨2027, 3, 2⟩ musterFall = some .nein ∧
     abschnittGilt ⟨2026, 6, 1⟩ { musterFall with arbeitsortOesterreich := true } = some .ja ∧
     abschnittGilt ⟨2026, 6, 1⟩ { musterFall with arbeitsortOesterreich := true, sitzAusland := false } = some .nein ∧
     abschnittGilt ⟨2027, 2, 1⟩ { musterFall with entsandt := false } = some .nein ∧

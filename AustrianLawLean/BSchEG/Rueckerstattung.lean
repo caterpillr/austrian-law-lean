@@ -77,6 +77,8 @@ ergingen zur früheren Gliederung (§ 9 Unterlagen, § 10 Abs 3 Rückforderung);
 
 ## Nicht modelliert
 
+* Der Fall, dass die Unterlagen nicht mehr vorhanden sind (95/08/0007, Rechtssatz X04, zur früheren Gliederung), hat keine eigene
+  Eingabe in `Nachpruefung`.
 * § 5 Abs 3 Satz 2 als eigene Funktion: Dass über das Höchstausmaß hinaus Gewährtes nicht rückerstattet wird, folgt für Baustellen
   im Inland aus der Kappung der Stunden in `Hoehe.kappung`.
 * § 9 (Durchführung durch die Kasse, Weisungen, Verwaltungskosten), § 10 Abs 1 Satz 2 (Webanwendung; keine Folge genannt), § 10 Abs 2
@@ -122,6 +124,8 @@ inductive Klarstellung where
 structure Antrag where
   /-- Der Antragsteller hat die Entschädigung selbst ausgezahlt (87/09/0226, 98/11/0037). -/
   selbstAusgezahlt : Bool
+  /-- Ausfall auf einer Auslandsbaustelle (§ 4 Abs 4: §§ 8, 10 Abs 1 und 2 sind nicht anzuwenden). -/
+  auslandsbaustelle : Bool
   /-- Der Arbeitgeber hat Einsicht oder Auskünfte auf Verlangen nicht gewährt (§ 10 Abs 3). -/
   einsichtVerweigert : Bool
   /-- Die Kasse bezweifelt die Richtigkeit von Angaben. -/
@@ -146,7 +150,7 @@ inductive Ergebnis where
 def antragPruefen (zeitraumEnde : Datum) (a : Antrag) : Option Ergebnis :=
   if zeitraumEnde.lt ⟨2014, 11, 1⟩ then none
   else some <|
-    if !a.selbstAusgezahlt then .keinAntragsrecht
+    if a.auslandsbaustelle || !a.selbstAusgezahlt then .keinAntragsrecht
     else if a.einsichtVerweigert then .anspruchVerloren
     else if !a.zweifel then .keinHindernis
     else if !a.gruendeMitgeteilt then .gruendeNochMitzuteilen
@@ -159,7 +163,7 @@ def antragPruefen (zeitraumEnde : Datum) (a : Antrag) : Option Ergebnis :=
 
 /-- Muster: ausgezahlt, Einsicht gewährt, keine Zweifel. -/
 def musterAntrag : Antrag :=
-  { selbstAusgezahlt := true, einsichtVerweigert := false, zweifel := false, gruendeMitgeteilt := false,
+  { selbstAusgezahlt := true, auslandsbaustelle := false, einsichtVerweigert := false, zweifel := false, gruendeMitgeteilt := false,
     klarstellung := .ausstehend }
 
 /-- **Rechtsprechungssatz** (VwGH 87/09/0226, ECLI:AT:VWGH:1987:1987090226.X01): Ohne eigene Auszahlung gibt es kein Antragsrecht,
@@ -174,14 +178,16 @@ example : antragPruefen ⟨2026, 12, 31⟩ { musterAntrag with selbstAusgezahlt 
 /-- **Satz (§ 10 Abs 3 Satz 2):** Verweigerte Einsicht verliert den Anspruch, auch wenn die Kasse keine Zweifel hat oder die
     Klarstellung ausreicht. -/
 theorem einsicht_verweigert_verloren (z : Datum) (hz : z.lt ⟨2014, 11, 1⟩ = false) (a : Antrag)
+    (h0 : a.auslandsbaustelle = false)
     (h1 : a.selbstAusgezahlt = true) (h2 : a.einsichtVerweigert = true) : antragPruefen z a = some .anspruchVerloren := by
-  simp [antragPruefen, hz, h1, h2]
+  simp [antragPruefen, hz, h0, h1, h2]
 
 example : antragPruefen ⟨2026, 12, 31⟩ { musterAntrag with einsichtVerweigert := true } = some .anspruchVerloren :=
-  einsicht_verweigert_verloren _ (by decide) _ rfl rfl
+  einsicht_verweigert_verloren _ (by decide) _ rfl rfl rfl
 
 /-- § 10 Abs 2: Alle Ausgänge bei Zweifeln, und der Geltungsbeginn. -/
 theorem zweifel_ausgaenge :
+    antragPruefen ⟨2026, 12, 31⟩ { musterAntrag with auslandsbaustelle := true } = some .keinAntragsrecht ∧
     antragPruefen ⟨2014, 10, 31⟩ musterAntrag = none ∧
     antragPruefen ⟨2014, 11, 1⟩ musterAntrag = some .keinHindernis ∧
     antragPruefen ⟨2026, 12, 31⟩ { musterAntrag with zweifel := true } = some .gruendeNochMitzuteilen ∧

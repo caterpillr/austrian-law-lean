@@ -20,9 +20,9 @@ open AustrianLawLean.BSchEG
     Montieren von Holzelementen zurück. Annahme: keine auftragsbezogene Ergänzungsarbeit an einer hinterlüfteten Fassade. -/
 theorem frage_holz : Geltung.arbeitErfasst ⟨2026, 12, 9⟩ true false .sonstige .holzelemente = some .ja := by decide
 
-/-- **Frage:** Derselbe Betrieb errichtet eine hinterlüftete Fassade mit Natursteinplatten von genau 2 cm. Gilt die Entschädigung?
+/-- **Frage:** Derselbe Betrieb errichtet eine hinterlüftete Fassade mit Natursteinplatten von genau 2 cm Stärke und 0,5 m² Fläche. Gilt die Entschädigung?
     **Antwort:** Nein. Abs 7 verlangt bei Naturstein eine Materialstärke, die 2 cm überschreitet. -/
-theorem frage_stein_zwei_cm : Geltung.arbeitErfasst ⟨2026, 12, 9⟩ true false .sonstige (.fassadeStein 200) = some .nein := by decide
+theorem frage_stein_zwei_cm : Geltung.arbeitErfasst ⟨2026, 12, 9⟩ true false .sonstige (.fassadeStein 200 5000) = some .nein := by decide
 
 /-- **Frage:** Ein Dachdeckerbetrieb ohne Metalltechnik ergänzt im Auftrag eine bestehende hinterlüftete Fassade. Bekommen seine
     Arbeiter dafür Schlechtwetterentschädigung nach dem Gesetz?

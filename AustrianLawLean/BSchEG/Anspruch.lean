@@ -193,8 +193,8 @@ inductive Geltung where
   | erfasst
   /-- Der Betrieb steht nicht im Katalog des Abs 1; ob eine Verordnung nach Abs 4 ihn einbezieht, ist nicht modelliert. -/
   | nichtImKatalog
-  /-- Der Betrieb hat eine Gewerbeberechtigung Metalltechnik (Abs 6 Satz 1); Rückausnahmen (Abs 6 Satz 2, Abs 7) sind nicht
-      modelliert. -/
+  /-- Der Betrieb hat eine Gewerbeberechtigung Metalltechnik (Abs 6 Satz 1); die Rückausnahme des Abs 7 steht in
+      `BSchEG/Geltung.lean`, nicht hier. -/
   | metalltechnik
   deriving DecidableEq, Repr
 
@@ -206,7 +206,7 @@ def geltung (art : Betriebsart) (metalltechnikBerechtigung ueberlassungAnKatalog
   else .nichtImKatalog
 
 /-- Die Geltung als Wertung für die praktische Antwort: `erfasst` ja, `metalltechnik` und `nichtImKatalog` offen. Ein „nein“ gibt
-    es hier nicht, denn Verordnung nach Abs 4 und Rückausnahme nach Abs 6 und 7 sind nicht modelliert. -/
+    es hier nicht, denn Verordnung nach Abs 4 ist nicht modelliert, die Rückausnahme nach Abs 7 wertet diese Funktion nicht aus (`BSchEG/Geltung.lean`). -/
 def Geltung.alsWertung : Geltung → Wertung
   | .erfasst => .ja
   | _ => .offen

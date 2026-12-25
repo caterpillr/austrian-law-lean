@@ -53,7 +53,8 @@ Abfrage `ris.py judikatur "BArbSchlwEntschG" --gericht Vwgh` (62 Rechtssätze, 2
   `metallplatten_grenze`): Abs 6 Satz 1 nimmt Betriebe mit Gewerbeberechtigung Metalltechnik aus, Abs 7 holt bestimmte Montagen
   zurück: Stein oder Beton über 2 cm, Faserzement bis 0,7 cm oder bis 0,25 m², Holz, fremd hergestellte Sandwichpaneele und kleine
   Metallplatten außerhalb einer hinterlüfteten Fassade.
-* **Die Ergänzungsarbeit fällt bei jedem Betrieb heraus** (`ergaenzungsarbeit_nein`): auch bei einem Betrieb aus dem Katalog.
+* **Ohne Metalltechnik fällt die Ergänzungsarbeit immer heraus** (`ergaenzungsarbeit_nein`): auch bei einem Betrieb aus dem
+  Katalog. Bei einem Metalltechnikbetrieb mit einer Montage, die Abs 7 nennt oder offen lässt, bleibt es offen.
 
 ## Lesarten
 
@@ -72,7 +73,7 @@ Abfrage `ris.py judikatur "BArbSchlwEntschG" --gericht Vwgh` (62 Rechtssätze, 2
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 1 Abs 3, 5, 6, 7 BSchEG 1957 | `stein_grenze`, `faserzement_grenze`, `ergaenzungsarbeit_nein`, `eigenregie_gueterweg`
+-- Modultabelle: § 1 Abs 3, 5, 6, 7 BSchEG 1957 | `stein_grenze`, `faserzement_grenze`, `ergaenzungsarbeit_nein`, `holz_erfasst`
 
 namespace AustrianLawLean.BSchEG.Geltung
 
@@ -94,7 +95,7 @@ def eigenregieErfasst (tag : Datum) (art : Betriebsart) (gueterwegMitEigenenKrae
   if tag.lt ⟨2024, 11, 1⟩ then none else some (eigenregieNachKatalog art gueterwegMitEigenenKraeften)
 
 /-- **Satz (Güterwege, Abs 3 Satz 2):** Ein Güterwegebau mit eigenen land- und forstwirtschaftlichen Arbeitskräften fällt nie darunter,
-    auch wenn er seiner Art nach Straßenbau ist. -/
+    auch wenn er seiner Art nach Straßenbau ist (ausgewiesen: entfaltet nur die Definition). -/
 theorem eigenregie_gueterweg (art : Betriebsart) : eigenregieNachKatalog art true = false := rfl
 
 example : eigenregieErfasst ⟨2024, 10, 31⟩ .spengler false = none ∧
@@ -130,7 +131,7 @@ theorem ueberlassung_grenze :
     (0,25 m² = 2500). -/
 inductive Montage where
   /-- Vorgehängte hinterlüftete Fassade mit Elementen aus Naturstein, Kunststein oder Beton. -/
-  | fassadeStein (staerke : Nat)
+  | fassadeStein (staerke flaeche : Nat)
   /-- Vorgehängte hinterlüftete Fassade mit Elementen aus Faserzement. -/
   | fassadeFaserzement (staerke flaeche : Nat)
   /-- Vorgehängte hinterlüftete Fassade mit Elementen aus einem anderen Werkstoff (nicht Holz). -/
@@ -149,7 +150,7 @@ inductive Montage where
 /-- § 1 Abs 7: Holt der Absatz diese Montage eines Metalltechnikbetriebs in den Geltungsbereich zurück? `nein`: Es bleibt bei der
     Ausnahme des Abs 6 Satz 1. -/
 def abs7 : Montage → Wertung
-  | .fassadeStein s => Wertung.ofBool (decide (200 < s))
+  | .fassadeStein s f => if 200 < s then .ja else if f ≤ 2500 then .offen else .nein
   | .fassadeFaserzement s f => Wertung.ofBool (decide (s ≤ 70) || decide (f ≤ 2500))
   | .fassadeAnderes f => if f ≤ 2500 then .offen else .nein
   | .holzelemente => .ja
@@ -166,7 +167,7 @@ def arbeitErfasst (tag : Datum) (metalltechnik ergaenzungsarbeit : Bool) (art : 
   else
     let sonst : Wertung := if metalltechnik then abs7 montage else if imKatalog art then .ja else .offen
     if ergaenzungsarbeit then
-      some (if metalltechnik && abs7 montage == .ja then .offen else .nein)
+      some (if metalltechnik && abs7 montage != .nein then .offen else .nein)
     else some sonst
 
 /-- § 1 Abs 6 und 7 gelten ab 30. 7. 2026. -/
@@ -185,6 +186,7 @@ example : arbeitErfasst ⟨2026, 12, 9⟩ false true .dachdecker .sonstige = som
 
 /-- Ergänzungsarbeit eines Metalltechnikbetriebs: `nein`, wenn Abs 7 die Montage nicht nennt, sonst `offen`. -/
 theorem ergaenzungsarbeit_metalltechnik :
+    arbeitErfasst ⟨2026, 12, 9⟩ true true .sonstige (.fassadeAnderes 100) = some .offen ∧
     arbeitErfasst ⟨2026, 12, 9⟩ true true .sonstige .sonstige = some .nein ∧
     arbeitErfasst ⟨2026, 12, 9⟩ true true .sonstige .holzelemente = some .offen := by decide
 
@@ -193,8 +195,9 @@ theorem holz_erfasst :
     arbeitErfasst ⟨2026, 12, 9⟩ true false .sonstige .holzelemente = some .ja ∧
     abs7 (.sandwichpaneele true) = .ja ∧ abs7 (.sandwichpaneele false) = .nein ∧ abs7 .sonstige = .nein := by decide
 
-/-- Stein und Beton: genau 2 cm genügt nicht („überschreiten“). -/
-theorem stein_grenze : abs7 (.fassadeStein 200) = .nein ∧ abs7 (.fassadeStein 201) = .ja := by decide
+/-- Stein und Beton: genau 2 cm genügt nicht („überschreiten“); ein kleines dünnes Element bleibt offen (Lesart „Wandschindel“). -/
+theorem stein_grenze :
+    abs7 (.fassadeStein 200 2501) = .nein ∧ abs7 (.fassadeStein 200 2500) = .offen ∧ abs7 (.fassadeStein 201 9000) = .ja := by decide
 
 /-- Faserzement: bis 0,7 cm oder bis 0,25 m²; erst wenn beides überschritten ist, nicht. -/
 theorem faserzement_grenze :
