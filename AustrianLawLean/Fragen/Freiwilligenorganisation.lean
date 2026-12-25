@@ -29,11 +29,11 @@ theorem frage_ohne_pass :
 /-- **Frage:** Ich habe am 26. April 2026 als Freiwillige aufgehört und am 1. Juni den Freiwilligenpass verlangt. Ist er
     am 27. Oktober 2026 noch rechtzeitig ausgestellt?
     **Antwort:** Ja: Die sechs Monate enden rechnerisch am 26. Oktober, dem Nationalfeiertag, und verschieben sich auf
-    den 27. (Lesart: die Frist gilt für das Ausstellen und wird wie im Zivilrecht gerechnet). Der 28. Oktober wäre zu
-    spät. -/
+    den 27. (Lesart: wird wie im Zivilrecht gerechnet). Ob der 28. Oktober noch genügt, ist offen, weil der Satz
+    die Frist auch nur auf das Verlangen beziehen lässt. -/
 theorem frage_pass_feiertag :
     passErfuellt kalender2026 ⟨2026, 4, 26⟩ (some ⟨2026, 6, 1⟩) (some ⟨2026, 10, 27⟩) = .ja ∧
-    passErfuellt kalender2026 ⟨2026, 4, 26⟩ (some ⟨2026, 6, 1⟩) (some ⟨2026, 10, 28⟩) = .nein := by decide
+    passErfuellt kalender2026 ⟨2026, 4, 26⟩ (some ⟨2026, 6, 1⟩) (some ⟨2026, 10, 28⟩) = .offen := by decide
 
 /-- **Frage:** Wird der Staatspreis für freiwilliges Engagement noch jedes Jahr verliehen?
     **Antwort:** Offen: Seit 1. Oktober 2026 ordnet § 4 Abs 4 FreiwG die Verleihung ohne das Wort „jährlich“ an; bis
@@ -73,13 +73,13 @@ theorem frage_eigene_enthebung :
        voraussetzungenWeg := .nein } : Enthebungsgruende).zuEntheben = .ja := by decide
 
 open FreiwG.Fonds in
-/-- **Frage:** Kann ich aus dem Anerkennungsfonds Geld verlangen, wenn mein Projekt das Engagement nachhaltig
-    stärkt?
-    **Antwort:** Nein, verlangen nicht: Auf Zuwendungen besteht kein Rechtsanspruch (§ 38 Abs 1 FreiwG). Gewährt werden
-    darf bei Antrag oder Vorschlag und gebundenem Verwendungsnachweis. Annahme im Satz: inländische juristische
-    Person, Antrag, Nachweisbindung und Beitrag zum Engagement bejaht. -/
-theorem frage_fonds_anspruch :
-    ({ musterZuwendung with beitragZumEngagement := .ja }).zulaessig = .ja := by decide
+/-- **Frage:** Darf der Anerkennungsfonds meinem Verein auf Antrag Geld geben, wenn das Projekt das Engagement
+    nachhaltig sichert?
+    **Antwort:** Ja, soweit es um die Schranken der §§ 36 und 38 FreiwG geht; einen Anspruch darauf gibt es nicht (§ 38
+    Abs 1), und die Richtlinien sind zusätzlich zu beachten. Annahmen: inländische juristische Person, gemeinnütziger
+    Zweck, Beitrag zum Engagement, Nachweisbindung. -/
+theorem frage_fonds_gewaehrung :
+    ({ musterZuwendung with beitragZumEngagement := .ja }).gesetzlicheSchranken = .ja := by decide
 
 open FreiwG.Fonds in
 /-- **Frage:** Unser gefördertes Vorhaben verzögert sich ohne unser Verschulden. Fällt das unter den
@@ -87,8 +87,8 @@ open FreiwG.Fonds in
     **Antwort:** Nein, eine unverschuldete Verspätung ist kein Grund nach § 39 Z 2 FreiwG; wird das Vorhaben gar nicht
     durchgeführt, dagegen schon (Lesart, siehe Dateikopf). -/
 theorem frage_verspaetet :
-    { musterVorfall with verspaetet := true }.klauselGrund = false ∧
-    { musterVorfall with nichtDurchgefuehrt := true }.klauselGrund = true := by decide
+    { musterVorfall with verspaetet := true, verschuldenVerspaetung := .nein }.klauselGrund = .nein ∧
+    { musterVorfall with nichtDurchgefuehrt := true }.klauselGrund = .ja := by decide
 
 open FreiwG.Fahrtkosten in
 /-- **Frage:** Ich habe als Teilnehmer des Sozialjahres das KlimaTicket bekommen und trotzdem eine Fahrkarte gekauft.

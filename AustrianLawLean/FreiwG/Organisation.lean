@@ -36,12 +36,14 @@ Zitate:
   Bedingungen erfüllt, erfüllt sie keine, sind sie es nicht; erfüllt sie genau eine, ist das Ergebnis `offen`.
 * **Sechs Monate für den Freiwilligenpass:** Das Modell bezieht „binnen sechs Monaten nach Beendigung ihrer
   Tätigkeit“ auf das Ausstellen (**Lesart**; möglich wäre auch, dass nur das Verlangen in die sechs Monate fallen
-  muss). Verlangt jemand den Pass erst nach Ablauf, ist `offen`. Das Fristende rechnet nach der Regel des
+  muss). Beide Lesarten sind sich einig, wenn rechtzeitig oder nie ausgestellt wird; eine verspätete Ausstellung
+  nach rechtzeitigem Verlangen und ein Verlangen nach Ablauf sind `offen`. Das Fristende rechnet nach der Regel des
   Zivilrechts in `Grundlagen.Fristende` (Art 5 EuFrÜb; ob eine Förderbedingung so zu rechnen ist, ist **Analogie**).
 * **Jahresbericht nach § 4a Abs 3:** „spätestens bis Ende September“ ist der 30. September; fällt er auf einen
   freien Tag, verschiebt die Regel des Zivilrechts das Ende (**Analogie**, wie oben).
 * **Beträge:** `zuwendungCent` nennt den im Text festgelegten Jahresbetrag der am Tag geltenden Fassung. `none`
-  heißt: Diese Fassung nennt keinen Betrag (oder es gab die Bestimmung nicht). Ob der Betrag in einem Jahr mit
+  heißt: Diese Fassung nennt keinen jährlichen Betrag (oder es gab die Bestimmung nicht); die einmalige Zuwendung
+  von 600 000 Euro an den Fonds nach § 41 Z 3 alt (`NOR40222976`) ist kein Jahresbetrag und nicht geführt. Ob der Betrag in einem Jahr mit
   Wechsel der Fassung anteilig zu rechnen ist, sagt der Text nicht.
 
 ## Rechtsprechung
@@ -156,8 +158,8 @@ def passEnde (k : Fristkalender) (beendigung : Datum) : Ende :=
   Regel.zivilrecht.ende k (Datum.toTag (Datum.plusMonate beendigung 6))
 
 /-- § 3 Abs 3 Z 2: Ist die Bedingung bei einer freiwilligen Person erfüllt? Ohne Verlangen ist sie nicht berührt.
-    Ein Verlangen nach Ablauf der sechs Monate: `offen`. Sonst zählt, ob rechtzeitig ausgestellt wurde
-    (`ausgestellt = none`: nie). -/
+    Ein Verlangen nach Ablauf der sechs Monate: `offen`. Sonst: nie ausgestellt (`none`) nein, rechtzeitig ja,
+    verspätet `offen` (Lesart, siehe Dateikopf). Ohne Stichtag: die seit 1. 9. 2023 geltende Fassung. -/
 def passErfuellt (k : Fristkalender) (beendigung : Datum) (verlangt ausgestellt : Option Datum) : Wertung :=
   match verlangt with
   | none => .ja
@@ -166,7 +168,7 @@ def passErfuellt (k : Fristkalender) (beendigung : Datum) (verlangt ausgestellt 
     | .ja =>
       match ausgestellt with
       | none => .nein
-      | some a => (passEnde k beendigung).rechtzeitig (Datum.toTag a)
+      | some a => if (passEnde k beendigung).rechtzeitig (Datum.toTag a) = .ja then .ja else .offen
     | _ => .offen
 
 /-- Ohne Verlangen kommt es auf die Ausstellung nicht an. -/
@@ -177,16 +179,16 @@ theorem verlangt_nie_ausgestellt (k : Fristkalender) (b v : Datum)
     (h : (passEnde k b).rechtzeitig (Datum.toTag v) = .ja) : passErfuellt k b (some v) none = .nein := by
   simp [passErfuellt, h]
 
-/-- Ende am Werktag: Tätigkeit beendet am 1. 4. 2026, Pass am 1. 10. 2026 rechtzeitig, am 2. 10. nicht. -/
+/-- Ende am Werktag: Tätigkeit beendet am 1. 4. 2026, Pass am 1. 10. 2026 rechtzeitig, am 2. 10. offen. -/
 theorem pass_ende_werktag :
     passErfuellt kalender2026 ⟨2026, 4, 1⟩ (some ⟨2026, 5, 1⟩) (some ⟨2026, 10, 1⟩) = .ja ∧
-    passErfuellt kalender2026 ⟨2026, 4, 1⟩ (some ⟨2026, 5, 1⟩) (some ⟨2026, 10, 2⟩) = .nein ∧
+    passErfuellt kalender2026 ⟨2026, 4, 1⟩ (some ⟨2026, 5, 1⟩) (some ⟨2026, 10, 2⟩) = .offen ∧
     passErfuellt kalender2026 ⟨2026, 4, 1⟩ (some ⟨2026, 10, 2⟩) (some ⟨2026, 10, 2⟩) = .offen := by decide
 
 /-- Ende am Nationalfeiertag: beendet am 26. 4. 2026, die sechs Monate enden am 26. 10., also am 27. 10. -/
 theorem pass_ende_am_nationalfeiertag :
     passErfuellt kalender2026 ⟨2026, 4, 26⟩ (some ⟨2026, 6, 1⟩) (some ⟨2026, 10, 27⟩) = .ja ∧
-    passErfuellt kalender2026 ⟨2026, 4, 26⟩ (some ⟨2026, 6, 1⟩) (some ⟨2026, 10, 28⟩) = .nein := by decide
+    passErfuellt kalender2026 ⟨2026, 4, 26⟩ (some ⟨2026, 6, 1⟩) (some ⟨2026, 10, 28⟩) = .offen := by decide
 
 /-! ## Berichte und Staatspreis (§ 4, § 4a Abs 3) -/
 
@@ -208,7 +210,7 @@ theorem staatspreis_nicht_mehr_jaehrlich :
     berichtsAbstandJahre ⟨2023, 9, 1⟩ = some 5 := by decide
 
 /-- § 4a Abs 3: Sind Tätigkeitsbericht und Tätigkeitsprogramm für das Jahr am Tag `tag` rechtzeitig vorgelegt
-    („spätestens bis Ende September“)? -/
+    („spätestens bis Ende September“)? Ohne Stichtag: § 4a gilt seit 1. 9. 2023. -/
 def berichtRechtzeitig (k : Fristkalender) (jahr : Nat) (tag : Datum) : Wertung :=
   (Regel.zivilrecht.ende k (Datum.toTag ⟨jahr, 9, 30⟩)).rechtzeitig (Datum.toTag tag)
 
