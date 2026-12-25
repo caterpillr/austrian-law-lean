@@ -35,15 +35,19 @@ Abgefragt (25. 12. 2026), siehe `SbgWFG.Personen`: keine Entscheidung zu diesen 
 
 ## Befunde
 
-* **Wer die Wohnbeihilfe in voller Höhe erhält, trägt höchstens ein Viertel des Haushaltseinkommens selbst** (`eigenanteil_hoechstens_viertel`):
-  Weil der Hundertsatz 25 % nicht übersteigt, deckt die Beihilfe den maßgeblichen Aufwand bis auf höchstens ein Viertel des
-  Einkommens; ein Mindestbetrag nach Abs 4 kann das nur bei kleinen Beträgen durchbrechen.
-* **Eine Meldefrist von einem Monat endet je nach Regel verschieden** (`meldefrist_samstag`).
+* **Vom maßgeblichen Aufwand bleibt höchstens ein Viertel des Einkommens** (`massgeblicher_rest_hoechstens_viertel`): Weil der
+  Hundertsatz 25 % nicht übersteigt, deckt die Beihilfe den Aufwand, der auf die förderbare Fläche entfällt, bis auf höchstens ein
+  Viertel des Einkommens (ein Mindestbetrag nach Abs 4 kann das bei kleinen Beträgen durchbrechen).
+* **Der tatsächliche Eigenanteil kann höher sein** (`eigenanteil_ueber_viertel`): Mehrfläche zählt nicht; bei 600 € Aufwand, 80 m²
+  statt 65 m² und 1.500 € Einkommen bleiben 412,50 €, also 27,5 %.
+* **Eine Meldefrist von einem Monat rückt vom Samstag auf den Montag** (`meldefrist_samstag`).
 
 ## Nicht modelliert
 
 * Die Verordnungen (Hundertsatz, Mindest- und Höchstbeträge, Obergrenze des Mietzinses); § 31 Abs 2 Satz 1 (Subsidiarität gegenüber
   anderen Ansprüchen) als eigene Prüfung.
+* § 33 Abs 2 und 3 (Höhe der erweiterten Wohnbeihilfe aus dem Hauptmietzins: `hoehe` rechnet nur § 32), § 34 Abs 3 und 6 (die
+  Gründe für Einstellung und Rückzahlung samt Ausnahme bei rückwirkender Pension).
 * § 34 Abs 2 (Zahlungsempfänger), Abs 4 (Umstellung mit Ende der Förderdauer), Abs 7 und 8 (Absehen von der Klage, Abschreibung).
 * Die Fristberechnung der Rückzahlung: § 34 Abs 6 nennt keinen Beginn der vier Wochen; `rueckzahlungsEnde` nimmt ihn als Eingabe.
 
@@ -55,7 +59,7 @@ Abgefragt (25. 12. 2026), siehe `SbgWFG.Personen`: keine Entscheidung zu diesen 
 * **Lesart: Die Meldefrist ist eine offene Lesart der Verschiebung** (§ 33 Abs 2 AVG oder Art 5 EuFrÜb).
 -/
 
--- Modultabelle: §§ 31, 32, 33, 34 SWFG 2025 | `eigenanteil_hoechstens_viertel`, `rueckwirkend_sechs_monate`
+-- Modultabelle: §§ 31, 32, 33, 34 SWFG 2025 | `massgeblicher_rest_hoechstens_viertel`, `rueckwirkend_sechs_monate`
 
 namespace AustrianLawLean.SbgWFG.Wohnbeihilfe
 
@@ -101,7 +105,7 @@ def hoehe (stichtag : Datum) (aufwandCent flaecheM2 foerderbarM2 zuschuesse eink
     let d := massgeblich aufwandCent flaecheM2 foerderbarM2 - zuschuesse - z
     if mindestbetrag.any (fun m => decide (d < m)) then 0 else d
 
-/-- § 33 Abs 1 Z 1 bis 4: die Voraussetzungen der erweiterten Wohnbeihilfe. `mietvertrag25` ist der Fall des § 25 Abs 2
+/-- § 33 Abs 1 Z 1 bis 4: die Voraussetzungen der erweiterten Wohnbeihilfe. `nahestehend25` ist der Fall des § 25 Abs 2
     letzter Satz (Vermietung an Nahestehende). -/
 def erweiterteVoraussetzungen (kategorieA hauptwohnsitz schriftlicherVertrag nahestehend25 aufgeschluesselt : Bool)
     (mietzinsInObergrenze : Wertung) : Wertung :=
@@ -143,7 +147,7 @@ def ratenZulaessig (monate : Nat) (glaubhaft : Wertung) : Wertung :=
 
 /-- § 32 Abs 3: Weil der Satz höchstens 25 % ist, deckt eine nicht durch den Mindestbetrag gekürzte Beihilfe den maßgeblichen
     Aufwand (nach Zuschüssen) bis auf höchstens ein Viertel des Einkommens. -/
-theorem eigenanteil_hoechstens_viertel (a f ff z e s h : Nat) (t : Datum)
+theorem massgeblicher_rest_hoechstens_viertel (a f ff z e s h : Nat) (t : Datum)
     (hh : hoehe t a f ff z e s none = some h) : massgeblich a f ff - z ≤ h + e * 25 / 100 := by
   unfold hoehe zumutbar at hh
   by_cases ht : gilt t = true
@@ -164,6 +168,10 @@ theorem hoehe_beispiele :
     hoehe ⟨2026, 1, 1⟩ 60000 60 65 5000 150000 20 none = some 25000 ∧
     hoehe ⟨2026, 1, 1⟩ 60000 80 65 0 150000 26 none = none ∧
     hoehe ⟨2024, 12, 1⟩ 60000 80 65 0 150000 20 none = none := by decide
+
+/-- § 32 Abs 1: Die Mehrfläche zählt nicht, deshalb bleibt bei 1.500 € Einkommen mehr als ein Viertel (375 €) selbst zu tragen. -/
+theorem eigenanteil_ueber_viertel :
+    hoehe ⟨2026, 1, 1⟩ 60000 80 65 0 150000 20 none = some 18750 ∧ 60000 - 18750 = 41250 ∧ 150000 * 25 / 100 < 41250 := by decide
 
 /-- § 31 Abs 2: Dienstnehmerwohnungen und Betreuung ohne Housing First nie; Housing First einmal bis zwölf Monate. -/
 theorem wohnbeihilfe_ueberlassung :
@@ -201,7 +209,7 @@ theorem meldefrist_werktag : meldefristEnde ⟨2026, 5, 3⟩ = .am (Datum.toTag 
 /-- § 34 Abs 5: Bekanntwerden am 6. Mai 2026: der rechnerische letzte Tag ist Samstag, 6. Juni; beide Regeln rücken auf Montag, 8. -/
 theorem meldefrist_samstag : meldefristEnde ⟨2026, 5, 6⟩ = .am (Datum.toTag ⟨2026, 6, 8⟩) := by decide +kernel
 
-/-- § 34 Abs 6: Ohne Beginn keine Aussage; Raten bis 36 Monate nach der Glaubhaftmachung, darüber nie. -/
+/-- § 34 Abs 6: Ohne Beginn keine Aussage; Raten auf höchstens 36 Monate, wenn die Unmöglichkeit glaubhaft gemacht wird, darüber nie. -/
 theorem rueckzahlung_frist_raten :
     rueckzahlungsEnde none = none ∧ ratenZulaessig 36 .ja = .ja ∧ ratenZulaessig 37 .ja = .nein ∧
     ratenZulaessig 12 .offen = .offen := by decide

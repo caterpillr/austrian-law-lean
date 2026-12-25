@@ -27,9 +27,9 @@ theorem frage_ungeborenes_kind :
     Personen.ungeborenesKindZaehlt true true ⟨2026, 1, 10⟩ ⟨2026, 4, 10⟩ = false ∧
     Personen.ungeborenesKindZaehlt true true ⟨2026, 1, 10⟩ ⟨2026, 4, 11⟩ = true := by decide
 
-/-- **Frage:** Wir sind ein Paar unter 45 mit drei Kindern. Wie viel Wohnfläche ist förderbar?
-    **Antwort:** Ja, 100 m²: Für wachsende Familien sind 90 m² förderbar, ab dem dritten Kind je 10 m² mehr (§ 11 Abs 2 Z 1),
-    insgesamt höchstens 150 m². -/
+/-- **Frage:** Wir sind ein Ehepaar unter 45 mit drei Kindern. Sind 100 m² förderbar?
+    **Antwort:** Ja: Für wachsende Familien sind 90 m² förderbar, ab dem dritten Kind je 10 m² mehr (§ 11 Abs 2 Z 1), höchstens
+    150 m². Beim Zugang zu einer Mietwohnung über 70 m² wird nach Wohnräumen bemessen (§ 12). -/
 theorem frage_wachsende_familie : Personen.flaecheWachsendeFamilie 3 0 = 100 := by decide
 
 /-- **Frage:** Ich erziehe allein zwei Kinder. Sind das in Salzburg 90 m²?
@@ -61,16 +61,16 @@ theorem frage_eineinhalbfach :
 theorem frage_hausstand : Mietwohnung.hausstandBefristungJahre ⟨2026, 8, 1⟩ = some 5 := by decide
 
 /-- **Frage:** Darf mein Vermieter in einer geförderten Wohnung vier Bruttomonatsmieten Kaution verlangen?
-    **Antwort:** Nein, höchstens drei, und nur wenn kein Finanzierungsbeitrag nach § 17 WGG eingehoben wird (§ 25 Abs 5). -/
+    **Antwort:** Nein, höchstens drei; erlaubt ist sie, wenn kein Finanzierungsbeitrag nach § 17 WGG eingehoben wird (§ 25 Abs 5; mit
+    Beitrag liest das Modell sie als ausgeschlossen). -/
 theorem frage_kaution : Mietwohnung.kautionZulaessig 240000 60000 false = false := by decide
 
-/-- **Frage:** Kann die Wohnbeihilfe mehr als ein Viertel meines Haushaltseinkommens als Eigenanteil übrig lassen?
-    **Antwort:** Nein, solange kein Mindestbetrag die Auszahlung unterbindet: Der Hundertsatz darf 25 % nicht übersteigen
-    (§ 32 Abs 3); bezogen auf den Aufwand, der auf die förderbare Fläche entfällt, nach anderen Zuschüssen. -/
-theorem frage_eigenanteil (a f ff z e s h : Nat) (t : AustrianLawLean.Grundlagen.Datum)
-    (hh : Wohnbeihilfe.hoehe t a f ff z e s none = some h) :
-    Wohnbeihilfe.massgeblich a f ff - z ≤ h + e * 25 / 100 :=
-  Wohnbeihilfe.eigenanteil_hoechstens_viertel a f ff z e s h t hh
+/-- **Frage:** Kann mir trotz Wohnbeihilfe mehr als ein Viertel meines Haushaltseinkommens an Wohnkosten bleiben?
+    **Antwort:** Ja: Die höchstens 25 % gelten nur für den Aufwand, der auf die förderbare Fläche entfällt. Bei 600 € Aufwand,
+    80 m² statt 65 m² und 1.500 € Einkommen sind es 187,50 € Beihilfe, selbst bleiben 412,50 € (27,5 %). -/
+theorem frage_eigenanteil :
+    Wohnbeihilfe.hoehe ⟨2026, 1, 1⟩ 60000 80 65 0 150000 20 none = some 18750 ∧ 150000 * 25 / 100 < 60000 - 18750 := by
+  decide
 
 /-- **Frage:** Ich habe das Ansuchen um Wohnbeihilfe erst spät gestellt. Bekomme ich sie rückwirkend für ein Jahr?
     **Antwort:** Nein, rückwirkend höchstens sechs Monate, und nur wenn ein unvorhergesehenes oder unabwendbares Ereignis ohne
@@ -84,8 +84,8 @@ theorem frage_rueckwirkend : Wohnbeihilfe.rueckwirkendZulaessig 12 .ja = .nein :
 theorem frage_zusicherung : Vertrag.annahmeRechtzeitig ⟨2026, 3, 2⟩ ⟨2027, 4, 1⟩ = .nein := by decide +kernel
 
 /-- **Frage:** Meine Förderung stammt von 2019. Gelten für die Kündigung die neuen Regeln von 2025?
-    **Antwort:** Ja, für die Kündigung (§ 39) sind nach § 50 Abs 1 Z 1 die neuen Bestimmungen anzuwenden; die
-    Förderungsvoraussetzungen bleiben die alten. -/
+    **Antwort:** Ja, für die Kündigung (§ 39) sind nach § 50 Abs 1 Z 1 die neuen Bestimmungen anzuwenden (wie auch für einige
+    andere); die Förderungsvoraussetzungen bleiben die alten. -/
 theorem frage_altfall :
     Vertrag.gilt2025 .kuendigung ⟨2019, 6, 1⟩ = true ∧
     Vertrag.gilt2025 .foerderungsvoraussetzungen ⟨2019, 6, 1⟩ = false := by decide

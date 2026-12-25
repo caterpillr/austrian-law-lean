@@ -33,15 +33,16 @@ Abgefragt (25. 12. 2026), siehe `SbgWFG.Personen`: keine Entscheidung zu §§ 17
 
 * **Bei Mietwohnungen kann mehr zurückzuzahlen sein, als gewährt wurde** (`mehr_als_zuschuss`): Außerhalb der Eigentumsförderung
   ist das Eineinhalbfache des anteiligen Betrags zurückzuzahlen; solange weniger als 100 der 300 Monate abgelaufen sind, ist das mehr
-  als der Zuschuss (bei Auflösung im ersten Monat 150 %).
-* **Die Eigentumsförderung springt am Ende des fünften Jahres** (`sprung_nach_fuenf_jahren`): Bis dahin ist alles zurückzuzahlen,
-  danach der Anteil der Restlaufzeit (bei 60 Monaten 80 %).
-* **Die Rückzahlung sinkt mit jedem weiteren Monat und ist nach 25 Jahren null** (`rueckzahlung_monoton`, `nach_25_jahren_null`).
+  als der Zuschuss (bei Auflösung im ersten Monat 150 %; der Satz ist für Vielfache von 6 € bewiesen, damit die Rundung nicht spielt).
+* **Die Eigentumsförderung springt um das fünfte Jahr** (`sprung_nach_fuenf_jahren`): bis 48 Monate voll, im fünften Jahr offen,
+  ab 60 Monaten der Anteil der Restlaufzeit (bei 60 Monaten 80 %).
+* **Der anteilige Betrag steigt mit der Zeit nie und ist nach 25 Jahren null** (`rueckzahlung_monoton`, `nach_25_jahren_null`).
 
 ## Nicht modelliert
 
 * Die Zinsen: § 19 Abs 1 letzter Satz nennt 5 % jährlich bei Zahlungsverzug, ohne Zählweise; § 39 Abs 4 siehe `SbgWFG.Vertrag`.
 * Die Einverleibung und Löschung des Pfandrechts und des Veräußerungsverbots (§ 18 Abs 1 und 4) als Vorgang.
+* § 19 Abs 1 Z 2 (rückzahlbarer Zuschuss: der offene Betrag): eine Zahl ohne Rechenregel.
 * § 17 Abs 1 Z 2 (sonstige zulässige Besicherung) als eigene Prüfung: Tatsache.
 
 ## Lesarten
@@ -65,7 +66,7 @@ open AustrianLawLean.SbgWFG.Personen (gilt)
 /-- § 3 Abs 1 Z 15 lit a: Förderungsdauer in Monaten (fünf Jahre bei Sanierungsförderungen, sonst 25 Jahre). -/
 def foerderungsdauerMonate (sanierung : Bool) : Nat := if sanierung then 60 else 300
 
-/-- § 3 Abs 1 Z 15: Die Wohnung gilt als gefördert. Nicht rückzahlbare Zuschüsse: solange die Auszahlung nicht länger als die
+/-- § 3 Abs 1 Z 15: Die Förderung gilt (je Zuschuss) als noch laufend (‚gefördert‘). Nicht rückzahlbare Zuschüsse: solange die Auszahlung nicht länger als die
     Dauer zurückliegt; rückzahlbare: bis zur vollständigen Rückzahlung samt Zinsen (`vollZurueck`). -/
 def gefoerdert (rueckzahlbar vollZurueck sanierung : Bool) (auszahlung stichtag : Datum) : Bool :=
   if rueckzahlbar then !vollZurueck
@@ -87,9 +88,6 @@ def nichtRueckzahlbar (eigentum mietkauf : Bool) (zuschuss dauer monate : Nat) :
     else (anteilCent zuschuss dauer monate, anteilCent zuschuss dauer monate)
   else if mietkauf then (anteilCent zuschuss dauer monate, anteilCent zuschuss dauer monate)
   else (anteilCent zuschuss dauer monate * 3 / 2, anteilCent zuschuss dauer monate * 3 / 2)
-
-/-- § 19 Abs 1 Z 2: Ein rückzahlbarer Zuschuss ist mit dem offenen Betrag zurückzuzahlen. -/
-def rueckzahlbarBetrag (offen : Nat) : Nat := offen
 
 /-- § 19 Abs 1: Der Betrag bei Auflösung am Tag `stichtag`; vor 2025 `none`. -/
 def betrag (stichtag : Datum) (eigentum mietkauf : Bool) (zuschuss dauer monate : Nat) : Option (Nat × Nat) :=
@@ -122,7 +120,8 @@ def zustimmungNoetig : Erwerber → Bool
   | _ => true
 
 /-- § 19 Abs 2: Kann von der Rückzahlung abgesehen werden? Voraussetzung ist die Übernahme der Rechte und Pflichten des
-    Förderungsvertrags; dann ist es eine Befugnis (`offen`), sonst nicht möglich. -/
+    Förderungsvertrags; dann ist es eine Befugnis (`offen`), sonst nicht möglich. Trifft auf den Erwerber mehr als ein Fall zu
+    (etwa nahestehend und begünstigt, ohne künftige Benützung), ist der erfüllte Fall (`beguenstigt`) einzugeben. -/
 def abgesehenWerdenKann (e : Erwerber) (uebernimmtVertrag : Bool) : Wertung :=
   if !uebernimmtVertrag then .nein
   else match e with
@@ -148,7 +147,9 @@ inductive Vorrecht where
   | sonstiges
   deriving Repr
 
-/-- § 17 Abs 2: Darf das Recht dem Grundpfand über den Zuschuss `zuschuss` vorangehen? (Zweck der Finanzierung ist Tatsache.) -/
+/-- § 17 Abs 2: Darf das Recht dem Grundpfand über den Zuschuss `zuschuss` vorangehen? Bei Festbetragspfandrechten ist der Betrag
+    die Summe aller vorrangigen Festbeträge dieser Art (Lesart: die Grenze gilt für sie zusammen). Zweck der Finanzierung ist
+    Tatsache. -/
 def darfVorangehen (zuschuss : Nat) : Vorrecht → Bool
   | .festbetragMiete b => decide (b ≤ zuschuss)
   | .festbetragWohnheim b => decide (b ≤ 2 * zuschuss)

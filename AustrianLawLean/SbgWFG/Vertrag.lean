@@ -34,23 +34,28 @@ Abgefragt (25. 12. 2026), siehe `SbgWFG.Personen`: keine Entscheidung zu §§ 37
 ## Befunde
 
 * **Altfälle stehen teils unter dem neuen Recht** (`altfall_kuendigung`): Kündigung, Förderungsvertrag (§ 37 Abs 3 und 4),
-  Rückzahlung nach Abs 1 Z 1 und Abs 2 Z 2 und Datenschutz gelten auch für nach dem S.WFG 2015 geförderte Fälle, die
-  Eigentumsvoraussetzungen nicht (`eigentum_vor_2025`).
+  Rückzahlung nach Abs 1 Z 1 und Abs 2 Z 2, begünstigte Person, Einkommen, Wohnnutzfläche, Wohnbeihilfe (§ 34) und Datenschutz
+  gelten auch für nach dem S.WFG 2015 geförderte Fälle, die Förderungsvoraussetzungen nicht (`eigentum_vor_2025`).
 * **Die Zusicherung verfällt ohne schriftliche Annahme nach zwölf Monaten** (`annahme_grenzen`).
-* **Bei Mietwohnungen braucht die Kündigung nach Z 4 eine Androhung und sechs Monate** (`z4_miete_androhung`).
+* **Die Kündigung wegen der alten Wohnung setzt erst nach der Jahresfrist an** (`z4_miete_androhung`), bei Mietwohnungen außerdem
+  nach Androhung und sechs Monaten.
 
 ## Nicht modelliert
 
 * Die Folgeänderungen im Einzelnen nach § 50 Abs 1 Z 1 (welche Vorschrift welche ersetzt, außer über `gilt2025`), Z 4 und 5
   (Sanierungsförderungen mit Energieausweis), Abs 3 und 4.
-* § 39 Abs 1 Z 2, 3, 6 bis 8 nur als Tatsachen; die Androhung der Zinsen im Vertrag (Abs 4) und die Wirkung des Widerrufs.
+* § 39 Abs 1 Z 2, 3, 6 bis 8 nur als Tatsachen; die Zinsen ab der Kündigung (Abs 4), die fristlose Kündigung bei
+  Zwangsversteigerung (Abs 5) und die Wirkung des Widerrufs.
 
 ## Lesarten
 
 * **Lesart: Die Zwölf-Monats-Frist nach § 37 Abs 3 ist zivilrechtlich** (Art 5 EuFrÜb über `Regel.zivilrecht`; die Annahme ist
   eine Willenserklärung, kein Verfahrensschritt).
 * **Lesart: ‚vorübergehend abwesend‘ ist eine Tatsache** (`abwesend`).
-* **Lesart: Die Nachfrist ist mindestens drei Monate**; die Kündigung ist erst nach ihrem Ende zulässig (Tag nach dem Ende).
+* **Lesart: Fristen mit einer Handlung in § 39 rücken nach dem Zivilrecht** (`abgelaufen`): Nachfrist, Bezugsfrist, Frist zur
+  Aufgabe, Androhungsfrist und Kündigungsfrist.
+* **Lesart: Die Erstreckung der Bezugsfrist ‚bis zur Dauer von drei Jahren‘ ist offen** zwischen insgesamt 36 und zusätzlich 36
+  Monaten.
 -/
 
 -- Modultabelle: §§ 37, 39, 49, 50 SWFG 2025 | `altfall_kuendigung`, `annahme_grenzen`, `z4_miete_androhung`
@@ -89,7 +94,8 @@ inductive Bestimmung where
   deriving DecidableEq, Repr
 
 /-- § 50 Abs 1: Gilt die Bestimmung dieses Gesetzes für eine Förderung, die am Tag `beantragt` beantragt, zugesagt oder
-    zugesichert wurde? Vor 2025 nur die Bestimmungen der Z 1; die übrigen Fälle bleiben beim S.WFG 2015. -/
+    zugesichert wurde? Vor 2025 nur die Bestimmungen der Z 1; die übrigen Fälle bleiben beim S.WFG 2015. Die Fenster der Z 3 bis 5
+    sind hier nicht berücksichtigt (Z 3: `objektfoerderungNachAltemRecht`). -/
 def gilt2025 (b : Bestimmung) (beantragt : Datum) : Bool :=
   gilt beantragt || decide (b ≠ .foerderungsvoraussetzungen)
 
@@ -122,7 +128,7 @@ inductive Grund where
   | nichtNach25Vermietet
   | zuHoherMietzins
   /-- Z 4: die alte Wohnung wird nicht aufgegeben. -/
-  | alteNichtAufgegeben
+  | alteNichtAufgegeben (mietwohnung : Bool) (androhung : Option Datum) (aufgegeben absehen : Bool) (bezug : Datum) (fristMonate : Nat)
   /-- Z 5: nicht in Benützung genommen; `frist`: Tag der Übergabe oder Räumung, `erstreckt`: Erstreckung in Monaten. -/
   | nichtBezogen (uebergabe : Datum) (erstrecktMonate : Nat)
   | pflichtenOderAuflagen
@@ -130,58 +136,66 @@ inductive Grund where
   | umgewidmetOderVeraendert
   deriving Repr
 
-/-- § 39 Abs 1 Z 4 letzter Halbsatz: Bei Mietwohnungen muss die Auflösung schriftlich angedroht worden sein und sechs Monate
-    ohne Aufgabe oder Kündigung verstrichen sein. -/
-def z4Erfuellt (mietwohnung : Bool) (androhung : Option Datum) (erledigt : Bool) (stichtag : Datum) : Bool :=
-  !erledigt && (!mietwohnung || match androhung with
-    | some a => Datum.lt (a.plusMonate 6) stichtag
-    | none => false)
+/-- Ist eine Frist, an der eine Handlung hängt, am Tag `stichtag` abgelaufen? Das rechnerische Ende wird nach dem Zivilrecht
+    verschoben (`Regel.zivilrecht`); bei offener Verschiebung ist die Antwort dazwischen `offen`. -/
+def abgelaufen (ende stichtag : Datum) : Wertung :=
+  Wertung.nicht ((Regel.zivilrecht.ende (argKalender .offen) ende.toTag).rechtzeitig stichtag.toTag)
 
-/-- § 39 Abs 1 Z 5: Sechs Monate ab Übergabe oder Räumung, mit berücksichtigungswürdigen Gründen erstreckbar bis zur Dauer von
-    drei Jahren (36 Monate insgesamt). -/
-def bezugsfristEnde (uebergabe : Datum) (erstrecktMonate : Nat) : Datum :=
-  uebergabe.plusMonate (min 36 (6 + erstrecktMonate))
+/-- § 39 Abs 1 Z 4: Die Rechte an der alten Wohnung werden entgegen § 8 Abs 1 Z 5 und Abs 3 nicht aufgegeben: nicht aufgegeben, kein
+    Absehen nach Abs 3, und die Frist ab Bezug (ein Jahr, erstreckt auf insgesamt höchstens drei) ist abgelaufen. Bei Mietwohnungen
+    muss die Auflösung außerdem schriftlich angedroht worden sein und sechs Monate ab Androhung verstrichen sein. -/
+def z4Erfuellt (mietwohnung : Bool) (androhung : Option Datum) (aufgegeben absehen : Bool) (bezug : Datum) (fristMonate : Nat)
+    (stichtag : Datum) : Wertung :=
+  if aufgegeben || absehen then .nein
+  else Wertung.und (abgelaufen (bezug.plusMonate (max 12 (min 36 fristMonate))) stichtag)
+    (if !mietwohnung then .ja else match androhung with
+      | some a => abgelaufen (a.plusMonate 6) stichtag
+      | none => .nein)
 
-/-- § 39 Abs 1 und 2: Liegt ein Grund vor, der bei dieser Förderung gilt? Bei Sanierungsförderungen nur Z 6 bis 8. -/
-def grundLiegtVor (sanierung mietwohnung : Bool) (androhung : Option Datum) (z4Erledigt : Bool) (stichtag : Datum) : Grund → Bool
-  | .nichtVerwendet abwesend => !sanierung && !abwesend
-  | .nichtNach25Vermietet => !sanierung
-  | .zuHoherMietzins => !sanierung
-  | .alteNichtAufgegeben => !sanierung && z4Erfuellt mietwohnung androhung z4Erledigt stichtag
-  | .nichtBezogen u e => !sanierung && Datum.lt (bezugsfristEnde u e) stichtag
-  | .pflichtenOderAuflagen => true
-  | .zuschussZweckwidrig => true
-  | .umgewidmetOderVeraendert => true
+/-- § 39 Abs 1 Z 5: Sechs Monate ab Übergabe oder Räumung sind abgelaufen. „bis zur Dauer von drei Jahren“ kann die ganze Frist
+    (36 Monate) oder die Erstreckung (6 + 36 Monate) meinen: Wo die beiden Lesarten auseinandergehen, `offen`. -/
+def bezugsfristAbgelaufen (uebergabe : Datum) (erstrecktMonate : Nat) (stichtag : Datum) : Wertung :=
+  let gesamt := abgelaufen (uebergabe.plusMonate (min 36 (6 + erstrecktMonate))) stichtag
+  let zusatz := abgelaufen (uebergabe.plusMonate (6 + min 36 erstrecktMonate)) stichtag
+  if gesamt = zusatz then gesamt else .offen
 
-/-- § 39 Abs 1 und 6: Ist zu kündigen? Nur nach Mahnung und Ablauf der Nachfrist von mindestens drei Monaten (`mahnung`: Tag
-    der Mahnung, `nachfristMonate` die gesetzte Frist). Kann der Verwendungszweck unverschuldet nicht erfüllt werden
+/-- § 39 Abs 1 und 2: Liegt ein Grund vor, der bei dieser Förderung gilt? Bei Sanierungsförderungen nur Z 6 bis 8. Die Angaben zu
+    Z 4 stehen im Konstruktor. -/
+def grundLiegtVor (sanierung : Bool) (stichtag : Datum) : Grund → Wertung
+  | .nichtVerwendet abwesend => .ofBool (!sanierung && !abwesend)
+  | .nichtNach25Vermietet => .ofBool (!sanierung)
+  | .zuHoherMietzins => .ofBool (!sanierung)
+  | .alteNichtAufgegeben miet androhung aufgegeben absehen bezug frist =>
+      if sanierung then .nein else z4Erfuellt miet androhung aufgegeben absehen bezug frist stichtag
+  | .nichtBezogen u e => if sanierung then .nein else bezugsfristAbgelaufen u e stichtag
+  | .pflichtenOderAuflagen => .ja
+  | .zuschussZweckwidrig => .ja
+  | .umgewidmetOderVeraendert => .ja
+
+/-- § 39 Abs 1 und 6: Ist zu kündigen? Nur nach Mahnung und Ablauf der Nachfrist von mindestens drei Monaten (`mahnung`: Tag der
+    Mahnung, `nachfristMonate` die gesetzte Frist). Kann der Verwendungszweck unverschuldet nicht erfüllt werden
     (`verzichtGrund`), darf verzichtet werden (`offen`). -/
-def kuendigung (grund : Bool) (mahnung : Option Datum) (nachfristMonate : Nat) (verzichtGrund : Bool) (stichtag : Datum) : Wertung :=
+def kuendigung (grund : Wertung) (mahnung : Option Datum) (nachfristMonate : Nat) (verzichtGrund : Bool) (stichtag : Datum) : Wertung :=
   match mahnung with
   | none => .nein
   | some m =>
-    if !grund || nachfristMonate < 3 || !Datum.lt (m.plusMonate nachfristMonate) stichtag then .nein
-    else if verzichtGrund then .offen else .ja
-
-/-- § 39 Abs 5: fristlose Kündigung bei Zwangsversteigerung der geförderten Wohnung. -/
-def fristlos (zwangsversteigert : Bool) : Bool := zwangsversteigert
-
-/-- § 39 Abs 4: Zinsen von 5 % jährlich ab dem Tag der Förderungskündigung, nicht bei Kündigungen nach Abs 5. -/
-def zinsenAbKuendigung (abs5 : Bool) : Bool := !abs5
+    if nachfristMonate < 3 then .nein
+    else Wertung.und (Wertung.und grund (abgelaufen (m.plusMonate nachfristMonate) stichtag))
+      (if verzichtGrund then .offen else .ja)
 
 /-- § 39 Abs 2 Satz 1: Bei Wohnungen ohne Wohnungseigentum nur der Anteil nach der Wohnnutzfläche. -/
 def kuendigungsanteil (betragCent flaecheM2 gesamtFlaecheM2 : Nat) (wohnungseigentum : Bool) : Nat :=
   if wohnungseigentum then betragCent else betragCent * flaecheM2 / gesamtFlaecheM2
 
-/-- § 39 Abs 3: Ende der Kündigungsfrist von sechs Monaten (Zeitablauf). -/
-def kuendigungsfristEnde (kuendigung : Datum) : Datum := kuendigung.plusMonate 6
+/-- § 39 Abs 3: Ende der Kündigungsfrist von sechs Monaten, innerhalb derer der vertragskonforme Zustand hergestellt werden kann. -/
+def kuendigungsfristEnde (kuendigung : Datum) : Ende := Regel.zivilrecht.ende (argKalender .offen) (kuendigung.plusMonate 6).toTag
 
 /-! ## Sätze -/
 
 /-- § 50 Abs 1: Kündigung, Vertrag, Rückzahlung und Wohnbeihilfe gelten auch für Altfälle, die Förderungsvoraussetzungen nicht. -/
 theorem altfall_kuendigung :
     gilt2025 .kuendigung ⟨2019, 5, 1⟩ = true ∧ gilt2025 .vertrag ⟨2019, 5, 1⟩ = true ∧
-    gilt2025 .rueckzahlungZ1 ⟨2019, 5, 1⟩ = true ∧ gilt2025 .foerderungsvoraussetzungen ⟨2024, 12, 31⟩ = false ∧
+    gilt2025 .rueckzahlungZ1 ⟨2019, 5, 1⟩ = true ∧ gilt2025 .wohnbeihilfe34 ⟨2019, 5, 1⟩ = true ∧ gilt2025 .foerderungsvoraussetzungen ⟨2024, 12, 31⟩ = false ∧
     gilt2025 .foerderungsvoraussetzungen ⟨2025, 1, 1⟩ = true := by decide
 
 /-- § 50 Abs 1 Z 3: Antrag bis 31. Jänner 2025 und Baubeginn bis 31. Mai 2025 bleibt beim alten Recht. -/
@@ -209,48 +223,55 @@ theorem annahme_samstag :
     annahmeRechtzeitig ⟨2026, 3, 6⟩ ⟨2027, 3, 8⟩ = .ja ∧ annahmeRechtzeitig ⟨2026, 3, 6⟩ ⟨2027, 3, 9⟩ = .nein := by
   decide +kernel
 
-/-- § 39 Abs 1 Z 4: Bei Mietwohnungen ohne Androhung nie, mit Androhung erst nach dem sechsten Monat; wer aufgegeben hat
-    (`erledigt`), nie; bei Eigentum ohne Androhung sofort. -/
+/-- § 39 Abs 1 Z 4: Bezug am 2. März 2026, ein Jahr: am 2. März 2027 noch kein Grund, am 3. schon; wer aufgegeben hat oder absehen
+    darf, nie; bei Mietwohnungen ohne Androhung nie, mit Androhung erst nach dem sechsten Monat. -/
 theorem z4_miete_androhung :
-    z4Erfuellt true none false ⟨2026, 10, 1⟩ = false ∧
-    z4Erfuellt true (some ⟨2026, 4, 1⟩) false ⟨2026, 10, 1⟩ = false ∧
-    z4Erfuellt true (some ⟨2026, 4, 1⟩) false ⟨2026, 10, 2⟩ = true ∧
-    z4Erfuellt true (some ⟨2026, 4, 1⟩) true ⟨2027, 1, 1⟩ = false ∧
-    z4Erfuellt false none false ⟨2026, 1, 1⟩ = true := by decide
+    z4Erfuellt false none false false ⟨2026, 3, 2⟩ 12 ⟨2027, 3, 2⟩ = .nein ∧
+    z4Erfuellt false none false false ⟨2026, 3, 2⟩ 12 ⟨2027, 3, 3⟩ = .ja ∧
+    z4Erfuellt false none true false ⟨2026, 3, 2⟩ 12 ⟨2028, 1, 1⟩ = .nein ∧
+    z4Erfuellt false none false true ⟨2026, 3, 2⟩ 12 ⟨2028, 1, 1⟩ = .nein ∧
+    z4Erfuellt false none false false ⟨2026, 3, 2⟩ 36 ⟨2028, 1, 1⟩ = .nein ∧
+    z4Erfuellt true none false false ⟨2026, 3, 2⟩ 12 ⟨2028, 1, 3⟩ = .nein ∧
+    z4Erfuellt true (some ⟨2027, 4, 1⟩) false false ⟨2026, 3, 2⟩ 12 ⟨2027, 10, 1⟩ = .nein ∧
+    z4Erfuellt true (some ⟨2027, 4, 1⟩) false false ⟨2026, 3, 2⟩ 12 ⟨2027, 10, 4⟩ = .ja := by decide +kernel
 
-/-- § 39 Abs 1 Z 5: sechs Monate, mit Erstreckung höchstens drei Jahre. -/
+/-- § 39 Abs 1 Z 5: Übergabe 15. Jänner 2026, sechs Monate: am 15. Juli kein Grund, am 16. schon; bei einer Erstreckung um 36
+    Monate gehen die Lesarten nach 36 und vor 42 Monaten auseinander (`offen`). -/
 theorem bezugsfrist_grenzen :
-    bezugsfristEnde ⟨2026, 1, 15⟩ 0 = ⟨2026, 7, 15⟩ ∧ bezugsfristEnde ⟨2026, 1, 15⟩ 30 = ⟨2029, 1, 15⟩ ∧
-    bezugsfristEnde ⟨2026, 1, 15⟩ 100 = ⟨2029, 1, 15⟩ ∧
-    grundLiegtVor false false none false ⟨2026, 7, 15⟩ (.nichtBezogen ⟨2026, 1, 15⟩ 0) = false ∧
-    grundLiegtVor false false none false ⟨2026, 7, 16⟩ (.nichtBezogen ⟨2026, 1, 15⟩ 0) = true := by decide
+    bezugsfristAbgelaufen ⟨2026, 1, 15⟩ 0 ⟨2026, 7, 15⟩ = .nein ∧ bezugsfristAbgelaufen ⟨2026, 1, 15⟩ 0 ⟨2026, 7, 16⟩ = .ja ∧
+    bezugsfristAbgelaufen ⟨2026, 1, 15⟩ 36 ⟨2029, 3, 1⟩ = .offen ∧
+    bezugsfristAbgelaufen ⟨2026, 1, 15⟩ 30 ⟨2029, 1, 10⟩ = .nein := by decide +kernel
 
 /-- § 39 Abs 2 Satz 2: Bei Sanierungsförderungen ist keiner der Gründe Z 1 bis 5 ein Grund, die Z 6 bis 8 immer. -/
-theorem sanierung_nur_z6_bis_8 (m z : Bool) (a : Option Datum) (t u : Datum) (e : Nat) (w : Bool) :
-    grundLiegtVor true m a z t (.nichtVerwendet w) = false ∧ grundLiegtVor true m a z t .nichtNach25Vermietet = false ∧
-    grundLiegtVor true m a z t .zuHoherMietzins = false ∧ grundLiegtVor true m a z t .alteNichtAufgegeben = false ∧
-    grundLiegtVor true m a z t (.nichtBezogen u e) = false ∧ grundLiegtVor true m a z t .pflichtenOderAuflagen = true ∧
-    grundLiegtVor true m a z t .zuschussZweckwidrig = true ∧ grundLiegtVor true m a z t .umgewidmetOderVeraendert = true := by
-  simp [grundLiegtVor]
+theorem sanierung_nur_z6_bis_8 (t u b : Datum) (e f : Nat) (w m a x : Bool) (d : Option Datum) :
+    grundLiegtVor true t (.nichtVerwendet w) = .nein ∧ grundLiegtVor true t .nichtNach25Vermietet = .nein ∧
+    grundLiegtVor true t .zuHoherMietzins = .nein ∧ grundLiegtVor true t (.alteNichtAufgegeben m d a x b f) = .nein ∧
+    grundLiegtVor true t (.nichtBezogen u e) = .nein ∧ grundLiegtVor true t .pflichtenOderAuflagen = .ja ∧
+    grundLiegtVor true t .zuschussZweckwidrig = .ja ∧ grundLiegtVor true t .umgewidmetOderVeraendert = .ja := by
+  simp [grundLiegtVor, Wertung.ofBool]
 
-example : grundLiegtVor true false none false ⟨2026, 1, 1⟩ (.nichtVerwendet false) = false ∧
-    grundLiegtVor false false none false ⟨2026, 1, 1⟩ (.nichtVerwendet false) = true ∧
-    grundLiegtVor false false none false ⟨2026, 1, 1⟩ (.nichtVerwendet true) = false := by decide
+example : grundLiegtVor false ⟨2026, 1, 1⟩ (.nichtVerwendet false) = .ja ∧
+    grundLiegtVor false ⟨2026, 1, 1⟩ (.nichtVerwendet true) = .nein := by decide
 
 /-- § 39 Abs 1 und 6: Ohne Mahnung, ohne Grund oder mit zu kurzer Nachfrist keine Kündigung; erst nach Ablauf der Nachfrist; bei
     unverschuldetem Zweckwegfall Ermessen. -/
 theorem kuendigung_voraussetzungen :
-    kuendigung true none 3 false ⟨2026, 9, 1⟩ = .nein ∧
-    kuendigung false (some ⟨2026, 1, 10⟩) 3 false ⟨2026, 9, 1⟩ = .nein ∧
-    kuendigung true (some ⟨2026, 1, 10⟩) 2 false ⟨2026, 9, 1⟩ = .nein ∧
-    kuendigung true (some ⟨2026, 1, 10⟩) 3 false ⟨2026, 4, 10⟩ = .nein ∧
-    kuendigung true (some ⟨2026, 1, 10⟩) 3 false ⟨2026, 4, 11⟩ = .ja ∧
-    kuendigung true (some ⟨2026, 1, 10⟩) 3 true ⟨2026, 4, 11⟩ = .offen := by decide
+    kuendigung .ja none 3 false ⟨2026, 9, 1⟩ = .nein ∧
+    kuendigung .nein (some ⟨2026, 1, 13⟩) 3 false ⟨2026, 9, 1⟩ = .nein ∧
+    kuendigung .ja (some ⟨2026, 1, 13⟩) 2 false ⟨2026, 9, 1⟩ = .nein ∧
+    kuendigung .ja (some ⟨2026, 1, 13⟩) 3 false ⟨2026, 4, 13⟩ = .nein ∧
+    kuendigung .ja (some ⟨2026, 1, 13⟩) 3 false ⟨2026, 4, 14⟩ = .ja ∧
+    kuendigung .ja (some ⟨2026, 1, 13⟩) 3 true ⟨2026, 4, 14⟩ = .offen := by decide +kernel
 
-/-- § 39 Abs 2 bis 5: Anteil nach der Fläche ohne Wohnungseigentum, Zinsen außer bei Zwangsversteigerung, sechs Monate Frist. -/
+/-- § 39 Abs 1: Endet die Nachfrist rechnerisch am Samstag, 10. April 2027, ist am Sonntag noch nicht zu kündigen, am Dienstag schon. -/
+theorem nachfrist_samstag :
+    kuendigung .ja (some ⟨2027, 1, 10⟩) 3 false ⟨2027, 4, 11⟩ = .nein ∧
+    kuendigung .ja (some ⟨2027, 1, 10⟩) 3 false ⟨2027, 4, 13⟩ = .ja := by decide +kernel
+
+/-- § 39 Abs 2 und 3: Anteil nach der Fläche ohne Wohnungseigentum; sechs Monate Frist ab dem 31. August 2026 enden rechnerisch am
+    28. Februar 2027 (Sonntag), also am 1. März. -/
 theorem kuendigung_folgen :
     kuendigungsanteil 1000000 50 200 false = 250000 ∧ kuendigungsanteil 1000000 50 200 true = 1000000 ∧
-    fristlos true = true ∧ zinsenAbKuendigung true = false ∧ zinsenAbKuendigung false = true ∧
-    kuendigungsfristEnde ⟨2026, 8, 31⟩ = ⟨2027, 2, 28⟩ := by decide
+    kuendigungsfristEnde ⟨2026, 8, 31⟩ = .am (Datum.toTag ⟨2027, 3, 1⟩) := by decide +kernel
 
 end AustrianLawLean.SbgWFG.Vertrag
