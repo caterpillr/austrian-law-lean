@@ -62,7 +62,11 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/PSG/Privatstiftung.lean",
-        "AustrianLawLean/Faelle/Zinshaus.lean"
+        "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/PSG/UmwandlungUebergang.lean"
+      ],
+      "historisch": [
+        "NOR40124535"
       ]
     },
     {
@@ -145,7 +149,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/PSG/Privatstiftung.lean",
-        "AustrianLawLean/Faelle/Zinshaus.lean"
+        "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/PSG/Aenderung.lean"
       ],
       "notiz": "Abs 1 Satz 1 und Abs 2 Satz 1"
     },
@@ -174,9 +179,13 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/PSG/Privatstiftung.lean",
-        "AustrianLawLean/Faelle/Zinshaus.lean"
+        "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/PSG/Aufloesung.lean"
       ],
-      "notiz": "Abs 2 Z 1"
+      "notiz": "Abs 2 Z 1",
+      "historisch": [
+        "NOR12037041"
+      ]
     },
     {
       "kurz": "PSG",
@@ -424,6 +433,244 @@
       "historisch": [
         "NOR12037034"
       ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR12037024",
+      "hash": "sha256:6511284e7488712a677ecb488035fa9c3f1c1ccc59a4431905bdc1209e0d8b93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR12037027",
+      "hash": "sha256:f95ad5e484d82f0feca98a28ab0ff80575710237f131bd4f3699fddb5924e571",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR12037035",
+      "hash": "sha256:ec2a0c12e88d18cbd8dc2b46fcbfd085a9f092025effaa6955bf2016bf55f1e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR12037038",
+      "hash": "sha256:4b47020ddf30c820de4ec8e0e13e1273039c0190b930fbcbb7ca4a2842bac7a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR12037036",
+      "hash": "sha256:1bbea383a02cc1a15a26dbba18e74a5e01338d5c186e4ac70a5a188b904ffb35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/Auskunft.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR12037037",
+      "hash": "sha256:defa8a48b8b7fe197f73e5ca63ba2ad7811b83234a43d310994ffc9bf189a006",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/Auskunft.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR12037045",
+      "hash": "sha256:0b863c149b0f08d3c43fb53d0a66b312ff0e0000f4a924008c17353c5d443dd5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/Aenderung.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR12037042",
+      "hash": "sha256:e242a8300203103e112e2b315eaf7a47f8befa9f7bc989321b9e1f8fa26f6773",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/Aufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR12037043",
+      "hash": "sha256:6ff3b64e3676fb70d3fe974f0efb62c01e1409a7ddce85828e3b16177cdc491d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/Aufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR12037044",
+      "hash": "sha256:6f86bd2cd87d207782a26a953287abca63e2169eb5289768ed0d201e1908fd3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/UmwandlungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR12037046",
+      "hash": "sha256:9808bf81059ae2a44ccab1d48a642a33cc6cfb414cea868da1103f0a63ce8be7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/UmwandlungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR12037047",
+      "dateien": [
+        "AustrianLawLean/PSG/UmwandlungUebergang.lean"
+      ],
+      "ausser_kraft": "2015-12-31"
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40124541",
+      "hash": "sha256:7b23d6e82273c4130f56e4565fcc49faa1b1ac6af24797ca100d3c751863404e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/UmwandlungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "Art.",
+      "nummer": "8",
+      "dokumentnummer": "NOR12037054",
+      "hash": "sha256:395f8ad59e51dedebe07b7601b0713d9eeab6f19261dfd6597e03e81fdb5eb82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/UmwandlungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "Art.",
+      "nummer": "10",
+      "dokumentnummer": "NOR12037056",
+      "hash": "sha256:ac0772058da4fc68fe9107bd62f7c26ab3dcf3e20960295d8b476895a5f60a3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/UmwandlungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "Art.",
+      "nummer": "11",
+      "dokumentnummer": "NOR40217655",
+      "hash": "sha256:a340debb598ec12bdb42d2eefc9f145fa40950d6f6681b5c1ee52783db128731",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/UmwandlungUebergang.lean"
+      ],
+      "historisch": [
+        "NOR12037057",
+        "NOR40070518",
+        "NOR40124540",
+        "NOR40173825"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "Art. 18 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40109641",
+      "hash": "sha256:4b5b970e86283b84982f26afeba6d5231b734d573164484f1de1267bdabb8d0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/UmwandlungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "Art. 18 §",
+      "nummer": "4",
+      "dokumentnummer": "NOR40109642",
+      "hash": "sha256:6811920a290d0ff0d70e00b658357552bda35a5c7bbd28a79c4a782202ee4bee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/UmwandlungUebergang.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -501,7 +748,8 @@
       "norm": "PSG §33",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/PSG/Privatstiftung.lean"
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/PSG/Aenderung.lean"
       ]
     },
     {
@@ -509,7 +757,8 @@
       "norm": "PSG §35",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/PSG/Privatstiftung.lean"
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/PSG/Aufloesung.lean"
       ]
     },
     {
@@ -663,6 +912,110 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/PSG/Organe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §18",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Pruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §21",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Pruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §29",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Pruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §32",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Pruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §30",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Auskunft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §31",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Auskunft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §39",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Aenderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §36",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Aufloesung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §37",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Aufloesung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §38",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/UmwandlungUebergang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §40",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/UmwandlungUebergang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §41",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/UmwandlungUebergang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §42",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/UmwandlungUebergang.lean"
       ]
     }
   ]
