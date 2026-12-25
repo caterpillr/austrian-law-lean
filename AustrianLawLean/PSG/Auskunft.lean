@@ -16,6 +16,7 @@ Fassung: RIS, Privatstiftungsgesetz (Gesetzesnummer `10003154`), geltende Fassun
 Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 30 und 31 (Justiz), gelesen als Rechtssätze.
 
 * **OGH RS0119643:** Wer erst unter einer Bedingung oder ab einem späteren Tag begünstigt ist, hat noch keinen Anspruch auf Auskunft.
+* **OGH RS0120842** (6 Ob 19/06x): Letztbegünstigte haben »vor Beendigung der Liquidation nur insoweit« Rechte, »als sie ihm vom Stifter oder vom Gesetz eingeräumt werden«, etwa die Anträge nach § 35 Abs 3 und 4.
 * **OGH RS0127007:** Gibt das Gericht dem Antrag statt, kann die Privatstiftung das »nicht« anfechten.
 * **OGH RS0119642:** »Ein zu Unrecht bestelltes und bereits ausgeschiedenes Vorstandsmitglied hat kein Antragsrecht auf Anordnung einer Sonderprüfung.« Mitglieder eines Beirats, der Organ ist, haben es (6 Ob 209/12x).
 
@@ -24,6 +25,7 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 30 und 31 (Justiz
 ## Befunde
 
 * **Auch wer keinen Anspruch auf Geld hat, darf Auskunft verlangen** (`psg_auskunft`). Es genügt, begünstigt zu sein.
+* **Wer erst am Ende den Rest bekommt, darf jetzt noch nicht nachsehen** (`psg_auskunft_letztbegunstigter`), außer er ist auch sonst begünstigt oder der Stifter hat es ihm erlaubt.
 * **Über Pläne muss die Privatstiftung nichts sagen** (`psg_auskunft`): Die Auskunft betrifft nach den Erläuterungen nur Maßnahmen, die schon gesetzt sind.
 * **Begünstigte und Stifter können keine Sonderprüfung beantragen** (`psg_sonderpruefung_antrag`), wenn sie nicht selbst in einem Organ sitzen.
 * **Wer leichtsinnig eine Sonderprüfung beantragt, zahlt den Schaden** (`psg_sonderpruefung_haftung`), aber nur bei grober Fahrlässigkeit oder Vorsatz.
@@ -31,6 +33,8 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 30 und 31 (Justiz
 ## Auslegung
 
 * **§ 30 Abs 1:** Schikanöse Fragen muss die Privatstiftung nach den Erläuterungen nicht beantworten. Ob eine Frage schikanös ist, ist eine Wertung.
+* **§ 30 Abs 1, Letztbegünstigte:** § 30 nennt nur Begünstigte, und § 6 behandelt Letztbegünstigte eigens. Dass sie als solche keine Auskunft verlangen können, ist aus RS0120842 gefolgert; über § 30 hat der OGH dort nicht entschieden.
+* **§ 31 Abs 4:** Der Sonderprüfer haftet wie der Stiftungsprüfer (§ 21 Abs 2 mit § 275 UGB), auch mit derselben Obergrenze. Das Gesetz sagt „sinngemäß“; eine eigene Grenze nennt es nicht.
 * **§ 31 Abs 1:** Ob ein früheres Mitglied, das richtig bestellt war, den Antrag stellen kann, ist `offen`; RS0119642 betrifft nur ein zu Unrecht bestelltes.
 * **§ 31 Abs 2:** Es muss um Fehler von Stiftungsorganen gehen (Erläuterungen).
 * **§ 31 Abs 3 Satz 2:** Wer die Kosten trägt, entscheidet das Gericht nach dem Ergebnis. Eine feste Zuordnung nennt das Gesetz nicht.
@@ -48,12 +52,12 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 30 und 31 (Justiz
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 30 und 31 PSG, OGH RS0119643, RS0127007, RS0119642 (Auskunft und Einsicht der Begünstigten, Anordnung durch das Gericht, Sonderprüfung: Antrag, Kosten, Haftung, Folgen) | `psg_auskunft`, `psg_auskunft_gericht`, `psg_sonderpruefung_antrag`, `psg_sonderpruefung_haftung`, `psg_sonderpruefung_ablauf`
+-- Modultabelle: §§ 30 und 31 PSG, OGH RS0119643, RS0127007, RS0119642, RS0120842 (Auskunft und Einsicht der Begünstigten, Anordnung durch das Gericht, Sonderprüfung: Antrag, Kosten, Haftung, Folgen) | `psg_auskunft`, `psg_auskunft_letztbegunstigter`, `psg_auskunft_gericht`, `psg_sonderpruefung_antrag`, `psg_sonderpruefung_haftung`, `psg_sonderpruefung_ablauf`, `psg_sonderpruefer_haftung`
 
 namespace AustrianLawLean.PSG.Auskunft
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Wertung.Wertung (und nicht ofBool)
+open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ofBool)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
@@ -85,6 +89,12 @@ def Gegenstand.genannt : Gegenstand → Bool
     * @key p30/abs1 -/
 def anspruch (begunstigt : Wertung) (g : Gegenstand) (schikanoes : Wertung) : Ausgang :=
   folgeWenn (und begunstigt (und (ofBool g.genannt) (nicht schikanoes)))
+
+/-- **§ 30 Abs 1 mit OGH RS0120842:** Kann ein Letztbegünstigter vor dem Ende der Abwicklung Auskunft und Einsicht verlangen? Als solcher nicht, nur wenn er zugleich begünstigt ist oder
+    der Stifter ihm dieses Recht gegeben hat (`vomStifterEingeraeumt`).
+    * @key p30/abs1 -/
+def anspruchDesLetztbegunstigten (zugleichBegunstigt vomStifterEingeraeumt : Wertung) (g : Gegenstand) (schikanoes : Wertung) : Ausgang :=
+  folgeWenn (oder vomStifterEingeraeumt (und zugleichBegunstigt (und (ofBool g.genannt) (nicht schikanoes))))
 
 /-- **§ 30 Abs 2 Satz 1:** Kann das Gericht die Einsicht anordnen? Auf Antrag, wenn der Anspruch besteht und die Privatstiftung in angemessener Frist nichts getan hat.
     * @key p30/abs2/satz1 -/
@@ -169,6 +179,20 @@ def sonderprueferMussSchweigen (g : Pruefung.Gegenueber) : Ausgang := Pruefung.m
     * @key p31/abs4/satz2 -/
 def auskunftsrechtDesSonderpruefers (r : UGB.PruefungsberichtBestaetigungsvermerkHaftung.Recht) (notwendig : Wertung) : Option Wertung := Pruefung.auskunftsrecht r notwendig
 
+/-- **§ 31 Abs 4 mit § 21 Abs 2 und § 275 UGB:** Haftet der Sonderprüfer der Privatstiftung? Wie der Stiftungsprüfer.
+    * @key p31/abs4/satz1 -/
+def sonderprueferHaftet (pflichtverletzung schuldhaft schadenDaraus : Wertung) : Ausgang := Pruefung.haftet pflichtverletzung schuldhaft schadenDaraus
+
+/-- **§ 31 Abs 4 mit § 21 Abs 2 und § 275 Abs 2 UGB:** Bis zu welchem Betrag (Euro)?
+    * @key p31/abs4/satz1 -/
+def hoechstbetragDesSonderpruefers (groesse : UGB.Rechnungslegung.Merkmale) (nurFahrlaessig wussteVonBefangenheit : Bool) :
+    UGB.PruefungsberichtBestaetigungsvermerkHaftung.Grenze :=
+  Pruefung.Organmitglied.stiftungspruefer.hoechstbetrag groesse nurFahrlaessig wussteVonBefangenheit
+
+/-- **§ 31 Abs 4 mit § 21 Abs 2 und § 275 Abs 5 UGB:** Ist der Anspruch gegen den Sonderprüfer verjährt? `beginn` wie bei `Pruefung.verjaehrtGegenPruefer`.
+    * @key p31/abs4/satz1 -/
+def verjaehrtGegenSonderpruefer (beginn tag : KalenderTag) : Wertung := Pruefung.verjaehrtGegenPruefer beginn tag
+
 /-- Was das Gericht nach der Sonderprüfung tut. -/
 inductive Schritt where
   /-- Feststellen, ob die Vorwürfe stimmen. -/
@@ -191,6 +215,13 @@ theorem psg_auskunft :
     anspruch .ja .buecher .ja = .nichtGeregelt ∧ anspruch .ja .buecher .offen = .offen ∧
     anspruch (Privatstiftung.aktuellBegunstigt .durchVorstand false) .buecher .nein = .besteht ∧
     anspruch (Privatstiftung.aktuellBegunstigt .inErklaerungBezeichnet true) .buecher .nein = .nichtGeregelt := by
+  decide
+
+/-- **OGH RS0120842:** Wer nur das Restvermögen bekommen soll, hat vor dem Ende der Abwicklung keinen Anspruch auf Einsicht. Ist er zugleich begünstigt oder hat der Stifter es ihm erlaubt, schon. -/
+theorem psg_auskunft_letztbegunstigter :
+    anspruchDesLetztbegunstigten .nein .nein .buecher .nein = .nichtGeregelt ∧ anspruchDesLetztbegunstigten .ja .nein .buecher .nein = .besteht ∧
+    anspruchDesLetztbegunstigten .nein .ja .buecher .nein = .besteht ∧ anspruchDesLetztbegunstigten .ja .nein .kuenftigeMassnahmen .nein = .nichtGeregelt ∧
+    anspruchDesLetztbegunstigten .ja .nein .buecher .ja = .nichtGeregelt ∧ anspruchDesLetztbegunstigten .offen .nein .buecher .nein = .offen := by
   decide
 
 /-- **§ 30 Abs 2:** Vor Gericht geht es erst, wenn die Privatstiftung genug Zeit gehabt hat. Gewinnt der Begünstigte, bleibt es dabei. -/
@@ -228,5 +259,14 @@ theorem psg_sonderpruefung_ablauf :
     auskunftsrechtDesSonderpruefers .einsicht .nein = some .ja ∧ auskunftsrechtDesSonderpruefers .aufklaerung .offen = some .offen ∧
     abschluss true = [.feststellung, .massnahmen] ∧ abschluss false = [.feststellung] := by
   decide
+
+/-- **§ 31 Abs 4 mit § 275 UGB:** Übersieht der Sonderprüfer einer kleinen Privatstiftung etwas aus Fahrlässigkeit, haftet er bis zwei Millionen Euro und fünf Jahre lang. -/
+theorem psg_sonderpruefer_haftung :
+    let klein : UGB.Rechnungslegung.Merkmale := { bilanzsumme := 1000000, umsatz := 1000000, arbeitnehmer := 5 }
+    sonderprueferHaftet .ja .ja .ja = .besteht ∧ sonderprueferHaftet .nein .ja .ja = .nichtGeregelt ∧ sonderprueferHaftet .ja .nein .ja = .nichtGeregelt ∧
+    sonderprueferHaftet .ja .ja .nein = .nichtGeregelt ∧ hoechstbetragDesSonderpruefers klein true false = .hoechstens 2000000 ∧
+    hoechstbetragDesSonderpruefers klein false false = .unbeschraenkt ∧ hoechstbetragDesSonderpruefers klein true true = .unbeschraenkt ∧
+    verjaehrtGegenSonderpruefer (kt 2021 3 2) (kt 2026 3 2) = .nein ∧ verjaehrtGegenSonderpruefer (kt 2021 3 2) (kt 2026 3 3) = .ja := by
+  decide +kernel
 
 end AustrianLawLean.PSG.Auskunft

@@ -7,6 +7,7 @@ import AustrianLawLean.StGB.Verbandsberichte
 
 Fassung: RIS, Privatstiftungsgesetz (Gesetzesnummer `10003154`), geltende Fassung am 25. Dezember 2026, CC BY 4.0. § 5 (`NOR40217654`), § 38 (`NOR12037044`), § 40 (`NOR12037046`), § 42 (`NOR40124541`),
 Art. VIII (`NOR12037054`), Art. X (`NOR12037056`), Art. XI (`NOR40217655`), Art. 18 § 1 (`NOR40109641`) und § 4 (`NOR40109642`) BGBl. I Nr. 75/2009.
+Dazu aus der Bundesabgabenordnung § 108 (`NOR12043881`) und § 323b (`NOR40224294`).
 
 * **Eine Stiftung nach dem Bundes-Stiftungs- und Fondsgesetz** kann Privatstiftung werden, ein Fonds nicht. Die Stiftungsbehörde muss zustimmen, wenn nichts Wichtiges dagegen spricht.
 * **Für Angelegenheiten der Privatstiftung** ist der Gerichtshof für Handelssachen an ihrem Sitz zuständig, im Verfahren außer Streitsachen.
@@ -36,25 +37,31 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 38, 40, 41 und 42
 * **§ 38 Abs 2:** Fehlt der Beschluss, die Stiftungserklärung oder der Vorstand, darf die Behörde nach den Erläuterungen nicht genehmigen.
 * **§ 5 Satz 3:** Art. XI Abs 1b verlangte 2011 die Namen aller „bestehenden oder nach § 5 festgestellten Begünstigten“. § 5 Satz 3 nennt nur die festgestellten. Ob das ein Unterschied sein soll, ist `offen`.
 * **§ 42:** Das Modell zählt Begünstigte, die gar nicht oder unvollständig gemeldet wurden. Ob auch eine verspätete Meldung strafbar ist, sagt der Wortlaut nicht ausdrücklich.
-* **Art. VIII:** Der 31. Dezember 1995 zählt noch mit.
+* **Art. VIII:** Der 31. Dezember 1995 zählt noch mit. Er war ein Sonntag. Ob sich die Frist nach § 108 Abs 3 BAO auf Dienstag, den 2. Jänner 1996, verschob, sagt das Gesetz nicht: Für den 1. und 2. Jänner 1996 ist das Ergebnis `offen`.
+* **§ 41:** Eine falsche Angabe, die nicht die Verhältnisse der Privatstiftung betrifft, genügt nach dem Wortlaut nur in den Fällen der Z 2 und 3, nicht bei Z 1.
 
 ## Zeitlicher Bereich
 
-§§ 38 und 40 gelten unverändert seit 1. September 1993. § 5 Satz 3 und § 42 gelten seit 1. April 2011, die Meldung an das Finanzamt für Großbetriebe seit 1. Juli 2020. § 41 galt bis 31. Dezember 2015.
+§§ 38 und 40 gelten unverändert seit 1. September 1993. § 5 Satz 3 und § 42 gelten seit 1. April 2011.
+§ 5 nennt das Finanzamt für Großbetriebe seit 1. Juli 2020. Dieses Amt gibt es aber erst seit 1. Jänner 2021; bis dahin blieb das bisher zuständige Finanzamt gemeint (§ 323b Abs 1 und 10 BAO).
+ § 41 galt bis 31. Dezember 2015.
 
 ## Nicht modelliert
 
+* @nicht-modelliert p38/abs4/satz2: Die Stiftungsbehörde bekommt den Beschluss über die Eintragung zugestellt; ein Schritt zwischen Behörden ohne Rechenfolge.
 * @nicht-modelliert art10/t1: Verweise auf andere Gesetze meinen deren jeweils geltende Fassung; das ist in den Modulen umgesetzt.
 * @nicht-modelliert art11/abs2: Welcher Minister zuständig ist.
 * @nicht-modelliert art18p1/t1: Bezeichnungen gelten für beide Geschlechter.
 * @nicht-modelliert art18p4/t1: Betrifft alte Ehepakte, nicht die Privatstiftung.
+* @nicht-modelliert 10003940/p323b/abs2-9: Übergang laufender Verfahren und falsch bezeichnete Eingaben in Abgabensachen; für die Frage, wem zu melden ist, ohne Bedeutung.
+* @nicht-modelliert 10003940/p323b/abs11-12: Weiteres Übergangsrecht der Finanzverwaltung, ohne Bedeutung für die Meldung nach § 5.
 * Art. I bis VII und IX: Sie ändern andere Gesetze.
-* Bei § 41: welche von zwei Strafnormen für eine Tat vor 2016 günstiger ist (§ 61 StGB).
+* Bei § 41: der Vorsatz und die übrigen allgemeinen Voraussetzungen der Strafbarkeit (Strafgesetzbuch), und welche von zwei Strafnormen für eine Tat vor 2016 günstiger ist (§ 61 StGB).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5, 38, 40, 41 und 42, Art. VIII und XI PSG, OGH RS0120551, RS0129638 (Umwandlung in eine Privatstiftung, zuständiges Gericht, Meldung der Begünstigten ans Finanzamt, Strafen, Steuerbefreiung bis 1995, Inkrafttreten) | `psg_umwandlung`, `psg_verfahrensart`, `psg_meldung_finanzamt`, `psg_meldung_altbestand`, `psg_strafe_meldung`, `psg_strafe_bilanz`, `psg_steuerbefreiung_1995`, `psg_inkrafttreten`
+-- Modultabelle: §§ 5, 38, 40, 41 und 42, Art. VIII und XI PSG, OGH RS0120551, RS0129638 (Umwandlung in eine Privatstiftung, zuständiges Gericht, Meldung der Begünstigten ans Finanzamt, Strafen, Steuerbefreiung bis 1995, Inkrafttreten) | `psg_umwandlung`, `psg_verfahrensart`, `psg_meldung_finanzamt`, `psg_meldung_altbestand`, `psg_strafe_meldung`, `psg_strafe_bilanz`, `psg_tathandlungen_bilanz`, `psg_steuerbefreiung_1995`, `psg_inkrafttreten`
 
 namespace AustrianLawLean.PSG.UmwandlungUebergang
 
@@ -126,9 +133,8 @@ inductive Rechtsform where
   | privatstiftung
   deriving DecidableEq, Repr
 
-/-- **§ 38 Abs 4:** Welche Rechtsform hat die Stiftung? Sie besteht in beiden Fällen als dieselbe Person. Die Vermerke der Stiftungsbehörde ändern daran nichts.
-    * @key p38/abs4/satz1
-    * @key p38/abs4/satz2 -/
+/-- **§ 38 Abs 4:** Welche Rechtsform hat die Stiftung? Sie besteht in beiden Fällen als dieselbe Person.
+    * @key p38/abs4/satz1 -/
 def rechtsform (imFirmenbuchEingetragen : Bool) : Rechtsform := if imFirmenbuchEingetragen then .privatstiftung else .stiftung
 
 /-! ## Gericht und Verfahren (§ 40) -/
@@ -168,12 +174,17 @@ inductive Finanzamt where
   | fuerGrossbetriebe
   deriving DecidableEq, Repr
 
-/-- **§ 5 Satz 3, Art. XI Abs 1b und 1d:** Wem ist zu melden? `none` vor dem 1. April 2011.
+/-- Seit wann es das Finanzamt für Großbetriebe gibt (§ 323b Abs 1 BAO). Bis zum 31. Dezember 2020 meint ein Gesetz, das es nennt, die bisher zuständige Stelle (Abs 10).
+    * @key 10003940/p323b/abs1
+    * @key 10003940/p323b/abs10 -/
+def grossbetriebeAb : Datum := ⟨2021, 1, 1⟩
+
+/-- **§ 5 Satz 3, Art. XI Abs 1b und 1d mit § 323b BAO:** Wem ist zu melden? `none` vor dem 1. April 2011.
     * @key p5/t1/satz3
     * @key art11/abs1b/satz1
     * @key art11/abs1d -/
 def meldungAn (tag : KalenderTag) : Option Finanzamt :=
-  if Datum.lt tag.1 meldungAb then none else some (if Datum.lt tag.1 ⟨2020, 7, 1⟩ then .fuerKoerperschaftsteuer else .fuerGrossbetriebe)
+  if Datum.lt tag.1 meldungAb then none else some (if Datum.lt tag.1 grossbetriebeAb then .fuerKoerperschaftsteuer else .fuerGrossbetriebe)
 
 /-- **§ 5 Satz 3:** Muss der Vorstand diesen Begünstigten melden (unverzüglich und elektronisch)?
     * @key p5/t1/satz3 -/
@@ -212,7 +223,8 @@ inductive Strafnorm where
 def strafnormAm (tat : KalenderTag) : Option Strafnorm :=
   if Datum.lt tat.1 ⟨1993, 9, 1⟩ then none else some (if Datum.lt tat.1 ⟨2016, 1, 1⟩ then .psg41 else .stgb163a)
 
-/-- Der Rahmen des § 41. -/
+/-- **§ 41 Satz 1:** Der Strafrahmen, bis zu zwei Jahre Freiheitsstrafe oder Geldstrafe bis zu 360 Tagessätze.
+    * @key p41/t1/satz1 -/
 def rahmen41 : StGB.Vermoegensrahmen.Rahmen := .bisOderGeld 24 360
 
 /-- Wer nach § 41 Täter sein konnte. -/
@@ -225,10 +237,39 @@ inductive Taeter41 where
   | andere
   deriving DecidableEq, Repr
 
-/-- **§ 41:** Gehört er zum Täterkreis? Der Stiftungsprüfer nicht. -/
+/-- **§ 41 Satz 1:** Gehört er zum Täterkreis? Der Stiftungsprüfer nicht.
+    * @key p41/t1/satz1 -/
 def Taeter41.erfasst : Taeter41 → Bool
   | .vorstand | .aufsichtsrat | .beauftragter | .abwickler => true
   | .stiftungspruefer | .andere => false
+
+/-- Wo die Angabe stand. -/
+inductive Ort41 where
+  /-- Z 1: Darstellung oder Übersicht über den Vermögensstand, besonders der Jahresabschluss. -/
+  | vermoegensstand
+  /-- Z 2: Auskunft an den Stiftungsprüfer oder einen anderen Prüfer der Privatstiftung. -/
+  | auskunftAnPruefer
+  /-- Z 3: Tatsachen, die im Anhang oder im Lagebericht anzugeben sind. -/
+  | anhangOderLagebericht
+  | anderswo
+  deriving DecidableEq, Repr
+
+/-- Was daran falsch war. -/
+inductive Mangel41 where
+  | verhaeltnisseUnrichtig
+  | erheblichesVerschwiegen
+  /-- Falsch, aber nicht über die Verhältnisse der Privatstiftung. -/
+  | andereFalscheAngabe
+  | unerheblichesVerschwiegen
+  deriving DecidableEq, Repr
+
+/-- **§ 41 Z 1 bis 3:** Ist das eine der Tathandlungen? Nur die äußere Tat, ohne den Vorsatz.
+    * @key p41/z1
+    * @key p41/z2
+    * @key p41/z3 -/
+def tathandlung41 : Ort41 → Mangel41 → Bool
+  | .anderswo, _ | _, .unerheblichesVerschwiegen | .vermoegensstand, .andereFalscheAngabe => false
+  | _, _ => true
 
 /-! ## Steuerbefreiung bis 1995 (Art. VIII) -/
 
@@ -261,12 +302,13 @@ def Vermoegen.inlaendisch : Vermoegen → Bool
   | .beteiligung inland selbst tochter => inland || decide (75 ≤ selbst) || decide (75 ≤ tochter)
 
 /-- **Art. VIII Abs 1:** War die Zuwendung von der Erbschafts-, Schenkungs- und Grunderwerbsteuer befreit? Das Vermögen musste am 1. Mai 1993 einer ausländischen Stiftung, einer Anstalt,
-    einem Trust oder Ähnlichem gehören, und die Privatstiftung bis 31. Dezember 1995 angemeldet sein.
+    einem Trust oder Ähnlichem gehören, und die Privatstiftung bis 31. Dezember 1995 angemeldet sein. Am 1. und 2. Jänner 1996 `offen` (siehe Auslegung).
     * @key art8/abs1/satz1
     * @key art8/abs1/z1
     * @key art8/abs1/z2 -/
 def steuerfrei (v : Vermoegen) (am1Mai1993InAuslaendischerStiftung : Bool) (angemeldet : KalenderTag) : Ausgang :=
-  folgeWenn (ofBool (v.inlaendisch && am1Mai1993InAuslaendischerStiftung && Datum.le angemeldet.1 ⟨1995, 12, 31⟩))
+  let rechtzeitig : Wertung := if Datum.le angemeldet.1 ⟨1995, 12, 31⟩ then .ja else if Datum.le angemeldet.1 ⟨1996, 1, 2⟩ then .offen else .nein
+  folgeWenn (und (ofBool (v.inlaendisch && am1Mai1993InAuslaendischerStiftung)) rechtzeitig)
 
 /-! ## Inkrafttreten (Art. XI) -/
 
@@ -308,10 +350,10 @@ theorem psg_verfahrensart :
     Angelegenheit.wirksamkeitEinerAbberufung.verfahren = .zivilprozess := by
   decide
 
-/-- **§ 5 Satz 3:** Seit April 2011 ist zu melden, wen der Vorstand oder die Stelle feststellt. Seit Juli 2020 geht das an das Finanzamt für Großbetriebe. -/
+/-- **§ 5 Satz 3:** Seit April 2011 ist zu melden, wen der Vorstand oder die Stelle feststellt. Seit 2021 geht das an das Finanzamt für Großbetriebe; 2020 stand es schon im Gesetz, es gab es aber noch nicht. -/
 theorem psg_meldung_finanzamt :
-    meldungAn (kt 2011 3 31) = none ∧ meldungAn (kt 2011 4 1) = some .fuerKoerperschaftsteuer ∧ meldungAn (kt 2020 6 30) = some .fuerKoerperschaftsteuer ∧
-    meldungAn (kt 2020 7 1) = some .fuerGrossbetriebe ∧ meldepflicht (kt 2026 3 2) .durchVorstand = .besteht ∧ meldepflicht (kt 2026 3 2) .durchBerufeneStelle = .besteht ∧
+    meldungAn (kt 2011 3 31) = none ∧ meldungAn (kt 2011 4 1) = some .fuerKoerperschaftsteuer ∧ meldungAn (kt 2020 10 1) = some .fuerKoerperschaftsteuer ∧
+    meldungAn (kt 2020 12 31) = some .fuerKoerperschaftsteuer ∧ meldungAn (kt 2021 1 1) = some .fuerGrossbetriebe ∧ meldepflicht (kt 2026 3 2) .durchVorstand = .besteht ∧ meldepflicht (kt 2026 3 2) .durchBerufeneStelle = .besteht ∧
     meldepflicht (kt 2026 3 2) .inErklaerungBezeichnet = .offen ∧ meldepflicht (kt 2026 3 2) .offen = .offen ∧
     meldepflicht (kt 2026 3 2) .nochNichtFestgestellt = .nichtGeregelt ∧ meldepflicht (kt 2011 3 31) .durchVorstand = .nichtGeregelt := by
   decide
@@ -336,9 +378,20 @@ theorem psg_strafe_bilanz :
     [Taeter41.vorstand, .aufsichtsrat, .beauftragter, .abwickler].all Taeter41.erfasst = true ∧ Taeter41.stiftungspruefer.erfasst = false ∧ Taeter41.andere.erfasst = false := by
   decide
 
-/-- **Art. VIII:** Ein Wiener Haus, das am 1. Mai 1993 einer Liechtensteiner Stiftung gehörte, blieb steuerfrei, wenn die Privatstiftung bis Ende 1995 angemeldet wurde. -/
+/-- **§ 41 Z 1 bis 3:** Strafbar war, wer die Lage der Privatstiftung falsch darstellte oder Erhebliches verschwieg. Gegenüber dem Prüfer, im Anhang und im Lagebericht genügte auch
+    eine andere falsche Angabe. -/
+theorem psg_tathandlungen_bilanz :
+    [Ort41.vermoegensstand, .auskunftAnPruefer, .anhangOderLagebericht].all (fun o => tathandlung41 o .verhaeltnisseUnrichtig && tathandlung41 o .erheblichesVerschwiegen) = true ∧
+    tathandlung41 .auskunftAnPruefer .andereFalscheAngabe = true ∧ tathandlung41 .anhangOderLagebericht .andereFalscheAngabe = true ∧
+    tathandlung41 .vermoegensstand .andereFalscheAngabe = false ∧ tathandlung41 .vermoegensstand .unerheblichesVerschwiegen = false ∧
+    tathandlung41 .auskunftAnPruefer .unerheblichesVerschwiegen = false ∧ tathandlung41 .anderswo .verhaeltnisseUnrichtig = false := by
+  decide
+
+/-- **Art. VIII:** Ein Wiener Haus, das am 1. Mai 1993 einer Liechtensteiner Stiftung gehörte, blieb steuerfrei, wenn die Privatstiftung bis Ende 1995 angemeldet wurde. Der letzte Tag war ein Sonntag;
+    ob der 2. Jänner 1996 noch genügte, ist offen. -/
 theorem psg_steuerbefreiung_1995 :
-    steuerfrei (.realvermoegen true) true (kt 1995 12 31) = .besteht ∧ steuerfrei (.realvermoegen true) true (kt 1996 1 1) = .nichtGeregelt ∧
+    steuerfrei (.realvermoegen true) true (kt 1995 12 31) = .besteht ∧ steuerfrei (.realvermoegen true) true (kt 1996 1 1) = .offen ∧
+    steuerfrei (.realvermoegen true) true (kt 1996 1 2) = .offen ∧ steuerfrei (.realvermoegen true) true (kt 1996 1 3) = .nichtGeregelt ∧ steuerfrei (.realvermoegen true) false (kt 1996 1 2) = .nichtGeregelt ∧
     steuerfrei (.realvermoegen true) false (kt 1995 12 31) = .nichtGeregelt ∧ steuerfrei (.realvermoegen false) true (kt 1995 12 31) = .nichtGeregelt ∧
     (Vermoegen.nutzungsrecht true).inlaendisch = true ∧ (Vermoegen.buecherlichesRecht true).inlaendisch = true ∧ (Vermoegen.forderung true).inlaendisch = true ∧
     (Vermoegen.forderung false).inlaendisch = false ∧ (Vermoegen.beteiligung true 0 0).inlaendisch = true ∧ (Vermoegen.beteiligung false 75 0).inlaendisch = true ∧

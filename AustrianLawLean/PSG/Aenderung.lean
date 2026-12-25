@@ -19,7 +19,8 @@ Den Widerruf rechnet `PSG.Privatstiftung.widerrufZulaessig`.
 Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 33 und 39 (Justiz), gelesen als Rechtssätze.
 
 * **OGH RS0120753:** Bei einem umfassenden Vorbehalt ist »grundsätzlich jede Änderung der Stiftungsurkunde zulässig«, auch die des Zwecks und der Begünstigten.
-* **OGH RS0127006:** Ein Recht zum Widerruf kann nach dem Entstehen nicht mehr dazukommen. Fehlt es, sind auch Änderungen unzulässig, die einem Widerruf gleichkommen (6 Ob 237/15v).
+* **OGH RS0127006:** Ein Recht zum Widerruf kann nach dem Entstehen nicht mehr dazukommen. Nach ‚herrschender Auffassung‘ sind dann auch Änderungen unzulässig, die einem Widerruf gleichkommen; das gibt 6 Ob 237/15v (Punkt 4.2) wieder, sah im
+  entschiedenen Fall aber keine solche Änderung. Das Modell folgt dieser Auffassung (`Inhalt.kommtWiderrufGleich`).
 * **OGH RS0129737:** Haben sich die Stifter nur bestimmte Änderungen vorbehalten, darf der Vorstand die übrigen vornehmen.
 * **OGH RS0118724:** Allgemein geänderte Verhältnisse genügen nicht; sie müssen die Stiftung betreffen. Solange ein Widerruf des Stifters aufrecht ist, darf der Vorstand ihn nicht durch eine Änderung unterlaufen (6 Ob 261/09i).
 * **OGH RS0119233:** Ein geschäftsunfähiger Stifter ist nicht »weggefallen«.
@@ -33,8 +34,10 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 33 und 39 (Justiz
 
 ## Befunde
 
-* **Stirbt einer von zwei Stiftern, ist der andere blockiert** (`psg_aenderung_wegfall`), wenn die Urkunde nichts vorsieht. Dafür kann dann der Vorstand ändern.
-* **Demenz ist kein Wegfall** (`psg_aenderung_geschaeftsunfaehig`): Der Vorstand darf nicht einspringen; es handelt eine Vertretung für den Stifter.
+* **Stirbt einer von zwei Stiftern, ist der andere blockiert** (`psg_aenderung_wegfall`), wenn die Urkunde nichts vorsieht. Dann kann der Vorstand ändern, aber nur bei geänderten Verhältnissen,
+  im Rahmen des Zwecks und mit Genehmigung des Gerichts.
+* **Demenz ist kein Wegfall** (`psg_aenderung_geschaeftsunfaehig`): Wegen der Demenz allein darf der Vorstand nicht einspringen; hat sich der Stifter Änderungen vorbehalten, handelt eine Vertretung.
+  Was nicht vorbehalten ist, kann der Vorstand in den engen Grenzen des Gesetzes ändern, mit und ohne Demenz.
 * **Streiten die Stifter, entscheidet am Ende der Vorstand** (`psg_aenderung_vorstand`), aber nur in den engen Grenzen des Gesetzes.
 * **Der Zweck ist nur für die Stifter verhandelbar** (`psg_aenderung_zweck`): Der Vorstand darf ihn nie aufgeben.
 
@@ -45,7 +48,8 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 33 und 39 (Justiz
 
 ## Auslegung
 
-* **§ 33 Abs 2 Satz 1:** Nach dem Wegfall eines Stifters können die übrigen nur ändern, wenn die Stiftungsurkunde es erlaubt. RS0125390 sagt das zum Widerruf und stützt sich dabei auch auf § 33 Abs 2.
+* **§ 33 Abs 2 Satz 1:** Nach dem Wegfall eines Stifters können die übrigen nur ändern, wenn die Stiftungsurkunde es erlaubt. Dazu 6 Ob 136/09g (Punkt 3.1):
+  »Schon der Wortlaut des § 3 Abs 2 PSG spricht dafür, dass das Widerrufs- bzw Änderungsrecht nur von allen Stiftern gemeinsam ausgeübt werden kann.« Entschieden wurde dort über einen Widerruf (RS0125390).
 * **§ 33 Abs 1 Satz 2:** Es genügt ein Eintragungshindernis oder eine Änderung der Verhältnisse; beides zusammen ist nicht nötig.
 * **§ 39 Abs 1:** Der Widerruf wirkt auf das Bestehen der Stiftung und braucht deshalb einen Notariatsakt.
 
@@ -56,6 +60,7 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 33 und 39 (Justiz
 ## Nicht modelliert
 
 * Ob sich die Verhältnisse genug geändert haben und ob der Zweck gewahrt ist; das sind Wertungen.
+* Ob sich eine Änderung durch den Vorstand ‚im Rahmen des Notwendigen‘ hält; das verlangen die Erläuterungen zu § 33 Abs 2, das Gesetz sagt es nicht.
 * Wer für geschäftsunfähige Stifter handelt (Erwachsenenschutzrecht).
 
 Keine Rechtsauskunft. Siehe README.
@@ -137,7 +142,7 @@ def aenderungsrechtDerStifter (s : Stifterlage) (uebrigeDuerfenAllein : Bool) (v
   | .einerVonMehrerenWeggefallen => und (ofBool uebrigeDuerfenAllein) vorbehalten
   | .keinerMehr => .nein
 
-/-- **§ 33 Abs 2 Satz 1 mit OGH RS0120753 und RS0127006:** Können die Stifter nach der Eintragung ändern?
+/-- **§ 33 Abs 2 Satz 1 mit OGH RS0120753 und RS0127006:** Können die Stifter nach der Eintragung ändern? Zu `kommtWiderrufGleich` siehe den Modulkopf (6 Ob 237/15v).
     * @key p33/abs2/satz1 -/
 def stifterAendertDanach (s : Stifterlage) (uebrigeDuerfenAllein gemeinsam : Bool) (vorbehalten : Wertung) (i : Inhalt) (widerrufVorbehalten : Bool) : Ausgang :=
   erlaubtWenn (und (und (aenderungsrechtDerStifter s uebrigeDuerfenAllein vorbehalten) (ofBool gemeinsam)) (match i with
@@ -282,10 +287,12 @@ theorem psg_aenderung_wegfall :
     vorstandAendertDanach .einerVonMehrerenWeggefallen true false .ja .ja .ja = .ausgeschlossen ∧ vorstandAendertDanach .keinerMehr true false .ja .ja .ja = .besteht := by
   decide
 
-/-- **OGH RS0119233:** Wird der einzige Stifter geschäftsunfähig, ist er nicht weggefallen. Der Vorstand kann nicht statt ihm ändern. -/
+/-- **OGH RS0119233:** Wird der einzige Stifter geschäftsunfähig, ist er nicht weggefallen. Hat er sich die Änderung vorbehalten, kann der Vorstand nicht statt ihm ändern; ohne
+    Vorbehalt kann er es bei geänderten Verhältnissen, im Rahmen des Zwecks und mit Genehmigung. -/
 theorem psg_aenderung_geschaeftsunfaehig :
     Ereignis.geschaeftsunfaehig.istWegfall = false ∧ Ereignis.gestorben.istWegfall = true ∧ Ereignis.erloschen.istWegfall = true ∧
-    vorstandAendertDanach .alleVorhanden false false .ja .ja .ja = .ausgeschlossen := by
+    vorstandAendertDanach .alleVorhanden false false .ja .ja .ja = .ausgeschlossen ∧ vorstandAendertDanach .alleVorhanden false false .nein .ja .ja = .besteht ∧
+    vorstandAendertDanach .alleVorhanden false false .nein .nein .ja = .ausgeschlossen := by
   decide
 
 /-- **§ 33 Abs 2 Satz 2:** Der Vorstand darf ändern, wenn die Stifter uneinig sind oder sich diese Änderung nicht vorbehalten haben, aber nur bei geänderten Verhältnissen. -/

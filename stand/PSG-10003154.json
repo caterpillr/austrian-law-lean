@@ -774,7 +774,8 @@
       "norm": "PSG §6",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/PSG/Stiftungserklaerung.lean"
+        "AustrianLawLean/PSG/Stiftungserklaerung.lean",
+        "AustrianLawLean/PSG/Auskunft.lean"
       ]
     },
     {

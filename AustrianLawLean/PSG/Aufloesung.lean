@@ -7,7 +7,7 @@ import AustrianLawLean.UGB.RechnungslegungFristen
 /-!
 # Das Ende der Privatstiftung: Auflösung, Abwicklung und Löschung (§§ 35 bis 37 PSG)
 
-Fassung: RIS, Privatstiftungsgesetz (Gesetzesnummer `10003154`), geltende Fassung am 25. Dezember 2026, CC BY 4.0. § 35 (`NOR40119948`), § 36 (`NOR12037042`), § 37 (`NOR12037043`).
+Fassung: RIS, Privatstiftungsgesetz (Gesetzesnummer `10003154`), geltende Fassung am 25. Dezember 2026, CC BY 4.0. § 35 (`NOR40119948`), § 36 (`NOR12037042`), § 37 (`NOR12037043`). Dazu § 43 AußStrG (`NOR40046671`).
 
 * **Auflösen kann nur der Vorstand oder das Gericht,** nicht der Stifter selbst. Ein zulässiger Widerruf zwingt den Vorstand aber dazu.
 * **Eine Familienstiftung läuft nach 100 Jahren aus,** wenn die Letztbegünstigten sie nicht einstimmig verlängern.
@@ -43,7 +43,9 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 35 bis 37 (Justiz
 * **§ 35 Abs 2:** Ob alle Mitglieder zustimmen müssen oder nur alle, die abstimmen, sagt das Gesetz nicht, und die Erläuterungen widersprechen sich: Zu § 28 verlangen sie einen einstimmigen Beschluss
   ‚aller Mitglieder‘, zu § 35 zählen sie Enthaltungen nicht mit. Enthält sich jemand oder fehlt er, ist das Ergebnis offen.
 * **§ 36 Abs 1:** Das Gesetz nennt das „Amtsblatt zur Wiener Zeitung“. Seit 1. Juli 2023 wird stattdessen auf der Plattform EVI veröffentlicht (§ 12 Abs 2 WZEVI-Gesetz, siehe `NO.Amtsantritt.kundmachungsort16`).
-* **§ 36 Abs 1:** Wer sich als Gläubiger zu spät meldet, verliert seine Forderung nicht; das sagt das Gesetz jedenfalls nirgends.
+* **§ 35 Abs 1 Z 5:** Der Beschluss des Gerichts löst erst auf, wenn er rechtskräftig ist; erst dann ändert er die Rechtslage (§ 43 Abs 1 AußStrG).
+* **§ 36 Abs 1 und 2:** Was mit der Forderung geschieht, wenn sich ein Gläubiger zu spät meldet, sagt § 36 nicht. Kennt die Privatstiftung ihn, muss sie den Betrag für ihn hinterlegen, wenn ein Recht dazu besteht
+  (§ 213 Abs 2 AktG, `fuerGlaeubigerHinterlegen`).
 * **§ 36 Abs 2:** § 213 AktG ist aus `AktG.Verteilung212` übernommen; dort ist er ab 1. August 2009 gerechnet, vorher `none`.
 * **§ 36 Abs 3:** Lehnt nur einer von mehreren Letztbegünstigten ab, regelt das Gesetz nicht, wohin sein Teil geht.
 
@@ -60,7 +62,7 @@ Die Fristen dieses Moduls sind keine Gerichtsfristen; die Hemmung im Frühjahr 2
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 35, 36 und 37 PSG, OGH RS0133891, RS0126530, RS0124484, RS0130134 (Auflösungsgründe, Pflicht zum Auflösungsbeschluss, 100 Jahre, Gericht, Gläubigeraufruf, Restvermögen, Löschung) | `psg_aufloesungsgruende`, `psg_aufloesungspflicht`, `psg_hundert_jahre`, `psg_einstimmig`, `psg_aufloesung_gericht`, `psg_glaeubigeraufruf`, `psg_verteilung`, `psg_restvermoegen`, `psg_loeschung`
+-- Modultabelle: §§ 35, 36 und 37 PSG, OGH RS0133891, RS0126530, RS0124484, RS0130134 (Auflösungsgründe, Pflicht zum Auflösungsbeschluss, 100 Jahre, Gericht, Gläubigeraufruf, Restvermögen, Löschung) | `psg_aufloesungsgruende`, `psg_aufloesungspflicht`, `psg_hundert_jahre`, `psg_einstimmig`, `psg_aufloesung_gericht`, `psg_glaeubigeraufruf`, `psg_verteilung`, `psg_hinterlegung`, `psg_restvermoegen`, `psg_loeschung`
 
 namespace AustrianLawLean.PSG.Aufloesung
 
@@ -91,7 +93,9 @@ inductive Grund where
   | widerrufDesStifters
   deriving DecidableEq, Repr
 
-/-- **§ 35 Abs 1 und 5:** Ist die Privatstiftung aufgelöst? Bei Z 1 und 4 erst mit der Eintragung im Firmenbuch, bei Z 2, 3 und 5 sofort.
+/-- **§ 35 Abs 1 und 5:** Ist die Privatstiftung aufgelöst? Bei Z 1 und 4 erst mit der Eintragung im Firmenbuch, bei Z 2 und 3 sofort,
+    bei Z 5 mit der Rechtskraft des Gerichtsbeschlusses (§ 43 Abs 1 AußStrG). `gerichtsbeschlussRechtskraeftig` zählt nur bei Z 5.
+    * @key 20003047/p43/abs1
     * @key p35/abs1/satz1
     * @key p35/abs1/z1
     * @key p35/abs1/z2
@@ -99,10 +103,11 @@ inductive Grund where
     * @key p35/abs1/z4
     * @key p35/abs1/z5
     * @key p35/abs5/satz2 -/
-def Grund.aufgeloest (g : Grund) (eingetragen : Bool) : Ausgang :=
+def Grund.aufgeloest (g : Grund) (eingetragen gerichtsbeschlussRechtskraeftig : Bool) : Ausgang :=
   match g with
   | .dauerAbgelaufen | .beschlussDesVorstands => folgeWenn (ofBool eingetragen)
-  | .konkursEroeffnet | .mangelsVermoegensNichtEroeffnet | .beschlussDesGerichts => .besteht
+  | .beschlussDesGerichts => folgeWenn (ofBool gerichtsbeschlussRechtskraeftig)
+  | .konkursEroeffnet | .mangelsVermoegensNichtEroeffnet => .besteht
   | .sanierungsverfahrenEroeffnet | .widerrufDesStifters => .nichtGeregelt
 
 /-- Wie die Auflösung ins Firmenbuch kommt. -/
@@ -227,6 +232,12 @@ def rechtzeitigAngemeldet (veroeffentlicht gemeldet : KalenderTag) : Wertung := 
 def uebertragungErlaubt (aufruf : Option KalenderTag) (tag : KalenderTag) (nochNichtZahlbar strittig : Wertung) (sicherheitGeleistet : Bool) : Option Ausgang :=
   AktG.Verteilung212.verteilungZulaessig213 (Grundlagen.Fristende.argKalender .offen) aufruf tag nochNichtZahlbar strittig sicherheitGeleistet
 
+/-- **§ 36 Abs 2 Satz 1 mit § 213 Abs 2 AktG:** Muss der geschuldete Betrag für diesen Gläubiger hinterlegt werden? Wenn die Privatstiftung ihn kennt, er sich nicht meldet und ein Recht
+    zur Hinterlegung besteht (§ 1425 ABGB; Wertung). `none` vor dem 1. August 2009.
+    * @key p36/abs2/satz1 -/
+def fuerGlaeubigerHinterlegen (tag : KalenderTag) (bekannt meldetSich : Bool) (rechtZurHinterlegung : Wertung) : Option Ausgang :=
+  AktG.Verteilung212.hinterlegung213 tag.1 bekannt meldetSich rechtZurHinterlegung
+
 /-- Wer den Rest bekommt. -/
 inductive Empfaenger where
   | stifter
@@ -294,12 +305,13 @@ def nachtragsabwicklung (weitereMassnahmenNoetig : Bool) : List Nachabwickler :=
 
 /-! ## Sätze und Beispiele -/
 
-/-- **§ 35 Abs 1, 5 und 6:** Der Beschluss des Vorstands wirkt erst mit der Eintragung, der Konkurs sofort. Ein Sanierungsverfahren und der Widerruf allein lösen nicht auf. -/
+/-- **§ 35 Abs 1, 5 und 6:** Der Beschluss des Vorstands wirkt erst mit der Eintragung, der Konkurs sofort, der Beschluss des Gerichts mit der Rechtskraft. Ein Sanierungsverfahren und der Widerruf allein lösen nicht auf. -/
 theorem psg_aufloesungsgruende :
-    Grund.beschlussDesVorstands.aufgeloest false = .nichtGeregelt ∧ Grund.beschlussDesVorstands.aufgeloest true = .besteht ∧
-    Grund.dauerAbgelaufen.aufgeloest false = .nichtGeregelt ∧ Grund.dauerAbgelaufen.aufgeloest true = .besteht ∧ Grund.konkursEroeffnet.aufgeloest false = .besteht ∧
-    Grund.mangelsVermoegensNichtEroeffnet.aufgeloest false = .besteht ∧ Grund.beschlussDesGerichts.aufgeloest false = .besteht ∧
-    Grund.sanierungsverfahrenEroeffnet.aufgeloest true = .nichtGeregelt ∧ Grund.widerrufDesStifters.aufgeloest true = .nichtGeregelt ∧
+    Grund.beschlussDesVorstands.aufgeloest false true = .nichtGeregelt ∧ Grund.beschlussDesVorstands.aufgeloest true false = .besteht ∧
+    Grund.dauerAbgelaufen.aufgeloest false true = .nichtGeregelt ∧ Grund.dauerAbgelaufen.aufgeloest true false = .besteht ∧ Grund.konkursEroeffnet.aufgeloest false false = .besteht ∧
+    Grund.mangelsVermoegensNichtEroeffnet.aufgeloest false false = .besteht ∧ Grund.beschlussDesGerichts.aufgeloest false true = .besteht ∧
+    Grund.beschlussDesGerichts.aufgeloest true false = .nichtGeregelt ∧
+    Grund.sanierungsverfahrenEroeffnet.aufgeloest true true = .nichtGeregelt ∧ Grund.widerrufDesStifters.aufgeloest true true = .nichtGeregelt ∧
     Grund.beschlussDesVorstands.eintragungsweg = some .anmeldungDurchVorstand ∧ Grund.dauerAbgelaufen.eintragungsweg = some .anmeldungDurchVorstand ∧
     Grund.konkursEroeffnet.eintragungsweg = some .vonAmtsWegen ∧ Grund.mangelsVermoegensNichtEroeffnet.eintragungsweg = some .vonAmtsWegen ∧
     Grund.beschlussDesGerichts.eintragungsweg = some .vonAmtsWegen ∧ Grund.sanierungsverfahrenEroeffnet.eintragungsweg = none ∧
@@ -367,6 +379,13 @@ theorem psg_verteilung :
     uebertragungErlaubt (some (kt 2025 4 3)) (kt 2026 4 4) .nein .nein false = some .offen ∧
     uebertragungErlaubt none (kt 2026 3 4) .nein .nein true = some .ausgeschlossen := by
   decide +kernel
+
+/-- **§ 36 Abs 2 mit § 213 Abs 2 AktG:** Meldet sich ein Gläubiger nicht, den die Privatstiftung kennt, hinterlegt sie den Betrag für ihn, wenn sie das Recht dazu hat. -/
+theorem psg_hinterlegung :
+    fuerGlaeubigerHinterlegen (kt 2026 3 4) true false .ja = some .besteht ∧ fuerGlaeubigerHinterlegen (kt 2026 3 4) true false .nein = some .nichtGeregelt ∧
+    fuerGlaeubigerHinterlegen (kt 2026 3 4) true false .offen = some .offen ∧ fuerGlaeubigerHinterlegen (kt 2026 3 4) false false .ja = some .nichtGeregelt ∧
+    fuerGlaeubigerHinterlegen (kt 2026 3 4) true true .ja = some .nichtGeregelt ∧ fuerGlaeubigerHinterlegen (kt 2009 7 31) true false .ja = none := by
+  decide
 
 /-- **§ 36 Abs 2 bis 5:** Ohne Letztbegünstigten und ohne andere Regelung geht der Rest an die Republik, nach einem Widerruf an den Stifter. Mehrere teilen gleich. -/
 theorem psg_restvermoegen :

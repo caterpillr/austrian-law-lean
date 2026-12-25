@@ -123,7 +123,7 @@ theorem frage_privatstiftung_sonderpruefung :
 
 open PSG.Aenderung in
 /-- **Frage:** Sie haben mit Ihrem Mann eine Privatstiftung errichtet und sich beide Änderungen vorbehalten. Ihr Mann ist gestorben. Können Sie die Begünstigten jetzt allein ändern?
-    **Antwort:** Nur wenn die Stiftungsurkunde das für diesen Fall erlaubt. Sonst kann nur noch der Vorstand ändern, und zwar nur bei geänderten Verhältnissen, im Rahmen des Zwecks und mit Genehmigung des Gerichts. (§ 3 Abs 2, § 33 Abs 2 PSG) -/
+    **Antwort:** Nein, außer die Stiftungsurkunde erlaubt es für diesen Fall. Sonst kann nur noch der Vorstand ändern, und zwar nur bei geänderten Verhältnissen, im Rahmen des Zwecks und mit Genehmigung des Gerichts. (§ 3 Abs 2, § 33 Abs 2 PSG) -/
 theorem frage_privatstiftung_witwe_aendert :
     stifterAendertDanach .einerVonMehrerenWeggefallen false true .ja .gewoehnlich false = .ausgeschlossen ∧
     stifterAendertDanach .einerVonMehrerenWeggefallen true true .ja .gewoehnlich false = .besteht ∧
@@ -142,10 +142,11 @@ theorem frage_privatstiftung_widerruf_nachholen :
 
 open PSG.Aufloesung ZPO.UebergangRegel in
 /-- **Frage:** Eine Privatstiftung, die Ihre Familie versorgen soll, steht seit 2. März 1994 im Firmenbuch. Läuft sie ewig?
-    **Antwort:** Nein. Nach 100 Jahren, also im März 2094, muss der Vorstand sie auflösen. Die Letztbegünstigten können sie vorher einstimmig verlängern, jedes Mal um höchstens 100 Jahre. (§ 35 Abs 2 Z 3 PSG) -/
+    **Antwort:** Nein, nicht von selbst. Nach 100 Jahren, also im März 2094, muss der Vorstand sie auflösen, wenn nicht alle Letztbegünstigten sie verlängern. Verlängern können sie öfter, jedes Mal um höchstens 100 Jahre. (§ 35 Abs 2 Z 3 PSG) -/
 theorem frage_privatstiftung_hundert_jahre :
     familienstiftung.vorstandMussAufloesen (kt 2094 3 1) = .nichtGeregelt ∧ familienstiftung.vorstandMussAufloesen (kt 2094 3 3) = .besteht ∧
-    { familienstiftung with verlaengerungen := [100] }.vorstandMussAufloesen (kt 2094 3 3) = .nichtGeregelt := by
+    { familienstiftung with verlaengerungen := [100] }.vorstandMussAufloesen (kt 2094 3 3) = .nichtGeregelt ∧
+    { familienstiftung with verlaengerungen := [100, 100] }.vorstandMussAufloesen (kt 2194 3 3) = .nichtGeregelt := by
   decide +kernel
 
 open PSG.Aufloesung in
@@ -153,7 +154,7 @@ open PSG.Aufloesung in
     **Antwort:** Sie selbst, wenn die Stiftungserklärung nichts anderes sagt. Vorher löst der Vorstand die Privatstiftung auf, und die Schulden werden bezahlt. (§ 35 Abs 2 Z 1, § 36 Abs 4 PSG) -/
 theorem frage_privatstiftung_widerruf_vermoegen :
     (Rest.mk true false true true false).empfaenger = .stifter ∧ (Rest.mk true true true true false).empfaenger = .letztbegunstigter ∧
-    Grund.widerrufDesStifters.aufgeloest true = .nichtGeregelt := by
+    Grund.widerrufDesStifters.aufgeloest true false = .nichtGeregelt := by
   decide
 
 open PSG.Aufloesung ZPO.UebergangRegel in

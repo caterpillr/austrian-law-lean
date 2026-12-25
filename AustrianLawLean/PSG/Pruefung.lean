@@ -37,6 +37,8 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 18, 21, 29 und 32
   liegen (§ 245a), nicht aber am Ende (§ 267a) und nicht bei der einzeln genannten Bestimmung (§ 243a).
 * **§ 21 Abs 2 mit § 275 UGB:** Die Größe der Privatstiftung bestimmt sich nach den Zahlen des § 221 UGB, obwohl § 18 ihn nicht nennt; sonst liefe die Grenze leer.
 * **§ 29:** Mehrere Schuldige können nach allgemeinem Recht gemeinsam haften; das schließt § 29 nach den Erläuterungen nicht aus. Ob es so ist, richtet sich nach §§ 1301 und 1302 ABGB und wird hier nicht gerechnet.
+* **§ 32 mit § 14 Abs 4 UGB:** Bei Mitteilungen auf einem üblichen Vordruck entfallen die Angaben „nach Abs. 1 und 2“ des § 14 UGB. Ob damit auch Zustellanschrift und Stiftungsvorstand wegfallen, die erst § 32
+  verlangt, sagt das Gesetz nicht. Fehlt dort eine davon, gibt es kein Ergebnis (`none`).
 * **§ 32:** Angaben über das Kapital gibt es nicht, weil die Privatstiftung kein Kapital hat (Erläuterungen).
 
 ## Zeitlicher Bereich
@@ -163,11 +165,11 @@ def berichtVorlegen : Gegenueber → Ausgang
   | .anderesStiftungsorgan => .besteht
   | _ => .nichtGeregelt
 
-/-- **§ 21 Abs 4 mit OGH RS0128621:** Muss das Gericht den Streit entscheiden? Nötig sind ein Streit zwischen Prüfer und anderem Organ, der Antrag eines Organs und ein konkreter
-    Sachverhalt aus einer bestimmten Prüfung, der für sie wichtig ist.
+/-- **§ 21 Abs 4 mit OGH RS0128621:** Muss das Gericht den Streit entscheiden? Nötig sind ein Streit zwischen Prüfer und anderem Organ darüber, wie das Gesetz oder die
+    Stiftungserklärung auszulegen oder anzuwenden ist, der Antrag eines Organs und ein konkreter Sachverhalt aus einer bestimmten Prüfung, der für sie wichtig ist.
     * @key p21/abs4 -/
-def gerichtEntscheidet (zwischenPrueferUndOrgan antragEinesOrgans : Bool) (konkretUndWichtigFuerPruefung : Wertung) : Ausgang :=
-  folgeWenn (und (ofBool (zwischenPrueferUndOrgan && antragEinesOrgans)) konkretUndWichtigFuerPruefung)
+def gerichtEntscheidet (zwischenPrueferUndOrgan antragEinesOrgans : Bool) (umAuslegungOderAnwendung konkretUndWichtigFuerPruefung : Wertung) : Ausgang :=
+  folgeWenn (und (ofBool (zwischenPrueferUndOrgan && antragEinesOrgans)) (und umAuslegungOderAnwendung konkretUndWichtigFuerPruefung))
 
 /-! ## Haftung (§ 21 Abs 2, § 29) -/
 
@@ -197,11 +199,13 @@ def Organmitglied.hoechstbetrag (o : Organmitglied) (groesse : UGB.Rechnungslegu
     * @key p21/abs2/satz2 -/
 def verjaehrtGegenPruefer (beginn tag : KalenderTag) : Wertung := UGB.PruefungsberichtBestaetigungsvermerkHaftung.verjaehrt beginn.1 tag.1
 
-/-- Lief die Frist im Frühjahr 2020, als die Tage vom 22. März bis 30. April nicht mitzählten? Geprüft für drei Jahre ab jeder Kenntnis und für dreißig Jahre ab der Handlung. Der
-    21. März 2020 war ein Samstag: Eine Frist, die dort endete, wäre erst am Montag abgelaufen. -/
+/-- Lief die Frist im Frühjahr 2020, als die Tage vom 22. März bis 30. April nicht mitzählten? Geprüft für drei Jahre ab dem Tag, an dem Schaden, Schädiger und Ursache alle
+    bekannt waren (`ABGB.VerjaehrungSchadenersatz.kenntnis`), und für dreißig Jahre ab der Handlung. Die drei Jahre
+    zählen nicht, wenn die dreißig schon vorher um waren oder wenn sie wegen einer schweren Straftat nicht gelten. Der 21. März 2020 war ein Samstag: Eine Frist, die dort endete, wäre erst am Montag abgelaufen. -/
 def liefImFruehjahr2020 (f : ABGB.VerjaehrungSchadenersatz.Fall) (klage : KalenderTag) : Bool :=
   let betroffen (beginn ende : Datum) : Bool := Datum.le beginn ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 21⟩ ende
-  ([f.schaden, f.schaediger, f.ursache].filterMap (·.tatsaechlich)).any (fun d => betroffen d (d.plusJahre 3)) ||
+  let kurz : Option Datum := if f.vorsatzstraftat || Datum.lt (f.handlung.plusJahre 30) ⟨2020, 3, 21⟩ then none else ABGB.VerjaehrungSchadenersatz.kenntnis f
+  kurz.any (fun d => betroffen d (d.plusJahre 3)) ||
     (betroffen f.handlung (f.handlung.plusJahre 30) && Datum.lt (f.handlung.plusJahre 30) klage.1)
 
 /-- **§ 29 mit § 1489 ABGB, OGH RS0134172:** Ist der Anspruch gegen ein anderes Mitglied verjährt? Drei Jahre ab Kenntnis von Schaden und Schädiger, sonst dreißig.
@@ -219,15 +223,16 @@ inductive Fehlt32 where
   | stiftungsvorstand
   deriving DecidableEq, Repr
 
-/-- **§ 32 mit § 14 UGB:** Was fehlt auf dem Geschäftsbrief, dem Bestellschein oder der Webseite einer eingetragenen Privatstiftung? `none`: Ob § 14 UGB gilt, ist offen (kein
-    bestimmter Empfänger, üblicher Vordruck).
+/-- **§ 32 mit § 14 UGB:** Was fehlt auf dem Geschäftsbrief, dem Bestellschein oder der Webseite einer eingetragenen Privatstiftung? `none`: Es ist offen, ob § 14 UGB gilt, oder
+    ob bei einem üblichen Vordruck die Angaben aus § 32 trotzdem nötig sind und eine davon fehlt.
     * @key p32/t1 -/
 def fehltAufBrief (inAbwicklung : Bool) (s : Schriftstueck) (a : Angaben) (zustellanschrift vorstand : Bool) : Option (List Fehlt32) :=
   let u := { UGB.Geschaeftsbriefe.unternehmerVon .sonstige with inLiquidation := inAbwicklung }
-  match und (UGB.Geschaeftsbriefe.erfasst u s) (nicht (UGB.Geschaeftsbriefe.ausnahme s)) with
-  | .offen => none
-  | .nein => some []
-  | .ja => some ((UGB.Geschaeftsbriefe.fehlend u true s a).map .nachUGB ++ (if zustellanschrift then [] else [.zustellanschrift]) ++
+  match UGB.Geschaeftsbriefe.erfasst u s, UGB.Geschaeftsbriefe.ausnahme s with
+  | .nein, _ => some []
+  | .ja, .ja => if zustellanschrift && vorstand then some [] else none
+  | .offen, _ | _, .offen => none
+  | .ja, .nein => some ((UGB.Geschaeftsbriefe.fehlend u true s a).map .nachUGB ++ (if zustellanschrift then [] else [.zustellanschrift]) ++
       (if vorstand then [] else [.stiftungsvorstand]))
 
 /-! ## Sätze und Beispiele -/
@@ -262,10 +267,11 @@ theorem psg_verschwiegenheit :
     berichtVorlegen .mitPruefungBetraut = .nichtGeregelt ∧ berichtVorlegen .begunstigter = .nichtGeregelt := by
   decide
 
-/-- **§ 21 Abs 4:** Ein bloß theoretischer Streit kommt nicht vor Gericht, ebenso wenig einer zwischen anderen oder ohne Antrag eines Organs. -/
+/-- **§ 21 Abs 4:** Ein bloß theoretischer Streit kommt nicht vor Gericht, ebenso wenig einer nur über Tatsachen, einer zwischen anderen oder einer ohne Antrag eines Organs. -/
 theorem psg_streit_mit_pruefer :
-    gerichtEntscheidet true true .ja = .besteht ∧ gerichtEntscheidet true true .nein = .nichtGeregelt ∧ gerichtEntscheidet true true .offen = .offen ∧
-    gerichtEntscheidet false true .ja = .nichtGeregelt ∧ gerichtEntscheidet true false .ja = .nichtGeregelt := by
+    gerichtEntscheidet true true .ja .ja = .besteht ∧ gerichtEntscheidet true true .ja .nein = .nichtGeregelt ∧ gerichtEntscheidet true true .ja .offen = .offen ∧
+    gerichtEntscheidet true true .nein .ja = .nichtGeregelt ∧ gerichtEntscheidet true true .offen .ja = .offen ∧
+    gerichtEntscheidet false true .ja .ja = .nichtGeregelt ∧ gerichtEntscheidet true false .ja .ja = .nichtGeregelt := by
   decide
 
 /-- **§ 29:** Pflichtverletzung, Verschulden und Schaden müssen zusammenkommen. -/
@@ -305,7 +311,8 @@ theorem psg_verjaehrung_karfreitag :
   decide +kernel
 
 /-- **§ 29 mit § 1489 ABGB, Frühjahr 2020:** Wer den Schaden am 2. März 2020 kannte, hatte mehr als drei Jahre Zeit. Wie lange genau, rechnet dieses Modul nicht: Am 3. März 2023 ist es
-    `offen`. War die Frist am 20. März 2020 schon vorbei oder begann sie erst am 1. Mai 2020, ändert sich nichts. -/
+    `offen`. War die Frist am 20. März 2020 schon vorbei oder begann sie erst am 1. Mai 2020, ändert sich nichts. Sie begann erst, als auch der
+    Schädiger bekannt war: War der Schaden seit 2018 bekannt, der Schädiger aber erst seit 2024, zählt nur 2024. -/
 theorem psg_verjaehrung_fruehjahr2020 :
     let f (jahr monat tag : Nat) : ABGB.VerjaehrungSchadenersatz.Fall :=
       let am : ABGB.VerjaehrungSchadenersatz.Wissen := { tatsaechlich := some ⟨jahr, monat, tag⟩ }
@@ -315,16 +322,27 @@ theorem psg_verjaehrung_fruehjahr2020 :
     verjaehrtGegenAndere (f 2017 3 20) (kt 2020 3 24) false = .ja ∧ verjaehrtGegenAndere (f 2017 3 21) (kt 2020 3 24) false = .offen ∧
     liefImFruehjahr2020 { f 2024 3 1 with handlung := ⟨1994, 3, 2⟩ } (kt 2024 3 4) = true ∧ liefImFruehjahr2020 { f 2024 3 1 with handlung := ⟨1994, 3, 2⟩ } (kt 2024 3 2) = false ∧
     liefImFruehjahr2020 { f 2024 3 1 with handlung := ⟨1990, 3, 21⟩ } (kt 2024 3 4) = true ∧ liefImFruehjahr2020 { f 2024 3 1 with handlung := ⟨1990, 3, 20⟩ } (kt 2024 3 4) = false ∧
-    liefImFruehjahr2020 { f 2024 3 1 with schaden := { tatsaechlich := some ⟨2020, 3, 2⟩ } } (kt 2024 3 4) = true ∧
-    liefImFruehjahr2020 { f 2024 3 1 with ursache := { tatsaechlich := some ⟨2020, 3, 2⟩ } } (kt 2024 3 4) = true := by
+    verjaehrtGegenAndere (f 2018 3 2) (kt 2021 3 3) false = .offen ∧
+    verjaehrtGegenAndere { f 2018 3 2 with schaediger := { tatsaechlich := some ⟨2024, 3, 1⟩ } } (kt 2027 3 1) false = .nein ∧
+    verjaehrtGegenAndere { f 2018 3 2 with schaediger := { tatsaechlich := some ⟨2024, 3, 1⟩ } } (kt 2027 3 2) false = .ja ∧
+    verjaehrtGegenAndere { f 2019 1 2 with handlung := ⟨1990, 3, 20⟩, schadenseintritt := ⟨1990, 3, 20⟩ } (kt 2023 3 2) false = .ja ∧
+    verjaehrtGegenAndere { f 2019 1 2 with handlung := ⟨1990, 3, 21⟩, schadenseintritt := ⟨1990, 3, 21⟩ } (kt 2023 3 2) false = .offen ∧
+    verjaehrtGegenAndere { f 2017 5 2 with handlung := ⟨1991, 1, 2⟩, schadenseintritt := ⟨1991, 1, 2⟩ } (kt 2020 6 10) false = .offen ∧
+    liefImFruehjahr2020 { f 2018 3 2 with vorsatzstraftat := true } (kt 2027 3 2) = false ∧
+    liefImFruehjahr2020 { f 2018 3 2 with schaediger := {} } (kt 2027 3 2) = false := by
   decide +kernel
 
-/-- **§ 32:** Zu den Angaben, die jedes eingetragene Unternehmen macht, kommen Zustellanschrift und Vorstand. In der Abwicklung muss auch das auf dem Brief stehen. -/
+/-- **§ 32:** Zu den Angaben, die jedes eingetragene Unternehmen macht, kommen Zustellanschrift und Vorstand. In der Abwicklung muss auch das auf dem Brief stehen. Fehlt
+    eine der beiden auf einem üblichen Vordruck, ist es offen. -/
 theorem psg_geschaeftsbriefe :
     fehltAufBrief false UGB.Geschaeftsbriefe.brief UGB.Geschaeftsbriefe.alleAngaben true true = some [] ∧
     fehltAufBrief false UGB.Geschaeftsbriefe.brief UGB.Geschaeftsbriefe.alleAngaben false false = some [.zustellanschrift, .stiftungsvorstand] ∧
     fehltAufBrief true UGB.Geschaeftsbriefe.brief UGB.Geschaeftsbriefe.alleAngaben true true = some [.nachUGB .liquidationshinweis] ∧
-    fehltAufBrief false { UGB.Geschaeftsbriefe.brief with vordruck := .ja } UGB.Geschaeftsbriefe.alleAngaben false false = some [] ∧
+    fehltAufBrief false { UGB.Geschaeftsbriefe.brief with vordruck := .ja } UGB.Geschaeftsbriefe.alleAngaben true true = some [] ∧
+    fehltAufBrief true { UGB.Geschaeftsbriefe.brief with vordruck := .ja } UGB.Geschaeftsbriefe.alleAngaben true true = some [] ∧
+    fehltAufBrief false { UGB.Geschaeftsbriefe.brief with vordruck := .ja } UGB.Geschaeftsbriefe.alleAngaben false true = none ∧
+    fehltAufBrief false { UGB.Geschaeftsbriefe.brief with vordruck := .ja } UGB.Geschaeftsbriefe.alleAngaben true false = none ∧
+    fehltAufBrief false { UGB.Geschaeftsbriefe.brief with anBestimmtenEmpfaenger := .offen } UGB.Geschaeftsbriefe.alleAngaben true true = none ∧
     fehltAufBrief false { UGB.Geschaeftsbriefe.brief with vordruck := .offen } UGB.Geschaeftsbriefe.alleAngaben true true = none ∧
     fehltAufBrief false { UGB.Geschaeftsbriefe.brief with anBestimmtenEmpfaenger := .nein } UGB.Geschaeftsbriefe.alleAngaben false false = some [] := by
   decide
