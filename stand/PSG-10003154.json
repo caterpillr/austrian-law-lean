@@ -28,8 +28,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/PSG/Privatstiftung.lean",
-        "AustrianLawLean/Faelle/Zinshaus.lean"
+        "AustrianLawLean/PSG/Stiftungserklaerung.lean"
       ]
     },
     {
@@ -42,8 +43,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/PSG/Privatstiftung.lean",
-        "AustrianLawLean/Faelle/Zinshaus.lean"
+        "AustrianLawLean/PSG/Stiftungserklaerung.lean"
+      ],
+      "historisch": [
+        "NOR12037010"
       ]
     },
     {
@@ -70,8 +75,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/PSG/Privatstiftung.lean",
-        "AustrianLawLean/Faelle/Zinshaus.lean"
+        "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/PSG/Entstehung.lean",
+        "AustrianLawLean/PSG/Privatstiftung.lean"
       ]
     },
     {
@@ -84,8 +90,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/PSG/Privatstiftung.lean",
-        "AustrianLawLean/Faelle/Zinshaus.lean"
+        "AustrianLawLean/PSG/Stiftungserklaerung.lean",
+        "AustrianLawLean/PSG/Stiftungsvorstand.lean"
       ],
       "notiz": "Abs 1 und Abs 2 Z 8"
     },
@@ -99,8 +107,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/PSG/Privatstiftung.lean",
-        "AustrianLawLean/Faelle/Zinshaus.lean"
+        "AustrianLawLean/PSG/Stiftungserklaerung.lean"
       ]
     },
     {
@@ -113,10 +122,17 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/PSG/Privatstiftung.lean",
-        "AustrianLawLean/Faelle/Zinshaus.lean"
+        "AustrianLawLean/PSG/Stiftungsvorstand.lean"
       ],
-      "notiz": "Abs 1 und 2"
+      "notiz": "Abs 1 und 2",
+      "historisch": [
+        "NOR12037021",
+        "NOR40022048",
+        "NOR40070517",
+        "NOR40108893"
+      ]
     },
     {
       "kurz": "PSG",
@@ -161,6 +177,253 @@
         "AustrianLawLean/Faelle/Zinshaus.lean"
       ],
       "notiz": "Abs 2 Z 1"
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12037008",
+      "hash": "sha256:be4626bd149b0893d38a50d4dac0006a9a41ffbdcfea274ac173fdbaf9b03852",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/Stiftungserklaerung.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12037012",
+      "hash": "sha256:1768cd85e2cd01fa7309210483b5dfd3ce38d6188f585850b84c17765a1dd65c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/Stiftungserklaerung.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12036411",
+      "hash": "sha256:f01374eb973a01fb01d62084376ef0ff220e17669de8119fa5de6cbb7f32a3e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/Entstehung.lean"
+      ],
+      "historisch": [
+        "NOR12037018"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12037014",
+      "hash": "sha256:a7f3424d243f4da78f42a65fb3a714155004e27b7a95879916beb167f2047bb9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/Entstehung.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12037017",
+      "hash": "sha256:531aae08a811ee28bcb1d23467c01a3a6f0fe67d8146321dc25944932a936085",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/Entstehung.lean",
+        "AustrianLawLean/PSG/Stiftungspruefer.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12037019",
+      "hash": "sha256:90db4dec10cdcefbba3072f1dda6509cdc93fad62bf9db5f1eb405902aa6f244",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/Entstehung.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12037022",
+      "hash": "sha256:743405847972bb1f4f88dcd1c9b1d336f4db140e16f8d1590e5fb2ed7525f452",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/Stiftungsvorstand.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12037023",
+      "hash": "sha256:fbf088447b1d53255906038231c715db2d007114e614bdbf9100aea3a3552e9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/Stiftungsvorstand.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12037025",
+      "hash": "sha256:7f2f8adf4e18a751f6bf01d28dad795da28fe91b30b4d4671b5bbac6b09521d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/Stiftungsvorstand.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12037026",
+      "hash": "sha256:60a74e4d0d7faa52baa469ef948b83c2e226e04fbca9a92ed2f9df82f8ed4297",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/Stiftungspruefer.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR12037028",
+      "hash": "sha256:fed845a581158f99932930c60a5b34d491000396c71ae388f4346a1a5efbaef8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/Aufsichtsrat.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR12037030",
+      "hash": "sha256:b03398561d9319fb6452a526bf5fb47a90c45a89f565c3a9404324dca66c5018",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/Aufsichtsrat.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR12037031",
+      "hash": "sha256:bc283f2c1bbd492b5ff3ef1209785c23d20d81b86c76950a1232397b77409319",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/Aufsichtsrat.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR12037032",
+      "hash": "sha256:ebe1699041e520a1fa3841f87919a39af04c1535c2010a599f0ffb24f4992b12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/Aufsichtsrat.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40124538",
+      "hash": "sha256:be185ba935225cfeb40eb6e79ede6a1bf0bbf4cd0d6d682852385dafc24f389b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/Aufsichtsrat.lean"
+      ],
+      "historisch": [
+        "NOR12037029"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR12037033",
+      "hash": "sha256:cc897e95c2bb6cbd17601194ebcb91be18dab1b6a188958f7c30b6ba6033d5ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40124536",
+      "hash": "sha256:a3cb9e7f4f5bf2222104f20a72ab891bcd4a00d9c58de775949622b74bdd7b4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/Organe.lean"
+      ],
+      "historisch": [
+        "NOR12037020"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40124539",
+      "hash": "sha256:b6cfd01cb2c3318947ab5f4d3f0c122e3db8658b292ab3e7a7ed5a7ff7b3dd4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PSG/Organe.lean"
+      ],
+      "historisch": [
+        "NOR12037034"
+      ]
     }
   ],
   "judikatur": [
@@ -178,6 +441,228 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/PSG/Privatstiftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/PSG/Stiftungserklaerung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/PSG/Stiftungserklaerung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Entstehung.lean",
+        "AustrianLawLean/PSG/Privatstiftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/PSG/Stiftungserklaerung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/PSG/Stiftungserklaerung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §33",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §35",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Stiftungserklaerung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Stiftungserklaerung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Entstehung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §11",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Entstehung.lean",
+        "AustrianLawLean/PSG/Stiftungspruefer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Entstehung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §13",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Entstehung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §15",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Stiftungsvorstand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §16",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Stiftungsvorstand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §17",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Stiftungsvorstand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §19",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Stiftungsvorstand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §20",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Stiftungspruefer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §22",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Aufsichtsrat.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §23",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Aufsichtsrat.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §24",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Aufsichtsrat.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §25",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Aufsichtsrat.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §26",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Aufsichtsrat.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §14",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Organe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §27",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Organe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §28",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Organe.lean"
       ]
     }
   ]
