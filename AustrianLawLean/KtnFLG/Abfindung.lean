@@ -76,6 +76,8 @@ Abfrage gemacht.
   Niederschrift, Gebäude, Notariatsakt); § 25 Abs 2 Satz 1 bis 3 (Form, Erschließung, unzumutbare Flächen, Betriebserfolg): Wertungen.
 * § 26 bis § 28, § 29, § 30, § 33 und § 34 (besonderer Wert, Nachbewertung, Anpassung der Geldausgleiche, Zusammenlegungsplan,
   Ausgleichungen, Rechtsbeziehungen zu Dritten, Belastungen); § 28a Abs 2 und 3; § 31 Abs 2 bis 4.
+* § 38 bis § 46 (Waldzusammenlegung und Flurbereinigung), darunter § 43 Abs 2: Das Flächenausmaß des Wirtschaftswaldes darf
+  nur mit Zustimmung der Partei um mehr als 50 vH geändert werden.
 * § 35 Abs 1 und 3 (Feststellung der Ersatzgrundstücke, Verträge nach § 1103 ABGB).
 * Übergangsbestimmungen: die der UVP-Novelle betreffen §§ 20a und 20b, nicht diese Bestimmungen; weitere sind nicht untersucht.
 -/
@@ -97,7 +99,8 @@ Zustimmung zugeteilt werden. `ja` heißt: die Zuteilung ist nach diesem Satz nic
 def zuteilbar (stichtag : Datum) (vollstaendigeUmstellung : Wertung) (zustimmung : Bool) : Wertung :=
   if gilt ⟨1979, 8, 8⟩ stichtag then (vollstaendigeUmstellung.nicht).oder (.ofBool zustimmung) else .offen
 
-/-- § 25 Abs 3: Geldabfindung statt Grund (Ermessen). -/
+/-- § 25 Abs 3: Geldabfindung statt Grund (Ermessen). **Annahme:** Die Zustimmung deckt nach § 25 Abs 5 auch die Höhe und ist in
+einer Niederschrift festgehalten. -/
 def geldabfindungKtn (stichtag : Datum) (partei rechtsinhaber : Bool) : Option Geldabfindung :=
   if gilt ⟨1979, 8, 8⟩ stichtag then some (geldabfindung false partei rechtsinhaber) else none
 
@@ -121,6 +124,10 @@ def verhaeltnisOk (stichtag : Datum) (flaecheAlt wertAlt flaecheNeu wertNeu : Na
 
 /-- Voraussetzungen der vorläufigen Übernahme nach § 31 Abs 1 Z 1 bis 4 und das Zustimmungsergebnis. -/
 structure Uebernahme where
+  /-- Einleitungssatz: Der Plan der gemeinsamen Anlagen ist erlassen. -/
+  planErlassen : Bool
+  /-- Einleitungssatz: Der Zusammenlegungsplan ist noch nicht in Rechtskraft. -/
+  vorRechtskraftDesPlanes : Bool
   /-- Z 1: zur zweckmäßigen Bewirtschaftung erforderlich. -/
   erforderlich : Wertung := .offen
   /-- Z 2: Besitzstandsausweis und Bewertungsplan sind in Rechtskraft. -/
@@ -139,14 +146,14 @@ structure Uebernahme where
 /-- § 31 Abs 1: Die Agrarbehörde kann die vorläufige Übernahme anordnen (`ja` heißt: sie darf). `offen` vor dem 1. Jänner 2014. -/
 def uebernahmeZulaessig (stichtag : Datum) (u : Uebernahme) : Wertung :=
   if gilt ⟨2014, 1, 1⟩ stichtag then
-    u.erforderlich.und ((Wertung.ofBool u.ausweisUndPlanRechtskraeftig).und (u.ohneBesondereAufwendungen.und
+    (Wertung.ofBool (u.planErlassen && u.vorRechtskraftDesPlanes)).und (u.erforderlich.und ((Wertung.ofBool u.ausweisUndPlanRechtskraeftig).und (u.ohneBesondereAufwendungen.und
       ((Wertung.ofBool u.abgestecktUndGehoert).und
-        (.ofBool (AustrianLawLean.Flurverfassung.Zustimmung.zweiDrittelZustimmung u.zustimmend u.ablehnend u.schweigend)))))
+        (.ofBool (AustrianLawLean.Flurverfassung.Zustimmung.zweiDrittelZustimmung u.zustimmend u.ablehnend u.schweigend))))))
   else .offen
 
 /-- Muster: alle Voraussetzungen erfüllt, drei Parteien ohne ausdrückliche Zustimmung. -/
 def musterUebernahme : Uebernahme :=
-  { erforderlich := .ja, ausweisUndPlanRechtskraeftig := true, ohneBesondereAufwendungen := .ja, abgestecktUndGehoert := true,
+  { planErlassen := true, vorRechtskraftDesPlanes := true, erforderlich := .ja, ausweisUndPlanRechtskraeftig := true, ohneBesondereAufwendungen := .ja, abgestecktUndGehoert := true,
     zustimmend := 0, ablehnend := 0, schweigend := 3 }
 
 /-! ## § 19 Abs 3, § 32: Anträge und Begehren -/
@@ -167,6 +174,7 @@ def begehrenFrist (uebernahme tag : Datum) : Option Wertung :=
 /-- § 28a Abs 1: Schadenersatz bei gesetzwidriger Abfindung, Beschwerde innerhalb von vier Wochen ab Rechtskraft. -/
 def schadenersatz (gesetzwidrig : Wertung) (rechtskraft beschwerde : Datum) : Option Wertung :=
   if !gilt ⟨2014, 1, 1⟩ rechtskraft then none
+  else if gesetzwidrig == .nein then some .nein
   else if aussetzung2020 rechtskraft (vierWochenEnde rechtskraft) then some .offen
   else if Datum.lt beschwerde rechtskraft then some .offen
   else if Datum.le beschwerde (vierWochenEnde rechtskraft) then some gesetzwidrig
@@ -177,9 +185,11 @@ def schadenersatz (gesetzwidrig : Wertung) (rechtskraft beschwerde : Datum) : Op
 /-- § 35 Abs 2 und 4: Frist zur Kündigung ab Rechtskraft (Pacht drei Monate, Miete ein Monat). -/
 def kuendigungsfrist (miete : Bool) (rechtskraft kuendigung : Datum) : Option Wertung :=
   if gilt ⟨2014, 1, 1⟩ rechtskraft && !aussetzung2020 rechtskraft (rechtskraft.plusMonate (if miete then 1 else 3)) then
-    some (kuendigungRechtzeitig (if miete then 1 else 3) rechtskraft kuendigung) else none
+    some (if Datum.lt kuendigung rechtskraft then .offen
+      else kuendigungRechtzeitig (if miete then 1 else 3) rechtskraft kuendigung) else none
 
-/-- § 35 Abs 2 und 4: Ende des Vertrages nach der Kündigung. -/
+/-- § 35 Abs 2 und 4: Ende des Vertrages nach der Kündigung (setzt eine fristgerechte Kündigung voraus, siehe
+`kuendigungsfrist`; die Funktion prüft das nicht). -/
 def vertragsende (miete : Bool) (kuendigung laufendEnde : Datum) (vereinbart : Option Datum) : Option Ende :=
   if gilt ⟨2014, 1, 1⟩ kuendigung then some (vertragsEnde (if miete then 1 else 3) kuendigung laufendEnde vereinbart) else none
 

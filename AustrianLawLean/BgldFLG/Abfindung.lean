@@ -86,6 +86,8 @@ Abweichung. Zu §§ 15, 20, 22, 26 Abs 5 und 6, 27b und 29 ist keine eigene Abfr
 * § 23 bis § 25 (Nachbewertung, Anpassung der Geldausgleichungen, Zusammenlegungsplan), § 27, § 27a und § 28 (Rechtsbeziehungen zu
   Dritten, Ausgleichungen, Belastungen), § 27b Abs 2 und 3 (Schadensberechnung).
 * § 29 Abs 1 und 3 (Feststellung der Ersatzgrundstücke, Verträge nach § 1103 ABGB).
+* § 31 bis § 45 (Waldzusammenlegung und Flurbereinigung), darunter § 42 Abs 2: Das Flächenausmaß des Wirtschaftswaldes darf
+  nur mit Zustimmung der Partei um mehr als 50 vH geändert werden.
 * Übergangsbestimmungen: nur § 109 gelesen; anhängige Verfahren sind nicht modelliert.
 -/
 
@@ -101,7 +103,8 @@ def gilt (ab stichtag : Datum) : Bool := Datum.le ab stichtag
 
 /-! ## § 20: Geldabfindung, Aufteilung, Vereinigung, Grundstücke außerhalb der Land- und Forstwirtschaft -/
 
-/-- § 20 Abs 2: Geldabfindung statt Grund (Ermessen, `kann`). `none` vor dem 1. Jänner 2014. -/
+/-- § 20 Abs 2: Geldabfindung statt Grund (Ermessen, `kann`). **Annahme:** Die Zustimmung deckt nach § 20 Abs 4 auch die Höhe und
+ist in einer Niederschrift festgehalten. `none` vor dem 1. Jänner 2014. -/
 def geldabfindungBgld (stichtag : Datum) (partei rechtsinhaber : Bool) : Option Geldabfindung :=
   if gilt ⟨2014, 1, 1⟩ stichtag then some (geldabfindung false partei rechtsinhaber) else none
 
@@ -118,7 +121,8 @@ def zuVereinigen (stichtag : Datum) (dientZweck : Wertung) (alleBegehren : Bool)
 /-- § 20 Abs 7: Ob ein Grundstück, das kein land- oder forstwirtschaftliches ist, oder eine Hofstelle in Anspruch genommen werden
 darf. `verwendung`: nur für Grenzänderungen und gemeinsame Anlagen kommt die Inanspruchnahme ohne Zustimmung in Betracht
 (`fuerGrenzeOderAnlage`), und auch dann nur, wenn keine öffentlichen Interessen entgegenstehen. `bergbauBetroffen` verlangt
-daneben die Zustimmung der Bergbauberechtigten. -/
+daneben die Zustimmung der Bergbauberechtigten. **Annahme:** Ohne Zustimmung geht es nur um das notwendige Ausmaß; das
+prüft die Funktion nicht. -/
 def nichtLandwirtschaftlichZulaessig (stichtag : Datum) (eigentuemerZustimmt fuerGrenzeOderAnlage : Bool)
     (keinEntgegenstehendesInteresse : Wertung) (bergbauBetroffen bergbauZustimmt : Bool) : Wertung :=
   if gilt ⟨2014, 1, 1⟩ stichtag then
@@ -155,6 +159,10 @@ def parteiantragRechtzeitig (uebernahme antrag : Datum) : Option Bool :=
 
 /-- Voraussetzungen der vorläufigen Übernahme nach § 26 Abs 1 lit a bis d. -/
 structure Uebernahme where
+  /-- Einleitungssatz: Der Plan der gemeinsamen Anlagen ist erlassen. -/
+  planErlassen : Bool
+  /-- Einleitungssatz: Der Zusammenlegungsplan ist noch nicht in Rechtskraft. -/
+  vorRechtskraftDesPlanes : Bool
   /-- lit a: zur zweckmäßigen Bewirtschaftung erforderlich. -/
   erforderlich : Wertung := .offen
   /-- lit b: Besitzstandsausweis und Bewertungsplan sind in Rechtskraft. -/
@@ -174,14 +182,14 @@ structure Uebernahme where
 anordnen darf sie). `offen` vor dem 1. Jänner 2014. -/
 def uebernahmeZulaessig (stichtag : Datum) (u : Uebernahme) : Wertung :=
   if gilt ⟨2014, 1, 1⟩ stichtag then
-    u.erforderlich.und ((Wertung.ofBool u.ausweisUndPlanRechtskraeftig).und (u.bewirtschaftbar.und
+    (Wertung.ofBool (u.planErlassen && u.vorRechtskraftDesPlanes)).und (u.erforderlich.und ((Wertung.ofBool u.ausweisUndPlanRechtskraeftig).und (u.bewirtschaftbar.und
       ((Wertung.ofBool u.abgestecktUndGehoert).und
-        (.ofBool (AustrianLawLean.Flurverfassung.Zustimmung.zweiDrittelZustimmung u.zustimmend u.ablehnend u.schweigend)))))
+        (.ofBool (AustrianLawLean.Flurverfassung.Zustimmung.zweiDrittelZustimmung u.zustimmend u.ablehnend u.schweigend))))))
   else .offen
 
 /-- Muster: alle Voraussetzungen erfüllt, drei Parteien ohne ausdrückliche Zustimmung. -/
 def musterUebernahme : Uebernahme :=
-  { erforderlich := .ja, ausweisUndPlanRechtskraeftig := true, bewirtschaftbar := .ja, abgestecktUndGehoert := true,
+  { planErlassen := true, vorRechtskraftDesPlanes := true, erforderlich := .ja, ausweisUndPlanRechtskraeftig := true, bewirtschaftbar := .ja, abgestecktUndGehoert := true,
     zustimmend := 0, ablehnend := 0, schweigend := 3 }
 
 /-- Schweigen allein genügt (§ 26 Abs 1 lit e). -/
@@ -200,11 +208,13 @@ def umwidmungImZeitraum (beginn umwidmung : Datum) : Bool :=
 
 /-- § 26 Abs 5 und 6: Wertausgleich in Cent: Werterhöhung je Quadratmeter mal der umgewidmeten Fläche, auf der die
 Alteigentümerin oder der Alteigentümer nicht abgefunden wurde; bei verspätetem Antrag oder Umwidmung außerhalb der zehn Jahre
-null. `none` für eine Umwidmung vor dem 1. Jänner 2014. Ein Antrag vor der Umwidmung ergibt `none`. -/
+null. `none` für eine Umwidmung vor dem 1. Jänner 2014. Ein Antrag vor der Umwidmung ergibt `none`, ebenso ein nach dem rechnerischen Ende gestellter, wenn die Frist die Aussetzung
+2020 berührt. -/
 def wertausgleich (beginn umwidmung antrag : Datum) (erhoehungJeM2 flaeche dortAbgefunden : Nat) : Option Nat :=
   if !gilt ⟨2014, 1, 1⟩ umwidmung || Datum.lt antrag umwidmung then none
   else if umwidmungImZeitraum beginn umwidmung && Datum.le antrag (fristendeAvg33 (umwidmung.plusJahre 3)) then
     some (erhoehungJeM2 * (flaeche - dortAbgefunden))
+  else if umwidmungImZeitraum beginn umwidmung && aussetzung2020 umwidmung (fristendeAvg33 (umwidmung.plusJahre 3)) then none
   else some 0
 
 /-- Wurde die Alteigentümerin oder der Alteigentümer auf der ganzen umgewidmeten Fläche abgefunden, gibt es keinen
@@ -216,7 +226,9 @@ theorem abgefunden_kein_ausgleich (b u a : Datum) (j f d x : Nat) (h : f ≤ d) 
   · simp at hx
   · split at hx
     · simp [Nat.sub_eq_zero_of_le h] at hx; exact hx.symm
-    · simpa using hx.symm
+    · split at hx
+      · simp at hx
+      · simpa using hx.symm
 
 example : wertausgleich ⟨2016, 3, 1⟩ ⟨2024, 1, 15⟩ ⟨2025, 1, 15⟩ 500 1000 1000 = some 0 := by decide +kernel
 
@@ -225,7 +237,8 @@ example :
     wertausgleich ⟨2016, 3, 1⟩ ⟨2026, 3, 2⟩ ⟨2027, 1, 7⟩ 500 1000 400 = some 0 ∧
     wertausgleich ⟨2016, 3, 1⟩ ⟨2024, 1, 15⟩ ⟨2027, 1, 15⟩ 500 1000 400 = some 300000 ∧
     wertausgleich ⟨2016, 3, 1⟩ ⟨2024, 1, 15⟩ ⟨2027, 1, 16⟩ 500 1000 400 = some 0 ∧
-    wertausgleich ⟨2010, 1, 4⟩ ⟨2013, 12, 31⟩ ⟨2016, 1, 4⟩ 500 1000 400 = none := by decide +kernel
+    wertausgleich ⟨2010, 1, 4⟩ ⟨2013, 12, 31⟩ ⟨2016, 1, 4⟩ 500 1000 400 = none ∧
+    wertausgleich ⟨2016, 3, 1⟩ ⟨2017, 4, 18⟩ ⟨2020, 6, 1⟩ 500 1000 400 = none := by decide +kernel
 
 /-! ## § 27b: Schadenersatz -/
 
@@ -233,6 +246,7 @@ example :
 Zusammenlegungsplanes. `none` bei Rechtskraft vor dem 1. Jänner 2014. -/
 def schadenersatz (gesetzwidrig : Wertung) (rechtskraft beschwerde : Datum) : Option Wertung :=
   if !gilt ⟨2014, 1, 1⟩ rechtskraft then none
+  else if gesetzwidrig == .nein then some .nein
   else if aussetzung2020 rechtskraft (vierWochenEnde rechtskraft) then some .offen
   else if Datum.lt beschwerde rechtskraft then some .offen
   else if Datum.le beschwerde (vierWochenEnde rechtskraft) then some gesetzwidrig
@@ -251,9 +265,11 @@ theorem schadenersatz_nach_frist :
 8. September 1979. -/
 def kuendigungsfrist (miete : Bool) (rechtskraft kuendigung : Datum) : Option Wertung :=
   if gilt ⟨1979, 9, 8⟩ rechtskraft && !aussetzung2020 rechtskraft (rechtskraft.plusMonate (if miete then 1 else 3)) then
-    some (kuendigungRechtzeitig (if miete then 1 else 3) rechtskraft kuendigung) else none
+    some (if Datum.lt kuendigung rechtskraft then .offen
+      else kuendigungRechtzeitig (if miete then 1 else 3) rechtskraft kuendigung) else none
 
-/-- § 29 Abs 2 und 4: Ende des Vertrages nach der Kündigung (Pacht: laufendes Pachtjahr, frühestens drei Monate; Miete:
+/-- § 29 Abs 2 und 4: Ende des Vertrages nach der Kündigung (setzt eine fristgerechte Kündigung voraus, siehe
+`kuendigungsfrist`; die Funktion prüft das nicht) (Pacht: laufendes Pachtjahr, frühestens drei Monate; Miete:
 maßgebender Zeitraum nach § 1115 ABGB, mindestens ein Monat Restdauer). -/
 def vertragsende (miete : Bool) (kuendigung laufendEnde : Datum) (vereinbart : Option Datum) : Option Ende :=
   if gilt ⟨1979, 9, 8⟩ kuendigung then some (vertragsEnde (if miete then 1 else 3) kuendigung laufendEnde vereinbart) else none

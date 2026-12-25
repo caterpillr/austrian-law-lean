@@ -74,8 +74,8 @@ example : unterschiedZulaessig 1000000 1050000 = true ∧ unterschiedZulaessig 1
     unterschiedZulaessig 1000000 950000 = true ∧ unterschiedZulaessig 1000000 949999 = false ∧
     ausgleich 1000000 1050000 = -50000 ∧ ausgleich 1000000 950000 = 50000 := by decide
 
-/-- Der Abfindungsanspruch für die Bemessung (Bgld § 21 Abs 1, Ktn § 25 Abs 7): Anspruch, vergrößert um Zuschläge (Teilung
-agrargemeinschaftlicher Grundstücke, Grundzuteilungen) und verkleinert um Abzüge (Geldabfindungen), ferner um den Wert des
+/-- Der Abfindungsanspruch für die Bemessung (Bgld § 21 Abs 1, Ktn § 25 Abs 7): Anspruch, vergrößert um Zuschläge (Grundzuteilungen;
+nur in Kärnten auch die Teilung agrargemeinschaftlicher Grundstücke, § 25 Abs 7 lit c) und verkleinert um Abzüge (Geldabfindungen), ferner um den Wert des
 Grundanteiles für gemeinsame Anlagen, außer dieser wird durch einen Mehrwertzuschlag in Rechnung gestellt. -/
 def bemessungsAnspruch (anspruch zuschlag abzug grundanteil : Nat) (mehrwertzuschlag : Bool) : Nat :=
   anspruch + zuschlag - abzug - (if mehrwertzuschlag then 0 else grundanteil)
