@@ -368,7 +368,9 @@ theorem kommandant_grenzen_ktn :
 theorem misstrauen_grenzen :
     misstrauenAusgesprochen 30 15 10 15 = some true ∧ misstrauenAusgesprochen 30 14 14 14 = some false ∧
     misstrauenAusgesprochen 30 15 9 15 = some false ∧ misstrauenAusgesprochen 30 15 16 15 = none ∧
-    misstrauenAusgesprochen 30 15 10 16 = none ∧ misstrauenAusgesprochen 30 31 20 30 = none ∧ einberufungVerlangt 30 10 = true ∧ einberufungVerlangt 30 9 = false := by
+    misstrauenAusgesprochen 30 15 10 16 = none ∧ misstrauenAusgesprochen 30 31 20 30 = none ∧
+    misstrauenAusgesprochen 30 30 20 30 = some true ∧ misstrauenAusgesprochen 30 15 1 1 = some true ∧
+    misstrauenAusgesprochen 30 15 0 0 = some false ∧ einberufungVerlangt 30 10 = true ∧ einberufungVerlangt 30 9 = false := by
   decide
 
 theorem nachwahl_grenzen :

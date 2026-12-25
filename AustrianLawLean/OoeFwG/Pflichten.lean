@@ -235,7 +235,7 @@ theorem wahlrecht_neu_alt :
     strafeVorgesehen .betriebs .ausschluss ⟨2026, 7, 1⟩ = some false ∧
     strafeVorgesehen .berufs .verweis ⟨2026, 7, 1⟩ = some true := by decide
 
-example : zustaendigKommandant .freiwillige .verweis = some true ∧
+example : zustaendigKommandant .freiwillige .verweis = some true ∧ zustaendigKommandant .freiwillige .verwarnung = some true ∧
     zustaendigKommandant .freiwillige .ausschluss = some false ∧
     zustaendigKommandant .betriebs .dienstgradEntzug = some true ∧ zustaendigKommandant .betriebs .ausschluss = none ∧
     zustaendigKommandant .berufs .dienstgradEntzug = none ∧ dienstgradEntzugBetrieb false = true ∧

@@ -496,7 +496,7 @@ theorem ausschluss_grenzen_noe :
     ausschlussMoeglich { a with vorsatzstrafeMonate := 48, vorsatzstrafeGetilgt := true } ⟨2027, 1, 1⟩ = some .offen ∧
     ausschlussMoeglich { a with vorsatzstrafeMonate := 36, vorsatzstrafeGetilgt := true } ⟨2027, 1, 1⟩ = some .nein ∧
     ausschlussMoeglich { a with eignungFehlt := .offen } ⟨2027, 1, 1⟩ = some .offen ∧
-    ausschlussMoeglich a ⟨2020, 10, 15⟩ = none := by decide
+    ausschlussMoeglich a ⟨2020, 10, 15⟩ = none ∧ ausschlussMoeglich a ⟨2020, 10, 16⟩ = some .nein := by decide
 
 example : anfechtungsfristEnde ⟨2027, 3, 1⟩ = some ⟨2027, 3, 30⟩ ∧ anfechtungsfristEnde ⟨2020, 10, 15⟩ = none := by
   decide +kernel

@@ -467,6 +467,7 @@ theorem abwahl_grenzen :
     enthoben 30 15 10 15 ⟨2026, 8, 19⟩ = none ∧
     enthoben 30 15 16 15 ⟨2027, 1, 1⟩ = none ∧ enthoben 30 15 10 16 ⟨2027, 1, 1⟩ = none ∧
     enthoben 30 31 20 30 ⟨2027, 1, 1⟩ = none ∧
+    enthoben 30 15 1 1 ⟨2027, 1, 1⟩ = some true ∧
     vertrauensversammlungZuBerufen 30 10 ⟨2026, 8, 19⟩ = none := by decide
 
 /-- Endet die Funktion am 1. Juli 2029 und beginnt der reguläre Zeitraum erst 2032, ist binnen zwölf Wochen zu wählen;

@@ -182,7 +182,10 @@ theorem freiwillig_grenzen :
     kreisZugehoerig true true true 17 ⟨2027, 1, 1⟩ = some .ja ∧
     kreisZugehoerig true true true 18 ⟨2027, 1, 1⟩ = none ∧
     kreisZugehoerig false true false 30 ⟨2027, 1, 1⟩ = some .nein ∧
-    kreisZugehoerig false true true 30 ⟨2013, 12, 31⟩ = none := by decide
+    kreisZugehoerig false true true 30 ⟨2013, 12, 31⟩ = none ∧
+    kreisZugehoerig false true true 30 ⟨2014, 1, 1⟩ = some .ja ∧
+    kreisZugehoerig false true true 59 ⟨2027, 1, 1⟩ = some .ja ∧
+    kreisZugehoerig true true true 15 ⟨2027, 1, 1⟩ = some .nein := by decide
 
 example : funktionBis ⟨2027, 3, 1⟩ = ⟨2030, 3, 1⟩ ∧ wahlGueltig true true true = true ∧
     wahlGueltig true true false = false ∧ wahlGueltig true false true = false ∧

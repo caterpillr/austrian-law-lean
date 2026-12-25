@@ -302,6 +302,7 @@ example : wahljahr (2023 + 5) = wahljahr 2023 := by decide
 theorem fristen_beispiele_ooe :
     anfechtungRechtzeitig ⟨2028, 4, 1⟩ ⟨2028, 5, 12⟩ = .ja ∧ anfechtungRechtzeitig ⟨2028, 4, 1⟩ ⟨2028, 5, 15⟩ = .ja ∧
     anfechtungRechtzeitig ⟨2028, 4, 1⟩ ⟨2028, 5, 16⟩ = .nein ∧
+    anfechtungRechtzeitig ⟨2028, 4, 4⟩ ⟨2028, 5, 16⟩ = .ja ∧ anfechtungRechtzeitig ⟨2028, 4, 4⟩ ⟨2028, 5, 17⟩ = .nein ∧
     neugruendungsWahlRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = some .ja ∧
     neugruendungsWahlRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 3, 2⟩ = some .nein ∧
     neugruendungsWahlRechtzeitig ⟨2024, 11, 30⟩ ⟨2025, 1, 1⟩ = none ∧
@@ -322,7 +323,9 @@ theorem kommandant_grenzen_ooe :
     waehlbarKommandant ⟨5, 1, .ja, true, true, true, false, true⟩ ⟨2028, 3, 1⟩ = some .ja ∧
     waehlbarKommandant ⟨5, 1, .offen, true, false, true, false, false⟩ ⟨2028, 3, 1⟩ = some .offen ∧
     waehlbarKommandant ⟨9, 9, .ja, true, false, true, false, false⟩ ⟨2024, 1, 1⟩ = none ∧
-    waehlbarKommandant ⟨9, 9, .ja, true, false, false, false, false⟩ ⟨2028, 3, 1⟩ = some .nein := by decide
+    waehlbarKommandant ⟨9, 9, .ja, true, false, false, false, false⟩ ⟨2028, 3, 1⟩ = some .nein ∧
+    waehlbarKommandant ⟨5, 1, .ja, true, false, true, false, false⟩ ⟨2024, 12, 1⟩ = some .ja ∧
+    waehlbarKommandant ⟨5, 1, .ja, true, false, true, false, false⟩ ⟨2024, 11, 30⟩ = none := by decide
 
 example : waehlbarSchriftOderKasse true false 18 .ja ⟨2027, 1, 1⟩ = some .ja ∧
     waehlbarSchriftOderKasse true false 17 .ja ⟨2027, 1, 1⟩ = some .nein ∧
