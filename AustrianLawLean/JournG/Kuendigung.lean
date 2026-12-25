@@ -126,7 +126,7 @@ Zur Vorgängerbestimmung § 25 Abs 1 KO (am 23. Dezember 2026 gelesen):
   Konkurseröffnung keine Auflassung im Sinn des § 10 ist.
 * Die Wertung, wann eine Tätigkeit bloß Nebenbeschäftigung ist, wann eine Unternehmung eine Zeitungsunternehmung ist, und die
   Auslegung von „sinngemäß“ in Abs 2.
-* § 2 JournG (schriftliche Bescheinigung des Arbeitsvertrags, Inhalt Z 1 bis 5) und § 15 (Anwendung auf Altverträge).
+* § 2 JournG (schriftliche Bescheinigung des Arbeitsvertrags, Inhalt Z 1 bis 5): siehe `JournG.Arbeitsvertrag`; § 15 (Anwendung auf Altverträge).
 * § 13 (soweit das JournG nichts anderes bestimmt, bleiben die übrigen Vorschriften über das Dienstverhältnis unberührt) und § 24
   (Inkrafttreten, Vollziehung): nicht eigens modelliert.
 

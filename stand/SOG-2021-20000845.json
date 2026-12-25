@@ -30,7 +30,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/TirOBG/Bewilligung.lean"
+        "AustrianLawLean/TirOBG/Bewilligung.lean",
+        "AustrianLawLean/TirOBG/Verfahren.lean"
       ]
     },
     {
@@ -44,7 +45,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/TirOBG/Bewilligung.lean"
+        "AustrianLawLean/TirOBG/Bewilligung.lean",
+        "AustrianLawLean/TirOBG/Verfahren.lean"
       ]
     },
     {
@@ -72,7 +74,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/TirOBG/Bewilligung.lean"
+        "AustrianLawLean/TirOBG/Bewilligung.lean",
+        "AustrianLawLean/TirOBG/Verfahren.lean"
       ]
     },
     {
@@ -130,6 +133,104 @@
       "dateien": [
         "AustrianLawLean/TirOBG/Bewilligung.lean",
         "AustrianLawLean/TirOBG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "SOG 2021",
+      "land": "Tirol",
+      "gesetzesnummer": "20000845",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LTI40045070",
+      "hash": "sha256:f87690c77b4cf1aa18d4aed8adfed2034927af4d69f9381fd6f9d965caf6c5f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirOBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "SOG 2021",
+      "land": "Tirol",
+      "gesetzesnummer": "20000845",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LTI40045072",
+      "hash": "sha256:cea59ba3bddf2f1af8e7f760d261a7e65fce4f32e46399e9ed3a0d2bd3830429",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirOBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "SOG 2021",
+      "land": "Tirol",
+      "gesetzesnummer": "20000845",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LTI40055125",
+      "hash": "sha256:80f09bf64cc631add8ce06c71b99da8526bb42f38d0fbcf724333a2d46927ad8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirOBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "SOG 2021",
+      "land": "Tirol",
+      "gesetzesnummer": "20000845",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LTI40051497",
+      "hash": "sha256:5499e33b3afb71b9d3f63f43f1323b27d38538e6dc89ab61f3d491843928dfc8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirOBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "SOG 2021",
+      "land": "Tirol",
+      "gesetzesnummer": "20000845",
+      "art": "§",
+      "nummer": "23a",
+      "dokumentnummer": "LTI40055127",
+      "hash": "sha256:933fbea2889088cd09ccabd1ee38f71439c4c00e1c83c855e1cd8c9da127d271",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirOBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "SOG 2021",
+      "land": "Tirol",
+      "gesetzesnummer": "20000845",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LTI40049833",
+      "hash": "sha256:71b5be69fae148d69b20873432ebc3a5a389702fc802ad3a21fcfdcd6b8cb35c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirOBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "SOG 2021",
+      "land": "Tirol",
+      "gesetzesnummer": "20000845",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LTI40045077",
+      "hash": "sha256:654e48976e900e7a83f3f67a554a3a8b409e0e0acf088fd06519555f256b688d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirOBG/Verfahren.lean"
       ]
     }
   ]

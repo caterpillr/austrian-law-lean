@@ -34,6 +34,48 @@
         "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
       ],
       "land": "Tirol"
+    },
+    {
+      "kurz": "TBO 2022",
+      "land": "Tirol",
+      "gesetzesnummer": "20000911",
+      "art": "§",
+      "nummer": "52a",
+      "dokumentnummer": "LTI40055080",
+      "hash": "sha256:a46439c58c4a7f9d84b61855c7098333f9ffab0641ed89653ad04f29946230aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirOBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "TBO 2022",
+      "land": "Tirol",
+      "gesetzesnummer": "20000911",
+      "art": "§",
+      "nummer": "52b",
+      "dokumentnummer": "LTI40053254",
+      "hash": "sha256:148034c7bba92e0bc3ee1e76ab2af7b606dff3946ceb304bfe39b1496033d500",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirOBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "TBO 2022",
+      "land": "Tirol",
+      "gesetzesnummer": "20000911",
+      "art": "§",
+      "nummer": "52c",
+      "dokumentnummer": "LTI40053250",
+      "hash": "sha256:eeb8bc971f57df2d0c6188ecfbb00cf7621e35c9f799a96dd5b5c388fc6b0558",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirOBG/Verfahren.lean"
+      ]
     }
   ]
 }
