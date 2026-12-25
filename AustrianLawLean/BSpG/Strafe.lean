@@ -35,8 +35,9 @@ Verwaltungsvorschrift nichts anderes bestimmt, was § 15 nicht tut). Die Daten d
 
 ## Wie das Modell liest
 
-* **Tattag:** Die Höchststrafe richtet sich nach dem Recht zur Zeit der Tat (§ 1 Abs 2 VStG). Weil die Höchststrafe in Euro nie
-  gesenkt wurde, ist späteres Recht nach der Höhe nie günstiger (**Lesart**: verglichen ist nur die Höchststrafe, nicht die
+* **Tattag:** Die Höchststrafe richtet sich nach dem Recht zur Zeit der Tat (§ 1 Abs 2 VStG). Für eine Entscheidung heute ist das geltende Recht
+  (60 000 Euro) nach der Höhe nie günstiger als das Tatzeitrecht; für Entscheidungen zwischen 2002 und 2006 über Taten vor
+  2002 konnte es das sein (**Lesart**: verglichen ist nur die Höchststrafe, nicht die
   Gesamtauswirkung; bei Taten vor 2002 in Schilling ist kein Vergleich gemacht).
 * **Vor dem 1. Jänner 1994** (Inkrafttreten, § 18 Abs 1 BSpG) gibt es die Strafdrohung nicht (`none`).
 * **Tatbestand:** Abweichung vom Geschäftsplan oder von den Allgemeinen Bedingungen bei der Zuteilung sind Tatsachen; ob sie
@@ -54,7 +55,8 @@ Abgefragt am 25. 12. 2026: `ris.py judikatur "BSpG §15"` bei Justiz, VwGH und V
 
 ## Befunde
 
-* **Die Höchststrafe stieg in drei Schritten** (`hoechststrafe_monoton_euro`): Ab 1. April 2002 ist sie nie gesunken.
+* **Seit April 2002 wurde die Höchststrafe zweimal erhöht** (`hoechststrafe_monoton_euro`): 2006 und 2012; seither ist sie nie
+  gesunken. 2002 lag die Euro-Grenze (20 000) etwas unter den bisherigen 300 000 S.
 * **Seit 2018 steht die Gerichtsklausel nicht mehr in § 15** (`gerichtlich_strafbar_nie`): Das Ergebnis bleibt gleich, weil
   § 22 Abs 1 VStG dieselbe Folge anordnet.
 

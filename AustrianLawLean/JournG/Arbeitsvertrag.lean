@@ -130,7 +130,8 @@ theorem zeitpunkt_faelle :
 
 /-! ## § 12: Schiedsgericht beim Wechsel der politischen Richtung -/
 
-/-- § 12 Abs 1: Ist das Schiedsgericht richtig besetzt (je zwei Schiedsrichter beider Streitteile und ein Obmann)?
+/-- § 12 Abs 1: Stimmen die Zahlen der Besetzung (je zwei Schiedsrichter beider Streitteile und ein Obmann)? Bestellung und
+    Wahl prüft die Funktion nicht.
 
     @key 10008068/p12/abs1 -/
 def besetzungRichtig (redakteur unternehmung obmaenner : Nat) : Bool :=
@@ -142,6 +143,7 @@ theorem besetzung_faelle :
 
 /-- § 12 Abs 1 und 2: Wie kommt der Obmann zustande? `stimmen` ist die Zahl der vier Schiedsrichter, die für denselben
     Kandidaten stimmen; `none` bei mehr als vier. `true`: durch Wahl, `false`: Bestellung durch den Präsidenten.
+    **Lesart:** „Stimmenmehrheit“ als mehr als die Hälfte der vier; die Gegenlesart (relative Mehrheit) ist `obmannRelativ`.
 
     @key 10008068/p12/abs1
     @key 10008068/p12/abs2 -/
@@ -150,6 +152,13 @@ def obmannDurchWahl (stimmen : Nat) : Option Bool := if 4 < stimmen then none el
 theorem obmann_patt :
     obmannDurchWahl 2 = some false ∧ obmannDurchWahl 3 = some true ∧ obmannDurchWahl 4 = some true ∧
     obmannDurchWahl 0 = some false ∧ obmannDurchWahl 5 = none := by decide
+
+/-- Gegenlesart: relative Mehrheit, mehr Stimmen als jeder andere Kandidat (`staerksterAnderer`). -/
+def obmannRelativ (stimmen staerksterAnderer : Nat) : Bool := staerksterAnderer < stimmen
+
+/-- Bei zwei Stimmen gegen zweimal eine gehen die Lesarten auseinander. -/
+theorem obmann_lesarten : obmannDurchWahl 2 = some false ∧ obmannRelativ 2 1 = true ∧ obmannRelativ 2 2 = false := by
+  decide
 
 /-- § 12 Abs 3 Satz 2: Darf das Schiedsgericht eine Mutwillensstrafe in dieser Höhe (in Cent) verhängen? `widerBesseresWissen`
     ist der Befund des Schiedsgerichts. `none`: Tag vor dem 1. Jänner 2002.
