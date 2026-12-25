@@ -16,16 +16,18 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 open AustrianLawLean.WWFSG.Mietzins in
 /-- **Frage:** Ich habe eine 70 m² große Neubauwohnung in Wien, gefördert nach §§ 12 oder 15 mit Zusicherung im Jahr 2020.
-    Darf der Vermieter 360 Euro Hauptmietzins im Monat verlangen, wenn der Index gegenüber Juni 2018 unverändert wäre?
-    **Antwort:** Nein. 70 m² mal 4,97 Euro sind 347,90 Euro (kein Hochhaus, keine Baugruppe, kein Grundkostenanteil, unbefristet,
-    Förderung läuft noch). -/
+    Darf der Vermieter 360 Euro Hauptmietzins im Monat verlangen, wenn man mit den Beträgen rechnet, die im Gesetz stehen?
+    **Antwort:** Nein, wenn auf die Wohnung nach ihrem Nutzwert genau ihr Flächenanteil entfällt: 70 m² mal 4,97 Euro sind
+    347,90 Euro. Bei höherem Nutzwert kann der Anteil höher sein. Gerechnet ohne Hochhaus, Baugruppe und Grundkostenanteil, für
+    einen unbefristeten Vertrag während der Förderung. Die heutigen Beträge sind wertgesichert und weichen ab. -/
 theorem neubau_360_euro :
     hoechstmietzinsZulaessig { musterLage with miete := 36000 } = some .nein := by decide
 
 open AustrianLawLean.WWFSG.Mietzins in
 /-- **Frage:** Dieselbe Wohnung ist auf Zeit vermietet (befristet). Darf der Vermieter dann die vollen 347,90 Euro verlangen?
     **Antwort:** Nein. Bei befristetem Hauptmietvertrag vermindert sich der Mietzins um ein Viertel, hier auf höchstens
-    260,92 Euro. -/
+    260,92 Euro. Das gilt bei einem Nutzwert im Verhältnis der Fläche und mit den Beträgen aus dem Gesetz; die heutigen sind
+    wertgesichert und weichen ab. -/
 theorem befristet_voll :
     hoechstmietzinsZulaessig { musterLage with befristung := .befristet } = some .nein ∧
     hoechstmietzinsZulaessig { musterLage with befristung := .befristet, miete := 26092 } = some .ja := by decide
@@ -40,14 +42,16 @@ theorem umgewandelt_ohne_ausweis :
 open AustrianLawLean.WWFSG.Mietzins in
 /-- **Frage:** In meiner nach einer Sanierung geförderten Wohnung mit vereinbarter Deckungsmiete wird ein Beitrag für künftige
     Erhaltungsarbeiten verlangt, obwohl wir dazu nichts vereinbart haben. Ist dieser Beitrag zulässig? **Antwort:** Nein, dafür
-    braucht es eine Vereinbarung (OGH RS0131182). Erhöhungen nach dem Mietrechtsgesetz oder dem Wohnungsgemeinnützigkeitsgesetz
+    braucht es eine Vereinbarung (OGH RS0131182); das gilt für Verträge, die nicht dem
+    Wohnungsgemeinnützigkeitsgesetz unterliegen. Erhöhungen nach dem Mietrechtsgesetz oder dem Wohnungsgemeinnützigkeitsgesetz
     sind eine andere Frage. -/
-theorem evb_ohne_vereinbarung : evbSanierungZulaessig true true false .unbefristet 2000 7000 1000 1000 = some false := by
+theorem evb_ohne_vereinbarung : evbSanierungZulaessig true true false false .unbefristet 2000 7000 1000 1000 = some false := by
   decide
 
 open AustrianLawLean.WWFSG.Darlehenskuendigung in
-/-- **Frage:** Die Stadt Wien hat meine geförderte Wohnung angemietet und an eine betreute Person überlassen. Muss das Land
-    deshalb wegen Nichtverwendung kündigen dürfen (Stand 2026)? **Antwort:** Nein, seit 1. Jänner 2025 ist das eine Ausnahme. -/
+/-- **Frage:** Die Stadt Wien hat meine geförderte Wohnung angemietet und an eine betreute Person überlassen. Muss ein
+    Darlehensvertrag nach heutigem Gesetz dafür eine Kündigung wegen Nichtverwendung vorsehen? **Antwort:** Nein, seit
+    1. Jänner 2025 ist das eine Ausnahme. Was in einem älteren Vertrag steht, kann abweichen. -/
 theorem stadt_wien_2026 : nichtverwendung ⟨2026, 6, 1⟩ .nein .stadtWien = some .nein := by decide
 
 open AustrianLawLean.WWFSG.Darlehenskuendigung in
@@ -62,7 +66,7 @@ theorem verkauf_ohne_zustimmung : grundVorhanden1 (.uebertragung true false) = .
 
 open AustrianLawLean.WWFSG.Darlehenskuendigung in
 /-- **Frage:** Kann das Land das Darlehen ohne Kündigung fällig stellen, wenn mein Haus zwangsversteigert wird und dadurch
-    Interessen der Bewohner gefährdet wären? **Antwort:** Offen. Der Satz sagt nicht eindeutig, ob die Schutzklausel auch für die
+    schutzwürdige Interessen der Bewohner gefährdet wären? **Antwort:** Offen. Der Satz sagt nicht eindeutig, ob die Schutzklausel auch für die
     Zwangsversteigerung gilt. -/
 theorem zwangsversteigerung_gefaehrdet : faelligstellbar .zwangsverwaltungOderVersteigerung .ja = .offen := by decide
 

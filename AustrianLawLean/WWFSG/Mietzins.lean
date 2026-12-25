@@ -41,6 +41,8 @@ Zitate:
   Hauptmietzinsbestandteil auf Förderungsdauer zur Finanzierung künftiger Erhaltungs- und Verbesserungsarbeiten (§§ 3, 4 MRG) ein
   Betrag von höchstens 0,50 Euro je Quadratmeter und Nutzfläche vereinbart werden. Dieser Betrag valorisiert sich gemäß § 63
   Abs. 3 auf Basis des Indexwertes Juni 2009.“
+* **§ 64 Abs 2 letzter Satz WWFSG:** „Für Miet- bzw. Nutzungsverträge, die dem WGG unterliegen, gelten die Entgeltbestimmungen
+  dieses Bundesgesetzes.“
 * **§ 64 Abs 3 WWFSG:** „Im Falle eines befristet abgeschlossenen Hauptmietvertrages im Sinne des § 29 Abs. 1 Z 3 MRG
   vermindert sich der Mietzins nach §§ 62, 63 und 64 Abs. 2 um 25 vH. Wird der befristete Hauptmietvertrag in einen Mietvertrag
   auf unbestimmte Zeit umgewandelt, so gilt die Verminderung ab dem Zeitpunkt der Umwandlung nicht mehr, sofern sie im
@@ -93,6 +95,10 @@ Einkommen, Wohnbeihilfe und Widmung, nicht den Mietzins).
   und 5 des § 64; für Überschreitungen nach §§ 62, 63 rechnet dieses Modul keine Frist.
 * **Die Befristung mindert auch nach der Umwandlung, wenn der Abschlag nicht ausgewiesen wurde** (`befristung_bleibt`).
 
+**Beträge:** 4,97 und 0,74 Euro sind die Ausgangsbeträge aus dem Gesetz (Indexwert Juni 2018), nicht die heutigen; die Module
+rechnen die Wertsicherung nur mit dem vom Aufrufer genannten Index. `hoechstmietzinsZulaessig` prüft nur die Obergrenze des
+§ 63, nicht die Kostenbindung des § 62 Abs 1.
+
 **Lesarten und Annahmen:** (1) Offen gelassen ist, ob ein in der Zusicherung erklärter niedrigerer Betrag auch den
 Hochhauszuschlag ausschließt, ob er wie die 4,97 Euro wertgesichert wird und ob der Baugruppenzuschlag auch auf ihn aufschlägt:
 Das Modell rechnet die strengste und die weiteste Lesart und antwortet dazwischen `offen`. (2) *Lesart:* Der Zuschlag von bis zu
@@ -105,12 +111,27 @@ die Verschiebung offen; war die Frist in der Zeit der Fristenunterbrechung von 2
 antwortet das Modell knapp nach ihrem Ende `offen`, weil nicht geprüft ist, ob sie diesen Anspruch erfasst. (6) *Lesart:* Am
 zwanzigsten Jahrestag der Sperre des § 65 Abs 2 ist offen. (7) Die Anteile nach § 63 Abs 4 und § 64 Abs 4 sind auf den Cent abgerundet.
 
+## Spannungen
+
+### Deckungsmiete bei Verträgen, die dem Wohnungsgemeinnützigkeitsgesetz unterliegen
+**Art:** Höchstgericht
+
+**Wortlaut:** § 64 Abs 2 letzter Satz WWFSG: „Für Miet- bzw. Nutzungsverträge, die dem WGG unterliegen, gelten die
+Entgeltbestimmungen dieses Bundesgesetzes.“ (`LWI40016732`; in einem Landesgesetz ist mit dem Bundesgesetz das WGG zu verstehen,
+*Lesart*)
+
+**Rechtsprechung:** OGH 5 Ob 1/13b, RS0128965, 18. April 2013: »Diese förderungsrechtlichen Bestimmungen gehen für
+Förderungsdauer als Spezialbestimmungen den Entgeltsbestimmungen des WGG vor.« Der Rechtssatz betrifft eine Sanierung größeren
+Umfangs; ob der Satz des Gesetzes damals schon galt, ist nicht geprüft.
+
+**Modell:** entscheidet nicht; `evbSanierungZulaessig` antwortet bei einem Vertrag, der dem WGG unterliegt, `none`.
+
 ## Nicht modelliert
 
 * § 62 Abs 1 Z 1 bis 3 (Tilgung, Verzinsung, Bauzins: Beträge aus der Endabrechnung), Abs 4 (ortsübliches Ausmaß für
   Einstellplätze), Abs 5.
-* § 63 Abs 1 Satz 4 (der Grundkostenanteil ist als Betrag `neben` Eingabe), Abs 4 Satz 2 (Aufteilungsschlüssel bei aufrechten
-  Bestandverhältnissen), § 63a Abs 2 (sinngemäße Anwendung).
+* § 63 Abs 1 Satz 4 (der Grundkostenanteil ist als Betrag `neben` Eingabe), die Ermittlung der Nutzwerte und des
+  Aufteilungsschlüssels des Abs 4 (Eingaben), bei Heimen die Aufteilung (§ 63a Abs 2).
 * § 64 Abs 5 (Vereinbarungen nach § 16 Abs 10 und 11 MRG), § 65 Abs 1 und 3, § 66 Z 1 und die Verzinsung nach § 44 Abs 2.
 * § 29 Abs 4a: Für bestimmte Wohnungen ist in die Zusicherung die Bedingung aufzunehmen, dass sie auch nach Nichtinanspruchnahme
   oder vorzeitiger Rückzahlung der Förderung als gefördert gelten; `inFoerderungsdauer` muss dann der Aufrufer bejahen.
@@ -162,8 +183,14 @@ structure Lage where
   zusicherung : Datum
   /-- Die Förderung läuft noch (OGH RS0119201). -/
   inFoerderungsdauer : Bool
-  /-- Nutzfläche in Hundertstel m². -/
-  flaeche : Nat
+  /-- Gesamte Nutzfläche aller geförderten Wohnungen und Geschäftsräume in Hundertstel m² (§ 63 Abs 1 nennt einen Betrag
+      »von insgesamt«). -/
+  gesamtflaeche : Nat
+  /-- Nutzwert dieser Wohnung (§ 63 Abs 4 Satz 1, § 8 WEG 2002); bei aufrechten Bestandverhältnissen nach Satz 2 ihr Gewicht
+      nach dem Aufteilungsschlüssel der Liegenschaft. -/
+  nutzwert : Nat
+  /-- Summe der Nutzwerte (Gewichte) aller geförderten Wohnungen und Geschäftsräume. -/
+  nutzwertSumme : Nat
   /-- Hauptmietzins je Monat (ohne den Betrag nach § 63 Abs 2) in Cent. -/
   miete : Nat
   /-- Verbraucherpreisindex für Juni des Jahres, das vor dem Jahr des Tages liegt (in beliebiger Einheit). -/
@@ -174,7 +201,7 @@ structure Lage where
   hochhaus : Bool
   /-- Ein in der Zusicherung erklärter niedrigerer Höchstbetrag in Cent je m² und Monat. -/
   zusicherungsBetrag : Option Nat
-  /-- Zuschlag der Förderstelle für die Baugruppe in Prozent (§ 63 Abs 1 Satz 3); `none`: kein Nutzflächenzuschlag. -/
+  /-- Zuschlag für die Baugruppe in Prozent (§ 63 Abs 1 Satz 3); `none`: kein Nutzflächenzuschlag. -/
   baugruppenZuschlag : Option Nat
   /-- Zulässiger Betrag für den Grundkostenanteil in Cent je Monat (§ 63 Abs 1 Satz 4). -/
   neben : Nat
@@ -215,30 +242,43 @@ def zuschlagSicher (l : Lage) : Nat :=
   else zuschlagMoeglich l
 
 /-- Passt der begehrte Hauptmietzins unter eine Obergrenze je m² mit Zähler `n` und `p` vH Zuschlag? Nebenbetrag und
-    Befristungsabschlag sind eingerechnet (ohne Rundung). -/
+    Befristungsabschlag sind eingerechnet (ohne Rundung). § 63 Abs 4: Der Betrag je m² mal Gesamtfläche wird im Verhältnis
+    `nutzwert` zu `nutzwertSumme` auf die Wohnung aufgeteilt. -/
 def passt (l : Lage) (n p : Nat) : Bool :=
-  let zaehler := n * (100 + p) * l.flaeche + l.neben * (l.indexBasis * 10000)
+  let zaehler := n * (100 + p) * l.gesamtflaeche * l.nutzwert + l.neben * (l.indexBasis * 10000) * l.nutzwertSumme
   let faktor := if abschlagGilt l.befristung then 3 else 4
-  decide (l.miete * (l.indexBasis * 10000) * 4 ≤ zaehler * faktor)
+  decide (l.miete * (l.indexBasis * 10000) * 4 * l.nutzwertSumme ≤ zaehler * faktor)
 
-/-- § 63 Abs 1: Ist der begehrte Hauptmietzins zulässig? `none`: außerhalb der modellierten Fassung oder der Förderungsdauer.
-    `offen`, wenn die strengste und die weiteste Lesart verschieden antworten. -/
+/-- § 63 Abs 1 und 4: Liegt der begehrte Hauptmietzins nicht über der Obergrenze des § 63? Die Kostenbindung des § 62 Abs 1
+    kann ihn niedriger begrenzen und ist nicht geprüft. `none`: außerhalb der modellierten Fassung oder der Förderungsdauer oder
+    ohne brauchbare Nutzwerte. `offen`, wenn die strengste und die weiteste Lesart verschieden antworten. -/
 def hoechstmietzinsZulaessig (l : Lage) : Option Wertung :=
   if Datum.lt l.tag inkraft2019 || Datum.lt l.zusicherung inkraft2019 then none
   else if !l.inFoerderungsdauer then none
+  else if l.nutzwertSumme = 0 || l.nutzwertSumme < l.nutzwert then none
   else
     let (streng, weit) := zaehlerLesarten l
     some (if passt l streng (zuschlagSicher l) then .ja else if passt l weit (zuschlagMoeglich l) then .offen else .nein)
 
-/-- Muster: 70 m², Index unverändert, kein Zuschlag; 70 · 4,97 Euro = 347,90 Euro. -/
+/-- Muster: eine einzige geförderte Wohnung mit 70 m² (Nutzwertanteil 1 von 1), Index unverändert, kein Zuschlag;
+    70 · 4,97 Euro = 347,90 Euro. -/
 def musterLage : Lage :=
-  { tag := ⟨2026, 3, 1⟩, zusicherung := ⟨2020, 5, 1⟩, inFoerderungsdauer := true, flaeche := 7000, miete := 34790,
+  { tag := ⟨2026, 3, 1⟩, zusicherung := ⟨2020, 5, 1⟩, inFoerderungsdauer := true, gesamtflaeche := 7000, nutzwert := 1,
+    nutzwertSumme := 1, miete := 34790,
     indexNeu := 1000, indexBasis := 1000, hochhaus := false, zusicherungsBetrag := none, baugruppenZuschlag := none,
     neben := 0, befristung := .unbefristet }
 
 /-- Beide Seiten der Grenze: 347,90 Euro zulässig, 347,91 nicht. -/
 example : hoechstmietzinsZulaessig musterLage = some .ja ∧
     hoechstmietzinsZulaessig { musterLage with miete := 34791 } = some .nein := by decide
+
+/-- Aufteilung nach Nutzwert: zwei Wohnungen mit zusammen 140 m², Nutzwerte 80 und 60: auf die erste entfallen bis zu
+    397,60 Euro, auch wenn sie nur 70 m² hat. -/
+example :
+    let l := { musterLage with gesamtflaeche := 14000, nutzwert := 80, nutzwertSumme := 140 }
+    hoechstmietzinsZulaessig { l with miete := 39760 } = some .ja ∧
+    hoechstmietzinsZulaessig { l with miete := 39761 } = some .nein ∧
+    hoechstmietzinsZulaessig { l with nutzwertSumme := 0 } = none := by decide
 
 /-- Vor dem 21. März 2019 (Tag oder Zusicherung) und nach Ende der Förderung sagt das Modell nichts. -/
 example : hoechstmietzinsZulaessig { musterLage with tag := ⟨2019, 3, 20⟩ } = none ∧
@@ -279,7 +319,7 @@ theorem hoechstmietzins_monoton_miete (l : Lage) (n p m : Nat) (hm : m ≤ l.mie
     passt { l with miete := m } n p = true := by
   unfold passt at h ⊢
   simp only [decide_eq_true_eq] at h ⊢
-  exact Nat.le_trans (Nat.mul_le_mul_right 4 (Nat.mul_le_mul_right _ hm)) h
+  exact Nat.le_trans (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right 4 (Nat.mul_le_mul_right _ hm))) h
 
 example : passt { musterLage with miete := 30000 } 497000 0 = true :=
   hoechstmietzins_monoton_miete musterLage 497000 0 30000 (by decide) (by decide)
@@ -293,13 +333,13 @@ theorem hochhaus_nicht_wertgesichert (i b : Nat) :
 example : obergrenzeZaehler 1300 1000 true = obergrenzeZaehler 1300 1000 false + 100000 :=
   hochhaus_nicht_wertgesichert 1300 1000
 
-/-- **Satz (Befristung bleibt):** Nach der Umwandlung ohne schriftlichen Ausweis gilt der Abschlag wie vor ihr. -/
+/-- **Satz (Befristung bleibt), ausgewiesen** (entfaltet nur die Definition): Nach der Umwandlung ohne schriftlichen Ausweis gilt der Abschlag wie vor ihr. -/
 theorem befristung_bleibt : abschlagGilt (.umgewandelt false) = abschlagGilt .befristet := rfl
 
 /-! ## Heime (§ 63a) -/
 
 /-- § 63a Abs 1: Höchstbetrag für Wohnheime nach § 12, je m² Nutzfläche (§ 2 Z 9a) und Monat: 4,97 Euro, nach § 63a Abs 2
-    sinngemäß mit § 63 Abs 3 wertgesichert (Zähler). `none`: keine Förderungsdauer, Tag oder Zusicherung vor 2025, ein in der
+    sinngemäß mit § 63 Abs 3 wertgesichert (Zähler je m² insgesamt; die Aufteilung nach Nutzwert ist für Heime nicht gerechnet). `none`: keine Förderungsdauer, Tag oder Zusicherung vor 2025, ein in der
     Zusicherung erklärter niedrigerer Betrag (dann gilt dieser, hier nicht gerechnet) oder ein Heim, in dem mindestens die Hälfte
     der Wohn- und Zimmereinheiten für Bewohner mit sozialer Betreuung vorgesehen ist (Satz 2). -/
 def heimObergrenzeZaehler (tag zusicherung : Datum) (inFoerderungsdauer : Bool) (zusicherungsBetrag : Option Nat)
@@ -360,18 +400,20 @@ example : einheitswertBetragZulaessig false 60000 1000000 = true ∧
 
 /-- § 64 Abs 2 (Sanierungsförderung): Betrag für künftige Arbeiten bei vereinbarter Deckungsmiete: nur mit Vereinbarung
     (RS0131182), höchstens 0,50 Euro je m², wertgesichert ab Juni 2009, bei Befristung gemindert. `none` außerhalb der
-    Förderungsdauer und ohne Deckungsmiete: Dazu sagt Abs 2 nichts (§§ 18 ff MRG und § 14 WGG bleiben unberührt). -/
-def evbSanierungZulaessig (inFoerderungsdauer deckungsmiete vereinbart : Bool) (befristung : Befristung)
+    Förderungsdauer und ohne Deckungsmiete: Dazu sagt Abs 2 nichts (§§ 18 ff MRG und § 14 WGG bleiben unberührt). Ebenso `none`
+    bei einem Miet- oder Nutzungsvertrag, der dem WGG unterliegt (`wggVertrag`; Abs 2 letzter Satz, Spannung im Kopf). -/
+def evbSanierungZulaessig (inFoerderungsdauer deckungsmiete wggVertrag vereinbart : Bool) (befristung : Befristung)
     (betrag flaeche indexNeu indexBasis2009 : Nat) : Option Bool :=
-  if !inFoerderungsdauer || !deckungsmiete then none
+  if !inFoerderungsdauer || !deckungsmiete || wggVertrag then none
   else if !vereinbart then some (decide (betrag = 0))
   else some (decide (betrag * (indexBasis2009 * 100) * 4 ≤ 50 * indexNeu * flaeche * viertel befristung))
 
-example : evbSanierungZulaessig true true true .unbefristet 3500 7000 1000 1000 = some true ∧
-    evbSanierungZulaessig true true true .unbefristet 3501 7000 1000 1000 = some false ∧
-    evbSanierungZulaessig true true true .befristet 2626 7000 1000 1000 = some false ∧
-    evbSanierungZulaessig true true false .unbefristet 1 7000 1000 1000 = some false ∧
-    evbSanierungZulaessig true false true .unbefristet 1 7000 1000 1000 = none := by decide
+example : evbSanierungZulaessig true true false true .unbefristet 3500 7000 1000 1000 = some true ∧
+    evbSanierungZulaessig true true false true .unbefristet 3501 7000 1000 1000 = some false ∧
+    evbSanierungZulaessig true true false true .befristet 2626 7000 1000 1000 = some false ∧
+    evbSanierungZulaessig true true false false .unbefristet 1 7000 1000 1000 = some false ∧
+    evbSanierungZulaessig true false false true .unbefristet 1 7000 1000 1000 = none ∧
+    evbSanierungZulaessig true true true true .unbefristet 1 7000 1000 1000 = none := by decide
 
 /-! ## Unwirksamkeit und Rückforderung (§ 64 Abs 6) -/
 

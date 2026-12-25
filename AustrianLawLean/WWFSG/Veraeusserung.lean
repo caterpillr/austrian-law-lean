@@ -141,7 +141,7 @@ theorem spaet_mietwohnung_1968_offen :
     jedenfallsAngemessen ⟨2026, 1, 1⟩ ⟨1990, 1, 1⟩ .miete .wfg1968 10 7500000 10000000 = some .ja ∧
     jedenfallsAngemessen ⟨2026, 1, 1⟩ ⟨2010, 1, 1⟩ .miete .wfg1968 10 6000000 10000000 = some .ja := by decide
 
-/-- **Satz (kein Satz für 1954 und I. Hauptstück bei Mietwohnungen).** -/
+/-- **Satz (kein Satz für 1954 und I. Hauptstück bei Mietwohnungen), ausgewiesen** (entfaltet nur die Definition). -/
 theorem miete_ohne_satz (z : Nat) : listenSatz .miete .wfg1954 z = none ∧ listenSatz .miete .hauptstueckI z = none :=
   ⟨rfl, rfl⟩
 

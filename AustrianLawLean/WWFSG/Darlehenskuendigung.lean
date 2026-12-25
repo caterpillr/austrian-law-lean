@@ -109,11 +109,19 @@ def inkraft2025 : Datum := ⟨2025, 1, 1⟩
 
 /-! ## Die Gründe des Abs 1 (§ 13 Abs 1 Z 1 bis 8) -/
 
+/-- Wann gezahlt wurde, gemessen an der gewährten angemessenen Frist (§ 13 Abs 1 Z 1). -/
+inductive Zahlung where
+  | bisFristende
+  /-- Erst nach Ablauf der Frist. -/
+  | verspaetet
+  | nicht
+  deriving DecidableEq, Repr
+
 /-- Ein Kündigungsgrund nach § 13 Abs 1. -/
 inductive Grund1 where
   /-- Z 1: Zahlungsverzug trotz schriftlicher Mahnung. -/
   | zahlung (schriftlichGemahnt : Bool) (fristAngemessen : Wertung) (fristAbgelaufen : Bool) (triftigeGruende : Wertung)
-      (bezahlt : Bool)
+      (bezahlt : Zahlung)
   /-- Z 2, 3, 4, 6, 8: Die Verpflichtung ist verletzt (Tatsache). -/
   | verletzung (nichtErfuellt : Wertung)
   /-- Z 5: Umwandlung, widmungswidrige Verwendung, Vereinigung, Trennung. -/
@@ -124,21 +132,29 @@ inductive Grund1 where
   | uebertragung (unterLebenden : Bool) (zustimmungDesLandes : Bool)
   deriving Repr
 
-/-- § 13 Abs 1: Liegt ein Grund vor, den der Vertrag als Kündigungsgrund vorsehen muss? -/
+/-- § 13 Abs 1: Liegt ein Grund vor, den der Vertrag als Kündigungsgrund vorsehen muss? *Lesart* zu Z 1: Nach verspäteter
+    Zahlung ist offen, ob der eingetretene Grund fortbesteht. -/
 def grundVorhanden1 : Grund1 → Wertung
   | .zahlung gemahnt frist abgelaufen triftig bezahlt =>
-      if !gemahnt || !abgelaufen || bezahlt then .nein
-      else Wertung.und frist (Wertung.nicht triftig)
+      if !gemahnt || !abgelaufen || bezahlt = .bisFristende then .nein
+      else
+        let verzug := Wertung.und frist (Wertung.nicht triftig)
+        if bezahlt = .verspaetet then Wertung.und verzug .offen else verzug
   | .verletzung n => n
   | .umwidmung v z => Wertung.ofBool (v && !z)
   | .wertminderung e z => if z then Wertung.und e .offen else e
   | .uebertragung u z => Wertung.ofBool (u && !z)
 
 /-- Z 1, beide Seiten: gemahnt, angemessene Frist abgelaufen, keine triftigen Gründe, nicht bezahlt: Grund; während der Frist
-    und bei Zahlung keiner. -/
-example : grundVorhanden1 (.zahlung true .ja true .nein false) = .ja ∧ grundVorhanden1 (.zahlung true .ja true .nein true) = .nein ∧
-    grundVorhanden1 (.zahlung true .ja false .nein false) = .nein ∧ grundVorhanden1 (.zahlung false .ja true .nein false) = .nein ∧
-    grundVorhanden1 (.zahlung true .ja true .ja false) = .nein ∧ grundVorhanden1 (.zahlung true .offen true .nein false) = .offen := by
+    und bei rechtzeitiger Zahlung keiner; bei verspäteter Zahlung offen. -/
+example : grundVorhanden1 (.zahlung true .ja true .nein .nicht) = .ja ∧
+    grundVorhanden1 (.zahlung true .ja true .nein .bisFristende) = .nein ∧
+    grundVorhanden1 (.zahlung true .ja true .nein .verspaetet) = .offen ∧
+    grundVorhanden1 (.zahlung true .ja true .ja .verspaetet) = .nein ∧
+    grundVorhanden1 (.zahlung true .ja false .nein .nicht) = .nein ∧
+    grundVorhanden1 (.zahlung false .ja true .nein .nicht) = .nein ∧
+    grundVorhanden1 (.zahlung true .ja true .ja .nicht) = .nein ∧
+    grundVorhanden1 (.zahlung true .offen true .nein .nicht) = .offen := by
   decide
 
 /-- Z 5 und 7: ohne Zustimmung Grund, mit Zustimmung keiner; die wertmindernde Änderung mit Zustimmung bleibt offen. -/
@@ -151,10 +167,12 @@ example : grundVorhanden1 (.umwidmung true false) = .ja ∧ grundVorhanden1 (.um
 /-- Die Ausnahmen des § 13 Abs 2 Z 1. -/
 inductive Ausnahme where
   /-- lit a: vorübergehende Abwesenheit wegen Krankheit, Erholung, Kur, Unterricht oder zwingender beruflicher Gründe. -/
-  | abwesend (voruebergehend : Wertung)
+  | abwesend (voruebergehend ausGenanntemGrund : Wertung)
   /-- lit b: von einem Verein für Menschen mit Behinderung angemietet und ihnen überlassen. -/
   | behindertenverein
-  /-- lit c: von gemeinnützigen, mildtätigen oder kirchlichen Einrichtungen angemietet und Betreuten überlassen (ab 2025). -/
+  /-- lit c: von Einrichtungen mit Sitz im Inland angemietet, die nach Satzung oder sonstiger Rechtsgrundlage und tatsächlicher
+      Geschäftsführung ausschließlich und unmittelbar gemeinnützigen, mildtätigen oder kirchlichen Zwecken dienen, und deren
+      betreutem Personenkreis überlassen (ab 2025). -/
   | gemeinnuetzig
   /-- lit d: von der Stadt Wien angemietet und Betreuten überlassen (ab 2025). -/
   | stadtWien
@@ -166,7 +184,7 @@ inductive Ausnahme where
 
 /-- § 13 Abs 2 Z 1: Wirkt die Ausnahme am Beurteilungstag? lit c bis e erst seit dem 1. Jänner 2025. -/
 def ausnahmeWirkt (tag : Datum) : Ausnahme → Wertung
-  | .abwesend v => v
+  | .abwesend v g => Wertung.und v g
   | .behindertenverein => .ja
   | .gemeinnuetzig | .stadtWien | .baugruppe => Wertung.ofBool (Datum.le inkraft2025 tag)
   | .keine => .nein
@@ -184,11 +202,13 @@ theorem ausnahme_neu_ab_2025 :
     nichtverwendung ⟨2024, 12, 31⟩ .nein .baugruppe = some .ja ∧ nichtverwendung ⟨2025, 1, 1⟩ .nein .baugruppe = some .nein := by
   decide
 
-/-- Wer selbst regelmäßig wohnt, gibt keinen Grund; die Abwesenheit entlastet nur, wenn sie vorübergehend ist. -/
+/-- Wer selbst regelmäßig wohnt, gibt keinen Grund; die Abwesenheit entlastet nur, wenn sie vorübergehend ist und einen der genannten
+    Gründe hat. -/
 example : nichtverwendung ⟨2026, 1, 1⟩ .ja .keine = some .nein ∧
-    nichtverwendung ⟨2026, 1, 1⟩ .nein (.abwesend .ja) = some .nein ∧
-    nichtverwendung ⟨2026, 1, 1⟩ .nein (.abwesend .nein) = some .ja ∧
-    nichtverwendung ⟨2026, 1, 1⟩ .nein (.abwesend .offen) = some .offen ∧
+    nichtverwendung ⟨2026, 1, 1⟩ .nein (.abwesend .ja .ja) = some .nein ∧
+    nichtverwendung ⟨2026, 1, 1⟩ .nein (.abwesend .nein .ja) = some .ja ∧
+    nichtverwendung ⟨2026, 1, 1⟩ .nein (.abwesend .ja .nein) = some .ja ∧
+    nichtverwendung ⟨2026, 1, 1⟩ .nein (.abwesend .offen .ja) = some .offen ∧
     nichtverwendung ⟨2013, 12, 31⟩ .nein .keine = none := by decide
 
 /-- § 13 Abs 2 Z 2: Geschäftsräume werden nicht regelmäßig zu geschäftlichen Zwecken verwendet. -/
@@ -210,7 +230,8 @@ def fristVersaeumt (beginn : Datum) (erledigt : Option Datum) (tag : Datum) : We
 /-- § 13 Abs 2 Z 3 (Mietwohnung): Die Kündigung ist möglich, wenn der Grundtatbestand erfüllt ist (`tatbestand`: bisherige
     Wohnung entgegen § 21 Abs 3 WBFG 1984 nicht aufgegeben oder Rechte an einer anderen geförderten Wohnung erworben),
     schriftlich angedroht wurde und innerhalb von sechs Monaten weder der Mieter aufgegeben noch der Förderungswerber
-    aufgekündigt hat; ungeeignete entfernte Wohnungen (`unbeachtlich`) müssen nicht aufgegeben werden. -/
+    aufgekündigt hat. `unbeachtlich`: Rechte an einer ungeförderten oder gefördert sanierten Wohnung, die wegen der Entfernung
+    zur Wiener Arbeitsstätte auf Dauer ungeeignet ist; nur solche müssen nicht aufgegeben werden. -/
 def zweiteWohnung (tatbestand : Wertung) (angedroht : Option Datum) (aufgabeOderKuendigung : Option Datum)
     (unbeachtlich : Wertung) (tag : Datum) : Wertung :=
   match angedroht with
