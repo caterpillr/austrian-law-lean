@@ -27,7 +27,7 @@ open SchBG.Aenderung in
     **Antwort:** Nein. Die Beihilfe gebührt nur bis zum Ende des Abbruchmonats, also fünf Zehntel oder 625 Euro (§ 18 Abs 2 SchBG); 625 Euro sind zurückzuzahlen (§ 21 Abs 1 Z 2). Annahme: Es ist ein Abbruch des Schulbesuchs und kein Wechsel im selben Bildungsgang (vgl. BVwG W227 2167869-1). -/
 theorem frage_abbruch_januar :
     cent 1250 (zehntel .vorBeginn (some 5)) = 62500 ∧
-    SchBG.Rueckzahlung.rueckzahlungCent .minderungOderWegfall 125000 62500 = 62500 := by decide
+    SchBG.Rueckzahlung.rueckzahlungCent .minderungOderWegfall 125000 62500 = some 62500 := by decide
 
 open SchBG.Aenderung in
 /-- **Frage:** Im Dezember 2026 wird mein Vater arbeitslos und unser Einkommen sinkt wesentlich. Wie viel Beihilfe bekommen wir noch nachgezahlt, wenn die erhöhte Jahresbeihilfe 2 000 Euro wäre?
@@ -44,13 +44,13 @@ theorem frage_vergessenes_einkommen :
 
 open SchBG.Rueckzahlung in
 /-- **Frage:** Die letzte zu viel gezahlte Rate kam im Juni 2026, wir haben nie im Ausland gelebt. Kann die Behörde das Geld 2030 noch verlangen?
-    **Antwort:** Nein. Die drei Jahre laufen ab dem 1. Jänner 2027 und enden mit 31. Dezember 2029 (§ 21 Abs 5 SchBG). Unterbrechungen und Hemmungen nach anderen Gesetzen rechnet das Modell nicht. -/
+    **Antwort:** Nein. Die drei Jahre laufen ab dem 1. Jänner 2027 und enden mit 31. Dezember 2029 (§ 21 Abs 5 SchBG). Annahmen: Es ist noch kein Rückzahlungsbescheid ergangen (ein vollstreckbarer Bescheid ist Exekutionstitel, § 21 Abs 6); Unterbrechungen und Hemmungen nach anderen Gesetzen rechnet das Modell nicht. -/
 theorem frage_verjaehrung_2030 : verjaehrt ⟨2026, 6, 15⟩ ⟨2030, 1, 1⟩ 0 = some .ja := by decide +kernel
 
 open SchBG.Rueckzahlung in
 /-- **Frage:** Ist es strafbar, wenn ich jemandem wissentlich helfe, mit falschen Angaben eine Schülerbeihilfe zu bekommen?
-    **Antwort:** Ja, als Verwaltungsübertretung mit Geldstrafe bis 2 180 Euro oder Freiheitsstrafe bis sechs Wochen, außer die Tat ist anderswo strenger bedroht (§ 23 SchBG). -/
+    **Antwort:** Ja, als Verwaltungsübertretung mit Geldstrafe bis 2 180 Euro oder Freiheitsstrafe bis sechs Wochen, außer die Tat ist anderswo strenger bedroht, etwa als Beitrag zu einem Betrug (§§ 12, 146 StGB) (§ 23 SchBG). Annahmen: Die Angaben sind unwahr, die Beihilfe wird erlangt oder gesucht, und es ist nicht anderswo strenger bedroht. -/
 theorem frage_hilfe_strafbar :
-    strafbar .ja .nein ⟨2026, 10, 1⟩ = some .ja ∧ strafrahmen ⟨2026, 10, 1⟩ = some ⟨2180, 6⟩ := by decide
+    strafbar true true .ja .nein ⟨2026, 10, 1⟩ = some .ja ∧ strafrahmen ⟨2026, 10, 1⟩ = some ⟨2180, 6⟩ := by decide
 
 end AustrianLawLean.Fragen.SchuelerbeihilfeVerfahren

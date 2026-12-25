@@ -26,7 +26,8 @@ Zitate:
   Beihilfe auf Grund des § 20 oder eine Rückzahlung gemäß § 21 Abs. 1 Z 3 begründen, unverzüglich zu melden.“
 * **§ 20 SchBG:** „Wurde die Beihilfe auf Grund einer Schätzung gemäß § 3 Abs. 3 bis 5 oder gemäß § 17 wegen Aufgabe
   oder Einschränkung der Berufstätigkeit bewilligt und wurde wieder eine Berufstätigkeit aufgenommen oder die
-  eingeschränkte Berufstätigkeit wieder ausgeweitet, ist die Beihilfe entsprechend zu mindern.“
+  eingeschränkte Berufstätigkeit wieder ausgeweitet, ist die Beihilfe entsprechend zu mindern. § 17 Abs. 2 ist
+  sinngemäß anzuwenden.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -39,7 +40,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   die Heimbeihilfe für März bis Juni ist zurückzufordern.
 * **BVwG 1. 8. 2019, W227 2167869-1** (ECLI:AT:BVWG:2019:W227.2167869.1.00): Wechsel aus einem Anschlusslehrgang
   einer Waldorfschule an ein Gymnasium für Berufstätige im Februar war **kein** Abbruch des den Anspruch
-  begründenden Schulbesuchs. Ob ein Wechsel ein Abbruch ist, ist daher eine Wertung (`Ereignis.abbruch`).
+  begründenden Schulbesuchs.
+* **BVwG 20. 2. 2025, I415 2296271-1** (ECLI:AT:BVWG:2025:I415.2296271.1.00): ebenso kein Abbruch beim Wechsel von
+  einer Handelsakademie an ein Gymnasium für Berufstätige, weil das Bildungsziel Reifeprüfung gleich bleibt.
+  Ob ein Wechsel ein Abbruch ist, entscheidet daher der Aufrufer, bevor er `Ereignis.abbruch` wählt.
 * Abfragen vom 25. 12. 2026 (`"SchBeihG 1983 §17"`, `§18`, `§20`, VwGH): kein Rechtssatz.
 
 ## Befunde
@@ -56,7 +60,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 § 17 Abs 1 nennt die eingetragenen Partner seit 1. Jänner 2010 (§ 26 Abs 11); sein Satz 3 (Antrag nach
 abweisendem Bescheid) gilt seit 1. September 2013 (§ 26 Abs 17). Die Halbjahres-Fünftel der Semester-Sonderformen
 in § 18 Abs 2 gelten seit 1. September 2012 (§ 26 Abs 13 Z 1; davor: Schulen für Berufstätige). Die §§ 19 und 20
-stehen in alter Fassung im RIS. Die Funktionen nehmen den Tag bzw. das Schuljahr und geben davor `none`.
+stehen in alter Fassung im RIS. `anlass`, `erhoehungBeantragbar` und `fuenftel` nehmen den Tag bzw. das Schuljahr und geben davor `none`; die übrigen
+Funktionen rechnen die Fassung, die unter Fassung genannt ist.
 
 ## Nicht modelliert
 
@@ -64,7 +69,10 @@ stehen in alter Fassung im RIS. Die Funktionen nehmen den Tag bzw. das Schuljahr
 * § 17 Abs 2 an Semester-Sonderformen: Der Satz nennt nur Zehntel; das Modell rechnet dort nichts (`none`).
 * § 18 Abs 1 (Überweisung unverzüglich nach Zuerkennung), Abs 4 (Auszahlungsmonat der besonderen Schulbeihilfe), Abs 3
   an Semester-Sonderformen (siehe `SchBG/Hoehe.lean`).
-* § 20 „entsprechend zu mindern“: Die Höhe ist nicht bestimmt; nur das Ob wird geprüft.
+* § 20 „entsprechend zu mindern“: Wie hoch die neue Jahresbeihilfe ist, gibt das Modell nicht vor (Eingabe).
+
+* @nicht-modelliert 10009531/art2p18/abs1: Überweisung nach Zuerkennung; das halbe Ausmaß je Halbjahr ist mit `fuenftel` nicht gerechnet.
+* @nicht-modelliert 10009531/art2p18/abs4: Auszahlungsmonat der besonderen Schulbeihilfe, „möglichst“.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -105,7 +113,7 @@ inductive Person where
 
 /-- § 17 Abs 1: Gehört das Ereignis bei dieser Person zu den Anlässen? `offen`, wo der Satz nicht sagt, wen die
 Arbeitslosigkeit oder das gleich schwere Ereignis treffen muss, und die Person weder Elternteil noch Partner ist
-(**Lesart**: bei Eltern und Partnern `ja`). `none` vor dem 1. September 1983 (Stammfassung). -/
+(**Lesart**: bei Eltern und Partnern `ja`). `none` vor dem 9. September 1983 (Stammfassung). -/
 def anlass (a : Ereignisart) (p : Person) (stichtag : Datum) : Option Wertung :=
   if Datum.lt stichtag ⟨1983, 9, 9⟩ then none
   else
@@ -254,7 +262,8 @@ example : beendet .wegfall11 .heimOderFahrtkosten = true ∧ beendet .abbruch .s
 Ereignis. Sonst zählen die Monate bis einschließlich des Ereignismonats, gekürzt um die Monate vor einem späten
 Antrag. `ende = some 0` (Ereignis vor dem ersten Monat) gibt null.
 
-@key 10009531/art2p18/abs2/satz3 -/
+@key 10009531/art2p18/abs2/satz3
+@key 10009531/art2p18/abs3 -/
 def zehntel (a : Antrag) (ende : Option Nat) : Nat :=
   match ende with
   | none => gebuehrendeZehntel a
@@ -359,12 +368,26 @@ inductive Grundlage where
   deriving DecidableEq, Repr
 
 /-- § 20: Ist zu mindern? Beide Wege setzen die Bewilligung wegen Aufgabe oder Einschränkung der Berufstätigkeit
-voraus (**Lesart** des Satzbaus), und die Berufstätigkeit muss wieder aufgenommen oder ausgeweitet sein. Die Höhe
-(„entsprechend“) ist nicht modelliert.
+voraus (**Lesart** des Satzbaus), und die Berufstätigkeit muss wieder aufgenommen oder ausgeweitet sein.
 
 @key 10009531/art2p20 -/
 def minderungGeboten (g : Grundlage) (wegenBerufsaufgabe wiederBerufstaetig : Bool) : Bool :=
   g != .andere && wegenBerufsaufgabe && wiederBerufstaetig
+
+/-- § 20 mit § 17 Abs 2 sinngemäß: Minderung in Cent: je ein Zehntel des Unterschieds zwischen bisheriger und
+entsprechend geminderter Jahresbeihilfe für jeden zählenden Monat nach dem Monat der Wiederaufnahme (**Lesart** von
+„sinngemäß“). An Semester-Sonderformen `none`.
+
+@key 10009531/art2p20 -/
+def minderungCent (semesterform : Bool) (bisherJahresEuro neuJahresEuro ereignis : Nat) (halb : Nat → Bool) :
+    Option Nat :=
+  if semesterform then none
+  else some ((bisherJahresEuro - neuJahresEuro) * 10 * monateNachEreignis ereignis halb)
+
+/-- **Beispiel:** 2 000 statt 1 400 Euro, Wiederaufnahme im Februar (Monat 6): vier Monate, 240 Euro. -/
+theorem minderung_beispiel :
+    minderungCent false 2000 1400 6 alleMonate = some 24000 ∧ minderungCent false 1400 2000 6 alleMonate = some 0 ∧
+    minderungCent true 2000 1400 6 alleMonate = none := by decide +kernel
 
 /-- **Satz:** Geboten ist die Minderung genau, wenn alle drei Voraussetzungen vorliegen. -/
 theorem minderung_gdw (g : Grundlage) (a w : Bool) :
