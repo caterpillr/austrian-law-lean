@@ -54,6 +54,7 @@ Abgefragt: `ris.py judikatur "FamLAG 1967 §9a" --gericht Vwgh` (0 Treffer in de
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10008220/p9c/t1: Sinngemäße Anwendung der Bestimmungen über die Familienbeihilfe: Verweisung, nicht modelliert.
 * Der Verzicht nach § 9b letzter Satz, die Auszahlung im Weg der Veranlagung und § 40 EStG 1988, die sinngemäße Anwendung der
   Bestimmungen über die Familienbeihilfe (§ 9c; Rückforderung: `FLAG/Rueckforderung.lean`).
 * Die Beträge früherer Jahre und nach 2027 (eine Anpassung kann den Betrag ändern): `betragCent` gibt außerhalb 2026 und 2027

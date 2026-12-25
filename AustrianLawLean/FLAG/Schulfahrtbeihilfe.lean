@@ -69,6 +69,15 @@ Anspruchsberechtigten tatsächlich belasten; dafür steht `Lage.aufwandEntstande
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10008220/p30a/abs2: Vollwaisen: Anspruch unter denselben Voraussetzungen, `Lage.familienbeihilfeGewaehrt` ist die Eingabe; keine eigene Prüfung.
+* @nicht-modelliert 10008220/p30a/abs3: Gleichgestellte Schulen: Teil der Eingabe `Lage.schulbesuchErfasst`.
+* @nicht-modelliert 10008220/p30a/abs4: Außerordentliche Schüler, die als ordentliche gelten: Teil der Eingabe `Lage.schulbesuchErfasst`.
+* @nicht-modelliert 10008220/p30a/abs5: Berufsschüler: Teil der Eingabe `Lage.schulbesuchErfasst`.
+* @nicht-modelliert 10008220/p30c/abs3: Höherer Kostenersatz nach nachgewiesenen Fahrtkosten mit Selbstbehalt; braucht Tarif und Monatskosten, nicht modelliert.
+* @nicht-modelliert 10008220/p30d/abs1: Nur einmal je Kind: die Funktionen rechnen je Kind, Doppelbezug ist keine Eingabe.
+* @nicht-modelliert 10008220/p30e/abs2: Zuständigkeit und Bescheid, ohne Rechtsfolge für die Höhe.
+* @nicht-modelliert 10008220/p30e/abs3: Schulbestätigung als Nachweis, nicht modelliert.
+* @nicht-modelliert 10008220/p30e/abs4: Einmalige Gewährung nach Ablauf des Unterrichtsjahres: im Kopf genannt, keine eigene Rechnung.
 * Schularten und Ausbildungen nach § 30a Abs 1 lit a bis e und Abs 3 bis 5 (Eingabe `schulbesuchErfasst`), Vollwaisen (Abs 2),
   der höhere Kostenersatz nach § 30c Abs 3, die Rechnung nach § 30d Abs 3 und 4 bei möglicher Beförderung zum
   Pauschalpreis (`monatlichCent` gibt dann `none`), mehrere Pauschbeträge in einem Monat (Abs 2 Satz 2

@@ -67,6 +67,8 @@ die Kinder- und Jugendhilfe trägt.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10008220/p6/abs2: Volljährige Vollwaisen (Ausbildung, Dienst, Behinderung): `anspruch` gibt dafür `none`.
+* @nicht-modelliert 10008220/p6/abs7: COVID-Verlängerung der Anspruchsdauer für Volljährige, nicht modelliert.
 * Die Volljährigen nach § 6 Abs 2 (lit a bis k, Ausbildung, Präsenz- und Zivildienst, Behinderung) und die
   COVID-Verlängerung nach Abs 7: Die Funktion beantwortet nur Minderjährige (`volljaehrig` gibt `none`).
 * Die erheblich behinderten Kinder mit eigenständigem Haushalt nach Abs 5 Satz 2, der Wohnsitzbegriff (BAO § 26), die
