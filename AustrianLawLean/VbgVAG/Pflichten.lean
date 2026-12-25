@@ -62,14 +62,14 @@ Gesucht am 25. Dezember 2026 im RIS (Rechtssätze VwGH, Suchworte ‚Vorarlberge
 
 ## Nicht modelliert
 
-* § 2 Abs 3 (Pflichtenkatalog der Sicherheit) und Abs 5, § 4, § 6 (Sicherheitsleistung), § 10 Abs 1 bis 3 und 6, §§ 11 bis 13.
+* § 2 Abs 1, Abs 3 (Pflichtenkatalog der Sicherheit), Abs 4 Satz 2 (Ordnerdienste) und Abs 5, § 3 Abs 3, § 4, § 6 (Sicherheitsleistung), § 10 Abs 1 bis 3 und 6, §§ 11 bis 13.
 * § 14 Abs 4: ob die Gegenstände tatsächlich für verfallen erklärt werden (Ermessen); § 14 Abs 1 lit a bis h.
 * Das Maß der Geldstrafe (bis 2.000 Euro in `VbgVAG.Bewilligung`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3, 7, 10, 14 Vorarlberger Veranstaltungsgesetz | `ohne_gefahr_und_mangel_keine_massnahme`, `widerruf_jeder_grund`, `untersagung_nur_befugnis`
+-- Modultabelle: §§ 2, 3, 7, 10, 14 Vorarlberger Veranstaltungsgesetz | `massnahme_beispiele`, `widerruf_jeder_grund`, `untersagung_nur_befugnis`
 
 namespace AustrianLawLean.VbgVAG.Pflichten
 
@@ -144,7 +144,8 @@ def befugnis (l : Lage) : Massnahme :=
   if l.auskunftVerletzt || l.voraussetzungenFehlen then .darfUntersagen else .keine
 
 /-- § 3 Abs 1 bis 2. Vorrang: Pflicht zur Untersagung, dann Pflicht zur Anordnung, dann die Befugnis. `none`: vor der Fassung oder
-bewilligungspflichtig (dort gilt § 5). -/
+bewilligungspflichtig (dort gilt § 5). Das Ergebnis nennt nur die stärkste Maßnahme: Die Befugnis nach § 3 Abs 2 Satz 2 besteht
+daneben weiter (`untersagungsBefugnis`). -/
 def massnahme (stichtag : Datum) (l : Lage) : Option Massnahme :=
   if Datum.le fassung3 stichtag && !l.bewilligungspflichtig then
     some (match l.befuerchtet, l.anordnungenGenuegen with
@@ -155,6 +156,11 @@ def massnahme (stichtag : Datum) (l : Lage) : Option Massnahme :=
       | .nein, _ => befugnis l)
   else none
 
+/-- § 3 Abs 2 Satz 2: Darf die Veranstaltung untersagt werden? Unabhängig davon, ob die Behörde wegen einer Gefahr auch etwas
+anordnen muss. `none`: vor der Fassung oder bewilligungspflichtig. -/
+def untersagungsBefugnis (stichtag : Datum) (l : Lage) : Option Bool :=
+  if Datum.le fassung3 stichtag && !l.bewilligungspflichtig then some (l.auskunftVerletzt || l.voraussetzungenFehlen) else none
+
 /-- § 7: Ist die Bewilligung zu widerrufen? -/
 def widerrufPflicht (stichtag : Datum) (weggefallen anfangsFehlten wiederholtMissachtet beharrlichNichtErfuellt : Wertung) :
     Option Wertung :=
@@ -163,7 +169,8 @@ def widerrufPflicht (stichtag : Datum) (weggefallen anfangsFehlten wiederholtMis
   else none
 
 /-- § 10 Abs 4 Satz 2 und Abs 5 Satz 1: Darf abgebrochen werden? `maengelErfordern` ist die Notwendigkeit des Abbruchs, bis Mängel
-im Sinne des § 2 Abs 3 behoben sind (Abs 4); `verbotNachSpielen` ist § 9 Abs 1, `verbotNachVerordnung` § 9 Abs 5. -/
+im Sinne des § 2 Abs 3 behoben sind (Abs 4 Satz 2: »bis dahin«, setzt also den Behebungsauftrag nach Satz 1 voraus; diese
+Voraussetzung ist in der Eingabe mit enthalten); `verbotNachSpielen` ist § 9 Abs 1, `verbotNachVerordnung` § 9 Abs 5. -/
 def abbruchZulaessig (stichtag : Datum) (entgegenUntersagung ohneBewilligung verbotNachSpielen verbotNachVerordnung : Bool)
     (maengelErfordern : Wertung) : Option Wertung :=
   if Datum.le fassung10 stichtag then
@@ -190,6 +197,12 @@ def beispielTag : Datum := { jahr := 2027, monat := 7, tag := 10 }
 def musterLage : Lage :=
   { bewilligungspflichtig := false, befuerchtet := .nein, anordnungenGenuegen := .ja, auskunftVerletzt := false,
     voraussetzungenFehlen := false }
+
+/-- Neben der Pflicht zur Anordnung bleibt die Befugnis zur Untersagung. -/
+example :
+    massnahme beispielTag { musterLage with befuerchtet := .ja, voraussetzungenFehlen := true } = some .mussAnordnen ∧
+    untersagungsBefugnis beispielTag { musterLage with befuerchtet := .ja, voraussetzungenFehlen := true } = some true := by
+  decide +kernel
 
 /-- Ohne befürchtete Gefahr und ohne Mangel bleibt der Behörde nichts, gleich ob Anordnungen genügen würden. -/
 theorem ohne_gefahr_und_mangel_keine_massnahme (d : Datum) (w : Wertung) (hd : Datum.le fassung3 d = true) :

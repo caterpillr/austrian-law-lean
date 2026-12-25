@@ -59,7 +59,7 @@ Normen gefiltert): zu §§ 11 bis 15 des Gesetzes von 2003 kein Treffer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 11 bis 15 Tiroler Veranstaltungsgesetz 2003 | `gleichartiger_austausch_nie_wesentlich`, `zwei_jahre_grenzen`, `ohne_nachpruefung_nie_wieder`
+-- Modultabelle: §§ 11 bis 15 Tiroler Veranstaltungsgesetz 2003 | `betrieb_beispiele`, `zwei_jahre_grenzen`, `nachkontrolle_grenzen`
 
 namespace AustrianLawLean.TirVAG.Betriebsanlage
 
@@ -81,7 +81,8 @@ def abstandMonate (verkuerzt : Option Nat) : Nat :=
   match verkuerzt with | none => 24 | some m => min m 24
 
 /-- § 12 Abs 1: Ist eine Überprüfung am Tag `tag` nach der Überprüfung am Tag `letzte` noch rechtzeitig? `none`: vor der Fassung oder
-noch nie überprüft (nicht geregelt). -/
+noch nie überprüft (nicht geregelt). Annahme: Die Anlage kann die Interessen nach § 3 lit b oder c beeinträchtigen; nur für solche
+Anlagen gilt § 12 Abs 1. -/
 def naechsteRechtzeitig (letzte : Option Datum) (verkuerzt : Option Nat) (tag : Datum) : Option Wertung :=
   if Datum.le fassung tag then
     match letzte with

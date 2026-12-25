@@ -80,7 +80,7 @@ Gesucht am 25. Dezember 2026 im RIS (Norm ‚VeranstaltungsG Tir 2003 §7‘, LV
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 7, 9 Tiroler Veranstaltungsgesetz 2003 | `nie_nach_beginn`, `beurteilbar_nie_grund_lit_a`, `staendige_zwei_jahre`
+-- Modultabelle: §§ 7, 9 Tiroler Veranstaltungsgesetz 2003 | `vier_tage_grenzen`, `beurteilbar_nie_grund_lit_a`, `staendige_zwei_jahre`
 
 namespace AustrianLawLean.TirVAG.Untersagung
 

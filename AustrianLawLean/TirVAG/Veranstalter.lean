@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, Landesrecht konsolidiert, Gesetzesnummer 20000208; § 5 LTI40052287 (in Kraft seit 24. Mai 2025, LGBl. Nr. 39/2025),
 § 6 LTI40052288 (seit 24. Mai 2025), § 6a LTI40049903 (seit 1. Jänner 2024), § 6b LTI40035859 (seit 31. Jänner 2014), § 16 LTI40049212
-(seit 6. Mai 2023), § 18 LTI40034344 (seit 1. September 2012); abgerufen am 25. Dezember 2026. CC BY 4.0.
+(seit 6. Mai 2023), § 18 LTI40034344 (seit 21. November 2012); abgerufen am 25. Dezember 2026. CC BY 4.0.
 
 Wortlaut (RIS, Auszug):
 
@@ -67,11 +67,12 @@ eine Entscheidung über die aufschiebende Wirkung ohne Aussage zum Inhalt der Ve
   Landespolizeidirektion (Abs 7).
 * Die Stellungnahme der Sicherheitsbehörde (§ 6a Abs 3) und die Anordnungen nach § 18 Abs 1 (Ermessen).
 * §§ 1 bis 3 und § 6 Abs 1, 4 bis 6.
+* § 16 Abs 2 bis 8 (dazu die Übergangsregel § 33 Abs 8 zu Abs 6).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5, 6a, 16, 18 Tiroler Veranstaltungsgesetz 2003 | `dreimal_nie_verlaesslich`, `konzept_grenze`, `ordnerdienst_ueber_3000`
+-- Modultabelle: §§ 5, 6a, 16, 18 Tiroler Veranstaltungsgesetz 2003 | `dreimal_nie_verlaesslich`, `konzept_grenze`, `ordnerdienst_grenze`
 
 namespace AustrianLawLean.TirVAG.Veranstalter
 
@@ -89,7 +90,7 @@ def fassung16 : Datum := { jahr := 2023, monat := 5, tag := 6 }
 def fassung6a : Datum := { jahr := 2024, monat := 1, tag := 1 }
 
 /-- Inkrafttreten der modellierten Fassung des § 18. -/
-def fassung18 : Datum := { jahr := 2012, monat := 9, tag := 1 }
+def fassung18 : Datum := { jahr := 2012, monat := 11, tag := 21 }
 
 /-- Eine natürliche Person, die eine Veranstaltung anmeldet oder leitet. -/
 structure Person where
@@ -284,7 +285,8 @@ theorem ordnerdienst_grenze :
     ordnerdienstVorzuschreiben beispielTag 3000 .nein .nein = some .nein ∧
     ordnerdienstVorzuschreiben beispielTag 3000 .ja .nein = some .ja ∧
     ordnerdienstVorzuschreiben beispielTag 3000 .nein .offen = some .offen ∧
-    ordnerdienstVorzuschreiben { jahr := 2012, monat := 8, tag := 31 } 3001 .nein .nein = none := by
+    ordnerdienstVorzuschreiben { jahr := 2012, monat := 11, tag := 20 } 3001 .nein .nein = none ∧
+    ordnerdienstVorzuschreiben { jahr := 2012, monat := 11, tag := 21 } 3001 .nein .nein = some .ja := by
   decide +kernel
 
 end AustrianLawLean.TirVAG.Veranstalter

@@ -36,12 +36,12 @@ Modelliert ist die gelesene Fassung. `anzeigeRechtzeitig`, `aufbewahrungspflicht
 bestimmten Tag geben die Funktionen mit der Endung `Am`, die vor dem Beginn der gelesenen Fassung `none` liefern (§§ 22 und 42d:
 vorsichtig ab dem 18. Jänner 2016 bzw. 1. Jänner 2014). Die Tage stehen im RIS bei den Dokumenten; § 62a
 nennt die Novellen dazu: § 9 Abs 1 und 2 seit 25. Oktober 2013 (§ 62a Abs 6 Z 3), § 8 Abs 1 seit 1. November 2013 (Z 1), § 37 in der
-Fassung ohne Abs 2 und 3 seit 27. September 2013 (Z 4, RIS „ab 2013-09-27“), § 6a seit 30. Oktober 2019 (RIS), § 22 seit 18. Jänner
+Fassung ohne Abs 2 und 3 seit 27. September 2013 (Z 4, RIS ‚ab 2013-09-27‘), § 6a seit 30. Oktober 2019 (RIS), § 22 seit 18. Jänner
 2016, § 22a seit 1. Juli 2018 (§ 62a Abs 12). Die früheren Fassungen sind nicht gelesen.
 
 ## Rechtsprechung
 
-Abgefragt am 25. Dezember 2026 beim OGH (Justiz) und beim VwGH zu den §§ 6a, 9, 22, 22a und 37 HebG („HebG 1994 §…“), siehe den
+Abgefragt am 25. Dezember 2026 beim OGH (Justiz) und beim VwGH zu den §§ 6a, 9, 22, 22a und 37 HebG (‚HebG 1994 §…‘), siehe den
 Prüfbericht; keine Entscheidung, die das Modell über den Wortlaut hinaus trägt, ist eingearbeitet.
 
 ## Befunde
@@ -50,7 +50,7 @@ Prüfbericht; keine Entscheidung, die das Modell über den Wortlaut hinaus träg
   (`anzeigepflicht_bei_gefahr`). Für Unterschiebung und Aussetzung (Abs 2) nennt das Gesetz keine Ausnahme: Abs 3 nennt nur
   „eine Pflicht zur Anzeige nach Abs. 1“ (Lesart aus dem Wortlaut; `anzeigeUnterschiebung`).
 * § 9 Abs 2 sagt nicht, wann die zehn Jahre beginnen; der Beginn ist eine Eingabe. Über die zehn Jahre hinaus sagt der Satz nichts
-  („mindestens“): das Modell antwortet dort `none`, nicht „darf vernichten“.
+  (‚mindestens‘): das Modell antwortet dort `none`, nicht ‚darf vernichten‘.
 
 ## Nicht modelliert
 
@@ -158,6 +158,8 @@ structure Anzeigelage where
   begruendet : Wertung
   /-- Worauf sich der Verdacht richtet. -/
   fall : Verdachtsfall
+  /-- Bei `fall = kinder`: Der Verdacht betrifft zugleich Tod, schwere Körperverletzung oder Vergewaltigung (Z 1). -/
+  zugleichZ1 : Bool
   /-- Die betreute Person ist volljährig. -/
   volljaehrig : Bool
   /-- Sie ist handlungs- oder entscheidungsfähig. -/
@@ -177,10 +179,12 @@ structure Anzeigelage where
   /-- Mitteilung an den Kinder- und Jugendhilfeträger erfolgt, gegebenenfalls Kinderschutzeinrichtung einbezogen. -/
   mitteilungErfolgt : Bool
 
-/-- § 6a Abs 4: die Anzeige kann in Fällen der Z 2 unterbleiben.
+/-- § 6a Abs 4: die Anzeige kann in Fällen der Z 2 unterbleiben. Ist zugleich Z 1 erfüllt, sagt der Wortlaut nicht, ob das auch die
+Pflicht wegen Z 1 erfasst (*Lesart*): `offen`.
 @key 10010804/p6a/abs4 -/
 def darfUnterbleiben (l : Anzeigelage) : Wertung :=
-  (Wertung.ofBool (decide (l.fall = .kinder) && l.gegenAngehoerige && l.mitteilungErfolgt)).und l.wohlErfordert
+  (Wertung.ofBool (decide (l.fall = .kinder) && l.gegenAngehoerige && l.mitteilungErfolgt)).und
+    (l.wohlErfordert.und (if l.zugleichZ1 then .offen else .ja))
 
 /-- § 6a Abs 1, 3 und 4: die Pflicht zur Anzeige. `ja`: Anzeigepflicht; `nein`: keine Pflicht nach § 6a Abs 1 (kein Verbot der Anzeige).
 @key 10010804/p6a/abs1
@@ -208,7 +212,7 @@ theorem unterschiebung_ignoriert_ausnahmen (l : Anzeigelage) (w d : Bool) (g : W
 
 /-- Beispiel: Wille der volljährigen entscheidungsfähigen Frau, keine Gefahr: keine Pflicht. -/
 def beispielWille : Anzeigelage :=
-  { begruendet := .ja, fall := .todOderSchwereVerletzung, volljaehrig := true, entscheidungsfaehig := true,
+  { begruendet := .ja, fall := .todOderSchwereVerletzung, zugleichZ1 := false, volljaehrig := true, entscheidungsfaehig := true,
     widerspricht := true, gefahr := .nein, vertrauenBeeintraechtigt := .nein, dienstgeberHatAngezeigt := false,
     gegenAngehoerige := false, wohlErfordert := .nein, mitteilungErfolgt := false }
 
@@ -219,6 +223,9 @@ example : anzeigepflicht { beispielWille with gefahr := .offen } = .offen := by 
 example : anzeigepflicht { beispielWille with widerspricht := false, begruendet := .nein } = .nein := by decide
 example : anzeigepflicht
     { beispielWille with fall := .kinder, widerspricht := false, gegenAngehoerige := true, wohlErfordert := .ja, mitteilungErfolgt := true } = .nein := by decide
+/-- Verdacht zugleich nach Z 1: ob die Anzeige dennoch unterbleiben darf, ist offen. -/
+example : anzeigepflicht
+    { beispielWille with fall := .kinder, zugleichZ1 := true, widerspricht := false, gegenAngehoerige := true, wohlErfordert := .ja, mitteilungErfolgt := true } = .offen := by decide
 /-- Abs 4 nur in Fällen der Z 2: bei Wehrlosen bleibt die Pflicht. -/
 example : anzeigepflicht
     { beispielWille with fall := .wehrlose, widerspricht := false, gegenAngehoerige := true, wohlErfordert := .ja, mitteilungErfolgt := true } = .ja := by decide
@@ -272,7 +279,7 @@ def aufbewahrungspflicht (freiberuflich : Bool) (fristbeginn tag : Datum) : Opti
   else if Datum.le tag (fristbeginn.plusJahre 10) then some true
   else none
 
-/-- Das Modell sagt nie „darf vernichtet werden“. -/
+/-- Das Modell sagt nie ‚darf vernichtet werden‘ (ausgewiesen: folgt unmittelbar aus der Definition). -/
 theorem aufbewahrung_nie_nein (f : Bool) (b t : Datum) : aufbewahrungspflicht f b t ≠ some false := by
   unfold aufbewahrungspflicht; split
   · simp
@@ -317,8 +324,8 @@ def untersagungAbs2 (unfaehigAusDiesenGruenden gefahrImVerzug : Wertung) : Wertu
 /-- § 22a Abs 1: gerichtliche (einstweilige) Erwachsenenvertretung oder Strafverfahren wegen grober Verfehlungen, dazu öffentliches
 Wohl und Gefahr in Verzug.
 @key 10010804/p22a/abs1 -/
-def untersagungAbs1 (erwachsenenvertretung strafverfahrenGrob : Bool) (wohlErfordert gefahrImVerzug : Wertung) : Wertung :=
-  (Wertung.ofBool (erwachsenenvertretung || strafverfahrenGrob)).und (wohlErfordert.und gefahrImVerzug)
+def untersagungAbs1 (erwachsenenvertretung : Bool) (strafverfahrenGrob wohlErfordert gefahrImVerzug : Wertung) : Wertung :=
+  ((Wertung.ofBool erwachsenenvertretung).oder strafverfahrenGrob).und (wohlErfordert.und gefahrImVerzug)
 
 /-- § 22a Abs 2 Satz 2 und 3: der späteste letzte Tag der Untersagung nach Abs 2. Erst sechs Wochen (42 Tage); verlängert höchstens um
 weitere sechs Wochen und höchstens bis zum Abschluss des Entziehungsverfahrens. Die Deckelung mit dem Verfahrensende gilt nach dem
@@ -366,8 +373,9 @@ example : untersagungHoechstens ⟨2026, 3, 2⟩ true (some ⟨2026, 3, 20⟩) =
 example : untersagungHoechstens ⟨2026, 3, 2⟩ true (some ⟨2026, 5, 1⟩) = some ⟨2026, 5, 1⟩ := by decide +kernel
 example : untersagungHoechstens ⟨2026, 3, 2⟩ false none = some ⟨2026, 4, 13⟩ := by decide +kernel
 example : untersagungHoechstens ⟨2018, 6, 30⟩ false none = none := by decide +kernel
-example : untersagungAbs1 true false .ja .ja = .ja := by decide
-example : untersagungAbs1 false false .ja .ja = .nein := by decide
+example : untersagungAbs1 true .nein .ja .ja = .ja := by decide
+example : untersagungAbs1 false .nein .ja .ja = .nein := by decide
+example : untersagungAbs1 false .offen .ja .ja = .offen := by decide
 example : untersagungAbs2 .ja .nein = .nein := by decide
 
 /-! ## § 37 Abs 1: Fortbildung -/
@@ -436,6 +444,18 @@ def meldepflichtigAm (stichtag : Datum) (g : Geburtsfall) : Option Bool :=
 /-- § 22 Abs 1 am Tag der Entscheidung. -/
 def zuEntziehenAm (stichtag : Datum) (v : Voraussetzungen) : Option Wertung :=
   abStichtag ⟨2016, 1, 18⟩ stichtag (zuEntziehen v)
+
+/-- § 22a Abs 1 am Tag der Untersagung; seit 1. Juli 2018. -/
+def untersagungAbs1Am (stichtag : Datum) (erwachsenenvertretung : Bool) (strafverfahrenGrob wohlErfordert gefahrImVerzug : Wertung) :
+    Option Wertung :=
+  abStichtag ⟨2018, 7, 1⟩ stichtag (untersagungAbs1 erwachsenenvertretung strafverfahrenGrob wohlErfordert gefahrImVerzug)
+
+/-- § 22a Abs 2 Satz 1 am Tag der Untersagung; seit 1. Juli 2018. -/
+def untersagungAbs2Am (stichtag : Datum) (unfaehig gefahrImVerzug : Wertung) : Option Wertung :=
+  abStichtag ⟨2018, 7, 1⟩ stichtag (untersagungAbs2 unfaehig gefahrImVerzug)
+
+example : untersagungAbs1Am ⟨2018, 6, 30⟩ true .nein .ja .ja = none := by decide +kernel
+example : untersagungAbs2Am ⟨2018, 7, 1⟩ .ja .ja = some .ja := by decide +kernel
 
 /-- § 42d Abs 1 am Tag der Streichung. -/
 def zuStreichenAm (stichtag : Datum) (a : Anlass) : Option Bool :=

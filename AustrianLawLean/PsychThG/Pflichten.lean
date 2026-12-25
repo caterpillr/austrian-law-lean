@@ -6,7 +6,7 @@ import AustrianLawLean.MTDG.Pflichten
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026. Bundesgesetz über die Ausübung der Psychotherapie (Psychotherapiegesetz 2024 –
 PThG 2024), BGBl. I Nr. 49/2024, Gesetzesnummer `20012578`. Dokumentnummern: § 24 (`NOR40261795`), § 41 (`NOR40261812`), § 44
-(`NOR40261815`), § 45 (`NOR40261816`), § 46 (`NOR40261817`), § 47 (`NOR40261818`), § 50 (`NOR40261821`), § 52 (`NOR40261823`), § 54
+(`NOR40261815`), § 45 (`NOR40261816`), § 46 (`NOR40261817`), § 47 (`NOR40261818`), § 50 (`NOR40261821`), § 52 (`NOR40261823`), § 53 (`NOR40261824`), § 54
 (`NOR40261825`).
 
 Zitate (am 25. Dezember 2026 gegen den RIS-Text gelesen):
@@ -28,6 +28,8 @@ Zitate (am 25. Dezember 2026 gegen den RIS-Text gelesen):
 * **§ 47 Abs 1 PThG 2024:** „binnen eines Monats jede Änderung der in der Berufsliste (Psychotherapie) eingetragenen Daten“
 * **§ 50 Abs 2 Z 1 PThG 2024:** „Die Mindestversicherungssumme hat für jeden Versicherungsfall zur Deckung der aus der
   psychotherapeutischen Berufsausübung entstehenden Schadenersatzansprüche eine Million Euro zu betragen.“
+* **§ 53 Abs 2 PThG 2024:** „Der Verzicht ist der für das Gesundheitswesen zuständigen Bundesministerin bzw. dem für das
+  Gesundheitswesen zuständigen Bundesminister schriftlich zu melden.“
 * **§ 54 Abs 11 PThG 2024:** „ist eine Wiedereintragung in die Berufsliste (Psychotherapie) frühestens nach Ablauf von fünf Jahren nach
   rechtskräftiger Entziehung der Berufsberechtigung möglich.“
 
@@ -41,7 +43,7 @@ Psychotherapiegesetz BGBl. Nr. 361/1990 ist für diese Pflichten nicht gelesen.
 
 ## Rechtsprechung
 
-Abgefragt am 25. Dezember 2026 beim OGH (Justiz) und beim VwGH („PsychotherapieG 2024 §41“, „§44“, „§45“, „§54“), siehe den
+Abgefragt am 25. Dezember 2026 beim OGH (Justiz) und beim VwGH (‚PsychotherapieG 2024 §41‘, ‚§44‘, ‚§45‘, ‚§54‘), siehe den
 Prüfbericht; keine Entscheidung ist eingearbeitet.
 
 ## Befunde
@@ -49,7 +51,7 @@ Prüfbericht; keine Entscheidung ist eingearbeitet.
 * **Die Ausnahme wegen des Vertrauensverhältnisses hat im PThG keinen Gefahrenvorbehalt.** § 6a Abs 3 Z 2 HebG (`NOR40217996`) und § 37 Abs 2 Z 2
   MTD-Gesetz 2024 (`NOR40264042`) sagen „sofern nicht eine unmittelbare Gefahr für diese oder eine andere Person besteht“; § 45 Abs 6 Z 2 PThG 2024 sagt
   das nicht. Bei unmittelbarer Gefahr und beeinträchtigtem Vertrauensverhältnis, wenn keine andere Ausnahme greift, besteht nach dem Wortlaut nach HebG und MTD-Gesetz
-  eine Pflicht, nach dem PThG nicht (`vertrauen_und_gefahr_drei_gesetze`). Ob Auslegung oder andere Vorschriften (etwa § 286 StGB)
+  eine Pflicht, nach dem PThG nicht (Beispiel `vertrauen_und_gefahr_drei_gesetze`). Ob Auslegung oder andere Vorschriften (etwa § 286 StGB)
   zu einem anderen Ergebnis führen, sagt das Modell nicht.
 * **Der Wille zählt im PThG auch bei Minderjährigen.** § 45 Abs 6 Z 1 nennt „des entscheidungsfähigen Patienten“, HebG und MTD-Gesetz
   verlangen zusätzlich die Volljährigkeit (`wille_minderjaehrig_drei_gesetze`).
@@ -59,7 +61,7 @@ Prüfbericht; keine Entscheidung ist eingearbeitet.
 * § 40, § 42, § 43, § 46 Abs 1 bis 4 (allgemeine Pflichten, Aufklärung, Auskunft, Einwilligung Minderjähriger).
 * § 44 Abs 1 (Inhalt), Abs 3 Satz 3 (Richtigstellung), Abs 5 (Ton- und Bildaufnahmen).
 * § 45 Abs 1 bis 4, 7, 8 (Verschwiegenheit und Entbindung).
-* § 48, § 49, § 51, § 53; § 54 Abs 4 bis 7, 9 und 10 (Verfahren der Maßnahmen, Verständigungen).
+* § 48, § 49, § 51, § 53 Abs 1 und 3 bis 5; § 54 Abs 4 bis 7, 9 und 10 (Verfahren der Maßnahmen, Verständigungen).
 
 * @nicht-modelliert 20012578/p41/abs1: Fortbildung als Teil der Berufspflicht, ohne eigenes Maß.
 * @nicht-modelliert 20012578/p41/abs5/satz1: Nachweis auf Aufforderung.
@@ -85,6 +87,10 @@ Prüfbericht; keine Entscheidung ist eingearbeitet.
 * @nicht-modelliert 20012578/p52/abs3: Streichung und Aufbewahrung der Daten.
 * @nicht-modelliert 20012578/p52/abs4: Tod: Streichung.
 * @nicht-modelliert 20012578/p52/abs5: Wahrnehmung von Amts wegen.
+* @nicht-modelliert 20012578/p53/abs1: Gründe des Ruhens (Verzicht oder Maßnahme nach § 54 Abs 6 Z 11 oder 12).
+* @nicht-modelliert 20012578/p53/abs3: Wiederausübung nach Meldung der Rücknahme oder nach Ablauf des Verzichts.
+* @nicht-modelliert 20012578/p53/abs4: Verbot der Berufsausübung während einer Maßnahme.
+* @nicht-modelliert 20012578/p53/abs5: Vermerk in der Berufsliste.
 * @nicht-modelliert 20012578/p54/abs2: Umschreibung der gesundheitlichen Eignung: Wertung im Modell.
 * @nicht-modelliert 20012578/p54/abs3: Umschreibung der Vertrauenswürdigkeit: Wertung im Modell.
 * @nicht-modelliert 20012578/p54/abs5: Anhörung der Berufsvertretung.
@@ -111,7 +117,7 @@ ECTS-Anrechnungspunkte in Zehnteln. Fünfjahreszeiträume gibt der Aufrufer an; 
 Die Zehnjahresfrist läuft ab dem Tag der Beendigung, der letzte Tag der Frist zählt noch (*Lesart*). Geld in Cent.
 -/
 
--- Modultabelle: §§ 41, 44, 45, 47, 50, 52, 54 PThG 2024 | `vertrauen_und_gefahr_drei_gesetze`, `wille_minderjaehrig_drei_gesetze`, `fremde_fortbildung_hoechstens_zwei`, `geheimnisse_nie_an_vertreter`
+-- Modultabelle: §§ 41, 44, 45, 47, 50, 52, 54 PThG 2024 | `pthg_vertrauen_hebt_immer_auf`, `intervision_ersetzt_supervision_nicht`, `fremde_fortbildung_hoechstens_zwei`, `geheimnisse_nie_an_vertreter`
 
 namespace AustrianLawLean.PsychThG.Pflichten
 
@@ -216,10 +222,10 @@ structure Einsichtsfall where
 @key 20012578/p44/abs2
 @key 20012578/p46/abs5 -/
 def einsicht (f : Einsichtsfall) : Wertung :=
-  if f.durchVertretung && f.geheimnis then .nein
-  -- `obsorgeBeiFaehigerMinderjaehriger` wirkt nur, wenn die Vertretung Einsicht verlangt (Obsorge ist Vertretung).
+  -- Wer mit der Obsorge betraut ist, ist gesetzliche Vertretung, auch wenn `durchVertretung` nicht gesetzt ist.
+  if (f.durchVertretung || f.obsorgeBeiFaehigerMinderjaehriger) && f.geheimnis then .nein
   else f.vertrauenGefaehrdet.nicht.und
-    (Wertung.ofBool (!(f.durchVertretung && f.obsorgeBeiFaehigerMinderjaehriger) || f.minderjaehrigeWilligtEin))
+    (Wertung.ofBool (!f.obsorgeBeiFaehigerMinderjaehriger || f.minderjaehrigeWilligtEin))
 
 /-- Der gesetzlichen Vertretung wird zu Geheimnissen nie Einsicht gegeben, auch wenn das Vertrauensverhältnis offen ist. -/
 theorem geheimnisse_nie_an_vertreter (f : Einsichtsfall) (h1 : f.durchVertretung = true) (h2 : f.geheimnis = true) :
@@ -228,6 +234,7 @@ theorem geheimnisse_nie_an_vertreter (f : Einsichtsfall) (h1 : f.durchVertretung
 
 /-- Beispiel: Vertretung einer fähigen Minderjährigen ohne deren Einwilligung. -/
 example : einsicht ⟨true, false, .nein, true, false⟩ = .nein := by decide
+example : einsicht ⟨false, false, .nein, true, false⟩ = .nein := by decide
 example : einsicht ⟨true, false, .nein, true, true⟩ = .ja := by decide
 example : einsicht ⟨false, true, .nein, false, false⟩ = .ja := by decide
 example : einsicht ⟨false, false, .offen, false, false⟩ = .offen := by decide
@@ -281,18 +288,35 @@ def meldungRechtzeitig (aenderung meldung : Datum) : Option Wertung :=
   if Datum.lt aenderung inkraft then none
   else some (Fristende.rechtzeitigMitOderOhneVerschiebung (aenderung.plusMonate 1) meldung)
 
-/-- § 47 Abs 1 Z 5: ein zeitweiliger Verzicht ist zu melden, wenn die Unterbrechung voraussichtlich mehr als drei Monate übersteigt.
-`none`: Beginn vor dem 1. Jänner 2025.
+/-- § 47 Abs 1 Z 5: die Meldung binnen eines Monats trifft eine Unterbrechung, die voraussichtlich mehr als drei Monate dauert.
+`false` heißt nur: nicht nach § 47; schriftlich zu melden ist nach § 53 Abs 2 jeder Verzicht (`verzichtWirksam`; Verhältnis der
+beiden Vorschriften als *Lesart*). `none`: Beginn vor dem 1. Jänner 2025.
 @key 20012578/p47/abs1 -/
-def unterbrechungMeldepflichtig (beginn voraussichtlichesEnde : Datum) : Option Bool :=
+def unterbrechungNach47Meldepflichtig (beginn voraussichtlichesEnde : Datum) : Option Bool :=
   if Datum.lt beginn inkraft then none else some (Datum.lt (beginn.plusMonate 3) voraussichtlichesEnde)
 
 example : meldungRechtzeitig ⟨2026, 1, 16⟩ ⟨2026, 2, 16⟩ = some .ja := by decide +kernel
 example : meldungRechtzeitig ⟨2026, 1, 16⟩ ⟨2026, 2, 17⟩ = some .nein := by decide +kernel
 example : meldungRechtzeitig ⟨2026, 1, 7⟩ ⟨2026, 2, 9⟩ = some .offen := by decide +kernel
 example : meldungRechtzeitig ⟨2024, 12, 31⟩ ⟨2025, 1, 2⟩ = none := by decide +kernel
-example : unterbrechungMeldepflichtig ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = some false := by decide +kernel
-example : unterbrechungMeldepflichtig ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ = some true := by decide +kernel
+example : unterbrechungNach47Meldepflichtig ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = some false := by decide +kernel
+example : unterbrechungNach47Meldepflichtig ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ = some true := by decide +kernel
+
+/-! ## § 53 Abs 2: Verzicht -/
+
+/-- § 53 Abs 2: Jeder Verzicht ist schriftlich zu melden und wird erst mit dem Eintreffen der Meldung wirksam. `eingetroffen` ist der
+Tag des Eintreffens (`none`: keine Meldung). `none` als Ergebnis: Tag vor dem 1. Jänner 2025.
+@key 20012578/p53/abs2 -/
+def verzichtWirksam (eingetroffen : Option Datum) (tag : Datum) : Option Bool :=
+  if Datum.lt tag inkraft then none
+  else some (match eingetroffen with
+    | none => false
+    | some e => Datum.le e tag)
+
+example : verzichtWirksam none ⟨2026, 3, 1⟩ = some false := by decide +kernel
+example : verzichtWirksam (some ⟨2026, 3, 2⟩) ⟨2026, 3, 1⟩ = some false := by decide +kernel
+example : verzichtWirksam (some ⟨2026, 3, 2⟩) ⟨2026, 3, 2⟩ = some true := by decide +kernel
+example : verzichtWirksam (some ⟨2024, 3, 2⟩) ⟨2024, 4, 1⟩ = none := by decide +kernel
 
 /-! ## § 50: Berufshaftpflichtversicherung -/
 
@@ -384,16 +408,17 @@ example : zuEntziehen .ja .nein .ja .ja .ja false .laufend = .offen := by decide
 /-- § 54 Abs 11: Wiedereintragung nach Entziehung mangels Vertrauenswürdigkeit frühestens ‚nach Ablauf von fünf Jahren‘; der Tag
 fünf Jahre nach Rechtskraft zählt noch zur Frist (*Lesart*). Danach kommt es auf die Nachweise nach Satz 2 an (Maßnahmen zur
 Aufarbeitung und wiederhergestellte Vertrauenswürdigkeit, `nachweise`). `none`: anderer Entziehungsgrund (keine Frist genannt) oder
-Entziehung vor dem 1. Jänner 2025.
+Entziehung vor dem 1. Jänner 2025. `ja` heißt nur, dass § 54 Abs 11 nicht entgegensteht; die übrigen Voraussetzungen der Eintragung
+(§ 22 Abs 1, § 24) prüft die Funktion nicht.
 @key 20012578/p54/abs11 -/
-def wiedereintragungMoeglich (mangelsVertrauen : Bool) (rechtskraft tag : Datum) (nachweise : Wertung) : Option Wertung :=
+def wiedereintragungNach54Abs11 (mangelsVertrauen : Bool) (rechtskraft tag : Datum) (nachweise : Wertung) : Option Wertung :=
   if mangelsVertrauen = false || Datum.lt rechtskraft inkraft then none
   else some (if Datum.lt (rechtskraft.plusJahre 5) tag then nachweise else .nein)
 
-example : wiedereintragungMoeglich true ⟨2026, 3, 3⟩ ⟨2031, 3, 3⟩ .ja = some .nein := by decide +kernel
-example : wiedereintragungMoeglich true ⟨2026, 3, 3⟩ ⟨2031, 3, 4⟩ .ja = some .ja := by decide +kernel
-example : wiedereintragungMoeglich true ⟨2026, 3, 3⟩ ⟨2031, 3, 4⟩ .offen = some .offen := by decide +kernel
-example : wiedereintragungMoeglich false ⟨2026, 3, 3⟩ ⟨2027, 1, 1⟩ .ja = none := by decide +kernel
+example : wiedereintragungNach54Abs11 true ⟨2026, 3, 3⟩ ⟨2031, 3, 3⟩ .ja = some .nein := by decide +kernel
+example : wiedereintragungNach54Abs11 true ⟨2026, 3, 3⟩ ⟨2031, 3, 4⟩ .ja = some .ja := by decide +kernel
+example : wiedereintragungNach54Abs11 true ⟨2026, 3, 3⟩ ⟨2031, 3, 4⟩ .offen = some .offen := by decide +kernel
+example : wiedereintragungNach54Abs11 false ⟨2026, 3, 3⟩ ⟨2027, 1, 1⟩ .ja = none := by decide +kernel
 
 /-! ## Antworten für einen Stichtag (seit 1. Jänner 2025) -/
 
@@ -405,7 +430,7 @@ def einsichtAm (stichtag : Datum) (f : Einsichtsfall) : Option Wertung :=
 def anzeigepflichtAm (stichtag : Datum) (l : Anzeigelage) : Option Wertung :=
   abStichtag inkraft stichtag (anzeigepflicht l)
 
-/-- § 52 Abs 1: genügt der Vertrag am Tag `stichtag`? -/
+/-- § 50 Abs 2: genügt der Vertrag am Tag `stichtag`? -/
 def vertragGenuegtAm (stichtag : Datum) (v : MTDG.Pflichten.Vertrag) : Option Bool :=
   abStichtag inkraft stichtag (vertragGenuegt v)
 

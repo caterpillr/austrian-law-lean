@@ -33,7 +33,7 @@ formulieren nur die Regel der gelesenen Fassung. Das MTD-Gesetz 1992 ist nicht g
 
 ## Rechtsprechung
 
-Abgefragt am 25. Dezember 2026 beim OGH (Justiz) und beim VwGH („MTDG 2024 §31“, „§37“, „§38“), siehe den Prüfbericht; keine
+Abgefragt am 25. Dezember 2026 beim OGH (Justiz) und beim VwGH (‚MTDG 2024 §31‘, ‚§37‘, ‚§38‘), siehe den Prüfbericht; keine
 Entscheidung ist eingearbeitet.
 
 ## Nicht modelliert
@@ -70,7 +70,7 @@ Die Zehnjahresfrist des § 34 Abs 3 hat keinen genannten Beginn; er ist eine Ein
 (`Datum.plusJahre 10`) besteht die Pflicht noch (*Lesart*). Geld in Cent.
 -/
 
--- Modultabelle: §§ 31, 34, 37, 38, 40 MTD-Gesetz 2024 | `vertrauen_ohne_gefahr_hebt_auf`, `vernichtung_erst_danach`, `fortbildung_ab_60_stunden`, `altbestand_frist`
+-- Modultabelle: §§ 31, 34, 37, 38, 40 MTD-Gesetz 2024 | `vertrauen_ohne_gefahr_hebt_auf`, `nie_freiberuflich_keine_versicherung`
 
 namespace AustrianLawLean.MTDG.Pflichten
 
