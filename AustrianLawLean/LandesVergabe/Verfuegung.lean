@@ -14,19 +14,19 @@ einstweilige Verfügung beantragen, damit der Auftraggeber nicht vorher den Zusc
 fünf Landesgesetze dazu: wann der Antrag möglich ist, wann er aufschiebende Wirkung hat und was ein Verstoß dagegen bedeutet, wie das
 Gericht abwägt, bis wann es entscheidet, wann die Verfügung endet und wie hoch Mutwillensstrafen sein können.
 
-Fassung: RIS, Landesrecht Kärnten, Gesetzesnummer 20000328 (K-VergRG 2018): § 21 (`LKT40012403`), § 22 (`LKT40012404`), § 23
+Fassung: RIS, Landesrecht Kärnten, Gesetzesnummer `20000328` (K-VergRG 2018): § 21 (`LKT40012403`), § 22 (`LKT40012404`), § 23
 (`LKT40012405`), § 24 (`LKT40012406`).
 
-Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer 20001173 (S.VKG 2018): § 19 (`LSB40021359`), § 20 (`LSB40021360`), § 21
+Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer `20001173` (S.VKG 2018): § 19 (`LSB40021359`), § 20 (`LSB40021360`), § 21
 (`LSB40021361`), § 22 (`LSB40021362`).
 
-Fassung: RIS, Landesrecht Vorarlberg, Gesetzesnummer 20000369 (Vergabenachprüfungsgesetz): § 20 (`LVB40036014`), § 21
+Fassung: RIS, Landesrecht Vorarlberg, Gesetzesnummer `20000369` (Vergabenachprüfungsgesetz): § 20 (`LVB40036014`), § 21
 (`LVB40036015`), § 22 (`LVB40036016`).
 
-Fassung: RIS, Landesrecht Burgenland, Gesetzesnummer 20000601 (Bgld. VergRSG): § 8 (`LBG40020115`), § 9 (`LBG40010034`), § 11
+Fassung: RIS, Landesrecht Burgenland, Gesetzesnummer `20000601` (Bgld. VergRSG): § 8 (`LBG40020115`), § 9 (`LBG40010034`), § 11
 (`LBG40020117`), § 20 (`LBG40020126`), § 21 (`LBG40020127`).
 
-Fassung: RIS, Landesrecht Steiermark, Gesetzesnummer 20001432 (StVergRG 2018): § 12 (`LST40022656`), § 14 (`LST40022658`), § 16
+Fassung: RIS, Landesrecht Steiermark, Gesetzesnummer `20001432` (StVergRG 2018): § 12 (`LST40022656`), § 14 (`LST40022658`), § 16
 (`LST40022660`), § 17 (`LST40022661`), § 32 (`LST40022676`).
 
 **§ 22 Abs 5 K-VergRG 2018** (Auszug): „Anträgen auf Erlassung einer einstweilige Verfügung, die die Untersagung der Erteilung des
@@ -129,6 +129,9 @@ def Land.inkraft : Land → Datum
   | .vorarlberg => VbgVergNG.Nachpruefung.inkraft
   | .burgenland => BgldVergRSG.Nachpruefung.inkraft
   | .steiermark => StmkVergRSG.Nachpruefung.inkraft
+
+/-- Ob die Tageszählung für das Datum gilt (`Datum.toTag` zählt ab 2000). Für frühere Tage geben die Funktionen kein Ergebnis. -/
+def ab2000 (d : Datum) : Bool := decide (2000 ≤ d.jahr)
 
 /-- Die Handlung des Auftraggebers, deren Untersagung begehrt wird oder die er setzt. -/
 inductive Handlung where
@@ -240,6 +243,7 @@ Antragsvoraussetzungen offensichtlich fehlen, ist hier nicht geprüft. Angenomme
 widerrufen wurde (danach gibt es nur die Feststellung); das prüft die Funktion nicht. -/
 def antragNochMoeglich (l : Land) (eingeleitet : Datum) (npGestellt : Bool) (npFrist : Fristende.Ende) (antragstag : Datum)
     (bekaempfbar : Wertung) : Option Wertung :=
+  if !ab2000 antragstag then none else
   abInkraft l.inkraft eingeleitet
     (let inFrist := if npGestellt then Wertung.ja else npFrist.rechtzeitig antragstag.toTag
      match l with
@@ -274,6 +278,7 @@ def werktageNach (samstag : Bool) (von : Nat) : Nat → Nat
 
 /-- § 21 Abs 1 Vbg: Liegt die Absendung innerhalb von zehn Werktagen nach dem Einlangen? Siehe Lesart zu den Werktagen im Kopf. -/
 def innerhalbWerktage (einlangen absendung : Datum) (tage : Nat) : Wertung :=
+  if !ab2000 einlangen || !ab2000 absendung then .offen else
   if Datum.le absendung einlangen then .ja else
   let n := absendung.toTag - einlangen.toTag
   let ohneSa := decide (werktageNach false einlangen.toTag n ≤ tage)

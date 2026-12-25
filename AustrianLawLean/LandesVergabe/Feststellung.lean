@@ -10,20 +10,20 @@ lassen, dass rechtswidrig vergeben wurde (Voraussetzung für Schadenersatz und f
 Landesgesetze die Antragsfristen, die Weiterführung eines laufenden Nachprüfungsverfahrens als Feststellungsverfahren, die
 Unzulässigkeit und die Entscheidungsfristen. Was das Gericht dann mit dem Vertrag tut, steht in `LandesVergabe.Rechtsfolgen`.
 
-Fassung: RIS, Landesrecht Kärnten, Gesetzesnummer 20000328 (K-VergRG 2018): § 25 (`LKT40012407`), § 26 (`LKT40012408`), § 27
+Fassung: RIS, Landesrecht Kärnten, Gesetzesnummer `20000328` (K-VergRG 2018): § 25 (`LKT40012407`), § 26 (`LKT40012408`), § 27
 (`LKT40012409`), § 13
 (`LKT40012395`).
 
-Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer 20001173 (S.VKG 2018): § 23 (`LSB40021363`), § 24 (`LSB40021364`), § 25
+Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer `20001173` (S.VKG 2018): § 23 (`LSB40021363`), § 24 (`LSB40021364`), § 25
 (`LSB40021365`), § 9 (`LSB40021349`).
 
-Fassung: RIS, Landesrecht Vorarlberg, Gesetzesnummer 20000369 (Vergabenachprüfungsgesetz): § 8 (`LVB40036009`), § 10
+Fassung: RIS, Landesrecht Vorarlberg, Gesetzesnummer `20000369` (Vergabenachprüfungsgesetz): § 8 (`LVB40036009`), § 10
 (`LVB40005089`), § 19 (`LVB40005098`), § 4a (`LVB40036020`).
 
-Fassung: RIS, Landesrecht Burgenland, Gesetzesnummer 20000601 (Bgld. VergRSG): § 12 (`LBG40020118`), § 13 (`LBG40020119`), § 14
+Fassung: RIS, Landesrecht Burgenland, Gesetzesnummer `20000601` (Bgld. VergRSG): § 12 (`LBG40020118`), § 13 (`LBG40020119`), § 14
 (`LBG40020120`), § 20 (`LBG40020126`), § 18b (`LBG40020134`).
 
-Fassung: RIS, Landesrecht Steiermark, Gesetzesnummer 20001432 (StVergRG 2018): § 18 (`LST40022662`), § 19 (`LST40022663`), § 23
+Fassung: RIS, Landesrecht Steiermark, Gesetzesnummer `20001432` (StVergRG 2018): § 18 (`LST40022662`), § 19 (`LST40022663`), § 23
 (`LST40022667`), § 26 (`LST40022670`).
 
 **§ 26 Abs 2 K-VergRG 2018**: „Anträge gemäß § 25 Abs. 1 sind binnen sechs Monaten ab dem Zeitpunkt einzubringen, in dem der
@@ -126,6 +126,7 @@ def antragsfristEnde (l : Land) (eingeleitet kenntnis : Datum) : Option Fristend
 Frist für den Feststellungsantrag mit der Zustellung des Beschlusses über die Bestellung der Vertretung samt Unterlagen
 (`zustellung`). Für einen später gestellten Antrag auf Verfahrenshilfe gibt es kein Ergebnis. -/
 def antragsfristEndeNachVerfahrenshilfe (l : Land) (eingeleitet kenntnis vhAntrag zustellung : Datum) : Option Fristende.Ende :=
+  if !ab2000 vhAntrag then none else
   (antragsfristEnde l eingeleitet kenntnis).bind fun e =>
     match e.rechtzeitig vhAntrag.toTag with
     | .ja => antragsfristEnde l eingeleitet zustellung
@@ -136,6 +137,7 @@ gemacht werden konnte (K § 26 Abs 4, S § 24 Abs 4, Bgld § 14 Abs 3, Stmk § 1
 Aufforderung nicht ordnungsgemäß vergebührt (Abs 5 bzw. 4, 7, Vbg lit c). `Wertung` für die Rechtsfrage, ob er geltend zu machen war. -/
 def antragZulaessig (l : Land) (eingeleitet kenntnis antragstag : Datum) (imNachpruefungsverfahrenGeltendZuMachen : Wertung)
     (verbessernVersaeumt : Bool) : Option Wertung :=
+  if !ab2000 antragstag then none else
   (antragsfristEnde l eingeleitet kenntnis).map fun e =>
     if verbessernVersaeumt then .nein
     else (e.rechtzeitig antragstag.toTag).und imNachpruefungsverfahrenGeltendZuMachen.nicht

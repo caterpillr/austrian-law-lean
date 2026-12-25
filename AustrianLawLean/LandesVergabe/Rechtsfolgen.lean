@@ -10,16 +10,16 @@ wird für nichtig erklärt, nur für die Zukunft oder teilweise aufgehoben oder 
 modelliert die Regeln dazu und die Frage, wann ein Widerruf für unwirksam erklärt wird. Unbestimmte Begriffe (zwingende Gründe,
 offenkundig unzulässig, Interessenabwägung, Rückstellbarkeit) sind Eingaben als `Wertung`.
 
-Fassung: RIS, Landesrecht Kärnten, Gesetzesnummer 20000328 (K-VergRG 2018): § 28 (`LKT40012410`), § 29 (`LKT40012411`).
+Fassung: RIS, Landesrecht Kärnten, Gesetzesnummer `20000328` (K-VergRG 2018): § 28 (`LKT40012410`), § 29 (`LKT40012411`).
 
-Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer 20001173 (S.VKG 2018): § 26 (`LSB40021366`), § 27 (`LSB40021367`).
+Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer `20001173` (S.VKG 2018): § 26 (`LSB40021366`), § 27 (`LSB40021367`).
 
-Fassung: RIS, Landesrecht Vorarlberg, Gesetzesnummer 20000369 (Vergabenachprüfungsgesetz): § 13 (`LVB40005092`), § 14 (`LVB40036013`),
+Fassung: RIS, Landesrecht Vorarlberg, Gesetzesnummer `20000369` (Vergabenachprüfungsgesetz): § 13 (`LVB40005092`), § 14 (`LVB40036013`),
 § 15 (`LVB40005094`), § 16 (`LVB40005095`), § 17 (`LVB40005096`), § 18 (`LVB40005097`).
 
-Fassung: RIS, Landesrecht Burgenland, Gesetzesnummer 20000601 (Bgld. VergRSG): § 16 (`LBG40020122`), § 16a (`LBG40015800`).
+Fassung: RIS, Landesrecht Burgenland, Gesetzesnummer `20000601` (Bgld. VergRSG): § 16 (`LBG40020122`), § 16a (`LBG40015800`).
 
-Fassung: RIS, Landesrecht Steiermark, Gesetzesnummer 20001432 (StVergRG 2018): § 19 (`LST40022663`), § 22 (`LST40022666`).
+Fassung: RIS, Landesrecht Steiermark, Gesetzesnummer `20001432` (StVergRG 2018): § 19 (`LST40022663`), § 22 (`LST40022666`).
 
 **§ 28 Abs 2 K-VergRG 2018** (Auszug): Von der Nichtigerklärung ist abzusehen, „wenn der Auftraggeber dies beantragt hat und zwingende
 Gründe eines Allgemeininteresses es rechtfertigen, den Vertrag aufrechtzuerhalten.“
@@ -245,6 +245,7 @@ wenn es sie nicht gab. Vorarlberg hat stattdessen § 8 Abs 3 (`unwirksamkeitNoch
 def vertragsfolgenZeitgerecht (l : Land) (eingeleitet zuschlag antragstag : Datum) (verbliebenerBieter istZ2 : Bool)
     (mitteilung bekanntgabe : Option Datum) : Option Wertung :=
   if l = .vorarlberg then none else
+  if !ab2000 antragstag then none else
   covidFrei ((if verbliebenerBieter then mitteilung else if istZ2 then bekanntgabe else none).getD zuschlag)
     (if (if verbliebenerBieter then mitteilung else if istZ2 then bekanntgabe else none).isSome then 30 else 184) <|
   abInkraft l.inkraft eingeleitet
@@ -259,6 +260,7 @@ def vertragsfolgenZeitgerecht (l : Land) (eingeleitet zuschlag antragstag : Datu
 
 /-- Vbg § 8 Abs 3: Nach sechs Monaten ab dem Zuschlag kann die Unwirksamerklärung nicht mehr beantragt werden. -/
 def unwirksamkeitNochBeantragbar (eingeleitet zuschlag antragstag : Datum) : Option Wertung :=
+  if !ab2000 antragstag then none else
   covidFrei zuschlag 184 <| abInkraft Land.vorarlberg.inkraft eingeleitet
     ((Fristende.endeAvgOderArt5 (zuschlag.plusMonate 6)).rechtzeitig antragstag.toTag)
 
@@ -482,6 +484,12 @@ theorem vergaberecht_vorarlberg_widerruf :
     widerrufUnwirksamVorarlberg ⟨2026, 1, 5⟩ true true .ja .nein .nein = some .nein ∧
     widerrufUnwirksamVorarlberg ⟨2026, 1, 5⟩ true true .ja .ja .ja = some .nein ∧
     widerrufUnwirksamVorarlberg ⟨2026, 1, 5⟩ true true .ja .offen .nein = some .offen := by
+  decide +kernel
+
+/-- Ein Antragstag vor dem Jahr 2000 liegt außerhalb der Tageszählung: kein Ergebnis (31. Dezember 1999 gegen 1. Jänner 2000). -/
+theorem vergaberecht_tageszaehlung :
+    unwirksamkeitNochBeantragbar ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨1999, 12, 31⟩ = none ∧
+    (unwirksamkeitNochBeantragbar ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2000, 1, 1⟩).isSome = true := by
   decide +kernel
 
 /-- Übergang: Vor dem Inkrafttreten gibt es kein Ergebnis (Burgenland: 21. gegen 22. August 2018). -/
