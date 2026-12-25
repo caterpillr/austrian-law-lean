@@ -1,4 +1,9 @@
 import AustrianLawLean.GewO.Gewerbe
+import AustrianLawLean.GewO.Anmeldung339
+import AustrianLawLean.GewO.Anzeigen345
+import AustrianLawLean.GewO.Kontrolle338
+import AustrianLawLean.GewO.Nachbarn356
+import AustrianLawLean.GewO.Pruefung350
 import AustrianLawLean.GewO.Baumeister99
 import AustrianLawLean.GewO.Entziehung87
 import AustrianLawLean.GewO.Erloeschen80
@@ -27,14 +32,19 @@ import AustrianLawLean.GewO.Rauchfangkehrer120
 import AustrianLawLean.GewO.Beratung118
 import AustrianLawLean.KSchG.Ruecktritt
 import AustrianLawLean.FAGG.Verbraucherkauf
-import AustrianLawLean.GewO.Handwerk131
 import AustrianLawLean.GewO.Arbeitskraefte135
-import AustrianLawLean.GewO.Versicherungsvermittlung137
+import AustrianLawLean.GewO.Aussenaggregat358a
+import AustrianLawLean.GewO.GisaAuskunft365c
+import AustrianLawLean.GewO.Handwerk131
+import AustrianLawLean.GewO.Sorgfalt365o
+import AustrianLawLean.GewO.Vereinfacht359b
 import AustrianLawLean.GewO.VersicherungsvermittlerPflichten137b
 import AustrianLawLean.GewO.Altanlagen376
-import AustrianLawLean.GewO.Neuregelungen376
 import AustrianLawLean.GewO.Altberechtigungen376
 import AustrianLawLean.GewO.GefaehrlicheStoffeAnlage5
+import AustrianLawLean.GewO.Neuregelungen376
+import AustrianLawLean.GewO.Versicherungsvermittlung137
+import AustrianLawLean.GewO.Zwangsmassnahmen360
 
 /-!
 # Fragen: Unternehmer, Gewerbe und Kleinunternehmer
@@ -59,7 +69,7 @@ open GewO.Gewerbe in
 theorem frage_gewerbeschein_nebenbei :
     gewerbsmaessig { selbstaendig := true, regelmaessig := true, ertragsabsicht := true } = true ∧
     ausuebung .freiesGewerbe {} false false = .anmeldungFehlt ∧
-    ausuebung .freiesGewerbe {} false true = .darfAusueben := by
+    ausuebung .freiesGewerbe {} false true = .anmeldungBefaehigungUndKeinAusschluss := by
   decide
 
 /-! ## Umsatzsteuer und Kleinunternehmer -/
@@ -530,6 +540,120 @@ open GewO.GefaehrlicheStoffeAnlage5 in
     weniger genügen, weil die Mengen zusammengerechnet werden. -/
 theorem frage_fluessiggas_schwelle :
     schwellen ⟨2026, 12, 25⟩ (some .fluessiggasUndErdgas) [.p2] = some (some ⟨50000, 200000⟩) := by
+  decide
+
+open GewO.Anmeldung339 in
+/-- **Frage:** Sie haben Ihr Gewerbe online angemeldet. Dürfen Sie gleich anfangen?
+    **Antwort:** Meistens ja, wenn Sie alle Voraussetzungen erfüllen und alle Unterlagen bei der Behörde sind. Manche Gewerbe dürfen Sie erst später ausüben: Baumeister erst mit dem Bescheid, den niemand mehr anfechten kann
+    (‚rechtskräftig‘). Versicherungsvermittler erst mit der Eintragung im Gewerberegister. Bei manchen Berufen wartet nur eine Tätigkeit, etwa die Kreditvermittlung. -/
+theorem frage_gewerbeanmeldung_anfangen :
+    darfBeginnen ⟨2027, 1, 15⟩ 1 .ja (some ⟨2027, 1, 15⟩) none .gewoehnlich = some (.gilt .ja) ∧
+    darfBeginnen ⟨2027, 1, 15⟩ 1 .ja none none .gewoehnlich = some (.gilt .nein) ∧
+    darfBeginnen ⟨2027, 1, 15⟩ 5 .ja (some ⟨2027, 1, 15⟩) none .gewoehnlich = some (.gilt .nein) ∧
+    darfBeginnen ⟨2027, 1, 15⟩ 76 .ja (some ⟨2027, 1, 15⟩) none (.versicherungsvermittlung none) = some (.gilt .nein) ∧
+    darfBeginnen ⟨2027, 1, 15⟩ 1 .ja (some ⟨2027, 1, 15⟩) none (.kreditvermittlung none) = some (.gilt .nein) := by
+  decide +kernel
+
+open GewO.Kontrolle338 in
+/-- **Frage:** Darf die Gewerbebehörde ohne Ankündigung in Ihren Betrieb kommen?
+    **Antwort:** Ja, während Ihrer Betriebszeiten, soweit es zur Kontrolle der Gewerbevorschriften nötig ist. Spätestens beim Betreten muss man Sie oder Ihre Vertretung verständigen. Außerhalb der Betriebszeiten erlaubt
+    dieses Recht kein Betreten. Ob ein anderes Gesetz es erlaubt, ist damit nicht gesagt. -/
+theorem frage_gewerbekontrolle_ohne_ankuendigung :
+    betretenBefugt ⟨2027, 1, 15⟩ .behoerdenorgan .betrieb .ja true = some (.gilt .ja) ∧
+    betretenBefugt ⟨2027, 1, 15⟩ .behoerdenorgan .betrieb .nein true = some (.gilt .nein) ∧
+    verstaendigungGewahrt ⟨2027, 1, 15⟩ true .beimBetreten = some true ∧
+    verstaendigungGewahrt ⟨2027, 1, 15⟩ true .danach = some false ∧
+    betretenBefugt ⟨2027, 1, 15⟩ .behoerdenorgan .betrieb .ja false = some .nichtGeregelt := by
+  decide
+
+open GewO.Nachbarn356 in
+/-- **Frage:** Neben Ihrem Haus soll eine Werkstatt genehmigt werden. Müssen Sie zur Verhandlung kommen, um Ihre Rechte als Nachbar zu behalten?
+    **Antwort:** Nein. Es genügt, wenn Sie Ihre Bedenken (‚Einwendungen‘) schriftlich spätestens am Tag davor während der Amtsstunden abgeben. Tun Sie gar nichts und war die Verhandlung richtig bekannt gemacht, dürfen Sie
+    danach nicht mehr mitreden (Verlust der ‚Parteistellung‘). -/
+theorem frage_nachbar_werkstatt_verhandlung :
+    parteistellung356 ⟨2027, 1, 15⟩ ⟨true, true, true, true, false⟩ .ja
+      { bekannt := false, verstaendigtRechtzeitig := false, einwendung := .vorVerhandlung (AustrianLawLean.AVG.Fristen.tagNr 2027 2 10) true,
+        projektErheblichGeaendert := false, nachtrag := .nein } (AustrianLawLean.AVG.Fristen.tagNr 2027 2 11) = some .ja ∧
+    parteistellung356 ⟨2027, 1, 15⟩ ⟨true, true, true, true, false⟩ .ja
+      { bekannt := false, verstaendigtRechtzeitig := false, einwendung := .keine, projektErheblichGeaendert := false, nachtrag := .nein }
+      (AustrianLawLean.AVG.Fristen.tagNr 2027 2 11) = some .nein := by
+  decide +kernel
+
+open GewO.Anzeigen345 in
+/-- **Frage:** Sie haben eine Änderung Ihrer genehmigten Betriebsanlage angezeigt. Dürfen Sie die geänderte Anlage gleich betreiben?
+    **Antwort:** Nein, erst nach dem Bescheid, mit dem die Behörde Ihre Anzeige zur Kenntnis nimmt. Das gilt für Änderungen, die die Nachbarn nicht stärker belasten und die Sie vorher anzeigen müssen. Die Behörde hat dafür
+    zwei Monate Zeit. Für andere Änderungen gelten andere Regeln. -/
+theorem frage_betriebsanlage_nach_anzeige_betreiben :
+    betriebDerAenderungErlaubt ⟨2027, 1, 15⟩ none = some .nein ∧
+    betriebDerAenderungErlaubt ⟨2027, 1, 15⟩ (some ⟨2027, 1, 10⟩) = some .ja ∧
+    bescheidRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 1, 15⟩ ⟨2027, 3, 15⟩ = some .ja ∧
+    bescheidRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 1, 15⟩ ⟨2027, 3, 16⟩ = some .nein := by
+  decide +kernel
+
+open GewO.Pruefung350 in
+/-- **Frage:** Reicht es, sich eine Woche vor der Meisterprüfung anzumelden?
+    **Antwort:** Nein. Die Anmeldung muss spätestens sechs Wochen vor dem festgesetzten Termin bei der Meisterprüfungsstelle sein. -/
+theorem frage_meisterpruefung_anmeldefrist :
+    anmeldungZurPruefungRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 6, 15⟩ ⟨2027, 6, 8⟩ = some .nein ∧
+    anmeldungZurPruefungRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 6, 15⟩ ⟨2027, 4, 30⟩ = some .ja := by
+  decide +kernel
+
+/-! ## Gewerberegister, Betriebsanlagen und Geldwäsche -/
+
+open GewO.GisaAuskunft365c in
+/-- **Frage:** Kann jeder nachsehen, wo Sie wohnen, wenn Sie ein Gewerbe haben?
+    **Antwort:** Nicht immer. Ihre Wohnanschrift erfährt nur, wer ein berechtigtes Interesse glaubhaft macht. Den Standort Ihres Gewerbes kann aber jeder sehen. Ist das Ihre Wohnung, steht diese Adresse
+    öffentlich. -/
+theorem frage_wohnanschrift_im_gewerberegister :
+    auskunft ⟨2026, 12, 25⟩ (.jedermann .nein) (.natuerlichAbs2 .z4Wohnanschrift) = some .nein ∧
+    auskunft ⟨2026, 12, 25⟩ (.jedermann .ja) (.natuerlichAbs2 .z4Wohnanschrift) = some .ja ∧
+    auskunft ⟨2026, 12, 25⟩ (.jedermann .nein) (.natuerlichAbs1 .z6Standorte) = some .ja := by
+  decide
+
+open GewO.Zwangsmassnahmen360 in
+/-- **Frage:** Darf die Behörde Ihren Betrieb sofort schließen?
+    **Antwort:** Ja, in bestimmten Fällen. Arbeiten Sie offenkundig ohne Gewerbeberechtigung, muss sie schließen. Bei Gefahr für Menschen darf sie handeln, wenn das sofort erforderlich ist und jemand vom Betrieb
+    vorher verständigt wurde. Binnen eines Monats muss dann ein schriftlicher Bescheid folgen, sonst gilt die Maßnahme als aufgehoben. -/
+theorem frage_betrieb_sofort_schliessen :
+    sofortAbs3 ⟨2026, 12, 25⟩ .ohneBerechtigung366Z1 .ja = some .schliessungPflicht ∧
+    sofortAbs4 ⟨2026, 12, 25⟩ { musterLage with gefahr := .ja } .ja .inhaberStellvertreterEigentuemer = some .darf ∧
+    sofortAbs4 ⟨2026, 12, 25⟩ { musterLage with gefahr := .ja } .nein .inhaberStellvertreterEigentuemer = some .nichtNachDiesemSatz ∧
+    sofortAbs4 ⟨2026, 12, 25⟩ { musterLage with gefahr := .ja } .ja .niemand = some .nichtNachDiesemSatz ∧
+    stand ⟨2026, 12, 25⟩ ⟨2027, 3, 1⟩ .keiner ⟨2027, 4, 2⟩ = some .aufgehoben := by
+  decide
+
+open GewO.Vereinfacht359b in
+/-- **Frage:** Neben Ihnen wird ein kleines Lokal im vereinfachten Verfahren genehmigt. Können Sie sich wehren?
+    **Antwort:** Ja. Sie dürfen sich in der bekannt gegebenen Frist zur Anlage äußern. Partei sind Sie aber nur zur Frage, ob dieses vereinfachte Verfahren zulässig ist. Die Frist beträgt höchstens drei Wochen.
+    Erheben Sie dazu nichts, endet Ihre Parteistellung, wenn die Bekanntgabe darauf hingewiesen hat. -/
+theorem frage_nachbar_vereinfachtes_verfahren :
+    anhoerungOffen ⟨2027, 1, 1⟩ ⟨2027, 1, 8⟩ 21 ⟨2027, 1, 29⟩ = some true ∧
+    parteistellung ⟨2027, 1, 1⟩ ⟨2027, 1, 8⟩ 21 true ⟨none, .nein⟩ ⟨2027, 1, 29⟩ = some .nurZurZulaessigkeit ∧
+    parteistellung ⟨2027, 1, 1⟩ ⟨2027, 1, 8⟩ 21 true ⟨none, .nein⟩ ⟨2027, 1, 30⟩ = some .beendet ∧
+    bekanntgabeZulaessig ⟨2027, 1, 1⟩ muster 22 = some .nein := by
+  decide
+
+open GewO.Sorgfalt365o GewO.Geldwaesche365m in
+/-- **Frage:** Sie kaufen ein Auto um 12 000 Euro in bar. Muss der Händler Ihren Ausweis prüfen?
+    **Antwort:** Ja. Ab 10 000 Euro in bar muss ein Händler Ihre Identität prüfen. Bei reiner Überweisung verpflichtet ihn die Gewerbeordnung dazu nicht. -/
+theorem frage_auto_bar_ausweis :
+    (haendlerBar ⟨2026, 12, 25⟩ .bargeld [1200000] .nein).bind (fun w => anlaesse ⟨2026, 12, 25⟩ w (.handelBar 1200000) false false) = some (.anlaesse [.z3Handel]) ∧
+    (haendlerBar ⟨2026, 12, 25⟩ .bargeld [999999] .nein).bind (fun w => anlaesse ⟨2026, 12, 25⟩ w (.handelBar 999999) false false) = some .nichtVerpflichtet ∧
+    (haendlerBar ⟨2026, 12, 25⟩ .unbar [2000000] .nein).bind (fun w => anlaesse ⟨2026, 12, 25⟩ w (.gelegentlich 2000000) false false) = some .nichtVerpflichtet ∧
+    (bestandteile ⟨2026, 12, 25⟩ false).map (·.contains .kundenidentitaet) = some true := by
+  decide
+
+open GewO.Aussenaggregat358a in
+/-- **Frage:** Sie wollen am Geschäft ein Klimagerät montieren. Brauchen Sie dafür eine Genehmigung der ganzen Anlage?
+    **Antwort:** Nicht unbedingt. Stört nur der Lärm des Außengeräts, können Sie seit 30. Oktober 2026 beantragen, dass nur dieser Lärm geprüft wird. Haben Sie schon eine Anlagengenehmigung, geht das nicht; dann
+    kann eine Änderung der Genehmigung nötig sein. Stört auch anderes, muss die Anlage genehmigt werden. -/
+theorem frage_klimageraet_genehmigung :
+    ausgang ⟨2026, 12, 25⟩ true muster musterPruefung = some .keineGenehmigungMitMassnahmen ∧
+    ausgang ⟨2026, 12, 25⟩ true { muster with genehmigungBesteht := true } musterPruefung = some .zurueckweisen ∧
+    GewO.Genehmigungspflicht74.aenderungNachAbs1 ⟨2026, 12, 25⟩ true .ja = some .ja ∧
+    GewO.Genehmigungspflicht74.aenderungNachAbs1 ⟨2026, 12, 25⟩ true .nein = some .nein ∧
+    ausgang ⟨2026, 12, 25⟩ true muster { musterPruefung with andereAuswirkungen := .ja } = some .genehmigungspflichtig ∧
+    ausgang ⟨2026, 10, 29⟩ true muster musterPruefung = none := by
   decide
 
 end AustrianLawLean.Fragen.Gewerbe
