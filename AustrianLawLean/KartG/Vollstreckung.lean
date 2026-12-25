@@ -5,7 +5,9 @@ import AustrianLawLean.ZPO.Revisionszulaessigkeit502
 /-!
 # Entscheidungen des Kartellgerichts durchsetzen (§§ 34, 35 KartG)
 
-Fassung: RIS, Kartellgesetz 2005 (Gesetzesnummer `20004174`), geltende Fassung am 25. Dezember 2026, CC BY 4.0. § 34 (`NOR40236040`). § 35 steht im Modul `KartG.Geldbusse`, hier werden seine übrigen Teile gerechnet.
+Fassung: RIS, Kartellgesetz 2005 (Gesetzesnummer `20004174`), geltende Fassung am 25. Dezember 2026, CC BY 4.0. § 34 (`NOR40236040`).
+
+§ 35 (`NOR40236041`) steht im Modul `KartG.Geldbusse`, hier werden seine übrigen Teile gerechnet.
 
 * **Exekution:** Rechtskräftige Beschlüsse, einstweilige Verfügungen und Vergleiche kann man vollstrecken lassen. Bei Missbrauch kann das auch der unmittelbar betroffene Unternehmer, der selbst nicht Antragsteller war.
 * **Zwangsgeld:** Wer einen Auftrag nicht befolgt, zahlt für jeden Tag des Verzugs bis zu 5 % seines Tagesumsatzes.
@@ -21,7 +23,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 34 und 35 (Justiz, VwGH, VfGH). 1
 * **OGH RS0122096** (16 Ok 3/07): Auf Antrag einer Amtspartei hat das Kartellgericht »bei Vorliegen der Voraussetzungen zwingend ein Zwangsgeld zu verhängen«.
 * **OGH RS0122094:** Das Verfahren ist »zweistufig ausgestaltet«.
 * **OGH RS0122097:** Das Zwangsgeld ist keine Strafe, sondern ein »(Beuge-)Mittel zur Vollstreckung«. »Entsprechend dem auch präventiven Charakter des Zwangsgeldes soll damit gegenwärtiges oder künftiges Verhalten sanktioniert werden.«
-* **OGH 16 Ok 3/07, Punkt 3.3 und 3.6:** Die endgültige Höhe kann »nach herrschender Auffassung« »auch mit „Null" festgesetzt werden«. Der Betrag je Tag ist nicht selbständig anfechtbar, die endgültige Höhe schon.
+* **OGH 16 Ok 3/07, Punkt 3.3 und 3.6:** Die endgültige Höhe kann »nach herrschender Auffassung« auch null sein. Der Betrag je Tag ist nicht selbständig anfechtbar, die endgültige Höhe schon.
 
 **Materialien** (Auslegungshilfe): ErläutRV 951 BlgNR XXVII. GP zu §§ 34 und 35.
 
