@@ -26,7 +26,7 @@ Notständen.“
 * **Abs 1 und Abs 2 nebeneinander:** Die Ausnahmen des § 37 Abs 1 (Brand, Elementarereignis, Rettung) stehen nur in
   Abs 1. Abs 2 (vorsätzliches oder grob fahrlässiges Herbeiführen, Ausrücken ohne hinreichenden Grund) kennt keine
   Ausnahme; wer einen Brand grob fahrlässig verursacht, hat nach Abs 2 zu ersetzen. „Soweit gesetzlich nichts anderes
-  festgelegt ist“ (Abs 1) ist eine Eingabe, die nur die Pflicht nach Abs 1 ausschließt.
+  festgelegt ist“ (Abs 1) ist eine Eingabe; mit ihr ist die Pflicht nach Abs 1 `offen`, die nach Abs 2 bleibt.
 * **Verdienstentgang:** Die drei Monate laufen nach § 32 Abs 2 AVG (Monate) und werden nach § 33 Abs 2 AVG verschoben.
 
 ## Nicht modelliert
@@ -77,9 +77,11 @@ structure Einsatzlage where
   ohneHinreichendenGrund : Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- § 37 Abs 1: Ersatzpflicht des Begünstigten; nie bei Brand, Elementarereignis oder Rettung. -/
+/-- § 37 Abs 1: Ersatzpflicht des Begünstigten; nie bei Brand, Elementarereignis oder Rettung. Legt ein anderes Gesetz
+etwas fest („soweit gesetzlich nichts anderes festgelegt ist“), sagt § 37 nichts darüber, ob zu zahlen ist: `offen`. -/
 def ersatzAbs1 (l : Einsatzlage) : Wertung :=
-  Wertung.und (Wertung.ofBool (l.inInteresse && !l.anderesGesetz))
+  if l.anderesGesetz then .offen else
+  Wertung.und (Wertung.ofBool l.inInteresse)
     (Wertung.nicht (Wertung.oder l.brand (Wertung.oder l.elementarereignis l.rettungMenschOderTier)))
 
 /-- § 37 Abs 2: Ersatz der Kosten und Schäden durch den Verursacher. -/
@@ -100,16 +102,19 @@ inductive Ersatzschuldner where
   deriving DecidableEq, Repr
 
 /-- § 39 Abs 2: Wer ersetzt Verdienstentgang und Sachschaden? Nur Mitglieder Freiwilliger Feuerwehren, für
-Betriebsfeuerwehren nur beim Einsatz außerhalb des Betriebes. `none` ohne Anspruch. -/
-def entschaedigungsSchuldner (freiwilligeFeuerwehr betriebsfeuerwehrAusserhalb ueberoertlich : Bool) : Option Ersatzschuldner :=
-  if freiwilligeFeuerwehr || betriebsfeuerwehrAusserhalb then
+Betriebsfeuerwehren nur beim Einsatz außerhalb des Betriebes, und nur für Schäden aus Einsätzen nach § 2 Abs 1 und 3
+(nicht aus Übungen und Ausbildung nach Abs 2). `none` ohne Anspruch. -/
+def entschaedigungsSchuldner (freiwilligeFeuerwehr betriebsfeuerwehrAusserhalb einsatzNachAbs1Oder3 ueberoertlich : Bool) :
+    Option Ersatzschuldner :=
+  if (freiwilligeFeuerwehr || betriebsfeuerwehrAusserhalb) && einsatzNachAbs1Oder3 then
     some (if ueberoertlich then .land else .gemeindeDesEinsatzes)
   else none
 
 /-- § 39 Abs 3 mit §§ 32 Abs 2, 33 Abs 2 AVG: letzter Tag der drei Monate nach Beendigung der Hilfeleistung.
 Berührt die Frist die Zeit vom 22. März bis 30. April 2020 (Fristenunterbrechung nach dem COVID-19-VwBG, nicht
-modelliert), `none`. -/
+modelliert), `none`; ebenso vor dem 18. Februar 2012. -/
 def antragsfristEnde (ende : Datum) : Option Datum :=
+  if Datum.lt ende giltAb then none else
   if Datum.le ende ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (Datum.plusMonate ende 3) then none
   else some (fristendeAvg33 (Datum.plusMonate ende 3))
 
@@ -137,22 +142,23 @@ theorem brand_grob_fahrlaessig (l : Einsatzlage) (d : Datum) (h : Datum.lt d gil
   simp only [Bool.false_eq_true, ite_false, Option.some.injEq]
   cases ersatzAbs1 l <;> cases l.ohneHinreichendenGrund <;> rfl
 
-/-- Ohne Verschulden und bei Brand, Elementarereignis oder Rettung besteht keine Ersatzpflicht. -/
+/-- Bei Brand, Elementarereignis oder Rettung, ohne Vorsatz oder grobe Fahrlässigkeit, mit hinreichendem Grund und ohne
+anderes Gesetz besteht keine Ersatzpflicht. -/
 theorem brand_ohne_verschulden (l : Einsatzlage) (d : Datum) (h : Datum.lt d giltAb = false)
     (hb : l.brand = .ja ∨ l.elementarereignis = .ja ∨ l.rettungMenschOderTier = .ja)
-    (hv : l.vorsatzOderGrobeFahrlaessigkeit = .nein) (hg : l.ohneHinreichendenGrund = .nein) :
+    (hv : l.vorsatzOderGrobeFahrlaessigkeit = .nein) (hg : l.ohneHinreichendenGrund = .nein) (ha : l.anderesGesetz = false) :
     ersatzpflicht l d = some .nein := by
   unfold ersatzpflicht ersatzAbs2 ersatzAbs1
-  rw [h, hv, hg]
+  rw [h, hv, hg, ha]
   simp only [Bool.false_eq_true, ite_false, Option.some.injEq]
-  rcases hb with hb | hb | hb <;> rw [hb] <;> cases Wertung.ofBool (l.inInteresse && !l.anderesGesetz) <;>
+  rcases hb with hb | hb | hb <;> rw [hb] <;> cases Wertung.ofBool l.inInteresse <;>
     cases l.brand <;> cases l.elementarereignis <;> cases l.rettungMenschOderTier <;> rfl
 
 example : ersatzpflicht ⟨true, .ja, .nein, .nein, false, .ja, .nein⟩ ⟨2027, 1, 1⟩ = some .ja ∧
     ersatzpflicht ⟨true, .ja, .nein, .nein, false, .nein, .nein⟩ ⟨2027, 1, 1⟩ = some .nein ∧
     ersatzpflicht ⟨true, .nein, .nein, .nein, false, .nein, .nein⟩ ⟨2027, 1, 1⟩ = some .ja ∧
     ersatzpflicht ⟨false, .nein, .nein, .nein, false, .nein, .nein⟩ ⟨2027, 1, 1⟩ = some .nein ∧
-    ersatzpflicht ⟨true, .nein, .nein, .nein, true, .nein, .nein⟩ ⟨2027, 1, 1⟩ = some .nein ∧
+    ersatzpflicht ⟨true, .nein, .nein, .nein, true, .nein, .nein⟩ ⟨2027, 1, 1⟩ = some .offen ∧
     ersatzpflicht ⟨true, .nein, .nein, .nein, false, .nein, .nein⟩ ⟨2012, 2, 17⟩ = none := by decide
 
 example : gemeindeErsetztSondermittel .nein = .ja ∧ gemeindeErsetztSondermittel .ja = .nein ∧
@@ -161,16 +167,17 @@ example : gemeindeErsetztSondermittel .nein = .ja ∧ gemeindeErsetztSondermitte
 /-- Beim überörtlichen Einsatz zahlt das Land, sonst die Gemeinde; ein Betriebsfeuerwehrmitglied im Betrieb hat keinen
 Anspruch nach § 39 Abs 2. -/
 theorem schuldner_beispiele :
-    entschaedigungsSchuldner true false false = some .gemeindeDesEinsatzes ∧
-    entschaedigungsSchuldner true false true = some .land ∧
-    entschaedigungsSchuldner false true true = some .land ∧
-    entschaedigungsSchuldner false false false = none := by decide
+    entschaedigungsSchuldner true false true false = some .gemeindeDesEinsatzes ∧
+    entschaedigungsSchuldner true false true true = some .land ∧
+    entschaedigungsSchuldner false true true true = some .land ∧
+    entschaedigungsSchuldner true false false false = none ∧
+    entschaedigungsSchuldner false false true false = none := by decide
 
 /-- **Frist am freien Tag:** Ende der Hilfeleistung am 25. September 2026, drei Monate führen auf den 25. Dezember; die
 Frist endet am Montag, 28. Dezember. -/
 theorem antragsfrist_beispiel :
     antragsfristEnde ⟨2026, 9, 25⟩ = some ⟨2026, 12, 28⟩ ∧ antragsfristEnde ⟨2027, 1, 15⟩ = some ⟨2027, 4, 15⟩ ∧
-    antragsfristEnde ⟨2020, 1, 15⟩ = none ∧ antragsfristEnde ⟨2020, 5, 4⟩ = some ⟨2020, 8, 4⟩ := by
+    antragsfristEnde ⟨2020, 1, 15⟩ = none ∧ antragsfristEnde ⟨2011, 1, 3⟩ = none ∧ antragsfristEnde ⟨2020, 5, 4⟩ = some ⟨2020, 8, 4⟩ := by
   decide +kernel
 
 example : hoechststrafe .mutwilligeAlarmierung ⟨2027, 1, 1⟩ = some 363400 ∧
