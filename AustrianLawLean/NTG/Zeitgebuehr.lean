@@ -69,7 +69,8 @@ structure Zeitaufwand where
   /-- § 6 Abs 3: davon Zeit für Leistungen, für die feste Gebühren bestehen. -/
   mitFesterGebuehr : Nat
 
-/-- § 6 Abs 2 und 3: die anzurechnende Zeit. -/
+/-- § 6 Abs 2 und 3: die anzurechnende Zeit. Mehr Minuten mit fester Gebühr als insgesamt sind eine unmögliche
+Eingabe und zählen als 0. -/
 def Zeitaufwand.minuten (z : Zeitaufwand) : Nat :=
   z.verfassen + z.besprechungen + z.vorarbeiten + z.wege - z.mitFesterGebuehr
 
@@ -160,7 +161,8 @@ example : vervielfachtBetrag .letztwillig 30 none = 3870 ∧
 
 /-! ## Sätze -/
 
-/-- § 28 Z 1: Ein Testament kostet für jede Dauer das Dreifache der einfachen Zeitgebühr. -/
+/-- § 28 Z 1: Wird für ein Testament eine Zeitgebühr geschuldet, ist sie für jede Dauer das Dreifache der einfachen
+(ohne den Zuschlag des § 3 Abs 2). -/
 theorem testament_dreifach (m : Nat) (w : Option Nat) :
     vervielfachtBetrag .letztwillig m w = 3 * zeitgebuehrBetrag m := rfl
 

@@ -45,8 +45,8 @@ gelten in der heutigen Fassung; frühere Fassungen der Feiertagsliste sind nicht
 * **§ 3 Abs 2, Anlass:** Die Erhöhung setzt voraus, dass der Notar „aus gerechtfertigten Gründen vornehmen muß“
   oder „auf Verlangen der Partei vornimmt“.
 * **§ 3 Abs 1 und Abs 2 nebeneinander:** Ob die Verdoppelungsgrenze des Abs 1 auch die Erhöhung des Abs 2 erfasst,
-  sagt der Text nicht. Das Modell rechnet jede Erhöhung für sich und gibt die Summe nicht an (`kombiniert` nennt die
-  beiden Lesarten).
+  sagt der Text nicht. Das Modell rechnet jede Erhöhung für sich und gibt die Summe nicht an (`kombiniert` nennt drei
+  Lesarten).
 * **§ 3 Abs 1:** Die konkrete Höhe zwischen der einfachen und der doppelten Gebühr ist Ermessen; das Modell prüft nur
   die Grenzen.
 * **§ 8:** „soweit ihn kein Verschulden … trifft oder die erbrachte Leistung … verwertbar ist“: Es genügt eine der
@@ -88,7 +88,8 @@ open AustrianLawLean.NTG.Tarif
 
 /-! ## § 3 Abs 1: höhere Wertgebühr bis zum Doppelten -/
 
-/-- § 3 Abs 1: Ist die Gebühr `verlangt` innerhalb des Ausmaßes, das bei erhöhtem Aufwand zulässig ist? `merkmal` ist
+/-- § 3 Abs 1: Überschreitet die Gebühr `verlangt` die Obergrenze nicht? Ob weniger als die tarifmäßige Gebühr
+verlangt werden darf, prüft das Modell nicht. Ist sie innerhalb des Ausmaßes, das bei erhöhtem Aufwand zulässig ist? `merkmal` ist
 die Wertung, ob die Tätigkeit ungewöhnlich umfangreich, schwierig, verantwortlich oder zeitaufwendig ist. Ohne
 Merkmal gilt genau die tarifmäßige Gebühr, mit Merkmal bis zum Doppelten. -/
 def erhoehungZulaessig (merkmal : Wertung) (tarif verlangt : Nat) : Wertung :=
@@ -117,19 +118,25 @@ structure Anlass where
 def Anlass.liegtVor (a : Anlass) : Wertung :=
   Wertung.oder a.gerechtfertigtNoetig (Wertung.ofBool a.aufVerlangen)
 
-/-- § 3 Abs 2: Ob der Zuschlag um die Hälfte anfällt. `stichtag` ist der Tag der Vornahme; vor dem Geltungsbeginn
-des NTG am 1. Jänner 1974 (§ 36) offen. -/
+/-- Freier Tag als Wertung: Die Kalenderrechnung des Modells ist erst ab dem 1. Jänner 2000 verlässlich; davor
+offen. -/
+def freierTagW (d : Datum) : Wertung :=
+  if Datum.lt d ⟨2000, 1, 1⟩ then .offen else Wertung.ofBool (freierTag d)
+
+/-- § 3 Abs 2: Ob der Zuschlag um die Hälfte anfällt. `stichtag` ist der Tag der Vornahme; bei ungültigem Datum
+und vor dem Geltungsbeginn des NTG am 1. Jänner 1974 (§ 36) offen. Vor 2000 ist nur die Uhrzeit entscheidbar. -/
 def zeitzuschlag (stichtag : Datum) (minute : Nat) (a : Anlass) : Wertung :=
-  if Datum.lt stichtag ⟨1974, 1, 1⟩ then .offen
-  else Wertung.und (Wertung.oder (Wertung.ofBool (freierTag stichtag)) (nachtzeit minute)) a.liegtVor
+  if ¬ stichtag.gueltig ∨ Datum.lt stichtag ⟨1974, 1, 1⟩ then .offen
+  else Wertung.und (Wertung.oder (freierTagW stichtag) (nachtzeit minute)) a.liegtVor
 
 /-- § 3 Abs 2 mit § 11: Wert- oder Zeitgebühr um die Hälfte erhöht, auf volle 10 Cent aufgerundet. -/
 def mitZeitzuschlag (gebuehr : Nat) : Nat := aufrunden10 (gebuehr + (gebuehr + 1) / 2)
 
-/-- § 3 Abs 1 und 2 nebeneinander, zwei Lesarten: (Erhöhungen addiert bis höchstens das Doppelte,
-Abs 2 erst auf die nach Abs 1 erhöhte Gebühr). -/
-def kombiniert (tarif erhoeht : Nat) : Nat × Nat :=
-  (min (erhoeht + (tarif + 1) / 2) (2 * tarif), mitZeitzuschlag erhoeht)
+/-- § 3 Abs 1 und 2 nebeneinander, drei Lesarten: (Erhöhungen addiert bis höchstens
+das Doppelte; Abs 2 erst auf die nach Abs 1 erhöhte Gebühr; Erhöhungen addiert ohne Grenze). -/
+def kombiniert (tarif erhoeht : Nat) : Nat × Nat × Nat :=
+  (aufrunden10 (min (erhoeht + (tarif + 1) / 2) (2 * tarif)), mitZeitzuschlag erhoeht,
+    aufrunden10 (erhoeht + (tarif + 1) / 2))
 
 /-! ## § 4a: Behinderung einer Partei -/
 
@@ -163,7 +170,7 @@ def urkundeGebuehr (haupt : Nat) (weitere : List Geschaeft) : Nat :=
 /-- § 8: Anspruch bei unvollendeter Tätigkeit: Teil der Gebühr entsprechend der erbrachten Leistung (in
 Hundertsteln), wenn den Notar kein Verschulden trifft oder die Leistung verwertbar ist. -/
 def unvollendet (gebuehr erbrachtProzent : Nat) (verschuldet verwertbar : Bool) : Nat :=
-  if !verschuldet || verwertbar then gebuehr * min erbrachtProzent 100 / 100 else 0
+  if !verschuldet || verwertbar then aufrunden10 ((gebuehr * min erbrachtProzent 100 + 99) / 100) else 0
 
 /-- § 9 Fall 1: Die Urkunde ist unwirksam, und das liegt am Verschulden des Notars (auch Formgebrechen). -/
 def keineGebuehrUnwirksam (unwirksam verschuldenNotar : Bool) : Bool := unwirksam && verschuldenNotar
@@ -194,6 +201,12 @@ example : nachtzeit (18 * 60) = .offen ∧ nachtzeit (18 * 60 + 1) = .ja ∧ nac
     nachtzeit (8 * 60) = .offen ∧ nachtzeit (8 * 60 - 1) = .ja ∧ nachtzeit (8 * 60 + 1) = .nein ∧
     nachtzeit 0 = .ja := by decide
 
+/-- § 3 Abs 1 und 2 nebeneinander: Die drei Lesarten gehen auseinander. -/
+example : kombiniert 10000 18000 = (20000, 27000, 23000) := by decide
+
+/-- § 8: der Teilbetrag wird nach § 11 aufgerundet. -/
+example : unvollendet 17430 33 false false = 5760 := by decide
+
 /-- § 8: kein Verschulden oder verwertbar genügt. -/
 example : unvollendet 10000 40 false false = 4000 ∧ unvollendet 10000 40 true true = 4000 ∧
     unvollendet 10000 40 true false = 0 ∧ unvollendet 10000 150 false false = 10000 := by decide
@@ -208,20 +221,22 @@ example : urkundeGebuehr 17430 [⟨1000, false, true, false⟩, ⟨860, false, f
 /-! ## Sätze -/
 
 /-- § 3 Abs 2: Werktags zwischen 8 und 18 Uhr fällt kein Zuschlag an, egal aus welchem Anlass. -/
-theorem zuschlag_zeitfenster (d : Datum) (m : Nat) (a : Anlass) (hd : Datum.lt d ⟨1974, 1, 1⟩ = false)
-    (h : freierTag d = false) (h1 : 8 * 60 < m) (h2 : m < 18 * 60) : zeitzuschlag d m a = .nein := by
+theorem zuschlag_zeitfenster (d : Datum) (m : Nat) (a : Anlass)
+    (hd : ¬ (¬ d.gueltig ∨ Datum.lt d ⟨1974, 1, 1⟩)) (h : freierTagW d = .nein) (h1 : 8 * 60 < m) (h2 : m < 18 * 60) : zeitzuschlag d m a = .nein := by
   have hn : nachtzeit m = .nein := by
     unfold nachtzeit
     rw [ite_eq_right (by omega), ite_eq_right (by omega)]
-  simp only [zeitzuschlag, hd, h, hn]
+  unfold zeitzuschlag
+  rw [ite_eq_right hd, h, hn]
   cases a.liegtVor <;> rfl
 
 example : zeitzuschlag ⟨2026, 12, 28⟩ (10 * 60) ⟨.ja, true⟩ = .nein := by decide
 
 /-- § 3 Abs 2: Am freien Tag fällt der Zuschlag an, wenn die Partei die Zeit verlangt, zu jeder Uhrzeit. -/
-theorem zuschlag_freier_tag (d : Datum) (m : Nat) (g : Wertung) (hd : Datum.lt d ⟨1974, 1, 1⟩ = false)
-    (h : freierTag d = true) : zeitzuschlag d m ⟨g, true⟩ = .ja := by
-  simp only [zeitzuschlag, hd, h, Anlass.liegtVor]
+theorem zuschlag_freier_tag (d : Datum) (m : Nat) (g : Wertung) (hd : ¬ (¬ d.gueltig ∨ Datum.lt d ⟨1974, 1, 1⟩))
+    (h : freierTagW d = .ja) : zeitzuschlag d m ⟨g, true⟩ = .ja := by
+  unfold zeitzuschlag Anlass.liegtVor
+  rw [ite_eq_right hd, h]
   cases g <;> cases hn : nachtzeit m <;> rfl
 
 example : zeitzuschlag ⟨2026, 12, 26⟩ (10 * 60) ⟨.nein, true⟩ = .ja ∧
@@ -229,7 +244,10 @@ example : zeitzuschlag ⟨2026, 12, 26⟩ (10 * 60) ⟨.nein, true⟩ = .ja ∧
 
 /-- Vor dem 1. Jänner 1974 sagt das Modell nichts. -/
 example : zeitzuschlag ⟨1973, 12, 31⟩ (20 * 60) ⟨.nein, true⟩ = .offen ∧
-    zeitzuschlag ⟨1974, 1, 1⟩ (20 * 60) ⟨.nein, true⟩ = .ja := by decide
+    zeitzuschlag ⟨1974, 1, 1⟩ (20 * 60) ⟨.nein, true⟩ = .ja ∧
+    zeitzuschlag ⟨1980, 4, 9⟩ (10 * 60) ⟨.nein, true⟩ = .offen ∧
+    zeitzuschlag ⟨2000, 1, 1⟩ (10 * 60) ⟨.nein, true⟩ = .ja ∧
+    zeitzuschlag ⟨2026, 2, 30⟩ (20 * 60) ⟨.nein, true⟩ = .offen := by decide
 
 /-- § 3 Abs 2 erhöht nie weniger als um die Hälfte (nach § 11 aufgerundet). -/
 theorem zeitzuschlag_mindestens_haelfte (g : Nat) : g + g / 2 ≤ mitZeitzuschlag g := by
@@ -255,7 +273,7 @@ example : urkundeGebuehr 100 [⟨9, true, false, false⟩, ⟨7, false, true, fa
 
 /-- § 8 (RS0038401): Die Pensionierung ist kein Verschulden: Der Anspruch besteht nach dem erbrachten Teil. -/
 theorem pensionierung_kein_verschulden (g p : Nat) (v : Bool) :
-    unvollendet g p false v = g * min p 100 / 100 := by
+    unvollendet g p false v = aufrunden10 ((g * min p 100 + 99) / 100) := by
   simp [unvollendet]
 
 example : unvollendet 100000 75 false false = 75000 := by decide

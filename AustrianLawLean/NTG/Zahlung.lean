@@ -33,6 +33,8 @@ davor `none`. Die §§ 10, 12 bis 14, 30, 31, 33 und 34 stehen seit 1. Jänner 1
 
 ## Lesarten
 
+* **§ 11 und § 16 Abs 1:** Der Ersatzanspruch nach § 10 wird als Ganzes auf volle 10 Cent aufgerundet, die
+  Fahrtkosten und die Entfernungsgebühr je für sich.
 * **Seiten:** Eingabe als angefangene Seiten; die Frage, was eine Seite ist, beantwortet der Aufrufer.
 * **§ 30 Abs 3:** „mindestens drei Stunden“: 180 Minuten zählen. Die Höhe der Verpflegungs- und
   Übernachtungskosten ist „ortsüblich“, also Eingabe.
@@ -45,20 +47,36 @@ davor `none`. Die §§ 10, 12 bis 14, 30, 31, 33 und 34 stehen seit 1. Jänner 1
 
 Abfrage: Oberster Gerichtshof, Rechtssätze mit der Norm „NTG“ (27 Treffer, alle gelesen, 25. Dezember 2026).
 
-* **RS0111364** (2 Ob 166/97v u. a., ECLI:AT:OGH0002:1998:RS0111364): Teilnehmer im Sinn des § 12 sind auch jene, aus deren
-  Verhalten im Sinn des § 863 ABGB abzuleiten ist, dass sie den Notar beauftragt haben.
-* **RS0071102** (4 Ob 599/74 u. a., ECLI:AT:OGH0002:1974:RS0071102): Es kommt nicht darauf an,
-  dass ein Geschäft zustande kommt.
+* **RS0111364** (2 Ob 166/97v, 6 Ob 88/23v, ECLI:AT:OGH0002:1998:RS0111364): »Unter dem Begriff "Teilnehmer" im Sinn des § 12 NTG werden alle jene Personen verstanden, die dem Notar ausdrücklich einen Auftrag erteilt haben«, darüber hinaus jene, aus deren
+  Verhalten nach § 863 ABGB ein eigener Auftrag abzuleiten ist.
+* **RS0038203** (7 Ob 679/76 u. a., ECLI:AT:OGH0002:1976:RS0038203): »§ 12 NTG fingiert die Erteilung eines Auftrages auf die Teilnehmer des mit ihrem Einverständnis notariell errichteten, beurkundeten oder beglaubigten Geschäftes.«
+* **RS0071102** (4 Ob 599/74 u. a., ECLI:AT:OGH0002:1974:RS0071102): Es kommt nicht darauf an, dass ein Geschäft zustande
+  kommt.
 * **RS0070813** (3 Ob 530/81, ECLI:AT:OGH0002:1981:RS0070813): »§ 12 NTG berührt das Recht der Zahlungspflichtigen, im Verhältnis zueinander eine Vereinbarung über die Entrichtung der Gebühren zu treffen, nicht.«
 * **RS0070820** (6 Ob 636/88, ECLI:AT:OGH0002:1988:RS0070820): Der Notar darf eine Urkunde zurückbehalten, wenn die für ihre
   Verfassung oder Erwirkung aufgelaufenen Gebühren nicht bezahlt sind, nicht aber wegen Gebühren anderer Tätigkeiten.
 * **RS0070764** (2 Ob 504/76, ECLI:AT:OGH0002:1976:RS0070764): Für die Verfassung des detaillierten Kostenverzeichnisses gebührt kein
   Honorar.
 
+## Spannungen
+
+### Haftet ein Teilnehmer, der nur einverstanden war?
+**Art:** Einschränkung
+
+**Wortlaut:** § 12 Satz 1 NTG nennt neben den Auftraggebern die „Teilnehmer des mit ihrem Einverständnis notariell
+errichteten, beurkundeten oder beglaubigten Geschäftes“ (`NOR12029178`).
+
+**Rechtsprechung:** OGH RS0111364 (2 Ob 166/97v, 6 Ob 88/23v): »Unter dem Begriff "Teilnehmer" im Sinn des § 12 NTG werden alle jene Personen verstanden, die dem Notar ausdrücklich einen Auftrag erteilt haben«, dazu schlüssige Auftraggeber.
+RS0038203 (7 Ob 679/76 u. a.) spricht dagegen von einem fingierten Auftrag der Teilnehmer.
+
+**Modell:** Ohne eigenen Auftrag (ausdrücklich oder schlüssig) ist die Haftung eines einverstandenen Teilnehmers
+`offen` (`teilnehmer_ohne_auftrag_offen`).
+
 ## Nicht modelliert
 
-* §§ 15 bis 17 (Verzeichnis, Ersatzanspruch, Vorschuss, gütliche Vermittlung): Ordnungs- und Verfahrensvorschriften
-  ohne eigene Rechnung.
+* § 15 (Verzeichnis), § 16 Abs 2 (Vorschuss) und § 17 (gütliche Vermittlung): Ordnungs- und Verfahrensvorschriften
+  ohne eigene Rechnung. § 16 Abs 1 („Die §§ 8, 9, 11 bis 15 und 17 gelten sinngemäß für den Ersatzanspruch nach § 10“,
+  `NOR12029182`) ist nur mit der Aufrundung nach § 11 umgesetzt.
 * §§ 35 bis 37 (Verordnungsermächtigung, Übergang, Vollziehung); § 35 zweiter Satz (Aufrundung) steckt in
   `Sondertarife.zuschlag_2023_stimmt`.
 * § 31 außerhalb Wiens (es gilt § 30).
@@ -66,7 +84,7 @@ Abfrage: Oberster Gerichtshof, Rechtssätze mit der Norm „NTG“ (27 Treffer, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 10, 12, 13, 14, 29 bis 34 NTG (Barauslagen, Zahlungspflicht, Zurückbehaltung, Schreib- und Abschriftengebühr, Fahrtkosten, Entfernungsgebühr Wien) | `teilnehmer_haftet`, `zurueckbehaltung_nur_eigene`, `entfernung_wien_nichtangrenzend`
+-- Modultabelle: §§ 10, 12, 13, 14, 29 bis 34 NTG (Barauslagen, Zahlungspflicht, Zurückbehaltung, Schreib- und Abschriftengebühr, Fahrtkosten, Entfernungsgebühr Wien) | `teilnehmer_ohne_auftrag_offen`, `zurueckbehaltung_nur_eigene`, `entfernung_wien_nichtangrenzend`
 
 namespace AustrianLawLean.NTG.Zahlung
 
@@ -88,8 +106,8 @@ structure Auslagen where
 
 /-- § 10 und die Gebühr: der Gesamtbetrag der Rechnung. -/
 def gesamtbetrag (gebuehr : Nat) (a : Auslagen) : Nat :=
-  gebuehr + a.gerichtsgebuehren + a.stempelUndRechtsgebuehren + a.postgebuehren + a.ermittlungskosten +
-    a.entfernungsgebuehren + a.sonstigeBarauslagen + a.umsatzsteuer
+  gebuehr + aufrunden10 (a.gerichtsgebuehren + a.stempelUndRechtsgebuehren + a.postgebuehren + a.ermittlungskosten +
+    a.entfernungsgebuehren + a.sonstigeBarauslagen + a.umsatzsteuer)
 
 /-! ## § 12: Zahlungspflicht -/
 
@@ -102,12 +120,18 @@ structure Person where
   /-- Das Geschäft wurde mit ihrem Einverständnis errichtet. -/
   einverstaendnis : Bool
 
-/-- § 12 Satz 1: Zahlungspflicht. -/
-def zahlungspflichtig (p : Person) : Bool := p.auftraggeber || (p.teilnehmer && p.einverstaendnis)
+/-- § 12 Satz 1 mit RS0111364 und RS0038203: Wer den Auftrag erteilt hat (auch schlüssig), zahlt. Wer nur als
+Teilnehmer einverstanden war, ist nach dem Wortlaut pflichtig, nach RS0111364 nicht: offen. -/
+def zahlungspflichtig (p : Person) : Wertung :=
+  if p.auftraggeber then .ja else if p.teilnehmer && p.einverstaendnis then .offen else .nein
 
-/-- § 12 Satz 2: Mehrere Zahlungspflichtige haften zur ungeteilten Hand: Der Notar kann von jedem die ganze Gebühr
-verlangen, von Nichtpflichtigen nichts. -/
-def vonPersonVerlangbar (gebuehr : Nat) (p : Person) : Nat := if zahlungspflichtig p then gebuehr else 0
+/-- § 12 Satz 2: Mehrere Zahlungspflichtige haften zur ungeteilten Hand: Der Notar kann von jedem Pflichtigen die
+ganze Gebühr verlangen; ist die Pflicht offen, ist der Betrag offen (`none`). -/
+def vonPersonVerlangbar (gebuehr : Nat) (p : Person) : Option Nat :=
+  match zahlungspflichtig p with
+  | .ja => some gebuehr
+  | .nein => some 0
+  | .offen => none
 
 /-! ## § 13: Fälligkeit und Zurückbehaltung -/
 
@@ -173,10 +197,10 @@ structure Weg where
 (`none`). Ohne Fahrtmöglichkeit die eineinhalbfache Zeitgebühr. -/
 def fahrtkosten (stichtag : Datum) (w : Weg) : Option Nat :=
   if !geltend stichtag then none
-  else if !w.fahrtmoeglich then some (zeitgebuehrBetrag w.fussminuten * 3 / 2)
+  else if !w.fahrtmoeglich then some (aufrunden10 ((zeitgebuehrBetrag w.fussminuten * 3 + 1) / 2))
   else match w.massenmittelTauglich with
-    | .ja => some w.fahrpreis
-    | .nein => some w.kraftwagen
+    | .ja => some (aufrunden10 w.fahrpreis)
+    | .nein => some (aufrunden10 w.kraftwagen)
     | .offen => none
 
 /-- § 30 Abs 3: Verpflegskosten je Tag nur bei mindestens drei Stunden Abwesenheit (in Minuten). -/
@@ -200,17 +224,17 @@ def WienerLage.faktor : WienerLage → Nat
 /-- § 31 Abs 1: Entfernungsgebühr in Wien für Hin- und Rückweg, je Weg das Zwei-, Vier- oder Achtfache des
 Straßenbahntarifs; Abs 2: ist wegen Dringlichkeit ein Kraftwagen geboten, zählt dessen Aufwand. -/
 def entfernungWien (l : WienerLage) (tarif : Nat) (kraftwagenGeboten : Bool) (aufwand : Nat) : Nat :=
-  if kraftwagenGeboten then aufwand else 2 * (l.faktor * tarif)
+  aufrunden10 (if kraftwagenGeboten then aufwand else 2 * (l.faktor * tarif))
 
 /-! ## Beispiele -/
 
 /-- § 10: Summe. -/
-example : gesamtbetrag 17430 ⟨100, 200, 30, 0, 40, 0, 3486⟩ = 21286 := by decide
+example : gesamtbetrag 17430 ⟨100, 200, 30, 0, 40, 0, 3486⟩ = 21290 := by decide
 
 /-- § 12: Auftraggeber, einverstandener Teilnehmer, Teilnehmer ohne Einverständnis, Fremder. -/
-example : zahlungspflichtig ⟨true, false, false⟩ = true ∧ zahlungspflichtig ⟨false, true, true⟩ = true ∧
-    zahlungspflichtig ⟨false, true, false⟩ = false ∧ zahlungspflichtig ⟨false, false, true⟩ = false ∧
-    vonPersonVerlangbar 5000 ⟨false, true, true⟩ = 5000 ∧ vonPersonVerlangbar 5000 ⟨false, false, false⟩ = 0 := by
+example : zahlungspflichtig ⟨true, false, false⟩ = .ja ∧ zahlungspflichtig ⟨false, true, true⟩ = .offen ∧
+    zahlungspflichtig ⟨false, true, false⟩ = .nein ∧ zahlungspflichtig ⟨false, false, true⟩ = .nein ∧
+    vonPersonVerlangbar 5000 ⟨true, false, false⟩ = some 5000 ∧ vonPersonVerlangbar 5000 ⟨false, false, false⟩ = some 0 := by
   decide
 
 /-- § 13 und § 14. -/
@@ -230,29 +254,32 @@ example : fahrtkosten ⟨2024, 1, 1⟩ ⟨.ja, true, 500, 900, 0⟩ = some 500 �
     fahrtkosten ⟨2024, 1, 1⟩ ⟨.nein, true, 500, 900, 0⟩ = some 900 ∧
     fahrtkosten ⟨2024, 1, 1⟩ ⟨.offen, true, 500, 900, 0⟩ = none ∧
     fahrtkosten ⟨2024, 1, 1⟩ ⟨.ja, false, 500, 900, 31⟩ = some 3870 ∧
+    fahrtkosten ⟨2024, 1, 1⟩ ⟨.ja, false, 500, 900, 10⟩ = some 1940 ∧
     verpflegung 180 1500 = 1500 ∧ verpflegung 179 1500 = 0 ∧ naechtigung true 2 8000 = 16000 ∧
     naechtigung false 2 8000 = 0 := by decide
 
 /-! ## Sätze -/
 
-/-- § 12 mit RS0111364: Ein einverstandener Teilnehmer haftet, auch ohne eigenen Auftrag, und zwar für die ganze
-Gebühr. -/
-theorem teilnehmer_haftet (g : Nat) (p : Person) (h1 : p.teilnehmer = true) (h2 : p.einverstaendnis = true) :
-    vonPersonVerlangbar g p = g := by
-  simp [vonPersonVerlangbar, zahlungspflichtig, h1, h2]
+/-- § 12 Satz 2: Wer den Auftrag erteilt hat, schuldet die ganze Gebühr, auch wenn andere mithaften. -/
+theorem auftraggeber_haftet_ganz (g : Nat) (p : Person) (h : p.auftraggeber = true) :
+    vonPersonVerlangbar g p = some g := by
+  simp [vonPersonVerlangbar, zahlungspflichtig, h]
 
-example : vonPersonVerlangbar 17430 ⟨false, true, true⟩ = 17430 := by decide
+example : vonPersonVerlangbar 17430 ⟨true, true, true⟩ = some 17430 := by decide
+
+/-- Der Teilnehmer ohne eigenen Auftrag: Wortlaut und RS0111364 gehen auseinander. -/
+theorem teilnehmer_ohne_auftrag_offen (g : Nat) : vonPersonVerlangbar g ⟨false, true, true⟩ = none := rfl
 
 /-- RS0070820: Offene Gebühren für andere Tätigkeiten ändern nichts am Zurückbehaltungsrecht an dieser Urkunde. -/
 theorem zurueckbehaltung_nur_eigene (d a b : Nat) : darfZurueckbehalten d a = darfZurueckbehalten d b := rfl
 
 example : darfZurueckbehalten 0 100000 = false ∧ darfZurueckbehalten 100 0 = true := by decide
 
-/-- § 31 Abs 1 Z 3: Im nicht angrenzenden Bezirk kostet der Weg hin und zurück das Sechzehnfache des Tarifs, das
-Vierfache des eigenen Bezirks. -/
-theorem entfernung_wien_nichtangrenzend (t a : Nat) :
-    entfernungWien .entfernterBezirk t false a = 4 * entfernungWien .gleicherBezirk t false a := by
-  simp [entfernungWien, WienerLage.faktor]
+/-- § 31 Abs 1 Z 3: Bei einem Tarif in vollen 10 Cent kostet der Weg in den nicht angrenzenden Bezirk hin und zurück
+das Vierfache dessen im eigenen Bezirk (sonst kann § 11 um einige Cent abweichen). -/
+theorem entfernung_wien_nichtangrenzend (k a : Nat) :
+    entfernungWien .entfernterBezirk (10 * k) false a = 4 * entfernungWien .gleicherBezirk (10 * k) false a := by
+  simp only [entfernungWien, WienerLage.faktor, aufrunden10, Bool.false_eq_true, ite_false]
   omega
 
 example : entfernungWien .gleicherBezirk 240 false 0 = 960 ∧ entfernungWien .angrenzenderBezirk 240 false 0 = 1920 ∧

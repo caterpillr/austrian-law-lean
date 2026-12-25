@@ -25,7 +25,7 @@ theorem frage_beglaubigung : Sondertarife.beglaubigung ⟨2024, 1, 1⟩ none = s
 /-- **Frage:** Drei Personen lassen gleichzeitig auf einem Schriftstück unterschreiben, der Wert liegt bei 2 000 Euro.
 Zahlen sie dreimal die volle Gebühr?
 **Antwort:** Nein, die zweite und dritte Unterschrift kosten nur die Hälfte (§ 25 Abs 2): 6,90 Euro für die erste,
-zusammen 13,80 Euro. -/
+zusammen 13,80 Euro. Das setzt voraus, dass erst die Summe auf 10 Cent aufgerundet wird. -/
 theorem frage_drei_unterschriften :
     Sondertarife.beglaubigung ⟨2024, 1, 1⟩ (some 200000) = some 690 ∧ Sondertarife.beglaubigungMehrere 690 3 = 1380 := by
   decide
@@ -53,9 +53,9 @@ theorem frage_punkt_achtzehn : Zuschlaege.zeitzuschlag ⟨2026, 12, 28⟩ (18 * 
 
 /-- **Frage:** Ein Teilnehmer an meinem Vertrag hat den Notar nicht beauftragt, war aber einverstanden, dass er ihn
 errichtet. Muss er die ganze Gebühr zahlen, wenn der Notar sie von ihm verlangt?
-**Antwort:** Ja, mehrere Zahlungspflichtige haften zur ungeteilten Hand (§ 12 NTG). Untereinander können sie anderes
-vereinbaren. -/
-theorem frage_teilnehmer : Zahlung.vonPersonVerlangbar 17430 ⟨false, true, true⟩ = 17430 := by decide
+**Antwort:** Offen. Nach dem Wortlaut des § 12 NTG ja, nach einem Rechtssatz des Obersten Gerichtshofs (RS0111364)
+nur, wer den Notar ausdrücklich oder durch sein Verhalten beauftragt hat. -/
+theorem frage_teilnehmer : Zahlung.zahlungspflichtig ⟨false, true, true⟩ = .offen := by decide
 
 /-- **Frage:** Darf der Notar meine Urkunde zurückhalten, weil ich noch die Rechnung für etwas anderes nicht bezahlt
 habe?
@@ -77,8 +77,9 @@ theorem frage_darlehen :
 theorem frage_empfangsbestaetigung :
     Zahlung.schreibgebuehr ⟨2024, 1, 1⟩ .empfangsbestaetigung false false 2 = some 0 := by decide
 
-/-- **Frage:** Bringt die Behinderung eines Beteiligten zusätzliche Förmlichkeiten und damit höhere Kosten?
-**Antwort:** Nein. Solche zusätzlichen Erfordernisse bleiben bei der Gebühr außer Acht (§ 4a NTG). -/
+/-- **Frage:** Wird die Notargebühr höher, weil die Behinderung eines Beteiligten zusätzliche Förmlichkeiten verlangt?
+**Antwort:** Nein, soweit es um die Gebühr des Notars geht: Solche zusätzlichen Erfordernisse bleiben dabei außer
+Acht (§ 4a NTG). Über Barauslagen (§ 10) sagt § 4a nichts. -/
 theorem frage_behinderung : Zuschlaege.gebuehrBeiBehinderung 5000 9000 = 5000 := by decide
 
 end AustrianLawLean.Fragen.NotariatstarifWeitere
