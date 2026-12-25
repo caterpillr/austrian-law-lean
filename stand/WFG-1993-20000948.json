@@ -32,6 +32,93 @@
       "dateien": [
         "AustrianLawLean/StmkWFG/Foerderungswerber.lean"
       ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LST40014114",
+      "hash": "sha256:c0d3ed87e6765f2d46df999e8b73ba7c63e61a1e417a38c5f5ab43a1754a4f64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LST40014115",
+      "hash": "sha256:3690190f798e30c19b4c1da3717ce95d4def9e6711349a91081817cae7e71b23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LST40020312",
+      "hash": "sha256:b414017d051b74716ab58dbdad67f7b351463ee2a0846c35f4b7632ab502c191",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Kuendigung.lean"
+      ],
+      "historisch": [
+        "LST40014149"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LST40020313",
+      "hash": "sha256:4c64bc2a4da3c616546fef4cf377bdc6ceec8cdd179ac06476ad40890b71d2a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Eigentum.lean"
+      ],
+      "historisch": [
+        "LST40014155"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "LST40020314",
+      "hash": "sha256:4ae731b59f54cd30e7463267e8e0c889f269a2591688d59b49025f536502009b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Kuendigung.lean",
+        "AustrianLawLean/StmkWFG/Eigentum.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "WFG 1993 §53",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Eigentum.lean"
+      ]
     }
   ]
 }

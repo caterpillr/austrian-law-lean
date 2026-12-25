@@ -707,6 +707,7 @@ import AustrianLawLean.BgldStrG.Bauabstand
 import AustrianLawLean.BgldStrG.Enteignung
 import AustrianLawLean.BgldVergRSG.Nachpruefung
 import AustrianLawLean.BgldWFG.Grundsaetze
+import AustrianLawLean.BgldWFG.Rueckforderung
 import AustrianLawLean.BglGVG.Genehmigung
 import AustrianLawLean.BierStG.SchaumweinWein
 import AustrianLawLean.BierStG.Steuer
@@ -3196,7 +3197,9 @@ import AustrianLawLean.OoeStrG.Bauabstand
 import AustrianLawLean.OoeStrG.Enteignung
 import AustrianLawLean.OoeStrG.Strafen
 import AustrianLawLean.OoeTanzG.Bewilligung
+import AustrianLawLean.OoeWBFG.Beihilfe
 import AustrianLawLean.OoeWBFG.Foerderungswerber
+import AustrianLawLean.OoeWBFG.Kuendigung
 import AustrianLawLean.ORFBeitrG.Befreiung
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
 import AustrianLawLean.ORFBeitrG.Verfahren
@@ -3629,7 +3632,9 @@ import AustrianLawLean.StmkVAG.Anzeige
 import AustrianLawLean.StmkVAG.Geltung
 import AustrianLawLean.StmkVAG.Verfahren
 import AustrianLawLean.StmkVergRSG.Nachpruefung
+import AustrianLawLean.StmkWFG.Eigentum
 import AustrianLawLean.StmkWFG.Foerderungswerber
+import AustrianLawLean.StmkWFG.Kuendigung
 import AustrianLawLean.StPO.AbbrechungErmittlungsverfahren
 import AustrianLawLean.StPO.AbsehenEinleitung
 import AustrianLawLean.StPO.AbstimmungWahrspruch
