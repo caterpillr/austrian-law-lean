@@ -100,19 +100,12 @@ damit nicht bekannt; die Befunde unten stützen sich allein auf den Wortlaut.
 
 ## Nicht modelliert
 
-* § 3 (Erhöhung der Wertgebühr bis höchstens auf das Doppelte und der Zuschlag um die Hälfte für Zeiten zwischen 18 und
-  8 Uhr, an Samstagen, Sonntagen und Feiertagen) und § 4a (Behinderung einer Partei).
-* § 5 (Bemessung der Wertgebühr, Abs 1 bis 10 einschließlich Gesellschaftsgründung und Wertpapiere) und § 6 (Zeitgebühr
-  und Gang zur Partei); § 7 bis § 9 (mehrere Rechtsgeschäfte, unvollendete Tätigkeiten, unwirksame Urkunden).
-* § 18 Abs 2 (Liegenschaften der Land- und Forstwirtschaft) und die Tarife der §§ 19, 20, 20a, 21, 22, 23, 24, 25 (Darlehen,
-  Vollmachten, Feilbietung, Protest, Verwahrung, Beglaubigung).
-* § 28 (Vervielfachung der Zeitgebühr für bestimmte Tätigkeiten, etwa das Dreifache bei letztwilligen Anordnungen, das Vierfache
-  bei Schenkungs- und Erbverträgen und Ehepakten, das Sechsfache bei sonstigen Verträgen, das Achtfache bei
-  Beurkundungen nach §§ 87 und 88 Notariatsordnung); die Zeitgebühr nach § 26 gilt dort nur als Grundbetrag.
-* § 10 (Ersatz der Barauslagen und der Umsatzsteuer), §§ 12 bis 17 (Zahlungspflicht, Verzeichnis, Gütliche Vermittlung),
-  §§ 27, 29 bis 35 (Gebühren für mehrere Notare, Entfernung, Schreib- und Abschriftengebühren, Zuschläge durch Verordnung).
-* Die Beträge für Tätigkeiten bis 30. April 2023 (Anmerkungen, ab 1. August 2010 nach BGBl. II Nr. 218/2010) und das Übergangsrecht (Art. IV aus BGBl. I Nr. 132/2001: anzuwenden auf
-  Leistungen nach dem 31. Dezember 2001; Art. XII und § 36a).
+In diesem Modul nur die oben genannten Stellen. Die übrigen Bestimmungen stehen in `AustrianLawLean.NTG.Zuschlaege`
+(§§ 3, 4a, 7 bis 9), `AustrianLawLean.NTG.Bemessung` (§ 5), `AustrianLawLean.NTG.Sondertarife` (§§ 18 Abs 2, 19 bis
+25), `AustrianLawLean.NTG.Zeitgebuehr` (§§ 6, 27, 28) und `AustrianLawLean.NTG.Zahlung` (§§ 10, 12 bis 14, 29 bis
+34); was dort offen bleibt, steht in ihren Köpfen. Nicht modelliert bleiben die Beträge für Tätigkeiten bis 30. April
+2023 (Anmerkungen, ab 1. August 2010 nach BGBl. II Nr. 218/2010) und das Übergangsrecht (Art. IV aus BGBl. I
+Nr. 132/2001: anzuwenden auf Leistungen nach dem 31. Dezember 2001).
 
 Keine Rechtsauskunft. Siehe README.
 -/
