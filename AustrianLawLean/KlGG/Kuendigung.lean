@@ -85,8 +85,8 @@ Abfrage im RIS (Justiz, Norm ‚KlGG‘, ‚KlGG §12‘, ‚KlGG §6‘, ‚KlG
   bleiben«. Für die Kündigungsfristen des KlGG ist das eine **Analogie** (siehe `fristGewahrt`).
 
 * **RS0063718** (OGH 7 Ob 72/62 u. a., ECLI:AT:OGH0002:1962:RS0063718, zu § 6 Abs 2 lit b): »Die einjährige Frist beginnt mit
-  Räumung. Baubewilligung muß noch nicht vorliegen.« Die Texte 6 Ob 58/67 und 7 Ob 571/88 sagen dasselbe (abgefragt am
-  25. Dezember 2026); 8 Ob 87/19f äußert sich zum Beginn nicht. Das Modell folgt dem (`bebauungInnerhalbEinesJahresW`).
+  Räumung. Baubewilligung muß noch nicht vorliegen.« Ebenso der Text 7 Ob 571/88; nach 6 Ob 58/67 kann die Frist »auch erst mit
+  der tatsächlichen Räumung zu laufen beginnen« (abgefragt am 25. Dezember 2026); 8 Ob 87/19f äußert sich zum Beginn nicht. Das Modell folgt dem (`bebauungInnerhalbEinesJahresW`).
 * **RS0063694** (OGH 1 Ob 94/68 u. a., ECLI:AT:OGH0002:1968:RS0063694): abzustellen ist »nur auf den Beginn einer Bauführung«.
 
 ## Fristen und freie Tage
@@ -177,26 +177,19 @@ Die Wertungen in den Kündigungsgründen (dringender Eigenbedarf, wichtiger Grun
 angemessenes Ersatzgrundstück, zwingender Grund, geringfügige Fälle) sind Parameter des Aufrufers, wo sie vorkommen (`grobesVerschulden`,
 `zwingenderGrund`); die Gründe selbst sind nur als Aufzählung modelliert (`GeneralpachtGrund`, `UnterpachtGrund`). Die Stellen im Einzelnen:
 
-* @nicht-modelliert 10011324/p6/abs4: Nichtigkeit einer Vereinbarung, die dem Verpächter ein weiteres Kündigungsrecht gibt: eine Rechtsfolge auf Vertragsklauseln, die das Modell nicht führt.
 * @nicht-modelliert 10011324/p6/abs5: Beschränkung der Kündigung auf einzelne Teile des Pachtgrundstücks; das Modell kennt das Grundstück nur als Ganzes.
-* @nicht-modelliert 10011324/p6/abs6: Verlängerung auf unbestimmte Zeit bei Zutreffen der Voraussetzungen des § 569 ZPO; die Voraussetzungen stehen in der ZPO und werden hier nicht gerechnet.
-* @nicht-modelliert 10011324/p7/abs1/satz1: Generalpachtverträge können nur gerichtlich gekündigt werden (auch bei Unterpachtverträgen nach § 12 Abs 5): eine Kündigung durch bloßen Brief genügt nicht; das Modell prüft nur Termin und Frist, nicht die Form.
-* @nicht-modelliert 10011324/p7/abs1/satz2: die Kündigungsgründe sind kurz anzuführen, andere kann der Verpächter im Verfahren nicht mehr geltend machen: Verfahrensregel ohne Zahl, Frist oder Tatsache, die das Modell prüft.
-* @nicht-modelliert 10011324/p7/abs1/satz3: Beweislast des Verpächters für den Kündigungsgrund: Verfahrensregel.
 * @nicht-modelliert 10011324/p7/abs2: Pflicht des Generalpächters, die Unterpächter „unverzüglich“ zu verständigen: unbestimmte Frist ohne Zahl.
-* @nicht-modelliert 10011324/p7/abs3: Wirksamerklärung nur hinsichtlich einzelner Teile des Pachtgrundstücks (siehe § 6 Abs 5).
 * @nicht-modelliert 10011324/p7/abs5/satz2: Kostenersatz des zahlenden Generalpächters: Rechtsfolge der Höhe nach, die das Modell nicht rechnet.
 * @nicht-modelliert 10011324/p7/abs5/satz3: Beschluss über die Höhe des geschuldeten Betrags bei Streit: Verfahrensregel.
 * @nicht-modelliert 10011324/p7/abs5/satz4: Unterbrechung des Kündigungsverfahrens, wenn ein Verfahren nach § 5 Abs 3 anhängig ist: Verfahrensregel.
-* @nicht-modelliert 10011324/p12/abs3: Gleichstellung des Verhaltens besuchender Personen (lit b und c) mit dem des Unterpächters, wenn er die mögliche Abhilfe unterlässt: Wertung der „möglichen Abhilfe“.
-* @nicht-modelliert 10011324/p12/abs5: sinngemäße Anwendung von § 6 Abs 4 und § 7 Abs 1 und 4 auf Unterpachtverträge: Die Übertragung auf die Unterpacht ist nicht modelliert.
 * @nicht-modelliert 10011324/p12/abs6/satz2: Kostenersatz des zahlenden Unterpächters (wie § 7 Abs 5 Satz 2).
 * @nicht-modelliert 10011324/p12/abs6/satz3: Beschluss über die Höhe des geschuldeten Betrags (wie § 7 Abs 5 Satz 3).
 * @nicht-modelliert 10011324/p12/abs6/satz4: Unterbrechung des Kündigungsverfahrens bei anhängigem Verfahren nach § 11 Abs 4: Verfahrensregel.
 * @nicht-modelliert 10011324/p15/abs1/satz2: Anerkennung des Eintritts durch den Generalpächter „längstens binnen einem weiteren Monat“: Der Beginn der Frist ist nach dem Wortlaut nicht eindeutig.
-* @nicht-modelliert 10011324/p17/t1/satz1: Unternehmer als Verpächter an Betriebsangehörige: für den Pachtvertrag gelten während des Dienstverhältnisses die §§ 11 bis 14; ihre Anwendung auf diese Verträge ist nicht eigens modelliert; Beginn und Ende des Dienstverhältnisses ist Eingabe.
-* @nicht-modelliert 10011324/p17/t1/satz4: Bei Beendigung des Pachtverhältnisses ist § 16 (Entschädigung) anzuwenden: Verweis auf § 16; die Höhe rechnet `KlGG/Aufwendungen.lean` für die Unterpacht, die Anwendung auf diesen Vertrag nicht eigens.
 * @nicht-modelliert 10011324/p15/abs4: Eintrittsrecht bei Eisenbahngrundstücken, beschränkt auf Bedienstete oder Versorgungsgenussbezieher des Eisenbahnunternehmens: Das Modell führt kein Eisenbahnunternehmen.
+
+Gerichtliche Form, angeführte Gründe, Klauseln, Teilflächen, Besucher, Verlängerung und Dienstpacht (§§ 6, 7, 12, 17) stehen in
+`KlGG/Aufkuendigung.lean`.
 
 Weiter nicht modelliert, ohne eigene Stelle: die Kündigung durch den Unterpächter selbst, die Höhe
 der Entschädigung (§ 9). Die Entschädigung und die Einzelpacht (§ 18) stehen in `KlGG/Aufwendungen.lean` und `KlGG/Einzelpacht.lean`. Zu den Voraussetzungen der Mahnung („nach Eintritt der Fälligkeit“, „mittels eingeschriebenen Briefes“) ist nur der
@@ -449,7 +442,8 @@ theorem bebauung_jahresgrenze :
     bebauungInnerhalbEinesJahresW (some ⟨2028, 6, 30⟩) ⟨2027, 12, 31⟩ ⟨2029, 7, 1⟩ = .nein := by
   decide
 
-/-- Solange der Tag der Räumung nicht feststeht, ist der Kündigungsgrund nie schon wegen der Jahresfrist zu verneinen. -/
+/-- Solange der Tag der Räumung nicht feststeht, verneint **das Modell** die Jahresfrist nie (`ja` oder `offen`). Ob ein Gericht sie
+    verneint, etwa wenn sie keinesfalls einzuhalten ist, bleibt offen (vgl. 7 Ob 571/88). -/
 theorem bebauung_ohne_raeumung_nie_nein (termin baubeginn : Datum) :
     bebauungInnerhalbEinesJahresW none termin baubeginn ≠ .nein := by
   unfold bebauungInnerhalbEinesJahresW

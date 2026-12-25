@@ -1,5 +1,6 @@
 import AustrianLawLean.KlGG.Einzelpacht
 import AustrianLawLean.ZPO.Bestandverfahren568
+import AustrianLawLean.ZPO.Aufkuendigung560
 
 /-!
 # Kleingartengesetz: gerichtliche Kündigung, Klauseln, Verlängerung, Dienstpacht (§§ 6, 7, 12, 17)
@@ -64,18 +65,31 @@ Ersatzanspruches nach den für eine klageweise Anspruchserhebung anerkannten Gru
 
 **Modell:** `zugUmZugImUrteil` folgt dem Rechtssatz; `zug_um_zug_lesarten` zeigt den Fall, in dem der Wortlaut allein (`KlGG.Kuendigung.entschaedigungZugUmZug`) anders ausgeht.
 
+### Teilung auch bei missbräuchlicher Rechtsausübung
+**Art:** Ergänzung
+
+**Wortlaut:** § 7 Abs 3 KlGG: „wenn der Kündigungsgrund nicht hinsichtlich des ganzen Pachtgrundstückes gegeben ist“ (NOR12146552)
+
+**Rechtsprechung:** RS0063736 (OGH 3 Ob 627/83, 15. 2. 1984): »ist dann gerechtfertigt, wenn mißbräuchliche Rechtsausübung gegeben
+ist oder doch die beabsichtigte Bebauung nur einen Teil des aufgekündigten Grundstückes betrifft«.
+
+**Modell:** `teilweiseWirksamMoeglich` folgt dem Rechtssatz; `teil_lesarten` zeigt den Unterschied zum Wortlaut (`teilungNachWortlaut`).
+
 ## Befunde
 
 1. **Ein Brief genügt nicht** (`brief_kuendigt_nicht`): Generalpachtverträge können nur gerichtlich gekündigt werden, Unterpacht-
-   verträge ebenso (§ 12 Abs 5 mit § 7 Abs 1), auch wenn Termin, Frist und Grund stimmen. § 7 Abs 1 nennt keine Seite.
+   verträge durch den Generalpächter ebenso (§ 12 Abs 5 mit § 7 Abs 1), auch wenn Termin, Frist und Grund stimmen.
 2. **Ein nicht angeführter Grund ist im Verfahren verloren** (`nur_angefuehrte`): Nur Gründe aus der Kündigung zählen.
 3. **Besuch zählt nur bei lit b und c** (`besuch_nur_b_und_c`): Bei den anderen Gründen sagt § 12 nichts dazu (`offen`).
 4. **Die befristete Generalpacht verlängert sich auf unbestimmte Zeit** (`verlaengerung_ausgaenge`), wenn die Voraussetzungen des
-   § 569 ZPO zutreffen; ein Vertrag, der einer Kündigung bedarf, erlischt nicht durch Zeitablauf (RS0075141 zu § 2), dann stellt
-   sich die Frage nicht (`none`).
+   § 569 ZPO zutreffen; bei einem Vertrag, der einer Kündigung bedarf, stellt sich die Frage nicht (`none`). Ob die nach § 2 als
+   auf zehn Jahre geschlossenen Verträge dazu gehören, ist umstritten (RS0075141; gegenteilig 8 Ob 240/01d, siehe `KlGG/Begriff.lean`).
 
 ## Nicht modelliert
 
+* Die Kündigung durch den Pächter (Form, Frist) und der Fall, dass gegen die Aufkündigung keine Einwendungen erhoben werden (dann
+  kommt es auf den Grund nicht an): Die Kündigungsfunktionen setzen Einwendungen voraus.
+* @nicht-modelliert 10011324/p6/abs5: Befugnis des Verpächters, die Kündigung auf Teile zu beschränken; keine eigene Voraussetzung.
 * Die Unterpacht und die Einzelpacht beim Ausspruch „Zug um Zug“: § 12 Abs 5 ordnet § 7 Abs 4 „sinngemäß“ an, sagt aber nicht,
   welchen Gründen des § 12 Abs 2 die lit a, b, c und f des § 6 Abs 2 entsprechen.
 * Ob eine Ordnung des Vereins eine „Vereinbarung“ nach § 6 Abs 4 ist (§ 19 Abs 2 schützt die Rechte der Kleingärtner).
@@ -96,40 +110,62 @@ open AustrianLawLean.KlGG.Einzelpacht (Bestimmung)
 
 /-! ## Gerichtliche Form (§ 7 Abs 1, § 12 Abs 5) -/
 
-/-- Ist die Kündigung eines Generalpachtvertrags wirksam? Gerichtliche Form (§ 7 Abs 1), bei befristetem Vertrag ein zulässiger
-    Grund (§ 6 Abs 3), Termin und Frist (§ 6 Abs 1) und das Vorliegen des Grundes (Wertung des Gerichts).
+/-- Termin und Zustellung einer gerichtlichen Kündigung. Ein Tag, der kein Termin des KlGG ist, wirkt nie (`terminZulaessig`;
+    RS0075143). Ist zum zulässigen Termin verspätet zugestellt und die Verspätung nicht gerügt, so wirkt die Aufkündigung nach § 563
+    Abs 2 ZPO (`ZPO.Aufkuendigung560.wirksamFuerGenanntenTermin563`) für den genannten Termin. Ob das auch für die Fristen des KlGG
+    gilt, ist nicht entschieden (§ 563 Abs 2 verweist auf die Fristen des § 560 Abs 1 Z 1 und 2): `offen` (**Lesart**). Mit Rüge
+    entscheidet die Frist des KlGG.
+    * Keine Stelle des Gesetzes; Baustein. -/
+def rechtzeitig (terminZulaessig : Bool) (frist : Wertung) (verspaetungGeruegt : Bool) : Wertung :=
+  if !terminZulaessig then .nein
+  else if verspaetungGeruegt then frist
+  else match frist with
+    | .ja => .ja
+    | .nein | .offen => .offen
+
+/-- Ist die gerichtliche Kündigung eines Generalpachtvertrags durch den Verpächter wirksam, wenn Einwendungen erhoben werden?
+    Gerichtliche Form (§ 7 Abs 1), bei befristetem Vertrag ein zulässiger Grund (§ 6 Abs 3), Termin und Frist (§ 6 Abs 1,
+    `rechtzeitig`) und das Vorliegen des Grundes (Wertung des Gerichts).
     @key 10011324/p7/abs1/satz1 -/
 def generalpachtKuendigungW (k : Fristende.Fristkalender) (gerichtlich dringlichkeitBestaetigt befristet : Bool)
-    (g : GeneralpachtGrund) (zugang termin : Datum) (grundVorliegt : Wertung) : Wertung :=
+    (g : GeneralpachtGrund) (zugang termin : Datum) (verspaetungGeruegt : Bool) (grundVorliegt : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool gerichtlich) (Wertung.und (Wertung.ofBool (grundZulaessig befristet g))
-    (Wertung.und (generalpachtTerminW k dringlichkeitBestaetigt zugang termin) grundVorliegt))
+    (Wertung.und (rechtzeitig (istGeneralpachtTermin dringlichkeitBestaetigt termin)
+      (generalpachtTerminW k dringlichkeitBestaetigt zugang termin) verspaetungGeruegt) grundVorliegt))
 
-/-- Ist die Kündigung eines Unterpachtvertrags durch den Generalpächter wirksam? Gerichtliche Form (§ 12 Abs 5 mit § 7 Abs 1),
-    Termin und Frist (§ 12 Abs 1) und ein wichtiger Grund (§ 12 Abs 2, Wertung).
+/-- Dasselbe für die gerichtliche Kündigung eines Unterpachtvertrags durch den Generalpächter: Form (§ 12 Abs 5 mit § 7 Abs 1),
+    Termin und Frist (§ 12 Abs 1) und ein wichtiger Grund (§ 12 Abs 2). Im Grund stecken auch § 12 Abs 4 (Verfristung) und die
+    Aufhebung nach Zahlung (§ 12 Abs 6).
     @key 10011324/p12/abs5 -/
-def unterpachtKuendigungW (k : Fristende.Fristkalender) (gerichtlich : Bool) (zugang termin : Datum) (wichtigerGrund : Wertung) :
-    Wertung :=
-  Wertung.und (Wertung.ofBool gerichtlich) (Wertung.und (unterpachtTerminW k zugang termin) wichtigerGrund)
+def unterpachtKuendigungW (k : Fristende.Fristkalender) (gerichtlich : Bool) (zugang termin : Datum) (verspaetungGeruegt : Bool)
+    (wichtigerGrund : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool gerichtlich) (Wertung.und
+    (rechtzeitig (istUnterpachtTermin termin) (unterpachtTerminW k zugang termin) verspaetungGeruegt) wichtigerGrund)
 
 /-- **Ohne Gericht nie wirksam**, mit jedem Termin, Grund und Kalender. -/
-theorem brief_kuendigt_nicht (k : Fristende.Fristkalender) (d b : Bool) (g : GeneralpachtGrund) (z t : Datum) (w : Wertung) :
-    generalpachtKuendigungW k false d b g z t w = .nein ∧ unterpachtKuendigungW k false z t w = .nein := by
+theorem brief_kuendigt_nicht (k : Fristende.Fristkalender) (d b r : Bool) (g : GeneralpachtGrund) (z t : Datum) (w : Wertung) :
+    generalpachtKuendigungW k false d b g z t r w = .nein ∧ unterpachtKuendigungW k false z t r w = .nein := by
   constructor
-  · unfold generalpachtKuendigungW; cases Wertung.ofBool (grundZulaessig b g) <;>
-      cases generalpachtTerminW k d z t <;> cases w <;> rfl
-  · unfold unterpachtKuendigungW; cases unterpachtTerminW k z t <;> cases w <;> rfl
+  · unfold generalpachtKuendigungW
+    cases Wertung.ofBool (grundZulaessig b g) <;>
+      cases rechtzeitig (istGeneralpachtTermin d t) (generalpachtTerminW k d z t) r <;> cases w <;> rfl
+  · unfold unterpachtKuendigungW
+    cases rechtzeitig (istUnterpachtTermin t) (unterpachtTerminW k z t) r <;> cases w <;> rfl
 
-example : unterpachtKuendigungW Kuendigung.beispielKalender false ⟨2026, 12, 1⟩ ⟨2027, 3, 31⟩ .ja = .nein :=
-  (brief_kuendigt_nicht _ true false .a _ _ _).2
+example : unterpachtKuendigungW Kuendigung.beispielKalender false ⟨2026, 12, 1⟩ ⟨2027, 3, 31⟩ true .ja = .nein :=
+  (brief_kuendigt_nicht _ true false true .a _ _ _).2
 
-/-- Gerichtlich, rechtzeitig und mit Grund: wirksam. Ein befristeter Generalpachtvertrag kann nicht wegen Eigenbedarfs (lit a)
-    gekündigt werden. Ein offener Grund bleibt offen. -/
+/-- Gerichtlich, rechtzeitig und mit Grund: wirksam. Verspätet zugestellt: mit Rüge nicht, ohne Rüge offen; ein Tag, der kein
+    Termin ist, auch ohne Rüge nicht. Ein befristeter Generalpachtvertrag kann nicht wegen Eigenbedarfs (lit a) gekündigt
+    werden. Ein offener Grund bleibt offen. -/
 theorem kuendigung_beispiele :
-    unterpachtKuendigungW Kuendigung.beispielKalender true ⟨2026, 12, 1⟩ ⟨2027, 3, 31⟩ .ja = .ja ∧
-    unterpachtKuendigungW Kuendigung.beispielKalender true ⟨2027, 1, 4⟩ ⟨2027, 3, 31⟩ .ja = .nein ∧
-    unterpachtKuendigungW Kuendigung.beispielKalender true ⟨2026, 12, 1⟩ ⟨2027, 3, 31⟩ .offen = .offen ∧
-    generalpachtKuendigungW Kuendigung.beispielKalender true false false .a ⟨2027, 6, 1⟩ ⟨2027, 12, 31⟩ .ja = .ja ∧
-    generalpachtKuendigungW Kuendigung.beispielKalender true false true .a ⟨2027, 6, 1⟩ ⟨2027, 12, 31⟩ .ja = .nein := by
+    unterpachtKuendigungW Kuendigung.beispielKalender true ⟨2026, 12, 1⟩ ⟨2027, 3, 31⟩ true .ja = .ja ∧
+    unterpachtKuendigungW Kuendigung.beispielKalender true ⟨2027, 1, 4⟩ ⟨2027, 3, 31⟩ true .ja = .nein ∧
+    unterpachtKuendigungW Kuendigung.beispielKalender true ⟨2027, 1, 4⟩ ⟨2027, 3, 31⟩ false .ja = .offen ∧
+    unterpachtKuendigungW Kuendigung.beispielKalender true ⟨2026, 12, 1⟩ ⟨2027, 5, 31⟩ false .ja = .nein ∧
+    unterpachtKuendigungW Kuendigung.beispielKalender true ⟨2026, 12, 1⟩ ⟨2027, 3, 31⟩ true .offen = .offen ∧
+    generalpachtKuendigungW Kuendigung.beispielKalender true false false .a ⟨2027, 6, 1⟩ ⟨2027, 12, 31⟩ true .ja = .ja ∧
+    generalpachtKuendigungW Kuendigung.beispielKalender true false true .a ⟨2027, 6, 1⟩ ⟨2027, 12, 31⟩ true .ja = .nein := by
   decide +kernel
 
 /-! ## Angeführte Gründe und Beweislast (§ 7 Abs 1 Satz 2 und 3) -/
@@ -169,7 +205,8 @@ theorem nachweis_beispiele :
 /-! ## Nichtige Kündigungsklauseln (§ 6 Abs 4, § 12 Abs 5) -/
 
 /-- § 6 Abs 4: Ist die Vereinbarung nichtig? `gruende` sind die vereinbarten Gründe aus lit a bis f; `darueberHinaus` heißt, sie
-    nennt einen weiteren Grund oder senkt eine Schwelle (etwa Kündigung schon nach einem Monat Rückstand).
+    nennt einen weiteren Grund, senkt eine Schwelle (etwa Kündigung schon nach einem Monat Rückstand), kürzt eine Frist oder
+    lässt andere Termine zu.
     @key 10011324/p6/abs4 -/
 def generalpachtKlauselNichtig (befristet unbeschraenkt darueberHinaus : Bool) (gruende : List GeneralpachtGrund) : Bool :=
   unbeschraenkt || darueberHinaus || gruende.any (fun g => !grundZulaessig befristet g)
@@ -177,7 +214,8 @@ def generalpachtKlauselNichtig (befristet unbeschraenkt darueberHinaus : Bool) (
 /-- § 12 Abs 5 mit § 6 Abs 4: beim Unterpachtvertrag. § 12 Abs 2 zählt die Gründe nur beispielhaft auf („insbesondere“); ein
     weiterer vereinbarter Grund macht die Klausel nichtig, wenn er nicht wichtig ist (**Lesart** von „sinngemäß“).
     `weitererGrund` ist `none`, wenn die Klausel nicht über lit a bis e hinausgeht, sonst die Wertung, ob der weitere Grund wichtig
-    ist.
+    ist. Eine gesenkte Schwelle, eine kürzere Frist oder ein anderer Termin ist hier ein weiterer Grund, der als nicht wichtig
+    einzugeben ist.
     @key 10011324/p12/abs5 -/
 def unterpachtKlauselNichtig (unbeschraenkt : Bool) (weitererGrund : Option Wertung) : Wertung :=
   if unbeschraenkt then .ja
@@ -200,7 +238,7 @@ theorem klausel_beispiele :
     `gekuendigt` und davon `mitGrund` (die Fläche, für die der Grund gegeben ist). Trifft der Grund nur einen Teil: ja. Trifft er
     alles: nur bei missbräuchlicher Rechtsausübung (RS0063736). Ohne betroffene Fläche oder bei unmöglichen Angaben `none`. Wie
     groß der Teil ist, sagt weder das Gesetz noch der Rechtssatz.
-    @key 10011324/p7/abs3, 10011324/p6/abs5 -/
+    @key 10011324/p7/abs3 -/
 def teilweiseWirksamMoeglich (gekuendigt mitGrund : Nat) (rechtsmissbrauch : Wertung) : Option Wertung :=
   if mitGrund = 0 ∨ gekuendigt < mitGrund then none
   else if mitGrund < gekuendigt then some .ja
@@ -211,6 +249,14 @@ theorem teil_grenzen :
     teilweiseWirksamMoeglich 1000 999 .nein = some .ja ∧ teilweiseWirksamMoeglich 1000 1000 .nein = some .nein ∧
     teilweiseWirksamMoeglich 1000 1000 .ja = some .ja ∧ teilweiseWirksamMoeglich 1000 0 .nein = none ∧
     teilweiseWirksamMoeglich 1000 1001 .nein = none := by
+  decide
+
+/-- Die Teilung allein nach dem Wortlaut des § 7 Abs 3: nur, wenn der Grund nicht für das ganze Grundstück gegeben ist. -/
+def teilungNachWortlaut (gekuendigt mitGrund : Nat) : Bool := 0 < mitGrund && mitGrund < gekuendigt
+
+/-- Bei Missbrauch gehen Wortlaut und Rechtssatz auseinander. -/
+theorem teil_lesarten :
+    teilungNachWortlaut 1000 1000 = false ∧ teilweiseWirksamMoeglich 1000 1000 .ja = some .ja := by
   decide
 
 /-! ## Zug um Zug (§ 7 Abs 4) -/
