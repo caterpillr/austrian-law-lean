@@ -34,7 +34,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 15 bis 23 (Justiz, VwGH). 5 Ob 49
 * **OGH RS0023923** (zuletzt 6 Ob 107/25s, 12. August 2026): Nach außen kann niemand die Vertretungsmacht beschränken. Hat ein Mitglied nur einen bestimmten Aufgabenkreis, haftet es in der Regel nur dort (`haftet`).
 * **OGH 6 Ob 107/25s, Rn 59 und 63:** Die Genossenschaft kann sich gegenüber jemandem, der die Überschreitung kannte, auf ihre internen Grenzen berufen. Der Fall lag dort aber nicht vor (Rn 62), der OGH sagt es nur nebenbei. Ob sich der andere Teil selbst darauf berufen kann, wenn er davon wusste, lässt er offen (Rn 64, `internGrenzeWirkt`).
 * **OGH RS0059529 und RS0110518:** Es gilt die Sorgfalt eines ordentlichen Geschäftsmanns. Die Erleichterungen für Arbeitnehmer gelten nicht. Wer die nötigen Kenntnisse nicht hat, darf die Wahl nicht annehmen.
-* **OGH RS0036495** (1952): Klagt ein Vorstandsmitglied die Genossenschaft, vertritt sie ein Kurator und nicht der Aufsichtsrat. Nicht gerechnet, siehe § 25 (Paket 2).
+* **OGH RS0036495** (1952): Klagt ein Vorstandsmitglied die Genossenschaft, vertritt sie ein Kurator und nicht der Aufsichtsrat. Nicht gerechnet, siehe `GenG.Aufsichtsrat`.
 
 **Materialien** (Auslegungshilfe): ErläutRV 467 BlgNR XXIII. GP zu § 15 (URÄG 2008).
 
@@ -69,13 +69,13 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 15 bis 23 (Justiz, VwGH). 5 Ob 49
 
 * @nicht-modelliert p20/t1: Eide für die Genossenschaft leistet der Vorstand; ohne eigene Rechenregel.
 * @nicht-modelliert p94e/t1/satz3: Übergang zu § 22 Abs 6 im Jahr 2008.
-* @nicht-modelliert p94e/t1/satz4: Übergang zum Prüfungsausschuss (Paket 2).
-* @nicht-modelliert p24/abs1: Pflicht und Wahl des Aufsichtsrats (Paket 2; die Grenze von 40 Arbeitnehmern in `GenG.Genossenschaft`).
-* @nicht-modelliert p24/abs2: Feststellung der Zahl der Arbeitnehmer (Paket 2).
-* @nicht-modelliert p24/abs3: Freiwilliger Aufsichtsrat (Paket 2).
-* @nicht-modelliert p24e/abs1, p24e/abs3, p24e/abs4, p24e/abs5, p24e/abs6: Aufgaben und Haftung des Aufsichtsrats (Paket 2).
+* @nicht-modelliert p94e/t1/satz4: Übergang zum Prüfungsausschuss.
+* @nicht-modelliert p24/abs1: Pflicht und Wahl des Aufsichtsrats (`GenG.Aufsichtsrat`).
+* @nicht-modelliert p24/abs2: Feststellung der Zahl der Arbeitnehmer (`GenG.Aufsichtsrat`).
+* @nicht-modelliert p24/abs3: Freiwilliger Aufsichtsrat (`GenG.Aufsichtsrat`).
+* @nicht-modelliert p24e/abs1, p24e/abs3, p24e/abs4, p24e/abs5, p24e/abs6: Aufgaben und Haftung des Aufsichtsrats (`GenG.Aufsichtsrat`).
 * Bei der Haftung nach § 23: wann der Anspruch verjährt und wer das Verschulden beweisen muss.
-* Die Unvereinbarkeit von Vorstand und Aufsichtsrat (§ 24, Paket 2) und die Haftung gegenüber Gläubigern (§ 84, Paket 3).
+* Die Unvereinbarkeit von Vorstand und Aufsichtsrat (`GenG.Aufsichtsrat`) und die Haftung gegenüber Gläubigern (§ 84, Paket 3).
 
 Keine Rechtsauskunft. Siehe README.
 -/

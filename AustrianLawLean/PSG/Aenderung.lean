@@ -43,8 +43,15 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 33 und 39 (Justiz
 
 ## Spannungen
 
-* **Vor dem Entstehen, wenn ein Stifter wegfällt:** Nach dem Wortlaut können die übrigen nur unter Wahrung des Zwecks ändern. Die Erläuterungen nehmen den Fall aus, dass die Änderung
-  den verbleibenden Stiftern vorbehalten ist. Das Modell folgt dem Wortlaut und antwortet bei so einem Vorbehalt mit `offen`, wenn der Zweck nicht gewahrt ist.
+### Änderung vor dem Entstehen, wenn ein Stifter wegfällt
+
+**Art:** Materialien
+
+**Wortlaut:** Ist einer von mehreren Stiftern weggefallen, kann die Stiftungserklärung „nur unter Wahrung des Stiftungszwecks geändert werden“ (§ 33 Abs 1 Satz 1 PSG).
+
+**Materialien:** Die Erläuterungen (ErläutRV 1132 BlgNR XVIII. GP) nehmen den Fall aus, dass die Änderung den verbleibenden Stiftern vorbehalten ist.
+
+**Modell:** `stifterAendertVorher` folgt dem Wortlaut. Bei so einem Vorbehalt antwortet es mit `offen`, wenn der Zweck nicht gewahrt ist.
 
 ## Auslegung
 

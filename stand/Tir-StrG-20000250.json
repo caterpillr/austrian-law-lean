@@ -46,8 +46,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/Fragen/Strassen.lean",
         "AustrianLawLean/TirStrG/Anrainer.lean",
-        "AustrianLawLean/Fragen/Strassen.lean"
+        "AustrianLawLean/TirStrG/Pflichten.lean"
       ]
     },
     {
@@ -61,8 +62,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/Fragen/Strassen.lean",
         "AustrianLawLean/TirStrG/Anrainer.lean",
-        "AustrianLawLean/Fragen/Strassen.lean"
+        "AustrianLawLean/TirStrG/Pflichten.lean"
       ]
     },
     {
@@ -108,6 +110,233 @@
       "dateien": [
         "AustrianLawLean/TirStrG/Strafen.lean",
         "AustrianLawLean/Fragen/Strassen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "gesetzesnummer": "20000250",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LTI40019105",
+      "hash": "sha256:efff5ed555b8ea0c50ce835442bf5c1e3e4af40cf237ef8204e8a96253b2b712",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "gesetzesnummer": "20000250",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LTI40034946",
+      "hash": "sha256:d23d7c711ffda40c1068055cfd5e96968841f722ca845c458ce6cf5b6c3f514b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "gesetzesnummer": "20000250",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LTI40034947",
+      "hash": "sha256:a6891cf7c14068aebf117c8febee8d33f3f08c05588f0bbbbc2fc961ad999c7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "gesetzesnummer": "20000250",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LTI40019109",
+      "hash": "sha256:d46601565bae4361461d3ad46a56bd2b15d1a6e40e02dca40b3aed4c2185638c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "gesetzesnummer": "20000250",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LTI40050632",
+      "hash": "sha256:89fcf7348e224bbc8b2a1779457f9671dd80e30f4e8cc506b053d84ebb441e82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Pflichten.lean",
+        "AustrianLawLean/Fragen/StrassenPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "gesetzesnummer": "20000250",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "57b",
+      "dokumentnummer": "LTI40050639",
+      "hash": "sha256:56b69272e9cbb5e28f136705f2ce7833c4662c5a91e2caf2279bce5b788dbf83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "gesetzesnummer": "20000250",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "LTI40034949",
+      "hash": "sha256:e0e88ae5ccb7d3a3e0d9a0eda7ff4c060855b3a4cc5b8d58736bbb24b6faf4ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "gesetzesnummer": "20000250",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "LTI40019114",
+      "hash": "sha256:9c96b1c64dd6648c914d02114b10947652fa4bf9256b7eeffa33e91b3eaf29b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Enteignungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "gesetzesnummer": "20000250",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "LTI40019115",
+      "hash": "sha256:5b29d206b12607b2d631359bbeef02f7e0d7aa20691dd1732f9b7cb3fbd3cd33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Enteignungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "gesetzesnummer": "20000250",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "LTI40019116",
+      "hash": "sha256:6e143f723aca6d2e043374b3c441d3a1fc3e0e4e63b6473f6734c6e5e2c49c31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Enteignungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "gesetzesnummer": "20000250",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "LTI40019118",
+      "hash": "sha256:541116ba48a775e61cafb4b7d789f0e7c158dfbe1e3b85d3d919eba83179465e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Enteignungsverfahren.lean",
+        "AustrianLawLean/Fragen/StrassenPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "gesetzesnummer": "20000250",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "LTI40019119",
+      "hash": "sha256:bea1cda00d99bb9e330c6497bc8047ec83e94d4d507cdb93c5d821f23bc7d43f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Enteignungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "gesetzesnummer": "20000250",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "LTI40035797",
+      "hash": "sha256:a7234bcecaa8e7d21bed2488557fc6e50f972296f4db4ef7eaf2a26d9662255e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Enteignungsverfahren.lean",
+        "AustrianLawLean/Fragen/StrassenPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "gesetzesnummer": "20000250",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "LTI40019123",
+      "hash": "sha256:46bd00f03550a1be399f6aca724a4898a4617cc64791e51591d4f51176184495",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Enteignungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "gesetzesnummer": "20000250",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "LTI40052215",
+      "hash": "sha256:d459d91a5a63ad2bf8e71fd82dc69ed8a8cb47c214e11211a09081d57c9a0672",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Enteignungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "gesetzesnummer": "20000250",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "LTI40035799",
+      "hash": "sha256:70c99f1c84c1a13782a89ff14a42de73fdfc86dee1eceb9acfeb81d0a573286d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Enteignungsverfahren.lean"
       ]
     }
   ]

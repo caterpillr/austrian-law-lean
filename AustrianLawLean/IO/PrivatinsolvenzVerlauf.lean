@@ -43,10 +43,13 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO: §§ 184a, 189a, 192a und 1
 
 ### Anderes Vermögen zu erwarten
 
-* **Art:** Materialien
-* **Wortlaut:** Aufgehoben wird, wenn der Schuldner keinen pfändbaren Bezug hatte „und ein solcher nicht zu erwarten ist“ (§ 192b). Von anderem Vermögen, etwa einer Erbschaft, ist nicht die Rede.
-* **Rechtsprechung:** Keine Entscheidung gefunden. Nach ErläutRV 770 BlgNR XXVII. GP darf auch ‚der Erwerb sonstigen Vermögens nicht zu erwarten sein‘.
-* **Modell:** `aufhebung` gibt dann `offen`.
+**Art:** Materialien
+
+**Wortlaut:** Aufgehoben wird, wenn der Schuldner keinen pfändbaren Bezug hatte „und ein solcher nicht zu erwarten ist“ (§ 192b). Von anderem Vermögen, etwa einer Erbschaft, ist nicht die Rede.
+
+**Rechtsprechung:** Keine Entscheidung gefunden. Nach ErläutRV 770 BlgNR XXVII. GP darf auch ‚der Erwerb sonstigen Vermögens nicht zu erwarten sein‘.
+
+**Modell:** `aufhebung` gibt dann `offen`.
 
 ## Zeitlicher Bereich
 
