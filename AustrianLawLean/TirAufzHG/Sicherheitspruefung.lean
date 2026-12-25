@@ -29,6 +29,9 @@ Zitate (wörtlich):
 4. **Krisenrelevante Ware.** Die Ausnahme steht erst im § 17 Abs 1 in der Fassung ab 7. Juli 2026; die Verordnung nennt sie
    nicht. Sie ist als Tatsache geführt und wirkt nur für Tage ab dem 7. Juli 2026.
 
+**Anwendungsbereich** ist vorausgesetzt: Hebeanlage nach § 1 Abs 1 TAHG, keine Ausnahme des § 1 Abs 2 TAHG (unter anderem
+keine Anlage in einer gewerblichen Betriebsanlage, lit a).
+
 ## Geltungsbeginn
 
 § 6 und § 8 TAHV gelten seit dem 1. August 2015. Die Pflicht stand bis 6. Juli 2026 nur in der Verordnung (§ 17 TAHG enthielt

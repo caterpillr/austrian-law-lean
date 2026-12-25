@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.WWFSG.Mietzins
 
 /-!
 # Kündigung und Fälligstellung des Wiener Förderungsdarlehens (§§ 13, 14 WWFSG)
@@ -54,11 +55,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 § 13 gilt in dieser Fassung seit dem 1. Jänner 2025. Die frühere Fassung (`LWI40001184`, seit 1. Jänner 2014 im RIS) kennt bei
 Abs 2 Z 1 nur die Abwesenheit des Wohnungsinhabers und die Überlassung an behinderte Menschen durch einen Verein, nicht die
-Ausnahmen für gemeinnützige Einrichtungen, die Stadt Wien und Baugruppen. `nichtverwendung` nimmt deshalb den Tag, an dem
-der Grund beurteilt wird, und antwortet `none` vor dem 1. Jänner 2014. Die übrigen Gründe (Abs 1, Abs 2 Z 2 bis 6), Abs 3 bis 5
-und § 14 lauten in den gelesenen Fassungen seit 2014 gleich und nehmen keinen Tag: Ihre Antworten gelten für Sachverhalte seit
-dem 1. Jänner 2014, für ältere sagt das Modul nichts. Übergangsbestimmungen der Novellen (Landesgesetzblatt) sind nicht gelesen;
-ob eine ältere Zusicherung die alte Fassung behält, prüft das Modul nicht.
+Ausnahmen für gemeinnützige Einrichtungen, die Stadt Wien und Baugruppen. LGBl. für Wien Nr. 42/2024 (Art. II, gelesen am
+25. Dezember 2026) hat § 13 Abs 2 Z 1 neu gefasst; nach Abs 2 gelten für alle bei Inkrafttreten bereits zugesicherten
+Förderungen die bisherigen Bestimmungen. `nichtverwendung` nimmt deshalb den Tag der Beurteilung und den Tag der Zusicherung;
+die neuen Ausnahmen wirken nur, wenn beide ab dem 1. Jänner 2025 liegen. Vor dem 1. Jänner 2014 und vor der Zusicherung
+antwortet es `none`. LGBl. für Wien Nr. 69/2018 (Art. VII) betrifft die §§ 13 und 14 nicht. Die übrigen Gründe (Abs 1, Abs 2
+Z 2 bis 6), Abs 3 bis 5 und § 14 lauten in den gelesenen Fassungen seit 2014 gleich und nehmen keinen Tag: Ihre Antworten
+gelten für Sachverhalte seit dem 1. Jänner 2014, für ältere sagt das Modul nichts.
 
 ## Rechtsprechung
 
@@ -72,7 +75,13 @@ Treffer, ebenso `WohnhaussanierungsG Wr 1989 §13`; die Suchworte `WWFSG` bei Ju
   enthält und ob gekündigt wird, ist nicht Gegenstand.
 * **Zwei Lesarten beim letzten Halbsatz des Abs 5** (`faelligstellung_offen_versteigerung`): Ob die Schutzklausel auch
   für Zwangsverwaltung und Zwangsversteigerung gilt, lässt der Satz offen.
-* **Die neuen Ausnahmen wirken erst ab 2025** (`ausnahme_neu_ab_2025`, lit c bis e).
+* **Die neuen Ausnahmen gelten nur für Förderungen, die ab 2025 zugesichert wurden** (`ausnahme_neu_ab_2025`, lit c bis e).
+* **Insolvenz und Zwangsvollstreckung:** § 13 Abs 5 regelt nur die Fälligstellung nach dem Darlehensvertrag. Daneben gelten nach
+  § 14 Abs 2 IO noch nicht fällige Forderungen ‚im Insolvenzverfahren als fällig‘ (`IO.ForderungenMitverpflichtete`): Ein `nein`
+  dieses Moduls bei Konkurs sagt nicht, dass die Forderung dort nicht fällig wäre. Ob § 25b Abs 2 IO (Unzulässigkeit einer
+  Auflösung für den Fall der Insolvenzeröffnung, `IO.Vertragserfuellung`) eine solche Klausel im Förderungsvertrag erfasst, ist
+  nicht geprüft. *Lesart:* ‚Konkurs‘ und ‚Ausgleichsverfahren‘ meinen heute die Verfahren der Insolvenzordnung, das Ausgleichs-
+  verfahren am ehesten das Sanierungsverfahren (die Überleitung der Reform 2010 ist hier nicht nachgelesen).
 
 **Lesarten und Annahmen:** (1) *Lesart:* Die sechs Monate der Z 3 bis 5 werden nach § 902 Abs 2 ABGB gerechnet; endet die Frist
 an einem Samstag, Sonntag oder Feiertag, ist die Verschiebung offen. (2) *Lesart:* Bei Z 5 führt ein wichtiger Grund nicht schon
@@ -83,6 +92,7 @@ Verzinsung nach Abs 4 rechnet das Modell nur für volle Jahre; für angebrochene
 
 ## Nicht modelliert
 
+* Fälligkeit nach der Insolvenzordnung (§ 14 Abs 2, § 25b Abs 2 IO), siehe Befunde.
 * § 13 Abs 1 Z 2 bis 4, 6 und 8 als eigene Tatsachenprüfung über die Eingabe hinaus (Bedingungen der Zusicherung, Erhaltung,
   Versicherung, Zutritt sind Eingaben), § 12 Abs 3, § 21 Abs 3 Wohnbauförderungsgesetz 1984.
 * Die Kündigungserklärung selbst, ihr Zugang und ihre Form; die Verlängerung einer Frist aus wichtigem Grund.
@@ -100,12 +110,10 @@ namespace AustrianLawLean.WWFSG.Darlehenskuendigung
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.WWFSG.Mietzins (inkraft2025)
 
 /-- Seit diesem Tag steht § 13 in den gelesenen Fassungen im RIS. -/
 def inkraftRis : Datum := ⟨2014, 1, 1⟩
-
-/-- Seit diesem Tag gilt die Fassung `LWI40017124`. -/
-def inkraft2025 : Datum := ⟨2025, 1, 1⟩
 
 /-! ## Die Gründe des Abs 1 (§ 13 Abs 1 Z 1 bis 8) -/
 
@@ -182,34 +190,46 @@ inductive Ausnahme where
   | keine
   deriving Repr
 
-/-- § 13 Abs 2 Z 1: Wirkt die Ausnahme am Beurteilungstag? lit c bis e erst seit dem 1. Jänner 2025. -/
-def ausnahmeWirkt (tag : Datum) : Ausnahme → Wertung
+/-- § 13 Abs 2 Z 1: Wirkt die Ausnahme am Beurteilungstag? lit c bis e nur, wenn Beurteilungstag und Zusicherung ab dem
+    1. Jänner 2025 liegen (LGBl. für Wien Nr. 42/2024 Art. II). -/
+def ausnahmeWirkt (tag zusicherung : Datum) : Ausnahme → Wertung
   | .abwesend v g => Wertung.und v g
   | .behindertenverein => .ja
-  | .gemeinnuetzig | .stadtWien | .baugruppe => Wertung.ofBool (Datum.le inkraft2025 tag)
+  | .gemeinnuetzig | .stadtWien | .baugruppe => Wertung.ofBool (Datum.le inkraft2025 tag && Datum.le inkraft2025 zusicherung)
   | .keine => .nein
 
 /-- § 13 Abs 2 Z 1: Liegt der Grund der Nichtverwendung vor? `regelmaessigVerwendet` meint durch Eigentümer, Mieter,
-    Nahestehende oder Dienstnehmer zur Befriedigung ihres dringenden Wohnbedürfnisses. `none` vor 2014. -/
-def nichtverwendung (tag : Datum) (regelmaessigVerwendet : Wertung) (a : Ausnahme) : Option Wertung :=
-  if Datum.lt tag inkraftRis then none
-  else some (Wertung.und (Wertung.nicht regelmaessigVerwendet) (Wertung.nicht (ausnahmeWirkt tag a)))
+    Nahestehende oder Dienstnehmer zur Befriedigung ihres dringenden Wohnbedürfnisses; `zusicherung`: Tag der Zusicherung der
+    Förderung. `none` vor 2014 und vor der Zusicherung. -/
+def nichtverwendung (tag zusicherung : Datum) (regelmaessigVerwendet : Wertung) (a : Ausnahme) : Option Wertung :=
+  if Datum.lt tag inkraftRis || Datum.lt tag zusicherung then none
+  else some (Wertung.und (Wertung.nicht regelmaessigVerwendet) (Wertung.nicht (ausnahmeWirkt tag zusicherung a)))
 
-/-- **Satz (neue Ausnahmen):** Die nach lit c, d oder e überlassene, ungenutzte Wohnung ist vor 2025 ein Grund, ab 2025 keiner. -/
+/-- **Satz (neue Ausnahmen):** Die nach lit c, d oder e überlassene, ungenutzte Wohnung ist bei einer Zusicherung vor 2025 auch
+    2026 ein Grund, bei einer Zusicherung ab 2025 keiner. -/
 theorem ausnahme_neu_ab_2025 :
-    nichtverwendung ⟨2024, 12, 31⟩ .nein .stadtWien = some .ja ∧ nichtverwendung ⟨2025, 1, 1⟩ .nein .stadtWien = some .nein ∧
-    nichtverwendung ⟨2024, 12, 31⟩ .nein .gemeinnuetzig = some .ja ∧ nichtverwendung ⟨2025, 1, 1⟩ .nein .gemeinnuetzig = some .nein ∧
-    nichtverwendung ⟨2024, 12, 31⟩ .nein .baugruppe = some .ja ∧ nichtverwendung ⟨2025, 1, 1⟩ .nein .baugruppe = some .nein := by
+    nichtverwendung ⟨2026, 1, 1⟩ ⟨2024, 12, 31⟩ .nein .stadtWien = some .ja ∧
+    nichtverwendung ⟨2026, 1, 1⟩ ⟨2025, 1, 1⟩ .nein .stadtWien = some .nein ∧
+    nichtverwendung ⟨2026, 1, 1⟩ ⟨2024, 12, 31⟩ .nein .gemeinnuetzig = some .ja ∧
+    nichtverwendung ⟨2026, 1, 1⟩ ⟨2025, 1, 1⟩ .nein .gemeinnuetzig = some .nein ∧
+    nichtverwendung ⟨2026, 1, 1⟩ ⟨2024, 12, 31⟩ .nein .baugruppe = some .ja ∧
+    nichtverwendung ⟨2026, 1, 1⟩ ⟨2025, 1, 1⟩ .nein .baugruppe = some .nein := by
   decide
 
 /-- Wer selbst regelmäßig wohnt, gibt keinen Grund; die Abwesenheit entlastet nur, wenn sie vorübergehend ist und einen der genannten
-    Gründe hat. -/
-example : nichtverwendung ⟨2026, 1, 1⟩ .ja .keine = some .nein ∧
-    nichtverwendung ⟨2026, 1, 1⟩ .nein (.abwesend .ja .ja) = some .nein ∧
-    nichtverwendung ⟨2026, 1, 1⟩ .nein (.abwesend .nein .ja) = some .ja ∧
-    nichtverwendung ⟨2026, 1, 1⟩ .nein (.abwesend .ja .nein) = some .ja ∧
-    nichtverwendung ⟨2026, 1, 1⟩ .nein (.abwesend .offen .ja) = some .offen ∧
-    nichtverwendung ⟨2013, 12, 31⟩ .nein .keine = none := by decide
+    Gründe hat. Die Abwesenheit und der Verein entlasten auch bei alter Zusicherung. -/
+example : nichtverwendung ⟨2026, 1, 1⟩ ⟨2020, 1, 1⟩ .ja .keine = some .nein ∧
+    nichtverwendung ⟨2026, 1, 1⟩ ⟨2020, 1, 1⟩ .nein (.abwesend .ja .ja) = some .nein ∧
+    nichtverwendung ⟨2026, 1, 1⟩ ⟨2020, 1, 1⟩ .nein (.abwesend .nein .ja) = some .ja ∧
+    nichtverwendung ⟨2026, 1, 1⟩ ⟨2020, 1, 1⟩ .nein (.abwesend .ja .nein) = some .ja ∧
+    nichtverwendung ⟨2026, 1, 1⟩ ⟨2020, 1, 1⟩ .nein (.abwesend .offen .ja) = some .offen ∧
+    nichtverwendung ⟨2026, 1, 1⟩ ⟨2020, 1, 1⟩ .nein .behindertenverein = some .nein ∧
+    nichtverwendung ⟨2013, 12, 31⟩ ⟨2010, 1, 1⟩ .nein .keine = none ∧
+    nichtverwendung ⟨2026, 1, 1⟩ ⟨2026, 1, 2⟩ .nein .keine = none ∧
+    nichtverwendung ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ .nein .keine = some .ja := by decide
+
+/-- Ist der Beurteilungstag vor 2025, wirken die neuen Ausnahmen auch bei sonst neuem Recht nicht. -/
+example : nichtverwendung ⟨2024, 12, 31⟩ ⟨2024, 1, 1⟩ .nein .stadtWien = some .ja := by decide
 
 /-- § 13 Abs 2 Z 2: Geschäftsräume werden nicht regelmäßig zu geschäftlichen Zwecken verwendet. -/
 def geschaeftsraumUngenutzt (regelmaessigGeschaeftlich : Wertung) : Wertung := Wertung.nicht regelmaessigGeschaeftlich
@@ -326,7 +346,8 @@ inductive Anlass where
   deriving DecidableEq, Repr
 
 /-- § 13 Abs 5: Kann ohne Kündigung fällig gestellt werden? Bei Konkurs nur, wenn schutzwürdige Interessen nicht gefährdet
-    werden; bei Zwangsverwaltung oder -versteigerung ist bei Gefährdung offen, ob dieser Halbsatz auch dort gilt. -/
+    werden; bei Zwangsverwaltung oder -versteigerung ist bei Gefährdung offen, ob dieser Halbsatz auch dort gilt. Die Antwort
+    betrifft nur diese Vertragsbefugnis, nicht die Fälligkeit nach § 14 Abs 2 IO (siehe Kopf). -/
 def faelligstellbar (anlass : Anlass) (interessenGefaehrdet : Wertung) : Wertung :=
   match anlass with
   | .kein => .nein

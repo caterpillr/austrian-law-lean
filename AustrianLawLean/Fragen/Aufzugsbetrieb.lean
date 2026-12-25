@@ -18,62 +18,69 @@ open AustrianLawLean.Grundlagen.Wertung
 
 /-! ## Aufzüge: Betrieb, Sperre, Prüfung und Strafen -/
 
-/-- **Frage:** In Kärnten: Muss die Behörde eine außerordentliche Überprüfung eines Aufzugs anordnen, wenn sie aus Sicherheitsgründen
-    nötig ist?
-    **Antwort:** Nein, nach § 8 Abs 5 K-AG „kann“ sie das; sie darf es auf Kosten des Betreibers. -/
+/-- **Frage:** Sie betreiben in Kärnten einen Aufzug. Muss die Behörde eine zusätzliche Überprüfung anordnen, wenn sie aus
+    Sicherheitsgründen nötig ist?
+    **Antwort:** Nein, sie darf es, muss aber nicht. Ordnet sie die Überprüfung nach dem Kärntner Aufzugsgesetz an, geht das auf
+    Ihre Kosten. -/
 theorem ktn_ausserordentlich :
     KtnAG.Betrieb.ausserordentlich ⟨2027, 1, 1⟩ .ja = .darfAufKostenBetreiber := by decide
 
-/-- **Frage:** In Niederösterreich: Muss die Baubehörde eine außerordentliche Überprüfung anordnen, wenn sie aus Sicherheitsgründen
-    nötig ist?
-    **Antwort:** Ja, nach § 8 Abs 1 NÖ Aufzugsordnung 2016 „hat“ sie das anzuordnen, auf Kosten des Eigentümers. -/
+/-- **Frage:** Sie sind Eigentümer eines Aufzugs in Niederösterreich. Muss die Baubehörde eine zusätzliche Überprüfung anordnen,
+    wenn sie aus Sicherheitsgründen nötig ist?
+    **Antwort:** Ja, nach der NÖ Aufzugsordnung 2016 muss sie das. Die Kosten tragen Sie als Eigentümer. -/
 theorem noe_ausserordentlich :
     NOeAufzO.Betrieb.ausserordentlich ⟨2027, 1, 1⟩ .ja = .mussAufKostenEigentuemer := by decide
 
-/-- **Frage:** In Tirol: Zahlt der Betreiber die außerordentliche Überprüfung auch dann, wenn keine Mängel gefunden werden?
-    **Antwort:** Offen, § 10 Abs 5 legt dem Betreiber die Kosten auf, wenn Mängel festgestellt werden, und sagt zum anderen Fall nichts. -/
+/-- **Frage:** Sie betreiben in Tirol einen Aufzug, und die Behörde hat eine zusätzliche Überprüfung angeordnet. Zahlen Sie auch
+    dann, wenn dabei keine Mängel gefunden werden?
+    **Antwort:** Offen. Das Tiroler Aufzugs- und Hebeanlagengesetz verpflichtet Sie zur Zahlung, wenn Mängel festgestellt werden,
+    und sagt zum anderen Fall nichts. -/
 theorem tir_kosten_ohne_maengel : TirAufzHG.Betrieb.betreiberTraegtKosten ⟨2027, 1, 1⟩ false = .offen := by decide
 
-/-- **Frage:** In Niederösterreich: Ein Aufzug wurde wegen fehlender Betreuung gesperrt. Ist die Sperre schon aufzuheben, wenn nur
-    ein positiver Befund vorliegt?
-    **Antwort:** Nein, nach § 11 Abs 2 muss auch die ausreichende Vorsorge für die Betreuung nachgewiesen sein. -/
+/-- **Frage:** Ihr Aufzug in Niederösterreich wurde gesperrt, weil niemand für seine Betreuung zuständig war. Muss die Sperre
+    aufgehoben werden, sobald ein Prüfbefund in Ordnung ist?
+    **Antwort:** Nein. Nach der NÖ Aufzugsordnung 2016 müssen Sie außerdem nachweisen, dass die Betreuung jetzt ausreichend
+    gesichert ist. -/
 theorem noe_sperre_betreuung : NOeAufzO.Betrieb.sperreAufzuheben ⟨2027, 1, 1⟩ true true false = some false := by decide
 
-/-- **Frage:** In Kärnten: Darf ein Aufzug nach einer Untersagung wieder benützt werden, sobald der Aufzugsprüfer die Behebung der
-    Mängel bestätigt hat?
-    **Antwort:** Nein, erst wenn die Behörde die Untersagung aufgehoben hat (§ 10 Abs 2 letzter Satz K-AG). -/
+/-- **Frage:** Die Behörde in Kärnten hat Ihnen den Betrieb eines Aufzugs untersagt. Dürfen Sie ihn wieder benützen, sobald der
+    Aufzugsprüfer die Behebung der Mängel bestätigt hat?
+    **Antwort:** Nein. Nach dem Kärntner Aufzugsgesetz müssen Sie zuerst warten, bis die Behörde das Verbot aufgehoben hat. -/
 theorem ktn_nach_untersagung : KtnAG.Betrieb.wiederbetriebNachUntersagung ⟨2027, 1, 1⟩ true false = some false := by decide
 
-/-- **Frage:** In Tirol: Muss die Behörde den Betrieb eines Güteraufzugs untersagen, der ohne Wärter und ohne Betreuungsunternehmen
-    läuft?
-    **Antwort:** Ja, sie hat den Betrieb mit Bescheid zu untersagen (§ 12 Abs 3 lit e). -/
+/-- **Frage:** Ein Güteraufzug in Ihrem Haus in Tirol läuft ohne Wärter und ohne Betreuungsunternehmen; das Haus ist keine
+    gewerbliche Betriebsanlage, und es ist kein Hubtisch nur für Güter. Muss die Behörde den Betrieb verbieten?
+    **Antwort:** Ja, das Tiroler Aufzugs- und Hebeanlagengesetz verlangt das mit Bescheid. In gewerblichen Betriebsanlagen gilt
+    dieses Gesetz nicht. -/
 theorem tir_ohne_waerter : TirAufzHG.Betrieb.untersagungsgrund ⟨2027, 1, 1⟩ ⟨false, false, false, false, false, true⟩ = some true := by decide
 
-/-- **Frage:** In Niederösterreich: Reicht es, wenn der Wärter 40 Minuten nach dem Notruf beim Personenaufzug eintrifft?
-    **Antwort:** Nein, es dürfen höchstens 30 Minuten vergehen (§ 17 Abs 2 NÖ Aufzugstechnikverordnung 2017). -/
+/-- **Frage:** Sie sind in einem Personenaufzug in Niederösterreich eingeschlossen. Reicht es, wenn der Wärter 40 Minuten nach
+    Ihrem Notruf eintrifft?
+    **Antwort:** Nein. Die NÖ Aufzugstechnikverordnung 2017 erlaubt höchstens 30 Minuten. -/
 theorem noe_befreiung : NOeAufzO.Betrieb.befreiungRechtzeitig ⟨2027, 1, 1⟩ 40 .ja = .nein := by decide
 
-/-- **Frage:** In Niederösterreich: Ein nicht umgebauter Personenaufzug von 1970 ohne CE-Kennzeichnung wird erst im Jänner 2019
-    sicherheitstechnisch geprüft. Ist das noch rechtzeitig?
-    **Antwort:** Nein, die Frist lief am 31. Dezember 2018 ab (§ 13 Abs 2 NÖ Aufzugstechnikverordnung 2017). -/
+/-- **Frage:** Ihr alter Personenaufzug von 1970 in Niederösterreich hat kein CE-Zeichen und wurde nicht umgebaut. Reicht eine
+    Sicherheitsprüfung erst im Jänner 2019?
+    **Antwort:** Nein. Die Frist nach der NÖ Aufzugstechnikverordnung 2017 lief am 31. Dezember 2018 ab. -/
 theorem noe_baujahr_1970 :
     NOeAufzO.Sicherheitspruefung.pruefungRechtzeitig ⟨true, false, false, 1970, false⟩ ⟨2019, 1, 2⟩ = .nein := by decide +kernel
 
-/-- **Frage:** In Tirol: Muss ein Personenaufzug ohne CE-Kennzeichnung, der genau 0,15 m/s fährt, sicherheitstechnisch geprüft werden?
-    **Antwort:** Nein, erst bei mehr als 0,15 m/s. -/
+/-- **Frage:** Ihr Personenaufzug in Tirol hat kein CE-Zeichen und fährt genau 0,15 Meter je Sekunde. Müssen Sie ihn
+    sicherheitstechnisch prüfen lassen?
+    **Antwort:** Nein. Die Prüfpflicht beginnt erst, wenn er schneller fährt. -/
 theorem tir_geschwindigkeit :
     TirAufzHG.Sicherheitspruefung.pruefpflichtig ⟨2027, 1, 1⟩ ⟨true, 15, false, false, false, 1990, false⟩ = .nein := by decide
 
-/-- **Frage:** In Kärnten: War die Prüfung eines alten Aufzugs, der weder nach der Aufzüge-Sicherheitsverordnung in Verkehr gebracht
-    wurde noch ein CE-Kennzeichen trägt, am 1. Mai 2013 noch rechtzeitig?
-    **Antwort:** Nein, die Frist endete am 30. April 2013 (§ 3 Kärntner Aufzugsverordnung). -/
+/-- **Frage:** Sie betreiben in Kärnten einen alten Aufzug ohne CE-Zeichen, der nicht nach der
+    Aufzüge-Sicherheitsverordnung in Verkehr gebracht wurde. War die Prüfung am 1. Mai 2013 noch rechtzeitig?
+    **Antwort:** Nein. Die Frist nach der Kärntner Aufzugsverordnung endete am 30. April 2013. -/
 theorem ktn_pruefung_2013 :
     KtnAG.Sicherheitspruefung.pruefungRechtzeitig ⟨true, false, false⟩ ⟨2013, 5, 1⟩ = .nein := by decide +kernel
 
-/-- **Frage:** In Niederösterreich: Ist eine gerichtlich strafbare Tat zusätzlich mit der Verwaltungsstrafe nach der Aufzugsordnung
-    bedroht?
-    **Antwort:** Nein, § 16 Abs 1 gilt nur, „sofern die Tat nicht den Tatbestand einer in die Zuständigkeit der Gerichte fallenden
-    Handlung bildet“. -/
-theorem noe_gerichtlich : NOeAufzO.Betrieb.strafrahmen ⟨2027, 1, 1⟩ .trotzGebrechenBetrieben true = none := by decide
+/-- **Frage:** Jemand betreibt in Niederösterreich einen Aufzug trotz Gefahr weiter, und die Tat gehört vor ein Strafgericht.
+    Kommt dafür zusätzlich eine Verwaltungsstrafe nach der NÖ Aufzugsordnung 2016 in Betracht?
+    **Antwort:** Nein. Diese Verwaltungsstrafe gibt es nur, wenn die Tat nicht vor ein Strafgericht gehört. -/
+theorem noe_gerichtlich : NOeAufzO.Betrieb.strafrahmen ⟨2027, 1, 1⟩ .trotzGebrechenBetrieben true = none ∧
+    (NOeAufzO.Betrieb.strafrahmen ⟨2027, 1, 1⟩ .trotzGebrechenBetrieben false).isSome = true := by decide
 
 end AustrianLawLean.Fragen.Aufzugsbetrieb

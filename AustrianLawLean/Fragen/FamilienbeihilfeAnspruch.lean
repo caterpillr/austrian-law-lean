@@ -17,82 +17,82 @@ open AustrianLawLean.FLAG
 
 /-! ## Wer bekommt die Familienbeihilfe, und wie viel Zuschlag? -/
 
-/-- **Frage:** Die Eltern leben mit dem Kind zusammen und streiten, wer die Familienbeihilfe bekommt; niemand hat
-    nachgewiesen, wer überwiegend den Haushalt führt. Bekommt sie die Mutter?
+/-- **Frage:** Sie sind die Mutter, leben mit dem Vater und Ihrem Kind zusammen, und niemand hat nachgewiesen, wer überwiegend
+    den Haushalt führt. Bekommen Sie die Familienbeihilfe?
 
-    **Antwort:** Ja. Bis zum Nachweis des Gegenteils wird vermutet, dass die Mutter den Haushalt führt, und ihr Anspruch geht
-    vor (§ 2a Abs 1 FLAG), solange sie nicht verzichtet hat. -/
+    **Antwort:** Ja. Bis zum Gegenbeweis nimmt das Gesetz an, dass die Mutter den Haushalt führt, und dann geht Ihr Anspruch vor.
+    Das gilt, solange Sie nicht verzichtet haben. -/
 example : Anspruchsberechtigte.vorrang ⟨2026, 12, 25⟩ ⟨true, none, false⟩ = some .mutter := by decide
 
-/-- **Frage:** Kann ich auf die Familienbeihilfe für einen Monat verzichten, für den ich sie schon bekommen habe?
+/-- **Frage:** Können Sie auf Familienbeihilfe verzichten, die Sie für einen vergangenen Monat schon bekommen haben?
 
-    **Antwort:** Nein. Rückwirkend geht ein Verzicht nur für Zeiträume, für die noch nichts bezogen wurde (§ 2a Abs 2 FLAG). -/
+    **Antwort:** Nein. Rückwirkend geht ein Verzicht nur für Zeiträume, für die Sie noch nichts bekommen haben. -/
 example : Anspruchsberechtigte.verzichtZulaessig true = false := by decide
 
-/-- **Frage:** Eine österreichische Staatsbürgerin hat für ihr Kind Anspruch auf 150 € ausländische Beihilfe; die inländische
-    wäre 200,40 €. Bekommt sie die Differenz?
+/-- **Frage:** Sie sind österreichische Staatsbürgerin und haben für Ihr Kind Anspruch auf 150 € Kinderbeihilfe aus einem Staat
+    außerhalb der EU, des EWR und der Schweiz; in Österreich wären es 200,40 €. Bekommen Sie den Unterschied?
 
-    **Antwort:** Ja, 50,40 € (§ 4 Abs 2 und 3 FLAG), sofern kein EU-Recht vorgeht. Ausbezahlt wird über Antrag nach Ablauf des
-    Kalenderjahres oder nach Ende des ausländischen Anspruchs (§ 4 Abs 4). -/
-example : Ausland.ausgleichszahlungCent ⟨2026, 12, 25⟩ .oesterreich true 20040 (some 15000) = some 5040 := by decide
+    **Antwort:** Ja, 50,40 €. Sie beantragen das nach Ablauf des Jahres oder wenn der Anspruch im Ausland endet. -/
+example : Ausland.ausgleichszahlungCent ⟨2026, 12, 25⟩ .oesterreich true 20040 (some (.drittstaat, 15000)) = some 5040 := by
+  decide
 
-/-- **Frage:** Gibt es Familienbeihilfe für ein Kind, das sich ständig in einem Staat außerhalb der EU und des EWR (nicht der
-    Schweiz) aufhält?
+/-- **Frage:** Ihr Kind lebt ständig in einem Staat außerhalb der EU, des EWR und der Schweiz. Bekommen Sie in Österreich
+    Familienbeihilfe?
 
-    **Antwort:** Nein (§ 5 Abs 3 FLAG). Anderes kann für Kinder von Personen gelten, die im Auftrag einer Gebietskörperschaft
-    im Ausland Dienst tun (§ 53 Abs 5), und nach zwischenstaatlichen Abkommen. -/
-example : Ausland.kindAusgeschlossen false .drittstaat false false = some true := by decide
+    **Antwort:** Nein, weil das Kind ständig im Ausland lebt. Anderes kann für Familien gelten, deren Elternteil im Auftrag von
+    Bund, Land oder Gemeinde im Ausland arbeitet, oder nach Abkommen mit diesem Staat. -/
+example : Ausland.kindAusgeschlossen false .drittstaat none false = some true := by decide
 
-/-- **Frage:** Drei Kinder mit Familienbeihilfe leben in Österreich, das Familieneinkommen des Vorjahres war 55 001 €. Gibt es
-    für 2026 den Mehrkindzuschlag?
+/-- **Frage:** Sie bekommen Familienbeihilfe für drei Kinder in Österreich, und das zu versteuernde Einkommen (steht im
+    Steuerbescheid) von Ihnen und Ihrem Partner, der mehr als sechs Monate mit Ihnen lebte, war 2025 zusammen 55 001 €. Gibt es
+    2026 den Mehrkindzuschlag?
 
-    **Antwort:** Nein. Die Grenze von 55 000 € ist überschritten (§ 9a Abs 1 FLAG). -/
+    **Antwort:** Nein, die Grenze von 55 000 € ist überschritten. Bis genau 55 000 € wären es 24,40 € im Monat für das dritte
+    Kind, wenn Sie den Zuschlag beantragen. -/
 example : Mehrkindzuschlag.monatsbetragCent ⟨2026, 1, 1⟩ 5500100
-    [Mehrkindzuschlag.inlandsKind, Mehrkindzuschlag.inlandsKind, Mehrkindzuschlag.inlandsKind] = some 0 := by decide
-
-/-- **Frage:** Und bei genau 55 000 €?
-
-    **Antwort:** Ja, für das dritte Kind 24,40 € im Monat, wenn für alle drei Kinder Familienbeihilfe gewährt wird, sie ständig
-    in Österreich oder im EWR leben und der Zuschlag beantragt wird (§§ 9, 9a, 9b FLAG). -/
-example : Mehrkindzuschlag.monatsbetragCent ⟨2026, 1, 1⟩ 5500000
+    [Mehrkindzuschlag.inlandsKind, Mehrkindzuschlag.inlandsKind, Mehrkindzuschlag.inlandsKind] = some 0 ∧
+    Mehrkindzuschlag.monatsbetragCent ⟨2026, 1, 1⟩ 5500000
     [Mehrkindzuschlag.inlandsKind, Mehrkindzuschlag.inlandsKind, Mehrkindzuschlag.inlandsKind] = some 2440 := by decide
 
 /-! ## Waisen, Rückforderung und Schulweg -/
 
-/-- **Frage:** Hat eine minderjährige Vollwaise, die in Österreich lebt, selbst Anspruch auf Familienbeihilfe?
+/-- **Frage:** Sie sind unter 18, haben beide Eltern verloren und leben in Österreich. Bekommen Sie selbst Familienbeihilfe?
 
-    **Antwort:** Ja (§ 6 Abs 1 FLAG), wenn sie auch ihren Lebensmittelpunkt in Österreich hat, keine Grundversorgung und keine
-    gleichartige ausländische Beihilfe bezieht, ihr kein Ehegatte oder früherer Ehegatte Unterhalt leisten muss, keiner anderen
-    Person Familienbeihilfe für sie zu gewähren ist, die Voraussetzungen für Fremde erfüllt sind und nicht die öffentliche Hand
-    den ganzen Unterhalt trägt. -/
-example : Waisen.anspruch ⟨2026, 12, 25⟩ Waisen.musterVollwaise = some true := by decide
+    **Antwort:** Ja, in der Regel bekommen Sie sie dann selbst. Ihr Lebensmittelpunkt muss in Österreich sein, niemand anderer
+    darf die Beihilfe für Sie bekommen, und ein Ehepartner darf Ihnen keinen Unterhalt schulden. Grundversorgung, eine
+    vergleichbare Beihilfe aus einem anderen Staat oder ein fehlendes Aufenthaltsrecht können im Weg stehen. Ob es auch gilt, wenn die öffentliche Hand Ihren ganzen
+    Unterhalt trägt, ist offen. -/
+example : Waisen.anspruch ⟨2026, 12, 25⟩ Waisen.musterVollwaise = some true ∧
+    Waisen.anspruch ⟨2026, 12, 25⟩ { Waisen.musterVollwaise with unterhaltGanzOeffentlich := true } = none := by decide
 
-/-- **Frage:** Die Eltern eines minderjährigen Kindes leben, zahlen aber nicht den überwiegenden Unterhalt. Die öffentliche Hand
-    trägt den ganzen Unterhalt. Hat das Kind selbst Anspruch auf Familienbeihilfe?
+/-- **Frage:** Sie sind minderjährig, Ihre Eltern leben, sorgen aber nicht überwiegend für Sie, und die öffentliche Hand zahlt
+    Ihren ganzen Lebensunterhalt. Bekommen Sie selbst Familienbeihilfe?
 
-    **Antwort:** Nein (§ 6 Abs 5 FLAG, VwGH Ro 2020/16/0048). Trägt das Kind selbst etwas zu seinem Unterhalt bei, ist er nicht
-    zur Gänze gedeckt. -/
+    **Antwort:** Nein, dann leider nicht, weil Ihr Unterhalt schon ganz gedeckt ist. Zahlen Sie selbst etwas dazu, etwa aus
+    eigenem Einkommen, ist er nicht mehr ganz gedeckt, und Sie können den Anspruch haben. -/
 example : Waisen.anspruch ⟨2026, 12, 25⟩
-    ⟨.lebtBekannt, .lebtBekannt, false, true, true, true, false, false, false, false, false, true, false⟩ = some false := by decide
+    ⟨.lebtBekannt, .lebtBekannt, false, true, true, true, false, false, false, false, none, true, false⟩ = some false ∧
+    Waisen.anspruch ⟨2026, 12, 25⟩
+    ⟨.lebtBekannt, .lebtBekannt, false, false, true, true, false, false, false, false, none, true, false⟩ = some true := by decide
 
-/-- **Frage:** Muss man zu Unrecht bezogene Familienbeihilfe auch ohne eigenes Verschulden zurückzahlen?
+/-- **Frage:** Sie haben Familienbeihilfe bekommen, die Ihnen nicht zustand, und Sie können nichts dafür. Müssen Sie sie
+    zurückzahlen?
 
-    **Antwort:** Ja, soweit der Anspruch des Finanzamts nicht verjährt ist (§ 26 Abs 1 FLAG, VwGH Ra 2022/16/0017). Die
-    Oberbehörde kann anweisen, bei Unbilligkeit davon abzusehen. -/
+    **Antwort:** Ja, solange das Finanzamt das Geld noch fordern darf, also nicht verjährt ist. Wäre die Rückzahlung im
+    Einzelfall unbillig, kann die übergeordnete Behörde anweisen, davon abzusehen. -/
 example : Rueckforderung.rueckzahlungCent ⟨2026, 1, 1⟩ 240480 0 = some 240480 ∧ Rueckforderung.absehen .ja = .offen := by decide
 
-/-- **Frage:** Gibt es Schulfahrtbeihilfe für einen 1,9 km langen Schulweg, wenn das Kind nicht behindert ist und keinen
-    Zweitwohnsitz am Schulort hat?
+/-- **Frage:** Ihr Kind ist nicht behindert, hat keine Unterkunft am Schulort und geht 1,9 km zur Schule. Bekommen Sie
+    Schulfahrtbeihilfe?
 
-    **Antwort:** Nein. Der Weg muss mindestens 2 km lang sein (§ 30a Abs 1 FLAG). -/
+    **Antwort:** Nein. Der Schulweg muss mindestens 2 km lang sein. -/
 example : Schulfahrtbeihilfe.anspruch { Schulfahrtbeihilfe.musterLage with wegMeter := 1900 } = false := by decide
 
-/-- **Frage:** Bekommt man im Schuljahr 2026/27 für 12 km Schulweg an fünf Tagen je Woche 45 € im Monat?
+/-- **Frage:** Sie bekommen Familienbeihilfe, und Ihr Kind fährt im Schuljahr 2026/27 an fünf Tagen je Woche 12 km zur Schule.
+    Bekommen Sie 45 € Schulfahrtbeihilfe im Monat?
 
-    **Antwort:** Ja, wenn für das Kind Familienbeihilfe gewährt wird, die Schule erfasst ist, auf der Strecke weder Freifahrt
-    noch unentgeltliche Beförderung noch ein Fahrausweis zum Pauschalpreis möglich ist, ein Aufwand entsteht und keine höheren
-    Fahrtkosten nachgewiesen werden (§§ 30a, 30b, 30c Abs 2 und 3, 30d Abs 4 FLAG). Ausbezahlt wird einmal je Schuljahr nach
-    Ablauf des Unterrichtsjahres (§ 30e Abs 4). -/
+    **Antwort:** Ja, wenn auf der Strecke weder Freifahrt noch ein günstiger Fahrausweis zum Pauschalpreis möglich ist. Die
+    Schule muss erfasst sein, und Ihnen muss ein Aufwand entstehen. Ausgezahlt wird einmal nach dem Unterrichtsjahr. -/
 example : Schulfahrtbeihilfe.monatlichCent ⟨2026, 12, 25⟩ Schulfahrtbeihilfe.musterLage 5 = some 4500 := by decide
 
 end AustrianLawLean.Fragen.FamilienbeihilfeAnspruch

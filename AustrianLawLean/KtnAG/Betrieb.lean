@@ -42,7 +42,8 @@ Zitate (wörtlich):
 5. **Sperre und Untersagung.** § 10 Abs 3 erlaubt nur das Absehen von der „sofortigen Verhängung einer Sperre“; dass die
    Untersagung des Betriebs nach Abs 2 davon unberührt bleibt, ist Lesart (Wortlaut „zu untersagen“).
 
-6. **Anwendungsbereich** ist vorausgesetzt: überwachungsbedürftige Hebeanlage nach § 1, keine Ausnahme des § 1 Abs 5. Für
+6. **Anwendungsbereich** ist vorausgesetzt: überwachungsbedürftige Hebeanlage nach § 1, keine Ausnahme des § 1 Abs 5 (unter anderem keine
+   Anlage in einer gewerblichen Betriebsanlage, § 1 Abs 5 lit a). Für
    Treppenschrägaufzüge in nicht allgemein zugänglichen Bereichen gelten die §§ 8, 9 Abs 2, 11b und 12 nach § 1 Abs 4 nicht.
    Befreiung und Kommunikation (§ 11b) betreffen nur Aufzüge und Hebeeinrichtungen für Personen.
 
@@ -67,7 +68,9 @@ gefunden. VwGH (Suchworte ‚Aufzug UND Sperre‘): kein Treffer.
 ## Befunde
 
 * Die außerordentliche Überprüfung ist in Kärnten ein ‚kann‘ (`ausserordentlich`), die Kosten trägt der Betreiber.
-* Für eine Geldstrafe ist keine Ersatzfreiheitsstrafe festzusetzen (§ 16 Abs 4): `keine_ersatzfreiheitsstrafe`.
+* Ohne Mangel gibt es keinen Untersagungsgrund (`kein_grund_ohne_mangel`), und nach einer Untersagung genügt die Bestätigung
+  des Prüfers nicht (`wiederinbetriebnahme_braucht_aufhebung`). Für eine Geldstrafe ist keine Ersatzfreiheitsstrafe festzusetzen
+  (§ 16 Abs 4).
 
 ## Nicht modelliert
 
@@ -78,7 +81,7 @@ gefunden. VwGH (Suchworte ‚Aufzug UND Sperre‘): kein Treffer.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 8 bis 12, 16, 18 Kärntner Aufzugsgesetz (Mängelfrist, Sperre, Befreiung, Strafen) | `untersagungsgrund`, `keine_ersatzfreiheitsstrafe`, `wiederinbetriebnahme_braucht_aufhebung`
+-- Modultabelle: §§ 8 bis 12, 16, 18 Kärntner Aufzugsgesetz (Mängelfrist, Sperre, Befreiung, Strafen) | `untersagungsgrund`, `kein_grund_ohne_mangel`, `wiederinbetriebnahme_braucht_aufhebung`
 
 namespace AustrianLawLean.KtnAG.Betrieb
 
@@ -297,8 +300,8 @@ def hoechststrafeEuro (tattag : Datum) (u : Uebertretung) : Option Nat :=
 def ersatzfreiheitsstrafeTage (tattag : Datum) (_u : Uebertretung) : Option Nat :=
   if tattag.lt fassungAb then none else some 0
 
-/-- § 16 Abs 4: für keine Übertretung wird eine Ersatzfreiheitsstrafe festgesetzt. -/
-theorem keine_ersatzfreiheitsstrafe (t : Datum) (u : Uebertretung) (n : Nat)
+/-- § 16 Abs 4: für keine Übertretung wird eine Ersatzfreiheitsstrafe festgesetzt (ausgewiesen: entfaltet die Definition). -/
+theorem kag_keine_ersatzfreiheitsstrafe (t : Datum) (u : Uebertretung) (n : Nat)
     (h : ersatzfreiheitsstrafeTage t u = some n) : n = 0 := by
   unfold ersatzfreiheitsstrafeTage at h
   split at h
@@ -309,7 +312,7 @@ example : hoechststrafeEuro ⟨2027, 1, 1⟩ .abs1 = some 15000 := by decide
 example : hoechststrafeEuro ⟨2027, 1, 1⟩ .abs2 = some 7500 := by decide
 example : hoechststrafeEuro ⟨2013, 12, 31⟩ .abs1 = none := by decide
 example : ∀ n, ersatzfreiheitsstrafeTage ⟨2027, 1, 1⟩ .abs1 = some n → n = 0 :=
-  keine_ersatzfreiheitsstrafe ⟨2027, 1, 1⟩ .abs1
+  kag_keine_ersatzfreiheitsstrafe ⟨2027, 1, 1⟩ .abs1
 example : ersatzfreiheitsstrafeTage ⟨2027, 1, 1⟩ .abs2 = some 0 := by decide
 
 /-- § 16 Abs 3: der Versuch ist strafbar. -/

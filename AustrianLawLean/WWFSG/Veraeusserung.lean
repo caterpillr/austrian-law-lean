@@ -36,7 +36,7 @@ Treffer, beim VfGH ein Rechtssatz (JFR_10058793_94B01424_01, ECLI:AT:VFGH:1994:B
 
 ## Befunde
 
-* **Die Prozentsätze sind hinreichend, nicht notwendig** (`nie_nein`): Das Gesetz sagt, was jedenfalls angemessen ist; ein
+* **Die Prozentsätze sind hinreichend, nicht notwendig** (`wwfsg_nie_nein`): Das Gesetz sagt, was jedenfalls angemessen ist; ein
   niedrigeres Entgelt ist damit nicht schon unangemessen. Das Modell antwortet daher nie „nein“.
 * **Wofür die 75 vH nach 25 Jahren gelten, lässt die Stellung des Satzes offen** (`spaet_mietwohnung_1968_offen`): Er steht
   nach Z 2 lit c und kann nur lit c, alle drei Buchstaben der Z 2 oder den ganzen Abs 2 (auch Z 1) meinen. Wo die Lesarten
@@ -54,7 +54,7 @@ dem WFG 1954 betrifft, ist offen; das Modell verlangt für 1954 den Zinssatz von
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 70 WWFSG (Veräußerung von Förderungsdarlehen) | `nie_nein`, `spaet_mietwohnung_1968_offen`
+-- Modultabelle: § 70 WWFSG (Veräußerung von Förderungsdarlehen) | `wwfsg_nie_nein`, `spaet_mietwohnung_1968_offen`
 
 namespace AustrianLawLean.WWFSG.Veraeusserung
 
@@ -152,7 +152,7 @@ theorem urteil_nie_nein (e r : Nat) (s : Option Nat) : urteil e r s ≠ .nein :=
   | some s => simp only [urteil]; split <;> simp
 
 /-- **Satz (nie „nein“):** Die Liste nennt nur, was jedenfalls angemessen ist. -/
-theorem nie_nein (v b : Datum) (o : Objekt) (a : Darlehensart) (z e r : Nat) :
+theorem wwfsg_nie_nein (v b : Datum) (o : Objekt) (a : Darlehensart) (z e r : Nat) :
     jedenfallsAngemessen v b o a z e r ≠ some .nein := by
   unfold jedenfallsAngemessen
   split
@@ -168,6 +168,6 @@ theorem nie_nein (v b : Datum) (o : Objekt) (a : Darlehensart) (z e r : Nat) :
     · exact h3 _ _ _ (h1 _) ho
 
 example : jedenfallsAngemessen ⟨2026, 1, 1⟩ ⟨2010, 1, 1⟩ .miete .wfg1954 10 0 10000000 ≠ some .nein :=
-  nie_nein _ _ _ _ _ _ _
+  wwfsg_nie_nein _ _ _ _ _ _ _
 
 end AustrianLawLean.WWFSG.Veraeusserung

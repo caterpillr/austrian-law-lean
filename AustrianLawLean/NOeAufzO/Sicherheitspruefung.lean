@@ -28,6 +28,9 @@ Zitate (wörtlich):
 3. **Baujahr ab 2000** ohne CE-Kennzeichnung steht nicht in der Tabelle (`none`, nicht „keine Frist“).
 4. Vor dem 1. März 2017 gibt das Modell kein Urteil.
 
+**Anwendungsbereich** ist vorausgesetzt: überwachungsbedürftige Hebeanlage nach §§ 1 und 2 NÖ Aufzugsordnung 2016. Eine
+Ausnahme für gewerbliche Betriebsanlagen nennt § 1 nicht (Vorrang von Bundesrecht nicht geprüft).
+
 ## Geltungsbeginn
 
 § 9 NÖ AO 2016 und § 13 ATV 2017 gelten seit dem 1. März 2017. Frühere Verpflichtungen nach der NÖ Aufzugsordnung 1995 sind

@@ -47,9 +47,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 §§ 30c Abs 1 bis 3 und 30d Abs 3 in der Fassung BGBl. I Nr. 25/2025 gelten ab dem Schuljahr 2026/27 (§ 55 Abs 69 Z 3). Die
-Funktion `monatlichCent` gibt für Monate vor dem 1. September 2026 `none` (die übrigen Funktionen haben keinen Stichtag und
-rechnen die geltende Fassung); § 30c Abs 4 und § 30d Abs 2 sind im selben
-Schuljahr gerechnet, ihre früheren Fassungen nicht gelesen.
+Funktionen `monatlichCent`, `pauschbetragCent`, `zweitunterkunftCent`, `verbundHoechstensCent` und `verbundAnteilCent` geben
+für Stichtage vor dem 1. September 2026 `none` (frühere Fassungen der §§ 30c und 30d nicht gelesen; § 30c Abs 4 und § 30d
+Abs 2 wurden von § 55 Abs 69 Z 3 nicht als geändert genannt, sind aber aus demselben Grund erst ab diesem Tag gerechnet).
+`anspruch`, `monateHoechstens` und `antragsfristEnde` haben keinen Stichtag.
 
 ## Rechtsprechung
 
@@ -143,24 +144,25 @@ def anspruch (l : Lage) : Bool :=
    else decide (2000 ≤ restMeter l))
 
 /-- § 30c Abs 1 und 2: Monatlicher Pauschbetrag in Cent nach Schultagen in der Woche und Weglänge.
-    `none`: kein Schultag.
+    `none`: vor dem Schuljahr 2026/27 oder kein Schultag.
 
     @key 10008220/p30c/abs1
     @key 10008220/p30c/abs2 -/
-def pauschbetragCent (meter tageProWoche : Nat) : Option Nat :=
-  if tageProWoche = 0 then none
+def pauschbetragCent (stichtag : Datum) (meter tageProWoche : Nat) : Option Nat :=
+  if Datum.lt stichtag abFassung || tageProWoche = 0 then none
   else
     let kurz := decide (meter ≤ 10000)
     if tageProWoche ≤ 2 then some (if kurz then 1200 else 1800)
     else if tageProWoche ≤ 4 then some (if kurz then 2400 else 3600)
     else some (if kurz then 3000 else 4500)
 
-/-- § 30c Abs 4: Zweitunterkunft, nach der Entfernung in Metern.
+/-- § 30c Abs 4: Zweitunterkunft, nach der Entfernung in Metern; `none` vor dem Schuljahr 2026/27.
 
     @key 10008220/p30c/abs4 -/
-def zweitunterkunftCent (meter : Nat) : Nat :=
-  if meter ≤ 50000 then 1900 else if meter ≤ 100000 then 3200 else if meter ≤ 300000 then 4200
-  else if meter ≤ 600000 then 5000 else 5800
+def zweitunterkunftCent (stichtag : Datum) (meter : Nat) : Option Nat :=
+  if Datum.lt stichtag abFassung then none
+  else some (if meter ≤ 50000 then 1900 else if meter ≤ 100000 then 3200 else if meter ≤ 300000 then 4200
+    else if meter ≤ 600000 then 5000 else 5800)
 
 /-- Die monatliche Schulfahrtbeihilfe für den Schulweg in Cent: nichts ohne Anspruch, sonst nach der Restlänge.
     `none`: vor dem Schuljahr 2026/27, ohne Schultag, ohne Anspruch für den Schulweg bei einem Zweitwohnsitz am Schulort oder wenn eine Beförderung zum Pauschalpreis möglich ist (dann gilt § 30d
@@ -170,7 +172,7 @@ def zweitunterkunftCent (meter : Nat) : Nat :=
 def monatlichCent (stichtag : Datum) (l : Lage) (tageProWoche : Nat) : Option Nat :=
   if Datum.lt stichtag abFassung then none
   else if anspruch l then
-    (if l.pauschalpreisMoeglich then none else pauschbetragCent (restMeter l) tageProWoche)
+    (if l.pauschalpreisMoeglich then none else pauschbetragCent stichtag (restMeter l) tageProWoche)
   else if l.zweitunterkunftAmSchulort then none
   else some 0
 
@@ -179,17 +181,20 @@ def monatlichCent (stichtag : Datum) (l : Lage) (tageProWoche : Nat) : Option Na
     @key 10008220/p30d/abs2/satz1 -/
 def monateHoechstens (praktikum : Bool) : Nat := if praktikum then 11 else 10
 
-/-- § 30d Abs 3: Obergrenze für das ganze Schuljahr bei einem Verbund-Schülerfahrausweis (Cent).
+/-- § 30d Abs 3: Obergrenze für das ganze Schuljahr bei einem Verbund-Schülerfahrausweis (Cent); `none` vor dem Schuljahr
+    2026/27.
 
     @key 10008220/p30d/abs3/satz1 -/
-def verbundHoechstensCent (passCent : Nat) : Nat := passCent - 2960
+def verbundHoechstensCent (stichtag : Datum) (passCent : Nat) : Option Nat :=
+  if Datum.lt stichtag abFassung then none else some (passCent - 2960)
 
 /-- § 30d Abs 3 Satz 2: Bei Teilanspruch je Anspruchsmonat ein Zwölftel. Die Rundung regelt das Gesetz nicht: `none` bei Rest.
 
     @key 10008220/p30d/abs3/satz2 -/
-def verbundAnteilCent (passCent monate : Nat) : Option Nat :=
-  if (verbundHoechstensCent passCent * monate) % 12 ≠ 0 then none
-  else some (verbundHoechstensCent passCent * monate / 12)
+def verbundAnteilCent (stichtag : Datum) (passCent monate : Nat) : Option Nat :=
+  match verbundHoechstensCent stichtag passCent with
+  | none => none
+  | some h => if (h * monate) % 12 ≠ 0 then none else some (h * monate / 12)
 
 /-- § 30e Abs 1 Satz 2: Letzter Tag des Antrags, mit Verschiebung nach § 108 Abs 3 BAO (**Lesart**).
     `schuljahrEndetIn` ist das Kalenderjahr, in dem das Schuljahr endet.
@@ -200,13 +205,13 @@ def antragsfristEnde (k : Kalender) (schuljahrEndetIn : Nat) : Tag :=
 
 /-- Genau 10 km ist noch die niedrige Stufe. -/
 theorem zehn_km_grenze :
-    pauschbetragCent 10000 5 = some 3000 ∧ pauschbetragCent 10001 5 = some 4500 := by decide
+    pauschbetragCent ⟨2026, 9, 1⟩ 10000 5 = some 3000 ∧ pauschbetragCent ⟨2026, 9, 1⟩ 10001 5 = some 4500 := by decide
 
 /-- Die Stufen der Zweitunterkunft schließen ihre Obergrenze ein. -/
 theorem zweitunterkunft_grenzen :
-    zweitunterkunftCent 50000 = 1900 ∧ zweitunterkunftCent 50001 = 3200 ∧ zweitunterkunftCent 100000 = 3200 ∧
-    zweitunterkunftCent 100001 = 4200 ∧ zweitunterkunftCent 300000 = 4200 ∧ zweitunterkunftCent 300001 = 5000 ∧
-    zweitunterkunftCent 600000 = 5000 ∧ zweitunterkunftCent 600001 = 5800 := by decide
+    let z := zweitunterkunftCent ⟨2026, 9, 1⟩
+    z 50000 = some 1900 ∧ z 50001 = some 3200 ∧ z 100000 = some 3200 ∧ z 100001 = some 4200 ∧ z 300000 = some 4200 ∧
+    z 300001 = some 5000 ∧ z 600000 = some 5000 ∧ z 600001 = some 5800 := by decide
 
 /-- Nach Abzug einer freien Strecke unter 2 km Rest gibt es nichts, auch für behinderte Schüler. -/
 theorem rest_unter_zwei_km_nichts (l : Lage) (hf : l.freiMeter ≠ 0) (h : restMeter l < 2000) : anspruch l = false := by
@@ -231,15 +236,18 @@ example : anspruch { musterLage with nurFallweise := true } = false := by decide
 example : monatlichCent ⟨2026, 12, 25⟩ { musterLage with freiMeter := 5000 } 3 = some 2400 := by decide
 example : anspruch ⟨true, false, true, false, true, true, 3000, 1001, true, false, false⟩ = false :=
   rest_unter_zwei_km_nichts _ (by decide) (by decide)
-example : pauschbetragCent 5000 0 = none ∧ pauschbetragCent 5000 2 = some 1200 ∧ pauschbetragCent 5000 3 = some 2400 ∧
-    pauschbetragCent 5000 4 = some 2400 ∧ pauschbetragCent 20000 2 = some 1800 ∧ pauschbetragCent 20000 4 = some 3600 := by
-  decide
+example :
+    let p := pauschbetragCent ⟨2026, 12, 25⟩
+    p 5000 0 = none ∧ p 5000 2 = some 1200 ∧ p 5000 3 = some 2400 ∧ p 5000 4 = some 2400 ∧ p 20000 2 = some 1800 ∧
+    p 20000 4 = some 3600 ∧ pauschbetragCent ⟨2026, 8, 31⟩ 5000 5 = none := by decide
+example : zweitunterkunftCent ⟨2026, 8, 31⟩ 1 = none ∧ verbundHoechstensCent ⟨2026, 8, 31⟩ 9600 = none ∧
+    verbundAnteilCent ⟨2026, 8, 31⟩ 9960 3 = none := by decide
 example : anspruch { musterLage with aufwandEntstanden := false } = false := by decide
 example : monatlichCent ⟨2026, 12, 25⟩ { musterLage with pauschalpreisMoeglich := true } 5 = none := by decide
 example : monatlichCent ⟨2026, 12, 25⟩ { musterLage with wegMeter := 1900, zweitunterkunftAmSchulort := true } 5 = none := by decide
 example : monateHoechstens false = 10 ∧ monateHoechstens true = 11 := by decide
-example : verbundHoechstensCent 9600 = 6640 ∧ verbundHoechstensCent 1000 = 0 := by decide
-example : verbundAnteilCent 9960 3 = some 1750 ∧ verbundAnteilCent 9961 3 = none := by decide
+example : verbundHoechstensCent ⟨2026, 9, 1⟩ 9600 = some 6640 ∧ verbundHoechstensCent ⟨2026, 9, 1⟩ 1000 = some 0 := by decide
+example : verbundAnteilCent ⟨2026, 9, 1⟩ 9960 3 = some 1750 ∧ verbundAnteilCent ⟨2026, 9, 1⟩ 9961 3 = none := by decide
 /-- Der 30. Juni 2027 ist ein Mittwoch und bleibt das Ende. -/
 example : antragsfristEnde AVG.Fristen.kalender2026 2026 = tagNr 2027 6 30 := by decide +kernel
 

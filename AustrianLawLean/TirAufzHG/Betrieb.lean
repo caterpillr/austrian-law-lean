@@ -34,7 +34,8 @@ Zitate (wörtlich):
 3. **Gefahr im Verzug** ist eine Wertung.
 4. **Ersatzfreiheitsstrafe.** § 20 sagt darüber nichts; es gilt das VStG (nicht modelliert).
 
-5. **Anwendungsbereich** ist vorausgesetzt: Hebeanlage nach § 1 Abs 1, keine Ausnahme des § 1 Abs 2. Befreiung und
+5. **Anwendungsbereich** ist vorausgesetzt: Hebeanlage nach § 1 Abs 1, keine Ausnahme des § 1 Abs 2 (unter anderem keine
+   Anlage in einer gewerblichen Betriebsanlage, lit a, und kein Hubtisch nur für Güter, lit k). Befreiung und
    Kommunikation (§ 9) betreffen Aufzüge und Hebeeinrichtungen für Personen.
 
 **Gerichtliche Strafbarkeit.** `hoechststrafeEuro` und `versuchStrafbar` setzen voraus, dass die Tat nicht gerichtlich strafbar ist

@@ -25,6 +25,9 @@ Zitate (wörtlich):
 3. **Nachfristen.** Die Nachfrist von zwei Monaten (§ 5 Abs 2 und 3) läuft ab dem Tag, an dem sie gesetzt wird; ob ihr Ende an
    einem freien Tag weiterläuft, ist `offen`.
 
+**Anwendungsbereich** ist vorausgesetzt: überwachungsbedürftige Hebeanlage nach § 1 K-AG, keine Ausnahme des § 1 Abs 5 K-AG
+(unter anderem keine Anlage in einer gewerblichen Betriebsanlage, lit a).
+
 ## Geltungsbeginn
 
 Die K-AV trat mit 1. September 2012 in Kraft (§ 7 Abs 1) und ist seither unverändert. § 3 verlangt die Prüfung bis 30. April

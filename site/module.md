@@ -2315,7 +2315,7 @@
 | [`KStG/Vergleich.lean`](AustrianLawLean/KStG/Vergleich.lean) | GmbH oder Einzelunternehmen (KöSt, KESt, § 33 EStG) | `gesamtbelastung_hoechstens`, `kleiner_gewinn_einzel`, `grenze_unter`, `grenze_ueber` |
 | [`KSVFG/Anspruch.lean`](AustrianLawLean/KSVFG/Anspruch.lean) | §§ 17, 19, 23 Abs 7 und 30 K-SVFG | `mindest_genau_ksvfg`, `ober_genau`, `nebentaetigkeit_allein_volljahr`, `rueckwirkung_abs2_grenzen`, `verjaehrung_grenzen_ksvfg` |
 | [`KSVFG/Zuschuss.lean`](AustrianLawLean/KSVFG/Zuschuss.lean) | §§ 18, 22a Abs 6 und 23 K-SVFG mit Verordnung BGBl. II Nr. 446/2012 | `summe_verteilung`, `spaetere_nur_rest`, `rueckzahlung_obergrenze_le` |
-| [`KtnAG/Betrieb.lean`](AustrianLawLean/KtnAG/Betrieb.lean) | §§ 8 bis 12, 16, 18 Kärntner Aufzugsgesetz (Mängelfrist, Sperre, Befreiung, Strafen) | `untersagungsgrund`, `keine_ersatzfreiheitsstrafe`, `wiederinbetriebnahme_braucht_aufhebung` |
+| [`KtnAG/Betrieb.lean`](AustrianLawLean/KtnAG/Betrieb.lean) | §§ 8 bis 12, 16, 18 Kärntner Aufzugsgesetz (Mängelfrist, Sperre, Befreiung, Strafen) | `untersagungsgrund`, `kein_grund_ohne_mangel`, `wiederinbetriebnahme_braucht_aufhebung` |
 | [`KtnAG/Pruefung.lean`](AustrianLawLean/KtnAG/Pruefung.lean) | § 8 Abs 3 Kärntner Aufzugsgesetz (Intervalle, Toleranz, Stichtag) | `intervall`, `rechtzeitig` |
 | [`KtnAG/Sicherheitspruefung.lean`](AustrianLawLean/KtnAG/Sicherheitspruefung.lean) | §§ 3, 5 Kärntner Aufzugsverordnung (Frist 30. April 2013, Nachfristen) | `pruefungsfrist`, `behoerdeZuBefassen` |
 | [`KtnAGO/Gemeinderat.lean`](AustrianLawLean/KtnAGO/Gemeinderat.lean) | §§ 35 Abs 2, 37 Abs 1 und 2, 39 Abs 1 und 2 K-AGO (Kärnten) | `ktn_vorlauf_woche`, `ktn_zweite_sitzung_leichter`, `ktn_beschluss_gleichstand_abgelehnt` |
@@ -4111,7 +4111,7 @@
 | [`WWFSG/Eigenmittelersatz.lean`](AustrianLawLean/WWFSG/Eigenmittelersatz.lean) | §§ 17 bis 19 WWFSG (Eigenmittelersatzdarlehen) | `berechnungsgrundlage_fallend`, `faelligkeit_feststehend_schlaegt_offen`, `rueckzahlung_grenze` |
 | [`WWFSG/Finanzierungsbeitrag.lean`](AustrianLawLean/WWFSG/Finanzierungsbeitrag.lean) | § 69, § 17 Abs 5, § 18 Abs 4 WWFSG (Finanzierungsbeitrag, Rückzahlung) | `rueckzahlung_fallend`, `rueckzahlung_untergrenze`, `aufteilen_summe` |
 | [`WWFSG/Mietzins.lean`](AustrianLawLean/WWFSG/Mietzins.lean) | §§ 62 bis 66 WWFSG (Mietzins der geförderten Wohnung) | `hoechstmietzins_monoton_miete`, `hochhaus_nicht_wertgesichert`, `anteile_summe_le` |
-| [`WWFSG/Veraeusserung.lean`](AustrianLawLean/WWFSG/Veraeusserung.lean) | § 70 WWFSG (Veräußerung von Förderungsdarlehen) | `nie_nein`, `spaet_mietwohnung_1968_offen` |
+| [`WWFSG/Veraeusserung.lean`](AustrianLawLean/WWFSG/Veraeusserung.lean) | § 70 WWFSG (Veräußerung von Förderungsdarlehen) | `wwfsg_nie_nein`, `spaet_mietwohnung_1968_offen` |
 | [`ZaDiG/NichtAutorisiert.lean`](AustrianLawLean/ZaDiG/NichtAutorisiert.lean) | §§ 4, 55, 58, 63 bis 68 ZaDiG 2018, OGH RS0133685, RS0128543, RS0132540; Analogie RS0128542, RS0131357 | `ohne_ska_keine_haftung`, `leicht_hoechstens_50_euro`, `ohne_unterstuetzende_beweismittel_keine_schwere_haftung`, `erstattung_unabhaengig_von_verschulden` |
 | [`ZDG/Aufschub.lean`](AustrianLawLean/ZDG/Aufschub.lean) | §§ 7 Abs 3, 13, 13a, 14, 21 Abs 3 ZDG | `aufschub_hoechstens`, `ausserKraft_nach_nachweis`, `ausserordentlich_bis_50` |
 | [`ZDG/Dauer.lean`](AustrianLawLean/ZDG/Dauer.lean) | § 1 Abs 5, § 7 ZDG, VwGH Ra 2024/11/0124 | `praesenzdienst_nie_laenger`, `mindestens_vier_monate`, `ab_35_nur_nach_praesenzdienst` |

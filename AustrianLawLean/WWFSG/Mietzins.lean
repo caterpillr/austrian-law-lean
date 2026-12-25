@@ -68,10 +68,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Hochhauszuschlag), ab 21. März 2019 (`LWI40013186`: 4,97 und 0,74 Euro, Hochhauszuschlag), ab 1. März 2024
 (`LWI40016731`) und ab 1. Jänner 2025 (`LWI40017134`: Baugruppenzuschlag). Modelliert sind die Beträge 4,97 und 0,74 Euro.
 `hoechstmietzinsZulaessig` gibt `none`, wenn der Tag des begehrten Mietzinses oder der Tag der Zusicherung vor dem 21. März
-2019 liegt: Ob die neuen Beträge für ältere Zusicherungen gelten, steht in den Übergangsbestimmungen der Novellen
-(Landesgesetzblatt), die hier nicht gelesen sind; die konsolidierte Fassung (§ 79) enthält sie nicht. Aus demselben Grund gilt
-der Baugruppenzuschlag nur bei Tag und Zusicherung ab 1. Jänner 2025. § 63a gibt es erst seit 1. Jänner 2025, § 64 Abs 2 bis 6
-blieben in den gelesenen Fassungen seit 2015 gleich.
+2019 liegt: LGBl. für Wien Nr. 69/2018 Art. VII Abs 1 lässt für davor zugesicherte Förderungen die bisherigen Bestimmungen
+gelten (gelesen am 25. Dezember 2026); die alten Beträge (3,91 und 0,58 Euro) rechnet das Modell nicht. LGBl. für Wien
+Nr. 42/2024 hat den Baugruppensatz in § 63 Abs 1 und § 63a eingefügt; nach Art. II Abs 2 gelten für alle bei Inkrafttreten
+(1. Jänner 2025) bereits zugesicherten Förderungen die bisherigen Bestimmungen. Der Baugruppenzuschlag gilt deshalb nur, wenn
+Tag und Zusicherung ab dem 1. Jänner 2025 liegen, sonst nicht. § 64 Abs 2 bis 6 wurden in den gelesenen Fassungen seit dem
+1. Juni 2015 gleich gefunden; davor antworten die Funktionen dazu nicht. § 62 steht seit dem 1. Jänner 2014 im RIS; davor
+antworten `evbAltZulaessig` und `einheitswertBetragZulaessig` nicht.
 
 ## Rechtsprechung
 
@@ -94,19 +97,23 @@ Einkommen, Wohnbeihilfe und Widmung, nicht den Mietzins).
   des Abs 1 und Abs 2; der Euro des zweiten Satzes bleibt ein Euro, auch wenn der Index steigt.
 * **Die Verjährung des § 64 Abs 6 steht nur für die Sanierungsförderung im Gesetz:** Sie nennt Beträge entgegen den Absätzen 2
   und 5 des § 64; für Überschreitungen nach §§ 62, 63 rechnet dieses Modul keine Frist.
-* **Die Befristung mindert auch nach der Umwandlung, wenn der Abschlag nicht ausgewiesen wurde** (`befristung_bleibt`).
+* **Die Befristung mindert auch nach der Umwandlung, wenn der Abschlag nicht ausgewiesen wurde** (`abschlagGilt`).
 
 **Beträge:** 4,97 und 0,74 Euro sind die Ausgangsbeträge aus dem Gesetz (Indexwert Juni 2018), nicht die heutigen; die Module
-rechnen die Wertsicherung nur mit dem vom Aufrufer genannten Index. `hoechstmietzinsZulaessig` prüft nur die Obergrenze des
-§ 63, nicht die Kostenbindung des § 62 Abs 1.
+rechnen die Wertsicherung nur mit dem vom Aufrufer genannten Index. Die Stadt Wien nennt für das Jahr 2026 als Höchstwert
+6,55 Euro je m² (zuzüglich 0,97 Euro Erhaltungsbeitrag), für SMART-Wohnungen 4,91 Euro (Seite ‚Miete in geförderten
+Neubauten‘, wien.gv.at/wohnen/miete-in-gefoerderten-neubauten, abgerufen am 25. Dezember 2026, Stand der Seite 18. Februar
+2026). Das sind gerundete Werte; `musterLage2026` nimmt 6,55 zu 4,97 als Verhältnis (**Lesart**).
+`hoechstmietzinsZulaessig` prüft nur die Obergrenze des § 63, nicht die Kostenbindung des § 62 Abs 1.
 
 **Lesarten und Annahmen:** (1) Offen gelassen ist, ob ein in der Zusicherung erklärter niedrigerer Betrag auch den
 Hochhauszuschlag ausschließt, ob er wie die 4,97 Euro wertgesichert wird und ob der Baugruppenzuschlag auch auf ihn aufschlägt:
 Das Modell rechnet die strengste und die weiteste Lesart und antwortet dazwischen `offen`. (2) *Lesart:* Der Zuschlag von bis zu
-25 vH bezieht sich auf die Obergrenze des Abs 1 (mit Hochhauszuschlag), nicht auf den Betrag nach Abs 2. Bei einer Zusicherung
-vor 2025 ist offen, ob er gilt. (3) Die
+25 vH bezieht sich auf die Obergrenze des Abs 1 (mit Hochhauszuschlag), nicht auf den Betrag nach Abs 2. (3) Die
 Wertsicherung rechnet das Modell mit dem vom Aufrufer genannten Index (Juni des Vorjahres und Juni 2018) und ohne Rundung.
-(4) *Lesart:* Der Befristungsabschlag mindert den ganzen Hauptmietzins einschließlich des Betrags nach § 63 Abs 2. (5) Der
+(4) *Lesart:* Der Befristungsabschlag mindert den ganzen Hauptmietzins einschließlich des Betrags nach § 63 Abs 2 und jeden
+seiner Bestandteile nach § 62 Abs 1, auch den aus dem Einheitswert (§ 64 Abs 3 nennt die §§ 62, 63 und 64 Abs 2; § 63a nennt er
+nicht). (5) Der
 Beginn der Verjährungsfrist steht nicht im Gesetz; er ist Eingabe. Fällt das Ende auf einen Samstag, Sonntag oder Feiertag, ist
 die Verschiebung offen; war die Frist in der Zeit der Fristenunterbrechung von 2020 (1. COVID-19-Justiz-Begleitgesetz) offen,
 antwortet das Modell knapp nach ihrem Ende `offen`, weil nicht geprüft ist, ob sie diesen Anspruch erfasst. (6) *Lesart:* Am
@@ -156,7 +163,14 @@ open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 /-- Seit diesem Tag stehen 4,97 Euro und der Hochhauszuschlag im Gesetz (§ 63 Abs 1, `LWI40013186`). -/
 def inkraft2019 : Datum := ⟨2019, 3, 21⟩
 
-/-- Seit diesem Tag stehen der Baugruppenzuschlag und § 63a im Gesetz. -/
+/-- Seit diesem Tag stehen die gelesenen Fassungen des § 62 im RIS. -/
+def inkraft62 : Datum := ⟨2014, 1, 1⟩
+
+/-- Ab diesem Tag sind die Absätze 2 bis 6 des § 64 in den gelesenen Fassungen gleich. -/
+def inkraft64 : Datum := ⟨2015, 6, 1⟩
+
+/-- Seit diesem Tag stehen der Baugruppenzuschlag, § 63a und die neuen Ausnahmen des § 13 Abs 2 Z 1 im Gesetz (LGBl. für Wien
+    Nr. 42/2024 Art. II Abs 1); er trennt auch die bisherigen von den neuen Förderungszusicherungen (Abs 2). -/
 def inkraft2025 : Datum := ⟨2025, 1, 1⟩
 
 /-- Die Befristung eines Hauptmietvertrages nach § 64 Abs 3. -/
@@ -230,16 +244,16 @@ def zaehlerLesarten (l : Lage) : Nat × Nat :=
       (min fest gesichert, max fest gesichert + (if l.hochhaus then 100 * l.indexBasis else 0))
     else (ohne, ohne)
 
-/-- § 63 Abs 1 Satz 3: Prozentsatz des Baugruppenzuschlags, der höchstens in Betracht kommt (bis 25, erst ab 2025). -/
+/-- § 63 Abs 1 Satz 3: Prozentsatz des Baugruppenzuschlags, der höchstens in Betracht kommt (bis 25, nur bei Tag und Zusicherung
+    ab 2025; LGBl. für Wien Nr. 42/2024 Art. II Abs 2). -/
 def zuschlagMoeglich (l : Lage) : Nat :=
   match l.baugruppenZuschlag with
-  | some p => if Datum.le inkraft2025 l.tag then min p 25 else 0
+  | some p => if Datum.le inkraft2025 l.tag && Datum.le inkraft2025 l.zusicherung then min p 25 else 0
   | none => 0
 
-/-- § 63 Abs 1 Satz 3: Prozentsatz, der jedenfalls gilt: nicht bei einer Zusicherung vor 2025 (Übergangsrecht ungelesen) und
-    nicht auf einen erklärten niedrigeren Betrag (Lesart offen). -/
+/-- § 63 Abs 1 Satz 3: Prozentsatz, der jedenfalls gilt: nicht auf einen erklärten niedrigeren Betrag (Lesart offen). -/
 def zuschlagSicher (l : Lage) : Nat :=
-  if Datum.lt l.zusicherung inkraft2025 || (zaehlerLesarten l).1 ≠ obergrenzeZaehler l.indexNeu l.indexBasis l.hochhaus then 0
+  if (zaehlerLesarten l).1 ≠ obergrenzeZaehler l.indexNeu l.indexBasis l.hochhaus then 0
   else zuschlagMoeglich l
 
 /-- Passt der begehrte Hauptmietzins unter eine Obergrenze je m² mit Zähler `n` und `p` vH Zuschlag? Nebenbetrag und
@@ -268,6 +282,15 @@ def musterLage : Lage :=
     nutzwertSumme := 1, miete := 34790,
     indexNeu := 1000, indexBasis := 1000, hochhaus := false, zusicherungsBetrag := none, baugruppenZuschlag := none,
     neben := 0, befristung := .unbefristet }
+
+/-- Das Muster mit dem von der Stadt Wien für 2026 veröffentlichten Höchstwert von 6,55 Euro je m² (siehe Kopf). -/
+def musterLage2026 : Lage := { musterLage with indexNeu := 655, indexBasis := 497 }
+
+/-- 70 m² mal 6,55 Euro sind 458,50 Euro; befristet 343,875 Euro. -/
+example : hoechstmietzinsZulaessig { musterLage2026 with miete := 45850 } = some .ja ∧
+    hoechstmietzinsZulaessig { musterLage2026 with miete := 45851 } = some .nein ∧
+    hoechstmietzinsZulaessig { musterLage2026 with befristung := .befristet, miete := 34387 } = some .ja ∧
+    hoechstmietzinsZulaessig { musterLage2026 with befristung := .befristet, miete := 34388 } = some .nein := by decide
 
 /-- Beide Seiten der Grenze: 347,90 Euro zulässig, 347,91 nicht. -/
 example : hoechstmietzinsZulaessig musterLage = some .ja ∧
@@ -307,13 +330,15 @@ example :
     hoechstmietzinsZulaessig { l with miete := 36400 } = some .offen ∧
     hoechstmietzinsZulaessig { l with miete := 36401 } = some .nein := by decide
 
-/-- Baugruppe 2026 mit 25 vH: 347,90 · 1,25 = 434,875 Euro; bei Zusicherung vor 2025 ist der Zuschlag offen. -/
+/-- Baugruppe 2026 mit 25 vH: 347,90 · 1,25 = 434,875 Euro; bei Zusicherung vor 2025 gilt der Zuschlag nicht. -/
 example :
     let l := { musterLage with zusicherung := ⟨2025, 6, 1⟩, baugruppenZuschlag := some 40 }
     hoechstmietzinsZulaessig { l with miete := 43487 } = some .ja ∧
     hoechstmietzinsZulaessig { l with miete := 43488 } = some .nein ∧
-    hoechstmietzinsZulaessig { l with zusicherung := ⟨2024, 6, 1⟩, miete := 34791 } = some .offen ∧
-    hoechstmietzinsZulaessig { l with zusicherung := ⟨2024, 6, 1⟩, miete := 34790 } = some .ja := by decide
+    hoechstmietzinsZulaessig { l with zusicherung := ⟨2024, 12, 31⟩, miete := 34791 } = some .nein ∧
+    hoechstmietzinsZulaessig { l with zusicherung := ⟨2024, 12, 31⟩, miete := 34790 } = some .ja ∧
+    hoechstmietzinsZulaessig { l with zusicherung := ⟨2025, 1, 1⟩, miete := 43487 } = some .ja ∧
+    hoechstmietzinsZulaessig { l with tag := ⟨2024, 12, 31⟩, miete := 34791 } = some .nein := by decide
 
 /-- **Satz (je niedriger, desto eher):** Passt ein Mietzins unter eine Obergrenze (`passt`), so passt jeder niedrigere. -/
 theorem hoechstmietzins_monoton_miete (l : Lage) (n p m : Nat) (hm : m ≤ l.miete) (h : passt l n p = true) :
@@ -377,44 +402,61 @@ example : evbNeubauZulaessig ⟨2026, 1, 1⟩ ⟨2020, 1, 1⟩ true .unbefristet
 
 /-- § 62 Abs 3 (Förderung nach dem I. Hauptstück außerhalb der §§ 12 und 15): höchstens ein Drittel, wenn die
     Benützungsbewilligung mindestens zehn Jahre zurückliegt, sonst ein Fünftel des Mietzinses nach § 15a Abs 3 Z 2 MRG
-    (`kategorieBetragBCent` je m² und Monat, Eingabe), bei Befristung gemindert. `none` außerhalb der Förderungsdauer. -/
+    (`kategorieBetragBCent` je m² und Monat, Eingabe), bei Befristung gemindert. `none` außerhalb der Förderungsdauer und vor
+    dem 1. Jänner 2014. -/
 def evbAltZulaessig (benuetzungsbewilligung tag : Datum) (inFoerderungsdauer : Bool) (befristung : Befristung)
     (betrag flaeche kategorieBetragBCent : Nat) : Option Bool :=
-  if !inFoerderungsdauer then none
+  if Datum.lt tag inkraft62 || !inFoerderungsdauer then none
   else
     let teiler := if Datum.le (Datum.plusJahre benuetzungsbewilligung 10) tag then 3 else 5
     some (decide (teiler * betrag * 100 * 4 ≤ kategorieBetragBCent * flaeche * viertel befristung))
 
 /-- Am zehnten Jahrestag gilt das Drittel, am Tag davor das Fünftel (100 m², 3,00 Euro je m²: 100 Euro bzw. 60 Euro). -/
-example : evbAltZulaessig ⟨2015, 6, 1⟩ ⟨2025, 6, 1⟩ true .unbefristet 10000 10000 300 = some true ∧
+example : evbAltZulaessig ⟨2000, 6, 1⟩ ⟨2013, 12, 31⟩ true .unbefristet 1 10000 300 = none ∧
+    evbAltZulaessig ⟨2000, 6, 1⟩ ⟨2014, 1, 1⟩ true .unbefristet 1 10000 300 = some true ∧
+    evbAltZulaessig ⟨2015, 6, 1⟩ ⟨2025, 6, 1⟩ true .unbefristet 10000 10000 300 = some true ∧
     evbAltZulaessig ⟨2015, 6, 1⟩ ⟨2025, 5, 31⟩ true .unbefristet 10000 10000 300 = some false ∧
     evbAltZulaessig ⟨2015, 6, 1⟩ ⟨2025, 5, 31⟩ true .unbefristet 6000 10000 300 = some true := by decide
 
 /-- § 62 Abs 1 Z 4: der Betrag aus dem Einheitswert, jährlich höchstens 6 vH, nur wenn die Grundkosten nicht nach § 69 Abs 1
-    überwälzt wurden. -/
-def einheitswertBetragZulaessig (grundkostenUeberwaelzt : Bool) (jahresbetrag einheitswert : Nat) : Bool :=
-  if grundkostenUeberwaelzt then decide (jahresbetrag = 0) else decide (jahresbetrag * 100 ≤ 6 * einheitswert)
+    überwälzt wurden, auf Förderungsdauer; bei Befristung um 25 vH gemindert (§ 64 Abs 3). `none` außerhalb der Förderungsdauer
+    und vor dem 1. Jänner 2014. -/
+def einheitswertBetragZulaessig (tag : Datum) (inFoerderungsdauer grundkostenUeberwaelzt : Bool) (befristung : Befristung)
+    (jahresbetrag einheitswert : Nat) : Option Bool :=
+  if Datum.lt tag inkraft62 || !inFoerderungsdauer then none
+  else if grundkostenUeberwaelzt then some (decide (jahresbetrag = 0))
+  else some (decide (jahresbetrag * 100 * 4 ≤ 6 * einheitswert * viertel befristung))
 
-example : einheitswertBetragZulaessig false 60000 1000000 = true ∧
-    einheitswertBetragZulaessig false 60001 1000000 = false ∧
-    einheitswertBetragZulaessig true 1 1000000 = false := by decide
+example : einheitswertBetragZulaessig ⟨2026, 1, 1⟩ true false .unbefristet 60000 1000000 = some true ∧
+    einheitswertBetragZulaessig ⟨2026, 1, 1⟩ true false .unbefristet 60001 1000000 = some false ∧
+    einheitswertBetragZulaessig ⟨2026, 1, 1⟩ true false .befristet 45000 1000000 = some true ∧
+    einheitswertBetragZulaessig ⟨2026, 1, 1⟩ true false .befristet 45001 1000000 = some false ∧
+    einheitswertBetragZulaessig ⟨2026, 1, 1⟩ true false (.umgewandelt false) 45001 1000000 = some false ∧
+    einheitswertBetragZulaessig ⟨2026, 1, 1⟩ true false (.umgewandelt true) 60000 1000000 = some true ∧
+    einheitswertBetragZulaessig ⟨2026, 1, 1⟩ true true .unbefristet 1 1000000 = some false ∧
+    einheitswertBetragZulaessig ⟨2026, 1, 1⟩ false false .unbefristet 1 1000000 = none ∧
+    einheitswertBetragZulaessig ⟨2013, 12, 31⟩ true false .unbefristet 1 1000000 = none ∧
+    einheitswertBetragZulaessig ⟨2014, 1, 1⟩ true false .unbefristet 1 1000000 = some true := by decide
 
 /-- § 64 Abs 2 (Sanierungsförderung): Betrag für künftige Arbeiten bei vereinbarter Deckungsmiete: nur mit Vereinbarung
     (RS0131182), höchstens 0,50 Euro je m², wertgesichert ab Juni 2009, bei Befristung gemindert. `none` außerhalb der
     Förderungsdauer und ohne Deckungsmiete: Dazu sagt Abs 2 nichts (§§ 18 ff MRG und § 14 WGG bleiben unberührt). Ebenso `none`
-    bei einem Miet- oder Nutzungsvertrag, der dem WGG unterliegt (`wggVertrag`; Abs 2 letzter Satz, Spannung im Kopf). -/
-def evbSanierungZulaessig (inFoerderungsdauer deckungsmiete wggVertrag vereinbart : Bool) (befristung : Befristung)
+    bei einem Miet- oder Nutzungsvertrag, der dem WGG unterliegt (`wggVertrag`; Abs 2 letzter Satz, Spannung im Kopf), und vor
+    dem 1. Juni 2015. -/
+def evbSanierungZulaessig (tag : Datum) (inFoerderungsdauer deckungsmiete wggVertrag vereinbart : Bool) (befristung : Befristung)
     (betrag flaeche indexNeu indexBasis2009 : Nat) : Option Bool :=
-  if !inFoerderungsdauer || !deckungsmiete || wggVertrag then none
+  if Datum.lt tag inkraft64 || !inFoerderungsdauer || !deckungsmiete || wggVertrag then none
   else if !vereinbart then some (decide (betrag = 0))
   else some (decide (betrag * (indexBasis2009 * 100) * 4 ≤ 50 * indexNeu * flaeche * viertel befristung))
 
-example : evbSanierungZulaessig true true false true .unbefristet 3500 7000 1000 1000 = some true ∧
-    evbSanierungZulaessig true true false true .unbefristet 3501 7000 1000 1000 = some false ∧
-    evbSanierungZulaessig true true false true .befristet 2626 7000 1000 1000 = some false ∧
-    evbSanierungZulaessig true true false false .unbefristet 1 7000 1000 1000 = some false ∧
-    evbSanierungZulaessig true false false true .unbefristet 1 7000 1000 1000 = none ∧
-    evbSanierungZulaessig true true true true .unbefristet 1 7000 1000 1000 = none := by decide
+example : evbSanierungZulaessig ⟨2026, 1, 1⟩ true true false true .unbefristet 3500 7000 1000 1000 = some true ∧
+    evbSanierungZulaessig ⟨2026, 1, 1⟩ true true false true .unbefristet 3501 7000 1000 1000 = some false ∧
+    evbSanierungZulaessig ⟨2026, 1, 1⟩ true true false true .befristet 2626 7000 1000 1000 = some false ∧
+    evbSanierungZulaessig ⟨2026, 1, 1⟩ true true false false .unbefristet 1 7000 1000 1000 = some false ∧
+    evbSanierungZulaessig ⟨2026, 1, 1⟩ true false false true .unbefristet 1 7000 1000 1000 = none ∧
+    evbSanierungZulaessig ⟨2026, 1, 1⟩ true true true true .unbefristet 1 7000 1000 1000 = none ∧
+    evbSanierungZulaessig ⟨2015, 5, 31⟩ true true false true .unbefristet 1 7000 1000 1000 = none ∧
+    evbSanierungZulaessig ⟨2015, 6, 1⟩ true true false true .unbefristet 1 7000 1000 1000 = some true := by decide
 
 /-! ## Unwirksamkeit und Rückforderung (§ 64 Abs 6) -/
 
@@ -435,8 +477,10 @@ def binnenFoerderungsdauer (foerderEnde geltendGemacht : Datum) : Wertung :=
 /-- § 64 Abs 6 Satz 4: drei, bei befristeten Hauptmietverhältnissen zehn Jahre ab `beginn` (Eingabe). -/
 def verjaehrungsJahre (befristet : Bool) : Nat := if befristet then 10 else 3
 
-/-- § 64 Abs 6 Satz 4: Ist die Rückforderung am Tag `geltend` noch nicht verjährt? Nur für Beträge entgegen § 64 Abs 2 und 5. -/
+/-- § 64 Abs 6 Satz 4: Ist die Rückforderung am Tag `geltend` noch nicht verjährt? Nur für Beträge entgegen § 64 Abs 2 und 5.
+    Bei einem Beginn vor dem 1. Juni 2015 (ältere Fassungen nicht gelesen) `offen`. -/
 def rueckforderungUnverjaehrt (beginn : Datum) (befristet : Bool) (geltend : Datum) : Wertung :=
+  if Datum.lt beginn inkraft64 then .offen else
   let ende := Datum.plusJahre beginn (verjaehrungsJahre befristet)
   let r := rechtzeitigMitOderOhneVerschiebung ende geltend
   -- Frist lief während der Unterbrechung 2020 und ist knapp überschritten: offen (Lesart (5)).
@@ -447,6 +491,10 @@ def rueckforderungUnverjaehrt (beginn : Datum) (befristet : Bool) (geltend : Dat
 example : rueckforderungUnverjaehrt ⟨2025, 6, 2⟩ false ⟨2028, 6, 2⟩ = .ja ∧
     rueckforderungUnverjaehrt ⟨2025, 6, 2⟩ false ⟨2028, 6, 6⟩ = .nein ∧
     rueckforderungUnverjaehrt ⟨2025, 6, 2⟩ true ⟨2028, 6, 6⟩ = .ja := by decide
+
+/-- Vor der gelesenen Fassung offen. -/
+example : rueckforderungUnverjaehrt ⟨2015, 5, 31⟩ false ⟨2030, 1, 1⟩ = .offen ∧
+    rueckforderungUnverjaehrt ⟨2015, 6, 1⟩ false ⟨2030, 1, 1⟩ = .nein := by decide
 
 /-- Beginn 2. Jänner 2018, Ende 2. Jänner 2021: ein Monat später offen, ein Jahr später verjährt. -/
 example : rueckforderungUnverjaehrt ⟨2018, 1, 2⟩ false ⟨2021, 2, 1⟩ = .offen ∧

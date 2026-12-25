@@ -40,7 +40,8 @@ Zitate (wörtlich):
 4. **Versuch.** § 16 erwähnt ihn nicht; nach § 8 Abs 1 VStG ist der Versuch nur strafbar, wenn die Verwaltungsvorschrift das
    ausdrücklich anordnet (nicht modelliert).
 
-5. **Anwendungsbereich** ist vorausgesetzt: überwachungsbedürftige Hebeanlage nach §§ 1 und 2; die Ausnahmen des § 1 Abs 2 sind
+5. **Anwendungsbereich** ist vorausgesetzt: überwachungsbedürftige Hebeanlage nach §§ 1 und 2; eine Ausnahme für gewerbliche
+   Betriebsanlagen nennt § 1 nicht (Vorrang von Bundesrecht nicht geprüft); die Ausnahmen des § 1 Abs 2 sind
    nicht geprüft. Die Befreiungsfrist betrifft Personenaufzüge und Hebeeinrichtungen für Personen.
 
 ## Geltungsbeginn
@@ -61,8 +62,7 @@ gefunden. VwGH-Rechtssätze zu ‚Aufzugsordnung‘ betreffen Nachbarrechte (200
 
 ## Befunde
 
-* Die außerordentliche Überprüfung ist in Niederösterreich Pflicht (`ausserordentlich`), nicht wie in Kärnten ein Ermessen:
-  `noe_pflicht`.
+* Die außerordentliche Überprüfung ist in Niederösterreich Pflicht (`ausserordentlich`), nicht wie in Kärnten ein Ermessen (`ausserordentlich`).
 * § 11 Abs 2 ordnet die Aufhebung der Sperre an, wenn ein positiver Befund vorliegt und bei fehlender Betreuung (Z 4) auch die
   Vorsorge nachgewiesen ist (`sperreAufzuheben`). Ohne Befund ergibt das Modell keine Aufhebungspflicht.
 
@@ -106,7 +106,8 @@ def ausserordentlich (stichtag : Datum) (erforderlich : Wertung) : Anordnung :=
   | .nein => .keineAnordnung
   | .offen => .offen)
 
-/-- Ist die Überprüfung erforderlich, muss die Baubehörde sie anordnen: keine Entscheidung dagegen ist möglich. -/
+/-- Ist die Überprüfung erforderlich, muss die Baubehörde sie anordnen: keine Entscheidung dagegen ist möglich (ausgewiesen:
+    entfaltet die Definition). -/
 theorem noe_pflicht (s : Datum) (hs : s.lt fassungAb = false)
     (e : Wertung) (h : e = .ja) : ausserordentlich s e = .mussAufKostenEigentuemer := by
   subst h; simp [ausserordentlich, hs]
@@ -160,7 +161,7 @@ def sperrgrund (stichtag : Datum) (anlaesse : List Sperranlass) : Option Bool :=
   if stichtag.lt fassungAb then none
   else some (!anlaesse.isEmpty)
 
-/-- Jeder der vier Anlässe allein zwingt zur Sperre. -/
+/-- Jeder der vier Anlässe allein zwingt zur Sperre (ausgewiesen: entfaltet die Definition). -/
 theorem jeder_anlass_sperrt (s : Datum) (hs : s.lt fassungAb = false)
     (a : Sperranlass) (rest : List Sperranlass) : sperrgrund s (a :: rest) = some true := by
   simp [sperrgrund, hs]
