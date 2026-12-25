@@ -62,6 +62,10 @@ Abfrage `ris.py judikatur "BArbSchlwEntschG" --gericht Vwgh` (62 Rechtssätze, 2
   von denen einer genügt. Die Maßangaben gehören nur zum ersten Fall.
 * **Faserzement:** „oder eine maximale Flächengröße von 0,25 m² aufweisen“ wird auf Faserzement bezogen. Ob ein kleines Element aus
   einem anderen Werkstoff als „Wandschindel“ genügt, bleibt `offen` (`anderer_werkstoff_klein_offen`).
+* **Je Arbeit:** Abs 7 spricht von ‚Metalltechnikbetrieben‘. `arbeitErfasst` beurteilt die einzelne Montage; ob Abs 7 nur sie oder
+  den ganzen Betrieb zurückholt, sagt der Text nicht (beim Beitrag deshalb `offen`, `BSchEG.Beitragspflicht.beitragspflichtig`).
+* **Ergänzungsarbeit ohne Metalltechnik:** Satz 3 wird auf alle Betriebe bezogen (‚Ferner‘, mit den Betriebsarten des BUAG). Gegenlesart:
+  Er knüpft an die Metalltechnikbetriebe des Satzes 1 an.
 * **Ergänzungsarbeit und Abs 7 zugleich:** Trifft beides zu, bleibt das Ergebnis `offen`; welcher Satz vorgeht, sagt der Text nicht.
 
 ## Nicht modelliert

@@ -37,15 +37,14 @@ geltenden Überlasser-Fassung); für frühere Tage `none`, weil § 12 Abs 4 dama
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "BArbSchlwEntschG" --gericht Vwgh --text` (24. 12. 2026).
-* **VwGH 28. 10. 2009, 2008/15/0279** (ECLI:AT:VWGH:2009:2008150279.X01): »Eine Beitragspflicht der Dienstnehmer wird in dieser Gesetzesstelle nicht angeordnet.« Der Differenzbetrag ist eine weitere Beitragsgrundlage der Krankenversicherung, deren Beitrag der Arbeitgeber allein trägt (**Rechtsprechungssatz** `dienstnehmer_nur_vom_tatsaechlichen`).
+* **VwGH 28. 10. 2009, 2008/15/0279** (ECLI:AT:VWGH:2009:2008150279.X01): »Eine Beitragspflicht der Dienstnehmer wird in dieser Gesetzesstelle nicht angeordnet.« Der Differenzbetrag ist eine weitere Beitragsgrundlage der Krankenversicherung, deren Beitrag der Arbeitgeber allein trägt (dazu ausgewiesen `dienstnehmer_nur_vom_tatsaechlichen`).
 * **VwGH 18. 9. 2012, 2012/11/0101** (ECLI:AT:VWGH:2012:2012110101.X01): Für die Beitragspflicht kommt es nicht auf die Tätigkeit der
   Arbeitnehmer an und nicht darauf, ob sie dem Schlechtwetter ausgesetzt sind, sondern auf den Betrieb nach § 1. `beitragspflichtig`
   hat deshalb keine solche Eingabe.
 
 ## Befunde
 
-* **Ein Regentag kostet den Arbeitnehmer keinen zusätzlichen Krankenversicherungsbeitrag** (`dienstnehmer_nur_vom_tatsaechlichen`,
-  `kv_gesamt_wie_vollarbeit`): Die Krankenversicherung läuft auf dem vollen Entgelt weiter; den Teil über dem tatsächlich Erzielten
+* **Ein Regentag kostet den Arbeitnehmer keinen zusätzlichen Krankenversicherungsbeitrag** (`kv_gesamt_wie_vollarbeit`): Die Krankenversicherung läuft auf dem vollen Entgelt weiter; den Teil über dem tatsächlich Erzielten
   zahlt der Arbeitgeber allein, und zusammen ergibt sich der Beitrag der Vollarbeit.
 * **Sonderzahlungen zählen nur bis zum 60fachen der Höchstbeitragsgrundlage im Jahr** (`sonderzahlung_hoechstens`).
 
@@ -60,6 +59,8 @@ Abfrage `ris.py judikatur "BArbSchlwEntschG" --gericht Vwgh --text` (24. 12. 202
 * § 7 Abs 1 Satz 2 außer als Grundlage (Höhe des Wohnbauförderungsbeitrags und der Arbeiterkammerumlage).
 * § 12 Abs 1 (Aufwand), Abs 3 (13 Mio. Euro aus der Arbeitsmarktpolitik und ihre Valorisierung), Abs 5 (Einhebung, Verfahren,
   Vergütung), Abs 6 Satz 2 und 3 (Verordnung, Anhörung), Abs 7 und 8 (Veranlagung).
+* Die Ausnahme der auftragsbezogenen Ergänzungsarbeiten (§ 1 Abs 6 Satz 3) in der Beitragspflicht: `Fall` hat dafür keine Eingabe;
+  für die einzelne Arbeit siehe `BSchEG.Geltung.arbeitErfasst`.
 * Die Höchstbeitragsgrundlage selbst: Eingabe (`ASVG.Beitragsgrundlage`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -108,8 +109,8 @@ theorem kv_gesamt_wie_vollarbeit (dn dg : Nat) (e : Entgelt) (h : e.tatsaechlich
   show dn * e.tatsaechlich + (dg * e.tatsaechlich + (dn + dg) * (e.voll - e.tatsaechlich)) = (dn + dg) * e.voll
   rw [← Nat.add_assoc, ← Nat.add_mul, ← Nat.mul_add, hs]
 
-/-- **Rechtsprechungssatz** (VwGH 2008/15/0279, ECLI:AT:VWGH:2009:2008150279.X01): Der Anteil des Arbeitnehmers hängt nicht davon ab,
-    was bei Vollarbeit gebührt hätte (ausgewiesen: entfaltet nur die Definition). -/
+/-- **Satz (ausgewiesen: entfaltet nur die Definition;** zu VwGH 2008/15/0279, ECLI:AT:VWGH:2009:2008150279.X01): Der Anteil des
+    Arbeitnehmers hängt nicht davon ab, was bei Vollarbeit gebührt hätte. -/
 theorem dienstnehmer_nur_vom_tatsaechlichen (dn v v' a s : Nat) :
     kvDienstnehmer dn ⟨v, a, s⟩ = kvDienstnehmer dn ⟨v', a, s⟩ := rfl
 
@@ -174,6 +175,8 @@ structure Fall where
   auslandsbaustelle : Bool
   /-- `none`: keine Gewerbeberechtigung Metalltechnik; sonst, was der Betrieb montiert (§ 1 Abs 6 und 7). -/
   metalltechnik : Option Geltung.Montage
+  /-- Betrieb, der unter § 40 Abs 52 BUAG fällt (§ 19 Abs 19 Satz 4 und 5). -/
+  nach40Abs52 : Wertung
   buag : Wertung
 
 /-- § 12 Abs 4 Satz 1 bis 3: Die erfasste Beschäftigung. Ein Betrieb außerhalb des Katalogs bleibt `offen` (§ 1 Abs 4). -/
@@ -192,11 +195,12 @@ def Fall.inland (f : Fall) : Wertung :=
 
 /-- § 1 Abs 6 und 7 ab 30. 7. 2026: Ein Betrieb mit Gewerbeberechtigung Metalltechnik ist ausgenommen. Nennt Abs 7 seine Montage oder
     lässt er sie offen, bleibt die Beitragspflicht `offen` (**Lesart:** Ob Abs 7 nur die Montage oder den ganzen Betrieb zurückholt,
-    sagt der Text nicht). Nur für die Betriebe des § 12 Abs 4 Satz 1. -/
+    sagt der Text nicht). Nur für die Betriebe des § 12 Abs 4 Satz 1. Fällt der Betrieb unter § 40 Abs 52 BUAG (oder ist das offen),
+    bleibt es `offen`: § 19 Abs 19 Satz 5 nimmt den Beitrag erst für Zeiträume, in denen das BUAG nicht mehr gilt (**Lesart**). -/
 def Fall.ohneMetallausnahme (stichtag : Datum) (f : Fall) : Wertung :=
   if stichtag.lt ⟨2026, 7, 30⟩ then .ja
   else match f.beschaeftigung, f.metalltechnik with
-    | .betrieb _, some m => if Geltung.abs7 m == .nein then .nein else .offen
+    | .betrieb _, some m => if Geltung.abs7 m == .nein && f.nach40Abs52 == .nein then .nein else .offen
     | _, _ => .ja
 
 /-- § 12 Abs 4 und § 19 Abs 19 Satz 5: Ist der Beitrag zu leisten? `none` vor dem 1. 11. 2024. -/
@@ -207,7 +211,7 @@ def beitragspflichtig (stichtag : Datum) (f : Fall) : Option Wertung :=
 /-- Muster: Dachdeckerbetrieb, nicht ausgenommen, Baustelle im Inland, BUAG gilt. -/
 def musterFall : Fall :=
   { beschaeftigung := .betrieb .dachdecker, ausgenommen := .nein, auslandsbaustelle := false, metalltechnik := none,
-    buag := .ja }
+    nach40Abs52 := .nein, buag := .ja }
 
 /-- Die Beitragspflicht an ihren Grenzen. -/
 theorem beitragspflicht_grenze :
@@ -225,7 +229,10 @@ theorem beitragspflicht_grenze :
     beitragspflichtig ⟨2026, 12, 9⟩ { musterFall with beschaeftigung := .ueberlassung true, auslandsbaustelle := true } = some .offen ∧
     beitragspflichtig ⟨2026, 7, 29⟩ { musterFall with metalltechnik := some .sonstige } = some .ja ∧
     beitragspflichtig ⟨2026, 7, 30⟩ { musterFall with metalltechnik := some .sonstige } = some .nein ∧
-    beitragspflichtig ⟨2026, 12, 9⟩ { musterFall with metalltechnik := some .holzelemente } = some .offen := by decide
+    beitragspflichtig ⟨2026, 12, 9⟩ { musterFall with metalltechnik := some .holzelemente } = some .offen ∧
+    beitragspflichtig ⟨2026, 9, 1⟩ { musterFall with metalltechnik := some .sonstige, nach40Abs52 := .ja } = some .offen ∧
+    beitragspflichtig ⟨2027, 1, 9⟩ { musterFall with metalltechnik := some .sonstige, nach40Abs52 := .ja, buag := .nein } =
+      some .nein := by decide
 
 /-! ## Änderung des Beitragssatzes (§ 12 Abs 6) -/
 

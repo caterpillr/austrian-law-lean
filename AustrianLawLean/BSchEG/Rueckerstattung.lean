@@ -73,7 +73,7 @@ ergingen zur früheren Gliederung (§ 9 Unterlagen, § 10 Abs 3 Rückforderung);
 * **Antragsfrist des § 40 Abs 52 BUAG:** Der 31. 10. 2026 ist ein Samstag, der 31. 10. 2027 ein Sonntag, der 1. November ein Feiertag.
   Ob die Frist auf den 2. November rückt, ist offen.
 * **„mit Ablauf des Zuschlagszeitraumes Dezember“:** Das Modell rechnet nur mit dem Kalenderjahr des Ausscheidens; ein Zeitraum ab dem
-  Folgejahr ist „ohne BUAG“.
+  Folgejahr ist ‚ohne BUAG‘.
 
 ## Nicht modelliert
 

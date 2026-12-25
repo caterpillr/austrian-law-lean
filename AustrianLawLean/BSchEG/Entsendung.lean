@@ -85,7 +85,9 @@ structure Fall where
   /-- Mit Begründung versehene Mitteilung in deutscher oder englischer Sprache an die Kasse vorgelegt. -/
   mitteilung : Bool
   kettenbeginn : Datum
+  /-- Erster Tag der Entsendung, bei § 12a Abs 2 der Beschäftigung. -/
   beginn : Datum
+  /-- Letzter Tag der Entsendung, bei § 12a Abs 2 der Beschäftigung. -/
   ende : Datum
 
 /-- Die Schwelle in Monaten (§ 12a Abs 1 Satz 1 und 2). -/
@@ -100,12 +102,13 @@ def ueber (von : Datum) (n : Nat) (tag : Datum) : Wertung :=
   else .ja
 
 /-- § 12a: Gilt der Abschnitt für diesen Arbeitnehmer am Tag `tag`? `none` vor dem 1. 4. 2021. Abs 2 (gewöhnlicher Arbeitsort in
-    Österreich, Arbeitgeber im Ausland) braucht keine Dauer. Abs 1 setzt eine Entsendung voraus, die die Schwelle überschreitet; an
+    Österreich, Arbeitgeber im Ausland) braucht keine Dauer, nur dass der Tag in der Beschäftigung liegt (`beginn` bis `ende`). Abs 1 setzt eine Entsendung voraus, die die Schwelle überschreitet; an
     Tagen innerhalb der Schwelle einer solchen Entsendung ist das Ergebnis `offen`, an Tagen vor `beginn` oder nach `ende` `nein`. -/
 def abschnittGilt (tag : Datum) (f : Fall) : Option Wertung :=
   if tag.lt ⟨2021, 4, 1⟩ then none
   else some <|
-    if f.arbeitsortOesterreich then und f.betriebParagraph1 (ofBool f.sitzAusland)
+    if f.arbeitsortOesterreich then
+      und f.betriebParagraph1 (ofBool (f.sitzAusland && f.beginn.le tag && tag.le f.ende))
     else
       und (und f.betriebParagraph1 (ofBool (f.entsandt && f.beginn.le tag && tag.le f.ende))) <|
         match ueber f.kettenbeginn f.monate f.ende with
@@ -125,6 +128,10 @@ theorem zwoelf_monate_grenze :
     abschnittGilt ⟨2027, 1, 1⟩ { musterFall with ende := ⟨2027, 1, 1⟩ } = some .ja ∧
     abschnittGilt ⟨2026, 12, 31⟩ musterFall = some .offen ∧
     abschnittGilt ⟨2027, 1, 1⟩ musterFall = some .ja := by decide
+
+/-- § 12a Abs 2: nur an Tagen der Beschäftigung. -/
+example : abschnittGilt ⟨2026, 6, 1⟩ { musterFall with arbeitsortOesterreich := true } = some .ja ∧
+    abschnittGilt ⟨2030, 1, 1⟩ { musterFall with arbeitsortOesterreich := true } = some .nein := by decide
 
 /-- Mit Mitteilung 18 Monate: Ende am 30. 6. 2027 genügt nicht, am 1. 7. 2027 schon. -/
 theorem mitteilung_grenze :
