@@ -64,6 +64,13 @@ Abfragen am 25. Dezember 2026 (VwGH und Justiz, Suchwort ‚Fischereiaufseher‘
 * @nicht-modelliert 20000446/p57/abs3: Ersatzbestellung durch den Magistrat.
 * @nicht-modelliert 20000446/p57/abs7: Entfall einzelner Prüfungsgegenstände bei gleichwertiger Ausbildung.
 * @nicht-modelliert 20000446/p57c/abs1: Zusammensetzung der Prüfungskommission.
+* @nicht-modelliert 20000446/p57c/abs2/satz1: Zulassung nur mit den Voraussetzungen des § 57 Abs 4; diese prüft `bestellbar`.
+* @nicht-modelliert 20000446/p57c/abs2/satz2: Einleitung zur Aufzählung der Beilagen.
+* @nicht-modelliert 20000446/p57c/abs2/lita: Staatsbürgerschaftsnachweis; Beilage ohne Frist oder Schwelle.
+* @nicht-modelliert 20000446/p57c/abs2/litc: Meldebestätigung; Beilage ohne Frist oder Schwelle.
+* @nicht-modelliert 20000446/p57c/abs2/litd: Nachweis der gültigen Fischerkarte; die Karte selbst ist Eingabe in `kenntnisseNachgewiesen`.
+* @nicht-modelliert 20000446/p57c/abs2/lite: Mitteilung des Ausübungsberechtigten über die beabsichtigte Bestellung.
+* @nicht-modelliert 20000446/p57c/abs2/s1: Zuständigkeit des Magistrats und Bekanntgabe von Ort und Zeit.
 * @nicht-modelliert 20000446/p57c/abs3: Leitung, Ausschluss und Rücktritt.
 * @nicht-modelliert 20000446/p57c/abs4: Inhalt der Prüfung.
 * @nicht-modelliert 20000446/p57c/abs5: Beurteilung und Zeugnis.
@@ -76,7 +83,7 @@ Abfragen am 25. Dezember 2026 (VwGH und Justiz, Suchwort ‚Fischereiaufseher‘
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 29, 56, 57, 57c und 64 Wiener Fischereigesetz: Gastkarte, Fangstatistik, Fischereiaufseher, Strafrahmen | `dreimal_nicht_getilgt`, `zweimal_genuegt_nicht`, `strafrahmen_hoechstens`
+-- Modultabelle: §§ 29, 56, 57, 57c und 64 Wiener Fischereigesetz: Gastkarte, Fangstatistik, Fischereiaufseher, Strafrahmen | `dreimal_nicht_getilgt`, `zweimal_genuegt_nicht`, `strafrahmen_hoechstens_wrfisch`
 
 namespace AustrianLawLean.WrFischG.Aufsicht
 
@@ -111,15 +118,17 @@ verschiebt, wenn er auf einen freien Tag fällt, ist offen wie bei der Fangstati
 def gastkartenVerzeichnisBis (jahr : Nat) : Option Datum := if jahr < 2022 then none else some ⟨jahr + 1, 1, 31⟩
 
 /-- § 29 Abs 5: Ist eine Sperre der Gastkartenausstellung über `monate` Monate zulässig? Nur bei rechtskräftiger Bestrafung wegen
-der Gastkartenbestimmungen und höchstens zwei Jahre; „angemessen“ prüft das Modell nicht.
+der Gastkartenbestimmungen, für mindestens einen Monat (eine Sperre von null Monaten ist keine) und höchstens zwei Jahre; „angemessen“
+prüft das Modell nicht.
 
 @key p29/abs5 -/
 def sperreImRahmen (tag : Datum) (bestraft : Bool) (monate : Nat) : Option Bool :=
-  if Datum.lt tag standNeu then none else some (bestraft && decide (monate ≤ 24))
+  if Datum.lt tag standNeu then none else some (bestraft && decide (0 < monate) && decide (monate ≤ 24))
 
 example : gastkartenVerzeichnisBis 2026 = some ⟨2027, 1, 31⟩ ∧ gastkartenVerzeichnisBis 2021 = none ∧
     sperreImRahmen ⟨2026, 1, 1⟩ true 24 = some true ∧ sperreImRahmen ⟨2026, 1, 1⟩ true 25 = some false ∧
-    sperreImRahmen ⟨2026, 1, 1⟩ false 1 = some false := by decide
+    sperreImRahmen ⟨2026, 1, 1⟩ false 1 = some false ∧ sperreImRahmen ⟨2026, 1, 1⟩ true 0 = some false ∧
+    sperreImRahmen ⟨2026, 1, 1⟩ true 1 = some true := by decide
 
 /-! ## Fangstatistik (§ 56) -/
 
@@ -228,9 +237,12 @@ example : kenntnisseNachgewiesen ⟨2026, 1, 1⟩ true false true = some ja ∧
 /-- § 57c Abs 2 lit b: Ist die Strafregisterbescheinigung am Tag des Ansuchens nicht älter als drei Monate? Die Voraussetzungen des
 § 57 Abs 4 prüft `bestellbar`.
 
-@key p57c/abs2 -/
+`none` auch für eine nach dem Ansuchen ausgestellte Bescheinigung.
+
+@key p57c/abs2/litb -/
 def bescheinigungAktuell (ausgestellt ansuchen : Datum) : Option Bool :=
-  if Datum.lt ansuchen standNeu then none else some (Datum.le ansuchen (Datum.plusMonate ausgestellt 3))
+  if Datum.lt ansuchen standNeu || Datum.lt ansuchen ausgestellt then none
+  else some (Datum.le ansuchen (Datum.plusMonate ausgestellt 3))
 
 /-- § 57c Abs 6: Ist die Wiederholung am `neu` zulässig (frühestens nach drei Monaten)? Am Tag, an dem die drei Monate
 (§ 32 Abs 2 AVG) enden, ist es offen.
@@ -241,7 +253,8 @@ def wiederholungZulaessig (letzterAntritt neu : Datum) : Option Wertung :=
   else if neu = Datum.plusMonate letzterAntritt 3 then some offen
   else some (ofBool (Datum.lt (Datum.plusMonate letzterAntritt 3) neu))
 
-example : bescheinigungAktuell ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = some true ∧ bescheinigungAktuell ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ = some false ∧
+example : bescheinigungAktuell ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none ∧ bescheinigungAktuell ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = some true ∧
+    bescheinigungAktuell ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = some true ∧ bescheinigungAktuell ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ = some false ∧
     wiederholungZulaessig ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = some offen ∧ wiederholungZulaessig ⟨2026, 3, 1⟩ ⟨2026, 5, 31⟩ = some nein ∧
     wiederholungZulaessig ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ = some ja := by
   decide
@@ -265,7 +278,7 @@ def hoechststrafe (tattag : Datum) (t : Tat) : Option Nat :=
   if Datum.lt tattag standNeu || t.gerichtlich then none else some (if t.erschwerend then 2100 else 1400)
 
 /-- Nie mehr als 2 100 Euro. (Ausgewiesen: entfaltet die Definition.) -/
-theorem strafrahmen_hoechstens (d : Datum) (t : Tat) (h : Nat) (e : hoechststrafe d t = some h) : h ≤ 2100 := by
+theorem strafrahmen_hoechstens_wrfisch (d : Datum) (t : Tat) (h : Nat) (e : hoechststrafe d t = some h) : h ≤ 2100 := by
   unfold hoechststrafe at e
   split at e
   · simp at e
@@ -294,6 +307,6 @@ example : hoechststrafe ⟨2026, 1, 1⟩ musterTat = some 1400 ∧
     entzugHoechstMonate ⟨2026, 1, 1⟩ { musterTat with widerstand := true } = some 36 ∧
     hoechststrafeVersuch ⟨2026, 1, 1⟩ musterTat = some 1400 := by decide
 
-example : ∀ h, hoechststrafe ⟨2026, 1, 1⟩ musterTat = some h → h ≤ 2100 := fun h e => strafrahmen_hoechstens _ _ h e
+example : ∀ h, hoechststrafe ⟨2026, 1, 1⟩ musterTat = some h → h ≤ 2100 := fun h e => strafrahmen_hoechstens_wrfisch _ _ h e
 
 end AustrianLawLean.WrFischG.Aufsicht

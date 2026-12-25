@@ -11,7 +11,7 @@ import AustrianLawLean.Landesverfassung.Volksrechte
 Fassung: RIS, Landesrecht in der geltenden Fassung am 25. Dezember 2026 (abgefragt über die Programmierschnittstelle), CC BY 4.0.
 Salzburger Volksabstimmungs- und Volksbegehrengesetz, LGBl. Nr. 61/1985, zuletzt geändert durch LGBl. Nr. 106/2013 (Gesetzesnummer
 `10000485`). Dokumentnummern: § 6 `LSB40009710`, § 7 `LSB40009711`, § 11 `LSB12005717`, § 12 `LSB12005718`, § 14 `LSB12005720`,
-§ 16 `LSB40015260`, § 17 `LSB40009717`, § 20 `LSB12005726`, § 23 `LSB40012612`.
+§ 16 `LSB40015260`, § 17 `LSB40009717`, § 20 `LSB12005726`, § 23 `LSB40012612`, Art 5 L-VG `LSB40018519`.
 
 Zitate:
 * **§ 6 Z 1 lit b Sbg. VAVbG:** „dieser eine Teiländerung der Landesverfassung darstellt und die Volksabstimmung von wenigstens einem Drittel
@@ -48,27 +48,32 @@ Abgefragt am 25. Dezember 2026 im RIS beim Verfassungsgerichtshof, beim Verwaltu
 
 ## Befunde
 
-* **Gleichstand: Das Gesetz lässt die Kundmachung unterbleiben (`gleichstand_keine_kundmachung`).** § 17 Abs 1 veranlasst die Kundmachung nur,
-  wenn die Frage „überwiegend bejaht“ wird. Die Tabelle `Volksrechte.abstimmungsfolge` führt den Gleichstand als vom Verfassungstext nicht
-  geregelt; das Ausführungsgesetz regelt ihn durch „andernfalls“.
+* **Gleichstand: Die Kundmachung unterbleibt (`gleichstand_keine_kundmachung`).** § 17 Abs 1 veranlasst die Kundmachung nur, wenn die Frage
+  „überwiegend bejaht“ wird. Art 5 Abs 4 L-VG verlangt dafür die „unbedingte Mehrheit der gültig abgegebenen Stimmen“; die Tabelle
+  `Volksrechte.abstimmungsfolge` gibt für Salzburg bei Gleichstand ebenfalls ‚abgelehnt‘.
 * **Ein Kuvert mit ‚ja‘ und ‚nein‘ zählt als eine ungültige Stimme (`kuvert_ja_nein_ungueltig`)**, gleich viele Zettel es sonst enthält und in
   welcher Reihenfolge (`kuvert_reihenfolge`).
 * **Ein gültiger Zettel neben einem Zettel, dessen Bezeichnung Zweifel weckt, ist offen (`kuvert_zweifel_offen`):** § 11 Abs 5 zählt dann nicht,
   § 12 Abs 2 erfasst den Fall nicht.
 
 **Annahmen (Lesarten):**
-(1) „überwiegend bejaht“ heißt: mehr gültige Stimmen mit ‚ja‘ als mit ‚nein‘ (so Art 5 Abs 4 L-VG: unbedingte Mehrheit der gültigen Stimmen).
+(1) „überwiegend bejaht“ heißt: mehr gültige Stimmen mit ‚ja‘ als mit ‚nein‘ (so Art 5 Abs 4 L-VG: unbedingte Mehrheit der gültig abgegebenen
+Stimmen).
 (2) ‚Bezeichnung‘ in § 12 Abs 1 lit c ist der Kreis oder das Wort: Ist weder ‚ja‘ noch ‚nein‘ angezeichnet, ist der Zettel ungültig.
 (3) Sind alle Zettel eines Kuverts ungültig, zählt das Kuvert als ein ungültiger Stimmzettel (§ 12 Abs 3 sagt es nur für das leere Kuvert).
 (4) Die Einspruchsfrist von zwei Wochen endet am vierzehnten Tag nach dem Ereignis. Ein Ende an einem Sonntag oder Feiertag wird nicht
-verschoben (§ 20 Abs 1). Ein Samstag, der Feiertag ist, ist ein öffentlicher Ruhetag und wird ebenso nicht verschoben. Für ein Ende an einem anderen Samstag sagt das Gesetz nichts; ob dann das AVG (§ 33 Abs 2) oder die Landtagswahlordnung
-(§ 96, „sinngemäß“) eine Verschiebung bringt, ist nicht gelesen: bis zum folgenden Werktag ist das Ergebnis `offen`.
+verschoben (§ 20 Abs 1); ein Samstag, der Feiertag ist, ebenso nicht. Für ein Ende an einem anderen Samstag, am Karfreitag oder am
+24. Dezember (in § 33 Abs 2 AVG seit 1. März 2013) sagt das Gesetz nichts; ob dann § 33 Abs 2 AVG oder die Landtagswahlordnung (§ 96,
+„sinngemäß“) eine Verschiebung bringt, ist nicht gelesen. Gerechnet werden beide Lesarten: bis zum Ende ‚ja‘, nach dem nächsten Tag, der
+nach § 33 Abs 2 AVG nicht frei ist, ‚nein‘, dazwischen `offen`.
 
 ## Nicht modelliert
 
 * Die Verordnung nach § 7 Abs 1 bis 4 (Inhalt der Ausschreibung außer dem Abstimmungstag, der in `Volksbegehren` steht), der Ort der
   Einsichtnahme (§ 7 Abs 5 Satz 4 und 5) und §§ 5, 8 bis 10, 13, 15 (Behörden, Stimmverzeichnis, Stimmkarten, sinngemäße Geltung der LTWO).
 * Die Farbe des Stimmzettels (§ 11 Abs 1 und 2) und der Aufdruck (§ 11 Abs 3).
+* Die Summe der Stimmberechtigten laut den Stimmverzeichnissen (§ 14 Abs 1 lit a): § 17 knüpft keine Folge an sie, `Summen` führt nur
+  die Stimmen.
 * Die Wirkung eines Einspruchs und das Verfahren (§ 96 LTWO 1998 sinngemäß), Art 23 L-VG (was eine Gesamtänderung ist: Eingabe), § 17 Abs 3
   außer der Gelegenheit zur Stellungnahme.
 * Die Hemmung von Fristen im Frühjahr 2020 (COVID-19-Gesetze) ist nicht geprüft.
@@ -76,7 +81,7 @@ verschoben (§ 20 Abs 1). Ein Samstag, der Feiertag ist, ist ein öffentlicher R
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6, 7, 11, 12, 14, 16, 17 Sbg. VAVbG (Volksabstimmung) | `kuvert_ja_nein_ungueltig`, `gleichstand_keine_kundmachung`, `zaehle_append`, `ausschreibung_grenzen`
+-- Modultabelle: §§ 6, 7, 11, 12, 14, 16, 17 Sbg. VAVbG (Volksabstimmung) | `kuvert_ja_nein_ungueltig`, `gleichstand_keine_kundmachung`, `zaehle_append`, `ausschreibung_grenzen_sbg`
 
 namespace AustrianLawLean.SbgVAVbG.Volksabstimmung
 
@@ -139,7 +144,7 @@ theorem litc_wie_landesverfassung (v m : Nat) (b : Bool) :
     simp [Volksrechte.volksabstimmung, Volksrechte.erreicht, List.find?, hb, h, Tabelle.zelle]
 
 /-- Grenzfälle bei 36 Abgeordneten: Teiländerung braucht 12 (nicht 11), die Mehrheit 19 (nicht 18); vor dem 1. September 2008 `none`. -/
-theorem ausschreibung_grenzen :
+theorem ausschreibung_grenzen_sbg :
     ausschreibungspflicht ⟨2027, 1, 4⟩ ⟨false, true, 12, 36, false, false⟩ = some true ∧
     ausschreibungspflicht ⟨2027, 1, 4⟩ ⟨false, true, 11, 36, false, false⟩ = some false ∧
     ausschreibungspflicht ⟨2027, 1, 4⟩ ⟨false, false, 19, 36, false, false⟩ = some true ∧
@@ -372,7 +377,7 @@ def stellungnahmeGelegenheit (f : Folge) (nurDarstellung : Bool) : Bool :=
   decide (f = .gesetzesvorlage) && nurDarstellung
 
 /-- Beispiele: die vier Folgen, Stichtag und die Stellungnahme nur bei Vorlage aus einer Darstellung. -/
-theorem wirkung_beispiele :
+theorem wirkung_beispiele_sbg :
     wirkung ⟨2027, 6, 6⟩ .gesetzesbeschluss ⟨2, 1, 0, 0, 0⟩ = some .kundmachung ∧
     wirkung ⟨2027, 6, 6⟩ .gesetzesbeschluss ⟨1, 2, 0, 0, 0⟩ = some .keineKundmachung ∧
     wirkung ⟨2027, 6, 6⟩ .volksbegehren ⟨2, 1, 0, 0, 0⟩ = some .gesetzesvorlage ∧
@@ -383,28 +388,27 @@ theorem wirkung_beispiele :
     stellungnahmeGelegenheit .berichtVolksbegehren true = false := by
   decide +kernel
 
-/-- § 17 Abs 1 bei Gleichstand: keine Kundmachung; die Verfassungstabelle führt den Gleichstand als nicht geregelt. -/
+/-- § 17 Abs 1 bei Gleichstand: keine Kundmachung, wie nach Art 5 Abs 4 L-VG in der Verfassungstabelle. -/
 theorem gleichstand_keine_kundmachung (n u : Nat) :
     bejaht ⟨n, n, u, 0, 0⟩ = .nein ∧
     wirkung ⟨2027, 6, 6⟩ .gesetzesbeschluss ⟨n, n, u, 0, 0⟩ = some .keineKundmachung ∧
     Volksrechte.abstimmungsfolge .salzburg { stimmberechtigte := 0, teilgenommen := 0, dafuer := n, dagegen := n }
-      = .gleichstandNichtGeregelt := by
+      = .abgelehnt := by
   have hb : bejaht ⟨n, n, u, 0, 0⟩ = .nein := by simp [bejaht, Nat.lt_irrefl n]
   refine ⟨hb, ?_, ?_⟩
   · have hd : Datum.le geltungsbeginn ⟨2027, 6, 6⟩ = true := by decide
     simp [wirkung, hd, hb]
-  · simp [Volksrechte.abstimmungsfolge, Volksrechte.abstimmungsregel, Tabelle.zelle]
+  · simp [Volksrechte.abstimmungsfolge, Volksrechte.abstimmungsregel, Tabelle.zelle, Nat.lt_irrefl n]
 
-/-- Ohne offene Kuverts und ohne Gleichstand führt § 17 Abs 1 genau zur Abstimmungsregel der Verfassungstabelle. -/
-theorem wie_abstimmungsregel (j n u : Nat) (h : j ≠ n) :
+/-- Ohne offene Kuverts führt § 17 Abs 1 genau zur Abstimmungsregel der Verfassungstabelle. -/
+theorem wie_abstimmungsregel (j n u : Nat) :
     bejaht ⟨j, n, u, 0, 0⟩ = .ja ↔
       Volksrechte.abstimmungsfolge .salzburg { stimmberechtigte := 0, teilgenommen := 0, dafuer := j, dagegen := n }
         = .angenommen := by
   by_cases h1 : n < j
   · simp [bejaht, Volksrechte.abstimmungsfolge, Volksrechte.abstimmungsregel, Tabelle.zelle, h1]
-  · have h2 : j < n := by omega
-    have h3 : j ≤ n := by omega
-    simp [bejaht, Volksrechte.abstimmungsfolge, Volksrechte.abstimmungsregel, Tabelle.zelle, h1, h2, h3]
+  · have h3 : j ≤ n := by omega
+    simp [bejaht, Volksrechte.abstimmungsfolge, Volksrechte.abstimmungsregel, Tabelle.zelle, h1, h3]
 
 /-- Eine einzige ja-Stimme mehr genügt, ohne Mindestbeteiligung. -/
 example : bejaht ⟨1, 0, 1000, 0, 0⟩ = .ja ∧ wirkung ⟨2027, 6, 6⟩ .gesetzesbeschluss ⟨1, 0, 1000, 0, 0⟩ = some .kundmachung := by
@@ -432,22 +436,37 @@ def fristBeginn (art : Art) (anschlag zustellung : Datum) : Datum :=
   | .gesetzesbeschluss => anschlag
   | .volksbegehren => zustellung
 
+/-- Tag, an dem § 33 Abs 2 AVG ein Fristende weiterrücken lässt: Samstag, Sonntag, Feiertag, Karfreitag und seit dem 1. März 2013 auch der
+    24. Dezember. -/
+def freiNachAvg (t : Nat) : Bool :=
+  let d := Datum.ofTag t
+  decide (5 ≤ Datum.wochentag d) || ARG.Feiertage.istFeiertag d || Fristende.istKarfreitag t
+    || (Fristende.istHeiligerAbend t && Datum.le ⟨2013, 3, 1⟩ d)
+
+/-- Fristende, zu dem § 20 Abs 1 schweigt, § 33 Abs 2 AVG aber eine Verschiebung anordnete: frei nach AVG, aber weder Sonntag noch Feiertag. -/
+def verschiebbar (ende : Datum) : Bool :=
+  freiNachAvg ende.toTag && Datum.wochentag ende != 6 && !ARG.Feiertage.istFeiertag ende
+
 /-- § 16 Abs 2 und § 20: ist der Einspruch, der am Tag `einlangen` bei der Behörde ist, rechtzeitig? § 20 Abs 2 rechnet den Postlauf ein, es
-    zählt also das Einlangen. Ende an einem Samstag, der kein Feiertag ist: bis zum folgenden Werktag `offen` (Annahme 4). `none`, wenn die Frist vor dem
-    1. September 2008 beginnt. Berührt die Frist die Zeit vom 22. März bis 30. April 2020, ist die
-    Antwort offen (COVID-19-Hemmung nicht geprüft). -/
+    zählt also das Einlangen. Ende an einem Samstag, Karfreitag oder 24. Dezember, der kein Sonntag oder Feiertag ist: bis zum nächsten nach
+    § 33 Abs 2 AVG nicht freien Tag `offen` (Annahme 4). `none`, wenn die Frist vor dem 1. September 2008 beginnt oder das Einlangen vor ihrem
+    Beginn liegt. Berührt die Frist die Zeit vom 22. März bis 30. April 2020, ist die Antwort offen (COVID-19-Hemmung nicht geprüft). -/
 def einspruchRechtzeitig (art : Art) (anschlag zustellung einlangen : Datum) : Option Wertung :=
   let beginn := fristBeginn art anschlag zustellung
   let ende := beginn.plusTage 14
-  if !Datum.le geltungsbeginn beginn then none
+  if !Datum.le geltungsbeginn beginn || Datum.lt einlangen beginn then none
   else if GrundverkehrFrist.beruehrt2020 beginn ende then some .offen
-  else if Datum.wochentag ende = 5 && !ARG.Feiertage.istFeiertag ende then some (Fristende.rechtzeitigMitOderOhneVerschiebung ende einlangen)
+  else if verschiebbar ende then
+    some ((Fristende.Ende.aus ende.toTag (Fristende.verschiebeP freiNachAvg AVG.Fristen.maxVerschiebung ende.toTag)).rechtzeitig einlangen.toTag)
   else some (if Datum.le einlangen ende then .ja else .nein)
 
 /-- Grenzen: Zustellung Mittwoch, 16. Juni 2027: letzter Tag 30. Juni. Beim Gesetzesbeschluss zählt der Anschlag, nicht die Zustellung.
     Ende am Sonntag (Anschlag 13. Juni 2027, Ende 27. Juni) wird nicht verschoben; Ende am Samstag (12. Juni, Ende 26. Juni) ist am Montag
-    offen und am Dienstag verspätet. Ende Samstag, 25. Dezember 2027 (Feiertag): nicht verschoben, am 27. Dezember verspätet. -/
-theorem einspruch_grenzen :
+    offen und am Dienstag verspätet. Ende Samstag, 25. Dezember 2027 (Feiertag): nicht verschoben, am 27. Dezember verspätet. Ende Freitag,
+    24. Dezember 2027: am 27. Dezember offen, am 28. verspätet; ebenso Karfreitag, 26. März 2027, am 29. März (Ostermontag) und 30. März offen,
+    am 31. März verspätet. Ende 24. Dezember 2010 (vor März 2013 kein freier Tag nach AVG): am 27. verspätet. Ein Einlangen vor Fristbeginn gibt
+    `none`. -/
+theorem einspruch_grenzen_sbg :
     einspruchRechtzeitig .volksbegehren ⟨2027, 6, 1⟩ ⟨2027, 6, 16⟩ ⟨2027, 6, 30⟩ = some .ja ∧
     einspruchRechtzeitig .volksbegehren ⟨2027, 6, 1⟩ ⟨2027, 6, 16⟩ ⟨2027, 7, 1⟩ = some .nein ∧
     einspruchRechtzeitig .gesetzesbeschluss ⟨2027, 6, 1⟩ ⟨2027, 6, 16⟩ ⟨2027, 6, 30⟩ = some .nein ∧
@@ -459,6 +478,15 @@ theorem einspruch_grenzen :
     einspruchRechtzeitig .gesetzesbeschluss ⟨2027, 12, 11⟩ ⟨2027, 12, 11⟩ ⟨2027, 12, 28⟩ = some .nein ∧
     einspruchRechtzeitig .gesetzesbeschluss ⟨2008, 8, 31⟩ ⟨2008, 8, 31⟩ ⟨2008, 9, 1⟩ = none ∧
     einspruchRechtzeitig .gesetzesbeschluss ⟨2020, 3, 16⟩ ⟨2020, 3, 16⟩ ⟨2020, 5, 4⟩ = some .offen ∧
+    einspruchRechtzeitig .gesetzesbeschluss ⟨2027, 12, 10⟩ ⟨2027, 12, 10⟩ ⟨2027, 12, 24⟩ = some .ja ∧
+    einspruchRechtzeitig .gesetzesbeschluss ⟨2027, 12, 10⟩ ⟨2027, 12, 10⟩ ⟨2027, 12, 27⟩ = some .offen ∧
+    einspruchRechtzeitig .gesetzesbeschluss ⟨2027, 12, 10⟩ ⟨2027, 12, 10⟩ ⟨2027, 12, 28⟩ = some .nein ∧
+    einspruchRechtzeitig .gesetzesbeschluss ⟨2027, 3, 12⟩ ⟨2027, 3, 12⟩ ⟨2027, 3, 26⟩ = some .ja ∧
+    einspruchRechtzeitig .gesetzesbeschluss ⟨2027, 3, 12⟩ ⟨2027, 3, 12⟩ ⟨2027, 3, 30⟩ = some .offen ∧
+    einspruchRechtzeitig .gesetzesbeschluss ⟨2027, 3, 12⟩ ⟨2027, 3, 12⟩ ⟨2027, 3, 31⟩ = some .nein ∧
+    einspruchRechtzeitig .gesetzesbeschluss ⟨2010, 12, 10⟩ ⟨2010, 12, 10⟩ ⟨2010, 12, 27⟩ = some .nein ∧
+    einspruchRechtzeitig .gesetzesbeschluss ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ = some .ja ∧
+    einspruchRechtzeitig .gesetzesbeschluss ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 5, 31⟩ = none ∧
     einspruchsberechtigt .gesetzesbeschluss .landtagspartei = true ∧
     einspruchsberechtigt .gesetzesbeschluss .bevollmaechtigterVertreter = false ∧
     einspruchsberechtigt .volksbegehren .bevollmaechtigterVertreter = true ∧

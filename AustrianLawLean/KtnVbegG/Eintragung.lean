@@ -37,7 +37,9 @@ Abgefragt am 25. Dezember 2026 im RIS beim Verfassungsgerichtshof, beim Verwaltu
 selbst noch gilt, ist offen. Den Beginn des Eintragungszeitraums prüft `rechtzeitig` nicht: `tag` liegt nach Voraussetzung nicht davor.
 (2) Außerhalb des in § 11 Abs 2 genannten Mindestöffnens sagt das Gesetz nichts; was kundgemacht ist, ist eine Eingabe. `mindestoeffnung` sagt
 nur, was offen sein muss.
-(3) Die Kundmachungsfrist (§ 11 Abs 1) wird zurückgerechnet (`Fristfunktion.rueckwaerts`); ob ein freier Tag sie vorverlegt, sagt der Text nicht.
+(3) Die Kundmachungsfrist (§ 11 Abs 1) wird zurückgerechnet. Ob ein Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember am rechnerischen
+Tag sie vorverlegt, sagt der Text nicht; gerechnet werden beide Lesarten (§ 33 Abs 2 AVG spiegelbildlich oder nicht,
+`Fristfunktion.rueckwaertsBehoerde`), dazwischen `offen`.
 
 ## Nicht modelliert
 
@@ -47,7 +49,7 @@ nur, was offen sein muss.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 10 bis 12 K-VbegG 2023 (Eintragungsrecht, Zeiten) | `unterstuetzt_nicht_nochmals`, `online_grenze`, `mindestoeffnung_grenzen`, `kundmachung_grenze`
+-- Modultabelle: §§ 10 bis 12 K-VbegG 2023 (Eintragungsrecht, Zeiten) | `unterstuetzt_nicht_nochmals`, `online_grenze`, `mindestoeffnung_grenzen`, `kundmachung_grenze_ktn`
 
 namespace AustrianLawLean.KtnVbegG.Eintragung
 
@@ -132,18 +134,22 @@ theorem mindestoeffnung_grenzen :
   decide
 
 /-- § 11 Abs 1: Die Kundmachung der Orte und Stunden erfolgt spätestens sechs Wochen vor Beginn des Eintragungszeitraums. Zurückgerechnete
-    Frist: Fällt der rechnerische Tag auf einen Sonn- oder Feiertag, ist zwischen ihm und dem vorangehenden Werktag `offen`; für Einleitungsanträge vor dem 1. Juli 2025 (altes Gesetz, § 22 Abs 3) ist alles `offen`. -/
+    Frist: Fällt der rechnerische Tag auf einen nach § 33 Abs 2 AVG freien Tag (auch Samstag), ist zwischen ihm und dem vorangehenden nicht
+    freien Tag `offen`; für Einleitungsanträge vor dem 1. Juli 2025 (altes Gesetz, § 22 Abs 3) ist alles `offen`. -/
 def kundmachungRechtzeitig (einleitungsantrag kundmachung beginn : Datum) : Wertung :=
   if Datum.le geltungsbeginn einleitungsantrag && Datum.le geltungsbeginn beginn then
-    (Fristfunktion.rueckwaerts.ende argKalender (beginn.toTag - 42)).rechtzeitig kundmachung.toTag
+    (Fristfunktion.rueckwaertsBehoerde.ende argKalender (beginn.toTag - 42)).rechtzeitig kundmachung.toTag
   else .offen
 
 /-- Beginn Freitag, 15. Oktober 2027: spätestens am 3. September. Beginn Donnerstag, 8. Juli 2027: der 42. Tag davor ist Fronleichnam
-    (27. Mai); am 26. ja, am 27. offen, am 28. nein. -/
-theorem kundmachung_grenze :
+    (27. Mai); am 26. ja, am 27. offen, am 28. nein. Beginn Samstag, 16. Oktober 2027: der 42. Tag davor ist Samstag, 4. September; am
+    3. ja, am 4. offen, am 5. nein. -/
+theorem kundmachung_grenze_ktn :
     kundmachungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 9, 3⟩ ⟨2027, 10, 15⟩ = .ja ∧ kundmachungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 9, 4⟩ ⟨2027, 10, 15⟩ = .nein ∧
     kundmachungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 5, 26⟩ ⟨2027, 7, 8⟩ = .ja ∧ kundmachungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 5, 27⟩ ⟨2027, 7, 8⟩ = .offen ∧
-    kundmachungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 5, 28⟩ ⟨2027, 7, 8⟩ = .nein ∧ kundmachungRechtzeitig ⟨2025, 6, 30⟩ ⟨2027, 9, 3⟩ ⟨2027, 10, 15⟩ = .offen := by
+    kundmachungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 5, 28⟩ ⟨2027, 7, 8⟩ = .nein ∧
+    kundmachungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 9, 3⟩ ⟨2027, 10, 16⟩ = .ja ∧ kundmachungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 9, 4⟩ ⟨2027, 10, 16⟩ = .offen ∧
+    kundmachungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 9, 5⟩ ⟨2027, 10, 16⟩ = .nein ∧ kundmachungRechtzeitig ⟨2025, 6, 30⟩ ⟨2027, 9, 3⟩ ⟨2027, 10, 15⟩ = .offen := by
   decide +kernel
 
 end AustrianLawLean.KtnVbegG.Eintragung

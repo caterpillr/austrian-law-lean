@@ -35,9 +35,9 @@ Vermutung der Unverlässlichkeit (`LVB40007514`, am 31. Dezember 2021 gelesen). 
 * **„wegen … Diebstahls“:** Abs 4 lit a zählt die vorsätzliche, mit mehr als einjähriger Freiheitsstrafe bedrohte Handlung, den
   Diebstahl von Fischen oder Geräten, die Sachbeschädigung an Geräten und den Eingriff in ein fremdes Fischereirecht nebeneinander auf.
   Ob eine Verurteilung getilgt ist oder der beschränkten Auskunft unterliegt, ist Eingabe.
-* **Drei Jahre vor der Bestellung:** Gezählt werden Bestrafungen an oder nach dem Tag drei Jahre vor der Bestellung und vor oder
-  an ihrem Tag. Ob der Tag, der genau drei Jahre zurückliegt, noch dazugehört, sagt der Text nicht: Dort ist die Verlässlichkeit
-  offen, wenn es auf ihn ankommt.
+* **Drei Jahre vor der Bestellung:** Sicher gezählt werden Bestrafungen nach dem Tag drei Jahre vor der Bestellung und vor ihrem Tag.
+  Ob der Tag, der genau drei Jahre zurückliegt, noch dazugehört und ob eine Bestrafung am Tag der Bestellung „vor der Bestellung“ liegt,
+  sagt der Text nicht: Dort ist die Verlässlichkeit offen, wenn es auf diese Tage ankommt.
 * **„Inländer“ (§ 20 Abs 3 lit a):** Das Gesetz erklärt den Begriff nicht; wer dazugehört, ist Eingabe. Ob Unionsrecht eine
   Gleichstellung verlangt, ist nicht geprüft.
 * **Gründe in lit c:** Greift keine Vermutung nach Abs 4, bleibt die Verlässlichkeit eine Wertung.
@@ -106,12 +106,14 @@ structure Vorgeschichte where
   strafen : List Datum
   deriving DecidableEq, Repr
 
-/-- Zahl der Bestrafungen nach `ab` und bis `bis` (beide Grenzen nach `ein`: `true` zählt den Tag `ab` mit). -/
+/-- Zahl der Bestrafungen zwischen `ab` und `bis`; `ein = true` zählt beide Grenztage mit, `false` keinen. -/
 def zaehle (strafen : List Datum) (ab bis : Datum) (ein : Bool) : Nat :=
-  (strafen.filter fun d => (if ein then Datum.le ab d else Datum.lt ab d) && Datum.le d bis).length
+  (strafen.filter fun d =>
+    (if ein then Datum.le ab d else Datum.lt ab d) && (if ein then Datum.le d bis else Datum.lt d bis)).length
 
 /-- § 20 Abs 4 und Abs 3 lit c: Ist die Person verlässlich? Bei einem Grund nach Abs 4 `nein`, sonst die allgemeine Wertung
-`allgemein`; hängt die Zahl der Strafen an dem Tag genau drei Jahre vor der Bestellung, ist das Ergebnis offen.
+`allgemein`; hängt die Zahl der Strafen an dem Tag genau drei Jahre vor der Bestellung oder am Tag der Bestellung selbst, ist das Ergebnis
+offen.
 
 @key p20/abs4 -/
 def verlaesslich (bestellung : Datum) (v : Vorgeschichte) (allgemein : Wertung) : Option Wertung :=
@@ -124,10 +126,12 @@ def verlaesslich (bestellung : Datum) (v : Vorgeschichte) (allgemein : Wertung) 
       else if 2 < weit then und offen allgemein
       else allgemein
 
-/-- Bestellung am 1. März 2026: Drei Strafen seit März 2023 machen unverlässlich, zwei nicht; eine Strafe vom 1. März 2023 zählt nur
-vielleicht, eine vom 28. Februar 2023 nicht. -/
+/-- Bestellung am 1. März 2026: Drei Strafen seit März 2023 und vor der Bestellung machen unverlässlich, zwei nicht; eine Strafe vom
+1. März 2023 oder vom 1. März 2026 zählt nur vielleicht, eine vom 28. Februar 2023 nicht. -/
 theorem verlaesslich_drei_strafen :
-    verlaesslich ⟨2026, 3, 1⟩ ⟨false, [⟨2024, 1, 1⟩, ⟨2025, 1, 1⟩, ⟨2026, 3, 1⟩]⟩ ja = some nein ∧
+    verlaesslich ⟨2026, 3, 1⟩ ⟨false, [⟨2024, 1, 1⟩, ⟨2025, 1, 1⟩, ⟨2026, 2, 28⟩]⟩ ja = some nein ∧
+    verlaesslich ⟨2026, 3, 1⟩ ⟨false, [⟨2024, 1, 1⟩, ⟨2025, 1, 1⟩, ⟨2026, 3, 1⟩]⟩ ja = some offen ∧
+    verlaesslich ⟨2026, 3, 1⟩ ⟨false, [⟨2024, 1, 1⟩, ⟨2025, 1, 1⟩, ⟨2026, 3, 2⟩]⟩ ja = some ja ∧
     verlaesslich ⟨2026, 3, 1⟩ ⟨false, [⟨2024, 1, 1⟩, ⟨2025, 1, 1⟩]⟩ ja = some ja ∧
     verlaesslich ⟨2026, 3, 1⟩ ⟨false, [⟨2023, 3, 1⟩, ⟨2025, 1, 1⟩, ⟨2026, 1, 1⟩]⟩ ja = some offen ∧
     verlaesslich ⟨2026, 3, 1⟩ ⟨false, [⟨2023, 2, 28⟩, ⟨2025, 1, 1⟩, ⟨2026, 1, 1⟩]⟩ ja = some ja := by decide

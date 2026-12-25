@@ -51,6 +51,11 @@ mit `none`.
 * **COVID-19:** Die Fristenunterbrechung des Jahres 2020 ist nicht gerechnet. Berührt eine Frist die Zeit vom 22. März bis
   30. April 2020, antworten die Fristfunktionen mit `none` (bei rückwärts gerechneten Fristen: wenn ihr letzter Tag darin liegt).
 * **Beanstandung innerhalb eines Monats:** Die Frist der Behörde beginnt mit der Vorlage und endet nach § 32 Abs 2, § 33 Abs 2 AVG.
+  Solange sie läuft (am Stichtag), ist offen, ob der Vertrag wirksam wird.
+* **Behebung:** Ist beanstandet und nicht behoben, ist es offen, solange die gesetzte Frist läuft oder keine gesetzt ist; nach ihrem Ablauf
+  wird der Vertrag nicht wirksam. Die Frist endet nach § 33 Abs 2 AVG am nächsten Werktag.
+* **Verspätete Vorlage:** § 8 Abs 4 sagt nicht, was eine Vorlage weniger als einen Monat vor Beginn bewirkt; dann ist die Wirksamkeit offen,
+  außer eine nicht behobene Beanstandung steht ohnehin entgegen.
 * **Tod eines Mitpächters:** Sind weitere Mitpächter da, ist sein Tod als „Ausscheiden“ nach Abs 2 gelesen, sodass das Pachtverhältnis
   nicht erlischt; ebenso der Verlust der Pachtfähigkeit.
 * **Beitragstermin:** Fällt der 15. Juni auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, endet die Frist am
@@ -196,37 +201,57 @@ example : vorlageRechtzeitig kalender2026 ⟨2026, 11, 30⟩ ⟨2027, 1, 1⟩ = 
     vorlageRechtzeitig kalender2026 ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = some offen ∧
     vorlageRechtzeitig kalender2026 ⟨2020, 3, 2⟩ ⟨2020, 5, 1⟩ = none := by decide +kernel
 
-/-- § 8 Abs 4 Satz 2: Wird der vorgelegte Vertrag mit dem vereinbarten Zeitpunkt wirksam? `beanstandet` ist der Tag der
-Beanstandung (`none`: keine), `behoben` sagt, ob die Gründe in der gesetzten Frist behoben wurden. Eine Beanstandung nach Ablauf des
-Monats zählt nicht. Die Frist der Behörde endet nach § 33 Abs 2 AVG am nächsten Werktag.
+/-- § 8 Abs 4 Satz 2: Wird der am `vorlage` vorgelegte Vertrag mit dem vereinbarten Zeitpunkt wirksam, soweit am `stichtag` bekannt?
+`beginn` ist der Beginn der Pachtzeit, `beanstandet` der Tag der Beanstandung (`none`: keine), `behebenBis` der letzte Tag der gesetzten
+Behebungsfrist (`none`: keine gesetzt), `behoben` sagt, ob die Gründe in der Frist behoben wurden. Eine Beanstandung nach Ablauf des Monats
+zählt nicht. Die Frist der Behörde und die Behebungsfrist enden nach § 33 Abs 2 AVG am nächsten Werktag. `none`: eine Vorlage nach dem
+Stichtag oder eine Beanstandung vor der Vorlage oder nach dem Stichtag, außerdem vor 2001 und im Frühjahr 2020. Nach Satz 3 gilt das auch
+für Änderungen rechtswirksamer Pachtverträge; `beginn` ist dann der Zeitpunkt, ab dem die Änderung gelten soll.
 
 @key p8/abs4/satz2
 @key p8/abs4/satz3 -/
-def vertragWirksam (k : Fristkalender) (vorlage : Datum) (beanstandet : Option Datum) (behoben : Bool) : Option Wertung :=
-  if Datum.lt vorlage inKraft || beanstandet.any (fun b => Datum.lt b vorlage)
-      || GrundverkehrFrist.beruehrt2020 vorlage (Datum.plusMonate vorlage 1) then none else some <|
-    match beanstandet with
-    | none => ja
-    | some b =>
-      oder (ofBool behoben)
-        (nicht ((Regel.avg33.ende k (Datum.toTag (Datum.plusMonate vorlage 1))).rechtzeitig (Datum.toTag b)))
+def vertragWirksam (k : Fristkalender) (stichtag vorlage beginn : Datum) (beanstandet behebenBis : Option Datum) (behoben : Bool) :
+    Option Wertung :=
+  if Datum.lt vorlage inKraft || Datum.lt stichtag vorlage
+      || beanstandet.any (fun b => Datum.lt b vorlage || Datum.lt stichtag b)
+      || GrundverkehrFrist.beruehrt2020 vorlage (Datum.plusMonate vorlage 1) then none else
+    (vorlageRechtzeitig k vorlage beginn).map fun rechtzeitig =>
+      let monatsende := Regel.avg33.ende k (Datum.toTag (Datum.plusMonate vorlage 1))
+      let wirksam : Wertung :=
+        if beanstandet.any (fun b => decide (Datum.toTag b ≤ monatsende.spaet)) then
+          if behoben then ja
+          else if behebenBis.any (fun f => decide (Datum.toTag (fristendeAvg33 f) < Datum.toTag stichtag)) then nein
+          else offen
+        else if Datum.toTag stichtag ≤ monatsende.spaet then offen
+        else ja
+      match rechtzeitig, wirksam with
+      | _, nein => nein
+      | ja, w => w
+      | _, _ => offen
 
-/-- Ohne Beanstandung ist der Vertrag im Modell wirksam (ausgewiesen: entfaltet die Definition). -/
-theorem wirksam_ohne_beanstandung (k : Fristkalender) (vorlage : Datum) (h : Datum.lt vorlage inKraft = false)
-    (hc : GrundverkehrFrist.beruehrt2020 vorlage (Datum.plusMonate vorlage 1) = false) (b : Bool) :
-    vertragWirksam k vorlage none b = some ja := by
-  simp [vertragWirksam, h, hc]
+/-- Vertrag ab 1. Februar 2027, vorgelegt am Montag, 2. November 2026 (Monat bis 2. Dezember): Am 2. Dezember läuft der Monat noch (offen),
+am 3. Dezember ist er ohne Beanstandung wirksam. -/
+theorem wirksam_ohne_beanstandung :
+    vertragWirksam kalender2026 ⟨2026, 12, 2⟩ ⟨2026, 11, 2⟩ ⟨2027, 2, 1⟩ none none false = some offen ∧
+    vertragWirksam kalender2026 ⟨2026, 12, 3⟩ ⟨2026, 11, 2⟩ ⟨2027, 2, 1⟩ none none false = some ja := by decide +kernel
 
-example : vertragWirksam kalender2026 ⟨2026, 10, 1⟩ none false = some ja := by decide +kernel
+/-- Beanstandet am Tag des Monatsendes: Behoben wirkt der Vertrag; solange die Frist (bis 4. Jänner 2027) läuft, ist offen, danach nicht.
+Eine Beanstandung einen Tag nach dem Monat zählt nicht. Ohne gesetzte Frist bleibt es offen. -/
+example : vertragWirksam kalender2026 ⟨2026, 12, 20⟩ ⟨2026, 11, 2⟩ ⟨2027, 2, 1⟩ (some ⟨2026, 12, 2⟩) (some ⟨2027, 1, 4⟩) true = some ja ∧
+    vertragWirksam kalender2026 ⟨2027, 1, 4⟩ ⟨2026, 11, 2⟩ ⟨2027, 2, 1⟩ (some ⟨2026, 12, 2⟩) (some ⟨2027, 1, 4⟩) false = some offen ∧
+    vertragWirksam kalender2026 ⟨2027, 1, 5⟩ ⟨2026, 11, 2⟩ ⟨2027, 2, 1⟩ (some ⟨2026, 12, 2⟩) (some ⟨2027, 1, 4⟩) false = some nein ∧
+    vertragWirksam kalender2026 ⟨2027, 1, 5⟩ ⟨2026, 11, 2⟩ ⟨2027, 2, 1⟩ (some ⟨2026, 12, 2⟩) none false = some offen ∧
+    vertragWirksam kalender2026 ⟨2026, 12, 20⟩ ⟨2026, 11, 2⟩ ⟨2027, 2, 1⟩ (some ⟨2026, 12, 3⟩) (some ⟨2027, 1, 4⟩) false = some ja := by
+  decide +kernel
 
-/-- Frühjahr 2020: keine Antwort. -/
-example : vertragWirksam kalender2026 ⟨2020, 3, 2⟩ (some ⟨2020, 4, 20⟩) false = none := by decide +kernel
-
-/-- Vorgelegt am Freitag, 2. Oktober 2026: Der Monat endet am 2. November 2026. Eine Beanstandung an diesem Tag hindert, einen Tag
-später nicht; behobene Gründe schaden nicht. -/
-example : vertragWirksam kalender2026 ⟨2026, 10, 2⟩ (some ⟨2026, 11, 2⟩) false = some nein ∧
-    vertragWirksam kalender2026 ⟨2026, 10, 2⟩ (some ⟨2026, 11, 3⟩) false = some ja ∧
-    vertragWirksam kalender2026 ⟨2026, 10, 2⟩ (some ⟨2026, 11, 2⟩) true = some ja := by decide +kernel
+/-- Verspätete Vorlage (weniger als ein Monat vor Beginn) ist offen, eine nicht behobene Beanstandung wirkt trotzdem. Eine Vorlage nach dem
+Stichtag, eine Beanstandung vor der Vorlage oder nach dem Stichtag und das Frühjahr 2020 geben keine Antwort. -/
+example : vertragWirksam kalender2026 ⟨2027, 2, 1⟩ ⟨2026, 11, 2⟩ ⟨2026, 11, 15⟩ none none false = some offen ∧
+    vertragWirksam kalender2026 ⟨2027, 2, 1⟩ ⟨2026, 11, 2⟩ ⟨2026, 11, 15⟩ (some ⟨2026, 11, 10⟩) (some ⟨2026, 12, 1⟩) false = some nein ∧
+    vertragWirksam kalender2026 ⟨2026, 11, 1⟩ ⟨2026, 11, 2⟩ ⟨2027, 2, 1⟩ none none false = none ∧
+    vertragWirksam kalender2026 ⟨2026, 12, 20⟩ ⟨2026, 11, 2⟩ ⟨2027, 2, 1⟩ (some ⟨2026, 11, 1⟩) none false = none ∧
+    vertragWirksam kalender2026 ⟨2026, 12, 20⟩ ⟨2026, 11, 2⟩ ⟨2027, 2, 1⟩ (some ⟨2026, 12, 21⟩) none false = none ∧
+    vertragWirksam kalender2026 ⟨2020, 6, 1⟩ ⟨2020, 3, 2⟩ ⟨2020, 6, 1⟩ (some ⟨2020, 4, 20⟩) none false = none := by decide +kernel
 
 /-! ## Fischereiverwalter (§ 9) -/
 

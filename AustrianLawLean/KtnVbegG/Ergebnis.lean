@@ -51,7 +51,7 @@ und ohne Eintragung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 15, 19, 22 K-VbegG 2023 (Ergebnis, Kosten) | `jede_person_einmal`, `ergebnis_grenze`, `ersatz_grenze`
+-- Modultabelle: §§ 15, 19, 22 K-VbegG 2023 (Ergebnis, Kosten) | `jede_person_einmal`, `ergebnis_grenze`, `ersatz_grenze_ktn`
 
 namespace AustrianLawLean.KtnVbegG.Ergebnis
 
@@ -108,7 +108,7 @@ def ersatzRechtzeitig (einleitungsantrag durchfuehrung zahlung : Datum) : Wertun
 
 /-- Durchführung am 1. März 2027: letzter Tag 26. April (Montag); eine Zahlung danach ist verspätet. Ende am Samstag (Durchführung 6. März,
     Ende 1. Mai 2027): bis Montag offen. Ende am Feiertag (Durchführung 11. März, Ende 6. Mai 2027, Christi Himmelfahrt): am 7. Mai offen. -/
-theorem ersatz_grenze :
+theorem ersatz_grenze_ktn :
     ersatzRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = .ja ∧ ersatzRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ = .nein ∧
     ersatzRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 6⟩ ⟨2027, 5, 3⟩ = .offen ∧ ersatzRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 6⟩ ⟨2027, 5, 4⟩ = .nein ∧
     ersatzRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 11⟩ ⟨2027, 5, 7⟩ = .offen ∧ ersatzRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 11⟩ ⟨2027, 5, 8⟩ = .nein ∧ ersatzRechtzeitig ⟨2025, 6, 30⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = .offen := by

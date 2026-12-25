@@ -22,7 +22,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Das Gesetz gilt seit dem 1. Juli 2025 (§ 22 Abs 1). Anträge auf Einleitung, die davor eingebracht wurden, richten sich nach dem Gesetz von 1975
 (§ 22 Abs 3). `stattgeben` gibt davor `none`, `loeschung` für Anmeldungen davor `offen`; die übrigen Funktionen haben kein Datum und geben das
-heutige Recht wieder.
+heutige Recht wieder. `loeschung` gibt bei unmöglichen Angaben `none` (etwa ein Einleitungsantrag vor der Anmeldung).
 
 ## Rechtsprechung
 
@@ -140,9 +140,13 @@ def letzterTagAntrag (anmeldung : Datum) : Datum := ⟨anmeldung.jahr + 1, 12, 3
 /-- § 4 Abs 7: Ist die Registrierung zu löschen? Ohne rechtzeitigen Antrag nach Ablauf des 31. Dezember des Folgejahres, oder wenn der
     Antrag unanfechtbar abgewiesen ist. `antrag` ist der Tag des Einleitungsantrags, falls gestellt. Ist der 31. Dezember ein freier Tag, ist
     bis zum nächsten Werktag `offen` (§ 33 Abs 2 AVG, Lesart). Anmeldungen vor dem 1. Juli 2025 sind `offen`. Eine zurückgezogene
-    Anmeldung ist zu streichen (§ 4 Abs 6); was nach Rücknahme des Antrags (§ 5 Abs 4) gilt, sagt der Text nicht (`offen`). -/
+    Anmeldung ist zu streichen (§ 4 Abs 6); was nach Rücknahme des Antrags (§ 5 Abs 4) gilt, sagt der Text nicht (`offen`). `none` bei
+    unmöglichen Angaben: Anmeldung oder Antrag nach `heute`, Antrag vor der Anmeldung, zurückgezogene Anmeldung mit eingebrachtem Antrag
+    (§ 4 Abs 6: nur bis zur Einbringung), Rücknahme oder Abweisung ohne Antrag. -/
 def loeschung (anmeldung : Datum) (anmeldungZurueckgezogen : Bool) (antrag : Option Datum)
-    (antragZurueckgezogen abweisungUnanfechtbar : Bool) (heute : Datum) : Wertung :=
+    (antragZurueckgezogen abweisungUnanfechtbar : Bool) (heute : Datum) : Option Wertung :=
+  if Datum.lt heute anmeldung || antrag.any (fun a => Datum.lt a anmeldung || Datum.lt heute a)
+      || (anmeldungZurueckgezogen && antrag.isSome) || ((antragZurueckgezogen || abweisungUnanfechtbar) && antrag.isNone) then none else some <|
   let verspaetet := (Fristende.rechtzeitigMitOderOhneVerschiebung (letzterTagAntrag anmeldung) (antrag.getD heute)).nicht
   if !Datum.le geltungsbeginn anmeldung then .offen
   else if anmeldungZurueckgezogen then .ja
@@ -154,16 +158,24 @@ def loeschung (anmeldung : Datum) (anmeldungZurueckgezogen : Bool) (antrag : Opt
 /-- Anmeldung 2027: der 31. Dezember 2028 ist ein Sonntag, der 1. Jänner 2029 ein Feiertag: bis zum 2. Jänner 2029 ist `offen`, ab dem 3. ist
     ohne Antrag zu löschen. Anmeldung 2028 (31. Dezember 2029, ein Montag): ab dem 1. Jänner 2030 zu löschen. -/
 theorem loeschung_grenze :
-    loeschung ⟨2027, 1, 4⟩ false none false false ⟨2028, 12, 31⟩ = .nein ∧
-    loeschung ⟨2027, 1, 4⟩ false none false false ⟨2029, 1, 2⟩ = .offen ∧
-    loeschung ⟨2027, 1, 4⟩ false none false false ⟨2029, 1, 3⟩ = .ja ∧
-    loeschung ⟨2027, 12, 30⟩ false none false false ⟨2028, 12, 31⟩ = .nein ∧
-    loeschung ⟨2028, 1, 4⟩ false none false false ⟨2029, 12, 31⟩ = .nein ∧ loeschung ⟨2028, 1, 4⟩ false none false false ⟨2030, 1, 1⟩ = .ja ∧
-    loeschung ⟨2027, 1, 4⟩ false (some ⟨2028, 12, 31⟩) false false ⟨2029, 6, 1⟩ = .nein ∧
-    loeschung ⟨2027, 1, 4⟩ false (some ⟨2027, 6, 1⟩) false true ⟨2027, 7, 1⟩ = .ja ∧
-    loeschung ⟨2025, 6, 30⟩ false none false false ⟨2027, 1, 1⟩ = .offen ∧
-    loeschung ⟨2027, 1, 4⟩ true none false false ⟨2027, 3, 1⟩ = .ja ∧
-    loeschung ⟨2027, 1, 4⟩ false (some ⟨2027, 6, 1⟩) true false ⟨2027, 7, 1⟩ = .offen := by
+    loeschung ⟨2027, 1, 4⟩ false none false false ⟨2028, 12, 31⟩ = some .nein ∧
+    loeschung ⟨2027, 1, 4⟩ false none false false ⟨2029, 1, 2⟩ = some .offen ∧
+    loeschung ⟨2027, 1, 4⟩ false none false false ⟨2029, 1, 3⟩ = some .ja ∧
+    loeschung ⟨2027, 12, 30⟩ false none false false ⟨2028, 12, 31⟩ = some .nein ∧
+    loeschung ⟨2028, 1, 4⟩ false none false false ⟨2029, 12, 31⟩ = some .nein ∧
+    loeschung ⟨2028, 1, 4⟩ false none false false ⟨2030, 1, 1⟩ = some .ja ∧
+    loeschung ⟨2027, 1, 4⟩ false (some ⟨2028, 12, 31⟩) false false ⟨2029, 6, 1⟩ = some .nein ∧
+    loeschung ⟨2027, 1, 4⟩ false (some ⟨2027, 6, 1⟩) false true ⟨2027, 7, 1⟩ = some .ja ∧
+    loeschung ⟨2025, 6, 30⟩ false none false false ⟨2027, 1, 1⟩ = some .offen ∧
+    loeschung ⟨2027, 1, 4⟩ true none false false ⟨2027, 3, 1⟩ = some .ja ∧
+    loeschung ⟨2027, 1, 4⟩ false (some ⟨2027, 6, 1⟩) true false ⟨2027, 7, 1⟩ = some .offen ∧
+    loeschung ⟨2027, 1, 4⟩ true (some ⟨2027, 6, 1⟩) false false ⟨2027, 7, 1⟩ = none ∧
+    loeschung ⟨2027, 1, 4⟩ false (some ⟨2027, 1, 3⟩) false false ⟨2027, 7, 1⟩ = none ∧
+    loeschung ⟨2027, 1, 4⟩ false (some ⟨2027, 1, 4⟩) false false ⟨2027, 7, 1⟩ = some .nein ∧
+    loeschung ⟨2027, 1, 4⟩ false (some ⟨2027, 7, 2⟩) false false ⟨2027, 7, 1⟩ = none ∧
+    loeschung ⟨2027, 1, 4⟩ false none true false ⟨2027, 7, 1⟩ = none ∧
+    loeschung ⟨2027, 1, 4⟩ false none false true ⟨2027, 7, 1⟩ = none ∧
+    loeschung ⟨2027, 1, 4⟩ false none false false ⟨2027, 1, 3⟩ = none := by
   decide +kernel
 
 /-- Die Rücknahme der Anmeldung endet mit dem Antrag, die des Antrags mit der Entscheidung. -/

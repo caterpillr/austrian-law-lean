@@ -55,7 +55,8 @@ antworten die Funktionen mit `none`.
   Einlangen verstrichene Zeit. Beide sind Eingaben; gehen sie auseinander, ist das Ergebnis offen.
 * **§ 13 Abs 1, „Ausnahmen hievon“:** Sicher erfasst sie die Mindestdauer. Ob sie auch die Teilung oder Sonderung erlaubt, ist offen.
 * **§ 13 Abs 3 bei Veränderungen:** Satz 1 setzt voraus, dass keine eingetreten sind; Satz 2 ordnet eine Neufestsetzung des Zinses an.
-  Ob der Vertrag dann mit neuem Zins weiterläuft, ist offen.
+  Ob der Vertrag dann mit neuem Zins weiterläuft, ist offen. Die Zusage des gleichen Pachtzinses wird darum nur verlangt, wenn keine
+  Veränderung eingetreten ist; bei Veränderung oder offener Veränderung entscheidet sie nichts.
 * **COVID-19:** Die Fristenunterbrechung des Jahres 2020 ist nicht gerechnet. Berührt eine Frist die Zeit vom 22. März bis
   30. April 2020, antworten die Fristfunktionen mit `none` (bei rückwärts gerechneten Fristen: wenn ihr letzter Tag darin liegt).
 
@@ -80,6 +81,9 @@ diesen Bestimmungen gefunden.
 * @nicht-modelliert 20000446/p13/abs7: Verbot der Unterverpachtung; in `Aufsicht` als Straftatbestand.
 * @nicht-modelliert 20000446/p13/abs8: Widerruf der Genehmigung; Wertung ohne Schwellen.
 * @nicht-modelliert 20000446/p17/abs2: Neufestsetzung des Zinses bei Zuwachs oder Abfall; Höhe nach Ermessen.
+* @nicht-modelliert 20000446/p18/t1/satz2: Form der Sicherstellung (Bargeld, mündelsichere Wertpapiere, Sparbücher, Bürgschaftserklärung);
+  ob eine Erklärung „geeignet“ ist, ist eine Wertung ohne Schwelle.
+* @nicht-modelliert 20000446/p18/t1/satz3: Zinsen fließen dem Pächter zu; keine Voraussetzung.
 * @nicht-modelliert 20000446/p18/t1/satz6: Verfall der Sicherstellung bei eigenmächtiger Lösung des Pachtverhältnisses (Befugnis).
 * @nicht-modelliert 20000446/p20/abs1: Auflösungsgründe durch den Magistrat (Befugnis, an Mahnung und Wertungen geknüpft).
 * @nicht-modelliert 20000446/p20/abs2: Haftung bei Auflösung nur bei Verschulden.
@@ -112,16 +116,16 @@ def covidBeruehrt (von bis : Datum) : Bool := GrundverkehrFrist.beruehrt2020 von
 Fischereizweige), Dauer in Monaten, `besondererFall` für die Ausnahme (ob sie auch die Teilung erfasst, ist offen). Die Genehmigung ist zusätzlich nötig.
 
 @key p13/abs1/satz1-2 -/
-def mindestdauerErfuellt (abschluss : Datum) (ungeteilt : Bool) (dauerMonate : Nat) (besondererFall : Wertung) : Option Wertung :=
+def pachtbedingungenErfuellt (abschluss : Datum) (ungeteilt : Bool) (dauerMonate : Nat) (besondererFall : Wertung) : Option Wertung :=
   if Datum.lt abschluss giltAb13 then none else
     some (und (oder (ofBool ungeteilt) (und offen besondererFall)) (oder (ofBool (decide (120 ≤ dauerMonate))) besondererFall))
 
 /-- Zwölf Jahre genügen, neun nur im besonderen Fall. -/
 theorem mindestdauer_laenger :
-    mindestdauerErfuellt ⟨2026, 1, 1⟩ true 144 nein = some ja ∧ mindestdauerErfuellt ⟨2026, 1, 1⟩ true 120 nein = some ja ∧
-    mindestdauerErfuellt ⟨2026, 1, 1⟩ true 119 nein = some nein ∧ mindestdauerErfuellt ⟨2026, 1, 1⟩ true 108 offen = some offen ∧
-    mindestdauerErfuellt ⟨2026, 1, 1⟩ false 144 ja = some offen ∧ mindestdauerErfuellt ⟨2026, 1, 1⟩ false 144 nein = some nein ∧
-    mindestdauerErfuellt ⟨2019, 6, 28⟩ true 144 nein = none := by decide
+    pachtbedingungenErfuellt ⟨2026, 1, 1⟩ true 144 nein = some ja ∧ pachtbedingungenErfuellt ⟨2026, 1, 1⟩ true 120 nein = some ja ∧
+    pachtbedingungenErfuellt ⟨2026, 1, 1⟩ true 119 nein = some nein ∧ pachtbedingungenErfuellt ⟨2026, 1, 1⟩ true 108 offen = some offen ∧
+    pachtbedingungenErfuellt ⟨2026, 1, 1⟩ false 144 ja = some offen ∧ pachtbedingungenErfuellt ⟨2026, 1, 1⟩ false 144 nein = some nein ∧
+    pachtbedingungenErfuellt ⟨2019, 6, 28⟩ true 144 nein = none := by decide
 
 /-- § 13 Abs 1 Satz 3: letzter Tag für das Ansuchen um Genehmigung (vier Wochen nach Vertragsabschluss).
 
@@ -137,19 +141,26 @@ example : ansuchenEnde (argKalender) ⟨2026, 4, 7⟩ = some (.am (Datum.toTag �
     ansuchenEnde (argKalender) ⟨2019, 1, 1⟩ = none := by decide +kernel
 
 /-- § 13 Abs 3: Kann der Vertrag auf weitere zehn Jahre ohne neue Genehmigung in Geltung bleiben (eine Möglichkeit, kein Zwang)?
-`bisher` in Monaten. Bei Veränderungen, die einen anderen Zins angemessen machen, offen (Satz 2: Neufestsetzung des Zinses).
+`bisher` in Monaten. Ohne Veränderung braucht es die Zusage des gleichen Zinses (`gleicherZins`); bei Veränderungen, die einen anderen Zins
+angemessen machen, offen (Satz 2: Neufestsetzung des Zinses), ohne dass es auf die Zusage ankommt. Fehlt eine andere Voraussetzung, `nein`.
 
 @key p13/abs3 -/
 def verlaengerungOhneGenehmigung (tag : Datum) (bisher : Nat) (pflichtenErfuellt ohneUebertretung gleicherZins : Bool)
     (veraenderungen : Wertung) : Option Wertung :=
   if Datum.lt tag giltAb13 then none else
-    some (und (ofBool (decide (120 ≤ bisher) && pflichtenErfuellt && ohneUebertretung && gleicherZins)) (oder (nicht veraenderungen) offen))
+    some (und (ofBool (decide (120 ≤ bisher) && pflichtenErfuellt && ohneUebertretung))
+      (oder (und (nicht veraenderungen) (ofBool gleicherZins)) (und veraenderungen offen)))
 
 example : verlaengerungOhneGenehmigung ⟨2026, 1, 1⟩ 120 true true true nein = some ja ∧
     verlaengerungOhneGenehmigung ⟨2026, 1, 1⟩ 119 true true true nein = some nein ∧
     verlaengerungOhneGenehmigung ⟨2026, 1, 1⟩ 120 true false true offen = some nein ∧
     verlaengerungOhneGenehmigung ⟨2026, 1, 1⟩ 120 true true true offen = some offen ∧
-    verlaengerungOhneGenehmigung ⟨2026, 1, 1⟩ 120 true true true ja = some offen := by decide
+    verlaengerungOhneGenehmigung ⟨2026, 1, 1⟩ 120 true true true ja = some offen ∧
+    verlaengerungOhneGenehmigung ⟨2026, 1, 1⟩ 120 true true false ja = some offen ∧
+    verlaengerungOhneGenehmigung ⟨2026, 1, 1⟩ 120 true true false nein = some nein ∧
+    verlaengerungOhneGenehmigung ⟨2026, 1, 1⟩ 120 true true false offen = some offen ∧
+    verlaengerungOhneGenehmigung ⟨2026, 1, 1⟩ 119 true true false offen = some nein ∧
+    verlaengerungOhneGenehmigung ⟨2026, 1, 1⟩ 120 false true true ja = some nein := by decide
 
 /-- § 13 Abs 5: Ist ein Fischzuchtverein bevorzugt? Angebot und Jahresertragswert in Cent; 40 vH sind erfüllt, wenn
 `100 · angebot ≥ 40 · ertragswert`.
@@ -236,7 +247,7 @@ example : ausscheidungsantragRechtzeitig kalender2026 ⟨2026, 12, 31⟩ ⟨2027
 /-- § 18 Satz 1: letzter Tag für den Erlag (in Höhe eines Jahrespachtzinses, zwei Wochen nach Rechtskraft), mit der gewählten
 Verschieberegel.
 
-@key p18/t1/satz1-3 -/
+@key p18/t1/satz1 -/
 def erlagEnde (k : Fristkalender) (r : Regel) (rechtskraft : Datum) : Option Ende :=
   if Datum.lt rechtskraft giltAb18 || covidBeruehrt rechtskraft (Datum.plusTage rechtskraft 14) then none
   else some (r.ende k (Datum.toTag (Datum.plusTage rechtskraft 14)))
@@ -288,13 +299,13 @@ def binnenDreiMonaten (k : Fristkalender) (beginn erklaert : Datum) : Wertung :=
   (Regel.avg33.ende k (Datum.toTag (Datum.plusMonate beginn 3))).rechtzeitig (Datum.toTag erklaert)
 
 /-- § 20 Abs 3 am Tag `heute`. Erklärungen und Einantwortung nach `heute` zählen noch nicht. Die Pacht erlischt erst mit Ablauf der
-jeweiligen Frist von drei Monaten. `none`: vor 2014, vor dem Tod, wenn eine Frist das Frühjahr 2020 berührt, wenn die Erben schon
+jeweiligen Frist von drei Monaten. `none`: vor 2014, vor dem Tod, bei einer Einantwortung vor dem Tod, wenn eine Frist das Frühjahr 2020 berührt, wenn die Erben schon
 vor der Einantwortung erklärt haben (§ 20 Abs 3 verlangt die Erklärung „nach rechtskräftiger Einantwortung“; ob eine frühere wirkt,
 sagt der Text nicht) oder wenn es auf die offene Wertung ankommt.
 
 @key p20/abs3 -/
 def nachfolge (k : Fristkalender) (f : Todesfall) (heute : Datum) : Option Nachfolge :=
-  if Datum.lt f.tod giltAb17 || Datum.lt heute f.tod || covidBeruehrt f.tod (Datum.plusMonate f.tod 3)
+  if Datum.lt f.tod giltAb17 || Datum.lt heute f.tod || f.einantwortung.any (fun e => Datum.lt e f.tod) || covidBeruehrt f.tod (Datum.plusMonate f.tod 3)
       || f.einantwortung.any (fun e => covidBeruehrt e (Datum.plusMonate e 3)) then none
   else if f.erbenErklaert.any (fun d => f.einantwortung.any (fun e => Datum.lt d e && Datum.le e heute)) then none else
     let fristLaeuft (beginn : Datum) : Option Nachfolge :=
@@ -327,7 +338,9 @@ example : nachfolge kalender2026 musterTod ⟨2026, 10, 1⟩ = some .eingetreten
     nachfolge kalender2026 { musterTod with vorlaeufigErklaert := none } ⟨2026, 5, 11⟩ = some .vorlaeufig ∧
     nachfolge kalender2026 { musterTod with vorlaeufigErklaert := none } ⟨2026, 5, 12⟩ = some .erloschen ∧
     nachfolge kalender2026 { musterTod with einantwortung := none } ⟨2027, 1, 1⟩ = some .vorlaeufig ∧
-    nachfolge kalender2026 musterTod ⟨2026, 2, 9⟩ = none := by decide +kernel
+    nachfolge kalender2026 musterTod ⟨2026, 2, 9⟩ = none ∧
+    nachfolge kalender2026 { musterTod with einantwortung := some ⟨2026, 2, 9⟩, erbenErklaert := none } ⟨2026, 3, 1⟩ = none := by
+  decide +kernel
 
 /-- § 20 Abs 4: Mit dem Untergang der juristischen Person erlischt die Pacht.
 
