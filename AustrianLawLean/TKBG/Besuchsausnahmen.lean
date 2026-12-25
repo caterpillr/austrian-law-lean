@@ -360,4 +360,6 @@ theorem strafe_faelle :
     hoechststrafe modellBeginn true false .offen = .offen ∧ hoechststrafe ⟨2022, 12, 31⟩ true false .nein = .offen := by
   decide
 
+example : fernbleibenGerechtfertigt modellBeginn .aussergewoehnlich = .ja := by decide
+
 end AustrianLawLean.TKBG.Besuchsausnahmen

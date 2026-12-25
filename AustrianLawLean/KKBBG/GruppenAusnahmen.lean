@@ -407,4 +407,7 @@ theorem hauptferien_grenzen :
     hauptferienZulaessig false 24 30 20 = some false ∧ hauptferienZulaessig false 24 24 24 = some true ∧ hauptferienZulaessig true 24 10 11 = none := by
   decide
 
+example : belegungZulaessig 2026 none ⟨.alterserweitertKleinkinder, 10, 2, 10, 2, 0, 0⟩ ≠ some .offen ∧
+    belegungZulaessig 2026 none ⟨.alterserweitertKinder, 10, 2, 0, 0, 10, 2⟩ ≠ some .offen := by decide
+
 end AustrianLawLean.KKBBG.GruppenAusnahmen

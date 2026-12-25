@@ -494,4 +494,7 @@ theorem strafrahmen_faelle :
     ausmassStrafbar ⟨2024, 9, 1⟩ = true := by
   decide
 
+example : aufnahmeStand ⟨2023, 3, 1⟩ none ⟨2023, 5, 1⟩ = .offen ∧ aufnahmeStand beginnAbs4 none beginnAbs4 ≠ .offen := by
+  decide +kernel
+
 end AustrianLawLean.KKBBG.Besuchsausnahmen

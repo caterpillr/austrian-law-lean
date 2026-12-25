@@ -352,4 +352,7 @@ theorem kleingruppe_grenzen :
     kleingruppeZulaessig ⟨2022, 12, 31⟩ .kleinkinderkrippe 6 true .ja = .offen := by
   decide
 
+example : teilungZulaessig modellBeginn .krippe true 480 20 = .ja ∧
+    teilungZulaessig modellBeginn .integrationKrippe true 480 20 = .ja := by decide
+
 end AustrianLawLean.TKBG.GruppenAusnahmen

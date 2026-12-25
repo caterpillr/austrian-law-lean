@@ -54,4 +54,7 @@ theorem einzelne_tage_hoechstens_35 (t w : Nat) (h : fuenfWochen (.einzelneTage 
     · omega
     · contradiction
 
+example : fuenfWochen (.einzelneTage 5 1) = .ja ∧ fuenfWochen (.einzelneTage 35 7) = .ja ∧
+    fuenfWochen (.einzelneTage 5 8) = .offen := by decide
+
 end AustrianLawLean.Grundlagen.Urlaubswochen

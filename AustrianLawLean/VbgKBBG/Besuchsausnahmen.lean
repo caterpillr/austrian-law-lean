@@ -296,4 +296,8 @@ theorem meldung_nicht_strafbar :
     hoechststrafe ⟨2023, 1, 1⟩ .betreuungNichtWieAusnahme = some (some 44000) ∧
     hoechststrafe ⟨2022, 12, 31⟩ .anmeldungOderBesuch = none := by decide
 
+example : fernbleibenGerechtfertigt inKraft .aussergewoehnlich = .ja := by decide
+
+example : ausnahmeWirkt ⟨2027, 6, 1⟩ none ⟨2027, 6, 1⟩ = .ja := by decide
+
 end AustrianLawLean.VbgKBBG.Besuchsausnahmen

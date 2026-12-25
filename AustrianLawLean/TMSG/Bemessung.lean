@@ -501,4 +501,6 @@ theorem zuschlag_haelt_deckel (e m z a : Nat) (he : e ≤ deckel) (h : zuschlaeg
     omega
   · contradiction
 
+example : verordnungsHoechstbetrag ⟨2026, 7, 1⟩ .imst 5000000 false = some 2981 := by decide +kernel
+
 end AustrianLawLean.TMSG.Bemessung
