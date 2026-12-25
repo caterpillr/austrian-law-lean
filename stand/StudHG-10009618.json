@@ -106,7 +106,10 @@
         "AustrianLawLean/StudHG/Entgelt.lean",
         "AustrianLawLean/StudHG/Heimbetrieb.lean"
       ],
-      "notiz": "nur Abs 1 zitiert"
+      "notiz": "nur Abs 1 zitiert",
+      "historisch": [
+        "NOR12121599"
+      ]
     },
     {
       "kurz": "StudHG",
@@ -121,7 +124,10 @@
         "AustrianLawLean/StudHG/Heimbetrieb.lean",
         "AustrianLawLean/StudHG/Statut.lean"
       ],
-      "notiz": "nur Abs 3 Satz 3 und 4 zitiert"
+      "notiz": "nur Abs 3 Satz 3 und 4 zitiert",
+      "historisch": [
+        "NOR12128403"
+      ]
     },
     {
       "kurz": "StudHG",
@@ -160,6 +166,9 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/StudHG/Entgelt.lean"
+      ],
+      "historisch": [
+        "NOR12121598"
       ]
     },
     {
@@ -173,6 +182,9 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/StudHG/Schlichtung.lean"
+      ],
+      "historisch": [
+        "NOR12128408"
       ]
     },
     {
@@ -199,6 +211,9 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/StudHG/Statut.lean"
+      ],
+      "historisch": [
+        "NOR12128397"
       ]
     },
     {
@@ -212,6 +227,9 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/StudHG/Statut.lean"
+      ],
+      "historisch": [
+        "NOR12121594"
       ]
     },
     {
@@ -225,6 +243,9 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/StudHG/Statut.lean"
+      ],
+      "historisch": [
+        "NOR12128401"
       ]
     }
   ],
