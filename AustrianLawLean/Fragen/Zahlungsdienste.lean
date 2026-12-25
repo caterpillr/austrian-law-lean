@@ -63,8 +63,8 @@ open ZaDiG.NichtAutorisiert in
     zugänglich gemacht, endet die Frist spätestens 13 Monate nach dem Tag der Belastung (§ 65 Abs 1
     ZaDiG 2018); für Verbraucher darf nichts anderes vereinbart werden. -/
 theorem frage_berichtigung_nach_14_monaten :
-    ruegeVersaeumt true (ruegefristMonate true none) 0 14 = true := by
-  decide
+    ruegeVersaeumt true (ruegefristMonate true none) ⟨2027, 1, 4⟩ ⟨2028, 3, 4⟩ = .ja := by
+  decide +kernel
 
 open ZaDiG.NichtAutorisiert in
 /-- **Frage:** Ein angeblicher Bankmitarbeiter hat mich angerufen, und ich habe die Überweisungen

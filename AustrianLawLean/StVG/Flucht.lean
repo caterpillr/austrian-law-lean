@@ -57,14 +57,12 @@ Abgefragt am 23. Dezember 2026: RIS Justiz unter der Norm § 106 StVG (3 Rechtss
 
 ## Spannungen
 
-### Verweis in § 106 Abs 1 ohne Gesetzesbezeichnung
-Die Anmerkung des RIS zeigt, dass die Novelle 2026 den Verweis auf ‚§§ 122 Abs. 3 sowie 121 Abs. 2 und 3‘ um ‚StPO‘ ergänzen sollte und die Anordnung nicht durchführbar war; im Text steht zudem ein einzelnes Anführungszeichen. Gemeint sind nach dem Zusammenhang die Bestimmungen der StPO über die Durchsuchung, das StVG selbst hat unter diesen Nummern Regeln über Beschwerden und Aufsicht. Fehlerseite `stvg-106-abs-1-verweis-122-121`.
-
-### Verweis in § 106a Abs 1 auf aufgehobene Absätze
-§ 106a Abs 1 nennt Exekutivbefugnisse ‚nach den §§ 101 Abs. 4 und 5, 104 bis 106‘; § 101 Abs 4 und 5 sind seit 1. November 2026 aufgehoben (ihr Inhalt steht in § 101b). Fehlerseite `stvg-106a-abs-1-verweis-101-abs-4-und-5`.
-
 **Formulierungsfragen ohne erkennbare Folge:**
 * § 106 Abs 2a nennt ‚144 bis 148‘ StPO; § 146 StPO gibt es in der heutigen Fassung nicht mehr, die Spanne umfasst die übrigen Paragraphen.
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* **Verweis in § 106a Abs 1 auf aufgehobene Absätze.** § 106a Abs 1 nennt Exekutivbefugnisse ‚nach den §§ 101 Abs. 4 und 5, 104 bis 106‘; § 101 Abs 4 und 5 sind seit 1. November 2026 aufgehoben (ihr Inhalt steht in § 101b). Fehlerseite `stvg-106a-abs-1-verweis-101-abs-4-und-5`.
+* **Verweis in § 106 Abs 1 ohne Gesetzesbezeichnung.** Die Anmerkung des RIS zeigt, dass die Novelle 2026 den Verweis auf ‚§§ 122 Abs. 3 sowie 121 Abs. 2 und 3‘ um ‚StPO‘ ergänzen sollte und die Anordnung nicht durchführbar war; im Text steht zudem ein einzelnes Anführungszeichen. Gemeint sind nach dem Zusammenhang die Bestimmungen der StPO über die Durchsuchung, das StVG selbst hat unter diesen Nummern Regeln über Beschwerden und Aufsicht. Fehlerseite `stvg-106-abs-1-verweis-122-121`.
 
 ## Befunde
 

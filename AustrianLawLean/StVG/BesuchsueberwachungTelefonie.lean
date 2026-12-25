@@ -35,8 +35,9 @@ Abgefragt am 23. Dezember 2026: RIS Justiz unter der Norm § 95, § 96 und § 96
 
 ## Spannungen
 
-### Besuche der geschützten Stellen außerhalb der Besuchszeiten
-§ 96 Abs 1 lässt diese Besuche ‚auch außerhalb der im § 93 Abs. 1 genannten Zeitabstände während der Amtsstunden‘ zu. § 94 Abs 1 Satz 1 erlaubt Besuche außerhalb der Besuchszeiten nur in den Fällen des § 93 Abs 2 (Modul zu den §§ 93 und 94). Lesart A: § 96 Abs 1 ist die besondere Regel, die ganze Amtszeit steht offen. Lesart B: § 96 Abs 1 befreit nur von den Zeitabständen, nicht von den Besuchszeiten. Liegen die Amtsstunden außerhalb der Besuchszeiten, gibt das Modell ‚offen‘ aus. Außerhalb der Amtsstunden sagt § 96 Abs 1 nichts, weil die Bestimmung nur erweitert (‚auch‘): Das Modell gibt ‚nicht geregelt‘ aus. Für diese Zeit gilt § 94 Abs 1 weiter (Besuche während der Besuchszeiten, etwa am Abend; außerhalb davon `PaketeUndBesuche.besuchAusserhalbDerZeiten`).
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* **Besuche der geschützten Stellen außerhalb der Besuchszeiten.** § 96 Abs 1 lässt diese Besuche ‚auch außerhalb der im § 93 Abs. 1 genannten Zeitabstände während der Amtsstunden‘ zu. § 94 Abs 1 Satz 1 erlaubt Besuche außerhalb der Besuchszeiten nur in den Fällen des § 93 Abs 2 (Modul zu den §§ 93 und 94). Lesart A: § 96 Abs 1 ist die besondere Regel, die ganze Amtszeit steht offen. Lesart B: § 96 Abs 1 befreit nur von den Zeitabständen, nicht von den Besuchszeiten. Liegen die Amtsstunden außerhalb der Besuchszeiten, gibt das Modell ‚offen‘ aus. Außerhalb der Amtsstunden sagt § 96 Abs 1 nichts, weil die Bestimmung nur erweitert (‚auch‘): Das Modell gibt ‚nicht geregelt‘ aus. Für diese Zeit gilt § 94 Abs 1 weiter (Besuche während der Besuchszeiten, etwa am Abend; außerhalb davon `PaketeUndBesuche.besuchAusserhalbDerZeiten`).
 
 ## Befunde
 

@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.ABGB.Schadenersatz
+import AustrianLawLean.Grundlagen.MaterielleFrist
 
 /-!
 # Nicht autorisierte Zahlungen: Zustimmung, Erstattung und Haftung des Zahlers (§§ 55, 58, 63, 65 bis 68 ZaDiG 2018)
@@ -207,9 +208,9 @@ einschlägig befunden: OGH 10 Ob 56/25w (13.01.2026, Zahlungen autorisiert, Schu
 
 **Annahmen:** (1) Der Grad der Verletzung einer Pflicht nach § 63 (leicht, grob, Vorsatz) ist ein
 Parameter des Aufrufers; ob etwa die Preisgabe von PIN und TAN auf einer gefälschten Bankseite grob
-fahrlässig ist, ist Beurteilung des Einzelfalls und nicht modelliert. (2) Zeitpunkte sind ganze
-Monate, Geschäftstage ganze Zahlen; „13 Monate nach dem Tag der Belastung“ heißt im Modell „höchstens
-13 Monate später“. (3) Die Wirkung eines Verschuldens, das bei der Verletzung keiner Pflicht nach § 63
+fahrlässig ist, ist Beurteilung des Einzelfalls und nicht modelliert. (2) Die Rügefrist wird aus
+Daten gerechnet, Geschäftstage sind ganze Zahlen; „13 Monate nach dem Tag der Belastung“ endet am Tag, der der
+Belastung 13 Monate später entspricht, ein freier letzter Tag rückt ihn (materielle Frist, `inFrist`). (3) Die Wirkung eines Verschuldens, das bei der Verletzung keiner Pflicht nach § 63
 vorliegt, ist `.keines`. (4) Der Selbstbehalt von 50 Euro gilt nur, wenn die nicht autorisierten
 Zahlungsvorgänge auf einem verlorenen, gestohlenen oder missbräuchlich verwendeten Zahlungsinstrument
 beruhen (Parameter `instrumentMissbraucht`).
@@ -244,6 +245,9 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.ZaDiG.NichtAutorisiert
 
 open ABGB.Schadenersatz
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist)
 
 /-! ## Starke Kundenauthentifizierung und Zustimmung -/
 
@@ -419,11 +423,12 @@ def ruegefristMonate (verbraucher : Bool) (vereinbart : Option Nat) : Nat :=
   if verbraucher then 13 else vereinbart.getD 13
 
 /-- § 65 Abs 1 Satz 2: Hat der Zahlungsdienstleister die Angaben nach dem 3. Hauptstück mitgeteilt
-    oder zugänglich gemacht, ist die Berichtigung versäumt, wenn die Rüge später als die Frist nach
-    der Belastung erfolgt (Monate seit einem Bezugspunkt). Ohne Mitteilung der Angaben gibt es diese
-    Frist nicht. Die Unverzüglichkeit der Rüge (Satz 1) ist nicht modelliert. -/
-def ruegeVersaeumt (angabenMitgeteilt : Bool) (fristMonate belastungMonat ruegeMonat : Nat) : Bool :=
-  angabenMitgeteilt && decide (belastungMonat + fristMonate < ruegeMonat)
+    oder zugänglich gemacht, ist die Berichtigung versäumt, wenn die Rüge (`ruege`) nach dem Ende von `fristMonate`
+    Monaten ab dem Tag der Belastung (`belastung`) erfolgt; ein freier letzter Tag rückt. Ohne Mitteilung der Angaben
+    gibt es diese Frist nicht. Die Unverzüglichkeit der Rüge (Satz 1) ist nicht modelliert. -/
+def ruegeVersaeumt (angabenMitgeteilt : Bool) (fristMonate : Nat) (belastung ruege : Datum)
+    (k : Fristende.Fristkalender := Fristende.argKalender) : Wertung :=
+  if !angabenMitgeteilt then .nein else (inFrist k (belastung.plusMonate fristMonate) ruege).nicht
 
 /-! ## Beispiele -/
 
@@ -500,17 +505,18 @@ example :
     erstattung false true 10 = .ausgesetztBetrugsverdacht := by
   decide
 
-/-- Beispiele für die Rügefrist: 13 Monate nach der Belastung noch rechtzeitig, im 14. Monat nicht
-    mehr, wenn die Angaben mitgeteilt wurden; ohne Mitteilung nie versäumt; Nichtverbraucher können
+/-- Beispiele für die Rügefrist: Belastung am 1. Jänner 2027, die Frist läuft bis 1. Februar 2028; am 1. Februar noch
+    nicht versäumt, am 2. schon, wenn die Angaben mitgeteilt wurden; ohne Mitteilung nie versäumt; Nichtverbraucher können
     eine andere Frist vereinbaren. -/
 example :
-    ruegeVersaeumt true 13 0 13 = false ∧
-    ruegeVersaeumt true 13 0 14 = true ∧
-    ruegeVersaeumt false 13 0 40 = false ∧
+    ruegeVersaeumt true 13 ⟨2027, 1, 1⟩ ⟨2028, 2, 1⟩ = .nein ∧
+    ruegeVersaeumt true 13 ⟨2027, 1, 1⟩ ⟨2028, 2, 2⟩ = .ja ∧
+    ruegeVersaeumt true 13 ⟨2027, 1, 1⟩ ⟨2028, 2, 28⟩ = .ja ∧
+    ruegeVersaeumt false 13 ⟨2027, 1, 1⟩ ⟨2029, 1, 1⟩ = .nein ∧
     ruegefristMonate true (some 3) = 13 ∧
     ruegefristMonate false (some 3) = 3 ∧
     ruegefristMonate false none = 13 := by
-  decide
+  decide +kernel
 
 /-! ## Sätze -/
 

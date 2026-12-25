@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Datum
 /-!
 # Aufenthaltstitel, Gültigkeitsdauer und Verlängerung (§§ 8, 20, 24 NAG)
 
@@ -97,8 +98,8 @@ Abgefragt: `ris.py judikatur "NAG §11" --gericht Vwgh` (für die Kernbestimmung
   24 aufeinander folgenden Monaten außerhalb des EWR; mehr Abwesenheit hilft nie
   (`abwesenheit_nie_besser`).
 
-**Annahmen:** (1) Zeiträume sind ganze Monate beziehungsweise (bei Anträgen) die Lage des Antrags
-(`Lage`); die tagesgenaue Berechnung von „drei Monate vor Ablauf“ und „zwei Wochen nach Wegfall“ ist
+**Annahmen:** (1) Regeldauern und Abwesenheiten sind ganze Monate; die sechs Monate des § 20 Abs 2 werden aus Daten
+gerechnet; bei Anträgen zählt die Lage des Antrags (`Lage`); die tagesgenaue Berechnung von „drei Monate vor Ablauf“ und „zwei Wochen nach Wegfall“ ist
 nicht modelliert. (2) Die Regeldauer nach § 20 Abs 1 und 1a wird nur für Titel angegeben, für die dieses
 Modul keine eigene Dauerregel kennt; Titel mit Sonderdauer (Blaue Karte EU, Forscher, Aufenthaltsbewilligung,
 Art 50 EUV) liefern `none`. Die Dauer der „Rot-Weiß-Rot – Karte“ (zwei Jahre, § 41 Abs 5) steht in
@@ -122,6 +123,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 8, 20, 24 NAG | `rwr_plus_hat_freien_arbeitsmarktzugang`, `drei_jahre_braucht_beides`, `nach_ablauf_nur_mit_hindernis`, `abwesenheit_nie_besser`
 
 namespace AustrianLawLean.NAG.Titel
+
+open AustrianLawLean.Grundlagen (Datum)
 
 /-- Die Aufenthaltstitel des § 8 Abs 1 NAG, Z 1 bis 13. -/
 inductive Titel where
@@ -255,11 +258,18 @@ inductive Beginn where
   | ausstellung
   deriving DecidableEq, Repr
 
-/-- § 20 Abs 2 Satz 1: Anschluss, wenn seit Ablauf „nicht mehr als sechs Monate“ vergangen sind. -/
-def beginnVerlaengert (monateSeitAblauf : Nat) : Beginn :=
-  if monateSeitAblauf ≤ 6 then .anschluss else .ausstellung
+/-- § 20 Abs 2 Satz 1: Anschluss an den letzten Titel, wenn seit dessen letztem Tag (`letzterTag`) am Tag `stichtag`
+    „nicht mehr als sechs Monate vergangen sind“: bis zum Tag, der dem letzten Tag sechs Monate später entspricht,
+    einschließlich (keine Handlung, keine Verschiebung an freien Tagen; welcher Tag der maßgebliche Stichtag ist,
+    etwa die Ausstellung, sagt der Satz nicht ausdrücklich: Lesart). -/
+def beginnVerlaengert (letzterTag stichtag : Datum) : Beginn :=
+  if Datum.le stichtag (letzterTag.plusMonate 6) then .anschluss else .ausstellung
 
-example : beginnVerlaengert 6 = .anschluss ∧ beginnVerlaengert 7 = .ausstellung := by decide
+/-- § 20 Abs 2, Grenztage: letzter Tag des Titels 31. August 2027; am 29. Februar 2028 (sechs Monate später) noch Anschluss,
+    am 1. März 2028 nicht mehr. -/
+theorem beginnVerlaengert_grenztage :
+    beginnVerlaengert ⟨2027, 8, 31⟩ ⟨2028, 2, 29⟩ = .anschluss ∧
+    beginnVerlaengert ⟨2027, 8, 31⟩ ⟨2028, 3, 1⟩ = .ausstellung := by decide
 
 /-- Lage eines Antrags zum Ablauf des Titels (§ 24 Abs 1). -/
 inductive Lage where

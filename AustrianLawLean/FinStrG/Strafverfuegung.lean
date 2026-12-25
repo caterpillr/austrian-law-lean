@@ -70,7 +70,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
 open Geltung (seit)
 open Zustaendigkeit (Organ)
-open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebungBao)
 
 /-! ## Wann eine Strafverfügung ergehen darf (§ 143) -/
 
@@ -421,7 +421,7 @@ def abgesondert (a : Anlass) (rechtskraft : Datum) (antrag : Option Datum) : Abs
     | none => .antragFehlt
     | some d =>
       if Datum.lt rechtskraft ⟨2000, 1, 1⟩ then .offen
-      else match rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre rechtskraft 3) d with
+      else match rechtzeitigMitOderOhneVerschiebungBao (Datum.plusJahre rechtskraft 3) d with
         | .nein => .antragUnzulaessig
         | .ja => if u = .ja then .aufAntrag else .offen
         | .offen => .offen

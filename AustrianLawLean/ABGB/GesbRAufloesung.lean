@@ -48,7 +48,7 @@ Abfragen am 15. 12. 2026, jeweils Justiz, `ris.py judikatur "ABGB §<nr>" --text
   `ausschluss_unabhaengig_von_verbleibenden`, `stichtag_klageerhebung`).**
 * **§ 1214 Abs 2 und 3: Der Zeitpunkt des Ausscheidens hängt vom Anlass ab: Geschäftsjahresende, Konkurseröffnung oder Wirksamwerden des Beschlusses (`ausscheiden_pfaendungskuendigung`, `ausscheiden_konkurs`, `ausscheiden_beschluss`).**
 * **§ 1215 Abs 1: Bleibt nur ein Gesellschafter, erlischt die Gesellschaft ohne Liquidation, bei zwei oder mehr nicht (`erlischt_nur_bei_einem_verbleibenden`).**
-* **§ 1216: Die Auflösung einer Außengesellschaft ist bekanntzugeben, die der Innengesellschaft nicht (`bekanntgabe_nur_aussengesellschaft`).**
+* **§ 1216: Die Auflösung einer Außengesellschaft ist, soweit möglich, bekanntzugeben, die der Innengesellschaft nicht (`bekanntgabe_nur_aussengesellschaft`).**
 
 **Annahmen:** (1) Die Aufzählung des § 1208 wird als Aufzählung der Auflösungsgründe geführt; die Kündigung der Gesellschaft nach § 339 Abs 1 EO (Pfändungskündigung) steht in § 1214 und § 1216a Abs 2 als Auflösungsanlass und wird als eigener Grund geführt. (2) Die Kündigungsfrist des § 1209 Abs 1 wird rückwärts vom Geschäftsjahresende gerechnet
 (sechs Monate vor dem Ende, am gleichnamigen Tag; fehlt der Tag im früheren Monat, am Monatsletzten); der Zugang am letzten Tag genügt. Der Fristablauf an einem Samstag, Sonntag oder Feiertag ist nicht modelliert (§ 902 ABGB, siehe `Grundlagen.Fristende`). (3) Ob eine Verlängerung der Kündigungsfrist „angemessen“ ist und ob ein Grund
@@ -81,7 +81,9 @@ open AustrianLawLean.Grundlagen (Datum)
 
 /-- § 1210 Abs 1 und 2: Voraussetzungen der gerichtlichen Auflösung. `zeitAbgelaufen`: die bestimmte Dauer ist schon
     abgelaufen und die Gesellschaft nicht stillschweigend fortgesetzt (dann sagt Abs 1 nichts, die Auflösung folgt aus
-    § 1208 Z 1). Der wichtige Grund und die Klage sind dieselben wie bei der offenen Gesellschaft (§ 133 UGB). -/
+    § 1208 Z 1). Der wichtige Grund und die Klage sind dieselben wie bei der offenen Gesellschaft (§ 133 UGB).
+    * @key 10001622/p1210/abs1
+    * @key 10001622/p1210/abs2 -/
 def aufloesungsklage (k : UGB.OGAufloesung.Klaeger) (zeitAbgelaufen : Bool) (p : UGB.OGAufloesung.Pflichtverstoss)
     (sonstigerGrund : Wertung) : Wertung :=
   if zeitAbgelaufen then .offen
@@ -100,7 +102,8 @@ theorem leichte_fahrlaessigkeit_oder_sonstiger_grund :
 theorem aufloesungsklage_nach_zeitablauf_offen :
     aufloesungsklage .gesellschafter true ⟨.ja, true, false, false⟩ .nein = .offen := by decide
 
-/-- **Befund (§ 1210 Abs 3):** Der Ausschluss des Klagerechts ist auch in der GesbR nichtig (gleicher Wortlaut wie § 133 Abs 3 UGB). -/
+/-- **Befund (§ 1210 Abs 3):** Der Ausschluss des Klagerechts ist auch in der GesbR nichtig (gleicher Wortlaut wie § 133 Abs 3 UGB).
+    * @key 10001622/p1210/abs3 -/
 theorem ausschlussklausel_nichtig_gesbr : UGB.OGAufloesung.abredeNichtig .ausschluss = .ja := by decide
 
 /-! ## Auflösungsgründe (§ 1208) -/
@@ -128,7 +131,9 @@ inductive Aufloesungsgrund where
   deriving DecidableEq, Repr
 
 /-- § 1208: Führt der Anlass zur Auflösung? `vertragBestimmtAnderes`: Der Gesellschaftsvertrag bestimmt für den Anlass etwas anderes. Beim Tod gilt die Auflösung nur, „sofern sich aus dem Gesellschaftsvertrag nichts anderes ergibt“ (Z 5);
-bei den übrigen Anlässen sagt der Wortlaut zur Wirkung eines abweichenden Vertrages nichts (offen). -/
+bei den übrigen Anlässen sagt der Wortlaut zur Wirkung eines abweichenden Vertrages nichts (offen).
+    * @key 10001622/p1208/t1/satz1
+    * @key 10001622/p1208/z1-5 -/
 def fuehrtZurAufloesung (g : Aufloesungsgrund) (vertragBestimmtAnderes : Bool) : Wertung :=
   match g, vertragBestimmtAnderes with
   | .tod, true => .nein
@@ -166,7 +171,8 @@ def minusMonate (d : Datum) (n : Nat) : Datum :=
   ⟨j, m, min d.tag (Datum.tageImMonat j m)⟩
 
 /-- § 1209 Abs 1: Die Kündigung durch einen Gesellschafter kann bei einer Gesellschaft für unbestimmte Zeit nur für den Schluss eines Geschäftsjahres erfolgen und muss mindestens sechs Monate vor diesem Zeitpunkt stattfinden. Ergebnis: Geht die Kündigung
-(`zugang`) rechtzeitig für das Geschäftsjahresende (`geschaeftsjahresende`) zu? Der Zugang am letzten Tag genügt (Annahme 2). -/
+(`zugang`) rechtzeitig für das Geschäftsjahresende (`geschaeftsjahresende`) zu? Der Zugang am letzten Tag genügt (Annahme 2).
+    * @key 10001622/p1209/abs1 -/
 def kuendigungRechtzeitig (zugang geschaeftsjahresende : Datum) : Bool :=
   Datum.le zugang (minusMonate geschaeftsjahresende 6)
 
@@ -197,7 +203,9 @@ inductive Abrede where
   deriving DecidableEq, Repr
 
 /-- § 1209 Abs 2: Eine Vereinbarung, durch die das Kündigungsrecht ausgeschlossen oder in anderer Weise als durch angemessene Verlängerung der Kündigungsfrist erschwert wird, ist nichtig; das gilt nicht für Innengesellschaften.
-Ergebnis: Ist die Vereinbarung nach dieser Vorschrift nichtig? (`nein` bei Innengesellschaften heißt nur: nicht nach § 1209 Abs 2.) -/
+Ergebnis: Ist die Vereinbarung nach dieser Vorschrift nichtig? (`nein` bei Innengesellschaften heißt nur: nicht nach § 1209 Abs 2.)
+    * @key 10001622/p1209/abs2/satz1
+    * @key 10001622/p1209/abs2/satz2 -/
 def nichtigNachAbs2 (innengesellschaft : Bool) (a : Abrede) (verlaengerungAngemessen : Wertung) : Wertung :=
   if innengesellschaft then .nein
   else match a with
@@ -235,7 +243,8 @@ inductive Dauer where
   | stillschweigendFortgesetzt
   deriving DecidableEq, Repr
 
-/-- § 1211: Eine Gesellschaft auf Lebenszeit oder stillschweigend nach Zeitablauf fortgesetzt steht im Sinn der §§ 1209 und 1210 einer für unbestimmte Zeit eingegangenen gleich. -/
+/-- § 1211: Eine Gesellschaft auf Lebenszeit oder stillschweigend nach Zeitablauf fortgesetzt steht im Sinn der §§ 1209 und 1210 einer für unbestimmte Zeit eingegangenen gleich.
+    * @key 10001622/p1211/t1 -/
 def gleichUnbestimmt : Dauer → Bool
   | .bestimmt => false
   | .unbestimmt => true
@@ -255,11 +264,14 @@ theorem bestimmte_dauer_kein_kuendigungsrecht : kuendigungsrechtNach1209 .bestim
 /-! ## Ausschluss, Fortsetzung, Erlöschen (§§ 1213 bis 1216) -/
 
 /-- § 1213 Abs 1: Tritt in der Person eines Gesellschafters ein Umstand ein, der nach § 1210 für jeden der übrigen das Recht begründet, die Auflösung zu verlangen, kann das Gericht auf Klage aller übrigen statt der Auflösung den Ausschluss aussprechen.
-Der Klage steht nicht entgegen, dass nur ein Gesellschafter verbleibt. Ergebnis: Ist der Ausschluss nach diesen Voraussetzungen möglich? -/
+Der Klage steht nicht entgegen, dass nur ein Gesellschafter verbleibt. Ergebnis: Ist der Ausschluss nach diesen Voraussetzungen möglich?
+    * @key 10001622/p1213/abs1/satz1
+    * @nicht-modelliert 10001622/p1213/abs1/satz2: Die Zahl der Verbleibenden ist kein Hindernis; sie ändert nichts an der Rechnung. -/
 def ausschlussMoeglich (klageAllerUebrigen : Bool) (grundNach1210 : Wertung) (_verbleibende : Nat) : Wertung :=
   (ofBool klageAllerUebrigen).und grundNach1210
 
-/-- § 1213 Abs 2: Für die Auseinandersetzung ist die Vermögenslage in dem Zeitpunkt maßgeblich, in dem die Ausschließungsklage erhoben wird. -/
+/-- § 1213 Abs 2: Für die Auseinandersetzung ist die Vermögenslage in dem Zeitpunkt maßgeblich, in dem die Ausschließungsklage erhoben wird.
+    * @nicht-modelliert 10001622/p1213/abs2: Stichtagsanordnung; der Tag ist die Eingabe selbst, eine Rechnung gibt es nicht. -/
 def auseinandersetzungsstichtag (klageErhobenAm : Datum) : Datum := klageErhobenAm
 
 /-- **Befund (§ 1213 Abs 1):** Ohne Klage aller übrigen Gesellschafter ist der Ausschluss nach diesen Voraussetzungen nicht möglich. -/
@@ -287,7 +299,12 @@ inductive Fortsetzungsanlass where
   | uebrige
   deriving DecidableEq, Repr
 
-/-- § 1214 Abs 2 und 3: Zeitpunkt, zu dem der Gesellschafter infolge des Fortsetzungsbeschlusses ausscheidet. -/
+/-- § 1214 Abs 2 und 3: Zeitpunkt, zu dem der Gesellschafter infolge des Fortsetzungsbeschlusses ausscheidet.
+    * @key 10001622/p1214/abs1/satz3
+    * @key 10001622/p1214/abs2
+    * @key 10001622/p1214/abs3
+    * @nicht-modelliert 10001622/p1214/abs1/satz1: Beschlusskompetenz; keine Rechnung.
+    * @nicht-modelliert 10001622/p1214/abs1/satz2: Wem das Fortsetzungsrecht zusteht. -/
 def ausscheidenszeitpunkt (a : Fortsetzungsanlass) (geschaeftsjahresende beschlussWirksam konkurseroeffnung : Datum) : Datum :=
   match a with
   | .pfaendungskuendigung => geschaeftsjahresende
@@ -303,17 +320,25 @@ theorem ausscheiden_konkurs (g b k : Datum) : ausscheidenszeitpunkt .konkurs g b
 /-- **Befund (§ 1214 Abs 2):** In den übrigen Fällen scheidet er mit dem Wirksamwerden des Beschlusses aus. -/
 theorem ausscheiden_beschluss (g b k : Datum) : ausscheidenszeitpunkt .uebrige g b k = b := rfl
 
-/-- § 1215 Abs 1: Verbleibt nur noch ein Gesellschafter, erlischt die Gesellschaft ohne Liquidation und das Vermögen geht im Weg der Gesamtrechtsnachfolge auf ihn über. `false` heißt nur: § 1215 Abs 1 greift nicht. -/
+/-- § 1215 Abs 1: Verbleibt nur noch ein Gesellschafter, erlischt die Gesellschaft ohne Liquidation und das Vermögen geht im Weg der Gesamtrechtsnachfolge auf ihn über. `false` heißt nur: § 1215 Abs 1 greift nicht.
+    * @key 10001622/p1215/abs1/satz1
+    * @nicht-modelliert 10001622/p1215/abs1/satz2: Gesamtrechtsnachfolge als Rechtsfolge.
+    * @nicht-modelliert 10001622/p1215/abs1/satz3: Übertragung bücherlicher Rechte.
+    * @nicht-modelliert 10001622/p1215/abs2: Abfindung, siehe `ABGB.GesbRNachfolge`. -/
 def erlischtOhneLiquidation (verbleibende : Nat) : Bool := verbleibende == 1
 
 /-- **Befund (§ 1215 Abs 1):** Genau bei einem Verbleibenden erlischt die Gesellschaft ohne Liquidation. -/
 theorem erlischt_nur_bei_einem_verbleibenden (n : Nat) : erlischtOhneLiquidation n = true ↔ n = 1 := by
   simp [erlischtOhneLiquidation]
 
-/-- § 1216: Die Auflösung einer Außengesellschaft ist, soweit möglich, den Vertragspartnern, Gläubigern und Schuldnern mitzuteilen und auf verkehrsübliche Weise bekannt zu machen. Ergebnis: Besteht diese Pflicht? -/
-def bekanntgabePflicht (aussengesellschaft : Bool) : Bool := aussengesellschaft
+/-- § 1216: Die Auflösung einer Außengesellschaft ist, soweit möglich, den Vertragspartnern, Gläubigern und Schuldnern mitzuteilen und auf verkehrsübliche Weise bekannt zu machen. `moeglich`: Ob Mitteilung und Bekanntmachung möglich sind (Wertung). Ergebnis: Besteht diese Pflicht?
+    * @key 10001622/p1216/t1 -/
+def bekanntgabePflicht (aussengesellschaft : Bool) (moeglich : Wertung) : Wertung :=
+  if aussengesellschaft then moeglich else .nein
 
-/-- **Befund (§ 1216):** Die Bekanntgabepflicht besteht nur bei der Außengesellschaft. -/
-theorem bekanntgabe_nur_aussengesellschaft : bekanntgabePflicht true = true ∧ bekanntgabePflicht false = false := by decide
+/-- **Befund (§ 1216):** Die Bekanntgabepflicht besteht nur bei der Außengesellschaft und nur, soweit die Mitteilung möglich ist. -/
+theorem bekanntgabe_nur_aussengesellschaft :
+    bekanntgabePflicht true .ja = .ja ∧ bekanntgabePflicht true .nein = .nein ∧ bekanntgabePflicht true .offen = .offen ∧
+    bekanntgabePflicht false .ja = .nein ∧ bekanntgabePflicht false .offen = .nein := by decide
 
 end AustrianLawLean.ABGB.GesbRAufloesung
