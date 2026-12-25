@@ -8,9 +8,13 @@ Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer 20000715, Fassung vom 22. Dez
 `LSB40019490`, des § 32: `LSB40012291`, des § 33: `LSB40019494`. Geprüft ist nur die Bewilligung nach § 3 Z 1 (Berg- und Schiführer); die Canyoningführerbewilligung (Z 2) und andere Befugnisse sind
 nicht geprüft.
 
-**Geltung:** Die Antworten gelten für Entscheidungstage ab dem 1. Juli 2017; davor nicht erfasst. Das Gesetz selbst trat am 1. April 2011 in
+## Geltungsbeginn
+
+Die Antworten gelten für Entscheidungstage ab dem 1. Juli 2017; davor nicht erfasst. Das Gesetz selbst trat am 1. April 2011 in
 Kraft (§ 32 Abs 1); § 13 Abs 1 und 5 in der verwendeten Fassung LGBl Nr 35/2017 treten nach § 33 Abs 4 „mit Beginn des auf dessen
 Kundmachung folgenden Monats in Kraft“ (kundgemacht am 12. Juni 2017).
+
+## Wortlaut
 
 * **§ 13 Abs 1 (Satz und Z 1 bis 5):** „Bergsportführerbewilligungen gemäß § 3 Z 1 dürfen nur natürlichen Personen erteilt werden, die
   1. eigenberechtigt sind; 2. die österreichische Staatsbürgerschaft besitzen oder andere begünstigte Staatsangehörige im Sinn des § 1
@@ -59,12 +63,10 @@ keine Entdeckung.
 * Die Nachweise nach § 13 Abs 2, 4 und 5 (ärztliches Zeugnis, Haftpflichtbestätigung, Zeugnis über die Prüfung), die
   Anerkennung fremder Ausbildungen (§ 13 Abs 5 Satz 2) und die Dienstleistungsfreiheit (§ 6).
 * Die Canyoningführerbewilligung (§ 3 Z 2) und die Befugnisse nach § 4 und § 5.
-* § 14 Abs 1: Die Nachweise nach § 13 Abs 2 bis 4 dürfen nicht älter als drei Monate sein. § 14 Abs 3: Die Bewilligung gilt als erteilt,
-  wenn die Landesregierung nicht binnen drei Monaten den Bescheid erlässt; ein `nein` des Modells sagt daher nicht, dass keine
-  (fingierte) Bewilligung besteht.
-* Der Entzug der Befugnis (Abschnitt 4 nach § 13), das Verzeichnis und die Abzeichen.
-* § 32: Abs 2 lässt aufrechte Bergführerbewilligungen aus früherem Recht als Berg- und Schiführerbewilligungen weitergelten, Abs 3 enthält
-  Übergangsregeln für Canyoningführer. Das Modell prüft nur neue Anträge. Materialien nicht gelesen.
+* Alter der Nachweise und Genehmigungsfiktion (§ 14), Erlöschen und Entziehung (§ 15), Strafen und Altrechte stehen in
+  `SbgBSFG.Befugnis`. Wegen der Fiktion (§ 14 Abs 3) sagt ein `nein` hier nicht, dass keine (fingierte) Bewilligung besteht.
+* Das Verzeichnis und die Abzeichen.
+* Dieses Modul prüft nur neue Anträge; das Übergangsrecht (§ 32) steht teilweise in `SbgBSFG.Befugnis`. Materialien nicht gelesen.
 * Die Verlässlichkeit ist im Modell eine Wertung des Aufrufers (`Antrag.verlaesslichSonst`), soweit Abs 3 nichts Gegenteiliges sagt.
 
 Keine Rechtsauskunft. Siehe README.

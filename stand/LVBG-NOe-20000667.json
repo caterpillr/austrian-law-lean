@@ -1,0 +1,97 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000667",
+  "indizes": [
+    "23 Dienstrecht der Vertragsbediensteten"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "LNO40078206",
+      "hash": "sha256:6ecd357c015af44c56270bd7ea65221a9542abd0aef17b0bc0e7b98b5e32d735",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Kuendigung.lean"
+      ],
+      "historisch": [
+        "LNO40058430"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "LNO40006166",
+      "hash": "sha256:449079afdc8a65309a399825c936d13de66263198eee491a7bbd188e9926be3c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "LNO40058432",
+      "hash": "sha256:e33140270c369d49bbfdfc50b8d1523b5988d7c64b2b62f8edee98fd87d2befb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "LNO40084240",
+      "hash": "sha256:dc9f18894daacb6428175e9d7a0eb166702307eafcf01f6c9d665ef069de473e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LNO40071281",
+      "hash": "sha256:b8f0c0d61f3da1d9e2b63895e3138a2371e17d0b7724e706cbee4a975652a44d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LNO40006160",
+      "hash": "sha256:09450e6e6e5bd6644fc3620e535995d0e1555ef7b923d217493a4062099e9a40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Kuendigung.lean"
+      ],
+      "notiz": "nur Abs 1 lit a als Eingabe zitiert"
+    }
+  ]
+}

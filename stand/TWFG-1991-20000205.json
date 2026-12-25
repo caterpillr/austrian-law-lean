@@ -43,6 +43,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/TirWFG/Beihilfe.lean",
         "AustrianLawLean/TirWFG/Foerderungswerber.lean"
       ],
       "land": "Tirol"
@@ -71,9 +72,134 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
-        "AustrianLawLean/TirWFG/Foerderungswerber.lean"
+        "AustrianLawLean/TirWFG/Foerderungswerber.lean",
+        "AustrianLawLean/TirWFG/Kuendigung.lean"
       ],
       "land": "Tirol"
+    },
+    {
+      "kurz": "TWFG 1991",
+      "gesetzesnummer": "20000205",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40040203",
+      "hash": "sha256:4b590871f0c0cf0769cab7690209de0468183c643bedb634caf604c46277a772",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/TirWFG/Eigentum.lean"
+      ]
+    },
+    {
+      "kurz": "TWFG 1991",
+      "gesetzesnummer": "20000205",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LTI40033760",
+      "hash": "sha256:91b66068164bb8ba403d42597cd170a95c9bcd97a6e76e7b9b743524ca761691",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/TirWFG/Beihilfe.lean"
+      ],
+      "historisch": [
+        "LTI40006184"
+      ]
+    },
+    {
+      "kurz": "TWFG 1991",
+      "gesetzesnummer": "20000205",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LTI40045115",
+      "hash": "sha256:1fc75444f9e5d3c972a49fa606416bae202995446a71536e5450557845ef63e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/TirWFG/Kuendigung.lean"
+      ],
+      "historisch": [
+        "LTI40043300"
+      ]
+    },
+    {
+      "kurz": "TWFG 1991",
+      "gesetzesnummer": "20000205",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LTI40033771",
+      "hash": "sha256:ea776590eb70e0a852946649b0d2d2ec09806c4bb087d91bf2e52a04ab6f4213",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/TirWFG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "TWFG 1991",
+      "gesetzesnummer": "20000205",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LTI40045116",
+      "hash": "sha256:8775f5b8fe6a433db7567fc1a3f6e84bddae1af5e0011ff231bb1e301518f7fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/TirWFG/Eigentum.lean"
+      ],
+      "historisch": [
+        "LTI40033772"
+      ]
+    },
+    {
+      "kurz": "TWFG 1991",
+      "gesetzesnummer": "20000205",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LTI40049848",
+      "hash": "sha256:254bfe3f22660145f6c7108e96d57263682a9fb5cea0e103fd37bfc6f25e89e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/TirWFG/Eigentum.lean"
+      ],
+      "historisch": [
+        "LTI40006199"
+      ]
+    },
+    {
+      "kurz": "TWFG 1991",
+      "gesetzesnummer": "20000205",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LTI40033778",
+      "hash": "sha256:5ac02e0be1fcd115c69af05ee31c07b1e197c94fc0927127011b8e5a1586dc14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/TirWFG/Eigentum.lean"
+      ]
+    },
+    {
+      "kurz": "TWFG 1991",
+      "gesetzesnummer": "20000205",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LTI40040209",
+      "hash": "sha256:d67ac3839b93cc64e9a51c4f9dfcc824106260621f825ad2f987df1d58ff3f1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/TirWFG/Eigentum.lean"
+      ]
     }
   ]
 }

@@ -15,10 +15,70 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/OoeLVBG/Kuendigung.lean",
         "AustrianLawLean/VBG/Beendigung.lean"
       ],
       "land": "Oberösterreich",
       "notiz": "Abs 1: Wortlaut wie § 33 VBG (Issue #125)"
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LOO40024128",
+      "hash": "sha256:a5f8fba73f64afc53a618dff1810fec06e991530658ce2973185feca9a722d9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LOO40022570",
+      "hash": "sha256:b1ddcb6762097754564544199dceaa04ba8bd5b5a47d66328adbd6d14dacde79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LOO40022571",
+      "hash": "sha256:fc64ffa7bed0b2429320f211c65cc8f44802b008e6a1591df87c60e3fed1b902",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Kuendigung.lean"
+      ],
+      "historisch": [
+        "LOO40011664"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "LOO40015982",
+      "hash": "sha256:7d01e7da98d204c09500cfbaea0360df0f00543334e7ccb89db6342d06cd326c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Kuendigung.lean"
+      ]
     }
   ]
 }
