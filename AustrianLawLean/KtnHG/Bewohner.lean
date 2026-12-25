@@ -45,7 +45,8 @@ Treffer.
 ## Nicht modelliert
 
 § 4 (Information und Aushang), die übrigen Inhalte des § 6 (lit a, c bis f, h, i, k, l und Abs 3), das Heimvertragsrecht des KSchG,
-die übrigen Pflichten der §§ 7 bis 15.
+die übrigen Pflichten der §§ 7 bis 15, die Nachsicht von Pflichten nach § 6 Abs 2 und 3 im Bewilligungsbescheid
+(§ 16 Abs 11; die Funktionen setzen voraus, dass keine erteilt ist).
 
 Keine Rechtsauskunft. Siehe README.
 -/

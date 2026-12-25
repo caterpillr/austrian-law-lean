@@ -6,8 +6,8 @@ import AustrianLawLean.Grundlagen.Datum
 
 Fassung: RIS, Landesrecht Tirol, Gesamte Rechtsvorschrift für Heim- und Pflegeleistungsgesetz, Tiroler, Fassung vom 25. Dezember 2026
 (CC BY 4.0). Gesetzesnummer `20000318`, StF LGBl Nr 23/2005. Dokumentnummern: § 6 `LTI40015256`, § 7 `LTI40052266`, § 9 `LTI40052218`,
-§ 12 `LTI40015262`, § 14 `LTI40051090`. Frühere Fassungen: § 7 `LTI40015257` (1. 7. 2005 bis 9. 5. 2025), § 9 `LTI40015259`
-(1. 7. 2005 bis 5. 5. 2025), § 14 `LTI40042062` (1. 1. 2019 bis 31. 8. 2024).
+§ 12 `LTI40015262`, § 14 `LTI40051090`. Frühere Fassungen: § 7 `LTI40015257` (1. 7. 2005 bis 31. 8. 2024) und `LTI40051087`
+(1. 9. 2024 bis 9. 5. 2025), § 9 `LTI40015259` (1. 7. 2005 bis 31. 8. 2024) und `LTI40051089` (1. 9. 2024 bis 5. 5. 2025), § 14 `LTI40042062` (1. 1. 2019 bis 31. 8. 2024).
 
 Zitate (wörtlich nach dem RIS-Text):
 * **§ 6 Abs 3 Satz 2 THPG:** „Der Heimträger hat die Pflege- und Therapiedokumentation nach der Beendigung des Heimaufenthaltes des betreffenden Heimbewohners für zehn Jahre aufzubewahren.“
@@ -35,7 +35,7 @@ Annahmen (Lesarten):
 ## Geltungsbeginn
 
 Das Gesetz trat am 1. Juli 2005 in Kraft (§ 53 Abs 1). § 7 Abs 7 lit e nennt Rundfunk und Internet seit der Fassung ab
-10. Mai 2025; davor nur ‚Zugang zu einem Telefon‘. § 14 Abs 6 verlangte vor dem 1. September 2024 die Meldung der
+1. September 2024; davor nur ‚Zugang zu einem Telefon‘. § 14 Abs 6 verlangte vor dem 1. September 2024 die Meldung der
 Einstellung sechs Monate vorher und nannte den Trägerwechsel nicht; das Modell prüft diese Fassung ab 1. Jänner 2019. Die
 Frist selbst rechnet `TirHPG.Anzeige` (dort nur in der heutigen Fassung).
 
@@ -141,8 +141,8 @@ theorem freiheit_nur_mit_bundesrecht :
 
 /-! ## Ausstattung (§ 7 Abs 7 lit e) -/
 
-/-- Die Fassung des § 7 Abs 7 lit e, die Rundfunk und Internet nennt, gilt ab diesem Tag (`LTI40052266`). -/
-def rundfunkInternetAb : Datum := ⟨2025, 5, 10⟩
+/-- Die Fassung des § 7 Abs 7 lit e, die Rundfunk und Internet nennt, gilt ab diesem Tag (`LTI40051087`). -/
+def rundfunkInternetAb : Datum := ⟨2024, 9, 1⟩
 
 /-- § 7 Abs 7 lit e: Welche Zugänge die Bestimmung am `stichtag` ausdrücklich nennt, als Paar (Telefon, Rundfunk und Internet).
     `false` heißt nur ‚nicht genannt‘: Abs 7 zählt „insbesondere“ auf. Vor dem 1. Juli 2005 (§ 53 Abs 1) `none`. -/
@@ -150,9 +150,9 @@ def genannteZugaenge (stichtag : Datum) : Option (Bool × Bool) :=
   if Datum.lt stichtag ⟨2005, 7, 1⟩ then none
   else some (true, Datum.le rundfunkInternetAb stichtag)
 
-/-- **Internet ausdrücklich erst ab 10. Mai 2025:** Am Vortag nennt lit e nur das Telefon. -/
-theorem internet_erst_ab_mai_2025 :
-    genannteZugaenge ⟨2025, 5, 9⟩ = some (true, false) ∧ genannteZugaenge ⟨2025, 5, 10⟩ = some (true, true) ∧
+/-- **Internet ausdrücklich erst ab 1. September 2024:** Am Vortag nennt lit e nur das Telefon. -/
+theorem internet_erst_ab_september_2024 :
+    genannteZugaenge ⟨2024, 8, 31⟩ = some (true, false) ∧ genannteZugaenge ⟨2024, 9, 1⟩ = some (true, true) ∧
       genannteZugaenge ⟨2005, 6, 30⟩ = none := by decide +kernel
 
 /-! ## Personal (§ 9 Abs 2 und 4) -/

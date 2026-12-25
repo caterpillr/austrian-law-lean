@@ -33,26 +33,26 @@ open TirHPG.Betrieb in
 theorem frage_geschenk : zuwendungZulaessig ⟨2026, 3, 1⟩ .nein false .nein = some .nein := by decide +kernel
 
 open TirHPG.Hilfeleistung in
-/-- **Frage:** Meine Mutter ist am 2. März 2026 ins Pflegeheim gezogen. Den Antrag auf Hilfe zur Pflege stellen wir erst am 3. September 2026. Gibt es die Leistung ab dem Einzug?
+/-- **Frage:** Meine Mutter ist am 2. März 2026 in Tirol ins Pflegeheim gezogen. Den Antrag auf Hilfe zur Pflege stellen wir erst am 3. September 2026. Gibt es die Leistung ab dem Einzug?
     **Antwort:** Nein, erst ab dem Antragstag: Die sechs Monate des § 26 Abs 1 THPG endeten am 2. September 2026. **Annahmen:** Sie war bei der Aufnahme geschäftsfähig, und die Aufnahme liegt nach dem 1. September 2024. -/
 theorem frage_antrag_zu_spaet :
     anspruchsBeginn ⟨2026, 3, 2⟩ none ⟨2026, 9, 3⟩ = some .abAntrag := by decide +kernel
 
 open TirHPG.Hilfeleistung in
-/-- **Frage:** Ich habe am 10. März 2025 auf eine Unterhaltszahlung verzichtet, als ich schon pflegebedürftig war. Kann man mir wegen dieses Verzichts am 11. März 2030 noch die stationäre Pflege versagen?
+/-- **Frage:** Ich habe in Tirol am 10. März 2025 auf eine Unterhaltszahlung verzichtet, als ich schon pflegebedürftig war. Kann man mir wegen dieses Verzichts am 11. März 2030 noch die stationäre Pflege versagen?
     **Antwort:** Nein, für die stationäre Pflege ist die Versagung auf fünf Jahre ab dem Verzicht befristet (§ 30 Abs 2 THPG). Für die stationäre Betreuung nennt das Gesetz diese Befristung nicht; mobile Pflege sperrt ein Verzicht gar nicht. Andere Versagungsgründe, etwa fehlende Mitwirkung, bleiben. -/
 theorem frage_verzicht :
     versagungErlaubt .stationaerePflege false (some ⟨2025, 3, 10⟩) ⟨2030, 3, 11⟩ = some false := by decide +kernel
 
 open TirHPG.Kostenersatz in
 /-- **Frage:** Mein Vater bekommt in Tirol Hilfe zur Pflege. Muss ich als sein Kind die Kosten ersetzen?
-    **Antwort:** Nein. Kinder, Enkelkinder und Großeltern sind nach § 34 Abs 3 THPG nicht zum Kostenersatz verpflichtet. **Annahme:** Es geht um den Kostenersatz nach diesem Gesetz, nicht um Ihren eigenen Vertrag. -/
+    **Antwort:** Nein. Kinder, Enkelkinder und Großeltern sind nach § 34 Abs 3 THPG nicht zum Kostenersatz verpflichtet. **Annahme:** Es geht um den Kostenersatz nach diesem Gesetz, nicht um Ihren eigenen Vertrag. Andere Ansprüche Ihres Vaters gegen Sie als Unterhalt, etwa aus einem Übergabsvertrag, können auf das Land übergehen (§ 35 THPG). -/
 theorem frage_kinder :
     ersatzpflichtDritter .stationaerePflege .kind .ja ⟨2026, 5, 1⟩ = some .nein := by decide +kernel
 
 open TirHPG.Kostenersatz in
-/-- **Frage:** Bis wann kann das Land Kosten für Leistungen aus dem Jahr 2026 zurückfordern, die nicht im Grundbuch gesichert sind?
-    **Antwort:** Offen nur, wenn eine Hemmung oder Unterbrechung behauptet wird; sonst bis zum 31. Dezember 2029, drei Jahre nach Ablauf des Jahres 2026 (§ 36 THPG). -/
+/-- **Frage:** Bis wann kann das Land Tirol Kostenersatz (§§ 33 und 34 THPG) für Leistungen aus dem Jahr 2026 verlangen, der nicht im Grundbuch gesichert ist?
+    **Antwort:** Offen, wenn eine Hemmung oder Unterbrechung im Spiel ist; sonst bis zum 31. Dezember 2029, drei Jahre nach Ablauf des Jahres 2026 (§ 36 THPG). Für die Rückerstattung zu Unrecht bezogener Leistungen (§ 31) gilt diese Frist nicht. -/
 theorem frage_verjaehrung :
     nichtVerjaehrt 2026 ⟨2029, 12, 31⟩ false = some .ja ∧ nichtVerjaehrt 2026 ⟨2030, 1, 5⟩ false = some .nein ∧
       nichtVerjaehrt 2026 ⟨2030, 1, 5⟩ true = some .offen := by decide +kernel
@@ -68,7 +68,7 @@ theorem frage_mobile_pflege :
 
 open WrWWPG.Bewohner in
 /-- **Frage:** Unser Wiener Heim hat genau 50 Bewohner. Brauchen wir eine Bewohnerservicestelle?
-    **Antwort:** Nein, die ist erst ab 51 vorgesehen (§ 5 Abs 1 WWPG: ‚mehr als 50‘). Ein Recht auf Versammlungen und Vertreterwahlen gibt § 4 Abs 2 Z 19 aber schon ‚ab 50 Personen‘. -/
+    **Antwort:** Nein, die ist erst ab 51 vorgesehen (§ 5 Abs 1 WWPG: ‚mehr als 50‘). Gemeint ist, für wie viele Bewohner das Heim bestimmt ist, nicht die momentane Belegung. Ein Recht auf Versammlungen und Vertreterwahlen gibt § 4 Abs 2 Z 19 aber schon ‚ab 50 Personen‘. -/
 theorem frage_fuenfzig :
     servicestelleNoetig ⟨2026, 3, 1⟩ 50 = some false ∧ versammlungsrecht ⟨2026, 3, 1⟩ 50 = some .ja := by decide +kernel
 
@@ -87,14 +87,14 @@ theorem frage_aufsicht :
 
 open KtnHG.Bewohner in
 /-- **Frage:** Unser Kärntner Heim erhöht zum 1. April 2026 die Tarife und sagt es am 10. März 2026. Ist das rechtzeitig?
-    **Antwort:** Nein. § 6 Abs 2 lit g K-HG verlangt mindestens vier Wochen; der 10. März ist zu spät, spätestens am 4. März. -/
+    **Antwort:** Nein. § 6 Abs 2 lit g K-HG verlangt mindestens vier Wochen; der 10. März ist zu spät, spätestens am 4. März. **Annahme:** Der Bewilligungsbescheid sieht von dieser Pflicht nicht ab (§ 16 Abs 11 K-HG). -/
 theorem frage_tarif :
     tariferhoehungRechtzeitig ⟨2026, 3, 10⟩ ⟨2026, 4, 1⟩ = some false ∧
       tariferhoehungRechtzeitig ⟨2026, 3, 4⟩ ⟨2026, 4, 1⟩ = some true := by decide +kernel
 
 open KtnHG.Bewohner in
 /-- **Frage:** Darf eine Mitarbeiterin eines gemeinnützigen Kärntner Heims ein größeres Geldgeschenk ohne Notariatsakt annehmen?
-    **Antwort:** Nein. Die Verträge des Trägers mit den Beschäftigten müssen sie an das Verbot binden, unabhängig von der Art des Trägers (§ 6 Abs 2 lit j Z 2 K-HG). **Annahme:** Der Vertrag enthält die vorgeschriebene Verpflichtung, und der Wert ist nicht gering. -/
+    **Antwort:** Nein. Die Verträge des Trägers mit den Beschäftigten müssen sie an das Verbot binden, unabhängig von der Art des Trägers (§ 6 Abs 2 lit j Z 2 K-HG). **Annahme:** Der Vertrag enthält die vorgeschriebene Verpflichtung, der Wert ist nicht gering, und der Bewilligungsbescheid sieht von dieser Pflicht nicht ab (§ 16 Abs 11 K-HG). -/
 theorem frage_mitarbeiterin : beschaeftigteDarfAnnehmen ⟨2026, 3, 1⟩ .nein false = some .nein := by decide +kernel
 
 open KtnHG.Strafen in

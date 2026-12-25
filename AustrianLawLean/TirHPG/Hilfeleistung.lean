@@ -64,7 +64,8 @@ Stand 25. Dezember 2026): keine Treffer zu den §§ 18, 19, 26, 27 und 30.
   Pflegegeldstufe aus; bei kurzem Bedarf zählt die Stufe nicht.
 * **Sechs Monate rückwirkend (`antrag_in_frist`):** Ein rechtzeitiger Antrag wirkt ab der Aufnahme, ein späterer erst ab dem
   Antragstag.
-* **Mobile, Kurzzeit- und Tagespflege: keine Eigenmittel, keine Verzichtssperre (`ambulant_versagung`)** (§ 26 Abs 2).
+* **Mobile, Kurzzeit- und Tagespflege: kein Einsatz eigener Mittel nach §§ 27 bis 29, keine Verzichtssperre (`ambulant_versagung`)** (§ 26 Abs 2;
+  Selbstbehalte nach § 44 Abs 5 bleiben).
 * **‚Betreuungs- und pflegebedürftig‘ (`ambulant_und_oder`):** Seit 2024 sagt § 26 Abs 2 ‚und‘; nach § 18 schließen sich beide
   Begriffe bei längerem Bedarf aus.
 * **Der Verzicht sperrt stationäre Pflege höchstens fünf Jahre (`sperre_stationaer_endet`);** für die stationäre Betreuung nennt
@@ -72,7 +73,7 @@ Stand 25. Dezember 2026): keine Treffer zu den §§ 18, 19, 26, 27 und 30.
 
 ## Nicht modelliert
 
-§ 17 (Ziele), die Liste des § 19 Abs 2 (nur als Wertung), § 19 Abs 3 und 4, §§ 20 bis 23 und 25 (Träger und
+§ 17 (Ziele), die Liste des § 19 Abs 2 (nur als Wertung), die Fallgruppen des § 19 Abs 3 (nur als Wertung), §§ 20 bis 23 und 25 (Träger und
 Arten), § 29, das Pflegeregress-Verbot nach Bundesrecht (nicht geprüft) sowie das Verfahren. Rückerstattung und Kostenersatz stehen
 in `TirHPG.Kostenersatz`.
 
@@ -85,7 +86,7 @@ namespace AustrianLawLean.TirHPG.Hilfeleistung
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder ofBool)
+open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ofBool)
 open AustrianLawLean.Grundlagen.MaterielleFrist (inFristVerschiebungOffen)
 open AustrianLawLean.Grundlagen.Fristende
 
@@ -153,27 +154,31 @@ example : pflegebeduerftig ⟨2021, 12, 31⟩ .ja 3 false = none ∧ pflegebedue
 /-! ## Persönlicher Anwendungsbereich (§ 19 Abs 1) -/
 
 /-- § 19 Abs 1 und 2: Österreichern mit Hauptwohnsitz in Tirol oder, ohne einen Hauptwohnsitz, mit Aufenthalt in Tirol, und den
-    ihnen Gleichgestellten (`gleichgestellt`, Wertung; die Liste des Abs 2 samt Aufenthaltsrecht prüft das Modell nicht). Ob für
+    ihnen Gleichgestellten (`gleichgestellt`, Wertung; die Liste des Abs 2 samt Aufenthaltsrecht prüft das Modell nicht). Abs 3 schließt manche Gleichgestellte aus
+    (`ausgeschlossen`, Wertung: etwa in den ersten drei Monaten ohne Erwerbstätigkeit, Grundversorgung, Touristen); Österreicher
+    trifft er nicht. Ob für
     Gleichgestellte dieselbe Wohnsitzregel gilt, ist die Lesart des Modells. `hauptwohnsitz`: `none`, wenn die Person keinen
     Hauptwohnsitz hat; `some true`, wenn er in Tirol liegt. -/
-def persoenlichKreis (oesterreich : Bool) (gleichgestellt : Wertung) (hauptwohnsitz : Option Bool) (aufenthaltTirol : Bool) :
-    Wertung :=
-  und (oder (ofBool oesterreich) gleichgestellt)
+def persoenlichKreis (oesterreich : Bool) (gleichgestellt ausgeschlossen : Wertung) (hauptwohnsitz : Option Bool)
+    (aufenthaltTirol : Bool) : Wertung :=
+  und (oder (ofBool oesterreich) (und gleichgestellt (nicht ausgeschlossen)))
     (ofBool (match hauptwohnsitz with | some inTirol => inTirol | none => aufenthaltTirol))
 
 /-- **Aufenthalt nur ohne Hauptwohnsitz,** und wer nicht Österreicher ist, hängt an der Gleichstellung. -/
 theorem aufenthalt_nur_ohne_hauptwohnsitz :
-    persoenlichKreis true .nein (some false) true = .nein ∧ persoenlichKreis true .nein none true = .ja ∧
-      persoenlichKreis true .nein (some true) false = .ja ∧ persoenlichKreis false .nein (some true) true = .nein ∧
-      persoenlichKreis false .offen (some true) true = .offen ∧ persoenlichKreis false .ja (some true) true = .ja := by decide
+    persoenlichKreis true .nein .nein (some false) true = .nein ∧ persoenlichKreis true .nein .nein none true = .ja ∧
+      persoenlichKreis true .nein .ja (some true) false = .ja ∧ persoenlichKreis false .nein .nein (some true) true = .nein ∧
+      persoenlichKreis false .offen .nein (some true) true = .offen ∧ persoenlichKreis false .ja .nein (some true) true = .ja ∧
+      persoenlichKreis false .ja .ja (some true) true = .nein ∧ persoenlichKreis false .ja .offen (some true) true = .offen := by decide
 
 /-- § 19 am `stichtag`: `none` vor 2022. -/
-def persoenlichErfasst (stichtag : Datum) (oesterreich : Bool) (gleichgestellt : Wertung) (hauptwohnsitz : Option Bool)
-    (aufenthaltTirol : Bool) : Option Wertung :=
-  if Datum.lt stichtag giltAb then none else some (persoenlichKreis oesterreich gleichgestellt hauptwohnsitz aufenthaltTirol)
+def persoenlichErfasst (stichtag : Datum) (oesterreich : Bool) (gleichgestellt ausgeschlossen : Wertung)
+    (hauptwohnsitz : Option Bool) (aufenthaltTirol : Bool) : Option Wertung :=
+  if Datum.lt stichtag giltAb then none
+  else some (persoenlichKreis oesterreich gleichgestellt ausgeschlossen hauptwohnsitz aufenthaltTirol)
 
-example : persoenlichErfasst ⟨2021, 12, 31⟩ true .nein none true = none ∧
-    persoenlichErfasst ⟨2022, 1, 1⟩ true .nein none true = some .ja := by
+example : persoenlichErfasst ⟨2021, 12, 31⟩ true .nein .nein none true = none ∧
+    persoenlichErfasst ⟨2022, 1, 1⟩ true .nein .nein none true = some .ja := by
   decide +kernel
 
 /-! ## Beginn des Anspruchs (§ 26 Abs 1) -/
@@ -184,7 +189,7 @@ def binnenSechsMonaten (beginn antrag : Datum) : Wertung :=
 
 /-- § 26 Abs 1: Ist der Antrag rechtzeitig, damit die Leistung ab der Aufnahme gebührt? `bestellung`: der Tag der Bestellung eines
     zur Antragstellung befugten Vertreters, wenn die Person bei der Aufnahme geschäftsfähigkeitsbeschränkt und nicht vertreten war,
-    sonst `none`. -/
+    sonst `none`. Lesart: Auch ein Antrag, der vor dieser Bestellung gestellt wird, gilt als rechtzeitig. -/
 def antragRechtzeitig (aufnahme : Datum) (bestellung : Option Datum) (antrag : Datum) : Wertung :=
   match bestellung with
   | none => binnenSechsMonaten aufnahme antrag
@@ -260,7 +265,8 @@ theorem ambulant_und_oder :
       ambulantBeduerftig ⟨2024, 9, 1⟩ .nein .nein = some .nein ∧ ambulantBeduerftig ⟨2024, 9, 1⟩ .ja .ja = some .ja := by
   decide +kernel
 
-/-- § 26 Abs 2 letzter Satz: Sind die eigenen Mittel nach § 27 einzusetzen? Für die Leistungen der §§ 23 bis 25 nicht. -/
+/-- § 26 Abs 2 letzter Satz: Sind die eigenen Mittel nach § 27 einzusetzen? Für die Leistungen der §§ 23 bis 25 nicht (§§ 27 bis 29 gelten
+    nicht). Der Grundsatz des § 17 Abs 2 und vereinbarte Selbstbehalte (§ 44 Abs 5, mobile Pflege) bleiben davon unberührt. -/
 def eigenmittelEinzusetzen (stichtag : Datum) (form : Form) : Option Bool :=
   if Datum.lt stichtag giltAb then none else some (decide (form ≠ .ambulant))
 
