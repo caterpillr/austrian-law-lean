@@ -94,6 +94,123 @@
       "dateien": [
         "AustrianLawLean/PsychThG/Berechtigung.lean"
       ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40261812",
+      "hash": "sha256:cd2a75db73757ebf606f1cde6cc066f29ccf9287ae2a69a4782c4e0dfcf70ba4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40261815",
+      "hash": "sha256:bb40b3807258b3a31b0966936048948ae8fbb02b8cf6b7f1799bacb2434e10bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40261816",
+      "hash": "sha256:950057ea7645d55cb0a386ba3488929331bad34af76b7a520f6ed794eae6af99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40261817",
+      "hash": "sha256:1b2aa3dfac4e985b67345eed9e6cfcf3087feaa341f11d9ba232b6ee63f768cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40261818",
+      "hash": "sha256:55f048c8688e554422cbdb54b5aec18bcdd27179dfcd16fa1cb5103e20c3bb8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40261821",
+      "hash": "sha256:8ee514a61627c28acd7d7b25255d783b36fd70f86f0d94533866aa331b8a7b79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40261823",
+      "hash": "sha256:b4a45dd5f1d0d23a2042e2caa7791931f8df8fe50b9485690adf47302f8f4343",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40261825",
+      "hash": "sha256:75af6f7b978d89b09f435f832ca9a26aaa9ab868e8b95e4ff89ead7357b1998c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40261795",
+      "hash": "sha256:759425c26a6d47379c511529b6dd7190ce14e4b8c17ab56f48e89bf9050d515a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Pflichten.lean"
+      ]
     }
   ],
   "judikatur": [
