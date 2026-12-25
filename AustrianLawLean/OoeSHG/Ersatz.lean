@@ -49,8 +49,8 @@ Alle Funktionen mit Datum nehmen den Tag, an dem über den Ersatz entschieden wi
 zusätzlich Ersatzpflichten der Erben und der Beschenkten, verlangte Ersatz auch aus Vermögen und zog den Stichtag der Vollendung
 beim Ersatz der Eltern bei 19 Jahren. **Lesart:** Dass der Entscheidungstag und nicht der Tag der Hilfeleistung die Fassung
 bestimmt, folgt einem Rechtssatz, der zur früheren Fassung (§ 46 Abs 1 Z 3, Vermögensverwertung) ergangen ist (unten); er gilt nach
-seinem Wortlaut für Kostenersatzpflichten überhaupt. Die Übergangsbestimmungen der Novelle LGBl. Nr. 39/2018 stehen nicht in der Gesamtfassung und sind
-nicht gelesen.
+seinem Wortlaut für Kostenersatzpflichten überhaupt. Die Novelle LGBl. Nr. 39/2018 (kundgemacht am 30. Mai 2018) enthält
+keine Übergangsbestimmung; ihr Art. III lautet: ‚Dieses Landesgesetz tritt mit 1. Jänner 2018 in Kraft.‘
 
 **§ 330a ASVG** (Verfassungsbestimmung, seit 1. Jänner 2018) verbietet im Rahmen der Sozialhilfe den Zugriff auf das Vermögen von
 Personen in stationären Pflegeeinrichtungen, ihrer Angehörigen, Erben und Geschenknehmer zur Abdeckung der Pflegekosten; § 707a
@@ -62,7 +62,7 @@ an, nicht an Vermögen; ob einzelne nach § 49 übergehende Ansprüche ein unzul
 
 Abfragen (RIS, 25. Dezember 2026): `judikatur "SHG Oö 1998 §45"`, `§46`, `§47`, `§49`, `§52` beim VwGH (3, 4, 0, 2 und 1
 Rechtssätze, gelesen); Justiz, Entscheidungstexte (‚Oö. Sozialhilfegesetz UND Ersatz‘): 17 Treffer, die Liste gesichtet,
-keine Entscheidung im Volltext gelesen.
+im Volltext gelesen nur 5 Ob 10/25v (unten).
 
 * VwGH 30. 1. 2019, Ra 2018/10/0100 (ECLI:AT:VWGH:2019:RA2018100100.L02), zu § 45 Z 1 und § 46 Abs 1 Z 3, Stammrechtssatz
   Ra 2018/10/0044: »Im Falle der Kostenersatzpflicht nach den Sozialhilfebestimmungen ist die Sach- und Rechtslage im Zeitpunkt
@@ -105,6 +105,7 @@ Grund eines Unfalls oder eines sonstigen Ereignisses zustehen“ (`LOO40018746`)
 * § 50 (Sozialversicherungsträger), § 52 Abs 2 bis 4 und 6 (Vergleich, Bescheid, Teilbeträge, Hinweis), die Verordnung nach § 52 Abs 1 Satz 2.
 * Die Höhe der Unterhaltspflicht (Eingabe) und der Ansprüche nach § 48 (Eingabe).
 * Ersatz nach den früheren Fassungen.
+* Die Sozialhilfe zum Lebensunterhalt und Wohnen: Für sie gilt das Oö. Sozialhilfe-Ausführungsgesetz (Ersatz dort §§ 29 bis 34).
 
 Keine Rechtsauskunft. Siehe README.
 -/

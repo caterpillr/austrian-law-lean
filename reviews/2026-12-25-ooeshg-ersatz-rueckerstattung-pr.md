@@ -95,3 +95,14 @@ bei der Reichweite der Aussagen.
 | 8 | Entfaltungssätze als ausgewiesen gekennzeichnet, Schlüsselsätze der Modultabelle ersetzt. |
 | 9 | Parameter heißt `stationaerNach17Abs5`. |
 | 10 | Drei Wertungsvariablen in `vor_2018_none`, vierter Fall im Doc-Kommentar. |
+
+## Nachtrag (Schlussdurchsicht, 26. Dezember 2026)
+
+* **LGBl. Nr. 39/2018 gelesen** (RIS, authentische Fassung, ausgegeben am 30. Mai 2018): Die Novelle hat keine Übergangsbestimmung;
+  Art. III ordnet nur das Inkrafttreten mit 1. Jänner 2018 an. Der Kopf von `Ersatz.lean` sagt das jetzt.
+* **Falsches Beispiel in einer Antwort (Klasse 2):** `kind_heimkosten_oberoesterreich` nannte Ansprüche aus einem Übergabsvertrag als
+  Beispiel für den Übergang nach § 49. Für laufende Ausgedingeleistungen gegen Kinder bei Hilfe im Heim schließt § 49 Abs 1 Satz 2
+  das aus. Das Modell (`gehtUeber`, `.ausgedinge`) war richtig, der Antworttext ist berichtigt.
+* **Reichweite der Fragen (Klasse 2):** „Sozialhilfe“ meint im Alltag meist die Hilfe zum Lebensunterhalt; für sie gilt das Oö.
+  Sozialhilfe-Ausführungsgesetz mit eigenen Regeln (§§ 28 bis 34, etwa Rückerstattung ohne Verjährung, Ersatz aus Vermögen und
+  Nachlass). Die Fragen nennen jetzt die Hilfe nach dem Oö. Sozialhilfegesetz, der Dateikopf die Abgrenzung.
