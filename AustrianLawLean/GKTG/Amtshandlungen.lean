@@ -177,11 +177,9 @@ Art. XVII § 17 BGBl. I Nr. 111/2007: ‚§§ 3 Abs. 1, 4, 8 Abs. 1, 9, 12 bis 1
 * § 4 zweiter Halbsatz: modelliert ist nur, dass die vertretenen Personen haften (`zahlungspflichtigAntrag182`); die Gebühr
   eines Antrags nach § 182 Abs 2 AußStrG selbst nicht.
 * § 3 Abs 2 (Teil des Vermögens, Einkünfte): Eingabe. § 12 Abs 1 für die Abhandlung nach § 183 Abs 3 AußStrG (ergänzte
-  Gesamtwerte): nicht modelliert. § 19 Satz 2 (mehrere Gerichtskommissäre). § 22 Abs 1 Z 1 außerhalb der Verlassenschaft
-  (Rechnung, Ausweis, Vermögensteilung, 40 vH): nur als Inventar nach § 17 modelliert.
-* § 8 Abs 2 (keine Gebühr bei Verschulden des Notars), dazu LG Eisenstadt RES0000064: Ist dem Gerichtskommissär vorzuwerfen,
-  dass eine Liegenschaft nicht einbezogen wurde, dürfen dem Erben keine Mehrkosten entstehen. Die Nachtragsabhandlung im
-  Modell nimmt an, dass den Notar kein Verschulden trifft.
+  Gesamtwerte): nicht modelliert.
+* § 8 Abs 2 und der Rechtssatz RES0000064 (verschuldete Nachtragsabhandlung): `GKTG/Sonderfaelle.lean`. Die Nachtragsabhandlung
+  dieses Moduls nimmt an, dass den Notar kein Verschulden trifft.
 * Beim Ersatz nach § 24 Abs 2 GGG (analog) die Ausnahme „es sei denn, dass ihnen der Verstorbene die Gebührenentrichtung
   auferlegt hat“ und die Frage, wie Vermächtnisse und Pflichtteile bewertet werden (Eingabe).
 * § 5 Abs 2: Wann eine Amtshandlung „in der Zeit von 18 Uhr bis 8 Uhr“ liegt, nimmt das Modell nach ihrem Beginn (**Lesart**);
