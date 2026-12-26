@@ -18,21 +18,26 @@ namespace AustrianLawLean.Fragen.Abgabenhaftung
 open AustrianLawLean
 open AustrianLawLean.AVG.Fristen (tagNr)
 
-/-- **Frage:** Sie sind Geschäftsführerin einer GmbH, die 10 000 Euro Abgaben nicht mehr zahlen kann, und Sie haben das
-    verschuldet. Haften Sie auch, wenn Sie nicht belegen, dass Sie alle Gläubiger gleich behandelt haben?
-    **Antwort:** Ja. Ohne diesen Nachweis haften Sie bis zur vollen Höhe von 10 000 Euro. Belegen Sie, dass das Finanzamt bei
-    gleicher Behandlung nur 2 500 Euro mehr bekommen hätte, sinkt die Haftung auf diesen Betrag. -/
+/-- **Frage:** Sie führen die Geschäfte einer GmbH, die Umsatzsteuer nicht zahlen kann, und Sie haben das verschuldet. Kann
+    das Finanzamt Sie in Anspruch nehmen, wenn Sie die Gleichbehandlung aller Gläubiger nicht belegen?
+    **Antwort:** Ja. Ohne diesen Nachweis haften Sie bis zum ganzen Ausfall. Belegen Sie, dass das Finanzamt bei gleicher
+    Behandlung weniger bekommen hätte, sinkt die Haftung auf diesen Betrag. Bei der Lohnsteuer hilft auch dieser Nachweis
+    nicht. -/
 theorem frage_bao_geschaeftsfuehrer :
     BAO.GesamtschuldUndHaftung6.bao_haftung9 BAO.GesamtschuldUndHaftung6.musterVertreter = .bis 1000000 ∧
     BAO.GesamtschuldUndHaftung6.bao_haftung9
-      { BAO.GesamtschuldUndHaftung6.musterVertreter with gleichbehandlung := some 250000 } = .bis 250000 := by decide
+      { BAO.GesamtschuldUndHaftung6.musterVertreter with gleichbehandlung := some 250000 } = .bis 250000 ∧
+    BAO.GesamtschuldUndHaftung6.bao_haftung9
+      { BAO.GesamtschuldUndHaftung6.musterVertreter with abgabe := .lohnsteuer, gleichbehandlung := some 250000 } =
+      .bis 1000000 := by decide
 
-/-- **Frage:** Sie übernehmen am 15. Juni 2026 einen Betrieb im Ganzen. Haften Sie für Abgaben, die auf den 31. Dezember 2024
-    entfallen?
-    **Antwort:** Nein. Die Haftung reicht nur bis zum Beginn des Vorjahres der Übernahme zurück, hier bis zum 1. Jänner 2025. -/
+/-- **Frage:** Sie übernehmen am 15. Juni 2026 einen Betrieb im Ganzen. Haften Sie wegen der Übernahme für die Umsatzsteuer,
+    die auf Dezember 2024 entfällt?
+    **Antwort:** Nein. Diese Haftung reicht nur bis zum 1. Jänner 2025 zurück. Für die Lohnsteuer von Dezember 2024 kann sie
+    greifen, weil diese erst am 15. Jänner 2025 abzuführen war. -/
 theorem frage_bao_betriebsuebernahme :
-    BAO.HaftungUndNachfolge12.bao_imZeitraum ⟨2026, 6, 15⟩ (tagNr 2024 12 31) = false ∧
-    BAO.HaftungUndNachfolge12.bao_imZeitraum ⟨2026, 6, 15⟩ (tagNr 2025 1 1) = true := by decide
+    BAO.HaftungUndNachfolge12.bao_imZeitraum ⟨2026, 6, 15⟩ (tagNr 2024 12 31) = .nein ∧
+    BAO.HaftungUndNachfolge12.bao_imZeitraum ⟨2026, 6, 15⟩ (tagNr 2025 1 15) = .ja := by decide
 
 /-- **Frage:** Sie kaufen einen Betrieb aus einer Insolvenzmasse. Haften Sie nach § 14 BAO für die alten Abgabenschulden?
     **Antwort:** Nein. Für Erwerbe aus der Insolvenzmasse gilt diese Haftung nicht. -/
@@ -41,9 +46,12 @@ theorem frage_bao_insolvenzerwerb :
 
 /-- **Frage:** Sie haben Ihre Wohnung in Österreich vermietet und können sie nicht jederzeit selbst benützen. Haben Sie dort
     noch einen Wohnsitz?
-    **Antwort:** Nein. Es fehlt das Innehaben; daran ändert Ihre Absicht, später zurückzukehren, nichts. -/
+    **Antwort:** Nein. Es fehlt das Innehaben; daran ändert Ihre Absicht, später zurückzukehren, nichts. Für die
+    Einkommensteuer gilt aber: Benützen Sie die Wohnung Ihres in Österreich steuerpflichtigen Partners, kann das einen
+    Wohnsitz begründen. -/
 theorem frage_bao_vermietete_wohnung :
-    BAO.WohnsitzUndSitz26.bao_wohnsitz false .ja true = .nein := by decide
+    BAO.WohnsitzUndSitz26.bao_wohnsitz false .ja true = .nein ∧
+    BAO.WohnsitzUndSitz26.bao_zweitwohnsitz 2026 .nein false 0 true .nein = .ja := by decide
 
 /-- **Frage:** Sie halten sich seit 1. März 2026 ununterbrochen in Österreich auf, am 1. Oktober sind Sie noch da. Ab wann gilt
     die Steuerpflicht wegen der Dauer?
@@ -59,11 +67,11 @@ theorem frage_bao_nebenzweck :
     BAO.GewerbeUndBetriebsstaette28.bao_gewerbebetrieb
       { BAO.GewerbeUndBetriebsstaette28.musterBetaetigung with gewinn := .nebenzweck } = .ja := by decide
 
-/-- **Frage:** Ihr Verein betreibt eine Einrichtung, die nur den Mitarbeitern eines Unternehmens offensteht. Ist er deshalb
-    gemeinnützig?
-    **Antwort:** Nein. Ein abgeschlossener Kreis ist nicht die Allgemeinheit. -/
+/-- **Frage:** Ihr Verein betreibt eine Kinderbetreuung vorwiegend für die Kinder der Mitarbeiter eines Unternehmens. Ist
+    diese Einrichtung gemeinnützig?
+    **Antwort:** Nein. Ein solcher Kreis ist nicht die Allgemeinheit. -/
 theorem frage_bao_werkseinrichtung :
-    BAO.Gemeinnuetzigkeit34.bao_gemeinnuetzig .ja .ja .nein = .nein := by decide
+    BAO.Gemeinnuetzigkeit34.bao_zweckGemeinnuetzig .ja .ja .nein = .nein := by decide
 
 /-- **Frage:** Sie haben mit Ihrem Sohn einen Arbeitsvertrag nur mündlich vereinbart, und nach außen ist davon nichts zu
     erkennen. Erkennt ihn das Finanzamt an?

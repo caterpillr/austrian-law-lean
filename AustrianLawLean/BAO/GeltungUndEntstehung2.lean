@@ -199,7 +199,8 @@ inductive Anspruchsart where
 
 /-- § 4 Abs 1 und 2: der Tag, an dem der Anspruch entsteht. `sonderregel` ist eine Abgabenvorschrift über den Zeitpunkt
     (Abs 3); sie geht vor. Für die Abgabepflicht, die erst nach dem Vierteljahresbeginn begründet wird, zählt die
-    Begründung. `none` heißt: Tatbestand noch nicht verwirklicht.
+    Begründung. `none` heißt: Tatbestand noch nicht verwirklicht, oder der Tag des Erlöschens liegt nicht im Jahr der
+    Veranlagung.
     @key p4/abs1
     @key p4/abs2/satz1
     @key p4/abs2/lita/satz1
@@ -214,7 +215,10 @@ def bao_entstehung (sonderregel : Option Tag) (a : Anspruchsart) : Option Tag :=
   | none =>
     match a with
     | .vorauszahlung q b => some (match b with | some t => max q t | none => q)
-    | .veranlagung j e => some (e.getD (tagNr j 12 31))
+    | .veranlagung j e =>
+      match e with
+      | none => some (tagNr j 12 31)
+      | some t => if tagNr j 1 1 ≤ t ∧ t ≤ tagNr j 12 31 then some t else none
     | .abzugsteuer z => some z
     | .jaehrlich j => some (tagNr j 1 1)
     | .tatbestand t => t
@@ -227,6 +231,10 @@ theorem bao_vorauszahlung_beispiele :
     bao_entstehung none (.vorauszahlung (tagNr 2026 4 1) (some (tagNr 2026 1 15))) = some (tagNr 2026 4 1) ∧
     bao_entstehung none (.veranlagung 2026 none) = some (tagNr 2026 12 31) ∧
     bao_entstehung none (.veranlagung 2026 (some (tagNr 2026 6 30))) = some (tagNr 2026 6 30) ∧
+    bao_entstehung none (.veranlagung 2026 (some (tagNr 2026 1 1))) = some (tagNr 2026 1 1) ∧
+    bao_entstehung none (.veranlagung 2026 (some (tagNr 2026 12 31))) = some (tagNr 2026 12 31) ∧
+    bao_entstehung none (.veranlagung 2026 (some (tagNr 2025 12 31))) = none ∧
+    bao_entstehung none (.veranlagung 2026 (some (tagNr 2027 1 1))) = none ∧
     bao_entstehung none (.abzugsteuer (tagNr 2026 3 3)) = some (tagNr 2026 3 3) ∧
     bao_entstehung none (.jaehrlich 2026) = some (tagNr 2026 1 1) ∧
     bao_entstehung none (.tatbestand none) = none ∧

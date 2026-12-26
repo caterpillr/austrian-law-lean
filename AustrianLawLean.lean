@@ -665,6 +665,7 @@ import AustrianLawLean.BAO.GesamtschuldUndHaftung6
 import AustrianLawLean.BAO.GewerbeUndBetriebsstaette28
 import AustrianLawLean.BAO.HaftungUndNachfolge12
 import AustrianLawLean.BAO.Saeumnis
+import AustrianLawLean.BAO.Satzung41
 import AustrianLawLean.BAO.Schenkungsmeldung
 import AustrianLawLean.BAO.SelbstberechneteAbgaben
 import AustrianLawLean.BAO.Verjaehrung

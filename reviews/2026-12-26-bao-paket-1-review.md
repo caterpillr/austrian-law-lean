@@ -108,3 +108,42 @@ Eine rechtmäßige, unbillige, aber zweckmäßige Entscheidung heißt im Modell 
 - Übersichtsseiten in `site/` (Abgaben, Vereine) und Widersprüche zu `UStG`, `KStG`, Stiftungsrecht nicht systematisch verglichen.
 - Vorfassungen von §§ 15, 16, 27a, 41 nicht gelesen.
 - Lean nicht gebaut; Beispielsätze nicht maschinell nachgeprüft.
+
+## Erledigung
+
+Stand: 26. 12. 2026. Jeder Befund wurde am Normtext geprüft; alle tragen.
+
+| Befund | Erledigung |
+|---|---|
+| K1-1 | `bao_zuwendungUnschaedlich` hat zwei Fassungen (Grenze 15. 8. 2018): vorher nur dieselben Zwecke, ohne § 4c, ohne Obergrenze; Grenztest `bao_zuwendung_grenztag`. |
+| K1-2 | `bao_stipendium40b` mit drei Fassungen: gemeinnützige Betätigung, eigener Zweck und Vergabeentscheidung; vor August 2018 nur durch Übertragung, außer im offenen Verfahren (§ 323 Abs 60, samt Satzungsänderung vor dem 30. 6. 2019; ohne Kenntnis `offen`). |
+| K1-3 | Neue Eingabe `abgabe`: bei der Lohnsteuer bleibt es beim ganzen Ausfall; bei der Kapitalertragsteuer mit Nachweis `offen` (der gelesene Rechtssatz nennt nur die Abfuhrpflicht); sonst Gleichbehandlung. Frage und Befund angepasst. |
+| K1-4 | Frage auf Umsatzsteuer und die Haftung wegen der Übernahme eingeschränkt, Lohnsteuer in einem Satz. |
+| K1-5 | Eine Wertung für die Abwägung; VwGH 89/13/0249 im Kopf. |
+| K2-1 | Befund neu gefasst, ohne § 9a. |
+| K2-2 | `bao_haftung16` verlangt die Körperschaft, fängt unmögliche Kapitalangaben ab und hat einen eigenen Ausgang. |
+| K2-3 | `bao_imZeitraum` endet mit der Übereignung; der Tag selbst ist `offen`. |
+| K2-4 | §§ 40a, 40b: Ausgang `nichtNachDieserBestimmung`; `bao_dachverband` gibt `none` statt `some false`. |
+| K2-5 | Umbenannt in `bao_grundvoraussetzung34` und `bao_zweckGemeinnuetzig`. |
+| K2-6 | `bao_vergabeorganRichtig` gibt für ein leeres Organ oder zu viele Qualifizierte `none`. |
+| K2-7 | Zuordnungen der Rechtssätze berichtigt. |
+| K3-1 | Neues Modul `BAO/Satzung41` (Abs 1 bis 5, Fassung vor und ab 2024); Verweis in `VerG/Statuten`, dort keine Ergebnisse geändert. |
+| K3-2 | § 11 mit früherer Fassung bis 25. 3. 2009; liegen Tat und Urteil auf verschiedenen Seiten und gehen die Fassungen auseinander, `offen`. |
+| K3-3 | `bao_zweitwohnsitz` nach BGBl. II Nr. 528/2003 (höchstens 70 Tage: kein Wohnsitz), mit `stand/`-Datei; die Frage zur Wohnung nennt die Partner-Ausnahme. |
+| K3-4 | `bao_haftung27a` mit dem Tag der Bekanntgabe des Bescheids. |
+| K3-5 | Ein Erlöschen außerhalb des Veranlagungsjahres gibt `none`. |
+| K4-1 | Frage auf die Einrichtung bezogen. |
+| K4-2 | `bao_erhebungTrotzVerstoss` und `bao_ertraegeGebietskoerperschaft` gestrichen, als nicht modelliert vermerkt. |
+| K4-3 | Die im Bericht genannten Entscheidungen gelesen (Rechtssätze) und aufgenommen. |
+
+Mutation (`-j 1`, geänderte und neue Definitionen): nach Ergänzung der Tests überleben nur Mutanten ohne
+Verhaltensänderung (vertauschte Argumente von `Wertung.und` und `bao_beide`, Monat 0 statt 1 in Stichtagen).
+
+Offen:
+* Die schon vorher zitierten Rechtssätze der Modulköpfe wurden in dieser Runde nicht erneut am Text verglichen; im
+  Zwischenspeicher fehlen sie, `zitate.py --offline` prüft die Dateien deshalb nicht.
+* Nachsuchen: nur Rechtssätze und Trefferlisten; keine VwGH-Volltextsuche, zu §§ 34 bis 36, 38 bis 40a keine neue
+  Abfrage; §§ 15, 16 und 27a nicht in früheren Fassungen gelesen.
+* Die Grenze von 70 RIS-Abrufen wurde überschritten (grob 100 HTTP-Abrufe).
+* Kein Vollbau und kein Gate.
+

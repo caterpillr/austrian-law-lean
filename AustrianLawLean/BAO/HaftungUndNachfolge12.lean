@@ -66,13 +66,20 @@ Abfragen: `ris.py judikatur "BAO §12" --gericht Vwgh --text` (40 Treffer, die e
 "BAO §13" --gericht Vwgh --text` (3 Treffer, alle gelesen); `ris.py judikatur "BAO §14 Abs1" --gericht Vwgh --text`
 (139 Treffer, die ersten zehn gelesen); `ris.py judikatur "BAO §15" --gericht Vwgh --text` (3 Treffer, alle gelesen,
 keiner zur Haftung nach § 15); `ris.py judikatur "BAO §16" --gericht Vwgh --text` (6 Treffer, alle gelesen); `ris.py
-judikatur "BAO §19" --gericht Vwgh --text` (170 Treffer, die ersten zehn gelesen). Entscheidungstexte und OGH nicht abgefragt; zu §§ 17 und 18 nicht gesucht.
+judikatur "BAO §19" --gericht Vwgh --text` (170 Treffer, die ersten zehn gelesen). Am 26. 12. 2026 dazu: `BAO §17` (Vwgh, kein Treffer), `BAO §14` (OGH-Rechtssätze, 1 Treffer, 5Ob262/66, ohne
+Aussage zum Zeitraum), OGH-Volltextsuchen zu § 14 (12 Treffer) und § 16 (19 Treffer), nur die Trefferlisten; zu § 18 nicht gesucht.
 * **VwGH 2004/13/0027** (ECLI:AT:VWGH:2005:2004130027.X01): »Die Gesellschafter einer OHG, OEG, KG und KEG werden vom
   Haftungstatbestand des § 12 BAO erfasst. Dabei kommt es auf die "förmliche Gesellschafterstellung", auf die nach
   Gesellschaftsrecht zu beurteilende Gesellschafterstellung an« (noch zu den früheren Rechtsformen; `bao_haftung12`).
 * **VwGH 97/13/0045** (ECLI:AT:VWGH:1998:1997130045.X02): »Gemäß § 13 BAO haftet die Organgesellschaft für Abgaben (ua
   Gewerbesteuer), welche sie ohne Vorliegen der Organschaft selbst schulden würde.« (Rechtslage der Gewerbesteuer;
   `bao_haftung13`).
+* **VwGH 2003/15/0117** (ECLI:AT:VWGH:2005:2003150117.X01): »§ 14 BAO stellt auf einen exakten Zeitpunkt der
+  Unternehmensübertragung ab« (`bao_imZeitraum`: Obergrenze ist die Übereignung).
+* **VwGH 94/15/0025** (ECLI:AT:VWGH:1996:1994150025.X01): »Dabei müssen nicht alle zum Unternehmen gehörigen
+  Wirtschaftsgüter übereignet werden, sondern nur jene, welche die wesentlichen Grundlagen des Unternehmens bilden«
+* **VwGH 94/16/0263** (ECLI:AT:VWGH:1996:1994160263.X01): »Überdies trifft den Erben, der Pflichtverletzungen des
+  Rechtsvorgängers erkennt, die Haftung iSd § 15 BAO.« (`bao_haftung15`).
 * **VwGH 2007/15/0100** (ECLI:AT:VWGH:2009:2007150100.X02): »Es müssen nicht alle zum Unternehmen gehörigen
   Wirtschaftsgüter übereignet werden, sondern nur jene, welche die wesentlichen Grundlagen des Unternehmens bilden und
   den Übernehmer mit der Übernahme in die Lage versetzen, das Unternehmen fortzuführen.« Ob Grundlagen übernommen
@@ -93,14 +100,16 @@ judikatur "BAO §19" --gericht Vwgh --text` (170 Treffer, die ersten zehn gelese
 
 ## Befunde
 
-* **Der Erwerber haftet ab dem 1. Jänner des Jahres vor der Übereignung (`bao_zeitraum14_grenze`),** und nur so weit, wie
+* **Der Erwerber haftet vom 1. Jänner des Jahres vor der Übereignung bis zur Übereignung (`bao_zeitraum14_grenze`),**
+  und nur so weit, wie
   er die Schulden kannte oder kennen musste und noch nicht den Wert der übernommenen Besitzposten gezahlt hat
   (`bao_haftung14_beispiele`).
 * **Eine rechtzeitige Anzeige entlastet alle (`bao_anzeige_eines_genuegt`).**
 * **Die Frist des § 15 läuft ab der Kenntnis, drei Monate nach § 108 BAO; solange sie läuft, ist niemand säumig
   (`bao_haftung15_beispiele`).**
 
-**Annahmen:** Beträge in Cent, Zeiten in Tagen; welche Tage frei sind, liefert der Kalender. Der Tag der Anzeige ist der
+**Annahmen:** Beträge in Cent, Zeiten in Tagen; welche Tage frei sind, liefert der Kalender. Der Tag der Übereignung
+selbst bleibt beim Zeitraum offen (der Text nennt keine Uhrzeit). Der Tag der Anzeige ist der
 Tag, an dem sie im Sinn des § 108 Abs 4 BAO wirkt (Einlangen oder Aufgabe zur Post entscheidet der Aufrufer). Ob eine
 Person dem Personenkreis angehört und ob ein Unternehmen im Ganzen übereignet ist, ist Eingabe.
 
@@ -137,7 +146,7 @@ theorem bao_haftung12_beispiele :
     bao_haftung12 true false true 90 = none ∧ bao_haftung12 true true false 90 = none := by decide
 
 /-- § 13: Die Organgesellschaft haftet für Abgaben des beherrschenden Unternehmens, deren Abgabepflicht sich auf den
-    Betrieb des beherrschten gründet. `keinEigenerWille` ist eine Wertung der Umstände.
+    Betrieb des beherrschten gründet. `keinEigenerWille` ist eine Wertung der Umstände. `.nein` heißt: nicht nach § 13.
     @key p13/t1 -/
 def bao_haftung13 (juristischePerson : Bool) (keinEigenerWille : Grundlagen.Wertung.Wertung)
     (gruendetAufBetriebDerOrgangesellschaft : Bool) : Grundlagen.Wertung.Wertung :=
@@ -168,15 +177,24 @@ inductive Erwerbsart where
     Kalenderjahres. -/
 def bao_beginnZeitraum (uebereignung : Datum) : Tag := tagNr (uebereignung.jahr - 1) 1 1
 
-/-- § 14 Abs 1 lit a und b: Fällt der Tag (Zeit, auf die die Abgabe entfällt, oder Abfuhrtermin) in den Zeitraum?
+/-- § 14 Abs 1 lit a und b: Fällt der Tag (Zeit, auf die die Abgabe entfällt, oder Abfuhrtermin) in den Zeitraum vom
+    Beginn bis zur Übereignung? Am Tag der Übereignung selbst offen; danach nicht (die Abgabe ist dann nicht mehr die des
+    Veräußerers, und sie war damals noch nicht abzuführen).
     @key p14/abs1/lita
     @key p14/abs1/litb/satz1 -/
-def bao_imZeitraum (uebereignung : Datum) (tag : Tag) : Bool := decide (bao_beginnZeitraum uebereignung ≤ tag)
+def bao_imZeitraum (uebereignung : Datum) (tag : Tag) : Grundlagen.Wertung.Wertung :=
+  if tag < bao_beginnZeitraum uebereignung then .nein
+  else if tag < uebereignung.toTag then .ja
+  else if tag = uebereignung.toTag then .offen
+  else .nein
 
-/-- Am 1. Jänner des Vorjahres schon, am 31. Dezember davor nicht; die Übereignung am 1. Jänner ändert das Vorjahr. -/
+/-- Am 1. Jänner des Vorjahres schon, am 31. Dezember davor nicht; die Übereignung am 1. Jänner ändert das Vorjahr; am Tag
+    der Übereignung offen, danach nein. -/
 theorem bao_zeitraum14_grenze :
-    bao_imZeitraum ⟨2026, 6, 15⟩ (tagNr 2025 1 1) = true ∧ bao_imZeitraum ⟨2026, 6, 15⟩ (tagNr 2024 12 31) = false ∧
-    bao_imZeitraum ⟨2027, 1, 1⟩ (tagNr 2026 1 1) = true ∧ bao_imZeitraum ⟨2027, 1, 1⟩ (tagNr 2025 12 31) = false := by
+    bao_imZeitraum ⟨2026, 6, 15⟩ (tagNr 2025 1 1) = .ja ∧ bao_imZeitraum ⟨2026, 6, 15⟩ (tagNr 2024 12 31) = .nein ∧
+    bao_imZeitraum ⟨2027, 1, 1⟩ (tagNr 2026 1 1) = .ja ∧ bao_imZeitraum ⟨2027, 1, 1⟩ (tagNr 2025 12 31) = .nein ∧
+    bao_imZeitraum ⟨2026, 6, 15⟩ (tagNr 2026 6 14) = .ja ∧ bao_imZeitraum ⟨2026, 6, 15⟩ (tagNr 2026 6 15) = .offen ∧
+    bao_imZeitraum ⟨2026, 6, 15⟩ (tagNr 2026 6 16) = .nein ∧ bao_imZeitraum ⟨2026, 6, 15⟩ (tagNr 2030 1 1) = .nein := by
   decide
 
 /-- § 14 Abs 1 mit Nachsatz und Abs 2: höchstens die Schulden des Zeitraums, die der Erwerber kannte oder kennen musste,
@@ -277,18 +295,38 @@ theorem bao_anzeige_eines_genuegt (k : Kalender) (kenntnis : Datum) (a : Option 
     @key p16/t1/satz2 -/
 def bao_wesentlichBeteiligt (anteil kapital : Nat) : Bool := decide (kapital < 4 * anteil)
 
-/-- § 16 Satz 1: Der Eigentümer haftet mit den betrieblich dienenden Gütern, wenn er nicht der Unternehmer, aber wesentlich
-    an der Körperschaft beteiligt ist.
+/-- Ergebnis nach § 16. -/
+inductive Eigentuemerhaftung where
+  /-- Der Eigentümer haftet mit den betrieblich dienenden Gütern. -/
+  | haftetMitDenGuetern
+  /-- § 16 ordnet keine Haftung an (andere Haftungen bleiben unberührt, § 18). -/
+  | nichtNachDieserBestimmung
+  /-- Die Angaben zum Kapital passen nicht. -/
+  | unmoeglicheAngaben
+  deriving DecidableEq, Repr
+
+/-- § 16 Satz 1: Der Eigentümer haftet mit den betrieblich dienenden Gütern, wenn der Unternehmer eine Körperschaft ist, er
+    nicht selbst der Unternehmer, aber wesentlich an ihr beteiligt ist. Anteil und Kapital in Cent.
     @key p16/t1/satz1 -/
-def bao_haftung16 (dientGewerbeOderLandwirtschaft eigentuemerIstUnternehmer : Bool) (anteil kapital : Nat) : Bool :=
-  dientGewerbeOderLandwirtschaft && !eigentuemerIstUnternehmer && bao_wesentlichBeteiligt anteil kapital
+def bao_haftung16 (dientGewerbeOderLandwirtschaft unternehmerIstKoerperschaft eigentuemerIstUnternehmer : Bool)
+    (anteil kapital : Nat) : Eigentuemerhaftung :=
+  if kapital = 0 ∨ kapital < anteil then .unmoeglicheAngaben
+  else if dientGewerbeOderLandwirtschaft && unternehmerIstKoerperschaft && !eigentuemerIstUnternehmer &&
+      bao_wesentlichBeteiligt anteil kapital then .haftetMitDenGuetern
+  else .nichtNachDieserBestimmung
 
-/-- Genau ein Viertel genügt nicht, ein Cent mehr genügt; der Unternehmer selbst haftet nicht nach § 16. -/
+/-- Genau ein Viertel genügt nicht, ein Cent mehr genügt; ohne Körperschaft und für den Unternehmer selbst nicht. -/
 theorem bao_haftung16_beispiele :
-    bao_haftung16 true false 25 100 = false ∧ bao_haftung16 true false 26 100 = true ∧
-    bao_haftung16 false false 26 100 = false ∧ bao_haftung16 true true 26 100 = false := by decide
+    bao_haftung16 true true false 25 100 = .nichtNachDieserBestimmung ∧
+    bao_haftung16 true true false 26 100 = .haftetMitDenGuetern ∧
+    bao_haftung16 false true false 26 100 = .nichtNachDieserBestimmung ∧
+    bao_haftung16 true false false 26 100 = .nichtNachDieserBestimmung ∧
+    bao_haftung16 true true true 26 100 = .nichtNachDieserBestimmung ∧
+    bao_haftung16 true true false 100 100 = .haftetMitDenGuetern ∧
+    bao_haftung16 true true false 101 100 = .unmoeglicheAngaben ∧
+    bao_haftung16 true true false 0 0 = .unmoeglicheAngaben := by decide
 
-/-- § 17: Die Gegenstände haften vom Entstehen des Abgabenanspruchs bis zum Erlöschen. Am Tag des Erlöschens selbst
+/-- § 17: Die Gegenstände haften vom Entstehen des Abgabenanspruchs bis zum Erlöschen (`.nein`: nicht nach § 17). Am Tag des Erlöschens selbst
     lässt das Modell die Uhrzeit offen.
     @key p17/t1/satz1
     @key p17/t1/satz2 -/

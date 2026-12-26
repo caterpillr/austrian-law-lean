@@ -2,12 +2,14 @@ import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Gemeinnützige, mildtätige und kirchliche Zwecke (§§ 34 bis 41a BAO)
+# Gemeinnützige, mildtätige und kirchliche Zwecke (§§ 34 bis 40b und 41a BAO)
 
 Fassung: RIS, geltende Fassung vom 26. Dezember 2026, CC BY 4.0, BAO (Gesetzesnummer `10003940`): § 34 (`NOR12056842`),
 § 35 (`NOR12043806`), § 36 (`NOR12050420`), § 37 (`NOR12043808`), § 38 (`NOR12043809`), § 39 (`NOR40258381`),
 § 40 (`NOR40258382`), § 40a (`NOR40258383`), § 40b (`NOR40258384`), § 41a (`NOR40104628`).
 Fassungen vor 2024: § 39 (`NOR12043810`, historisch), § 40 (`NOR12043811`, historisch), § 40b (`NOR40205328`,
+historisch).
+Fassungen vor dem 15. August 2018 und bis 2023: § 40a (`NOR40178358`, `NOR40205327`, historisch), § 40b (`NOR40178359`,
 historisch).
 
 Zitate:
@@ -112,16 +114,32 @@ Zitate:
   Entscheidung über die Vergabe samt Begründung sind im Internet zu veröffentlichen.“
 * **§ 41a BAO:** „Für Landes- und Gemeindeabgaben gilt Folgendes: Die Anzeigepflicht gemäß § 41 Abs. 3 besteht
   gegenüber den Abgabenbehörden, denen die Erhebung der betroffenen Abgaben obliegt.“
-* **§ 40b Abs 1 bis 2023:** „Vergabe von Stipendien oder Preisen zum Zweck der Förderung“ (es folgen fünf Zwecke: Forschung
-  samt Publikationen, Erwachsenenbildung, Studierende, Zwecke des § 4a Abs 2 Z 3 oder 5 EStG 1988, Grund- und
-  Menschenrechte oder demokratische Grundprinzipien).
+* **§ 40a, 1. Jänner 2016 bis 14. August 2018:** „Eine Körperschaft verliert ihre wegen Betätigung für gemeinnützige,
+  mildtätige oder kirchliche Zwecke zustehenden Begünstigungen auf abgabenrechtlichem Gebiet nicht dadurch, dass sie“
+  „Mittel (insbesondere Wirtschaftsgüter und wirtschaftliche Vorteile) begünstigten Einrichtungen im Sinn des § 4a Abs. 3
+  bis 6 und des § 4b EStG 1988 zur unmittelbaren Förderung derselben Zwecke wie die zuwendende Körperschaft zuwendet,“
+  „Lieferungen oder sonstige Leistungen entgeltlich, aber ohne Gewinnerzielungsabsicht gegenüber Körperschaften erbringt,
+  deren Tätigkeit dieselben Zwecke wie die leistungserbringende Körperschaft fördert.“
+* **§ 40b, 1. Jänner 2016 bis 14. August 2018:** „Eine Körperschaft verliert ihre wegen Betätigung für gemeinnützige Zwecke
+  zustehenden Begünstigungen auf abgabenrechtlichem Gebiet nicht dadurch, dass sie Mittel für Stipendien und Preise für
+  der Wissenschaft dienende Forschungsaufgaben oder für der Erwachsenenbildung dienende Lehraufgaben sowie für damit
+  verbundene wissenschaftliche Publikationen und Dokumentationen oder für Stipendien an Studierende an der betreffenden
+  Einrichtung im Sinn des § 4a Abs. 3 Z 1 und 3 EStG 1988 oder einer Fachhochschule zur Verfügung stellt, soweit die
+  Körperschaft die Entscheidung über solche Zuwendungen einer Einrichtung im Sinn des § 4a Abs. 3 Z 1 und 3 EStG 1988 oder
+  einer Fachhochschule übertragen hat.“
+* **§ 40b Abs 1, 15. August 2018 bis 2023** (fünf Zwecke: Forschung samt Publikationen, Erwachsenenbildung, Studierende,
+  Zwecke des § 4a Abs 2 Z 3 oder 5 EStG 1988, Grund- und Menschenrechte oder demokratische Grundprinzipien), mit dem
+  Vergabeorgan nach Abs 2, der Übertragung nach Abs 3 und dem Sonderweg nach Abs 4.
+* **§ 323 Abs 60 BAO:** „§ 40b in der Fassung des BGBl. I Nr. 62/2018 ist auf alle offenen Verfahren anzuwenden.“ „Ist zur
+  Erfüllung der Voraussetzungen des § 40b eine Änderung der Rechtsgrundlage erforderlich, ist die geänderte Satzung
+  entgegen § 43 für das offene Verfahren zu berücksichtigen, wenn die Änderung vor dem 30. Juni 2019 erfolgt.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Die neuen Fassungen der §§ 39, 40 Abs 2 und 3, 40a Z 1 und 40b gelten seit 1. Jänner 2024 (§ 323 Abs 80 BAO, BGBl. I
-Nr. 188/2023). Die 2018 geänderte Fassung des § 40b war auf alle offenen Verfahren anzuwenden (§ 323 Abs 60 BAO); die
-§§ 40a und 40b traten mit 1. Jänner 2016 in Kraft (§ 323 Abs 47 BAO). Die §§ 41, 41a Abs 3 und 42 bis 47 gehören zum
-nächsten Paket.
+Nr. 188/2023). Die 2018 geänderten §§ 40a und 40b gelten seit 15. August 2018; § 40b war außerdem auf alle offenen
+Verfahren anzuwenden (§ 323 Abs 60 BAO). Die §§ 40a und 40b traten mit 1. Jänner 2016 in Kraft (§ 323 Abs 47 BAO).
+§ 41 steht in `BAO.Satzung41`; die §§ 42 bis 47 gehören zum nächsten Paket.
 
 ## Rechtsprechung
 
@@ -137,6 +155,8 @@ Abfragen: `ris.py judikatur "BAO §34" --gericht Vwgh --text` (131 Treffer, die 
   nicht aus« (`bao_ausschliesslich`).
 * **VwGH Ra 2020/15/0044** (ECLI:AT:VWGH:2023:RA2020150044.L02): »Diese Sicherung kann nur durch eindeutige
   Satzungsbestimmungen erreicht werden.« Vermögensbindung; die Satzungslage ist Eingabe.
+* Zu § 40b fand die Abfrage (Vwgh, Norm `BAO §40b`, 26. 12. 2026) keinen Rechtssatz; zu §§ 37 und 41 wurden nur die
+  Trefferlisten durchgesehen.
 * **VwGH Ra 2026/15/0065** (ECLI:AT:VWGH:2026:RA2026150065.L02): »Nach diesem sogenannten Grundsatz der
   Zeitbezogenheit der Abgaben ist also die im Zeitpunkt (Zeitraum) der Entstehung des Abgabenanspruches geltende
   Rechtslage heranzuziehen«. Nach diesem Grundsatz wählt `bao_gemRefTag` die Fassung.
@@ -144,6 +164,10 @@ Abfragen: `ris.py judikatur "BAO §34" --gericht Vwgh --text` (131 Treffer, die 
 ## Befunde
 
 * **Kooperation und Vermögensausstattung sind erst seit 2024 ausdrücklich geregelt (`bao_kooperation_stichtag`).**
+* **Zuwendungen an andere sind vor August 2018 enger geschützt als heute: Dort müssen die Zwecke dieselben sein, eine bloße
+  Überschneidung genügt nicht (`bao_zuwendung_grenztag`).**
+* **Ein Stipendium ist nur geschützt, wenn die Mittel einem eigenen begünstigten Zweck dienen und ein richtig besetztes
+  Organ entscheidet oder die Entscheidung übertragen ist (`bao_stipendium_beispiele`).**
 * **Ein Drittel im Vergabeorgan heißt: drei Lehrbefugte unter neun genügen, zwei unter neun nicht
   (`bao_organ_beispiele`).**
 
@@ -153,14 +177,16 @@ Gemeinwohl und Hilfsbedürftigkeit sind Wertungen.
 
 ## Nicht modelliert
 
-* Die besonderen Anforderungen an die Satzung (§ 41), die Begünstigungsfolgen (§§ 43 bis 47) und die
-  Spendenbegünstigung (§ 4a EStG 1988).
+* Die Begünstigungsfolgen (§§ 43 bis 47) und die Spendenbegünstigung (§ 4a EStG 1988); die Anforderungen an die Satzung
+  stehen in `BAO.Satzung41`.
+* Ob eine nach § 323 Abs 60 nötige Satzungsänderung rechtzeitig vor dem 30. Juni 2019 kam, ist nur für § 40b gerechnet;
+  die übrigen Folgen des § 43 nicht.
 * Ob eine Vergütung unverhältnismäßig oder ein Nebenzweck völlig untergeordnet ist: Wertung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 34 bis 41a BAO (gemeinnützig, mildtätig, kirchlich; ausschließlich und unmittelbar; Zuwendungen, Stipendien) | `bao_kooperation_stichtag`, `bao_organ_beispiele`, `bao_ausschliesslich_beispiele`, `bao_allgemeinheit_beispiele`
+-- Modultabelle: §§ 34 bis 40b, 41a BAO (gemeinnützig, mildtätig, kirchlich; ausschließlich und unmittelbar; Zuwendungen, Stipendien) | `bao_kooperation_stichtag`, `bao_zuwendung_grenztag`, `bao_stipendium_beispiele`, `bao_allgemeinheit_beispiele`
 
 namespace AustrianLawLean.BAO.Gemeinnuetzigkeit34
 
@@ -172,10 +198,10 @@ def bao_gemRefTag : Tag := tagNr 2024 1 1
 
 /-! ## Grundsatz (§ 34) -/
 
-/-- § 34 Abs 1 Satz 1: Die Begünstigung verlangt, dass Rechtsgrundlage und tatsächliche Geschäftsführung ausschließlich und
-    unmittelbar den Zwecken dienen.
+/-- § 34 Abs 1 Satz 1: Rechtsgrundlage und tatsächliche Geschäftsführung dienen ausschließlich und unmittelbar den Zwecken.
+    Das ist nur diese Grundvoraussetzung: `.ja` heißt nicht, dass die Begünstigung zusteht; dafür gelten die §§ 39 bis 41.
     @key p34/abs1/satz1 -/
-def bao_beguenstigt (rechtsgrundlage geschaeftsfuehrung : Wertung) : Wertung := Wertung.und rechtsgrundlage geschaeftsfuehrung
+def bao_grundvoraussetzung34 (rechtsgrundlage geschaeftsfuehrung : Wertung) : Wertung := Wertung.und rechtsgrundlage geschaeftsfuehrung
 
 /-- § 34 Abs 1 Satz 2: Muss die Körperschaft ohne inländischen Sitz und ohne inländische Geschäftsleitung die Voraussetzungen
     nachweisen? Auf Verlangen der Behörde.
@@ -209,7 +235,7 @@ theorem bao_traeger_beispiele :
     bao_erfasst34 .vermoegensmasse = some true ∧ bao_erfasst34 .betriebGewerblicherArt = some true ∧
     bao_erfasst34 .natuerlichePerson = none ∧ bao_nachweisPflicht true false false = true ∧
     bao_nachweisPflicht true true false = false ∧ bao_nachweisPflicht true false true = false ∧
-    bao_nachweisPflicht false false false = false ∧ bao_beguenstigt .ja .nein = .nein ∧ bao_beguenstigt .ja .ja = .ja := by
+    bao_nachweisPflicht false false false = false ∧ bao_grundvoraussetzung34 .ja .nein = .nein ∧ bao_grundvoraussetzung34 .ja .ja = .ja := by
   decide
 
 /-! ## Gemeinnützig, mildtätig, kirchlich (§§ 35 bis 38) -/
@@ -220,17 +246,18 @@ theorem bao_traeger_beispiele :
 def bao_allgemeinheit (engeresBandAbgeschlossen dauerndKlein : Wertung) : Wertung :=
   Wertung.und (Wertung.nicht engeresBandAbgeschlossen) (Wertung.nicht dauerndKlein)
 
-/-- § 35: gemeinnützig: die Allgemeinheit wird gefördert, das heißt, die Tätigkeit nützt dem Gemeinwohl.
+/-- § 35: Ist der Zweck gemeinnützig? Die Allgemeinheit wird gefördert, das heißt, die Tätigkeit nützt dem Gemeinwohl.
+    `.ja` sagt nur, dass der Zweck gemeinnützig ist, nicht, dass die Körperschaft begünstigt ist (§§ 34, 39 bis 41).
     @key p35/abs1
     @key p35/abs2/satz1 -/
-def bao_gemeinnuetzig (nuetztGemeinwohl engeresBandAbgeschlossen dauerndKlein : Wertung) : Wertung :=
+def bao_zweckGemeinnuetzig (nuetztGemeinwohl engeresBandAbgeschlossen dauerndKlein : Wertung) : Wertung :=
   Wertung.und nuetztGemeinwohl (bao_allgemeinheit engeresBandAbgeschlossen dauerndKlein)
 
 /-- Geschlossener Familienkreis oder dauernd kleiner Kreis: keine Allgemeinheit. -/
 theorem bao_allgemeinheit_beispiele :
-    bao_gemeinnuetzig .ja .nein .nein = .ja ∧ bao_gemeinnuetzig .ja .ja .nein = .nein ∧
-    bao_gemeinnuetzig .ja .nein .ja = .nein ∧ bao_gemeinnuetzig .nein .nein .nein = .nein ∧
-    bao_gemeinnuetzig .ja .offen .nein = .offen := by decide
+    bao_zweckGemeinnuetzig .ja .nein .nein = .ja ∧ bao_zweckGemeinnuetzig .ja .ja .nein = .nein ∧
+    bao_zweckGemeinnuetzig .ja .nein .ja = .nein ∧ bao_zweckGemeinnuetzig .nein .nein .nein = .nein ∧
+    bao_zweckGemeinnuetzig .ja .offen .nein = .offen := by decide
 
 /-- Die in § 35 Abs 2 Satz 2 beispielhaft genannten Gebiete und die übrigen. -/
 inductive Zweckgebiet where
@@ -272,14 +299,10 @@ theorem bao_gebiet_beispiele :
     bao_gemeinwohlGebiet .sport .nein = .ja ∧ bao_gemeinwohlGebiet .heimat .offen = .ja ∧
     bao_gemeinwohlGebiet .anderes .offen = .offen ∧ bao_gemeinwohlGebiet .anderes .nein = .nein := by decide
 
-/-- § 36 Abs 2: Dass die Erträge einer Gebietskörperschaft zufließen, ist für sich allein keine unmittelbare Förderung; die
-    weiteren Umstände entscheiden.
-    @key p36/abs2 -/
-def bao_ertraegeGebietskoerperschaft (_fliessenZu : Bool) (andereFoerderung : Wertung) : Wertung := andereFoerderung
+/-! § 36 Abs 2 (Erträge einer Gebietskörperschaft).
 
-/-- Der Zufluss allein ändert nichts. -/
-theorem bao_ertraege_unerheblich (a b : Bool) (w : Wertung) :
-    bao_ertraegeGebietskoerperschaft a w = bao_ertraegeGebietskoerperschaft b w := rfl
+@nicht-modelliert p36/abs2: Der Zufluss allein bedeutet noch keine unmittelbare Förderung; das ist eine Klarstellung ohne
+eigene Rechtsfolge, ob gefördert wird, entscheiden die übrigen Umstände (Wertung in §§ 34, 40). -/
 
 /-! § 37 (mildtätige Zwecke).
 
@@ -407,10 +430,11 @@ def bao_unmittelbar (selbst : Bool) (dritterWieEigenesWirken : Wertung) : Wertun
   if selbst then .ja else dritterWieEigenesWirken
 
 /-- § 40 Abs 2: Wer sich auf Zusammenfassung oder Leitung beschränkt, dient begünstigten Zwecken, wenn alle geführten
-    Körperschaften es tun (bis 2023: die Unterverbände).
+    Körperschaften es tun (bis 2023: die Unterverbände). Der Text nennt nur diesen hinreichenden Weg: `none` heißt ‚nicht
+    nach diesem Satz‘, nicht ‚dient keinem begünstigten Zweck‘.
     @key p40/abs2 -/
 def bao_dachverband (nurLeitung alleBeguenstigt : Bool) : Option Bool :=
-  if nurLeitung then some alleBeguenstigt else none
+  if nurLeitung && alleBeguenstigt then some true else none
 
 /-- § 40 Abs 3 (seit 2024): Kooperation. Erfüllen alle Partner die Voraussetzungen, unmittelbar; sonst nur, wenn Zweck und
     Beitrag unmittelbar fördern und keine Mittel an nicht begünstigte Körperschaften abfließen. `none`: vor 2024.
@@ -435,90 +459,294 @@ theorem bao_kooperation_stichtag :
 /-- Eigenes Wirken, Dritter und Dachverband. -/
 theorem bao_unmittelbar_beispiele :
     bao_unmittelbar true .nein = .ja ∧ bao_unmittelbar false .ja = .ja ∧ bao_unmittelbar false .offen = .offen ∧
-    bao_dachverband true true = some true ∧ bao_dachverband true false = some false ∧ bao_dachverband false true = none := by
+    bao_dachverband true true = some true ∧ bao_dachverband true false = none ∧ bao_dachverband false true = none := by
   decide
 
 /-! ## Zuwendungen, Leistungen und Stipendien (§§ 40a, 40b) -/
 
-/-- § 40a: Die Begünstigung geht nicht verloren durch Zuwendungen an begünstigte Einrichtungen (Z 1) oder durch nicht
-    überwiegende entgeltliche Leistungen ohne Gewinnabsicht an begünstigte Körperschaften (Z 2), jeweils bei
-    Zwecküberschneidung. Vor 2016 gab es die Bestimmung nicht (`none`).
+/-- § 323 Abs 60: ab diesem Tag die 2018 geänderten §§ 40a und 40b (BGBl. I Nr. 62/2018). -/
+def bao_reform2018 : Tag := tagNr 2018 8 15
+
+/-- Was die §§ 40a und 40b über eine Körperschaft sagen. Keiner dieser Ausgänge heißt, dass die Begünstigung verloren geht:
+    Das entscheiden die §§ 34 bis 47 insgesamt. -/
+inductive Schutz where
+  /-- Die Begünstigung geht durch dieses Vorgehen nicht verloren. -/
+  | unschaedlich
+  /-- Nach diesen Bestimmungen nicht geschützt. -/
+  | nichtNachDieserBestimmung
+  /-- Offen: eine Wertung ist nicht entschieden oder die Fassung hängt am Verfahren. -/
+  | offen
+  /-- Die Angaben können nicht zutreffen. -/
+  | unmoeglicheAngaben
+  deriving DecidableEq, Repr
+
+/-- Wie die Zwecke der beiden Körperschaften zueinander stehen. -/
+inductive Zweckverhaeltnis where
+  /-- Dieselben Zwecke. -/
+  | dieselben
+  /-- Mindestens ein Zweck deckt sich (Zwecküberschneidung), aber nicht dieselben. -/
+  | ueberschneidung
+  /-- Keine Deckung. -/
+  | keine
+  deriving DecidableEq, Repr
+
+/-- Welche Einrichtung Mittel erhält. -/
+inductive Einrichtung where
+  /-- Keine Mittel oder eine andere Einrichtung. -/
+  | keine
+  /-- Begünstigte Einrichtung im Sinn des § 4a (Abs 3 und 6, bis 2023 Abs 3 bis 6) oder des § 4b EStG 1988. -/
+  | p4aOder4b
+  /-- Einrichtung im Sinn des § 4c EStG 1988 (erst seit dem 15. August 2018 genannt). -/
+  | p4c
+  deriving DecidableEq, Repr
+
+/-- Zuwendung oder Leistung an andere. -/
+structure Zuwendungsfall where
+  /-- Z 1: Mittel werden zugewendet, und an wen. -/
+  mittel : Einrichtung
+  /-- Z 2: Lieferungen oder sonstige Leistungen an Körperschaften, entgeltlich, aber ohne Gewinnerzielungsabsicht. -/
+  leistungOhneGewinn : Bool
+  /-- Z 2 (seit 15. August 2018): Die empfangende Körperschaft ist nach den §§ 34 bis 47 begünstigt. -/
+  empfaengerBeguenstigt : Bool
+  /-- Verhältnis der Zwecke. -/
+  zwecke : Zweckverhaeltnis
+  /-- Z 2 (seit 15. August 2018): Anteil dieser Leistungen an der gesamten Tätigkeit. -/
+  leistungsanteil : Nat
+  /-- Die gesamte Tätigkeit in derselben Einheit. -/
+  gesamttaetigkeit : Nat
+  /-- Die beiden Körperschaften sind territorial verschieden ausgerichtet. -/
+  territorialAbweichend : Bool
+  deriving DecidableEq, Repr
+
+/-- § 40a: Die Begünstigung geht nicht verloren durch Zuwendungen an begünstigte Einrichtungen (Z 1) oder entgeltliche
+    Leistungen ohne Gewinnabsicht an Körperschaften (Z 2). Bis 14. August 2018 nur bei denselben Zwecken; seither genügt die
+    Zwecküberschneidung, die Leistungen dürfen aber nicht überwiegen und gehen nur an begünstigte Körperschaften. Vor 2016
+    gab es die Bestimmung nicht (`none`). Die Fassung wählt der Tag (Lesart: Zeitbezogenheit, § 323 nennt für § 40a
+    keine Übergangsregel).
     @key p40a/t1/satz1
     @key p40a/z1
     @key p40a/z2
     @key p40a/s1/satz1
     @key p40a/s1/satz2 -/
-def bao_zuwendungUnschaedlich (tag : Tag) (mittelAnBeguenstigteEinrichtung leistungOhneGewinnAnBeguenstigte
-    zweckueberschneidung : Bool) (leistungsanteil gesamttaetigkeit : Nat) (_territorialAbweichend : Bool) : Option Bool :=
+def bao_zuwendungUnschaedlich (tag : Tag) (f : Zuwendungsfall) : Option Schutz :=
   if tag < tagNr 2016 1 1 then none
-  else some (zweckueberschneidung &&
-    (mittelAnBeguenstigteEinrichtung || (leistungOhneGewinnAnBeguenstigte && decide (2 * leistungsanteil ≤ gesamttaetigkeit))))
+  else if f.gesamttaetigkeit < f.leistungsanteil then some .unmoeglicheAngaben
+  else
+    let geschuetzt : Bool :=
+      if tag < bao_reform2018 then
+        decide (f.zwecke = .dieselben) && (decide (f.mittel = .p4aOder4b) || f.leistungOhneGewinn)
+      else
+        decide (f.zwecke ≠ .keine) &&
+          (decide (f.mittel ≠ .keine) ||
+            (f.leistungOhneGewinn && f.empfaengerBeguenstigt && decide (2 * f.leistungsanteil ≤ f.gesamttaetigkeit)))
+    some (if geschuetzt then .unschaedlich else .nichtNachDieserBestimmung)
 
-/-- Bis zur Hälfte nicht überwiegend, darüber schon; die territoriale Ausrichtung ist unerheblich. -/
+/-- Musterfall: Leistungen an eine begünstigte Körperschaft mit denselben Zwecken, die Hälfte der Tätigkeit. -/
+def musterZuwendung : Zuwendungsfall := ⟨.keine, true, true, .dieselben, 50, 100, false⟩
+
+/-- Die Fassung bis 14. August 2018 verlangt dieselben Zwecke, kennt aber keine Obergrenze und keine Begünstigung des
+    Empfängers; § 4c zählt erst seit dem 15. August 2018. -/
+theorem bao_zuwendung_grenztag :
+    bao_zuwendungUnschaedlich (tagNr 2018 8 14) { musterZuwendung with zwecke := .ueberschneidung } =
+      some .nichtNachDieserBestimmung ∧
+    bao_zuwendungUnschaedlich (tagNr 2018 8 15) { musterZuwendung with zwecke := .ueberschneidung } = some .unschaedlich ∧
+    bao_zuwendungUnschaedlich (tagNr 2018 8 14) { musterZuwendung with leistungsanteil := 100, empfaengerBeguenstigt := false } =
+      some .unschaedlich ∧
+    bao_zuwendungUnschaedlich (tagNr 2018 8 15) { musterZuwendung with leistungsanteil := 51 } =
+      some .nichtNachDieserBestimmung ∧
+    bao_zuwendungUnschaedlich (tagNr 2018 8 15) { musterZuwendung with empfaengerBeguenstigt := false } =
+      some .nichtNachDieserBestimmung ∧
+    bao_zuwendungUnschaedlich (tagNr 2018 8 14) { musterZuwendung with leistungOhneGewinn := false, mittel := .p4c } =
+      some .nichtNachDieserBestimmung ∧
+    bao_zuwendungUnschaedlich (tagNr 2018 8 15) { musterZuwendung with leistungOhneGewinn := false, mittel := .p4c } =
+      some .unschaedlich ∧
+    bao_zuwendungUnschaedlich (tagNr 2018 8 14) { musterZuwendung with leistungOhneGewinn := false, mittel := .p4aOder4b } =
+      some .unschaedlich := by decide
+
+/-- Stichtag 2016, Grenze der Hälfte, fehlende Zwecke, unmögliche Angaben. -/
 theorem bao_zuwendung_beispiele :
-    bao_zuwendungUnschaedlich (tagNr 2025 1 1) true false true 0 0 false = some true ∧
-    bao_zuwendungUnschaedlich (tagNr 2025 1 1) true false false 0 0 false = some false ∧
-    bao_zuwendungUnschaedlich (tagNr 2025 1 1) false true true 50 100 false = some true ∧
-    bao_zuwendungUnschaedlich (tagNr 2025 1 1) false true true 51 100 false = some false ∧
-    bao_zuwendungUnschaedlich (tagNr 2025 1 1) false false true 1 100 false = some false ∧
-    bao_zuwendungUnschaedlich (tagNr 2015 12 31) true false true 0 0 false = none ∧
-    bao_zuwendungUnschaedlich (tagNr 2016 1 1) true false true 0 0 false = some true := by decide
+    bao_zuwendungUnschaedlich (tagNr 2015 12 31) musterZuwendung = none ∧
+    bao_zuwendungUnschaedlich (tagNr 2016 1 1) musterZuwendung = some .unschaedlich ∧
+    bao_zuwendungUnschaedlich (tagNr 2025 1 1) musterZuwendung = some .unschaedlich ∧
+    bao_zuwendungUnschaedlich (tagNr 2025 1 1) { musterZuwendung with zwecke := .keine } =
+      some .nichtNachDieserBestimmung ∧
+    bao_zuwendungUnschaedlich (tagNr 2025 1 1) { musterZuwendung with leistungOhneGewinn := false } =
+      some .nichtNachDieserBestimmung ∧
+    bao_zuwendungUnschaedlich (tagNr 2025 1 1) { musterZuwendung with leistungsanteil := 101 } =
+      some .unmoeglicheAngaben := by decide
 
 /-- Die territoriale Ausrichtung ändert nichts. -/
-theorem bao_territorial_unerheblich (t : Tag) (a b c : Bool) (x y : Nat) :
-    bao_zuwendungUnschaedlich t a b c x y true = bao_zuwendungUnschaedlich t a b c x y false := rfl
+theorem bao_territorial_unerheblich (t : Tag) (f : Zuwendungsfall) :
+    bao_zuwendungUnschaedlich t { f with territorialAbweichend := true } =
+      bao_zuwendungUnschaedlich t { f with territorialAbweichend := false } := rfl
 
-/-- § 40b Abs 1 (seit 2024): Stipendien und Preise schaden nicht; bis 2023 nur zu den fünf genannten Zwecken. Vor 2016 nicht
-    geregelt.
-    @key p40b/abs1 -/
-def bao_stipendiumUnschaedlich (tag : Tag) (zweckInAlterListe : Bool) : Option Bool :=
-  if tag < tagNr 2016 1 1 then none
-  else if bao_gemRefTag ≤ tag then some true
-  else if zweckInAlterListe then some true else none
-
-/-- Ab 2024 jeder begünstigte Zweck; davor nur die Liste, sonst nicht geregelt. -/
-theorem bao_stipendium_beispiele :
-    bao_stipendiumUnschaedlich (tagNr 2024 1 1) false = some true ∧
-    bao_stipendiumUnschaedlich (tagNr 2023 12 31) false = none ∧
-    bao_stipendiumUnschaedlich (tagNr 2023 12 31) true = some true ∧
-    bao_stipendiumUnschaedlich (tagNr 2015 12 31) true = none ∧
-    bao_stipendiumUnschaedlich (tagNr 2016 1 1) true = some true := by decide
-
-/-- § 40b Abs 2: Mindestens ein Drittel des Vergabeorgans hat eine Lehrbefugnis oder Akademie-Mitgliedschaft.
+/-- § 40b Abs 2: Mindestens ein Drittel des Vergabeorgans hat eine Lehrbefugnis oder Akademie-Mitgliedschaft. `none`:
+    ein leeres Organ oder mehr Qualifizierte als Mitglieder.
     @key p40b/abs2/satz1
     @key p40b/abs2/satz2 -/
-def bao_vergabeorganRichtig (mitglieder qualifiziert : Nat) : Bool := decide (mitglieder ≤ 3 * qualifiziert)
+def bao_vergabeorganRichtig (mitglieder qualifiziert : Nat) : Option Bool :=
+  if mitglieder = 0 ∨ mitglieder < qualifiziert then none else some (decide (mitglieder ≤ 3 * qualifiziert))
 
-/-- Drei von neun genügen, zwei nicht. -/
+/-- Drei von neun genügen, zwei nicht; unmögliche Angaben geben nichts. -/
 theorem bao_organ_beispiele :
-    bao_vergabeorganRichtig 9 3 = true ∧ bao_vergabeorganRichtig 9 2 = false ∧ bao_vergabeorganRichtig 10 3 = false ∧
-    bao_vergabeorganRichtig 10 4 = true := by decide
+    bao_vergabeorganRichtig 9 3 = some true ∧ bao_vergabeorganRichtig 9 2 = some false ∧
+    bao_vergabeorganRichtig 10 3 = some false ∧ bao_vergabeorganRichtig 10 4 = some true ∧
+    bao_vergabeorganRichtig 9 9 = some true ∧ bao_vergabeorganRichtig 0 0 = none ∧ bao_vergabeorganRichtig 9 10 = none := by
+  decide
 
-/-- Abs 2 bis 4: Ist die Entscheidung über die Vergabe zulässig getroffen? Entweder durch ein richtig zusammengesetztes Organ,
-    oder durch die übertragene Einrichtung (Abs 3, an Studierende und Wissenschaftler), oder bei Stiftungen und Fonds nach
-    BStFG 2015 oder Landesrecht zu Grund- und Menschenrechten oder Demokratie nach vorher schriftlichen, objektiven Kriterien
-    mit schriftlicher Begründung und Veröffentlichung im Internet (Abs 4).
+/-- Wofür das Stipendium oder der Preis vergeben wird. -/
+inductive Foerderzweck where
+  /-- Forschung samt Publikationen oder Lehraufgaben der Erwachsenenbildung. -/
+  | forschungLehrePublikation
+  /-- Stipendium an Studierende an der betreffenden Einrichtung. -/
+  | stipendiumAnStudierende
+  /-- Zweck im Sinn des § 4a Abs 2 Z 3 oder 5 EStG 1988 (erst seit dem 15. August 2018 genannt). -/
+  | zweckP4a
+  /-- Grund- und Menschenrechte oder demokratische Grundprinzipien (erst seit dem 15. August 2018 genannt). -/
+  | grundrechte
+  /-- Anderes. -/
+  | sonstiger
+  deriving DecidableEq, Repr
+
+/-- Die Lage eines Stipendiums oder Preises. -/
+structure Stipendienfall where
+  /-- Abs 1: Betätigung für gemeinnützige Zwecke (mildtätige oder kirchliche genügen nicht). -/
+  gemeinnuetzigeBetaetigung : Wertung
+  /-- Abs 1 (seit 15. August 2018): Die Mittel dienen der Verwirklichung eines eigenen begünstigten Zwecks. -/
+  eigenerZweck : Wertung
+  /-- Wofür vergeben wird. -/
+  zweck : Foerderzweck
+  /-- Die Entscheidung ist einer Einrichtung (§ 4a, Fachhochschule) übertragen. -/
+  uebertragenAnEinrichtung : Bool
+  /-- Abs 3: Die Empfänger sind Studierende oder Wissenschaftler an dieser Einrichtung. -/
+  studierendeOderWissenschaftler : Bool
+  /-- Abs 2: Mitglieder des eigenen Vergabeorgans. -/
+  mitglieder : Nat
+  /-- Abs 2: davon mit Lehrbefugnis oder Akademie-Mitgliedschaft. -/
+  qualifiziert : Nat
+  /-- Abs 4: Stiftung oder Fonds nach dem BStFG 2015 oder Landesrecht. -/
+  stiftungOderFonds : Bool
+  /-- Abs 4: vorher schriftliche, objektive und transparente Kriterien. -/
+  kriterienVorher : Bool
+  /-- Abs 4: schriftliche Begründung der Entscheidung. -/
+  begruendungSchriftlich : Bool
+  /-- Abs 4: Kriterien, Entscheidung und Begründung im Internet veröffentlicht. -/
+  veroeffentlicht : Bool
+  /-- § 323 Abs 60: War am 15. August 2018 das Verfahren für diesen Zeitraum offen? `none`: unbekannt. -/
+  verfahrenOffen2018 : Option Bool
+  /-- § 323 Abs 60: War für die neue Fassung eine Änderung der Rechtsgrundlage nötig? -/
+  satzungsaenderungNoetig : Bool
+  /-- § 323 Abs 60: Tag dieser Änderung. -/
+  satzungsaenderung : Option Tag
+  deriving DecidableEq, Repr
+
+/-- Zwei Ergebnisse zusammen: gleich bleibt gleich, sonst offen. -/
+def bao_beide (a b : Schutz) : Schutz := if a = b then a else .offen
+
+/-- Abs 1 aus Tatsachen und Wertungen: `eigener` fehlt in der ersten Fassung. -/
+private def schutzAus (tatsachen : Bool) (w : Wertung) : Schutz :=
+  if !tatsachen then .nichtNachDieserBestimmung
+  else match w with
+    | .ja => .unschaedlich
+    | .nein => .nichtNachDieserBestimmung
+    | .offen => .offen
+
+/-- § 40b vom 1. Jänner 2016 bis 14. August 2018: nur die genannten Zwecke, und nur soweit die Entscheidung übertragen ist. -/
+def bao_stipendium2016 (f : Stipendienfall) : Schutz :=
+  schutzAus ((decide (f.zweck = .forschungLehrePublikation) || decide (f.zweck = .stipendiumAnStudierende)) &&
+    f.uebertragenAnEinrichtung) f.gemeinnuetzigeBetaetigung
+
+/-- § 40b Abs 2 bis 4: Ist die Entscheidung zulässig getroffen? Ein richtig besetztes Organ, die Übertragung nach Abs 3 oder
+    bei Stiftungen und Fonds der Sonderweg nach Abs 4 (nur Grundrechte und Demokratie).
     @key p40b/abs3
     @key p40b/abs4/satz1
     @key p40b/abs4/satz2
     @key p40b/abs4/satz3 -/
-def bao_vergabeZulaessig (mitglieder qualifiziert : Nat) (uebertragenAnEinrichtung studierendeOderWissenschaftler
-    stiftungOderFonds grundrechte kriterienVorher begruendungSchriftlich veroeffentlicht : Bool) : Bool :=
-  bao_vergabeorganRichtig mitglieder qualifiziert
-  || (uebertragenAnEinrichtung && studierendeOderWissenschaftler)
-  || (stiftungOderFonds && grundrechte && kriterienVorher && begruendungSchriftlich && veroeffentlicht)
+def bao_vergabeZulaessig (f : Stipendienfall) : Bool :=
+  decide (bao_vergabeorganRichtig f.mitglieder f.qualifiziert = some true)
+  || (f.uebertragenAnEinrichtung && f.studierendeOderWissenschaftler)
+  || (f.stiftungOderFonds && decide (f.zweck = .grundrechte) && f.kriterienVorher && f.begruendungSchriftlich &&
+      f.veroeffentlicht)
 
-/-- Jeder der drei Wege, je mit allen Voraussetzungen. -/
+/-- § 40b ab 15. August 2018; bis 2023 nur die fünf genannten Zwecke (`liste`). Gemeinnützige Betätigung, eigener Zweck und
+    zulässige Entscheidung sind je nötig. -/
+def bao_stipendium2018 (liste : Bool) (f : Stipendienfall) : Schutz :=
+  if f.mitglieder ≠ 0 ∧ f.mitglieder < f.qualifiziert then .unmoeglicheAngaben
+  else schutzAus ((!liste || decide (f.zweck ≠ .sonstiger)) && bao_vergabeZulaessig f)
+    (Wertung.und f.gemeinnuetzigeBetaetigung f.eigenerZweck)
+
+/-- § 40b: Schadet das Stipendium oder der Preis der Begünstigung nicht? Vor 2016 gab es die Bestimmung nicht (`none`). Von
+    2016 bis 14. August 2018 gilt die erste Fassung, außer das Verfahren war damals offen (§ 323 Abs 60); ist eine nötige
+    Satzungsänderung nicht vor dem 30. Juni 2019 erfolgt, bleibt die erste Fassung neben der neuen maßgeblich (Lesart),
+    und das Ergebnis ist nur fest, wenn beide übereinstimmen.
+    @key p40b/abs1 -/
+def bao_stipendium40b (tag : Tag) (f : Stipendienfall) : Option Schutz :=
+  if tag < tagNr 2016 1 1 then none
+  else if bao_gemRefTag ≤ tag then some (bao_stipendium2018 false f)
+  else if bao_reform2018 ≤ tag then some (bao_stipendium2018 true f)
+  else
+    let alt := bao_stipendium2016 f
+    let neu := bao_stipendium2018 true f
+    let rueck :=
+      if f.satzungsaenderungNoetig && !(f.satzungsaenderung.any (fun t => decide (t < tagNr 2019 6 30))) then
+        bao_beide alt neu
+      else neu
+    some (match f.verfahrenOffen2018 with
+      | some true => rueck
+      | some false => alt
+      | none => bao_beide alt rueck)
+
+/-- Musterfall: gemeinnützig, eigener Zweck, Forschung, eigenes Organ mit drei Qualifizierten von neun. -/
+def musterStipendium : Stipendienfall :=
+  ⟨.ja, .ja, .forschungLehrePublikation, false, false, 9, 3, false, false, false, false, some false, false, none⟩
+
+/-- Ab 2024 jeder Zweck, aber nur mit gemeinnütziger Betätigung, eigenem Zweck und zulässiger Entscheidung. -/
+theorem bao_stipendium_beispiele :
+    bao_stipendium40b (tagNr 2015 12 31) musterStipendium = none ∧
+    bao_stipendium40b (tagNr 2024 1 1) musterStipendium = some .unschaedlich ∧
+    bao_stipendium40b (tagNr 2024 1 1) { musterStipendium with zweck := .sonstiger } = some .unschaedlich ∧
+    bao_stipendium40b (tagNr 2023 12 31) { musterStipendium with zweck := .sonstiger } =
+      some .nichtNachDieserBestimmung ∧
+    bao_stipendium40b (tagNr 2024 1 1) { musterStipendium with eigenerZweck := .nein } = some .nichtNachDieserBestimmung ∧
+    bao_stipendium40b (tagNr 2024 1 1) { musterStipendium with gemeinnuetzigeBetaetigung := .nein } =
+      some .nichtNachDieserBestimmung ∧
+    bao_stipendium40b (tagNr 2024 1 1) { musterStipendium with gemeinnuetzigeBetaetigung := .offen } = some .offen ∧
+    bao_stipendium40b (tagNr 2024 1 1) { musterStipendium with qualifiziert := 2 } = some .nichtNachDieserBestimmung ∧
+    bao_stipendium40b (tagNr 2024 1 1) { musterStipendium with qualifiziert := 10 } = some .unmoeglicheAngaben ∧
+    bao_stipendium40b (tagNr 2024 1 1)
+      { musterStipendium with mitglieder := 0, qualifiziert := 0 } = some .nichtNachDieserBestimmung ∧
+    bao_stipendium40b (tagNr 2024 1 1) { musterStipendium with qualifiziert := 9 } = some .unschaedlich ∧
+    bao_stipendium40b (tagNr 2024 1 1) { musterStipendium with mitglieder := 1, qualifiziert := 2 } =
+      some .unmoeglicheAngaben := by decide
+
+/-- Übertragung und Sonderweg für Stiftungen. -/
 theorem bao_vergabe_beispiele :
-    bao_vergabeZulaessig 9 3 false false false false false false false = true ∧
-    bao_vergabeZulaessig 9 0 true true false false false false false = true ∧
-    bao_vergabeZulaessig 9 0 true false false false false false false = false ∧
-    bao_vergabeZulaessig 9 0 false false true true true true true = true ∧
-    bao_vergabeZulaessig 9 0 false false true true true true false = false ∧
-    bao_vergabeZulaessig 9 0 false false true true true false true = false ∧
-    bao_vergabeZulaessig 9 0 false false true true false true true = false ∧
-    bao_vergabeZulaessig 9 0 false false true false true true true = false ∧
-    bao_vergabeZulaessig 9 0 false false false true true true true = false := by decide
+    bao_vergabeZulaessig { musterStipendium with qualifiziert := 0, uebertragenAnEinrichtung := true, studierendeOderWissenschaftler := true } = true ∧
+    bao_vergabeZulaessig { musterStipendium with qualifiziert := 0, uebertragenAnEinrichtung := true } = false ∧
+    bao_vergabeZulaessig { musterStipendium with qualifiziert := 0, zweck := .grundrechte, stiftungOderFonds := true, kriterienVorher := true, begruendungSchriftlich := true, veroeffentlicht := true } = true ∧
+    bao_vergabeZulaessig { musterStipendium with qualifiziert := 0, zweck := .forschungLehrePublikation, stiftungOderFonds := true, kriterienVorher := true, begruendungSchriftlich := true, veroeffentlicht := true } = false ∧
+    bao_vergabeZulaessig { musterStipendium with qualifiziert := 0, zweck := .grundrechte, stiftungOderFonds := true, kriterienVorher := true, begruendungSchriftlich := true, veroeffentlicht := false } = false ∧
+    bao_vergabeZulaessig { musterStipendium with qualifiziert := 0, zweck := .grundrechte, stiftungOderFonds := true, kriterienVorher := true, begruendungSchriftlich := false, veroeffentlicht := true } = false ∧
+    bao_vergabeZulaessig { musterStipendium with qualifiziert := 0, zweck := .grundrechte, stiftungOderFonds := true, kriterienVorher := false, begruendungSchriftlich := true, veroeffentlicht := true } = false ∧
+    bao_vergabeZulaessig { musterStipendium with qualifiziert := 0, zweck := .grundrechte, stiftungOderFonds := false, kriterienVorher := true, begruendungSchriftlich := true, veroeffentlicht := true } = false := by decide
+
+/-- Vor dem 15. August 2018 zählt nur die Übertragung; offene Verfahren bekommen die neue Fassung. -/
+theorem bao_stipendium_uebergang :
+    bao_stipendium40b (tagNr 2016 1 1) musterStipendium = some .nichtNachDieserBestimmung ∧
+    bao_stipendium40b (tagNr 2018 8 14) musterStipendium = some .nichtNachDieserBestimmung ∧
+    bao_stipendium40b (tagNr 2018 8 15) musterStipendium = some .unschaedlich ∧
+    bao_stipendium40b (tagNr 2018 8 14) { musterStipendium with uebertragenAnEinrichtung := true } = some .unschaedlich ∧
+    bao_stipendium40b (tagNr 2018 8 14) { musterStipendium with uebertragenAnEinrichtung := true, zweck := .grundrechte } =
+      some .nichtNachDieserBestimmung ∧
+    bao_stipendium40b (tagNr 2017 1 1) { musterStipendium with verfahrenOffen2018 := some true } = some .unschaedlich ∧
+    bao_stipendium40b (tagNr 2017 1 1) { musterStipendium with verfahrenOffen2018 := none } = some .offen ∧
+    bao_stipendium40b (tagNr 2017 1 1) { musterStipendium with verfahrenOffen2018 := some true, satzungsaenderungNoetig := true, satzungsaenderung := some (tagNr 2019 6 29) } = some .unschaedlich ∧
+    bao_stipendium40b (tagNr 2017 1 1) { musterStipendium with verfahrenOffen2018 := some true, satzungsaenderungNoetig := true, satzungsaenderung := some (tagNr 2019 6 30) } = some .offen ∧
+    bao_stipendium40b (tagNr 2017 1 1) { musterStipendium with verfahrenOffen2018 := some true, satzungsaenderungNoetig := true } = some .offen ∧
+    bao_stipendium40b (tagNr 2017 1 1) { musterStipendium with uebertragenAnEinrichtung := true, zweck := .zweckP4a } =
+      some .nichtNachDieserBestimmung ∧
+    bao_stipendium40b (tagNr 2017 1 1) { musterStipendium with verfahrenOffen2018 := some true, zweck := .sonstiger } =
+      some .nichtNachDieserBestimmung := by decide
 
 /-! ## Landes- und Gemeindeabgaben (§ 41a) -/
 

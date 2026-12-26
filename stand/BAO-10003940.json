@@ -594,9 +594,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/VerG/Statuten.lean"
+        "AustrianLawLean/VerG/Statuten.lean",
+        "AustrianLawLean/BAO/Satzung41.lean"
       ],
-      "notiz": "nur als Gegenüberstellung zu VereinsR 2001 Rz 106, 108 und 115 zitiert"
+      "historisch": [
+        "NOR12055710"
+      ]
     },
     {
       "kurz": "BAO",
@@ -660,7 +663,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean"
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean",
+        "AustrianLawLean/BAO/Gemeinnuetzigkeit34.lean"
       ]
     },
     {
@@ -1070,6 +1074,10 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/BAO/Gemeinnuetzigkeit34.lean"
+      ],
+      "historisch": [
+        "NOR40178358",
+        "NOR40205327"
       ]
     },
     {
@@ -1085,7 +1093,8 @@
         "AustrianLawLean/BAO/Gemeinnuetzigkeit34.lean"
       ],
       "historisch": [
-        "NOR40205328"
+        "NOR40205328",
+        "NOR40178359"
       ]
     },
     {
@@ -1177,6 +1186,9 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/BAO/GesamtschuldUndHaftung6.lean"
+      ],
+      "historisch": [
+        "NOR12043782"
       ]
     },
     {

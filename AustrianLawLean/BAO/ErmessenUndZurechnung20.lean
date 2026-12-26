@@ -61,10 +61,14 @@ Abfragen: `ris.py judikatur "BAO §20" --gericht Vwgh --text` (694 Treffer, die 
 "BAO §21 Abs1" --gericht Vwgh --text` (792 Treffer, die ersten zehn gelesen); `ris.py judikatur "BAO §22" --gericht
 Vwgh --text` (684 Treffer, die ersten zehn gelesen); `ris.py judikatur "BAO §23 Abs1" --gericht Vwgh --text` (206
 Treffer, die ersten zehn gelesen); `ris.py judikatur "BAO §24 Abs1 litd" --gericht Vwgh --text` (258 Treffer, die
-ersten zehn gelesen); `ris.py judikatur "BAO §12" --gericht Vwgh --text` (40 Treffer, die ersten zehn gelesen). Entscheidungstexte und OGH nicht abgefragt.
+ersten zehn gelesen); einzelne Rechtssätze nach Geschäftszahl. Entscheidungstexte und OGH nicht abgefragt.
 * **VwGH 99/13/0060** (ECLI:AT:VWGH:2002:1999130060.X01): »Dem Gesetzesbegriff "Billigkeit" ist dabei die Bedeutung
   "berechtigte Interessen der Partei", dem Gesetzesbegriff "Zweckmäßigkeit" die Bedeutung "öffentliches Anliegen an
-  der Einbringung der Abgaben" beizumessen.« (`bao_massstab`).
+  der Einbringung der Abgaben" beizumessen.« (`bao_ermessen`).
+* **VwGH 89/13/0249** (ECLI:AT:VWGH:1990:1989130249.X01): »Nach übereinstimmender Ansicht von Lehre und Rsp liegt eine
+  Ermessensüberschreitung keinesfalls darin, daß die Beh den Erwägungen der Zweckmäßigkeit gegenüber denen der Billigkeit
+  den Vorrang einräumt, doch müssen die Zweckmäßigkeitserwägungen mit dem Sinn des Gesetzes im Einklang stehen«
+  (`bao_ermessen`: eine Wertung für die Abwägung).
 * **VwGH Ro 2025/13/0023** (ECLI:AT:VWGH:2026:RO2025130023.J03): »Dabei ist im Rahmen des Ermessens etwa die
   Unbilligkeit angesichts lange verstrichener Zeit zu berücksichtigen« Die lange Zeit geht in die Wertungen ein.
 * **VwGH Ro 2023/15/0009** (ECLI:AT:VWGH:2026:RO2023150009.J03): »Die Ermessensübung hat primär den Grundsatz der
@@ -96,7 +100,6 @@ ersten zehn gelesen); `ris.py judikatur "BAO §12" --gericht Vwgh --text` (40 Tr
 * **Vor und nach 2019 gelten zwei verschiedene Missbrauchsregeln (`bao_missbrauch_stichtag`):** Die alte Fassung nennt
   keine Definition und keinen Ausschluss; die Rechtsprechung verlangte eine ungewöhnliche, unangemessene Gestaltung, die
   nur aus der Steuerersparnis verständlich ist.
-* **Verbot und Sittenwidrigkeit hindern die Besteuerung nicht (`bao_sittenwidrig_ohne_einfluss`).**
 * **Treuhand zählt beim Treugeber, Sicherungseigentum beim Sicherungsgeber (`bao_zurechnung_faelle`).**
 
 **Annahmen:** Zeiten sind Tage, Beträge Cent. Angemessenheit, Zweck und wirtschaftliche Herrschaft sind Wertungen oder
@@ -111,7 +114,7 @@ Eingaben. Welche Gestaltung die angemessene wäre, ist Eingabe.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 20 bis 24 BAO (Ermessen, Gehalt, Missbrauch, Schein, Zurechnung) | `bao_missbrauch_stichtag`, `bao_sittenwidrig_ohne_einfluss`, `bao_zurechnung_faelle`, `bao_bruchteile_beispiele`
+-- Modultabelle: §§ 20 bis 24 BAO (Ermessen, Gehalt, Missbrauch, Schein, Zurechnung) | `bao_missbrauch_stichtag`, `bao_nichtig_beispiele`, `bao_zurechnung_faelle`, `bao_bruchteile_beispiele`
 
 namespace AustrianLawLean.BAO.ErmessenUndZurechnung20
 
@@ -120,19 +123,19 @@ open AustrianLawLean.Grundlagen.Wertung
 
 /-! ## Ermessen (§ 20) -/
 
-/-- § 20: Ist eine Ermessensentscheidung in Ordnung? Außerhalb der gesetzlichen Grenzen nein; innerhalb nach Billigkeit und
-    Zweckmäßigkeit unter Berücksichtigung aller Umstände.
+/-- § 20: Ist eine Ermessensentscheidung in Ordnung? Außerhalb der gesetzlichen Grenzen nein; innerhalb kommt es darauf
+    an, ob die Abwägung von Billigkeit und Zweckmäßigkeit vertretbar ist und alle Umstände berücksichtigt sind. Der Vorrang
+    der Zweckmäßigkeit ist kein Fehler, solange er dem Sinn des Gesetzes entspricht (VwGH 89/13/0249).
     @key p20/t1/satz1
     @key p20/t1/satz2 -/
-def bao_ermessen (innerhalbGrenzen : Bool) (billig zweckmaessig alleUmstaendeBeruecksichtigt : Wertung) : Wertung :=
+def bao_ermessen (innerhalbGrenzen : Bool) (abwaegungVertretbar alleUmstaendeBeruecksichtigt : Wertung) : Wertung :=
   if !innerhalbGrenzen then .nein
-  else Wertung.und billig (Wertung.und zweckmaessig alleUmstaendeBeruecksichtigt)
+  else Wertung.und abwaegungVertretbar alleUmstaendeBeruecksichtigt
 
-/-- Die Grenzen zuerst; innerhalb entscheiden die drei Wertungen. -/
+/-- Die Grenzen zuerst; innerhalb entscheiden Abwägung und Vollständigkeit. -/
 theorem bao_ermessen_beispiele :
-    bao_ermessen false .ja .ja .ja = .nein ∧ bao_ermessen true .ja .ja .ja = .ja ∧
-    bao_ermessen true .nein .ja .ja = .nein ∧ bao_ermessen true .ja .offen .ja = .offen ∧
-    bao_ermessen true .ja .ja .nein = .nein := by decide
+    bao_ermessen false .ja .ja = .nein ∧ bao_ermessen true .ja .ja = .ja ∧ bao_ermessen true .nein .ja = .nein ∧
+    bao_ermessen true .offen .ja = .offen ∧ bao_ermessen true .ja .nein = .nein := by decide
 
 /-! ## Wirtschaftlicher Gehalt (§ 21) -/
 
@@ -243,16 +246,10 @@ theorem bao_schein_beispiele :
     bao_massgeblichesGeschaeft true 1 (some 2) = some 2 ∧ bao_massgeblichesGeschaeft true 1 none = none ∧
     bao_massgeblichesGeschaeft false 1 (some 2) = some 1 := by decide
 
-/-- § 23 Abs 2: Ist der Tatbestand erfüllt, schließt ein Gesetz- oder Sittenverstoß die Erhebung nicht aus.
-    @key p23/abs2 -/
-def bao_erhebungTrotzVerstoss (tatbestandErfuellt _verboten : Bool) : Bool := tatbestandErfuellt
+/-! § 23 Abs 2 (Gesetz- und Sittenverstoß).
 
-/-- Der Verstoß ändert nichts. -/
-theorem bao_sittenwidrig_ohne_einfluss (t a b : Bool) : bao_erhebungTrotzVerstoss t a = bao_erhebungTrotzVerstoss t b := rfl
-
-/-- Der erfüllte Tatbestand wird erhoben, auch bei Verbot; der nicht erfüllte nicht. -/
-theorem bao_erhebung_beispiele :
-    bao_erhebungTrotzVerstoss true true = true ∧ bao_erhebungTrotzVerstoss false true = false := by decide
+@nicht-modelliert p23/abs2: Der Verstoß hindert die Erhebung nicht, wenn der Tatbestand erfüllt ist; das ist eine
+Klarstellung ohne eigene Rechtsfolge. -/
 
 /-- § 23 Abs 3: Ist die Nichtigkeit (Formmangel, fehlende Rechts- oder Handlungsfähigkeit) für die Abgabe ohne Bedeutung?
     Ja, solange die Beteiligten das wirtschaftliche Ergebnis eintreten und bestehen lassen.
