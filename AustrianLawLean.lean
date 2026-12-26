@@ -2009,6 +2009,7 @@ import AustrianLawLean.Fragen.Landesabgaben1
 import AustrianLawLean.Fragen.Landesabgaben2
 import AustrianLawLean.Fragen.Landesabgabenuebersicht
 import AustrianLawLean.Fragen.LandesOeffnungszeiten
+import AustrianLawLean.Fragen.LandesOeffnungszeitenWoche
 import AustrianLawLean.Fragen.LandesParteienfoerderung
 import AustrianLawLean.Fragen.LandesParteienfoerderungAusbau
 import AustrianLawLean.Fragen.Landespolizeistrafrecht
@@ -3501,6 +3502,7 @@ import AustrianLawLean.NOeMSchG.Foerderung2027
 import AustrianLawLean.NOeMSchG.Schulgeld
 import AustrianLawLean.NOeMSchG.Statut
 import AustrianLawLean.NOeNSchG.Draussen
+import AustrianLawLean.NOeOeffnV.Ergaenzung
 import AustrianLawLean.NOeOeffnV.Offenhaltezeiten
 import AustrianLawLean.NOePolStG.Draussen
 import AustrianLawLean.NOeProstG.Querschnitt
@@ -3540,6 +3542,7 @@ import AustrianLawLean.NVG.Pension
 import AustrianLawLean.OeZG.Geltung
 import AustrianLawLean.OeZG.Landesverbund
 import AustrianLawLean.OeZG.Offenhaltezeiten
+import AustrianLawLean.OeZG.Wochengrenze
 import AustrianLawLean.OFG.Anspruch
 import AustrianLawLean.OFG.Haftentschaedigung
 import AustrianLawLean.OFG.Leistungen
@@ -3814,6 +3817,7 @@ import AustrianLawLean.SbgOBG.Bewilligung
 import AustrianLawLean.SbgOBG.Ensembleschutz
 import AustrianLawLean.SbgOBG.Strafen
 import AustrianLawLean.SbgOBG.Verfahren
+import AustrianLawLean.SbgOeffnV.Ergaenzung
 import AustrianLawLean.SbgOeffnV.Offenhaltezeiten
 import AustrianLawLean.SbgPFG.Foerderung
 import AustrianLawLean.SbgPFG.Fraktionen
@@ -4141,6 +4145,7 @@ import AustrianLawLean.StmkLBG.Totenbeschau
 import AustrianLawLean.StmkLTWO.Wahlrecht
 import AustrianLawLean.StmkOBG.Bewilligung
 import AustrianLawLean.StmkOBG.Strafen
+import AustrianLawLean.StmkOeffnV.Ergaenzung
 import AustrianLawLean.StmkOeffnV.Offenhaltezeiten
 import AustrianLawLean.StmkProstG.Querschnitt
 import AustrianLawLean.StmkProstG.Verfahren
@@ -4943,6 +4948,7 @@ import AustrianLawLean.VbgLSG.Draussen
 import AustrianLawLean.VbgLSG.Hundehaltung
 import AustrianLawLean.VbgLTWG.Wahlrecht
 import AustrianLawLean.VbgNatSchG.Baeume
+import AustrianLawLean.VbgOeffnV.Ergaenzung
 import AustrianLawLean.VbgOeffnV.Offenhaltezeiten
 import AustrianLawLean.VbgPFG.Foerderung
 import AustrianLawLean.VbgPFG.Sanktionen

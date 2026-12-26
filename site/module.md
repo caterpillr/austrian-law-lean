@@ -2911,6 +2911,7 @@
 | [`NOeMSchG/Schulgeld.lean`](AustrianLawLean/NOeMSchG/Schulgeld.lean) | § 6 NÖ MSchG 2000 (Schulgeld, erhöhtes Schulgeld, Ermäßigung bis 50 %), Rechtsprechung: keine Treffer | `ermaessigung_hoechst_genau` |
 | [`NOeMSchG/Statut.lean`](AustrianLawLean/NOeMSchG/Statut.lean) | §§ 5, 8 und 10 NÖ MSchG 2000 (Aufnahme, Abmeldung, Statut mit Genehmigungsfiktion, Musikschulplan) | `seit_september_2026_ohne_statutform`, `ohne_untersagung_genehmigt`, `genehmigung_2020` |
 | [`NOeNSchG/Draussen.lean`](AustrianLawLean/NOeNSchG/Draussen.lean) | NÖ NSchG: Wohnmobile im Grünland (§ 6 Z 3), Baumschutz durch Gemeinderatsverordnung (§ 15) | `noe_zelt_nicht_genannt`, `noe_baum_verordnung_gilt` |
+| [`NOeOeffnV/Ergaenzung.lean`](AustrianLawLean/NOeOeffnV/Ergaenzung.lean) | § 2 Abs 5 und 6, §§ 4 und 6 NÖ Öffnungszeitenverordnung 2003 | `noe_fruehe_stunde_zaehlt`, `noe_suesswaren_drei_stunden_mehr` |
 | [`NOeOeffnV/Offenhaltezeiten.lean`](AustrianLawLean/NOeOeffnV/Offenhaltezeiten.lean) | §§ 2, 3 und 5 NÖ Öffnungszeitenverordnung 2003 (Zeiten je Ort und Tag, Fläche am Flughafen) | `noe_verordnung_nie_nein` |
 | [`NOePolStG/Draussen.lean`](AustrianLawLean/NOePolStG/Draussen.lean) | NÖ PolStG: Lärm (§ 1), Betteln (§ 1a), Campieren (§ 10) | `noe_stilles_betteln`, `noe_campieren_nur_verordnung` |
 | [`NOeProstG/Querschnitt.lean`](AustrianLawLean/NOeProstG/Querschnitt.lean) | §§ 3, 4, 6, 10 Abs 3 NÖ ProstG | `verbot_grenze_18`, `umkreis_grenze`, `noe_verbote_einzeln`, `altlokal_grenze`, `ausnahme_nur_z4` |
@@ -2950,6 +2951,7 @@
 | [`OeZG/Geltung.lean`](AustrianLawLean/OeZG/Geltung.lean) | §§ 1, 2, 7 ÖZG; keine Rechtsprechung (VwGH, OGH abgefragt) | `ausnahme_nur_wenn_erfasst`, `geltung_gilt_iff`, `genossenschaft_erfasst`, `bahnhof_flaeche` |
 | [`OeZG/Landesverbund.lean`](AustrianLawLean/OeZG/Landesverbund.lean) | §§ 3 bis 6 ÖZG: Landesverordnung und Bundesrecht zusammen | `verbinde_nein_gdw`, `verbinde_ja_bei_verordnung` |
 | [`OeZG/Offenhaltezeiten.lean`](AustrianLawLean/OeZG/Offenhaltezeiten.lean) | §§ 3 bis 6, 8 bis 11 ÖZG, § 27 ARG; keine Rechtsprechung | `ohne_verordnung_ruhetage_geschlossen`, `verordnung_nie_strenger`, `hoechstmass_mindestens_72`, `gesamtOk_mit_verordnung`, `voller_rahmen_ueberschreitet`, `bedienung_nach_ende` |
+| [`OeZG/Wochengrenze.lean`](AustrianLawLean/OeZG/Wochengrenze.lean) | § 4 Abs 3 ÖZG (Gerüst für die Wochengrenze der Landesverordnungen) | `urteil_nein_iff`, `wochenUrteil_cons_nie_ja` |
 | [`OFG/Anspruch.lean`](AustrianLawLean/OFG/Anspruch.lean) | § 1 OFG, VwGH 2013/09/0136, 2009/09/0062 | `haft_ohne_schwere_12`, `schwere_leiden_offen`, `zeitraum_zwingend`, `verfolgung_ohne_kampf` |
 | [`OFG/Haftentschaedigung.lean`](AustrianLawLean/OFG/Haftentschaedigung.lean) | §§ 13a, 13c, 14, 14a bis 14d OFG | `haft_opfer_14_monate`, `kinder_beide_eltern`, `judenstern_ohne_ueberschneidung` |
 | [`OFG/Leistungen.lean`](AustrianLawLean/OFG/Leistungen.lean) | §§ 4, 11 Abs 2 OFG | `ausweis_nach_buchstabe`, `vermutung_ab_75`, `vermutetMde_mono` |
@@ -3223,6 +3225,7 @@
 | [`SbgOBG/Ensembleschutz.lean`](AustrianLawLean/SbgOBG/Ensembleschutz.lean) | §§ 30, 31, 32, 33, 34 Salzburger Ortsbildschutzgesetz 1999 | `erhaltungsgebot_schlaegt_bezeichnung`, `bauteil_keine_einsturzausnahme` |
 | [`SbgOBG/Strafen.lean`](AustrianLawLean/SbgOBG/Strafen.lean) | § 37 Salzburger Ortsbildschutzgesetz 1999 | `solange_nicht_beseitigt_nie_verjaehrt` |
 | [`SbgOBG/Verfahren.lean`](AustrianLawLean/SbgOBG/Verfahren.lean) | §§ 3, 7 bis 10, 12, 16 Salzburger Ortsbildschutzgesetz 1999 | `duldender_eigentuemer_haftet`, `anlage_stoerung_allein_genuegt_nicht` |
+| [`SbgOeffnV/Ergaenzung.lean`](AustrianLawLean/SbgOeffnV/Ergaenzung.lean) | § 2 Abs 4, § 4 Abs 2 bis 4, §§ 10 und 12 Salzburger Öffnungszeitenverordnung 2008 | `sbg_voller_rahmen_nein`, `messeaehnlich_lesarten` |
 | [`SbgOeffnV/Offenhaltezeiten.lean`](AustrianLawLean/SbgOeffnV/Offenhaltezeiten.lean) | §§ 2 bis 9 Salzburger Öffnungszeitenverordnung 2008 (Zeiten je Ort und Tag) | `sbg_verordnung_nie_nein` |
 | [`SbgPFG/Foerderung.lean`](AustrianLawLean/SbgPFG/Foerderung.lean) | §§ 3, 4 Salzburger Parteienförderungsgesetz: Sockel, Steigerung je Mitglied, Antragsfristen | `jahresbetrag_je_mitglied`, `sbgAntragsfrist_wochenende` |
 | [`SbgPFG/Fraktionen.lean`](AustrianLawLean/SbgPFG/Fraktionen.lean) | §§ 9 bis 11 Salzburger Parteienförderungsgesetz: Beginn, Monatsbetrag, Personalstaffel, Spendenausweis | `sbgStaffel_monoton`, `sbgBeginn_spaeter_antrag` |
@@ -3548,6 +3551,7 @@
 | [`StmkLTWO/Wahlrecht.lean`](AustrianLawLean/StmkLTWO/Wahlrecht.lean) | §§ 20, 37 LTWO Steiermark, Art 3 L-VG (Wahlrecht) | `stmk_lt_ohne_hauptwohnsitz_nichts` |
 | [`StmkOBG/Bewilligung.lean`](AustrianLawLean/StmkOBG/Bewilligung.lean) | §§ 1, 3, 5, 7, 8 Steiermärkisches Ortsbildgesetz 1977 | `unzulaessiger_eingriff_wird_rueckgaengig`, `erteilung_ja_gdw` |
 | [`StmkOBG/Strafen.lean`](AustrianLawLean/StmkOBG/Strafen.lean) | § 18 Steiermärkisches Ortsbildgesetz 1977 | `StmkOBG.Strafen.hoechststrafe` |
+| [`StmkOeffnV/Ergaenzung.lean`](AustrianLawLean/StmkOeffnV/Ergaenzung.lean) | § 1 Abs 1 bis 3 und § 10 Steiermärkische Öffnungszeitenverordnung 2008 | `stmk_suesswaren_voller_rahmen_ja`, `stmk_baeckerei_90_stunden_nein` |
 | [`StmkOeffnV/Offenhaltezeiten.lean`](AustrianLawLean/StmkOeffnV/Offenhaltezeiten.lean) | §§ 1 bis 7 und 9 Steiermärkische Öffnungszeitenverordnung 2008 (Zeiten je Ort und Tag) | `stmk_verordnung_nie_nein` |
 | [`StmkProstG/Querschnitt.lean`](AustrianLawLean/StmkProstG/Querschnitt.lean) | §§ 3, 7 Z 1, 8, 10 Abs 2 Z 3 lit a, 11a, 15 Stmk ProstG, LVwG Steiermark 30.33-547/2024 | `stmk_ausuebungVerboten_grenze`, `meldung_drei_tage_grenze`, `stmk_erloeschen_grenze`, `stmk_fiktion_grenze`, `mindest_unter_hoechst`, `stmk_wiederholung_nie_niedriger` |
 | [`StmkProstG/Verfahren.lean`](AustrianLawLean/StmkProstG/Verfahren.lean) | §§ 6, 8, 10, 11, 15, 16, 16b Stmk. Prostitutionsgesetz | `drei_strafen_lesarten`, `plakat_grenze` |
@@ -4345,6 +4349,7 @@
 | [`VbgLSG/Hundehaltung.lean`](AustrianLawLean/VbgLSG/Hundehaltung.lean) | § 6 Vorarlberger Landes-Sicherheitsgesetz, Kampfhunde-Verordnung | `vbg_nur_spielplaetze` |
 | [`VbgLTWG/Wahlrecht.lean`](AustrianLawLean/VbgLTWG/Wahlrecht.lean) | §§ 19, 21 LTWG Vorarlberg (Wahlrecht, Auslandsregel) | `ausland_waehlt_nicht_waehlbar` |
 | [`VbgNatSchG/Baeume.lean`](AustrianLawLean/VbgNatSchG/Baeume.lean) | Einzelne Bäume als örtliches Naturdenkmal (§ 29 Vbg. GNL) | `vbg_nicht_erklaert`, `vbg_erklaert` |
+| [`VbgOeffnV/Ergaenzung.lean`](AustrianLawLean/VbgOeffnV/Ergaenzung.lean) | § 4 Abs 3 und § 6 Vorarlberger Werktag-Öffnungszeitenverordnung | `vbg_zweiundsiebzig_stunden` |
 | [`VbgOeffnV/Offenhaltezeiten.lean`](AustrianLawLean/VbgOeffnV/Offenhaltezeiten.lean) | §§ 2 bis 5 Vorarlberger Werktag-Öffnungszeitenverordnung (Zeiten an Werktagen) | `vbg_verordnung_nie_nein` |
 | [`VbgPFG/Foerderung.lean`](AustrianLawLean/VbgPFG/Foerderung.lean) | §§ 1, 1a, 2, 3, 4, 12 PFG Vorarlberg: Anspruch, Sockel ab drei Abgeordneten, Antragsfristen, Auszahlung, Wahlwerbungsgrenze und Rückzahlung | `rueckzahlung_null_gdw`, `vbgSofort_plus_rest` |
 | [`VbgPFG/Sanktionen.lean`](AustrianLawLean/VbgPFG/Sanktionen.lean) | §§ 1a bis 1c, 10 bis 12, 14 PFG Vorarlberg: Berichtsfrist, Plakate, Standorte, Spendenschwellen, Rückzahlung | `vbgLitE_lvwg`, `vbgStandorte_grenzen` |
