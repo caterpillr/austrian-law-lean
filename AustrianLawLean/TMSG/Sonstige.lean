@@ -44,7 +44,8 @@ Zitate (wörtlich, Auszüge):
 
 ## Geltungsbeginn
 
-Jede Funktion hat einen `stichtag` (Tag der Leistung) und sagt vor dem Beginn der modellierten Fassung `none`. Die früheren Fassungen
+Die Funktionen mit `stichtag` (Tag der Leistung) sagen vor dem Beginn der modellierten Fassung `none`; `anrechenbareForderung` gibt nur
+den Rechtssatz wieder. Die früheren Fassungen
 sind nicht modelliert. Gelesen wurde die Fassung bis 30. Juni 2026 bei §§ 7 und 11: § 7 nannte neben § 5 auch § 6, § 11 verwies für die
 Obergrenze auf § 9. § 17 hatte bis 31. März 2025 nicht den zweiten Satz des Abs 1 (Verordnung nach § 15 Abs 2). Die Novelle
 LGBl. Nr. 38/2026 (1. Juli 2026) enthält keine Übergangsbestimmung (siehe `TMSG.Bemessung`, Geltungsbeginn).
@@ -87,13 +88,15 @@ Bezug der 75-v.H.-Grenze in § 11 Abs 1.
 * **Bestattungskosten: zwei Lesarten liegen auseinander** (`bestattung_lesarten_verschieden`), sobald die tatsächlichen Kosten über
   denen eines einfachen Begräbnisses liegen und zugleich Vermögen oder Dritte etwas tragen. Sonst sind sie gleich
   (`bestattung_eindeutig`).
-* **Der Übergang nach § 24 wirkt für den ganzen Bezug** (`uebergang_ab_einlangen`): Wann die Anzeige einlangt, ändert nichts daran,
-  für welche Aufwendungen der Anspruch übergeht; vorher geht nichts über.
+* **Kurskosten einer Integrationsmaßnahme sind nicht geregelt** (`kurs_integration_nicht_geregelt`): § 11 Abs 1 nennt für sie nur die
+  Fahrtkosten (lit c).
 
 ## Nicht modelliert
 
 * § 4 (Einteilung der Leistungen) und § 14a (Hilfe zur Überbrückung außergewöhnlicher Notstände): Die Hilfe „kann“ gewährt werden,
   die Voraussetzungen und das Ausmaß stehen in Richtlinien der Landesregierung, die nicht gelesen sind.
+* § 8 Abs 2: Ob Nachlass oder Dritte die Überführung decken (§ 1 Abs 4). § 17 Abs 2 Satz 2 (die unmittelbar erforderliche
+  Bedarfsdeckung ist jedenfalls zu gewährleisten): ohne eigene Rechengröße.
 * § 9 (aufgehoben), § 11 Abs 1 lit b und d im Einzelnen über die Kosten hinaus, § 12 Abs 1 und 3 bis 6 (Inhalt und Erstellung des
   Hilfeplans, Betreuungsvereinbarung).
 * § 7 Abs 1 lit b Z 1 und 2: welche der beiden Arten die Behörde wählt; welche Behandlung „Pflichtleistung“ ist.
@@ -104,7 +107,7 @@ Bezug der 75-v.H.-Grenze in § 11 Abs 1.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 7, 8, 10 bis 12, 17, 24 MSG Tir (sonstige Leistungen, Ansprüche gegen Dritte) | `bestattung_lesarten_verschieden`, `uebergang_ab_einlangen`, `verfolgung_entfaellt_gdw`
+-- Modultabelle: §§ 7, 8, 10 bis 12, 17, 24 MSG Tir (sonstige Leistungen, Ansprüche gegen Dritte) | `bestattung_lesarten_verschieden`, `verfolgung_entfaellt_gdw`, `kurs_integration_nicht_geregelt`
 
 namespace AustrianLawLean.TMSG.Sonstige
 
@@ -192,16 +195,17 @@ inductive Kursart where
   deriving DecidableEq, Repr
 
 /-- § 11 Abs 1 lit b und d: Kurs- und Prüfungskosten, soweit nicht von Dritten getragen; nur wenn vorgeschrieben. Lit b nennt nur
-    Fortbildungen (keine Integrationsmaßnahmen), lit d nur Prüfungen der Deutschkurse. -/
+    Fortbildungen; die Kosten einer Integrationsmaßnahme nennt weder lit b noch lit d, das Modell sagt dazu nichts (`none`), siehe
+    `kurs_integration_nicht_geregelt`. -/
 def kurskosten (stichtag : Datum) (art : Kursart) (vorgeschrieben : Bool) (kosten vonDritten : Nat) : Option Nat :=
-  if !ab juli2026 stichtag then none
-  else some (if vorgeschrieben ∧ art ≠ .integration then kosten - vonDritten else 0)
+  if !ab juli2026 stichtag || art == .integration then none
+  else some (if vorgeschrieben then kosten - vonDritten else 0)
 
 /-- § 11 Abs 1 lit c: nachgewiesene Fahrtkosten zu einer vorgeschriebenen Integrations- oder Fortbildungsmaßnahme, höchstens der
-    günstigste öffentliche Tarif. Prüfungsfahrten allein nennt lit c nicht. -/
+    günstigste öffentliche Tarif. Fahrten zu einer Prüfung nennt lit c nicht (`none`). -/
 def fahrtkosten (stichtag : Datum) (art : Kursart) (vorgeschrieben : Bool) (nachgewiesen tarif : Nat) : Option Nat :=
-  if !ab juli2026 stichtag then none
-  else some (if vorgeschrieben ∧ art ≠ .pruefungDeutsch then min nachgewiesen tarif else 0)
+  if !ab juli2026 stichtag || art == .pruefungDeutsch then none
+  else some (if vorgeschrieben then min nachgewiesen tarif else 0)
 
 /-- § 11 Abs 2: Die Hilfe zur Arbeit „darf nur“ gewährt werden, wenn alles vorliegt. Fehlt etwas, `nein`; liegt alles vor, ist damit
     noch nichts gewährt (`offen`), denn der Text sagt nur, wann sie nicht darf. -/
@@ -244,9 +248,11 @@ def anrechenbareForderung (rasch : Wertung) (betrag : Nat) : Option Nat :=
 
 /-- § 24 Abs 1 und 2: Der Teil eines Anspruchs, der durch die schriftliche Anzeige auf den Träger der Mindestsicherung übergeht.
     `aufwendungen` sind die Aufwendungen im Bezugszeitraum (Beginn bis Beendigung), `einlangen` das Einlangen der Anzeige beim Dritten,
-    `tag` der betrachtete Tag. Vor dem Einlangen und ohne Anzeige geht nichts über. -/
-def uebergang (stichtag : Datum) (einlangen : Option Datum) (tag : Datum) (anspruch aufwendungen : Nat) : Option Nat :=
-  if !ab stammfassung stichtag then none
+    `tag` der betrachtete Tag. Vor dem Einlangen und ohne Anzeige geht nichts über. Ergibt sich aus § 42 (Vorschriften über die
+    Beziehungen zu den Sozialversicherungsträgern) etwas anderes (`anderesAusParagraph42`), sagt das Modell nichts (`none`). -/
+def uebergang (stichtag : Datum) (anderesAusParagraph42 : Bool) (einlangen : Option Datum) (tag : Datum) (anspruch aufwendungen : Nat) :
+    Option Nat :=
+  if !ab stammfassung stichtag || anderesAusParagraph42 then none
   else some (match einlangen with
     | none => 0
     | some e => if Datum.le e tag then min anspruch aufwendungen else 0)
@@ -343,14 +349,15 @@ theorem verfolgung_entfaellt_gdw (a u : Wertung) :
     mussVerfolgen ⟨2027, 1, 1⟩ false a u = some nein ↔ a = ja ∨ u = ja := by
   cases a <;> cases u <;> decide
 
-/-- § 24 Abs 2: Wann die Anzeige einlangt, ändert den übergehenden Betrag nicht, sobald sie eingelangt ist. -/
+/-- § 24 Abs 2 (ausgewiesen, entfaltet die Definition): Wann die Anzeige einlangt, ändert den übergehenden Betrag nicht, sobald sie
+    eingelangt ist. -/
 theorem uebergang_ab_einlangen (s e1 e2 t : Datum) (a w : Nat) (h1 : Datum.le e1 t = true) (h2 : Datum.le e2 t = true) :
-    uebergang s (some e1) t a w = uebergang s (some e2) t a w := by
+    uebergang s false (some e1) t a w = uebergang s false (some e2) t a w := by
   unfold uebergang
   simp only [h1, h2]
 
 /-- § 24 Abs 1: Es geht nie mehr über als die Aufwendungen. -/
-theorem uebergang_grenze (s t : Datum) (e : Option Datum) (a w n : Nat) (h : uebergang s e t a w = some n) : n ≤ w ∧ n ≤ a := by
+theorem uebergang_grenze (s t : Datum) (p : Bool) (e : Option Datum) (a w n : Nat) (h : uebergang s p e t a w = some n) : n ≤ w ∧ n ≤ a := by
   unfold uebergang at h
   split at h
   · cases h
@@ -378,11 +385,16 @@ example : erziehungskosten ⟨2027, 1, 1⟩ 100000 30000 = some 70000 ∧ erzieh
     erziehungskosten ⟨2017, 3, 30⟩ 1 0 = none := by decide
 example : lohnzuschuss ⟨2027, 1, 1⟩ 200000 100000 1 = some 40000 ∧ lohnzuschuss ⟨2027, 1, 1⟩ 500000 100000 1 = some 75000 ∧
     lohnzuschuss ⟨2027, 1, 1⟩ 200000 100000 0 = some 0 ∧ lohnzuschuss ⟨2026, 6, 30⟩ 200000 100000 1 = none := by decide
-example : kurskosten ⟨2027, 1, 1⟩ .fortbildung true 50000 20000 = some 30000 ∧ kurskosten ⟨2027, 1, 1⟩ .integration true 50000 0 = some 0 ∧
+/-- § 11 Abs 1: Für die Kosten einer Integrationsmaßnahme selbst gibt es keine Regel, anders als für die Fahrten dorthin. -/
+theorem kurs_integration_nicht_geregelt :
+    kurskosten ⟨2027, 1, 1⟩ .integration true 50000 0 = none ∧ fahrtkosten ⟨2027, 1, 1⟩ .integration true 5000 3000 = some 3000 := by
+  decide
+
+example : kurskosten ⟨2027, 1, 1⟩ .fortbildung true 50000 20000 = some 30000 ∧
     kurskosten ⟨2027, 1, 1⟩ .pruefungDeutsch true 9000 0 = some 9000 ∧ kurskosten ⟨2027, 1, 1⟩ .fortbildung false 50000 0 = some 0 ∧
     kurskosten ⟨2026, 6, 30⟩ .fortbildung true 1 0 = none := by decide
 example : fahrtkosten ⟨2027, 1, 1⟩ .integration true 5000 3000 = some 3000 ∧ fahrtkosten ⟨2027, 1, 1⟩ .fortbildung true 2000 3000 = some 2000 ∧
-    fahrtkosten ⟨2027, 1, 1⟩ .pruefungDeutsch true 2000 3000 = some 0 ∧ fahrtkosten ⟨2027, 1, 1⟩ .integration false 2000 3000 = some 0 ∧
+    fahrtkosten ⟨2027, 1, 1⟩ .pruefungDeutsch true 2000 3000 = none ∧ fahrtkosten ⟨2027, 1, 1⟩ .integration false 2000 3000 = some 0 ∧
     fahrtkosten ⟨2026, 6, 30⟩ .integration true 1 1 = none := by decide
 example : arbeitshilfe ⟨2027, 1, 1⟩ ja ja true true = some offen ∧ arbeitshilfe ⟨2027, 1, 1⟩ nein ja true true = some nein ∧
     arbeitshilfe ⟨2027, 1, 1⟩ ja nein true true = some nein ∧ arbeitshilfe ⟨2026, 6, 30⟩ ja ja true true = none := by decide
@@ -392,9 +404,11 @@ example : vorausleistung ⟨2027, 1, 1⟩ ja = some ja ∧ vorausleistung ⟨202
     vorausleistung ⟨2025, 3, 31⟩ ja = none := by decide
 example : anrechenbareForderung ja 50000 = some 50000 ∧ anrechenbareForderung nein 50000 = some 0 ∧
     anrechenbareForderung offen 50000 = none := by decide
-example : uebergang ⟨2027, 1, 1⟩ (some ⟨2027, 3, 1⟩) ⟨2027, 2, 28⟩ 100000 60000 = some 0 ∧
-    uebergang ⟨2027, 1, 1⟩ (some ⟨2027, 3, 1⟩) ⟨2027, 3, 1⟩ 100000 60000 = some 60000 ∧
-    uebergang ⟨2027, 1, 1⟩ none ⟨2027, 3, 1⟩ 100000 60000 = some 0 ∧
-    uebergang ⟨2027, 1, 1⟩ (some ⟨2027, 3, 1⟩) ⟨2027, 4, 1⟩ 40000 60000 = some 40000 := by decide
+example : uebergang ⟨2027, 1, 1⟩ false (some ⟨2027, 3, 1⟩) ⟨2027, 2, 28⟩ 100000 60000 = some 0 ∧
+    uebergang ⟨2027, 1, 1⟩ false (some ⟨2027, 3, 1⟩) ⟨2027, 3, 1⟩ 100000 60000 = some 60000 ∧
+    uebergang ⟨2027, 1, 1⟩ false none ⟨2027, 3, 1⟩ 100000 60000 = some 0 ∧
+    uebergang ⟨2027, 1, 1⟩ false (some ⟨2027, 3, 1⟩) ⟨2027, 4, 1⟩ 40000 60000 = some 40000 ∧
+    uebergang ⟨2027, 1, 1⟩ true (some ⟨2027, 3, 1⟩) ⟨2027, 4, 1⟩ 40000 60000 = none ∧
+    uebergang ⟨2010, 12, 31⟩ false none ⟨2010, 12, 31⟩ 1 1 = none := by decide
 
 end AustrianLawLean.TMSG.Sonstige

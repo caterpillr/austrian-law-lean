@@ -39,6 +39,8 @@ Zitate (wörtlich, Auszüge):
 * **§ 32:** „Der Mindestsicherungsbezieher hat jede Änderung der für die Gewährung und die Bestimmung des Ausmaßes von Leistungen der
   Mindestsicherung maßgeblichen Voraussetzungen binnen zwei Wochen dem für die Gewährung der betreffenden Leistung zuständigen
   Organ (§ 27) anzuzeigen.“
+* **§ 33 Satz 3:** „Nachweise und Unterlagen, die über standardisierte Abfragemöglichkeiten erhoben werden können, sind davon
+  ausgenommen.“
 * **§ 47 Abs 1:** „begeht eine Verwaltungsübertretung und ist von der Bezirksverwaltungsbehörde mit einer Geldstrafe bis zu 500,– Euro
   zu bestrafen.“ (lit a: Anzeigepflicht nach § 19a Abs 2 dritter Satz oder § 32 oder Auskunftspflicht nach § 35 Abs 1 nicht oder nicht
   rechtzeitig; lit b: vorsätzlich durch unwahre Angaben oder Verschweigen wesentlicher Umstände Leistungen zu Unrecht in Anspruch.)
@@ -71,7 +73,10 @@ gelesen. Gelesen:
 * VwGH 25. 4. 2014, 2011/10/0147, ECLI:AT:VWGH:2014:2011100147.X01: Ändert sich eine für das Ausmaß maßgebliche Voraussetzung, ist
   die Leistung neu zu bestimmen (§ 30 Abs 3); eine generelle amtswegige Neubemessung folgt aus der Übergangsbestimmung § 46 Abs 3
   nicht.
-* VwGH 29. 9. 2022, Ra 2021/10/0170, ECLI:AT:VWGH:2022:RA2021100170.L02: zur Anzeigepflicht binnen zwei Wochen.
+* VwGH 29. 9. 2022, Ra 2021/10/0170, ECLI:AT:VWGH:2022:RA2021100170.L02: ergeht zu § 20 Abs 1 (Rückerstattung) und gibt dabei die
+  Anzeigepflicht binnen zwei Wochen wieder.
+* Zu § 31 findet sich beim LVwG Tirol ein Treffer zur aufschiebenden Wirkung bei Einstellung (LVwG-2026/23/0385-6); er ist hier nicht
+  ausgewertet.
 
 ## Spannungen
 
@@ -85,10 +90,13 @@ gelesen. Gelesen:
 
 ## Nicht modelliert
 
-* § 27 Abs 5 (örtliche Zuständigkeit) ist modelliert, die Frage, welcher Ort „Anlass zum Einschreiten“ ist, nicht. § 28
+* § 30 Abs 4 verweist auf den seit 1. Juli 2026 aufgehobenen § 9 Abs 2; ob er jetzt auf § 5a Abs 2 zu lesen ist (mutmaßlicher
+  Verweisfehler), ist offen.
+
+* § 27 Abs 5: welcher Ort „Anlass zum Einschreiten“ ist. § 1 (Ziel, Antrag oder von Amts wegen, Subsidiarität, Pfändungsverbot), § 28
   (Information und Beratung), § 29 Abs 1 und 3 (Einbringungsstelle und Stellungnahme der Gemeinde binnen einer Woche), § 29a Abs 1
   lit a (die zwölf Angaben als Liste), § 33 (Mitwirkung, keine eigene Rechtsfolge im Gesetz), § 34 und § 35 (Mitwirkung der Gemeinden,
-  Auskünfte, Abfragen).
+  Auskünfte, Abfragen), § 47 Abs 2 (Strafbarkeit des Versuchs), § 48 (Abgabenfreiheit, Dolmetschkosten).
 * § 47: Verschulden bei lit a (§ 5 VStG: Fahrlässigkeit), Strafbemessung, Verfolgungs- und Vollstreckungsverjährung (§ 31 VStG),
   Doppelbestrafung mit dem StGB (etwa Betrug).
 * Die Frage, wann die Behörde von einer früheren Antragstellung „über die entsprechenden Informationen verfügt“, und ob eine
@@ -97,7 +105,7 @@ gelesen. Gelesen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 27, 29 bis 32, 47 MSG Tir (Zuständigkeit, Antrag, Fristen, Strafen) | `einbringungstag_gemeinde`, `entscheidungsfrist_nur_verwaltungsweg`, `bescheid_ohne_begehren_gdw`
+-- Modultabelle: §§ 27, 29 bis 32, 47 MSG Tir (Zuständigkeit, Antrag, Fristen, Strafen) | `entscheidungsfrist_nur_verwaltungsweg`, `anzeige_fristbeginn`, `bescheid_ohne_begehren_gdw`
 
 namespace AustrianLawLean.TMSG.Verfahren
 
@@ -120,7 +128,8 @@ def juli2017 : Datum := ⟨2017, 7, 1⟩
 inductive Angelegenheit where
   /-- Lit a: Gewährung, Kürzung, Einstellung von Grundleistungen, Ruhen und Erlöschen. -/
   | grundleistung
-  /-- Lit a, ausgenommen Abs 2: Grundleistungen für Fremde nach § 3 Abs 3. -/
+  /-- Nur Gewährung, Kürzung und Einstellung von Grundleistungen für Fremde nach § 3 Abs 3 (§ 27 Abs 2 lit a nimmt sie aus; Ruhen und
+      Erlöschen bleiben `grundleistung`). -/
   | grundleistungFremde33
   /-- Lit b: sonstige Leistung nach § 10 oder Zusatzleistung nach § 14 Abs 3. -/
   | sonstigeErziehungZusatz
@@ -194,7 +203,13 @@ def oertlich (stichtag : Datum) (ersatz26 gefahrImVerzug hatHauptwohnsitz hatAuf
 
 /-! ## § 29: Anträge -/
 
-/-- § 29 Abs 2: Der Tag, der als Einbringungstag gilt. Ein Antrag bei der Gemeinde gilt als ursprünglich richtig eingebracht. -/
+/-- § 29 Abs 2: Ist die Gemeinde zuständige Einbringungsstelle? Die Gemeinde des Hauptwohnsitzes, „mangels eines solchen“ die des
+    Aufenthalts. -/
+def zustaendigeGemeinde (hatHauptwohnsitz istHauptwohnsitzgemeinde istAufenthaltsgemeinde : Bool) : Bool :=
+  if hatHauptwohnsitz then istHauptwohnsitzgemeinde else istAufenthaltsgemeinde
+
+/-- § 29 Abs 2: Der Tag, der als Einbringungstag gilt. `beiGemeinde` ist der Tag bei der **zuständigen** Gemeinde
+    (`zustaendigeGemeinde`); ein Antrag dort gilt als ursprünglich richtig eingebracht. -/
 def einbringungstag (stichtag : Datum) (beiGemeinde : Option Datum) (beimOrgan : Datum) : Option Datum :=
   if !ab juli2017 stichtag then none else some (beiGemeinde.getD beimOrgan)
 
@@ -214,10 +229,14 @@ def selbstantrag (stichtag geburtsdatum : Datum) (imHaushaltErziehungsberechtigt
     else if Datum.vollendetAmAnfang geburtsdatum stichtag 14 && !imHaushaltErziehungsberechtigter && !obsorgeKJHT
     then .jaImEigenenNamen else .allgemeineVertretung)
 
-/-- § 29a Abs 2: Sind Angaben und Unterlagen (neuerlich) beizubringen? Nein, soweit die Behörde sie aus einer früheren Antragstellung
-    hat; ja, wenn sich die Umstände geändert haben oder die Vorlage ausdrücklich aufgetragen ist. -/
-def beizubringen (stichtag : Datum) (behoerdeHatSie geaendert aufgetragen : Bool) : Option Bool :=
-  if !ab juli2026 stichtag then none else some (!behoerdeHatSie || geaendert || aufgetragen)
+/-- § 29a Abs 2 mit § 33 Satz 3: Sind Angaben und Unterlagen (neuerlich) beizubringen? Nein, soweit die Behörde sie aus einer früheren
+    Antragstellung hat; ja, wenn sich die Umstände geändert haben oder die Vorlage ausdrücklich aufgetragen ist. Nachweise, die über
+    standardisierte Abfragen erhoben werden können (`abfragbar`), nimmt § 33 von der Mitwirkung aus; ob das auch einem ausdrücklichen
+    Auftrag oder geänderten Umständen vorgeht, ist offen. -/
+def beizubringen (stichtag : Datum) (behoerdeHatSie geaendert aufgetragen abfragbar : Bool) : Option Wertung :=
+  if !ab juli2026 stichtag then none
+  else some (if abfragbar then (if geaendert || aufgetragen then offen else nein)
+    else ofBool (!behoerdeHatSie || geaendert || aufgetragen))
 
 /-! ## §§ 30 und 31: Entscheidung, Bescheid, Beschwerde -/
 
@@ -238,9 +257,10 @@ inductive Bescheidpflicht where
   | nurAufBegehren
   deriving DecidableEq, Repr
 
-/-- § 30 Abs 2: im Verwaltungsweg ein Bescheid jedenfalls bei Abweisung oder Teilgewährung oder auf Begehren. -/
-def bescheidAntrag (stichtag : Datum) (vollGewaehrt begehrt : Bool) : Option Bescheidpflicht :=
-  if !ab juli2017 stichtag then none
+/-- § 30 Abs 2: „im Verwaltungsweg“ ist ein Bescheid jedenfalls bei Abweisung oder Teilgewährung oder auf Begehren zu erlassen. Ist
+    nicht im Verwaltungsweg zu entscheiden (`verwaltungsweg`, § 27 Abs 2), sagt Abs 2 nichts (`none`). -/
+def bescheidAntrag (stichtag : Datum) (imVerwaltungsweg vollGewaehrt begehrt : Bool) : Option Bescheidpflicht :=
+  if !ab juli2017 stichtag || !imVerwaltungsweg then none
   else some (if !vollGewaehrt || begehrt then .zuErlassen else .nurAufBegehren)
 
 /-- § 30 Abs 5: Ruhen (`erloschen = false`) nur auf Begehren, Erlöschen jedenfalls. -/
@@ -248,9 +268,11 @@ def bescheidRuhen (stichtag : Datum) (erloschen begehrt : Bool) : Option Beschei
   if !ab juli2017 stichtag then none
   else some (if erloschen || begehrt then .zuErlassen else .nurAufBegehren)
 
-/-- § 30 Abs 4: Bei Neubemessung nur wegen einer Anpassungsverordnung (§ 9 Abs 2) Bescheid nur auf ausdrückliches Verlangen. -/
+/-- § 30 Abs 4: Bei Neubemessung nur wegen einer Anpassungsverordnung (§ 9 Abs 2) Bescheid nur auf ausdrückliches Verlangen. § 9 ist
+    seit 1. Juli 2026 nicht mehr in Kraft, der Ausgangsbetrag steht jetzt in § 5a Abs 2; ob der Verweis auf ihn zu lesen ist, ist offen,
+    daher ab diesem Tag `none`. -/
 def bescheidAnpassung (stichtag : Datum) (verlangt : Bool) : Option Bescheidpflicht :=
-  if !ab juli2017 stichtag then none else some (if verlangt then .zuErlassen else .nurAufBegehren)
+  if !ab juli2017 stichtag || ab juli2026 stichtag then none else some (if verlangt then .zuErlassen else .nurAufBegehren)
 
 /-- Läuft eine Frist von `von` bis `bis` (rechnerisches Ende) in die Fristenunterbrechung der COVID-19-Gesetze vom 22. März bis 30. April
     2020? Deren Wirkung ist nicht gerechnet; die Fristfunktionen sagen dann `none`. -/
@@ -273,7 +295,9 @@ def vorlaeufigZuErbringen (stichtag : Datum) (beschwerdeDesAntragstellers zuerka
 
 /-! ## § 32: Anzeigepflicht -/
 
-/-- § 32: letzter Tag, um eine Änderung vom `aenderung` anzuzeigen: zwei Wochen danach, verschoben nach der Regel `r`. -/
+/-- § 32: letzter Tag der Anzeige: zwei Wochen nach `aenderung`, verschoben nach der Regel `r`. Den Fristbeginn nennt das Gesetz nicht: Das
+    Modell rechnet ab dem übergebenen Tag, nach der Lesart der Änderung; wer die Gegenlesart (ab Kenntnis) vertritt, übergibt den Tag
+    der Kenntnis (`anzeige_fristbeginn`). -/
 def anzeigeEnde (r : Fristende.Regel) (aenderung : Datum) : Option Fristende.Ende :=
   if !ab ⟨2011, 1, 1⟩ aenderung || covidBeruehrt aenderung (Datum.ofTag (aenderung.toTag + 14)) then none
   else some (r.ende Fristende.argKalender (aenderung.toTag + 14))
@@ -281,6 +305,12 @@ def anzeigeEnde (r : Fristende.Regel) (aenderung : Datum) : Option Fristende.End
 /-- § 32: Ist die Anzeige am `tag` noch rechtzeitig? -/
 def anzeigeRechtzeitig (r : Fristende.Regel) (aenderung tag : Datum) : Option Wertung :=
   (anzeigeEnde r aenderung).map (fun e => e.rechtzeitig tag.toTag)
+
+/-- § 32: Die beiden Lesarten des Fristbeginns gehen auseinander: Änderung am 1. März 2027, Kenntnis am 10. März; am 17. März ist die
+    Anzeige nach der ersten verspätet, nach der zweiten rechtzeitig. -/
+theorem anzeige_fristbeginn :
+    anzeigeRechtzeitig .avg33 ⟨2027, 3, 1⟩ ⟨2027, 3, 17⟩ = some nein ∧ anzeigeRechtzeitig .avg33 ⟨2027, 3, 10⟩ ⟨2027, 3, 17⟩ = some ja := by
+  decide +kernel
 
 /-! ## § 47: Strafbestimmungen -/
 
@@ -304,7 +334,7 @@ def tatbestandsmaessig (stichtag : Datum) (t : Tatbild) : Option Bool :=
 
 /-! ## Sätze -/
 
-/-- § 29 Abs 2: Ein Antrag bei der Gemeinde zählt mit dem Tag bei der Gemeinde, egal wann er beim Organ einlangt. -/
+/-- § 29 Abs 2 (ausgewiesen, entfaltet die Definition): Ein Antrag bei der zuständigen Gemeinde zählt mit dem Tag bei der Gemeinde. -/
 theorem einbringungstag_gemeinde (s g o o' : Datum) : einbringungstag s (some g) o = einbringungstag s (some g) o' := by
   unfold einbringungstag
   rfl
@@ -322,7 +352,7 @@ theorem entscheidungsfrist_nur_verwaltungsweg (e : Datum) (a : Angelegenheit) (x
 
 /-- § 30 Abs 2: Von einem Bescheid kann nur abgesehen werden, wenn voll gewährt wird und niemand ihn begehrt. -/
 theorem bescheid_ohne_begehren_gdw (v b : Bool) :
-    bescheidAntrag ⟨2027, 1, 1⟩ v b = some .nurAufBegehren ↔ v = true ∧ b = false := by
+    bescheidAntrag ⟨2027, 1, 1⟩ true v b = some .nurAufBegehren ↔ v = true ∧ b = false := by
   cases v <;> cases b <;> decide
 
 /-- § 27 Abs 4 lässt die Angelegenheiten der Landesregierung unberührt. -/
@@ -380,13 +410,16 @@ example : oertlich ⟨2027, 1, 1⟩ false false true true true = some .hauptwohn
     oertlich ⟨2026, 6, 30⟩ false false true true true = none := by decide
 example : einbringungstag ⟨2027, 1, 1⟩ none ⟨2027, 1, 5⟩ = some ⟨2027, 1, 5⟩ ∧
     einbringungstag ⟨2017, 6, 30⟩ none ⟨2017, 6, 30⟩ = none := by decide
-example : beizubringen ⟨2027, 1, 1⟩ true false false = some false ∧ beizubringen ⟨2027, 1, 1⟩ false false false = some true ∧
-    beizubringen ⟨2027, 1, 1⟩ true true false = some true ∧ beizubringen ⟨2027, 1, 1⟩ true false true = some true ∧
-    beizubringen ⟨2026, 6, 30⟩ true false false = none := by decide
-example : bescheidAntrag ⟨2027, 1, 1⟩ false false = some .zuErlassen ∧ bescheidAntrag ⟨2027, 1, 1⟩ true false = some .nurAufBegehren ∧
+example : beizubringen ⟨2027, 1, 1⟩ true false false false = some nein ∧ beizubringen ⟨2027, 1, 1⟩ false false false false = some ja ∧
+    beizubringen ⟨2027, 1, 1⟩ true true false false = some ja ∧ beizubringen ⟨2027, 1, 1⟩ true false true false = some ja ∧
+    beizubringen ⟨2027, 1, 1⟩ false false false true = some nein ∧ beizubringen ⟨2027, 1, 1⟩ false false true true = some offen ∧
+    beizubringen ⟨2026, 6, 30⟩ true false false false = none := by decide
+example : bescheidAntrag ⟨2027, 1, 1⟩ true false false = some .zuErlassen ∧
+    bescheidAntrag ⟨2027, 1, 1⟩ true true false = some .nurAufBegehren ∧ bescheidAntrag ⟨2027, 1, 1⟩ false false false = none ∧
     bescheidRuhen ⟨2027, 1, 1⟩ false false = some .nurAufBegehren ∧ bescheidRuhen ⟨2027, 1, 1⟩ true false = some .zuErlassen ∧
-    bescheidRuhen ⟨2027, 1, 1⟩ false true = some .zuErlassen ∧ bescheidAnpassung ⟨2027, 1, 1⟩ false = some .nurAufBegehren ∧
-    bescheidAnpassung ⟨2027, 1, 1⟩ true = some .zuErlassen ∧ bescheidAntrag ⟨2017, 6, 30⟩ true true = none := by decide
+    bescheidRuhen ⟨2027, 1, 1⟩ false true = some .zuErlassen ∧ bescheidAnpassung ⟨2026, 6, 30⟩ false = some .nurAufBegehren ∧
+    bescheidAnpassung ⟨2026, 6, 30⟩ true = some .zuErlassen ∧ bescheidAnpassung ⟨2026, 7, 1⟩ true = none ∧
+    bescheidAntrag ⟨2017, 6, 30⟩ true true true = none := by decide
 example : verzichtWirksam ⟨2027, 1, 1⟩ = some false ∧ verzichtWirksam ⟨2013, 12, 31⟩ = none ∧
     vorlaeufigZuErbringen ⟨2027, 1, 1⟩ true true = some ja ∧ vorlaeufigZuErbringen ⟨2027, 1, 1⟩ false true = some offen ∧
     vorlaeufigZuErbringen ⟨2027, 1, 1⟩ true false = some nein ∧ vorlaeufigZuErbringen ⟨2013, 12, 31⟩ true true = none := by decide

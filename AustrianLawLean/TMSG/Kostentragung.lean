@@ -40,7 +40,8 @@ Zitate (wörtlich, Auszüge):
 
 ## Geltungsbeginn
 
-Jede Funktion hat einen `stichtag` und sagt vor dem Beginn der modellierten Fassung `none`; die Funktionen zu § 21 auch nach dem
+Die Funktionen mit Datum sagen vor dem Beginn der modellierten Fassung `none` (`loeschungSpaetestens` rechnet nur das Datum);
+die Funktionen zu § 21 auch nach dem
 31. Dezember 2028. Die frühere Fassung des § 21 (bis 30. Juni 2026) wurde gelesen: Sie unterschied in Abs 6 die Personen nach
 § 3 Abs 2 lit e statt der Asylberechtigten. Die übrigen früheren Fassungen sind nicht gelesen. Die Novelle LGBl. Nr. 38/2026 enthält
 keine Übergangsbestimmung (`TMSG.Bemessung`).
@@ -52,7 +53,9 @@ Lesarten und Annahmen:
 * § 21 Abs 8: die vier Wochen enden nach der Regel des § 33 Abs 2 AVG (Parameter `Fristende.Regel`), Beginn mit der Zustellung.
 * § 21 Abs 10: „vor dem Fälligkeitszeitpunkt“: am Fälligkeitstag selbst ist es offen (der Zeitpunkt kann eine Uhrzeit sein).
 * § 40 Abs 10: „die Mehrheit der Stimmen der Anwesenden“: mehr als die Hälfte; Enthaltungen zählen als Nein. Ob die
-  Beschlussfähigkeit ‚mindestens die Hälfte‘ den Vorsitzenden mitzählt, ist unstreitig angenommen (er ist Mitglied).
+  Beschlussfähigkeit: Der Vorsitzende zählt bei der Hälfte mit, weil er nach Abs 3 lit a und Abs 6 selbst Mitglied ist.
+* § 21 Abs 5: `landeskosten` sind die Kosten nach Abs 3 **ohne** die Kosten für Asylberechtigte (Abs 6, eigener Beitrag) und ohne die
+  Hilfe nach § 14a (Abs 12, trägt das Land) (Lesart).
 
 ## Rechtsprechung
 
@@ -63,8 +66,8 @@ ist nicht gelesen), §§ 40, 41 und 50 (je 0). Kein Rechtssatz.
 
 * **Beschlussfähigkeit des Beirats: acht von fünfzehn** (`beirat_mindestens_acht`): Die Mitglieder nach § 40 Abs 3 sind fünfzehn;
   „mindestens die Hälfte“ verlangt acht.
-* **Die fünf Säumnistage zählen nur Werktage** (`saeumnis_ostern`): Wird am Gründonnerstag 2026 (2. April) fällig, läuft die Frist wegen
-  Karfreitag, Wochenende und Ostermontag bis Montag, 13. April.
+* **Die fünf Säumnistage zählen nur Werktage** (`saeumnis_ostern`): Wird am Gründonnerstag 2027 (25. März) fällig, läuft die Frist wegen
+  Karfreitag, Wochenende und Ostermontag bis Montag, 5. April.
 
 ## Nicht modelliert
 
@@ -80,7 +83,7 @@ ist nicht gelesen), §§ 40, 41 und 50 (je 0). Kein Rechtssatz.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 21, 40, 41, 50 MSG Tir (Kostentragung, Säumnis, Stundung, Beirat, Löschfristen) | `saeumnis_ostern`, `beirat_mindestens_acht`, `terminverlust_nie_frueher`
+-- Modultabelle: §§ 21, 40, 41, 50 MSG Tir (Kostentragung, Säumnis, Stundung, Beirat, Löschfristen) | `saeumnis_ostern`, `beirat_mindestens_acht`, `terminverlust_beispiel`
 
 namespace AustrianLawLean.TMSG.Kostentragung
 
@@ -132,7 +135,8 @@ def vorschussHoechstens (stichtag : Datum) (erwartet : Nat) : Option Nat :=
 def festsetzungsantragEnde (r : Fristende.Regel) (zustellung : Datum) : Option Fristende.Ende :=
   if !p21gilt zustellung then none else some (r.ende Fristende.argKalender (zustellung.toTag + 28))
 
-/-- § 21 Abs 8: Gilt die Mitteilung als vollstreckbarer Rückstandsausweis? Ein Antrag nach Ablauf der Frist zählt nicht. -/
+/-- § 21 Abs 8: Gilt die Mitteilung als vollstreckbarer Rückstandsausweis? `antrag` ist der Tag eines **schriftlichen** Antrags auf
+    bescheidmäßige Festsetzung (ein mündlicher ist `none`); ein Antrag nach Ablauf der Frist zählt nicht. -/
 def rueckstandsausweis (r : Fristende.Regel) (zustellung : Datum) (antrag : Option Datum) (heute : Datum) : Option Wertung :=
   match festsetzungsantragEnde r zustellung with
   | none => none
@@ -188,7 +192,7 @@ def beiratsmitglieder : Nat := 3 + 1 + 3 + 1 + 3 + 3 + 1
 /-- § 40 Abs 10: Beschlussfähig, wenn alle ordnungsgemäß eingeladen wurden, der Vorsitzende oder ein Stellvertreter anwesend ist und
     mindestens die Hälfte der Mitglieder. -/
 def beschlussfaehig (stichtag : Datum) (alleEingeladen vorsitz : Bool) (anwesend : Nat) : Option Bool :=
-  if !Datum.le ⟨2024, 1, 1⟩ stichtag then none
+  if !Datum.le ⟨2024, 1, 1⟩ stichtag || decide (beiratsmitglieder < anwesend) then none
   else some (alleEingeladen && vorsitz && decide (beiratsmitglieder ≤ 2 * anwesend))
 
 /-- Das Ergebnis einer Abstimmung. -/
@@ -205,14 +209,16 @@ inductive Ergebnis where
     entscheidet, ob der Vorsitzende dafür gestimmt hat. -/
 def abstimmung (stichtag : Datum) (anwesend ja_ : Nat) (vorsitzDafuer : Bool) : Option Ergebnis :=
   if !Datum.le ⟨2024, 1, 1⟩ stichtag then none
-  else some (if anwesend < ja_ then .unmoeglich
+  else some (if anwesend < ja_ || (vorsitzDafuer && ja_ == 0) then .unmoeglich
     else if anwesend < 2 * ja_ then .angenommen
     else if 2 * ja_ = anwesend ∧ vorsitzDafuer then .angenommen else .abgelehnt)
 
-/-- § 40 Abs 7: Ist die Bestellung zu widerrufen? Ja bei drei aufeinanderfolgenden unentschuldigt versäumten Sitzungen; der Text
+/-- § 40 Abs 7: Ist die Bestellung zu widerrufen? Nur Mitglieder und Ersatzmitglieder nach Abs 3 lit c bis g (`bestelltesMitglied`); ja bei
+    drei aufeinanderfolgenden unentschuldigt versäumten Sitzungen; der Text
     nennt keinen anderen Grund für die Pflicht (`offen`: der Widerruf bleibt sonst der Landesregierung überlassen). -/
-def widerrufPflicht (stichtag : Datum) (versaeumtInFolge : Nat) : Option Wertung :=
-  if !Datum.le ⟨2024, 1, 1⟩ stichtag then none else some (if 3 ≤ versaeumtInFolge then ja else offen)
+def widerrufPflicht (stichtag : Datum) (bestelltesMitglied : Bool) (versaeumtInFolge : Nat) : Option Wertung :=
+  if !Datum.le ⟨2024, 1, 1⟩ stichtag then none
+  else some (if bestelltesMitglied ∧ 3 ≤ versaeumtInFolge then ja else offen)
 
 /-! ## §§ 41 und 50 -/
 
@@ -224,11 +230,13 @@ def befristungEingehalten (stichtag : Datum) (befristet : Bool) : Option Bool :=
 /-- § 50 Abs 10: letzter Tag, bis zu dem zu löschen ist: sieben Jahre nach dem Ende. -/
 def loeschungSpaetestens (ende : Datum) : Datum := Datum.plusJahre ende 7
 
-/-- § 50 Abs 10: Muss am `heute` gelöscht sein? Nach sieben Jahren ja, außer die Daten werden noch benötigt; vorher sagt der Text nur
-    „längstens“ (`offen`). `ende`: Ende der Gewährung (lit a bis h) oder Auslaufen der Vereinbarung (lit i). -/
-def mussGeloeschtSein (ende heute : Datum) (nochBenoetigt : Bool) : Option Wertung :=
+/-- § 50 Abs 10: Muss am `heute` gelöscht sein? Nach sieben Jahren ja, außer die gesetzliche Ausnahme greift; vorher sagt der Text nur
+    „längstens“ (`offen`). `ende`: Ende der Gewährung (lit a bis h) oder Auslaufen der Vereinbarung (lit i). `ausnahme`: für lit a bis h
+    werden die Daten in anhängigen Verfahren weiter benötigt; für lit i zur Abrechnung, zum Abschluss oder zur Verlängerung von
+    Vereinbarungen oder zur Festlegung von Kostensätzen. -/
+def mussGeloeschtSein (ende heute : Datum) (ausnahme : Bool) : Option Wertung :=
   if !Datum.le ⟨2026, 7, 1⟩ heute then none
-  else some (if nochBenoetigt then nein
+  else some (if ausnahme then nein
     else if Datum.lt (loeschungSpaetestens ende) heute then ja else offen)
 
 /-! ## Sätze -/
@@ -265,8 +273,8 @@ theorem vorschuesse_grenze (s : Datum) (e v : Nat) (h : vorschussHoechstens s e 
     subst h
     omega
 
-/-- § 21 Abs 9 über Ostern 2026: Fällig am Gründonnerstag, 2. April 2026. Karfreitag, Wochenende, Ostermontag zählen nicht;
-    rechtzeitig ist noch Montag, der 13. April. -/
+/-- § 21 Abs 9 über Ostern 2027: Fällig am Gründonnerstag, 25. März. Karfreitag, Wochenende, Ostermontag zählen nicht; rechtzeitig ist
+    noch Montag, der 5. April. Ostern 2026 liegt vor dem Geltungsbeginn (`none`). -/
 theorem saeumnis_ostern :
     saeumnisfreiBis ⟨2026, 4, 2⟩ = none ∧ saeumnisfreiBis ⟨2027, 3, 25⟩ = some ⟨2027, 4, 5⟩ ∧
     saeumnisfreiBis ⟨2026, 12, 23⟩ = some ⟨2027, 1, 4⟩ := by
@@ -288,19 +296,20 @@ theorem terminverlust_beispiel :
     terminverlustFaellig ⟨2027, 12, 15⟩ = some ⟨2028, 2, 1⟩ ∧ terminverlustFaellig ⟨2029, 1, 1⟩ = none := by
   decide +kernel
 
-/-- § 21 Abs 11: Die Fälligkeit nach Terminverlust liegt für die Beispielmonate stets nach dem Verlust (kein ∀ über alle Daten). -/
-theorem terminverlust_nie_frueher :
+/-- § 21 Abs 11: Für die zwölf Monate des Jahres 2027 (je am 28.) liegt die Fälligkeit nach dem Verlust (kein ∀ über alle Daten). -/
+theorem terminverlust_spaeter_2027 :
     (List.range 12).all (fun m => match terminverlustFaellig ⟨2027, m + 1, 28⟩ with
       | some f => Datum.lt ⟨2027, m + 1, 28⟩ f
       | none => false) = true := by
   decide +kernel
 
 /-- § 40 Abs 3 und 10: Von fünfzehn Mitgliedern müssen acht anwesend sein. -/
-theorem beirat_mindestens_acht (n : Nat) : beschlussfaehig ⟨2027, 1, 1⟩ true true n = some true ↔ 8 ≤ n := by
+theorem beirat_mindestens_acht (n : Nat) (hn : n ≤ 15) : beschlussfaehig ⟨2027, 1, 1⟩ true true n = some true ↔ 8 ≤ n := by
   have h : Datum.le ⟨2024, 1, 1⟩ ⟨2027, 1, 1⟩ = true := by decide
   unfold beschlussfaehig
   have hm : beiratsmitglieder = 15 := rfl
-  simp only [h, hm, Bool.not_true, Bool.false_eq_true, ↓reduceIte, Bool.and_self, Bool.true_and]
+  have hk : decide (15 < n) = false := decide_eq_false (by omega)
+  simp only [h, hm, hk, Bool.not_true, Bool.or_self, Bool.false_eq_true, ↓reduceIte, Bool.and_self, Bool.true_and]
   constructor
   · intro x
     have := of_decide_eq_true (Option.some.inj x)
@@ -336,7 +345,9 @@ example : stundungMoeglich ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ true ja nein = some
     stundungMoeglich ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ true ja ja = some nein := by decide +kernel
 example : beschlussfaehig ⟨2027, 1, 1⟩ true true 8 = some true ∧ beschlussfaehig ⟨2027, 1, 1⟩ true true 7 = some false ∧
     beschlussfaehig ⟨2027, 1, 1⟩ false true 15 = some false ∧ beschlussfaehig ⟨2027, 1, 1⟩ true false 15 = some false := by decide
-example : widerrufPflicht ⟨2027, 1, 1⟩ 3 = some ja ∧ widerrufPflicht ⟨2027, 1, 1⟩ 2 = some offen ∧
+example : widerrufPflicht ⟨2027, 1, 1⟩ true 3 = some ja ∧ widerrufPflicht ⟨2027, 1, 1⟩ true 2 = some offen ∧
+    widerrufPflicht ⟨2027, 1, 1⟩ false 3 = some offen ∧ beschlussfaehig ⟨2027, 1, 1⟩ true true 16 = none ∧
+    abstimmung ⟨2027, 1, 1⟩ 0 0 true = some .unmoeglich ∧
     befristungEingehalten ⟨2027, 1, 1⟩ true = some true ∧ befristungEingehalten ⟨2027, 1, 1⟩ false = some false ∧
     befristungEingehalten ⟨2017, 6, 30⟩ true = none := by decide
 example : loeschungSpaetestens ⟨2027, 3, 1⟩ = ⟨2034, 3, 1⟩ ∧ mussGeloeschtSein ⟨2020, 3, 1⟩ ⟨2027, 3, 1⟩ false = some offen ∧
