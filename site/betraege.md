@@ -35,8 +35,11 @@ Die Grenze von 6 930 € bzw. 7 410 € gilt für einen vollen Monat. Urlaubs- u
 | Kinderbetreuungsgeld-Konto bei 365 Tagen | 41,14 € je Tag | unverändert | [§ 3 KBGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269655/NOR40269655.html) · [Modell](AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean) |
 | Einkommensabhängiges Kinderbetreuungsgeld, höchstens | 80,12 € je Tag | unverändert | [§ 24a KBGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269656/NOR40269656.html) · [Modell](AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean) |
 | Familienzeitbonus („Papamonat“) | 54,87 € je Tag | unverändert | [§ 3 FamZeitbG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269660/NOR40269660.html) · [Modell](AustrianLawLean/FamZeitbG/Hoehe.lean) |
+| Schulbeihilfe ab der 10. Schulstufe: Grundbetrag für das Schuljahr, das im Herbst beginnt | 1 895 € | noch nicht kundgemacht | [§ 9 SchBG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247490/NOR40247490.html), [Verordnung 2026](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40281165/NOR40281165.html) · [Modell](AustrianLawLean/SchBG/Hoehe.lean) |
+| Heimbeihilfe ab der 9. Schulstufe, wenn die Schule zu weit weg zum Pendeln ist: Grundbetrag für das Schuljahr | 2 315 € | noch nicht kundgemacht | [§ 11 SchBG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247492/NOR40247492.html), [Verordnung 2026](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40281165/NOR40281165.html) · [Modell](AustrianLawLean/SchBG/Hoehe.lean) |
 
-Die Beträge dieser Tabelle werden 2026 bis 2028 nicht an die Teuerung angepasst. Zur Familienbeihilfe kommt ein Zuschlag für Geschwister.
+Außer den Schülerbeihilfen werden die Beträge dieser Tabelle 2026 bis 2028 nicht an die Teuerung angepasst. Zur Familienbeihilfe kommt ein Zuschlag für Geschwister.
+Schul- und Heimbeihilfe gibt es bei geringem Einkommen der Familie und nur auf Antrag. Je nach Einkommen und Lage ist es weniger oder mehr als der Grundbetrag.
 Den Mehrkindzuschlag gibt es nur, wenn das zu versteuernde Einkommen des Jahres vor dem, für das Sie ihn beantragen (mit dem Partner im gemeinsamen Haushalt), höchstens 55 000 € betrug ([§ 9a](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40092590/NOR40092590.html)).
 Zum Kinderbetreuungsgeld gehören Zuverdienstgrenzen: Beim Konto 18 000 € im Jahr (oder eine höhere persönliche Grenze, [§ 2 KBGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280960/NOR40280960.html)), beim einkommensabhängigen 8 600 € ([§ 24](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268783/NOR40268783.html)).
 
@@ -121,7 +124,7 @@ Bei Ausweisen zählt das Alter am Tag des Antrags. Einige Länder verlangen zum 
 ## Welche Beträge sich von selbst ändern
 
 * **Mit der Aufwertungszahl** (BGBl. II 386/2026, 1,046): Höchstbeitragsgrundlage (2027 mit 5 € Zuschlag), Rezeptgebühr, Service-Entgelt, Selbstversicherungsbeitrag und die Einkommensgrenze beim Angehörigenbonus.
-* **Mit dem Anpassungsfaktor** (BGBl. II 308/2026, 1,034): Pflegegeld, Wochengeld der Selbstversicherten, Angehörigenbonus und Kinderzuschlag.
+* **Mit dem Anpassungsfaktor** (BGBl. II 308/2026, 1,034): Pflegegeld, Wochengeld der Selbstversicherten, Angehörigenbonus, Kinderzuschlag und (ab September) die Schülerbeihilfen.
 * **Ausgesetzt bis 2028:** Familienbeihilfe, Kinderabsetzbetrag, Kinderbetreuungsgeld und Familienzeitbonus.
 * **Jährlich per Verordnung:** die Steuerstufen und die meisten Absetzbeträge.
 * **Die Ausgleichszulagen-Richtsätze 2027** steigen nach einer eigenen Regel um 3,3 %.

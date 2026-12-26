@@ -213,7 +213,8 @@ inductive Maengelvorschrift where
   deriving DecidableEq, Repr
 
 /-- § 245 Abs 5: Die Abs 3 und 4 gelten sinngemäß für die Verlängerung der Mängelfrist, bis 31. Dezember 2026 nach § 85 Abs 2, ab 1. Jänner
-    2027 nach § 86 Abs 1. -/
+    2027 nach § 86 Abs 1.
+    @key 10003940/p245/abs5 -/
 def maengelfristVorschrift (stichtag : Datum) : Maengelvorschrift :=
   if stichtag.jahr < 2027 then .paragraph85Abs2 else .paragraph86Abs1
 
