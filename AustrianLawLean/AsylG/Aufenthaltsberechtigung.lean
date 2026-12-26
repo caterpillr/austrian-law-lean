@@ -1,6 +1,7 @@
 import AustrianLawLean.AsylG.Schutzstatus
 import AustrianLawLean.NAG.Titel
 import AustrianLawLean.EMRK.Eingriff
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Aufenthaltstitel aus berücksichtigungswürdigen Gründen (§§ 54 bis 59 AsylG 2005)
@@ -155,7 +156,8 @@ Art 8 EMRK eine Verletzung wäre gelesen. Das ist eine **Anwendung** (siehe § 5
 wenn eine Rückkehrentscheidung auf Dauer für unzulässig erklärt wird), nicht der Wortlaut des § 9 Abs 2
 BFA-VG, der hier nicht zitiert ist. (2) § 56 Abs 1 Z 2: „mindestens die Hälfte, jedenfalls aber drei
 Jahre“ wird so gelesen, dass beides erfüllt sein muss; dazu keine Rechtsprechung gesichtet. (3) Zeiten in
-Monaten.
+Monaten; die Frist von drei Jahren des § 59 Abs 1a läuft ab dem letzten Tag der Gültigkeit in Kalendertagen. (4) Ob ein
+Ende an einem freien Tag auf den nächsten Werktag rückt (§ 33 Abs 2 AVG), ist für diese Antragsfrist offen gelassen (`fristOffen`).
 
 ## Nicht modelliert
 
@@ -490,13 +492,17 @@ inductive Antragsart where
   | zuFruehOffen
   /-- Der Titel ist nicht verlängerbar (§§ 55, 56). -/
   | nichtVerlaengerbar
+  /-- § 59 Abs 1a: Der letzte Tag der drei Jahre ist frei und der Antrag kommt danach, aber noch am nächsten Werktag: Ob die
+      Frist verschoben ist, ist offen. -/
+  | fristOffen
   deriving DecidableEq, Repr
 
 /-- § 59 Abs 1, 1a und 3: Art des Antrags. Vor Ablauf (höchstens drei Monate): Verlängerung. Nach Ablauf:
     Verlängerung nur mit glaubhaft gemachtem unvorhergesehenem Ereignis und Antrag binnen zwei Wochen
     nach Wegfall des Hindernisses (Abs 3); sonst beim Titel nach § 54a bis drei Jahre nach Ablauf
-    Verlängerung ohne rechtmäßigen Aufenthalt (Abs 1a), im Übrigen Erstantrag. -/
-def antragsart (g : Grundlage) (lage : NAG.Titel.Lage) (monateNachAblauf : Nat)
+    Verlängerung ohne rechtmäßigen Aufenthalt (Abs 1a), im Übrigen Erstantrag. `ablauf` ist der letzte Tag
+    der Gültigkeit, `antrag` der Tag der Antragstellung; beide zählen nur in der Lage `nachAblauf`. -/
+def antragsart (g : Grundlage) (lage : NAG.Titel.Lage) (ablauf antrag : Grundlagen.Datum)
     (hindernisGlaubhaft binnenZweiWochen : Bool) : Antragsart :=
   if g.verlaengerbar = false then .nichtVerlaengerbar
   else match lage with
@@ -504,7 +510,11 @@ def antragsart (g : Grundlage) (lage : NAG.Titel.Lage) (monateNachAblauf : Nat)
     | .rechtzeitig => .verlaengerung
     | .nachAblauf =>
       if hindernisGlaubhaft && binnenZweiWochen then .verlaengerung
-      else if g == .art2oder3 && decide (monateNachAblauf ≤ 36) then .verlaengerungOhneRechtmaessigkeit
+      else if g == .art2oder3 then
+        match AustrianLawLean.Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (Grundlagen.Datum.plusJahre ablauf 3) antrag with
+        | .ja => .verlaengerungOhneRechtmaessigkeit
+        | .offen => .fristOffen
+        | .nein => .erstantrag
       else .erstantrag
 
 /-- § 59 Abs 1 Satz 3 und Abs 1a Satz 4: Ist der Aufenthalt während des Verfahrens rechtmäßig? `none`,
@@ -523,23 +533,25 @@ def ofNAG : NAG.Titel.Antragsart → Antragsart
 
 /-- Befund (Anschluss an das NAG): Für die „Aufenthaltsberechtigung besonderer Schutz“ (§ 57) gilt dieselbe
     Antragsart wie bei den Titeln nach NAG (§ 24 NAG, `NAG.Titel.antragsart`). -/
-theorem antragsart_schutz_wie_nag (lage : NAG.Titel.Lage) (m : Nat) (h w : Bool) :
-    antragsart .schutz lage m h w = ofNAG (NAG.Titel.antragsart lage h w) := by
+theorem antragsart_schutz_wie_nag (lage : NAG.Titel.Lage) (a t : Grundlagen.Datum) (h w : Bool) :
+    antragsart .schutz lage a t h w = ofNAG (NAG.Titel.antragsart lage h w) := by
   cases lage <;> cases h <;> cases w <;> simp [antragsart, NAG.Titel.antragsart, ofNAG,
     Grundlage.verlaengerbar]
 
 /-- Befund: Eine Verlängerung ohne rechtmäßigen Aufenthalt gibt es nur beim Titel nach § 54a und nur
-    bis drei Jahre (36 Monate) nach Ablauf. -/
-theorem nach_ablauf_ohne_rechtmaessigkeit_nur_54a (g : Grundlage) (lage : NAG.Titel.Lage) (m : Nat)
-    (h w : Bool) (ha : antragsart g lage m h w = .verlaengerungOhneRechtmaessigkeit) :
-    g = .art2oder3 ∧ m ≤ 36 := by
-  cases g <;> cases lage <;> cases h <;> cases w <;> simp_all [antragsart, Grundlage.verlaengerbar]
+    bis drei Jahre nach Ablauf. -/
+theorem nach_ablauf_ohne_rechtmaessigkeit_nur_54a (g : Grundlage) (lage : NAG.Titel.Lage) (a t : Grundlagen.Datum)
+    (h w : Bool) (ha : antragsart g lage a t h w = .verlaengerungOhneRechtmaessigkeit) :
+    g = .art2oder3 ∧ AustrianLawLean.Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (Grundlagen.Datum.plusJahre a 3) t = .ja := by
+  cases g <;> cases lage <;> cases h <;> cases w <;> simp_all [antragsart, Grundlage.verlaengerbar] <;>
+    split at ha <;> simp_all
 
 /-- Befund: Nach Ablauf ist ein Antrag nur dann ein Verlängerungsantrag mit rechtmäßigem Aufenthalt,
     wenn das Hindernis glaubhaft gemacht und die Zweiwochenfrist gewahrt ist. -/
-theorem nach_ablauf_nur_mit_hindernis (g : Grundlage) (m : Nat) (h w : Bool)
-    (ha : antragsart g .nachAblauf m h w = .verlaengerung) : h = true ∧ w = true := by
-  cases g <;> cases h <;> cases w <;> simp_all [antragsart, Grundlage.verlaengerbar] <;> split at ha <;> simp_all
+theorem nach_ablauf_nur_mit_hindernis (g : Grundlage) (a t : Grundlagen.Datum) (h w : Bool)
+    (ha : antragsart g .nachAblauf a t h w = .verlaengerung) : h = true ∧ w = true := by
+  cases g <;> cases h <;> cases w <;> simp_all [antragsart, Grundlage.verlaengerbar] <;>
+    repeat (split at ha <;> simp_all)
 
 /-- Beginn der Gültigkeit des verlängerten Titels: wie im NAG (§ 59 Abs 2 Satz 1 und § 20 Abs 2 NAG):
     lückenlos, wenn seit Ablauf nicht mehr als sechs Monate vergangen sind. -/
@@ -575,13 +587,15 @@ theorem ohne_modul1_erteilt_bundesamt (v a : Bool) (h : v = true) :
 
 /-- Beispiele: alle Antragsarten und Wege, die Frist und der Beginn. -/
 example :
-    antragsart .schutz .rechtzeitig 0 false false = .verlaengerung ∧
-    antragsart .schutz .zuFrueh 0 false false = .zuFruehOffen ∧
-    antragsart .schutz .nachAblauf 2 true true = .verlaengerung ∧
-    antragsart .schutz .nachAblauf 2 false false = .erstantrag ∧
-    antragsart .art2oder3 .nachAblauf 30 false false = .verlaengerungOhneRechtmaessigkeit ∧
-    antragsart .art2oder3 .nachAblauf 37 false false = .erstantrag ∧
-    antragsart .art8 .rechtzeitig 0 false false = .nichtVerlaengerbar ∧
+    antragsart .schutz .rechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 3, 1⟩ false false = .verlaengerung ∧
+    antragsart .schutz .zuFrueh ⟨2027, 3, 10⟩ ⟨2026, 3, 1⟩ false false = .zuFruehOffen ∧
+    antragsart .schutz .nachAblauf ⟨2027, 3, 10⟩ ⟨2027, 5, 10⟩ true true = .verlaengerung ∧
+    antragsart .schutz .nachAblauf ⟨2027, 3, 10⟩ ⟨2027, 5, 10⟩ false false = .erstantrag ∧
+    antragsart .art2oder3 .nachAblauf ⟨2023, 3, 10⟩ ⟨2026, 3, 10⟩ false false = .verlaengerungOhneRechtmaessigkeit ∧
+    antragsart .art2oder3 .nachAblauf ⟨2023, 3, 10⟩ ⟨2026, 3, 11⟩ false false = .erstantrag ∧
+    antragsart .art2oder3 .nachAblauf ⟨2023, 3, 7⟩ ⟨2026, 3, 9⟩ false false = .fristOffen ∧
+    antragsart .art2oder3 .nachAblauf ⟨2023, 3, 7⟩ ⟨2026, 3, 10⟩ false false = .erstantrag ∧
+    antragsart .art8 .rechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 3, 1⟩ false false = .nichtVerlaengerbar ∧
     rechtmaessigImVerfahren .verlaengerung = some true ∧
     rechtmaessigImVerfahren .verlaengerungOhneRechtmaessigkeit = some false ∧
     rechtmaessigImVerfahren .erstantrag = none ∧

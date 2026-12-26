@@ -180,10 +180,12 @@ def garantieMonate (erklaerungMonate werbungMonate : Nat) (werbungBerichtigt : B
   if erklaerungMonate < werbungMonate && !werbungBerichtigt then werbungMonate else erklaerungMonate
 
 /-- § 9a Abs 2: Die Behelfe des Verbrauchers gegen den Hersteller bei einer Haltbarkeitsgarantie: Verbesserung oder
-    Austausch während des Garantiezeitraums (Modell: monateSeitUebergabe höchstens `garantieMonate`). -/
-def herstellerAnspruch (haltbarkeitsgarantieDesHerstellers : Bool) (monateSeitUebergabe garantieMonate : Nat) :
-    List Behelf :=
-  if haltbarkeitsgarantieDesHerstellers && monateSeitUebergabe ≤ garantieMonate then [.verbesserung, .austausch] else []
+    Austausch während des Garantiezeitraums. `verlangt` ist der Tag, an dem der Verbraucher den Anspruch erhebt; der
+    Zeitraum läuft ab der `uebergabe` `garantieMonate` Kalendermonate (Lesart: Beginn mit der Übergabe, kein Verschieben
+    eines freien letzten Tages, weil es ein Zeitraum ist und keine Handlungsfrist). -/
+def herstellerAnspruch (haltbarkeitsgarantieDesHerstellers : Bool) (uebergabe verlangt : Grundlagen.Datum)
+    (garantieMonate : Nat) : List Behelf :=
+  if haltbarkeitsgarantieDesHerstellers && Frist.innerhalbFrist uebergabe garantieMonate verlangt then [.verbesserung, .austausch] else []
 
 /-- Gründe, aus denen der Hersteller keinen Reparaturvertrag schuldet (§ 9b Abs 1 und 3 KSchG). -/
 inductive Ablehnungsgrund where
@@ -347,8 +349,8 @@ theorem beispiele_garantieerklaerung :
 /-- Garantiedauer und Herstelleranspruch: Karte 24 Monate, Werbung 60: 60; berichtigt: 24; Karte besser: 36. -/
 theorem beispiele_garantiedauer :
     garantieMonate 24 60 false = 60 ∧ garantieMonate 24 60 true = 24 ∧ garantieMonate 36 24 false = 36 ∧
-    herstellerAnspruch true 40 60 = [.verbesserung, .austausch] ∧ herstellerAnspruch true 61 60 = [] ∧
-    herstellerAnspruch false 1 60 = [] := by
+    herstellerAnspruch true ⟨2027, 3, 10⟩ ⟨2032, 3, 10⟩ 60 = [.verbesserung, .austausch] ∧ herstellerAnspruch true ⟨2027, 3, 10⟩ ⟨2032, 3, 11⟩ 60 = [] ∧
+    herstellerAnspruch false ⟨2027, 3, 10⟩ ⟨2027, 4, 10⟩ 60 = [] := by
   decide
 
 /-- Eine Lage, in der der Hersteller zum Reparaturvertrag verpflichtet ist. -/

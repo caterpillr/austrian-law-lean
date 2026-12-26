@@ -29,6 +29,20 @@
       "kurz": "DSG",
       "gesetzesnummer": "10001597",
       "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40212006",
+      "hash": "sha256:9c2d6c85c8785e59b341ed977b16937d92a30701f9e826f8b836f426a03ece40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/DSG/Grundrecht.lean"
+      ],
+      "notiz": "Art. 2 § 4 Abs 4: Einwilligung eines Kindes"
+    },
+    {
+      "kurz": "DSG",
+      "gesetzesnummer": "10001597",
+      "art": "§",
       "nummer": "24",
       "dokumentnummer": "NOR40262693",
       "hash": "sha256:4bbb2b6a9dcfd64ef0aeb0c62f2e35afab60b4bf180a16c5c634ce957be0c98f",
