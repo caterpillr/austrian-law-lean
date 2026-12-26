@@ -1970,6 +1970,7 @@ import AustrianLawLean.Fragen.Kopftuchverbot
 import AustrianLawLean.Fragen.KorruptionAllaussagen
 import AustrianLawLean.Fragen.Kraftstoff
 import AustrianLawLean.Fragen.Krankenanstalten
+import AustrianLawLean.Fragen.KrankenanstaltenOoe
 import AustrianLawLean.Fragen.KrankenanstaltenPatienten
 import AustrianLawLean.Fragen.Krankenstand
 import AustrianLawLean.Fragen.Krankenversicherung
@@ -3524,7 +3525,10 @@ import AustrianLawLean.OoeJagdG.Jagdkarte
 import AustrianLawLean.OoeJagdG.Wild
 import AustrianLawLean.OoeJSchG.Querschnitt
 import AustrianLawLean.OoeJSchG.QuerschnittAllaussagen
+import AustrianLawLean.OoeKAG.Betrieb
+import AustrianLawLean.OoeKAG.Gebuehren
 import AustrianLawLean.OoeKAG.Kostenbeitrag
+import AustrianLawLean.OoeKAG.Patient
 import AustrianLawLean.OoeKBBG.Betrieb
 import AustrianLawLean.OoeKBBG.Gruppen
 import AustrianLawLean.OoeKBBG.Kindergartenpflicht
