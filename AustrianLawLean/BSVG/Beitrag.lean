@@ -170,7 +170,7 @@ Fassung zu ersetzen und die Spannung aufzulösen.
   Einheitswert nie weniger.
 * **Die Anhebung 2027 kostet bis 8 085 Euro Beitragsgrundlage höchstens 32,34 Euro im Monat (`anhebung2027_allgemein`):**
   Für jede Beitragsgrundlage bis zur Höchstbeitragsgrundlage 2026; an dieser Grenze genau 32,34 Euro. Die
-  Höchstbeitragsgrundlage 2027 ist nicht kundgemacht; sie ist mindestens 8 260 Euro
+  Höchstbeitragsgrundlage 2027 (8 645 Euro, BGBl. II Nr. 386/2026) ist hier nicht eingesetzt; sie ist mindestens 8 260 Euro
   (`GSVG.Beitragsgrundlage.hbgMonat2027_mindestens`), und dort kostet die Anhebung 33,04 Euro. Der
   Mehrbetrag weicht für jede Beitragsgrundlage höchstens um einen Cent von 0,4 Prozent ab.
 * **Aufschub bis 2026 und 2027, für jede Beitragsgrundlage (`aufschub2026_haelfte_allgemein`,
@@ -497,7 +497,7 @@ theorem eigenleistung2026_grenzen (ew : Nat) :
 
 /-- Befund: Die Anhebung des Eigenanteils in der Pensionsversicherung 2027 (17 auf 17,4 Prozent) kostet bei jeder
     Beitragsgrundlage bis zur Höchstbeitragsgrundlage 2026 (8 085 Euro) höchstens 32,34 Euro im Monat, an dieser genau so
-    viel. Die Höchstbeitragsgrundlage 2027 ist nicht kundgemacht und mindestens 8 260 Euro
+    viel. Die Höchstbeitragsgrundlage 2027 (8 645 Euro seit BGBl. II Nr. 386/2026) ist hier nicht eingesetzt; sie ist mindestens 8 260 Euro
     (`GSVG.Beitragsgrundlage.hbgMonat2027_mindestens`); dort sind es 33,04 Euro. Für jede Beitragsgrundlage weicht der
     Mehrbetrag um höchstens einen Cent von 0,4 Prozent ab (Rundung). -/
 theorem anhebung2027_allgemein (b : Nat) :

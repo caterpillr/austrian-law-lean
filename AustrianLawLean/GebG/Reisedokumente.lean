@@ -126,6 +126,16 @@ def gebuehrCent : Dokument → Nat
   | .personalausweis false => 9100
   | .personalausweis true => 3900
 
+/-- `gebuehrCent` im Jahr `jahr`: Für 2026 und 2027 ist keine Änderung kundgemacht (die Fassung ab 10. Juli 2027,
+    `NOR40281470`, nennt dieselben Beträge); für andere Jahre `none`. -/
+def gebuehrImJahrCent (jahr : Nat) (d : Dokument) : Option Nat :=
+  if 2026 ≤ jahr ∧ jahr ≤ 2027 then some (gebuehrCent d) else none
+
+/-- **Satz:** 2026 und 2027 dieselben Gebühren; davor und danach `none`. -/
+theorem gebuehrImJahr_grenzen :
+    gebuehrImJahrCent 2025 (.personalausweis false) = none ∧ gebuehrImJahrCent 2026 (.personalausweis false) = some 9100 ∧
+    gebuehrImJahrCent 2027 (.reisepass .normal true) = some 4400 ∧ gebuehrImJahrCent 2028 (.personalausweis false) = none := by decide
+
 /-- Tarifpost 9 Abs 2 Z 1a: Der Personalausweis ist ermäßigt, wenn die Person „bei der
     Antragstellung das 16. Lebensjahr noch nicht vollendet“ hat (Alter am Antragstag). -/
 def personalausweisFuer (geburt antragstag : Datum) : Dokument :=

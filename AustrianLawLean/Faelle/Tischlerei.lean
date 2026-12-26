@@ -58,10 +58,10 @@ RIS, geltende Fassung am 7. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den 
 
 * Die Kammerumlage, die Sonderzahlungen der Gesellin, der Gewinnfreibetrag und andere Abzüge, die Steuer.
 * Dass die Beitragsgrundlage 2023 festgestellt ist, ist Annahme; ebenso die Rundungen (siehe Module).
-* Die Aufwertungszahl 2027 und die tägliche Höchstbeitragsgrundlage 2027: nicht kundgemacht, hier nicht
-  verwendet; für den IESG-Zuschlag 2027 wird die Höchstbeitragsgrundlage 2026 verwendet, was bei 2 400 Euro im Monat
+* Die Aufwertungszahl 2027 (1,046) und die tägliche Höchstbeitragsgrundlage 2027 (247 Euro) sind seit BGBl. II
+  Nr. 386/2026 kundgemacht, der Fall rechnet sie nicht nach; für den IESG-Zuschlag 2027 wird die Höchstbeitragsgrundlage 2026 verwendet, was bei 2 400 Euro im Monat
   ohne Folge ist. Für Jonas wird die Beitragsgrundlage 2026 (2 739,13 Euro) für 2027 fortgeschrieben, weil die
-  aufgewerteten Hundertsätze und Mindestbeträge 2027 nicht kundgemacht sind; der Unterschied 2026 zu 2027 ist hier nur der des
+  Hundertsätze und Mindestbeträge 2027 (kundgemacht in BGBl. II Nr. 386/2026) nicht eingesetzt sind; der Unterschied 2026 zu 2027 ist hier nur der des
   Beitragssatzes.
 
 Keine Rechtsauskunft. Siehe README.
