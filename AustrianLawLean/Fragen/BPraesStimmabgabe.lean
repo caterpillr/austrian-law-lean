@@ -19,7 +19,8 @@ open AustrianLawLean.Grundlagen.Wertung
 open BPraesWG.Unterstuetzung in
 /-- **Frage:** Ich will vor dem Stichtag für eine Kandidatin unterschreiben. Geht das?
     **Antwort:** Ja, nach der Ausschreibung kann man schon vor dem Stichtag vor der Gemeinde unterschreiben. Die Gemeinde
-    bestätigt aber erst ab dem Stichtag (§ 7 Abs 2 BPräsWG, VfGH WI9/2022). Angenommen ist eine Ausschreibung am
+    bestätigt aber erst ab dem Stichtag (§ 7 Abs 2 BPräsWG; VfGH WI9/2022 erging zur Fassung vor 2024, hier auf den
+    geltenden Text angewandt). Angenommen ist eine Ausschreibung am
     1. Februar 2028 und der Stichtag 22. Februar 2028. -/
 theorem frage_vor_dem_stichtag :
     unterschreibenAm ⟨2028, 2, 1⟩ ⟨2028, 2, 10⟩ = .ja ∧ bestaetigung ⟨2028, 2, 22⟩ ⟨2028, 2, 10⟩ musterInland = some false ∧
@@ -40,7 +41,7 @@ open BPraesWG.Unterstuetzung in
 theorem frage_zwei_unterstuetzen :
     bestaetigung ⟨2028, 2, 22⟩ ⟨2028, 2, 23⟩ { musterInland with schonBestaetigt := true } = some false ∧
     gezaehlt [7, 7] = 1 := by
-  decide +kernel
+  decide
 
 /-! ## Im Wahllokal -/
 
@@ -68,25 +69,28 @@ theorem frage_stimmzettel_vergessen : (ausgabe ⟨2028, 4, 23⟩ true false true
 /-! ## Spenden und Kosten -/
 
 open BPraesWG.Wahlwerbung in
-/-- **Frage:** Darf eine Wahlwerberin eine anonyme Spende von 200 Euro annehmen (Spende im Jahr 2028)?
-    **Antwort:** Nein, anonyme Spenden über 150 Euro sind verboten (§ 24a Abs 5 Z 8 BPräsWG). Bis Ende 2023 lag die Grenze
-    bei 1 000 Euro. -/
+/-- **Frage:** Darf eine Wahlwerberin am 1. März 2028 eine anonyme Spende von 200 Euro annehmen?
+    **Antwort:** Nein, anonyme Spenden über 150 Euro sind verboten (§ 24a Abs 5 Z 8 BPräsWG). Angenommen ist eine Wahl mit
+    Stichtag 22. Februar und Wahltag 23. April 2028 (Abs 8). Bei der Wahl 2022 lag die Grenze bei 1 000 Euro. -/
 theorem frage_anonyme_spende :
-    annahmeVerboten ⟨2028, 1, 1⟩ { musterSpende 20000 with anonymerSpender := true } = some .ja ∧
-    annahmeVerboten ⟨2023, 1, 1⟩ { musterSpende 20000 with anonymerSpender := true } = some .nein := by
+    annahmeVerboten beispielStichtag beispielWahltag ⟨2028, 3, 1⟩ { musterSpende 20000 with anonymerSpender := true } =
+      some .ja ∧
+    annahmeVerboten ⟨2022, 8, 9⟩ ⟨2022, 10, 9⟩ ⟨2022, 9, 1⟩ { musterSpende 20000 with anonymerSpender := true } =
+      some .nein := by
   decide
 
 open BPraesWG.Wahlwerbung in
-/-- **Frage:** Muss eine Spende von 600 Euro mit Namen und Anschrift ausgewiesen werden (2028)?
-    **Antwort:** Ja, wenn der Gesamtbetrag der Spenden dieser Person über 500 Euro liegt (§ 24a Abs 3 BPräsWG; das Modell
-    liest den Gesamtbetrag je Spender). -/
-theorem frage_ausweisen_600 : ausweispflichtig ⟨2028, 1, 1⟩ 60000 = some true ∧ ausweispflichtig ⟨2028, 1, 1⟩ 50000 = some false := by
+/-- **Frage:** Muss eine Spende von 600 Euro vom 1. März 2028 mit Namen und Anschrift ausgewiesen werden?
+    **Antwort:** Ja, wenn es der Gesamtbetrag dieser Person ist (§ 24a Abs 3 BPräsWG; das Modell liest den Gesamtbetrag je
+    Spender). Angenommen ist eine Wahl mit Stichtag 22. Februar und Wahltag 23. April 2028 (Abs 8). -/
+theorem frage_ausweisen_600 : ausweispflichtig beispielStichtag beispielWahltag ⟨2028, 3, 1⟩ 60000 = some .ja ∧
+    ausweispflichtig beispielStichtag beispielWahltag ⟨2028, 3, 1⟩ 50000 = some .nein := by
   decide
 
 open BPraesWG.Kosten in
-/-- **Frage:** Was zahlt der Bund einer Gemeinde mit 4 000 Wahlberechtigten für eine Wahl 2028 ohne zweiten Wahlgang?
-    **Antwort:** Offen für spätere Anpassungen, nach dem abgerufenen Text aber 6 680 Euro: 1,67 Euro je Wahlberechtigtem
-    (§ 25 Abs 1 BPräsWG); der Satz kann sich nach Abs 2 ändern. -/
+/-- **Frage:** Bekommt eine Gemeinde mit 4 000 Wahlberechtigten für eine Wahl 2028 ohne zweiten Wahlgang 6 680 Euro?
+    **Antwort:** Offen. Nach dem am 26. Dezember 2026 abgerufenen Text ja (1,67 Euro je Wahlberechtigtem, § 25 Abs 1
+    BPräsWG); bis zur Wahl kann sich der Satz aber nach Abs 2 mit dem Verbraucherpreisindex ändern. -/
 theorem frage_gemeinde_entschaedigung : entschaedigung ⟨2028, 4, 23⟩ false 4000 = some 668000 := by
   decide
 

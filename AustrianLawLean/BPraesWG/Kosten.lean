@@ -65,7 +65,8 @@ def saetze (wahltag : Datum) : Option (Nat × Nat) :=
   else if wahltag.lt ⟨2024, 1, 1⟩ then some (93, 128)
   else some (167, 250)
 
-/-- Abs 1 und Abs 3 Satz 3: der am Wahltag geltende Satz in Cent. `zweiterWahlgang`: ein zweiter Wahlgang war
+/-- Abs 1 und Abs 3 Satz 3: der am Wahltag geltende Satz in Cent, ohne eine nach dem 26. Dezember 2026 kundgemachte
+    Anpassung nach Abs 2. `zweiterWahlgang`: ein zweiter Wahlgang war
     erforderlich. -/
 def satz (wahltag : Datum) (zweiterWahlgang : Bool) : Option Nat :=
   (saetze wahltag).map fun p => if zweiterWahlgang then p.2 else p.1
