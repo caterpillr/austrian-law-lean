@@ -1,0 +1,274 @@
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.StGB.Amtsverlust
+import AustrianLawLean.WrFischG.Aufsicht
+
+/-!
+# Wiener Fischereigesetz: Bestätigung und Befugnisse der Fischereiaufseher, Beteiligung von Umweltorganisationen
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, geltende Fassung, abgerufen am 26. Dezember 2026, § 57a (`LWI40015041`), § 58 (`LWI40008694`), § 61
+(`LWI40017403`); Gesetzesnummer `20000446`, ‚Gesetz betreffend das Fischereiwesen im Gebiete der Stadt Wien (Wiener
+Fischereigesetz)‘, LGBl Nr 1/1948. Zum Vergleich der Festnahme: § 35 VStG (`NOR40206148`).
+
+Zitate (Wortlaut aus dem RIS-Text, gekürzt):
+* **§ 58 Abs 2 lit c:** „wenn sie auf frischer Tat oder unmittelbar nach deren Begehung auf Grund glaubwürdiger Hinweise auf
+  die Täterschaft betreten werden und sie dem anhaltenden Fischereiaufseher unbekannt sind, sich nicht ausweisen oder ihre
+  Identität auch sonst nicht sofort feststellbar ist“.
+* **§ 57a Abs 7:** „Die Bestätigung erlischt mit der rechtskräftigen Verurteilung wegen einer mit Strafe bedrohten Handlung,
+  mit der gemäß § 27 Abs. 1 StGB bei einem Beamten der Verlust des Amtes verbunden ist.“
+* **§ 61 Abs 9:** „Ab dem Tag der Kundmachung auf der elektronischen Plattform gilt der Bescheid diesen
+  Umweltorganisationen als zugestellt.“
+
+## Geltungsbeginn
+
+§ 58 steht im RIS seit 1. Jänner 2014 unverändert; § 57a gilt in dieser Fassung seit 14. Dezember 2021; die Beteiligungsregeln
+des § 61 Abs 5 bis 9 stehen seit 1. Mai 2021 im RIS (`LWI40014708`), die geltende Fassung ist `LWI40017403`. Für Tage davor
+antworten die Funktionen mit `none`. § 27 Abs 1 StGB rechnet `StGB.Amtsverlust` in seiner geltenden Fassung.
+
+## Lesarten
+
+* **Identität bei der Festnahme (§ 58 Abs 2 lit c):** Die Aufzählung endet mit „oder“, also genügt nach dem Satzbau einer der
+  drei Umstände; § 35 Z 1 VStG verlangt für die Organe des öffentlichen Sicherheitsdienstes dagegen alle drei („und“). Wo die
+  beiden Lesarten verschieden ausgehen, ist das Ergebnis offen.
+* **Nur Eingriff in fremdes Fischereirecht:** lit c nennt die Verwaltungsübertretung nach diesem Gesetz nicht; lit b nennt
+  beide.
+
+## Rechtsprechung
+
+Abfragen am 26. Dezember 2026 (VwGH, VfGH, LVwG, Justiz; Volltext „Wiener Fischereigesetz“): keine Entscheidung zu diesen
+Bestimmungen.
+
+## Befunde
+
+* **Wegen einer bloßen Verwaltungsübertretung darf der Aufseher anhalten, aber nicht festnehmen (`keine_festnahme_wegen_vwue`).**
+* **Wer sich nicht ausweisen kann, ist nicht sicher festnehmbar (`nur_ein_umstand_offen`):** Trifft nur einer der drei
+  Umstände zu, hängt die Festnahme an der Lesart.
+
+## Nicht modelliert
+
+* @nicht-modelliert 20000446/p57a/abs2: Inhalt des Antrags.
+* @nicht-modelliert 20000446/p57a/abs3: Angelobung und Gelöbnis.
+* @nicht-modelliert 20000446/p57a/abs4: Dienstausweis nach Muster.
+* @nicht-modelliert 20000446/p57a/abs5: Dienstabzeichen nach Muster.
+* @nicht-modelliert 20000446/p57a/abs6: Vormerkungen und Meldepflicht.
+* @nicht-modelliert 20000446/p58/abs1: Tragen des Abzeichens, Vorweisen, Beamtenschutz.
+* @nicht-modelliert 20000446/p58/abs3: Übergabe und Rückstellung beschlagnahmter Sachen.
+* @nicht-modelliert 20000446/p61/abs7: Beschwerde gegen Bescheide bis zu einem Jahr vor dem Inkrafttreten (Übergang).
+* @nicht-modelliert 20000446/p61/abs10: Beschwerde gegen Bescheide vom 20. Dezember 2017 bis 30. April 2020 (Übergang).
+* § 57b (Ausschussmitglieder als Aufseher), § 58 Abs 2 lit g (Abstellen von Tierquälereien), § 61 Abs 1 bis 4 (Zuständigkeit),
+  §§ 62, 63, 66 bis 68.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 57a, 58, 61 Wiener Fischereigesetz: Bestätigung, Anhalten, Festnahme, Beschlagnahme, Beteiligung | `keine_festnahme_wegen_vwue`, `nur_ein_umstand_offen`
+
+namespace AustrianLawLean.WrFischG.Befugnisse
+
+open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen.Fristende
+open AustrianLawLean.StGB.Amtsverlust (Verurteilung amtsverlust)
+open AustrianLawLean.WrFischG.Aufsicht (Bewerber bestellbar)
+
+def stand58 : Datum := ⟨2014, 1, 1⟩
+def stand57a : Datum := ⟨2021, 12, 14⟩
+def stand61 : Datum := ⟨2021, 5, 1⟩
+
+/-! ## Bestätigung (§ 57a) -/
+
+/-- § 57a Abs 1: Ist die Bestätigung zu erteilen? Sie darf nur versagt werden, wenn eine Voraussetzung des § 57 Abs 4 fehlt;
+    ohne Antrag des Ausübungsberechtigten gibt es keine.
+    @key p57a/abs1 -/
+def bestaetigung (tag : Datum) (antragAusuebungsberechtigter : Bool) (b : Bewerber) : Option Wertung :=
+  if Datum.lt tag stand57a then none else
+    (bestellbar tag b).map (und (ofBool antragAusuebungsberechtigter))
+
+/-- § 57a Abs 7: Erlischt die Bestätigung mit dieser rechtskräftigen Verurteilung? Es zählt, ob sie bei einem Beamten den
+    Amtsverlust nach § 27 Abs 1 StGB zur Folge hätte; ob der Aufseher Beamter ist, ist unerheblich.
+    @key p57a/abs7 -/
+def erlischt (tag : Datum) (rechtskraeftig : Bool) (v : Verurteilung) : Option Wertung :=
+  if Datum.lt tag stand57a then none else
+    some (und (ofBool rechtskraeftig) (amtsverlust { v with beamter := .ja }))
+
+/-- § 57a Abs 8: Zu widerrufen ist die Bestätigung, wenn nachträglich ein Umstand eintritt, der sie bei der Vornahme
+    ausgeschlossen hätte.
+    @key p57a/abs8 -/
+def widerrufBestaetigung (nachtraeglicherUmstand haetteAusgeschlossen : Wertung) : Wertung :=
+  und nachtraeglicherUmstand haetteAusgeschlossen
+
+/-- § 57a Abs 10: Der Ausübungsberechtigte muss die Bestellung widerrufen, wenn der Aufseher seinen Aufgaben wiederholt nicht
+    nachkommt; er kann sie auch sonst widerrufen (kein Grund nötig).
+    @key p57a/abs10 -/
+def widerrufPflicht (wiederholtNichtNachgekommen : Wertung) : Wertung := wiederholtNichtNachgekommen
+
+/-! ## Befugnisse (§ 58 Abs 2) -/
+
+/-- Wie der Aufseher die Person antrifft. -/
+structure Antreffen where
+  /-- Im Aufsichtsgebiet (Fischwasser samt Ufergrundstücken). -/
+  imAufsichtsgebiet : Bool
+  /-- Auf frischer Tat betreten. -/
+  frischeTat : Bool
+  /-- Unmittelbar nach der Tat auf Grund glaubwürdiger Hinweise auf die Täterschaft. -/
+  unmittelbarDanachMitHinweis : Bool
+  /-- Sonst in dringendem Verdacht. -/
+  dringenderVerdacht : Bool
+  /-- Es geht um einen Eingriff in ein fremdes Fischereirecht. -/
+  eingriff : Bool
+  /-- Es geht um eine nach diesem Gesetz oder einer Verordnung dazu strafbare Handlung. -/
+  strafbar : Bool
+  /-- Dem Aufseher unbekannt. -/
+  unbekannt : Bool
+  /-- Weist sich nicht aus. -/
+  weistNichtAus : Bool
+  /-- Identität auch sonst nicht sofort feststellbar. -/
+  nichtFeststellbar : Bool
+  deriving DecidableEq, Repr
+
+/-- § 58 Abs 2 lit b: Anhalten, Identität prüfen, befragen, durchsuchen.
+    @key p58/abs2/litb -/
+def anhaltenErlaubt (tag : Datum) (a : Antreffen) : Option Bool :=
+  if Datum.lt tag stand58 then none else
+    some (a.imAufsichtsgebiet && (a.eingriff || a.strafbar) && (a.frischeTat || a.dringenderVerdacht))
+
+/-- § 58 Abs 2 lit c: Festnahme zur Vorführung. Bei Zusammentreffen aller drei Identitätsumstände ja, bei keinem nein,
+    dazwischen offen (Lesart).
+    @key p58/abs2/litc -/
+def festnahmeErlaubt (tag : Datum) (a : Antreffen) : Option Wertung :=
+  if Datum.lt tag stand58 then none else
+    some <|
+      if !(a.imAufsichtsgebiet && a.eingriff && (a.frischeTat || a.unmittelbarDanachMitHinweis)) then nein
+      else if a.unbekannt && a.weistNichtAus && a.nichtFeststellbar then ja
+      else if a.unbekannt || a.weistNichtAus || a.nichtFeststellbar then offen
+      else nein
+
+/-- § 58 Abs 2 lit d: Verfolgung über das Aufsichtsgebiet hinaus und Festnahme dort, aber nur im Land Wien, wenn die Person
+    durch Flucht entkommen will und die Festnahme nach lit c zulässig ist.
+    @key p58/abs2/litd -/
+def verfolgungErlaubt (tag : Datum) (a : Antreffen) (flieht inWien : Bool) : Option Wertung :=
+  (festnahmeErlaubt tag a).map (und (ofBool (flieht && inWien)))
+
+/-- Was beschlagnahmt werden darf. -/
+inductive Beschlagnahme where
+  /-- § 58 Abs 2 lit e: die aus der Tat herrührenden und dazu bestimmten Sachen. -/
+  | frischeTat
+  /-- § 58 Abs 2 lit f: Sachen, die dem Anschein nach herrühren oder bestimmt sind, ohne glaubwürdigen Rechtfertigungsgrund. -/
+  | verdacht
+  /-- Weder noch. -/
+  | keine
+  deriving DecidableEq, Repr
+
+/-- § 58 Abs 2 lit e und f: Beschlagnahme. `rechtfertigung`: ein glaubwürdiger Grund für die Mitnahme wird dargetan.
+    @key p58/abs2/lite
+    @key p58/abs2/litf -/
+def beschlagnahme (tag : Datum) (imAufsichtsgebiet frischeTat verdaechtig anschein rechtfertigung : Bool) :
+    Option Beschlagnahme :=
+  if Datum.lt tag stand58 then none
+  else if imAufsichtsgebiet && frischeTat then some .frischeTat
+  else if imAufsichtsgebiet && verdaechtig && anschein && !rechtfertigung then some .verdacht
+  else some .keine
+
+/-- § 58 Abs 2 lit a: Der Aufseher darf Fahrzeuge, Geräte und Behälter untersuchen und eingefriedete Grundstücke (§ 39 Abs 3)
+    in seinem Aufsichtsgebiet betreten.
+    @key p58/abs2/lita -/
+def untersuchungErlaubt (tag : Datum) (imAufsichtsgebiet fuerFischerei : Bool) : Option Bool :=
+  if Datum.lt tag stand58 then none else some (imAufsichtsgebiet && fuerFischerei)
+
+/-! ## Umweltorganisationen (§ 61 Abs 5, 6, 8 und 9) -/
+
+/-- Die Verfahren des § 61 Abs 5. -/
+inductive Verfahren where
+  /-- Ausnahme nach § 47 Abs 1. -/
+  | ausnahme47
+  /-- Ausnahme nach § 49a Abs 1. -/
+  | ausnahme49a
+  /-- Aussetzen nicht heimischer Arten nach § 53 Abs 3. -/
+  | aussetzen53
+  /-- Anderes. -/
+  | anderes
+  deriving DecidableEq, Repr
+
+/-- § 61 Abs 5: Darf sich die Umweltorganisation beteiligen? Anerkannt und für Wien zugelassen, ein Verfahren des Abs 5 und eine
+    nach der FFH-Richtlinie geschützte Art.
+    @key p61/abs5 -/
+def beteiligt (tag : Datum) (anerkanntFuerWien geschuetzteArt : Bool) (v : Verfahren) : Option Bool :=
+  if Datum.lt tag stand61 then none else
+    some (anerkanntFuerWien && geschuetzteArt && (match v with | .anderes => false | _ => true))
+
+/-- § 61 Abs 6: Ist die schriftliche Teilnahmeerklärung am `tag` rechtzeitig? Binnen zwei Wochen ab der Kundmachung, Ende
+    an einem freien Tag verschoben (§ 33 Abs 2 AVG).
+    @key p61/abs6/satz3 -/
+def teilnahmeRechtzeitig (kundmachung tag : Datum) : Option Bool :=
+  if Datum.lt kundmachung stand61 then none
+  else some (decide (tag.toTag ≤ (fristendeAvg33 (kundmachung.plusTage 14)).toTag))
+
+/-- § 61 Abs 8 Satz 2: Erstmals in der Beschwerde vorgebrachte Einwendungen einer Organisation, die eine Teilnahmeerklärung
+    abgegeben hat, sind nur dann unzulässig, wenn das erstmalige Vorbringen missbräuchlich oder unredlich ist.
+    @key p61/abs8/satz2 -/
+def neueEinwendungZulaessig (missbraeuchlich unredlich : Wertung) : Wertung :=
+  nicht (oder missbraeuchlich unredlich)
+
+/-- § 61 Abs 9 Satz 2: Der Tag, ab dem der Bescheid als zugestellt gilt, ist der Tag der Kundmachung auf der Plattform.
+    @key p61/abs9/satz2 -/
+def zugestelltAm (kundmachung : Datum) : Option Datum :=
+  if Datum.lt kundmachung stand61 then none else some kundmachung
+
+/-! ## Sätze und Beispiele -/
+
+/-- **Satz (§ 58 Abs 2 lit c):** Ohne Eingriff in ein fremdes Fischereirecht keine Festnahme, auch auf frischer Tat. -/
+theorem keine_festnahme_wegen_vwue (tag : Datum) (h : Datum.lt tag stand58 = false) (a : Antreffen) (ha : a.eingriff = false) :
+    festnahmeErlaubt tag a = some nein := by
+  simp [festnahmeErlaubt, h, ha]
+
+/-- **Satz (§ 58 Abs 2 lit c, Lesart):** Trifft nur das Sich-nicht-Ausweisen zu, ist die Festnahme offen. -/
+theorem nur_ein_umstand_offen (tag : Datum) (h : Datum.lt tag stand58 = false) (a : Antreffen)
+    (hg : a.imAufsichtsgebiet = true) (he : a.eingriff = true) (hf : a.frischeTat = true)
+    (hu : a.unbekannt = false) (hw : a.weistNichtAus = true) : festnahmeErlaubt tag a = some offen := by
+  simp [festnahmeErlaubt, h, hg, he, hf, hu, hw]
+
+/-- Muster: unbekannte Person ohne Ausweis beim Schwarzfischen. -/
+def muster : Antreffen := ⟨true, true, false, false, true, false, true, true, true⟩
+
+example : festnahmeErlaubt ⟨2026, 5, 1⟩ { muster with eingriff := false, strafbar := true } = some nein :=
+  keine_festnahme_wegen_vwue _ (by decide) _ rfl
+example : festnahmeErlaubt ⟨2026, 5, 1⟩ { muster with unbekannt := false } = some offen :=
+  nur_ein_umstand_offen _ (by decide) _ rfl rfl rfl rfl rfl
+
+example : festnahmeErlaubt ⟨2026, 5, 1⟩ muster = some ja ∧
+    festnahmeErlaubt ⟨2026, 5, 1⟩ { muster with frischeTat := false, dringenderVerdacht := true } = some nein ∧
+    festnahmeErlaubt ⟨2026, 5, 1⟩ { muster with frischeTat := false, unmittelbarDanachMitHinweis := true } = some ja ∧
+    festnahmeErlaubt ⟨2026, 5, 1⟩ { muster with unbekannt := false, weistNichtAus := false, nichtFeststellbar := false } = some nein ∧
+    festnahmeErlaubt ⟨2026, 5, 1⟩ { muster with imAufsichtsgebiet := false } = some nein ∧
+    anhaltenErlaubt ⟨2026, 5, 1⟩ { muster with eingriff := false, strafbar := true } = some true ∧
+    anhaltenErlaubt ⟨2026, 5, 1⟩ { muster with frischeTat := false } = some false ∧
+    anhaltenErlaubt ⟨2026, 5, 1⟩ { muster with frischeTat := false, dringenderVerdacht := true } = some true ∧
+    verfolgungErlaubt ⟨2026, 5, 1⟩ muster true true = some ja ∧ verfolgungErlaubt ⟨2026, 5, 1⟩ muster true false = some nein ∧
+    verfolgungErlaubt ⟨2026, 5, 1⟩ muster false true = some nein ∧ festnahmeErlaubt ⟨2013, 5, 1⟩ muster = none := by decide
+
+example : beschlagnahme ⟨2026, 5, 1⟩ true true false false false = some .frischeTat ∧
+    beschlagnahme ⟨2026, 5, 1⟩ true false true true false = some .verdacht ∧
+    beschlagnahme ⟨2026, 5, 1⟩ true false true true true = some .keine ∧
+    beschlagnahme ⟨2026, 5, 1⟩ false true true true false = some .keine ∧
+    untersuchungErlaubt ⟨2026, 5, 1⟩ true true = some true ∧ untersuchungErlaubt ⟨2026, 5, 1⟩ false true = some false := by decide
+
+open AustrianLawLean.StGB.Amtsverlust in
+example : bestaetigung ⟨2026, 5, 1⟩ true AustrianLawLean.WrFischG.Aufsicht.musterBewerber = some ja ∧
+    bestaetigung ⟨2026, 5, 1⟩ false AustrianLawLean.WrFischG.Aufsicht.musterBewerber = some nein ∧
+    erlischt ⟨2026, 5, 1⟩ true { AustrianLawLean.StGB.Amtsverlust.muster 13 0 with beamter := .nein } = some ja ∧
+    erlischt ⟨2026, 5, 1⟩ true (AustrianLawLean.StGB.Amtsverlust.muster 12 0) = some nein ∧
+    erlischt ⟨2026, 5, 1⟩ false (AustrianLawLean.StGB.Amtsverlust.muster 13 0) = some nein := by decide
+
+example : widerrufBestaetigung ja ja = ja ∧ widerrufBestaetigung ja nein = nein ∧ widerrufPflicht offen = offen ∧
+    beteiligt ⟨2026, 5, 1⟩ true true .ausnahme49a = some true ∧ beteiligt ⟨2026, 5, 1⟩ true true .anderes = some false ∧
+    beteiligt ⟨2026, 5, 1⟩ false true .ausnahme47 = some false ∧ beteiligt ⟨2026, 5, 1⟩ true false .aussetzen53 = some false ∧
+    beteiligt ⟨2021, 4, 30⟩ true true .ausnahme47 = none ∧ neueEinwendungZulaessig nein nein = ja ∧
+    neueEinwendungZulaessig ja nein = nein ∧ neueEinwendungZulaessig offen nein = offen ∧
+    zugestelltAm ⟨2026, 5, 4⟩ = some ⟨2026, 5, 4⟩ := by decide
+
+-- Kundmachung Freitag, 1. Mai 2026: 14 Tage später ist Freitag, 15. Mai. Kundmachung Samstag, 2. Mai: der 16. Mai ist ein Samstag.
+example : teilnahmeRechtzeitig ⟨2026, 5, 1⟩ ⟨2026, 5, 15⟩ = some true ∧ teilnahmeRechtzeitig ⟨2026, 5, 1⟩ ⟨2026, 5, 16⟩ = some false ∧
+    teilnahmeRechtzeitig ⟨2026, 5, 2⟩ ⟨2026, 5, 18⟩ = some true ∧ teilnahmeRechtzeitig ⟨2026, 5, 2⟩ ⟨2026, 5, 19⟩ = some false := by
+  decide +kernel
+
+end AustrianLawLean.WrFischG.Befugnisse
