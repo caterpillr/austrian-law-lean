@@ -47,10 +47,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 § 1 Abs 4 (keine Förderung fossiler Heizkessel) und § 2 Z 9a und Z 16 stehen erst seit dem 1. Jänner 2025 im Gesetz; die
-Funktionen dazu geben vorher `none`. § 2 Z 6 lit e steht in der Fassung ab 21. März 2019 (`LWI40013181`), nicht in jener von
+Funktionen dazu geben vorher `none`. § 2 Z 6 lit e steht in der Fassung ab 21. März 2019 (RIS), nicht in jener von
 2014. § 2 Z 1, 3, 4, 6 lit a bis d, 11, 12 und 13 lauten in den gelesenen Fassungen (2015, 2024, 2025, 2026) gleich; für Tage vor
-2015 sagt das Modul nichts. Die Übergangsbestimmungen der ändernden Landesgesetzblätter sind hier nicht gelesen; wer eine
-früher zugesicherte Förderung beurteilt, muss sie prüfen.
+2015 sagt das Modul nichts.
+
+**Übergangsrecht:** LGBl. für Wien Nr. 42/2024 Art. II Abs 2 lautet: ‚Für alle zum Zeitpunkt des Inkrafttretens bereits
+zugesicherten Förderungen gelten die bisherigen gesetzlichen Bestimmungen.‘ (Inkrafttreten 1. Jänner 2025; Wortlaut übernommen
+aus der Prüfung zu `WWFSG/Darlehenskuendigung`, hier nicht selbst nachgelesen.) Der Tag `zusicherung` ist deshalb der Tag der
+Förderungszusicherung, ohne Zusicherung der Tag der Beurteilung. LGBl. für Wien Nr. 69/2018 Art. VII lässt ebenso für vor dem 21. März 2019 zugesicherte Förderungen
+das alte Recht gelten. Ob alle hier genannten Änderungen aus diesen Novellen stammen, ist nicht geprüft; die Übergangs-
+bestimmungen der übrigen Novellen sind nicht gelesen.
 
 ## Rechtsprechung
 
@@ -110,7 +116,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-- Seit diesem Tag gelten § 1 Abs 4 und § 2 Z 9a, Z 16. -/
 def inkraft2025 : Datum := ⟨2025, 1, 1⟩
 
-/-- Seit diesem Tag steht § 2 Z 6 lit e im Gesetz (RIS-Fassung `LWI40013181`). -/
+/-- Seit diesem Tag steht § 2 Z 6 lit e im Gesetz (RIS-Fassung ab diesem Tag). -/
 def inkraft2019 : Datum := ⟨2019, 3, 21⟩
 
 /-! ## Geschäftsräume (§ 1 Abs 2 lit a) -/
@@ -134,8 +140,8 @@ example : geschaeftsflaecheZulaessig 25000 100000 = true ∧ geschaeftsflaecheZu
 
 /-- § 1 Abs 4: Kann die Installation eines eigenständigen fossilen Heizkessels nach dem I. Hauptstück gefördert werden? Ab dem
     1. Jänner 2025 nein; vorher sagt das Modul nichts (`none`). -/
-def fossilKesselFoerderbar (tag : Datum) : Option Bool :=
-  if Datum.le inkraft2025 tag then some false else none
+def fossilKesselFoerderbar (zusicherung : Datum) : Option Bool :=
+  if Datum.le inkraft2025 zusicherung then some false else none
 
 example : fossilKesselFoerderbar ⟨2025, 1, 1⟩ = some false ∧ fossilKesselFoerderbar ⟨2024, 12, 31⟩ = none := by decide
 
@@ -257,8 +263,8 @@ example : widmungsanteilGefoerdert ⟨2059, 12, 31⟩ ⟨2020, 1, 1⟩ = some tr
 
 /-- § 2 Z 9a: Wohnfläche der Bewohner plus Zuschlag für die anderen Räume, höchstens 75 vH (Pflegeheim, Z 5 lit b) bzw. 50 vH
     (*Lesart:* der Wohnfläche; anders gelesen begrenzt er nur den Anteil des Zuschlags an einer anderen Größe). Flächen in Hundertstel Quadratmeter, abgerundet. `none` vor 2025. -/
-def heimNutzflaeche (tag : Datum) (pflegeheim : Bool) (wohnflaeche andereRaeume : Nat) : Option Nat :=
-  if Datum.lt tag inkraft2025 then none
+def heimNutzflaeche (zusicherung : Datum) (pflegeheim : Bool) (wohnflaeche andereRaeume : Nat) : Option Nat :=
+  if Datum.lt zusicherung inkraft2025 then none
   else some (wohnflaeche + min andereRaeume (wohnflaeche * (if pflegeheim then 75 else 50) / 100))
 
 example : heimNutzflaeche ⟨2026, 1, 1⟩ true 100000 90000 = some 175000 ∧
@@ -368,9 +374,9 @@ example : haushaltsgroesse beispielHaushalt = 3 ∧ haushaltsgroesseSpanne beisp
 /-- § 2 Z 16: Baugruppe (Zusammenschluss von Gleichgesinnten, vom Aufrufer vorausgesetzt): mindestens zehn natürliche Personen oder fünf zukünftige Haushalte, höchstens 60 zukünftige Haushalte,
     als juristische Person mit Sitz im Inland konstituiert (*Lesart:* nach § 9 Abs 4 steht der Sitz in einem EWR-Staat gleich), mit gesellschaftlichem Mehrwert wegen sozialer Nachhaltigkeit.
     `none` vor 2025. -/
-def istBaugruppe (tag : Datum) (natuerliche haushalte : Nat) (sitzInlandOderEwr : Bool) (mehrwert : Wertung) :
+def istBaugruppe (zusicherung : Datum) (natuerliche haushalte : Nat) (sitzInlandOderEwr : Bool) (mehrwert : Wertung) :
     Option Wertung :=
-  if Datum.lt tag inkraft2025 then none
+  if Datum.lt zusicherung inkraft2025 then none
   else some (Wertung.und
     (Wertung.ofBool ((decide (10 ≤ natuerliche) || decide (5 ≤ haushalte)) && decide (haushalte ≤ 60) && sitzInlandOderEwr))
     mehrwert)

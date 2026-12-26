@@ -44,11 +44,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 § 5 Z 1 in der Fassung mit den ‚Gebieten für geförderten Wohnbau‘ gilt ab 1. Jänner 2026. Die frühere Fassung
-(`LWI40013182`, ab 21. März 2019) nennt dieselben Beträge ohne die Einschränkung auf diese Gebiete; davor steht kein Betrag im
+(ab 21. März 2019) nennt dieselben Beträge ohne die Einschränkung auf diese Gebiete; davor steht kein Betrag im
 Gesetz (`none`). § 29 Abs 4 Satz 2 (Baugruppe) gilt ab 1. Jänner 2025 (`LWI40017129`). § 7 Abs 2, § 9 Abs 5, § 26 Abs 3 Satz 2,
 § 29 Abs 4 Satz 1, § 31 und § 77 lauten in den gelesenen Fassungen seit 2015 gleich; die Funktionen dazu sagen nichts über
-frühere Tage (`none`). § 6 Abs 4 und 5 lauten in den Fassungen 2015 und 2019 gleich. Die Übergangsbestimmungen der ändernden
-Landesgesetzblätter sind nicht gelesen; die Antworten gelten ohne sie.
+frühere Tage (`none`). § 6 Abs 4 und 5 lauten in den Fassungen 2015 und 2019 gleich. 
+
+**Übergangsrecht:** LGBl. für Wien Nr. 42/2024 Art. II Abs 2 lautet: ‚Für alle zum Zeitpunkt des Inkrafttretens bereits
+zugesicherten Förderungen gelten die bisherigen gesetzlichen Bestimmungen.‘ (Inkrafttreten 1. Jänner 2025; Wortlaut übernommen
+aus der Prüfung zu `WWFSG/Darlehenskuendigung`, hier nicht selbst nachgelesen.) Der Tag `zusicherung` ist deshalb der Tag der
+Förderungszusicherung, ohne Zusicherung der Tag der Beurteilung. Entsprechend LGBl. für Wien Nr. 69/2018 Art. VII für vor dem 21. März 2019 zugesicherte
+Förderungen (§ 5). Die Übergangsbestimmungen der Novelle zum 1. Jänner 2026 sind nicht gelesen.
 
 ## Rechtsprechung
 
@@ -105,10 +110,10 @@ def bauzinsJeQm : Nat := 68
     `beitragsgefoerdert` eine Errichtung mit nichtrückzahlbarem Beitrag (§ 15: § 5 gilt nicht). Satz 3 erlaubt Zinsen ab dem
     Grunderwerb: `zinsenJeQm` in Cent, `none` unbekannt; dann ist ein Preis über 188 € offen. `none`: die Grenze gilt nicht.
     Preis in Cent, BGF in Hundertstel Quadratmeter. -/
-def grundkostenAngemessen (tag : Datum) (erwerbOderVorauszahlung gebietGefoerdert mehrgeschossig ausgenommen
+def grundkostenAngemessen (zusicherung : Datum) (erwerbOderVorauszahlung gebietGefoerdert mehrgeschossig ausgenommen
     beitragsgefoerdert : Bool) (preis bgf : Nat) (zinsenJeQm : Option Nat) : Option Wertung :=
-  if Datum.lt tag inkraft2019 || !erwerbOderVorauszahlung || !mehrgeschossig || ausgenommen || beitragsgefoerdert
-      || (Datum.le inkraft2026 tag && !gebietGefoerdert) then none
+  if Datum.lt zusicherung inkraft2019 || !erwerbOderVorauszahlung || !mehrgeschossig || ausgenommen || beitragsgefoerdert
+      || (Datum.le inkraft2026 zusicherung && !gebietGefoerdert) then none
   else some (
     if preis * 100 ≤ grundkostenJeQm * bgf then .ja
     else match zinsenJeQm with
@@ -118,12 +123,12 @@ def grundkostenAngemessen (tag : Datum) (erwerbOderVorauszahlung gebietGefoerder
 /-- § 5 Z 1 Satz 2, § 15 Abs 2 Z 1: Hält der laufende Bauzins (Cent je Monat) die Grenze von 0,68 € je m² BGF? Darüber ist es
     offen, soweit Zinsen nach Satz 3 erlaubt sein können oder (ab 2026) die Fläche nicht in einem Gebiet für geförderten Wohnbau
     liegt: Ob die Einschränkung des Satzes 1 auch den Bauzins trifft, ist eine Lesartfrage. -/
-def bauzinsAngemessen (tag : Datum) (gebietGefoerdert mehrgeschossig ausgenommen beitragsgefoerdert zinsenAusgeschlossen : Bool)
+def bauzinsAngemessen (zusicherung : Datum) (gebietGefoerdert mehrgeschossig ausgenommen beitragsgefoerdert zinsenAusgeschlossen : Bool)
     (monatszins bgf : Nat) : Option Wertung :=
-  if Datum.lt tag inkraft2019 || !mehrgeschossig || ausgenommen || beitragsgefoerdert then none
+  if Datum.lt zusicherung inkraft2019 || !mehrgeschossig || ausgenommen || beitragsgefoerdert then none
   else some (
     if monatszins * 100 ≤ bauzinsJeQm * bgf then .ja
-    else if zinsenAusgeschlossen && !(Datum.le inkraft2026 tag && !gebietGefoerdert) then .nein
+    else if zinsenAusgeschlossen && !(Datum.le inkraft2026 zusicherung && !gebietGefoerdert) then .nein
     else .offen)
 
 example : grundkostenAngemessen ⟨2026, 6, 1⟩ true true true false false 18800000 100000 (some 0) = some .ja ∧
@@ -268,9 +273,9 @@ example : baubewilligungFrisch ⟨2023, 3, 1⟩ ⟨2026, 3, 2⟩ = some .offen �
 
 /-- § 29 Abs 4: Höchste geförderte Nutzfläche, für die das Vorschlagsrecht der Stadt Wien einzuräumen ist (50 vH, abgerundet);
     keine bei Mietwohnungen für oder durch eine Baugruppe (ab 2025). Flächen in Hundertstel Quadratmeter. `none` vor 2015. -/
-def vorschlagsrechtHoechstflaeche (tag : Datum) (gefoerderteFlaeche : Nat) (baugruppenMiete : Bool) : Option Nat :=
-  if Datum.lt tag inkraft2015 then none
-  else some (if baugruppenMiete && Datum.le inkraft2025 tag then 0 else gefoerderteFlaeche / 2)
+def vorschlagsrechtHoechstflaeche (zusicherung : Datum) (gefoerderteFlaeche : Nat) (baugruppenMiete : Bool) : Option Nat :=
+  if Datum.lt zusicherung inkraft2015 then none
+  else some (if baugruppenMiete && Datum.le inkraft2025 zusicherung then 0 else gefoerderteFlaeche / 2)
 
 theorem vorschlagsrecht_haelfte (tag : Datum) (f : Nat) (b : Bool) (n : Nat)
     (h : vorschlagsrechtHoechstflaeche tag f b = some n) : 2 * n ≤ f := by
