@@ -62,7 +62,8 @@ Erhalter einer Kinderbetreuungseinrichtung, die am 31. August 2023 nach § 13 Ab
 ## Geltungsbeginn
 
 §§ 12, 42 ab 1. September 2022, § 13 ab 16. November 2024 (davor ein Text mit anderer Fundstelle der Verlässlichkeit, der Rest
-gleich), § 14 Abs 4 ab 1. Dezember 2025, §§ 17 und 43 Abs 4 ab 1. September 2023. Vorher gibt das Modell `none`.
+gleich), § 14 Abs 4 ab 1. Dezember 2025, §§ 17 und 43 Abs 4 ab 1. September 2023. Die Funktionen mit `Option` geben vorher `none`; die übrigen (Fläche, Prüfung nach § 13 Abs 4, Aufsichtsmaßnahmen, Rückwärtsfristen,
+Verlässlichkeit) prüfen keinen Tag und gelten nur für die genannten Zeiträume.
 
 ## Rechtsprechung
 
@@ -78,6 +79,10 @@ Errichtungsanzeige fällt weg, wenn die Anzeige zurückgezogen wird; der Versagu
 Abgefragt am 26. Dezember 2026 (RIS, Suchworte ‚Kinderbildungs- und Kinderbetreuungsgesetz‘, Entscheidungstexte von LVwG,
 VwGH und VfGH); zu §§ 12, 14, 17 und 43 wurde keine weitere einschlägige Entscheidung ausgewertet.
 
+LVwG Tirol, 1. Februar 2023, LVwG-2022/32/2983-4 (ECLI:AT:LVWGTI:2023:LVwG.2022.32.2983.4): Auch bei der Nutzungsänderung nach
+§ 12 Abs 6 fällt die Zuständigkeit zur Entscheidung weg, wenn die Anzeige zurückgezogen wird; der Bescheid war ersatzlos zu
+beheben.
+
 ## Befunde
 
 * Die Untersagung nach § 42 Abs 2 setzt einen behebbaren Mangel voraus; bei unbehebbaren bleibt nur der Entzug
@@ -92,6 +97,9 @@ Entscheidungsfristen der Landesregierung: Die Fiktion tritt nach dem rechnerisch
 § 33 Abs 2 AVG verschobenen Tag. ‚Mindestens fünf Jahre‘: am Jahrestag `offen`, danach erloschen.
 
 ## Nicht modelliert
+
+* § 21a Abs 3 und 4: Waldkindergartengruppen haben abweichende Räume und Kinderzahlen; `flaecheReicht` und
+  `hoechstzahlNachFlaeche` gelten nur für gewöhnliche Gruppenräume.
 
 * § 12 Abs 1, 3 bis 5, 9 (Gestaltung, Planunterlagen, Mitverwendung), Abs 2 lit b bis f (Ausstattung).
 * § 13 Abs 1 lit c (Körperschaften), Abs 2 (Voraussetzungen des Betriebs), Abs 3 Satz 2 (Inhalt der Anzeige), Abs 7 (Nachweise;
@@ -182,9 +190,11 @@ def nutzungsaenderungStand (vollstaendig : Datum) (untersagung : Option Datum) (
   else if zustimmung && untersagung.isNone then some .genehmigt
   else some (fiktion (vollstaendig.plusTage 28) untersagung heute)
 
-/-- § 13 Abs 4 und 5: zwei Monate nach Einlangen der vollständigen Anzeige. `none`: vor dem 16. November 2024. -/
-def errichtungStand (vollstaendig : Datum) (untersagung : Option Datum) (heute : Datum) : Option Stand :=
+/-- § 13 Abs 4 und 5: zwei Monate nach Einlangen der vollständigen Anzeige. `genehmigt`: Die Landesregierung hat bescheidmäßig
+genehmigt, auch unter Bedingungen oder Auflagen. `none`: vor dem 16. November 2024. -/
+def errichtungStand (vollstaendig : Datum) (untersagung : Option Datum) (genehmigt : Bool) (heute : Datum) : Option Stand :=
   if Datum.lt vollstaendig beginn2024 then none
+  else if genehmigt && untersagung.isNone then some .genehmigt
   else some (fiktion (vollstaendig.plusMonate 2) untersagung heute)
 
 /-- § 13 Abs 4: Ergebnis der Prüfung, wenn eine Voraussetzung fehlt. -/
@@ -349,9 +359,10 @@ theorem nutzungsaenderung_fiktion :
 
 /-- **Zwei Monate:** vollständig am 31. Dezember 2025, Ende rechnerisch Samstag, der 28. Februar 2026: bis Montag offen. -/
 theorem errichtung_fiktion :
-    errichtungStand ⟨2025, 12, 31⟩ none ⟨2026, 2, 28⟩ = some .schwebend ∧ errichtungStand ⟨2025, 12, 31⟩ none ⟨2026, 3, 2⟩ = some .offen ∧
-      errichtungStand ⟨2025, 12, 31⟩ none ⟨2026, 3, 3⟩ = some .genehmigt ∧
-      errichtungStand ⟨2024, 11, 15⟩ none ⟨2025, 6, 1⟩ = none := by
+    errichtungStand ⟨2025, 12, 31⟩ none false ⟨2026, 2, 28⟩ = some .schwebend ∧ errichtungStand ⟨2025, 12, 31⟩ none false ⟨2026, 3, 2⟩ = some .offen ∧
+      errichtungStand ⟨2025, 12, 31⟩ none false ⟨2026, 3, 3⟩ = some .genehmigt ∧
+      errichtungStand ⟨2024, 11, 15⟩ none false ⟨2025, 6, 1⟩ = none ∧
+      errichtungStand ⟨2025, 12, 31⟩ none true ⟨2026, 1, 15⟩ = some .genehmigt := by
   decide
 
 /-- Untersagung, Auflagen und die nicht heilbare Berechtigung. -/

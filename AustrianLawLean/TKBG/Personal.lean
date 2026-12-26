@@ -104,7 +104,9 @@ VwGH und VfGH): keine Entscheidung zu §§ 29 bis 33 gefunden.
 
 ## Spannungen
 
-**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt): § 33 Abs 1 lit c in der Fassung ab 1. September 2026
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt): § 29 Abs 9 begrenzt die Alleinvertretung durch die
+Assistenzkraft auf fünf Tage, Abs 11 Satz 3 lässt sie als Vertretung ohne Tagesgrenze zu, wenn keine Fachkraft zur Verfügung
+steht. § 32 Abs 1 lit b: Ob der Nachsatz zur zweiten Fachkraft auch für Z 1 gilt, sagt die Gliederung nicht sicher. Weiter: § 33 Abs 1 lit c in der Fassung ab 1. September 2026
 verlangt den Lehrgang von jeder Leitung, § 49 Abs 15 befreit langjährige Leitungen nur von ‚§ 33 Abs. 2‘ in der Fassung LGBl.
 Nr. 88/2016. Das Modell gibt für sie `offen`.
 
@@ -122,7 +124,9 @@ Lebensjahr vollendet‘ rechnet das Modell ab dem 17. Geburtstag; die Verschiebu
   (Abweichung mit Genehmigung: Ermessen), Abs 11 Satz 2 bis 4 (Vertretung), Abs 12 (Vorstrafen: siehe `TKBG.Errichtung`).
 * § 31 (Anstellungserfordernisse, ein Katalog von Abschlüssen): Ob eine Person sie erfüllt, ist Eingabe.
 * §§ 30 (Leitung; Aufgaben und Zeit), 34, 34a, 35, 36 (Aufsicht, Meldung, Verschwiegenheit).
-* § 32 Abs 1 lit b Z 1 (‚hinreichende Erfahrung‘): Wertung. § 32a Abs 3 und § 33 Abs 4 (Fristverlängerung: Ermessen).
+* § 32 Abs 1 lit b Z 1 (‚hinreichende Erfahrung‘): Wertung.
+* § 21a (Waldkindergartengruppen): Kindergartenregeln mit eigener Kinderzahl und dritter Betreuungsperson ab dem 17. Kind;
+  `mindesteinsatz` gibt für sie nicht die dritte Person an. § 32a Abs 3 und § 33 Abs 4 (Fristverlängerung: Ermessen).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -202,11 +206,14 @@ inductive Abwesenheit where
 /-- § 29 Abs 9 und 10: Darf eine Person allein betreuen, solange die andere fehlt? `tage`: aufeinanderfolgende Öffnungstage.
 `assistenzSpringtEin`: die Assistenzkraft vertritt die gruppenführende Fachkraft (Abs 9; verlangt die Anordnung des Erhalters,
 nicht für Assistenzkräfte nach Abs 1a) statt umgekehrt (Abs 10). Vor der Novelle 2024 ist Ausbildung in Abs 9 und 10 nicht
-genannt und geht dort nur als sonstiger Grund (`none`: ob sie einer ist, ist nicht entschieden). -/
-def alleinvertretungZulaessig (stichtag : Datum) (assistenzSpringtEin anordnung abs1a : Bool) (g : Abwesenheit) (tage : Nat) :
-    Option Bool :=
+genannt und geht dort nur als sonstiger Grund (`none`: ob sie einer ist, ist nicht entschieden). `keineFachkraftVerfuegbar`: Nach Abs 11 Satz 3 darf eine Assistenzkraft als Vertretung herangezogen
+werden, wenn keine Fachkraft mit den Anstellungserfordernissen zur Verfügung steht; der Satz nennt keine Tagesgrenze. Wie er
+sich zu den fünf Tagen des Abs 9 verhält, ist nicht entschieden (`none`). -/
+def alleinvertretungZulaessig (stichtag : Datum) (assistenzSpringtEin anordnung abs1a keineFachkraftVerfuegbar : Bool)
+    (g : Abwesenheit) (tage : Nat) : Option Bool :=
   if Datum.lt stichtag personalBeginn then none
   else if Datum.lt stichtag novelle2024 && g == .ausbildung then none
+  else if assistenzSpringtEin && keineFachkraftVerfuegbar && decide (5 < tage) then none
   else some <| decide (tage ≤ 5) && (!assistenzSpringtEin || (anordnung && !abs1a))
 
 /-- § 29 Abs 11: Abwesenheiten von mehr als 20 aufeinanderfolgenden Öffnungstagen sind zu melden. -/
@@ -278,7 +285,10 @@ def ersatzZulaessig (stichtag : Datum) (bewerberFehlen kuendbar : Bool) (f : Fun
   else if !(bewerberFehlen && kuendbar) then some .nein
   else some <| match f with
     | .krippeOderKindergarten => Wertung.ofBool (decide (12 ≤ e.erfahrungMonate))
-    | .hort => Wertung.und (Wertung.oder e.hinreichendeErfahrung (Wertung.ofBool e.schule)) (Wertung.ofBool e.andereFachkraftLitC)
+    | .hort =>
+      -- ‚dies gilt jedoch nur‘ steht am Ende der Z 2; ob es auch für Z 1 gilt, ist offen.
+      Wertung.oder (Wertung.und e.hinreichendeErfahrung (if e.andereFachkraftLitC then .ja else .offen))
+        (Wertung.und (Wertung.ofBool e.schule) (Wertung.ofBool e.andereFachkraftLitC))
     | .integrationKrippeOderKindergarten => Wertung.ofBool e.erfordernisAB
     | .integrationHort => Wertung.ofBool (e.erfordernisC || e.erfordernisAB)
 
@@ -287,11 +297,14 @@ def ersatzZulaessig (stichtag : Datum) (bewerberFehlen kuendbar : Bool) (f : Fun
 /-- Muss die Betreuungsperson den Qualifizierungslehrgang absolvieren? `aufnahme`: Beginn der Tätigkeit.
 `erfuelltIrgendeines`: ein Anstellungserfordernis des § 31 Abs 1; `erfuelltFuerForm`: das der Organisationsform des
 Einsatzes. `seit2016`: am 31. August 2016 tätig und das Dienstverhältnis seither aufrecht (§ 49 Abs 14).
-`none`: Aufnahme vor dem 1. September 2022 ohne den Fall des § 49 Abs 14. -/
+`none`: Aufnahme vor dem 1. September 2022 ohne den Fall des § 49 Abs 14; oder Aufnahme vor dem 16. November 2024 mit dem
+Erfordernis nur einer anderen Organisationsform (damals Pflicht, nach dem heutigen Wortlaut keine; eine Übergangsregel steht
+nicht im Gesetz). -/
 def lehrgangPflicht (aufnahme : Datum) (erfuelltIrgendeines erfuelltFuerForm seit2016 : Bool) : Option Bool :=
   if seit2016 then some false
   else if Datum.lt aufnahme fachkraftBeginn then none
-  else if Datum.lt aufnahme novelle2024 then some (!erfuelltFuerForm)
+  else if Datum.lt aufnahme novelle2024 then
+    (if erfuelltIrgendeines && !erfuelltFuerForm then none else some (!erfuelltFuerForm))
   else some (!erfuelltIrgendeines)
 
 /-- § 32a Abs 1 und 2: Ist der Lehrgang rechtzeitig (drei Jahre nach Aufnahme) und hat er mindestens 300 Unterrichtsstunden? -/
@@ -319,9 +332,11 @@ inductive LeitungErgebnis where
   | darf
   /-- Darf leiten, muss den Lehrgang binnen fünf Jahren nach Aufnahme nachholen (Abs 2). -/
   | mitNachholfrist (bis : Datum)
+  /-- Die fünf Jahre des Abs 2 sind ohne Lehrgang verstrichen. Ob die Frist nach Abs 4 verlängert wurde, ist nicht geprüft. -/
+  | nachholfristAbgelaufen (bis : Datum)
   /-- Darf nicht leiten. -/
   | darfNicht
-  /-- Das Gesetz lässt es offen (§ 49 Abs 15 gegen den neuen § 33 Abs 1 lit c). -/
+  /-- Offen: § 49 Abs 15 gegen den neuen § 33 Abs 1 lit c, oder die Nachholfrist endet an einem freien Tag. -/
   | offen
   deriving DecidableEq, Repr
 
@@ -334,7 +349,10 @@ def leitung (stichtag aufnahme : Datum) (l : Leitung) : Option LeitungErgebnis :
   else if l.lehrgang then some .darf
   else if l.zwanzigJahre2016 then
     (if Datum.lt stichtag ⟨2026, 9, 1⟩ then some .darf else some .offen)
-  else some (.mitNachholfrist (aufnahme.plusJahre 5))
+  else match fristAm (aufnahme.plusJahre 5) stichtag with
+    | .ja => some (.mitNachholfrist (aufnahme.plusJahre 5))
+    | .nein => some (.nachholfristAbgelaufen (aufnahme.plusJahre 5))
+    | .offen => some .offen
 
 /-! ## Sätze -/
 
@@ -373,14 +391,15 @@ theorem randzeit_faelle :
 /-- **Fünf Tage allein, sechs nicht** (§ 29 Abs 9 und 10); eine Assistenzkraft nach Abs 1a und ohne Anordnung nicht.
 Ausbildung ist erst seit der Novelle 2024 genannt. -/
 theorem alleinvertretung_faelle :
-    alleinvertretungZulaessig novelle2024 true true false .krankheit 5 = some true ∧
-      alleinvertretungZulaessig novelle2024 true true false .krankheit 6 = some false ∧
-      alleinvertretungZulaessig novelle2024 true false false .krankheit 1 = some false ∧
-      alleinvertretungZulaessig novelle2024 true true true .krankheit 1 = some false ∧
-      alleinvertretungZulaessig novelle2024 false false false .fortbildung 5 = some true ∧
-      alleinvertretungZulaessig novelle2024 true true false .ausbildung 2 = some true ∧
-      alleinvertretungZulaessig ⟨2024, 11, 15⟩ true true false .ausbildung 2 = none ∧
-      alleinvertretungZulaessig ⟨2024, 7, 9⟩ true true false .krankheit 2 = none := by
+    alleinvertretungZulaessig novelle2024 true true false false .krankheit 5 = some true ∧
+      alleinvertretungZulaessig novelle2024 true true false false .krankheit 6 = some false ∧
+      alleinvertretungZulaessig novelle2024 true true false true .krankheit 6 = none ∧
+      alleinvertretungZulaessig novelle2024 true false false false .krankheit 1 = some false ∧
+      alleinvertretungZulaessig novelle2024 true true true false .krankheit 1 = some false ∧
+      alleinvertretungZulaessig novelle2024 false false false false .fortbildung 5 = some true ∧
+      alleinvertretungZulaessig novelle2024 true true false false .ausbildung 2 = some true ∧
+      alleinvertretungZulaessig ⟨2024, 11, 15⟩ true true false false .ausbildung 2 = none ∧
+      alleinvertretungZulaessig ⟨2024, 7, 9⟩ true true false false .krankheit 2 = none := by
   decide
 
 /-- Meldung der Abwesenheit erst ab dem 21. Öffnungstag. -/
@@ -429,16 +448,18 @@ theorem ersatz_faelle :
       ersatzZulaessig fachkraftBeginn true true .krippeOderKindergarten ⟨11, .ja, true, true, true, true⟩ = some .nein ∧
       ersatzZulaessig fachkraftBeginn true true .hort ⟨0, .offen, false, true, false, false⟩ = some .offen ∧
       ersatzZulaessig fachkraftBeginn true true .hort ⟨0, .offen, true, true, false, false⟩ = some .ja ∧
-      ersatzZulaessig fachkraftBeginn true true .hort ⟨0, .ja, true, false, false, false⟩ = some .nein ∧
+      ersatzZulaessig fachkraftBeginn true true .hort ⟨0, .ja, true, false, false, false⟩ = some .offen ∧
+      ersatzZulaessig fachkraftBeginn true true .hort ⟨0, .nein, true, false, false, false⟩ = some .nein ∧
       ersatzZulaessig fachkraftBeginn true true .integrationKrippeOderKindergarten ⟨0, .nein, false, false, false, true⟩ = some .nein ∧
       ersatzZulaessig fachkraftBeginn true true .integrationHort ⟨0, .nein, false, false, false, true⟩ = some .ja ∧
       ersatzZulaessig ⟨2022, 8, 31⟩ true true .integrationHort ⟨0, .nein, false, false, false, true⟩ = none := by
   decide
 
-/-- **§ 32a, Wechsel 2024:** Wer ein Anstellungserfordernis einer anderen Form erfüllt, musste vor dem 16. November 2024 den
-Lehrgang machen, seither nicht mehr. -/
+/-- **§ 32a, Wechsel 2024:** Wer ein Anstellungserfordernis nur einer anderen Form erfüllt, ist bei Aufnahme ab dem 16.
+November 2024 frei; bei früherer Aufnahme ist es offen. -/
 theorem lehrgang_wechsel :
-    lehrgangPflicht ⟨2024, 11, 15⟩ true false false = some true ∧ lehrgangPflicht ⟨2024, 11, 16⟩ true false false = some false ∧
+    lehrgangPflicht ⟨2024, 11, 15⟩ true false false = none ∧
+      lehrgangPflicht ⟨2024, 11, 15⟩ false false false = some true ∧ lehrgangPflicht ⟨2024, 11, 15⟩ true true false = some false ∧ lehrgangPflicht ⟨2024, 11, 16⟩ true false false = some false ∧
       lehrgangPflicht ⟨2024, 11, 16⟩ false false false = some true ∧ lehrgangPflicht ⟨2024, 11, 16⟩ false false true = some false ∧
       lehrgangPflicht ⟨2022, 8, 31⟩ false false false = none ∧ lehrgangPflicht ⟨2015, 1, 1⟩ false false true = some false := by
   decide
@@ -456,6 +477,14 @@ theorem leitung_nachholen :
       leitung ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨true, 35, false, true, false⟩ = some .darfNicht ∧
       leitung ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨true, 0, true, true, false⟩ = some .darf ∧
       leitung ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨false, 100, true, true, true⟩ = some .darfNicht := by
+  decide
+
+/-- **Die Frist läuft ab:** Fünf Jahre nach der Aufnahme am 1. September 2019 enden rechnerisch am Sonntag, dem 1. September
+2024: am Montag ist es offen, danach ist die Nachholfrist abgelaufen. -/
+theorem leitung_frist_abgelaufen :
+    leitung ⟨2024, 9, 1⟩ ⟨2019, 9, 1⟩ ⟨true, 100, false, false, false⟩ = some (.mitNachholfrist ⟨2024, 9, 1⟩) ∧
+      leitung ⟨2024, 9, 2⟩ ⟨2019, 9, 1⟩ ⟨true, 100, false, false, false⟩ = some .offen ∧
+      leitung ⟨2026, 9, 1⟩ ⟨2019, 9, 1⟩ ⟨true, 100, false, false, false⟩ = some (.nachholfristAbgelaufen ⟨2024, 9, 1⟩) := by
   decide
 
 /-- **§ 49 Abs 15 und der neue Abs 1 lit c:** Bis 31. August 2026 darf die langjährige Leitung ohne Lehrgang leiten; danach ist

@@ -64,7 +64,8 @@ LVwG, VwGH und VfGH): keine Entscheidung zu §§ 38 bis 38b gefunden.
 
 ## Annahmen
 
-‚Anteil zum Referenzbetrag‘ ist hier der Anteil an einem Monatsentgelt, in Zehntausendsteln (1 % = 100). Das Gesetz sagt
+‚Anteil zum Referenzbetrag‘ ist hier der Anteil an einem Monatsentgelt, in v.H.; nur `beitragAusserhalb` rechnet wegen der
+0,09 v.H. in Zehntausendsteln (1 % = 100). Das Gesetz sagt
 nicht, für welchen Zeitraum dieser Anteil zusteht; das Modell vervielfacht ihn nicht. Wochenöffnungszeiten sind ganze
 Stunden von 15 bis 60; außerhalb der Tabelle gibt das Modell `none` (keine Regel im Text). Die Gruppen sind je Art nach
 der Zählung des Erhalters nummeriert. Die Förderungen zählen innerhalb des Kindergartenjahres (Abs 1 bis 4) und außerhalb
