@@ -76,6 +76,12 @@ namespace AustrianLawLean.OoeLVBG.Abfertigung
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Fristende
 
+/-- Die modellierte Fassung des § 56 gilt für ein Ende ab 1. 1. 2015. -/
+def stichtag56 : Datum := ⟨2015, 1, 1⟩
+
+/-- Die modellierte Fassung des § 51 Abs 6 und 7 gilt für einen Zugang ab 1. 8. 2021. -/
+def stichtag51 : Datum := ⟨2021, 8, 1⟩
+
 /-- § 56 Abs 2: wie das Dienstverhältnis endet. -/
 inductive EndeArt where
   /-- Befristet und durch Zeitablauf beendet (Abs 2 Z 1). -/
@@ -135,14 +141,18 @@ def Ausnahme.greift : Ausnahme → Bool
   | .teilzeit => true
   | .bildungskarenz f b => f && !b
 
-/-- § 56 Abs 3 Z 1: Kündigung innerhalb von sechs Monaten nach der Eheschließung; das Ende der Frist verschiebt sich (Art 5 EuFrÜb). -/
+/-- § 56 Abs 3 Z 1: Kündigung innerhalb von sechs Monaten nach der Eheschließung; das Ende der Frist verschiebt sich (Art 5 EuFrÜb). Für eine Kündigung
+    vor dem 1. 1. 2015 (nicht verglichene Fassung) `offen`. -/
 def ehefrist (hochzeit kuendigung : Datum) (k : Fristkalender) : Wertung :=
-  if Datum.lt kuendigung hochzeit = true then .nein
+  if Datum.lt kuendigung stichtag56 = true then .offen
+  else if Datum.lt kuendigung hochzeit = true then .nein
   else (Regel.zivilrecht.ende k (hochzeit.plusMonate 6).toTag).rechtzeitig kuendigung.toTag
 
 /-- § 56 Abs 3 Z 3 und 4: spätestens zwei Monate vor Ablauf der Karenz (zurückberechnet, zwischen zwei Lesarten offen).
-    `ablauf` ist der erste Tag nach dem letzten Karenztag, die Frist endet dann zwei Monate davor. -/
+    `ablauf` ist der erste Tag nach dem letzten Karenztag, die Frist endet dann zwei Monate davor. Kündigung vor dem 1. 1. 2015: `offen`. -/
 def karenzfrist (ablauf kuendigung : Datum) (monate : Nat) (k : Fristkalender) : Wertung :=
+  if Datum.lt kuendigung stichtag56 = true then .offen
+  else
   let spaeter := (Datum.mk (ablauf.jahr - 1) ablauf.monat ablauf.tag).plusMonate (12 - monate)
   (Fristfunktion.rueckwaerts.ende k spaeter.toTag).rechtzeitig kuendigung.toTag
 
@@ -231,7 +241,7 @@ structure Fall where
 /-- § 56 Abs 1 bis 5, 9 und 13: die Abfertigung. Der halbe Betrag des Sterbekostenbeitrags wird auf ganze Cent abgerundet (Lesart). `none`: § 56 gilt nicht (Beginn ab 1. September 2003, dann § 55a, oder Ende vor dem
     1. 1. 2015, ältere Fassung), Vertragslehrperson (§ 72), oder ein Fall des Abs 5 oder der wichtige Grund der Selbstkündigung ist offen. @key 10000420/p56/abs1a @key 10000420/p56/abs13/satz1-2 -/
 def anspruch (f : Fall) : Option Zahlung :=
-  if f.vertragslehrer = true ∨ ¬ Datum.lt f.beginn ⟨2003, 9, 1⟩ = true ∨ Datum.lt f.ende ⟨2015, 1, 1⟩ = true then none
+  if f.vertragslehrer = true ∨ ¬ Datum.lt f.beginn ⟨2003, 9, 1⟩ = true ∨ Datum.lt f.ende stichtag56 = true then none
   else if f.art = .tod then
     some (.sterbekosten (if f.dauerMonate < 36 then f.bezugCent else monatsbezuege f.dauerMonate * f.bezugCent / 2))
   else
@@ -304,7 +314,7 @@ def zurechenbar : Vorzeit → Bool
     der Fälligkeit; Abs 7 (Entlassung): ein Monat nach dem Ende des Dienstverhältnisses. `none`: Zugang vor dem 1. 8. 2021.
     @key 10000420/p51/abs6/satz1-2 @key 10000420/p51/abs7 -/
 def ausschlussfristEnde (entlassungUnwirksam : Bool) (zugang faellig endeDienst : Datum) (k : Fristkalender) : Option Ende :=
-  if Datum.lt zugang ⟨2021, 8, 1⟩ = true then none
+  if Datum.lt zugang stichtag51 = true then none
   else if entlassungUnwirksam then some (Regel.zivilrecht.ende k (endeDienst.plusMonate 1).toTag)
   else some (Regel.zivilrecht.ende k ((if Datum.lt zugang faellig = true then faellig else zugang).plusMonate 6).toTag)
 
@@ -381,7 +391,7 @@ theorem eigenkuendigung_wichtiger_grund :
 
 /-- § 56 Abs 2 bis 5: ohne Ausnahme und ohne Fall des Abs 5 gibt eine ausgeschlossene Beendigung nie eine Abfertigung. -/
 theorem ohne_grund_keine (f : Fall) (ha : ausgeschlossen f.art = true) (hb : f.ausnahme = none) (hc : f.abs5 = none)
-    (hw : f.eigenkuendigungWichtig = .nein) (hv : f.vertragslehrer = false) (hd : Datum.lt f.beginn ⟨2003, 9, 1⟩ = true) (he : Datum.lt f.ende ⟨2015, 1, 1⟩ = false) : anspruch f = some .keine := by
+    (hw : f.eigenkuendigungWichtig = .nein) (hv : f.vertragslehrer = false) (hd : Datum.lt f.beginn ⟨2003, 9, 1⟩ = true) (he : Datum.lt f.ende stichtag56 = false) : anspruch f = some .keine := by
   have ht : f.art ≠ .tod := by
     intro h; rw [h] at ha; simp [ausgeschlossen] at ha
   simp [anspruch, hw, hv, hd, he, ht, ha, hb, hc, ausnahmeGreift]
@@ -417,7 +427,8 @@ theorem ehefrist_grenze :
     ehefrist ⟨2026, 5, 20⟩ ⟨2026, 11, 20⟩ (argKalender .offen) = .ja ∧
     ehefrist ⟨2026, 5, 20⟩ ⟨2026, 5, 19⟩ (argKalender .offen) = .nein ∧
     ehefrist ⟨2026, 5, 20⟩ ⟨2026, 11, 21⟩ (argKalender .offen) = .nein ∧
-    ehefrist ⟨2026, 5, 28⟩ ⟨2026, 11, 30⟩ (argKalender .offen) = .ja := by decide +kernel
+    ehefrist ⟨2026, 5, 28⟩ ⟨2026, 11, 30⟩ (argKalender .offen) = .ja ∧
+    ehefrist ⟨2014, 5, 20⟩ ⟨2014, 6, 2⟩ (argKalender .offen) = .offen := by decide +kernel
 
 /-- § 56 Abs 3 Z 3: Karenz bis 30. 6. 2026 (Ablauf 1. 7.), zwei Monate vorher ist der 1. 5. 2026 (Staatsfeiertag): offen
     zwischen 30. 4. und 1. 5. -/
@@ -425,7 +436,8 @@ theorem karenzfrist_grenze :
     karenzfrist ⟨2026, 7, 1⟩ ⟨2026, 4, 30⟩ 2 (argKalender .offen) = .ja ∧
     karenzfrist ⟨2026, 7, 1⟩ ⟨2026, 5, 1⟩ 2 (argKalender .offen) = .offen ∧
     karenzfrist ⟨2026, 7, 1⟩ ⟨2026, 5, 4⟩ 2 (argKalender .offen) = .nein ∧
-    karenzfrist ⟨2027, 4, 29⟩ ⟨2027, 3, 1⟩ 2 (argKalender .offen) = .nein := by decide +kernel
+    karenzfrist ⟨2027, 4, 29⟩ ⟨2027, 3, 1⟩ 2 (argKalender .offen) = .nein ∧
+    karenzfrist ⟨2015, 2, 1⟩ ⟨2014, 11, 3⟩ 2 (argKalender .offen) = .offen := by decide +kernel
 
 /-- § 51 Abs 6 und 7: Zugang am 15. 1. 2026, sechs Monate später Mittwoch, 15. 7. 2026; später fällig beginnt ab Fälligkeit; die
     Entlassung ein Monat nach dem Ende; außergerichtlich genügt nicht; Zugang vor dem 1. 8. 2021 `none`. -/

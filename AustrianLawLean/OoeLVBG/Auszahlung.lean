@@ -68,6 +68,15 @@ namespace AustrianLawLean.OoeLVBG.Auszahlung
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Fristende
 
+/-- Die modellierte Fassung des § 21 gilt seit 1. 8. 2007. -/
+def stichtag21 : Datum := ⟨2007, 8, 1⟩
+
+/-- Die modellierte Fassung des § 21a gilt seit 1. 9. 2002. -/
+def stichtag21a : Datum := ⟨2002, 9, 1⟩
+
+/-- Die modellierte Fassung des § 21b gilt seit 1. 10. 2009. -/
+def stichtag21b : Datum := ⟨2009, 10, 1⟩
+
 /-- Ein freier Tag für die Auszahlung: Samstag, Sonntag oder Feiertag. -/
 def keinArbeitstag (t : Nat) : Bool :=
   decide (5 ≤ (Datum.ofTag t).wochentag) || ARG.Feiertage.istFeiertag (Datum.ofTag t)
@@ -80,7 +89,7 @@ def vorhergehenderArbeitstag (tag : Datum) : Datum :=
     spätestens das Ende des Dienstverhältnisses. `none`: Oö. GG 2001 anzuwenden oder Monat vor August 2007.
     @key 10000420/p21/abs1a -/
 def auszahltagEntgelt (gg2001 : Bool) (jahr monat : Nat) (ende : Option Datum) : Option Datum :=
-  if gg2001 ∨ Datum.lt ⟨jahr, monat, 15⟩ ⟨2007, 8, 1⟩ = true then none
+  if gg2001 ∨ Datum.lt ⟨jahr, monat, 15⟩ stichtag21 = true then none
   else
     let t := vorhergehenderArbeitstag ⟨jahr, monat, 15⟩
     some (match ende with
@@ -116,7 +125,7 @@ def austrittsentgelt (monatsentgeltCent : Nat) (erspart : List Nat) : Nat :=
 /-- § 21b Abs 2: Ersatz eines Übergenusses. `gutglaeubig` ist eine Wertung; `none`: Oö. GG 2001 oder Empfang vor dem 1. 10. 2009.
     @key 10000420/p21b/abs2 -/
 def ersatzpflichtig (gg2001 : Bool) (empfang : Datum) (gutglaeubig : Wertung) : Option Wertung :=
-  if gg2001 ∨ Datum.lt empfang ⟨2009, 10, 1⟩ = true then none else some (Wertung.nicht gutglaeubig)
+  if gg2001 ∨ Datum.lt empfang stichtag21b = true then none else some (Wertung.nicht gutglaeubig)
 
 /-- § 21a Abs 2 und 3: Angaben zu einem schriftlich geltend gemachten Anspruch. -/
 structure Geltendmachung where
@@ -144,7 +153,7 @@ def klageNach (klage : Option Datum) (ab heute : Datum) (k : Fristkalender) : We
     nimmt die Unterbrechung nicht weg. `none`: Oö. GG 2001 oder Geltendmachung vor dem 1. 9. 2002.
     @key 10000420/p21a/abs2 @key 10000420/p21a/abs3 -/
 def unterbrechungBleibt (gg2001 : Bool) (g : Geltendmachung) (heute : Datum) (k : Fristkalender) : Option Wertung :=
-  if gg2001 ∨ Datum.lt g.geltend ⟨2002, 9, 1⟩ = true then none
+  if gg2001 ∨ Datum.lt g.geltend stichtag21a = true then none
   else
     let jahr := g.geltend.plusJahre 1
     let zuSpaetEntschieden : Bool :=

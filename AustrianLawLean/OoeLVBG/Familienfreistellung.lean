@@ -27,7 +27,7 @@ Zitate:
 
 Frühere Fassungen, gelesen zum Vergleich: § 47a zum 1. 1. 2019 (ohne Kinder der Lebensgemeinschaft und ohne weitere Therapien), § 47b
 zum 1. 1. 2019 (‚Vaterschaftsfrühkarenz‘) und zum 1. 1. 2022 (nur mit gemeinsamem Haushalt), § 49a zum 1. 1. 2022 und zum 1. 1. 2024
-(Untersagung anders formuliert). `hospizZulaessig`, `imZeitfenster` und `pflegekarenz` geben vor ihrem Stichtag `none`; die übrigen Rechenhilfen prüfen keinen Stichtag.
+(Untersagung anders formuliert). Die Funktionen mit einem Datum geben vor dem Stichtag ihrer Vorschrift (1. 8. 2021, 1. 8. 2022, 1. 10. 2024) `none`; die Rechenhilfen ohne Datum prüfen keinen.
 
 ## Rechtsprechung
 
@@ -63,6 +63,15 @@ namespace AustrianLawLean.OoeLVBG.Familienfreistellung
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Fristende
 
+/-- Die modellierte Fassung des § 47a gilt seit 1. 8. 2021. -/
+def stichtagHospiz : Datum := ⟨2021, 8, 1⟩
+
+/-- Die modellierte Fassung des § 47b gilt seit 1. 8. 2022. -/
+def stichtagFruehkarenz : Datum := ⟨2022, 8, 1⟩
+
+/-- Die modellierte Fassung des § 49a gilt seit 1. 10. 2024. -/
+def stichtagPflege : Datum := ⟨2024, 10, 1⟩
+
 /-- Der letzte Tag eines Zeitraums von `monate` Monaten, der am `beginn` anfängt. -/
 def letzterTag (beginn : Datum) (monate : Nat) : Datum :=
   let e := beginn.plusMonate monate
@@ -89,7 +98,7 @@ def hoechstdauer : Anlass → Nat × Nat
     Therapie setzt voraus, dass die neun Monate voll ausgeschöpft sind (`bisher`). `none`: Ansuchen vor dem 1. 8. 2021.
     @key 10000420/p47a/abs1 @key 10000420/p47a/abs4 -/
 def hospizZulaessig (ansuchen : Datum) (anlass : Anlass) (verlaengerung : Bool) (monate bisher therapienBisher : Nat) : Option Bool :=
-  if Datum.lt ansuchen ⟨2021, 8, 1⟩ = true then none
+  if Datum.lt ansuchen stichtagHospiz = true then none
   else
     some (match anlass with
       | .weitereTherapie => decide (monate ≤ 9 ∧ 9 ≤ bisher ∧ therapienBisher < 2)
@@ -102,8 +111,9 @@ def entscheidungRechtzeitig (verlaengerung : Bool) (arbeitstage : Nat) : Bool :=
   decide (arbeitstage ≤ (if verlaengerung then 10 else 5))
 
 /-- § 47a Abs 9: Ist der Wegfall des Grundes binnen zwei Wochen gemeldet? @key 10000420/p47a/abs9/satz1 -/
-def wegfallGemeldet (wegfall meldung : Datum) (k : Fristkalender) : Wertung :=
-  (Regel.zivilrecht.ende k (wegfall.plusTage 14).toTag).rechtzeitig meldung.toTag
+def wegfallGemeldet (wegfall meldung : Datum) (k : Fristkalender) : Option Wertung :=
+  if Datum.lt wegfall stichtagHospiz = true then none
+  else some ((Regel.zivilrecht.ende k (wegfall.plusTage 14).toTag).rechtzeitig meldung.toTag)
 
 /-- § 47b: Das Kind ist geboren oder angenommen. -/
 inductive Kind where
@@ -118,11 +128,11 @@ inductive Kind where
     unter zwei Jahren, gemeinsamer Haushalt, frühestens ab der Übernahme; ein spätestes Ende nennt der Text dafür nicht (`offen`).
     `none`: Antritt vor dem 1. 8. 2022. @key 10000420/p47b/abs1/satz1 @key 10000420/p47b/abs2 -/
 def imZeitfenster (k : Kind) (antritt ende : Datum) : Option Wertung :=
-  if Datum.lt antritt ⟨2022, 8, 1⟩ = true then none
+  if Datum.lt antritt stichtagFruehkarenz = true then none
   else
     some (match k with
       | .geburt g =>
-        if Datum.le g antritt = false then .nein
+        if Datum.le g antritt = false || Datum.lt ende antritt then .nein
         else if Datum.le ende (letzterTag g 3) then .ja
         else if ende.toTag ≤ (letzterTag g 3).toTag + 28 then .offen
         else .nein
@@ -144,18 +154,20 @@ inductive Laenge where
 
 /-- § 47b Abs 1: die Einordnung der gewünschten Länge `antritt` bis `ende` (beide Tage eingerechnet).
     @key 10000420/p47b/abs1 -/
-def laenge (antritt ende : Datum) (dienstlicheGruende : Wertung) : Laenge :=
+def laenge (antritt ende : Datum) (dienstlicheGruende : Wertung) : Option Laenge :=
+  if Datum.lt antritt stichtagFruehkarenz = true then none
+  else
   let tage := ende.toTag + 1 - antritt.toTag
   let monatEnde := (letzterTag antritt 1).toTag
-  if tage < 7 then .zuKurz
-  else if ende.toTag ≤ monatEnde then .anspruch
-  else if ende.toTag ≤ monatEnde + 28 then .verlaengerung (Wertung.nicht dienstlicheGruende)
-  else .zuLang
+  some (if tage < 7 then .zuKurz
+    else if ende.toTag ≤ monatEnde then .anspruch
+    else if ende.toTag ≤ monatEnde + 28 then .verlaengerung (Wertung.nicht dienstlicheGruende)
+    else .zuLang)
 
 /-- § 47b Abs 3: Ist die Meldung rechtzeitig (zwei Monate, bei wichtigen persönlichen Gründen bis eine Woche vor dem Antritt)?
     `none`: Antritt vor dem 1. 8. 2022. @key 10000420/p47b/abs3 -/
 def meldungRechtzeitig (antritt meldung : Datum) (wichtigeGruende : Wertung) (k : Fristkalender) : Option Wertung :=
-  if Datum.lt antritt ⟨2022, 8, 1⟩ = true then none
+  if Datum.lt antritt stichtagFruehkarenz = true then none
   else
     let zwei : Datum := antritt.plusMonate 10
     let vorZwei : Datum := ⟨zwei.jahr - 1, zwei.monat, zwei.tag⟩
@@ -204,7 +216,7 @@ def formellErfuellt (a : Pflegeantrag) : Bool :=
 /-- § 49a: Besteht ein Anspruch? Die Untersagung setzt wichtige dienstliche Interessen voraus. `none`: Antritt vor dem 1. 10. 2024.
     @key 10000420/p49a/abs1/satz1-2 @key 10000420/p49a/abs2 -/
 def pflegekarenz (a : Pflegeantrag) : Option Wertung :=
-  if Datum.lt a.antritt ⟨2024, 10, 1⟩ = true then none
+  if Datum.lt a.antritt stichtagPflege = true then none
   else some (if formellErfuellt a then Wertung.nicht a.dienstlicheInteressen else .nein)
 
 /-- § 49a Abs 3: Der Grund der vorzeitigen Rückkehr. -/
@@ -219,11 +231,13 @@ inductive Rueckkehrgrund where
 
 /-- § 49a Abs 3: Ist eine vorzeitige Rückkehr am Tag `rueckkehr` zulässig? Frühestens zwei Wochen nach der Meldung und nur ohne
     entgegenstehende wichtige dienstliche Interessen; die drei Gründe sind gleichwertig. @key 10000420/p49a/abs3 -/
-def rueckkehrZulaessig (grund : Option Rueckkehrgrund) (meldung rueckkehr : Datum) (dienstlicheInteressen : Wertung) : Wertung :=
-  match grund with
-  | none => .nein
-  | some _ =>
-    if meldung.toTag + 14 ≤ rueckkehr.toTag then Wertung.nicht dienstlicheInteressen else .nein
+def rueckkehrZulaessig (grund : Option Rueckkehrgrund) (meldung rueckkehr : Datum) (dienstlicheInteressen : Wertung) : Option Wertung :=
+  if Datum.lt meldung stichtagPflege = true then none
+  else
+    some (match grund with
+      | none => .nein
+      | some _ =>
+        if meldung.toTag + 14 ≤ rueckkehr.toTag then Wertung.nicht dienstlicheInteressen else .nein)
 
 /-! ## Sätze -/
 
@@ -247,8 +261,9 @@ theorem hospiz_grenzen :
 theorem hospiz_fristen :
     entscheidungRechtzeitig false 5 = true ∧ entscheidungRechtzeitig false 6 = false ∧ entscheidungRechtzeitig true 10 = true ∧
     entscheidungRechtzeitig true 11 = false ∧
-    wegfallGemeldet ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ (argKalender .offen) = .ja ∧
-    wegfallGemeldet ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ (argKalender .offen) = .nein := by decide +kernel
+    wegfallGemeldet ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ (argKalender .offen) = some .ja ∧
+    wegfallGemeldet ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ (argKalender .offen) = some .nein ∧
+    wegfallGemeldet ⟨2021, 7, 31⟩ ⟨2021, 8, 2⟩ (argKalender .offen) = none := by decide +kernel
 
 /-- § 47b Abs 1 und 2: Geburt am 1. 6. 2026: Ende 31. 8. ja, bis vier Wochen später offen, danach nein; Annahme nur unter zwei Jahren,
     das Ende offen; Geburt am 30. 11. 2025: Ende am 28. 2. 2026. -/
@@ -261,16 +276,18 @@ theorem fruehkarenz_fenster :
     imZeitfenster (.annahme ⟨2024, 6, 2⟩ ⟨2026, 6, 1⟩ true) ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = some .offen ∧
     imZeitfenster (.annahme ⟨2024, 6, 1⟩ ⟨2026, 6, 1⟩ true) ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = some .nein ∧
     imZeitfenster (.annahme ⟨2025, 6, 1⟩ ⟨2026, 6, 1⟩ false) ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = some .nein ∧
-    imZeitfenster (.geburt ⟨2022, 6, 1⟩) ⟨2022, 7, 1⟩ ⟨2022, 7, 31⟩ = none := by decide +kernel
+    imZeitfenster (.geburt ⟨2022, 6, 1⟩) ⟨2022, 7, 1⟩ ⟨2022, 7, 31⟩ = none ∧
+    imZeitfenster (.geburt ⟨2026, 6, 1⟩) ⟨2026, 6, 20⟩ ⟨2026, 6, 19⟩ = some .nein := by decide +kernel
 
 /-- § 47b Abs 1: sechs Tage zu kurz, sieben bis ein Monat Anspruch, bis vier Wochen mehr Verlängerung. -/
 theorem fruehkarenz_laenge :
-    laenge ⟨2026, 6, 1⟩ ⟨2026, 6, 6⟩ .nein = .zuKurz ∧
-    laenge ⟨2026, 6, 1⟩ ⟨2026, 6, 7⟩ .nein = .anspruch ∧
-    laenge ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ .nein = .anspruch ∧
-    laenge ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ .nein = .verlaengerung .ja ∧
-    laenge ⟨2026, 6, 1⟩ ⟨2026, 7, 28⟩ .offen = .verlaengerung .offen ∧
-    laenge ⟨2026, 6, 1⟩ ⟨2026, 7, 29⟩ .nein = .zuLang := by decide +kernel
+    laenge ⟨2026, 6, 1⟩ ⟨2026, 6, 6⟩ .nein = some .zuKurz ∧
+    laenge ⟨2026, 6, 1⟩ ⟨2026, 6, 7⟩ .nein = some .anspruch ∧
+    laenge ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ .nein = some .anspruch ∧
+    laenge ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ .nein = some (.verlaengerung .ja) ∧
+    laenge ⟨2026, 6, 1⟩ ⟨2026, 7, 28⟩ .offen = some (.verlaengerung .offen) ∧
+    laenge ⟨2026, 6, 1⟩ ⟨2026, 7, 29⟩ .nein = some .zuLang ∧
+    laenge ⟨2022, 7, 31⟩ ⟨2022, 8, 20⟩ .nein = none := by decide +kernel
 
 /-- § 47b Abs 3: Antritt am 15. 7. 2026: zwei Monate davor ist der 15. 5. (Freitag); mit wichtigen Gründen genügt eine Woche. -/
 theorem fruehkarenz_meldung :
@@ -308,16 +325,17 @@ theorem pflegekarenz_voraussetzungen :
     pflegekarenz { muster with antritt := ⟨2024, 9, 30⟩ } = none := by decide +kernel
 
 /-- § 49a: Ohne die förmlichen Voraussetzungen gibt es nie einen Anspruch, gleich wie die dienstlichen Interessen liegen. -/
-theorem formfehler_nein (a : Pflegeantrag) (h : formellErfuellt a = false) (hd : Datum.lt a.antritt ⟨2024, 10, 1⟩ = false) :
+theorem formfehler_nein (a : Pflegeantrag) (h : formellErfuellt a = false) (hd : Datum.lt a.antritt stichtagPflege = false) :
     pflegekarenz a = some .nein := by simp [pflegekarenz, h, hd]
 
 example : pflegekarenz { muster with stufe := 2 } = some .nein := formfehler_nein _ (by decide) (by decide)
 
 /-- § 49a Abs 3: Rückkehr frühestens zwei Wochen nach der Meldung. -/
 theorem rueckkehr_grenze :
-    rueckkehrZulaessig (some .tod) ⟨2026, 3, 1⟩ ⟨2026, 3, 15⟩ .nein = .ja ∧
-    rueckkehrZulaessig (some .stationaer) ⟨2026, 3, 1⟩ ⟨2026, 3, 14⟩ .nein = .nein ∧
-    rueckkehrZulaessig (some .andereBetreuung) ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ .offen = .offen ∧
-    rueckkehrZulaessig none ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ .nein = .nein := by decide +kernel
+    rueckkehrZulaessig (some .tod) ⟨2026, 3, 1⟩ ⟨2026, 3, 15⟩ .nein = some .ja ∧
+    rueckkehrZulaessig (some .stationaer) ⟨2026, 3, 1⟩ ⟨2026, 3, 14⟩ .nein = some .nein ∧
+    rueckkehrZulaessig (some .andereBetreuung) ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ .offen = some .offen ∧
+    rueckkehrZulaessig none ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ .nein = some .nein ∧
+    rueckkehrZulaessig (some .tod) ⟨2024, 9, 30⟩ ⟨2024, 11, 1⟩ .nein = none := by decide +kernel
 
 end AustrianLawLean.OoeLVBG.Familienfreistellung

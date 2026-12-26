@@ -62,7 +62,7 @@ namespace AustrianLawLean.OoeLVBG.Ueberstunden
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Fristende
 
 /-- Der Tag, ab dem die modellierte Fassung des § 24 gilt. -/
-def fassung24 : Datum := ⟨2021, 8, 1⟩
+def stichtag24 : Datum := ⟨2021, 8, 1⟩
 
 /-- § 24 Abs 1: die vier Voraussetzungen, unter denen eine nicht angeordnete Stunde einer angeordneten gleichsteht. -/
 structure NichtAngeordnet where
@@ -88,7 +88,7 @@ def meldungRechtzeitig (n : NichtAngeordnet) (k : Fristkalender) : Wertung :=
 /-- § 24 Abs 1: Gilt die Stunde als Überstunde? Alle vier Voraussetzungen zugleich. `none`: Leistung vor dem 1. 8. 2021.
     @key 10000420/p24/abs1 -/
 def gleichgehalten (n : NichtAngeordnet) (k : Fristkalender) : Option Wertung :=
-  if Datum.lt n.leistung fassung24 = true then none
+  if Datum.lt n.leistung stichtag24 = true then none
   else some (Wertung.und n.befugterNichtErreichbar
     (Wertung.und n.unverzueglichNotwendig (Wertung.und n.nichtVermeidbar (meldungRechtzeitig n k))))
 
@@ -136,7 +136,7 @@ inductive Ausgleich4a where
     Freizeit wird binnen einer Woche beantragt. `none`: Leistung vor dem 1. 8. 2021 oder die Verschiebung der Woche ist offen.
     @key 10000420/p24/abs4a -/
 def ausserhalbNormaldienstplan (leistung : Datum) (antrag : Option Datum) (k : Fristkalender) : Option Ausgleich4a :=
-  if Datum.lt leistung fassung24 = true then none
+  if Datum.lt leistung stichtag24 = true then none
   else
     match antrag with
     | none => some .geld
@@ -170,7 +170,7 @@ inductive Sonntagsausgleich where
     hier nicht modelliert). `none`: Leistung vor dem 1. 8. 2021. @key 10000420/p24/abs5a @key 10000420/p24/abs5b -/
 def sonntag (leistung : Datum) (verlangen : Option Datum) (teilzeitBisVoll : Bool) (minuten : Nat) (k : Fristkalender) :
     Option Sonntagsausgleich :=
-  if Datum.lt leistung fassung24 = true then none
+  if Datum.lt leistung stichtag24 = true then none
   else
     match verlangen with
     | none => some .geld
@@ -189,7 +189,7 @@ def monatsendeNach (d : Datum) (n : Nat) : Datum :=
 /-- § 24 Abs 3 und 6: Endet die Mitteilung (nächster Monat) oder der Freizeitausgleich (sechster Monat) rechtzeitig? Die Frist kann mit
     Zustimmung erstreckt werden (`erstrecktBis`); eine Erstreckung verkürzt sie nie. `none`: Leistung vor dem 1. 8. 2021. @key 10000420/p24/abs3 @key 10000420/p24/abs6 -/
 def fristGewahrt (monate : Nat) (leistung tag : Datum) (erstrecktBis : Option Datum) (k : Fristkalender) : Option Wertung :=
-  if Datum.lt leistung fassung24 = true then none
+  if Datum.lt leistung stichtag24 = true then none
   else
     let gesetzlich := monatsendeNach leistung monate
     let ende := match erstrecktBis with
@@ -263,7 +263,7 @@ theorem gleichgehalten_beispiele :
 
 /-- § 24 Abs 1: Fehlt eine Voraussetzung sicher, so ist die Antwort nie „ja“. -/
 theorem ohne_meldung_nein (n : NichtAngeordnet) (k : Fristkalender) (h : n.meldung = none)
-    (hd : Datum.lt n.leistung fassung24 = false) : gleichgehalten n k = some .nein := by
+    (hd : Datum.lt n.leistung stichtag24 = false) : gleichgehalten n k = some .nein := by
   unfold gleichgehalten
   rw [hd]
   simp only [meldungRechtzeitig, h]
