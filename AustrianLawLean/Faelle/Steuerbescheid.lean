@@ -123,10 +123,10 @@ theorem anna_saeumnis :
     let f := Saeumnis.faelligkeitstag kalender2026 ⟨2026, 12, 3⟩
     let z : Saeumnis.Zahlung := { betragCent := 600000, faellig := f, entrichtet := tagNr 2027 1 8 }
     f = tagNr 2027 1 4 ∧
-    Saeumnis.erster kalender2026 z = .festgesetzt 12000 ∧
-    Saeumnis.erster kalender2026 { z with puenktlichSechsMonate := true } = .keinWegenFuenfTagen ∧
-    Saeumnis.erster kalender2026 { z with ausgesetzt := true } = .keinWegenAussetzung ∧
-    Saeumnis.erster kalender2026 { z with betragCent := 100000 } = .keinWegenBagatelle := by
+    Saeumnis.ersterMitSperren kalender2026 true z ⟨false, false, false, false⟩ = some (.festgesetzt 12000) ∧
+    Saeumnis.ersterMitSperren kalender2026 true { z with puenktlichSechsMonate := true } ⟨false, false, false, false⟩ = some .keinWegenFuenfTagen ∧
+    Saeumnis.ersterMitSperren kalender2026 true { z with ausgesetzt := true } ⟨false, false, false, false⟩ = some .keinWegenAussetzung ∧
+    Saeumnis.ersterMitSperren kalender2026 true { z with betragCent := 100000 } ⟨false, false, false, false⟩ = some .keinWegenBagatelle := by
   decide
 
 /-- Teil 5: Raten. Erhebliche Härte und glaubhafte Entrichtung binnen angemessener Frist: Ermessen der

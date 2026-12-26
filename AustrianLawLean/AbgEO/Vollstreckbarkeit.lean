@@ -1,11 +1,16 @@
 import AustrianLawLean.BAO.Fristen
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Abgabenexekutionsordnung: Exekutionstitel, Verfahrensweg und Hemmung der Einbringung (§§ 3, 4 AbgEO; §§ 227, 229, 230 BAO)
 
-Fassung: RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. Abgabenexekutionsordnung (AbgEO) § 3
-(`NOR40218045`) und § 4 (`NOR40218046`); Bundesabgabenordnung (BAO) § 227 (`NOR40246311`), § 229 (`NOR40145080`) und
-§ 230 (`NOR40246313`). Eine Abfrage der AbgEO mit `--datum 2027-06-01` liefert dieselbe Liste von Bestimmungen und
+Fassung: RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. Abgabenexekutionsordnung (AbgEO, Gesetzesnummer `10003825`) § 3
+(`NOR40218045`) und § 4 (`NOR40218046`).
+
+Fassung: RIS, geltende Fassung am 26. Dezember 2026, CC BY 4.0. Bundesabgabenordnung (BAO, Gesetzesnummer `10003940`) § 227
+(`NOR40246311`), § 228 (`NOR40145079`), § 229 (`NOR40145080`) und § 230 (`NOR40246313`).
+
+Eine Abfrage der AbgEO mit `--datum 2027-06-01` liefert dieselbe Liste von Bestimmungen und
 Dokumentnummern wie die Abfrage vom 10. Dezember 2026; `ris.py aenderungen` meldet keine kundgemachte Änderung der AbgEO
 ab 2027. **Künftige Fassung der BAO:** Für § 227 BAO gibt es ab 1. Jänner 2027 eine neue Dokumentnummer (`NOR40274686`,
 Fassung bis 31. Dezember 2026: `NOR40246311`); der Textvergleich beider Fassungen zeigt nur eine Änderung in Abs 4 lit a
@@ -186,7 +191,8 @@ den Materialien. `verweis_lit_a_spannung` zeigt: bis 2026 fallen beide zusammen,
   Abs 3 BAO im Einzelnen (im Modell der Fall `beantragtInNachfrist`), Sicherstellung (§ 232 BAO, siehe
   `AbgEO.Zusammentreffen`).
 * Die übrigen Voraussetzungen des § 227 Abs 4 lit a BAO (Zusendung „spätestens eine Woche vor“ Fälligkeit oder Ablauf der
-  Zahlungsfrist, Inhalt der Verständigung, elektronische Kenntnis im Einzelnen) und lit b bis g.
+  Zahlungsfrist, Inhalt der Verständigung, elektronische Kenntnis im Einzelnen) und die Voraussetzungen der lit b bis g;
+  `mahnungErforderlich` nimmt jede lit als Angabe.
 * Der Antrag nach § 214 Abs 5 BAO, der nach § 230 Abs 4 BAO wie ein spätes Ansuchen aufschiebende Wirkung bekommen kann, und
   die Frist von zwei Wochen nach Verständigung vom Terminverlust, vor der kein Rückstandsausweis ausgestellt werden darf, wenn der
   Terminverlust nicht auf einem versäumten Zahlungstermin beruht (§ 230 Abs 5 Satz 3 BAO).
@@ -194,10 +200,15 @@ den Materialien. `verweis_lit_a_spannung` zeigt: bis 2026 fallen beide zusammen,
   Einbringungshemmung (§ 230 BAO) und auch vor Eintritt der Vollstreckbarkeit“ (§ 41a AbgEO): Die Hemmung in `einbringung`
   gilt dafür nicht.
 
+@nicht-modelliert 10003940/p227/abs2/satz3: Aufhebungsvermerk zu Abs 3.
+@nicht-modelliert 10003825/p3/abs3/satz3: Verfahren zur Erlangung eines Vermögensverzeichnisses.
+@nicht-modelliert 10003825/p3/abs4: Begriffsbestimmung des abgabenbehördlichen Vollstreckungsverfahrens.
+@nicht-modelliert 10003940/p230/abs5/satz3: Frist für den Rückstandsausweis nach Terminverlust aus anderen Gründen.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 4 AbgEO; §§ 227, 229, 230 BAO, § 227 Abs 4 lit a mit §§ 98, 99 BAO (Vollstreckungsweg je Art der Forderung, Rückstandsausweis als Titel, Mahnfrist, Verweis auf die elektronische Zustellung bis 2026 und ab 2027, Hemmung der Einbringung und Vollstreckungsbescheid) | `weg_beweglich`, `weg_liegenschaft`, `weg_gerichtlich_oder_beide`, `ausweis_beispiele`, `tauglich_gdw`, `mahnfrist_beispiele`, `mahnfrist_grenze`, `fassung_lit_a_grenze`, `verweis_lit_a_spannung`, `ohne_vollstreckbarkeit_nie`
+-- Modultabelle: §§ 3, 4 AbgEO; §§ 227 bis 230 BAO, § 227 Abs 4 lit a mit §§ 98, 99 BAO (Vollstreckungsweg je Art der Forderung, Rückstandsausweis als Titel, Mahnfrist, Verweis auf die elektronische Zustellung bis 2026 und ab 2027, Hemmung der Einbringung und Vollstreckungsbescheid) | `weg_beweglich`, `weg_liegenschaft`, `weg_gerichtlich_oder_beide`, `ausweis_beispiele`, `tauglich_gdw`, `mahnfrist_beispiele`, `mahnfrist_grenze`, `fassung_lit_a_grenze`, `verweis_lit_a_spannung`, `ohne_vollstreckbarkeit_nie`, `wiederaufgelebt_ohne_abs4`
 
 namespace AustrianLawLean.AbgEO.Vollstreckbarkeit
 
@@ -231,7 +242,8 @@ inductive Weg where
   | nurGerichtlich
   deriving DecidableEq, Repr
 
-/-- § 3 Abs 2 und 3 Satz 1 AbgEO: Welcher Weg steht für die Art der Vollstreckung offen? -/
+/-- § 3 Abs 2 und 3 Satz 1 AbgEO: Welcher Weg steht für die Art der Vollstreckung offen?
+    @key 10003825/p3/abs1, 10003825/p3/abs2, 10003825/p3/abs3/satz1, 10003825/p3/abs3/satz2 -/
 def Art.weg : Art → Weg
   | .beweglicheSachen => .abgabenbehoerdlichOderGerichtlich
   | .geldforderungOhneGrundbuch => .abgabenbehoerdlichOderGerichtlich
@@ -262,7 +274,8 @@ theorem weg_gerichtlich_oder_beide (a : Art) :
 /-! ## Der Titel: Rückstandsausweis (§ 4 AbgEO, § 229 BAO) -/
 
 /-- Die Angaben eines Rückstandsausweises, soweit § 229 BAO sie verlangt. Jede Angabe ist eigens zu belegen, es gibt
-    keine Voreinstellung. -/
+    keine Voreinstellung.
+    @key 10003825/p4/t1 -/
 structure Rueckstandsausweis where
   /-- Name und Anschrift des Abgabepflichtigen sind angegeben. -/
   nameUndAnschrift : Bool
@@ -289,7 +302,8 @@ inductive Titel where
   deriving DecidableEq, Repr
 
 /-- § 229 Satz 2 BAO: Der Rückstandsausweis hat Namen und Anschrift, den nach Schuldigkeiten zergliederten Betrag und
-    die Vollstreckbarkeitsklausel zu enthalten. -/
+    die Vollstreckbarkeitsklausel zu enthalten.
+    @key 10003940/p229/t1/satz2 -/
 def Rueckstandsausweis.pruefe (r : Rueckstandsausweis) : Titel :=
   if !r.nameUndAnschrift then .mangelhaft .nameUndAnschrift
   else if !r.betragZergliedert then .mangelhaft .betragZergliedert
@@ -311,11 +325,58 @@ theorem tauglich_gdw (r : Rueckstandsausweis) :
   rcases r with ⟨a, b, c⟩
   cases a <;> cases b <;> cases c <;> simp [Rueckstandsausweis.pruefe]
 
+/-- § 229 Satz 1 und 3 BAO: Über vollstreckbar gewordene Schuldigkeiten ausgestellt, ist der taugliche Rückstandsausweis Exekutionstitel
+    (`ja`); zu anderen Ausweisen sagt § 229 nichts (`offen`).
+    @key 10003940/p229/t1/satz1, 10003940/p229/t1/satz3 -/
+def exekutionstitel (vollstreckbar : Bool) (r : Rueckstandsausweis) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
+  if vollstreckbar && decide (r.pruefe = .tauglich) then .ja else .offen
+
+/-! ## Mahnung (§§ 227 Abs 1 und 4, 228 BAO) -/
+
+/-- Weshalb die Mahnung zu prüfen ist. -/
+inductive Mahnanlass where
+  /-- Regelfall: die Umstände des § 227 Abs 4 lit a bis g. -/
+  | regulaer (litA litB litC litD litE litF litG : Bool)
+  /-- § 228: Die Schuld lebt nach Umbuchung, Rückzahlung oder Rückgängigmachung der Verbuchung wieder auf; § 227 Abs 4 gilt nicht. -/
+  | wiederaufgelebt (verstaendigtEineWocheVorNachfrist : Bool)
+  deriving DecidableEq, Repr
+
+/-- § 227 Abs 1 und 4, § 228: Ist eine vollstreckbar gewordene Schuld einzumahnen? Keine Mahnung bei einem Umstand des Abs 4; bei
+    wiederaufgelebten Schulden stattdessen nur bei Verständigung eine Woche vor Ablauf der Nachfrist des § 210 Abs 5.
+    @key 10003940/p227/abs1, 10003940/p227/abs4/satz1, 10003940/p227/abs4/lita, 10003940/p227/abs4/litb, 10003940/p227/abs4/litc,
+      @key 10003940/p227/abs4/litd, 10003940/p227/abs4/lite, 10003940/p227/abs4/litf, 10003940/p227/abs4/litg,
+      @key 10003940/p228/t1/satz1, 10003940/p228/t1/satz2 -/
+def mahnungErforderlich (vollstreckbar : Bool) : Mahnanlass → Bool
+  | .regulaer a b c d e f g => vollstreckbar && !(a || b || c || d || e || f || g)
+  | .wiederaufgelebt v => vollstreckbar && !v
+
+/-- § 228: Für wiederaufgelebte Schulden gelten die Ausnahmen des § 227 Abs 4 nicht. -/
+theorem wiederaufgelebt_ohne_abs4 (v : Bool) : mahnungErforderlich true (.wiederaufgelebt v) = !v := by
+  cases v <;> rfl
+
+/-- Jede der sieben Ausnahmen genügt; ohne eine ist zu mahnen; ohne Vollstreckbarkeit nie. -/
+example :
+    mahnungErforderlich true (.regulaer false false false false false false false) = true ∧
+    mahnungErforderlich true (.regulaer true false false false false false false) = false ∧
+    mahnungErforderlich true (.regulaer false true false false false false false) = false ∧
+    mahnungErforderlich true (.regulaer false false true false false false false) = false ∧
+    mahnungErforderlich true (.regulaer false false false true false false false) = false ∧
+    mahnungErforderlich true (.regulaer false false false false true false false) = false ∧
+    mahnungErforderlich true (.regulaer false false false false false true false) = false ∧
+    mahnungErforderlich true (.regulaer false false false false false false true) = false ∧
+    mahnungErforderlich false (.regulaer false false false false false false false) = false ∧
+    mahnungErforderlich true (.wiederaufgelebt false) = true ∧ mahnungErforderlich true (.wiederaufgelebt true) = false ∧
+    mahnungErforderlich false (.wiederaufgelebt false) = false ∧
+    exekutionstitel true ⟨true, true, true⟩ = .ja ∧ exekutionstitel false ⟨true, true, true⟩ = .offen ∧
+    exekutionstitel true ⟨true, true, false⟩ = .offen := by
+  decide
+
 /-! ## Mahnfrist (§ 227 Abs 2 BAO) -/
 
 /-- Letzter Tag der Mahnfrist (§ 227 Abs 2 BAO): zwei Wochen ab der Zustellung; bei Postversand gilt die Zustellung am
     dritten Tag nach der Aufgabe zur Post als vermutet. Die Fristrechnung ist die des § 108 BAO (`bao_wie_avg`,
-    Lesart, siehe Kopf). -/
+    Lesart, siehe Kopf).
+    @key 10003940/p227/abs2/satz1, 10003940/p227/abs2/satz2 -/
 def mahnfristEnde (k : Kalender) (aufgabeZurPost : Datum) : Tag :=
   fristEndeWochen k (aufgabeZurPost.toTag + 3) 2
 
@@ -452,7 +513,9 @@ inductive Hemmung where
   | aussetzung
   deriving DecidableEq, Repr
 
-/-- Der Grund, der nach Abs 1 bis 6 die Maßnahme hemmt, falls einer vorliegt (der erste in der Reihenfolge der Absätze). -/
+/-- Der Grund, der nach Abs 1 bis 6 die Maßnahme hemmt, falls einer vorliegt (der erste in der Reihenfolge der Absätze).
+    @key 10003940/p230/abs1/satz1, 10003940/p230/abs1/satz2, 10003940/p230/abs2, 10003940/p230/abs3, 10003940/p230/abs4,
+      @key 10003940/p230/abs5/satz1, 10003940/p230/abs5/satz2, 10003940/p230/abs6 -/
 def hemmung (s : Sachlage) (m : Massnahme) : Option Hemmung :=
   if s.mahnung = .unnoetigeMahnungLaeuft then some .mahnfrist
   else if s.mahnung = .erforderlichOffen ∧ m = .einleiten then some .mahnfrist
@@ -475,7 +538,8 @@ inductive Einbringung where
   | zulaessigMitVollstreckungsbescheid (grund : Hemmung)
   deriving DecidableEq, Repr
 
-/-- § 230 Abs 1 bis 7 BAO: Darf die Maßnahme gesetzt werden? -/
+/-- § 230 Abs 1 bis 7 BAO: Darf die Maßnahme gesetzt werden?
+    @key 10003940/p230/abs7/satz1 -/
 def einbringung (s : Sachlage) (m : Massnahme) : Einbringung :=
   if s.vollstreckbar = false then .nichtVollstreckbar
   else match hemmung s m with
@@ -483,6 +547,16 @@ def einbringung (s : Sachlage) (m : Massnahme) : Einbringung :=
     | some g =>
       if s.gefaehrdung = true ∧ s.vollstreckungsbescheid = true then .zulaessigMitVollstreckungsbescheid g
       else .gehemmt g
+
+/-- § 230 Abs 7 Satz 2: Mit der Zustellung des Vollstreckungsbescheides treten bewilligte Zahlungserleichterungen außer Kraft.
+    @key 10003940/p230/abs7/satz2 -/
+def nachVollstreckungsbescheid (e : Erleichterung) (zugestellt : Bool) : Erleichterung :=
+  if zugestellt && decide (e = .bewilligt) then .keine else e
+
+/-- Eine bewilligte Erleichterung endet mit der Zustellung, andere Stände bleiben. -/
+example : nachVollstreckungsbescheid .bewilligt true = .keine ∧ nachVollstreckungsbescheid .bewilligt false = .bewilligt ∧
+    nachVollstreckungsbescheid .beantragtRechtzeitig true = .beantragtRechtzeitig := by
+  decide
 
 /-- Eine Grundlage ohne jede Hemmung. -/
 def frei : Sachlage :=
