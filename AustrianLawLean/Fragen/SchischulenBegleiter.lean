@@ -32,7 +32,7 @@ theorem frage_sbg_abseits :
 
 open SbgSSchG.Begleiter in
 /-- **Frage:** Ihr letzter Fortbildungskurs als Schibegleiter in Salzburg war am 1. März 2023. Ist die Pflicht im Sommer 2026 noch erfüllt?
-    **Antwort:** Offen. Bis 1. März 2026 war sie erfüllt. Danach lässt der Text ‚mindestens alle drei Jahre‘ offen, ob nach Kalenderjahren gezählt wird; ab 2027 ist sie jedenfalls nicht mehr erfüllt. -/
+    **Antwort:** Offen. Bis 1. März 2026 war sie erfüllt. Danach lässt der Text ‚mindestens alle drei Jahre‘ offen, ob nach Kalenderjahren gezählt wird; ab 2027 ist sie nicht mehr erfüllt, außer die Behörde hat um ein Jahr aufgeschoben oder Sie haben auch eine Schischulbewilligung. -/
 theorem frage_sbg_kurs :
     fortbildung ⟨2023, 3, 1⟩ ⟨2026, 7, 1⟩ false false = some (.erfuellt offen) := by decide
 
@@ -49,7 +49,7 @@ theorem frage_sbg_anwaerter : alterAnwaerterpruefung ⟨2010, 3, 1⟩ ⟨2026, 3
 
 open KtnSSchG.Ausbildung in
 /-- **Frage:** Ihr Kind ist 15 und fährt sehr gut Schi. Kann es in Kärnten den Lehrgang zum Schilehrer besuchen und gleich danach zur Abschlussprüfung antreten?
-    **Antwort:** Nein. Zum Lehrgang darf es mit 15 (mit EU-Staatsbürgerschaft), zur Abschlussprüfung erst ab dem 16. Geburtstag. -/
+    **Antwort:** Nein. Zum Lehrgang darf es mit 15, wenn es die EU-Staatsbürgerschaft hat und seine Fertigkeiten einen Abschluss erwarten lassen; zur Abschlussprüfung erst ab dem 16. Geburtstag. -/
 theorem frage_ktn_fuenfzehn :
     zulassungLehrgang ⟨2011, 6, 1⟩ ⟨2026, 12, 1⟩ true ja = some ja ∧
     zulassungAbschlusspruefung ⟨2011, 6, 1⟩ ⟨2027, 2, 1⟩ true true ja = some nein := by decide
@@ -60,10 +60,10 @@ open KtnSSchG.Ausbildung in
 theorem frage_ktn_gmbh : ersatzNachweis ⟨2026, 1, 1⟩ false false 72 0 = some ja := by decide
 
 open KtnSSchG.Gesellschaft in
-/-- **Frage:** Ihre GmbH will in Kärnten eine Schischule betreiben. Der Geschäftsführer erfüllt die persönlichen Voraussetzungen, hat aber keine Anordnungsbefugnis. Reicht das?
-    **Antwort:** Nein. Er braucht auch eine seiner Verwendung entsprechende Anordnungsbefugnis. -/
+/-- **Frage:** Ihre GmbH will in Kärnten eine Schischule betreiben. Der Geschäftsführer gehört dem vertretungsbefugten Organ an und erfüllt die persönlichen Voraussetzungen, hat aber keine Anordnungsbefugnis. Reicht das?
+    **Antwort:** Nein. Nach der Lesart des Modells braucht auch ein Organmitglied eine seiner Verwendung entsprechende Anordnungsbefugnis. -/
 theorem frage_ktn_gmbh_befugnis :
-    darfAusueben ⟨2026, 1, 1⟩ ⟨.organ, true, nein, ja⟩ = some nein := by decide
+    geschaeftsfuehrerGenuegt ⟨2026, 1, 1⟩ ⟨.organ, true, nein, ja⟩ = some nein := by decide
 
 open KtnSSchG.Aufsicht in
 /-- **Frage:** Sie sind deutsche Staatsbürgerin oder deutscher Staatsbürger und wollen in Kärnten Aufsichtsorgan für den Schiunterricht werden. Geht das nach dem Gesetz?

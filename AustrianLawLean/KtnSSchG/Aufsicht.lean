@@ -92,20 +92,27 @@ def voraussetzungen (tag : Datum) (b : Bewerber) : Option Wertung :=
     Voraussetzung, schwerer und wiederholter Pflichtverletzung oder unvereinbarem Verhalten.
 
     @key 10000216/p17/abs3 -/
-def widerrufen (tag : Datum) (bedarfWeg voraussetzungWeg : Bool) (schwerUndWiederholt unvereinbar : Wertung) :
-    Option Wertung :=
+def widerrufen (tag : Datum) (bedarfWeg voraussetzungWeg schwerUndWiederholt unvereinbar : Wertung) : Option Wertung :=
   if Datum.lt tag inkraft then none
-  else some (oder (ofBool (bedarfWeg || voraussetzungWeg)) (oder schwerUndWiederholt unvereinbar))
+  else some (oder bedarfWeg (oder voraussetzungWeg (oder schwerUndWiederholt unvereinbar)))
 
-/-- § 17 Abs 2: Erlischt die Bestellung? Mit Tod, Widerruf oder Verzicht.
+/-- § 17 Abs 4: Ist ein schriftlicher Verzicht am `tag` wirksam? Mit dem Einlangen bei der Behörde, oder erst zu dem in der
+    Erklärung angegebenen späteren Zeitpunkt (`spaeter`; ein früherer Zeitpunkt wirkt nicht zurück).
+
+    @key 10000216/p17/abs4 -/
+def verzichtWirksam (einlangen : Datum) (spaeter : Option Datum) (tag : Datum) : Bool :=
+  Datum.le einlangen tag && (match spaeter with | some d => Datum.le d tag | none => true)
+
+/-- § 17 Abs 2: Erlischt die Bestellung? Mit Tod, Widerruf oder wirksamem Verzicht (`verzichtWirksam`).
 
     @key 10000216/p17/abs2 -/
-def erlischt (tag : Datum) (tod widerrufen verzicht : Bool) : Option Bool :=
-  if Datum.lt tag inkraft then none else some (tod || widerrufen || verzicht)
+def erlischt (tag : Datum) (tod widerrufen verzichtet : Bool) : Option Bool :=
+  if Datum.lt tag inkraft then none else some (tod || widerrufen || verzichtet)
 
 /-- § 19 Abs 2 Satz 2: Ist die Auskunft am `tag` noch binnen zwei Wochen ab der schriftlichen Aufforderung (`zugang`)
     erteilt? Endet die Frist an einem freien Tag, ist der Zeitraum bis zum nächsten Werktag `offen`. **Lesart:** Die Frist
-    läuft ab dem Zugang. Wer nicht entspricht, begeht eine Übertretung (§ 15 Abs 1 lit c).
+    läuft ab dem Zugang, und `tag` ist der Tag, der für die Frist zählt (bei Postversand nach § 33 Abs 3 AVG die Aufgabe,
+    sonst das Einlangen). Wer nicht entspricht, begeht eine Übertretung (§ 15 Abs 1 lit c).
 
     @key 10000216/p19/abs2/satz2 -/
 def auskunftRechtzeitig (zugang tag : Datum) : Option Wertung :=
@@ -146,14 +153,25 @@ example : voraussetzungen ⟨2026, 1, 1⟩ { beispielBewerber with oesterreicher
 
 /-- Widerruf: jeder der vier Gründe genügt; danach ist die Bestellung erloschen. -/
 theorem ktn_organ_widerruf :
-    widerrufen ⟨2026, 1, 1⟩ true false nein nein = some ja ∧ widerrufen ⟨2026, 1, 1⟩ false true nein nein = some ja ∧
-    widerrufen ⟨2026, 1, 1⟩ false false ja nein = some ja ∧ widerrufen ⟨2026, 1, 1⟩ false false nein ja = some ja ∧
-    widerrufen ⟨2026, 1, 1⟩ false false nein nein = some nein ∧
-    widerrufen ⟨2026, 1, 1⟩ false false offen nein = some offen ∧
-    widerrufen ⟨2022, 8, 8⟩ true false nein nein = none ∧
+    widerrufen ⟨2026, 1, 1⟩ ja nein nein nein = some ja ∧ widerrufen ⟨2026, 1, 1⟩ nein ja nein nein = some ja ∧
+    widerrufen ⟨2026, 1, 1⟩ nein nein ja nein = some ja ∧ widerrufen ⟨2026, 1, 1⟩ nein nein nein ja = some ja ∧
+    widerrufen ⟨2026, 1, 1⟩ nein nein nein nein = some nein ∧
+    widerrufen ⟨2026, 1, 1⟩ nein offen nein nein = some offen ∧
+    widerrufen ⟨2022, 8, 8⟩ ja nein nein nein = none ∧
     erlischt ⟨2026, 1, 1⟩ true false false = some true ∧ erlischt ⟨2026, 1, 1⟩ false true false = some true ∧
     erlischt ⟨2026, 1, 1⟩ false false true = some true ∧ erlischt ⟨2026, 1, 1⟩ false false false = some false ∧
     erlischt ⟨2022, 8, 8⟩ true false false = none := by
+  decide
+
+/-- Verzicht am 1. März mit Wirkung 30. Juni: am 1. April besteht die Bestellung noch. Ohne späteren Zeitpunkt wirkt er
+    mit dem Einlangen; ein früher angegebener Zeitpunkt wirkt nicht zurück. -/
+theorem ktn_organ_verzicht_grenze :
+    verzichtWirksam ⟨2026, 3, 1⟩ (some ⟨2026, 6, 30⟩) ⟨2026, 4, 1⟩ = false ∧
+    verzichtWirksam ⟨2026, 3, 1⟩ (some ⟨2026, 6, 30⟩) ⟨2026, 6, 29⟩ = false ∧
+    verzichtWirksam ⟨2026, 3, 1⟩ (some ⟨2026, 6, 30⟩) ⟨2026, 6, 30⟩ = true ∧
+    verzichtWirksam ⟨2026, 3, 1⟩ none ⟨2026, 3, 1⟩ = true ∧ verzichtWirksam ⟨2026, 3, 1⟩ none ⟨2026, 2, 28⟩ = false ∧
+    verzichtWirksam ⟨2026, 3, 1⟩ (some ⟨2026, 1, 1⟩) ⟨2026, 2, 1⟩ = false ∧
+    erlischt ⟨2026, 4, 1⟩ false false (verzichtWirksam ⟨2026, 3, 1⟩ (some ⟨2026, 6, 30⟩) ⟨2026, 4, 1⟩) = some false := by
   decide
 
 /-- Aufforderung zugegangen am 9. Jänner 2026 (Freitag): bis 23. Jänner. Zugang am 10.: Der 24. ist ein Samstag, bis

@@ -80,15 +80,17 @@ def zulassungStaatlich (geburt stichtag : Datum) (landesschilehrerpruefung aufna
 /-- § 18 Abs 3: Ist die praktische Tätigkeit von sechs Monaten an einer inländischen Schischule erbracht? `waehrend`:
     Monate während der Ausbildung; `davor`: entsprechende Praxis vor dem Eintritt. Ohne Nachsicht zählen nur die Monate
     während der Ausbildung; bis zu vier Monate kann die Behörde oder Ausbildungsstelle nachsehen (`nachsicht`,
-    ‚können‘). **Lesart:** Nachgesehen wird höchstens so viel, wie davor geleistet wurde.
+    ‚können‘). Ob nur so viel nachgesehen werden darf, wie davor geleistet wurde, sagt der Text nicht: Reicht die Vorpraxis
+    rechnerisch nicht, ist eine Nachsicht `offen`; ohne jede Vorpraxis gibt es keine.
 
     @key 10001085/p18/abs3/satz2
     @key 10001085/p18/abs3/satz3 -/
 def praxisErbracht (stichtag : Datum) (waehrend davor : Nat) (nachsicht : Wertung) : Option Wertung :=
   if Datum.lt stichtag ⟨2000, 1, 1⟩ then none
   else some (if 6 ≤ waehrend then ja
-    else if 6 ≤ waehrend + min davor 4 then nachsicht
-    else nein)
+    else if waehrend < 2 || davor = 0 then nein
+    else if 6 ≤ waehrend + davor then nachsicht
+    else und nachsicht offen)
 
 /-- § 18a Abs 1: Ist das Alter für die Schiführerausbildung erreicht? `none` vor dem 31. 12. 2013.
 
@@ -145,8 +147,7 @@ theorem sbg_praxis_mindestens_zwei (stichtag : Datum) (waehrend davor : Nat) (n 
     (hw : praxisErbracht stichtag waehrend davor n = some w) : w = nein := by
   unfold praxisErbracht at hw
   have h1 : ¬ 6 ≤ waehrend := by omega
-  have h2 : ¬ 6 ≤ waehrend + min davor 4 := by omega
-  rw [ite_eq_right h1, ite_eq_right h2] at hw
+  simp only [h1, h, ite_false, decide_true, Bool.true_or, ite_true] at hw
   split at hw
   · exact absurd hw (by simp)
   · exact (Option.some.inj hw).symm
@@ -157,7 +158,9 @@ example : praxisErbracht ⟨2026, 1, 1⟩ 1 60 ja = some nein := by decide
 theorem sbg_praxis_grenze :
     praxisErbracht ⟨2026, 1, 1⟩ 6 0 nein = some ja ∧ praxisErbracht ⟨2026, 1, 1⟩ 5 0 ja = some nein ∧
     praxisErbracht ⟨2026, 1, 1⟩ 5 1 ja = some ja ∧ praxisErbracht ⟨2026, 1, 1⟩ 2 4 ja = some ja ∧
-    praxisErbracht ⟨2026, 1, 1⟩ 2 3 ja = some nein ∧ praxisErbracht ⟨2026, 1, 1⟩ 2 4 nein = some nein ∧
+    praxisErbracht ⟨2026, 1, 1⟩ 2 3 ja = some offen ∧
+    praxisErbracht ⟨2026, 1, 1⟩ 2 3 nein = some nein ∧ praxisErbracht ⟨2026, 1, 1⟩ 2 0 ja = some nein ∧
+    praxisErbracht ⟨2026, 1, 1⟩ 1 9 ja = some nein ∧ praxisErbracht ⟨2026, 1, 1⟩ 2 4 nein = some nein ∧
     praxisErbracht ⟨2026, 1, 1⟩ 2 4 offen = some offen ∧ praxisErbracht ⟨1999, 12, 31⟩ 6 0 ja = none := by
   decide
 
