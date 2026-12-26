@@ -4,7 +4,7 @@ import AustrianLawLean.FMedG.Zulaessigkeit
 # Medizinisch unterstützte Fortpflanzung: Beratung und Zustimmung (§§ 7, 8 FMedG)
 
 Fassung: RIS, geltende Fassung am 12. Dezember 2026 (Fortpflanzungsmedizingesetz, Gesetzesnummer 10003046); § 8 Abs 1 und Abs 5
-lauten gleich in der Fassung am 31. 7. 2018 (`NOR40168495`, Abruf mit `--datum 2018-07-31`), nur Abs 2 weicht ab. FMedG § 7
+lauten gleich in der Fassung am 31. 7. 2018 (Abruf mit `--datum 2018-07-31`), nur Abs 2 weicht ab. FMedG § 7
 (`NOR40168494`), § 8 (`NOR40204955`). Quelle: RIS, CC BY 4.0.
 
 Zitate:
