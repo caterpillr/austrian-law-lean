@@ -188,10 +188,9 @@ legt nach dem Wortlaut nur fest, welche Prüfungen das sind.
 * Welche weiteren Regeln des § 16 der Externistenprüfungsverordnung über § 1 Abs 3 neben § 7 Abs 4 gelten (etwa Abs 3:
   keine Wiederholung einer positiv beurteilten Klausurarbeit; die Höchstfrist von vier Monaten).
 * Die frühere Fassung des § 7 Abs 4 (siehe „Materialien“).
-* Prüfungskommission, Vorsitz, Termine (§§ 5, 6 Abs 1 bis 4), Lehrgänge und ihre Anerkennung (§§ 8, 8a), Zeugnisse
-  (§ 9a), Prüfungsgebühren und Abgeltung (§ 11), Übergangsbestimmungen (§§ 11b, 11c).
-* Widerspruch (§ 10 mit §§ 70, 71 SchUG; zwei Wochen, begründeter Antrag beim Vorsitzenden; nicht gegen die
-  Abschlussprüfung eines Lehrgangs, BVwG W111 2294156-2).
+* In anderen Modulen: Ansuchen, Kommission und Termine (`BRPG.Kommission`), Lehrgänge (`BRPG.Lehrgang`), Widerspruch nach
+  § 10 (`BRPG.Widerspruch`), Gebühren (`BRPG.Gebuehren`), Übergangsrecht und Wiederholung vor dem 1. September 2015
+  (`BRPG.Uebergang`; `wiederholungZulaessig` hier rechnet nur das geltende Recht). Zeugnisse (§ 9a) sind nicht modelliert.
 * Wie die Kommission die Note nach der Kompensationsprüfung setzt (§ 7 Abs 5), die Beurteilungsgrundlagen (§ 7 Abs 1),
   die Leistungsbeurteilungsverordnung (§ 8a Abs 4b).
 * § 1 Abs 2 und 3 (die Berechtigungen; Externistenprüfung nach § 42 SchUG), § 2 (personenbezogene Bezeichnungen), § 7

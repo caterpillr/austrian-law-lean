@@ -113,6 +113,180 @@
         "AustrianLawLean/FSVG/Beitrag.lean",
         "AustrianLawLean/FSVG/BeitragAllaussagen.lean"
       ]
+    },
+    {
+      "kurz": "FSVG",
+      "gesetzesnummer": "10008423",
+      "art": "§",
+      "nummer": "20c",
+      "dokumentnummer": "NOR40220810",
+      "hash": "sha256:cb17b8482a10f530937e88766c01701c52db2f4fa2ad786dd6a1c33572ef7102",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FSVG/Pensionsfonds.lean"
+      ],
+      "historisch": [
+        "NOR40146620"
+      ]
+    },
+    {
+      "kurz": "FSVG",
+      "gesetzesnummer": "10008423",
+      "art": "§",
+      "nummer": "20d",
+      "dokumentnummer": "NOR40220811",
+      "hash": "sha256:27a51fbd0189a17e50d0fa5f7b2865bb0c9d0ed13238c1868e0781613d348716",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FSVG/Pensionsfonds.lean"
+      ],
+      "historisch": [
+        "NOR40146621"
+      ]
+    },
+    {
+      "kurz": "FSVG",
+      "gesetzesnummer": "10008423",
+      "art": "§",
+      "nummer": "20e",
+      "dokumentnummer": "NOR40146622",
+      "hash": "sha256:8a03e99225f7ac054ca5064497491f496194a016845c23e19d1e4b7d5a8cc843",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FSVG/Pensionsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "FSVG",
+      "gesetzesnummer": "10008423",
+      "art": "§",
+      "nummer": "20f",
+      "dokumentnummer": "NOR40146623",
+      "hash": "sha256:278623c370eaf7114d3f6db1a8823b7f0ebe0cc238f19189d6a058624130915f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FSVG/Pensionsfonds.lean"
+      ]
+    },
+    {
+      "kurz": "FSVG",
+      "gesetzesnummer": "10008423",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40146625",
+      "hash": "sha256:c6cf0ac07eb17899008aa35b7dc37969c38df9f687fd998984e877e93cc2e54b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FSVG/Pensionsfonds.lean",
+        "AustrianLawLean/FSVG/Einbeziehung.lean"
+      ]
+    },
+    {
+      "kurz": "FSVG",
+      "gesetzesnummer": "10008423",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12112663",
+      "hash": "sha256:260291a37aafd790106352a998bbb5a1999031bb77f7eaec7aecabf4c948d080",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FSVG/Einbeziehung.lean"
+      ],
+      "historisch": [
+        "NOR12098438"
+      ]
+    },
+    {
+      "kurz": "FSVG",
+      "gesetzesnummer": "10008423",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40021899",
+      "hash": "sha256:52f117243388f74a60a3c14e780d096a180eb930d11b8def17a3b89cb77106a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FSVG/Einbeziehung.lean"
+      ],
+      "historisch": [
+        "NOR12116140",
+        "NOR12098448"
+      ]
+    },
+    {
+      "kurz": "FSVG",
+      "gesetzesnummer": "10008423",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40210493",
+      "hash": "sha256:5416dff4aa81c6625c0ae0f344065d0131db551928d02ac7f8f291a43395544d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FSVG/Einbeziehung.lean"
+      ],
+      "historisch": [
+        "NOR40259172",
+        "NOR12098453",
+        "NOR40071659"
+      ]
+    },
+    {
+      "kurz": "FSVG",
+      "gesetzesnummer": "10008423",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR12098454",
+      "hash": "sha256:9560d2c53cdb07652eb7939d26c6a9238e0d254e5e087ceb008fd056ff43f7f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FSVG/Einbeziehung.lean"
+      ]
+    },
+    {
+      "kurz": "FSVG",
+      "gesetzesnummer": "10008423",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40146610",
+      "hash": "sha256:629786f76bb7c13d6a736b84b06642bc93550f880cfe6dc908092c45328b2285",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FSVG/Einbeziehung.lean"
+      ]
+    },
+    {
+      "kurz": "FSVG",
+      "gesetzesnummer": "10008423",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40146612",
+      "hash": "sha256:0c2929dd050e30c6110487b1835ac3d79f4f31dd21220c76000241941bfc4596",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FSVG/Einbeziehung.lean"
+      ]
+    },
+    {
+      "kurz": "FSVG",
+      "gesetzesnummer": "10008423",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12098452",
+      "dateien": [
+        "AustrianLawLean/FSVG/Einbeziehung.lean"
+      ],
+      "ausser_kraft": "1997-12-31",
+      "notiz": "außer Kraft mit 31. 12. 1997, nach § 27 Abs 3 weiter anzuwenden"
     }
   ],
   "judikatur": [
