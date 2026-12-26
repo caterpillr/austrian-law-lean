@@ -15,7 +15,64 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean",
         "AustrianLawLean/StmkBaumSchG/Schutz.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StNSchG 2017",
+      "gesetzesnummer": "20001381",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40021195",
+      "hash": "sha256:c32a1aa19d40ced7562c59287cb5b394d9442704cf552877a962f101987a6688",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StNSchG 2017",
+      "gesetzesnummer": "20001381",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40021196",
+      "hash": "sha256:f16993dd0f17cbbf373523bd07114619c91966e33f90024e63c51c000779d3d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StNSchG 2017",
+      "gesetzesnummer": "20001381",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LST40021197",
+      "hash": "sha256:39f218b891798fff28746185a82eb2038ff5b01b580802d461d32aabe47a1a09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StNSchG 2017",
+      "gesetzesnummer": "20001381",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40021198",
+      "hash": "sha256:fbf8709499dce92f3db5942ad7a284c1866a3ea59d01da33bb47c55dfd7884c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
       ],
       "land": "Steiermark"
     }

@@ -1,0 +1,53 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000675",
+  "indizes": [
+    "55 Naturschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ NPG",
+      "gesetzesnummer": "20000675",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40027085",
+      "hash": "sha256:3789e3b9a712cb98b25381ff95e71e7f49ba5db145df2ea29582bc6056af1970",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/DonauAuen.lean",
+        "AustrianLawLean/Nationalparks/Thayatal.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ NPG",
+      "gesetzesnummer": "20000675",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40027086",
+      "hash": "sha256:ed76fd7a73a29d9985bbf92d430743d74e7d297fbd5f286586a47faf981aa51b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/DonauAuen.lean",
+        "AustrianLawLean/Nationalparks/Thayatal.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ NPG",
+      "gesetzesnummer": "20000675",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LNO40006500",
+      "hash": "sha256:8a2082d1261c0e86f9a0d896ab58a9570e80963aa98eefaf36278d0b81d1a2b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/Thayatal.lean"
+      ],
+      "land": "Niederösterreich"
+    }
+  ]
+}

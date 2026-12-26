@@ -60,6 +60,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean",
         "AustrianLawLean/TirNSchG/Baeume.lean"
       ]
     },
@@ -102,6 +103,90 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/TirNSchG/Baeume.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TNSchG 2005",
+      "gesetzesnummer": "20000252",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LTI40021026",
+      "hash": "sha256:7d3c48596dc4ec16b90c0d490c0610cf919a7feeb72083a6360e3dff0cc03928",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TNSchG 2005",
+      "gesetzesnummer": "20000252",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LTI40053217",
+      "hash": "sha256:10b8a8597843929274cfa1ba1103b3ddafe5a1a137280945cae5fd0eeaca4013",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TNSchG 2005",
+      "gesetzesnummer": "20000252",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LTI40037154",
+      "hash": "sha256:bac4b4ab9e552df976053cc373e27c3ba241976e948e5c174b2b0e21918d1490",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TNSchG 2005",
+      "gesetzesnummer": "20000252",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LTI40053218",
+      "hash": "sha256:1b77e93980303d4b95c3ca0053d958e8e298b68848fc1d3392cebd931d5bf00f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TNSchG 2005",
+      "gesetzesnummer": "20000252",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LTI40035606",
+      "hash": "sha256:de232d858ebd4607591d3a5f520d2cfceebdd4fabb44a2f40d51a07039350df5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TNSchG 2005",
+      "gesetzesnummer": "20000252",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LTI40053224",
+      "hash": "sha256:118e8db2d621c20b581bb6bc66a07b82a9e1932329d270759b865afaeb3157ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
       ],
       "land": "Tirol"
     }

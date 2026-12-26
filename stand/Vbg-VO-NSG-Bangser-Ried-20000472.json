@@ -1,0 +1,23 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000472",
+  "indizes": [
+    "60 Natur- und Landschaftsschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Vbg. VO NSG Bangser Ried",
+      "gesetzesnummer": "20000472",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40006505",
+      "hash": "sha256:2230477c2cf943aa7517582cae55bff3f25a193850b9ce7ae598f3f63b3710ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Beispiele.lean"
+      ],
+      "land": "Vorarlberg"
+    }
+  ]
+}
