@@ -3245,11 +3245,15 @@
 | [`SbgVAVbG/Volksabstimmung.lean`](AustrianLawLean/SbgVAVbG/Volksabstimmung.lean) | §§ 6, 7, 11, 12, 14, 16, 17 Sbg. VAVbG (Volksabstimmung) | `kuvert_ja_nein_ungueltig`, `gleichstand_keine_kundmachung`, `zaehle_append`, `ausschreibung_grenzen_sbg` |
 | [`SbgVAVbG/Volksbegehren.lean`](AustrianLawLean/SbgVAVbG/Volksbegehren.lean) | §§ 7, 8, 18, 20 Sbg. VAVbG (Volksbegehren, Fristen) | `sbg_antrag_grenze`, `sbg_zaehlt_grenze`, `sbg_zaehlt_monatsende`, `frist_ohne_verschiebung`, `verlautbarung_grenze`, `sbg_geltung_grenze` |
 | [`SbgVergKG/Nachpruefung.lean`](AustrianLawLean/SbgVergKG/Nachpruefung.lean) | § 13 Abs 1 bis 3 und § 18 S.VKG 2018: Nachprüfungsfristen, Direktvergabe, Entscheidungsfrist sechs Wochen | `sbg_sechs_wochen_grenze` |
+| [`SbgWFG/Eigentum.lean`](AustrianLawLean/SbgWFG/Eigentum.lean) | § 21 Abs 1 Z 2 bis 6, Abs 2 und 4 SWFG 2025 | `grundstueck_grenzen`, `zwoelf_monate`, `austrag_je_voraussetzung` |
+| [`SbgWFG/Einkommen.lean`](AustrianLawLean/SbgWFG/Einkommen.lean) | §§ 13, 14 SWFG 2025 | `paragraph68_fassungen`, `unterhalt_ehegatten`, `personal_zaehlt_nie` |
+| [`SbgWFG/Einstellung.lean`](AustrianLawLean/SbgWFG/Einstellung.lean) | §§ 33, 34, 39 SWFG 2025 | `erweiterte_vom_hauptmietzins`, `einstellung_je_grund`, `pension_ist_ausgenommen` |
 | [`SbgWFG/Foerderungswerber.lean`](AustrianLawLean/SbgWFG/Foerderungswerber.lean) | §§ 8, 9, 11, 14, 21, 22 SWFG 2025 | `grundstueck_400_strikt`, `uebergabe_12_monate`, `flaeche_deckel` |
 | [`SbgWFG/Mietwohnung.lean`](AustrianLawLean/SbgWFG/Mietwohnung.lean) | §§ 23, 25, 26, 27, 29 SWFG 2025 | `hausstand_fassungen`, `wohnheim_fassungen`, `baurecht_uebergang` |
 | [`SbgWFG/Personen.lean`](AustrianLawLean/SbgWFG/Personen.lean) | §§ 3, 11, 12 SWFG 2025 | `ungeborenes_kind_grenze`, `deckel_150`, `alleinerzieher_kinder_offen` |
 | [`SbgWFG/Rueckzahlung.lean`](AustrianLawLean/SbgWFG/Rueckzahlung.lean) | §§ 17, 18, 19 SWFG 2025 | `mehr_als_zuschuss`, `sprung_nach_fuenf_jahren`, `rueckzahlung_monoton` |
 | [`SbgWFG/Vertrag.lean`](AustrianLawLean/SbgWFG/Vertrag.lean) | §§ 37, 39, 49, 50 SWFG 2025 | `altfall_kuendigung`, `annahme_grenzen`, `z4_miete_androhung` |
+| [`SbgWFG/Wohnbedarf.lean`](AustrianLawLean/SbgWFG/Wohnbedarf.lean) | §§ 6, 10, 20 SWFG 2025 | `flaeche_nur_bei_raeumen`, `zustimmung_heilt`, `raeume_tabelle` |
 | [`SbgWFG/Wohnbeihilfe.lean`](AustrianLawLean/SbgWFG/Wohnbeihilfe.lean) | §§ 31, 32, 33, 34 SWFG 2025 | `massgeblicher_rest_hoechstens_viertel`, `rueckwirkend_sechs_monate` |
 | [`SchaumwStG/Aufhebung.lean`](AustrianLawLean/SchaumwStG/Aufhebung.lean) | §§ 3, 41, 48k SchaumwStG 1995, § 53 Abs 7 und 8 BierStG 2022, BGBl. I Nr. 227/2021 (Issue Nr. 120) | `altes_gesetz_bis_2021`, `saetze_gleich`, `betrag_unabhaengig_von_fassung`, `verbringen_wein_uebergang` |
 | [`SchBG/Aenderung.lean`](AustrianLawLean/SchBG/Aenderung.lean) | §§ 17 bis 20 SchBG, BVwG I413 2296270-1 | `erhoehung_nie_negativ`, `abbruch_i413`, `meldepflichtig_ohne_unterhalt` |

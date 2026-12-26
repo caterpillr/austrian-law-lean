@@ -3832,11 +3832,15 @@ import AustrianLawLean.SbgVAVbG.Antrag
 import AustrianLawLean.SbgVAVbG.Volksabstimmung
 import AustrianLawLean.SbgVAVbG.Volksbegehren
 import AustrianLawLean.SbgVergKG.Nachpruefung
+import AustrianLawLean.SbgWFG.Eigentum
+import AustrianLawLean.SbgWFG.Einkommen
+import AustrianLawLean.SbgWFG.Einstellung
 import AustrianLawLean.SbgWFG.Foerderungswerber
 import AustrianLawLean.SbgWFG.Mietwohnung
 import AustrianLawLean.SbgWFG.Personen
 import AustrianLawLean.SbgWFG.Rueckzahlung
 import AustrianLawLean.SbgWFG.Vertrag
+import AustrianLawLean.SbgWFG.Wohnbedarf
 import AustrianLawLean.SbgWFG.Wohnbeihilfe
 import AustrianLawLean.SchaumwStG.Aufhebung
 import AustrianLawLean.SchBG.Aenderung
