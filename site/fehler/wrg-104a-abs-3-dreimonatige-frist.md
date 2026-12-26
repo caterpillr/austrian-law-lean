@@ -9,7 +9,7 @@ kurz: Seit 2014 geht es zum Verwaltungsgericht und dann in Revision; der letzte 
 
 ## Wortlaut vorher
 
-Bis 31. Dezember 2013 (`NOR40127570`), § 104a Abs 3, Sätze 3 und 5:
+Bis 31. Dezember 2013 (`NOR40153642`), § 104a Abs 3, Sätze 3 und 5:
 
 > „Die Beschwerdefrist beträgt in diesen Fällen – in Abweichung von § 26 Abs. 1 VwGG – drei Monate.“
 

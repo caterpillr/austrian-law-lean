@@ -3,6 +3,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.WRG.Erloeschen28
 import AustrianLawLean.WRG.Zustaendigkeit98
+import AustrianLawLean.WRG.Zwangsrechte60
 
 /-!
 # Widerstreit, Inhalt der Bewilligung und Baufristen (§§ 109, 111, 111a, 112, 113 WRG)
@@ -67,8 +68,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 26. Dezember 2026 im RIS (Justiz und VwGH, Normsuche); gelesen:
-* VwGH Ra 2021/07/0002 (`ECLI:AT:VWGH:2021:RA2021070002.L05`): Widerstreit gibt es nur zwischen Wasserbenutzungen.
-* VwGH Ra 2021/07/0097 (`ECLI:AT:VWGH:2021:RA2021070097.L02`): neue Projekte nur bis zur Anberaumung der Verhandlung.
+* VwGH Ra 2021/07/0002 (`ECLI:AT:VWGH:2023:RA2021070002.L05`): Widerstreit gibt es nur zwischen Wasserbenutzungen.
+* VwGH Ra 2021/07/0097 (`ECLI:AT:VWGH:2022:RA2021070097.L02`): neue Projekte nur bis zur Anberaumung der Verhandlung.
 * VwGH Ro 2025/07/0006 (`ECLI:AT:VWGH:2026:RO2025070006.J07`): Der Eingriff in die private Wassernutzung nach § 5 Abs 2 ist kein Eingriff in fremden Grund; § 111 Abs 4 gilt dafür nicht, es braucht Zustimmung oder Zwangsrecht.
 * VwGH Ro 2025/07/0006 (`ECLI:AT:VWGH:2026:RO2025070006.J23`): § 111 Abs 4 ist keine zwangsweise Begründung, sondern stillschweigende Zustimmung durch das Unterlassen rechtzeitiger Einwendungen.
 * VwGH Ro 2025/07/0006 (`ECLI:AT:VWGH:2026:RO2025070006.J24`): Die Rechtsfolge tritt mit der Bewilligung ein, ein Ausspruch ist nicht nötig; vollstreckbar ist er nur bei eindeutiger Bestimmung.
@@ -90,13 +91,15 @@ Abgefragt am 26. Dezember 2026 im RIS (Justiz und VwGH, Normsuche); gelesen:
 ## Annahmen
 
 * Ob Gründe triftig sind, ein Interesse unerheblich oder eine Vereinbarung getroffen ist, gibt der Aufrufer als Wertung an.
-* Kalender nach § 33 AVG für die Jahresfrist des § 111 Abs 4; fällt das Ende auf einen freien Tag, ist die Antwort am nächsten Werktag `offen` (verfahrensrechtlich oder materiell).
+* Die Jahresfrist des § 111 Abs 4 rechnet `WRG.Zwangsrechte60.fristgerecht` (Wochenende, Feiertage, Postlauf, Frühjahr 2020); der Antrag am Tag nach einem freien Ende ist rechtzeitig, weil beide Lesarten (§ 33 Abs 2 AVG, Art 5 EuFrÜb) gleich ausgehen.
+* Die Verlängerung nach § 112 Abs 2 ist ‚vor Ablauf‘ anzusuchen: Ob sich ein Ablauf an einem freien Tag verschiebt, ist nicht entschieden (dazwischen `offen`); der Postlauf allein ergibt `offen`, ebenso ein Ablauf vom 22. März bis 30. April 2020.
+* Vorhaben nach § 111a: Ohne Rechtskraft der letzten Detailgenehmigung hat die 15-Jahres-Frist nicht begonnen.
 
 ## Befunde
 
 * **Befund in Alltagssprache (`wrg_dienstbarkeit_nur_alle`):** Die Dienstbarkeit für eine Leitung oder Anlage über fremden Grund gilt nur dann von selbst als eingeräumt, wenn alle Voraussetzungen vorliegen: unerheblich, keine Einwendung, kein Antrag, keine Vereinbarung.
 * **Befund in Alltagssprache (`wrg_112_verlaengerung_vor_ablauf`):** Eine Baufrist kann nur verlängert werden, wenn vor ihrem Ablauf darum angesucht wird; ein Anspruch darauf besteht auch dann nicht.
-* **Befund in Alltagssprache (`wrg_112_wie_erloeschen`):** Wer die Baufrist bei einer Wasserbenutzungsanlage versäumt, verliert das Wasserrecht, außer die Behörde sieht bei der Überprüfung davon ab.
+* **Befund in Alltagssprache (`wrg_112_erloeschen_mit_absehen`):** Wer die Baufrist bei einer Wasserbenutzungsanlage versäumt, verliert das Wasserrecht, außer die Behörde sieht bei der Überprüfung davon ab.
 
 ## Nicht modelliert
 
@@ -125,7 +128,7 @@ Die Ergänzung der Unterlagen im UVP-Verfahren, der Inhalt des Bescheids im Einz
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 109 bis 113 WRG: Widerstreit, Dienstbarkeit, Baufristen | `wrg_dienstbarkeit_nur_alle`, `wrg_112_verlaengerung_vor_ablauf`, `wrg_112_wie_erloeschen`
+-- Modultabelle: §§ 109 bis 113 WRG: Widerstreit, Dienstbarkeit, Baufristen | `wrg_dienstbarkeit_nur_alle`, `wrg_112_verlaengerung_vor_ablauf`, `wrg_112_erloeschen_mit_absehen`
 
 set_option autoImplicit false
 
@@ -133,7 +136,7 @@ namespace AustrianLawLean.WRG.Bewilligung109
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.AVG.Fristen (Kalender Tag verschiebe maxVerschiebung kalender2026)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 open AustrianLawLean.WRG.Zustaendigkeit98 (Behoerde zustaendigBeiMehreren)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ofBool)
 
@@ -225,26 +228,20 @@ theorem wrg_dienstbarkeit_nur_alle :
     nichtig .nein = .ja ∧
     zwangsrechtsbescheid .nein = .gesondert := by decide
 
-/-- **§ 111 Abs 4 Satz 2:** Entschädigung mangels Übereinkunft binnen Jahresfrist nach Fertigstellung. Endet die Frist an einem freien Tag und wird erst am
-    nächsten Werktag beantragt, ist die Antwort `offen`.
-    Fertigstellung vor 2000 (die Tageszählung beginnt dort) und ein Antrag vor der Fertigstellung: `offen`.
+/-- **§ 111 Abs 4 Satz 2:** Entschädigung mangels Übereinkunft binnen Jahresfrist nach Fertigstellung. `eingelangt`: Tag des Einlangens, `zurPost`: Tag
+    der Aufgabe zur Post. Rechnung mit `WRG.Zwangsrechte60.fristgerecht` (freie Tage, Postlauf, Frühjahr 2020, Beginn vor 2000).
     @key p111/abs4/satz2 -/
-def entschaedigungRechtzeitig (k : Kalender) (fertigstellung : Datum) (geltendGemacht : Tag) : Wertung :=
-  if fertigstellung.jahr < 2000 then .offen
-  else if geltendGemacht < fertigstellung.toTag then .offen
-  else
-    let ende := (fertigstellung.plusJahre 1).toTag
-    if geltendGemacht ≤ ende then .ja
-    else if geltendGemacht ≤ verschiebe k maxVerschiebung ende then .offen
-    else .nein
+def entschaedigungRechtzeitig (fertigstellung eingelangt : Datum) (zurPost : Option Datum) : Wertung :=
+  AustrianLawLean.WRG.Zwangsrechte60.fristgerecht fertigstellung (fertigstellung.plusJahre 1) eingelangt zurPost
 
-/-- **Satz (Jahresfrist):** Fertigstellung am 7. März 2025: am 7. März 2026 (Samstag) rechtzeitig, am 9. März offen, am 10. März nicht. -/
+/-- **Satz (Jahresfrist):** Fertigstellung am 7. März 2025: am 9. März 2026 (Montag nach Samstag) rechtzeitig, am 10. März nicht, außer der Antrag
+    wurde noch rechtzeitig zur Post gegeben (dann offen). -/
 theorem wrg_111_jahresfrist :
-    entschaedigungRechtzeitig kalender2026 ⟨2025, 3, 7⟩ (Datum.toTag ⟨2026, 3, 7⟩) = .ja ∧
-    entschaedigungRechtzeitig kalender2026 ⟨2025, 3, 7⟩ (Datum.toTag ⟨2026, 3, 9⟩) = .offen ∧
-    entschaedigungRechtzeitig kalender2026 ⟨2025, 3, 7⟩ (Datum.toTag ⟨2026, 3, 10⟩) = .nein ∧
-    entschaedigungRechtzeitig kalender2026 ⟨1999, 3, 7⟩ (Datum.toTag ⟨2026, 3, 10⟩) = .offen ∧
-    entschaedigungRechtzeitig kalender2026 ⟨2025, 3, 7⟩ (Datum.toTag ⟨2025, 3, 6⟩) = .offen := by decide +kernel
+    entschaedigungRechtzeitig ⟨2025, 3, 7⟩ ⟨2026, 3, 7⟩ none = .ja ∧ entschaedigungRechtzeitig ⟨2025, 3, 7⟩ ⟨2026, 3, 9⟩ none = .ja ∧
+    entschaedigungRechtzeitig ⟨2025, 3, 7⟩ ⟨2026, 3, 10⟩ none = .nein ∧ entschaedigungRechtzeitig ⟨2025, 3, 7⟩ ⟨2026, 3, 11⟩ (some ⟨2026, 3, 9⟩) = .offen ∧
+    entschaedigungRechtzeitig ⟨1999, 3, 7⟩ ⟨2026, 3, 10⟩ none = .offen ∧ entschaedigungRechtzeitig ⟨2025, 3, 7⟩ ⟨2025, 3, 6⟩ none = .offen ∧
+    entschaedigungRechtzeitig ⟨2019, 4, 10⟩ ⟨2020, 5, 15⟩ none = .offen ∧ entschaedigungRechtzeitig ⟨2019, 2, 10⟩ ⟨2020, 5, 15⟩ none = .nein := by
+  decide +kernel
 
 /-- **§ 111a Abs 1 Satz 1:** Auf Antrag ist das Verfahren auf die grundsätzliche Zulässigkeit zu beschränken, wenn das Vorhaben wegen seiner Größe nicht
     von vornherein in allen Einzelheiten überschaubar ist.
@@ -295,34 +292,53 @@ inductive Verlaengerung where
   | offen
   deriving DecidableEq, Repr
 
-/-- **§ 112 Abs 2 Satz 1:** Verlängerung aus triftigen Gründen, wenn vor Ablauf angesucht wird (der Ablauftag selbst zählt noch als vor Ablauf).
-    @key p112/abs2/satz1 -/
-def verlaengerung (ansuchen ablauf : Datum) (triftigeGruende : Wertung) : Verlaengerung :=
-  if Datum.lt ablauf ansuchen then .zuSpaet
-  else match triftigeGruende with
-    | .ja => .kannVerlaengert
-    | .nein => .nichtNachAbs2
+/-- **§ 112 Abs 2 Satz 1:** Wurde ‚vor ihrem Ablauf‘ um Verlängerung angesucht? Bis zum Ablauftag einschließlich ja. Danach: Ob ein freier letzter Tag
+    auf den nächsten Werktag rückt, ist nicht entschieden, dazwischen `offen`; hilft nur der Postlauf oder liegt der Ablauf im Frühjahr 2020, `offen`.
+    Ablauf oder Ansuchen vor 2000 (dafür rechnet der Kalender nicht) und Postaufgabe nach dem Einlangen: `offen`. -/
+def ansuchenVorAblauf (ansuchen ablauf : Datum) (zurPost : Option Datum) : Wertung :=
+  if Datum.lt ablauf ⟨2000, 1, 1⟩ || Datum.lt ansuchen ⟨2000, 1, 1⟩ || (zurPost.map (fun d => Datum.lt ansuchen d)).getD false then .offen
+  else match rechtzeitigMitOderOhneVerschiebung ablauf ansuchen with
+    | .ja => .ja
     | .offen => .offen
+    | .nein =>
+      if (zurPost.map (fun d => decide (rechtzeitigMitOderOhneVerschiebung ablauf d ≠ .nein))).getD false
+          || (Datum.le ⟨2020, 3, 22⟩ ablauf && Datum.le ablauf ⟨2020, 4, 30⟩) then .offen
+      else .nein
+
+/-- **§ 112 Abs 2 Satz 1:** Verlängerung aus triftigen Gründen, wenn vor Ablauf angesucht wird.
+    @key p112/abs2/satz1 -/
+def verlaengerung (ansuchen ablauf : Datum) (zurPost : Option Datum) (triftigeGruende : Wertung) : Verlaengerung :=
+  match ansuchenVorAblauf ansuchen ablauf zurPost, triftigeGruende with
+  | .nein, _ => .zuSpaet
+  | _, .nein => .nichtNachAbs2
+  | .ja, .ja => .kannVerlaengert
+  | .ja, .offen => .offen
+  | .offen, _ => .offen
 
 /-- **§ 112 Abs 2 Satz 2 und 3:** Bei rechtzeitigem Ansuchen ist der Ablauf gehemmt bis zur Entscheidung der Behörde, bei Anrufung der Gerichte gegen die
     Abweisung verlängert bis zu deren Entscheidung.
     @key p112/abs2/satz2
     @key p112/abs2/satz3 -/
-def ablaufOffen (ansuchen ablauf : Datum) (behoerdeEntschieden gerichtAngerufen gerichtEntschieden : Wertung) : Wertung :=
-  if Datum.lt ablauf ansuchen then .nein
-  else oder (nicht behoerdeEntschieden) (und gerichtAngerufen (nicht gerichtEntschieden))
+def ablaufOffen (ansuchen ablauf : Datum) (zurPost : Option Datum) (behoerdeEntschieden gerichtAngerufen gerichtEntschieden : Wertung) : Wertung :=
+  und (ansuchenVorAblauf ansuchen ablauf zurPost) (oder (nicht behoerdeEntschieden) (und gerichtAngerufen (nicht gerichtEntschieden)))
 
 /-- **§ 112 Abs 2 Satz 4:** Bei Änderung während der Ausführung sind die Baufristen im neuen Bescheid soweit erforderlich neu zu bestimmen.
     @key p112/abs2/satz4 -/
 def baufristenNeu (waehrendAusfuehrungGeaendert erforderlich : Wertung) : Wertung := und waehrendAusfuehrungGeaendert erforderlich
 
-/-- **§ 112 Abs 3:** Bauvollendungsfristen höchstens 15 Jahre ab Rechtskraft; bei Vorhaben nach § 111a ab Rechtskraft der letzten Detailgenehmigung.
-    Eine Frist vor der Rechtskraft ist unmöglich, und eine Rechtskraft vor 2014 liegt vor der gelesenen Fassung (beides `none`).
+/-- **§ 112 Abs 3:** Bauvollendungsfristen höchstens 15 Jahre ab Rechtskraft; bei Vorhaben nach § 111a (`nachParagraph111a`) ab Rechtskraft der letzten
+    Detailgenehmigung, vorher hat die Frist nicht begonnen (`none`). `none` auch bei unmöglichen Angaben (Detailgenehmigung ohne § 111a oder vor der
+    Rechtskraft der Bewilligung, Frist vor dem Beginn) und bei Rechtskraft vor 2014 (vor der gelesenen Fassung).
     @key p112/abs3/satz1
     @key p112/abs3/satz2 -/
-def bauvollendungsfristInHoechstfrist (rechtskraftBewilligung : Datum) (letzteDetailgenehmigung : Option Datum) (frist : Datum) : Option Bool :=
-  let beginn := letzteDetailgenehmigung.getD rechtskraftBewilligung
-  if Datum.lt frist beginn || Datum.lt rechtskraftBewilligung ⟨2014, 1, 1⟩ then none else some (Datum.le frist (beginn.plusJahre 15))
+def bauvollendungsfristInHoechstfrist (rechtskraftBewilligung : Datum) (nachParagraph111a : Bool) (letzteDetailgenehmigung : Option Datum)
+    (frist : Datum) : Option Bool :=
+  let beginn : Option Datum :=
+    if nachParagraph111a then letzteDetailgenehmigung.filter (fun d => !Datum.lt d rechtskraftBewilligung)
+    else if letzteDetailgenehmigung.isSome then none else some rechtskraftBewilligung
+  match beginn with
+  | none => none
+  | some b => if Datum.lt frist b || Datum.lt rechtskraftBewilligung ⟨2014, 1, 1⟩ then none else some (Datum.le frist (b.plusJahre 15))
 
 /-- **§ 112 Abs 1 Satz 1 und 3:** Fristen sind kalendermäßig zu bestimmen; ihre Nichteinhaltung bei Wasserbenutzungsanlagen führt zum Erlöschen, außer die
     Behörde sieht nach § 121 Abs 1 letzter Satz davon ab.
@@ -344,21 +360,42 @@ def betriebGesperrt (bauvollendungAngezeigt bedingungUeberpruefung ueberprueft :
 
 /-- **Satz (Verlängerung nur vor Ablauf):** -/
 theorem wrg_112_verlaengerung_vor_ablauf :
-    verlaengerung ⟨2026, 3, 5⟩ ⟨2026, 3, 5⟩ .ja = .kannVerlaengert ∧ verlaengerung ⟨2026, 3, 6⟩ ⟨2026, 3, 5⟩ .ja = .zuSpaet ∧
-    verlaengerung ⟨2026, 3, 1⟩ ⟨2026, 3, 5⟩ .nein = .nichtNachAbs2 ∧
-    ablaufOffen ⟨2026, 3, 1⟩ ⟨2026, 3, 5⟩ .nein .nein .nein = .ja ∧ ablaufOffen ⟨2026, 3, 1⟩ ⟨2026, 3, 5⟩ .ja .ja .nein = .ja ∧
-    ablaufOffen ⟨2026, 3, 1⟩ ⟨2026, 3, 5⟩ .ja .nein .nein = .nein ∧ ablaufOffen ⟨2026, 3, 6⟩ ⟨2026, 3, 5⟩ .nein .nein .nein = .nein ∧
+    verlaengerung ⟨2026, 3, 5⟩ ⟨2026, 3, 5⟩ none .ja = .kannVerlaengert ∧ verlaengerung ⟨2026, 3, 6⟩ ⟨2026, 3, 5⟩ none .ja = .zuSpaet ∧
+    verlaengerung ⟨2026, 3, 1⟩ ⟨2026, 3, 5⟩ none .nein = .nichtNachAbs2 ∧ verlaengerung ⟨2026, 3, 1⟩ ⟨2026, 3, 5⟩ none .offen = .offen ∧
+    ablaufOffen ⟨2026, 3, 1⟩ ⟨2026, 3, 5⟩ none .nein .nein .nein = .ja ∧ ablaufOffen ⟨2026, 3, 1⟩ ⟨2026, 3, 5⟩ none .ja .ja .nein = .ja ∧
+    ablaufOffen ⟨2026, 3, 1⟩ ⟨2026, 3, 5⟩ none .ja .nein .nein = .nein ∧ ablaufOffen ⟨2026, 3, 6⟩ ⟨2026, 3, 5⟩ none .nein .nein .nein = .nein ∧
     baufristenNeu .ja .nein = .nein := by decide +kernel
 
-/-- **Satz (15 Jahre):** Rechtskraft am 5. März 2015: 5. März 2030 ja, 6. März nein; mit späterer Detailgenehmigung zählt diese. -/
-theorem wrg_112_hoechstfrist :
-    bauvollendungsfristInHoechstfrist ⟨2015, 3, 5⟩ none ⟨2030, 3, 5⟩ = some true ∧ bauvollendungsfristInHoechstfrist ⟨2015, 3, 5⟩ none ⟨2030, 3, 6⟩ = some false ∧
-    bauvollendungsfristInHoechstfrist ⟨2015, 3, 5⟩ (some ⟨2018, 3, 5⟩) ⟨2033, 3, 5⟩ = some true ∧
-    bauvollendungsfristInHoechstfrist ⟨2011, 3, 5⟩ none ⟨2014, 3, 6⟩ = none ∧ bauvollendungsfristInHoechstfrist ⟨2015, 3, 5⟩ none ⟨2014, 3, 5⟩ = none := by decide +kernel
+/-- **Satz (Ablauf am freien Tag):** Endet die Frist am Samstag, dem 7. März 2026, ist ein Ansuchen am Montag `offen`, am Dienstag zu spät, außer die Post
+    wurde rechtzeitig genutzt; ein Ablauf im Frühjahr 2020 bleibt `offen`. -/
+theorem wrg_112_freier_ablauf :
+    verlaengerung ⟨2026, 3, 9⟩ ⟨2026, 3, 7⟩ none .ja = .offen ∧ verlaengerung ⟨2026, 3, 9⟩ ⟨2026, 3, 7⟩ none .nein = .nichtNachAbs2 ∧
+    verlaengerung ⟨2026, 3, 10⟩ ⟨2026, 3, 7⟩ none .ja = .zuSpaet ∧ verlaengerung ⟨2026, 3, 10⟩ ⟨2026, 3, 7⟩ (some ⟨2026, 3, 9⟩) .ja = .offen ∧
+    verlaengerung ⟨2026, 3, 10⟩ ⟨2026, 3, 7⟩ (some ⟨2026, 3, 10⟩) .ja = .zuSpaet ∧
+    verlaengerung ⟨2026, 3, 1⟩ ⟨2026, 3, 7⟩ (some ⟨2026, 3, 2⟩) .ja = .offen ∧
+    verlaengerung ⟨2020, 4, 20⟩ ⟨2020, 4, 1⟩ none .ja = .offen ∧ verlaengerung ⟨2020, 5, 20⟩ ⟨2020, 5, 1⟩ none .ja = .zuSpaet ∧
+    verlaengerung ⟨2000, 3, 1⟩ ⟨1999, 3, 5⟩ none .ja = .offen ∧
+    ablaufOffen ⟨2026, 3, 9⟩ ⟨2026, 3, 7⟩ none .nein .nein .nein = .offen ∧
+    ansuchenVorAblauf ⟨2000, 1, 1⟩ ⟨2000, 1, 1⟩ none = .ja ∧ ansuchenVorAblauf ⟨1999, 12, 31⟩ ⟨2000, 1, 1⟩ none = .offen ∧
+    ansuchenVorAblauf ⟨1999, 12, 30⟩ ⟨1999, 12, 31⟩ none = .offen ∧ ansuchenVorAblauf ⟨2000, 1, 1⟩ ⟨1999, 12, 31⟩ none = .offen ∧
+    ansuchenVorAblauf ⟨2020, 5, 20⟩ ⟨2020, 3, 22⟩ none = .offen ∧ ansuchenVorAblauf ⟨2020, 5, 20⟩ ⟨2020, 4, 30⟩ none = .offen := by decide +kernel
 
-/-- **Satz (§ 112 und § 27):** Die versäumte Baufrist führt nach § 27 Abs 1 lit f zum Erlöschen (`WRG.Erloeschen28`), und § 112 Abs 1 Satz 3 sagt dasselbe
-    für eine Wasserbenutzungsanlage ohne Verzicht der Behörde. -/
-theorem wrg_112_wie_erloeschen :
+/-- **Satz (15 Jahre):** Rechtskraft am 5. März 2015: 5. März 2030 ja, 6. März nein; bei § 111a zählt die letzte Detailgenehmigung, ohne sie beginnt
+    nichts. -/
+theorem wrg_112_hoechstfrist :
+    bauvollendungsfristInHoechstfrist ⟨2015, 3, 5⟩ false none ⟨2030, 3, 5⟩ = some true ∧
+    bauvollendungsfristInHoechstfrist ⟨2015, 3, 5⟩ false none ⟨2030, 3, 6⟩ = some false ∧
+    bauvollendungsfristInHoechstfrist ⟨2015, 3, 5⟩ true (some ⟨2018, 3, 5⟩) ⟨2033, 3, 5⟩ = some true ∧
+    bauvollendungsfristInHoechstfrist ⟨2015, 3, 5⟩ true none ⟨2030, 3, 5⟩ = none ∧
+    bauvollendungsfristInHoechstfrist ⟨2015, 3, 5⟩ false (some ⟨2018, 3, 5⟩) ⟨2033, 3, 5⟩ = none ∧
+    bauvollendungsfristInHoechstfrist ⟨2015, 3, 5⟩ true (some ⟨2015, 3, 4⟩) ⟨2030, 3, 5⟩ = none ∧
+    bauvollendungsfristInHoechstfrist ⟨2015, 3, 5⟩ true (some ⟨2015, 3, 5⟩) ⟨2030, 3, 5⟩ = some true ∧
+    bauvollendungsfristInHoechstfrist ⟨2011, 3, 5⟩ false none ⟨2014, 3, 6⟩ = none ∧
+    bauvollendungsfristInHoechstfrist ⟨2015, 3, 5⟩ false none ⟨2014, 3, 5⟩ = none := by decide +kernel
+
+/-- **Satz (§ 112 und § 27):** Die versäumte Baufrist führt nach § 27 Abs 1 lit f zum Erlöschen. § 112 Abs 1 Satz 3 nimmt davon den Fall aus, dass die
+    Behörde nach § 121 Abs 1 letzter Satz absieht; `WRG.Erloeschen28.erlischt` kennt diese Ausnahme nicht. -/
+theorem wrg_112_erloeschen_mit_absehen :
     AustrianLawLean.WRG.Erloeschen28.erlischt (.baufristVersaeumt true true) = true ∧
     erloschenBeiFristversaeumnis .ja .ja .nein = .ja ∧ erloschenBeiFristversaeumnis .ja .ja .ja = .nein ∧
     erloschenBeiFristversaeumnis .nein .ja .nein = .nein ∧ grundsatzAusserKraft .ja .nein = .ja ∧ grundsatzAusserKraft .ja .ja = .nein ∧
@@ -387,9 +424,9 @@ theorem wrg_113 : privateinwendung .ja = .einigungBeurkunden ∧ privateinwendun
 theorem wrg_109_bis_112_raender :
     widerstreitRechtzeitig ⟨2026, 4, 1⟩ (.keineVerhandlung ⟨2026, 4, 1⟩) = true ∧ vorzugVorab .ja .nein .ja = .nein ∧
     zwangsrechtsbescheid .ja = .imBewilligungsbescheid ∧ einwendungsweg .nein .ja = .grundsatzverfahren ∧
-    ablaufOffen ⟨2026, 3, 5⟩ ⟨2026, 3, 5⟩ .nein .nein .nein = .ja ∧
-    entschaedigungRechtzeitig kalender2026 ⟨2000, 3, 7⟩ (Datum.toTag ⟨2000, 3, 7⟩) = .ja ∧
-    bauvollendungsfristInHoechstfrist ⟨2014, 1, 1⟩ none ⟨2014, 1, 1⟩ = some true ∧
-    bauvollendungsfristInHoechstfrist ⟨2013, 12, 31⟩ none ⟨2020, 1, 1⟩ = none := by decide +kernel
+    ablaufOffen ⟨2026, 3, 5⟩ ⟨2026, 3, 5⟩ none .nein .nein .nein = .ja ∧
+    entschaedigungRechtzeitig ⟨2000, 3, 7⟩ ⟨2000, 3, 7⟩ none = .ja ∧
+    bauvollendungsfristInHoechstfrist ⟨2014, 1, 1⟩ false none ⟨2014, 1, 1⟩ = some true ∧
+    bauvollendungsfristInHoechstfrist ⟨2013, 12, 31⟩ false none ⟨2020, 1, 1⟩ = none := by decide +kernel
 
 end AustrianLawLean.WRG.Bewilligung109

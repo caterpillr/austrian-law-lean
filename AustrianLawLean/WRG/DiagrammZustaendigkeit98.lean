@@ -11,6 +11,8 @@ Der Baum ist ein Wert: Fragen mit je einem Teilbaum für ‚ja‘ und ‚nein‘
 ## Grenzen
 
 * Offene Angaben (etwa ‚erheblich‘) entscheidet der Baum nicht; wo das Modell offen bleibt, ist der Baum nicht anzuwenden.
+* Der Baum betrifft Bewilligung und Entscheidung, nicht die Gewässeraufsicht (§ 131) und nicht die Altfälle bevorzugter Wasserbauten (§ 100 Abs 2);
+  beide stehen als Text unter dem Bild.
 * Nicht im Baum: die Zuständigkeit des Bürgermeisters, die Eisenbahnbehörde (§ 127), mehrere Behörden (§ 101) und die Delegation an die nachgeordnete Behörde.
 
 ## Befunde
@@ -52,21 +54,9 @@ def auswerten (s : Sache) : Baum → Behoerde
   | .blatt e => e
   | .frage f j n => if f.test s then auswerten s j else auswerten s n
 
-def fragAltfall : Frage :=
-  { id := "altfall"
-    text := "Vor dem 1. Juli 1990 als\nbevorzugter Wasserbau erklärt und\nbewilligt, Baubeginn davor,\nÜberprüfung noch nicht rechtskräftig?\n§ 100 Abs 2 WRG"
-    test := fun s => s.bevorzugterAltfall == .ja
-    decl := ``bmZustaendig, dok := "NOR40191817" }
-
-def fragAufsicht : Frage :=
-  { id := "aufsicht"
-    text := "Geht es um die\nGewässeraufsicht?\n§ 100 Abs 1 WRG"
-    test := fun s => s.gewaesseraufsicht == .ja
-    decl := ``bmZustaendig, dok := "NOR40191817" }
-
 def fragWerke : Frage :=
   { id := "werke"
-    text := "Kraftwerk an der Donau, erklärtes\nGroßkraftwerk oder Sperre über\n30 m Höhe oder mehr als 5 Millionen\nm³ Wasser?\n§ 100 Abs 1 lit b bis d WRG"
+    text := "Kraftwerk an der Donau, als\nGroßkraftwerk erklärtes Kraftwerk\noder Sperre über 30 m Höhe oder\nmit mehr als 5 Millionen m³ Wasser?\n§ 100 Abs 1 lit b bis d WRG"
     test := fun s => bmWerke s == .ja
     decl := ``bmWerke, dok := "NOR40191817" }
 
@@ -78,13 +68,13 @@ def fragVersorgungBM : Frage :=
 
 def fragRaum : Frage :=
   { id := "raum"
-    text := "Erhebliche Auswirkungen auf\nandere Staaten, oder Vorhaben bzw.\nZwangsverband über zwei oder mehr\nLänder?\n§ 100 Abs 1 lit e, g, h WRG"
+    text := "Erhebliche Auswirkungen auf\nGewässer anderer Staaten, oder\ngroßräumige Verbesserung des Wasser-\nhaushalts oder Zwangsverband,\njeweils über zwei oder mehr Länder?\n§ 100 Abs 1 lit e, g, h WRG"
     test := fun s => bmRaum s == .ja
     decl := ``bmRaum, dok := "NOR40191817" }
 
 def fragZugewiesenBM : Frage :=
   { id := "zugewiesenBM"
-    text := "Weist eine besondere Bestimmung\ndes WRG die Sache dem\nBundesminister zu?\n§ 100 Abs 1 lit a WRG"
+    text := "Nennt eine andere Stelle des\nGesetzes dafür ausdrücklich den\nBundesminister?\n§ 100 Abs 1 lit a WRG"
     test := fun s => s.zugewiesenBM == .ja
     decl := ``bmListe, dok := "NOR40191817" }
 
@@ -96,7 +86,7 @@ def fragKraft : Frage :=
 
 def fragVersorgungLH : Frage :=
   { id := "versorgungLH"
-    text := "Wasserversorgung: mehr als 300 l/min\naus Grundwasser oder Quellen, mehr als\n1 000 l/min aus anderen Gewässern\n(nicht bei Bewässerung), oder für mehr\nals 15 000 Einwohner?\n§ 99 Abs 1 lit c WRG"
+    text := "Wasserversorgung für mehr als\n15 000 Einwohner? Oder (nicht bei\nBewässerung) Entnahme von mehr als\n300 l/min aus Grundwasser oder Quellen\nbzw. 1 000 l/min aus Flüssen und Seen?\n§ 99 Abs 1 lit c WRG"
     test := fun s => lhVersorgung s == .ja
     decl := ``lhVersorgung, dok := "NOR40152040" }
 
@@ -108,7 +98,7 @@ def fragAbwasser : Frage :=
 
 def fragZuordnungLH : Frage :=
   { id := "zuordnungLH"
-    text := "Dem Landeshauptmann besonders\nzugewiesen, Grenzgewässer gegen\ndas Ausland, oder Angelegenheit\neines Wasserverbandes oder einer\nZwangsgenossenschaft (nicht deren\nAnlagen)?\n§ 99 Abs 1 lit a, e WRG"
+    text := "Grenzgewässer zum Ausland, vom\nGesetz dem Landeshauptmann zugewiesen\noder Angelegenheit eines Wasserverbands\noder einer Zwangsgenossenschaft\n(nicht deren Anlagen)?\n§ 99 Abs 1 lit a, e WRG"
     test := fun s => s.zugewiesenLH == .ja || und s.verbandAngelegenheit (nicht s.verbandAnlage) == .ja
     decl := ``lhListe, dok := "NOR40152040" }
 
@@ -121,20 +111,14 @@ def lhBaum : Baum :=
 
 /-- Der ganze Baum. -/
 def baum : Baum :=
-  .frage fragAltfall (.blatt .bundesminister)
-    (.frage fragAufsicht lhBaum
-      (.frage fragWerke (.blatt .bundesminister)
-        (.frage fragVersorgungBM (.blatt .bundesminister)
-          (.frage fragRaum (.blatt .bundesminister)
-            (.frage fragZugewiesenBM (.blatt .bundesminister) lhBaum)))))
+  .frage fragWerke (.blatt .bundesminister)
+    (.frage fragVersorgungBM (.blatt .bundesminister)
+      (.frage fragRaum (.blatt .bundesminister)
+        (.frage fragZugewiesenBM (.blatt .bundesminister) lhBaum)))
 
 private theorem oder_eq_ja (a b : Wertung) : oder a b = .ja ↔ a = .ja ∨ b = .ja := by cases a <;> cases b <;> decide
 
 private theorem oder_eq_nein (a b : Wertung) : oder a b = .nein ↔ a = .nein ∧ b = .nein := by cases a <;> cases b <;> decide
-
-private theorem und_nicht_eq_nein (a l : Wertung) : und (nicht a) l = .nein → a = .ja ∨ l = .nein := by cases a <;> cases l <;> decide
-
-private theorem und_nicht_eq_ja (a l : Wertung) : und (nicht a) l = .ja → a = .nein ∧ l = .ja := by cases a <;> cases l <;> decide
 
 private theorem ofBool_eq_ja (b : Bool) : ofBool b = .ja ↔ b = true := by cases b <;> decide
 
@@ -146,38 +130,38 @@ private theorem auswerten_lh (s : Sache) : auswerten s lhBaum = if lhListe s = .
   by_cases h1 : 500 < s.wasserkraftKw <;> by_cases h2 : lhVersorgung s = .ja <;> by_cases h3 : 20000 < s.abwasserEw60 <;>
     by_cases h4 : s.zugewiesenLH = .ja <;> by_cases h5 : und s.verbandAngelegenheit (nicht s.verbandAnlage) = .ja <;> simp [hl, h1, h2, h3, h4, h5]
 
-/-- **Satz (Baum und Modell):** Nennt das Modell eine Behörde, liefert der Baum dieselbe. -/
-theorem baum_wie_behoerde98 (s : Sache) (a : Behoerde) (h : behoerde s = some a) : auswerten s baum = a := by
-  unfold behoerde at h
+/-- **Satz (Baum und Modell):** Geht es nicht um die Gewässeraufsicht und liegt kein Altfall nach § 100 Abs 2 vor, liefert der Baum dieselbe Behörde
+    wie das Modell, wo dieses eine nennt. -/
+theorem baum_wie_behoerde98 (s : Sache) (a : Behoerde) (ha : s.gewaesseraufsicht = .nein) (hal : s.bevorzugterAltfall = .nein)
+    (h : behoerde s = some a) : auswerten s baum = a := by
+  have hbm : bmZustaendig s = bmListe s := by
+    unfold bmZustaendig; rw [ha, hal]; cases bmListe s <;> rfl
+  have hm : behoerde s = (match bmListe s with
+      | .ja => some .bundesminister
+      | .offen => none
+      | .nein => match lhListe s with
+        | .ja => some .landeshauptmann
+        | .offen => none
+        | .nein => some .bvb) := by
+    simp only [behoerde, ha, hbm]
+    rfl
+  rw [hm] at h
   split at h
   · rename_i hb
     injection h with h
     subst h
-    unfold bmZustaendig at hb
-    simp only [baum, auswerten, fragAltfall, fragAufsicht, fragWerke, fragVersorgungBM, fragRaum, fragZugewiesenBM, beq_iff_eq]
-    rcases (oder_eq_ja _ _).1 hb with hl | hal
-    · obtain ⟨hauf, hliste⟩ := und_nicht_eq_ja _ _ hl
-      unfold bmListe at hliste
-      simp only [oder_eq_ja] at hliste
-      by_cases hal : s.bevorzugterAltfall = .ja
-      · simp [hal]
-      · have hna : s.gewaesseraufsicht ≠ .ja := by rw [hauf]; decide
-        by_cases hw : bmWerke s = .ja <;> by_cases hv : bmVersorgung s = .ja <;> by_cases hr : bmRaum s = .ja <;>
-          by_cases hz : s.zugewiesenBM = .ja <;> simp [hal, hna, hw, hv, hr, hz] at hliste ⊢
-    · simp [hal]
+    unfold bmListe at hb
+    simp only [oder_eq_ja] at hb
+    simp only [baum, auswerten, fragWerke, fragVersorgungBM, fragRaum, fragZugewiesenBM, beq_iff_eq]
+    by_cases hw : bmWerke s = .ja <;> by_cases hv : bmVersorgung s = .ja <;> by_cases hr : bmRaum s = .ja <;>
+      by_cases hz : s.zugewiesenBM = .ja <;> simp [hw, hv, hr, hz] at hb ⊢
   · cases h
   · rename_i hb
-    unfold bmZustaendig at hb
-    obtain ⟨hl, hal⟩ := (oder_eq_nein _ _).1 hb
-    have hal' : s.bevorzugterAltfall ≠ .ja := by rw [hal]; decide
+    unfold bmListe at hb
+    simp only [oder_eq_nein] at hb
+    obtain ⟨hz, hw, hv, hr⟩ := hb
     have hbaum : auswerten s baum = auswerten s lhBaum := by
-      simp only [baum, auswerten, fragAltfall, fragAufsicht, fragWerke, fragVersorgungBM, fragRaum, fragZugewiesenBM, beq_iff_eq]
-      rcases und_nicht_eq_nein _ _ hl with ha | hliste
-      · simp [hal', ha]
-      · unfold bmListe at hliste
-        simp only [oder_eq_nein] at hliste
-        obtain ⟨hz, hw, hv, hr⟩ := hliste
-        simp [hal', hz, hw, hv, hr]
+      simp [baum, auswerten, fragWerke, fragVersorgungBM, fragRaum, fragZugewiesenBM, hz, hw, hv, hr]
     rw [hbaum, auswerten_lh s]
     cases hc : lhListe s <;> rw [hc] at h <;> simp_all
 
@@ -234,16 +218,14 @@ theorem behoerde_diagramm_verlinkt : alleKnotenVerlinkt diagramm = true := by de
 /-- Das Diagramm ist wohlgeformt. -/
 theorem behoerde_diagramm_wohlgeformt : diagramm.Wohlgeformt := by decide +kernel
 
-/-- Vierzehn Knoten, davon drei Enden. -/
-theorem behoerde_diagramm_zaehlen : diagramm.knoten.length = 14 ∧ diagramm.endknoten.length = 3 := by decide +kernel
+/-- Zwölf Knoten, davon drei Enden. -/
+theorem behoerde_diagramm_zaehlen : diagramm.knoten.length = 12 ∧ diagramm.endknoten.length = 3 := by decide +kernel
 
 /-- Beispiele: Die Wege im Baum. -/
 theorem behoerde_baum_beispiele :
     auswerten Sache.leer baum = .bvb ∧
     auswerten { Sache.leer with wasserkraftKw := 501 } baum = .landeshauptmann ∧
     auswerten { Sache.leer with donau := .ja } baum = .bundesminister ∧
-    auswerten { Sache.leer with donau := .ja, gewaesseraufsicht := .ja } baum = .bvb ∧
-    auswerten { Sache.leer with bevorzugterAltfall := .ja } baum = .bundesminister ∧
     auswerten { Sache.leer with zugewiesenBM := .ja } baum = .bundesminister ∧
     auswerten { Sache.leer with wasserversorgung := .ja, einwohner := 2000000 } baum = .bundesminister ∧
     auswerten { Sache.leer with auswirkungAndereStaaten := .ja } baum = .bundesminister ∧
@@ -254,11 +236,10 @@ theorem behoerde_baum_beispiele :
 /-- Die Pfeile der Zeichnung (von, nach). -/
 theorem behoerde_diagramm_pfeile :
     diagramm.kanten.map (fun k => (k.von, k.nach)) =
-      [("projekt", "altfall"), ("altfall", "bundesminister"), ("altfall", "aufsicht"), ("aufsicht", "kraft"), ("aufsicht", "werke"),
+      [("projekt", "werke"), ("werke", "bundesminister"), ("werke", "versorgungBM"), ("versorgungBM", "bundesminister"), ("versorgungBM", "raum"),
+       ("raum", "bundesminister"), ("raum", "zugewiesenBM"), ("zugewiesenBM", "bundesminister"), ("zugewiesenBM", "kraft"),
        ("kraft", "landeshauptmann"), ("kraft", "versorgungLH"), ("versorgungLH", "landeshauptmann"), ("versorgungLH", "abwasser"),
-       ("abwasser", "landeshauptmann"), ("abwasser", "zuordnungLH"), ("zuordnungLH", "landeshauptmann"), ("zuordnungLH", "bvb"),
-       ("werke", "bundesminister"), ("werke", "versorgungBM"), ("versorgungBM", "bundesminister"), ("versorgungBM", "raum"),
-       ("raum", "bundesminister"), ("raum", "zugewiesenBM"), ("zugewiesenBM", "bundesminister"), ("zugewiesenBM", "kraft")] := by
+       ("abwasser", "landeshauptmann"), ("abwasser", "zuordnungLH"), ("zuordnungLH", "landeshauptmann"), ("zuordnungLH", "bvb")] := by
   decide +kernel
 
 end AustrianLawLean.WRG.DiagrammZustaendigkeit98

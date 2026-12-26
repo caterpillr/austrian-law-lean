@@ -65,7 +65,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 26. Dezember 2026 im RIS (Justiz und VwGH, Normsuche; VfGH und LVwG nicht); gelesen:
 * VwGH 2013/07/0199 (`ECLI:AT:VWGH:2015:2013070199.X01`): Das Anzeigeverfahren gibt es nur, wo das WRG oder eine Verordnung es vorsieht.
-* VwGH 2013/07/0199 (`ECLI:AT:VWGH:2015:2013070199.X02`): Die Bewilligungsfiktion tritt nicht ein, wenn das ordentliche Verfahren nötig ist.
+* VwGH 2013/07/0199 (`ECLI:AT:VWGH:2015:2013070199.X02`): Die Bewilligungsfiktion tritt nicht ein, wenn das Vorhaben nicht dem Anzeigeverfahren, sondern dem ordentlichen Bewilligungsverfahren unterliegt.
 * VwGH Ro 2017/07/0003 (`ECLI:AT:VWGH:2017:RO2017070003.J01`): Ist eine Beeinträchtigung fremder Rechte zu erwarten, kippt das Anzeigeverfahren in ein normales Bewilligungsverfahren.
 * VwGH Ro 2021/07/0003 (`ECLI:AT:VWGH:2021:RO2021070003.J01`): Die Revision des Bundesministers läuft sechs Wochen ab Zustellung, sonst ab Kenntnis.
 * VwGH 2010/07/0104 (`ECLI:AT:VWGH:2012:2010070104.X01`): Auch die Abweisung eines Entschädigungsantrags ist eine Entscheidung nach § 117 Abs 1; dagegen geht nur der Gerichtsweg.
@@ -88,6 +88,7 @@ Die älteren OGH-Rechtssätze zu §§ 114, 115 (RS0082398, RS0082432, RS0045980)
 ## Annahmen
 
 * Daten vor der gelesenen Fassung (§ 114: 31. März 2011; § 117: 2006; Verwaltungsgerichte: 2014) geben `offen` oder `none`.
+* Mitteilungen der Behörde mit einem Tag nach dem Stichtag sind unmögliche Angaben (`offen`). Die Revisionsfrist des Ministeriums wird ohne die Sonderregeln des Frühjahrs 2020 gerechnet.
 * Fällt ein Fristfenster in den Zeitraum der COVID-19-Sonderregeln (22. März bis 30. April 2020), wird gerechnet oder `offen` gesagt, wie bei der jeweiligen Funktion angegeben.
 * Die Gerichtsfrist nach § 117 Abs 4 ist verfahrensrechtlich (OGH); § 126 Abs 2 ZPO verschiebt das Ende, der Postlauf zählt nicht (§ 89 GOG, Eingang ist der Tag der Aufgabe).
 
@@ -160,7 +161,8 @@ def frist114 (k : Fristkalender) (einlangen : Datum) : Tag × Tag :=
   (e, Regel.avg33.verschiebe k false e)
 
 /-- **§ 114 Abs 3 Satz 1 und 3:** Mitteilung `noetig` (Verfahren erforderlich) und `verzicht` (kein Verfahren beabsichtigt), beide nur schriftlich und als
-    Tag. Vor dem 31. März 2011 (gelesene Fassung), bei unmöglichen Daten und bei einem Fenster in den Zeitraum der COVID-19-Sonderregeln: `offen`.
+    Tag. Vor dem 31. März 2011 (gelesene Fassung), bei unmöglichen Daten (Mitteilung vor dem Einlangen oder nach `heute`) und bei einem Fenster in den
+    Zeitraum der COVID-19-Sonderregeln: `offen`.
     @key p114/abs3/satz1
     @key p114/abs3/satz3 -/
 def stand114 (k : Fristkalender) (vorgesehen : Wertung) (einlangen : Datum) (noetig verzicht : Option Tag) (heute : Tag) : Stand114 :=
@@ -176,15 +178,15 @@ def stand114 (k : Fristkalender) (vorgesehen : Wertung) (einlangen : Datum) (noe
       else
         match noetig with
         | some d =>
-          if d < a then .offen
+          if d < a || heute < d then .offen
           else if d ≤ f.1 then .bewilligungsverfahrenNoetig
           else if d ≤ f.2 then .offen
           else .bewilligtFiktiv
         | none =>
           match verzicht with
           | some v =>
-            if v < a then .offen
-            else if v ≤ heute && v ≤ f.1 then .beginnErlaubt
+            if v < a || heute < v then .offen
+            else if v ≤ f.1 then .beginnErlaubt
             else if f.2 < heute then .bewilligtFiktiv else .wartet
           | none => if f.2 < heute then .bewilligtFiktiv else if heute ≤ f.1 then .wartet else .offen
 
@@ -298,12 +300,36 @@ theorem wrg_amtsbeschwerde :
     bmBeschwerdeGegenstand .ja .nein .nein .nein .ja = .ja ∧ bmBeschwerdeGegenstand .nein .nein .ja .nein .ja = .nein ∧
     bmBeschwerdeGegenstand .nein .nein .nein .ja .nein = .ja ∧ bmBeschwerdeGegenstand .nein .nein .nein .nein .nein = .nein := by decide
 
-/-- **§ 116 Abs 1 Satz 1 und 2:** Ende der Beschwerdefrist des Bundesministers: vier Wochen ab Zustellung, sonst Kenntnis (§ 7 Abs 4 Z 4 VwGVG, früher Z 5).
-    `none`: Die Frist läuft noch nicht, oder die Zustellung liegt vor 2014 (vor den Verwaltungsgerichten).
+/-- Ende der Beschwerdefrist des Bundesministers. -/
+inductive Ende116 where
+  | am (tag : Tag)
+  /-- Nicht entschieden: Zustellung vor 2014 oder die Frist berührt die Sonderregeln des Frühjahrs 2020. -/
+  | offen
+  | nichtBegonnen
+  deriving DecidableEq, Repr
+
+/-- **§ 116 Abs 1 Satz 1:** Ende der Beschwerdefrist des Bundesministers: vier Wochen ab Zustellung, sonst Kenntnis (§ 7 Abs 4 Z 4 VwGVG, früher Z 5). -/
+def bmBeschwerdeEnde (k : Kalender) (zustellung kenntnis : Option Tag) : Ende116 :=
+  match AustrianLawLean.VwGVG.Beschwerde.fristbeginn (.z4 zustellung kenntnis) with
+  | none => .nichtBegonnen
+  | some t =>
+    if t < tagNr 2014 1 1 then .offen
+    else
+      let e := AustrianLawLean.VwGVG.Beschwerde.beschwerdefristEnde k .bescheid t
+      if t ≤ tagNr 2020 4 30 && tagNr 2020 3 22 ≤ e then .offen else .am e
+
+/-- **§ 116 Abs 1 Schlussteil Satz 2:** Zustellung verlangen kann der Bundesminister zur Wahrung einer einheitlichen Handhabung oder der Einhaltung
+    unionsrechtlicher Vorschriften und Staatsverträge, von einem Bescheid von grundsätzlicher Bedeutung, binnen drei Monaten ab Erlassung
+    (`zustellverlangenRechtzeitig`); danach läuft die Beschwerdefrist (`bmBeschwerdeEnde`).
     @key p116/abs1/s1/satz2 -/
-def bmBeschwerdeEnde (k : Kalender) (zustellung kenntnis : Option Tag) : Option Tag :=
-  ((AustrianLawLean.VwGVG.Beschwerde.fristbeginn (.z4 zustellung kenntnis)).filter (fun t => tagNr 2014 1 1 ≤ t)).map
-    (AustrianLawLean.VwGVG.Beschwerde.beschwerdefristEnde k .bescheid)
+def zustellverlangenZulaessig (zumZweck grundsaetzlicheBedeutung rechtzeitig : Wertung) : Wertung :=
+  und zumZweck (und grundsaetzlicheBedeutung rechtzeitig)
+
+/-- **Satz (Zustellverlangen):** Zweck, Bedeutung und Frist sind alle nötig. -/
+theorem wrg_zustellverlangen_alle :
+    zustellverlangenZulaessig .ja .ja .ja = .ja ∧ zustellverlangenZulaessig .nein .ja .ja = .nein ∧
+    zustellverlangenZulaessig .ja .nein .ja = .nein ∧ zustellverlangenZulaessig .ja .ja .nein = .nein ∧
+    zustellverlangenZulaessig .offen .ja .ja = .offen := by decide
 
 /-- **§ 116 Abs 2 Satz 1:** Ende der Revisionsfrist: sechs Wochen ab Zustellung, sonst Kenntnis (§ 26 Abs 1 Z 5 VwGG).
     @key p116/abs2/satz1 -/
@@ -325,9 +351,9 @@ open AustrianLawLean.AVG.Fristen (kalender2026)
 
 /-- **Satz (Fristen des Ministeriums):** Zustellung am 5. März 2026: Beschwerde bis 2. April, Revision bis 16. April 2026. -/
 theorem wrg_fristen_ministerium :
-    bmBeschwerdeEnde kalender2026 (some (tagNr 2026 3 5)) none = some (tagNr 2026 4 2) ∧
+    bmBeschwerdeEnde kalender2026 (some (tagNr 2026 3 5)) none = .am (tagNr 2026 4 2) ∧
     bmRevisionsEnde kalender2026 (some (tagNr 2026 3 5)) none = some (tagNr 2026 4 16) ∧
-    bmBeschwerdeEnde kalender2026 none none = none ∧
+    bmBeschwerdeEnde kalender2026 none none = .nichtBegonnen ∧
     zustellverlangenRechtzeitig AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = .ja ∧
     zustellverlangenRechtzeitig AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ = .nein := by decide +kernel
 
@@ -431,17 +457,28 @@ def beguenstigterVerwirkt (geleistet vorbehaltSpaetestensGleichzeitig : Wertung)
 inductive Gerichtsverfahren where
   | eisbEG
   | ausserStreit
-  | offen
+  /-- Satz 2 und 3 nennen diese Leistung nicht. -/
+  | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- **§ 117 Abs 6 Satz 2 und 3:** Kosten nach §§ 31 Abs 3 und 4, 138 Abs 3 und 4: Außerstreitgesetz; sonst sinngemäß EisbEG.
+/-- Die Art der Leistung, über die das Gericht entscheidet. -/
+inductive Leistung117 where
+  | entschaedigung
+  | ersatz
+  | beitrag
+  /-- Kosten nach §§ 31 Abs 3 und 4 oder 138 Abs 3 und 4. -/
+  | kostenNach31Oder138
+  | sonstigeKosten
+  deriving DecidableEq, Repr
+
+/-- **§ 117 Abs 6 Satz 2 und 3:** Entschädigungen, Ersätze und Beiträge: sinngemäß EisbEG; Kosten nach §§ 31 Abs 3 und 4, 138 Abs 3 und 4:
+    Außerstreitgesetz; andere Kosten: nicht geregelt.
     @key p117/abs6/satz2
     @key p117/abs6/satz3 -/
-def gerichtsverfahren (kostenNach31Oder138 : Wertung) : Gerichtsverfahren :=
-  match kostenNach31Oder138 with
-  | .ja => .ausserStreit
-  | .nein => .eisbEG
-  | .offen => .offen
+def gerichtsverfahren : Leistung117 → Gerichtsverfahren
+  | .entschaedigung | .ersatz | .beitrag => .eisbEG
+  | .kostenNach31Oder138 => .ausserStreit
+  | .sonstigeKosten => .nichtGeregelt
 
 /-- **§ 117 Abs 7:** Über die Auslegung eines Übereinkommens über Angelegenheiten des Abs 1 entscheidet das Gericht.
     @key p117/abs7 -/
@@ -450,7 +487,8 @@ def gerichtEntscheidetUebereinkommen (uebereinkommenNach111 regeltAbs1 : Wertung
 /-- **Satz (Verwirkung und Verfahren):** -/
 theorem wrg_117_verwirkung :
     beguenstigterVerwirkt .ja .nein = .ja ∧ beguenstigterVerwirkt .ja .ja = .nein ∧ beguenstigterVerwirkt .nein .nein = .nein ∧
-    gerichtsverfahren .ja = .ausserStreit ∧ gerichtsverfahren .nein = .eisbEG ∧ gerichtEntscheidetUebereinkommen .ja .ja = .ja ∧
+    gerichtsverfahren .kostenNach31Oder138 = .ausserStreit ∧ gerichtsverfahren .entschaedigung = .eisbEG ∧ gerichtsverfahren .ersatz = .eisbEG ∧
+    gerichtsverfahren .beitrag = .eisbEG ∧ gerichtsverfahren .sonstigeKosten = .nichtGeregelt ∧ gerichtEntscheidetUebereinkommen .ja .ja = .ja ∧
     gerichtEntscheidetUebereinkommen .ja .nein = .nein := by decide
 
 /-- **Satz (Gerichtsfrist, COVID-19):** Endet die Frist vor dem 22. März 2020, gilt nur das gewöhnliche Ende; sonst ist zwischen dem gewöhnlichen Ende und dem
@@ -469,8 +507,12 @@ theorem wrg_gericht_frist_covid :
 theorem wrg_fristen_raender :
     gerichtRechtzeitig kalender2026 ⟨2006, 1, 1⟩ (tagNr 2006 3 1) = .ja ∧ gerichtRechtzeitig kalender2026 ⟨2006, 1, 1⟩ (tagNr 2006 3 2) = .nein ∧
     gerichtRechtzeitig kalender2026 ⟨2005, 12, 31⟩ (tagNr 2006 3 1) = .offen ∧ gerichtRechtzeitig kalender2026 ⟨2026, 3, 5⟩ (tagNr 2026 3 5) = .ja ∧
-    bmBeschwerdeEnde AustrianLawLean.AVG.Fristen.kalender2026 none (some (tagNr 2026 3 5)) = some (tagNr 2026 4 2) ∧
-    bmBeschwerdeEnde AustrianLawLean.AVG.Fristen.kalender2026 (some (tagNr 2013 12 31)) none = none ∧
+    bmBeschwerdeEnde AustrianLawLean.AVG.Fristen.kalender2026 none (some (tagNr 2026 3 5)) = .am (tagNr 2026 4 2) ∧
+    bmBeschwerdeEnde AustrianLawLean.AVG.Fristen.kalender2026 (some (tagNr 2013 12 31)) none = .offen ∧
+    bmBeschwerdeEnde AustrianLawLean.AVG.Fristen.kalender2026 (some (tagNr 2020 2 20)) none = .am (tagNr 2020 3 19) ∧
+    bmBeschwerdeEnde AustrianLawLean.AVG.Fristen.kalender2026 (some (tagNr 2020 2 24)) none = .offen ∧
+    bmBeschwerdeEnde AustrianLawLean.AVG.Fristen.kalender2026 (some (tagNr 2020 4 30)) none = .offen ∧
+    bmBeschwerdeEnde AustrianLawLean.AVG.Fristen.kalender2026 (some (tagNr 2020 5 1)) none = .am (tagNr 2020 5 29) ∧
     bmRevisionsEnde AustrianLawLean.AVG.Fristen.kalender2026 (some (tagNr 2013 12 31)) none = none := by decide +kernel
 
 /-- **Satz (Wahrheitstafeln zu § 117):** Ohne vorgesehene Leistung oder bei abweichender Regel entscheidet die Behörde nicht nach Abs 1; ohne Vorbehalt keine
@@ -494,9 +536,14 @@ theorem wrg_anzeige_raender :
     stand114 kalender2026 .ja ⟨2026, 3, 7⟩ (some (tagNr 2026 6 9)) none (tagNr 2026 6 10) = .bewilligtFiktiv ∧
     stand114 kalender2026 .ja ⟨2026, 3, 2⟩ none (some (tagNr 2026 3 2)) (tagNr 2026 3 2) = .beginnErlaubt ∧
     stand114 kalender2026 .ja ⟨2026, 3, 2⟩ none (some (tagNr 2026 6 2)) (tagNr 2026 6 2) = .beginnErlaubt ∧
-    stand114 kalender2026 .ja ⟨2026, 3, 2⟩ none (some (tagNr 2026 4 10)) (tagNr 2026 4 2) = .wartet ∧
-    stand114 kalender2026 .ja ⟨2026, 3, 2⟩ none (some (tagNr 2026 6 5)) (tagNr 2026 6 2) = .wartet ∧
-    stand114 kalender2026 .ja ⟨2026, 3, 2⟩ none (some (tagNr 2026 6 3)) (tagNr 2026 6 4) = .bewilligtFiktiv := by decide +kernel
+    stand114 kalender2026 .ja ⟨2026, 3, 2⟩ none (some (tagNr 2026 4 10)) (tagNr 2026 4 2) = .offen ∧
+    stand114 kalender2026 .ja ⟨2026, 3, 2⟩ none (some (tagNr 2026 6 5)) (tagNr 2026 6 2) = .offen ∧
+    stand114 kalender2026 .ja ⟨2026, 3, 2⟩ none (some (tagNr 2026 6 3)) (tagNr 2026 6 2) = .offen ∧
+    stand114 kalender2026 .ja ⟨2026, 3, 2⟩ (some (tagNr 2026 6 3)) none (tagNr 2026 6 1) = .offen ∧
+    stand114 kalender2026 .ja ⟨2026, 3, 2⟩ (some (tagNr 2026 6 1)) none (tagNr 2026 6 1) = .bewilligungsverfahrenNoetig ∧
+    stand114 kalender2026 .ja ⟨2026, 3, 2⟩ none (some (tagNr 2026 6 3)) (tagNr 2026 6 4) = .bewilligtFiktiv ∧
+    stand114 kalender2026 .ja ⟨2026, 3, 7⟩ none (some (tagNr 2026 6 8)) (tagNr 2026 6 8) = .wartet ∧
+    stand114 kalender2026 .ja ⟨2019, 12, 30⟩ none none (tagNr 2020 9 1) = .offen := by decide +kernel
 
 open AustrianLawLean.Grundlagen.Fristende (kalender2026) in
 /-- **Satz (Ränder des Zustellverlangens und der Ministerfristen):** -/
@@ -506,7 +553,7 @@ theorem wrg_zustellverlangen_raender :
     zustellverlangenRechtzeitig kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = .offen ∧
     zustellverlangenRechtzeitig kalender2026 ⟨2026, 3, 7⟩ ⟨2026, 6, 8⟩ = .offen ∧
     zustellverlangenRechtzeitig kalender2026 ⟨2026, 3, 7⟩ ⟨2026, 6, 9⟩ = .nein ∧
-    bmBeschwerdeEnde AustrianLawLean.AVG.Fristen.kalender2026 (some (tagNr 2014 1 1)) none = some (tagNr 2014 1 29) ∧
+    bmBeschwerdeEnde AustrianLawLean.AVG.Fristen.kalender2026 (some (tagNr 2014 1 1)) none = .am (tagNr 2014 1 29) ∧
     bmRevisionsEnde AustrianLawLean.AVG.Fristen.kalender2026 (some (tagNr 2014 1 1)) none = some (tagNr 2014 2 12) := by decide +kernel
 
 /-- **Satz (§§ 114 und 115, übrige Fälle):** -/

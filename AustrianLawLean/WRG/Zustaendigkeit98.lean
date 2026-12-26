@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Welche Wasserrechtsbehörde entscheidet? (§§ 98, 99, 100, 101 WRG)
 
-Fassung: RIS, geltende Fassung vom 26. Dezember 2026, CC BY 4.0, WRG (Gesetzesnummer `10010290`): § 98 (`NOR40151473`), § 99 (`NOR40152040`), § 100 (`NOR40191817`), § 101 (`NOR40151474`).
+Fassung: RIS, geltende Fassung vom 26. Dezember 2026, CC BY 4.0, WRG (Gesetzesnummer `10010290`): § 98 (`NOR40151473`), § 99 (`NOR40152040`), § 100 (`NOR40191817`), § 101 (`NOR40151474`); § 131 Abs 1 ist nur zitiert (nicht Teil dieses Pakets).
 
 Zitate:
 * **§ 98 WRG:**
@@ -43,6 +43,8 @@ Zitate:
   * § 101 Abs 3 Satz 2: „Gesetzliche Mitwirkungs- und Anhörungsrechte werden hiedurch nicht berührt.“
   * § 101 Abs 4: „Auf mit der Errichtung, dem Betrieb oder der Änderung einer gewerblichen Betriebsanlage (§ 74 GewO 1994) in einem sachlichen Zusammenhang stehende wasserrechtliche Tatbestände (§§ 98, 99, 100), die gemäß § 39 Abs. 2a AVG verbunden oder koordiniert werden, finden die Abs. 1 und 2 keine Anwendung.“
   * § 101 Abs 5: „Fällt eine Angelegenheit in den örtlichen Wirkungsbereich mehrerer Verwaltungsgerichte und einigen sich diese nicht ohne Zeitaufschub, ist jenes Verwaltungsgericht zuständig, in dessen Sprengel der qualitativ und quantitativ größere Anteil der Wassernutzung oder Einwirkung stattfindet; bei Wasserbauten richtet sich die Zuständigkeit nach der Lage des durch Baumaßnahmen in Anspruch genommenen größeren Flächenanteils.“
+* **§ 131 WRG** (`NOR40044161`; Gewässeraufsicht; der ganze Abschnitt ist ein eigenes Paket):
+  * § 131 Abs 1 Satz 1: „Zuständig für die Gewässeraufsicht ist hinsichtlich der in den §§ 99 und 100 angeführten Gewässer und Anlagen der Landeshauptmann, sonst die Bezirksverwaltungsbehörde; in den Fällen des § 95 ist jedoch für die ihm übertragenen Aufsichtsaufgaben der Wasserverband zuständig.“
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -57,6 +59,8 @@ Abgefragt am 26. Dezember 2026 im RIS (Justiz und VwGH, Normsuche). Die ganze Li
 **Wortlautfragen ohne eigenen Rechtssatz:**
 * § 99 Abs 1 lit e: »in beiden Fällen jedoch ausschließlich der Anlagen«. Gemeint sein dürfte: Für Angelegenheiten der Verbände und Zwangsgenossenschaften ist der Landeshauptmann zuständig, nicht für ihre Anlagen. Ein Rechtssatz dazu wurde nicht gefunden (siehe oben).
 * § 99 Abs 1 lit c: Die Ausnahme der Bewässerungsanlagen steht nur im ersten Halbsatz (Wasserversorgungsanlagen), nicht beim Versorgungsgebiet.
+* § 131 Abs 1 Satz 1 spricht von den »in den §§ 99 und 100 angeführten Gewässer und Anlagen«. Lesart des Modells: Fälle, die ein Gewässer oder eine Anlage nennen (Kraftwerke, Sperren, Versorgungs- und Kläranlagen, Grenzgewässer), fallen an den Landeshauptmann; bei bloßen Angelegenheiten, Maßnahmen, besonderen Zuweisungen und Zwangsverbänden bleibt die Antwort offen.
+* § 100 Abs 2 (Altfälle) lässt den Bundesminister »zuständig« bleiben, ohne die Gewässeraufsicht zu nennen, § 131 nennt ihn für die Aufsicht nicht. Lesart: offen (`WRG.Zustaendigkeit98.aufsichtsstelle`).
 * § 101 Abs 2 gilt nach dem Wortlaut auch für Widerstreit (§ 17); Abs 4 nimmt die Fälle der Verbindung nach § 39 Abs 2a AVG aus den Abs 1 und 2 aus.
 
 ## Annahmen
@@ -67,10 +71,11 @@ Abgefragt am 26. Dezember 2026 im RIS (Justiz und VwGH, Normsuche). Die ganze Li
 
 ## Befunde
 
-* **Befund in Alltagssprache (`wrg_behoerde_reihenfolge`):** Zuerst kommt der Bundesminister (§ 100), dann der Landeshauptmann (§ 99), sonst die Bezirksverwaltungsbehörde; die Zuständigkeit des Bürgermeisters bleibt unberührt.
+* **Befund in Alltagssprache (`wrg_behoerde_reihenfolge`):** Außer bei der Gewässeraufsicht gilt: Zuerst kommt der Bundesminister (§ 100), dann der Landeshauptmann (§ 99), sonst die Bezirksverwaltungsbehörde; die Zuständigkeit des Bürgermeisters bleibt unberührt.
 * **Befund in Alltagssprache (`wrg_kraftwerk_schwelle`):** Ein Wasserkraftwerk mit genau 500 kW fällt nicht unter § 99, eines mit 501 kW schon.
 * **Befund in Alltagssprache (`wrg_versorgung_grundwasser_schwelle`):** Bei Wasserversorgung aus Grundwasser oder Quellen ist erst mehr als 300 Liter je Minute die Schwelle, bei anderen Gewässern mehr als 1 000 Liter je Minute.
 * **Befund in Alltagssprache (`wrg_bewaesserung_nur_litc`):** Die Ausnahme für Bewässerungsanlagen wirkt nur gegen die Literwerte, nicht gegen die Grenze von 15 000 Einwohnern.
+* **Befund in Alltagssprache (`wrg_aufsicht_nie_minister`):** Für die Überwachung der Gewässer (Gewässeraufsicht) ist nie der Bundesminister zuständig: Bei den großen Anlagen ist es der Landeshauptmann, sonst die Bezirksverwaltungsbehörde, bei übertragenen Aufgaben ein Wasserverband.
 
 ## Nicht modelliert
 
@@ -153,13 +158,15 @@ structure Sache where
   verbandAngelegenheit : Wertung
   /-- § 99 Abs 1 lit e: betrifft Anlagen dieser Körperschaft (ausgenommen). -/
   verbandAnlage : Wertung
+  /-- § 131 Abs 1 Satz 1 mit § 95: Die Aufsichtsaufgabe ist einem Wasserverband übertragen. -/
+  aufgabeAnVerband95 : Wertung
 
 /-- Eine Sache ohne jedes Merkmal, als Ausgangsfall der Beispiele. -/
 def Sache.leer : Sache :=
   { zugewiesenBM := .nein, donau := .nein, grosskraftwerk := .nein, sperreHoeheCm := 0, rueckhaltM3 := 0, auswirkungAndereStaaten := .nein,
     wasserversorgung := .nein, einwohner := 0, nurVerteilung := .nein, bewaesserung := .nein, entnahmeGrundLmin := 0, entnahmeAndereLmin := 0,
     grossraeumigZweiLaender := .nein, zwangsverbandZweiLaender := .nein, bevorzugterAltfall := .nein, gewaesseraufsicht := .nein,
-    zugewiesenLH := .nein, wasserkraftKw := 0, abwasserEw60 := 0, verbandAngelegenheit := .nein, verbandAnlage := .nein }
+    zugewiesenLH := .nein, wasserkraftKw := 0, abwasserEw60 := 0, verbandAngelegenheit := .nein, verbandAnlage := .nein, aufgabeAnVerband95 := .nein }
 
 /-- § 100 Abs 1 lit b bis d: die Kraftwerks- und Sperrenfälle. Die Schwellen sind „übersteigt“ und „mehr als“.
     @key p100/abs1/litb
@@ -186,10 +193,12 @@ def bmRaum (s : Sache) : Wertung :=
 def bmListe (s : Sache) : Wertung :=
   oder s.zugewiesenBM (oder (bmWerke s) (oder (bmVersorgung s) (bmRaum s)))
 
-/-- § 100 Abs 1 und 2: Ist der Bundesminister zuständig? Abs 2 (Altfälle) kennt die Ausnahme der Gewässeraufsicht nicht.
+/-- § 100 Abs 1 und 2: Ist der Bundesminister zuständig? Die Liste des Abs 1 gilt nicht für die Gewässeraufsicht. Die Altfälle des Abs 2 bei Angelegenheiten
+    der Gewässeraufsicht sind `offen` (Lesart, siehe Kopf).
     @key p100/abs2 -/
 def bmZustaendig (s : Sache) : Wertung :=
-  oder (und (nicht s.gewaesseraufsicht) (bmListe s)) s.bevorzugterAltfall
+  oder (und (nicht s.gewaesseraufsicht) (oder (bmListe s) s.bevorzugterAltfall))
+    (und s.gewaesseraufsicht (und s.bevorzugterAltfall .offen))
 
 /-- § 99 Abs 1 lit c: Wasserversorgung. Die Bewässerungsausnahme steht nur bei den Literwerten.
     @key p99/abs1/litc -/
@@ -209,27 +218,74 @@ def lhListe (s : Sache) : Wertung :=
     (oder (lhVersorgung s) (oder (ofBool (decide (20000 < s.abwasserEw60)))
       (und s.verbandAngelegenheit (nicht s.verbandAnlage)))))
 
-/-- **§§ 98 bis 100: zuständige Behörde.** Zuerst § 100, dann § 99, sonst die Bezirksverwaltungsbehörde (§ 98 Abs 1 Satz 2). `none` heißt: Eine
+/-- § 131 Abs 1 Satz 1: Anlagen und Gewässer, die die §§ 99 und 100 nennen (Kraftwerke, Sperren, Versorgungs- und Kläranlagen).
+    Lesart, siehe Kopf. -/
+def aufsichtAnlage (s : Sache) : Wertung :=
+  oder (bmWerke s) (oder (und s.wasserversorgung (ofBool (decide (1000000 < s.einwohner))))
+    (oder (ofBool (decide (500 < s.wasserkraftKw))) (oder (lhVersorgung s) (ofBool (decide (20000 < s.abwasserEw60))))))
+
+/-- Die übrigen Fälle der §§ 99 und 100: besondere Zuweisungen, Grenzgewässer (in `zugewiesenLH` mit den Zuweisungen zusammengefasst),
+    Maßnahmen, Zwangsverbände und Angelegenheiten der Verbände. Ob sie ‚Gewässer und Anlagen‘ sind, ist nicht entschieden. -/
+def aufsichtNurAngelegenheit (s : Sache) : Wertung :=
+  oder s.zugewiesenBM (oder s.zugewiesenLH (oder (bmRaum s) (und s.verbandAngelegenheit (nicht s.verbandAnlage))))
+
+/-- Wer die Gewässeraufsicht führt. -/
+inductive Aufsichtsstelle where
+  | landeshauptmann
+  | bvb
+  | wasserverband
+  deriving DecidableEq, Repr
+
+/-- **§ 131 Abs 1 Satz 1: Gewässeraufsicht.** Übertragene Aufgaben (§ 95) beim Wasserverband; Anlagen und Gewässer der §§ 99 und 100 beim
+    Landeshauptmann; sonst die Bezirksverwaltungsbehörde. Der Bundesminister kommt nicht vor. `none`: offen (Altfall nach § 100 Abs 2, oder ein Fall,
+    von dem unklar ist, ob er ein Gewässer oder eine Anlage ist). -/
+def aufsichtsstelle (s : Sache) : Option Aufsichtsstelle :=
+  match s.aufgabeAnVerband95 with
+  | .ja => some .wasserverband
+  | .offen => none
+  | .nein =>
+    match s.bevorzugterAltfall with
+    | .ja => none
+    | .offen => none
+    | .nein =>
+      match aufsichtAnlage s with
+      | .ja => some .landeshauptmann
+      | .offen => none
+      | .nein =>
+        match aufsichtNurAngelegenheit s with
+        | .nein => some .bvb
+        | _ => none
+
+/-- **§§ 98 bis 100 und § 131: zuständige Behörde.** Zuerst § 100, dann § 99, sonst die Bezirksverwaltungsbehörde (§ 98 Abs 1 Satz 2). Bei der
+    Gewässeraufsicht gilt § 131 Abs 1 Satz 1 (`aufsichtsstelle`); ein Wasserverband ist keine Behörde des § 98 (`none`). `none` heißt sonst: Eine
     Angabe ist offen und das Ergebnis hängt von ihr ab. Die Zuständigkeit des Bürgermeisters bleibt unberührt.
     @key p98/abs1/satz1
     @key p98/abs1/satz2 -/
 def behoerde (s : Sache) : Option Behoerde :=
-  match bmZustaendig s with
-  | .ja => some .bundesminister
+  match s.gewaesseraufsicht with
   | .offen => none
+  | .ja =>
+    match aufsichtsstelle s with
+    | some .landeshauptmann => some .landeshauptmann
+    | some .bvb => some .bvb
+    | _ => none
   | .nein =>
-    match lhListe s with
-    | .ja => some .landeshauptmann
+    match bmZustaendig s with
+    | .ja => some .bundesminister
     | .offen => none
-    | .nein => some .bvb
+    | .nein =>
+      match lhListe s with
+      | .ja => some .landeshauptmann
+      | .offen => none
+      | .nein => some .bvb
 
-/-- **Satz (Reihenfolge):** Trifft § 100 zu, entscheidet der Bundesminister, auch wenn zugleich § 99 erfüllt wäre; trifft weder § 100 noch § 99 zu,
-    die Bezirksverwaltungsbehörde. -/
-theorem wrg_behoerde_reihenfolge (s : Sache) :
+/-- **Satz (Reihenfolge):** Außerhalb der Gewässeraufsicht: Trifft § 100 zu, entscheidet der Bundesminister, auch wenn zugleich § 99 erfüllt wäre;
+    trifft weder § 100 noch § 99 zu, die Bezirksverwaltungsbehörde. -/
+theorem wrg_behoerde_reihenfolge (s : Sache) (ha : s.gewaesseraufsicht = .nein) :
     (bmZustaendig s = .ja → behoerde s = some .bundesminister) ∧
     (bmZustaendig s = .nein → lhListe s = .ja → behoerde s = some .landeshauptmann) ∧
     (bmZustaendig s = .nein → lhListe s = .nein → behoerde s = some .bvb) := by
-  refine ⟨fun h => by simp [behoerde, h], fun h l => by simp [behoerde, h, l], fun h l => by simp [behoerde, h, l]⟩
+  refine ⟨fun h => by simp [behoerde, ha, h], fun h l => by simp [behoerde, ha, h, l], fun h l => by simp [behoerde, ha, h, l]⟩
 
 /-- **Satz (Schwellen Kraftwerk):** 500 kW genügt nicht, 501 kW schon. -/
 theorem wrg_kraftwerk_schwelle :
@@ -260,11 +316,41 @@ theorem wrg_weitere_schwellen :
     behoerde { Sache.leer with rueckhaltM3 := 5000000 } = some .bvb ∧
     behoerde { Sache.leer with rueckhaltM3 := 5000001 } = some .bundesminister := by decide
 
-/-- **Satz (Ausnahmen):** Die Gewässeraufsicht fällt nicht an den Bundesminister, ein Altfall nach Abs 2 aber trotzdem; die bloßen Verteilungsanlagen
-    eines großen Versorgungsgebietes bleiben beim Landeshauptmann; bei Verbandsanlagen gilt lit e nicht. -/
+/-- **Satz (Aufsicht):** Bei der Gewässeraufsicht kommt der Bundesminister nie vor. -/
+theorem wrg_aufsicht_nie_minister (s : Sache) (ha : s.gewaesseraufsicht = .ja) : behoerde s ≠ some .bundesminister := by
+  cases h : aufsichtsstelle s with
+  | none => simp [behoerde, ha, h]
+  | some a => cases a <;> simp [behoerde, ha, h]
+
+/-- **Satz (Aufsicht, Beispiele):** Donaukraftwerk, Sperre über 30 m und große Versorgung: Landeshauptmann (bei der Bewilligung wäre es der Minister);
+    ohne Merkmal die Bezirksverwaltungsbehörde; übertragene Aufgaben beim Wasserverband; Altfälle und bloße Angelegenheiten bleiben offen. -/
+theorem wrg_aufsicht_stellen :
+    behoerde { Sache.leer with donau := .ja, gewaesseraufsicht := .ja } = some .landeshauptmann ∧
+    behoerde { Sache.leer with donau := .ja } = some .bundesminister ∧
+    behoerde { Sache.leer with sperreHoeheCm := 3100, gewaesseraufsicht := .ja } = some .landeshauptmann ∧
+    behoerde { Sache.leer with wasserversorgung := .ja, einwohner := 2000000, nurVerteilung := .ja, gewaesseraufsicht := .ja } = some .landeshauptmann ∧
+    behoerde { Sache.leer with wasserkraftKw := 501, gewaesseraufsicht := .ja } = some .landeshauptmann ∧
+    behoerde { Sache.leer with abwasserEw60 := 20001, gewaesseraufsicht := .ja } = some .landeshauptmann ∧
+    behoerde { Sache.leer with wasserversorgung := .ja, entnahmeGrundLmin := 301, gewaesseraufsicht := .ja } = some .landeshauptmann ∧
+    behoerde { Sache.leer with gewaesseraufsicht := .ja } = some .bvb ∧
+    behoerde { Sache.leer with bevorzugterAltfall := .ja, gewaesseraufsicht := .ja } = none ∧
+    behoerde { Sache.leer with bevorzugterAltfall := .ja } = some .bundesminister ∧
+    behoerde { Sache.leer with zwangsverbandZweiLaender := .ja, gewaesseraufsicht := .ja } = none ∧
+    behoerde { Sache.leer with zugewiesenLH := .ja, gewaesseraufsicht := .ja } = none ∧
+    behoerde { Sache.leer with gewaesseraufsicht := .offen } = none ∧
+    aufsichtsstelle { Sache.leer with donau := .ja, aufgabeAnVerband95 := .ja } = some .wasserverband ∧
+    behoerde { Sache.leer with aufgabeAnVerband95 := .ja, gewaesseraufsicht := .ja } = none ∧
+    aufsichtsstelle { Sache.leer with aufgabeAnVerband95 := .offen } = none ∧
+    behoerde { Sache.leer with wasserkraftKw := 500, gewaesseraufsicht := .ja } = some .bvb ∧
+    behoerde { Sache.leer with abwasserEw60 := 20000, gewaesseraufsicht := .ja } = some .bvb ∧
+    behoerde { Sache.leer with wasserversorgung := .ja, einwohner := 100, gewaesseraufsicht := .ja } = some .bvb ∧
+    behoerde { Sache.leer with verbandAngelegenheit := .ja, gewaesseraufsicht := .ja } = none ∧
+    bmZustaendig { Sache.leer with gewaesseraufsicht := .ja } = .nein ∧
+    bmZustaendig { Sache.leer with bevorzugterAltfall := .ja, gewaesseraufsicht := .ja } = .offen := by decide
+
+/-- **Satz (Ausnahmen):** Die bloßen Verteilungsanlagen eines großen Versorgungsgebietes bleiben beim Landeshauptmann; bei Verbandsanlagen gilt lit e
+    nicht. -/
 theorem wrg_ausnahmen_behoerde :
-    behoerde { Sache.leer with donau := .ja, gewaesseraufsicht := .ja } = some .bvb ∧
-    behoerde { Sache.leer with bevorzugterAltfall := .ja, gewaesseraufsicht := .ja } = some .bundesminister ∧
     behoerde { Sache.leer with wasserversorgung := .ja, einwohner := 2000000, nurVerteilung := .ja } = some .landeshauptmann ∧
     behoerde { Sache.leer with verbandAngelegenheit := .ja, verbandAnlage := .ja } = some .bvb ∧
     behoerde { Sache.leer with verbandAngelegenheit := .ja } = some .landeshauptmann := by decide
@@ -285,10 +371,24 @@ theorem wrg_bergbau :
     zustaendigBeiBergbau .nein .nein .nein .ja .ja = .nein ∧ zustaendigBeiBergbau .nein .nein .ja .ja .nein = .ja ∧
     zustaendigBeiBergbau .ja .nein .nein .nein .nein = .ja := by decide
 
+/-- Die Verfügungen, die § 99 Abs 2 Satz 1 aufzählt; `andere` sind alle übrigen. -/
+inductive Verfuegung99 where
+  | p8Abs4
+  | p15Abs2Bis8
+  | p47
+  | p48
+  | p49
+  | andere
+  deriving DecidableEq, Repr
+
 /-- **§ 99 Abs 2 Satz 1:** Neben der Zuständigkeit des Landeshauptmannes nach lit a kann die Bezirksverwaltungsbehörde Verfügungen nach §§ 8 Abs 4,
-    15 Abs 2 bis 8, 47, 48 und 49 treffen, soweit der Landeshauptmann keine Anordnung erlassen hat.
+    15 Abs 2 bis 8, 47, 48 und 49 treffen, soweit der Landeshauptmann keine Anordnung erlassen hat. Zu anderen Verfügungen sagt der Satz nichts
+    (`offen`).
     @key p99/abs2/satz1 -/
-def bvbDarfVerfuegen (landeshauptmannHatAngeordnet : Wertung) : Wertung := nicht landeshauptmannHatAngeordnet
+def bvbDarfVerfuegen (v : Verfuegung99) (landeshauptmannHatAngeordnet : Wertung) : Wertung :=
+  match v with
+  | .andere => .offen
+  | _ => nicht landeshauptmannHatAngeordnet
 
 /-- **§ 101 Abs 2 und 4: mehrere Nutzungen mit sachlich verschiedenen Behörden.** Dann ist die übergeordnete Behörde zuständig, auch bei Widerstreit (§ 17)
     und bei Erweiterungen über die Grenze der Zuständigkeit (Satz 2). Bei Verbindung mit einer gewerblichen Betriebsanlage nach § 39 Abs 2a AVG (Abs 4)
@@ -377,7 +477,8 @@ theorem wrg_einzelmerkmale :
     behoerde { Sache.leer with grossraeumigZweiLaender := .ja } = some .bundesminister ∧
     behoerde { Sache.leer with zwangsverbandZweiLaender := .ja } = some .bundesminister ∧
     oeffentlichOderPrivatDurchBehoerde .ja = .nein ∧ oeffentlichOderPrivatDurchBehoerde .nein = .ja ∧
-    bvbDarfVerfuegen .ja = .nein ∧ bvbDarfVerfuegen .nein = .ja ∧
+    bvbDarfVerfuegen .p8Abs4 .ja = .nein ∧ bvbDarfVerfuegen .p15Abs2Bis8 .nein = .ja ∧ bvbDarfVerfuegen .p47 .nein = .ja ∧
+    bvbDarfVerfuegen .p48 .nein = .ja ∧ bvbDarfVerfuegen .p49 .offen = .offen ∧ bvbDarfVerfuegen .andere .nein = .offen ∧
     zustaendigBeiMehreren .nein .landeshauptmann [.bundesminister] = some .bundesminister ∧
     verwaltungsgericht .nein true none 40 100 = some .b := by decide
 

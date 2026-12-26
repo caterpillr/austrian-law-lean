@@ -142,3 +142,56 @@ Ganz gelesen: VwGH 2013/07/0199 X02, Ro 2017/07/0003 J01 (dazu J02, J04), Ra 202
 - OLG, LVwG; keine Entscheidungstexte.
 - § 110 (kein Text im Zwischenspeicher), Materialien, BGBl-PDFs.
 - Mutanten, Lean-Beweise, Seiten- und Linkbau (nicht gebaut; die Rechenbeispiele sind von Hand nachvollzogen).
+
+## Erledigung
+
+27. Dezember 2026. Alle 27 Befunde wurden am Normtext geprüft; alle halten. Behoben wurde auf `wrg-6`. Kein Gate, kein Vollbau, kein Seitenbau.
+
+| Befund | Erledigt durch |
+| --- | --- |
+| K1-1 | `aufsichtsstelle` rechnet § 131 Abs 1 Satz 1 (Anlagen und Gewässer der §§ 99, 100: Landeshauptmann; § 95: Verband; sonst Bezirksverwaltungsbehörde); der Minister kommt bei der Aufsicht nicht vor. Altfälle und bloße Angelegenheiten bleiben `offen`. Sätze, Befund, Baum, Diagramm und eine neue Frage nachgezogen. |
+| K1-2, K4-2, K4-3 | Kästen neu formuliert (lit g als großräumig wirksame Verbesserung des Wasserhaushalts), Aufsicht und Altfall aus dem Baum genommen und darunter erklärt, DOT und SVG neu erzeugt und angesehen. |
+| K1-3 | Satz in `site/befunde.md` umgedreht: Wer schweigt, muss die Leitung unter Umständen dauerhaft dulden. |
+| K1-4 | `persoenlichZuLaden` gibt für bekannte Beteiligte `offen` (§ 41 Abs 1 AVG). |
+| K1-5 | `alsZugestelltAm` und `umweltBeschwerdeEnde` rechnen beide Enden; dazwischen `offen`, mit Karfreitag-Beispiel. |
+| K1-6, K2-3 | Vorhandene Bausteine (`WRG.Zwangsrechte60.fristgerecht`, `WRG.Abwasser33b.fristHandlungCovidOffen`, `Grundlagen.Fristende`); Frühjahr 2020 mindestens `offen`. |
+| K1-7 | `giltAlsZurueckgezogen` nimmt den Zeitpunkt der Reaktion; unmögliche Angaben `offen`. |
+| K2-1 | Eigene Stellung `parteiEingeschraenkt`; `einwendungsrecht` statt `darfEinwenden`; neue Frage zur Fischerei. |
+| K2-2 | Verlängerung mit Postlauf und beiden Lesarten zum freien letzten Tag (`ansuchenVorAblauf`). |
+| K2-4 | Beschwerdefristen, die das Frühjahr 2020 berühren, sind `offen`. |
+| K2-5 | Mitteilungen nach `heute` sind `offen`. |
+| K2-6 | Eingabe nach Art der Leistung (`gerichtsverfahren`); sonstige Kosten: nicht geregelt. |
+| K2-7 | Parameter „nach § 111a“; ohne letzte Detailgenehmigung beginnt die Frist nicht. |
+| K3-1 | 13 Literae als `@nicht-modelliert` (Wertung der Behörde); lit g nimmt `litGErfuellt` als Eingabe. |
+| K3-2 | `planungsorganRevision` und `zustellverlangenZulaessig` getrennt gerechnet. |
+| K3-3 | `bvbDarfVerfuegen` kennt die Liste des § 99 Abs 2; andere Verfügungen `offen`. |
+| K3-4 | Bescheide bis 22. November 2018 (§ 145 Abs 15) `offen`. |
+| K3-5 | `untersuchungsumfang` und `fischereiStellenBeiziehen` gerechnet. |
+| K3-6 | Grenzfälle als Beispiele. |
+| K4-1 | Dokumentnummer auf `NOR40153642` (am RIS zum 30. Juni und 31. Dezember 2013 geprüft). |
+| K4-4 | Rechtssatz wörtlich im Sinn wiedergegeben. |
+| K4-5 | Jahresfrist für die Entschädigung in der Frage ergänzt. |
+| K4-6 | Satz heißt `wrg_112_erloeschen_mit_absehen` und nennt den Unterschied zu `WRG.Erloeschen28`. |
+| K4-7 | Als Lesart im Kopf gekennzeichnet, mit K1-1. |
+
+Zusätzlich gefunden und behoben: zwei falsche ECLI-Jahre in `WRG.Bewilligung109` (Ra 2021/07/0097: 2022; Ra 2021/07/0002: 2023) und ein Ansuchen vor 2000 in `ansuchenVorAblauf` (ergab `nein`, jetzt `offen`). Neuer Stand-Eintrag für § 131 (`NOR40044161`); § 131 und § 145 sind nur zitiert.
+
+Die vom Review nicht gelesenen Rechtssätze (Ra 2025/04/0245, Ra 2021/07/0097, Ro 2025/07/0006, Ra 2023/07/0019, OGH zu § 117 Abs 4) wurden gelesen; die Sinnwiedergabe stimmt.
+
+### Mutation
+
+`tools/mutiere.py -j 1` über die geänderten und neuen Definitionen: 326 Mutanten, 279 gültig, 265 getötet, 14 überlebt, 47 ungültig. Alle Überlebenden sind gleichwertig:
+
+* `aufsichtAnlage` (3): Die Grenze von 1 000 000 Einwohnern ändert nichts, weil § 99 schon ab 15 000 greift.
+* `aufsichtNurAngelegenheit` (1): `bmListe` statt `bmRaum` ändert nichts, weil die übrigen Fälle der Liste vorher entschieden sind.
+* `stand114`, `bmBeschwerdeEnde`, `umweltBeschwerdeRechtzeitig` (9): Der 21. und 22. März 2020 sind Wochenende; kein verschobenes Fristende fällt dorthin.
+* `bmBeschwerdeEnde` (1): `tagNr 2014 0 1` ist derselbe Tag wie `tagNr 2014 1 1`.
+
+`umweltBeschwerdeEnde` hat keinen gültigen Mutanten.
+
+### Offen
+
+* `bmRevisionsEnde` rechnet ohne die Sonderregeln des Frühjahrs 2020 (K2-4 nannte nur die Beschwerdefristen).
+* `ansuchenVorAblauf` setzt nur einen Ablauf im Fenster 22. März bis 30. April 2020 auf `offen`.
+* § 131 Abs 1: Was »in den §§ 99 und 100 angeführte Gewässer und Anlagen« sind, ist als Lesart gekennzeichnet.
+* `WRG.Erloeschen28` kennt das Absehen nach § 121 Abs 1 nicht; kein veröffentlichtes Ergebnis ist dadurch falsch (§ 27 Abs 1 lit f hat keine Ausnahme, § 121 handelt von der Überprüfung).

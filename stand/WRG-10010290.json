@@ -2336,6 +2336,19 @@
       "dateien": [
         "AustrianLawLean/WRG/AnzeigeEntschaedigung114.lean"
       ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "131",
+      "dokumentnummer": "NOR40044161",
+      "hash": "sha256:0f1b007f12a14cc25ce758118ca77193e6f7d7267d1de1d46a5a1be13d12d0da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/WRG/Zustaendigkeit98.lean"
+      ]
     }
   ],
   "judikatur": [

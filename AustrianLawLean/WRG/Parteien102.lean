@@ -2,11 +2,12 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.AVG.MuendlicheVerhandlung
 import AustrianLawLean.VwGVG.Beschwerde
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Parteien, Beteiligte und mündliche Verhandlung im Wasserrecht (§§ 102, 107, 108 WRG)
 
-Fassung: RIS, geltende Fassung vom 26. Dezember 2026, CC BY 4.0, WRG (Gesetzesnummer `10010290`): § 102 (`NOR40208952`), § 107 (`NOR40208954`), § 108 (`NOR40127572`).
+Fassung: RIS, geltende Fassung vom 26. Dezember 2026, CC BY 4.0, WRG (Gesetzesnummer `10010290`): § 102 (`NOR40208952`), § 107 (`NOR40208954`), § 108 (`NOR40127572`); § 145 Abs 15 Satz 2 ist nur zitiert (nicht Teil dieses Pakets).
 
 Zitate:
 * **§ 102 WRG:**
@@ -41,6 +42,8 @@ Zitate:
   * § 108 Abs 1 Satz 2: „Dies gilt auch für die gemäß § 103 Abs. 1 lit. m bekanntgegebenen Behörden.“
   * § 108 Abs 2: „Die nach den landesgesetzlichen Bestimmungen zur Wahrnehmung der Fischereiinteressen berufenen Stellen (Fischereirevierausschüsse) sind allen Verfahren über Vorhaben mit möglicherweise nachteiligen Folgen für die Fischerei beizuziehen.“
   * § 108 Abs 3 Satz 1: „Die örtlich zuständigen Landwirtschaftskammern und Landeskammern der gewerblichen Wirtschaft können dem Verfahren beigezogen werden, wenn dies zur Aufklärung des Sachverhaltes oder zur Erzielung von Übereinkünften tunlich erscheint.“
+* **§ 145 WRG** (`NOR40208955`; Übergang zum Aarhus-Beteiligungsgesetz 2018, BGBl. I Nr. 73/2018, ausgegeben am 22. November 2018):
+  * § 145 Abs 15 Satz 2: „Für Vorhaben, für die ein Bewilligungsbescheid vor Ablauf des Tages der Kundmachung des Bundesgesetzes BGBl. I Nr. 73/2018 zwar schon erlassen, aber noch nicht in Rechtskraft erwachsen war, beginnt die Beschwerdefrist für eine nach § 19 Abs. 7 UVP-G 2000 anerkannte Umweltorganisation, um einen möglichen Verstoß gegen die Verpflichtung des § 104a zu verhindern, vier Wochen nach dem auf die Kundmachung des genannten Bundesgesetzes folgenden Tag zu laufen.“
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -59,11 +62,13 @@ Abgefragt am 26. Dezember 2026 im RIS (Justiz und VwGH, Normsuche); gelesen:
 **Wortlautfragen ohne eigenen Rechtssatz:**
 * § 102 Abs 1 lit d nennt Gemeinden »im Verfahren nach § 111a«, sonst nur zur Wahrung bestimmter Ansprüche; als Grundeigentümerin kann eine Gemeinde zusätzlich nach lit b Partei sein.
 * § 102 Abs 2 sagt »insbesondere«: Die Liste der Beteiligten ist nicht abschließend.
+* § 107 Abs 3 Satz 2 knüpft die Zustellung an den bloßen Ablauf von zwei Wochen. Ob ein freier Tag am Ende die Fiktion auf den nächsten Werktag rückt, sagt der Text nicht: Lesart mit beiden Enden, dazwischen `offen` (`WRG.Parteien102.alsZugestelltAm`).
 
 ## Annahmen
 
 * Ob Rechte berührt sein können, gibt der Aufrufer als Wertung an; die Tatsachenfrage der Beeinträchtigung entscheidet das Verfahren.
 * Kalender: Für die Fristen nach § 107 Abs 3 gilt § 33 AVG (Wochenende, Feiertage) des mitgegebenen Kalenders.
+* Bereitstellung bis 22. November 2018 (Übergang nach § 145 Abs 15) und Fristen, die das Frühjahr 2020 (22. März bis 30. April) berühren, sind nach dem rechnerischen Ende `offen`; die Unterbrechung nach dem COVID-19-VwBG wird nicht gerechnet.
 * Die Bewilligung des Planungsorgans nach § 55 Abs 5 ist Eingabe (siehe `WRG.Planungsorgan55`); Fristen und Parteistellung nach § 42 AVG siehe `AVG.MuendlicheVerhandlung`, Haftung übergangener Parteien nach § 26 Abs 2 siehe `WRG.Haftung26`.
 
 ## Befunde
@@ -71,6 +76,7 @@ Abgefragt am 26. Dezember 2026 im RIS (Justiz und VwGH, Normsuche); gelesen:
 * **Befund in Alltagssprache (`wrg_nachbar_allein`):** Nachbar zu sein, macht allein nicht zur Partei; es kommt darauf an, dass Rechte berührt werden können (oder eine der anderen Gruppen zutrifft).
 * **Befund in Alltagssprache (`wrg_beteiligte_keine_einwendungen`):** Beteiligte dürfen ihre Interessen darlegen (§ 102 Abs 3), aber keine Einwendungen erheben.
 * **Befund in Alltagssprache (`wrg_umwelt_bescheid_zwei_wochen`):** Für eine anerkannte Umweltorganisation gilt der auf der Plattform bereitgestellte Bescheid nach zwei Wochen als zugestellt; dann laufen vier Wochen für die Beschwerde.
+* **Befund in Alltagssprache (`wrg_umwelt_bescheid_karfreitag`):** Endet die Zwei-Wochen-Zeit auf einem freien Tag, ist der letzte Tag der Beschwerde nicht eindeutig; wer sicher gehen will, rechnet mit dem früheren.
 
 ## Nicht modelliert
 
@@ -80,7 +86,6 @@ Abgefragt am 26. Dezember 2026 im RIS (Justiz und VwGH, Normsuche); gelesen:
 @nicht-modelliert 10010290/p107/abs1/satz5: Verständigung der Agrarbehörde, reine Anordnung bei Eingriff
 @nicht-modelliert 10010290/p108/abs1/satz1: Kreis der anzuhörenden Stellen, reine Aufzählung der Interessen
 @nicht-modelliert 10010290/p108/abs1/satz2: Verweis auf die nach § 103 Abs 1 lit m genannten Behörden
-@nicht-modelliert 10010290/p108/abs2: Beiziehung der Fischereirevierausschüsse, reine Anordnung bei möglichen Nachteilen
 @nicht-modelliert 10010290/p108/abs3/satz1: Ermessen (Kann) zur Beiziehung der Kammern
 @nicht-modelliert 10010290/p108/abs3/satz2: Aufhebungsanmerkungen
 
@@ -94,7 +99,9 @@ set_option autoImplicit false
 namespace AustrianLawLean.WRG.Parteien102
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.AVG.Fristen (Kalender Tag fristEndeWochen)
+open AustrianLawLean.AVG.Fristen (Kalender Tag fristEndeWochen tagNr)
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (Ende)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ofBool)
 
 /-- Art des Verfahrens, soweit § 102 danach unterscheidet. -/
@@ -187,32 +194,52 @@ structure Interesse where
 /-- Welche Stellung jemand im Verfahren hat. -/
 inductive Stellung where
   | partei
+  /-- Partei nur als Fischereiberechtigte: Sie kann nur Maßnahmen zum Schutz der Fischerei begehren (§ 15 Abs 1). -/
+  | parteiEingeschraenkt
   | beteiligter
   deriving DecidableEq, Repr
 
 /-- **§ 102 Abs 1 und 2:** Stellung im Verfahren. `none`: nicht bestimmbar (die Aufzählung der Beteiligten ist mit „insbesondere“ nicht abschließend).
-    Beteiligter ist nur, wer nicht schon Partei ist.
+    Beteiligter ist nur, wer nicht schon Partei ist. Wer außer als Fischereiberechtigter durch nichts Partei ist, hat die eingeschränkte Stellung.
     @key p102/abs2/satz1 -/
 def stellung (p : Person) (v : Verfahren) (i : Interesse) : Option Stellung :=
-  match partei p v with
+  match partei { p with fischereiberechtigt := .nein } v with
   | .ja => some .partei
   | .offen => none
   | .nein =>
-    match oder i.gemeingebrauch (oder i.dinglichBerechtigt (oder i.nutzenAusErhaltungOderLoeschung i.parteiEinesEntwurfs)) with
-    | .ja => some .beteiligter
-    | _ => none
+    match p.fischereiberechtigt with
+    | .ja => some .parteiEingeschraenkt
+    | .offen => none
+    | .nein =>
+      match oder i.gemeingebrauch (oder i.dinglichBerechtigt (oder i.nutzenAusErhaltungOderLoeschung i.parteiEinesEntwurfs)) with
+      | .ja => some .beteiligter
+      | _ => none
 
-/-- **§ 102 Abs 3 Satz 3:** Nur Parteien erheben Einwendungen.
+/-- Was eine Person im Verfahren einwenden oder begehren kann. -/
+inductive Einwendungsrecht where
+  | alle
+  /-- Nur Maßnahmen zum Schutz der Fischerei; die Bewilligung eines anderen kann sie nicht verhindern (§ 15 Abs 1). -/
+  | nurFischereischutz
+  | keine
+  deriving DecidableEq, Repr
+
+/-- **§ 102 Abs 3 Satz 3 und § 15 Abs 1:** Beteiligte erheben keine Einwendungen; Fischereiberechtigte nur im Umfang des § 15 Abs 1.
     @key p102/abs3/satz3 -/
-def darfEinwenden : Stellung → Bool
-  | .partei => true
-  | .beteiligter => false
+def einwendungsrecht : Stellung → Einwendungsrecht
+  | .partei => .alle
+  | .parteiEingeschraenkt => .nurFischereischutz
+  | .beteiligter => .keine
 
-/-- **Satz (Beteiligte):** Sie dürfen nicht einwenden. -/
+/-- **Satz (Beteiligte und Fischerei):** Beteiligte dürfen nicht einwenden; wer nur fischereiberechtigt ist, nur zum Schutz der Fischerei; mit berührtem
+    Recht gibt es die volle Stellung. -/
 theorem wrg_beteiligte_keine_einwendungen :
     stellung Person.niemand .bewilligung ⟨.ja, .nein, .nein, .nein⟩ = some .beteiligter ∧
-    darfEinwenden .beteiligter = false ∧ darfEinwenden .partei = true ∧
+    einwendungsrecht .beteiligter = .keine ∧ einwendungsrecht .partei = .alle ∧ einwendungsrecht .parteiEingeschraenkt = .nurFischereischutz ∧
     stellung { Person.niemand with antragsteller := .ja } .bewilligung ⟨.ja, .nein, .nein, .nein⟩ = some .partei ∧
+    stellung { Person.niemand with fischereiberechtigt := .ja } .bewilligung ⟨.nein, .nein, .nein, .nein⟩ = some .parteiEingeschraenkt ∧
+    stellung { Person.niemand with fischereiberechtigt := .ja, rechteBeruehrt := .ja } .bewilligung ⟨.nein, .nein, .nein, .nein⟩ = some .partei ∧
+    stellung { Person.niemand with fischereiberechtigt := .offen } .bewilligung ⟨.ja, .nein, .nein, .nein⟩ = none ∧
+    stellung { Person.niemand with fischereiberechtigt := .ja, rechteBeruehrt := .offen } .bewilligung ⟨.nein, .nein, .nein, .nein⟩ = none ∧
     stellung Person.niemand .bewilligung ⟨.nein, .nein, .nein, .nein⟩ = none := by decide
 
 /-- **§ 102 Abs 2 Satz 2:** Anerkannte Umweltorganisationen sind Beteiligte, im Rahmen ihrer örtlichen Anerkennung, um einen möglichen Verstoß gegen
@@ -222,21 +249,26 @@ def umweltOrgBeteiligt (anerkannt innerhalbOertlich moeglicherVerstoss104a : Wer
   und anerkannt (und innerhalbOertlich moeglicherVerstoss104a)
 
 /-- **§ 102 Abs 5:** Beschwerderecht an das Verwaltungsgericht gegen Bescheide auf Grund des WRG oder anderer Gesetze mit mitangewendetem Wasserrecht,
-    um einen möglichen Verstoß gegen § 104a geltend zu machen. Nur dafür.
+    um einen möglichen Verstoß gegen § 104a geltend zu machen. Nur dafür. Für Bescheide, die bis 22. November 2018 erlassen wurden, gelten eigene
+    Übergangsregeln (§ 145 Abs 15): dort `offen`, soweit nichts feststehend dagegen spricht.
     @key p102/abs5 -/
-def umweltOrgBeschwerderecht (anerkannt innerhalbOertlich wasserrechtlicherBescheid ruegtVerstoss104a : Wertung) : Wertung :=
-  und anerkannt (und innerhalbOertlich (und wasserrechtlicherBescheid ruegtVerstoss104a))
+def umweltOrgBeschwerderecht (anerkannt innerhalbOertlich wasserrechtlicherBescheid ruegtVerstoss104a : Wertung) (bescheidErlassen : Datum) : Wertung :=
+  let b := und anerkannt (und innerhalbOertlich (und wasserrechtlicherBescheid ruegtVerstoss104a))
+  if Datum.le bescheidErlassen ⟨2018, 11, 22⟩ then und b .offen else b
 
 /-- **Satz (Umweltorganisation):** Außerhalb der örtlichen Anerkennung oder ohne § 104a-Bezug gibt es weder Beteiligung noch Beschwerde nach diesen Sätzen. -/
 theorem wrg_umweltorg :
     umweltOrgBeteiligt .ja .ja .ja = .ja ∧ umweltOrgBeteiligt .ja .nein .ja = .nein ∧
-    umweltOrgBeschwerderecht .ja .ja .ja .ja = .ja ∧ umweltOrgBeschwerderecht .ja .ja .ja .nein = .nein := by decide
+    umweltOrgBeschwerderecht .ja .ja .ja .ja ⟨2018, 11, 23⟩ = .ja ∧ umweltOrgBeschwerderecht .ja .ja .ja .nein ⟨2026, 3, 5⟩ = .nein ∧
+    umweltOrgBeschwerderecht .ja .ja .ja .ja ⟨2018, 11, 22⟩ = .offen ∧ umweltOrgBeschwerderecht .nein .ja .ja .ja ⟨2018, 11, 22⟩ = .nein := by decide
 
-/-- **§ 107 Abs 1 Satz 2:** Persönlich zu laden sind der Antragsteller, die Eigentümer der beanspruchten Grundstücke und die im Wasserbuch eingetragenen
-    Wasser- und Fischereiberechtigten, in deren Rechte eingegriffen werden soll.
+/-- **§ 107 Abs 1 Satz 2:** Jedenfalls persönlich zu laden sind der Antragsteller, die Eigentümer der beanspruchten Grundstücke und die im Wasserbuch
+    eingetragenen Wasser- und Fischereiberechtigten, in deren Rechte eingegriffen werden soll. Andere bekannte Beteiligte: `offen`, denn § 41 Abs 1
+    Satz 1 AVG verlangt die persönliche Verständigung der bekannten Beteiligten, der Satz 2 schließt sie nicht aus. `nein`: weder das eine noch das
+    andere.
     @key p107/abs1/satz2 -/
-def persoenlichZuLaden (antragsteller grundstueckBeansprucht imWasserbuch eingriff : Wertung) : Wertung :=
-  oder antragsteller (oder grundstueckBeansprucht (und imWasserbuch eingriff))
+def persoenlichZuLaden (antragsteller grundstueckBeansprucht imWasserbuch eingriff bekannterBeteiligter : Wertung) : Wertung :=
+  oder antragsteller (oder grundstueckBeansprucht (oder (und imWasserbuch eingriff) (und bekannterBeteiligter .offen)))
 
 /-- Die Kundmachung der Verhandlung. -/
 structure Kundmachungsart where
@@ -269,31 +301,69 @@ def bereitstellungOhneVerhandlung (verhandlungAnberaumt moeglicheErheblicheAuswi
     @key p107/abs3/satz1 -/
 def bescheidBereitzustellen (bewilligungsbescheid auswirkungNach104a : Wertung) : Wertung := und bewilligungsbescheid auswirkungNach104a
 
-/-- **§ 107 Abs 3 Satz 2:** Zustellfiktion zwei Wochen nach der Bereitstellung.
+/-- **§ 107 Abs 3 Satz 2:** Zustellfiktion zwei Wochen nach der Bereitstellung. Ein bloßer Zeitablauf: Fällt das Ende auf einen freien Tag, stehen
+    beide Lesarten (rechnerischer Tag oder nächster Werktag, § 33 Abs 2 AVG) nebeneinander.
     @key p107/abs3/satz2 -/
-def alsZugestelltAm (k : Kalender) (bereitgestellt : Tag) : Tag := fristEndeWochen k bereitgestellt 2
+def alsZugestelltAm (k : Kalender) (bereitgestellt : Tag) : Ende :=
+  Ende.aus (bereitgestellt + 14) (fristEndeWochen k bereitgestellt 2)
 
-/-- **§ 107 Abs 3 Satz 2 mit § 7 Abs 4 VwGVG:** Ende der vier Wochen Beschwerdefrist. -/
-def umweltBeschwerdeEnde (k : Kalender) (bereitgestellt : Tag) : Tag :=
-  AustrianLawLean.VwGVG.Beschwerde.beschwerdefristEnde k .bescheid (alsZugestelltAm k bereitgestellt)
+/-- **§ 107 Abs 3 Satz 2 mit § 7 Abs 4 VwGVG:** Ende der vier Wochen Beschwerdefrist, aus beiden Zustelltagen. -/
+def umweltBeschwerdeEnde (k : Kalender) (bereitgestellt : Tag) : Ende :=
+  let z := alsZugestelltAm k bereitgestellt
+  Ende.aus (AustrianLawLean.VwGVG.Beschwerde.beschwerdefristEnde k .bescheid z.frueh)
+    (AustrianLawLean.VwGVG.Beschwerde.beschwerdefristEnde k .bescheid z.spaet)
 
-open AustrianLawLean.AVG.Fristen (tagNr kalender2026)
+/-- Ist die Beschwerde einer Umweltorganisation am Tag `tag` noch rechtzeitig? Bis zum früheren Ende ja. Danach `offen`, wenn die Frist das Frühjahr 2020
+    berührt; sonst zwischen den beiden Enden `offen`, danach nein. Für Bereitstellungen bis 22. November 2018 (§ 145 Abs 15) `offen`. -/
+def umweltBeschwerdeRechtzeitig (k : Kalender) (bereitgestellt tag : Tag) : Wertung :=
+  let e := umweltBeschwerdeEnde k bereitgestellt
+  if bereitgestellt ≤ tagNr 2018 11 22 then .offen
+  else match e.rechtzeitig tag with
+    | .ja => .ja
+    | w => if bereitgestellt ≤ tagNr 2020 4 30 && tagNr 2020 3 22 ≤ e.spaet then .offen else w
+
+open AustrianLawLean.AVG.Fristen (kalender2026)
 
 /-- **Satz (Fristen ab Bereitstellung):** Bereitstellung am 5. März 2026: zugestellt mit 19. März, Beschwerdeende 16. April 2026. -/
 theorem wrg_umwelt_bescheid_zwei_wochen :
-    alsZugestelltAm kalender2026 (tagNr 2026 3 5) = tagNr 2026 3 19 ∧
-    umweltBeschwerdeEnde kalender2026 (tagNr 2026 3 5) = tagNr 2026 4 16 := by decide +kernel
+    alsZugestelltAm kalender2026 (tagNr 2026 3 5) = .am (tagNr 2026 3 19) ∧
+    umweltBeschwerdeEnde kalender2026 (tagNr 2026 3 5) = .am (tagNr 2026 4 16) := by decide +kernel
+
+/-- **Satz (Karfreitag):** Bereitstellung am 20. März 2026: Die zwei Wochen enden am Karfreitag, 3. April. Zustellung 3. oder 7. April, Beschwerde bis
+    4. Mai sicher rechtzeitig, am 5. Mai `offen`, ab 6. Mai nicht mehr. -/
+theorem wrg_umwelt_bescheid_karfreitag :
+    alsZugestelltAm kalender2026 (tagNr 2026 3 20) = .offen (tagNr 2026 4 3) (tagNr 2026 4 7) ∧
+    umweltBeschwerdeRechtzeitig kalender2026 (tagNr 2026 3 20) (tagNr 2026 5 4) = .ja ∧
+    umweltBeschwerdeRechtzeitig kalender2026 (tagNr 2026 3 20) (tagNr 2026 5 5) = .offen ∧
+    umweltBeschwerdeRechtzeitig kalender2026 (tagNr 2026 3 20) (tagNr 2026 5 6) = .nein := by decide +kernel
+
+/-- **Satz (Übergang und Frühjahr 2020):** Bis 22. November 2018 und nach dem Ende einer Frist, die das Frühjahr 2020 berührt, ist nichts entschieden. -/
+theorem wrg_umwelt_bescheid_uebergang :
+    umweltBeschwerdeRechtzeitig kalender2026 (tagNr 2018 11 22) (tagNr 2018 11 23) = .offen ∧
+    umweltBeschwerdeRechtzeitig kalender2026 (tagNr 2018 11 23) (tagNr 2018 11 23) = .ja ∧
+    umweltBeschwerdeRechtzeitig kalender2026 (tagNr 2020 3 5) (tagNr 2020 3 6) = .ja ∧
+    umweltBeschwerdeRechtzeitig kalender2026 (tagNr 2020 3 5) (tagNr 2020 6 30) = .offen ∧
+    umweltBeschwerdeRechtzeitig kalender2026 (tagNr 2020 4 30) (tagNr 2020 7 30) = .offen ∧
+    umweltBeschwerdeRechtzeitig kalender2026 (tagNr 2020 5 1) (tagNr 2020 7 30) = .nein ∧
+    umweltBeschwerdeRechtzeitig kalender2026 (tagNr 2020 1 20) (tagNr 2020 3 30) = .nein := by decide +kernel
 
 /-- **§ 107 Abs 3 Satz 3:** Zugang zu den Informationen ab der Bereitstellung.
     @key p107/abs3/satz3 -/
 def informationszugang (anerkannt innerhalbOertlich : Wertung) (bereitgestellt tag : Nat) : Wertung :=
   und (und anerkannt innerhalbOertlich) (ofBool (decide (bereitgestellt ≤ tag)))
 
-/-- **Satz (Ladung, Kundmachung, Verhandlung):** Ein nicht im Wasserbuch eingetragener, nur im Recht berührter Dritter ist nicht persönlich zu laden; für
-    weitere Beteiligte genügt die Amtstafel allein nicht. -/
+/-- **§ 108 Abs 2:** Die Fischereirevierausschüsse sind allen Verfahren über Vorhaben mit möglicherweise nachteiligen Folgen für die Fischerei beizuziehen.
+    `nein` heißt nur: nicht nach diesem Absatz.
+    @key p108/abs2 -/
+def fischereiStellenBeiziehen (verfahrenUeberVorhaben moeglicheNachteile : Wertung) : Wertung := und verfahrenUeberVorhaben moeglicheNachteile
+
+/-- **Satz (Ladung, Kundmachung, Verhandlung):** Ein nur im Recht berührter, nicht im Wasserbuch eingetragener Dritter ist nach § 107 Abs 1 Satz 2
+    nicht jedenfalls zu laden, als bekannter Beteiligter bleibt seine Verständigung offen; für weitere Beteiligte genügt die Amtstafel allein nicht. -/
 theorem wrg_ladung_und_kundmachung :
-    persoenlichZuLaden .nein .nein .nein .ja = .nein ∧ persoenlichZuLaden .nein .nein .ja .ja = .ja ∧
-    persoenlichZuLaden .nein .ja .nein .nein = .ja ∧
+    persoenlichZuLaden .nein .nein .nein .ja .ja = .offen ∧ persoenlichZuLaden .nein .nein .nein .ja .nein = .nein ∧
+    persoenlichZuLaden .nein .nein .ja .ja .nein = .ja ∧ persoenlichZuLaden .nein .ja .nein .nein .nein = .ja ∧
+    persoenlichZuLaden .ja .nein .nein .nein .nein = .ja ∧
+    fischereiStellenBeiziehen .ja .ja = .ja ∧ fischereiStellenBeiziehen .ja .nein = .nein ∧ fischereiStellenBeiziehen .nein .ja = .nein ∧
     satz3Verletzt .ja ⟨.ja, .nein⟩ = .ja ∧ satz3Verletzt .ja ⟨.ja, .ja⟩ = .nein ∧ satz3Verletzt .nein ⟨.nein, .nein⟩ = .nein ∧
     verhandlungPflicht .ja = .ja ∧ verhandlungPflicht .nein = .offen ∧
     bereitstellungOhneVerhandlung .nein .ja = .ja ∧ bereitstellungOhneVerhandlung .ja .ja = .nein ∧

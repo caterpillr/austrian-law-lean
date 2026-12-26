@@ -1,5 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
-import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.WRG.Abwasser33b
 
 /-!
 # Antrag, Prüfung und öffentliche Interessen (§§ 103, 104, 104a, 105, 106 WRG)
@@ -108,13 +108,14 @@ Abgefragt am 26. Dezember 2026 im RIS (Justiz und VwGH, Normsuche); gelesen:
 ## Annahmen
 
 * Welche Auswirkungen erwartet werden und ob Vorkehrungen getroffen sind, gibt der Aufrufer als Wertung an; das Gutachten ersetzt das Modell nicht.
+* Die Frist nach § 106 rechnet `WRG.Abwasser33b.fristHandlungCovidOffen`: `reaktionAm` ist der Tag der Aufgabe zur Post oder des Einlangens; fällt die Frist ins Frühjahr 2020, ist sie nach ihrem Ende `offen`.
 * Die Einordnung in die Güteklassen und die Wasserrahmenrichtlinie (Art 4) ist Teil der Wertung, ob den Vorgaben entgegensteht.
 
 ## Befunde
 
 * **Befund in Alltagssprache (`wrg_104a_alle_drei`):** Eine Ausnahme vom Verschlechterungsverbot braucht alle drei Voraussetzungen; sie begründet keinen Anspruch auf Bewilligung.
 * **Befund in Alltagssprache (`wrg_105_nur_moeglich`):** Berührt ein Vorhaben ein öffentliches Interesse, folgt daraus nicht automatisch die Abweisung.
-* **Befund in Alltagssprache (`wrg_106_fristfiktion`):** Ein Ansuchen gilt nur dann als zurückgezogen, wenn eine kalendermäßig bestimmte Frist gesetzt wurde und fruchtlos abgelaufen ist.
+* **Befund in Alltagssprache (`wrg_106_fristfiktion`):** Ein Ansuchen gilt nur dann als zurückgezogen, wenn eine kalendermäßig bestimmte Frist gesetzt wurde und fruchtlos abgelaufen ist; eine verspätete Antwort ändert daran nichts.
 
 ## Nicht modelliert
 
@@ -150,10 +151,22 @@ Der Unterlagenkatalog des § 103 und die Prüfungspunkte des § 104 Abs 1 und di
 @nicht-modelliert 10010290/p104/abs1/liti: Prüfungspunkt
 @nicht-modelliert 10010290/p104/abs1/litj: Prüfungspunkt
 @nicht-modelliert 10010290/p104/abs2/satz1: Beiziehungen zur Untersuchung, reine Anordnung
-@nicht-modelliert 10010290/p104/abs4/satz1: Beschränkung der Untersuchung auf Antrag, Verfahrensschritt ohne eigene Entscheidung (anders § 111a, dort Bescheid)
 @nicht-modelliert 10010290/p104/abs4/satz2: Unterlagen für die grundsätzliche Beurteilung
 @nicht-modelliert 10010290/p104a/abs3/satz4: Gesetzgebungsrest mit Frist, die es nicht mehr gibt (Fehlerseite)
 @nicht-modelliert 10010290/p104a/abs4: Darlegung im Nationalen Gewässerbewirtschaftungsplan
+@nicht-modelliert 10010290/p104a/abs3/satz1: Pflicht zur Beiziehung ohne eigene Bedingung; ihre Verletzung geht in planungsorganBeschwerde als `nachweislichBeigezogen` ein
+@nicht-modelliert 10010290/p105/abs1/lita: Ob das Interesse berührt ist, ist eine Wertung der Behörde; sie geht in folge105 als berührtes Interesse ein
+@nicht-modelliert 10010290/p105/abs1/litb: Ob das Interesse berührt ist, ist eine Wertung der Behörde; sie geht in folge105 als berührtes Interesse ein
+@nicht-modelliert 10010290/p105/abs1/litc: Ob das Interesse berührt ist, ist eine Wertung der Behörde; sie geht in folge105 als berührtes Interesse ein
+@nicht-modelliert 10010290/p105/abs1/litd: Ob das Interesse berührt ist, ist eine Wertung der Behörde; sie geht in folge105 als berührtes Interesse ein
+@nicht-modelliert 10010290/p105/abs1/lite: Ob das Interesse berührt ist, ist eine Wertung der Behörde; sie geht in folge105 als berührtes Interesse ein
+@nicht-modelliert 10010290/p105/abs1/litf: Ob das Interesse berührt ist, ist eine Wertung der Behörde; sie geht in folge105 als berührtes Interesse ein
+@nicht-modelliert 10010290/p105/abs1/lith: Ob das Interesse berührt ist, ist eine Wertung der Behörde; sie geht in folge105 als berührtes Interesse ein
+@nicht-modelliert 10010290/p105/abs1/liti: Ob das Interesse berührt ist, ist eine Wertung der Behörde; sie geht in folge105 als berührtes Interesse ein
+@nicht-modelliert 10010290/p105/abs1/litk: Ob das Interesse berührt ist, ist eine Wertung der Behörde; sie geht in folge105 als berührtes Interesse ein
+@nicht-modelliert 10010290/p105/abs1/litl: Ob das Interesse berührt ist, ist eine Wertung der Behörde; sie geht in folge105 als berührtes Interesse ein
+@nicht-modelliert 10010290/p105/abs1/litm: Ob das Interesse berührt ist, ist eine Wertung der Behörde; sie geht in folge105 als berührtes Interesse ein
+@nicht-modelliert 10010290/p105/abs1/litn: Ob das Interesse berührt ist, ist eine Wertung der Behörde; sie geht in folge105 als berührtes Interesse ein
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -166,7 +179,7 @@ namespace AustrianLawLean.WRG.Bewilligungspruefung103
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen (Datum)
-open AustrianLawLean.AVG.Fristen (Kalender Tag verschiebe maxVerschiebung tagNr kalender2026)
+open AustrianLawLean.WRG.Abwasser33b (fristHandlungCovidOffen)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ofBool)
 
 /-- **§ 104 Abs 2 Satz 2:** Von der Befassung der Stellen nach § 108 und der Gemeinden kann abgesehen werden bei minderer Bedeutung, ohne gewichtige Bedenken
@@ -180,6 +193,27 @@ def darfAbsehen (mindereBedeutung keineGewichtigenBedenken sachverstaendigeAusre
     @key p104/abs3 -/
 def staubeckenGutachten (talsperreOderSpeicher flusskraftwerk : Wertung) (hoeheCm zusatzM3 : Nat) : Wertung :=
   und talsperreOderSpeicher (und (nicht flusskraftwerk) (ofBool (decide (1500 < hoeheCm) || decide (500000 < zusatzM3))))
+
+/-- Umfang der Untersuchung nach § 104 Abs 4. -/
+inductive Untersuchung104 where
+  /-- Vorerst nur, ob grundsätzliche Bedenken bestehen. -/
+  | nurGrundsaetzlich
+  /-- Nicht nach diesem Absatz beschränkt. -/
+  | nichtBeschraenkt
+  | offen
+  deriving DecidableEq, Repr
+
+/-- **§ 104 Abs 4 Satz 1:** Auf Antrag des Bewilligungswerbers ist die Untersuchung vorerst auf die grundsätzlichen Bedenken zu beschränken.
+    @key p104/abs4/satz1 -/
+def untersuchungsumfang (antragBewilligungswerber : Wertung) : Untersuchung104 :=
+  match antragBewilligungswerber with
+  | .ja => .nurGrundsaetzlich
+  | .nein => .nichtBeschraenkt
+  | .offen => .offen
+
+/-- **Satz (Beschränkung nur auf Antrag):** -/
+theorem wrg_104_beschraenkung :
+    untersuchungsumfang .ja = .nurGrundsaetzlich ∧ untersuchungsumfang .nein = .nichtBeschraenkt ∧ untersuchungsumfang .offen = .offen := by decide
 
 /-- **Satz (Staubeckenkommission, Grenzen):** 15 m und 500 000 m³ genügen nicht; Flusskraftwerke sind ausgenommen. -/
 theorem wrg_staubecken_grenzen :
@@ -261,21 +295,28 @@ theorem wrg_104a_alle_drei :
     ausnahme104a ⟨.ja, .nein, .ja, .nein, .nein⟩ .ja .ja .ja .nein = .versagt ∧
     ausnahme104a ⟨.nein, .nein, .nein, .nein, .nein⟩ .nein .nein .nein .nein = .nichtUnter104a := by decide
 
-/-- **§ 104a Abs 3 Satz 2 und 3:** Das wasserwirtschaftliche Planungsorgan kann im Rahmen seiner Parteistellung (§ 55 Abs 5) gegen den Bescheid, der ein
+/-- **§ 104a Abs 3 Satz 2:** Das wasserwirtschaftliche Planungsorgan kann im Rahmen seiner Parteistellung (§ 55 Abs 5) gegen den Bescheid, der ein
     Abweichen zugesteht, Beschwerde erheben, wenn es nicht nachweislich beigezogen wurde oder der Bescheid seiner begründeten negativen Stellungnahme
-    widerspricht (und dann Revision).
-    @key p104a/abs3/satz1
-    @key p104a/abs3/satz2
-    @key p104a/abs3/satz3 -/
+    widerspricht.
+    @key p104a/abs3/satz2 -/
 def planungsorganBeschwerde (abweichenZugestanden parteistellung nachweislichBeigezogen widerspruchZurStellungnahme : Wertung) : Wertung :=
   und abweichenZugestanden (und parteistellung (oder (nicht nachweislichBeigezogen) widerspruchZurStellungnahme))
+
+/-- **§ 104a Abs 3 Satz 3:** Revision an den Verwaltungsgerichtshof gegen das Erkenntnis eines Verwaltungsgerichts, im Rahmen der Parteistellung. `nein`
+    heißt nur: nicht nach diesem Satz.
+    @key p104a/abs3/satz3 -/
+def planungsorganRevision (parteistellung erkenntnisEinesVerwaltungsgerichts : Wertung) : Wertung := und parteistellung erkenntnisEinesVerwaltungsgerichts
+
+/-- **Satz (Revision):** Ohne Parteistellung oder ohne Erkenntnis keine Revision nach diesem Satz. -/
+theorem wrg_planungsorgan_revision_104a :
+    planungsorganRevision .ja .ja = .ja ∧ planungsorganRevision .nein .ja = .nein ∧ planungsorganRevision .ja .nein = .nein := by decide
 
 /-- **Satz (Planungsorgan):** Beigezogen und ohne Widerspruch: keine Beschwerde nach diesem Satz. -/
 theorem wrg_planungsorgan_beschwerde_104a :
     planungsorganBeschwerde .ja .ja .ja .nein = .nein ∧ planungsorganBeschwerde .ja .ja .nein .nein = .ja ∧
     planungsorganBeschwerde .ja .ja .ja .ja = .ja ∧ planungsorganBeschwerde .ja .nein .nein .ja = .nein := by decide
 
-/-- Die Interessen, die § 105 Abs 1 aufzählt; lit g ist mit ihren Bedingungen eigens behandelt, lit j gibt es nicht. -/
+/-- Die Interessen, die § 105 Abs 1 aufzählt, ohne lit g (ihre Bedingungen rechnet `litGErfuellt`); lit j gibt es nicht. -/
 inductive Interesse105 where
   | litA
   | litB
@@ -283,7 +324,6 @@ inductive Interesse105 where
   | litD
   | litE
   | litF
-  | litG
   | litH
   | litI
   | litK
@@ -306,27 +346,20 @@ inductive Folge105 where
   | offen
   deriving DecidableEq, Repr
 
-/-- **§ 105 Abs 1:** Die Aufzählung ist nicht abschließend; die Folge ist ein „kann“.
-    @key p105/abs1/satz1
-    @key p105/abs1/lita
-    @key p105/abs1/litb
-    @key p105/abs1/litc
-    @key p105/abs1/litd
-    @key p105/abs1/lite
-    @key p105/abs1/litf
-    @key p105/abs1/lith
-    @key p105/abs1/liti
-    @key p105/abs1/litk
-    @key p105/abs1/litl
-    @key p105/abs1/litm
-    @key p105/abs1/litn -/
-def folge105 (beruehrt : List Interesse105) : Folge105 :=
-  if beruehrt.isEmpty then .offen else .abweisungOderAuflagenMoeglich
+/-- **§ 105 Abs 1:** Die Aufzählung ist nicht abschließend; die Folge ist ein „kann“. `beruehrt`: die nach Wertung der Behörde berührten Interessen;
+    `litg`: die Bedingungen der lit g (`litGErfuellt`).
+    @key p105/abs1/satz1 -/
+def folge105 (beruehrt : List Interesse105) (litg : Wertung) : Folge105 :=
+  if !beruehrt.isEmpty then .abweisungOderAuflagenMoeglich
+  else match litg with
+    | .ja => .abweisungOderAuflagenMoeglich
+    | _ => .offen
 
-/-- **Satz (kein Automatismus):** Auch bei berührtem Interesse folgt höchstens die Möglichkeit; ohne aufgezähltes Interesse bleibt es offen. -/
+/-- **Satz (kein Automatismus):** Auch bei berührtem Interesse folgt höchstens die Möglichkeit; ohne aufgezähltes Interesse bleibt es offen; lit g nur mit
+    allen drei Bedingungen. -/
 theorem wrg_105_nur_moeglich :
-    folge105 [.litE] = .abweisungOderAuflagenMoeglich ∧ folge105 [] = .offen ∧ litGErfuellt .ja .ja .nein = .nein ∧ litGErfuellt .ja .ja .ja = .ja := by
-  decide
+    folge105 [.litE] .nein = .abweisungOderAuflagenMoeglich ∧ folge105 [] .nein = .offen ∧ folge105 [] .offen = .offen ∧
+    folge105 [] (litGErfuellt .ja .ja .nein) = .offen ∧ folge105 [] (litGErfuellt .ja .ja .ja) = .abweisungOderAuflagenMoeglich := by decide
 
 /-- **§ 105 Abs 2 Satz 1:** Auflagen zu Abfällen, Betriebsunterbrechung und Störfällen, soweit erforderlich und soweit nicht der 8a-Abschnitt der GewO gilt.
     @key p105/abs2/satz1 -/
@@ -369,21 +402,42 @@ theorem wrg_106_vorpruefung :
     vorpruefung .ja .nein = .abweisen ∧ vorpruefung .nein .ja = .fristZurAufklaerung ∧ vorpruefung .nein .nein = .weiter ∧
     vorpruefung .offen .ja = .offen := by decide
 
-/-- **§ 106 Satz 3 mit § 33 Abs 2 AVG:** Mit fruchtlosem Ablauf der gesetzten Frist gilt das Ansuchen als zurückgezogen. Ohne kalendermäßig bestimmte
-    Frist tritt nichts ein. Das Fristende auf einem freien Tag verschiebt sich.
+/-- **§ 106 Satz 3:** Mit fruchtlosem Ablauf der gesetzten Frist gilt das Ansuchen als zurückgezogen. Ohne kalendermäßig bestimmte Frist tritt nichts
+    ein. `mitgeteilt`: Tag der Mitteilung, `reaktionAm`: Tag der Aufklärung oder Abänderung (Aufgabe zur Post, § 33 Abs 3 AVG), `heute`: Stichtag.
+    Unmögliche Angaben (Reaktion nach `heute` oder vor der Mitteilung, Frist vor der Mitteilung, Mitteilung vor 2000) und das Frühjahr 2020: `offen`.
     @key p106/t1/satz3 -/
-def giltAlsZurueckgezogen (k : Kalender) (gesetzteFrist : Option Tag) (heute : Tag) (reagiert : Wertung) : Wertung :=
+def giltAlsZurueckgezogen (mitgeteilt : Datum) (gesetzteFrist reaktionAm : Option Datum) (heute : Datum) : Wertung :=
   match gesetzteFrist with
   | none => .nein
-  | some f => und (ofBool (decide (verschiebe k maxVerschiebung f < heute))) (nicht reagiert)
+  | some f =>
+    if Datum.lt mitgeteilt ⟨2000, 1, 1⟩ || Datum.lt f mitgeteilt || (reaktionAm.map (fun r => Datum.lt r mitgeteilt || Datum.lt heute r)).getD false
+    then .offen
+    else
+      let rechtzeitig := (reaktionAm.map (fristHandlungCovidOffen mitgeteilt f)).getD .nein
+      und (nicht rechtzeitig) (nicht (fristHandlungCovidOffen mitgeteilt f heute))
 
 /-- **Satz (Fristfiktion):** Ohne Frist keine Fiktion; am letzten Tag noch nicht; endet die Frist am Samstag, dem 7. März 2026, so läuft sie erst am Montag
-    ab. -/
+    ab. Wer erst am Dienstag antwortet, hat zu spät geantwortet. -/
 theorem wrg_106_fristfiktion :
-    giltAlsZurueckgezogen kalender2026 none (tagNr 2026 4 1) .nein = .nein ∧
-    giltAlsZurueckgezogen kalender2026 (some (tagNr 2026 3 7)) (tagNr 2026 3 9) .nein = .nein ∧
-    giltAlsZurueckgezogen kalender2026 (some (tagNr 2026 3 7)) (tagNr 2026 3 10) .nein = .ja ∧
-    giltAlsZurueckgezogen kalender2026 (some (tagNr 2026 3 7)) (tagNr 2026 3 10) .ja = .nein := by decide +kernel
+    giltAlsZurueckgezogen ⟨2026, 2, 2⟩ none none ⟨2026, 4, 1⟩ = .nein ∧
+    giltAlsZurueckgezogen ⟨2026, 2, 2⟩ (some ⟨2026, 3, 7⟩) none ⟨2026, 3, 9⟩ = .nein ∧
+    giltAlsZurueckgezogen ⟨2026, 2, 2⟩ (some ⟨2026, 3, 7⟩) none ⟨2026, 3, 10⟩ = .ja ∧
+    giltAlsZurueckgezogen ⟨2026, 2, 2⟩ (some ⟨2026, 3, 7⟩) (some ⟨2026, 3, 9⟩) ⟨2026, 3, 20⟩ = .nein ∧
+    giltAlsZurueckgezogen ⟨2026, 2, 2⟩ (some ⟨2026, 3, 7⟩) (some ⟨2026, 3, 10⟩) ⟨2026, 3, 20⟩ = .ja := by decide +kernel
+
+/-- **Satz (Fristfiktion, Grenzen):** Unmögliche Angaben, das Frühjahr 2020 und ein Fristende vor dem Jahr 2000 bleiben offen. -/
+theorem wrg_106_fristfiktion_offen :
+    giltAlsZurueckgezogen ⟨2026, 2, 2⟩ (some ⟨2026, 3, 7⟩) (some ⟨2026, 3, 10⟩) ⟨2026, 3, 9⟩ = .offen ∧
+    giltAlsZurueckgezogen ⟨2026, 2, 2⟩ (some ⟨2026, 3, 7⟩) (some ⟨2026, 2, 1⟩) ⟨2026, 3, 20⟩ = .offen ∧
+    giltAlsZurueckgezogen ⟨2026, 3, 8⟩ (some ⟨2026, 3, 7⟩) none ⟨2026, 3, 20⟩ = .offen ∧
+    giltAlsZurueckgezogen ⟨1999, 2, 2⟩ (some ⟨2026, 3, 7⟩) none ⟨2026, 3, 20⟩ = .offen ∧
+    giltAlsZurueckgezogen ⟨2020, 2, 1⟩ (some ⟨2020, 4, 1⟩) none ⟨2020, 4, 2⟩ = .offen ∧
+    giltAlsZurueckgezogen ⟨2020, 2, 1⟩ (some ⟨2020, 4, 1⟩) none ⟨2020, 4, 1⟩ = .nein ∧
+    giltAlsZurueckgezogen ⟨2000, 1, 1⟩ (some ⟨2000, 2, 1⟩) none ⟨2000, 3, 1⟩ = .ja ∧
+    giltAlsZurueckgezogen ⟨1999, 12, 31⟩ (some ⟨2000, 2, 1⟩) none ⟨2000, 3, 1⟩ = .offen ∧
+    giltAlsZurueckgezogen ⟨2026, 2, 2⟩ (some ⟨2026, 2, 2⟩) none ⟨2026, 3, 1⟩ = .ja ∧
+    giltAlsZurueckgezogen ⟨2026, 2, 2⟩ (some ⟨2026, 3, 7⟩) (some ⟨2026, 2, 2⟩) ⟨2026, 3, 20⟩ = .nein ∧
+    giltAlsZurueckgezogen ⟨2026, 2, 2⟩ (some ⟨2026, 3, 7⟩) (some ⟨2026, 3, 9⟩) ⟨2026, 3, 9⟩ = .nein := by decide +kernel
 
 /-- **Satz (Vorprüfung, Tafeln):** Jeder der drei Gründe erlaubt das Absehen; erhebliche Auswirkungen brauchen das Entgegenstehen und eine der beiden Störungen. -/
 theorem wrg_104_tafeln :
