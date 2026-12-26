@@ -6,7 +6,7 @@ import AustrianLawLean.GemeindeOrdnung.Beschluss
 
 Keine Rechtsauskunft. Siehe README.
 
-Quelle: RIS, NÖ Gemeindeordnung 1973, Gesetzesnummer 20000105, Fassung vom 26. Dezember 2026, CC BY 4.0.
+Quelle: RIS, NÖ Gemeindeordnung 1973, Gesetzesnummer `20000105`, Fassung vom 26. Dezember 2026, CC BY 4.0.
 Fassung: § 16 (`LNO40001683`), § 16a (`LNO40085186`), § 16b (`LNO40001685`), § 63 (`LNO40001733`), § 64 (`LNO40085236`),
 § 65 (`LNO40060998`), § 66 (`LNO40001736`).
 

@@ -6,7 +6,7 @@ import AustrianLawLean.GemeindeOrdnung.Beschluss
 
 Keine Rechtsauskunft. Siehe README.
 
-Quelle: RIS, Kärntner Allgemeine Gemeindeordnung (K-AGO), Gesetzesnummer 10000276, Fassung vom 26. Dezember 2026, CC BY 4.0.
+Quelle: RIS, Kärntner Allgemeine Gemeindeordnung (K-AGO), Gesetzesnummer `10000276`, Fassung vom 26. Dezember 2026, CC BY 4.0.
 Fassung: § 51 (`LKT40017184`), § 52 (`LKT40009142`), § 53 (`LKT40017186`), § 54 (`LKT40017187`), § 55 (`LKT40017188`), § 56 (`LKT40017189`), § 57 (`LKT40009145`), § 59 (`LKT40017190`), § 60 (`LKT40017191`),
 § 61a (`LKT40017162`).
 
@@ -54,6 +54,7 @@ Abfragen am 26. Dezember 2026 (RIS-API, VwGH und VfGH): Norm ‚K-AGO‘ §§ 55
 
 ## Nicht modelliert
 
+* @nicht-modelliert p51/abs4: entfallen.
 * @nicht-modelliert p52/abs1: Wahlbehörden.
 * @nicht-modelliert p52/abs3: Stimmliste nach der Wahlordnung.
 * @nicht-modelliert p53/abs1: Wortlaut und Gestaltung des Stimmzettels.

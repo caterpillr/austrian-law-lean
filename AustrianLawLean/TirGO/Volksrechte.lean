@@ -6,8 +6,8 @@ import AustrianLawLean.GemeindeOrdnung.Beschluss
 
 Keine Rechtsauskunft. Siehe README.
 
-Quelle: RIS, Tiroler Gemeindeordnung 2001, Gesetzesnummer 20000101, Fassung vom 26. Dezember 2026, CC BY 4.0.
-Fassung: § 61 (`LTI40056179`), § 62 (`LTI40049776`), § 63 (`LTI40049777`), § 65 (`LTI40049778`), § 66 (`LTI40049779`),
+Quelle: RIS, Tiroler Gemeindeordnung 2001, Gesetzesnummer `20000101`, Fassung vom 26. Dezember 2026, CC BY 4.0.
+Fassung: § 61 (`LTI40056179`), § 62 (`LTI40049776`), § 63 (`LTI40049777`), § 64 (`LTI40036463`), § 65 (`LTI40049778`), § 66 (`LTI40049779`),
 § 67 (`LTI40046610`).
 
 Zitate (wörtlich, Auszüge):
@@ -189,7 +189,7 @@ def ueberpruefungsantragRechtzeitig (kundmachung antrag : Datum) : Option Wertun
 
 /-- § 66 Abs 1: wenigstens einmal jährlich.
 @key 20000101/p66/abs1 -/
-def versammlungenGenuegen (imJahr : Nat) : Bool := decide (1 ≤ imJahr)
+def versammlungenGenuegen (anzahlVersammlungen : Nat) : Bool := decide (1 ≤ anzahlVersammlungen)
 
 /-- § 66 Abs 2: Zeit und Ort mindestens zwei Wochen vorher kundzumachen.
 @key 20000101/p66/abs2 -/
