@@ -77,7 +77,7 @@ keine Treffer. Zum Verfall ohne Hinwirken in der Steiermark und zur Rechtsprechu
 
 ## Nicht modelliert
 
-* § 41 (Umrechnung in Stunden), § 42 (Verbrauch), § 44 (Vorgriff), § 45 (Erkrankung), § 46 (Unterbrechung).
+* §§ 41 Abs 2, 42, 44, 45 und 46 stehen in `SbgGVBG.Verbrauch`.
 * § 38 Abs 3 Satz 3 (Außerdienststellung und Familienhospiz: aliquote Kürzung) als eigene Eingabe.
 
 Keine Rechtsauskunft. Siehe README.

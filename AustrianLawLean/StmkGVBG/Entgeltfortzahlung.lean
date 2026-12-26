@@ -98,7 +98,7 @@ sind nicht gelesen.
   Behindertenausschusses, Ende frühestens drei Monate nach deren Einlangen).
 * § 24 Abs 4 für den Zuschuss: Der Satz nennt nur den Fortbezug des Monatsentgeltes; ob er auch den Zuschuss zusammenzählt,
   sagt er nicht.
-* § 14 (Anzeige- und Untersuchungspflicht, Verlust des Entgelts bei Säumnis), §§ 24a, 25.
+* §§ 24a, 25; § 14 Abs 3 steht in `StmkGVBG.Verbrauch`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

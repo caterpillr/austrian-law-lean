@@ -85,7 +85,7 @@ Zu § 20 gab es unter den abgefragten Treffern keine Entscheidung.
 * Die Ombudsstelle selbst (§§ 2 bis 4: Bestellung, Zuständigkeit, Empfehlung), das Verbot des Zuschlags während des Vorverfahrens (§ 3 Abs 9).
 * § 14 (Antragsrecht: Interesse und Schaden) und § 16 (Inhalt des Antrags) als Voraussetzung; das Fristmodell setzt sie voraus.
 * Einstweilige Verfügung (§§ 22 bis 24) und Feststellungsverfahren (§§ 25 bis 29) stehen in `LandesVergabe.Verfuegung`, `LandesVergabe.Feststellung` und `LandesVergabe.Rechtsfolgen`.
-* Gebühren (§ 11, Verordnung der Landesregierung) und Gebührenersatz (§ 12).
+* Gebühren, Gebührenersatz und Mutwillensstrafe (§§ 11, 12, 21): `KtnVergRSG.Gebuehren`.
 * Die Übergangsbestimmung (§ 33 Abs 2 und 3): Verfahren nach dem K-VergRG 2014 laufen nach dem alten Recht weiter.
 -/
 

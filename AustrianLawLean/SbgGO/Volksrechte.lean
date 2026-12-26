@@ -67,8 +67,8 @@ Abfragen am 26. Dezember 2026 (RIS-API, VwGH und VfGH: Norm ‚Sbg GdO‘ § 14 
 * @nicht-modelliert p13/abs3: Befragungsgebiet.
 * @nicht-modelliert p14/abs2: Pflichtinhalt des Antrags.
 * @nicht-modelliert p14/abs5: Bescheid und Zustellung.
-* § 50 Abs 2 bis 4 (Misstrauensbeschluss: Antrag, Versammlung mit Mindestabstand zur Abstimmung, Folge des
-  Ergebnisses).
+* § 50 Abs 2 bis 4 (Misstrauensbeschluss): Antrag, Mehrheit und Folge des Ergebnisses stehen in `SbgGO.Vorstand`; die
+  Gemeindeversammlung vor der Abstimmung ist nicht modelliert.
 * §§ 17 bis 19 (Durchführung, Kundmachung, Gemeindewahlordnung), § 20 (Ortsumfrage, Bürgerinnen- und Bürgerräte).
 -/
 

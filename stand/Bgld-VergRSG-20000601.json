@@ -119,8 +119,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/BgldVergRSG/Gebuehren.lean",
         "AustrianLawLean/LandesVergabe/Verfuegung.lean"
-      ]
+      ],
+      "notiz": "Gebühren, Gebührenersatz oder Mutwillensstrafe."
     },
     {
       "kurz": "Bgld. VergRSG",
@@ -191,6 +193,36 @@
       "dateien": [
         "AustrianLawLean/LandesVergabe/Rechtsfolgen.lean"
       ]
+    },
+    {
+      "kurz": "Bgld. VergRSG",
+      "gesetzesnummer": "20000601",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LBG40020128",
+      "hash": "sha256:974d04be3298c5f2243462be7abd9ae3fa319a7c7a06cee833431ef83120a0f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldVergRSG/Gebuehren.lean"
+      ],
+      "notiz": "Gebühren, Gebührenersatz oder Mutwillensstrafe."
+    },
+    {
+      "kurz": "Bgld. VergRSG",
+      "gesetzesnummer": "20000601",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LBG40020129",
+      "hash": "sha256:f63e247550b38d2a96b1e6722cc7379a3e5f6a00ba823e7a8e15147f5b271c91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldVergRSG/Gebuehren.lean"
+      ],
+      "notiz": "Gebühren, Gebührenersatz oder Mutwillensstrafe."
     }
   ]
 }
