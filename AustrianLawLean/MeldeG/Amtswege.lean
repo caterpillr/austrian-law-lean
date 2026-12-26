@@ -26,7 +26,7 @@ Abgefragt am 26. 12. 2026: `ris.py judikatur "MeldeG §8" --gericht Vwgh` (2 Rec
 
 ## Befunde
 
-* Die Frist für die Änderung nach § 11 Abs 2 gibt es nur bei Änderungen im Ausland; im Inland übermitteln nach Abs 1a die
+* **Befund:** Die Frist für die Änderung nach § 11 Abs 2 gibt es nur bei Änderungen im Ausland; im Inland übermitteln nach Abs 1a die
   Personenstandsbehörden (Name, Personenstand, Geschlecht) die Änderung (`auslandsaenderung_beispiele`).
 * Wer selbst meldepflichtig ist, unterliegt nicht zusätzlich der Mitteilungspflicht des Unterkunftgebers
   (`unterkunftgeber_beispiele`).
@@ -40,12 +40,12 @@ Abgefragt am 26. 12. 2026: `ris.py judikatur "MeldeG §8" --gericht Vwgh` (2 Rec
 
 Nur die genannten Fristen sind modelliert.
 
-@nicht-modelliert p8/abs1: keine Meldefrist dieses Moduls
+@nicht-modelliert p8/abs1: keine Frist (Unterschrift des Unterkunftgebers auf dem Meldezettel)
 @nicht-modelliert p8/abs2/satz2: keine Meldefrist dieses Moduls
 @nicht-modelliert p11/abs1: keine Meldefrist dieses Moduls
 @nicht-modelliert p11/abs1a: keine Meldefrist dieses Moduls
 @nicht-modelliert p11/abs3: keine Meldefrist dieses Moduls
-@nicht-modelliert p11/abs4: keine Meldefrist dieses Moduls
+@nicht-modelliert p11/abs4: in `MeldeG/Meldepflicht` modelliert (`ummeldungQualitaetRechtzeitig`)
 
 Keine Rechtsauskunft. Siehe README.
 -/

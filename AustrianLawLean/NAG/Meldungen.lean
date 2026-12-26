@@ -22,7 +22,7 @@ Meldepflichten ausgewertet.
 
 ## Befunde
 
-* Eine neue Adresse ist nach Abs 6 nur während eines Verfahrens bekannt zu geben; die Identitätsdaten immer
+* **Befund:** Eine neue Adresse ist nach Abs 6 nur während eines Verfahrens bekannt zu geben; die Identitätsdaten immer
   (`adresse_beispiele`).
 
 ## Nicht modelliert

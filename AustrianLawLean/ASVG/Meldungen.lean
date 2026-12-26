@@ -27,6 +27,8 @@ angezeigt), `"ASVG §298"` bei Justiz (10). Keine Entscheidung wurde für die hi
 
 ## Befunde
 
+* **Befund:** Wer arbeitet und Kranken- oder Wochengeld oder eine Pension bezieht, muss das binnen sieben Tagen melden, bei
+  Waisen- und Knappschaftspension binnen zwei Wochen (`asvg_meldefristen`).
 * Erwerbseinkommen ist bei Kranken-, Wochen-, Rehabilitations-, Wiedereingliederungsgeld und bei Pensionen (ohne Waisen-
   und Knappschaftspensionen) schon binnen sieben Tagen zu melden, sonst gilt die allgemeine Frist von zwei Wochen
   (`asvg_meldefristen`).
@@ -58,17 +60,43 @@ namespace AustrianLawLean.ASVG.Meldungen
 
 open AustrianLawLean.Grundlagen (Meldefrist)
 
-/-- § 40 Abs 1: Die Frist einer Meldung. `erwerbAusgenommen`: Die Person hat Anspruch auf eine Leistung nach Satz 2 und
-    die Änderung betrifft Erwerbstätigkeit oder Erwerbseinkommen.
+/-- Für welche Leistung wird bezogen (§ 40 Abs 1 Satz 2)? -/
+inductive Leistung where
+  /-- Kranken-, Wochen-, Rehabilitations- oder Wiedereingliederungsgeld (Z 1). -/
+  | krankenWochenRehaWiedereingliederung
+  /-- Pension aus der Pensionsversicherung außer den folgenden (Z 2). -/
+  | pension
+  /-- Knappschaftspension, Knappschaftssold oder Waisenpension (von Z 2 ausgenommen). -/
+  | knappschaftOderWaisenpension
+  /-- Andere Leistung. -/
+  | sonstige
+  deriving DecidableEq, Repr
+
+/-- Was ändert sich? -/
+inductive Aenderung where
+  /-- Wohnsitz des Zahlungsempfängers oder des Anspruchsberechtigten. -/
+  | wohnsitz
+  /-- Sonst ein Umstand, der für den Fortbestand der Bezugsberechtigung maßgebend ist. -/
+  | bezug
+  /-- Aufnahme einer Erwerbstätigkeit, Höhe oder Änderung des Erwerbseinkommens. -/
+  | erwerb
+  deriving DecidableEq, Repr
+
+/-- § 40 Abs 1: Die Frist der Meldung. Sieben Tage gelten nur für Erwerbsmeldungen der in Satz 2 genannten Leistungen.
     @key p40/abs1/satz1, p40/abs1/satz2 -/
-def frist (erwerbsmeldungSatz2 : Bool) : Meldefrist := if erwerbsmeldungSatz2 then .tage 7 else .wochen 2
+def meldeFrist : Leistung → Aenderung → Meldefrist
+  | .krankenWochenRehaWiedereingliederung, .erwerb => .tage 7
+  | .pension, .erwerb => .tage 7
+  | _, _ => .wochen 2
 
 /-- § 298 Abs 1: Die Änderung des Nettoeinkommens oder der Richtsatzumstände ist „gemäß § 40“ anzuzeigen; die Frist
-    richtet sich danach, ob es eine Erwerbseinkommensmeldung nach Satz 2 ist.
+    ergibt sich aus § 40 Abs 1 (`l` ist die Pension, zu der die Ausgleichszulage gehört).
     @key p298/abs1 -/
-def ausgleichszulageFrist (erwerbsmeldungSatz2 : Bool) : Meldefrist := frist erwerbsmeldungSatz2
+def ausgleichszulageFrist (l : Leistung) (a : Aenderung) : Meldefrist := meldeFrist l a
 
 theorem asvg_meldefristen :
-    frist false = .wochen 2 ∧ frist true = .tage 7 ∧ ausgleichszulageFrist false = .wochen 2 := by decide
+    meldeFrist .pension .erwerb = .tage 7 ∧ meldeFrist .krankenWochenRehaWiedereingliederung .erwerb = .tage 7 ∧
+    meldeFrist .knappschaftOderWaisenpension .erwerb = .wochen 2 ∧ meldeFrist .pension .wohnsitz = .wochen 2 ∧
+    meldeFrist .sonstige .erwerb = .wochen 2 ∧ ausgleichszulageFrist .pension .bezug = .wochen 2 := by decide
 
 end AustrianLawLean.ASVG.Meldungen

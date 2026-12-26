@@ -5,6 +5,8 @@ import AustrianLawLean.Grundlagen.Meldefrist
 
 Fassung: RIS, geltende Fassung am 26. Dezember 2026. KFG § 42 (`NOR40217682`), § 43 (`NOR40277026`), § 51 (`NOR40089384`). Gesetzesnummer `10011384`.
 
+Außerdem nur für zwei Sätze zitiert: §§ 40 (`NOR40279586`) und 40a (`NOR40277022`).
+
 Zitate:
 * **§ 42 Abs 1 Satz 1 KFG** (`NOR40217682`): „Der Zulassungsbesitzer hat der Behörde, in deren örtlichem Wirkungsbereich
   das Fahrzeug zugelassen ist, binnen einer Woche jede Änderung von Umständen anzuzeigen, durch die behördliche
@@ -24,6 +26,11 @@ Zitate:
   Kraftfahrzeuges oder eines mit diesem gezogenen Anhängers unverzüglich der Behörde, in deren örtlichem Wirkungsbereich
   er sich zur Zeit der Wahrnehmung des Verlustes aufhält, oder der nächsten Dienststelle des öffentlichen
   Sicherheitsdienstes anzuzeigen.“
+* **§ 40 Abs 1 Satz 2 KFG** (`NOR40279586`): „Als dauernder Standort eines Fahrzeuges gilt der Hauptwohnsitz des
+  Antragstellers,“ (bei Fahrzeugen von Unternehmungen gilt anderes).
+* **§ 40a Abs 5 KFG** (`NOR40277022`): „Mit der Ermächtigung werden folgende Aufgaben übertragen:“ (an die Zulassungsstellen
+  der Versicherer, darunter Z 9 „Vornahme von Änderungen für die Zulassung maßgebender Umstände (§ 42 Abs. 1, § 43 Abs. 8)“
+  und Z 11 „Abmeldung (§ 43 Abs. 1)“).
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -34,6 +41,8 @@ Keine Entscheidung wurde für die hier gerechneten Regeln ausgewertet; das Modul
 
 ## Befunde
 
+* **Befund:** Bei privaten Fahrzeugen ist der Standort der Hauptwohnsitz (§ 40 Abs 1); Änderungen und Abmeldung nehmen
+  die Zulassungsstellen der Versicherer entgegen (§ 40a Abs 5).
 * Eine Namensänderung oder ein Umzug ohne Wechsel der Behörde und der Behördenbezeichnung im Kennzeichen löst keine
   Anzeige aus (`kfg_anzeige_beispiele`).
 * Wechselt die Behörde, verlangt § 43 Abs 4 lit b die Abmeldung; eine Frist nennt der Absatz nicht.
@@ -63,7 +72,6 @@ Nur die genannten Fristen sind modelliert.
 @nicht-modelliert p43/abs4/litd: keine Meldefrist dieses Moduls
 @nicht-modelliert p43/abs4/satz1: keine Meldefrist dieses Moduls
 @nicht-modelliert p43/abs5: keine Meldefrist dieses Moduls
-@nicht-modelliert p43/abs6: keine Meldefrist dieses Moduls
 @nicht-modelliert p43/abs7: keine Meldefrist dieses Moduls
 @nicht-modelliert p43/abs8: keine Meldefrist dieses Moduls
 @nicht-modelliert p51/abs2: keine Meldefrist dieses Moduls
@@ -102,6 +110,11 @@ def aenderungsFolge (andereBehoerde gleicheBezeichnung : Bool) : Folge :=
     @key p51/abs1 -/
 def verlustFrist : Meldefrist := .unverzueglich
 
+/-- § 43 Abs 6: Frist, in der der zur Vertretung des Nachlasses Berufene die Behörde vom Tod des Zulassungsbesitzers
+    verständigt; `none`: der Absatz nennt keine.
+    @key p43/abs6 -/
+def todFrist : Option Meldefrist := none
+
 theorem kfg_anzeige_beispiele :
     aenderungsFolge false false = .anzeigen (.wochen 1) ∧ aenderungsFolge false true = .keine := by decide
 
@@ -109,5 +122,8 @@ theorem abmelden_beispiele : aenderungsFolge true true = .abmelden ∧ aenderung
   decide
 
 theorem kfg_verlust_frist : verlustFrist = .unverzueglich := by decide
+
+/-- Befund: Für die Verständigung vom Tod des Zulassungsbesitzers nennt Abs 6 keine Frist. -/
+theorem tod_ohne_frist : todFrist = none := by decide
 
 end AustrianLawLean.KFG.Meldungen

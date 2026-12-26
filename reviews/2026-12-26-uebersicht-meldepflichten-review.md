@@ -207,3 +207,45 @@ RIS-Schreibfehler: keine zu melden.
 - K4-7 Pensionsversicherung beim Tod
 
 **Urteil: nicht reif.**
+
+## Erledigung
+
+Stand 26. 12. 2026. Jeder Befund wurde am Normtext nachgelesen; alle tragen.
+
+| Befund | Erledigung |
+|---|---|
+| K2-1 | Zeile sagt ‚Pflicht‘, nennt die Notstandshilfe und § 38; Ruhen und Nachsicht getrennt. |
+| K2-2 | ‚auch eine geringfügige oder selbständige‘; Punkt unter der Tabelle mit § 12 Abs 2 AlVG. |
+| K2-3 | Kranken- und Wochengeld genannt, Waisen- und Knappschaftspension zwei Wochen, Zeile als ASVG bezeichnet; `ASVG.Meldungen.meldeFrist`. |
+| K2-4 | Zeile ‚Sie teilen oder verlängern die Karenz‘, Punkt zum späteren Antritt; `teilungsFrist`, `verlaengerungVorlaufMonate`, `spaeterAntrittVorlaufMonate` in beiden Modulen. |
+| K2-5 | ‚spätestens‘, Punkt zur Frühgeburt; `VKG.Meldungen.papamonatMitteilungen`. |
+| K2-6 | Punkt zu Unterschrift und Urkunden (§ 8 Abs 1, § 3 Abs 3 MeldeG). |
+| K2-7 | ‚Hauptwohnsitz‘ statt ‚Standort‘, Neuanmeldung genannt, Punkt mit § 40 Abs 1 KFG. |
+| K2-8 | ‚Zulassungsstelle (bei einer Versicherung)‘ mit § 40a KFG, auch in der Frage. |
+| K2-9 | Namenswechsel: keine Anzeige (unsere Lesart), sonst Verweis auf Umzug. |
+| K2-10 | Forderungen und Rechte in der Zeile; Fristbeginn bei Zusammenrechnung im Text und im Satz. |
+| K2-11 | Alten Pass zur Entwertung vorlegen; `PassG.Meldung.vorlageZurEntwertung`, Frage ergänzt. |
+| K2-12 | Zeile zu Verlust und Diebstahl (§ 3 Abs 2, § 15 PassG-DV, also auch Personalausweis); Modulvermerk berichtigt. |
+| K2-13 | Zeile mit `ummeldungQualitaetRechtzeitig`. |
+| K2-14 | ‚geben oder gaben‘, ‚nicht an- oder abgemeldet‘. |
+| K3-1 | `KBGG/Antrag` gestrichen, `fruehesterBeginn` verwendet; Adoption und Pflege genannt. |
+| K3-2 | Sätze zu Schenkung, Krankmeldung, Achtwochenfrist, Versicherung und Pension tragen jetzt ihre Zelle. |
+| K3-3 | `leistungen_fristen` gestrichen; `kind_karenz` prüft die zwölf Wochen. |
+| K3-4 | § 43 Abs 6 KFG modelliert (`todFrist`); § 13 Abs 5 FSG aus der Modultabelle; Gründe der Vermerke berichtigt. |
+| K3-5 | Der Test hält die Aussage jedes Satzes wörtlich. Die drei Proben (Mutter-Konjunkte, Ausnahme ‚keine Anzeige‘, Geburtsmeldung) fallen jetzt auf. |
+| K3-6 | § 13 FLAG, § 25 KBGG, § 4 FamZeitbG verlinkt; Fristbeginn in der Zelle. |
+| K3-7 | Satz unter der Einleitung; Abschnitt im Modulkopf zu § 903 ABGB, Art 5 EuFrÜb, § 33 AVG, § 108 BAO. |
+| K3-8 | Siehe unten. |
+| K4-1 | Amtsausdrücke ersetzt; bei der Waffe steht in ‚Wer muss‘ ein Strich. |
+| K4-2 | ‚innerhalb eines Jahres‘; Grunderwerbsteuer mit § 1 GrEStG belegt. |
+| K4-3 | Satz zu Lebensgefährten neu; eingetragene Partnerschaft in den Heiratszeilen. |
+| K4-4 | Meldezettel unter ‚Praktisch‘. |
+| K4-5 | Antwort beginnt mit ‚Nur manchmal‘. |
+| K4-6 | Modulkopf berichtigt, Modell-Verweise auf die Fachmodule. |
+| K4-7 | Satz gestrichen. |
+
+Fehlendes 4 bis 6 ist als je eine Zeile aufgenommen (§ 14 MRG, § 18 GSVG mit §§ 120, 121 BAO, § 33 VersVG). Der Rest nicht.
+
+**K3-8, Abfragen.** Entscheidungstexte, Justiz: `"§ 3 Abs 4 MSchG" UND Mitteilung UND Schwangerschaft` (6 Treffer), `"§ 15 Abs 3 MSchG" UND Karenz UND bekannt` (1), `"§ 4 KBGG" UND rückwirkend UND 182` (0); BVwG zu § 9 ORF-Beitrags-Gesetz 2024 (3). Fünf Volltexte gelesen. Aufgenommen: OGH 9 ObA 133/19b in `MSchG/Meldungen`. 8 ObA 72/16w betrifft die Teilzeit, 10 ObS 25/26p das Überstundenverbot, der gelesene BVwG-Volltext (W274 2289352-1) den Datenschutz; die zwei anderen BVwG-Entscheidungen tragen § 9 neben Datenschutznormen und wurden nicht gelesen.
+
+**Mutation** (nur neue und geänderte Funktionen, `-j 1`): alle gültigen Mutanten getötet. **Offen:** Wien-Kennzeichen nicht belegt; für die neu verlinkten Bestimmungen wurde nicht nach künftigen Fassungen gesucht; Rechtsprechung zu GSVG § 18, BAO §§ 120, 121, VersVG § 33, PassG-DV nicht abgefragt; kein Gate, kein Vollbau.

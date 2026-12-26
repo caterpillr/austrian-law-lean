@@ -21,6 +21,19 @@
       "kurz": "FLAG 1967",
       "gesetzesnummer": "10008220",
       "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40217809",
+      "hash": "sha256:189cd90523ae0d882998373dc3d9022fa7a74b9ef217552908a3c4591b0d197b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
       "nummer": "41",
       "dokumentnummer": "NOR40279689",
       "dateien": [

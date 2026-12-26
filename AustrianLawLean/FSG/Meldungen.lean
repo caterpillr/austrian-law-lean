@@ -24,7 +24,7 @@ hier gerechnete Frist ausgewertet; das Modul setzt den Wortlaut um.
 
 ## Befunde
 
-* Die Anzeigebestätigung ersetzt den Führerschein höchstens acht Wochen ab dem Abhandenkommen (`fsg_bestaetigung_grenzen`).
+* **Befund:** Die Anzeigebestätigung ersetzt den Führerschein höchstens acht Wochen ab dem Abhandenkommen (`fsg_bestaetigung_grenzen`).
 * Eine Änderung von Name oder Wohnsitz ist nur auf Antrag im Führerschein nachzutragen (§ 13 Abs 5); eine Meldepflicht
   dafür enthält die gelesene Stelle nicht.
 
@@ -55,7 +55,7 @@ Nur die genannten Fristen sind modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 13 Abs 5, 14 Abs 3 FSG | `fsg_verlust_frist`, `fsg_bestaetigung_grenzen`
+-- Modultabelle: § 14 Abs 3 FSG | `fsg_verlust_frist`, `fsg_bestaetigung_grenzen`
 
 namespace AustrianLawLean.FSG.Meldungen
 

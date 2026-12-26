@@ -175,7 +175,8 @@
       "dateien": [
         "AustrianLawLean/PassG/Versagung.lean",
         "AustrianLawLean/PassG/Ausstellung.lean",
-        "AustrianLawLean/Faelle/Reisepaesse.lean"
+        "AustrianLawLean/Faelle/Reisepaesse.lean",
+        "AustrianLawLean/PassG/Meldung.lean"
       ],
       "notiz": "Abs 1, 2, 5 zitiert"
     }

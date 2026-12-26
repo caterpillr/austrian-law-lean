@@ -646,6 +646,7 @@ import AustrianLawLean.AZG.Arbeitszeit
 import AustrianLawLean.AZG.Ruhezeiten
 import AustrianLawLean.BAG.Aufloesung
 import AustrianLawLean.BAO.Abgabentermine
+import AustrianLawLean.BAO.Anzeigen
 import AustrianLawLean.BAO.AufzeichnungenUndKasse
 import AustrianLawLean.BAO.Beschwerde
 import AustrianLawLean.BAO.ErhebungUndNachweise
@@ -934,6 +935,7 @@ import AustrianLawLean.EAVG.Uebergang
 import AustrianLawLean.EAVG.Vorlage
 import AustrianLawLean.ECG.Informationspflichten
 import AustrianLawLean.EFZG.Krankenstand
+import AustrianLawLean.EFZG.Meldung
 import AustrianLawLean.EGovG.Identifikation
 import AustrianLawLean.EGovG.Stammzahl
 import AustrianLawLean.EGovG.Verkehr
@@ -2641,6 +2643,7 @@ import AustrianLawLean.GSpG.Spielbankabgabe
 import AustrianLawLean.GSpG.Strafen
 import AustrianLawLean.GSVG.Beitrag
 import AustrianLawLean.GSVG.Beitragsgrundlage
+import AustrianLawLean.GSVG.Meldung
 import AustrianLawLean.GuetbefG.Gueltigkeitsdauer
 import AustrianLawLean.GuKG.Kompetenz
 import AustrianLawLean.GuKG.Pflichten
@@ -2903,7 +2906,6 @@ import AustrianLawLean.KartG.Zusammenschluss
 import AustrianLawLean.KatFG.Einsatzkraefte
 import AustrianLawLean.KatFG.Landesmittel
 import AustrianLawLean.KatFG.Verteilung
-import AustrianLawLean.KBGG.Antrag
 import AustrianLawLean.KBGG.AuszahlungLeistungen
 import AustrianLawLean.KBGG.Beihilfe
 import AustrianLawLean.KBGG.ElternKindPass
@@ -4828,6 +4830,7 @@ import AustrianLawLean.VersStG.Kraftraeder
 import AustrianLawLean.VersStG.Motorbezogen
 import AustrianLawLean.VersStG.Steuersatz
 import AustrianLawLean.VersStG.Steuerschuld
+import AustrianLawLean.VersVG.Anzeige
 import AustrianLawLean.VersVG.Beendigung
 import AustrianLawLean.VersVG.BeendigungAllaussagen
 import AustrianLawLean.VersVG.Obliegenheit

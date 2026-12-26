@@ -53,6 +53,19 @@
       "kurz": "FamZeitbG",
       "gesetzesnummer": "20009586",
       "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40215128",
+      "hash": "sha256:4c98661f54620077f0f4fd7dcc02865b5401bc4993fcade948ec5f1a8140fe78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
+      ]
+    },
+    {
+      "kurz": "FamZeitbG",
+      "gesetzesnummer": "20009586",
+      "art": "§",
       "nummer": "6",
       "dokumentnummer": "NOR40247545",
       "hash": "sha256:aeabf0039e50385b6707b5228c3bb717b50438afe499afc278e349176c7e43e6",

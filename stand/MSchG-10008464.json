@@ -95,7 +95,9 @@
         "AustrianLawLean/Faelle/EinKindKommt.lean",
         "AustrianLawLean/MSchG/KarenzSchutz.lean",
         "AustrianLawLean/MSchG/Mutterschutz.lean",
-        "AustrianLawLean/VKG/Karenz.lean"
+        "AustrianLawLean/VKG/Karenz.lean",
+        "AustrianLawLean/MSchG/Meldungen.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ],
       "historisch": [
         "NOR40111597"

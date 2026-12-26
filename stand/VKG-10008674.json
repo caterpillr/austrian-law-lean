@@ -45,7 +45,9 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/VKG/Karenz.lean",
-        "AustrianLawLean/Faelle/EinKindKommt.lean"
+        "AustrianLawLean/Faelle/EinKindKommt.lean",
+        "AustrianLawLean/VKG/Meldungen.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ]
     },
     {

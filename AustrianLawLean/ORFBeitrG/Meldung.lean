@@ -21,7 +21,7 @@ Abgefragt am 26. 12. 2026: `ris.py judikatur "ORF-Beitrags-Gesetz 2024 §9" --ge
 
 ## Befunde
 
-* Meldet ein anderer Gesamtschuldner derselben Adresse, entfällt die eigene Meldepflicht (`orf_meldung_beispiele`).
+* **Befund:** Meldet ein anderer Gesamtschuldner derselben Adresse, entfällt die eigene Meldepflicht (`orf_meldung_beispiele`).
 
 ## Nicht modelliert
 

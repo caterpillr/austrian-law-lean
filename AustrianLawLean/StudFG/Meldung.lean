@@ -19,7 +19,7 @@ Frist ausgewertet.
 
 ## Befunde
 
-* Die zwei Wochen laufen ab Kenntnis (`studfg_meldung_beispiele`).
+* **Befund:** Die zwei Wochen laufen ab Kenntnis (`studfg_meldung_beispiele`).
 
 ## Nicht modelliert
 

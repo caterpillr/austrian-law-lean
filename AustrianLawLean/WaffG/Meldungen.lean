@@ -22,7 +22,7 @@ Keine Entscheidung wurde für diese Pflichten ausgewertet.
 
 ## Befunde
 
-* Im Erbfall hängt die Pflicht an der Obhut, nicht am Erbrecht; andere Waffen als die genannten löst § 43 Abs 1 nicht aus
+* **Befund:** Im Erbfall hängt die Pflicht an der Obhut, nicht am Erbrecht; andere Waffen als die genannten löst § 43 Abs 1 nicht aus
   (`erbfall_beispiele`).
 
 ## Nicht modelliert

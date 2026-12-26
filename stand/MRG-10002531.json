@@ -140,7 +140,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/MRG/Eintritt.lean"
+        "AustrianLawLean/MRG/Eintritt.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ]
     },
     {

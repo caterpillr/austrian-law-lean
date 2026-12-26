@@ -241,7 +241,9 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/KFG/Zulassungsstelle.lean",
-        "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean",
+        "AustrianLawLean/KFG/Meldungen.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ],
       "notiz": "Fassung ab 30. Juli 2026 (BGBl I Nr 79/2026)",
       "historisch": [
@@ -258,7 +260,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/KFG/Zulassungsstelle.lean"
+        "AustrianLawLean/KFG/Zulassungsstelle.lean",
+        "AustrianLawLean/KFG/Meldungen.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ]
     },
     {
