@@ -59,10 +59,10 @@ Prüfbericht, dazu beim LVwG zu den §§ 22 und 22a und beim VwGH zu § 10. Zur 
 
 ## Nicht modelliert
 
-* § 3, § 4 (Beiziehung, Grenzen der eigenverantwortlichen Ausübung), § 6 Abs 1 bis 4 und 6, § 7 (Verschwiegenheit), § 9 Abs 1 und
-  § 9a (Inhalt der Dokumentation, Aufklärung).
+* § 3, § 4, § 6 Abs 4 und 6, § 7 sind in `HebG.Ausuebung`. Nicht modelliert: § 9 Abs 1 und § 9a (Inhalt der Dokumentation,
+  Aufklärung).
 * § 8 Abs 2 und 3 (Datenkatalog, Porto).
-* § 17, § 19, § 21 (Fortbildungsbewilligung, Berufssitz, vorübergehende Ausübung), § 22 Abs 2 bis 4 (Streichung, Verständigung).
+* § 17, § 19, § 21 sind in `HebG.Ausuebung`. Nicht modelliert: § 22 Abs 2 bis 4 (Streichung, Verständigung).
 * § 22a Abs 3 bis 7 (Verständigungen, Rechtsmittel); die Dauer der Untersagung nach Abs 1 (bis zum rechtskräftigen Abschluss des
   Verfahrens). Die Z 1 und 2 des Abs 2 sind in einer Wertung zusammengefasst.
 * @nicht-modelliert 10010804/p9/abs2/satz2: Einsicht in die Dokumentation und Kopien gegen Kostenersatz.
