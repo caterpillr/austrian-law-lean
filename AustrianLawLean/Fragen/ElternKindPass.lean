@@ -64,8 +64,10 @@ theorem frage_spaet_festgestellt :
     Geburt ab (`EKPG.Geltung`). -/
 theorem frage_labor_nachholen (n : Nachweis) (h : n.laborErsteRechtzeitig = false)
     (hw : n.laborErsteNichtZuVertreten = .nein) :
-    kbgErfuellt { festgestelltInWoche := 24, geburtInWoche := 40, keinAnlassGlaubhaft := .ja } n = .nein :=
-  labor_erste_unentbehrlich _ n h hw
+    kbgErfuellt { festgestelltInWoche := 24, geburtInWoche := 40, keinAnlassGlaubhaft := .ja } n = .nein ∧
+    kbgErfuellt { festgestelltInWoche := 24, geburtInWoche := 40, keinAnlassGlaubhaft := .ja }
+      { allesRechtzeitig with laborErsteRechtzeitig := false, laborErsteNichtZuVertreten := .ja } = .ja :=
+  ⟨labor_erste_unentbehrlich _ n h hw, by decide⟩
 
 /-- **Frage:** Meine Schwangerschaft wurde am 30. September 2026 ärztlich bestätigt, das Kind kommt am 28. Februar 2027. Sagt
     die Liste der Untersuchungen nach der neuen Verordnung, ob ich das Kinderbetreuungsgeld in voller Höhe bekomme?
@@ -80,7 +82,8 @@ theorem frage_alter_fall (v : Verlauf) (n : Nachweis) :
 /-- **Frage:** Ich habe Ärztinnen und Ärzten den Zugriff auf meine Daten im elektronischen Eltern-Kind-Pass gesperrt, deshalb
     fehlen der Kasse die Nachweise. Kann ich sagen, ich hätte das nicht zu vertreten? **Antwort:** Nein: Die Verantwortung
     liegt bei Ihnen (§ 10 Abs 2 EKPG; dass das „zu vertreten“ im Sinn des § 7 Abs 3 Z 1 KBGG heißt, ist die Lesart des
-    Modells). Nachbringen können Sie die Bestätigungen trotzdem (§ 7 Abs 3 Z 2 KBGG, bis zum 18. Lebensmonat des Kindes); bei
+    Modells). Die Bestätigungen über rechtzeitig gemachte Untersuchungen können
+    Sie trotzdem nachbringen (§ 7 Abs 3 Z 2 KBGG, bis zum 18. Lebensmonat des Kindes); bei
     der medizinischen Versorgung und den Kosten dürfen Sie nicht benachteiligt werden (§ 10 Abs 1 EKPG, nicht modelliert). -/
 theorem frage_sperre (a : AustrianLawLean.KBGG.PauschalesKinderbetreuungsgeldKonto.Auslegung)
     (n : AustrianLawLean.KBGG.ElternKindPass.Nachweise) :

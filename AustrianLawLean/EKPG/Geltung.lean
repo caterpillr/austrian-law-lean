@@ -95,7 +95,7 @@ def ekpuvInkrafttreten : Datum := ⟨2026, 10, 1⟩
 def ekpuvAnwendbar (geburt : Datum) (vonMuKiPassVErfasst : Wertung) : Wertung :=
   if Datum.le ekpuvInkrafttreten geburt then .ja else vonMuKiPassVErfasst
 
-/-- **Satz:** Für Geburten nach dem 30. September 2026 kommt es auf die Mutter-Kind-Pass-Verordnung 2002 nicht an. -/
+/-- *Ausgewiesen* (entfaltet die Definition): Für Geburten nach dem 30. September 2026 kommt es auf die Mutter-Kind-Pass-Verordnung 2002 nicht an. -/
 theorem ekpuv_neue_geburt (geburt : Datum) (w : Wertung) (h : Datum.le ekpuvInkrafttreten geburt = true) :
     ekpuvAnwendbar geburt w = .ja := by
   simp [ekpuvAnwendbar, h]

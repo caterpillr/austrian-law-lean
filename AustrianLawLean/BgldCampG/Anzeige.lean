@@ -32,7 +32,7 @@ Zu diesen Bestimmungen gibt es noch keine Entscheidung (sie gelten erst ab 1. J�
 * **Fünf Standplätze „oder“ zehn Personen (`mikro_oder_offen`):** Wer beide Grenzen einhält, ist im Rahmen, wer beide überschreitet, nicht; wer genau eine überschreitet (sechs Standplätze mit zehn Personen), ist offen. Daneben können die Merkmale des Campingplatzes (§ 1 Abs 1) erfüllt sein; das Verhältnis regelt der Text nicht.
 * **Sechs Wochen Wohnmobil, vier Wochen Mikrocamping (`wartefrist_beispiel`):** Vor dem Ablauf darf nicht betrieben werden; endet die Frist an einem freien Tag, ist der Zeitraum bis zum nächsten Werktag offen.
 * **Ein zweiter Platz in 500 m Nähe wird untersagt (`untersagung_nachbarschaft`):** Beim Wohnmobilstellplatz zählt ein Wohnmobilstellplatz oder Mikrocampingplatz, den der Inhaber, seine Angehörigen oder eine Einflussperson im Umkreis von 500 m betreiben; beim Mikrocampingplatz nur ein Wohnmobilstellplatz dort oder ein zweiter Mikrocampingplatz im Verbund mit demselben Betrieb in der Standortgemeinde.
-* **Bestehende Plätze müssen angezeigt werden (`bestand_anzeigepflicht`):** § 31 Abs 4 erstreckt die Anzeigepflicht auf schon bestehende Wohnmobilstell- und Mikrocampingplätze; rechtmäßig bestehende und betriebene Objekte nach § 1 Abs 2 und § 20 Abs 4 gelten als bewilligt. Ob ein bestehender Platz während der Wartefrist weiter betrieben werden darf, sagt der Text nicht: `betriebsaufnahmeErlaubt` gibt dafür `offen`.
+* **Bestehende Plätze müssen angezeigt werden (`bestand_anzeigepflicht`):** § 31 Abs 4 erstreckt die Anzeigepflicht auf schon bestehende Wohnmobilstell- und Mikrocampingplätze; rechtmäßig bestehende und betriebene Objekte nach § 1 Abs 2 und § 20 Abs 4 gelten als bewilligt (nicht gerechnet). Ob ein bestehender Platz während der Wartefrist weiter betrieben werden darf, sagt der Text nicht: `betriebsaufnahmeErlaubt` gibt dafür `offen`.
 
 **Annahmen (Lesarten):** (1) „maximale Verweildauer von einer Woche“ sind 7 Tage, „vier Wochen“ 28 Tage. (2) „höchstens 35%“ wird auf die Standplatzfläche gerechnet. (3) Alle Abstandsgrenzen (100 m, 250 m, 500 m) schließen die Grenze ein. (4) Die Wartefrist läuft ab dem Tag der Anzeige in ganzen Wochen; die Verschiebung eines Endes auf einen Werktag ist offen. (5) Die Zählung ‚im Umkreis von 500 m vom Inhaber‘ nimmt die Entfernung als Eingabe.
 
@@ -128,18 +128,19 @@ theorem verweildauer_grenze :
       verweildauerUeberschritten ⟨2026, 6, 1⟩ .mikrocampingplatz 8 = none := by
   decide
 
-/-- § 1 Abs 2: Aufstellung für wechselnde Gäste durch den Inhaber auf höchstens 35 % der Standplatzfläche, bei höchstens 28 Tagen Verweildauer. Über die eigenen Zelte und Fahrzeuge der Gäste sagt Abs 2 nichts (`ortDurchInhaber = false` ergibt `none`). `flaecheWechselnde` und `flaecheGesamt` in m². -/
+/-- § 1 Abs 2: Aufstellung für wechselnde Gäste durch den Inhaber auf höchstens 35 % der Standplatzfläche, bei höchstens 28 Tagen Verweildauer. Über die eigenen Zelte und Fahrzeuge der Gäste sagt Abs 2 nichts (`ortDurchInhaber = false` ergibt `none`), ebenso nichts über Dauergäste (`staendigWechselndeGaeste = false` ergibt `none`). Die für Mobilheime verlangten §§ 23 bis 26 sind hier nicht geprüft. `flaecheWechselnde` und `flaecheGesamt` in m². -/
 def wechselndeAufstellungZulaessig (stichtag : Datum) (flaecheWechselnde flaecheGesamt verweilTage : Nat)
-    (ortDurchInhaber : Bool) : Option Bool :=
+    (ortDurchInhaber staendigWechselndeGaeste : Bool) : Option Bool :=
   if !ab2027 stichtag then none
-  else if !ortDurchInhaber then none
+  else if !ortDurchInhaber || !staendigWechselndeGaeste then none
   else some (decide (100 * flaecheWechselnde ≤ 35 * flaecheGesamt) && decide (verweilTage ≤ 28))
 
 theorem anteil_grenze :
-    wechselndeAufstellungZulaessig ⟨2027, 1, 1⟩ 350 1000 28 true = some true ∧
-      wechselndeAufstellungZulaessig ⟨2027, 1, 1⟩ 351 1000 28 true = some false ∧
-      wechselndeAufstellungZulaessig ⟨2027, 1, 1⟩ 350 1000 29 true = some false ∧
-      wechselndeAufstellungZulaessig ⟨2027, 1, 1⟩ 350 1000 28 false = none := by
+    wechselndeAufstellungZulaessig ⟨2027, 1, 1⟩ 350 1000 28 true true = some true ∧
+      wechselndeAufstellungZulaessig ⟨2027, 1, 1⟩ 351 1000 28 true true = some false ∧
+      wechselndeAufstellungZulaessig ⟨2027, 1, 1⟩ 350 1000 29 true true = some false ∧
+      wechselndeAufstellungZulaessig ⟨2027, 1, 1⟩ 350 1000 28 false true = none ∧
+      wechselndeAufstellungZulaessig ⟨2027, 1, 1⟩ 350 1000 28 true false = none := by
   decide
 
 /-! ## Lage und Ausstattung (§ 2 Abs 2 und 3) -/

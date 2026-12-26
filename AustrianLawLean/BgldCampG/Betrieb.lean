@@ -37,7 +37,7 @@ Siehe ‚Stichtage‘; die Neuerungen ab 1. Jänner 2027 nach § 32 Abs 5.
 
 ## Nicht modelliert
 
-Die Hygiene-, Trinkwasser- und Feuerstellenregeln des § 18 Abs 2 im Einzelnen, die Geschlechtertrennung der Zelte über die Eingabe hinaus (§ 18 Abs 4), die Untersagung nach § 18 Abs 8, § 14 Abs 1 (Anschlag, Mehrsprachigkeit), § 15 (Überprüfung durch die Behörde).
+Die Hygiene-, Trinkwasser- und Feuerstellenregeln des § 18 Abs 2 im Einzelnen, die Geschlechtertrennung der Zelte (§ 18 Abs 4), die Untersagung nach § 18 Abs 8, § 14 Abs 1 (Anschlag, Mehrsprachigkeit), § 15 (Überprüfung durch die Behörde).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -166,7 +166,7 @@ theorem pruefung_grenze :
       pruefungUeberfaellig ⟨2018, 7, 16⟩ ⟨2012, 1, 1⟩ = none := by
   decide +kernel
 
-/-- § 27 Abs 7 (`false` sagt nur, dass diese Ausnahme nicht greift): Angezeigte Mängel sind keine Verwaltungsübertretung, wenn die Prüfbescheinigung Behebungsvorschläge mit angemessenen Fristen enthält und die Behebung innerhalb der Frist der Behörde nachgewiesen wird. -/
+/-- § 27 Abs 7, ohne Stichtag (`false` sagt nur, dass diese Ausnahme nicht greift): Angezeigte Mängel sind keine Verwaltungsübertretung, wenn die Prüfbescheinigung Behebungsvorschläge mit angemessenen Fristen enthält und die Behebung innerhalb der Frist der Behörde nachgewiesen wird. -/
 def mangelBildetKeineUebertretung (angezeigtNachAbs6 vorschlaegeMitFristEnthalten behebungFristgerechtNachgewiesen : Bool) :
     Bool :=
   angezeigtNachAbs6 && vorschlaegeMitFristEnthalten && behebungFristgerechtNachgewiesen

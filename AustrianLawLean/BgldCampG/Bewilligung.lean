@@ -26,7 +26,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Zu § 8 Abs 3, § 23 Abs 2, § 24 und § 29 wurde keine Entscheidung gefunden (LVwG, Suchworte ‚Campingplatzgesetz‘, ‚Campingplatz‘, ‚Mobilheim‘, ‚Mobilheimplatz‘, abgefragt am 23. Dezember 2026: keine Entscheidung eines LVwG Burgenland zum Gesetz). Die VwGH-Suchen „Camping“ und „Mobilheimplatz“ mit „erlöschen“ (Textsuche, Runde 2) ergaben keine Treffer; die Suche „Mobilheim“ liefert Burgenland-Entscheidungen von 1994: 92/06/0180 ist gelesen und betrifft die Auftragsadressatin (siehe `BgldCampG.Begriff`), 92/06/0188 ist nicht gelesen.
+Zu § 8 Abs 3, § 23 Abs 2, § 24 und § 29 wurde keine Entscheidung gefunden (LVwG, Suchworte ‚Campingplatzgesetz‘, ‚Campingplatz‘, ‚Mobilheim‘, ‚Mobilheimplatz‘, abgefragt am 23. Dezember 2026: keine Entscheidung eines LVwG Burgenland zum Gesetz). Die VwGH-Suchen „Camping“ und „Mobilheimplatz“ mit „erlöschen“ (Textsuche, Runde 2) ergaben keine Treffer; die Suche „Mobilheim“ liefert Burgenland-Entscheidungen von 1994: 92/06/0180 ist gelesen und betrifft die Auftragsadressatin (siehe `BgldCampG.Begriff`), 92/06/0188 ist eine Zurückweisung wegen Verspätung (siehe `BgldCampG.Verfahren`).
 
 ## Befunde
 
@@ -48,7 +48,7 @@ Sätze, die nur die Definition an ihren Grenzen entfalten (`*_grenze`, `*_monoto
 
 ## Geltungsbeginn
 
-Das Modell rechnet die Fassung bis 31. Dezember 2026; die Fassung ab 1. Jänner 2027 (LGBl. Nr. 91/2026) lautet in den Kernsätzen gleich. Die Stichtage stehen oben.
+Das Modell rechnet die Fassung bis 31. Dezember 2026; die Fassung ab 1. Jänner 2027 (LGBl. Nr. 91/2026) lautet in den Kernsätzen der Erlöschensfrist, der Maße und der Strafhöhen gleich, § 29 Abs 2 ist dort aber neu gegliedert: die Strafe für den Benützer (`strafeAbs2Benuetzer`) ist nur nach der Fassung bis 31. Dezember 2026 beschrieben. Die Stichtage stehen oben.
 
 ## Nicht modelliert
 

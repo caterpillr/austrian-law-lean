@@ -226,7 +226,7 @@ def alleSchwangerenuntersuchungen : List Schwangerenuntersuchung := [erste, zwei
 
 /-- § 3 Abs 2 bis 6 EKPUV: Fenster in Schwangerschaftswochen. Die Untergrenze 1 der ersten Untersuchung ist
     Lesart („bis zum Ende der 16. Schwangerschaftswoche“; `erste_schwangerenuntersuchung_grenze`). Die labormedizinischen
-    Untersuchungen der Anlage A (Abs 2 und Abs 4) sind nicht modelliert.
+    Untersuchungen der Anlage A (Abs 2 und Abs 4) stehen in `laborErsteGenuegt` und `laborZweiteGenuegt`.
     @key 20013273/p3/abs2-6 -/
 def Schwangerenuntersuchung.fenster : Schwangerenuntersuchung → Fenster
   | erste => ⟨1, 16⟩

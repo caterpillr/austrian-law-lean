@@ -51,7 +51,7 @@ Vor dem 9. 6. 2015 (§ 6) und vor dem 1. 1. 2015 (§ 7) sagen `inKraft`, `darfGe
   die gerichtliche Frist von drei Monaten).
 -/
 
--- Modultabelle: §§ 6, 7, 14 NÖ StraßenG 1999 (Privatstraße als Gemeindestraße, Planungsgebiet, Duldungspflichten) | `dreissig_jahre_grenze`, `schweigen_gibt_keine_zustimmung`, `wasser_nicht_vergolten`
+-- Modultabelle: §§ 6, 7, 14 NÖ StraßenG 1999 (Privatstraße als Gemeindestraße, Planungsgebiet, Duldungspflichten) | `dreissig_jahre_grenze`, `schutz_genuegt`
 
 namespace AustrianLawLean.NOeStrG.Anrainer
 
@@ -69,8 +69,8 @@ def geltung7 : Datum := ⟨2015, 1, 1⟩
 structure Benuetzung where
   /-- Beginn der Benützung. -/
   seit : Datum
-  /-- Tag der letzten Widersetzungshandlung des Eigentümers, falls es eine gab (VwGH 2004/05/0164: unterbricht die Frist). -/
-  letzteWidersetzung : Option Datum
+  /-- Tage der Widersetzungshandlungen des Eigentümers (VwGH 2004/05/0164: sie unterbrechen die Frist). -/
+  widersetzungen : List Datum
   /-- Wird die Straße am Stichtag (noch) benützt? -/
   benuetztAmStichtag : Bool
   /-- Von einem nicht bestimmbaren Personenkreis benützt? -/
@@ -89,6 +89,16 @@ def dreissigJahre (beginn stichtag : Datum) : Wertung :=
   else if stichtag.folgetag = beginn.plusJahre 30 then offen
   else nein
 
+/-- Sortiert die Tage aufsteigend. -/
+def nachDatum (l : List Datum) : List Datum :=
+  l.foldr (fun d s => s.takeWhile (Datum.lt · d) ++ d :: s.dropWhile (Datum.lt · d)) []
+
+/-- Beginn der laufenden 30 Jahre: jede Widersetzung (aufsteigend) vor Ablauf setzt ihn auf den Folgetag. `none`: eine
+    Widersetzung traf schon vollendete 30 Jahre. -/
+def fristbeginn (seit : Datum) : List Datum → Option Datum
+  | [] => some seit
+  | d :: rest => if Datum.le (seit.plusJahre 30) d then none else fristbeginn d.folgetag rest
+
 /-- § 7 Abs 1: Gilt die Privatstraße am Stichtag als Gemeindestraße? `none`: Stichtag vor der modellierten Fassung. Eine Widersetzung nach dem
     Stichtag zählt nicht. Eine Widersetzung nach schon vollendeten 30 Jahren gibt `offen`: VwGH 2004/05/0164 nennt die Frist
     gegenwartsbezogen, entscheidet diesen Fall aber nicht ausdrücklich. -/
@@ -96,12 +106,10 @@ def istGemeindestrasse (b : Benuetzung) (stichtag : Datum) : Option Wertung :=
   if Datum.lt stichtag geltung7 then none
   else if b.altesMerkmal then some (if b.benuetztAmStichtag then ja else offen)
   else if !(b.benuetztAmStichtag && b.unbestimmterKreis) then some nein
-  else match b.letzteWidersetzung with
-    | none => some (und (dreissigJahre b.seit stichtag) b.verkehrsbeduerfnis)
-    | some d =>
-      if Datum.lt stichtag d || Datum.lt d b.seit then some (und (dreissigJahre b.seit stichtag) b.verkehrsbeduerfnis)
-      else if Datum.le (b.seit.plusJahre 30) d then some (und offen b.verkehrsbeduerfnis)
-      else some (und (dreissigJahre d.folgetag stichtag) b.verkehrsbeduerfnis)
+  else match fristbeginn b.seit
+      (nachDatum (b.widersetzungen.filter fun d => Datum.le b.seit d && Datum.le d stichtag)) with
+    | none => some (und offen b.verkehrsbeduerfnis)
+    | some beginn => some (und (dreissigJahre beginn stichtag) b.verkehrsbeduerfnis)
 
 /-- § 7 Abs 1: Die ausdrückliche Zustimmung des Eigentümers ist unerheblich. -/
 theorem zustimmung_unerheblich (b : Benuetzung) (s : Datum) :
@@ -117,7 +125,7 @@ theorem ohne_benuetzung_nein (b : Benuetzung) (s : Datum) (hg : Datum.lt s geltu
 
 /-- Musterbenützung: seit 10. 5. 1996, unbestimmter Kreis, Bedürfnis bejaht. -/
 def musterBenuetzung : Benuetzung :=
-  { seit := ⟨1996, 5, 10⟩, letzteWidersetzung := none, benuetztAmStichtag := true, unbestimmterKreis := true,
+  { seit := ⟨1996, 5, 10⟩, widersetzungen := [], benuetztAmStichtag := true, unbestimmterKreis := true,
     ausdruecklichZugestimmt := false, verkehrsbeduerfnis := ja, altesMerkmal := false }
 
 /-- Grenze der 30 Jahre: zwei Tage vor dem Jahrestag `nein`, am Vortag `offen`, am Jahrestag `ja`. -/
@@ -128,15 +136,19 @@ theorem dreissig_jahre_grenze :
 
 /-- Eine Widersetzung drei Jahre vor dem Stichtag lässt die Frist neu beginnen (VwGH 2004/05/0164). -/
 theorem widersetzung_unterbricht :
-    istGemeindestrasse { musterBenuetzung with letzteWidersetzung := some ⟨2023, 6, 1⟩ } ⟨2026, 6, 1⟩ = some nein := by
+    istGemeindestrasse { musterBenuetzung with widersetzungen := [⟨2023, 6, 1⟩] } ⟨2026, 6, 1⟩ = some nein := by
   decide +kernel
 
 /-- Eine Widersetzung nach vollen 30 Jahren ist `offen`, eine nach dem Stichtag zählt nicht. -/
-example : istGemeindestrasse { musterBenuetzung with letzteWidersetzung := some ⟨2027, 1, 1⟩ } ⟨2028, 1, 1⟩ = some offen
-    ∧ istGemeindestrasse { musterBenuetzung with letzteWidersetzung := some ⟨2027, 1, 1⟩ } ⟨2026, 6, 1⟩ = some ja := by decide +kernel
+example : istGemeindestrasse { musterBenuetzung with widersetzungen := [⟨2027, 1, 1⟩] } ⟨2028, 1, 1⟩ = some offen
+    ∧ istGemeindestrasse { musterBenuetzung with widersetzungen := [⟨2027, 1, 1⟩] } ⟨2026, 6, 1⟩ = some ja := by decide +kernel
 
 /-- Eine Widersetzung vor Beginn der Benützung ändert nichts. -/
-example : istGemeindestrasse { musterBenuetzung with letzteWidersetzung := some ⟨1990, 1, 1⟩ } ⟨2026, 5, 10⟩ = some ja := by
+example : istGemeindestrasse { musterBenuetzung with widersetzungen := [⟨2027, 1, 1⟩, ⟨2010, 1, 1⟩] } ⟨2026, 6, 1⟩ = some nein
+    ∧ istGemeindestrasse { musterBenuetzung with widersetzungen := [⟨2027, 1, 1⟩, ⟨2010, 1, 1⟩] } ⟨2028, 1, 1⟩ = some nein := by
+  decide +kernel
+
+example : istGemeindestrasse { musterBenuetzung with widersetzungen := [⟨1990, 1, 1⟩] } ⟨2026, 5, 10⟩ = some ja := by
   decide +kernel
 
 /-- § 26 Abs 3: Ein altes Öffentlichkeitsmerkmal braucht keine neuen 30 Jahre; wird die Straße nicht mehr benützt, ist das `offen`. -/
@@ -259,7 +271,7 @@ def darfGebautWerden (v : Verordnung) (w : Vorhaben) (zustimmungOderBewilligung 
   | some false => some ja
   | some true => some (ofBool (decide (pruefe w = .nichtVerboten) || zustimmungOderBewilligung))
 
-/-- Ohne Zustimmung oder Bewilligung darf im geltenden Planungsgebiet nicht gebaut werden, auch wenn die Zustimmung zu erteilen wäre
+/-- *Ausgewiesen* (entfaltet die Definition): Ohne Zustimmung oder Bewilligung darf im geltenden Planungsgebiet nicht gebaut werden, auch wenn die Zustimmung zu erteilen wäre
     (anders als die Fiktion in § 13b Abs 2 kennt § 6 keine Zustimmung durch Schweigen). -/
 theorem schweigen_gibt_keine_zustimmung (v : Verordnung) (w : Vorhaben) (s : Datum) (hv : inKraft v s = some true)
     (hw : pruefe w ≠ .nichtVerboten) : darfGebautWerden v w false s = some nein := by
@@ -340,7 +352,8 @@ def schadensfolge : Duldungsfall → (nichtBehebbar : Bool) → Verguetung
   | _, true => .vergueten
   | _, false => .wiederherstellen
 
-/-- § 14 Abs 4 nennt den Wasserabfluss (Abs 2 Z 3) nicht: Das Gesetz sagt dort nichts zur Vergütung, auch nicht bei bleibendem Schaden. -/
+/-- *Ausgewiesen* (entfaltet die Definition); **Lesart:** Satz 2 wird nur auf die in Abs 4 genannten Arbeiten und Vorkehrungen
+    bezogen. § 14 Abs 4 nennt den Wasserabfluss (Abs 2 Z 3) nicht: Das Gesetz sagt dort nichts zur Vergütung, auch nicht bei bleibendem Schaden. -/
 theorem wasser_nicht_vergolten (f n : Bool) : schadensfolge (.wasser f) n = .nichtGeregelt := by
   cases n <;> rfl
 

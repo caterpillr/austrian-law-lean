@@ -52,7 +52,7 @@ Modell nur ab Kenntnis im Jahr 2001 oder später (`none` davor).
 * § 21 Abs 2, § 22 Abs 2 bis 4, § 41 (Feststellung der Verkehrsbedeutung), § 44 Abs 2 (Ansprüche im Straferkenntnis).
 -/
 
--- Modultabelle: §§ 16, 20, 21, 22, 26, 44 Sbg. LStG 1972 (Vorarbeiten, Planungsgebiet, Kostenanteile, Einmündungen, Meldepflicht bei Beschädigung) | `drei_jahre_grenze`, `gemeinde_mindestens_ein_drittel`, `vorsatz_nicht_nach_44`
+-- Modultabelle: §§ 16, 20, 21, 22, 26, 44 Sbg. LStG 1972 (Vorarbeiten, Planungsgebiet, Kostenanteile, Einmündungen, Meldepflicht bei Beschädigung) | `drei_jahre_grenze`, `eine_genuegt`
 
 namespace AustrianLawLean.SbgStrG.Anrainer
 
@@ -67,15 +67,20 @@ open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel Ende)
 def antragFristEnde (r : Regel) (k : Fristkalender) (kenntnis : Datum) : Ende :=
   Ende.aus (kenntnis.plusMonate 6).toTag (r.ende k (kenntnis.plusMonate 6).toTag).spaet
 
-/-- § 16 Abs 2 Satz 2: Ist die Geltendmachung vor der Bezirksverwaltungsbehörde am Tag `antrag` rechtzeitig? `none`: Kenntnis oder Antrag vor 2001 (das Modell rechnet ältere Fristen nicht). -/
+/-- § 16 Abs 2 Satz 2: Ist die Geltendmachung vor der Bezirksverwaltungsbehörde am Tag `antrag` rechtzeitig? Lief die Frist in
+    die Zeit vom 22. März bis 30. April 2020, ist ein späterer Antrag `offen` (§ 2 COVID-19-VwBG, nicht gerechnet). `none`: Kenntnis oder Antrag vor 2001 (das Modell rechnet ältere Fristen nicht). -/
 def antragRechtzeitig (r : Regel) (k : Fristkalender) (kenntnis antrag : Datum) : Option Wertung :=
   if Datum.lt kenntnis ⟨2001, 1, 1⟩ || Datum.lt antrag ⟨2001, 1, 1⟩ then none
-  else some ((antragFristEnde r k kenntnis).rechtzeitig antrag.toTag)
+  else
+    let w := (antragFristEnde r k kenntnis).rechtzeitig antrag.toTag
+    if Datum.le kenntnis ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (kenntnis.plusMonate 6) && w ≠ ja then some offen else some w
 
 /-- Am letzten Tag der sechs Monate rechtzeitig, am Tag danach nicht. -/
 example :
     antragRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 1, 14⟩ ⟨2026, 7, 14⟩ = some ja
-      ∧ antragRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 1, 14⟩ ⟨2026, 7, 15⟩ = some nein := by
+      ∧ antragRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 1, 14⟩ ⟨2026, 7, 15⟩ = some nein
+      ∧ antragRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2019, 12, 1⟩ ⟨2020, 6, 15⟩
+          = some offen := by
   decide +kernel
 
 /-! ## § 20: Landesstraßenplanungsgebiet -/
@@ -119,12 +124,12 @@ structure Arbeiten where
 
 /-- § 20 Abs 2: Ist die Maßnahme zulässig? Unberührte Arbeiten ja; sonst Zulassung, wenn nicht wesentlich wertsteigernd **oder** nicht
     erheblich erschwerend (Wortlaut). -/
-def zulassungPflicht (a : Arbeiten) : Wertung :=
+def massnahmeZulaessig (a : Arbeiten) : Wertung :=
   if a.unberuehrt then ja else oder (nicht a.wertsteigernd) (nicht a.erschwert)
 
 /-- Nach dem Wortlaut genügt eine der beiden Voraussetzungen: Wertsteigernd und nicht erschwerend ist zuzulassen. -/
-theorem eine_genuegt (a : Arbeiten) (h : a.erschwert = nein) : zulassungPflicht a = ja := by
-  unfold zulassungPflicht
+theorem eine_genuegt (a : Arbeiten) (h : a.erschwert = nein) : massnahmeZulaessig a = ja := by
+  unfold massnahmeZulaessig
   split
   · rfl
   · rw [h]
@@ -133,11 +138,11 @@ theorem eine_genuegt (a : Arbeiten) (h : a.erschwert = nein) : zulassungPflicht 
 /-- Muster: wesentlich wertsteigernd und erheblich erschwerend. -/
 def musterArbeiten : Arbeiten := { unberuehrt := false, wertsteigernd := ja, erschwert := ja }
 
-example : zulassungPflicht musterArbeiten = nein
-    ∧ zulassungPflicht { musterArbeiten with unberuehrt := true } = ja
-    ∧ zulassungPflicht { musterArbeiten with erschwert := nein } = ja
-    ∧ zulassungPflicht { musterArbeiten with wertsteigernd := nein } = ja
-    ∧ zulassungPflicht { musterArbeiten with erschwert := offen } = offen := by decide
+example : massnahmeZulaessig musterArbeiten = nein
+    ∧ massnahmeZulaessig { musterArbeiten with unberuehrt := true } = ja
+    ∧ massnahmeZulaessig { musterArbeiten with erschwert := nein } = ja
+    ∧ massnahmeZulaessig { musterArbeiten with wertsteigernd := nein } = ja
+    ∧ massnahmeZulaessig { musterArbeiten with erschwert := offen } = offen := by decide
 
 /-! ## § 21 Abs 1 und § 22 Abs 1: Kostenanteile der Gemeinden -/
 
@@ -183,7 +188,7 @@ example : grundkostenAnteil false false false ⟨2026, 1, 1⟩ 1000000 = some (.
 def anteilNach22Zulaessig (gemeindeCent gesamtCent : Nat) : Bool :=
   decide (gesamtCent ≤ 3 * gemeindeCent) && decide (gemeindeCent ≤ gesamtCent)
 
-/-- Der zulässige Gemeindeanteil ist mindestens ein Drittel. -/
+/-- *Ausgewiesen* (entfaltet die Definition): Der zulässige Gemeindeanteil ist mindestens ein Drittel. -/
 theorem gemeinde_mindestens_ein_drittel (g k : Nat) (h : anteilNach22Zulaessig g k = true) : k ≤ 3 * g := by
   simp [anteilNach22Zulaessig] at h
   exact h.1
@@ -233,7 +238,7 @@ def strafbar44 (v : Verschulden) (unverzueglichMitgeteilt : Wertung) (stichtag :
   if Datum.lt stichtag geltung44 then none
   else some (if v = .fahrlaessig then nicht unverzueglichMitgeteilt else nein)
 
-/-- Die vorsätzliche Beschädigung fällt nicht unter § 44 Abs 1 („nur fahrlässige“). -/
+/-- *Ausgewiesen* (entfaltet die Definition): Die vorsätzliche Beschädigung fällt nicht unter § 44 Abs 1 („nur fahrlässige“). -/
 theorem vorsatz_nicht_nach_44 (w : Wertung) (s : Datum) (hg : Datum.lt s geltung44 = false) :
     strafbar44 .vorsatz w s = some nein := by
   simp [strafbar44, hg]

@@ -34,6 +34,8 @@ mit Datum `none`. Die Funktionen zu §§ 24, 33 und 34 haben kein Datum und besc
 
 * **20 Jahre (§ 3 Abs 2):** Nach einer Absperrung oder Aufschrift beginnt die Zeit am folgenden Tag neu (Lesart: Das Gesetz verlangt 20 Jahre ohne
   solche Zeichen). Der Tag vor dem 20. Jahrestag ist `offen` (Zählung des ersten Tags), ab dem Jahrestag genügt die Dauer.
+* **20 Jahre vor dem 1. 10. 2005:** Endete der Zeitraum vorher und gab es später eine Absperrung, ist offen, ob die Straße
+  öffentlich blieb (§ 42 Abs 5 erhält nur nach altem Recht gewidmete Straßen).
 * **4 m (§§ 33, 34 Abs 5):** gemessen nach § 32 Abs 3; der Abstand ist Eingabe.
 * **Drei Jahre (§ 24 Abs 6):** „höchstens“ ist eine Obergrenze; die angeordnete Dauer in Monaten ist Eingabe. Eine Dauer über 36 Monate
   ist unzulässig.
@@ -52,7 +54,7 @@ mit Datum `none`. Die Funktionen zu §§ 24, 33 und 34 haben kein Datum und besc
 * Die Vorrangregel des § 41 gegenüber Gerichten und Straßenpolizei ist Eingabe; Verschulden, Verjährung (§ 31 VStG) und Strafbemessung.
 -/
 
--- Modultabelle: §§ 3, 24, 33, 34, 35, 41 Bgld. StraßenG 2005 (stillschweigende Widmung, Planungsgebiet, Nachbarpflichten, Anschlüsse, Strafen) | `zwanzig_jahre_grenze`, `schaden_braucht_wesentliche_beeintraechtigung`, `strafrahmen_hoechstens`
+-- Modultabelle: §§ 3, 24, 33, 34, 35, 41 Bgld. StraßenG 2005 (stillschweigende Widmung, Planungsgebiet, Nachbarpflichten, Anschlüsse, Strafen) | `zwanzig_jahre_grenze`, `sachschaden_ohne_verschulden`, `vorrang`
 
 namespace AustrianLawLean.BgldStrG.Anrainer
 
@@ -94,7 +96,10 @@ def freiVonVorkehrungen (d : Duldung) (b : Datum) : Bool :=
 /-- 20 Jahre ohne Vorkehrung, die bis zum Stichtag erfüllt sind (eine spätere Vorkehrung hebt die schon eingetretene Widmung nicht auf):
     die beste Antwort über alle möglichen Anfänge. -/
 def zwanzigJahreOhneVorkehrung (d : Duldung) (stichtag : Datum) : Wertung :=
-  (anfaenge d).foldl (fun w b => oder w (if freiVonVorkehrungen d b then zwanzigJahre b stichtag else nein)) nein
+  (anfaenge d).foldl (fun w b => oder w (if freiVonVorkehrungen d b then
+      (if Datum.lt (b.plusJahre 20) geltungAlt && d.vorkehrungen.any (Datum.le (b.plusJahre 20) ·)
+        then und offen (zwanzigJahre b stichtag) else zwanzigJahre b stichtag)
+    else nein)) nein
 
 /-- § 3 Abs 2: Liegt am Stichtag eine stillschweigende Widmung vor? `none`: vor dem 1. 10. 2005. -/
 def stillschweigendGewidmet (d : Duldung) (stichtag : Datum) : Option Wertung :=
@@ -120,7 +125,9 @@ theorem zwanzig_jahre_grenze :
 example :
     stillschweigendGewidmet { musterDuldung with vorkehrungen := [⟨2015, 8, 3⟩] } ⟨2027, 4, 1⟩ = some nein
       ∧ stillschweigendGewidmet musterDuldung ⟨2005, 9, 30⟩ = none
-      ∧ stillschweigendGewidmet { musterDuldung with vorkehrungen := [⟨1990, 1, 1⟩] } ⟨2027, 4, 1⟩ = some ja := by
+      ∧ stillschweigendGewidmet { musterDuldung with vorkehrungen := [⟨1990, 1, 1⟩] } ⟨2027, 4, 1⟩ = some ja
+      ∧ stillschweigendGewidmet { musterDuldung with seit := ⟨1970, 1, 1⟩, vorkehrungen := [⟨2000, 1, 1⟩] } ⟨2010, 1, 1⟩
+          = some offen := by
   decide +kernel
 
 /-- § 3 Abs 3 Satz 2: Ein Feststellungsverfahren ist jedenfalls einzuleiten, wenn es Verfügungsberechtigte, Gemeinde oder
@@ -232,14 +239,16 @@ structure Einwirkung where
   /-- Nicht bloß vorübergehende oder unerhebliche Beeinträchtigung einer rechtmäßigen Nutzung des Grund- oder Quellwassers? -/
   wassernutzung : Wertung
 
-/-- § 34 Abs 6 Satz 2: Besteht ein Schadenersatzanspruch gegen die Straßenverwaltung? Ohne Verschulden reicht er nur so weit wie der
+/-- § 34 Abs 6 Satz 2: Besteht ein Schadenersatzanspruch gegen die Straßenverwaltung? Ohne wesentliche Beeinträchtigung regelt die
+    Vorschrift nichts (`offen`, andere Anspruchsgrundlagen sind nicht geprüft). Ohne Verschulden reicht er nur so weit wie der
     Sachschaden an Bauwerken oder die Wassernutzung („soweit“); der Umfang wird nicht gerechnet. -/
 def schadenersatz (e : Einwirkung) : Wertung :=
-  und e.wesentlicheBeeintraechtigung (oder e.verschulden (oder (ofBool e.sachschadenAnBauwerk) e.wassernutzung))
+  let inhalt := oder e.verschulden (oder (ofBool e.sachschadenAnBauwerk) e.wassernutzung)
+  if e.wesentlicheBeeintraechtigung = ja then inhalt else offen
 
-/-- § 34 Abs 6 Satz 2: Ohne wesentliche Beeinträchtigung kein Anspruch, auch nicht bei Verschulden. -/
-theorem schaden_braucht_wesentliche_beeintraechtigung (e : Einwirkung) (h : e.wesentlicheBeeintraechtigung = nein) :
-    schadenersatz e = nein := by
+/-- § 34 Abs 6 Satz 2: Ohne wesentliche Beeinträchtigung sagt die Vorschrift nichts, auch nicht bei Verschulden. -/
+theorem schaden_ohne_beeintraechtigung_offen (e : Einwirkung) (h : e.wesentlicheBeeintraechtigung = nein) :
+    schadenersatz e = offen := by
   unfold schadenersatz
   rw [h]
   rfl
@@ -249,6 +258,7 @@ theorem sachschaden_ohne_verschulden (e : Einwirkung) (hw : e.wesentlicheBeeintr
     schadenersatz e = ja := by
   unfold schadenersatz
   rw [hw, h]
+  simp only [↓reduceIte]
   cases e.verschulden <;> cases e.wassernutzung <;> rfl
 
 /-- Muster: wesentliche Beeinträchtigung ohne Verschulden, ohne Bauwerksschaden, ohne Wassernutzung. -/
@@ -306,7 +316,8 @@ example :
 /-- Beginn der geltenden Fassung von § 41. -/
 def geltung41 : Datum := ⟨2014, 1, 1⟩
 
-/-- Die Tatbestände des § 41 lit a bis l. -/
+/-- Die Tatbestände des § 41 lit a bis l. Die Tat ist als Verstoß gegen die genannte Vorschrift vorausgesetzt: Dass eine nötige
+    Zustimmung oder Bewilligung fehlt, ist darin enthalten und keine eigene Eingabe. -/
 inductive Tat where
   /-- lit a: entgegen Bescheid nach § 3 Abs 7 Behinderungen des Gemeingebrauchs nicht beseitigen. -/
   | behinderungNichtBeseitigt
@@ -376,7 +387,7 @@ def strafrahmen (t : Tat) (u : Umstaende) (stichtag : Datum) : Option Strafe :=
   else if u.anderweitigStrafbar || (verlangtVorsatz t && !u.vorsatz) || (verlangtAufrechterhaltung t && !u.zustandAufrecht) then some .nichtNach41
   else some (.bisEuro hoechstEuro)
 
-/-- Die Höchststrafe des § 41 wird nie überschritten. -/
+/-- *Ausgewiesen* (entfaltet die Definition): Die Höchststrafe des § 41 wird nie überschritten. -/
 theorem strafrahmen_hoechstens (t : Tat) (u : Umstaende) (s : Datum) (n : Nat) (h : strafrahmen t u s = some (.bisEuro n)) :
     n ≤ hoechstEuro := by
   unfold strafrahmen at h

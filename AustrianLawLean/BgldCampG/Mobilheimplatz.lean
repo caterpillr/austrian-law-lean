@@ -37,7 +37,7 @@ Siehe ‚Stichtage‘.
 
 ## Nicht modelliert
 
-§ 19 Abs 2 (keine Bewilligung nach dem Baugesetz und dem Naturschutz- und Landschaftspflegegesetz für das Aufstellen auf Mobilheimplätzen) und § 30 (eigener Wirkungsbereich der Gemeinde, für den Rechtsweg bedeutsam). Die Anforderungen an Sicherheit, Festigkeit, Brandschutz und Hygiene (§ 24 Abs 4 Satz 1), Lagerung und Kennzeichnung von Flüssiggas (§ 24 Abs 5) und die Verordnung nach § 24 Abs 6, die Aufstellungs- und Gestaltungsrichtlinien (§ 24 Abs 7), der Aufstellplan (§ 22), die Erhaltung der Verkehrswege (§ 26 Abs 3), das Verbot von Bauteilen über die Pachtparzelle ist nur als Eingabe geprüft.
+§ 19 Abs 2 (keine Bewilligung nach dem Baugesetz und dem Naturschutz- und Landschaftspflegegesetz für das Aufstellen auf Mobilheimplätzen) und § 30 (eigener Wirkungsbereich der Gemeinde, für den Rechtsweg bedeutsam). Die Anforderungen an Sicherheit, Festigkeit, Brandschutz und Hygiene (§ 24 Abs 4 Satz 1), Lagerung und Kennzeichnung von Flüssiggas (§ 24 Abs 5) und die Verordnung nach § 24 Abs 6, die Aufstellungs- und Gestaltungsrichtlinien (§ 24 Abs 7), der Aufstellplan (§ 22), die Erhaltung der Verkehrswege (§ 26 Abs 3), das Verbot von Bauteilen über die Pachtparzelle und die Zustimmung des Betreibers nach § 27 Abs 1 bis 3. § 28 Abs 4 und 5 (COVID) wurden nicht gelesen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -186,7 +186,7 @@ theorem aufschliessung_beispiel :
       aufschliessungErfuellt ⟨2026, 12, 23⟩ true false = some false := by
   decide
 
-/-- § 26 Abs 4: Abstellen auf Verkehrswegen während einer Ladetätigkeit, wenn der Aufstellplan nichts anderes vorsieht und die Zufahrt der Einsatzfahrzeuge gewährleistet ist. `false` sagt nur, dass diese Erlaubnis nicht greift. -/
+/-- § 26 Abs 4, ohne Stichtag: Abstellen auf Verkehrswegen während einer Ladetätigkeit, wenn der Aufstellplan nichts anderes vorsieht und die Zufahrt der Einsatzfahrzeuge gewährleistet ist. `false` sagt nur, dass diese Erlaubnis nicht greift. -/
 def abstellenAufVerkehrswegErlaubt (waehrendLadetaetigkeit aufstellplanSiehtAnderesVor zufahrtEinsatzfahrzeugeFrei : Bool) :
     Bool :=
   waehrendLadetaetigkeit && !aufstellplanSiehtAnderesVor && zufahrtEinsatzfahrzeugeFrei
@@ -198,7 +198,7 @@ theorem ladetaetigkeit_beispiel :
       abstellenAufVerkehrswegErlaubt false false true = false := by
   decide
 
-/-- § 26 Abs 5: Zahl der Abstellplätze, die außerhalb der Aufstellplätze nötig sind: je Aufstellplatz, auf dem das Abstellen nicht gestattet ist, einer. -/
+/-- § 26 Abs 5, ohne Stichtag: Zahl der Abstellplätze, die außerhalb der Aufstellplätze nötig sind: je Aufstellplatz, auf dem das Abstellen nicht gestattet ist, einer. -/
 def abstellplaetzeNoetig (aufstellplaetze mitAbstellenAufDemPlatz : Nat) : Nat :=
   aufstellplaetze - mitAbstellenAufDemPlatz
 

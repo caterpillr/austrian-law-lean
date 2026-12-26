@@ -28,8 +28,8 @@ theorem frage_bgld_dreimal_bestraft :
       Verfahren.massnahme Verfahren.beispielInhaber ⟨2026, 12, 23⟩ .ja = .nurAndrohenOderBefristet := by
   decide
 
-/-- **Frage:** Sie führen im Burgenland einen Heurigen und wollen ab 2027 daneben sechs Stellplätze für höchstens zehn Gäste anbieten. Ist das noch ein Mikrocampingplatz?
-    **Antwort:** Offen. Das Gesetz erlaubt „höchstens fünf Standplätze oder zehn Personen“. Sie halten eine Grenze ein und überschreiten die andere; ob eine reicht, sagt der Text nicht. Außerdem passt ab sechs Standplätzen auch die Beschreibung des bewilligungspflichtigen Campingplatzes; was vorgeht, regelt das Gesetz nicht. -/
+/-- **Frage:** Sie führen im Burgenland einen Heurigen und wollen ab 2027 daneben sechs Stellplätze für höchstens zehn wechselnde Gäste anbieten, die höchstens eine Woche bleiben. Ist das noch ein Mikrocampingplatz?
+    **Antwort:** Offen. Das Gesetz erlaubt „höchstens fünf Standplätze oder zehn Personen“. Sie halten eine Grenze ein und überschreiten die andere; ob eine reicht, sagt der Text nicht. Außerdem passt auch die Beschreibung des bewilligungspflichtigen Campingplatzes; was vorgeht, regelt das Gesetz nicht. -/
 theorem frage_bgld_mikro_sechs :
     Anzeige.istMikrocampingplatz ⟨2027, 1, 1⟩ 6 10 30 7 true = .offen := by
   decide
@@ -41,15 +41,16 @@ theorem frage_bgld_wartefrist :
       Anzeige.betriebsaufnahmeErlaubt .wohnmobilstellplatz ⟨2027, 1, 4⟩ ⟨2027, 2, 16⟩ false false = .ja := by
   decide +kernel
 
-/-- **Frage:** Ihr Jugendverein will im Burgenland mit zehn Kindern drei Tage zelten. Müssen Sie das Lager anmelden?
-    **Antwort:** Ja, in der Regel. Bei Kindern unter 18 muss eine Begleitperson da sein, und mit ihr sind es elf Personen; ab mehr als zehn Personen ist spätestens eine Woche vorher bei der Gemeinde anzumelden. Das setzt voraus, dass die Begleitperson mitzählt (das Gesetz spricht von Personen). -/
+/-- **Frage:** Ihr Jugendverein will im Burgenland mit zehn Kindern (das jüngste ist zehn Jahre alt) drei Tage zelten. Müssen Sie das Lager anmelden?
+    **Antwort:** Offen. Anzumelden ist bei mehr als zehn Personen oder mehr als drei Tagen. Zehn Kinder und drei Tage liegen genau an beiden Grenzen. Eine Begleitperson muss dabei sein; zählt sie mit, sind es elf und Sie müssen spätestens eine Woche vorher bei der Gemeinde anmelden, sonst nicht. Ob sie mitzählt, sagt das Gesetz nicht. -/
 theorem frage_bgld_zeltlager :
     Betrieb.begleitpersonNoetig .jugendorganisation 10 = true ∧
+      Betrieb.anmeldungNoetig ⟨2026, 12, 26⟩ 10 3 false = some false ∧
       Betrieb.anmeldungNoetig ⟨2026, 12, 26⟩ 11 3 false = some true ∧
       Betrieb.zustaendig .jugendorganisation = .gemeinde := by
   decide
 
-/-- **Frage:** Ihre Hecke am Mobilheimplatz ist 1,80 m hoch. Ist das zulässig?
+/-- **Frage:** Ihre Hecke auf einem Mobilheimplatz im Burgenland ist 1,80 m hoch. Ist das zulässig?
     **Antwort:** Offen. Lebende Zäune und Hecken dürfen bis zwei Meter hoch sein, aber nur, wenn sie das einheitliche Erscheinungsbild des Platzes nicht beeinträchtigen. Ein Holzzaun dürfte nur einen Meter hoch sein. Zusätzlich können die Gestaltungsrichtlinien des Platzbetreibers strenger sein. -/
 theorem frage_bgld_hecke :
     Mobilheimplatz.einfriedungZulaessig ⟨2026, 12, 26⟩ .lebend 180 false = some true ∧

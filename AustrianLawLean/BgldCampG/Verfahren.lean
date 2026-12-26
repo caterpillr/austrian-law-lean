@@ -23,7 +23,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfragen am 26. Dezember 2026 (VwGH, VfGH, LVwG, Norm ‚Camping- und Mobilheimplatzgesetz‘): 0 Treffer. Volltextsuche ‚Mobilheimplatz‘: VwGH 92/06/0180 (1994; Adressat eines Auftrags, siehe `BgldCampG.Begriff`) und 92/06/0188, Von den beiden ist 92/06/0188 eine Zurückweisung wegen Verspätung und sagt zum Adressaten eines Auftrags nichts. LVwG Burgenland E 217/14/2025.001/004 vom 20. März 2025 (Wasserleitungsgebühr, betrifft die hier gerechneten Regeln nicht). Keine Entscheidung zu §§ 2, 5 bis 12, 16 und 17 gefunden.
+Abfragen am 26. Dezember 2026 (VwGH, VfGH, LVwG, Norm ‚Camping- und Mobilheimplatzgesetz‘): 0 Treffer. Volltextsuche ‚Mobilheimplatz‘: VwGH 92/06/0180 (1994; Adressat eines Auftrags, siehe `BgldCampG.Begriff`) und 92/06/0188. Von den beiden ist 92/06/0188 eine Zurückweisung wegen Verspätung und sagt zum Adressaten eines Auftrags nichts. LVwG Burgenland E 217/14/2025.001/004 vom 20. März 2025 (Wasserleitungsgebühr, betrifft die hier gerechneten Regeln nicht). Keine Entscheidung zu §§ 2, 5 bis 12, 16 und 17 gefunden.
 
 ## Befunde
 

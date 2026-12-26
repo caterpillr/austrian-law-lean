@@ -17,18 +17,18 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 /-! ## Niederösterreich -/
 
 open AustrianLawLean.NOeStrG.Anrainer in
-/-- **Frage:** Über meinen Privatweg in Niederösterreich gehen seit 1996 alle möglichen Leute. Gilt er jetzt als Gemeindestraße?
+/-- **Frage:** Über meinen Privatweg in Niederösterreich gehen seit dem 10. Mai 1996 alle möglichen Leute. Gilt er jetzt als Gemeindestraße?
     **Antwort:** Offen bzw. ja, je nach Tag: Nach 30 Jahren ununterbrochener Benützung durch einen nicht bestimmbaren Personenkreis und
     bei bejahtem Verkehrsbedürfnis ab dem 10. 5. 2026 ja (§ 7 Abs 1). Wer drei Jahre vorher die Leute abgewiesen hat, hat die Frist
     unterbrochen (VwGH 2004/05/0164): dann nein. Die Angaben zur Benützung sind hier angenommen. -/
 theorem frage_noe_privatweg :
     istGemeindestrasse musterBenuetzung ⟨2026, 5, 10⟩ = some ja
       ∧ istGemeindestrasse musterBenuetzung ⟨2026, 5, 9⟩ = some offen
-      ∧ istGemeindestrasse { musterBenuetzung with letzteWidersetzung := some ⟨2023, 6, 1⟩ } ⟨2026, 6, 1⟩ = some nein := by
+      ∧ istGemeindestrasse { musterBenuetzung with widersetzungen := [⟨2023, 6, 1⟩] } ⟨2026, 6, 1⟩ = some nein := by
   decide +kernel
 
 open AustrianLawLean.NOeStrG.Anrainer in
-/-- **Frage:** Mein Grundstück liegt im Landesstraßenplanungsgebiet. Ich habe um Zustimmung zu einem Zubau gebeten, seit sechs Wochen
+/-- **Frage:** Mein Grundstück in Niederösterreich liegt im Landesstraßenplanungsgebiet. Ich habe um Zustimmung zu einem Zubau gebeten, seit sechs Wochen
     kommt nichts. Darf ich bauen?
     **Antwort:** Nein, solange die Verordnung gilt und das Vorhaben erfasst ist (nicht schon vorher anhängig, keine
     Flurverfassungsmaßnahme): Anders als beim Bauabstand nach § 13b gibt es in § 6 keine Zustimmung durch Schweigen. Sie können bei der
@@ -41,7 +41,7 @@ theorem frage_noe_schweigen :
   decide +kernel
 
 open AustrianLawLean.NOeStrG.Anrainer in
-/-- **Frage:** Das Wasser von der Landesstraße läuft auf meine Wiese und richtet bleibende Schäden an. Bekomme ich nach dem
+/-- **Frage:** Das Wasser von der Landesstraße in Niederösterreich läuft auf meine Wiese und richtet bleibende Schäden an. Bekomme ich nach dem
     Straßengesetz eine Vergütung?
     **Antwort:** Offen. Den flächenmäßigen Abfluss müssen Sie dulden (§ 14 Abs 2 Z 3); die Vergütungsregel in § 14 Abs 4 nennt nur
     Arbeiten und Vorkehrungen, nicht den Wasserabfluss. Ansprüche nach anderem Recht prüft das Modell nicht. -/
@@ -54,8 +54,8 @@ theorem frage_noe_wasser :
 open AustrianLawLean.BgldStrG.Anrainer in
 /-- **Frage:** Die Straßenbauarbeiten vor meinem Haus im Burgenland beeinträchtigen die Nutzung wesentlich. Bekomme ich Schadenersatz,
     obwohl niemand etwas falsch gemacht hat?
-    **Antwort:** Nein, außer es gibt Sachschäden an Bauwerken oder die Nutzung von Grund- oder Quellwasser ist nicht bloß vorübergehend
-    und unerheblich beeinträchtigt (§ 34 Abs 6); dann nur, soweit es um diese Schäden geht. Angenommen ist hier: kein Verschulden. -/
+    **Antwort:** Nein, außer es gibt Sachschäden an Bauwerken oder die Nutzung von Grund- oder Quellwasser ist weder bloß vorübergehend
+    noch unerheblich beeinträchtigt (§ 34 Abs 6); dann nur, soweit es um diese Schäden geht. Angenommen ist hier: wesentliche Beeinträchtigung, kein Verschulden. -/
 theorem frage_bgld_bauarbeiten :
     schadenersatz musterEinwirkung = nein
       ∧ schadenersatz { musterEinwirkung with sachschadenAnBauwerk := true } = ja := by
@@ -63,7 +63,7 @@ theorem frage_bgld_bauarbeiten :
 
 open AustrianLawLean.BgldStrG.Anrainer in
 /-- **Frage:** Ich habe die Regenrinne meines Daches im Burgenland auf die Gemeindestraße geleitet und lasse es so. Droht eine Strafe?
-    **Antwort:** Ja, bis zu 2.000 Euro, wenn keine Zustimmung der Straßenverwaltung vorliegt, der Zustand aufrecht erhalten wird und
+    **Antwort:** Ja, bis zu 2.000 Euro, wenn das gegen § 34 verstößt (angenommen: ohne Zustimmung), der Zustand aufrecht erhalten wird und
     die Tat nicht gerichtlich oder straßenpolizeilich zu ahnden ist (§ 34 Abs 1, § 41 lit h). -/
 theorem frage_bgld_dachwasser :
     strafrahmen .verstoss34 { musterUmstaende with zustandAufrecht := true } ⟨2026, 1, 1⟩ = some (.bisEuro 2000)
