@@ -20,7 +20,8 @@ Zitate (wörtlich, Auszüge):
 Die Funktionen mit Stichtag geben vor dem 1. Jänner 2021 `none`.
 
 ## Rechtsprechung
-Siehe `KtnSHG.Fassungen` (RIS-Abkürzung „SHG Krnt 2021“): Unter den dort genannten Treffern haben wir keinen zu § 10 gefunden.
+Siehe `KtnSHG.Fassungen` (RIS-Abkürzung „SHG Krnt 2021“): Zwei der dort genannten Entscheidungen betreffen
+§ 10 (siehe `KtnSHG.Notlage`).
 
 ## Befunde
 * **Z 3 verlangt Alter und fehlende Betreuung zusammen (`kind_braucht_beides`):** Ein Kind unter drei Jahren allein genügt nicht, wenn
@@ -28,8 +29,7 @@ Siehe `KtnSHG.Fassungen` (RIS-Abkürzung „SHG Krnt 2021“): Unter den dort ge
 * **Pflege: Die niedrigere Stufe gilt nur für demenziell Erkrankte und Minderjährige (`pflege_stufen`).**
 
 ## Nicht modelliert
-* § 10 Abs 1 bis 4 (Bereitschaft, Zumutbarkeit nach dem AlVG, arbeitsqualifizierende Maßnahmen): Wertungen ohne Rechenregel; die
-  Folge der Weigerung steht in `KtnSHG.Kuerzung`.
+* § 10 Abs 1 bis 4 stehen mit § 7 in `KtnSHG.Notlage`; die Folge der Weigerung steht in `KtnSHG.Kuerzung`.
 * Wann das Regelpensionsalter nach dem ASVG erreicht ist (Tatsache).
 
 Keine Rechtsauskunft. Siehe README.
