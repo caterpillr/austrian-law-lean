@@ -2,14 +2,14 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.StVO.Alkohol
 
 /-!
-# Alkohol- und Suchtgiftkontrolle (§§ 5 Abs 1a bis 12, 5a, 5b StVO)
+# Alkohol- und Suchtgiftkontrolle (§§ 5 Abs 2 bis 12, 5a, 5b StVO)
 
 Fassung: RIS, Straßenverkehrsordnung 1960 (Gesetzesnummer `10011336`), geltende Fassung am 26. Dezember 2026. § 5 (`NOR40276965`) in Kraft ab
 24. April 2026, § 5a (`NOR40276966`) in Kraft ab 24. April 2026, § 5b (`NOR40030436`) in Kraft ab 25. Mai 2002.
 
 * **Beim Fahren jederzeit:** Geschulte Polizisten und ermächtigte Organe dürfen Lenker ohne jeden Verdacht testen. Danach braucht es einen Verdacht. Wer aufgefordert wird, muss den Alkomattest machen.
 * **Vortest:** Wer ihn verweigert, muss zum Alkomaten.
-* **Blut:** Die Polizei darf nur zur Blutabnahme bringen, wenn das Blasen aus Gründen in der Person nicht möglich war, oder bei Drogen, nachdem ein Arzt eine passende Beeinträchtigung festgestellt hat. Dann muss man sie dulden.
+* **Blut:** Die Polizei darf nur zur Blutabnahme bringen, wenn das Blasen aus Gründen in der Person nicht möglich war, oder bei Drogen, nachdem ein Arzt eine passende Beeinträchtigung festgestellt hat. Dann muss man sie dulden, ebenso die ärztliche Untersuchung davor.
 * **Auf eigenen Wunsch:** Wer nach einem Alkomattest einen zweiten Beweis will, kann im öffentlichen Spital eine Blutabnahme verlangen.
 * **Weiterfahrt:** Ab 0,5 Promille darf die Polizei das Weiterfahren verhindern, auch mit dem Fahrrad, und nötigenfalls den Schlüssel abnehmen. Er kommt zurück, sobald man wieder nüchtern ist und den Führerschein noch hat oder eine geeignete andere Person fahren will.
 * **Kosten** der Untersuchung zahlt der Untersuchte nur, wenn sie eine Beeinträchtigung ergibt.
@@ -22,7 +22,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §5“, „§5a“ un
 
 *Verdacht und Aufforderung*
 
-* **VwGH Ra 2026/02/0231** (`ECLI:AT:VWGH:2026:RA2026020231.L03`, `ECLI:AT:VWGH:2026:RA2026020231.L05`, `ECLI:AT:VWGH:2026:RA2026020231.L06`): Nach der Fahrt genügt »bereits das Vorliegen eines Symptoms, das für eine Alkoholbeeinträchtigung typisch ist«. Ob man wirklich gefahren ist, woher das Symptom kommt und ob die Polizei den Verdacht mitgeteilt hat, ist egal.
+* **VwGH Ra 2026/02/0231** (`ECLI:AT:VWGH:2026:RA2026020231.L05`): Nach der Fahrt genügt »bereits das Vorliegen eines Symptoms, das für eine Alkoholbeeinträchtigung typisch ist«. Ob man wirklich gefahren ist, woher das Symptom kommt und ob die Polizei den Verdacht mitgeteilt hat, ist egal (`ECLI:AT:VWGH:2026:RA2026020231.L03`, `ECLI:AT:VWGH:2026:RA2026020231.L06`).
 * **OGH RS0073301** (`ECLI:AT:OGH0002:1980:RS0073301`): Der Test »kann noch einige Zeit nach Beendigung einer Fahrt abverlangt werden«, auch wenn man inzwischen etwas getrunken hat.
 * **VwGH 2001/02/0019** (Dokumentnummer `JWR_2001020019_20031219X01`): Wo das Gesetz »verdächtig« sagt, reicht der Verdacht.
 * **VwGH 2013/02/0003** (Dokumentnummer `JWR_2013020003_20131025X02`): Ein verweigerter Speichelvortest darf bei der Vermutung einer Beeinträchtigung durch Suchtgift mitberücksichtigt werden.
@@ -77,12 +77,12 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §5“, „§5a“ un
 * @nicht-modelliert p5a/abs3/satz1: Verordnung über Schulung und Geräte.
 * @nicht-modelliert p5a/abs3/satz2: Verordnung über den Schwellenwert der Vortestgeräte.
 * @nicht-modelliert p5a/abs4: Verordnung über die Weiterbildung der Ärzte.
-* Strafen für die Verweigerung (§ 99) und Folgen für den Führerschein (§ 26 FSG).
+* Strafen für die Verweigerung (§ 99 Abs 1 lit b und c; siehe `StVO.Alkohol.strafeVerweigerung`) und Folgen für den Führerschein (§ 26 FSG).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5 Abs 1a–12, 5a, 5b StVO | `vortest_verweigert_fuehrt_zum_alkomaten`, `blutabnahme_nur_ueber_abs4a_oder_abs10`, `speicheltest_beispiele`, `zwangsmassnahme_grenze`
+-- Modultabelle: §§ 5 Abs 2–12, 5a, 5b StVO | `vortest_verweigert_fuehrt_zum_alkomaten`, `blutabnahme_nur_ueber_abs4a_oder_abs10`, `speicheltest_beispiele`, `zwangsmassnahme_grenze`
 
 namespace AustrianLawLean.StVO.AlkoholKontrolle
 
@@ -304,7 +304,8 @@ def speicheltestErlaubt (amtsarzt geschultUndErmaechtigt personInAbs2 : Bool) (v
   if !(amtsarzt || geschultUndErmaechtigt) || !personInAbs2 then nein else und (nicht vermutungSuchtgift) verfassungZweifelhaft
 
 /-- § 5 Abs 9 Satz 1 und Abs 9a Satz 3 und 4: Darf (und nach einem Speicheltest: muss) die Person wegen Suchtgifts zum Arzt gebracht werden? Bei einer
-    Vermutung nach Abs 9; nach einem positiven oder verweigerten Speicheltest gilt die Beeinträchtigung als vermutet; nach einem negativen Test nicht.
+    Vermutung nach Abs 9; nach einem positiven oder verweigerten Speicheltest gilt die Beeinträchtigung als vermutet; nach einem negativen Test nicht. Besteht schon eine
+    Vermutung nach Abs 9, darf kein Speicheltest gemacht werden (`speicheltestErlaubt`); ein negativer Test neben einer solchen Vermutung kommt daher nicht vor.
     * @key p5/abs9/satz1
     * @key p5/abs9a/satz3
     * @key p5/abs9a/satz4 -/
@@ -314,19 +315,28 @@ def zumArztSuchtgift (s : Speicheltest) (vermutungSuchtgift : Wertung) : Wertung
   | .positiv | .verweigert => ja
   | .negativ => nein
 
+/-- § 5 Abs 9 Satz 1 zweiter Halbsatz: Muss sich die Person vom Arzt auf Suchtgift untersuchen lassen? Ja, wenn sie nach Abs 9 zu ihm gebracht wurde.
+    * @key p5/abs9/satz1 -/
+def mussUntersuchungSuchtgiftDulden (s : Speicheltest) (vermutungSuchtgift : Wertung) (gebracht : Bool) : Wertung :=
+  und (ofBool gebracht) (zumArztSuchtgift s vermutungSuchtgift)
+
 /-- § 5 Abs 10 (Verfassungsbestimmung): Muss die Blutabnahme wegen Suchtgifts geduldet werden? Nur, wer nach Abs 9 zum Arzt gebracht wurde und bei wem der
     Arzt **vorher** eine Beeinträchtigung festgestellt hat, die auf Suchtgift schließen lässt.
     * @key p5/abs10/satz1
     * @key p5/abs10/satz2 -/
 def mussBlutabnahmeSuchtgiftDulden (nachAbs9Gebracht : Bool) (arztStelltFest : Wertung) : Wertung := und (ofBool nachAbs9Gebracht) arztStelltFest
 
-/-- Befund: Ein positiver oder verweigerter Speicheltest führt zum Arzt, ein negativer nicht. Besteht schon eine Vermutung, gibt es keinen Speicheltest. -/
+/-- Befund: Ein positiver oder verweigerter Speicheltest führt zum Arzt, ein negativer nicht. Besteht schon eine Vermutung, gibt es keinen Speicheltest. Wer deshalb
+    zum Arzt gebracht wird, muss sich untersuchen lassen. -/
 theorem speicheltest_beispiele :
     speicheltestErlaubt false true true nein ja = ja ∧ speicheltestErlaubt true false true nein ja = ja ∧
     speicheltestErlaubt false false true nein ja = nein ∧ speicheltestErlaubt false true false nein ja = nein ∧
     speicheltestErlaubt false true true ja ja = nein ∧ speicheltestErlaubt false true true nein nein = nein ∧
     zumArztSuchtgift .positiv nein = ja ∧ zumArztSuchtgift .verweigert nein = ja ∧ zumArztSuchtgift .negativ nein = nein ∧
-    zumArztSuchtgift .nichtGemacht ja = ja ∧ zumArztSuchtgift .nichtGemacht nein = nein := by
+    zumArztSuchtgift .nichtGemacht ja = ja ∧ zumArztSuchtgift .nichtGemacht nein = nein ∧
+    mussUntersuchungSuchtgiftDulden .nichtGemacht ja true = ja ∧ mussUntersuchungSuchtgiftDulden .positiv nein true = ja ∧
+    mussUntersuchungSuchtgiftDulden .nichtGemacht ja false = nein ∧ mussUntersuchungSuchtgiftDulden .negativ nein true = nein ∧
+    mussUntersuchungSuchtgiftDulden .nichtGemacht offen true = offen := by
   decide
 
 /-- Befund: Zur Duldung einer Blutabnahme verpflichten nur zwei Wege: Alkohol, wenn der Alkomat aus Gründen in der Person nicht möglich war, und Suchtgift,
@@ -352,13 +362,13 @@ inductive Mitteilung where
 def mitteilungAbs12 (nachAbs9Gebracht missbrauchAnzunehmen : Bool) : Mitteilung :=
   if nachAbs9Gebracht && missbrauchAnzunehmen then .gesundheitsbehoerdeStattAnzeige else .keine
 
-/-! ## Abs 1a, Kosten (§ 5a) -/
+/-! ## Kosten (§ 5a) -/
 
 /-- § 5a Abs 2: Trägt der Untersuchte die Kosten der Untersuchung? Nur, wenn sie eine Beeinträchtigung durch Alkohol oder Suchtgift ergeben hat
-    (`festgestellt`) und eine der genannten Untersuchungen war. `false` heißt nur, dass § 5a Abs 2 sie ihm nicht auferlegt.
+    (`festgestellt`) und eine der Untersuchungen war, die Abs 2 nennt: nach § 5 Abs 2, 4a, 5, 6 oder 8 Z 2 (`abs2NenntUntersuchung`). `false` heißt nur, dass § 5a Abs 2 sie ihm nicht auferlegt.
     * @key p5a/abs2/satz1
     * @key p5a/abs2/satz2 -/
-def kostenTraegtUntersuchter (untersuchungNachParagraf5 festgestellt : Bool) : Bool := untersuchungNachParagraf5 && festgestellt
+def kostenTraegtUntersuchter (abs2NenntUntersuchung festgestellt : Bool) : Bool := abs2NenntUntersuchung && festgestellt
 
 /-- Befund: Wer nüchtern war, zahlt die Untersuchung nicht nach § 5a. Der Missbrauch von Suchtgift geht an die Gesundheitsbehörde statt zur Anzeige. -/
 theorem kosten_und_mitteilung :

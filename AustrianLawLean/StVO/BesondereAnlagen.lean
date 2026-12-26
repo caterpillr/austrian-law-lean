@@ -10,24 +10,24 @@ Fassung: RIS, Straßenverkehrsordnung 1960 (Gesetzesnummer `10011336`), geltende
 * **Radwege und Radfahrstreifen** sind Fahrrädern vorbehalten. Auf einen Mehrzweckstreifen dürfen andere Fahrzeuge ausweichen, wenn ihr Fahrstreifen zu schmal ist oder Pfeile es anordnen.
 * **Richtung:** Radwege ohne Richtungspfeile darf man in beide Richtungen befahren, Radfahrstreifen nur in der Richtung des Fahrstreifens daneben.
 * **Nahe bei Fußgängern** gelten für Kraftfahrzeuge, die auf einem Geh- und Radweg fahren dürfen, 10 km/h.
-* **Nebenfahrbahn:** Durchfahren dürfen nur Radfahrer, und nur ohne eigene Radanlage; Autos nur zum Zu- und Abfahren.
-* **Im Tunnel** darf man weder umkehren noch rückwärtsfahren. Bei einer Panne muss man, soweit möglich, in die Pannenbucht.
+* **Nebenfahrbahn:** Durchfahren dürfen nur Radfahrer, und nur ohne eigene Radanlage; Autos nur zum Zu- und Abfahren. Verkehrszeichen können anderes bestimmen.
+* **Im Tunnel,** der mit dem Zeichen „Tunnel“ gekennzeichnet ist, darf man weder umkehren noch rückwärtsfahren. Bei einer Panne muss man, soweit möglich, in die Pannenbucht.
 
 ## Rechtsprechung
 
 Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §8“, „StVO §8a“ und „StVO §8b“; gelesen wurden je Gericht die meistzitierten und die neuesten Rechtssätze.
 
-* **VwGH Ra 2025/02/0053** (`ECLI:AT:VWGH:2026:RA2025020053.L02`, `ECLI:AT:VWGH:2026:RA2025020053.L05`, `ECLI:AT:VWGH:2026:RA2025020053.L10`): Was ein Gehsteig ist, »richtet sich ausschließlich nach den äußeren Merkmalen, die für jedermann deutlich erkennbar sind«. Eine Mindestbreite gibt es nicht, und ob dort jemand geht, ist egal. Auch Pflastersteine auf gleicher Höhe mit der Fahrbahn genügen (`ECLI:AT:VWGH:2026:RA2025020053.L03`).
+* **VwGH Ra 2025/02/0053** (`ECLI:AT:VWGH:2026:RA2025020053.L02`): Was ein Gehsteig ist, »richtet sich ausschließlich nach den äußeren Merkmalen, die für jedermann deutlich erkennbar sind«. Eine Mindestbreite gibt es nicht (`ECLI:AT:VWGH:2026:RA2025020053.L05`), und ob dort jemand geht, ist egal (`ECLI:AT:VWGH:2026:RA2025020053.L10`). Auch Pflastersteine auf gleicher Höhe mit der Fahrbahn genügen (`ECLI:AT:VWGH:2026:RA2025020053.L03`).
 * **VwGH Ra 2023/02/0182** (`ECLI:AT:VWGH:2024:RA2023020182.L05`): Der Geh- und Radweg ist Teil der Fahrbahn, der Gehsteig »überhaupt nicht für den Fahrzeugverkehr bestimmt«. Deshalb müssen Fußgänger dort nicht mit Fahrzeugen rechnen.
 * **OGH RS0131243** (`ECLI:AT:OGH0002:2017:RS0131243`): »§ 8a StVO trifft keine Regelung darüber, ob Radfahrstreifen in Einbahnstraßen in beiden Richtungen oder nur gegen die Einbahnrichtung befahren werden dürfen.« Gegen die Einbahn braucht es nach einem späteren Vermerk zu diesem Rechtssatz die Zusatztafel, die Radfahrer ausnimmt.
 * **OGH RS0113966** (Dokumentnummer `JJR_20000629_OGH0002_0020OB00172_00H0000_001`): Nur ohne (gültige und erkennbare) Richtungspfeile »darf ein Radweg in beiden Fahrtrichtungen befahren werden«.
 * **OGH RS0073527** (Dokumentnummer `JJR_19910723_OGH0002_0140OS00067_9100000_001`): Wer an der vorgesehenen Stelle einen Radfahrstreifen quert und dort wegen des Querverkehrs warten muss, hält nicht verboten.
-* **OGH RS0073522** (`ECLI:AT:OGH0002:1994:RS0073522`): Wer aus einer Einfahrt kommt, darf darauf vertrauen, dass auf dem Gehsteig kein Radfahrer fährt.
+* **OGH RS0073522** (`ECLI:AT:OGH0002:1994:RS0073522`): Wer aus einer Einfahrt kommt, darf darauf vertrauen, dass »der für ihn uneinsehbare Gehsteigbereich« nicht verbotenerweise von einem Radfahrer befahren wird, den er noch nicht sehen kann.
 * **OGH RS0073129** (`ECLI:AT:OGH0002:1980:RS0073129`): Der selbständige Gleiskörper gehört zur Straße, aber nicht zur Fahrbahn.
 
 ## Befunde
 
-* **Radfahren am Gehsteig ist immer verboten** (`gehsteig_befahren_beispiele`), auch wenn niemand dort geht. Das Gesetz kennt keine Ausnahme für leere Gehsteige.
+* **Radfahren am leeren Gehsteig ist verboten** (`gehsteig_befahren_beispiele`): Entlangfahren darf man auch dann nicht, wenn niemand dort geht. Erlaubt ist nur das Überqueren an der vorgesehenen Stelle.
 * **Kehrmaschine** (`arbeitsfahrt_grenze`): Bis 1 500 kg Gesamtgewicht darf sie auf Gehsteig und Radweg, darüber nicht.
 * **Lücke in der Einbahnstraße** (`radstreifen_nur_in_fahrtrichtung`): Die Regel über die Fahrtrichtung auf Radfahrstreifen nimmt Einbahnen aus, sagt aber nicht, was dort gilt.
 * **E-Moped auf dem Radweg** (`radanlage_andere_fahrzeuge`): Die Behörde kann es nur außerhalb des Ortsgebiets erlauben.
@@ -328,7 +328,8 @@ inductive Sonderfahrzeug where
   deriving DecidableEq, Repr
 
 /-- § 8a Abs 3 Satz 1: **Kann** die Behörde das Befahren der Radfahranlage erlauben? Landwirtschaftlichen Fahrzeugen überall, elektrischen Fahrzeugen der
-    Klasse L1e nur außerhalb des Ortsgebiets.
+    Klasse L1e nur außerhalb des Ortsgebiets. `false` heißt nur, dass Abs 3 die Befugnis nicht gibt; andere Befugnisse (etwa nach §§ 43 und 45) prüft die
+    Funktion nicht.
     * @key p8a/abs3/satz1 -/
 def behoerdeKannErlauben (f : Sonderfahrzeug) (ortsgebiet : Bool) : Bool :=
   match f with

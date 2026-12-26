@@ -173,9 +173,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/StVO/Fahrordnung.lean"
+        "AustrianLawLean/StVO/Fahrordnung.lean",
+        "AustrianLawLean/StVO/Vorrangverzicht.lean"
       ],
-      "notiz": "Abs 1 bis 5 Satz 1 zitiert; Abs 5 Satz 2 nicht modelliert"
+      "notiz": "Abs 1 bis 5 zitiert; Abs 5 Satz 2 in StVO.Vorrangverzicht"
     },
     {
       "kurz": "StVO 1960",

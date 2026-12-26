@@ -19,7 +19,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §1“, „StVO §6�
 
 * **VwGH Ra 2026/02/0020** (`ECLI:AT:VWGH:2026:RA2026020020.L01`): Maßgeblich sind »nicht die Besitz- und Eigentumsverhältnisse am Straßengrund, sondern die tatsächliche Benützbarkeit der Verkehrsfläche«. Es genügt, dass die Straße nach dem äußeren Anschein allen freisteht.
 * **VwGH Ra 2025/02/0209** (`ECLI:AT:VWGH:2025:RA2025020209.L01`, `ECLI:AT:VWGH:2025:RA2025020209.L02`, `ECLI:AT:VWGH:2025:RA2025020209.L03`): Dass nur Anrainer fahren dürfen, dass »Parken nur für Gäste« angeschrieben ist oder dass die Straße als Privatstraße beschildert oder als Forststraße errichtet ist, macht sie nicht zur Straße ohne öffentlichen Verkehr.
-* **OGH RS0073102** (Dokumentnummer `JJR_19821006_OGH0002_0060OB00503_8200000_005`): Öffentlicher Verkehr ist anzunehmen, wenn die Straße »weder abgeschrankt noch als Privatstraße gekennzeichnet ist« und keine Tafeln auf eine Beschränkung hinweisen. Siehe Auslegung.
+* **OGH RS0073102** (Dokumentnummer `JJR_19821006_OGH0002_0060OB00503_8200000_005`): Ist eine Straße »weder abgeschrankt noch als Privatstraße gekennzeichnet« und weisen keine Tafeln auf eine Beschränkung hin, ist öffentlicher Verkehr anzunehmen. Was bei einer Tafel gilt, sagt der Satz nicht.
 * **OGH RS0054366** (Dokumentnummer `JJR_19630919_OGH0002_0110OS00092_6300000_001`) und **RS0073144** (Dokumentnummer `JJR_19640409_OGH0002_0110OS00004_6400000_001`): Die StVO gilt auch in Betrieben und auf Privatwegen, wenn nichts anderes bestimmt ist. **OGH RS0073083** (`ECLI:AT:OGH0002:1992:RS0073083`): Der Betreiber kann sie auch selbst vorschreiben, etwa für eine Rennstrecke.
 * **VfGH B 206/64** (`ECLI:AT:VFGH:1965:B206.1965`): Die eisenbahnrechtlichen Vorschriften »dienen nur der Abwehr der speziellen Gefahr, die sich aus der Querung der Eisenbahnlinie« ergibt; die Gebote und Verbote der StVO gelten auch am Bahnübergang. Ebenso **OGH RS0058397** (Dokumentnummer `JJR_19861028_OGH0002_0020OB00053_8600000_001`).
 
@@ -32,14 +32,15 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §1“, „StVO §6�
 
 ## Auslegung
 
-* **Schild und Schranke:** Der OGH nennt die Kennzeichnung als Privatstraße als Anzeichen gegen öffentlichen Verkehr, der VwGH lässt sie allein nicht genügen. Das Modell folgt dem VwGH, der über die Strafen entscheidet. Bei einer Absperrung bleibt das Ergebnis `offen`.
+* **Schild und Schranke:** Nach dem VwGH genügt die Tafel „Privatstraße“ allein nicht, um den öffentlichen Verkehr auszuschließen. Dem folgt das Modell. Der OGH nennt nur einen Fall, in dem öffentlicher Verkehr jedenfalls anzunehmen ist (keine Schranke, keine Tafel); das widerspricht dem nicht. Bei einer Absperrung bleibt das Ergebnis `offen`.
 * **Ist offen, ob die Straße öffentlich ist,** gilt die Verkehrsregel trotzdem, solange der Betreiber nichts anderes bestimmt hat; nur die Befugnisse der Behörde bleiben offen.
 * **Elektrischer Miniroller:** Die Ausnahme für Kleinfahrzeuge nennt als Beispiel nur Roller ohne elektrischen Antrieb. Das Modell liest daraus, dass der E-Scooter ein Fahrzeug ist; dafür spricht auch, dass das Gesetz ihn eigens als Fahrzeug beschreibt.
+* **Skateboard und Ähnliches:** Kleinfahrzeuge, die ähnlich und vorwiegend für Flächen außerhalb der Fahrbahn bestimmt sind, sind keine Fahrzeuge. Ob das auf ein Gerät zutrifft, ist Eingabe.
 * **Elektroantrieb des Fahrrads:** Die Grenzen stehen im Kraftfahrgesetz (§ 1 Abs 2a KFG) und sind Eingabe.
 
 ## Zeitlicher Bereich
 
-* **E-Scooter seit 1. Mai 2026:** Bis dahin zählte das Gesetz Miniroller zu den Kleinfahrzeugen, ohne den Zusatz „ohne elektrischen Antrieb“, und beschrieb den elektrischen Roller nicht eigens. `istFahrzeug` und `istFahrrad` rechnen mit dem Tag.
+* **E-Scooter seit 1. Mai 2026:** Bis dahin zählte das Gesetz Miniroller zu den Kleinfahrzeugen, ohne den Zusatz „ohne elektrischen Antrieb“, und beschrieb den elektrischen Roller nicht eigens. `istFahrzeug` und `istEScooter` rechnen mit dem Tag.
 * **E-Mopeds seit 1. Oktober 2026:** Fahrzeuge der Klasse L1e-B sind seither keine Fahrräder mehr. Auch das rechnet `istFahrrad` mit dem Tag.
 * Die §§ 1 und 6 sind seit 1961 unverändert. Eine künftige Fassung der drei Paragraphen enthält das RIS nicht.
 
@@ -61,11 +62,13 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §1“, „StVO §6�
 * @nicht-modelliert p2/abs1/z6b: Beschreibung des Verzögerungsstreifens.
 * @nicht-modelliert p2/abs1/z6c: Beschreibung des Beschleunigungsstreifens.
 * @nicht-modelliert p2/abs1/z7: Beschreibung des Radfahrstreifens.
+* @nicht-modelliert p2/abs1/z7a: Beschreibung des Mehrzweckstreifens; die Regeln stehen in `StVO.BesondereAnlagen`.
 * @nicht-modelliert p2/abs1/z8: Beschreibung des Radwegs.
 * @nicht-modelliert p2/abs1/z9: Beschreibung des Reitwegs.
 * @nicht-modelliert p2/abs1/z10: Beschreibung des Gehsteigs; zur Rechtsprechung siehe `StVO.BesondereAnlagen`.
 * @nicht-modelliert p2/abs1/z11: Beschreibung des Gehwegs.
 * @nicht-modelliert p2/abs1/z11a: Beschreibung des Geh- und Radwegs.
+* @nicht-modelliert p2/abs1/z11b: Beschreibung der Radfahranlage; siehe `StVO.BesondereAnlagen.Anlage.radfahranlage`.
 * @nicht-modelliert p2/abs1/z12: Beschreibung des Schutzwegs.
 * @nicht-modelliert p2/abs1/z12a: Beschreibung der Radfahrerüberfahrt.
 * @nicht-modelliert p2/abs1/z13: Beschreibung der Schutzinsel.
@@ -187,7 +190,9 @@ inductive Geraet where
   | spielzeug (felgeMm kmh : Nat)
   /-- Einspuriger Klein- oder Miniroller mit Lenkstange und Trittbrett. -/
   | miniroller (felgeMm : Nat) (elektrisch sitz : Bool)
-  /-- Anderes zur Verwendung auf Straßen bestimmtes oder dort verwendetes Beförderungsmittel, auch eine fahrbare Arbeitsmaschine. -/
+  /-- Anderes Kleinfahrzeug, etwa ein Skateboard; `aehnlichUndAusserhalbDerFahrbahn`: Es ist den übrigen Ausnahmen ähnlich und vorwiegend für Flächen außerhalb der Fahrbahn bestimmt. -/
+  | kleinfahrzeug (aehnlichUndAusserhalbDerFahrbahn : Wertung)
+  /-- Anderes, das kein Kleinfahrzeug nach lit f und auch sonst nicht ausgenommen ist: zur Verwendung auf Straßen bestimmtes oder dort verwendetes Beförderungsmittel, auch eine fahrbare Arbeitsmaschine. -/
   | anderes
   deriving DecidableEq, Repr
 
@@ -200,6 +205,7 @@ def l1eBAusgenommen : Datum := ⟨2026, 10, 1⟩
 /-- § 2 Abs 1 Z 19: Ist das Gerät ein Fahrzeug? Rollstühle, Kinderwagen, Schubkarren und Wintersportgeräte nie. Beim Kinderrad und beim Miniroller nennt das Gesetz
     Beispiele („etwa“) mit Maßen: Wer darin bleibt, hat kein Fahrzeug; darüber ist es offen, ob es noch ähnlich genug ist. Seit 1. Mai 2026 (`eScooterNeu`) nennt das Beispiel nur
     noch Roller **ohne** elektrischen Antrieb, und Z 22a beschreibt den elektrischen als Fahrzeug; er ist daher eines. Davor fiel auch er unter das Beispiel.
+    Für andere Kleinfahrzeuge (Skateboard) hängt es davon ab, ob sie ähnlich und vorwiegend für Flächen außerhalb der Fahrbahn bestimmt sind (Eingabe).
     * @key p2/abs1/z19/satz1
     * @key p2/abs1/z19/satz2
     * @key p2/abs1/z19/lita
@@ -212,16 +218,18 @@ def istFahrzeug (amTag : Datum) : Geraet → Wertung
   | .rollstuhl | .kinderwagen | .schubkarren | .wintersportgeraet => nein
   | .spielzeug f v => if f ≤ 300 && v ≤ 5 then nein else offen
   | .miniroller f elektrisch sitz => if elektrisch && eScooterNeu.le amTag then ja else if f ≤ 300 && !sitz then nein else offen
+  | .kleinfahrzeug w => nicht w
   | .anderes => ja
 
 /-- Befund (Grenzen beidseitig): Das Laufrad mit 300 mm Felge und 5 km/h ist Spielzeug; darüber ist es offen. Der Tretroller des Kindes ist kein Fahrzeug, der
-    E-Scooter seit 1. Mai 2026 schon. -/
+    E-Scooter seit 1. Mai 2026 schon. Beim Skateboard kommt es darauf an, wofür es vorwiegend bestimmt ist. -/
 theorem fahrzeugbegriff_beispiele :
     istFahrzeug ⟨2026, 12, 26⟩ .rollstuhl = nein ∧ istFahrzeug ⟨2026, 12, 26⟩ .kinderwagen = nein ∧ istFahrzeug ⟨2026, 12, 26⟩ .schubkarren = nein ∧
     istFahrzeug ⟨2026, 12, 26⟩ .wintersportgeraet = nein ∧ istFahrzeug ⟨2026, 12, 26⟩ (.spielzeug 300 5) = nein ∧
     istFahrzeug ⟨2026, 12, 26⟩ (.spielzeug 301 5) = offen ∧ istFahrzeug ⟨2026, 12, 26⟩ (.spielzeug 300 6) = offen ∧
     istFahrzeug ⟨2026, 12, 26⟩ (.miniroller 300 false false) = nein ∧ istFahrzeug ⟨2026, 12, 26⟩ (.miniroller 301 false false) = offen ∧
     istFahrzeug ⟨2026, 12, 26⟩ (.miniroller 300 false true) = offen ∧ istFahrzeug ⟨2026, 12, 26⟩ .anderes = ja ∧
+    istFahrzeug ⟨2026, 12, 26⟩ (.kleinfahrzeug ja) = nein ∧ istFahrzeug ⟨2026, 12, 26⟩ (.kleinfahrzeug nein) = ja ∧ istFahrzeug ⟨2026, 12, 26⟩ (.kleinfahrzeug offen) = offen ∧
     istFahrzeug ⟨2026, 5, 1⟩ (.miniroller 200 true false) = ja ∧ istFahrzeug ⟨2026, 4, 30⟩ (.miniroller 200 true false) = nein ∧
     istFahrzeug ⟨2026, 4, 30⟩ (.miniroller 200 true true) = offen := by
   decide
@@ -274,22 +282,24 @@ structure ERoller where
   sitz : Bool
   deriving DecidableEq, Repr
 
-/-- § 2 Abs 1 Z 22a (seit 1. Mai 2026): Ist der E-Roller ein elektrisch betriebener Klein- oder Miniroller (E-Scooter)? Höchstens 600 Watt, 25 km/h, 300 mm Felge, ohne Sitz.
+/-- § 2 Abs 1 Z 22a (seit 1. Mai 2026): Ist der E-Roller ein elektrisch betriebener Klein- oder Miniroller (E-Scooter)? Höchstens 600 Watt, 25 km/h, 300 mm Felge, ohne Sitz. Vor diesem Tag
+    kannte das Gesetz den Begriff nicht.
     * @key p2/abs1/z22a -/
-def istEScooter (r : ERoller) : Bool :=
-  r.einspurig && r.hoechstleistungWatt ≤ 600 && r.bauartgeschwindigkeitKmh ≤ 25 && r.lenkstangeUndTrittbrett && r.felgeMm ≤ 300 && !r.sitz
+def istEScooter (amTag : Datum) (r : ERoller) : Bool :=
+  eScooterNeu.le amTag && r.einspurig && r.hoechstleistungWatt ≤ 600 && r.bauartgeschwindigkeitKmh ≤ 25 && r.lenkstangeUndTrittbrett && r.felgeMm ≤ 300 && !r.sitz
 
 /-- E-Scooter an allen drei Grenzen: 600 Watt, 25 km/h, 300 mm. -/
 def grenzRoller : ERoller :=
   { einspurig := true, hoechstleistungWatt := 600, bauartgeschwindigkeitKmh := 25, lenkstangeUndTrittbrett := true, felgeMm := 300, sitz := false }
 
 /-- Befund (Grenzen beidseitig): 600 Watt, 25 km/h und 300 mm sind noch ein E-Scooter; ein Watt, ein km/h oder ein Millimeter mehr, ein Sitz oder ein zweites Rad
-    daneben nicht. -/
+    daneben nicht. Den Begriff gibt es seit 1. Mai 2026. -/
 theorem miniroller_grenzen :
-    grenzRoller = ⟨true, 600, 25, true, 300, false⟩ ∧ istEScooter grenzRoller = true ∧ istEScooter { grenzRoller with hoechstleistungWatt := 601 } = false ∧
-    istEScooter { grenzRoller with bauartgeschwindigkeitKmh := 26 } = false ∧ istEScooter { grenzRoller with felgeMm := 301 } = false ∧
-    istEScooter { grenzRoller with sitz := true } = false ∧ istEScooter { grenzRoller with einspurig := false } = false ∧
-    istEScooter { grenzRoller with lenkstangeUndTrittbrett := false } = false := by
+    grenzRoller = ⟨true, 600, 25, true, 300, false⟩ ∧ istEScooter ⟨2026, 12, 26⟩ grenzRoller = true ∧ istEScooter ⟨2026, 12, 26⟩ { grenzRoller with hoechstleistungWatt := 601 } = false ∧
+    istEScooter ⟨2026, 12, 26⟩ { grenzRoller with bauartgeschwindigkeitKmh := 26 } = false ∧ istEScooter ⟨2026, 12, 26⟩ { grenzRoller with felgeMm := 301 } = false ∧
+    istEScooter ⟨2026, 12, 26⟩ { grenzRoller with sitz := true } = false ∧ istEScooter ⟨2026, 12, 26⟩ { grenzRoller with einspurig := false } = false ∧
+    istEScooter ⟨2026, 12, 26⟩ { grenzRoller with lenkstangeUndTrittbrett := false } = false ∧
+    istEScooter ⟨2026, 5, 1⟩ grenzRoller = true ∧ istEScooter ⟨2026, 4, 30⟩ grenzRoller = false := by
   decide
 
 /-! ## Weitere Begriffe mit Rechtsfolge (§ 2 Abs 1 Z 18, 20, 21, 23, 24, 29, 30, Abs 3) -/
@@ -314,7 +324,7 @@ def geregelteKreuzung (r : Regelung) : Bool := r == .lichtzeichen || r == .verke
     * @key p2/abs1/z20 -/
 def gesamtgewicht (fahrzeugFahrbereitKg ladungKg lenkerKg personenKg : Nat) : Nat := fahrzeugFahrbereitKg + ladungKg + lenkerKg + personenKg
 
-/-- § 2 Abs 1 Z 21: Ist es ein Fuhrwerk? Fahrzeuge, die Menschen oder Tiere fortbewegen, und Kraftfahrzeuge bis 10 km/h Bauartgeschwindigkeit.
+/-- § 2 Abs 1 Z 21: Ist es ein Fuhrwerk? Fahrzeuge, die durch Menschen oder Tiere fortbewegt werden, und Kraftfahrzeuge bis 10 km/h Bauartgeschwindigkeit.
     * @key p2/abs1/z21 -/
 def istFuhrwerk (durchMenschenOderTiere kraftfahrzeug : Bool) (bauartgeschwindigkeitKmh : Nat) : Bool :=
   durchMenschenOderTiere || (kraftfahrzeug && bauartgeschwindigkeitKmh ≤ 10)
@@ -323,12 +333,14 @@ def istFuhrwerk (durchMenschenOderTiere kraftfahrzeug : Bool) (bauartgeschwindig
     * @key p2/abs1/z23 -/
 def istLastfahrzeug (fahrrad zurGueterbefoerderung ausschliesslich : Bool) : Bool := zurGueterbefoerderung && (!fahrrad || ausschliesslich)
 
-/-- § 2 Abs 1 Z 24 und 24a: Ist es ein Schienenfahrzeug? Nur, was an Gleise gebunden ist; der Oberleitungsbus nicht. Nach Abs 3 gelten für ihn die Regeln über
-    den Kraftfahrlinienverkehr.
+/-- § 2 Abs 1 Z 24 und 24a: Ist es ein Schienenfahrzeug? Nur, was an Gleise gebunden ist; der Oberleitungsbus nicht.
     * @key p2/abs1/z24
-    * @key p2/abs1/z24a
-    * @key p2/abs3 -/
+    * @key p2/abs1/z24a -/
 def istSchienenfahrzeug (anGleiseGebunden oberleitungsbus : Bool) : Bool := anGleiseGebunden && !oberleitungsbus
+
+/-- § 2 Abs 3: Gelten die Regeln der StVO über den Kraftfahrlinienverkehr (etwa Busspur und Haltestelle)? Für Linienbusse und auch für Oberleitungsbusse.
+    * @key p2/abs3 -/
+def regelnUeberLinienverkehrGelten (kraftfahrlinienverkehr oberleitungsbus : Bool) : Bool := kraftfahrlinienverkehr || oberleitungsbus
 
 /-- Wie sich das andere verhält, an dem man sich vorbeibewegt. -/
 inductive Gegenueber where
@@ -377,12 +389,13 @@ theorem ueberholen_oder_vorbeifahren :
   decide
 
 /-- Befund: Eine gelb blinkende Ampel macht die Kreuzung nicht zur geregelten. Ein Traktor mit höchstens 10 km/h ist ein Fuhrwerk. Das Lastenrad ist nur ein
-    Lastfahrzeug, wenn es ausschließlich Güter befördern soll. Der Obus ist kein Schienenfahrzeug. -/
+    Lastfahrzeug, wenn es ausschließlich Güter befördern soll. Der Obus ist kein Schienenfahrzeug; für ihn gelten die Regeln über Linienbusse. -/
 theorem begriffe_beispiele :
     geregelteKreuzung .gelbBlinkend = false ∧ geregelteKreuzung .lichtzeichen = true ∧ geregelteKreuzung .verkehrsposten = true ∧ geregelteKreuzung .keine = false ∧
     istFuhrwerk false true 10 = true ∧ istFuhrwerk false true 11 = false ∧ istFuhrwerk true false 20 = true ∧ istFuhrwerk false false 5 = false ∧
     istLastfahrzeug true true false = false ∧ istLastfahrzeug true true true = true ∧ istLastfahrzeug false true false = true ∧ istLastfahrzeug false false false = false ∧
     istSchienenfahrzeug true false = true ∧ istSchienenfahrzeug false true = false ∧ istSchienenfahrzeug true true = false ∧
+    regelnUeberLinienverkehrGelten false true = true ∧ regelnUeberLinienverkehrGelten true false = true ∧ regelnUeberLinienverkehrGelten false false = false ∧
     gesamtgewicht 1200 300 80 150 = 1730 := by
   decide
 

@@ -27,7 +27,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §10“, „§13“, 
 *Umkehren und Rückwärtsfahren*
 
 * **VwGH 2000/02/0298** (Dokumentnummer `JWR_2000020298_20010420X02`): Die Liste enthält »nur eine demonstrative Aufzählung von Umkehrverboten«. Weitere können sich aus anderen Bestimmungen ergeben.
-* **OGH RS0073935** (Dokumentnummer `JJR_19910618_OGH0002_0110OS00055_9100000_003`): Umkehren ist nur das Wenden auf der Straße selbst. Wer über einen Parkplatz wendet, biegt nach links ein und muss den Gegenverkehr vorlassen.
+* **OGH RS0073935** (Dokumentnummer `JJR_19910618_OGH0002_0110OS00055_9100000_003`): Der Fall betraf einen Lastkraftwagenzug auf der Autobahn. Umkehren ist nur das Wenden »auf der Autobahn selbst«. Wer dazu nach links auf einen Parkplatz fährt, muss die Regeln für das Linkseinbiegen beachten und den Gegenverkehr in Sichtweite vorlassen.
 * **VwGH 86/18/0241** (Dokumentnummer `JWR_1986180241_19910322X03`): Starker Verkehr herrscht, wenn zwischen den herannahenden Fahrzeugen »nur "kleine"« Lücken bestehen.
 * **OGH RS0073861** (`ECLI:AT:OGH0002:1962:RS0073861`): Ein Einweiser ist beim Rückwärtsfahren vor allem nötig, wenn man die Fahrbahn nicht voll sieht. **OGH RS0073277** (Dokumentnummer `JJR_19681205_OGH0002_0020OB00355_6800000_001`): Bei 60 m freier Sicht braucht man ihn beim Ausfahren aus einem Haus nicht.
 
@@ -61,6 +61,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §10“, „§13“, 
 
 ## Nicht modelliert
 
+* @nicht-modelliert p14/abs4: Umkehren am Bahnübergang richtet sich nach dem Eisenbahnrecht; siehe `StVO.Geltungsbereich.eisenbahnrechtGilt`.
 * @nicht-modelliert p20/abs1/satz1: Angepasste Geschwindigkeit; siehe `StVO.Geschwindigkeit`.
 * @nicht-modelliert p20/abs2: Allgemeine Höchstgeschwindigkeiten; siehe `StVO.Geschwindigkeit.allgemeineHoechstgeschwindigkeit`.
 * @nicht-modelliert p20/abs4: Stellt nur klar, dass Abs 1 neben den Tempolimits gilt.
@@ -280,8 +281,8 @@ theorem lkw_rechtsabbiegen_grenze :
     schrittgeschwindigkeitBeimRechtsabbiegen true true true 7500 nein = nein ∧ schrittgeschwindigkeitBeimRechtsabbiegen true true true 7500 offen = offen := by
   decide
 
-/-- Befund: Ein jähes Bremsen ist nicht immer verboten; es muss auch überraschen und jemanden gefährden oder behindern. Wer für ein Kind bremst, darf es immer.
-    Grundlos zu schleichen ist verboten. -/
+/-- Befund: Ein jähes Bremsen ist nicht immer verboten; es muss auch überraschen und jemanden gefährden oder behindern. Verlangt es die Verkehrssicherheit, ist es
+    erlaubt. Grundlos zu schleichen ist verboten. -/
 theorem bremsen_und_schleichen :
     bremsenVerboten ja ja ja nein = ja ∧ bremsenVerboten ja ja ja ja = nein ∧ bremsenVerboten nein ja ja nein = nein ∧ bremsenVerboten ja nein ja nein = nein ∧
     bremsenVerboten ja ja nein nein = nein ∧ bremsenVerboten ja ja ja offen = offen ∧
@@ -297,41 +298,45 @@ theorem bremsen_und_schleichen :
     Gefahren oder Belästigungen oder aus anderen wichtigen Gründen geeignet erscheint. Einzelne Straßen sind auszunehmen, wenn der Zweck dadurch nicht leidet.
     * @key p20/abs2a/satz1
     * @key p20/abs2a/satz2 -/
-def ortsgebietVerordnungZulaessig (kmh : Nat) (geeignet : Wertung) (ausnahmenMoeglichOhneZweckzugefaehrden ausgenommen : Wertung) : Wertung :=
-  und (ofBool (kmh < 50)) (und geeignet (oder (nicht ausnahmenMoeglichOhneZweckzugefaehrden) ausgenommen))
+def ortsgebietVerordnungZulaessig (kmh : Nat) (geeignet : Wertung) (ausnahmenMoeglichOhneZweckZuGefaehrden ausgenommen : Wertung) : Wertung :=
+  und (ofBool (kmh < 50)) (und geeignet (oder (nicht ausnahmenMoeglichOhneZweckZuGefaehrden) ausgenommen))
 
 /-- Anlass einer Verordnung des Ministers nach § 20 Abs 3. -/
 inductive Ministeranlass where
-  /-- Für Zeiten besonderer Verkehrsdichte. -/
-  | verkehrsdichte
+  /-- Für Zeiten, in denen eine besondere Verkehrsdichte zu erwarten ist, und nur für deren Dauer. -/
+  | verkehrsdichte (zuErwarten : Wertung)
   /-- Für wissenschaftliche Untersuchungen (Abs 3a). -/
   | untersuchung
   deriving DecidableEq, Repr
 
-/-- § 20 Abs 3 und 3a: Darf der Minister ein Tempolimit durch Verordnung bestimmen? Für besondere Verkehrsdichte ohne feste Höchstdauer; für eine Untersuchung nur,
+/-- § 20 Abs 3 und 3a: Darf der Minister ein Tempolimit durch Verordnung bestimmen? Das Tempo muss immer mit Bedacht auf die Verkehrssicherheit oder nach dem
+    Zweck der Maßnahme bestimmt sein (`tempoNachSicherheitOderZweck`). Wegen besonderer Verkehrsdichte nur, wenn sie zu erwarten ist, ohne feste Höchstdauer; für eine Untersuchung nur,
     wenn sie im überwiegenden Interesse des Straßenverkehrs liegt und von der Behörde oder vom Straßenerhalter beauftragt ist, im unbedingt nötigen Ausmaß, höchstens
     ein Jahr lang und für denselben Zweck frühestens nach fünf Jahren wieder. `jahreSeitLetzter` in vollen Jahren; `none`: keine frühere Untersuchung. Ab wann die
     fünf Jahre laufen, sagt Abs 3 nicht; das zählt der Aufrufer.
     * @key p20/abs3/satz1
     * @key p20/abs3/satz2
     * @key p20/abs3a -/
-def ministerverordnungZulaessig (a : Ministeranlass) (ueberwiegendesInteresse : Wertung) (beauftragt : Bool) (noetigesAusmass : Wertung) (dauerMonate : Nat)
+def ministerverordnungZulaessig (a : Ministeranlass) (tempoNachSicherheitOderZweck ueberwiegendesInteresse : Wertung) (beauftragt : Bool) (noetigesAusmass : Wertung) (dauerMonate : Nat)
     (jahreSeitLetzter : Option Nat) : Wertung :=
-  match a with
-  | .verkehrsdichte => ja
-  | .untersuchung =>
-    und (ofBool (beauftragt && dauerMonate ≤ 12 && (match jahreSeitLetzter with | none => true | some j => 5 ≤ j))) (und ueberwiegendesInteresse noetigesAusmass)
+  und tempoNachSicherheitOderZweck
+    (match a with
+     | .verkehrsdichte zuErwarten => zuErwarten
+     | .untersuchung =>
+       und (ofBool (beauftragt && dauerMonate ≤ 12 && (match jahreSeitLetzter with | none => true | some j => 5 ≤ j))) (und ueberwiegendesInteresse noetigesAusmass))
 
 /-- Befund (Grenzen beidseitig): Tempo 40 für das ganze Ortsgebiet ist möglich, Tempo 50 ist keine Senkung. Ein Tempolimit für eine Untersuchung darf zwölf, nicht
     dreizehn Monate dauern und für denselben Zweck erst nach fünf Jahren wiederkommen. -/
 theorem tempoverordnung_grenzen :
     ortsgebietVerordnungZulaessig 49 ja nein nein = ja ∧ ortsgebietVerordnungZulaessig 50 ja nein nein = nein ∧ ortsgebietVerordnungZulaessig 30 nein nein nein = nein ∧
     ortsgebietVerordnungZulaessig 30 ja ja nein = nein ∧ ortsgebietVerordnungZulaessig 30 ja ja ja = ja ∧
-    ministerverordnungZulaessig .untersuchung ja true ja 12 none = ja ∧ ministerverordnungZulaessig .untersuchung ja true ja 13 none = nein ∧
-    ministerverordnungZulaessig .untersuchung ja true ja 6 (some 4) = nein ∧ ministerverordnungZulaessig .untersuchung ja true ja 6 (some 5) = ja ∧
-    ministerverordnungZulaessig .untersuchung ja false ja 6 none = nein ∧ ministerverordnungZulaessig .untersuchung nein true ja 6 none = nein ∧
-    ministerverordnungZulaessig .untersuchung ja true nein 6 none = nein ∧
-    ministerverordnungZulaessig .verkehrsdichte nein false nein 24 none = ja := by
+    ministerverordnungZulaessig .untersuchung ja ja true ja 12 none = ja ∧ ministerverordnungZulaessig .untersuchung ja ja true ja 13 none = nein ∧
+    ministerverordnungZulaessig .untersuchung ja ja true ja 6 (some 4) = nein ∧ ministerverordnungZulaessig .untersuchung ja ja true ja 6 (some 5) = ja ∧
+    ministerverordnungZulaessig .untersuchung ja ja false ja 6 none = nein ∧ ministerverordnungZulaessig .untersuchung ja nein true ja 6 none = nein ∧
+    ministerverordnungZulaessig .untersuchung ja ja true nein 6 none = nein ∧
+    ministerverordnungZulaessig .untersuchung nein ja true ja 6 none = nein ∧
+    ministerverordnungZulaessig (.verkehrsdichte ja) ja nein false nein 24 none = ja ∧ ministerverordnungZulaessig (.verkehrsdichte nein) ja nein false nein 24 none = nein ∧
+    ministerverordnungZulaessig (.verkehrsdichte ja) nein nein false nein 24 none = nein ∧ ministerverordnungZulaessig (.verkehrsdichte offen) ja nein false nein 24 none = offen := by
   decide
 
 /-! ## Warnzeichen und Schulbus (§ 22) -/

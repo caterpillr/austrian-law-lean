@@ -2,17 +2,18 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.StVO.Vorrang
 
 /-!
-# Abknickende Vorrangstraße, Radweg-Ende, Wartepflicht und Vorrangverzicht (§ 19 Abs 4, 6a, 6b, 7, 8 StVO)
+# Abknickende Vorrangstraße, Radweg-Ende, Wartepflicht und Vorrangverzicht (§ 19 Abs 4, 6a, 6b, 7, 8, § 11 Abs 5 Satz 2 StVO)
 
 Fassung: RIS, Straßenverkehrsordnung 1960 (Gesetzesnummer `10011336`), geltende Fassung am 26. Dezember 2026. § 19 (`NOR40245672`) in Kraft ab
-1. Oktober 2022.
+1. Oktober 2022, § 11 (`NOR40245669`) in Kraft ab 1. Oktober 2022.
 
 * **Stehen bleiben heißt verzichten:** Wer sein Fahrzeug anhält, egal warum, gibt den Vorrang auf. Ausgenommen ist die Straßenbahn in der Haltestelle.
 * **Sonst nur bei klarem Zeichen:** Ohne zweifelsfreien Verzicht darf man nicht losfahren. Winkt einer, gilt das nicht für die anderen.
 * **Warten heißt,** niemanden mit Vorrang zu unvermitteltem Bremsen oder zum Ausweichen zu zwingen.
-* **Abknickende Vorrangstraße:** Vorrang hat, wer auf ihr kommt, auch wenn er sie verlässt.
+* **Abknickende Vorrangstraße:** Vorrang hat, wer auf ihr kommt, auch wenn er sie verlässt. Kommen beide auf ihr und einander entgegen, wartet der Linksabbieger.
 * **Halt-Tafel:** Hier muss man immer anhalten, auch wenn niemand kommt.
-* **Ende des Radwegs:** Wer ihn verlässt, muss warten. Läuft er im Ort parallel zur Fahrbahn aus und fährt man geradeaus weiter, gilt das Reißverschlusssystem.
+* **Ende des Radwegs:** Wer ihn verlässt, muss warten, außer eine Radfahrerüberfahrt setzt ihn fort oder das andere Fahrzeug hat ein Vorrangzeichen gegen sich. Läuft er im Ort parallel zur Fahrbahn aus und fährt man geradeaus weiter, gilt das Reißverschlusssystem.
+* **Ende des Radfahrstreifens:** Hier gilt das Reißverschlusssystem überall, auch im Freiland.
 
 Wer Vorrang hat, steht in `StVO.Vorrang`.
 
@@ -42,13 +43,13 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §19“, dazu einzeln
 ## Befunde
 
 * **Anhalten an der eigenen Stopptafel kostet den Vorrang** (`stehenbleiben_ist_verzicht`): Auch wer nur wegen eines Verkehrszeichens hält, gilt als verzichtend.
-* **Radwegende: im Ort und im Freiland verschieden** (`radwegende_beispiele`): Der Radfahrer reiht sich im Ort beim geraden Weiterfahren abwechselnd ein, im Freiland muss er warten.
+* **Radwegende: im Ort und im Freiland verschieden** (`radwegende_beispiele`): Läuft der Radweg im Ort parallel in die Fahrbahn ein, reiht sich der Radfahrer beim geraden Weiterfahren abwechselnd ein; im Freiland muss er warten. Endet ein Radfahrstreifen, reiht er sich auch im Freiland ein.
 * **Leichtes Verlangsamen genügt nicht** für eine Verletzung des Vorrangs; das Gesetz verlangt unvermitteltes Bremsen oder Ablenken.
 
 ## Auslegung
 
-* **Zwei Fahrzeuge auf dem Verlauf der abknickenden Vorrangstraße** oder zwei außerhalb: Es gilt wieder die Rechtsregel („ansonsten gilt Abs. 1“).
-* **Nebenfahrbahn und Querverkehr:** Dafür enthalten Abs 6 und 6b keine Regel. Siehe OGH RS0073274 (`ECLI:AT:OGH0002:1975:RS0073274`).
+* **Zwei Fahrzeuge auf dem Verlauf der abknickenden Vorrangstraße** oder zwei außerhalb: Es gilt wieder die Rechtsregel („ansonsten gilt Abs. 1“). Weil Abs 1 selbst den folgenden Absätzen den Vortritt lässt, muss bei Gegenverkehr der Linksabbieger warten.
+* **Nebenfahrbahn und Querverkehr:** Dafür enthalten Abs 6 und 6b keine Regel. Nach OGH RS0073274 (`ECLI:AT:OGH0002:1975:RS0073274`) haben Fahrzeuge auf der Nebenfahrbahn »grundsätzlich keinen Vorrang gegenüber Fahrzeugen, die auf kreuzenden oder einmündenden Straßen fahren«, außer der Querverkehr hat schon vor der Nebenfahrbahn ein Vorrangzeichen gegen sich. Die Funktion gibt hier `none`.
 
 ## Zeitlicher Bereich
 
@@ -61,42 +62,47 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §19“, dazu einzeln
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 19 Abs 4, 6a, 6b, 7, 8 StVO | `abknickende_vorrangstrasse`, `radwegende_beispiele`, `stehenbleiben_ist_verzicht`
+-- Modultabelle: § 19 Abs 4, 6a, 6b, 7, 8, § 11 Abs 5 Satz 2 StVO | `abknickende_vorrangstrasse`, `radwegende_beispiele`, `stehenbleiben_ist_verzicht`
 
 namespace AustrianLawLean.StVO.Vorrangverzicht
 
 open Grundlagen.Wertung (Wertung)
 open Grundlagen.Wertung.Wertung
 open Grundlagen.WertungSchnittstelle
-open StVO.Vorrang (Ergebnis Fahrzeug Lage regelAbs1)
+open StVO.Vorrang (Ergebnis Fahrzeug Lage regelAbs1 regelAbs5)
 
 /-! ## Zusatztafel mit besonderem Verlauf (Abs 4) -/
 
 /-- § 19 Abs 4 Satz 2: Eine Zusatztafel zeigt den besonderen Verlauf der Straße mit Vorrang. Wer auf dem dargestellten Straßenzug **kommt**, hat den Vorrang, ob er ihm
-    folgt oder ihn verlässt; zwischen zwei Fahrzeugen, die beide auf ihm oder beide nicht auf ihm kommen, gilt nach dem Wortlaut („ansonsten gilt Abs. 1“) die Rechtsregel.
+    folgt oder ihn verlässt; zwischen zwei Fahrzeugen, die beide auf ihm oder beide nicht auf ihm kommen, gilt nach dem Wortlaut („ansonsten gilt Abs. 1“) die Rechtsregel, und bei Gegenverkehr
+    wartet der Linksabbieger (Abs 5), weil Abs 1 nur gilt, „sofern die folgenden Absätze nichts anderes bestimmen“.
     Einsatzfahrzeuge (Abs 2) und Fahrzeuge aus Ausfahrten (Abs 6) sind hier nicht gemeint.
     * @key p19/abs4/satz2 -/
 def vorrangMitZusatztafel (aAufStrassenzug bAufStrassenzug : Bool) (a b : Fahrzeug) (l : Lage) : Ergebnis :=
   match aAufStrassenzug, bAufStrassenzug with
   | true, false => .erstes
   | false, true => .zweites
-  | _, _ => regelAbs1 a b l
+  | _, _ => (regelAbs5 a b l).getD (regelAbs1 a b l)
 
 /-- § 19 Abs 4 Satz 3: Muss jedenfalls angehalten werden? Beim Vorschriftszeichen „Halt“ immer, auch wenn niemand kommt; bei „Vorrang geben“ nur, wenn es der Vorrang
     erfordert.
     * @key p19/abs4/satz3 -/
 def anhaltenPflicht (haltTafel vorrangErfordertEs : Bool) : Bool := haltTafel || vorrangErfordertEs
 
-/-- Befund: Auf der abknickenden Vorrangstraße hat Vorrang, wer auf ihr kommt, auch wenn er geradeaus weiterfährt und sie verlässt. Unter zwei wartepflichtigen gilt die
-    Rechtsregel. -/
+/-- Befund: Auf der abknickenden Vorrangstraße hat Vorrang, wer auf ihr kommt, auch wenn er geradeaus weiterfährt und sie verlässt. Kommen beide auf ihr oder beide
+    nicht auf ihr, entscheiden der Vorrang vor dem entgegenkommenden Linksabbieger und sonst die Rechtsregel. -/
 theorem abknickende_vorrangstrasse (a b : Fahrzeug) (l : Lage) :
     vorrangMitZusatztafel true false a b l = .erstes ∧ vorrangMitZusatztafel false true a b l = .zweites ∧
-    vorrangMitZusatztafel false false a b l = regelAbs1 a b l ∧ vorrangMitZusatztafel true true a b l = regelAbs1 a b l :=
+    vorrangMitZusatztafel false false a b l = (regelAbs5 a b l).getD (regelAbs1 a b l) ∧
+    vorrangMitZusatztafel true true a b l = (regelAbs5 a b l).getD (regelAbs1 a b l) :=
   ⟨rfl, rfl, rfl, rfl⟩
 
-/-- Zwei Autos ohne Vorrang an der abknickenden Vorrangstraße: Das von rechts kommende geht vor; die Halt-Tafel verlangt auch ohne Verkehr den Stillstand. -/
+/-- Zwei Autos ohne Vorrang an der abknickenden Vorrangstraße: Das von rechts kommende geht vor. Kommen zwei Autos einander auf ihr entgegen, wartet, wer nach links
+    abbiegt. Die Halt-Tafel verlangt auch ohne Verkehr den Stillstand. -/
 theorem zusatztafel_beispiele :
     vorrangMitZusatztafel false false {} {} .vonRechts = .zweites ∧ vorrangMitZusatztafel false false {} {} .vonLinks = .erstes ∧
+    vorrangMitZusatztafel true true {} { absicht := .linksEinbiegen } .entgegen = .erstes ∧ vorrangMitZusatztafel true true { absicht := .linksEinbiegen } {} .entgegen = .zweites ∧
+    vorrangMitZusatztafel false false {} { absicht := .linksEinbiegen } .entgegen = .erstes ∧ vorrangMitZusatztafel true true {} {} .entgegen = .nichtGeregelt ∧
     anhaltenPflicht true false = true ∧ anhaltenPflicht false false = false ∧ anhaltenPflicht false true = true := by
   decide
 
@@ -119,10 +125,30 @@ structure Radwegende where
     parallel einmündende Radweg im Ortsgebiet mit beibehaltener Fahrtrichtung, dort gilt das Reißverschlusssystem (§ 11 Abs 5 Satz 2).
     Hat das andere Fahrzeug ein Vorrangzeichen gegen sich, geht Abs 4 vor (OGH RS0127628). `false` heißt nur, dass Abs 6a die Pflicht
     nicht auferlegt.
-    * @key p19/abs6a
-    * @key p11/abs5/satz2 -/
+    * @key p19/abs6a -/
 def radfahrerWartepflichtig (r : Radwegende) : Bool :=
   !r.zeichenGegenAnderen && !r.radfahrerueberfahrt && !(r.parallelEinmuendend && r.ortsgebiet && r.fahrtrichtungBeibehalten)
+
+/-- Welche Spur für den Radfahrer endet oder nicht weiter befahrbar ist. -/
+inductive Radspur where
+  | radfahrstreifen
+  /-- Radweg oder Geh- und Radweg; `parallelEinmuendend`: Er läuft parallel zur Fahrbahn in sie ein; `fahrtrichtungBeibehalten`: Der Radfahrer behält danach die Fahrtrichtung bei. -/
+  | radweg (parallelEinmuendend fahrtrichtungBeibehalten : Bool)
+  deriving DecidableEq, Repr
+
+/-- § 11 Abs 5 Satz 2: Gilt das Reißverschlusssystem auch für den Radfahrer, dessen Spur endet oder nicht durchgehend befahrbar ist? Beim Radfahrstreifen überall; beim Radweg nur im
+    Ortsgebiet, wenn er parallel einmündet und der Radfahrer die Fahrtrichtung beibehält.
+    * @key p11/abs5/satz2 -/
+def reissverschlussFuerRad (s : Radspur) (ortsgebiet : Bool) : Bool :=
+  match s with
+  | .radfahrstreifen => true
+  | .radweg parallel beibehalten => ortsgebiet && parallel && beibehalten
+
+/-- § 11 Abs 5 Satz 2 und § 19 Abs 6a passen zusammen: Ohne Radfahrerüberfahrt und ohne Vorrangzeichen gegen den anderen muss der Radfahrer am Ende des Radwegs genau dann warten, wenn das
+    Reißverschlusssystem nicht gilt. -/
+theorem radwegende_entweder_reissverschluss_oder_warten (parallel ortsgebiet beibehalten : Bool) :
+    radfahrerWartepflichtig ⟨false, parallel, ortsgebiet, beibehalten, false⟩ = !reissverschlussFuerRad (.radweg parallel beibehalten) ortsgebiet := by
+  cases parallel <;> cases ortsgebiet <;> cases beibehalten <;> rfl
 
 /-- § 19 Abs 6b: Hat das Fahrzeug auf der Nebenfahrbahn Vorrang gegenüber dem anderen? Gegenüber Fahrzeugen aus Fußgängerzonen, Wohnstraßen, Ausfahrten, Garagen, Parkplätzen, Tankstellen,
     Feldwegen und dergleichen ja; gegenüber dem fließenden Verkehr nicht (Abs 6). `none`: Abs 6 und 6b entscheiden nicht (Querverkehr auf Straßen).
@@ -131,11 +157,13 @@ def nebenfahrbahnVorrang (anderesAusAusfahrtOderDergleichen anderesFliessenderVe
   if anderesAusAusfahrtOderDergleichen then some true else if anderesFliessenderVerkehrDerHauptfahrbahn then some false else none
 
 /-- Befund: Endet der Radweg im Ort parallel zur Fahrbahn und fährt das Rad geradeaus weiter, gilt das Reißverschlusssystem; im Freiland oder beim Queren muss es warten, außer das andere
-    Fahrzeug hat „Vorrang geben“ oder „Halt“ gegen sich. -/
+    Fahrzeug hat „Vorrang geben“ oder „Halt“ gegen sich. Endet ein Radfahrstreifen, gilt das Reißverschlusssystem auch im Freiland. -/
 theorem radwegende_beispiele :
     radfahrerWartepflichtig ⟨false, true, true, true, false⟩ = false ∧ radfahrerWartepflichtig ⟨false, true, false, true, false⟩ = true ∧
     radfahrerWartepflichtig ⟨false, false, true, true, false⟩ = true ∧ radfahrerWartepflichtig ⟨false, true, true, false, false⟩ = true ∧
     radfahrerWartepflichtig ⟨true, false, false, false, false⟩ = false ∧ radfahrerWartepflichtig ⟨false, false, true, true, true⟩ = false ∧
+    reissverschlussFuerRad .radfahrstreifen false = true ∧ reissverschlussFuerRad .radfahrstreifen true = true ∧
+    reissverschlussFuerRad (.radweg true true) true = true ∧ reissverschlussFuerRad (.radweg true true) false = false ∧
     nebenfahrbahnVorrang true false = some true ∧ nebenfahrbahnVorrang false true = some false ∧ nebenfahrbahnVorrang false false = none := by
   decide
 

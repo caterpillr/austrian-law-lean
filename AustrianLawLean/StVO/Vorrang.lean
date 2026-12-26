@@ -62,13 +62,14 @@ sich aus Abs. 4 nichts anderes ergibt“); die übrige Reihenfolge ist eine Mode
 
 ## Nicht modelliert
 
-* Abs 4 Satz 2 (Zusatztafel mit abknickender Vorrangstraße), Abs 5 zweiter Halbsatz (gleiche
-  Richtung, nach rechts einbiegend), Abs 6a und 6b (Radwege, Nebenfahrbahnen), Regelung durch
+* In `StVO.Vorrangverzicht` steht: Abs 4 Satz 2 (Zusatztafel mit abknickender Vorrangstraße), Abs 6a
+  und 6b (Radwege, Nebenfahrbahnen), Abs 7 (Wartepflicht) und Abs 8 (Verzicht). `vorrang` rechnet ohne sie.
+* Abs 5 zweiter Halbsatz (gleiche Richtung, nach rechts einbiegend), Regelung durch
   Lichtzeichen und Organe (§§ 36 bis 38 StVO), Fahrstreifenende (§ 11 StVO, OGH RS0058743),
   Fußgänger und Schutzwege.
 * Was ein Einsatzfahrzeug ist (§ 2 Abs 1 Z 25 StVO), was Vorrangstraßen sind (Zeichen nach § 52 StVO):
   Parameter.
-* Das Verhalten an der Kreuzung (Abs 7 und 8), der Vertrauensgrundsatz (§ 3 StVO) sowie Haftung und
+* Der Vertrauensgrundsatz (§ 3 StVO) sowie Haftung und
   Verschuldensteilung (EKHG, ABGB): Das Modell sagt nur, wer Vorrang hat.
 
 Keine Rechtsauskunft. Siehe README.

@@ -9,7 +9,7 @@ Fassung: RIS, Straßenverkehrsordnung 1960 (Gesetzesnummer `10011336`), geltende
 
 * **Gehsteig:** Schilder und Schanigärten müssen für Fußgänger mindestens 1,5 m frei lassen.
 * **Türen** dürfen nicht offen stehen, solange sie jemanden gefährden oder behindern können. Vor dem Aussteigen muss das Auto gegen Wegrollen gesichert sein.
-* **Anhänger ohne Auto und Container** dürfen auf der Fahrbahn nur beim Be- und Entladen stehen, danach nur aus wichtigen Gründen.
+* **Anhänger ohne Auto und Container** dürfen auf der Fahrbahn nur beim Be- und Entladen stehen, danach nur, wenn man sie nicht sofort entfernen kann, das unzumutbar wäre oder andere wichtige Gründe bestehen.
 * **Kurz aussteigen lassen** darf man in Haltestellen, Ladezonen und am Taxistand.
 * **Nachts** dürfen Lkw über 3,5 Tonnen und Busse über 7,5 Tonnen im Ort nicht näher als 25 m an Wohnhäusern parken.
 * **Ärzte, Hauskrankenpflege, Hebammen und Feuerwehrkommandanten** dürfen im Einsatz im Halte- und Parkverbot stehen, wenn in der Nähe kein Platz frei ist.
@@ -32,9 +32,9 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §23“, „§24“ u
 
 *Anhänger und Wohnstraße*
 
-* **OGH RS0075126** (Dokumentnummer `JJR_19680614_OGH0002_0020OB00136_6800000_002`): Ein Anhänger ohne Auto darf nur stehen bleiben, »wenn ein Beladevorgang oder Entladevorgang auf der Straße stattgefunden hat«.
+* **OGH RS0075126** (Dokumentnummer `JJR_19680614_OGH0002_0020OB00136_6800000_002`): Ein Anhänger ohne Auto dürfe nur stehen bleiben, »wenn ein Beladevorgang oder Entladevorgang auf der Straße stattgefunden hat«. Das war 1968. Erst danach, durch die dritte StVO-Novelle, wurde laut OGH 2 Ob 19/91 (Dokumentnummer `JJT_19910529_OGH0002_0020OB00019_9100000_000`) »aus wirtschaftlichen Gründen das Verbot des § 23 Abs 6 StVO aber gelockert«.
 * **VwGH 2005/02/0072** (Dokumentnummer `JWR_2005020072_20050415X03`): Der »"Parkstreifen" gehört begrifflich bereits zur Fahrbahn«.
-* **VwGH 98/02/0124** (Dokumentnummer `JWR_1998020124_19990930X01`): Gibt es in der Wohnstraße gar keine markierten Parkplätze, darf die Strafe nicht lauten, man habe nicht auf einem solchen geparkt. Der Bescheid widersprach sich selbst; ob das Parken dort erlaubt war, sagt der VwGH nicht.
+* **VwGH 98/02/0124** (Dokumentnummer `JWR_1998020124_19990930X01`): Gibt es in der Wohnstraße gar keine markierten Parkplätze, darf die Strafe nicht lauten, man habe nicht auf einem solchen geparkt. Der Bescheid widersprach sich selbst; ob das Parken dort erlaubt war, sagt der VwGH hier nicht. **86/18/0189** (Dokumentnummer `JWT_1986180189_19910322X00`) hob eine Strafe aus demselben Grund auf, hielt aber fest, dass es am Tatort »keine für das Parken gekennzeichnete Stelle« gab und dass den Irrtum darüber die Lenkerin zu vertreten hat. Das spricht für ein Verbot.
 
 *Arzt im Dienst*
 
@@ -51,9 +51,9 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §23“, „§24“ u
 ## Auslegung
 
 * **Fehlende Tafel „im Dienst“:** Das Gesetz sagt nicht, ob dann die Ausnahme entfällt. Das Ergebnis bleibt `offen`.
-* **Lkw am Wochenende:** In der Zeit des Wochenendfahrverbots verlangt das Modell wie in der Nacht, dass der Platz im Ortsgebiet und näher als 25 m an einem Wohnhaus liegt.
-* **Wohnstraße ohne markierte Parkplätze:** Das Modell folgt dem Wortlaut, wonach Autos nur auf markierten Plätzen parken dürfen. Gibt es keine, ist das Parken verboten.
-* **Anhänger ohne vorheriges Be- oder Entladen:** Nach dem Wortlaut könnten auch dann wichtige Gründe genügen, der OGH verlangt immer eine Ladetätigkeit. Das Ergebnis bleibt `offen`.
+* **Lkw am Wochenende:** In der Zeit des Wochenendfahrverbots verlangt das Modell wie in der Nacht, dass der Platz im Ortsgebiet und näher als 25 m an einem Wohnhaus liegt. Der Satz ließe sich auch so lesen, dass schwere Lkw dann nirgends parken dürfen (`wochenende_lesarten`).
+* **Wohnstraße ohne markierte Parkplätze:** Das Modell folgt dem Wortlaut, wonach Autos nur auf markierten Plätzen parken dürfen. Gibt es keine, ist das Parken verboten. Dafür spricht auch VwGH 86/18/0189.
+* **Anhänger ohne vorheriges Be- oder Entladen:** Nach dem heutigen Wortlaut könnten auch dann wichtige Gründe genügen. Die strengere Entscheidung des OGH stammt aus der Zeit vor der Lockerung, und seither hat er diesen Fall in den gelesenen Entscheidungen nicht entschieden. Das Ergebnis bleibt `offen`.
 * **Anhänger mit Zugfahrzeug** und andere Fahrzeuge fallen nicht unter diese Regel. Dort heißt `ja` nur, dass sie nicht entgegensteht.
 
 ## Zeitlicher Bereich
@@ -63,6 +63,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §23“, „§24“ u
 
 ## Nicht modelliert
 
+* @nicht-modelliert p23/abs6/satz2: Die Regeln über das Halten und Parken gelten sinngemäß; siehe `StVO.HaltenParken`.
 * @nicht-modelliert p25/abs1/satz2: Dauer von 30 Minuten bis 3 Stunden; siehe `StVO.Kurzparkzone.kurzparkdauerZulaessig`.
 * @nicht-modelliert p25/abs2/satz1: Kundmachung der Kurzparkzone; siehe `StVO.Kurzparkzone`.
 * @nicht-modelliert p25/abs2/satz2: Blaue Markierungen als Zusatz; siehe `StVO.Kurzparkzone`.
@@ -158,10 +159,9 @@ structure Stehgrund where
   deriving DecidableEq, Repr
 
 /-- § 23 Abs 6 Satz 1: Darf das Abgestellte auf der Fahrbahn stehen? Anhänger ohne Zugfahrzeug, Container und unbespannte Fuhrwerke nur während des Be- oder Entladens oder aus einem der drei
-    Gründe. Ohne vorherige Ladetätigkeit scheidet der erste Grund aus. Ob dann die beiden anderen genügen, bleibt `offen`: Der Wortlaut spricht dafür, der OGH verlangt immer eine
-    Ladetätigkeit (Dokumentnummer `JJR_19680614_OGH0002_0020OB00136_6800000_002`). Für andere Fahrzeuge gilt Abs 6 nicht (`ja` heißt nur: Abs 6 steht nicht entgegen). Auch dann gelten die Regeln über das Halten und Parken (Satz 2).
-    * @key p23/abs6/satz1
-    * @key p23/abs6/satz2 -/
+    Gründe. Ohne vorherige Ladetätigkeit scheidet der erste Grund aus. Ob dann die beiden anderen genügen, bleibt `offen`: Der Wortlaut spricht dafür; die strengere
+    Entscheidung des OGH (Dokumentnummer `JJR_19680614_OGH0002_0020OB00136_6800000_002`) erging, bevor das Verbot gelockert wurde. Für andere Fahrzeuge gilt Abs 6 nicht (`ja` heißt nur: Abs 6 steht nicht entgegen). Auch dann gelten die Regeln über das Halten und Parken (Satz 2).
+    * @key p23/abs6/satz1 -/
 def aufFahrbahnErlaubt (a : Abgestelltes) (waehrendLadetaetigkeit : Bool) (g : Stehgrund) : Wertung :=
   if a == .anderes then ja
   else oder (ofBool waehrendLadetaetigkeit)
@@ -289,6 +289,21 @@ theorem nachtparkverbot_grenzen :
     nachtparkverbot (.omnibus true) ⟨true, 0, false, 2499, 7501⟩ = false ∧ nachtparkverbot (.omnibus false) ⟨true, 720, true, 2499, 7501⟩ = false := by
   decide
 
+/-- § 24 Abs 3 lit f in der weiteren Lesart: Ortsgebiet und Abstand gelten nur für die Nacht; in der Zeit des Fahrverbots nach § 42 Abs 1 dürfte der schwere Lkw nirgends parken. Nur zum
+    Vergleich; das Modell folgt `nachtparkverbot`. -/
+def lkwParkverbotWeiteLesart (n : Nachtparken) : Bool := nachtparkverbot .lkwOderAnhaenger n || (n.fahrverbotszeit && decide (3500 < n.gesamtgewichtKg))
+
+/-- Lesarten zu lit f: Ein schwerer Lkw parkt zu Mittag in der Zeit des Wochenendfahrverbots im Freiland oder 25 m vom nächsten Wohnhaus. Nach dem Modell ist das erlaubt, nach der weiteren Lesart
+    verboten. Außerhalb der Fahrverbotszeit sagen beide dasselbe. -/
+theorem wochenende_lesarten (n : Nachtparken) :
+    nachtparkverbot .lkwOderAnhaenger ⟨false, 720, true, 0, 3501⟩ = false ∧ lkwParkverbotWeiteLesart ⟨false, 720, true, 0, 3501⟩ = true ∧
+    nachtparkverbot .lkwOderAnhaenger ⟨true, 720, true, 2500, 3501⟩ = false ∧ lkwParkverbotWeiteLesart ⟨true, 720, true, 2500, 3501⟩ = true ∧
+    lkwParkverbotWeiteLesart ⟨false, 720, true, 0, 3500⟩ = false ∧
+    (n.fahrverbotszeit = false → lkwParkverbotWeiteLesart n = nachtparkverbot .lkwOderAnhaenger n) := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide, ?_⟩
+  intro h
+  simp [lkwParkverbotWeiteLesart, h]
+
 /-! ## Arzt, Hauskrankenpflege, Feuerwehr, Hebamme (§ 24 Abs 5 bis 5c) -/
 
 /-- Berufe mit einer Tafel „im Dienst“. -/
@@ -349,11 +364,21 @@ theorem pflege_und_arzt_unterschied :
     * @key p24/abs7 -/
 def werbefahrzeugeVerbieten (vorwiegendWerbung erforderlichOderZweckmaessig : Wertung) : Wertung := und vorwiegendWerbung erforderlichOderZweckmaessig
 
-/-- § 24 Abs 8: Darf die Behörde Ausnahmen vom Nachtparkverbot für schwere Lkw (Abs 3 lit f) bewilligen? Nur, wenn keine Beeinträchtigung der Umwelt gegeben oder zu erwarten ist; die Entscheidung ist an
-    der Amtstafel anzuschlagen. Für das Nachtparkverbot der Omnibusse (lit i) sieht Abs 8 keine Ausnahme vor.
-    * @key p24/abs8/satz1
+/-- § 24 Abs 8: Darf die Behörde Ausnahmen vom Nachtparkverbot für schwere Lkw (Abs 3 lit f) bewilligen? Nur, wenn keine Beeinträchtigung der Umwelt gegeben oder zu erwarten ist. Für das Nachtparkverbot der Omnibusse (lit i) sieht Abs 8 keine Ausnahme vor.
+    * @key p24/abs8/satz1 -/
+def ausnahmeNachtparkverbot (litF : Bool) (umweltBeeintraechtigt : Wertung) : Wertung := und (ofBool litF) (nicht umweltBeeintraechtigt)
+
+/-- Wie eine Entscheidung der Behörde bekannt gemacht wird. -/
+inductive Kundmachung where
+  | anschlagAmtstafel
+  /-- Auf andere Weise, etwa nur durch Zustellung oder im Internet. -/
+  | anders
+  | keine
+  deriving DecidableEq, Repr
+
+/-- § 24 Abs 8 Satz 2: Ist die bewilligte Ausnahme so kundgemacht, wie das Gesetz es verlangt? Nur durch Anschlag auf der Amtstafel der Behörde. Welche Folge ein Fehler hat, sagt Abs 8 nicht.
     * @key p24/abs8/satz2 -/
-def ausnahmeNachtparkverbot (litF umweltBeeintraechtigt : Wertung) (angeschlagen : Bool) : Wertung := und litF (und (nicht umweltBeeintraechtigt) (ofBool angeschlagen))
+def ausnahmeRichtigKundgemacht (k : Kundmachung) : Bool := k == .anschlagAmtstafel
 
 /-- § 25 Abs 1 Satz 1: Darf hier eine Kurzparkzone verordnet werden? Wenn und soweit es zu bestimmten Zeiten aus ortsbedingten Gründen (auch für die Wohnbevölkerung) **oder** zur Erleichterung der Verkehrslage
     erforderlich ist. Die Dauer (30 Minuten bis 3 Stunden) prüft `StVO.Kurzparkzone.kurzparkdauerZulaessig`.
@@ -365,11 +390,12 @@ def kurzparkzoneZulaessig (ortsbedingteGruende erleichterungVerkehrslage : Wertu
 def gebuehrennachweisGiltFuerDauer (gebuehrenpflichtig verordnungLegtFest voraussetzungenErfuellt : Bool) : Bool :=
   gebuehrenpflichtig && verordnungLegtFest && voraussetzungenErfuellt
 
-/-- Befund: Vom Nachtparkverbot für schwere Lkw kann die Behörde Ausnahmen machen, wenn die Umwelt nicht leidet. Der Parkschein für die Gebühr ersetzt die Parkscheibe nur, soweit eine Verordnung es sagt. -/
+/-- Befund: Vom Nachtparkverbot für schwere Lkw kann die Behörde Ausnahmen machen, wenn die Umwelt nicht leidet; sie muss sie an der Amtstafel anschlagen. Der Parkschein für die Gebühr ersetzt die Parkscheibe nur, soweit eine Verordnung es sagt. -/
 theorem verordnungen_beispiele :
     werbefahrzeugeVerbieten ja ja = ja ∧ werbefahrzeugeVerbieten nein ja = nein ∧ werbefahrzeugeVerbieten ja nein = nein ∧
-    ausnahmeNachtparkverbot ja nein true = ja ∧ ausnahmeNachtparkverbot ja ja true = nein ∧ ausnahmeNachtparkverbot nein nein true = nein ∧
-    ausnahmeNachtparkverbot ja nein false = nein ∧ ausnahmeNachtparkverbot ja offen true = offen ∧
+    ausnahmeNachtparkverbot true nein = ja ∧ ausnahmeNachtparkverbot true ja = nein ∧ ausnahmeNachtparkverbot false nein = nein ∧
+    ausnahmeNachtparkverbot true offen = offen ∧
+    ausnahmeRichtigKundgemacht .anschlagAmtstafel = true ∧ ausnahmeRichtigKundgemacht .anders = false ∧ ausnahmeRichtigKundgemacht .keine = false ∧
     kurzparkzoneZulaessig ja nein = ja ∧ kurzparkzoneZulaessig nein ja = ja ∧ kurzparkzoneZulaessig nein nein = nein ∧
     gebuehrennachweisGiltFuerDauer true true true = true ∧ gebuehrennachweisGiltFuerDauer true false true = false ∧
     gebuehrennachweisGiltFuerDauer true true false = false ∧ gebuehrennachweisGiltFuerDauer false true true = false := by
