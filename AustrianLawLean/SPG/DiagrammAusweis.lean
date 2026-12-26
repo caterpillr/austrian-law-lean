@@ -1,0 +1,201 @@
+import AustrianLawLean.Grundlagen.DiagrammLinks
+import AustrianLawLean.SPG.Identitaet
+
+/-!
+# Entscheidungsbaum ‚Muss ich mich ausweisen?‘
+
+Der Baum folgt § 35 SPG und stellt die häufigsten anderen Pflichten voran: Papiere beim Lenken eines Kraftfahrzeugs (§ 14 FSG, § 102 Abs 5 KFG) und bei der Kontrolle des Aufenthalts (§ 32 FPG). Diese beiden Blätter sind von Hand gesetzt.
+Die Blätter zu § 35 SPG stimmen mit `SPG.Identitaet` überein (`ausweis_baum_wie_modell`). Was unbekannt ist, führt zu `nachfragen`; das steht in der Überschrift des Bildes.
+
+## Befunde
+
+* **Befund:** Eine bloße Bitte verpflichtet zu nichts, was immer sonst gilt (`ausweis_bitte`).
+* **Befund:** Ohne Grund sagt der Baum nicht ‚nein‘, sondern ‚offen‘ (`ausweis_ohne_grund`): § 35 erlaubt die Kontrolle dann nicht, regelt aber nicht, ob man trotzdem mitwirken muss.
+
+## Nicht modelliert
+
+* Ausweispflichten nach weiteren Gesetzen, etwa beim Kauf von Alkohol, auf Flügen oder beim Führen von Waffen.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: § 35 SPG als Entscheidungsbaum | `ausweis_bitte`, `ausweis_ohne_grund`, `ausweis_baum_wie_modell`, `ausweis_jedes_blatt`, `ausweis_antwort_hat_pfeil`
+
+set_option autoImplicit false
+
+namespace AustrianLawLean.SPG.DiagrammAusweis
+
+open Grundlagen.Diagramm
+open Grundlagen.DiagrammLinks (docs risOderLeer hatKante alleKnotenVerlinkt)
+open Grundlagen.Wertung (Wertung)
+
+/-- Die Ergebnisse. `nachfragen` ist der Ausgang bei unbekannter Antwort. -/
+inductive Blatt where
+  | nichts
+  | fahrzeugpapiere
+  | reisedokument
+  | mitwirken
+  | keinGrund
+  | nachfragen
+  deriving DecidableEq, Repr
+
+/-- Was man über die Kontrolle weiß; alles darf unbekannt sein (`offen`). -/
+structure Lage where
+  bitte : Wertung
+  lenkt : Wertung
+  aufenthalt : Wertung
+  verdachtOderZeuge : Wertung
+  ort : Wertung
+  grenze : Wertung
+  schutz : Wertung
+
+structure Frage where
+  id : String
+  text : String
+  wert : Lage → Wertung
+  /-- Bestimmung im RIS. -/
+  nor : String
+
+inductive Baum where
+  | blatt (b : Blatt)
+  | frage (f : Frage) (ja nein : Baum)
+
+/-- Der Teilbaum zu einer Antwort. -/
+def Baum.kind (w : Wertung) : Baum → Baum
+  | .blatt b => .blatt b
+  | .frage _ j n => match w with
+    | .ja => j
+    | .nein => n
+    | .offen => .blatt .nachfragen
+
+/-- Den Fragen folgen bis zum Ergebnis. -/
+def auswerten (v : Lage) : Baum → Blatt
+  | .blatt b => b
+  | .frage f j n => match f.wert v with
+    | .ja => auswerten v j
+    | .nein => auswerten v n
+    | .offen => .nachfragen
+
+def spg35 : String := "NOR40239008"
+
+def fragBitte : Frage := ⟨"bitte", "Ist es nur eine Bitte,\ndie Sie ablehnen dürfen?\n(Fragen Sie nach.)", Lage.bitte, spg35⟩
+def fragLenkt : Frage := ⟨"lenkt", "Lenken Sie gerade\nein Kraftfahrzeug?", Lage.lenkt, "NOR40277402"⟩
+def fragAufenthalt : Frage := ⟨"aufenthalt", "Prüft die Polizei Ihren Aufenthalt,\nund haben Sie keinen Pass aus\nder EU, dem EWR oder der Schweiz?", Lage.aufenthalt, "NOR40278232"⟩
+def fragVerdacht : Frage := ⟨"verdacht", "Sollen Sie Verdächtiger oder\nZeuge einer Straftat sein?", Lage.verdachtOderZeuge, spg35⟩
+def fragOrt : Frage := ⟨"ort", "Besteht für diesen Ort dringender\nVerdacht auf schwere Straftaten\noder versteckte Täter?", Lage.ort, spg35⟩
+def fragGrenze : Frage := ⟨"grenze", "Sind Sie auf Reise über die Grenze,\nund wird nicht einfach\njeder kontrolliert?", Lage.grenze, spg35⟩
+def fragSchutz : Frage := ⟨"schutz", "Brauchen Sie Hilfe, werden Sie\nals vermisst gesucht oder geht es\num ein Betretungsverbot?", Lage.schutz, spg35⟩
+
+def baum : Baum :=
+  .frage fragBitte (.blatt .nichts)
+    (.frage fragLenkt (.blatt .fahrzeugpapiere)
+      (.frage fragAufenthalt (.blatt .reisedokument)
+        (.frage fragVerdacht (.blatt .mitwirken)
+          (.frage fragOrt (.blatt .mitwirken)
+            (.frage fragGrenze (.blatt .mitwirken)
+              (.frage fragSchutz (.blatt .mitwirken) (.blatt .keinGrund)))))))
+
+def Blatt.text : Blatt → String
+  | .nichts => "Nein.\nSie müssen nichts sagen."
+  | .fahrzeugpapiere => "Ja. Führerschein und\nZulassungsschein zeigen."
+  | .reisedokument => "Ja. Reisedokument oder\nAufenthaltstitel zeigen."
+  | .mitwirken => "Ja. Name, Geburtsdatum und\nAdresse nennen. Ein Ausweis hilft,\nist aber nicht vorgeschrieben."
+  | .keinGrund => "Hier fehlt meist ein Grund.\nOb Sie trotzdem müssen, ist offen.\nBeschwerde: sechs Wochen."
+  | .nachfragen => "Fragen Sie: Muss ich?\nAus welchem Grund?"
+
+/-! ## Vergleich mit dem Modell -/
+
+/-- Der Grund des § 35 SPG hinter einer Kontrolle, die verlangt wird und bei der kein anderes Gesetz greift. Die Gründe sind hier jeweils erfüllt. -/
+def grundZu (v : Lage) : Identitaet.Grund :=
+  if v.verdachtOderZeuge == .ja then .gefaehrlicherAngriff .nein .ja
+  else if v.ort == .ja then .ortMitVerdaechtigen .ja
+  else if v.grenze == .ja then .grenzreise .ja .nein
+  else if v.schutz == .ja then .hilflosigkeit .ja .ja
+  else .keiner
+
+def antworten : List Wertung := [.ja, .nein]
+
+/-- Alle vollständig beantworteten Lagen, in denen nur § 35 SPG zählt. -/
+def lagen : List Lage :=
+  antworten.flatMap fun a => antworten.flatMap fun b => antworten.flatMap fun c => antworten.map fun d => ⟨.nein, .nein, .nein, a, b, c, d⟩
+
+/-- **Satz:** Bei vollständigen Antworten sagt der Baum genau dann ‚mitwirken‘, wenn das Modell `ja` sagt, und sonst ‚kein Grund‘, wo das Modell `offen` sagt. -/
+theorem ausweis_baum_wie_modell :
+    (lagen.all fun v => match Identitaet.mussMitwirken .verlangen (Identitaet.darfFeststellen (grundZu v) .ja) with
+      | .ja => auswerten v baum == .mitwirken
+      | .offen => auswerten v baum == .keinGrund
+      | .nein => false) = true ∧ lagen.length = 16 := by
+  decide +kernel
+
+/-- **Befund:** Bei einer bloßen Bitte muss man nichts sagen. -/
+theorem ausweis_bitte (v : Lage) (h : v.bitte = .ja) : auswerten v baum = .nichts := by
+  simp [baum, auswerten, fragBitte, h]
+
+/-- **Befund:** Fehlt jeder Grund, ist die Pflicht offen, die Befugnis aber nicht gegeben. -/
+theorem ausweis_ohne_grund :
+    auswerten ⟨.nein, .nein, .nein, .nein, .nein, .nein, .nein⟩ baum = .keinGrund ∧ Identitaet.darfFeststellen .keiner .ja = .nein ∧
+    Identitaet.mussMitwirken .verlangen .nein = .offen := by
+  decide
+
+/-- **Satz:** Jedes Ergebnis ist erreichbar. -/
+theorem ausweis_jedes_blatt :
+    [(⟨.ja, .nein, .nein, .nein, .nein, .nein, .nein⟩ : Lage), ⟨.nein, .ja, .nein, .nein, .nein, .nein, .nein⟩, ⟨.nein, .nein, .ja, .nein, .nein, .nein, .nein⟩,
+      ⟨.nein, .nein, .nein, .ja, .nein, .nein, .nein⟩, ⟨.nein, .nein, .nein, .nein, .nein, .nein, .nein⟩, ⟨.offen, .nein, .nein, .nein, .nein, .nein, .nein⟩].map (auswerten · baum) =
+      [.nichts, .fahrzeugpapiere, .reisedokument, .mitwirken, .keinGrund, .nachfragen] := by
+  decide
+
+/-! ## Die Zeichnung -/
+
+def blattId : Blatt → String
+  | .nichts => "b-nichts" | .fahrzeugpapiere => "b-fahrzeugpapiere" | .reisedokument => "b-reisedokument"
+  | .mitwirken => "b-mitwirken" | .keinGrund => "b-keingrund" | .nachfragen => "b-nachfragen"
+
+def Baum.kennung : Baum → String
+  | .blatt b => blattId b
+  | .frage f _ _ => f.id
+
+def knoten (id beschriftung : String) (art : Knotenart) (nor : String) : Knoten :=
+  { id, beschriftung, art, url := docs `AustrianLawLean.SPG.Identitaet `AustrianLawLean.SPG.Identitaet.Grund.traegt, ris := risOderLeer nor }
+
+def Blatt.nor : Blatt → String
+  | .fahrzeugpapiere => "NOR40277402"
+  | .reisedokument => "NOR40278232"
+  | _ => spg35
+
+/-- Die Ergebnisse im Bild; `nachfragen` steht in der Überschrift. -/
+def blaetter : List Blatt := [.nichts, .fahrzeugpapiere, .reisedokument, .mitwirken, .keinGrund]
+
+def Baum.fragen : Baum → List Frage
+  | .blatt _ => []
+  | .frage f j n => f :: (j.fragen ++ n.fragen)
+
+def Baum.teilbaeume : Baum → List Baum
+  | .blatt b => [.blatt b]
+  | .frage f j n => .frage f j n :: (j.teilbaeume ++ n.teilbaeume)
+
+def Baum.kanten : Baum → List Kante
+  | .blatt _ => []
+  | .frage f j n =>
+    [{ von := f.id, nach := j.kennung, beschriftung := "ja" }, { von := f.id, nach := n.kennung, beschriftung := "nein" }] ++ j.kanten ++ n.kanten
+
+def diagramm : Diagramm where
+  titel := "Muss ich mich ausweisen?\nUnsicher bei einer Frage? Fragen Sie: Muss ich? Aus welchem Grund?"
+  richtung := .obenUnten
+  knoten := baum.fragen.map (fun f => knoten f.id f.text (if f.id == "bitte" then .anfang else .zwischen) f.nor) ++
+    blaetter.map (fun b => knoten (blattId b) b.text .ende b.nor)
+  kanten := baum.kanten
+
+/-- **Satz:** Jede Antwort hat ihren Pfeil. -/
+theorem ausweis_antwort_hat_pfeil :
+    (baum.teilbaeume.all fun t => match t with
+      | .blatt _ => true
+      | .frage f _ _ => antworten.all fun w => hatKante diagramm f.id (t.kind w).kennung) = true := by
+  decide +kernel
+
+/-- **Satz:** Jeder Kasten hat einen Link. -/
+theorem ausweis_verlinkt : alleKnotenVerlinkt diagramm = true := by decide +kernel
+
+/-- **Satz:** Das Bild ist wohlgeformt. -/
+theorem ausweis_wohlgeformt : diagramm.Wohlgeformt := by decide +kernel
+
+end AustrianLawLean.SPG.DiagrammAusweis

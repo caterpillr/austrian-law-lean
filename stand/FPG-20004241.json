@@ -37,6 +37,20 @@
       "kurz": "FPG",
       "gesetzesnummer": "20004241",
       "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40278232",
+      "hash": "sha256:38b7a47f28118898c17d0e605906b2652c3e9c3c33d96f337757a2af2509df69",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Identitaet.lean",
+        "AustrianLawLean/SPG/DiagrammAusweis.lean"
+      ]
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
       "nummer": "46",
       "dokumentnummer": "NOR40278239",
       "hash": "sha256:6a72c43df3619c4b0334bc4cd2149d395c62dc6161ba69797ed412209f992073",

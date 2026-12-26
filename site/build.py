@@ -264,6 +264,7 @@ DIAGRAMM_SEITEN = [
     ("site/wasserbewilligung-diagramm.md", "diagramme/wasserbewilligung.html"),
     ("site/bauen-am-wasser-diagramm.md", "diagramme/bauen-am-wasser.html"),
     ("site/oelunfall-diagramm.md", "diagramme/oelunfall.html"),
+    ("site/polizeikontrolle-diagramm.md", "diagramme/polizeikontrolle.html"),
 ]
 # Unterseiten unter „Verwandte Projekte“ (je Projekt oder Gruppe eine Seite): (Quelle, Ausgabe). Navigation „Verwandte Projekte“.
 VERWANDTE_SEITEN = [
@@ -2011,6 +2012,7 @@ FRAGEN_GRUPPE = {
     "WildschadenSbgKtnWien": 4,  # AustrianLawLean/Fragen/WildschadenSbgKtnWien.lean
     "Jagdpacht": 4,  # AustrianLawLean/Fragen/Jagdpacht.lean
     "PolizeiAufgaben": 6,  # AustrianLawLean/Fragen/PolizeiAufgaben.lean
+    "PolizeiBefugnisse": 6,  # AustrianLawLean/Fragen/PolizeiBefugnisse.lean
     "StrafregisterAuskunft": 6,  # AustrianLawLean/Fragen/StrafregisterAuskunft.lean
     "WaldBegriff": 4, "WaldFlaechen": 4, "DienstgeberabgabeAllgemein": 5, "NationalratAnfragen": 7, "NationalratAblauf": 7, "Kriegsopfer": 2, "KriegsopferHinterbliebene": 2, "KriegsopferVerfahren": 2, "Heimopfer": 2, "HeimopferVerfahren": 2,
     "Buschenschank": 5,  # AustrianLawLean/Fragen/Buschenschank.lean

@@ -40,7 +40,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach § 38a SPG.
 
 ## Nicht modelliert
 
-* @nicht-modelliert p38a/abs1, p38a/abs3/satz2, p38a/abs5, p38a/abs7/satz1, p38a/abs8, p38a/abs9, p38a/abs10, p38a/abs11, p38a/abs12: siehe `SPG.Betretungsverbot`; Voraussetzungen, Dauer, Ausnahmen, Beratung, Schlüssel und Fristen.
+* Siehe `SPG.Betretungsverbot`: Voraussetzungen, Dauer, Ausnahmen, Beratung, Schlüssel und Fristen.
 * @nicht-modelliert p38a/abs6: Was die Polizei für das Gericht und die Kinder- und Jugendhilfe dokumentieren muss.
 * Das vorläufige Waffenverbot (siehe `WaffG.Vorlaeufig`).
 
