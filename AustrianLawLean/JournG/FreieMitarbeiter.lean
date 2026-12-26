@@ -80,6 +80,10 @@ Abgefragt: `ris.py judikatur "JournG §16"` bei der Justiz (ein Treffer) und bei
   `ende_nicht_vor_fristende`, jeweils für alle Kündigungstage); Beispiele zeigen den Einfluss des Monatsendes (`ende_beispiele`).
 * **Gekündigt werden kann frühestens nach dem ersten Jahr** (`kuendigung_grenze`): am Jahrestag selbst noch nicht, am Tag danach ja.
 
+## Kundmachung auf EVI
+
+**Heute:** § 6 Abs 1 Satz 1 WZEVI-Gesetz (`NOR40252952`): „Die in Bundesgesetzen angeordneten Verlautbarungen in der Wiener Zeitung oder im Amtsblatt zur Wiener Zeitung haben anstelle dieses Mediums auf EVI zu erfolgen.“ (seit 1. Juli 2023, § 12 Abs 1 und 2, `NOR40269681`). EVI ist die Elektronische Verlautbarungs- und Informationsplattform des Bundes. Die Kundmachung erfolgt heute auf EVI; die Rechtswirkungen knüpfen an den Tag der Verlautbarung an.
+
 ## Nicht modelliert
 
 * Die Kosten der Kundmachung des Gesamtvertrags (§ 20 Abs 3 Satz 2).

@@ -14,9 +14,17 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/AVG/Grossverfahren.lean",
         "AustrianLawLean/ArbVG/KollektivvertragKundmachung14.lean",
         "AustrianLawLean/ArbVG/Kollektivvertragsangehoerigkeit8.lean",
-        "AustrianLawLean/ArbVG/Kollektivvertragsfaehigkeit4.lean"
+        "AustrianLawLean/ArbVG/Kollektivvertragsfaehigkeit4.lean",
+        "AustrianLawLean/EStG/Bausparpraemie.lean",
+        "AustrianLawLean/GmbHG/Anmeldung9.lean",
+        "AustrianLawLean/GmbHG/AuslaendischeGesellschaften107.lean",
+        "AustrianLawLean/GmbHG/Vertragsaenderung49.lean",
+        "AustrianLawLean/JournG/FreieMitarbeiter.lean",
+        "AustrianLawLean/JournG/Gesamtvertraege.lean",
+        "AustrianLawLean/UGB/FirmenbuchFuehrung.lean"
       ]
     },
     {
@@ -29,10 +37,18 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/AVG/Grossverfahren.lean",
         "AustrianLawLean/ArbVG/KollektivvertragKundmachung14.lean",
         "AustrianLawLean/ArbVG/Kollektivvertragsangehoerigkeit8.lean",
         "AustrianLawLean/ArbVG/Kollektivvertragsfaehigkeit4.lean",
-        "AustrianLawLean/HeimarbG/Gesamtvertrag.lean"
+        "AustrianLawLean/EStG/Bausparpraemie.lean",
+        "AustrianLawLean/GmbHG/Anmeldung9.lean",
+        "AustrianLawLean/GmbHG/AuslaendischeGesellschaften107.lean",
+        "AustrianLawLean/GmbHG/Vertragsaenderung49.lean",
+        "AustrianLawLean/HeimarbG/Gesamtvertrag.lean",
+        "AustrianLawLean/JournG/FreieMitarbeiter.lean",
+        "AustrianLawLean/JournG/Gesamtvertraege.lean",
+        "AustrianLawLean/UGB/FirmenbuchFuehrung.lean"
       ]
     }
   ]
