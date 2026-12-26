@@ -51,7 +51,7 @@ dieser Verpflichtungen unabwendbare Hindernisse entgegengestanden sind.“
 ## Geltungsbeginn
 
 §§ 26 Abs 4, 26g und 26i sowie § 26e Abs 1 und 2 stehen in der seit dem 1. März 2015 geltenden Fassung (§ 43 Abs 15 Z 1
-GVBG, LGBl. Nr. 6/2015); die Funktionen dazu geben für Urlaubsjahre vor 2016 `none` (wie `StmkGVBG.Urlaub`). § 26f gilt seit
+GVBG, LGBl. Nr. 6/2015); die Funktionen mit Urlaubsjahr geben vor 2016 `none` (wie `StmkGVBG.Urlaub`), jene mit einem Tag vor dem 1. März 2015. § 26f gilt seit
 1977, § 14 seit dem 20. August 2002; `entgeltverlust` gibt für frühere Tage `none`. § 26e Abs 3 (Verbrauch von Urlaub durch
 Anordnung, 8. April bis 31. Dezember 2020) ist befristet außer Kraft und nicht modelliert.
 
@@ -61,8 +61,8 @@ Anordnung, 8. April bis 31. Dezember 2020) ist befristet außer Kraft und nicht 
   (Abs 6). „Soweit er noch nicht verbraucht worden ist“: Bereits Verbrauchtes wird nicht zurückgenommen.
 * **Mehrverbrauch (Abs 4 Satz 2):** Die Kürzung des später erworbenen Anspruchs nennt der Satz nur für die Z 1 bis 3; für die
   ungerechtfertigte Abwesenheit sagt der Text nichts (`none`).
-* **Begonnener Monat (§ 26e Abs 2):** Der Monat des Dienstverhältnisses wird als Zahl ab 1 übergeben. Nach dem sechsten Monat
-  sagt Abs 2 nichts (`none`).
+* **Begonnener Monat (§ 26e Abs 2):** Die Dienstmonate laufen ab dem Tag des Beginns (15. Jänner bis 14. Februar). Nach dem
+  sechsten Monat sagt Abs 2 nichts (`none`).
 * **Erkrankung: Reihenfolge:** Feststehende Ausschlüsse (höchstens drei Tage, Vorsatz, Ausland ohne Krankenanstalt,
   ursächliche Erwerbstätigkeit, fehlende Mitteilung oder Bestätigung) gehen offenen Wertungen vor.
 * **Pflege (Abs 7):** Es gelten die Abs 1 und 4: die Dreitagesgrenze, die Ausnahme für Vorsatz und grobe Fahrlässigkeit (auf
@@ -124,11 +124,17 @@ def mehrverbrauch (jahr : Nat) (zeit : Zeit) (aliquot verbraucht : Nat) : Option
     | .freistellung => some (verbraucht - aliquot)
     | .ungerechtfertigt => none
 
-/-- § 26e Abs 2: Darf in den ersten sechs Dienstmonaten (`monat`: 1 bis 6, begonnene Monate) der Verbrauch `stunden` erreichen?
-`none` vor 2016, für Monat 0 und ab dem siebten Monat. -/
-def verbrauchInProbezeit (jahr jahresStunden monat stunden : Nat) : Option Bool :=
-  if jahr < erstesJahr ∨ monat = 0 ∨ 6 < monat then none
-  else some (decide (12 * stunden ≤ jahresStunden * monat))
+/-- § 26e Abs 2: Der wievielte begonnene Monat des Dienstverhältnisses ist `tag`, wenn er in den ersten sechs Monaten ab
+`beginn` liegt (Monatsrechnung ab dem Tag des Beginns)? `none` vor dem Beginn und danach. -/
+def dienstmonat (beginn tag : Datum) : Option Nat :=
+  if Datum.lt tag beginn then none
+  else [1, 2, 3, 4, 5, 6].find? fun m => Datum.lt tag (Datum.plusMonate beginn m)
+
+/-- § 26e Abs 2: Darf in den ersten sechs Dienstmonaten der Verbrauch am `tag` insgesamt `stunden` erreichen? `none` vor dem
+1. März 2015, vor dem Beginn und nach dem sechsten Monat. -/
+def verbrauchAmAnfang (beginn tag : Datum) (jahresStunden stunden : Nat) : Option Bool :=
+  if Datum.lt tag ⟨2015, 3, 1⟩ then none
+  else (dienstmonat beginn tag).map fun monat => decide (12 * stunden ≤ jahresStunden * monat)
 
 /-- § 26e Abs 1 Satz 2: Anspruch, `stunden` ungeteilt zu verbrauchen. Bis zur Hälfte besteht er, soweit keine zwingenden
 dienstlichen Gründe entgegenstehen; darüber sagt der Satz nichts (`none`). Stehen Gründe entgegen oder ist das offen, ist
@@ -215,14 +221,18 @@ def entgeltverlust (tag : Datum) (pflichtVerletzt : Bool) (hindernisGlaubhaft : 
 
 /-! ## Sätze -/
 
-/-- § 26e Abs 2, Grenze beidseitig: im ersten Monat bei 200 Stunden 16 Stunden (200 durch 12 sind 16,67), 17 nicht; im sechsten
-Monat 100, im siebten ohne Regel. -/
+/-- § 26e Abs 2, Grenze beidseitig: Beginn 15. Jänner 2027. Bis 14. Februar läuft der erste Monat (200 durch 12 sind 16,67:
+16 Stunden, 17 nicht), am 15. Februar der zweite; der sechste endet am 14. Juli, ab dem 15. Juli gibt es keine Grenze mehr. -/
 theorem stmk_verbrauch_grenze :
-    verbrauchInProbezeit 2027 200 1 16 = some true ∧ verbrauchInProbezeit 2027 200 1 17 = some false ∧
-    verbrauchInProbezeit 2027 200 6 100 = some true ∧ verbrauchInProbezeit 2027 200 6 101 = some false ∧
-    verbrauchInProbezeit 2027 200 7 200 = none ∧ verbrauchInProbezeit 2027 200 0 0 = none ∧
-    verbrauchInProbezeit 2015 200 1 1 = none := by
-  decide
+    verbrauchAmAnfang ⟨2027, 1, 15⟩ ⟨2027, 2, 14⟩ 200 16 = some true ∧
+    verbrauchAmAnfang ⟨2027, 1, 15⟩ ⟨2027, 2, 14⟩ 200 17 = some false ∧
+    verbrauchAmAnfang ⟨2027, 1, 15⟩ ⟨2027, 2, 15⟩ 200 17 = some true ∧
+    verbrauchAmAnfang ⟨2027, 1, 15⟩ ⟨2027, 7, 14⟩ 200 100 = some true ∧
+    verbrauchAmAnfang ⟨2027, 1, 15⟩ ⟨2027, 7, 14⟩ 200 101 = some false ∧
+    verbrauchAmAnfang ⟨2027, 1, 15⟩ ⟨2027, 7, 15⟩ 200 200 = none ∧
+    verbrauchAmAnfang ⟨2027, 1, 15⟩ ⟨2027, 1, 14⟩ 200 0 = none ∧
+    verbrauchAmAnfang ⟨2015, 1, 1⟩ ⟨2015, 2, 28⟩ 200 1 = none := by
+  decide +kernel
 
 /-- § 26 Abs 4: ein halbes Jahr Karenz (183 von 365 Tagen) lässt 200 Stunden auf 100 (99,7 aufgerundet); Verbrauchtes bleibt,
 ein ganzes Jahr lässt nichts. -/
