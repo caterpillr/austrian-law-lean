@@ -106,8 +106,8 @@ die erste nach der Reihenfolge der Ziffern; ob eine Ausnahme zutrifft, ändert d
 * Was ein »Ruhegenuss« im Sinn des § 5 Z 2 ist: nur Pensionsleistungen auf Grund dienst- und pensionsrechtlicher Vorschriften mit Grund in
   einem Dienstverhältnis zu den im Gesetz genannten Dienstgebern, nicht jede Pension (VwGH 7. 8. 2002, 99/08/0068,
   ECLI:AT:VWGH:2002:1999080068.X02); das Modell nimmt das Feld `oeffDienst` als gegebene Tatsache.
-* § 33 Abs 4 FSVG (Ausnahme für Ziviltechniker mit Eigenpension nach dem Statut der Wohlfahrtseinrichtungen am 1. Jänner 2013) und
-  die übrigen Übergangsbestimmungen (§§ 25, 33, Art. II der Novellen).
+* Die übrigen Übergangsbestimmungen (Art. II der Novellen). § 33 Abs 4 (Ziviltechniker mit Eigenpension 2013) und die
+  fortwirkende Befreiung nach § 27 Abs 3 stehen in `FSVG.Einbeziehung.pvMitUebergang`; `pv` kennt sie nicht.
 * Die Krankenversicherung: § 2 begründet nach seinem Wortlaut keine Krankenversicherung, obwohl § 5a und § 6 von ihr sprechen; das
   Modell trifft dazu keine Aussage (§ 4 betrifft die Krankenversicherung der Pensionisten).
 * Was „freiberuflich tätig“ außerhalb von Abs 2a bedeutet, und die Voraussetzungen der Kammerzugehörigkeit (Eingabe).
