@@ -28,7 +28,7 @@ open AustrianLawLean.TMSG.Sonstige in
     eine notwendige Behandlung?
     **Antwort:** Ja, bei einer Pflichtleistung der gesetzlichen Krankenversicherung und medizinischer Notwendigkeit (§ 7 Abs 2; VwGH
     Ro 2020/10/0030). -/
-theorem frage_selbstbehalt : selbstbehalt ⟨2027, 1, 1⟩ true ja = some ja := by
+theorem frage_tmsg_selbstbehalt : selbstbehalt ⟨2027, 1, 1⟩ true ja = some ja := by
   decide
 
 open AustrianLawLean.TMSG.Sonstige in
@@ -61,7 +61,7 @@ theorem frage_entscheidung :
 open AustrianLawLean.TMSG.Verfahren in
 /-- **Frage:** Kann ich im Antrag auf Mindestsicherung auf eine Beschwerde verzichten?
     **Antwort:** Nein. Ein Beschwerdeverzicht ist im Verfahren über die Gewährung nicht zulässig (§ 31 Abs 1). -/
-theorem frage_verzicht : verzichtWirksam ⟨2027, 1, 1⟩ = some false := by
+theorem frage_tmsg_verzicht : verzichtWirksam ⟨2027, 1, 1⟩ = some false := by
   decide
 
 open AustrianLawLean.TMSG.Verfahren in
@@ -76,7 +76,7 @@ open AustrianLawLean.TMSG.Verfahren in
 /-- **Frage:** Ich habe eine Änderung vom 10. Dezember 2026 erst am 29. Dezember gemeldet. War das rechtzeitig?
     **Antwort:** Nein, gemessen an den Regeln des § 33 AVG: Die zwei Wochen enden am 24. Dezember und verschieben sich auf Montag, 28.
     Dezember (§ 32; Annahmen: Frist ab der Änderung, Verschiebung nach § 33 AVG). -/
-theorem frage_anzeige : anzeigeRechtzeitig .avg33 ⟨2026, 12, 10⟩ ⟨2026, 12, 29⟩ = some nein := by
+theorem frage_tmsg_anzeige : anzeigeRechtzeitig .avg33 ⟨2026, 12, 10⟩ ⟨2026, 12, 29⟩ = some nein := by
   decide +kernel
 
 open AustrianLawLean.TMSG.Kostentragung in
@@ -91,7 +91,7 @@ theorem frage_saeumnis :
 open AustrianLawLean.TMSG.Kostentragung in
 /-- **Frage:** Reichen sieben Mitglieder des Mindestsicherungsbeirats für die Beschlussfähigkeit?
     **Antwort:** Nein. Der Beirat hat fünfzehn Mitglieder, mindestens die Hälfte sind acht (§ 40 Abs 3 und 10). -/
-theorem frage_beirat : beschlussfaehig ⟨2027, 1, 1⟩ true true 7 = some false := by
+theorem frage_tmsg_beirat : beschlussfaehig ⟨2027, 1, 1⟩ true true 7 = some false := by
   decide
 
 end AustrianLawLean.Fragen.TirMindestsicherungVerfahren
