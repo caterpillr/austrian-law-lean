@@ -353,13 +353,19 @@ def seVereinbarungRechtzeitig (k : Kalender) (konstituiert : Datum) (verlaengert
     else if abschluss.toTag ≤ verschiebe k maxVerschiebung ende.toTag then offen
     else nein
 
+/-- **§ 227 Abs 2:** Ist der Beschluss nach Abs 1 ausgeschlossen? Nur bei der Umwandlung, wenn in der umzuwandelnden Gesellschaft
+    Mitbestimmung besteht.
+    @key p227/abs2 -/
+def seAbbruchAusgeschlossen227 (form : Gruendungsform) (mitbestimmungBesteht : Bool) : Bool :=
+  form = .umwandlung && mitbestimmungBesteht
+
 /-- **§ 227 Abs 1 und 2:** Beschluss, nicht zu verhandeln oder abzubrechen: zwei Drittel; bei Umwandlung ausgeschlossen, wenn in
     der umzuwandelnden Gesellschaft Mitbestimmung besteht.
     @key p227/abs1
     @key p227/abs2 -/
 def seAbbruchbeschluss (form : Gruendungsform) (mitbestimmungBesteht : Bool) (a : Abstimmung) : Beschlussergebnis :=
   if moeglich a = false then .unmoeglich
-  else if form = .umwandlung ∧ mitbestimmungBesteht = true then .ausgeschlossen
+  else if seAbbruchAusgeschlossen227 form mitbestimmungBesteht then .ausgeschlossen
   else ergebnis (seZweiDrittel a)
 
 /-- **§ 227 Abs 3 Satz 1:** Ist das Gremium (wieder) einzuberufen? Antrag von mindestens 10 % der Arbeitnehmer, frühestens zwei

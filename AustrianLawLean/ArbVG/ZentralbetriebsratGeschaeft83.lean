@@ -240,7 +240,8 @@ def zbrPrueferGewaehlt (stimmen abgegeben : Nat) : Option Bool :=
   if abgegeben < stimmen then none else some (abgegeben < 2 * stimmen)
 
 /-- Tätigkeitsdauer in Jahren: fünf für Organe mit Konstituierung nach dem 31. Dezember 2016, davor vier (§ 88 Abs 2 aF).
-    @key 10008329/p88/abs2/satz1 -/
+    @key 10008329/p88/abs2/satz1
+    @key 10008329/p272/abs30 -/
 def zbrPrueferDauerJahre (konstituiert : Datum) : Nat := if konstituiert.lt ⟨2017, 1, 1⟩ then 4 else 5
 
 /-! ## Grenzfälle -/
