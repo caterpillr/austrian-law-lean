@@ -13,7 +13,7 @@ kurz: Die Regel über den Ersatz einer versäumten Fortbildung nennt die Pflicht
 
 § 12 Abs 1: „Bergsportführer sind verpflichtet, alle zwei Jahre an einer vom Salzburger Bergsportführerverband durchzuführenden Fortbildungsveranstaltung teilzunehmen.“
 
-Derselbe Wortlaut des Abs 2 steht in der Kundmachung im Landesgesetzblatt Nr 24/2011 (`LGBL_SA_20110228_24`).
+Derselbe Wortlaut des Abs 2 steht in der Kundmachung im Landesgesetzblatt Nr 24/2011 (Dokument LGBL_SA_20110228_24 im RIS).
 
 ## Was ungereimt ist
 
