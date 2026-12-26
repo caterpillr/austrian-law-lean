@@ -95,13 +95,15 @@ des § 304 lit b rechnet nach § 108 BAO (`BAO.Fristen`, mit Verschieben auf den
 ## Nicht modelliert
 
 * Ob Tatsachen oder Beweismittel „neu hervorgekommen“ sind (VwGH: Tatsachen, die zur Zeit des Verfahrens
-  schon bestanden, aber nicht bekannt waren; Aufrufer), der Inhalt des Antrags (Abs 2) und seine Mängel,
-  Ermessensübung und Verordnung nach Abs 3, die Zuständigkeit (§§ 305 ff), die Bewilligung und das
-  Verfahren danach (§§ 307 ff), die Wirkung der Wiederaufnahme auf das Beschwerdeverfahren, Bescheide
+  schon bestanden, aber nicht bekannt waren; Aufrufer), die Folge eines Mangels des Antrags (Abs 2),
+  Ermessensübung und Verordnung nach Abs 3; Zuständigkeit und Verfahren danach (§§ 305, 307) stehen in
+  `BAO.Abaenderung300`, die Wirkung der Wiederaufnahme auf das Beschwerdeverfahren, Bescheide
   ohne Verjährung (etwa Nebenansprüche) und § 209a Abs 2 Satz 2 im Zusammenspiel mit der Verjährung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- @nicht-modelliert 10003940/p303/abs3: Verordnungsermächtigung zur Ermessensübung
 
 -- Modultabelle: §§ 303, 304 BAO, VwGH Ra 2024/13/0035, Ra 2024/13/0123 | `vor_verjaehrung_keine_frist`, `nach_verjaehrung_nur_304`, `ohne_kausalitaet_keine_wiederaufnahme`
 
@@ -139,7 +141,10 @@ inductive Ausgang where
 /-- § 304 BAO: Ist die Wiederaufnahme nach Eintritt der Verjährung noch zulässig? Vor Eintritt der
     Verjährung (am `zeitpunkt` der Beantragung oder Durchführung) gilt § 304 nicht; danach nur bei Antrag
     vor Eintritt der Verjährungsfrist (lit a, `antragVorVerjaehrung`) oder binnen drei Jahren ab
-    Rechtskraft (lit b, `rechtskraft` ist der Tag, an dem der Bescheid rechtskräftig wurde). -/
+    Rechtskraft (lit b, `rechtskraft` ist der Tag, an dem der Bescheid rechtskräftig wurde).
+    @key 10003940/p304/t1/satz1
+    @key 10003940/p304/lita
+    @key 10003940/p304/litb -/
 def paragraph304Zulaessig (k : Kalender) (a : Anspruch) (antragVorVerjaehrung : Bool) (rechtskraft : Datum)
     (zeitpunkt : Tag) : Bool :=
   decide (festsetzungsrecht a zeitpunkt = .moeglich) || antragVorVerjaehrung ||
@@ -147,7 +152,12 @@ def paragraph304Zulaessig (k : Kalender) (a : Anspruch) (antragVorVerjaehrung : 
 
 /-- § 303 Abs 1 und § 304 BAO: Prüfung der Wiederaufnahme. `grund = none` heißt: kein Grund des Abs 1.
     `anderslautend`: Die Kenntnis der Umstände hätte allein oder mit dem sonstigen Ergebnis des
-    Verfahrens einen im Spruch anders lautenden Bescheid herbeigeführt. -/
+    Verfahrens einen im Spruch anders lautenden Bescheid herbeigeführt.
+    @key 10003940/p303/abs1/satz1
+    @key 10003940/p303/abs1/lita
+    @key 10003940/p303/abs1/litb
+    @key 10003940/p303/abs1/litc
+    @key 10003940/p303/abs1/s1 -/
 def pruefe (k : Kalender) (a : Anspruch) (grund : Option Grund) (anderslautend antragVorVerjaehrung : Bool)
     (rechtskraft : Datum) (zeitpunkt : Tag) : Ausgang :=
   match grund with
@@ -156,6 +166,27 @@ def pruefe (k : Kalender) (a : Anspruch) (grund : Option Grund) (anderslautend a
     if !anderslautend then .keinAndererSpruch
     else if paragraph304Zulaessig k a antragVorVerjaehrung rechtskraft zeitpunkt then .ermessen
     else .verjaehrtNichtMehrZulaessig
+
+/-- Fehlende Angaben eines Wiederaufnahmsantrags. -/
+inductive Antragsmangel where
+  /-- lit a: das Verfahren, dessen Wiederaufnahme beantragt wird. -/
+  | verfahren
+  /-- lit b: die Umstände, auf die der Antrag gestützt wird. -/
+  | umstaende
+  deriving DecidableEq, Repr
+
+/-- § 303 Abs 2: Was fehlt dem Antrag? Die Folge eines Mangels regelt Abs 2 nicht.
+    @key 10003940/p303/abs2/satz1
+    @key 10003940/p303/abs2/lita
+    @key 10003940/p303/abs2/litb -/
+def fehlendImAntrag (verfahrenBezeichnet umstaendeBezeichnet : Bool) : List Antragsmangel :=
+  (if verfahrenBezeichnet then [] else [.verfahren]) ++ (if umstaendeBezeichnet then [] else [.umstaende])
+
+/-- Alle vier Fälle des § 303 Abs 2. -/
+theorem antragsinhalt_beispiele :
+    fehlendImAntrag true true = [] ∧ fehlendImAntrag false true = [.verfahren] ∧
+    fehlendImAntrag true false = [.umstaende] ∧ fehlendImAntrag false false = [.verfahren, .umstaende] := by
+  decide
 
 /-- Befund: Ohne Kausalität (der Spruch wäre gleich geblieben) gibt es keine Wiederaufnahme. -/
 theorem ohne_kausalitaet_keine_wiederaufnahme (k : Kalender) (a : Anspruch) (g : Grund) (v : Bool)

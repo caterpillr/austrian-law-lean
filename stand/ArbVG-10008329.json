@@ -88,6 +88,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsbegriff33.lean",
         "AustrianLawLean/ArbVG/Betriebsrat.lean"
       ]
     },
@@ -255,6 +256,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsbegriff33.lean",
         "AustrianLawLean/ArbVG/Betriebsrat.lean"
       ]
     },
@@ -939,6 +941,494 @@
       "dateien": [
         "AustrianLawLean/ArbVG/EuropaGeltung171.lean"
       ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40272249",
+      "hash": "sha256:23907be154a9a9cd531ef353ba4b81ec299e5ccf8c7c212d2c252a9bd9960023",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/KollektivvertragBegriff1.lean"
+      ],
+      "historisch": [
+        "NOR12112271"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12096970",
+      "hash": "sha256:9880fa378fb7d40fb23cf12032e3cd14221d3e81304981ac63fa7c8926229c48",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/KollektivvertragBegriff1.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12096971",
+      "hash": "sha256:e5bb883caae4dcfe1c235896b64b6339a6dfa341c577318491213ebc30a3d166",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/KollektivvertragBegriff1.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12096972",
+      "hash": "sha256:974adf67c600cfce603e9998771e3d151fcd5f2b6871964563f5cdc7ffad1dad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Kollektivvertragsfaehigkeit4.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12096973",
+      "hash": "sha256:750a6a41b7f856617340d5066b7f22c090467b8606629905ea2e9e6a0d92fe44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Kollektivvertragsfaehigkeit4.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12096974",
+      "hash": "sha256:14d3c339e9baf2bec90c3da19ece8201626dcc157fbe3388e134103637ec1e9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Kollektivvertragsfaehigkeit4.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12096975",
+      "hash": "sha256:ca621b2a67aa566e4bd257c93447ca01def7bc4a16e7a42bc31a626b8228dd5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Kollektivvertragsfaehigkeit4.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "272",
+      "dokumentnummer": "NOR40277168",
+      "hash": "sha256:71ff6673fdb6d650f747547038e5ea2b8eb3921a0290a54429f6ff1ce768f02d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Kollektivvertragsfaehigkeit4.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12113076",
+      "hash": "sha256:384253942517af23c4fbe9fd5b8495135488d5af7cc956ce3a1ce95f9f1d0f74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Kollektivvertragsangehoerigkeit8.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12096977",
+      "hash": "sha256:52fb052efb181b7a56a0269caf15d7aea31b5f4f44cdd0755af6c96ab87dd81b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Kollektivvertragsangehoerigkeit8.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12096978",
+      "hash": "sha256:c30ae10f223296aae740214040de27737cda613ac1c4c8551acd9bdced3f25b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Kollektivvertragsangehoerigkeit8.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12096979",
+      "hash": "sha256:6ce0b2590ba4d3998fe73275a0f3d529190f27beb3364e375dbd1480361ba864",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Kollektivvertragsangehoerigkeit8.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12096980",
+      "hash": "sha256:504c864d85f4b3041d488d4708c82bc603709018ec5221b44ded8aa365456901",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Kollektivvertragsangehoerigkeit8.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12096981",
+      "hash": "sha256:9d6ee23a0b2b958e78bc46bd37a9c6e5dd6b943281059061948234e063bd4067",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Kollektivvertragsangehoerigkeit8.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12096982",
+      "hash": "sha256:5f5d52ff4684b8304b150680df6f1e57ebd78c953aa1b3433d3502824ace4a4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/KollektivvertragKundmachung14.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12096983",
+      "hash": "sha256:9dbae6a48c2ffffcd945055ca276348ab8b1357b7e13d18b934e11c5f0b91b2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/KollektivvertragKundmachung14.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12096984",
+      "hash": "sha256:b25224cdec8b2d1ca4b537081ff1c23060b1eb9b3ff6820fc17cf9ddd39e222c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/KollektivvertragKundmachung14.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12096985",
+      "hash": "sha256:526356c7d0af03b01f83eb5c47bb315528a67a2bb5cafeed74e8556bec293b56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/KollektivvertragKundmachung14.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40272250",
+      "hash": "sha256:df23f7e45aaf28695ef418dbd9c25f92f6bfb2c5d78992b79d49818b136849a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/SatzungMindestlohntarif18.lean"
+      ],
+      "historisch": [
+        "NOR12096986"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12096987",
+      "hash": "sha256:a304778b3565943f99b8ea0951c009cf50d1efff3a3df907cab739e4bee18eae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/SatzungMindestlohntarif18.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12096988",
+      "hash": "sha256:c89da4b1ac9a09fb325ebaa9e8b993000a6ddb1c96a8074119367d696562e425",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/SatzungMindestlohntarif18.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40123087",
+      "hash": "sha256:b76636d0bf83410a6986a6ddbc4561a50f4f4dda59948e1f47b19978775dccb7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/SatzungMindestlohntarif18.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40124819",
+      "hash": "sha256:4ff24bfeaae87f7e8cbb6e980b8014fdf927dd7c45e3a12436719b657468957d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/SatzungMindestlohntarif18.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR12096991",
+      "hash": "sha256:320f4bbb8d11a57a45d04354125a86d9f43f4a52d9e3c99445c8011963c50de1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/SatzungMindestlohntarif18.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR12096992",
+      "hash": "sha256:8b26925134474f1b15886745ac76a17b2815afdfa5a2e4d5cd1b0863c6306fd0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/SatzungMindestlohntarif18.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR12096993",
+      "hash": "sha256:60d42d08ee31dc9f6c2869f4b79f3f0510fea35e3bd28878ded08a37a3551000",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/SatzungMindestlohntarif18.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40229427",
+      "hash": "sha256:a4838f1ba48f26b16bebf004ad36f5ab73d6b069e14faeda41aa0e05fa214b11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/SatzungMindestlohntarif18.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40229112",
+      "hash": "sha256:7172b8c87f0d9f0d16e68a83dd3fc0712e6323a79198cb889aa872b635bfd250",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/SatzungMindestlohntarif18.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40229113",
+      "hash": "sha256:e921458a2a2404314fb1ba8ca4ae82b9c44df6cd904888cc2599797323a629ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/SatzungMindestlohntarif18.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR12097002",
+      "hash": "sha256:5cfc9b52c272ca2f8bc0e73dc46026bc5d2360677f8fcabddd77fbeadced7390",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsbegriff33.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR12097003",
+      "hash": "sha256:d85f8e4a826a4fd8e5697281d08ab7657922e0dcbe411ad6f41c3d0c4bc70ee5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsbegriff33.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR12097005",
+      "hash": "sha256:dc6dcf2acdda8267cc677bd63deccfc5ca30eb2a4e421e3ff252f6784f6c064f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Belegschaft37.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR12097006",
+      "hash": "sha256:34d91808c3ae54b9e9e9ba31f069ffde7b5a417bef7908b65491843911dff565",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Belegschaft37.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR12097007",
+      "hash": "sha256:55d1799a4ba555d3a9971c16413f5e6d53d2b5c6e42869238c196dd7866f6400",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Belegschaft37.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR12097009",
+      "hash": "sha256:6fbc5a4070741b6bc7fa0065b30972273f7fd47c1ac9c9d6d3d57a86f5685b85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Belegschaft37.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR12097010",
+      "hash": "sha256:5a38b21c7fae9340ddd8a596f4b3ebf8ef6af55c9de32363dedec8b67bc1331c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Belegschaft37.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11008479",
+      "hash": "sha256:6e0bf2b74db90fcc63e8f1368508ccab01a272d7e13d885b66f4f1e804b28c3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/KollektivvertragBegriff1.lean"
+      ],
+      "notiz": "Kopf des Gesetzes (Titel, Fundstellen, Vermerke); Hash von Hand über den Text des Einzeldokuments NOR11008479 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
     }
   ],
   "judikatur": [
