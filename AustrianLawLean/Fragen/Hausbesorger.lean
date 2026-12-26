@@ -5,12 +5,14 @@ import AustrianLawLean.HbG.Dienstverhinderung
 import AustrianLawLean.HbG.Entlassung
 import AustrianLawLean.HbG.Raeumung
 import AustrianLawLean.HbG.Pflichten
+import AustrianLawLean.HbG.Dienste
+import AustrianLawLean.HbG.Verguetung
 
 /-!
 # Fragen: Hausbesorger (Hausbesorgergesetz)
 
 Beispielfragen an die Module `HbG.Geltung`, `HbG.Entgelt`, `HbG.Beendigung`, `HbG.Dienstverhinderung`, `HbG.Entlassung`,
-`HbG.Raeumung` und `HbG.Pflichten`. Die Antworten gelten im Modell (siehe Dateikopf
+`HbG.Raeumung`, `HbG.Pflichten`, `HbG.Dienste` und `HbG.Verguetung`. Die Antworten gelten im Modell (siehe Dateikopf
 der Module). **Zeitbezug:** Das Gesetz gilt nur für Dienstverträge, die vor dem 1. Juli 2000 geschlossen wurden (§ 31 Abs 5); wer
 im Dezember 2026 noch darunter fällt, ist also seit mindestens 26 Jahren im Dienst. Die Fragen gehen von solchen Altverträgen aus und rechnen
 mit dem Stand 2026. Keine Rechtsauskunft. Siehe README.
@@ -149,5 +151,52 @@ open HbG.Pflichten in
 theorem frage_hausbesorger_kaution :
     sicherstellungZulaessig false 100000 0 true = .nein ∧ rueckforderbar (sicherstellungZulaessig false 100000 0 true) = .ja := by
   decide
+
+open HbG.Dienste in
+/-- **Frage:** Muss ich als Hausbesorger ohne besondere Vereinbarung auch die Wege im Hof von Schnee räumen? **Antwort:** Nein:
+    Nach dem OGH (RS0062910) kann die Pflicht für Verkehrsflächen innerhalb der Liegenschaft nur durch besondere Vereinbarung nach
+    § 4 Abs 3 HbG begründet werden; den Gehsteig schulden Sie, soweit ihn § 93 Abs 1 StVO erfasst. Das gilt für Dienstverträge vor
+    dem 1. Juli 2000. -/
+theorem frage_hofwege :
+    gehsteigpflicht .innereVerkehrsflaeche true false = .keine ∧ gehsteigpflicht .umfang93Abs1 true false = .gesetzlich := by
+  decide
+
+open HbG.Dienste in
+/-- **Frage:** Gehört die Wartung der Zentralheizung zu meinem normalen Entgelt? **Antwort:** Nein: Sie ist eine andere
+    Dienstleistung nach § 4 Abs 3 HbG (OGH RS0062947), muss vereinbart werden und ist besonders zu entlohnen. Das gilt für
+    Dienstverträge vor dem 1. Juli 2000. -/
+theorem frage_heizung :
+    einordnung .zentralheizung = .zusatzdienst ∧ leistungspflicht .zentralheizung false = .nein := by decide
+
+open HbG.Dienste in
+/-- **Frage:** Kann ich als Mieterin in einem Haus mit Hausbesorger drei Haustorschlüssel für meinen Haushalt verlangen?
+    **Antwort:** Ja, wenn Sie die berechtigte Benützerin sind und drei Schlüssel erforderlich sind: gegen eine Sicherstellung in
+    Höhe der Anschaffungskosten (§ 5 Abs 3 HbG), bei 15 Euro je Schlüssel also 45 Euro. Ob § 5 auf das Haus anzuwenden ist, hängt
+    davon ab, dass dort ein Hausbesorger-Dienstverhältnis von vor dem 1. Juli 2000 besteht. -/
+theorem frage_haustorschluessel :
+    schluesselanspruch ⟨2026, 12, 26⟩ .haustor true true false 3 1500 = some (.gegenSicherstellung 4500) := by decide
+
+open HbG.Verguetung in
+/-- **Frage:** Ich putze die Stiegen und bekomme zum Entgelt einen Materialkostenersatz. Zählt er beim Urlaubszuschuss mit?
+    **Antwort:** Nein: Er ist nach § 8 HbG kein Bestandteil des Entgelts, und der Urlaubszuschuss richtet sich nach dem Entgelt (§ 7
+    Abs 2). Das gilt für Dienstverträge vor dem 1. Juli 2000. -/
+theorem frage_materialkosten :
+    entgeltSumme [(.entgeltanteil, 30000), (.materialkostenersatz, 1200)] = 30000 ∧
+    auszahlung [(.entgeltanteil, 30000), (.materialkostenersatz, 1200)] = 31200 := by decide
+
+open HbG.Verguetung in
+/-- **Frage:** Ich wohne längst woanders und habe nie schriftlich auf die Dienstwohnung verzichtet. Ist mein Anspruch darauf weg?
+    **Antwort:** Nein: § 13 Abs 5 HbG verlangt einen schriftlichen Verzicht (für ab 1972 begründete Dienstverhältnisse so
+    gerechnet). Ein Ersatzentgelt nach Abs 6 gibt es ohne wirksamen Verzicht nicht. -/
+theorem frage_dienstwohnung_ohne_verzicht :
+    verzicht ⟨1990, 4, 1⟩ .ja false = .nein ∧ ersatzentgelt (verzicht ⟨1990, 4, 1⟩ .ja false) 19600 = .keines := by decide
+
+open HbG.Verguetung in
+/-- **Frage:** Gilt für das Sperrgeld seit Juli 2011 automatisch ein Mindestlohntarif statt der Verordnung des Landes?
+    **Antwort:** Nein: Die Verordnung bleibt, bis eine Änderung des Mindestlohntarifs das Sperrgeld regelt; diese darf frühestens am
+    1. Jänner 2012 in Kraft treten (§ 31 Abs 7 und 8 HbG). Ob es inzwischen eine gibt, hat das Modell nicht geprüft. -/
+theorem frage_sperrgeld_quelle :
+    festsetzung ⟨2026, 12, 26⟩ none = some .verordnungLandeshauptmann ∧
+    festsetzung ⟨2026, 12, 26⟩ (some ⟨2012, 1, 1⟩) = some .mindestlohntarif := by decide
 
 end AustrianLawLean.Fragen.Hausbesorger

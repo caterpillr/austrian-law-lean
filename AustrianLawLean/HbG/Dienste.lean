@@ -1,0 +1,422 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Hausbesorgergesetz: Anzeige, Gehsteig, Beleuchtung, Zusatzdienste, Arbeitsausmaß, Schlüssel (§§ 3 bis 5 HbG)
+
+Fassung: RIS, geltende Fassung am 26. Dezember 2026, CC BY 4.0. Hausbesorgergesetz – HbG, BGBl. Nr. 16/1970 (Gesetzesnummer
+`10008251`): § 3 (`NOR12096139`), § 4 (`NOR12096140`), § 5 (`NOR12096141`), alle in Kraft seit 1. 7. 1970.
+
+Zitate:
+* **§ 3 HbG:** „Der Hausbesorger hat die Pflicht, das Interesse des Hauseigentümers bezüglich der ihm obliegenden Arbeiten mit
+  Umsicht, Sorgfalt und Redlichkeit wahrzunehmen, alle wahrgenommenen oder ihm sonst zur Kenntnis gebrachten Gebrechen an dem
+  Hause oder Beschädigungen der Haus- und Wohnungsbestandteile, aus denen dem Hauseigentümer oder dritten Personen Schaden an
+  Gesundheit oder Vermögen entstehen könnte, dem Hauseigentümer ehestens zur Anzeige zu bringen und auf die Einhaltung der
+  Hausordnung durch die Hausbewohner zu achten.“
+* **§ 4 Abs 1 Z 1 lit e HbG:** „das Reinigen der Gehsteige und deren Betreuung bei Glatteis, soweit dies in Erfüllung der dem
+  Hauseigentümer nach den bestehenden Vorschriften obliegenden Verpflichtungen erforderlich ist;“
+* **§ 4 Abs 1 Z 2 HbG:** „die Sorge für die Beleuchtung des Hauses, soweit dies ohne besondere fachliche Kenntnisse und ohne
+  besondere Gefahr möglich ist, die Wartung der Wasserleitung, das Zusperren und Öffnen des Haustores bei Eintritt und Ablauf der
+  vorgeschriebenen Sperrzeit, sowie auf Verlangen das Öffnen des Haustores während dieser Zeit und die Verrichtung der für das
+  Haus notwendigen Dienstgänge.“
+* **§ 4 Abs 3 HbG:** „Andere Dienstleistungen, die mit dem Hausbetrieb im Zusammenhang stehen, müssen ausdrücklich vereinbart
+  werden und sind besonders zu entlohnen.“
+* **§ 4 Abs 4 HbG:** „Der Hausbesorger ist zur Anwesenheit im Hause nur insoweit verpflichtet, als dies die ordentliche Besorgung
+  der ihm nach Abs. 1 und 3 obliegenden Verpflichtungen erfordert.“
+* **§ 4 Abs 5 HbG:** „Zur Hintanhaltung einer übermäßigen Beanspruchung des Hausbesorgers darf das Arbeitsausmaß aus den sich nach
+  Abs. 1 und 3 ergebenden Verpflichtungen nur so groß sein, daß dieses durch eine vollwertige Arbeitskraft unter Einhaltung jener
+  wöchentlichen Normalarbeitszeit regelmäßig bewältigt werden kann, die für die überwiegende Zahl der Dienstnehmer auf Grund
+  kollektivvertraglicher Regelungen, in Ermangelung solcher kraft gesetzlicher Vorschriften gilt.“
+* **§ 5 Abs 1 HbG:** „Für die Zeit, in der der Hausbesorger zur Anwesenheit im Hause nicht verpflichtet ist (§ 4 Abs. 4) hat er,
+  soweit ihm die Verwahrung der Schlüssel für den Hof, Keller oder andere Hausteile obliegt, Vorsorge zu treffen, daß den zur
+  Benützung des Kellers, des Hofes oder der anderen Hausteile berechtigten Hausbewohnern diese Schlüssel zugänglich sind.“
+* **§ 5 Abs 2 HbG:** „Kommt darüber, in welcher Weise Vorsorge zu treffen ist, zwischen Hausbesorger und Hauseigentümer keine
+  Einigung zustande, so ist vom Hauseigentümer je Wohnung oder andere Räumlichkeit auf Verlangen des Berechtigten für die Dauer
+  der Berechtigung der betreffende Schlüssel gegen eine Sicherstellung in der Höhe der Anschaffungskosten zur Verfügung zu
+  stellen.“
+* **§ 5 Abs 3 und 4 HbG:** „Der Hauseigentümer ist verpflichtet, je Wohnung oder andere Räumlichkeit auf Verlangen des
+  Berechtigten für ihn und die mit ihm im gemeinsamen Haushalt wohnenden Personen für die Dauer der Berechtigung Haustorschlüssel
+  in der erforderlichen Zahl gegen eine Sicherstellung in der Höhe der Anschaffungskosten zur Verfügung zu stellen.“ „Nach
+  Erlöschen der Berechtigung sind die Schlüssel, die gemäß Abs. 2 oder 3 zur Verfügung gestellt worden sind, gegen Rückstellung
+  der Sicherstellung dem Hauseigentümer zu übergeben.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abgefragt am 26. Dezember 2026 im RIS (Justiz): Norm „HbG §3“ (3 Rechtssätze), „HbG §4“ (22), „HbG §5“ (1).
+
+* **OGH RS0062905** (4 Ob 16/74, 9 ObA 191/00d; ECLI:AT:OGH0002:1974:RS0062905): »Der Hausbesorger ist nur in dem sich nach § 93
+  Abs 1 StVO ergebenden Umfang zum Reinigen und Bestreuen von Gehsteigen verpflichtet; nur diese Arbeiten sind mit dem Entgelt
+  nach § 7 HbG abgegolten.«
+* **OGH RS0062910** (4 Ob 16/74 und weitere; ECLI:AT:OGH0002:1974:RS0062910): Eine Pflicht darüber hinaus, »insbesondere also auch
+  eine Verpflichtung zum Säubern und Bestreuen von Verkehrsflächen innerhalb einer Liegenschaft«, »kann nur durch besondere
+  Vereinbarung im Sinne des § 4 Abs 3 HbG begründet werden.«
+* **OGH RS0062995** (4 Ob 559/72; ECLI:AT:OGH0002:1972:RS0062995): »Der Hausbesorger ist nach dem Gesetz zur Erfüllung der die
+  Hauseigentümer nach § 93 Abs 2 StVO treffenden Pflichten nicht verbunden.« Nur durch Rechtsgeschäft nach § 93 Abs 5 StVO bzw
+  § 4 Abs 3 HbG tritt er an die Stelle des Hauseigentümers.
+* **OGH RS0062947** (8 ObA 260/94; ECLI:AT:OGH0002:1994:RS0062947): außerordentliche Reinigungsarbeiten bei übermäßiger
+  Verschmutzung, gleich aus welchem Anlass, und »alle anderen im § 4 Abs 1 HbG nicht angeführten Dienstleistungen wie etwa die
+  Wartung und Reinigung einer Zentralheizungsanlage oder eines Aufzuges, ferner die Gartenbetreuung oder die Vornahme des
+  Zinsinkassos« sind andere Dienstleistungen nach Abs 3.
+* **OGH RS0115558** (9 ObA 173/01h; ECLI:AT:OGH0002:2001:RS0115558): »Die Reinigung von Laubengängen von Eis und Schnee ist daher
+  nicht nach § 4 Abs 3 HbG besonders zu entlohnen.« RS0062904 (ECLI:AT:OGH0002:1994:RS0062904) zählt Laubengänge zu den Gängen
+  des Abs 1 Z 1 lit a.
+* **OGH RS0111510** (5 Ob 24/99m; ECLI:AT:OGH0002:1999:RS0111510): Die Entfernung einer Dachlawine steht mit dem Hausbetrieb im
+  Zusammenhang; »Erfordert die Aufgabe den Einsatz von Fachkräften«, »handelt es sich nicht um eine Hausbesorgertätigkeit«,
+  anders wenn die üblichen Fähigkeiten eines Hausbesorgers genügen.
+* **OGH RS0062975** (6 Ob 534/95; ECLI:AT:OGH0002:1995:RS0062975): »§ 5 Abs 3 HbG gewährt nur dem berechtigten
+  Wohnungsbenützer einen Anspruch auf weitere Haustorschlüssel in der für Mitbewohner erforderlichen Zahl.«
+* **OGH RS0062902** (4 Ob 56/72 und weitere; ECLI:AT:OGH0002:1972:RS0062902): siehe Spannungen.
+* **OGH RS0063002** (9 ObA 1003/91; ECLI:AT:OGH0002:1991:RS0063002): § 4 Abs 5 ist eine Begrenzung der Arbeitszeit durch
+  Verweisung auf die jeweils für die Mehrzahl der Arbeitnehmer geltende wöchentliche Normalarbeitszeit (Aussage zum
+  Abfertigungsanspruch; hier nur als Quelle).
+* **OGH RS0120315** (9 ObA 128/05x; ECLI:AT:OGH0002:2005:RS0120315): keine höchstpersönliche Reinigungspflicht, Dritte dürfen unter
+  Verantwortung des Hausbesorgers reinigen. Nicht modelliert.
+
+## Spannungen
+
+### Wöchentlich nach dem Gesetz, für Kündigung und Entlassung zählt die saubere Reinigung
+**Art:** Einschränkung
+
+**Wortlaut:** § 4 Abs 1 Z 1 lit a HbG „wobei Stiegen und Gänge einmal wöchentlich zu kehren und einmal wöchentlich nach vorherigem
+Kehren zu waschen, Höfe einmal wöchentlich zu kehren und Wasserleitungsmuscheln einmal wöchentlich zu reinigen sind“
+(`NOR12096140`).
+
+**Rechtsprechung:** OGH RS0062902: »Im Verfahren über eine Kündigung oder Entlassung wegen gröblicher Vernachlässigung der
+Reinigungspflicht kommt es nicht darauf an, ob sich der Hausbesorger an die in § 4 Abs 1 Z 1 lit a HbG angeführten zeitlichen
+Mindestabstände gehalten hat; entscheidend ist, ob die Reinigung ordentlich, das heißt zweckentsprechend, vorgenommen, der Schmutz
+tatsächlich entfernt wird.«
+
+**Modell:** `reinigungsmangel` folgt dem Rechtssatz und liest nur, ob der Schmutz entfernt wird; `reinigungsmangelWortlaut` ist die
+Gegenlesart, `abstaende_unerheblich` zeigt den Unterschied an einem Beispiel. Die Takte der lit a bleiben in `HbG.Pflichten.reinigungstakt` (Pflicht), nur nicht als
+Maßstab im Kündigungs- und Entlassungsstreit.
+
+## Geltungsbeginn
+
+Nur Dienstverhältnisse, die vor dem 1. Juli 2000 abgeschlossen wurden (§ 31 Abs 5, `HbG.Geltung`); das Gesetz trat am 1. Juli 1970
+in Kraft (§ 31 Abs 1) und gilt nach § 30 Abs 1 auch für damals bestehende Verträge. §§ 3 bis 5 haben im RIS nur diese Fassung.
+`schluesselanspruch` führt einen Stichtag (`none` vor dem 1. Juli 1970), die übrigen Funktionen nicht: Sie sprechen nur die Fassung
+seit 1970 aus.
+
+## Befunde
+
+* **Der Gehsteig ist nur so weit Hausbesorgersache, wie § 93 Abs 1 StVO reicht** (`gehsteig_grenzen`): Innenwege und die Pflichten
+  nach § 93 Abs 2 StVO (Schneewechten, Eiszapfen auf Dächern) braucht er ohne Vereinbarung nicht zu übernehmen.
+* **Wartung der Heizung, Aufzug, Garten und Zinsinkasso sind Zusatzdienste** (`zusatzdienst_grenzen`): Sie sind nur mit besonderer
+  Vereinbarung zu leisten und gesondert zu entlohnen; die Reinigung eines Laubengangs von Schnee dagegen nicht.
+* **Keine Schlüssel auf Vorrat** (`haustorschluessel_nur_berechtigte`): Haustorschlüssel gibt es nur auf Verlangen des Berechtigten
+  und in der erforderlichen Zahl, gegen Sicherstellung in Höhe der Anschaffungskosten.
+
+## Nicht modelliert
+
+* Ob Umstände eine Anzeige nach § 3 erfordern (Schadensmöglichkeit) oder die Pflicht zu Umsicht, Sorgfalt und Redlichkeit verletzt
+  ist: Wertungen; die Folgen (§ 18 Abs 6 lit c, `HbG.Beendigung`).
+* Der Inhalt des § 93 StVO selbst (`StVO`), die Sperrzeit, die Pflicht zum Öffnen bei Rufanlage (`HbG.Pflichten.toroeffnenPflicht`).
+* Der Inhalt der erforderlichen Anwesenheit (§ 4 Abs 4) und wie das Arbeitsausmaß ermittelt wird (Abs 5): Eingabe.
+* Die Folge eines Arbeitsausmaßes über der Grenze (das Gesetz nennt keine).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 3, 4 Abs 1 Z 1 lit e und Z 2, 3 und 5, 5 HbG | `gehsteig_grenzen`, `zusatzdienst_grenzen`, `abstaende_unerheblich`, `haustorschluessel_nur_berechtigte`, `arbeitsausmass_grenze`
+
+namespace AustrianLawLean.HbG.Dienste
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-! ## Anzeige von Gebrechen (§ 3) -/
+
+/-- § 3: Muss der Hausbesorger dem Hauseigentümer ein Gebrechen oder eine Beschädigung anzeigen? `bekannt`: von ihm wahrgenommen
+    oder ihm sonst zur Kenntnis gebracht (Tatsache). `schadenMoeglich`: daraus könnte dem Eigentümer oder Dritten Schaden an
+    Gesundheit oder Vermögen entstehen (Wertung). Ist es nicht bekannt, sagt die Bestimmung nichts („nein“, weil sie nur
+    Wahrgenommenes und Mitgeteiltes erfasst). -/
+def anzeigepflicht (bekannt : Bool) (schadenMoeglich : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool bekannt) schadenMoeglich
+
+/-- **Satz (Anzeige):** Angezeigt werden muss genau dann, wenn das Gebrechen bekannt ist und ein Schaden möglich ist. Unbekanntes
+    löst keine Anzeigepflicht aus, ganz gleich, wie gefährlich es ist. -/
+theorem anzeige_gdw (b : Bool) (s : Wertung) : anzeigepflicht b s = .ja ↔ b = true ∧ s = .ja := by
+  cases b <;> cases s <;> decide
+
+example : anzeigepflicht true .ja = .ja := (anzeige_gdw true .ja).2 ⟨rfl, rfl⟩
+
+/-- **Beispiele (§ 3):** Ein bekannter Rohrbruch ist anzuzeigen; ein unbekannter nicht; bei unklarer Schadensmöglichkeit offen. -/
+theorem anzeige_beispiele :
+    anzeigepflicht true .ja = .ja ∧ anzeigepflicht false .ja = .nein ∧ anzeigepflicht true .offen = .offen ∧
+    anzeigepflicht true .nein = .nein := by decide
+
+/-! ## Gehsteig (§ 4 Abs 1 Z 1 lit e) -/
+
+/-- Welche Arbeit am Gehsteig oder auf Wegen verlangt wird. -/
+inductive Gehsteigarbeit where
+  /-- Reinigen und Bestreuen im Umfang des § 93 Abs 1 StVO. -/
+  | umfang93Abs1
+  /-- Pflichten des § 93 Abs 2 StVO (Schneewechten und Eisbildungen auf Dächern). -/
+  | pflicht93Abs2
+  /-- Verkehrsflächen innerhalb der Liegenschaft. -/
+  | innereVerkehrsflaeche
+  deriving DecidableEq, Repr
+
+/-- Wozu der Hausbesorger verpflichtet ist. -/
+inductive Pflichtgrund where
+  /-- Kraft Gesetzes, mit dem Entgelt nach § 7 abgegolten. -/
+  | gesetzlich
+  /-- Nur auf Grund besonderer Vereinbarung (§ 4 Abs 3 HbG bzw. § 93 Abs 5 StVO). -/
+  | nurVereinbarung
+  /-- Weder Gesetz noch Vereinbarung: keine Pflicht. -/
+  | keine
+  deriving DecidableEq, Repr
+
+/-- § 4 Abs 1 Z 1 lit e in der Auslegung des OGH (RS0062905, RS0062910, RS0062995): Gehsteig im Umfang des § 93 Abs 1 StVO kraft
+    Gesetzes (`eigentuemerPflichtig`: der Umfang trifft den Eigentümer nach den bestehenden Vorschriften, „soweit dies in Erfüllung
+    … erforderlich ist“); alles darüber hinaus nur mit Vereinbarung. -/
+def gehsteigpflicht (a : Gehsteigarbeit) (eigentuemerPflichtig vereinbart : Bool) : Pflichtgrund :=
+  match a with
+  | .umfang93Abs1 => if eigentuemerPflichtig then .gesetzlich else if vereinbart then .nurVereinbarung else .keine
+  | .pflicht93Abs2 | .innereVerkehrsflaeche => if vereinbart then .nurVereinbarung else .keine
+
+/-- **Satz (Grenze der gesetzlichen Pflicht):** Kraft Gesetzes besteht die Pflicht genau für Arbeiten im Umfang des § 93 Abs 1
+    StVO, die den Eigentümer treffen; eine Vereinbarung schafft sie nicht. -/
+theorem gehsteig_gesetzlich_gdw (a : Gehsteigarbeit) (e v : Bool) :
+    gehsteigpflicht a e v = .gesetzlich ↔ a = .umfang93Abs1 ∧ e = true := by
+  cases a <;> cases e <;> cases v <;> decide
+
+example : gehsteigpflicht .umfang93Abs1 true false = .gesetzlich := (gehsteig_gesetzlich_gdw _ _ _).2 ⟨rfl, rfl⟩
+
+/-- **Satz (Grenzen):** Innenwege und die Pflichten nach Abs 2 sind ohne Vereinbarung nicht geschuldet, mit ihr nur auf Grund der
+    Vereinbarung; der Gehsteig ist gesetzlich geschuldet, wenn die Pflicht den Eigentümer trifft, sonst nicht. -/
+theorem gehsteig_grenzen :
+    gehsteigpflicht .innereVerkehrsflaeche true false = .keine ∧ gehsteigpflicht .pflicht93Abs2 true false = .keine ∧
+    gehsteigpflicht .innereVerkehrsflaeche true true = .nurVereinbarung ∧ gehsteigpflicht .umfang93Abs1 true false = .gesetzlich ∧
+    gehsteigpflicht .umfang93Abs1 false false = .keine ∧ gehsteigpflicht .umfang93Abs1 false true = .nurVereinbarung := by decide
+
+/-! ## Reinigungsmangel (§ 4 Abs 1 Z 1 lit a, RS0062902) -/
+
+/-- RS0062902: Liegt im Kündigungs- oder Entlassungsstreit ein Mangel der Reinigung vor? Es kommt nur darauf an, ob der Schmutz
+    zweckentsprechend entfernt wird (`schmutzEntfernt`, Wertung). Die Takte der lit a sind nach dem Rechtssatz kein Maßstab. Ob der
+    Mangel die Schwelle „gröblich“ erreicht, sagt die Funktion nicht. -/
+def reinigungsmangel (schmutzEntfernt : Wertung) : Wertung := schmutzEntfernt.nicht
+
+/-- Gegenlesart allein nach dem Wortlaut der lit a: Schon das Unterschreiten der Abstände wäre ein Mangel. -/
+def reinigungsmangelWortlaut (abstaendeEingehalten : Bool) (schmutzEntfernt : Wertung) : Wertung :=
+  if abstaendeEingehalten then schmutzEntfernt.nicht else .ja
+
+/-- **Rechtsprechungssatz (RS0062902):** Bei eingehaltenen Abständen gehen beide Lesarten gleich aus; wer seltener, aber sauber
+    reinigt, hat nach dem OGH keinen Mangel, nach dem bloßen Wortlaut schon. -/
+theorem abstaende_unerheblich (w : Wertung) :
+    reinigungsmangelWortlaut true w = reinigungsmangel w ∧
+    reinigungsmangel .ja = .nein ∧ reinigungsmangelWortlaut false .ja = .ja := by
+  cases w <;> decide
+
+/-- **Beispiele:** Sauber heißt kein Mangel; liegender Schmutz ist ein Mangel, auch bei wöchentlichem Kehren. -/
+theorem reinigungsmangel_beispiele :
+    reinigungsmangel .ja = .nein ∧ reinigungsmangel .nein = .ja ∧ reinigungsmangel .offen = .offen ∧
+    reinigungsmangelWortlaut true .nein = .ja := by decide
+
+/-! ## Beleuchtung, Wasserleitung, Haustor, Dienstgänge (§ 4 Abs 1 Z 2) -/
+
+/-- Die Arbeiten der Z 2. -/
+inductive Wartungsarbeit where
+  | beleuchtung
+  | wartungWasserleitung
+  | haustorZurSperrzeit
+  | haustorAufVerlangen
+  | dienstgang
+  deriving DecidableEq, Repr
+
+/-- § 4 Abs 1 Z 2: Schuldet der Hausbesorger die Arbeit? Die Schranke „ohne besondere fachliche Kenntnisse und ohne besondere
+    Gefahr“ steht nur bei der Beleuchtung (Satzbau). Das Haustor auf Verlangen: nur wenn kein Ersatz nach Abs 2 besteht
+    (`oeffnungGesichert`). -/
+def wartungspflicht (a : Wartungsarbeit) (ohneFachkenntnisseUndGefahr : Wertung) (oeffnungGesichert : Bool) : Wertung :=
+  match a with
+  | .beleuchtung => ohneFachkenntnisseUndGefahr
+  | .haustorAufVerlangen => Wertung.ofBool (!oeffnungGesichert)
+  | .wartungWasserleitung | .haustorZurSperrzeit | .dienstgang => .ja
+
+/-- **Satz (Schranke nur bei der Beleuchtung):** Bei Wasserleitung, Sperrzeit und Dienstgang ändert die Frage nach Fachkenntnissen
+    und Gefahr nichts. -/
+theorem wartung_schranke_nur_licht (w w' : Wertung) (o : Bool) :
+    wartungspflicht .wartungWasserleitung w o = wartungspflicht .wartungWasserleitung w' o ∧
+    wartungspflicht .dienstgang w o = wartungspflicht .dienstgang w' o := by exact ⟨rfl, rfl⟩
+
+example : wartungspflicht .dienstgang .nein false = .ja := by
+  rw [(wartung_schranke_nur_licht .nein .ja false).2]; rfl
+
+/-- **Beispiele (§ 4 Abs 1 Z 2):** Eine gefährliche Arbeit an der Beleuchtung ist nicht geschuldet; das Öffnen auf Verlangen
+    entfällt bei Rufanlage. -/
+theorem wartung_beispiele :
+    wartungspflicht .beleuchtung .nein false = .nein ∧ wartungspflicht .beleuchtung .offen false = .offen ∧
+    wartungspflicht .beleuchtung .ja false = .ja ∧ wartungspflicht .haustorAufVerlangen .ja false = .ja ∧
+    wartungspflicht .haustorAufVerlangen .ja true = .nein ∧ wartungspflicht .haustorZurSperrzeit .nein true = .ja := by decide
+
+/-! ## Zusatzdienste (§ 4 Abs 3) -/
+
+/-- Tätigkeiten, die in der Rechtsprechung zu § 4 eingeordnet wurden. -/
+inductive Taetigkeit where
+  /-- Übliche Reinigung nach § 4 Abs 1 Z 1, einschließlich Eis und Schnee auf Laubengängen (RS0115558). -/
+  | ueblicheReinigung
+  /-- Außerordentliche Reinigung wegen übermäßiger Verschmutzung, gleich aus welchem Anlass (RS0062947, RS0062951). -/
+  | uebermaessigeVerschmutzung
+  | zentralheizung
+  | aufzug
+  | gartenbetreuung
+  | zinsinkasso
+  /-- Dachlawine, die den Einsatz von Fachkräften erfordert (RS0111510). -/
+  | dachlawineFachkraefte
+  /-- Dachlawine, für die die üblichen Fähigkeiten eines Hausbesorgers genügen (RS0111510). -/
+  | dachlawineEinfach
+  /-- Eine andere in § 4 Abs 1 nicht angeführte Dienstleistung im Zusammenhang mit dem Hausbetrieb (Abs 3, RS0062947). -/
+  | sonstigeImHausbetrieb
+  deriving DecidableEq, Repr
+
+/-- Einordnung nach § 4 Abs 1 und 3. -/
+inductive Einordnung where
+  /-- Pflicht nach § 4 Abs 1, mit dem Entgelt nach § 7 abgegolten. -/
+  | regelpflicht
+  /-- Andere Dienstleistung nach § 4 Abs 3: nur mit besonderer Vereinbarung, besonders zu entlohnen. -/
+  | zusatzdienst
+  /-- Keine Hausbesorgertätigkeit (RS0111510). -/
+  | keineHausbesorgertaetigkeit
+  /-- Nicht entschieden: Ob sie zum Hausbetrieb gehört, ist offen. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 4 Abs 1 und 3 mit der Rechtsprechung (RS0062947, RS0062951, RS0115558, RS0111510). Für die Dachlawine mit den Fähigkeiten
+    eines Hausbesorgers sagt der Rechtssatz nur, dass sie eine Hausbesorgertätigkeit ist; ob sie zu Abs 1 oder 3 gehört, bleibt
+    `offen`. -/
+def einordnung : Taetigkeit → Einordnung
+  | .ueblicheReinigung => .regelpflicht
+  | .uebermaessigeVerschmutzung | .zentralheizung | .aufzug | .gartenbetreuung | .zinsinkasso
+  | .sonstigeImHausbetrieb => .zusatzdienst
+  | .dachlawineFachkraefte => .keineHausbesorgertaetigkeit
+  | .dachlawineEinfach => .offen
+
+/-- **Satz (Grenzen):** Heizung, Aufzug, Garten, Inkasso und außergewöhnliche Verschmutzung sind Zusatzdienste, der Laubengang im
+    Winter nicht; die Dachlawine mit Fachkräften ist gar keine Hausbesorgerarbeit. -/
+theorem zusatzdienst_grenzen :
+    einordnung .zentralheizung = .zusatzdienst ∧ einordnung .aufzug = .zusatzdienst ∧ einordnung .gartenbetreuung = .zusatzdienst ∧
+    einordnung .zinsinkasso = .zusatzdienst ∧ einordnung .uebermaessigeVerschmutzung = .zusatzdienst ∧
+    einordnung .ueblicheReinigung = .regelpflicht ∧ einordnung .dachlawineFachkraefte = .keineHausbesorgertaetigkeit ∧
+    einordnung .dachlawineEinfach = .offen ∧ einordnung .sonstigeImHausbetrieb = .zusatzdienst := by decide
+
+/-- § 4 Abs 3 Satz 1 in Verbindung mit RS0062947: Muss der Hausbesorger die Tätigkeit leisten? Regelpflichten immer;
+    Zusatzdienste nur, wenn sie vereinbart sind (zur Form siehe `HbG.Pflichten.zusatzdienstLohnOgh`). -/
+def leistungspflicht (t : Taetigkeit) (vereinbart : Bool) : Wertung :=
+  match einordnung t with
+  | .regelpflicht => .ja
+  | .zusatzdienst => Wertung.ofBool vereinbart
+  | .keineHausbesorgertaetigkeit => .nein
+  | .offen => .offen
+
+/-- **Satz (keine Pflicht ohne Vereinbarung):** Ein Zusatzdienst ist ohne Vereinbarung nicht geschuldet. -/
+theorem zusatzdienst_ohne_vereinbarung (t : Taetigkeit) (h : einordnung t = .zusatzdienst) :
+    leistungspflicht t false = .nein := by
+  unfold leistungspflicht; rw [h]; rfl
+
+example : leistungspflicht .zentralheizung false = .nein := zusatzdienst_ohne_vereinbarung _ rfl
+
+/-- **Beispiele:** Mit Vereinbarung ist die Heizung geschuldet; die übliche Reinigung auch ohne; die Fachkräftearbeit auch mit
+    Vereinbarung nicht als Hausbesorgerpflicht. -/
+theorem leistungspflicht_beispiele :
+    leistungspflicht .zentralheizung true = .ja ∧ leistungspflicht .ueblicheReinigung false = .ja ∧
+    leistungspflicht .dachlawineFachkraefte true = .nein ∧ leistungspflicht .dachlawineEinfach false = .offen := by decide
+
+/-! ## Arbeitsausmaß (§ 4 Abs 5) -/
+
+/-- § 4 Abs 5: Hält das Arbeitsausmaß aus Abs 1 und 3 die Grenze ein? Verglichen werden die wöchentlichen Minuten, die eine
+    vollwertige Arbeitskraft regelmäßig braucht (`bedarfMin`, Eingabe), mit der Normalarbeitszeit, die für die überwiegende Zahl
+    der Dienstnehmer gilt (`normalMin`, Eingabe: Kollektivvertrag, sonst Gesetz). Die Folge einer Überschreitung nennt das Gesetz
+    nicht. -/
+def arbeitsausmassImRahmen (bedarfMin normalMin : Nat) : Bool := bedarfMin ≤ normalMin
+
+/-- **Satz (Grenze):** Genau die Normalarbeitszeit ist noch zulässig, eine Minute mehr nicht (Beispiel 40 Stunden). -/
+theorem arbeitsausmass_grenze :
+    arbeitsausmassImRahmen 2400 2400 = true ∧ arbeitsausmassImRahmen 2401 2400 = false := by decide
+
+/-- **Satz (Monotonie):** Weniger Bedarf hält die Grenze immer auch ein. -/
+theorem arbeitsausmass_mono (a b n : Nat) (h : a ≤ b) (hb : arbeitsausmassImRahmen b n = true) :
+    arbeitsausmassImRahmen a n = true := by
+  unfold arbeitsausmassImRahmen at *
+  simp only [decide_eq_true_eq] at *
+  omega
+
+example : arbeitsausmassImRahmen 1200 2400 = true := arbeitsausmass_mono 1200 2400 2400 (by omega) (by decide)
+
+/-! ## Schlüssel (§ 5) -/
+
+/-- Welcher Schlüssel verlangt wird. -/
+inductive Schluessel where
+  /-- § 5 Abs 1 und 2: Hof, Keller oder andere Hausteile. -/
+  | hausteil
+  /-- § 5 Abs 3: Haustor. -/
+  | haustor
+  deriving DecidableEq, Repr
+
+/-- Was der Hauseigentümer schuldet. -/
+inductive Schluesselrecht where
+  /-- Schlüssel gegen Sicherstellung in dieser Höhe (Cent). -/
+  | gegenSicherstellung (cent : Nat)
+  /-- § 5 gibt in diesem Fall keinen Anspruch auf den Schlüssel. -/
+  | keiner
+  /-- Kein Anspruch aus § 5 Abs 2: Hausbesorger und Eigentümer haben sich über die Vorsorge geeinigt; die Regelung dieser
+      Einigung bestimmt, wie der Schlüssel zugänglich ist. -/
+  | nachEinigung
+  deriving DecidableEq, Repr
+
+/-- § 5 Abs 2 und 3: Anspruch auf den Schlüssel. `verlangt`: auf Verlangen; `berechtigt`: zur Benützung des Hausteils bzw. der
+    Wohnung berechtigt (RS0062975: nur der berechtigte Benützer); `einigung`: Hausbesorger und Eigentümer haben sich geeinigt, wie
+    vorgesorgt wird (nur Abs 2); `erforderlich`: Zahl der erforderlichen Schlüssel (Abs 3) für den Berechtigten und seine
+    Hausgenossen; `kostenCent`: Anschaffungskosten je Schlüssel. Vor dem 1. Juli 1970 `none` (§ 31 Abs 1). Für Abs 2 schuldet der
+    Eigentümer nach dem Wortlaut „der betreffende Schlüssel“, also einen je Wohnung oder Räumlichkeit. -/
+def schluesselanspruch (stichtag : Datum) (s : Schluessel) (verlangt berechtigt einigung : Bool) (erforderlich kostenCent : Nat) :
+    Option Schluesselrecht :=
+  if Datum.lt stichtag ⟨1970, 7, 1⟩ then none
+  else some <|
+    if !verlangt || !berechtigt then .keiner
+    else match s with
+      | .hausteil => if einigung then .nachEinigung else .gegenSicherstellung kostenCent
+      | .haustor => .gegenSicherstellung (erforderlich * kostenCent)
+
+/-- **Satz (nur Berechtigte):** Wer nicht berechtigt ist, hat nach § 5 Abs 2 und 3 keinen Anspruch, gleich um welchen Schlüssel es
+    geht. -/
+theorem haustorschluessel_nur_berechtigte (d : Datum) (s : Schluessel) (v e : Bool) (n k : Nat)
+    (h : Datum.lt d ⟨1970, 7, 1⟩ = false) :
+    schluesselanspruch d s v false e n k = some .keiner := by
+  unfold schluesselanspruch
+  simp [h]
+
+example : schluesselanspruch ⟨2026, 12, 26⟩ .haustor true false false 3 1500 = some .keiner :=
+  haustorschluessel_nur_berechtigte _ _ _ _ _ _ (by decide)
+
+set_option maxRecDepth 20000 in
+/-- **Beispiele (§ 5):** Drei Haustorschlüssel zu 15 Euro: 45 Euro Sicherstellung; der Kellerschlüssel nur, wenn keine Einigung
+    zustande kam; am 30. Juni 1970 noch nichts. -/
+theorem schluessel_beispiele :
+    schluesselanspruch ⟨2026, 12, 26⟩ .haustor true true false 3 1500 = some (.gegenSicherstellung 4500) ∧
+    schluesselanspruch ⟨2026, 12, 26⟩ .hausteil true true false 3 1500 = some (.gegenSicherstellung 1500) ∧
+    schluesselanspruch ⟨2026, 12, 26⟩ .hausteil true true true 3 1500 = some .nachEinigung ∧
+    schluesselanspruch ⟨2026, 12, 26⟩ .haustor false true false 3 1500 = some .keiner ∧
+    schluesselanspruch ⟨1970, 6, 30⟩ .haustor true true false 3 1500 = none ∧
+    schluesselanspruch ⟨1970, 7, 1⟩ .haustor true true true 1 1500 = some (.gegenSicherstellung 1500) := by decide
+
+/-- § 5 Abs 4: Sind zur Verfügung gestellte Schlüssel nach Erlöschen der Berechtigung zurückzugeben? Dann gegen Rückstellung der
+    Sicherstellung. -/
+def schluesselRueckgabe (nachAbs2oder3 berechtigungErloschen : Bool) : Option Bool :=
+  if nachAbs2oder3 && berechtigungErloschen then some true else none
+
+/-- **Beispiele (§ 5 Abs 4):** Nach dem Erlöschen ist zurückzugeben; solange die Berechtigung besteht, regelt Abs 4 nichts. -/
+theorem rueckgabe_beispiele :
+    schluesselRueckgabe true true = some true ∧ schluesselRueckgabe true false = none ∧
+    schluesselRueckgabe false true = none := by decide
+
+/-- § 5 Abs 1: Hat der Hausbesorger Vorsorge zu treffen? Nur für Zeiten, in denen er nicht anwesend sein muss, und soweit ihm die
+    Verwahrung der Schlüssel obliegt. -/
+def vorsorgepflicht (anwesenheitspflicht verwahrungObliegt : Bool) : Bool := !anwesenheitspflicht && verwahrungObliegt
+
+/-- **Beispiele (§ 5 Abs 1):** Nur außerhalb der Anwesenheitszeit und bei Verwahrung. -/
+theorem vorsorge_beispiele :
+    vorsorgepflicht false true = true ∧ vorsorgepflicht true true = false ∧ vorsorgepflicht false false = false := by decide
+
+end AustrianLawLean.HbG.Dienste
