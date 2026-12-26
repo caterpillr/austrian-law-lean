@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.HbG.Pflichten
 
 /-!
 # Hausbesorgergesetz: Anzeige, Gehsteig, Beleuchtung, Zusatzdienste, Arbeitsausmaß, Schlüssel (§§ 3 bis 5 HbG)
@@ -63,8 +64,10 @@ Abgefragt am 26. Dezember 2026 im RIS (Justiz): Norm „HbG §3“ (3 Rechtssät
   nicht nach § 4 Abs 3 HbG besonders zu entlohnen.« RS0062904 (ECLI:AT:OGH0002:1994:RS0062904) zählt Laubengänge zu den Gängen
   des Abs 1 Z 1 lit a.
 * **OGH RS0111510** (5 Ob 24/99m; ECLI:AT:OGH0002:1999:RS0111510): Die Entfernung einer Dachlawine steht mit dem Hausbetrieb im
-  Zusammenhang; »Erfordert die Aufgabe den Einsatz von Fachkräften«, »handelt es sich nicht um eine Hausbesorgertätigkeit«,
-  anders wenn die üblichen Fähigkeiten eines Hausbesorgers genügen.
+  Zusammenhang; »Erfordert die Aufgabe den Einsatz von Fachkräften (etwa von Dachdeckern oder von Transportunternehmen), handelt
+  es sich nicht um eine Hausbesorgertätigkeit, deren Entlohnung eine Betriebskostenpost iSd § 21 Abs 1 Z 8 MRG iVm § 23 Abs 1 MRG
+  darstellt«, anders wenn die üblichen Fähigkeiten eines Hausbesorgers genügen. Der Rechtssatz entscheidet die Frage der
+  Betriebskosten, nicht die Pflicht aus einer Vereinbarung.
 * **OGH RS0062975** (6 Ob 534/95; ECLI:AT:OGH0002:1995:RS0062975): »§ 5 Abs 3 HbG gewährt nur dem berechtigten
   Wohnungsbenützer einen Anspruch auf weitere Haustorschlüssel in der für Mitbewohner erforderlichen Zahl.«
 * **OGH RS0062902** (4 Ob 56/72 und weitere; ECLI:AT:OGH0002:1972:RS0062902): siehe Spannungen.
@@ -88,7 +91,7 @@ Reinigungspflicht kommt es nicht darauf an, ob sich der Hausbesorger an die in �
 Mindestabstände gehalten hat; entscheidend ist, ob die Reinigung ordentlich, das heißt zweckentsprechend, vorgenommen, der Schmutz
 tatsächlich entfernt wird.«
 
-**Modell:** `reinigungsmangel` folgt dem Rechtssatz und liest nur, ob der Schmutz entfernt wird; `reinigungsmangelWortlaut` ist die
+**Modell:** `reinigungsmangel` folgt dem Rechtssatz und fragt (bei Schmutz aus der üblichen Benützung) nur, ob er entfernt wird; `reinigungsmangelWortlaut` ist die
 Gegenlesart, `abstaende_unerheblich` zeigt den Unterschied an einem Beispiel. Die Takte der lit a bleiben in `HbG.Pflichten.reinigungstakt` (Pflicht), nur nicht als
 Maßstab im Kündigungs- und Entlassungsstreit.
 
@@ -101,12 +104,12 @@ seit 1970 aus.
 
 ## Befunde
 
-* **Der Gehsteig ist nur so weit Hausbesorgersache, wie § 93 Abs 1 StVO reicht** (`gehsteig_grenzen`): Innenwege und die Pflichten
-  nach § 93 Abs 2 StVO (Schneewechten, Eiszapfen auf Dächern) braucht er ohne Vereinbarung nicht zu übernehmen.
+* **Der Gehsteig ist nur so weit Hausbesorgersache, wie § 93 Abs 1 StVO reicht** (`gehsteig_grenzen`): Den Winterdienst auf
+  Innenwegen, die nicht unter lit a fallen, und die Pflichten nach § 93 Abs 2 StVO (Schneewechten, Eisbildungen auf Dächern) braucht
+  er ohne Vereinbarung nicht zu übernehmen.
 * **Wartung der Heizung, Aufzug, Garten und Zinsinkasso sind Zusatzdienste** (`zusatzdienst_grenzen`): Sie sind nur mit besonderer
   Vereinbarung zu leisten und gesondert zu entlohnen; die Reinigung eines Laubengangs von Schnee dagegen nicht.
-* **Keine Schlüssel auf Vorrat** (`haustorschluessel_nur_berechtigte`): Haustorschlüssel gibt es nur auf Verlangen des Berechtigten
-  und in der erforderlichen Zahl, gegen Sicherstellung in Höhe der Anschaffungskosten.
+* **Schlüssel nur für Berechtigte** (`haustorschluessel_nur_berechtigte`): Wer nicht berechtigt ist, hat aus § 5 keinen Anspruch.
 
 ## Nicht modelliert
 
@@ -155,8 +158,9 @@ inductive Gehsteigarbeit where
   | umfang93Abs1
   /-- Pflichten des § 93 Abs 2 StVO (Schneewechten und Eisbildungen auf Dächern). -/
   | pflicht93Abs2
-  /-- Verkehrsflächen innerhalb der Liegenschaft. -/
-  | innereVerkehrsflaeche
+  /-- Säubern und Bestreuen von Verkehrsflächen innerhalb der Liegenschaft, die nicht unter lit a fallen (die Gänge, auch
+      Laubengänge samt Eis und Schnee, und das Kehren der Höfe bleiben Pflicht nach lit a). -/
+  | winterdienstInnenwege
   deriving DecidableEq, Repr
 
 /-- Wozu der Hausbesorger verpflichtet ist. -/
@@ -175,7 +179,7 @@ inductive Pflichtgrund where
 def gehsteigpflicht (a : Gehsteigarbeit) (eigentuemerPflichtig vereinbart : Bool) : Pflichtgrund :=
   match a with
   | .umfang93Abs1 => if eigentuemerPflichtig then .gesetzlich else if vereinbart then .nurVereinbarung else .keine
-  | .pflicht93Abs2 | .innereVerkehrsflaeche => if vereinbart then .nurVereinbarung else .keine
+  | .pflicht93Abs2 | .winterdienstInnenwege => if vereinbart then .nurVereinbarung else .keine
 
 /-- **Satz (Grenze der gesetzlichen Pflicht):** Kraft Gesetzes besteht die Pflicht genau für Arbeiten im Umfang des § 93 Abs 1
     StVO, die den Eigentümer treffen; eine Vereinbarung schafft sie nicht. -/
@@ -185,35 +189,38 @@ theorem gehsteig_gesetzlich_gdw (a : Gehsteigarbeit) (e v : Bool) :
 
 example : gehsteigpflicht .umfang93Abs1 true false = .gesetzlich := (gehsteig_gesetzlich_gdw _ _ _).2 ⟨rfl, rfl⟩
 
-/-- **Satz (Grenzen):** Innenwege und die Pflichten nach Abs 2 sind ohne Vereinbarung nicht geschuldet, mit ihr nur auf Grund der
+/-- **Satz (Grenzen):** der Winterdienst auf Innenwegen und die Pflichten nach Abs 2 sind ohne Vereinbarung nicht geschuldet, mit ihr nur auf Grund der
     Vereinbarung; der Gehsteig ist gesetzlich geschuldet, wenn die Pflicht den Eigentümer trifft, sonst nicht. -/
 theorem gehsteig_grenzen :
-    gehsteigpflicht .innereVerkehrsflaeche true false = .keine ∧ gehsteigpflicht .pflicht93Abs2 true false = .keine ∧
-    gehsteigpflicht .innereVerkehrsflaeche true true = .nurVereinbarung ∧ gehsteigpflicht .umfang93Abs1 true false = .gesetzlich ∧
+    gehsteigpflicht .winterdienstInnenwege true false = .keine ∧ gehsteigpflicht .pflicht93Abs2 true false = .keine ∧
+    gehsteigpflicht .winterdienstInnenwege true true = .nurVereinbarung ∧ gehsteigpflicht .umfang93Abs1 true false = .gesetzlich ∧
     gehsteigpflicht .umfang93Abs1 false false = .keine ∧ gehsteigpflicht .umfang93Abs1 false true = .nurVereinbarung := by decide
 
 /-! ## Reinigungsmangel (§ 4 Abs 1 Z 1 lit a, RS0062902) -/
 
-/-- RS0062902: Liegt im Kündigungs- oder Entlassungsstreit ein Mangel der Reinigung vor? Es kommt nur darauf an, ob der Schmutz
-    zweckentsprechend entfernt wird (`schmutzEntfernt`, Wertung). Die Takte der lit a sind nach dem Rechtssatz kein Maßstab. Ob der
-    Mangel die Schwelle „gröblich“ erreicht, sagt die Funktion nicht. -/
-def reinigungsmangel (schmutzEntfernt : Wertung) : Wertung := schmutzEntfernt.nicht
+/-- RS0062902 mit § 4 Abs 1 Z 1: Liegt im Kündigungs- oder Entlassungsstreit ein Mangel der Reinigung vor?
+    `ausUeblicherBenuetzung`: Der Schmutz stammt aus der regelmäßigen und üblichen Benützung (sonst erfasst ihn die Z 1 nicht);
+    `schmutzEntfernt`: er wird zweckentsprechend entfernt. Die Takte der lit a sind nach dem Rechtssatz kein Maßstab. Ob der Mangel
+    die Schwelle „gröblich“ erreicht, sagt die Funktion nicht. -/
+def reinigungsmangel (ausUeblicherBenuetzung schmutzEntfernt : Wertung) : Wertung :=
+  Wertung.und ausUeblicherBenuetzung schmutzEntfernt.nicht
 
 /-- Gegenlesart allein nach dem Wortlaut der lit a: Schon das Unterschreiten der Abstände wäre ein Mangel. -/
-def reinigungsmangelWortlaut (abstaendeEingehalten : Bool) (schmutzEntfernt : Wertung) : Wertung :=
-  if abstaendeEingehalten then schmutzEntfernt.nicht else .ja
+def reinigungsmangelWortlaut (abstaendeEingehalten : Bool) (ausUeblicherBenuetzung schmutzEntfernt : Wertung) : Wertung :=
+  if abstaendeEingehalten then reinigungsmangel ausUeblicherBenuetzung schmutzEntfernt else .ja
 
 /-- **Rechtsprechungssatz (RS0062902):** Bei eingehaltenen Abständen gehen beide Lesarten gleich aus; wer seltener, aber sauber
     reinigt, hat nach dem OGH keinen Mangel, nach dem bloßen Wortlaut schon. -/
-theorem abstaende_unerheblich (w : Wertung) :
-    reinigungsmangelWortlaut true w = reinigungsmangel w ∧
-    reinigungsmangel .ja = .nein ∧ reinigungsmangelWortlaut false .ja = .ja := by
-  cases w <;> decide
+theorem abstaende_unerheblich (u w : Wertung) :
+    reinigungsmangelWortlaut true u w = reinigungsmangel u w ∧
+    reinigungsmangel .ja .ja = .nein ∧ reinigungsmangelWortlaut false .ja .ja = .ja := by
+  cases u <;> cases w <;> decide
 
-/-- **Beispiele:** Sauber heißt kein Mangel; liegender Schmutz ist ein Mangel, auch bei wöchentlichem Kehren. -/
+/-- **Beispiele:** Sauber heißt kein Mangel; liegender Schmutz aus der üblichen Benützung ist ein Mangel, auch bei wöchentlichem
+    Kehren; Bauschutt nach einer Generalreparatur ist keiner nach Z 1. -/
 theorem reinigungsmangel_beispiele :
-    reinigungsmangel .ja = .nein ∧ reinigungsmangel .nein = .ja ∧ reinigungsmangel .offen = .offen ∧
-    reinigungsmangelWortlaut true .nein = .ja := by decide
+    reinigungsmangel .ja .ja = .nein ∧ reinigungsmangel .ja .nein = .ja ∧ reinigungsmangel .ja .offen = .offen ∧
+    reinigungsmangel .nein .nein = .nein ∧ reinigungsmangelWortlaut true .ja .nein = .ja := by decide
 
 /-! ## Beleuchtung, Wasserleitung, Haustor, Dienstgänge (§ 4 Abs 1 Z 2) -/
 
@@ -227,29 +234,33 @@ inductive Wartungsarbeit where
   deriving DecidableEq, Repr
 
 /-- § 4 Abs 1 Z 2: Schuldet der Hausbesorger die Arbeit? Die Schranke „ohne besondere fachliche Kenntnisse und ohne besondere
-    Gefahr“ steht nur bei der Beleuchtung (Satzbau). Das Haustor auf Verlangen: nur wenn kein Ersatz nach Abs 2 besteht
-    (`oeffnungGesichert`). -/
-def wartungspflicht (a : Wartungsarbeit) (ohneFachkenntnisseUndGefahr : Wertung) (oeffnungGesichert : Bool) : Wertung :=
+    Gefahr“ steht nur bei der Beleuchtung (Satzbau). Das Haustor auf Verlangen: nur wenn verlangt (`verlangt`) und kein Ersatz nach
+    Abs 2 besteht (`oeffnungGesichert`). Ob „auf Verlangen“ auch die Dienstgänge erfasst, lässt der Satzbau offen: ohne Verlangen
+    `offen`. -/
+def wartungspflicht (a : Wartungsarbeit) (ohneFachkenntnisseUndGefahr : Wertung) (oeffnungGesichert verlangt : Bool) : Wertung :=
   match a with
   | .beleuchtung => ohneFachkenntnisseUndGefahr
-  | .haustorAufVerlangen => Wertung.ofBool (!oeffnungGesichert)
-  | .wartungWasserleitung | .haustorZurSperrzeit | .dienstgang => .ja
+  | .haustorAufVerlangen => Wertung.ofBool (verlangt && !oeffnungGesichert)
+  | .dienstgang => if verlangt then .ja else .offen
+  | .wartungWasserleitung | .haustorZurSperrzeit => .ja
 
 /-- **Satz (Schranke nur bei der Beleuchtung):** Bei Wasserleitung, Sperrzeit und Dienstgang ändert die Frage nach Fachkenntnissen
     und Gefahr nichts. -/
-theorem wartung_schranke_nur_licht (w w' : Wertung) (o : Bool) :
-    wartungspflicht .wartungWasserleitung w o = wartungspflicht .wartungWasserleitung w' o ∧
-    wartungspflicht .dienstgang w o = wartungspflicht .dienstgang w' o := by exact ⟨rfl, rfl⟩
+theorem wartung_schranke_nur_licht (w w' : Wertung) (o v : Bool) :
+    wartungspflicht .wartungWasserleitung w o v = wartungspflicht .wartungWasserleitung w' o v ∧
+    wartungspflicht .haustorZurSperrzeit w o v = wartungspflicht .haustorZurSperrzeit w' o v ∧
+    wartungspflicht .dienstgang w o v = wartungspflicht .dienstgang w' o v := by exact ⟨rfl, rfl, rfl⟩
 
-example : wartungspflicht .dienstgang .nein false = .ja := by
-  rw [(wartung_schranke_nur_licht .nein .ja false).2]; rfl
+example : wartungspflicht .dienstgang .nein false true = .ja := by
+  rw [(wartung_schranke_nur_licht .nein .ja false true).2.2]; rfl
 
 /-- **Beispiele (§ 4 Abs 1 Z 2):** Eine gefährliche Arbeit an der Beleuchtung ist nicht geschuldet; das Öffnen auf Verlangen
-    entfällt bei Rufanlage. -/
+    entfällt bei Rufanlage und ohne Verlangen. -/
 theorem wartung_beispiele :
-    wartungspflicht .beleuchtung .nein false = .nein ∧ wartungspflicht .beleuchtung .offen false = .offen ∧
-    wartungspflicht .beleuchtung .ja false = .ja ∧ wartungspflicht .haustorAufVerlangen .ja false = .ja ∧
-    wartungspflicht .haustorAufVerlangen .ja true = .nein ∧ wartungspflicht .haustorZurSperrzeit .nein true = .ja := by decide
+    wartungspflicht .beleuchtung .nein false false = .nein ∧ wartungspflicht .beleuchtung .offen false false = .offen ∧
+    wartungspflicht .beleuchtung .ja false false = .ja ∧ wartungspflicht .haustorAufVerlangen .ja false true = .ja ∧
+    wartungspflicht .haustorAufVerlangen .ja true true = .nein ∧ wartungspflicht .haustorAufVerlangen .ja false false = .nein ∧
+    wartungspflicht .dienstgang .ja false false = .offen ∧ wartungspflicht .haustorZurSperrzeit .nein true false = .ja := by decide
 
 /-! ## Zusatzdienste (§ 4 Abs 3) -/
 
@@ -263,9 +274,9 @@ inductive Taetigkeit where
   | aufzug
   | gartenbetreuung
   | zinsinkasso
-  /-- Dachlawine, die den Einsatz von Fachkräften erfordert (RS0111510). -/
+  /-- Dachlawine, die den Einsatz von Fachkräften erfordert (RS0111510; § 93 Abs 2 StVO, RS0062995). -/
   | dachlawineFachkraefte
-  /-- Dachlawine, für die die üblichen Fähigkeiten eines Hausbesorgers genügen (RS0111510). -/
+  /-- Dachlawine, für die die üblichen Fähigkeiten eines Hausbesorgers genügen (RS0111510; § 93 Abs 2 StVO, RS0062995). -/
   | dachlawineEinfach
   /-- Eine andere in § 4 Abs 1 nicht angeführte Dienstleistung im Zusammenhang mit dem Hausbetrieb (Abs 3, RS0062947). -/
   | sonstigeImHausbetrieb
@@ -277,51 +288,50 @@ inductive Einordnung where
   | regelpflicht
   /-- Andere Dienstleistung nach § 4 Abs 3: nur mit besonderer Vereinbarung, besonders zu entlohnen. -/
   | zusatzdienst
-  /-- Keine Hausbesorgertätigkeit (RS0111510). -/
-  | keineHausbesorgertaetigkeit
-  /-- Nicht entschieden: Ob sie zum Hausbetrieb gehört, ist offen. -/
-  | offen
+  /-- Keine Pflicht nach § 4 Abs 1 (RS0062995); ob eine Vereinbarung sie als Hausbesorgerdienst begründen kann, ist offen
+      (RS0111510 verneint die Betriebskostenfähigkeit). -/
+  | fachkraefte
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 1 und 3 mit der Rechtsprechung (RS0062947, RS0062951, RS0115558, RS0111510). Für die Dachlawine mit den Fähigkeiten
-    eines Hausbesorgers sagt der Rechtssatz nur, dass sie eine Hausbesorgertätigkeit ist; ob sie zu Abs 1 oder 3 gehört, bleibt
-    `offen`. -/
+/-- § 4 Abs 1 und 3 mit der Rechtsprechung (RS0062947, RS0062951, RS0115558, RS0062995, RS0111510). -/
 def einordnung : Taetigkeit → Einordnung
   | .ueblicheReinigung => .regelpflicht
-  | .uebermaessigeVerschmutzung | .zentralheizung | .aufzug | .gartenbetreuung | .zinsinkasso
+  | .uebermaessigeVerschmutzung | .zentralheizung | .aufzug | .gartenbetreuung | .zinsinkasso | .dachlawineEinfach
   | .sonstigeImHausbetrieb => .zusatzdienst
-  | .dachlawineFachkraefte => .keineHausbesorgertaetigkeit
-  | .dachlawineEinfach => .offen
+  | .dachlawineFachkraefte => .fachkraefte
 
-/-- **Satz (Grenzen):** Heizung, Aufzug, Garten, Inkasso und außergewöhnliche Verschmutzung sind Zusatzdienste, der Laubengang im
-    Winter nicht; die Dachlawine mit Fachkräften ist gar keine Hausbesorgerarbeit. -/
+/-- **Satz (Grenzen):** Heizung, Aufzug, Garten, Inkasso, außergewöhnliche Verschmutzung und die einfache Dachlawine sind
+    Zusatzdienste; die übliche Reinigung ist Regelpflicht; die Dachlawine mit Fachkräften ist eigens eingeordnet. -/
 theorem zusatzdienst_grenzen :
     einordnung .zentralheizung = .zusatzdienst ∧ einordnung .aufzug = .zusatzdienst ∧ einordnung .gartenbetreuung = .zusatzdienst ∧
     einordnung .zinsinkasso = .zusatzdienst ∧ einordnung .uebermaessigeVerschmutzung = .zusatzdienst ∧
-    einordnung .ueblicheReinigung = .regelpflicht ∧ einordnung .dachlawineFachkraefte = .keineHausbesorgertaetigkeit ∧
-    einordnung .dachlawineEinfach = .offen ∧ einordnung .sonstigeImHausbetrieb = .zusatzdienst := by decide
+    einordnung .ueblicheReinigung = .regelpflicht ∧ einordnung .dachlawineFachkraefte = .fachkraefte ∧
+    einordnung .dachlawineEinfach = .zusatzdienst ∧ einordnung .sonstigeImHausbetrieb = .zusatzdienst := by decide
 
-/-- § 4 Abs 3 Satz 1 in Verbindung mit RS0062947: Muss der Hausbesorger die Tätigkeit leisten? Regelpflichten immer;
-    Zusatzdienste nur, wenn sie vereinbart sind (zur Form siehe `HbG.Pflichten.zusatzdienstLohnOgh`). -/
-def leistungspflicht (t : Taetigkeit) (vereinbart : Bool) : Wertung :=
-  match einordnung t with
-  | .regelpflicht => .ja
-  | .zusatzdienst => Wertung.ofBool vereinbart
-  | .keineHausbesorgertaetigkeit => .nein
-  | .offen => .offen
+/-- § 4 Abs 3: Muss der Hausbesorger die Tätigkeit leisten? Regelpflichten immer; Zusatzdienste, wenn sie ausdrücklich vereinbart
+    sind. Ob eine bloß schlüssige Vereinbarung eine Leistungspflicht begründet, bleibt `offen` (RS0062970 betrifft nur das Entgelt
+    für erbrachte Dienste). -/
+def leistungspflicht (t : Taetigkeit) (v : Pflichten.Vereinbarung) : Wertung :=
+  match einordnung t, v with
+  | .regelpflicht, _ => .ja
+  | .zusatzdienst, .ausdruecklich => .ja
+  | .zusatzdienst, .schluessig => .offen
+  | .zusatzdienst, .keine | .fachkraefte, .keine => .nein
+  | .fachkraefte, _ => .offen
 
 /-- **Satz (keine Pflicht ohne Vereinbarung):** Ein Zusatzdienst ist ohne Vereinbarung nicht geschuldet. -/
 theorem zusatzdienst_ohne_vereinbarung (t : Taetigkeit) (h : einordnung t = .zusatzdienst) :
-    leistungspflicht t false = .nein := by
-  unfold leistungspflicht; rw [h]; rfl
+    leistungspflicht t .keine = .nein := by
+  unfold leistungspflicht; rw [h]
 
-example : leistungspflicht .zentralheizung false = .nein := zusatzdienst_ohne_vereinbarung _ rfl
+example : leistungspflicht .zentralheizung .keine = .nein := zusatzdienst_ohne_vereinbarung _ rfl
 
-/-- **Beispiele:** Mit Vereinbarung ist die Heizung geschuldet; die übliche Reinigung auch ohne; die Fachkräftearbeit auch mit
-    Vereinbarung nicht als Hausbesorgerpflicht. -/
+/-- **Beispiele:** Mit ausdrücklicher Vereinbarung ist die Heizung geschuldet, bei schlüssiger offen; die übliche Reinigung auch
+    ohne; die Fachkräftearbeit ohne Vereinbarung nicht, mit ihr offen. -/
 theorem leistungspflicht_beispiele :
-    leistungspflicht .zentralheizung true = .ja ∧ leistungspflicht .ueblicheReinigung false = .ja ∧
-    leistungspflicht .dachlawineFachkraefte true = .nein ∧ leistungspflicht .dachlawineEinfach false = .offen := by decide
+    leistungspflicht .zentralheizung .ausdruecklich = .ja ∧ leistungspflicht .zentralheizung .schluessig = .offen ∧
+    leistungspflicht .ueblicheReinigung .keine = .ja ∧ leistungspflicht .dachlawineFachkraefte .keine = .nein ∧
+    leistungspflicht .dachlawineFachkraefte .ausdruecklich = .offen ∧ leistungspflicht .dachlawineEinfach .keine = .nein := by decide
 
 /-! ## Arbeitsausmaß (§ 4 Abs 5) -/
 
@@ -367,39 +377,42 @@ inductive Schluesselrecht where
 
 /-- § 5 Abs 2 und 3: Anspruch auf den Schlüssel. `verlangt`: auf Verlangen; `berechtigt`: zur Benützung des Hausteils bzw. der
     Wohnung berechtigt (RS0062975: nur der berechtigte Benützer); `einigung`: Hausbesorger und Eigentümer haben sich geeinigt, wie
-    vorgesorgt wird (nur Abs 2); `erforderlich`: Zahl der erforderlichen Schlüssel (Abs 3) für den Berechtigten und seine
+    vorgesorgt wird (nur Abs 2); `verwahrungObliegt`: dem Hausbesorger obliegt die Verwahrung der Schlüssel (Abs 1, nur Abs 2);
+    `erforderlich`: Zahl der erforderlichen Schlüssel (Abs 3) für den Berechtigten und seine
     Hausgenossen; `kostenCent`: Anschaffungskosten je Schlüssel. Vor dem 1. Juli 1970 `none` (§ 31 Abs 1). Für Abs 2 schuldet der
     Eigentümer nach dem Wortlaut „der betreffende Schlüssel“, also einen je Wohnung oder Räumlichkeit. -/
-def schluesselanspruch (stichtag : Datum) (s : Schluessel) (verlangt berechtigt einigung : Bool) (erforderlich kostenCent : Nat) :
-    Option Schluesselrecht :=
+def schluesselanspruch (stichtag : Datum) (s : Schluessel) (verlangt berechtigt einigung verwahrungObliegt : Bool)
+    (erforderlich kostenCent : Nat) : Option Schluesselrecht :=
   if Datum.lt stichtag ⟨1970, 7, 1⟩ then none
   else some <|
     if !verlangt || !berechtigt then .keiner
     else match s with
-      | .hausteil => if einigung then .nachEinigung else .gegenSicherstellung kostenCent
+      | .hausteil =>
+        if !verwahrungObliegt then .keiner else if einigung then .nachEinigung else .gegenSicherstellung kostenCent
       | .haustor => .gegenSicherstellung (erforderlich * kostenCent)
 
 /-- **Satz (nur Berechtigte):** Wer nicht berechtigt ist, hat nach § 5 Abs 2 und 3 keinen Anspruch, gleich um welchen Schlüssel es
     geht. -/
-theorem haustorschluessel_nur_berechtigte (d : Datum) (s : Schluessel) (v e : Bool) (n k : Nat)
+theorem haustorschluessel_nur_berechtigte (d : Datum) (s : Schluessel) (v e o : Bool) (n k : Nat)
     (h : Datum.lt d ⟨1970, 7, 1⟩ = false) :
-    schluesselanspruch d s v false e n k = some .keiner := by
+    schluesselanspruch d s v false e o n k = some .keiner := by
   unfold schluesselanspruch
   simp [h]
 
-example : schluesselanspruch ⟨2026, 12, 26⟩ .haustor true false false 3 1500 = some .keiner :=
-  haustorschluessel_nur_berechtigte _ _ _ _ _ _ (by decide)
+example : schluesselanspruch ⟨2026, 12, 26⟩ .haustor true false false false 3 1500 = some .keiner :=
+  haustorschluessel_nur_berechtigte _ _ _ _ _ _ _ (by decide)
 
 set_option maxRecDepth 20000 in
 /-- **Beispiele (§ 5):** Drei Haustorschlüssel zu 15 Euro: 45 Euro Sicherstellung; der Kellerschlüssel nur, wenn keine Einigung
     zustande kam; am 30. Juni 1970 noch nichts. -/
 theorem schluessel_beispiele :
-    schluesselanspruch ⟨2026, 12, 26⟩ .haustor true true false 3 1500 = some (.gegenSicherstellung 4500) ∧
-    schluesselanspruch ⟨2026, 12, 26⟩ .hausteil true true false 3 1500 = some (.gegenSicherstellung 1500) ∧
-    schluesselanspruch ⟨2026, 12, 26⟩ .hausteil true true true 3 1500 = some .nachEinigung ∧
-    schluesselanspruch ⟨2026, 12, 26⟩ .haustor false true false 3 1500 = some .keiner ∧
-    schluesselanspruch ⟨1970, 6, 30⟩ .haustor true true false 3 1500 = none ∧
-    schluesselanspruch ⟨1970, 7, 1⟩ .haustor true true true 1 1500 = some (.gegenSicherstellung 1500) := by decide
+    schluesselanspruch ⟨2026, 12, 26⟩ .haustor true true false false 3 1500 = some (.gegenSicherstellung 4500) ∧
+    schluesselanspruch ⟨2026, 12, 26⟩ .hausteil true true false true 3 1500 = some (.gegenSicherstellung 1500) ∧
+    schluesselanspruch ⟨2026, 12, 26⟩ .hausteil true true false false 3 1500 = some .keiner ∧
+    schluesselanspruch ⟨2026, 12, 26⟩ .hausteil true true true true 3 1500 = some .nachEinigung ∧
+    schluesselanspruch ⟨2026, 12, 26⟩ .haustor false true false false 3 1500 = some .keiner ∧
+    schluesselanspruch ⟨1970, 6, 30⟩ .haustor true true false false 3 1500 = none ∧
+    schluesselanspruch ⟨1970, 7, 1⟩ .haustor true true true false 1 1500 = some (.gegenSicherstellung 1500) := by decide
 
 /-- § 5 Abs 4: Sind zur Verfügung gestellte Schlüssel nach Erlöschen der Berechtigung zurückzugeben? Dann gegen Rückstellung der
     Sicherstellung. -/
