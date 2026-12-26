@@ -79,11 +79,10 @@ in einem befristeten Dienstverhältnis vereinbarte Kündigungsmöglichkeit zulä
   Satz 6 (keine neue Probezeit bei Verlängerung für dieselbe Funktion): nicht modelliert; Satz 3 ist als Ausnahme-Eingabe
   Eingabe abgebildet, die Sätze 5 und 6 nicht.
 * § 8 Abs 6 (Rechtsfolge der Fortsetzung über die Zeiträume hinaus): nicht modelliert.
-* § 35 Abs 2 (Gründe der Kündigung) und Abs 3 (Kündigungsbeschränkungen bei Mutterschaft): nicht modelliert.
+* § 35 Abs 3 (Kündigungsbeschränkungen bei Mutterschaft): nicht modelliert.
 * § 36 Abs 2 (Endtermin der Frist) steht in `StmkGVBG.Ende`; die Zurechnung früherer Dienstzeiten nach § 24 Abs 10 und
-  § 36 Abs 3 (Freizeit von mindestens acht Wochenstunden während der Frist) sind nicht modelliert.
-* § 33 Abs 2 (Dienstverhältnis auf Probe jederzeit lösbar) und Abs 3 (Kündigung entgegen § 35 rechtsunwirksam): nicht modelliert.
-* § 37 (vorzeitige Auflösung): nicht modelliert.
+  § 36 Abs 3 (Freizeit während der Frist) steht in `StmkGVBG.Aufloesung`; die Zurechnung ist nicht modelliert.
+* § 33 Abs 3, § 35 Abs 2 und § 37 Abs 3 bis 5 stehen in `StmkGVBG.Aufloesung`; § 33 Abs 2 ist dort nicht gerechnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/

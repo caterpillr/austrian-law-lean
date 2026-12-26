@@ -92,19 +92,18 @@ Entscheidungstexte: zur nachträglichen Genehmigung einer Kündigung (OGH 9ObA88
 * § 11 Abs 1 Satz 3 (zweite Karenzvertretung) und Abs 1a und 1b (Verlängerung bei reduzierter Wiederaufnahme der
   Vertretung, Ende mit dem neunten Monat der Dienstverhinderung): nur als Ausnahme-Eingabe.
 * § 116 Abs 1 Satz 1 (Schriftform, Lesart oben), Satz 3 (Kündigung befristeter Verhältnisse durch die Vertragsbediensteten
-  jederzeit) und Abs 3 bis 6: nicht modelliert.
-* § 116 Abs 2 (Gründe, die die Kündigung rechtfertigen): nur die Begründungspflicht, nicht der Grund selbst.
+  jederzeit) und Abs 3: nicht modelliert; Abs 5 und 6 stehen in `SbgGVBG.Aufloesung`.
+* § 116 Abs 2 (Gründe, die die Kündigung rechtfertigen): nur die Begründungspflicht; von den Gründen ist Z 7 in `SbgGVBG.Aufloesung`.
 * § 116 Abs 1 Satz 4: der Ausgang `BefristetKuendigung` gibt die Dauer seit Beginn wieder (Lesart oben); die Frist befristeter
   Verhältnisse ist nicht eigens gerechnet.
 * § 113 Abs 10 (Zurechnung früherer Dienstzeiten bei Gebietskörperschaften zur Dauer des Dienstverhältnisses, auf die § 117
   verweist): nicht modelliert; die zugerechnete Dauer ist eine Eingabe.
-* § 114 Abs 2 (während der Probezeit von jedem Vertragsteil jederzeit lösbar) und Abs 3 (Kündigung entgegen § 116
-  rechtsunwirksam): nicht modelliert.
+* § 114 Abs 3 steht in `SbgGVBG.Aufloesung`; § 114 Abs 2 ist dort nicht gerechnet.
 * § 10a Satz 3 (bei Vertragsverlängerung für dieselbe Funktion und dieselben Aufgaben keine neue Probezeit): nicht modelliert.
 * § 11 Abs 1 Satz 1 (Begriff der Befristung): nicht modelliert.
 * § 117 Satz 2 (Endtermin der Frist) steht in `SbgGVBG.Ende`.
-* Entlassung, Auflösung (Gründe), Dienstfreistellung, Karenz: nicht modelliert; die Folgen für Urlaubsentschädigung und
-  Abfertigung stehen in `SbgGVBG.Ende`.
+* Entlassungsgründe, Dienstfreistellung, Karenz: nicht modelliert; die Folgen für Urlaubsentschädigung und Abfertigung stehen
+  in `SbgGVBG.Ende`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
