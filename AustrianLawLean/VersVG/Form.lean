@@ -73,9 +73,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 1b, 5a, 10, 15a, 15b (Justiz), da
 * @nicht-modelliert p5a/abs5/satz3: nur die Anmerkung, dass Abs 6 aufgehoben ist.
 * @nicht-modelliert p5a/abs7: Der Hinweis, dass die Sendung einen Versicherungsschein oder anderes Wichtiges enthält; ebenfalls ohne Folge.
 * @nicht-modelliert p5a/abs11: Dasselbe gilt für Versicherte und andere Dritte.
-* @nicht-modelliert p191b/abs3: Kündigung von Verträgen aus der Zeit vor April 1994 (siehe `VersVG.Beendigung`).
-* @nicht-modelliert p191b/abs4: Anpassungsklauseln in alten Krankenversicherungen.
-* @nicht-modelliert p191b/abs5: Übergang bei der Gruppenversicherung (§ 178m).
+* Alte Verträge und Übergangsregeln (§§ 191a bis 191c): `VersVG.Geltung`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
