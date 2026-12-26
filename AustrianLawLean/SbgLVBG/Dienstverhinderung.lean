@@ -27,7 +27,8 @@ Zitate:
   Fahrlässigkeit herbeigeführt hat, behält er den Anspruch auf das Monatsentgelt und die Kinderzulage bis zur Dauer von 42
   Kalendertagen, wenn aber das Dienstverhältnis fünf Jahre gedauert hat, bis zur Dauer von 91 Kalendertagen und bei einer Dauer
   von zehn Jahren und mehr bis zur Dauer von 182 Kalendertagen.“
-* **Abs 2**: bei Minderung der Erwerbsfähigkeit „von mindestens 50 %“ werden die auf solche Schädigungen zurückzuführenden
+* **Abs 2**: bei einer Gesundheitsschädigung, „für die der Vertragsbedienstete eine Rente nach dem Kriegsopferversorgungsgesetz
+  1957 oder dem Opferfürsorgegesetz bezieht“, und bei Minderung der Erwerbsfähigkeit „von mindestens 50 %“ werden die auf solche Schädigungen zurückzuführenden
   Verhinderungen „nur zu zwei Drittel“, bei „mindestens 70 %“ „nur zur Hälfte auf die im Abs. 1 angeführten Zeiträume angerechnet“.
 * **Abs 3**: „Dauert die Dienstverhinderung über die in den Abs. 1 und 2 bestimmten Zeiträume hinaus an, gebührt den
   Vertragsbediensteten für die gleichen Zeiträume die Hälfte des Monatsentgeltes und der Kinderzulage.“
@@ -68,19 +69,27 @@ Landes-Vertragsbedienstetengesetz UND Dienstverhinderung‘: nur 9 ObA 86/18i.
 * **Vierzehn Tage.** ‚Frühestens 14 Tage nach Dienstantritt‘ heißt: ab dem Tag des Dienstantritts plus 14.
 * **Dienstdauer.** Fünf und zehn Jahre sind 60 und 120 volle Monate beim Eintritt der Verhinderung; wird die Stufe während der
   Verhinderung erreicht, sagt der Text nichts, das Modell rechnet den Stand beim Eintritt.
+* **Krankheit vor dem 14. Tag.** Dauert sie darüber hinaus, ist offen, ob der Anspruch ab dem 14. Tag entsteht (`none`).
+* **Dienstmonate.** Die Eingabe lässt Zeiten eines Karenzurlaubs weg (§ 36 Abs 1; Ausnahmen Abs 2 bis 4) und zählt nur nach
+  § 60 die Zeiten des Abs 10 mit; § 21 LB-GG hat keinen solchen Absatz.
+* **Kuraufenthalt.** Eine Dienstbefreiung nach § 40 gilt als Abwesenheit durch Krankheit (§ 40 Abs 4).
 * **Zwei Drittel.** Bei Abs 2 Z 1 und 2 bleibt der n-te Tag im vollen Bezug, solange der angerechnete Teil den Zeitraum nicht
   übersteigt.
 * **Sechs Monate.** Abs 5: Der Tag sechs Monate nach dem Wiederantritt liegt noch innerhalb.
 * **Verspätete Verständigung.** Ohne Verständigung endet das Dienstverhältnis nach Abs 9 nicht (‚endet drei Monate nach dieser
   Verständigung‘).
 
+## Befunde
+
+* Für Dienstverhältnisse ab 2016 gilt nicht § 60, sondern § 21 LB-GG ohne die Wartezeit von 14 Tagen (`rechtsgrundlage_grenzen`,
+  `wartezeit_krankheit`).
+
 ## Nicht modelliert
 
 * Sonderverträge (§ 71), die vom Gesetz abweichen dürfen, und die vom Anwendungsbereich ausgenommenen Gruppen (§ 1 Abs 3).
 * Die Zulagen, die nach § 21 LB-GG neben Monatseinkommen und Kinderzulage fortgezahlt werden.
-* Abs 4 außer dem Ende des Anspruchs mit dem Dienstverhältnis, Abs 6 (Ermessensleistung beim Dienstunfall).
-* § 60 Abs 10 (Anrechnung früherer Dienstzeiten): siehe `SbgLVBG.Kuendigung.fristMitAnrechnung`; `stufe` nimmt die
-  angerechneten Monate als Eingabe.
+* Abs 4 (Ende der Ansprüche mit dem Dienstverhältnis), Abs 6 (Ermessensleistung beim Dienstunfall).
+* § 60 Abs 10 (Anrechnung früherer Dienstzeiten): siehe `SbgLVBG.Kuendigung.fristMitAnrechnung`.
 * § 21 (Meldung und ärztliche Untersuchung), die Lohnfortzahlung nach dem Angestellten- oder Entgeltfortzahlungsgesetz.
 * Unterbrechungen beim Berechnen der Jahresfrist des Abs 9 (der Tag des Ablaufs ist Eingabe).
 -/
@@ -108,11 +117,12 @@ def zeitraumTage (dienstmonate : Nat) : Nat :=
 
 /-- § 60 Abs 2: Minderung der Erwerbsfähigkeit durch die Schädigung, um die es bei der Verhinderung geht. -/
 inductive Schaedigung where
-  /-- Keine oder unter 50 %, oder die Verhinderung folgt nicht aus ihr. -/
+  /-- Keine Rente nach dem Kriegsopferversorgungsgesetz 1957 oder dem Opferfürsorgegesetz, Minderung unter 50 %, oder die
+  Verhinderung folgt nicht aus dieser Schädigung. -/
   | keine
-  /-- Mindestens 50 %, unter 70 %: Anrechnung zu zwei Dritteln. -/
+  /-- Solche Rente, Minderung mindestens 50 %, unter 70 %: Anrechnung zu zwei Dritteln. -/
   | abFuenfzig
-  /-- Mindestens 70 %: Anrechnung zur Hälfte. -/
+  /-- Solche Rente, Minderung mindestens 70 %: Anrechnung zur Hälfte. -/
   | abSiebzig
   deriving DecidableEq, Repr
 
@@ -123,7 +133,8 @@ def innerhalb (s : Schaedigung) (zeitraum k n : Nat) : Bool :=
   | .abFuenfzig => decide (n * 2 ≤ k * zeitraum * 3)
   | .abSiebzig => decide (n ≤ k * zeitraum * 2)
 
-/-- § 60 Abs 1 bis 3: Bezug am `n`-ten Tag einer Verhinderung durch Krankheit oder Unfall ohne Vorsatz und grobe Fahrlässigkeit. -/
+/-- § 60 Abs 1 bis 3: Bezug am `n`-ten Tag einer Verhinderung durch Krankheit oder Unfall ohne Vorsatz und grobe Fahrlässigkeit.
+`n` zählt die Tage früherer Verhinderungen mit, die nach Abs 5 als Fortsetzung gelten. -/
 def bezugAmTag (s : Schaedigung) (dienstmonate n : Nat) : Bezug :=
   if innerhalb s (zeitraumTage dienstmonate) 1 n then .voll
   else if innerhalb s (zeitraumTage dienstmonate) 2 n then .halb
@@ -155,7 +166,9 @@ def stufe (verhinderung dienstantritt : Datum) (optionWirksamAb : Option Datum) 
     (dienstmonate n : Nat) : Option (Option Bezug) :=
   if Datum.lt verhinderung ⟨2000, 1, 1⟩ || Datum.lt ⟨2027, 6, 30⟩ verhinderung then none
   else some <|
-    if !anspruchBeginnt (rechtsgrundlage dienstantritt optionWirksamAb verhinderung) unfall dienstantritt verhinderung then some .keiner
+    if !anspruchBeginnt (rechtsgrundlage dienstantritt optionWirksamAb verhinderung) unfall dienstantritt verhinderung then
+      -- dauert eine zu früh begonnene Krankheit über den 14. Tag hinaus, ist offen, ob dann der Anspruch beginnt
+      if Datum.le (Datum.plusTage dienstantritt 14) (Datum.plusTage verhinderung (n - 1)) then none else some .keiner
     else match vorsatzOderGrob with
       | .ja => some .keiner
       | .nein => some (bezugAmTag s dienstmonate n)
@@ -179,14 +192,17 @@ def ergaenzungMutterschutz (volleBezuege barleistung : Nat) : Nat :=
   min (volleBezuege - barleistung) (volleBezuege * 49 / 100)
 
 /-- § 60 Abs 9: Ende des Dienstverhältnisses, wenn die Verhinderung ein Jahr gedauert hat (`fristablauf`). `verstaendigt` ist der
-Tag der nachweislichen Verständigung; `gerettet` heißt Fortsetzung vereinbart oder Dienst wieder angetreten. `none`: kein Ende. -/
-def endeNachEinemJahr (fristablauf : Datum) (verstaendigt : Option Datum) (gerettet : Bool) : Option (Option Datum) :=
+Tag der nachweislichen Verständigung; der Wiederantritt zählt nach dem Text nur bei verspäteter Verständigung. `none`: kein Ende. -/
+def endeNachEinemJahr (fristablauf : Datum) (verstaendigt : Option Datum) (fortsetzungVereinbart wiederangetreten : Bool) :
+    Option (Option Datum) :=
   if Datum.lt fristablauf ⟨2000, 1, 1⟩ || Datum.lt ⟨2027, 6, 30⟩ fristablauf then none
   else some <|
-    if gerettet then none
+    if fortsetzungVereinbart then none
     else match verstaendigt with
       | none => none
-      | some v => some (if Datum.le (Datum.plusMonate v 3) fristablauf then fristablauf else Datum.plusMonate v 3)
+      | some v =>
+        if Datum.le (Datum.plusMonate v 3) fristablauf then some fristablauf
+        else if wiederangetreten then none else some (Datum.plusMonate v 3)
 
 /-- § 8a BEinstG zu § 60 Abs 9 (OGH 9 ObA 86/18i): Bei begünstigten Behinderten endet das Verhältnis frühestens drei Monate nach
 Einlangen der Verständigung des Behindertenausschusses, aber nur, wenn die Begünstigung schon wirksam war, als spätestens zu
@@ -246,7 +262,9 @@ theorem rechtsgrundlage_grenzen :
 theorem verschulden_offen :
     stufe ⟨2025, 5, 2⟩ ⟨2010, 1, 1⟩ none false .offen .keine 24 10 = some none ∧
     stufe ⟨2025, 5, 2⟩ ⟨2010, 1, 1⟩ none false .offen .keine 24 100 = some (some .keiner) ∧
-    stufe ⟨2027, 7, 1⟩ ⟨2010, 1, 1⟩ none false .nein .keine 24 1 = none := by
+    stufe ⟨2027, 7, 1⟩ ⟨2010, 1, 1⟩ none false .nein .keine 24 1 = none ∧
+    stufe ⟨2015, 3, 10⟩ ⟨2015, 3, 1⟩ none false .nein .keine 0 1 = some (some .keiner) ∧
+    stufe ⟨2015, 3, 10⟩ ⟨2015, 3, 1⟩ none false .nein .keine 0 6 = some none := by
   decide +kernel
 
 /-- § 60 Abs 5: Der Tag sechs Monate nach dem Wiederantritt ist noch Fortsetzung, der nächste nicht; ein anderer Unfall nie. -/
@@ -275,10 +293,11 @@ example : ergaenzungMutterschutz 300000 100000 = 147000 ∧ ergaenzungMutterschu
 /-- § 60 Abs 9: Rechtzeitig verständigt endet es mit dem Jahr; verspätet erst drei Monate nach der Verständigung; ohne
 Verständigung oder mit vereinbarter Fortsetzung nicht. -/
 theorem ende_nach_jahr_beispiel :
-    endeNachEinemJahr ⟨2025, 9, 6⟩ (some ⟨2025, 5, 23⟩) false = some (some ⟨2025, 9, 6⟩) ∧
-    endeNachEinemJahr ⟨2025, 9, 6⟩ (some ⟨2025, 7, 1⟩) false = some (some ⟨2025, 10, 1⟩) ∧
-    endeNachEinemJahr ⟨2025, 9, 6⟩ none false = some none ∧
-    endeNachEinemJahr ⟨2025, 9, 6⟩ (some ⟨2025, 5, 23⟩) true = some none := by
+    endeNachEinemJahr ⟨2025, 9, 6⟩ (some ⟨2025, 5, 23⟩) false false = some (some ⟨2025, 9, 6⟩) ∧
+    endeNachEinemJahr ⟨2025, 9, 6⟩ (some ⟨2025, 7, 1⟩) false false = some (some ⟨2025, 10, 1⟩) ∧
+    endeNachEinemJahr ⟨2025, 9, 6⟩ (some ⟨2025, 7, 1⟩) false true = some none ∧
+    endeNachEinemJahr ⟨2025, 9, 6⟩ none false false = some none ∧
+    endeNachEinemJahr ⟨2025, 9, 6⟩ (some ⟨2025, 5, 23⟩) true false = some none := by
   decide
 
 /-- OGH 9 ObA 86/18i: Antrag am 3. 8. 2017, Fristablauf 6. 9. 2017: Die Begünstigung kam zu spät, die unterlassene Verständigung
