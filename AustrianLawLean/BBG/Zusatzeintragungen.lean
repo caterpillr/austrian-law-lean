@@ -128,7 +128,7 @@ der Verordnung; das ist die Gliederung vor der Novelle BGBl. II Nr. 263/2016, he
 * **Parkausweis und Ablieferung schließen aneinander an (`parkausweis_oder_abliefern`, ausgewiesen):** § 3 Abs 1 der Verordnung
   ordnet den Parkausweis beim gültigen Pass mit der Eintragung an („ist ihm/ihr ein Parkausweis auszustellen“). Dass es ohne
   gültigen Pass und Eintragung keinen gibt, ist eine **Lesart**, die sich auf § 43 Abs 1a BBG stützt (Ablieferung, wenn die
-  Eintragung oder ein gültiger Pass nicht mehr vorliegt); § 29b StVO ist nicht modelliert. `eintragungZ3` ist die Tatsache, dass
+  Eintragung oder ein gültiger Pass nicht mehr vorliegt); § 29b StVO steht in `StVO.Behindertenausweis`. `eintragungZ3` ist die Tatsache, dass
   der Pass die Eintragung trägt (die Behörde hat die Wertung `unzumutbar` zuvor entschieden), nicht die Wertung selbst.
 * **Begleitperson: die Altersgruppen schließen ohne Lücke an (`begleitperson_altersgrenze`):** Bis zum vollendeten 6. Lebensjahr
   zählt nur die dauernde Überwachung schwerst behinderter Kinder, ab dann nur die ständige Hilfe einer zweiten Person. Zwei
@@ -756,7 +756,7 @@ theorem unzumutbar_monoton_exakt (ab36 sehen : Bool) :
     trägt (die Behörde hat die Wertung `unzumutbar` zuvor entschieden; sie ist nicht die Wertung selbst und wird hier nicht aus
     `unzumutbar` abgeleitet); die ältere Eintragung „wegen dauernder Gesundheitsschädigung oder Blindheit“ ist ihr nach § 3 Abs 1
     Satz 2 gleichgehalten (Eingabe). `false` heißt nicht, dass es keinen Parkausweis gibt: Dass ohne Pass und Eintragung keiner
-    besteht, ist eine Lesart, die auf § 43 Abs 1a BBG beruht; § 29b StVO ist nicht modelliert. -/
+    besteht, ist eine Lesart, die auf § 43 Abs 1a BBG beruht; § 29b StVO steht in `StVO.Behindertenausweis`. -/
 def parkausweis (passGueltig eintragungZ3 : Bool) : Bool := passGueltig && eintragungZ3
 
 /-- § 43 Abs 1a BBG: Der Inhaber eines Parkausweises hat ihn abzuliefern, wenn die Eintragung oder ein gültiger Pass nicht mehr vorliegt.

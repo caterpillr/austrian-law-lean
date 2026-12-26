@@ -11,7 +11,7 @@ Fassung: RIS, Straßenverkehrsordnung 1960 (Gesetzesnummer `10011336`), geltende
 * **Bei einer Panne** gehört das Fahrzeug möglichst auf den Pannenstreifen und so bald wie möglich über die nächste Abfahrt weg.
 * **Rettungsgasse:** Sobald der Verkehr stockt, ist sie zu bilden, immer zwischen dem äußerst linken und dem Fahrstreifen daneben. Benützen dürfen sie nur Einsatzfahrzeuge, Straßendienst, Pannendienst und Leichenwagen.
 * **Lastkraftfahrzeuge über 7,5 Tonnen** dürfen bei drei oder mehr Fahrstreifen nicht ganz links fahren.
-* **Autostraßen** sind Vorrangstraßen; dort gelten die meisten dieser Regeln ebenso.
+* **Autostraßen** sind Vorrangstraßen; dort gelten mehrere dieser Regeln ebenso.
 
 ## Rechtsprechung
 
@@ -33,7 +33,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §46“, „StVO §47
 
 ## Auslegung
 
-* **Betreten der Autobahn:** Neben den Fällen des Gesetzes lässt das Modell Hilfeleistung und das Schieben eines liegen gebliebenen Fahrzeugs zu (OGH). Beim Schieben gilt das nur „an sich“; das Ergebnis ist deshalb `offen`.
+* **Betreten der Autobahn:** Neben den Fällen des Gesetzes lässt das Modell Hilfeleistung und das Schieben eines liegen gebliebenen Fahrzeugs zu (OGH). Beim Schieben gilt das nur „an sich“; das Ergebnis ist deshalb `offen`. Das eigene Fahrzeug abzusichern verlangt § 89 Abs 2 selbst; deshalb ist auch das erlaubt.
 * **Verweis „sinngemäß“ in § 47:** Das Modell wendet auf Autostraßen genau die genannten Absätze an.
 
 ## Zeitlicher Bereich
@@ -88,6 +88,8 @@ inductive Betretungsgrund where
   | hilfeleistung
   /-- Ein liegen gebliebenes Fahrzeug schieben (OGH 2 Ob 85/72). -/
   | fahrzeugSchieben
+  /-- Das eigene liegen gebliebene Fahrzeug absichern, etwa mit dem Pannendreieck (§ 89 Abs 2). -/
+  | panneAbsichern
   /-- Alles andere, etwa Beweise sichern oder spazieren. -/
   | sonst
   deriving DecidableEq, Repr
@@ -98,7 +100,7 @@ inductive Betretungsgrund where
     * @key p46/abs1/z1
     * @key p46/abs1/z2 -/
 def betretenErlaubt : Betretungsgrund → Wertung
-  | .grenzeOderMautstelle | .kontrollplatz | .verkehrszaehlung | .hilfeleistung => ja
+  | .grenzeOderMautstelle | .kontrollplatz | .verkehrszaehlung | .hilfeleistung | .panneAbsichern => ja
   | .fahrzeugSchieben => offen
   | .sonst => nein
 
@@ -106,7 +108,7 @@ def betretenErlaubt : Betretungsgrund → Wertung
 theorem autobahn_zufahrt_beispiele :
     benuetzenErlaubt (.kraftfahrzeug 130 true) = true ∧ benuetzenErlaubt (.kraftfahrzeug 60 true) = true ∧ benuetzenErlaubt (.kraftfahrzeug 59 true) = false ∧
     benuetzenErlaubt (.kraftfahrzeug 80 false) = false ∧ benuetzenErlaubt .strassendienst = true ∧ benuetzenErlaubt .andererVerkehr = false ∧
-    betretenErlaubt .hilfeleistung = ja ∧ betretenErlaubt .fahrzeugSchieben = offen ∧ betretenErlaubt .sonst = nein ∧ betretenErlaubt .verkehrszaehlung = ja ∧
+    betretenErlaubt .hilfeleistung = ja ∧ betretenErlaubt .panneAbsichern = ja ∧ betretenErlaubt .fahrzeugSchieben = offen ∧ betretenErlaubt .sonst = nein ∧ betretenErlaubt .verkehrszaehlung = ja ∧
     betretenErlaubt .kontrollplatz = ja ∧ betretenErlaubt .grenzeOderMautstelle = ja := by
   decide
 

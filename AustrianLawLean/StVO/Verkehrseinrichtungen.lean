@@ -13,7 +13,7 @@ Fassung: RIS, Straßenverkehrsordnung 1960 (Gesetzesnummer `10011336`), geltende
 * **Schild auf dem eigenen Grund:** Geht es auf der Straße nicht, muss der Nachbar es dulden. Stört es die Nutzung des Grundstücks erheblich, bekommt er eine Entschädigung.
 * **Blendende Werbung:** Gefährdet ein Gegenstand den Verkehr, muss der Besitzer ihn ändern oder, wenn das nicht reicht, entfernen.
 * **Höhe des Schildes:** neben der Fahrbahn mindestens 0,60 m, über ihr mindestens 4,50 m. Kleine Abweichungen machen das Schild nicht unwirksam.
-* **Tempolimit und Überholverbot** gelten bis zur Tafel, die ihr Ende anzeigt. Ortstafel, Ortsende und Kreisverkehr beenden sie nicht.
+* **Tempolimit und Überholverbot** für eine Strecke gelten bis zur Tafel, die ihr Ende anzeigt. Ortstafel, Ortsende und Kreisverkehr beenden sie nicht.
 * **Gefahrenzeichen:** Man muss sich auf die Gefahr einstellen und langsamer fahren, wenn es nötig ist.
 
 ## Rechtsprechung
@@ -43,7 +43,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §31“, „§32“, 
 
 ## Befunde
 
-* **Tempolimit nach der Ortstafel** (`streckenende_beispiele`): Es gilt weiter, bis eine Tafel sein Ende anzeigt oder ein neues Limit beginnt.
+* **Tempolimit nach der Ortstafel** (`streckenende_beispiele`): Ein Limit für eine bestimmte Strecke gilt weiter, bis eine Tafel sein Ende anzeigt oder ein neues Limit beginnt.
 * **Zu hoch montiert** (`schildmasse_grenzen`): Ein Schild auf 2,60 m neben der Fahrbahn ist nur im Ausnahmefall richtig, gilt aber trotzdem, wenn der Verstoß nicht wesentlich ist.
 * **Zusatztafeln zählen nicht mit** (`schilder_am_mast_beispiele`): Auf eine Säule dürfen zwei Verkehrszeichen, Zusatztafeln kommen dazu.
 * **Bahn und Linienbus zahlen nicht als Unternehmer** (`schilderkosten_beispiele`): Braucht ein Supermarkt dauernd eine Ampel, zahlt er sie. Eine Bahn oder ein Linienbusbetrieb zahlt sie nach dieser Regel nicht.
@@ -454,6 +454,7 @@ inductive Streckenereignis where
   deriving DecidableEq, Repr
 
 /-- § 51 Abs 1 Satz 1 und 2: Endet die Beschränkung hier? Nur mit der Endetafel oder einer neuen Beschränkung, nicht mit Ortstafel, Ortsende (VwGH Ra 2024/02/0106) oder Kreisverkehr (VwGH Ra 2024/02/0022). Davor gilt sie ab der Tafel, die sie anzeigt.
+    Gemeint ist eine Beschränkung für eine bestimmte Strecke. Die für ein ganzes Ortsgebiet (§ 44 Abs 4) steht an der Ortstafel und reicht bis zum Ortsende.
     * @key p51/abs1/satz1
     * @key p51/abs1/satz2 -/
 def Streckenereignis.beendet : Streckenereignis → Bool
@@ -488,7 +489,7 @@ def kreuzungsabstandRichtig (z : Kreuzungszeichen) (ortsgebiet : Bool) (meter : 
     * @key p51/abs3 -/
 def angabeImRotenRand (einzeiligUndLeichtLesbar erkennbarkeitBeeintraechtigt : Wertung) : Wertung := und einzeiligUndLeichtLesbar (nicht erkennbarkeitBeeintraechtigt)
 
-/-- Befund (Grenzen beidseitig): Ein Tempolimit endet nicht an der Ortstafel und nicht nach dem Kreisverkehr. Die Stopptafel steht im Ort höchstens 10 m vor der Kreuzung, im Freiland höchstens 20 m. -/
+/-- Befund (Grenzen beidseitig): Ein Tempolimit für eine Strecke endet nicht an der Ortstafel und nicht nach dem Kreisverkehr. Die Stopptafel steht im Ort höchstens 10 m vor der Kreuzung, im Freiland höchstens 20 m. -/
 theorem streckenende_beispiele :
     Streckenereignis.ortstafelOderOrtsende.beendet = false ∧ Streckenereignis.kreisverkehr.beendet = false ∧ Streckenereignis.endetafel.beendet = true ∧ Streckenereignis.neueBeschraenkung.beendet = true ∧
     streckenlaengeAngeben 1001 ja = ja ∧ streckenlaengeAngeben 1000 ja = nein ∧ streckenlaengeAngeben 1001 nein = nein ∧

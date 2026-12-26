@@ -165,11 +165,11 @@ Wertung des Aufrufers (`unverzueglichFreigemacht`). (4) Abstände sind in Zentim
 
 ## Nicht modelliert
 
-* Die Vorschriftszeichen und ihre Verordnungen (§ 52 Z 13a bis 13c, § 43), das Abschleppen (§ 89a), die Strafen (siehe `StVO.Strafen`), die Anzeige und das Verfahren, das Verschulden und die Haftung.
+* Die Vorschriftszeichen und ihre Verordnungen (§ 52 Z 13a bis 13c, § 43, siehe `StVO.Verkehrszeichen` und `StVO.Verkehrsverordnung`), das Abschleppen (§ 89a), die Strafen (siehe `StVO.Strafen`), die Anzeige und das Verfahren, das Verschulden und die Haftung.
 * § 24: Abs 2a für Ladezonen und Taxistandplätze (beide kommen im Modell nicht als eigenes Verbot vor; nur der Haltestellenbereich ist erfasst), der Vorbehalt in Abs 1 lit e („sofern sich aus Bodenmarkierungen nichts anderes ergibt“), soweit eine Markierung den Haltestellenbereich über 15 m hinaus **ausdehnt**, Abs 5a bis 5c (Hauskrankenpflege, Feuerwehrkommandanten, Hebammen), Abs 6 (Eisenbahnübergänge: eisenbahnrechtlich), Abs 7 und 8 (Werbefahrzeuge, Bewilligung nach Abs 3 lit f), Abs 3 lit f und i (nächtliche
   Lkw und Omnibusse).
 * § 23: Abs 2 Satz 2 und 3 (parallel zum Radfahrstreifen, platzsparend für einspurige Fahrzeuge), Abs 2a (Wohnstraßen und Begegnungszonen: Parken nur an gekennzeichneten Stellen), Abs 3a, soweit er das Halten „neben den nach Abs. 2 aufgestellten Fahrzeugen“ („zweite Spur“) erlaubt, Abs 4, 5 und 6 (Türen, Sichern, Fuhrwerke) und der Parkplatz-Begriff über die Wertung hinaus.
-* Das Parken auf Autobahnen und Autostraßen (§§ 46 und 47, hier `anderweitigGeregelt`), die Abgabepflicht und Kurzparkzonen (`StVO.Kurzparkzone`), das Behindertenparken und die Ausnahmen für Ausweisinhaber (§ 29b, nicht abgefragt).
+* Das Parken auf Autobahnen und Autostraßen (§§ 46 und 47, siehe `StVO.Autobahn`; hier `anderweitigGeregelt`), die Abgabepflicht und Kurzparkzonen (`StVO.Kurzparkzone`), das Behindertenparken und die Ausnahmen für Ausweisinhaber (§ 29b, siehe `StVO.Behindertenausweis`; hier nicht abgefragt).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -302,7 +302,7 @@ inductive Ergebnis where
   | verboten (v : Verbot)
   /-- Jedes Verbot der Abs 1 (bei Parken auch Abs 3) wirkt nicht; § 23, Zeichen und andere Vorschriften sind ungeprüft. -/
   | keinVerbotNachAbs1Und3
-  /-- Abs 4: Autobahn oder Autostraße; es gelten §§ 46 und 47 (nicht modelliert). -/
+  /-- Abs 4: Autobahn oder Autostraße; es gelten §§ 46 und 47 (`StVO.Autobahn`). -/
   | anderweitigGeregelt
   /-- Erzwungenes Anhalten ist weder Halten noch Parken; die Verbote des § 24 greifen nicht. -/
   | keinHaltenOderParken
