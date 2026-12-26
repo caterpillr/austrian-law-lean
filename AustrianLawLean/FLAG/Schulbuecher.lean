@@ -74,11 +74,12 @@ Schüler über und gehören deshalb »gerade nicht Teil der Ausstattung einer Sc
 * @nicht-modelliert 10008220/p31d/abs4/satz2: Haftung des Erziehungsberechtigten für die Rückgabe ohne weitere Voraussetzung.
 * @nicht-modelliert 10008220/p31d/abs4/satz4-9: Zuständigkeit, Rechtsmittel, BAO und Anmerkung des RIS zur Novelle.
 * @nicht-modelliert 10008220/p31h/t1/satz3: Verjährungsfrist von zwei Jahren, nicht als Fristenrechnung geführt.
+* @nicht-modelliert 10008220/p31c: Ausgabe, Aufzeichnungen und Zuständigkeit; keine Voraussetzung des Anspruchs.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 31, 31a, 31d, 31e, 31h FLAG 1967, VwGH Ro 2016/10/0016 | `regelschule_ohne_umfang`, `absehen_grenze`, `eigeneWahl_hoechstens_15`
+-- Modultabelle: §§ 31, 31a, 31d, 31e, 31h FLAG 1967, VwGH Ro 2016/10/0016 | `absehen_grenze`, `eigeneWahl_hoechstens_15`
 
 namespace AustrianLawLean.FLAG.Schulbuecher
 
@@ -136,12 +137,19 @@ def oeffentlichkeit (oeffentlich verliehen erstmalsAngesucht vorjahrVerliehen en
 
 /-- § 31 Abs 1: Anspruch auf unentgeltliche Schulbücher. `ordentlich` schließt die nach Abs 5 und 6 gleichgestellten Schüler
     ein; `unterrichtNach11` erfüllt die Schulpflicht durch Unterricht im Inland nach § 11 SchPflG (dafür verlangt Abs 1 keine
-    Schule). `none` vor dem 1. Juli 2020.
+    Schule). `none` vor dem 1. Juli 2020. `none` auch für eine Schule nach Abs 4 ohne Öffentlichkeitsrecht: Sie gilt nach Abs 4
+    als Schule „im Sinne des Abs. 1“; ob Abs 1 daneben das Öffentlichkeitsrecht verlangt, ist eine offene Lesart.
 
     @key 10008220/p31/abs1 -/
-def anspruch (stichtag : Datum) (schule : Bool) (oeffentlich inland ordentlich unterrichtNach11 : Bool) : Option Bool :=
+def anspruch (stichtag : Datum) (art : Schulart) (u : Umfang) (oeffentlich inland ordentlich unterrichtNach11 : Bool) :
+    Option Bool :=
   if Datum.lt stichtag abFassung then none
-  else some (inland && ((schule && oeffentlich && ordentlich) || unterrichtNach11))
+  else if !inland then some false
+  else if unterrichtNach11 then some true
+  else if !(schuleErfasst art u && ordentlich) then some false
+  else if oeffentlich then some true
+  else if art = .anerkanntNachAbs4 then none
+  else some false
 
 /-- § 31a Abs 1 Z 2: Unterrichtsmittel eigener Wahl bis 15 % des Höchstbetrages je Schüler, wenn die Schule sie bestimmt hat.
 
@@ -191,7 +199,7 @@ def hoechststrafeCent (belegMissbrauch vorsatzOderGrobFahrlaessig strengerBedroh
 
 /-! ## Sätze -/
 
-/-- Eine Regelschule braucht keinen Mindestumfang. -/
+/-- Eine Regelschule braucht keinen Mindestumfang. Ausgewiesen: Entfaltung der Definition. -/
 theorem regelschule_ohne_umfang (u : Umfang) : schuleErfasst .regelschule u = true := rfl
 
 /-- Bei der Ersatzfrage gilt der kleinere der beiden Beträge: Bis zum Budget von 333 333 Cent (3 333,33 €) ist die
@@ -219,10 +227,13 @@ example : schuleErfasst .weitereSchule ⟨8, 30, 0, 0⟩ = true ∧ schuleErfass
 example : oeffentlichkeit false false true false false false = true ∧ oeffentlichkeit false false false true false true = true ∧
     oeffentlichkeit false false false true true true = false ∧ oeffentlichkeit false false false true false false = false := by
   decide
-example : anspruch ⟨2026, 9, 1⟩ true true true true false = some true ∧ anspruch ⟨2026, 9, 1⟩ false false true false true =
-    some true ∧ anspruch ⟨2026, 9, 1⟩ true false true true false = some false ∧
-    anspruch ⟨2026, 9, 1⟩ true true false true false = some false ∧ anspruch ⟨2020, 6, 30⟩ true true true true false = none := by
-  decide
+example : anspruch ⟨2026, 9, 1⟩ .regelschule ⟨0, 0, 0, 0⟩ true true true false = some true ∧
+    anspruch ⟨2026, 9, 1⟩ .andere ⟨0, 0, 0, 0⟩ false true false true = some true ∧
+    anspruch ⟨2026, 9, 1⟩ .regelschule ⟨0, 0, 0, 0⟩ true false true true = some false ∧
+    anspruch ⟨2026, 9, 1⟩ .regelschule ⟨0, 0, 0, 0⟩ false true true false = some false ∧
+    anspruch ⟨2026, 9, 1⟩ .anerkanntNachAbs4 ⟨0, 0, 0, 0⟩ false true true false = none ∧
+    anspruch ⟨2026, 9, 1⟩ .weitereSchule ⟨7, 30, 0, 0⟩ true true true false = some false ∧
+    anspruch ⟨2020, 6, 30⟩ .regelschule ⟨0, 0, 0, 0⟩ true true true false = none := by decide
 example : eigeneWahlZulaessig 10000 1500 true = true ∧ eigeneWahlZulaessig 10000 1501 true = false ∧
     eigeneWahlZulaessig 10000 100 false = false := by decide
 example : buchNochmals false false = true ∧ buchNochmals true false = false ∧ buchNochmals false true = false := by decide

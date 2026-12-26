@@ -28,8 +28,8 @@ theorem frage_lehrling_ohne_beihilfe :
     Freifahrten.lehrling ⟨2026, 10, 1⟩ { Freifahrten.musterLehrling with familienbeihilfe := false } =
       .ausgeschlossen .keineFamilienbeihilfe := by decide
 
-/-- **Frage:** Was kostet der Freifahrtausweis im Schuljahr?
-    **Antwort:** Ja, es kostet etwas: 29,60 € Eigenanteil je Schuljahr ab 2026/27 (§ 30f Abs 1 FLAG; davor 19,60 €). -/
+/-- **Frage:** Kostet der Freifahrtausweis im Schuljahr etwas?
+    **Antwort:** Ja, 29,60 € Eigenanteil je Schuljahr ab 2026/27 (§ 30f Abs 1 FLAG; davor 19,60 €). -/
 theorem frage_eigenanteil :
     Freifahrten.eigenanteilCent ⟨2026, 9, 1⟩ 0 = some 2960 := by decide
 
@@ -56,7 +56,7 @@ theorem frage_verlorenes_buch : Schulbuecher.buchNochmals false true = false := 
     Inland, ordentlicher Schüler. -/
 theorem frage_privatschule :
     Schulbuecher.oeffentlichkeit false false true false false false = true ∧
-    Schulbuecher.anspruch ⟨2026, 9, 1⟩ true true true true false = some true := by decide
+    Schulbuecher.anspruch ⟨2026, 9, 1⟩ .regelschule ⟨0, 0, 0, 0⟩ true true true false = some true := by decide
 
 /-- **Frage:** Wir sind nach einem Brand unverschuldet in Not. Haben wir Anspruch auf Geld aus dem Familienhärteausgleich?
     **Antwort:** Nein, einen Rechtsanspruch gibt es nicht (§ 38a Abs 4 FLAG); gewährt werden kann eine Zuwendung. -/

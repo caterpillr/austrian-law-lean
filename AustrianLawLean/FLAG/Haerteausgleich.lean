@@ -36,7 +36,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 § 38a Abs 3 und 5 bis 8 (BGBl. I Nr. 23/2020) und Abs 9 bis 14 (BGBl. I Nr. 28/2020) gelten seit dem Tag nach ihrer
 Kundmachung (§ 55 Abs 44 und 46); der Stichtag „28. Februar“ in Abs 9 meint nach dem Zusammenhang das Jahr 2020 (**Lesart**,
 der Wortlaut nennt kein Jahr). Die COVID-Zuwendung nach Abs 9 ist eine abgeschlossene Maßnahme. Abs 1 bis 4 beschreiben die
-geltende Fassung; frühere Fassungen des Abs 3 sind nicht gelesen.
+geltende Fassung (`NOR40231913`, laut RIS in Kraft seit 1. April 2021; `pruefen` gibt davor `none`); frühere Fassungen des
+Abs 3 sind nicht gelesen.
 
 ## Rechtsprechung
 
@@ -44,11 +45,11 @@ Abfrage: `ris.py judikatur "FamLAG 1967 §38a" --gericht Vwgh`: 0 Treffer.
 
 ## Befunde
 
-* **Nie ein Anspruch (`kein_anspruch_nach_abs4`):** Auch wenn alle Voraussetzungen vorliegen, „kann“ der Bundesminister
-  gewähren.
-* **Die Einschränkung beim Flüchtling läuft für Drittstaatsangehörige leer (`fluechtling_als_drittstaat`):** Abs 3 nennt die
-  Flüchtlinge mit Dauerbleibeabsicht und daneben alle Drittstaatsangehörigen. Wer als Flüchtling eine Staatsangehörigkeit
-  außerhalb der EU hat, ist auch ohne Dauerbleibeabsicht Drittstaatsangehöriger (**Lesart** des Wortes).
+* **Nie ein Anspruch (§ 38a Abs 4):** Auch wenn alle Voraussetzungen vorliegen, „kann“ der Bundesminister gewähren; das
+  Ergebnis hat deshalb keinen Ausgang „Anspruch“.
+* **Die Einschränkung beim Flüchtling steht neben den Drittstaatsangehörigen:** Ein Flüchtling mit Staatsangehörigkeit
+  außerhalb der EU ohne Dauerbleibeaussicht fällt nach dem Wortsinn unter „Drittstaatsangehörige“, nach der Flüchtlingsklausel
+  nicht; das Modell gibt `offen`.
 * **§ 38b ist eine Sollgrenze:** Ein Darlehen über zehn Jahre hinaus ist damit nicht unzulässig; das Modell meldet nur die
   Abweichung.
 
@@ -67,11 +68,12 @@ Abfrage: `ris.py judikatur "FamLAG 1967 §38a" --gericht Vwgh`: 0 Treffer.
 * @nicht-modelliert 10008220/p38a/abs13: Betrauung der Länder, Nichtanrechnung auf andere Leistungen.
 * @nicht-modelliert 10008220/p38b/litc: Sonstige Geldzuwendungen ohne Grenze.
 * @nicht-modelliert 10008220/p38b/t1: Einleitung zur Aufzählung der Zuwendungsarten.
+* @nicht-modelliert 10008220/p38a/abs2/satz2: Die Zuwendung kann beiden Elternteilen gemeinsam gewährt werden: Befugnis ohne Voraussetzung über den gemeinsamen Haushalt hinaus.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 38a, 38b FLAG 1967 | `kein_anspruch_nach_abs4`, `fluechtling_als_drittstaat`, `covid_hoechstens_150_je_kind`
+-- Modultabelle: §§ 38a, 38b FLAG 1967 | `covid_hoechstens_150_je_kind`
 
 namespace AustrianLawLean.FLAG.Haerteausgleich
 
@@ -88,14 +90,16 @@ inductive Staat where
   | staatenlos (nurWohnsitzImInland fluechtling dauerhaft : Bool)
   deriving DecidableEq, Repr
 
-/-- § 38a Abs 3: Kann jemand Empfänger sein?
+/-- § 38a Abs 3: Kann jemand Empfänger sein? Für Flüchtlinge mit Staatsangehörigkeit außerhalb der EU, die nicht voraussichtlich
+    dauerhaft bleiben, ist es offen: Die Flüchtlingsklausel schließt sie nicht ein, „Drittstaatsangehörige“ nach dem Wortsinn
+    schon.
 
     @key 10008220/p38a/abs3 -/
-def empfaengerKreis : Staat → Bool
-  | .oesterreich => true
-  | .euMitglied => true
-  | .drittstaat _ _ => true
-  | .staatenlos nurInland fluechtling dauerhaft => nurInland || (fluechtling && dauerhaft)
+def empfaengerKreis : Staat → Wertung
+  | .oesterreich => .ja
+  | .euMitglied => .ja
+  | .drittstaat fluechtling dauerhaft => if fluechtling && !dauerhaft then .offen else .ja
+  | .staatenlos nurInland fluechtling dauerhaft => if nurInland || (fluechtling && dauerhaft) then .ja else .nein
 
 /-- Die Familie nach § 38a Abs 2 oder die werdende Mutter nach Abs 1. -/
 inductive Gruppe where
@@ -134,9 +138,9 @@ def abFassung : Datum := ⟨2021, 4, 1⟩
     @key 10008220/p38a/abs2/satz3
     @key 10008220/p38a/abs4 -/
 def pruefenHeute (f : Fall) : Ergebnis :=
-  if f.gruppe = .andere || !empfaengerKreis f.staat then .ausgeschlossen
+  if f.gruppe = .andere || empfaengerKreis f.staat = .nein then .ausgeschlossen
   else if f.besonderesEreignis = .nein || f.unverschuldet = .nein || f.inNot = .nein then .ausgeschlossen
-  else if f.besonderesEreignis = .ja && f.unverschuldet = .ja && f.inNot = .ja then .gewaehrungMoeglich
+  else if empfaengerKreis f.staat = .ja && f.besonderesEreignis = .ja && f.unverschuldet = .ja && f.inNot = .ja then .gewaehrungMoeglich
   else .offen
 
 /-- Wie `pruefenHeute`, mit dem Stichtag der modellierten Fassung. -/
@@ -144,7 +148,7 @@ def pruefen (stichtag : Datum) (f : Fall) : Option Ergebnis :=
   if Datum.lt stichtag abFassung then none else some (pruefenHeute f)
 
 /-- § 38a Abs 9 und 14: COVID-19-Zuwendung für arbeitslose Eltern in Cent. `none`, wenn eine Voraussetzung fehlt (der Text
-    „sollen … erhalten können“ gibt auch dann keinen Anspruch). Monate über drei zählen nicht.
+    Absatz spricht von „Anspruchsberechtigt sind Eltern …“; das Modell rechnet nur die Höhe). Monate über drei zählen nicht.
 
     @key 10008220/p38a/abs9
     @key 10008220/p38a/abs14 -/
@@ -167,14 +171,8 @@ def zuschussImSoll (zuschussCent bruttoCent : Nat) : Bool := decide (2 * zuschus
 
 /-! ## Sätze -/
 
-/-- § 38a Abs 4: Auch bei allen Voraussetzungen kommt das Modell nie weiter als zur Möglichkeit der Gewährung. -/
-theorem kein_anspruch_nach_abs4 (f : Fall) :
-    pruefenHeute f = .ausgeschlossen ∨ pruefenHeute f = .gewaehrungMoeglich ∨ pruefenHeute f = .offen := by
-  cases h : pruefenHeute f <;> simp
-
-/-- § 38a Abs 3 (Lesart): Ein Flüchtling mit Staatsangehörigkeit außerhalb der EU gehört auch ohne Dauerbleibeabsicht zum
-    Kreis. -/
-theorem fluechtling_als_drittstaat : empfaengerKreis (.drittstaat true false) = true := rfl
+/-- § 38a Abs 3 (offene Lesart): Flüchtling aus einem Drittstaat ohne Dauerbleibeaussicht. Ausgewiesen: Entfaltung. -/
+theorem fluechtling_als_drittstaat : empfaengerKreis (.drittstaat true false) = .offen := rfl
 
 /-- § 38a Abs 9: höchstens 150 € je Kind. -/
 theorem covid_hoechstens_150_je_kind (a b c d e : Bool) (k m v : Nat) (h : covidCent a b c d e k m = some v) :
@@ -201,8 +199,10 @@ example : pruefenHeute { musterFall with unverschuldet := .nein } = .ausgeschlos
 example : pruefenHeute { musterFall with gruppe := .andere } = .ausgeschlossen ∧
     pruefenHeute { musterFall with gruppe := .werdendeMutter } = .gewaehrungMoeglich ∧
     pruefenHeute { musterFall with staat := .staatenlos false false false } = .ausgeschlossen := by decide
-example : empfaengerKreis (.staatenlos true false false) = true ∧ empfaengerKreis (.staatenlos false true true) = true ∧
-    empfaengerKreis (.staatenlos false true false) = false := by decide
+example : empfaengerKreis (.staatenlos true false false) = .ja ∧ empfaengerKreis (.staatenlos false true true) = .ja ∧
+    empfaengerKreis (.staatenlos false true false) = .nein ∧ empfaengerKreis (.drittstaat true true) = .ja ∧
+    empfaengerKreis (.drittstaat false false) = .ja := by decide
+example : pruefenHeute { musterFall with staat := .drittstaat true false } = .offen := by decide
 example : covidCent true true true false false 2 3 = some 30000 ∧ covidCent true true true false false 2 5 = some 30000 ∧
     covidCent true true true false true 2 3 = none ∧ covidCent true true true true false 2 3 = none ∧
     covidCent false true true false false 2 3 = none ∧ covidCent true false true false false 2 3 = none ∧

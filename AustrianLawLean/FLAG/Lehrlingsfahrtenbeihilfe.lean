@@ -52,7 +52,8 @@ Betrag gilt: `verbundHoechstensCent` gibt für 2026 `none` und rechnet ab 2027. 
 
 ## Rechtsprechung
 
-Abfragen: `ris.py judikatur "FamLAG 1967 §30m" --gericht Vwgh` und `§30p`: 0 Treffer.
+Abfragen: `ris.py judikatur "FamLAG 1967 §30m" --gericht Vwgh`, `§30o` und `§30p`: 0 Treffer; `§30n`: 1 Treffer (VwGH
+2004/15/0008, `ECLI:AT:VWGH:2006:2004150008.X02`, zur Lehrlingsfreifahrt vor Einführung der Heimfahrtbeihilfe des § 30n Abs 2).
 
 ## Befunde
 
@@ -69,6 +70,9 @@ Abfragen: `ris.py judikatur "FamLAG 1967 §30m" --gericht Vwgh` und `§30p`: 0 T
 * **§ 30o Abs 4 Satz 2** nennt 1/12 des verminderten Preises je Anspruchsmonat, wenn der Anspruch nicht das „gesamte
   Kalenderjahr“ erfasst; Satz 1 lässt aber höchstens elf Monate zu. Ob elf Anspruchsmonate das gesamte Jahr sind (Höchstbetrag
   voll) oder nicht (11/12), sagt der Wortlaut nicht: `verbundCent` nimmt das als Wertung `ganzesJahr`.
+* **§ 30o Abs 5 Satz 2 und 4** (»zustehende monatliche Pauschalabgeltung«): Das Modell wählt die Stufe nach der Länge des
+  Restwegs bzw. der Reststrecke (Satz 4 stellt auf die Reststrecke ab). Die Gegenlesart nimmt die ganze Strecke; bei 2 001 m
+  Restweg von 12 km gibt das Modell 24 €, die Gegenlesart 36 € (Beispiel).
 * **§ 30o Abs 4 Satz 3** (kein weiterer Abzug bei nachgewiesenem Eigenanteil): Das Modell liest ihn so, dass dann der Preis
   nicht um 29,60 € vermindert wird. Der Satz spricht vom Abzug „von der auszuzahlenden Fahrtenbeihilfe“.
 * **§ 30p Abs 1 Satz 3:** Das Fristende am 31. Dezember wird nach § 108 Abs 3 BAO verschoben (wie bei der Schulfahrtbeihilfe).
@@ -180,20 +184,27 @@ def monateHoechstens (verbund : Bool) : Nat := if verbund then 11 else 9
 def verbundHoechstensCent (jahr passCent : Nat) (eigenanteilNachgewiesen : Bool) : Option Nat :=
   if jahr < 2027 then none else some (if eigenanteilNachgewiesen then passCent else passCent - 2960)
 
-/-- § 30o Abs 4: Betrag für `monate` Anspruchsmonate. `ganzesJahr` sagt, ob der Anspruch „das gesamte Kalenderjahr“ erfasst.
-    Sonst je Monat ein Zwölftel; ergibt das keinen vollen Cent, `none` (keine Rundungsregel). `none` auch bei mehr als elf
-    Monaten.
+/-- § 30o Abs 4: Betrag für `monate` Anspruchsmonate; `stufeCent` ist der Monatsbetrag nach § 30n. Erfasst der Anspruch „das
+    gesamte Kalenderjahr“ (`ganzesJahr`), steht „nach § 30n“ der Monatsbetrag zu, „höchstens“ der verminderte Preis (Satz 1).
+    Sonst je Monat ein Zwölftel des verminderten Preises (Satz 2). Liegt dieses Zwölftel-Ergebnis über dem, was § 30n gäbe,
+    ist offen, ob Satz 1 auch hier begrenzt: `none`. `none` auch, wenn kein voller Cent entsteht (keine Rundungsregel), bei mehr
+    als elf Monaten und wenn bei offenem `ganzesJahr` die beiden Ergebnisse verschieden sind.
 
     @key 10008220/p30o/abs4/satz2 -/
-def verbundCent (jahr passCent monate : Nat) (eigenanteilNachgewiesen : Bool) (ganzesJahr : Wertung.Wertung) : Option Nat :=
+def verbundCent (jahr passCent stufeCent monate : Nat) (eigenanteilNachgewiesen : Bool) (ganzesJahr : Wertung.Wertung) :
+    Option Nat :=
   if 11 < monate then none else
   match verbundHoechstensCent jahr passCent eigenanteilNachgewiesen with
   | none => none
   | some h =>
+    let voll := min (stufeCent * monate) h
+    let anteil : Option Nat :=
+      if (h * monate) % 12 ≠ 0 then none
+      else if h * monate / 12 ≤ stufeCent * monate then some (h * monate / 12) else none
     match ganzesJahr with
-    | .ja => some h
-    | .nein => if (h * monate) % 12 ≠ 0 then none else some (h * monate / 12)
-    | .offen => if (h * monate) % 12 ≠ 0 then none else if h * monate / 12 = h then some h else none
+    | .ja => some voll
+    | .nein => anteil
+    | .offen => if anteil = some voll then anteil else none
 
 /-- § 30o Abs 5 Satz 2: Aufstockung für einen Restweg zur Ausbildungsstätte, der beim Pauschalpreis-Fahrausweis bleibt: über
     2 km der Betrag nach § 30n Abs 1 für die Länge des Restwegs; sonst keine.
@@ -284,11 +295,16 @@ example : zweitunterkunftCent ⟨2026, 1, 1⟩ 50000 = some 1900 ∧ zweitunterk
 
 example : hoechsterCent [1900, 3200] = 3200 ∧ hoechsterCent [] = 0 := by decide
 
-/-- Fahrausweis zu 500 € im Jahr 2027, neun Monate: höchstens 470,40 €, anteilig 352,80 €. -/
+/-- Fahrausweis zu 500 € im Jahr 2027, 36 € je Monat (12 km), neun Monate: höchstens 470,40 €; der ganze Anspruch nach § 30n
+    sind 324 €; das Zwölftel-Ergebnis 352,80 € liegt darüber, also offen. Mit 48 € je Monat bleibt es. -/
 example : verbundHoechstensCent 2027 50000 false = some 47040 ∧ verbundHoechstensCent 2027 50000 true = some 50000 ∧
-    verbundHoechstensCent 2026 50000 false = none ∧ verbundCent 2027 50000 9 false .nein = some 35280 ∧
-    verbundCent 2027 50000 11 false .ja = some 47040 ∧ verbundCent 2027 50000 11 false .offen = none ∧
-    verbundCent 2027 50000 12 false .ja = none := by decide
+    verbundHoechstensCent 2026 50000 false = none ∧ verbundCent 2027 50000 3600 9 false .ja = some 32400 ∧
+    verbundCent 2027 50000 3600 9 false .nein = none ∧ verbundCent 2027 50000 4800 9 false .nein = some 35280 ∧
+    verbundCent 2027 50000 4800 11 false .ja = some 47040 ∧ verbundCent 2027 50000 4800 11 false .offen = none ∧
+    verbundCent 2027 50000 3600 0 false .ja = some 0 ∧ verbundCent 2027 50000 3600 12 false .ja = none := by decide
+
+/-- Lesart und Gegenlesart zum Restweg: Stufe nach dem Restweg (2 001 m) oder nach der ganzen Strecke (12 km). -/
+example : restwegCent ⟨2026, 9, 1⟩ 2001 5 = some 2400 ∧ pauschbetragCent ⟨2026, 9, 1⟩ 12000 5 = some 3600 := by decide
 
 example : restwegCent ⟨2026, 9, 1⟩ 2000 5 = some 0 ∧ restwegCent ⟨2026, 9, 1⟩ 2001 5 = some 2400 ∧
     restwegCent ⟨2026, 9, 1⟩ 12000 5 = some 3600 := by decide
@@ -300,5 +316,11 @@ example :
     antragsfrist {} 2026 (tagNr 2026 12 31) = .zuFrueh ∧
     antragsfrist {} 2026 (tagNr 2027 12 31) = .rechtzeitig ∧
     antragsfrist {} 2026 (tagNr 2028 1 1) = .verspaetet := by decide
+
+/-- Verschiebung: Der 31. Dezember 2028 ist ein Sonntag, der 1. Jänner 2029 ein Feiertag (im Kalender); letzter Tag ist der
+    2. Jänner 2029. -/
+example :
+    antragsfrist ⟨[tagNr 2029 1 1], []⟩ 2027 (tagNr 2029 1 2) = .rechtzeitig ∧
+    antragsfrist ⟨[tagNr 2029 1 1], []⟩ 2027 (tagNr 2029 1 3) = .verspaetet := by decide
 
 end AustrianLawLean.FLAG.Lehrlingsfahrtenbeihilfe

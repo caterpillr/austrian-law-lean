@@ -55,7 +55,9 @@ Abfragen: `ris.py judikatur "FamLAG 1967 §30f" --gericht Vwgh` (6 Treffer), `§
 * **VwGH 2003/15/0134, 26. 1. 2006** (`ECLI:AT:VWGH:2006:2003150134.X01`): »Fahrten zwischen der Familienwohnung und der
   Schule sind daher nicht untauglich, dem Tatbestandsmerkmal "Fahrten zwischen Wohnung im Inland und der Schule" iSd § 30f
   Abs 2 FLAG subsumiert zu werden.« Das gilt nach VwGH 2004/15/0008 (`ECLI:AT:VWGH:2006:2004150008.X02`) sinngemäß für
-  Lehrlingsfreifahrten.
+  Lehrlingsfreifahrten. Beide Entscheidungen grenzen das ein: Sie gelten für Zeiträume vor Wiedereinführung der
+  Heimfahrtbeihilfe (1. September 2002, BGBl. I Nr. 158/2002; `ECLI:AT:VWGH:2006:2003150134.X02`). Für die heutige Lage
+  mit Zweitunterkunft gibt das Modell deshalb `offen`.
 * **VwGH 82/14/0050, 4. 5. 1982** (`ECLI:AT:VWGH:1982:1982140050.X01`, alte Rechtslage): Ersatz nach § 30h Abs 2 bei
   falscher Angabe des Wohnorts, wenn für den Vater Anspruch auf Schulfahrtbeihilfe besteht; nach 2003/15/0134 ist das
   Argument gegen die Freifahrt neben der Heimfahrtbeihilfe mit deren Entfall weggefallen.
@@ -71,7 +73,8 @@ Abfragen: `ris.py judikatur "FamLAG 1967 §30f" --gericht Vwgh` (6 Treffer), `§
 ## Nicht modelliert
 
 * Die Verträge des Bundes mit Verkehrsunternehmen und Verbünden (§ 30f Abs 1, 3, 5, 6, 7; § 30j Abs 1, 3): Ermächtigungen.
-  Ob es für eine Strecke einen Vertrag gibt, prüft das Modell nicht: `erfuellt` heißt nur, dass die Voraussetzungen vorliegen.
+  Die Bedingung des § 30f Abs 3 lit a (kein geeignetes öffentliches Verkehrsmittel) und der Deckel in lit b
+  sind nicht geprüft. Ob es für eine Strecke einen Vertrag gibt, prüft das Modell nicht: `erfuellt` heißt nur, dass die Voraussetzungen vorliegen.
 * § 30g Abs 2 und 3, § 30k Abs 2 und 3, § 30i (Unpfändbarkeit, Gebührenfreiheit): Vordrucke, Kosten, Gebühren.
 * Die Verjährungsfrist von zwei Jahren (§ 30h Abs 4) als Fristenrechnung (§ 31 VStG, Beginn und Ende).
 * § 30h Abs 1 (Rückzahlung der Schulfahrtbeihilfe) und Abs 3 (Aufsichtsweisung bei Unbilligkeit).
@@ -92,6 +95,8 @@ Abfragen: `ris.py judikatur "FamLAG 1967 §30f" --gericht Vwgh` (6 Treffer), `§
 * @nicht-modelliert 10008220/p30h/abs2/satz4-5: Rechtsmittel und sinngemäße Anwendung der BAO.
 * @nicht-modelliert 10008220/p30k/abs1/satz1-3: Amtlicher Vordruck und Bestätigung des Arbeitgebers.
 * @nicht-modelliert 10008220/p30h/abs4/satz3: Verjährungsfrist von zwei Jahren, nicht als Fristenrechnung geführt.
+* @nicht-modelliert 10008220/p30f/abs3/litb: Kostenersatz an Gemeinden und Schulerhalter.
+* @nicht-modelliert 10008220/p30j/abs1/lita: Bedingung an die Entwicklung der Lehrlingstarife (Verhältnis Bund und Verkehrsunternehmen).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -110,19 +115,22 @@ def abFassung : Datum := ⟨2026, 9, 1⟩
 inductive Start where
   /-- Die Wohnung am Familienwohnort. -/
   | familienwohnung
+  /-- Die Wohnung am Familienwohnort, während daneben eine Zweitunterkunft am Schulort bewohnt wird. -/
+  | familienwohnungBeiZweitunterkunft
   /-- Eine Zweitunterkunft am Ort oder nahe der Schule. -/
   | zweitunterkunft
   /-- Kein Wohnort im Inland. -/
   | andere
   deriving DecidableEq, Repr
 
-/-- § 30f Abs 2: Fahrt „zwischen der Wohnung im Inland und der Schule“. Die Familienwohnung zählt auch bei einer
-    Zweitunterkunft (VwGH 2003/15/0134). Für die Fahrt von der Zweitunterkunft aus nennt der Wortlaut nichts Eigenes und eine
-    Entscheidung zur heutigen Fassung wurde nicht gelesen: offen.
+/-- § 30f Abs 2: Fahrt „zwischen der Wohnung im Inland und der Schule“. Mit Zweitunterkunft ist sowohl die Fahrt von der
+    Familienwohnung als auch von der Zweitunterkunft aus offen: VwGH 2003/15/0134 zählt die Familienwohnung nur für Zeiträume
+    vor dem 1. September 2002 ausdrücklich mit; seither gibt es wieder eine Heimfahrtbeihilfe (§ 30c Abs 4).
 
     @key 10008220/p30f/abs2/satz1 -/
 def wohnungImInland : Start → Wertung.Wertung
   | .familienwohnung => .ja
+  | .familienwohnungBeiZweitunterkunft => .offen
   | .zweitunterkunft => .offen
   | .andere => .nein
 
@@ -211,14 +219,22 @@ def schueler (stichtag : Datum) (s : Schueler) : Ergebnis :=
       | .ja, .ja => .erfuellt
       | _, _ => .offen
 
-/-- § 30f Abs 1 und Abs 3 lit a (für Lehrlinge je Lehrjahr § 30j Abs 1 lit b, ohne Anrechnung): Eigenanteil in Cent, nach Anrechnung dessen, was schon nach Abs 3 für
+/-- § 30f Abs 1 und Abs 3 lit a Eigenanteil für ein Schuljahr in Cent, nach Anrechnung dessen, was schon nach Abs 3 für
     dieses Schuljahr geleistet wurde.
 
     @key 10008220/p30f/abs1/satz1
-    @key 10008220/p30f/abs3
-    @key 10008220/p30j/abs1 -/
+    @key 10008220/p30f/abs3/lita -/
 def eigenanteilCent (stichtag : Datum) (schonNachAbs3Cent : Nat) : Option Nat :=
   if Datum.lt stichtag abFassung then none else some (2960 - schonNachAbs3Cent)
+
+/-- § 30j Abs 1 lit b: Eigenanteil des Lehrlings für ein Lehrjahr in Cent. `none` für ein vor dem 1. September 2026 begonnenes
+    Lehrjahr: § 55 Abs 69 Z 3 ordnet die Anwendung „ab dem Schuljahr 2026/27“ an und sagt nichts über laufende Lehrjahre.
+
+    @key 10008220/p30j/abs1/litb -/
+def eigenanteilLehrjahrCent (lehrjahrBeginn : Datum) : Option Nat :=
+  if Datum.lt lehrjahrBeginn abFassung then none else some 2960
+
+example : eigenanteilLehrjahrCent ⟨2026, 9, 1⟩ = some 2960 ∧ eigenanteilLehrjahrCent ⟨2026, 8, 31⟩ = none := by decide
 
 /-- Tatsachen zu einem Lehrling. -/
 structure Lehrling where
@@ -347,7 +363,8 @@ example : schueler ⟨2026, 9, 7⟩ { musterSchueler with volljaehrig := true } 
     .ausgeschlossen .keineFamilienbeihilfe := by decide
 example : schueler ⟨2026, 9, 7⟩ { musterSchueler with atEwrCh := false } =
     .ausgeschlossen .keineFinanzamtsbestaetigung := by decide
-example : schueler ⟨2026, 9, 7⟩ { musterSchueler with start := .zweitunterkunft } = .offen := by decide
+example : schueler ⟨2026, 9, 7⟩ { musterSchueler with start := .zweitunterkunft } = .offen ∧
+    schueler ⟨2026, 9, 7⟩ { musterSchueler with start := .familienwohnungBeiZweitunterkunft } = .offen := by decide
 example : schueler ⟨2026, 9, 7⟩ { musterSchueler with start := .andere } = .ausgeschlossen .keinWeg := by decide
 example : schueler ⟨2026, 9, 7⟩ { musterSchueler with andereUnentgeltlich := true } =
     .ausgeschlossen .andereBefoerderung := by decide

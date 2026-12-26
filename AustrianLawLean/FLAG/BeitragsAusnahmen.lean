@@ -53,7 +53,7 @@ Abfrage für § 41 bereits in `AustrianLawLean.FLAG.Dienstgeberbeitrag` (0 Treff
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 41 Abs 3, 4 und 6 FLAG 1967 | `zwei_dienstnehmer_kein_freibetrag`, `ausnahme_unter_die_freigrenze`, `grundlageRoh_append`
+-- Modultabelle: § 41 Abs 3, 4 und 6 FLAG 1967 | `zwei_dienstnehmer_kein_freibetrag`, `ausnahme_unter_die_freigrenze`, `beguenstigt_zaehlt_nicht`
 
 namespace AustrianLawLean.FLAG.BeitragsAusnahmen
 
@@ -124,7 +124,7 @@ def grundlageRoh (jahr : Nat) (ds : List Dienstnehmer) : Nat :=
   (ds.map (anteilHundertstel jahr)).sum / 100
 
 /-- § 41 Abs 4 letzter Satz, Abs 5 und 6: Der Dienstgeberbeitrag eines Monats in Cent. `neugruendung` ist die Wertung, ob nach
-    dem NeuFöG nicht erhoben wird. `none`, wenn sie offen ist, oder für Jahre vor 2024.
+    dem NeuFöG nicht erhoben wird. `none`, wenn sie offen ist und es darauf ankommt, oder für Jahre vor 2024.
 
     @key 10008220/p41/abs6 -/
 def beitragCent (jahr : Nat) (ds : List Dienstnehmer) (neugruendung : Wertung) : Option Nat :=
@@ -132,13 +132,14 @@ def beitragCent (jahr : Nat) (ds : List Dienstnehmer) (neugruendung : Wertung) :
   else match neugruendung with
     | .ja => some 0
     | .nein => some (Dienstgeberbeitrag.grundlage (grundlageRoh jahr ds) * Dienstgeberbeitrag.satz jahr / 1000)
-    | .offen => none
+    | .offen =>
+      if Dienstgeberbeitrag.grundlage (grundlageRoh jahr ds) * Dienstgeberbeitrag.satz jahr / 1000 = 0 then some 0 else none
 
 /-! ## Sätze -/
 
 /-- Die Grundlage setzt sich aus den Anteilen der Dienstnehmer zusammen: Wer eine Gruppe in zwei teilt, erhält vor dem Runden
     dieselbe Summe. -/
-theorem grundlageRoh_append (jahr : Nat) (a b : List Dienstnehmer) :
+theorem anteile_append (jahr : Nat) (a b : List Dienstnehmer) :
     ((a ++ b).map (anteilHundertstel jahr)).sum =
       (a.map (anteilHundertstel jahr)).sum + (b.map (anteilHundertstel jahr)).sum := by
   simp
