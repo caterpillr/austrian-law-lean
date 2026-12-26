@@ -39,11 +39,13 @@ Jede Funktion nimmt den Tag (`stichtag`) und gibt vor dem Inkrafttreten der mode
 Gesucht am 26. Dezember 2026 im RIS nach der Norm ‚VeranstaltungsG Tir 2003‘ (VwGH 15, LVwG 31 Treffer; die Rechtssätze des VwGH zu
 §§ 2, 16 und 32 gelesen). Zu § 2 Abs 4: Als Täter kommt nur der gesetzlich definierte Veranstalter in Betracht
 »und nicht etwa ein "tatsächlicher" Veranstalter sein kann« (VwGH 2005/05/0150, ECLI:AT:VWGH:2007:2005050150.X01; zu § 32 Abs 1
-lit d der damaligen Fassung). Zu § 2 Abs 7: Ob ein Geldspielautomat vorliegt, ist nach § 2 Abs 7 und § 19 Abs 1 lit b zu
+lit d der damaligen Fassung). Zu § 2 Abs 7 in der damaligen Fassung (Geldspielautomat, nicht der heutige Glücksspielautomat): Ob ein Geldspielautomat vorliegt, ist nach § 2 Abs 7 und § 19 Abs 1 lit b zu
 beurteilen; »diese Gesetzesbestimmungen räumen keinerlei Ermessen ein.« (VwGH 2005/05/0062, ECLI:AT:VWGH:2007:2005050062.X02).
 
 ## Annahmen und Lesarten
 
+0. **Geltung:** Vorausgesetzt ist eine öffentliche Veranstaltung, für die das Gesetz gilt; die Ausnahmen des § 1 Abs 2 und 3
+   sind nicht modelliert.
 1. **Öffentlichkeit:** Abs 2 lit a und b werden als abschließende Liste gelesen (*Lesart*: „gilt als öffentlich, wenn“ nennt
    hinreichende Fälle; der Gegenschluss ist eine Lesart). Satz 2 (Vereinigung für ihre Mitglieder) ist ein eigener Fall.
 2. **Spielautomat und Glücksspielautomat:** Die Entscheidung über das Ergebnis „ausschließlich oder überwiegend vom Zufall“ ist eine
@@ -51,7 +53,9 @@ beurteilen; »diese Gesetzesbestimmungen räumen keinerlei Ermessen ein.« (VwGH
    lit b auch nicht (Gewinn oder Verlust nicht überwiegend zufallsabhängig): Das Ergebnis ist `keiner` (*Lesart* aus den beiden
    Definitionen; die Einordnung nach dem Glücksspielgesetz ist nicht modelliert).
 3. **Gewinnerwartung (Abs 7 Satz 2):** Sie ersetzt für den Glücksspielautomaten das Ausfolgen oder In-Aussicht-Stellen, nicht für
-   Abs 6 lit b (der Satz spricht nur vom Glücksspielautomaten).
+   Abs 6 lit b (der Satz spricht nur vom Glücksspielautomaten). Lässt ein Gerät ohne Leistung eine Gewinnerzielung erwarten und
+   ist es nicht danach Glücksspielautomat, ist das Ergebnis `offen`.
+4. **Abs 6 lit a:** Ohne Leistung ist ein Gerät gegen Entgelt nur dann Spielautomat, wenn es der Unterhaltung dient (Eingabe).
 
 ## Befunde
 
@@ -117,8 +121,8 @@ inductive Veranstalter where
 
 /-- Die drei Fälle des § 2 Abs 4. -/
 inductive Art where
-  /-- lit a: anmeldepflichtig; `untersagt`: der Person wurde die Veranstaltung untersagt. -/
-  | anmeldepflichtig (untersagt : Bool)
+  /-- lit a: anmeldepflichtig; `angemeldet`: die Person hat sie angemeldet; `untersagt`: sie wurde ihr untersagt. -/
+  | anmeldepflichtig (angemeldet untersagt : Bool)
   /-- lit b: nicht anmeldepflichtig in Gebäuden (§ 4 Abs 2 lit a). -/
   | inGebaeuden (imGewerbebetrieb : Bool)
   /-- lit c: sonstige nicht anmeldepflichtige; `auftretenderKlar`: es steht fest, wer als Veranstalter auftritt oder anzusehen ist. -/
@@ -130,8 +134,8 @@ def veranstalter (stichtag : Datum) : Art → Option Veranstalter
   | a =>
     if Datum.le fassung2 stichtag then
       some (match a with
-        | .anmeldepflichtig false => .anmelder
-        | .anmeldepflichtig true => .nichtBestimmt
+        | .anmeldepflichtig true false => .anmelder
+        | .anmeldepflichtig _ _ => .nichtBestimmt
         | .inGebaeuden true => .gewerbeinhaber
         | .inGebaeuden false => .eigentuemer
         | .sonstige true => .auftretender
@@ -150,6 +154,8 @@ inductive Geraet where
 /-- Die Tatsachen eines Geräts mit mechanischen oder elektronischen Vorrichtungen. -/
 structure Geraetelage where
   gegenEntgelt : Bool
+  /-- Abs 6 lit a: das Gerät dient nur der Unterhaltung. -/
+  dientNurUnterhaltung : Bool
   /-- Eine vermögenswerte Leistung wird ausgefolgt oder in Aussicht gestellt. -/
   leistung : Bool
   /-- Abs 7 Satz 2: Art und Beschaffenheit lassen eine Gewinnerzielung erwarten, obwohl Hinweise sie ausschließen. -/
@@ -160,16 +166,22 @@ structure Geraetelage where
   zentralseitig : Bool
   deriving Repr
 
-/-- § 2 Abs 6 und 7. Ein Gerät ohne Entgelt ist keines von beiden. -/
+/-- § 2 Abs 6 und 7. Ein Gerät ohne Entgelt ist keines von beiden. Ohne Leistung ist es nach Abs 6 lit a Spielautomat, wenn es
+nur der Unterhaltung dient; lässt es nach seiner Art eine Gewinnerzielung erwarten, ohne Glücksspielautomat zu sein, ist `offen`
+(*Lesart*: ob es dann noch „nicht der Erzielung einer vermögenswerten Leistung dient“, sagt § 2 nicht). -/
 def einstufung (stichtag : Datum) (g : Geraetelage) : Option Geraet :=
   if Datum.le fassung2 stichtag then
     some (if !g.gegenEntgelt then .keiner
-      else if !(g.leistung || g.gewinnerwartung) then .spielautomat
-      else match g.zufall with
+      else if g.leistung then
+        match g.zufall with
         | .ja => if g.zentralseitig then .keiner else .gluecksspielautomat
-        -- ohne ausgefolgte oder in Aussicht gestellte Leistung bleibt Abs 6 lit a
         | .nein => .spielautomat
-        | .offen => .offen)
+        | .offen => .offen
+      else if g.gewinnerwartung then
+        match g.zufall with
+        | .ja => if g.zentralseitig then .offen else .gluecksspielautomat
+        | _ => .offen
+      else if g.dientNurUnterhaltung then .spielautomat else .keiner)
   else none
 
 /-- § 2 Abs 9: Werden die Kutschen an öffentlichen Orten bereitgehalten, ist es ein Fiakerunternehmen, sonst ein
@@ -203,8 +215,9 @@ structure Fahrer where
 /-- § 33 Abs 8: Darf die Person auch ohne Lenkberechtigung verwendet werden? -/
 def altfahrer (f : Fahrer) : Bool := decide (180 < f.tageVorInkrafttreten)
 
-/-- § 16 Abs 6 mit § 33 Abs 8: Darf die Person im Fahrdienst verwendet werden? `pferde`: Fiaker- oder Pferdemietwagenunternehmen. -/
-def fahrdienstZulaessig (stichtag : Datum) (pferde : Bool) (f : Fahrer) : Option Wertung :=
+/-- § 16 Abs 6 mit § 33 Abs 8: Erfüllt die Person die Voraussetzungen für den Fahrdienst? „darf nur“: `nein` schließt die Verwendung
+aus, `ja` heißt nur, dass diese Voraussetzungen vorliegen. `pferde`: Fiaker- oder Pferdemietwagenunternehmen. -/
+def fahrdienstVoraussetzungen (stichtag : Datum) (pferde : Bool) (f : Fahrer) : Option Wertung :=
   if Datum.le fassung16 stichtag then
     some (Wertung.und (Wertung.und (Wertung.und (Wertung.ofBool f.volljaehrig) f.entscheidungsfaehig)
       (Wertung.ofBool (f.lenkberechtigungPkw || altfahrer f)))
@@ -219,13 +232,13 @@ theorem zentrale_entscheidung_keiner (s : Datum) (g : Geraetelage) (hs : Datum.l
 /-- § 33 Abs 8: Ein Altfahrer mit mehr als 180 Tagen braucht keine Lenkberechtigung; alles andere gilt. -/
 theorem fahrdienst_altfall (s : Datum) (pferde : Bool) (f : Fahrer) (hs : Datum.le fassung16 s = true)
     (ha : 180 < f.tageVorInkrafttreten) (hv : f.volljaehrig = true) (he : f.entscheidungsfaehig = .ja)
-    (hp : f.mitPferdenVertraut = .ja) : fahrdienstZulaessig s pferde f = some .ja := by
-  cases pferde <;> simp [fahrdienstZulaessig, altfahrer, hs, ha, hv, he, hp, Wertung.und, Wertung.ofBool]
+    (hp : f.mitPferdenVertraut = .ja) : fahrdienstVoraussetzungen s pferde f = some .ja := by
+  cases pferde <;> simp [fahrdienstVoraussetzungen, altfahrer, hs, ha, hv, he, hp, Wertung.und, Wertung.ofBool]
 
 /-- Ein Stichtag für die Beispiele. -/
 def beispielTag : Datum := { jahr := 2027, monat := 7, tag := 10 }
 
-/-- Vereinsfest nur für Mitglieder, die schon länger dabei sind: nicht öffentlich. -/
+/-- Vereinsfest, zu dem nur persönlich Geladene kommen, ohne Entgelt und Vorteil, mit Mitgliedschaft nicht nur zur Teilnahme. -/
 def beispielVereinsfest : Zugang :=
   { nichtPersoenlichGeladene := false, entgelt := false, vorteil := false, mitgliedschaftNurZurTeilnahme := false }
 
@@ -235,8 +248,9 @@ example : oeffentlich beispielTag { beispielVereinsfest with nichtPersoenlichGel
 example : oeffentlich beispielTag { beispielVereinsfest with entgelt := true } = some true := by decide +kernel
 example : oeffentlich beispielTag { beispielVereinsfest with vorteil := true } = some true := by decide +kernel
 example : oeffentlich ⟨2014, 1, 30⟩ beispielVereinsfest = none := by decide +kernel
-example : veranstalter beispielTag (.anmeldepflichtig false) = some .anmelder := by decide +kernel
-example : veranstalter beispielTag (.anmeldepflichtig true) = some .nichtBestimmt := by decide +kernel
+example : veranstalter beispielTag (.anmeldepflichtig true false) = some .anmelder := by decide +kernel
+example : veranstalter beispielTag (.anmeldepflichtig true true) = some .nichtBestimmt := by decide +kernel
+example : veranstalter beispielTag (.anmeldepflichtig false false) = some .nichtBestimmt := by decide +kernel
 example : veranstalter beispielTag (.inGebaeuden true) = some .gewerbeinhaber := by decide +kernel
 example : veranstalter beispielTag (.inGebaeuden false) = some .eigentuemer := by decide +kernel
 example : veranstalter beispielTag (.sonstige true) = some .auftretender := by decide +kernel
@@ -244,13 +258,18 @@ example : veranstalter beispielTag (.sonstige false) = some .betriebsanlagenInha
 
 /-- Ein Gerät mit Geldgewinn, dessen Ausgang im Gerät vom Zufall entschieden wird. -/
 def beispielGeraet : Geraetelage :=
-  { gegenEntgelt := true, leistung := true, gewinnerwartung := false, zufall := .ja, zentralseitig := false }
+  { gegenEntgelt := true, dientNurUnterhaltung := false, leistung := true, gewinnerwartung := false, zufall := .ja, zentralseitig := false }
 
 example : einstufung beispielTag beispielGeraet = some .gluecksspielautomat := by decide +kernel
 example : einstufung beispielTag { beispielGeraet with zentralseitig := true } = some .keiner := by decide +kernel
 example : einstufung beispielTag { beispielGeraet with zufall := .nein } = some .spielautomat := by decide +kernel
 example : einstufung beispielTag { beispielGeraet with zufall := .offen } = some .offen := by decide +kernel
-example : einstufung beispielTag { beispielGeraet with leistung := false } = some .spielautomat := by decide +kernel
+example : einstufung beispielTag { beispielGeraet with leistung := false, dientNurUnterhaltung := true } = some .spielautomat := by
+  decide +kernel
+/-- Ein Warenautomat: keine Leistung im Sinn der Spiele, dient nicht der Unterhaltung. -/
+example : einstufung beispielTag { beispielGeraet with leistung := false } = some .keiner := by decide +kernel
+example : einstufung beispielTag { beispielGeraet with leistung := false, gewinnerwartung := true, zufall := .nein } = some .offen := by
+  decide +kernel
 example : einstufung beispielTag { beispielGeraet with leistung := false, gewinnerwartung := true } = some .gluecksspielautomat := by
   decide +kernel
 example : einstufung beispielTag { beispielGeraet with gegenEntgelt := false } = some .keiner := by decide +kernel
@@ -264,18 +283,18 @@ def beispielAltfahrer : Fahrer :=
   { volljaehrig := true, entscheidungsfaehig := .ja, lenkberechtigungPkw := false, mitPferdenVertraut := .ja,
     tageVorInkrafttreten := 181 }
 
-example : fahrdienstZulaessig beispielTag true beispielAltfahrer = some .ja := by decide +kernel
-example : fahrdienstZulaessig beispielTag true { beispielAltfahrer with tageVorInkrafttreten := 180 } = some .nein := by decide +kernel
-example : fahrdienstZulaessig beispielTag true { beispielAltfahrer with mitPferdenVertraut := .nein } = some .nein := by
+example : fahrdienstVoraussetzungen beispielTag true beispielAltfahrer = some .ja := by decide +kernel
+example : fahrdienstVoraussetzungen beispielTag true { beispielAltfahrer with tageVorInkrafttreten := 180 } = some .nein := by decide +kernel
+example : fahrdienstVoraussetzungen beispielTag true { beispielAltfahrer with mitPferdenVertraut := .nein } = some .nein := by
   decide +kernel
-example : fahrdienstZulaessig beispielTag false { beispielAltfahrer with mitPferdenVertraut := .nein } = some .ja := by
+example : fahrdienstVoraussetzungen beispielTag false { beispielAltfahrer with mitPferdenVertraut := .nein } = some .ja := by
   decide +kernel
-example : fahrdienstZulaessig beispielTag false { beispielAltfahrer with volljaehrig := false } = some .nein := by decide +kernel
-example : fahrdienstZulaessig ⟨2023, 5, 5⟩ false beispielAltfahrer = none := by decide +kernel
+example : fahrdienstVoraussetzungen beispielTag false { beispielAltfahrer with volljaehrig := false } = some .nein := by decide +kernel
+example : fahrdienstVoraussetzungen ⟨2023, 5, 5⟩ false beispielAltfahrer = none := by decide +kernel
 
 example : einstufung beispielTag { beispielGeraet with zentralseitig := true } = some .keiner :=
   zentrale_entscheidung_keiner _ _ (by decide +kernel) rfl rfl rfl rfl
-example : fahrdienstZulaessig beispielTag true beispielAltfahrer = some .ja :=
+example : fahrdienstVoraussetzungen beispielTag true beispielAltfahrer = some .ja :=
   fahrdienst_altfall _ _ _ (by decide +kernel) (by decide) rfl rfl rfl
 
 end AustrianLawLean.TirVAG.Begriffe

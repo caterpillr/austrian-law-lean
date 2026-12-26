@@ -1,10 +1,11 @@
 import AustrianLawLean.TirVAG.Begriffe
 import AustrianLawLean.TirVAG.Pflichten
+import AustrianLawLean.TirVAG.Veranstalter
 import AustrianLawLean.TirVAG.Vollzug
 import AustrianLawLean.VbgVAG.Verfahren
 
 /-!
-# Fragen: Veranstaltungen in Tirol und Vorarlberg (Aufsicht, Einstellung, Überwachung, Sicherheit)
+# Fragen: Veranstaltungen in Tirol und Vorarlberg (Einstellung, Überwachung, Sicherheit)
 
 Beispielfragen an die Module `TirVAG.Begriffe`, `TirVAG.Pflichten`, `TirVAG.Vollzug` und `VbgVAG.Verfahren`. Sie gelten im Modell
 für das Jahr 2027; Wertungen (etwa die Gefahr oder die Eignung) sind je Frage vorgegeben. Keine Rechtsauskunft. Siehe README.
@@ -29,14 +30,12 @@ theorem frage_vereinsfest_oeffentlich :
       some true := by
   decide +kernel
 
-/-- **Frage:** Ich veranstalte in Tirol ein Konzert und bin selbst nicht dort. Genügt es, wenn eine volljährige, verlässliche und mit
-dem Betrieb vertraute Person vor Ort ist?
-    **Antwort:** Ja, im Modell: wenn sie auch entscheidungsfähig sowie körperlich und geistig geeignet ist und tatsächlich anwesend
-ist (§ 16 Abs 1). -/
+/-- **Frage:** Ich veranstalte in Tirol ein Konzert und bin nicht selbst da. Genügt eine Aufsichtsperson, die volljährig, verlässlich
+und mit dem Betrieb vertraut ist?
+    **Antwort:** Nein. Sie muss nach § 16 Abs 1 auch entscheidungsfähig sowie körperlich und geistig geeignet sein; im Beispiel fehlt
+die Eignung. -/
 theorem frage_aufsichtsperson :
-    TirVAG.Pflichten.anwesenheit tag false
-      (some { volljaehrig := true, entscheidungsfaehig := .ja, geeignet := .ja, verlaesslich := .ja, mitBetriebVertraut := .ja,
-              anwesend := true }) = some .ja := by
+    TirVAG.Veranstalter.aufsichtErfuellt ⟨2027, 7, 10⟩ false true true .ja .nein .ja .ja = some .nein := by
   decide +kernel
 
 /-- **Frage:** Darf ich bei einem Konzert in Tirol auf einem Platz im Freien die Gesichtsmaske aufsetzen, um nicht erkannt zu werden?
@@ -46,8 +45,8 @@ theorem frage_vermummung :
     TirVAG.Pflichten.vermummungVerboten tag true .ja .ja = some .ja := by
   decide +kernel
 
-/-- **Frage:** Die Behörde verlangt von mir als Veranstalter in Tirol Unterlagen, mit denen ich mich selbst strafbar belasten würde.
-Muss ich sie zeigen?
+/-- **Frage:** Die Organe verlangen in Tirol Einsicht in die Unterlagen über meine Veranstaltung (§ 10 Abs 4 lit b). Muss ich sie
+zeigen, wenn ich mich damit selbst der Strafverfolgung aussetzen würde?
     **Antwort:** Nein, wenn die Gefahr der Strafverfolgung glaubhaft gemacht ist (§ 10 Abs 4). Den Zutritt und die Maßnahmen der
 Organe muss ich trotzdem dulden. -/
 theorem frage_selbstbelastung :
@@ -67,12 +66,12 @@ theorem frage_mehrere_bezirke :
     TirVAG.Vollzug.behoerde tag ⟨false, true, true⟩ = some .landesregierung := by
   decide +kernel
 
-/-- **Frage:** Ich betreibe in Tirol Pferdekutschen. Darf ich eine Person ohne Führerschein für Pkw als Kutscherin einsetzen, wenn
-sie vor Dezember 2003 schon 200 Tage im Fahrdienst war?
+/-- **Frage:** Ich betreibe in Tirol Pferdekutschen. Erfüllt eine Person ohne Führerschein für Pkw die
+Voraussetzungen als Kutscherin, wenn sie vor Dezember 2003 schon 200 Tage im Fahrdienst war?
     **Antwort:** Ja, im Modell, wenn sie volljährig, entscheidungsfähig und mit Pferden vertraut ist: mehr als 180 Tage vor dem
 Inkrafttreten genügen (§ 33 Abs 8). -/
 theorem frage_altfahrer :
-    TirVAG.Begriffe.fahrdienstZulaessig tag true
+    TirVAG.Begriffe.fahrdienstVoraussetzungen tag true
       { volljaehrig := true, entscheidungsfaehig := .ja, lenkberechtigungPkw := false, mitPferdenVertraut := .ja,
         tageVorInkrafttreten := 200 } = some .ja := by
   decide +kernel

@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -53,18 +54,19 @@ ECLI:AT:VWGH:2017:RA2016020181.L01). Zu §§ 1, 4, 5, 6, 10, 11 und 15 kein Tref
 
 ## Befunde
 
-* Die Sicherheitsleistung nach § 6 haftet nur für die Auflagen zur Wiederherstellung des bisherigen Zustandes: ein Schaden aus
-  anderen Auflagen nimmt nichts davon (`verwendung_nur_wiederherstellung`).
+* Von der Sicherheitsleistung nach § 6 wird nie mehr verwendet als die Sicherheit und als der Aufwand für die Auflagen zur
+  Wiederherstellung (`verwendung_hoechstens_sicherheit`).
 
 ## Nicht modelliert
 
 * § 1 Abs 1 und 4, § 5 Abs 6 Satz 2 und Abs 7 (Sachverständige, Anhörung der Gemeinde: Verfahren), § 10 Abs 3 bis 6 (in
-  `VbgVAG.Pflichten` zum Teil), §§ 12, 13, 15 Abs 2 bis 4 und 16.
+  `VbgVAG.Pflichten` zum Teil), §§ 12, 13, 15 Abs 2 bis 4 und 16;
+  § 5 Abs 5 und § 6 Abs 1 (Auflagen und verlangte Unterlagen: Ermessen), § 6 Abs 2 Satz 2 (Zurückstellung der Sicherheit).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 3 bis 6, 10, 11, 15 Vorarlberger Veranstaltungsgesetz (Öffentlichkeit, Ausnahmen, Sicherheit, Überwachung) | `verwendung_nur_wiederherstellung`, `bewilligung_nie_ja`
+-- Modultabelle: §§ 1, 3 bis 6, 10, 11, 15 Vorarlberger Veranstaltungsgesetz (Öffentlichkeit, Ausnahmen, Sicherheit, Überwachung) | `verwendung_hoechstens_sicherheit`, `bewilligung_nie_ja`
 
 namespace AustrianLawLean.VbgVAG.Verfahren
 
@@ -112,11 +114,15 @@ def anwendbar (stichtag : Datum) (g : Gebiet) : Option Bool :=
 inductive Behoerde where
   | gemeinde
   | bezirkshauptmannschaft
+  /-- § 11 Abs 2: die Bezirkshauptmannschaft Bregenz. -/
+  | bhBregenz
   deriving DecidableEq, Repr
 
-/-- § 3 Abs 1 und 3. -/
-def anordnungsbehoerde (stichtag : Datum) (mehrereGemeinden : Bool) : Option Behoerde :=
-  if Datum.le fassung3 stichtag then some (if mehrereGemeinden then .bezirkshauptmannschaft else .gemeinde) else none
+/-- § 3 Abs 1 und 3 mit § 11 Abs 2: auf dem Hohen See des Bodensees die Bezirkshauptmannschaft Bregenz. -/
+def anordnungsbehoerde (stichtag : Datum) (hoherSee mehrereGemeinden : Bool) : Option Behoerde :=
+  if Datum.le fassung11 stichtag then
+    some (if hoherSee then .bhBregenz else if mehrereGemeinden then .bezirkshauptmannschaft else .gemeinde)
+  else none
 
 /-- § 4: Wer ist zu welcher Auskunft verpflichtet? Abs 1: jeder, der an Vorbereitung, Ankündigung oder Durchführung einer
 bewilligungsfreien Veranstaltung mitwirkt, soweit zur Wahrnehmung der Aufgaben nach § 3 notwendig und die Behörde es verlangt. -/
@@ -125,16 +131,16 @@ def auskunftspflicht (stichtag : Datum) (bewilligungsfrei mitwirkend verlangt : 
     some (Wertung.und (Wertung.ofBool (bewilligungsfrei && mitwirkend && verlangt)) notwendig)
   else none
 
-/-- § 4 Abs 2: Der Veranstalter hat auf Verlangen die Sicherheit der technischen Anlagen und Betriebsmittel nachzuweisen. -/
-def nachweispflicht (stichtag : Datum) (istVeranstalter verlangt : Bool) : Option Bool :=
-  if Datum.le fassung4 stichtag then some (istVeranstalter && verlangt) else none
+/-- § 4 Abs 2: Der Veranstalter einer bewilligungsfreien Veranstaltung hat auf Verlangen die Sicherheit der technischen Anlagen und Betriebsmittel nachzuweisen. -/
+def nachweispflicht (stichtag : Datum) (bewilligungsfrei istVeranstalter verlangt : Bool) : Option Bool :=
+  if Datum.le fassung4 stichtag then some (bewilligungsfrei && istVeranstalter && verlangt) else none
 
-/-- § 4 Abs 3: War dem Verlangen rechtzeitig nachgekommen? `fristTag`: von der Behörde bestimmte Frist (`none`: unverzüglich,
-eine Wertung). -/
+/-- § 4 Abs 3: War dem Verlangen rechtzeitig nachgekommen? `fristTag`: von der Behörde bestimmte Frist; fällt sie auf einen
+Samstag, Sonntag oder Feiertag, endet sie nach § 33 Abs 2 AVG am nächsten Werktag. `none`: unverzüglich, eine Wertung. -/
 def nachgekommen (stichtag : Datum) (tag : Datum) (fristTag : Option Datum) (unverzueglich : Wertung) : Option Wertung :=
   if Datum.le fassung4 stichtag then
     some (match fristTag with
-      | some f => Wertung.ofBool (Datum.le tag f)
+      | some f => Wertung.ofBool (Datum.le tag (Fristende.fristendeAvg33 f))
       | none => unverzueglich)
   else none
 
@@ -148,14 +154,6 @@ def bewilligung (stichtag : Datum) (zuverlaessig gefahrenVermieden : Wertung) : 
       | _ => .offen)
   else none
 
-/-- § 5 Abs 5: Muss die Bewilligung von Bedingungen oder Auflagen abhängig gemacht werden? Erforderlichenfalls. -/
-def auflagenPflicht (stichtag : Datum) (erforderlich : Wertung) : Option Wertung :=
-  if Datum.le fassung5 stichtag then some erforderlich else none
-
-/-- § 5 Abs 6 Satz 1: Sind die zur Beurteilung notwendigen Unterlagen vorzulegen? -/
-def unterlagenPflicht (stichtag : Datum) (notwendig : Wertung) : Option Wertung :=
-  if Datum.le fassung5 stichtag then some notwendig else none
-
 /-- § 5 Abs 8 Satz 1: Zuständig bei mehreren Sprengeln ist die Bezirkshauptmannschaft der ersten Veranstaltung. `sprengel`
 sind die Sprengel in der Reihenfolge der Veranstaltungen. `none`: keine Angabe oder Tag vor der Fassung. -/
 def zustaendigeBh (stichtag : Datum) (sprengel : List Nat) : Option Nat :=
@@ -166,15 +164,11 @@ Wiederherstellung des bisherigen Zustandes. -/
 def verwendungCent (stichtag : Datum) (sicherheit wiederherstellung : Nat) : Option Nat :=
   if Datum.le fassung6 stichtag then some (min sicherheit wiederherstellung) else none
 
-/-- § 6 Abs 2 Satz 2: Die Sicherheit ist zurückzustellen, wenn der Zweck nicht mehr gegeben ist. -/
-def zurueckzustellen (stichtag : Datum) (zweckWeggefallen : Wertung) : Option Wertung :=
-  if Datum.le fassung6 stichtag then some zweckWeggefallen else none
-
 /-- § 10 Abs 1: Wer überwacht? Bewilligungspflichtige, gemeindeübergreifende Veranstaltungen und § 9 die
 Bezirkshauptmannschaft, alles andere die Gemeinde. -/
-def ueberwachung (stichtag : Datum) (bewilligungspflichtig mehrereGemeinden hinsichtlichPara9 : Bool) : Option Behoerde :=
-  if Datum.le fassung10 stichtag then
-    some (if bewilligungspflichtig || mehrereGemeinden || hinsichtlichPara9 then .bezirkshauptmannschaft else .gemeinde)
+def ueberwachung (stichtag : Datum) (hoherSee bewilligungspflichtig mehrereGemeinden hinsichtlichPara9 : Bool) : Option Behoerde :=
+  if Datum.le fassung11 stichtag then
+    some (if hoherSee then .bhBregenz else if bewilligungspflichtig || mehrereGemeinden || hinsichtlichPara9 then .bezirkshauptmannschaft else .gemeinde)
   else none
 
 /-- § 10 Abs 2: Wer ordnet die besondere Überwachung an? `anordner` ist die an sich befugte Behörde; sollen andere als
@@ -183,7 +177,8 @@ def besondereUeberwachung (stichtag : Datum) (anordner : Behoerde) (andereAlsGem
   if Datum.le fassung10 stichtag then
     some (match anordner with
       | .gemeinde => if andereAlsGemeindewache then .bezirkshauptmannschaft else .gemeinde
-      | .bezirkshauptmannschaft => .bezirkshauptmannschaft)
+      | .bezirkshauptmannschaft => .bezirkshauptmannschaft
+      | .bhBregenz => .bhBregenz)
   else none
 
 /-- § 11 Abs 1: eigener oder übertragener Wirkungsbereich der Gemeinde. -/
@@ -209,11 +204,6 @@ Vorschriften erworben (Abs 1); `alteLichtspielbewilligungImUmherziehen`: Abs 5. 
 def altesRecht (stichtag : Datum) (alteBerechtigung alteLichtspielbewilligungImUmherziehen : Bool) : Option Bool :=
   if Datum.le fassung1 stichtag then some (alteBerechtigung || alteLichtspielbewilligungImUmherziehen) else none
 
-/-- § 6 Abs 1 und 2: Nur Auflagen zur Wiederherstellung werden bedient; ohne solchen Aufwand bleibt die Sicherheit ganz. -/
-theorem verwendung_nur_wiederherstellung (s : Datum) (hs : Datum.le fassung6 s = true) (sicherheit : Nat) :
-    verwendungCent s sicherheit 0 = some 0 := by
-  simp [verwendungCent, hs]
-
 /-- § 6 Abs 2: Die Verwendung übersteigt nie die Sicherheit. -/
 theorem verwendung_hoechstens_sicherheit (s : Datum) (hs : Datum.le fassung6 s = true) (sicherheit aufwand v : Nat)
     (h : verwendungCent s sicherheit aufwand = some v) : v ≤ sicherheit ∧ v ≤ aufwand := by
@@ -237,30 +227,32 @@ example : oeffentlich beispielTag false false true = some true := by decide +ker
 example : oeffentlich ⟨2017, 12, 31⟩ true true true = none := by decide +kernel
 example : anwendbar beispielTag .sonstiges = some true ∧ anwendbar beispielTag .bundessache = some false := by decide +kernel
 example : anwendbar beispielTag .religion = some false ∧ anwendbar beispielTag .spielapparate = some false := by decide +kernel
-example : anordnungsbehoerde beispielTag false = some .gemeinde := by decide +kernel
-example : anordnungsbehoerde beispielTag true = some .bezirkshauptmannschaft := by decide +kernel
+example : anordnungsbehoerde beispielTag false false = some .gemeinde := by decide +kernel
+example : anordnungsbehoerde beispielTag false true = some .bezirkshauptmannschaft := by decide +kernel
 example : auskunftspflicht beispielTag true true true .ja = some .ja := by decide +kernel
 example : auskunftspflicht beispielTag false true true .ja = some .nein := by decide +kernel
 example : auskunftspflicht beispielTag true false true .ja = some .nein := by decide +kernel
 example : auskunftspflicht beispielTag true true false .ja = some .nein := by decide +kernel
-example : nachweispflicht beispielTag true true = some true ∧ nachweispflicht beispielTag false true = some false := by
+example : nachweispflicht beispielTag true true true = some true ∧ nachweispflicht beispielTag false true true = some false := by
   decide +kernel
 example : nachgekommen beispielTag ⟨2027, 7, 20⟩ (some ⟨2027, 7, 20⟩) .offen = some .ja := by decide +kernel
 example : nachgekommen beispielTag ⟨2027, 7, 21⟩ (some ⟨2027, 7, 20⟩) .offen = some .nein := by decide +kernel
 example : nachgekommen beispielTag ⟨2027, 7, 21⟩ none .offen = some .offen := by decide +kernel
 example : bewilligung beispielTag .nein .ja = some .nein ∧ bewilligung beispielTag .ja .nein = some .nein := by decide +kernel
 example : bewilligung beispielTag .ja .ja = some .offen := by decide +kernel
-example : auflagenPflicht beispielTag .ja = some .ja ∧ unterlagenPflicht beispielTag .nein = some .nein := by decide +kernel
+/-- Der 24. Juli 2027 ist ein Samstag: die Frist läuft bis Montag. -/
+example : nachgekommen beispielTag ⟨2027, 7, 26⟩ (some ⟨2027, 7, 24⟩) .offen = some .ja := by decide +kernel
+example : ueberwachung beispielTag true false false false = some .bhBregenz := by decide +kernel
+example : anordnungsbehoerde beispielTag true false = some .bhBregenz := by decide +kernel
 example : zustaendigeBh beispielTag [3, 1, 2] = some 3 := by decide +kernel
 example : zustaendigeBh beispielTag [] = none := by decide +kernel
 example : verwendungCent beispielTag 100000 40000 = some 40000 := by decide +kernel
 example : verwendungCent beispielTag 100000 140000 = some 100000 := by decide +kernel
 example : verwendungCent ⟨2013, 12, 31⟩ 100000 40000 = none := by decide +kernel
-example : zurueckzustellen beispielTag .ja = some .ja := by decide +kernel
-example : ueberwachung beispielTag false false false = some .gemeinde := by decide +kernel
-example : ueberwachung beispielTag true false false = some .bezirkshauptmannschaft := by decide +kernel
-example : ueberwachung beispielTag false true false = some .bezirkshauptmannschaft := by decide +kernel
-example : ueberwachung beispielTag false false true = some .bezirkshauptmannschaft := by decide +kernel
+example : ueberwachung beispielTag false false false false = some .gemeinde := by decide +kernel
+example : ueberwachung beispielTag false true false false = some .bezirkshauptmannschaft := by decide +kernel
+example : ueberwachung beispielTag false false true false = some .bezirkshauptmannschaft := by decide +kernel
+example : ueberwachung beispielTag false false false true = some .bezirkshauptmannschaft := by decide +kernel
 example : besondereUeberwachung beispielTag .gemeinde true = some .bezirkshauptmannschaft := by decide +kernel
 example : besondereUeberwachung beispielTag .gemeinde false = some .gemeinde := by decide +kernel
 example : besondereUeberwachung beispielTag .bezirkshauptmannschaft false = some .bezirkshauptmannschaft := by decide +kernel
@@ -270,7 +262,6 @@ example : wirkungsbereich beispielTag .nein false = some .uebertragener := by de
 example : wirkungsbereich beispielTag .offen false = some .offen := by decide +kernel
 example : altesRecht beispielTag false true = some true ∧ altesRecht beispielTag false false = some false := by decide +kernel
 example : altesRecht beispielTag true false = some true := by decide +kernel
-example : verwendungCent beispielTag 100000 0 = some 0 := verwendung_nur_wiederherstellung _ (by decide +kernel) _
 example : (40000 : Nat) ≤ 100000 ∧ (40000 : Nat) ≤ 40000 :=
   verwendung_hoechstens_sicherheit beispielTag (by decide +kernel) 100000 40000 40000 (by decide +kernel)
 example : bewilligung beispielTag .ja .ja ≠ some .ja := bewilligung_nie_ja _ _ _
