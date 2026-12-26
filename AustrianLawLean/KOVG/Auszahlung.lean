@@ -1,4 +1,5 @@
 import AustrianLawLean.KOVG.Frist
+import AustrianLawLean.KOVG.Witwenrente
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
@@ -150,10 +151,10 @@ theorem nachzahlung_grenzen :
 /-! ## Rundung (§ 67) -/
 
 /-- § 67 KOVG: Geldleistungen werden auf volle 10 Cent gerundet (unter 5 Cent ab, von 5 Cent an auf). Ein Betrag in Cent.
-`none` vor dem 1. 1. 2002.
+`none` vor dem 1. 1. 2002, sonst `Witwenrente.runden10`.
 @key 10008166/p67/t1 -/
 def rundeCent (stichtag : Datum) (cent : Nat) : Option Nat :=
-  if Datum.lt stichtag ⟨2002, 1, 1⟩ then none else some ((cent + 5) / 10 * 10)
+  if Datum.lt stichtag ⟨2002, 1, 1⟩ then none else some (Witwenrente.runden10 cent)
 
 /-- § 67: die Grenze bei fünf Cent. -/
 theorem rundung_grenze :
