@@ -10,8 +10,8 @@ namespace AustrianLawLean.Fragen.DraussenUebersicht
 
 open Grundlagen Grundlagen.Wertung Grundlagen.Wertung.Wertung Draussen Draussen.Uebersicht
 
-/-- **Frage:** Darf ich in Tirol mit Erlaubnis auf der Wiese eines Freundes zelten?
-    **Antwort:** Nein, wenn es im Rahmen des Tourismus geschieht und die Gemeinde die Fläche nicht freigegeben hat. Die Erlaubnis des Eigentümers ändert daran nichts (§ 3 TirCampG). -/
+/-- **Frage:** Sie wollen im Urlaub in Tirol auf der Wiese von Freunden zelten, mit deren Erlaubnis. Dürfen Sie das?
+    **Antwort:** Nein, außer die Gemeinde hat die Fläche freigegeben. Die Erlaubnis Ihrer Freunde reicht in Tirol nicht (§ 3 Tiroler Campinggesetz). -/
 theorem frage_tirol_wiese :
     campieren .tirol .zelt (freierGrund true .nein) = .ja ∧
     campieren .tirol .zelt { freierGrund true .nein with gemeindeErlaubt := .ja } = .nein ∧
@@ -26,16 +26,16 @@ theorem frage_tirol_rasen :
     gemeindeLaermVerordnung .tirol = true ∧ laerm .tirol .ja .ja = .ja := by
   decide
 
-/-- **Frage:** Ich will in Vorarlberg ruhig und höflich von Haus zu Haus um Geld bitten. Brauche ich eine Bewilligung?
+/-- **Frage:** Sie wollen in Vorarlberg ruhig und höflich von Haus zu Haus um Geld bitten. Brauchen Sie eine Bewilligung?
     **Antwort:** Ja. Betteln von Haus zu Haus, das nicht verboten ist, braucht eine Bewilligung der Behörde (§ 8 Vbg. Landes-Sicherheitsgesetz). -/
 theorem frage_vorarlberg_haus :
     bettelVerbot .vorarlberg Merkmal.hausZuHaus.fall = .nein ∧ VbgLSG.Draussen.bewilligungNoetig Merkmal.hausZuHaus.fall = .ja := by
   decide
 
-/-- **Frage:** In Niederösterreich will ich eine Linde im eigenen Garten fällen, die Gemeinde hat keine Baumschutzverordnung.
-    Schützt § 15 des Naturschutzgesetzes sie trotzdem?
-    **Antwort:** Nein: § 15 schützt Bäume nur durch Verordnung des Gemeinderats. Ein Naturdenkmal nach § 12 ist damit nicht
-    geprüft. -/
+/-- **Frage:** Sie wollen in Niederösterreich eine Linde im eigenen Garten fällen. Die Gemeinde hat keine Baumschutzverordnung.
+    Ist die Linde trotzdem als Gemeindebaum geschützt?
+    **Antwort:** Nein. In Niederösterreich schützt die Gemeinde Bäume nur durch Verordnung (§ 15 NÖ Naturschutzgesetz). Anderes
+    gilt, wenn der Baum ein Naturdenkmal ist. -/
 theorem frage_noe_linde :
     NOeNSchG.Draussen.baumGeschuetzt .nein = .nein := by
   decide

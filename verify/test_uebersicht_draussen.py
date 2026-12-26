@@ -19,13 +19,13 @@ KOEPFE = {"zelten-baeume": ["| Land | Zelt |", "| Land | Wann ein Baum"],
 
 # SHA-256 (10 Stellen) je Zeile: Wald und neun Länder, dann drei Tabellen zu neun Ländern, in Seitenreihenfolge.
 SOLL_ZEILEN: list[str] = [
-    "abe87179b3", "642d9cc3c9", "682c1a3e0d", "808f83497f", "e31f65358d", "d7ee1f6683", "7295f1db4e", "2c0be850ea", "3adacdff21",
+    "14df22033d", "642d9cc3c9", "682c1a3e0d", "41e9862f2f", "9b68ad9fa3", "8852852f7a", "0b74c50bb4", "2c0be850ea", "07dae6bf30",
     "ee0a3c749e", "b89b1f8d87", "accea83f92", "793aefb80c", "4a6e460d57", "b7929233c6", "575b105353", "7d1e6f0ffb", "15e4009b39",
     "74fc0aae28", "1956dbb299", "c48336ba93", "ee62e2a968", "866cdc47aa", "aeccf12fd4", "2c0d68ecc9", "df72f5622b", "84a334aa43",
     "2c90127ab9", "6dede3fba2", "142c499f0c", "96c7fbfa74", "1a21aeb760", "4fd8c11bbf", "2eea4ba04b", "8b13562152", "8754bdd1ca",
     "514c1f6448",
 ]
-SOLL_REST = {"zelten-baeume": "46864e159f", "laerm-betteln": "ab469752dc"}
+SOLL_REST = {"zelten-baeume": "45549eaf65", "laerm-betteln": "ab469752dc"}
 
 fehler: list[str] = []
 
@@ -119,7 +119,7 @@ if not fehler:
         c = zellen(z)
         for spalte, lage in ((1, zelt[n]), (2, wohnmobil[n])):
             if c[spalte].startswith("Verboten") != (lage == "gesetzVerboten") or (
-                    lage == "gemeinde" and not c[spalte].startswith("Nur wenn die Gemeinde")):
+                    lage == "gemeinde" and not c[spalte].startswith("Nur verboten, wenn die Gemeinde")):
                 fehler.append(f"{c[0]}: {c[spalte]!r} passt nicht zu {lage}")
         if not c[3].startswith(AUTO[auto[n]]):
             fehler.append(f"{c[0]}: Auto {c[3]!r} passt nicht zu {auto[n]}")

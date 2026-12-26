@@ -91,7 +91,7 @@ def baum : Baum :=
 
 def Blatt.text : Blatt → String
   | .wienBewilligung => "Nur mit\nBewilligung\nfällen."
-  | .wienFrei => "Kein Baumschutz-\ngesetz. Trotzdem\nprüfen (Kasten)."
+  | .wienFrei => "Nicht durch das\nBaumschutzgesetz\ngeschützt. Siehe\nKasten."
   | .anderesLand => "Gemeinde und\nBehörde fragen,\nob er geschützt\nist."
   | .nachfragen => "Bei der\nGemeinde\nfragen."
 
