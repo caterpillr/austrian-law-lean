@@ -93,6 +93,90 @@
       "dateien": [
         "AustrianLawLean/SbgGWO/Wahlrecht.lean"
       ]
+    },
+    {
+      "kurz": "Sbg. GdO 2019",
+      "gesetzesnummer": "20001240",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LSB40023426",
+      "hash": "sha256:b6ab0c16f0a96491bd8f6e583f93c5f622aae83a0b9f9185163632892ab0e140",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GdO 2019",
+      "gesetzesnummer": "20001240",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LSB40023427",
+      "hash": "sha256:23502725d1a8f4b8eeb260a5c75fc5431f30e3693f033356741b71d0999bd738",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GdO 2019",
+      "gesetzesnummer": "20001240",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LSB40023428",
+      "hash": "sha256:a7068c0bbd8a612a30bb44a44ccf6cca8e9f433c11c297f02490ce62cc4fa45c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GdO 2019",
+      "gesetzesnummer": "20001240",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LSB40023429",
+      "hash": "sha256:97d8b258f52ef844d188c52cabcb18f4b5137ee178ed24005e9981b56a575c3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GdO 2019",
+      "gesetzesnummer": "20001240",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LSB40023430",
+      "hash": "sha256:b2b1450f5f183ae62c39ec6f4cacdcf450af62ae96d0d545ec7960f49ad6ea05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GdO 2019",
+      "gesetzesnummer": "20001240",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LSB40023431",
+      "hash": "sha256:ebcbabcaf040abb84f23e42480fffc56ae2ac388dca2a0a1f65eca552046308c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgGO/Volksrechte.lean"
+      ]
     }
   ]
 }

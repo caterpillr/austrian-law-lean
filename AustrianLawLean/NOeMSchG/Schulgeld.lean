@@ -39,8 +39,8 @@ Lesarten (der Wortlaut entscheidet sie nicht):
   Schulgeld nach § 6, ist aber für den Stand der Förderung zu beachten.
 
 Nicht modelliert: Aufnahme und Abmeldung (§ 5; eine Abmeldung während des Schuljahres ist nur bei schwerer Krankheit, Wohnsitzwechsel oder
-ähnlich schwerwiegenden Gründen zulässig: eine Wertung), Musikschulstatut (§ 8), Musikschulplan (§ 10), Musikschulbeirat (§ 11),
-Förderung des Landes (§ 12 ff.; mit dem Schulgeld verknüpft).
+ähnlich schwerwiegenden Gründen zulässig; siehe `NOeMSchG/Statut.lean`), Musikschulbeirat (§ 11). Statut, Musikschulplan und
+Förderung des Landes stehen in `NOeMSchG/Statut.lean`, `NOeMSchG/Foerderung.lean` und `NOeMSchG/Foerderung2027.lean`.
 
 ## Geltungsbeginn
 

@@ -6,88 +6,62 @@ import AustrianLawLean.TirMSchG.Schulgeld
 /-!
 # Fragen: Schulgeld an Landesmusikschulen (Kärnten, Niederösterreich, Oberösterreich, Tirol)
 
-Beispielfragen an die Module `KtnMSchG.Schulgeld`, `NOeMSchG.Schulgeld`, `OoeMSchG.Schulgeld` und `TirMSchG.Schulgeld`. Jede Frage ist
-eine Ja-oder-Nein-Frage; die Antwort beginnt mit Ja, Nein oder Offen und nennt die Annahmen. Die Antworten gelten im Modell und für die
-Fassungen vom 23. Dezember 2026 (siehe Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
+Beispielfragen an die Module `KtnMSchG.Schulgeld`, `NOeMSchG.Schulgeld`, `OoeMSchG.Schulgeld` und `TirMSchG.Schulgeld`. Die
+Antworten gelten im Modell und für die Fassungen vom 23. Dezember 2026 (siehe Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.Musikschulen
 
 open AustrianLawLean.Grundlagen.Wertung
 
-/-- Frage (Kärnten): Kann mir die Landesregierung das Schulgeld erlassen, wenn mein Grund als besonders
-    berücksichtigungswürdig anerkannt ist und die Musikschule dazu angehört wurde?
-    Antwort: Ja, sie kann es, muss es aber nicht. Fragen Sie die Musikschule, wie man sich dafür an die
-    Landesregierung wendet. -/
-def ktnErlassFrage (anhoerungErfolgt : Bool) (beruecksichtigungswuerdig : Wertung) : Wertung :=
-  AustrianLawLean.KtnMSchG.Schulgeld.ermaessigungNachGrund anhoerungErfolgt beruecksichtigungswuerdig
+open AustrianLawLean.KtnMSchG.Schulgeld in
+/-- **Frage:** Sie besuchen in Kärnten eine Musikschule des Landes und haben einen besonders berücksichtigungswürdigen Grund. Kann Ihnen
+die Landesregierung das Schulgeld erlassen?
+**Antwort:** Ja, sie kann es, muss es aber nicht. In Kärnten hört sie vorher die Musikschule an. -/
+theorem ms_ktn_schulgeld_erlass :
+    ermaessigungNachGrund true .ja = .ja ∧ ermaessigungNachGrund true .offen = .offen ∧ ermaessigungNachGrund false .ja = .nein := by decide
 
-/-- Beispiel: Anhörung erfolgt, Grund anerkannt: ‚ja‘; Grund noch nicht beurteilt: ‚offen‘. -/
-example : ktnErlassFrage true .ja = .ja := rfl
+open AustrianLawLean.KtnMSchG.Schulgeld in
+/-- **Frage:** Sie haben in Kärnten das Schulgeld voll bezahlt und können das Schuljahr wegen eines Umzugs nicht beenden. Bekommen Sie Geld
+zurück?
+**Antwort:** Ja, wenn der Umzug als besonders berücksichtigungswürdiger Grund anerkannt wird. In Kärnten ist dann anteilig zurückzuzahlen.
+Wie genau gerechnet wird, sagt das Gesetz nicht. -/
+theorem ms_ktn_schulgeld_umzug :
+    rueckerstattungZumStichtag ⟨2026, 12, 23⟩ true true .ja = some .ja ∧
+    rueckerstattungZumStichtag ⟨2026, 12, 23⟩ true false .ja = some .offen := by decide +kernel
 
-example : ktnErlassFrage true .offen = .offen := rfl
+open AustrianLawLean.NOeMSchG.Schulgeld in
+/-- **Frage:** Sie haben in Niederösterreich einen sozialen Grund. Darf die Musikschule Ihnen mehr als die Hälfte des Schulgeldes erlassen,
+aber nicht alles?
+**Antwort:** Nein. In Niederösterreich sind Ermäßigungen bis zur Hälfte zulässig. -/
+theorem ms_noe_mehr_als_haelfte :
+    ermaessigungNachStichtag ⟨2026, 12, 23⟩ .ja .ja 501 1000 = some .nein ∧
+    ermaessigungNachStichtag ⟨2026, 12, 23⟩ .ja .nein 500 1000 = some .ja := by decide +kernel
 
-/-- Frage (Kärnten): Bekomme ich Schulgeld zurück, wenn ich das Schuljahr wegen eines Umzugs abbrechen muss und das
-    Schulgeld voll bezahlt habe?
-    Antwort: Ja, wenn der Umzug als besonders berücksichtigungswürdiger Grund anerkannt wird; dann anteilsmäßig (wie
-    genau gerechnet wird, sagt das Gesetz nicht). Wer nur in Raten bezahlt hat, hat darüber keine Regel. Fragen Sie die
-    Musikschule. -/
-def ktnRueckerstattungFrage (nichtImStande vollstaendigGeleistet : Bool) (grund : Wertung) : Option Wertung :=
-  AustrianLawLean.KtnMSchG.Schulgeld.rueckerstattungZumStichtag ⟨2026, 12, 23⟩ nichtImStande vollstaendigGeleistet grund
+open AustrianLawLean.NOeMSchG.Schulgeld in
+/-- **Frage:** Sie wohnen außerhalb des Gebietes Ihrer Musikschule in Niederösterreich. Darf sie von Ihnen mehr Schulgeld verlangen?
+**Antwort:** Ja. In Niederösterreich darf der Erhalter dafür ein höheres Schulgeld festlegen. Er muss es aber nicht. -/
+theorem ms_noe_auswaerts :
+    erhoehungNachStichtag ⟨2026, 12, 23⟩ false false true = some true := by decide +kernel
 
-/-- Beispiel: Umzug anerkannt, Schuljahr nicht beendbar, voll bezahlt: ‚ja‘. -/
-example : ktnRueckerstattungFrage true true .ja = some .ja := rfl
+open AustrianLawLean.OoeMSchG.Schulgeld in
+/-- **Frage:** Sie haben in Oberösterreich keinen Antrag gestellt. Bekommen Sie beim Schulgeld der Landesmusikschule trotzdem eine
+Ermäßigung?
+**Antwort:** Nein. In Oberösterreich gibt es Ermäßigung oder Erlass nur auf Antrag. -/
+theorem ms_ooe_ohne_antrag :
+    ermaessigungNachAntrag false .ja = .nein := by decide
 
-/-- Beispiel: Teilzahlung: ‚offen‘. -/
-example : ktnRueckerstattungFrage true false .ja = some .offen := rfl
+open AustrianLawLean.TirMSchG.Schulgeld in
+/-- **Frage:** Haben Sie in Tirol an der Landesmusikschule Anspruch auf eine Ermäßigung des Schulgeldes?
+**Antwort:** Offen. Das Tiroler Musikschulgesetz regelt keine Ermäßigung. Fragen Sie bei der Musikschule. -/
+theorem ms_tir_ermaessigung :
+    ermaessigungNachGesetz = none := by decide
 
-/-- Frage (Niederösterreich): Kann die Musikschule mir mehr als die Hälfte des Schulgeldes erlassen, aber nicht alles?
-    Antwort: Nein, nach dem Gesetz gehen Ermäßigungen bis zur Hälfte. Ob sie alles erlassen darf, ist offen. Fragen Sie
-    beim Erhalter der Musikschule (meist die Gemeinde). -/
-def noeUeberHaelfteFrage (sozial foerderungswuerdig : Wertung) (abzugCent schulgeldCent : Nat) : Option Wertung :=
-  AustrianLawLean.NOeMSchG.Schulgeld.ermaessigungNachStichtag ⟨2026, 12, 23⟩ sozial foerderungswuerdig abzugCent
-    schulgeldCent
-
-/-- Beispiel: Abzug 501 bei 1 000 Cent: ‚nein‘. -/
-example : noeUeberHaelfteFrage .ja .ja 501 1000 = some .nein := rfl
-
-/-- Beispiel: Abzug 500 bei 1 000 Cent, ein Grund ist ‚ja‘: ‚ja‘. -/
-example : noeUeberHaelfteFrage .ja .nein 500 1000 = some .ja := rfl
-
-/-- Frage (Niederösterreich): Darf die Musikschule für mich mehr verlangen, weil ich außerhalb ihres Gebietes wohne?
-    Antwort: Ja, sie darf ein höheres Schulgeld festlegen, sie muss nicht. Den Tarif nennt der Erhalter der
-    Musikschule. -/
-def noeErhoehungFrage (stichtag : AustrianLawLean.Grundlagen.Datum) : Option Bool :=
-  AustrianLawLean.NOeMSchG.Schulgeld.erhoehungNachStichtag stichtag false false true
-
-/-- Beispiel: Die Antwort am 23. Dezember 2026. -/
-example : noeErhoehungFrage ⟨2026, 12, 23⟩ = some true := rfl
-
-/-- Frage (Oberösterreich): Bekomme ich eine Ermäßigung des Schulgeldes, ohne etwas zu beantragen?
-    Antwort: Nein, Ermäßigung oder Erlass gibt es nur auf Antrag. Wo der Antrag abzugeben ist, sagt der
-    Satz nicht; fragen Sie bei der Musikschule. -/
-def ooeAntragFrage (antrag : Bool) (beruecksichtigungswuerdig : Wertung) : Wertung :=
-  AustrianLawLean.OoeMSchG.Schulgeld.ermaessigungNachAntrag antrag beruecksichtigungswuerdig
-
-/-- Beispiel: Ohne Antrag: ‚nein‘, auch wenn der Fall berücksichtigungswürdig wäre. -/
-example : ooeAntragFrage false .ja = .nein := rfl
-
-/-- Frage (Tirol): Habe ich in Tirol einen Anspruch auf Ermäßigung des Schulgeldes?
-    Antwort: Offen. Das Gesetz regelt keine Ermäßigung; ob eine Verordnung oder Richtlinie eine vorsieht, ist nicht
-    geprüft. Fragen Sie die Musikschule. -/
-def tirErmaessigungFrage : Option Wertung :=
-  AustrianLawLean.TirMSchG.Schulgeld.ermaessigungNachGesetz
-
-/-- Beispiel: Das Gesetz sagt dazu nichts. -/
-example : tirErmaessigungFrage = none := rfl
-
-/-- Frage (Tirol): Bekommt eine Gemeinde, die ein Drittel der Leistungen erbringt, ein Drittel der Einnahmen aus dem
-    Schulgeld?
-    Antwort: Ja, auf ganze Cent abgerundet: von 1 000 Cent 333 Cent. -/
-def tirAnteilFrage (leistung gesamt einnahmeCent : Nat) : Option Nat :=
-  AustrianLawLean.TirMSchG.Schulgeld.anteilCent leistung gesamt einnahmeCent
-
-/-- Beispiel: Eine Gemeinde mit einem Drittel der Leistung erhält 333 Cent von 1 000 Cent. -/
-example : tirAnteilFrage 1 3 1000 = some 333 := rfl
+open AustrianLawLean.TirMSchG.Schulgeld in
+/-- **Frage:** Ihre Gemeinde in Tirol erbringt ein Drittel der Leistungen für eine Landesmusikschule. Bekommt sie ein Drittel der Einnahmen
+aus dem Schulgeld?
+**Antwort:** Ja. In Tirol richtet sich die Aufteilung nach dem Verhältnis der Leistungen. Von 10 Euro sind das rund 3,33 Euro. -/
+theorem ms_tir_ein_drittel :
+    anteilCent 1 3 1000 = some 333 := by decide
 
 end AustrianLawLean.Fragen.Musikschulen

@@ -126,6 +126,152 @@
       "dateien": [
         "AustrianLawLean/KtnGBWO/Wahlrecht.lean"
       ]
+    },
+    {
+      "kurz": "K-AGO",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LKT40017184",
+      "hash": "sha256:b6115ea352011b4327a943571663213933993bda7b59ff0a09717d0d343a0cf2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LKT40009142",
+      "hash": "sha256:52796d77cfe0828afb2689face85a0433e69eeb4466475ca1dbd4e9c8acb5c1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LKT40017186",
+      "hash": "sha256:2229b2667fb23117a0cdcf6ead405f95956d46249adae73941dd09b2596147a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LKT40017187",
+      "hash": "sha256:66ec8e298af188a6a1b9a2ee1d8feabfe82d7bd6fcbb0301113f6bf2c42e01b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "LKT40017188",
+      "hash": "sha256:c6415a6bf1a4945c1a15020eb614f993bd770544b57f2c44cd2ac2fcf9a22c2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Volksrechte.lean"
+      ],
+      "historisch": [
+        "LKT40012593"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LKT40017189",
+      "hash": "sha256:b6d63d1eeb864638d56be8b68338e3414d4d13247e6ba01160fd606e2dc04898",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Volksrechte.lean"
+      ],
+      "historisch": [
+        "LKT12005014"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LKT40009145",
+      "hash": "sha256:b52b41c91711ac2eea5ee220bf1abbf7aa48f8876662444cc0c562cbc36681cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LKT40017190",
+      "hash": "sha256:c842a6e28b1b6d705daaaa1be49e884a234a476101f8565c4b504602aeff8b3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "LKT40017191",
+      "hash": "sha256:342b64511c1fb2865c39f874ed3adb664aa063071e7da6aa85e9800797d5aedd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "61a",
+      "dokumentnummer": "LKT40017162",
+      "hash": "sha256:52490062b9683f500a7447d026334696f1cc5ad1bf8752dbe6a59e7e5309718a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Volksrechte.lean"
+      ]
     }
   ]
 }
