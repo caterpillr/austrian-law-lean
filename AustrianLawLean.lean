@@ -2415,6 +2415,7 @@ import AustrianLawLean.Fragen.WahlenLandGemeinde
 import AustrianLawLean.Fragen.WaldBegriff
 import AustrianLawLean.Fragen.WaldFlaechen
 import AustrianLawLean.Fragen.WasserPlanungUndHochwasserkarten
+import AustrianLawLean.Fragen.WasserrechtsverfahrenUndEntschaedigung
 import AustrianLawLean.Fragen.WasserschutzUndHochwasser
 import AustrianLawLean.Fragen.WasserWald
 import AustrianLawLean.Fragen.Wegzug
@@ -5628,12 +5629,16 @@ import AustrianLawLean.WrFwG.Mitglieder
 import AustrianLawLean.WRG.Abaenderung21a
 import AustrianLawLean.WRG.Abwasser33b
 import AustrianLawLean.WRG.Anlagen
+import AustrianLawLean.WRG.AnzeigeEntschaedigung114
 import AustrianLawLean.WRG.BautenAmWasser38
 import AustrianLawLean.WRG.Benutzung
 import AustrianLawLean.WRG.Bewilligung
+import AustrianLawLean.WRG.Bewilligung109
+import AustrianLawLean.WRG.Bewilligungspruefung103
 import AustrianLawLean.WRG.DiagrammBauenAmWasser38
 import AustrianLawLean.WRG.DiagrammBewilligung
 import AustrianLawLean.WRG.DiagrammOelunfall31
+import AustrianLawLean.WRG.DiagrammZustaendigkeit98
 import AustrianLawLean.WRG.Eingriffe56
 import AustrianLawLean.WRG.Einwirkungen32
 import AustrianLawLean.WRG.Erdwaerme31c
@@ -5648,6 +5653,7 @@ import AustrianLawLean.WRG.Instandhaltung47
 import AustrianLawLean.WRG.Lageranlagen31a
 import AustrianLawLean.WRG.Mitgliedschaft80
 import AustrianLawLean.WRG.NutzungWiderstreit13
+import AustrianLawLean.WRG.Parteien102
 import AustrianLawLean.WRG.Planungsorgan55
 import AustrianLawLean.WRG.Planungszyklus55c
 import AustrianLawLean.WRG.Regionalprogramm55g
@@ -5660,6 +5666,7 @@ import AustrianLawLean.WRG.Wassergenossenschaft73
 import AustrianLawLean.WRG.Wassergut4
 import AustrianLawLean.WRG.Wasserverband87
 import AustrianLawLean.WRG.Zielausnahmen30b
+import AustrianLawLean.WRG.Zustaendigkeit98
 import AustrianLawLean.WRG.Zwangsrechte60
 import AustrianLawLean.WrGarG.AbgabeVerfahren
 import AustrianLawLean.WrGarG.Aenderung
