@@ -95,8 +95,8 @@ nach dem Regelpensionsalter) sind Eingabe (`abs6`).
 * § 27 Abs 6 GSVG in der Fassung bis 31. Dezember 2026 im Verhältnis zum FSVG: § 8 FSVG ordnet bis dahin keine Maßgabe an; ob die
   Hälfte-Regel über § 3 Abs 1 FSVG gilt, ist nicht gelesen, das Modell gibt dafür `none`.
 * Die Beitragsgrundlage selbst (§ 3 Abs 1 FSVG verweist auf das GSVG, `GSVG.Beitragsgrundlage`), Fälligkeit, Vorschreibung und
-  Verzugszinsen; die Weiterversicherung; § 9 (Beitrag des Bundes), § 11 (Versicherungszeiten), § 12 (Bemessungsgrundlage), § 19
-  (Beitragsgrundlage zu Beginn).
+  Verzugszinsen; die Weiterversicherung; § 9 (Beitrag des Bundes), § 11 (Versicherungszeiten), § 19 (Beitragsgrundlage zu Beginn). § 12
+  (Bemessungsgrundlage eingekaufter Zeiten) steht in `FSVG.Einbeziehung`.
 * Welcher „für die Versicherung maßgebliche Sachverhalt“ wann eintritt oder wegfällt (Eingabe als Datum).
 
 Keine Rechtsauskunft. Siehe README.
