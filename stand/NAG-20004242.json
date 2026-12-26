@@ -45,7 +45,8 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/Meldepflichten/Uebersicht.lean",
-        "AustrianLawLean/NAG/Meldungen.lean"
+        "AustrianLawLean/NAG/Meldungen.lean",
+        "AustrianLawLean/NAG/Titel.lean"
       ]
     },
     {
@@ -61,6 +62,20 @@
         "AustrianLawLean/NAG/Titel.lean"
       ],
       "notiz": "Abs 1, 1a, 2, 3, 4, 4a zitiert"
+    },
+    {
+      "kurz": "NAG",
+      "gesetzesnummer": "20004242",
+      "art": "§",
+      "nummer": "21a",
+      "dokumentnummer": "NOR40277981",
+      "hash": "sha256:5bfd531c6fdfd1710c1fb5cc5e00fda991e7ef0fe9f0dcad53d46db5c4bce499",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NAG/Titel.lean"
+      ],
+      "notiz": "Abs 4 Z 1: Ausnahme vom Deutschnachweis für Unmündige"
     },
     {
       "kurz": "NAG",

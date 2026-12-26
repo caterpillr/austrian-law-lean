@@ -196,6 +196,17 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/EKPG/Geltung.lean",
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40280457",
+      "dateien": [
         "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
       ]
     }

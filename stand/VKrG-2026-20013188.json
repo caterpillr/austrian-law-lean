@@ -42,6 +42,19 @@
       "dateien": [
         "AustrianLawLean/VKrG/Verbraucherkredit.lean"
       ]
+    },
+    {
+      "kurz": "VKrG 2026",
+      "gesetzesnummer": "20013188",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40278366",
+      "hash": "sha256:ddaf048ecb39a52763b6bf8d844e605db02d9081e89e9ab59dd2b5394245b68e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VKrG/Vertragsform.lean"
+      ]
     }
   ],
   "judikatur": [

@@ -14,24 +14,24 @@ Fassung: RIS, Eigenkapitalersatz-Gesetz (Gesetzesnummer `20002949`), geltende Fa
 
 Abfrage am 26. Dezember 2026 nach Norm zu §§ 1 bis 19 EKEG (Justiz, VwGH, VfGH), gelesen als Rechtssätze.
 
-* **OGH RS0133188** (17 Ob 1/20a): Es zählt der Tag, an dem der Kredit gewährt wird. Ein bloß möglicher späterer Einstieg genügt nicht.
-* **OGH RS0132906** (12 Os 42/19x, 17 Ob 1/20a): Wer den Einstieg schon konkret geplant hatte, kann erfasst sein.
-* **OGH RS0133096** (6 Ob 154/19v): Die Weisung im Konzern muss nicht ausdrücklich sein. Sie muss nach außen erkennbar sein und den Spielraum der Kreditgeberin einengen. Bloßes Billigen genügt nicht.
-* **OGH RS0133097** (6 Ob 154/19v): Die Weisung muss für den Kredit zumindest mitursächlich sein.
-* **OGH RS0133098** (6 Ob 154/19v): Die Weisung muss beweisen, wer klagt.
-* **OGH RS0133095** (6 Ob 154/19v): Der Anspruch auf Erstattung besteht auch, wenn der Kredit im Konzern von oben nach unten fließt.
-* **OGH RS0131722** (6 Ob 204/16t): Die Einlage eines erfassten stillen Gesellschafters ersetzt Eigenkapital, wenn sie in der Krise geleistet wurde. In der Insolvenz ist sie nachrangig.
-* **OGH RS0131724** (6 Ob 204/16t): Für stille Beteiligungen, die vor 2004 erworben wurden, gilt das Gesetz nicht.
-* **OGH RS0132905** (12 Os 42/19x): Das Sanierungsprivileg setzt voraus, dass der Kreditgeber in der Krise einsteigt, dabei schon sanieren will und ein taugliches Konzept hat.
-* **VwGH Ra 2018/15/0055**, 13. September 2018: Bei der Treuhand ist der Treugeber wirtschaftlicher Eigentümer des Anteils.
+* **OGH RS0133188** (ECLI:AT:OGH0002:2020:RS0133188, 17 Ob 1/20a): Es zählt der Tag, an dem der Kredit gewährt wird. Ein bloß möglicher späterer Einstieg genügt nicht.
+* **OGH RS0132906** (ECLI:AT:OGH0002:2019:RS0132906, 12 Os 42/19x, 17 Ob 1/20a): Wer den Einstieg schon konkret geplant hatte, kann erfasst sein.
+* **OGH RS0133096** (ECLI:AT:OGH0002:2020:RS0133096, 6 Ob 154/19v): Die Weisung im Konzern muss nicht ausdrücklich sein. Sie muss nach außen erkennbar sein und den Spielraum der Kreditgeberin einengen. Bloßes Billigen genügt nicht.
+* **OGH RS0133097** (ECLI:AT:OGH0002:2020:RS0133097, 6 Ob 154/19v): Die Weisung muss für den Kredit zumindest mitursächlich sein.
+* **OGH RS0133098** (ECLI:AT:OGH0002:2020:RS0133098, 6 Ob 154/19v): Die Weisung muss beweisen, wer klagt.
+* **OGH RS0133095** (ECLI:AT:OGH0002:2020:RS0133095, 6 Ob 154/19v): Der Anspruch auf Erstattung besteht auch, wenn der Kredit im Konzern von oben nach unten fließt.
+* **OGH RS0131722** (ECLI:AT:OGH0002:2017:RS0131722, 6 Ob 204/16t): Die Einlage eines erfassten stillen Gesellschafters ersetzt Eigenkapital, wenn sie in der Krise geleistet wurde. In der Insolvenz ist sie nachrangig.
+* **OGH RS0131724** (ECLI:AT:OGH0002:2017:RS0131724, 6 Ob 204/16t): Für stille Beteiligungen, die vor 2004 erworben wurden, gilt das Gesetz nicht.
+* **OGH RS0132905** (ECLI:AT:OGH0002:2019:RS0132905, 12 Os 42/19x): Das Sanierungsprivileg setzt voraus, dass der Kreditgeber in der Krise einsteigt, dabei schon sanieren will und ein taugliches Konzept hat.
+* **VwGH Ra 2018/15/0055** (ECLI:AT:VWGH:2018:RA2018150055.L03), 13. September 2018: Bei der Treuhand ist der Treugeber wirtschaftlicher Eigentümer des Anteils.
 
-**Materialien** (124 BlgNR XXII. GP, Erläuterungen, zu §§ 5 bis 13): Kleine Gesellschafter geben Kredite meist nicht aus ihrer Rolle als Gesellschafter. Der Maßstab für die mittelbare Kontrolle ist § 5 Abs 2. Bei mittelbaren Beteiligungen liegt die Schwelle höher, weil der Einfluss schwächer sein kann.
+**Materialien** (124 BlgNR XXII. GP, Erläuterungen, zu §§ 5 bis 13): Kleine Gesellschafter geben Kredite meist nicht aus ihrer Rolle als Gesellschafter. Der Maßstab für die mittelbare Kontrolle ist § 5 Abs 2. Bei mittelbaren Beteiligungen liegt die Schwelle höher, weil der Einfluss schwächer sein kann. Zu § 7 (S. 16 f): Der Treuhänder muss ‚spätestens bei Gewährung eines Kredits‘ im Kreditvertrag offenlegen. Zugerechnet wird dem Kreditgeber nur der Teil des Kredits, ‚der wirtschaftlich auf seine Rechnung vergeben wurde‘, also auf die des Treugebers.
 
 ## Befunde
 
 * **Zusammen über der Schwelle** (`ekeg_absprache`): Drei Geschwister mit je 10 Prozent werden erfasst, wenn sie den Kredit gemeinsam geben. Bei nahen Angehörigen wird die Absprache vermutet.
 * **Ein Satz im Kreditvertrag entscheidet** (`ekeg_treuhand`): Der Treuhänder gilt neben dem Treugeber als Gesellschafter, wenn er die Treuhand der Gesellschaft nicht schriftlich im Kreditvertrag offenlegt.
-* **Über Töchter braucht es ein Drittel** (`ekeg_mittelbar`): Direkt genügen 25 Prozent, mittelbar erst 33.
+* **Über Töchter braucht es ein Drittel** (`ekeg_mittelbar`): Direkt genügen 25 Prozent. Ohne Kontrolle braucht man mittelbar 33.
 
 ## Spannungen
 
@@ -57,6 +57,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 1 bis 19 EKEG (Justiz, VwGH, VfGH
 
 * **§ 5 Abs 1 Z 3, Abs 2 Z 5:** Ob jemand einen beherrschenden Einfluss hat, ist eine Eingabe. `offen` heißt: nicht geklärt.
 * **§ 5 Abs 2 Z 5 und § 6 Satz 2:** Die Vermutung gilt, bis das Gegenteil feststeht.
+* **§ 6 Satz 1:** Erfasst werden „die Kredit gebenden Gesellschafter“. Wer selbst nicht Gesellschafter ist, wird durch eine Absprache keiner. Ob er nach § 5 Abs 1 Z 3 erfasst ist, bleibt davon unberührt.
 * **§ 7 Abs 1:** Schweigt der Treuhänder im Kreditvertrag, gelten beide als Gesellschafter.
 * **§ 8 Z 2:** Wie man Anteile über mehrere Firmen rechnet, sagt das Gesetz nicht. Der mittelbare Anteil ist eine Eingabe.
 * **§ 9 Abs 1 Satz 4:** Die fünf Jahre rechnet das Modell wie bei § 14 Abs 3 (`Eigenkapitalersatz.kurzVerjaehrt`). Vor 2004 ist das Ergebnis `offen`.
@@ -66,7 +67,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 1 bis 19 EKEG (Justiz, VwGH, VfGH
 
 ## Zeitlicher Bereich
 
-Das Gesetz gilt für Sachverhalte ab 1. Jänner 2004 (§ 18). `stillerErfasst` verneint die Erfassung für ältere Beteiligungen (RS0131724), `erstattungVerjaehrt` gibt für ältere Kredite `offen`. Die übrigen Funktionen haben kein Datum.
+Das Gesetz gilt für Sachverhalte ab 1. Jänner 2004 (§ 18). `stillerErfasst` verneint die Erfassung für ältere Beteiligungen (RS0131724), `erstattungVerjaehrt` gibt für ältere Kredite `offen`. `ersetztEigenkapital` hat für ältere Kredite kein Ergebnis. Die übrigen Funktionen haben kein Datum und sind auf Vorgänge vor 2004 nicht anzuwenden.
 
 ## Nicht modelliert
 
@@ -76,14 +77,14 @@ Das Gesetz gilt für Sachverhalte ab 1. Jänner 2004 (§ 18). `stillerErfasst` v
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5 bis 13 EKEG, OGH RS0133188, RS0132906, RS0133096, RS0133097, RS0131722, RS0131724, RS0132905 (kontrollierende Beteiligung, Absprachen, Treuhand, mittelbare Beteiligung, Konzern und Erstattung, stille Gesellschaft, Kommanditist, ausgenommene Beteiligungen, Sanierungsprivileg) | `ekeg_viertel`, `ekeg_kontrolle`, `ekeg_kuenftiger_gesellschafter`, `ekeg_absprache`, `ekeg_treuhand`, `ekeg_treuhandkredit`, `ekeg_mittelbar`, `ekeg_konzern`, `ekeg_erstattung`, `ekeg_stille`, `ekeg_kommanditist`, `ekeg_ausnahmen`, `ekeg_privileg`, `ekeg_privileg_altgesellschafter`, `ekeg_ergebnis`
+-- Modultabelle: §§ 5 bis 13 EKEG, OGH RS0133188, RS0132906, RS0133096, RS0133097, RS0131722, RS0131724, RS0132905 (kontrollierende Beteiligung, Absprachen, Treuhand, mittelbare Beteiligung, Konzern und Erstattung, stille Gesellschaft, Kommanditist, ausgenommene Beteiligungen, Sanierungsprivileg) | `ekeg_viertel`, `ekeg_kontrolle`, `ekeg_kuenftiger_gesellschafter`, `ekeg_absprache`, `ekeg_treuhand`, `ekeg_treuhandkredit`, `ekeg_mittelbar`, `ekeg_konzern`, `ekeg_erstattung`, `ekeg_stille`, `ekeg_kommanditist`, `ekeg_ausnahmen`, `ekeg_privileg`, `ekeg_privileg_altgesellschafter`, `ekeg_ergebnis`, `ekeg_wie_beteiligung`
 
 namespace AustrianLawLean.EKEG.Gesellschafter
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
-open AustrianLawLean.EKEG.Eigenkapitalersatz (Gesellschaftsart Kreditart Gesellschaftslage Erkennbarkeit gesellschaftErfasst istKredit kriseFuerKredit kurzVerjaehrt)
+open AustrianLawLean.EKEG.Eigenkapitalersatz (Gesellschaftsart Kreditart Gesellschaftslage Erkennbarkeit Beteiligung gesellschaftErfasst gesellschafterErfasst kreditInDerKrise ersetzend kurzVerjaehrt)
 
 /-! ## Ein Viertel oder Kontrolle (§ 5) -/
 
@@ -130,7 +131,7 @@ def kontrollierend (k : Kontrolle) (vermutet : Bool) : Wertung :=
     * @key p5/abs1/z3 -/
 def herrschtOhneAnteil (einfluss : Wertung) (nurUeblicheKreditrechte : Bool) : Wertung := if nurUeblicheKreditrechte then .nein else einfluss
 
-/-- **§ 5 Abs 1:** Ist er ein erfasster Gesellschafter? Einer der drei Gründe genügt.
+/-- **§ 5 Abs 1:** Ist er schon nach § 5 allein ein erfasster Gesellschafter? Einer der drei Gründe genügt. Bei `nein` können ihn noch die §§ 6 bis 10 erfassen.
     * @key p5/abs1/satz1
     * @key p5/abs1/z1
     * @key p5/abs1/z2
@@ -165,12 +166,12 @@ def beimKredit (s : Sicht) (e : Einstieg) : Wertung :=
 
 /-! ## Absprachen und Treuhand (§§ 6, 7) -/
 
-/-- **§ 6:** Ist dieser Kreditgeber erfasst, weil er sich mit anderen abgesprochen hat? Dann zählen die Anteile aller Beteiligten zusammen. Bei nahen Angehörigen und im Konzern wird die Absprache vermutet. Wer keinen Kredit gibt, wird nicht erfasst.
+/-- **§ 6:** Ist dieser Kreditgeber erfasst, weil er sich mit anderen abgesprochen hat? Dann zählen die Anteile aller Beteiligten zusammen. Bei nahen Angehörigen und im Konzern wird die Absprache vermutet. Wer keinen Kredit gibt oder selbst nicht Gesellschafter ist, wird nach § 6 nicht erfasst. `anteile`: der eigene und die der anderen.
     * @key p6/t1/satz1
     * @key p6/t1/satz2 -/
-def durchAbsprache (gibtKredit : Bool) (absprache : Wertung) (angehoerigOderKonzern : Bool) (anteile : List Nat) (gesamt : Nat) (gemeinsameKontrolle : Wertung) : Option Wertung :=
+def durchAbsprache (gibtKredit istGesellschafter : Bool) (absprache : Wertung) (angehoerigOderKonzern : Bool) (anteile : List Nat) (gesamt : Nat) (gemeinsameKontrolle : Wertung) : Option Wertung :=
   (viertel anteile.sum gesamt).map fun v =>
-    Wertung.und (Wertung.ofBool gibtKredit) (Wertung.und (mitVermutung absprache angehoerigOderKonzern) (Wertung.oder (Wertung.ofBool v) gemeinsameKontrolle))
+    Wertung.und (Wertung.ofBool (gibtKredit && istGesellschafter)) (Wertung.und (mitVermutung absprache angehoerigOderKonzern) (Wertung.oder (Wertung.ofBool v) gemeinsameKontrolle))
 
 /-- Rollen bei der Treuhand am Anteil. -/
 inductive Rolle where
@@ -178,7 +179,7 @@ inductive Rolle where
   | treuhaender
   deriving DecidableEq, Repr
 
-/-- **§ 7 Abs 1:** Wer gilt als Gesellschafter, wenn ein Treuhänder den Anteil hält? Der Treugeber immer. Der Treuhänder auch, außer die Treuhand steht schriftlich im Kreditvertrag mit der Gesellschaft.
+/-- **§ 7 Abs 1:** Wer gilt als Gesellschafter, wenn ein Treuhänder den Anteil hält? Der Treugeber immer. Der Treuhänder auch, außer die Treuhand steht schriftlich im Kreditvertrag mit der Gesellschaft, nach den Erläuterungen spätestens bei der Gewährung des Kredits.
     * @key p7/abs1/satz1
     * @key p7/abs1/satz2 -/
 def giltAlsGesellschafter (r : Rolle) (imKreditvertragOffengelegt : Bool) : Bool :=
@@ -186,9 +187,14 @@ def giltAlsGesellschafter (r : Rolle) (imKreditvertragOffengelegt : Bool) : Bool
   | .treugeber => true
   | .treuhaender => !imKreditvertragOffengelegt
 
-/-- **§ 7 Abs 2:** Ein Dritter gibt den Kredit als Treuhänder für einen Gesellschafter. Gilt er als erfasster Gesellschafter? Ja, wenn der Treugeber einer ist. Die Stellung des Treugebers wird ihm zugerechnet.
+/-- **§ 7 Abs 2:** Ein Dritter gibt den Kredit als Treuhänder für einen Gesellschafter. Gilt er als erfasster Gesellschafter? Ja, wenn der Treugeber einer ist. Die Stellung des Treugebers wird ihm zugerechnet, aber nur für das Geld des Treugebers (`zugerechneterTeil`).
     * @key p7/abs2 -/
 def kreditTreuhaenderErfasst (selbstErfasst treugeberErfasst : Wertung) : Wertung := Wertung.oder selbstErfasst treugeberErfasst
+
+/-- **§ 7 Abs 2:** Ein Dritter, der selbst nicht erfasst ist, gibt einen Kredit, zum Teil als Treuhänder für einen Gesellschafter. Für welchen Betrag gilt er als erfasst? Nach den Erläuterungen nur für den Teil auf Rechnung des Treugebers, und nur, wenn dieser erfasst ist. Mehr für ihn als der ganze Kredit: kein Ergebnis.
+    * @key p7/abs2 -/
+def zugerechneterTeil (kredit fuerTreugeber : Nat) (treugeberErfasst : Bool) : Option Nat :=
+  if kredit < fuerTreugeber then none else some (if treugeberErfasst then fuerTreugeber else 0)
 
 /-- **§ 7 Abs 2:** Weiß er im Sinn des Gesetzes von der Krise? Das Wissen des Treugebers wird ihm zugerechnet.
     * @key p7/abs2 -/
@@ -311,9 +317,11 @@ def sanierungsprivileg (s : Sicht13) (vorherErfasst : Bool) (inDerKriseEingestie
   if s = .materialien && vorherErfasst then .nein
   else Wertung.und inDerKriseEingestiegen (Wertung.und sanierungszweck (Wertung.und tauglichesKonzept neuerKreditImKonzept))
 
-/-- **§§ 1 bis 13:** Ersetzt der Kredit Eigenkapital? Wie `Eigenkapitalersatz.ersetzend`, aber mit allen Wegen, erfasst zu sein (`gesellschafter`), und mit dem Sanierungsprivileg. -/
-def ersetztEigenkapital (a : Gesellschaftsart) (gesellschafter : Wertung) (k : Kreditart) (vorKriseGewaehrt : Bool) (g : Gesellschaftslage) (e : Erkennbarkeit) (privileg : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool (gesellschaftErfasst a && istKredit k vorKriseGewaehrt && kriseFuerKredit g e)) (Wertung.und gesellschafter privileg.nicht)
+/-- **§§ 1 bis 13:** Ersetzt der Kredit Eigenkapital? Wie `Eigenkapitalersatz.ersetzend`, aber mit allen Wegen, erfasst zu sein (`gesellschafter`), und mit dem Sanierungsprivileg. `eigenmittelregelVerletzt` nur bei Gesellschaften mit besonderen gesetzlichen Eigenmittelregeln (§ 2 Abs 3). Kredit vor dem 1. Jänner 2004: kein Ergebnis (§ 18 Abs 1).
+    * @key p18/abs1/satz2 -/
+def ersetztEigenkapital (gewaehrt : Datum) (a : Gesellschaftsart) (gesellschafter : Wertung) (k : Kreditart) (vorKriseGewaehrt : Bool) (g : Gesellschaftslage) (e : Erkennbarkeit) (eigenmittelregelVerletzt : Option Bool) (privileg : Wertung) : Option Wertung :=
+  if Datum.lt gewaehrt ⟨2004, 1, 1⟩ then none
+  else some (Wertung.und (Wertung.ofBool (kreditInDerKrise a k vorKriseGewaehrt g e eigenmittelregelVerletzt)) (Wertung.und gesellschafter privileg.nicht))
 
 /-! ## Beispiele und Sätze -/
 
@@ -337,10 +345,10 @@ theorem ekeg_kuenftiger_gesellschafter (s : Sicht) :
     beimKredit s .vollzogen = .ja ∧ beimKredit s .moeglich = .nein := by
   cases s <;> decide
 
-/-- **§ 6:** Drei Geschwister mit je 10 von 100 Anteilen geben gemeinsam Kredit: erfasst, weil die Absprache vermutet wird. Bei Fremden muss sie feststehen. Wer nur beteiligt ist und nichts leiht, ist nicht erfasst. -/
+/-- **§ 6:** Drei Geschwister mit je 10 von 100 Anteilen geben gemeinsam Kredit: erfasst, weil die Absprache vermutet wird. Bei Fremden muss sie feststehen. Wer nur beteiligt ist und nichts leiht, ist nicht erfasst, und auch nicht, wer mit ihnen abgesprochen Geld leiht, aber keinen Anteil hat. -/
 theorem ekeg_absprache :
-    durchAbsprache true .offen true [10, 10, 10] 100 .nein = some .ja ∧ durchAbsprache true .offen false [10, 10, 10] 100 .nein = some .offen ∧ durchAbsprache true .nein true [10, 10, 10] 100 .nein = some .nein ∧
-    durchAbsprache true .ja false [10, 10] 100 .nein = some .nein ∧ durchAbsprache true .ja false [10, 10] 100 .ja = some .ja ∧ durchAbsprache false .ja false [10, 10, 10] 100 .nein = some .nein ∧ durchAbsprache true .ja false [60, 50] 100 .nein = none := by
+    durchAbsprache true true .offen true [10, 10, 10] 100 .nein = some .ja ∧ durchAbsprache true true .offen false [10, 10, 10] 100 .nein = some .offen ∧ durchAbsprache true true .nein true [10, 10, 10] 100 .nein = some .nein ∧
+    durchAbsprache true true .ja false [10, 10] 100 .nein = some .nein ∧ durchAbsprache true true .ja false [10, 10] 100 .ja = some .ja ∧ durchAbsprache false true .ja false [10, 10, 10] 100 .nein = some .nein ∧ durchAbsprache true false .ja false [10, 10, 10] 100 .nein = some .nein ∧ durchAbsprache true true .ja false [60, 50] 100 .nein = none := by
   decide
 
 /-- **§ 7 Abs 1:** Der Treugeber ist immer erfasst. Der Treuhänder entkommt nur mit einem Satz im Kreditvertrag. -/
@@ -348,9 +356,10 @@ theorem ekeg_treuhand (o : Bool) :
     giltAlsGesellschafter .treugeber o = true ∧ giltAlsGesellschafter .treuhaender true = false ∧ giltAlsGesellschafter .treuhaender false = true := by
   cases o <;> decide
 
-/-- **§ 7 Abs 2 und 3:** Von 100.000 Euro stammen 40.000 von einem Dritten: Offengelegt ersetzen nur 60.000 Euro Eigenkapital, sonst alles. Leiht umgekehrt ein Fremder das Geld eines erfassten Gesellschafters, zählt er wie dieser. -/
+/-- **§ 7 Abs 2 und 3:** Von 100.000 Euro stammen 40.000 von einem Dritten: Offengelegt ersetzen nur 60.000 Euro Eigenkapital, sonst alles. Leiht umgekehrt ein Fremder das Geld eines erfassten Gesellschafters, zählt er wie dieser, aber nur mit dem Teil, der von diesem kommt. -/
 theorem ekeg_treuhandkredit :
     ersetzenderTeil 100000 40000 true = some 60000 ∧ ersetzenderTeil 100000 40000 false = some 100000 ∧ ersetzenderTeil 100000 100000 true = some 0 ∧ ersetzenderTeil 100000 100001 true = none ∧
+    zugerechneterTeil 100000 40000 true = some 40000 ∧ zugerechneterTeil 100000 40000 false = some 0 ∧ zugerechneterTeil 100000 100000 true = some 100000 ∧ zugerechneterTeil 100000 100001 true = none ∧
     kreditTreuhaenderErfasst .nein .ja = .ja ∧ kreditTreuhaenderErfasst .nein .nein = .nein ∧ kreditTreuhaenderErfasst .ja .nein = .ja ∧
     wissenDesTreuhaenders .nein .ja = .ja ∧ wissenDesTreuhaenders .ja .nein = .ja ∧ wissenDesTreuhaenders .nein .nein = .nein := by
   decide
@@ -404,12 +413,34 @@ theorem ekeg_privileg (s : Sicht13) :
 theorem ekeg_privileg_altgesellschafter : sanierungsprivileg .wortlaut true .ja .ja .ja .ja = .ja ∧ sanierungsprivileg .materialien true .ja .ja .ja .ja = .nein := by
   decide
 
-/-- **§§ 1 bis 13:** Ein erfasster Gesellschafter leiht der zahlungsunfähigen GmbH für zwei Jahre Geld: Das ersetzt Eigenkapital, außer § 13 schützt ihn. -/
+/-- **§§ 1 bis 13:** Ein erfasster Gesellschafter leiht der zahlungsunfähigen GmbH für zwei Jahre Geld: Das ersetzt Eigenkapital, außer § 13 schützt ihn. Bei einer Bank genügt es, dass sie ihre Eigenmittelregeln verletzt. Für Kredite von vor 2004 gibt es kein Ergebnis. -/
 theorem ekeg_ergebnis :
-    ersetztEigenkapital .kapitalgesellschaft .ja (.geld 730) false ⟨true, false, false, false⟩ ⟨false, false, false⟩ .nein = .ja ∧ ersetztEigenkapital .kapitalgesellschaft .ja (.geld 730) false ⟨true, false, false, false⟩ ⟨false, false, false⟩ .ja = .nein ∧
-    ersetztEigenkapital .kapitalgesellschaft .nein (.geld 730) false ⟨true, false, false, false⟩ ⟨false, false, false⟩ .nein = .nein ∧ ersetztEigenkapital .kapitalgesellschaft .offen (.geld 730) false ⟨true, false, false, false⟩ ⟨false, false, false⟩ .nein = .offen ∧
-    ersetztEigenkapital .kapitalgesellschaft .ja (.geld 60) false ⟨true, false, false, false⟩ ⟨false, false, false⟩ .nein = .nein ∧ ersetztEigenkapital .kapitalgesellschaft .ja (.geld 730) false ⟨false, false, false, false⟩ ⟨false, false, false⟩ .nein = .nein ∧
-    ersetztEigenkapital .sonstige .ja (.geld 730) false ⟨true, false, false, false⟩ ⟨false, false, false⟩ .nein = .nein ∧ ersetztEigenkapital .kapitalgesellschaft .ja (.geld 730) true ⟨true, false, false, false⟩ ⟨false, false, false⟩ .nein = .nein := by
+    let zahlungsunfaehig : Gesellschaftslage := ⟨true, false, false, false⟩
+    let gesund : Gesellschaftslage := ⟨false, false, false, false⟩
+    let kredit := fun a ges k vor g regel => ersetztEigenkapital ⟨2026, 3, 2⟩ a ges k vor g ⟨false, false, false⟩ regel
+    kredit .kapitalgesellschaft .ja (.geld 730) false zahlungsunfaehig none .nein = some .ja ∧ kredit .kapitalgesellschaft .ja (.geld 730) false zahlungsunfaehig none .ja = some .nein ∧
+    kredit .kapitalgesellschaft .nein (.geld 730) false zahlungsunfaehig none .nein = some .nein ∧ kredit .kapitalgesellschaft .offen (.geld 730) false zahlungsunfaehig none .nein = some .offen ∧
+    kredit .kapitalgesellschaft .ja (.geld 60) false zahlungsunfaehig none .nein = some .nein ∧ kredit .kapitalgesellschaft .ja (.geld 730) false gesund none .nein = some .nein ∧
+    kredit .kapitalgesellschaft .ja (.geld 730) false gesund (some true) .nein = some .ja ∧ kredit .kapitalgesellschaft .ja (.geld 730) false gesund (some false) .nein = some .nein ∧
+    kredit .sonstige .ja (.geld 730) false zahlungsunfaehig none .nein = some .nein ∧ kredit .kapitalgesellschaft .ja (.geld 730) true zahlungsunfaehig none .nein = some .nein ∧
+    ersetztEigenkapital ⟨2003, 12, 31⟩ .kapitalgesellschaft .ja (.geld 730) false zahlungsunfaehig ⟨false, false, false⟩ none .nein = none ∧
+    ersetztEigenkapital ⟨2004, 1, 1⟩ .kapitalgesellschaft .ja (.geld 730) false zahlungsunfaehig ⟨false, false, false⟩ none .nein = some .ja := by
   decide
+
+/-- **§ 5 Abs 1:** Dieses Modul und `Eigenkapitalersatz` geben immer dieselbe Antwort, wenn man den Anteil in Promille angibt: beim Viertel, bei der Frage, ob jemand nach § 5 erfasst ist, und beim Ergebnis für den Kredit ohne das Sanierungsprivileg. -/
+theorem ekeg_wie_beteiligung (b : Beteiligung) (hb : b.anteilPromille ≤ 1000) (gewaehrt : Datum) (hd : Datum.lt gewaehrt ⟨2004, 1, 1⟩ = false)
+    (a : Gesellschaftsart) (k : Kreditart) (v : Bool) (g : Gesellschaftslage) (e : Erkennbarkeit) (r : Option Bool) :
+    viertel b.anteilPromille 1000 = some (decide (250 ≤ b.anteilPromille)) ∧
+    erfasst (.ofBool b.kontrollierend) (decide (250 ≤ b.anteilPromille)) (.ofBool b.beherrschenderEinfluss) = .ofBool (gesellschafterErfasst b) ∧
+    ersetztEigenkapital gewaehrt a (.ofBool (gesellschafterErfasst b)) k v g e r .nein = some (.ofBool (ersetzend a b k v g e r)) := by
+  refine ⟨?_, ?_, ?_⟩
+  · have h1 : ¬ 1000 < b.anteilPromille := by omega
+    have h2 : (1000 ≤ 4 * b.anteilPromille) = (250 ≤ b.anteilPromille) := propext (by omega)
+    simp [viertel, h1, h2]
+  · unfold erfasst gesellschafterErfasst
+    cases b.kontrollierend <;> cases b.beherrschenderEinfluss <;> cases decide (250 ≤ b.anteilPromille) <;> rfl
+  · unfold ersetztEigenkapital ersetzend
+    rw [hd]
+    cases gesellschafterErfasst b <;> cases kreditInDerKrise a k v g e r <;> rfl
 
 end AustrianLawLean.EKEG.Gesellschafter

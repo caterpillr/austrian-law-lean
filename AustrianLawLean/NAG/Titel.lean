@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Datum
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. NAG (Niederlassungs- und
 Aufenthaltsgesetz, Gesetzesnummer 20004242) § 8 (`NOR40277972`), § 20 (`NOR40277977`), § 24
-(`NOR40277983`).
+(`NOR40277983`). § 19 (`NOR40277976`) und § 21a (`NOR40277981`): Fassung am 26. Dezember 2026.
 
 Zitate:
 * **§ 8 Abs 1 Z 1 NAG:** „Aufenthaltstitel „Rot-Weiß-Rot – Karte“, der zur befristeten Niederlassung und
@@ -69,6 +69,11 @@ Zitate:
   rechtzeitig den Verlängerungsantrag zu stellen, und ihn kein Verschulden oder nur ein minderer Grad des
   Versehens trifft, und 2. der Antrag binnen zwei Wochen nach dem Wegfall des Hindernisses gestellt wird;
   § 71 Abs. 5 AVG gilt.“
+* **§ 19 Abs 7 Satz 1 NAG** (`NOR40277976`): „Aufenthaltstitel und Dokumentationen des unionsrechtlichen Aufenthaltsrechts dürfen
+  Fremden, die das 14. Lebensjahr vollendet haben, nur persönlich ausgefolgt werden.“ Satz 4 erlaubt unter Voraussetzungen die
+  Zustellung zu eigenen Handen.
+* **§ 21a Abs 4 Z 1 NAG** (`NOR40277981`, Auszug): „Abs. 1 gilt nicht für Drittstaatsangehörige, 1. die zum Zeitpunkt der
+  Antragstellung unmündig sind“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -106,6 +111,10 @@ Art 50 EUV) liefern `none`. Die Dauer der „Rot-Weiß-Rot – Karte“ (zwei Ja
 `NAG/RWRKarte.lean`. (3) Für den Daueraufenthalt gilt das Dokument fünf Jahre (§ 20 Abs 3), der Titel
 selbst ist unbefristet.
 
+* **Ab 14 (`ausfolgung_ab_14`, `deutschnachweis_unmuendige`):** Der Titel wird nur dem Fremden selbst ausgefolgt (§ 19 Abs 7;
+  Zustellung zu eigenen Handen bleibt unter Voraussetzungen möglich), und die Befreiung der Unmündigen vom Deutschnachweis vor
+  dem Zuzug endet (§ 21a Abs 4 Z 1; die übrigen Ausnahmen bleiben).
+
 ## Nicht modelliert
 
 * Die „kürzere Dauer“ auf Antrag und die Gültigkeit des Reisedokuments (§ 20 Abs 1 und 1a), die Dauer
@@ -120,7 +129,7 @@ selbst ist unbefristet.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 8, 20, 24 NAG | `rwr_plus_hat_freien_arbeitsmarktzugang`, `drei_jahre_braucht_beides`, `nach_ablauf_nur_mit_hindernis`, `abwesenheit_nie_besser`
+-- Modultabelle: §§ 8, 19 Abs 7, 20, 21a Abs 4, 24 NAG | `rwr_plus_hat_freien_arbeitsmarktzugang`, `drei_jahre_braucht_beides`, `nach_ablauf_nur_mit_hindernis`, `abwesenheit_nie_besser`
 
 namespace AustrianLawLean.NAG.Titel
 
@@ -355,5 +364,20 @@ theorem blaue_karte_laengere_abwesenheit :
     daueraufenthaltErloschen 18 false true false = false ∧
     daueraufenthaltErloschen 30 false false true = false := by
   decide
+
+/-! ## Altersgrenzen (§ 19 Abs 7, § 21a Abs 4 Z 1) -/
+
+/-- § 19 Abs 7 Satz 1: Wird der Aufenthaltstitel nur dem Fremden selbst persönlich ausgefolgt (ab vollendetem 14. Lebensjahr;
+    darunter an den gesetzlichen Vertreter)? Die Zustellung zu eigenen Handen (Satz 4) ist damit nicht ausgeschlossen. -/
+def persoenlicheAusfolgung (alter : Nat) : Bool := decide (14 ≤ alter)
+
+theorem ausfolgung_ab_14 : persoenlicheAusfolgung 13 = false ∧ persoenlicheAusfolgung 14 = true := by decide
+
+/-- § 21a Abs 4 Z 1: Befreit die Unmündigkeit (unter 14 bei der Antragstellung) vom Nachweis der Deutschkenntnisse? Ob eine
+    der übrigen Ausnahmen der Z 2 bis 5 greift, prüft die Funktion nicht. -/
+def unmuendigVomDeutschnachweisBefreit (alterBeiAntrag : Nat) : Bool := decide (alterBeiAntrag < 14)
+
+theorem deutschnachweis_unmuendige :
+    unmuendigVomDeutschnachweisBefreit 13 = true ∧ unmuendigVomDeutschnachweisBefreit 14 = false := by decide
 
 end AustrianLawLean.NAG.Titel

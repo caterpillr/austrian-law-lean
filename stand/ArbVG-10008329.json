@@ -19,7 +19,8 @@
         "AustrianLawLean/ArbVG/KuendigungsverfahrenAllaussagen.lean",
         "AustrianLawLean/Faelle/KrankenstandKuendigung.lean",
         "AustrianLawLean/Faelle/KuendigungOhneBetriebsrat.lean",
-        "AustrianLawLean/Faelle/Planungsbuero.lean"
+        "AustrianLawLean/Faelle/Planungsbuero.lean",
+        "site/gerichte.md"
       ]
     },
     {

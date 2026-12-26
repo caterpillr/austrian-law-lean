@@ -1,6 +1,6 @@
 import AustrianLawLean.IO.Insolvenzgruende
 import AustrianLawLean.URG.Reorganisation
-import AustrianLawLean.Grundlagen.MaterielleFrist
+import AustrianLawLean.ABGB.VerjaehrungKlage
 
 /-!
 # Eigenkapital ersetzende Gesellschafterkredite (§§ 1 bis 5, 14 EKEG)
@@ -100,8 +100,8 @@ Entscheidungstexten `'§ 14 Abs 3 EKEG'` (1 Treffer).
   Zahlungsunfähigkeit nicht zu berücksichtigen (nicht modelliert).
 * **OGH RS0132905** zum Sanierungsprivileg des § 13 EKEG (Beteiligungserwerb in der Krise zum Zweck der
   Sanierung): `Gesellschafter.sanierungsprivileg`.
-* **OGH RS0130944** (11 Os 64/16w): Kredite, die innerhalb von 60 Tagen zurückgezahlt und gleich durch neue ersetzt werden, fallen
-  nicht unter die Ausnahme des § 3 Abs 1 Z 1.
+* **OGH RS0130944** (ECLI:AT:OGH0002:2016:RS0130944, 11 Os 64/16w): Kredite, die innerhalb von 60 Tagen zurückgezahlt und durch neue
+  ersetzt werden, fallen nicht unter die Ausnahme des § 3 Abs 1 Z 1 (`kettenkredit`).
 * **OGH 4 Ob 26/26s, 8. Oktober 2026** (`JJT_20261008_OGH0002_0040OB00026_26S0000_000`, Rz 48): Die Verjährung nach § 14 Abs 3
   ist nur auf Einrede zu beachten, die bis zum Schluss der mündlichen Verhandlung erster Instanz erhoben
   sein muss. Das Modell sagt nur, ob eine solche Einrede Erfolg hätte.
@@ -131,13 +131,15 @@ Entscheidungstexten `'§ 14 Abs 3 EKEG'` (1 Treffer).
   nach der Zahlung ist rechtzeitig, erst am Tag danach ist verjährt. Fällt der letzte Tag auf einen Samstag,
   Sonntag oder Feiertag, genügt der nächste Werktag (Sonntag und Feiertag: § 903 Satz 3 ABGB, `NOR12018627`, für
   Verjährungsfristen OGH RS0017550; auch Samstag: Art 5 EuFrÜb, `NOR12010626`); der Karfreitag bleibt `offen`.
+* **Frühjahr 2020 (`kurz_verjaehrt_fruehjahr_2020`):** Lief die Frist im Frühjahr 2020, zählen die Tage vom 22. März bis 30. April nicht mit
+  (§ 2 1. COVID-19-JuBG, `NOR40221458`). Eine Zahlung vom 10. Juni 2019 ist deshalb bis Montag, 22. Juli 2024, einklagbar.
 * **Kleine Beteiligungen sind frei (`beteiligung_unter_25_prozent_frei`):** Wer weder kontrolliert noch
   beherrschenden Einfluss hat und unter 25 % hält, ist kein Gesellschafter im Sinn des § 5 Abs 1; mit
   genau 25 % schon (`beteiligung_25_prozent_erfasst`).
 
 **Annahmen:** (1) „Es sei denn, die Gesellschaft bedarf nicht der Reorganisation“ im § 2 Abs 1 Z 3 wird
 auf Z 3 bezogen (Parameter `keinReorganisationsbedarf`). (2) Zeiträume der Kredite in Tagen und Monaten, die
-Verjährung in Kalendertagen, Anteile in Promille. Ist eine Hemmung oder Unterbrechung behauptet, ist das
+Verjährung in Kalendertagen (`ABGB.VerjaehrungKlage`), Anteile in Promille. Ist eine andere Hemmung oder eine Unterbrechung behauptet, ist das
 Ergebnis nach den fünf Jahren `offen`; ebenso bei einer Zahlung vor dem 1. Jänner 2004 (§ 18 Abs 1).
 Eine Klage wahrt die Frist nur, wenn sie gehörig fortgesetzt wird und Erfolg hat (§ 1497 ABGB, `NOR12019245`); das
 Modell setzt das voraus. (3) Die Doppelbedingung des § 14 Abs 1 (nicht saniert; nach Sanierungsplan: soweit über der
@@ -150,9 +152,14 @@ endete mit der Sanierung ganz (früher ein eigener Satz); das widerspricht den E
 (`ris.py judikatur "EKEG §14"`, drei Treffer, keiner zur Quote; Volltextsuchen in Entscheidungstexten und
 im Web, siehe Issue #1). Der Quotenanteil wird abgerundet.
 
+## Zeitlicher Bereich
+
+Das Gesetz gilt für Sachverhalte ab 1. Jänner 2004 (§ 18 Abs 1). `kurzVerjaehrt` gibt für frühere Zahlungen `offen`. `ersetzend` hat kein Datum und ist
+für Kredite von vor 2004 nicht anzuwenden; mit Datum rechnet `Gesellschafter.ersetztEigenkapital`.
+
 ## Nicht modelliert
 
-* @nicht-modelliert p18/abs1/satz1: Inkrafttreten am 1. Jänner 2004; den Stichtag rechnet `kurzVerjaehrt`.
+* @nicht-modelliert p18/abs1/satz1: Inkrafttreten am 1. Jänner 2004; den Stichtag rechnen `kurzVerjaehrt` und `Gesellschafter.ersetztEigenkapital`.
 * @nicht-modelliert p18/abs2: Die Änderung vom 1. August 2010 ersetzt nur Ausgleich und Zwangsausgleich durch den Sanierungsplan.
 * Absprachen, Treuhand, verbundene Unternehmen, Konzern, stille Gesellschafter, Sanierungsprivileg (§§ 6 bis 13): `EKEG.Gesellschafter`.
   Kontokorrent und Sicherheiten (§ 14 Abs 2, §§ 15, 16): `EKEG.Sicherheiten`.
@@ -161,14 +168,14 @@ im Web, siehe Issue #1). Der Quotenanteil wird abgerundet.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 bis 5, 14 EKEG, OGH RS0133188, ErläutRV 124 BlgNR XXII. GP | `ohne_krise_nie_ersetzend`, `kennzahlenkrise_braucht_erkennbarkeit`, `beteiligung_unter_25_prozent_frei`, `sperre_bis_zur_sanierung`, `quote_begrenzt_auch_nach_sanierung`, `rueckforderbar_le`
+-- Modultabelle: §§ 1 bis 5, 14 EKEG, OGH RS0133188, ErläutRV 124 BlgNR XXII. GP | `ohne_krise_nie_ersetzend`, `kennzahlenkrise_braucht_erkennbarkeit`, `beteiligung_unter_25_prozent_frei`, `sperre_bis_zur_sanierung`, `quote_begrenzt_auch_nach_sanierung`, `rueckforderbar_le`, `krise_eigenmittelregeln`, `ueberlassung_und_kettenkredit`, `kurz_verjaehrt_fruehjahr_2020`
 
 namespace AustrianLawLean.EKEG.Eigenkapitalersatz
 
 open AustrianLawLean.IO.Insolvenzgruende AustrianLawLean.URG.Reorganisation
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
-open AustrianLawLean.Grundlagen.MaterielleFrist (inFristMitHemmung bis_zum_ende_mit_hemmung mit_hemmung_nie_abgelaufen)
+open AustrianLawLean.ABGB.VerjaehrungKlage (verjaehrtBeiKlage klage_bis_zum_letzten_tag klage_mit_hemmung_nie_verjaehrt)
 
 /-! ## Krise (§ 2) -/
 
@@ -214,33 +221,41 @@ structure Erkennbarkeit where
 def erkennbar (e : Erkennbarkeit) : Bool :=
   e.zuletztAufgestellterAbschluss || e.rechtzeitigerAbschluss || e.kreditgeberWeiss
 
-/-- Krise im Sinn des § 1 für die Frage, ob ein Kredit Eigenkapital ersetzend ist: Zahlungsunfähigkeit
-    oder Überschuldung genügen, die Kennzahlenkrise nur bei Erkennbarkeit nach Abs 2.
-    * @key p2/abs1/satz1
-    * @key p2/abs2/satz1 -/
-def kriseFuerKredit (g : Gesellschaftslage) (e : Erkennbarkeit) : Bool :=
-  g.zahlungsunfaehig || g.ueberschuldet ||
-    (g.kennzahlenErfuellt && !g.keinReorganisationsbedarf && erkennbar e)
+/-- **§ 2 Abs 3:** Die maßgebliche Lage. Unterliegt die Gesellschaft besonderen gesetzlichen Eigenmittelregeln (`some`, etwa eine Bank), zählt statt der
+    beiden Kennzahlen, ob sie diese Regeln verletzt. `none`: Es gibt keine solchen Regeln.
+    * @key p2/abs3 -/
+def massgeblich (g : Gesellschaftslage) (eigenmittelregelVerletzt : Option Bool) : Gesellschaftslage :=
+  match eigenmittelregelVerletzt with
+  | none => g
+  | some verletzt => { g with kennzahlenErfuellt := verletzt }
 
-/-- Die Krise für den Kredit setzt die Krise nach § 2 Abs 1 voraus. -/
-theorem kriseFuerKredit_impl_krise (g : Gesellschaftslage) (e : Erkennbarkeit)
-    (h : kriseFuerKredit g e = true) : krise g = true := by
-  obtain ⟨z, u, k, r⟩ := g
+/-- Krise im Sinn des § 1 für die Frage, ob ein Kredit Eigenkapital ersetzend ist: Zahlungsunfähigkeit
+    oder Überschuldung genügen, die Kennzahlenkrise nur bei Erkennbarkeit nach Abs 2. Bei besonderen
+    Eigenmittelregeln (`eigenmittelregelVerletzt`) kommt es auf die Erkennbarkeit nicht an (Abs 3).
+    * @key p2/abs1/satz1
+    * @key p2/abs2/satz1
+    * @key p2/abs3 -/
+def kriseFuerKredit (g : Gesellschaftslage) (e : Erkennbarkeit) (eigenmittelregelVerletzt : Option Bool) : Bool :=
+  let l := massgeblich g eigenmittelregelVerletzt
+  l.zahlungsunfaehig || l.ueberschuldet ||
+    (l.kennzahlenErfuellt && !l.keinReorganisationsbedarf && (eigenmittelregelVerletzt.isSome || erkennbar e))
+
+/-- Die Krise für den Kredit setzt die Krise nach § 2 Abs 1 (mit Abs 3) voraus. -/
+theorem kriseFuerKredit_impl_krise (g : Gesellschaftslage) (e : Erkennbarkeit) (r : Option Bool)
+    (h : kriseFuerKredit g e r = true) : krise (massgeblich g r) = true := by
   unfold kriseFuerKredit at h
   unfold krise
-  cases z <;> cases u <;> cases k <;> cases r <;> simp_all
+  generalize massgeblich g r = l at h ⊢
+  obtain ⟨z, u, k, n⟩ := l
+  cases z <;> cases u <;> cases k <;> cases n <;> simp_all
 
-/-- **§ 2 Abs 3:** Ersetzt der Kredit an eine Gesellschaft mit besonderen gesetzlichen Eigenmittelregeln Eigenkapital, was die
-    Krise betrifft? Statt der beiden Kennzahlen zählt, ob sie diese Regeln verletzt. Erkennbar muss das nicht sein.
-    * @key p2/abs3 -/
-def kriseBeiEigenmittelregeln (zahlungsunfaehig ueberschuldet regelnVerletzt keinReorganisationsbedarf : Bool) : Bool :=
-  krise ⟨zahlungsunfaehig, ueberschuldet, regelnVerletzt, keinReorganisationsbedarf⟩
-
-/-- **§ 2 Abs 3:** Die verletzte Eigenmittelregel genügt. Bei anderen Gesellschaften muss die Kennzahlenkrise erkennbar sein. -/
+/-- **§ 2 Abs 3:** Verletzt eine Bank ihre Eigenmittelregeln, genügt das, auch wenn es niemand erkennen konnte. Hält sie die Regeln ein, schaden schlechte
+    Kennzahlen nicht. Bei anderen Gesellschaften muss die Kennzahlenkrise erkennbar sein. Zahlungsunfähigkeit und Überschuldung genügen immer. -/
 theorem krise_eigenmittelregeln :
-    kriseBeiEigenmittelregeln false false true false = true ∧ kriseFuerKredit ⟨false, false, true, false⟩ ⟨false, false, false⟩ = false ∧
-    kriseBeiEigenmittelregeln false false true true = false ∧ kriseBeiEigenmittelregeln false false false false = false ∧
-    kriseBeiEigenmittelregeln true false false false = true ∧ kriseBeiEigenmittelregeln false true false false = true := by
+    kriseFuerKredit ⟨false, false, false, false⟩ ⟨false, false, false⟩ (some true) = true ∧ kriseFuerKredit ⟨false, false, true, false⟩ ⟨false, false, false⟩ none = false ∧
+    kriseFuerKredit ⟨false, false, true, false⟩ ⟨true, false, false⟩ (some false) = false ∧ kriseFuerKredit ⟨false, false, true, false⟩ ⟨true, false, false⟩ none = true ∧
+    kriseFuerKredit ⟨false, false, false, true⟩ ⟨false, false, false⟩ (some true) = false ∧
+    kriseFuerKredit ⟨true, false, false, false⟩ ⟨false, false, false⟩ (some false) = true ∧ kriseFuerKredit ⟨false, true, false, false⟩ ⟨false, false, false⟩ (some false) = true := by
   decide
 
 /-! ## Gesellschaft, Gesellschafter und Kredit (§§ 3 bis 5) -/
@@ -331,6 +346,11 @@ theorem beispiele_kreditgewaehrung :
     istKredit (.geld 365) true = false := by
   decide
 
+/-- **§ 3 Abs 1 Z 1, OGH RS0130944:** Mehrere Geldkredite hintereinander, jeder in höchstens 60 Tagen zurückgezahlt und durch einen neuen ersetzt
+    (`teile`: die Dauer jedes Kredits in Tagen). Nach dem OGH schützt die kurze Dauer dann nicht. Das Modell zählt dafür die Tage zusammen
+    (Lesart); wie lange die Kette sein muss, sagt der Rechtssatz nicht. -/
+def kettenkredit (teile : List Nat) : Kreditart := .geld teile.sum
+
 /-- Was der Gesellschafter der Gesellschaft leistet, wenn er ihr eine Sache überlässt oder für sie arbeitet. -/
 inductive Leistung where
   /-- Die Nutzung der Sache oder die Arbeit selbst. -/
@@ -350,50 +370,61 @@ def kannKreditSein : Leistung → Bool
     Es zählt die ganze Zeit (hier 180 Tage). -/
 theorem ueberlassung_und_kettenkredit :
     kannKreditSein .nutzungOderDienst = false ∧ kannKreditSein .entgeltGestundet = true ∧ istKredit (.warenOderSonstiger 7 false) false = true ∧
-    istKredit (.geld 60) false = false ∧ istKredit (.geld (60 + 60 + 60)) false = true := by
+    istKredit (.geld 60) false = false ∧ istKredit (kettenkredit [60, 60, 60]) false = true ∧ istKredit (kettenkredit [60]) false = false := by
   decide
+
+/-- §§ 1 bis 4: Was, abgesehen vom Kreditgeber, vorliegen muss: eine erfasste Gesellschaft, ein Kredit im Sinn des § 3 und die Krise bei Gewährung.
+    * @key p1/t1 -/
+def kreditInDerKrise (a : Gesellschaftsart) (k : Kreditart) (vorKriseGewaehrt : Bool)
+    (g : Gesellschaftslage) (e : Erkennbarkeit) (eigenmittelregelVerletzt : Option Bool) : Bool :=
+  gesellschaftErfasst a && istKredit k vorKriseGewaehrt && kriseFuerKredit g e eigenmittelregelVerletzt
 
 /-- § 1 mit §§ 2 bis 5: Ein Kredit ist Eigenkapital ersetzend, wenn die Gesellschaft erfasst ist, der
     Kreditgeber ein erfasster Gesellschafter ist, ein Kredit im Sinn des § 3 vorliegt und die Gesellschaft
-    bei Gewährung in der Krise war (§ 2 Abs 1, bei Kennzahlenkrise mit Abs 2).
+    bei Gewährung in der Krise war (§ 2 Abs 1, bei Kennzahlenkrise mit Abs 2, bei besonderen Eigenmittelregeln mit Abs 3).
     * @key p1/t1 -/
 def ersetzend (a : Gesellschaftsart) (b : Beteiligung) (k : Kreditart) (vorKriseGewaehrt : Bool)
-    (g : Gesellschaftslage) (e : Erkennbarkeit) : Bool :=
-  gesellschaftErfasst a && gesellschafterErfasst b && istKredit k vorKriseGewaehrt && kriseFuerKredit g e
+    (g : Gesellschaftslage) (e : Erkennbarkeit) (eigenmittelregelVerletzt : Option Bool) : Bool :=
+  gesellschafterErfasst b && kreditInDerKrise a k vorKriseGewaehrt g e eigenmittelregelVerletzt
 
 /-- Befund (§ 1): Ohne Krise bei Gewährung (weder zahlungsunfähig noch überschuldet noch die
-    Kennzahlen des § 2 Abs 1 Z 3) ist ein Gesellschafterkredit nie Eigenkapital ersetzend. -/
+    Kennzahlen des § 2 Abs 1 Z 3 noch eine Verletzung besonderer Eigenmittelregeln) ist ein Gesellschafterkredit nie Eigenkapital ersetzend. -/
 theorem ohne_krise_nie_ersetzend (a : Gesellschaftsart) (b : Beteiligung) (k : Kreditart)
-    (v : Bool) (g : Gesellschaftslage) (e : Erkennbarkeit) (h1 : g.zahlungsunfaehig = false)
-    (h2 : g.ueberschuldet = false) (h3 : g.kennzahlenErfuellt = false) :
-    ersetzend a b k v g e = false := by
-  simp [ersetzend, kriseFuerKredit, h1, h2, h3]
+    (v : Bool) (g : Gesellschaftslage) (e : Erkennbarkeit) (r : Option Bool) (h1 : g.zahlungsunfaehig = false)
+    (h2 : g.ueberschuldet = false) (h3 : g.kennzahlenErfuellt = false) (h4 : r ≠ some true) :
+    ersetzend a b k v g e r = false := by
+  match r, h4 with
+  | none, _ => simp [ersetzend, kreditInDerKrise, kriseFuerKredit, massgeblich, h1, h2, h3]
+  | some false, _ => simp [ersetzend, kreditInDerKrise, kriseFuerKredit, massgeblich, h1, h2]
 
 /-- Befund (§ 2 Abs 2): Liegt nur die Kennzahlenkrise vor und war sie für den Kreditgeber nicht
-    erkennbar, ist der Kredit nicht Eigenkapital ersetzend. -/
+    erkennbar, ist der Kredit nicht Eigenkapital ersetzend (außer bei besonderen Eigenmittelregeln, Abs 3). -/
 theorem kennzahlenkrise_braucht_erkennbarkeit (a : Gesellschaftsart) (b : Beteiligung)
     (k : Kreditart) (v : Bool) (g : Gesellschaftslage) (e : Erkennbarkeit)
     (h1 : g.zahlungsunfaehig = false) (h2 : g.ueberschuldet = false)
-    (h3 : erkennbar e = false) : ersetzend a b k v g e = false := by
-  simp [ersetzend, kriseFuerKredit, h1, h2, h3]
+    (h3 : erkennbar e = false) : ersetzend a b k v g e none = false := by
+  simp [ersetzend, kreditInDerKrise, kriseFuerKredit, massgeblich, h1, h2, h3]
 
 /-- Beispiel: Ein Gesellschafter mit 50 % gewährt einer Gesellschaft, die nur nach den URG-Kennzahlen in
     der Krise ist, einen Kredit auf zwei Jahre: Eigenkapital ersetzend, wenn der Jahresabschluss die
     Kennzahlen zeigt; nicht, wenn die Krise nicht erkennbar war; auch nicht bei einem Kredit über
-    30 Tage, bei einer Beteiligung unter 25 % und bei einer sonstigen Gesellschaft. -/
+    30 Tage, bei einer Beteiligung unter 25 % und bei einer sonstigen Gesellschaft. Verletzt eine Bank ihre
+    Eigenmittelregeln, muss das nicht erkennbar sein. -/
 theorem beispiele_ersetzend :
     ersetzend .kapitalgesellschaft ⟨false, 500, false⟩ (.geld 730) false ⟨false, false, true, false⟩
-      ⟨true, false, false⟩ = true ∧
+      ⟨true, false, false⟩ none = true ∧
     ersetzend .kapitalgesellschaft ⟨false, 500, false⟩ (.geld 730) false ⟨false, false, true, false⟩
-      ⟨false, false, false⟩ = false ∧
+      ⟨false, false, false⟩ none = false ∧
     ersetzend .kapitalgesellschaft ⟨false, 500, false⟩ (.geld 30) false ⟨false, false, true, false⟩
-      ⟨true, false, false⟩ = false ∧
+      ⟨true, false, false⟩ none = false ∧
     ersetzend .kapitalgesellschaft ⟨false, 200, false⟩ (.geld 730) false ⟨false, false, true, false⟩
-      ⟨true, false, false⟩ = false ∧
+      ⟨true, false, false⟩ none = false ∧
     ersetzend .sonstige ⟨false, 500, false⟩ (.geld 730) false ⟨false, false, true, false⟩
-      ⟨true, false, false⟩ = false ∧
+      ⟨true, false, false⟩ none = false ∧
     ersetzend .kapitalgesellschaft ⟨false, 500, false⟩ (.geld 730) false ⟨true, false, false, false⟩
-      ⟨false, false, false⟩ = true := by
+      ⟨false, false, false⟩ none = true ∧
+    ersetzend .kapitalgesellschaft ⟨false, 500, false⟩ (.geld 730) false ⟨false, false, false, false⟩
+      ⟨false, false, false⟩ (some true) = true := by
   decide
 
 /-! ## Rückzahlungssperre (§ 14) -/
@@ -410,7 +441,7 @@ def saniert (zahlungsunfaehig ueberschuldet reorganisationsbedarf durchRueckzahl
     nichts, solange die Gesellschaft nicht saniert ist („solange die Gesellschaft nicht saniert ist“, erste
     Sperre, auch nach einem bestätigten Sanierungsplan); nach der Sanierung die ganze Forderung, nach einem
     bestätigten Sanierungsplan (`planQuotePromille`) aber nur der Teil bis zur Sanierungsplanquote
-    (abgerundet; zweite Sperre, „soweit der Rückzahlungsanspruch die Sanierungsplanquote übersteigt“). Dass
+    (in Promille, höchstens 1000; abgerundet; zweite Sperre, „soweit der Rückzahlungsanspruch die Sanierungsplanquote übersteigt“). Dass
     die zweite Sperre auch nach der Sanierung gilt, folgt den Materialien (ErläutRV 124 BlgNR XXII. GP,
     S. 20 und 26, PDF-Seiten 13 und 19; Abschnitt „Materialien“ und Annahme 3 im Dateikopf).
     * @key p14/abs1/satz1 -/
@@ -430,14 +461,14 @@ def rueckerstattung (gezahlt rueckforderbarGesamt : Nat) : Nat := gezahlt - ruec
 
 /-- § 14 Abs 3: Ist der Rückerstattungsanspruch in der kurzen Frist von fünf Jahren ab Zahlung oder sonstiger
     Befriedigung (`zahlung`) verjährt, wenn die Gesellschaft am Tag `klage` klagt? Am letzten Tag `nein`, danach
-    `ja`. Beweist die Gesellschaft, dass der Gesellschafter die Widerrechtlichkeit kannte, gilt diese Frist
+    `ja`. Lief die Frist im Frühjahr 2020, ist sie um höchstens 40 Tage länger (`ABGB.VerjaehrungKlage`). Beweist die Gesellschaft, dass der Gesellschafter die Widerrechtlichkeit kannte, gilt diese Frist
     nicht (`nein`; andere Fristen nicht modelliert). Zahlung vor dem 1. Jänner 2004: `offen` (§ 18 Abs 1).
     * @key p14/abs3
     * @key p18/abs1/satz2 -/
 def kurzVerjaehrt (k : Fristkalender) (zahlung klage : Grundlagen.Datum) (kenntnisBewiesen hemmungBehauptet : Bool) : Wertung :=
   if Grundlagen.Datum.lt zahlung ⟨2004, 1, 1⟩ then .offen
   else if kenntnisBewiesen then .nein
-  else (inFristMitHemmung k (zahlung.plusJahre 5) klage hemmungBehauptet).nicht
+  else verjaehrtBeiKlage k zahlung (zahlung.plusJahre 5) klage hemmungBehauptet
 
 /-- Befund (§ 14 Abs 3): Bei einer Zahlung ab dem 1. Jänner 2004 ist der Anspruch bis zum letzten Tag der fünf
     Jahre, diesen eingeschlossen, nicht verjährt. -/
@@ -445,19 +476,19 @@ theorem kurz_verjaehrt_grenze (k : Fristkalender) (zahlung klage : Grundlagen.Da
     (hz : Grundlagen.Datum.lt zahlung ⟨2004, 1, 1⟩ = false)
     (hk : Grundlagen.Datum.le klage (zahlung.plusJahre 5) = true) : kurzVerjaehrt k zahlung klage kb h = .nein := by
   cases kb
-  · simp [kurzVerjaehrt, hz, bis_zum_ende_mit_hemmung k _ klage h hk, Wertung.nicht]
+  · simp [kurzVerjaehrt, hz, klage_bis_zum_letzten_tag k zahlung _ klage h hk]
   · simp [kurzVerjaehrt, hz]
 
 /-- Befund (§ 14 Abs 3): Ist eine Hemmung oder Unterbrechung behauptet, meldet das Modell nie sicher „verjährt“. -/
 theorem kurz_mit_hemmung_nie_verjaehrt (k : Fristkalender) (zahlung klage : Grundlagen.Datum) (kb : Bool) :
     kurzVerjaehrt k zahlung klage kb true ≠ .ja := by
-  have h := mit_hemmung_nie_abgelaufen k (zahlung.plusJahre 5) klage
+  have h := klage_mit_hemmung_nie_verjaehrt k zahlung (zahlung.plusJahre 5) klage
   unfold kurzVerjaehrt
   split
   · simp
   · split
     · simp
-    · cases hc : inFristMitHemmung k (zahlung.plusJahre 5) klage true <;> simp_all [Wertung.nicht]
+    · exact h
 
 /-- Ausgewiesen (entfaltet die Definition `rueckforderbar`, § 14 Abs 1): Solange die Gesellschaft nicht
     saniert ist und kein Sanierungsplan bestätigt wurde, kann der Gesellschafter einen Eigenkapital
@@ -552,6 +583,16 @@ theorem beispiele_verjaehrung :
     kurzVerjaehrt (argKalender .offen) ⟨2004, 1, 1⟩ ⟨2027, 6, 11⟩ false false = .ja ∧
     kurzVerjaehrt (argKalender .offen) ⟨2024, 2, 29⟩ ⟨2029, 2, 28⟩ false false = .nein ∧
     kurzVerjaehrt (argKalender .offen) ⟨2024, 2, 29⟩ ⟨2029, 3, 1⟩ false false = .ja := by
+  decide +kernel
+
+/-- **§ 14 Abs 3 mit § 2 1. COVID-19-JuBG:** Zahlung am 10. Juni 2019: Fünf Jahre und 40 Tage enden am Samstag, 20. Juli 2024. Eine Klage am Montag,
+    22. Juli 2024, ist rechtzeitig, am 23. Juli ist der Anspruch verjährt. Zahlung am 30. April 2020: keine Verlängerung. -/
+theorem kurz_verjaehrt_fruehjahr_2020 :
+    kurzVerjaehrt (argKalender .offen) ⟨2019, 6, 10⟩ ⟨2024, 6, 11⟩ false false = .nein ∧
+    kurzVerjaehrt (argKalender .offen) ⟨2019, 6, 10⟩ ⟨2024, 7, 22⟩ false false = .nein ∧
+    kurzVerjaehrt (argKalender .offen) ⟨2019, 6, 10⟩ ⟨2024, 7, 23⟩ false false = .ja ∧
+    kurzVerjaehrt (argKalender .offen) ⟨2020, 4, 30⟩ ⟨2025, 4, 30⟩ false false = .nein ∧
+    kurzVerjaehrt (argKalender .offen) ⟨2020, 4, 30⟩ ⟨2025, 5, 2⟩ false false = .ja := by
   decide +kernel
 
 end AustrianLawLean.EKEG.Eigenkapitalersatz

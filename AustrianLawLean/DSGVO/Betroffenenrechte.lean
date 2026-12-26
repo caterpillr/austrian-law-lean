@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Fristende
+
 /-!
 # DSGVO: Auskunft, Löschung und Fristen (Art 12, 15, 17 DSGVO)
 
@@ -111,9 +113,10 @@ nach § 24 Abs 4 DSG (siehe `DSG/Grundrecht.lean`), nicht den Inhalt des Löschu
   Bestätigung; sonst gehören mindestens acht Auskunftsteile dazu (die Daten selbst, Art 15 Abs 1
   Buchstaben a bis f und die Kopie).
 
-**Annahmen:** (1) Fristen zählen in ganzen Monaten; „innerhalb eines Monats nach Eingang“ heißt
-„höchstens 1 Monat nach Eingang“, die tagesgenaue Berechnung (Verordnung (EWG, Euratom) Nr. 1182/71)
-ist nicht modelliert. (2) Alle Bool-Felder bedeuten „die Bedingung des genannten Buchstabens ist
+**Annahmen:** (1) Monatsfristen enden am gleich bezifferten Tag des Zielmonats (fehlt er, am letzten Tag); ist das ein freier
+Tag, ist bis zum nächsten Werktag offen, ob die Antwort noch rechtzeitig ist (`innerhalbMonate`; die Verordnung (EWG, Euratom)
+Nr. 1182/71 ist nicht gelesen). Vorher rechnete das Modell mit ganzen Monaten und hielt eine Antwort einen Monat und fünf
+Tage nach Eingang für rechtzeitig. (2) Alle Bool-Felder bedeuten „die Bedingung des genannten Buchstabens ist
 erfüllt“; ob sie erfüllt ist (Notwendigkeit, vorrangige berechtigte Gründe, Komplexität), ist
 Parameter.
 
@@ -160,14 +163,25 @@ def verlaengerungMonate : Nat := 2
 def hoechstfristMonate (a : Antrag) : Nat :=
   if a.verlaengerungErforderlich then regelfristMonate + verlaengerungMonate else regelfristMonate
 
-/-- Art 12 Abs 3: Ist eine Antwort, die `monate` Monate nach Eingang des Antrags erfolgt, noch
-    innerhalb der Höchstfrist? Innerhalb des ersten Monats ist sie es immer. Wird eine erforderliche
-    Verlängerung beansprucht, aber nicht mitgeteilt (`verlaengerungMitteilungFehlt`), und liegt die
-    Antwort nach dem ersten Monat, ist offen, ob die Verlängerung wirkt: `none` („weiß das Modell
-    nicht“). Sonst entscheidet `hoechstfristMonate`. -/
-def innerhalbFrist (a : Antrag) (monate : Nat) : Option Bool :=
-  if a.verlaengerungErforderlich && !a.verlaengerungMitgeteilt && regelfristMonate < monate then none
-  else some (decide (monate ≤ hoechstfristMonate a))
+/-- Liegt `tag` noch in der Frist von `monate` Monaten ab `eingang`? Bis zum gleich bezifferten Tag des Zielmonats `ja`;
+    ist dieser Tag frei, bis zum nächsten Werktag `offen` (ob die Frist rückt, ist nicht modelliert), danach `nein`. -/
+def innerhalbMonate (eingang : Grundlagen.Datum) (monate : Nat) (tag : Grundlagen.Datum) : Grundlagen.Wertung.Wertung :=
+  AustrianLawLean.Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (Grundlagen.Datum.plusMonate eingang monate) tag
+
+/-- Art 12 Abs 3: Ist eine Antwort am Tag `antwort` auf einen am `eingang` eingegangenen Antrag noch innerhalb der
+    Höchstfrist? Innerhalb des ersten Monats ist sie es immer. Wird eine erforderliche Verlängerung beansprucht, aber
+    nicht mitgeteilt (`verlaengerungMitteilungFehlt`), und liegt die Antwort nach dem ersten Monat, aber noch in den drei
+    Monaten, ist offen, ob die Verlängerung wirkt: `none`; nach drei Monaten ist sie in jedem Fall zu spät. Sonst
+    entscheidet `hoechstfristMonate`. -/
+def innerhalbFrist (a : Antrag) (eingang antwort : Grundlagen.Datum) : Option Bool :=
+  if a.verlaengerungErforderlich && !a.verlaengerungMitgeteilt then
+    if innerhalbMonate eingang regelfristMonate antwort == .ja then some true
+    else if innerhalbMonate eingang (regelfristMonate + verlaengerungMonate) antwort == .nein then some false
+    else none
+  else match innerhalbMonate eingang (hoechstfristMonate a) antwort with
+    | .ja => some true
+    | .nein => some false
+    | .offen => none
 
 /-- Art 12 Abs 3 Satz 3: Die Pflicht, die Verlängerung innerhalb eines Monats mitzuteilen, ist
     verletzt, wenn eine erforderliche Verlängerung beansprucht, aber nicht mitgeteilt wurde. Ob die
@@ -175,49 +189,57 @@ def innerhalbFrist (a : Antrag) (monate : Nat) : Option Bool :=
 def verlaengerungMitteilungFehlt (a : Antrag) : Bool :=
   a.verlaengerungErforderlich && !a.verlaengerungMitgeteilt
 
-/-- Befund: Mehr als drei Monate nach Eingang des Antrags ist die Antwort nie mehr fristgerecht. -/
-theorem frist_hoechstens_drei_monate (a : Antrag) (m : Nat) (h : innerhalbFrist a m = some true) :
-    m ≤ 3 := by
-  unfold innerhalbFrist hoechstfristMonate regelfristMonate verlaengerungMonate at h
-  split at h
-  · simp at h
-  · simp at h
-    split at h <;> omega
+/-- Befund: Einen Tag nach Ablauf von drei Monaten ist die Antwort in keinem Fall mehr fristgerecht (Antrag am 11. Jänner 2027,
+    Antwort am 13. April 2027), ob eine Verlängerung erforderlich und mitgeteilt war oder nicht. -/
+theorem frist_hoechstens_drei_monate (a : Antrag) :
+    innerhalbFrist a ⟨2027, 1, 11⟩ ⟨2027, 4, 13⟩ = some false := by
+  obtain ⟨e, m⟩ := a
+  cases e <;> cases m <;> decide +kernel
 
 /-- Befund: Die Verlängerung macht die Frist nie kürzer als die Regelfrist von einem Monat. -/
 theorem verlaengerung_nie_kuerzer (a : Antrag) : regelfristMonate ≤ hoechstfristMonate a := by
   unfold hoechstfristMonate regelfristMonate verlaengerungMonate
   split <;> omega
 
-/-- Beispiele (beide Ausgänge): Ohne Verlängerung ist eine Antwort nach zwei Monaten zu spät, mit
-    erforderlicher und mitgeteilter Verlängerung ist sie es nicht, nach vier Monaten aber in beiden
+/-- Beispiele (beide Ausgänge): Ohne Verlängerung ist eine Antwort einen Tag nach Ablauf des Monats zu spät, mit
+    erforderlicher und mitgeteilter Verlängerung nicht, nach mehr als drei Monaten aber in beiden
     Fällen. Fehlt die Mitteilung, ist die Mitteilungspflicht verletzt. -/
 example :
-    innerhalbFrist { verlaengerungErforderlich := false, verlaengerungMitgeteilt := false } 1 = some true ∧
-    innerhalbFrist { verlaengerungErforderlich := false, verlaengerungMitgeteilt := false } 2 = some false ∧
-    innerhalbFrist { verlaengerungErforderlich := true, verlaengerungMitgeteilt := true } 2 = some true ∧
-    innerhalbFrist { verlaengerungErforderlich := true, verlaengerungMitgeteilt := true } 4 = some false ∧
+    innerhalbFrist { verlaengerungErforderlich := false, verlaengerungMitgeteilt := false } ⟨2027, 1, 11⟩ ⟨2027, 2, 11⟩ = some true ∧
+    innerhalbFrist { verlaengerungErforderlich := false, verlaengerungMitgeteilt := false } ⟨2027, 1, 11⟩ ⟨2027, 2, 12⟩ = some false ∧
+    innerhalbFrist { verlaengerungErforderlich := true, verlaengerungMitgeteilt := true } ⟨2027, 1, 11⟩ ⟨2027, 2, 12⟩ = some true ∧
+    innerhalbFrist { verlaengerungErforderlich := true, verlaengerungMitgeteilt := true } ⟨2027, 1, 11⟩ ⟨2027, 4, 13⟩ = some false ∧
     verlaengerungMitteilungFehlt
       { verlaengerungErforderlich := true, verlaengerungMitgeteilt := false } = true ∧
     verlaengerungMitteilungFehlt
       { verlaengerungErforderlich := true, verlaengerungMitgeteilt := true } = false := by
-  decide
+  decide +kernel
 
-/-- Ohne Mitteilung der erforderlichen Verlängerung ist nach dem ersten Monat offen (`none`), ob die
-    Antwort fristgerecht ist; im ersten Monat ist sie es in jedem Fall. Das Modell darf hier weder
-    „rechtzeitig“ noch „zu spät“ behaupten. -/
-theorem ohne_mitteilung_offen (m : Nat) (h : 1 < m) :
-    innerhalbFrist { verlaengerungErforderlich := true, verlaengerungMitgeteilt := false } m = none ∧
-    innerhalbFrist { verlaengerungErforderlich := true, verlaengerungMitgeteilt := false } 1
-      = some true := by
-  constructor
-  · simp [innerhalbFrist, regelfristMonate, h]
-  · simp [innerhalbFrist, regelfristMonate, hoechstfristMonate, verlaengerungMonate]
+/-- **Satz (freier letzter Tag):** Der Antrag geht am 13. Februar 2027 ein, der Monat endet am Samstag, dem 13. März. Am
+    Montag, dem 15. März, ist offen, ob die Antwort noch rechtzeitig ist, am 16. März ist sie zu spät. -/
+theorem antwort_wochenende :
+    innerhalbFrist { verlaengerungErforderlich := false, verlaengerungMitgeteilt := false } ⟨2027, 2, 13⟩ ⟨2027, 3, 13⟩ = some true ∧
+    innerhalbFrist { verlaengerungErforderlich := false, verlaengerungMitgeteilt := false } ⟨2027, 2, 13⟩ ⟨2027, 3, 15⟩ = none ∧
+    innerhalbFrist { verlaengerungErforderlich := false, verlaengerungMitgeteilt := false } ⟨2027, 2, 13⟩ ⟨2027, 3, 16⟩ = some false := by
+  decide +kernel
+
+/-- Ohne Mitteilung der erforderlichen Verlängerung ist zwischen dem ersten und dem Ende des dritten Monats offen (`none`),
+    ob die Antwort fristgerecht ist; im ersten Monat ist sie es in jedem Fall, nach dem dritten nie. -/
+theorem ohne_mitteilung_offen :
+    innerhalbFrist { verlaengerungErforderlich := true, verlaengerungMitgeteilt := false } ⟨2027, 1, 11⟩ ⟨2027, 2, 12⟩ = none ∧
+    innerhalbFrist { verlaengerungErforderlich := true, verlaengerungMitgeteilt := false } ⟨2027, 1, 11⟩ ⟨2027, 4, 12⟩ = none ∧
+    innerhalbFrist { verlaengerungErforderlich := true, verlaengerungMitgeteilt := false } ⟨2027, 1, 11⟩ ⟨2027, 2, 11⟩ = some true ∧
+    innerhalbFrist { verlaengerungErforderlich := true, verlaengerungMitgeteilt := false } ⟨2027, 1, 11⟩ ⟨2027, 4, 13⟩ = some false := by
+  decide +kernel
 
 /-- Art 12 Abs 4: Wer nicht tätig wird, muss die betroffene Person spätestens innerhalb eines
-    Monats nach Eingang über die Gründe und die Beschwerdemöglichkeit unterrichten (`monate` nach
-    Eingang). -/
-def unterrichtungNichtTaetigRechtzeitig (monate : Nat) : Bool := monate ≤ 1
+    Monats nach Eingang über die Gründe und die Beschwerdemöglichkeit unterrichten (`none`: freier
+    letzter Tag, Handlung am Werktag danach). -/
+def unterrichtungNichtTaetigRechtzeitig (eingang unterrichtung : Grundlagen.Datum) : Option Bool :=
+  match innerhalbMonate eingang 1 unterrichtung with
+  | .ja => some true
+  | .nein => some false
+  | .offen => none
 
 /-- Folge eines Antrags auf Auskunft, Löschung usw. in Bezug auf die Kosten (Art 12 Abs 5). -/
 inductive Kosten where
@@ -234,12 +256,14 @@ def kosten (offenkundigUnbegruendetOderExzessiv : Bool) : Kosten :=
   if offenkundigUnbegruendetOderExzessiv then .entgeltOderWeigerungErlaubt else .unentgeltlich
 
 /-- Beispiele (beide Ausgänge): Ein gewöhnlicher Antrag ist kostenlos, ein exzessiver nicht; die
-    Unterrichtung über eine Ablehnung ist nach einem Monat noch, nach zwei Monaten nicht mehr
+    Unterrichtung über eine Ablehnung ist am letzten Tag des Monats noch, am Tag danach nicht mehr
     rechtzeitig. -/
 example :
     kosten false = .unentgeltlich ∧ kosten true = .entgeltOderWeigerungErlaubt ∧
-    unterrichtungNichtTaetigRechtzeitig 1 = true ∧ unterrichtungNichtTaetigRechtzeitig 2 = false := by
-  decide
+    unterrichtungNichtTaetigRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 2, 11⟩ = some true ∧
+    unterrichtungNichtTaetigRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 2, 12⟩ = some false ∧
+    unterrichtungNichtTaetigRechtzeitig ⟨2027, 2, 13⟩ ⟨2027, 3, 15⟩ = none := by
+  decide +kernel
 
 /-! ## Art 15: Auskunftsrecht -/
 

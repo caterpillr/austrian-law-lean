@@ -6,7 +6,7 @@ Branch `ekeg-paket`. Kein Mensch hat die rechtliche Richtigkeit geprüft. Bisher
 
 * `EKEG/Gesellschafter.lean` (§§ 5 bis 13): Kontrolle, Absprachen, Treuhand, mittelbare Beteiligung, Konzern, stille Gesellschaft, Ausnahmen, Sanierungsprivileg.
 * `EKEG/Sicherheiten.lean` (§§ 14 Abs 2, 15, 16): Kontokorrent, Bürgschaft und Pfand, Ersatz, Freistellung, Erstattung, Wissen des Dritten.
-* `EKEG/Eigenkapitalersatz.lean`: ergänzt um § 2 Abs 3 und § 3 Abs 3, Schlüssel je Satz. Kein bisheriges Ergebnis geändert.
+* `EKEG/Eigenkapitalersatz.lean`: ergänzt um § 2 Abs 3 und § 3 Abs 3, Schlüssel je Satz. Seit dem Review von PR #1422 rechnet es auch das Frühjahr 2020 und die besonderen Eigenmittelregeln; beides steht in `CORRECTIONS.md`.
 * `Fragen/Gesellschafterdarlehen.lean`: 4 Fragen.
 
 * `UmwG/Umwandlung.lean`: `abfindungVerjaehrt` rechnet mit dem letzten Zahltag wie das GesAusG. `letzterZahltag` steht jetzt dort, `GesAusG/Abfindung.lean` ruft es auf. Ein veröffentlichtes Ergebnis ändert sich (Zeile in `CORRECTIONS.md`).
@@ -25,7 +25,7 @@ Branch `ekeg-paket`. Kein Mensch hat die rechtliche Richtigkeit geprüft. Bisher
 | `stillerErfasst` | § 10 Abs 2 | zumindest 25% am Unternehmenswert und Mitbestimmung; oder beherrschender Einfluss |
 | `kontokorrent` | § 14 Abs 2 | Differenz zum höchsten Tagessaldo; zuzüglich Zinsen, soweit nicht im Saldo |
 | `direktZugreifen`, `regress` | § 15 Abs 1 | trotz entgegenstehender Vereinbarung; solange nicht saniert; Quote |
-| `erstattungSicherheit` | § 15 Abs 3 | wird frei, wenn er die Gegenstände zur Verfügung stellt |
+| `erstattungSicherheit` | § 15 Abs 3 | dadurch frei geworden; wird frei, wenn er die Gegenstände zur Verfügung stellt |
 | `vonDerGesellschaft` | § 16 | Ausfall erlitten hat oder hätte |
 
 ## Zweifel
@@ -35,7 +35,8 @@ Branch `ekeg-paket`. Kein Mensch hat die rechtliche Richtigkeit geprüft. Bisher
 * **§ 15 Abs 3 nach der Sanierung:** Der Wortlaut macht keine Einschränkung, die Erläuterungen sprechen von Zahlung in der Krise. Ebenso als Sicht.
 * **§ 8 Z 2:** Wie mittelbare Anteile zu rechnen sind, sagt das Gesetz nicht (Eingabe).
 
-* **§ 13 bei Sicherheiten:** Das Gesetz sagt nicht ausdrücklich, dass auch die Bürgschaft geschützt ist. Das Modell nimmt es an, weil § 15 nach einem gedachten Kredit fragt.
+* **§ 13 bei Sicherheiten:** Das Gesetz sagt nicht, ob auch die Bürgschaft geschützt ist. Das Modell sagt `offen`.
+* **§ 3 bei Sicherheiten:** Das Modell wendet die Ausnahmen an. Dafür fand sich nur eine Entscheidung erster Instanz (LG Klagenfurt 27 Cg 113/11p) zur Sicherheit aus der Zeit vor der Krise, keine zu den 60 Tagen.
 
 ## Gesucht
 

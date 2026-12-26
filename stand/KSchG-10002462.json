@@ -143,7 +143,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/KSchG/Gerichtsstand.lean",
-        "AustrianLawLean/Faelle/Kuechenkauf.lean"
+        "AustrianLawLean/Faelle/Kuechenkauf.lean",
+        "site/gerichte.md"
       ],
       "notiz": "Abs 1 und 3 zitiert"
     },

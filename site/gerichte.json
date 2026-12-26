@@ -1,0 +1,1066 @@
+{
+ "stand": "2026-12-26",
+ "gerichte": [
+  {
+   "land": "Burgenland",
+   "art": "BG",
+   "name": "Eisenstadt",
+   "nor": "NOR40191296",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/50/P2/NOR40191296"
+  },
+  {
+   "land": "Burgenland",
+   "art": "BG",
+   "name": "Güssing",
+   "nor": "NOR40191296",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/50/P2/NOR40191296"
+  },
+  {
+   "land": "Burgenland",
+   "art": "BG",
+   "name": "Mattersburg",
+   "nor": "NOR40191296",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/50/P2/NOR40191296"
+  },
+  {
+   "land": "Burgenland",
+   "art": "BG",
+   "name": "Neusiedl am See",
+   "nor": "NOR40191296",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/50/P2/NOR40191296"
+  },
+  {
+   "land": "Burgenland",
+   "art": "BG",
+   "name": "Oberpullendorf",
+   "nor": "NOR40191296",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/50/P2/NOR40191296"
+  },
+  {
+   "land": "Burgenland",
+   "art": "BG",
+   "name": "Oberwart",
+   "nor": "NOR40191296",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/50/P2/NOR40191296"
+  },
+  {
+   "land": "Kärnten",
+   "art": "BG",
+   "name": "Bleiburg",
+   "nor": "NOR12007438",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/1972/437/A1P3/NOR12007438"
+  },
+  {
+   "land": "Kärnten",
+   "art": "BG",
+   "name": "Eisenkappel",
+   "nor": "NOR12007441",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/1972/437/A1P6/NOR12007441"
+  },
+  {
+   "land": "Kärnten",
+   "art": "BG",
+   "name": "Feldkirchen",
+   "nor": "NOR12007442",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/1972/437/A1P7/NOR12007442"
+  },
+  {
+   "land": "Kärnten",
+   "art": "BG",
+   "name": "Ferlach",
+   "nor": "NOR12007443",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/1972/437/A1P8/NOR12007443"
+  },
+  {
+   "land": "Kärnten",
+   "art": "BG",
+   "name": "Hermagor",
+   "nor": "NOR12007447",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/1972/437/A1P12/NOR12007447"
+  },
+  {
+   "land": "Kärnten",
+   "art": "BG",
+   "name": "Klagenfurt",
+   "nor": "NOR12007448",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/1972/437/A1P13/NOR12007448"
+  },
+  {
+   "land": "Kärnten",
+   "art": "BG",
+   "name": "Sankt Veit an der Glan",
+   "nor": "NOR12007455",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/1972/437/A1P20/NOR12007455"
+  },
+  {
+   "land": "Kärnten",
+   "art": "BG",
+   "name": "Spittal an der Drau",
+   "nor": "NOR12007456",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/1972/437/A1P21/NOR12007456"
+  },
+  {
+   "land": "Kärnten",
+   "art": "BG",
+   "name": "Villach",
+   "nor": "NOR12007457",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/1972/437/A1P22/NOR12007457"
+  },
+  {
+   "land": "Kärnten",
+   "art": "BG",
+   "name": "Völkermarkt",
+   "nor": "NOR12007458",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/1972/437/A1P23/NOR12007458"
+  },
+  {
+   "land": "Kärnten",
+   "art": "BG",
+   "name": "Wolfsberg",
+   "nor": "NOR12007460",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/1972/437/A1P25/NOR12007460"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "BG",
+   "name": "Amstetten",
+   "nor": "NOR40191664",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/80/P1/NOR40191664"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "BG",
+   "name": "Baden",
+   "nor": "NOR40191664",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/80/P1/NOR40191664"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "BG",
+   "name": "Bruck an der Leitha",
+   "nor": "NOR40191664",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/80/P1/NOR40191664"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "BG",
+   "name": "Gänserndorf",
+   "nor": "NOR40191664",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/80/P1/NOR40191664"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "BG",
+   "name": "Gmünd in Niederösterreich",
+   "nor": "NOR40191664",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/80/P1/NOR40191664"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "BG",
+   "name": "Haag",
+   "nor": "NOR40191664",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/80/P1/NOR40191664"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "BG",
+   "name": "Hollabrunn",
+   "nor": "NOR40191664",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/80/P1/NOR40191664"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "BG",
+   "name": "Horn",
+   "nor": "NOR40191664",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/80/P1/NOR40191664"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "BG",
+   "name": "Klosterneuburg",
+   "nor": "NOR40191664",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/80/P1/NOR40191664"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "BG",
+   "name": "Korneuburg",
+   "nor": "NOR40191664",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/80/P1/NOR40191664"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "BG",
+   "name": "Krems an der Donau",
+   "nor": "NOR40191664",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/80/P1/NOR40191664"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "BG",
+   "name": "Lilienfeld",
+   "nor": "NOR40191664",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/80/P1/NOR40191664"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "BG",
+   "name": "Melk",
+   "nor": "NOR40191664",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/80/P1/NOR40191664"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "BG",
+   "name": "Mistelbach",
+   "nor": "NOR40191664",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/80/P1/NOR40191664"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "BG",
+   "name": "Mödling",
+   "nor": "NOR40191664",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/80/P1/NOR40191664"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "BG",
+   "name": "Neulengbach",
+   "nor": "NOR40191664",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/80/P1/NOR40191664"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "BG",
+   "name": "Neunkirchen",
+   "nor": "NOR40191664",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/80/P1/NOR40191664"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "BG",
+   "name": "Purkersdorf",
+   "nor": "NOR40191664",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/80/P1/NOR40191664"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "BG",
+   "name": "Scheibbs",
+   "nor": "NOR40191664",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/80/P1/NOR40191664"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "BG",
+   "name": "Schwechat",
+   "nor": "NOR40191664",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/80/P1/NOR40191664"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "BG",
+   "name": "St. Pölten",
+   "nor": "NOR40191664",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/80/P1/NOR40191664"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "BG",
+   "name": "Tulln",
+   "nor": "NOR40191664",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/80/P1/NOR40191664"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "BG",
+   "name": "Waidhofen an der Thaya",
+   "nor": "NOR40191664",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/80/P1/NOR40191664"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "BG",
+   "name": "Waidhofen an der Ybbs",
+   "nor": "NOR40191664",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/80/P1/NOR40191664"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "BG",
+   "name": "Wiener Neustadt",
+   "nor": "NOR40191664",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/80/P1/NOR40191664"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "BG",
+   "name": "Zwettl",
+   "nor": "NOR40191664",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2017/80/P1/NOR40191664"
+  },
+  {
+   "land": "Oberösterreich",
+   "art": "BG",
+   "name": "Bad Ischl",
+   "nor": "NOR40172520",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2015/197/P1/NOR40172520"
+  },
+  {
+   "land": "Oberösterreich",
+   "art": "BG",
+   "name": "Braunau am Inn",
+   "nor": "NOR40172520",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2015/197/P1/NOR40172520"
+  },
+  {
+   "land": "Oberösterreich",
+   "art": "BG",
+   "name": "Eferding",
+   "nor": "NOR40172520",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2015/197/P1/NOR40172520"
+  },
+  {
+   "land": "Oberösterreich",
+   "art": "BG",
+   "name": "Freistadt",
+   "nor": "NOR40172520",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2015/197/P1/NOR40172520"
+  },
+  {
+   "land": "Oberösterreich",
+   "art": "BG",
+   "name": "Gmunden",
+   "nor": "NOR40172520",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2015/197/P1/NOR40172520"
+  },
+  {
+   "land": "Oberösterreich",
+   "art": "BG",
+   "name": "Grieskirchen",
+   "nor": "NOR40172520",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2015/197/P1/NOR40172520"
+  },
+  {
+   "land": "Oberösterreich",
+   "art": "BG",
+   "name": "Kirchdorf an der Krems",
+   "nor": "NOR40172520",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2015/197/P1/NOR40172520"
+  },
+  {
+   "land": "Oberösterreich",
+   "art": "BG",
+   "name": "Linz",
+   "nor": "NOR40172520",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2015/197/P1/NOR40172520"
+  },
+  {
+   "land": "Oberösterreich",
+   "art": "BG",
+   "name": "Mattighofen",
+   "nor": "NOR40172520",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2015/197/P1/NOR40172520"
+  },
+  {
+   "land": "Oberösterreich",
+   "art": "BG",
+   "name": "Perg",
+   "nor": "NOR40172520",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2015/197/P1/NOR40172520"
+  },
+  {
+   "land": "Oberösterreich",
+   "art": "BG",
+   "name": "Ried im Innkreis",
+   "nor": "NOR40172520",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2015/197/P1/NOR40172520"
+  },
+  {
+   "land": "Oberösterreich",
+   "art": "BG",
+   "name": "Rohrbach",
+   "nor": "NOR40172520",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2015/197/P1/NOR40172520"
+  },
+  {
+   "land": "Oberösterreich",
+   "art": "BG",
+   "name": "Schärding",
+   "nor": "NOR40172520",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2015/197/P1/NOR40172520"
+  },
+  {
+   "land": "Oberösterreich",
+   "art": "BG",
+   "name": "Steyr",
+   "nor": "NOR40172520",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2015/197/P1/NOR40172520"
+  },
+  {
+   "land": "Oberösterreich",
+   "art": "BG",
+   "name": "Traun",
+   "nor": "NOR40172520",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2015/197/P1/NOR40172520"
+  },
+  {
+   "land": "Oberösterreich",
+   "art": "BG",
+   "name": "Urfahr",
+   "nor": "NOR40172520",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2015/197/P1/NOR40172520"
+  },
+  {
+   "land": "Oberösterreich",
+   "art": "BG",
+   "name": "Vöcklabruck",
+   "nor": "NOR40172520",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2015/197/P1/NOR40172520"
+  },
+  {
+   "land": "Oberösterreich",
+   "art": "BG",
+   "name": "Wels",
+   "nor": "NOR40172520",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2015/197/P1/NOR40172520"
+  },
+  {
+   "land": "Salzburg",
+   "art": "BG",
+   "name": "Hallein",
+   "nor": "NOR40243872",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2016/7/P2/NOR40243872"
+  },
+  {
+   "land": "Salzburg",
+   "art": "BG",
+   "name": "Salzburg",
+   "nor": "NOR40243872",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2016/7/P2/NOR40243872"
+  },
+  {
+   "land": "Salzburg",
+   "art": "BG",
+   "name": "Sankt Johann im Pongau",
+   "nor": "NOR40243872",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2016/7/P2/NOR40243872"
+  },
+  {
+   "land": "Salzburg",
+   "art": "BG",
+   "name": "Seekirchen am Wallersee",
+   "nor": "NOR40243872",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2016/7/P2/NOR40243872"
+  },
+  {
+   "land": "Salzburg",
+   "art": "BG",
+   "name": "Tamsweg",
+   "nor": "NOR40243872",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2016/7/P2/NOR40243872"
+  },
+  {
+   "land": "Salzburg",
+   "art": "BG",
+   "name": "Zell am See",
+   "nor": "NOR40243872",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2016/7/P2/NOR40243872"
+  },
+  {
+   "land": "Steiermark",
+   "art": "BG",
+   "name": "Bruck an der Mur",
+   "nor": "NOR40165689",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2014/298/P1/NOR40165689"
+  },
+  {
+   "land": "Steiermark",
+   "art": "BG",
+   "name": "Deutschlandsberg",
+   "nor": "NOR40165689",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2014/298/P1/NOR40165689"
+  },
+  {
+   "land": "Steiermark",
+   "art": "BG",
+   "name": "Feldbach",
+   "nor": "NOR40165689",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2014/298/P1/NOR40165689"
+  },
+  {
+   "land": "Steiermark",
+   "art": "BG",
+   "name": "Fürstenfeld",
+   "nor": "NOR40165689",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2014/298/P1/NOR40165689"
+  },
+  {
+   "land": "Steiermark",
+   "art": "BG",
+   "name": "Graz-Ost",
+   "nor": "NOR40165689",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2014/298/P1/NOR40165689"
+  },
+  {
+   "land": "Steiermark",
+   "art": "BG",
+   "name": "Graz-West",
+   "nor": "NOR40165689",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2014/298/P1/NOR40165689"
+  },
+  {
+   "land": "Steiermark",
+   "art": "BG",
+   "name": "Judenburg",
+   "nor": "NOR40165689",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2014/298/P1/NOR40165689"
+  },
+  {
+   "land": "Steiermark",
+   "art": "BG",
+   "name": "Leibnitz",
+   "nor": "NOR40165689",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2014/298/P1/NOR40165689"
+  },
+  {
+   "land": "Steiermark",
+   "art": "BG",
+   "name": "Leoben",
+   "nor": "NOR40165689",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2014/298/P1/NOR40165689"
+  },
+  {
+   "land": "Steiermark",
+   "art": "BG",
+   "name": "Liezen",
+   "nor": "NOR40165689",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2014/298/P1/NOR40165689"
+  },
+  {
+   "land": "Steiermark",
+   "art": "BG",
+   "name": "Murau",
+   "nor": "NOR40165689",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2014/298/P1/NOR40165689"
+  },
+  {
+   "land": "Steiermark",
+   "art": "BG",
+   "name": "Mürzzuschlag",
+   "nor": "NOR40165689",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2014/298/P1/NOR40165689"
+  },
+  {
+   "land": "Steiermark",
+   "art": "BG",
+   "name": "Schladming",
+   "nor": "NOR40165689",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2014/298/P1/NOR40165689"
+  },
+  {
+   "land": "Steiermark",
+   "art": "BG",
+   "name": "Voitsberg",
+   "nor": "NOR40165689",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2014/298/P1/NOR40165689"
+  },
+  {
+   "land": "Steiermark",
+   "art": "BG",
+   "name": "Weiz",
+   "nor": "NOR40165689",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2014/298/P1/NOR40165689"
+  },
+  {
+   "land": "Tirol",
+   "art": "BG",
+   "name": "Hall in Tirol",
+   "nor": "NOR40032265",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2002/240/P2/NOR40032265"
+  },
+  {
+   "land": "Tirol",
+   "art": "BG",
+   "name": "Imst",
+   "nor": "NOR40032265",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2002/240/P2/NOR40032265"
+  },
+  {
+   "land": "Tirol",
+   "art": "BG",
+   "name": "Innsbruck",
+   "nor": "NOR40032265",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2002/240/P2/NOR40032265"
+  },
+  {
+   "land": "Tirol",
+   "art": "BG",
+   "name": "Kitzbühel",
+   "nor": "NOR40032265",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2002/240/P2/NOR40032265"
+  },
+  {
+   "land": "Tirol",
+   "art": "BG",
+   "name": "Kufstein",
+   "nor": "NOR40032265",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2002/240/P2/NOR40032265"
+  },
+  {
+   "land": "Tirol",
+   "art": "BG",
+   "name": "Landeck",
+   "nor": "NOR40032265",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2002/240/P2/NOR40032265"
+  },
+  {
+   "land": "Tirol",
+   "art": "BG",
+   "name": "Lienz",
+   "nor": "NOR40032265",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2002/240/P2/NOR40032265"
+  },
+  {
+   "land": "Tirol",
+   "art": "BG",
+   "name": "Rattenberg",
+   "nor": "NOR40032265",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2002/240/P2/NOR40032265"
+  },
+  {
+   "land": "Tirol",
+   "art": "BG",
+   "name": "Reutte",
+   "nor": "NOR40032265",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2002/240/P2/NOR40032265"
+  },
+  {
+   "land": "Tirol",
+   "art": "BG",
+   "name": "Schwaz",
+   "nor": "NOR40032265",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2002/240/P2/NOR40032265"
+  },
+  {
+   "land": "Tirol",
+   "art": "BG",
+   "name": "Silz",
+   "nor": "NOR40032265",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2002/240/P2/NOR40032265"
+  },
+  {
+   "land": "Tirol",
+   "art": "BG",
+   "name": "Telfs",
+   "nor": "NOR40032265",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2002/240/P2/NOR40032265"
+  },
+  {
+   "land": "Tirol",
+   "art": "BG",
+   "name": "Zell am Ziller",
+   "nor": "NOR40032265",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2002/240/P2/NOR40032265"
+  },
+  {
+   "land": "Vorarlberg",
+   "art": "BG",
+   "name": "Bezau",
+   "nor": "NOR12007232",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/1971/33/P1/NOR12007232"
+  },
+  {
+   "land": "Vorarlberg",
+   "art": "BG",
+   "name": "Bludenz",
+   "nor": "NOR40188446",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/1971/33/P2/NOR40188446"
+  },
+  {
+   "land": "Vorarlberg",
+   "art": "BG",
+   "name": "Bregenz",
+   "nor": "NOR12007234",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/1971/33/P3/NOR12007234"
+  },
+  {
+   "land": "Vorarlberg",
+   "art": "BG",
+   "name": "Dornbirn",
+   "nor": "NOR12007235",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/1971/33/P4/NOR12007235"
+  },
+  {
+   "land": "Vorarlberg",
+   "art": "BG",
+   "name": "Feldkirch",
+   "nor": "NOR12007236",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/1971/33/P5/NOR12007236"
+  },
+  {
+   "land": "Wien",
+   "art": "BG",
+   "name": "Innere Stadt Wien",
+   "nor": "NOR12017501",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/1985/203/P2/NOR12017501",
+   "bezirk": "1., 3. bis 6. und 11."
+  },
+  {
+   "land": "Wien",
+   "art": "BG",
+   "name": "Josefstadt",
+   "nor": "NOR12017501",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/1985/203/P2/NOR12017501",
+   "bezirk": "7. bis 9."
+  },
+  {
+   "land": "Wien",
+   "art": "BG",
+   "name": "Favoriten",
+   "nor": "NOR12017501",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/1985/203/P2/NOR12017501",
+   "bezirk": "10."
+  },
+  {
+   "land": "Wien",
+   "art": "BG",
+   "name": "Meidling",
+   "nor": "NOR12017501",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/1985/203/P2/NOR12017501",
+   "bezirk": "12."
+  },
+  {
+   "land": "Wien",
+   "art": "BG",
+   "name": "Hietzing",
+   "nor": "NOR12017501",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/1985/203/P2/NOR12017501",
+   "bezirk": "13."
+  },
+  {
+   "land": "Wien",
+   "art": "BG",
+   "name": "Fünfhaus",
+   "nor": "NOR12017501",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/1985/203/P2/NOR12017501",
+   "bezirk": "14. und 15."
+  },
+  {
+   "land": "Wien",
+   "art": "BG",
+   "name": "Hernals",
+   "nor": "NOR12017501",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/1985/203/P2/NOR12017501",
+   "bezirk": "16. und 17."
+  },
+  {
+   "land": "Wien",
+   "art": "BG",
+   "name": "Döbling",
+   "nor": "NOR12017501",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/1985/203/P2/NOR12017501",
+   "bezirk": "18. und 19."
+  },
+  {
+   "land": "Wien",
+   "art": "BG",
+   "name": "Leopoldstadt",
+   "nor": "NOR12017501",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/1985/203/P2/NOR12017501",
+   "bezirk": "2. und 20."
+  },
+  {
+   "land": "Wien",
+   "art": "BG",
+   "name": "Floridsdorf",
+   "nor": "NOR12017501",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/1985/203/P2/NOR12017501",
+   "bezirk": "21."
+  },
+  {
+   "land": "Wien",
+   "art": "BG",
+   "name": "Donaustadt",
+   "nor": "NOR12017501",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/1985/203/P2/NOR12017501",
+   "bezirk": "22."
+  },
+  {
+   "land": "Wien",
+   "art": "BG",
+   "name": "Liesing",
+   "nor": "NOR12017501",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/1985/203/P2/NOR12017501",
+   "bezirk": "23."
+  },
+  {
+   "land": "Wien",
+   "art": "BG",
+   "name": "für Handelssachen Wien",
+   "nor": "NOR12011386",
+   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/1985/203/P3/NOR12011386",
+   "bezirk": "alle (Handelssachen)"
+  },
+  {
+   "land": "Burgenland",
+   "art": "LG",
+   "name": "Landesgericht Eisenstadt"
+  },
+  {
+   "land": "Kärnten",
+   "art": "LG",
+   "name": "Landesgericht Klagenfurt"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "LG",
+   "name": "Landesgericht Korneuburg"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "LG",
+   "name": "Landesgericht Krems an der Donau"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "LG",
+   "name": "Landesgericht St. Pölten"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "LG",
+   "name": "Landesgericht Wiener Neustadt"
+  },
+  {
+   "land": "Oberösterreich",
+   "art": "LG",
+   "name": "Landesgericht Linz"
+  },
+  {
+   "land": "Oberösterreich",
+   "art": "LG",
+   "name": "Landesgericht Ried im Innkreis"
+  },
+  {
+   "land": "Oberösterreich",
+   "art": "LG",
+   "name": "Landesgericht Steyr"
+  },
+  {
+   "land": "Oberösterreich",
+   "art": "LG",
+   "name": "Landesgericht Wels"
+  },
+  {
+   "land": "Salzburg",
+   "art": "LG",
+   "name": "Landesgericht Salzburg"
+  },
+  {
+   "land": "Steiermark",
+   "art": "LG",
+   "name": "Landesgericht für Strafsachen Graz"
+  },
+  {
+   "land": "Steiermark",
+   "art": "LG",
+   "name": "Landesgericht für Zivilrechtssachen Graz"
+  },
+  {
+   "land": "Steiermark",
+   "art": "LG",
+   "name": "Landesgericht Leoben"
+  },
+  {
+   "land": "Tirol",
+   "art": "LG",
+   "name": "Landesgericht Innsbruck"
+  },
+  {
+   "land": "Vorarlberg",
+   "art": "LG",
+   "name": "Landesgericht Feldkirch"
+  },
+  {
+   "land": "Wien",
+   "art": "LG",
+   "name": "Landesgericht für Strafsachen Wien"
+  },
+  {
+   "land": "Wien",
+   "art": "LG",
+   "name": "Landesgericht für Zivilrechtssachen Wien"
+  },
+  {
+   "land": "Wien",
+   "art": "LG",
+   "name": "Handelsgericht Wien"
+  },
+  {
+   "land": "Wien",
+   "art": "LG",
+   "name": "Arbeits- und Sozialgericht Wien",
+   "nor": "NOR12014408",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/1985/104/P2/NOR12014408"
+  },
+  {
+   "land": "Steiermark, Kärnten",
+   "art": "OLG",
+   "name": "Oberlandesgericht Graz"
+  },
+  {
+   "land": "Tirol, Vorarlberg",
+   "art": "OLG",
+   "name": "Oberlandesgericht Innsbruck"
+  },
+  {
+   "land": "Oberösterreich, Salzburg",
+   "art": "OLG",
+   "name": "Oberlandesgericht Linz"
+  },
+  {
+   "land": "Wien, Niederösterreich, Burgenland",
+   "art": "OLG",
+   "name": "Oberlandesgericht Wien"
+  },
+  {
+   "land": "Burgenland",
+   "art": "LVwG",
+   "name": "Landesverwaltungsgericht Burgenland",
+   "nor": "NOR40197299",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/1930/1/A129/NOR40197299"
+  },
+  {
+   "land": "Kärnten",
+   "art": "LVwG",
+   "name": "Landesverwaltungsgericht Kärnten",
+   "nor": "NOR40197299",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/1930/1/A129/NOR40197299"
+  },
+  {
+   "land": "Niederösterreich",
+   "art": "LVwG",
+   "name": "Landesverwaltungsgericht Niederösterreich",
+   "nor": "NOR40197299",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/1930/1/A129/NOR40197299"
+  },
+  {
+   "land": "Oberösterreich",
+   "art": "LVwG",
+   "name": "Landesverwaltungsgericht Oberösterreich",
+   "nor": "NOR40197299",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/1930/1/A129/NOR40197299"
+  },
+  {
+   "land": "Salzburg",
+   "art": "LVwG",
+   "name": "Landesverwaltungsgericht Salzburg",
+   "nor": "NOR40197299",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/1930/1/A129/NOR40197299"
+  },
+  {
+   "land": "Steiermark",
+   "art": "LVwG",
+   "name": "Landesverwaltungsgericht Steiermark",
+   "nor": "NOR40197299",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/1930/1/A129/NOR40197299"
+  },
+  {
+   "land": "Tirol",
+   "art": "LVwG",
+   "name": "Landesverwaltungsgericht Tirol",
+   "nor": "NOR40197299",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/1930/1/A129/NOR40197299"
+  },
+  {
+   "land": "Vorarlberg",
+   "art": "LVwG",
+   "name": "Landesverwaltungsgericht Vorarlberg",
+   "nor": "NOR40197299",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/1930/1/A129/NOR40197299"
+  },
+  {
+   "land": "Wien",
+   "art": "LVwG",
+   "name": "Verwaltungsgericht Wien",
+   "nor": "NOR40197299",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/1930/1/A129/NOR40197299"
+  },
+  {
+   "land": "Bund",
+   "art": "BV",
+   "name": "Bundesverwaltungsgericht",
+   "nor": "NOR40197299",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/1930/1/A129/NOR40197299"
+  },
+  {
+   "land": "Bund",
+   "art": "BV",
+   "name": "Bundesfinanzgericht",
+   "nor": "NOR40197299",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/1930/1/A129/NOR40197299"
+  }
+ ],
+ "kaernten_ab_2027": [
+  {
+   "land": "Kärnten",
+   "art": "BG",
+   "name": "Feldkirchen",
+   "nor": "NOR40282310",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/ii/2026/362/P2/NOR40282310"
+  },
+  {
+   "land": "Kärnten",
+   "art": "BG",
+   "name": "Klagenfurt-Ferlach",
+   "nor": "NOR40282310",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/ii/2026/362/P2/NOR40282310"
+  },
+  {
+   "land": "Kärnten",
+   "art": "BG",
+   "name": "Hermagor",
+   "nor": "NOR40282310",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/ii/2026/362/P2/NOR40282310"
+  },
+  {
+   "land": "Kärnten",
+   "art": "BG",
+   "name": "Sankt Veit an der Glan",
+   "nor": "NOR40282310",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/ii/2026/362/P2/NOR40282310"
+  },
+  {
+   "land": "Kärnten",
+   "art": "BG",
+   "name": "Spittal an der Drau",
+   "nor": "NOR40282310",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/ii/2026/362/P2/NOR40282310"
+  },
+  {
+   "land": "Kärnten",
+   "art": "BG",
+   "name": "Villach",
+   "nor": "NOR40282310",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/ii/2026/362/P2/NOR40282310"
+  },
+  {
+   "land": "Kärnten",
+   "art": "BG",
+   "name": "Völkermarkt-Bleiburg",
+   "nor": "NOR40282310",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/ii/2026/362/P2/NOR40282310"
+  },
+  {
+   "land": "Kärnten",
+   "art": "BG",
+   "name": "Wolfsberg",
+   "nor": "NOR40282310",
+   "quelle": "https://ris.bka.gv.at/eli/bgbl/ii/2026/362/P2/NOR40282310"
+  }
+ ]
+}

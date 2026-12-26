@@ -1,0 +1,19 @@
+{
+  "gesetzesnummer": "20009227",
+  "indizes": [],
+  "normen": [
+    {
+      "kurz": "BGVO-OOe-2015",
+      "gesetzesnummer": "20009227",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40172520",
+      "hash": "sha256:790fac52d98d83457bf809e5ee13fbb4046da61a93a96f266a6aa2946ea1ebeb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    }
+  ]
+}
