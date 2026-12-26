@@ -362,5 +362,15 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26"
     }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "K-AGO §104",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Haushalt.lean"
+      ]
+    }
   ]
 }

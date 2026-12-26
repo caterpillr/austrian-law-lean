@@ -119,10 +119,249 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/TKBG/Besuchsausnahmen.lean"
+        "AustrianLawLean/TKBG/Besuchsausnahmen.lean",
+        "AustrianLawLean/TKBG/Strafen.lean"
       ],
       "historisch": [
-        "LTI40047753"
+        "LTI40047753",
+        "LTI40051535"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LTI40047729",
+      "hash": "sha256:6cb7aecf365cc4787737963f8886f3d0483d5bac2197f0ca9922a19943a25e7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TKBG/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LTI40051528",
+      "hash": "sha256:ed0aa555b7c9cac9f4fdffc5c1421f4db00b3c266ac9f99edce036716c2f1bb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TKBG/Errichtung.lean"
+      ],
+      "historisch": [
+        "LTI40049362"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LTI40053188",
+      "hash": "sha256:759c6832653b8d497e73ef29a7975e30a64bad2520ead2b213b8bce16d3af111",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TKBG/Errichtung.lean"
+      ],
+      "historisch": [
+        "LTI40038801"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LTI40049372",
+      "hash": "sha256:7b03bd34ffd051064e4730c24646bef115a9743052042e7dc48da5f51e1f8211",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TKBG/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LTI40051532",
+      "hash": "sha256:53fcd0fa81e754a2a0562922ca8919602e73657e63d72f2a2b3bfa272cc19ffe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TKBG/Personal.lean"
+      ],
+      "historisch": [
+        "LTI40050768"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "art": "§",
+      "nummer": "29a",
+      "dokumentnummer": "LTI40051533",
+      "hash": "sha256:cb6b5ed8d621b666cd4fba18cb453b6b196ee04e7727ac9ad828f5a9b6c187b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TKBG/Personal.lean"
+      ],
+      "historisch": [
+        "LTI40047739"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LTI40047743",
+      "hash": "sha256:a1e216aaead563762f640bcbe9c3d3c18a9987070ea44775a895a98a59c6da57",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TKBG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "art": "§",
+      "nummer": "32a",
+      "dokumentnummer": "LTI40051534",
+      "hash": "sha256:a79f61cc9e0f75f206e593c5dfd67b740fb18f8a120298f258054e29cd97a1f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TKBG/Personal.lean"
+      ],
+      "historisch": [
+        "LTI40047744"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LTI40055817",
+      "hash": "sha256:eec5b5f369e1fddb1f45676f9ec2492cdca06213456562c789ceb1b640cbe0c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TKBG/Personal.lean"
+      ],
+      "historisch": [
+        "LTI40029298",
+        "LTI40038814",
+        "LTI40047745"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LTI40053192",
+      "hash": "sha256:2b3342b44de1f96e4294fd43962a308d370e401b60843486a19500012a5a15bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TKBG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "art": "§",
+      "nummer": "38a",
+      "dokumentnummer": "LTI40047747",
+      "hash": "sha256:8bd290029dd2c23dedeb968eec5ccf07fd34eb132ab5c7c45c41010057e2437b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TKBG/Foerderung.lean"
+      ],
+      "bekannt": [
+        "LTI40053193"
+      ],
+      "historisch": [
+        "LTI40046687"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "art": "§",
+      "nummer": "38b",
+      "dokumentnummer": "LTI40050770",
+      "hash": "sha256:0cb8be805bdab15a718305f74a71b2c8a754a4743dd167bc6ebf4298c2087ee4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TKBG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LTI40047750",
+      "hash": "sha256:411a2408fa5fc132ecac7e965c9397c280c9e881afda05173c52bc30f93e5e83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TKBG/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LTI40049366",
+      "hash": "sha256:7cb88c6c963af8044cf4006445fc79da296e98e61fc3902f85baf3e08803c818",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TKBG/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "LTI40053196",
+      "hash": "sha256:9424b550a6593c6bc65fce60dc7b9930ca63071b7aa7d469f7a3ab15db63ad27",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TKBG/Errichtung.lean",
+        "AustrianLawLean/TKBG/Personal.lean"
       ]
     }
   ]

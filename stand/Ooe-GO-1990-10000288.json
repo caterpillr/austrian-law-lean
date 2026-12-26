@@ -119,6 +119,107 @@
     },
     {
       "kurz": "Oö. GO 1990",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000288",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "LOO40019996",
+      "hash": "sha256:5c512398b96b75fbb5a292cfe8bde0bd4b917585588c7d3e3a07206755bcdfbe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Haushalt.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000288",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "LOO40020339",
+      "hash": "sha256:6f277f819c40af49e28894fe0cfc434cbc544998a28f0fd68db0962362a1dad1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Haushalt.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000288",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "LOO40021582",
+      "hash": "sha256:7514ee4ecd637f012ea0fe96145d1974fb8f29103537c80933e1b6a3ba946049",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Haushalt.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000288",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "LOO40021583",
+      "hash": "sha256:54a4263a1437b1e9faf2c4dd5e267801804d7cceb2bf15f0778376fcf30368a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Haushalt.lean"
+      ],
+      "historisch": [
+        "LOO40021357"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000288",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "LOO40021585",
+      "hash": "sha256:deab509c9919dc390d0377fb5d43d867cd0a1c1ed0c83a0debae07ed62fc46a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Haushalt.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000288",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "LOO40025960",
+      "hash": "sha256:dc78d552c87fbeb4b6a5fe0eb709c7ff77c6cb670d4d4c1a8a1abcf7b59ed32c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Haushalt.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000288",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "LOO40025961",
+      "hash": "sha256:e6601e9f89c818e490645a7b9f0e3ace306942ac3157a23695f5f969087e1932",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Haushalt.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
       "gesetzesnummer": "10000288",
       "art": "§",
       "nummer": "38",
