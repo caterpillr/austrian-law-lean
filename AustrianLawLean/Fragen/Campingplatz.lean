@@ -48,9 +48,9 @@ theorem frage_kaernten_dauer :
 
 open SbgCampG.Begriff in
 /-- **Frage:** Ein Bauer in Salzburg stellt fünf Mobilheime auf einer Wiese auf, die für zwölf Gäste ausgerichtet ist und die er an 14 Tagen im Kalenderjahr vermietet. Ist das ein Campingplatz im Sinne des Gesetzes?
-    **Antwort:** Ja, wenn die Wiese im Rahmen des Tourismus bereitgestellt wird (erster Satz von § 2 Z 2 S.CampG, im Modell vorausgesetzt): Die Bereitstellung dauert länger als eine Woche und ist auf mindestens zehn Gäste ausgerichtet; die sechs Stellplätze sind bei Mobilheimen schon ab dem ersten Stellplatz mit Mobilheim erfüllt (§ 2 Z 2 zweiter Satz). **Annahme:** Die Gästezahl ist die, auf die der Platz ausgerichtet ist; die fünf Objekte sind Mobilheime im Sinn des § 2 Z 6 (keine Wohnwagen), jedes auf einem eigenen Stellplatz. Ob die Mobilheim-Erleichterung auch die Gästezahl erfasst, ist eine Lesart, die diese Frage nicht berührt (siehe `SbgCampG.Begriff`). -/
+    **Antwort:** Ja, wenn die Wiese im Rahmen des Tourismus bereitgestellt wird (erster Satz von § 2 Z 2 S.CampG, im Modell vorausgesetzt): Die Bereitstellung dauert länger als eine Woche und ist auf mindestens zehn Gäste ausgerichtet; die sechs Stellplätze sind bei Mobilheimen schon ab dem ersten Stellplatz mit Mobilheim erfüllt (§ 2 Z 2 zweiter Satz). **Annahme:** Stichtag 26. Dezember 2026 (die Mobilheim-Regel gilt seit 1. August 2026); die Gästezahl ist die, auf die der Platz ausgerichtet ist; die fünf Objekte sind Mobilheime im Sinn des § 2 Z 6 (keine Wohnwagen), jedes auf einem eigenen Stellplatz. Ob die Mobilheim-Erleichterung auch die Gästezahl erfasst, ist eine Lesart, die diese Frage nicht berührt (siehe `SbgCampG.Begriff`). -/
 theorem frage_salzburg_begriff :
-    mengenErfuellt ⟨14, 12, 0, 5⟩ = true := by
+    mengenErfuellt ⟨2026, 12, 26⟩ ⟨14, 12, 0, 5⟩ = some true := by
   decide
 
 open SbgCampG.Stellplatz in

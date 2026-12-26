@@ -32,7 +32,7 @@ theorem frage_straferkenntnis_verkehr :
   decide
 
 /-- **Frage:** Die Pensionsversicherung hat mir das Pflegegeld abgelehnt. Bei welchem Gericht klage ich?
-    **Antwort:** Beim Landesgericht, in Wien beim Arbeits- und Sozialgericht Wien (§ 3 ASGG). Sie haben nur drei Monate ab Zustellung des Bescheides, danach können Sie ihn nicht mehr einklagen (§ 67 Abs 2 ASGG).
+    **Antwort:** Beim Landesgericht, in Wien beim Arbeits- und Sozialgericht Wien (§ 3 ASGG). Sie haben nur drei Monate ab Zustellung des Bescheides, danach können Sie den Anspruch nicht mehr einklagen (§ 67 Abs 2 ASGG).
     Örtlich zählt, wo Sie wohnen oder sich gewöhnlich aufhalten (§ 7 Abs 1 ASGG); ohne Wohnsitz im Inland gelten eigene Regeln. In erster Instanz brauchen Sie keinen Anwalt (§ 39 Abs 3 ASGG). -/
 theorem frage_pflegegeld_gericht :
     arbeit false = .lg ∧ arbeit true = .asg ∧

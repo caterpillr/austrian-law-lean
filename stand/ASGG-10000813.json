@@ -62,8 +62,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/ASGG/Fristen.lean",
         "AustrianLawLean/ZPO/Fristberechnung125.lean",
-        "site/gerichte.md"
+        "site/gerichte.md",
+        "AustrianLawLean/Formvorschriften/Protokollanbringen.lean"
       ],
       "notiz": "nur Abs 4 (§ 222 ZPO nicht anzuwenden) als Grenze genannt"
     },

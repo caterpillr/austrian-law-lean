@@ -206,7 +206,7 @@ def schlussbilanzRegel220 (tag : Datum) (r : Bilanzregel220) : Option Ausgang :=
     | .veroeffentlichung => .ausgeschlossen)
 
 /-- **§ 220 Abs 3 Satz 3:** Wahrt die Anmeldung vom Tag `anmeldung` die neun Monate ab dem Stichtag der Schlussbilanz (OGH RS0117286: ein schwerwiegender Mangel schadet)? `besteht` als notwendige
-    Bedingung heißt hier ‚nicht geregelt‘ (erfüllt), `ausgeschlossen` nicht gewahrt, `offen` das strittige Ende an einem freien Tag. Rechnet wie `schlussbilanzFrist96`; Anmeldung vor dem Stichtag: `none`.
+    Bedingung heißt hier ‚nicht geregelt‘ (erfüllt), `ausgeschlossen` nicht gewahrt, `offen` das strittige Ende an einem freien Tag und die zusätzlichen Tage im Frühjahr 2020. Rechnet wie `schlussbilanzFrist96`; Anmeldung vor dem Stichtag: `none`.
     * @key 10002070/p220/abs3/satz3 -/
 def schlussbilanzFrist220 (k : Fristkalender) (stichtag anmeldung : KalenderTag) (schwerwiegenderMangel : Bool) : Option Ausgang :=
   (schlussbilanzFrist96 k stichtag anmeldung schwerwiegenderMangel).bind fun a => giltAb ab220 anmeldung.val a

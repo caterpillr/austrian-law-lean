@@ -23,6 +23,20 @@
       "kurz": "ASVG",
       "gesetzesnummer": "10008147",
       "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40270804",
+      "hash": "sha256:737a0d2ddb9926f16fd94e290a7eeb0795d00655eaec9dc456b6fce41d93bf94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ASVG/Meldungen.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
       "nummer": "223",
       "dokumentnummer": "NOR40134256",
       "hash": "sha256:3fdb644ab11183501f5bc65efd26f6c75b828da3600c929cc98054d2849d058e",
@@ -44,6 +58,32 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/Aufbewahrung/DiagrammDarfDasWeg.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "259",
+      "dokumentnummer": "NOR40154323",
+      "hash": "sha256:4f44c4df9cd7857425d238988e455092872abd857e339a938131d4ed28e30ab0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "265",
+      "dokumentnummer": "NOR40110546",
+      "hash": "sha256:ecd60ec667b5d07dad07bfce1702b2230598229c7c67736af6e27cb22ad24b7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ]
     },
     {
@@ -268,6 +308,20 @@
         "AustrianLawLean/APG/Pension.lean"
       ],
       "notiz": "Abs 1 zitiert"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "298",
+      "dokumentnummer": "NOR40114517",
+      "hash": "sha256:ce31188159e1fe3b2ff94b8cc5b0fe9eea0918d508ab91ae98d272db21e16b3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ASVG/Meldungen.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
+      ]
     },
     {
       "kurz": "ASVG",

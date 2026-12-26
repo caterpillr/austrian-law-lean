@@ -1131,7 +1131,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ABGB/Schenkungsanrechnung.lean",
-        "AustrianLawLean/Faelle/SchenkungVorDemTod.lean"
+        "AustrianLawLean/Faelle/SchenkungVorDemTod.lean",
+        "AustrianLawLean/ABGB/Erbverzicht.lean"
       ]
     },
     {
@@ -3260,7 +3261,8 @@
       "dateien": [
         "AustrianLawLean/ABGB/Verjaehrung.lean",
         "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
-        "AustrianLawLean/Faelle/Geldboerse.lean"
+        "AustrianLawLean/Faelle/Geldboerse.lean",
+        "AustrianLawLean/GesAusG/Abfindung.lean"
       ]
     },
     {
@@ -11664,8 +11666,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/ABGB/VaterschaftAnerkenntnis.lean",
         "AustrianLawLean/FMedG/Zulaessigkeit.lean",
-        "AustrianLawLean/ABGB/VaterschaftAnerkenntnis.lean"
+        "AustrianLawLean/FamZeitbG/Personenkreis.lean"
       ],
       "notiz": "Abs 1 bis 4 in AustrianLawLean/ABGB/VaterschaftAnerkenntnis.lean modelliert; in FMedG/Zulaessigkeit nur Abs 1 Z 1 und Abs 2 Z 1 zum Vergleich zitiert"
     },

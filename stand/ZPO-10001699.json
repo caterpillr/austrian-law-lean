@@ -5518,7 +5518,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-18",
       "dateien": [
-        "AustrianLawLean/ZPO/Bezirksgericht431.lean"
+        "AustrianLawLean/ZPO/Bezirksgericht431.lean",
+        "AustrianLawLean/Formvorschriften/Protokollanbringen.lean"
       ]
     },
     {
@@ -5831,7 +5832,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-18",
       "dateien": [
-        "AustrianLawLean/ZPO/Berufung461.lean"
+        "AustrianLawLean/ZPO/Berufung461.lean",
+        "AustrianLawLean/Formvorschriften/Protokollanbringen.lean"
       ]
     },
     {
@@ -6548,7 +6550,8 @@
       "hash_stand": "2026-12-19",
       "dateien": [
         "AustrianLawLean/EO/Verfuegungsrekurs402.lean",
-        "AustrianLawLean/ZPO/Rekurs514.lean"
+        "AustrianLawLean/ZPO/Rekurs514.lean",
+        "AustrianLawLean/Formvorschriften/Protokollanbringen.lean"
       ]
     },
     {

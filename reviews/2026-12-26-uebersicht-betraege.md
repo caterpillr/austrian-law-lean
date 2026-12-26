@@ -72,3 +72,7 @@ Sonst keine. Die für die Zeilen gelesenen Bestimmungen stimmen am 26. Dezember 
    Vignettenpreise, Aussetzungen (FLAG § 55, EStG § 124b, KBGG, FamZeitbG, ASVG-Übergangsrecht).
 2. Werte in die Fachmodule eintragen, dann `Jahr` und die Zeilen in `Betraege.Uebersicht` auf 2027 und 2028 stellen.
 3. Seite und `JAHRE` im Test nachziehen, Prüfsummen mit `--summen` erneuern.
+
+## Gate
+
+Volles Gate am 26. Dezember 2026 auf `778ed2cfa`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).

@@ -312,6 +312,34 @@
       "kurz": "WaffG",
       "gesetzesnummer": "10006016",
       "art": "§",
+      "nummer": "41g",
+      "dokumentnummer": "NOR40271930",
+      "hash": "sha256:ee62aee83a28a15696926792a5d47d73e973b59eb2b0bd79f0368bbd6833ad3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean",
+        "AustrianLawLean/WaffG/Meldungen.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40271925",
+      "hash": "sha256:6e9584adc2a080b2c45aa2ee570c8f13b0737b7072eed7b524a366a698361a86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean",
+        "AustrianLawLean/WaffG/Meldungen.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
       "nummer": "44c",
       "dokumentnummer": "NOR40271933",
       "hash": "sha256:30a0061583f1d481c6c19ac4deaa448a0ac6e325c1630aa70009036e07a02e2f",

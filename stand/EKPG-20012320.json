@@ -107,6 +107,19 @@
       "dateien": [
         "AustrianLawLean/EKPG/Datenhaltung.lean"
       ]
+    },
+    {
+      "kurz": "EKPG",
+      "gesetzesnummer": "20012320",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40254559",
+      "hash": "sha256:8a0fd61b2a59b9d042eb472f1293ad9178e003a66adc18a3c87a427601686f5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/EKPG/Geltung.lean"
+      ]
     }
   ]
 }

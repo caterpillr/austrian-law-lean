@@ -8,6 +8,34 @@
       "kurz": "BAO",
       "gesetzesnummer": "10003940",
       "art": "§",
+      "nummer": "120",
+      "dokumentnummer": "NOR40145156",
+      "hash": "sha256:a1885b225b2d5dc98b4deb7600fa77de4f62358220987f06f1ccbe8e343a924b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Anzeigen.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "NOR40104655",
+      "hash": "sha256:eaa91b4638c5487f4b1ae0c27e7289e5b93316b36e15294d53cf9b76e7c66147",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Anzeigen.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
       "nummer": "124",
       "dokumentnummer": "NOR40173915",
       "hash": "sha256:c59b56d511ddd91ff5fbd35efc96b08df0af8f1c09e101bd0c7eaafbae8f3edf",
@@ -427,10 +455,11 @@
       "nummer": "85",
       "dokumentnummer": "NOR40104644",
       "dateien": [
-        "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean"
+        "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean",
+        "AustrianLawLean/BAO/Anbringenweg.lean"
       ],
       "befristet": "2026-12-31",
-      "notiz": "Abs 2: Mängelbehebung, als zurückgenommen (bis 31. 12. 2026); Abgleich 9. 12. 2026: ab 1. 1. 2027 NOR40274628 (Anbringen neu geregelt, Mängelbehebung in § 86 Abs 1); Modul modelliert nur die Mängelbehebung",
+      "notiz": "Abs 2: Mängelbehebung, als zurückgenommen (bis 31. 12. 2026); Abgleich 9. 12. 2026: ab 1. 1. 2027 NOR40274628 (Anbringen neu geregelt, Mängelbehebung in § 86 Abs 1); BAO/Anbringenweg liest beide Fassungen (Abs 1, 2 und 4)",
       "bekannt": [
         "NOR40274628"
       ]
@@ -767,6 +796,24 @@
       "dateien": [
         "site/gerichte.md"
       ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "86a",
+      "dokumentnummer": "NOR40254846",
+      "hash": "sha256:d810dda90be66f1a4d3fae50f7f54971897acd0d6fd22567cb0df1d1bd18f63a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Anbringenweg.lean"
+      ],
+      "befristet": "2026-12-31",
+      "bekannt": [
+        "NOR40274630"
+      ],
+      "notiz": "ab 1. 1. 2027 NOR40274630 (nur Verordnungsermächtigung, Zulassung der Wege in § 85 Abs 2); beide Fassungen im Modul"
     }
   ],
   "judikatur": [
