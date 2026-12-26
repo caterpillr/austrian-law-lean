@@ -499,4 +499,19 @@ example : hatRecht3a { kreditAusgeblieben with anpassungAngeboten := true } = fa
 example : hatRecht3a { kreditAusgeblieben with ausgeblieben := false } = false := by decide
 example : hatRecht3a { kreditAusgeblieben with versVG := true } = false := by decide
 
+/-- Wie die Rücktrittserklärung abgegeben wird. -/
+inductive Erklaerungsweise where
+  | muendlich
+  | schriftlich
+  deriving DecidableEq, Repr
+
+/-- § 3 Abs 4 Satz 1: „Die Erklärung des Rücktritts ist an keine bestimmte Form gebunden.“ Die Frist (Abs 1, `fristende`)
+    bleibt unberührt. -/
+def erklaerungsweiseZulaessig : Erklaerungsweise → Bool
+  | .muendlich | .schriftlich => true
+
+/-- **Befund:** Vom Haustürgeschäft kann man auch mündlich zurücktreten (innerhalb der Frist). -/
+theorem haustuerruecktritt_formfrei :
+    erklaerungsweiseZulaessig .muendlich = true ∧ erklaerungsweiseZulaessig .schriftlich = true := by decide
+
 end AustrianLawLean.KSchG.Ruecktritt

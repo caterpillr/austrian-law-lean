@@ -152,6 +152,7 @@ UEBERSICHT_SEITEN = [
     ("site/meldepflichten.md", "meldepflichten.html", "Was muss ich melden?", "Umzug, Geburt, Heirat, Todesfall: wem Sie was bis wann melden."),
     ("site/betraege.md", "betraege.html", "Beträge des Jahres", "Die Euro-Beträge 2026 und 2027: Familie, Pension, Pflege, Steuern, Pfändung, Vignette."),
     ("site/pflichtexemplare.md", "pflichtexemplare.html", "Pflichtexemplare", "Buch oder Zeitschrift herausgeben: wohin wie viele Stücke."),
+    ("site/formvorschriften.md", "formvorschriften.html", "Formvorschriften", "Mündlich, unterschrieben oder beim Notar: welche Form das Gesetz verlangt."),
     ("site/landesabgaben.md", "landesabgaben.html", "Abgaben in Land und Gemeinde", "Übernachten, Zweitwohnung, Hund, ORF und Bauen: die neun Länder nebeneinander."),
 ]
 SEITEN += [(quelle, ausgabe) for quelle, ausgabe, _, _ in UEBERSICHT_SEITEN]
@@ -1786,6 +1787,7 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "Formvorschriften": 4,  # AustrianLawLean/Fragen/Formvorschriften.lean
     "AbfallGemeinden": 4,
     "Meldungen": 7,  # AustrianLawLean/Fragen/Meldungen.lean (wie Meldepflicht)
     "BetraegeDesJahres": 2,  # AustrianLawLean/Fragen/BetraegeDesJahres.lean

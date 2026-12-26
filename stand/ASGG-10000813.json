@@ -56,7 +56,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/ZPO/Fristberechnung125.lean"
+        "AustrianLawLean/ZPO/Fristberechnung125.lean",
+        "AustrianLawLean/Formvorschriften/Protokollanbringen.lean"
       ],
       "notiz": "nur Abs 4 (§ 222 ZPO nicht anzuwenden) als Grenze genannt"
     }
