@@ -54,7 +54,8 @@ Zulassung; im Modell nicht ausgewertet.
 * **Wer vor dem Abschluss seiner Ausbildung ansucht:** § 4 Abs 3 erlaubt bis zu drei Teilprüfungen vorher, Abs 2 Z 1
   verlangt aber den Nachweis der Voraussetzungen des § 1 Abs 1 schon im Ansuchen. Die Wortlautfrage ist offen: Bei noch
   nicht abgeschlossener Ausbildung ist das Ansuchen ohne Nachweis `offen`, bei abgeschlossener unvollständig
-  (`ohne_nachweis_nie_vollstaendig`).
+  (Beispiel in `ansuchen_ausgaenge`; allgemein gezeigt ist nur, dass es nie vollständig ist:
+  `ohne_nachweis_nie_vollstaendig`).
 * **Rücktritt vor der Entgegennahme:** Der Text verbietet ihn erst danach; vorher sagt er nichts (`none`).
 
 ## Nicht modelliert
@@ -218,21 +219,21 @@ inductive Terminorgan where
   deriving DecidableEq, Repr
 
 /-- § 6 Abs 1 Satz 2 (seit 1. April 2017, § 12 Abs 7 Z 2): Wer legt den Termin einer schriftlichen Klausurarbeit fest? `genannteSprache`: Englisch,
-    Französisch, Spanisch, Italienisch oder eine durch Verordnung bestimmte Sprache. Für eine andere Sprache sagt der Text
-    nichts (`none`). Mündliche Prüfungen regelt der Satz nicht. Von 1. September 2008 bis 31. März 2017 legte der
+    Französisch, Spanisch, Italienisch oder eine durch Verordnung bestimmte Sprache. Eine andere Sprache gehört zu den
+    ‚übrigen Teilprüfungen‘, für die der Vorsitzende festlegt. Mündliche Prüfungen regelt der Satz nicht. Von 1. September 2008 bis 31. März 2017 legte der
     Vorsitzende alle Termine fest (`NOR40100904`); davor keine Angabe. -/
 def terminOrgan (stichtag : Datum) (t : Teilpruefung) (genannteSprache : Bool) : Option Terminorgan :=
   if Datum.lt stichtag ⟨2008, 9, 1⟩ then none
   else if Datum.lt stichtag ⟨2017, 4, 1⟩ then some .vorsitzender
   else match t with
   | .deutsch | .mathematik => some .bundesminister
-  | .fremdsprache => if genannteSprache then some .bundesminister else none
+  | .fremdsprache => if genannteSprache then some .bundesminister else some .vorsitzender
   | .fachbereich => some .vorsitzender
 
 example : terminOrgan ⟨2027, 1, 15⟩ .deutsch false = some .bundesminister ∧
     terminOrgan ⟨2027, 1, 15⟩ .mathematik false = some .bundesminister ∧
     terminOrgan ⟨2027, 1, 15⟩ .fremdsprache true = some .bundesminister ∧
-    terminOrgan ⟨2027, 1, 15⟩ .fremdsprache false = none ∧
+    terminOrgan ⟨2027, 1, 15⟩ .fremdsprache false = some .vorsitzender ∧
     terminOrgan ⟨2027, 1, 15⟩ .fachbereich false = some .vorsitzender ∧
     terminOrgan ⟨2017, 3, 31⟩ .deutsch false = some .vorsitzender ∧
     terminOrgan ⟨2017, 4, 1⟩ .deutsch false = some .bundesminister ∧

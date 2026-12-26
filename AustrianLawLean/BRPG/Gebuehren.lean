@@ -50,6 +50,7 @@ Abfrage am 26. Dezember 2026 (`BRPG 1997 §11`, VwGH, VfGH, LVwG): 0 Rechtssätz
 ## Nicht modelliert
 
 * Die Beträge und die Berechnung nach dem Prüfungstaxengesetz, Rückzahlung bei Nichtantritt, Befreiungen.
+* Die sinngemäße Anwendung des § 11 Abs 1 auf die Teilprüfung im Rahmen der Lehrabschlussprüfung (§ 4 Abs 3 Satz 3).
 
 Keine Rechtsauskunft. Siehe README.
 -/

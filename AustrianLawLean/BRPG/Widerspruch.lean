@@ -55,7 +55,8 @@ Verwaltungsgericht (kein Höchstgericht; Anwendungen). Abfrage am 26. Dezember 2
 
 ## Annahmen
 
-1. **Fristende nach § 74 SchUG** (so BVwG W227 2221233-2): Samstag, Sonntag und gesetzliche Feiertage verschieben das
+1. **Fristende nach § 74 SchUG.** § 10 BRPG verweist nur auf §§ 70 und 71; dass § 74 gilt, ist eine Annahme des
+   Modells (für Abs 1 bis 4 so BVwG W227 2221233-2, für den Postlauf nach Abs 5 ohne Entscheidung): Samstag, Sonntag und gesetzliche Feiertage verschieben das
    Ende, der 24. Dezember nicht (anders als § 33 Abs 2 AVG, das nach § 70 Abs 1 SchUG für Schulorgane nicht gilt). Ob der
    **Karfreitag** nach Art 5 EuFrÜb (BGBl. Nr. 254/1983) wie ein Feiertag zählt, ist offen (wie in `Grundlagen.Fristende`):
    Endet die Frist dann, liegt das Ende zwischen zwei Tagen.
@@ -74,8 +75,8 @@ Verwaltungsgericht (kein Höchstgericht; Anwendungen). Abfrage am 26. Dezember 2
   (§ 70 Abs 4 lit f verlangt sie nur für die schriftliche Ausfertigung). Ein Widerspruch nach Ablauf der zwei Wochen ist
   dann im Modell `offen`, nie `nein`. Im Fall BVwG W227 2237340-1 (17. 12. 2020,
   `ECLI:AT:BVWG:2020:W227.2237340.1.00`) wurde mündlich am 7. Juli 2020 ohne Belehrung verkündet, die Belehrung am
-  14. September nachgeholt; das Gericht nennt den Widerspruch vom 15. September ‚frist- und formgerecht‘, ohne das zu
-  begründen.
+  14. September nachgeholt; die Darstellung des Verfahrensgangs nennt den Widerspruch vom 15. September ‚frist- und
+  formgerecht‘, ohne das zu begründen.
 * **Schriftliche Ausfertigung nach der Verkündung:** Nach § 71 Abs 3 zählt „jedoch mit der Zustellung“. Offen ist nur, was
   gilt, wenn die Ausfertigung erst nach Ablauf der ab der Verkündung gerechneten Frist zugestellt wird (ob sie nach § 70
   Abs 3 verlangt war, sagt das Modell nicht).

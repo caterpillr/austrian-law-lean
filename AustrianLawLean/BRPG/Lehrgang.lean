@@ -215,9 +215,10 @@ def personenGeeignet (stichtag : Datum) (ps : List Lehrperson) : Wertung :=
   if ps.any (·.rolle == .vortragende) && ps.any (·.rolle == .pruefer) then alleGeeignet stichtag ps
   else Wertung.und .offen (alleGeeignet stichtag ps)
 
-/-- § 8 Abs 1 und 1a BRPG. -/
+/-- § 8 Abs 1 und 1a BRPG. Vor dem 1. September 2008 gibt das Modell nichts an (`offen`). -/
 def anerkennung (stichtag : Datum) (a : Antrag) : Anerkennung :=
-  if vorgesehen stichtag a = false then .nichtVorgesehen
+  if Datum.lt stichtag ⟨2008, 9, 1⟩ then .offen
+  else if vorgesehen stichtag a = false then .nichtVorgesehen
   else match Wertung.und (Wertung.und a.lehrplanGleichwertig a.planZuordenbar) (personenGeeignet stichtag a.personen) with
     | .ja => .anspruch
     | .nein => .keinAnspruch
@@ -225,8 +226,9 @@ def anerkennung (stichtag : Datum) (a : Antrag) : Anerkennung :=
 
 /-- **Die Sicherheitsakademie ist auf den Fachbereich „Politische Bildung und Recht“ beschränkt.** -/
 theorem sicherheitsakademie_nur_fachbereich (s : Datum) (a : Antrag) (h : a.antragsteller = .sicherheitsakademie)
-    (hp : a.politischeBildungUndRecht = false) : anerkennung s a = .nichtVorgesehen := by
-  simp [anerkennung, vorgesehen, h, hp]
+    (hp : a.politischeBildungUndRecht = false) (hs : Datum.lt s ⟨2008, 9, 1⟩ = false) :
+    anerkennung s a = .nichtVorgesehen := by
+  simp [anerkennung, vorgesehen, h, hp, hs]
 
 /-- Ein Lehrgang mit einer Vortragenden und einem Prüfer. -/
 def musterAntrag (who : Antragsteller) (pol : Bool) (plan : Wertung) (personen : List Lehrperson) : Antrag :=
@@ -247,7 +249,8 @@ theorem anerkennung_ausgaenge :
     anerkennung ⟨2026, 12, 26⟩ (musterAntrag .sicherheitsakademie true .ja
       [musterStudium .vortragende 12, musterPruefer .ja]) = .anspruch ∧
     anerkennung ⟨2026, 12, 26⟩ (musterAntrag .erwachsenenbildung false .ja [musterPruefer .ja]) = .offen ∧
-    anerkennung ⟨2011, 5, 20⟩ (musterAntrag .sicherheitsakademie true .ja [musterPruefer .ja]) = .nichtVorgesehen := by
+    anerkennung ⟨2011, 5, 20⟩ (musterAntrag .sicherheitsakademie true .ja [musterPruefer .ja]) = .nichtVorgesehen ∧
+    anerkennung ⟨2008, 8, 31⟩ (musterAntrag .sonstige false .ja [musterPruefer .ja]) = .offen := by
   decide
 
 /-! ## Dauer der Anerkennung (§ 8 Abs 2) -/
@@ -258,9 +261,13 @@ def dauerZulaessig (ab bis : Datum) : Wertung :=
   if Datum.lt bis (Datum.plusJahre ab 5) then .ja else if bis = Datum.plusJahre ab 5 then .offen else .nein
 
 /-- § 8 Abs 2: Trägt die Anerkennung am Tag `tag`? Nach Änderung oder Neuerlassung des Lehr- oder Studienplans ist sie
-    neu zu beantragen. -/
+    neu zu beantragen. Außerhalb von `ab` bis `bis` und nach der Planänderung trägt sie nicht. Ist länger als fünf Jahre
+    befristet, nennt der Text keine Unwirksamkeit des Bescheids (§ 8 Abs 3): innerhalb der Frist `offen`. -/
 def anerkennungWirkt (ab bis : Datum) (planGeaendert : Bool) (tag : Datum) : Wertung :=
-  Wertung.und (dauerZulaessig ab bis) (.ofBool (Datum.le ab tag && Datum.le tag bis && !planGeaendert))
+  if (Datum.le ab tag && Datum.le tag bis && !planGeaendert) = false then .nein
+  else match dauerZulaessig ab bis with
+    | .ja => .ja
+    | _ => .offen
 
 theorem dauer_grenzen :
     dauerZulaessig ⟨2026, 9, 1⟩ ⟨2031, 8, 31⟩ = .ja ∧ dauerZulaessig ⟨2026, 9, 1⟩ ⟨2031, 9, 1⟩ = .offen ∧
@@ -268,7 +275,9 @@ theorem dauer_grenzen :
     anerkennungWirkt ⟨2026, 9, 1⟩ ⟨2031, 8, 31⟩ false ⟨2031, 8, 31⟩ = .ja ∧
     anerkennungWirkt ⟨2026, 9, 1⟩ ⟨2031, 8, 31⟩ false ⟨2031, 9, 1⟩ = .nein ∧
     anerkennungWirkt ⟨2026, 9, 1⟩ ⟨2031, 8, 31⟩ false ⟨2026, 8, 31⟩ = .nein ∧
-    anerkennungWirkt ⟨2026, 9, 1⟩ ⟨2031, 8, 31⟩ true ⟨2027, 1, 1⟩ = .nein := by decide
+    anerkennungWirkt ⟨2026, 9, 1⟩ ⟨2031, 8, 31⟩ true ⟨2027, 1, 1⟩ = .nein ∧
+    anerkennungWirkt ⟨2026, 9, 1⟩ ⟨2032, 9, 1⟩ false ⟨2027, 1, 1⟩ = .offen ∧
+    anerkennungWirkt ⟨2026, 9, 1⟩ ⟨2032, 9, 1⟩ false ⟨2032, 9, 2⟩ = .nein := by decide
 
 /-! ## Fristen der Abschlussprüfung (§ 8a Abs 1 und 3) -/
 

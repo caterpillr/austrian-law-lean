@@ -29,7 +29,8 @@ theorem frage_widerspruch_email :
 open AustrianLawLean.BRPG.Widerspruch in
 /-- **Frage:** Gleiche Mitteilung am 1. März 2027: Habe ich fünf Tage oder länger? Ist ein Brief, den ich am
     15. März zur Post an den Vorsitzenden gebe, noch rechtzeitig? **Antwort:** Ja, die Berufsreifeprüfung gibt zwei Wochen
-    statt fünf Tage (§ 10 BRPG), und der Postlauf zählt nicht (§ 74 Abs 5 SchUG). Erst am 16. März aufgegeben wäre er zu
+    statt fünf Tage (§ 10 BRPG), und der Postlauf zählt nicht (§ 74 Abs 5 SchUG; Annahme des Modells,
+    denn § 10 BRPG verweist nur auf §§ 70 und 71 SchUG). Erst am 16. März aufgegeben wäre er zu
     spät. -/
 theorem frage_widerspruch_zwei_wochen :
     zulaessigkeit (.muendlich ⟨2027, 3, 1⟩ true) ⟨.teilpruefung, .brief, ⟨2027, 3, 15⟩, true⟩ = .zulaessig ∧

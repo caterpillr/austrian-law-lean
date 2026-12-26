@@ -53,10 +53,11 @@ Abfrage am 26. Dezember 2026 (`BRPG 1997` §§ 11b, 11c): 0 Rechtssätze.
 
 ## Befunde
 
-* **Alte Antritte, alte Regel** (`alte_antritte_hoechstens_zwei`): Wer vor dem 1. September 2015 nicht bestanden hat,
-  hatte nach der Vorfassung nur zwei Wiederholungen.
+* **Alte Antritte, alte Regel** (`alte_antritte_hoechstens_zwei`): Für Wiederholungen vor dem 1. September 2015
+  (Antritt ab 1. September 2008) gab es nach der Vorfassung höchstens zwei.
 * **Frist am Samstag:** Der 31. Dezember 2011 ist ein Samstag; ob der Antrag nach § 11c noch am 2. Jänner 2012 rechtzeitig
-  war, ist `offen` (§ 74 SchUG verschiebt, ob er für das BRPG-Verfahren gilt, ist nicht entschieden).
+  war, ist `offen` (§ 74 SchUG verschiebt; das BVwG wendet ihn auf die Frist des § 10 an, W227 2221233-2,
+  für die Anträge nach §§ 11b und 11c ist nichts entschieden).
 
 ## Nicht modelliert
 
@@ -97,7 +98,8 @@ def antragsEnde : Novelle → Ende
 
 /-- Welche Rechtslage kann die Kandidatin oder der Kandidat wählen? -/
 inductive Wahlrecht where
-  /-- zugelassen: Rechtslage bei Zulassung oder neuerliche Zulassung nach neuem Recht -/
+  /-- zugelassen: Rechtslage bei Zulassung oder neuerliche Zulassung nach neuem Recht; bei § 11c nur hinsichtlich
+      des § 3 Abs 1a -/
   | zulassungsrechtOderNeuZulassung
   /-- nicht zugelassen, Antrag rechtzeitig: die Rechtslage vor der Novelle -/
   | altrechtAufAntrag
@@ -106,7 +108,9 @@ inductive Wahlrecht where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 11b, § 11c: `zulassung` ist der Tag der Zulassung (falls schon erfolgt), `antrag` der Tag des Antrags nach Satz 2. -/
+/-- § 11b, § 11c: `zulassung` ist der Tag der Zulassung (falls schon erfolgt), `antrag` der Tag des Antrags nach Satz 2.
+    Bei `.n2011` betrifft das Wahlrecht nur § 3 Abs 1a (§ 11c Satz 1: ‚hinsichtlich des § 3 Abs. 1a‘), nicht die übrige
+    Rechtslage. -/
 def wahlrecht (n : Novelle) (zulassung : Option Datum) (antrag : Option Datum) : Wahlrecht :=
   let ohne : Wahlrecht :=
     match antrag with
@@ -200,11 +204,12 @@ def wiederholung (lehrgang : Bool) (fehlversuche : Nat) (vorher neu : Datum) : W
         .ofBool (nachRegel r fehlversuche vorher neu)
       else .offen
     else if nachRegel r fehlversuche vorher neu = false then .nein
-    else if lehrgang ∧ Datum.le ⟨2015, 9, 1⟩ vorher = true ∧ Datum.lt vorher ⟨2017, 4, 2⟩ = true ∧
+    else if lehrgang ∧ Datum.le ⟨2015, 9, 1⟩ vorher = true ∧ Datum.lt neu ⟨2017, 4, 2⟩ = true ∧
         Datum.le neu (Datum.plusMonate vorher 3) = true then .offen
     else .ja
 
-/-- **Für Antritte vor dem 1. September 2015 höchstens zwei Wiederholungen.** -/
+/-- **Liegen alter und neuer Antritt zwischen 1. September 2008 und 31. August 2015, höchstens zwei
+    Wiederholungen.** -/
 theorem alte_antritte_hoechstens_zwei (l : Bool) (f : Nat) (v n : Datum) (h2 : 2 < f)
     (hv : Datum.lt v ⟨2015, 9, 1⟩ = true) (hn : Datum.lt n ⟨2015, 9, 1⟩ = true)
     (hr : Datum.lt v ⟨2008, 9, 1⟩ = false) : wiederholung l f v n = .nein := by
@@ -230,5 +235,8 @@ theorem wie_pruefung_beispiele :
     BRPG.Pruefung.wiederholungZulaessig ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ = true ∧
     wiederholung false 1 ⟨2026, 12, 31⟩ ⟨2027, 2, 28⟩ = .nein ∧
     BRPG.Pruefung.wiederholungZulaessig ⟨2026, 12, 31⟩ ⟨2027, 2, 28⟩ = false := by decide
+
+/-- Lehrgang: Liegt die Wiederholung ab dem 2. April 2017, stellt sich die Frage der drei Monate nicht mehr. -/
+example : wiederholung true 1 ⟨2017, 3, 31⟩ ⟨2017, 6, 15⟩ = .ja := by decide +kernel
 
 end AustrianLawLean.BRPG.Uebergang
