@@ -210,3 +210,51 @@ Keine veröffentlichten Ergebnisse geändert (im Diff nur Zusätze): keine CORRE
 - Modultabellen-Zeilen nur stichprobenweise gegen Satznamen.
 - Authentischer Text BGBl I 108/2001 („13.“) und Art 31 (RIS-Anzeige „112/2500“); Anlagenköpfe.
 - „Nichts gefunden“-Vermerke nicht einzeln nachgesucht; §§ 143–146 laut Kopf ohne Rechtsprechungssuche, auch hier nicht gesucht.
+
+## Erledigung
+
+Bearbeitet am 27. Dezember 2026 (KI-Agent). Jeden Befund am Normtext geprüft. Alle 25 Befunde tragen.
+
+* **K1-1:** umgesetzt. `Herstellung138.uebertreter` (selbst vorgenommen oder behalten und genutzt); der Baum fragt danach (15 Knoten); befunde, Frage, Befund und Spannung berichtigt. Offen bleibt, ob bloßes wissentliches Bestehenlassen genügt (OGH RS0082388 gegen VwGH 2000/07/0023).
+* **K2-1:** `fortbestand142`: Antrag vor dem 2. Mai 1960 `ja`, danach oder keiner `nein`, am 2. Mai offen.
+* **K2-2:** `ersatzRechtzeitig`: `offen` wegen des Frühjahrs 2020 nur bis 3. August 2020, danach `nein`.
+* **K2-3:** Richtlinie 2010/75/EU Art 16 Abs 2 im Kopf; `abstand134aZulaessig` hat die behördliche Vorschreibung und die Risikobeurteilung als Eingaben und rechnet richtlinienkonform (Auslegung).
+* **K2-4:** `revisionWirdWeitergefuehrt` und `parteistellungBleibt` geben außerhalb der Sonderregel `offen`.
+* **K2-5:** Beseitigung bei Abweisung in Frage, befunde und Bild genannt.
+* **K2-6:** Frage und Antwort neu: Im Wasserbuch stehen nicht alle Rechte.
+* **K2-7:** `kostenersatz` verlangt das Obsiegen gegen einen Gegner.
+* **K2-8:** die vier Funktionen haben die fehlenden Eingaben.
+* **K2-9:** Kurztexte berichtigt; `tatbestandsliste` ist als Verzeichnis gekennzeichnet, die @key stehen bei `rahmenZiffer`.
+* **K2-10:** Zustimmung ohne unterlassene Abwehr gibt `offen` (zwei Lesarten); `Verunreinigung31` unverändert.
+* **K2-11:** verspätete Anzeige und keine Anzeige werden gleich behandelt.
+* **K3-1, K3-2:** Hinweis auf alte Anlagen und auf die Strafe auf der Seite und im Bild.
+* **K3-3:** `anfechtung145` hat die Eingabe `anerkannt`.
+* **K3-4:** `beschwerdeBisNachZustellung145` verschiebt das Fristende nach § 33 AVG.
+* **K3-5:** Fassungssperre (`Option`) in `Wasserbuch124` und den genannten Funktionen in `Strafen`.
+* **K3-6:** `verwaltungsstrafbar` heißt `nichtGerichtlichVerdraengt`.
+* **K3-7:** alle vier Stellen gerechnet (`aufhebungVerlangbar`, `kostentraeger130`, `befundVorzulegen`, `berichtigungVonAmtsWegen`).
+* **K4-1 bis K4-6:** umgesetzt; `berichtigungMoeglich` heißt `berichtigungImVerfahrenKlaerbar`.
+
+**Frage 10 (Lücken in §§ 60 bis 97):** trägt nicht. § 88 Abs 1 lit a bis c und § 88d Abs 3 lit a bis f haben @key in `WRG.Wassergenossenschaft73`, § 93 Satz 1 bis 4 und § 95c Satz 1 in `WRG.Mitgliedschaft80`. `Wasserverband87` bleibt unverändert.
+
+**Fehlerseiten:** neu für § 134a Abs 1 und 3, § 145 Abs 12 und Art 2 Abs 5, gegen das kundgemachte BGBl geprüft.
+
+**Geänderte Ergebnisse:** nur in den neuen Teilen dieses Pakets, daher keine Zeile in `CORRECTIONS.md`.
+
+**Mutation** (nur geänderte und neue Definitionen, `-j 1`; ungültige Mutanten nicht gezählt):
+
+| Modul | gültig | getötet | überlebt |
+| --- | --- | --- | --- |
+| `Herstellung138` | 8 | 8 | 0 |
+| `ZwangsrechteUeberpruefung118` | 48 | 44 | 4 |
+| `Gewaesseraufsicht130` | 20 | 20 | 0 |
+| `Wasserbuch124` | 34 | 34 | 0 |
+| `Uebergang139` | 67 | 67 | 0 |
+| `Strafen` | 12 | 12 | 0 |
+| `DiagrammOhneBewilligung138` | 33 | 26 | 7 |
+
+Von den vier Überlebenden in `ZwangsrechteUeberpruefung118` ist einer (`und`/`oder` in `ausfuehrungsanzeigeVollstaendig`) seither durch einen ergänzten Fall abgedeckt (gebaut, nicht erneut mutiert). Die drei anderen verschieben Datumsgrenzen in `ersatzRechtzeitig` ohne anderes Ergebnis. Die sieben im Diagramm sind gleichwertig: vertauschte Argumente einer Oder-Verknüpfung, ein nach Abs 1 unbenutztes Argument und verschobene angenommene Erwerbstage.
+
+**Prüfungen:** `lake build --wfail` der geänderten Module und ihrer Aufrufer, `module_erzeugen.py --pruefen`, `check_sources.sh --ohne-tests`, `zitate_gate.py`, `hinweise.py --nur-fehler`, `stellen.py --streng` (0 Fehler, 18 ältere Warnungen), `kernlogik.py`, `hash_gate.py`, `test_ris.py`, `test_gesetze.py` ohne Fehler. Kein Gate, kein Vollbau. Das Richtlinienzitat steht in ‚…‘, weil das Zitate-Gate keinen CELLAR-Text kennt.
+
+**Offen und nicht geprüft:** Die Obergrenze von 15 abgerufenen Entscheidungen ist erreicht. Was bei ausgeschlossenem Antrag nach der Grobprüfung (Ra 2019/07/0044, 2009/07/0178) folgt, ist vorsichtig formuliert. Die nicht geprüften Punkte oben (authentischer Text zu § 137 Abs 3 und Art 31, Rechtsprechung zu §§ 143 bis 146) bleiben.

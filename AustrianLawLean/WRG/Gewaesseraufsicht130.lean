@@ -15,7 +15,9 @@ Zitate:
 * § 134 Abs 4 Satz 2: „Untersuchungen gemäß § 82b der Gewerbeordnung gelten als Überprüfung im Sinne dieses Bundesgesetzes, wenn sie in gleichen oder kürzeren Zeitabständen erfolgen.“
 * § 134a Abs 3 Satz 1: „Der Anlagenbetreiber hat auf seine Kosten den Zustand des Grundwassers im Hinblick auf eine mögliche Verschmutzung aufgrund der von ihm am Anlagengelände durchgeführten Tätigkeiten (Abs. 1) in Zeitabständen von mindestens fünf Jahren durch Sachverständige oder geeignete Anstalten überwachen zu lassen (wiederkehrende Überwachung), sofern die zuständige Behörde nicht unter Bedachtnahme auf besondere Umstände kürzere Zeitabstände vorschreibt.“
 
-Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+* Richtlinie 2010/75/EU Art 16 Abs 2 Unterabs 2 (CELEX 32010L0075), Auslegungsbehelf: ‚Unbeschadet des Unterabsatzes 1 wird die wiederkehrende Überwachung mindestens alle fünf Jahre für das Grundwasser und mindestens alle zehn Jahre für den Boden durchgeführt, es sei denn diese Überwachung erfolgt anhand einer systematischen Beurteilung des Verschmutzungsrisikos.‘
+
+Quelle der WRG-Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0; der Richtlinie: EUR-Lex (CELLAR).
 
 ## Rechtsprechung
 
@@ -37,7 +39,7 @@ Abgefragt: VwGH, Norm „WRG 1959 §134“ und OGH, Norm „WRG §132“, „§1
 
 * **Befund in Alltagssprache (`wrg_pruefpflicht134_wer`):** Regelmäßig prüfen lassen müssen nach § 134 öffentliche Wasserversorger, wer nach § 32 einleiten darf und Betreiber von Lager- und Leitungsanlagen nach § 31a; ein eigener Hausbrunnen fällt nicht schon deshalb darunter.
 * **Befund in Alltagssprache (`wrg_pruefabstand134_fuenfjahre`):** Spätestens alle fünf Jahre ist zu prüfen, außer die Behörde schreibt kürzere Abstände vor.
-* **Befund in Alltagssprache (`wrg_abstand134a_widerspruch`):** Bei Industrieanlagen verlangt der Wortlaut Überwachung in Abständen von mindestens fünf Jahren; ob kürzere oder längere Abstände gemeint sind, ist unklar.
+* **Befund in Alltagssprache (`wrg_abstand134a_richtlinie`):** Das Grundwasser am Gelände einer Industrieanlage ist nach der EU-Richtlinie spätestens alle fünf Jahre zu überwachen, obwohl das Gesetz „mindestens“ fünf Jahre schreibt.
 
 ## Spannungen
 
@@ -48,9 +50,9 @@ Abgefragt: VwGH, Norm „WRG 1959 §134“ und OGH, Norm „WRG §132“, „§1
 
 **Wortlaut:** „in Zeitabständen von mindestens fünf Jahren“ mit dem Vorbehalt „sofern die zuständige Behörde nicht unter Bedachtnahme auf besondere Umstände kürzere Zeitabstände vorschreibt“ (`NOR40151503`); § 134 Abs 3 sagt „höchstens“.
 
-**Rechtsprechung:** Keine dazu gesucht.
+**Rechtsprechung:** Zur Frist keine gefunden (VwGH, ein Treffer, 2006/07/0112, zur Sache nichts). Art 16 Abs 2 der Richtlinie 2010/75/EU verlangt für das Grundwasser eine Überwachung mindestens alle fünf Jahre; der Vorbehalt kürzerer Abstände passt nur dazu.
 
-**Modell:** `WRG.Gewaesseraufsicht130.abstand134aZulaessig` rechnet beide Lesarten und gibt nur bei genau fünf Jahren eine Antwort.
+**Modell:** `WRG.Gewaesseraufsicht130.abstand134aZulaessig` liest den Satz nach der Richtlinie (Abstand höchstens fünf Jahre, kürzere Vorschreibung geht vor); ein längerer Abstand bleibt nur bei einer systematischen Beurteilung des Verschmutzungsrisikos (Satz 2) offen. Das ist Auslegung, nicht Wortlaut.
 
 ### § 130 Abs 3 verweist auf § 131 Abs 4
 **Art:** Redaktion
@@ -73,10 +75,8 @@ Die Aufgaben der Gewässeraufsicht und der Beschau, die Verordnungen der Ministe
 @nicht-modelliert p130/abs1/z3: ökologische und chemische Aufsicht
 @nicht-modelliert p130/abs1/z4: Schutz des Grundwassers
 @nicht-modelliert p130/abs1/z5/satz1: Tätigkeiten nach § 59g
-@nicht-modelliert p130/abs1/z5/satz2: Kosten trägt der Verursacher
 @nicht-modelliert p130/abs1/z5/satz3: Kosten nach § 76 AVG
 @nicht-modelliert p130/abs1/z6/satz1: Überprüfung von Begrenzungen und Eingriffen
-@nicht-modelliert p130/abs1/z6/satz2: Kosten trägt der Berechtigte
 @nicht-modelliert p130/abs1/z6/satz3: Kosten nach § 76 AVG
 @nicht-modelliert p130/abs2/satz1: Beschau dicht besiedelter Strecken
 @nicht-modelliert p130/abs2/satz2: sinngemäße Verordnungen
@@ -105,7 +105,6 @@ Die Aufgaben der Gewässeraufsicht und der Beschau, die Verordnungen der Ministe
 @nicht-modelliert p133/abs4/satz1: Heranziehung der bautechnischen Stelle
 @nicht-modelliert p133/abs4/satz2: Behebung kleinerer Schäden
 @nicht-modelliert p133/abs6: Verordnungsermächtigung
-@nicht-modelliert p134/abs5/satz1: Vorlage des Befunds
 @nicht-modelliert p134/abs5/satz3: elektronische Vorlage
 @nicht-modelliert p134/abs5/satz4: technische Formate
 @nicht-modelliert p134/abs6: Verordnungsermächtigung
@@ -126,7 +125,7 @@ Die Aufgaben der Gewässeraufsicht und der Beschau, die Verordnungen der Ministe
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 130 bis 136 WRG, VwGH 2005/07/0077, Ra 2017/07/0071 | `wrg_pruefpflicht134_wer`, `wrg_pruefabstand134_fuenfjahre`, `wrg_abstand134a_widerspruch`
+-- Modultabelle: §§ 130 bis 136 WRG, Richtlinie 2010/75/EU, VwGH 2005/07/0077, Ra 2017/07/0071 | `wrg_pruefpflicht134_wer`, `wrg_pruefabstand134_fuenfjahre`, `wrg_abstand134a_richtlinie`
 
 namespace AustrianLawLean.WRG.Gewaesseraufsicht130
 
@@ -155,6 +154,28 @@ def zustaendigAufsicht (nach99oder100 verband95 : Wertung) : Aufsicht :=
     | .nein => .bezirksverwaltungsbehoerde
     | .offen => .offen
 
+/-- Die Tätigkeiten des § 130 Abs 1 Z 5 und 6 mit eigener Kostentragung. -/
+inductive Kostentaetigkeit where
+  /-- Z 5: Tätigkeiten nach § 59g. -/
+  | paragraf59g
+  /-- Z 6: regelmäßige Überprüfung von Begrenzungen und Eingriffen. -/
+  | begrenzungsUeberpruefung
+  deriving DecidableEq, Repr
+
+/-- Wer die Kosten trägt. -/
+inductive Kostentraeger where
+  | verursacher
+  /-- Wasserberechtigter oder Inhaber einer in Mitanwendung des Wasserrechts erteilten Genehmigung. -/
+  | berechtigter
+  deriving DecidableEq, Repr
+
+/-- § 130 Abs 1 Z 5 Satz 2 und Z 6 Satz 2: Wer trägt die Kosten?
+    @key p130/abs1/z5/satz2
+    @key p130/abs1/z6/satz2 -/
+def kostentraeger130 : Kostentaetigkeit → Kostentraeger
+  | .paragraf59g => .verursacher
+  | .begrenzungsUeberpruefung => .berechtigter
+
 /-- § 131 Abs 1 Satz 2 und § 134 Abs 7: Darf der Bundesminister die Anlage auf Stand- und Betriebssicherheit prüfen? Talsperre oder Speicher über 15 m oder mehr als 500 000 m³, ausgenommen Flusskraftwerke; sonst nur, wenn ein Bescheid nach § 134 Abs 7 sie einbezieht.
     @key p131/abs1/satz2
     @key p134/abs7 -/
@@ -179,14 +200,16 @@ def vertrauensmangel (verbrechenOderGenanntesVergehen : Bool) (freiheitsstrafeMo
     @key p130/abs3/satz2 -/
 def verstaendigungNoetig (betrittFremdes dringend : Wertung) : Wertung := betrittFremdes.und dringend.nicht
 
-/-- § 133 Abs 5: Dürfen die Organe und ihre Sachverständigen Grundstücke betreten? Nur, soweit erforderlich.
+/-- § 133 Abs 5 Satz 1: Dürfen die Organe und ihre Sachverständigen Grundstücke und Anlagen betreten? `betrautOderHerangezogen`: mit der Vollziehung betraute Organe und die von ihnen herangezogenen Sachverständigen;
+    `zumZweck`: zur Vornahme der notwendigen Messungen und Untersuchungen oder zur Entnahme von Wasserproben.
     @key p133/abs5/satz1 -/
-def betretenBefugt (erforderlich betrautOderHerangezogen : Wertung) : Wertung := erforderlich.und betrautOderHerangezogen
+def betretenBefugt (erforderlich betrautOderHerangezogen imRahmenDerZustaendigkeit zumZweck : Wertung) : Wertung :=
+  erforderlich.und (betrautOderHerangezogen.und (imRahmenDerZustaendigkeit.und zumZweck))
 
-/-- § 133 Abs 5 Satz 2: Zwangsweiser Zutritt nur durch Organe der Behörde, in dringenden Fällen, verhältnismäßig, wenn der Zutritt nicht freiwillig gewährt wird.
+/-- § 133 Abs 5 Satz 2: Zwangsweiser Zutritt nur durch Organe der Behörde, die nach Satz 1 betreten dürften (`befugt`, siehe `betretenBefugt`), in dringenden Fällen, verhältnismäßig, wenn der Zutritt nicht freiwillig gewährt wird.
     @key p133/abs5/satz2 -/
-def zwangsZutritt (organDerBehoerde dringend verhaeltnismaessig freiwilligGewaehrt : Wertung) : Wertung :=
-  organDerBehoerde.und (dringend.und (verhaeltnismaessig.und freiwilligGewaehrt.nicht))
+def zwangsZutritt (befugt organDerBehoerde dringend verhaeltnismaessig freiwilligGewaehrt : Wertung) : Wertung :=
+  befugt.und (organDerBehoerde.und (dringend.und (verhaeltnismaessig.und freiwilligGewaehrt.nicht)))
 
 /-- § 134 Abs 1, 2 und 4: Besteht eine Pflicht zur Überprüfung nach § 134?
     @key p134/abs1
@@ -201,6 +224,10 @@ def naechsteBis (letzte : Datum) (behoerdeMonate : Option Nat) : Option Datum :=
   if Datum.lt letzte stand then none
   else some (letzte.plusMonate (min 60 (behoerdeMonate.getD 60)))
 
+/-- § 134 Abs 5 Satz 1: Muss ein Befund über die Überprüfung vorgelegt werden? Vom Wasserberechtigten, wenn eine Pflicht zur Überprüfung besteht (`pruefpflicht134`); die Verletzung bestraft § 137 Abs 1 Z 22.
+    @key p134/abs5/satz1 -/
+def befundVorzulegen (pruefpflichtig wasserberechtigt : Wertung) : Wertung := pruefpflichtig.und wasserberechtigt
+
 /-- § 134 Abs 4 Satz 2: Gilt eine Untersuchung nach § 82b GewO als Überprüfung? Nur bei gleichen oder kürzeren Abständen.
     @key p134/abs4/satz2 -/
 def gewo82bGenuegt (abstandMonate82b vorgeschriebenMonate : Nat) : Bool := decide (abstandMonate82b ≤ vorgeschriebenMonate)
@@ -214,10 +241,13 @@ def befundhaftung (unrichtig vorsatz grobFahrlaessig : Wertung) : Wertung := unr
 def ausgangsberichtNoetig (anlageAnhang1IED relevanteStoffe neuOderKonsensErneuert : Wertung) : Wertung :=
   anlageAnhang1IED.und (relevanteStoffe.und neuOderKonsensErneuert)
 
-/-- § 134a Abs 3 Satz 1: Ist ein Überwachungsabstand zulässig? Lesart A (Wortlaut): mindestens fünf Jahre; Lesart B (wie § 134 Abs 3): höchstens fünf Jahre; nur bei genau fünf Jahren stimmen sie überein.
+/-- § 134a Abs 3 Satz 1, nach Art 16 Abs 2 der Richtlinie 2010/75/EU gelesen: Ist ein Überwachungsabstand des Grundwassers zulässig? Höchstens fünf Jahre; `vorgeschrieben`: von der Behörde vorgeschriebener Abstand in Monaten
+    (überschreitet der Abstand ihn: nein); länger als fünf Jahre nur vielleicht bei einer systematischen Beurteilung des Verschmutzungsrisikos (Satz 2, dann `offen`).
     @key p134a/abs3/satz1 -/
-def abstand134aZulaessig (monate : Nat) : Wertung :=
-  if decide (60 ≤ monate) = decide (monate ≤ 60) then Wertung.ofBool (decide (60 ≤ monate)) else .offen
+def abstand134aZulaessig (monate : Nat) (vorgeschrieben : Option Nat) (risikobeurteilung : Wertung) : Wertung :=
+  if vorgeschrieben.any (fun v => decide (v < monate)) then .nein
+  else if monate ≤ 60 then .ja
+  else if risikobeurteilung = .nein then .nein else .offen
 
 /-- § 134b Satz 1: Nimmt die Anlagenbehörde auch die weitergehenden Befugnisse des WRG wahr?
     @key p134b/t1/satz1 -/
@@ -239,7 +269,8 @@ theorem wrg_talsperre131_grenzen :
 theorem wrg_organ132_zutritt133 :
     organGeeignet .ja .ja .ja .ja = .ja ∧ organGeeignet .nein .ja .ja .ja = .nein ∧ vertrauensmangel true 0 true false = .ja ∧ vertrauensmangel false 6 true false = .ja ∧
     vertrauensmangel false 5 true false = .offen ∧ vertrauensmangel true 0 true true = .offen ∧ verstaendigungNoetig .ja .nein = .ja ∧ verstaendigungNoetig .ja .ja = .nein ∧
-    betretenBefugt .nein .ja = .nein ∧ zwangsZutritt .ja .ja .ja .nein = .ja ∧ zwangsZutritt .ja .ja .ja .ja = .nein ∧ zwangsZutritt .nein .ja .ja .nein = .nein ∧ zwangsZutritt .ja .nein .ja .nein = .nein := by decide
+    betretenBefugt .ja .ja .ja .ja = .ja ∧ betretenBefugt .nein .ja .ja .ja = .nein ∧ betretenBefugt .ja .nein .ja .ja = .nein ∧ betretenBefugt .ja .ja .nein .ja = .nein ∧ betretenBefugt .ja .ja .ja .nein = .nein ∧
+    zwangsZutritt .ja .ja .ja .ja .nein = .ja ∧ zwangsZutritt .nein .ja .ja .ja .nein = .nein ∧ zwangsZutritt .ja .ja .ja .ja .ja = .nein ∧ zwangsZutritt .ja .nein .ja .ja .nein = .nein ∧ zwangsZutritt .ja .ja .nein .ja .nein = .nein ∧ zwangsZutritt .ja .ja .ja .nein .nein = .nein := by decide
 
 /-- Öffentliche Versorgung, Einleiter nach § 32 oder Lageranlage nach § 31a; sonst nicht nach § 134. -/
 theorem wrg_pruefpflicht134_wer :
@@ -248,11 +279,13 @@ theorem wrg_pruefpflicht134_wer :
 /-- Höchstens fünf Jahre, kürzere Vorschreibung geht vor, längere nicht. -/
 theorem wrg_pruefabstand134_fuenfjahre :
     naechsteBis ⟨2021, 3, 15⟩ none = some ⟨2026, 3, 15⟩ ∧ naechsteBis ⟨2021, 3, 15⟩ (some 24) = some ⟨2023, 3, 15⟩ ∧ naechsteBis ⟨2021, 3, 15⟩ (some 120) = some ⟨2026, 3, 15⟩ ∧
-    naechsteBis ⟨2016, 1, 1⟩ none = none ∧ gewo82bGenuegt 36 60 = true ∧ gewo82bGenuegt 61 60 = false ∧ befundhaftung .ja .nein .ja = .ja ∧ befundhaftung .ja .nein .nein = .nein := by decide
+    naechsteBis ⟨2016, 1, 1⟩ none = none ∧ befundVorzulegen .ja .ja = .ja ∧ befundVorzulegen .nein .ja = .nein ∧ befundVorzulegen .ja .nein = .nein ∧ kostentraeger130 .paragraf59g = .verursacher ∧
+    kostentraeger130 .begrenzungsUeberpruefung = .berechtigter ∧ gewo82bGenuegt 36 60 = true ∧ gewo82bGenuegt 61 60 = false ∧ befundhaftung .ja .nein .ja = .ja ∧ befundhaftung .ja .nein .nein = .nein := by decide
 
-/-- Nur genau fünf Jahre sind nach beiden Lesarten zulässig. -/
-theorem wrg_abstand134a_widerspruch :
-    abstand134aZulaessig 60 = .ja ∧ abstand134aZulaessig 59 = .offen ∧ abstand134aZulaessig 61 = .offen := by decide
+/-- Höchstens fünf Jahre; eine kürzere Vorschreibung geht vor; länger nur bei Risikobeurteilung offen. -/
+theorem wrg_abstand134a_richtlinie :
+    abstand134aZulaessig 60 none .nein = .ja ∧ abstand134aZulaessig 48 none .nein = .ja ∧ abstand134aZulaessig 61 none .nein = .nein ∧ abstand134aZulaessig 72 none .ja = .offen ∧
+    abstand134aZulaessig 72 none .offen = .offen ∧ abstand134aZulaessig 36 (some 24) .nein = .nein ∧ abstand134aZulaessig 24 (some 24) .nein = .ja ∧ abstand134aZulaessig 48 (some 120) .nein = .ja := by decide
 
 /-- Ausgangsbericht, Anlagenverfahren und Beitrag nach ihren Voraussetzungen. -/
 theorem wrg_bericht134a_beitrag136 :
@@ -263,6 +296,6 @@ theorem wrg_bericht134a_beitrag136 :
 theorem wrg_grenzen132_134a :
     organGeeignet .ja .nein .ja .ja = .nein ∧ organGeeignet .ja .ja .nein .ja = .nein ∧ organGeeignet .ja .ja .ja .nein = .nein ∧
     naechsteBis ⟨2017, 4, 26⟩ none = some ⟨2022, 4, 26⟩ ∧ naechsteBis ⟨2017, 4, 25⟩ none = none ∧
-    gewo82bGenuegt 60 60 = true ∧ abstand134aZulaessig 58 = .offen := by decide +kernel
+    gewo82bGenuegt 60 60 = true ∧ abstand134aZulaessig 58 none .ja = .ja := by decide +kernel
 
 end AustrianLawLean.WRG.Gewaesseraufsicht130

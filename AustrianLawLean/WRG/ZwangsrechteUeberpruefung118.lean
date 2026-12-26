@@ -29,7 +29,7 @@ Abgefragt: VwGH, Norm „WRG 1959 §121“, „§122“, „§123“ und OGH, No
 * **OGH, RS0082407 (ECLI:AT:OGH0002:1980:RS0082407):** »Durch eine nachträgliche Genehmigung der Wasserrechtsbehörde wird die Rechtswidrigkeit der bisherigen konsenslosen Wassernutzung rückwirkend beseitigt.«
 * **VwGH 95/07/0068 (21. 9. 1995; ECLI:AT:VWGH:1995:1995070068.X03):** »Diese Bestimmung enthält lediglich die Fiktion einer fristgemäßen Ausführung von Maßnahmen, nicht aber einen Anspruch auf Fristverlängerung.«
 * **VwGH 3712/80 (23. 2. 1982; ECLI:AT:VWGH:1982:1980003712.X02):** »Wurde das Erlöschen von der Behörde nicht ausgesprochen, so gilt gem § 121 Abs 1 letzter Satz WRG die Anlage als fristgerecht ausgeführt.«
-* **VwGH 2003/07/0048 (29. 1. 2004; ECLI:AT:VWGH:2004:2003070048.X01):** »so ist zu verfahren, dass auf der Grundlage eines Gesuches gemäß § 103 WRG 1959 zunächst das erforderliche Bewilligungsverfahren« Mehr als geringfügige Abweichungen brauchen eine Bewilligung.
+* **VwGH 2003/07/0048 (29. 1. 2004; ECLI:AT:VWGH:2004:2003070048.X01):** »ist so zu verfahren, dass auf der Grundlage eines Gesuches gemäß § 103 WRG 1959 zunächst das erforderliche Bewilligungsverfahren« Mehr als geringfügige Abweichungen brauchen eine Bewilligung.
 * **VwGH 88/07/0059 (5. 7. 1988; ECLI:AT:VWGH:1988:1988070059.X01):** »mit Ablauf eines Jahres, vom Tag ihrer Rechtskraft an gerechnet, außer Wirksamkeit«
 * **VwGH 0588/79 (30. 5. 1979; ECLI:AT:VWGH:1979:1979000588.X01):** »Unter vermögensrechtlichem Nachteil im Sinne des § 122 Abs 8 WRG 1959 ist jede Minderung der Aktiven oder Erhöhung der Passiven des Betroffenen zu verstehen« Zum Inhalt des Anspruchs; die Höhe ist nicht gerechnet.
 * **VwGH 2007/07/0050 (25. 6. 2009; ECLI:AT:VWGH:2009:2007070050.X10):** »Da das Kollaudierungsverfahren eine "andere Angelegenheit" iSd § 123 Abs. 2 WRG 1959 darstellt« Die Überprüfung nach § 121 ist kein Bewilligungsverfahren.
@@ -38,7 +38,8 @@ Abgefragt: VwGH, Norm „WRG 1959 §121“, „§122“, „§123“ und OGH, No
 ## Annahmen
 
 * Ob eine Abweichung geringfügig ist, ob Interessen oder Rechte beeinträchtigt werden, ob Gefahr im Verzug besteht und ob eine Verfügung ungerechtfertigt war, sind Wertungen.
-* Zur Frist des § 122 Abs 8 ist offen, ob ein Ende an einem freien Tag verschoben wird: Rechtsprechung dazu nicht gefunden (VwGH, Norm „WRG 1959 §122 Abs8“: zwei Treffer, keiner zur Frist). Der Frühling 2020 ist offen (COVID-19-Verwaltungsverfahrensgesetze).
+* Die COVID-19-Regeln des Frühlings 2020 unterbrachen oder hemmten Fristen längstens bis 30. April 2020; auch bei einem Neubeginn der drei Monate am 1. Mai 2020 endet die Frist spätestens am 1. August 2020 (Samstag), mit Verschiebung am 3. August 2020. Danach ist der Anspruch jedenfalls versäumt.
+* Zur Frist des § 122 Abs 8 ist offen, ob ein Ende an einem freien Tag verschoben wird: Rechtsprechung dazu nicht gefunden (VwGH, Norm „WRG 1959 §122 Abs8“: zwei Treffer, keiner zur Frist). Versäumnisse rund um den Frühling 2020 sind bis zum 3. August 2020 offen (COVID-19-Verwaltungsverfahrensgesetze).
 
 ## Befunde
 
@@ -64,7 +65,6 @@ Die Ermittlung der Entschädigung nach dem Eisenbahn-Enteignungsentschädigungsg
 
 @nicht-modelliert p118/abs1/satz1: Verweis auf das EisbEG
 @nicht-modelliert p118/abs1/satz3: Verzugszinsen, Höhe nicht hier
-@nicht-modelliert p118/abs1/satz4: Aufhebung der Enteignung auf Verlangen bei nicht rechtzeitiger Leistung, ohne eigene Regel
 @nicht-modelliert p118/abs3/satz2: Erlag bis zur Rechtskraft der Höhe, in `enteignungVollziehbar` als Eingabe `erlegt`
 @nicht-modelliert p118/abs4/satz2: Verteilung nach der Exekutionsordnung
 @nicht-modelliert p118/abs5: Einforstungsrechte stehen dinglichen Rechten gleich, Teil der Eingabe
@@ -115,6 +115,11 @@ def leistungsfristZulaessig (rechtskraft fristende : Datum) : Option Wertung :=
   if Datum.lt rechtskraft stand || Datum.lt fristende rechtskraft then none
   else some (Wertung.ofBool (Datum.le fristende (rechtskraft.plusMonate 2)))
 
+/-- § 118 Abs 1 Satz 4: Kann der Enteignete die Aufhebung der Enteignung samt Entschädigung für die unterlassene Benutzung verlangen? Wenn die Entschädigung nicht rechtzeitig geleistet oder sichergestellt wird.
+    @key p118/abs1/satz4 -/
+def aufhebungVerlangbar (rechtzeitigGeleistet rechtzeitigSichergestellt : Wertung) : Wertung :=
+  (rechtzeitigGeleistet.oder rechtzeitigSichergestellt).nicht
+
 /-- § 118 Abs 2: Übereinkommen über die Höhe bei enteigneter Liegenschaft zulässig?
     @key p118/abs2 -/
 def uebereinkommenZulaessig (keinDrittanspruch zustimmungInUrkunde teilweiseUndSicher : Wertung) : Wertung :=
@@ -161,11 +166,19 @@ def verhandlungNoetig (verlangt besondereBedeutung groessererUmfang : Wertung) :
   verlangt.oder (besondereBedeutung.oder groessererUmfang)
 
 /-- § 121 Abs 5: Ist die Ausführungsanzeige vollständig? Bestätigung einer befugten, am Bau nicht beteiligten Person; bei Abweichungen dazu Plan und beide Bestätigungen.
+    `unschaedlich`: die Abweichungen sind geringfügig und für öffentliche Interessen und fremde Rechte nicht nachteilig, oder der Betroffene stimmt zu. Für andere Abweichungen sieht Abs 5 keine Beilagen vor (`offen`).
     @key p121/abs5/z1
     @key p121/abs5/z2/satz1
     @key p121/abs5/z2/satz2 -/
-def ausfuehrungsanzeigeVollstaendig (befugt nichtBeteiligt abweichungen planUnterfertigt beideBestaetigen : Wertung) : Wertung :=
-  befugt.und (nichtBeteiligt.und (abweichungen.nicht.oder (planUnterfertigt.und beideBestaetigen)))
+def ausfuehrungsanzeigeVollstaendig (befugt nichtBeteiligt abweichungen unschaedlich planUnterfertigt beideBestaetigen : Wertung) : Wertung :=
+  let beilagen : Wertung := match abweichungen with
+    | .nein => .ja
+    | _ => match unschaedlich with
+      | .ja => (match abweichungen with
+        | .ja => planUnterfertigt.und beideBestaetigen
+        | _ => if planUnterfertigt.und beideBestaetigen = .ja then .ja else .offen)
+      | _ => .offen
+  befugt.und (nichtBeteiligt.und beilagen)
 
 /-- § 122 Abs 1 Satz 1: Darf die Bezirksverwaltungsbehörde eine einstweilige Verfügung treffen („kann“)? Von Amts wegen für öffentliche Interessen, zum Schutz Dritter nur auf Antrag.
     @key p122/abs1/satz1 -/
@@ -197,14 +210,15 @@ def verfuegungWirksam (rechtskraft tag : Datum) (befristetBis : Option Datum) : 
     @key p122/abs8/satz1 -/
 def ersatzpflichtig (aufAntragEinerPartei ungerechtfertigt : Wertung) : Wertung := aufAntragEinerPartei.und ungerechtfertigt
 
-/-- § 122 Abs 8 Satz 2: Ist die Geltendmachung am Tag `tag` rechtzeitig? Drei Monate nach Außerkrafttreten; dazwischen, wenn das Ende auf einen freien Tag fällt, `offen`; im Frühling 2020 bei Versäumnis `offen`.
+/-- § 122 Abs 8 Satz 2: Ist die Geltendmachung am Tag `tag` rechtzeitig? Drei Monate nach Außerkrafttreten; dazwischen, wenn das Ende auf einen freien Tag fällt, `offen`. Versäumnisse, die das Frühjahr 2020 berühren, sind bis 3. August 2020 `offen`,
+    danach `nein` (spätestes Ende auch bei Neubeginn der Frist am 1. Mai 2020).
     @key p122/abs8/satz2 -/
 def ersatzRechtzeitig (ausserkraft tag : Datum) : Option Wertung :=
   if Datum.lt ausserkraft stand || Datum.lt tag ausserkraft then none
   else
     let ende := ausserkraft.plusMonate 3
     let w := rechtzeitigMitOderOhneVerschiebung ende tag
-    some (if w = .nein && Datum.le ausserkraft ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 16⟩ ende then .offen else w)
+    some (if w = .nein && Datum.le ausserkraft ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 16⟩ ende && rechtzeitigMitOderOhneVerschiebung ⟨2020, 8, 1⟩ tag ≠ .nein then .offen else w)
 
 /-- Kostenfolge nach § 123. -/
 inductive Kostenfolge where
@@ -214,14 +228,16 @@ inductive Kostenfolge where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 123: Im Bewilligungsverfahren (samt Zwangsrechten, Widerstreit und Bemessung der Entschädigung) kein Ersatz; sonst nur auf Antrag.
+/-- § 123: Im Bewilligungsverfahren (samt Zwangsrechten, Widerstreit und Bemessung der Entschädigung) kein Ersatz; sonst bestimmt die Behörde auf Antrag, was der Sachfällige dem Gegner ersetzt. `obsiegtGegenGegner`: der Antragsteller hat
+    gegen einen Gegner obsiegt, also gibt es einen Sachfälligen, der ihm ersetzen muss.
     @key p123/abs1
     @key p123/abs2/satz1 -/
-def kostenersatz (bewilligungEinschl antrag : Wertung) : Kostenfolge :=
+def kostenersatz (bewilligungEinschl antrag obsiegtGegenGegner : Wertung) : Kostenfolge :=
+  let voraussetzung := antrag.und obsiegtGegenGegner
   match bewilligungEinschl with
   | .ja => .keinErsatz
-  | .offen => if antrag = .nein then .keinErsatz else .offen
-  | .nein => match antrag with
+  | .offen => if voraussetzung = .nein then .keinErsatz else .offen
+  | .nein => match voraussetzung with
     | .ja => .nachBilligemErmessen
     | .nein => .keinErsatz
     | .offen => .offen
@@ -251,7 +267,9 @@ theorem wrg_abweichung121_zustimmung :
 theorem wrg_ueberpruefung121 :
     giltAlsFristgemaess .ja .nein = .ja ∧ giltAlsFristgemaess .ja .ja = .nein ∧ giltAlsFristgemaess .nein .ja = .ja ∧
     verhandlungNoetig .nein .nein .nein = .nein ∧ verhandlungNoetig .nein .ja .nein = .ja ∧
-    ausfuehrungsanzeigeVollstaendig .ja .ja .nein .nein .nein = .ja ∧ ausfuehrungsanzeigeVollstaendig .ja .ja .ja .ja .nein = .nein ∧ ausfuehrungsanzeigeVollstaendig .ja .nein .nein .ja .ja = .nein := by decide
+    ausfuehrungsanzeigeVollstaendig .ja .ja .nein .nein .nein .nein = .ja ∧ ausfuehrungsanzeigeVollstaendig .ja .ja .ja .ja .ja .nein = .nein ∧ ausfuehrungsanzeigeVollstaendig .ja .ja .ja .ja .ja .ja = .ja ∧
+    ausfuehrungsanzeigeVollstaendig .ja .ja .ja .nein .ja .ja = .offen ∧ ausfuehrungsanzeigeVollstaendig .ja .ja .offen .ja .nein .nein = .offen ∧ ausfuehrungsanzeigeVollstaendig .ja .ja .offen .ja .ja .ja = .ja ∧ ausfuehrungsanzeigeVollstaendig .ja .ja .offen .ja .ja .nein = .offen ∧
+    ausfuehrungsanzeigeVollstaendig .ja .nein .nein .ja .ja .ja = .nein ∧ aufhebungVerlangbar .nein .nein = .ja ∧ aufhebungVerlangbar .ja .nein = .nein ∧ aufhebungVerlangbar .nein .ja = .nein ∧ aufhebungVerlangbar .offen .nein = .offen := by decide
 
 /-- Von Amts wegen bei öffentlichem Interesse, zum Schutz Dritter nur auf Antrag, immer nur bei Gefahr im Verzug. -/
 theorem wrg_verfuegung122_wer :
@@ -269,11 +287,13 @@ theorem wrg_ersatz122_frist :
     ersatzRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = some .ja ∧ ersatzRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ = some .nein ∧
     ersatzRechtzeitig ⟨2026, 9, 5⟩ ⟨2026, 12, 5⟩ = some .ja ∧ ersatzRechtzeitig ⟨2026, 9, 5⟩ ⟨2026, 12, 7⟩ = some .offen ∧
     ersatzRechtzeitig ⟨2026, 9, 5⟩ ⟨2026, 12, 9⟩ = some .nein ∧ ersatzRechtzeitig ⟨2016, 9, 5⟩ ⟨2016, 12, 5⟩ = none ∧
-    ersatzRechtzeitig ⟨2020, 1, 15⟩ ⟨2020, 6, 1⟩ = some .offen := by decide +kernel
+    ersatzRechtzeitig ⟨2020, 1, 15⟩ ⟨2020, 6, 1⟩ = some .offen ∧ ersatzRechtzeitig ⟨2020, 1, 15⟩ ⟨2020, 8, 3⟩ = some .offen ∧ ersatzRechtzeitig ⟨2020, 1, 15⟩ ⟨2020, 8, 4⟩ = some .nein ∧
+    ersatzRechtzeitig ⟨2020, 1, 15⟩ ⟨2026, 6, 1⟩ = some .nein := by decide +kernel
 
-/-- Im Bewilligungsverfahren nie Ersatz, sonst nur auf Antrag nach billigem Ermessen. -/
+/-- Im Bewilligungsverfahren nie Ersatz, sonst nur auf Antrag des Obsiegenden gegen den sachfälligen Gegner nach billigem Ermessen. -/
 theorem wrg_kosten123 :
-    kostenersatz .ja .ja = .keinErsatz ∧ kostenersatz .nein .ja = .nachBilligemErmessen ∧ kostenersatz .nein .nein = .keinErsatz ∧ kostenersatz .offen .ja = .offen ∧ kostenersatz .nein .offen = .offen := by decide
+    kostenersatz .ja .ja .ja = .keinErsatz ∧ kostenersatz .nein .ja .ja = .nachBilligemErmessen ∧ kostenersatz .nein .nein .ja = .keinErsatz ∧ kostenersatz .nein .ja .nein = .keinErsatz ∧
+    kostenersatz .offen .ja .ja = .offen ∧ kostenersatz .nein .offen .ja = .offen ∧ kostenersatz .nein .ja .offen = .offen := by decide
 
 /-- Die Grenztage der Fassung (26. April 2017), der Rechtskraft und des COVID-Fensters; ohne Antrag nie Kostenersatz. -/
 theorem wrg_grenztage118_123 :
@@ -281,8 +301,8 @@ theorem wrg_grenztage118_123 :
     verfuegungWirksam ⟨2017, 4, 26⟩ ⟨2017, 4, 26⟩ none = some .ja ∧ verfuegungWirksam ⟨2017, 4, 25⟩ ⟨2017, 5, 1⟩ none = none ∧
     ersatzRechtzeitig ⟨2017, 4, 26⟩ ⟨2017, 4, 26⟩ = some .ja ∧ ersatzRechtzeitig ⟨2017, 4, 25⟩ ⟨2017, 5, 1⟩ = none ∧
     ersatzRechtzeitig ⟨2019, 12, 16⟩ ⟨2020, 6, 1⟩ = some .offen ∧ ersatzRechtzeitig ⟨2019, 12, 15⟩ ⟨2020, 6, 1⟩ = some .nein ∧
-    ersatzRechtzeitig ⟨2020, 4, 30⟩ ⟨2020, 12, 1⟩ = some .offen ∧ ersatzRechtzeitig ⟨2020, 5, 1⟩ ⟨2020, 12, 1⟩ = some .nein ∧
-    kostenersatz .offen .nein = .keinErsatz ∧ kostenersatz .offen .offen = .offen := by decide +kernel
+    ersatzRechtzeitig ⟨2020, 4, 30⟩ ⟨2020, 8, 3⟩ = some .offen ∧ ersatzRechtzeitig ⟨2020, 4, 30⟩ ⟨2020, 12, 1⟩ = some .nein ∧ ersatzRechtzeitig ⟨2020, 5, 1⟩ ⟨2020, 12, 1⟩ = some .nein ∧
+    kostenersatz .offen .nein .ja = .keinErsatz ∧ kostenersatz .offen .offen .ja = .offen ∧ kostenersatz .offen .ja .nein = .keinErsatz := by decide +kernel
 
 /-- Eine Frist, die vor dem COVID-Fenster endet, ist schlicht versäumt. -/
 theorem wrg_ersatz122_vor_covid : ersatzRechtzeitig ⟨2019, 1, 15⟩ ⟨2019, 6, 1⟩ = some .nein := by decide +kernel

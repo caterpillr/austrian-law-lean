@@ -28,8 +28,8 @@ Abgefragt: VwGH, Norm „WRG 1959 §142“ (55 Treffer, nur die ersten 20 gelist
 
 ## Annahmen
 
-* Die Jahresfrist des § 142 Abs 1 lief ab dem 1. Mai 1959; Eintragungsanträge bis 1. Mai 1960 sind rechtzeitig. Spätere Daten werden nicht als verspätet gerechnet (`offen`).
-* Art 2 Abs 3: BGBl. I Nr. 74/1997 trat am 1. Oktober 1997 in Kraft; die Anzeige bis 1. Oktober 1998 ist rechtzeitig, später `offen`.
+* Die Jahresfrist des § 142 Abs 1 lief ab dem 1. Mai 1959; Eintragungsanträge bis 1. Mai 1960 sind rechtzeitig, später nicht (VwGH 92/07/0115). Der 1. Mai 1960 war ein Sonntag; der 2. Mai 1960 bleibt `offen`.
+* Art 2 Abs 3: BGBl. I Nr. 74/1997 trat am 1. Oktober 1997 in Kraft; die Anzeige bis 1. Oktober 1998 ist rechtzeitig, eine spätere zählt wie keine.
 * BGBl. I Nr. 73/2018 wurde am 22. November 2018 kundgemacht.
 
 ## Befunde
@@ -127,7 +127,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.WRG.Uebergang139
 
 open AustrianLawLean.Grundlagen (Datum)
-open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung fristendeAvg33)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Was aus einem alten Beitragskreis wird. -/
@@ -163,14 +163,22 @@ def satzungVonAmtsWegen (widerspruch fristAbgelaufen mahnungErfolglos : Wertung)
 def eintritt141a (oeffentlicheOrtsfesteAnlage nichtVerbunden gemeinderechtlicheNachfolge : Wertung) : Wertung :=
   oeffentlicheOrtsfesteAnlage.und (nichtVerbunden.und gemeinderechtlicheNachfolge)
 
-/-- § 142 Abs 1: Darf eine alte Wasserbenutzung ohne Bewilligung weiter ausgeübt werden? Sie muss bestanden haben und früher bewilligungsfrei gewesen sein; dazu Eintragung oder Antrag bis 1. Mai 1960.
-    Spätere Anträge und fehlende Angaben: `offen`.
+/-- Der Antrag auf Eintragung ins Wasserbuch nach § 142 Abs 1. -/
+inductive Eintragungsantrag where
+  | keiner
+  | gestelltAm (tag : Datum)
+  | unbekannt
+  deriving DecidableEq, Repr
+
+/-- § 142 Abs 1: Darf eine alte Wasserbenutzung ohne Bewilligung weiter ausgeübt werden? Sie muss bestanden haben und früher bewilligungsfrei gewesen sein; dazu Eintragung oder Antrag binnen Jahresfrist (bis 1. Mai 1960).
+    Danach ist die Nutzung eigenmächtig (VwGH 92/07/0115); der 2. Mai 1960 (der 1. Mai war ein Sonntag) bleibt `offen`.
     @key p142/abs1/satz1
     @key p142/abs1/satz2 -/
-def fortbestand142 (bestand fruherFrei eingetragen : Wertung) (antrag : Option Datum) : Wertung :=
+def fortbestand142 (bestand fruherFrei eingetragen : Wertung) (antrag : Eintragungsantrag) : Wertung :=
   let fristGewahrt : Wertung := match antrag with
-    | some d => if Datum.le d ⟨1960, 5, 1⟩ then .ja else .offen
-    | none => .offen
+    | .keiner => .nein
+    | .gestelltAm d => if Datum.lt d ⟨1960, 5, 2⟩ then .ja else if Datum.lt ⟨1960, 5, 2⟩ d then .nein else .offen
+    | .unbekannt => .offen
   bestand.und (fruherFrei.und (eingetragen.oder fristGewahrt))
 
 /-- § 142 Abs 2: Ein nach früheren Gesetzen erworbenes Recht besteht, solange es nicht nach diesem Gesetz erloschen ist.
@@ -216,33 +224,35 @@ def bundesanteil (p : Posten) (donauOderGrenzgewaesser : Bool) : Nat × Nat :=
 /-- Kundmachung des BGBl. I Nr. 73/2018. -/
 def kundmachung73 : Datum := ⟨2018, 11, 22⟩
 
-/-- § 145 Abs 15 Satz 1: Bleibt eine zuerkannte Parteistellung der anerkannten Umweltorganisation? Nur in Verfahren, die bis zum Ende des Kundmachungstages nicht rechtskräftig waren.
+/-- § 145 Abs 15 Satz 1: Bleibt eine zuerkannte Parteistellung der anerkannten Umweltorganisation nach der Übergangsregel erhalten? Ja in Verfahren, die bis zum Ende des Kundmachungstages nicht rechtskräftig waren; sonst sagt der Satz nichts (`offen`).
     @key p145/abs15/satz1 -/
 def parteistellungBleibt (anerkannt zuerkannt : Wertung) (rechtskraft : Option Datum) : Wertung :=
-  anerkannt.und (zuerkannt.und (match rechtskraft with
+  if anerkannt.und (zuerkannt.und (match rechtskraft with
     | some d => Wertung.ofBool (Datum.lt kundmachung73 d)
-    | none => .ja))
+    | none => .ja)) = .ja then .ja else .offen
 
 /-- § 145 Abs 15 Satz 2: Ab wann läuft die Beschwerdefrist bei einem erlassenen, aber nicht rechtskräftigen Bescheid? Vier Wochen nach dem Tag nach der Kundmachung.
     @key p145/abs15/satz2 -/
 def beschwerdefristBeginnt145 : Datum := (kundmachung73.folgetag).plusTage 28
 
 /-- § 145 Abs 15 Satz 3 und 4: War am Tag `tag` die Anfechtung (zugänglich) oder die Anforderung (nicht zugänglich) eines Bescheids, der im Jahr vor der Kundmachung rechtskräftig wurde, rechtzeitig? Sechs Wochen
-    ab dem 23. November 2018. `none`: Rechtskraft außerhalb dieses Jahres; der Grenztag 22. November 2017 `offen`.
+    ab dem 23. November 2018. `none`: Rechtskraft außerhalb dieses Jahres; der Grenztag 22. November 2017 `offen`. `anerkannt`: nach § 19 Abs 7 UVP-G 2000 anerkannte Umweltorganisation; für andere sagt die Regel nichts (`offen`).
     @key p145/abs15/satz3
     @key p145/abs15/satz4 -/
-def anfechtung145 (rechtskraft tag : Datum) : Option Wertung :=
+def anfechtung145 (anerkannt : Wertung) (rechtskraft tag : Datum) : Option Wertung :=
   if Datum.lt rechtskraft ⟨2017, 11, 22⟩ || Datum.le kundmachung73 rechtskraft then none
   else
     let w := rechtzeitigMitOderOhneVerschiebung ((kundmachung73.folgetag).plusTage 42) tag
-    some (if rechtskraft = ⟨2017, 11, 22⟩ then w.und .offen else w)
+    some (if anerkannt = .ja then (if rechtskraft = ⟨2017, 11, 22⟩ then w.und .offen else w) else .offen)
 
-/-- § 145 Abs 15 Satz 4: Letzter Tag der vierwöchigen Beschwerdefrist ab Zustellung eines angeforderten Bescheids, vor der Verschiebung eines freien Tages. -/
-def beschwerdeBisNachZustellung145 (zustellung : Datum) : Datum := zustellung.plusTage 28
+/-- § 145 Abs 15 Satz 4: Letzter Tag der vierwöchigen Beschwerdefrist ab Zustellung eines angeforderten Bescheids; ein freies Fristende rückt nach § 33 Abs 2 AVG auf den nächsten Werktag. -/
+def beschwerdeBisNachZustellung145 (zustellung : Datum) : Datum := fristendeAvg33 (zustellung.plusTage 28)
 
-/-- § 145 Abs 15 Satz 5: Wird ein anhängiges Revisionsverfahren der Umweltorganisation weitergeführt? Ja, auch wenn der Bescheid länger als ein Jahr vor der Kundmachung rechtskräftig wurde.
+/-- § 145 Abs 15 Satz 5: Ordnet die Übergangsregel an, das anhängige Revisionsverfahren weiterzuführen? Ja für die anerkannte Umweltorganisation bei Anhängigkeit nach dem 23. November 2018, auch wenn der Bescheid länger als ein Jahr vor der
+    Kundmachung rechtskräftig wurde; über andere Revisionen sagt der Satz nichts (`offen`).
     @key p145/abs15/satz5 -/
-def revisionWirdWeitergefuehrt (anhaengigNach23November anerkannt : Wertung) : Wertung := anhaengigNach23November.und anerkannt
+def revisionWirdWeitergefuehrt (anhaengigNach23November anerkannt : Wertung) : Wertung :=
+  if anhaengigNach23November.und anerkannt = .ja then .ja else .offen
 
 /-- § 145 Abs 16: Muss die Behörde der Beschwerde nach Abs 15 Satz 3 oder 4 aufschiebende Wirkung zuerkennen? Nur auf Antrag und bei unverhältnismäßigem Nachteil für die Umwelt; sonst hat sie keine.
     @key p145/abs16/satz1
@@ -250,11 +260,11 @@ def revisionWirdWeitergefuehrt (anhaengigNach23November anerkannt : Wertung) : W
 def aufschiebendeWirkung145 (antrag unverhaeltnismaessigerNachteil : Wertung) : Wertung := antrag.und unverhaeltnismaessigerNachteil
 
 /-- Art 2 Abs 3 Satz 1: Gilt eine alte Anlage nach §§ 38, 40, 41 als bewilligt? Sie muss am 19. Juni 1985 bestanden haben, und die Bestimmungen müssen seither strenger sein; dann Anzeige bis 1. Oktober 1998
-    oder späterer Nachweis des Bestandes. Spätere Anzeigen: `offen`.
+    oder späterer Nachweis des Bestandes. Eine spätere Anzeige zählt wie keine: maßgeblich ist dann der Nachweis.
     @key art2/abs3/satz1 -/
 def giltAlsBewilligt (bestandStichtag strengereBestimmungen bestandNachgewiesen : Wertung) (anzeige : Option Datum) : Wertung :=
   let angezeigt : Wertung := match anzeige with
-    | some d => if Datum.le d ⟨1998, 10, 1⟩ then .ja else .offen
+    | some d => Wertung.ofBool (Datum.lt d ⟨1998, 10, 2⟩)
     | none => .nein
   bestandStichtag.und (strengereBestimmungen.und (angezeigt.oder bestandNachgewiesen))
 
@@ -277,13 +287,14 @@ def entschaedigungsgericht (gesetzBeruftBezirksgericht : Wertung) (antragEingela
 
 /-- Alte Rechte bleiben, bis sie nach diesem Gesetz erlöschen; die alte Nutzung braucht Eintragung oder Antrag. -/
 theorem wrg_alteRechte142 :
-    altesRechtBesteht .ja .nein = .ja ∧ altesRechtBesteht .ja .ja = .nein ∧ fortbestand142 .ja .ja .ja none = .ja ∧ fortbestand142 .ja .ja .nein (some ⟨1960, 5, 1⟩) = .ja ∧
-    fortbestand142 .ja .ja .nein (some ⟨1960, 5, 2⟩) = .offen ∧ fortbestand142 .ja .ja .nein none = .offen ∧ fortbestand142 .ja .nein .ja none = .nein := by decide
+    altesRechtBesteht .ja .nein = .ja ∧ altesRechtBesteht .ja .ja = .nein ∧ fortbestand142 .ja .ja .ja .keiner = .ja ∧ fortbestand142 .ja .ja .nein (.gestelltAm ⟨1960, 5, 1⟩) = .ja ∧
+    fortbestand142 .ja .ja .nein (.gestelltAm ⟨1960, 5, 2⟩) = .offen ∧ fortbestand142 .ja .ja .nein (.gestelltAm ⟨1960, 5, 3⟩) = .nein ∧ fortbestand142 .ja .ja .nein (.gestelltAm ⟨2000, 1, 1⟩) = .nein ∧
+    fortbestand142 .ja .ja .nein .keiner = .nein ∧ fortbestand142 .ja .ja .nein .unbekannt = .offen ∧ fortbestand142 .ja .nein .ja .keiner = .nein := by decide
 
 /-- Alte Anlage am Wasser: rechtzeitige Anzeige oder Nachweis; ohne beides nicht. -/
 theorem wrg_altanlage_art2 :
     giltAlsBewilligt .ja .ja .nein (some ⟨1998, 10, 1⟩) = .ja ∧ giltAlsBewilligt .ja .ja .ja none = .ja ∧ giltAlsBewilligt .ja .ja .nein none = .nein ∧
-    giltAlsBewilligt .ja .ja .nein (some ⟨1998, 10, 2⟩) = .offen ∧ giltAlsBewilligt .nein .ja .ja none = .nein ∧ giltAlsBewilligt .ja .nein .ja none = .nein := by decide
+    giltAlsBewilligt .ja .ja .nein (some ⟨1998, 10, 2⟩) = .nein ∧ giltAlsBewilligt .ja .ja .offen (some ⟨1998, 10, 2⟩) = .offen ∧ giltAlsBewilligt .nein .ja .ja none = .nein ∧ giltAlsBewilligt .ja .nein .ja none = .nein := by decide
 
 /-- Körperschaften, Satzungen und Gemeindevereinigung. -/
 theorem wrg_koerperschaften139 :
@@ -297,9 +308,9 @@ theorem wrg_abgaben143a_kosten143b :
 
 /-- Umweltorganisationen: Parteistellung nur in offenen Verfahren, Beschwerdebeginn am 21. Dezember 2018, sechs Wochen bis 4. Jänner 2019. -/
 theorem wrg_umweltorganisation145 :
-    parteistellungBleibt .ja .ja none = .ja ∧ parteistellungBleibt .ja .ja (some ⟨2018, 11, 22⟩) = .nein ∧ parteistellungBleibt .ja .ja (some ⟨2018, 11, 23⟩) = .ja ∧
-    beschwerdefristBeginnt145 = ⟨2018, 12, 21⟩ ∧ anfechtung145 ⟨2018, 6, 1⟩ ⟨2019, 1, 4⟩ = some .ja ∧ anfechtung145 ⟨2018, 6, 1⟩ ⟨2019, 1, 7⟩ = some .nein ∧
-    anfechtung145 ⟨2017, 11, 21⟩ ⟨2019, 1, 4⟩ = none ∧ anfechtung145 ⟨2018, 11, 22⟩ ⟨2019, 1, 4⟩ = none ∧ beschwerdeBisNachZustellung145 ⟨2019, 1, 15⟩ = ⟨2019, 2, 12⟩ ∧
+    parteistellungBleibt .ja .ja none = .ja ∧ parteistellungBleibt .ja .ja (some ⟨2018, 11, 22⟩) = .offen ∧ parteistellungBleibt .ja .ja (some ⟨2018, 11, 23⟩) = .ja ∧ parteistellungBleibt .nein .ja none = .offen ∧
+    beschwerdefristBeginnt145 = ⟨2018, 12, 21⟩ ∧ anfechtung145 .ja ⟨2018, 6, 1⟩ ⟨2019, 1, 4⟩ = some .ja ∧ anfechtung145 .ja ⟨2018, 6, 1⟩ ⟨2019, 1, 7⟩ = some .nein ∧ anfechtung145 .nein ⟨2018, 6, 1⟩ ⟨2019, 1, 4⟩ = some .offen ∧
+    anfechtung145 .ja ⟨2017, 11, 21⟩ ⟨2019, 1, 4⟩ = none ∧ anfechtung145 .ja ⟨2018, 11, 22⟩ ⟨2019, 1, 4⟩ = none ∧ beschwerdeBisNachZustellung145 ⟨2019, 1, 15⟩ = ⟨2019, 2, 12⟩ ∧ beschwerdeBisNachZustellung145 ⟨2019, 3, 25⟩ = ⟨2019, 4, 23⟩ ∧
     aufschiebendeWirkung145 .ja .ja = .ja ∧ aufschiebendeWirkung145 .nein .ja = .nein ∧ revisionWirdWeitergefuehrt .ja .ja = .ja := by decide +kernel
 
 /-- Nach dem 31. Dezember 2004 das Landesgericht, der Tag selbst noch nach altem Recht. -/
@@ -308,8 +319,8 @@ theorem wrg_entschaedigungsgericht32 :
 
 /-- Der Grenztag der Anfechtung bleibt offen, der Folgetag nicht; dazu Trinkwasser, Messeinrichtungen, Revision und unklare Zuständigkeit. -/
 theorem wrg_uebergang_grenzen :
-    anfechtung145 ⟨2017, 11, 22⟩ ⟨2019, 1, 4⟩ = some .offen ∧ anfechtung145 ⟨2017, 11, 23⟩ ⟨2019, 1, 4⟩ = some .ja ∧
-    abgabenfrei .trinkwasser .ja = .ja ∧ bundesanteil .messeinrichtungen false = (1, 1) ∧ revisionWirdWeitergefuehrt .ja .nein = .nein ∧
+    anfechtung145 .ja ⟨2017, 11, 22⟩ ⟨2019, 1, 4⟩ = some .offen ∧ anfechtung145 .ja ⟨2017, 11, 23⟩ ⟨2019, 1, 4⟩ = some .ja ∧
+    abgabenfrei .trinkwasser .ja = .ja ∧ bundesanteil .messeinrichtungen false = (1, 1) ∧ revisionWirdWeitergefuehrt .ja .nein = .offen ∧ revisionWirdWeitergefuehrt .nein .ja = .offen ∧
     entschaedigungsgericht .offen ⟨2004, 12, 31⟩ = .bisherZustaendiges ∧ entschaedigungsgericht .offen ⟨2005, 1, 1⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.WRG.Uebergang139

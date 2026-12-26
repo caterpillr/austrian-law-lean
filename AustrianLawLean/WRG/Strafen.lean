@@ -8,7 +8,7 @@ import AustrianLawLean.VStG.Verjaehrung
 Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. WRG (Gesetzesnummer `10010290`), BGBl. Nr. 215/1959: § 137 (`NOR40191823`). Die Liste der Bestimmungen des Gesetzes in der Fassung vom
 1. Jänner 2030 trägt dieselben Dokumentnummern; eine kundgemachte künftige Fassung gibt es nicht.
 
-Die heutige Fassung des § 137 gilt laut RIS seit 26. April 2017; die neuen Funktionen (`rahmenZiffer`) geben für frühere Tage keine Antwort.
+Die heutige Fassung des § 137 gilt laut RIS seit 26. April 2017; `rahmenZiffer`, `anwendbarerAbsatz`, `nichtGerichtlichVerdraengt` und `mitverantwortlich` geben für frühere Tattage keine Antwort. `tatbestandsliste` ist nur ein Verzeichnis.
 
 Zitate:
 * **§ 137 Abs 4 WRG:** „Handlungen, die eine Umgehung der abwasserbezogenen Vorschriften dieses Bundesgesetzes oder der darauf gegründeten Verordnungen bezwecken oder zur Folge haben, sind verboten und als Übertretung nach Abs. 3 zu bestrafen.“
@@ -160,7 +160,27 @@ def Absatz.rahmen : Absatz → Strafrahmen
   | .abs2 => Strafen.abs2
   | .abs3 => Strafen.abs3
 
-/-- Die Tatbestände des § 137 Abs 1 bis 3 nach Ziffern, mit kurzem Gegenstand.
+/-- Verzeichnis (keine Rechenregel): die Ziffern des § 137 Abs 1 bis 3 mit Stichworten, die eigene Kurzfassungen sind. Gerechnet wird nur der Strafrahmen je Ziffer (`rahmenZiffer`); ob eine Ziffer erfüllt ist, ist Sachverhalt. -/
+def tatbestandsliste : Absatz → List (Nat × String)
+  | .abs1 => [(1, "Anzeige oder Meldung nicht erstattet"), (2, "Laichschonstätte gestört"), (3, "Winterlager gestört"), (4, "Betretungsverbot missachtet"),
+      (5, "Auftrag zu Vorkehrungen, Instandhaltung, Mängelbehebung oder Alternativauftrag nicht erfüllt"), (6, "Duldungspflicht verletzt"), (7, "Aufsichtsorgan behindert"),
+      (8, "Verzeichnis der Einleiter nicht geführt"), (9, "Überwachungsdaten nicht übermittelt"), (10, "Zweck der Wasserbenutzung geändert"), (11, "Staumaß nicht hergestellt oder erhalten"),
+      (12, "Stauhöhe nicht eingehalten"), (13, "Sofortmaßnahmen bei Gefahr unterlassen"), (14, "Verantwortliche nicht bestellt"), (15, "Schutz- oder Sanierungsanordnung missachtet"),
+      (16, "ohne Bewilligung oder entgegen einer solchen Maßnahme gesetzt, Anlage errichtet oder betrieben"), (17, "natürlichen Abfluss eigenmächtig geändert"), (18, "Räumungsarbeiten entgegen § 41 Abs 4"),
+      (19, "verbotene Ablagerung"), (20, "Erhaltungspflicht vernachlässigt"), (21, "Betrieb vor Überprüfung entgegen Auflage"), (22, "Nachweise oder Befunde nicht vorgelegt"),
+      (23, "Überwachungspflichten grob vernachlässigt"), (24, "Kanaleinleitung ohne Zustimmung oder über den Grenzwerten und Abweichungen"), (25, "Räumung oder Spülung ohne oder entgegen der Bewilligung beeinträchtigt Gewässer")]
+  | .abs2 => [(1, "ohne Bewilligung oder entgegen einer solchen Tagwässer benutzt oder Anlagen errichtet, geändert oder betrieben"), (2, "ohne Bewilligung oder entgegen einer solchen Grundwasser erschlossen, benutzt oder eingegriffen, Anlagen oder artesische Brunnen errichtet oder betrieben"), (3, "Anpassungs- oder Sicherungsauftrag nicht erfüllt"),
+      (4, "Gefahr der Verunreinigung durch Sorglosigkeit"), (5, "Einwirkung oder Indirekteinleitung ohne Bewilligung oder entgegen einer solchen"), (6, "Wasserverheerung durch missachteten Instandhaltungsauftrag"),
+      (7, "Auflagen nicht eingehalten"), (8, "anzeigepflichtige Maßnahme ohne Anzeige")]
+  | .abs3 => [(1, "Stauhöhe nicht eingehalten mit Gefahr"), (2, "Auftrag nicht befolgt mit Gefahr"), (3, "Kanaleinleitung schädigt Anlage oder Gewässer"),
+      (4, "Schutzanordnung missachtet mit Gefahr"), (5, "Bau ohne Bewilligung trägt zu Wasserverheerungen bei"), (6, "Räumung oder Spülung mit Gefahr"),
+      (7, "vorübergehender Eingriff schädigt Wasserhaushalt erheblich"), (8, "Auftrag nach § 138 Abs 1 nicht befolgt"), (9, "in den Fällen des Abs 2 Z 1 oder 2 den Wasserhaushalt erheblich geschädigt"),
+      (10, "erhebliche Verunreinigung vorsätzlich oder aus auffallender Sorglosigkeit"), (11, "Einwirkung ohne Bewilligung oder entgegen einer solchen mit erheblicher Verunreinigung"), (13, "verbotene Stoffe eingeleitet")]
+
+/-- Die heutige Fassung gilt seit 26. April 2017. -/
+def stand137 : Datum := ⟨2017, 4, 26⟩
+
+/-- Der Strafrahmen einer Ziffer am Tattag; `none`: vor der Fassung oder keine solche Ziffer.
     @key p137/abs1/satz1
     @key p137/abs1/z1
     @key p137/abs1/z2
@@ -210,26 +230,6 @@ def Absatz.rahmen : Absatz → Strafrahmen
     @key p137/abs3/z10
     @key p137/abs3/z11
     @key p137/abs3/z13 -/
-def tatbestandsliste : Absatz → List (Nat × String)
-  | .abs1 => [(1, "Anzeige oder Meldung nicht erstattet"), (2, "Laichschonstätte gestört"), (3, "Winterlager gestört"), (4, "Betretungsverbot missachtet"),
-      (5, "Auftrag zu Vorkehrungen, Instandhaltung, Mängelbehebung oder Alternativauftrag nicht erfüllt"), (6, "Duldungspflicht verletzt"), (7, "Aufsichtsorgan behindert"),
-      (8, "Verzeichnis der Einleiter nicht geführt"), (9, "Überwachungsdaten nicht übermittelt"), (10, "Zweck der Wasserbenutzung geändert"), (11, "Staumaß nicht hergestellt"),
-      (12, "Stauhöhe nicht eingehalten"), (13, "Sofortmaßnahmen bei Gefahr unterlassen"), (14, "Verantwortliche nicht bestellt"), (15, "Schutz- oder Sanierungsanordnung missachtet"),
-      (16, "ohne Bewilligung Maßnahme gesetzt oder Anlage errichtet oder betrieben"), (17, "natürlichen Abfluss eigenmächtig geändert"), (18, "Räumungsarbeiten entgegen § 41 Abs 4"),
-      (19, "verbotene Ablagerung"), (20, "Erhaltungspflicht vernachlässigt"), (21, "Betrieb vor Überprüfung entgegen Auflage"), (22, "Nachweise oder Befunde nicht vorgelegt"),
-      (23, "Überwachungspflichten grob vernachlässigt"), (24, "Grenzwerte bei Kanaleinleitung nicht eingehalten"), (25, "Räumung oder Spülung beeinträchtigt Gewässer")]
-  | .abs2 => [(1, "Tagwässer ohne Bewilligung benutzt"), (2, "Grundwasser ohne Bewilligung erschlossen oder benutzt"), (3, "Anpassungs- oder Sicherungsauftrag nicht erfüllt"),
-      (4, "Gefahr der Verunreinigung durch Sorglosigkeit"), (5, "Einwirkung oder Indirekteinleitung ohne Bewilligung"), (6, "Wasserverheerung durch missachteten Instandhaltungsauftrag"),
-      (7, "Auflagen nicht eingehalten"), (8, "anzeigepflichtige Maßnahme ohne Anzeige")]
-  | .abs3 => [(1, "Stauhöhe nicht eingehalten mit Gefahr"), (2, "Auftrag nicht befolgt mit Gefahr"), (3, "Kanaleinleitung schädigt Anlage oder Gewässer"),
-      (4, "Schutzanordnung missachtet mit Gefahr"), (5, "Bau ohne Bewilligung trägt zu Wasserverheerungen bei"), (6, "Räumung oder Spülung mit Gefahr"),
-      (7, "vorübergehender Eingriff schädigt Wasserhaushalt erheblich"), (8, "Auftrag nach § 138 Abs 1 nicht befolgt"), (9, "Wasserhaushalt erheblich geschädigt"),
-      (10, "erhebliche Verunreinigung vorsätzlich oder aus auffallender Sorglosigkeit"), (11, "Einwirkung ohne Bewilligung mit erheblicher Verunreinigung"), (13, "verbotene Stoffe eingeleitet")]
-
-/-- Die heutige Fassung gilt seit 26. April 2017. -/
-def stand137 : Datum := ⟨2017, 4, 26⟩
-
-/-- Der Strafrahmen einer Ziffer am Tattag; `none`: vor der Fassung oder keine solche Ziffer. -/
 def rahmenZiffer (tattag : Datum) (a : Absatz) (z : Nat) : Option Strafrahmen :=
   if AustrianLawLean.Grundlagen.Datum.lt tattag stand137 then none
   else if (tatbestandsliste a).any (·.1 == z) then some a.rahmen else none
@@ -241,10 +241,13 @@ inductive Anwendung where
   | offen
   deriving DecidableEq, Repr
 
+/-- Ergebnis nur für Taten ab `stand137`. -/
+def abStand137 {α : Type} (tattag : Datum) (x : α) : Option α := if AustrianLawLean.Grundlagen.Datum.lt tattag stand137 then none else some x
+
 /-- § 137 Abs 1 bis 4: Die strengere Strafe geht vor („sofern die Tat nicht nach Abs. 2, 3 oder 4 einer strengeren Strafe unterliegt“); die Umgehung nach Abs 4 wird wie Abs 3 bestraft.
     @key p137/abs4 -/
-def anwendbarerAbsatz (abs1Erfuellt abs2Erfuellt abs3Erfuellt umgehung : Wertung) : Anwendung :=
-  match abs3Erfuellt.oder umgehung with
+def anwendbarerAbsatz (tattag : Datum) (abs1Erfuellt abs2Erfuellt abs3Erfuellt umgehung : Wertung) : Option Anwendung :=
+  abStand137 tattag (match abs3Erfuellt.oder umgehung with
   | .ja => .nach .abs3
   | .offen => .offen
   | .nein => match abs2Erfuellt with
@@ -253,18 +256,18 @@ def anwendbarerAbsatz (abs1Erfuellt abs2Erfuellt abs3Erfuellt umgehung : Wertung
     | .nein => match abs1Erfuellt with
       | .ja => .nach .abs1
       | .offen => .offen
-      | .nein => .keiner
+      | .nein => .keiner)
 
-/-- § 137 Abs 6: Nicht zu bestrafen, wenn die Tat eine gerichtlich strafbare Handlung ist.
+/-- § 137 Abs 6: Wird der Verwaltungstatbestand nicht durch eine gerichtlich strafbare Handlung verdrängt? Nur diese Frage; Verschulden und Verjährung sind nicht geprüft.
     @key p137/abs6 -/
-def verwaltungsstrafbar (verwaltungstatbestand gerichtlichStrafbar : Wertung) : Wertung :=
-  verwaltungstatbestand.und gerichtlichStrafbar.nicht
+def nichtGerichtlichVerdraengt (tattag : Datum) (verwaltungstatbestand gerichtlichStrafbar : Wertung) : Option Wertung :=
+  abStand137 tattag (verwaltungstatbestand.und gerichtlichStrafbar.nicht)
 
 /-- § 137 Abs 5: Trifft die Strafe neben dem Täter auch den Wasserberechtigten oder Betriebsleiter? `sorgfaltFehlt`: bei Aufsicht, Auswahl oder Überwachung. Das hängt nicht davon ab, ob der Täter selbst bestraft werden kann (Satz 2).
     @key p137/abs5/satz1
     @key p137/abs5/satz2 -/
-def mitverantwortlich (beimBetrieb sorgfaltFehlt vorwissen : Wertung) : Wertung :=
-  beimBetrieb.und (sorgfaltFehlt.oder vorwissen)
+def mitverantwortlich (tattag : Datum) (beimBetrieb sorgfaltFehlt vorwissen : Wertung) : Option Wertung :=
+  abStand137 tattag (beimBetrieb.und (sorgfaltFehlt.oder vorwissen))
 
 /-- Höchstdauer der Ersatzfreiheitsstrafe in Tagen: wie im Absatz genannt, sonst nach § 16 Abs 2 VStG zwei Wochen. -/
 def ersatzfreiheitHoechstTage (a : Absatz) : Nat :=
@@ -274,16 +277,18 @@ def ersatzfreiheitHoechstTage (a : Absatz) : Nat :=
 
 /-- Die strengere Stufe geht vor, eine offene höhere Stufe lässt offen. -/
 theorem wrg_strafen137_vorrang :
-    anwendbarerAbsatz .ja .ja .ja .nein = .nach .abs3 ∧ anwendbarerAbsatz .ja .ja .nein .nein = .nach .abs2 ∧ anwendbarerAbsatz .ja .nein .nein .nein = .nach .abs1 ∧
-    anwendbarerAbsatz .nein .nein .nein .ja = .nach .abs3 ∧ anwendbarerAbsatz .ja .ja .offen .nein = .offen ∧ anwendbarerAbsatz .ja .offen .nein .nein = .offen ∧
-    anwendbarerAbsatz .nein .nein .nein .nein = .keiner ∧ verwaltungsstrafbar .ja .ja = .nein ∧ verwaltungsstrafbar .ja .nein = .ja ∧ verwaltungsstrafbar .ja .offen = .offen := by decide
+    anwendbarerAbsatz stand137 .ja .ja .ja .nein = some (.nach .abs3) ∧ anwendbarerAbsatz stand137 .ja .ja .nein .nein = some (.nach .abs2) ∧ anwendbarerAbsatz stand137 .ja .nein .nein .nein = some (.nach .abs1) ∧
+    anwendbarerAbsatz stand137 .nein .nein .nein .ja = some (.nach .abs3) ∧ anwendbarerAbsatz stand137 .ja .ja .offen .nein = some .offen ∧ anwendbarerAbsatz stand137 .ja .offen .nein .nein = some .offen ∧
+    anwendbarerAbsatz stand137 .offen .nein .nein .nein = some .offen ∧ anwendbarerAbsatz stand137 .nein .nein .nein .nein = some .keiner ∧ anwendbarerAbsatz ⟨2017, 4, 25⟩ .ja .nein .nein .nein = none ∧
+    nichtGerichtlichVerdraengt stand137 .ja .ja = some .nein ∧ nichtGerichtlichVerdraengt stand137 .ja .nein = some .ja ∧ nichtGerichtlichVerdraengt stand137 .ja .offen = some .offen ∧ nichtGerichtlichVerdraengt ⟨2017, 4, 25⟩ .ja .nein = none := by decide
 
 /-- Alternativauftrag nicht erfüllt: Abs 1 Z 5; Auftrag nach § 138 Abs 1 nicht befolgt: Abs 3 Z 8; die Ziffer 12 gibt es in Abs 3 nicht; vor der Fassung keine Antwort. Ersatzfreiheit: zwei, vier und sechs Wochen. -/
 theorem wrg_strafen137_tabelle :
     rahmenZiffer ⟨2026, 1, 1⟩ .abs1 5 = some abs1 ∧ rahmenZiffer ⟨2026, 1, 1⟩ .abs3 8 = some abs3 ∧ rahmenZiffer ⟨2026, 1, 1⟩ .abs3 13 = some abs3 ∧
     rahmenZiffer ⟨2026, 1, 1⟩ .abs3 12 = none ∧ rahmenZiffer ⟨2026, 1, 1⟩ .abs1 26 = none ∧ rahmenZiffer ⟨2017, 4, 25⟩ .abs1 5 = none ∧
     ersatzfreiheitHoechstTage .abs1 = 14 ∧ ersatzfreiheitHoechstTage .abs2 = 28 ∧ ersatzfreiheitHoechstTage .abs3 = 42 ∧
-    mitverantwortlich .ja .nein .ja = .ja ∧ mitverantwortlich .ja .nein .nein = .nein ∧ mitverantwortlich .nein .ja .ja = .nein := by decide
+    mitverantwortlich stand137 .ja .nein .ja = some .ja ∧ mitverantwortlich stand137 .ja .ja .nein = some .ja ∧ mitverantwortlich stand137 .ja .nein .nein = some .nein ∧ mitverantwortlich stand137 .nein .ja .ja = some .nein ∧
+    mitverantwortlich ⟨2017, 4, 25⟩ .ja .ja .ja = none := by decide
 
 /-- § 137 Abs 7 Satz 1 und 2 WRG: Beginn der Verjährungsfrist. Bei einer Anlage ohne Bewilligung beginnt sie nach Beseitigung des konsenslosen Zustands (`none`: noch nicht beseitigt, die Frist
     läuft noch nicht); sonst mit dem Ende der Tat (§ 31 Abs 1 VStG).

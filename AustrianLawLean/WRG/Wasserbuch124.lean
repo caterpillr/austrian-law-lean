@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Wasserbuch, Eisenbahnanlagen und Luftfahrt (§§ 124 bis 128 WRG)
 
-Fassung: RIS, geltende Fassung vom 26. Dezember 2026, CC BY 4.0, WRG (Gesetzesnummer `10010290`): § 124 (`NOR40127575`), § 125 (`NOR12141233`), § 126 (`NOR40044158`), § 127 (`NOR40191821`), § 128 (`NOR12141139`). Laut RIS gilt § 124 seit 31. März 2011 in dieser Fassung.
+Fassung: RIS, geltende Fassung vom 26. Dezember 2026, CC BY 4.0, WRG (Gesetzesnummer `10010290`): § 124 (`NOR40127575`), § 125 (`NOR12141233`), § 126 (`NOR40044158`), § 127 (`NOR40191821`), § 128 (`NOR12141139`). Laut RIS gilt § 124 seit 31. März 2011 in dieser Fassung. Die Rechenfunktionen geben vor dem 26. April 2017 keine Antwort (§ 127 in dieser Fassung); die Verzeichnisse `bestandteile` und `evidenzAngaben` nennen nur den heutigen Stand.
 
 Zitate:
 * § 124 Abs 1 Satz 1: „Der Landeshauptmann hat für jeden Verwaltungsbezirk ein Wasserbuch als öffentliches Register zu führen.“
@@ -24,7 +24,7 @@ Abgefragt: VwGH, Normen „WRG 1959 §125“, „§126“, „§127“ und OGH �
 * **VwGH 2010/07/0155 (24. 3. 2011; ECLI:AT:VWGH:2011:2010070155.X04):** »sie ist daher nicht geeignet, eine Verbindung zwischen einem Wasserbenutzungsrecht und einer Liegenschaft bzw Betriebsanlage zu begründen« Die Eintragung kann aber ein Indiz sein.
 * **VwGH Ro 2019/07/0007 (23. 2. 2022; ECLI:AT:VWGH:2022:RO2019070007.J01):** »Der Ausweisung der Grenzen im Wasserbuch kommt nur vorläufige Aussagekraft zu« Zu den Hochwasserabflussgebieten.
 * **VwGH Ra 2020/07/0023 (24. 9. 2020; ECLI:AT:VWGH:2020:RA2020070023.L03):** »Der Wasserbucheintragung kommt nur deklarative und widerlegbare Wirkung zu«
-* **VwGH 97/07/0077 (15. 7. 1999; ECLI:AT:VWGH:1999:1997070077.X02):** »Die Klärung strittiger Wasserrechte ist nicht Gegenstand eines Verfahrens zur Berichtigung des Wasserbuches.« Deckt `unbestritten` in `berichtigungMoeglich`.
+* **VwGH 97/07/0077 (15. 7. 1999; ECLI:AT:VWGH:1999:1997070077.X02):** »Die Klärung strittiger Wasserrechte ist nicht Gegenstand eines Verfahrens zur Berichtigung des Wasserbuches.« Deckt `unbestritten` in `berichtigungImVerfahrenKlaerbar`.
 * **OGH, RS0111774 (ECLI:AT:OGH0002:1999:RS0111774):** »Da das Wasserbuch ein effizientes Auskunftsinstrument ist und den Charakter eines öffentlichen, dem Grundbuch nachgebildeten Buches hat, kann der Erwerber einer Liegenschaft mangels besonderer Umstände, die Bedenken erwecken müssen, auf die Richtigkeit der - wengleich bloß deklarativ wirkenden - Eintragungen vertrauen.«
 * **OGH, RS0082374 (ECLI:AT:OGH0002:1978:RS0082374), zu einer früheren Fassung (§ 126 Abs 1):** »Die Bestimmung des § 126 Abs 1 WRG ist nichts anderes als eine Beweisregel« Die heutige Regel steht in § 125 Abs 4.
 * **OGH, RS0082371 (ECLI:AT:OGH0002:1978:RS0082371), zu einer früheren Fassung:** »Das Wasserbuch hat den Charakter eines öffentlichen Buches; Eintragungen haben aber nur deklarativ Wirkung.«
@@ -72,7 +72,6 @@ Die Führung, die Zuleitung der Bescheide, die Einsicht im Einzelnen und die Mit
 @nicht-modelliert p126/abs1: Einsicht für jedermann nach Maßgabe gesetzlicher Beschränkungen, keine Rechenfrage
 @nicht-modelliert p126/abs2: beglaubigte Abschriften nach dem AVG
 @nicht-modelliert p126/abs3: keine Entnahme von Teilen
-@nicht-modelliert p126/abs4: Berichtigung offenkundiger Unrichtigkeiten von Amts wegen
 @nicht-modelliert p126/abs5/satz2: Bescheid bei Ablehnung
 @nicht-modelliert p126/abs6/satz2: die Frist bis 31. Dezember 2002 ist abgelaufen
 @nicht-modelliert p127/abs1/satz1: Anwendungsbereich, als Eingaben in `verfahren127`
@@ -118,6 +117,12 @@ def evidenzAngaben : List String :=
   ["betroffenes Gewässer, bei Indirekteinleitungen die Kanalisation", "Ort der Entnahme, Benutzung oder Einwirkung", "Name und Anschrift der berechtigten Person",
    "verbundene Liegenschaft oder Betriebsanlage (§ 22)", "Menge, Art oder Umfang des Rechts", "Dauer der Bewilligung", "Übersicht über die Urkundensammlung"]
 
+/-- Die Fassung, die die Rechenfunktionen lesen. -/
+def stand : Datum := ⟨2017, 4, 26⟩
+
+/-- Ergebnis nur für Tage ab `stand`. -/
+def abStand {α : Type} (tag : Datum) (x : α) : Option α := if Datum.lt tag stand then none else some x
+
 /-- Die Art des Rechts für die Frage, ob es ins Wasserbuch kommt. -/
 inductive RechtArt where
   /-- Nach §§ 9, 10, 32 oder 32b verliehen, oder aus der Deponiebewilligung nach dem AWG 2002. -/
@@ -130,34 +135,40 @@ inductive RechtArt where
 
 /-- § 124 Abs 2 Z 1 und Abs 5 Satz 1: Kommt das Recht in die Evidenz? Andere Rechte nur bei Verordnung des Landeshauptmanns, bewilligungsfreie zusätzlich nur auf Antrag.
     @key p124/abs5/satz1 -/
-def inEvidenz (art : RechtArt) (verordnungAbs5 antrag : Wertung) : Wertung :=
-  match art with
+def inEvidenz (tag : Datum) (art : RechtArt) (verordnungAbs5 antrag : Wertung) : Option Wertung :=
+  abStand tag (match art with
   | .evidenzrecht => .ja
   | .anderesVerliehenes => verordnungAbs5
-  | .bewilligungsfreiStaendig => verordnungAbs5.und antrag
+  | .bewilligungsfreiStaendig => verordnungAbs5.und antrag)
 
 /-- § 125 Abs 3 Satz 2: Bis mindestens wann werden die Urkunden aufbewahrt? Zehn Jahre ab dem Erlöschen, bei letztmaligen Vorkehrungen ab deren Erfüllung. `vorkehrungen`: `none` keine,
-    `some none` noch nicht erfüllt (die Frist läuft noch nicht).
+    `some none` noch nicht erfüllt (die Frist läuft noch nicht, `some none` als Ergebnis).
     @key p125/abs3/satz2 -/
-def urkundenMindestBis (erloschen : Datum) (vorkehrungen : Option (Option Datum)) : Option Datum :=
-  match vorkehrungen with
+def urkundenMindestBis (tag erloschen : Datum) (vorkehrungen : Option (Option Datum)) : Option (Option Datum) :=
+  abStand tag (match vorkehrungen with
   | none => some (erloschen.plusJahre 10)
   | some none => none
-  | some (some d) => some (d.plusJahre 10)
+  | some (some d) => some (d.plusJahre 10))
 
 /-- § 125 Abs 4: Gilt eine Angabe der Evidenz als richtig? Nicht bei Widerspruch zum Grundbuch oder nach erbrachtem Gegenbeweis.
     @key p125/abs4 -/
-def giltAlsRichtig (inDerEvidenz widerspruchGrundbuch gegenbeweis : Wertung) : Wertung :=
-  inDerEvidenz.und (widerspruchGrundbuch.nicht.und gegenbeweis.nicht)
+def giltAlsRichtig (tag : Datum) (inDerEvidenz widerspruchGrundbuch gegenbeweis : Wertung) : Option Wertung :=
+  abStand tag (inDerEvidenz.und (widerspruchGrundbuch.nicht.und gegenbeweis.nicht))
 
-/-- § 126 Abs 5 Satz 1: Kann die wasserberechtigte Person eine fehlende oder unrichtige Ersichtlichmachung beantragen? Über strittige Rechte entscheidet die Berichtigung nicht.
+/-- § 126 Abs 5 Satz 1: Lässt sich eine fehlende oder unrichtige Ersichtlichmachung im Berichtigungsverfahren klären? Beantragen kann sie die wasserberechtigte Person; über strittige Rechte entscheidet dieses Verfahren aber nicht (VwGH 97/07/0077),
+    also `nein` = nicht in diesem Verfahren klärbar.
     @key p126/abs5/satz1 -/
-def berichtigungMoeglich (wasserberechtigt fehltOderUnrichtig nachweise unbestritten : Wertung) : Wertung :=
-  wasserberechtigt.und (fehltOderUnrichtig.und (nachweise.und unbestritten))
+def berichtigungImVerfahrenKlaerbar (tag : Datum) (wasserberechtigt fehltOderUnrichtig nachweise unbestritten : Wertung) : Option Wertung :=
+  abStand tag (wasserberechtigt.und (fehltOderUnrichtig.und (nachweise.und unbestritten)))
+
+/-- § 126 Abs 4: Muss der Landeshauptmann von Amts wegen berichtigen und die Betroffenen verständigen? Bei ihm zur Kenntnis gekommenen offenkundigen Unrichtigkeiten oder Änderungen des Wasserrechtsbestandes.
+    @key p126/abs4 -/
+def berichtigungVonAmtsWegen (tag : Datum) (zurKenntnis offenkundigUnrichtig aenderung : Wertung) : Option Wertung :=
+  abStand tag (zurKenntnis.und (offenkundigUnrichtig.oder aenderung))
 
 /-- § 126 Abs 6 Satz 1: Gilt eine Eintragung allein wegen ihres Alters als Evidenz? Eintragungen vor dem 1. Juli 1990.
     @key p126/abs6/satz1 -/
-def alteintragung (eingetragen : Datum) : Bool := Datum.lt eingetragen ⟨1990, 7, 1⟩
+def alteintragung (tag eingetragen : Datum) : Option Bool := abStand tag (Datum.lt eingetragen ⟨1990, 7, 1⟩)
 
 /-- Ergebnis zum Eisenbahnbau. -/
 inductive Eisenbahn where
@@ -173,47 +184,53 @@ inductive Eisenbahn where
     Wasserentnahme, Einleitung oder Ausnutzung der Wasserkraft.
     @key p127/abs1/lita
     @key p127/abs1/litb/satz1 -/
-def verfahren127 (bahnbau beruehrtGewaesser einleitungOderEntnahmeOderKraft : Wertung) : Eisenbahn :=
-  match bahnbau.und beruehrtGewaesser with
+def verfahren127 (tag : Datum) (bahnbau beruehrtGewaesser einleitungOderEntnahmeOderKraft : Wertung) : Option Eisenbahn :=
+  abStand tag (match bahnbau.und beruehrtGewaesser with
   | .nein => .nichtErfasst
   | .offen => .offen
   | .ja => match einleitungOderEntnahmeOderKraft with
     | .ja => .eigeneBewilligung
     | .nein => .imEisenbahnverfahren
-    | .offen => .offen
+    | .offen => .offen)
 
-/-- § 127 Abs 2: Erschließung oder Benutzung von Grundwasser auf Bahngrund für Bau und Betrieb folgt lit b; Einwirkungen nach § 32 auf das Grundwasser nicht.
+/-- § 127 Abs 2: Erschließung oder Benutzung von Grundwasser auf Bahngrund für Bau- und Betriebszwecke einer Eisenbahn, die in die Zuständigkeit der Eisenbahnbehörde fällt, folgt lit b; Einwirkungen nach § 32 auf das Grundwasser nicht.
     @key p127/abs2 -/
-def grundwasserAufBahngrund (erschliessungOderBenutzung einwirkung32 : Wertung) : Eisenbahn :=
-  match einwirkung32 with
+def grundwasserAufBahngrund (tag : Datum) (erschliessungOderBenutzung aufBahngrund bauOderBetriebszweck eisenbahnbehoerdeZustaendig einwirkung32 : Wertung) : Option Eisenbahn :=
+  abStand tag (match einwirkung32 with
   | .ja => .nichtErfasst
   | .offen => .offen
-  | .nein => match erschliessungOderBenutzung with
+  | .nein => match erschliessungOderBenutzung.und (aufBahngrund.und (bauOderBetriebszweck.und eisenbahnbehoerdeZustaendig)) with
     | .ja => .imEisenbahnverfahren
     | .nein => .nichtErfasst
-    | .offen => .offen
+    | .offen => .offen)
 
 /-- Was im Wasserbuch steht, gilt als richtig nur ohne Widerspruch zum Grundbuch und ohne Gegenbeweis. -/
 theorem wrg_wasserbuch125_richtig :
-    giltAlsRichtig .ja .nein .nein = .ja ∧ giltAlsRichtig .ja .ja .nein = .nein ∧ giltAlsRichtig .ja .nein .ja = .nein ∧ giltAlsRichtig .nein .nein .nein = .nein ∧
-    giltAlsRichtig .ja .offen .nein = .offen := by decide
+    giltAlsRichtig stand .ja .nein .nein = some .ja ∧ giltAlsRichtig stand .ja .ja .nein = some .nein ∧ giltAlsRichtig stand .ja .nein .ja = some .nein ∧ giltAlsRichtig stand .nein .nein .nein = some .nein ∧
+    giltAlsRichtig stand .ja .offen .nein = some .offen ∧ giltAlsRichtig ⟨2017, 4, 25⟩ .ja .nein .nein = none := by decide
 
 /-- Zehn Jahre ab Erlöschen oder ab den letzten Vorkehrungen; vor deren Erfüllung läuft die Frist nicht; Alteintragungen bis 30. Juni 1990. -/
 theorem wrg_wasserbuch_urkunden :
-    urkundenMindestBis ⟨2026, 3, 1⟩ none = some ⟨2036, 3, 1⟩ ∧ urkundenMindestBis ⟨2026, 3, 1⟩ (some (some ⟨2027, 5, 1⟩)) = some ⟨2037, 5, 1⟩ ∧
-    urkundenMindestBis ⟨2026, 3, 1⟩ (some none) = none ∧ alteintragung ⟨1990, 6, 30⟩ = true ∧ alteintragung ⟨1990, 7, 1⟩ = false := by decide
+    urkundenMindestBis stand ⟨2026, 3, 1⟩ none = some (some ⟨2036, 3, 1⟩) ∧ urkundenMindestBis stand ⟨2026, 3, 1⟩ (some (some ⟨2027, 5, 1⟩)) = some (some ⟨2037, 5, 1⟩) ∧
+    urkundenMindestBis stand ⟨2026, 3, 1⟩ (some none) = some none ∧ urkundenMindestBis ⟨2017, 4, 25⟩ ⟨2016, 1, 1⟩ none = none ∧
+    alteintragung stand ⟨1990, 6, 30⟩ = some true ∧ alteintragung stand ⟨1990, 7, 1⟩ = some false ∧ alteintragung ⟨2017, 4, 25⟩ ⟨1990, 1, 1⟩ = none := by decide
 
 /-- Eintragung und Berichtigung nach ihren Voraussetzungen. -/
 theorem wrg_wasserbuch_eintragung :
-    inEvidenz .evidenzrecht .nein .nein = .ja ∧ inEvidenz .anderesVerliehenes .ja .nein = .ja ∧ inEvidenz .bewilligungsfreiStaendig .ja .nein = .nein ∧ inEvidenz .bewilligungsfreiStaendig .ja .ja = .ja ∧
-    berichtigungMoeglich .ja .ja .ja .ja = .ja ∧ berichtigungMoeglich .ja .ja .ja .nein = .nein ∧ berichtigungMoeglich .nein .ja .ja .ja = .nein ∧ bestandteile.length = 5 ∧ evidenzAngaben.length = 7 := by decide
+    inEvidenz stand .evidenzrecht .nein .nein = some .ja ∧ inEvidenz stand .anderesVerliehenes .ja .nein = some .ja ∧ inEvidenz stand .bewilligungsfreiStaendig .ja .nein = some .nein ∧ inEvidenz stand .bewilligungsfreiStaendig .ja .ja = some .ja ∧
+    inEvidenz ⟨2017, 4, 25⟩ .evidenzrecht .nein .nein = none ∧
+    berichtigungImVerfahrenKlaerbar stand .ja .ja .ja .ja = some .ja ∧ berichtigungImVerfahrenKlaerbar stand .ja .ja .ja .nein = some .nein ∧ berichtigungImVerfahrenKlaerbar stand .nein .ja .ja .ja = some .nein ∧
+    berichtigungVonAmtsWegen stand .ja .ja .nein = some .ja ∧ berichtigungVonAmtsWegen stand .ja .nein .ja = some .ja ∧ berichtigungVonAmtsWegen stand .ja .nein .nein = some .nein ∧ berichtigungVonAmtsWegen stand .nein .ja .ja = some .nein ∧
+    bestandteile.length = 5 ∧ evidenzAngaben.length = 7 := by decide
 
 /-- Wasserentnahme, Einleitung oder Kraftnutzung braucht eine eigene Bewilligung, sonst wird das Wasserrecht im Eisenbahnverfahren angewendet. -/
 theorem wrg_eisenbahn127_stufen :
-    verfahren127 .ja .ja .ja = .eigeneBewilligung ∧ verfahren127 .ja .ja .nein = .imEisenbahnverfahren ∧ verfahren127 .ja .nein .ja = .nichtErfasst ∧ verfahren127 .nein .ja .ja = .nichtErfasst ∧
-    verfahren127 .ja .ja .offen = .offen ∧ grundwasserAufBahngrund .ja .nein = .imEisenbahnverfahren ∧ grundwasserAufBahngrund .ja .ja = .nichtErfasst := by decide
+    verfahren127 stand .ja .ja .ja = some .eigeneBewilligung ∧ verfahren127 stand .ja .ja .nein = some .imEisenbahnverfahren ∧ verfahren127 stand .ja .nein .ja = some .nichtErfasst ∧ verfahren127 stand .nein .ja .ja = some .nichtErfasst ∧
+    verfahren127 stand .ja .ja .offen = some .offen ∧ verfahren127 ⟨2017, 4, 25⟩ .ja .ja .ja = none ∧
+    grundwasserAufBahngrund stand .ja .ja .ja .ja .nein = some .imEisenbahnverfahren ∧ grundwasserAufBahngrund stand .ja .ja .ja .ja .ja = some .nichtErfasst ∧
+    grundwasserAufBahngrund stand .ja .nein .ja .ja .nein = some .nichtErfasst ∧ grundwasserAufBahngrund stand .ja .ja .nein .ja .nein = some .nichtErfasst ∧ grundwasserAufBahngrund stand .ja .ja .ja .nein .nein = some .nichtErfasst := by decide
 
 /-- Ohne Erschließung oder Benutzung von Grundwasser greift § 127 Abs 2 nicht. -/
-theorem wrg_eisenbahn127_ohne_grundwasser : grundwasserAufBahngrund .nein .nein = .nichtErfasst := by decide
+theorem wrg_eisenbahn127_ohne_grundwasser : grundwasserAufBahngrund stand .nein .ja .ja .ja .nein = some .nichtErfasst := by decide
 
 end AustrianLawLean.WRG.Wasserbuch124

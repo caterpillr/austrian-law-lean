@@ -26,7 +26,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: VwGH, Norm „WRG 1959 §138“ und Absätze davon mit Suchworten zu Verjährung, Duldung, Alternativauftrag, öffentlichem Interesse und Abs 4; OGH, Norm „WRG §138“. Nur Rechtssätze, nicht alle Treffer. Abgerufen am 26. Dezember 2026 (RIS OGD).
+Abgefragt: VwGH, Norm „WRG 1959 §138“ und Absätze davon mit Suchworten zu Verjährung, Duldung, Alternativauftrag, öffentlichem Interesse und Abs 4; OGH, Norm „WRG §138“. Nur Rechtssätze, nicht alle Treffer. Abgerufen am 26. und 27. Dezember 2026 (RIS OGD).
+* **VwGH 2004/07/0065 (16. 12. 2004; ECLI:AT:VWGH:2004:2004070065.X06), ebenso Ro 2015/07/0007 (25. 6. 2015; ECLI:AT:VWGH:2015:RO2015070007.J04):** »Auch die Aufrechterhaltung und Nutzung eines konsenslos bestehenden Zustandes stellt eine Übertretung von Bestimmungen des WRG 1959 iSd § 138 legcit dar.« Wer eine fremde Anlage behält und nutzt oder erhält, ist selbst Übertreter (`uebertreter`).
+* **VwGH 2000/07/0023 (23. 1. 2002; ECLI:AT:VWGH:2002:2000070023.X05):** »Für die "Aufrechterhaltung und Nutzung" eines konsenslos bestehenden Zustandes genügt es nicht, dass der Liegenschaftseigentümer den durch eine unzulässige Neuerung geschaffenen Zustand lediglich durch passives Verhalten bestehen lässt.«
+* **VwGH 2011/07/0112 (26. 1. 2012; ECLI:AT:VWGH:2012:2011070112.X01), ebenso Ra 2026/07/0073 (8. 9. 2026; ECLI:AT:VWGH:2026:RA2026070073.L01):** »Wurde aber der im Gefolge eines solchen Alternativauftrags gestellte Bewilligungsantrag rechtskräftig abgewiesen, kann dem öffentlichen Interesse an der Herstellung des gesetzmäßigen Zustands nur mehr durch Beseitigung der eigenmächtigen Neuerung Rechnung getragen werden.«
+* **VwGH Ro 2014/07/0105 (29. 1. 2015; ECLI:AT:VWGH:2015:RO2014070105.J03):** »Die subsidiäre Haftung des ursprünglichen Liegenschaftseigentümers nach § 31 Abs 4 WRG 1959 endet, wenn das Liegenschaftseigentum an einen Rechtsnachfolger übergeht.« Zum gleich gebauten § 31 Abs 4; deckt `frueherer` im Modell.
 * **VwGH 99/07/0136 (9. 3. 2000; ECLI:AT:VWGH:2000:1999070136.X02):** »da es eine "Verjährung" bezüglich konsensloser Zustände nicht gibt« Deshalb fragt keine Funktion hier nach dem Alter des Zustandes.
 * **VwGH Ra 2026/07/0073 (8. 9. 2026; ECLI:AT:VWGH:2026:RA2026070073.L02):** »Die Einreichung eines (unzulässigen) Bewilligungsantrages kann nicht ausreichend sein, um einen Alternativauftrag nach § 138 Abs. 2 WRG 1959 zu erfüllen.« Deckt `alternativauftragErfuellt`.
 * **VwGH Ro 2014/07/0086 (23. 10. 2014; ECLI:AT:VWGH:2014:RO2014070086.J01):** »Ein Alternativauftrag nach § 138 Abs. 2 WRG 1959 setzt weder ein Erfordernis im öffentlichen Interesse noch ein Verlangen eines Betroffenen voraus.« Deckt die Reihenfolge in `auftrag`.
@@ -50,21 +54,22 @@ Abgefragt: VwGH, Norm „WRG 1959 §138“ und Absätze davon mit Suchworten zu 
 
 ## Befunde
 
+* **Befund in Alltagssprache (`wrg_uebertreter138`):** Wer eine fremde Anlage ohne Bewilligung behält und nutzt oder erhält, ist selbst Übertreter; wer sie nur stehen lässt, ist es nach dem VwGH nicht.
 * **Befund in Alltagssprache (`wrg_auftrag138_stufen`):** Verlangt das öffentliche Interesse die Beseitigung oder verlangt sie ein Betroffener, bekommen Sie keine Wahl; sonst setzt die Behörde eine Frist, in der Sie nachträglich ansuchen oder beseitigen.
 * **Befund in Alltagssprache (`wrg_eigentuemer138_faelle`):** Als Liegenschaftseigentümer haften Sie für fremde Ablagerungen nur ersatzweise und nur unter engen Voraussetzungen.
 
 ## Spannungen
 
-### Ob die Aufrechterhaltung eines fremden Zustandes den Eigentümer primär verantwortlich macht
+### Genügt wissentliches Bestehenlassen für die eigene Verantwortung?
 **Art:** Höchstgericht
 
-**Stellen:** § 138 Abs 1 und 4 WRG, OGH RS0082388, VwGH 2004/07/0065
+**Stellen:** § 138 Abs 1 WRG, OGH RS0082388, VwGH 2000/07/0023
 
-**Wortlaut:** § 138 Abs 1 Satz 1 nennt „derjenige, der die Bestimmungen dieses Bundesgesetzes übertreten hat“; Abs 4 Satz 1 lässt den Auftrag an den Liegenschaftseigentümer nur ersatzweise zu (`NOR12143823`).
+**Wortlaut:** § 138 Abs 1 Satz 1 nennt „derjenige, der die Bestimmungen dieses Bundesgesetzes übertreten hat“ (`NOR12143823`).
 
-**Rechtsprechung:** OGH RS0082388 (1995): »muß sich der Liegenschaftseigentümer jene Neuerungen eines früheren Eigentümers zurechnen lassen, die er aufrecht erhält«. VwGH 2004/07/0065: die Novelle 1990 erlaubt die primäre Heranziehung nicht allein wegen der in Abs 4 genannten Verhaltensweisen.
+**Rechtsprechung:** OGH RS0082388 (1995) zu Neuerungen eines früheren Eigentümers: »die er aufrecht erhält, also wissentlich bestehen läßt«. VwGH 2000/07/0023 (2002): bloß passives Bestehenlassen genügt nicht. Beide nennen die Aufrechterhaltung als Grund, ziehen die Grenze aber verschieden.
 
-**Modell:** `WRG.Herstellung138.eigentuemerHaftung138` rechnet nach dem VwGH die Haftung des Eigentümers nur ersatzweise; dass er als Verursacher primär haftet, ist Sache des Sachverhalts.
+**Modell:** `WRG.Herstellung138.uebertreter` folgt für das Verwaltungsverfahren dem VwGH (Nutzung oder Erhaltung nötig).
 
 ### § 138 Abs 4: Genügt die Zustimmung allein?
 **Art:** Wortlaut
@@ -73,9 +78,9 @@ Abgefragt: VwGH, Norm „WRG 1959 §138“ und Absätze davon mit Suchworten zu 
 
 **Wortlaut:** „wenn er der Ablagerung zugestimmt oder sie freiwillig geduldet und ihm zumutbare Abwehrmaßnahmen unterlassen hat“ (`NOR12143823`).
 
-**Rechtsprechung:** VwGH 2000/07/0023: die bloße Zustimmung kann die Haftung begründen, wenn der Verursacher nicht herangezogen werden kann.
+**Rechtsprechung:** VwGH 2000/07/0023: die bloße Zustimmung »kann … nur dann haftungsbegründend wirken«, wenn der Verursacher nicht herangezogen werden kann. Das nennt eine notwendige Bedingung, nebenbei; ob unterlassene Abwehr dazukommen muss, war nicht zu entscheiden.
 
-**Modell:** `WRG.Herstellung138.voraussetzung` folgt dem VwGH (Zustimmung, oder Duldung samt Unterlassen). `WRG.Verunreinigung31.voraussetzungAbs4` lässt für den gleich gebauten Satz in § 31 Abs 4 die Zustimmung ohne Unterlassen offen.
+**Modell:** `WRG.Herstellung138.voraussetzung` rechnet beide Lesarten (Zustimmung allein, oder Zustimmung oder Duldung jeweils mit Unterlassen) und gibt `offen`, wo sie auseinandergehen, wie `WRG.Verunreinigung31.voraussetzungAbs4` für § 31 Abs 4.
 
 ## Nicht modelliert
 
@@ -87,7 +92,7 @@ Die angemessene Frist des Abs 2 bestimmt die Behörde; wann eine Frist gewahrt i
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 138 WRG, VwGH Ra 2026/07/0073, 2000/07/0023, OGH RS0082388 | `wrg_auftrag138_stufen`, `wrg_alternativ138_erfuellt`, `wrg_eigentuemer138_faelle`
+-- Modultabelle: §§ 138 WRG, VwGH Ra 2026/07/0073, 2004/07/0065, 2000/07/0023, OGH RS0082388 | `wrg_uebertreter138`, `wrg_auftrag138_stufen`, `wrg_alternativ138_erfuellt`, `wrg_eigentuemer138_faelle`
 
 namespace AustrianLawLean.WRG.Herstellung138
 
@@ -117,6 +122,10 @@ inductive Uebertretung where
 def betroffen (bestehendesRecht fischereiberechtigt einforstungsberechtigt : Wertung) : Wertung :=
   bestehendesRecht.oder (fischereiberechtigt.oder einforstungsberechtigt)
 
+/-- § 138 Abs 1 Satz 1: Wer hat „die Bestimmungen dieses Bundesgesetzes übertreten“? Wer selbst die Neuerung vorgenommen (gebaut oder bauen lassen) hat, und wer den konsenslosen Zustand behält und dazu nutzt oder erhält
+    (VwGH 2004/07/0065). Bloß passives Bestehenlassen genügt dem VwGH nicht (2000/07/0023); dann haftet der Eigentümer nur nach Abs 4. -/
+def uebertreter (selbstVorgenommen nutztOderErhaelt : Wertung) : Wertung := selbstVorgenommen.oder nutztOderErhaelt
+
 /-- Was die Behörde aufzutragen hat. -/
 inductive Auftrag where
   | keiner
@@ -133,7 +142,7 @@ inductive Auftrag where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 138 Abs 1 und 2: `verlangt`: jemand verlangt die Herstellung; `betroffene`: diese Person ist Betroffene nach Abs 6 (`betroffen`).
+/-- § 138 Abs 1 und 2: `uebertreten`: siehe `uebertreter`; `verlangt`: jemand verlangt die Herstellung; `betroffene`: diese Person ist Betroffene nach Abs 6 (`betroffen`).
     `abweichung`: die Neuerung ist eine Abweichung von einer bewilligten, noch nicht überprüften Anlage.
     @key p138/abs1/satz1
     @key p138/abs2 -/
@@ -188,7 +197,7 @@ def massnahme (art : Uebertretung) (unmoeglich unverhaeltnismaessig : Wertung) :
 inductive Reaktion where
   /-- Beseitigt oder die Arbeit nachgeholt. -/
   | hergestellt
-  /-- Ein zulässiger Antrag auf nachträgliche Bewilligung. -/
+  /-- Ein zulässiger Antrag auf nachträgliche Bewilligung. Wird er rechtskräftig abgewiesen, ist trotzdem zu beseitigen (VwGH 2011/07/0112). -/
   | zulaessigerAntrag
   | unzulaessigerAntrag
   | nichts
@@ -220,12 +229,15 @@ structure Eigentuemer where
   aufEigenemBodenAusdruecklichGestattet : Wertung
   vorteilDurchVerguetung : Wertung
 
-/-- § 138 Abs 4 Satz 1: die Voraussetzung in der Person, je nach Art: Gestattung bei Neuerung, Arbeit und Bodenverunreinigung; Zustimmung oder Duldung samt Unterlassen bei Ablagerungen (VwGH 2000/07/0023).
+/-- § 138 Abs 4 Satz 1: die Voraussetzung in der Person, je nach Art: Gestattung bei Neuerung, Arbeit und Bodenverunreinigung. Bei Ablagerungen zwei Lesarten (Zustimmung allein genügt, oder auch sie braucht unterlassene Abwehr); nur bei Übereinstimmung entschieden.
     Für Missstände und Messeinrichtungen nennt Abs 4 keine Haftung. -/
 def voraussetzung (art : Uebertretung) (a : Eigentuemer) : Wertung :=
   match art with
   | .neuerung | .unterlasseneArbeit | .bodenverunreinigung => a.ausdruecklichGestattet
-  | .ablagerung => a.zugestimmt.oder (a.freiwilligGeduldet.und a.zumutbareAbwehrUnterlassen)
+  | .ablagerung =>
+    let lesartA := a.zugestimmt.oder (a.freiwilligGeduldet.und a.zumutbareAbwehrUnterlassen)
+    let lesartB := (a.zugestimmt.oder a.freiwilligGeduldet).und a.zumutbareAbwehrUnterlassen
+    if lesartA = lesartB then lesartA else .offen
   | .missstaende | .messeinrichtung => .nein
 
 /-- Haftung für eine neue (`alt = false`) oder vor dem 1. Juli 1990 entstandene Sache. -/
@@ -263,6 +275,12 @@ def bewilligungsfrei (m : Massnahme) : Wertung :=
   | .sichern => .ja
   | .offen => .offen
   | .beseitigenOderNachholen | .missstaendeBeheben | .wiederherstellen => .offen
+
+/-- Selbst gebaut oder behalten und genutzt: Übertreter; nur stehen gelassen: nicht; unbekannt: offen. -/
+theorem wrg_uebertreter138 :
+    uebertreter .ja .nein = .ja ∧ uebertreter .nein .ja = .ja ∧ uebertreter .nein .nein = .nein ∧ uebertreter .offen .nein = .offen ∧ uebertreter .nein .offen = .offen ∧
+    auftrag stand (uebertreter .nein .ja) .neuerung .ja .nein .nein .nein .nein = some .nachAbs1 ∧
+    auftrag stand (uebertreter .nein .nein) .neuerung .ja .nein .nein .nein .nein = some .keiner := by decide
 
 /-- Öffentliches Interesse oder Verlangen eines Betroffenen führen zum Auftrag nach Abs 1, sonst bei Neuerung und Arbeit zum Alternativauftrag; scheidet die Bewilligung aus, nicht. -/
 theorem wrg_auftrag138_stufen :
@@ -304,7 +322,8 @@ theorem wrg_eigentuemer138_faelle :
     eigentuemerHaftung138 ⟨1999, 12, 31⟩ (some ⟨1990, 8, 1⟩) .neuerung .ja .eigentuemer (beispiel .nein .ja .nein .nein .nein .nein .nein) = none ∧
     eigentuemerHaftung138 ⟨2020, 1, 1⟩ (some ⟨2010, 1, 1⟩) .neuerung .ja .eigentuemer (beispiel .nein .ja .nein .nein .nein .nein .nein) = some .kann ∧
     eigentuemerHaftung138 ⟨2020, 1, 1⟩ (some ⟨2010, 1, 1⟩) .neuerung .ja .eigentuemer (beispiel .nein .nein .ja .ja .ja .nein .nein) = some .nicht ∧
-    eigentuemerHaftung138 ⟨2020, 1, 1⟩ (some ⟨2010, 1, 1⟩) .ablagerung .ja .eigentuemer (beispiel .nein .nein .ja .nein .nein .nein .nein) = some .kann ∧
+    eigentuemerHaftung138 ⟨2020, 1, 1⟩ (some ⟨2010, 1, 1⟩) .ablagerung .ja .eigentuemer (beispiel .nein .nein .ja .nein .nein .nein .nein) = some .offen ∧
+    eigentuemerHaftung138 ⟨2020, 1, 1⟩ (some ⟨2010, 1, 1⟩) .ablagerung .ja .eigentuemer (beispiel .nein .nein .ja .nein .ja .nein .nein) = some .kann ∧
     eigentuemerHaftung138 ⟨2020, 1, 1⟩ (some ⟨2010, 1, 1⟩) .ablagerung .ja .eigentuemer (beispiel .nein .nein .nein .ja .nein .nein .nein) = some .nicht ∧
     eigentuemerHaftung138 ⟨2020, 1, 1⟩ (some ⟨2010, 1, 1⟩) .ablagerung .nein .eigentuemer (beispiel .nein .ja .ja .ja .ja .ja .ja) = some .nicht ∧
     eigentuemerHaftung138 ⟨2020, 1, 1⟩ (some ⟨2010, 1, 1⟩) .ablagerung .ja .eigentuemer (beispiel .ja .ja .ja .ja .ja .ja .ja) = some .nicht ∧
@@ -317,8 +336,8 @@ theorem wrg_nachfolger138_faelle :
     eigentuemerHaftung138 ⟨2020, 1, 1⟩ (some ⟨2010, 1, 1⟩) .ablagerung .ja (.rechtsnachfolger .nein .ja) (beispiel .nein .ja .ja .ja .ja .ja .ja) = some .nicht ∧
     eigentuemerHaftung138 ⟨2020, 1, 1⟩ (some ⟨2010, 1, 1⟩) .neuerung .ja (.rechtsnachfolger .ja .ja) (beispiel .nein .ja .ja .ja .ja .ja .ja) = some .nicht ∧
     eigentuemerHaftung138 ⟨2020, 1, 1⟩ (some ⟨1990, 6, 30⟩) .ablagerung .ja .eigentuemer (beispiel .nein .nein .ja .nein .nein .nein .nein) = some .nicht ∧
-    eigentuemerHaftung138 ⟨2020, 1, 1⟩ (some ⟨1990, 6, 30⟩) .ablagerung .ja .eigentuemer (beispiel .nein .nein .ja .nein .nein .ja .ja) = some .kannBegrenzt ∧
-    eigentuemerHaftung138 ⟨2020, 1, 1⟩ none .ablagerung .ja .eigentuemer (beispiel .nein .nein .ja .nein .nein .ja .ja) = some .offen ∧
+    eigentuemerHaftung138 ⟨2020, 1, 1⟩ (some ⟨1990, 6, 30⟩) .ablagerung .ja .eigentuemer (beispiel .nein .nein .ja .nein .ja .ja .ja) = some .kannBegrenzt ∧
+    eigentuemerHaftung138 ⟨2020, 1, 1⟩ none .ablagerung .ja .eigentuemer (beispiel .nein .nein .ja .nein .ja .ja .ja) = some .offen ∧
     eigentuemerHaftung138 ⟨2020, 1, 1⟩ (some ⟨2030, 1, 1⟩) .ablagerung .ja .eigentuemer (beispiel .nein .nein .ja .nein .nein .nein .nein) = some .offen ∧
     eigentuemerHaftung138 ⟨2020, 1, 1⟩ (some ⟨2010, 1, 1⟩) .ablagerung .ja .frueherer (beispiel .nein .ja .ja .ja .ja .ja .ja) = some .nicht := by decide
 
@@ -330,8 +349,14 @@ theorem wrg_auftrag138_grenztage :
     eigentuemerHaftung138 ⟨2020, 1, 1⟩ none .ablagerung .nein .eigentuemer (beispiel .nein .nein .ja .nein .nein .nein .nein) = some .nicht ∧
     bewilligungsfrei .offen = .offen := by decide
 
-/-- Was am 1. Juli 1990 entsteht, ist kein Altfall: die Zustimmung genügt ohne Gestattung und Vorteil. -/
+/-- Was am 1. Juli 1990 entsteht, ist kein Altfall: Zustimmung samt unterlassener Abwehr genügt ohne Gestattung und Vorteil. -/
 theorem wrg_eigentuemer138_altfall_grenze :
-    eigentuemerHaftung138 ⟨2020, 1, 1⟩ (some ⟨1990, 7, 1⟩) .ablagerung .ja .eigentuemer (beispiel .nein .nein .ja .nein .nein .nein .nein) = some .kann := by decide
+    eigentuemerHaftung138 ⟨2020, 1, 1⟩ (some ⟨1990, 7, 1⟩) .ablagerung .ja .eigentuemer (beispiel .nein .nein .ja .nein .ja .nein .nein) = some .kann := by decide
+
+/-- Zustimmung ohne unterlassene Abwehr ist offen, ohne Zustimmung und Duldung nichts. -/
+theorem wrg_voraussetzung138_lesarten :
+    voraussetzung .ablagerung (beispiel .nein .nein .ja .nein .nein .nein .nein) = .offen ∧ voraussetzung .ablagerung (beispiel .nein .nein .ja .nein .ja .nein .nein) = .ja ∧
+    voraussetzung .ablagerung (beispiel .nein .nein .nein .ja .ja .nein .nein) = .ja ∧ voraussetzung .ablagerung (beispiel .nein .nein .nein .ja .nein .nein .nein) = .nein ∧
+    voraussetzung .ablagerung (beispiel .nein .nein .nein .nein .ja .nein .nein) = .nein := by decide
 
 end AustrianLawLean.WRG.Herstellung138
