@@ -657,9 +657,13 @@ import AustrianLawLean.BAO.Anzeigen
 import AustrianLawLean.BAO.AufzeichnungenUndKasse
 import AustrianLawLean.BAO.Befangenheit76
 import AustrianLawLean.BAO.Beschwerde
+import AustrianLawLean.BAO.Beweise166
 import AustrianLawLean.BAO.Datenschutz48e
 import AustrianLawLean.BAO.ErhebungUndNachweise
+import AustrianLawLean.BAO.Erklaerungspruefung161
 import AustrianLawLean.BAO.ErmessenUndZurechnung20
+import AustrianLawLean.BAO.Festsetzung198
+import AustrianLawLean.BAO.Feststellungen185
 import AustrianLawLean.BAO.Fristen
 import AustrianLawLean.BAO.Geheimhaltung48a
 import AustrianLawLean.BAO.GeltungUndEntstehung2
@@ -671,7 +675,9 @@ import AustrianLawLean.BAO.GewerbeUndBetriebsstaette28
 import AustrianLawLean.BAO.HaftungUndNachfolge12
 import AustrianLawLean.BAO.Saeumnis
 import AustrianLawLean.BAO.Satzung41
+import AustrianLawLean.BAO.Schaetzung184
 import AustrianLawLean.BAO.Schenkungsmeldung
+import AustrianLawLean.BAO.Selbstberechnet201
 import AustrianLawLean.BAO.SelbstberechneteAbgaben
 import AustrianLawLean.BAO.Verjaehrung
 import AustrianLawLean.BAO.Vertretung80
@@ -679,6 +685,7 @@ import AustrianLawLean.BAO.Verwaltungskostenbeitrag
 import AustrianLawLean.BAO.Wiederaufnahme
 import AustrianLawLean.BAO.WohnsitzUndSitz26
 import AustrianLawLean.BAO.Zahlungsfolgen
+import AustrianLawLean.BAO.Zeugen169
 import AustrianLawLean.BAO.Zustaendigkeit49
 import AustrianLawLean.Bauordnung
 import AustrianLawLean.Bauordnung.EinfriedungPhotovoltaikMonoton
@@ -2139,6 +2146,7 @@ import AustrianLawLean.Fragen.Sammlungen
 import AustrianLawLean.Fragen.SammlungenPflichten
 import AustrianLawLean.Fragen.SbgVeranstaltungsrecht
 import AustrianLawLean.Fragen.Schadenersatz
+import AustrianLawLean.Fragen.SchaetzungUndZeugenImSteuerverfahren
 import AustrianLawLean.Fragen.Schenkung
 import AustrianLawLean.Fragen.Schifffahrt
 import AustrianLawLean.Fragen.Schischulen
