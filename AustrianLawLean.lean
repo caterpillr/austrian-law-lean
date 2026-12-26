@@ -712,8 +712,13 @@ import AustrianLawLean.BgldBZG.Bienenstand
 import AustrianLawLean.BgldBZG.Strafen
 import AustrianLawLean.BgldBZG.Wanderung
 import AustrianLawLean.BgldBZG.Zucht
+import AustrianLawLean.BgldCampG.Anzeige
 import AustrianLawLean.BgldCampG.Begriff
+import AustrianLawLean.BgldCampG.Betrieb
 import AustrianLawLean.BgldCampG.Bewilligung
+import AustrianLawLean.BgldCampG.Mobilheimplatz
+import AustrianLawLean.BgldCampG.Strafen
+import AustrianLawLean.BgldCampG.Verfahren
 import AustrianLawLean.BgldFischG.Fischerkarte
 import AustrianLawLean.BgldFLG.Abfindung
 import AustrianLawLean.BgldFLG.Verfahren
@@ -1724,6 +1729,7 @@ import AustrianLawLean.Fragen.Bundespraesidentenwahl
 import AustrianLawLean.Fragen.Buschenschank
 import AustrianLawLean.Fragen.BuschenschankBetrieb
 import AustrianLawLean.Fragen.Campingplatz
+import AustrianLawLean.Fragen.CampingplatzBgld
 import AustrianLawLean.Fragen.CampingplatzKtnNoe
 import AustrianLawLean.Fragen.CampingplatzVerfahren
 import AustrianLawLean.Fragen.CampingplatzWeitere
