@@ -16,11 +16,12 @@ open AustrianLawLean.BBPG.Ruhegenuss
 
 open AustrianLawLean.BBPG.Ruhegenuss in
 /-- **Frage:** Ich bin Beamter der Österreichischen Bundesbahnen, habe am 1. September 2026 eine
-    ruhegenussfähige Gesamtdienstzeit von 30 Jahren erreicht und trete in den Ruhestand. Bekomme ich einen
-    Ruhegenuss von 64,58 Prozent der Berechnungsgrundlage?
+    ruhegenussfähige Gesamtdienstzeit von 20 Jahren erreicht (Dienstbeginn 2006) und trete in den Ruhestand. Bekomme ich
+    einen Ruhegenuss von 52,29 Prozent der Berechnungsgrundlage?
     **Antwort:** Ja, nach § 8 Abs 1 und 2 sind das 40 Prozent für die ersten zehn Jahre und 1,229 Prozent je weiteres
-    Jahr, also 64,58 Prozent. Der Monatssatz des § 8 Abs 1 ist dabei nicht berücksichtigt (Lesart). -/
-theorem frage_30_jahre : ruhegenuss ⟨2026, 9, 1⟩ .ohneUebergang 360 = .prozent 64580 := by decide
+    Jahr, also 52,29 Prozent. Der Monatssatz des § 8 Abs 1 ist dabei nicht berücksichtigt (Lesart), und ein Übergangsfall
+    oder ein Dienstunfall nach § 3a Abs 3 oder 4 liegt nicht vor (Annahme). -/
+theorem frage_20_jahre : ruhegenuss ⟨2026, 9, 1⟩ .ohneUebergang 240 = .prozent 52290 := by decide
 
 open AustrianLawLean.BBPG.Ruhegenuss in
 /-- **Frage:** Ich habe 9 Jahre und 6 Monate ruhegenussfähige Dienstzeit. Habe ich Anspruch auf einen Ruhegenuss?
@@ -31,7 +32,8 @@ theorem frage_neun_jahre_sechs_monate : ruhegenuss ⟨2026, 9, 1⟩ .ohneUeberga
 open AustrianLawLean.BBPG.Ruhegenuss in
 /-- **Frage:** Ich habe 9 Jahre und 5 Monate ruhegenussfähige Dienstzeit. Habe ich Anspruch auf einen Ruhegenuss?
     **Antwort:** Nein, nach § 6 Abs 2 bleiben fünf Monate unberücksichtigt, die Gesamtdienstzeit bleibt bei neun Jahren
-    und unter der Grenze von zehn Jahren des § 3a Abs 1. -/
+    und unter der Grenze von zehn Jahren des § 3a Abs 1. Vorausgesetzt ist, dass kein Dienstunfall nach § 3a Abs 4 vorliegt
+    (Annahme; sonst entfällt die Zehnjahresgrenze). -/
 theorem frage_neun_jahre_fuenf_monate : ruhegenuss ⟨2026, 9, 1⟩ .ohneUebergang 113 = .keinAnspruch := by decide
 
 open AustrianLawLean.BBPG.Ruhegenuss in
