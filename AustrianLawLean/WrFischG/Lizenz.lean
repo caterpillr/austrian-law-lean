@@ -45,6 +45,7 @@ Treffer, VfGH zwei, LVwG fünf. Nur LVwG-AV-555/001-2015 führt das Wiener Fisch
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20000446/p27a/abs3: Nachweis der Behinderung (‚insbesondere‘ ärztliches Attest) und seine Vorlage auf Verlangen; das Gesetz nennt an die Vorlage keine Rechtsfolge.
 * @nicht-modelliert 20000446/p28b/abs2: Bestellung der Prüfungskommissionen.
 * @nicht-modelliert 20000446/p28b/abs3: Zusammensetzung der Kommission.
 * @nicht-modelliert 20000446/p28b/abs4: Prüfungsgebiete.
@@ -116,6 +117,15 @@ structure Fischer where
   /-- Die Berechtigung der unmündigen Person ist in der Lizenz der Aufsichtsperson vermerkt. -/
   vermerkt : Bool
   deriving DecidableEq, Repr
+
+/-- § 27a Abs 2: Darf die assistierende Person neben den `schonUnterstuetzt` Personen noch eine weitere gleichzeitig
+    unterstützen? Höchstens eine zur selben Zeit.
+    @key p27a/abs2 -/
+def assistenzZulaessig (tag : Datum) (schonUnterstuetzt : Nat) : Option Bool :=
+  if Datum.lt tag stand27a then none else some (decide (schonUnterstuetzt = 0))
+
+example : assistenzZulaessig ⟨2018, 4, 14⟩ 0 = some true ∧ assistenzZulaessig ⟨2026, 5, 1⟩ 1 = some false ∧
+    assistenzZulaessig ⟨2018, 4, 13⟩ 0 = none := by decide
 
 /-- § 55 Abs 1: Braucht die Person eine eigene Lizenz? Bei Assistenz nach § 27a offen.
     @key p55/abs1 -/

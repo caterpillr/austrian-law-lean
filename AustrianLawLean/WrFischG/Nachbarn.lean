@@ -128,17 +128,17 @@ def befestigen (tag : Datum) (ausmass : Wertung) (eingefriedet : Bool) : Option 
 
 /-- § 40 Satz 1: Darf der Fischereiausübungsberechtigte außerhalb seines Fischwassers in den entlang davon auf fremdem Grund
     entstandenen Wasseransammlungen fischen? `ueberflutet`: während der Überflutung.
-    @key p40/satz1 -/
+    @key p40/t1/satz1 -/
 def fischenImUeberschwemmten (tag : Datum) (ausuebungsberechtigt ueberflutet langsDesWassers : Bool) : Option Bool :=
   if Datum.lt tag stand then none else some (ausuebungsberechtigt && ueberflutet && langsDesWassers)
 
 /-- § 40 Satz 2: Dürfen die Grundeigentümer die zurückgebliebenen Fische behalten? Erst nach Ablauf der Überflutung.
-    @key p40/satz2 -/
+    @key p40/t1/satz2 -/
 def eigentuemerAneignung (tag : Datum) (ueberflutungAbgelaufen aufSeinemGrund : Bool) : Option Bool :=
   if Datum.lt tag stand then none else some (ueberflutungAbgelaufen && aufSeinemGrund)
 
 /-- § 40 Satz 3: Vorkehrungen, die die Rückkehr der Fische behindern, sind verboten.
-    @key p40/satz3 -/
+    @key p40/t1/satz3 -/
 def sperreVerboten (tag : Datum) (grundeigentuemer behindertRueckkehr : Bool) : Option Bool :=
   if Datum.lt tag stand then none else some (grundeigentuemer && behindertRueckkehr)
 
