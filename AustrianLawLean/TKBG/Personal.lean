@@ -85,7 +85,8 @@ nicht für jene leitenden pädagogischen Fachkräfte, die diese Tätigkeit am 31
 ## Geltungsbeginn
 
 Gerechnet wird nur ab dem 1. September 2022 (§§ 32, 33; davor nicht gelesen) und für den Personaleinsatz ab dem 10. Juli
-2024 (§ 29). Früher gibt das Modell `none`. Der Stichtag ist bei § 29 und § 29a der Tag, an dem die Frage gestellt wird; bei
+2024 (§ 29). Die Funktionen mit `Option`-Ergebnis und Stichtag geben früher `none`; die reinen Rechenhilfen (etwa
+`abwesenheitZuMelden`, `alterZulaessig`, Erste Hilfe) prüfen keinen Tag. Der Stichtag ist bei § 29 und § 29a der Tag, an dem die Frage gestellt wird; bei
 § 32a der Tag der Aufnahme der Tätigkeit (*Lesart*: die Pflicht entsteht mit der Aufnahme, spätere Änderungen sind nicht
 übergeleitet). Zwischen 2022 und 2024 gab es für § 32a die Regel nach der Organisationsform.
 
@@ -178,7 +179,7 @@ def mindesteinsatz (stichtag : Datum) (g : Gruppenform) : Option Besetzung :=
     | .integration => ⟨2, 0⟩
 
 /-- § 49 Abs 13: In einer Integrationsgruppe darf anstelle einer weiteren Fachkraft eine Assistenzkraft stehen, die seit dem
-1. September 2014 in dieser Gruppe eingesetzt ist. `seit`: Beginn des Einsatzes in der Gruppe. -/
+1. September 2014 in dieser Gruppe eingesetzt ist. `seit`: Beginn des Einsatzes in der Gruppe. Geprüft wird nur die Kopfzahl; die Sonderqualifikation nach § 29 Abs 6 siehe `sonderfachkraefte`. -/
 def integrationBesetzt (stichtag seit : Datum) (b : Besetzung) : Option Bool :=
   if Datum.lt stichtag personalBeginn then none else
   some <| decide (2 ≤ b.fachkraefte) ||
@@ -205,15 +206,16 @@ inductive Abwesenheit where
 
 /-- § 29 Abs 9 und 10: Darf eine Person allein betreuen, solange die andere fehlt? `tage`: aufeinanderfolgende Öffnungstage.
 `assistenzSpringtEin`: die Assistenzkraft vertritt die gruppenführende Fachkraft (Abs 9; verlangt die Anordnung des Erhalters,
-nicht für Assistenzkräfte nach Abs 1a) statt umgekehrt (Abs 10). Vor der Novelle 2024 ist Ausbildung in Abs 9 und 10 nicht
-genannt und geht dort nur als sonstiger Grund (`none`: ob sie einer ist, ist nicht entschieden). `keineFachkraftVerfuegbar`: Nach Abs 11 Satz 3 darf eine Assistenzkraft als Vertretung herangezogen
-werden, wenn keine Fachkraft mit den Anstellungserfordernissen zur Verfügung steht; der Satz nennt keine Tagesgrenze. Wie er
-sich zu den fünf Tagen des Abs 9 verhält, ist nicht entschieden (`none`). -/
+nicht für Assistenzkräfte nach Abs 1a) statt umgekehrt (Abs 10). Vor der Novelle 2024 ist Ausbildung in Abs 9 nicht
+genannt (in Abs 10 schon) und geht dort nur als sonstiger Grund (`none`: ob sie einer ist, ist nicht entschieden). `keineFachkraftVerfuegbar`: Nach Abs 11 Satz 3 darf eine Assistenzkraft als Vertretung herangezogen
+werden, wenn keine Fachkraft mit den Anstellungserfordernissen zur Verfügung steht; der Satz nennt keine Tagesgrenze. Er verlangt weder eine
+Anordnung noch schließt er Assistenzkräfte nach Abs 1a aus. Wie er sich zu den Grenzen des Abs 9 (fünf Tage, Anordnung,
+nicht Abs 1a) verhält, ist nicht entschieden (`none`). -/
 def alleinvertretungZulaessig (stichtag : Datum) (assistenzSpringtEin anordnung abs1a keineFachkraftVerfuegbar : Bool)
     (g : Abwesenheit) (tage : Nat) : Option Bool :=
   if Datum.lt stichtag personalBeginn then none
-  else if Datum.lt stichtag novelle2024 && g == .ausbildung then none
-  else if assistenzSpringtEin && keineFachkraftVerfuegbar && decide (5 < tage) then none
+  else if assistenzSpringtEin && Datum.lt stichtag novelle2024 && g == .ausbildung then none
+  else if assistenzSpringtEin && keineFachkraftVerfuegbar && (decide (5 < tage) || !anordnung || abs1a) then none
   else some <| decide (tage ≤ 5) && (!assistenzSpringtEin || (anordnung && !abs1a))
 
 /-- § 29 Abs 11: Abwesenheiten von mehr als 20 aufeinanderfolgenden Öffnungstagen sind zu melden. -/
@@ -400,7 +402,10 @@ theorem alleinvertretung_faelle :
       alleinvertretungZulaessig novelle2024 false false false false .fortbildung 5 = some true ∧
       alleinvertretungZulaessig novelle2024 true true false false .ausbildung 2 = some true ∧
       alleinvertretungZulaessig ⟨2024, 11, 15⟩ true true false false .ausbildung 2 = none ∧
-      alleinvertretungZulaessig ⟨2024, 7, 9⟩ true true false false .krankheit 2 = none := by
+      alleinvertretungZulaessig ⟨2024, 7, 9⟩ true true false false .krankheit 2 = none ∧
+      alleinvertretungZulaessig ⟨2024, 8, 1⟩ false false false false .ausbildung 2 = some true ∧
+      alleinvertretungZulaessig novelle2024 true false false true .krankheit 1 = none ∧
+      alleinvertretungZulaessig novelle2024 true true true true .krankheit 1 = none := by
   decide
 
 /-- Meldung der Abwesenheit erst ab dem 21. Öffnungstag. -/

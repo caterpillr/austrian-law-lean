@@ -64,7 +64,8 @@ Leasingelements nach einer anderen Gemeindeordnung: OGH 25. Juni 2021, 8 Ob 103/
 ## Befunde
 
 * **Viertel, Drittel, Viertel (`OoeGO.Haushalt.kassenkredit_nie_ueber_drittel`, `darlehen_bis_drittel_frei`).** Kassenkredite
-  höchstens ein Viertel, mit Verordnung bis ein Drittel; Euro-Darlehen bis zu einem Drittel Gesamtschuld ohne Genehmigung.
+  höchstens ein Viertel, mit Verordnung bis ein Drittel; Ein Euro-Darlehen mit fixem oder EURIBOR-Zins, das nicht endfällig ist oder der Vorfinanzierung öffentlicher
+  Fördermittel dient, braucht bis zu einem Drittel Gesamtschuld keine Genehmigung.
 * **Schweigen der Aufsicht gilt als Genehmigung (`schweigen_genehmigt`),** nach drei Monaten ab vollständigem Antrag.
 
 ## Nicht modelliert

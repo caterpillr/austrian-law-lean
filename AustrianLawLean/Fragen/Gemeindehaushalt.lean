@@ -18,7 +18,7 @@ theorem frage_noe_kassenkredit_2026 :
     AustrianLawLean.NOeGO.Haushalt.kassenkreditZulaessig 150000000 1000000000 none false false 2026 ⟨2026, 3, 1⟩ = some .ja := by
   decide +kernel
 
-/-- **Frage:** Darf dieselbe Gemeinde 2027 wieder 1,5 Millionen Euro Kassenkredit aufnehmen?
+/-- **Frage:** Darf eine niederösterreichische Gemeinde mit 10 Millionen Euro Erträgen 2027 1,5 Millionen Euro Kassenkredit in Euro aufnehmen, nicht für Investitionen und ohne niedrigeren Satz des Gemeinderats?
 **Antwort:** Offen: § 79 Abs 1a NÖ GO nennt für 2027 16 %, nach § 126 Abs 6 tritt Abs 1a aber mit Ende 2026 außer Kraft; dann wären es 10 %. -/
 theorem frage_noe_kassenkredit_2027 :
     AustrianLawLean.NOeGO.Haushalt.kassenkreditZulaessig 150000000 1000000000 none false false 2027 ⟨2027, 3, 1⟩ = some .offen := by

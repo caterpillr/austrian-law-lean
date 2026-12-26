@@ -76,12 +76,12 @@ lit d zu entziehen. Ein Landesverwaltungsgericht, kein Höchstgericht.
 LVwG Tirol, 31. Jänner 2023, LVwG-2022/32/1972-11 (ECLI:AT:LVWGTI:2023:LVwG.2022.32.1972.11): Die Entscheidung über die
 Errichtungsanzeige fällt weg, wenn die Anzeige zurückgezogen wird; der Versagungsbescheid war ersatzlos zu beheben.
 
-Abgefragt am 26. Dezember 2026 (RIS, Suchworte ‚Kinderbildungs- und Kinderbetreuungsgesetz‘, Entscheidungstexte von LVwG,
-VwGH und VfGH); zu §§ 12, 14, 17 und 43 wurde keine weitere einschlägige Entscheidung ausgewertet.
-
 LVwG Tirol, 1. Februar 2023, LVwG-2022/32/2983-4 (ECLI:AT:LVWGTI:2023:LVwG.2022.32.2983.4): Auch bei der Nutzungsänderung nach
 § 12 Abs 6 fällt die Zuständigkeit zur Entscheidung weg, wenn die Anzeige zurückgezogen wird; der Bescheid war ersatzlos zu
 beheben.
+
+Abgefragt am 26. Dezember 2026 (RIS, Suchworte ‚Kinderbildungs- und Kinderbetreuungsgesetz‘, Entscheidungstexte von LVwG,
+VwGH und VfGH); zu §§ 12, 14, 17 und 43 wurde keine weitere einschlägige Entscheidung ausgewertet.
 
 ## Befunde
 
@@ -135,7 +135,7 @@ def beginn2023 : Datum := ⟨2023, 9, 1⟩
 (2,5 m² = 250 dm²). Die Höchstzahl der Gruppe nach § 10 kommt daneben. -/
 def hoechstzahlNachFlaeche (flaecheDm2 : Nat) : Nat := flaecheDm2 / 250
 
-/-- Reicht die Bodenfläche für die Kinderzahl? -/
+/-- Ist die Mindestfläche je Kind eingehalten? Die erforderliche Größe nach § 12 Abs 2 lit a kann darüber liegen. -/
 def flaecheReicht (flaecheDm2 kinder : Nat) : Bool := decide (250 * kinder ≤ flaecheDm2)
 
 /-! ## Fristen -/
@@ -170,7 +170,7 @@ inductive Stand where
   | offen
   deriving DecidableEq, Repr
 
-/-- Fristfiktion: `ende` ist der rechnerisch letzte Tag der Prüffrist, `erledigt` der Tag eines untersagenden Bescheids. -/
+/-- Fristfiktion: `ende` ist der rechnerisch letzte Tag der Prüffrist, `erledigt` der Tag der Erlassung (Zustellung) eines untersagenden Bescheids. -/
 def fiktion (ende : Datum) (erledigt : Option Datum) (heute : Datum) : Stand :=
   if ende.jahr < 2000 || heute.jahr < 2000 then .offen else
   let e := Ende.aus ende.toTag (fristendeAvg33 ende).toTag

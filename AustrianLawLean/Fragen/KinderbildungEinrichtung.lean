@@ -16,7 +16,7 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 open AustrianLawLean.TKBG.Personal in
-/-- **Frage:** Reichen in Tirol für eine Kleinkindergartengruppe im Jahr 2026 eine pädagogische Fachkraft ohne Assistenzkraft?
+/-- **Frage:** Reicht in Tirol für eine Kleinkindergartengruppe im Jahr 2026 eine pädagogische Fachkraft ohne Assistenzkraft?
     **Antwort:** Ja, das ist der Mindesteinsatz (§ 29 Abs 4 Satz 2); in einer Kindergartengruppe braucht es zusätzlich eine
     Assistenzkraft. -/
 theorem frage_kleinkindergarten :
@@ -24,7 +24,7 @@ theorem frage_kleinkindergarten :
   decide
 
 open AustrianLawLean.TKBG.Personal in
-/-- **Frage:** Darf die Assistenzkraft die kranke Gruppenführung sechs Öffnungstage lang allein vertreten?
+/-- **Frage:** Darf in Tirol die Assistenzkraft die kranke Gruppenführung sechs Öffnungstage lang allein vertreten?
     **Antwort:** Nein nach der Befugnis des § 29 Abs 9 (höchstens fünf aufeinanderfolgende Öffnungstage, auf Anordnung des
     Erhalters). Steht keine Fachkraft zur Vertretung zur Verfügung, ist es wegen Abs 11 Satz 3 offen. -/
 theorem frage_vertretung :
@@ -34,7 +34,7 @@ theorem frage_vertretung :
   decide
 
 open AustrianLawLean.TKBG.Personal in
-/-- **Frage:** Muss eine leitende pädagogische Fachkraft, die 2026 die Leitung neu übernimmt, den Lehrgang in
+/-- **Frage:** Muss in Tirol eine leitende pädagogische Fachkraft, die 2026 die Leitung neu übernimmt, den Lehrgang in
     Führungsmanagement schon bei der Übernahme absolviert haben?
     **Antwort:** Nein, sie hat fünf Jahre ab Aufnahme Zeit (§ 33 Abs 2), wenn sie die Anstellungserfordernisse und drei
     Jahre Praxis hat. -/
@@ -60,12 +60,12 @@ theorem frage_land_erhalter :
   decide
 
 open AustrianLawLean.TKBG.Errichtung in
-/-- **Frage:** Genügt ein Gruppenraum mit 48 m² für 20 Kinder?
+/-- **Frage:** Genügt in Tirol ein Gruppenraum mit 48 m² für 20 Kinder?
     **Antwort:** Nein, es braucht mindestens 2,5 m² je Kind, also 50 m² (§ 12 Abs 2 lit a). -/
 theorem frage_raum : flaecheReicht 4800 20 = false ∧ flaecheReicht 5000 20 = true := by decide
 
 open AustrianLawLean.TKBG.Errichtung in
-/-- **Frage:** Gilt die Errichtung am 5. Mai 2026 als genehmigt, wenn die Landesregierung die vollständige Anzeige vom 2. März
+/-- **Frage:** Gilt die Errichtung am 5. Mai 2026 als genehmigt, wenn die Tiroler Landesregierung die vollständige Anzeige vom 2. März
     2026 bis dahin nicht bescheidmäßig erledigt hat?
     **Antwort:** Ja (§ 13 Abs 5). Das rechnerische Ende der zwei Monate, der 2. Mai 2026, ist ein Samstag; am 4. Mai ist es
     offen, weil die Frist dann nach § 33 Abs 2 AVG noch laufen kann. -/
@@ -74,7 +74,7 @@ theorem frage_fiktion :
   decide
 
 open AustrianLawLean.TKBG.Errichtung in
-/-- **Frage:** Darf die Landesregierung den Betrieb wegen eines unbehebbaren Mangels, der das Kindeswohl erheblich und
+/-- **Frage:** Darf die Tiroler Landesregierung den Betrieb wegen eines unbehebbaren Mangels, der das Kindeswohl erheblich und
     unmittelbar gefährdet, befristet untersagen statt die Genehmigung zu entziehen?
     **Antwort:** Nein: Die Untersagung nach § 42 Abs 2 setzt einen behebbaren Mangel voraus, die Genehmigung ist zu entziehen
     (§ 42 Abs 3 lit d; so auch LVwG Tirol, LVwG-2014/32/2243-2). -/
@@ -83,7 +83,7 @@ theorem frage_unbehebbar :
   decide
 
 open AustrianLawLean.TKBG.Strafen in
-/-- **Frage:** Droht einem Erhalter, der ohne Genehmigung Tagesbetreuung ausübt, eine Strafe von mehr als 700 Euro?
+/-- **Frage:** Droht in Tirol einem Erhalter, der ohne Genehmigung Tagesbetreuung ausübt, eine Strafe von mehr als 700 Euro?
     **Antwort:** Nein, höchstens 700 Euro (§ 48 Abs 2 lit a). -/
 theorem frage_strafe : hoechststrafe ⟨2026, 3, 1⟩ .tagesbetreuung = some 70000 := by decide
 

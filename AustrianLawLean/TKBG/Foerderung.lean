@@ -42,8 +42,10 @@ anderen Gemeinden als der Standortgemeinde betreut werden.“
 
 ## Geltungsbeginn
 
-Gerechnet wird mit dem Fördertag (`stichtag`): vor dem 1. September 2022 galten Beträge in Euro (`LTI40046687`), das
-Modell gibt dort `none`; bis 31. Dezember 2026 gilt die Entlohnungsstufe 6, ab 1. Jänner 2027 die Stufe 8. Eine
+Gerechnet wird mit dem Fördertag (`stichtag`): vor dem 1. September 2022 galten Beträge in Euro (`LTI40046687`), die
+Tabelle des Modells (`beitragGruppe`, `foerderungImKindergartenjahr` für private und gemeindliche Erhalter) gibt dort `none`
+(für Bund und Land gibt die Summe ohne Tagesprüfung 0; die Zuschläge und `zusatzfoerderung` prüfen keinen Tag, und
+`beitragAusserhalb` prüft auch § 38 Abs 2 nicht); bis 31. Dezember 2026 gilt die Entlohnungsstufe 6, ab 1. Jänner 2027 die Stufe 8. Eine
 Übergangsregel für das Kindergartenjahr 2026/27, das beide Fassungen berührt, steht in keiner der gelesenen Bestimmungen;
 das Modell nimmt je Tag die an ihm geltende Fassung (*Lesart*).
 

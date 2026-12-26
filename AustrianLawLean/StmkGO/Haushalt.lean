@@ -154,8 +154,10 @@ example : verfuegbar 1 10000000 7000000 ⟨2026, 1, 2⟩ = some 10000000 ∧
 
 /-! ## § 78: Nachtragsvoranschlag -/
 
-/-- § 78 Abs 2: Verpflichtet Abs 2 den Bürgermeister, einen Nachtragsvoranschlag vorzulegen (`nein`: nicht nach Abs 2)? `ausgleich` ist Z 1 (erheblich negatives Nettoergebnis),
-`zusatz` die zusätzlichen Mittelverwendungen, `aufwendungen` und `auszahlungen` die Gesamtaufwendungen und Gesamtauszahlungen in
+/-- § 78 Abs 2: Verpflichtet Abs 2 den Bürgermeister, einen Nachtragsvoranschlag vorzulegen (`nein`: nicht nach Abs 2)? `ausgleich` ist die ganze Z 1 (erheblich negatives
+Nettoergebnis trotz Ausnutzung jeder Sparmöglichkeit, und der Ausgleich oder die Vermeidung des höheren Fehlbetrags ist nur
+durch eine Änderung des Voranschlages möglich, lit a oder b),
+`zusatz` die zusätzliche Mittelverwendung bei einer einzelnen Voranschlagsstelle (Z 2; Stellen nicht zusammenzählen), `aufwendungen` und `auszahlungen` die Gesamtaufwendungen und Gesamtauszahlungen in
 Cent (Z 2; an welcher Größe gemessen wird, sagt „oder“ nicht: liegt der Zusatz nur bei einer über 1 %, `offen`), `neueInvestition` Z 3. -/
 def nachtragPflichtAbs2 (ausgleich : Wertung) (zusatz aufwendungen auszahlungen : Nat) (neueInvestition : Bool) (stichtag : Datum) :
     Option Wertung :=
@@ -214,7 +216,8 @@ inductive Geschaeft where
   | darlehensGewaehrung (wert : Nat)
   | haftung (wert : Nat)
   | leasing (wert : Nat) (belastungUnbedenklich : Wertung)
-  | derivat
+  /-- Z 6: derivatives Finanzgeschäft mit Grundgeschäft (ohne Grundgeschäft ist es nach § 81a Abs 1 verboten). -/
+  | derivatMitGrundgeschaeft
   | beteiligung (anteilBasispunkte : Nat) (beherrschung errichtung : Bool)
   | verzichtHypothek (forderung : Nat)
   | verzichtDienstbarkeit (wert : Nat)
@@ -238,7 +241,7 @@ def frei (g : Geschaeft) (b : Bezug) : Wertung :=
   | .darlehensGewaehrung _ => .nein
   | .haftung _ => .nein
   | .leasing w a => Wertung.und (Wertung.ofBool (imAnteil w b.sachanlagen 3 100)) a
-  | .derivat => .nein
+  | .derivatMitGrundgeschaeft => .nein
   | .beteiligung anteil beherrschung errichtung => Wertung.ofBool (decide (anteil ≤ 2000) && !beherrschung && !errichtung)
   | .verzichtHypothek f => Wertung.ofBool (imAnteil f b.forderungen 1 100)
   | .verzichtDienstbarkeit w => Wertung.ofBool (imAnteil w b.sachanlagen 1 100)
@@ -275,7 +278,7 @@ example : genehmigungNoetig (.darlehensAufnahme 30000000 .ja) ⟨1000000000, 100
     genehmigungNoetig (.forderungsGeschaeft 1000001) ⟨0, 100000000, 0⟩ ⟨2026, 3, 1⟩ = some .ja ∧
     genehmigungNoetig .jedenfallsFrei ⟨0, 0, 0⟩ ⟨2026, 3, 1⟩ = some .nein ∧
     genehmigungNoetig (.finanzinstrument 1 true) ⟨0, 0, 100⟩ ⟨2026, 3, 1⟩ = some .offen ∧
-    genehmigungNoetig .derivat ⟨0, 0, 0⟩ ⟨2026, 2, 26⟩ = none ∧
+    genehmigungNoetig .derivatMitGrundgeschaeft ⟨0, 0, 0⟩ ⟨2026, 2, 26⟩ = none ∧
     entscheidungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ false ⟨2026, 3, 2⟩ = some .ja ∧
     entscheidungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ false ⟨2026, 3, 2⟩ = some .nein ∧
     entscheidungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ true ⟨2026, 3, 2⟩ = some .ja := by decide +kernel

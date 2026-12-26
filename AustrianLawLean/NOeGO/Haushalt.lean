@@ -77,16 +77,19 @@ nicht der Vertragspartner; alte Fassung).
   (`gemeinderat_senkt_nur`).
 * **Widerspruch ab 2027 (mutmaßlicher Fehler im Text).** § 126 Abs 6 setzt Abs 1a mit Ende 2026 außer Kraft, obwohl Abs 1a
   Sätze für die Jahre danach nennt. Zwischen 10 % und dem Satz des Abs 1a ist ein Kassenkredit ab 2027 daher `offen`; bis
-  10 % ist er jedenfalls zulässig (`bis_zehn_prozent_sicher`).
+  10 % ist er in Euro, nicht für Investitionen und ohne niedrigeren Satz des Gemeinderats jedenfalls zulässig
+  (`bis_zehn_prozent_sicher`).
 * **Nach Erreichen der 10 % hilft keine kleine Maßnahme mehr (`ueber_zehn_immer`).** Jedes weitere Darlehen braucht dann die
   Genehmigung, auch ein kleines, außer es ist nach Abs 4 befreit.
 * **Verkauf unter dem Gutachtenswert (`verkauf_unter_wert_nicht_befreit`).** Auch wenige Prozent darunter sind nicht befreit.
 
 ## Nicht modelliert
 
+* Die Ausnahme des § 90 Abs 1 Z 1 (Baurecht nach dem NÖ Wohnungsförderungsgesetz 2005 samt Nebenrechten) ebenso: Sie ist
+  Teil von `Massnahme.befreit`. `genehmigungNoetig` prüft das Fremdwährungsverbot des § 69d Abs 2 nicht.
 * § 90 Abs 4 Z 2 bis 11 im Einzelnen (Förderdarlehen, Wasser und Abfall, Gemeindeverbände, Breitband): die Befreiung ist eine
   Wertung des Aufrufers (`Massnahme.befreit`).
-* § 90 Abs 5 und 6 (Versagungsgründe), Abs 7 letzter Satz (Frist ab Stellungnahme oder ab den Unterlagen).
+* § 90 Abs 5 und 6 (Versagungsgründe).
 * § 73 Abs 3 bis 6, § 74 (Ermächtigung ohne Voranschlag), § 75, § 76, § 77 (Voraussetzungen und Laufzeit), § 78 (Gewähren von
   Darlehen und Haftungen), § 83 Abs 1 bis 4 und 6.
 
@@ -242,7 +245,8 @@ inductive Art where
   deriving DecidableEq, Repr
 
 /-- Eine Maßnahme nach § 90 Abs 1. `vorher` ist die Summe der schon getätigten, nicht befreiten Maßnahmen nach Z 2 und 3 im
-Finanzjahr; `befreit` sagt, ob eine Ausnahme des Abs 4 greift. -/
+Finanzjahr; `befreit` sagt, ob eine Ausnahme greift: die des Abs 1 Z 1 (Baurecht nach dem NÖ Wohnungsförderungsgesetz 2005 samt
+damit zusammenhängenden Vorkaufsrechten, Wiederkaufsrechten, Reallasten oder Dienstbarkeiten) oder eine des Abs 4. -/
 structure Massnahme where
   art : Art
   wert : Nat
@@ -330,7 +334,7 @@ def alsErteilt (einlangen tag : Datum) (entschieden : Bool) (gehoer : Gehoer) (s
        | .keines => Wertung.nicht (binnenMonaten einlangen tag 3)
        | .ohneUnterlagen => Wertung.nicht (binnenMonaten einlangen tag 6)
        | .unterlagenAngefordert none => .nein
-       | .unterlagenAngefordert (some b) => Wertung.nicht (binnenMonaten b tag 3))
+       | .unterlagenAngefordert (some b) => if Datum.lt tag b then .nein else Wertung.nicht (binnenMonaten b tag 3))
 
 /-- Nach einer Entscheidung der Landesregierung gibt es keine Fiktion. -/
 theorem entschieden_keine_fiktion (e t s : Datum) (g : Gehoer) : alsErteilt e t true g s ≠ some .ja := by

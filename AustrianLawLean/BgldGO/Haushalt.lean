@@ -79,7 +79,7 @@ open AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
 
 /-! ## § 74: Kassenkredite -/
 
-/-- § 74 und § 61 Abs 4 (kein Fremdwährungsrisiko): `einzahlungen` sind die veranschlagten Einzahlungen ohne die Projekte des Investitionsnachweises. -/
+/-- § 74 und § 61 Abs 4 (kein Fremdwährungsrisiko): `betrag` ist die Gesamtsumme aller Kassenkredite (§ 74 Abs 3), `einzahlungen` sind die veranschlagten Einzahlungen ohne die Projekte des Investitionsnachweises. -/
 def kassenkreditZulaessig (betrag einzahlungen : Nat) (fuerProjekt fremdwaehrungsrisiko : Bool) (stichtag : Datum) : Option Bool :=
   seit ⟨2023, 1, 1⟩ stichtag (!fuerProjekt && !fremdwaehrungsrisiko && imAnteil betrag einzahlungen 1 6)
 
@@ -183,7 +183,9 @@ example : abschlussAnGemeinderat 2026 ⟨2027, 3, 31⟩ ⟨2027, 1, 1⟩ = some 
 
 /-- § 87 Abs 2 Z 1 bis 7. Bei der Verpfändung zählt `landesDarlehen`: Darlehen des Landes oder eines von diesem eingerichteten
 Fonds (nicht des Bundes). Bei Darlehen und Haftungen heißt `foerderung`: vom Bund, Land oder einem von ihnen eingerichteten
-Fonds zu Förderungszwecken gewährt (bei Darlehen auch für ein Kindergarten- oder Schulbauprogramm mit Förderung). -/
+Fonds zu Förderungszwecken gewährt (bei Darlehen auch für ein Kindergarten- oder Schulbauprogramm mit Förderung). Bei Z 6 gilt
+die Förderausnahme nur für Haftungen für Darlehen; für Schuldbeitritt, Schuldübernahme und Wechselverbindlichkeiten ist
+`foerderdarlehen := false` anzugeben. -/
 inductive Geschaeft where
   | erwerbEntgeltlich (mitFremdmitteln : Bool)
   | veraeusserungUnentgeltlich (trennstueck : Bool)
