@@ -31,7 +31,7 @@ Zu § 32 nicht abgefragt.
   Fruchtfolgen liegt die Grenze bei 210 kg (`mit_gruendeckung_hoehere_grenze`), auf Gartenbauflächen gilt die lit f nicht.
 ## Nicht modelliert
 
-* Der Stoffbegriff und die Beeinträchtigung der Beschaffenheit (§ 32 Abs 1), die übrigen Bewilligungstatbestände des § 32 Abs 2 bis 4, die Auflagen und das Verfahren, Entschädigung (§ 117).
+* Die Beeinträchtigung der Beschaffenheit (§ 32 Abs 1) und die übrigen Bewilligungstatbestände des § 32 Abs 2 bis 4 (siehe `WRG.Einwirkungen32`), die Auflagen und das Verfahren, Entschädigung (§ 117).
 * Die Anordnung wasserpolizeilicher Maßnahmen, Fristen, Strafen (siehe `WRG.Strafen`).
 
 Keine Rechtsauskunft. Siehe README.

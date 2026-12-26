@@ -113,9 +113,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/WRG/Anlagen.lean"
+        "AustrianLawLean/WRG/Anlagen.lean",
+        "AustrianLawLean/WRG/Einwirkungen32.lean"
       ],
-      "notiz": "Fassung seit 31.3.2011: Düngung 175 bzw. 210 kg Stickstoff je Hektar und Jahr (Abs 2 lit f)"
+      "notiz": "Fassung seit 31.3.2011: Düngung 175 bzw. 210 kg Stickstoff je Hektar und Jahr (Abs 2 lit f)",
+      "historisch": [
+        "NOR40080276"
+      ]
     },
     {
       "kurz": "WRG",
@@ -833,6 +837,206 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/WRG/Instandhaltung47.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40044091",
+      "hash": "sha256:ceaf9cb3c0817552852ed6b6ea194526a7c264cd2c61c1b07b7cb9797ffea224",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Gewaesserziele30.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "30a",
+      "dokumentnummer": "NOR40127541",
+      "hash": "sha256:f182742af8ff949d9908797b8a33d3bff8282d425244487afc26b351924facbc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Gewaesserziele30.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "30c",
+      "dokumentnummer": "NOR40127542",
+      "hash": "sha256:1d392eca8af4d9e50e9f83fba6c12ffea475a588e04017821542cc368957e0f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Gewaesserziele30.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "30d",
+      "dokumentnummer": "NOR40127543",
+      "hash": "sha256:76b1ca20050f27724c68e496b3995f59ba670f4820b9d16e4d76be012b087f2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Gewaesserziele30.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "30b",
+      "dokumentnummer": "NOR40044093",
+      "hash": "sha256:0bc65eb5ace3e8f4fe27e8c15b00d72997190854ffdad503df4483c13375d809",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Zielausnahmen30b.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "30e",
+      "dokumentnummer": "NOR40151482",
+      "hash": "sha256:3be4922fc9e892fc7cdc3f562a2c9f6f8756cb6f968cbd50e463ab3ca7d06d5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Zielausnahmen30b.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "30f",
+      "dokumentnummer": "NOR40044097",
+      "hash": "sha256:88792d3f4ae4a42b68b9acb1172096dca07ebefdc1eb21c164abacd103a7ded5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Zielausnahmen30b.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "30g",
+      "dokumentnummer": "NOR40044098",
+      "hash": "sha256:e92598126dc38bec85885f786d41ff817f0cdab756c42c86ba686aea81804eb6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Zielausnahmen30b.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40036028",
+      "hash": "sha256:e14788e3c6d62548d0f3e26e464d8a0cadad726a08496537af0a30dd385a0661",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Verunreinigung31.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "31a",
+      "dokumentnummer": "NOR40127544",
+      "hash": "sha256:2367e44dac7a4c5ac02a208d365b81749966d7d74cf7d46f22369b014b1eb30e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Lageranlagen31a.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "31d",
+      "dokumentnummer": "NOR40023241",
+      "hash": "sha256:5adf40328dfad881d1c2704677ebf7a37c74b115f204d0d1ffe161de6e7b0f05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Lageranlagen31a.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "31c",
+      "dokumentnummer": "NOR40151483",
+      "hash": "sha256:b57b63eb7e0baa1edbe6e0cf628594ad9cbf49c892fa43b0874346192d469527",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Erdwaerme31c.lean"
+      ],
+      "historisch": [
+        "NOR40023240",
+        "NOR40080275",
+        "NOR40127545"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "32a",
+      "dokumentnummer": "NOR40127547",
+      "hash": "sha256:928ecb707fe062d406f4be2c2c497ad3df68a27ba9f27791af9cdd8fc7c09a32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Einwirkungen32.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "32b",
+      "dokumentnummer": "NOR40151484",
+      "hash": "sha256:a15652660c6b81f24aaf75aa05629ba7837167ae6b022fcff54dc0484d714795",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Einwirkungen32.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40044106",
+      "hash": "sha256:899d7d91d0ebbca8ddff85760a7e750105543971afe8e56d42c1169490bcb587",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Einwirkungen32.lean"
       ]
     }
   ],

@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
+import rechtsprechung  # noqa: E402
 import zitate  # noqa: E402
 
 
@@ -139,6 +140,36 @@ class TestZitateJudikaturOffline(unittest.TestCase):
             with contextlib.redirect_stdout(puffer):
                 fehler = zitate.pruefen(lean, quellen_dir=basis / "leer", judikatur_dir=jud_dir)
             self.assertEqual(fehler, 0, puffer.getvalue())
+
+    def test_gleiche_ecli_beide_texte_in_jeder_reihenfolge(self) -> None:
+        # Beim VfGH haben Rechtssatz und Entscheidung dieselbe ECLI: Zitate aus beiden gelten, egal welche Datei zuerst kommt.
+        ecli = "ECLI:AT:VFGH:2020:G1.2020"
+        satz = {"id": "JFR_X_01", "dokumenttyp": "Rechtssatz", "rs": [], "ecli": ecli,
+                "text": {"Rechtssatz": "Der Leitsatz steht nur in der Sammlung der Rechtssätze."}}
+        entscheidung = {"id": "JFT_X_00", "dokumenttyp": "Text", "rs": [], "ecli": ecli,
+                        "text": {"Spruch": "Die Aufhebung tritt mit Ablauf des 31. Juli 2021 in Kraft."}}
+        for reihenfolge in ([satz, entscheidung], [entscheidung, satz]):
+            idx = rechtsprechung.index_aus(reihenfolge)
+            text = rechtsprechung.volltext(idx[ecli])
+            self.assertIn("Der Leitsatz steht nur", text)
+            self.assertIn("Die Aufhebung tritt", text)
+            self.assertEqual(idx[ecli]["dokumenttyp"], "Text")
+            self.assertEqual(rechtsprechung.volltext(idx["JFR_X_01"]), satz["text"]["Rechtssatz"])   # einzeln bleibt einzeln
+            self.assertEqual(rechtsprechung.volltext(idx["JFT_X_00"]), entscheidung["text"]["Spruch"])
+        self.assertEqual(rechtsprechung.index_aus([satz, entscheidung]), rechtsprechung.index_aus([entscheidung, satz]))
+        # Dieselbe Dokumentnummer aus zwei Zwischenspeichern: einmal, der letzte Eintrag gilt.
+        neu = {**satz, "text": {"Rechtssatz": "Neuere Fassung des Leitsatzes."}}
+        self.assertEqual(rechtsprechung.volltext(rechtsprechung.index_aus([satz, neu])[ecli]), "Neuere Fassung des Leitsatzes.")
+        with tempfile.TemporaryDirectory() as tmp:
+            basis = Path(tmp)
+            for e in (satz, entscheidung):
+                self._schreibe_dok(basis / "judikatur", e)
+            zitate.OFFLINE = True
+            richtig = "„Der Leitsatz steht nur in der Sammlung der Rechtssätze.“ „Die Aufhebung tritt mit Ablauf des 31. Juli 2021 in Kraft.“"
+            n, ausgabe = self._pruefe(self._lean(basis, f"NOR12345678 {ecli}: {richtig}\n"), basis)
+            self.assertEqual(n, 0, ausgabe)
+            n, ausgabe = self._pruefe(self._lean(basis, f"NOR12345678 {ecli}: {richtig.replace('2021', '2022')}\n"), basis)
+            self.assertEqual(n, 1, ausgabe)
 
     def test_verfaelschtes_rechtssatzzitat_wird_gemeldet(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
