@@ -114,6 +114,7 @@ SOLL = [
     ("gewerbe", "§ 8 Gewerbeordnung", "NOR40032551", "GewO/Voraussetzungen8", "fed8f2471e"),
     ("beamte", "§ 4 Beamten-Dienstrechtsgesetz", "NOR40185488", "BDG/Ernennung", "e37df412bf"),
     ("wanderfuehrerVbg", "§ 23 Vorarlberger Bergführergesetz", "LVB40039724", "VbgBergfG/Wanderfuehrer", "fff46590fb"),
+    ("assistenzKinderbetreuungVbg", "§ 14 Vorarlberger Kinderbildungs- und -betreuungsgesetz", "LVB40043017", "VbgKBBG/Personal", "2ed064e9e2"),
     ("bergsportfuehrerSbg", "§ 9 + § 10 Salzburger Bergsportführergesetz", "LSB40015805 LSB40015806", "SbgBSFG/Ausbildung", "ff075a54bd"),
     ("lebendspende", "§ 8 Organtransplantationsgesetz", "NOR40144657", "OTPG/Lebendspende", "d386ef9399"),
     ("sterbeverfuegung", "§ 6 Sterbeverfügungsgesetz", "NOR40279540", "StVfG/Errichtung", "b546ed8da4"),
@@ -178,7 +179,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "cb74f547fc379f35"
+REST = "ba63ce40afa611f7"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),

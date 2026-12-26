@@ -134,7 +134,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/KOVG/Leistungsbetrag.lean"
+        "AustrianLawLean/KOVG/Leistungsbetrag.lean",
+        "AustrianLawLean/KOVG/Sterbefall.lean"
       ]
     },
     {
@@ -186,6 +187,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/KOVG/Waisenrente.lean",
         "AustrianLawLean/KOVG/Zusatzrente.lean"
       ]
     },
@@ -316,7 +318,385 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/KOVG/Witwenrente.lean",
         "AustrianLawLean/KOVG/Zusatzrente.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR12094321",
+      "hash": "sha256:23a608e25ea9ab2ead02027db8dd0bec936ce7fbdfae521e0dab3fa3b9558626",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Witwenrente.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "35a",
+      "dokumentnummer": "NOR12094323",
+      "hash": "sha256:00b1dc57a35d6b75ecd6a9b6f3f54b862367c80448092a7a63fb77aaf5db53a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Witwenrente.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR12094327",
+      "hash": "sha256:b1ea7fb42df176e5c18ffaa96a6639f34e9e70e8c8b35b459b6923335097d6a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Waisenrente.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR12094328",
+      "hash": "sha256:1983526bbb74ee09e0c8b9e7801d4c5fe75868bcb9111dc70a9208cc5a211e6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Waisenrente.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR12094332",
+      "hash": "sha256:73a37d0c533a316c149b2b419d2c90098ed416f77aebbb7f94fff33eac9df6a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Elternrente.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR12094333",
+      "hash": "sha256:6b5b092aa1dfe07d01874cde7058f19471daaa8e82a075ecb5998092ca7b3f98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Elternrente.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "48a",
+      "dokumentnummer": "NOR12094339",
+      "hash": "sha256:1a935c10e67a6adfe27b37c57e89e89a05581098793af3e8675b764747ea70a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Sterbefall.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR12109885",
+      "hash": "sha256:cddeed526d4e1908b2672b33f3ff61c468cb7dfffd48bc15c5a9a9ea7959bb86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Leistungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "55b",
+      "dokumentnummer": "NOR12109887",
+      "hash": "sha256:20a0ca71befba864921389e9ae18559341d42c2c5c9cc9c9eff07f94af978e28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Leistungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "55c",
+      "dokumentnummer": "NOR12109888",
+      "hash": "sha256:17454dc4f6028364a825b1736a4f3bfb6248f8578cf23b13b91806f2e93a5350",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Leistungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR12109889",
+      "hash": "sha256:7fc1f8ddf0e247110576c2009a6953aaaf7e9bad0d200e3c90f4558b7d1756b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Leistungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR12113145",
+      "hash": "sha256:bdd59dfe0bb09f672d8cbc9b26182f831682dbd553d56b115e4af6b1092cd606",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Leistungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR12113147",
+      "hash": "sha256:1a58f5e6d9759b60f87aae84ee2d48eafff659b48cb93e639aaa3c5eb059a7de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Leistungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40019706",
+      "hash": "sha256:f19d56f8432b040df7b56b48d1d02748d388fda85b1bad2a72689e32b65461e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Waisenrente.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40019707",
+      "hash": "sha256:214bf7699d65fc08923034b500243e4dea0c4cc2ab324357f6a4b948869f5fc3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Waisenrente.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40019710",
+      "hash": "sha256:cbb5b837604456963d20c8bf6a52e86dc67edd1c7bec6505f22f71fd1bd1cc75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Sterbefall.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40019711",
+      "hash": "sha256:4238007d26733b97e81736a54691e3ceb1beed987309af6273ad22dbe25e5211",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Sterbefall.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "55a",
+      "dokumentnummer": "NOR40019714",
+      "hash": "sha256:884bd4de763d11ed533112fa31f23fccbbcc24ca03ed790f6f331fb7ecb7577f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Leistungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40019716",
+      "hash": "sha256:1b20c5bfe64f6f3fe3900061ec2cee20283a25ba69b1cb99093d200754607a22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Witwenrente.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40035576",
+      "hash": "sha256:b9b6148852571c2d951543270bf5523f506eac5d0b39756767b9ea0ac14147f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Leistungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "54a",
+      "dokumentnummer": "NOR40035577",
+      "hash": "sha256:dde66fc3501c99d6b79e9e5eddeb5d38870831c9c457af58569c15809eee3a64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Leistungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40065051",
+      "hash": "sha256:efa7260b082393b6c7db9ba6eea08340be61ee533c827169367ad4591db24d04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Witwenrente.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40065052",
+      "hash": "sha256:204702e2394d9b3eb8da827c996bdd456eedbf787bb2bf4f4eaf889bc347bec8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Elternrente.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40067146",
+      "hash": "sha256:9c16bee3ca57e4f6d6a95fad60aaa32918c9970aa62d8b728c3d53432f646537",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Witwenrente.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40067150",
+      "hash": "sha256:acb562b925495cb22309dace3655318958fe951ff2ab75fda69df0d79ea59de2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Witwenrente.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40067151",
+      "hash": "sha256:73bfbf4b99dd473c8e1bf9268398a1af3631231c6033a01efe11e7478cfa5341",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Witwenrente.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "46b",
+      "dokumentnummer": "NOR40067152",
+      "hash": "sha256:cd2610e6409a95a9f18da5019a34f3c1300da5d71e4789cc117d77037fb3710a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Sterbefall.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40067155",
+      "hash": "sha256:eceba113348409323fabcf53e546aa054d2d98f2ce96c37bc1f57158507d6d40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Leistungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "KOVG 1957",
+      "gesetzesnummer": "10008166",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40067157",
+      "hash": "sha256:ca26a47d68bb726f828dd645d1a8ab0b3041d5711fa233668139ce272cafd5d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KOVG/Leistungsbeginn.lean"
       ]
     }
   ],
@@ -343,6 +723,70 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/KOVG/Rente.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KOVG 1957 §34",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KOVG/Witwenrente.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KOVG 1957 §37",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KOVG/Witwenrente.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KOVG 1957 §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KOVG/Witwenrente.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KOVG 1957 §41",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KOVG/Waisenrente.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KOVG 1957 §45",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KOVG/Elternrente.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KOVG 1957 §48",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KOVG/Sterbefall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KOVG 1957 §51",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KOVG/Leistungsbeginn.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KOVG 1957 §54",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KOVG/Leistungsbeginn.lean"
       ]
     }
   ]

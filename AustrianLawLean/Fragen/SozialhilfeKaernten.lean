@@ -96,7 +96,7 @@ theorem frage_eltern_25 :
 /-- **Frage:** Sie haben in Kärnten nach dem 1. Mai 2023 Sozialhilfe bezogen und 2026 geerbt. Ist der Ersatz nach drei Jahren verjährt?
     **Antwort:** Das ist offen. Ersatz kommt nur in Frage, wenn Sie während des Bezugs oder bis drei Jahre danach geerbt haben. Ob dann noch eine Verjährungsfrist gilt, sagt das Gesetz seit 2023 nicht klar. -/
 theorem frage_erbschaft_verjaehrung :
-    AustrianLawLean.KtnSHG.Ersatz.rechtzeitig ⟨2023, 6, 1⟩ ⟨2027, 6, 1⟩ .vermoegenserwerb = none := by decide +kernel
+    AustrianLawLean.KtnSHG.Ersatz.rechtzeitig ⟨2023, 6, 1⟩ ⟨2027, 6, 1⟩ .vermoegenserwerb false = none := by decide +kernel
 
 /-- **Frage:** Sie haben der Behörde in Kärnten einen neuen Job nicht gemeldet. Müssen Sie Sozialhilfe zurückzahlen?
     **Antwort:** Ja, wenn Sie deswegen zu viel bekommen haben (§ 34 Abs 3). Die Behörde darf Raten bewilligen, wenn Sie nicht anders zahlen können. Bei besonderer Härte darf sie stunden oder nachsehen. -/
