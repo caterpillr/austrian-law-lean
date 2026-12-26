@@ -2311,6 +2311,7 @@ import AustrianLawLean.Fragen.Wohnungseigentum
 import AustrianLawLean.Fragen.Wohnungskauf
 import AustrianLawLean.Fragen.WohnungUndGeheimnis
 import AustrianLawLean.Fragen.WWFSGMietzins
+import AustrianLawLean.Fragen.WWFSGSanierung
 import AustrianLawLean.Fragen.Zahlungsdienste
 import AustrianLawLean.Fragen.Zeitkarte
 import AustrianLawLean.Fragen.Zeugengebuehr
@@ -5476,7 +5477,10 @@ import AustrianLawLean.WWFSG.Beguenstigte
 import AustrianLawLean.WWFSG.Darlehenskuendigung
 import AustrianLawLean.WWFSG.Eigenmittelersatz
 import AustrianLawLean.WWFSG.Finanzierungsbeitrag
+import AustrianLawLean.WWFSG.Grundbegriffe
 import AustrianLawLean.WWFSG.Mietzins
+import AustrianLawLean.WWFSG.Neubau
+import AustrianLawLean.WWFSG.Sanierung
 import AustrianLawLean.WWFSG.Veraeusserung
 import AustrianLawLean.ZaDiG.NichtAutorisiert
 import AustrianLawLean.ZDG.Aufschub
