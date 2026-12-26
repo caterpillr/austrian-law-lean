@@ -1996,6 +1996,7 @@ import AustrianLawLean.Fragen.OGGesellschafterpflichtenAllaussagen
 import AustrianLawLean.Fragen.OGGewinn
 import AustrianLawLean.Fragen.OoeJugendschutzAllaussagen
 import AustrianLawLean.Fragen.OoeKinderbetreuung
+import AustrianLawLean.Fragen.OoeLandesbedienstete
 import AustrianLawLean.Fragen.OoeUferschutz
 import AustrianLawLean.Fragen.Opferfuersorge
 import AustrianLawLean.Fragen.ORFBeitrag
@@ -3430,7 +3431,12 @@ import AustrianLawLean.OoeKBBG.Kindergartenpflicht
 import AustrianLawLean.OoeLBG.Fristen
 import AustrianLawLean.OoeLBG.Grab
 import AustrianLawLean.OoeLBG.Strafen
+import AustrianLawLean.OoeLVBG.Arbeitszeit
+import AustrianLawLean.OoeLVBG.Ausbildungskosten
+import AustrianLawLean.OoeLVBG.Dienstverhinderung
+import AustrianLawLean.OoeLVBG.Freistellungen
 import AustrianLawLean.OoeLVBG.Kuendigung
+import AustrianLawLean.OoeLVBG.Urlaub
 import AustrianLawLean.OoeMSchG.Schulgeld
 import AustrianLawLean.OoePolStG.Strafrahmen
 import AustrianLawLean.OoePolStG.Tatbestaende

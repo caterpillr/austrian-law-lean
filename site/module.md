@@ -2885,7 +2885,12 @@
 | [`OoeLBG/Fristen.lean`](AustrianLawLean/OoeLBG/Fristen.lean) | § 15 Abs 1 OoeLBG (Oberösterreich) | `untergrenze`, `obergrenze_mit_kuehlung`, `kuehlung_verlaengert`, `zehnter_tag_offen` |
 | [`OoeLBG/Grab.lean`](AustrianLawLean/OoeLBG/Grab.lean) | §§ 17, 20 Abs 5, 21, 21a, 26 Oö. Leichenbestattungsgesetz 1985 | `wasser_nur_am_ufer`, `enterdigung_gebunden` |
 | [`OoeLBG/Strafen.lean`](AustrianLawLean/OoeLBG/Strafen.lean) | § 39 Oö. Leichenbestattungsgesetz 1985, Verwaltungsstrafen | `strengere_verdraengt`, `nur_groeblich` |
+| [`OoeLVBG/Arbeitszeit.lean`](AustrianLawLean/OoeLVBG/Arbeitszeit.lean) | §§ 23a bis 23f Oö. LVBG (Höchstdienstzeit, Pausen, Ruhezeiten, Nachtarbeit, Ausnahmen) | `tagesgrenze`, `ruhe_verlaengerung`, `ausnahmen` |
+| [`OoeLVBG/Ausbildungskosten.lean`](AustrianLawLean/OoeLVBG/Ausbildungskosten.lean) | § 59 Oö. LVBG (Ersatz der Ausbildungskosten, Sechzigstel, Ausnahmen) | `sechzigstel_grenzen`, `bezuege_nur_schwelle` |
+| [`OoeLVBG/Dienstverhinderung.lean`](AustrianLawLean/OoeLVBG/Dienstverhinderung.lean) | § 29 Oö. LVBG (Entgelt bei Dienstverhinderung, Ende nach einem Jahr) | `anspruchstage_grenzen`, `gewicht_grenzen`, `dienstunfall_nie_nichts`, `ende_bei_spaeter_verstaendigung` |
+| [`OoeLVBG/Freistellungen.lean`](AustrianLawLean/OoeLVBG/Freistellungen.lean) | § 50 Oö. LVBG (Pflegefreistellung, zweite Woche, Umrechnung) | `zweite_woche`, `umrechnen_grenzen` |
 | [`OoeLVBG/Kuendigung.lean`](AustrianLawLean/OoeLVBG/Kuendigung.lean) | §§ 4 Abs 2, 51, 53, 54, 55 Abs 5 Oö. LVBG (Probe, Kündigung, Frist, Enden, Austritt) | `ooe_frist_grenzen`, `formfehler_bis_feststellung`, `endet_780_lebensmonate` |
+| [`OoeLVBG/Urlaub.lean`](AustrianLawLean/OoeLVBG/Urlaub.lean) | §§ 33, 34, 35, 37, 41, 42, 45, 70 Oö. LVBG (Urlaubsausmaß, Verfall, Ersatzleistung) | `erste_monate_grenzen`, `lebensjahr_grenze`, `verfall_grenzen`, `austritt_kuerzt` |
 | [`OoeMSchG/Schulgeld.lean`](AustrianLawLean/OoeMSchG/Schulgeld.lean) | § 2 Abs 5 O.ö. MSchG (Schulgeld, Ermäßigung auf Antrag), VwGH 97/14/0056 | ausgewiesene Sätze zum Antrag |
 | [`OoePolStG/Strafrahmen.lean`](AustrianLawLean/OoePolStG/Strafrahmen.lean) | § 10 Abs 1 bis 3 Oö. PolStG (Oberösterreich) | `veranlassen_einzige_sechs_wochen`, `veranlassen_hoeher`, `veranlassen_14501` |
 | [`OoePolStG/Tatbestaende.lean`](AustrianLawLean/OoePolStG/Tatbestaende.lean) | §§ 1, 1a, 2 Abs 2, 3 Oö. PolStG: Anstand, Bettelei, Organisieren, Wegweisung, Lärm | `organisieren_hoeher`, `laerm_braucht_alle_drei` |
