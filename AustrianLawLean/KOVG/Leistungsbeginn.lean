@@ -125,21 +125,29 @@ inductive Beginn where
   deriving DecidableEq, Repr
 
 /-- § 51 Abs 2 KOVG: Fälligkeit der Hinterbliebenenrente, der Zulage nach § 35a und der Zuschüsse nach § 46b. Antrag bis zum
-Ablauf eines Jahres nach dem Sterbetag: Folgemonat des Sterbetags, sonst Folgemonat des Antrags. `none` vor dem 1. 7. 2005.
+Ablauf eines Jahres nach dem Sterbetag: Folgemonat des Sterbetags, sonst Folgemonat des Antrags. Berührt das Jahr die Zeit
+vom 22. 3. bis 30. 4. 2020 und kommt der Antrag bis zu 43 Tage nach dem Jahr, ist es `offen` (§ 2 Abs 1 Z 1 COVID-19-VwBG,
+`NOR40222503`, nimmt diese Zeit aus Fristen für verfahrenseinleitende Anträge aus; ob das Jahr des § 51 Abs 2 eine solche
+Frist ist, ist offen). `none` vor dem 1. 7. 2005.
 @key 10008166/p51/abs2 -/
 def beginnHinterbliebene (sterbetag antrag : Datum) : Option Beginn :=
   if Datum.lt sterbetag ⟨2005, 7, 1⟩ then none
-  else some (match rechtzeitigAvgOderArt5 (Datum.plusJahre sterbetag 1) antrag with
-    | .ja => .ab (folgemonat sterbetag)
-    | .nein => .ab (folgemonat antrag)
-    | .offen => .offen (folgemonat sterbetag) (folgemonat antrag))
+  else
+    let ende := Datum.plusJahre sterbetag 1
+    let gehemmt := Datum.le sterbetag ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende && Datum.le antrag (Datum.plusTage ende 43)
+    some (match rechtzeitigAvgOderArt5 ende antrag with
+      | .ja => .ab (folgemonat sterbetag)
+      | .nein => if gehemmt then .offen (folgemonat sterbetag) (folgemonat antrag) else .ab (folgemonat antrag)
+      | .offen => .offen (folgemonat sterbetag) (folgemonat antrag))
 
 /-- § 51 Abs 2: Sterbetag 15. 3. 2025; der 15. 3. 2026 ist ein Sonntag, also läuft das Jahr bis Montag, 16. 3. 2026. -/
 theorem spaeter_antrag :
     beginnHinterbliebene ⟨2025, 3, 15⟩ ⟨2025, 6, 1⟩ = some (.ab ⟨2025, 4, 1⟩) ∧
     beginnHinterbliebene ⟨2025, 3, 15⟩ ⟨2026, 3, 16⟩ = some (.ab ⟨2025, 4, 1⟩) ∧
     beginnHinterbliebene ⟨2025, 3, 15⟩ ⟨2026, 3, 17⟩ = some (.ab ⟨2026, 4, 1⟩) ∧
-    beginnHinterbliebene ⟨2005, 6, 30⟩ ⟨2005, 7, 1⟩ = none := by decide +kernel
+    beginnHinterbliebene ⟨2005, 6, 30⟩ ⟨2005, 7, 1⟩ = none ∧
+    beginnHinterbliebene ⟨2019, 6, 3⟩ ⟨2020, 7, 1⟩ = some (.offen ⟨2019, 7, 1⟩ ⟨2020, 8, 1⟩) ∧
+    beginnHinterbliebene ⟨2019, 6, 3⟩ ⟨2020, 8, 3⟩ = some (.ab ⟨2020, 9, 1⟩) := by decide +kernel
 
 /-- § 52 Abs 3: die maßgebende Veränderung. -/
 inductive Aenderung where
