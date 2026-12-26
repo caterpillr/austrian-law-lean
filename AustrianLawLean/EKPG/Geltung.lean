@@ -85,15 +85,18 @@ open AustrianLawLean.KBGG.ElternKindPass (Nachweise vollerAnspruch abs2Erfuellt 
   unverschuldet ausnahme musterNichts)
 open AustrianLawLean.KBGG.PauschalesKinderbetreuungsgeldKonto (Auslegung)
 
+/-- § 16 Abs 1 Satz 1 EKPUV: Tag des Inkrafttretens der Verordnung. -/
+def ekpuvInkrafttreten : Datum := ⟨2026, 10, 1⟩
+
 /-- § 16 Abs 1 Sätze 1 und 2 EKPUV: Ist die Verordnung auf das an `geburt` geborene Kind anzuwenden? Nach dem 30. September
     2026 geboren: `ja`; sonst nach der Wertung, ob das Kind von der Mutter-Kind-Pass-Verordnung 2002 erfasst war.
     Satz 1 nennt auch Schwangerschaften; die prüft diese Funktion nicht.
     @key 20013273/p16/abs1/satz2 -/
 def ekpuvAnwendbar (geburt : Datum) (vonMuKiPassVErfasst : Wertung) : Wertung :=
-  if Datum.lt ⟨2026, 9, 30⟩ geburt then .ja else vonMuKiPassVErfasst
+  if Datum.le ekpuvInkrafttreten geburt then .ja else vonMuKiPassVErfasst
 
 /-- **Satz:** Für Geburten nach dem 30. September 2026 kommt es auf die Mutter-Kind-Pass-Verordnung 2002 nicht an. -/
-theorem ekpuv_neue_geburt (geburt : Datum) (w : Wertung) (h : Datum.lt ⟨2026, 9, 30⟩ geburt = true) :
+theorem ekpuv_neue_geburt (geburt : Datum) (w : Wertung) (h : Datum.le ekpuvInkrafttreten geburt = true) :
     ekpuvAnwendbar geburt w = .ja := by
   simp [ekpuvAnwendbar, h]
 
