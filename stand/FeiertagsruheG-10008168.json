@@ -14,8 +14,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/ArbVG/EuropaSchluss202.lean",
         "AustrianLawLean/FeiertagsruheG/Feiertage.lean",
         "AustrianLawLean/FeiertagsruheG/Vergleich.lean"
+      ],
+      "historisch": [
+        "NOR12094414"
       ]
     }
   ]

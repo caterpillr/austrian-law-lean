@@ -57,10 +57,13 @@ Zitate:
   * § 207 Abs 3: „Auf das Strafverfahren ist § 56 Abs. 2 bis 4 des Verwaltungsstrafgesetzes 1991, BGBl. Nr. 52, anzuwenden.“
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+Die historischen Fristen des § 206 laufen nach § 33 Abs. 2 AVG in der Fassung von 1996 und 2000 (`NOR12063020`,
+Samstag, Sonntag, gesetzlicher Feiertag und Karfreitag verschieben); die Feiertage stehen nach § 1
+Feiertagsruhegesetz 1957 (`NOR12094414`) in `arbvgKalender206`, Ostern ist nachgerechnet.
+
 Die Themen kommen aus `ArbVG.EuropaRat194`, Antrag und Sitze aus `ArbVG.Verhandlungsgremium177`, die
 Dreijahresfrist aus `ArbVG.EuropaVereinbarung189`. Fristen nach § 169 ArbVG mit §§ 32 und 33 AVG; beim
-Strafantrag wird die Zeit des Postlaufs nicht eingerechnet (§ 33 Abs. 3 AVG). Die historischen Fristen des
-§ 206 (1996 und 1999) sind ohne Verschiebung auf Werktage gerechnet.
+Strafantrag wird die Zeit des Postlaufs nicht eingerechnet (§ 33 Abs. 3 AVG).
 
 ## Rechtsprechung
 
@@ -74,17 +77,18 @@ VfGH nicht je Norm abgefragt.
 * § 206 Abs. 1 sagt, der V. Teil gilt nicht; § 206 Abs. 9 nimmt für dieselben Vereinbarungen § 173 Abs. 2 bis 5
   und § 203a aus. Das Modell folgt Abs. 9.
 * § 206 Abs. 9 Z 2 nennt die „Bestimmungen des V. Hauptstückes“ in der Fassung vom 5. Juni 2011. Welche
-  Bestimmungen gemeint sind, prüft das Modell nicht.
+  Bestimmungen gemeint sind, prüft das Modell nicht; es gibt ‚alte Fassung‘ als eigenes Ergebnis.
 * § 206 Abs. 9 Z 2: ob die Tage 5. Juni 2009 und 5. Juni 2011 selbst zum Zeitraum zählen, ist offen.
+* § 206 Abs. 2 Satz 2: „binnen drei Tagen nach diesem Zeitpunkt“ kann den Stichtag oder die Mitteilung meinen.
+  Gerechnet wird vom Stichtag (Lesart, `arbvg_206_auflegen_lesarten`).
 * § 207 Abs. 3 verweist auf § 56 Abs. 2 bis 4 VStG; § 56 Abs. 4 VStG ist aufgehoben.
 
 ## Befunde
 
-* Alle Verwaltungsübertretungen des § 207 Abs. 1 haben in Abs. 2 einen Antragsberechtigten; jede wird nur auf
-  dessen Strafantrag binnen sechs Wochen verfolgt (`arbvg_207_vollstaendig`).
-* Geldstrafe bis 20 000 Euro, im Wiederholungsfall bis 40 000 Euro.
-* Die Verschwiegenheit gilt auch nach Ende des Mandats, aber nicht gegenüber örtlichen Vertretern, die zu
-  unterrichten sind (§ 204).
+* **Altvereinbarungen von 2009 bis 2011 folgen dem alten Recht (`arbvg_206_abs9`).** Wurde in diesem Zeitraum eine
+  länderübergreifende Vereinbarung geschlossen oder überarbeitet, gilt weiter die Fassung vom 5. Juni 2011.
+* **Strafantrag binnen sechs Wochen (`arbvg_207_frist`).** Jede Verwaltungsübertretung wird nur auf Antrag der
+  berechtigten Stelle verfolgt; Geldstrafe bis 20 000 Euro, im Wiederholungsfall bis 40 000 Euro.
 
 ## Annahmen
 
@@ -97,7 +101,11 @@ VfGH nicht je Norm abgefragt.
 
 * @nicht-modelliert p203/abs2/satz1: Bereitstellung erforderlicher Mittel; reine Wertung.
 * @nicht-modelliert p203a/abs1/satz3: Verweis auf das 2. Hauptstück.
-* @nicht-modelliert p203a/abs3: Fortführung durch die bestehenden Betriebsräte nach ihren Vereinbarungen.
+* @nicht-modelliert p203/abs2/satz2: Zutritt nach Unterrichtung der örtlichen Leitung; ohne weitere prüfbare
+  Voraussetzung, und zum Zutritt ohne Unterrichtung sagt der Satz nichts.
+* @nicht-modelliert p206/abs5/satz1: Befugnis, nach Fristablauf die weitere Anwendbarkeit zu beschließen.
+* @nicht-modelliert p206/abs5/satz2: Gegenstück dazu („andernfalls“), folgt aus dem Fehlen des Beschlusses ohne
+  weiteren Tatbestand.
 * @nicht-modelliert p206/abs4: Gültigkeit mit Drittstaatsvertretern ohne weitere Voraussetzung.
 * @nicht-modelliert p207/abs3: Verfahrensverweis auf § 56 VStG; das Strafverfahren ist nicht modelliert.
 
@@ -115,6 +123,34 @@ open AustrianLawLean.AVG.Fristen hiding Datum
 open AustrianLawLean.ArbVG.Verhandlungsgremium177
 open AustrianLawLean.ArbVG.EuropaVereinbarung189
 open AustrianLawLean.ArbVG.EuropaRat194
+
+/-- Tageszahl eines Datums vor oder nach 2000, um 400 Jahre verschoben. Die Tageszählung von `Grundlagen.Datum`
+beginnt 2000; der gregorianische Kalender wiederholt sich alle 400 Jahre (146 097 Tage, durch 7 teilbar), Wochentag
+und Schaltjahre bleiben also gleich. -/
+def arbvgTagAlt (d : Datum) : Tag := Grundlagen.Datum.toTag ⟨d.jahr + 400, d.monat, d.tag⟩
+
+/-- Umkehrung von `arbvgTagAlt`. -/
+def arbvgDatumAlt (t : Tag) : Datum :=
+  let e := Grundlagen.Datum.ofTag t
+  ⟨e.jahr - 400, e.monat, e.tag⟩
+
+/-- Ende einer Frist des § 206, verschoben nach § 33 Abs. 2 AVG; `t` ist eine Tageszahl aus `arbvgTagAlt`. -/
+def arbvgEndeAlt (k : Kalender) (t : Tag) : Datum := arbvgDatumAlt (verschiebe k maxVerschiebung t)
+
+/-- Freie Tage für die Fristen des § 206: Feiertage des Feiertagsruhegesetzes und Karfreitage 1996, 1997 und 2000
+(Ostern am 7. April 1996, 30. März 1997 und 23. April 2000), als Tageszahlen aus `arbvgTagAlt`. -/
+def arbvgKalender206 : Kalender where
+  keineFeiertage := [(⟨1996, 4, 5⟩ : Datum), ⟨1997, 3, 28⟩, ⟨2000, 4, 21⟩].map arbvgTagAlt
+  freieTage :=
+    [(⟨1996, 1, 1⟩ : Datum), ⟨1996, 1, 6⟩, ⟨1996, 4, 5⟩, ⟨1996, 4, 8⟩, ⟨1996, 5, 1⟩, ⟨1996, 5, 16⟩,
+      ⟨1996, 5, 27⟩, ⟨1996, 6, 6⟩, ⟨1996, 8, 15⟩, ⟨1996, 10, 26⟩, ⟨1996, 11, 1⟩, ⟨1996, 12, 8⟩,
+      ⟨1996, 12, 25⟩, ⟨1996, 12, 26⟩,
+      ⟨1997, 1, 1⟩, ⟨1997, 1, 6⟩, ⟨1997, 3, 28⟩, ⟨1997, 3, 31⟩, ⟨1997, 5, 1⟩, ⟨1997, 5, 8⟩,
+      ⟨1997, 5, 19⟩, ⟨1997, 5, 29⟩, ⟨1997, 8, 15⟩, ⟨1997, 10, 26⟩, ⟨1997, 11, 1⟩, ⟨1997, 12, 8⟩,
+      ⟨1997, 12, 25⟩, ⟨1997, 12, 26⟩,
+      ⟨2000, 1, 1⟩, ⟨2000, 1, 6⟩, ⟨2000, 4, 21⟩, ⟨2000, 4, 24⟩, ⟨2000, 5, 1⟩, ⟨2000, 6, 1⟩,
+      ⟨2000, 6, 12⟩, ⟨2000, 6, 22⟩, ⟨2000, 8, 15⟩, ⟨2000, 10, 26⟩, ⟨2000, 11, 1⟩, ⟨2000, 12, 8⟩,
+      ⟨2000, 12, 25⟩, ⟨2000, 12, 26⟩].map arbvgTagAlt
 
 /-! ## § 202: Tendenzunternehmen -/
 
@@ -141,10 +177,6 @@ inductive Adressat where
 def arbvgAdressat203 (vertreterVorhanden : Bool) : Adressat :=
   if vertreterVorhanden then .vertreter else .belegschaft
 
-/-- Ist Zutritt zu gewähren? Nach Unterrichtung der örtlichen Leitung.
-@key p203/abs2/satz2 -/
-def arbvgZutritt203 (leitungUnterrichtet : Bool) : Bool := leitungUnterrichtet
-
 /-! ## § 203a: Wesentliche Strukturänderungen -/
 
 /-- Liegt eine wesentliche Änderung vor? Erwerb, Stilllegung, Einschränkung, Verlegung oder Zusammenschluss mit
@@ -166,11 +198,21 @@ Betriebsrats.
 def arbvgMindestgroesse203a (jeStaat : List Nat) (bestehendeBetriebsraete : Nat) : Nat :=
   arbvgSitzeAlle jeStaat + 3 * bestehendeBetriebsraete
 
-/-- Bestimmt die bisherige Vereinbarung die Beteiligungsrechte? Nur ohne neue Vereinbarung innerhalb der Frist
-des § 191 Abs. 1 Z 3 und soweit sie günstiger ist als das 3. Hauptstück; sonst gilt dieses.
-@key p203a/abs4/satz1 @key p203a/abs4/satz2 -/
-def arbvgAlteRegelungGilt (fristOhneVereinbarung : Bool) (altGuenstiger : Wertung) : Wertung :=
-  und (ofBool fristOhneVereinbarung) altGuenstiger
+/-- Stand nach einer wesentlichen Strukturänderung. -/
+inductive Verhandlungsstand where
+  | laufen | neueVereinbarung | ohneVereinbarungNachFrist | sonstiges
+  deriving DecidableEq, Repr
+
+/-- Gilt die bisherige Vereinbarung? Während der Verhandlungen ja (Abs. 3), mit neuer Vereinbarung nein. Ist der
+Zeitraum des § 191 Abs. 1 Z 3 ohne Vereinbarung abgelaufen, soweit sie günstiger ist als das 3. Hauptstück
+(Abs. 4). Sonst sagt der Text nichts.
+@key p203a/abs3 @key p203a/abs4/satz1 @key p203a/abs4/satz2 -/
+def arbvgAlteRegelungGilt (stand : Verhandlungsstand) (altGuenstiger : Wertung) : Wertung :=
+  match stand with
+  | .laufen => ja
+  | .neueVereinbarung => nein
+  | .ohneVereinbarungNachFrist => altGuenstiger
+  | .sonstiges => offen
 
 /-! ## §§ 204 und 205: Verschwiegenheit und Rechte -/
 
@@ -189,14 +231,15 @@ def arbvgVerschwiegenheit (rolle : Rolle) (gegenueberOertlichenVertretern zuUnte
       || rolle == .verfahrensVertreter)
     && !(gegenueberOertlichenVertretern && zuUnterrichten)
 
-/-- Gelten die persönlichen Rechte und Pflichten (§§ 115, 116, 120 bis 122)? Für österreichische Mitglieder und
-Vertreter und den Sprecher; auch für Vertreter in Verfahren nach einer Altvereinbarung.
+/-- Gelten die persönlichen Rechte und Pflichten (§§ 115, 116, 120 bis 122)? Für österreichische Mitglieder ja.
+Für Vertreter in Verfahren und den Sprecher ist offen, ob „österreichischen“ in § 205 Abs. 1 auch sie erfasst;
+ein Österreicher hat die Rechte jedenfalls.
 @key p205/abs1 @key p206/abs6 -/
-def arbvgRechte205 (rolle : Rolle) (oesterreichisch : Bool) : Bool :=
+def arbvgRechte205 (rolle : Rolle) (oesterreichisch : Bool) : Wertung :=
   match rolle with
-  | .gremiumMitglied | .betriebsratMitglied => oesterreichisch
-  | .verfahrensVertreter | .sprecher | .altverfahrenVertreter => true
-  | .sachverstaendiger | .sonstige => false
+  | .gremiumMitglied | .betriebsratMitglied => ofBool oesterreichisch
+  | .verfahrensVertreter | .sprecher | .altverfahrenVertreter => if oesterreichisch then ja else offen
+  | .sachverstaendiger | .sonstige => nein
 
 /-- Anspruch auf Freistellung für Schulungen unter Entgeltfortzahlung: nur österreichische Mitglieder des
 Gremiums und des Europäischen Betriebsrats.
@@ -217,39 +260,52 @@ def arbvgAltvereinbarung (erst1999Erfasst : Bool) (abschluss : Datum) (fuerAlle 
     Bool :=
   Datum.lt abschluss (arbvgStichtag erst1999Erfasst) && fuerAlle && laenderuebergreifend
 
-/-- Bis wann waren Abschluss und Wortlaut den Vertretungen mitzuteilen? Drei Monate nach dem Stichtag.
+/-- Bis wann waren Abschluss und Wortlaut den Vertretungen mitzuteilen? Drei Monate nach dem Stichtag, mit
+Verschiebung nach § 33 Abs. 2 AVG. `k` muss die freien Tage enthalten (`arbvgKalender206`).
 @key p206/abs2/satz1 @key p206/abs8 -/
-def arbvgMitteilenBis (erst1999Erfasst : Bool) : Datum := Datum.plusMonate (arbvgStichtag erst1999Erfasst) 3
+def arbvgMitteilenBis (k : Kalender) (erst1999Erfasst : Bool) : Datum :=
+  arbvgEndeAlt k (arbvgTagAlt (Grundlagen.Datum.plusMonate (arbvgStichtag erst1999Erfasst) 3))
 
-/-- Bis wann war die Vereinbarung aufzulegen? Drei Tage nach dem Stichtag.
+/-- Bis wann war die Vereinbarung aufzulegen? Drei Tage nach dem Stichtag (Lesart: „diesem Zeitpunkt“ ist der
+Stichtag, nicht die Mitteilung), mit Verschiebung.
 @key p206/abs2/satz2 -/
-def arbvgAuflegenBis (erst1999Erfasst : Bool) : Datum :=
-  (arbvgStichtag erst1999Erfasst).folgetag.folgetag.folgetag
+def arbvgAuflegenBis (k : Kalender) (erst1999Erfasst : Bool) : Datum :=
+  arbvgEndeAlt k (arbvgTagAlt (arbvgStichtag erst1999Erfasst) + 3)
 
 /-- Konnten fehlende Arbeitnehmer nachträglich einbezogen werden? Binnen sechs Monaten ab dem Stichtag mit der
-Mehrheit der Vertreter der Betroffenen.
+Mehrheit der Vertreter der Betroffenen. `none`: unmögliche Zahlen.
 @key p206/abs3/satz1 @key p206/abs3/satz2 -/
-def arbvgEinbeziehung (erst1999Erfasst : Bool) (tag : Datum) (vertreter zustimmend : Nat) : Bool :=
-  Datum.le tag (Datum.plusMonate (arbvgStichtag erst1999Erfasst) 6) && decide (vertreter < 2 * zustimmend)
+def arbvgEinbeziehung (k : Kalender) (erst1999Erfasst : Bool) (tag : Datum) (vertreter zustimmend : Nat) :
+    Option Bool :=
+  if vertreter = 0 ∨ vertreter < zustimmend then none
+  else some (Datum.le tag
+      (arbvgEndeAlt k (arbvgTagAlt (Grundlagen.Datum.plusMonate (arbvgStichtag erst1999Erfasst) 6)))
+    && decide (vertreter < 2 * zustimmend))
 
-/-- Gilt der V. Teil, nachdem eine befristete Altvereinbarung ausgelaufen ist? Ja, außer die Parteien haben ihre
-weitere Anwendbarkeit beschlossen.
-@key p206/abs5/satz1 @key p206/abs5/satz2 -/
-def arbvgNachFristablauf (weitereAnwendungBeschlossen : Bool) : Bool := !weitereAnwendungBeschlossen
+/-- Ergebnis zur Geltung des V. Teiles bei älterer Vereinbarung. -/
+inductive TeilV where
+  | gilt | giltNicht
+  /-- Es gelten die Bestimmungen in der am 5. Juni 2011 geltenden Fassung. -/
+  | alteFassung
+  | offen
+  deriving DecidableEq, Repr
 
 /-- Gilt eine Bestimmung des V. Teiles für ein Unternehmen mit älterer Vereinbarung? § 173 Abs. 2 bis 5 und
-§ 203a (`ausgenommen`) immer. Sonst nicht bei einer Vereinbarung nach Abs. 1 oder 7, und nicht, wenn zwischen dem
-5. Juni 2009 und dem 5. Juni 2011 abgeschlossen oder überarbeitet wurde (die Randtage `offen`).
+§ 203a (`ausgenommen`) immer. Sonst nicht bei einer Vereinbarung nach Abs. 1 oder 7. Bei einer Vereinbarung, die
+zwischen dem 5. Juni 2009 und dem 5. Juni 2011 abgeschlossen oder überarbeitet wurde und länderübergreifende
+Unterrichtung und Anhörung vorsieht, die alte Fassung (Randtage `offen`).
 @key p206/abs9/satz1 @key p206/abs9/z1 @key p206/abs9/z2 -/
-def arbvgTeilVGilt (ausgenommen altNachAbs1Oder7 : Bool) (ueberarbeitetAm : Option Datum) : Wertung :=
-  if ausgenommen then ja
-  else if altNachAbs1Oder7 then nein
+def arbvgTeilVGilt (ausgenommen altNachAbs1Oder7 : Bool) (ueberarbeitetAm : Option Datum)
+    (laenderuebergreifend : Bool) : TeilV :=
+  if ausgenommen then .gilt
+  else if altNachAbs1Oder7 then .giltNicht
   else match ueberarbeitetAm with
-    | none => ja
+    | none => .gilt
     | some d =>
-      if Datum.lt d ⟨2009, 6, 5⟩ || Datum.lt ⟨2011, 6, 5⟩ d then ja
-      else if d = ⟨2009, 6, 5⟩ ∨ d = ⟨2011, 6, 5⟩ then offen
-      else nein
+      if !laenderuebergreifend then .gilt
+      else if Datum.lt d ⟨2009, 6, 5⟩ || Datum.lt ⟨2011, 6, 5⟩ d then .gilt
+      else if d = ⟨2009, 6, 5⟩ ∨ d = ⟨2011, 6, 5⟩ then .offen
+      else .alteFassung
 
 /-! ## § 207: Strafbestimmungen -/
 
@@ -284,9 +340,11 @@ def arbvgHoechststrafe (gerichtlich strengerBedroht wiederholung : Bool) : Optio
 @key p207/abs2/z5 -/
 def arbvgAntragsfrist (k : Kalender) (kenntnis : Datum) : Tag := fristEndeWochen k kenntnis.toTag 6
 
-/-- Ist die Tat zu verfolgen? Antrag der berechtigten Stelle, spätestens am letzten Tag zur Post gegeben.
+/-- Ist das Antragserfordernis erfüllt? Antrag der berechtigten Stelle, spätestens am letzten Tag zur Post
+gegeben. Ob eine Tat nach § 207 Abs. 1 überhaupt vorliegt (etwa weil sie vor Gericht gehört), prüft
+`arbvgHoechststrafe`; `true` heißt nicht, dass bestraft wird.
 @key p207/abs1 @key p207/abs2/satz1 @key p207/abs2/z5 -/
-def arbvgVerfolgbar207 (k : Kalender) (tat : Uebertretung) (antragsteller : Klaeger) (kenntnis aufgabe : Datum) :
+def arbvgAntragsErfordernisErfuellt207 (k : Kalender) (tat : Uebertretung) (antragsteller : Klaeger) (kenntnis aufgabe : Datum) :
     Bool :=
   arbvgBerechtigt tat == some antragsteller
     && rechtzeitigMitPostlauf (arbvgAntragsfrist k kenntnis) aufgabe.toTag
@@ -307,10 +365,9 @@ theorem arbvg_tendenz_matrix :
     arbvgTendenzAnwendbar true true .investitionen nein = ja ∧
     arbvgTendenzAnwendbar true true .investitionen offen = offen := by decide
 
-/-- Vertreter vor Belegschaft, Zutritt nur nach Unterrichtung der örtlichen Leitung. -/
+/-- Vertreter vor Belegschaft. -/
 theorem arbvg_203_oertliche :
-    arbvgAdressat203 true = .vertreter ∧ arbvgAdressat203 false = .belegschaft ∧
-    arbvgZutritt203 true = true ∧ arbvgZutritt203 false = false := by decide
+    arbvgAdressat203 true = .vertreter ∧ arbvgAdressat203 false = .belegschaft := by decide
 
 /-- Ein genannter Vorgang braucht erheblichen Einfluss; verhandelt wird nur bei fehlender oder widersprüchlicher
 Regelung; das Gremium hat je bestehendem Betriebsrat drei Mitglieder mehr. -/
@@ -321,8 +378,11 @@ theorem arbvg_203a_aenderung :
     arbvgNeuverhandlung ja true false = ja ∧ arbvgNeuverhandlung ja false true = ja ∧
     arbvgNeuverhandlung ja false false = nein ∧ arbvgNeuverhandlung nein true true = nein ∧
     arbvgMindestgroesse203a [500, 500] 2 = 16 ∧ arbvgMindestgroesse203a [500, 500] 0 = 10 ∧
-    arbvgAlteRegelungGilt true ja = ja ∧ arbvgAlteRegelungGilt false ja = nein ∧
-    arbvgAlteRegelungGilt true offen = offen := by decide
+    arbvgAlteRegelungGilt .laufen nein = ja ∧ arbvgAlteRegelungGilt .neueVereinbarung ja = nein ∧
+    arbvgAlteRegelungGilt .ohneVereinbarungNachFrist ja = ja ∧
+    arbvgAlteRegelungGilt .ohneVereinbarungNachFrist nein = nein ∧
+    arbvgAlteRegelungGilt .ohneVereinbarungNachFrist offen = offen ∧
+    arbvgAlteRegelungGilt .sonstiges ja = offen := by decide
 
 /-- Verschwiegen bleiben Mitglieder, Sachverständige und Verfahrensvertreter, außer gegenüber den zu
 unterrichtenden örtlichen Vertretern. -/
@@ -335,17 +395,20 @@ theorem arbvg_204_schweigen :
     arbvgVerschwiegenheit .sonstige false false = false ∧ arbvgVerschwiegenheit .sprecher false false = false := by
   decide
 
-/-- Rechte für österreichische Mitglieder, Verfahrensvertreter und den Sprecher; Schulung nur für Mitglieder. -/
+/-- Rechte für österreichische Mitglieder; für den Sprecher und Verfahrensvertreter aus dem Ausland ist es offen;
+Schulung nur für Mitglieder. -/
 theorem arbvg_205_rechte :
-    arbvgRechte205 .gremiumMitglied true = true ∧ arbvgRechte205 .betriebsratMitglied false = false ∧
-    arbvgRechte205 .sprecher false = true ∧ arbvgRechte205 .verfahrensVertreter false = true ∧
-    arbvgRechte205 .altverfahrenVertreter false = true ∧ arbvgRechte205 .sachverstaendiger true = false ∧
-    arbvgRechte205 .sonstige true = false ∧
+    arbvgRechte205 .gremiumMitglied true = ja ∧ arbvgRechte205 .betriebsratMitglied false = nein ∧
+    arbvgRechte205 .sprecher true = ja ∧ arbvgRechte205 .sprecher false = offen ∧
+    arbvgRechte205 .verfahrensVertreter false = offen ∧
+    arbvgRechte205 .altverfahrenVertreter false = offen ∧ arbvgRechte205 .altverfahrenVertreter true = ja ∧
+    arbvgRechte205 .sachverstaendiger true = nein ∧ arbvgRechte205 .sonstige true = nein ∧
     arbvgSchulung205 .gremiumMitglied true = true ∧ arbvgSchulung205 .betriebsratMitglied true = true ∧
     arbvgSchulung205 .betriebsratMitglied false = false ∧ arbvgSchulung205 .sprecher true = false := by decide
 
-/-- Vor dem 22. September 1996 (bzw. 15. Dezember 1999), für alle und länderübergreifend; die Fristen laufen ab
-dem Stichtag. -/
+/-- Vor dem 22. September 1996 (bzw. 15. Dezember 1999), für alle und länderübergreifend. Die Fristen laufen ab
+dem Stichtag: Mitteilen bis Montag, 23. Dezember 1996 (der 22. ist ein Sonntag); Einbeziehen bis Montag,
+24. März 1997 (der 22. ist ein Samstag). -/
 theorem arbvg_206_stichtage :
     arbvgAltvereinbarung false ⟨1996, 9, 21⟩ true true = true ∧
     arbvgAltvereinbarung false ⟨1996, 9, 22⟩ true true = false ∧
@@ -353,20 +416,39 @@ theorem arbvg_206_stichtage :
     arbvgAltvereinbarung true ⟨1999, 12, 15⟩ true true = false ∧
     arbvgAltvereinbarung false ⟨1996, 1, 1⟩ false true = false ∧
     arbvgAltvereinbarung false ⟨1996, 1, 1⟩ true false = false ∧
-    arbvgMitteilenBis false = ⟨1996, 12, 22⟩ ∧ arbvgAuflegenBis false = ⟨1996, 9, 25⟩ ∧
-    arbvgMitteilenBis true = ⟨2000, 3, 15⟩ ∧
-    arbvgEinbeziehung false ⟨1997, 3, 22⟩ 10 6 = true ∧ arbvgEinbeziehung false ⟨1997, 3, 23⟩ 10 6 = false ∧
-    arbvgEinbeziehung false ⟨1997, 3, 22⟩ 10 5 = false ∧
-    arbvgNachFristablauf false = true ∧ arbvgNachFristablauf true = false := by decide
+    arbvgMitteilenBis arbvgKalender206 false = ⟨1996, 12, 23⟩ ∧
+    arbvgAuflegenBis arbvgKalender206 false = ⟨1996, 9, 25⟩ ∧
+    arbvgMitteilenBis arbvgKalender206 true = ⟨2000, 3, 15⟩ ∧
+    arbvgAuflegenBis arbvgKalender206 true = ⟨1999, 12, 20⟩ ∧
+    arbvgEinbeziehung arbvgKalender206 false ⟨1997, 3, 24⟩ 10 6 = some true ∧
+    arbvgEinbeziehung arbvgKalender206 false ⟨1997, 3, 25⟩ 10 6 = some false ∧
+    arbvgEinbeziehung arbvgKalender206 true ⟨2000, 6, 15⟩ 10 6 = some true ∧
+    arbvgEinbeziehung arbvgKalender206 true ⟨2000, 6, 16⟩ 10 6 = some false ∧
+    arbvgEinbeziehung arbvgKalender206 false ⟨1997, 3, 24⟩ 10 5 = some false ∧
+    arbvgEinbeziehung arbvgKalender206 false ⟨1997, 3, 24⟩ 10 11 = none ∧
+    arbvgEinbeziehung arbvgKalender206 false ⟨1997, 3, 24⟩ 10 10 = some true ∧
+    arbvgEinbeziehung arbvgKalender206 false ⟨1997, 3, 24⟩ 0 0 = none := by decide +kernel
 
-/-- Die Ausnahmen des Abs. 9 mit ihren Randtagen. -/
+/-- Lesart zum Auflegen: Ab dem Stichtag endet die Frist am 25. September 1996; liefe sie ab der spätesten
+Mitteilung, erst am 27. Dezember 1996. -/
+theorem arbvg_206_auflegen_lesarten :
+    arbvgAuflegenBis arbvgKalender206 false = ⟨1996, 9, 25⟩ ∧
+    arbvgEndeAlt arbvgKalender206 (arbvgTagAlt (arbvgMitteilenBis arbvgKalender206 false) + 3) =
+      ⟨1996, 12, 27⟩ := by decide +kernel
+
+/-- Die Ausnahmen des Abs. 9 mit ihren Randtagen; ohne länderübergreifende Unterrichtung bleibt der V. Teil
+anwendbar. -/
 theorem arbvg_206_abs9 :
-    arbvgTeilVGilt true true none = ja ∧ arbvgTeilVGilt false true none = nein ∧
-    arbvgTeilVGilt false false none = ja ∧
-    arbvgTeilVGilt false false (some ⟨2009, 6, 4⟩) = ja ∧ arbvgTeilVGilt false false (some ⟨2009, 6, 5⟩) = offen ∧
-    arbvgTeilVGilt false false (some ⟨2009, 6, 6⟩) = nein ∧ arbvgTeilVGilt false false (some ⟨2011, 6, 4⟩) = nein ∧
-    arbvgTeilVGilt false false (some ⟨2011, 6, 5⟩) = offen ∧ arbvgTeilVGilt false false (some ⟨2011, 6, 6⟩) = ja := by
-  decide
+    arbvgTeilVGilt true true none true = .gilt ∧ arbvgTeilVGilt false true none true = .giltNicht ∧
+    arbvgTeilVGilt false false none true = .gilt ∧
+    arbvgTeilVGilt false false (some ⟨2009, 6, 4⟩) true = .gilt ∧
+    arbvgTeilVGilt false false (some ⟨2009, 6, 5⟩) true = .offen ∧
+    arbvgTeilVGilt false false (some ⟨2009, 6, 6⟩) true = .alteFassung ∧
+    arbvgTeilVGilt false false (some ⟨2011, 6, 4⟩) true = .alteFassung ∧
+    arbvgTeilVGilt false false (some ⟨2011, 6, 5⟩) true = .offen ∧
+    arbvgTeilVGilt false false (some ⟨2011, 6, 6⟩) true = .gilt ∧
+    arbvgTeilVGilt false false (some ⟨2010, 1, 1⟩) false = .gilt ∧
+    arbvgTeilVGilt false false (some ⟨2009, 6, 5⟩) false = .gilt := by decide
 
 /-- Zu jeder Übertretung gibt es eine antragsberechtigte Stelle. -/
 theorem arbvg_207_vollstaendig (tat : Uebertretung) : (arbvgBerechtigt tat).isSome = true := by
@@ -387,8 +469,9 @@ theorem arbvg_207_berechtigte :
 
 /-- Kenntnis am 1. Juni 2026 (Montag): der Antrag kann bis 13. Juli zur Post; nur die berechtigte Stelle. -/
 theorem arbvg_207_frist :
-    arbvgVerfolgbar207 kalender2026 .p204abs1 .zentraleLeitung ⟨2026, 6, 1⟩ ⟨2026, 7, 13⟩ = true ∧
-    arbvgVerfolgbar207 kalender2026 .p204abs1 .zentraleLeitung ⟨2026, 6, 1⟩ ⟨2026, 7, 14⟩ = false ∧
-    arbvgVerfolgbar207 kalender2026 .p204abs1 .gremium ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ = false := by decide +kernel
+    arbvgAntragsErfordernisErfuellt207 kalender2026 .p204abs1 .zentraleLeitung ⟨2026, 6, 1⟩ ⟨2026, 7, 13⟩ = true ∧
+    arbvgAntragsErfordernisErfuellt207 kalender2026 .p204abs1 .zentraleLeitung ⟨2026, 6, 1⟩ ⟨2026, 7, 14⟩ = false ∧
+    arbvgAntragsErfordernisErfuellt207 kalender2026 .p204abs1 .gremium ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ = false := by
+  decide +kernel
 
 end AustrianLawLean.ArbVG.EuropaSchluss202

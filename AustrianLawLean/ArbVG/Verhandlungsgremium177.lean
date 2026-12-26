@@ -67,19 +67,36 @@ Abfragen des RIS (Justiz, je Norm ‚ArbVG §177‘ bis ‚ArbVG §182‘) vom 2
 
 ## Spannungen
 
+### Ohne Betriebsrat entsendet die Interessenvertretung, nicht die Belegschaft
+
+**Art:** Unionsrecht
+
+**Wortlaut:** § 180 Abs. 3a: „Wenn in keinem österreichischen Betrieb des Unternehmens bzw. der Unternehmensgruppe
+ein Betriebsrat errichtet ist, erfolgt die Entsendung durch die zuständige gesetzliche Interessenvertretung der
+Arbeitnehmer.“
+
+**Richtlinie:** Art. 5 Abs. 2 lit. a der Richtlinie 2009/38/EG: ‚Die Mitgliedstaaten sehen vor, dass die
+Arbeitnehmer der Unternehmen und/oder Betriebe, in denen unabhängig vom Willen der Arbeitnehmer keine
+Arbeitnehmervertreter vorhanden sind, selbst Mitglieder für das besondere Verhandlungsgremium wählen oder benennen
+dürfen.‘
+
+**Modell:** `ArbVG.Verhandlungsgremium177.arbvgEntsendeorgan` folgt dem Gesetz.
+
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * § 178 Abs. 1 gibt je Mitgliedstaat einen Sitz je Anteil von 10 % „oder einen Bruchteil davon“. Die Zahl der
   Gremiumsmitglieder kann dadurch zehn übersteigen; eine Obergrenze nennt das Gesetz nicht.
-* Die Richtlinie 2009/38/EG sieht in Art. 5 Abs. 2 lit. a vor, dass Arbeitnehmer ohne Vertretung selbst wählen.
-  § 180 Abs. 3a lässt in diesem Fall die gesetzliche Interessenvertretung entsenden.
+* § 180 Abs. 2 Satz 2 wendet ohne Zentralbetriebsrat Abs. 1 nur „sinngemäß“ an. Abs. 1 regelt mehrere Organe nur
+  für Betriebe verschiedener Unternehmen; wer bei mehreren Organen desselben Unternehmens beschließt, ist offen.
 
 ## Befunde
 
-* Schon 0,1 % der Arbeitnehmer in einem Mitgliedstaat geben diesem Staat einen Sitz (§ 178 Abs. 1).
-* Anstelle eines Betriebsratsmitglieds kann im Verhandlungsgremium auch ein Funktionär oder Arbeitnehmer der
-  Gewerkschaft oder gesetzlichen Interessenvertretung sitzen (§ 179 Abs. 1), im Europäischen Betriebsrat nur,
-  wenn er selbst Betriebsratsmitglied ist (§ 193).
+* **Ein kleiner Anteil gibt schon einen Sitz (`arbvg_sitze_grenzen`).** Auch 0,1 % der Arbeitnehmer in einem
+  Mitgliedstaat bringen diesem Staat einen Sitz (§ 178 Abs. 1). Vertreter aus Nichtmitgliedstaaten werden nur
+  beigezogen und zählen nicht als Mitglieder (Abs. 2).
+* **Gewerkschafter ohne Mandat: ins Gremium ja (`arbvg_entsendungsbeschluss`).** Ins Verhandlungsgremium können
+  auch Funktionäre der Gewerkschaft oder gesetzlichen Interessenvertretung ernannt werden (§ 179 Abs. 1). Für den
+  Europäischen Betriebsrat kraft Gesetzes gilt Strengeres (§ 193, siehe `ArbVG.EuropaVereinbarung189`).
 
 ## Annahmen
 
@@ -91,6 +108,8 @@ Abfragen des RIS (Justiz, je Norm ‚ArbVG §177‘ bis ‚ArbVG §182‘) vom 2
 
 ## Nicht modelliert
 
+* @nicht-modelliert p181/abs2/satz1: Befugnis, einen Vorsitz zu wählen; keine Pflicht und keine Rechtsfolge.
+* @nicht-modelliert p181/abs4/satz2: Verständigung der örtlichen Leitungen ohne weitere Voraussetzung.
 * @nicht-modelliert p179/abs3: Soll-Vorschrift zur Zusammensetzung ohne Rechtsfolge.
 * @nicht-modelliert p180/abs4: unverzügliche Bekanntgabe; der Beginn der Mitgliedschaft ist bei § 185 erfasst.
 * @nicht-modelliert p182/abs1: Sitzungsrecht vor und nach jeder Verhandlung ohne weitere Voraussetzung.
@@ -167,33 +186,44 @@ def arbvgAuskunftsrecht (antragsberechtigt : Bool) : Auskunftsgegenstand → Wer
   | .antragLiegtVor => ofBool antragsberechtigt
   | .sonstiges => offen
 
-/-- Muss die örtliche Leitung die Unterlagen bei der zentralen Leitung einholen? Ja, wenn sie verlangt werden
-und bei ihr nicht vorliegen.
+/-- Muss die Stelle die Informationen und Unterlagen bei der zentralen Leitung einholen? Die örtliche Leitung, wenn
+sie verlangt werden; der Satz macht es nicht davon abhängig, ob sie ihr schon vorliegen.
 @key p177/abs3/satz3 -/
-def arbvgEinholen (verlangt liegtOertlichVor : Bool) : Bool := verlangt && !liegtOertlichVor
+def arbvgEinholen (stelle : Stelle) (verlangt : Bool) : Bool := stelle == .oertlicheLeitung && verlangt
 
 /-! ## § 178: Sitze -/
 
+/-- Aufgerundete Zahl der angefangenen Anteile von 10 %. -/
+def arbvgSitzZahl (imStaat gesamt : Nat) : Nat := if gesamt = 0 then 0 else (imStaat * 10 + gesamt - 1) / gesamt
+
 /-- Zahl der Sitze eines Mitgliedstaates: ein Mitglied je Anteil von 10 % der Gesamtzahl oder Bruchteil davon.
+`none`: unmögliche Zahlen (mehr im Staat als insgesamt).
 @key p178/abs1 -/
-def arbvgSitze (imStaat gesamt : Nat) : Nat := if gesamt = 0 then 0 else (imStaat * 10 + gesamt - 1) / gesamt
+def arbvgSitze (imStaat gesamt : Nat) : Option Nat :=
+  if gesamt < imStaat then none else some (arbvgSitzZahl imStaat gesamt)
 
 /-- Die Sitze aller Mitgliedstaaten, aus den Arbeitnehmerzahlen je Staat.
 @key p178/abs1 -/
-def arbvgSitzeAlle (jeStaat : List Nat) : Nat := (jeStaat.map (fun n => arbvgSitze n jeStaat.sum)).sum
+def arbvgSitzeAlle (jeStaat : List Nat) : Nat := (jeStaat.map (fun n => arbvgSitzZahl n jeStaat.sum)).sum
 
-/-- Größe des Gremiums: die Sitze nach Abs. 1, dazu bei Vereinbarung die Vertreter aus Nichtmitgliedstaaten.
+/-- Größe des Gremiums: die Sitze nach Abs. 1. Vertreter aus Nichtmitgliedstaaten sind nicht Mitglieder.
+@key p178/abs1 -/
+def arbvgGremiumGroesse (jeStaat : List Nat) : Nat := arbvgSitzeAlle jeStaat
+
+/-- Zahl der zusätzlich beigezogenen Vertreter aus Nichtmitgliedstaaten: nur bei Vereinbarung von zentraler
+Leitung und Gremium.
 @key p178/abs2 -/
-def arbvgGremiumGroesse (jeStaat : List Nat) (nichtmitgliedVereinbart : Bool) (nichtmitgliedVertreter : Nat) : Nat :=
-  arbvgSitzeAlle jeStaat + (if nichtmitgliedVereinbart then nichtmitgliedVertreter else 0)
+def arbvgBeigezogen (vereinbart : Bool) (nichtmitgliedVertreter : Nat) : Nat :=
+  if vereinbart then nichtmitgliedVertreter else 0
 
 /-! ## §§ 179 und 180: Entsendung -/
 
-/-- Wer entsendet werden soll. `istMitglied` beim Verbandsvertreter: ist er selbst Betriebsratsmitglied nach
-§ 53 Abs. 4? -/
+/-- Wer entsendet werden soll. `istMitglied`: ist der Vertreter des Verbandes selbst Betriebsratsmitglied? § 53
+Abs. 4 kennt das nur für Vorstandsmitglieder und Angestellte der freiwilligen Berufsvereinigung. -/
 inductive Person where
   | betriebsratsmitglied
-  | verbandsvertreter (istMitglied : Bool)
+  | berufsvereinigung (istMitglied : Bool)
+  | interessenvertretung (istMitglied : Bool)
   | sonstige
   deriving DecidableEq, Repr
 
@@ -202,19 +232,24 @@ auch Funktionäre oder Arbeitnehmer der Berufsvereinigung oder Interessenvertret
 @key p179/abs1/satz1 @key p179/abs1/satz2 -/
 def arbvgEntsendbar179 : Person → Bool
   | .betriebsratsmitglied => true
-  | .verbandsvertreter _ => true
+  | .berufsvereinigung _ => true
+  | .interessenvertretung _ => true
   | .sonstige => false
 
-/-- Ist ein Entsendungsbeschluss gefasst? Mindestens die Hälfte der Mitglieder anwesend, mehr Ja als Nein.
+/-- Ist ein Entsendungsbeschluss gefasst? Mindestens die Hälfte der Mitglieder anwesend, mehr Ja als Nein. `none`:
+unmögliche Zahlen.
 @key p179/abs2/satz1 @key p179/abs2/satz2 -/
-def arbvgEntsendungsbeschluss (mitglieder anwesend ja nein : Nat) : Bool :=
-  decide (mitglieder ≤ 2 * anwesend) && decide (nein < ja)
+def arbvgEntsendungsbeschluss (mitglieder anwesend ja nein : Nat) : Option Bool :=
+  if mitglieder = 0 ∨ mitglieder < anwesend ∨ anwesend < ja + nein then none
+  else some (decide (mitglieder ≤ 2 * anwesend) && decide (nein < ja))
 
 /-- Organe, die entsenden können. -/
 inductive Organ where
   | betriebsausschuss | betriebsrat | versammlungBetriebe
   | zentralbetriebsrat | versammlungZentral
   | konzernvertretung | interessenvertretung
+  /-- Mehrere Organe desselben Unternehmens: wer beschließt, sagt der Text nicht. -/
+  | nichtGeregelt
   deriving DecidableEq, Repr
 
 /-- Die Vertretungslage in Österreich. `mehrereUnternehmen`: Es gibt mehrere Betriebsausschüsse (Betriebsräte),
@@ -227,12 +262,16 @@ structure Lage where
   zentralbetriebsraete : Nat
   ausschuss : Bool
   mehrereUnternehmen : Bool
+  /-- Mehrere Betriebsausschüsse oder Betriebsräte, die zum selben Unternehmen gehören. -/
+  mehrereDesselben : Bool
   deriving DecidableEq, Repr
 
-/-- Entsendung auf Betriebsebene: Versammlung, sonst Betriebsausschuss, sonst Betriebsrat.
+/-- Entsendung auf Betriebsebene: bei Organen verschiedener Unternehmen die Versammlung, bei mehreren Organen
+desselben Unternehmens ist nichts geregelt, sonst Betriebsausschuss, sonst Betriebsrat.
 @key p180/abs1/satz1 @key p180/abs1/satz2 @key p180/abs1/satz3 -/
 def arbvgOrganBetrieb (l : Lage) : Organ :=
   if l.mehrereUnternehmen then .versammlungBetriebe
+  else if l.mehrereDesselben then .nichtGeregelt
   else if l.ausschuss then .betriebsausschuss
   else .betriebsrat
 
@@ -265,20 +304,22 @@ def arbvgEinzuladen (organ : Organ) (nichtVertretene : Nat) : Bool :=
 
 /-- Die Schritte bis zum Beginn der Verhandlungen. -/
 inductive Schritt where
-  | einladung | wahlUndGeschaeftsordnung | mitteilungAnLeitung | verhandlungssitzung | verbandsinformation
+  | einladung | wahlUndGeschaeftsordnung | mitteilungAnLeitung | einberufung | verbandsinformation
+  | verhandlungssitzung
   deriving DecidableEq, Repr
 
-/-- Welcher Schritt steht als Nächster an? `none`: keiner mehr. Eine Vorsitzwahl ist nach Abs. 2 möglich, die
+/-- Welcher Schritt steht als Nächster an? `none`: keiner mehr. Die Verbände sind unverzüglich nach der
+Einberufung zu informieren (Abs. 5), noch vor der Sitzung. Eine Vorsitzwahl ist nach Abs. 2 möglich, die
 Geschäftsordnung Pflicht.
-@key p181/abs1 @key p181/abs2/satz1 @key p181/abs2/satz2 @key p181/abs3 @key p181/abs4/satz1
-@key p181/abs4/satz2 @key p181/abs5 -/
-def arbvgNaechsterSchritt (eingeladen geschaeftsordnung mitgeteilt sitzung verbaendeInformiert : Bool) :
+@key p181/abs1 @key p181/abs2/satz2 @key p181/abs3 @key p181/abs4/satz1 @key p181/abs5 -/
+def arbvgNaechsterSchritt (eingeladen geschaeftsordnung mitgeteilt einberufen verbaendeInformiert sitzung : Bool) :
     Option Schritt :=
   if !eingeladen then some .einladung
   else if !geschaeftsordnung then some .wahlUndGeschaeftsordnung
   else if !mitgeteilt then some .mitteilungAnLeitung
-  else if !sitzung then some .verhandlungssitzung
+  else if !einberufen then some .einberufung
   else if !verbaendeInformiert then some .verbandsinformation
+  else if !sitzung then some .verhandlungssitzung
   else none
 
 /-- Darf ein Sachverständiger beratend an den Verhandlungen teilnehmen? Wenn das Gremium ihn gewählt hat und es
@@ -308,28 +349,31 @@ theorem arbvg_antrag_verfahren :
     arbvgAuskunftsrecht true .zahlBeschaeftigte = ja ∧ arbvgAuskunftsrecht false .zahlBeschaeftigte = nein ∧
     arbvgAuskunftsrecht true .antragLiegtVor = ja ∧ arbvgAuskunftsrecht false .antragLiegtVor = nein ∧
     arbvgAuskunftsrecht true .sonstiges = offen ∧
-    arbvgEinholen true false = true ∧ arbvgEinholen true true = false ∧ arbvgEinholen false false = false := by
+    arbvgEinholen .oertlicheLeitung true = true ∧ arbvgEinholen .oertlicheLeitung false = false ∧
+    arbvgEinholen .zentraleLeitung true = false ∧ arbvgEinholen .andere true = false := by
   decide
 
-/-- Genau 10 % geben einen Sitz, etwas mehr zwei, 0,1 % einen, kein Arbeitnehmer keinen. -/
+/-- Genau 10 % geben einen Sitz, etwas mehr zwei, 0,1 % einen, kein Arbeitnehmer keinen; mehr Arbeitnehmer im
+Staat als insgesamt ist kein Ergebnis. Beigezogene aus Nichtmitgliedstaaten ändern die Größe nicht. -/
 theorem arbvg_sitze_grenzen :
-    arbvgSitze 100 1000 = 1 ∧ arbvgSitze 101 1000 = 2 ∧ arbvgSitze 1 1000 = 1 ∧ arbvgSitze 0 1000 = 0 ∧
-    arbvgSitze 1000 1000 = 10 ∧ arbvgSitze 5 0 = 0 ∧
+    arbvgSitze 100 1000 = some 1 ∧ arbvgSitze 101 1000 = some 2 ∧ arbvgSitze 1 1000 = some 1 ∧
+    arbvgSitze 0 1000 = some 0 ∧ arbvgSitze 1000 1000 = some 10 ∧ arbvgSitze 0 0 = some 0 ∧
+    arbvgSitze 5 0 = none ∧ arbvgSitze 11 10 = none ∧
     arbvgSitzeAlle [1000, 1000, 1000] = 12 ∧ arbvgSitzeAlle [999, 1] = 11 ∧
-    arbvgGremiumGroesse [500, 500] true 3 = 13 ∧ arbvgGremiumGroesse [500, 500] false 3 = 10 := by decide
+    arbvgGremiumGroesse [500, 500] = 10 ∧ arbvgBeigezogen true 3 = 3 ∧ arbvgBeigezogen false 3 = 0 := by decide
 
 /-- Ein Staat mit Arbeitnehmern bekommt mindestens seinen 10-%-Anteil: zehnmal die Zahl übersteigt nie das
 Produkt aus Sitzen und Gesamtzahl. -/
-theorem arbvg_sitze_anteil (n g : Nat) (hg : 0 < g) : n * 10 ≤ g * arbvgSitze n g := by
+theorem arbvg_sitze_anteil (n g : Nat) (hg : 0 < g) : n * 10 ≤ g * arbvgSitzZahl n g := by
   have h0 : g ≠ 0 := by omega
-  unfold arbvgSitze
+  unfold arbvgSitzZahl
   simp only [h0, ↓reduceIte]
   have h1 := Nat.div_add_mod (n * 10 + g - 1) g
   have h2 := Nat.mod_lt (n * 10 + g - 1) hg
   omega
 
 private theorem arbvg_summe_anteile (l : List Nat) (g : Nat) (hg : 0 < g) :
-    l.sum * 10 ≤ g * (l.map (fun n => arbvgSitze n g)).sum := by
+    l.sum * 10 ≤ g * (l.map (fun n => arbvgSitzZahl n g)).sum := by
   induction l with
   | nil => simp
   | cons n l ih =>
@@ -342,24 +386,31 @@ theorem arbvg_sitze_mindestens_zehn (l : List Nat) (h : 0 < l.sum) : 10 ≤ arbv
   have := arbvg_summe_anteile l l.sum h
   exact Nat.le_of_mul_le_mul_left this h
 
-/-- Die Entsendung im Gremium verlangt die Hälfte als Anwesende und mehr Ja als Nein. -/
+/-- Die Entsendung im Gremium verlangt die Hälfte als Anwesende und mehr Ja als Nein; unmögliche Zahlen geben kein
+Ergebnis. -/
 theorem arbvg_entsendungsbeschluss :
-    arbvgEntsendungsbeschluss 10 5 3 2 = true ∧ arbvgEntsendungsbeschluss 10 4 4 0 = false ∧
-    arbvgEntsendungsbeschluss 10 10 5 5 = false ∧
-    arbvgEntsendbar179 .betriebsratsmitglied = true ∧ arbvgEntsendbar179 (.verbandsvertreter false) = true ∧
-    arbvgEntsendbar179 .sonstige = false := by decide
+    arbvgEntsendungsbeschluss 10 5 3 2 = some true ∧ arbvgEntsendungsbeschluss 10 4 4 0 = some false ∧
+    arbvgEntsendungsbeschluss 10 10 5 5 = some false ∧ arbvgEntsendungsbeschluss 10 5 9 0 = none ∧
+    arbvgEntsendungsbeschluss 10 11 6 5 = none ∧ arbvgEntsendungsbeschluss 0 0 0 0 = none ∧
+    arbvgEntsendungsbeschluss 10 5 4 3 = none ∧
+    arbvgEntsendbar179 .betriebsratsmitglied = true ∧ arbvgEntsendbar179 (.berufsvereinigung false) = true ∧
+    arbvgEntsendbar179 (.interessenvertretung false) = true ∧ arbvgEntsendbar179 .sonstige = false := by decide
 
 /-- Die Kaskade: ohne Betriebsrat die Interessenvertretung; in der Gruppe die Konzernvertretung; im Unternehmen
-der Zentralbetriebsrat oder die Versammlung; sonst Ausschuss, Betriebsrat oder Versammlung. -/
+der Zentralbetriebsrat oder die Versammlung; sonst Ausschuss, Betriebsrat oder Versammlung. Mehrere Organe
+desselben Unternehmens ohne Zentralbetriebsrat: nicht geregelt. -/
 theorem arbvg_entsendeorgan_kaskade :
-    arbvgEntsendeorgan ⟨true, true, false, true, 1, true, false⟩ = .interessenvertretung ∧
-    arbvgEntsendeorgan ⟨false, true, false, true, 1, true, false⟩ = .konzernvertretung ∧
-    arbvgEntsendeorgan ⟨false, true, false, false, 1, true, false⟩ = .zentralbetriebsrat ∧
-    arbvgEntsendeorgan ⟨false, true, false, false, 2, true, false⟩ = .versammlungZentral ∧
-    arbvgEntsendeorgan ⟨false, true, false, false, 0, true, false⟩ = .betriebsausschuss ∧
-    arbvgEntsendeorgan ⟨false, false, true, false, 1, false, false⟩ = .zentralbetriebsrat ∧
-    arbvgEntsendeorgan ⟨false, false, false, false, 1, false, false⟩ = .betriebsrat ∧
-    arbvgEntsendeorgan ⟨false, false, false, false, 0, true, true⟩ = .versammlungBetriebe := by decide
+    arbvgEntsendeorgan ⟨true, true, false, true, 1, true, false, false⟩ = .interessenvertretung ∧
+    arbvgEntsendeorgan ⟨false, true, false, true, 1, true, false, false⟩ = .konzernvertretung ∧
+    arbvgEntsendeorgan ⟨false, true, false, false, 1, true, false, false⟩ = .zentralbetriebsrat ∧
+    arbvgEntsendeorgan ⟨false, true, false, false, 2, true, false, false⟩ = .versammlungZentral ∧
+    arbvgEntsendeorgan ⟨false, true, false, false, 0, true, false, false⟩ = .betriebsausschuss ∧
+    arbvgEntsendeorgan ⟨false, false, true, false, 1, false, false, false⟩ = .zentralbetriebsrat ∧
+    arbvgEntsendeorgan ⟨false, false, false, false, 1, false, false, false⟩ = .betriebsrat ∧
+    arbvgEntsendeorgan ⟨false, false, false, false, 0, true, true, false⟩ = .versammlungBetriebe ∧
+    arbvgEntsendeorgan ⟨false, false, false, false, 0, false, false, true⟩ = .nichtGeregelt ∧
+    arbvgEntsendeorgan ⟨false, false, true, false, 0, true, false, true⟩ = .nichtGeregelt ∧
+    arbvgEntsendeorgan ⟨false, false, true, false, 1, false, false, true⟩ = .zentralbetriebsrat := by decide
 
 /-- Eingeladen wird nur zu Zentralbetriebsrat, Zentralversammlung oder Konzernvertretung und nur bei nicht
 vertretenen Körperschaften. -/
@@ -368,14 +419,15 @@ theorem arbvg_einladung :
     arbvgEinzuladen .konzernvertretung 2 = true ∧ arbvgEinzuladen .konzernvertretung 0 = false ∧
     arbvgEinzuladen .betriebsrat 3 = false := by decide
 
-/-- Die Schritte folgen in der Reihenfolge des § 181; erst nach der Verbandsinformation ist nichts mehr offen. -/
+/-- Die Schritte folgen in der Reihenfolge des § 181: nach der Einberufung die Verbände, dann die Sitzung. -/
 theorem arbvg_konstituierung_schritte :
-    arbvgNaechsterSchritt false false false false false = some .einladung ∧
-    arbvgNaechsterSchritt true false false false false = some .wahlUndGeschaeftsordnung ∧
-    arbvgNaechsterSchritt true true false false false = some .mitteilungAnLeitung ∧
-    arbvgNaechsterSchritt true true true false false = some .verhandlungssitzung ∧
-    arbvgNaechsterSchritt true true true true false = some .verbandsinformation ∧
-    arbvgNaechsterSchritt true true true true true = none ∧
+    arbvgNaechsterSchritt false false false false false false = some .einladung ∧
+    arbvgNaechsterSchritt true false false false false false = some .wahlUndGeschaeftsordnung ∧
+    arbvgNaechsterSchritt true true false false false false = some .mitteilungAnLeitung ∧
+    arbvgNaechsterSchritt true true true false false false = some .einberufung ∧
+    arbvgNaechsterSchritt true true true true false false = some .verbandsinformation ∧
+    arbvgNaechsterSchritt true true true true true false = some .verhandlungssitzung ∧
+    arbvgNaechsterSchritt true true true true true true = none ∧
     arbvgSachverstaendigerTeilnahme true true = true ∧ arbvgSachverstaendigerTeilnahme true false = false ∧
     arbvgSachverstaendigerTeilnahme false true = false := by decide
 

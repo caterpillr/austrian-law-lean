@@ -68,10 +68,11 @@ zu §§ 173 bis 176). VwGH und VfGH nicht je Norm abgefragt.
 
 ## Befunde
 
-* Die Zurechnung nach § 176 Abs. 5 erfasst nach dem Wortlaut nur Stimm- und Ernennungsrechte, nicht das
-  Kapital (Abs. 3 Z 3).
-* Eine Angelegenheit kann länderübergreifend sein, obwohl sie nur einen Mitgliedstaat trifft (§ 173 Abs. 5 Satz 3,
-  etwa Verlagerung von Tätigkeiten).
+* **Indirekt gehaltenes Kapital zählt mit (`arbvg_herrschaft_indirektes_kapital`).** Wer über eine beherrschte
+  Gesellschaft die Kapitalmehrheit hält, wird vermutet zu herrschen (§ 176 Abs. 3). Für fremde Rechnung
+  Handelnde werden nur bei Stimmen und Bestellrecht zugerechnet (Abs. 5).
+* **Ohne Antrag oder Vorschlag keine Pflicht (`arbvg_keine_pflicht`).** Dann ist weder ein Gremium einzusetzen noch
+  ein Europäischer Betriebsrat zu errichten.
 
 ## Annahmen
 
@@ -79,10 +80,18 @@ zu §§ 173 bis 176). VwGH und VfGH nicht je Norm abgefragt.
   Ganze). Die Zahl der bestellbaren Organmitglieder wird für das Organ eingegeben, das am günstigsten ist.
 * Ob ein Unternehmen auf sonstige Weise beherrschen kann (Abs. 2), ob die Vermutung widerlegt ist und ob eine
   Unterrichtung oder Anhörung angemessen ist, sind Wertungen.
+* Welcher Teil eines Kapitals indirekt gehalten wird (ganz über eine beherrschte Gesellschaft oder anteilig), sagt
+  der Text nicht; die Zahl gibt der Aufrufer an (`kapitalMittelbar`).
+* Die Pflichten der §§ 173 und 174 setzen voraus, dass die Voraussetzungen des § 171 Abs. 1 vorliegen, ein Antrag
+  oder Vorschlag besteht (§ 177 Abs. 1), das Gremium nicht nach § 188 Abs. 1 beschlossen hat und keine
+  Altvereinbarung den V. Teil ausschließt (§ 206). Der Europäische Betriebsrat oder das Verfahren ist erst fällig,
+  wenn eine Vereinbarung geschlossen ist oder ein Fall des § 191 Abs. 1 vorliegt.
 
 ## Nicht modelliert
 
 * @nicht-modelliert p173/abs2/satz1: Begriffsbestimmung der Unterrichtung; die prüfbaren Anforderungen stehen in Satz 2.
+* @nicht-modelliert p173/abs5/satz2: Auslegungsvorgabe (Umfang der Auswirkungen und betroffene Ebene sind zu
+  berücksichtigen); sie gibt keine prüfbare Regel.
 * @nicht-modelliert p173/abs4/satz1: Die maßgebende Leitungs- und Vertretungsebene hängt vom Thema ab; keine prüfbare Regel.
 * @nicht-modelliert p175: Programmsatz zur Zusammenarbeit ohne prüfbaren Tatbestand und ohne Rechtsfolge.
 * @nicht-modelliert p176/abs10: reine Zuordnung der Ebene (oberste Unternehmensgruppe), nichts zu entscheiden.
@@ -90,7 +99,7 @@ zu §§ 173 bis 176). VwGH und VfGH nicht je Norm abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 173 bis 176 ArbVG | `arbvg_uebergreifend_jedenfalls`, `arbvg_herrschaft_vermutung`, `arbvg_herrschaft_vorrang`
+-- Modultabelle: §§ 173 bis 176 ArbVG | `arbvg_uebergreifend_jedenfalls`, `arbvg_herrschaft_vermutung`, `arbvg_herrschaft_vorrang`, `arbvg_keine_pflicht`
 
 namespace AustrianLawLean.ArbVG.EuropaGruppe176
 
@@ -99,17 +108,41 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-! ## §§ 173 und 174: Organe und Pflichten -/
 
-/-- Ist die Pflicht zur Errichtung erfüllt? Gelten die Voraussetzungen des § 171 Abs. 1, braucht es ein
-besonderes Verhandlungsgremium und einen Europäischen Betriebsrat oder ein Verfahren zur Unterrichtung und
-Anhörung. Gelten sie nicht, verlangt § 173 Abs. 1 nichts.
-@key p173/abs1 -/
-def arbvgOrganpflichtErfuellt (voraussetzungen171 gremiumEingesetzt betriebsratErrichtet
-    verfahrenGeschaffen : Wertung) : Wertung :=
-  oder (nicht voraussetzungen171) (und gremiumEingesetzt (oder betriebsratErrichtet verfahrenGeschaffen))
+/-- Ergebnis der Prüfung einer Pflicht. -/
+inductive Pflicht where
+  | erfuellt | nichtErfuellt | keinePflicht | offen
+  deriving DecidableEq, Repr
 
-/-- Ist eine Unterrichtung ordnungsgemäß? Zeitpunkt, Weise und Inhalt müssen angemessen sein.
+/-- Besteht die Pflicht zur Einsetzung des Verhandlungsgremiums (und später zum Europäischen Betriebsrat)?
+Voraussetzungen des § 171 Abs. 1, ein Antrag oder Vorschlag, kein Beschluss nach § 188 Abs. 1, keine
+Altvereinbarung nach § 206. -/
+def arbvgPflichtBesteht (voraussetzungen171 antragOderVorschlag beschluss188 ausgenommen206 : Wertung) : Wertung :=
+  und voraussetzungen171 (und antragOderVorschlag (und (nicht beschluss188) (nicht ausgenommen206)))
+
+/-- Aus dem Bestehen der Pflicht und ihrer Erfüllung das Ergebnis. -/
+def arbvgPflichtErgebnis (besteht erfuellt : Wertung) : Pflicht :=
+  match besteht with
+  | nein => .keinePflicht
+  | offen => .offen
+  | ja => match erfuellt with
+    | ja => .erfuellt
+    | nein => .nichtErfuellt
+    | offen => .offen
+
+/-- Ist die Pflicht zur Errichtung erfüllt? Nach Maßgabe des V. Teiles braucht es ein besonderes
+Verhandlungsgremium und, sobald er fällig ist (`faellig`: Vereinbarung oder Fall des § 191 Abs. 1), einen
+Europäischen Betriebsrat oder ein Verfahren zur Unterrichtung und Anhörung.
+@key p173/abs1 -/
+def arbvgOrganpflichtErfuellt (voraussetzungen171 antragOderVorschlag beschluss188 ausgenommen206
+    gremiumEingesetzt faellig betriebsratErrichtet verfahrenGeschaffen : Wertung) : Pflicht :=
+  arbvgPflichtErgebnis (arbvgPflichtBesteht voraussetzungen171 antragOderVorschlag beschluss188 ausgenommen206)
+    (und gremiumEingesetzt (oder (nicht faellig) (oder betriebsratErrichtet verfahrenGeschaffen)))
+
+/-- Ist eine Unterrichtung ordnungsgemäß? Zeitpunkt, Weise und Inhalt müssen angemessen sein und es den
+Vertretern ermöglichen, die Auswirkungen eingehend zu bewerten und Anhörungen vorzubereiten.
 @key p173/abs2/satz2 -/
-def arbvgUnterrichtungOk (zeitpunkt weise inhalt : Wertung) : Wertung := und zeitpunkt (und weise inhalt)
+def arbvgUnterrichtungOk (zeitpunkt weise inhalt bewertungUndVorbereitungMoeglich : Wertung) : Wertung :=
+  und zeitpunkt (und weise (und inhalt bewertungUndVorbereitungMoeglich))
 
 /-- Ist eine Anhörung ordnungsgemäß? Dialog und Meinungsaustausch mit der zentralen oder einer geeigneteren
 Leitungsebene, mit der Möglichkeit, in angemessener Frist Stellung zu nehmen.
@@ -120,7 +153,7 @@ def arbvgAnhoerungOk (dialog zeitpunktUndForm stellungnahmeMoeglich : Wertung) :
 /-- Ist eine Angelegenheit länderübergreifend? Sie betrifft das Unternehmen oder die Gruppe insgesamt, oder
 mindestens zwei Betriebe oder Unternehmen in mindestens zwei Mitgliedstaaten, oder sie ist für die europäischen
 Arbeitnehmer von Belang oder betrifft die Verlagerung von Tätigkeiten zwischen Mitgliedstaaten.
-@key p173/abs5/satz1 @key p173/abs5/satz2 @key p173/abs5/satz3 @key p173/abs4/satz2 -/
+@key p173/abs5/satz1 @key p173/abs5/satz3 @key p173/abs4/satz2 -/
 def arbvgLaenderuebergreifend (insgesamt : Bool) (betroffeneBetriebe betroffeneStaaten : Nat)
     (vonBelang : Wertung) (verlagerung : Bool) : Wertung :=
   oder (ofBool (insgesamt || (decide (2 ≤ betroffeneBetriebe) && decide (2 ≤ betroffeneStaaten))
@@ -144,10 +177,13 @@ def arbvgAuskunftErfuellt (a : Auskunft) (weitereAngaben : Wertung) : Wertung :=
     weitereAngaben
 
 /-- Hat die zentrale Leitung die Voraussetzungen geschaffen und die Mittel bereitgestellt, und zwar für das
-besondere Verhandlungsgremium und für den Europäischen Betriebsrat oder das Verfahren?
+besondere Verhandlungsgremium und für den Europäischen Betriebsrat oder das Verfahren? Ohne Pflicht „keine
+Pflicht“.
 @key p174/abs1/satz1 @key p174/abs1/z1 @key p174/abs1/z2 @key p174/abs1/s1 -/
-def arbvgLeitungspflicht (gremiumVorbereitet betriebsratVorbereitet : Wertung) : Wertung :=
-  und gremiumVorbereitet betriebsratVorbereitet
+def arbvgLeitungspflicht (voraussetzungen171 antragOderVorschlag beschluss188 ausgenommen206
+    gremiumVorbereitet betriebsratVorbereitet : Wertung) : Pflicht :=
+  arbvgPflichtErgebnis (arbvgPflichtBesteht voraussetzungen171 antragOderVorschlag beschluss188 ausgenommen206)
+    (und gremiumVorbereitet betriebsratVorbereitet)
 
 /-! ## § 176: Unternehmensgruppe und herrschendes Unternehmen -/
 
@@ -166,6 +202,8 @@ structure Beteiligung where
   stimmenZugerechnet : Nat
   kapitalGesamt : Nat
   kapitalEigen : Nat
+  /-- Über beherrschte Gesellschaften indirekt gehaltenes Kapital (Abs. 3). -/
+  kapitalMittelbar : Nat
   deriving DecidableEq, Repr
 
 /-- Kriterium Z 1: mehr als die Hälfte der Organmitglieder bestellbar (mit Zurechnung).
@@ -178,10 +216,11 @@ def arbvgBestellrecht (b : Beteiligung) : Bool :=
 def arbvgStimmenmehrheit (b : Beteiligung) : Bool :=
   decide (b.stimmenGesamt < 2 * (b.stimmenEigen + b.stimmenZugerechnet))
 
-/-- Kriterium Z 3: Mehrheit des gezeichneten Kapitals. Die Zurechnung des Abs. 5 nennt nur Stimm- und
-Ernennungsrechte.
+/-- Kriterium Z 3: Mehrheit des gezeichneten Kapitals, direkt oder indirekt (Abs. 3 Satz 1). Die Zurechnung
+fremder Rechnung nach Abs. 5 nennt nur Stimm- und Ernennungsrechte.
 @key p176/abs3/z3 -/
-def arbvgKapitalmehrheit (b : Beteiligung) : Bool := decide (b.kapitalGesamt < 2 * b.kapitalEigen)
+def arbvgKapitalmehrheit (b : Beteiligung) : Bool :=
+  decide (b.kapitalGesamt < 2 * (b.kapitalEigen + b.kapitalMittelbar))
 
 /-- Ist eines der drei Kriterien erfüllt, wird der beherrschende Einfluss vermutet.
 @key p176/abs3/satz1 -/
@@ -199,20 +238,36 @@ def arbvgBeherrscht (b : Beteiligung) (widerlegt sonst : Wertung) (nurInstitutsa
   if nurInstitutsanteile || nurAbwicklung then nein
   else if arbvgVermutet b then nicht widerlegt else sonst
 
-/-- Rang nach § 176 Abs. 4: 1 Bestellrecht, 2 Stimmenmehrheit, 3 Kapitalmehrheit, 4 keines.
-@key p176/abs4/satz1 @key p176/abs4/satz2 -/
-def arbvgRang (b : Beteiligung) : Nat :=
+/-- Ein Unternehmen im Vergleich nach § 176 Abs. 4. `widerlegt`: Gegenbeweis erbracht; die beiden Bool wie in
+`arbvgBeherrscht` (Abs. 6 und 7). -/
+structure Bewerber where
+  beteiligung : Beteiligung
+  widerlegt : Wertung
+  nurInstitutsanteile : Bool
+  nurAbwicklung : Bool
+  deriving DecidableEq, Repr
+
+/-- Rang des erfüllten Kriteriums: 1 Bestellrecht, 2 Stimmenmehrheit, 3 Kapitalmehrheit, 4 keines. -/
+def arbvgKriteriumRang (b : Beteiligung) : Nat :=
   if arbvgBestellrecht b then 1
   else if arbvgStimmenmehrheit b then 2
   else if arbvgKapitalmehrheit b then 3
   else 4
 
-/-- Welches von zwei Unternehmen geht vor? `some true` das erste, `some false` das zweite, `none`: der Rang
-entscheidet nicht.
+/-- Bester und schlechtester möglicher Rang. Ein Kriterium, das nach Abs. 6 oder 7 nicht zählt oder widerlegt ist,
+gibt Rang 4; ist der Gegenbeweis offen, liegt der Rang zwischen beiden.
 @key p176/abs4/satz1 @key p176/abs4/satz2 -/
-def arbvgVorrang (a b : Beteiligung) : Option Bool :=
-  if arbvgRang a < arbvgRang b then some true
-  else if arbvgRang b < arbvgRang a then some false
+def arbvgRang (x : Bewerber) : Nat × Nat :=
+  if x.nurInstitutsanteile || x.nurAbwicklung || x.widerlegt == ja then (4, 4)
+  else (arbvgKriteriumRang x.beteiligung,
+    if x.widerlegt == offen then 4 else arbvgKriteriumRang x.beteiligung)
+
+/-- Welches von zwei Unternehmen geht vor? `some true` das erste, `some false` das zweite, `none`: der Rang
+entscheidet nicht (gleicher Rang oder offener Gegenbeweis).
+@key p176/abs4/satz1 @key p176/abs4/satz2 -/
+def arbvgVorrang (a b : Bewerber) : Option Bool :=
+  if (arbvgRang a).2 < (arbvgRang b).1 then some true
+  else if (arbvgRang b).2 < (arbvgRang a).1 then some false
   else none
 
 /-- Das Recht welches Staates entscheidet, ob ein Unternehmen herrschend ist? Sitzt es in einem Mitgliedstaat,
@@ -248,15 +303,29 @@ theorem arbvg_uebergreifend_grenzen :
 
 /-- Die Pflichten nach §§ 173 und 174 hängen an allen ihren Teilen. -/
 theorem arbvg_organpflichten :
-    arbvgOrganpflichtErfuellt ja ja ja nein = ja ∧ arbvgOrganpflichtErfuellt ja ja nein ja = ja ∧
-    arbvgOrganpflichtErfuellt ja ja nein nein = nein ∧ arbvgOrganpflichtErfuellt ja nein ja ja = nein ∧
-    arbvgOrganpflichtErfuellt nein nein nein nein = ja ∧ arbvgOrganpflichtErfuellt offen nein nein nein = offen ∧
-    arbvgLeitungspflicht ja ja = ja ∧ arbvgLeitungspflicht ja nein = nein ∧
-    arbvgLeitungspflicht nein ja = nein ∧
-    arbvgUnterrichtungOk ja ja ja = ja ∧ arbvgUnterrichtungOk nein ja ja = nein ∧
-    arbvgUnterrichtungOk ja nein ja = nein ∧ arbvgUnterrichtungOk ja ja nein = nein ∧
+    arbvgOrganpflichtErfuellt ja ja nein nein ja ja ja nein = .erfuellt ∧
+    arbvgOrganpflichtErfuellt ja ja nein nein ja ja nein ja = .erfuellt ∧
+    arbvgOrganpflichtErfuellt ja ja nein nein ja ja nein nein = .nichtErfuellt ∧
+    arbvgOrganpflichtErfuellt ja ja nein nein nein ja ja ja = .nichtErfuellt ∧
+    arbvgOrganpflichtErfuellt ja ja nein nein ja nein nein nein = .erfuellt ∧
+    arbvgOrganpflichtErfuellt ja ja nein nein ja offen nein nein = .offen ∧
+    arbvgLeitungspflicht ja ja nein nein ja ja = .erfuellt ∧ arbvgLeitungspflicht ja ja nein nein ja nein = .nichtErfuellt ∧
+    arbvgLeitungspflicht ja ja nein nein nein ja = .nichtErfuellt ∧ arbvgLeitungspflicht offen ja nein nein ja ja = .offen ∧
+    arbvgUnterrichtungOk ja ja ja ja = ja ∧ arbvgUnterrichtungOk nein ja ja ja = nein ∧
+    arbvgUnterrichtungOk ja nein ja ja = nein ∧ arbvgUnterrichtungOk ja ja nein ja = nein ∧
+    arbvgUnterrichtungOk ja ja ja nein = nein ∧ arbvgUnterrichtungOk ja ja ja offen = offen ∧
     arbvgAnhoerungOk ja ja ja = ja ∧ arbvgAnhoerungOk nein ja ja = nein ∧
     arbvgAnhoerungOk ja nein ja = nein ∧ arbvgAnhoerungOk ja ja nein = nein := by decide
+
+/-- Ohne Antrag oder Vorschlag, nach einem Beschluss gemäß § 188 Abs. 1, bei Altvereinbarung oder ohne die
+Voraussetzungen des § 171 Abs. 1 besteht keine Pflicht, auch wenn nichts errichtet ist. -/
+theorem arbvg_keine_pflicht :
+    arbvgOrganpflichtErfuellt ja nein nein nein nein ja nein nein = .keinePflicht ∧
+    arbvgOrganpflichtErfuellt ja ja ja nein nein ja nein nein = .keinePflicht ∧
+    arbvgOrganpflichtErfuellt ja ja nein ja nein ja nein nein = .keinePflicht ∧
+    arbvgOrganpflichtErfuellt nein ja nein nein nein ja nein nein = .keinePflicht ∧
+    arbvgOrganpflichtErfuellt ja offen nein nein nein ja nein nein = .offen ∧
+    arbvgLeitungspflicht ja nein nein nein nein nein = .keinePflicht := by decide
 
 /-- Jede der fünf Angaben ist nötig; alle fünf genügen nur, wenn auch keine weitere erforderliche fehlt. -/
 theorem arbvg_auskunft_vollstaendig :
@@ -271,19 +340,19 @@ theorem arbvg_auskunft_vollstaendig :
 /-- Genau die Hälfte reicht bei keinem Kriterium, eine Stimme oder ein Sitz mehr genügt. Zugerechnete Rechte
 zählen bei Sitzen und Stimmen. -/
 theorem arbvg_herrschaft_kriterien :
-    arbvgBestellrecht ⟨10, 5, 0, 0, 0, 0, 0, 0⟩ = false ∧ arbvgBestellrecht ⟨10, 5, 1, 0, 0, 0, 0, 0⟩ = true ∧
-    arbvgStimmenmehrheit ⟨0, 0, 0, 100, 50, 0, 0, 0⟩ = false ∧
-    arbvgStimmenmehrheit ⟨0, 0, 0, 100, 30, 21, 0, 0⟩ = true ∧
-    arbvgKapitalmehrheit ⟨0, 0, 0, 0, 0, 0, 100, 50⟩ = false ∧
-    arbvgKapitalmehrheit ⟨0, 0, 0, 0, 0, 0, 100, 51⟩ = true ∧
-    arbvgVermutet ⟨10, 6, 0, 100, 0, 0, 100, 0⟩ = true ∧ arbvgVermutet ⟨10, 0, 0, 100, 0, 0, 100, 0⟩ = false ∧
+    arbvgBestellrecht ⟨10, 5, 0, 0, 0, 0, 0, 0, 0⟩ = false ∧ arbvgBestellrecht ⟨10, 5, 1, 0, 0, 0, 0, 0, 0⟩ = true ∧
+    arbvgStimmenmehrheit ⟨0, 0, 0, 100, 50, 0, 0, 0, 0⟩ = false ∧
+    arbvgStimmenmehrheit ⟨0, 0, 0, 100, 30, 21, 0, 0, 0⟩ = true ∧
+    arbvgKapitalmehrheit ⟨0, 0, 0, 0, 0, 0, 100, 50, 0⟩ = false ∧
+    arbvgKapitalmehrheit ⟨0, 0, 0, 0, 0, 0, 100, 51, 0⟩ = true ∧
+    arbvgVermutet ⟨10, 6, 0, 100, 0, 0, 100, 0, 0⟩ = true ∧ arbvgVermutet ⟨10, 0, 0, 100, 0, 0, 100, 0, 0⟩ = false ∧
     arbvgIstGruppe true 1 = true ∧ arbvgIstGruppe true 0 = false ∧ arbvgIstGruppe false 3 = false := by decide
 
 /-- Bei einer Mehrheit gilt die Vermutung, sie ist widerlegbar; Bankanteile und bloße Abwicklungsfunktion
 begründen keinen beherrschenden Einfluss. -/
 theorem arbvg_herrschaft_vermutung :
-    let mehrheit : Beteiligung := ⟨10, 0, 0, 100, 51, 0, 100, 0⟩
-    let keine : Beteiligung := ⟨10, 0, 0, 100, 50, 0, 100, 50⟩
+    let mehrheit : Beteiligung := ⟨10, 0, 0, 100, 51, 0, 100, 0, 0⟩
+    let keine : Beteiligung := ⟨10, 0, 0, 100, 50, 0, 100, 50, 0⟩
     arbvgBeherrscht mehrheit nein nein false false = ja ∧
     arbvgBeherrscht mehrheit ja nein false false = nein ∧
     arbvgBeherrscht mehrheit offen ja false false = offen ∧
@@ -292,15 +361,33 @@ theorem arbvg_herrschaft_vermutung :
     arbvgBeherrscht mehrheit nein ja true false = nein ∧
     arbvgBeherrscht mehrheit nein ja false true = nein := by decide
 
-/-- Das Bestellrecht schlägt die Stimmenmehrheit, diese die Kapitalmehrheit; gleicher Rang entscheidet nichts. -/
+/-- Das Bestellrecht schlägt die Stimmenmehrheit, diese die Kapitalmehrheit; gleicher Rang entscheidet nichts.
+Ein Unternehmen, dessen Grund nach Abs. 6 oder 7 nicht zählt oder widerlegt ist, geht nicht vor; ist der
+Gegenbeweis offen, entscheidet der Rang nur, wenn er in beiden Fällen gleich ausfällt. -/
 theorem arbvg_herrschaft_vorrang :
-    let bestellt : Beteiligung := ⟨3, 2, 0, 100, 0, 0, 100, 0⟩
-    let stimmt : Beteiligung := ⟨3, 0, 0, 100, 60, 0, 100, 60⟩
-    let besitzt : Beteiligung := ⟨3, 0, 0, 100, 0, 0, 100, 60⟩
-    let nichts : Beteiligung := ⟨3, 0, 0, 100, 0, 0, 100, 0⟩
-    arbvgVorrang bestellt stimmt = some true ∧ arbvgVorrang stimmt bestellt = some false ∧
-    arbvgVorrang stimmt besitzt = some true ∧ arbvgVorrang besitzt nichts = some true ∧
-    arbvgVorrang stimmt stimmt = none ∧ arbvgRang bestellt = 1 ∧ arbvgRang nichts = 4 := by decide
+    let w (b : Beteiligung) : Bewerber := ⟨b, nein, false, false⟩
+    let bestellt : Beteiligung := ⟨3, 2, 0, 100, 0, 0, 100, 0, 0⟩
+    let stimmt : Beteiligung := ⟨3, 0, 0, 100, 60, 0, 100, 60, 0⟩
+    let besitzt : Beteiligung := ⟨3, 0, 0, 100, 0, 0, 100, 60, 0⟩
+    let nichts : Beteiligung := ⟨3, 0, 0, 100, 0, 0, 100, 0, 0⟩
+    arbvgVorrang (w bestellt) (w stimmt) = some true ∧ arbvgVorrang (w stimmt) (w bestellt) = some false ∧
+    arbvgVorrang (w stimmt) (w besitzt) = some true ∧ arbvgVorrang (w besitzt) (w nichts) = some true ∧
+    arbvgVorrang (w stimmt) (w stimmt) = none ∧ arbvgKriteriumRang bestellt = 1 ∧
+    arbvgKriteriumRang nichts = 4 ∧
+    arbvgVorrang ⟨bestellt, nein, true, false⟩ (w stimmt) = some false ∧
+    arbvgVorrang ⟨bestellt, nein, false, true⟩ (w stimmt) = some false ∧
+    arbvgVorrang ⟨bestellt, ja, false, false⟩ (w stimmt) = some false ∧
+    arbvgVorrang ⟨bestellt, offen, false, false⟩ (w stimmt) = none ∧
+    arbvgVorrang ⟨stimmt, offen, false, false⟩ (w nichts) = none ∧
+    arbvgVorrang (w bestellt) ⟨stimmt, offen, false, false⟩ = some true ∧
+    arbvgVorrang ⟨bestellt, ja, false, false⟩ (w nichts) = none ∧
+    arbvgVorrang (w ⟨0, 0, 0, 0, 0, 0, 100, 0, 60⟩) ⟨bestellt, ja, false, false⟩ = some true := by decide
+
+/-- Ein Unternehmen M hält alle Anteile an T, T hält 60 % des Kapitals an E: M wird vermutet zu herrschen. -/
+theorem arbvg_herrschaft_indirektes_kapital :
+    arbvgVermutet ⟨0, 0, 0, 0, 0, 0, 100, 0, 60⟩ = true ∧ arbvgVermutet ⟨0, 0, 0, 0, 0, 0, 100, 0, 0⟩ = false ∧
+    arbvgKapitalmehrheit ⟨0, 0, 0, 0, 0, 0, 100, 30, 21⟩ = true ∧
+    arbvgKapitalmehrheit ⟨0, 0, 0, 0, 0, 0, 100, 30, 20⟩ = false := by decide
 
 /-- Sitz im Mitgliedstaat vor Vertreter vor größtem Unternehmen; die Inlandsprüfung wird nur verdrängt, wenn
 das ausländische Unternehmen dort aus einem der beiden Gründe herrschend ist. -/

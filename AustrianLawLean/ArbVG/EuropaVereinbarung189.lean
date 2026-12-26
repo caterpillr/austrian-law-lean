@@ -8,6 +8,8 @@ import AustrianLawLean.AVG.Fristen
 Fassung: RIS, geltende Fassung vom 26. Dezember 2026, CC BY 4.0, ArbVG (Gesetzesnummer `10008329`): § 189 (`NOR40123119`), § 190 (`NOR12112305`), § 191 (`NOR12112306`), § 192 (`NOR40123120`), § 193 (`NOR12112308`).
 
 Zitate:
+* **§ 188 ArbVG** (`NOR40123118`):
+  * § 188 Abs 3: „Wenn das besondere Verhandlungsgremium einen Beschluß im Sinne von Abs. 1 faßt, finden die Bestimmungen des 3. Hauptstückes keine Anwendung.“
 * **§ 189 ArbVG:**
   * § 189 Satz 1: „Wenn besonderes Verhandlungsgremium und zentrale Leitung die Errichtung eines Europäischen Betriebsrates vereinbaren, haben sie in dieser Vereinbarung jedenfalls“
   * § 189 Z 1: „die von der Vereinbarung erfaßten Betriebe und Unternehmen, einschließlich der in den Nichtmitgliedstaaten liegenden Betriebe bzw. Unternehmen, sofern diese in den Geltungsbereich einbezogen werden;“
@@ -50,29 +52,34 @@ VfGH nicht je Norm abgefragt.
 **Art:** Unionsrecht
 
 **Wortlaut:** Ohne Betriebsrat in Österreich entsendet die gesetzliche Interessenvertretung (§ 193 mit § 180
-Abs. 3a). § 193 lässt Vertreter der Interessenvertretung aber nur zu, sofern sie Betriebsratsmitglieder gemäß
-§ 53 Abs. 4 sind, und Betriebsratsmitglieder gibt es dann nicht.
+Abs. 3a). § 193 lässt Vertreter der Interessenvertretung und der Berufsvereinigung nur zu, sofern sie
+Betriebsratsmitglieder gemäß § 53 Abs. 4 sind, und Betriebsratsmitglieder gibt es dann nicht. Die Erläuterungen
+zur Ergänzung des § 180 Abs. 3a (RV 901 BlgNR 24. GP) sprechen nur vom besonderen Verhandlungsgremium.
 
-**Richtlinie:** Anhang I Nr. 1 der Richtlinie 2009/38/EG sieht Sitze für jeden Mitgliedstaat nach dem Anteil der
-dort beschäftigten Arbeitnehmer vor; die Mitglieder werden nach einzelstaatlichem Recht gewählt oder benannt.
+**Richtlinie:** Anhang I Nr. 1 lit. b der Richtlinie 2009/38/EG: ‚Der Europäische Betriebsrat setzt sich aus
+Arbeitnehmern des gemeinschaftsweit operierenden Unternehmens oder der gemeinschaftsweit operierenden
+Unternehmensgruppe zusammen, die von den Arbeitnehmervertretern aus ihrer Mitte oder, in Ermangelung solcher
+Vertreter, von der Gesamtheit der Arbeitnehmer gewählt oder benannt werden.‘
 
-**Modell:** `arbvgEntsendbar193` lässt ohne Betriebsratsmitgliedschaft niemanden zu
-(`arbvg_193_ohne_betriebsrat`), obwohl § 192 eine Entsendung verlangt.
+**Modell:** `ArbVG.EuropaVereinbarung189.arbvgEntsendbar193` lässt ohne jeden Betriebsrat offen, wer entsendet
+werden kann.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * § 191 Abs. 1 Z 2 nennt nur den Antrag, Z 3 auch den Vorschlag der zentralen Leitung. Die Sechsmonatsfrist der
-  Z 2 läuft daher nur ab einem Antrag.
+  Z 2 läuft daher nur ab einem Antrag. Liegen Antrag und Vorschlag beide vor, sagt Z 3 nicht, welcher zählt:
+  Dann gilt das Ergebnis nur, wenn beide Zählungen übereinstimmen.
 
 ## Befunde
 
-* Weigert sich die zentrale Leitung, zu verhandeln, oder beginnt sie nicht binnen sechs Monaten nach dem ersten
-  Antrag, entsteht der Europäische Betriebsrat kraft Gesetzes (§ 191 Abs. 1 Z 2).
-* Hat das Gremium nach § 188 Abs. 1 beschlossen, gibt es keinen Europäischen Betriebsrat kraft Gesetzes.
+* **Ohne Verhandlungen kommt der Betriebsrat kraft Gesetzes (`arbvg_kraft_gesetzes_fristen`).** Weigert sich die
+  zentrale Leitung oder beginnt sie nicht binnen sechs Monaten nach dem ersten Antrag, ist er zu errichten.
+* **Ohne Betriebsrat ist offen, wer kommt (`arbvg_193_ohne_betriebsrat`).** Beim Europäischen Betriebsrat kraft
+  Gesetzes dürfen Gewerkschafter nur mit eigenem Betriebsratsmandat entsendet werden.
 
 ## Annahmen
 
-* Die Verweigerung ist eine Eingabe. Die Fristen werden ab dem Tag des Antrags (Z 3: auch des Vorschlags)
+* Die Verweigerung ist eine Eingabe; ohne Antrag und ohne Vorschlag ist ihre Folge offen. Die Fristen werden ab dem Tag des Antrags (Z 3: auch des Vorschlags)
   gerechnet; `stichtag` ist der Tag der Prüfung.
 * Der Mindestinhalt der Vereinbarung ist eine Liste von Ja-Nein-Angaben; ob die Sitzverteilung „so weit wie
   möglich“ ausgewogen ist, prüft das Modell nicht.
@@ -84,7 +91,7 @@ Alles ab § 189 bis § 193 ist mit einem Schlüssel erfasst.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 189 bis 193 ArbVG | `arbvg_vereinbarung_mindestinhalt`, `arbvg_kraft_gesetzes_fristen`, `arbvg_193_ohne_betriebsrat`
+-- Modultabelle: §§ 189 bis 193 ArbVG | `arbvg_vereinbarung_mindestinhalt`, `arbvg_kraft_gesetzes_fristen`, `arbvg_193_ohne_betriebsrat`, `arbvg_entsendbar193_faelle`
 
 namespace AustrianLawLean.ArbVG.EuropaVereinbarung189
 
@@ -150,44 +157,57 @@ def arbvgSechsMonateVersaeumt (k : Kalender) (v : Verlauf) (stichtag : Datum) : 
     decide (ende < stichtag.toTag) && arbvgNichtBis v.verhandlungsbeginn ende
   | none => false
 
-/-- Z 3: Drei Jahre nach Antrag oder Vorschlag ohne Vereinbarung.
+/-- Z 3: Drei Jahre nach Antrag oder Vorschlag ohne Vereinbarung. Liegen beide vor und fallen die Zählungen
+verschieden aus, `offen`.
 @key p191/abs1/z3 -/
-def arbvgDreiJahreOhneVereinbarung (k : Kalender) (v : Verlauf) (stichtag : Datum) : Bool :=
-  match v.antrag.or v.vorschlag with
-  | some a =>
+def arbvgDreiJahreOhneVereinbarung (k : Kalender) (v : Verlauf) (stichtag : Datum) : Wertung :=
+  let faelle := ([v.antrag, v.vorschlag].filterMap id).map (fun a =>
     let ende := fristEndeMonate k a 36
-    decide (ende < stichtag.toTag) && arbvgNichtBis v.vereinbarung ende
-  | none => false
+    decide (ende < stichtag.toTag) && arbvgNichtBis v.vereinbarung ende)
+  if !faelle.isEmpty && faelle.all id then ja else if faelle.any id then offen else nein
 
 /-- Ist ein Europäischer Betriebsrat kraft Gesetzes zu errichten? Nicht nach einem Beschluss gemäß § 188 Abs. 1,
 sonst bei gemeinsamem Beschluss, Verweigerung oder Versäumnis der sechs Monate oder ohne Vereinbarung nach drei
-Jahren.
-@key p191/abs1/satz1 @key p191/abs1/z1 @key p191/abs1/s1 -/
-def arbvgBetriebsratKraftGesetzes (k : Kalender) (v : Verlauf) (stichtag : Datum) : Bool :=
-  !v.beschluss188 && (v.einigungAufGesetz || v.verweigert || arbvgSechsMonateVersaeumt k v stichtag
-    || arbvgDreiJahreOhneVereinbarung k v stichtag)
+Jahren. Eine Verweigerung ohne Antrag und ohne Vorschlag lässt es `offen`.
+@key p188/abs3 @key p191/abs1/satz1 @key p191/abs1/z1 @key p191/abs1/s1 -/
+def arbvgBetriebsratKraftGesetzes (k : Kalender) (v : Verlauf) (stichtag : Datum) : Wertung :=
+  if v.beschluss188 then nein
+  else
+    let anstoss := v.antrag.isSome || v.vorschlag.isSome
+    oder (ofBool (v.einigungAufGesetz || (v.verweigert && anstoss) || arbvgSechsMonateVersaeumt k v stichtag))
+      (oder (if v.verweigert && !anstoss then offen else nein) (arbvgDreiJahreOhneVereinbarung k v stichtag))
 
 /-- Gilt das 3. Hauptstück? Für eine Vereinbarung nach §§ 189 oder 190 nur, wenn sie es vorsieht; ohne
 Vereinbarung, wenn der Betriebsrat kraft Gesetzes entsteht.
 @key p191/abs2 -/
-def arbvgHauptstueck3Gilt (kraftGesetzes mitVereinbarung vereinbarungSiehtVor : Bool) : Bool :=
-  if mitVereinbarung then vereinbarungSiehtVor else kraftGesetzes
+def arbvgHauptstueck3Gilt (kraftGesetzes : Wertung) (mitVereinbarung vereinbarungSiehtVor : Bool) : Wertung :=
+  if mitVereinbarung then ofBool vereinbarungSiehtVor else kraftGesetzes
 
 /-! ## §§ 192 und 193: Zusammensetzung und Entsendung -/
 
-/-- Größe des Europäischen Betriebsrats: dieselbe Rechnung wie beim Verhandlungsgremium, mit Vertretern aus
-Nichtmitgliedstaaten bei Vereinbarung.
-@key p192/t1/satz1 @key p192/t1/satz2 -/
-def arbvgBetriebsratGroesse (jeStaat : List Nat) (vereinbart : Bool) (nichtmitgliedVertreter : Nat) : Nat :=
-  arbvgGremiumGroesse jeStaat vereinbart nichtmitgliedVertreter
+/-- Größe des Europäischen Betriebsrats: dieselbe Rechnung wie beim Verhandlungsgremium (Sitze nach dem Anteil in
+den Mitgliedstaaten).
+@key p192/t1/satz1 -/
+def arbvgBetriebsratGroesse (jeStaat : List Nat) : Nat := arbvgGremiumGroesse jeStaat
 
-/-- Kann die Person in den Europäischen Betriebsrat entsendet werden? Vertreter von Berufsvereinigung oder
-Interessenvertretung nur, wenn sie Betriebsratsmitglieder sind.
+/-- Zusätzlich beigezogene Vertreter aus Nichtmitgliedstaaten: § 178 Abs. 2 gilt sinngemäß; sie zählen nicht
+zur Größe.
+@key p192/t1/satz2 -/
+def arbvgBeigezogenBr (vereinbart : Bool) (nichtmitgliedVertreter : Nat) : Nat :=
+  arbvgBeigezogen vereinbart nichtmitgliedVertreter
+
+/-- Kann die Person in den Europäischen Betriebsrat entsendet werden? Die Beschränkung steht im 3. Hauptstück
+(`hauptstueck3Gilt`); gilt es nicht oder ist es offen, kommt es auf die Vereinbarung an. Ohne jeden Betriebsrat in
+Österreich ist offen, wer entsendet werden kann. Vertreter der Berufsvereinigung nur als Betriebsratsmitglieder
+(§ 53 Abs. 4); bei Vertretern der gesetzlichen Interessenvertretung nennt § 53 Abs. 4 die Mitgliedschaft nicht.
 @key p193/t1 -/
-def arbvgEntsendbar193 : Person → Bool
-  | .betriebsratsmitglied => true
-  | .verbandsvertreter istMitglied => istMitglied
-  | .sonstige => false
+def arbvgEntsendbar193 (hauptstueck3Gilt : Wertung) (ohneBetriebsrat : Bool) (p : Person) : Wertung :=
+  if hauptstueck3Gilt != ja || ohneBetriebsrat then offen
+  else match p with
+    | .betriebsratsmitglied => ja
+    | .berufsvereinigung istMitglied => ofBool istMitglied
+    | .interessenvertretung istMitglied => if istMitglied then offen else nein
+    | .sonstige => nein
 
 /-! ## Sätze -/
 
@@ -201,49 +221,71 @@ theorem arbvg_vereinbarung_mindestinhalt :
     arbvgVerfahrenVollstaendig true true = true ∧ arbvgVerfahrenVollstaendig true false = false ∧
     arbvgVerfahrenVollstaendig false true = false := by decide
 
-/-- Verweigerung und gemeinsamer Beschluss genügen; ein Beschluss nach § 188 Abs. 1 sperrt. -/
+/-- Verweigerung und gemeinsamer Beschluss genügen; ein Beschluss nach § 188 Abs. 1 sperrt; eine Verweigerung ohne
+Antrag und Vorschlag bleibt offen. -/
 theorem arbvg_kraft_gesetzes_ohne_frist :
     let leer : Verlauf := ⟨none, none, false, false, none, none, false⟩
+    let mit_ : Verlauf := ⟨some ⟨2026, 5, 1⟩, none, false, false, none, none, false⟩
     let t : Datum := ⟨2026, 6, 1⟩
-    arbvgBetriebsratKraftGesetzes kalender2026 leer t = false ∧
-    arbvgBetriebsratKraftGesetzes kalender2026 { leer with einigungAufGesetz := true } t = true ∧
-    arbvgBetriebsratKraftGesetzes kalender2026 { leer with verweigert := true } t = true ∧
-    arbvgBetriebsratKraftGesetzes kalender2026 { leer with verweigert := true, beschluss188 := true } t = false := by
+    arbvgBetriebsratKraftGesetzes kalender2026 leer t = nein ∧
+    arbvgBetriebsratKraftGesetzes kalender2026 { leer with einigungAufGesetz := true } t = ja ∧
+    arbvgBetriebsratKraftGesetzes kalender2026 { mit_ with verweigert := true } t = ja ∧
+    arbvgBetriebsratKraftGesetzes kalender2026 { leer with verweigert := true } t = offen ∧
+    arbvgBetriebsratKraftGesetzes kalender2026 { mit_ with verweigert := true, beschluss188 := true } t = nein := by
   decide +kernel
 
 /-- Antrag am 10. März 2026 ohne Verhandlungsbeginn: am 10. September noch nicht, am 11. September ja; ein
 Beginn am letzten Tag wahrt die Frist. Ohne Vereinbarung entsteht er nach drei Jahren (Antrag 10. März 2023,
-Ende 10. März 2026), auch nach einem bloßen Vorschlag der Leitung. -/
+Ende 10. März 2026), auch nach einem bloßen Vorschlag der Leitung. Kam der Vorschlag früher als der Antrag, ist
+der Tag zwischen den beiden Enden offen. -/
 theorem arbvg_kraft_gesetzes_fristen :
     let ab (d : Datum) : Verlauf := ⟨some d, none, false, false, none, none, false⟩
-    arbvgBetriebsratKraftGesetzes kalender2026 (ab ⟨2026, 3, 10⟩) ⟨2026, 9, 10⟩ = false ∧
-    arbvgBetriebsratKraftGesetzes kalender2026 (ab ⟨2026, 3, 10⟩) ⟨2026, 9, 11⟩ = true ∧
+    let begonnen : Verlauf := { ab ⟨2023, 3, 10⟩ with verhandlungsbeginn := some ⟨2023, 4, 1⟩ }
+    arbvgBetriebsratKraftGesetzes kalender2026 (ab ⟨2026, 3, 10⟩) ⟨2026, 9, 10⟩ = nein ∧
+    arbvgBetriebsratKraftGesetzes kalender2026 (ab ⟨2026, 3, 10⟩) ⟨2026, 9, 11⟩ = ja ∧
     arbvgBetriebsratKraftGesetzes kalender2026
-      { ab ⟨2026, 3, 10⟩ with verhandlungsbeginn := some ⟨2026, 9, 10⟩ } ⟨2026, 9, 11⟩ = false ∧
+      { ab ⟨2026, 3, 10⟩ with verhandlungsbeginn := some ⟨2026, 9, 10⟩ } ⟨2026, 9, 11⟩ = nein ∧
+    arbvgBetriebsratKraftGesetzes kalender2026 begonnen ⟨2026, 3, 10⟩ = nein ∧
+    arbvgBetriebsratKraftGesetzes kalender2026 begonnen ⟨2026, 3, 11⟩ = ja ∧
+    arbvgBetriebsratKraftGesetzes kalender2026 { begonnen with vereinbarung := some ⟨2026, 3, 10⟩ }
+      ⟨2026, 3, 11⟩ = nein ∧
     arbvgBetriebsratKraftGesetzes kalender2026
-      { ab ⟨2023, 3, 10⟩ with verhandlungsbeginn := some ⟨2023, 4, 1⟩ } ⟨2026, 3, 10⟩ = false ∧
-    arbvgBetriebsratKraftGesetzes kalender2026
-      { ab ⟨2023, 3, 10⟩ with verhandlungsbeginn := some ⟨2023, 4, 1⟩ } ⟨2026, 3, 11⟩ = true ∧
-    arbvgBetriebsratKraftGesetzes kalender2026
-      { ab ⟨2023, 3, 10⟩ with verhandlungsbeginn := some ⟨2023, 4, 1⟩, vereinbarung := some ⟨2026, 3, 10⟩ }
-      ⟨2026, 3, 11⟩ = false ∧
-    arbvgBetriebsratKraftGesetzes kalender2026
-      ⟨none, some ⟨2023, 3, 10⟩, false, false, none, none, false⟩ ⟨2026, 3, 11⟩ = true := by decide +kernel
+      ⟨none, some ⟨2023, 3, 10⟩, false, false, none, none, false⟩ ⟨2026, 3, 11⟩ = ja ∧
+    arbvgBetriebsratKraftGesetzes kalender2026 { begonnen with vorschlag := some ⟨2023, 1, 10⟩ } ⟨2026, 2, 2⟩ =
+      offen ∧
+    arbvgDreiJahreOhneVereinbarung kalender2026 { begonnen with vorschlag := some ⟨2023, 1, 10⟩ } ⟨2026, 3, 11⟩ =
+      ja ∧
+    arbvgDreiJahreOhneVereinbarung kalender2026 begonnen ⟨2026, 3, 10⟩ = nein := by decide +kernel
 
 /-- Eine Vereinbarung verdrängt das 3. Hauptstück, außer sie sieht es vor. -/
 theorem arbvg_hauptstueck_bei_vereinbarung :
-    arbvgHauptstueck3Gilt true true false = false ∧ arbvgHauptstueck3Gilt false true true = true ∧
-    arbvgHauptstueck3Gilt true false false = true ∧ arbvgHauptstueck3Gilt false false true = false := by decide
+    arbvgHauptstueck3Gilt ja true false = nein ∧ arbvgHauptstueck3Gilt nein true true = ja ∧
+    arbvgHauptstueck3Gilt ja false false = ja ∧ arbvgHauptstueck3Gilt nein false true = nein ∧
+    arbvgHauptstueck3Gilt offen false false = offen := by decide
 
-/-- Wer kein Betriebsratsmitglied ist, kann nicht in den Europäischen Betriebsrat entsendet werden, auch nicht als
-Verbandsvertreter; im Verhandlungsgremium ginge das (§ 179 Abs. 1). -/
+/-- Beim Europäischen Betriebsrat kraft Gesetzes kann ein Gewerkschafter ohne Mandat nicht entsendet werden, im
+Verhandlungsgremium schon; gibt es eine Vereinbarung, ist es offen. -/
+theorem arbvg_entsendbar193_faelle :
+    arbvgEntsendbar193 ja false (.berufsvereinigung false) = nein ∧
+    arbvgEntsendbar179 (.berufsvereinigung false) = true ∧
+    arbvgEntsendbar193 ja false (.berufsvereinigung true) = ja ∧
+    arbvgEntsendbar193 ja false (.interessenvertretung false) = nein ∧
+    arbvgEntsendbar193 ja false (.interessenvertretung true) = offen ∧
+    arbvgEntsendbar193 ja false .betriebsratsmitglied = ja ∧ arbvgEntsendbar193 ja false .sonstige = nein ∧
+    arbvgEntsendbar193 nein false (.berufsvereinigung false) = offen ∧
+    arbvgEntsendbar193 offen false .betriebsratsmitglied = offen := by decide
+
+/-- Ohne jeden Betriebsrat in Österreich ist offen, wer entsendet werden kann, auch bei Vertretern der
+gesetzlichen Interessenvertretung. -/
 theorem arbvg_193_ohne_betriebsrat :
-    arbvgEntsendbar193 (.verbandsvertreter false) = false ∧ arbvgEntsendbar179 (.verbandsvertreter false) = true ∧
-    arbvgEntsendbar193 (.verbandsvertreter true) = true ∧ arbvgEntsendbar193 .betriebsratsmitglied = true ∧
-    arbvgEntsendbar193 .sonstige = false := by decide
+    arbvgEntsendbar193 ja true (.interessenvertretung false) = offen ∧
+    arbvgEntsendbar193 ja true .sonstige = offen ∧
+    arbvgEntsendbar193 ja true (.berufsvereinigung false) = offen := by decide
 
-/-- Der Europäische Betriebsrat hat bei gleichen Zahlen dieselbe Größe wie das Verhandlungsgremium. -/
+/-- Der Europäische Betriebsrat hat bei gleichen Zahlen dieselbe Größe wie das Verhandlungsgremium; Beigezogene aus
+Nichtmitgliedstaaten ändern sie nicht. -/
 theorem arbvg_betriebsrat_groesse :
-    arbvgBetriebsratGroesse [500, 500] true 2 = 12 ∧ arbvgBetriebsratGroesse [999, 1] false 2 = 11 := by decide
+    arbvgBetriebsratGroesse [500, 500] = 10 ∧ arbvgBetriebsratGroesse [999, 1] = 11 ∧
+    arbvgBeigezogenBr true 2 = 2 ∧ arbvgBeigezogenBr false 2 = 0 := by decide
 
 end AustrianLawLean.ArbVG.EuropaVereinbarung189

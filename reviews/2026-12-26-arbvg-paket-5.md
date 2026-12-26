@@ -14,7 +14,8 @@ Bericht vom 26. Dezember 2026, Zweig `arbvg-5`.
 | `EuropaSchluss202` | §§ 202 bis 207: Tendenz, Strukturänderung, Verschwiegenheit, Altvereinbarungen, Strafen |
 
 Dazu `AustrianLawLean/Fragen/EuropaeischerBetriebsrat` (8 Fragen), ein Eintrag in `FRAGEN_GRUPPE` und drei Punkte in
-`site/befunde.md`. `stand/ArbVG-10008329.json` hat 36 neue Einträge.
+`site/befunde.md`. `stand/ArbVG-10008329.json` hat 36 neue Einträge. Stand nach den Fixes zum Review
+(`2026-12-26-arbvg-paket-5-review.md`, Abschnitt „Erledigung“).
 
 Vorausgesetzt wird als Eingabe, dass der V. Teil anwendbar ist (§ 171; eigenes Paket). § 172 liegt ebenfalls dort.
 
@@ -40,18 +41,20 @@ Vorausgesetzt wird als Eingabe, dass der V. Teil anwendbar ist (§ 171; eigenes 
 | `arbvgTendenzAnwendbar` | § 202 | „insoweit nicht anzuwenden“, „jedenfalls anzuwenden“ |
 | `arbvgMindestgroesse203a` | § 203a Abs 1 | „zusätzlich mindestens drei Mitglieder“ |
 | `arbvgAltvereinbarung`, `arbvgTeilVGilt` | § 206 | „vor dem 22. September 1996“, „zwischen dem 5. Juni 2009 und dem 5. Juni 2011“ |
-| `arbvgHoechststrafe`, `arbvgVerfolgbar207` | § 207 | „bis zu 20 000 Euro“, „binnen sechs Wochen ab Kenntnis“ |
+| `arbvgHoechststrafe`, `arbvgAntragsErfordernisErfuellt207` | § 207 | „bis zu 20 000 Euro“, „binnen sechs Wochen ab Kenntnis“ |
 
 ## Spannungen
 
 * § 183 Abs 2: einfache Mehrheit statt Mehrheit aller Mitglieder (Art 6 Abs 5 Richtlinie 2009/38/EG).
-* § 193 mit § 180 Abs 3a: ohne Betriebsrat ist niemand entsendbar (Anhang I Nr 1).
+* § 193 mit § 180 Abs 3a: beim Betriebsrat kraft Gesetzes ist ohne Betriebsrat offen, wer entsendet werden kann
+  (Anhang I Nr 1 lit b).
+* § 180 Abs 3a: ohne Betriebsrat entsendet die Interessenvertretung, nicht die Belegschaft (Art 5 Abs 2 lit a).
 * § 201 Abs 1: fünf statt vier Jahre (Anhang I Nr 1 lit f).
 
 ## Nicht modelliert
 
-In den Modulköpfen einzeln begründet. Außerdem: Sonderregeln 2020 (§ 170 Abs 1, Hemmung von Gerichtsfristen) und
-die Richtlinie (EU) 2025/2450 (Umsetzung bis 1. Jänner 2028, Anwendung ab 2. Jänner 2029; das Modell folgt dem
+In den Modulköpfen einzeln begründet. Außerdem: die Sonderregeln 2020 (§ 170 Abs 1, Hemmung von Gerichtsfristen) werden
+nicht gerechnet, die betroffenen Fälle sind `offen`. Nicht modelliert ist auch die Richtlinie (EU) 2025/2450 (Umsetzung bis 1. Jänner 2028, Anwendung ab 2. Jänner 2029; das Modell folgt dem
 geltenden ArbVG).
 
 ## Rechtsprechung
@@ -65,12 +68,8 @@ Nicht verwendet: RS0051897 (Sozialvergleich), RS0116025 (Lohngleichheit). VwGH u
 * `hinweise.py` (neue Module und `--nur-fehler`): 0 Fehler. `zitate.py` je Datei ohne `--offline`: OK.
 * `check_sources.sh --ohne-tests`, `zitate_gate.py`, `test_ris.py`, `test_gesetze.py`, `test_rechtsprechung.py`,
   `hash_gate.py`, `kernlogik.py`: alle mit Exit 0. Die neuen Module und die Fragen bauen mit `--wfail`.
-* Mutation (`-j 1`): 543 Mutanten, 513 gültig, 509 getötet, 4 überlebt. Danach wurde für `arbvgVermutet` ein
-  Testfall ergänzt (Mutationslauf nicht wiederholt). Die drei übrigen sind gleichwertig zum Original
-  (`arbvgRang`: Kapitalmehrheit statt Vermutung an dritter Stelle; `lt` statt `le` bei gleichen Daten in
-  `arbvgNeuerAntrag` und `arbvgBeginnDauer`).
-* „Sätze ohne brechenden Mutanten“: nur der Hilfssatz `arbvg_summe_anteile`. Ohne gültigen Mutanten:
-  `arbvgAnwendbaresRecht`, `arbvgMitgliedBr`, `arbvgNachentsendungBr`, `arbvgBeschlussFaelligAm`.
+* Mutation: erster Lauf 543 Mutanten (4 überlebt); für die nach dem Review geänderten und neuen Definitionen siehe
+  „Erledigung“ im Review.
 
 ## Offen
 

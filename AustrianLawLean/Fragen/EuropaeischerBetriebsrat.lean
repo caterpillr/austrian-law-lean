@@ -26,33 +26,43 @@ theorem frage_ebr_verlagerung :
 
 /-- **Frage:** In einem Staat arbeitet nur ein Prozent der Belegschaft. Bekommt er einen Sitz?
 
-**Antwort:** Ja. Jeder angefangene Anteil von zehn Prozent gibt einen Sitz. -/
+**Antwort:** Ja, wenn es ein EU- oder EWR-Staat ist. Jeder angefangene Anteil von zehn Prozent gibt einen Sitz. -/
 theorem frage_ebr_sitz_kleines_land :
-    arbvgSitze 10 1000 = 1 ∧ arbvgSitze 0 1000 = 0 := by decide
+    arbvgSitze 10 1000 = some 1 ∧ arbvgSitze 0 1000 = some 0 := by decide
 
 /-- **Frage:** Eine Bank hält die Mehrheit der Stimmrechte an unserem Unternehmen. Gehören wir dadurch zu ihrer
 Unternehmensgruppe?
 
-**Antwort:** Nein, wenn die Mehrheit nur aus Anteilen stammt, die Kreditinstitute nach der
-Fusionskontrollverordnung halten. -/
+**Antwort:** Nicht unbedingt. Meist kommt es darauf an, wozu die Bank die Anteile hält. Hält sie sie nur
+vorübergehend zum Weiterverkauf und steuert damit nicht das Geschäft, gehören Sie dadurch nicht zur Gruppe. Sonst
+kann auch eine Bank herrschen. -/
 theorem frage_ebr_bankanteile :
-    arbvgBeherrscht ⟨5, 0, 0, 100, 80, 0, 100, 80⟩ nein ja true false = nein := by decide
+    arbvgBeherrscht ⟨5, 0, 0, 100, 80, 0, 100, 80, 0⟩ nein ja true false = nein ∧
+    arbvgBeherrscht ⟨5, 0, 0, 100, 80, 0, 100, 80, 0⟩ nein ja false false = ja := by decide
 
-/-- **Frage:** Kann ein Gewerkschaftssekretär ohne Betriebsratsmandat in den Europäischen Betriebsrat entsendet
-werden?
+/-- **Frage:** Ich bin Gewerkschaftssekretär ohne Betriebsratsmandat. Kann ich in den Europäischen Betriebsrat
+entsendet werden?
 
-**Antwort:** Nein. Ins besondere Verhandlungsgremium, das die Vereinbarung aushandelt, kann er aber. -/
+**Antwort:** Nicht unbedingt. Entsteht der Europäische Betriebsrat ohne Vereinbarung kraft Gesetzes, dann nur, wenn
+Sie selbst Betriebsratsmitglied sind. Gibt es eine Vereinbarung, kommt es auf deren Inhalt an. In das Gremium, das
+verhandelt, können Sie entsendet werden. -/
 theorem frage_ebr_gewerkschaftssekretaer :
-    arbvgEntsendbar193 (.verbandsvertreter false) = false ∧ arbvgEntsendbar179 (.verbandsvertreter false) = true := by
-  decide
+    arbvgEntsendbar193 ja false (.berufsvereinigung false) = nein ∧
+    arbvgEntsendbar193 nein false (.berufsvereinigung false) = offen ∧
+    arbvgEntsendbar179 (.berufsvereinigung false) = true := by decide
 
 /-- **Frage:** Die Konzernleitung verhandelt nach einem Antrag einfach nicht. Kommt der Europäische Betriebsrat
 trotzdem?
 
-**Antwort:** Ja. Beginnt sie nicht binnen sechs Monaten, ist er nach dem Gesetz zu errichten. -/
+**Antwort:** Ja, wenn der Antrag wirksam war, also von mindestens 100 Beschäftigten aus mindestens zwei Staaten
+kam. Beginnt die Leitung nicht binnen sechs Monaten, ist er zu errichten. Anders ist es, wenn das
+Verhandlungsgremium beschlossen hat, nicht zu verhandeln. -/
 theorem frage_ebr_kommt_bei_saeumiger_leitung :
+    arbvgAntragWirksam ⟨true, 100, 2, 2⟩ = true ∧
     arbvgBetriebsratKraftGesetzes kalender2026 ⟨some ⟨2026, 3, 10⟩, none, false, false, none, none, false⟩
-      ⟨2026, 9, 11⟩ = true := by decide +kernel
+      ⟨2026, 9, 11⟩ = ja ∧
+    arbvgBetriebsratKraftGesetzes kalender2026 ⟨some ⟨2026, 3, 10⟩, none, false, false, none, none, true⟩
+      ⟨2026, 9, 11⟩ = nein := by decide +kernel
 
 /-- **Frage:** Das Verhandlungsgremium hat die Verhandlungen beendet. Können wir nächstes Jahr neu beantragen?
 
@@ -65,7 +75,8 @@ theorem frage_ebr_neuer_antrag :
 /-- **Frage:** Ich sitze im Europäischen Betriebsrat. Darf ich den österreichischen Betriebsräten berichten, die
 nach der Vereinbarung zu informieren sind?
 
-**Antwort:** Ja, ihnen gegenüber gilt die Verschwiegenheit nicht. Gegenüber anderen gilt sie auch nach Ende des
+**Antwort:** Ja, ihnen gegenüber gilt die Verschwiegenheit nicht. Gegenüber anderen müssen Sie Geschäfts- und
+Betriebsgeheimnisse und vertrauliche persönliche Angelegenheiten für sich behalten, auch nach Ende Ihres
 Mandats. -/
 theorem frage_ebr_berichten :
     arbvgVerschwiegenheit .betriebsratMitglied true true = false ∧
@@ -73,10 +84,12 @@ theorem frage_ebr_berichten :
 
 /-- **Frage:** Jemand bricht die Verschwiegenheit. Wird er von Amts wegen bestraft?
 
-**Antwort:** Nein. Nötig ist ein Strafantrag der zentralen Leitung binnen sechs Wochen ab Kenntnis von Tat und
-Täter. -/
+**Antwort:** Nein. Außer bei Taten, die vor ein Gericht gehören, braucht es einen Strafantrag der zentralen Leitung
+binnen sechs Wochen ab Kenntnis von Tat und Täter. -/
 theorem frage_ebr_strafantrag :
-    arbvgVerfolgbar207 kalender2026 .p204abs1 .zentraleLeitung ⟨2026, 6, 1⟩ ⟨2026, 7, 13⟩ = true ∧
-    arbvgVerfolgbar207 kalender2026 .p204abs1 .gremium ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ = false := by decide +kernel
+    arbvgHoechststrafe true false false = none ∧
+    arbvgAntragsErfordernisErfuellt207 kalender2026 .p204abs1 .zentraleLeitung ⟨2026, 6, 1⟩ ⟨2026, 7, 13⟩ = true ∧
+    arbvgAntragsErfordernisErfuellt207 kalender2026 .p204abs1 .gremium ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ = false := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.EuropaeischerBetriebsrat

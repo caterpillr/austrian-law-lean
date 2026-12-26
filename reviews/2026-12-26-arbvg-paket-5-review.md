@@ -190,3 +190,83 @@ Nachgerechnet: Sitze bei 1 000 Beschäftigten: 100 → 1, 101 → 2, 1 000 → 1
 * Materialien von 1996, zu BGBl. I Nr. 12/2017 und zu § 170; Kalender 1996/97 nur für die zwei genannten Wochentage.
 * Fassungen vor dem 6. 6. 2011: Die Funktionen haben kein Stichtagsargument (etwa § 180 Abs 3a, § 201 bis § 203a); für früher antwortet das Modell mit heutigem Recht.
 * `Zentralorgane76`, `Betriebsratsschutz`, `Konzernvertretung88a` nicht Satz für Satz verglichen.
+
+## Erledigung
+
+Stand 26. Dezember 2026. Alle Befunde wurden am Normtext nachgeprüft, alle tragen. K3.3 (`PLAN.md`) bleibt der
+Hauptsitzung.
+
+### K1
+
+* **K1.1** `arbvgKlageRechtzeitig` nimmt den Aufgabetag und rechnet den Postlauf nicht ein (RS0052030 als Analogie);
+  Frühjahr 2020 `offen`. Beispiel im Satz `arbvg_klagefrist`.
+* **K1.2** Neues Feld `Beteiligung.kapitalMittelbar`; Beispiel `arbvg_herrschaft_indirektes_kapital`.
+* **K1.3** `arbvgGremiumGroesse` und `arbvgBetriebsratGroesse` zählen nur die Sitze; Beigezogene getrennt
+  (`arbvgBeigezogen`, `arbvgBeigezogenBr`).
+* **K1.4** `arbvgTeilVGilt` verlangt die länderübergreifende Unterrichtung und Anhörung.
+* **K1.5** Die Fristen des § 206 verschieben nach § 33 Abs. 2 AVG mit einem Kalender 1996, 1997 und 2000
+  (`arbvgKalender206`): 23. Dezember 1996 und 24. März 1997. Weil `Grundlagen.Datum.toTag` erst ab 2000 gilt, wird um
+  400 Jahre verschoben gerechnet (`arbvgTagAlt`).
+* **K1.6** `arbvgOrganpflichtErfuellt` und `arbvgLeitungspflicht` haben die Eingaben Antrag, Beschluss und Ausnahme
+  und den Ausgang `keinePflicht`.
+* **K1.7** Frage, Befund der Webseite und Modulbefunde beschränken das Verbot auf den Betriebsrat kraft Gesetzes.
+
+### K2
+
+1. `arbvgEntsendbar193` nimmt Geltung des 3. Hauptstückes und die Lage ohne Betriebsrat als Eingaben und gibt eine
+   `Wertung`; § 53 Abs. 4 nur für die freiwillige Berufsvereinigung.
+2. Vierte Eingabe in `arbvgUnterrichtungOk`.
+3. `arbvgEinholen` ohne die Voraussetzung „liegt örtlich nicht vor“.
+4. `arbvgImAmt` ist nach einem regulären Ende zwischen 16. März und 31. Dezember 2020 `offen`.
+5. `arbvgAlteRegelungGilt` kennt den Verhandlungsstand; § 203a Abs. 3 und 4 sind modelliert.
+6. Ausgang `TeilV.alteFassung`.
+7. `arbvgAuflegenBis` als Lesart gekennzeichnet; Satz `arbvg_206_auflegen_lesarten`.
+8. Verbandsinformation steht vor der Verhandlungssitzung.
+9. `arbvgRang` berücksichtigt Abs. 6, 7 und den Gegenbeweis (`Bewerber`).
+10. Mehrere Betriebsräte desselben Unternehmens: `Organ.nichtGeregelt`.
+11. `arbvgDreiJahreOhneVereinbarung` ist `offen`, wenn Antrag und Vorschlag verschieden entscheiden.
+12. `arbvgRechte205` ist eine `Wertung`.
+13. Umbenannt in `arbvgAntragsErfordernisErfuellt207`.
+14. Klagefristen im Frühjahr 2020 `offen`.
+15. Unmögliche Zahlen geben `none` oder `offen`; Verweigerung ohne Antrag oder Vorschlag gibt `offen`.
+16. `arbvgZutritt203`, `arbvgNachFristablauf`, `arbvgGesetzlicherWeg` und `arbvgFolge201` sind entfernt.
+    `arbvgKostenBr`, `arbvgMitgliedBr` und `arbvgNachentsendungBr` bleiben als Verweise.
+
+### K3
+
+1. Die `@key` ohne Rechnung sind entfernt und als `@nicht-modelliert` begründet; die Klagefrist des § 196 rechnet
+   `arbvgKlageRechtzeitigBr`, § 192 Satz 2 `arbvgBeigezogenBr`.
+2. Satz `arbvg_rs0134582_einzelfall` mit ECLI.
+3. Offen (Hauptsitzung).
+
+### K4
+
+1. Befunde der Webseite neu gefasst, ohne Lean-Namen.
+2. bis 5. Antworten der Fragen neu gefasst; Sätze angepasst.
+6. Spannung zu § 193 mit dem Satz aus Anhang I Nr. 1 lit. b und der RV 901 BlgNR 24. GP ergänzt (RV nach der
+   Angabe oben, nicht erneut gelesen); neue Spannung zu Art. 5 Abs. 2 lit. a in `Verhandlungsgremium177`.
+7. Mit K1.1 geändert.
+
+### Außerdem
+
+`stand/`: `EuropaSchluss202` bei AVG § 33 und FeiertagsruheG § 1 eingetragen, historische Fassung NOR12094414
+ergänzt. Keine veröffentlichten Ergebnisse älterer Module geändert.
+
+### Mutation
+
+Geänderte und neue Definitionen, `-j 1`: 506 Mutanten, 482 gültig. Nach ergänzten Testfällen (nur für die
+betroffenen Definitionen wiederholt) 296 getötet, 186 überlebt.
+
+* 178 in `arbvgKalender206`: einzelne Tage der Feiertagsliste, die auf keine gerechnete Frist fallen. Die Liste ist
+  Datenbestand und nur an den Randtagen der §-206-Fristen gebunden.
+* 8 gleichwertig: vertauschte Eingaben, die gleich wirken (`arbvgOrganpflichtErfuellt`, `arbvgLeitungspflicht`,
+  `arbvgBeschlussBr`, `arbvgAbschlussmehrheit`, `arbvgBeendigungsbeschluss`), Vermutung statt Kapitalmehrheit an
+  dritter Stelle (`arbvgKriteriumRang`), schlechtester Rang 5 statt 4 (zwei bei `arbvgRang`).
+
+### Offen
+
+* `Grundlagen.Datum.toTag` gilt erst ab 2000: Klagefristen nach §§ 184, 185 für Konstituierungen davor sind nicht
+  verlässlich.
+* `arbvgImAmt` bleibt nach einem regulären Ende 2020 auf Dauer `offen`.
+* `arbvgEinzuladen` gibt für `Organ.nichtGeregelt` `false`.
+* Kein Gate, kein Vollbau.

@@ -1,5 +1,6 @@
 import AustrianLawLean.ArbVG.EuropaGruppe176
 import AustrianLawLean.ArbVG.GremiumEnde183
+import AustrianLawLean.ArbVG.Fortdauer62b
 
 /-!
 # Europäischer Betriebsrat: Amtszeit, Ausschuss, Rechte, Neuverhandlung (§§ 194 bis 201 ArbVG)
@@ -69,7 +70,9 @@ Zitate:
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Beschlüsse, Mitgliedschaft, Klagefrist und Kosten folgen `ArbVG.GremiumEnde183`. Ob § 170 Abs. 1 (COVID-19)
-die Tätigkeitsdauer eines Europäischen Betriebsrats verlängert hat, ist nicht geprüft und nicht modelliert.
+auch die Tätigkeitsdauer eines Europäischen Betriebsrats verlängert hat, sagt der Text nicht ausdrücklich: Ein Ende
+zwischen 16. März und 31. Dezember 2020 (Endtermin nach BGBl. II Nr. 460/2020, Rechnung aus
+`ArbVG.Fortdauer62b`) macht die Antwort danach `offen`.
 
 ## Rechtsprechung
 
@@ -90,13 +93,14 @@ nicht einschlägig) und § 197 (3). VwGH und VfGH nicht je Norm abgefragt.
 **Richtlinie:** Anhang I Nr. 1 lit. f der Richtlinie 2009/38/EG: ‚Vier Jahre nach der Einrichtung des
 Europäischen Betriebsrats prüft dieser, ob die in Artikel 6 genannte Vereinbarung ausgehandelt werden soll‘.
 
-**Modell:** `arbvgBeschlussFaelligAm` folgt dem ArbVG (fünf Jahre, für vor 2017 konstituierte Organe vier).
+**Modell:** `ArbVG.EuropaRat194.arbvgBeschlussFaelligAm` folgt dem ArbVG (fünf Jahre, für vor 2017 konstituierte Organe vier).
 
 ## Befunde
 
-* Der Europäische Betriebsrat hat einen engeren Ausschuss zu wählen (§ 195): Vorsitz und höchstens vier weitere.
-* Ohne engeren Ausschuss stehen die Rechte bei außergewöhnlichen Umständen dem ganzen Betriebsrat zu
-  (§ 200 Abs. 1).
+* **Der engere Ausschuss ist Pflicht (`arbvg_ausschuss_groesse`).** Er hat einen Vorsitz und höchstens vier weitere
+  Mitglieder (§ 195); ohne ihn stehen die Rechte bei außergewöhnlichen Umständen dem ganzen Betriebsrat zu.
+* **Fünf Jahre Amtszeit, 2020 offen (`arbvg_amtszeit_2020`).** Endete die reguläre Zeit im Jahr 2020 in der
+  Sonderphase, ist danach offen, ob der Betriebsrat noch im Amt ist.
 
 ## Annahmen
 
@@ -111,6 +115,10 @@ Europäischen Betriebsrats prüft dieser, ob die in Artikel 6 genannte Vereinbar
 * @nicht-modelliert p194/abs3/z2: Gegenstand, den die Geschäftsordnung regeln kann.
 * @nicht-modelliert p194/abs3/z3: Gegenstand, den die Geschäftsordnung regeln kann.
 * @nicht-modelliert p194/abs4/satz1: Sitzungsrecht vor und nach jeder Sitzung mit der Leitung ohne Voraussetzung.
+* @nicht-modelliert p198/abs2: Beschränkung bei einer Leitung außerhalb der Mitgliedstaaten auf Angelegenheiten
+  in den Mitgliedstaaten; gezählt werden ohnehin nur Betriebe und Unternehmen in Mitgliedstaaten.
+* @nicht-modelliert p201/abs2: Verweis auf §§ 187, 189 und 190 mit dem Betriebsrat anstelle des Gremiums; dort
+  modelliert.
 * @nicht-modelliert p195/t1/satz2: laufende Geschäfte und Geschäftsordnung; Pflicht ohne prüfbare Merkmale.
 * @nicht-modelliert p195/t1/satz3: Verweis auf das Sitzungsrecht des § 194 Abs. 4.
 * @nicht-modelliert p199/abs1/satz2: Information der örtlichen Leitungen ohne Voraussetzung.
@@ -120,7 +128,7 @@ Europäischen Betriebsrats prüft dieser, ob die in Artikel 6 genannte Vereinbar
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 194 bis 201 ArbVG, OGH RS0134580, RS0134582 | `arbvg_amtszeit_grenztage`, `arbvg_ausschuss_groesse`, `arbvg_198_laenderuebergreifend`
+-- Modultabelle: §§ 194 bis 201 ArbVG, OGH RS0134580, RS0134582 | `arbvg_amtszeit_grenztage`, `arbvg_amtszeit_2020`, `arbvg_ausschuss_groesse`, `arbvg_198_laenderuebergreifend`
 
 namespace AustrianLawLean.ArbVG.EuropaRat194
 
@@ -130,6 +138,7 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.AVG.Fristen hiding Datum
 open AustrianLawLean.ArbVG.EuropaGruppe176
 open AustrianLawLean.ArbVG.GremiumEnde183
+open AustrianLawLean.ArbVG.Fortdauer62b (arbvgEnde2020)
 
 /-! ## §§ 194 und 195: Konstituierung, Geschäftsordnung, Ausschuss -/
 
@@ -153,14 +162,18 @@ def arbvgVertretungBr (geschaeftsordnung beauftragt : Option String) (vorsitzVer
     (vorsitz stellvertreter : String) : String :=
   geschaeftsordnung.getD (beauftragt.getD (if vorsitzVerhindert then stellvertreter else vorsitz))
 
-/-- Ist eine Geschäftsordnung beschlossen? Mehrheit der Stimmen der Mitglieder.
+/-- Ist eine Geschäftsordnung beschlossen? Mehrheit der Stimmen der Mitglieder. `none`: unmögliche Zahlen.
 @key p194/abs3/satz1 -/
-def arbvgGeschaeftsordnung (mitglieder dafuer : Nat) : Bool := decide (mitglieder < 2 * dafuer)
+def arbvgGeschaeftsordnung (mitglieder dafuer : Nat) : Option Bool :=
+  if mitglieder = 0 ∨ mitglieder < dafuer then none else some (decide (mitglieder < 2 * dafuer))
 
-/-- Beschlüsse im Europäischen Betriebsrat: beschlussfähig ab der Hälfte, einfache Mehrheit (§ 183).
+/-- Beschlüsse im Europäischen Betriebsrat: beschlussfähig ab der Hälfte, einfache Mehrheit (§ 183). `none`:
+unmögliche Zahlen.
 @key p194/abs4/satz2 -/
-def arbvgBeschlussBr (mitglieder anwesend ja_ nein_ : Nat) : Bool :=
-  arbvgBeschlussfaehig mitglieder anwesend && arbvgMehrheit183 ja_ nein_
+def arbvgBeschlussBr (mitglieder anwesend ja_ nein_ : Nat) : Option Bool :=
+  if arbvgStimmenMoeglich mitglieder anwesend ja_ nein_ then
+    (arbvgBeschlussfaehig mitglieder anwesend).map (fun f => f && arbvgMehrheit183 ja_ nein_)
+  else none
 
 /-- Ist der engere Ausschuss zulässig besetzt? Vorsitzender und höchstens vier weitere aus der Mitte des
 Europäischen Betriebsrats.
@@ -182,19 +195,27 @@ def arbvgBeginnDauer (konstituierung : Datum) (frueheresEnde : Option Datum) : D
   | none => konstituierung
 
 /-- Läuft die Tätigkeitsdauer am Tag `tag` noch? Ab dem Beginn bis zum Jahrestag; der Jahrestag selbst ist
-`offen`.
+`offen`. Endet sie regulär zwischen 16. März und 31. Dezember 2020 (§ 170 Abs. 1), ist ab diesem Tag alles `offen`.
 @key p196/abs1/satz1 -/
 def arbvgImAmt (beginn tag : Datum) (jahre : Nat) : Wertung :=
+  let ende := Datum.plusJahre beginn jahre
   if Datum.lt tag beginn then nein
-  else if Datum.lt tag (Datum.plusJahre beginn jahre) then ja
-  else if Datum.lt (Datum.plusJahre beginn jahre) tag then nein
-  else offen
+  else if Datum.lt tag ende then ja
+  else match arbvgEnde2020 ende none with
+    | .verlaengert _ => offen
+    | .regulaer _ => if Datum.lt ende tag then nein else offen
 
 /-- Endet die Tätigkeit vorzeitig? Wenn die Voraussetzungen wegfallen, der Rücktritt beschlossen, die
 Errichtung für ungültig erklärt oder eine Vereinbarung abgeschlossen wird.
 @key p196/abs2/satz1 @key p196/abs2/z1 @key p196/abs2/z2 @key p196/abs2/z3 @key p196/abs2/z4 -/
 def arbvgBrEndet (voraussetzungenWeg ruecktritt errichtungUngueltig vereinbarung : Bool) : Bool :=
   voraussetzungenWeg || ruecktritt || errichtungUngueltig || vereinbarung
+
+/-- Ist die Klage gegen die Errichtung oder die Entsendung rechtzeitig? Ein Monat ab Konstituierung, Rechnung wie
+in §§ 184 und 185 (Aufgabetag, Frühjahr 2020 `offen`).
+@key p196/abs2/z3 @key p196/abs4/z6 -/
+def arbvgKlageRechtzeitigBr (k : Kalender) (konstituierung eingelangt : Datum) (aufgabe : Option Datum) : Wertung :=
+  arbvgKlageRechtzeitig k konstituierung eingelangt aufgabe
 
 /-- Ist eine Person Mitglied? Ab Bekanntgabe des Entsendungsbeschlusses bis zu einem Endgrund (Z 1 bis 6 wie
 beim Verhandlungsgremium).
@@ -217,7 +238,7 @@ def arbvgKostenBr (posten : Posten) (erforderlich angemessen : Wertung) : Wertun
 /-- Ist der Betriebsrat zuständig? Die Angelegenheit muss die Interessen der Arbeitnehmer mindestens zweier
 Betriebe oder Unternehmen in verschiedenen Mitgliedstaaten betreffen (auch bei einer Leitung außerhalb der
 Mitgliedstaaten). Gezählt werden nur Betriebe in Mitgliedstaaten.
-@key p198/abs1 @key p198/abs2 -/
+@key p198/abs1 -/
 def arbvgBrZustaendig (betroffeneBetriebe betroffeneStaaten : Nat) : Bool :=
   decide (2 ≤ betroffeneBetriebe) && decide (2 ≤ betroffeneStaaten)
 
@@ -275,15 +296,6 @@ konstituierenden Sitzung.
 def arbvgBeschlussFaelligAm (konstituierung : Datum) : Datum :=
   Datum.plusJahre konstituierung (arbvgDauerJahre konstituierung)
 
-/-- Wie es nach dem Beschluss weitergeht. -/
-inductive Folge where
-  | betriebsratVerhandelt | gesetzBleibt
-  deriving DecidableEq, Repr
-
-/-- Beschließt der Betriebsrat neue Verhandlungen, verhandelt er selbst (§§ 187, 189, 190).
-@key p201/abs2 -/
-def arbvgFolge201 (verhandeln : Bool) : Folge := if verhandeln then .betriebsratVerhandelt else .gesetzBleibt
-
 /-! ## Sätze -/
 
 /-- Konstituierung am 1. Jänner 2017: fünf Jahre; am 31. Dezember 2016: vier. Der Jahrestag ist offen, früher
@@ -304,16 +316,32 @@ theorem arbvg_ausschuss_groesse :
     arbvgAusschussOk 12 4 = true ∧ arbvgAusschussOk 12 5 = false ∧ arbvgAusschussOk 3 2 = true ∧
     arbvgAusschussOk 3 3 = false := by decide
 
-/-- Geschäftsordnung mit der Mehrheit aller, sonstige Beschlüsse mit Mehrheit der abgegebenen Stimmen. -/
+/-- Geschäftsordnung mit der Mehrheit aller, sonstige Beschlüsse mit Mehrheit der abgegebenen Stimmen; unmögliche
+Zahlen geben kein Ergebnis. -/
 theorem arbvg_br_beschluesse :
-    arbvgGeschaeftsordnung 12 7 = true ∧ arbvgGeschaeftsordnung 12 6 = false ∧
-    arbvgBeschlussBr 12 6 4 2 = true ∧ arbvgBeschlussBr 12 5 4 1 = false ∧ arbvgBeschlussBr 12 8 3 3 = false ∧
+    arbvgGeschaeftsordnung 12 7 = some true ∧ arbvgGeschaeftsordnung 12 6 = some false ∧
+    arbvgGeschaeftsordnung 12 13 = none ∧ arbvgGeschaeftsordnung 12 12 = some true ∧ arbvgGeschaeftsordnung 0 0 = none ∧
+    arbvgBeschlussBr 12 6 4 2 = some true ∧ arbvgBeschlussBr 12 5 4 1 = some false ∧
+    arbvgBeschlussBr 12 8 3 3 = some false ∧ arbvgBeschlussBr 12 13 7 1 = none ∧ arbvgBeschlussBr 12 6 5 2 = none ∧
     arbvgNaechsterSchrittBr false false false = some .einladung ∧
     arbvgNaechsterSchrittBr true false false = some .vorsitzwahl ∧
     arbvgNaechsterSchrittBr true true false = some .unterrichtung ∧ arbvgNaechsterSchrittBr true true true = none ∧
     arbvgVertretungBr (some "G") (some "E") false "V" "S" = "G" ∧
     arbvgVertretungBr none (some "E") true "V" "S" = "E" ∧ arbvgVertretungBr none none false "V" "S" = "V" ∧
     arbvgVertretungBr none none true "V" "S" = "S" := by decide
+
+/-- Konstituiert am 1. Juni 2016 mit vier Jahren Dauer: bis 31. Mai 2020 im Amt, ab dem Jahrestag offen. Ein Ende
+am 16. März und am 31. Dezember 2020 fällt in die Sonderphase, am 15. März 2020 und am 1. Jänner 2021 nicht. -/
+theorem arbvg_amtszeit_2020 :
+    arbvgImAmt ⟨2016, 6, 1⟩ ⟨2020, 5, 31⟩ 4 = ja ∧ arbvgImAmt ⟨2016, 6, 1⟩ ⟨2020, 6, 1⟩ 4 = offen ∧
+    arbvgImAmt ⟨2016, 6, 1⟩ ⟨2021, 6, 1⟩ 4 = offen ∧
+    arbvgImAmt ⟨2016, 3, 16⟩ ⟨2020, 4, 1⟩ 4 = offen ∧ arbvgImAmt ⟨2016, 12, 31⟩ ⟨2021, 1, 1⟩ 4 = offen ∧
+    arbvgImAmt ⟨2016, 3, 15⟩ ⟨2020, 3, 16⟩ 4 = nein ∧ arbvgImAmt ⟨2017, 1, 1⟩ ⟨2022, 1, 2⟩ 5 = nein := by decide +kernel
+
+/-- Klage des § 196: wie beim Gremium. -/
+theorem arbvg_br_klage :
+    arbvgKlageRechtzeitigBr kalender2026 ⟨2026, 3, 10⟩ ⟨2026, 4, 14⟩ (some ⟨2026, 4, 10⟩) = ja ∧
+    arbvgKlageRechtzeitigBr kalender2026 ⟨2026, 3, 10⟩ ⟨2026, 4, 14⟩ none = nein := by decide +kernel
 
 /-- Vorzeitiges Ende durch jeden der vier Gründe; Mitgliedschaft und Nachentsendung wie beim Gremium. -/
 theorem arbvg_br_ende :
@@ -342,13 +370,12 @@ theorem arbvg_br_rechte :
     arbvgAnhoerungBr ja ja ja = ja ∧ arbvgAnhoerungBr nein ja ja = nein ∧ arbvgAnhoerungBr ja nein ja = nein ∧
     arbvgAnhoerungBr ja ja nein = nein := by decide
 
-/-- Außergewöhnliche Umstände, Empfänger, Teilnahme und Neuverhandlung. -/
+/-- Außergewöhnliche Umstände, Empfänger und Teilnahme. -/
 theorem arbvg_ausserordentlich :
     arbvgAussergewoehnlich true nein = ja ∧ arbvgAussergewoehnlich false nein = nein ∧
     arbvgAussergewoehnlich false offen = offen ∧
     arbvgEmpfaenger true = .ausschuss ∧ arbvgEmpfaenger false = .betriebsrat ∧
     arbvgTeilnahme200 true false = true ∧ arbvgTeilnahme200 false true = true ∧
-    arbvgTeilnahme200 false false = false ∧
-    arbvgFolge201 true = .betriebsratVerhandelt ∧ arbvgFolge201 false = .gesetzBleibt := by decide
+    arbvgTeilnahme200 false false = false := by decide
 
 end AustrianLawLean.ArbVG.EuropaRat194
