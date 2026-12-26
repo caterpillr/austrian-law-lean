@@ -173,7 +173,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 49 (13 Tr
 * **‚der abgegebenen Stimmen‘ (§ 50 Abs 1 Satz 1):** Ob Enthaltungen mitzählen, lässt § 39 Abs 1 offen; gerechnet wird über `Generalversammlung34.angenommen39`, das bei Abweichung `offen` gibt (`mehrheit50_grenze`: 302 zu 100 mit einer Enthaltung).
 * **Notariatsakt (§ 49 Abs 1 Satz 2):** Ob ein Notariatsakt eine notarielle Beurkundung des Beschlusses ist, sagt der Text nicht (nach dem Wortlaut `offen`; zur Rechtsprechung oben).
 * **Folge des fehlenden ‚sämtlichen‘ (§ 51 Abs 1 Satz 1):** Anders als § 9 Abs 1 (‚nur … von sämtlichen‘) nennt § 51 keine Folge für die Eintragung; nach dem Wortlaut allein `offen`.
-* **Amtsblatt (§ 51 Abs 2):** Die Maßgabe verlangt die Bekanntmachung im Amtsblatt zur Wiener Zeitung, die § 12 bei der Gründung nicht mehr kennt; `veroeffentlichung51` folgt dem Text (`veroeffentlichung51_abweichung_12`). Ob die Maßgabe nach dem Ende der gedruckten Wiener Zeitung ins Leere geht, ist nicht geprüft.
+* **Amtsblatt (§ 51 Abs 2):** Die Maßgabe verlangt die Bekanntmachung im Amtsblatt zur Wiener Zeitung, die § 12 bei der Gründung nicht mehr kennt; `veroeffentlichung51` folgt dem Text (`veroeffentlichung51_abweichung_12`). Zum Ort der Verlautbarung siehe ‚Kundmachung auf EVI‘.
 * **‚sinngemäß‘ § 11 (§ 51 Abs 2):** Eingetragen werden die geänderten Angaben des § 11, nicht alle neu (`fehlendeAngaben51`, Annahme).
 
 ## Befunde
@@ -207,6 +207,10 @@ Das Modul `Vertragsaenderung49` bildet §§ 49 bis 51 in Definitionen und Sätze
 * **Sätze ohne brechenden Mutanten (4 von 30):** `weg49_beispiele`, `andere_form49`, `ergebnisabfuehrung49_ohne_eintragung`, `abs4_ohne_alle_betroffenen50`; sie töten die Handmutanten unten.
 * **Definitionen ohne gültigen Werkzeug-Mutanten:** `weg49`. Fünf Handmutanten (Kopien unter `~/scratch/gmbhg/tmp-vertragsaenderung49/hand`), alle getötet: `weg49` (Geschäftsführer ‚nicht geregelt‘; Beschluss `besteht`), `formBeschlussNach49` (andere Form nach dem Wortlaut `offen`), `wirkung49` (Ergebnisabführungsvertrag nur mit Eintragung), `zustimmungNach50` (Rechteverkürzung ‚nicht geregelt‘).
 * **Definitionen ohne Killer:** keine.
+
+## Kundmachung auf EVI
+
+**Heute:** § 6 Abs 1 Satz 1 WZEVI-Gesetz (`NOR40252952`): „Die in Bundesgesetzen angeordneten Verlautbarungen in der Wiener Zeitung oder im Amtsblatt zur Wiener Zeitung haben anstelle dieses Mediums auf EVI zu erfolgen.“ (seit 1. Juli 2023, § 12 Abs 1 und 2, `NOR40269681`). EVI ist die Elektronische Verlautbarungs- und Informationsplattform des Bundes. Die Maßgabe des § 51 Abs 2 verlangt die Verlautbarung deshalb heute auf EVI; die Konstruktoren und Sätze heißen weiter nach dem Gesetzeswortlaut ‚Amtsblatt‘.
 
 ## Nicht modelliert
 

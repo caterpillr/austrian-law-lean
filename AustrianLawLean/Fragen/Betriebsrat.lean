@@ -48,11 +48,12 @@ open AustrianLawLean.ArbVG.Kuendigungsverfahren AustrianLawLean.AVG.Fristen Aust
 /-- **Frage:** Ich wurde am 2. März 2026 gekündigt, der Betriebsrat hat nicht widersprochen. Bis wann kann ich die Kündigung bei Gericht anfechten?
     **Antwort:** Zwei Wochen nach Zugang, also bis einschließlich 16. März 2026 (§ 105 Abs 4 ArbVG); am 17. März wäre es nach dem Fristende. Die Fristen des ArbVG rechnen sich nach §§ 32 und 33 AVG (§ 169 ArbVG): Fällt das Ende auf einen Samstag, Sonntag, Feiertag, Karfreitag oder den 24. Dezember,
     gilt der nächste andere Tag als letzter Tag (der 16. März 2026 ist ein Montag, die Frist verschiebt sich hier nicht). Hätte der Betriebsrat ausdrücklich widersprochen, ficht zuerst er an (eine Woche), und ich selbst nur auf mein Verlangen
-    an ihn und danach zwei Wochen länger (OGH RS0133000). Der Postlauf der Klage (§ 33 Abs 3 AVG) ist im Modell nicht berücksichtigt: Es zählt der Tag des Einlangens bei Gericht. -/
+    an ihn und danach zwei Wochen länger (OGH RS0133000). Es genügt, die Klage am letzten Tag zur Post zu geben (§ 33 Abs 3 AVG, RS0052030). -/
 theorem frage_anfechtungsfrist :
     anfechtungsfrist kalender2026 .betriebsratBesteht .arbeitnehmer .keineStellungnahme false ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = .bis ⟨2026, 3, 16⟩ ∧
     rechtzeitigAm (.bis ⟨2026, 3, 16⟩) ⟨2026, 3, 16⟩ = .innerhalbDerFrist ∧
-    rechtzeitigAm (.bis ⟨2026, 3, 16⟩) ⟨2026, 3, 17⟩ = .nachFristende := by
+    rechtzeitigAm (.bis ⟨2026, 3, 16⟩) ⟨2026, 3, 17⟩ = .nachFristende ∧
+    anfechtungRechtzeitig (.bis ⟨2026, 3, 16⟩) ⟨2026, 3, 20⟩ (some ⟨2026, 3, 16⟩) = .innerhalbDerFrist := by
   decide +kernel
 
 open AustrianLawLean.ArbVG.Kuendigungsanfechtung in

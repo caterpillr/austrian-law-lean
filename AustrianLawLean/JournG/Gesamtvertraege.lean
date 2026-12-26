@@ -83,6 +83,10 @@ und 22 bei der Justiz: keine Treffer (Abfrage des Moduls `FreieMitarbeiter`, 13.
   wird am Tag des Erlöschens wirksam, und § 23 endet mit der Wirksamkeit eines neuen Gesamtvertrags (für Mitglieder der
   Vereinigung, die dieser Vertrag erfasst).
 
+## Kundmachung auf EVI
+
+**Heute:** § 6 Abs 1 Satz 1 WZEVI-Gesetz (`NOR40252952`): „Die in Bundesgesetzen angeordneten Verlautbarungen in der Wiener Zeitung oder im Amtsblatt zur Wiener Zeitung haben anstelle dieses Mediums auf EVI zu erfolgen.“ (seit 1. Juli 2023, § 12 Abs 1 und 2, `NOR40269681`). EVI ist die Elektronische Verlautbarungs- und Informationsplattform des Bundes. Die Kundmachung nach §§ 16 bis 23 erfolgt heute auf EVI; die Zählung ab dem folgenden Tag bleibt.
+
 ## Nicht modelliert
 
 * Inhalt eines Gesamtvertrags (§ 17 Abs 1 Satz 1: Honorarbedingungen, Aufwandsersätze, Rechtsbezeichnungen) und der

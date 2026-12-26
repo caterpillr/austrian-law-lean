@@ -264,6 +264,20 @@
         "AustrianLawLean/BEinstG/Kuendigung.lean"
       ],
       "notiz": "nur Abs 8 zitiert (Übergangsrecht zu § 8 Abs 6)"
+    },
+    {
+      "kurz": "BEinstG",
+      "gesetzesnummer": "10008253",
+      "art": "Art. 2 §",
+      "nummer": "22a",
+      "dokumentnummer": "NOR40232283",
+      "hash": "sha256:ff74832bc574b98acd8c3be6927d55e5d27336f2eb82d1e5ab4bfcb48f6a13fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Geschaeftsfuehrung66.lean"
+      ],
+      "notiz": "nur Abs 8 lit d zitiert"
     }
   ],
   "judikatur": [
