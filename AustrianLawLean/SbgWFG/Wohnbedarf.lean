@@ -21,7 +21,7 @@ Keine Rechtsauskunft. Siehe README.
 Das Gesetz gilt seit 1. Jänner 2025 (§ 49 Abs 1). Nach § 50 Abs 1 Z 1 ersetzen die §§ 8 bis 10 auch für Förderungen, die vor
 2025 beantragt, zugesagt oder zugesichert wurden, den § 11 S.WFG 2015; `wohnbedarf` nimmt deshalb den Tag der Beurteilung als
 `stichtag` und gibt davor `none`. `voraussetzungen6` und `baubeginnZulaessig` nehmen den Tag des Ansuchens: Für vor 2025
-beantragte Förderungen gilt das S.WFG 2015 (`none`).
+beantragte Förderungen gilt das S.WFG 2015 (`none`). Die Sperre des § 6 Abs 3 wird am Tag der Gewährung beurteilt.
 
 ## Rechtsprechung
 
@@ -34,7 +34,8 @@ keine Treffer.
   sonstiger Grund (Z 3) oder die Abweichung der Fläche (Z 4) (`mietwohnung_in_miete`).
 * **Die Abweichung um 9 m² trägt den Bedarf nur, wenn die Zahl der Räume ausreicht**; reicht sie nicht fest aus, ist Z 4 offen
   (`flaeche_nur_bei_raeumen`).
-* **Ein vorzeitiger Baubeginn kann noch nachträglich genehmigt werden** (`zustimmung_heilt`).
+* **Die Zustimmung zum vorzeitigen Baubeginn kann noch nach Baubeginn beantragt werden**; liegt sie vor, ist das Verbot im Modell
+  eingehalten (Lesart, `zustimmung_heilt`).
 
 ## Nicht modelliert
 
@@ -51,6 +52,10 @@ keine Treffer.
   Tabelle des Abs 2.
 * **Lesart: Die Tabelle des Abs 2 nennt nur, was ‚jedenfalls‘ ausreicht.** Weniger Räume sind `offen`, nicht unzureichend. Die
   Tabelle hat keine Zeile für die Hausstandsgründung (anders als § 12).
+* **Lesart: Eine nach Baubeginn erteilte Zustimmung deckt den früheren Beginn.** Das Gesetz sagt nur, dass das Ansuchen auch
+  noch nachher gestellt werden kann und dass es eine Zustimmung geben ‚kann‘; aus ihr folgt kein Anspruch (Abs 2).
+* **Lesart zu § 6 Abs 3:** Während die Behebungsfrist läuft, ist nicht gesperrt (die Mängel sind noch nicht ‚nicht in der Frist
+  behoben‘).
 * **Lesart: Baubeginn am Tag des Vertragsabschlusses** ist `offen` (der Wortlaut zählt nur ‚vor‘).
 -/
 
@@ -153,10 +158,11 @@ def maengelSperre (stichtag : Datum) (a : Allgemein) : Wertung :=
       let abgelaufen := Wertung.nicht ((endeAvgOderArt5 f).rechtzeitig stichtag.toTag)
       if a.behobenSpaeter then Wertung.und abgelaufen .offen else abgelaufen
 
-/-- § 6 Abs 1 und 3: Sind die allgemeinen Voraussetzungen erfüllt? Vor 2025 und vor 2000 liegenden Fristen keine Aussage. -/
-def voraussetzungen6 (ansuchen : Datum) (a : Allgemein) : Option Wertung :=
+/-- § 6 Abs 1 und 3: Darf in Hinblick auf § 6 gewährt werden? `ansuchen` bestimmt, ob das Gesetz gilt; die Sperre des Abs 3
+    („darf … nicht gewährt werden“) wird am Tag `gewaehrung` beurteilt. Vor 2025 und bei Fristen vor 2000 keine Aussage. -/
+def voraussetzungen6 (ansuchen gewaehrung : Datum) (a : Allgemein) : Option Wertung :=
   if !gilt ansuchen || a.maengelfristBis.any (fun d => decide (d.jahr < 2000)) then none
-  else some (Wertung.und (.ofBool a.genehmigungen) (Wertung.nicht (maengelSperre ansuchen a)))
+  else some (Wertung.und (.ofBool a.genehmigungen) (Wertung.nicht (maengelSperre gewaehrung a)))
 
 /-! ## § 20: Baubeginn -/
 
@@ -217,20 +223,25 @@ def beispielMaengel : Allgemein :=
 
 /-- § 6 Abs 3: am letzten Tag der Frist noch keine Sperre, am Tag danach schon; rechtzeitig behoben nie, verspätet offen. -/
 theorem sperre_grenzen :
-    voraussetzungen6 ⟨2026, 3, 2⟩ beispielMaengel = some .ja ∧
-    voraussetzungen6 ⟨2026, 3, 3⟩ beispielMaengel = some .nein ∧
-    voraussetzungen6 ⟨2026, 3, 3⟩ { beispielMaengel with behobenInFrist := true } = some .ja ∧
-    voraussetzungen6 ⟨2026, 3, 3⟩ { beispielMaengel with behobenSpaeter := true } = some .offen ∧
-    voraussetzungen6 ⟨2026, 3, 3⟩ { beispielMaengel with bauvereinigung := false } = some .ja ∧
-    voraussetzungen6 ⟨2026, 3, 3⟩ { beispielMaengel with maengelfristBis := none } = some .ja ∧
-    voraussetzungen6 ⟨2026, 3, 3⟩ { beispielMaengel with genehmigungen := false, maengelfristBis := none } = some .nein := by
+    voraussetzungen6 ⟨2026, 1, 1⟩ ⟨2026, 3, 2⟩ beispielMaengel = some .ja ∧
+    voraussetzungen6 ⟨2026, 1, 1⟩ ⟨2026, 3, 3⟩ beispielMaengel = some .nein ∧
+    voraussetzungen6 ⟨2026, 1, 1⟩ ⟨2026, 3, 3⟩ { beispielMaengel with behobenInFrist := true } = some .ja ∧
+    voraussetzungen6 ⟨2026, 1, 1⟩ ⟨2026, 3, 3⟩ { beispielMaengel with behobenSpaeter := true } = some .offen ∧
+    voraussetzungen6 ⟨2026, 1, 1⟩ ⟨2026, 3, 3⟩ { beispielMaengel with bauvereinigung := false } = some .ja ∧
+    voraussetzungen6 ⟨2026, 1, 1⟩ ⟨2026, 3, 3⟩ { beispielMaengel with maengelfristBis := none } = some .ja ∧
+    voraussetzungen6 ⟨2026, 1, 1⟩ ⟨2026, 3, 3⟩ { beispielMaengel with genehmigungen := false, maengelfristBis := none } = some .nein := by
   decide +kernel
 
 /-- § 6 Abs 3: Fällt das Fristende auf einen Samstag (7. März 2026), läuft die Frist bis Montag, 9. März. -/
 theorem sperre_wochenende :
-    voraussetzungen6 ⟨2026, 3, 9⟩ { beispielMaengel with maengelfristBis := some ⟨2026, 3, 7⟩ } = some .ja ∧
-    voraussetzungen6 ⟨2026, 3, 10⟩ { beispielMaengel with maengelfristBis := some ⟨2026, 3, 7⟩ } = some .nein := by
+    voraussetzungen6 ⟨2026, 1, 1⟩ ⟨2026, 3, 9⟩ { beispielMaengel with maengelfristBis := some ⟨2026, 3, 7⟩ } = some .ja ∧
+    voraussetzungen6 ⟨2026, 1, 1⟩ ⟨2026, 3, 10⟩ { beispielMaengel with maengelfristBis := some ⟨2026, 3, 7⟩ } = some .nein := by
   decide +kernel
+
+/-- § 6 Abs 3: Ein Ansuchen innerhalb der Frist hilft nicht, wenn erst nach ihr gewährt wird. -/
+theorem sperre_am_tag_der_gewaehrung :
+    voraussetzungen6 ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ beispielMaengel = some .ja ∧
+    voraussetzungen6 ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ beispielMaengel = some .nein := by decide +kernel
 
 /-- § 20 Abs 1: Die nachträgliche Zustimmung heilt den früheren Beginn; ohne sie ist er unzulässig. -/
 theorem zustimmung_heilt :

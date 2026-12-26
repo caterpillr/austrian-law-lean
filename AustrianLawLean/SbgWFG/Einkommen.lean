@@ -51,7 +51,10 @@ Entscheidungstexte): je keine Treffer.
 
 * **Lesart: Die 250 € und die Durchschnittsbedarfe sind Monatsbeträge** wie die laufenden Unterhaltsleistungen.
 * **Lesart zu lit a:** Wird der Anspruch nicht verfolgt oder ohne Gericht vereinbart und liegt die Zahlung über 250 €, sagt der Text
-  (‚jedenfalls … in Höhe von 250 €‘) nicht, ob die höhere Zahlung oder die 250 € gelten: `none`.
+  (‚jedenfalls … in Höhe von 250 €‘) nicht, ob die höhere Zahlung oder die 250 € gelten: `none`. Die Vereinbarung ohne Gericht
+  wird auch auf Geschiedene angewandt, die Nichtverfolgung nur auf getrennt Lebende, wie der Satz sie nennt.
+* **Lesart zu lit b:** Der Satz zur Doppelresidenz steht nach dem Fall der fehlenden Mitwirkung; ob er nur diesen betrifft, ist
+  offen (`none` bei ordnungsgemäß festgesetztem Unterhalt unter der Hälfte).
 * **Lesart zu § 14 Abs 1 (letzter Satz):** Bei Verwendung durch andere Personen mit Zustimmung nennt der Satz mit ‚ersterer‘ eine der
   beiden Gruppen, ohne dass sicher ist, welche; das Modell gibt für beide `offen`.
 -/
@@ -106,20 +109,54 @@ def einkommenPauschaliert (einheitswert : Nat) : Nat := einheitswert * 31 / 100
 
 /-! ## § 13 Abs 1 Z 6: Unterhalt -/
 
-/-- § 13 Abs 1 Z 6 lit a: die Unterhaltsleistung eines getrenntlebenden oder geschiedenen Ehegatten oder eingetragenen Partners.
-    `bezogen` ist der laufend bezogene Betrag, `nichtVerfolgt` heißt nicht entsprechend verfolgt oder ohne Gericht vereinbart,
-    `ausnahme14` der Fall des § 14 Abs 1 Z 2 lit a. `none`: nicht geregelt (Zahlung über 250 € ohne Verfolgung). -/
-def unterhaltEhegatte (bezogen : Nat) (nichtVerfolgt ausnahme14 : Bool) : Option Nat :=
-  if !nichtVerfolgt || ausnahme14 then some bezogen
-  else if bezogen ≤ 25000 then some 25000
+/-- Die Angaben zu einem Unterhaltsanspruch gegen den Ehegatten oder eingetragenen Partner (§ 13 Abs 1 Z 6 lit a). -/
+structure Ehegattenunterhalt where
+  /-- Ein vertraglicher, gerichtlicher oder gesetzlicher Anspruch besteht. -/
+  anspruch : Bool
+  /-- Geschieden (sonst getrennt lebend). -/
+  geschieden : Bool
+  /-- Der Anspruch wird nicht entsprechend verfolgt. -/
+  nichtVerfolgt : Bool
+  /-- Eine Vereinbarung wurde ohne Mitwirkung des Gerichts abgeschlossen. -/
+  ohneGericht : Bool
+  /-- § 14 Abs 1 Z 2 lit a: der im Gesetz ausgenommene Fall. -/
+  ausnahme14 : Bool
+  /-- Laufend bezogener Betrag in Cent. -/
+  bezogen : Nat
+  deriving Repr
+
+/-- § 13 Abs 1 Z 6 lit a: die anzusetzende Unterhaltsleistung. 250 € bei Vereinbarung ohne Gericht oder bei Nichtverfolgung gegen
+    den getrennt lebenden Partner. `none`: nicht geregelt (Zahlung über 250 €, oder Nichtverfolgung gegen einen Geschiedenen, den
+    der Satz nicht nennt). -/
+def unterhaltEhegatte (u : Ehegattenunterhalt) : Option Nat :=
+  if !u.anspruch || u.ausnahme14 || !(u.nichtVerfolgt || u.ohneGericht) then some u.bezogen
+  else if u.ohneGericht || !u.geschieden then (if u.bezogen ≤ 25000 then some 25000 else none)
+  else if 25000 ≤ u.bezogen then some u.bezogen
   else none
 
-/-- § 13 Abs 1 Z 6 lit b: der Mindestunterhalt für ein Kind. `ohneMitwirkung`: nicht verfolgt oder ohne Gericht oder Kinder- und
-    Jugendhilfe vereinbart; `doppelresidenz`: gemeinsame Obsorge (Doppelresidenz) mit gerichtlich festgelegtem hauptsächlichen
-    Aufenthalt. Dann mindestens der halbe Bedarf (aufgerundet, damit er nicht unterschritten wird), sonst der ganze. -/
-def unterhaltKind (bezogen bedarf : Nat) (ohneMitwirkung doppelresidenz : Bool) : Nat :=
-  if !ohneMitwirkung then bezogen
-  else max bezogen (if doppelresidenz then (bedarf + 1) / 2 else bedarf)
+/-- Die Angaben zum Unterhalt eines Kindes (§ 13 Abs 1 Z 6 lit b). -/
+structure Kindesunterhalt where
+  /-- Die Eltern leben dauernd getrennt. -/
+  elternGetrennt : Bool
+  /-- Nicht entsprechend verfolgt oder ohne Gericht oder Kinder- und Jugendhilfe vereinbart. -/
+  ohneMitwirkung : Bool
+  /-- Gemeinsame Obsorge (Doppelresidenz) mit gerichtlich festgelegtem hauptsächlichen Aufenthalt. -/
+  doppelresidenz : Bool
+  /-- Laufend bezogener Betrag in Cent. -/
+  bezogen : Nat
+  /-- Allgemeiner Durchschnittsbedarf eines gleichaltrigen Kindes in Cent. -/
+  bedarf : Nat
+  deriving Repr
+
+/-- § 13 Abs 1 Z 6 lit b: die anzusetzende Leistung. Ohne Mitwirkung bei getrennten Eltern mindestens der Bedarf, bei
+    Doppelresidenz mindestens der halbe (aufgerundet, damit er nicht unterschritten wird). Ob der Doppelresidenz-Satz auch bei
+    ordnungsgemäß festgesetztem Unterhalt gilt, ist nicht sicher: dann `none`, wenn weniger als die Hälfte bezogen wird. -/
+def unterhaltKind (k : Kindesunterhalt) : Option Nat :=
+  if !k.elternGetrennt then some k.bezogen
+  else if k.ohneMitwirkung then
+    some (max k.bezogen (if k.doppelresidenz then (k.bedarf + 1) / 2 else k.bedarf))
+  else if k.doppelresidenz && decide (k.bezogen < (k.bedarf + 1) / 2) then none
+  else some k.bezogen
 
 /-- § 13 Abs 1 Schlusssatz: Geleisteter oder veranschlagter Unterhalt mindert das Einkommen des Zahlungspflichtigen. -/
 def nachUnterhalt (einkommen geleistet : Int) : Int := einkommen - geleistet
@@ -246,18 +283,32 @@ theorem einkunftsarten :
     einkommenSonstige ⟨2026, 3, 1⟩ 4000000 800000 ⟨100000, 20000, 300, 40, 5, 6⟩ = some 3320351 ∧
     einkommenPauschaliert 1000000 = 310000 ∧ einkommenPauschaliert 1 = 0 := by decide
 
-/-- § 13 Abs 1 Z 6 lit a: ohne Verfolgung mindestens 250 €; darüber ohne Verfolgung nicht geregelt. -/
-theorem unterhalt_ehegatten :
-    unterhaltEhegatte 0 true false = some 25000 ∧ unterhaltEhegatte 25000 true false = some 25000 ∧
-    unterhaltEhegatte 25001 true false = none ∧ unterhaltEhegatte 10000 false false = some 10000 ∧
-    unterhaltEhegatte 0 true true = some 0 := by decide
+/-- Getrennt lebend, Anspruch, nicht verfolgt, nichts bezogen. -/
+def beispielEhegatte : Ehegattenunterhalt := ⟨true, false, true, false, false, 0⟩
 
-/-- § 13 Abs 1 Z 6 lit b: Bedarf 500 €; ohne Mitwirkung mindestens der Bedarf, bei Doppelresidenz die Hälfte; mit Mitwirkung
-    zählt, was bezogen wird. -/
+/-- § 13 Abs 1 Z 6 lit a: 250 € bei Nichtverfolgung; ohne Anspruch nichts; beim Geschiedenen ohne Verfolgung nicht geregelt. -/
+theorem unterhalt_ehegatten :
+    unterhaltEhegatte beispielEhegatte = some 25000 ∧
+    unterhaltEhegatte { beispielEhegatte with bezogen := 25000 } = some 25000 ∧
+    unterhaltEhegatte { beispielEhegatte with bezogen := 25001 } = none ∧
+    unterhaltEhegatte { beispielEhegatte with anspruch := false } = some 0 ∧
+    unterhaltEhegatte { beispielEhegatte with ausnahme14 := true } = some 0 ∧
+    unterhaltEhegatte { beispielEhegatte with nichtVerfolgt := false, bezogen := 10000 } = some 10000 ∧
+    unterhaltEhegatte { beispielEhegatte with geschieden := true } = none ∧
+    unterhaltEhegatte { beispielEhegatte with geschieden := true, ohneGericht := true } = some 25000 := by decide
+
+/-- Getrennte Eltern, nicht verfolgt, Bedarf 500 €. -/
+def beispielKind : Kindesunterhalt := ⟨true, true, false, 0, 50000⟩
+
+/-- § 13 Abs 1 Z 6 lit b: die Mindestbeträge und die offene Lage bei ordnungsgemäßer Festsetzung. -/
 theorem unterhalt_kinder :
-    unterhaltKind 0 50000 true false = 50000 ∧ unterhaltKind 60000 50000 true false = 60000 ∧
-    unterhaltKind 0 50000 true true = 25000 ∧ unterhaltKind 0 50001 true true = 25001 ∧
-    unterhaltKind 10000 50000 false false = 10000 := by decide
+    unterhaltKind beispielKind = some 50000 ∧ unterhaltKind { beispielKind with bezogen := 60000 } = some 60000 ∧
+    unterhaltKind { beispielKind with doppelresidenz := true } = some 25000 ∧
+    unterhaltKind { beispielKind with doppelresidenz := true, bedarf := 50001 } = some 25001 ∧
+    unterhaltKind { beispielKind with elternGetrennt := false } = some 0 ∧
+    unterhaltKind { beispielKind with ohneMitwirkung := false, bezogen := 10000 } = some 10000 ∧
+    unterhaltKind { beispielKind with ohneMitwirkung := false, doppelresidenz := true, bezogen := 10000 } = none ∧
+    unterhaltKind { beispielKind with ohneMitwirkung := false, doppelresidenz := true, bezogen := 25000 } = some 25000 := by decide
 
 /-- § 13 Abs 1 Schlusssatz: Der Unterhaltspflichtige zieht ihn ab. -/
 theorem abzug_beim_zahler : nachUnterhalt 3000000 250000 = 2750000 := by decide

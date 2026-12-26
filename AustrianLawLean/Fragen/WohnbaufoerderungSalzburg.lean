@@ -132,10 +132,13 @@ theorem frage_wohnbedarf_miete_eigentum :
 theorem frage_ferialjob :
     Einkommen.einnahmeZaehlt .ferialbeschaeftigung = false ∧ Einkommen.einnahmeZaehlt .familienbeihilfe = false := by decide
 
-/-- **Frage:** Ihr getrennt lebender Ehemann zahlt nichts und Sie fordern auch nichts. Wird Ihnen trotzdem Unterhalt angerechnet?
-    **Antwort:** Ja, es werden 250 € angesetzt (im Modell als Monatsbetrag). Nicht im Fall des § 14 Abs 1 Z 2 lit a. -/
+/-- **Frage:** Sie leben getrennt, haben einen Unterhaltsanspruch gegen Ihren Ehemann, fordern ihn aber nicht ein und bekommen
+    nichts. Wird Ihnen trotzdem Unterhalt angerechnet? **Antwort:** Ja, grundsätzlich werden 250 € angesetzt (im Modell als
+    Monatsbetrag). Das Gesetz macht eine Ausnahme, die auf eine Bestimmung zum Haushaltseinkommen verweist (§ 14 Abs 1 Z 2
+    lit a). Ohne Anspruch wird nichts angesetzt. -/
 theorem frage_unterhalt_nicht_verfolgt :
-    Einkommen.unterhaltEhegatte 0 true false = some 25000 ∧ Einkommen.unterhaltEhegatte 0 true true = some 0 := by decide
+    Einkommen.unterhaltEhegatte Einkommen.beispielEhegatte = some 25000 ∧
+    Einkommen.unterhaltEhegatte { Einkommen.beispielEhegatte with anspruch := false } = some 0 := by decide
 
 /-- **Frage:** Sie ziehen am 10. März aus Ihrer geförderten Wohnung aus und melden den Hauptwohnsitz ab. Endet die Wohnbeihilfe
     schon am 10. März? **Antwort:** Nein, die Einstellung wirkt erst mit Beginn des Folgemonats, also ab dem 1. April. -/
@@ -150,7 +153,8 @@ theorem frage_pension_rueckwirkend :
     Einstellung.zurueckzuzahlen .nein true true = .nein ∧ Einstellung.zurueckzuzahlen .ja true true = .ja := by decide
 
 /-- **Frage:** Sie wollen ein Haus auf einem eigenen, unbebauten Grundstück mit 700 m² bauen. Kann das in Salzburg gefördert
-    werden? **Antwort:** Nein, das Fördergrundstück muss kleiner als 700 m² sein. Mit 699 m² ist diese Grenze eingehalten. -/
+    werden? **Antwort:** Nein, das Fördergrundstück muss kleiner als 700 m² sein; Aufschließungs- und Nebenflächen für die
+    Gesamtanlage zählen dabei nicht mit. Mit 699 m² ist diese Grenze eingehalten. -/
 theorem frage_grundstueck_700 :
     Eigentum.ergebnis ⟨2026, 3, 10⟩ { Eigentum.beispielAntrag with grundstueckM2 := 700 } = some .nein ∧
     Eigentum.ergebnis ⟨2026, 3, 10⟩ { Eigentum.beispielAntrag with grundstueckM2 := 699 } = some .ja := by decide +kernel
@@ -160,9 +164,10 @@ theorem frage_grundstueck_700 :
 theorem frage_zwoelf_monate :
     Eigentum.zwoelfMonate ⟨2026, 3, 11⟩ (some ⟨2025, 3, 10⟩) = .nein := by decide +kernel
 
-/-- **Frage:** Sie haben vor Abschluss des Förderungsvertrags zu bauen begonnen. Ist das noch zu retten? **Antwort:** Ja, die
-    schriftliche Zustimmung zum vorzeitigen Baubeginn kann auch nachträglich beantragt und erteilt werden. Ohne sie ist der
-    Beginn unzulässig. -/
+/-- **Frage:** Ihr Vorhaben hat eine Objektförderung beantragt und Sie haben vor Abschluss des Förderungsvertrags zu bauen
+    begonnen. Können Sie die Zustimmung noch nachträglich beantragen? **Antwort:** Ja. Ob sie erteilt wird, steht der
+    Landesregierung offen, und ein Anspruch auf Förderung folgt auch aus ihr nicht. Liegt keine Zustimmung vor, war der Beginn
+    unzulässig; dass eine spätere Zustimmung das heilt, ist eine Lesart. -/
 theorem frage_vorzeitiger_baubeginn :
     Wohnbedarf.baubeginnZulaessig ⟨2026, 1, 1⟩ true true ⟨2026, 4, 1⟩ ⟨2026, 5, 1⟩ = some .ja ∧
     Wohnbedarf.baubeginnZulaessig ⟨2026, 1, 1⟩ true false ⟨2026, 4, 1⟩ ⟨2026, 5, 1⟩ = some .nein := by decide

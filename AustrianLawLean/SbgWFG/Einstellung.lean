@@ -149,10 +149,20 @@ def abschreibungZulaessig (absatz7 nichtEinbringlich unverhaeltnismaessig : Wert
 
 /-! ## Zinsen nach Kündigung (§ 39 Abs 4) -/
 
-/-- § 39 Abs 4: 5 % jährlich auf den zurückzufordernden Betrag, für `jahre` volle Jahre ab dem Tag der Kündigung; für die fristlose
-    Kündigung nach Abs 5 gilt das nicht (`none`: keine Regel, nicht null). -/
-def kuendigungszinsen (betrag jahre : Nat) (fristlosNachAbs5 : Bool) : Option Nat :=
-  if fristlosNachAbs5 then none else some (betrag * 5 * jahre / 100)
+/-- Ergebnis der Zinsrechnung nach § 39 Abs 4. -/
+inductive Zinsen where
+  /-- Fristlose Kündigung nach Abs 5: Die Zinsregel gilt nicht (das heißt nicht „keine Zinsen“). -/
+  | keineRegel
+  /-- Weniger als ein volles Jahr: Zinsen laufen ab dem Tag der Kündigung, die Zählung der Tage regelt das Gesetz nicht. -/
+  | unterEinemJahr
+  | cent (betrag : Nat)
+  deriving DecidableEq, Repr
+
+/-- § 39 Abs 4: 5 % jährlich auf den zurückzufordernden Betrag, für `jahre` volle Jahre ab dem Tag der Kündigung. -/
+def kuendigungszinsen (betrag jahre : Nat) (fristlosNachAbs5 : Bool) : Zinsen :=
+  if fristlosNachAbs5 then .keineRegel
+  else if jahre = 0 then .unterEinemJahr
+  else .cent (betrag * 5 * jahre / 100)
 
 /-! ## Sätze -/
 
@@ -213,7 +223,7 @@ theorem absehen_und_abschreiben :
 
 /-- § 39 Abs 4: Auf 10.000 € sind es je volles Jahr 500 €; bei Zwangsversteigerung keine Regel. -/
 theorem zinsen_fuenf_prozent :
-    kuendigungszinsen 1000000 1 false = some 50000 ∧ kuendigungszinsen 1000000 3 false = some 150000 ∧
-    kuendigungszinsen 1000000 0 false = some 0 ∧ kuendigungszinsen 1000000 1 true = none := by decide
+    kuendigungszinsen 1000000 1 false = .cent 50000 ∧ kuendigungszinsen 1000000 3 false = .cent 150000 ∧
+    kuendigungszinsen 1000000 0 false = .unterEinemJahr ∧ kuendigungszinsen 1000000 1 true = .keineRegel := by decide
 
 end AustrianLawLean.SbgWFG.Einstellung

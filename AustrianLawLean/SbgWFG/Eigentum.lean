@@ -12,6 +12,7 @@ Zitate (wörtlich, Auszüge in „…“):
 * **§ 21 Abs 2 Z 1 und 2 (`LSB40028962`, Auszug):** „die Förderungswerber Eigentum, Wohnungseigentum, Baurecht oder Baurechtswohnungseigentum erwerben (Abs 1 Z 1 oder 2) oder zum Zeitpunkt des Förderungsansuchens über eines dieser Rechte verfügen;“ „Mindestfremdmittel zur Finanzierung des Erwerbs oder der Errichtung des Förderobjektes eingesetzt werden müssen“, „im Fall des Abs 1 Z 3 bis 6 Mindestinvestitionssummen für die Errichtungskosten erreicht werden;“
 * **§ 21 Abs 2 Z 3 (`LSB40028962`, Auszug):** „im Zeitpunkt der Einbringung des Förderungsansuchens nicht länger als zwölf Monate zurückliegt:“ „der rechtsgeschäftliche Erwerb im Fall des Abs 1 Z 2“, „die Baubeginnsanzeige in den Fällen des Abs 1 Z 3, 4, 5 und 6;“
 * **§ 21 Abs 2 Z 4 (`LSB40028962`, Auszug):** „bei Förderungen nach Abs 1 Z 1 und 3 im Durchschnitt der Gesamtanlage je Wohnung 400 m²;“ „bei Förderungen nach Abs 1 Z 6 das Fördergrundstück 700 m²;“
+* **§ 50 Abs 3 (`LSB40030320`, Auszug):** „Das Förderungsansuchen muss in so einem Fall bis spätestens 30.6. 2025 gestellt werden und darf nach dem S.WFG 2015 noch nicht zugesichert worden sein.“
 * **§ 21 Abs 4 (`LSB40028962`, Auszug):** „kann für einen Betrieb nur einmal und nur den Eigentümern eines eigenständigen, ganzjährig bewirtschafteten land- und forstwirtschaftlichen Betriebes gewährt werden“, wenn sie „begünstigte Personen, ausgenommen die Voraussetzung des § 8 Abs 1 Z 3, sind,“ „die Austragswohnung unverzüglich nach Anzeige der Vollendung der baulichen Maßnahmen (§ 17 Abs 1 Baupolizeigesetz 1997) durch die Auszügler bezogen wird“ und „die Hofübergabe an die Hofübernehmer spätestes ein Jahr nach Anzeige der Vollendung der baulichen Maßnahmen erfolgt.“
 
 Keine Rechtsauskunft. Siehe README.
@@ -20,12 +21,12 @@ Keine Rechtsauskunft. Siehe README.
 
 Das Gesetz gilt seit 1. Jänner 2025; für früher beantragte Förderungen gelten die Voraussetzungen des S.WFG 2015 (§ 50 Abs 1),
 die Funktionen nehmen den Tag des Ansuchens als `stichtag` und geben davor `none`. Für die Miet-Kaufwohnung mit Kaufvertrag vor
-2025 gilt § 50 Abs 3 (Ansuchen bis 30. Juni 2025); das prüft das Modell nicht.
+2025 prüft `ergebnis` den § 50 Abs 3 (Ansuchen bis 30. Juni 2025, nicht nach dem S.WFG 2015 zugesichert).
 
 ## Rechtsprechung
 
-Abgefragt (26. 12. 2026) mit den Suchworten ‚Wohnbauförderung Wohnbedarf Salzburg‘ und ‚Salzburger Wohnbauförderungsgesetz
-Einkommen Unterhalt‘ (VwGH, LVwG, Justiz): keine Treffer zu § 21; zur Eigentumsförderung nach Abs 1 Z 2 bis 6 nichts gefunden.
+Abgefragt (26. 12. 2026) mit den Suchworten ‚Wohnbauförderung Austragwohnung Salzburg‘ und ‚Wohnbauförderung Mietkauf
+Grundstücksgröße Salzburg‘ (VwGH, LVwG, Justiz, Entscheidungstexte): je keine Treffer.
 
 ## Befunde
 
@@ -36,8 +37,8 @@ Einkommen Unterhalt‘ (VwGH, LVwG, Justiz): keine Treffer zu § 21; zur Eigentu
 ## Nicht modelliert
 
 * Höhe und Art des Zuschusses (§ 22) und die Mindestfremdmittel und Investitionssummen nach der Verordnung: Wertungen.
-* Die Genehmigungen (§ 6, `SbgWFG.Wohnbedarf.voraussetzungen6`) und der Wohnbedarf (§ 10) als Teil der Begünstigung: in
-  `beguenstigt` enthalten.
+* Die Genehmigungen (§ 6): eigene Prüfung in `SbgWFG.Wohnbedarf.voraussetzungen6`. Der Wohnbedarf (§ 10) ist Teil der
+  Begünstigung (`beguenstigt`), außer bei der Austragwohnung.
 * § 17 Abs 1 Baupolizeigesetz 1997 (Anzeige der Vollendung): nicht geprüft.
 
 ## Lesarten
@@ -75,7 +76,8 @@ inductive Art where
 /-- Die Angaben zum Ansuchen. -/
 structure Antrag where
   art : Art
-  /-- § 8: begünstigte Person (ohne Unterscheidung der einzelnen Merkmale). -/
+  /-- § 8: begünstigte Person (ohne Unterscheidung der einzelnen Merkmale). Bei der Austragwohnung ersetzt `austragGesamt`
+      diesen Wert (§ 21 Abs 4 Z 1). -/
   beguenstigt : Wertung
   /-- § 21 Abs 2 Z 1: Das Recht wird erworben (Z 2) oder besteht beim Ansuchen (Z 3 bis 6). -/
   rechtAmGrundstueck : Bool
@@ -85,6 +87,8 @@ structure Antrag where
   mindestinvestition : Wertung
   /-- § 21 Abs 2 Z 3: Tag des Erwerbs (Z 2) oder der Baubeginnsanzeige (Z 3 bis 6); `none`: noch nicht. -/
   ereignis : Option Datum
+  /-- § 50 Abs 3: beim Miet-Kauf schon nach dem S.WFG 2015 zugesichert. -/
+  zugesichert2015 : Bool
   /-- § 21 Abs 2 Z 4: Grundstücksfläche der Gesamtanlage (Z 3) oder des Fördergrundstücks (Z 6) in m², ohne Aufschließungs- und
       Nebenflächen. -/
   grundstueckM2 : Nat
@@ -115,6 +119,13 @@ def grundstueckOk (art : Art) (grundstueckM2 wohnungen : Nat) : Wertung :=
 def investitionWertung (a : Antrag) : Wertung :=
   if a.art = .mietkauf then .ja else a.mindestinvestition
 
+/-- § 50 Abs 3: Beim Miet-Kauf mit Erwerb vor 2025 muss bis 30. Juni 2025 (Montag) angesucht worden sein, und es darf nach dem
+    S.WFG 2015 nicht zugesichert worden sein. -/
+def uebergangMietkauf (ansuchen : Datum) (a : Antrag) : Wertung :=
+  if a.art = .mietkauf && a.ereignis.any (fun e => !gilt e) then
+    .ofBool (Datum.le ansuchen ⟨2025, 6, 30⟩ && !a.zugesichert2015)
+  else .ja
+
 /-- § 21 Abs 1 Z 2 bis 6 mit Abs 2: Sind die Voraussetzungen erfüllt, sodass gefördert werden kann? Vor 2025 `none`. -/
 def ergebnis (stichtag : Datum) (a : Antrag) : Option Wertung :=
   if !gilt stichtag then none
@@ -122,7 +133,8 @@ def ergebnis (stichtag : Datum) (a : Antrag) : Option Wertung :=
     (Wertung.und (.ofBool a.rechtAmGrundstueck)
       (Wertung.und a.mindestfremdmittel
         (Wertung.und (investitionWertung a)
-          (Wertung.und (zwoelfMonate stichtag a.ereignis) (grundstueckOk a.art a.grundstueckM2 a.wohnungen))))))
+          (Wertung.und (zwoelfMonate stichtag a.ereignis)
+            (Wertung.und (grundstueckOk a.art a.grundstueckM2 a.wohnungen) (uebergangMietkauf stichtag a)))))))
 
 /-! ## Austragwohnung (§ 21 Abs 4) -/
 
@@ -155,6 +167,13 @@ def austragwohnung (ansuchen heute : Datum) (a : Austrag) : Option Wertung :=
     (Wertung.und a.beguenstigtOhneWohnbedarf
       (Wertung.und a.einzugUnverzueglich (hofuebergabeRechtzeitig heute a))))
 
+/-- § 21 Abs 1 Z 5, Abs 2 und 4: die Austragwohnung insgesamt. Die Begünstigung ist dabei die ohne Wohnbedarf (Abs 4 Z 1). -/
+def austragGesamt (ansuchen heute : Datum) (a : Antrag) (x : Austrag) : Option Wertung :=
+  match ergebnis ansuchen { a with art := .bauernhaus, beguenstigt := x.beguenstigtOhneWohnbedarf },
+      austragwohnung ansuchen heute x with
+  | some u, some v => some (Wertung.und u v)
+  | _, _ => none
+
 /-! ## Sätze -/
 
 /-- § 21 Abs 2 Z 4: genau 700 m² sind zu groß, 699 nicht; 4 Wohnungen auf 1.600 m² zu groß, auf 1.599 m² nicht; ohne Grenze beim
@@ -178,7 +197,7 @@ theorem zwoelf_monate_wochenende :
 
 /-- Errichtung auf unbebautem Grundstück mit 650 m², Baubeginnsanzeige im März 2025. -/
 def beispielAntrag : Antrag :=
-  ⟨.unbebaut, .ja, true, .ja, .ja, some ⟨2025, 3, 10⟩, 650, 1⟩
+  ⟨.unbebaut, .ja, true, .ja, .ja, some ⟨2025, 3, 10⟩, false, 650, 1⟩
 
 /-- § 21 Abs 1 und 2: jede Voraussetzung an einem Beispiel. -/
 theorem eigentum_je_voraussetzung :
@@ -206,5 +225,18 @@ theorem austrag_je_voraussetzung :
     austragwohnung ⟨2026, 1, 1⟩ ⟨2027, 3, 1⟩ { beispielAustrag with hofuebergabe := none } = some .offen ∧
     austragwohnung ⟨2026, 1, 1⟩ ⟨2027, 5, 1⟩ { beispielAustrag with hofuebergabe := none } = some .nein ∧
     austragwohnung ⟨2024, 1, 1⟩ ⟨2027, 5, 1⟩ beispielAustrag = none := by decide +kernel
+
+/-- § 50 Abs 3: Miet-Kauf mit Erwerb am 1. Dezember 2024: Ansuchen am 30. Juni 2025 ja, am 1. Juli nein. -/
+theorem mietkauf_altvertrag :
+    ergebnis ⟨2025, 6, 30⟩ { beispielAntrag with art := .mietkauf, ereignis := some ⟨2024, 12, 1⟩ } = some .ja ∧
+    ergebnis ⟨2025, 7, 1⟩ { beispielAntrag with art := .mietkauf, ereignis := some ⟨2024, 12, 1⟩ } = some .nein ∧
+    ergebnis ⟨2025, 6, 30⟩ { beispielAntrag with art := .mietkauf, ereignis := some ⟨2024, 12, 1⟩, zugesichert2015 := true } =
+      some .nein := by decide +kernel
+
+/-- § 21 Abs 4 Z 1: Für die Austragwohnung zählt die Begünstigung ohne Wohnbedarf, nicht die volle. -/
+theorem austrag_ohne_wohnbedarf :
+    austragGesamt ⟨2026, 3, 10⟩ ⟨2027, 5, 1⟩ { beispielAntrag with beguenstigt := .nein } beispielAustrag = some .ja ∧
+    austragGesamt ⟨2026, 3, 10⟩ ⟨2027, 5, 1⟩ beispielAntrag { beispielAustrag with beguenstigtOhneWohnbedarf := .nein } =
+      some .nein := by decide +kernel
 
 end AustrianLawLean.SbgWFG.Eigentum
