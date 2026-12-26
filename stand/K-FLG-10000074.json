@@ -160,6 +160,148 @@
       "dateien": [
         "AustrianLawLean/KtnFLG/Abfindung.lean"
       ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT12000552",
+      "hash": "sha256:8d696566de2ee7e5a341ef666a4a3df209457867f70ee70e7540e86f057222d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT12000553",
+      "hash": "sha256:1dc9e0753f6f5509c5803a4829e63b411eaaa9186e3746d76dd3919cb1364a2d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT12000554",
+      "hash": "sha256:afece23858a26c6ba6e66e4abb2d9bcf9891fe77ebdbee22f909fd8663e55ac6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LKT12000582",
+      "hash": "sha256:f96e062ed4f670ea9d22f714adc2f8228c2763d108046641c8d5efc4dac7a46b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Flurverfassung/Belastungen.lean",
+        "AustrianLawLean/KtnFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LKT12000583",
+      "hash": "sha256:28bb49e338fc12afe96e121f481d1b6a3b96bd74d1bc4cce9f2720f096a046ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Flurverfassung/Belastungen.lean",
+        "AustrianLawLean/KtnFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LKT12000599",
+      "hash": "sha256:7e17d054ed8005bbdb322e9ec7be7e4cb3f5539816311884f6a85fb796e05290",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "LKT40008817",
+      "hash": "sha256:7bc1b8f590cfc55fed84341e2f0c97507d976f893a3b9bfb058d235d5a737c76",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "108",
+      "dokumentnummer": "LKT40009065",
+      "hash": "sha256:7222db0916f79d7350c30dcfc44c0638c43ec7b10b52763ed9be87fc4cb20d3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "116",
+      "dokumentnummer": "LKT12000665",
+      "hash": "sha256:0f0cc0105b0cf65c402a9aab628ed10571ec032de3ee948f3d125dcce9dcbc36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "LKT40015128",
+      "hash": "sha256:988e109a598aee6f903c671fb1504a39a0436fa013393712d8f372cd7e5e0876",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Wirkungen.lean"
+      ]
     }
   ]
 }

@@ -749,6 +749,7 @@ import AustrianLawLean.BgldFischG.Fischerkarte
 import AustrianLawLean.BgldFischG.Karte
 import AustrianLawLean.BgldFLG.Abfindung
 import AustrianLawLean.BgldFLG.Verfahren
+import AustrianLawLean.BgldFLG.Wirkungen
 import AustrianLawLean.BgldFwG.Kosten
 import AustrianLawLean.BgldFwG.Mitglieder
 import AustrianLawLean.BgldGO.Gemeinderat
@@ -1669,6 +1670,7 @@ import AustrianLawLean.FlugAbgG.Abgabe
 import AustrianLawLean.FlugAbgG.AbgabeAllaussagen
 import AustrianLawLean.FlugAbgG.Schuld
 import AustrianLawLean.Flurverfassung.Abfindung
+import AustrianLawLean.Flurverfassung.Belastungen
 import AustrianLawLean.Flurverfassung.Fassung
 import AustrianLawLean.Flurverfassung.Fristen
 import AustrianLawLean.Flurverfassung.Umlage
@@ -1864,6 +1866,7 @@ import AustrianLawLean.Fragen.FischereiVertiefung
 import AustrianLawLean.Fragen.Flugabgabe
 import AustrianLawLean.Fragen.Flurverfassung
 import AustrianLawLean.Fragen.FlurverfassungAbfindung
+import AustrianLawLean.Fragen.FlurverfassungWirkungen
 import AustrianLawLean.Fragen.Formvorschriften
 import AustrianLawLean.Fragen.Freiberufler
 import AustrianLawLean.Fragen.FreieBerufeZugang
@@ -3181,6 +3184,7 @@ import AustrianLawLean.KtnFischG.Eignung
 import AustrianLawLean.KtnFischG.Fischkarte
 import AustrianLawLean.KtnFLG.Abfindung
 import AustrianLawLean.KtnFLG.Verfahren
+import AustrianLawLean.KtnFLG.Wirkungen
 import AustrianLawLean.KtnFwG.Dienstpflicht
 import AustrianLawLean.KtnFwG.Mitglieder
 import AustrianLawLean.KtnFwG.Pflichten
@@ -3615,6 +3619,7 @@ import AustrianLawLean.OoeFischG.Legitimation
 import AustrianLawLean.OoeFischG.Schonzeit
 import AustrianLawLean.OoeFLG.Abfindung
 import AustrianLawLean.OoeFLG.Verfahren
+import AustrianLawLean.OoeFLG.Wirkungen
 import AustrianLawLean.OoeFwG.Dienstpflicht
 import AustrianLawLean.OoeFwG.Mitglieder
 import AustrianLawLean.OoeFwG.Pflichten
