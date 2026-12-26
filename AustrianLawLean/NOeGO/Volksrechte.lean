@@ -43,18 +43,27 @@ Gemeindeordnung‘).
 * **VfGH 3. 12. 2012, B990/12** (ECLI:AT:VFGH:2012:B990.2012): Verfassungsrechtlich unbedenklich ist »die Nichtzulassung eines
   Initiativantrages, der ganz oder überwiegend auf Abgaben Einfluss hat«; die Frage nach Parkabgabezonen fällt darunter.
 * **VfGH 24. 6. 2025, V99/2024** (ECLI:AT:VFGH:2025:V99.2024): Eine Frage nach den ‚erforderlichen Maßnahmen im eigenen
-  Wirkungsbereich‘ für Windräder war unklar: »Die Fragestellung ist demnach nicht klar und eindeutig formuliert.« Ebenso zur
+  Wirkungsbereich‘ für Windräder war unklar: »Die Fragestellung ist demnach … nicht klar und eindeutig formuliert«. Ebenso zur
   Klarheit VfGH 20. 6. 2012, V23/12. **Rechtsprechungssatz** `v99_2024_unklare_frage`.
 * **VwGH 7. 5. 2026, Ra 2026/01/0047** (ECLI:AT:VWGH:2026:RA2026010047.L02): Das Recht aus § 16b ist verfassungsgesetzlich
   gewährleistet (Zuständigkeit des VfGH); zur Auslegung des ‚sofern‘ in § 16b Abs 1 sagt der Rechtssatz nichts.
 * VfGH 27. 9. 2007, WI-1/06 (Anfechtung eines Ergebnisses nur in angemessener Zeit), VfGH 27. 6. 2017, E1823/2017, und VfGH
   17. 6. 2000, B900/99 (Verfahren) sind nicht modelliert.
 
+Die Suche in den Entscheidungstexten des LVwG ergab 12 Treffer je Suchwort. Zu § 16b:
+
+* **LVwG NÖ 23. 1. 2015, LVwG-AB-14-0811**: »Dahingegen ist die Frage, ob der Gegenstand der Volksbefragung im Sinne des § 16b
+  durch diesen Beschluss bereits erledigt ist und ob der Zustellungsbevollmächtigte nicht auf deren Durchführung beharrt,
+  nicht im Rahmen des Prüfungsverfahrens nach § 16a Abs. 1 NÖ Gemeindeordnung 1973 zu prüfen.«
+
+Keine der abgerufenen Entscheidungen (2015 bis 2026) entscheidet, ob der Gemeinderat anordnen muss, wenn der
+Zustellungsbevollmächtigte beharrt. Die Entscheidung zu GdO 1965 aus 2014 wurde nicht abgerufen.
+
 ## Befunde
 
-* **§ 16b Abs 1 ist nicht eindeutig:** Die Pflicht zur Anordnung entfällt, „sofern“ die Sache nicht erledigt ist „und“ der
+* **§ 16b Abs 1: Wortlaut und Zweck widersprechen sich.** Die Pflicht zur Anordnung entfällt, „sofern“ die Sache nicht erledigt ist „und“ der
   Zustellungsbevollmächtigte nicht beharrt. Sicher ist nur: unerledigt und ohne Beharren besteht die Pflicht, erledigt und ohne
-  Beharren besteht sie nicht. Beharrt der Bevollmächtigte, ließe der Satzbau die Pflicht entfallen, obwohl er gerade die
+  Beharren besteht sie nicht. Beharrt der Bevollmächtigte, entfiele nach dem Wortlaut die Pflicht, obwohl er gerade die
   Befragung will. Die andere Lesart (keine Pflicht nur, wenn die Sache erledigt ist und nicht beharrt wird) ergäbe die
   Pflicht; das Modell entscheidet nicht und sagt `offen` (`anordnungspflicht_beharren_offen`).
 
@@ -69,6 +78,10 @@ Gemeindeordnung‘).
 
 ## Nicht modelliert
 
+* § 65 Abs 2 Satz 1: Das Verzeichnis der Stimmberechtigten liegt ab der Ausschreibung drei Tage zur Einsicht auf.
+* § 66 Abs 1: Die Kundmachung des Ergebnisses ‚unterliegt keinem Rechtsmittel‘.
+* Die COVID-19-Sondergesetze vom Frühjahr 2020 (Unterbrechung und Verlängerung von Fristen) sind nicht berücksichtigt: Für
+  Fristen, die zwischen 16. März und 1. Mai 2020 laufen, gibt das Modell keine verlässliche Antwort.
 * @nicht-modelliert p16/abs1: Begriff der Gemeindemitglieder; knüpft an die Wahlberechtigung.
 * @nicht-modelliert p16a/abs3: entfallen.
 * @nicht-modelliert p16a/abs4: entfallen.

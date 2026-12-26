@@ -248,11 +248,6 @@ example : gekuerzteFoerderungRahmen true 100000 = (100000, 100000) := by decide 
 /-- § 13 Abs 4: höchstens 5 % der Gesamtmittel als Strukturförderung. -/
 def strukturZulaessig (strukturCent gesamtCent : Nat) : Bool := strukturCent * 20 ≤ gesamtCent
 
-theorem struktur_genau_bis_2026 (s g : Nat) : strukturZulaessig s g = true ↔ s * 100 ≤ g * 5 := by
-  unfold strukturZulaessig
-  simp only [decide_eq_true_eq]
-  omega
-
 example : strukturZulaessig 500 10000 = true ∧ strukturZulaessig 501 10000 = false := by decide
 
 end AustrianLawLean.NOeMSchG.Foerderung

@@ -1,4 +1,4 @@
-import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # NÖ Musikschulgesetz 2000: Aufnahme und Abmeldung, Musikschulstatut mit Genehmigungsfiktion, Musikschulplan (§§ 5, 8, 10 NÖ MSchG 2000)
@@ -22,14 +22,19 @@ Lesarten (der Wortlaut entscheidet sie nicht):
 * **Abmeldegründe:** ‚schwere Krankheit, Wohnsitzwechsel oder ähnlich schwerwiegende Gründe‘; ob ein anderer Grund ähnlich schwer
   wiegt, ist eine Wertung.
 
-Nicht modelliert: Der Inhalt des Statuts (§ 8 Abs 1 Z 1 bis 11) außer der Pflicht, ein Statut zu erlassen, wenn eine Förderung
-angesprochen wird; die Aufnahme nach dem Statut (§ 5 Abs 3); §§ 9, 11.
+Nicht modelliert: Der Inhalt des Statuts und die Pflicht, eines zu erlassen, wenn eine Förderung angesprochen wird (§ 8 Abs 1;
+die Pflicht knüpft nur an das Ansprechen an); die Aufnahme nach dem Statut (§ 5 Abs 3); §§ 9, 11.
 
 ## Geltungsbeginn
 
 § 5 in der geltenden Fassung seit 1. September 2026 (§ 16 Abs 3 Satz 1), davor die Fassung mit schriftlicher Anmeldung, im RIS mit
-Erfassungsstichtag 1. Jänner 2015; davor `none`. § 8 Abs 2 ist seit 2015 gleich (frühere Fassungen nicht geprüft), § 10 Abs 1 auch. Gelesen:
-§§ 15 und 16.
+Erfassungsstichtag 1. Jänner 2015; davor `none`. § 8 Abs 2 ist seit 2015 gleich (frühere Fassungen nicht geprüft), § 10 Abs 1 auch;
+`genehmigung` gibt für eine Vorlage davor `none`. Gelesen: §§ 15 und 16.
+
+**Frühjahr 2020** (COVID-19-VwBG, BGBl. I Nr. 16/2020, `NOR40222502`, `NOR40222503`): Ob die acht Wochen der Behörde eine
+Entscheidungsfrist sind (§ 2 Abs 1 Z 2: um sechs Wochen verlängert) oder eine Frist in einem anhängigen Verfahren (§ 1 Abs 1: am
+1. Mai 2020 neu), ist offen: Berührt die Frist den 22. März bis 30. April 2020, gibt das Modell nach dem rechnerischen Ende bis zum
+spätesten so verlängerten Ende `offen`.
 
 ## Rechtsprechung
 
@@ -38,10 +43,11 @@ Abfrage im RIS am 23. Dezember 2026 (Justiz, Vwgh, Vfgh, Lvwg; Norm ‚NÖ Musik
 ## Befunde
 
 * **Seit 1. September 2026 schreibt das Gesetz keine Schriftform mehr vor; das Statut kann sie verlangen (`seit_september_2026_ohne_statutform`).**
-* **Ohne Untersagung gilt das Statut nach dem verschobenen Ende der acht Wochen als genehmigt (`ohne_untersagung_genehmigt`).**
+* **Ohne Untersagung gilt das Statut nach dem verschobenen Ende der acht Wochen als genehmigt (`ohne_untersagung_genehmigt`); im
+  Frühjahr 2020 später (`genehmigung_2020`).**
 -/
 
--- Modultabelle: §§ 5, 8 und 10 NÖ MSchG 2000 (Aufnahme, Abmeldung, Statut mit Genehmigungsfiktion, Musikschulplan) | `seit_september_2026_ohne_statutform`, `ohne_untersagung_genehmigt`
+-- Modultabelle: §§ 5, 8 und 10 NÖ MSchG 2000 (Aufnahme, Abmeldung, Statut mit Genehmigungsfiktion, Musikschulplan) | `seit_september_2026_ohne_statutform`, `ohne_untersagung_genehmigt`, `genehmigung_2020`
 
 namespace AustrianLawLean.NOeMSchG.Statut
 
@@ -49,16 +55,30 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Datum
 open AustrianLawLean.Grundlagen.Fristende
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (leistungsfristAnhaengig covidNeubeginn)
 
 /-- Die neue Fassung des § 5 seit 1. September 2026. -/
 def neueFassungAm (tag : Datum) : Bool := Datum.le ⟨2026, 9, 1⟩ tag
 
+/-- Was § 5 Abs 2 über eine Aufnahme ergibt. Die Bestimmung nennt Voraussetzungen („nach Maßgabe“) und gibt keinen Anspruch;
+    Näheres regelt das Statut (§ 5 Abs 3). Daher gibt es nur ‚ausgeschlossen‘, ‚nicht ausgeschlossen‘ und ‚offen‘. -/
+inductive Aufnahme where
+  | ausgeschlossen
+  | nichtAusgeschlossen
+  | offen
+  deriving DecidableEq, Repr
+
 /-- § 5 Abs 2 und 3: Aufnahme nach freien Plätzen, Eignung (Wertung) und entsprechender Anmeldung. Bis 31. August 2026 war die Anmeldung
     schriftlich nötig; seither bestimmt das Statut die Form (`statutVerlangtSchriftform`). Vor dem 1. Jänner 2015 `none` (nicht geprüft). -/
 def aufnahme (tag : Datum) (statutVerlangtSchriftform freierPlatz : Bool) (eignung : Wertung) (angemeldet schriftlich : Bool) :
-    Option Wertung :=
+    Option Aufnahme :=
   if Datum.le ⟨2015, 1, 1⟩ tag then
-    some (if freierPlatz && angemeldet && (schriftlich || (neueFassungAm tag && !statutVerlangtSchriftform)) then eignung else .nein)
+    some (if freierPlatz && angemeldet && (schriftlich || (neueFassungAm tag && !statutVerlangtSchriftform)) then
+        (match eignung with
+          | .ja => .nichtAusgeschlossen
+          | .nein => .ausgeschlossen
+          | .offen => .offen)
+      else .ausgeschlossen)
   else none
 
 /-- Seit dem 1. September 2026 kommt es auf die Schriftform nicht an, wenn das Statut sie nicht verlangt. -/
@@ -67,15 +87,18 @@ theorem seit_september_2026_ohne_statutform (tag : Datum) (h : neueFassungAm tag
   unfold aufnahme
   simp [h]
 
-/-- Ohne freien Platz keine Aufnahme (ab 2015). -/
+/-- Ohne freien Platz ist die Aufnahme ausgeschlossen (ab 2015). -/
 theorem ohne_platz_nein (tag : Datum) (h : Datum.le ⟨2015, 1, 1⟩ tag = true) (s : Bool) (e : Wertung) (a w : Bool) :
-    aufnahme tag s false e a w = some .nein := by
+    aufnahme tag s false e a w = some .ausgeschlossen := by
   simp [aufnahme, h]
 
-example : aufnahme ⟨2026, 8, 31⟩ false true .ja true false = some .nein ∧ aufnahme ⟨2026, 9, 1⟩ false true .ja true false = some .ja
-    ∧ aufnahme ⟨2026, 9, 1⟩ true true .ja true false = some .nein ∧ aufnahme ⟨2014, 12, 31⟩ false true .ja true true = none
-    ∧ aufnahme ⟨2015, 1, 1⟩ false true .ja true true = some .ja ∧ aufnahme ⟨2027, 1, 1⟩ false true .offen true false = some .offen
-    ∧ aufnahme ⟨2027, 1, 1⟩ false true .ja false true = some .nein := by decide +kernel
+example : aufnahme ⟨2026, 8, 31⟩ false true .ja true false = some .ausgeschlossen
+    ∧ aufnahme ⟨2026, 9, 1⟩ false true .ja true false = some .nichtAusgeschlossen
+    ∧ aufnahme ⟨2026, 9, 1⟩ true true .ja true false = some .ausgeschlossen ∧ aufnahme ⟨2014, 12, 31⟩ false true .ja true true = none
+    ∧ aufnahme ⟨2015, 1, 1⟩ false true .ja true true = some .nichtAusgeschlossen
+    ∧ aufnahme ⟨2027, 1, 1⟩ false true .offen true false = some .offen
+    ∧ aufnahme ⟨2027, 1, 1⟩ false true .nein true false = some .ausgeschlossen
+    ∧ aufnahme ⟨2027, 1, 1⟩ false true .ja false true = some .ausgeschlossen := by decide +kernel
 
 /-- § 5 Abs 2: Abmeldung während des Schuljahres. Schwere Krankheit und Wohnsitzwechsel genügen; sonst zählt die Wertung, ob der Grund ähnlich
     schwer wiegt. Außerhalb des Schuljahres regelt der Satz nichts (`nichtGeregelt`). -/
@@ -106,9 +129,6 @@ example : abmeldungImSchuljahr true false true .nein = .zulaessig ∧ abmeldungI
 
 /-! ## Musikschulstatut (§ 8) -/
 
-/-- § 8 Abs 1: Wer eine Förderung nach dem III. Abschnitt anspricht, hat ein Statut zu erlassen (ausgewiesen: Identität). -/
-def statutPflicht (foerderungAngesprochen : Bool) : Bool := foerderungAngesprochen
-
 /-- § 8 Abs 2: Der rechnerische letzte Tag der acht Wochen. -/
 def achtWochen (vorlage : Datum) : Datum := vorlage.plusTage 56
 
@@ -122,47 +142,67 @@ inductive Genehmigung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 8 Abs 2: Stand am Tag `tag`. `untersagtAm`: der Tag, an dem die Untersagung zugestellt bzw. erlassen wurde (nicht bloß das
-    Datum des Bescheids), `none` ohne Untersagung. Zwischen dem rechnerischen und dem nach
-    § 33 Abs 2 AVG verschobenen Ende ist `offen`, ob die Frist der Behörde noch läuft. -/
-def genehmigung (oeffentlichkeitsrecht : Bool) (vorlage : Datum) (untersagtAm : Option Datum) (tag : Datum) : Genehmigung :=
-  if oeffentlichkeitsrecht then .nurKenntnis
-  else
-    let ende := achtWochen vorlage
-    let spaet := fristendeAvg33 ende
-    -- Eine Untersagung, die erst nach dem Betrachtungstag ergeht, ist an diesem Tag noch nicht geschehen.
-    match untersagtAm.filter (fun u => Datum.le u tag) with
-    | some u =>
-      if Datum.le u ende then .untersagt
-      else if Datum.lt spaet u then
-        if Datum.lt spaet tag then .genehmigt else if Datum.lt ende tag then .offen else .schwebend
-      else .offen
-    | none =>
-      if Datum.lt spaet tag then .genehmigt
-      else if Datum.lt ende tag then .offen
-      else .schwebend
+/-- § 8 Abs 2: Läuft die Untersagungsfrist der Landesregierung am `tag` noch (`ja`), ist sie abgelaufen (`nein`) oder offen? Die
+    Verschiebung eines Endes am freien Tag ist offen; im Frühjahr 2020 kommt die Verlängerung oder Unterbrechung nach dem
+    COVID-19-VwBG dazu (siehe Modulkopf). -/
+def fristLaeuft (vorlage tag : Datum) : Wertung :=
+  leistungsfristAnhaengig vorlage (achtWochen vorlage) (covidNeubeginn.plusTage 56) tag
 
-/-- Ohne Untersagung ist das Statut nach dem verschobenen Ende genehmigt. -/
-theorem ohne_untersagung_genehmigt (v t : Datum) (h : Datum.lt (fristendeAvg33 (achtWochen v)) t = true) :
-    genehmigung false v none t = .genehmigt := by
-  simp [genehmigung, h]
+/-- § 8 Abs 2: Stand am Tag `tag`. `untersagtAm`: der Tag, an dem die Untersagung zugestellt bzw. erlassen wurde (nicht bloß das
+    Datum des Bescheids), `none` ohne Untersagung. `none` für eine Vorlage vor 2015, für einen Tag vor der Vorlage und für eine
+    Untersagung vor der Vorlage. -/
+def genehmigung (oeffentlichkeitsrecht : Bool) (vorlage : Datum) (untersagtAm : Option Datum) (tag : Datum) :
+    Option Genehmigung :=
+  if Datum.lt vorlage ⟨2015, 1, 1⟩ || Datum.lt tag vorlage || untersagtAm.any (fun u => Datum.lt u vorlage) then none
+  else if oeffentlichkeitsrecht then some .nurKenntnis
+  else
+    -- Eine Untersagung, die erst nach dem Betrachtungstag ergeht, ist an diesem Tag noch nicht geschehen.
+    let ohne : Genehmigung := match fristLaeuft vorlage tag with
+      | .ja => .schwebend
+      | .offen => .offen
+      | .nein => .genehmigt
+    some (match untersagtAm.filter (fun u => Datum.le u tag) with
+      | none => ohne
+      | some u => match fristLaeuft vorlage u with
+        | .ja => .untersagt
+        | .offen => .offen
+        | .nein => ohne)
+
+/-- Ohne Untersagung ist das Statut nach dem abgelaufenen Zeitraum genehmigt. -/
+theorem ohne_untersagung_genehmigt (v t : Datum) (hv : Datum.lt v ⟨2015, 1, 1⟩ = false) (ht : Datum.lt t v = false)
+    (h : fristLaeuft v t = .nein) : genehmigung false v none t = some .genehmigt := by
+  simp [genehmigung, hv, ht, h]
 
 /-- Mit Öffentlichkeitsrecht gibt es keine Genehmigung, nur die Kenntnisnahme (ausgewiesen: Auswertung der Definition). -/
-theorem oeffentlichkeitsrecht_nur_kenntnis (v t : Datum) (u : Option Datum) : genehmigung true v u t = .nurKenntnis := rfl
+theorem oeffentlichkeitsrecht_nur_kenntnis (v t : Datum) (hv : Datum.lt v ⟨2015, 1, 1⟩ = false) (ht : Datum.lt t v = false) :
+    genehmigung true v none t = some .nurKenntnis := by
+  simp [genehmigung, hv, ht]
 
-/-- Beispiel: Vorlage Montag, 4. Jänner 2027; die acht Wochen enden Montag, 1. März 2027: am 1. März schwebend, am 2. März genehmigt. -/
-example : genehmigung false ⟨2027, 1, 4⟩ none ⟨2027, 3, 1⟩ = .schwebend
-    ∧ genehmigung false ⟨2027, 1, 4⟩ none ⟨2027, 3, 2⟩ = .genehmigt := by decide +kernel
+/-- Beispiel: Vorlage Montag, 4. Jänner 2027; die acht Wochen enden Montag, 1. März 2027: am 1. März schwebend, am 2. März genehmigt.
+    Vor 2015, vor der Vorlage und bei einer Untersagung davor keine Antwort. -/
+example : genehmigung false ⟨2027, 1, 4⟩ none ⟨2027, 3, 1⟩ = some .schwebend
+    ∧ genehmigung false ⟨2027, 1, 4⟩ none ⟨2027, 3, 2⟩ = some .genehmigt
+    ∧ genehmigung false ⟨2014, 12, 31⟩ none ⟨2027, 3, 2⟩ = none
+    ∧ genehmigung false ⟨2027, 1, 4⟩ none ⟨2027, 1, 3⟩ = none
+    ∧ genehmigung false ⟨2027, 1, 4⟩ (some ⟨2027, 1, 3⟩) ⟨2027, 3, 2⟩ = none := by decide +kernel
 
 /-- Beispiel: Vorlage Samstag, 2. Jänner 2027; das rechnerische Ende Samstag, 27. Februar, verschoben Montag, 1. März: am 28. Februar offen,
     am 1. März offen, am 2. März genehmigt; eine Untersagung am 27. Februar wirkt, eine am 1. März ist offen. -/
-example : genehmigung false ⟨2027, 1, 2⟩ none ⟨2027, 2, 27⟩ = .schwebend
-    ∧ genehmigung false ⟨2027, 1, 2⟩ none ⟨2027, 2, 28⟩ = .offen
-    ∧ genehmigung false ⟨2027, 1, 2⟩ none ⟨2027, 3, 1⟩ = .offen
-    ∧ genehmigung false ⟨2027, 1, 2⟩ none ⟨2027, 3, 2⟩ = .genehmigt
-    ∧ genehmigung false ⟨2027, 1, 2⟩ (some ⟨2027, 2, 27⟩) ⟨2027, 3, 2⟩ = .untersagt
-    ∧ genehmigung false ⟨2027, 1, 2⟩ (some ⟨2027, 3, 1⟩) ⟨2027, 3, 2⟩ = .offen
-    ∧ genehmigung false ⟨2027, 1, 2⟩ (some ⟨2027, 3, 2⟩) ⟨2027, 3, 3⟩ = .genehmigt := by decide +kernel
+example : genehmigung false ⟨2027, 1, 2⟩ none ⟨2027, 2, 27⟩ = some .schwebend
+    ∧ genehmigung false ⟨2027, 1, 2⟩ none ⟨2027, 2, 28⟩ = some .offen
+    ∧ genehmigung false ⟨2027, 1, 2⟩ none ⟨2027, 3, 1⟩ = some .offen
+    ∧ genehmigung false ⟨2027, 1, 2⟩ none ⟨2027, 3, 2⟩ = some .genehmigt
+    ∧ genehmigung false ⟨2027, 1, 2⟩ (some ⟨2027, 2, 27⟩) ⟨2027, 3, 2⟩ = some .untersagt
+    ∧ genehmigung false ⟨2027, 1, 2⟩ (some ⟨2027, 3, 1⟩) ⟨2027, 3, 2⟩ = some .offen
+    ∧ genehmigung false ⟨2027, 1, 2⟩ (some ⟨2027, 3, 2⟩) ⟨2027, 3, 3⟩ = some .genehmigt := by decide +kernel
+
+/-- Frühjahr 2020: Vorlage am 2. März 2020, rechnerisches Ende 27. April. Bis zum spätesten verlängerten Ende (26. Juni, Neubeginn am
+    1. Mai) ist offen, danach genehmigt; vor dem Ende schwebend. -/
+theorem genehmigung_2020 :
+    genehmigung false ⟨2020, 3, 2⟩ none ⟨2020, 4, 27⟩ = some .schwebend ∧
+    genehmigung false ⟨2020, 3, 2⟩ none ⟨2020, 4, 28⟩ = some .offen ∧
+    genehmigung false ⟨2020, 3, 2⟩ none ⟨2020, 6, 26⟩ = some .offen ∧
+    genehmigung false ⟨2020, 3, 2⟩ none ⟨2020, 6, 27⟩ = some .genehmigt := by decide +kernel
 
 /-! ## Musikschulplan (§ 10) -/
 

@@ -45,6 +45,9 @@ Suchworte ‚Burgenländische Gemeindeordnung Volksabstimmung‘: 0 Treffer. Zum
 (1. 3. 2023, E 3130/2022, angeführt in VwGH Ra 2026/01/0047) Verletzungen als Eingriff in das Recht auf Volksbefragung; das
 Verfahren ist nicht modelliert.
 
+Beim LVwG ergab die Suche in den Entscheidungstexten einen Treffer, LVwG Burgenland 7. 10. 2022, E 248/09/2022.002/005
+(Gemeindevolksrechtegesetz § 8 Abs 1 und Raumplanung): zu den hier modellierten Regeln nichts Einschlägiges.
+
 ## Befunde
 
 * Lautet bei genau 40 % Teilnahme mehr als die Hälfte auf „Nein“, wird der Beschluss nicht wirksam; bei weniger Teilnahme
@@ -63,6 +66,8 @@ Verfahren ist nicht modelliert.
 
 ## Nicht modelliert
 
+* Die COVID-19-Sondergesetze vom Frühjahr 2020 (Unterbrechung und Verlängerung von Fristen) sind nicht berücksichtigt: Für
+  Fristen, die zwischen 16. März und 1. Mai 2020 laufen, gibt das Modell keine verlässliche Antwort.
 * @nicht-modelliert p52/abs3: Das Ergebnis ist zum Gegenstand der Beratung zu machen.
 * @nicht-modelliert p53/abs1: Umschreibung des Rechts und der Ebene (ganze Gemeinde oder Ortsverwaltungsteil).
 * @nicht-modelliert p53/abs2: Hoheits- und Privatwirtschaftsverwaltung.

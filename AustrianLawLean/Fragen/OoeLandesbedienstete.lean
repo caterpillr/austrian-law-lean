@@ -14,67 +14,57 @@ Beispielfragen an die Module unter `OoeLVBG`. Die Antworten gelten im Modell, mi
 namespace AustrianLawLean.Fragen.OoeLandesbedienstete
 
 open AustrianLawLean.OoeLVBG.Dienstverhinderung in
-/-- **Frage:** Ich bin Vertragsbedienstete des Landes Oberösterreich (keine Lehrperson) im sechsten Dienstjahr und bin seit 60 Tagen krank, ohne eigenes Verschulden und ohne
-frühere Krankenstände. Bekomme ich noch den vollen Bezug?
-**Antwort:** Ja, nach fünf Dienstjahren gebührt er bis zu 91 Kalendertage (§ 29 Abs 1). Nicht für Vertragslehrer II L. -/
+/-- **Frage:** Sie sind im Vertragsdienst des Landes Oberösterreich, aber keine Lehrperson. Sie sind im sechsten Dienstjahr und seit 60 Tagen ohne eigenes Verschulden krank. Frühere Krankenstände gibt es nicht. Bekommen Sie noch den vollen Bezug?
+**Antwort:** Ja, beim Land Oberösterreich gebührt er nach fünf Dienstjahren bis zu 91 Kalendertage. Für Vertragslehrpersonen im Schema II L gilt das nicht. -/
 theorem frage_voller_bezug :
-    anspruch { musterKrank with dienstMonate := 72 } 60 = some .voll := by decide
+    anspruch { musterKrank with dienstMonate := 66 } 60 = some .voll := by decide
 
 open AustrianLawLean.OoeLVBG.Dienstverhinderung in
-/-- **Frage:** Ich bin Vertragsbedienstete des Landes Oberösterreich (keine Lehrperson) im zweiten Dienstjahr und seit 100 Tagen krank. Bekomme ich noch etwas?
-**Antwort:** Nein, bei Krankheit (kein Dienstunfall) unter fünf Dienstjahren sind es 42 Tage voll und 42 Tage zu 25%, ab dem 85. Tag nichts mehr aus § 29 (Krankengeld
-der Krankenversicherung ist hier nicht geprüft). -/
+/-- **Frage:** Sie sind im Vertragsdienst des Landes Oberösterreich, aber keine Lehrperson. Sie sind im zweiten Dienstjahr und seit 100 Tagen krank, ohne Dienstunfall. Bekommen Sie noch Bezug vom Land?
+**Antwort:** Nein, in Oberösterreich sind es vor fünf Dienstjahren 42 Tage voll und dann 42 Tage zu einem Viertel. Ab dem 85. Tag zahlt das Land nichts mehr. Die Leistungen Ihrer Krankenversicherung sind davon getrennt. -/
 theorem frage_lange_krank : anspruch musterKrank 100 = some .nichts := by decide
 
 open AustrianLawLean.OoeLVBG.Urlaub in
-/-- **Frage:** Ich bin Vertragsbedienstete des Landes Oberösterreich (keine Lehrperson) und habe noch 100 Stunden Urlaub aus 2026 und verbrauche sie nicht. Ist am 1. Jänner 2029 noch alles da?
-**Antwort:** Nein, mit Ablauf des 31. Dezember 2028 verfällt die Hälfte, mit Ablauf des 31. Dezember 2029 der Rest (§ 42 Abs 1;
-ohne Karenz; der Hinweis nach Abs 1a ist erfolgt). -/
+/-- **Frage:** Sie sind im Vertragsdienst des Landes Oberösterreich, aber keine Lehrperson. Von Ihrem Urlaub aus 2026 sind noch 100 Stunden offen. Sind sie am 1. Jänner 2029 noch alle da?
+**Antwort:** Nein, in Oberösterreich ist dann die Hälfte verfallen. Die andere Hälfte verfällt mit Ende 2029. Das gilt ohne Karenz und wenn das Land Sie rechtzeitig auf den Verfall hingewiesen hat. Ohne diesen Hinweis verfällt nichts in dieser Weise. -/
 theorem frage_verfall : verfall false true 2026 0 0 6000 ⟨2029, 1, 1⟩ = some 3000 := by decide +kernel
 
 open AustrianLawLean.OoeLVBG.Urlaub in
-/-- **Frage:** Ich bin Vertragsbedienstete des Landes Oberösterreich (keine Lehrperson) in Vollzeit, 30 Jahre alt und habe einen Grad der Behinderung von 50%, den ich bis 30. September
-nachgewiesen habe. Habe ich 2026 mehr als 200 Stunden Urlaub?
-**Antwort:** Ja, 240 Stunden (nach den ersten sechs Monaten des Dienstverhältnisses): 200 nach § 34 Abs 1 und 40 nach § 35 Abs 2 (vorausgesetzt, eine Grundlage des § 35 Abs 1 liegt
-vor). -/
+/-- **Frage:** Sie sind im Vertragsdienst des Landes Oberösterreich, aber keine Lehrperson. Sie arbeiten Vollzeit, sind 30 Jahre alt und haben eine Behinderung von 50 Prozent. Sie haben sie bis 30. September nachgewiesen. Haben Sie 2026 mehr als 200 Stunden Urlaub?
+**Antwort:** Ja, in Oberösterreich sind es nach den ersten sechs Monaten im Dienst 240 Stunden. Zu den 200 Stunden kommen 40 dazu. Voraussetzung ist eine anerkannte Grundlage für die Behinderung. -/
 theorem frage_ooe_behinderung :
     jahresausmass { musterLage with grundlage := true, nachweisBisStichtag := true, grad := 50 } = some 14400 := by decide
 
 open AustrianLawLean.OoeLVBG.Urlaub in
-/-- **Frage:** Ich bin Vertragsbedienstete des Landes Oberösterreich (keine Lehrperson) und in meinem Urlaub vier Tage krank und melde das richtig. Zählen diese Tage auf den Urlaub?
-**Antwort:** Nein, bei mehr als drei Kalendertagen keine Anrechnung (§ 41 Abs 1 und 2; mit ärztlicher Bestätigung beim
-Wiederantritt; ohne Vorsatz, grobe Fahrlässigkeit oder
-ursächliche Nebenerwerbstätigkeit). -/
+/-- **Frage:** Sie sind im Vertragsdienst des Landes Oberösterreich, aber keine Lehrperson. Sie sind im Urlaub vier Tage krank und melden das richtig. Zählen diese Tage auf den Urlaub?
+**Antwort:** Nein, in Oberösterreich zählen mehr als drei Kalendertage Krankheit nicht als Urlaub. Sie müssen beim Wiederantritt eine ärztliche Bestätigung vorlegen. Das gilt nicht, wenn Sie die Krankheit vorsätzlich oder grob fahrlässig herbeigeführt haben oder sie von einer Nebentätigkeit kommt. -/
 theorem frage_ooe_krank_im_urlaub : keineAnrechnung 4 false .ja false = .ja := by decide
 
 open AustrianLawLean.OoeLVBG.Urlaub in
-/-- **Frage:** Ich bin Vertragsbedienstete des Landes Oberösterreich (keine Lehrperson) und trete unberechtigt vorzeitig aus. Verliere ich damit die Urlaubsersatzleistung ganz?
-**Antwort:** Nein, seit 1. Oktober 2024 bleibt sie, aber auf der Grundlage von vier Wochendienstzeiten statt des vollen
-Jahresurlaubs (§ 45 Abs 2a). Beispiel: Ende am 30. Juni 2026, 40 Stunden verbraucht. -/
+/-- **Frage:** Sie sind im Vertragsdienst des Landes Oberösterreich, aber keine Lehrperson. Sie treten unberechtigt vorzeitig aus. Verlieren Sie damit die Urlaubsersatzleistung ganz?
+**Antwort:** Nein, in Oberösterreich entfällt sie nicht von vornherein. Gerechnet wird aber nur mit vier Wochen Urlaub im Jahr, anteilig und abzüglich Ihres Verbrauchs. Dann kann auch nichts übrig bleiben. -/
 theorem frage_austritt :
     ersatzAusmass false ⟨2026, 6, 30⟩ .unberechtigterAustritt 12000 2400 181 2400 = some (2360, 12000) := by decide
 
 open AustrianLawLean.OoeLVBG.Freistellungen in
-/-- **Frage:** Ich bin Vertragsbedienstete des Landes Oberösterreich (keine Lehrperson). Mein elfjähriges Kind ist krank, die erste Woche Pflegefreistellung habe ich verbraucht. Bekomme ich eine zweite?
-**Antwort:** Ja, bis zu einer weiteren Woche, wenn das Kind bei mir wohnt oder mein eigenes ist (§ 50 Abs 4 und 9). -/
+/-- **Frage:** Sie sind im Vertragsdienst des Landes Oberösterreich, aber keine Lehrperson. Ihr elfjähriges Kind ist krank und die erste Woche Pflegefreistellung ist verbraucht. Bekommen Sie eine zweite?
+**Antwort:** Ja, in Oberösterreich gibt es bis zu eine weitere Woche. Das gilt für ein eigenes Kind oder ein Kind, das bei Ihnen wohnt. -/
 theorem frage_zweite_woche : anspruchRest musterKind 2400 2400 = some 2400 := by decide
 
 open AustrianLawLean.OoeLVBG.Arbeitszeit in
-/-- **Frage:** Ich bin Vertragsbedienstete des Landes Oberösterreich (keine Lehrperson). Darf mich das Land ohne Weiteres 14 Stunden an einem Tag arbeiten lassen?
-**Antwort:** Nein, die Grenze ist 13 Stunden. Länger geht es bei den Tätigkeiten des § 23a Abs 2 mit verlängerter Ruhezeit, bei
-außergewöhnlichen Ereignissen (§ 23a Abs 5) und, wo die Grenze nach § 23f nicht gilt (etwa Betriebe). -/
-theorem frage_tagesdienst : tagZulaessig ⟨2026, 3, 2⟩ 840 false false = some false := by decide
+/-- **Frage:** Sie sind im Vertragsdienst des Landes Oberösterreich, aber keine Lehrperson. Darf das Land Sie ohne Weiteres 14 Stunden an einem Tag arbeiten lassen?
+**Antwort:** Nein, in Oberösterreich liegt die Grenze bei 13 Stunden am Tag. Länger geht es nur in bestimmten Tätigkeiten mit verlängerter Ruhezeit oder bei außergewöhnlichen Ereignissen. Für manche Bedienstete, etwa in Betrieben, gilt die Grenze nicht. -/
+theorem frage_tagesdienst : tagZulaessig ⟨2026, 3, 2⟩ 840 false false false musterPerson = some .nein := by decide
 
 open AustrianLawLean.OoeLVBG.Ausbildungskosten in
-/-- **Frage:** Ich bin Vertragsbedienstete des Landes Oberösterreich (keine Lehrperson) und scheide nach meiner Kündigung nach 30 vollen Kalendermonaten nach dem Abschlussmonat einer vom Land bezahlten Ausbildung (6 000 Euro Kosten, über der
-Schwelle). Muss ich alles zurückzahlen?
-**Antwort:** Nein, die Hälfte, also 3 000 Euro (§ 59 Abs 3; kein Befreiungsgrund, kein Sondervertrag). -/
+/-- **Frage:** Sie sind im Vertragsdienst des Landes Oberösterreich, aber keine Lehrperson. Nach einer vom Land bezahlten Ausbildung um 6.000 Euro kündigen Sie und scheiden 30 volle Monate nach dem Abschlussmonat aus. Die Kosten liegen über der Schwelle. Müssen Sie alles zurückzahlen?
+**Antwort:** Nein, in Oberösterreich sind es dann 3.000 Euro, also die Hälfte. Voraussetzung ist, dass keine Ausnahme greift und kein Sondervertrag etwas anderes regelt. -/
 theorem frage_ausbildung :
     ersatz ⟨2023, 1, 1⟩ ⟨2026, 6, 30⟩ false .pflichtig .keine 600000 500000 1000000 30 = some 300000 := by decide
 
 open AustrianLawLean.OoeLVBG.Urlaub in
-/-- **Frage:** Ich bin Vertragsbedienstete des Landes Oberösterreich (keine Lehrperson), werde am 1. Oktober 2026 51 und bin seit zwölf Jahren beim Land. Habe ich 2026 schon 240 Stunden?
-**Antwort:** Offen, wenn das Dienstalter unter 25 Jahren liegt. Das 51. Lebensjahr endet mit Ablauf des 30. September, des Stichtags; der Text sagt nicht, ob das genügt. -/
+/-- **Frage:** Sie sind im Vertragsdienst des Landes Oberösterreich, aber keine Lehrperson. Sie werden am 1. Oktober 2026 51 und sind seit zwölf Jahren beim Land. Haben Sie 2026 schon 240 Stunden Urlaub?
+**Antwort:** Offen, wenn Ihr Dienstalter in Oberösterreich unter 25 Jahren liegt. Das 51. Lebensjahr endet mit dem 30. September, dem Stichtag. Das Gesetz sagt nicht, ob das genügt. -/
 theorem frage_stichtag_offen :
     jahresausmass { musterLage with geburt := ⟨1975, 10, 1⟩, jahreImDienstverhaeltnis := 12 } = none := by decide
 

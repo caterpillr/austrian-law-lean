@@ -100,17 +100,19 @@ example : hauptfachGefoerdert ⟨2003, 10, 31⟩ ⟨2027, 10, 1⟩ = some .ja �
     ∧ hauptfachGefoerdert ⟨2002, 11, 1⟩ ⟨2027, 9, 1⟩ = some .nein ∧ hauptfachGefoerdert ⟨2010, 1, 1⟩ ⟨2026, 12, 31⟩ = none := by
   decide +kernel
 
-/-- § 12 Abs 2, Gruppenunterricht: gefördert, wenn der überwiegende Teil der Teilnehmenden das 24. Lebensjahr am Stichtag noch nicht
-    vollendet hat (mehr als die Hälfte). `none`, wenn mehr Personen unter 24 angegeben sind als teilnehmen. -/
-def gruppeGefoerdert (teilnehmende unter24 : Nat) : Option Bool :=
-  if teilnehmende < unter24 then none else some (teilnehmende < 2 * unter24)
+/-- § 12 Abs 2, Gruppenunterricht am `tag`: gefördert, wenn der überwiegende Teil der Teilnehmenden das 24. Lebensjahr am Stichtag
+    noch nicht vollendet hat (mehr als die Hälfte). `none` vor dem 1. Jänner 2027 und wenn mehr Personen unter 24 angegeben sind als
+    teilnehmen. -/
+def gruppeGefoerdert (tag : Datum) (teilnehmende unter24 : Nat) : Option Bool :=
+  if !neueFassungGilt tag || teilnehmende < unter24 then none else some (teilnehmende < 2 * unter24)
 
-theorem gruppe_haelfte_nicht (n : Nat) : gruppeGefoerdert (2 * n) n = some false := by
+theorem gruppe_haelfte_nicht (t : Datum) (ht : neueFassungGilt t = true) (n : Nat) : gruppeGefoerdert t (2 * n) n = some false := by
   have h : ¬ 2 * n < n := by omega
-  simp [gruppeGefoerdert, h]
+  simp [gruppeGefoerdert, ht, h]
 
-example : gruppeGefoerdert 7 4 = some true ∧ gruppeGefoerdert 7 3 = some false ∧ gruppeGefoerdert 8 4 = some false
-    ∧ gruppeGefoerdert 3 10 = none := by decide
+example : gruppeGefoerdert ⟨2027, 1, 1⟩ 7 4 = some true ∧ gruppeGefoerdert ⟨2027, 1, 1⟩ 7 3 = some false
+    ∧ gruppeGefoerdert ⟨2027, 1, 1⟩ 8 4 = some false ∧ gruppeGefoerdert ⟨2027, 1, 1⟩ 3 10 = none
+    ∧ gruppeGefoerdert ⟨2026, 12, 31⟩ 7 4 = none := by decide +kernel
 
 /-- § 12 Abs 9: Aufnahmereihenfolge, die die Förderung voraussetzt: Hauptwohnsitz im Gebiet der Musikschule vorrangig (Rang 0), die
     beiden anderen Gruppen nach ihr (Rang 1, untereinander ohne Reihenfolge). -/
@@ -160,11 +162,6 @@ example : errechnetePersonalkostenCent 300000 50000 10000 = 4260000 := rfl
 
 /-- § 13 Abs 3: höchstens 10 % der Gesamtmittel als Strukturförderung (bis 2026 waren es 5 %, `NOeMSchG/Foerderung.lean`). -/
 def strukturZulaessig (strukturCent gesamtCent : Nat) : Bool := strukturCent * 10 ≤ gesamtCent
-
-theorem struktur_genau_ab_2027 (s g : Nat) : strukturZulaessig s g = true ↔ s * 100 ≤ g * 10 := by
-  unfold strukturZulaessig
-  simp only [decide_eq_true_eq]
-  omega
 
 example : strukturZulaessig 1000 10000 = true ∧ strukturZulaessig 1001 10000 = false := by decide
 

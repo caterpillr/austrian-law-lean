@@ -31,8 +31,13 @@ Zitate (wörtlich, Auszüge):
 
 ## Rechtsprechung
 
-Abfragen am 26. Dezember 2026 (RIS-API, VwGH und VfGH): Norm ‚Sbg GdO‘ § 14 und ‚GdO Slbg 2019‘ §§ 11 und 14: 0 Treffer;
-Suchworte ‚Bürgerbegehren‘: 0 Treffer. Zur Gemeindeordnung 2019 wurde keine Entscheidung gefunden.
+Abfragen am 26. Dezember 2026 (RIS-API, VwGH und VfGH: Norm ‚Sbg GdO‘ § 14 und ‚GdO Slbg 2019‘ §§ 11 und 14, Suchworte
+‚Bürgerbegehren‘: 0 Treffer; LVwG auch in den Entscheidungstexten):
+
+* **LVwG Salzburg 7. 7. 2022, 405-10/1187/1/4-2022** (ECLI:AT:LVWGSA:2022:405.10.1187.1.4.2022): »Ein Verbesserungsverfahren
+  nach § 14 Abs 4 GdO 2019 ist nur für den Fall vorgesehen, wenn die erforderliche Anzahl an Unterstützern deshalb nicht
+  erreicht wurde, weil Unterschriften von Personen geleistet wurden, die hierzu nicht berechtigt waren.« Keine Nachfrist, wenn
+  die Zahl auch bei Ersatz dieser Unterschriften nicht erreicht wäre. So rechnet `begehrenNachfristZuSetzen`.
 
 ## Befunde
 
@@ -48,10 +53,12 @@ Suchworte ‚Bürgerbegehren‘: 0 Treffer. Zur Gemeindeordnung 2019 wurde keine
   `offen`.
 * „unbedingte Mehrheit“: mehr als die Hälfte der abgegebenen gültigen Stimmen.
 * § 14 Abs 4 Satz 3 nennt die Nachfrist nur für den Fall, dass Unterschriften Nichtberechtigter fehlen. Dass sonst keine zu setzen
-  ist, ist ein Umkehrschluss aus diesem Satz; dafür spricht der Vergleich mit § 11 Abs 5 Satz 3, der die Einschränkung nicht hat.
+  ist, hat das LVwG Salzburg (oben) entschieden; so auch der Vergleich mit § 11 Abs 5 Satz 3, der die Einschränkung nicht hat.
 
 ## Nicht modelliert
 
+* Die COVID-19-Sondergesetze vom Frühjahr 2020 (Unterbrechung und Verlängerung von Fristen) sind nicht berücksichtigt: Für
+  Fristen, die zwischen 16. März und 1. Mai 2020 laufen, gibt das Modell keine verlässliche Antwort.
 * @nicht-modelliert p11/abs2: Einwendungen und Anregungen sind „in Erwägung zu ziehen“: ohne Maß.
 * @nicht-modelliert p11/abs3: ortsübliche Kundmachung und Vorsitz.
 * @nicht-modelliert p11/abs6: Bescheid der Gemeindewahlbehörde.
@@ -85,7 +92,8 @@ theorem zehnProzent_grenzen : zehnProzent 200 2000 = .ja ∧ zehnProzent 199 200
 /-! ## Unterschriften -/
 
 /-- § 11 Abs 4 und § 14 Abs 3: Eine Unterschrift zählt nicht, wenn sie beim Einbringen länger als sechs Monate zurückliegt. -/
-def unterschriftZaehlt (unterschrieben eingebracht : Datum) : Wertung := binnenMonaten unterschrieben eingebracht 6
+def unterschriftZaehlt (unterschrieben eingebracht : Datum) : Option Wertung :=
+  seit beginn eingebracht (binnenMonaten unterschrieben eingebracht 6)
 
 /-! ## § 11: Gemeindeversammlung -/
 
@@ -163,10 +171,13 @@ def begehrenZurAbstimmung (gueltigeUnterschriften w : Nat) (stichtag : Datum) : 
 @key 20001240/p14/abs3 -/
 def gezaehlteEintragungen (personen : List Nat) : Nat := personen.eraseDups.length
 
-/-- § 14 Abs 4 Satz 3: Nachfrist von zwei Wochen nur, wenn die Zahl wegen Unterschriften Nichtberechtigter nicht erreicht wird.
+/-- § 14 Abs 4 Satz 3: Nachfrist von zwei Wochen nur, wenn die Zahl wegen Unterschriften Nichtberechtigter nicht erreicht wird,
+also die gültigen Unterschriften zu wenige sind, mit Ersatz der `nichtberechtigt` geleisteten aber genügen würden (LVwG
+Salzburg 405-10/1187/1/4-2022).
 @key 20001240/p14/abs4 -/
-def begehrenNachfristZuSetzen (gueltigeUnterschriften w : Nat) (fehltWegenNichtberechtigter : Bool) : Bool :=
-  (zehnProzent gueltigeUnterschriften w == .nein) && fehltWegenNichtberechtigter
+def begehrenNachfristZuSetzen (gueltigeUnterschriften nichtberechtigt w : Nat) (stichtag : Datum) : Option Bool :=
+  seit beginn stichtag
+    ((zehnProzent gueltigeUnterschriften w == .nein) && (zehnProzent (gueltigeUnterschriften + nichtberechtigt) w == .ja))
 
 /-- § 14 Abs 6: Nach Zustellung des Zulässigkeitsbescheids darf ein entgegenstehender Beschluss nur bei Gefahr in Verzug gefasst
 werden und braucht mehr als zwei Drittel der anwesenden Mitglieder.
@@ -176,13 +187,18 @@ def entgegenstehenderBeschlussMoeglich (gefahrInVerzug : Wertung) (ja anwesend :
 
 /-- Beim Bürgerbegehren gibt es die Nachfrist nur wegen Unterschriften Nichtberechtigter. -/
 theorem nachfrist_unterschied (n w : Nat) (h : zehnProzent n w = .nein) :
-    versammlungNachfristZuSetzen n w ⟨2026, 12, 1⟩ = some true ∧ begehrenNachfristZuSetzen n w false = false := by
-  refine ⟨?_, by simp [begehrenNachfristZuSetzen]⟩
-  unfold versammlungNachfristZuSetzen seit
-  rw [h]
-  rfl
+    versammlungNachfristZuSetzen n w ⟨2026, 12, 1⟩ = some true ∧
+    begehrenNachfristZuSetzen n 0 w ⟨2026, 12, 1⟩ = some false := by
+  refine ⟨?_, ?_⟩
+  · unfold versammlungNachfristZuSetzen seit
+    rw [h]
+    rfl
+  · unfold begehrenNachfristZuSetzen seit
+    rw [Nat.add_zero, h]
+    rfl
 
-example : versammlungNachfristZuSetzen 199 2000 ⟨2026, 12, 1⟩ = some true ∧ begehrenNachfristZuSetzen 199 2000 false = false :=
+example : versammlungNachfristZuSetzen 199 2000 ⟨2026, 12, 1⟩ = some true ∧
+    begehrenNachfristZuSetzen 199 0 2000 ⟨2026, 12, 1⟩ = some false :=
   nachfrist_unterschied 199 2000 (by decide)
 
 /-! ## §§ 15 und 16: Ausschreibung und unzulässige Gegenstände -/
@@ -211,8 +227,9 @@ bestimmte Personen betreffen, sind ausgeschlossen.
 def gegenstandZulaessig (abgaben entgelteTarife organwahl personal einzelpersonen : Bool) (stichtag : Datum) : Option Wertung :=
   seit beginn stichtag (Wertung.ofBool (!abgaben && !entgelteTarife && !organwahl && !personal && !einzelpersonen))
 
-example : unterschriftZaehlt ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ = .ja ∧ unterschriftZaehlt ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ = .nein := by
-  decide +kernel
+example : unterschriftZaehlt ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ = some .ja ∧
+    unterschriftZaehlt ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ = some .nein ∧
+    unterschriftZaehlt ⟨2019, 7, 1⟩ ⟨2019, 12, 1⟩ = none := by decide +kernel
 example : versammlungVerpflichtend 200 2000 ⟨2026, 12, 1⟩ = some .ja ∧
     versammlungVerpflichtend 200 2000 ⟨2020, 6, 1⟩ = some .nein ∧
     versammlungVerpflichtend 200 2000 ⟨2019, 12, 31⟩ = none ∧
@@ -235,7 +252,10 @@ example : befassungNachBefragung true true ⟨2026, 9, 1⟩ ⟨2026, 12, 1⟩ = 
     befassungNachBefragung false true ⟨2026, 9, 1⟩ ⟨2026, 10, 1⟩ = some .offen := by decide +kernel
 example : begehrenZurAbstimmung 200 2000 ⟨2026, 12, 1⟩ = some .ja := by decide +kernel
 example : gezaehlteEintragungen [1, 2, 1, 3] = 3 := by decide
-example : begehrenNachfristZuSetzen 199 2000 true = true ∧ begehrenNachfristZuSetzen 200 2000 true = false := by decide
+example : begehrenNachfristZuSetzen 199 1 2000 ⟨2026, 12, 1⟩ = some true ∧
+    begehrenNachfristZuSetzen 180 9 2000 ⟨2026, 12, 1⟩ = some false ∧
+    begehrenNachfristZuSetzen 200 9 2000 ⟨2026, 12, 1⟩ = some false ∧
+    begehrenNachfristZuSetzen 199 1 2000 ⟨2019, 12, 31⟩ = none := by decide +kernel
 example : entgegenstehenderBeschlussMoeglich .ja 14 21 = .nein ∧ entgegenstehenderBeschlussMoeglich .ja 15 21 = .ja ∧
     entgegenstehenderBeschlussMoeglich .nein 21 21 = .nein := by decide
 example : anordnungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 29⟩ = some .ja ∧

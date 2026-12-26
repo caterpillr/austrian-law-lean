@@ -60,26 +60,43 @@ open AustrianLawLean.Grundlagen.Wertung
 /-- Das Gesetz gilt seit dem 1. September 2012. -/
 def inKraft (stichtag : Datum) : Bool := Datum.le ⟨2012, 9, 1⟩ stichtag
 
+/-- Was § 4 Abs 2 über eine Aufnahme ergibt: Er nennt die Voraussetzungen; bei beschränkter Schülerzahl (Abs 1) ist damit noch
+    nicht gesagt, wer aufgenommen wird. -/
+inductive Aufnahme where
+  | ausgeschlossen
+  | nichtAusgeschlossen
+  | offen
+  deriving DecidableEq, Repr
+
 /-- § 4 Abs 2: die Aufnahme verlangt Eignung (Wertung), Ausstattung und bei Beitragsschülern (`beitragsschueler`) die Leistung des Beitrags;
     ein nach § 9 Abs 7 mit § 12 Abs 3 erlassener Beitrag (`beitragErlassen`, Entscheidung wie in `KtnMSchG.Schulgeld`) ist nicht zu leisten.
     Vor dem Inkrafttreten `none`. -/
-def aufnahme (stichtag : Datum) (eignung : Wertung) (ausstattung beitragsschueler beitragGeleistet beitragErlassen : Bool) : Option Wertung :=
+def aufnahme (stichtag : Datum) (eignung : Wertung) (ausstattung beitragsschueler beitragGeleistet beitragErlassen : Bool) :
+    Option Aufnahme :=
   if inKraft stichtag then
-    some (if ausstattung && (!beitragsschueler || beitragGeleistet || beitragErlassen) then eignung else .nein)
+    some (if ausstattung && (!beitragsschueler || beitragGeleistet || beitragErlassen) then
+        (match eignung with
+          | .ja => .nichtAusgeschlossen
+          | .nein => .ausgeschlossen
+          | .offen => .offen)
+      else .ausgeschlossen)
   else none
 
-/-- Ohne Beitrag und ohne Erlass keine Aufnahme eines Beitragsschülers. -/
+/-- Ohne Beitrag und ohne Erlass ist die Aufnahme eines Beitragsschülers ausgeschlossen. -/
 theorem ohne_beitrag_nein (t : Datum) (h : inKraft t = true) (e : Wertung) (a : Bool) :
-    aufnahme t e a true false false = some .nein := by
+    aufnahme t e a true false false = some .ausgeschlossen := by
   simp [aufnahme, h]
 
 /-- Für andere Schüler spielt der Beitrag keine Rolle. -/
 theorem andere_ohne_beitrag (t : Datum) (e : Wertung) (a g w : Bool) : aufnahme t e a false g w = aufnahme t e a false true true := by
   simp [aufnahme]
 
-example : aufnahme ⟨2012, 8, 31⟩ .ja true false false false = none ∧ aufnahme ⟨2012, 9, 1⟩ .ja true false false false = some .ja
-    ∧ aufnahme ⟨2026, 12, 26⟩ .offen true true true false = some .offen ∧ aufnahme ⟨2026, 12, 26⟩ .ja false false false false = some .nein
-    ∧ aufnahme ⟨2026, 12, 26⟩ .ja true true false true = some .ja := by
+example : aufnahme ⟨2012, 8, 31⟩ .ja true false false false = none
+    ∧ aufnahme ⟨2012, 9, 1⟩ .ja true false false false = some .nichtAusgeschlossen
+    ∧ aufnahme ⟨2026, 12, 26⟩ .offen true true true false = some .offen
+    ∧ aufnahme ⟨2026, 12, 26⟩ .ja false false false false = some .ausgeschlossen
+    ∧ aufnahme ⟨2026, 12, 26⟩ .nein true false false false = some .ausgeschlossen
+    ∧ aufnahme ⟨2026, 12, 26⟩ .ja true true false true = some .nichtAusgeschlossen := by
   decide +kernel
 
 /-- § 4 Abs 1 Satz 2: Bei beschränkter Schülerzahl hat bei gleicher Eignung ein Kind oder Jugendlicher den Vorzug vor einem Erwachsenen;
@@ -145,10 +162,14 @@ def beitragsschueler (ueberGrenze anderesBundesland : Bool) : Bool := ueberGrenz
 theorem beitrag_von_beiden_gruppen (u a : Bool) : beitragsschueler u a = false ↔ u = false ∧ a = false := by
   cases u <;> cases a <;> simp [beitragsschueler]
 
-/-- Höhe des Beitrags nach Abs 7: einheitlich und angemessen, höchstens der Höchstsatz; ein höherer Satz ist unzulässig. -/
-def beitragZulaessig (beitragCent hoechstsatzCent : Nat) : Bool := beitragCent ≤ hoechstsatzCent
+/-- § 9 Abs 7 Satz 1: Der Beitrag ist einheitlich einzuheben, angemessen und höchstens der Höchstsatz. Ob er angemessen ist, ist eine
+    Wertung; ein Betrag über dem Höchstsatz oder ein uneinheitlicher Beitrag ist unzulässig. -/
+def beitragZulaessig (beitragCent hoechstsatzCent : Nat) (einheitlich : Bool) (angemessen : Wertung) : Wertung :=
+  if hoechstsatzCent < beitragCent || !einheitlich then .nein else angemessen
 
-example : beitragZulaessig 500 500 = true ∧ beitragZulaessig 501 500 = false := by decide
+example : beitragZulaessig 500 500 true .ja = .ja ∧ beitragZulaessig 501 500 true .ja = .nein
+    ∧ beitragZulaessig 500 500 false .ja = .nein ∧ beitragZulaessig 500 500 true .offen = .offen
+    ∧ beitragZulaessig 500 500 true .nein = .nein := by decide
 
 /-- § 9 Abs 7 Satz 2: Der Beitrag ist für jedes vom Schüler begonnene Schuljahr zu berechnen. -/
 def beitragFuerBegonneneSchuljahre (beitragCent begonneneSchuljahre : Nat) : Nat := beitragCent * begonneneSchuljahre

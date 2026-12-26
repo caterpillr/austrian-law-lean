@@ -43,6 +43,9 @@ modellierten Paragraphen keine Übergangsregel.
 Abfragen am 26. Dezember 2026 (RIS-API, VwGH und VfGH): Norm ‚K-AGO‘ §§ 55 und 57 und ‚Allg GdO Krnt 1998‘ §§ 55 und 57:
 0 Treffer (ebenso ‚K-AGO‘ § 54, VfGH); Suchworte ‚Gemeindevolksbegehren‘ und ‚Gemeindevolksbefragung‘: keine Entscheidung zur K-AGO.
 
+Beim LVwG ergab die Suche in den Entscheidungstexten (‚Kärntner Allgemeine Gemeindeordnung Volksbefragung‘ und ‚…
+Volksbegehren Petition‘): 0 Treffer.
+
 ## Befunde
 
 * Beim Volksentscheid zählt § 54 Abs 1 die gültigen, Abs 4 die abgegebenen Stimmen. Beide Rechtsfolgen treffen nie
@@ -57,8 +60,11 @@ Abfragen am 26. Dezember 2026 (RIS-API, VwGH und VfGH): Norm ‚K-AGO‘ §§ 55
 
 ## Nicht modelliert
 
+* Die COVID-19-Sondergesetze vom Frühjahr 2020 (Unterbrechung und Verlängerung von Fristen) sind nicht berücksichtigt: Für
+  Fristen, die zwischen 16. März und 1. Mai 2020 laufen, gibt das Modell keine verlässliche Antwort.
 * @nicht-modelliert p51/abs4: entfallen.
 * @nicht-modelliert p52/abs1: Wahlbehörden.
+* @nicht-modelliert p52/abs2: Stimmberechtigt ist, wer am Stichtag Gemeindebürger war: die Eigenschaft selbst ist eine Tatsache.
 * @nicht-modelliert p52/abs3: Stimmliste nach der Wahlordnung.
 * @nicht-modelliert p53/abs1: Wortlaut und Gestaltung des Stimmzettels.
 * @nicht-modelliert p53/abs2: Größe des Stimmzettels.
@@ -113,10 +119,6 @@ def volksentscheidTerminZulaessig (tag stichtag : Datum) : Option Wertung :=
   seit beginn51 stichtag
     (if Datum.lt tag stichtag then .offen else Wertung.ofBool (tag.wochentag == 6 && stichtag.tag == 1))
 
-/-- § 52 Abs 2: stimmberechtigt ist, wer am Stichtag Gemeindebürger war.
-@key 10000276/p52/abs2 -/
-def stimmberechtigt (gemeindebuergerAmStichtag : Bool) : Bool := gemeindebuergerAmStichtag
-
 /-- § 54 Abs 1 und 4: `ja` = der Beschluss erlangt Geltung, `nein` = er wird nicht wirksam. Treffen beide Schwellen nicht zu
 (nur bei ungültigen Stimmen möglich), sagt das Gesetz nichts (`offen`), ebenso bei unmöglichen Zahlen.
 @key 10000276/p54/abs1
@@ -139,7 +141,6 @@ example : volksentscheidZulaessig true false false ⟨2026, 12, 1⟩ = some .ja 
 example : volksentscheidTerminZulaessig ⟨2026, 11, 1⟩ ⟨2026, 9, 1⟩ = some .ja ∧
     volksentscheidTerminZulaessig ⟨2026, 11, 2⟩ ⟨2026, 9, 1⟩ = some .nein ∧
     volksentscheidTerminZulaessig ⟨2026, 11, 1⟩ ⟨2026, 12, 1⟩ = some .offen := by decide +kernel
-example : stimmberechtigt true = true := rfl
 
 /-! ## §§ 55 und 56: Gemeindevolksbegehren -/
 

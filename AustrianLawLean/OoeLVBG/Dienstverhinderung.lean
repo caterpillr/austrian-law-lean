@@ -41,8 +41,16 @@ nicht gefunden (§§ 79 bis 88 gelesen).
 
 ## Rechtsprechung
 
-Abgefragt am 26. 12. 2026 (‚Oö. LVBG §29‘ bei Justiz, VwGH und LVwG; Suchworte ‚Oö. LVBG‘ und ‚Oö. Landes-Vertragsbedienstetengesetz‘):
-kein Rechtssatz und keine Entscheidung zu § 29 gefunden.
+Abgefragt am 26. 12. 2026 (‚Oö. LVBG §29‘ bei Justiz, VwGH und LVwG; Suchworte ‚Oö. LVBG‘ auch in den Entscheidungstexten).
+Zu § 29 Abs 9 liegen zwei Beschlüsse vor, mit denen der OGH eine Revision zurückwies; sie betreffen
+nicht die Berechnung der Jahresfrist:
+
+* **OGH 25. 10. 2016, 8 ObA 12/16x** (ECLI:AT:OGH0002:2016:008OBA00012.16X.1025.000): Ob der Dienstgeber genug getan hat, um
+  einen Ersatzarbeitsplatz zu finden, ist eine Frage des Einzelfalls. »Er ist nicht verpflichtet, seine Arbeitsorganisation
+  umzustrukturieren, um einen nicht existierenden Arbeitsplatz erst neu zu schaffen, um der eingeschränkten Leistungsfähigkeit
+  des Bediensteten gerecht zu werden«.
+* **OGH 25. 7. 2017, 9 ObA 85/17s** (ECLI:AT:OGH0002:2017:009OBA00085.17S.0725.000): »Die Verständigungspflichten des § 8a
+  BEinstG und des § 29 Abs 9 S 3 Oö LVBG knüpfen auch nur an eine Beendigung des Dienstverhältnisses kraft Gesetzes an«.
 
 ## Befunde
 
@@ -63,6 +71,7 @@ kein Rechtssatz und keine Entscheidung zu § 29 gefunden.
 
 ## Nicht modelliert
 
+* Die COVID-19-Sondergesetze vom Frühjahr 2020 (Fristen) sind nicht berücksichtigt.
 * § 2 (Anwendungsbereich): Das Gesetz gilt für privatrechtlich Bedienstete des Landes, aber etwa nicht für
   Landesvertragslehrpersonen, Land- und Forstarbeiter, Bedienstete mit vereinbartem Kollektivvertrag, Lehrlinge, Ferialkräfte
   und Praktikum (Abs 2 und 3); Beamtinnen und Beamte fallen nicht darunter. Die Funktionen setzen voraus, dass es gilt.
@@ -119,18 +128,21 @@ theorem ooe_gewicht_grenzen :
     gewichtSechstel false 100 = 6 := by decide
 
 /-- § 29 Abs 5: Gilt eine neue Verhinderung als Fortsetzung der früheren? Nötig ist Krankheit oder derselbe Unfall und ein Beginn
-spätestens sechs Monate nach dem Wiederantritt (Lesart, siehe Kopf).
+spätestens sechs Monate nach dem Wiederantritt (Lesart, siehe Kopf). `none` für einen Beginn vor dem Wiederantritt.
 @key 10000420/p29/abs5 -/
-def istFortsetzung (krankheit selberUnfall : Bool) (wiederantritt neuerBeginn : Datum) : Bool :=
-  (krankheit || selberUnfall) && Datum.le neuerBeginn (Datum.plusMonate wiederantritt 6)
+def istFortsetzung (krankheit selberUnfall : Bool) (wiederantritt neuerBeginn : Datum) : Option Bool :=
+  if Datum.lt neuerBeginn wiederantritt then none
+  else some ((krankheit || selberUnfall) && Datum.le neuerBeginn (Datum.plusMonate wiederantritt 6))
 
 /-- Der Tag sechs Monate nach dem Wiederantritt gehört noch dazu, der folgende nicht; ein anderer Unfall setzt nichts fort. -/
 theorem fortsetzung_grenze :
-    istFortsetzung true false ⟨2026, 1, 15⟩ ⟨2026, 7, 15⟩ = true ∧
-    istFortsetzung true false ⟨2026, 1, 15⟩ ⟨2026, 7, 16⟩ = false ∧
-    istFortsetzung false true ⟨2026, 1, 15⟩ ⟨2026, 2, 1⟩ = true ∧
-    istFortsetzung false false ⟨2026, 1, 15⟩ ⟨2026, 2, 1⟩ = false ∧
-    istFortsetzung true false ⟨2026, 8, 31⟩ ⟨2027, 2, 28⟩ = true := by decide
+    istFortsetzung true false ⟨2026, 1, 15⟩ ⟨2026, 7, 15⟩ = some true ∧
+    istFortsetzung true false ⟨2026, 1, 15⟩ ⟨2026, 7, 16⟩ = some false ∧
+    istFortsetzung false true ⟨2026, 1, 15⟩ ⟨2026, 2, 1⟩ = some true ∧
+    istFortsetzung false false ⟨2026, 1, 15⟩ ⟨2026, 2, 1⟩ = some false ∧
+    istFortsetzung true false ⟨2026, 8, 31⟩ ⟨2027, 2, 28⟩ = some true ∧
+    istFortsetzung true false ⟨2026, 1, 15⟩ ⟨2026, 1, 15⟩ = some true ∧
+    istFortsetzung true false ⟨2026, 1, 15⟩ ⟨2026, 1, 14⟩ = none := by decide
 
 /-- Art der Verhinderung. -/
 inductive Grund where
@@ -178,14 +190,14 @@ structure Lage where
   lehrerIIL : Bool
 
 /-- § 29 Abs 1 bis 3 und 6 bis 8: die Höhe am `tag` (1 ist der erste Kalendertag). `none` vor dem 1. Jänner 2015, für Vertragslehrer
-II L (§ 69) und wenn die Verhinderung verschuldet ist (Abs 1 und 7 setzen das Gegenteil voraus, das Gesetz nennt keine Folge),
-und für ein Gewicht, das Abs 2 nicht kennt.
+II L (§ 69), wenn die Verhinderung verschuldet ist (Abs 1 und 7 setzen das Gegenteil voraus, das Gesetz nennt keine Folge),
+für ein Gewicht, das Abs 2 nicht kennt, und für den Tag 0.
 @key 10000420/p29/abs3
 @key 10000420/p29/abs6
 @key 10000420/p29/abs7
 @key 10000420/p29/abs8 -/
 def anspruch (l : Lage) (tag : Nat) : Option Hoehe :=
-  if Datum.lt l.beginn fassungsbeginn || l.lehrerIIL || ![3, 4, 6].contains l.gewicht then none
+  if Datum.lt l.beginn fassungsbeginn || l.lehrerIIL || ![3, 4, 6].contains l.gewicht || tag = 0 then none
   else match l.grund with
     | .beschaeftigungsverbot => some .nichts
     | .sonstiger =>
@@ -222,7 +234,7 @@ theorem ohne_antwort :
     anspruch { musterKrank with beginn := ⟨2015, 1, 1⟩ } 1 = some .voll ∧
     anspruch { musterKrank with lehrerIIL := true } 1 = none ∧
     anspruch { musterKrank with verschuldet := true } 1 = none ∧
-    anspruch { musterKrank with gewicht := 0 } 1 = none := by decide
+    anspruch { musterKrank with gewicht := 0 } 1 = none ∧ anspruch musterKrank 0 = none := by decide
 
 /-- Sonstige Gründe: 15 Tage voll, 15 Tage halb, davor nichts Geregeltes ohne einmonatige Dienstleistung. -/
 theorem ooe_abs7_grenzen :
@@ -274,5 +286,12 @@ theorem ende_bei_spaeter_verstaendigung :
 theorem jahresfrist_beispiel :
     jahresfrist false true ⟨2026, 3, 2⟩ = some (⟨2027, 3, 1⟩, ⟨2027, 3, 2⟩) ∧ jahresfrist false false ⟨2026, 3, 2⟩ = none ∧
     jahresfrist true true ⟨2026, 3, 2⟩ = none := by decide
+
+-- Dienstunfall: bis zum Ende der vollen Bezüge (42 Tage) `voll`, danach `offen`, auch mit angerechneten Zeiten
+example : anspruch { musterKrank with grund := .dienstunfall } 42 = some .voll ∧
+    anspruch { musterKrank with grund := .dienstunfall } 43 = some .offen ∧
+    anspruch { musterKrank with grund := .dienstunfall, angerechnet := 240 } 2 = some .voll ∧
+    anspruch { musterKrank with grund := .dienstunfall, angerechnet := 240 } 3 = some .offen ∧
+    anspruch { musterKrank with gewicht := 4 } 63 = some .voll := by decide
 
 end AustrianLawLean.OoeLVBG.Dienstverhinderung
