@@ -46,6 +46,52 @@
         "AustrianLawLean/LandesAbg/Naturabgaben.lean"
       ],
       "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. NG 1990",
+      "gesetzesnummer": "10000254",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LBG40022999",
+      "hash": "sha256:5c9a8f6df63fc451f23d2b6c746abdef102f113eb0b187ad8c3c50fb394040d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldNG/Draussen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. NG 1990",
+      "gesetzesnummer": "10000254",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LBG12006146",
+      "hash": "sha256:66c6240a653765a0758a77552c93d580ae53aa238fd8ae5109cdd97f432ac520",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldNG/Draussen.lean"
+      ],
+      "bekannt": [
+        "LBG40029906"
+      ],
+      "notiz": "LBG40029906: Fassung ab 1.1.2027 (zusätzlich angezeigte, nicht untersagte Wohnmobilstell- und Mikrocampingplätze)."
+    },
+    {
+      "kurz": "Bgld. NG 1990",
+      "gesetzesnummer": "10000254",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LBG12003957",
+      "hash": "sha256:61359c0db9af77ddcb362954e3932e72e4797685d5759326318d43346487193a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldNG/Draussen.lean"
+      ]
     }
   ]
 }

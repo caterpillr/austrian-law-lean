@@ -37,7 +37,12 @@
         "AustrianLawLean/NOeStrG/Enteignung.lean",
         "AustrianLawLean/SbgStrG/Enteignung.lean",
         "AustrianLawLean/VbgStrG/Enteignung.lean",
-        "AustrianLawLean/KtnOBG/Verfahren.lean"
+        "AustrianLawLean/KtnOBG/Verfahren.lean",
+        "AustrianLawLean/OoeSHG/Leistung.lean",
+        "AustrianLawLean/OoeSHG/Rueckerstattung.lean",
+        "AustrianLawLean/HGG/Gesundheit.lean",
+        "AustrianLawLean/HGG/Pflichten.lean",
+        "AustrianLawLean/OoeSHG/Verjaehrung.lean"
       ],
       "notiz": "Nichteinrechnung 22. 3. bis 30. 4. 2020; Fassung vom 15. 4. 2020",
       "ausser_kraft": "2020-12-31"

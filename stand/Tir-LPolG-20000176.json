@@ -18,6 +18,48 @@
         "AustrianLawLean/TirLPG/Hundehaltung.lean"
       ],
       "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. LPolG",
+      "gesetzesnummer": "20000176",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40052148",
+      "hash": "sha256:026b556c4b420d6d08d97ad7beea624d7e5112bd4d9934f0d4345c9b11ccc479",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirLPG/Draussen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. LPolG",
+      "gesetzesnummer": "20000176",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40020984",
+      "hash": "sha256:2d9d2e90ffda45ead77c9178c03d9ab059a7e578764b242da8195eb0bcb55677",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirLPG/Draussen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. LPolG",
+      "gesetzesnummer": "20000176",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LTI40052152",
+      "hash": "sha256:e916169032b74604190bf22fe426380c1ae72506a22d14c8383916e89067e17e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirLPG/Draussen.lean"
+      ]
     }
   ]
 }

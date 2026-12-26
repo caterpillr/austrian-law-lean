@@ -1,0 +1,23 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001225",
+  "indizes": [
+    "00 Landesverfassung, Landtag und Landesregierung"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ LEvG",
+      "gesetzesnummer": "20001225",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40060915",
+      "hash": "sha256:5f18a1b8d6f180dc01e8c40e2bd16f430c243eed3ad6370aca53a19f1c2c2162",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeLTWO/Wahlrecht.lean"
+      ]
+    }
+  ]
+}

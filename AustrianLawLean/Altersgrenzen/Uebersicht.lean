@@ -1,5 +1,6 @@
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.ABGB.Geschaeftsfaehigkeit
+import AustrianLawLean.Wahlen.Uebersicht
 import AustrianLawLean.AlVG.Arbeitslosengeld
 import AustrianLawLean.ArbVG.WahlrechtAllaussagen
 import AustrianLawLean.AussStrG.MinderjaehrigeImVerfahren
@@ -124,7 +125,7 @@ dann neu zu prüfen.
 
 ## Nicht modelliert
 
-* Alterswerte im Landesrecht außer Landtagswahl, Jugendschutz, Kindergartenpflicht (dort nur Niederösterreich und Oberösterreich
+* Alterswerte im Landesrecht außer Landtags- und Gemeindewahl, Jugendschutz, Kindergartenpflicht (dort nur Niederösterreich und Oberösterreich
   gebunden), Feuerwehr, Jagd- und Fischerkarte sowie die Wiener Wettregel (Höchstalter und
   Berufsjägerausbildung stehen nur in den Einzelmodulen); die Bedingungen der einzelnen Rechte neben dem Alter (sie
   stehen in den Einzelmodulen).
@@ -188,6 +189,7 @@ inductive Zeile
   | waehlenNR
   | waehlenEU
   | waehlenLandtag
+  | gemeindeWaehlen
   | motorradA1
   | traktor
   | vergehenPrivileg
@@ -230,6 +232,7 @@ inductive Zeile
   | feuerwerkF3
   | solarium
   | landtagWaehlbar
+  | gemeindeWaehlbar
   | wetten
   | ausbildungspflichtEnde
   | arbeitsschutzEnde
@@ -322,6 +325,7 @@ def alter : Zeile → Nat
   | .waehlenNR => 16
   | .waehlenEU => 16
   | .waehlenLandtag => 16
+  | .gemeindeWaehlen => 16
   | .motorradA1 => 16
   | .traktor => 16
   | .vergehenPrivileg => 16
@@ -364,6 +368,7 @@ def alter : Zeile → Nat
   | .feuerwerkF3 => 18
   | .solarium => 18
   | .landtagWaehlbar => 18
+  | .gemeindeWaehlbar => 18
   | .wetten => 18
   | .ausbildungspflichtEnde => 18
   | .arbeitsschutzEnde => 18
@@ -452,6 +457,7 @@ def beginn : Zeile → Beginn
   | .waehlenNR => .wahltag
   | .waehlenEU => .wahltag
   | .waehlenLandtag => .wahltag
+  | .gemeindeWaehlen => .wahltag
   | .waehlbarNR => .wahltag
   | .bundespraesident => .wahltag
   | .familienbeihilfeGrund => .monatsende
@@ -469,6 +475,7 @@ def beginn : Zeile → Beginn
   | .kindersitz => .umGeburtstag
   | .volksbegehren => .eintragungsende
   | .landtagWaehlbar => .wahltag
+  | .gemeindeWaehlbar => .wahltag
   | .arbeitslosUnter25 => .umGeburtstag
   | .geschworene => .jahresbeginn
   | .schulbeihilfe => .umGeburtstag
@@ -489,7 +496,7 @@ def beginn : Zeile → Beginn
 /-- Die Zeilen, die nur vom Alter abhängen. -/
 def nurAlter : Zeile → Bool
   | .ungeboren | .kindergartenpflicht | .schulbeginn | .grundwehrdienstEnde | .behandlung | .schutz207b | .wehrpflicht | .schulpflichtEnde | .ausbildungspflichtEnde
-  | .alkohol | .waehlenEU | .waehlenLandtag | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
+  | .alkohol | .waehlenEU | .waehlenLandtag | .gemeindeWaehlen | .gemeindeWaehlbar | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
   | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte
   | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radfahrausweis | .pflegeSpital | .radAllein | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .betriebsratWaehlbar | .gewerbe | .beamte | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss => false
   | _ => true
@@ -559,6 +566,10 @@ def wirkt : Zeile → Nat → Bool
   | .drohneBetreiber, n => LFG.Betrieb.betreiberAlterOk n
   | .berufspilot, n => ZLPV.Mindestalter.euAlterGenuegt .cpl n
   | .linienpilot, n => ZLPV.Mindestalter.euAlterGenuegt .atpl n
+  | .gemeindeWaehlen, n => Landesverfassung.Tabelle.alleLaender.all fun l =>
+      Wahlen.Uebersicht.gemeindeWaehlt l (.mitHauptwohnsitz n .oesterreich)
+  | .gemeindeWaehlbar, n => Landesverfassung.Tabelle.alleLaender.all fun l =>
+      Wahlen.Uebersicht.gemeindeWaehlbar l (.mitHauptwohnsitz n .oesterreich)
   | _, _ => false
 
 /-- Die Zeilen zum Fliegen und zu Drohnen. -/
@@ -763,6 +774,15 @@ theorem waehlenEU_ab (p : EuWO.Wahlrecht.Europawaehler) (s w : Datum) (h : EuWO.
     Datum.vollendetAmAnfang p.geburt w (alter .waehlenEU) = true := by
   simp only [EuWO.Wahlrecht.wahlberechtigt, Bool.and_eq_true] at h
   exact h.2
+
+/-- Gemeinderat (Wien: zugleich Landtag): In allen neun Ländern wählt man als Österreicher mit Hauptwohnsitz genau ab diesem
+    Alter. -/
+theorem gemeindeWaehlen_ab : ∀ n ∈ List.range' 14 8, wirkt .gemeindeWaehlen n = decide (alter .gemeindeWaehlen ≤ n) := by
+  decide +kernel
+
+/-- Gemeinderat: Wählbar ist man in allen neun Ländern genau ab diesem Alter. -/
+theorem gemeindeWaehlbar_ab : ∀ n ∈ List.range' 14 8, wirkt .gemeindeWaehlbar n = decide (alter .gemeindeWaehlbar ≤ n) := by
+  decide +kernel
 
 /-- Art 95 Abs 2 B-VG: Kein Land darf das Wahlalter zum Landtag höher ansetzen als 16. -/
 theorem waehlenLandtag_hoechstens (l : Grundlagen.Bundesland) (n : Nat)
