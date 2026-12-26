@@ -1,0 +1,19 @@
+{
+  "gesetzesnummer": "20002059",
+  "indizes": [],
+  "normen": [
+    {
+      "kurz": "BGVO-Tirol",
+      "gesetzesnummer": "20002059",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40032265",
+      "hash": "sha256:43398421cdeabfc1f25f7daf1a8402ed49e41402ac026d772b53654996b4a0ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    }
+  ]
+}

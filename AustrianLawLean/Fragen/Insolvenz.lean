@@ -84,7 +84,7 @@ open EKEG.Eigenkapitalersatz in
     zurückzuerstatten. -/
 theorem frage_gesellschafterdarlehen :
     ersetzend .kapitalgesellschaft ⟨false, 400, false⟩ (.geld 730) false ⟨false, false, true, false⟩
-      ⟨true, false, false⟩ = true ∧
+      ⟨true, false, false⟩ none = true ∧
     rueckforderbar true false none 2000000 = 0 ∧
     rueckerstattung 2000000 (rueckforderbar true false none 2000000) = 2000000 := by
   decide

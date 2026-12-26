@@ -1,0 +1,19 @@
+{
+  "gesetzesnummer": "20009443",
+  "indizes": [],
+  "normen": [
+    {
+      "kurz": "BGVO-Sbg-2016",
+      "gesetzesnummer": "20009443",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40243872",
+      "hash": "sha256:10b113e9ded7c119bf3acbf6abc5832698a2fb04f0c72c03288007e5d47b5470",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    }
+  ]
+}

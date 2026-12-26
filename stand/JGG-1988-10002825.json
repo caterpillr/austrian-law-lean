@@ -492,7 +492,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/JGG/Zustaendigkeit.lean"
+        "AustrianLawLean/JGG/Zustaendigkeit.lean",
+        "site/gerichte.md"
       ]
     },
     {
@@ -518,7 +519,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/JGG/Zustaendigkeit.lean"
+        "AustrianLawLean/JGG/Zustaendigkeit.lean",
+        "site/gerichte.md"
       ]
     },
     {

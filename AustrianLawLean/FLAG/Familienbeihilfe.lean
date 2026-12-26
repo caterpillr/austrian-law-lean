@@ -51,6 +51,8 @@ Zitate:
 * **§ 10 Abs 3 Satz 1 FLAG:** „Die Familienbeihilfe und die erhöhte Familienbeihilfe für ein erheblich
   behindertes Kind (§ 8 Abs. 4) werden höchstens für fünf Jahre rückwirkend vom Beginn des Monats der
   Antragstellung gewährt.“
+* **§ 10 Abs 5 FLAG** (`NOR40169865`): „Minderjährige, die das 16. Lebensjahr vollendet haben, bedürfen zur Geltendmachung des
+  Anspruches auf die Familienbeihilfe und zur Empfangnahme der Familienbeihilfe nicht der Einwilligung des gesetzlichen Vertreters.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -115,6 +117,10 @@ Die Monate, in denen die Altersstufen des § 8 Abs 2 wechseln und die Altersgren
 
 Die Beträge sind die ab 1. Jänner 2026 geltenden (Cent).
 
+* **Schulstartgeld und eigener Antrag (`augustzuschlag_alter`, `ohne_einwilligung_ab_16`):** Die Erhöhung für August gilt in
+  den Jahren, in denen das Kind sechs bis fünfzehn wird (§ 8 Abs 8); ab 16 braucht ein Minderjähriger keine Einwilligung des
+  gesetzlichen Vertreters, um die Familienbeihilfe geltend zu machen und zu empfangen (§ 10 Abs 5; wem sie zusteht, regeln §§ 2 und 6).
+
 ## Nicht modelliert
 
 * **In eigenen Modulen, hier nicht berücksichtigt:** die Verlängerung der Studienzeit (`FLAG/Studienzeit.lean`), lit d und e
@@ -122,7 +128,7 @@ Die Beträge sind die ab 1. Jänner 2026 geltenden (Cent).
   Einkommensausnahmen des § 5 Abs 1 Satz 4 und § 8 Abs 6a (`FLAG/Ausschluss.lean`).
 * Der Studienwechsel nach § 17 StudFG, Wohnsitz im Bundesgebiet. Die Ausschlüsse nach § 5 Abs 2 bis 4 und die Ausgleichszahlung
   (§ 4) stehen in `FLAG/Ausland.lean`.
-* Zahlungsmodalitäten (§ 10 Abs 1 bis 2, 4, 5), Einmalzahlungen (§ 8 Abs 9, 10), die Anspruchsprüfung bei Kindern,
+* Zahlungsmodalitäten (§ 10 Abs 1 bis 2 und 4, aus Abs 5 alles außer den Altersgrenzen), Einmalzahlungen (§ 8 Abs 9, 10), die Anspruchsprüfung bei Kindern,
   die Adoptiv-, Stief- oder Pflegekinder sind (§ 2 Abs 3). Der Vorrang bei gemeinsamem Haushalt (§ 2a) steht in
   `FLAG/Anspruchsberechtigte.lean`, minderjährige Vollwaisen (§ 6) in `FLAG/Waisen.lean`.
 * § 8 Abs 6a (`NOR40269646`): „Für eine Person, bei der eine dauernde Erwerbsunfähigkeit nach § 2 Abs. 1 lit. c festgestellt
@@ -160,6 +166,21 @@ def behinderungszuschlagCent : Nat := 18920
 /-- § 8 Abs 8 FLAG: Erhöhung für August für Kinder von sechs bis fünfzehn (vollendetes Alter im
     Kalenderjahr: 6 bis 15) in Cent. -/
 def augustzuschlagCent : Nat := 12140
+
+/-- § 8 Abs 8 FLAG: Wird die Familienbeihilfe im August erhöht? `alterImJahr` ist das Alter, das das Kind im Kalenderjahr
+    vollendet (Lesart: sechs bis fünfzehn). -/
+def augustzuschlagNachAlter (alterImJahr : Nat) : Bool := decide (6 ≤ alterImJahr) && decide (alterImJahr < 16)
+
+theorem augustzuschlag_alter :
+    augustzuschlagNachAlter 5 = false ∧ augustzuschlagNachAlter 6 = true ∧ augustzuschlagNachAlter 15 = true ∧
+    augustzuschlagNachAlter 16 = false := by decide
+
+/-- § 10 Abs 5 FLAG: Braucht eine Person mit `alter` vollendeten Jahren für die Geltendmachung und den Empfang der
+    Familienbeihilfe keine Einwilligung eines gesetzlichen Vertreters? (Wem der Anspruch zusteht, ist damit nicht gesagt.) -/
+def ohneEinwilligungDesVertreters (alter : Nat) : Bool := decide (16 ≤ alter)
+
+theorem ohne_einwilligung_ab_16 :
+    ohneEinwilligungDesVertreters 15 = false ∧ ohneEinwilligungDesVertreters 16 = true := by decide
 
 /-- § 55 Abs 68 mit § 16 Abs 1 FLAG: In den Kalenderjahren 2026 bis 2028 werden die Beträge des § 8 nicht angepasst. -/
 def ausgesetzt (jahr : Nat) : Bool := decide (2026 ≤ jahr) && decide (jahr ≤ 2028)

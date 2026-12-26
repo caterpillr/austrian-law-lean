@@ -14,7 +14,7 @@ Verwendet werden auch § 105 Abs 3 AktG (`NOR40130140`), § 189a Z 8 UGB (`NOR40
 
 ## Rechtsprechung
 
-Abfrage am 26. Dezember 2026 nach Norm zu §§ 1 bis 11 GesAusG (Justiz, VwGH), gelesen als Rechtssätze. Beim VfGH findet die Abfrage nach „GesAusG“ nichts, weil er „Gesellschafter-AusschlussG“ schreibt; mit diesem Kürzel sind es zwei Entscheidungen.
+Abfrage am 26. Dezember 2026 nach Norm zu §§ 1 bis 11 GesAusG (Justiz, VwGH), gelesen als Rechtssätze. Beim VfGH findet die Abfrage nach ‚GesAusG‘ nichts, weil er ‚Gesellschafter-AusschlussG‘ schreibt; mit diesem Kürzel sind es zwei Entscheidungen.
 
 * **VfGH G 30/2017** (27. Juni 2018, `ECLI:AT:VFGH:2018:G30.2017`): Der Ausschluss aus einer GmbH verletzt weder das Eigentum noch die Gleichheit, und auch das Übergangsrecht des § 9 ist in Ordnung. Er dient effizienten Unternehmensstrukturen, und der Ausgeschlossene bekommt eine angemessene Abfindung, die ein Gericht überprüfen kann.
 * **VfGH G 13/12** (5. März 2012): Ein Antrag direkt beim VfGH war unzulässig, weil schon ein Prozess über den Beschluss lief.

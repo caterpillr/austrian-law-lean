@@ -54,6 +54,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 1 bis 6 UmwG (Justiz und VwGH), g
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Beginn der Verjährung (§ 2 Abs 2 Z 3 Satz 4):** Das Gesetz sagt nur, dass „der Anspruch verjährt innerhalb von drei Jahren“, nicht ab wann. `abfindungVerjaehrt` rechnet ab der Fälligkeit. So die Erläuterungen (32 BlgNR XX. GP, zur Fassung 1996): ‚Zugleich beginnt die dreijährige Verjährungsfrist.‘ Das entspricht § 1478 ABGB, wonach die Frist läuft, sobald man das Recht ausüben kann.
+* **Fälligkeit an einem freien Tag:** Fällt sie auf einen Sonntag oder Feiertag, genügt die Zahlung am nächsten Werktag (§ 903 Satz 3 ABGB). Beim Samstag ist das `offen`, weil § 903 ihn nicht nennt, Art 5 des Europäischen Fristenübereinkommens aber schon (`letzterZahltag`). Ob dann auch die Verjährung später beginnt, sagt das Gesetz nicht. Die Tage, um die sie sich verschieben würde, sind `offen`.
 * **Eigene Geschäftsanteile einer GmbH:** § 2 Abs 1 spricht nur von Aktien. Hängt das Ergebnis bei einer GmbH davon ab, ist es `offen` (`neunZehntelErreicht`, `pruefe`).
 * **Anteile verbundener Unternehmen** zählen nach § 5 Abs 2 mit, wenn die Verbindung im ganzen letzten Jahr vor dem Beschluss bestand (§ 1 Abs 3 GesAusG, `anteileMitVerbundenen`). § 2 Abs 1 verweist darauf nicht. Dort zählen im Modell nur die eigenen Anteile.
 
@@ -62,7 +63,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 1 bis 6 UmwG (Justiz und VwGH), g
 `abfindungVerjaehrt` gilt für Umwandlungen, die ab 20. Mai 2006 beschlossen wurden; davor gibt sie kein Ergebnis. Bis 30. November 2022 zählt für die Bekanntmachung der Tag in der Ediktsdatei, den man angeben muss, seither der Tag der Eintragung. Fällt das Ende der Verjährung in das Frühjahr 2020, rechnet `ABGB.VerjaehrungKlage` die Hemmung mit. Alle anderen Funktionen fragen nicht nach dem Datum und geben das heutige Recht wieder.
 
 **Annahmen:** Anteile sind Stück oder Cent des Nennkapitals; maßgebend ist ihr Verhältnis zum gesamten Nennkapital. Der Zinssatz wird in Basispunkten (1/100 Prozentpunkt) geführt, der Basiszinssatz ist Eingabe. „Jährlich“ wird mit
-365 Tagen gerechnet (Lesart; Schaltjahre und der wechselnde „jeweils geltende“ Basiszinssatz sind nicht abgebildet: ein einziger Satz für den ganzen Zeitraum); der Fälligkeitstag wird mitgezählt (Tage = Fälligkeit minus Beschlusstag; Lesart von „bis zur Fälligkeit“), und die Zinsen auf ganze Cent abgerundet. Fällt die Fälligkeit auf einen freien Tag, bleibt sie im Modell dort.
+365 Tagen gerechnet (Lesart; Schaltjahre und der wechselnde „jeweils geltende“ Basiszinssatz sind nicht abgebildet: ein einziger Satz für den ganzen Zeitraum); der Fälligkeitstag wird mitgezählt (Tage = Fälligkeit minus Beschlusstag; Lesart von „bis zur Fälligkeit“), und die Zinsen auf ganze Cent abgerundet. Die Zinsen rechnet das Modell bis zu dem Tag zwei Monate nach der Bekanntmachung, auch wenn das ein freier Tag ist.
 
 ## Nicht modelliert
 
@@ -78,7 +79,7 @@ namespace AustrianLawLean.UmwG.Umwandlung
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Datum
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.Grundlagen.Fristende (Ende Fristkalender argKalender)
 
 /-! ## Umwandlung auf den Hauptgesellschafter (§ 2 Abs 1) -/
 
@@ -165,6 +166,10 @@ theorem eigene_aktien_beispiele :
     * @key p2/abs2/z3/satz4 -/
 def faelligkeit (bekanntmachung : Datum) : Datum := plusMonate bekanntmachung 2
 
+/-- **§ 2 Abs 2 Z 3 Satz 4 mit § 903 ABGB:** Bis wann kann ohne Verzug gezahlt werden? Bis zum Tag der Fälligkeit, an einem Sonntag oder Feiertag bis zum nächsten Werktag. Beim Samstag gibt es zwei mögliche Tage. -/
+def letzterZahltag (k : Fristkalender) (bekanntmachung : Datum) : Ende :=
+  GmbHG.Kapitalherabsetzung54.rahmenOffen54 .abgb903 .art5 k (faelligkeit bekanntmachung).toTag
+
 /-- § 2 Abs 2 Z 3 Satz 5 (Lesart): Die Zinsen in Cent ab dem Tag nach der Beschlussfassung bis zur Fälligkeit: Zinssatz in Basispunkten (Basiszinssatz plus 200), Tage mit 365 Tagen je Jahr, abgerundet.
     * @key p2/abs2/z3/satz5 -/
 def zinsen (abfindung : Nat) (basiszinssatzBp : Nat) (beschluss bekanntmachung : Datum) : Nat :=
@@ -187,24 +192,29 @@ theorem zinsen_monoton_im_basiszins (a b b' : Nat) (s v : Datum) (h : b ≤ b') 
   apply Nat.mul_le_mul_left
   omega
 
-/-- **§ 2 Abs 2 Z 3 Satz 4:** Ist die Barabfindung verjährt, wenn am Tag `klage` geklagt wird? Drei Jahre ab der Fälligkeit. `ediktsdatei` ist der Tag der Bekanntmachung, nötig nur für Eintragungen bis 30. November 2022. `none` für Beschlüsse vor dem 20. Mai 2006 und bei unmöglicher Reihenfolge.
+/-- **§ 2 Abs 2 Z 3 Satz 4:** Ist die Barabfindung verjährt, wenn am Tag `klage` geklagt wird? Drei Jahre ab der Fälligkeit. Verschiebt sich der letzte Zahltag, sind die Tage dazwischen `offen`. `ediktsdatei` ist der Tag der Bekanntmachung, nötig nur für Eintragungen bis 30. November 2022. `none` für Beschlüsse vor dem 20. Mai 2006 und bei unmöglicher Reihenfolge.
     * @key p2/abs2/z3/satz4 -/
 def abfindungVerjaehrt (k : Fristkalender) (beschluss eintragung : Datum) (ediktsdatei : Option Datum) (klage : Datum) (hemmungBehauptet : Bool) : Option Wertung :=
   if Datum.lt beschluss ⟨2006, 5, 20⟩ ∨ Datum.lt eintragung beschluss then none
   else (AustrianLawLean.UGB.FirmenbuchFuehrung.bekanntmachungstag10 eintragung ediktsdatei).map fun b =>
-    AustrianLawLean.ABGB.VerjaehrungKlage.verjaehrtBeiKlage k (faelligkeit b) (plusJahre (faelligkeit b) 3) klage hemmungBehauptet
+    let ab := fun (beginn : Datum) => AustrianLawLean.ABGB.VerjaehrungKlage.verjaehrtBeiKlage k beginn (plusJahre beginn 3) klage hemmungBehauptet
+    if ab (faelligkeit b) = ab (ofTag (letzterZahltag k b).spaet) then ab (faelligkeit b) else .offen
 
-/-- Eingetragen am 2. März 2026: fällig am 2. Mai 2026, einklagbar bis 2. Mai 2029. -/
+/-- Eingetragen am 4. März 2026: fällig am Montag, dem 4. Mai 2026, einklagbar bis 4. Mai 2029. Bei Eintragung am 2. März fällt die Fälligkeit auf einen Samstag; der 3. und 4. Mai 2029 sind dann `offen`. -/
 theorem abfindung_verjaehrung :
     abfindungVerjaehrt (argKalender .offen) ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ none ⟨2029, 5, 2⟩ false = some .nein ∧
-    abfindungVerjaehrt (argKalender .offen) ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ none ⟨2029, 5, 3⟩ false = some .ja ∧
-    abfindungVerjaehrt (argKalender .offen) ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ none ⟨2029, 5, 3⟩ true = some .offen ∧
+    abfindungVerjaehrt (argKalender .offen) ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ none ⟨2029, 5, 4⟩ false = some .offen ∧
+    abfindungVerjaehrt (argKalender .offen) ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ none ⟨2029, 5, 5⟩ false = some .ja ∧
+    abfindungVerjaehrt (argKalender .offen) ⟨2026, 2, 2⟩ ⟨2026, 3, 4⟩ none ⟨2029, 5, 4⟩ false = some .nein ∧
+    abfindungVerjaehrt (argKalender .offen) ⟨2026, 2, 2⟩ ⟨2026, 3, 4⟩ none ⟨2029, 5, 5⟩ false = some .ja ∧
+    abfindungVerjaehrt (argKalender .offen) ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ none ⟨2029, 5, 5⟩ true = some .offen ∧
     abfindungVerjaehrt (argKalender .offen) ⟨2006, 5, 20⟩ ⟨2006, 7, 3⟩ (some ⟨2006, 7, 10⟩) ⟨2009, 9, 10⟩ false = some .nein ∧
-    abfindungVerjaehrt (argKalender .offen) ⟨2006, 5, 20⟩ ⟨2006, 7, 3⟩ (some ⟨2006, 7, 10⟩) ⟨2009, 9, 11⟩ false = some .ja ∧
+    abfindungVerjaehrt (argKalender .offen) ⟨2006, 5, 20⟩ ⟨2006, 7, 3⟩ (some ⟨2006, 7, 10⟩) ⟨2009, 9, 11⟩ false = some .offen ∧
+    abfindungVerjaehrt (argKalender .offen) ⟨2006, 5, 20⟩ ⟨2006, 7, 3⟩ (some ⟨2006, 7, 10⟩) ⟨2009, 9, 12⟩ false = some .ja ∧
     abfindungVerjaehrt (argKalender .offen) ⟨2006, 5, 20⟩ ⟨2006, 7, 3⟩ none ⟨2009, 9, 11⟩ false = none ∧
     abfindungVerjaehrt (argKalender .offen) ⟨2006, 5, 19⟩ ⟨2006, 7, 3⟩ (some ⟨2006, 7, 10⟩) ⟨2009, 9, 11⟩ false = none ∧
     abfindungVerjaehrt (argKalender .offen) ⟨2026, 3, 3⟩ ⟨2026, 3, 2⟩ none ⟨2029, 5, 3⟩ false = none ∧
-    abfindungVerjaehrt (argKalender .offen) ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ none ⟨2029, 5, 3⟩ false = some .ja := by
+    abfindungVerjaehrt (argKalender .offen) ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ none ⟨2029, 5, 5⟩ false = some .ja := by
   decide +kernel
 
 /-! ## Umwandlung in eine Personengesellschaft (§ 5) -/

@@ -69,6 +69,8 @@ import AustrianLawLean.ASVG.Kindeseigenschaft
 import AustrianLawLean.BPraesWG.Wahlvorschlag
 import AustrianLawLean.EuWO.Wahlrecht
 import AustrianLawLean.FLAG.Familienbeihilfe
+import AustrianLawLean.NAG.Titel
+import AustrianLawLean.DSG.Grundrecht
 import AustrianLawLean.GSpG.Spielbank
 import AustrianLawLean.Grundlagen.Vollendung
 import AustrianLawLean.KtnFwG.Dienstpflicht
@@ -116,7 +118,9 @@ import AustrianLawLean.KKJHG.JungeErwachsene
 
 Fassung: RIS, geltende Fassungen am 25. Dezember 2026 (Dokumentnummern der herangezogenen Paragraphen gegen den Stand abgeglichen:
 unverändert; Stichtag: § 223 Abs 2 ASVG, `NOR40134256`). Die Zeilen zu Kindergartenpflicht, Ausgehzeiten, Übernachten, Tieren,
-Hunden, Bestattung und Jugendhilfe sind am 26. Dezember 2026 gegen den Stand abgeglichen (unverändert). Die Wortlaute stehen in den jeweils importierten Modulen. Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+Hunden, Bestattung und Jugendhilfe sind am 26. Dezember 2026 gegen den Stand abgeglichen (unverändert). Die Zeilen zu
+Schulstartgeld, eigenem Antrag auf Familienbeihilfe, Online-Einwilligung, Aufenthaltstitel und Deutschnachweis sind am
+26. Dezember 2026 am RIS-Text gelesen (FLAG §§ 8 und 10, DSG § 4 `NOR40212006`, NAG §§ 19 und 21a `NOR40277981`). Die Wortlaute stehen in den jeweils importierten Modulen. Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Jede Zeile der Tabelle „Altersgrenzen“ der Webseite ist ein Wert von `Zeile`. Das Alter steht einmal (`alter`), der Zeitpunkt einmal
 (`beginn`); zu jeder Zeile beweist ein Satz, dass die Fachfunktion des jeweiligen Moduls genau an diesem Alter wechselt (`wirkt_ab`
@@ -174,6 +178,7 @@ inductive Zeile
   | familienbeihilfeStufe
   | kindergartenpflicht
   | schulbeginn
+  | familienbeihilfeSchulstart
   | genehmigtesGeschaeft
   | fischerkarte
   | elternteilzeit
@@ -196,6 +201,9 @@ inductive Zeile
   | strafmuendig
   | verwaltungsstraf
   | passSelbst
+  | onlineEinwilligung
+  | aufenthaltstitelAusfolgung
+  | deutschVorZuzug
   | schutzUnmuendige
   | alleinflugSegel
   | verfahrenSelbst
@@ -228,6 +236,7 @@ inductive Zeile
   | feuerwerkF2
   | betriebsratWaehlen
   | volksbegehren
+  | familienbeihilfeAntrag
   | rollerHelm
   | aufsichtRad
   | ausgehzeiten
@@ -317,6 +326,7 @@ def alter : Zeile → Nat
   | .familienbeihilfeStufe => 3
   | .kindergartenpflicht => 5
   | .schulbeginn => 6
+  | .familienbeihilfeSchulstart => 6
   | .genehmigtesGeschaeft => 7
   | .fischerkarte => 7
   | .elternteilzeit => 8
@@ -339,6 +349,9 @@ def alter : Zeile → Nat
   | .strafmuendig => 14
   | .verwaltungsstraf => 14
   | .passSelbst => 14
+  | .onlineEinwilligung => 14
+  | .aufenthaltstitelAusfolgung => 14
+  | .deutschVorZuzug => 14
   | .schutzUnmuendige => 14
   | .alleinflugSegel => 14
   | .verfahrenSelbst => 14
@@ -371,6 +384,7 @@ def alter : Zeile → Nat
   | .feuerwerkF2 => 16
   | .betriebsratWaehlen => 16
   | .volksbegehren => 16
+  | .familienbeihilfeAntrag => 16
   | .rollerHelm => 16
   | .aufsichtRad => 16
   | .ausgehzeiten => 16
@@ -517,6 +531,7 @@ def beginn : Zeile → Beginn
   | .gemeindeWaehlbar => .wahltag
   | .arbeitslosUnter25 => .umGeburtstag
   | .geschworene => .jahresbeginn
+  | .familienbeihilfeSchulstart => .jahresbeginn
   | .schulbeihilfe => .umGeburtstag
   | .ivfFrau => .umGeburtstag
   | .eizellenDritter => .umGeburtstag
@@ -538,7 +553,7 @@ def nurAlter : Zeile → Bool
   | .ungeboren | .kindergartenpflicht | .schulbeginn | .grundwehrdienstEnde | .behandlung | .schutz207b | .wehrpflicht | .schulpflichtEnde | .ausbildungspflichtEnde
   | .alkohol | .waehlenEU | .waehlenLandtag | .gemeindeWaehlen | .gemeindeWaehlbar | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
   | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte
-  | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radfahrausweis | .pflegeSpital | .radAllein | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .betriebsratWaehlbar | .gewerbe | .beamte | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung => false
+  | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radfahrausweis | .pflegeSpital | .radAllein | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .betriebsratWaehlbar | .gewerbe | .beamte | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung => false
   | _ => true
 
 /-- Ein Kind im Alter `n` in Ausbildung, ohne Hochschule. -/
@@ -616,6 +631,10 @@ def wirkt : Zeile → Nat → Bool
   | .tierAbgabe, n => !TSchG.Hundehaltung.abgabeVerstoss n false
   | .hundHalten, n => decide (OoeHHG.Hundehaltung.mindestalterHalter ≤ n) && WrTHG.Hundefuehrschein.zulassung n true
   | .hundGefaehrlich, n => decide (BgldLSG.Hundehaltung.mindestalterAuffaellig ≤ n)
+  | .onlineEinwilligung, n => DSG.Grundrecht.einwilligungKindDienste n
+  | .aufenthaltstitelAusfolgung, n => NAG.Titel.persoenlicheAusfolgung n
+  | .deutschVorZuzug, n => !NAG.Titel.unmuendigVomDeutschnachweisBefreit n
+  | .familienbeihilfeAntrag, n => FLAG.Familienbeihilfe.ohneEinwilligungDesVertreters n
   | .jugendhilfeEnde, n => decide (18 ≤ n) && !StKJHG.JungeErwachsene.jungerErwachsener n &&
       !TKJHG.JungeErwachsene.jungerErwachsener n && !KKJHG.JungeErwachsene.jungerErwachsener n &&
       !WKJHG.JungeErwachsene.jungerErwachsener n
@@ -643,12 +662,15 @@ theorem flug_ab (z : Zeile) (h : istFlug z = true) (n : Nat) : wirkt z n = true 
 
 /-- Die am 26. 12. 2026 ergänzten Zeilen mit eigener Altersfunktion. -/
 def istNachgetragen : Zeile → Bool
-  | .ausgehzeiten | .naechtigung | .tierAbgabe | .hundHalten | .hundGefaehrlich | .jugendhilfeEnde => true
+  | .ausgehzeiten | .naechtigung | .tierAbgabe | .hundHalten | .hundGefaehrlich | .jugendhilfeEnde
+  | .onlineEinwilligung | .aufenthaltstitelAusfolgung | .deutschVorZuzug | .familienbeihilfeAntrag => true
   | _ => false
 
-/-- Ausgehzeiten, Übernachten, Haustiere, Hunde und Jugendhilfe wechseln an dem Alter, das die Tabelle nennt. -/
+/-- Online-Einwilligung, Aufenthaltstitel, Deutschnachweis, Familienbeihilfe-Antrag, Ausgehzeiten, Übernachten, Haustiere, Hunde und Jugendhilfe wechseln an dem Alter, das die Tabelle nennt. -/
 theorem nachgetragen_ab (z : Zeile) (h : istNachgetragen z = true) (n : Nat) : wirkt z n = true ↔ alter z ≤ n := by
   cases z <;> simp [istNachgetragen] at h <;> simp only [wirkt, alter]
+  all_goals (try (simp [DSG.Grundrecht.einwilligungKindDienste, NAG.Titel.persoenlicheAusfolgung,
+    NAG.Titel.unmuendigVomDeutschnachweisBefreit, FLAG.Familienbeihilfe.ohneEinwilligungDesVertreters]; done))
   · have e : ∀ l, Jugendschutz.erlaubteZeit l n (Grundlagen.Uhrzeit.um 3 0) = decide (16 ≤ n) := by
       intro l
       rw [Jugendschutz.Uebersicht.ausgehzeit_tabelle]
@@ -742,15 +764,16 @@ theorem wirkt_ab (z : Zeile) (h : nurAlter z = true) (n : Nat) : wirkt z n = tru
 
 /-- Alle Zeilen der Tabelle in der Reihenfolge der Seite. -/
 def alleZeilen : List Zeile :=
-  [.ungeboren, .karenz, .familienbeihilfeStufe, .kindergartenpflicht, .schulbeginn, .genehmigtesGeschaeft,
+  [.ungeboren, .karenz, .familienbeihilfeStufe, .kindergartenpflicht, .schulbeginn, .familienbeihilfeSchulstart, .genehmigtesGeschaeft,
    .fischerkarte, .elternteilzeit, .radfahrausweis, .religionAnhoeren, .pflegeSpital, .religionNichtGegenWillen,
    .fingerabdruck, .radAllein, .feuerwerkF1, .pflegeKind, .radhelm, .leichteArbeit, .eigenesGeld, .dienstvertrag,
    .notarTestament, .religionSelbst, .behandlung, .deliktsfaehig, .strafmuendig, .verwaltungsstraf, .passSelbst,
+   .onlineEinwilligung, .aufenthaltstitelAusfolgung, .deutschVorZuzug,
    .schutzUnmuendige, .alleinflugSegel, .verfahrenSelbst, .abstammungAuskunft, .idAustria, .piercing, .kindersitz,
    .staatsbuergerschaft, .ebikeHelm, .moped, .jugendlich, .schulpflichtEnde, .paragleiter, .feuerwehr,
    .integrationskurs, .waehlenNR, .waehlenEU, .waehlenLandtag, .gemeindeWaehlen, .motorradA1, .traktor,
    .vergehenPrivileg, .schutz207b, .alkohol, .segelschein, .fernpilot, .jagdkarte, .tattoo, .schoenheit, .feuerwerkF2,
-   .betriebsratWaehlen, .volksbegehren, .rollerHelm, .aufsichtRad, .ausgehzeiten, .naechtigung, .tierAbgabe,
+   .betriebsratWaehlen, .volksbegehren, .familienbeihilfeAntrag, .rollerHelm, .aufsichtRad, .ausgehzeiten, .naechtigung, .tierAbgabe,
    .hundHalten, .l17, .wehrpflicht, .privatpilot, .sozialjahr, .volljaehrig, .lehrvertrag, .eigenhaendigTestament,
    .ehe, .waehlbarNR, .auto, .motorradA2, .lkwC1, .spielbank, .tabak, .schusswaffe, .drohneBetreiber, .berufspilot,
    .betriebsratWaehlbar, .gewerbe, .beamte, .lebendspende, .sterbeverfuegung, .keimzellspende, .spitalsbeitrag,
@@ -794,13 +817,13 @@ def abschnitt (z : Zeile) : Abschnitt :=
 def zeilenIn (a : Abschnitt) : List Zeile := alleZeilen.filter fun z => abschnitt z == a
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_bis13 : (zeilenIn .bis13).length = 18 := by decide +kernel
+theorem anzahl_bis13 : (zeilenIn .bis13).length = 19 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_mit14 : (zeilenIn .mit14).length = 18 := by decide +kernel
+theorem anzahl_mit14 : (zeilenIn .mit14).length = 21 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 33 := by decide +kernel
+theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 34 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
 theorem anzahl_mit18 : (zeilenIn .mit18).length = 33 := by decide +kernel
@@ -832,7 +855,7 @@ def thema : Zeile → Thema
   | .ungeboren | .genehmigtesGeschaeft | .religionAnhoeren | .religionNichtGegenWillen | .eigenesGeld |
     .notarTestament | .religionSelbst | .deliktsfaehig | .strafmuendig | .verwaltungsstraf | .schutzUnmuendige |
     .verfahrenSelbst | .abstammungAuskunft | .vergehenPrivileg | .schutz207b | .volljaehrig | .eigenhaendigTestament |
-    .ehe | .bestattung | .jungerErwachsenerEnde | .jugendhilfeEnde | .adoption | .verjaehrung => .familieRecht
+    .ehe | .bestattung | .jungerErwachsenerEnde | .jugendhilfeEnde | .adoption | .verjaehrung | .onlineEinwilligung => .familieRecht
   | .kindergartenpflicht | .schulbeginn | .schulpflichtEnde | .integrationskurs | .lehrvertrag |
     .ausbildungspflichtEnde | .berufsreife => .schuleAusbildung
   | .karenz | .elternteilzeit | .pflegeSpital | .pflegeKind | .leichteArbeit | .dienstvertrag | .jugendlich |
@@ -842,14 +865,14 @@ def thema : Zeile → Thema
     .aufsichtRad | .l17 | .auto | .motorradA2 | .lkwC1 | .motorradAVorbesitz | .lkw | .motorradADirekt | .bus => .verkehr
   | .behandlung | .piercing | .tattoo | .schoenheit | .tabak | .lebendspende | .sterbeverfuegung | .keimzellspende |
     .spitalsbeitrag | .solarium | .sterilisation | .ivfFrau | .eizellenDritter | .ivfPartner => .gesundheitKoerper
-  | .fingerabdruck | .passSelbst | .idAustria | .staatsbuergerschaft | .waehlenNR | .waehlenEU | .waehlenLandtag |
+  | .fingerabdruck | .passSelbst | .aufenthaltstitelAusfolgung | .deutschVorZuzug | .idAustria | .staatsbuergerschaft | .waehlenNR | .waehlenEU | .waehlenLandtag |
     .gemeindeWaehlen | .volksbegehren | .wehrpflicht | .waehlbarNR | .landtagWaehlbar | .gemeindeWaehlbar |
     .geschworene | .bundespraesident | .zivildienstEnde | .grundwehrdienstEnde | .wehrpflichtEnde | .geschworeneEnde => .waehlenStaat
   | .fischerkarte | .feuerwerkF1 | .alleinflugSegel | .paragleiter | .feuerwehr | .alkohol | .segelschein | .fernpilot |
     .jagdkarte | .feuerwerkF2 | .ausgehzeiten | .naechtigung | .tierAbgabe | .hundHalten | .privatpilot | .spielbank |
     .schusswaffe | .drohneBetreiber | .feuerwerkF3 | .wetten | .hundGefaehrlich | .waffenKategorieC |
     .waffenbesitzkarte => .freizeit
-  | .familienbeihilfeStufe | .familienbeihilfeGrund | .mitversicherungOhneGrund | .unterhaltsvorschuss |
+  | .familienbeihilfeStufe | .familienbeihilfeSchulstart | .familienbeihilfeAntrag | .familienbeihilfeGrund | .mitversicherungOhneGrund | .unterhaltsvorschuss |
     .familienbeihilfeEnde | .familienbeihilfeBehindert | .arbeitslosUnter25 | .mitversicherungEnde |
     .waisenpensionEnde | .studienbeihilfe | .schulbeihilfe | .arbeitslos39 | .arbeitslos52 | .schwerarbeit |
     .regelpensionFrauen | .korridor | .regelpensionMaenner | .beamteRuhestand => .geldPension
@@ -1207,6 +1230,12 @@ theorem karenz_bis (o m a g : Bool) (n : Nat) :
   refine ⟨?_, by simp [VKG.Karenz.aufschiebenMoeglich], by simp [VKG.Karenz.aufschiebenMoeglich]⟩
   rw [MSchG.Mutterschutz.karenz_ohne_anderen_anspruch]
   rfl
+
+/-- § 8 Abs 8 FLAG: Die Erhöhung für August gibt es ab dem Jahr, in dem das Kind das sechste Lebensjahr vollendet (bis vor das
+sechzehnte). -/
+theorem familienbeihilfeSchulstart_ab (n : Nat) (h : n < 16) :
+    FLAG.Familienbeihilfe.augustzuschlagNachAlter n = true ↔ alter .familienbeihilfeSchulstart ≤ n := by
+  simp [FLAG.Familienbeihilfe.augustzuschlagNachAlter, alter, h]
 
 /-- § 8 Abs 2 FLAG: Der Grundbetrag steigt genau mit 3 (und dann mit 10 und 19). -/
 theorem familienbeihilfeStufe_ab (n : Nat) :

@@ -75,7 +75,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/AHG/Haftung.lean",
-        "AustrianLawLean/Faelle/Betriebsuntersagung.lean"
+        "AustrianLawLean/Faelle/Betriebsuntersagung.lean",
+        "site/gerichte.md"
       ]
     },
     {
@@ -89,7 +90,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/AHG/Haftung.lean",
-        "AustrianLawLean/Faelle/Betriebsuntersagung.lean"
+        "AustrianLawLean/Faelle/Betriebsuntersagung.lean",
+        "site/gerichte.md"
       ]
     },
     {
