@@ -18,16 +18,18 @@ open AustrianLawLean.FSVG
 
 /-- **Frage:** Ich hatte Ende 2012 eine Anwartschaft aus dem Pensionsfonds der Ziviltechniker und werde mit 55 Jahren
     erwerbsunfähig, habe aber erst 90 Beitragsmonate. Bekomme ich die Besondere Pensionsleistung wegen Berufsunfähigkeit?
-    **Antwort:** Nein, im Modell. Bei Eintritt nach dem 50. Geburtstag braucht es 96 erworbene Beitragsmonate
-    (§ 20d Z 2 lit b FSVG, `bu`). Mit 96 Monaten hängt die Antwort noch davon ab, ob die übrigen Voraussetzungen des GSVG
+    **Antwort:** Nein, im Modell, wenn die Wartezeit nicht entfällt (etwa nach einem Arbeitsunfall). Bei Eintritt nach dem
+    50. Geburtstag braucht es 96 erworbene Beitragsmonate (§ 20d Z 2 lit b FSVG, `bu`). Mit 96 Monaten hängt die Antwort noch davon ab, ob die übrigen Voraussetzungen des GSVG
     vorliegen. -/
-theorem frage_wartezeit : bu true .ja 660 90 = .nein ∧ bu true .ja 660 96 = .ja ∧ bu true .offen 660 96 = .offen := by
+theorem frage_wartezeit :
+    bu true .ja 660 90 .nein = .nein ∧ bu true .ja 660 96 .nein = .ja ∧ bu true .offen 660 96 = .offen := by
   decide
 
 /-- **Frage:** Gilt die Wartezeit von 96 Monaten auch, wenn ich mit 45 erwerbsunfähig werde?
-    **Antwort:** Offen. Die Zahl steht nur für den Eintritt nach dem 50. Geburtstag im Gesetz (§ 20d Z 2 lit b FSVG); für
-    davor verweist es auf die Voraussetzungen der Erwerbsunfähigkeitspension nach dem GSVG, die das Modell nicht rechnet. -/
-theorem frage_wartezeit_vor_50 : bu true .ja 540 120 = .offen := by decide
+    **Antwort:** Nein. Die 96 Monate stehen nur für den Eintritt nach dem 50. Geburtstag (§ 20d Z 2 lit b FSVG); davor
+    gelten die Voraussetzungen der Erwerbsunfähigkeitspension nach dem GSVG samt dessen Wartezeit, die das Modell als
+    Eingabe nimmt. -/
+theorem frage_wartezeit_vor_50 : bu true .ja 540 60 .nein = .ja ∧ bu true .nein 540 120 = .nein := by decide
 
 /-- **Frage:** Ich habe eine Leistung des Pensionsfonds bezogen, der Feststellungsbescheid kam erst im März 2014, weil die
     Voraussetzungen erst dann vorlagen. Bekomme ich die Besondere Pensionsleistung erst ab einem späteren Tag als dem 1. Februar 2014?
@@ -47,11 +49,11 @@ theorem frage_eigenpension :
     pvMitUebergang { Pflichtversicherung.musterApotheker with gruppe := .ziviltechniker } true .keine =
       .nichtVersichert := eigenpension2013_schlaegt_offen _ rfl _
 
-/-- **Frage:** Ich bin neu in die Kranken- und Unfallversicherung der Selbständigen einbezogen worden und habe meine
+/-- **Frage:** Ich bin in die Kranken- oder Unfallversicherung nach dem FSVG einbezogen worden und habe meine
     private Versicherung für ein ganzes Jahr im Voraus bezahlt. Bekomme ich nach der Kündigung den Rest zurück?
     **Antwort:** Nein, nach dem Wortlaut: Prämien für die Zeit nach dem Erlöschen sind nicht zu erstatten (§ 18 Abs 1 Satz 2
-    FSVG, `praemien_nie_erstattet`). -/
-theorem frage_praemien : ∀ bezahlt, praemienErstattung bezahlt = 0 := fun b => (praemien_nie_erstattet b b).2
+    FSVG, `praemien_nie_erstattet`; die Bestimmung steht im Übergangsrecht). -/
+theorem frage_praemien : ∀ bezahlt, praemienErstattung true bezahlt = some 0 := praemien_nie_erstattet
 
 /-- **Frage:** Ich wurde am 15. Februar 2026 pflichtversichert. Kann ich meinen privaten Vertrag noch am 17. August 2026
     kündigen?
@@ -61,7 +63,7 @@ theorem frage_praemien : ∀ bezahlt, praemienErstattung bezahlt = 0 := fun b =>
 theorem frage_kuendigung : kuendigungRechtzeitig kalender2026 Regel.zivilrecht ⟨2026, 2, 15⟩ ⟨2026, 8, 17⟩ = .ja := by
   decide +kernel
 
-/-- **Frage:** Ich wurde am 15. Februar 2026 einbezogen. Ist meine Anmeldung am 17. August 2026 noch rechtzeitig?
+/-- **Frage:** Angenommen, § 17 gilt für meine Einbeziehung am 15. Februar 2026. Ist meine Anmeldung am 17. August 2026 noch rechtzeitig?
     **Antwort:** Offen. Die sechs Monate enden rechnerisch am 15. August (Samstag, Feiertag); ob sich das Ende für diese
     Meldung verschiebt, sagt § 17 FSVG nicht. -/
 theorem frage_anmeldung : anmeldungRechtzeitig kalender2026 .avg33 ⟨2026, 2, 15⟩ ⟨2026, 8, 17⟩ = .offen :=

@@ -58,13 +58,13 @@ Keine aus Rechtsprechung oder Materialien belegt.
 ## Befunde
 
 * **Wartezeit bei Berufsunfähigkeit (`bu_wartezeit_grenze`):** Tritt die Erwerbsunfähigkeit nach dem 50. Geburtstag ein,
-  braucht es 96 erworbene Beitragsmonate. Für den Eintritt davor nennt § 20d Z 2 lit b keine Zahl; das Modell gibt dort
-  `offen` (das Gesetz verweist auf die Voraussetzungen der Erwerbsunfähigkeitspension nach dem GSVG).
-* **Späterer Feststellungsbescheid (`beginn_nie_vor_februar_2014`):** Wird der Bescheid erst nach dem 1. Februar 2014
-  erlassen, weil seine Voraussetzungen erst später erfüllt waren, beginnt die Leistung am folgenden Monatsersten, nie
-  rückwirkend.
-* **Witwen- und Witwerpension (`hinterbliebene_hoechstens_bemessung`):** Der Hundertsatz ist einheitlich 60, abweichend
-  von der Staffel des § 145 Abs 2 GSVG.
+  braucht es 96 erworbene Beitragsmonate, außer die Wartezeit entfällt nach § 120 Abs 2 GSVG (Lesart). Für den Eintritt
+  davor gelten die Voraussetzungen der Erwerbsunfähigkeitspension nach dem GSVG samt dessen Wartezeit.
+* **Späterer Feststellungsbescheid (`beginn_beispiele`, `beginn_nie_vor_februar_2014`):** Wird der Bescheid erst nach dem
+  1. Februar 2014 erlassen, weil seine Voraussetzungen erst später erfüllt waren, beginnt die Leistung am Monatsersten
+  nach der Bescheiderlassung; vor dem 1. Februar 2014 beginnt sie nie.
+* **Witwen- und Witwerpension (`witwenpension_beispiel`):** Der Hundertsatz ist einheitlich 60, abweichend von § 145 Abs 2
+  GSVG; sie ist nie höher als ihre Bemessung (`hinterbliebene_hoechstens_bemessung`).
 
 **Annahmen:** (1) Beträge sind Cent; die Rundung regelt das Gesetz nicht, das Modell rundet ab (Lesart). (2) Alter in
 vollendeten Monaten am jeweils maßgeblichen Tag; der Geburtstag wird nicht berechnet. (3) Ob eine Anwartschaft oder
@@ -78,6 +78,13 @@ Leistung bestanden hat und was der Feststellungsbescheid ausweist, sind Eingaben
   § 29 Abs 5 des Statuts.
 * @nicht-modelliert 10008423/p20c/z1: Höhe: der Betrag steht im Feststellungsbescheid, keine eigene Rechnung.
 * @nicht-modelliert 10008423/p20c/z2: Verweis auf die Bezugs- und Anpassungsbestimmungen des GSVG.
+* @nicht-modelliert 10008423/p20d/z1/lita: Art der Leistung, aus dem Bescheid.
+* @nicht-modelliert 10008423/p20d/z1/litb: Leistungshöhe aus dem Bescheid.
+* @nicht-modelliert 10008423/p20d/z1/litc: Alter zum Stichtag (Eingabe der Ermittlung).
+* @nicht-modelliert 10008423/p20d/z1/litd: Verminderung laut Bescheid.
+* @nicht-modelliert 10008423/p20d/z1/lite: Veränderung laut Bescheid.
+* @nicht-modelliert 10008423/p20d/z1/litg: Aufwertung nach § 20f.
+* @nicht-modelliert 10008423/p33/abs3/satz2: Anwendung der §§ 119 und 119a Abs 2 GSVG.
 * @nicht-modelliert 10008423/p20f/t1: Aufwertung nach § 30 des Statuts der Wohlfahrtseinrichtungen (nicht im RIS).
 * @nicht-modelliert 10008423/p33/abs1: Inkrafttreten, im Kopf berücksichtigt.
 * @nicht-modelliert 10008423/p33/abs2: Außerkrafttreten des § 20b.
@@ -137,8 +144,8 @@ theorem beginn_nie_vor_februar_2014 (spaet : Bool) (t : Datum) (h1 : 1 ≤ t.mon
 example : Datum.le leistungsbeginn (beginn true ⟨2015, 12, 20⟩) = true :=
   beginn_nie_vor_februar_2014 true ⟨2015, 12, 20⟩ (by decide) (by decide)
 
-/-- § 33 Abs 8: Die übernommenen Leistungen nach § 20c sind erstmals mit 1. Jänner 2015 anzupassen. Ergebnis: Ist am
-    Anpassungstag schon eine Anpassung vorzunehmen?
+/-- § 33 Abs 8: Die übernommenen Leistungen nach § 20c sind erstmals mit 1. Jänner 2015 anzupassen. Ergebnis: Schließt
+    Abs 8 eine Anpassung zum Tag `tag` nicht mehr aus? (Ob und wie angepasst wird, sagen die GSVG-Regeln.)
     @key 10008423/p33/abs8 -/
 def anpassungAb2015 (tag : Datum) : Bool := Datum.le ⟨2015, 1, 1⟩ tag
 
@@ -192,47 +199,64 @@ example : alterspension true 800 780 ⟨2026, 1, 1⟩ = some true :=
   alterspension_monoton true 780 800 780 ⟨2026, 1, 1⟩ (by decide) (by decide)
 
 /-- § 20d Z 2 lit b: Berufsunfähigkeitspension als Besondere Pensionsleistung. Sie setzt eine Anwartschaft voraus und die
-    Anspruchsvoraussetzungen der Erwerbsunfähigkeitspension nach dem GSVG (`gsvg`). Tritt die Erwerbsunfähigkeit nach
-    Vollendung des 50. Lebensjahres ein (`alterMonate` ≥ 600, Lesart: am Tag der Vollendung zählt schon), sind 96
-    erworbene Beitragsmonate die Wartezeit. Für den Eintritt davor nennt der Satz keine Zahl: `offen`, außer die
-    GSVG-Voraussetzungen fehlen.
+    Anspruchsvoraussetzungen der Erwerbsunfähigkeitspension nach dem GSVG (`gsvg`). Der „wobei“-Satz ändert nur eines:
+    Tritt die Erwerbsunfähigkeit nach Vollendung des 50. Lebensjahres ein (`alterMonate` ≥ 600, Lesart: am Tag der
+    Vollendung zählt schon), ist die Wartezeit 96 erworbene Beitragsmonate. Darunter gelten die Voraussetzungen des GSVG
+    samt dessen Wartezeit (in `gsvg` enthalten); ab 600 Monaten Alter ist in `gsvg` die Wartezeit nicht mitgemeint. Ob die
+    Wartezeit entfällt (§ 120 Abs 2 GSVG, etwa Folge eines Arbeitsunfalls oder einer Berufskrankheit), ist `entfaellt`
+    (**Lesart:** der Entfall gilt auch für die 96 Monate).
     @key 10008423/p20d/z2 -/
-def bu (anwartschaft : Bool) (gsvg : Wertung) (alterMonate beitragsmonate : Nat) : Wertung :=
+def bu (anwartschaft : Bool) (gsvg : Wertung) (alterMonate beitragsmonate : Nat) (entfaellt : Wertung := .offen) :
+    Wertung :=
   if !anwartschaft then .nein
-  else if 600 ≤ alterMonate then
-    if beitragsmonate < 96 then .nein else gsvg
-  else if gsvg = .nein then .nein else .offen
+  else if 600 ≤ alterMonate ∧ beitragsmonate < 96 then Wertung.und entfaellt gsvg
+  else gsvg
 
-/-- § 20d Z 2 lit b, beide Seiten der Grenzen: 95 Monate nein, 96 ja (bei erfüllten GSVG-Voraussetzungen); mit 49 Jahren
-    und 11 Monaten (599 Monate) offen. -/
+/-- § 20d Z 2 lit b, beide Seiten der Grenzen: mit 50 Jahren (600 Monate) und 95 Beitragsmonaten ohne Entfall der
+    Wartezeit nein, mit 96 ja; mit Entfall auch bei 0 Monaten ja; ist der Entfall offen, bleibt es offen; mit 599 Monaten
+    Alter entscheiden allein die GSVG-Voraussetzungen. -/
 theorem bu_wartezeit_grenze :
-    bu true .ja 600 95 = .nein ∧ bu true .ja 600 96 = .ja ∧ bu true .ja 599 200 = .offen ∧
-    bu true .nein 599 200 = .nein ∧ bu false .ja 600 200 = .nein ∧ bu true .offen 600 96 = .offen := by decide
+    bu true .ja 600 95 .nein = .nein ∧ bu true .ja 600 96 .nein = .ja ∧ bu true .ja 600 0 .ja = .ja ∧
+    bu true .ja 600 95 = .offen ∧ bu true .ja 599 0 .nein = .ja ∧ bu true .nein 599 200 = .nein ∧
+    bu false .ja 600 200 = .nein ∧ bu true .offen 600 96 = .offen := by decide
 
 /-- § 20d Z 2 lit b: Ohne Anwartschaft gibt es die Besondere Pensionsleistung in keinem Fall (für alle Eingaben). -/
-theorem bu_ohne_anwartschaft (g : Wertung) (a m : Nat) : bu false g a m = .nein := by
+theorem bu_ohne_anwartschaft (g e : Wertung) (a m : Nat) : bu false g a m e = .nein := by
   simp [bu]
 
-example : bu false .ja 700 300 = .nein := bu_ohne_anwartschaft .ja 700 300
+example : bu false .ja 700 300 .ja = .nein := bu_ohne_anwartschaft .ja .ja 700 300
 
-/-- § 20d Z 1 lit f: Die im Bescheid ausgewiesene Mindestpension bei Berufsunfähigkeit gebührt nur, wenn die
-    Berufsbefugnis als Ziviltechniker zum Stichtag aufrecht ist. Ergebnis: der ausgewiesene Betrag in Cent, `none`, wenn
-    der Bescheid keine ausweist oder die Befugnis nicht aufrecht ist. Die Anrechnung nach § 29 Abs 5 des Statuts ist nicht
-    gerechnet.
-    @key 10008423/p20d/z1 -/
-def mindestpension (bescheid : Option Nat) (befugnisAufrecht : Bool) : Option Nat :=
-  if befugnisAufrecht then bescheid else none
+/-- § 20d Z 1 lit f: Die im Bescheid ausgewiesene Mindestpension bei Berufsunfähigkeit kommt nur in Betracht, wenn ein
+    Anspruch auf die Berufsunfähigkeitspension besteht (`anspruch`, siehe `bu`) und die Berufsbefugnis als Ziviltechniker
+    zum Stichtag aufrecht ist. Ergebnis: der ausgewiesene Betrag in Cent **vor** der Anrechnung nach § 29 Abs 5 des
+    Statuts (nicht gerechnet), `none`, wenn eine Voraussetzung fehlt oder der Bescheid keine ausweist.
+    @key 10008423/p20d/z1/litf -/
+def mindestpensionVorAnrechnung (anspruch : Bool) (bescheid : Option Nat) (befugnisAufrecht : Bool) : Option Nat :=
+  if anspruch && befugnisAufrecht then bescheid else none
 
 /-- § 20d Z 1 lit f, Beispiele. -/
 theorem mindestpension_beispiele :
-    mindestpension (some 90000) true = some 90000 ∧ mindestpension (some 90000) false = none ∧
-    mindestpension none true = none := by decide
+    mindestpensionVorAnrechnung true (some 90000) true = some 90000 ∧
+    mindestpensionVorAnrechnung true (some 90000) false = none ∧
+    mindestpensionVorAnrechnung false (some 90000) true = none ∧
+    mindestpensionVorAnrechnung true none true = none := by decide
 
 /-! ## § 20e: Hinterbliebene -/
 
+/-- § 20e Satz 1: Anspruch auf eine Besondere Hinterbliebenenpensionsleistung haben Hinterbliebene (§§ 136 bis 138 GSVG,
+    `hinterbliebene`) einer anspruchsberechtigten Person nach § 20c oder einer anwartschaftsberechtigten nach § 20d.
+    @key 10008423/p20e/t1/satz1 -/
+def hinterbliebenenAnspruch (hinterbliebene anspruch20c anwartschaft20d : Bool) : Bool :=
+  hinterbliebene && (anspruch20c || anwartschaft20d)
+
+/-- § 20e Satz 1, Beispiele. -/
+theorem hinterbliebenenAnspruch_beispiele :
+    hinterbliebenenAnspruch true true false = true ∧ hinterbliebenenAnspruch true false true = true ∧
+    hinterbliebenenAnspruch true false false = false ∧ hinterbliebenenAnspruch false true true = false := by decide
+
 /-- § 20e Satz 2: Die Witwen(Witwer)pension wird mit einheitlich 60 Hundertsätzen aus der Bemessung des
     Feststellungsbescheids berechnet (Cent, abgerundet: Lesart).
-    @key 10008423/p20e/t1 -/
+    @key 10008423/p20e/t1/satz2 -/
 def witwenpension (bemessungCent : Nat) : Nat := bemessungCent * 60 / 100
 
 /-- § 20e: Beispiel: aus 2 000,00 Euro Bemessung 1 200,00 Euro. -/
