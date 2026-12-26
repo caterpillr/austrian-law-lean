@@ -21,6 +21,136 @@
       "dateien": [
         "AustrianLawLean/NOeMSchG/Schulgeld.lean"
       ]
+    },
+    {
+      "kurz": "NÖ MSchG 2000",
+      "gesetzesnummer": "20000771",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40070531",
+      "hash": "sha256:c2c2e7c7ad117b00d67a78ab8400d89f7feae414b7919e741b7303dd3fd4adc8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeMSchG/Foerderung2027.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ MSchG 2000",
+      "gesetzesnummer": "20000771",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40070535",
+      "hash": "sha256:f4694b83ab3e048f7a7ddf7810d23dfbf261dede53a7383f2a6e1ba15ea39220",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeMSchG/Statut.lean"
+      ],
+      "historisch": [
+        "LNO40007244"
+      ]
+    },
+    {
+      "kurz": "NÖ MSchG 2000",
+      "gesetzesnummer": "20000771",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LNO40070538",
+      "hash": "sha256:286c07fb62d16d4945dc7a6b63e5182e22ae00920d79748a59f47fff89c36ea9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeMSchG/Statut.lean"
+      ],
+      "historisch": [
+        "LNO40007247"
+      ]
+    },
+    {
+      "kurz": "NÖ MSchG 2000",
+      "gesetzesnummer": "20000771",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40070540",
+      "hash": "sha256:87e02dfa99a315992f740b01116a4a0a4673ae79407a7654c7f88e5930060870",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeMSchG/Statut.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ MSchG 2000",
+      "gesetzesnummer": "20000771",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40007251",
+      "hash": "sha256:b59336e390bfe91f66e4899df60c2e69ebbd3bda99c313a7888cda6eeee25426",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeMSchG/Foerderung.lean",
+        "AustrianLawLean/NOeMSchG/Foerderung2027.lean"
+      ],
+      "bekannt": [
+        "LNO40070542"
+      ]
+    },
+    {
+      "kurz": "NÖ MSchG 2000",
+      "gesetzesnummer": "20000771",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LNO40007252",
+      "hash": "sha256:dd2a1624cab85b01992e0c3737ee33f1d6ef43500eb712513286e9112e5c6f4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeMSchG/Foerderung.lean",
+        "AustrianLawLean/NOeMSchG/Foerderung2027.lean"
+      ],
+      "bekannt": [
+        "LNO40070543"
+      ]
+    },
+    {
+      "kurz": "NÖ MSchG 2000",
+      "gesetzesnummer": "20000771",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LNO40073469",
+      "hash": "sha256:7b1225cd662edbf22fe979193209e50659ae0e6637de2811352497ff02f37eb1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeMSchG/Foerderung2027.lean"
+      ],
+      "bekannt": [
+        "LNO40070545"
+      ]
+    },
+    {
+      "kurz": "NÖ MSchG 2000",
+      "gesetzesnummer": "20000771",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LNO40070546",
+      "hash": "sha256:98e71f6ebf6cd41362afd372571c7e25bd07ab964931cb9574af1d0deea3412e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeMSchG/Foerderung.lean",
+        "AustrianLawLean/NOeMSchG/Foerderung2027.lean"
+      ]
     }
   ]
 }

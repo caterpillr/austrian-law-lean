@@ -18,6 +18,51 @@
       "dateien": [
         "AustrianLawLean/KtnMSchG/Schulgeld.lean"
       ]
+    },
+    {
+      "kurz": "K-MSchG 2012",
+      "gesetzesnummer": "20000243",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40007610",
+      "hash": "sha256:0fe16730aa7f383c4bd8110339378b0ecdc3ddc4d3391a8eba94294008c95798",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnMSchG/Finanzierung.lean"
+      ]
+    },
+    {
+      "kurz": "K-MSchG 2012",
+      "gesetzesnummer": "20000243",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40010278",
+      "hash": "sha256:be750cd29916b1b3ac991c3f345eb0af2a5c6385395788b3d318662384494836",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnMSchG/Finanzierung.lean"
+      ],
+      "historisch": [
+        "LKT40007615"
+      ]
+    },
+    {
+      "kurz": "K-MSchG 2012",
+      "gesetzesnummer": "20000243",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40007622",
+      "hash": "sha256:04c430dcfaf0b3d8bd4ea79aa3b75e80da68f725da98bff157a337b67a2fe2d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnMSchG/Finanzierung.lean"
+      ]
     }
   ]
 }

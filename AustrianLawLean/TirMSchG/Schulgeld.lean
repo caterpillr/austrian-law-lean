@@ -29,9 +29,9 @@ Lesarten (der Wortlaut entscheidet sie nicht):
 * **Einnahmen ohne Vertrag:** Abs 4 verteilt die Einnahmen nur an die am Vertrag beteiligten Gemeinden. Wie es ohne Vertrag ist, regelt
   Abs 4 nicht. Das Modell rechnet nur die Aufteilung zwischen beteiligten Gemeinden; das Land erhält nach Abs 4 nichts davon.
 
-Nicht modelliert: Aufnahme, Anmeldung und Reihung (§ 8), Musikschulplan (§ 2), Gemeindebeitrag zum Schulaufwand (§ 6), Richtlinien für die
-Landesmusikschulen (§ 11), Förderung von Gemeindemusikschulen einschließlich des Schulgeldes in gleicher Höhe (§ 13 mit Richtlinien),
-Musikschulbeirat (§ 18 ff.).
+Nicht modelliert: Aufnahme, Anmeldung und Reihung (§ 8), Musikschulplan (§ 2), Richtlinien für die Landesmusikschulen (§ 11),
+Musikschulbeirat (§ 18 ff.). Gemeindevertrag, Personalersatz und Förderung von Gemeindemusikschulen (§§ 4, 6, 12 bis 14) stehen in
+`TirMSchG/Foerderung.lean`.
 
 ## Geltungsbeginn
 
