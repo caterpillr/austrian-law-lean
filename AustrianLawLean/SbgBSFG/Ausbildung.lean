@@ -37,15 +37,24 @@ Suche im RIS am 26. 12. 2026 (siehe `SbgBSFG.Umfang`): keine Entscheidung zum Sa
 
 ## Befunde
 
-* **Die sechs Wochen sind keine eigene Zulassungsbedingung zur Prüfung (`pruefung_praxis_offen`):** § 9 Abs 4 verlangt nur die
+* **Ob die sechs Wochen Zulassungsbedingung zur Prüfung sind, ist offen (`pruefung_praxis_offen`):** § 9 Abs 4 verlangt nur die
   Teilnahme am Lehrgang; die Praxis nennt Abs 1 als Pflicht „während der Zeit der Ausbildung“. Ob eine Teilnahme ohne die volle
   Praxis zählt, sagt der Text nicht; das Modell gibt dort `offen`.
-* **Das 18. Lebensjahr ist mit dem Geburtstag vollendet (`lehrgang_alter_grenze`):** **Lesart** (§ 902 ABGB): Die Frist endet am Tag
-  vor dem Geburtstag. Bei einem Geburtstag am 29. Februar ist der 28. Februar eines Nichtschaltjahres offen.
-* **Die Praxis eines Canyoningführeranwärters zählt nur unter unmittelbarer Leitung und Aufsicht (`canyoning_praxis_grenze`).**
+* **Das 18. Lebensjahr ist mit dem Geburtstag vollendet (`lehrgang_alter_grenze`):** **Lesart** wie in § 903 Satz 1 ABGB: Das Recht besteht mit dem Anfang des Geburtstags. Bei einem Geburtstag am 29. Februar ist der 28. Februar eines Nichtschaltjahres offen.
+* **Canyoningpraxis (`canyoning_praxis_grenze`):** mindestens zwei Wochen; dass sie unter unmittelbarer Leitung und Aufsicht stehen muss, ist Teil der Eingabe.
+
+## Lesarten
+
+* **Praxisdauer:** Sechs bzw. zwei Wochen werden als Kalenderdauer der Tätigkeit (42 bzw. 14 Tage vom Beginn bis zum Ende) gezählt,
+  nicht als Zahl der Einsatztage; der Text sagt es nicht.
+* **Richtlinien:** §§ 9 und 10 nennen nur notwendige Bedingungen; die näheren Zulassungsanforderungen stehen nach § 8 Abs 3 und 5
+  in Richtlinien des Verbands, die das Modell nicht kennt. Sie sind eine Eingabe (`richtlinien`).
 
 ## Nicht modelliert
 
+* § 32 Abs 4 (die Ausbildung der Sportakademie des Bundes gilt zwei Jahre nach Erlass der Richtlinien als Ausbildung nach diesem
+  Gesetz): `teilgenommen` der Prüfungszulassung umfasst diesen Altfall nicht.
+* @nicht-modelliert p8/abs1: Grundsatz, dass Kenntnisse in Lehrgängen erworben und durch Prüfungen nachgewiesen werden; keine eigene Rechenregel.
 * § 8 Abs 2 Satz 2 wird nur als Befugnis zum Absehen geführt; Abs 3 (Inhalt, Methode, Dauer der Lehrgänge in Richtlinien) und
   Abs 5 (Inhalt der Prüfungsrichtlinien) sind Verbandsautonomie ohne Rechenregel außer der Genehmigung.
 * § 9 Abs 2 und Abs 6, § 10 Abs 2 und Abs 6: Lehrstoff und Prüfungsgegenstände (Katalog).
@@ -75,36 +84,38 @@ def achtzehnVollendet (geburt tag : Datum) : Wertung :=
 sind beide notwendig („nur … die“); eine bestandene Eignungsprüfung ist der Nachweis.
 @key p9/abs3
 @key p10/abs3 -/
-def lehrgangZulassung (geburt tag : Datum) (eignungspruefungBestanden : Bool) : Option Wertung :=
-  ab tag (if !eignungspruefungBestanden then .nein else achtzehnVollendet geburt tag)
+def lehrgangZulassung (geburt tag : Datum) (eignungspruefungBestanden : Bool) (richtlinien : Wertung) : Option Wertung :=
+  ab tag (if !eignungspruefungBestanden then .nein else Wertung.und (achtzehnVollendet geburt tag) richtlinien)
 
 /-- Beide Seiten des Geburtstags; ohne Eignungsprüfung nie. -/
 theorem lehrgang_alter_grenze :
-    lehrgangZulassung ⟨2008, 6, 15⟩ ⟨2026, 6, 14⟩ true = some .nein ∧
-    lehrgangZulassung ⟨2008, 6, 15⟩ ⟨2026, 6, 15⟩ true = some .ja ∧
-    lehrgangZulassung ⟨2008, 6, 15⟩ ⟨2026, 6, 15⟩ false = some .nein ∧
-    lehrgangZulassung ⟨2008, 2, 29⟩ ⟨2026, 2, 27⟩ true = some .nein ∧
-    lehrgangZulassung ⟨2008, 2, 29⟩ ⟨2026, 2, 28⟩ true = some .offen ∧
-    lehrgangZulassung ⟨2008, 2, 29⟩ ⟨2026, 3, 1⟩ true = some .ja ∧
-    lehrgangZulassung ⟨1990, 1, 1⟩ ⟨2011, 3, 31⟩ true = none := by decide +kernel
+    lehrgangZulassung ⟨2008, 6, 15⟩ ⟨2026, 6, 14⟩ true .ja = some .nein ∧
+    lehrgangZulassung ⟨2008, 6, 15⟩ ⟨2026, 6, 15⟩ true .ja = some .ja ∧
+    lehrgangZulassung ⟨2008, 6, 15⟩ ⟨2026, 6, 15⟩ false .ja = some .nein ∧
+    lehrgangZulassung ⟨2008, 2, 29⟩ ⟨2026, 2, 27⟩ true .ja = some .nein ∧
+    lehrgangZulassung ⟨2008, 2, 29⟩ ⟨2026, 2, 28⟩ true .ja = some .offen ∧
+    lehrgangZulassung ⟨2008, 2, 29⟩ ⟨2026, 3, 1⟩ true .ja = some .ja ∧
+    lehrgangZulassung ⟨1990, 1, 1⟩ ⟨2011, 3, 31⟩ true .ja = none ∧
+    lehrgangZulassung ⟨1990, 1, 1⟩ ⟨2026, 1, 1⟩ true .offen = some .offen ∧
+    lehrgangZulassung ⟨1990, 1, 1⟩ ⟨2026, 1, 1⟩ true .nein = some .nein := by decide +kernel
 
 /-! ## Praxis (§ 9 Abs 1, § 10 Abs 1) -/
 
-/-- § 9 Abs 1 Satz 3: mindestens sechs Wochen, das sind 42 Tage Tätigkeit als Berg- und Schiführeranwärter während der Ausbildung.
+/-- § 9 Abs 1 Satz 3: mindestens sechs Wochen, gezählt als Kalenderdauer von 42 Tagen (Lesart).
 @key p9/abs1/satz3 -/
-def anwaerterPraxisErfuellt (tag : Datum) (tageTaetigkeit : Nat) : Option Bool :=
-  ab tag (decide (42 ≤ tageTaetigkeit))
+def anwaerterPraxisErfuellt (tag : Datum) (dauerTage : Nat) : Option Bool :=
+  ab tag (decide (42 ≤ dauerTage))
 
 /-- Beide Seiten der sechs Wochen. -/
 theorem anwaerter_praxis_grenze :
     anwaerterPraxisErfuellt ⟨2026, 1, 1⟩ 41 = some false ∧ anwaerterPraxisErfuellt ⟨2026, 1, 1⟩ 42 = some true := by decide
 
 /-- § 10 Abs 1 Sätze 3 und 4: mindestens zwei Wochen Canyoningpraxis unter unmittelbarer Leitung und Aufsicht eines Canyoningführers;
-`tageUnterAufsicht` sind nur die Tage, an denen diese Aufsicht bestand.
+`dauerAufsichtTage` ist die Kalenderdauer der Praxis unter dieser Aufsicht (Lesart).
 @key p10/abs1/satz3
 @key p10/abs1/satz4 -/
-def canyoningPraxisErfuellt (tag : Datum) (tageUnterAufsicht : Nat) : Option Bool :=
-  ab tag (decide (14 ≤ tageUnterAufsicht))
+def canyoningPraxisErfuellt (tag : Datum) (dauerAufsichtTage : Nat) : Option Bool :=
+  ab tag (decide (14 ≤ dauerAufsichtTage))
 
 /-- Beide Seiten der zwei Wochen. -/
 theorem canyoning_praxis_grenze :
@@ -116,28 +127,28 @@ theorem canyoning_praxis_grenze :
 /-- § 9 Abs 4: Zulassung zur Berg- und Schiführerprüfung. Ohne Teilnahme am Lehrgang nein. Ob eine Teilnahme ohne die volle Praxis
 genügt, ist offen.
 @key p9/abs4 -/
-def bergfuehrerPruefungZulassung (tag : Datum) (teilgenommen : Bool) (tageTaetigkeit : Nat) : Option Wertung :=
-  ab tag (if !teilgenommen then .nein else if tageTaetigkeit < 42 then .offen else .ja)
+def bergfuehrerPruefungZulassung (tag : Datum) (teilgenommen : Bool) (dauerTage : Nat) (richtlinien : Wertung) : Option Wertung :=
+  ab tag (if !teilgenommen then .nein else Wertung.und (if dauerTage < 42 then .offen else .ja) richtlinien)
 
 /-- § 10 Abs 4: ebenso für die Canyoningführerprüfung.
 @key p10/abs4 -/
-def canyoningPruefungZulassung (tag : Datum) (teilgenommen : Bool) (tageUnterAufsicht : Nat) : Option Wertung :=
-  ab tag (if !teilgenommen then .nein else if tageUnterAufsicht < 14 then .offen else .ja)
+def canyoningPruefungZulassung (tag : Datum) (teilgenommen : Bool) (dauerAufsichtTage : Nat) (richtlinien : Wertung) : Option Wertung :=
+  ab tag (if !teilgenommen then .nein else Wertung.und (if dauerAufsichtTage < 14 then .offen else .ja) richtlinien)
 
 /-- Die Praxis allein genügt nie, die Teilnahme ohne Praxis bleibt offen. -/
 theorem pruefung_praxis_offen :
-    bergfuehrerPruefungZulassung ⟨2026, 1, 1⟩ true 41 = some .offen ∧
-    bergfuehrerPruefungZulassung ⟨2026, 1, 1⟩ true 42 = some .ja ∧
-    bergfuehrerPruefungZulassung ⟨2026, 1, 1⟩ false 100 = some .nein ∧
-    canyoningPruefungZulassung ⟨2026, 1, 1⟩ true 13 = some .offen ∧
-    canyoningPruefungZulassung ⟨2026, 1, 1⟩ true 14 = some .ja ∧
-    canyoningPruefungZulassung ⟨2026, 1, 1⟩ false 100 = some .nein := by decide
+    bergfuehrerPruefungZulassung ⟨2026, 1, 1⟩ true 41 .ja = some .offen ∧
+    bergfuehrerPruefungZulassung ⟨2026, 1, 1⟩ true 42 .ja = some .ja ∧
+    bergfuehrerPruefungZulassung ⟨2026, 1, 1⟩ false 100 .ja = some .nein ∧
+    canyoningPruefungZulassung ⟨2026, 1, 1⟩ true 13 .ja = some .offen ∧
+    canyoningPruefungZulassung ⟨2026, 1, 1⟩ true 14 .ja = some .ja ∧
+    canyoningPruefungZulassung ⟨2026, 1, 1⟩ false 100 .ja = some .nein ∧
+    bergfuehrerPruefungZulassung ⟨2026, 1, 1⟩ true 42 .nein = some .nein := by decide
 
 /-! ## Verband und Prüfungskommission (§ 8) -/
 
 /-- § 8 Abs 1 und 2: Darf der Verband von der Durchführung eines Ausbildungslehrgangs absehen? Nur wenn die Interessierten an einer
 Ausbildung einer anderen Einrichtung teilnehmen können und diese samt Prüfungen von der Landesregierung allgemein anerkannt ist.
-@key p8/abs1
 @key p8/abs2 -/
 def lehrgangEntfallDarf (tag : Datum) (teilnahmeMoeglich allgemeinAnerkannt : Bool) : Option Bool :=
   ab tag (teilnahmeMoeglich && allgemeinAnerkannt)

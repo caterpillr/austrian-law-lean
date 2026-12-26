@@ -50,12 +50,19 @@ Suche im RIS am 26. 12. 2026 (siehe `SbgBSFG.Umfang`): keine Entscheidung zum Sa
 
 ## Nicht modelliert
 
+* @nicht-modelliert p17/abs1: Übergabe des Abzeichens durch den Verband; der Name auf dem Abzeichen ist Tatsache.
+* @nicht-modelliert p28/abs2: Versagung der Satzungsgenehmigung bei Gesetzeswidrigkeit; die Bedingung ist selbst die Prüfung.
+* @nicht-modelliert p29/abs1: Aufsicht und ihr Maßstab; die Folge steht in Abs 3 Satz 3.
 * § 19 und § 19a (Aufgaben und Wirkungsbereich des Verbands): Aufgabenkatalog und Zuordnung zum eigenen Wirkungsbereich.
 * @nicht-modelliert p16/abs2: Veröffentlichung im Internet.
 * § 17 Abs 2 nur die Inschrift; die Gestaltung des Abzeichens ist Verbandsangelegenheit.
 * § 18 Abs 2 (Körperschaft öffentlichen Rechts, Sitz), Abs 5 (Ehrenmitglieder durch die Vollversammlung) nur als Mitgliedsart.
 * § 21 Abs 3 und § 22 Abs 3 (Zuständigkeitskataloge), § 24 (Finanzreferent), § 25 (Ausbildungsleiter).
 * § 27 Abs 2 Satz 2: Anwendung des VStG in der Fassung bis BGBl I Nr 135/2009, also auch dessen Verjährungsregeln; nicht modelliert.
+* § 19a Abs 3 und 4 (Weisungsfreiheit im eigenen, Weisungsbindung im übertragenen Wirkungsbereich) und § 25 (Einvernehmen mit dem
+  Vorstandsmitglied für Canyoning): Zuständigkeits- und Verfahrensregeln.
+* § 32 Abs 6 (Aufnahme von Canyoning-Altberechtigten als ordentliche Mitglieder, Verlust nach zwei Jahren): `ordentlich` setzt voraus,
+  dass die Person nicht über § 32 Abs 6 aufgenommen wurde.
 * § 28 Abs 1 und § 29 Abs 2 und 3 Satz 1 und 2 (Inhalt der Satzung, Teilnahme- und Auskunftsrechte der Aufsicht).
 
 Keine Rechtsauskunft. Siehe README.
@@ -90,7 +97,6 @@ theorem eintrag_grenze :
     eintrag ⟨2026, 1, 1⟩ false ⟨"A", "Weg 1", none, none⟩ = some none := by decide
 
 /-- § 17 Abs 2: die Inschrift des Abzeichens; `canyoning` unterscheidet die beiden Abzeichen.
-@key p17/abs1
 @key p17/abs2 -/
 def inschrift (canyoning : Bool) : String :=
   if canyoning then "Canyoningführer - Land Salzburg" else "Berg- und Schiführer - Land Salzburg"
@@ -158,7 +164,8 @@ theorem freiwillig_ohne_antrag (tag : Datum) (h : Datum.le inkraft tag = true) (
 
 example : freiwilligAufnehmbar ⟨2026, 1, 1⟩ false .verzicht = some false := freiwillig_ohne_antrag _ (by decide) _
 
-/-- § 18 Abs 6 Satz 1: Ordentliche und freiwillige Mitglieder leisten den Mitgliedsbeitrag; Ehrenmitglieder nennt der Satz nicht.
+/-- § 18 Abs 6 Satz 1: Ordentliche und freiwillige Mitglieder leisten den Mitgliedsbeitrag; Ehrenmitglieder nennt der Satz nicht (wer zugleich ordentlich ist, zahlt als ordentliches Mitglied; die Eingabe nennt dann
+`.ordentlich`).
 @key p18/abs6 -/
 def beitragPflichtig (tag : Datum) (art : Mitgliedsart) : Option Bool :=
   ab tag (match art with | .ordentlich | .freiwillig => true | .ehren => false)
@@ -175,16 +182,16 @@ theorem beitrag_untergrenze :
     beitragHoeheZulaessig ⟨2026, 1, 1⟩ 10000 40002 = some false ∧ beitragHoeheZulaessig ⟨2026, 1, 1⟩ 10001 40002 = some true := by
   decide
 
-/-- § 18 Abs 7: Stimmrecht in der Vollversammlung sowie Wahlrecht und Wählbarkeit haben nur ordentliche Mitglieder; freiwillige und
-Ehrenmitglieder nicht.
+/-- § 18 Abs 7: Stimmrecht in der Vollversammlung sowie Wahlrecht und Wählbarkeit: Freiwillige und Ehrenmitglieder haben keines.
+Ob das auch einen Inhaber einer Bewilligung trifft, der zugleich Ehrenmitglied ist, sagt der Text nicht (`offen`).
 @key p18/abs7 -/
-def stimmrecht (tag : Datum) (art : Mitgliedsart) : Option Bool :=
-  ab tag (decide (art = .ordentlich))
+def stimmrecht (tag : Datum) (istOrdentlich istEhrenmitglied : Bool) : Option Wertung :=
+  ab tag (if !istOrdentlich then .nein else if istEhrenmitglied then .offen else .ja)
 
-/-- Nur ordentliche Mitglieder stimmen. -/
-theorem stimmrecht_nur_ordentlich (art : Mitgliedsart) :
-    stimmrecht ⟨2026, 1, 1⟩ art = some true ↔ art = .ordentlich := by
-  cases art <;> decide
+/-- Die vier Fälle. -/
+theorem stimmrecht_nur_ordentlich :
+    stimmrecht ⟨2026, 1, 1⟩ true false = some .ja ∧ stimmrecht ⟨2026, 1, 1⟩ false false = some .nein ∧
+    stimmrecht ⟨2026, 1, 1⟩ false true = some .nein ∧ stimmrecht ⟨2026, 1, 1⟩ true true = some .offen := by decide
 
 /-! ## Vollversammlung (§ 21) -/
 
@@ -397,22 +404,15 @@ theorem disziplinar_grenzen :
 
 /-! ## Aufsicht (§§ 28 und 29) -/
 
-/-- § 28 Abs 2: Die Genehmigung der Satzung ist zu versagen, wenn Bestimmungen gegen gesetzliche Vorschriften verstoßen.
-@key p28/abs2 -/
-def satzungZuVersagen (tag : Datum) (gesetzwidrig : Bool) : Option Bool :=
-  ab tag gesetzwidrig
-
 /-- § 29 Abs 3 Satz 3: Die Aufsichtsbehörde hat Beschlüsse, Verfügungen und Wahlen aufzuheben, die gegen Gesetze, Verordnungen oder
 die Satzung verstoßen.
-@key p29/abs3/satz3
-@key p29/abs1 -/
+@key p29/abs3/satz3 -/
 def aufzuheben (tag : Datum) (gegenGesetz gegenVerordnung gegenSatzung : Bool) : Option Bool :=
   ab tag (gegenGesetz || gegenVerordnung || gegenSatzung)
 
 /-- Jeder der drei Verstöße genügt. -/
 theorem aufheben_grenze :
     aufzuheben ⟨2026, 1, 1⟩ true false false = some true ∧ aufzuheben ⟨2026, 1, 1⟩ false true false = some true ∧
-    aufzuheben ⟨2026, 1, 1⟩ false false true = some true ∧ aufzuheben ⟨2026, 1, 1⟩ false false false = some false ∧
-    satzungZuVersagen ⟨2026, 1, 1⟩ false = some false := by decide
+    aufzuheben ⟨2026, 1, 1⟩ false false true = some true ∧ aufzuheben ⟨2026, 1, 1⟩ false false false = some false := by decide
 
 end AustrianLawLean.SbgBSFG.Verband

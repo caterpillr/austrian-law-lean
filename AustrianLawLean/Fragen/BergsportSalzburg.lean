@@ -15,7 +15,8 @@ namespace AustrianLawLean.Fragen.BergsportSalzburg
 
 open AustrianLawLean.SbgBSFG.Umfang in
 /-- **Frage:** Eine Berg- und Schiführerin will gegen Entgelt eine Canyoningtour führen. Deckt das ihre Salzburger Bewilligung?
-    **Antwort:** Nein: Für Canyoningführer verlangt § 3 Abs 1 Z 2 eine eigene Bewilligung. -/
+    **Antwort:** Nein: Für Canyoningführer verlangt § 3 Abs 1 Z 2 eine eigene Bewilligung (**Lesart**: Das „insbesondere“ in
+    § 4 Abs 1 reicht nicht weiter als § 3). -/
 theorem frage_canyoning_mit_bergfuehrerschein :
     bergfuehrerBefugnis ⟨2026, 7, 1⟩ .canyoning .fuehren .alpin false = some .nichtGedeckt := by decide
 
@@ -35,7 +36,7 @@ theorem frage_verein_ueberschuss :
 open AustrianLawLean.SbgBSFG.Pflichten in
 /-- **Frage:** Ein Gast liegt verletzt an einer Stelle, die der Führer nur unter der Gefahr einer schweren eigenen Verletzung erreichen kann.
     Muss der Führer trotzdem selbst helfen?
-    **Antwort:** Nein: § 7 Abs 1 Z 2 nimmt diese Hilfeleistung aus. Andere Pflichten, etwa Hilfe herbeizuholen, bleiben unberührt. -/
+    **Antwort:** Nein: § 7 Abs 1 Z 2 nimmt diese Hilfeleistung aus. -/
 theorem frage_hilfe_schwere_gefahr : hilfeGeschuldet ⟨2026, 7, 1⟩ .schwer = some false := by decide
 
 open AustrianLawLean.SbgBSFG.Pflichten in
@@ -53,15 +54,15 @@ theorem frage_fortbildung_krank :
 open AustrianLawLean.SbgBSFG.Ausbildung in
 /-- **Frage:** Eine Person wird am 15. Juni 2026 achtzehn und hat die Eignungsprüfung bestanden. Darf sie am 14. Juni 2026 zum
     Ausbildungslehrgang zugelassen werden?
-    **Antwort:** Nein: Das 18. Lebensjahr ist erst am Geburtstag vollendet (**Lesart**: § 902 ABGB). -/
-theorem frage_lehrgang_vor_geburtstag : lehrgangZulassung ⟨2008, 6, 15⟩ ⟨2026, 6, 14⟩ true = some .nein := by decide +kernel
+    **Antwort:** Nein: Das 18. Lebensjahr ist erst am Geburtstag vollendet (**Lesart** wie in § 903 Satz 1 ABGB). -/
+theorem frage_lehrgang_vor_geburtstag : lehrgangZulassung ⟨2008, 6, 15⟩ ⟨2026, 6, 14⟩ true .ja = some .nein := by decide +kernel
 
 open AustrianLawLean.SbgBSFG.Ausbildung in
 /-- **Frage:** Ein Anwärter hat am Lehrgang teilgenommen, aber nur fünf Wochen als Berg- und Schiführeranwärter gearbeitet. Ist er zur
     Prüfung zuzulassen?
-    **Antwort:** Offen: § 9 Abs 4 verlangt nur die Teilnahme am Lehrgang; die sechs Wochen nennt Abs 1 als Pflicht während der
+    **Antwort:** Offen (auch wenn die Richtlinien erfüllt sind): § 9 Abs 4 verlangt nur die Teilnahme am Lehrgang; die sechs Wochen nennt Abs 1 als Pflicht während der
     Ausbildung. -/
-theorem frage_pruefung_fuenf_wochen : bergfuehrerPruefungZulassung ⟨2026, 7, 1⟩ true 35 = some .offen := by decide
+theorem frage_pruefung_fuenf_wochen : bergfuehrerPruefungZulassung ⟨2026, 7, 1⟩ true 35 .ja = some .offen := by decide
 
 open AustrianLawLean.SbgBSFG.Verband in
 /-- **Frage:** Ein Bergsportführer verliert die Befugnis, weil er nicht mehr verlässlich ist. Kann er freiwilliges Mitglied des
