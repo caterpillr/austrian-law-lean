@@ -34,6 +34,8 @@ u. a.) war die elektronische Einbringung eines Volksbegehrens nicht ausgeschloss
 waren gleich, § 56 nannte keine Frist für die Entscheidung (`LKT12005014`), und das Petitionsrecht des § 61a gab es nicht. Vor 2023 entschied der Volksentscheid über einen noch nicht beschlossenen Antrag (§ 51 alt).
 Funktionen mit Stichtag antworten für frühere Tage mit `none`;
 das Volksbegehren kennt auch die Fassung ab 1. Dezember 2018.
+LGBl. Nr. 104/2022 Art. IV setzt die Änderungen mit 1. Jänner 2023 in Kraft und nennt für anhängige Verfahren der hier
+modellierten Paragraphen keine Übergangsregel.
 
 ## Rechtsprechung
 
