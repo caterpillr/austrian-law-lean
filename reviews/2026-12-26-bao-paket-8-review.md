@@ -198,3 +198,70 @@ Nach der Erledigung durch das Gericht endet die Sperre; die Eingabe kennt das ni
 * OGH und BFG nicht abgefragt; VfGH G 14/2024 und G 8/2024 und die meisten Entscheidungstexte nicht gelesen.
 * § 118 Abs 3, 5, 5a, 6 nicht im Einzelnen.
 * VwGG/VfGG zum Kostenersatz nicht am Text.
+
+## Erledigung
+
+Am Normtext nachgesehen; alle bearbeiteten Befunde haben getragen. K3-6 ist wie vereinbart nicht bearbeitet.
+
+* **K1-1, K2-1, K3-5:** `akt300` neu geordnet. Die Vorlageerinnerung zählt wie die Vorlage (früherer Tag), auch für die
+  Zustimmung; neues Feld `Beschwerdestand.erledigtAm` beendet die Sperre (am Tag der Erledigung `offen`); eine
+  Beschwerdevorentscheidung nach der Vorlage ist `nichtig`, `bveUnberuehrt` bleibt für die Sperre allein nach § 262
+  Abs 2 bis 4.
+* **K1-2:** `nachforderungszinsenEntfallen` und `gutschriftszinsenNichtFestzusetzen` getrennt.
+* **K1-3:** `Gutschrift.gleichzeitigMit` (Tag der Selbstberechnung oder Beantragung) statt `gleichzeitigNoetig`.
+* **K1-4:** Frage, Satz und Seite nennen die Umsatzgrenzen und rechnen mit `AufzeichnungenUndKasse.erstmalig`; die
+  Belegpflicht steht getrennt. Der Docstring von `automatenregelGilt` betrifft nur den zeitlichen Beginn.
+* **K2-2, K2-3:** `untersuchungsgebuehr` verlangt `nach314`; `kostenpflichtig314` hat den Eingang
+  `verbrauchsteuerOderMonopol`.
+* **K2-4:** `zahlungsfristBis` und `stundungZuBewilligenBis` haben einen Insolvenzeingang (bei Abs 11c ohne Wirkung);
+  die wörtliche Lesung von Abs 11b Satz 2 ist als Annahme ausgewiesen.
+* **K2-5:** `laengstens` gibt für Phase 1 den Endtag, für Phase 2 die Monatszahl zurück.
+* **K2-6:** `frist302` rechnet Verjährung samt § 209a und § 302 Abs 2 lit a über `BAO.Berichtigung293`; neue Felder
+  `antrag209a` und `andereAusnahme`.
+* **K2-7, K4-2:** `site/befunde.md` berichtigt. Zum Kostenersatz am Text gelesen: §§ 47 ff VwGG (Aufwandersatz), § 88
+  VfGG (Kosten können auferlegt werden).
+* **K2-8:** `neufassung2003Gilt` erfasst unerledigte Berufungen und Devolutionsanträge; `aussetzungLandNeu2010` nimmt das
+  Land.
+* **K2-9:** `antrag240Abs6` nach dem betroffenen Jahr.
+* **K3-1:** Die Ziffern mit unbenanntem Inkrafttreten sind gerechnet, der Tag ist Eingabe; dazu auch Art 5 Z 1, der
+  dasselbe Muster hat. Art 2 (`NOR12160473`) Z 2 bleibt Marke: Die Regel hat keine Voraussetzung, es gibt nichts zu
+  rechnen.
+* **K3-2:** `erledigung38`, `wirktGegenueberBfg` (Satz 1 und 2).
+* **K3-3:** `ratenAbs12` mit `antragWeitere`.
+* **K3-4:** `zuschlagErstBeiRueckstandsausweis` nimmt den Geltungsbeginn und sagt davor nichts (`none`).
+* **K4-1:** Satznamen eindeutig (Präfixe `bao308_`, `bao312_`, `bao317_`, `bao323c_`; Frage `frage_wiedereinsetzung_abgaben`).
+* **K4-3, K4-4:** Fragen berichtigt, Beispiel auf Werktage gelegt.
+* **K4-5:** Docstrings berichtigt. **K4-6:** VfGH E 1801/2022 in `Aufhebung299` genannt.
+
+**Doppelungen:** § 323 Abs 75 rechnet `Verzinsung205a.ustAnwendbar`, Abs 29 `beginn205a`; die Datumstabelle des § 323c
+Abs 13 steht in `Coronarecht323c.stundungszins` (`stundungsSatzBp` ruft sie auf); Abs 15 rechnet
+`Saeumnis.ohneZuschlagCovid`; Abs 1 rechnet `Coronarecht323c.unterbrochenTage` (`Beschwerdewirkung254` ruft ihn auf);
+§ 302 wie bei K2-6. Dazu entfallen die vereinfachten Stundungszinsen in `Saeumnis` (es bleibt
+`Verzinsung205a.stundungszinsen`; im Fallbeispiel 96,12 statt 96,16 Euro). `Saeumnis.szSumme` und
+`Zahlungsfolgen.zinsen` wenden die Pandemie-Ausnahmen selbst an.
+
+**Zusatz:** `einProzent` rundet nach § 204 Abs 1 ab einem halben Cent auf; der Satz über die Höchstsumme heißt jetzt
+`sz_vier_prozent_bis_auf_rundung`. § 238 Abs 1 Satz 2 und § 217 Abs 10 Satz 2: kein falsches Ergebnis gefunden, nichts
+geändert. Ergebnisänderungen stehen in `CORRECTIONS.md`.
+
+**Offen:** K3-6; Verordnungen nach § 323c Abs 5 alter Fassung (zwei Websuchen ohne Treffer, Bundesgesetzblatt nicht
+durchgesehen). Im RIS-Text von § 323c Abs 11a und 11b steht »31. Mai 2021 2021«.
+
+### Mutation
+
+`mutiere.py`, `-j 1`, nur die geänderten und neuen Definitionen in zehn Modulen: 459 Mutanten, 417 gültig, 372 getötet,
+45 überlebt, 42 ungültig (Fehler in einer Definition). Gegen die überlebenden echten Lücken kamen Beispiele dazu
+(`bao323c_weitere_grenztage` in `Coronarecht323c`, je ein Grenztag in `bao300_vorlageerinnerung` und
+`bao317_sonderregeln_beispiele`). Nach einem zweiten Lauf über die betroffenen Definitionen bleiben 14 Überlebende, alle
+gleichwertig:
+
+* `unterbrochenTage` (3): eine spätere Schwelle nach dem 16. März 2020 ändert nichts, weil der letzte Tag der Frist nie
+  vor dem Ereignis liegt.
+* `neuerLetzterTag` (1): der 0. Mai ist der 30. April.
+* `zahlungsfristBis`, `stundungZuBewilligenBis` (6): die obere Grenze für das Stundungskonto deckt der zweite Zweig ab;
+  eine Insolvenz am 30. Juni 2021 ergibt in beiden Zweigen den 30. Juni.
+* `beendigungszeitpunkt` (1): am Tag des Inkrafttretens sind beide Ergebnisse derselbe Tag.
+* `neufassung2003Gilt` (1): ‚ab 1. Jänner 2003‘ und ‚nach dem 31. Dezember 2002‘ sind dieselben Tage.
+* `zinsen` (2): 182 mit 181 oder 183 rundet gleich.
+
+`zeit302` hat keinen gültigen Mutanten.

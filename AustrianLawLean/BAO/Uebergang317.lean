@@ -382,6 +382,7 @@ theorem bao317_sonderregeln_beispiele :
     zuschlagErstBeiRueckstandsausweis ⟨1980, 6, 1⟩ ⟨1981, 12, 31⟩ false true = some false ∧
     zuschlagErstBeiRueckstandsausweis ⟨1980, 6, 1⟩ ⟨1981, 12, 31⟩ true false = some false ∧
     zuschlagErstBeiRueckstandsausweis ⟨1980, 6, 1⟩ ⟨1980, 5, 31⟩ true true = none ∧
+    zuschlagErstBeiRueckstandsausweis ⟨1980, 6, 1⟩ ⟨1980, 6, 1⟩ true true = some true ∧
     abBeitritt ⟨1995, 1, 1⟩ ⟨1995, 1, 1⟩ false = true ∧ abBeitritt ⟨1995, 1, 1⟩ ⟨1995, 1, 1⟩ true = false ∧
     zollbescheidNeu ⟨1995, 1, 1⟩ ⟨1995, 1, 2⟩ true = true ∧ zollbescheidNeu ⟨1995, 1, 1⟩ ⟨1995, 1, 1⟩ true = false ∧
     zollbescheidNeu ⟨1995, 1, 1⟩ ⟨1995, 1, 2⟩ false = false ∧

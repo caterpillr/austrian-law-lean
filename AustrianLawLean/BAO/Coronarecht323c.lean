@@ -541,6 +541,18 @@ theorem unterbrechung_grenztage :
     rechtzeitig323c ⟨true, true, ⟨2020, 3, 12⟩, .wochen 1⟩ (some (tagNr 2020 5 8)) (tagNr 2020 5 8) = .ja := by
   decide +kernel
 
+/-- Der 16. März und der Tag davor als letzter Tag; § 323c Abs 1 Satz 2 rechnet nur mit dem 30. April und dem 1. Mai 2020;
+    die Insolvenz endet die Frist auch noch am 29. Juni 2021, danach bleibt der 30. Juni. -/
+theorem bao323c_weitere_grenztage :
+    unterbrochenTage true (tagNr 2020 3 16) (tagNr 2020 3 16) = .grenztag ∧
+    unterbrochenTage true (tagNr 2020 2 10) (tagNr 2020 3 15) = .abgelaufen ∧
+    neuerLetzterTag (fun t => if t = tagNr 2020 4 30 ∨ t = tagNr 2020 5 1 then 100 else t) = some 100 ∧
+    neuerLetzterTag (fun t => t + 10) = none ∧
+    zahlungsfristBis ⟨2020, 11, 2⟩ false false (some ⟨2021, 6, 29⟩) = some ⟨2021, 6, 29⟩ ∧
+    stundungZuBewilligenBis ⟨2020, 11, 2⟩ false (some ⟨2021, 6, 29⟩) = some ⟨2021, 6, 29⟩ ∧
+    stundungZuBewilligenBis ⟨2020, 11, 2⟩ false (some ⟨2022, 1, 5⟩) = some ⟨2021, 6, 30⟩ := by
+  decide +kernel
+
 /-- Abs 10: beide Zeitfenster an den Rändern. -/
 theorem fenster_grenztage :
     imZeitfenster { gutschriftMuster with verbuchtAm := ⟨2020, 9, 30⟩ } = true ∧

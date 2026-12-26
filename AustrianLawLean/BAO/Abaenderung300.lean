@@ -323,7 +323,8 @@ theorem bao300_vorlageerinnerung :
     akt300 ⟨10, none, none, true, none⟩ false l .aufheben 30 = .nichtig ∧
     akt300 ⟨10, some 20, none, false, some 50⟩ false l .abaendern 51 = .nichtGesperrt ∧
     akt300 ⟨10, some 20, none, false, some 50⟩ false l .abaendern 50 = .offen ∧
-    akt300 ⟨10, some 20, none, false, some 50⟩ false l .abaendern 49 = .nichtig := by
+    akt300 ⟨10, some 20, none, false, some 50⟩ false l .abaendern 49 = .nichtig ∧
+    vorlageTag e 20 = some 20 ∧ vorlageTag e 19 = none := by
   decide
 
 /-- Beispiele zu Abs 2 und 5 sowie §§ 305 und 307: Das Gericht wartet bis zum Ablauf der Frist, außer die Behörde
