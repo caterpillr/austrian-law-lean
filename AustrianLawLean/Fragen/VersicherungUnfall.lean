@@ -19,7 +19,7 @@ theorem frage_unfall_begriff :
     istUnfall ⟨.ja, .ja, .ja, .ja⟩ = .ja ∧ istUnfall ⟨.nein, .ja, .ja, .ja⟩ = .nein ∧ bewiesen true false false = true ∧ bewiesen true true false = false := by decide
 
 open VersVG.UnfallInvaliditaet in
-/-- **Frage:** Nach einem Unfall bleibt ein Schaden zurück. Bis wann müssen Sie dafür von Ihrer privaten Unfallversicherung Geld verlangen? **Antwort:** Meist binnen 15 Monaten ab dem Unfall. Die Frist steht in Österreich nicht im Gesetz, sondern im Vertrag. Bis dahin muss beim Versicherer auch der ärztliche Befund sein, wenn der Vertrag ihn verlangt. Danach bekommen Sie in der Regel nichts mehr, auch wenn der Schaden erst später auffiel. Ließ schon Ihre Unfallmeldung bleibende Schäden erkennen, muss der Versicherer Sie auf die Frist hinweisen. Tut er das nicht, kann er sich nicht auf sie berufen. -/
+/-- **Frage:** Nach einem Unfall bleibt ein Schaden zurück. Bis wann müssen Sie dafür von Ihrer privaten Unfallversicherung Geld verlangen? **Antwort:** Meist binnen 15 Monaten ab dem Unfall. Die Frist steht in Österreich nicht im Gesetz, sondern im Vertrag. Bis dahin muss beim Versicherer auch der ärztliche Befund sein, wenn der Vertrag ihn verlangt. Danach bekommen Sie in der Regel nichts mehr, auch wenn der Schaden erst später auffiel. Ließ schon Ihre Unfallmeldung bleibende Schäden erkennen, gilt die Frist nur, wenn der Versicherer Sie auf sie hingewiesen hat. -/
 theorem frage_unfall_frist :
     rechtzeitigVerlangt ⟨⟨2025, 6, 1⟩, 15, ⟨2026, 9, 1⟩, false, false, false, false⟩ = some .ja ∧ rechtzeitigVerlangt ⟨⟨2025, 6, 1⟩, 15, ⟨2026, 9, 2⟩, false, false, false, false⟩ = some .nein ∧
     rechtzeitigVerlangt ⟨⟨2025, 6, 1⟩, 15, ⟨2026, 9, 2⟩, true, false, false, false⟩ = some .ja := by decide +kernel
