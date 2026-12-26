@@ -2,7 +2,63 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Pferdewagen, Handwagen und andere Fuhrwerke (§§ 70 bis 75 StVO)
+
+Fassung: RIS, Straßenverkehrsordnung 1960 (Gesetzesnummer `10011336`), geltende Fassung am 26. Dezember 2026. § 70 (`NOR40175087`) in Kraft ab 6. Oktober 2015; § 71 (`NOR12146664`), § 72 (`NOR12146665`) und § 74 (`NOR12146667`) in Kraft ab 1. Oktober 1964;
+§ 73 (`NOR12146666`) und § 75 (`NOR12146668`) in Kraft ab 1. Jänner 1961.
+
+* **Lenken** darf man ein Fuhrwerk ab 16, in der Ausbildung an der landwirtschaftlichen Fachschule mit Lehrer ein Gespann ab 15.
+* **Handwagen:** Hoch beladen muss man ihn ziehen und darf ihn nicht schieben. Bergab darauf sitzend zu fahren ist verboten.
+* **Maße:** gewöhnliche Wagen höchstens 10 m lang, 2,20 m breit und samt Ladung 3,80 m hoch; loses Heu bis 3,50 m breit.
+* **Gewicht:** Einspänner bis 2 t, Zweispänner bis 4,8 t, in der Ebene mehr, nie über 10 t.
+* **Licht und Bremse:** zwei Lampen und zwei Rückstrahler, beim Handwagen je eines. Fackeln sind verboten. Fuhrwerke brauchen Bremsen, Handwagen und zweirädrige Karren nicht.
+* **Zugtiere** müssen gesund sein; bei Glätte brauchen Pferde einen Gleitschutz.
+
+## Rechtsprechung
+
+Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §70“ bis „StVO §75“; gelesen wurden je Gericht die meistzitierten und die neuesten Rechtssätze. Zu §§ 71, 72, 74 und 75 fand sich keiner.
+
+* **OGH 2 Ob 190/60** (Dokumentnummer `JJR_19600909_OGH0002_0020OB00190_6000000_001`): Ein »hochgradig schwerhöriger alter Mann« ist kein geeigneter Lenker eines Pferdefuhrwerks.
+* **OGH 2 Ob 635/57** (Dokumentnummer `JJR_19580123_OGH0002_0020OB00635_5700000_001`), noch vor der StVO 1960: Sieht man an der Kreuzung nicht genug, muss man anhalten, an die Spitze des Fuhrwerks gehen und nachsehen.
+* **OGH 2 Ob 489/60** (Dokumentnummer `JJR_19601216_OGH0002_0020OB00489_6000000_001`): Ein Pferdeschlitten mit unzulänglichem Geschirr und ohne Schellen begründet Verschulden des Lenkers. Auch der Dienstherr haftet, der das gekannt und geduldet hat.
+* **OGH 2 Ob 288/98m** (Dokumentnummern `JJR_19981112_OGH0002_0020OB00288_98M0000_001` und `JJR_19981112_OGH0002_0020OB00288_98M0000_002`): Die Beleuchtung ist Sache des Lenkers und des Besitzers. Wer sein schlecht beleuchtetes Fuhrwerk fahren lässt und mitfährt, trägt ein erhebliches Mitverschulden, dort die Hälfte.
+* **OGH 2 Ob 377/65** (Dokumentnummer `JJR_19651216_OGH0002_0020OB00377_6500000_001`): »Ein händisch gezogener Fahrradanhänger steht einem Handwagen gleich.« Bei Dunkelheit braucht er also eine Lampe.
+* **OGH 8 Ob 230/80** (Dokumentnummer `JJR_19801204_OGH0002_0080OB00230_8000000_001`): Wer einen Handwagen auf einem belebten Markt abstellt, muss ihn sichern wie ein unbespanntes Fuhrwerk auf der Fahrbahn.
+
+## Befunde
+
+* **Mit 16 am Kutschbock** (`fuhrwerk_alter`): Für die Kutsche genügt das Alter; einen Führerschein nennt § 70 nicht.
+* **Heufuhre** (`masse_grenzen`): Loses Heu darf 3,50 m breit sein, viel breiter als der Wagen, solange die Fuhre nicht länger als 11 m ist.
+* **Zehn Tonnen** (`gewicht_grenzen`): Mehr ist nie erlaubt, auch nicht mit sechs Pferden.
+* **Hupe verboten, Schellen erlaubt** (`ausstattung_beispiele`): Schall- und Blinkzeichen darf nur das Fuhrwerk hinter einer Zugmaschine haben.
+* **Gleitschutz fürs Pferd, nicht fürs Rind** (`zugtier_beispiele`).
+* **Ein Anhänger, höchstens 16 m** (`ankoppeln_beispiele`).
+
+## Auslegung
+
+* **Länge der Heufuhre:** Für die 11 m zählt das Modell das Längere von Fuhrwerk samt Deichsel und Ladung.
+* **Kräftige Pferde und Luftreifen zusammen:** Das Modell rechnet das Drittel auch auf die erhöhten Gewichte von 2,5 und 5,5 t. Eine Entscheidung dazu wurde nicht gefunden.
+* **Kein Zugtier:** Für Handwagen nennt § 71 Abs 4 kein Höchstgewicht.
+
+## Zeitlicher Bereich
+
+* Das Mindestalter 15 in der Ausbildung gilt seit 6. Oktober 2015. Künftige Fassungen enthält das RIS nicht.
+
+## Nicht modelliert
+
+* Fuhren im landwirtschaftlichen Betrieb: § 30, `BesondereBenuetzer`. Wann beleuchtet werden muss: § 60, `FahrzeugUndLadung`. Reiten und Viehtrieb: `Tiere`.
+* @nicht-modelliert p70/abs3/satz1: Pflicht des Besitzers, nur ein vorschriftsmäßiges Fuhrwerk in Betrieb nehmen zu lassen; die Einzelpflichten stehen in §§ 71 bis 74.
+* @nicht-modelliert p72/abs2: Breite der Felgen ohne Maß.
+* @nicht-modelliert p72/abs3/satz3: Technik des Bremsens und Schutz der Fahrbahn.
+* @nicht-modelliert p72/abs4/satz3: Form und Befestigung der Schneeketten ohne Maße.
+* @nicht-modelliert p72/abs5: Schutz der Fahrbahn vor Nägeln, Wülsten und gezogenen Geräten.
+* @nicht-modelliert p73/abs1/satz2: Anbringung der Lampen ohne feste Maße.
+* @nicht-modelliert p73/abs4: Rückstrahler an der Deichsel (Sichtweite 150 m, Prüfwert einer 25-Watt-Lampe).
+* @nicht-modelliert p73/abs5: Wartung der Lampen und Rückstrahler.
+
+Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 70 bis 75 StVO | `fuhrwerk_alter`, `masse_grenzen`, `gewicht_grenzen`, `ausstattung_beispiele`, `zugtier_beispiele`, `ankoppeln_beispiele`
 
 namespace AustrianLawLean.StVO.Fuhrwerk
 
