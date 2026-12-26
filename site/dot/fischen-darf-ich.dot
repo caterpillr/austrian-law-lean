@@ -1,0 +1,31 @@
+digraph "Darf ich hier fischen?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Darf ich hier fischen?"; labelloc=t; fontname="Helvetica";
+  "kind" [label="Sind Sie unter 14?", URL="docs/AustrianLawLean/JagdFischerei/Uebersicht.html#AustrianLawLean.JagdFischerei.Uebersicht.kindOhneKarte", tooltip="Sind Sie unter 14?", fillcolor="#dbe9f7"];
+  "aufsicht" [label="Ist eine volljährige Person\ndabei, die dort\nfischen darf?", URL="docs/AustrianLawLean/JagdFischerei/Uebersicht.html#AustrianLawLean.JagdFischerei.Uebersicht.kindOhneKarte", tooltip="Ist eine volljährige Person dabei, die dort fischen darf?", fillcolor="#f2f2f2"];
+  "kindBegleitet" [label="Meist möglich, je Land mit\nErlaubnis, eigenen Papieren\noder Zustimmung: Tabelle.\nVorarlberg: unter 7 nie.", URL="docs/AustrianLawLean/JagdFischerei/Uebersicht.html#AustrianLawLean.JagdFischerei.Uebersicht.kindOhneKarte", tooltip="Meist möglich, je Land mit Erlaubnis, eigenen Papieren oder Zustimmung: Tabelle. Vorarlberg: unter 7 nie.", fillcolor="#ffe9a8", peripheries=2];
+  "kindAllein" [label="Nicht ohne Weiteres:\nEigene Karte je Land ab\n10 bis 14 Jahren. Tabelle.", URL="docs/AustrianLawLean/JagdFischerei/Uebersicht.html#AustrianLawLean.JagdFischerei.Uebersicht.fischKarteAb", tooltip="Nicht ohne Weiteres: Eigene Karte je Land ab 10 bis 14 Jahren. Tabelle.", fillcolor="#f4b6b6", peripheries=2];
+  "erlaubnis" [label="Haben Sie die Erlaubnis\ndessen, der dort Erlaubnisse\nvergeben darf (oft Pächter),\noder ist er dabei?", URL="docs/AustrianLawLean/JagdFischerei/Uebersicht.html#AustrianLawLean.JagdFischerei.Uebersicht.fischKarteAb", tooltip="Haben Sie die Erlaubnis dessen, der dort Erlaubnisse vergeben darf (oft Pächter), oder ist er dabei?", fillcolor="#f2f2f2"];
+  "keineErlaubnis" [label="Nicht fischen.\nErst die Erlaubnis holen.", URL="docs/AustrianLawLean/JagdFischerei/Uebersicht.html#AustrianLawLean.JagdFischerei.Uebersicht.fischKarteAb", tooltip="Nicht fischen. Erst die Erlaubnis holen.", fillcolor="#f4b6b6", peripheries=2];
+  "vbg" [label="Fischen Sie in\nVorarlberg?", URL="docs/AustrianLawLean/JagdFischerei/Uebersicht.html#AustrianLawLean.JagdFischerei.Uebersicht.fischKarteAb", tooltip="Fischen Sie in Vorarlberg?", fillcolor="#f2f2f2"];
+  "vbgEnde" [label="Keine Landeskarte nötig.\nLänger als 2 Wochen:\nFischerausweis. Erlaubnis\nmitnehmen.", URL="docs/AustrianLawLean/JagdFischerei/Uebersicht.html#AustrianLawLean.JagdFischerei.Uebersicht.fischKarteAb", tooltip="Keine Landeskarte nötig. Länger als 2 Wochen: Fischerausweis. Erlaubnis mitnehmen.", fillcolor="#ffe9a8", peripheries=2];
+  "karte" [label="Haben Sie eine Fischerkarte\ndieses Landes?", URL="docs/AustrianLawLean/JagdFischerei/Uebersicht.html#AustrianLawLean.JagdFischerei.Uebersicht.fischKarteAb", tooltip="Haben Sie eine Fischerkarte dieses Landes?", fillcolor="#f2f2f2"];
+  "gast" [label="Ohne Karte nicht fischen.\nGast- oder Jahreskarte\nholen: Tabelle.", URL="docs/AustrianLawLean/JagdFischerei/Uebersicht.html#AustrianLawLean.JagdFischerei.Uebersicht.fischGastTage", tooltip="Ohne Karte nicht fischen. Gast- oder Jahreskarte holen: Tabelle.", fillcolor="#f4b6b6", peripheries=2];
+  "abgabe" [label="Ist die Karte heuer gültig\n(Abgabe bezahlt, befristete\nKarte nicht abgelaufen)?", URL="docs/AustrianLawLean/JagdFischerei/Uebersicht.html#AustrianLawLean.JagdFischerei.Uebersicht.fischKarteAb", tooltip="Ist die Karte heuer gültig (Abgabe bezahlt, befristete Karte nicht abgelaufen)?", fillcolor="#f2f2f2"];
+  "abgabeFehlt" [label="Nicht fischen, bis die\nAbgabe bezahlt ist.", URL="docs/AustrianLawLean/JagdFischerei/Uebersicht.html#AustrianLawLean.JagdFischerei.Uebersicht.fischKarteAb", tooltip="Nicht fischen, bis die Abgabe bezahlt ist.", fillcolor="#f4b6b6", peripheries=2];
+  "vorbehalt" [label="Karte, Erlaubnis und\nZahlungsbeleg mitnehmen.\nSchonzeiten und Regeln des\nGewässers beachten.", URL="docs/AustrianLawLean/JagdFischerei/Uebersicht.html#AustrianLawLean.JagdFischerei.Uebersicht.fischKarteAb", tooltip="Karte, Erlaubnis und Zahlungsbeleg mitnehmen. Schonzeiten und Regeln des Gewässers beachten.", fillcolor="#ffe9a8", peripheries=2];
+  "kind" -> "aufsicht" [label="ja"];
+  "kind" -> "erlaubnis" [label="nein", weight=20];
+  "aufsicht" -> "kindBegleitet" [label="ja"];
+  "aufsicht" -> "kindAllein" [label="nein"];
+  "erlaubnis" -> "vbg" [label="ja", weight=20];
+  "erlaubnis" -> "keineErlaubnis" [label="nein"];
+  "vbg" -> "vbgEnde" [label="ja"];
+  "vbg" -> "karte" [label="nein", weight=20];
+  "karte" -> "abgabe" [label="ja", weight=20];
+  "karte" -> "gast" [label="nein"];
+  "abgabe" -> "vorbehalt" [label="ja", weight=20];
+  "abgabe" -> "abgabeFehlt" [label="nein"];
+}

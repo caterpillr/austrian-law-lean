@@ -30,6 +30,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/TSchischG/Strafen.lean",
         "AustrianLawLean/TSchischG/Vorbehalt.lean"
       ]
     },
@@ -59,7 +60,12 @@
       "hash_stand": "2026-12-14",
       "dateien": [
         "AustrianLawLean/TSchischG/Ausflugsverkehr.lean",
+        "AustrianLawLean/TSchischG/Strafen.lean",
         "AustrianLawLean/TSchischG/Vorbehalt.lean"
+      ],
+      "historisch": [
+        "LTI40032345",
+        "LTI40039747"
       ]
     },
     {
@@ -73,7 +79,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/TSchischG/Betrieb.lean"
+        "AustrianLawLean/TSchischG/Betrieb.lean",
+        "AustrianLawLean/TSchischG/Pflichten.lean",
+        "AustrianLawLean/TSchischG/Strafen.lean"
       ]
     },
     {
@@ -87,7 +95,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/TSchischG/Betrieb.lean"
+        "AustrianLawLean/TSchischG/Betrieb.lean",
+        "AustrianLawLean/TSchischG/Strafen.lean"
       ]
     },
     {
@@ -115,7 +124,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean",
+        "AustrianLawLean/TSchischG/Pflichten.lean",
+        "AustrianLawLean/TSchischG/Strafen.lean"
       ]
     },
     {
@@ -269,7 +280,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/TSchischG/Bewilligung.lean"
+        "AustrianLawLean/TSchischG/Bewilligung.lean",
+        "AustrianLawLean/TSchischG/Sparte.lean"
       ]
     },
     {
@@ -453,6 +465,74 @@
       "dateien": [
         "AustrianLawLean/TSchischG/Aufsicht.lean"
       ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LTI40041912",
+      "hash": "sha256:385fb0b148b8a3d98c58d614f11044eeaf2037baefe7d9959dd64187f6677c62",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Pflichten.lean",
+        "AustrianLawLean/TSchischG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LTI40053634",
+      "hash": "sha256:8b032ca84096493a925f346a7a1e5d4ac12c8406a197542324e73e18494bf0ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Titel.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "LTI40053637",
+      "hash": "sha256:9a66c41f05f2536b7300c64bddda32ca9ec602a76bd4a84ceef1bedd9bc4f66b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Titel.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "56d",
+      "dokumentnummer": "LTI40034883",
+      "hash": "sha256:44790d04736c38a4fa07e2974de94afb00d082dc2d6a27b9f49d5c312f895cbe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Sparte.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "TSchischG 1995 §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Pflichten.lean"
+      ],
+      "notiz": "OGH 8. 7. 2003, 4Ob93/03k (JJT_20030708_OGH0002_0040OB00093_03K0000_000): Provisorialverfahren, Zusammenschluss mehrerer Schischulen"
     }
   ]
 }

@@ -31,7 +31,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/StmkStrG/Bauabstand.lean"
+        "AustrianLawLean/Fragen/StrassenPflichten.lean",
+        "AustrianLawLean/StmkStrG/Bauabstand.lean",
+        "AustrianLawLean/StmkStrG/Pflichten.lean"
       ],
       "notiz": "Abs 1 Z 1 bis 3, Abs 2"
     },
@@ -46,8 +48,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/Fragen/Strassen.lean",
         "AustrianLawLean/StmkStrG/Anrainer.lean",
-        "AustrianLawLean/Fragen/Strassen.lean"
+        "AustrianLawLean/StmkStrG/Pflichten.lean"
       ]
     },
     {
@@ -61,8 +64,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/Fragen/Strassen.lean",
         "AustrianLawLean/StmkStrG/Anrainer.lean",
-        "AustrianLawLean/Fragen/Strassen.lean"
+        "AustrianLawLean/StmkStrG/Pflichten.lean"
       ]
     },
     {
@@ -76,8 +80,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/Fragen/Strassen.lean",
+        "AustrianLawLean/Fragen/StrassenPflichten.lean",
         "AustrianLawLean/StmkStrG/Anrainer.lean",
-        "AustrianLawLean/Fragen/Strassen.lean"
+        "AustrianLawLean/StmkStrG/Pflichten.lean"
       ]
     },
     {
@@ -136,6 +142,34 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/StmkStrG/Enteignung.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LST40000934",
+      "hash": "sha256:4300ced8aa84172ce870eedd389a9dc0e3d0b1e84dc5176c6fd2e7002fde5b1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LST40028095",
+      "hash": "sha256:fadbc17c4afac0182ef9ac1342bfc4a842ae036a51f59dd103df40baea32f450",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Pflichten.lean"
       ]
     }
   ]

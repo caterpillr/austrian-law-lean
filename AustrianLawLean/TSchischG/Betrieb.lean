@@ -53,6 +53,7 @@ zu § 5 und § 57 (siehe `TSchischG.Vorbehalt`), keiner zu § 8 oder § 11 (13. 
 * Die Anerkennung der „vom Tiroler Schilehrerverband anerkannten Regeln“, die „Pisten- bzw. Loipenverhältnisse“ (die Betriebspflicht gilt nur
   soweit sie die Tätigkeit zulassen), die Leistungsgruppen und die Höchstzahl der Gäste auf Schitouren (§ 8 Abs 4 Satz 5: vom Inhaber
   „unter Berücksichtigung ihrer Leistungsfähigkeit“ festzusetzen).
+* § 8 Abs 2 (Aufnahme der Gäste) steht in `TSchischG/Pflichten.lean`, die Strafbarkeit der Pflichten in `TSchischG/Strafen.lean`.
 * Wer „Fortbetriebsberechtigter“ ist, wer Geschäftsführer sein muss und die Anzeigepflichten nach § 11 Abs 2 Satz 3; die Meldung des Ruhens
   im Vorhinein (§ 11a Abs 2) nach Form und Inhalt. `ruhenMeldungNachtraeglichRechtzeitig` rechnet nur die Dreiwochenfrist des Abs 3.
 * Wochenenden und Feiertage am Fristende (das Landesgesetz regelt sie nicht; Anwendung des § 902 Abs 2 ABGB ist eine Lesart, siehe unten).

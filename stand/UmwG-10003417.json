@@ -29,7 +29,34 @@
       "dateien": [
         "AustrianLawLean/Faelle/Umgruendung.lean",
         "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean",
+        "AustrianLawLean/UmwG/Ablauf.lean",
         "AustrianLawLean/UmwG/Umwandlung.lean"
+      ]
+    },
+    {
+      "kurz": "UmwG",
+      "gesetzesnummer": "10003417",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40109014",
+      "hash": "sha256:80c7c31ebc06d816a69cf86898b1a5091e0cde0450baeb894cab1844b856ffb7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UmwG/Ablauf.lean"
+      ]
+    },
+    {
+      "kurz": "UmwG",
+      "gesetzesnummer": "10003417",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40070273",
+      "hash": "sha256:021a1be91c1aae438f83b65333a7ddd1b16c552f7da4048ce4484f340008edcd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UmwG/Ablauf.lean"
       ]
     },
     {
@@ -42,17 +69,60 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/UmwG/Errichtung.lean",
         "AustrianLawLean/UmwG/Umwandlung.lean"
+      ],
+      "historisch": [
+        "NOR12038594",
+        "NOR40078505"
+      ]
+    },
+    {
+      "kurz": "UmwG",
+      "gesetzesnummer": "10003417",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40254321",
+      "hash": "sha256:7f24796e5b4202166a8c274f0f927983cb22953d2b53d8bf00a0f399dfb26e21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UmwG/Uebergang.lean"
       ]
     }
   ],
   "judikatur": [
     {
       "gesichtet": [],
-      "norm": "UmwG §2",
+      "norm": "UmwG §1",
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/UmwG/Umwandlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmwG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UmwG/Ablauf.lean",
+        "AustrianLawLean/UmwG/Umwandlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmwG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UmwG/Ablauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmwG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UmwG/Errichtung.lean"
       ]
     }
   ]

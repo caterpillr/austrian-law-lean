@@ -42,6 +42,9 @@ der jeweiligen Fassung nichts (`none`).
 * § 26 Abs 2 bindet den Bürgermeister („hat … zu bewilligen“): Stehen keine Bedenken entgegen, ist zu bewilligen. Eine
   Mindestruhefrist nennt das Gesetz dort nicht; die Friedhofsordnung (§ 34 Abs 2) ist nicht modelliert.
 
+**Befund:** Ohne eindeutigen Willen legt nur fest, wer als nächste Angehörige oder nächster Angehöriger bestattet, nicht etwa
+ein Freund, der alles organisiert (`ooe_wer_festlegt`).
+
 ## Rechtsprechung
 
 OGH 27. 10. 1999, 7Ob225/99k (ECLI:AT:OGH0002:1999:0070OB00225.99K.1027.000): behandelt neben dem zivilrechtlichen
@@ -51,7 +54,7 @@ Gesetzesnamen (keine Rechtssätze) sowie nach ‚Enterdigung‘.
 
 ## Nicht modelliert
 
-* §§ 1 bis 14 (Totenbeschau, Obduktion; § 10 Abs 5 Rangfolge der Angehörigen), § 15 und § 16 (Fristen in
+* §§ 1 bis 14 (Totenbeschau, Obduktion; § 10 Abs 5 nur die Reihenfolge, `festlegungsberechtigt`), § 15 und § 16 (Fristen in
   `OoeLBG/Fristen.lean`, Aufbahrung), § 17 Abs 1.
 * § 18, § 26 Abs 3, das zivilrechtliche Totenfürsorgerecht; § 18 Abs 2 bis 4 (Totenbeschauschein, Begräbnisstätte außerhalb eines Friedhofs), § 19, § 20 Abs 1 bis 4, § 21 Abs 1 bis 3,
   § 21a Abs 2 und 3 (Ausfolgung der Urne).
@@ -88,6 +91,29 @@ inductive Festlegung where
   /-- Die Person, die die Bestattung tatsächlich besorgt. -/
   | besorgende
   deriving DecidableEq, Repr
+
+/-- Die nächsten Angehörigen nach § 10 Abs 5 (Gruppen in der Reihenfolge, in der § 15 Abs 4 die Pflicht auferlegt).
+    **Lesart:** Die Nachkommen gehen den Vorfahren vor (§ 10 Abs 5 Satz 2 für Meinungsverschiedenheiten). -/
+inductive Naechste where
+  | ehegatteOderPartner
+  | nachkommen
+  | vorfahren
+  | geschwister
+  deriving DecidableEq, Repr
+
+def naechsteReihenfolge : List Naechste := [.ehegatteOderPartner, .nachkommen, .vorfahren, .geschwister]
+
+/-- § 15 Abs 2 und 4, § 17 Abs 2: Ohne eindeutigen Willen legt die erste vorhandene Person fest, die die Bestattung besorgt;
+    andere, etwa Freunde, haben das Recht nicht. -/
+def festlegungsberechtigt (besorgt : Naechste → Bool) : Option Naechste := naechsteReihenfolge.find? besorgt
+
+/-- § 17 Abs 2: Unter den Nächsten gilt die Reihenfolge des § 10 Abs 5; niemand davon: `none`. -/
+theorem ooe_wer_festlegt :
+    festlegungsberechtigt (fun _ => true) = some .ehegatteOderPartner ∧
+    festlegungsberechtigt (fun n => n != .ehegatteOderPartner) = some .nachkommen ∧
+    festlegungsberechtigt (fun n => n == .vorfahren || n == .geschwister) = some .vorfahren ∧
+    festlegungsberechtigt (fun n => n == .geschwister) = some .geschwister ∧
+    festlegungsberechtigt (fun _ => false) = none := by decide
 
 /-- § 17 Abs 2. `wille`: eindeutig erkennbarer Wille; `durchfuehrbar`: ob er durchführbar ist. -/
 def festlegung (stichtag : Datum) (wille : Option Art) (durchfuehrbar : Bool) : Option Festlegung :=

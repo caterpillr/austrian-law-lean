@@ -81,11 +81,12 @@ theorem zaun_rueckgriff :
     DHG.Rueckgriff.rueckgriff { zaun with zahlungsgrund := .ohneEinverstaendnisOderUrteil } = .keiner .ohneEinverstaendnisOderUrteil := by
   decide
 
-open AustrianLawLean.AVG.Fristen (Datum kalender2026) in
+open AustrianLawLean.AVG.Fristen (Datum tagNr) in
+open AustrianLawLean.Grundlagen.Fristende (argKalender) in
 /-- Teil 4: Erhebbar am 15. Jänner 2026, die sechs Monate enden am 15. Juli 2026 (ein Mittwoch): die Klage vom 15. Juli wahrt die Frist, die vom 16. Juli nicht. -/
 theorem bagger_frist :
-    DHG.Fristen.ausgang kalender2026 .mindererGrad ⟨2026, 1, 15⟩ none (some (⟨2026, 7, 15⟩ : Datum).toTag) (⟨2026, 12, 9⟩ : Datum).toTag = .bestehtNachParagraph6 ∧
-    DHG.Fristen.ausgang kalender2026 .mindererGrad ⟨2026, 1, 15⟩ none (some (⟨2026, 7, 16⟩ : Datum).toTag) (⟨2026, 12, 9⟩ : Datum).toTag = .erloschen := by
+    DHG.Fristen.ausgang argKalender .mindererGrad ⟨2026, 1, 15⟩ none (some (⟨2026, 7, 15⟩ : Datum).toTag) (⟨2026, 12, 9⟩ : Datum).toTag = .bestehtNachParagraph6 ∧
+    DHG.Fristen.ausgang argKalender .mindererGrad ⟨2026, 1, 15⟩ none (some (⟨2026, 7, 16⟩ : Datum).toTag) (⟨2026, 12, 9⟩ : Datum).toTag = .erloschen := by
   decide
 
 /-- Die Anknüpfungen (Sprengelnummern frei gewählt): Emil wohnt im Sprengel 1, die Firma sitzt im Sprengel 2 (dort wird auch gezahlt), gearbeitet wird im Sprengel 3, die Kasse sitzt im Sprengel 4; Dagmar als Klägerin wohnt im Sprengel 2. -/

@@ -18,6 +18,63 @@
         "AustrianLawLean/LandesAbg/JagdFischerei.lean"
       ],
       "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. FischG 2022",
+      "gesetzesnummer": "20001350",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LBG40025837",
+      "hash": "sha256:ac0a6a58268989b1747383238c45dec0098cb7e9fbd7cb0105cd5cc30cb4b1fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldFischG/Karte.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. FischG 2022",
+      "gesetzesnummer": "20001350",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LBG40024442",
+      "hash": "sha256:8c29d24cae058207230f01e4d16b0187a83b8d99fa685f6e5a9fc209f9cf3a2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldFischG/Fischerkarte.lean",
+        "AustrianLawLean/BgldFischG/Karte.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. FischG 2022",
+      "gesetzesnummer": "20001350",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LBG40024443",
+      "hash": "sha256:2a2887157ccf8176ba1150ce832d0c52f000c79e3dd4d38fb9c37edf98209299",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldFischG/Karte.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. FischG 2022",
+      "gesetzesnummer": "20001350",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LBG40024445",
+      "hash": "sha256:08cf9ef0b9c5ec05314a07e2bf1aede80c3f0c6c141c70866affa372a1fa994f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldFischG/Karte.lean"
+      ],
+      "land": "Burgenland"
     }
   ]
 }

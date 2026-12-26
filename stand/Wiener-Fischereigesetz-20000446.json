@@ -269,6 +269,20 @@
       "historisch": [
         "LWI40013211"
       ]
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "LWI40008688",
+      "hash": "sha256:a628852453f17dd0189abe2a1708bc2f4386446c53e657b62f6698304e2722b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/JagdFischerei/Uebersicht.lean"
+      ],
+      "land": "Wien"
     }
   ]
 }

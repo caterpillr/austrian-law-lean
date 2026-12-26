@@ -54,7 +54,8 @@ nur den Wortlaut um.
 
 * **Zwei Monate länger durch Teilung (`geteilt_hoechstens_24`, `allein_hoechstens_22`):** Ein zulässiger Plan
   endet spätestens mit dem 24. Lebensmonat; ein einziger Karenzteil (ohne Alleinerziehende) endet
-  spätestens mit dem 22. Lebensmonat. Erst die Teilung (oder Alleinerziehen) bringt die 24.
+  spätestens mit dem 22. Lebensmonat. Erst die Teilung (oder Alleinerziehen) bringt im Plan die 24; die Verlängerung
+  nach § 2 Abs 5a VKG, wenn der andere Elternteil keinen Anspruch hat, kennt der Plan nicht.
 * **Jeder Teil mindestens zwei Monate (`teile_mindestens_zwei_monate`):** In einem zulässigen Plan ist jeder
   Karenzteil mindestens zwei Monate lang.
 * **Höchstens zwei Wechsel (`hoechstens_drei_teile`):** Ein zulässiger Plan hat höchstens drei Teile
@@ -71,7 +72,8 @@ unmittelbar aufeinander (§ 3 Abs 1 Satz 3), und die Eltern wechseln einander ab
 
 ## Nicht modelliert
 
-* Der Anspruch, wenn die Mutter keinen Anspruch hat (§ 2 Abs 3, 5a: spätere Inanspruchnahme), die Karenz
+* Der Anspruch, wenn die Mutter keinen Anspruch hat (§ 2 Abs 3, 5a: spätere Inanspruchnahme und Verlängerung auf 24
+  Lebensmonate, im Plan nicht geprüft; nur `MSchG.Mutterschutz.karenzEndeMitAbs3a`), die Karenz
   des Adoptiv- und Pflegevaters (§ 5), die Meldefristen im Einzelnen (nur die Dreimonatsfrist als
   Funktion), Beschäftigung während der Karenz (§ 7b), Anrechnung auf dienstzeitabhängige Ansprüche (§ 7c).
 * Elternteilzeit des Vaters (§ 8 VKG): Voraussetzungen wortgleich der Mutter (§ 15h MSchG, siehe
@@ -232,7 +234,8 @@ example :
 
 /-- Aufgeschobene Karenz (§ 4 Abs 1 VKG, § 15b Abs 1 MSchG): Drei Monate dürfen aufgeschoben werden,
     wenn die Karenz spätestens mit Ablauf des 19. Lebensmonats (nur ein Elternteil) bzw. 21. (Teilung,
-    Alleinerziehende) bzw. 18. Lebensmonats (beide Eltern schieben auf) endete. -/
+    Alleinerziehende oder kein Anspruch des anderen Elternteils, § 15 Abs 3a MSchG, § 2 Abs 5a VKG) bzw.
+    18. Lebensmonats (beide Eltern schieben auf) endete. -/
 def aufschiebenMoeglich (karenzEnde : Nat) (verlaengertAuf24 beideSchiebenAuf : Bool) : Bool :=
   decide (karenzEnde ≤ (if beideSchiebenAuf then 18 else if verlaengertAuf24 then 21 else 19))
 

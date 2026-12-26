@@ -132,7 +132,7 @@ Stichtag geltenden Einheitssatz `satzCent` (`wienEinheitssatz` ist der Stand vom
 nicht geprüft); `none` vor dem 14. Dezember 2023 oder bei anhängigem Verfahren. -/
 def abgabeAm (stichtag : Datum) (anhaengig : Bool) (satzCent gefordert vorgesehen : Nat) : Option Ergebnis :=
   if Datum.lt stichtag ⟨2023, 12, 14⟩ || anhaengig then none
-  else some (wienAusgleich satzCent gefordert vorgesehen)
+  else wienAusgleich stichtag satzCent gefordert vorgesehen
 
 /-- § 48 Abs 5: fällt ein angerechneter Stellplatz weg und kann die Verpflichtung nicht anders erfüllt werden, oder ist
 eine Kompensationsmaßnahme nicht aufrecht, ist die Abgabe in der dann geltenden Höhe vorzuschreiben. `satzCent` ist der

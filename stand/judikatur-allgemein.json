@@ -2068,6 +2068,25 @@
       "dateien": [
         "AustrianLawLean/WrJagdG/Wildschaden.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Heimarbeitsgesetz",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Nachweise.lean",
+        "AustrianLawLean/HeimarbG/Ausgabe.lean",
+        "AustrianLawLean/HeimarbG/Tarif.lean",
+        "AustrianLawLean/HeimarbG/Gesamtvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LeichenbestattungsG Stmk §23",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Grab.lean"
+      ]
     }
   ]
 }

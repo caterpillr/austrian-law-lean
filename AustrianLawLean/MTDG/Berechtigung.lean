@@ -78,15 +78,17 @@ Der Wortlaut trägt die Modellierung allein.
 
 ## Nicht modelliert
 
-* Die Berechtigung je Beruf (§§ 27 bis 33 MTD-Gesetz 2024) und die Wirkung einer Berechtigung nach altem Recht (§ 59 Abs 1): beides gehen als Tatsache ein.
-* Der partielle Berufszugang (§ 3 Abs 2, § 49 Abs 3).
+* Die Berechtigung je Beruf und die Wirkung einer Berechtigung nach altem Recht (§ 59 Abs 1): beides geht hier als Tatsache ein; die
+  Voraussetzungen des § 27 stehen in `AustrianLawLean.MTDG.Ausuebung`.
+* Die Bezeichnung beim partiellen Berufszugang (§ 3 Abs 2, § 49 Abs 3); die Voraussetzungen des Zugangs stehen in
+  `AustrianLawLean.MTDG.Anerkennung`.
 * Verbot der verwechselbaren und anderen, nicht gesetzlich zugelassenen Bezeichnungen (§ 3 Abs 5 Z 2
   und 3): nur die Hauptbezeichnungen nach § 1 Abs 1 sind erfasst.
 * Ausbildungsbezeichnungen aus dem EWR und der Schweiz (§ 3 Abs 3) und Zusatzbezeichnungen nach
   Sonderausbildung oder Spezialisierung (§ 3 Abs 4).
 * Die Tätigkeit unter der Berufsbezeichnung (§ 57 Abs 1 Z 3 erste Alternative) und die Doppelnorm: § 3 Abs 5 verbietet die Führung, § 57 Abs 1 Z 3 und Z 4 stellen sie unter Strafe; modelliert ist das Verbot nach Abs 5 Z 1 und die Strafe nach Z 3 für die Titelführung.
-* Tätigkeitsverbote (§ 57 Abs 1 Z 1 und Z 2; Ausnahmen des Abs 3 für Logopädie in Krankenanstalten)
-  und die Anordnungen der Z 4, zu denen auch § 3 Abs 5 gehört: der Titelfall wird nur über Z 3 erfasst.
+* Tätigkeitsverbote (§ 57 Abs 1 Z 1 und Z 2 mit den Ausnahmen der Abs 3 und 4) und die Liste der Anordnungen der Z 4 stehen in
+  `AustrianLawLean.MTDG.Ausuebung`; hier wird der Titelfall nur über Z 3 erfasst.
 * Versuch (Abs 2): nicht modelliert. Eine Mindeststrafe nennt § 57 nicht; das Modell nimmt keine an.
 
 Keine Rechtsauskunft. Siehe README.

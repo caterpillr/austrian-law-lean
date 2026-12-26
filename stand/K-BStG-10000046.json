@@ -16,9 +16,286 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/KtnBStG/Fristen.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean",
+        "AustrianLawLean/Fragen/BestattungLaender.lean",
         "AustrianLawLean/KtnBStG/Angehoerige.lean",
-        "AustrianLawLean/Fragen/BestattungLaender.lean"
+        "AustrianLawLean/KtnBStG/Fristen.lean",
+        "AustrianLawLean/KtnBStG/Totenbeschau.lean",
+        "AustrianLawLean/KtnBStG/Bestimmung.lean"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40013034",
+      "hash": "sha256:a932bb07a1e4ce107bda464fa1b4b3d6fef1ffedb1e1ec40de8a1e64a93e13a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Grab.lean",
+        "AustrianLawLean/KtnBStG/Totenbeschau.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LKT40013040",
+      "hash": "sha256:34fea8bbaed7119f339fe0c9bb78b9419eca4dce7b884d6f0ab81ef8f5df900c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LKT40013043",
+      "hash": "sha256:883db1a926b2c293d2dea7c2f26872a6eac98d24bf4c86d9f161d83033ce4464",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ],
+      "historisch": [
+        "LKT40007307"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LKT12000298",
+      "hash": "sha256:4307d7e5c1837324da235360b87f32360dbf49bafc3380ab4e949daae4955629",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LKT40013044",
+      "hash": "sha256:ef96ef8be18a540644381401a47fdf8990e9a114bd8a4787b7fac106b2bd81a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ],
+      "historisch": [
+        "LKT40007308"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "26a",
+      "dokumentnummer": "LKT40012606",
+      "hash": "sha256:127477b7ee9e348782aa78864dbff5af7c8107164852ad818b3e08f91ec0730d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "27a",
+      "dokumentnummer": "LKT40009205",
+      "hash": "sha256:76d04030f26a86c34a637bcf9ba7d895222ee1fd92458c2623054d6d18f3430b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Grab.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LKT40013045",
+      "hash": "sha256:004b773585bdb7b7283df45369792a0a24bb4998d3fc802949512c7bb9e9a322",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Strafen.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40013031",
+      "hash": "sha256:a7440b812ab74586e8f507c6ee26e2bf98b52f6aa73467a2752754db3be96cc4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Totenbeschau.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40013032",
+      "hash": "sha256:fa94ac9de0c2135f7861dd2b755fea9768da825ca76528a6abf878454636f7b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Totenbeschau.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40013033",
+      "hash": "sha256:40e5838cb2461f4879520d30c2ececa5addae980d3b10028e2b842840aec1254",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Totenbeschau.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40013036",
+      "hash": "sha256:0b6c0d1164c2ab6caa22a555964ccf14a128497bcb1de7051a29b722d4a3c416",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Totenbeschau.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40007301",
+      "hash": "sha256:d00cea3e6c044d6c5a6d0318bc34225714cfe3bb8258b73eb5100c15e67fc683",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Totenbeschau.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40013039",
+      "hash": "sha256:130755925f39dd4e46d4ae74eff850f6895a1db5e2d122ae341aa058a983f881",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Totenbeschau.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40013037",
+      "hash": "sha256:f4e5b97e761bb9135155c47ca7e96d775833dbb66e0302aaab2f742c8352e3e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Bestimmung.lean"
+      ],
+      "notiz": "Abs 5: Bestimmungsrecht"
+    },
+    {
+      "kurz": "K-BStG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT40009201",
+      "hash": "sha256:cd10d9b7c8f87d75162255f2b363f247e82605597db86de3e26994331634a204",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Bestimmung.lean"
+      ],
+      "notiz": "Beisetzung nur in Bestattungsanlagen"
+    },
+    {
+      "kurz": "K-BStG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "23a",
+      "dokumentnummer": "LKT40013042",
+      "hash": "sha256:f6b03489aed187014e7c8f719a53e354c97b1e73bcfe350dff42e827bf07e622",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Totenbeschau.lean",
+        "AustrianLawLean/Fragen/BestattungGrabStmkKtn.lean",
+        "AustrianLawLean/Fragen/BestattungUebersicht.lean"
+      ],
+      "notiz": "Abs 2a: Teilasche"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "K-BStG §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Totenbeschau.lean"
       ]
     }
   ]

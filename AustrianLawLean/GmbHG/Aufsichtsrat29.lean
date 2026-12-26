@@ -398,7 +398,7 @@ def getrennt30 (k : Fristkalender) (wahl : Datum) (widerspruchKapital widerspruc
   Wertung.und (Wertung.nicht verzichtVereinbart)
     (Wertung.oder (Wertung.oder (w widerspruchKapital) aufrechtKapital) (Wertung.oder (w widerspruchArbeitnehmer) aufrechtArbeitnehmer))
 
-/-- **§ 30 Satz 3 mit § 86 Abs 8 AktG:** Eine Wahl oder Entsendung unter Verstoß gegen das Mindestanteilsgebot ist nichtig: `besteht` (Nichtigkeit), wenn das Gebot anzuwenden ist und die Besetzung nach der Wahl es nicht erfüllt.
+/-- **§ 30 Satz 3 mit § 86 Abs 8 AktG:** Eine Wahl oder Entsendung unter Verstoß gegen das Mindestanteilsgebot ist nichtig: `besteht` (Nichtigkeit), wenn das Gebot anzuwenden ist und die Besetzung nach der Wahl es nicht erfüllt. Bei getrennter Erfüllung ist nur die betroffene Seite (Kapital- oder Arbeitnehmervertreter) als `erfuellt` zu übergeben.
     * @key p30/t1/satz3 -/
 def wahlNichtig30 (anwendbar erfuellt : Wertung) : Ausgang :=
   folgeWenn (Wertung.und anwendbar (Wertung.nicht erfuellt))
