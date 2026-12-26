@@ -16,6 +16,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/TirCampG/Ausserhalb.lean",
         "AustrianLawLean/TirCampG/Begriff.lean"
       ]
     },
@@ -106,6 +107,34 @@
       "dateien": [
         "AustrianLawLean/TirCampG/Bewilligung.lean",
         "AustrianLawLean/TirCampG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "TirCampG 2001",
+      "gesetzesnummer": "20000099",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40039509",
+      "hash": "sha256:5cdb3de14741082fd51ab6da134656e941dd154b795adadf21232f85d6cb60c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirCampG/Ausserhalb.lean"
+      ]
+    },
+    {
+      "kurz": "TirCampG 2001",
+      "gesetzesnummer": "20000099",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40036898",
+      "hash": "sha256:78bad5e89d979e6431f4bae13bc621c36f2d296d5164763c151e37a3ca6eb37a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TirCampG/Ausserhalb.lean"
       ]
     }
   ],

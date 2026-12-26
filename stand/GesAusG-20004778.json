@@ -1,0 +1,47 @@
+{
+  "gesetzesnummer": "20004778",
+  "indizes": [
+    "21/07 Sonstiges Handels- und Wertpapierrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "GesAusG",
+      "gesetzesnummer": "20004778",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40109030",
+      "hash": "sha256:69092424b306284e1f19ea881cb78dd3829d31cd2692e9b520e7baed8be5542c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/UmwG/Umwandlung.lean"
+      ]
+    },
+    {
+      "kurz": "GesAusG",
+      "gesetzesnummer": "20004778",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40109031",
+      "hash": "sha256:ffe6340b7a16e59ad07a46aaf7ea5b891b5e9e433c27fb64071c4a7f9ab6b085",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/UmwG/Ablauf.lean"
+      ]
+    },
+    {
+      "kurz": "GesAusG",
+      "gesetzesnummer": "20004778",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40109032",
+      "hash": "sha256:dfe569a98ddf659f345bec9449e36920eb84dad478653abc393190006844c674",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/UmwG/Ablauf.lean"
+      ]
+    }
+  ]
+}

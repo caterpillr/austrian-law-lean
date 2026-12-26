@@ -15,9 +15,38 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean",
+        "AustrianLawLean/StmkBaumSchG/Schutz.lean"
       ],
       "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. BaumschutzG 1989",
+      "gesetzesnummer": "20000912",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40027987",
+      "hash": "sha256:a94494f709de83eba0e4b2f011503a8dd3ad9989c3a0f21587ea68b4f89890c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkBaumSchG/Schutz.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. BaumschutzG 1989",
+      "gesetzesnummer": "20000912",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40027988",
+      "hash": "sha256:abef723665e271caa6422241be8366f12d90e6c75fa1a8c190a989a33e4c13a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkBaumSchG/Schutz.lean"
+      ]
     }
   ]
 }

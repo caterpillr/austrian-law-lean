@@ -1,4 +1,5 @@
 import AustrianLawLean.Krankenanstalten.Kostenbeitrag
+import AustrianLawLean.Krankenanstalten.Anstaltsart
 
 /-!
 # Salzburger Krankenanstaltengesetz 2000: Kostenbeitrag je Verpflegstag (§ 62 SKAG)
@@ -16,6 +17,10 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026 (Gesetzesnummer 20000045): �
 * **§ 62 Abs 1:** „Dieser Beitrag darf je Patient für höchstens 28 Kalendertage in jedem Kalenderjahr eingehoben
   werden“ und „Die Landesregierung kann ergänzend zu den lit a bis f durch Verordnung bestimmen, dass von Personen
   mit einem geringen Einkommen nur ein verringerter Kostenbeitrag von 5,80 € einzuheben ist.“
+
+**Öffentlich oder privat:** § 62 steht im Abschnitt über öffentliche Anstalten; für gemeinnützige private gilt er sinngemäß
+(§ 80 Abs 2 SKAG, `LSB40023179`: §§ 51a Abs 7, 60, 61, 62, 64 Abs 2 und 3, 67 Abs 1 und 4), für private ohne
+Gemeinnützigkeit nennt § 80 ihn nicht. Dort gibt `betrag` `offen`.
 
 **Verordnung zum verringerten Satz:** Die in § 62 Abs 1 vorgesehene Verordnung ist LGBl. Nr. 48/2005 (Gesetzesnummer
 20000383, § 1 `LSB40006615`, in Kraft seit 24. Juni 2005): „Von Patienten der allgemeinen Gebührenklasse, bei welchen das
@@ -103,6 +108,7 @@ namespace AustrianLawLean.SKAG.Kostenbeitrag
 
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Krankenanstalten.Kostenbeitrag
+open AustrianLawLean.Krankenanstalten
 
 /-- Der volle kundgemachte Betrag je Verpflegstag in Cent nach Jahr. @key 20000045/p62/abs2 -/
 def satzVoll : Nat → Option Nat
@@ -126,6 +132,7 @@ def hoechstdauer : Nat := 28
 /-- Die Voraussetzungen nach § 62 Abs 1 Satz 1.
 @key 20000045/p62/abs1/satz1 -/
 structure Pflicht where
+  art : Anstaltsart
   allgemeineKlasse : Bool
   /-- Gebührensätze zur Gänze von Sozialversicherung oder Kranken- oder Unfallfürsorgeeinrichtung. -/
   gebuehrenZurGaenze : Bool
@@ -171,18 +178,20 @@ def Ausnahmen.befreit (a : Ausnahmen) : Wertung :=
 @nicht-modelliert 20000045/p62/abs4: weiterer Beitrag von 0,73 Euro.
 @nicht-modelliert 20000045/p62/abs5: Datenübermittlung. -/
 def betrag (jahr : Nat) (p : Pflicht) (a : Ausnahmen) (gering minderjaehrig : Bool) (tage vorher : Nat) : Beitrag :=
-  Krankenanstalten.Kostenbeitrag.betrag (if gering then satzVerringert jahr else satzVoll jahr) hoechstdauer
+  let b := Krankenanstalten.Kostenbeitrag.betrag (if gering then satzVerringert jahr else satzVoll jahr) hoechstdauer
     { tage := tage, vorher := vorher, pflichtig := p.pflichtig, minderjaehrig := minderjaehrig,
       befreit := a.befreit }
+  if p.art == .privat && b != .keinBetragErfasst then .offen else b
 
 /-- Ohne Ausnahme aus lit a bis f und ohne geringes Einkommen ergibt § 62 den vollen Betrag, auch wenn das Grundsatzgesetz
 wegen besonderer sozialer Schutzbedürftigkeit befreien würde (ausgewiesen: folgt aus der Definition). -/
 theorem sbg_ohne_grundsatzausnahme (tage : Nat) (h : 1 ≤ tage) :
-    betrag 2026 ⟨true, true, false⟩ ⟨false, false, false, false, false, false⟩ false false tage 0
+    betrag 2026 ⟨.oeffentlich, true, true, false⟩ ⟨false, false, false, false, false, false⟩ false false tage 0
       = .cent (1350 * min tage 28) := by
   have hz : min tage 28 ≠ 0 := by omega
+  have hb : (Anstaltsart.oeffentlich == Anstaltsart.privat) = false := by decide
   simp [betrag, Krankenanstalten.Kostenbeitrag.betrag, satzVoll, hoechstdauer, Pflicht.pflichtig, Ausnahmen.befreit,
-    Wertung.ofBool, Krankenanstalten.Kostenbeitrag.zaehltage, hz]
+    Wertung.ofBool, Krankenanstalten.Kostenbeitrag.zaehltage, hz, hb]
 
 /-- In jedem erfassten Jahr liegt der verringerte Betrag unter dem vollen. -/
 theorem verringert_unter_voll (jahr v g : Nat) (hv : satzVoll jahr = some v) (hg : satzVerringert jahr = some g) :
@@ -195,12 +204,13 @@ theorem verringert_unter_voll (jahr v g : Nat) (hv : satzVoll jahr = some v) (hg
 example : (1000 : Nat) < 1350 := verringert_unter_voll 2026 1350 1000 rfl rfl
 
 /-- Musterfälle nur für die Beispiele. -/
-def musterPflicht : Pflicht := ⟨true, true, false⟩
+def musterPflicht : Pflicht := ⟨.oeffentlich, true, true, false⟩
 def musterAusnahmen : Ausnahmen := ⟨false, false, false, false, false, false⟩
 
 example : betrag 2026 musterPflicht musterAusnahmen false false 40 0 = .cent 37800 := by decide
 /-- Anwendung: 3 Tage. -/
-example : betrag 2026 ⟨true, true, false⟩ ⟨false, false, false, false, false, false⟩ false false 3 0 = .cent (1350 * 3) :=
+example : betrag 2026 ⟨.oeffentlich, true, true, false⟩ ⟨false, false, false, false, false, false⟩ false false 3 0
+    = .cent (1350 * 3) :=
   sbg_ohne_grundsatzausnahme 3 (by decide)
 example : betrag 2026 musterPflicht musterAusnahmen true false 40 0 = .cent 28000 := by decide
 example : betrag 2027 musterPflicht musterAusnahmen false false 1 0 = .cent 1400 := by decide
@@ -228,6 +238,12 @@ example : betrag 2026 musterPflicht { musterAusnahmen with sozialOderArbeitslose
 example : betrag 2026 musterPflicht { musterAusnahmen with schwangerschaftEntbindung := true } false false 3 0
     = .cent 0 := by decide
 example : betrag 2026 musterPflicht { musterAusnahmen with bundesrecht := true } false false 3 0 = .cent 0 := by decide
+/-- Gemeinnützige private wie öffentliche; private ohne Gemeinnützigkeit: `offen`. -/
+example : betrag 2026 { musterPflicht with art := .privatGemeinnuetzig } musterAusnahmen false false 3 0 = .cent 4050 := by
+  decide
+example : betrag 2026 { musterPflicht with art := .privat } musterAusnahmen false false 3 0 = .offen := by decide
+example : betrag 2025 { musterPflicht with art := .privat } musterAusnahmen false false 3 0 = .keinBetragErfasst := by decide
+
 /-- Die Grenze: genau das 1,5-Fache ist kein geringes Einkommen, ein Cent darunter schon. -/
 example : geringesEinkommen 150000 100000 = false := by decide
 example : geringesEinkommen 149999 100000 = true := by decide

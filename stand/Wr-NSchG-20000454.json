@@ -1,0 +1,38 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000454",
+  "indizes": [
+    "50 Landwirtschaft (L)",
+    "50/10 Wiener Umweltschutzrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr. NSchG",
+      "gesetzesnummer": "20000454",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40017758",
+      "hash": "sha256:a41f1ef8aed3133b5bf595ff50b62c9f6d527b4a54601878ae49c0c618cdbfb2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrNSchG/Campieren.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. NSchG",
+      "gesetzesnummer": "20000454",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LWI40008997",
+      "hash": "sha256:e85df8a034dc5423e6bd86ffe75ef51df29d756663b4116c69b4c5d76a9e3f27",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrNSchG/Campieren.lean"
+      ]
+    }
+  ]
+}

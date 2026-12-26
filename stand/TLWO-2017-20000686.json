@@ -87,8 +87,23 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/Fragen/Landtagswahl.lean",
         "AustrianLawLean/TirLTWO/Wahlrecht.lean",
-        "AustrianLawLean/Fragen/Landtagswahl.lean"
+        "AustrianLawLean/Wahlen/Uebersicht.lean"
+      ]
+    },
+    {
+      "kurz": "TLWO 2017",
+      "gesetzesnummer": "20000686",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LTI40055504",
+      "hash": "sha256:a9b7d5a0b7a235a6ac61146d9f96e91d9add0767fbdaf2002355a7b87a8d7488",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/Wahlen/Wahlkarte.lean"
       ]
     }
   ]

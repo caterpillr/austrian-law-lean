@@ -1,0 +1,79 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000498",
+  "indizes": [
+    "1010 Stadtrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "IWO 2011",
+      "gesetzesnummer": "20000498",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40049607",
+      "hash": "sha256:b17e5cf630c05e27bc23f7c7442d6e656110c6f04b2019b70a6d77481fe26fdd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "IWO 2011",
+      "gesetzesnummer": "20000498",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40055585",
+      "hash": "sha256:fccef45f1157c783c3c737e6e4533995ace16ef3c7637a8718b3129637462d25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "IWO 2011",
+      "gesetzesnummer": "20000498",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40049275",
+      "hash": "sha256:fe2fd60869e34ccd527c80a9f40650fc32ccbb20863703a035edd26b743a3708",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "IWO 2011",
+      "gesetzesnummer": "20000498",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40049276",
+      "hash": "sha256:61d9b421006e9c8fc9988be8e285013356a9a50631cd6a8a4366d6e1a21df8e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "IWO 2011",
+      "gesetzesnummer": "20000498",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LTI40055604",
+      "hash": "sha256:f09b5f2c0a144b110873d1c481cd6aedf69b75f501872f8d4718b3c428e3b161",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Wahlen/Wahlkarte.lean"
+      ]
+    }
+  ]
+}
