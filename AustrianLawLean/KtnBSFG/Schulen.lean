@@ -46,8 +46,8 @@ nicht vor (nicht alle im Volltext gelesen). Kein Rechtssatz in diesem Modul.
 * **Berg- und Schiführer in den Kursen der Abs 1a und 1b (`lehrkraft`):** § 37 Abs 1 nennt dort Schluchten- bzw.
   Bergwanderführer; die §§ 20 Abs 1 und 27 Abs 1 behalten ihnen die entgeltliche Unterweisung vor. Annahme: Die Person hat nicht auch
   die andere Genehmigung.
-* **Wortlautfrage ohne eigenen Rechtssatz (nicht als Spannung geführt):** § 38 Abs 2 verweist auf die „Unterweisung gemäß § 20
-  Abs. 1a“; § 20 hat keinen Abs 1a, gemeint ist wohl § 34 Abs 1a (frühere Zählung). Ohne Folge für das Modell.
+* **Wortlautfrage ohne eigenen Rechtssatz (nicht als Spannung geführt):** § 38 Abs 2 verweist auf die ‚Unterweisung gemäß § 20
+  Abs. 1a‘; § 20 hat keinen Abs 1a, gemeint ist wohl § 34 Abs 1a (frühere Zählung). Ohne Folge für das Modell.
 
 ## Nicht modelliert
 

@@ -119,7 +119,7 @@ def praxisReicht (tag : Datum) (schule : Fach) (p : Inhaber) : Wertung :=
     (VbgBergfG.Befugnis.erleichterungKletterschule tag (decide (2 ≤ p.praxisJahre))).getD .offen
   else .nein
 
-/-- § 27 Abs 2 („darf nur ... erteilt werden, wenn“): Ist die Bewilligung für die Art der Schule **nicht ausgeschlossen**? Jede der
+/-- § 27 Abs 2 (‚darf nur … erteilt werden, wenn‘): Ist die Bewilligung für die Art der Schule **nicht ausgeschlossen**? Jede der
 Personen muss die Voraussetzungen erfüllen (Abs 3). `nein`: sie darf nicht erteilt werden; `ja`: daran scheitert es nicht (etwa § 27
 Abs 4 ist nicht geprüft). -/
 def bewilligungNichtAusgeschlossen (tag : Datum) (schule : Fach) (personen : List Inhaber) : Option Wertung :=
