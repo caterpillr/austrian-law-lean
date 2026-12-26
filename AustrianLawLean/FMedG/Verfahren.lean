@@ -32,8 +32,18 @@ Zitate:
 
 Abfrage (RIS, 12. 12. 2026): `ris.py judikatur "FMedG §8"` (Justiz): kein Treffer; `"FortpflanzungsmedizinG"` (VfGH): die
 Rechtssätze zu G14/10 und G16/2013 nennen § 8 Abs 1 nur als Gegenstand des Anlassverfahrens (gerichtliche Protokollierung der
-Zustimmung nach der Fassung vor 2011), nicht als Auslegung der heutigen Form. Keine Rechtsprechung zu §§ 7 und 8 im
-Modell.
+Zustimmung nach der Fassung vor 2011), nicht als Auslegung der heutigen Form.
+
+Abfrage (RIS, 26. 12. 2026): Justiz, Entscheidungstexte, Suchwort ‚FMedG‘: 22 Treffer, alle abgerufen. Keine der gelesenen
+Stellen entscheidet, ob die Zustimmung schon beim Beginn oder erst beim Einbringen vorliegen muss. Zu § 8 berühren:
+
+* **OGH 15. 3. 2021, 4 Ob 9/21h** (`ECLI:AT:OGH0002:2022:E131890`), zu einem Embryonentransfer ohne wirksame Zustimmung: Als
+  Vater nach § 148 Abs 3 ABGB kann nur der andere Mann festgestellt werden, der in Form eines Notariatsakts zugestimmt hat
+  (Umschreibung, Rn 21). § 148 ABGB ist hier nicht modelliert.
+* **OGH 29. 9. 2026, 6 Ob 148/26x** (`ECLI:AT:OGH0002:2026:0060OB00148.26X.0929.000`): einstweilige Verfügung auf Herausgabe
+  eingelagerter entwicklungsfähiger Zellen; eine konkrete Gefährdung war nicht bescheinigt.
+* **OGH 23. 11. 2006, 8 ObA 39/06b**, und **OGH 16. 6. 2008, 8 ObA 27/08s** (Mutterschutz): Im Vorbringen wird § 8 so
+  wiedergegeben, dass die Frau ihre Zustimmung bis zum Einbringen widerrufen kann.
 
 ## Befunde
 
@@ -64,7 +74,7 @@ Modell.
   Der Gegenlesart, dass sie erst beim Einbringen vorliegen muss (§ 8 Abs 5 knüpft an diesen Zeitpunkt), folgt das Modell
   nicht. Die Höchstdauer von zwei Jahren des § 8 Abs 5 gilt daneben (`zustimmungAktuell`). Rechtsprechung zu dieser
   Reihenfolge ist nicht gefunden: RIS-Abfrage „FortpflanzungsmedizinG“ (VfGH, Rechtssätze, 26. 12. 2026) mit zwölf Treffern,
-  keiner zum Zeitpunkt der Zustimmung; „FMedG“ (Justiz, Entscheidungstexte) ohne Treffer.
+  keiner zum Zeitpunkt der Zustimmung; zu „FMedG“ (Justiz, Entscheidungstexte) siehe oben unter Rechtsprechung.
 * **Verzicht ohne Wirkung** (`verzicht_aendert_nichts`): Die Prüfung liest den Verzicht auf die Aufklärung nicht; er ändert das
   Ergebnis nie (§ 7 Abs 1 letzter Satz). Ausgewiesen: Der Satz entfaltet nur die Definition.
 

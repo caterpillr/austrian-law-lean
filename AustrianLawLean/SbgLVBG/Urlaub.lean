@@ -190,12 +190,12 @@ inductive Endart where
   | sonst
   deriving DecidableEq, Repr
 
-/-- § 32 Abs 1 und 3: Gebührt eine Urlaubsentschädigung für einen nicht verbrauchten Urlaub? `verfallen` ist nur wahr, wenn der
-Verfall feststeht (`Urlaub.verfallen` gibt `ja`, nicht `offen`). `none`: Ende vor dem 1. 8. 2022
-oder nach dem 30. 6. 2027. -/
-def gebuehrtEntschaedigung (ende : Datum) (art : Endart) (offeneHalbstunden : Nat) (verfallen : Bool) : Option Bool :=
+/-- § 32 Abs 1 und 3: Gebührt eine Urlaubsentschädigung für einen nicht verbrauchten Urlaub? `verfallen` ist das Ergebnis von
+`Urlaub.verfallen`; ist der Verfall offen, ist es auch die Entschädigung, außer sie entfällt schon aus anderem Grund.
+`none`: Ende vor dem 1. 8. 2022 oder nach dem 30. 6. 2027. -/
+def gebuehrtEntschaedigung (ende : Datum) (art : Endart) (offeneHalbstunden : Nat) (verfallen : Wertung) : Option Wertung :=
   if Datum.lt ende ⟨2022, 8, 1⟩ || Datum.lt ⟨2027, 6, 30⟩ ende then none
-  else some (decide (art ≠ .uebernahmeAlsBeamter) && !verfallen && decide (0 < offeneHalbstunden))
+  else some (Wertung.und (.ofBool (decide (art ≠ .uebernahmeAlsBeamter) && decide (0 < offeneHalbstunden))) verfallen.nicht)
 
 /-- § 32 Abs 2 Z 1 bis 4: Bemessungsgrundlage in Cent; die aliquoten Sonderzahlungen sind ein Sechstel des Monatsentgelts.
 `monatsentgelt` ist das volle Monatsentgelt mit den nach § 42 Abs 1 zuzuzählenden Zulagen (auch jenen nach § 57). -/
@@ -283,17 +283,18 @@ theorem krankheit_im_urlaub_grenze :
   decide
 
 /-- § 32 Abs 1: Auch nach verschuldeter Entlassung bleibt die Entschädigung; Verfallenes und die Übernahme als Beamter geben
-keine. -/
+keine. Ist der Verfall offen, ist es auch die Entschädigung, bei der Übernahme nicht. -/
 theorem entschaedigung_bleibt_bei_entlassung :
-    gebuehrtEntschaedigung ⟨2025, 3, 31⟩ .verschuldeteEntlassung 80 false = some true ∧
-    gebuehrtEntschaedigung ⟨2025, 3, 31⟩ .sonst 80 true = some false ∧
-    gebuehrtEntschaedigung ⟨2025, 3, 31⟩ .uebernahmeAlsBeamter 80 false = some false ∧
-    gebuehrtEntschaedigung ⟨2022, 7, 31⟩ .sonst 80 false = none := by
+    gebuehrtEntschaedigung ⟨2025, 3, 31⟩ .verschuldeteEntlassung 80 .nein = some .ja ∧
+    gebuehrtEntschaedigung ⟨2025, 3, 31⟩ .sonst 80 .ja = some .nein ∧
+    gebuehrtEntschaedigung ⟨2025, 3, 31⟩ .sonst 80 .offen = some .offen ∧
+    gebuehrtEntschaedigung ⟨2025, 3, 31⟩ .uebernahmeAlsBeamter 80 .offen = some .nein ∧
+    gebuehrtEntschaedigung ⟨2022, 7, 31⟩ .sonst 80 .nein = none := by
   decide
 
 /-- § 32 Abs 2: Bei 5 196 Euro Monatsentgelt ist die Bemessungsgrundlage 6 062 Euro; bei 40 Wochenstunden (173,2 Stunden) kostet
 eine Stunde 35 Euro, fünf Stunden (10 halbe) 175 Euro. -/
-theorem entschaedigung_beispiel :
+theorem sbg_entschaedigung_beispiel :
     bemessung 519600 0 0 = 606200 ∧ entschaedigung 519600 0 0 40 10 = some 17500 ∧
     entschaedigung 519600 0 0 0 10 = none := by
   decide +kernel
@@ -309,5 +310,11 @@ example : 400 ≤ 440 ∧ 440 ≤ 480 := grundausmass_schranken 2023 ⟨1980, 7,
 
 /-- Beispiel zu `eintrittsjahr_le`: Eintritt im März. -/
 example : eintrittsjahrAusmass 400 3 ≤ 400 := eintrittsjahr_le 400 3 (by decide)
+
+/-- § 32: Grenzen der Fassung (1. August 2022 bis 30. Juni 2027); eine halbe offene Stunde genügt, ohne offene Stunden nichts. -/
+theorem sbg_entschaedigung_grenzen :
+    gebuehrtEntschaedigung ⟨2022, 8, 1⟩ .sonst 1 .nein = some .ja ∧ gebuehrtEntschaedigung ⟨2027, 6, 30⟩ .sonst 1 .nein = some .ja ∧
+    gebuehrtEntschaedigung ⟨2027, 7, 1⟩ .sonst 1 .nein = none ∧ gebuehrtEntschaedigung ⟨2025, 3, 31⟩ .sonst 0 .nein = some .nein := by
+  decide
 
 end AustrianLawLean.SbgLVBG.Urlaub

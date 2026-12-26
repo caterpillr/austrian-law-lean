@@ -15,6 +15,7 @@ Zitate (wörtlich, Auszüge in „…“):
 * **§ 13 Abs 1 Z 6 lit b (`LSB40030318`, Auszug):** „ist mindestens von einer Unterhaltsleistung auszugehen, die dem allgemeinen Durchschnittsbedarf eines gleichaltrigen in Österreich lebenden Kindes entspricht.“ „der Hälfte des allgemeinen Durchschnittsbedarfs“.
 * **§ 13 Abs 2 (`LSB40030318`, Auszug):** „Nicht als Einkommen im Sinn dieses Abschnitts gelten:“ (achtzehn Ziffern).
 * **§ 14 Abs 1 (`LSB40028955`, Auszug):** „beim Zugang zur Förderung: das Einkommen des Förderungswerbers oder der Förderungswerberin und aller sonstigen im Förderungsansuchen namhaft gemachten nahestehenden Personen;“ „mit Ausnahme der zur Haushaltsführung oder Pflege beschäftigten Arbeitnehmer oder Selbstständigen.“ „Wird die Wohnung mit Zustimmung der Landesregierung von anderen Personen verwendet als den Eigentümern, ist das Einkommen ersterer nicht einzurechnen.“
+* **§ 50 Abs 1 Z 2 Satz 2 (`LSB40030320`):** „Für Wohnbeihilfen und Annuitätenzuschüsse mit einem Beginn des Gewährungs- bzw Berechnungszeitraums vor dem im § 49 Abs 1 bestimmten Zeitpunkt finden die Bestimmungen des S.WFG 2015 weiterhin Anwendung.“
 * **§ 14 Abs 2 (`LSB40028955`, Auszug):** „kann im Fall einer aufrechten Sozialunterstützung“ … „herangezogen werden, soweit der Förderungswerber bzw die Förderungswerberin dem nicht ausdrücklich widerspricht.“
 
 Keine Rechtsauskunft. Siehe README.
@@ -24,7 +25,9 @@ Keine Rechtsauskunft. Siehe README.
 Das Gesetz gilt seit 1. Jänner 2025 (§ 49 Abs 1); nach § 50 Abs 1 Z 1 ersetzen die §§ 13 bis 15 auch für ältere Förderungen die
 §§ 14 bis 16 S.WFG 2015. § 13 Abs 1 hat seit dem 1. Februar 2026 eine neue Fassung (§ 51 Abs 1, LGBl Nr 5/2026):
 `einkommenNichtselbstaendig` und `einkommenSonstige` nehmen den Tag der Berechnung als `stichtag` (**Lesart**) und geben vor 2025
-`none`.
+`none`, ebenso bei einer Wohnbeihilfe oder einem Annuitätenzuschuss, deren Gewährungs- oder Berechnungszeitraum vor 2025
+begonnen hat (`Zeitraum`; dann gilt nach § 50 Abs 1 Z 2 das S.WFG 2015). Die übrigen Funktionen zu §§ 13 und 14 nehmen diesen
+Beginn nicht und beantworten solche alten Beihilfen ebenfalls nicht.
 
 ## Rechtsprechung
 
@@ -35,7 +38,7 @@ Entscheidungstexte): je keine Treffer.
 
 * **Seit dem 1. Februar 2026 werden die steuerfreien Bezüge nach § 68 EStG bei Veranlagten nicht mehr hinzugerechnet**
   (`paragraph68_fassungen`).
-* **Familienbeihilfe, Pflegegeld nach dem Bundespflegegeldgesetz und Ferialverdienst zählen nie** (`ausgenommen_nie`); ein
+* **Familienbeihilfe, Pflegegeld nach dem Bundespflegegeldgesetz und Ferialverdienst zählen nie** (`swfg_ausgenommen_nie`); ein
   Erwerbseinkommen nur bei minderjährigen Familienmitgliedern nicht (`minderjaehrige`).
 * **Nach dem Zugang zählt Haushaltspersonal, das weder Eigentümer noch Mieter ist, nicht zum Haushaltseinkommen**; beim
   Zugang zählt es mit, wenn es als nahestehende Person im Ansuchen genannt ist (`personal_zaehlt_nach_zugang_nicht`).
@@ -55,9 +58,12 @@ Entscheidungstexte): je keine Treffer.
   (‚jedenfalls … in Höhe von 250 €‘) nicht, ob die höhere Zahlung oder die 250 € gelten: `none`. Die Vereinbarung ohne Gericht
   wird auch auf Geschiedene angewandt, die Nichtverfolgung nur auf getrennt Lebende, wie der Satz sie nennt.
 * **Lesart zu lit b:** Der Satz zur Doppelresidenz steht nach dem Fall der fehlenden Mitwirkung; ob er nur diesen betrifft, ist
-  offen (`none` bei ordnungsgemäß festgesetztem Unterhalt unter der Hälfte).
-* **Lesart zu § 14 Abs 1 (letzter Satz):** Bei Verwendung durch andere Personen mit Zustimmung nennt der Satz mit ‚ersterer‘ eine der
-  beiden Gruppen, ohne dass sicher ist, welche; das Modell gibt für beide `offen`.
+  offen (`none` bei ordnungsgemäß festgesetztem Unterhalt unter der Hälfte). Bei Doppelresidenz ohne Mitwirkung lässt der Text
+  ‚mindestens‘ den ganzen Bedarf (Satz 2) und ‚mindestens‘ die Hälfte (Satz 3) zu; unter dem ganzen Bedarf gibt das Modell
+  `none`.
+* **Lesart zu § 14 Abs 1 (letzter Satz):** ‚Ersterer‘ meint die im Satz zuerst genannten ‚anderen Personen‘: Das Einkommen der
+  Verwender, die weder Eigentümer noch Mieter sind, zählt nicht. Die Gegenlesart, ‚ersterer‘ meine die Eigentümer, ist
+  grammatisch weniger nahe.
 -/
 
 -- Modultabelle: §§ 13, 14 SWFG 2025 | `paragraph68_fassungen`, `unterhalt_ehegatten`, `personal_zaehlt_nach_zugang_nicht`
@@ -77,10 +83,25 @@ def neueFassungAb : Datum := ⟨2026, 2, 1⟩
 def einkommenNichtVeranlagt (brutto werbungskosten freibetrag105 lohnsteuer : Int) : Int :=
   brutto - werbungskosten - freibetrag105 - lohnsteuer
 
+/-- § 50 Abs 1 Z 2: Wofür wird das Einkommen gerechnet? -/
+inductive Zeitraum where
+  /-- Keine laufende Wohnbeihilfe und kein Annuitätenzuschuss (etwa beim Zugang zu einer Förderung). -/
+  | keineBeihilfe
+  /-- Wohnbeihilfe oder Annuitätenzuschuss, deren Gewährungs- oder Berechnungszeitraum am `beginn` begonnen hat. -/
+  | beihilfeAb (beginn : Datum)
+  deriving Repr
+
+/-- § 50 Abs 1 Z 2 Satz 2: Gilt für diesen Zeitraum das neue Recht? -/
+def Zeitraum.neuesRecht : Zeitraum → Bool
+  | .keineBeihilfe => true
+  | .beihilfeAb beginn => gilt beginn
+
 /-- § 13 Abs 1 Z 1 lit b: veranlagte Einkünfte aus nichtselbständiger Arbeit: Einkommen abzüglich Einkommensteuer, zuzüglich
-    Sonderausgaben und sonstige Bezüge, bis 31. Jänner 2026 auch die steuerfreien Bezüge nach § 68. Vor 2025 `none`. -/
-def einkommenNichtselbstaendig (stichtag : Datum) (einkommen est sonderausgaben sonstigeBezuege paragraph68 : Int) : Option Int :=
-  if !gilt stichtag then none
+    Sonderausgaben und sonstige Bezüge, bis 31. Jänner 2026 auch die steuerfreien Bezüge nach § 68. Vor 2025 und bei einer
+    Beihilfe, die vor 2025 begonnen hat, `none`. -/
+def einkommenNichtselbstaendig (stichtag : Datum) (zeitraum : Zeitraum)
+    (einkommen est sonderausgaben sonstigeBezuege paragraph68 : Int) : Option Int :=
+  if !gilt stichtag || !zeitraum.neuesRecht then none
   else some (einkommen - est + sonderausgaben + sonstigeBezuege +
     (if Datum.lt stichtag neueFassungAb then paragraph68 else 0))
 
@@ -101,9 +122,10 @@ def Zurechnung.summe (z : Zurechnung) : Int :=
   z.gewinnfreibetrag + z.sonderausgaben + z.veraeusserungBetrieb + z.veraeusserungBeteiligung + z.veranlagungsfreibetrag +
     z.sonstigeBezuege
 
-/-- § 13 Abs 1 Z 2: Einkommen abzüglich Einkommensteuer zuzüglich der Zurechnungen. Vor 2025 `none`. -/
-def einkommenSonstige (stichtag : Datum) (einkommen est : Int) (z : Zurechnung) : Option Int :=
-  if !gilt stichtag then none else some (einkommen - est + z.summe)
+/-- § 13 Abs 1 Z 2: Einkommen abzüglich Einkommensteuer zuzüglich der Zurechnungen. Vor 2025 und bei einer Beihilfe, die vor
+    2025 begonnen hat, `none`. -/
+def einkommenSonstige (stichtag : Datum) (zeitraum : Zeitraum) (einkommen est : Int) (z : Zurechnung) : Option Int :=
+  if !gilt stichtag || !zeitraum.neuesRecht then none else some (einkommen - est + z.summe)
 
 /-- § 13 Abs 1 Z 3: 31 % des Einheitswerts (abgerundet auf ganze Cent). -/
 def einkommenPauschaliert (einheitswert : Nat) : Nat := einheitswert * 31 / 100
@@ -151,15 +173,17 @@ structure Kindesunterhalt where
   bedarf : Nat
   deriving Repr
 
-/-- § 13 Abs 1 Z 6 lit b: die anzusetzende Leistung. Ohne Mitwirkung bei getrennten Eltern mindestens der Bedarf, bei
-    Doppelresidenz mindestens der halbe (aufgerundet, damit er nicht unterschritten wird). Ob der Doppelresidenz-Satz auch bei
+/-- § 13 Abs 1 Z 6 lit b: die anzusetzende Leistung. Ohne Mitwirkung bei getrennten Eltern mindestens der Bedarf. Kommt dazu
+    die Doppelresidenz (‚mindestens‘ der halbe Bedarf), lässt der Text beides zu: `none`, solange weniger als der ganze Bedarf
+    bezogen wird. Die Hälfte wird aufgerundet, damit sie nicht unterschritten wird. Ob der Doppelresidenz-Satz auch bei
     ordnungsgemäß festgesetztem Unterhalt gilt, ist nicht sicher: dann `none`, wenn weniger als die Hälfte bezogen wird.
     Bei nicht dauernd getrennten Eltern zählt nach Satz 1 nur ein gerichtlich oder unter Mitwirkung der Kinder- und Jugendhilfe
     festgesetzter Anspruch; fehlt die Mitwirkung (`ohneMitwirkung`), sagt das Modell `none`. -/
 def unterhaltKind (k : Kindesunterhalt) : Option Nat :=
   if !k.elternGetrennt then (if k.ohneMitwirkung then none else some k.bezogen)
   else if k.ohneMitwirkung then
-    some (max k.bezogen (if k.doppelresidenz then (k.bedarf + 1) / 2 else k.bedarf))
+    (if !k.doppelresidenz then some (max k.bezogen k.bedarf)
+     else if k.bedarf ≤ k.bezogen then some k.bezogen else none)
   else if k.doppelresidenz && decide (k.bezogen < (k.bedarf + 1) / 2) then none
   else some k.bezogen
 
@@ -242,24 +266,20 @@ structure Person where
   andereVerwendenMitZustimmung : Bool
   deriving Repr
 
-/-- § 14 Abs 1: Ist das Einkommen dieser Person beim Haushaltseinkommen einzurechnen? Die Definition ist abschließend (‚gilt‘),
-    bei Verwendung durch andere mit Zustimmung für Eigentümer und Verwender `offen` (siehe Lesarten). -/
-def einrechnen (z : Zeitpunkt) (p : Person) : Wertung :=
+/-- § 14 Abs 1: Ist das Einkommen dieser Person beim Haushaltseinkommen einzurechnen? Die Definition ist abschließend (‚gilt‘).
+    Verwenden andere die Wohnung mit Zustimmung, zählt nach der Lesart des letzten Satzes (siehe Kopf) das Einkommen der
+    Verwender nicht, die weder Eigentümer noch Mieter sind. -/
+def einrechnen (z : Zeitpunkt) (p : Person) : Bool :=
   match z with
-  | .zugang => .ofBool (p.werber || p.nahestehendImAnsuchen)
+  | .zugang => p.werber || p.nahestehendImAnsuchen
   | .imUebrigen =>
-      if p.haushaltsOderPflegepersonal && !p.eigentuemerOderMieter then .nein
-      else if p.andereVerwendenMitZustimmung && (p.eigentuemerOderMieter || p.lebtOderGemeldet) then .offen
-      else .ofBool (p.eigentuemerOderMieter || p.lebtOderGemeldet)
+      if (p.haushaltsOderPflegepersonal || p.andereVerwendenMitZustimmung) && !p.eigentuemerOderMieter then false
+      else p.eigentuemerOderMieter || p.lebtOderGemeldet
 
-/-- § 14 Abs 1: das Haushaltseinkommen als Summe der einzurechnenden Einkommen; ist eine Einrechnung offen, `none`. -/
-def haushaltseinkommen (z : Zeitpunkt) : List (Person × Nat) → Option Nat
-  | [] => some 0
-  | (p, e) :: rest =>
-      match einrechnen z p with
-      | .ja => (haushaltseinkommen z rest).map (e + ·)
-      | .nein => haushaltseinkommen z rest
-      | .offen => none
+/-- § 14 Abs 1: das Haushaltseinkommen als Summe der einzurechnenden Einkommen. -/
+def haushaltseinkommen (z : Zeitpunkt) : List (Person × Nat) → Nat
+  | [] => 0
+  | (p, e) :: rest => (if einrechnen z p then e else 0) + haushaltseinkommen z rest
 
 /-- § 14 Abs 2: Wofür die Sozialunterstützung ersetzen kann. -/
 inductive Zweck where
@@ -278,14 +298,15 @@ def sozialunterstuetzungsEinkommenZulaessig (zweck : Zweck) (aufrecht widersproc
 
 /-- § 13 Abs 1 Z 1 lit b: Am 31. Jänner 2026 zählen 100 € steuerfreie Bezüge dazu, am 1. Februar nicht mehr. -/
 theorem paragraph68_fassungen :
-    einkommenNichtselbstaendig ⟨2026, 1, 31⟩ 3000000 500000 20000 10000 10000 = some 2540000 ∧
-    einkommenNichtselbstaendig ⟨2026, 2, 1⟩ 3000000 500000 20000 10000 10000 = some 2530000 ∧
-    einkommenNichtselbstaendig ⟨2024, 12, 31⟩ 3000000 500000 20000 10000 10000 = none := by decide
+    einkommenNichtselbstaendig ⟨2026, 1, 31⟩ .keineBeihilfe 3000000 500000 20000 10000 10000 = some 2540000 ∧
+    einkommenNichtselbstaendig ⟨2026, 2, 1⟩ (.beihilfeAb ⟨2025, 1, 1⟩) 3000000 500000 20000 10000 10000 = some 2530000 ∧
+    einkommenNichtselbstaendig ⟨2026, 2, 1⟩ (.beihilfeAb ⟨2024, 12, 31⟩) 3000000 500000 20000 10000 10000 = none ∧
+    einkommenNichtselbstaendig ⟨2024, 12, 31⟩ .keineBeihilfe 3000000 500000 20000 10000 10000 = none := by decide
 
 /-- § 13 Abs 1 Z 1 lit a, Z 2 und Z 3 an Beispielen. -/
 theorem einkunftsarten :
     einkommenNichtVeranlagt 3000000 13200 0 400000 = 2586800 ∧
-    einkommenSonstige ⟨2026, 3, 1⟩ 4000000 800000 ⟨100000, 20000, 300, 40, 5, 6⟩ = some 3320351 ∧
+    einkommenSonstige ⟨2026, 3, 1⟩ .keineBeihilfe 4000000 800000 ⟨100000, 20000, 300, 40, 5, 6⟩ = some 3320351 ∧
     einkommenPauschaliert 1000000 = 310000 ∧ einkommenPauschaliert 1 = 0 := by decide
 
 /-- Getrennt lebend, Anspruch, nicht verfolgt, nichts bezogen. -/
@@ -309,8 +330,12 @@ def beispielKind : Kindesunterhalt := ⟨true, true, false, 0, 50000⟩
 /-- § 13 Abs 1 Z 6 lit b: die Mindestbeträge und die offene Lage bei ordnungsgemäßer Festsetzung. -/
 theorem unterhalt_kinder :
     unterhaltKind beispielKind = some 50000 ∧ unterhaltKind { beispielKind with bezogen := 60000 } = some 60000 ∧
-    unterhaltKind { beispielKind with doppelresidenz := true } = some 25000 ∧
-    unterhaltKind { beispielKind with doppelresidenz := true, bedarf := 50001 } = some 25001 ∧
+    unterhaltKind { beispielKind with doppelresidenz := true } = none ∧
+    unterhaltKind { beispielKind with doppelresidenz := true, bezogen := 49999 } = none ∧
+    unterhaltKind { beispielKind with doppelresidenz := true, bezogen := 50000 } = some 50000 ∧
+    unterhaltKind { beispielKind with ohneMitwirkung := false, doppelresidenz := true, bedarf := 50001, bezogen := 25000 } = none ∧
+    unterhaltKind { beispielKind with ohneMitwirkung := false, doppelresidenz := true, bedarf := 50001, bezogen := 25001 }
+      = some 25001 ∧
     unterhaltKind { beispielKind with elternGetrennt := false } = none ∧
     unterhaltKind { beispielKind with elternGetrennt := false, ohneMitwirkung := false, bezogen := 10000 } = some 10000 ∧
     unterhaltKind { beispielKind with ohneMitwirkung := false, bezogen := 10000 } = some 10000 ∧
@@ -321,7 +346,7 @@ theorem unterhalt_kinder :
 theorem abzug_beim_zahler : nachUnterhalt 3000000 250000 = 2750000 := by decide
 
 /-- § 13 Abs 2: Diese Ziffern gelten ohne Bedingung nie als Einkommen. -/
-theorem ausgenommen_nie :
+theorem swfg_ausgenommen_nie :
     [Einnahme.paragraph67Abs3bis8, .sozialunterstuetzung, .grundversorgung, .familienbeihilfe, .kinderAbsetzbetrag,
       .kinderbetreuungsbeihilfe, .familienfoerderungLand, .pflegegeldBPGG, .pflegekinder, .ferialbeschaeftigung,
       .entschaedigungsleistung, .heilungskosten, .schmerzensgeld, .aufwandsentschaedigung, .amsMehraufwand].all
@@ -342,17 +367,18 @@ def beispielPflegerin : Person := ⟨false, false, false, true, true, false⟩
 
 /-- § 14 Abs 1 Z 2: Nach dem Zugang wird das Einkommen der Pflegerin nicht eingerechnet (beim Zugang nur, wenn sie genannt ist). -/
 theorem personal_zaehlt_nach_zugang_nicht :
-    haushaltseinkommen .imUebrigen [(beispielMieterin, 2000000), (beispielPflegerin, 1500000)] = some 2000000 ∧
+    haushaltseinkommen .imUebrigen [(beispielMieterin, 2000000), (beispielPflegerin, 1500000)] = 2000000 ∧
     haushaltseinkommen .imUebrigen [(beispielMieterin, 2000000), ({ beispielPflegerin with haushaltsOderPflegepersonal := false },
-      1500000)] = some 3500000 ∧
+      1500000)] = 3500000 ∧
     haushaltseinkommen .zugang [(beispielMieterin, 2000000), ({ beispielPflegerin with nahestehendImAnsuchen := true },
-      1500000)] = some 3500000 ∧
-    haushaltseinkommen .zugang [(beispielMieterin, 2000000), (beispielPflegerin, 1500000)] = some 2000000 := by decide
+      1500000)] = 3500000 ∧
+    haushaltseinkommen .zugang [(beispielMieterin, 2000000), (beispielPflegerin, 1500000)] = 2000000 := by decide
 
-/-- § 14 Abs 1 letzter Satz: Verwenden andere die Wohnung mit Zustimmung, ist das Ergebnis offen. -/
+/-- § 14 Abs 1 letzter Satz: Verwenden andere die Wohnung mit Zustimmung, zählt ihr Einkommen nicht, das der Eigentümer schon. -/
 theorem verwendung_durch_andere :
-    haushaltseinkommen .imUebrigen [({ beispielMieterin with andereVerwendenMitZustimmung := true }, 1)] = none ∧
-    einrechnen .imUebrigen ⟨false, false, false, false, false, true⟩ = .nein := by decide
+    haushaltseinkommen .imUebrigen [({ beispielMieterin with andereVerwendenMitZustimmung := true }, 1000),
+      (⟨false, false, false, true, false, true⟩, 500)] = 1000 ∧
+    einrechnen .imUebrigen ⟨false, false, false, true, false, false⟩ = true := by decide
 
 /-- § 14 Abs 2: nur für Zugang zur Mietwohnung und Wohnbeihilfe, bei aufrechter Sozialunterstützung, ohne Widerspruch. -/
 theorem sozialunterstuetzung_voraussetzungen :
@@ -361,5 +387,11 @@ theorem sozialunterstuetzung_voraussetzungen :
     sozialunterstuetzungsEinkommenZulaessig .anderer true false = false ∧
     sozialunterstuetzungsEinkommenZulaessig .wohnbeihilfe false false = false ∧
     sozialunterstuetzungsEinkommenZulaessig .wohnbeihilfe true true = false := by decide
+
+/-- § 50 Abs 1 Z 2: Auch bei den anderen Einkunftsarten zählen Stichtag und Beginn der Beihilfe je für sich. -/
+theorem swfg_sonstige_grenzen :
+    einkommenSonstige ⟨2026, 3, 1⟩ (.beihilfeAb ⟨2024, 12, 31⟩) 1 0 ⟨0, 0, 0, 0, 0, 0⟩ = none ∧
+    einkommenSonstige ⟨2024, 12, 31⟩ .keineBeihilfe 1 0 ⟨0, 0, 0, 0, 0, 0⟩ = none := by
+  decide
 
 end AustrianLawLean.SbgWFG.Einkommen

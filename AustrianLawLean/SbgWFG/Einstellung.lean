@@ -41,7 +41,8 @@ das S.WFG; sonst keine.
 
 * Die Verordnungen (Höchstbetrag, Mindestbetrag, Änderungsschwelle, weitere Bedingungen, § 33 Abs 3) als Zahlen: Eingaben.
 * § 34 Abs 5 und die Fristen der Abs 1 und 6 (`SbgWFG.Wohnbeihilfe`), die Aufrechnung nach § 1438 ABGB (Vorfrage der Rückzahlung).
-* § 39 Abs 4 Satz 1 als Vertragsklausel: modelliert ist die Höhe für volle Jahre.
+* § 39 Abs 4 Satz 1 als Vertragsklausel: modelliert ist die Höhe für volle Jahre bei Verträgen ab 2025. Bei älteren Verträgen
+  folgen die Zinsen aus dem Vertrag (§ 50 Abs 1 Z 1 wendet § 39 statt § 43 S.WFG 2015 an; § 50 Abs 4 nicht gelesen).
 
 ## Lesarten
 
@@ -160,11 +161,15 @@ inductive Zinsen where
   | cent (betrag : Nat)
   deriving DecidableEq, Repr
 
-/-- § 39 Abs 4: 5 % jährlich auf den zurückzufordernden Betrag, für `jahre` volle Jahre ab dem Tag der Kündigung. -/
-def kuendigungszinsen (betrag jahre : Nat) (fristlosNachAbs5 : Bool) : Zinsen :=
-  if fristlosNachAbs5 then .keineRegel
-  else if jahre = 0 then .unterEinemJahr
-  else .cent (betrag * 5 * jahre / 100)
+/-- § 39 Abs 4: 5 % jährlich auf den zurückzufordernden Betrag, für `jahre` volle Jahre ab dem Tag der Kündigung. Der Satz
+    schreibt den Inhalt des Förderungsvertrags vor, deshalb ist der Tag des Vertragsabschlusses Eingabe; `none` bei Verträgen
+    vor 2025. -/
+def kuendigungszinsen (vertragAm : Datum) (betrag jahre : Nat) (fristlosNachAbs5 : Bool) : Option Zinsen :=
+  if !gilt vertragAm then none
+  else some <|
+    if fristlosNachAbs5 then .keineRegel
+    else if jahre = 0 then .unterEinemJahr
+    else .cent (betrag * 5 * jahre / 100)
 
 /-! ## Sätze -/
 
@@ -226,7 +231,10 @@ theorem absehen_und_abschreiben :
 
 /-- § 39 Abs 4: Auf 10.000 € sind es je volles Jahr 500 €; bei Zwangsversteigerung keine Regel. -/
 theorem zinsen_fuenf_prozent :
-    kuendigungszinsen 1000000 1 false = .cent 50000 ∧ kuendigungszinsen 1000000 3 false = .cent 150000 ∧
-    kuendigungszinsen 1000000 0 false = .unterEinemJahr ∧ kuendigungszinsen 1000000 1 true = .keineRegel := by decide
+    kuendigungszinsen ⟨2025, 1, 1⟩ 1000000 1 false = some (.cent 50000) ∧
+    kuendigungszinsen ⟨2026, 3, 1⟩ 1000000 3 false = some (.cent 150000) ∧
+    kuendigungszinsen ⟨2025, 1, 1⟩ 1000000 0 false = some .unterEinemJahr ∧
+    kuendigungszinsen ⟨2025, 1, 1⟩ 1000000 1 true = some .keineRegel ∧
+    kuendigungszinsen ⟨2024, 12, 31⟩ 1000000 1 false = none := by decide
 
 end AustrianLawLean.SbgWFG.Einstellung

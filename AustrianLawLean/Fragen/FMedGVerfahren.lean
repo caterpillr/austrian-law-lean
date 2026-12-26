@@ -3,7 +3,7 @@ import AustrianLawLean.FMedG.Verfahren
 /-!
 # Fragen: Beratung und Zustimmung bei der Fortpflanzungsmedizin
 
-Beispielfragen an `FMedG/Verfahren.lean`. Die Antworten gelten im Modell (siehe Dateikopf des Moduls, besonders die Lesart
+Beispielfragen an `FMedG/Verfahren.lean` (Österreich). Die Antworten gelten im Modell (siehe Dateikopf des Moduls, besonders die Lesart
 zum Zeitpunkt der Zustimmung und die Uhrzeit, die das Modell nicht kennt). Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -12,28 +12,26 @@ namespace AustrianLawLean.Fragen.FMedGVerfahren
 /-! ## Zustimmung und Einbringen -/
 
 open AustrianLawLean.FMedG.Verfahren in
-/-- **Frage:** Mein Partner hat die Zustimmung am 19. März 2027 unterschrieben, einen Tag nach dem Beginn der Behandlung am
-    18. März 2027 (dem Tag der ersten Methode, hier der Befruchtung außerhalb des Körpers). Ist das Verfahren in Ordnung,
-    wenn alles andere stimmt?
-    **Antwort:** Nein. Die Zustimmung muss vor der Behandlung vorliegen (Lesart zu § 8 Abs 1 Satz 1 FMedG); der Mangel ist
-    `zustimmungNachBeginn`. -/
+/-- **Frage:** Sie haben in Österreich eine Kinderwunschbehandlung. Ihr Partner unterschreibt die Zustimmung einen Tag nach dem
+    Beginn. Ist das in Ordnung, wenn alles andere passt?
+    **Antwort:** Nein. In Österreich muss die Zustimmung schon beim Beginn der Behandlung vorliegen. Das Gesetz nennt diesen
+    Zeitpunkt nicht ausdrücklich, das ist eine Auslegung. -/
 theorem frage_zustimmung_nach_beginn :
     maengel { muster with zustimmungZweiter := ⟨2027, 3, 19⟩ } = [.zustimmungNachBeginn] := by
   decide
 
 open AustrianLawLean.FMedG.Verfahren in
-/-- **Frage:** Wir haben die Zustimmung am selben Tag unterschrieben, an dem die Behandlung beginnt. Reicht das?
-    **Antwort:** Ja, wenn sie vor dem Beginn unterschrieben wird (Lesart). Das Modell vergleicht nur Tage und prüft die
-    Uhrzeit nicht; eine erst nach dem Beginn unterschriebene Zustimmung reicht auch am selben Tag nicht. -/
+/-- **Frage:** Sie unterschreiben in Österreich die Zustimmung zur Kinderwunschbehandlung am Tag des Beginns, noch vor dem
+    ersten Behandlungsschritt. Reicht das, wenn alles andere passt?
+    **Antwort:** Ja. Der Tag des Beginns genügt, wenn Sie vorher unterschreiben. -/
 theorem frage_zustimmung_am_beginntag :
     maengel { muster with zustimmungErster := ⟨2027, 3, 18⟩ } = [] := by
   decide
 
 open AustrianLawLean.FMedG.Verfahren in
-/-- **Frage:** Die Zustimmung meiner Partnerin stammt vom 1. März 2024, das Einbringen soll am 20. März 2027 sein. Gilt sie
-    noch?
-    **Antwort:** Nein. Nach § 8 Abs 5 FMedG darf die Zustimmung beider beim Einbringen nicht älter als zwei Jahre sein;
-    der Mangel ist `zustimmungZuAlt`. -/
+/-- **Frage:** Ihre Zustimmung zur Kinderwunschbehandlung in Österreich stammt vom 1. März 2024. Der Embryo soll am 20. März
+    2027 eingesetzt werden. Gilt die Zustimmung noch?
+    **Antwort:** Nein. In Österreich darf die Zustimmung beim Einsetzen nicht älter als zwei Jahre sein. -/
 theorem frage_zustimmung_zu_alt :
     Mangel.zustimmungZuAlt ∈ maengel { muster with zustimmungErster := ⟨2024, 3, 1⟩ } := by
   decide

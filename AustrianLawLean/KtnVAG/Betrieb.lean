@@ -2,12 +2,12 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
-# Kärntner Veranstaltungsgesetz 2010: Stätten, Berechtigung, Überwachung, Strafen, Übergang (§§ 9, 10, 12, 13, 17, 20, 22, 30, 33)
+# Kärntner Veranstaltungsgesetz 2010: Stätten, Berechtigung, Überwachung, Strafen, Übergang (§§ 9, 10, 12, 13, 17, 20, 22, 23, 30, 33)
 
 Fassung: RIS, Landesrecht konsolidiert, geltende Fassung vom 26. Dezember 2026, Gesetzesnummer 20000230. Dokumentnummern:
 § 9 `LKT40012732` (ab 1. Dezember 2018), § 10 `LKT40011786`, § 13 `LKT40011789`, § 17 `LKT40011792`, § 22
 `LKT40011795` (je ab 1. November 2017), § 12 `LKT40017828` (ab 1. Jänner 2022), § 20 `LKT40009597` (ab 1. Jänner 2014),
-§ 30 `LKT40020973` (ab 11. März 2026), § 33 `LKT40008380`. CC BY 4.0.
+§ 23 `LKT40009600`, § 30 `LKT40020973` (ab 11. März 2026), § 33 `LKT40008380`. CC BY 4.0.
 
 Wortlaut (Auszug, RIS):
 
@@ -23,6 +23,14 @@ Verzichtserklärung nicht ein späterer Zeitpunkt angegeben ist, wirksam.“
 § 22 Abs 2: Sind durch Mängel „die Sicherheit oder die Gesundheit von Menschen“ gefährdet, hat die Behörde auszusprechen, dass
 die Stätte „bis zur Beseitigung der Mängel nicht verwendet werden dürfen“.
 
+§ 20 Abs 4: Die Behörde darf eine bewilligungspflichtige Veranstaltung untersagen, die ohne Bewilligung, entgegen der
+Versagung oder einem Verbot oder ‚ohne die erforderliche Genehmigung der Veranstaltungsstätte‘ durchgeführt wird.
+
+§ 23 Abs 3: Die Organe der Überwachungsbehörde dürfen Veranstaltungen ohne Bescheid untersagen, „a) bei denen
+festgestellte Mängel nicht innerhalb der nach Abs. 2 festzusetzenden Frist behoben werden oder b) bei denen eine
+unmittelbare Gefahr“ besteht, vor dem Beginn oder während der Durchführung. Abs 5: Veranstaltungen, die trotz eines
+Untersagungsgrundes nach § 6 Abs 4 und 8 oder § 21 Abs 5 durchgeführt werden, dürfen verhindert oder beendet werden.
+
 § 30 Abs 1: Verwaltungsübertretung, „Sofern die Tat nicht den Tatbestand einer in die Zuständigkeit der Gerichte fallenden
 strafbaren Handlung bildet oder nach anderen Verwaltungsstrafbestimmungen mit strengerer Strafe bedroht ist“; Abs 2: „mit
 Geldstrafe bis zu 7260 Euro“; Abs 3: „Der Versuch ist strafbar.“
@@ -34,7 +42,7 @@ Zeitpunkt nach Abs. 1 um Bewilligung dieser Veranstaltung anzusuchen“.
 ## Geltungsbeginn
 
 Die Funktionen mit `tag` antworten `none` für Tage vor dem 1. November 2017 (§§ 10, 13, 17, 22), 1. Dezember 2018 (§ 9),
-1. Jänner 2022 (§ 12), 1. Jänner 2014 (§ 20) und 11. März 2026 (§ 30). § 30 lautete davor (`LKT40011799`) anders: lit d
+1. Jänner 2022 (§ 12), 1. Jänner 2014 (§§ 20 und 23) und 11. März 2026 (§ 30). § 30 lautete davor (`LKT40011799`) anders: lit d
 nannte auch § 8, lit e erfasste, wer eine verbotene Veranstaltung ‚beginnt oder nicht beendet‘ (heute ‚durchführt‘); die
 Höchststrafe war dieselbe. Ältere Taten beurteilt das Modell nicht; für die Günstigkeit gilt § 1 Abs 2 VStG (`VStG`).
 Das Gesetz trat „dem der Kundmachung folgenden Monatsersten“ in Kraft (§ 33 Abs 1); die konsolidierten Dokumente nennen den
@@ -44,7 +52,7 @@ Das Gesetz trat „dem der Kundmachung folgenden Monatsersten“ in Kraft (§ 33
 
 Abgefragt am 26. Dezember 2026 (`ris.py judikatur "VeranstaltungsG Krnt 2010"`, Vwgh und Lvwg): zwei Rechtssätze, beide
 VwGH 13. 2. 2024, Ra 2024/02/0025 (`ECLI:AT:VWGH:2024:RA2024020025.L01`, `…L02`), zu § 33 Abs 7 und § 8 Abs 3. Zu §§ 9, 10,
-12, 13, 17, 20, 22 und 30 wurde keine Entscheidung gefunden.
+12, 13, 17, 20, 22, 23 und 30 wurde keine Entscheidung gefunden.
 
 * **VwGH 13. 2. 2024, Ra 2024/02/0025:** »Nach § 33 Abs. 7 Krnt VeranstaltungsG 2010 bleiben jedwede Auflagen in
   rechtskräftigen Bewilligungsbescheiden nur dann aufrecht, wenn sie auch nach dem Krnt VeranstaltungsG 2010 vorgeschrieben
@@ -58,10 +66,10 @@ VwGH 13. 2. 2024, Ra 2024/02/0025 (`ECLI:AT:VWGH:2024:RA2024020025.L01`, `…L02
   sagt das Gesetz nicht (`offen`).
 * **Gleichartiger Ersatz ist keine wesentliche Änderung,** solange keine nachteiligen Auswirkungen möglich sind, keine anderen
   Veranstaltungsarten hinzukommen und die Ausnahme nicht wegfällt
-  (`ersatz_nicht_wesentlich`); trifft zugleich ein Grund für ‚wesentlich‘ zu, ist offen.
+  (`ktn_ersatz_wesentlich_ausgaenge`); trifft zugleich ein Grund für ‚wesentlich‘ zu, ist offen.
 * **Tod und Untergang beenden die Veranstalterberechtigung,** nicht aber die Stättengenehmigung: diese endet nur
   durch Frist, Verzicht oder Entziehung (`staette_erlischt_nicht_mit_tod`, ausgewiesen).
-* **Der Versuch ist strafbar** (§ 30 Abs 3, `strafe_beispiele`), anders als in Niederösterreich und in der Steiermark, deren
+* **Der Versuch ist strafbar** (§ 30 Abs 3, `ktn_strafe_beispiele`), anders als in Niederösterreich und in der Steiermark, deren
   Gesetze das nicht anordnen.
 
 ## Annahmen und Lesarten
@@ -78,7 +86,8 @@ VwGH 13. 2. 2024, Ra 2024/02/0025 (`ECLI:AT:VWGH:2024:RA2024020025.L01`, `…L02
 ## Nicht modelliert
 
 * § 5 Abs 3 und 4, § 11 (Prüfstellen), § 12 Abs 1, 1c, 5 und 6 (Prüfinhalte, Bescheinigung, befugte Prüfer).
-* § 14, § 19, § 21, § 23 bis § 29 (Parteien, Zuständigkeiten, Anordnungen bei der Überwachung, Organbefugnisse, Register).
+* § 14, § 19, § 21, § 23 Abs 1, 2 und 4 und § 24 bis § 29 (Parteien, Zuständigkeiten, Anordnungen bei der Überwachung,
+  Organbefugnisse, Register).
 * § 30 Abs 1 lit a bis n im Einzelnen (der Tatbestand ist eine Eingabe); § 21 Abs 3a (weniger Sicherheitsorgane als bewilligt sind
   kein Verstoß nach lit a oder h) und § 33 Abs 9 Satz 2 (Weiterführen während des Verfahrens).
 * § 20 Abs 5 (freie Veranstaltungen) und § 33 Abs 7 letzter Satz.
@@ -87,7 +96,7 @@ VwGH 13. 2. 2024, Ra 2024/02/0025 (`ECLI:AT:VWGH:2024:RA2024020025.L01`, `…L02
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 9, 10, 12, 13, 17, 20, 22, 30, 33 Kärntner Veranstaltungsgesetz 2010 | `genehmigungNoetig`, `staetteErloschen`, `strafbar30`
+-- Modultabelle: §§ 9, 10, 12, 13, 17, 20, 22, 23, 30, 33 Kärntner Veranstaltungsgesetz 2010 | `genehmigungNoetig`, `staetteErloschen`, `strafbar30`
 
 namespace AustrianLawLean.KtnVAG.Betrieb
 
@@ -169,7 +178,7 @@ def wesentlich (a : Aenderung) : Wertung :=
   else (if dafuer then .ja else .offen)
 
 /-- § 10 Abs 3: Ein gleichartiger Ersatz ohne nachteilige Auswirkungen ist nicht wesentlich. -/
-theorem ersatz_nicht_wesentlich :
+theorem ktn_ersatz_wesentlich_ausgaenge :
     wesentlich ⟨false, false, true, false⟩ = .nein ∧ wesentlich ⟨true, false, false, false⟩ = .ja ∧
       wesentlich ⟨false, true, false, false⟩ = .ja ∧ wesentlich ⟨true, false, true, false⟩ = .offen ∧
       wesentlich ⟨false, false, false, false⟩ = .offen ∧ wesentlich ⟨false, false, true, true⟩ = .ja := by
@@ -220,7 +229,7 @@ def ausgenommeneZuPruefen (litAOderCOderDOderBetriebsanlage vergleichbarePruefun
     some (if litAOderCOderDOderBetriebsanlage then .ofBool (!vergleichbarePruefungErfolgt) else .offen)
   else none
 
-theorem pruefpflicht_beispiele :
+theorem ktn_pruefpflicht_beispiele :
     pruefpflichtRuht true true ⟨2026, 6, 1⟩ = some true ∧ pruefpflichtRuht true false ⟨2026, 6, 1⟩ = some false ∧
       pruefpflichtRuht false true ⟨2026, 6, 1⟩ = some false ∧ ausgenommeneZuPruefen true true ⟨2026, 6, 1⟩ = some .nein ∧
       ausgenommeneZuPruefen true false ⟨2026, 6, 1⟩ = some .ja ∧ ausgenommeneZuPruefen false false ⟨2026, 6, 1⟩ = some .offen ∧
@@ -286,7 +295,7 @@ theorem staette_erlischt_nicht_mit_tod (e : StaettenEreignisse) (tag : Datum) (b
 
 /-- § 17 Abs 2 und 3: Der Tod der natürlichen Person beendet die Veranstaltungsberechtigung; eine nicht beantragte Frist
 beendet nichts. -/
-theorem erloeschen_beispiele :
+theorem ktn_erloeschen_beispiele :
     veranstaltungErloschen ⟨true, true, false, false, false, false, false⟩ ⟨2026, 6, 1⟩ = some true ∧
       veranstaltungErloschen ⟨false, true, false, true, false, false, false⟩ ⟨2026, 6, 1⟩ = some false ∧
       veranstaltungErloschen ⟨false, false, false, false, true, false, false⟩ ⟨2026, 6, 1⟩ = some true ∧
@@ -305,21 +314,26 @@ def verzichtWirksamAb (eingelangt : Datum) (angegeben : Option Datum) : Option D
       | none => eingelangt)
   else none
 
-theorem verzicht_beispiele :
+theorem ktn_vag_verzicht_beispiele :
     verzichtWirksamAb ⟨2027, 3, 1⟩ none = some ⟨2027, 3, 1⟩ ∧
       verzichtWirksamAb ⟨2027, 3, 1⟩ (some ⟨2027, 6, 30⟩) = some ⟨2027, 6, 30⟩ ∧
       verzichtWirksamAb ⟨2027, 3, 1⟩ (some ⟨2027, 2, 1⟩) = some ⟨2027, 3, 1⟩ := by
   decide
 
-/-! ## § 20 Abs 4 und § 22 Abs 2: Untersagung, Mängel -/
+/-! ## § 20 Abs 4, § 22 Abs 2 und § 23 Abs 3 und 5: Untersagung, Mängel -/
 
-/-- § 20 Abs 4: Die Überwachungsbehörde ‚darf‘ eine bewilligungspflichtige Veranstaltung untersagen. Für freie Veranstaltungen
-sagt Abs 4 nichts (`offen`; Abs 5 erlaubt die Untersagung bei Missständen, nicht modelliert). `none` vor dem 1. Jänner 2014. -/
-def untersagungErlaubt (bewilligungspflichtig trotzVersagung ohneBewilligung entgegenVerbot ohneStaettengenehmigung : Bool)
+/-- § 20 Abs 4 und § 23 Abs 3 und 5: Darf die Veranstaltung untersagt werden (nach Abs 5: verhindert oder beendet)?
+Abs 4 erfasst bewilligungspflichtige Veranstaltungen; § 23 Abs 3 und 5 gelten für jede Veranstaltung und die Organe der
+Behörde auch ohne Bescheid. `ja`, wenn einer der Gründe vorliegt. Sonst `offen`, nie `nein`: Abs 5 des § 20
+(Missstände bei freien Veranstaltungen) und § 21 sind nicht modelliert. `none` vor dem 1. Jänner 2014. -/
+def untersagungErlaubt (bewilligungspflichtig trotzVersagung ohneBewilligung entgegenVerbot ohneStaettengenehmigung
+    maengelNichtFristgerechtBehoben : Bool) (unmittelbareGefahr : Wertung) (trotzUntersagungsgrund : Bool)
     (tag : Datum) : Option Wertung :=
   if gilt inKraft2014 tag then
-    some (if bewilligungspflichtig then .ofBool (trotzVersagung || ohneBewilligung || entgegenVerbot || ohneStaettengenehmigung)
-      else .offen)
+    some (Wertung.oder
+      (.ofBool ((bewilligungspflichtig && (trotzVersagung || ohneBewilligung || entgegenVerbot || ohneStaettengenehmigung))
+        || maengelNichtFristgerechtBehoben || trotzUntersagungsgrund))
+      (Wertung.oder unmittelbareGefahr .offen))
   else none
 
 /-- Was die Behörde bei festgestellten Mängeln anordnen muss (§ 22 Abs 2). -/
@@ -336,12 +350,16 @@ def maengelFolge (maengel gefaehrdet : Bool) (tag : Datum) : Option Folge :=
     some (if !maengel then .nichts else if gefaehrdet then .behebungsauftragUndSperre else .behebungsauftrag)
   else none
 
-theorem maengel_beispiele :
+theorem ktn_maengel_beispiele :
     maengelFolge false true ⟨2026, 6, 1⟩ = some .nichts ∧ maengelFolge true false ⟨2026, 6, 1⟩ = some .behebungsauftrag ∧
       maengelFolge true true ⟨2026, 6, 1⟩ = some .behebungsauftragUndSperre ∧
-      untersagungErlaubt true false false false false ⟨2026, 6, 1⟩ = some .nein ∧
-      untersagungErlaubt true false false false true ⟨2026, 6, 1⟩ = some .ja ∧
-      untersagungErlaubt false false false false true ⟨2026, 6, 1⟩ = some .offen := by
+      untersagungErlaubt true false false false false false .nein false ⟨2026, 6, 1⟩ = some .offen ∧
+      untersagungErlaubt true false false false true false .nein false ⟨2026, 6, 1⟩ = some .ja ∧
+      untersagungErlaubt false false false false true false .nein false ⟨2026, 6, 1⟩ = some .offen ∧
+      untersagungErlaubt false false false false false true .nein false ⟨2026, 6, 1⟩ = some .ja ∧
+      untersagungErlaubt false false false false false false .ja false ⟨2026, 6, 1⟩ = some .ja ∧
+      untersagungErlaubt false false false false false false .nein true ⟨2026, 6, 1⟩ = some .ja ∧
+      untersagungErlaubt true false false false true false .nein false ⟨2013, 12, 31⟩ = none := by
   decide
 
 /-! ## § 30: Strafen -/
@@ -376,7 +394,7 @@ def strafbar30 (t : Tat) (tag : Datum) : Option Ergebnis :=
   else none
 
 /-- § 30 Abs 3: Der Versuch ist strafbar, außer bei freiwilliger Aufgabe; subsidiär hinter Gericht und strengeren Vorschriften. -/
-theorem strafe_beispiele :
+theorem ktn_strafe_beispiele :
     strafbar30 ⟨true, false, false, false⟩ ⟨2026, 6, 1⟩ = some (.uebertretung 726000) ∧
       strafbar30 ⟨false, true, false, false⟩ ⟨2026, 6, 1⟩ = some (.uebertretung 726000) ∧
       strafbar30 ⟨false, true, true, false⟩ ⟨2026, 6, 1⟩ = some .keineUebertretung ∧
@@ -398,9 +416,16 @@ hatte sechs Monate (bis 1. Oktober 2011, einem
 Samstag, daher verschoben auf den 3. Oktober) Zeit, um Bewilligung anzusuchen. -/
 def uebergangsAntragEnde : Datum := AustrianLawLean.Grundlagen.Fristende.fristendeAvg33 ⟨2011, 10, 1⟩
 
-theorem uebergang_beispiele :
+theorem ktn_uebergang_beispiele :
     uebergangsAntragEnde = ⟨2011, 10, 3⟩ ∧ auflageAufrecht false .nein = .nein ∧ auflageAufrecht false .offen = .offen ∧
       auflageAufrecht true .nein = .ja := by
   decide +kernel
+
+/-- § 20 Abs 4: Jeder Grund genügt allein; die Grenze liegt am 1. Jänner 2014. -/
+theorem ktn_untersagung_grenzen :
+    untersagungErlaubt true true false false false false .nein false ⟨2014, 1, 1⟩ = some .ja ∧
+    untersagungErlaubt true false true false false false .nein false ⟨2014, 1, 1⟩ = some .ja ∧
+    untersagungErlaubt true false false true false false .nein false ⟨2014, 1, 1⟩ = some .ja := by
+  decide
 
 end AustrianLawLean.KtnVAG.Betrieb

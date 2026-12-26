@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Salzburger Landes-Vertragsbedienstetengesetz 2000 (L-VBG): Abfertigung (Dienstverhältnisse von vor 2003)
@@ -41,6 +42,22 @@ Ende vor dem 1. 8. 2020 oder nach dem 30. 6. 2027 `none`. Für Dienstverhältnis
 Abgefragt am 26. 12. 2026: ‚L-VBG §70‘ (Justiz, Rechtssätze) und Entscheidungstexte mit ‚Salzburger
 Landes-Vertragsbedienstetengesetz UND Abfertigung‘: kein Treffer.
 
+## Spannungen
+
+### Kündigung nach dem 65. oder dem 60. Lebensjahr
+**Art:** Unionsrecht
+
+**Wortlaut:** § 70 Abs 5 Z 1 lit a L-VBG: „bei Männern nach der Vollendung des 65. Lebensjahres, bei Frauen nach der Vollendung
+des 60. Lebensjahres gekündigt wird oder“ (`LSB40024180`)
+
+**Rechtsprechung:** EuGH 18. November 2010, C-356/09 (Kleist), ECLI:EU:C:2010:703, zur Richtlinie 76/207/EWG: Eine Regelung, die
+die Kündigung von Arbeitnehmern mit Anspruch auf Alterspension erlaubt, ist unmittelbare Diskriminierung wegen des Geschlechts,
+wenn Frauen diesen Anspruch fünf Jahre früher erwerben. Ob das auch für diese Voraussetzung der Abfertigung gilt, sagt das
+Urteil nicht; Entscheidungen österreichischer Gerichte dazu sind nicht ausgewertet.
+
+**Modell:** Folgt dem Wortlaut: `alterErreicht` meint bei Männern 65 und bei Frauen 60 Jahre. Die ähnlichen
+Voraussetzungen in `AngG.AbfertigungAlt` und `BUAG.Abfertigung` sind ebenso nach dem Wortlaut gerechnet.
+
 ## Lesarten
 
 * **Binnen sechs Monaten.** Der Tag sechs Monate nach dem Ereignis liegt noch in der Frist; vor dem Ereignis zählt nicht. Fällt
@@ -57,7 +74,7 @@ Landes-Vertragsbedienstetengesetz UND Abfertigung‘: kein Treffer.
 
 ## Befunde
 
-* Eigene Kündigung verliert die Abfertigung, mit einem Ausnahmefall nicht (`abfertigung_beispiele`).
+* Eigene Kündigung verliert die Abfertigung, mit einem Ausnahmefall nicht (`sbg_abfertigung_beispiele`).
 
 ## Nicht modelliert
 
@@ -67,7 +84,7 @@ Landes-Vertragsbedienstetengesetz UND Abfertigung‘: kein Treffer.
 * Wer die gesetzlichen Erben mit Unterhaltsanspruch sind (Abs 12) und das Ermessen für andere Personen.
 -/
 
--- Modultabelle: § 70 L-VBG 2000 (Abfertigung: Ausschlüsse, Ausnahmen bei Selbstkündigung, Höhe, Sterbekostenbeitrag) | `vielfaches_stufen`, `selbstkuendigung_familie`, `abfertigung_beispiele`
+-- Modultabelle: § 70 L-VBG 2000 (Abfertigung: Ausschlüsse, Ausnahmen bei Selbstkündigung, Höhe, Sterbekostenbeitrag) | `vielfaches_stufen`, `selbstkuendigung_familie`, `sbg_abfertigung_beispiele`
 
 namespace AustrianLawLean.SbgLVBG.Abfertigung
 
@@ -125,8 +142,9 @@ inductive Ende where
   | dienstgeberKuendigungWegenVerhaltens
   /-- Andere Kündigung durch den Dienstgeber. -/
   | dienstgeberKuendigung
-  /-- Z 3 mit den Ausnahmen der Abs 3, 5 und 6; `familie` ist nur wahr, wenn `familienfallErfuellt` `ja` gibt. -/
-  | eigeneKuendigung (familie pension : Bool)
+  /-- Z 3 mit den Ausnahmen der Abs 3, 5 und 6; `familie` ist das Ergebnis von `familienfallErfuellt` (`nein` ohne
+  Familienfall), `offen` wird durchgereicht. -/
+  | eigeneKuendigung (familie : Wertung) (pension : Bool)
   /-- Z 4 und 5: Entlassung mit Verschulden oder nach § 69 Abs 3 oder 4. -/
   | entlassungVerschuldet
   /-- Entlassung ohne Verschulden. -/
@@ -157,17 +175,19 @@ inductive Anspruch where
   | sterbekosten (vielfaches : Nat)
   /-- Kein Anspruch (Abs 2). -/
   | keiner
+  /-- Offen, ob der Familienfall nach Abs 3 rechtzeitig war; besteht der Anspruch, ist es dieses Vielfache. -/
+  | offen (vielfaches : Nat)
   /-- Beginn ab 2003: Es gilt § 70a (BMSVG), nicht § 70. -/
   | mitarbeitervorsorge
   deriving DecidableEq, Repr
 
 /-- § 70 Abs 2, 3, 5, 6 und 12: gebührt die Abfertigung nach diesem Ende? -/
-def gebuehrt : Ende → Bool
+def gebuehrt : Ende → Wertung
   | .zeitablaufBefristet | .dienstgeberKuendigungWegenVerhaltens | .entlassungVerschuldet | .austrittOhneGrund | .uebernahme =>
-    false
-  | .eigeneKuendigung familie pension => familie || pension
-  | .einverstaendlich v => v
-  | .dienstgeberKuendigung | .entlassungOhneVerschulden | .austrittAusGrund | .dienstverhinderungEinJahr | .tod => true
+    .nein
+  | .eigeneKuendigung familie pension => Wertung.oder familie (.ofBool pension)
+  | .einverstaendlich v => .ofBool v
+  | .dienstgeberKuendigung | .entlassungOhneVerschulden | .austrittAusGrund | .dienstverhinderungEinJahr | .tod => .ja
 
 /-- Beginn der gelesenen Fassung des § 70. -/
 def fassungVon : Datum := ⟨2020, 8, 1⟩
@@ -179,7 +199,10 @@ def anspruch (beginn endeTag : Datum) (ende : Ende) (dienstmonate : Nat) : Optio
     if Datum.le ⟨2003, 1, 1⟩ beginn then .mitarbeitervorsorge
     else match ende with
       | .tod => .sterbekosten (vielfaches dienstmonate)
-      | e => if gebuehrt e then .abfertigung (vielfaches dienstmonate) else .keiner
+      | e => match gebuehrt e with
+        | .ja => .abfertigung (vielfaches dienstmonate)
+        | .nein => .keiner
+        | .offen => .offen (vielfaches dienstmonate)
 
 /-- § 70 Abs 9, 10 und 12 in Cent: letztes volles Monatsentgelt samt Kinderzulage (`monatsbezug`, bei Teilzeit der einer
 Vollbeschäftigung gleicher Einstufung) mal Beschäftigungsausmaß (Abs 10, Anteil von 1), mal Vielfachem, beim Tod die Hälfte. -/
@@ -188,6 +211,7 @@ def betrag (a : Anspruch) (monatsbezug : Nat) (beschaeftigungsausmass : Rat) : O
   | .abfertigung v => some (monatsbezug * beschaeftigungsausmass * v)
   | .sterbekosten v => some (monatsbezug * beschaeftigungsausmass * v / 2)
   | .keiner => some 0
+  | .offen _ => none
   | .mitarbeitervorsorge => none
 
 /-- § 70 Abs 9: die Stufen beidseitig. -/
@@ -228,14 +252,18 @@ theorem pension_mindestdauer :
 
 /-- § 70 Abs 1 und 2: Die eigene Kündigung verliert, mit Ausnahme gewinnt sie; ab Beginn 2003 gilt BMSVG; vor August 2020
 sagt das Modell nichts. -/
-theorem abfertigung_beispiele :
-    anspruch ⟨1998, 1, 1⟩ ⟨2025, 6, 30⟩ (.eigeneKuendigung false false) 329 = some .keiner ∧
-    anspruch ⟨1998, 1, 1⟩ ⟨2025, 6, 30⟩ (.eigeneKuendigung true false) 329 = some (.abfertigung 12) ∧
+theorem sbg_abfertigung_beispiele :
+    anspruch ⟨1998, 1, 1⟩ ⟨2025, 6, 30⟩ (.eigeneKuendigung .nein false) 329 = some .keiner ∧
+    anspruch ⟨1998, 1, 1⟩ ⟨2025, 6, 30⟩ (.eigeneKuendigung .ja false) 329 = some (.abfertigung 12) ∧
+    anspruch ⟨1998, 1, 1⟩ ⟨2025, 7, 14⟩
+      (.eigeneKuendigung (familienfallErfuellt (.kind ⟨2025, 1, 12⟩ true) ⟨2025, 7, 14⟩ true false) false) 329
+      = some (.offen 12) ∧
+    anspruch ⟨1998, 1, 1⟩ ⟨2025, 6, 30⟩ (.eigeneKuendigung .offen true) 329 = some (.abfertigung 12) ∧
     anspruch ⟨1998, 1, 1⟩ ⟨2025, 6, 30⟩ (.einverstaendlich false) 329 = some .keiner ∧
     anspruch ⟨2003, 1, 1⟩ ⟨2025, 6, 30⟩ .dienstgeberKuendigung 269 = some .mitarbeitervorsorge ∧
     anspruch ⟨2002, 12, 31⟩ ⟨2025, 6, 30⟩ .dienstgeberKuendigung 269 = some (.abfertigung 9) ∧
     anspruch ⟨1998, 1, 1⟩ ⟨2020, 7, 31⟩ .dienstgeberKuendigung 270 = none := by
-  decide
+  decide +kernel
 
 /-- Ausgewiesen (entfaltet nur die Definition). § 70 Abs 2 und 9: Für jede Dauer (an diesen Tagen) gibt es beim Ende durch Übernahme nichts und bei der Kündigung durch den
 Dienstgeber ohne Verhaltensgrund das Vielfache der Staffel. -/
@@ -252,6 +280,15 @@ theorem sterbekosten_haelfte (v bezug : Nat) (q : Rat) :
 
 /-- Beispiel: 3 000 Euro Bezug, halbe Stelle, zwölffach: 18 000 Euro, beim Tod 9 000 Euro. -/
 example : betrag (.abfertigung 12) 300000 (1 / 2) = some 1800000 ∧ betrag (.sterbekosten 12) 300000 (1 / 2) = some 900000 := by
+  decide +kernel
+
+/-- § 70: Grenzen der Fassung (1. August 2020 bis 30. Juni 2027), der Sterbekostenbeitrag beim Tod und null ohne Anspruch. -/
+theorem sbg_abfertigung_grenzen :
+    anspruch ⟨1998, 1, 1⟩ ⟨2020, 8, 1⟩ .dienstgeberKuendigung 269 = some (.abfertigung 9) ∧
+    anspruch ⟨1998, 1, 1⟩ ⟨2027, 6, 30⟩ .dienstgeberKuendigung 269 = some (.abfertigung 9) ∧
+    anspruch ⟨1998, 1, 1⟩ ⟨2027, 7, 1⟩ .dienstgeberKuendigung 269 = none ∧
+    anspruch ⟨1998, 1, 1⟩ ⟨2025, 6, 30⟩ .tod 300 = some (.sterbekosten 12) ∧
+    betrag .keiner 300000 1 = some 0 := by
   decide +kernel
 
 end AustrianLawLean.SbgLVBG.Abfertigung

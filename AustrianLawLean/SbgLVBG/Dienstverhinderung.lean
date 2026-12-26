@@ -100,7 +100,7 @@ Landes-Vertragsbedienstetengesetz UND Dienstverhinderung‘: nur 9 ObA 86/18i.
 * Unterbrechungen beim Berechnen der Jahresfrist des Abs 9 (der Tag des Ablaufs ist Eingabe).
 -/
 
--- Modultabelle: § 60 L-VBG 2000 und § 21 LB-GG (Entgelt bei Krankheit und Unfall, andere Verhinderungen, Mutterschutz, Ende nach einem Jahr) | `stufe_grenzen`, `ausschuss_antrag_zu_spaet`
+-- Modultabelle: § 60 L-VBG 2000 und § 21 LB-GG (Entgelt bei Krankheit und Unfall, andere Verhinderungen, Mutterschutz, Ende nach einem Jahr) | `sbg_stufe_grenzen`, `ausschuss_antrag_zu_spaet`
 
 namespace AustrianLawLean.SbgLVBG.Dienstverhinderung
 
@@ -218,16 +218,20 @@ def endeNachEinemJahr (fristablauf : Datum) (verstaendigt : Option Datum) (forts
         if spaet = some fristablauf then some spaet else none
       else some spaet
 
-/-- § 8a BEinstG zu § 60 Abs 9 (OGH 9 ObA 86/18i): Bei begünstigten Behinderten endet das Verhältnis frühestens drei Monate nach
-Einlangen der Verständigung des Behindertenausschusses, aber nur, wenn die Begünstigung schon wirksam war, als spätestens zu
-verständigen war (drei Monate vor `ende`). `ausschuss`: Tag des Einlangens. `none`: kein Ende, solange nicht verständigt ist. -/
-def endeMitAusschuss (ende wirksamAb : Datum) (ausschuss : Option Datum) : Option Datum :=
-  if Datum.le (Datum.plusMonate wirksamAb 3) ende then
-    ausschuss.map fun a => if Datum.le (Datum.plusMonate a 3) ende then ende else Datum.plusMonate a 3
-  else some ende
+/-- § 8a BEinstG zu § 60 Abs 9 (OGH 9 ObA 86/18i): Bei begünstigten Behinderten, die infolge Krankheit verhindert sind
+(Annahme), endet das Verhältnis frühestens drei Monate nach Einlangen der Verständigung des Behindertenausschusses, aber nur,
+wenn die Begünstigung schon wirksam war, als spätestens zu verständigen war (drei Monate vor `ende`). `ausschuss`: Tag des
+Einlangens. `some none`: kein Ende, solange nicht verständigt ist; `none`: Ablauf außerhalb der gelesenen Fassungen (vor dem
+1. 1. 2000 oder nach dem 30. 6. 2027). -/
+def endeMitAusschuss (ende wirksamAb : Datum) (ausschuss : Option Datum) : Option (Option Datum) :=
+  if Datum.lt ende ⟨2000, 1, 1⟩ || Datum.lt ⟨2027, 6, 30⟩ ende then none
+  else some <|
+    if Datum.le (Datum.plusMonate wirksamAb 3) ende then
+      ausschuss.map fun a => if Datum.le (Datum.plusMonate a 3) ende then ende else Datum.plusMonate a 3
+    else some ende
 
 /-- § 60 Abs 1: 42, 91 und 182 Tage, an den Grenzen von fünf und zehn Jahren; danach gleich lange der halbe Bezug. -/
-theorem stufe_grenzen :
+theorem sbg_stufe_grenzen :
     zeitraumTage 59 = 42 ∧ zeitraumTage 60 = 91 ∧ zeitraumTage 119 = 91 ∧ zeitraumTage 120 = 182 ∧
     bezugAmTag .keine 24 42 = .voll ∧ bezugAmTag .keine 24 43 = .halb ∧
     bezugAmTag .keine 24 84 = .halb ∧ bezugAmTag .keine 24 85 = .keiner := by
@@ -282,7 +286,7 @@ theorem verschulden_offen :
   decide +kernel
 
 /-- § 60 Abs 5: Der Tag sechs Monate nach dem Wiederantritt ist noch Fortsetzung, der nächste nicht; ein anderer Unfall nie. -/
-theorem fortsetzung_grenze :
+theorem sbg_fortsetzung_grenze :
     istFortsetzung ⟨2025, 1, 10⟩ ⟨2025, 7, 10⟩ true = true ∧ istFortsetzung ⟨2025, 1, 10⟩ ⟨2025, 7, 11⟩ true = false ∧
     istFortsetzung ⟨2025, 1, 10⟩ ⟨2025, 2, 1⟩ false = false := by
   decide
@@ -323,9 +327,23 @@ example :
 /-- OGH 9 ObA 86/18i: Antrag am 3. 8. 2017, Fristablauf 6. 9. 2017: Die Begünstigung kam zu spät, die unterlassene Verständigung
 des Ausschusses schiebt das Ende nicht hinaus. War sie früher wirksam, endet das Verhältnis ohne Verständigung nicht. -/
 theorem ausschuss_antrag_zu_spaet :
-    endeMitAusschuss ⟨2017, 9, 6⟩ ⟨2017, 8, 3⟩ none = some ⟨2017, 9, 6⟩ ∧
-    endeMitAusschuss ⟨2017, 9, 6⟩ ⟨2017, 1, 1⟩ none = none ∧
-    endeMitAusschuss ⟨2017, 9, 6⟩ ⟨2017, 1, 1⟩ (some ⟨2017, 8, 1⟩) = some ⟨2017, 11, 1⟩ := by
+    endeMitAusschuss ⟨2017, 9, 6⟩ ⟨2017, 8, 3⟩ none = some (some ⟨2017, 9, 6⟩) ∧
+    endeMitAusschuss ⟨2017, 9, 6⟩ ⟨2017, 1, 1⟩ none = some none ∧
+    endeMitAusschuss ⟨2017, 9, 6⟩ ⟨2017, 1, 1⟩ (some ⟨2017, 8, 1⟩) = some (some ⟨2017, 11, 1⟩) ∧
+    endeMitAusschuss ⟨2027, 7, 1⟩ ⟨2017, 1, 1⟩ none = none := by
   decide
+
+/-- § 8a BEinstG: Grenzen der gelesenen Fassungen; die Begünstigung genau drei Monate vor dem Ende wirkt noch, einen Tag
+später nicht; der Ausschuss genau drei Monate vorher verschiebt nicht, einen Tag später schon. -/
+theorem sbg_ausschuss_grenzen :
+    endeMitAusschuss ⟨2000, 1, 1⟩ ⟨1999, 1, 1⟩ none = some none ∧
+    endeMitAusschuss ⟨1999, 12, 31⟩ ⟨1999, 1, 1⟩ none = none ∧
+    endeMitAusschuss ⟨2027, 6, 30⟩ ⟨2017, 1, 1⟩ none = some none ∧
+    endeMitAusschuss ⟨2017, 9, 6⟩ ⟨2017, 6, 6⟩ none = some none ∧
+    endeMitAusschuss ⟨2017, 9, 6⟩ ⟨2017, 6, 7⟩ none = some (some ⟨2017, 9, 6⟩) ∧
+    endeMitAusschuss ⟨2017, 9, 6⟩ ⟨2017, 1, 1⟩ (some ⟨2017, 5, 20⟩) = some (some ⟨2017, 9, 6⟩) ∧
+    endeMitAusschuss ⟨2017, 9, 6⟩ ⟨2017, 1, 1⟩ (some ⟨2017, 6, 6⟩) = some (some ⟨2017, 9, 6⟩) ∧
+    endeMitAusschuss ⟨2017, 9, 6⟩ ⟨2017, 1, 1⟩ (some ⟨2017, 6, 7⟩) = some (some ⟨2017, 9, 7⟩) := by
+  decide +kernel
 
 end AustrianLawLean.SbgLVBG.Dienstverhinderung

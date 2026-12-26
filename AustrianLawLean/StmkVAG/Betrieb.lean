@@ -82,8 +82,9 @@ Abgefragt am 26. Dezember 2026 (`ris.py judikatur "VeranstaltungsG Stmk 2012"`, 
 * § 19 (Pflichten des Inhabers).
 * § 14 Abs 1 bis 3, 7 bis 9 (Befugnisse, Zwangsgewalt, Kennzeichnung), § 15 (Bewilligung der Stätte, teilweise in
   `StmkVAG.Verfahren`), § 16 Abs 1, 3 und 5.
-* § 21 Abs 1 bis 3, 6 (§ 21 Abs 3 nennt die ‚Verständigung nach § 20 Abs. 4‘, die unverzügliche Verständigung steht in § 20
-  Abs 3; der Verweis ist ungeklärt, die Fassungsgeschichte nicht geprüft), § 22 Abs 1 und 4, § 23 bis § 28, § 30, § 31 Abs 1, 2, 4 Z 1, 5.
+* § 21 Abs 1 bis 3, 6 (§ 21 Abs 3 nennt seit der Stammfassung die ‚Verständigung nach § 20 Abs. 4‘, die unverzügliche
+  Verständigung steht aber in § 20 Abs 3: redaktioneller Verweisfehler, siehe Fehlerseite), § 22 Abs 1 und 4, § 23 bis § 28,
+  § 30, § 31 Abs 1, 2, 4 Z 1, 5.
 * § 29 Abs 1 Z 2 bis 16 außer Z 15 im Einzelnen (nur als vollendete Übertretung).
 
 Keine Rechtsauskunft. Siehe README.
@@ -135,7 +136,7 @@ Bewilligungsvoraussetzungen wegfallen. -/
 def entziehungZwingend (untersagungsgrund voraussetzungenWeg : Wertung) (tag : Datum) : Option Wertung :=
   if gilt inKraft2014 tag then some (Wertung.oder untersagungsgrund voraussetzungenWeg) else none
 
-theorem entziehung_beispiele :
+theorem stmk_vag_entziehung_beispiele :
     entziehungZwingend .ja .nein ⟨2026, 6, 1⟩ = some .ja ∧ entziehungZwingend .nein .nein ⟨2026, 6, 1⟩ = some .nein ∧
       entziehungZwingend .offen .nein ⟨2026, 6, 1⟩ = some .offen ∧ entziehungZwingend .ja .ja ⟨2013, 12, 31⟩ = none := by
   decide
@@ -227,7 +228,7 @@ def laermUnzumutbar (motorsportanlage : Bool) (m : Messung) (tag : Datum) : Opti
       then .ja else .offen)
   else none
 
-theorem laerm_grenzen :
+theorem stmk_vag_laerm_grenzen :
     laermUnzumutbar true ⟨650, 1150, 800, 19⟩ ⟨2026, 6, 1⟩ = some .offen ∧
       laermUnzumutbar true ⟨651, 0, 0, 0⟩ ⟨2026, 6, 1⟩ = some .ja ∧ laermUnzumutbar true ⟨0, 1151, 0, 0⟩ ⟨2026, 6, 1⟩ = some .ja ∧
       laermUnzumutbar true ⟨0, 0, 801, 0⟩ ⟨2026, 6, 1⟩ = some .ja ∧ laermUnzumutbar true ⟨0, 0, 0, 20⟩ ⟨2026, 6, 1⟩ = some .ja ∧
@@ -305,7 +306,7 @@ def aenderungWesentlich (a : Aenderung) (tag : Datum) : Option Wertung :=
 
 /-- § 18 Abs 2 Z 1: Drei Veranstaltungstage sind noch nicht wesentlich aus diesem Grund, vier schon; der gleichartige Ersatz ist
 jedenfalls unwesentlich (Abs 3), erledigt aber nicht die fremden Veranstaltungstage (dann `offen`). -/
-theorem aenderung_grenze :
+theorem stmk_vag_aenderung_grenze :
     aenderungWesentlich ⟨3, false, false⟩ ⟨2026, 6, 1⟩ = some .offen ∧ aenderungWesentlich ⟨4, false, false⟩ ⟨2026, 6, 1⟩ = some .ja ∧
       aenderungWesentlich ⟨3, true, true⟩ ⟨2026, 6, 1⟩ = some .nein ∧
       aenderungWesentlich ⟨10, false, true⟩ ⟨2026, 6, 1⟩ = some .offen ∧ aenderungWesentlich ⟨0, true, false⟩ ⟨2026, 6, 1⟩ = some .ja := by
@@ -322,7 +323,7 @@ def naechstePruefungSpaetestens (letzte : Datum) (jahreLautBewilligung : Option 
     some (Datum.plusJahre letzte (min (jahreLautBewilligung.getD 10) 10))
   else none
 
-theorem pruefung_beispiele :
+theorem stmk_vag_pruefung_beispiele :
     fristZulaessig ⟨2027, 6, 1⟩ ⟨2037, 6, 1⟩ = true ∧ fristZulaessig ⟨2027, 6, 1⟩ ⟨2037, 6, 2⟩ = false ∧
       naechstePruefungSpaetestens ⟨2028, 2, 29⟩ none = some ⟨2038, 2, 28⟩ ∧
       naechstePruefungSpaetestens ⟨2027, 6, 1⟩ (some 5) = some ⟨2032, 6, 1⟩ ∧
@@ -357,7 +358,7 @@ def betriebZuUntersagen (pruefpflichtNichtErfuellt auftragNichtErfuellt gefaehrd
 def untersagungAufzuheben (pruefpflichtNichtErfuellt auftragNichtErfuellt gefaehrdung : Bool) : Bool :=
   !(pruefpflichtNichtErfuellt || auftragNichtErfuellt || gefaehrdung)
 
-theorem betrieb_beispiele :
+theorem stmk_vag_betrieb_beispiele :
     betriebZuUntersagen true false false ⟨2026, 6, 1⟩ = some true ∧ betriebZuUntersagen false false false ⟨2026, 6, 1⟩ = some false ∧
       untersagungAufzuheben false false false = true ∧ untersagungAufzuheben false true false = false := by
   decide
@@ -426,7 +427,7 @@ Verfahrens nach § 10, spätestens drei Jahre nach dem 1. November 2012 (bis ein
 def altbewilligungZirkus (verfahrenAbgeschlossen : Bool) (tag : Datum) : Option Bool :=
   if gilt inKraft2012 tag then some (!verfahrenAbgeschlossen && Datum.le tag ⟨2015, 11, 1⟩) else none
 
-theorem uebergang_grenzen :
+theorem stmk_vag_uebergang_grenzen :
     altstaetteErloschen (some ⟨2014, 3, 1⟩) none ⟨2019, 3, 1⟩ = some false ∧
       altstaetteErloschen (some ⟨2014, 3, 1⟩) none ⟨2019, 3, 2⟩ = some true ∧
       altstaetteErloschen (some ⟨2014, 3, 1⟩) (some ⟨2019, 3, 1⟩) ⟨2026, 1, 1⟩ = some false ∧

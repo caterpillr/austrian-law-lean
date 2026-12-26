@@ -263,6 +263,20 @@
       "gesetzesnummer": "20000230",
       "land": "Kärnten",
       "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LKT40009600",
+      "hash": "sha256:99660f9c467d907afb6162424bb215023ede6a8a08fcf60c2023b4c27ad9e1f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnVAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "K-VAG 2010",
+      "gesetzesnummer": "20000230",
+      "land": "Kärnten",
+      "art": "§",
       "nummer": "33",
       "dokumentnummer": "LKT40008380",
       "hash": "sha256:df39f5ae2bc5817a6703e311c566c477dbc86935f62fd4aa9151152a6fae3fd2",

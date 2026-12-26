@@ -231,7 +231,7 @@ def beispielMaengel : Allgemein :=
     behobenSpaeter := false }
 
 /-- § 6 Abs 3: am letzten Tag der Frist noch keine Sperre, am Tag danach schon; rechtzeitig behoben nie, verspätet offen. -/
-theorem sperre_grenzen :
+theorem swfg_sperre_grenzen :
     voraussetzungen6 .eigentum ⟨2026, 1, 1⟩ ⟨2026, 3, 2⟩ beispielMaengel = some .ja ∧
     voraussetzungen6 .eigentum ⟨2026, 1, 1⟩ ⟨2026, 3, 3⟩ beispielMaengel = some .nein ∧
     voraussetzungen6 .eigentum ⟨2026, 1, 1⟩ ⟨2026, 3, 3⟩ { beispielMaengel with behobenInFrist := true } = some .ja ∧

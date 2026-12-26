@@ -205,7 +205,7 @@ Abs 3. `none` vor dem 1. Jänner 2026 oder wenn keine solche Einrichtung vorgese
 def technikBehoerde (besondereTechnik : Bool) (tag : Datum) : Option Behoerde :=
   if gilt inKraft2026 tag && besondereTechnik then some .landesregierung else none
 
-theorem technik_beispiele :
+theorem noe_vag_technik_beispiele :
     technikBehoerde true ⟨2026, 6, 1⟩ = some .landesregierung ∧ technikBehoerde false ⟨2026, 6, 1⟩ = none ∧
       technikBehoerde true ⟨2025, 12, 31⟩ = none := by
   decide
@@ -230,7 +230,7 @@ def raeumungErlaubt (g : Raeumungsgruende) (tag : Datum) : Option Wertung :=
         (Wertung.oder (.ofBool g.hoechstzahlUeberschritten) (.ofBool g.jugendschutzVerletzt))))))
   else none
 
-theorem raeumung_beispiele :
+theorem noe_vag_raeumung_beispiele :
     raeumungErlaubt ⟨false, .nein, .nein, .nein, false, false⟩ ⟨2026, 6, 1⟩ = some .nein ∧
       raeumungErlaubt ⟨false, .nein, .nein, .ja, false, false⟩ ⟨2026, 6, 1⟩ = some .ja ∧
       raeumungErlaubt ⟨false, .nein, .nein, .nein, true, false⟩ ⟨2026, 6, 1⟩ = some .ja ∧
@@ -268,7 +268,7 @@ theorem versuch_straflos (t : Tat) (tag : Datum) (h : gilt inKraft2015 tag = tru
     (hg : t.gerichtlichStrafbar = false) : strafnorm t tag = some .keine := by
   simp [strafnorm, h, hv, hg]
 
-theorem strafe_beispiele :
+theorem noe_vag_strafe_beispiele :
     strafnorm ⟨true, false, false⟩ ⟨2025, 6, 1⟩ = some (.strafe 700000 6) ∧
       strafnorm ⟨false, true, false⟩ ⟨2026, 6, 1⟩ = some .keine ∧ strafnorm ⟨true, false, true⟩ ⟨2026, 6, 1⟩ = some .gericht := by
   decide
@@ -292,7 +292,7 @@ def altGenehmigungGilt (fristEnde : Option Datum) (anderesAngeordnet : Bool) (ta
     | some f => Datum.le tag f
     | none => true)
 
-theorem uebergang_grenze :
+theorem noe_vag_uebergang_grenze :
     altGenehmigungGilt (some ⟨2030, 6, 30⟩) false ⟨2030, 6, 30⟩ = true ∧
       altGenehmigungGilt (some ⟨2030, 6, 30⟩) false ⟨2030, 7, 1⟩ = false ∧
       altGenehmigungGilt none false ⟨2030, 7, 1⟩ = true ∧ altGenehmigungGilt none true ⟨2026, 1, 1⟩ = false := by

@@ -180,7 +180,7 @@ theorem verjaehrung_drei_jahre :
   decide +kernel
 
 /-- § 52 Abs 5: Klagefrist drei Monate, am Monatsende geklemmt. -/
-theorem klagefrist_beispiel :
+theorem sbg_klagefrist_beispiel :
     klagefristStichtag ⟨2025, 1, 15⟩ = ⟨2025, 4, 15⟩ ∧ klagefristStichtag ⟨2024, 11, 30⟩ = ⟨2025, 2, 28⟩ := by
   decide
 
