@@ -1994,6 +1994,7 @@ import AustrianLawLean.Fragen.Krankenstand
 import AustrianLawLean.Fragen.Krankenversicherung
 import AustrianLawLean.Fragen.KrankenversicherungLeistungsbezugAllaussagen
 import AustrianLawLean.Fragen.Kriegsopfer
+import AustrianLawLean.Fragen.KriegsopferHinterbliebene
 import AustrianLawLean.Fragen.Krypto
 import AustrianLawLean.Fragen.KuendigungDauerschuld
 import AustrianLawLean.Fragen.Kuendigungsverfahren
@@ -3057,12 +3058,17 @@ import AustrianLawLean.KohleAbgG.AbgabeAllaussagen
 import AustrianLawLean.KommStG.Kommunalsteuer
 import AustrianLawLean.KommStG.SteuerAllaussagen
 import AustrianLawLean.KOVG.Anspruch
+import AustrianLawLean.KOVG.Elternrente
+import AustrianLawLean.KOVG.Leistungsbeginn
 import AustrianLawLean.KOVG.Leistungsbetrag
 import AustrianLawLean.KOVG.Minderung
 import AustrianLawLean.KOVG.Pflegezulage
 import AustrianLawLean.KOVG.Rente
 import AustrianLawLean.KOVG.RenteAllaussagen
 import AustrianLawLean.KOVG.Schwerstbeschaedigt
+import AustrianLawLean.KOVG.Sterbefall
+import AustrianLawLean.KOVG.Waisenrente
+import AustrianLawLean.KOVG.Witwenrente
 import AustrianLawLean.KOVG.Zusatzrente
 import AustrianLawLean.Krankenanstalten.Anstaltsart
 import AustrianLawLean.Krankenanstalten.Kostenbeitrag
