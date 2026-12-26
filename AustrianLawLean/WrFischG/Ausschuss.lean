@@ -29,9 +29,10 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 
 ## Rechtsprechung
 
-Abfragen am 26. Dezember 2026 (VwGH, VfGH, LVwG, Justiz; Volltext „Wiener Fischereigesetz“): VwGH und Justiz keine
-Treffer, VfGH zwei, LVwG fünf. Nur LVwG-AV-555/001-2015 führt das Wiener Fischereigesetz unter seinen Normen (§§ 9, 10,
-61 Abs 1); keine Entscheidung zu diesen Bestimmungen. Die übrigen Treffer führen andere Gesetze und sind nicht gelesen.
+Abfragen am 26. Dezember 2026 (VwGH, VfGH, LVwG, Justiz; Volltext „Wiener Fischereigesetz“): VwGH kein Treffer, VfGH zwei,
+Justiz drei, LVwG fünf. Die drei Entscheidungen des OGH (1 Ob 68/74, 1 Ob 26/91, 5 Ob 193/01w) betreffen Fischereigesetze anderer
+Länder. Von den LVwG führt nur LVwG-AV-555/001-2015 das Wiener Fischereigesetz unter seinen Normen (§§ 9, 10, 61 Abs 1); keine
+Entscheidung zu diesen Bestimmungen.
 
 ## Befunde
 
@@ -42,8 +43,9 @@ Treffer, VfGH zwei, LVwG fünf. Nur LVwG-AV-555/001-2015 führt das Wiener Fisch
 
 ## Nicht modelliert
 
-* § 26 Abs 1: „nur einmal“ je Fischwasser.
-
+* @nicht-modelliert 20000446/p26/abs1/satz2: „nur einmal“ je Fischwasser; wer von mehreren Beitragspflichtigen zahlt, sagt der
+  Satz nicht.
+* @nicht-modelliert 20000446/p26/abs1/satz3: Zweckbestimmung des Beitrags ohne Rechtsfolge für Private.
 * @nicht-modelliert 20000446/p26/abs2: Bemessung in Hundertteilen der vom Magistrat festgesetzten Grundlage (keine Zahl im Gesetz).
 * @nicht-modelliert 20000446/p26/abs6: Vorgehen nach §§ 12 und 16 bei Nichtzahlung (Ermessen).
 * @nicht-modelliert 20000446/p32/abs1: Zahl der Mitglieder und Organe (Aufbau ohne Rechtsfolge für Private).
@@ -97,10 +99,11 @@ def zahlungsfristEnde (zustellung : Datum) : Option Ende :=
   if Datum.lt zustellung stand26 then none else some (endeAvgOderArt5 (zustellung.plusTage 28))
 
 /-- § 26 Abs 4: Ist die Aufsichtsbeschwerde an die Landesregierung am `tag` rechtzeitig? Zwei Wochen nach Zustellung.
-    `none` auch, wenn die Frist die COVID-19-Unterbrechung im Frühjahr 2020 berührt (nicht gerechnet).
+    `none` auch, wenn die Frist die COVID-19-Unterbrechung im Frühjahr 2020 berührt (nicht gerechnet) oder der Tag vor der
+    Zustellung liegt.
     @key p26/abs4/satz1 -/
 def beschwerdeRechtzeitig (zustellung tag : Datum) : Option Bool :=
-  if Datum.lt zustellung stand26 || tag.jahr < 2000 || GrundverkehrFrist.beruehrt2020 zustellung (zustellung.plusTage 14) then none
+  if Datum.lt zustellung stand26 || tag.jahr < 2000 || Datum.lt tag zustellung || GrundverkehrFrist.beruehrt2020 zustellung (zustellung.plusTage 14) then none
   else some (decide (tag.toTag ≤ (fristendeAvg33 (zustellung.plusTage 14)).toTag))
 
 /-- § 26 Abs 4 Satz 2: Der Beitrag ist neu festzusetzen, wenn er unrichtig ermittelt wurde.
@@ -130,19 +133,20 @@ def stimmen (tag : Datum) (ausuebungsberechtigt beitragspflichtig : Bool) (flaec
   if Datum.lt tag stand32 then none else some (if ausuebungsberechtigt && beitragspflichtig then flaecheM2 / 2500 else 0)
 
 /-- § 32 Abs 2 letzter Satz: Kann der Wahlvorschlag von diesen Wahlberechtigten erstattet werden? Sie brauchen zusammen
-    mindestens 5 % der Stimmen.
+    mindestens 5 % der Stimmen. `none` auch bei unmöglicher Eingabe (mehr eigene Stimmen als alle).
     @key p32/abs2 -/
 def vorschlagsberechtigt (tag : Datum) (ihreStimmen alleStimmen : Nat) : Option Bool :=
-  if Datum.lt tag stand32 then none
+  if Datum.lt tag stand32 || decide (alleStimmen < ihreStimmen) then none
   else some (decide (0 < alleStimmen) && decide (alleStimmen ≤ 20 * ihreStimmen))
 
 /-- § 32 Abs 2 Satz 2: Wählbar ist, wer das 24. Lebensjahr vollendet hat, mit den Fischereiverhältnissen in Wien vertraut,
     österreichischer Staatsbürger und vom Wahlrecht in den Nationalrat nicht ausgeschlossen ist. `alter`: vollendete Jahre am
-    Wahltag.
+    Wahltag. Der Satz nennt nur, wer nicht wählbar ist („Wählbar sind nur Personen, die …“): Fehlt eine Voraussetzung, `nein`,
+    sonst `offen`, nie `ja`.
     @key p32/abs2 -/
 def waehlbar (tag : Datum) (alter : Nat) (vertraut : Wertung) (oesterreicher ausgeschlossen : Bool) : Option Wertung :=
   if Datum.lt tag stand32 then none
-  else some (und (ofBool (decide (24 ≤ alter) && oesterreicher && !ausgeschlossen)) vertraut)
+  else some (und (ofBool (decide (24 ≤ alter) && oesterreicher && !ausgeschlossen)) (und vertraut offen))
 
 /-! ## Sätze und Beispiele -/
 
@@ -157,6 +161,13 @@ theorem stimmen_monoton (tag : Datum) (h : Datum.lt tag stand32 = false) (f g : 
     ∃ a b, stimmen tag true true f = some a ∧ stimmen tag true true g = some b ∧ a ≤ b := by
   refine ⟨f / 2500, g / 2500, ?_, ?_, Nat.div_le_div_right hfg⟩ <;> simp [stimmen, h]
 
+/-- **Satz (§ 32 Abs 2):** Die Funktion bejaht die Wählbarkeit nie. -/
+theorem wrfischg_waehlbar_nie_ja (tag : Datum) (a : Nat) (v : Wertung) (o g : Bool) : waehlbar tag a v o g ≠ some ja := by
+  unfold waehlbar
+  split
+  · simp
+  · cases v <;> cases (decide (24 ≤ a) && o && !g) <;> decide
+
 example : stimmen ⟨2026, 5, 1⟩ true true 2499 = some 0 := unter_2500_keine_stimme _ (by decide) _ _ _ (by decide)
 example : ∃ a b, stimmen ⟨2026, 5, 1⟩ true true 5000 = some a ∧ stimmen ⟨2026, 5, 1⟩ true true 7500 = some b ∧ a ≤ b :=
   stimmen_monoton _ (by decide) _ _ (by decide)
@@ -165,7 +176,7 @@ example : stimmen ⟨2026, 5, 1⟩ true true 2500 = some 1 ∧ stimmen ⟨2026, 
     stimmen ⟨2026, 5, 1⟩ true true 5000 = some 2 ∧ stimmen ⟨2026, 5, 1⟩ true false 9999 = some 0 ∧
     stimmen ⟨2026, 5, 1⟩ false true 9999 = some 0 ∧
     vorschlagsberechtigt ⟨2026, 5, 1⟩ 5 100 = some true ∧ vorschlagsberechtigt ⟨2026, 5, 1⟩ 4 100 = some false ∧
-    vorschlagsberechtigt ⟨2026, 5, 1⟩ 0 0 = some false ∧ waehlbar ⟨2026, 5, 1⟩ 24 ja true false = some ja ∧
+    vorschlagsberechtigt ⟨2026, 5, 1⟩ 0 0 = some false ∧ vorschlagsberechtigt ⟨2026, 5, 1⟩ 101 100 = none ∧ waehlbar ⟨2026, 5, 1⟩ 24 ja true false = some offen ∧
     waehlbar ⟨2026, 5, 1⟩ 23 ja true false = some nein ∧ waehlbar ⟨2026, 5, 1⟩ 40 ja false false = some nein ∧
     waehlbar ⟨2026, 5, 1⟩ 40 ja true true = some nein ∧ waehlbar ⟨2026, 5, 1⟩ 40 offen true false = some offen := by decide
 
@@ -178,10 +189,18 @@ example : beitragspflichtig ⟨2026, 1, 1⟩ .eigentuemerVerpachtet = some false
 -- Zustellung am 7. Jänner 2026: 28 Tage später ist Mittwoch, 4. Februar; 14 Tage später Mittwoch, 21. Jänner.
 example : (zahlungsfristEnde ⟨2026, 1, 7⟩).map Ende.frueh = some (Datum.toTag ⟨2026, 2, 4⟩) ∧
     beschwerdeRechtzeitig ⟨2026, 1, 7⟩ ⟨2026, 1, 21⟩ = some true ∧ beschwerdeRechtzeitig ⟨2026, 1, 7⟩ ⟨2026, 1, 22⟩ = some false ∧
-    beschwerdeRechtzeitig ⟨2020, 3, 20⟩ ⟨2020, 4, 1⟩ = none := by
+    beschwerdeRechtzeitig ⟨2020, 3, 20⟩ ⟨2020, 4, 1⟩ = none ∧
+    beschwerdeRechtzeitig ⟨2020, 3, 7⟩ ⟨2020, 3, 7⟩ = some true ∧ beschwerdeRechtzeitig ⟨2020, 3, 8⟩ ⟨2020, 3, 8⟩ = none ∧ beschwerdeRechtzeitig ⟨2026, 1, 7⟩ ⟨2026, 1, 6⟩ = none := by
   decide +kernel
 example : eintreibbar ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ true false = some nein ∧ eintreibbar ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ true false = some ja ∧
     eintreibbar ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ false false = some nein ∧ eintreibbar ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ true true = some nein := by
+  decide +kernel
+
+-- Stichtage und die Schwelle von 5 %.
+example : beschwerdeRechtzeitig ⟨2014, 1, 1⟩ ⟨2014, 1, 1⟩ = some true ∧ beschwerdeRechtzeitig ⟨2013, 12, 31⟩ ⟨2014, 1, 1⟩ = none ∧
+    vorschlagsberechtigt ⟨2021, 12, 14⟩ 1 1 = some true ∧ vorschlagsberechtigt ⟨2021, 12, 13⟩ 1 1 = none ∧
+    vorschlagsberechtigt ⟨2026, 5, 1⟩ 5 101 = some false ∧
+    waehlbar ⟨2021, 12, 14⟩ 30 ja true false = some offen ∧ waehlbar ⟨2021, 12, 13⟩ 30 ja true false = none := by
   decide +kernel
 
 end AustrianLawLean.WrFischG.Ausschuss

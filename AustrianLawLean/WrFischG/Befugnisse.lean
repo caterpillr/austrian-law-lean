@@ -43,9 +43,10 @@ Fassung seit 13. Februar 2025. Die Vorfassung (`LWI40014708`) gab Umweltorganisa
 
 ## Rechtsprechung
 
-Abfragen am 26. Dezember 2026 (VwGH, VfGH, LVwG, Justiz; Volltext „Wiener Fischereigesetz“): VwGH und Justiz keine
-Treffer, VfGH zwei, LVwG fünf. Nur LVwG-AV-555/001-2015 führt das Wiener Fischereigesetz unter seinen Normen (§§ 9, 10,
-61 Abs 1); keine Entscheidung zu diesen Bestimmungen. Die übrigen Treffer führen andere Gesetze und sind nicht gelesen.
+Abfragen am 26. Dezember 2026 (VwGH, VfGH, LVwG, Justiz; Volltext „Wiener Fischereigesetz“): VwGH kein Treffer, VfGH zwei,
+Justiz drei, LVwG fünf. Die drei Entscheidungen des OGH (1 Ob 68/74, 1 Ob 26/91, 5 Ob 193/01w) betreffen Fischereigesetze anderer
+Länder. Von den LVwG führt nur LVwG-AV-555/001-2015 das Wiener Fischereigesetz unter seinen Normen (§§ 9, 10, 61 Abs 1); keine
+Entscheidung zu diesen Bestimmungen.
 
 ## Befunde
 
@@ -66,11 +67,16 @@ Treffer, VfGH zwei, LVwG fünf. Nur LVwG-AV-555/001-2015 führt das Wiener Fisch
 * @nicht-modelliert 20000446/p61/abs4: Zuständigkeit des Verwaltungsgerichts Wien.
 * @nicht-modelliert 20000446/p58/abs1: Tragen des Abzeichens, Vorweisen, Beamtenschutz.
 * @nicht-modelliert 20000446/p58/abs3: Übergabe und Rückstellung beschlagnahmter Sachen.
-* § 61 Abs 8 Satz 1 (Beschwerderecht der Umweltorganisationen).
+* @nicht-modelliert 20000446/p58/abs2/litg: Abstellen wahrgenommener Tierquälereien; ohne Voraussetzung außer der
+  Wahrnehmung, und was eine Tierquälerei ist, sagt dieses Gesetz nicht.
+* @nicht-modelliert 20000446/p61/abs6/satz1: Pflicht der Behörde zur Kundmachung; der Tag der Kundmachung ist Eingabe.
+* @nicht-modelliert 20000446/p61/abs6/satz2: Akteneinsicht ab dem Tag der Kundmachung; der Tag ist Eingabe, weitere
+  Voraussetzungen als die des Abs 5 (`beteiligt`) nennt der Satz nicht.
+* @nicht-modelliert 20000446/p61/abs6/satz4: Berücksichtigung der Stellungnahmen „in angemessener Weise“, ohne Maßstab.
+* @nicht-modelliert 20000446/p61/abs9/satz1: Pflicht der Behörde zur Kundmachung von Bescheiden für vier Wochen.
 * @nicht-modelliert 20000446/p61/abs7: Beschwerde gegen Bescheide bis zu einem Jahr vor dem Inkrafttreten (Übergang).
 * @nicht-modelliert 20000446/p61/abs10: Beschwerde gegen Bescheide vom 20. Dezember 2017 bis 30. April 2020 (Übergang).
-* § 57b (Ausschussmitglieder als Aufseher), § 58 Abs 2 lit g (Abstellen von Tierquälereien),
-  §§ 62, 63, 66 bis 68.
+* § 57b (Ausschussmitglieder als Aufseher), §§ 62, 63, 66 bis 68.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -108,10 +114,10 @@ def erlischt (tag : Datum) (rechtskraeftig : Bool) (v : Verurteilung) (bedingtNa
     some (und (ofBool rechtskraeftig) (match bedingtNachgesehen with | .nein => a | _ => und a offen))
 
 /-- § 57a Abs 8: Zu widerrufen ist die Bestätigung, wenn nachträglich ein Umstand eintritt, der sie bei der Vornahme
-    ausgeschlossen hätte.
+    ausgeschlossen hätte. `none` vor dem 14. Dezember 2021.
     @key p57a/abs8 -/
-def widerrufBestaetigung (nachtraeglicherUmstand haetteAusgeschlossen : Wertung) : Wertung :=
-  und nachtraeglicherUmstand haetteAusgeschlossen
+def widerrufBestaetigung (tag : Datum) (nachtraeglicherUmstand haetteAusgeschlossen : Wertung) : Option Wertung :=
+  if Datum.lt tag stand57a then none else some (und nachtraeglicherUmstand haetteAusgeschlossen)
 
 /-- § 57a Abs 9: Sind Dienstausweis und Dienstabzeichen dem Magistrat zurückzustellen? Nach Erlöschen der Funktion ja; wird
     nur für einen von mehreren Aufsichtsbereichen abberufen, ist bloß der Ausweis zu ändern.
@@ -156,6 +162,7 @@ structure Antreffen where
 
 /-- § 58 Abs 2 lit b: Anhalten, Identität prüfen, befragen, durchsuchen. Auf frischer Tat oder bei dringendem Verdacht; wer
     nur ‚unmittelbar danach auf Grund glaubwürdiger Hinweise‘ angetroffen wird, dessen dringender Verdacht ist offen.
+    @key p58/abs2/satz1
     @key p58/abs2/litb -/
 def anhaltenErlaubt (tag : Datum) (a : Antreffen) : Option Wertung :=
   if Datum.lt tag stand58 then none else
@@ -234,21 +241,28 @@ def beteiligt (tag : Datum) (anerkanntFuerWien geschuetzteArt : Bool) (v : Verfa
   if Datum.lt tag stand61 then none else
     some (anerkanntFuerWien && geschuetzteArt && (match v with | .anderes => false | _ => true))
 
+/-- § 61 Abs 8 Satz 1: Darf die Umweltorganisation gegen einen Bescheid aus einem dieser Verfahren Beschwerde beim
+    Verwaltungsgericht Wien erheben? Die Voraussetzungen sind dieselben wie für die Beteiligung nach Abs 5 (`beteiligt`).
+    @key p61/abs8/satz1 -/
+def beschwerderecht (tag : Datum) (anerkanntFuerWien geschuetzteArt : Bool) (v : Verfahren) : Option Bool :=
+  beteiligt tag anerkanntFuerWien geschuetzteArt v
+
 /-- § 61 Abs 6: Ist die schriftliche Teilnahmeerklärung am `tag` rechtzeitig? Binnen zwei Wochen ab der Kundmachung, Ende
-    an einem freien Tag verschoben (§ 33 Abs 2 AVG).
+    an einem freien Tag verschoben (§ 33 Abs 2 AVG). `none` auch, wenn der Tag vor der Kundmachung liegt.
     @key p61/abs6/satz3 -/
 def teilnahmeRechtzeitig (kundmachung tag : Datum) : Option Bool :=
-  if Datum.lt kundmachung stand61 || tag.jahr < 2000 then none
+  if Datum.lt kundmachung stand61 || tag.jahr < 2000 || Datum.lt tag kundmachung then none
   else some (decide (tag.toTag ≤ (fristendeAvg33 (kundmachung.plusTage 14)).toTag))
 
 /-- § 61 Abs 8 Satz 2: Hat die Organisation eine Teilnahmeerklärung abgegeben, so sind erstmals in der Beschwerde vorgebrachte
-    Einwendungen nicht zulässig, wenn das erstmalige Vorbringen missbräuchlich oder unredlich ist; dass sie sonst zulässig
-    sind, ist Lesart (Gegenschluss). Ohne Erklärung sagt
-    der Satz nichts (`none`).
+    Einwendungen nicht zulässig, wenn das erstmalige Vorbringen missbräuchlich oder unredlich ist. Sonst sagt der Satz über die
+    Zulässigkeit nichts (`offen`, kein Gegenschluss). Ohne Erklärung sagt er nichts (`none`).
     @key p61/abs8/satz2 -/
 def neueEinwendungZulaessig (tag : Datum) (teilnahmeErklaert : Bool) (missbraeuchlich unredlich : Wertung) :
     Option Wertung :=
-  if !Datum.lt tag stand61 && teilnahmeErklaert then some (nicht (oder missbraeuchlich unredlich)) else none
+  if !Datum.lt tag stand61 && teilnahmeErklaert then
+    some (match oder missbraeuchlich unredlich with | .ja => nein | _ => offen)
+  else none
 
 /-- § 61 Abs 9 Satz 2: Der Tag, ab dem der Bescheid als zugestellt gilt, ist der Tag der Kundmachung auf der Plattform.
     @key p61/abs9/satz2 -/
@@ -267,6 +281,14 @@ theorem nur_ein_umstand_offen (tag : Datum) (h : Datum.lt tag stand58 = false) (
     (hg : a.imAufsichtsgebiet = true) (he : a.eingriff = true) (hf : a.frischeTat = true)
     (hu : a.unbekannt = false) (hw : a.weistNichtAus = true) : festnahmeErlaubt tag a = some offen := by
   simp [festnahmeErlaubt, h, hg, he, hf, hu, hw]
+
+/-- **Satz (§ 61 Abs 8 Satz 2):** Die Funktion bejaht die Zulässigkeit nie. -/
+theorem wrfischg_einwendung_nie_ja (tag : Datum) (t : Bool) (m u : Wertung) :
+    neueEinwendungZulaessig tag t m u ≠ some ja := by
+  unfold neueEinwendungZulaessig
+  split
+  · cases m <;> cases u <;> decide
+  · simp
 
 /-- Muster: unbekannte Person ohne Ausweis beim Schwarzfischen. -/
 def muster : Antreffen := ⟨true, true, false, false, true, false, true, true, true⟩
@@ -303,17 +325,24 @@ example : bestaetigung ⟨2026, 5, 1⟩ true AustrianLawLean.WrFischG.Aufsicht.m
     erlischt ⟨2026, 5, 1⟩ true (AustrianLawLean.StGB.Amtsverlust.muster 12 0) nein = some nein ∧
     erlischt ⟨2026, 5, 1⟩ false (AustrianLawLean.StGB.Amtsverlust.muster 13 0) nein = some nein := by decide
 
-example : widerrufBestaetigung ja ja = ja ∧ widerrufBestaetigung ja nein = nein ∧ widerrufPflicht ⟨2026, 5, 1⟩ offen = some offen ∧
+example : widerrufBestaetigung ⟨2026, 5, 1⟩ ja ja = some ja ∧ widerrufBestaetigung ⟨2026, 5, 1⟩ ja nein = some nein ∧
+    widerrufBestaetigung ⟨2021, 12, 13⟩ ja ja = none ∧ widerrufPflicht ⟨2026, 5, 1⟩ offen = some offen ∧
     widerrufPflicht ⟨2013, 12, 31⟩ ja = none ∧
     beteiligt ⟨2026, 5, 1⟩ true true .ausnahme49a = some true ∧ beteiligt ⟨2026, 5, 1⟩ true true .anderes = some false ∧
     beteiligt ⟨2026, 5, 1⟩ false true .ausnahme47 = some false ∧ beteiligt ⟨2026, 5, 1⟩ true false .aussetzen53 = some false ∧
-    beteiligt ⟨2025, 2, 12⟩ true true .ausnahme47 = none ∧ neueEinwendungZulaessig ⟨2026, 5, 1⟩ true nein nein = some ja ∧
+    beteiligt ⟨2025, 2, 12⟩ true true .ausnahme47 = none ∧ neueEinwendungZulaessig ⟨2026, 5, 1⟩ true nein nein = some offen ∧
     neueEinwendungZulaessig ⟨2026, 5, 1⟩ true ja nein = some nein ∧ neueEinwendungZulaessig ⟨2026, 5, 1⟩ true offen nein = some offen ∧
-    neueEinwendungZulaessig ⟨2026, 5, 1⟩ false nein nein = none ∧ zugestelltAm ⟨2026, 5, 4⟩ = some ⟨2026, 5, 4⟩ := by decide
+    neueEinwendungZulaessig ⟨2026, 5, 1⟩ false nein nein = none ∧ beschwerderecht ⟨2026, 5, 1⟩ true true .ausnahme47 = some true ∧ zugestelltAm ⟨2026, 5, 4⟩ = some ⟨2026, 5, 4⟩ := by decide
 
 -- Kundmachung Freitag, 1. Mai 2026: 14 Tage später ist Freitag, 15. Mai. Kundmachung Samstag, 2. Mai: der 16. Mai ist ein Samstag.
 example : teilnahmeRechtzeitig ⟨2026, 5, 1⟩ ⟨2026, 5, 15⟩ = some true ∧ teilnahmeRechtzeitig ⟨2026, 5, 1⟩ ⟨2026, 5, 16⟩ = some false ∧
-    teilnahmeRechtzeitig ⟨2026, 5, 2⟩ ⟨2026, 5, 18⟩ = some true ∧ teilnahmeRechtzeitig ⟨2026, 5, 2⟩ ⟨2026, 5, 19⟩ = some false := by
+    teilnahmeRechtzeitig ⟨2026, 5, 2⟩ ⟨2026, 5, 18⟩ = some true ∧ teilnahmeRechtzeitig ⟨2026, 5, 2⟩ ⟨2026, 5, 1⟩ = none ∧ teilnahmeRechtzeitig ⟨2026, 5, 2⟩ ⟨2026, 5, 19⟩ = some false := by
+  decide +kernel
+
+-- Stichtage: am ersten Tag der Fassung und am Tag davor.
+example : widerrufBestaetigung ⟨2021, 12, 14⟩ ja ja = some ja ∧
+    neueEinwendungZulaessig ⟨2025, 2, 13⟩ true ja nein = some nein ∧ neueEinwendungZulaessig ⟨2025, 2, 12⟩ true ja nein = none ∧
+    teilnahmeRechtzeitig ⟨2025, 2, 13⟩ ⟨2025, 2, 13⟩ = some true ∧ teilnahmeRechtzeitig ⟨2025, 2, 12⟩ ⟨2025, 2, 13⟩ = none := by
   decide +kernel
 
 end AustrianLawLean.WrFischG.Befugnisse

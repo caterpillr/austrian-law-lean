@@ -153,51 +153,52 @@ theorem frage_hausbesorger_kaution :
   decide
 
 open HbG.Dienste in
-/-- **Frage:** Muss ich als Hausbesorger ohne besondere Vereinbarung auch die Wege zwischen den Grünflächen auf dem Grundstück bei
-    Glatteis streuen? **Antwort:** Nein: Nach dem OGH (RS0062910) kann die Pflicht für Verkehrsflächen innerhalb der Liegenschaft nur
-    durch besondere Vereinbarung nach § 4 Abs 3 HbG begründet werden. Den Gehsteig schulden Sie dagegen, soweit ihn § 93 Abs 1 StVO erfasst. Das gilt für
-    Dienstverträge vor dem 1. Juli 2000. -/
+/-- **Frage:** Müssen Sie als Hausbesorgerin in Österreich ohne besondere Vereinbarung auch die Wege innerhalb der Liegenschaft bei
+    Glatteis streuen? **Antwort:** Nein. In Österreich braucht es dafür eine besondere Vereinbarung. Den Gehsteig schulden Sie,
+    soweit die Straßenverkehrsordnung den Hauseigentümer dazu verpflichtet. Das gilt für Dienstverträge von vor Juli 2000. -/
 theorem frage_innenwege :
-    gehsteigpflicht .winterdienstInnenwege true false = .keine ∧ gehsteigpflicht .umfang93Abs1 true false = .gesetzlich := by
+    gehsteigpflicht ⟨1990, 4, 1⟩ .winterdienstInnenwege true false = some .keine ∧
+    gehsteigpflicht ⟨1990, 4, 1⟩ .umfang93Abs1 true false = some .gesetzlich := by
   decide
 
 open HbG.Dienste in
-/-- **Frage:** Gehört die Wartung der Zentralheizung zu meinem normalen Entgelt? **Antwort:** Nein: Sie ist eine andere
-    Dienstleistung nach § 4 Abs 3 HbG (OGH RS0062947), muss ausdrücklich vereinbart werden und ist besonders zu entlohnen. Das gilt für
-    Dienstverträge vor dem 1. Juli 2000. -/
+/-- **Frage:** Gehört die Wartung der Zentralheizung zu Ihrem normalen Entgelt als Hausbesorger in Österreich? **Antwort:** Nein.
+    In Österreich ist das eine zusätzliche Arbeit, die ausdrücklich vereinbart und eigens bezahlt werden muss. Das gilt für
+    Dienstverträge von vor Juli 2000. -/
 theorem frage_heizung :
-    einordnung .zentralheizung = .zusatzdienst ∧ leistungspflicht .zentralheizung .keine = .nein := by decide
+    einordnung .zentralheizung = .zusatzdienst ∧ leistungspflicht ⟨1990, 4, 1⟩ .zentralheizung .keine = some .nein := by decide
 
 open HbG.Dienste in
-/-- **Frage:** Kann ich als Mieterin in einem Haus mit Hausbesorger drei Haustorschlüssel für meinen Haushalt verlangen?
-    **Antwort:** Ja, wenn Sie die berechtigte Benützerin sind und drei Schlüssel erforderlich sind: gegen eine Sicherstellung in
-    Höhe der Anschaffungskosten (§ 5 Abs 3 HbG), bei 15 Euro je Schlüssel also 45 Euro. Ob § 5 auf das Haus anzuwenden ist, hängt
-    davon ab, dass dort ein Hausbesorger-Dienstverhältnis von vor dem 1. Juli 2000 besteht. -/
+/-- **Frage:** Sie mieten in Österreich in einem Haus mit Hausbesorger und brauchen für Ihren Haushalt drei Haustorschlüssel zu je
+    15 Euro. Können Sie sie verlangen? **Antwort:** Ja. In Österreich bekommen berechtigte Bewohner die nötigen Schlüssel gegen
+    eine Sicherstellung in Höhe der Anschaffungskosten, hier 45 Euro. Voraussetzung ist ein Hausbesorgervertrag von vor Juli 2000. -/
 theorem frage_haustorschluessel :
-    schluesselanspruch ⟨2026, 12, 26⟩ .haustor true true false false 3 1500 = some (.gegenSicherstellung 4500) := by decide
+    schluesselanspruch ⟨1990, 4, 1⟩ ⟨2026, 12, 26⟩ .haustor true true false false 3 1500 = some (.gegenSicherstellung 4500) := by
+  decide
 
 open HbG.Verguetung in
-/-- **Frage:** Ich putze die Stiegen und bekomme zum Entgelt einen Materialkostenersatz. Zählt er beim Urlaubszuschuss mit?
-    **Antwort:** Nein: Er ist nach § 8 HbG kein Bestandteil des Entgelts, und der Urlaubszuschuss richtet sich nach dem Entgelt (§ 7
-    Abs 2). Für Lohnsteuer und Sozialversicherung sieht der VwGH das anders (dort zählt er). Das gilt für Dienstverträge vor dem 1. Juli 2000. -/
+/-- **Frage:** Sie sind Hausbesorger in Österreich und bekommen neben dem Entgelt einen Materialkostenersatz. Zählt er beim
+    Urlaubszuschuss mit? **Antwort:** Nein. Nach dem Hausbesorgergesetz ist er in Österreich kein Entgelt. Für Lohnsteuer und
+    Sozialversicherungsbeiträge zählt er dagegen mit. Bei der Grenze für geringfügige Beschäftigung in der
+    Arbeitslosenversicherung bleibt er außer Betracht. -/
 theorem frage_materialkosten :
     entgeltSumme [(.entgeltanteil, 30000), (.materialkostenersatz, 1200)] = 30000 ∧
     auszahlung [(.entgeltanteil, 30000), (.materialkostenersatz, 1200)] = 31200 := by decide
 
 open HbG.Verguetung in
-/-- **Frage:** Ich wohne längst woanders und habe nie schriftlich auf die Dienstwohnung verzichtet. Ist mein Anspruch darauf weg?
-    **Antwort:** Nein: § 13 Abs 5 HbG verlangt einen schriftlichen Verzicht. Ein Ersatzentgelt nach Abs 6 gibt es ohne wirksamen Verzicht
-    nicht. Das gilt für Dienstverträge, die vom 1. Juli 1970 bis 30. Juni 2000 geschlossen wurden (§ 31 Abs 5). -/
+/-- **Frage:** Sie sind Hausbesorgerin in Österreich, wohnen längst woanders und haben nie schriftlich auf die Dienstwohnung
+    verzichtet. Ist Ihr Anspruch darauf weg? **Antwort:** Nein. In Österreich braucht es dafür einen schriftlichen Verzicht. Ohne
+    ihn gibt es auch kein Geld anstelle der Wohnung. Das gilt für Dienstverträge von Juli 1970 bis Juni 2000. -/
 theorem frage_dienstwohnung_ohne_verzicht :
     verzicht ⟨1990, 4, 1⟩ .ja false = .nein ∧ ersatzentgelt (verzicht ⟨1990, 4, 1⟩ .ja false) 19600 = .keines := by decide
 
 open HbG.Verguetung in
-/-- **Frage:** Gilt für das Sperrgeld seit Juli 2011 automatisch ein Mindestlohntarif statt der Verordnung des Landes?
-    **Antwort:** Nein: Die Verordnung bleibt, bis eine Änderung des Mindestlohntarifs das Sperrgeld regelt; diese darf frühestens am
-    1. Jänner 2012 in Kraft treten (§ 31 Abs 7 und 8 HbG). Ob es inzwischen eine gibt, hat das Modell nicht geprüft. Dass das
-    Sperrgeld für sich abgelöst wird, ist eine Lesart. Das gilt für Dienstverträge vor dem 1. Juli 2000. -/
+/-- **Frage:** Sie sind Hausbesorger in Wien und öffnen 2026 nach Mitternacht das Haustor. Ist die Höhe des Sperrgelds in Wien
+    festgelegt? **Antwort:** Ja. In Wien sind es 2026 nach Mitternacht 7,27 Euro und vor Mitternacht 6,23 Euro. Das gilt, wenn
+    der Hauseigentümer keinem Verband angehört, der Kollektivverträge schließen darf. Ihr Dienstvertrag muss von vor Juli 2000
+    sein. -/
 theorem frage_sperrgeld_quelle :
-    festsetzung ⟨2026, 12, 26⟩ none = some .verordnungLandeshauptmann ∧
-    festsetzung ⟨2026, 12, 26⟩ (some ⟨2012, 1, 1⟩) = some .mindestlohntarif := by decide
+    tarifWien ⟨1990, 4, 1⟩ ⟨2026, 12, 26⟩ true = some ⟨623, 727, 15⟩ ∧
+    sperrgeld ⟨1990, 4, 1⟩ ⟨2026, 12, 26⟩ true true true 623 727 = some (.geschuldet 727) := by decide
 
 end AustrianLawLean.Fragen.Hausbesorger

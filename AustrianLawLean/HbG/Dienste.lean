@@ -1,12 +1,13 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.HbG.Geltung
 import AustrianLawLean.HbG.Pflichten
 
 /-!
 # Hausbesorgergesetz: Anzeige, Gehsteig, Beleuchtung, Zusatzdienste, Arbeitsausmaß, Schlüssel (§§ 3 bis 5 HbG)
 
-Fassung: RIS, geltende Fassung am 26. Dezember 2026, CC BY 4.0. Hausbesorgergesetz – HbG, BGBl. Nr. 16/1970 (Gesetzesnummer
-`10008251`): § 3 (`NOR12096139`), § 4 (`NOR12096140`), § 5 (`NOR12096141`), alle in Kraft seit 1. 7. 1970.
+Fassung: RIS, geltende Fassung am 26. Dezember 2026, CC BY 4.0. Hausbesorgergesetz – HbG, BGBl. Nr. 16/1970
+(Gesetzesnummer `10008251`): § 3 (`NOR12096139`), § 4 (`NOR12096140`), § 5 (`NOR12096141`), alle in Kraft seit 1. 7. 1970.
 
 Zitate:
 * **§ 3 HbG:** „Der Hausbesorger hat die Pflicht, das Interesse des Hauseigentümers bezüglich der ihm obliegenden Arbeiten mit
@@ -99,8 +100,9 @@ Maßstab im Kündigungs- und Entlassungsstreit.
 
 Nur Dienstverhältnisse, die vor dem 1. Juli 2000 abgeschlossen wurden (§ 31 Abs 5, `HbG.Geltung`); das Gesetz trat am 1. Juli 1970
 in Kraft (§ 31 Abs 1) und gilt nach § 30 Abs 1 auch für damals bestehende Verträge. §§ 3 bis 5 haben im RIS nur diese Fassung.
-`schluesselanspruch` führt einen Stichtag (`none` vor dem 1. Juli 1970), die übrigen Funktionen nicht: Sie sprechen nur die Fassung
-seit 1970 aus.
+Die Einstiegsfunktionen führen das Datum des Vertragsabschlusses (`vertragsdatum`) und geben für Verträge ab dem 1. Juli 2000
+`none` (`HbG.Geltung.nachStichtag`). `einordnung` und `reinigungsmangelWortlaut` sind Hilfsfunktionen ohne Datum.
+`schluesselanspruch` führt zusätzlich einen Stichtag (`none` vor dem 1. Juli 1970).
 
 ## Befunde
 
@@ -113,6 +115,14 @@ seit 1970 aus.
 
 ## Nicht modelliert
 
+* @nicht-modelliert p4/abs1/satz1: Einleitungssatz („Dem Hausbesorger obliegt:“) ohne eigene Regel; die Ziffern sind zugeordnet.
+* @nicht-modelliert p4/abs1/z1/satz1-2: Einleitung der Reinigung samt Takt; die Takte und die übliche Benützung stehen in
+  `HbG.Pflichten.reinigungstakt`.
+* @nicht-modelliert p4/abs1/z1/litb: Takt der Waschküche, in `HbG.Pflichten.reinigungstakt` gerechnet.
+* @nicht-modelliert p4/abs1/z1/litc: Kehren des Kellers, in `HbG.Pflichten.reinigungstakt` gerechnet.
+* @nicht-modelliert p4/abs1/z1/litd: Fensterputzen, in `HbG.Pflichten.fensterputzenJaehrlich` gerechnet.
+* @nicht-modelliert p4/abs4: Umfang der Anwesenheit ist eine Wertung der ordentlichen Besorgung ohne Zahl oder Frist; die
+  Anwesenheit ist Eingabe von `vorsorgepflicht`.
 * Ob Umstände eine Anzeige nach § 3 erfordern (Schadensmöglichkeit) oder die Pflicht zu Umsicht, Sorgfalt und Redlichkeit verletzt
   ist: Wertungen; die Folgen (§ 18 Abs 6 lit c, `HbG.Beendigung`).
 * Der Inhalt des § 93 StVO selbst (`StVO`), die Sperrzeit.
@@ -131,24 +141,29 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Anzeige von Gebrechen (§ 3) -/
 
-/-- § 3: Muss der Hausbesorger dem Hauseigentümer ein Gebrechen oder eine Beschädigung anzeigen? `bekannt`: von ihm wahrgenommen
+/-- @key p3/t1
+    § 3: Muss der Hausbesorger dem Hauseigentümer ein Gebrechen oder eine Beschädigung anzeigen? `bekannt`: von ihm wahrgenommen
     oder ihm sonst zur Kenntnis gebracht (Tatsache). `schadenMoeglich`: daraus könnte dem Eigentümer oder Dritten Schaden an
     Gesundheit oder Vermögen entstehen (Wertung). Ist es nicht bekannt, sagt die Bestimmung nichts („nein“, weil sie nur
-    Wahrgenommenes und Mitgeteiltes erfasst). -/
-def anzeigepflicht (bekannt : Bool) (schadenMoeglich : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool bekannt) schadenMoeglich
+    Wahrgenommenes und Mitgeteiltes erfasst). `vertragsdatum`: Abschluss des Dienstvertrags, ab dem 1. Juli 2000 `none`. -/
+def anzeigepflicht (vertragsdatum : Datum) (bekannt : Bool) (schadenMoeglich : Wertung) : Option Wertung :=
+  if Geltung.nachStichtag vertragsdatum then none else some (Wertung.und (Wertung.ofBool bekannt) schadenMoeglich)
 
-/-- **Satz (Anzeige):** Angezeigt werden muss genau dann, wenn das Gebrechen bekannt ist und ein Schaden möglich ist. Unbekanntes
-    löst keine Anzeigepflicht aus, ganz gleich, wie gefährlich es ist. -/
-theorem anzeige_gdw (b : Bool) (s : Wertung) : anzeigepflicht b s = .ja ↔ b = true ∧ s = .ja := by
-  cases b <;> cases s <;> decide
+/-- **Satz (Anzeige):** Für einen Vertrag vor dem 1. Juli 2000 muss genau dann angezeigt werden, wenn das Gebrechen bekannt ist und
+    ein Schaden möglich ist; § 3 knüpft an Wahrgenommenes und Mitgeteiltes an. -/
+theorem anzeige_gdw (d : Datum) (b : Bool) (s : Wertung) (h : Geltung.nachStichtag d = false) :
+    anzeigepflicht d b s = some .ja ↔ b = true ∧ s = .ja := by
+  unfold anzeigepflicht
+  cases b <;> cases s <;> simp [h, Wertung.und, Wertung.ofBool]
 
-example : anzeigepflicht true .ja = .ja := (anzeige_gdw true .ja).2 ⟨rfl, rfl⟩
+example : anzeigepflicht ⟨1990, 4, 1⟩ true .ja = some .ja := (anzeige_gdw ⟨1990, 4, 1⟩ true .ja (by decide)).2 ⟨rfl, rfl⟩
 
-/-- **Beispiele (§ 3):** Ein bekannter Rohrbruch ist anzuzeigen; ein unbekannter nicht; bei unklarer Schadensmöglichkeit offen. -/
-theorem anzeige_beispiele :
-    anzeigepflicht true .ja = .ja ∧ anzeigepflicht false .ja = .nein ∧ anzeigepflicht true .offen = .offen ∧
-    anzeigepflicht true .nein = .nein := by decide
+/-- **Beispiele (§ 3):** Ein bekannter Rohrbruch ist anzuzeigen; ein unbekannter nicht; bei unklarer Schadensmöglichkeit offen; ein
+    Vertrag ab dem 1. Juli 2000 fällt nicht unter das Gesetz. -/
+theorem hbg_anzeige_beispiele :
+    anzeigepflicht ⟨1990, 4, 1⟩ true .ja = some .ja ∧ anzeigepflicht ⟨1990, 4, 1⟩ false .ja = some .nein ∧
+    anzeigepflicht ⟨1990, 4, 1⟩ true .offen = some .offen ∧ anzeigepflicht ⟨1990, 4, 1⟩ true .nein = some .nein ∧
+    anzeigepflicht ⟨2000, 6, 30⟩ true .ja = some .ja ∧ anzeigepflicht ⟨2000, 7, 1⟩ true .ja = none := by decide
 
 /-! ## Gehsteig (§ 4 Abs 1 Z 1 lit e) -/
 
@@ -173,56 +188,68 @@ inductive Pflichtgrund where
   | keine
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 1 Z 1 lit e in der Auslegung des OGH (RS0062905, RS0062910, RS0062995): Gehsteig im Umfang des § 93 Abs 1 StVO kraft
+/-- @key p4/abs1/z1/lite
+    § 4 Abs 1 Z 1 lit e in der Auslegung des OGH (RS0062905, RS0062910, RS0062995): Gehsteig im Umfang des § 93 Abs 1 StVO kraft
     Gesetzes (`eigentuemerPflichtig`: der Umfang trifft den Eigentümer nach den bestehenden Vorschriften, „soweit dies in Erfüllung
     … erforderlich ist“); alles darüber hinaus nur mit ausdrücklicher
     Vereinbarung (§ 4 Abs 3). `pflicht93Abs2` meint Arbeiten, die keine Fachkräfte verlangen; sonst siehe
     `leistungspflicht .dachlawineFachkraefte`. -/
-def gehsteigpflicht (a : Gehsteigarbeit) (eigentuemerPflichtig ausdruecklichVereinbart : Bool) : Pflichtgrund :=
-  match a with
+def gehsteigpflicht (vertragsdatum : Datum) (a : Gehsteigarbeit) (eigentuemerPflichtig ausdruecklichVereinbart : Bool) :
+    Option Pflichtgrund :=
+  if Geltung.nachStichtag vertragsdatum then none
+  else some <| match a with
   | .umfang93Abs1 => if eigentuemerPflichtig then .gesetzlich else if ausdruecklichVereinbart then .nurVereinbarung else .keine
   | .pflicht93Abs2 | .winterdienstInnenwege => if ausdruecklichVereinbart then .nurVereinbarung else .keine
 
 /-- **Satz (Grenze der gesetzlichen Pflicht):** Kraft Gesetzes besteht die Pflicht genau für Arbeiten im Umfang des § 93 Abs 1
     StVO, die den Eigentümer treffen; eine Vereinbarung schafft sie nicht. -/
-theorem gehsteig_gesetzlich_gdw (a : Gehsteigarbeit) (e v : Bool) :
-    gehsteigpflicht a e v = .gesetzlich ↔ a = .umfang93Abs1 ∧ e = true := by
-  cases a <;> cases e <;> cases v <;> decide
+theorem gehsteig_gesetzlich_gdw (d : Datum) (a : Gehsteigarbeit) (e v : Bool) (h : Geltung.nachStichtag d = false) :
+    gehsteigpflicht d a e v = some .gesetzlich ↔ a = .umfang93Abs1 ∧ e = true := by
+  unfold gehsteigpflicht
+  cases a <;> cases e <;> cases v <;> simp [h]
 
-example : gehsteigpflicht .umfang93Abs1 true false = .gesetzlich := (gehsteig_gesetzlich_gdw _ _ _).2 ⟨rfl, rfl⟩
+example : gehsteigpflicht ⟨1990, 4, 1⟩ .umfang93Abs1 true false = some .gesetzlich :=
+  (gehsteig_gesetzlich_gdw _ _ _ _ (by decide)).2 ⟨rfl, rfl⟩
 
 /-- **Satz (Grenzen):** der Winterdienst auf Innenwegen und die Pflichten nach Abs 2 sind ohne Vereinbarung nicht geschuldet, mit ihr nur auf Grund der
     Vereinbarung; der Gehsteig ist gesetzlich geschuldet, wenn die Pflicht den Eigentümer trifft, sonst nicht. -/
 theorem gehsteig_grenzen :
-    gehsteigpflicht .winterdienstInnenwege true false = .keine ∧ gehsteigpflicht .pflicht93Abs2 true false = .keine ∧
-    gehsteigpflicht .winterdienstInnenwege true true = .nurVereinbarung ∧ gehsteigpflicht .umfang93Abs1 true false = .gesetzlich ∧
-    gehsteigpflicht .umfang93Abs1 false false = .keine ∧ gehsteigpflicht .umfang93Abs1 false true = .nurVereinbarung := by decide
+    gehsteigpflicht ⟨1990, 4, 1⟩ .winterdienstInnenwege true false = some .keine ∧
+    gehsteigpflicht ⟨1990, 4, 1⟩ .pflicht93Abs2 true false = some .keine ∧
+    gehsteigpflicht ⟨1990, 4, 1⟩ .winterdienstInnenwege true true = some .nurVereinbarung ∧
+    gehsteigpflicht ⟨1990, 4, 1⟩ .umfang93Abs1 true false = some .gesetzlich ∧
+    gehsteigpflicht ⟨1990, 4, 1⟩ .umfang93Abs1 false false = some .keine ∧
+    gehsteigpflicht ⟨1990, 4, 1⟩ .umfang93Abs1 false true = some .nurVereinbarung ∧
+    gehsteigpflicht ⟨2000, 7, 1⟩ .umfang93Abs1 true false = none := by decide
 
 /-! ## Reinigungsmangel (§ 4 Abs 1 Z 1 lit a, RS0062902) -/
 
-/-- RS0062902 mit § 4 Abs 1 Z 1 lit a (für lit b bis d nur Analogie): Liegt im Kündigungs- oder Entlassungsstreit ein Mangel der Reinigung vor?
+/-- @key p4/abs1/z1/lita
+    RS0062902 mit § 4 Abs 1 Z 1 lit a (für lit b bis d nur Analogie): Liegt im Kündigungs- oder Entlassungsstreit ein Mangel der Reinigung vor?
     `ausUeblicherBenuetzung`: Der Schmutz stammt aus der regelmäßigen und üblichen Benützung (sonst erfasst ihn die Z 1 nicht);
     `schmutzEntfernt`: er wird zweckentsprechend entfernt. Die Takte der lit a sind nach dem Rechtssatz kein Maßstab. Ob der Mangel
-    die Schwelle „gröblich“ erreicht, sagt die Funktion nicht. -/
-def reinigungsmangel (ausUeblicherBenuetzung schmutzEntfernt : Wertung) : Wertung :=
-  Wertung.und ausUeblicherBenuetzung schmutzEntfernt.nicht
+    die Schwelle „gröblich“ erreicht, sagt die Funktion nicht. Verträge ab dem 1. Juli 2000: `none`. -/
+def reinigungsmangel (vertragsdatum : Datum) (ausUeblicherBenuetzung schmutzEntfernt : Wertung) : Option Wertung :=
+  if Geltung.nachStichtag vertragsdatum then none else some (Wertung.und ausUeblicherBenuetzung schmutzEntfernt.nicht)
 
-/-- Gegenlesart allein nach dem Wortlaut der lit a: Schon das Unterschreiten der Abstände wäre ein Mangel. -/
+/-- Gegenlesart allein nach dem Wortlaut der lit a: Schon das Unterschreiten der Abstände wäre ein Mangel. Hilfsfunktion ohne
+    Vertragsdatum, für den Vergleich zweier Lesarten. -/
 def reinigungsmangelWortlaut (abstaendeEingehalten : Bool) (ausUeblicherBenuetzung schmutzEntfernt : Wertung) : Wertung :=
-  if abstaendeEingehalten then reinigungsmangel ausUeblicherBenuetzung schmutzEntfernt else .ja
+  if abstaendeEingehalten then Wertung.und ausUeblicherBenuetzung schmutzEntfernt.nicht else .ja
 
 /-- **Rechtsprechungssatz (RS0062902):** Bei eingehaltenen Abständen gehen beide Lesarten gleich aus; wer seltener, aber sauber
     reinigt, hat nach dem OGH keinen Mangel, nach dem bloßen Wortlaut schon. -/
 theorem abstaende_unerheblich (u w : Wertung) :
-    reinigungsmangelWortlaut true u w = reinigungsmangel u w ∧
-    reinigungsmangel .ja .ja = .nein ∧ reinigungsmangelWortlaut false .ja .ja = .ja := by
+    reinigungsmangel ⟨1990, 4, 1⟩ u w = some (reinigungsmangelWortlaut true u w) ∧
+    reinigungsmangel ⟨1990, 4, 1⟩ .ja .ja = some .nein ∧ reinigungsmangelWortlaut false .ja .ja = .ja := by
   cases u <;> cases w <;> decide
 
 /-- **Beispiele:** Sauber heißt kein Mangel; liegender Schmutz aus der üblichen Benützung ist ein Mangel, auch bei wöchentlichem
     Kehren; Bauschutt nach einer Generalreparatur ist keiner nach Z 1. -/
 theorem reinigungsmangel_beispiele :
-    reinigungsmangel .ja .ja = .nein ∧ reinigungsmangel .ja .nein = .ja ∧ reinigungsmangel .ja .offen = .offen ∧
-    reinigungsmangel .nein .nein = .nein ∧ reinigungsmangelWortlaut true .ja .nein = .ja := by decide
+    reinigungsmangel ⟨1990, 4, 1⟩ .ja .ja = some .nein ∧ reinigungsmangel ⟨1990, 4, 1⟩ .ja .nein = some .ja ∧
+    reinigungsmangel ⟨1990, 4, 1⟩ .ja .offen = some .offen ∧ reinigungsmangel ⟨1990, 4, 1⟩ .nein .nein = some .nein ∧
+    reinigungsmangelWortlaut true .ja .nein = .ja ∧ reinigungsmangel ⟨2000, 7, 1⟩ .ja .nein = none := by decide
 
 /-! ## Beleuchtung, Wasserleitung, Haustor, Dienstgänge (§ 4 Abs 1 Z 2) -/
 
@@ -236,12 +263,16 @@ inductive Wartungsarbeit where
   | dienstgang
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 1 Z 2: Schuldet der Hausbesorger die Arbeit? Die Schranke „ohne besondere fachliche Kenntnisse und ohne besondere
+/-- @key p4/abs1/z2
+    @key p4/abs2
+    § 4 Abs 1 Z 2: Schuldet der Hausbesorger die Arbeit? Die Schranke „ohne besondere fachliche Kenntnisse und ohne besondere
     Gefahr“ steht nur bei der Beleuchtung (Satzbau). Das Haustor auf Verlangen: nur wenn verlangt (`verlangt`) und kein Ersatz nach
     Abs 2 besteht (`oeffnungGesichert`). `dienstgang` meint nur die für das Haus notwendigen. Ob „auf Verlangen“ auch die Dienstgänge erfasst, lässt der Satzbau offen: ohne Verlangen
     `offen`. -/
-def wartungspflicht (a : Wartungsarbeit) (ohneFachkenntnisseUndGefahr : Wertung) (oeffnungGesichert verlangt : Bool) : Wertung :=
-  match a with
+def wartungspflicht (vertragsdatum : Datum) (a : Wartungsarbeit) (ohneFachkenntnisseUndGefahr : Wertung)
+    (oeffnungGesichert verlangt : Bool) : Option Wertung :=
+  if Geltung.nachStichtag vertragsdatum then none
+  else some <| match a with
   | .beleuchtung => ohneFachkenntnisseUndGefahr
   | .haustorAufVerlangen => Wertung.ofBool (verlangt && !oeffnungGesichert)
   | .dienstgang => if verlangt then .ja else .offen
@@ -249,21 +280,26 @@ def wartungspflicht (a : Wartungsarbeit) (ohneFachkenntnisseUndGefahr : Wertung)
 
 /-- **Satz (Schranke nur bei der Beleuchtung):** Bei Wasserleitung, Sperrzeit und Dienstgang ändert die Frage nach Fachkenntnissen
     und Gefahr nichts. -/
-theorem wartung_schranke_nur_licht (w w' : Wertung) (o v : Bool) :
-    wartungspflicht .wartungWasserleitung w o v = wartungspflicht .wartungWasserleitung w' o v ∧
-    wartungspflicht .haustorZurSperrzeit w o v = wartungspflicht .haustorZurSperrzeit w' o v ∧
-    wartungspflicht .dienstgang w o v = wartungspflicht .dienstgang w' o v := by exact ⟨rfl, rfl, rfl⟩
+theorem wartung_schranke_nur_licht (d : Datum) (w w' : Wertung) (o v : Bool) :
+    wartungspflicht d .wartungWasserleitung w o v = wartungspflicht d .wartungWasserleitung w' o v ∧
+    wartungspflicht d .haustorZurSperrzeit w o v = wartungspflicht d .haustorZurSperrzeit w' o v ∧
+    wartungspflicht d .dienstgang w o v = wartungspflicht d .dienstgang w' o v := by exact ⟨rfl, rfl, rfl⟩
 
-example : wartungspflicht .dienstgang .nein false true = .ja := by
-  rw [(wartung_schranke_nur_licht .nein .ja false true).2.2]; rfl
+example : wartungspflicht ⟨1990, 4, 1⟩ .dienstgang .nein false true = some .ja := by
+  rw [(wartung_schranke_nur_licht _ .nein .ja false true).2.2]; rfl
 
 /-- **Beispiele (§ 4 Abs 1 Z 2):** Eine gefährliche Arbeit an der Beleuchtung ist nicht geschuldet; das Öffnen auf Verlangen
     entfällt bei Rufanlage und ohne Verlangen. -/
 theorem wartung_beispiele :
-    wartungspflicht .beleuchtung .nein false false = .nein ∧ wartungspflicht .beleuchtung .offen false false = .offen ∧
-    wartungspflicht .beleuchtung .ja false false = .ja ∧ wartungspflicht .haustorAufVerlangen .ja false true = .ja ∧
-    wartungspflicht .haustorAufVerlangen .ja true true = .nein ∧ wartungspflicht .haustorAufVerlangen .ja false false = .nein ∧
-    wartungspflicht .dienstgang .ja false false = .offen ∧ wartungspflicht .haustorZurSperrzeit .nein true false = .ja := by decide
+    wartungspflicht ⟨1990, 4, 1⟩ .beleuchtung .nein false false = some .nein ∧
+    wartungspflicht ⟨1990, 4, 1⟩ .beleuchtung .offen false false = some .offen ∧
+    wartungspflicht ⟨1990, 4, 1⟩ .beleuchtung .ja false false = some .ja ∧
+    wartungspflicht ⟨1990, 4, 1⟩ .haustorAufVerlangen .ja false true = some .ja ∧
+    wartungspflicht ⟨1990, 4, 1⟩ .haustorAufVerlangen .ja true true = some .nein ∧
+    wartungspflicht ⟨1990, 4, 1⟩ .haustorAufVerlangen .ja false false = some .nein ∧
+    wartungspflicht ⟨1990, 4, 1⟩ .dienstgang .ja false false = some .offen ∧
+    wartungspflicht ⟨1990, 4, 1⟩ .haustorZurSperrzeit .nein true false = some .ja ∧
+    wartungspflicht ⟨2000, 7, 1⟩ .wartungWasserleitung .ja false false = none := by decide
 
 /-! ## Zusatzdienste (§ 4 Abs 3) -/
 
@@ -296,7 +332,8 @@ inductive Einordnung where
   | fachkraefte
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 1 und 3 mit der Rechtsprechung (RS0062947, RS0062951, RS0115558, RS0062995, RS0111510). -/
+/-- § 4 Abs 1 und 3 mit der Rechtsprechung (RS0062947, RS0062951, RS0115558, RS0062995, RS0111510). Hilfsfunktion ohne
+    Vertragsdatum: Sie ordnet nur ein, die Pflicht gibt `leistungspflicht`. -/
 def einordnung : Taetigkeit → Einordnung
   | .ueblicheReinigung => .regelpflicht
   | .uebermaessigeVerschmutzung | .zentralheizung | .aufzug | .gartenbetreuung | .zinsinkasso | .dachlawineEinfach
@@ -311,11 +348,13 @@ theorem zusatzdienst_grenzen :
     einordnung .ueblicheReinigung = .regelpflicht ∧ einordnung .dachlawineFachkraefte = .fachkraefte ∧
     einordnung .dachlawineEinfach = .zusatzdienst ∧ einordnung .sonstigeImHausbetrieb = .zusatzdienst := by decide
 
-/-- § 4 Abs 3: Muss der Hausbesorger die Tätigkeit leisten? Regelpflichten immer; Zusatzdienste, wenn sie ausdrücklich vereinbart
+/-- @key p4/abs3
+    § 4 Abs 3: Muss der Hausbesorger die Tätigkeit leisten? Regelpflichten immer; Zusatzdienste, wenn sie ausdrücklich vereinbart
     sind. Ob eine bloß schlüssige Vereinbarung eine Leistungspflicht begründet, bleibt `offen` (RS0062970 betrifft nur das Entgelt
-    für erbrachte Dienste). -/
-def leistungspflicht (t : Taetigkeit) (v : Pflichten.Vereinbarung) : Wertung :=
-  match einordnung t, v with
+    für erbrachte Dienste). Verträge ab dem 1. Juli 2000: `none`. -/
+def leistungspflicht (vertragsdatum : Datum) (t : Taetigkeit) (v : Pflichten.Vereinbarung) : Option Wertung :=
+  if Geltung.nachStichtag vertragsdatum then none
+  else some <| match einordnung t, v with
   | .regelpflicht, _ => .ja
   | .zusatzdienst, .ausdruecklich => .ja
   | .zusatzdienst, .schluessig => .offen
@@ -323,39 +362,52 @@ def leistungspflicht (t : Taetigkeit) (v : Pflichten.Vereinbarung) : Wertung :=
   | .fachkraefte, _ => .offen
 
 /-- **Satz (keine Pflicht ohne Vereinbarung):** Ein Zusatzdienst ist ohne Vereinbarung nicht geschuldet. -/
-theorem zusatzdienst_ohne_vereinbarung (t : Taetigkeit) (h : einordnung t = .zusatzdienst) :
-    leistungspflicht t .keine = .nein := by
-  unfold leistungspflicht; rw [h]
+theorem zusatzdienst_ohne_vereinbarung (d : Datum) (t : Taetigkeit) (hd : Geltung.nachStichtag d = false)
+    (h : einordnung t = .zusatzdienst) : leistungspflicht d t .keine = some .nein := by
+  unfold leistungspflicht; rw [h]; simp [hd]
 
-example : leistungspflicht .zentralheizung .keine = .nein := zusatzdienst_ohne_vereinbarung _ rfl
+example : leistungspflicht ⟨1990, 4, 1⟩ .zentralheizung .keine = some .nein :=
+  zusatzdienst_ohne_vereinbarung _ _ (by decide) rfl
 
 /-- **Beispiele:** Mit ausdrücklicher Vereinbarung ist die Heizung geschuldet, bei schlüssiger offen; die übliche Reinigung auch
     ohne; die Fachkräftearbeit ohne Vereinbarung nicht, mit ihr offen. -/
 theorem leistungspflicht_beispiele :
-    leistungspflicht .zentralheizung .ausdruecklich = .ja ∧ leistungspflicht .zentralheizung .schluessig = .offen ∧
-    leistungspflicht .ueblicheReinigung .keine = .ja ∧ leistungspflicht .dachlawineFachkraefte .keine = .nein ∧
-    leistungspflicht .dachlawineFachkraefte .ausdruecklich = .offen ∧ leistungspflicht .dachlawineEinfach .keine = .nein := by decide
+    leistungspflicht ⟨1990, 4, 1⟩ .zentralheizung .ausdruecklich = some .ja ∧
+    leistungspflicht ⟨1990, 4, 1⟩ .zentralheizung .schluessig = some .offen ∧
+    leistungspflicht ⟨1990, 4, 1⟩ .ueblicheReinigung .keine = some .ja ∧
+    leistungspflicht ⟨1990, 4, 1⟩ .dachlawineFachkraefte .keine = some .nein ∧
+    leistungspflicht ⟨1990, 4, 1⟩ .dachlawineFachkraefte .ausdruecklich = some .offen ∧
+    leistungspflicht ⟨1990, 4, 1⟩ .dachlawineEinfach .keine = some .nein ∧
+    leistungspflicht ⟨2000, 7, 1⟩ .ueblicheReinigung .keine = none := by decide
 
 /-! ## Arbeitsausmaß (§ 4 Abs 5) -/
 
-/-- § 4 Abs 5: Hält das Arbeitsausmaß aus Abs 1 und 3 die Grenze ein? Verglichen werden die wöchentlichen Minuten, die eine
+/-- @key p4/abs5
+    § 4 Abs 5: Hält das Arbeitsausmaß aus Abs 1 und 3 die Grenze ein? Verglichen werden die wöchentlichen Minuten, die eine
     vollwertige Arbeitskraft regelmäßig braucht (`bedarfMin`, Eingabe), mit der Normalarbeitszeit, die für die überwiegende Zahl
     der Dienstnehmer gilt (`normalMin`, Eingabe: Kollektivvertrag, sonst Gesetz). Die Folge einer Überschreitung nennt das Gesetz
-    nicht. -/
-def arbeitsausmassImRahmen (bedarfMin normalMin : Nat) : Bool := bedarfMin ≤ normalMin
+    nicht. Verträge ab dem 1. Juli 2000: `none`. -/
+def arbeitsausmassImRahmen (vertragsdatum : Datum) (bedarfMin normalMin : Nat) : Option Bool :=
+  if Geltung.nachStichtag vertragsdatum then none else some (decide (bedarfMin ≤ normalMin))
 
 /-- **Satz (Grenze):** Genau die Normalarbeitszeit ist noch zulässig, eine Minute mehr nicht (Beispiel 40 Stunden). -/
 theorem arbeitsausmass_grenze :
-    arbeitsausmassImRahmen 2400 2400 = true ∧ arbeitsausmassImRahmen 2401 2400 = false := by decide
+    arbeitsausmassImRahmen ⟨1990, 4, 1⟩ 2400 2400 = some true ∧ arbeitsausmassImRahmen ⟨1990, 4, 1⟩ 2401 2400 = some false ∧
+    arbeitsausmassImRahmen ⟨2000, 7, 1⟩ 2400 2400 = none := by decide
 
 /-- **Satz (Monotonie):** Weniger Bedarf hält die Grenze immer auch ein. -/
-theorem arbeitsausmass_mono (a b n : Nat) (h : a ≤ b) (hb : arbeitsausmassImRahmen b n = true) :
-    arbeitsausmassImRahmen a n = true := by
+theorem arbeitsausmass_mono (d : Datum) (a b n : Nat) (h : a ≤ b) (hb : arbeitsausmassImRahmen d b n = some true) :
+    arbeitsausmassImRahmen d a n = some true := by
   unfold arbeitsausmassImRahmen at *
-  simp only [decide_eq_true_eq] at *
-  omega
+  split at hb
+  · exact absurd hb (by simp)
+  · rename_i hd
+    rw [ite_eq_right hd]
+    simp only [Option.some.injEq, decide_eq_true_eq] at *
+    omega
 
-example : arbeitsausmassImRahmen 1200 2400 = true := arbeitsausmass_mono 1200 2400 2400 (by omega) (by decide)
+example : arbeitsausmassImRahmen ⟨1990, 4, 1⟩ 1200 2400 = some true :=
+  arbeitsausmass_mono _ 1200 2400 2400 (by omega) (by decide)
 
 /-! ## Schlüssel (§ 5) -/
 
@@ -378,15 +430,18 @@ inductive Schluesselrecht where
   | nachEinigung
   deriving DecidableEq, Repr
 
-/-- § 5 Abs 2 und 3: Anspruch auf den Schlüssel. `verlangt`: auf Verlangen; `berechtigt`: zur Benützung des Hausteils bzw. der
+/-- @key p5/abs2
+    @key p5/abs3
+    § 5 Abs 2 und 3: Anspruch auf den Schlüssel. `verlangt`: auf Verlangen; `berechtigt`: zur Benützung des Hausteils bzw. der
     Wohnung berechtigt (RS0062975: nur der berechtigte Benützer); `einigung`: Hausbesorger und Eigentümer haben sich geeinigt, wie
     vorgesorgt wird (nur Abs 2); `verwahrungObliegt`: dem Hausbesorger obliegt die Verwahrung der Schlüssel (Abs 1, nur Abs 2);
     `erforderlich`: Zahl der erforderlichen Schlüssel (Abs 3) für den Berechtigten und seine
     Hausgenossen; `kostenCent`: Anschaffungskosten je Schlüssel. Vor dem 1. Juli 1970 `none` (§ 31 Abs 1). Für Abs 2 schuldet der
-    Eigentümer nach dem Wortlaut „der betreffende Schlüssel“, also einen je Wohnung oder Räumlichkeit. -/
-def schluesselanspruch (stichtag : Datum) (s : Schluessel) (verlangt berechtigt einigung verwahrungObliegt : Bool)
+    Eigentümer nach dem Wortlaut „der betreffende Schlüssel“, also einen je Wohnung oder Räumlichkeit. Verträge ab dem 1. Juli 2000:
+    `none`. -/
+def schluesselanspruch (vertragsdatum stichtag : Datum) (s : Schluessel) (verlangt berechtigt einigung verwahrungObliegt : Bool)
     (erforderlich kostenCent : Nat) : Option Schluesselrecht :=
-  if Datum.lt stichtag ⟨1970, 7, 1⟩ then none
+  if Geltung.nachStichtag vertragsdatum || Datum.lt stichtag ⟨1970, 7, 1⟩ then none
   else some <|
     if !verlangt || !berechtigt then .keiner
     else match s with
@@ -396,43 +451,48 @@ def schluesselanspruch (stichtag : Datum) (s : Schluessel) (verlangt berechtigt 
 
 /-- **Satz (nur Berechtigte):** Wer nicht berechtigt ist, hat nach § 5 Abs 2 und 3 keinen Anspruch, gleich um welchen Schlüssel es
     geht. -/
-theorem haustorschluessel_nur_berechtigte (d : Datum) (s : Schluessel) (v e o : Bool) (n k : Nat)
-    (h : Datum.lt d ⟨1970, 7, 1⟩ = false) :
-    schluesselanspruch d s v false e o n k = some .keiner := by
+theorem haustorschluessel_nur_berechtigte (va d : Datum) (s : Schluessel) (v e o : Bool) (n k : Nat)
+    (hv : Geltung.nachStichtag va = false) (h : Datum.lt d ⟨1970, 7, 1⟩ = false) :
+    schluesselanspruch va d s v false e o n k = some .keiner := by
   unfold schluesselanspruch
-  simp [h]
+  simp [hv, h]
 
-example : schluesselanspruch ⟨2026, 12, 26⟩ .haustor true false false false 3 1500 = some .keiner :=
-  haustorschluessel_nur_berechtigte _ _ _ _ _ _ _ (by decide)
+example : schluesselanspruch ⟨1990, 4, 1⟩ ⟨2026, 12, 26⟩ .haustor true false false false 3 1500 = some .keiner :=
+  haustorschluessel_nur_berechtigte _ _ _ _ _ _ _ _ (by decide) (by decide)
 
 set_option maxRecDepth 20000 in
 /-- **Beispiele (§ 5):** Drei Haustorschlüssel zu 15 Euro: 45 Euro Sicherstellung; der Kellerschlüssel nur, wenn keine Einigung
-    zustande kam; am 30. Juni 1970 noch nichts. -/
-theorem schluessel_beispiele :
-    schluesselanspruch ⟨2026, 12, 26⟩ .haustor true true false false 3 1500 = some (.gegenSicherstellung 4500) ∧
-    schluesselanspruch ⟨2026, 12, 26⟩ .hausteil true true false true 3 1500 = some (.gegenSicherstellung 1500) ∧
-    schluesselanspruch ⟨2026, 12, 26⟩ .hausteil true true false false 3 1500 = some .keiner ∧
-    schluesselanspruch ⟨2026, 12, 26⟩ .hausteil true true true true 3 1500 = some .nachEinigung ∧
-    schluesselanspruch ⟨2026, 12, 26⟩ .haustor false true false false 3 1500 = some .keiner ∧
-    schluesselanspruch ⟨1970, 6, 30⟩ .haustor true true false false 3 1500 = none ∧
-    schluesselanspruch ⟨1970, 7, 1⟩ .haustor true true true false 1 1500 = some (.gegenSicherstellung 1500) := by decide
+    zustande kam; am 30. Juni 1970 noch nichts, und nichts für einen Vertrag ab dem 1. Juli 2000. -/
+theorem hbg_schluessel_beispiele :
+    schluesselanspruch ⟨1990, 4, 1⟩ ⟨2026, 12, 26⟩ .haustor true true false false 3 1500 = some (.gegenSicherstellung 4500) ∧
+    schluesselanspruch ⟨1990, 4, 1⟩ ⟨2026, 12, 26⟩ .hausteil true true false true 3 1500 = some (.gegenSicherstellung 1500) ∧
+    schluesselanspruch ⟨1990, 4, 1⟩ ⟨2026, 12, 26⟩ .hausteil true true false false 3 1500 = some .keiner ∧
+    schluesselanspruch ⟨1990, 4, 1⟩ ⟨2026, 12, 26⟩ .hausteil true true true true 3 1500 = some .nachEinigung ∧
+    schluesselanspruch ⟨1990, 4, 1⟩ ⟨2026, 12, 26⟩ .haustor false true false false 3 1500 = some .keiner ∧
+    schluesselanspruch ⟨1969, 4, 1⟩ ⟨1970, 6, 30⟩ .haustor true true false false 3 1500 = none ∧
+    schluesselanspruch ⟨1969, 4, 1⟩ ⟨1970, 7, 1⟩ .haustor true true true false 1 1500 = some (.gegenSicherstellung 1500) ∧
+    schluesselanspruch ⟨2000, 7, 1⟩ ⟨2026, 12, 26⟩ .haustor true true false false 3 1500 = none := by decide
 
-/-- § 5 Abs 4: Sind zur Verfügung gestellte Schlüssel nach Erlöschen der Berechtigung zurückzugeben? Dann gegen Rückstellung der
-    Sicherstellung. -/
-def schluesselRueckgabe (nachAbs2oder3 berechtigungErloschen : Bool) : Option Bool :=
-  if nachAbs2oder3 && berechtigungErloschen then some true else none
+/-- @key p5/abs4
+    § 5 Abs 4: Sind zur Verfügung gestellte Schlüssel nach Erlöschen der Berechtigung zurückzugeben? Dann gegen Rückstellung der
+    Sicherstellung. `none`: Abs 4 regelt den Fall nicht, oder der Vertrag wurde ab dem 1. Juli 2000 geschlossen. -/
+def schluesselRueckgabe (vertragsdatum : Datum) (nachAbs2oder3 berechtigungErloschen : Bool) : Option Bool :=
+  if !Geltung.nachStichtag vertragsdatum && nachAbs2oder3 && berechtigungErloschen then some true else none
 
 /-- **Beispiele (§ 5 Abs 4):** Nach dem Erlöschen ist zurückzugeben; solange die Berechtigung besteht, regelt Abs 4 nichts. -/
-theorem rueckgabe_beispiele :
-    schluesselRueckgabe true true = some true ∧ schluesselRueckgabe true false = none ∧
-    schluesselRueckgabe false true = none := by decide
+theorem hbg_rueckgabe_beispiele :
+    schluesselRueckgabe ⟨1990, 4, 1⟩ true true = some true ∧ schluesselRueckgabe ⟨1990, 4, 1⟩ true false = none ∧
+    schluesselRueckgabe ⟨1990, 4, 1⟩ false true = none ∧ schluesselRueckgabe ⟨2000, 7, 1⟩ true true = none := by decide
 
-/-- § 5 Abs 1: Hat der Hausbesorger Vorsorge zu treffen? Nur für Zeiten, in denen er nicht anwesend sein muss, und soweit ihm die
-    Verwahrung der Schlüssel obliegt. -/
-def vorsorgepflicht (anwesenheitspflicht verwahrungObliegt : Bool) : Bool := !anwesenheitspflicht && verwahrungObliegt
+/-- @key p5/abs1
+    § 5 Abs 1: Hat der Hausbesorger Vorsorge zu treffen? Nur für Zeiten, in denen er nicht anwesend sein muss, und soweit ihm die
+    Verwahrung der Schlüssel obliegt. Verträge ab dem 1. Juli 2000: `none`. -/
+def vorsorgepflicht (vertragsdatum : Datum) (anwesenheitspflicht verwahrungObliegt : Bool) : Option Bool :=
+  if Geltung.nachStichtag vertragsdatum then none else some (!anwesenheitspflicht && verwahrungObliegt)
 
 /-- **Beispiele (§ 5 Abs 1):** Nur außerhalb der Anwesenheitszeit und bei Verwahrung. -/
-theorem vorsorge_beispiele :
-    vorsorgepflicht false true = true ∧ vorsorgepflicht true true = false ∧ vorsorgepflicht false false = false := by decide
+theorem hbg_vorsorge_beispiele :
+    vorsorgepflicht ⟨1990, 4, 1⟩ false true = some true ∧ vorsorgepflicht ⟨1990, 4, 1⟩ true true = some false ∧
+    vorsorgepflicht ⟨1990, 4, 1⟩ false false = some false ∧ vorsorgepflicht ⟨2000, 7, 1⟩ false true = none := by decide
 
 end AustrianLawLean.HbG.Dienste

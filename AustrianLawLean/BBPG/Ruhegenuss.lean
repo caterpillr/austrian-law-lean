@@ -31,8 +31,10 @@ Zitate (Wortlaut der Norm; die Anmerkungen des RIS sind nicht mitzitiert):
 * **§ 8 Abs 2 BB-PG:** „Das Höchstausmaß des Ruhegenusses beträgt 83% der Ruhegenussberechnungsgrundlage.“
 * **§ 64 Abs 1 BB-PG:** „Abweichend von § 8 Abs. 1 sind die vor dem 1. Jänner 2004 angefallenen Zeiten der ruhegenussfähigen Gesamtdienstzeit ab dem 11. Dienstjahr mit 1,7% und das 35. Dienstjahr mit 2,2% der Ruhegenussberechnungsgrundlage pro Dienstjahr beim Ausmaß des Ruhegenusses zu veranschlagen.“
 * **§ 66 Abs 1 BB-PG:** „Abschnitt XIII gilt nur für Beamte, die nach dem 31. Dezember 1954 und vor dem 1. Jänner 1976 geboren sind und sich am 31. Dezember 2004 im Dienststand befinden.“
-  § 66 steht in Abschnitt XII; Abschnitt XIII enthält die Regeln für ab 1976 Geborene. Das Modell liest den Satz als
-  Abgrenzung der Parallelrechnung des § 66 (mutmaßlicher Verweisfehler).
+  § 66 steht in Abschnitt XII; Abschnitt XIII enthält die Regeln für ab 1976 Geborene. Der Fehler steht schon im Gesetz selbst:
+  BGBl. I Nr. 142/2004 (Pensionsharmonisierungsgesetz) fügt „Abschnitt XII“ mit § 66 Abs 1 und diesem Wortlaut ein, während die
+  gleichzeitige Änderung des Pensionsgesetzes 1965 „Abschnitt XIII“ richtig verwendet. Das Modell liest den Satz als Abgrenzung
+  der Parallelrechnung des § 66.
 * **§ 66 Abs 2 BB-PG:** „Dem Beamten gebührt der nach den Bestimmungen dieses Bundesgesetzes bemessene Ruhebezug nur in dem Ausmaß, das dem Prozentausmaß nach § 8 bzw. § 64 Abs. 1 entspricht, das sich aus der vom Beamten bis zum 31. Dezember 2004 erworbenen ruhegenussfähigen Gesamtdienstzeit ergibt.“
 * **§ 66 Abs 3 BB-PG (Auszug):** „Die Pension nach dem APG gebührt in dem Ausmaß, das der Differenz des Prozentsatzes nach Abs. 2 auf 100% entspricht.“
 
@@ -50,6 +52,10 @@ das Modell beantwortet keine frühere Versetzung.
 
 ## Rechtsprechung
 
+* VfGH 12. 12. 2013, G 53/2013, VfSlg 19832 (ECLI:AT:VFGH:2013:G53.2013): Der Antrag auf Aufhebung unter anderem des § 8 Abs 1
+  und des § 64 Abs 1 BB-PG in der Fassung des Budgetbegleitgesetzes 2003 wurde im Hauptantrag zurückgewiesen, im ersten
+  Eventualantrag abgewiesen: Die Verlängerung des Durchrechnungszeitraums, die längere Wartefrist und der geringere
+  Steigerungsbetrag sind wegen der Übergangsregelungen nicht verfassungswidrig.
 * OGH 27. 2. 2003, 8 ObA 14/03x (ECLI:AT:OGH0002:2003:008OBA00014.03X.0227.000): Personenkreis (siehe oben).
 * OGH 26. 2. 2014, 9 ObA 15/14t (ECLI:AT:OGH0002:2014:009OBA00015.14T.0226.000): § 64 Abs 1 als Übergangsvorschrift
   zu § 8 Abs 1; vor 2004 angefallene Zeiten behalten ab dem elften Dienstjahr den früheren Prozentsatz. Entspricht dem
@@ -68,7 +74,7 @@ Zum Monatssatz des § 8 Abs 1 neben § 6 Abs 2 und zur Aufteilung eines angebroc
   ergeben genau 83 % (`altrecht_35_jahre`).
 * **Für die Jahrgänge 1955 bis 1975 ist das nur ein Teil der Pension** (§ 66): Wer am 31. Dezember 2004 im Dienststand
   war, erhält den Ruhebezug nur im Ausmaß des Prozentsatzes aus der Dienstzeit bis dahin; der Rest kommt als Pension
-  nach dem APG (`anteil_grenzen`, `anteil_beispiel`).
+  nach dem APG (`bbpg_anteil_grenzen`, `bbpg_anteil_beispiel`).
 * **Angebrochene Jahre können das Ergebnis offen lassen** (`monatssatz_beispiel`, `altzeit_angebrochen_beispiel`): § 8 Abs 1
   nennt einen Monatssatz, § 6 Abs 2 volle Jahre; und kein Text sagt, welchem Recht das Jahr gehört, in das der
   1. Jänner 2004 fällt. Das Modell gibt dann die kleinste und die größte der Lesarten aus. Bei vollen Jahren auf beiden
@@ -93,6 +99,9 @@ Zum Monatssatz des § 8 Abs 1 neben § 6 Abs 2 und zur Aufteilung eines angebroc
 
 ## Nicht modelliert
 
+* Unmögliche Angaben (mehr Dienstmonate vor 2004, als zwischen Geburt und Ende 2003 liegen, oder mehr ab 2004, als bis zum
+  Stichtag vergangen sind; § 2a vor dem 60., § 2b vor dem 62. Lebensjahr) geben `nichtGeregelt`. Die Altersgrenzen sind
+  absichtlich niedrig angesetzt; die genauen Voraussetzungen der §§ 2 bis 2b und 60c prüft das Modell nicht.
 * § 2 bis § 2b (Voraussetzungen der Versetzung), § 54a (Lebensmonate), § 60c (früheres Alter und weniger Dienstmonate für
   § 2b bei Wirksamkeit ab 2026): nur als Art der Versetzung und Monate. Von § 2a ist nur Abs 5 (Jahrgänge) modelliert.
 * § 3a Abs 3 und 4 (Dienstunfähigkeit durch Krankheit, Dienstunfall): Eingabe `besondererFall`, dann `nichtGeregelt`.
@@ -107,7 +116,7 @@ Zum Monatssatz des § 8 Abs 1 neben § 6 Abs 2 und zur Aufteilung eines angebroc
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 Abs 12, 3a Abs 1, 5, 6 Abs 2, 8, 64 Abs 1, 66 BB-PG | `mehr_altzeit_nie_weniger`, `volle_jahre_stehen_fest`, `anteil_grenzen`
+-- Modultabelle: §§ 1 Abs 12, 3a Abs 1, 5, 6 Abs 2, 8, 64 Abs 1, 66 BB-PG | `mehr_altzeit_nie_weniger`, `volle_jahre_stehen_fest`, `bbpg_anteil_grenzen`
 
 namespace AustrianLawLean.BBPG.Ruhegenuss
 
@@ -193,10 +202,19 @@ def ausmass (d : Dienstzeit) : Ausmass :=
     let oben := (lesarten d).foldl max 0
     if unten = oben then .prozent unten else .offen unten oben
 
+/-- Zahl der Kalendermonate von `a` bis `b`, beide mitgezählt (0, wenn `b` davor liegt). -/
+def monateSeit (a b : Datum) : Nat := 12 * b.jahr + b.monat + 1 - (12 * a.jahr + a.monat)
+
+/-- Sind die Dienstmonate möglich? Vor 2004 höchstens so viele, wie zwischen Geburt und Ende 2003 liegen, ab 2004 höchstens so
+viele, wie von Jänner 2004 bis zum Stichtag vergangen sind. -/
+def monateMoeglich (stichtag geburt : Datum) (vor2004 ab2004 : Nat) : Bool :=
+  decide (vor2004 ≤ monateSeit geburt ⟨2003, 12, 31⟩) && decide (ab2004 ≤ monateSeit ⟨2004, 1, 1⟩ stichtag)
+
 /-- Ausmaß des Ruhegenusses bei Versetzung am Tag `stichtag`. `besondererFall`: Dienstunfähigkeit oder Dienstunfall
-nach § 3a Abs 3 oder 4. Für Jahrgänge ab 1976 (§ 1 Abs 12) `nichtGeregelt`. -/
+nach § 3a Abs 3 oder 4. Für Jahrgänge ab 1976 (§ 1 Abs 12) und bei unmöglichen Dienstmonaten `nichtGeregelt`. -/
 def ruhegenuss (stichtag geburt : Datum) (besondererFall : Bool) (d : Dienstzeit) : Ausmass :=
-  if !stichtag.gueltig || stichtag.lt fassungAb || !geburt.gueltig || apgJahrgang geburt || besondererFall then
+  if !stichtag.gueltig || stichtag.lt fassungAb || !geburt.gueltig || apgJahrgang geburt || besondererFall ||
+      !monateMoeglich stichtag geburt d.vor2004 d.ab2004 then
     .nichtGeregelt
   else ausmass d
 
@@ -206,13 +224,14 @@ def nachStichtagGeboren (geburt : Datum) : Bool :=
 
 /-- § 66 Abs 1 und 2: Anteil, in dem der Ruhebezug nach diesem Gesetz gebührt (der Rest auf 100 % kommt als Pension
 nach dem APG, Abs 3). `im2004` sind die Dienstmonate im Jahr 2004; der Anteil ist das Prozentausmaß nach § 8 bzw.
-§ 64 Abs 1 aus der Zeit bis 31. Dezember 2004. Unter zehn Jahren bis dahin nennt der Text keinen Satz. @key p66/abs1
+§ 64 Abs 1 aus der Zeit bis 31. Dezember 2004. Unter zehn Jahren bis dahin nennt der Text keinen Satz. Unmögliche Dienstmonate geben `nichtGeregelt`. @key p66/abs1
 @key p66/abs2
 @nicht-modelliert p66/abs3: Bemessung der APG-Pension
 @nicht-modelliert p66/abs4: Zurechnung und zeitliche Lagerung; die Monate sind Eingabe ohne zugerechnete Zeiten
 @nicht-modelliert p66/abs5-6: Gesamtpension und Frühstarterbonus -/
 def anteil66 (stichtag geburt : Datum) (imDienststand2004 : Bool) (vor2004 im2004 : Nat) : Ausmass :=
-  if !stichtag.gueltig || stichtag.lt fassungAb || !geburt.gueltig || decide (12 < im2004) then .nichtGeregelt
+  if !stichtag.gueltig || stichtag.lt fassungAb || !geburt.gueltig || decide (12 < im2004) ||
+      !monateMoeglich stichtag geburt vor2004 im2004 then .nichtGeregelt
   else if !nachStichtagGeboren geburt || apgJahrgang geburt || !imDienststand2004 then .nichtAnwendbar
   else match ausmass { vor2004 := vor2004, ab2004 := im2004 } with
     | .keinAnspruch => .nichtGeregelt
@@ -246,14 +265,24 @@ inductive VersetzungsArt where
   | ausgenommen
   deriving DecidableEq, Repr
 
+/-- Liegt der Stichtag vor dem frühesten Alter, in dem es die Versetzungsart geben kann (§ 2a: 60., § 2b: 62. Lebensjahr,
+§ 60c)? Gezählt in Kalendermonaten, im Zweifel zugunsten der Angabe. -/
+def zuJung (art : VersetzungsArt) (stichtag geburt : Datum) : Bool :=
+  match art with
+  | .schwerarbeit => decide (monateSeit geburt stichtag ≤ 12 * 60)
+  | .vorzeitig => decide (monateSeit geburt stichtag ≤ 12 * 62)
+  | _ => false
+
 /-- Kürzung nach § 5 Abs 2 (allgemein: 0,35 % je vollem Monat, höchstens 15 %, nur für nach dem 31. Dezember 1954
 Geborene), § 5 Abs 3 (§ 2a: 0,15 % je Monat, § 2b: 0,525 % je Monat), § 2a Abs 5 (§ 2a nicht für vor 1955 Geborene). `monate` sind die vollen Monate zwischen der
 Wirksamkeit der Versetzung und dem frühesten Zeitpunkt nach § 2 und § 54a; diese Zahl ist Eingabe, nicht berechnet. Die
-§§ 64 und 66 ändern an § 5 Abs 2, 3 und 5 nichts. @key p5/abs2 @key p5/abs3 @key p5/abs5
+§§ 64 und 66 ändern an § 5 Abs 2, 3 und 5 nichts. Eine Versetzung nach § 2a vor dem 60. oder nach § 2b vor dem 62. Lebensjahr
+ist unmöglich (`nichtGeregelt`). @key p5/abs2 @key p5/abs3 @key p5/abs5
 @nicht-modelliert p5/abs1: Ruhegenussbemessungsgrundlage in Euro
 @nicht-modelliert p5/abs4: Erhöhung bei Verbleib nach dem 65. Lebensjahr -/
 def kuerzung (stichtag : Datum) (geburt : Datum) (art : VersetzungsArt) (monate : Nat) : Kuerzung :=
-  if !stichtag.gueltig || stichtag.lt fassungAb || !geburt.gueltig || apgJahrgang geburt then .nichtGeregelt
+  if !stichtag.gueltig || stichtag.lt fassungAb || !geburt.gueltig || apgJahrgang geburt || zuJung art stichtag geburt then
+    .nichtGeregelt
   else match art with
     | .ausgenommen => .keine
     | .allgemein =>
@@ -269,13 +298,13 @@ def kuerzung (stichtag : Datum) (geburt : Datum) (art : VersetzungsArt) (monate 
 /-! ## Sätze -/
 
 /-- Die Rundung des § 8 Abs 1 erhält die Reihenfolge. -/
-theorem runde_mono {a b : Nat} (h : a ≤ b) : rundeKaufmaennisch a 1 100 ≤ rundeKaufmaennisch b 1 100 := by
+theorem bbpg_runde_mono {a b : Nat} (h : a ≤ b) : rundeKaufmaennisch a 1 100 ≤ rundeKaufmaennisch b 1 100 := by
   unfold rundeKaufmaennisch
   exact Nat.mul_le_mul_left _ (Nat.div_le_div_right (by omega))
 
 /-- § 8 Abs 2: `prozent` übersteigt nie 83 %. -/
-theorem prozent_hoechstens (g p r : Nat) : prozent g p r ≤ 83000 := by
-  have h := runde_mono (Nat.min_le_right (satz g p r) 830000)
+theorem bbpg_prozent_hoechstens (g p r : Nat) : prozent g p r ≤ 83000 := by
+  have h := bbpg_runde_mono (Nat.min_le_right (satz g p r) 830000)
   have h2 : rundeKaufmaennisch 830000 1 100 = 830000 := by decide
   unfold prozent
   omega
@@ -285,7 +314,7 @@ theorem mehr_altzeit_nie_weniger (g p q r : Nat) (h : p ≤ q) : prozent g p r �
   have hs : min (satz g p r) 830000 ≤ min (satz g q r) 830000 := by
     unfold satz
     split <;> split <;> omega
-  have := runde_mono hs
+  have := bbpg_runde_mono hs
   unfold prozent
   omega
 
@@ -302,7 +331,7 @@ theorem volle_jahre_stehen_fest (a b : Nat) (h : 10 ≤ a + b) :
       [prozent (a + b) a 0, prozent (a + b) a 0, prozent (a + b) a 0, prozent (a + b) a 0] := by
     simp only [lesarten, Dienstzeit.monate, hm, h1, h2, h3, h4, h5, h, ↓reduceIte, List.flatMap_cons,
       List.flatMap_nil, List.map_cons, List.map_nil, List.cons_append, List.nil_append, List.append_nil]
-  have hx := prozent_hoechstens (a + b) a 0
+  have hx := bbpg_prozent_hoechstens (a + b) a 0
   have han : hatAnspruch (12 * a + 12 * b) = true := by
     rw [hm]; unfold hatAnspruch; rw [h3]; exact decide_eq_true h
   have hu : min (min (min (min 83000 (prozent (a + b) a 0)) (prozent (a + b) a 0)) (prozent (a + b) a 0))
@@ -325,7 +354,7 @@ theorem altrecht_35_jahre : satz 35 35 0 = 830000 ∧ prozent 34 34 0 = 80800 :=
   decide
 
 /-- § 3a Abs 1 mit § 6 Abs 2: 113 Monate geben keinen Anspruch, 114 Monate 40 %. -/
-theorem anspruch_grenze :
+theorem bbpg_anspruch_grenze :
     ausmass { vor2004 := 113, ab2004 := 0 } = .keinAnspruch ∧
       ausmass { vor2004 := 114, ab2004 := 0 } = .prozent 40000 := by
   decide
@@ -343,12 +372,12 @@ theorem hoechstsatz_beispiel : ausmass { vor2004 := 276, ab2004 := 264 } = .proz
   decide
 
 /-- § 66 Abs 2: Bei 15 Jahren vor 2004 und dem ganzen Jahr 2004 gebührt der Ruhebezug zu 49,73 %. -/
-theorem anteil_beispiel : anteil66 ⟨2026, 1, 1⟩ ⟨1960, 12, 10⟩ true 180 12 = .prozent 49730 := by
+theorem bbpg_anteil_beispiel : anteil66 ⟨2026, 1, 1⟩ ⟨1960, 12, 10⟩ true 180 12 = .prozent 49730 := by
   decide
 
 /-- § 66 Abs 1: Die Jahrgänge 1954 und 1976 fallen nicht darunter, 1955 und 1975 schon; ohne Dienststand Ende 2004
 nicht; unter zehn Jahren bis Ende 2004 nennt der Text keinen Satz. -/
-theorem anteil_grenzen :
+theorem bbpg_anteil_grenzen :
     anteil66 ⟨2026, 1, 1⟩ ⟨1954, 12, 31⟩ true 180 12 = .nichtAnwendbar ∧
       anteil66 ⟨2026, 1, 1⟩ ⟨1955, 1, 1⟩ true 180 12 = .prozent 49730 ∧
       anteil66 ⟨2026, 1, 1⟩ ⟨1975, 12, 31⟩ true 180 12 = .prozent 49730 ∧
@@ -398,6 +427,16 @@ theorem kuerzung_vorzeitig_grenze :
       kuerzung ⟨2018, 2, 1⟩ ⟨1955, 1, 1⟩ .vorzeitig 12 = .prozent 6300 := by
   decide
 
+/-- Unmögliche Angaben: mehr Monate ab 2004, als bis September 2026 vergangen sind (273); mehr Monate vor 2004, als seit der
+Geburt; § 2a mit 59 und § 2b mit 61 Jahren. -/
+theorem bbpg_unmoeglich :
+    ruhegenuss ⟨2026, 9, 1⟩ ⟨1964, 5, 5⟩ false ⟨0, 274⟩ = .nichtGeregelt ∧
+      ruhegenuss ⟨2026, 9, 1⟩ ⟨1975, 1, 1⟩ false ⟨400, 0⟩ = .nichtGeregelt ∧
+      anteil66 ⟨2026, 1, 1⟩ ⟨1960, 1, 1⟩ true 600 12 = .nichtGeregelt ∧
+      kuerzung ⟨2026, 9, 1⟩ ⟨1967, 5, 5⟩ .schwerarbeit 10 = .nichtGeregelt ∧
+      kuerzung ⟨2026, 9, 1⟩ ⟨1965, 5, 5⟩ .vorzeitig 10 = .nichtGeregelt := by
+  decide
+
 /-- § 5 Abs 2 letzter Satz und § 1 Abs 12: ausgenommene Versetzungen ohne Verminderung, Jahrgang 1976 nicht geregelt. -/
 theorem kuerzung_ausnahmen :
     kuerzung ⟨2026, 9, 1⟩ ⟨1964, 5, 5⟩ .ausgenommen 60 = .keine ∧
@@ -408,7 +447,9 @@ theorem kuerzung_ausnahmen :
 /-- § 5 Abs 2: Die Kürzung ist nie höher als 15 %. -/
 theorem kuerzung_allgemein_deckel (v g : Datum) (m p : Nat) (h : kuerzung v g .allgemein m = .prozent p) :
     p ≤ 15000 := by
+  have hz : zuJung .allgemein v g = false := rfl
   unfold kuerzung at h
+  rw [hz, Bool.or_false] at h
   cases hv : (!v.gueltig || v.lt fassungAb || !g.gueltig || apgJahrgang g)
   · cases hg : nachStichtagGeboren g <;> simp [hv, hg] at h <;> omega
   · simp [hv] at h
@@ -418,6 +459,16 @@ example : (15000 : Nat) ≤ 15000 :=
   kuerzung_allgemein_deckel ⟨2026, 9, 1⟩ ⟨1964, 5, 5⟩ 60 15000 (by decide)
 
 /-- Beispiel zu § 8 Abs 2. -/
-example : prozent 45 23 0 ≤ 83000 := prozent_hoechstens 45 23 0
+example : prozent 45 23 0 ≤ 83000 := bbpg_prozent_hoechstens 45 23 0
+
+/-- Grenzen der möglichen Angaben. Geburt im Jänner 1975: höchstens 348 Monate bis Ende 2003; bis September 2026 höchstens 273
+Monate ab 2004. § 2a ab dem Monat nach dem 60., § 2b nach dem 62. Geburtstag (in Kalendermonaten). -/
+theorem bbpg_moeglich_grenzen :
+    monateMoeglich ⟨2026, 9, 1⟩ ⟨1975, 1, 15⟩ 348 273 = true ∧ monateMoeglich ⟨2026, 9, 1⟩ ⟨1975, 1, 15⟩ 349 0 = false ∧
+      monateMoeglich ⟨2026, 9, 1⟩ ⟨1975, 1, 15⟩ 0 274 = false ∧
+      anteil66 ⟨2026, 1, 1⟩ ⟨1960, 1, 1⟩ true 300 12 ≠ .nichtGeregelt ∧
+      zuJung .schwerarbeit ⟨2026, 9, 1⟩ ⟨1966, 9, 5⟩ = false ∧ zuJung .schwerarbeit ⟨2026, 9, 1⟩ ⟨1966, 10, 5⟩ = true ∧
+      zuJung .vorzeitig ⟨2026, 9, 1⟩ ⟨1964, 9, 5⟩ = false ∧ zuJung .vorzeitig ⟨2026, 9, 1⟩ ⟨1964, 10, 5⟩ = true := by
+  decide
 
 end AustrianLawLean.BBPG.Ruhegenuss

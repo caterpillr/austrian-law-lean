@@ -50,19 +50,22 @@ einem Abs 2 über Verkaufsverbote durch Verordnung, `LWI40008678`). Für Tage da
   Mitschuldigen und Überlassung durch den Verfügungsberechtigten. Ob ‚ohne Unterschied‘ darüber hinausreicht, ist offen.
 * **Verfall nach § 65 Abs 2:** Ohne die Regel des Abs 1 über das Eigentum gilt § 17 Abs 1 VStG (Eigentum des Täters oder
   Mitschuldigen oder eine vorwerfbare Überlassung). § 65 Abs 2 nennt § 52 und die Verordnung nach § 45 Abs 1, nicht § 45 Abs 3.
+* **Gefangene Fische (§ 65):** Abs 1 nennt nur Geräte. Ohne Befugnis gefangene Fische gehören dem Täter meist nicht und sind ihm
+  auch nicht überlassen; ob Abs 2 hier „anderes bestimmt“ als § 17 Abs 1 VStG, ist offen. Für Fische gibt `verfall` deshalb `offen`.
 
 ## Rechtsprechung
 
-Abfragen am 26. Dezember 2026 (VwGH, VfGH, LVwG, Justiz; Volltext „Wiener Fischereigesetz“): VwGH und Justiz keine
-Treffer, VfGH zwei, LVwG fünf. Nur LVwG-AV-555/001-2015 führt das Wiener Fischereigesetz unter seinen Normen (§§ 9, 10,
-61 Abs 1); keine Entscheidung zu diesen Bestimmungen. Die übrigen Treffer führen andere Gesetze und sind nicht gelesen.
+Abfragen am 26. Dezember 2026 (VwGH, VfGH, LVwG, Justiz; Volltext „Wiener Fischereigesetz“): VwGH kein Treffer, VfGH zwei,
+Justiz drei, LVwG fünf. Die drei Entscheidungen des OGH (1 Ob 68/74, 1 Ob 26/91, 5 Ob 193/01w) betreffen Fischereigesetze anderer
+Länder. Von den LVwG führt nur LVwG-AV-555/001-2015 das Wiener Fischereigesetz unter seinen Normen (§§ 9, 10, 61 Abs 1); keine
+Entscheidung zu diesen Bestimmungen.
 
 ## Befunde
 
 * **Ausnahmebewilligung hilft nicht gegen den Drahtsetzkescher (`ausnahme_nicht_fuer_kescher`).**
 * **Überlassenes fremdes Gerät (`verfall_fremdes_geraet`):** Verbotene Geräte verfallen nach § 65 Abs 1 auch, wenn der
-  Verfügungsberechtigte sie dem Täter überlassen hat, ohne die Übertretung erkennen zu müssen; Fische und andere Geräte nach
-  § 65 Abs 2 dann nicht (§ 17 Abs 1 VStG).
+  Verfügungsberechtigte sie dem Täter überlassen hat, ohne die Übertretung erkennen zu müssen; andere Geräte nach § 65 Abs 2 dann
+  nicht (§ 17 Abs 1 VStG). Ob gefangene Fische verfallen, bleibt offen (`wrfischg_fische_verfall_offen`).
 
 ## Nicht modelliert
 
@@ -83,7 +86,7 @@ Treffer, VfGH zwei, LVwG fünf. Nur LVwG-AV-555/001-2015 führt das Wiener Fisch
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 37, 42, 43, 45 bis 47, 49 bis 52, 65 Wiener Fischereigesetz: Fangverbote, Schonstätten, Verfall | `ausnahme_nicht_fuer_kescher`, `verfall_fremdes_geraet`
+-- Modultabelle: §§ 37, 42, 43, 45 bis 47, 49 bis 52, 65 Wiener Fischereigesetz: Fangverbote, Schonstätten, Verfall | `ausnahme_nicht_fuer_kescher`, `verfall_fremdes_geraet`, `wrfischg_fische_verfall_offen`
 
 namespace AustrianLawLean.WrFischG.Fangregeln
 
@@ -209,16 +212,11 @@ def wirbellosNichtZuruecksetzen (tag : Datum) (inVerordnung heimisch unterEu : B
 
 /-! ## Geschützte Arten (§§ 46, 47) -/
 
-/-- Die Handlungen des § 46. -/
-inductive Handlung where
-  | besitz | transport | handel | tausch | angebot
-  deriving DecidableEq, Repr
-
-/-- § 46: Verbot für der Natur entnommene Exemplare der Arten des Anhangs IV lit. a der Richtlinie 92/43/EWG, in allen
-    Lebensstadien, lebend oder tot. Mit einer erteilten Ausnahme nach § 47 Abs 1 ist offen, was sie deckt.
+/-- § 46: Verbot für der Natur entnommene Exemplare der Arten des Anhangs IV lit. a der Richtlinie 92/43/EWG: Besitz,
+    Transport, Handel, Tausch und Angebot, in allen Lebensstadien, lebend oder tot (darum hat die Funktion dafür keine Eingaben).
+    Mit einer erteilten Ausnahme nach § 47 Abs 1 ist offen, was sie deckt. `nein` heißt nur: § 46 verbietet es nicht.
     @key p46 -/
-def geschuetztVerboten (tag : Datum) (anhangIV ausNatur ausnahme47 : Bool) (_handlung : Handlung) (_lebend : Bool) :
-    Option Wertung :=
+def geschuetztVerboten (tag : Datum) (anhangIV ausNatur ausnahme47 : Bool) : Option Wertung :=
   abStand stand46 tag (if !(anhangIV && ausNatur) then nein else if ausnahme47 then offen else ja)
 
 /-- Die Zwecke des § 47 Abs 1. -/
@@ -305,9 +303,10 @@ structure Wettbewerb where
   entnommen : Bool
   deriving DecidableEq, Repr
 
-/-- § 49 Abs 6: Ist der Fischfang im Rahmen eines Wettbewerbs erlaubt?
+/-- § 49 Abs 6: Greift die Ausnahme vom Verbot des Fischens im Rahmen eines Wettbewerbs? `false`: § 49 Abs 6 verbietet ihn;
+    `true` heißt nur, dass Abs 6 ihn nicht verbietet (andere Verbote bleiben).
     @key p49/abs6 -/
-def wettbewerbErlaubt (tag : Datum) (w : Wettbewerb) : Option Bool :=
+def wettbewerbAusgenommen (tag : Datum) (w : Wettbewerb) : Option Bool :=
   abStand stand2014 tag (w.regulierung && (w.zurueck || w.entnommen))
 
 /-! ## Fangvorrichtungen (§§ 50, 51) -/
@@ -321,16 +320,20 @@ def selbstfangImWehrVerboten (tag : Datum) (wehrOderSchleuse zuchtanlage genehmi
     if wehrOderSchleuse then (if zuchtanlage && genehmigt && zumSchutz then offen else ja)
     else if zuchtanlage && !(genehmigt && zumSchutz) then offen else nein
 
-/-- § 51 Abs 1 bis 3: Ist eine Fangvorrichtung verboten? `wehr`: ständige
-    Vorrichtung (Fischwehr) im Zuge eines fließenden Gewässers (Abs 1); sonst im Gewässer oder an dessen Mündung (Abs 2); `reichweiteCm` und `breiteCm`: bei gewöhnlichem Niederwasser vom Ufer im rechten Winkel;
-    `absperrnetzAbfischung`: Netz zur Absperrung einer trockenzulegenden Strecke während der Abfischung (Abs 3).
+/-- § 51 Abs 1 bis 3: Ist eine Fangvorrichtung verboten? `wehr`: ständige Vorrichtung (Fischwehr) im Zuge eines fließenden
+    Gewässers (Abs 1); `fliessendOderMuendung`: die Vorrichtung ist im Zuge eines fließenden Gewässers oder an dessen Mündung
+    (Abs 2; in stehendem Wasser, etwa einem Teich, greift Abs 2 nicht); `reichweiteCm` und `breiteCm`: bei gewöhnlichem
+    Niederwasser vom Ufer im rechten Winkel; `absperrnetzAbfischung`: Netz zur Absperrung einer trockenzulegenden Strecke während
+    der Abfischung (Abs 3). `false` heißt nur: § 51 verbietet es nicht. `none` auch bei unmöglichen Angaben: ein Wehr ohne
+    fließendes Gewässer, oder im fließenden Gewässer eine Breite von null oder eine Reichweite über die ganze Breite hinaus.
     @key p51/abs1
     @key p51/abs2
     @key p51/abs3 -/
-def vorrichtungVerboten (tag : Datum) (wehr : Bool) (reichweiteCm breiteCm : Nat) (absperrnetzAbfischung : Bool) :
-    Option Bool :=
-  abStand stand2014 tag <|
-    wehr || (!absperrnetzAbfischung && decide (breiteCm < 2 * reichweiteCm))
+def vorrichtungVerboten (tag : Datum) (wehr fliessendOderMuendung : Bool) (reichweiteCm breiteCm : Nat)
+    (absperrnetzAbfischung : Bool) : Option Bool :=
+  if (wehr && !fliessendOderMuendung) || (fliessendOderMuendung && (breiteCm == 0 || decide (breiteCm < reichweiteCm))) then none
+  else abStand stand2014 tag <|
+    wehr || (fliessendOderMuendung && !absperrnetzAbfischung && decide (breiteCm < 2 * reichweiteCm))
 
 /-! ## Fischereigeräte ohne Befugnis (§ 52) -/
 
@@ -407,17 +410,26 @@ inductive Herkunft where
   | wederNoch
   deriving DecidableEq, Repr
 
-/-- § 65 Abs 1 und 2 mit § 17 Abs 1 VStG. Nach Abs 1 genügt Eigentum oder jede Überlassung; für andere Sachen ist er offen
+/-- Was verfallen soll. -/
+inductive Sache where
+  | gefangeneFische
+  /-- Fischereigeräte und Verfolgungsmittel, auch die verbotenen Geräte. -/
+  | geraet
+  deriving DecidableEq, Repr
+
+/-- § 65 Abs 1 und 2 mit § 17 Abs 1 VStG. Für gefangene Fische ist `offen`, außer wo § 65 keinen Verfall trägt (Lesart im
+    Dateikopf). Nach Abs 1 genügt Eigentum oder jede Überlassung; für andere Sachen ist er offen
     (Lesart). Nach Abs 2 gilt § 17 Abs 1 VStG: Bei Überlassung muss die Verwendung erkennbar gewesen sein.
     @key p65/abs1
     @key p65/abs2 -/
-def verfall (tag : Datum) (a : Anlass) (h : Herkunft) : Option Verfall :=
+def verfall (tag : Datum) (a : Anlass) (s : Sache) (h : Herkunft) : Option Verfall :=
   abStand stand2014 tag <|
-    match a with
-    | .verbotenesGeraet | .selbstfang => if h = .wederNoch then Verfall.offen else Verfall.zwingend
-    | .befugnisOderSchonzeit =>
+    match a, s with
+    | .sonstiger, _ => Verfall.keiner
+    | _, .gefangeneFische => Verfall.offen
+    | .verbotenesGeraet, .geraet | .selbstfang, .geraet => if h = .wederNoch then Verfall.offen else Verfall.zwingend
+    | .befugnisOderSchonzeit, .geraet =>
         if h = .eigen || h = .ueberlassenErkennbar then Verfall.moeglich else Verfall.keiner
-    | .sonstiger => Verfall.keiner
 
 /-- § 65 Abs 3: Darf selbständig auf Verfall erkannt werden? Ja, wenn keine bestimmte Person verfolgt oder verurteilt werden
     kann und die übrigen Voraussetzungen vorliegen (Ermessen: „kann“). Kein eigener Stichtag; Fassung seit 2014.
@@ -433,16 +445,21 @@ theorem ausnahme_nicht_fuer_kescher (tag : Datum) (h : Datum.lt tag stand2014 = 
   simp [mittelVerboten, abStand, h]
 
 /-- **Satz (§ 49a):** Für die Mittel des § 49 Abs 2 hebt eine eingehaltene Ausnahme das Verbot auf. -/
-theorem ausnahme_hebt_auf (tag : Datum) (h : Datum.lt tag stand2014 = false) (m : Mittel) (w : Wertung)
+theorem wrfischg_ausnahme_hebt_auf (tag : Datum) (h : Datum.lt tag stand2014 = false) (m : Mittel) (w : Wertung)
     (hm : m ≠ .drahtsetzkescher) : mittelVerboten tag m w ja = some nein := by
   cases w <;> cases m <;> simp_all [mittelVerboten, abStand, mittelUnweidgerecht] <;> decide
 
 /-- **Satz (§ 65 Abs 1 und 2):** Verbotene Geräte verfallen, ob sie dem Täter gehören oder ihm überlassen wurden. Musste der
-    Verfügungsberechtigte die Übertretung nicht erkennen, gibt es nach Abs 2 dagegen keinen Verfall. -/
+    Verfügungsberechtigte die Übertretung nicht erkennen, gibt es für andere Geräte nach Abs 2 dagegen keinen Verfall. -/
 theorem verfall_fremdes_geraet (tag : Datum) (hs : Datum.lt tag stand2014 = false) (h : Herkunft) (hh : h ≠ .wederNoch) :
-    verfall tag .verbotenesGeraet h = some .zwingend ∧
-    verfall tag .befugnisOderSchonzeit .ueberlassenNichtErkennbar = some .keiner := by
+    verfall tag .verbotenesGeraet .geraet h = some .zwingend ∧
+    verfall tag .befugnisOderSchonzeit .geraet .ueberlassenNichtErkennbar = some .keiner := by
   simp [verfall, abStand, hs, hh]
+
+/-- **Satz (§ 65, gefangene Fische):** Ob sie verfallen, entscheidet das Modell nie selbst, außer wo § 65 gar nicht greift. -/
+theorem wrfischg_fische_verfall_offen (tag : Datum) (hs : Datum.lt tag stand2014 = false) (a : Anlass) (ha : a ≠ .sonstiger)
+    (h : Herkunft) : verfall tag a .gefangeneFische h = some .offen := by
+  cases a <;> simp_all [verfall, abStand]
 
 /-- **Satz (§ 45 Abs 3):** Für den Verbleib wirkt die Schonzeit gleich wie das Mindestmaß. -/
 theorem schonzeit_wie_untermass (tag : Datum) (v h a : Bool) (w : Wertung) :
@@ -484,10 +501,10 @@ example : verbleib ⟨2026, 5, 1⟩ ⟨false, true, true, true, ja, false⟩ = s
     wirbellosNichtZuruecksetzen ⟨2026, 5, 1⟩ false false true = some true ∧
     wirbellosNichtZuruecksetzen ⟨2026, 5, 1⟩ false false false = some false := by decide
 
-example : geschuetztVerboten ⟨2026, 5, 1⟩ true true false .handel false = some ja ∧
-    geschuetztVerboten ⟨2026, 5, 1⟩ true false false .besitz true = some nein ∧
-    geschuetztVerboten ⟨2026, 5, 1⟩ true true true .besitz true = some offen ∧
-    geschuetztVerboten ⟨2021, 12, 13⟩ true true false .handel false = none ∧
+example : geschuetztVerboten ⟨2026, 5, 1⟩ true true false = some ja ∧
+    geschuetztVerboten ⟨2026, 5, 1⟩ true false false = some nein ∧
+    geschuetztVerboten ⟨2026, 5, 1⟩ true true true = some offen ∧
+    geschuetztVerboten ⟨2021, 12, 13⟩ true true false = none ∧
     ausnahmeMoeglich ⟨2026, 5, 1⟩ true .wissenschaft = some true ∧ ausnahmeMoeglich ⟨2026, 5, 1⟩ true .sonstiger = some false ∧
     ausnahmeMoeglich ⟨2026, 5, 1⟩ false .zucht = some false := by decide
 
@@ -501,15 +518,20 @@ example : mittelVerboten ⟨2026, 5, 1⟩ .strom nein nein = some ja ∧ mittelV
     angelzeugVerboten ⟨2026, 5, 1⟩ true false = some true ∧
     angelzeugVerboten ⟨2026, 5, 1⟩ true true = some false := by decide
 
-example : wettbewerbErlaubt ⟨2026, 5, 1⟩ ⟨true, false, true⟩ = some true ∧ wettbewerbErlaubt ⟨2026, 5, 1⟩ ⟨true, true, false⟩ = some true ∧
-    wettbewerbErlaubt ⟨2026, 5, 1⟩ ⟨true, false, false⟩ = some false ∧ wettbewerbErlaubt ⟨2026, 5, 1⟩ ⟨false, true, true⟩ = some false := by
+example : wettbewerbAusgenommen ⟨2026, 5, 1⟩ ⟨true, false, true⟩ = some true ∧ wettbewerbAusgenommen ⟨2026, 5, 1⟩ ⟨true, true, false⟩ = some true ∧
+    wettbewerbAusgenommen ⟨2026, 5, 1⟩ ⟨true, false, false⟩ = some false ∧ wettbewerbAusgenommen ⟨2026, 5, 1⟩ ⟨false, true, true⟩ = some false := by
   decide
 
--- Ein 10 m breiter Bach: 5 m Reichweite ist erlaubt, 5,01 m nicht.
-example : vorrichtungVerboten ⟨2026, 5, 1⟩ false 500 1000 false = some false ∧
-    vorrichtungVerboten ⟨2026, 5, 1⟩ false 501 1000 false = some true ∧
-    vorrichtungVerboten ⟨2026, 5, 1⟩ false 900 1000 true = some false ∧
-    vorrichtungVerboten ⟨2026, 5, 1⟩ true 0 1000 true = some true ∧
+-- Ein 10 m breiter Bach: 5 m Reichweite ist erlaubt, 5,01 m nicht; im Teich greift Abs 2 nicht.
+example : vorrichtungVerboten ⟨2026, 5, 1⟩ false true 500 1000 false = some false ∧
+    vorrichtungVerboten ⟨2026, 5, 1⟩ false true 501 1000 false = some true ∧
+    vorrichtungVerboten ⟨2026, 5, 1⟩ false false 600 1000 false = some false ∧
+    vorrichtungVerboten ⟨2026, 5, 1⟩ false true 900 1000 true = some false ∧
+    vorrichtungVerboten ⟨2026, 5, 1⟩ true true 0 1000 true = some true ∧
+    vorrichtungVerboten ⟨2026, 5, 1⟩ true false 0 1000 false = none ∧
+    vorrichtungVerboten ⟨2026, 5, 1⟩ false true 1001 1000 false = none ∧
+    vorrichtungVerboten ⟨2026, 5, 1⟩ false true 0 0 false = none ∧
+    vorrichtungVerboten ⟨2013, 12, 31⟩ false true 500 1000 false = none ∧
     selbstfangImWehrVerboten ⟨2026, 5, 1⟩ true false true true = some ja ∧
     selbstfangImWehrVerboten ⟨2026, 5, 1⟩ true true true true = some offen ∧
     selbstfangImWehrVerboten ⟨2026, 5, 1⟩ false true false true = some offen ∧
@@ -527,25 +549,30 @@ example : mitfuehrenVerboten ⟨2026, 5, 1⟩ false (.fahrzeugOderAnlage false) 
     verbotenesGeraetVerboten ⟨2026, 5, 1⟩ true true false = some true ∧
     verbotenesGeraetVerboten ⟨2026, 5, 1⟩ true true true = some false := by decide
 
-example : verfall ⟨2026, 5, 1⟩ .selbstfang .eigen = some .zwingend ∧
-    verfall ⟨2026, 5, 1⟩ .selbstfang .wederNoch = some .offen ∧
-    verfall ⟨2026, 5, 1⟩ .verbotenesGeraet .wederNoch = some .offen ∧
-    verfall ⟨2026, 5, 1⟩ .befugnisOderSchonzeit .eigen = some .moeglich ∧
-    verfall ⟨2026, 5, 1⟩ .befugnisOderSchonzeit .ueberlassenErkennbar = some .moeglich ∧
-    verfall ⟨2026, 5, 1⟩ .befugnisOderSchonzeit .wederNoch = some .keiner ∧
-    verfall ⟨2013, 12, 31⟩ .verbotenesGeraet .eigen = none ∧
-    verfall ⟨2026, 5, 1⟩ .sonstiger .eigen = some .keiner ∧ selbstaendigerVerfall ⟨2026, 5, 1⟩ true true = some true ∧
+example : verfall ⟨2026, 5, 1⟩ .selbstfang .geraet .eigen = some .zwingend ∧
+    verfall ⟨2026, 5, 1⟩ .selbstfang .geraet .wederNoch = some .offen ∧
+    verfall ⟨2026, 5, 1⟩ .verbotenesGeraet .geraet .wederNoch = some .offen ∧
+    verfall ⟨2026, 5, 1⟩ .befugnisOderSchonzeit .geraet .eigen = some .moeglich ∧
+    verfall ⟨2026, 5, 1⟩ .befugnisOderSchonzeit .geraet .ueberlassenErkennbar = some .moeglich ∧
+    verfall ⟨2026, 5, 1⟩ .befugnisOderSchonzeit .geraet .wederNoch = some .keiner ∧
+    verfall ⟨2026, 5, 1⟩ .befugnisOderSchonzeit .gefangeneFische .wederNoch = some .offen ∧
+    verfall ⟨2013, 12, 31⟩ .verbotenesGeraet .geraet .eigen = none ∧
+    verfall ⟨2026, 5, 1⟩ .sonstiger .gefangeneFische .eigen = some .keiner ∧ selbstaendigerVerfall ⟨2026, 5, 1⟩ true true = some true ∧
     selbstaendigerVerfall ⟨2026, 5, 1⟩ false true = some false ∧
     selbstaendigerVerfall ⟨2013, 12, 31⟩ true true = none := by decide
 
 example : mittelVerboten ⟨2026, 5, 1⟩ .drahtsetzkescher nein ja = some ja :=
   ausnahme_nicht_fuer_kescher _ (by decide) _ _
-example : mittelVerboten ⟨2026, 5, 1⟩ .gift nein ja = some nein := ausnahme_hebt_auf _ (by decide) _ _ (by decide)
-example : verfall ⟨2026, 5, 1⟩ .verbotenesGeraet .ueberlassenNichtErkennbar = some .zwingend :=
+example : mittelVerboten ⟨2026, 5, 1⟩ .gift nein ja = some nein := wrfischg_ausnahme_hebt_auf _ (by decide) _ _ (by decide)
+example : verfall ⟨2026, 5, 1⟩ .verbotenesGeraet .geraet .ueberlassenNichtErkennbar = some .zwingend :=
   (verfall_fremdes_geraet _ (by decide) _ (by decide)).1
 example : verbleib ⟨2026, 5, 1⟩ ⟨true, false, true, true, ja, false⟩ = verbleib ⟨2026, 5, 1⟩ ⟨false, true, true, true, ja, false⟩ :=
   schonzeit_wie_untermass _ _ _ _ _
 example : verbleib ⟨2026, 5, 1⟩ ⟨false, false, false, false, ja, false⟩ = some .nichtZuruecksetzen :=
   fremde_art_nie_zurueck _ (by decide) _ _ _
+
+-- Stichtag 1. 1. 2014 und die volle Breite.
+example : wettbewerbAusgenommen ⟨2014, 1, 1⟩ ⟨true, true, false⟩ = some true ∧
+    vorrichtungVerboten ⟨2014, 1, 1⟩ false true 1000 1000 false = some true := by decide
 
 end AustrianLawLean.WrFischG.Fangregeln

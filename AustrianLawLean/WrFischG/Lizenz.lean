@@ -33,9 +33,10 @@ davor antworten die Funktionen mit `none`.
 
 ## Rechtsprechung
 
-Abfragen am 26. Dezember 2026 (VwGH, VfGH, LVwG, Justiz; Volltext „Wiener Fischereigesetz“): VwGH und Justiz keine
-Treffer, VfGH zwei, LVwG fünf. Nur LVwG-AV-555/001-2015 führt das Wiener Fischereigesetz unter seinen Normen (§§ 9, 10,
-61 Abs 1); keine Entscheidung zu diesen Bestimmungen. Die übrigen Treffer führen andere Gesetze und sind nicht gelesen.
+Abfragen am 26. Dezember 2026 (VwGH, VfGH, LVwG, Justiz; Volltext „Wiener Fischereigesetz“): VwGH kein Treffer, VfGH zwei,
+Justiz drei, LVwG fünf. Die drei Entscheidungen des OGH (1 Ob 68/74, 1 Ob 26/91, 5 Ob 193/01w) betreffen Fischereigesetze anderer
+Länder. Von den LVwG führt nur LVwG-AV-555/001-2015 das Wiener Fischereigesetz unter seinen Normen (§§ 9, 10, 61 Abs 1); keine
+Entscheidung zu diesen Bestimmungen.
 
 ## Befunde
 
@@ -49,9 +50,12 @@ Treffer, VfGH zwei, LVwG fünf. Nur LVwG-AV-555/001-2015 führt das Wiener Fisch
 * @nicht-modelliert 20000446/p28b/abs2: Bestellung der Prüfungskommissionen.
 * @nicht-modelliert 20000446/p28b/abs3: Zusammensetzung der Kommission.
 * @nicht-modelliert 20000446/p28b/abs4: Prüfungsgebiete.
+* @nicht-modelliert 20000446/p28b/abs5/satz2: Form und Zeitpunkt des Zeugnisses (Pflicht der Kommission, „unmittelbar“); das
+  Ergebnis steht in `bestanden`.
 * @nicht-modelliert 20000446/p28b/abs6: Verordnungsermächtigung.
 * @nicht-modelliert 20000446/p53/abs1: Anordnung von Besatz oder Abfischung, Ermessen des Magistrats.
 * @nicht-modelliert 20000446/p53/abs2: Vorgehen nach §§ 12, 13 und 16 bei Nichtbefolgung (Ermessen).
+* @nicht-modelliert 20000446/p54/abs2/satz2: Verordnungsermächtigung.
 * @nicht-modelliert 20000446/p55/abs2: Liste der Lizenzen und Einsicht; ohne Zahl oder Frist.
 
 Keine Rechtsauskunft. Siehe README.
@@ -76,10 +80,10 @@ def zuzulassen (tag : Datum) (beitragErlegt ausgewiesen : Bool) : Option Bool :=
   if Datum.lt tag stand28b then none else some (beitragErlegt && ausgewiesen)
 
 /-- § 28b Abs 1: Darf man nach einem Nichtbestehen am `nichtBestanden` am `tag` wieder antreten? Zwei Monate zum gleich
-    bezifferten Tag; dieser Tag ist offen.
+    bezifferten Tag; dieser Tag ist offen. `none` auch, wenn der Tag vor dem Nichtbestehen liegt.
     @key p28b/abs1/satz2 -/
 def wiederantritt (nichtBestanden tag : Datum) : Option Wertung :=
-  if Datum.lt nichtBestanden stand28b || tag.jahr < 2000 then none else
+  if Datum.lt nichtBestanden stand28b || tag.jahr < 2000 || Datum.lt tag nichtBestanden then none else
     let g := (nichtBestanden.plusMonate 2).toTag
     some (if tag.toTag < g then nein else if tag.toTag = g then offen else ja)
 
@@ -119,14 +123,14 @@ structure Fischer where
   vermerkt : Bool
   deriving DecidableEq, Repr
 
-/-- § 27a Abs 2: Darf die assistierende Person neben den `schonUnterstuetzt` Personen noch eine weitere gleichzeitig
-    unterstützen? Höchstens eine zur selben Zeit.
+/-- § 27a Abs 2: Bleibt die assistierende Person innerhalb der Grenze, wenn sie neben den `schonUnterstuetzt` Personen noch eine
+    weitere gleichzeitig unterstützt? Höchstens eine zur selben Zeit. `true` heißt nur, dass Abs 2 nicht verletzt ist.
     @key p27a/abs2 -/
-def assistenzZulaessig (tag : Datum) (schonUnterstuetzt : Nat) : Option Bool :=
+def assistenzGrenzeEingehalten (tag : Datum) (schonUnterstuetzt : Nat) : Option Bool :=
   if Datum.lt tag stand27a then none else some (decide (schonUnterstuetzt = 0))
 
-example : assistenzZulaessig ⟨2018, 4, 14⟩ 0 = some true ∧ assistenzZulaessig ⟨2026, 5, 1⟩ 1 = some false ∧
-    assistenzZulaessig ⟨2018, 4, 13⟩ 0 = none := by decide
+example : assistenzGrenzeEingehalten ⟨2018, 4, 14⟩ 0 = some true ∧ assistenzGrenzeEingehalten ⟨2026, 5, 1⟩ 1 = some false ∧
+    assistenzGrenzeEingehalten ⟨2018, 4, 13⟩ 0 = none := by decide
 
 /-- § 55 Abs 1: Braucht die Person eine eigene Lizenz? Bei Assistenz nach § 27a offen.
     @key p55/abs1 -/
@@ -166,11 +170,12 @@ def aussetzenErlaubt (tag : Datum) (heimisch bewilligt : Bool) : Option Bool :=
   if Datum.lt tag stand2014 || heimisch then none else some bewilligt
 
 /-- § 53 Abs 4: Darf die Bewilligung erteilt werden? Nur wenn sichergestellt ist, dass weder Lebensräume noch heimische Arten
-    geschädigt werden und keine negativen Auswirkungen auf die Fischereiwirtschaft zu erwarten sind.
+    geschädigt werden und keine negativen Auswirkungen auf die Fischereiwirtschaft zu erwarten sind. „Nur, wenn“ ist eine
+    notwendige Bedingung: fehlt sie, `nein`, sonst `offen`, nie `ja`.
     @key p53/abs4 -/
 def bewilligungZulaessig (tag : Datum) (lebensraeumeUnversehrt artenUnversehrt fischereiUnberuehrt : Wertung) : Option Wertung :=
   if Datum.lt tag stand2014 then none
-  else some (und lebensraeumeUnversehrt (und artenUnversehrt fischereiUnberuehrt))
+  else some (und lebensraeumeUnversehrt (und artenUnversehrt (und fischereiUnberuehrt offen)))
 
 /-! ## Ansteckende Krankheiten (§ 54) -/
 
@@ -229,11 +234,17 @@ example : entziehen ⟨2026, 5, 1⟩ true false false = some true ∧ entziehen 
 example : hoechstzahlGewahrt ⟨2026, 5, 1⟩ 9 (some 10) = some true ∧ hoechstzahlGewahrt ⟨2026, 5, 1⟩ 10 (some 10) = some false ∧
     hoechstzahlGewahrt ⟨2026, 5, 1⟩ 100 none = some true ∧ aussetzenErlaubt ⟨2026, 5, 1⟩ false false = some false ∧
     aussetzenErlaubt ⟨2026, 5, 1⟩ false true = some true ∧ aussetzenErlaubt ⟨2026, 5, 1⟩ true false = none ∧
-    bewilligungZulaessig ⟨2026, 5, 1⟩ ja ja ja = some ja ∧ bewilligungZulaessig ⟨2026, 5, 1⟩ ja ja offen = some offen ∧
+    bewilligungZulaessig ⟨2026, 5, 1⟩ ja ja ja = some offen ∧ bewilligungZulaessig ⟨2026, 5, 1⟩ ja ja offen = some offen ∧
     bewilligungZulaessig ⟨2026, 5, 1⟩ nein ja ja = some nein := by decide
 
 example : krankheitAnzeigen ⟨2026, 5, 1⟩ true true = some true ∧ krankheitAnzeigen ⟨2026, 5, 1⟩ false true = some false ∧
     einsenden ⟨2026, 5, 1⟩ true = some true ∧ schonzeitFangWegenKrankheit ⟨2026, 5, 1⟩ true true = some true ∧
     schonzeitFangWegenKrankheit ⟨2026, 5, 1⟩ true false = some false := by decide
+
+-- Stichtage: am ersten Tag der Fassung und am Tag davor.
+example : wiederantritt ⟨2014, 4, 16⟩ ⟨2014, 4, 16⟩ = some nein ∧ wiederantritt ⟨2014, 4, 15⟩ ⟨2014, 7, 1⟩ = none ∧
+    wiederantritt ⟨2026, 5, 10⟩ ⟨2026, 5, 9⟩ = none ∧
+    bewilligungZulaessig ⟨2014, 1, 1⟩ nein ja ja = some nein ∧ bewilligungZulaessig ⟨2013, 12, 31⟩ nein ja ja = none := by
+  decide +kernel
 
 end AustrianLawLean.WrFischG.Lizenz

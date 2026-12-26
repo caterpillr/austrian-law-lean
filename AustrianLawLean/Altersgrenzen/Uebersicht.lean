@@ -28,6 +28,7 @@ import AustrianLawLean.KAKuG.Kostenbeitrag
 import AustrianLawLean.KFG.Kindersitz
 import AustrianLawLean.KtnFischG.Fischkarte
 import AustrianLawLean.KtnJG.Jagdkarte
+import AustrianLawLean.WrFischG.Ausschuss
 import AustrianLawLean.MSchG.Mutterschutz
 import AustrianLawLean.NOeFischG.Fischerkarte
 import AustrianLawLean.NOeFwG.Dienstpflicht
@@ -290,6 +291,7 @@ inductive Zeile
   | motorradADirekt
   | bus
   | familienbeihilfeEnde
+  | fischereiausschussWien
   | familienbeihilfeBehindert
   | waffenbesitzkarte
   | adoption
@@ -438,6 +440,7 @@ def alter : Zeile → Nat
   | .motorradADirekt => 24
   | .bus => 24
   | .familienbeihilfeEnde => 24
+  | .fischereiausschussWien => 24
   | .familienbeihilfeBehindert => 25
   | .waffenbesitzkarte => 25
   | .adoption => 25
@@ -529,6 +532,7 @@ def beginn : Zeile → Beginn
   | .volksbegehren => .eintragungsende
   | .landtagWaehlbar => .wahltag
   | .gemeindeWaehlbar => .wahltag
+  | .fischereiausschussWien => .wahltag
   | .arbeitslosUnter25 => .umGeburtstag
   | .geschworene => .jahresbeginn
   | .familienbeihilfeSchulstart => .jahresbeginn
@@ -607,6 +611,7 @@ def wirkt : Zeile → Nat → Bool
   | .motorradADirekt, n => Altersgrenzen.erreicht .fuehrerscheinADirekt n
   | .bus, n => Altersgrenzen.erreicht .fuehrerscheinD n
   | .familienbeihilfeEnde, n => decide (FLAG.Familienbeihilfe.anspruch { alter := n } (some { studium := false }) = .zuAlt)
+  | .fischereiausschussWien, n => decide (WrFischG.Ausschuss.waehlbar ⟨2026, 12, 26⟩ n ja true false ≠ some nein)
   | .familienbeihilfeBehindert, n =>
       decide (FLAG.Familienbeihilfe.anspruch { alter := n, erheblichBehindert := true } (some { studium := false }) = .zuAlt)
   | .mitversicherungEnde, n => decide (ASVG.Kindeseigenschaft.angehoerig (lernend n) nein 0 nein = some nein)
@@ -703,7 +708,11 @@ theorem wirkt_ab (z : Zeile) (h : nurAlter z = true) (n : Nat) : wirkt z n = tru
   · exact flug_ab z hf n
   by_cases hn : istNachgetragen z = true
   · exact nachgetragen_ab z hn n
-  cases z <;> simp [nurAlter] at h <;> simp [istFlug] at hf <;> simp [istNachgetragen] at hn <;> simp only [wirkt, alter] <;> (try exact Altersgrenzen.erreicht_iff_schwelle _ n)
+  by_cases hw : z = .fischereiausschussWien
+  · subst hw
+    have hs : Datum.lt ⟨2026, 12, 26⟩ WrFischG.Ausschuss.stand32 = false := by decide
+    by_cases h24 : 24 ≤ n <;> simp [wirkt, alter, WrFischG.Ausschuss.waehlbar, hs, und, ofBool, h24]
+  cases z <;> (try exact absurd rfl hw) <;> simp [nurAlter] at h <;> simp [istFlug] at hf <;> simp [istNachgetragen] at hn <;> simp only [wirkt, alter] <;> (try exact Altersgrenzen.erreicht_iff_schwelle _ n)
   · simp [RelKEG.Kindererziehung.anzuhoeren]
   · simp [RelKEG.Kindererziehung.umerziehungNurMitWillen]
   · simp [PassG.Ausstellung.ohnePapillarlinien]
@@ -780,7 +789,7 @@ def alleZeilen : List Zeile :=
    .feuerwerkF3, .solarium, .landtagWaehlbar, .gemeindeWaehlbar, .wetten, .ausbildungspflichtEnde, .arbeitsschutzEnde,
    .familienbeihilfeGrund, .mitversicherungOhneGrund, .nachtruhe, .unterhaltsvorschuss, .hundGefaehrlich, .bestattung,
    .berufsreife, .motorradAVorbesitz, .jungerErwachsenerEnde, .lkw, .waffenKategorieC, .linienpilot, .jugendhilfeEnde,
-   .motorradADirekt, .bus, .familienbeihilfeEnde, .familienbeihilfeBehindert, .waffenbesitzkarte, .adoption,
+   .motorradADirekt, .bus, .familienbeihilfeEnde, .fischereiausschussWien, .familienbeihilfeBehindert, .waffenbesitzkarte, .adoption,
    .arbeitslosUnter25, .geschworene, .sterilisation, .mitversicherungEnde, .waisenpensionEnde, .mediator, .verjaehrung,
    .studienbeihilfe, .bundespraesident, .zivildienstEnde, .grundwehrdienstEnde, .schulbeihilfe, .arbeitslos39,
    .ivfFrau, .eizellenDritter, .wehrpflichtEnde, .arbeitslos52, .ivfPartner, .schwerarbeit, .regelpensionFrauen,
@@ -829,7 +838,7 @@ theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 34 := by decide +ker
 theorem anzahl_mit18 : (zeilenIn .mit18).length = 33 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 20 := by decide +kernel
+theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 21 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
 theorem anzahl_ab30 : (zeilenIn .ab30).length = 17 := by decide +kernel
@@ -867,7 +876,7 @@ def thema : Zeile → Thema
     .spitalsbeitrag | .solarium | .sterilisation | .ivfFrau | .eizellenDritter | .ivfPartner => .gesundheitKoerper
   | .fingerabdruck | .passSelbst | .aufenthaltstitelAusfolgung | .deutschVorZuzug | .idAustria | .staatsbuergerschaft | .waehlenNR | .waehlenEU | .waehlenLandtag |
     .gemeindeWaehlen | .volksbegehren | .wehrpflicht | .waehlbarNR | .landtagWaehlbar | .gemeindeWaehlbar |
-    .geschworene | .bundespraesident | .zivildienstEnde | .grundwehrdienstEnde | .wehrpflichtEnde | .geschworeneEnde => .waehlenStaat
+    .geschworene | .bundespraesident | .fischereiausschussWien | .zivildienstEnde | .grundwehrdienstEnde | .wehrpflichtEnde | .geschworeneEnde => .waehlenStaat
   | .fischerkarte | .feuerwerkF1 | .alleinflugSegel | .paragleiter | .feuerwehr | .alkohol | .segelschein | .fernpilot |
     .jagdkarte | .feuerwerkF2 | .ausgehzeiten | .naechtigung | .tierAbgabe | .hundHalten | .privatpilot | .spielbank |
     .schusswaffe | .drohneBetreiber | .feuerwerkF3 | .wetten | .hundGefaehrlich | .waffenKategorieC |

@@ -27,13 +27,16 @@ ein anderes Recht bleibt möglich.
 * **Eingefriedete Grundstücke:** Abs 3 nimmt sie von Abs 1 und 2 aus und erlaubt das Betreten ‚den Fischern‘ nach Anmeldung.
   Der Fischereiaufseher darf sie in seinem Aufsichtsgebiet nach § 58 Abs 2 lit a betreten, Ausschussmitglieder bei der
   Aufsicht ebenso (§ 57b Abs 2). Ob Ausschussmitglieder sonst unter ‚den Fischern‘ sind, ist offen.
+* **„nur nach vorhergehender Anmeldung“:** Nach Anmeldung ist das Betreten den Fischern gestattet (`ja`); dem
+  Eigentümer bleibt das Recht, bei der Ausübung der Fischerei anwesend zu sein, jedoch ohne sie zu beeinträchtigen.
 * **Befahren:** Nur zum Einbringen des Besatzes und zum Abfischen, auf dafür geeigneten Fahrwegen.
 
 ## Rechtsprechung
 
-Abfragen am 26. Dezember 2026 (VwGH, VfGH, LVwG, Justiz; Volltext „Wiener Fischereigesetz“): VwGH und Justiz keine
-Treffer, VfGH zwei, LVwG fünf. Nur LVwG-AV-555/001-2015 führt das Wiener Fischereigesetz unter seinen Normen (§§ 9, 10,
-61 Abs 1); keine Entscheidung zu diesen Bestimmungen. Die übrigen Treffer führen andere Gesetze und sind nicht gelesen.
+Abfragen am 26. Dezember 2026 (VwGH, VfGH, LVwG, Justiz; Volltext „Wiener Fischereigesetz“): VwGH kein Treffer, VfGH zwei,
+Justiz drei, LVwG fünf. Die drei Entscheidungen des OGH (1 Ob 68/74, 1 Ob 26/91, 5 Ob 193/01w) betreffen Fischereigesetze anderer
+Länder. Von den LVwG führt nur LVwG-AV-555/001-2015 das Wiener Fischereigesetz unter seinen Normen (§§ 9, 10, 61 Abs 1); keine
+Entscheidung zu diesen Bestimmungen.
 
 ## Befunde
 
@@ -97,7 +100,8 @@ def Zweck.befahrbar : Zweck → Bool
 
 /-- § 39 Abs 1 und 3 (mit § 58 Abs 2 lit a und § 57b Abs 2): Gibt das Gesetz das Recht zum Zugang? Nur auf Ufer- und
     wasserführenden Grundstücken. Auf eingefriedeten Grundstücken gilt Abs 3 (Anmeldung); Aufseher und Ausschussmitglieder
-    dürfen sie bei der Aufsicht im Aufsichtsgebiet ohne Anmeldung betreten.
+    dürfen sie bei der Aufsicht im Aufsichtsgebiet ohne Anmeldung betreten. Wer nach Anmeldung betritt, muss dem Eigentümer das
+    Recht lassen, bei der Ausübung der Fischerei anwesend zu sein, ohne sie zu beeinträchtigen (Abs 3 Satz 2).
     @key p39/abs1
     @key p39/abs3 -/
 def zugangsrecht (tag : Datum) (z : Zugang) : Option Wertung :=
@@ -127,11 +131,28 @@ def befestigen (tag : Datum) (ausmass : Wertung) (eingefriedet : Bool) : Option 
 
 /-! ## Überflutungen (§ 40) -/
 
+/-- Ergebnis zum Fischen in überfluteten Flächen. -/
+inductive Ueberschwemmungsfang where
+  /-- § 40 Satz 1 gibt kein Recht. -/
+  | nein
+  /-- Das Recht besteht; ein allfälliger Schaden ist zu ersetzen. -/
+  | jaGegenErsatz
+  | offen
+  deriving DecidableEq, Repr
+
 /-- § 40 Satz 1: Darf der Fischereiausübungsberechtigte außerhalb seines Fischwassers in den entlang davon auf fremdem Grund
-    entstandenen Wasseransammlungen fischen? `ueberflutet`: während der Überflutung.
+    entstandenen Wasseransammlungen fischen? `ueberflutet`: während der Überflutung; `angemesseneVorsicht`: mit der zur
+    Vermeidung von Beschädigungen angemessenen Vorsicht (Wertung). Das Recht steht nur gegen Ersatz des allfälligen Schadens zu.
     @key p40/t1/satz1 -/
-def fischenImUeberschwemmten (tag : Datum) (ausuebungsberechtigt ueberflutet langsDesWassers : Bool) : Option Bool :=
-  if Datum.lt tag stand then none else some (ausuebungsberechtigt && ueberflutet && langsDesWassers)
+def fischenImUeberschwemmten (tag : Datum) (ausuebungsberechtigt ueberflutet langsDesWassers : Bool)
+    (angemesseneVorsicht : Wertung) : Option Ueberschwemmungsfang :=
+  if Datum.lt tag stand then none
+  else some <|
+    if !(ausuebungsberechtigt && ueberflutet && langsDesWassers) then .nein
+    else match angemesseneVorsicht with
+      | .ja => .jaGegenErsatz
+      | .nein => .nein
+      | .offen => .offen
 
 /-- § 40 Satz 2: Dürfen die Grundeigentümer die zurückgebliebenen Fische behalten? Erst nach Ablauf der Überflutung.
     @key p40/t1/satz2 -/
@@ -173,9 +194,13 @@ example : zugangsrecht ⟨2026, 5, 1⟩ muster = some ja ∧ zugangsrecht ⟨202
 
 example : entschaedigung ⟨2026, 5, 1⟩ true = some true ∧ entschaedigung ⟨2026, 5, 1⟩ false = some false ∧
     entschaedigung ⟨2013, 12, 31⟩ true = none ∧ befestigen ⟨2026, 5, 1⟩ ja false = some ja ∧
-    befestigen ⟨2026, 5, 1⟩ ja true = some nein ∧ fischenImUeberschwemmten ⟨2026, 5, 1⟩ true true true = some true ∧
-    fischenImUeberschwemmten ⟨2026, 5, 1⟩ true false true = some false ∧
+    befestigen ⟨2026, 5, 1⟩ ja true = some nein ∧ fischenImUeberschwemmten ⟨2026, 5, 1⟩ true true true ja = some .jaGegenErsatz ∧
+    fischenImUeberschwemmten ⟨2026, 5, 1⟩ true false true ja = some .nein ∧
+    fischenImUeberschwemmten ⟨2026, 5, 1⟩ true true true nein = some .nein ∧
+    fischenImUeberschwemmten ⟨2026, 5, 1⟩ true true true offen = some .offen ∧
     eigentuemerAneignung ⟨2026, 5, 1⟩ true true = some true ∧ eigentuemerAneignung ⟨2026, 5, 1⟩ false true = some false ∧
     sperreVerboten ⟨2026, 5, 1⟩ true true = some true ∧ sperreVerboten ⟨2026, 5, 1⟩ true false = some false := by decide
+
+example : fischenImUeberschwemmten ⟨2014, 1, 1⟩ true true true ja = some .jaGegenErsatz := by decide
 
 end AustrianLawLean.WrFischG.Nachbarn
