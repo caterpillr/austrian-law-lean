@@ -158,7 +158,8 @@
         "AustrianLawLean/EO/Gewaltschutz.lean",
         "AustrianLawLean/EO/Gewaltschutz382b.lean",
         "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
-        "AustrianLawLean/Fragen/Gewaltschutz.lean"
+        "AustrianLawLean/Fragen/Gewaltschutz.lean",
+        "site/gerichte.md"
       ],
       "historisch": [
         "NOR40041599",
@@ -177,7 +178,8 @@
       "dateien": [
         "AustrianLawLean/EO/Gewaltschutz.lean",
         "AustrianLawLean/EO/Gewaltschutz382b.lean",
-        "AustrianLawLean/Faelle/StreitInDerWohnung.lean"
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
+        "site/gerichte.md"
       ]
     },
     {
@@ -316,7 +318,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/EO/Zustaendigkeit3.lean"
+        "AustrianLawLean/EO/Zustaendigkeit3.lean",
+        "site/gerichte.md"
       ]
     },
     {
@@ -331,7 +334,8 @@
       "dateien": [
         "AustrianLawLean/EO/Begleitregelungen432.lean",
         "AustrianLawLean/EO/Sicherungsexekution374.lean",
-        "AustrianLawLean/EO/Zustaendigkeit3.lean"
+        "AustrianLawLean/EO/Zustaendigkeit3.lean",
+        "site/gerichte.md"
       ]
     },
     {
@@ -7479,7 +7483,8 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/EO/Kontenpfaendung422.lean",
-        "AustrianLawLean/EO/Verfuegungsgericht387.lean"
+        "AustrianLawLean/EO/Verfuegungsgericht387.lean",
+        "site/gerichte.md"
       ]
     },
     {

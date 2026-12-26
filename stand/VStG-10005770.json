@@ -92,7 +92,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/VStG/Strafverfahren.lean",
-        "AustrianLawLean/Faelle/Strafverfuegung.lean"
+        "AustrianLawLean/Faelle/Strafverfuegung.lean",
+        "site/gerichte.md"
       ]
     },
     {

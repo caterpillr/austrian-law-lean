@@ -767,7 +767,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/VwGG/AllgemeineBestimmungen.lean"
+        "AustrianLawLean/VwGG/AllgemeineBestimmungen.lean",
+        "site/gerichte.md"
       ]
     },
     {
