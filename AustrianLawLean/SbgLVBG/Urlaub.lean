@@ -60,10 +60,18 @@ Suchworten ‚Salzburger Landes-Vertragsbedienstetengesetz UND Urlaubsausmaß‘
 * **Verhinderung nach § 28.** Ob der Verbrauch aus den genannten Gründen nicht möglich war (ärztlich bescheinigt), ist eine Wertung.
 * **Bemessung.** `entschaedigung` rechnet die Urlaubsentschädigung ungerundet (eine Rundungsregel nennt der Text nicht).
 
+## Befunde
+
+* Der Verfall des Urlaubs ist ein Jahr später, wenn der Verbrauch aus den Gründen des § 28 nicht möglich war
+  (`verfall_verhindert_spaeter`).
+* Verschuldete Entlassung nimmt den Urlaub, nicht die Entschädigung (`entschaedigung_bleibt_bei_entlassung`).
+
 ## Nicht modelliert
 
 * Sonderverträge (§ 71), die vom Gesetz abweichen dürfen, und die vom Anwendungsbereich ausgenommenen Gruppen (§ 1 Abs 3).
-* § 23 Abs 4 (Kürzung bei Karenz und ungerechtfertigter Abwesenheit), § 25 (Neuberechnung bei Änderung des Beschäftigungsausmaßes).
+* § 23 Abs 4 (Kürzung bei Karenz und ungerechtfertigter Abwesenheit), § 25 (Neuberechnung bei Änderung des Beschäftigungsausmaßes
+  und aliquote Kürzung, wenn das aktive Dienstverhältnis endet), § 41a Abs 7 (Kürzung in Freistellungsjahren). `ausmass` ist das
+  Ausmaß ohne diese Kürzungen.
 * § 27 Abs 1, 1a und 2 (Vereinbarung, einseitiger Urlaubstag, Anrechnung nach Dienstplan), § 29 (Vorgriff), § 31 (Unterbrechung).
 * § 30 Abs 2 und 4; Abs 6 für die Pflegefreistellung: ob die Schwelle von drei Tagen auch dort gilt, sagt der Text nur ‚auch‘.
 * § 32 Abs 2 bei vergangenen Kalenderjahren (Dezemberbezug): der Aufrufer gibt die maßgeblichen Beträge ein.
@@ -113,7 +121,7 @@ Voraussetzungen erst nach dem 1. Juli eingetreten sind (Abs 1 letzter Satz halbi
 def erhoehung (urlaubsjahr : Nat) (stand : Behinderungsstand) (grad : Option Nat) (blind : Bool) : Option Nat :=
   if urlaubsjahr < 2023 || 2026 < urlaubsjahr then none
   else match stand with
-    | .nein => some 0
+    | .nein => some (if blind then 96 else 0)
     | .amErstenJuli => some (2 * if blind then 48 else erhoehungStunden grad)
     | .nachDemErstenJuli => if blind then none else some (erhoehungStunden grad)
 
@@ -169,11 +177,13 @@ def gebuehrtEntschaedigung (ende : Datum) (art : Endart) (offeneHalbstunden : Na
   if Datum.lt ende ⟨2022, 8, 1⟩ || Datum.lt ⟨2027, 6, 30⟩ ende then none
   else some (decide (art ≠ .uebernahmeAlsBeamter) && !verfallen && decide (0 < offeneHalbstunden))
 
-/-- § 32 Abs 2 Z 1 bis 4: Bemessungsgrundlage in Cent; die aliquoten Sonderzahlungen sind ein Sechstel des Monatsentgelts. -/
+/-- § 32 Abs 2 Z 1 bis 4: Bemessungsgrundlage in Cent; die aliquoten Sonderzahlungen sind ein Sechstel des Monatsentgelts.
+`monatsentgelt` ist das volle Monatsentgelt mit den nach § 42 Abs 1 zuzuzählenden Zulagen (auch jenen nach § 57). -/
 def bemessung (monatsentgelt kinderzulage pauschalen : Nat) : Rat :=
   (monatsentgelt : Rat) + (monatsentgelt : Rat) / 6 + kinderzulage + pauschalen
 
-/-- § 32 Abs 2: Entschädigung in Cent für `halbstunden` offene halbe Stunden; je Stunde die Bemessungsgrundlage geteilt durch die
+/-- § 32 Abs 2: Entschädigung in Cent für `halbstunden` offene halbe Stunden (nach der aliquoten Kürzung des § 25 Abs 2 im
+Austrittsjahr, die der Aufrufer vornimmt); je Stunde die Bemessungsgrundlage geteilt durch die
 4,33fache Wochenstundenzahl. `none`: keine Wochenstunden angegeben. -/
 def entschaedigung (monatsentgelt kinderzulage pauschalen wochenstunden halbstunden : Nat) : Option Rat :=
   if wochenstunden = 0 then none
@@ -217,7 +227,8 @@ theorem eintrittsjahr_le (a m : Nat) (h : 1 ≤ m) : eintrittsjahrAusmass a m �
 theorem erhoehung_stufen :
     erhoehungStunden (some 39) = 16 ∧ erhoehungStunden (some 40) = 32 ∧ erhoehungStunden (some 50) = 40 ∧
     erhoehungStunden (some 59) = 40 ∧ erhoehungStunden (some 60) = 48 ∧
-    erhoehung 2025 .nachDemErstenJuli (some 50) false = some 40 ∧ erhoehung 2025 .amErstenJuli none true = some 96 := by
+    erhoehung 2025 .nachDemErstenJuli (some 50) false = some 40 ∧ erhoehung 2025 .amErstenJuli none true = some 96 ∧
+    erhoehung 2025 .nein none true = some 96 := by
   decide
 
 /-- § 27 Abs 3: Nach drei begonnenen Monaten sind 50 von 200 Stunden frei, eine halbe Stunde mehr nicht. -/

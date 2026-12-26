@@ -51,12 +51,18 @@ Landes-Vertragsbedienstetengesetz‘ und ‚Pflegefreistellung‘ bzw ‚Verjäh
   gerechnet.
 * **Zeiten der COVID-Hemmung.** Liegt die Frist zwischen 22. 3. und 30. 4. 2020, sagt das Modell nichts.
 
+## Befunde
+
+* Die zweite Woche Pflegefreistellung verdoppelt das Höchstausmaß (`pflege_doppelt`); bei erhöhter Familienbeihilfe entfällt die
+  Altersgrenze.
+
 ## Nicht modelliert
 
 * Sonderverträge (§ 71), die vom Gesetz abweichen dürfen, und die vom Anwendungsbereich ausgenommenen Gruppen (§ 1 Abs 3).
 * § 39 Abs 1 und 2 (Gründe und nahe Angehörige), Abs 5 (Stückelung), Abs 7 (Urlaub ohne Vereinbarung).
 * § 52 Abs 2 (Übergenüsse), Abs 4 (Hemmung und Unterbrechung nach bürgerlichem Recht); Abs 5 nur die Frist für die Klage.
-* Die nicht auf die Frist anzurechnenden Zeiten aus § 83 Abs 6 und § 85 Abs 6 (Vorrückungsstichtag).
+* Die Berechnung der nicht anzurechnenden Zeiten aus § 83 Abs 6, § 84 Abs 8 und § 85 Abs 6 (`rechtzeitigGeltend` gibt dort
+  `none`).
 -/
 
 -- Modultabelle: §§ 39 Abs 3, 4, 6, 52, 68 L-VBG 2000 (Pflegefreistellung, Verjährung, Sonderurlaub bei Kündigung) | `pflege_zweite_woche`, `verjaehrung_drei_jahre`, `sonderurlaub_fuenftel`
@@ -75,10 +81,13 @@ Woche (bei Teilzeit schon vermindert). `zweiteWoche`: das Kind ist erfasst (im g
 def pflegeHoechstausmass (wochenstunden : Nat) (zweiteWoche : Bool) : Nat :=
   2 * wochenstunden * (if zweiteWoche then 2 else 1)
 
-/-- § 39 Abs 3 und 4: noch verfügbare halbe Stunden. `none`: vor dem 8. 7. 2023 oder nach dem 30. 6. 2027. -/
-def pflegeRest (tag : Datum) (wochenstunden verbraucht : Nat) (zweiteWoche : Bool) : Option Nat :=
+/-- § 39 Abs 3 und 4: noch verfügbare halbe Stunden. `kindImHaushaltErkrankt`: ein Kind im Sinn des Abs 4 Z 2 im gemeinsamen
+Haushalt ist erkrankt und zu pflegen. `none`: vor dem 8. 7. 2023 oder nach dem 30. 6. 2027. -/
+def pflegeRest (tag : Datum) (wochenstunden verbraucht : Nat)
+    (kindImHaushaltErkrankt unterFuenfzehn erhoehteFamilienbeihilfe : Bool) : Option Nat :=
   if Datum.lt tag ⟨2023, 7, 8⟩ || Datum.lt ⟨2027, 6, 30⟩ tag then none
-  else some (pflegeHoechstausmass wochenstunden zweiteWoche - verbraucht)
+  else some (pflegeHoechstausmass wochenstunden
+    (kindImHaushaltErkrankt && kindAlterPasst unterFuenfzehn erhoehteFamilienbeihilfe) - verbraucht)
 
 /-- § 39 Abs 6: verbrauchte Stunden nach einer Änderung des Beschäftigungsausmaßes umrechnen, auf volle Stunden aufgerundet. -/
 def umrechnen (verbrauchtStunden altWoche neuWoche : Nat) : Option Nat :=
@@ -98,22 +107,26 @@ def verjaehrungsStichtag (leistung : Datum) : Datum :=
   Datum.plusJahre leistung 3
 
 /-- § 52 Abs 1: Ist die Geltendmachung am `tag` rechtzeitig? Fällt das Ende auf einen freien Tag, ist die Verschiebung offen.
-`none`: die Frist berührt die Hemmung 2020. -/
-def rechtzeitigGeltend (leistung tag : Datum) : Option Wertung :=
+`vordienstAnspruch`: Anspruch aus neu berücksichtigten Vordienstzeiten, für den Zeiten nicht angerechnet werden (§ 83 Abs 6,
+§ 84 Abs 8, § 85 Abs 6). `none`: ein solcher Anspruch, eine Frist über die Hemmung 2020 oder eine Leistung nach dem
+30. 6. 2027. -/
+def rechtzeitigGeltend (leistung tag : Datum) (vordienstAnspruch : Bool) : Option Wertung :=
   let ende := verjaehrungsStichtag leistung
-  if Datum.lt leistung ⟨2020, 5, 1⟩ && Datum.le ⟨2020, 3, 22⟩ ende then none
+  if vordienstAnspruch || Datum.lt ⟨2027, 6, 30⟩ leistung ||
+      (Datum.lt leistung ⟨2020, 5, 1⟩ && Datum.le ⟨2020, 3, 22⟩ ende) then none
   else some (AustrianLawLean.Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung ende tag)
 
 /-- § 52 Abs 5: Die Unterbrechung bleibt nur bestehen, wenn binnen drei Monaten nach der abschlägigen Entscheidung (oder nach
-Ablauf der zwölf Monate) Klage eingebracht wird. `ablauf`: dieser Tag. -/
+Ablauf der zwölf Monate) Klage eingebracht wird. `ablauf`: dieser Tag. Rechnerischer Tag; die Verschiebung an freien Tagen ist
+nicht gerechnet. -/
 def klagefristStichtag (ablauf : Datum) : Datum :=
   Datum.plusMonate ablauf 3
 
 /-- § 39 Abs 3 und 4: bei 40 Wochenstunden eine Woche (80 halbe Stunden), für das Kind zwei. -/
 theorem pflege_zweite_woche :
-    pflegeRest ⟨2025, 3, 1⟩ 40 0 false = some 80 ∧ pflegeRest ⟨2025, 3, 1⟩ 40 80 true = some 80 ∧
-    pflegeRest ⟨2025, 3, 1⟩ 40 80 false = some 0 ∧ pflegeRest ⟨2023, 7, 7⟩ 40 0 false = none ∧
-    kindAlterPasst false false = false ∧ kindAlterPasst false true = true := by
+    pflegeRest ⟨2025, 3, 1⟩ 40 0 false false false = some 80 ∧ pflegeRest ⟨2025, 3, 1⟩ 40 80 true true false = some 80 ∧
+    pflegeRest ⟨2025, 3, 1⟩ 40 80 true false false = some 0 ∧ pflegeRest ⟨2025, 3, 1⟩ 40 80 true false true = some 80 ∧
+    pflegeRest ⟨2025, 3, 1⟩ 40 80 false true false = some 0 ∧ pflegeRest ⟨2023, 7, 7⟩ 40 0 false false false = none := by
   decide
 
 /-- § 39 Abs 3: Die zweite Woche verdoppelt das Höchstausmaß, für jede Wochenstundenzahl. -/
@@ -142,10 +155,11 @@ theorem sonderurlaub_fuenftel :
 rechtzeitig; endet sie an einem Sonntag (1. 3. 2026), ist der Montag offen; Fristen über das Frühjahr 2020 bleiben
 unbeantwortet. -/
 theorem verjaehrung_drei_jahre :
-    rechtzeitigGeltend ⟨2023, 2, 27⟩ ⟨2026, 3, 2⟩ = some .nein ∧
-    rechtzeitigGeltend ⟨2023, 3, 2⟩ ⟨2026, 3, 2⟩ = some .ja ∧
-    rechtzeitigGeltend ⟨2023, 3, 1⟩ ⟨2026, 3, 2⟩ = some .offen ∧
-    rechtzeitigGeltend ⟨2019, 5, 1⟩ ⟨2022, 5, 1⟩ = none := by
+    rechtzeitigGeltend ⟨2023, 2, 27⟩ ⟨2026, 3, 2⟩ false = some .nein ∧
+    rechtzeitigGeltend ⟨2023, 3, 2⟩ ⟨2026, 3, 2⟩ false = some .ja ∧
+    rechtzeitigGeltend ⟨2023, 3, 1⟩ ⟨2026, 3, 2⟩ false = some .offen ∧
+    rechtzeitigGeltend ⟨2023, 2, 27⟩ ⟨2026, 3, 2⟩ true = none ∧
+    rechtzeitigGeltend ⟨2019, 5, 1⟩ ⟨2022, 5, 1⟩ false = none := by
   decide +kernel
 
 /-- § 52 Abs 5: Klagefrist drei Monate, am Monatsende geklemmt. -/

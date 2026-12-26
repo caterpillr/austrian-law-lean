@@ -14,7 +14,7 @@ namespace AustrianLawLean.Fragen.SbgLandesbedienstete
 
 open AustrianLawLean.SbgLVBG.Urlaub in
 /-- **Frage:** Sie sind seit 2016 im Vertragsdienst des Landes Salzburg, Vollzeit, und werden am 10. August 2026 43 Jahre alt. Haben Sie 2026 schon 240 Stunden Urlaub?
-**Antwort:** Nein, in Salzburg sind es 2026 bei einem Geburtstag nach dem 30. Juni 220 Stunden; 240 Stunden gibt es ab 2027. Ob die Regel dann noch gilt, sagt das Modell nicht. -/
+**Antwort:** Nein, in Salzburg sind es 2026 bei einem Geburtstag nach dem 30. Juni 220 Stunden. -/
 theorem frage_urlaub_43 : grundausmass 2026 ⟨1983, 8, 10⟩ ⟨2016, 1, 1⟩ = some 440 := by decide
 
 open AustrianLawLean.SbgLVBG.Urlaub in
@@ -49,19 +49,19 @@ theorem frage_selbstkuendigung :
 
 open AustrianLawLean.SbgLVBG.Abfertigung in
 /-- **Frage:** Ihr Dienstverhältnis zum Land Salzburg begann erst 2005. Richtet sich Ihre Abfertigung nach der Staffel dieses Gesetzes?
-**Antwort:** Nein, ab einem Beginn ab 2003 gilt die betriebliche Mitarbeitervorsorge. -/
+**Antwort:** Nein, bei Beginn ab 2003 gilt die betriebliche Mitarbeitervorsorge. -/
 theorem frage_neue_abfertigung :
     anspruch ⟨2005, 1, 1⟩ ⟨2025, 6, 30⟩ .dienstgeberKuendigung 246 = some .mitarbeitervorsorge := by decide
 
 open AustrianLawLean.SbgLVBG.Freistellung in
 /-- **Frage:** Ihre erste Woche Pflegefreistellung ist verbraucht (40 Stunden bei Vollzeit). Ihr Kind, das bei Ihnen wohnt und noch nicht 15 ist, ist wieder krank. Haben Sie in Salzburg noch eine Woche?
 **Antwort:** Ja, bis zum Ausmaß einer weiteren Woche im Kalenderjahr. -/
-theorem frage_zweite_woche : pflegeRest ⟨2025, 3, 1⟩ 40 80 true = some 80 := by decide
+theorem frage_zweite_woche : pflegeRest ⟨2025, 3, 1⟩ 40 80 true true false = some 80 := by decide
 
 open AustrianLawLean.SbgLVBG.Freistellung in
 /-- **Frage:** Eine Leistung nach dem Gesetz wurde am 1. März 2023 erbracht. Sie machen den Anspruch am 2. März 2026 geltend. Ist er verjährt?
 **Antwort:** Offen. Die drei Jahre enden an einem Sonntag; ob sich das Ende auf den Montag verschiebt, lässt das Modell offen. -/
 theorem frage_verjaehrung_sonntag :
-    rechtzeitigGeltend ⟨2023, 3, 1⟩ ⟨2026, 3, 2⟩ = some .offen := by decide +kernel
+    rechtzeitigGeltend ⟨2023, 3, 1⟩ ⟨2026, 3, 2⟩ false = some .offen := by decide +kernel
 
 end AustrianLawLean.Fragen.SbgLandesbedienstete

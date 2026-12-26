@@ -47,7 +47,15 @@ Landes-Vertragsbedienstetengesetz UND Abfertigung‘: kein Treffer.
 * **Unter drei Jahren.** Die Staffel nennt kein Vielfaches; das Modell rechnet null.
 * **Geschlecht und Alter.** `alterErreicht` sagt, ob beim Aussprechen der Kündigung das 65. (Männer) oder 60. (Frauen) Lebensjahr
   vollendet war.
-* **Dauer.** `dienstmonate` enthält die nach Abs 11 zugerechneten Zeiten.
+* **Dauer.** `dienstmonate` enthält die nach Abs 11 zugerechneten Zeiten und lässt Zeiten eines Karenzurlaubs weg (§ 36 Abs 1;
+  Ausnahmen Abs 2 bis 4).
+* **Monatsbezug.** Nach § 42 Abs 1 zählen Zulagen zum Monatsentgelt (auch jene nach § 57), bei der Abfertigung aber nicht die
+  Spitalsärzte- und die Pflegezulage.
+* **Karenzende am Monatsende.** Kündigung plus drei Monate wird am Monatsende geklemmt (30. 11. gilt als drei Monate vor dem 28. 2.).
+
+## Befunde
+
+* Eigene Kündigung verliert die Abfertigung, mit einem Ausnahmefall nicht (`abfertigung_beispiele`).
 
 ## Nicht modelliert
 
@@ -97,9 +105,10 @@ def familienfallErfuellt (f : Familienfall) (kuendigung : Datum) (kindLebtImHaus
   | .teilzeit => kindLebtImHaushalt
 
 /-- § 70 Abs 5 und 6: Ist der Pensionsanlass mit der Dienstdauer (volle Monate, ununterbrochen) erfüllt? -/
-def pensionsfallErfuellt (p : Pensionsfall) (ununterbrocheneMonate : Nat) : Bool :=
+def pensionsfallErfuellt (p : Pensionsfall) (ununterbrocheneMonate : Nat) (alterErreicht : Bool) : Bool :=
   match p with
-  | .alter | .langeVersicherung | .gleitpension => decide (120 ≤ ununterbrocheneMonate)
+  | .alter => decide (120 ≤ ununterbrocheneMonate) && alterErreicht
+  | .langeVersicherung | .gleitpension => decide (120 ≤ ununterbrocheneMonate)
   | .ohneMindestdauer => true
 
 /-- § 70 Abs 2 und § 64 Abs 1: wie das Dienstverhältnis endet. -/
@@ -202,8 +211,9 @@ theorem selbstkuendigung_familie :
 
 /-- § 70 Abs 5: Alterskündigung braucht zehn Jahre, die Pensionen der Z 2 keine. -/
 theorem pension_mindestdauer :
-    pensionsfallErfuellt .alter 119 = false ∧ pensionsfallErfuellt .alter 120 = true ∧
-    pensionsfallErfuellt .gleitpension 119 = false ∧ pensionsfallErfuellt .ohneMindestdauer 0 = true := by
+    pensionsfallErfuellt .alter 119 true = false ∧ pensionsfallErfuellt .alter 120 true = true ∧
+    pensionsfallErfuellt .alter 120 false = false ∧ pensionsfallErfuellt .langeVersicherung 120 false = true ∧
+    pensionsfallErfuellt .gleitpension 119 true = false ∧ pensionsfallErfuellt .ohneMindestdauer 0 false = true := by
   decide
 
 /-- § 70 Abs 1 und 2: Die eigene Kündigung verliert, mit Ausnahme gewinnt sie; ab Beginn 2003 gilt BMSVG; vor August 2020
@@ -217,14 +227,14 @@ theorem abfertigung_beispiele :
     anspruch ⟨1998, 1, 1⟩ ⟨2020, 7, 31⟩ .dienstgeberKuendigung 270 = none := by
   decide
 
-/-- § 70 Abs 2 und 4: Für jede Dauer gibt es beim Ende durch Übernahme nichts und bei der Kündigung durch den Dienstgeber ohne
-Verhaltensgrund das volle Vielfache. -/
-theorem uebernahme_nie_abfertigung (m : Nat) :
+/-- § 70 Abs 2 und 9: Für jede Dauer (an diesen Tagen) gibt es beim Ende durch Übernahme nichts und bei der Kündigung durch den
+Dienstgeber ohne Verhaltensgrund das Vielfache der Staffel. -/
+theorem uebernahme_ohne_abfertigung (m : Nat) :
     anspruch ⟨1998, 1, 1⟩ ⟨2025, 6, 30⟩ .uebernahme m = some .keiner ∧
     anspruch ⟨1998, 1, 1⟩ ⟨2025, 6, 30⟩ .dienstgeberKuendigung m = some (.abfertigung (vielfaches m)) := ⟨rfl, rfl⟩
 
-/-- Beispiel zu `uebernahme_nie_abfertigung`. -/
-example : anspruch ⟨1998, 1, 1⟩ ⟨2025, 6, 30⟩ .uebernahme 60 = some .keiner := (uebernahme_nie_abfertigung 60).1
+/-- Beispiel zu `uebernahme_ohne_abfertigung`. -/
+example : anspruch ⟨1998, 1, 1⟩ ⟨2025, 6, 30⟩ .uebernahme 60 = some .keiner := (uebernahme_ohne_abfertigung 60).1
 
 /-- § 70 Abs 12: Der Sterbekostenbeitrag ist für jeden Bezug und jedes Ausmaß halb so hoch wie die Abfertigung. -/
 theorem sterbekosten_haelfte (v bezug : Nat) (q : Rat) :
