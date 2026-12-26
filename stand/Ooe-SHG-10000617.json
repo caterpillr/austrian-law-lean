@@ -177,9 +177,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/OoeKAG/Gebuehren.lean",
         "AustrianLawLean/OoeSHG/Ersatz.lean"
       ],
       "historisch": [
+        "LOO12009180",
         "LOO40011518"
       ]
     },

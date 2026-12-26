@@ -20,7 +20,7 @@ open AustrianLawLean.AVG.Fristen (tagNr)
     Konto sein?
     **Antwort:** Bis Montag, 28. Dezember 2026. Die zwei Wochen enden rechnerisch am 24. Dezember, und dieser Tag verschiebt das Ende. -/
 theorem frage_organmandat_weihnachten :
-    VStG.Strafverfahren.organZahlungsfristEnde AVG.Fristen.kalender2026 (tagNr 2026 12 10) = tagNr 2026 12 28 := by decide +kernel
+    VStG.Strafverfahren.organZahlungsfristEnde AVG.Fristen.kalender2026 (tagNr 2026 12 10) = some (tagNr 2026 12 28) := by decide +kernel
 
 /-- **Frage:** Ich zahle monatlich Miete und will zum 31. Jänner 2027 aufkündigen. Wann muss die Aufkündigung spätestens zugestellt sein?
     **Antwort:** Spätestens am Donnerstag, 31. Dezember 2026, wenn nichts anderes vereinbart ist. Am 1. Jänner 2027 ist es zu diesem Termin zu

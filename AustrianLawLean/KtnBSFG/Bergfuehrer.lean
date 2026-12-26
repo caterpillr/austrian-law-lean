@@ -70,7 +70,8 @@ keine Entdeckung.
 * § 4 Abs 1 (Genehmigungspflicht), § 8 Abs 1 (Antrag und Belege).
 * Alter der Nachweise (§§ 5, 6), Ende und Entziehung (§ 10), Aussetzen (§ 11), Fortbildung, Bergsteigerschulen und Strafen stehen in
   `KtnBSFG.Befugnis`.
-* Die Schluchtenführer (§ 21 Abs 3 verweist für Verlässlichkeit und Eignung auf die §§ 5 und 6) sind nicht modelliert.
+* Die Genehmigung der Schluchtenführer (§ 21 Abs 3 verweist für Verlässlichkeit und Eignung auf die §§ 5 und 6) ist nicht eigens modelliert;
+  Berechtigung und Prüfungskommission stehen in `KtnBSFG.Wanderfuehrer`.
 * Die Übergangs- und Schlussbestimmungen (Anlage): Berechtigungen aus früherem Recht gelten weiter, etwa nach der Bergführerordnung
   Autorisierte als Berg- und Schiführer (LGBl Nr 55/1982, Anlage Art V) und Schluchtenführer mit Berufspraxis (LGBl Nr 60/2001). Das Modell
   prüft nur neue Anträge.
