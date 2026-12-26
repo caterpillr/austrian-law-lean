@@ -309,6 +309,10 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/SbgGVBG/Aufloesung.lean"
+      ],
+      "historisch": [
+        "LSB40016151",
+        "LSB40026970"
       ]
     },
     {
