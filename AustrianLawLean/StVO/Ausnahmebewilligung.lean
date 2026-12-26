@@ -163,7 +163,7 @@ def kostenersatzCent (schwertransport : Bool) (kostenCent : Nat) : Nat := if sch
 
 /-- Befund: Für die Nachtfahrt mit frischer Milch genügt, dass sie sich nicht vermeiden lässt; für andere Ware braucht es ein erhebliches öffentliches Interesse. Ein bloßes Interesse reicht für eine Ausnahme nicht, wenn der
     Verkehr wesentlich leidet. -/
-theorem ausnahme_beispiele :
+theorem ausnahmebewilligung_beispiele :
     ausnahmeBewilligbar ja nein nein nein = ja ∧ ausnahmeBewilligbar nein ja nein nein = ja ∧ ausnahmeBewilligbar nein nein nein nein = nein ∧ ausnahmeBewilligbar ja nein ja nein = nein ∧
     ausnahmeBewilligbar ja nein nein ja = nein ∧ ausnahmeBewilligbar offen nein nein nein = offen ∧
     nachtfahrtBewilligbar .beguenstigt ja = ja ∧ nachtfahrtBewilligbar .beguenstigt nein = nein ∧ nachtfahrtBewilligbar (.andere nein) ja = nein ∧ nachtfahrtBewilligbar (.andere ja) ja = ja ∧

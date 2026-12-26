@@ -43,7 +43,7 @@ keiner, der hier hilft.
 ## Befunde
 
 * **Müllabfuhr ohne Parkverbot im Text** (`arbeitsfahrt_beispiele`): Das Gesetz befreit sie vom Halteverbot, nennt aber das Parkverbot nicht, anders als bei Straßendienst und Kanalwartung. Ob das Absicht ist, bleibt `offen`.
-* **Links ausweichen** (`ausweichen_beispiele`): Gegenüber einem Schneepflug auf der linken Fahrbahnseite ist das Ausweichen nach links Pflicht, sonst nach rechts.
+* **Links ausweichen** (`ausweichseite_beispiele`): Gegenüber einem Schneepflug auf der linken Fahrbahnseite ist das Ausweichen nach links Pflicht, sonst nach rechts.
 * **Polizei nicht frei** (`geschlossener_zug_beispiele`): Auch die Straßenaufsicht darf eine Schulklasse nur unterbrechen, wenn es für den Verkehr dringend nötig ist und nichts anderes ausreicht.
 * **Zwölfjährige am Fuhrwerk** (`wirtschaftsfuhre_alter`): Bis 16 dürfen sie nicht auf Vorrangstraßen, nicht an besonders gefährlichen Stellen und nur auf Straßen, die bloß örtlichem Verkehr dienen.
 
@@ -69,7 +69,7 @@ keiner, der hier hilft.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 27, 28, 29, 29a, 30 StVO | `arbeitsfahrt_beispiele`, `ausweichen_beispiele`, `gleise_beispiele`, `kinder_queren_beispiele`, `wirtschaftsfuhre_alter`
+-- Modultabelle: §§ 27, 28, 29, 29a, 30 StVO | `arbeitsfahrt_beispiele`, `ausweichseite_beispiele`, `gleise_beispiele`, `kinder_queren_beispiele`, `wirtschaftsfuhre_alter`
 
 namespace AustrianLawLean.StVO.BesondereBenuetzer
 
@@ -180,7 +180,7 @@ def weitererGefahrenhinweis (warnleuchteEingeschaltet : Bool) (verkehrswichtig l
   if warnleuchteEingeschaltet then nein else Verkehrsverordnung.gefahrenhinweisNoetig verkehrswichtig leichtErkennbar
 
 /-- Befund: Kommt der Schneepflug auf der linken Seite entgegen, weicht man links aus. Platz machen muss man nach § 27 dem Straßendienst, nicht dem Müllauto. -/
-theorem ausweichen_beispiele :
+theorem ausweichseite_beispiele :
     ausweichseite .strassendienst true true = .links ∧ ausweichseite .strassendienst true false = .rechts ∧ ausweichseite .strassendienst false true = .rechts ∧ ausweichseite .muellabfuhr true true = .rechts ∧
     platzMachen .strassendienst true ja = ja ∧ platzMachen .strassendienst true nein = nein ∧ platzMachen .muellabfuhr true ja = nein ∧ platzMachen .strassendienst false ja = nein ∧
     warnleuchteEinschalten .muellabfuhr true true = true ∧ warnleuchteEinschalten .kanalwartung true true = true ∧ warnleuchteEinschalten .strassendienst false true = false ∧ warnleuchteEinschalten .keiner true true = false ∧

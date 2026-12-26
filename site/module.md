@@ -4032,7 +4032,7 @@
 | [`StVO/Autobahn.lean`](AustrianLawLean/StVO/Autobahn.lean) | §§ 44d, 46, 47 StVO | `autobahn_verbote_beispiele`, `rettungsgasse_beispiele`, `autostrasse_beispiele`, `pannenstreifen_freigabe_beispiele` |
 | [`StVO/Behindertenausweis.lean`](AustrianLawLean/StVO/Behindertenausweis.lean) | § 29b StVO | `ausweis_halten_beispiele`, `ausweis_parken_beispiele`, `ausweis_sichtbar_beispiele`, `ausweis_gueltig_beispiele` |
 | [`StVO/BesondereAnlagen.lean`](AustrianLawLean/StVO/BesondereAnlagen.lean) | §§ 8, 8a, 8b StVO | `gehsteig_befahren_beispiele`, `arbeitsfahrt_grenze`, `radstreifen_nur_in_fahrtrichtung`, `tunnel_beispiele` |
-| [`StVO/BesondereBenuetzer.lean`](AustrianLawLean/StVO/BesondereBenuetzer.lean) | §§ 27, 28, 29, 29a, 30 StVO | `arbeitsfahrt_beispiele`, `ausweichen_beispiele`, `gleise_beispiele`, `kinder_queren_beispiele`, `wirtschaftsfuhre_alter` |
+| [`StVO/BesondereBenuetzer.lean`](AustrianLawLean/StVO/BesondereBenuetzer.lean) | §§ 27, 28, 29, 29a, 30 StVO | `arbeitsfahrt_beispiele`, `ausweichseite_beispiele`, `gleise_beispiele`, `kinder_queren_beispiele`, `wirtschaftsfuhre_alter` |
 | [`StVO/Bodenmarkierungen.lean`](AustrianLawLean/StVO/Bodenmarkierungen.lean) | § 9 Abs 1, 3 bis 8 StVO | `sperrlinie_beispiele`, `haltelinie_beispiele`, `pfeil_bindet_auch_falsch_eingeordnete` |
 | [`StVO/Einsatzfahrzeug.lean`](AustrianLawLean/StVO/Einsatzfahrzeug.lean) | §§ 26, 26a, 2 Abs 1 Z 25 StVO | `rotlicht_nur_nach_anhalten`, `blaulicht_rangfolge_beispiele`, `bus_abfahrt_beispiele`, `paketdienst_beispiele` |
 | [`StVO/Fahrmanoever.lean`](AustrianLawLean/StVO/Fahrmanoever.lean) | §§ 10, 13, 14, 20 Abs 1, 2a, 3, 3a, 21, 22 StVO | `umkehren_beispiele`, `lkw_rechtsabbiegen_grenze`, `engstelle_ausweichen_beispiele`, `schulbus_grenze` |
