@@ -432,7 +432,7 @@ theorem folgen_tabelle : Zeile.alle.map folge =
      .ungueltig, .ungueltig, .ungueltig, .nichtEingetragen, .keine, .unwirksam, .zaehltNicht, .nichtVerlassen] := by decide
 
 /-- Die Tabelle erfasst jede Zeile. -/
-theorem alle_vollstaendig (z : Zeile) : z ∈ Zeile.alle := by cases z <;> decide
+theorem formzeilen_vollstaendig (z : Zeile) : z ∈ Zeile.alle := by cases z <;> decide
 
 /-- Bei genau diesen Zeilen genügt schon das gesprochene Wort. -/
 theorem muendlich_genuegt_nur :

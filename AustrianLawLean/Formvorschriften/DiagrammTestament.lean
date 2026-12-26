@@ -114,7 +114,7 @@ theorem unbekannt_pruefen (v : Lage) (h : v.allesSelbstGeschrieben = .offen) : a
   simp [baum, auswerten, fragSelbst, h]
 
 /-- **Satz:** Jedes Blatt ist erreichbar. -/
-theorem baum_jedes_blatt :
+theorem testament_jedes_blatt :
     [(⟨.ja, .ja, .nein, .nein⟩ : Lage), ⟨.ja, .nein, .nein, .nein⟩, ⟨.nein, .nein, .ja, .nein⟩, ⟨.nein, .nein, .nein, .ja⟩,
       ⟨.nein, .nein, .nein, .nein⟩, ⟨.offen, .nein, .nein, .nein⟩].map (auswerten · baum) =
       [.eigenErfuellt, .eigenFehlt, .notarGericht, .zeugenErfuellt, .zeugenFehlt, .pruefen] := by

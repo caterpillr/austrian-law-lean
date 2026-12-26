@@ -80,6 +80,10 @@ Texte bei MRG §§ 53 bis 56 und nicht mehr auffindbare ABGB-Übergangsartikel.
 ## Prüfung
 
 Mutation (`tools/mutiere.py -j 1`): neun kleine Module ohne Überlebende (ein Überlebender in `BAG/Lehrvertrag` mit einem
-ergänzten Satz getötet); Übersicht: @MUT@.
+ergänzten Satz getötet); Übersicht: 604 Mutanten, 542 gültig, 387 getötet,
+155 überlebt, 62 ungültig. Die Überlebenden sind: die schwächeren Vergleichsformen in `stufen` (78), über die die Seite
+nichts behauptet; geänderte Argumente oder Felder in Aufrufen und Hilfswerten, die das Ergebnis der Fachfunktion nicht
+beeinflussen (die übrigen). Ein Satz, der nur die Definition von `noetig` wiederholte, ist durch `muendlich_genuegt_nur`
+ersetzt. Entscheidungsbaum: 23 gültige Mutanten, 22 getötet; überlebt nur die Farbe des Anfangsknotens.
 Seitentest mit 14 absichtlichen Änderungen (Form, Folge, RIS-Nummer, Linktext, Modulpfad, gelöschte Zeile, Zahl im Hinweis,
 Zeugenzahl, Rechtssatznummer, Stand, Überschrift, Bild, Tabellensatz, Bezeichnung im Modul): alle erkannt.

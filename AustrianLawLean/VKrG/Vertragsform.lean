@@ -56,7 +56,7 @@ def kopiePflichtErfuellt (kopieZurVerfuegung unverzueglich : Bool) : Bool := kop
 theorem form_beruehrt_wirksamkeit_nicht : formmangelFolge = .wirksamkeitUnberuehrt := rfl
 
 /-- Ohne Datenträger ist die Pflicht verletzt, ohne unverzügliche Kopie die zweite. -/
-theorem pflichten_beispiele :
+theorem kreditform_pflichten_beispiele :
     erstellungsPflichtErfuellt .nurMuendlich = false ∧ erstellungsPflichtErfuellt .papier = true ∧
     erstellungsPflichtErfuellt .dauerhafterDatentraeger = true ∧
     kopiePflichtErfuellt true false = false ∧ kopiePflichtErfuellt true true = true := by decide

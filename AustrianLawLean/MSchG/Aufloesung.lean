@@ -17,7 +17,7 @@ dass die Person in der Schutzzeit ist, setzt die Funktion voraus. Kündigung und
 `MSchG.Entlassungsschutz`, `MSchG.KarenzSchutz`. Keine Rechtsprechung abgefragt. Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 10 Abs 7 MSchG (einvernehmliche Auflösung in der Schutzzeit nur schriftlich) | `ohne_schriftform_unwirksam`
+-- Modultabelle: § 10 Abs 7 MSchG (einvernehmliche Auflösung in der Schutzzeit nur schriftlich) | `aufloesung_ohne_schriftform_unwirksam`
 
 /-! @nicht-modelliert 10008464/p10/abs1: Kündigungsschutz.
     @nicht-modelliert 10008464/p10/abs1a: Fehlgeburt.
@@ -37,7 +37,7 @@ def einvernehmlich (schriftlich minderjaehrig bescheinigung : Bool) : Option Boo
   if !schriftlich || (minderjaehrig && !bescheinigung) then some false else none
 
 /-- Mündlich ist die einvernehmliche Auflösung unwirksam, Minderjährige brauchen zusätzlich die Bescheinigung. -/
-theorem ohne_schriftform_unwirksam :
+theorem aufloesung_ohne_schriftform_unwirksam :
     einvernehmlich false false true = some false ∧ einvernehmlich true false false = none ∧
     einvernehmlich true true false = some false ∧ einvernehmlich true true true = none := by decide
 
