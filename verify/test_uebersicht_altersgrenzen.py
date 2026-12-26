@@ -39,6 +39,7 @@ SOLL = [
     ("feuerwerkF1", "§ 15 Pyrotechnikgesetz", "NOR40113770", "PyroTG/Altersgrenzen", "edb87ce648"),
     ("pflegeKind", "§ 16 Urlaubsgesetz", "NOR40255835", "UrlG/Pflegefreistellung", "ea0feca987"),
     ("radhelm", "§ 68 Straßenverkehrsordnung", "NOR40276989", "StVO/Alter", "b2daf594c6"),
+    ("fuhrwerkHof", "§ 30 Straßenverkehrsordnung", "NOR12146622", "StVO/BesondereBenuetzer", "1f9f8b811e"),
     ("leichteArbeit", "§ 5a Kinder- und Jugendbeschäftigungsgesetz", "NOR40122532", "KJBG/Altersgrenzen", "815f23d8ef"),
     ("eigenesGeld", "§ 170 ABGB", "NOR40146782", "ABGB/Geschaeftsfaehigkeit", "87bba773a0"),
     ("dienstvertrag", "§ 171 ABGB", "NOR40146783", "ABGB/Geschaeftsfaehigkeit", "74619f2275"),
@@ -89,6 +90,7 @@ SOLL = [
     ("familienbeihilfeAntrag", "§ 10 Familienlastenausgleichsgesetz", "NOR40169865", "FLAG/Familienbeihilfe", "9c2211fbdb"),
     ("rollerHelm", "§ 68a Straßenverkehrsordnung", "NOR40276991", "StVO/Alter", "2d858e731e"),
     ("aufsichtRad", "§ 65 + § 68a Straßenverkehrsordnung", "NOR40276988 NOR40276991", "StVO/Alter", "49369194c2"),
+    ("zugmaschineLangsam", "§ 30 Straßenverkehrsordnung", "NOR12146622", "StVO/BesondereBenuetzer", "1f6f3472d9"),
     ("ausgehzeiten", "neun Jugendschutzgesetze", "", "Jugendschutz/Uebersicht", "7813a35754"),
     ("naechtigung", "§ 26 Salzburger Jugendgesetz + § 16 Tiroler Jugendgesetz", "LSB12014033 LTI40038244", "SJG/Aufenthalt TJG/Aufenthalt", "c8908f330e"),
     ("tierAbgabe", "§ 12 Tierschutzgesetz", "NOR40245985", "TSchG/Hundehaltung", "510cae59c8"),
@@ -185,7 +187,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "64bba12292148ef1"
+REST = "fbea04bd7bd8e4ce"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),

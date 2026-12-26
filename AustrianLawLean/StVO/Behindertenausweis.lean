@@ -74,7 +74,7 @@ inductive Ausweis where
     Einziehung im Einzelfall ist nicht berücksichtigt.
     * @key p29b/abs5
     * @key p29b/abs6/satz1
-    * @key p29b/abs6/satz2 -/
+    * @key p29b/abs6 -/
 def Ausweis.gilt (amTag : Datum) : Ausweis → Wertung
   | .geltend => ja
   | .alt a entspricht =>
@@ -131,14 +131,14 @@ inductive Vorgang where
 
 /-- § 29b Abs 2 und 3: Erlaubt der Ausweis das Stehen an diesem Ort? Im Halteverbot und in zweiter Spur nur für das Ein- und Aussteigen; im Parkverbot, in der Kurzparkzone und in der offenen Fußgängerzone auch länger.
     * @key p29b/abs2/satz1
-    * @key p29b/abs2/litA
-    * @key p29b/abs2/litB
+    * @key p29b/abs2/lita
+    * @key p29b/abs2/litb
     * @key p29b/abs2/s1
     * @key p29b/abs3/satz1
-    * @key p29b/abs3/litA
-    * @key p29b/abs3/litB
-    * @key p29b/abs3/litC
-    * @key p29b/abs3/litD
+    * @key p29b/abs3/lita
+    * @key p29b/abs3/litb
+    * @key p29b/abs3/litc
+    * @key p29b/abs3/litd
     * @key p29b/abs3/s1 -/
 def erlaubtOrt : Ort → Vorgang → Bool
   | .halteUndParkverbot, v | .nichtAmRand, v => v == .einOderAussteigen

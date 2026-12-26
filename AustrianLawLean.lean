@@ -2363,6 +2363,7 @@ import AustrianLawLean.Fragen.Vergnuegungssteuer
 import AustrianLawLean.Fragen.Verjaehrungsfristen
 import AustrianLawLean.Fragen.Verkehrsrecht
 import AustrianLawLean.Fragen.Verkehrsregeln
+import AustrianLawLean.Fragen.Verkehrszeichen
 import AustrianLawLean.Fragen.Vermoegen
 import AustrianLawLean.Fragen.VersammlungUndVerein
 import AustrianLawLean.Fragen.Verschollenheitsfristen
@@ -4663,7 +4664,11 @@ import AustrianLawLean.StVO.Alkohol
 import AustrianLawLean.StVO.AlkoholKontrolle
 import AustrianLawLean.StVO.Alter
 import AustrianLawLean.StVO.Aufstellen
+import AustrianLawLean.StVO.Ausnahmebewilligung
+import AustrianLawLean.StVO.Autobahn
+import AustrianLawLean.StVO.Behindertenausweis
 import AustrianLawLean.StVO.BesondereAnlagen
+import AustrianLawLean.StVO.BesondereBenuetzer
 import AustrianLawLean.StVO.Bodenmarkierungen
 import AustrianLawLean.StVO.Einsatzfahrzeug
 import AustrianLawLean.StVO.Fahrmanoever
@@ -4673,12 +4678,17 @@ import AustrianLawLean.StVO.Geschwindigkeit
 import AustrianLawLean.StVO.HaltenParken
 import AustrianLawLean.StVO.HaltenParkenAllaussagen
 import AustrianLawLean.StVO.Kurzparkzone
+import AustrianLawLean.StVO.Lichtzeichen
+import AustrianLawLean.StVO.Lkwfahrverbot
 import AustrianLawLean.StVO.Schutzweg
 import AustrianLawLean.StVO.Strafen
 import AustrianLawLean.StVO.Ueberholen
 import AustrianLawLean.StVO.Ueberholvorgang
 import AustrianLawLean.StVO.Unfall
+import AustrianLawLean.StVO.Verkehrseinrichtungen
 import AustrianLawLean.StVO.Verkehrsfremd
+import AustrianLawLean.StVO.Verkehrsverordnung
+import AustrianLawLean.StVO.Verkehrszeichen
 import AustrianLawLean.StVO.Vorrang
 import AustrianLawLean.StVO.Vorrangverzicht
 import AustrianLawLean.StVStGermain.Gleichheit

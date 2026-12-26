@@ -39,7 +39,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §31“, „§32“, 
 * **OGH RS0074786** (`ECLI:AT:OGH0002:1973:RS0074786`): Das Gefahrenzeichen verlangt »nicht jedoch unter allen Umständen« langsameres Fahren. **VwGH 0372/62** (Dokumentnummer `JWR_1962000372_19630424X01`): Beim Zeichen „Kinder“ darf man nicht 80 km/h beibehalten, nur weil man gerade keine Kinder sieht.
 * **VwGH Ra 2024/02/0022** (`ECLI:AT:VWGH:2025:RA2024020022.L01`): Ein Tempolimit gilt bis zur Tafel, die das Ende anzeigt. **Ra 2024/02/0106** (`ECLI:AT:VWGH:2025:RA2024020106.L03`): Durch „Ortstafel“ und „Ortsende“ wird es »nicht aufgehoben«.
 * **VwGH 2013/02/0014** (Dokumentnummer `JWR_2013020014_20151120X03`): Bei Strecken über 1 km muss die Länge nur angegeben sein, wenn es »die Verkehrssicherheit« erfordert; früher machte das Fehlen der Tafel das Limit immer unwirksam.
-* **OGH 2 Ob 101/07b** (Dokumentnummer `JJR_20071115_OGH0002_0020OB00101_07B0000_001`): 450 m vor der Zufahrt ist für „Einbiegen nach links verboten“ kein angemessener Abstand mehr.
+* **OGH 2 Ob 101/07b** (Dokumentnummer `JJR_20071115_OGH0002_0020OB00101_07B0000_001`): 450 m vor der Zufahrt ist für das Verbotszeichen gegen das Linksabbiegen kein angemessener Abstand mehr.
 
 ## Befunde
 

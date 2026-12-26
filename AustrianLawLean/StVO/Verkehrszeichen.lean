@@ -35,7 +35,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §50“, „§52“, 
 * **Sattelzug** (`lkw_verbote_beispiele`): Vom Verbot für Lkw mit Anhänger ist er ausgenommen, vom allgemeinen Lkw-Verbot nicht.
 * **Moped beim allgemeinen Fahrverbot** (`schieben_beispiele`): Das Gesetz erlaubt dort nur das Schieben eines Fahrrades. Ob man ein Moped schieben darf, bleibt `offen`.
 * **Voll geladenes Elektroauto** (`halteverbot_zusatztafeln`): Die Ausnahme endet mit dem Ladevorgang, nicht mit dem Wegfahren.
-* **Wechselseitiges Parkverbot am Monatsersten** (`wechselseitig_beispiele`): Nach einem 31. folgen zwei ungerade Tage aufeinander. Das Verbot an ungeraden Tagen dauert dann 48 Stunden.
+* **Wechselseitiges Parkverbot am Monatsersten** (`parkverbot_zeiten_beispiele`): Nach einem 31. folgen zwei ungerade Tage aufeinander. Das Verbot an ungeraden Tagen dauert dann 48 Stunden.
 
 ## Auslegung
 
@@ -63,7 +63,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §50“, „§52“, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 50, 52, 53, 54 StVO | `schieben_beispiele`, `gewichtsangaben_beispiele`, `lkw_verbote_beispiele`, `halteverbot_zusatztafeln`, `wechselseitig_beispiele`, `busspur_beispiele`
+-- Modultabelle: §§ 50, 52, 53, 54 StVO | `schieben_beispiele`, `gewichtsangaben_beispiele`, `lkw_verbote_beispiele`, `halteverbot_zusatztafeln`, `parkverbot_zeiten_beispiele`, `busspur_beispiele`
 
 namespace AustrianLawLean.StVO.Verkehrszeichen
 
@@ -400,7 +400,7 @@ def wechselseitigVerboten (anUngeradenTagen : Bool) (beginnMinute : Nat) (amTag 
   (tag % 2 == 1) == anUngeradenTagen
 
 /-- Befund (Grenzen beidseitig): Ein Parkverbot „Mo bis Fr, 8 bis 18 Uhr“ endet um 18.00 Uhr. Ein Verbot von 22 bis 6 Uhr am Freitag gilt auch Samstag früh. Beim wechselseitigen Verbot an ungeraden Tagen folgt auf den 31. der 1. des nächsten Monats: Das Verbot läuft durch. -/
-theorem wechselseitig_beispiele :
+theorem parkverbot_zeiten_beispiele :
     Verbotszeit.gilt ⟨some (480, 1080), some [0, 1, 2, 3, 4]⟩ ⟨2026, 12, 21⟩ 1079 = true ∧ Verbotszeit.gilt ⟨some (480, 1080), some [0, 1, 2, 3, 4]⟩ ⟨2026, 12, 21⟩ 1080 = false ∧
     Verbotszeit.gilt ⟨some (480, 1080), some [0, 1, 2, 3, 4]⟩ ⟨2026, 12, 21⟩ 479 = false ∧ Verbotszeit.gilt ⟨some (480, 1080), some [0, 1, 2, 3, 4]⟩ ⟨2026, 12, 21⟩ 480 = true ∧
     Verbotszeit.gilt ⟨some (480, 1080), some [0, 1, 2, 3, 4]⟩ ⟨2026, 12, 26⟩ 600 = false ∧
@@ -518,7 +518,7 @@ def einKurvenzeichenGenuegt (abstaendeM : List Nat) : Bool := abstaendeM.all (·
 def zeichenNurAusnahmsweise (ampel : Bool) (besonders schlechtWahrnehmbar : Wertung) : Wertung := oder besonders (und (ofBool ampel) schlechtWahrnehmbar)
 
 /-- Befund (Grenze beidseitig): Die drei Baken stehen etwa 240, 160 und 80 m vor dem Bahnübergang. Für Kurven im Abstand von höchstens 240 m reicht ein Zeichen. -/
-theorem bahnuebergang_beispiele :
+theorem bahnuebergang_tafeln_beispiele :
     bakenabstand 3 = some 240 ∧ bakenabstand 2 = some 160 ∧ bakenabstand 1 = some 80 ∧ bakenabstand 4 = none ∧
     bakenNoetig ja true nein = ja ∧ bakenNoetig ja false nein = nein ∧ bakenNoetig nein true nein = nein ∧ bakenNoetig nein false ja = ja ∧
     Bahnuebergang.mitSchranken.zeichenNoetig = true ∧ (Bahnuebergang.ohneSchranken false false).zeichenNoetig = true ∧ (Bahnuebergang.ohneSchranken true false).zeichenNoetig = false ∧ (Bahnuebergang.ohneSchranken false true).zeichenNoetig = false ∧
@@ -645,7 +645,7 @@ def Fahrstreifentafel.gilt (t : Fahrstreifentafel) (aufDemFahrstreifen linksVorb
 def zufahrtskontrolleTafelBekannt (amTag : Datum) : Bool := (⟨2026, 5, 1⟩ : Datum).le amTag
 
 /-- Befund (Stichtag beidseitig): Ein Tempolimit mit der Tafel für Nässe gilt nur auf nasser Fahrbahn. Die Tafel für die automatische Zufahrtskontrolle gibt es seit 1. Mai 2026. -/
-theorem zusatztafel_beispiele :
+theorem zusatztafel_wetter_beispiele :
     giltBeiFahrbahn false true .nass = true ∧ giltBeiFahrbahn false true .trocken = false ∧ giltBeiFahrbahn false true .schneeOderEis = false ∧ giltBeiFahrbahn true false .schneeOderEis = true ∧ giltBeiFahrbahn true false .nass = false ∧
     giltBeiFahrbahn true true .nass = true ∧ giltBeiFahrbahn true true .trocken = false ∧ giltBeiFahrbahn false false .trocken = true ∧
     Fahrstreifentafel.keine.gilt false false = true ∧ Fahrstreifentafel.nurDieserFahrstreifen.gilt true false = true ∧ Fahrstreifentafel.nurDieserFahrstreifen.gilt false true = false ∧ Fahrstreifentafel.linksDerInsel.gilt false true = true ∧

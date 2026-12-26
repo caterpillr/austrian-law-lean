@@ -28,7 +28,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §45“ und nach § 4
 * **Kein Pickerl für kurz gemietete Autos** (`pickerl_beispiele`): Miete oder Leasing zählt erst ab vier Monaten. Das Dienstauto zählt nur, wenn der Arbeitgeber es zur Privatnutzung überlässt.
 * **Wer im Haus einen Garagenplatz mieten könnte, bekommt unter Umständen kein Pickerl** (`pickerl_garage_beispiele`).
 * **Beschäftigte haben es leichter und schwerer** (`betriebe_beispiele`): Sie müssen dort nicht wohnen, brauchen aber eine Verordnung, die ihre Gruppe nennt.
-* **Ausnahme vom Nachtfahrverbot höchstens sechs Monate** (`dauer_beispiele`), andere Dauerbewilligungen höchstens zwei Jahre.
+* **Ausnahme vom Nachtfahrverbot höchstens sechs Monate** (`bewilligungsdauer_beispiele`), andere Dauerbewilligungen höchstens zwei Jahre.
 
 ## Auslegung
 
@@ -48,7 +48,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §45“ und nach § 4
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 45 StVO | `pickerl_beispiele`, `pickerl_garage_beispiele`, `betriebe_beispiele`, `dauer_beispiele`
+-- Modultabelle: § 45 StVO | `pickerl_beispiele`, `pickerl_garage_beispiele`, `betriebe_beispiele`, `bewilligungsdauer_beispiele`
 
 namespace AustrianLawLean.StVO.Ausnahmebewilligung
 
@@ -132,7 +132,7 @@ def dauerZulaessig (a : Bewilligungsart) (beginn ende : Datum) (keineAenderung :
   und (ofBool (ende.le (Datum.plusMonate beginn a.hoechstMonate))) (match a with | .parken => ja | _ => keineAenderung)
 
 /-- Befund: Eine Dauerbewilligung für Nachtfahrten gilt höchstens sechs Monate, das Parkpickerl höchstens zwei Jahre. -/
-theorem dauer_beispiele :
+theorem bewilligungsdauer_beispiele :
     dauerZulaessig .parken ⟨2026, 12, 1⟩ ⟨2028, 12, 1⟩ nein = ja ∧ dauerZulaessig .parken ⟨2026, 12, 1⟩ ⟨2028, 12, 2⟩ nein = nein ∧
     dauerZulaessig .dauerAbs2 ⟨2026, 12, 1⟩ ⟨2028, 12, 1⟩ ja = ja ∧ dauerZulaessig .dauerAbs2 ⟨2026, 12, 1⟩ ⟨2028, 12, 1⟩ nein = nein ∧
     dauerZulaessig .dauerAbs2a ⟨2026, 12, 1⟩ ⟨2027, 6, 1⟩ ja = ja ∧ dauerZulaessig .dauerAbs2a ⟨2026, 12, 1⟩ ⟨2027, 6, 2⟩ ja = nein ∧ dauerZulaessig .dauerAbs2a ⟨2026, 12, 1⟩ ⟨2027, 6, 1⟩ offen = offen := by

@@ -143,10 +143,11 @@ inductive Haltestelle where
   deriving DecidableEq, Repr
 
 /-- § 38 Abs 1 lit a bis d: Wo muss der Lenker bei Gelb oder Rot anhalten?
-    * @key p38/abs1/litA
-    * @key p38/abs1/litB
-    * @key p38/abs1/litC
-    * @key p38/abs1/litD -/
+    * @key p38/abs1/satz2
+    * @key p38/abs1/lita
+    * @key p38/abs1/litb
+    * @key p38/abs1/litc
+    * @key p38/abs1/litd -/
 def anhaltestelle (haltelinie querungshilfe kreuzung : Bool) : Haltestelle :=
   if haltelinie then .haltelinie else if querungshilfe then .querungshilfe else if kreuzung then .kreuzung else .lichtzeichen
 
@@ -442,8 +443,9 @@ def lichtregelungZulaessig (erforderlich : Wertung) (vonBahnSichtbar eisenbahnbe
 /-- § 41 Abs 1 und 2: Darf das Organ ein Hilfszeichen geben, das von Ampel oder Armzeichen abweicht? Organe der Straßenaufsicht; am Grenzübergang auch die Organe der Grenzabfertigung.
     * @key p41/abs1/satz1
     * @key p41/abs1/satz2
-    * @key p41/abs2/litA
-    * @key p41/abs2/litB -/
+    * @key p41/abs2/satz1
+    * @key p41/abs2/lita
+    * @key p41/abs2/litb -/
 def hilfszeichenErlaubt (strassenaufsicht grenzorganAmGrenzuebergang verkehrGeregelt : Bool) (erforderlich gefahrlosBefolgbar : Wertung) : Wertung :=
   und (ofBool ((strassenaufsicht || grenzorganAmGrenzuebergang) && verkehrGeregelt)) (und erforderlich gefahrlosBefolgbar)
 

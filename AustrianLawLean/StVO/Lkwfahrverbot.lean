@@ -26,7 +26,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §42“ und nach § 4
 
 * **Ein Feiertag am Samstag sperrt den ganzen Tag** (`feiertag_am_samstag`): Am 26. Dezember 2026 gilt das Verbot von 0 bis 24 Uhr, weil Feiertag und Samstag zusammenfallen. Fällt der Feiertag auf einen Freitag, endet das Verbot um 22 Uhr und beginnt erst am Samstag um 15 Uhr wieder.
 * **Um 22 Uhr wechselt das Verbot nur die Art** (`um_22_uhr`): Am Sonntag um 22 Uhr endet das Wochenendverbot, für laute Lastkraftfahrzeuge beginnt das Nachtverbot.
-* **Ein Blumenstrauß genügt** (`ladung_beispiele`): Fährt neben frischem Obst auch andere Ware mit, gilt die Ausnahme nicht.
+* **Ein Blumenstrauß genügt** (`lkw_ladung_beispiele`): Fährt neben frischem Obst auch andere Ware mit, gilt die Ausnahme nicht.
 * **Tiefkühlware darf am Sonntag nicht fahren, frisches Brot schon.**
 
 ## Auslegung
@@ -49,7 +49,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §42“ und nach § 4
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 42 StVO | `feiertag_am_samstag`, `anhaenger_senkt_die_grenze`, `ladung_beispiele`, `nachtverbot_beispiele`
+-- Modultabelle: § 42 StVO | `feiertag_am_samstag`, `anhaenger_senkt_die_grenze`, `lkw_ladung_beispiele`, `nachtverbot_beispiele`
 
 namespace AustrianLawLean.StVO.Lkwfahrverbot
 
@@ -191,7 +191,7 @@ def sattelzug : Fahrzeug := ⟨.sattelkraftfahrzeug, 40000, none⟩
 def sonntagVormittag : Zeitpunkt := ⟨⟨2026, 12, 27⟩, uhr 10 0, false⟩
 
 /-- Befund: Frische Ware darf am Sonntag fahren, Tiefkühlware nicht; fährt andere Ware mit, fällt die Ausnahme weg. An den letzten beiden Samstagen vor Weihnachten darf im Ortsgebiet geliefert werden. -/
-theorem ladung_beispiele :
+theorem lkw_ladung_beispiele :
     wochenendverbot sattelzug sonntagVormittag .frischeLebensmittel true none = nein ∧ wochenendverbot sattelzug sonntagVormittag .frischeLebensmittel false none = ja ∧
     wochenendverbot sattelzug sonntagVormittag .sonst true none = ja ∧ wochenendverbot sattelzug sonntagVormittag .flughafen true none = nein ∧
     wochenendverbot sattelzug sonntagVormittag (.kombinierterVerkehr 65) true none = nein ∧ wochenendverbot sattelzug sonntagVormittag (.kombinierterVerkehr 66) true none = ja ∧
@@ -230,9 +230,9 @@ structure Nachtausnahme where
 /-- § 42 Abs 6 und 7: Ist die Fahrt in der Nacht verboten? Das lärmarme Fahrzeug darf nur fahren, wenn die Bestätigung mitgeführt wird. Die Ausnahmen für das Wochenende gelten hier nicht.
     * @key p42/abs6/satz1
     * @key p42/abs6/satz2
-    * @key p42/abs6/litA
-    * @key p42/abs6/litB
-    * @key p42/abs6/litC
+    * @key p42/abs6/lita
+    * @key p42/abs6/litb
+    * @key p42/abs6/litc
     * @key p42/abs7 -/
 def nachtverbot (f : Fahrzeug) (minute : Nat) (a : Nachtausnahme) : Wertung :=
   if nachtErfasst f && nachtzeit minute then

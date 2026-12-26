@@ -178,12 +178,12 @@ inductive Handlung where
 
 /-- § 46 Abs 4: Ist die Handlung verboten? `zeichenAnders`: Straßenverkehrszeichen oder Bodenmarkierungen ergeben etwas anderes; das zählt nur bei lit a und d.
     * @key p46/abs4/satz1
-    * @key p46/abs4/litA
-    * @key p46/abs4/litB
-    * @key p46/abs4/litC
-    * @key p46/abs4/litD
-    * @key p46/abs4/litE
-    * @key p46/abs4/litF -/
+    * @key p46/abs4/lita
+    * @key p46/abs4/litb
+    * @key p46/abs4/litc
+    * @key p46/abs4/litd
+    * @key p46/abs4/lite
+    * @key p46/abs4/litf -/
 def verboten (h : Halter) (zeichenAnders : Bool) : Handlung → Bool
   | .gegenrichtung => !zeichenAnders
   | .umkehren angeordnet => !angeordnet
