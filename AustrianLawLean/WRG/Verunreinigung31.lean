@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.WRG.ErloeschenBetreten70
 
 /-!
 # Wasserrechtsgesetz 1959: Öl ausgelaufen: Wer muss was tun, wer zahlt? (§ 31)
@@ -48,7 +49,7 @@ Abgefragt am 26. 12. 2026: Justiz `WRG §31` (59 Treffer, zehn gelesen) und mit 
 * **§ 31 Abs 3 Satz 2, VwGH 95/07/0107** (21. 9. 1995, `ECLI:AT:VWGH:1995:1995070107.X02`): »Angelegenheiten des Wasserrechtsgesetzes zählen nicht zum eigenen Wirkungsbereich einer Gemeinde« Zum Rechtsschutz gegen die Anordnung des Bürgermeisters, nicht gerechnet.
 * **§ 31 Abs 3, OGH RS0110310** (`ECLI:AT:OGH0002:1998:RS0110310`): »Bei der Durchführung der erforderlichen Sofortmaßnahmen nach § 31 Abs 3 WRG handelt es sich um einen Anwendungsfall der Ausübung unmittelbarer behördlicher Befehlsgewalt und Zwangsgewalt.« Rechtsnatur, nicht gerechnet; ebenso RS0053659 (`ECLI:AT:OGH0002:1986:RS0053659`).
 * **§ 31 Abs 3, OGH RS0110307** (`ECLI:AT:OGH0002:1998:RS0110307`): »wird der im § 31 Abs 3 WRG normierte öffentlich-rechtliche Anspruch auf Rückersatz der Kosten nicht zu einem zivilrechtlichen Anspruch« Verjährung des Kostenersatzes ist nicht gerechnet. Zum Ersatz durch Dritte nach § 1042 ABGB siehe auch RS0020131 (`ECLI:AT:OGH0002:1986:RS0020131`).
-* **§ 31 Abs 3 und § 72, OGH RS0129070** (`ECLI:AT:OGH0002:2013:RS0129070`): »Somit trifft auch den Liegenschaftseigentümer eine Verpflichtung zur Duldung von gemäß § 31 Abs 3 WRG angeordneten Maßnahmen.« § 72 ist nicht modelliert.
+* **§ 31 Abs 3 und § 72, OGH RS0129070** (`ECLI:AT:OGH0002:2013:RS0129070`): »Somit trifft auch den Liegenschaftseigentümer eine Verpflichtung zur Duldung von gemäß § 31 Abs 3 WRG angeordneten Maßnahmen.« Zu § 72 siehe `duldungDritterBeiMassnahmen`.
 * **§ 31 Abs 4, OGH RS0123498** (`ECLI:AT:OGH0002:2008:RS0123498`): »so tritt die subsidiäre Haftung des Liegenschaftseigentümers (bzw dessen Rechtsnachfolgers) gemäß § 31 Abs 4 WRG erst ein, wenn alle (primär) Verpflichteten nicht herangezogen werden können.« Die Eingabe `Angaben.primaerHeranziehbar` meint: irgendein primär Verpflichteter.
 * **§ 31 Abs 4, VwGH Ro 2014/07/0105** (29. 1. 2015, `ECLI:AT:VWGH:2015:RO2014070105.J03`): »Die subsidiäre Haftung des ursprünglichen Liegenschaftseigentümers nach § 31 Abs 4 WRG 1959 endet, wenn das Liegenschaftseigentum an einen Rechtsnachfolger übergeht.« Deshalb ist der frühere Eigentümer ausgeschlossen (`wrg_frueherer_nie`); ebenso VwGH 2013/07/0164 (`ECLI:AT:VWGH:2014:2013070164.X04`).
 * **§ 31 Abs 3 bis 6, VwGH 2002/07/0043** (27. 6. 2002, `ECLI:AT:VWGH:2002:2002070043.X01`): »kann nur auf Grund der im Zeitpunkt der Erlassung des Auftrages gegebenen Sach- und Rechtslage ergehen.« Maßgeblich ist der Stand bei der Auftragserteilung.
@@ -103,7 +104,6 @@ Abgefragt am 26. 12. 2026: Justiz `WRG §31` (59 Treffer, zehn gelesen) und mit 
 * Die Betriebsanweisung für Tankfahrzeuge (Inhalt der Sofortmaßnahmen), die Verständigungspflichten der StVO, Schadenersatz und Verjährung.
 * @nicht-modelliert p31/abs2/satz3: andere Verständigungs- und Hilfeleistungspflichten bleiben unberührt, ohne eigene Regel
 * @nicht-modelliert p31/abs3a: Umwidmung von Anordnungen in Katastrophenschutzanordnungen
-* @nicht-modelliert p31/abs5/satz2: § 72 ist nicht Teil dieses Pakets
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -231,6 +231,14 @@ inductive Bewilligungsfrage where
     @key p31/abs5/satz1 -/
 def massnahmeBewilligung (tag : Datum) (angeordnetNachAbs3oder4 : Bool) : Option Bewilligungsfrage :=
   if Datum.lt tag stand then none else some (if angeordnetNachAbs3oder4 then .keineNoetig else .nichtGeregelt)
+
+/-- § 31 Abs 5 Satz 2 WRG: Soweit angeordnete oder aufgetragene Maßnahmen Rechte Dritter berühren, gilt § 72 (`ErloeschenBetreten70.duldung72` mit dem Zweck lit e, behördlich angeordnet).
+    `none`: die Maßnahme ist nicht angeordnet (dann regelt Abs 5 nichts) oder der Tag liegt vor der gelesenen Fassung des § 72.
+    @key p31/abs5/satz2 -/
+def duldungDritterBeiMassnahmen (tag : Datum) (angeordnetNachAbs3oder4 : Bool) (wer : ErloeschenBetreten70.Verpflichteter) (was : ErloeschenBetreten70.Handlung72)
+    (unbedingtNotwendig : Wertung) (dauerndOderSubstanz : Bool) (ueberwiegendeVorteile : Wertung) : Option Wertung :=
+  if Datum.lt tag ErloeschenBetreten70.fassung72 || !angeordnetNachAbs3oder4 then none
+  else some (ErloeschenBetreten70.duldung72 .verunreinigungBekaempfen wer was unbedingtNotwendig dauerndOderSubstanz true ueberwiegendeVorteile)
 
 /-- Die Person, gegen die der Anspruch nach Abs 4 gerichtet wird. -/
 inductive Person where
@@ -382,6 +390,15 @@ theorem wrg_altfall_stichtag :
 theorem wrg_altfall_grenze :
     leistungsgrenzeCent 500000 (some 300000) 999999 = 200000 ∧ leistungsgrenzeCent 500000 none 400000 = 100000 ∧ leistungsgrenzeCent 300000 (some 300000) 0 = 0 ∧
     altfallLeistungCent 900000 (leistungsgrenzeCent 500000 (some 300000) 0) = 200000 ∧ altfallLeistungCent 150000 200000 = 150000 := by decide
+
+/-- § 31 Abs 5 Satz 2: Bei angeordneten Maßnahmen dulden Dritte nach § 72; ein dauernder Eingriff braucht überwiegende Vorteile. -/
+theorem wrg_dritte_dulden_nach_72 :
+    duldungDritterBeiMassnahmen ⟨2026, 1, 1⟩ true .grundeigentuemer .betretenBenutzen .ja false .nein = some .ja ∧
+    duldungDritterBeiMassnahmen ⟨2026, 1, 1⟩ true .grundeigentuemer .betretenBenutzen .ja true .ja = some .ja ∧
+    duldungDritterBeiMassnahmen ⟨2026, 1, 1⟩ true .grundeigentuemer .betretenBenutzen .ja true .nein = some .nein ∧
+    duldungDritterBeiMassnahmen ⟨2026, 1, 1⟩ false .grundeigentuemer .betretenBenutzen .ja false .nein = none ∧
+    duldungDritterBeiMassnahmen ⟨2003, 12, 21⟩ true .grundeigentuemer .betretenBenutzen .ja false .nein = none ∧
+    duldungDritterBeiMassnahmen ⟨2003, 12, 22⟩ true .grundeigentuemer .betretenBenutzen .ja false .nein = some .ja := by decide
 
 /-- § 31 Abs 5 Satz 1: nur angeordnete oder aufgetragene Maßnahmen sind ausdrücklich bewilligungsfrei. -/
 theorem wrg_bewilligungsfrei_nur_angeordnet :

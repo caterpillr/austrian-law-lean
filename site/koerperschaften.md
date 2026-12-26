@@ -18,7 +18,7 @@ kundgemachte Text. Stand: 24. Dezember 2026.
 **Was gezählt wird.** „Arten“ sind die Zeilen der Tabellen. „Gezählte Einrichtungen“ ist die Summe der Anzahlen, soweit
 eine bekannt ist. Die Summe mischt sehr Verschiedenes, etwa Gemeinden, Kirchen und Fonds, und ist deshalb keine Zahl
 „aller öffentlichen Einrichtungen“. Arten ohne Zahl (etwa Wassergenossenschaften oder Tourismusverbände) gibt es oft
-vielfach.
+vielfach. Zu Wassergenossenschaften gibt es [Fragen mit Antworten](fragen.html).
 
 **Woher die Angaben stammen.** Die Rechtsform steht wörtlich im Gesetz oder in der Verordnung, mit Link ins
 Rechtsinformationssystem (RIS). Zahlen kommen aus dem Gesetz selbst, sonst aus einer genannten amtlichen Quelle:

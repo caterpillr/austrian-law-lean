@@ -1824,6 +1824,7 @@ def sortier_schluessel(titel: str) -> tuple:
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "GewaesserReinhalten": 4,  # AustrianLawLean/Fragen/GewaesserReinhalten.lean (§§ 30 bis 33 WRG)
+    "ZwangsrechteUndWassergenossenschaft": 3,  # AustrianLawLean/Fragen/ZwangsrechteUndWassergenossenschaft.lean (§§ 60 bis 86 WRG)
     "MitbestimmungImKonzern": 2,  # AustrianLawLean/Fragen/MitbestimmungImKonzern.lean (ArbVG §§ 244 bis 271)
     "BetriebsratInDerPraxis": 2,  # AustrianLawLean/Fragen/BetriebsratInDerPraxis.lean (§§ 43 bis 75 ArbVG)
     "SeBetriebsrat": 2,  # AustrianLawLean/Fragen/SeBetriebsrat.lean
