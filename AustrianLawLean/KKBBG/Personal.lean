@@ -82,9 +82,9 @@ def kinderJeFachkraft (jahr : Nat) (g : Gruppe) : Option Nat :=
     | .tagesstaette => 5
     | _ => if jahr ≤ 2027 then 12 else if jahr ≤ 2029 then 11 else 10)
 
-/-- Zahl der nötigen Fachkräfte für eine Gruppe: `kinder` ist die Zahl ohne die Überziehung nach § 10 Abs 4 (§ 11 Abs 6),
-`ueberzogen` die überzogene Zahl, die beim Schlüssel außer Betracht bleibt. `bestandsgruppe` für lit b vor 2026/27 ohne
-Antwort. -/
+/-- Zahl der nötigen Fachkräfte für eine Gruppe: `kinder` ist die Gesamtzahl, `ueberzogen` davon die Zahl der Überziehung
+nach § 10 Abs 4, die beim Schlüssel außer Betracht bleibt (§ 11 Abs 6). Ob die Gruppe nach § 10 so groß sein darf, prüft die
+Funktion nicht. `bestandsgruppe` für lit b vor 2026/27 ohne Antwort. -/
 def fachkraefte (jahr : Nat) (g : Gruppe) (kinder ueberzogen : Nat) (bestandsgruppe : Bool) : Option Nat :=
   if bestandsgruppe && decide (g = .alterserweitertAbEins) && decide (jahr < 2026) then none
   else (kinderJeFachkraft jahr g).map fun n => (kinder - ueberzogen + (n - 1)) / n

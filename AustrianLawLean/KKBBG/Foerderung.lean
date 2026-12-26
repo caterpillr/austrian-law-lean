@@ -39,7 +39,9 @@ Der Elternbeitragsersatz (§§ 37, 42b) lautet so seit 1. September 2023 (Art. I
 42 und 42d in dieser Fassung gelten seit 1. September 2024 (LGBl. Nr. 56/2024); der Zuschuss nach den §§ 38 und 39 wird seit
 dem Kalenderjahr 2025 je Kalenderjahr gerechnet (Art. II Abs. 5 LGBl. Nr. 56/2024), davor je Kindergartenjahr und als
 Personalkostenzuschuss (Fassung `LKT40017888`, nicht modelliert). Die §§ 39 Abs 3 und 40 Abs 3 treten am 1. September 2027
-in Kraft (LGBl. Nr. 54/2026). Vor dem jeweiligen Beginn antwortet das Modell mit `none`.
+in Kraft (LGBl. Nr. 54/2026). Die Funktionen mit `stichtag` oder `kalenderjahr` antworten vor ihrem Beginn mit `none`; die
+übrigen rechnen nur die Regel der genannten Fassung. Wird kein Antrag nach der neuen Förderung gestellt, wird die alte
+Förderung nach Art. II Abs. 13 LGBl. Nr. 13/2023 längstens bis 31. Dezember 2026 weiter gewährt; diese ist nicht modelliert.
 
 Die Beträge der §§ 38 bis 40 sind nach den §§ 38 Abs 2, 39 Abs 2 und 40 Abs 2 jährlich durch Verordnung an den
 Verbraucherpreisindex anzupassen. Die Verordnung für 2026 (LGBl. Nr. 22/2026, Gesetzesnummer 20001033) ist mit ihren Beträgen
@@ -53,6 +55,9 @@ Abgefragt am 26.12.2026 (Justiz, VwGH, VfGH, LVwG): ‚K-KBBG §36‘ und ‚K-K
 
 ## Lesart
 
+* **Nur öffentliche Einrichtungen.** § 36 Abs 1 fördert „öffentliche Kindergärten oder öffentliche Kindertagesstätten“; private
+  Trägerinnen nur, wenn eine Gemeinde sie nach § 19a Abs 2 heranzieht (§ 36 Abs 3). Alle Funktionen setzen das voraus.
+
 * **Beträge.** Alle Beträge in Cent.
 * **Stundengrenzen.** „höchstens sechs Stunden täglich“ und „mehr als sechs Stunden täglich“ sind als eine Tatsache
   (`mehrAlsSechsStunden`) geführt; wie bei ungleich langen Tagen zu zählen ist, sagt das Gesetz nicht.
@@ -60,9 +65,14 @@ Abgefragt am 26.12.2026 (Justiz, VwGH, VfGH, LVwG): ‚K-KBBG §36‘ und ‚K-K
   dem Wortlaut keine Gruppe im Sinne des Abs 1 vor (`none`); die Nachsicht nach § 41 Abs 2 (fünf Kinder) und ihr Verhältnis zu
   § 39 Abs 3 sind nicht entschieden.
 * **Rundung.** Das Gesetz sagt nicht, wie ein Drittel oder zwei Zwölftel auf Cent zu runden sind; das Modell rundet den
-  verbleibenden Betrag ab.
-* **Frist 30. Juni und 1. April.** Ob sich das Fristende an einem freien Tag verschiebt, hängt vom anwendbaren Recht ab; die
-  Antwort kommt aus `Grundlagen.Fristende.rechtzeitigAvgOderArt5` und ist dort, wo die Regeln auseinandergehen, `offen`.
+  Zuschussbetrag bei der Kürzung um ein Drittel ab; beim Ruhen (§ 41 Abs 3a) und bei den zwei Zwölfteln des § 42d Abs 8 wird
+  der Abzug abgerundet, der verbleibende Betrag also aufgerundet.
+* **Frist 30. Juni und 1. April.** Die Förderung wird privatwirtschaftlich vergeben; die Fristen rechnet das Modell nach der
+  zivilrechtlichen Voreinstellung der Bibliothek (`Grundlagen.Fristende.Fristfunktion.zivilrecht`, Verschiebung an freien
+  Tagen).
+* **§ 39 Abs 3 und § 40 Abs 3 ab 1. September 2027.** Der Zuschuss wird je Kalenderjahr, die Kinderzahl zu Beginn des
+  Kindergartenjahres gezählt; das Modell wendet die Regel nach dem Stichtag an. Ob und wie der sinngemäße Verweis des
+  § 40 Abs 3 Kindergartengruppen trifft, sagt das Gesetz nicht (`none` unter elf Kindern).
 * **Bedarf in den Hauptferien.** § 42d Abs 9 verpflichtet ab 15 Bedarfsmeldungen zu einer Gruppe. Bei weniger Meldungen sagt das
   Gesetz nicht, dass kein Bedarf besteht (`offen`).
 
@@ -79,7 +89,7 @@ Abgefragt am 26.12.2026 (Justiz, VwGH, VfGH, LVwG): ‚K-KBBG §36‘ und ‚K-K
 
 * § 36 Abs 2 lit c, d, e, f und i (Betrieb nach Gesetz und Bewilligung, gleiche Aufnahmebedingungen, kein Entgelt, Entlohnung,
   Fortbildung) als eigene Prüfungen, § 36 Abs 2a, 3 und 4 (private Trägerinnen, Zählung der Feiertage), Abs 5 (Verordnung).
-* § 37 Abs 3 und 4 (Hauptferien, Steuern), § 41 Abs 1 Sätze 2 und 3, Abs 2 Satz 1 und 2, Abs 3 (anteilige Gewährung).
+* § 37 Abs 3 und 4 (Hauptferien, Steuern), § 41 Abs 1 Sätze 2 und 3, Abs 2 Satz 1 und 2, Abs 3 (anteilige Gewährung), Abs 5 (Bonusantrag bis 30. Juni, Auszahlung im September).
 * § 42 (besondere Kindergartenförderung: kein Anspruch), § 42c (Art-15a-Mittel).
 * § 42d Abs 4, 5, 7, 9 Satz 1 und 3, 10 (Unterlagen, Anzeige, Bedarfserhebung).
 * Die Verordnungen zu den Beträgen und die Höhe nach der Kindergartenjahr-Fassung bis 2024.
@@ -93,7 +103,7 @@ namespace AustrianLawLean.KKBBG.Foerderung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (rechtzeitigAvgOderArt5)
+open AustrianLawLean.Grundlagen.Fristende (Fristfunktion argKalender)
 
 /-! ## Elternbeitragsersatz (§ 37) -/
 
@@ -229,31 +239,33 @@ theorem oeffnung_grenzen :
   decide
 
 /-- § 36 Abs 2 lit g: Mindestzeit für die mittelbare pädagogische Tätigkeit in Minuten je Woche für die gruppenführende
-Elementarpädagogin. Im Kindergarten bei Teilzeit zumindest die Hälfte („zumindest 2,5 Stunden“); für die Kindertagesstätte
+Elementarpädagogin. Im Kindergarten (auch Förderkindergarten, § 1 Abs 2 lit b) bei Teilzeit zumindest die Hälfte („zumindest 2,5 Stunden“); für die Kindertagesstätte
 nennt der Text nur eine Zahl. -/
-def mittelbareMinuten (g : Gruppe) (teilzeit : Bool) : Option Nat :=
+def mittelbareMinuten (g : Gruppe) (teilzeit : Bool) : Nat :=
   match g with
-  | .kindergarten => some (if teilzeit then 150 else 300)
-  | .tagesstaette => some 150
-  | .foerderkindergarten => none
+  | .kindergarten | .foerderkindergarten => if teilzeit then 150 else 300
+  | .tagesstaette => 150
 
 theorem mittelbare_beispiele :
-    mittelbareMinuten .kindergarten false = some 300 ∧ mittelbareMinuten .kindergarten true = some 150 ∧
-      mittelbareMinuten .tagesstaette false = some 150 ∧ mittelbareMinuten .foerderkindergarten false = none := by
+    mittelbareMinuten .kindergarten false = 300 ∧ mittelbareMinuten .kindergarten true = 150 ∧
+      mittelbareMinuten .tagesstaette false = 150 ∧ mittelbareMinuten .foerderkindergarten false = 300 := by
   decide
 
-/-- § 36 Abs 2 lit h: Freistellung der Leiterin in Minuten je Woche nach der Zahl der Gruppen; `none` ohne Gruppe. -/
-def freistellungMinuten (gruppen : Nat) : Option Nat :=
-  if gruppen = 0 then none else if gruppen ≤ 2 then some 120 else if gruppen ≤ 5 then some 300 else some 600
+/-- § 36 Abs 2 lit h: Freistellung der Leiterin, „der auch Aufgaben nach § 11 Abs. 1 zweiter und dritter Satz obliegen“, in
+Minuten je Woche nach der Zahl der Gruppen (`mitGruppenaufgaben`; § 13 Abs 1 weist diese Aufgaben in Einrichtungen bis fünf
+Gruppen zu, bei sechs oder mehr ist die Eingabe zu prüfen). `none` ohne Gruppe oder ohne diese Aufgaben: lit h regelt nichts. -/
+def freistellungMinuten (gruppen : Nat) (mitGruppenaufgaben : Bool) : Option Nat :=
+  if gruppen = 0 || !mitGruppenaufgaben then none
+  else if gruppen ≤ 2 then some 120 else if gruppen ≤ 5 then some 300 else some 600
 
 /-- § 36 Abs 2 lit h: der Vertretung gebührt bis zu einem Monat Vertretungszeit das halbe, darüber das ganze Ausmaß. -/
-def vertretungMinuten (gruppen : Nat) (laengerAlsEinMonat : Bool) : Option Nat :=
-  (freistellungMinuten gruppen).map fun m => if laengerAlsEinMonat then m else m / 2
+def vertretungMinuten (gruppen : Nat) (mitGruppenaufgaben laengerAlsEinMonat : Bool) : Option Nat :=
+  (freistellungMinuten gruppen mitGruppenaufgaben).map fun m => if laengerAlsEinMonat then m else m / 2
 
 theorem freistellung_grenzen :
-    freistellungMinuten 2 = some 120 ∧ freistellungMinuten 3 = some 300 ∧ freistellungMinuten 5 = some 300 ∧
-      freistellungMinuten 6 = some 600 ∧ freistellungMinuten 0 = none ∧ vertretungMinuten 4 false = some 150 ∧
-      vertretungMinuten 4 true = some 300 := by
+    freistellungMinuten 2 true = some 120 ∧ freistellungMinuten 3 true = some 300 ∧ freistellungMinuten 5 true = some 300 ∧
+      freistellungMinuten 6 true = some 600 ∧ freistellungMinuten 0 true = none ∧ freistellungMinuten 3 false = none ∧
+      vertretungMinuten 4 true false = some 150 ∧ vertretungMinuten 4 true true = some 300 := by
   decide
 
 /-- § 41 Abs 2 Satz 3: Darf das Land für zwei Jahre von der Mindestzahl absehen? Verlangt ist eine mindestens dreijährige
@@ -390,6 +402,23 @@ theorem alterserweitert_grenzen :
       kindergartensatzAb ⟨2027, 10, 31⟩ ⟨2027, 10, 1⟩ = false ∧ kindergartensatzAb ⟨2027, 11, 1⟩ ⟨2027, 10, 1⟩ = true := by
   decide
 
+/-- § 40 Abs 3 mit § 39 Abs 3 (ab 1. September 2027): der Bonus nach der Kinderzahl. Für Kindertagesstätten wie der Zuschuss;
+für Kindergartengruppen sagt der sinngemäße Verweis nichts Bestimmtes (`none` unter elf Kindern). -/
+def bonusNachKinderzahl (stichtag : Datum) (e : Einrichtung) (kinder betrag : Nat) : Option Nat :=
+  if Datum.lt stichtag ⟨2027, 9, 1⟩ then some betrag
+  else match e with
+    | .kindertagesstaette => nachKinderzahl stichtag kinder betrag
+    | .kindergarten => if 11 ≤ kinder then some betrag else none
+
+/-- Zehn Kinder in der Kindertagesstätte: ab September 2027 zwei Drittel, davor voll. -/
+theorem bonusNachKinderzahl_grenzen :
+    bonusNachKinderzahl ⟨2027, 8, 31⟩ .kindertagesstaette 10 9000 = some 9000 ∧
+      bonusNachKinderzahl ⟨2027, 9, 1⟩ .kindertagesstaette 10 9000 = some 6000 ∧
+      bonusNachKinderzahl ⟨2027, 9, 1⟩ .kindertagesstaette 9 9000 = none ∧
+      bonusNachKinderzahl ⟨2027, 9, 1⟩ .kindergarten 11 9000 = some 9000 ∧
+      bonusNachKinderzahl ⟨2027, 9, 1⟩ .kindergarten 10 9000 = none := by
+  decide
+
 /-! ## Auszahlung, Ruhen und Anträge (§ 41) -/
 
 /-- § 41 Abs 4: die monatliche Zahlung: Elternbeitragsersatz und ein Zwölftel des Zuschusses. -/
@@ -406,7 +435,8 @@ theorem zahlung_beispiele :
 
 /-- § 41 Abs 1: Antrag „bis spätestens 30. Juni für das folgende Kalenderjahr“; `jahr` ist das geförderte Jahr. -/
 def antragRechtzeitig (jahr : Nat) (antrag : Datum) : Wertung :=
-  rechtzeitigAvgOderArt5 ⟨jahr - 1, 6, 30⟩ antrag
+  if jahr ≤ 2000 ∨ antrag.jahr < 2000 then .offen
+  else (Fristfunktion.zivilrecht.ende (argKalender .offen) (Datum.toTag ⟨jahr - 1, 6, 30⟩)).rechtzeitig antrag.toTag
 
 /-- 30. Juni 2027 ist ein Mittwoch: am selben Tag rechtzeitig, am 1. Juli nicht. -/
 theorem antrag_grenzen :
@@ -440,7 +470,9 @@ def kuerzungAnzuwenden (bedarfsmeldungen : Nat) (gruppeInFerien : Bool) : Wertun
   if gruppeInFerien then .nein else if 15 ≤ bedarfsmeldungen then .ja else .offen
 
 /-- § 42d Abs 6 Satz 1: Antrag bis spätestens 1. April des Jahres. -/
-def hortAntragRechtzeitig (jahr : Nat) (antrag : Datum) : Wertung := rechtzeitigAvgOderArt5 ⟨jahr, 4, 1⟩ antrag
+def hortAntragRechtzeitig (jahr : Nat) (antrag : Datum) : Wertung :=
+  if jahr < 2000 ∨ antrag.jahr < 2000 then .offen
+  else (Fristfunktion.zivilrecht.ende (argKalender .offen) (Datum.toTag ⟨jahr, 4, 1⟩)).rechtzeitig antrag.toTag
 
 theorem hort_beispiele :
     hortSumme 2 = 5504408 ∧ hortSumme 3 = 7466850 ∧ hortGruppeGenuegt false 15 = true ∧
