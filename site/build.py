@@ -1831,6 +1831,7 @@ FRAGEN_GRUPPE = {
     "SchaetzungUndZeugenImSteuerverfahren": 5,  # AustrianLawLean/Fragen/SchaetzungUndZeugenImSteuerverfahren.lean (BAO §§ 161 bis 203a)
     "BetraegeDesJahres": 2,  # AustrianLawLean/Fragen/BetraegeDesJahres.lean
     "WahlenLandGemeinde": 7,  # AustrianLawLean/Fragen/WahlenLandGemeinde.lean
+    "KollektivvertragUndBetrieb": 2,  # AustrianLawLean/Fragen/KollektivvertragUndBetrieb.lean
     "Schutzgebiete": 3,  # AustrianLawLean/Fragen/Schutzgebiete.lean (Nationalparks, Naturschutzgebiete)
     "JagdGrundstueck": 4,  # AustrianLawLean/Fragen/JagdGrundstueck.lean (Jagd auf eigenem Grund, Gastkarte)
     "Feiertage": 2,  # AustrianLawLean/Fragen/Feiertage.lean
@@ -1961,6 +1962,7 @@ FRAGEN_GRUPPE = {
     "VersicherungFeuer": 4,  # AustrianLawLean/Fragen/VersicherungFeuer.lean
     "VersicherungPraemie": 4,  # AustrianLawLean/Fragen/VersicherungPraemie.lean
     "VersicherungHaftpflichtRechtsschutz": 4,  # AustrianLawLean/Fragen/VersicherungHaftpflichtRechtsschutz.lean
+    "VersicherungLebenKranken": 4,  # AustrianLawLean/Fragen/VersicherungLebenKranken.lean
     "VersicherungSchaden": 4,  # AustrianLawLean/Fragen/VersicherungSchaden.lean
     "VersicherungTierTransport": 4,  # AustrianLawLean/Fragen/VersicherungTierTransport.lean
     "Versicherungsvertrag": 4,  # AustrianLawLean/Fragen/Versicherungsvertrag.lean

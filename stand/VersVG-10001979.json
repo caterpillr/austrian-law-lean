@@ -2917,6 +2917,556 @@
         "NOR12026593",
         "NOR12037698"
       ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "169",
+      "dokumentnummer": "NOR12026607",
+      "hash": "sha256:da861285fc3727774f6f7befb525ddfefaa2618469452a1ec741dfd84f832332",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Leben.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "164",
+      "dokumentnummer": "NOR40138468",
+      "hash": "sha256:6d2949c600f95f9007548b028b7a79acdc07873931f2bf321cec2602d406eb5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Leben.lean"
+      ],
+      "historisch": [
+        "NOR12026600",
+        "NOR12037704"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "170",
+      "dokumentnummer": "NOR12026608",
+      "hash": "sha256:38293be7531bb28606775146dfa96ec4e87d84cdb0c0279c454bfa22abca24ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Leben.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "159",
+      "dokumentnummer": "NOR40200793",
+      "hash": "sha256:3c844bc4c15dd4c447bbab7597a372f7e94c7b4d2ca0e24d20f37a1472d3e93b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Leben.lean",
+        "AustrianLawLean/Fragen/VersicherungLebenKranken.lean"
+      ],
+      "historisch": [
+        "NOR12026595"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "164a",
+      "dokumentnummer": "NOR12026601",
+      "hash": "sha256:186c6ef28b4323c24e06eebfcff79446942f239cc3b0a71ba5f424ec81da1d4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Leben.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "160",
+      "dokumentnummer": "NOR12026596",
+      "hash": "sha256:120486a08e7028cb2568abefbb86fd42e59938a003c7124845ce9742d1388bd8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Leben.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "163",
+      "dokumentnummer": "NOR12037703",
+      "hash": "sha256:a4c5abb538411bc39e76406773951882c4f160d603c1cd64c8f3ba1b1221aa1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Leben.lean"
+      ],
+      "historisch": [
+        "NOR12026599"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "171",
+      "dokumentnummer": "NOR12026609",
+      "hash": "sha256:cb84b9d3ff93de2abdb11a0e63385d59948a2963ac914c8cf57e6ee54fef7a07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Leben.lean",
+        "AustrianLawLean/Fragen/VersicherungLebenKranken.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "162",
+      "dokumentnummer": "NOR12026598",
+      "hash": "sha256:7247dce131c6eaede9f04dc16b637ed597b3574a662e4552155a3832dd0bfc60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Leben.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "178",
+      "dokumentnummer": "NOR40204676",
+      "hash": "sha256:857c3327097683203926f94a34e93857766072b1a086ddca980f8163f0ae656a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Leben.lean",
+        "AustrianLawLean/VersVG/Rueckkauf.lean"
+      ],
+      "historisch": [
+        "NOR12026617",
+        "NOR12037710",
+        "NOR40138471"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "161",
+      "dokumentnummer": "NOR12026597",
+      "hash": "sha256:8d7bba9965b46cc7ea8bff110741cd6569ba8a6276a8cb935b91dfcf7b76aea2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Leben.lean",
+        "AustrianLawLean/Fragen/VersicherungLebenKranken.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "168",
+      "dokumentnummer": "NOR12026606",
+      "hash": "sha256:daee1bc4937b66e8685f876461309155fef444707b6830ff03a9d1e2c2e23684",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Bezugsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "177a",
+      "dokumentnummer": "NOR12026616",
+      "hash": "sha256:609f9b367e26b68bd4c6acce722c3ef19a451965c88fc616339ecfdd603233db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Bezugsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "177",
+      "dokumentnummer": "NOR40119970",
+      "hash": "sha256:dd44ee326755e1caca63378079f28dc75dc8283614dbc18fd3a7d8e9a458762f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Bezugsrecht.lean"
+      ],
+      "historisch": [
+        "NOR12026615"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "166",
+      "dokumentnummer": "NOR12026604",
+      "hash": "sha256:6da2891d1626534c70981654f6a9f3d32f3bb340449ce97177afc43e4c961358",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Bezugsrecht.lean",
+        "AustrianLawLean/Fragen/VersicherungLebenKranken.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "167",
+      "dokumentnummer": "NOR40200795",
+      "hash": "sha256:1148be59ba3e7e3bd8650078f6a8d2f9f5f40b99895c4f8f536b6775f3791fee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Bezugsrecht.lean"
+      ],
+      "historisch": [
+        "NOR12026605"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "176",
+      "dokumentnummer": "NOR40244231",
+      "hash": "sha256:5ebde5c2ad62fae87265497e3c31793e293becfe07860d3c242596fc2aafdc12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rueckkauf.lean",
+        "AustrianLawLean/VersVG/RuecktrittLeben.lean",
+        "AustrianLawLean/Fragen/VersicherungLebenKranken.lean"
+      ],
+      "historisch": [
+        "NOR12037709",
+        "NOR40058546",
+        "NOR40078523",
+        "NOR40078881",
+        "NOR40138470",
+        "NOR40204675"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "175",
+      "dokumentnummer": "NOR12037708",
+      "hash": "sha256:261dcfb52638da75e8496e3d906d08f28d189d9fee8f1a599c0e760e5b9fb974",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rueckkauf.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "165",
+      "dokumentnummer": "NOR12026602",
+      "hash": "sha256:88f1771496fbf66476abe624dcd7d16afbfef8cf24891e5d7a9994925e94bd00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rueckkauf.lean",
+        "AustrianLawLean/Fragen/VersicherungLebenKranken.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "165a",
+      "dokumentnummer": "NOR40200794",
+      "ausser_kraft": "2018-12-31",
+      "dateien": [
+        "AustrianLawLean/VersVG/RuecktrittLeben.lean",
+        "AustrianLawLean/Fragen/VersicherungLebenKranken.lean"
+      ],
+      "historisch": [
+        "NOR12026603",
+        "NOR12039291",
+        "NOR40052489",
+        "NOR40078521",
+        "NOR40138469",
+        "NOR40168845"
+      ],
+      "notiz": "aufgehoben durch BGBl. I Nr. 51/2018, gilt nach § 191c Abs 22 weiter für Verträge bis Ende 2018"
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "173",
+      "dokumentnummer": "NOR12037706",
+      "hash": "sha256:742ccdd2fee0cbb0f9b151d5795d6fe6a1b8d4195dcaefc6c1e0f14c93268dae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rueckkauf.lean",
+        "AustrianLawLean/Fragen/VersicherungLebenKranken.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "174",
+      "dokumentnummer": "NOR40078522",
+      "hash": "sha256:e5c2a7040a228089c41a88733335876314184c105ed49a2fff10d491bc378f4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rueckkauf.lean"
+      ],
+      "historisch": [
+        "NOR12037707"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "172",
+      "dokumentnummer": "NOR12037705",
+      "hash": "sha256:3a5da952755f170c9a2e84c2f396fcae66c0ff5dbf62a0ee7903408298cb8e11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rueckkauf.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "178d",
+      "dokumentnummer": "NOR12037714",
+      "hash": "sha256:dff2a9000765fbd08fe787d58eeb1f2bc0101b44c87f947dc82daf5c00b8f39f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Kranken.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "178c",
+      "dokumentnummer": "NOR40138472",
+      "hash": "sha256:ee2b89e5fcb212a9104b19dcb746545dd969aeeac714e9dd975f70358a1d365b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Kranken.lean"
+      ],
+      "historisch": [
+        "NOR12037713",
+        "NOR12038777"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "178l",
+      "dokumentnummer": "NOR12037722",
+      "hash": "sha256:2d2420b42e7b5b17999aa34ec99bf72ba0e04e7909c4294f1ac926e954c1d9f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Kranken.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "178i",
+      "dokumentnummer": "NOR12037719",
+      "hash": "sha256:153f86d642ef88bfdac54591da0df4c0151b2c747890d5a1bb08a4b1039529bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Kranken.lean",
+        "AustrianLawLean/Fragen/VersicherungLebenKranken.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "178k",
+      "dokumentnummer": "NOR12037721",
+      "hash": "sha256:8f9bff159a3854eb936ebd0a206c113c6f20e5314ad9ed257dd8b745e4f9a363",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Kranken.lean",
+        "AustrianLawLean/Fragen/VersicherungLebenKranken.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "178b",
+      "dokumentnummer": "NOR40078524",
+      "hash": "sha256:3ab3411ff22adf20c301a4eb31d58c136a6c9dddfb8cf61d911bf231a251de6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Kranken.lean"
+      ],
+      "historisch": [
+        "NOR12037712"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "178n",
+      "dokumentnummer": "NOR40078525",
+      "hash": "sha256:980e9ac1f42d1c6520632da7f7619958aed3e8c267503652dc5edac2e955a832",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Kranken.lean"
+      ],
+      "historisch": [
+        "NOR12037724"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "178e",
+      "dokumentnummer": "NOR12037715",
+      "hash": "sha256:43e235728899eb35336e25e071c1ab25ac7b00fb7ae542ee142ce1914ecadd82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Kranken.lean",
+        "AustrianLawLean/Fragen/VersicherungLebenKranken.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "178j",
+      "dokumentnummer": "NOR12037720",
+      "hash": "sha256:ace695fc1de7486acff24bd3a59edb758cc92a1ade3d8b674b1d97ecc1f5ccc4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Kranken.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "178a",
+      "dokumentnummer": "NOR12037711",
+      "hash": "sha256:8be972786f0c923e716aea1870126f70b0d266e6b7bce9aa31930678f9ce48ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Kranken.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "178m",
+      "dokumentnummer": "NOR12037723",
+      "hash": "sha256:a2ab28f7a54676c3d12d29a49591694372f45e38240e7ae77ea72f74e98ca11f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/KrankenAnpassung.lean",
+        "AustrianLawLean/Fragen/VersicherungLebenKranken.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "178h",
+      "dokumentnummer": "NOR12037718",
+      "hash": "sha256:14642579aa867ecc4a5048bfc1e751830dd18215a0f98629e5046bb154bd1903",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/KrankenAnpassung.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "178f",
+      "dokumentnummer": "NOR12037716",
+      "hash": "sha256:3a0e764b9a52938ce30f0e676042f91740d77f8c768f438f442aad76d90cd4d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/KrankenAnpassung.lean",
+        "AustrianLawLean/Fragen/VersicherungLebenKranken.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "178g",
+      "dokumentnummer": "NOR40144621",
+      "hash": "sha256:e2326bdfed827247f3b8e232282b4e106ef5293fb6df45ae0b6ce2f512121696",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/KrankenAnpassung.lean"
+      ],
+      "historisch": [
+        "NOR12037717",
+        "NOR40018144",
+        "NOR40022167"
+      ]
     }
   ],
   "judikatur": [
@@ -4490,6 +5040,303 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/VersVG/Rechtsschutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §159",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Leben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §160",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Leben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §161",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Leben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §162",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Leben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §163",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Leben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §164",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Leben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §164a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Leben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §169",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Leben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §170",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Leben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §171",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Leben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §178",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Leben.lean",
+        "AustrianLawLean/VersVG/Rueckkauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §166",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Bezugsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §167",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Bezugsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §168",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Bezugsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §177",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Bezugsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §177a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Bezugsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §165",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rueckkauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §172",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rueckkauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §173",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rueckkauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §174",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rueckkauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §175",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rueckkauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §176",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rueckkauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §108g",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Rueckkauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §178a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Kranken.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §178b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Kranken.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §178c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Kranken.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §178d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Kranken.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §178e",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Kranken.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §178i",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Kranken.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §178j",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Kranken.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §178k",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Kranken.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §178l",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Kranken.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §178n",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Kranken.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §178f",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/KrankenAnpassung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §178g",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/KrankenAnpassung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §178h",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/KrankenAnpassung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §178m",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/KrankenAnpassung.lean"
       ]
     }
   ]
