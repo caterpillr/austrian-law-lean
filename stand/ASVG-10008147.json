@@ -944,6 +944,73 @@
         "AustrianLawLean/ASVG/Kindeseigenschaft.lean"
       ],
       "notiz": "Waisenpension"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "823",
+      "dokumentnummer": "NOR40279636",
+      "hash": "sha256:12d04c5eb524db7022f4ad4d307e530f5cbafe9a13c16cf64ab541f48954b942",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pensionsanpassung2027.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "108h",
+      "dokumentnummer": "NOR40270809",
+      "hash": "sha256:3e59b3538faf49f0e69f4bc7424968a5db26d1d7d202e6f7eb2b884271159b07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pensionsanpassung2027.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40188778",
+      "hash": "sha256:c6c3b2d94cd045df05471cd4f7ed65f114b940d4098c9045fb4c194ea0b37c48",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pflichtversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "31c",
+      "dokumentnummer": "NOR40279628",
+      "hash": "sha256:36f181bcdd02d368519d44cbf023b339aa7e78ce9444ee79a49a9322968bea32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ASVG/RezeptgebuehrAufwertung.lean"
+      ],
+      "notiz": "Abs 2 und 3 (Service-Entgelt)"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "471f",
+      "dokumentnummer": "NOR40172563",
+      "hash": "sha256:a87a0159e06f41445c532d9b8d2722fa5f831019ae84f8ddb429b42e988c3bc0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pflichtversicherung.lean"
+      ],
+      "notiz": "mehrfache geringfügige Beschäftigung"
     }
   ],
   "judikatur": [

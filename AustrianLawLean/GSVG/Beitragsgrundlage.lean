@@ -184,7 +184,8 @@ def hbgMonat (hbgTag : Nat) : Nat := 35 * hbgTag
 def hbgMonat2026 : Nat := hbgMonat ASVG.Beitragsgrundlage.hbgTag2026
 
 /-- Die Höchstbeitragsgrundlage 2027 je Beitragsmonat in Cent: das 35fache der täglichen nach § 108 Abs 3
-    ASVG ab 1. Jänner 2027 (`az`: Aufwertungszahl 2027 in Tausendsteln, nicht kundgemacht, Parameter). -/
+    ASVG ab 1. Jänner 2027 (`az`: Aufwertungszahl 2027 in Tausendsteln, Parameter; kundgemacht seit BGBl. II Nr. 386/2026:
+    1,046, Höchstbeitragsgrundlage 8 645 Euro). -/
 def hbgMonat2027 (az : Nat) : Nat := hbgMonat (100 * ASVG.Beitragsgrundlage.hbg2027Euro az)
 
 /-- Klemmt einen Monatsbetrag in Cent zwischen Mindest- und Höchstbeitragsgrundlage (§ 25 Abs 4 und 5

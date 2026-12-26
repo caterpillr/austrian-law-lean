@@ -88,16 +88,41 @@ import AustrianLawLean.WaffG.Dokumente
 import AustrianLawLean.Jugendschutz
 import AustrianLawLean.ZDG.Dauer
 import AustrianLawLean.ZLPV.Mindestalter
+import AustrianLawLean.WrFFG.Besuchspflicht
+import AustrianLawLean.BgldKBBG.Besuchspflicht
+import AustrianLawLean.KKBBG.Besuchspflicht
+import AustrianLawLean.SbgKBBG.Besuchspflicht
+import AustrianLawLean.StmkKBBG.Besuchspflicht
+import AustrianLawLean.TKBG.Besuchspflicht
+import AustrianLawLean.VbgKBBG.Besuchspflicht
+import AustrianLawLean.Jugendschutz.Uebersicht
+import AustrianLawLean.SJG.Aufenthalt
+import AustrianLawLean.TJG.Aufenthalt
+import AustrianLawLean.TSchG.Hundehaltung
+import AustrianLawLean.OoeHHG.Hundehaltung
+import AustrianLawLean.WrTHG.Hundefuehrschein
+import AustrianLawLean.BgldLSG.Hundehaltung
+import AustrianLawLean.SbgLSG.Hundehaltung
+import AustrianLawLean.KtnBStG.Bestimmung
+import AustrianLawLean.SbgLBG.Bestimmung
+import AustrianLawLean.StmkLBG.Angehoerige
+import AustrianLawLean.WKJHG.JungeErwachsene
+import AustrianLawLean.StKJHG.JungeErwachsene
+import AustrianLawLean.TKJHG.JungeErwachsene
+import AustrianLawLean.KKJHG.JungeErwachsene
 
 /-!
 # Was gilt ab welchem Geburtstag: die Zeilen der Übersichtsseite
 
 Fassung: RIS, geltende Fassungen am 25. Dezember 2026 (Dokumentnummern der herangezogenen Paragraphen gegen den Stand abgeglichen:
-unverändert; Stichtag: § 223 Abs 2 ASVG, `NOR40134256`). Die Wortlaute stehen in den jeweils importierten Modulen. Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+unverändert; Stichtag: § 223 Abs 2 ASVG, `NOR40134256`). Die Zeilen zu Kindergartenpflicht, Ausgehzeiten, Übernachten, Tieren,
+Hunden, Bestattung und Jugendhilfe sind am 26. Dezember 2026 gegen den Stand abgeglichen (unverändert). Die Wortlaute stehen in den jeweils importierten Modulen. Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Jede Zeile der Tabelle „Altersgrenzen“ der Webseite ist ein Wert von `Zeile`. Das Alter steht einmal (`alter`), der Zeitpunkt einmal
 (`beginn`); zu jeder Zeile beweist ein Satz, dass die Fachfunktion des jeweiligen Moduls genau an diesem Alter wechselt (`wirkt_ab`
-für die Zeilen, die nur vom Alter abhängen, sonst ein eigener Satz je Zeile). Die Test-Datei vergleicht die Seite mit diesem Modul.
+für die Zeilen, die nur vom Alter abhängen, sonst ein eigener Satz je Zeile; bei der Bestattung nennen die Module nur „volljährig“ ohne
+Zahl). Die Seite gliedert die Zeilen in sechs Abschnitte (`abschnitt`, `abschnitte_ergeben_alle`, `anzahl_…`) und nennt je Zeile ein
+Thema (`thema`). Die Test-Datei vergleicht die Seite mit diesem Modul.
 
 ## Befunde
 
@@ -125,8 +150,8 @@ dann neu zu prüfen.
 
 ## Nicht modelliert
 
-* Alterswerte im Landesrecht außer Landtags- und Gemeindewahl, Jugendschutz, Kindergartenpflicht (dort nur Niederösterreich und Oberösterreich
-  gebunden), Feuerwehr, Jagd- und Fischerkarte sowie die Wiener Wettregel (Höchstalter und
+* Alterswerte im Landesrecht außer Landtags- und Gemeindewahl, Jugendschutz, Kindergartenpflicht (alle neun Länder nur an einem
+  Beispielkind, `kindergarten_alle_neun`; das allgemeine Beginnjahr nur für Niederösterreich und Oberösterreich), Feuerwehr, Jagd- und Fischerkarte sowie die Wiener Wettregel (Höchstalter und
   Berufsjägerausbildung stehen nur in den Einzelmodulen); die Bedingungen der einzelnen Rechte neben dem Alter (sie
   stehen in den Einzelmodulen).
 
@@ -205,6 +230,10 @@ inductive Zeile
   | volksbegehren
   | rollerHelm
   | aufsichtRad
+  | ausgehzeiten
+  | naechtigung
+  | tierAbgabe
+  | hundHalten
   | l17
   | wehrpflicht
   | privatpilot
@@ -240,12 +269,15 @@ inductive Zeile
   | mitversicherungOhneGrund
   | nachtruhe
   | unterhaltsvorschuss
+  | hundGefaehrlich
+  | bestattung
   | berufsreife
   | motorradAVorbesitz
   | jungerErwachsenerEnde
   | lkw
   | waffenKategorieC
   | linienpilot
+  | jugendhilfeEnde
   | motorradADirekt
   | bus
   | familienbeihilfeEnde
@@ -341,6 +373,10 @@ def alter : Zeile → Nat
   | .volksbegehren => 16
   | .rollerHelm => 16
   | .aufsichtRad => 16
+  | .ausgehzeiten => 16
+  | .naechtigung => 16
+  | .tierAbgabe => 16
+  | .hundHalten => 16
   | .l17 => 17
   | .wehrpflicht => 17
   | .privatpilot => 17
@@ -376,12 +412,15 @@ def alter : Zeile → Nat
   | .mitversicherungOhneGrund => 18
   | .nachtruhe => 18
   | .unterhaltsvorschuss => 18
+  | .hundGefaehrlich => 18
+  | .bestattung => 18
   | .berufsreife => 19
   | .motorradAVorbesitz => 20
   | .jungerErwachsenerEnde => 21
   | .lkw => 21
   | .waffenKategorieC => 21
   | .linienpilot => 21
+  | .jugendhilfeEnde => 21
   | .motorradADirekt => 24
   | .bus => 24
   | .familienbeihilfeEnde => 24
@@ -489,6 +528,7 @@ def beginn : Zeile → Beginn
   | .radhelm => .umGeburtstag
   | .ebikeHelm => .umGeburtstag
   | .rollerHelm => .umGeburtstag
+  | .jugendhilfeEnde => .umGeburtstag
   | .nachtruhe => .umGeburtstag
   | .unterhaltsvorschuss => .umGeburtstag
   | _ => .geburtstag
@@ -498,7 +538,7 @@ def nurAlter : Zeile → Bool
   | .ungeboren | .kindergartenpflicht | .schulbeginn | .grundwehrdienstEnde | .behandlung | .schutz207b | .wehrpflicht | .schulpflichtEnde | .ausbildungspflichtEnde
   | .alkohol | .waehlenEU | .waehlenLandtag | .gemeindeWaehlen | .gemeindeWaehlbar | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
   | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte
-  | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radfahrausweis | .pflegeSpital | .radAllein | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .betriebsratWaehlbar | .gewerbe | .beamte | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss => false
+  | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radfahrausweis | .pflegeSpital | .radAllein | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .betriebsratWaehlbar | .gewerbe | .beamte | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung => false
   | _ => true
 
 /-- Ein Kind im Alter `n` in Ausbildung, ohne Hochschule. -/
@@ -570,6 +610,15 @@ def wirkt : Zeile → Nat → Bool
       Wahlen.Uebersicht.gemeindeWaehlt l (.mitHauptwohnsitz n .oesterreich)
   | .gemeindeWaehlbar, n => Landesverfassung.Tabelle.alleLaender.all fun l =>
       Wahlen.Uebersicht.gemeindeWaehlbar l (.mitHauptwohnsitz n .oesterreich)
+  | .ausgehzeiten, n => Landesverfassung.Tabelle.alleLaender.all fun l =>
+      Jugendschutz.erlaubteZeit l n (Grundlagen.Uhrzeit.um 3 0)
+  | .naechtigung, n => decide (SJG.naechtigungVerboten n false .offen = .nein) && !TJG.naechtigungVerboten n false false false
+  | .tierAbgabe, n => !TSchG.Hundehaltung.abgabeVerstoss n false
+  | .hundHalten, n => decide (OoeHHG.Hundehaltung.mindestalterHalter ≤ n) && WrTHG.Hundefuehrschein.zulassung n true
+  | .hundGefaehrlich, n => decide (BgldLSG.Hundehaltung.mindestalterAuffaellig ≤ n)
+  | .jugendhilfeEnde, n => decide (18 ≤ n) && !StKJHG.JungeErwachsene.jungerErwachsener n &&
+      !TKJHG.JungeErwachsene.jungerErwachsener n && !KKJHG.JungeErwachsene.jungerErwachsener n &&
+      !WKJHG.JungeErwachsene.jungerErwachsener n
   | _, _ => false
 
 /-- Die Zeilen zum Fliegen und zu Drohnen. -/
@@ -592,11 +641,47 @@ theorem flug_ab (z : Zeile) (h : istFlug z = true) (n : Nat) : wirkt z n = true 
   · exact decide_eq_true_iff
   · exact decide_eq_true_iff
 
+/-- Die am 26. 12. 2026 ergänzten Zeilen mit eigener Altersfunktion. -/
+def istNachgetragen : Zeile → Bool
+  | .ausgehzeiten | .naechtigung | .tierAbgabe | .hundHalten | .hundGefaehrlich | .jugendhilfeEnde => true
+  | _ => false
+
+/-- Ausgehzeiten, Übernachten, Haustiere, Hunde und Jugendhilfe wechseln an dem Alter, das die Tabelle nennt. -/
+theorem nachgetragen_ab (z : Zeile) (h : istNachgetragen z = true) (n : Nat) : wirkt z n = true ↔ alter z ≤ n := by
+  cases z <;> simp [istNachgetragen] at h <;> simp only [wirkt, alter]
+  · have e : ∀ l, Jugendschutz.erlaubteZeit l n (Grundlagen.Uhrzeit.um 3 0) = decide (16 ≤ n) := by
+      intro l
+      rw [Jugendschutz.Uebersicht.ausgehzeit_tabelle]
+      by_cases h16 : 16 ≤ n
+      · simp [h16, show ¬ n < 12 by omega, show ¬ n < 14 by omega, show ¬ n < 16 by omega]
+      · have h16' : n < 16 := by omega
+        by_cases h12 : n < 12
+        · simp only [h12, ↓reduceIte, h16, decide_false]; cases l <;> decide
+        · by_cases h14 : n < 14
+          · simp only [h12, h14, ↓reduceIte, h16, decide_false]; cases l <;> decide
+          · simp only [h12, h14, h16', ↓reduceIte, h16, decide_false]; cases l <;> decide
+    simp [e, Landesverfassung.Tabelle.alleLaender]
+  · by_cases h16 : 16 ≤ n
+    · simp [SJG.naechtigungVerboten, TJG.naechtigungVerboten, h16, show ¬ n < 16 by omega]
+    · by_cases h14 : n < 14
+      · simp [SJG.naechtigungVerboten, TJG.naechtigungVerboten, h16, h14]
+      · simp [SJG.naechtigungVerboten, TJG.naechtigungVerboten, h16, h14, show n < 16 by omega]
+  · simp [TSchG.Hundehaltung.abgabeVerstoss]
+  · simp [OoeHHG.Hundehaltung.mindestalterHalter, WrTHG.Hundefuehrschein.zulassung]
+    exact decide_eq_true
+  · simp only [BgldLSG.Hundehaltung.mindestalterAuffaellig]
+    exact decide_eq_true_iff
+  · simp [StKJHG.JungeErwachsene.jungerErwachsener, TKJHG.JungeErwachsene.jungerErwachsener,
+      KKJHG.JungeErwachsene.jungerErwachsener, WKJHG.JungeErwachsene.jungerErwachsener]
+    omega
+
 /-- **Hauptsatz:** Jede Zeile, die nur vom Alter abhängt, wechselt genau an dem Alter, das die Tabelle nennt. -/
 theorem wirkt_ab (z : Zeile) (h : nurAlter z = true) (n : Nat) : wirkt z n = true ↔ alter z ≤ n := by
   by_cases hf : istFlug z = true
   · exact flug_ab z hf n
-  cases z <;> simp [nurAlter] at h <;> simp [istFlug] at hf <;> simp only [wirkt, alter] <;> (try exact Altersgrenzen.erreicht_iff_schwelle _ n)
+  by_cases hn : istNachgetragen z = true
+  · exact nachgetragen_ab z hn n
+  cases z <;> simp [nurAlter] at h <;> simp [istFlug] at hf <;> simp [istNachgetragen] at hn <;> simp only [wirkt, alter] <;> (try exact Altersgrenzen.erreicht_iff_schwelle _ n)
   · simp [RelKEG.Kindererziehung.anzuhoeren]
   · simp [RelKEG.Kindererziehung.umerziehungNurMitWillen]
   · simp [PassG.Ausstellung.ohnePapillarlinien]
@@ -653,6 +738,122 @@ theorem wirkt_ab (z : Zeile) (h : nurAlter z = true) (n : Nat) : wirkt z n = tru
           ASVG.Kindeseigenschaft.ausbildungsGrund, und, oder, ofBool, h18, h27] <;> omega
   · simp [StudFG.Beihilfe.altersgrenzeEingehalten, StudFG.Beihilfe.grundgrenze]
 
+/-! ## Abschnitte nach Alter und Themen -/
+
+/-- Alle Zeilen der Tabelle in der Reihenfolge der Seite. -/
+def alleZeilen : List Zeile :=
+  [.ungeboren, .karenz, .familienbeihilfeStufe, .kindergartenpflicht, .schulbeginn, .genehmigtesGeschaeft,
+   .fischerkarte, .elternteilzeit, .radfahrausweis, .religionAnhoeren, .pflegeSpital, .religionNichtGegenWillen,
+   .fingerabdruck, .radAllein, .feuerwerkF1, .pflegeKind, .radhelm, .leichteArbeit, .eigenesGeld, .dienstvertrag,
+   .notarTestament, .religionSelbst, .behandlung, .deliktsfaehig, .strafmuendig, .verwaltungsstraf, .passSelbst,
+   .schutzUnmuendige, .alleinflugSegel, .verfahrenSelbst, .abstammungAuskunft, .idAustria, .piercing, .kindersitz,
+   .staatsbuergerschaft, .ebikeHelm, .moped, .jugendlich, .schulpflichtEnde, .paragleiter, .feuerwehr,
+   .integrationskurs, .waehlenNR, .waehlenEU, .waehlenLandtag, .gemeindeWaehlen, .motorradA1, .traktor,
+   .vergehenPrivileg, .schutz207b, .alkohol, .segelschein, .fernpilot, .jagdkarte, .tattoo, .schoenheit, .feuerwerkF2,
+   .betriebsratWaehlen, .volksbegehren, .rollerHelm, .aufsichtRad, .ausgehzeiten, .naechtigung, .tierAbgabe,
+   .hundHalten, .l17, .wehrpflicht, .privatpilot, .sozialjahr, .volljaehrig, .lehrvertrag, .eigenhaendigTestament,
+   .ehe, .waehlbarNR, .auto, .motorradA2, .lkwC1, .spielbank, .tabak, .schusswaffe, .drohneBetreiber, .berufspilot,
+   .betriebsratWaehlbar, .gewerbe, .beamte, .lebendspende, .sterbeverfuegung, .keimzellspende, .spitalsbeitrag,
+   .feuerwerkF3, .solarium, .landtagWaehlbar, .gemeindeWaehlbar, .wetten, .ausbildungspflichtEnde, .arbeitsschutzEnde,
+   .familienbeihilfeGrund, .mitversicherungOhneGrund, .nachtruhe, .unterhaltsvorschuss, .hundGefaehrlich, .bestattung,
+   .berufsreife, .motorradAVorbesitz, .jungerErwachsenerEnde, .lkw, .waffenKategorieC, .linienpilot, .jugendhilfeEnde,
+   .motorradADirekt, .bus, .familienbeihilfeEnde, .familienbeihilfeBehindert, .waffenbesitzkarte, .adoption,
+   .arbeitslosUnter25, .geschworene, .sterilisation, .mitversicherungEnde, .waisenpensionEnde, .mediator, .verjaehrung,
+   .studienbeihilfe, .bundespraesident, .zivildienstEnde, .grundwehrdienstEnde, .schulbeihilfe, .arbeitslos39,
+   .ivfFrau, .eizellenDritter, .wehrpflichtEnde, .arbeitslos52, .ivfPartner, .schwerarbeit, .regelpensionFrauen,
+   .korridor, .regelpensionMaenner, .geschworeneEnde, .beamteRuhestand]
+
+/-- Jede Zeile steht in `alleZeilen`, und zwar genau einmal. -/
+theorem alleZeilen_vollstaendig (z : Zeile) : z ∈ alleZeilen := by cases z <;> decide
+
+theorem alleZeilen_nodup : alleZeilen.Nodup := by decide +kernel
+
+/-- Die Abschnitte der Seite. -/
+inductive Abschnitt
+  | bis13
+  | mit14
+  | von15bis17
+  | mit18
+  | von19bis28
+  | ab30
+  deriving DecidableEq, Repr
+
+/-- Alle Abschnitte in der Reihenfolge der Seite. -/
+def Abschnitt.alle : List Abschnitt := [.bis13, .mit14, .von15bis17, .mit18, .von19bis28, .ab30]
+
+/-- In welchem Abschnitt eine Zeile steht; die Grenzen folgen allein aus `alter`. -/
+def abschnitt (z : Zeile) : Abschnitt :=
+  if alter z ≤ 13 then .bis13
+  else if alter z = 14 then .mit14
+  else if alter z ≤ 17 then .von15bis17
+  else if alter z = 18 then .mit18
+  else if alter z ≤ 28 then .von19bis28
+  else .ab30
+
+/-- Die Zeilen eines Abschnitts in der Reihenfolge der Seite. -/
+def zeilenIn (a : Abschnitt) : List Zeile := alleZeilen.filter fun z => abschnitt z == a
+
+/-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
+theorem anzahl_bis13 : (zeilenIn .bis13).length = 18 := by decide +kernel
+
+/-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
+theorem anzahl_mit14 : (zeilenIn .mit14).length = 18 := by decide +kernel
+
+/-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
+theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 33 := by decide +kernel
+
+/-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
+theorem anzahl_mit18 : (zeilenIn .mit18).length = 33 := by decide +kernel
+
+/-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
+theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 20 := by decide +kernel
+
+/-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
+theorem anzahl_ab30 : (zeilenIn .ab30).length = 17 := by decide +kernel
+
+/-- Die Abschnitte hintereinander sind genau die Tabelle: Jede Grenze steht in genau einem Abschnitt, keine fehlt, und die
+Reihenfolge bleibt. -/
+theorem abschnitte_ergeben_alle : Abschnitt.alle.flatMap zeilenIn = alleZeilen := by decide +kernel
+
+/-- Die Themen der Spalte „Thema“. -/
+inductive Thema
+  | familieRecht
+  | schuleAusbildung
+  | arbeit
+  | verkehr
+  | gesundheitKoerper
+  | waehlenStaat
+  | freizeit
+  | geldPension
+  deriving DecidableEq, Repr
+
+/-- Das Thema jeder Zeile (jede Zeile ist einzeln zugeordnet). -/
+def thema : Zeile → Thema
+  | .ungeboren | .genehmigtesGeschaeft | .religionAnhoeren | .religionNichtGegenWillen | .eigenesGeld |
+    .notarTestament | .religionSelbst | .deliktsfaehig | .strafmuendig | .verwaltungsstraf | .schutzUnmuendige |
+    .verfahrenSelbst | .abstammungAuskunft | .vergehenPrivileg | .schutz207b | .volljaehrig | .eigenhaendigTestament |
+    .ehe | .bestattung | .jungerErwachsenerEnde | .jugendhilfeEnde | .adoption | .verjaehrung => .familieRecht
+  | .kindergartenpflicht | .schulbeginn | .schulpflichtEnde | .integrationskurs | .lehrvertrag |
+    .ausbildungspflichtEnde | .berufsreife => .schuleAusbildung
+  | .karenz | .elternteilzeit | .pflegeSpital | .pflegeKind | .leichteArbeit | .dienstvertrag | .jugendlich |
+    .betriebsratWaehlen | .sozialjahr | .berufspilot | .betriebsratWaehlbar | .gewerbe | .beamte | .arbeitsschutzEnde |
+    .nachtruhe | .linienpilot | .mediator => .arbeit
+  | .radfahrausweis | .radAllein | .radhelm | .kindersitz | .ebikeHelm | .moped | .motorradA1 | .traktor | .rollerHelm |
+    .aufsichtRad | .l17 | .auto | .motorradA2 | .lkwC1 | .motorradAVorbesitz | .lkw | .motorradADirekt | .bus => .verkehr
+  | .behandlung | .piercing | .tattoo | .schoenheit | .tabak | .lebendspende | .sterbeverfuegung | .keimzellspende |
+    .spitalsbeitrag | .solarium | .sterilisation | .ivfFrau | .eizellenDritter | .ivfPartner => .gesundheitKoerper
+  | .fingerabdruck | .passSelbst | .idAustria | .staatsbuergerschaft | .waehlenNR | .waehlenEU | .waehlenLandtag |
+    .gemeindeWaehlen | .volksbegehren | .wehrpflicht | .waehlbarNR | .landtagWaehlbar | .gemeindeWaehlbar |
+    .geschworene | .bundespraesident | .zivildienstEnde | .grundwehrdienstEnde | .wehrpflichtEnde | .geschworeneEnde => .waehlenStaat
+  | .fischerkarte | .feuerwerkF1 | .alleinflugSegel | .paragleiter | .feuerwehr | .alkohol | .segelschein | .fernpilot |
+    .jagdkarte | .feuerwerkF2 | .ausgehzeiten | .naechtigung | .tierAbgabe | .hundHalten | .privatpilot | .spielbank |
+    .schusswaffe | .drohneBetreiber | .feuerwerkF3 | .wetten | .hundGefaehrlich | .waffenKategorieC |
+    .waffenbesitzkarte => .freizeit
+  | .familienbeihilfeStufe | .familienbeihilfeGrund | .mitversicherungOhneGrund | .unterhaltsvorschuss |
+    .familienbeihilfeEnde | .familienbeihilfeBehindert | .arbeitslosUnter25 | .mitversicherungEnde |
+    .waisenpensionEnde | .studienbeihilfe | .schulbeihilfe | .arbeitslos39 | .arbeitslos52 | .schwerarbeit |
+    .regelpensionFrauen | .korridor | .regelpensionMaenner | .beamteRuhestand => .geldPension
+
 /-! ## Zeilen, die noch von anderem abhängen -/
 
 /-- § 19a Abs 1 NÖ KG 2006 und § 3a Oö. KBBG: Das verpflichtende Kindergartenjahr beginnt in dem Jahr, in dem das Kind 5 wird
@@ -666,6 +867,22 @@ theorem kindergarten_jahr (geb : Datum) :
   split
   · exact Or.inl rfl
   · exact Or.inr rfl
+
+/-- Kindergartenpflicht in allen neun Ländern: Ein am 15. März 2021 geborenes Kind mit Hauptwohnsitz im Land, ohne Ausnahme,
+ist im Jahr seines fünften Geburtstags (2026) besuchspflichtig. -/
+theorem kindergarten_alle_neun :
+    let geb : Datum := ⟨2021, 3, 15⟩
+    let j := geb.jahr + alter .kindergartenpflicht
+    BgldKBBG.Besuchspflicht.pflichtig ⟨true, geb, true, false⟩ j = .ja ∧
+    KKBBG.Besuchspflicht.pflichtig ⟨true, true, false⟩ = true ∧
+    NOeKGG.Pflichtjahr.ersterPflichtjahr geb = j ∧
+    OoeKBBG.Kindergartenpflicht.ersterPflichtjahr geb = j ∧
+    SbgKBBG.Besuchspflicht.pflicht ⟨true, geb, false, false⟩ = .beginntIn j ∧
+    StmkKBBG.Besuchspflicht.pflicht ⟨true, geb, false, false⟩ = .beginntIn j ∧
+    TKBG.Besuchspflicht.besuchspflichtig ⟨true, true, true⟩ = true ∧
+    VbgKBBG.Besuchspflicht.besuchspflichtig ⟨5, true, false, false⟩ = true ∧
+    WrFFG.Besuchspflicht.pflichtig ⟨true, geb, false, false⟩ j = .ja := by
+  decide +kernel
 
 /-- § 20 WG 2001: Der Grundwehrdienst muss vor dem 35. Geburtstag erstmals angetreten werden. -/
 theorem grundwehrdienst_ab (g a : Datum) :

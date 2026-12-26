@@ -67,7 +67,10 @@ Sonderzahlungen im Jahr prüft der Aufrufer.
 
 * **Die Formel, nicht die Tabelle:** Die vom Justizministerium kundgemachten Existenzminimum-Tabellen
   sind nicht abgeschrieben. Das Modell rechnet nach § 291a Abs 1 bis 5 aus dem Richtsatz als
-  Parameter (`richtsatz2026` = 1 308,39 Euro, BGBl. II Nr. 263/2025).
+  Parameter (`richtsatz2026` = 1 308,39 Euro, BGBl. II Nr. 263/2025; `richtsatz2027` = 1 351,57 Euro,
+  BGBl. II Nr. 386/2026 vom 23. Dezember 2026,
+  https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_386/BGBLA_2026_II_386.html, abgerufen am
+  26. Dezember 2026).
 * **Mehr Bezug, nie weniger pfändbar, nie weniger Freibetrag (`pfaendbar_monoton`,
   `freibetrag_monoton`):** Ein höherer Bezug lässt den pfändbaren Betrag und den unpfändbaren
   Freibetrag nie sinken; der Freibetrag ist nie größer als der Bezug (`freibetrag_le`).
@@ -122,6 +125,9 @@ def abrunden (schritt x : Nat) : Nat := x / schritt * schritt
 /-- Der Ausgleichszulagenrichtsatz für alleinstehende Personen 2026 in Cent (§ 293 Abs 1 lit a
     sublit bb ASVG, BGBl. II Nr. 263/2025): 1 308,39 Euro. Wird jedes Jahr angepasst (Parameter). -/
 def richtsatz2026 : Nat := 130839
+
+/-- Der Richtsatz für 2027 (BGBl. II Nr. 386/2026; § 823 Abs 5 ASVG): 1 351,57 Euro. -/
+def richtsatz2027 : Nat := 135157
 
 /-- Der Richtsatz für 2025 (BGBl. II Nr. 417/2024): 1 273,99 Euro. -/
 def richtsatz2025 : Nat := 127399

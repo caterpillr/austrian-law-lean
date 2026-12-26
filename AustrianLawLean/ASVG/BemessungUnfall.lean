@@ -104,9 +104,9 @@ Beträge der Unfallversicherung: Die Sonderregel der Pensionserhöhung 2026 (§ 
 bis 2 500 Euro, darüber 67,50 Euro) betrifft nur die Pensionserhöhung, nicht diese Beträge. Die
 Beträge 2026 sind die Beträge 2025 mal 1,027, auf Cent gerundet (kaufmännisch; `festbetraege_2026_aus_2025`
 rechnet es für alle sieben Beträge nach; die Rundung nennt § 108 Abs 6 nur als „auf Cent zu runden“).
-Für 2027 steht der Anpassungsfaktor fest (1,034, BGBl. II Nr. 308/2026), die Beträge für 2027 sind aber
-am 6. Dezember 2026 noch nicht kundgemacht (die Anmerkungen zu § 181b nennen 2027 nicht); sie werden
-nicht hochgerechnet.
+Für 2027 steht der Anpassungsfaktor fest (1,034, BGBl. II Nr. 308/2026), die Beträge für 2027 waren am
+6. Dezember 2026 noch nicht kundgemacht; seit BGBl. II Nr. 386/2026 (23. Dezember 2026) sind sie es (etwa § 181b
+lit a: 13 880,45 Euro). Das Modul setzt sie nicht ein.
 
 ## Rechtsprechung
 
@@ -548,7 +548,7 @@ example :
   decide
 
 /-- Anpassungsfaktor 2027 (1,034): ein fester Betrag von 100 000 Cent ergäbe 103 400 Cent (nur als
-    Rechenbeispiel, die Beträge 2027 sind nicht kundgemacht). -/
+    Rechenbeispiel; die Beträge 2027 stehen seit BGBl. II Nr. 386/2026 fest). -/
 example : aufwerten anpassungsfaktor2027 100000 = 103400 := by decide
 
 end AustrianLawLean.ASVG.BemessungUnfall
