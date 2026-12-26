@@ -77,9 +77,10 @@ theorem wien_grenze_1_september :
     pflichtig ⟨true, ⟨2020, 9, 2⟩, false, false⟩ 2026 = .ja := by
   decide
 
-/-- Ohne Hauptwohnsitz in Wien oder mit Ausnahme besteht keine Pflicht. -/
+/-- Ohne Hauptwohnsitz in Wien, als Schulkind oder mit Ausnahme besteht keine Pflicht. -/
 theorem wien_ohne_pflicht :
     pflichtig ⟨false, ⟨2020, 8, 31⟩, false, false⟩ 2025 = .nein ∧
+    pflichtig ⟨true, ⟨2020, 8, 31⟩, true, false⟩ 2025 = .nein ∧
     pflichtig ⟨true, ⟨2020, 8, 31⟩, false, true⟩ 2025 = .nein := by
   decide
 
