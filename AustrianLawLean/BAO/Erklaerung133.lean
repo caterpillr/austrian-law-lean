@@ -153,7 +153,7 @@ theorem bao_erklaerungspflicht_quellen :
 def bao_formGewahrt (vordruckAufgelegt vordruckVerwendet aufZugelassenemWegEingereicht : Bool) : Bool :=
   !vordruckAufgelegt || vordruckVerwendet || aufZugelassenemWegEingereicht
 
-theorem bao_form_beispiele :
+theorem bao_erklaerungsform_beispiele :
     bao_formGewahrt true false false = false ∧ bao_formGewahrt true true false = true ∧
     bao_formGewahrt true false true = true ∧ bao_formGewahrt false false false = true := by decide
 
