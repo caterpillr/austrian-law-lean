@@ -59,7 +59,7 @@ Rechtsmittelverfahren, die Frist des § 198a ist keine solche.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 198–200 BAO (Abgabenbescheid, Zahlungsaufforderung, vorläufige Festsetzung) | `bao_formlos_grenze`, `bao_bestreiten_gilt_als_antrag`, `bao_bestreiten_zu_spaet`, `bao_bestreitungsfrist_wochenende`, `bao_vorlaeufig_beispiele`, `bao_bescheidinhalt_beispiele`
+-- Modultabelle: §§ 198–200 BAO (Abgabenbescheid, Zahlungsaufforderung, vorläufige Festsetzung) | `bao_formlos_grenze`, `bao_bestreiten_gilt_als_antrag`, `bao_bestreiten_zu_spaet`, `bao_bestreitungsfrist_wochenende`, `bao_vorlaeufig_beispiele`, `bao_abgabenbescheid_inhalt_beispiele`
 
 namespace AustrianLawLean.BAO.Festsetzung198
 
@@ -245,7 +245,7 @@ theorem bao_vorlaeufig_beispiele :
     endgueltigZustaendig true = .zuletztZustaendige ∧ endgueltigZustaendig false = .fuerVorlaeufigenZustaendige := by
   decide
 
-theorem bao_bescheidinhalt_beispiele :
+theorem bao_abgabenbescheid_inhalt_beispiele :
     faelligkeitAnzugeben true false false = true ∧ faelligkeitAnzugeben false false false = false ∧
     faelligkeitAnzugeben true true true = false ∧ faelligkeitAnzugeben true true false = true ∧
     faelligkeitAnzugeben true false true = true ∧ spruchVollstaendig true true false true false = true ∧
