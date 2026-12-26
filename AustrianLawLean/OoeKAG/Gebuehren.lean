@@ -144,10 +144,12 @@ theorem pflegetage_bei_ueberstellung :
   decide +kernel
 
 /-- § 51 Abs 3: Ist ein Tag der Wochenbettpflege (ab der Entbindung gezählt, Tag 1 = erster) noch mit dem Entbindungspauschale
-abgegolten? Bis zu insgesamt zehn Tage. @key 10000568/p51/abs3 -/
-def imEntbindungspauschale (wochenbetttag : Nat) : Bool := decide (1 ≤ wochenbetttag ∧ wochenbetttag ≤ 10)
+abgegolten? Bis zu insgesamt zehn Tage. `none` für den Tag 0, den es nicht gibt. @key 10000568/p51/abs3 -/
+def imEntbindungspauschale (wochenbetttag : Nat) : Option Bool :=
+  if wochenbetttag = 0 then none else some (decide (wochenbetttag ≤ 10))
 
-theorem pauschale_grenze : imEntbindungspauschale 10 = true ∧ imEntbindungspauschale 11 = false := by decide
+theorem ooekag_pauschale_grenze :
+    imEntbindungspauschale 10 = some true ∧ imEntbindungspauschale 11 = some false ∧ imEntbindungspauschale 0 = none := by decide
 
 /-- Wessen Aufenthalt eine Begleitperson begleitet. -/
 inductive Begleitfall where
@@ -195,7 +197,7 @@ theorem ambulanz_faelle :
 def anteilTraeger (stichtag : Datum) (honorarCent : Nat) : Option Rat :=
   if Datum.lt stichtag ⟨2015, 7, 1⟩ then none else some ((honorarCent : Rat) * 31 / 100)
 
-theorem anteil_beispiel : anteilTraeger ⟨2015, 7, 1⟩ 100000 = some 31000 ∧ anteilTraeger ⟨2015, 6, 30⟩ 100000 = none := by
+theorem ooekag_anteil_beispiel : anteilTraeger ⟨2015, 7, 1⟩ 100000 = some 31000 ∧ anteilTraeger ⟨2015, 6, 30⟩ 100000 = none := by
   decide +kernel
 
 /-! ## Wer zahlt (§ 55) -/
@@ -265,10 +267,10 @@ theorem unterhaltspflichtige_faelle :
 
 /-- § 56 Abs 1: Ist eine Zahlung an `zahlung` innerhalb der zwei Wochen? Ab welchem Tag sie zählen (Vorschreibung oder Zustellung der
 Rechnung), sagt der Satz nicht, und ob ein Ende am Wochenende oder Feiertag verschoben wird, auch nicht; wo die Lesarten auseinander
-gehen, `offen`. Vor dem 1. Jänner 2014 `offen`.
+gehen, `offen`. Eine Zustellung vor der Vorschreibung ist eine unmögliche Angabe (`offen`). Vor dem 1. Jänner 2014 `offen`.
 @key 10000568/p56/abs1 -/
 def zahlungRechtzeitig (vorschreibung zustellung zahlung : Datum) : Wertung :=
-  if Datum.lt vorschreibung ⟨2014, 1, 1⟩ then .offen
+  if Datum.lt vorschreibung ⟨2014, 1, 1⟩ || Datum.lt zustellung vorschreibung then .offen
   else
     let a := rechtzeitigMitOderOhneVerschiebung (Datum.plusTage vorschreibung 14) zahlung
     let b := rechtzeitigMitOderOhneVerschiebung (Datum.plusTage zustellung 14) zahlung
@@ -290,12 +292,13 @@ theorem zinsen_erst_nach_sechs_wochen :
       zinsenAm ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ true = some false ∧ zinsenAm ⟨2013, 12, 31⟩ ⟨2014, 3, 1⟩ false = none := by
   decide +kernel
 
-theorem zahlung_faelle :
+theorem ooekag_zahlung_faelle :
     zahlungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = .ja ∧
       zahlungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = .nein ∧
       zahlungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 4⟩ ⟨2026, 3, 18⟩ = .offen ∧
       zahlungRechtzeitig ⟨2026, 3, 7⟩ ⟨2026, 3, 7⟩ ⟨2026, 3, 22⟩ = .offen ∧
-      zahlungRechtzeitig ⟨2013, 12, 31⟩ ⟨2014, 1, 2⟩ ⟨2014, 1, 3⟩ = .offen := by decide +kernel
+      zahlungRechtzeitig ⟨2013, 12, 31⟩ ⟨2014, 1, 2⟩ ⟨2014, 1, 3⟩ = .offen ∧
+      zahlungRechtzeitig ⟨2026, 3, 9⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 10⟩ = .offen := by decide +kernel
 
 /-- § 56 Abs 2: Darf eine Vorauszahlung verlangt werden? Nicht von unbemittelten oder nach § 145 ASVG eingewiesenen Personen, die in die
 allgemeine Gebührenklasse aufgenommen werden. @key 10000568/p56/abs2 -/
@@ -320,7 +323,7 @@ inductive Zahlungsplan where
 /-- Ist die unbezahlte Forderung am `heute` nach Abs 4 vollstreckbar, also die maßgebende Frist abgelaufen? Vor dem 1. Jänner 2014
 `offen`. @key 10000568/p56/abs4 -/
 def vollstreckbar (vorschreibung zustellung heute : Datum) : Zahlungsplan → Wertung := fun p =>
-  if Datum.lt vorschreibung ⟨2014, 1, 1⟩ then .offen
+  if Datum.lt vorschreibung ⟨2014, 1, 1⟩ || Datum.lt zustellung vorschreibung then .offen
   else match p with
     | .keiner => (zahlungRechtzeitig vorschreibung zustellung heute).nicht
     | .erstreckt e => (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage e 14) heute).nicht
@@ -332,15 +335,17 @@ theorem vollstreckbar_faelle :
       vollstreckbar ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 6, 13⟩ (.erstreckt ⟨2026, 5, 29⟩) = .ja ∧
       vollstreckbar ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 6, 14⟩ (.erstreckt ⟨2026, 5, 30⟩) = .offen ∧
       vollstreckbar ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 16⟩ (.teilzahlungVersaeumt ⟨2026, 4, 1⟩) = .ja ∧
-      vollstreckbar ⟨2013, 12, 31⟩ ⟨2014, 1, 2⟩ ⟨2014, 3, 3⟩ .keiner = .offen := by decide +kernel
+      vollstreckbar ⟨2013, 12, 31⟩ ⟨2014, 1, 2⟩ ⟨2014, 3, 3⟩ .keiner = .offen ∧
+      vollstreckbar ⟨2026, 3, 9⟩ ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ (.erstreckt ⟨2026, 4, 1⟩) = .offen := by decide +kernel
 
 /-! ## Einspruch (§ 56 Abs 7) -/
 
 /-- § 56 Abs 7 Satz 1: Ist ein schriftlicher Einspruch an `eingebracht` rechtzeitig? Zwei Wochen ab Zustellung; am Wochenende oder
-Feiertag `offen` (Verschiebung nicht geregelt). Vor dem 1. Jänner 2014 `offen`.
+Feiertag `offen` (Verschiebung nicht geregelt). Ein Einspruch vor der Zustellung: `offen` (dazu sagt Satz 1 nichts). Vor dem
+1. Jänner 2014 `offen`.
 @key 10000568/p56/abs7 -/
 def einspruchRechtzeitig (zustellung eingebracht : Datum) : Wertung :=
-  if Datum.lt zustellung ⟨2014, 1, 1⟩ then .offen
+  if Datum.lt zustellung ⟨2014, 1, 1⟩ || Datum.lt eingebracht zustellung then .offen
   else rechtzeitigMitOderOhneVerschiebung (Datum.plusTage zustellung 14) eingebracht
 
 /-- § 56 Abs 7 Satz 2 und 3: Ist die Zahlungsverpflichtung endgültig festgelegt? Erst nach Ablauf der Frist und nur, wenn in ihr kein
@@ -353,12 +358,13 @@ def endgueltig (fristAbgelaufen : Bool) (rechtzeitigerEinspruch : Wertung) : Wer
 /-- Ausgewiesen: entfaltet nur die Definition. -/
 theorem vor_fristablauf_nie_endgueltig (w : Wertung) : endgueltig false w = .nein := rfl
 
-theorem einspruch_faelle :
+theorem ooekag_einspruch_faelle :
     einspruchRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = .ja ∧ einspruchRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = .nein ∧
       einspruchRechtzeitig ⟨2026, 3, 7⟩ ⟨2026, 3, 23⟩ = .offen ∧
       endgueltig true (einspruchRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩) = .ja ∧
       endgueltig true (einspruchRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩) = .nein ∧
       endgueltig true .nein = .ja ∧ endgueltig true .offen = .offen ∧
-      einspruchRechtzeitig ⟨2013, 3, 4⟩ ⟨2013, 3, 5⟩ = .offen := by decide +kernel
+      einspruchRechtzeitig ⟨2013, 3, 4⟩ ⟨2013, 3, 5⟩ = .offen ∧
+      einspruchRechtzeitig ⟨2026, 3, 9⟩ ⟨2026, 3, 2⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.OoeKAG.Gebuehren

@@ -9,9 +9,9 @@ Fassung: RIS, Landesrecht Kärnten, K-BSFG, Gesetzesnummer `10000263` (Abruf 26.
 
 ## Geltungsbeginn
 
-Das RIS nennt den 9. März 2010; nach Art II Abs 1 von LGBl Nr 12/2010 (Anl. 1, `LKT12004830`) trat die Novelle aber erst am
-Monatsersten nach der Kundmachung in Kraft. Jede Funktion mit Stichtag antwortet deshalb vorsichtig erst ab dem 1. April 2010, davor
-mit `none`. Ältere Fassungen sind nicht gelesen. `anzeigepflichtig` nimmt
+Das RIS nennt bei den Paragraphen den 9. März 2010; nach Art II Abs 1 von LGBl Nr 12/2010 (Anl. 1, `LKT12004830`) trat die Novelle
+aber erst am Monatsersten nach der Kundmachung in Kraft. Das Gesetzblatt wurde am 10. März 2010 herausgegeben, also gilt sie seit dem
+1. April 2010; jede Funktion mit Stichtag antwortet davor mit `none`. Ältere Fassungen sind nicht gelesen. `anzeigepflichtig` nimmt
 keinen Stichtag: Es gibt nur den Wortlaut des § 36 Abs 3 wieder.
 
 ## Wortlaut
@@ -48,8 +48,9 @@ nicht vor (nicht alle im Volltext gelesen). Kein Rechtssatz in diesem Modul.
 * **Berg- und Schiführer in den Kursen der Abs 1a und 1b (`lehrkraft`):** § 37 Abs 1 nennt dort Schluchten- bzw.
   Bergwanderführer; die §§ 20 Abs 1 und 27 Abs 1 behalten ihnen die entgeltliche Unterweisung vor. Annahme: Die Person hat nicht auch
   die andere Genehmigung.
-* **Mutmaßlicher Verweisfehler im Gesetzestext:** § 38 Abs 2 verweist auf die ‚Unterweisung gemäß § 20
-  Abs. 1a‘; § 20 hat keinen Abs 1a, gemeint ist wohl § 34 Abs 1a (frühere Zählung). Ohne Folge für das Modell.
+* **Verweisfehler im Gesetzestext:** § 38 Abs 2 verweist auf die „Unterweisung gemäß § 20 Abs. 1a“. LGBl Nr 12/2010 hat die
+  §§ 20 bis 27 in §§ 34 bis 41 umbenannt, den Verweis aber nicht geändert; gemeint ist § 34 Abs 1a. Siehe die Fehlerseite
+  ‚ktn-berg-schifuehrer-38-verweis-20‘. Ohne Folge für das Modell.
 
 ## Nicht modelliert
 
@@ -102,7 +103,7 @@ def bezeichnungErlaubt (tag : Datum) (b : Bezeichnung) (angebot : List Kurs) (al
     | .bergwanderschule => angebot.contains .wandern && !alleinstehend
 
 /-- Beide Bezeichnungen, allein und als Zusatz, mit und ohne Kurs. -/
-theorem bezeichnung_beispiele :
+theorem kbsfg_bezeichnung_beispiele :
     bezeichnungErlaubt ⟨2026, 6, 1⟩ .schluchtentourenschule [.schlucht] true = some true ∧
     bezeichnungErlaubt ⟨2026, 6, 1⟩ .schluchtentourenschule [.bergtouren, .schlucht] false = some true ∧
     bezeichnungErlaubt ⟨2026, 6, 1⟩ .schluchtentourenschule [.bergtouren] false = some false ∧
@@ -142,7 +143,7 @@ def vertretung (tag : Datum) (l : Vertretungslage) : Option Wertung :=
     Wertung.und grund l.vertreterErfuellt35
 
 /-- Krankheit, anderer Grund, Vertreter ohne Voraussetzungen. -/
-theorem vertretung_beispiele :
+theorem kbsfg_vertretung_beispiele :
     vertretung ⟨2026, 6, 1⟩ ⟨true, .nein, .ja, false⟩ = some .ja ∧
     vertretung ⟨2026, 6, 1⟩ ⟨false, .ja, .ja, false⟩ = some .ja ∧
     vertretung ⟨2026, 6, 1⟩ ⟨false, .nein, .ja, false⟩ = some .nein ∧
@@ -181,7 +182,7 @@ def anzeigepflichtig : Vorgang → Option Bool
   | .sonstiges => none
 
 /-- Die fünf genannten Vorgänge und ein nicht genannter. -/
-theorem anzeige_beispiele :
+theorem kbsfg_anzeige_beispiele :
     anzeigepflichtig .aufnahme = some true ∧ anzeigepflichtig .dauerndeEinstellung = some true ∧
     anzeigepflichtig .voruebergehendeEinstellung = some true ∧ anzeigepflichtig .wiederaufnahme = some true ∧
     anzeigepflichtig .vertretungsfall = some true ∧ anzeigepflichtig .sonstiges = none := by decide
@@ -202,9 +203,10 @@ inductive Person where
   | wanderfuehrerAnwaerter
   deriving DecidableEq
 
-/-- § 37 Abs 1 mit §§ 20 Abs 1 und 27 Abs 1: Darf die Person als Lehrkraft in diesem Kurs verwendet werden? `some .ja`:
-ausdrücklich genannt; `some .nein`: die entgeltliche Unterweisung ist den Schluchten- bzw. Bergwanderführern vorbehalten; der Berg- und
-Schiführer und der Führer der anderen Sparte sind es nicht schon als solche; `none`: § 37 Abs 1 nennt die Person für diesen Kurs nicht. -/
+/-- § 37 Abs 1 mit §§ 1 Abs 1, 20 Abs 1 und 27 Abs 1: Darf die Person als Lehrkraft in diesem Kurs verwendet werden? `some .ja`:
+ausdrücklich genannt; `some .nein`: die entgeltliche Unterweisung ist den Berg- und Schiführern (Bergtouren), Schluchtenführern bzw.
+Bergwanderführern vorbehalten, der Führer einer anderen Sparte ist es nicht schon als solcher; `none`: Die Person in Ausbildung nennt
+Abs 1 nicht (siehe `hilfslehrkraft`). -/
 def lehrkraft (tag : Datum) (k : Kurs) (p : Person) : Option Wertung :=
   if Datum.le geltungsbeginn tag then
     match k, p with
@@ -215,6 +217,8 @@ def lehrkraft (tag : Datum) (k : Kurs) (p : Person) : Option Wertung :=
     | .wandern, .bergfuehrer => some .nein
     | .schlucht, .wanderfuehrer => some .nein
     | .wandern, .schluchtenfuehrer => some .nein
+    | .bergtouren, .wanderfuehrer => some .nein
+    | .bergtouren, .schluchtenfuehrer => some .nein
     | _, _ => none
   else none
 
@@ -233,7 +237,9 @@ def hilfslehrkraft (tag : Datum) (k : Kurs) (p : Person) : Option Bool :=
 theorem lehrkraft_beispiele :
     lehrkraft ⟨2026, 6, 1⟩ .wandern .wanderfuehrer = some .ja ∧
     lehrkraft ⟨2026, 6, 1⟩ .schlucht .bergfuehrer = some .nein ∧
-    lehrkraft ⟨2026, 6, 1⟩ .bergtouren .wanderfuehrer = none ∧
+    lehrkraft ⟨2026, 6, 1⟩ .bergtouren .wanderfuehrer = some .nein ∧
+    lehrkraft ⟨2026, 6, 1⟩ .bergtouren .schluchtenfuehrer = some .nein ∧
+    lehrkraft ⟨2026, 6, 1⟩ .bergtouren .bergfuehrerAnwaerter = none ∧
     lehrkraft ⟨2009, 6, 1⟩ .bergtouren .bergfuehrer = none ∧
     hilfslehrkraft ⟨2026, 6, 1⟩ .wandern .wanderfuehrerAnwaerter = some true ∧
     hilfslehrkraft ⟨2026, 6, 1⟩ .schlucht .bergfuehrerAnwaerter = some true ∧

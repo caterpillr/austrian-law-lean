@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.KtnBSFG.Schulen
 
 /-!
 # Kärntner Berg- und Schiführergesetz: Schluchtenführer und Bergwanderführer (§§ 20, 23, 27, 30, Übergangsrecht)
@@ -133,61 +134,66 @@ structure Merkmale where
   sicherungNoetig : Wertung
   /-- Es werden Schier verwendet (lit d). -/
   schier : Bool
-  /-- Auch ein durchschnittlich bergerfahrener Wanderer braucht Sicherungseinrichtungen oder alpintechnische Hilfsmittel (§ 27
-  Abs 2); dann ist es keine Bergwanderung, sondern Gelände des § 1 Abs 3. -/
-  hilfsmittelNoetig : Wertung
 
 /-- Die vier Merkmale einzeln, als „erfüllt“. -/
 def abs3Erfuellt (m : Merkmale) : List Wertung :=
   [Wertung.ofBool (!m.gletscher), Wertung.ofBool (!m.alpinerSchwierigkeitsgrad), Wertung.nicht m.sicherungNoetig,
     Wertung.ofBool (!m.schier)]
 
-/-- § 27 Abs 3 mit § 1 Abs 1 und 3: Darf der Bergwanderführer die Tour führen? Erstreckt sie sich auf den Gletscherbereich, ist sie
-eine Bergtour im Sinn des § 1 Abs 3, und deren entgeltliche Führung ist den Berg- und Schiführern vorbehalten (`nein`). Braucht auch ein
-bergerfahrener Wanderer Hilfsmittel, ist es keine Bergwanderung (§ 27 Abs 2, `nein`). Sonst `ja`, wenn feststeht, dass keine Hilfsmittel
-nötig sind, und alle vier Merkmale erfüllt sind (dann nach beiden Lesarten), sonst `offen`, weil der Wortlaut mit „oder“ und der Zweck
-auseinandergehen (Befunde). -/
-def abs3 (tag : Datum) (m : Merkmale) : Option Wertung :=
+/-- § 27 Abs 2 und 3 mit § 1 Abs 1 und 3: Darf der Bergwanderführer die Tour führen? Erstreckt sie sich auf den Gletscherbereich
+oder braucht auch ein bergerfahrener Wanderer Hilfsmittel, ist sie eine Bergtour im Sinn des § 1 Abs 3, deren entgeltliche Führung den
+Berg- und Schiführern vorbehalten ist (`nein`). `ja` nur, wenn feststeht, dass es eine Bergwanderung ist (alpiner Weg oder Steig
+außerhalb besiedelter Gebiete, keine Hilfsmittel nötig), und alle vier Merkmale erfüllt sind (dann nach beiden Lesarten). Sonst `offen`,
+weil der Wortlaut mit „oder“ und der Zweck auseinandergehen (Befunde) oder die Tour keine Bergwanderung im Sinn des Abs 2 ist (dazu
+sagt Abs 3 nichts). -/
+def abs3 (tag : Datum) (w : Weg) (m : Merkmale) : Option Wertung :=
   ab geltungsbeginn2022 tag <|
-    if m.gletscher || m.hilfsmittelNoetig == .ja then .nein
-    else if m.hilfsmittelNoetig == .nein && (abs3Erfuellt m |>.all (· == .ja)) then .ja
+    if m.gletscher || w.hilfsmittelNoetig == .ja then .nein
+    else if w.alpinerWegOderSteig && w.ausserhalbSiedlung && w.hilfsmittelNoetig == .nein && (abs3Erfuellt m |>.all (· == .ja)) then
+      .ja
     else .offen
+
+/-- Ein alpiner Weg außerhalb besiedelter Gebiete ohne Bedarf an Hilfsmitteln. -/
+def musterWeg : Weg := { alpinerWegOderSteig := true, ausserhalbSiedlung := true, hilfsmittelNoetig := .nein }
 
 /-- Eine gewöhnliche Bergwanderung ohne Gletscher, Kletterschwierigkeit, Sicherungsbedarf und Schier. -/
 def musterMerkmale : Merkmale :=
-  { gletscher := false, alpinerSchwierigkeitsgrad := false, sicherungNoetig := .nein, schier := false, hilfsmittelNoetig := .nein }
+  { gletscher := false, alpinerSchwierigkeitsgrad := false, sicherungNoetig := .nein, schier := false }
 
 /-- Die drei Ausgänge und die Wegmerkmale des Abs 2. -/
-theorem abs3_beispiele :
-    abs3 ⟨2026, 7, 1⟩ musterMerkmale = some .ja ∧
-    abs3 ⟨2026, 7, 1⟩ { musterMerkmale with gletscher := true } = some .nein ∧
-    abs3 ⟨2026, 7, 1⟩ { musterMerkmale with alpinerSchwierigkeitsgrad := true, sicherungNoetig := .ja, schier := true } = some .offen ∧
-    abs3 ⟨2026, 7, 1⟩ { musterMerkmale with hilfsmittelNoetig := .ja } = some .nein ∧
-    abs3 ⟨2026, 7, 1⟩ { musterMerkmale with hilfsmittelNoetig := .offen } = some .offen ∧
-    abs3 ⟨2026, 7, 1⟩ { musterMerkmale with schier := true } = some .offen ∧
-    abs3 ⟨2022, 8, 9⟩ musterMerkmale = some .ja ∧
-    abs3 ⟨2022, 8, 8⟩ musterMerkmale = none ∧
+theorem kbsfg_abs3_beispiele :
+    abs3 ⟨2026, 7, 1⟩ musterWeg musterMerkmale = some .ja ∧
+    abs3 ⟨2026, 7, 1⟩ musterWeg { musterMerkmale with gletscher := true } = some .nein ∧
+    abs3 ⟨2026, 7, 1⟩ musterWeg
+      { musterMerkmale with alpinerSchwierigkeitsgrad := true, sicherungNoetig := .ja, schier := true } = some .offen ∧
+    abs3 ⟨2026, 7, 1⟩ { musterWeg with hilfsmittelNoetig := .ja } musterMerkmale = some .nein ∧
+    abs3 ⟨2026, 7, 1⟩ { musterWeg with hilfsmittelNoetig := .offen } musterMerkmale = some .offen ∧
+    abs3 ⟨2026, 7, 1⟩ { musterWeg with alpinerWegOderSteig := false } musterMerkmale = some .offen ∧
+    abs3 ⟨2026, 7, 1⟩ { musterWeg with ausserhalbSiedlung := false } musterMerkmale = some .offen ∧
+    abs3 ⟨2026, 7, 1⟩ musterWeg { musterMerkmale with schier := true } = some .offen ∧
+    abs3 ⟨2022, 8, 9⟩ musterWeg musterMerkmale = some .ja ∧
+    abs3 ⟨2022, 8, 8⟩ musterWeg musterMerkmale = none ∧
     istBergwanderung ⟨2026, 7, 1⟩ ⟨true, true, .nein⟩ = some .ja ∧
     istBergwanderung ⟨2026, 7, 1⟩ ⟨true, false, .offen⟩ = some .nein ∧
     istBergwanderung ⟨2026, 7, 1⟩ ⟨false, true, .nein⟩ = some .nein ∧
     istBergwanderung ⟨2026, 7, 1⟩ ⟨true, true, .ja⟩ = some .nein := by decide
 
 /-- Eine Tour über einen Gletscher darf der Bergwanderführer nie führen, was immer sonst vorliegt. -/
-theorem gletscher_nein (tag : Datum) (h : Datum.le geltungsbeginn2022 tag = true) (m : Merkmale)
-    (hg : m.gletscher = true) : abs3 tag m = some .nein := by
+theorem gletscher_nein (tag : Datum) (h : Datum.le geltungsbeginn2022 tag = true) (w : Weg) (m : Merkmale)
+    (hg : m.gletscher = true) : abs3 tag w m = some .nein := by
   simp [abs3, ab, h, hg]
 
-example : abs3 ⟨2026, 8, 1⟩ { musterMerkmale with gletscher := true, schier := true } = some .nein :=
-  gletscher_nein _ (by decide) _ rfl
+example : abs3 ⟨2026, 8, 1⟩ musterWeg { musterMerkmale with gletscher := true, schier := true } = some .nein :=
+  gletscher_nein _ (by decide) _ _ rfl
 
 /-- Ohne Gletscher und ohne Bedarf an Hilfsmitteln, aber mit Schiern, gehen die Lesarten auseinander. -/
-theorem abs3_gemischt_offen (tag : Datum) (h : Datum.le geltungsbeginn2022 tag = true) (m : Merkmale)
-    (hg : m.gletscher = false) (hh : m.hilfsmittelNoetig = .nein) (hs : m.schier = true) : abs3 tag m = some .offen := by
+theorem abs3_gemischt_offen (tag : Datum) (h : Datum.le geltungsbeginn2022 tag = true) (w : Weg) (m : Merkmale)
+    (hg : m.gletscher = false) (hh : w.hilfsmittelNoetig = .nein) (hs : m.schier = true) : abs3 tag w m = some .offen := by
   have hA : (abs3Erfuellt m).all (· == .ja) = false := by simp [abs3Erfuellt, hs, Wertung.ofBool]
   simp [abs3, ab, h, hg, hh, hA]
 
-example : abs3 ⟨2026, 8, 1⟩ { musterMerkmale with schier := true } = some .offen :=
-  abs3_gemischt_offen _ (by decide) _ rfl rfl rfl
+example : abs3 ⟨2026, 8, 1⟩ musterWeg { musterMerkmale with schier := true } = some .offen :=
+  abs3_gemischt_offen _ (by decide) _ _ rfl rfl rfl
 
 /-! ## Schneelage (§ 27 Abs 4) -/
 
@@ -348,7 +354,7 @@ def musterMitglied : Mitglied :=
   { bergfuehrer := true, schluchtenfuehrer := true, wanderfuehrer := true, praxisJahre := 5, vonBergrettung := false }
 
 /-- Mindestzahlen und Praxisgrenze beider Sparten. -/
-theorem kommission_grenzen :
+theorem kbsfg_kommission_grenzen :
     kommissionVollstaendig .schlucht (List.replicate 3 musterMitglied) = .ja ∧
     kommissionVollstaendig .schlucht (List.replicate 2 musterMitglied) = .nein ∧
     kommissionVollstaendig .wander (List.replicate 5 musterMitglied) = .ja ∧
@@ -364,20 +370,25 @@ theorem kommission_grenzen :
       (List.replicate 5 { musterMitglied with bergfuehrer := false, schluchtenfuehrer := false }) = .ja := by decide
 
 /-- § 23 Abs 9 (nach § 30 Abs 3 auch für die Bergwanderführerprüfung): Stimmenmehrheit, bei Gleichheit die Stimme des Vorsitzenden.
-`vorsitzBejaht` zählt nur bei Gleichheit. -/
-def bestanden (dafuer dagegen : Nat) (vorsitzBejaht : Bool) : Bool :=
-  if dagegen < dafuer then true else if dafuer < dagegen then false else vorsitzBejaht
+`vorsitzBejaht` sagt, wie der Vorsitz gestimmt hat. `none` bei der unmöglichen Angabe, er habe für eine Seite gestimmt, die keine
+Stimme hat. -/
+def bestanden (dafuer dagegen : Nat) (vorsitzBejaht : Bool) : Option Bool :=
+  if (vorsitzBejaht && dafuer = 0) || (!vorsitzBejaht && dagegen = 0) then none
+  else some (decide (dagegen < dafuer) || (decide (dafuer = dagegen) && vorsitzBejaht))
 
 /-- Mehrheit und Stimmengleichheit. -/
 theorem bestanden_beispiele :
-    bestanden 2 1 false = true ∧ bestanden 1 2 true = false ∧ bestanden 2 2 true = true ∧ bestanden 2 2 false = false := by
+    bestanden 2 1 false = some true ∧ bestanden 1 2 true = some false ∧ bestanden 2 2 true = some true ∧
+    bestanden 2 2 false = some false ∧ bestanden 2 0 true = some true ∧ bestanden 0 2 false = some false ∧
+    bestanden 0 0 true = none ∧ bestanden 0 0 false = none ∧ bestanden 0 1 true = none ∧ bestanden 1 0 false = none := by
   decide
 
-/-- Bei Gleichheit entscheidet allein der Vorsitz. -/
-theorem gleichstand_vorsitz (n : Nat) (v : Bool) : bestanden n n v = v := by
-  simp [bestanden]
+/-- Bei Gleichheit mit mindestens einer Stimme je Seite entscheidet allein der Vorsitz. -/
+theorem kbsfg_gleichstand_vorsitz (n : Nat) (hn : 0 < n) (v : Bool) : bestanden n n v = some v := by
+  have h : ¬ n = 0 := by omega
+  cases v <;> simp [bestanden, h]
 
-example : bestanden 3 3 true = true := gleichstand_vorsitz 3 true
+example : bestanden 3 3 true = some true := kbsfg_gleichstand_vorsitz 3 (by decide) true
 
 /-- § 23 Abs 6: Gründe, aus denen ein Mitglied abzuberufen ist und ausscheidet. -/
 structure Mitgliedslage where
@@ -410,7 +421,7 @@ def vorschlagRechtzeitig (aufforderung eingang : Datum) : Option Wertung :=
   else ab ⟨2012, 9, 1⟩ aufforderung (rechtzeitigAvgOderArt5 (aufforderung.plusTage 28) eingang)
 
 /-- Ende am Donnerstag (4. Juni 2026 ist Fronleichnam, Aufforderung 7. Mai) und ein gewöhnlicher Tag. -/
-theorem vorschlag_grenzen :
+theorem kbsfg_vorschlag_grenzen :
     vorschlagRechtzeitig ⟨2026, 5, 4⟩ ⟨2026, 6, 1⟩ = some .ja ∧
     vorschlagRechtzeitig ⟨2026, 5, 4⟩ ⟨2026, 6, 2⟩ = some .nein ∧
     vorschlagRechtzeitig ⟨2026, 5, 7⟩ ⟨2026, 6, 5⟩ = some .ja ∧
@@ -437,30 +448,38 @@ def dreiJahreImFenster (inkrafttreten : Datum) (t : Taetigkeit) : Bool :=
   Datum.le ende t.danach && Datum.le ende inkrafttreten
 
 /-- LGBl Nr 60/2001 Art II Abs 4: Sind Ansuchen und Berufspraxis für die Geltung als Schluchtenführer erfüllt? `true` sagt nur das;
-die Bescheinigungen und die Anhörung des Verbandes, die die Bestimmung außerdem verlangt, sind nicht geprüft. Das Inkrafttreten ist der 1. August 2001; das
-Ansuchen muss bis zum 31. Dezember 2001 gestellt sein (ein Montag, eine Verschiebung stellt sich nicht). `false`: nach diesen Angaben greift die Regel nicht. -/
-def schluchtKraftPraxis (antrag : Datum) (t : Taetigkeit) : Bool :=
-  Datum.le antrag ⟨2001, 12, 31⟩ && dreiJahreImFenster ⟨2001, 8, 1⟩ t
+die Bescheinigungen und die Anhörung des Verbandes, die die Bestimmung außerdem verlangt, sind nicht geprüft. Das Inkrafttreten ist der
+1. August 2001; das Ansuchen muss bis zum 31. Dezember 2001 gestellt sein (ein Montag, eine Verschiebung stellt sich nicht). `false`:
+nach diesen Angaben greift die Regel nicht. `none` bei einer Tätigkeit, die vor ihrem Beginn endet. -/
+def schluchtKraftPraxis (antrag : Datum) (t : Taetigkeit) : Option Bool :=
+  if Datum.lt t.danach t.beginn then none
+  else some (Datum.le antrag ⟨2001, 12, 31⟩ && dreiJahreImFenster ⟨2001, 8, 1⟩ t)
 
 /-- Ansuchen bis Jahresende und drei Jahre im Fenster, beide Grenzen. -/
 theorem schlucht_praxis_grenzen :
-    schluchtKraftPraxis ⟨2001, 12, 31⟩ ⟨⟨1998, 8, 1⟩, ⟨2001, 8, 1⟩⟩ = true ∧
-    schluchtKraftPraxis ⟨2002, 1, 1⟩ ⟨⟨1998, 8, 1⟩, ⟨2001, 8, 1⟩⟩ = false ∧
-    schluchtKraftPraxis ⟨2001, 9, 1⟩ ⟨⟨1998, 8, 2⟩, ⟨2001, 8, 1⟩⟩ = false ∧
-    schluchtKraftPraxis ⟨2001, 9, 1⟩ ⟨⟨1996, 8, 1⟩, ⟨1999, 8, 1⟩⟩ = true ∧
-    schluchtKraftPraxis ⟨2001, 9, 1⟩ ⟨⟨1993, 1, 1⟩, ⟨1999, 7, 31⟩⟩ = false := by decide
+    schluchtKraftPraxis ⟨2001, 12, 31⟩ ⟨⟨1998, 8, 1⟩, ⟨2001, 8, 1⟩⟩ = some true ∧
+    schluchtKraftPraxis ⟨2002, 1, 1⟩ ⟨⟨1998, 8, 1⟩, ⟨2001, 8, 1⟩⟩ = some false ∧
+    schluchtKraftPraxis ⟨2001, 9, 1⟩ ⟨⟨1998, 8, 2⟩, ⟨2001, 8, 1⟩⟩ = some false ∧
+    schluchtKraftPraxis ⟨2001, 9, 1⟩ ⟨⟨1996, 8, 1⟩, ⟨1999, 8, 1⟩⟩ = some true ∧
+    schluchtKraftPraxis ⟨2001, 9, 1⟩ ⟨⟨1993, 1, 1⟩, ⟨1999, 7, 31⟩⟩ = some false ∧
+    schluchtKraftPraxis ⟨2001, 9, 1⟩ ⟨⟨2001, 1, 1⟩, ⟨2000, 1, 1⟩⟩ = none := by decide
 
-/-- LGBl Nr 12/2010 Art II Abs 4: Sind Ansuchen und Berufspraxis für die Geltung als Bergwanderführer erfüllt (die Nachweise sind nicht
-geprüft)? `inkrafttreten` ist der Tag des Inkrafttretens der Novelle (der
-der Kundmachung folgende Monatserste; er ist Eingabe); das Ansuchen muss ‚bis sechs Monate ab Inkrafttreten‘
-gestellt sein (zitiert im Dateikopf). Ob ein Ende an einem freien Tag rückt, ist offen (`Grundlagen/Fristende`). -/
-def wanderKraftPraxis (inkrafttreten antrag : Datum) (t : Taetigkeit) : Wertung :=
-  if dreiJahreImFenster inkrafttreten t then rechtzeitigAvgOderArt5 (inkrafttreten.plusMonate 6) antrag else .nein
+/-- LGBl Nr 12/2010 Art II Abs 4: Sind Ansuchen und Berufspraxis für die Geltung als Bergwanderführer erfüllt (die Nachweise sind
+nicht geprüft)? Die Novelle trat am Monatsersten nach ihrer Kundmachung (10. März 2010) in Kraft, also am 1. April 2010
+(`Schulen.geltungsbeginn`); das Ansuchen muss „bis sechs Monate ab Inkrafttreten“ gestellt sein. Ob ein Ende an einem freien Tag
+rückt, ist offen (`Grundlagen/Fristende`). `none` bei einer Tätigkeit, die vor ihrem Beginn endet. -/
+def wanderKraftPraxis (antrag : Datum) (t : Taetigkeit) : Option Wertung :=
+  if Datum.lt t.danach t.beginn then none
+  else some (if dreiJahreImFenster Schulen.geltungsbeginn t then
+    rechtzeitigAvgOderArt5 (Schulen.geltungsbeginn.plusMonate 6) antrag else .nein)
 
-/-- Sechs Monate ab einem für das Beispiel angenommenen Inkrafttreten am 1. März 2010: Ende am Mittwoch, 1. September 2010. -/
+/-- Sechs Monate ab dem 1. April 2010: Ende am Freitag, 1. Oktober 2010; dazu die drei Jahre im Fenster ab dem 1. April 2005. -/
 theorem wander_praxis_grenzen :
-    wanderKraftPraxis ⟨2010, 3, 1⟩ ⟨2010, 9, 1⟩ ⟨⟨2006, 1, 1⟩, ⟨2010, 1, 1⟩⟩ = .ja ∧
-    wanderKraftPraxis ⟨2010, 3, 1⟩ ⟨2010, 9, 2⟩ ⟨⟨2006, 1, 1⟩, ⟨2010, 1, 1⟩⟩ = .nein ∧
-    wanderKraftPraxis ⟨2010, 3, 1⟩ ⟨2010, 4, 1⟩ ⟨⟨2008, 1, 1⟩, ⟨2010, 1, 1⟩⟩ = .nein := by decide
+    wanderKraftPraxis ⟨2010, 10, 1⟩ ⟨⟨2006, 1, 1⟩, ⟨2010, 1, 1⟩⟩ = some .ja ∧
+    wanderKraftPraxis ⟨2010, 10, 2⟩ ⟨⟨2006, 1, 1⟩, ⟨2010, 1, 1⟩⟩ = some .nein ∧
+    wanderKraftPraxis ⟨2010, 5, 3⟩ ⟨⟨2005, 4, 1⟩, ⟨2008, 4, 1⟩⟩ = some .ja ∧
+    wanderKraftPraxis ⟨2010, 5, 3⟩ ⟨⟨2005, 3, 1⟩, ⟨2008, 3, 31⟩⟩ = some .nein ∧
+    wanderKraftPraxis ⟨2010, 5, 3⟩ ⟨⟨2008, 1, 1⟩, ⟨2010, 1, 1⟩⟩ = some .nein ∧
+    wanderKraftPraxis ⟨2010, 5, 3⟩ ⟨⟨2009, 1, 1⟩, ⟨2008, 1, 1⟩⟩ = none := by decide
 
 end AustrianLawLean.KtnBSFG.Wanderfuehrer

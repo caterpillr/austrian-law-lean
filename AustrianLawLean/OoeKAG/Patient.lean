@@ -21,7 +21,7 @@ keine Unterbringung voraus.
 * **§ 20 Abs 5:** „Sofern es der Patient nicht ausdrücklich untersagt, kann von den in der Krankenanstalt tätigen Personen auf Anfragen
   im Einzelfall Auskunft erteilt werden, ob ein Patient in die Krankenanstalt aufgenommen ist und wo er angetroffen werden kann. Für den
   Fall, daß der Patient diese Auskunftserteilung untersagt, darf auch der Name des Patienten außerhalb des Krankenzimmers nicht angebracht
-  werden.“
+  werden. Die Verpflichtung zur Auskunftserteilung nach anderen Bestimmungen wird durch diese Bestimmung nicht berührt.“
 * **§ 21 Abs 5:** „Nach ihrem Abschluß sind Vormerke gemäß Abs. 1 Z 2, 3 und 4 mindestens 30 Jahre, allenfalls in Form von Mikrofilmen
   oder auf einem zur Speicherung geeigneten Medium der elektronischen Datenverarbeitung (Magnetband, Diskette, Bildplatte usw.) in
   doppelter Ausfertigung, getrennt aufzubewahren; Hilfsmittel zur Erstellung von Befunden (wie Röntgenbilder, Videoaufnahmen, Präparate,
@@ -142,19 +142,21 @@ open AustrianLawLean.Grundlagen.Wertung
 /-! ## Auskunft über den Aufenthalt (§ 20 Abs 5) -/
 
 /-- Darf am `stichtag` Auskunft erteilt werden, ob und wo ein Patient im Haus ist? `untersagt`: Er hat die Auskunft ausdrücklich
-untersagt. `ja` heißt „kann erteilt werden“, keine Pflicht. Vor dem 1. September 2025 `offen`.
+untersagt. `anderePflicht`: Eine andere Bestimmung verpflichtet zur Auskunft; sie bleibt nach Satz 3 unberührt, die Untersagung
+ändert daran nichts. `ja` heißt „kann erteilt werden“. Vor dem 1. September 2025 `offen`.
 @key 10000568/p20/abs5 -/
-def auskunftZulaessig (stichtag : Datum) (untersagt : Bool) : Wertung :=
-  if Datum.lt stichtag ⟨2025, 9, 1⟩ then .offen else Wertung.ofBool (!untersagt)
+def auskunftZulaessig (stichtag : Datum) (untersagt : Bool) (anderePflicht : Wertung) : Wertung :=
+  if Datum.lt stichtag ⟨2025, 9, 1⟩ then .offen else if untersagt then anderePflicht else .ja
 
 /-- Darf der Name außerhalb des Krankenzimmers angebracht werden? Nach einer Untersagung nicht; sonst regelt § 20 Abs 5 nichts.
 @key 10000568/p20/abs5 -/
 def namensschildVerboten (stichtag : Datum) (untersagt : Bool) : Wertung :=
   if Datum.lt stichtag ⟨2025, 9, 1⟩ then .offen else if untersagt then .ja else .offen
 
-theorem auskunft_grenze :
-    auskunftZulaessig ⟨2025, 9, 1⟩ true = .nein ∧ auskunftZulaessig ⟨2025, 9, 1⟩ false = .ja ∧
-      auskunftZulaessig ⟨2025, 8, 31⟩ false = .offen ∧ namensschildVerboten ⟨2026, 1, 1⟩ true = .ja ∧
+theorem ooekag_auskunft_grenze :
+    auskunftZulaessig ⟨2025, 9, 1⟩ true .nein = .nein ∧ auskunftZulaessig ⟨2025, 9, 1⟩ false .nein = .ja ∧
+      auskunftZulaessig ⟨2025, 9, 1⟩ true .ja = .ja ∧ auskunftZulaessig ⟨2025, 9, 1⟩ true .offen = .offen ∧
+      auskunftZulaessig ⟨2025, 8, 31⟩ false .nein = .offen ∧ namensschildVerboten ⟨2026, 1, 1⟩ true = .ja ∧
       namensschildVerboten ⟨2026, 1, 1⟩ false = .offen := by decide +kernel
 
 /-! ## Aufbewahrung (§ 21 Abs 5) -/
@@ -194,7 +196,7 @@ def vernichtungZulaessig (a : Aufzeichnung) (abschluss heute : Datum) (angeordne
         | none => .ja
         | some b => if Datum.lt b heute then .ja else if a = .stationaer then .offen else .nein
 
-theorem stationaer_grenze :
+theorem ooekag_stationaer_grenze :
     vernichtungZulaessig .stationaer ⟨2000, 6, 30⟩ ⟨2030, 6, 30⟩ none = .nein ∧
       vernichtungZulaessig .stationaer ⟨2000, 6, 30⟩ ⟨2030, 7, 1⟩ none = .ja ∧
       vernichtungZulaessig .stationaer ⟨2000, 6, 30⟩ ⟨2030, 7, 1⟩ (some ⟨2040, 1, 1⟩) = .offen ∧
@@ -211,13 +213,14 @@ theorem ambulant_und_bilder_grenze :
 
 /-- Wer Kopien verlangt. -/
 inductive Empfaenger where
-  /-- Gericht oder Verwaltungsbehörde mit begründetem Ersuchen im öffentlichen Interesse (Z 1). -/
-  | gerichtOderBehoerde (oeffentlichesInteresseBegruendet : Bool)
+  /-- Gericht oder Verwaltungsbehörde (Z 1): `bedeutsam`: der Gesundheitszustand ist für eine Entscheidung im öffentlichen Interesse
+  von Bedeutung; `ersuchenBegruendet`: es liegt ein Ersuchen vor, das das öffentliche Interesse begründet. -/
+  | gerichtOderBehoerde (bedeutsam : Wertung) (ersuchenBegruendet : Bool)
   /-- Sozialversicherung, Fürsorge, Gesundheitsfonds, Patientenvertretung, Entschädigungsfonds (Z 2), soweit für ihre Aufgaben
-  wesentlich. -/
-  | sozialtraeger (wesentlichFuerAufgaben : Wertung)
+  wesentlich, auf Ersuchen. -/
+  | sozialtraeger (wesentlichFuerAufgaben : Wertung) (ersuchen : Bool)
   /-- einweisende oder behandelnde Ärzte, Zahnärzte oder Krankenanstalten (Z 3), auf Ersuchen. -/
-  | behandelnde
+  | behandelnde (ersuchen : Bool)
   /-- andere Versicherungsträger: schriftliche Zustimmung oder überwiegende Interessen. -/
   | andereVersicherung (schriftlichZugestimmt : Bool) (ueberwiegendesInteresse : Wertung)
   /-- alle anderen: § 21 Abs 6 nennt sie nicht. -/
@@ -240,9 +243,11 @@ inductive Ausfolgung where
 def kopien (stichtag : Datum) : Empfaenger → Ausfolgung := fun e =>
   if Datum.lt stichtag ⟨2019, 12, 24⟩ then .offen
   else match e with
-    | .gerichtOderBehoerde b => if b then .kostenlos else .keinAnspruch
-    | .sozialtraeger w => match w with | .ja => .kostenlos | .nein => .keinAnspruch | .offen => .offen
-    | .behandelnde => .kostenlos
+    | .gerichtOderBehoerde w b =>
+      if !b then .keinAnspruch else match w with | .ja => .kostenlos | .nein => .keinAnspruch | .offen => .offen
+    | .sozialtraeger w b =>
+      if !b then .keinAnspruch else match w with | .ja => .kostenlos | .nein => .keinAnspruch | .offen => .offen
+    | .behandelnde b => if b then .kostenlos else .keinAnspruch
     | .andereVersicherung z w =>
       if z then .gegenKostenersatz
       else match w with | .ja => .gegenKostenersatz | .nein => .keinAnspruch | .offen => .offen
@@ -252,20 +257,25 @@ theorem kopien_zustimmung_genuegt (w : Wertung) :
     kopien ⟨2026, 1, 1⟩ (.andereVersicherung true w) = .gegenKostenersatz := by cases w <;> decide +kernel
 
 theorem kopien_faelle :
-    kopien ⟨2026, 1, 1⟩ (.gerichtOderBehoerde true) = .kostenlos ∧
-      kopien ⟨2026, 1, 1⟩ (.gerichtOderBehoerde false) = .keinAnspruch ∧
-      kopien ⟨2026, 1, 1⟩ (.sozialtraeger .ja) = .kostenlos ∧ kopien ⟨2026, 1, 1⟩ .behandelnde = .kostenlos ∧
+    kopien ⟨2026, 1, 1⟩ (.gerichtOderBehoerde .ja true) = .kostenlos ∧
+      kopien ⟨2026, 1, 1⟩ (.gerichtOderBehoerde .ja false) = .keinAnspruch ∧
+      kopien ⟨2026, 1, 1⟩ (.gerichtOderBehoerde .nein true) = .keinAnspruch ∧
+      kopien ⟨2026, 1, 1⟩ (.gerichtOderBehoerde .offen true) = .offen ∧
+      kopien ⟨2026, 1, 1⟩ (.sozialtraeger .ja true) = .kostenlos ∧ kopien ⟨2026, 1, 1⟩ (.sozialtraeger .ja false) = .keinAnspruch ∧
+      kopien ⟨2026, 1, 1⟩ (.sozialtraeger .nein true) = .keinAnspruch ∧
+      kopien ⟨2026, 1, 1⟩ (.behandelnde true) = .kostenlos ∧ kopien ⟨2026, 1, 1⟩ (.behandelnde false) = .keinAnspruch ∧
       kopien ⟨2026, 1, 1⟩ (.andereVersicherung false .nein) = .keinAnspruch ∧
-      kopien ⟨2026, 1, 1⟩ .sonstige = .nichtGeregelt ∧ kopien ⟨2019, 12, 23⟩ .behandelnde = .offen := by decide +kernel
+      kopien ⟨2026, 1, 1⟩ .sonstige = .nichtGeregelt ∧ kopien ⟨2019, 12, 23⟩ (.behandelnde true) = .offen := by decide +kernel
 
 /-- Recht auf Einsicht (§ 21 Abs 7): Patient oder besonders Bevollmächtigter; ausgeschlossen, wenn wichtige medizinische oder
 therapeutische Gründe dagegen sprechen und das zum Wohl des Patienten unvermeidlich ist (`gruende`, Wertung). Gesetzliche Vertreter
 (Eltern, Erwachsenenvertretung) nennt Abs 7 nicht; ihr Recht aus dem allgemeinen Vertretungsrecht ist `offen`. Ebenso `offen` für Erben
-und nahe Angehörige eines Verstorbenen (`nachTodNahestehend`; RS0009005, Interessenabwägung). Vor dem 24. Dezember 2019 `offen`.
+und nahe Angehörige eines Verstorbenen (`nachTodNahestehend`; RS0009005, Interessenabwägung). Wer zugleich der Patient selbst und
+Hinterbliebener sein soll, ist eine unmögliche Angabe (`offen`). Vor dem 24. Dezember 2019 `offen`.
 @key 10000568/p21/abs7 -/
 def einsicht (stichtag : Datum) (patient besondereVollmacht gesetzlicherVertreter nachTodNahestehend : Bool) (gruende : Wertung) :
     Wertung :=
-  if Datum.lt stichtag ⟨2019, 12, 24⟩ then .offen
+  if Datum.lt stichtag ⟨2019, 12, 24⟩ || (patient && nachTodNahestehend) then .offen
   else if patient || besondereVollmacht then gruende.nicht
   else if gesetzlicherVertreter || nachTodNahestehend then .offen else .nein
 
@@ -273,10 +283,11 @@ def einsicht (stichtag : Datum) (patient besondereVollmacht gesetzlicherVertrete
 theorem einsicht_ohne_vollmacht (g : Wertung) : einsicht ⟨2026, 1, 1⟩ false false false false g = .nein := by
   cases g <;> decide +kernel
 
-theorem einsicht_faelle :
+theorem ooekag_einsicht_faelle :
     einsicht ⟨2026, 1, 1⟩ true false false false .nein = .ja ∧ einsicht ⟨2026, 1, 1⟩ false true false false .nein = .ja ∧
       einsicht ⟨2026, 1, 1⟩ true false false false .ja = .nein ∧ einsicht ⟨2026, 1, 1⟩ true false false false .offen = .offen ∧
-      einsicht ⟨2026, 1, 1⟩ false false true false .nein = .offen ∧ einsicht ⟨2026, 1, 1⟩ false false false true .nein = .offen := by
+      einsicht ⟨2026, 1, 1⟩ false false true false .nein = .offen ∧ einsicht ⟨2026, 1, 1⟩ false false false true .nein = .offen ∧
+      einsicht ⟨2026, 1, 1⟩ true false false true .nein = .offen ∧ einsicht ⟨2019, 12, 23⟩ true false false false .nein = .offen := by
   decide +kernel
 
 /-! ## Aufnahme (§ 46) -/
@@ -340,28 +351,40 @@ theorem aufnahme_faelle :
       aufnahmepflicht ⟨2026, 1, 1⟩ ⟨.offen, false, false⟩ false false .nein .nein = .offen ∧
       aufnahmepflicht ⟨2012, 7, 31⟩ ⟨.ja, false, false⟩ true true .ja .nein = .offen := by decide +kernel
 
-/-- § 46 Abs 5: Ist der unabweisbare Kranke wegen Platzmangels ohne Mehrkosten in der Sonderklasse aufzunehmen oder dort zu behalten?
-„so lange …, bis der Platzmangel … behoben ist und der Zustand des Kranken die Verlegung zuläßt“: Wer schon in der Sonderklasse liegt
-(`schonDort`), bleibt, solange die Verlegung nicht zulässig ist, auch wenn wieder ein Bett frei ist. Ist der Kranke nicht unabweisbar,
-sagt Abs 5 nichts (`offen`). @key 10000568/p46/abs5 -/
-def sonderklasseOhneMehrkosten (stichtag : Datum) (z : Zustand) (platzInAllgemeiner schonDort : Bool) (verlegungZulaessig : Wertung) :
-    Wertung :=
-  if Datum.lt stichtag ⟨2012, 8, 1⟩ then .offen
-  else
-    let bleibt : Wertung := match unabweisbar z with | .ja => .ja | _ => .offen
-    if !platzInAllgemeiner then bleibt
-    else if !schonDort then .nein
-    else match verlegungZulaessig with
-      | .ja => .nein
-      | .nein => bleibt
-      | .offen => .offen
+/-- Wie der Kranke zur Sonderklasse steht. -/
+inductive Sonderklasse where
+  /-- er liegt (noch) nicht in der Sonderklasse. -/
+  | nichtDort
+  /-- er wurde wegen Platzmangels ohne Mehrkosten in die Sonderklasse aufgenommen. -/
+  | wegenPlatzmangel
+  /-- er liegt auf eigenen Wunsch gegen Entgelt in der Sonderklasse. -/
+  | aufEigenenWunsch
+  deriving DecidableEq, Repr
 
+/-- § 46 Abs 5: Ist der unabweisbare Kranke wegen Platzmangels ohne Mehrkosten in der Sonderklasse aufzunehmen oder dort zu behalten?
+„so lange …, bis der Platzmangel … behoben ist und der Zustand des Kranken die Verlegung zuläßt“: Wer wegen Platzmangels dort liegt,
+bleibt, solange die Verlegung nicht zulässig ist, auch wenn wieder ein Bett frei ist. Steht die Unabweisbarkeit nicht fest, sagt Abs 5
+nichts (`offen`); ebenso für den, der die Sonderklasse selbst gewählt hat. Vor dem 1. August 2012 `offen`. @key 10000568/p46/abs5 -/
+def sonderklasseOhneMehrkosten (stichtag : Datum) (z : Zustand) (platzInAllgemeiner : Bool) (lage : Sonderklasse)
+    (verlegungZulaessig : Wertung) : Wertung :=
+  if Datum.lt stichtag ⟨2012, 8, 1⟩ || unabweisbar z != .ja then .offen
+  else match lage with
+    | .aufEigenenWunsch => .offen
+    | .nichtDort => Wertung.ofBool (!platzInAllgemeiner)
+    | .wegenPlatzmangel => if platzInAllgemeiner then verlegungZulaessig.nicht else .ja
+
+/-- Je ein Fall pro Zweig. -/
 theorem sonderklasse_faelle :
-    sonderklasseOhneMehrkosten ⟨2026, 1, 1⟩ ⟨.ja, false, false⟩ false false .offen = .ja ∧
-      sonderklasseOhneMehrkosten ⟨2026, 1, 1⟩ ⟨.ja, false, false⟩ true false .nein = .nein ∧
-      sonderklasseOhneMehrkosten ⟨2026, 1, 1⟩ ⟨.ja, false, false⟩ true true .nein = .ja ∧
-      sonderklasseOhneMehrkosten ⟨2026, 1, 1⟩ ⟨.ja, false, false⟩ true true .ja = .nein ∧
-      sonderklasseOhneMehrkosten ⟨2026, 1, 1⟩ ⟨.nein, false, false⟩ false false .offen = .offen := by decide +kernel
+    sonderklasseOhneMehrkosten ⟨2026, 1, 1⟩ ⟨.ja, false, false⟩ false .nichtDort .offen = .ja ∧
+      sonderklasseOhneMehrkosten ⟨2026, 1, 1⟩ ⟨.ja, false, false⟩ true .nichtDort .nein = .nein ∧
+      sonderklasseOhneMehrkosten ⟨2026, 1, 1⟩ ⟨.ja, false, false⟩ false .wegenPlatzmangel .ja = .ja ∧
+      sonderklasseOhneMehrkosten ⟨2026, 1, 1⟩ ⟨.ja, false, false⟩ true .wegenPlatzmangel .nein = .ja ∧
+      sonderklasseOhneMehrkosten ⟨2026, 1, 1⟩ ⟨.ja, false, false⟩ true .wegenPlatzmangel .ja = .nein ∧
+      sonderklasseOhneMehrkosten ⟨2026, 1, 1⟩ ⟨.ja, false, false⟩ true .wegenPlatzmangel .offen = .offen ∧
+      sonderklasseOhneMehrkosten ⟨2026, 1, 1⟩ ⟨.ja, false, false⟩ false .aufEigenenWunsch .nein = .offen ∧
+      sonderklasseOhneMehrkosten ⟨2026, 1, 1⟩ ⟨.nein, false, false⟩ true .nichtDort .offen = .offen ∧
+      sonderklasseOhneMehrkosten ⟨2026, 1, 1⟩ ⟨.offen, false, false⟩ true .wegenPlatzmangel .ja = .offen ∧
+      sonderklasseOhneMehrkosten ⟨2012, 7, 31⟩ ⟨.ja, false, false⟩ false .nichtDort .nein = .offen := by decide +kernel
 
 /-- Aufnahme einer nicht anstaltsbedürftigen Begleitperson. -/
 inductive Begleitung where
@@ -384,7 +407,7 @@ def begleitperson (stichtag : Datum) (gemeinsamNoetig : Bool) (beruecksichtigung
     | .nein => .nichtZulaessig
     | .offen => .offen
 
-theorem begleitung_faelle :
+theorem ooekag_begleitung_faelle :
     begleitperson ⟨2026, 1, 1⟩ true .nein false false = .muss ∧
       begleitperson ⟨2026, 1, 1⟩ false .ja true true = .zulaessig ∧
       begleitperson ⟨2026, 1, 1⟩ false .ja false true = .nichtZulaessig ∧
@@ -404,7 +427,7 @@ def zuEntlassen (stichtag : Datum) (beduerftig : Wertung) (ueberstellungNoetigUn
     | .ja => if ueberstellungNoetigUndSicher then .ja else .offen
     | .offen => if ueberstellungNoetigUndSicher then .ja else .offen
 
-theorem entlassung_faelle :
+theorem ooekag_entlassung_faelle :
     zuEntlassen ⟨2026, 1, 1⟩ .nein false = .ja ∧ zuEntlassen ⟨2026, 1, 1⟩ .ja true = .ja ∧
       zuEntlassen ⟨2026, 1, 1⟩ .ja false = .offen ∧ zuEntlassen ⟨2019, 12, 31⟩ .nein true = .offen := by decide +kernel
 
@@ -485,9 +508,12 @@ def entlassungPrivat (stichtag : Datum) (beduerftig : Wertung) (ueberstellungNoe
   if Datum.lt stichtag ⟨2020, 1, 1⟩ then .offen
   else if ueberstellungNoetigUndSicher && decide (beduerftig = .ja) then .ja else .offen
 
-/-- Obduktion in einer privaten Anstalt (Lesart: § 49 gilt, die Maßgabe ersetzt nur die Gründe des Abs 1): durchzuführen, wenn sie
-angeordnet ist oder wegen diagnostischer Unklarheit oder eines operativen Eingriffs erforderlich ist (`erforderlich`, Wertung); sonst
-nur mit Zustimmung (Abs 2). Vor dem 24. Dezember 2019 `offen`. @key 10000568/p88/abs1 -/
+/-- Obduktion in einer privaten Anstalt: § 49 gilt „mit der Maßgabe“, dass Obduktionen durchzuführen sind, wenn sie wegen
+diagnostischer Unklarheit oder eines operativen Eingriffs erforderlich sind (`erforderlich`, Wertung). Ob die Maßgabe die übrigen
+Gründe des § 49 Abs 1 (andere öffentliche oder wissenschaftliche Interessen) ersetzt oder nur ergänzt, sagt der Text nicht: Ohne
+Anordnung und ohne einen dieser zwei Gründe ist eine Obduktion mit Zustimmung jedenfalls erlaubt (§ 49 Abs 2, `darf`), ohne
+Zustimmung `offen`. Eine Anordnung zählt als Grund (**Lesart**: § 49 Abs 1 gilt insoweit). Vor dem 24. Dezember 2019 `offen`.
+@key 10000568/p88/abs1 -/
 def obduktionPrivat (stichtag : Datum) (angeordnet : Bool) (erforderlich : Wertung)
     (zuLebzeitenZugestimmt angehoerigeZugestimmt : Bool) : Obduktion :=
   if Datum.lt stichtag ⟨2019, 12, 24⟩ then .offen
@@ -495,15 +521,15 @@ def obduktionPrivat (stichtag : Datum) (angeordnet : Bool) (erforderlich : Wertu
   else match erforderlich with
     | .ja => .muss
     | .offen => .offen
-    | .nein => if zuLebzeitenZugestimmt || angehoerigeZugestimmt then .darf else .nichtZulaessig
+    | .nein => if zuLebzeitenZugestimmt || angehoerigeZugestimmt then .darf else .offen
 
-theorem privat_faelle :
+theorem ooekag_privat_faelle :
     entlassungPrivat ⟨2026, 1, 1⟩ .ja true = .ja ∧ entlassungPrivat ⟨2026, 1, 1⟩ .ja false = .offen ∧
       entlassungPrivat ⟨2026, 1, 1⟩ .nein true = .offen ∧ entlassungPrivat ⟨2019, 12, 31⟩ .ja true = .offen ∧
       obduktionPrivat ⟨2026, 1, 1⟩ false .ja false false = .muss ∧ obduktionPrivat ⟨2026, 1, 1⟩ true .nein false false = .muss ∧
       obduktionPrivat ⟨2026, 1, 1⟩ false .offen true true = .offen ∧
-      obduktionPrivat ⟨2026, 1, 1⟩ false .nein false false = .nichtZulaessig ∧
-      obduktionPrivat ⟨2026, 1, 1⟩ false .nein false true = .darf ∧
+      obduktionPrivat ⟨2026, 1, 1⟩ false .nein false false = .offen ∧
+      obduktionPrivat ⟨2026, 1, 1⟩ false .nein false true = .darf ∧ obduktionPrivat ⟨2026, 1, 1⟩ false .nein true false = .darf ∧
       obduktionPrivat ⟨2019, 12, 23⟩ true .ja true true = .offen := by decide +kernel
 
 end AustrianLawLean.OoeKAG.Patient

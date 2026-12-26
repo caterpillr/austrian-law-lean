@@ -161,7 +161,7 @@ nicht zusätzlich § 22 Abs 3. -/
 def lesartNurAlteRegel (s : Schneelage) : Bool := !s.verlaesstWege
 
 /-- Die Lesarten gehen auf einem gebahnten Weg auseinander, der kein Winterwanderweg ist und nicht geprüft wurde. -/
-theorem lesarten_unterschied :
+theorem vbgbf_lesarten_unterschied :
     schneeZulaessig ⟨2026, 1, 1⟩ ⟨false, false, false, true⟩ = some false ∧
     lesartNurAlteRegel ⟨false, false, false, true⟩ = true := by decide
 
@@ -177,7 +177,7 @@ def alterUndAnzeige (geburt aufnahme : Datum) (anzeige : Option Datum) : Option 
       | none => false
 
 /-- Achtzehnter Geburtstag, Anzeige am selben Tag und danach, keine Anzeige. -/
-theorem aufnahme_grenzen :
+theorem vbgbf_aufnahme_grenzen :
     alterUndAnzeige ⟨2008, 6, 1⟩ ⟨2026, 6, 1⟩ (some ⟨2026, 6, 1⟩) = some true ∧
     alterUndAnzeige ⟨2008, 6, 2⟩ ⟨2026, 6, 1⟩ (some ⟨2026, 5, 1⟩) = some false ∧
     alterUndAnzeige ⟨2008, 1, 1⟩ ⟨2026, 6, 1⟩ (some ⟨2026, 6, 2⟩) = some false ∧
@@ -199,9 +199,10 @@ structure Ausflug where
 
 /-- § 23 Abs 4: Darf er vorübergehend in Vorarlberg tätig sein? Für Wanderführer aus anderen Bundesländern nennt Abs 4 dieselbe
 Bedingung des Niedergelassenseins „in einem Mitgliedstaat“; Österreich ist ein solcher. Der einjährige Nachweis zählt nur ohne
-Reglementierung. -/
+Reglementierung. `none` bei mehr als 120 Monaten in zehn Jahren. -/
 def ausflugZulaessig (tag : Datum) (a : Ausflug) : Option Wertung :=
-  ab geltungsbeginn2020 tag <|
+  if 120 < a.monateInZehnJahren then none
+  else ab geltungsbeginn2020 tag <|
     if !a.niedergelassen then .nein
     else if !a.reglementiert && decide (a.monateInZehnJahren < 12) then .nein
     else if !a.gemeldet then .nein
@@ -214,7 +215,9 @@ theorem ausflug_grenzen :
     ausflugZulaessig ⟨2026, 6, 1⟩ ⟨true, true, 0, true, .ja⟩ = some .ja ∧
     ausflugZulaessig ⟨2026, 6, 1⟩ ⟨false, true, 60, true, .ja⟩ = some .nein ∧
     ausflugZulaessig ⟨2026, 6, 1⟩ ⟨true, true, 0, true, .offen⟩ = some .offen ∧
-    ausflugZulaessig ⟨2026, 6, 1⟩ ⟨true, true, 0, false, .ja⟩ = some .nein := by decide
+    ausflugZulaessig ⟨2026, 6, 1⟩ ⟨true, true, 0, false, .ja⟩ = some .nein ∧
+    ausflugZulaessig ⟨2026, 6, 1⟩ ⟨true, false, 120, true, .ja⟩ = some .ja ∧
+    ausflugZulaessig ⟨2026, 6, 1⟩ ⟨true, false, 121, true, .ja⟩ = none := by decide
 
 /-- § 23 Abs 5 Satz 3: Ist am Tag `tag` eine neue Meldung nötig, um weiter tätig zu sein? Gezählt ab dem Einlangen der vollständigen
 Meldung: ab dem Tag nach dem zweiten Jahrestag (**Lesart**: der Jahrestag selbst liegt noch „innerhalb von zwei Jahren“). -/
@@ -248,7 +251,7 @@ def untersagen (tag : Datum) (l : Untersagungslage) : Option Wertung :=
     Wertung.oder l.voraussetzungWeg (Wertung.und (Wertung.ofBool l.wiederholt) l.grob)
 
 /-- Beide Gründe und je das Fehlen eines Teils von lit b. -/
-theorem untersagung_beispiele :
+theorem vbgbf_untersagung_beispiele :
     untersagen ⟨2026, 6, 1⟩ ⟨.ja, false, .nein⟩ = some .ja ∧
     untersagen ⟨2026, 6, 1⟩ ⟨.nein, true, .ja⟩ = some .ja ∧
     untersagen ⟨2026, 6, 1⟩ ⟨.nein, true, .nein⟩ = some .nein ∧

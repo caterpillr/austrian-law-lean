@@ -52,8 +52,9 @@ kein Treffer.
   Frist, das an Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt. Offen ist nur, ob das nach § 33 Abs 2 AVG oder
   Art 5 EuFrÜb geschieht, wo beide auseinandergehen (24. Dezember, Karfreitag).
 * **Wortlautfrage ohne eigenen Rechtssatz (nicht als Spannung geführt):** § 29 Abs 4 Satz 2 rechnet 14 Tage zurück. Ob ein
-  rechnerischer letzter Tag an einem freien Tag auf den vorangehenden Werktag rückt oder stehen bleibt, sagt er nicht;
-  `gehilfeAngezeigt` rechnet beide und lässt dazwischen `offen`.
+  rechnerischer letzter Tag an einem freien Tag auf den vorangehenden Tag rückt oder stehen bleibt, sagt er nicht; die Anzeige geht an
+  den Bergführerverband, der behördlich tätig ist (§ 23 Abs 3: Bescheid). `gehilfeAngezeigt` rechnet beide Lesarten
+  (`Fristfunktion.rueckwaertsBehoerde`, auch Samstag als freier Tag) und lässt dazwischen `offen`.
 
 ## Nicht modelliert
 
@@ -169,14 +170,15 @@ theorem altbewilligung_grenze :
 /-! ## Gehilfen an Kletterwänden (§ 29 Abs 4) -/
 
 /-- § 29 Abs 4 Satz 2: Ist die Anzeige spätestens 14 Tage vor der Aufnahme der Tätigkeit erfolgt? Gezählt wird der 14. Tag vor dem
-Tag der Aufnahme. Es ist eine zurückberechnete Frist (`Fristfunktion.rueckwaerts`): Fällt der Tag auf einen freien Tag, ist offen, ob
-er stehen bleibt oder auf den vorangehenden Werktag rückt; er rückt nie nach hinten. -/
+Tag der Aufnahme. Es ist eine zurückberechnete Frist gegenüber dem Bergführerverband (`Fristfunktion.rueckwaertsBehoerde`): Fällt der
+Tag auf einen freien Tag (auch Samstag), ist offen, ob er stehen bleibt oder auf den vorangehenden Werktag rückt; er rückt nie nach
+hinten. -/
 def gehilfeAngezeigt (anzeige aufnahme : Datum) : Option Wertung :=
   ab geltungsbeginn2020 anzeige <|
-    (Fristfunktion.rueckwaerts.ende (argKalender .offen) (aufnahme.toTag - 14)).rechtzeitig anzeige.toTag
+    (Fristfunktion.rueckwaertsBehoerde.ende (argKalender .offen) (aufnahme.toTag - 14)).rechtzeitig anzeige.toTag
 
-/-- Ein gewöhnlicher Mittwoch als 14. Tag (Aufnahme 17. Juni 2026), Fronleichnam (Aufnahme 18. Juni) und ein Sonntag (Aufnahme
-21. Juni). -/
+/-- Ein gewöhnlicher Mittwoch als 14. Tag (Aufnahme 17. Juni 2026), Fronleichnam (Aufnahme 18. Juni), ein Samstag (Aufnahme 20. Juni)
+und ein Sonntag nach Fronleichnam (Aufnahme 21. Juni). -/
 theorem gehilfe_grenzen :
     gehilfeAngezeigt ⟨2026, 6, 3⟩ ⟨2026, 6, 17⟩ = some .ja ∧
     gehilfeAngezeigt ⟨2026, 6, 4⟩ ⟨2026, 6, 17⟩ = some .nein ∧
@@ -184,7 +186,10 @@ theorem gehilfe_grenzen :
     gehilfeAngezeigt ⟨2026, 6, 4⟩ ⟨2026, 6, 18⟩ = some .offen ∧
     gehilfeAngezeigt ⟨2026, 6, 5⟩ ⟨2026, 6, 19⟩ = some .ja ∧
     gehilfeAngezeigt ⟨2026, 6, 6⟩ ⟨2026, 6, 19⟩ = some .nein ∧
-    gehilfeAngezeigt ⟨2026, 6, 6⟩ ⟨2026, 6, 21⟩ = some .ja ∧
+    gehilfeAngezeigt ⟨2026, 6, 5⟩ ⟨2026, 6, 20⟩ = some .ja ∧
+    gehilfeAngezeigt ⟨2026, 6, 6⟩ ⟨2026, 6, 20⟩ = some .offen ∧
+    gehilfeAngezeigt ⟨2026, 6, 5⟩ ⟨2026, 6, 21⟩ = some .ja ∧
+    gehilfeAngezeigt ⟨2026, 6, 6⟩ ⟨2026, 6, 21⟩ = some .offen ∧
     gehilfeAngezeigt ⟨2026, 6, 7⟩ ⟨2026, 6, 21⟩ = some .offen ∧
     gehilfeAngezeigt ⟨2026, 6, 8⟩ ⟨2026, 6, 21⟩ = some .nein := by decide
 
@@ -208,7 +213,7 @@ def erloschen (tag : Datum) (k : Konzession) : Option Bool :=
   else ab ⟨2016, 5, 13⟩ tag (decide (k = .beendet) || decide (k = .ruht))
 
 /-- Ende, Ruhen und aufrecht in beiden Fassungen. -/
-theorem erloschen_grenzen :
+theorem vbgbf_erloschen_grenzen :
     erloschen ⟨2026, 6, 1⟩ .beendet = some true ∧
     erloschen ⟨2026, 6, 1⟩ .ruht = some false ∧
     erloschen ⟨2026, 6, 1⟩ .aufrecht = some false ∧
@@ -250,7 +255,7 @@ theorem fortfuehrung_beispiele :
     fortfuehrung ⟨2026, 3, 10⟩ ⟨2026, 4, 1⟩ ⟨2026, 1, 1⟩ .ja = none := by decide
 
 /-- Zwei Monate ab dem 10. März 2026 enden rechnerisch am Sonntag, 10. Mai, also am Montag, 11. Mai. -/
-theorem stellvertreter_grenzen :
+theorem vbgbf_stellvertreter_grenzen :
     stellvertreterRechtzeitig ⟨2026, 3, 10⟩ ⟨2026, 5, 11⟩ = some .ja ∧
     stellvertreterRechtzeitig ⟨2026, 3, 10⟩ ⟨2026, 5, 12⟩ = some .nein := by decide
 
@@ -273,7 +278,7 @@ def widerrufen (tag : Datum) (l : Betriebslage) : Option Wertung :=
     Wertung.oder (Wertung.ofBool (Datum.lt grenze tag)) l.maengel
 
 /-- Ein Jahr gegen zwei Jahre, je am Jahrestag und danach, und der Mängelgrund. -/
-theorem widerruf_grenzen :
+theorem vbgbf_widerruf_grenzen :
     widerrufen ⟨2026, 6, 1⟩ ⟨true, ⟨2025, 6, 1⟩, .nein⟩ = some .nein ∧
     widerrufen ⟨2026, 6, 2⟩ ⟨true, ⟨2025, 6, 1⟩, .nein⟩ = some .ja ∧
     widerrufen ⟨2026, 6, 1⟩ ⟨false, ⟨2024, 6, 1⟩, .nein⟩ = some .nein ∧

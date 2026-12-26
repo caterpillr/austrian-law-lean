@@ -61,8 +61,9 @@ die des § 76, `LOO40009828`, bezog die 40 % nur auf die Betriebsabgänge nach �
 
 * **Die Höchstdeckung verschiebt Geld (`restverteilung_beispiel`):** Wird ein Haus auf 96 % gekappt, geht der Überschuss an die anderen; im
   Beispiel zweier Häuser mit gleichem Abgang und 10 bzw. 90 Pflegetagen erhält das kleine 7 400 statt 6 740 Euro.
-* **Höchstens 96 % (`hoechstdeckung`):** Keine Anstalt erhält mehr als 96 % ihres Betriebsabgangs.
-* **Offen nach Ablauf der acht Wochen (`untersagung_grenze`):** Der Text ordnet die Untersagung innerhalb von acht Wochen an und sagt
+* **Mindestens 63 %, höchstens 96 % (`mindestens_vorzugsanteil`, `hoechstdeckung`):** Jede Anstalt erhält wenigstens ihren
+  Vorzugsanteil und keine mehr als 96 % ihres Betriebsabgangs.
+* **Offen nach Ablauf der acht Wochen (`ooekag_untersagung_grenze`):** Der Text ordnet die Untersagung innerhalb von acht Wochen an und sagt
   nicht, was nach deren Ablauf gilt.
 
 **Annahmen (Lesarten):** (1) Die Restverteilung wird höchstens so oft fortgesetzt, wie es Anstalten gibt; das genügt, weil jede Runde
@@ -126,7 +127,7 @@ def angenommen (ja nein : Nat) (vorsitzJa : Bool) : Option Bool :=
   if (vorsitzJa && ja = 0) || (!vorsitzJa && nein = 0) then none
   else some (decide (nein < ja) || (decide (ja = nein) && vorsitzJa))
 
-theorem kommission_faelle :
+theorem ooekag_kommission_faelle :
     beschlussfaehig ⟨2026, 1, 7⟩ true 2 = some true ∧ beschlussfaehig ⟨2026, 1, 7⟩ true 1 = some false ∧
       beschlussfaehig ⟨2026, 1, 7⟩ false 5 = some false ∧ beschlussfaehig ⟨2023, 12, 31⟩ true 2 = none ∧
       angenommen 3 2 false = some true ∧ angenommen 2 2 true = some true ∧ angenommen 2 2 false = some false ∧
@@ -136,9 +137,10 @@ theorem kommission_faelle :
 /-- § 41a Abs 11: Gilt die Geschäftsordnung als genehmigt? Erst wenn drei Monate seit dem Einlangen der Anzeige ohne Untersagung
 abgelaufen sind; endet die Frist am Wochenende oder Feiertag, bis zum verschobenen Tag `offen`. `untersagtAm` ist der Tag der
 Untersagung (`none`: keine): Eine Untersagung nach Fristablauf ändert die Fiktion nicht; eine künftige (nach `heute`) zählt noch nicht.
+Liegt `heute` oder die Untersagung vor dem Einlangen, ist die Angabe unmöglich (`offen`).
 @key 10000568/p41a/abs11 -/
 def geschaeftsordnungGenehmigt (einlangen heute : Datum) (untersagtAm : Option Datum) : Wertung :=
-  if Datum.lt einlangen ⟨2024, 1, 1⟩ then .offen
+  if Datum.lt einlangen ⟨2024, 1, 1⟩ || Datum.lt heute einlangen || untersagtAm.any (Datum.lt · einlangen) then .offen
   else
     let abgelaufen := (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate einlangen 3) heute).nicht
     match untersagtAm with
@@ -156,7 +158,9 @@ theorem genehmigung_faelle :
       geschaeftsordnungGenehmigt ⟨2026, 1, 15⟩ ⟨2026, 5, 4⟩ (some ⟨2026, 4, 15⟩) = .nein ∧
       geschaeftsordnungGenehmigt ⟨2026, 1, 15⟩ ⟨2026, 5, 4⟩ (some ⟨2026, 4, 16⟩) = .ja ∧
       geschaeftsordnungGenehmigt ⟨2026, 1, 18⟩ ⟨2026, 4, 19⟩ none = .offen ∧
-      geschaeftsordnungGenehmigt ⟨2023, 12, 1⟩ ⟨2026, 5, 4⟩ none = .offen := by decide +kernel
+      geschaeftsordnungGenehmigt ⟨2023, 12, 1⟩ ⟨2026, 5, 4⟩ none = .offen ∧
+      geschaeftsordnungGenehmigt ⟨2026, 1, 15⟩ ⟨2026, 1, 14⟩ none = .offen ∧
+      geschaeftsordnungGenehmigt ⟨2026, 1, 15⟩ ⟨2026, 5, 4⟩ (some ⟨2026, 1, 14⟩) = .offen := by decide +kernel
 
 /-- § 42 Abs 2: ‚mindestens einmal in zwei Jahren‘. Bis zwei Jahre nach der letzten Überprüfung erfüllt, nach mehr als vier Jahren
 verletzt, dazwischen `offen` (Zweijahreszeitraum oder Abstand). `offen` auch, wenn `heute` vor der letzten Überprüfung liegt.
@@ -181,18 +185,20 @@ theorem ueberpruefung_faelle :
       apothekerUeberpruefung ⟨2026, 1, 12⟩ ⟨2026, 7, 13⟩ = .nein ∧ apothekerUeberpruefung ⟨2023, 1, 12⟩ ⟨2026, 1, 1⟩ = .offen := by
   decide +kernel
 
-/-- § 42 Abs 5 mit § 88 Abs 1 Z 3: In privaten selbständigen Ambulatorien genügt ‚mindestens aber einmal jährlich‘. Bis zwölf Monate
-nach der letzten Überprüfung erfüllt, nach mehr als 24 Monaten verletzt, dazwischen `offen` (Kalenderjahr oder Abstand).
-@key 10000568/p88/abs1 -/
-def ambulatoriumUeberpruefung (letzte heute : Datum) : Wertung :=
+/-- § 42 Abs 5 mit § 88 Abs 1 Z 3: In privaten selbständigen Ambulatorien ist der Vorrat „entsprechend deren Anstaltszweck
+regelmäßig, mindestens aber einmal jährlich“ zu kontrollieren. Nur die Jahresgrenze wird geprüft: `ja` heißt nur, dass sie nicht
+überschritten ist, nicht, dass der Anstaltszweck keine kürzeren Abstände verlangt. Nach mehr als 24 Monaten `nein`, dazwischen
+`offen` (Kalenderjahr oder Abstand). @key 10000568/p88/abs1 -/
+def ambulatoriumJahresgrenzeEingehalten (letzte heute : Datum) : Wertung :=
   if Datum.lt letzte ⟨2024, 1, 1⟩ || Datum.lt heute letzte then .offen
   else if Datum.le heute (Datum.plusJahre letzte 1) then .ja
   else if Datum.lt (Datum.plusJahre letzte 2) heute then .nein else .offen
 
 theorem ambulatorium_faelle :
-    ambulatoriumUeberpruefung ⟨2025, 3, 3⟩ ⟨2026, 3, 3⟩ = .ja ∧ ambulatoriumUeberpruefung ⟨2025, 3, 3⟩ ⟨2026, 3, 4⟩ = .offen ∧
-      ambulatoriumUeberpruefung ⟨2025, 3, 3⟩ ⟨2027, 3, 4⟩ = .nein ∧
-      ambulatoriumUeberpruefung ⟨2023, 3, 3⟩ ⟨2024, 3, 3⟩ = .offen := by decide +kernel
+    ambulatoriumJahresgrenzeEingehalten ⟨2025, 3, 3⟩ ⟨2026, 3, 3⟩ = .ja ∧
+      ambulatoriumJahresgrenzeEingehalten ⟨2025, 3, 3⟩ ⟨2026, 3, 4⟩ = .offen ∧
+      ambulatoriumJahresgrenzeEingehalten ⟨2025, 3, 3⟩ ⟨2027, 3, 4⟩ = .nein ∧
+      ambulatoriumJahresgrenzeEingehalten ⟨2023, 3, 3⟩ ⟨2024, 3, 3⟩ = .offen := by decide +kernel
 
 /-! ## Deckung des Betriebsabgangs (§ 75) -/
 
@@ -314,6 +320,107 @@ theorem hoechstdeckung (stichtag : Datum) (l : List Haus) (r : List Rat) (h : de
     rw [e, List.getElem_map]
     exact this
 
+private theorem vorzug_le_hoechst (h : Haus) : vorzug h ≤ hoechst h := by
+  have : (0 : Rat) ≤ (h.abgangCent : Rat) := Rat.natCast_nonneg
+  unfold vorzug hoechst
+  grind
+
+private theorem le_kappe (a x c : Rat) (hx : a ≤ x) (hc : a ≤ c) : a ≤ kappe x c := by
+  unfold kappe
+  split <;> assumption
+
+private def ueber (s : List (Haus × Rat)) : Prop := ∀ x ∈ s, vorzug x.1 ≤ x.2
+
+private theorem runde_ueber (rest : Rat) (hr : 0 ≤ rest) (b : Bool) (s : List (Haus × Rat)) (h : ueber s) :
+    ueber (runde rest b s) := by
+  intro x hx
+  simp only [runde, List.mem_map] at hx
+  obtain ⟨y, hy, rfl⟩ := hx
+  split
+  · have h1 : (0 : Rat) ≤ (y.1.pflegetage : Rat) := Rat.natCast_nonneg
+    refine le_kappe _ _ _ ?_ (vorzug_le_hoechst _)
+    have h3 : ∀ n : Nat, (0 : Rat) ≤ rest * (y.1.pflegetage : Rat) / (n : Rat) := fun n => by
+      rw [Rat.div_def]
+      have hinv : (0 : Rat) ≤ (n : Rat)⁻¹ := by
+        rcases Nat.eq_zero_or_pos n with hn | hn
+        · subst hn
+          have e : ((0 : Nat) : Rat)⁻¹ = 0 := by simp [Rat.inv_zero]
+          rw [e]
+          exact Rat.le_refl
+        · exact Rat.le_of_lt (Rat.inv_pos.mpr (Rat.natCast_pos.mpr hn))
+      exact Rat.mul_nonneg (Rat.mul_nonneg hr h1) hinv
+    have := h3 (((s.filter fun x => !b || decide (x.2 < hoechst x.1)).map (·.1.pflegetage)).sum)
+    have := h y hy
+    grind
+  · exact h y hy
+
+private theorem restverteilung_ueber (beitrag : Rat) (n : Nat) (s : List (Haus × Rat)) (h : ueber s) :
+    ueber (restverteilung beitrag n s) := by
+  induction n generalizing s with
+  | zero => exact h
+  | succ n ih =>
+    simp only [restverteilung]
+    split
+    · exact h
+    · rename_i hr
+      exact ih _ (runde_ueber _ (Rat.le_of_lt (Rat.not_le.mp hr)) _ _ h)
+
+private theorem summe_vorzug (l : List Haus) :
+    (l.map vorzug).sum = ((l.map (·.abgangCent)).sum : Rat) * 63 / 100 := by
+  induction l with
+  | nil => simp only [List.map_nil, List.sum_nil]; grind
+  | cons a t ih =>
+    simp only [List.map_cons, List.sum_cons, ih, vorzug]
+    grind
+
+private theorem summe_nicht_negativ (l : List Haus) : (0 : Rat) ≤ (l.map fun h => (h.abgangCent : Rat)).sum := by
+  induction l with
+  | nil => simp only [List.map_nil, List.sum_nil]; exact Rat.le_refl
+  | cons a t ih =>
+    simp only [List.map_cons, List.sum_cons]
+    have : (0 : Rat) ≤ (a.abgangCent : Rat) := Rat.natCast_nonneg
+    grind
+
+/-- Jede Anstalt erhält mindestens ihren Vorzugsanteil von 63 % ihres Betriebsabgangs (§ 75 Abs 5 Z 1), wie auch immer die
+Pflegetage verteilt sind: Der `i`-te Beitrag liegt nicht unter dem Vorzugsanteil des `i`-ten Hauses. -/
+theorem mindestens_vorzugsanteil (stichtag : Datum) (l : List Haus) (r : List Rat) (h : deckung stichtag l = some r) :
+    ∀ (i : Nat) (h1 : i < r.length) (h2 : i < l.length), vorzug l[i] ≤ r[i] := by
+  unfold deckung at h
+  split at h
+  · exact absurd h (by simp)
+  · simp only [Option.some.injEq] at h
+    have hstart : (l.map fun h => (h, kappe (vorzug h) (hoechst h))) = l.map fun h => (h, vorzug h) := by
+      apply List.map_congr_left
+      intro a _
+      simp [kappe, vorzug_le_hoechst]
+    rw [hstart] at h
+    generalize he : runde (landesbeitrag l - ((l.map fun h => (h, vorzug h)).map (·.2)).sum) false
+      (l.map fun h => (h, vorzug h)) = erste at h
+    generalize hf : restverteilung (landesbeitrag l) l.length erste = fertig at h
+    have hrest : 0 ≤ landesbeitrag l - ((l.map fun h => (h, vorzug h)).map (·.2)).sum := by
+      have e : ((l.map fun h => (h, vorzug h)).map (·.2)) = l.map vorzug := by
+        rw [List.map_map]; rfl
+      have := summe_nicht_negativ l
+      rw [e, summe_vorzug, landesbeitrag]
+      grind
+    have hu : ueber fertig := by
+      rw [← hf, ← he]
+      refine restverteilung_ueber _ _ _ (runde_ueber _ hrest _ _ ?_)
+      intro z hz
+      obtain ⟨w, _, rfl⟩ := List.mem_map.mp hz
+      exact Rat.le_refl
+    have hl : fertig.map (·.1) = l := by
+      rw [← hf, restverteilung_haeuser, ← he, runde_haeuser, List.map_map]
+      exact List.map_id'' (fun _ => rfl) l
+    subst h
+    intro i h1 h2
+    have hi : i < fertig.length := by simpa using h1
+    have := hu fertig[i] (List.getElem_mem hi)
+    have e : l[i] = fertig[i].1 := by
+      simp only [← hl, List.getElem_map]
+    rw [e, List.getElem_map]
+    exact this
+
 theorem restverteilung_beispiel :
     deckung ⟨2026, 1, 7⟩ [⟨1000000, 10⟩, ⟨1000000, 90⟩] = some [740000, 960000] ∧
       deckung ⟨2026, 1, 7⟩ [⟨1000000, 50⟩, ⟨1000000, 50⟩] = some [850000, 850000] ∧
@@ -330,10 +437,12 @@ def gemeindenanteil (stichtag : Datum) (summeAbgaenge : Nat) : Option Rat :=
 /-- § 76 Abs 2: Beitrag einer Gemeinde als Mittel aus dem Anteil nach Finanzkraft (Z 1) und nach Volkszahl (Z 2). Ist die Gemeinde
 Rechtsträger, wird ihr nicht gedeckter Abgang von ihrer Finanzkraft abgezogen, bevor verteilt wird (VwGH 2005/11/0175);
 `finanzkraftSumme` ist die Summe der so bereinigten Finanzkraft aller Gemeinden. `none`, wenn eine Summe null ist oder der Abgang die
-Finanzkraft übersteigt (dazu sagt das Gesetz nichts).
+Finanzkraft übersteigt (dazu sagt das Gesetz nichts) oder eine Gemeinde mehr Finanzkraft oder Volkszahl haben soll als alle zusammen
+(unmögliche Angabe).
 @key 10000568/p76/abs2 -/
 def beitrag (anteil : Rat) (finanzkraft eigenerAbgang finanzkraftSumme volk volkSumme : Nat) : Option Rat :=
-  if finanzkraftSumme = 0 || volkSumme = 0 || decide (finanzkraft < eigenerAbgang) then none
+  if finanzkraftSumme = 0 || volkSumme = 0 || decide (finanzkraft < eigenerAbgang) ||
+      decide (finanzkraftSumme < finanzkraft - eigenerAbgang) || decide (volkSumme < volk) then none
   else
     let z1 := anteil * ((finanzkraft - eigenerAbgang : Nat) : Rat) / (finanzkraftSumme : Rat)
     let z2 := anteil * (volk : Rat) / (volkSumme : Rat)
@@ -342,7 +451,7 @@ def beitrag (anteil : Rat) (finanzkraft eigenerAbgang finanzkraftSumme volk volk
 theorem gemeinde_beispiel :
     gemeindenanteil ⟨2026, 1, 7⟩ 1000000 = some 400000 ∧ beitrag 400000 1 0 4 1 2 = some 150000 ∧
       beitrag 400000 3 2 4 1 2 = some 150000 ∧ beitrag 400000 1 2 4 1 2 = none ∧
-      beitrag 400000 1 0 0 1 2 = none ∧ gemeindenanteil ⟨2015, 12, 29⟩ 1 = none := by decide +kernel
+      beitrag 400000 1 0 0 1 2 = none ∧ beitrag 400000 5 0 4 1 2 = none ∧ beitrag 400000 1 0 4 3 2 = none ∧ gemeindenanteil ⟨2015, 12, 29⟩ 1 = none := by decide +kernel
 
 /-- Fälligkeiten im Jahr: die Gemeindebeiträge in vier gleichen Teilen. @key 10000568/p76/abs1 -/
 def gemeindeFaelligkeiten (jahr : Nat) : List Datum := [⟨jahr, 2, 1⟩, ⟨jahr, 5, 1⟩, ⟨jahr, 8, 1⟩, ⟨jahr, 11, 1⟩]
@@ -362,52 +471,55 @@ theorem gemeinde_vor_abschlag (j : Nat) :
 /-! ## Fortbetrieb einer privaten Anstalt nach dem Tod (§ 89) -/
 
 /-- § 89 Abs 1 Satz 3 und Abs 4 Satz 2: Ist die Anzeige des Fortbetriebs an `anzeige` rechtzeitig? Frist: ein Monat ab der Einantwortung
-(Erbweg, Abs 1) bzw. ab dem Tod (Nachlassverwalter, Abs 4). `ausloeser` ist der Tag dieses Ereignisses. Vor dem 1. Juli 2012 `offen`.
+(Erbweg, Abs 1) bzw. ab dem Tod (Nachlassverwalter, Abs 4). `ausloeser` ist der Tag dieses Ereignisses. Eine Anzeige vor dem
+Ereignis (dazu sagt der Text nichts) und Fälle vor dem 1. Juli 2012 sind `offen`.
 @key 10000568/p89/abs1
 @key 10000568/p89/abs4 -/
 def anzeigeRechtzeitig (ausloeser anzeige : Datum) : Wertung :=
-  if Datum.lt ausloeser ⟨2012, 7, 1⟩ then .offen
+  if Datum.lt ausloeser ⟨2012, 7, 1⟩ || Datum.lt anzeige ausloeser then .offen
   else rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate ausloeser 1) anzeige
 
-theorem anzeige_faelle :
+theorem ooekag_anzeige_faelle :
     anzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = .ja ∧ anzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ = .nein ∧
       anzeigeRechtzeitig ⟨2026, 1, 31⟩ ⟨2026, 3, 2⟩ = .offen ∧
-      anzeigeRechtzeitig ⟨2012, 6, 30⟩ ⟨2012, 7, 2⟩ = .offen := by decide +kernel
+      anzeigeRechtzeitig ⟨2012, 6, 30⟩ ⟨2012, 7, 2⟩ = .offen ∧ anzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = .offen := by decide +kernel
 
 /-- § 89 Abs 2: Darf die Landesregierung den Fortbetrieb am `heute` noch untersagen? Nur innerhalb von acht Wochen nach Einbringung der
 Anzeige und nur bei fehlender persönlicher Eignung. Nach Ablauf der acht Wochen `offen`: Der Text sagt nicht, was dann gilt
-(anders als § 41a Abs 11).
+(anders als § 41a Abs 11). Ein Tag vor der Anzeige ist `offen`.
 @key 10000568/p89/abs2 -/
 def untersagungMoeglich (anzeige heute : Datum) (persoenlichGeeignet : Bool) : Wertung :=
-  if Datum.lt anzeige ⟨2012, 7, 1⟩ then .offen
+  if Datum.lt anzeige ⟨2012, 7, 1⟩ || Datum.lt heute anzeige then .offen
   else if persoenlichGeeignet then .nein
   else (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage anzeige 56) heute).oder .offen
 
-theorem untersagung_grenze :
+theorem ooekag_untersagung_grenze :
     untersagungMoeglich ⟨2026, 3, 2⟩ ⟨2026, 4, 27⟩ false = .ja ∧ untersagungMoeglich ⟨2026, 3, 2⟩ ⟨2026, 4, 28⟩ false = .offen ∧
-      untersagungMoeglich ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ true = .nein := by decide +kernel
+      untersagungMoeglich ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ true = .nein ∧
+      untersagungMoeglich ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ false = .offen := by decide +kernel
 
 /-- § 89 Abs 3: Ist das Fortbetriebsrecht für einen Nachkommen in Berufsausbildung auf einen gestellten Antrag (`antrag`) zu verlängern? Bis zum vollendeten 32. Lebensjahr; am
 32. Geburtstag ist es vollendet. @key 10000568/p89/abs3 -/
 def verlaengerungMoeglich (geburt heute : Datum) (inAusbildung antrag : Bool) : Wertung :=
-  if Datum.lt heute ⟨2012, 7, 1⟩ then .offen
+  if Datum.lt heute ⟨2012, 7, 1⟩ || Datum.lt heute geburt then .offen
   else if !(inAusbildung && antrag) then .nein
   else Wertung.ofBool (Datum.lt heute (Datum.plusJahre geburt 32))
 
-theorem verlaengerung_grenze :
+theorem ooekag_verlaengerung_grenze :
     verlaengerungMoeglich ⟨1995, 5, 10⟩ ⟨2027, 5, 9⟩ true true = .ja ∧
       verlaengerungMoeglich ⟨1995, 5, 10⟩ ⟨2027, 5, 10⟩ true true = .nein ∧
       verlaengerungMoeglich ⟨1995, 5, 10⟩ ⟨2027, 5, 11⟩ true true = .nein ∧
       verlaengerungMoeglich ⟨2000, 5, 10⟩ ⟨2026, 1, 1⟩ false true = .nein ∧
-      verlaengerungMoeglich ⟨2000, 5, 10⟩ ⟨2026, 1, 1⟩ true false = .nein := by decide +kernel
+      verlaengerungMoeglich ⟨2000, 5, 10⟩ ⟨2026, 1, 1⟩ true false = .nein ∧
+      verlaengerungMoeglich ⟨2027, 5, 10⟩ ⟨2026, 1, 1⟩ true true = .offen := by decide +kernel
 
 /-- § 89 Abs 1 Satz 1: Muss der Betrieb für die Nachkommen durch einen Vertreter geführt werden (bis zur Volljährigkeit des Jüngsten,
 § 21 Abs 2 ABGB: 18 Jahre)? @key 10000568/p89/abs1 -/
 def vertreterErforderlich (geburtJuengster heute : Datum) : Wertung :=
-  if Datum.lt heute ⟨2012, 7, 1⟩ then .offen else Wertung.ofBool (Datum.lt heute (Datum.plusJahre geburtJuengster 18))
+  if Datum.lt heute ⟨2012, 7, 1⟩ || Datum.lt heute geburtJuengster then .offen else Wertung.ofBool (Datum.lt heute (Datum.plusJahre geburtJuengster 18))
 
 theorem vertreter_grenze :
-    vertreterErforderlich ⟨2012, 8, 1⟩ ⟨2030, 7, 31⟩ = .ja ∧ vertreterErforderlich ⟨2012, 8, 1⟩ ⟨2030, 8, 1⟩ = .nein := by
+    vertreterErforderlich ⟨2012, 8, 1⟩ ⟨2030, 7, 31⟩ = .ja ∧ vertreterErforderlich ⟨2012, 8, 1⟩ ⟨2030, 8, 1⟩ = .nein ∧ vertreterErforderlich ⟨2030, 8, 1⟩ ⟨2029, 1, 1⟩ = .offen := by
   decide +kernel
 
 end AustrianLawLean.OoeKAG.Betrieb
