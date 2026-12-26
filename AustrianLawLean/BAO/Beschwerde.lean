@@ -107,12 +107,15 @@ Die Frist der Behörde nach § 262 Abs 2 lit b und § 264 Abs 6 (Monate) wird wi
 ## Nicht modelliert
 
 * Die Unterbrechung der Fristen vom 16. März bis 30. April 2020 (§ 323c Abs 1 BAO); siehe `BAO.Coronarecht323c`.
+* § 245 Abs 5 (Verlängerung der Mängelfrist, sinngemäß Abs 3 und 4): `BAO.Beschwerde246.maengelfristVorschrift`.
 * Der Fall, dass zu Recht kein Rechtsmittel zulässig ist (`fristbeginn` setzt eine zulässige Beschwerde voraus).
-* Inhalt der Beschwerde (§ 250), Mängelbehebung (§ 85, § 86a), Verzicht (§ 255), Zurücknahme (§ 256),
-  Zurückweisung verspäteter Beschwerden (§ 260), aufschiebende Wirkung und Aussetzung der Einhebung
-  (§§ 254, 212a, hier nur als Schalter in `BAO/Saeumnis.lean`), Beschwerdevorentscheidung
-  im Einzelnen (§ 263), Vorlage an das Verwaltungsgericht und das Verfahren dort, Beschwerde gegen
-  Bescheide anderer Behörden, § 262 Abs 5 (EU-BStbG), § 264 Abs 4 lit b bis f, Abs 7.
+
+* Inhalt der Beschwerde (§ 250), Mängelbehebung (§ 85, § 86a) und Aussetzung der Einhebung (§ 212a, hier
+  nur als Schalter in `BAO/Saeumnis.lean`).
+* Aufschiebende Wirkung, Verzicht, Zurücknahme, Beitritt, Zurückweisung und Gegenstandslosigkeit
+  (§§ 254 bis 261): `BAO/Beschwerdewirkung254.lean`. Beschwerdevorentscheidung im Einzelnen, Vorlageantrag,
+  Vorlage und Akten (§§ 262 bis 267): `BAO/Vorlage262.lean`. Verfahren vor dem Verwaltungsgericht (§§ 268 bis
+  292): `BAO/Gerichtsverfahren268.lean` und folgende Module.
 * Das Ermessen und die „berücksichtigungswürdigen Gründe“ der Fristverlängerung (§ 245 Abs 3): das
   Modell rechnet nur die Folgen eines gestellten Antrags.
 * Mehrere Anträge nacheinander: Ein neuer Antrag nach einer Abweisung hemmt nach VwGH 2009/13/0153
@@ -137,7 +140,9 @@ open AustrianLawLean.BAO.Fristen
     betrachten ist (`begruendungBekanntgegeben` steht für beides), nicht vor der Bekanntgabe des
     Bescheids; solange beides fehlt, läuft keine Frist (`none`). Sonst beginnt sie mit der Bekanntgabe
     des Bescheids (§ 109). Nach § 93 Abs 4 läuft bei fehlerhafter Belehrung (`belehrung`,
-    `Bescheid91.fristLaeuftNicht`) ebenfalls keine Frist. -/
+    `Bescheid91.fristLaeuftNicht`) ebenfalls keine Frist.
+    * @key 10003940/p245/abs1/satz2
+    * @key 10003940/p245/abs1/satz3 -/
 def fristbeginn (bekanntgabe : Tag) (begruendungAngekuendigt : Bool) (begruendungBekanntgegeben : Option Tag)
     (belehrung : Bescheid91.Angabe) : Option Tag :=
   if Bescheid91.fristLaeuftNicht belehrung then none
@@ -163,7 +168,9 @@ theorem fristbeginn_nie_vor_bescheid (b t s : Tag) (a : Bescheid91.Angabe) (h : 
   obtain ⟨_, rfl⟩ := h
   exact Nat.le_max_left _ _
 
-/-- Die Art des Antrags, der die Beschwerdefrist hemmt (§ 245 Abs 2 und 3). -/
+/-- Die Art des Antrags, der die Beschwerdefrist hemmt (§ 245 Abs 2 und 3).
+    * @key 10003940/p245/abs2
+    * @key 10003940/p245/abs3/satz1 -/
 inductive HemmungArt where
   /-- Antrag auf Mitteilung der fehlenden Begründung (Abs 2). -/
   | begruendungsmitteilung
@@ -189,14 +196,17 @@ structure Hemmung where
   deriving Repr
 
 /-- Anzahl der gehemmten Tage nach § 245 Abs 4 Satz 1: vom Tag der Einbringung bis zum Tag der
-    Zustellung, beide einschließlich (Lesart des Wortlauts). -/
+    Zustellung, beide einschließlich (Lesart des Wortlauts).
+    * @key 10003940/p245/abs4/satz1 -/
 def Hemmung.tage (h : Hemmung) : Nat := if h.beantragt ≤ h.beendet then h.beendet - h.beantragt + 1 else 0
 
 /-- § 245 Abs 1, 2 und 4 BAO, rechnerisches Ende (vor dem Verschieben nach § 108 Abs 3): ein Monat ab dem
     Fristbeginn, um die gehemmten Tage verlängert; bei einem Verlängerungsantrag höchstens bis zum
     Zeitpunkt, bis zu dem zuletzt verlängert werden sollte (Abs 4 Satz 2); wurde stattgegeben
     (`fristverlaengerungGewaehrt`), gilt das gewährte Fristende (VwGH Ra 2021/15/0019). Ein Antrag nach
-    dem Fristende (`ende0`) hemmt nichts. -/
+    dem Fristende (`ende0`) hemmt nichts.
+    * @key 10003940/p245/abs3/satz2
+    * @key 10003940/p245/abs4/satz2 -/
 def rohEndeGehemmt (k : Kalender) (beginn : Tag) (h : Option Hemmung) : Tag :=
   let roh := rohEnde (.monate 1) (Datum.ofTag beginn)
   match h with
@@ -210,7 +220,8 @@ def rohEndeGehemmt (k : Kalender) (beginn : Tag) (h : Option Hemmung) : Tag :=
     else roh
 
 /-- Letzter Tag der Beschwerdefrist (oder, über § 264 Abs 4 lit a, der Vorlageantragsfrist, Abs 1: ebenfalls
-    ein Monat ab Bekanntgabe der Beschwerdevorentscheidung): § 245 Abs 1 bis 4 und § 108 Abs 3 BAO. -/
+    ein Monat ab Bekanntgabe der Beschwerdevorentscheidung): § 245 Abs 1 bis 4 und § 108 Abs 3 BAO.
+    * @key 10003940/p245/abs1/satz1 -/
 def monatsfristEnde (k : Kalender) (beginn : Tag) (h : Option Hemmung := none) : Tag :=
   verschiebe k maxVerschiebung (rohEndeGehemmt k beginn h)
 
@@ -389,7 +400,13 @@ inductive Bve where
   deriving DecidableEq, Repr
 
 /-- § 262 Abs 1 bis 4 BAO. Abs 5 (EU-BStbG) ist nicht modelliert. Abs 3 und 4 gehen dem Abs 1 vor; Abs 2
-    verlangt Antrag und Vorlage innerhalb von drei Monaten ab Einlangen (zusammen). -/
+    verlangt Antrag und Vorlage innerhalb von drei Monaten ab Einlangen (zusammen).
+    * @key 10003940/p262/abs1/satz1
+    * @key 10003940/p262/abs2/satz1
+    * @key 10003940/p262/abs2/lita
+    * @key 10003940/p262/abs2/litb
+    * @key 10003940/p262/abs3
+    * @key 10003940/p262/abs4 -/
 def bveStatus (antragKeineBve vorgelegtBinnenDreiMonaten nurNormenkritik bmfBescheid : Bool) : Bve :=
   if nurNormenkritik then .unterbleibtNurNormenkritik
   else if bmfBescheid then .unterbleibtBundesminister
@@ -424,14 +441,18 @@ theorem bve_beispiele :
 
 /-- § 264 Abs 1 BAO: Ende der Frist für den Vorlageantrag, ein Monat ab Bekanntgabe der
     Beschwerdevorentscheidung; nach Abs 4 lit a gelten § 245 Abs 1 Satz 2 und Abs 2 bis 5 sinngemäß
-    (`monatsfristEnde` mit Hemmung). -/
+    (`monatsfristEnde` mit Hemmung).
+    * @key 10003940/p264/abs1/satz1
+    * @key 10003940/p264/abs4/lita -/
 def vorlageantragFristEnde (k : Kalender) (bekanntgabeBve : Tag) (h : Option Hemmung := none) : Tag :=
   monatsfristEnde k bekanntgabeBve h
 
 /-- § 264 Abs 6 BAO: Eine Vorlageerinnerung ist möglich, wenn die Vorlage nicht innerhalb von zwei Monaten
     ab Einbringung des Vorlageantrags (bzw. in den Fällen des § 262 Abs 3 und 4 der Beschwerde) erfolgt
     ist. `einbringung` ist ein Datum, `heute` ein Tag; die Frist von zwei Monaten rechnet das Modell nach
-    § 108 BAO (Annahme, siehe oben). -/
+    § 108 BAO (Annahme, siehe oben).
+    * @key 10003940/p264/abs6/satz1
+    * @key 10003940/p264/abs6/satz2 -/
 def vorlageerinnerungMoeglich (k : Kalender) (einbringung : Datum) (vorgelegt : Bool) (heute : Tag) : Bool :=
   !vorgelegt && decide (fristEnde k (.monate 2) einbringung < heute)
 
