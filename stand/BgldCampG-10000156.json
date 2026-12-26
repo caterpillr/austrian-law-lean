@@ -123,6 +123,20 @@
       "dateien": [
         "AustrianLawLean/BgldCampG/Bewilligung.lean"
       ]
+    },
+    {
+      "kurz": "BgldCampG",
+      "gesetzesnummer": "10000156",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LBG40009480",
+      "hash": "sha256:e043470e895f2d090ef36a743571dac52f02af091060d579e3d87575921e2773",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/BgldNG/Draussen.lean"
+      ],
+      "land": "Burgenland"
     }
   ]
 }

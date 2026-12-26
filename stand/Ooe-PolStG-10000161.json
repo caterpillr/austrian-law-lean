@@ -141,6 +141,20 @@
         "AustrianLawLean/OoePolStG/Tierhaltung.lean"
       ],
       "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. PolStG",
+      "gesetzesnummer": "10000161",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LOO12001929",
+      "hash": "sha256:7c1b1551d9481abbb8cb72d44b03143b74d035bf33bd40f6998ecb24f24d8df4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/Draussen/Uebersicht.lean"
+      ]
     }
   ]
 }

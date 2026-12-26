@@ -32,6 +32,62 @@
         "AustrianLawLean/VbgLSG/Hundehaltung.lean"
       ],
       "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. LSG",
+      "gesetzesnummer": "20000251",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40003448",
+      "hash": "sha256:33ead4e1e9059354ecf2e080ff37ba03d735f792f90875f43f93ac69c36a537a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgLSG/Draussen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. LSG",
+      "gesetzesnummer": "20000251",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40003450",
+      "hash": "sha256:57e006a0dbc6d72be9b6024eed93add98b09824493ec1594d6de8a5f6ce321ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgLSG/Draussen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. LSG",
+      "gesetzesnummer": "20000251",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LVB40011023",
+      "hash": "sha256:df6a569a500f8c4e2cc53e33afbe7d8f02fd0819bdf6cc5fa7cba686fdf368f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgLSG/Draussen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. LSG",
+      "gesetzesnummer": "20000251",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LVB40035903",
+      "hash": "sha256:eef35ec9470fab4ab267dcb31a80a4ce6114543272f36d460c0de1ff581f31ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgLSG/Draussen.lean"
+      ]
     }
   ]
 }

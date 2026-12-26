@@ -160,6 +160,34 @@
         "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
       ],
       "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "LOO40022333",
+      "hash": "sha256:0bafeb6ff18efc08bd30774c8532105db58d013facde7caff6a37c74caeba7cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeTourismusG/Campieren.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "LOO40022339",
+      "hash": "sha256:37f409c5dddf47d86f5d14c307c22c1c7797e0e2c4430d2af78b3f1c9e4fedb0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeTourismusG/Campieren.lean"
+      ]
     }
   ]
 }
