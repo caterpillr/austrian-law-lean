@@ -175,8 +175,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/WRG/Strafen.lean",
-        "AustrianLawLean/Faelle/WasserWald.lean"
+        "AustrianLawLean/Faelle/WasserWald.lean",
+        "AustrianLawLean/WRG/Strafen.lean"
       ],
       "notiz": "Fassung seit 26.4.2017: Strafrahmen 3 630 / 14 530 / 36 340 Euro, Verjährung (Abs 7)"
     },
@@ -1436,9 +1436,535 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/WRG/Grundwasser33f.lean"
+        "AustrianLawLean/WRG/Grundwasser33f.lean",
+        "AustrianLawLean/WRG/Uebergang139.lean"
       ],
       "notiz": "nur Abs 7 zitiert (alte Kleinkläranlagen)"
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "138",
+      "dokumentnummer": "NOR12143823",
+      "hash": "sha256:a9d46805a18c1be191173537ee02bd450ddb865dca46e2fbe24b8656dff2fed8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Herstellung138.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "118",
+      "dokumentnummer": "NOR40151479",
+      "hash": "sha256:e1c9142be06a4934bc7ab7f2c83c58512ffceea662ac66fb0415910a53ea2074",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/ZwangsrechteUeberpruefung118.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "NOR12141230",
+      "hash": "sha256:d3c9467ad9d7f9a2bb63fb2956ec15522dbe944c565f90a568ab7543ad9a5299",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/ZwangsrechteUeberpruefung118.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "120",
+      "dokumentnummer": "NOR40191819",
+      "hash": "sha256:cf45fa118dc66010a24fc0d9aa39685fed4887d07f281afd7ba2e1be01da1f60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/ZwangsrechteUeberpruefung118.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "NOR40191820",
+      "hash": "sha256:61506688a7703777c59064ff4f703958a93fb818027495a61ca12ce5e206ca52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/ZwangsrechteUeberpruefung118.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "122",
+      "dokumentnummer": "NOR40151480",
+      "hash": "sha256:f3d60e97bd2fdeb76341f3785f1ceeceb2a9932fb72c6cbfc64167054fe45738",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/ZwangsrechteUeberpruefung118.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "123",
+      "dokumentnummer": "NOR12141232",
+      "hash": "sha256:6b7cba347a9665c6433c6b128d995c5465fff4e69dc49410adbc4543b7f2272f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/ZwangsrechteUeberpruefung118.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "124",
+      "dokumentnummer": "NOR40127575",
+      "hash": "sha256:b80657b7ecad5f06b33991458dbd0cdea5109282db0db11ec215e279ca9c4246",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wasserbuch124.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "125",
+      "dokumentnummer": "NOR12141233",
+      "hash": "sha256:9514e30791c4c5095b1d65e0adae01c81b2ecfa1980aec605dda3033bc5b41ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wasserbuch124.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "126",
+      "dokumentnummer": "NOR40044158",
+      "hash": "sha256:26877c664c716e05d5641cc416f003bebc94faf1f3fd3cb712093214e34c8e18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wasserbuch124.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "127",
+      "dokumentnummer": "NOR40191821",
+      "hash": "sha256:54806d5f3a9e12c32299c3417c8dd8511884a3c3285ae5b1f682a436558cf8f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wasserbuch124.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "128",
+      "dokumentnummer": "NOR12141139",
+      "hash": "sha256:aa4fd1e5ba18f577049647265eb76822122643805adffdc762ade61416f7b7a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Wasserbuch124.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "130",
+      "dokumentnummer": "NOR40151498",
+      "hash": "sha256:ca15bf10d94ee04454e3f8f9124c3a3581a708a2d3ae4ca4911ca49caea92c56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Gewaesseraufsicht130.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "131",
+      "dokumentnummer": "NOR40044161",
+      "hash": "sha256:0f1b007f12a14cc25ce758118ca77193e6f7d7267d1de1d46a5a1be13d12d0da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Gewaesseraufsicht130.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "132",
+      "dokumentnummer": "NOR12141128",
+      "hash": "sha256:f28fd758f52bb2fc4e615bc9f7fd4ce1775a6014bb4eaf5eeb474d99d5caca77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Gewaesseraufsicht130.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "133",
+      "dokumentnummer": "NOR40080289",
+      "hash": "sha256:3843c24a6d1223946c411e2ceef8a53938eda0569b4a3d00a2f2dc52362d43e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Gewaesseraufsicht130.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "134",
+      "dokumentnummer": "NOR40191822",
+      "hash": "sha256:1e32cef92ae645dc58a318e69866405184aaa63d8c69665b496d3a540e79aa20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Gewaesseraufsicht130.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "134a",
+      "dokumentnummer": "NOR40151503",
+      "hash": "sha256:fcc5abcd7c1336fbca4a07c3908593cf83db94f6bf68b2913e81983ce8a0514a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Gewaesseraufsicht130.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "134b",
+      "dokumentnummer": "NOR40151499",
+      "hash": "sha256:ebae6fa88374e287858106baeaf04a18ae6772c3f99ea965edc54b0b0c97c019",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Gewaesseraufsicht130.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "136",
+      "dokumentnummer": "NOR40044166",
+      "hash": "sha256:2616fc9e600d2aaf55728c63d97ed1ee3b4daebd7b2c05d52fc19bd1303a8ed1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Gewaesseraufsicht130.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "139",
+      "dokumentnummer": "NOR40050965",
+      "hash": "sha256:2c20863772b1b0d50be14e8b007e6919d91843de725da602ff2af3a9acc02a5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Uebergang139.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "140",
+      "dokumentnummer": "NOR12143824",
+      "hash": "sha256:03295452932a9250ce49ce0e060121262c0fc911e58d24b01e0949a1610c3800",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Uebergang139.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "141",
+      "dokumentnummer": "NOR12143825",
+      "hash": "sha256:89bbecf38623e8f8a107fb2923423b579a5b6b529cd80dc1bf4202e3c9e40832",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Uebergang139.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "141a",
+      "dokumentnummer": "NOR40163382",
+      "hash": "sha256:1c6b08e0dafe4f494c002e84e7b24669e877b9bf587af6154fabd689065c1d4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Uebergang139.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "142",
+      "dokumentnummer": "NOR12141241",
+      "hash": "sha256:35859a502f4d56117862b94836f1252b6d9ce7625bc26462eac0027c8ed85167",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Uebergang139.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "143",
+      "dokumentnummer": "NOR40009190",
+      "hash": "sha256:f341e716bd1965d69acf46bd6de64ec00eda8679793dc0e47679f1f6dd59a603",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Uebergang139.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "143a",
+      "dokumentnummer": "NOR12141142",
+      "hash": "sha256:f3ceac27212caa8ffa5e6d4cbbc83072576f023b4c68d1f907abedcbf26e2124",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Uebergang139.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "143b",
+      "dokumentnummer": "NOR40044168",
+      "hash": "sha256:c954a61974cdeef4bf484a041b8c6d8390356daa9dedf055733c2a716fbff0c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Uebergang139.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "144",
+      "dokumentnummer": "NOR40204344",
+      "hash": "sha256:3465cf10f72bf1aba993a44a9e360eeecc5b506725e0479d20140b637fba70fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Uebergang139.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "145a",
+      "dokumentnummer": "NOR40127577",
+      "hash": "sha256:cfb44ed98f289d1b5aa24880100efcc7008c5cab0944db6edfc62551221e447a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Uebergang139.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "145b",
+      "dokumentnummer": "NOR40204346",
+      "hash": "sha256:713a8be95356dc44c817dc37bf2decd40de69ecc35e5e54edb16e51f5fa3b514",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Uebergang139.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "146",
+      "dokumentnummer": "NOR40204347",
+      "hash": "sha256:054ec3b33477d150466acd98da55c76f140666e13528ade703ad88691b2abcb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Uebergang139.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12161718",
+      "hash": "sha256:383e96dc9d05dfedc0b8fc0deddefd28e66e403204917a427e95507429f855bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Uebergang139.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "Art.",
+      "nummer": "31",
+      "dokumentnummer": "NOR40048276",
+      "hash": "sha256:3bda366b2b7ba10d38acafc0198df511eabd2fa61b407e19ea2701da5d142ef2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Uebergang139.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "Art. 32 §",
+      "nummer": "15",
+      "dokumentnummer": "NOR40055937",
+      "hash": "sha256:2d4380e383713e504e61cd4d86f1d92a6d656b3c14614699bcd044e71a843d6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WRG/Uebergang139.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR12143826",
+      "dateien": [
+        "AustrianLawLean/WRG/Uebergang139.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "Anl.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40127579",
+      "dateien": [
+        "AustrianLawLean/WRG/Uebergang139.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "Anl.",
+      "nummer": "3",
+      "dokumentnummer": "NOR40067050",
+      "dateien": [
+        "AustrianLawLean/WRG/Uebergang139.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "Anl.",
+      "nummer": "4",
+      "dokumentnummer": "NOR40067051",
+      "dateien": [
+        "AustrianLawLean/WRG/Uebergang139.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "Anl.",
+      "nummer": "5",
+      "dokumentnummer": "NOR40191826",
+      "dateien": [
+        "AustrianLawLean/WRG/Uebergang139.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "Anl.",
+      "nummer": "6",
+      "dokumentnummer": "NOR40067053",
+      "dateien": [
+        "AustrianLawLean/WRG/Uebergang139.lean"
+      ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "Anl.",
+      "nummer": "7",
+      "dokumentnummer": "NOR40151501",
+      "dateien": [
+        "AustrianLawLean/WRG/Uebergang139.lean"
+      ]
     }
   ],
   "judikatur": [

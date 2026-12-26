@@ -183,6 +183,9 @@ im Modell, keine Rechtsauskunft.
 - **Nachbargemeinden müssen ihre Barauslagen schnell verlangen.** Wer bei Hochwassergefahr geholfen hat, verliert den Ersatz, wenn er ihn nicht binnen drei Monaten nach dem Ende der Hilfe geltend macht.
 - **Eine Ufersicherung ohne Bewilligung als Schutzbau kann trotzdem eine brauchen.** Steht sie am Ufer oder im Hochwassergebiet, ist gesondert zu prüfen, ob sie als Anlage am Wasser bewilligt werden muss. Wo das Gesetz offen lässt, sagt das Diagramm ‚offen‘.
 - **Beim Ändern des Wasserlaufs kommt es darauf an, ob unten gebaut ist.** Auf unverbautem Ackerland darf der Nachbar oben den natürlichen Abfluss nicht willkürlich zu Ihrem Schaden ändern. Bei verbauten Grundstücken gilt das nur, soweit das Baurecht nichts regelt.
+- **Eine Verjährung des bewilligungslosen Zustandes gibt es am Wasser nicht.** Nach dem Verwaltungsgerichtshof kann die Behörde auch nach vielen Jahren die Herstellung verlangen. Die Frist für die Strafverfolgung beginnt bei einer Wasseranlage ohne Bewilligung erst mit der Beseitigung ([Entscheidungsbaum](diagramme/ohne-bewilligung-am-wasser.html)).
+- **Ein unzulässiger Bewilligungsantrag rettet den Schwarzbau nicht.** Darf man nachträglich ansuchen oder beseitigen, erfüllt nur ein zulässiger Antrag den Auftrag (§ 138 Abs 2 WRG).
+- **Als Käuferin haften Sie für abgelagerten Schutt, für eine gebaute Mauer nicht über dieselbe Regel.** Rechtsnachfolger können ersatzweise nur bei Ablagerungen herangezogen werden, wenn sie davon wussten oder wissen mussten (§ 138 Abs 4 WRG).
 
 ## 5. Unternehmen und Steuern
 

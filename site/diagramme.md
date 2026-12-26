@@ -32,6 +32,10 @@ Abläufe und Zusammenhänge als Bild. Die Diagramme zeigen, was das Modell rechn
     <b>Bauen am Wasser</b>
     <span>Brauche ich für Steg, Zaun, Ufersicherung oder Drainage eine wasserrechtliche Bewilligung? Entscheidungsbaum zu den §§ 38, 40 und 41 WRG.</span>
   </a>
+  <a class="entry-card" href="diagramme/ohne-bewilligung-am-wasser.html">
+    <b>Ohne Bewilligung am Wasser gebaut</b>
+    <span>Muss das weg, darf man nachträglich ansuchen, und haftet, wer das Grundstück später hat? Entscheidungsbaum zum § 138 WRG.</span>
+  </a>
   <a class="entry-card" href="diagramme/oelunfall.html">
     <b>Öl ausgelaufen</b>
     <span>Wer muss was tun und wer zahlt, wenn Öl oder ein anderer Stoff ein Gewässer bedroht? Entscheidungsbaum zum § 31 WRG.</span>
