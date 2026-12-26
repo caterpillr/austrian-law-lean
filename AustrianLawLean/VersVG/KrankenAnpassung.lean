@@ -16,7 +16,8 @@ Fassung: RIS, Versicherungsvertragsgesetz (Gesetzesnummer `10001979`), abgefragt
 Abfrage wie in `VersVG.Leben`.
 
 * **OGH RS0116376** (`ECLI:AT:OGH0002:2002:RS0116376`), **RS0130651** (`ECLI:AT:OGH0002:2015:RS0130651`): § 178f Abs 2 regelt abschließend, was für Verbraucher zulässig ist. Eine Klausel, die die Gründe des Gesetzes wiedergibt, ist bestimmt genug.
-* **OGH 7 Ob 210/22s** (`ECLI:AT:OGH0002:2023:0070OB00210.22S.0221.000`), **RS0134294** (`ECLI:AT:OGH0002:2023:RS0134294`), **RS0134295** (`ECLI:AT:OGH0002:2023:RS0134295`): Höhere Prämie und weniger Leistung stehen »gleichwertig gegenüber«. Die Änderung darf nur so groß sein, wie es der höhere Bedarf erfordert.
+* **OGH RS0134294** (`ECLI:AT:OGH0002:2023:RS0134294`): Höhere Prämie und weniger Leistung stehen »gleichwertig gegenüber«.
+* **OGH 7 Ob 210/22s** (`ECLI:AT:OGH0002:2023:0070OB00210.22S.0221.000`), **RS0134295** (`ECLI:AT:OGH0002:2023:RS0134295`): Die Änderung darf nur so groß sein, wie es der höhere Bedarf erfordert.
 * **OGH RS0130652** (`ECLI:AT:OGH0002:2015:RS0130652`): Wer die gleiche Prämie und weniger Leistung wählt, dem darf der Vertrag nicht jede spätere Anpassung der Leistungen nehmen.
 * **OGH RS0143677** (`ECLI:AT:OGH0002:2025:RS0143677`): Die Unterlagen zur Berechnung muss der Versicherer den Stellen nur auf Verlangen zeigen, nicht schon mit der Mitteilung.
 * **OGH RS0134382** (`ECLI:AT:OGH0002:2023:RS0134382`): § 178m schützt davor, im Alter einen neuen, teuren Vertrag abschließen zu müssen.
