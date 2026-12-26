@@ -58,7 +58,7 @@ ECLI:AT:VWGH:2007:2004050268.X01, betrifft die Beschlagnahme von Glücksspielaut
 
 ## Nicht modelliert
 
-* § 19 Abs 1 lit a bis c, Abs 3; § 21 Abs 3 (Werbefilme), § 22 (Aushang), § 26a Abs 1, 3 bis 5 (Entfernung, Kosten, Herausgabe).
+* § 19 Abs 1 lit a bis c, Abs 3; § 21 Abs 3 (Werbefilme), § 26a Abs 1, 3 bis 5 (Entfernung, Kosten, Herausgabe).
 * Die Ankündigung und Kontrolle am Eingang; § 16 Abs 4 (Mindestalter) ist nur die Kehrseite des § 21.
 
 Keine Rechtsauskunft. Siehe README.

@@ -1,0 +1,108 @@
+import AustrianLawLean.TirVAG.Begriffe
+import AustrianLawLean.TirVAG.Pflichten
+import AustrianLawLean.TirVAG.Vollzug
+import AustrianLawLean.VbgVAG.Verfahren
+
+/-!
+# Fragen: Veranstaltungen in Tirol und Vorarlberg (Aufsicht, Einstellung, Überwachung, Sicherheit)
+
+Beispielfragen an die Module `TirVAG.Begriffe`, `TirVAG.Pflichten`, `TirVAG.Vollzug` und `VbgVAG.Verfahren`. Sie gelten im Modell
+für das Jahr 2027; Wertungen (etwa die Gefahr oder die Eignung) sind je Frage vorgegeben. Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.VeranstaltungTirolVbgVollzug
+
+open AustrianLawLean.Grundlagen
+open Grundlagen.Wertung
+open Wertung (ja nein offen)
+
+/-- Der Tag der Beispiele. -/
+def tag : Datum := { jahr := 2027, monat := 7, tag := 10 }
+
+/-- **Frage:** Unser Verein veranstaltet in Tirol ein Fest nur für seine Mitglieder; wer neu ist, wird nur Mitglied, um dabei zu
+sein. Ist das eine öffentliche Veranstaltung?
+    **Antwort:** Ja. § 2 Abs 2 Satz 2 des Tiroler Veranstaltungsgesetzes erklärt genau das für öffentlich, auch wenn sonst niemand
+Zutritt hat. -/
+theorem frage_vereinsfest_oeffentlich :
+    TirVAG.Begriffe.oeffentlich tag
+      { nichtPersoenlichGeladene := false, entgelt := false, vorteil := false, mitgliedschaftNurZurTeilnahme := true } =
+      some true := by
+  decide +kernel
+
+/-- **Frage:** Ich veranstalte in Tirol ein Konzert und bin selbst nicht dort. Genügt es, wenn eine volljährige, verlässliche und mit
+dem Betrieb vertraute Person vor Ort ist?
+    **Antwort:** Ja, im Modell: wenn sie auch entscheidungsfähig sowie körperlich und geistig geeignet ist und tatsächlich anwesend
+ist (§ 16 Abs 1). -/
+theorem frage_aufsichtsperson :
+    TirVAG.Pflichten.anwesenheit tag false
+      (some { volljaehrig := true, entscheidungsfaehig := .ja, geeignet := .ja, verlaesslich := .ja, mitBetriebVertraut := .ja,
+              anwesend := true }) = some .ja := by
+  decide +kernel
+
+/-- **Frage:** Darf ich bei einem Konzert in Tirol auf einem Platz im Freien die Gesichtsmaske aufsetzen, um nicht erkannt zu werden?
+    **Antwort:** Nein, im Modell: Steht der Zusammenhang mit der Veranstaltung fest und soll die Verhüllung die Wiedererkennung
+verhindern, verbietet § 17 Abs 2 sie. -/
+theorem frage_vermummung :
+    TirVAG.Pflichten.vermummungVerboten tag true .ja .ja = some .ja := by
+  decide +kernel
+
+/-- **Frage:** Die Behörde verlangt von mir als Veranstalter in Tirol Unterlagen, mit denen ich mich selbst strafbar belasten würde.
+Muss ich sie zeigen?
+    **Antwort:** Nein, wenn die Gefahr der Strafverfolgung glaubhaft gemacht ist (§ 10 Abs 4). Den Zutritt und die Maßnahmen der
+Organe muss ich trotzdem dulden. -/
+theorem frage_selbstbelastung :
+    TirVAG.Pflichten.pflichtNach10 tag .einsicht .ja .ja = some .nein ∧
+      TirVAG.Pflichten.pflichtNach10 tag .dulden .ja .ja = some .ja := by
+  decide +kernel
+
+/-- **Frage:** Eine angemeldete Veranstaltung in Tirol läuft anders als angemeldet. Muss die Behörde sie einstellen?
+    **Antwort:** Ja. Die Überwachungsbehörde hat sie sofort einzustellen (§ 26 Abs 1 lit b). -/
+theorem frage_abweichung_einstellen :
+    TirVAG.Vollzug.mussEinstellen tag ⟨false, true, false, false, false⟩ = some true := by
+  decide +kernel
+
+/-- **Frage:** Eine Veranstaltung in Tirol erstreckt sich über mehrere Bezirke. Ist dafür die Bezirkshauptmannschaft zuständig?
+    **Antwort:** Nein. Die Landesregierung ist zuständig (§ 25 Abs 1 lit c). -/
+theorem frage_mehrere_bezirke :
+    TirVAG.Vollzug.behoerde tag ⟨false, true, true⟩ = some .landesregierung := by
+  decide +kernel
+
+/-- **Frage:** Ich betreibe in Tirol Pferdekutschen. Darf ich eine Person ohne Führerschein für Pkw als Kutscherin einsetzen, wenn
+sie vor Dezember 2003 schon 200 Tage im Fahrdienst war?
+    **Antwort:** Ja, im Modell, wenn sie volljährig, entscheidungsfähig und mit Pferden vertraut ist: mehr als 180 Tage vor dem
+Inkrafttreten genügen (§ 33 Abs 8). -/
+theorem frage_altfahrer :
+    TirVAG.Begriffe.fahrdienstZulaessig tag true
+      { volljaehrig := true, entscheidungsfaehig := .ja, lenkberechtigungPkw := false, mitPferdenVertraut := .ja,
+        tageVorInkrafttreten := 200 } = some .ja := by
+  decide +kernel
+
+/-- **Frage:** Ist in Vorarlberg eine Veranstaltung öffentlich, zu der nur Geladene kommen, mit der ich aber Geld verdienen will?
+    **Antwort:** Ja. Eine Erwerbsabsicht macht sie jedenfalls öffentlich (§ 1 Abs 2 Satz 2 des Veranstaltungsgesetzes). -/
+theorem frage_vbg_erwerbsabsicht :
+    VbgVAG.Verfahren.oeffentlich tag false false true = some true := by
+  decide +kernel
+
+/-- **Frage:** Die Bezirkshauptmannschaft hat in Vorarlberg von mir 1 000 Euro Sicherheit verlangt; die Wiederherstellung kostet 400
+Euro. Werden mehr als 400 Euro davon verwendet?
+    **Antwort:** Nein, im Modell: Verwendet wird nur, was zur Erfüllung der Auflagen zur Wiederherstellung notwendig ist
+(§ 6 Abs 2); der Rest ist zurückzustellen, sobald der Zweck wegfällt. -/
+theorem frage_vbg_sicherheit :
+    VbgVAG.Verfahren.verwendungCent tag 100000 40000 = some 40000 := by
+  decide +kernel
+
+/-- **Frage:** Bekomme ich in Vorarlberg eine Bewilligung, sobald ich verlässlich bin und die Gefahren vermieden werden?
+    **Antwort:** Offen. § 5 Abs 3 und 4 nennen nur Bedingungen, ohne die nicht bewilligt werden darf; dass beide reichen, sagen sie
+nicht. -/
+theorem frage_vbg_bewilligung_offen :
+    VbgVAG.Verfahren.bewilligung tag .ja .ja = some .offen := by
+  decide +kernel
+
+/-- **Frage:** Eine nach dem früheren Lichtspielgesetz erteilte Bewilligung für Wandervorführungen in Vorarlberg: brauche ich dafür
+eine neue Bewilligung?
+    **Antwort:** Nein. Sie gilt als entsprechende Bewilligung nach dem Veranstaltungsgesetz (§ 15 Abs 5). -/
+theorem frage_vbg_alte_lichtspielbewilligung :
+    VbgVAG.Verfahren.altesRecht tag false true = some true := by
+  decide +kernel
+
+end AustrianLawLean.Fragen.VeranstaltungTirolVbgVollzug
