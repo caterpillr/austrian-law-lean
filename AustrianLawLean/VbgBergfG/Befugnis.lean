@@ -64,7 +64,7 @@ Rechtssätze oben; zu §§ 17 bis 20, 44 und 47, 48 nichts.
   § 29 Abs 4, § 35. §§ 22, 23 und 26 stehen in `VbgBergfG.Wanderfuehrer`, §§ 27, 29 Abs 4 und 33 in `VbgBergfG.Schulen`.
 * § 46 Abs 1 lit b, d bis h und j bis p (weitere Tatbestände); Abs 4 ist als `auslandstatStrafbar` modelliert.
 * § 47 Abs 3 und 6 (Canyoning-Abschlussprüfung vor 2002, Abzeichen); Abs 4 steht in `VbgBergfG.Wanderfuehrer`.
-* § 48 Abs 2 und 3, § 45 (Mitwirkung der Bundespolizei).
+* § 48 Abs 2 (Abs 3 steht in `VbgBergfG.Schulen`), § 45 (Mitwirkung der Bundespolizei).
 * Verfolgungsverjährung (§ 31 VStG) und das Günstigkeitsprinzip (§ 1 Abs 2 VStG).
 
 Keine Rechtsauskunft. Siehe README.
