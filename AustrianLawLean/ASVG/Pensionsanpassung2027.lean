@@ -41,11 +41,35 @@ ein Rest von 4 999 Zehntausendstel kommt bei Vielfachen von 295 nicht vor.
 **Annahmen:** Beträge in Cent; die Rundung auf Cent ist als kaufmännisch gelesen, der Wortlaut sagt dazu
 nichts.
 
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* Witwen- und Waisenpensionen: § 823 Abs 1 verweist für die halbe Erhöhung nur auf § 108h Abs 1a erster Satz und weicht vom
+  zweiten Satz nicht ausdrücklich ab („Für die erstmalige Anpassung von Hinterbliebenenpensionen, die aus einer bereits
+  zuerkannten Leistung abgeleitet sind, ist der Stichtag dieser Leistung maßgebend.“). Ob der Satz 2027 weiter gilt, sagt
+  der Text nicht ausdrücklich. `erhoehungMitStichtag` nimmt den maßgeblichen Stichtag als Eingabe.
+
 ## Nicht modelliert
 
 * Was zum Gesamtpensionseinkommen zählt (Abs 2), die Aufteilung auf mehrere Pensionen (Abs 3), die
   Hinterbliebenenpensionen ohne Auszahlungsbetrag (Abs 4: Faktor 1,0295), die Beträge nach § 299a (Abs 6)
   und die Sonderpensionen (Abs 7 ff).
+
+* @nicht-modelliert 10008147/p108h/abs1: Regelanpassung mit dem Anpassungsfaktor; für 2027 weicht § 823 Abs 1 ab.
+* @nicht-modelliert 10008147/p108h/abs1a/satz2: Maßgeblicher Stichtag bei Hinterbliebenenpensionen; Eingabe, Wortlautfrage oben.
+* @nicht-modelliert 10008147/p108h/abs1a/satz3: Stichtag der Teilpension nach § 4a APG; der Stichtag ist Eingabe.
+* @nicht-modelliert 10008147/p108h/abs2: Bemessung der anzupassenden Pension; für 2027 weicht § 823 ab, das Gesamtpensionseinkommen ist Eingabe.
+* @nicht-modelliert 10008147/p108h/abs2a: Hinterbliebenenpensionen ohne Auszahlungsbetrag; für 2027 gilt § 823 Abs 4.
+* @nicht-modelliert 10008147/p108h/abs3: Zuschüsse und Ausgleichszulage treten zur Pension hinzu; nicht gerechnet.
+* @nicht-modelliert 10008147/p108h/abs4: Anpassung der Bemessungsgrundlage aus einem früheren Versicherungsfall.
+* @nicht-modelliert 10008147/p108h/abs5: Verweis auf § 267 für Abs 4.
+* @nicht-modelliert 10008147/p823/abs2: Zusammensetzung des Gesamtpensionseinkommens; es ist Eingabe.
+* @nicht-modelliert 10008147/p823/abs3: Aufteilung der Erhöhung auf mehrere Pensionen.
+* @nicht-modelliert 10008147/p823/abs4: Faktor 1,0295 für Hinterbliebenenpensionen ohne Auszahlungsbetrag; nicht gerechnet.
+* @nicht-modelliert 10008147/p823/abs5: Richtsätze 2027; gerechnet in `ASVG.Beitragsgrundlage.werte2027_nach_formel`.
+* @nicht-modelliert 10008147/p823/abs6: Faktor für die Beträge nach § 299a; nicht gerechnet.
+* @nicht-modelliert 10008147/p823/abs7: Meldungen zwischen Rechtsträgern und Pensionsversicherung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -60,14 +84,21 @@ def grenze : Nat := 693000
 /-- Der Fixbetrag des § 823 Abs 1 Z 2 ASVG in Cent: 204,44 Euro. -/
 def fixbetrag : Nat := 20444
 
+/-- § 823 Abs 1 Z 1 ASVG: der Prozentsatz bis zur Grenze, in Hundertsteln Prozent (2,95 %). -/
+def satzHundertstelProzent : Nat := 295
+
 /-- Erhöhung des Gesamtpensionseinkommens 2027 in Cent (§ 823 Abs 1 Z 1 und 2): bis zur Grenze 2,95 %
-    (kaufmännisch auf Cent, Annahme), darüber der Fixbetrag. -/
+    (kaufmännisch auf Cent, Annahme), darüber der Fixbetrag.
+
+    @key 10008147/p823/abs1 -/
 def erhoehung (gesamt : Nat) : Nat :=
-  if gesamt ≤ grenze then (gesamt * 295 + 5000) / 10000 else fixbetrag
+  if gesamt ≤ grenze then (gesamt * satzHundertstelProzent + 5000) / 10000 else fixbetrag
 
 /-- Erhöhung mit der Aliquotierung des § 108h Abs 1a erster Satz (§ 823 Abs 1 letzter Satz): Liegt der
     Stichtag im Jahr 2026 (`stichtag2026`), ist es die Hälfte des Erhöhungsbetrags (kaufmännisch,
-    Annahme). -/
+    Annahme).
+
+    @key 10008147/p108h/abs1a/satz1 -/
 def erhoehungMitStichtag (stichtag2026 : Bool) (gesamt : Nat) : Nat :=
   if stichtag2026 then (erhoehung gesamt + 1) / 2 else erhoehung gesamt
 
@@ -77,7 +108,7 @@ theorem an_der_grenze : erhoehung grenze = fixbetrag ∧ erhoehung (grenze + 1) 
 
 /-- **Satz (Höchstbetrag, für jedes Einkommen):** Die Erhöhung ist nie größer als 204,44 Euro. -/
 theorem hoechstens_204_44 (g : Nat) : erhoehung g ≤ fixbetrag := by
-  unfold erhoehung fixbetrag grenze
+  unfold erhoehung fixbetrag grenze satzHundertstelProzent
   split <;> omega
 
 /-- **Satz (Hälfte bei Stichtag 2026):** 1 500 Euro steigen um 44,25 Euro, mit Stichtag 2026 um die Hälfte

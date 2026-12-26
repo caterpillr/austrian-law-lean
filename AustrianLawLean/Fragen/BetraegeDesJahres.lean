@@ -32,8 +32,8 @@ theorem frage_pfaendung_2027 :
     **Antwort:** Nein. Es bleiben 148,00 Euro Familienbeihilfe und 70,90 Euro Kinderabsetzbetrag im Monat; die
     jährliche Anpassung ist für 2026 bis 2028 ausgesetzt. Zuschläge, etwa für Geschwister, kommen dazu. -/
 theorem frage_familienbeihilfe_2027 :
-    FLAG.Familienbeihilfe.grundbetragCent 8 = 14800 ∧
-    Betraege.Uebersicht.familienbeihilfe .j2027 = Betraege.Uebersicht.familienbeihilfe .j2026 ∧
+    FLAG.Familienbeihilfe.grundbetragImJahrCent 2026 8 = some 14800 ∧
+    FLAG.Familienbeihilfe.grundbetragImJahrCent 2027 8 = some 14800 ∧
     EStG.Absetzbetraege.kabMonatCent 2026 = some 7090 ∧ EStG.Absetzbetraege.kabMonatCent 2027 = some 7090 := by decide
 
 end AustrianLawLean.Fragen.BetraegeDesJahres

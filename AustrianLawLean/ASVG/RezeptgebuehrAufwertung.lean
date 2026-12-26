@@ -23,6 +23,13 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Obergrenze und Service-Entgelt** (RIS, abgerufen am 26. Dezember 2026): § 809 Abs 4 ASVG (`NOR40269470`): „Abweichend
+von § 30a Abs. 1 Z 15 ist die Obergrenze für die Entrichtung von Rezeptgebühren im Jahr 2026 mit 2%, im Jahr 2027 mit
+1,875%, im Jahr 2028 mit 1,75% und im Jahr 2029 mit 1,625% am jährlichen Nettoeinkommen der versicherten Person ohne
+Berücksichtigung der Sonderzahlungen zu bemessen.“ § 31c ASVG (`NOR40279628`): Abs 2 „Der vervielfachte Betrag ist auf fünf
+Cent zu runden.“, Abs 3 „Das Service-Entgelt für ein Kalenderjahr ist jeweils am 15. November des vorangegangenen Jahres“
+fällig.
+
 ## Rechtsprechung
 
 Abgefragt (13. 12. 2026): OGH (Justiz) zu „ASVG § 108“, sechs Rechtssätze (RS0084436, RS0122212, RS0115810, RS0031664, RS0007902, RS0037288); keiner
@@ -93,6 +100,32 @@ def kundgemacht : Nat → Option Nat
   | 2026 => some ASVG.Rezeptgebuehr.gebuehr2026
   | 2027 => some 790
   | _ => none
+
+/-- § 809 Abs 4 ASVG: Obergrenze der Rezeptgebühren im Jahr, als Teil des jährlichen Nettoeinkommens ohne Sonderzahlungen, in
+    Hunderttausendsteln (2 000 sind 2 %). Andere Jahre: `none`. -/
+def obergrenzeHunderttausendstel : Nat → Option Nat
+  | 2026 => some 2000
+  | 2027 => some 1875
+  | 2028 => some 1750
+  | 2029 => some 1625
+  | _ => none
+
+/-- § 31c Abs 2 ASVG: Service-Entgelt für die e-card in Cent, das ab 1. Jänner des Jahres gilt (2026 nach BGBl. II Nr. 263/2025,
+    2027 nach BGBl. II Nr. 386/2026). Nach Abs 3 wird es am 15. November für das folgende Kalenderjahr fällig (Lesart: mit dem
+    an diesem Tag geltenden Betrag). Andere Jahre: `none`. -/
+def serviceEntgeltCent : Nat → Option Nat
+  | 2026 => some 2685
+  | 2027 => some 2810
+  | _ => none
+
+/-- **Satz (Aufwertung des Service-Entgelts):** 26,85 € mal 1,046, auf fünf Cent gerundet, sind 28,10 € (§ 31c Abs 2 Satz 3 ASVG). -/
+theorem serviceEntgelt_2027_nach_aufwertung :
+    (serviceEntgeltCent 2026).map (fortschreibung · 1046) = serviceEntgeltCent 2027 ∧ serviceEntgeltCent 2028 = none := by decide
+
+/-- **Satz (Obergrenze sinkt):** Von 2026 bis 2029 sinkt der Anteil jedes Jahr um ein Achtel Prozentpunkt. -/
+theorem obergrenze_stufen :
+    [2025, 2026, 2027, 2028, 2029, 2030].map obergrenzeHunderttausendstel =
+      [none, some 2000, some 1875, some 1750, some 1625, none] := by decide
 
 /-- Aufwertungszahlen in Tausendsteln nach der Anmerkung 1 zu § 108a ASVG (2021 bis 2026) und BGBl. II Nr. 386/2026 (2027); andere Jahre `none`. -/
 def aufwertungszahl : Nat → Option Nat

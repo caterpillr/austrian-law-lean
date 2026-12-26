@@ -6,8 +6,12 @@ beweist den Satz). Zusätzlich je Zeile eine Prüfsumme (Text, Verweise, Nummern
 `--summen` gibt die Prüfsummen aus; wer sie erneuert, hat die Zeile am RIS neu gelesen.
 
 Jährlich (Dezember 2027): im Modul `Jahr` und die Zeilen auf 2027 und 2028 verschieben (neue Werte in den Fachmodulen), die
-Seite und hier `JAHRE`, die Zeilen und die Prüfsummen nachziehen."""
+Seite und hier `JAHRE`, die Zeilen und die Prüfsummen nachziehen. Dazu prüfen: die Pensionsanpassung 2028 (§ 823 gilt nur 2027),
+die Richtsatzregel, die Höchstbeitragsgrundlage 2028 (Zuschlag 1,67 Euro), die Obergrenze der Rezeptgebühr, das Service-Entgelt,
+den Kinderzuschlag, Fragen/BetraegeDesJahres, Titel und Stand der Seite, den Satz in UEBERSICHT_SEITEN in site/build.py und
+die Muster in FLIESS_AUS_MODUL (feste Jahreszahlen)."""
 import hashlib
+import json
 import pathlib
 import re
 import sys
@@ -20,12 +24,14 @@ KOPF = f"| Wofür | {JAHRE[0]} | {JAHRE[1]} | Quelle und Modell |"
 
 # Je Tabelle die Definitionen des Moduls in Seitenreihenfolge.
 TABELLEN = [
-    ["geringfuegigkeit", "hoechstbeitragsgrundlage", "rezeptgebuehr", "wochengeldSelbstversichert", "selbstversicherung"],
-    ["familienbeihilfe", "kinderabsetzbetrag", "schulstartgeld", "mehrkindzuschlag", "kinderbetreuungsgeldKonto",
+    ["geringfuegigkeit", "hoechstbeitragsgrundlage", "rezeptgebuehr", "wochengeldSelbstversichert", "selbstversicherung",
+     "serviceEntgelt"],
+    ["familienbeihilfe", "behinderungszuschlag", "kinderabsetzbetrag", "schulstartgeld", "mehrkindzuschlag", "kinderbetreuungsgeldKonto",
      "kinderbetreuungsgeldEinkommen", "familienzeitbonus"],
     ["richtsatzAlleinstehend", "richtsatzPaar", "richtsatzKind", "pflegegeldStufe1", "pflegegeldStufe2", "pflegegeldStufe3",
      "pflegegeldStufe4", "pflegegeldStufe5", "pflegegeldStufe6", "pflegegeldStufe7", "angehoerigenbonus"],
-    ["tarifgrenze1", "tarifgrenze2", "tarifgrenze3", "tarifgrenze4", "tarifgrenze5", "verkehrsabsetzbetrag", "alleinverdiener",
+    ["tarifgrenze1", "tarifgrenze2", "tarifgrenze3", "tarifgrenze4", "tarifgrenze5", "verkehrsabsetzbetrag", "pensionistenabsetzbetrag",
+     "alleinverdiener",
      "pendlereuro", "familienbonus", "kinderzuschlag"],
     ["existenzminimumMitSonderzahlung", "existenzminimumOhneSonderzahlung", "unterhaltsZuschlag", "hoechstberechnungsgrundlage"],
     ["vignettePkwJahr", "vignetteMotorradJahr", "vignettePkwZehnTage", "vignettePkwEinTag", "reisepass", "personalausweis",
@@ -33,13 +39,14 @@ TABELLEN = [
 ]
 
 SOLL_ZEILEN: list[str] = [
-    "39f818f11b", "9d6b42260c", "0e7930a6ec", "7b5b1ada2d", "2240778d6b", "081b384625", "208b4016ff", "5068180419", "11895ea0bd",
-    "b0f9d57c7c", "66463fb9f9", "58874b375d", "fdd793e856", "08823af7d2", "620787b1fa", "be5d00d681", "1866f14768", "91845ca49f",
-    "959f90148e", "c98eb75e6c", "a4a4ae9547", "8840868c04", "7e062471cb", "ab95f29713", "c8ea1597ee", "166ceeaf1b", "8448d81f9f",
-    "569dbb1e67", "0da7ad642f", "9ed5929fb7", "622fe324f9", "85feac046b", "fcac8403b2", "48a16c3e27", "556ebdca12", "c643181e84",
-    "8d48d803d9", "bb2e527de3", "34396ebbe0", "4ea6153c9d", "ad76167662", "d2b0749754", "a76a53210f", "428acbe7bf",
+    "39c83ead69", "9d6b42260c", "0e7930a6ec", "7b5b1ada2d", "2240778d6b", "ae60bc1f8e", "081b384625", "aa08940b8b", "208b4016ff",
+    "08b3e626b1", "11895ea0bd", "b0f9d57c7c", "66463fb9f9", "58874b375d", "236cb3f080", "351d81e15f", "60ae71b3fa", "be5d00d681",
+    "44922f5790", "f55d95d4e0", "59da10bed0", "5ce01a88aa", "e355d6d2e4", "fcc89771ba", "7e062471cb", "ab95f29713", "c8ea1597ee",
+    "166ceeaf1b", "8448d81f9f", "569dbb1e67", "0da7ad642f", "c68693f0b3", "9ed5929fb7", "622fe324f9", "85feac046b", "aeffd2366d",
+    "48a16c3e27", "556ebdca12", "c643181e84", "e5dc9496d8", "bb2e527de3", "fa01f5c090", "d431dbdb78", "3a128b30c4", "d2b0749754",
+    "a76a53210f", "eb09d4f20f",
 ]
-SOLL_REST = "bfa2f092b2"
+SOLL_REST = "e77e1835c6"
 
 fehler: list[str] = []
 
@@ -114,6 +121,14 @@ for zeilen, namen in zip(tab, TABELLEN):
         if "(https://" not in c[3] or "](AustrianLawLean/" not in c[3]:
             fehler.append(f"{name}: Quelle oder Modell fehlt")
 
+# Hinweis (kein Fehler): Die verlinkte Fassung hat laut stand/ eine kundgemachte Nachfolgerin; vor dem Jahreswechsel prüfen, ob sie
+# bis Ende 2027 gilt (das Ende steht nicht in stand/).
+NACHFOLGER = {e["dokumentnummer"]: e["bekannt"] for f in (ROOT / "stand").glob("*.json")
+              for e in json.loads(f.read_text(encoding="utf-8")).get("normen", []) if e.get("bekannt")}
+for nor in dict.fromkeys(re.findall(r"/(NOR\d+)\.html", SEITE)):
+    if nor in NACHFOLGER:
+        print(f"HINWEIS: {nor} hat eine kundgemachte Nachfolgerin {', '.join(NACHFOLGER[nor])}: Laufzeit prüfen")
+
 for p in re.findall(r"\]\((AustrianLawLean/[\w/]+\.lean)\)", SEITE):
     if not (ROOT / p).is_file():
         fehler.append(f"{p} gibt es nicht")
@@ -129,20 +144,40 @@ def euro(cent: int) -> str:
     return f"{s},{c:02d} €" if c else f"{s} €"
 
 
+def dezimal(zahl: int, stellen: int) -> str:
+    """Ganze Zahl als Dezimalzahl mit Komma, ohne Nullen am Ende (295, 2 -> 2,95)."""
+    e, rest = divmod(zahl, 10 ** stellen)
+    r = f"{rest:0{stellen}d}".rstrip("0") if stellen else ""
+    return f"{e},{r}" if r else str(e)
+
+
 def aus_modul(datei: str, muster: str) -> int:
     return int(re.search(muster, (ROOT / datei).read_text(encoding="utf-8"), re.M | re.S)[1])
 
 
 PA = "AustrianLawLean/ASVG/Pensionsanpassung2027.lean"
+BG = "AustrianLawLean/ASVG/Beitragsgrundlage.lean"
+RG = "AustrianLawLean/ASVG/RezeptgebuehrAufwertung.lean"
+KB = "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean"
+MK = "AustrianLawLean/FLAG/Mehrkindzuschlag.lean"
+AN = "AustrianLawLean/BPGG/Anpassung.lean"
 AB = "AustrianLawLean/BPGG/Angehoerigenbonus.lean"
 EA = "AustrianLawLean/EStG/Absetzbetraege.lean"
 FLIESS_AUS_MODUL = [
-    f"bis {euro(aus_modul(PA, r'^def grenze : Nat := (\d+)'))} im Monat steigt sie um 2,95 %, darüber um "
+    f"bis {euro(aus_modul(PA, r'^def grenze : Nat := (\d+)'))} im Monat steigt sie um {dezimal(aus_modul(PA, r'^def satzHundertstelProzent : Nat := (\d+)'), 2)} %, darüber um "
     f"{euro(aus_modul(PA, r'^def fixbetrag : Nat := (\d+)'))}",
     f"bis {euro(aus_modul(AB, r'jahr = 2026 then some (\d+)'))[:-2]} € (2026) bzw. "
     f"{euro(aus_modul(AB, r'jahr = 2027 then some (\d+)'))} (2027)",
     f"höchstens {aus_modul(EA, r'^def betraege2026 .*?partnerGrenze := (\d+)'):,} € (2026)".replace(",", " "),
     f"bzw. {aus_modul(EA, r'^def betraege2027 .*?partnerGrenze := (\d+)'):,} € (2027)".replace(",", " "),
+    f"Richtsätze 2027** steigen nach einer eigenen Regel um {dezimal(aus_modul(BG, r'^def richtsatzFaktor2027 : Nat := (\d+)') - 1000, 1)} %",
+    f"(BGBl. II 386/2026, {dezimal(aus_modul(BG, r'^def aufwertungszahl2027 : Nat := (\d+)'), 3)})",
+    f"(BGBl. II 308/2026, {dezimal(aus_modul(AN, r'\(2027, (\d+)\)\]\.lookup'), 3)})",
+    f"Konto {aus_modul(KB, r'^def zuverdienstgrenzeKontoEuro : Nat := (\d+)'):,} € im Jahr".replace(",", " "),
+    f"einkommensabhängigen {aus_modul(KB, r'^def zuverdienstgrenzeEaeEuro : Nat := (\d+)'):,} €".replace(",", " "),
+    f"höchstens {euro(aus_modul(MK, r'^def einkommensgrenzeCent : Nat := (\d+)'))} betrug",
+    f"bis {dezimal(aus_modul(RG, r'obergrenzeHunderttausendstel : Nat → Option Nat.*?\| 2026 => some (\d+)'), 3)} % (2027: "
+    f"{dezimal(aus_modul(RG, r'obergrenzeHunderttausendstel : Nat → Option Nat.*?\| 2027 => some (\d+)'), 3)} %)",
 ]
 for satz in FLIESS_AUS_MODUL:
     if satz not in fliesstext():

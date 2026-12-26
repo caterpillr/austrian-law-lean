@@ -262,13 +262,16 @@ def richtsatzPaar2027 : Nat := 213224
 /-- Erhöhung des Richtsatzes je Kind für 2027 in Cent (BGBl. II Nr. 386/2026): 208,54 Euro. -/
 def richtsatzKind2027 : Nat := 20854
 
+/-- § 823 Abs 5 ASVG: Faktor der Richtsätze 2027 in Tausendsteln (1,033). -/
+def richtsatzFaktor2027 : Nat := 1033
+
 /-- **Satz (die Werte 2027 folgen aus Gesetz und Aufwertungszahl):** Die Höchstbeitragsgrundlage 2027 ist
     247 Euro je Kalendertag, und die drei Richtsätze 2027 sind die von 2026 mal 1,033 (§ 823 Abs 5 ASVG),
     kaufmännisch auf Cent gerundet. -/
 theorem werte2027_nach_formel :
-    hbgTag2027 = 24700 ∧ (richtsatzAlleinstehend2026 * 1033 + 500) / 1000 = richtsatzAlleinstehend2027 ∧
-    (richtsatzPaar2026 * 1033 + 500) / 1000 = richtsatzPaar2027 ∧
-    (richtsatzKind2026 * 1033 + 500) / 1000 = richtsatzKind2027 := by
+    hbgTag2027 = 24700 ∧ (richtsatzAlleinstehend2026 * richtsatzFaktor2027 + 500) / 1000 = richtsatzAlleinstehend2027 ∧
+    (richtsatzPaar2026 * richtsatzFaktor2027 + 500) / 1000 = richtsatzPaar2027 ∧
+    (richtsatzKind2026 * richtsatzFaktor2027 + 500) / 1000 = richtsatzKind2027 := by
   decide
 
 /-- § 51 Abs 3 Z 2 mit Abs 7 ASVG ab 1. Jänner 2027 (`NOR40280816`): Wer trägt den Pensionsversicherungsbeitrag

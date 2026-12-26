@@ -291,6 +291,16 @@ theorem kabMonatCent_grenzen :
 def fbpMonatCent (volljaehrig : Bool) : Nat :=
   if volljaehrig then 5834 else 16668
 
+/-- Familienbonus Plus je Monat im Jahr `jahr`. Für 2026 und 2027 ist keine Änderung kundgemacht (die Fassung ab 2027 nennt dieselben
+    Beträge); für andere Jahre `none`. -/
+def fbpMonatImJahrCent (jahr : Nat) (volljaehrig : Bool) : Option Nat :=
+  if 2026 ≤ jahr ∧ jahr ≤ 2027 then some (fbpMonatCent volljaehrig) else none
+
+/-- **Satz:** Der Familienbonus Plus ist 2026 und 2027 gleich; davor und danach sagt das Modell nichts. -/
+theorem fbpMonatImJahr_grenzen :
+    fbpMonatImJahrCent 2025 false = none ∧ fbpMonatImJahrCent 2026 false = some 16668 ∧
+    fbpMonatImJahrCent 2027 true = some 5834 ∧ fbpMonatImJahrCent 2028 false = none := by decide
+
 /-- Jährlicher Familienbonus Plus in Cent (12 Monate): 2 000,16 € unter 18 bzw. 700,08 € ab 18. -/
 def fbpJahrCent (volljaehrig : Bool) : Nat :=
   12 * fbpMonatCent volljaehrig
@@ -598,6 +608,16 @@ def verkehrsabsetzbetragCent (b : Betraege) (dienstverhaeltnis pendlerpauschale 
     das diese Funktion verwendet. -/
 def pendlereuroCent (dienstverhaeltnis pendlerpauschale : Bool) (km : Nat) : Nat :=
   if dienstverhaeltnis && pendlerpauschale then 600 * km else 0
+
+/-- `pendlereuroCent` im Jahr `jahr`: 2026 und 2027 gilt der Satz von 6 € je km; für andere Jahre `none`. -/
+def pendlereuroImJahrCent (jahr : Nat) (dienstverhaeltnis pendlerpauschale : Bool) (km : Nat) : Option Nat :=
+  if 2026 ≤ jahr ∧ jahr ≤ 2027 then some (pendlereuroCent dienstverhaeltnis pendlerpauschale km) else none
+
+/-- **Satz:** 2026 und 2027 derselbe Pendlereuro; davor und danach `none`. -/
+theorem pendlereuroImJahr_grenzen :
+    pendlereuroImJahrCent 2025 true true 10 = none ∧ pendlereuroImJahrCent 2026 true true 10 = some 6000 ∧
+    pendlereuroImJahrCent 2027 true true 10 = some 6000 ∧ pendlereuroImJahrCent 2027 true false 10 = some 0 ∧
+    pendlereuroImJahrCent 2028 true true 10 = none := by decide
 
 /-- § 33 Abs 6: Pensionistenabsetzbetrag (erhöht nach Z 1–2 oder normal nach Z 3) in Cent.
     Steht nur zu, wenn Abs 5 nicht zusteht (`dienstverhaeltnis = false`). -/

@@ -45,6 +45,10 @@ Zitate:
 * **§ 824 Abs 2a ASVG (Schlussbestimmung zu BGBl. I Nr. 62/2026, Budgetbegleitgesetz 2027-2028):** „Der
   Betrag nach § 5 Abs. 2 erster Satz ist abweichend von § 5 Abs. 2 zweiter Satz für das Kalenderjahr 2027
   nicht zu vervielfachen.“
+* **§ 471f ASVG** (`NOR40172563`, Auszug): „wenn deren monatliche allgemeine Beitragsgrundlagen (§ 44 Abs. 2) aus zwei oder
+  mehreren geringfügigen Beschäftigungsverhältnissen nach diesem Bundesgesetz oder dem Dienstleistungsscheckgesetz den im § 5
+  Abs. 2 angeführten Betrag übersteigen“ (besondere Pflichtversicherung in der Kranken- und Pensionsversicherung; die Beiträge
+  dort sind nicht modelliert).
 * **§ 7 Z 3 lit a ASVG:** „Nur in den nachstehend angeführten Versicherungen sind von den im § 4
   genannten Personen auf Grund dieses Bundesgesetzes versichert (teilversichert): […] 3. in der
   Unfallversicherung hinsichtlich der nachstehend bezeichneten Tätigkeiten (Beschäftigungsverhältnisse):

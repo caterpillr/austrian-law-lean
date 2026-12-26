@@ -981,6 +981,34 @@
       "dateien": [
         "AustrianLawLean/ASVG/Pflichtversicherung.lean"
       ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "31c",
+      "dokumentnummer": "NOR40279628",
+      "hash": "sha256:36f181bcdd02d368519d44cbf023b339aa7e78ce9444ee79a49a9322968bea32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ASVG/RezeptgebuehrAufwertung.lean"
+      ],
+      "notiz": "Abs 2 und 3 (Service-Entgelt)"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "471f",
+      "dokumentnummer": "NOR40172563",
+      "hash": "sha256:a87a0159e06f41445c532d9b8d2722fa5f831019ae84f8ddb429b42e988c3bc0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pflichtversicherung.lean"
+      ],
+      "notiz": "mehrfache geringfügige Beschäftigung"
     }
   ],
   "judikatur": [
