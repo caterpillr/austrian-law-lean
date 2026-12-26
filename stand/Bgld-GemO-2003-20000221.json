@@ -49,7 +49,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/BgldGO/Gemeinderat.lean"
+        "AustrianLawLean/BgldGO/Gemeinderat.lean",
+        "AustrianLawLean/BgldGO/Vorstand.lean"
       ]
     },
     {
@@ -63,7 +64,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/BgldGO/Gemeinderat.lean"
+        "AustrianLawLean/BgldGO/Gemeinderat.lean",
+        "AustrianLawLean/BgldGO/Vorstand.lean"
       ]
     },
     {
@@ -272,6 +274,40 @@
       ],
       "historisch": [
         "LBG40004160"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "gesetzesnummer": "20000221",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LBG40028809",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Vorstand.lean"
+      ],
+      "hash": "sha256:2df862f02ba1690eddfec3bd7b9e88abbaf05cf464402d272a73e9184300ce4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "historisch": [
+        "LBG40004121"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "gesetzesnummer": "20000221",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LBG40028811",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Vorstand.lean"
+      ],
+      "hash": "sha256:d539ae005068cd14f5eddba10c498d5cf21c8fe49e5767483a3530ca5ec1c8d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "historisch": [
+        "LBG40004130"
       ]
     }
   ]
