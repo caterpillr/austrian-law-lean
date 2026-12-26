@@ -73,7 +73,7 @@ open AustrianLawLean.VersVG.Praemienverzug (tageNach spaeter)
 
 /-! ## Wiederaufbau -/
 
-/-- **§ 97:** Kann der Kunde das Geld verlangen? `klausel`: Der Vertrag sieht vor, dass nur für den Wiederaufbau gezahlt wird; `gesichert`: Es gab einen Tag, an dem kein vernünftiger Zweifel daran bestand.
+/-- **§ 97:** Kann der Kunde das Geld verlangen, soweit es auf den Wiederaufbau ankommt? Ob es sonst fällig ist, prüft die Funktion nicht. `klausel`: Der Vertrag sieht vor, dass nur für den Wiederaufbau gezahlt wird; `gesichert`: Es gab einen Tag, an dem kein vernünftiger Zweifel daran bestand.
 
 * @key p97/t1/satz1 -/
 def kannVerlangen (klausel gesichert : Bool) : Bool := !klausel || gesichert
@@ -283,7 +283,7 @@ def mussFortsetzen (endet rechtzeitig schriftlich praemieZugesagt andersVersiche
 
 /-! ## Kündigung durch den Kunden -/
 
-/-- **§ 106 Abs 1:** Wirkt die Kündigung des Kunden? `sonderfall`: Er kündigt wegen eines Hauskaufs (§ 70 Abs 2) oder nach einem Schaden (§ 96). `nachweis`: Tag, an dem er nachgewiesen hat, dass keine Hypothek bestand oder die Bank zustimmt.
+/-- **§ 106 Abs 1:** Kann der Kunde kündigen, soweit es auf die Bank ankommt? Kündigungsgrund und Kündigungsfrist prüft die Funktion nicht. `sonderfall`: Er kündigt wegen eines Hauskaufs (§ 70 Abs 2) oder nach einem Schaden (§ 96). `nachweis`: Tag, an dem er nachgewiesen hat, dass keine Hypothek bestand oder die Bank zustimmt.
 
 * @key p106/abs1/satz1 -/
 def kundeKannKuendigen (angemeldet sonderfall : Bool) (nachweis : Option Datum) (vertragsende : Datum) : Bool :=
