@@ -47,10 +47,15 @@ Die Verordnung gilt seit 1. Jänner 2008 (§ 11); für frühere Tage gibt das Mo
    nur auf die Tätigkeiten nach Abs 1.
 4. **Jugendliche:** Abs 1 nimmt sie aus. Ob Abs 2 für sie anders wirkt, sagt der Text nicht (`offen`).
 
+## Rechtsprechung
+
+Abfrage im RIS (Vwgh und Justiz, Rechtssätze) zu ‚Gesamtoffenhaltezeit‘ am 26. Dezember 2026: 0 Treffer.
+
 ## Befunde
 
-* Für Süßwaren liegt der volle Rahmen der Werktagszeiten des ÖZG (87 Stunden) noch unter der Grenze
-  (`stmk_suesswaren_voller_rahmen_ja`); für andere Waren überschreitet er die 72 Stunden.
+* Für Süßwaren liegt der volle Rahmen der Werktagszeiten des ÖZG (87 Stunden) noch unter der Grenze von 87,5 Stunden
+  (`stmk_suesswaren_voller_rahmen_ja`), ebenso für Bäckereien und am Krankenhaus; für sonstige Waren überschreitet er die
+  72 Stunden.
 * Die Bäckerei kann den vollen Rahmen ab 5.30 Uhr (90 Stunden) nicht ausnützen (`stmk_baeckerei_90_stunden_nein`).
 
 ## Nicht modelliert

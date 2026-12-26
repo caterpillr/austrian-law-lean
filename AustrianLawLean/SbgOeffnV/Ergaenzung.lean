@@ -68,6 +68,10 @@ Abfragen im RIS (Vwgh und Justiz, Rechtssätze) zu ‚Gesamtoffenhaltezeit‘ un
 
 * § 11 (Straßenhandel und Umherziehen): zulässig in der Zeit, in der die Verkaufsstellen für solche Waren offen dürfen,
   also `darfOffenSein` selbst.
+* Jugendliche: § 10 nennt keine Ausnahme; das Kinder- und Jugendlichen-Beschäftigungsgesetz ist nicht geprüft
+  und nicht Teil von `argErfuellt`.
+* Verkaufsstellen nach § 4 Abs 1 Z 1 bis 3 und § 7 ÖZG (Bahnhof, Theater und dergleichen): die Wochengrenze
+  setzt eine gewöhnliche Verkaufsstelle voraus.
 * Die Strafhöhe: siehe `OeZG.Offenhaltezeiten.strafrahmen`.
 -/
 
@@ -139,11 +143,14 @@ def messeImSinnDesAbs1 (v : Veranstaltung) : Wertung :=
   Wertung.und (Wertung.oder (publikumsmesse v) (messeaehnlich v))
     (Wertung.und v.nichtSelbstOrganisierbar (tat v.ausserhalbBetrieb))
 
-/-- § 4 Abs 1 Z 4 mit Abs 2 bis 4: Darf eine Verkaufsstelle im Rahmen dieser Veranstaltung zu der Zeit nach Z 4 offen
-    halten? `nein` heißt: Z 4 erlaubt es nicht. -/
-def messeAusnahme (v : Veranstaltung) (l : SbgOeffnV.Lage) (stichtag : Datum) (t : Uhrzeit) : Wertung :=
-  Wertung.und (messeImSinnDesAbs1 v)
-    (SbgOeffnV.offenhalten { l with ort := .publikumsmesse } stichtag t)
+/-- § 4 Abs 1 Z 4 mit Abs 2 bis 4: Erlaubt die Z 4 bei dieser Veranstaltung das Offenhalten am Samstag während der
+    Sommerzeit bis 19.00 Uhr? `nein` heißt nur: nicht nach Z 4 (§ 2 kann die Zeit trotzdem erlauben). `offen` vor dem
+    1. Juni 2012 und an einem Samstag, der Feiertag ist. -/
+def messeAusnahme (v : Veranstaltung) (sommerzeit : Bool) (stichtag : Datum) (t : Uhrzeit) : Wertung :=
+  if !(Datum.le ⟨2012, 6, 1⟩ stichtag) then .offen
+  else if !(stichtag.wochentag == 5 && sommerzeit && Uhrzeit.zwischen (Uhrzeit.um 0 0) (Uhrzeit.um 19 0) t) then .nein
+  else if ARG.Feiertage.istFeiertag stichtag then .offen
+  else messeImSinnDesAbs1 v
 
 /-! ## Sonntagsarbeit (§ 10) und Strafen (§ 12) -/
 
@@ -215,11 +222,13 @@ theorem messeaehnlich_lesarten :
     messeaehnlichA v = .ja ∧ messeaehnlichB v = .nein ∧ messeaehnlich v = .offen
       ∧ messeaehnlich { v with informationUeberwiegt := .ja } = .ja := by decide
 
-/-- Messe am Samstag, 20. Juni 2026 (Sommerzeit): bis 19.00 Uhr `ja`, danach gibt die Z 4 keine Erlaubnis. -/
-example : messeAusnahme beispielMesse { SbgOeffnV.beispielLaden with sommerzeit := true } ⟨2026, 6, 20⟩
-      (Uhrzeit.um 19 0) = .ja
-    ∧ messeAusnahme { beispielMesse with ausserhalbBetrieb := false }
-      { SbgOeffnV.beispielLaden with sommerzeit := true } ⟨2026, 6, 20⟩ (Uhrzeit.um 19 0) = .nein := by
+/-- Messe am Samstag, 20. Juni 2026 (Sommerzeit): bis 19.00 Uhr `ja`, danach, am Montag und ohne Messe nach Z 4
+    `nein`; vor Juni 2012 `offen`. -/
+example : messeAusnahme beispielMesse true ⟨2026, 6, 20⟩ (Uhrzeit.um 19 0) = .ja
+    ∧ messeAusnahme beispielMesse true ⟨2026, 6, 20⟩ (Uhrzeit.um 19 1) = .nein
+    ∧ messeAusnahme beispielMesse true ⟨2026, 6, 22⟩ (Uhrzeit.um 12 0) = .nein
+    ∧ messeAusnahme { beispielMesse with ausserhalbBetrieb := false } true ⟨2026, 6, 20⟩ (Uhrzeit.um 19 0) = .nein
+    ∧ messeAusnahme beispielMesse true ⟨2011, 6, 18⟩ (Uhrzeit.um 19 0) = .offen := by
   decide +kernel
 
 /-- **§ 10:** Am Sonntag, 20. Dezember 2026, darf im Sportgeschäft eines Wintersportorts um 12 Uhr beschäftigt werden,

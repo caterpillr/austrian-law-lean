@@ -8,7 +8,7 @@ import AustrianLawLean.VbgOeffnV.Ergaenzung
 
 Beispielfragen zu den Ergänzungsmodulen der Öffnungszeitenverordnungen von Niederösterreich, Salzburg, Steiermark und
 Vorarlberg. Die Fragen zur Wochenzeit prüfen nur die Höchstzahl an Stunden, nicht, ob jede Uhrzeit erlaubt ist.
-Gemeint ist die Woche vom 14. bis 19. Dezember 2026. Keine Rechtsauskunft. Siehe README.
+Angenommen ist ein gewöhnliches Geschäft (kein Bahnhof, Flughafen, Theater oder Messestand). Gemeint ist die Woche vom 14. bis 19. Dezember 2026. Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.LandesOeffnungszeitenWoche
