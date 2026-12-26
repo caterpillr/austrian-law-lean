@@ -25,7 +25,7 @@ Zitate (wörtlich, Auszüge):
 § 26 gilt in der modellierten Fassung ab 6. Jänner 2026; davor (`LNO40042707`) wurde der Antrag nach Abs 1 abgewiesen statt zurückgewiesen.
 § 11 gilt in der modellierten Fassung für Pflichtverletzungen ab 6. Jänner 2026. Davor (`LNO40042692`) war die Mindestdauer vier Wochen, jede
 weitere Pflichtverletzung verlängerte sie um zwei Wochen, und Abs 1a fehlte. §§ 50 und 51 enthalten keine Übergangsregel; für Verletzungen vor dem
-6. Jänner 2026 geben die Funktionen `none`, und LGBl. Nr. 3/2026 ist nicht gelesen.
+6. Jänner 2026 geben die Funktionen mit Stichtag `none` (die übrigen sind Rechenbausteine der genannten Fassung), und LGBl. Nr. 3/2026 ist nicht gelesen.
 
 ## Rechtsprechung
 
@@ -171,8 +171,8 @@ def beiAmsSperre (tat : Datum) (befreit : Bool) (richtsatz amsUngekuerzt amsGeku
 /-- § 26 Abs 1: Der Antrag ist zurückzuweisen, wenn die Mitwirkung nach § 23 Abs 2 trotz Hinweis auf die Rechtsfolgen nicht erfüllt wird.
     `none` vor dem 6. Jänner 2026.
     @key p26/abs1 -/
-def antragZurueckzuweisen (t : Datum) (mitwirkungVerweigert hingewiesen : Bool) : Option Bool :=
-  if Datum.lt t seit then none else some (mitwirkungVerweigert && hingewiesen)
+def antragZurueckzuweisen (stichtag : Datum) (mitwirkungVerweigert hingewiesen : Bool) : Option Bool :=
+  if Datum.lt stichtag seit then none else some (mitwirkungVerweigert && hingewiesen)
 
 /-- Die Gründe des § 26 Abs 2. -/
 inductive Grund where
@@ -184,9 +184,9 @@ inductive Grund where
 /-- § 26 Abs 2: Sind bereits zuerkannte Leistungen mit Bescheid zu kürzen oder einzustellen? Höhe und Verhältnismäßigkeit (Abs 3) sind nicht
     modelliert.
     @key p26/abs2 @key p26/abs2/z1 @key p26/abs2/z2 -/
-def zuKuerzenOderEinzustellen (t : Datum) : Grund → Option Bool
-  | .zweckwidrig ermahnt sach => if Datum.lt t seit then none else some (ermahnt && !sach)
-  | .pflicht gewarnt => if Datum.lt t seit then none else some gewarnt
+def zuKuerzenOderEinzustellen (stichtag : Datum) : Grund → Option Bool
+  | .zweckwidrig ermahnt sach => if Datum.lt stichtag seit then none else some (ermahnt && !sach)
+  | .pflicht gewarnt => if Datum.lt stichtag seit then none else some gewarnt
 
 /-! ## Beispiele und Sätze -/
 

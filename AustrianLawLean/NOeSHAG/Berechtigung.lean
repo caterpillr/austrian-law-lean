@@ -20,7 +20,7 @@ Zitate (wörtlich, Auszüge):
 
 ## Geltungsbeginn
 
-§ 5 gilt in der hier modellierten Fassung ab 1. April 2026, § 4 ab 6. Jänner 2026; für frühere Tage geben die Funktionen `none`. Davor
+§ 5 gilt in der hier modellierten Fassung ab 1. April 2026, § 4 ab 6. Jänner 2026; für frühere Tage geben die Funktionen mit Stichtag `none`; `personenkreis` ist ein Baustein von `anspruch`. Davor
 schloss § 5 Abs 4 Z 6 (`LNO40063154`) auch ‚Personen, welche nicht vom Personenkreis nach Abs. 2 erfasst sind‘ aus; die Z 6 ist durch
 LGBl. Nr. 43/2025 entfallen (zur früheren Fassung VwGH Ra 2023/10/0314). Die Übergangsbestimmungen (§ 50) regeln nur den Wechsel vom
 NÖ Mindestsicherungsgesetz mit 1. Jänner 2020; §§ 50 und 51 enthalten keine Übergangsregel zu den Novellen 2025 und 2026. Die
@@ -169,19 +169,19 @@ structure Person where
   status : Status
   haft : Haft
 
-/-- § 5 Abs 1 und 4: Anspruch am Tag `t`, nur nach den Voraussetzungen des § 5; Einsatz von Einkommen, Vermögen und Arbeitskraft (§§ 6 bis 11)
+/-- § 5 Abs 1 und 4: Anspruch am Tag `stichtag`, nur nach den Voraussetzungen des § 5; Einsatz von Einkommen, Vermögen und Arbeitskraft (§§ 6 bis 11)
     sind gesondert zu prüfen. `none` vor dem 1. April 2026.
     @key p5/abs1 @key p5/abs4 -/
-def anspruch (t : Datum) (p : Person) : Option Wertung :=
-  if Datum.lt t seit5 then none
+def anspruch (stichtag : Datum) (p : Person) : Option Wertung :=
+  if Datum.lt stichtag seit5 then none
   else if haftAusschluss p.haft || !p.hauptwohnsitzNOe then some .nein
-  else some (Wertung.und p.notlage (Wertung.und p.dauernderAufenthaltNOe (personenkreis t p.status)))
+  else some (Wertung.und p.notlage (Wertung.und p.dauernderAufenthaltNOe (personenkreis stichtag p.status)))
 
 /-- § 5 Abs 5: Befugnis (kein Anspruch), Sozialhilfe auf Grundlage des Privatrechts an Personen mit befristetem Titel zu gewähren.
     @key p5/abs5 -/
-def privatrechtlichMoeglich (t : Datum) (befristeterNagTitel rechtmaessigInNOe : Bool) (soziale_haerte keineAndereGrundlage : Wertung) :
+def privatrechtlichMoeglich (stichtag : Datum) (befristeterNagTitel rechtmaessigInNOe : Bool) (soziale_haerte keineAndereGrundlage : Wertung) :
     Option Wertung :=
-  if Datum.lt t seit5 then none
+  if Datum.lt stichtag seit5 then none
   else if !befristeterNagTitel || !rechtmaessigInNOe then some .nein
   else some (Wertung.und soziale_haerte keineAndereGrundlage)
 
@@ -194,8 +194,8 @@ structure Mitbewohner where
 /-- § 4 Abs 1 Z 5: alleinerziehend ist, wer nur mit unterhaltsberechtigten Kindern lebt. Ohne Kind ist niemand alleinerziehend. Sind alle
     minderjährig, `ja`; ist eines volljährig, `offen` (Abschnitt Spannungen).
     @key p4/abs1/z5 -/
-def alleinerziehend (t : Datum) (mitbewohner : List Mitbewohner) : Option Wertung :=
-  if Datum.lt t seit4 then none
+def alleinerziehend (stichtag : Datum) (mitbewohner : List Mitbewohner) : Option Wertung :=
+  if Datum.lt stichtag seit4 then none
   else if mitbewohner.isEmpty || !mitbewohner.all (fun m => m.kind && m.unterhaltsberechtigt) then some .nein
   else if mitbewohner.all (·.minderjaehrig) then some .ja else some .offen
 
