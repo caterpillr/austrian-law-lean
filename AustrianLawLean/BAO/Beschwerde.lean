@@ -106,8 +106,8 @@ Die Frist der Behörde nach § 262 Abs 2 lit b und § 264 Abs 6 (Monate) wird wi
 
 ## Nicht modelliert
 
+* § 245 Abs 5 (Verlängerung der Mängelfrist, sinngemäß Abs 3 und 4): `BAO.Beschwerde246.maengelfristVorschrift`.
 * Der Fall, dass zu Recht kein Rechtsmittel zulässig ist (`fristbeginn` setzt eine zulässige Beschwerde voraus).
-@nicht-modelliert 10003940/p245/abs5: Verlängerung der Mängelbehebungsfrist des § 85 Abs 2, nicht Teil der Beschwerdefrist.
 
 * Inhalt der Beschwerde (§ 250), Mängelbehebung (§ 85, § 86a) und Aussetzung der Einhebung (§ 212a, hier
   nur als Schalter in `BAO/Saeumnis.lean`).

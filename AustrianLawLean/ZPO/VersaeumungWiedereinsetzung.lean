@@ -100,7 +100,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 144 (2 Tr
 
 **Rechtsprechung:** OGH RS0036149: »Eine Versäumung liegt nur vor, wenn eine Prozesspartei eine Prozesshandlung gar nicht, nicht rechtzeitig oder nicht in der zwingend vorgeschriebenen Form vornimmt.« Eine mangelhafte oder unzweckmäßige Vornahme ist danach keine Versäumung, eine Wiedereinsetzung geht ins Leere.
 
-**Modell:** `ausschlussVonDerHandlung` unterscheidet nach `Vornahme`; die mangelhafte oder unzweckmäßige Vornahme gibt `Ausgang.ausgeschlossen` (`ausschluss_beispiele`).
+**Modell:** `ausschlussVonDerHandlung` unterscheidet nach `Vornahme`; die mangelhafte oder unzweckmäßige Vornahme gibt `ZPO.Prozessfaehigkeit.Ausgang.ausgeschlossen` (`ausschluss_beispiele`).
 
 ### Aufhebung auch des das Verfahren beendenden Beschlusses
 **Art:** Ergänzung
@@ -118,7 +118,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 144 (2 Tr
 
 **Rechtsprechung:** OGH RS0107387: »Der Rechtsmittelausschluss des § 153 ZPO gilt nicht, wenn die Wiedereinsetzung ohne gesetzliche Grundlage bewilligt wurde.« RS0081564: »Gegen eine unzulässigerweise bewilligte Wiedereinsetzung in den vorigen Stand (hier: Versäumung der Frist für den Widerruf eines gerichtlichen Vergleiches) ist ein Rekurs zulässig.« RS0036604: »Gegen die Abweisung eines Wiedereinsetzungsantrages durch das Berufungsgericht ist ein Rekurs zulässig.« RS0112476: »Der Rechtsmittelausschluss des § 153 ZPO gilt auch für die Beurteilung der Rechtzeitigkeit des Wiedereinsetzungsantrags.«
 
-**Modell:** `rechtsmittelWortlaut` gibt für jede Bewilligung `ausgeschlossen` (auch ohne gesetzliche Grundlage und bei Verspätung), für die Abweisung `Ausgang.nichtGeregelt`; `rechtsmittelRechtsprechung` lässt das Rechtsmittel bei Bewilligung ohne gesetzliche Grundlage und bei Abweisung durch das Berufungsgericht zu, nicht bei bloßer Verspätung (`rechtsmittel_lesarten_weichen_ab`). Die verfassungsrechtliche Unbedenklichkeit des Ausschlusses (RS0102361) ändert daran nichts.
+**Modell:** `rechtsmittelWortlaut` gibt für jede Bewilligung `ausgeschlossen` (auch ohne gesetzliche Grundlage und bei Verspätung), für die Abweisung `ZPO.Prozessfaehigkeit.Ausgang.nichtGeregelt`; `rechtsmittelRechtsprechung` lässt das Rechtsmittel bei Bewilligung ohne gesetzliche Grundlage und bei Abweisung durch das Berufungsgericht zu, nicht bei bloßer Verspätung (`rechtsmittel_lesarten_weichen_ab`). Die verfassungsrechtliche Unbedenklichkeit des Ausschlusses (RS0102361) ändert daran nichts.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 148 Abs 2 Satz 2 „Diese Frist beginnt mit dem Tage, an welchem das Hindernis ... weggefallen ist“: Nach § 125 Abs 1 zählt der Tag des Ereignisses nicht mit; `wiedereinsetzungsfristEnde` rechnet 14 Tage nach dem Wegfall, nach § 126 Abs 2 verschoben (`frist_beispiele`, `rechtzeitig_grenzen`). Zählte der Wegfalltag mit, endete die Frist einen Tag früher; ein Rechtssatz dazu ist nicht belegt (abgefragt waren nur die ersten 10 von 19 Treffern zu § 148), das Modell rechnet diese Lesart nicht.
