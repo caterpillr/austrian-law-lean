@@ -2066,6 +2066,7 @@ import AustrianLawLean.Fragen.OGGewinn
 import AustrianLawLean.Fragen.OoeJugendschutzAllaussagen
 import AustrianLawLean.Fragen.OoeKinderbetreuung
 import AustrianLawLean.Fragen.OoeLandesbedienstete
+import AustrianLawLean.Fragen.OoeLandesbedienstete2
 import AustrianLawLean.Fragen.OoeUferschutz
 import AustrianLawLean.Fragen.Opferfuersorge
 import AustrianLawLean.Fragen.ORFBeitrag
@@ -3587,11 +3588,15 @@ import AustrianLawLean.OoeLBG.Fristen
 import AustrianLawLean.OoeLBG.Grab
 import AustrianLawLean.OoeLBG.Strafen
 import AustrianLawLean.OoeLTWO.Wahlrecht
+import AustrianLawLean.OoeLVBG.Abfertigung
 import AustrianLawLean.OoeLVBG.Arbeitszeit
 import AustrianLawLean.OoeLVBG.Ausbildungskosten
+import AustrianLawLean.OoeLVBG.Auszahlung
 import AustrianLawLean.OoeLVBG.Dienstverhinderung
+import AustrianLawLean.OoeLVBG.Familienfreistellung
 import AustrianLawLean.OoeLVBG.Freistellungen
 import AustrianLawLean.OoeLVBG.Kuendigung
+import AustrianLawLean.OoeLVBG.Ueberstunden
 import AustrianLawLean.OoeLVBG.Urlaub
 import AustrianLawLean.OoeMSchG.Foerderung
 import AustrianLawLean.OoeMSchG.Schulgeld
