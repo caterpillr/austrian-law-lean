@@ -37,5 +37,6 @@ Erstes Review: Die Erledigungen zu Nr. 1 bis 6, 8 und 10 bis 17 stehen in den Da
 | 4 | Behoben: `weiterOhneUnterbrechung` und `bescheidAntragRechtzeitig` führen `rechtzeitigAufgegeben` (dann `offen`). |
 | 5, 6, 12 | Fragen ergänzt: Maßnahme des AMS, Ausnahme § 9 Abs 7, verständlichere Frage, Niederösterreich in jeder Frage. |
 | 7 bis 11 | Befunde und `grundversorgung_statt_sozialhilfe` berichtigt (Hypothesen gestrichen, Bedingungen genannt). |
-| 13, 14 | Umbenannt zu `untergrenze_ohne_umlegung_sprengt_deckel`; Tag auf Z 5. |
+| 13 | Umbenannt zu `untergrenze_ohne_umlegung_sprengt_deckel`. |
+| 14 | Unverändert: Das Werkzeug `stellen` führt die Z 5 im Text der Z 4 mit (kein eigener Schlüssel); der Docstring nennt Z 5. |
 | 15, 16 | Als Nachrechnung gekennzeichnet; Kopf, Zitat und Beispielkommentar berichtigt. |

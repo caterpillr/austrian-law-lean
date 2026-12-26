@@ -124,7 +124,7 @@ def satzKind : Nat → Nat
 
 /-- § 14 Abs 1 Z 5 und Abs 4: Zuschlag bei Behinderung, 18 %, für Inhaberinnen und Inhaber eines Behindertenpasses, ab dessen Gültigkeit
     (Ro 2022/10/0027).
-    @key p14/abs1/z5 @key p14/abs4 -/
+    @key p14/abs1/z4 @key p14/abs4 -/
 def zuschlagBehinderung (passGueltigAb : Option Datum) (t : Datum) : Nat :=
   match passGueltigAb with
   | some ab => if Datum.le ab t then 180 else 0
