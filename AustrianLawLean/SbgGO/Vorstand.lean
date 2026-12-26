@@ -65,6 +65,8 @@ Abgefragt am 26. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH, auch unter �
 
 ## Nicht modelliert
 
+* Befristete Sonderregeln der Länder zu den Fristen und Sitzungen während der COVID-19-Pandemie (2020 und danach): nicht geprüft und
+  nicht gerechnet; die Fristfunktionen rechnen auch für diese Tage mit den allgemeinen Fristen.
 * Die Wahl der Gemeindevorstehung (§ 40), die Zusammensetzung und Aufteilung auf die Fraktionen, die beratenden Mitglieder
   (§ 39 Abs 3) und der Beginn der Amtsperiode (§ 41 Abs 1).
 * Die Gemeindeversammlung vor der Bürgerabstimmung (§ 50 Abs 2), die Nachwahlen nach der Auflösung und die Geschäftsführung (§ 50 Abs 3 bis 5).

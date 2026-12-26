@@ -52,6 +52,8 @@ Abgefragt am 26. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH, ‚Stmk GdO 1
 
 ## Nicht modelliert
 
+* Befristete Sonderregeln der Länder zu den Fristen und Sitzungen während der COVID-19-Pandemie (2020 und danach): nicht geprüft und
+  nicht gerechnet; die Fristfunktionen rechnen auch für diese Tage mit den allgemeinen Fristen.
 * Verteilung der Vorstandssitze auf die Wahlparteien (§ 22), die Wahlen (§§ 23, 24), Anfechtung (§ 27) und Besetzung erledigter
   Stellen (§ 31).
 * § 36 Abs 3 und 4 (Ersetzung der übrigen Vorstandsmitglieder, Ausschüsse), § 17 Abs 3 und 4 (Regierungskommissär und Neuwahlen nach einer
