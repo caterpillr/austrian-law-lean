@@ -133,7 +133,8 @@ example : verlaengerungSemester 4 4 = 0 ∧ verlaengerungSemester 3 4 = 1 ∧ ve
 example : verlaengerungSemester 3 4 + 3 = 4 := ((verlaengerung_grenze 3 4).1 (by decide)).1
 
 /-- § 6 Abs 7 FHG: Darf der Antrag gestellt werden? Die Erforderlichkeit muss nachgewiesen sein; ein anderes Kollegium darf denselben Antrag
-    weder gleichzeitig noch nach Zurückziehung erhalten haben. `none` vor 2021.
+    weder gleichzeitig noch nach Zurückziehung erhalten haben. Geprüft ist nur Abs 7; dass die Einrichtung den entsprechenden Studiengang durchführt
+    (Abs 6 Satz 1), ist angenommen. `none` vor 2021.
 
     @key p6/abs7 -/
 def antragZulaessig (zwingendNachgewiesen anderswoAnhaengig anderswoZurueckgezogen : Bool) (stichtag : Datum) : Option Bool :=

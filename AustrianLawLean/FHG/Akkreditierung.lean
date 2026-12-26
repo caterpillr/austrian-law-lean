@@ -164,6 +164,8 @@ theorem team_doppelt_offen :
 
 /-- § 8 Abs 4 Sätze 4 und 5 FHG: Nach der Akkreditierung müssen mindestens vier Personen des Entwicklungsteams im Studiengang lehren, davon
     zwei wissenschaftlich und zwei berufspraktisch ausgewiesen. Gezählt wird wie bei `entwicklungsteam` unter den Lehrenden (`true`).
+    Satz 5 verlangt anders als Satz 2 nicht, dass die Habilitation facheinschlägig ist: `habil` heißt hier nur habilitiert oder
+    gleichwertig qualifiziert.
 
     @key p8/abs4/satz4-5 -/
 def lehrendeGenug (team : List (Person × Bool)) (stichtag : Datum) : Option Wertung :=

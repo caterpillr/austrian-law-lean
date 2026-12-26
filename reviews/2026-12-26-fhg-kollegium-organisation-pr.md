@@ -107,3 +107,12 @@ Vorschlag: „Die Bewerberin verlangt erst am 16. Juni 2026 Einsicht. Muss sie i
 | 8 | Annahme im Docstring von `zulassung`: die Einrichtung bietet die Prüfung an. |
 | 9, 10 | Fragen umformuliert. |
 | 11 | Köpfe von `FHG/Akkreditierung.lean` und `FHG/Kollegium.lean` berichtigt. |
+
+## Nachtrag der Endkontrolle
+
+* § 9 Abs 7 (Berufserfahrung): Die Materialien waren nicht gelesen. ErläutRV 945 BlgNR XXVII. GP, 16, sprechen dafür, dass die
+  Berufserfahrung bei jedem Studienabschluss verlangt ist; ErläutRV 2504 BlgNR XXVII. GP, 24, sagen dazu nichts. In Kopf, Frage und
+  Befund ergänzt; das Ergebnis bleibt `offen`, weil der Wortlaut beide Lesarten trägt.
+* Drei Erkenntnisse des BVwG zu § 10 Abs 4 Z 4 (W128 2318001-2, W227 2291800-2, W129 2312499-1) gesichtet: kein Widerspruch zu einem
+  gerechneten Ergebnis.
+* `antragZulaessig` und `lehrendeGenug`: Reichweite im Doc-Kommentar klargestellt (§ 6 Abs 6 Satz 1; § 8 Abs 4 Satz 5).

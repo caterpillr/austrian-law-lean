@@ -89,7 +89,8 @@ theorem frage_akademische_59 :
 
 /-- **Frage:** Jemand hat einen facheinschlägigen FH-Bachelor, aber keine Berufserfahrung. Darf er 2026 zu einem Hochschullehrgang mit
 Masterabschluss zugelassen werden?
-**Antwort:** Offen. Ob die mehrjährige Berufserfahrung auch beim FH-Bachelor verlangt ist, lässt der Satzbau des § 9 Abs 7 FHG offen. -/
+**Antwort:** Offen. Ob die mehrjährige Berufserfahrung auch beim FH-Bachelor verlangt ist, lässt der Satzbau des § 9 Abs 7 FHG offen;
+die Erläuterungen zum Gesetz sprechen dafür, dass sie immer nötig ist. -/
 theorem frage_master_ohne_erfahrung :
     AustrianLawLean.FHG.Hochschullehrgang.zulassungMaster .fhBachelorFacheinschlaegig false .nein ⟨2026, 1, 1⟩ = some .offen := by decide
 

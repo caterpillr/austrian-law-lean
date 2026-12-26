@@ -40,6 +40,10 @@ der geltenden Fassung gilt.
 * **Wozu die Berufserfahrung gehört (`zulassungMaster`):** Nach dem Satzbau kann „und eine mehrjährige einschlägige Berufserfahrung“ zu allen
   drei Studienabschlüssen gehören oder nur zum dritten (dem im Curriculum definierten Studium). Für die ersten beiden ohne Erfahrung ist das
   Ergebnis deshalb `offen`; beim dritten ist sie jedenfalls verlangt.
+  **Materialien:** Die Erläuterungen zur Stammfassung dieses Satzes (ErläutRV 945 BlgNR XXVII. GP, 16, zu § 9 FHG, BGBl. I Nr. 177/2021)
+  sprechen für das Erste: ‚Zulassungsvoraussetzung für ein außerordentliches Masterstudium ist grundsätzlich der Abschluss eines
+  Bachelorstudiums … sowie eine mehrjährige einschlägige Berufserfahrung.‘ Die Erläuterungen zur Novelle 2024 (ErläutRV 2504 BlgNR
+  XXVII. GP, 24) sagen zu dieser Frage nichts. Materialien sind nur ein Auslegungsbehelf; das Modell bleibt deshalb bei `offen`.
 * **„mehrjährig“** ist unbestimmt und eine Eingabe (Wertung).
 
 ## Rechtsprechung
@@ -48,7 +52,8 @@ Abgefragt am 26. 12. 2026: `ris.py judikatur "FHG §9"` bei VwGH und VfGH: 0 Tre
 
 ## Befunde
 
-* **Der Master-Zugang ist bei der Berufserfahrung mehrdeutig (`bachelor_ohne_erfahrung_offen`).**
+* **Der Master-Zugang ist nach dem Wortlaut bei der Berufserfahrung mehrdeutig (`bachelor_ohne_erfahrung_offen`);** die Materialien
+  sprechen dafür, dass sie immer verlangt ist (siehe Lesart).
 * **„Akademische(r)“ braucht 60 ECTS und darf nicht neben einem Grad nach Abs 8 stehen (`bezeichnung_grenze`).**
 
 ## Nicht modelliert
