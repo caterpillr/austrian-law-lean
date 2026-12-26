@@ -186,6 +186,9 @@ im Modell, keine Rechtsauskunft.
 - **Wer zur Leitung auf seinem Grund schweigt, muss sie unter Umständen dauerhaft dulden.** Nutzt eine bewilligte Anlage fremden Grund nur unerheblich und kommt weder eine Einwendung noch ein Antrag noch eine Vereinbarung, gilt die Dienstbarkeit mit der Bewilligung als eingeräumt. Entschädigung ist ohne Einigung binnen einem Jahr nach Fertigstellung zu verlangen (§ 111 Abs 4 WRG).
 - **Gegen die Höhe einer wasserrechtlichen Entschädigung geht man nicht zum Verwaltungsgericht.** Stattdessen ist binnen zwei Monaten ab Zustellung das Landesgericht anzurufen; ruft nur eine Seite an, ändert sich die Höhe nicht zu ihren Lasten (§ 117 Abs 4 WRG).
 - **Zwei Stellen des Wasserrechtsgesetzes verweisen ins Leere oder auf Altes.** § 104a Abs 3 spricht noch von einer dreimonatigen Frist und einer Beschwerde an den Verwaltungsgerichtshof, § 116 Abs 1 verweist auf eine Ziffer 5 des Verwaltungsgerichtsverfahrensgesetzes, die es seit 2019 nicht mehr gibt.
+- **Eine Verjährung des bewilligungslosen Zustandes gibt es am Wasser nicht.** Nach dem Verwaltungsgerichtshof kann die Behörde auch nach vielen Jahren die Herstellung verlangen; sehr alte Anlagen können aber als bewilligt gelten. Die Frist für die Strafverfolgung beginnt bei einer Wasseranlage ohne Bewilligung erst mit der Beseitigung ([Entscheidungsbaum](diagramme/ohne-bewilligung-am-wasser.html)).
+- **Ein unzulässiger Bewilligungsantrag rettet den Schwarzbau nicht.** Darf man nachträglich ansuchen oder beseitigen, erfüllt nur ein zulässiger Antrag den Auftrag (§ 138 Abs 2 WRG). Wird der Antrag abgewiesen, muss die Anlage trotzdem weg.
+- **Wer eine fremde Mauer ohne Bewilligung behält und nutzt, ist selbst verantwortlich.** Nur stehen lassen genügt dafür nicht. Für abgelagerten Schutt können Sie als neuer Eigentümer unter engen Bedingungen haften, etwa wenn Sie davon wissen mussten (§ 138 WRG).
 
 ## 5. Unternehmen und Steuern
 

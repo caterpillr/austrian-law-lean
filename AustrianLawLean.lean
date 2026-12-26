@@ -2063,6 +2063,7 @@ import AustrianLawLean.Fragen.Hinterbliebenenrenten
 import AustrianLawLean.Fragen.Hunde
 import AustrianLawLean.Fragen.HundefuehrenNoe
 import AustrianLawLean.Fragen.HundeLaender
+import AustrianLawLean.Fragen.IllegalGebautWasserbuchUndStrafe
 import AustrianLawLean.Fragen.Immobiliengesellschaft
 import AustrianLawLean.Fragen.Informationsfreiheit
 import AustrianLawLean.Fragen.Insolvenz
@@ -5651,6 +5652,7 @@ import AustrianLawLean.WRG.Bewilligungspruefung103
 import AustrianLawLean.WRG.DiagrammBauenAmWasser38
 import AustrianLawLean.WRG.DiagrammBewilligung
 import AustrianLawLean.WRG.DiagrammOelunfall31
+import AustrianLawLean.WRG.DiagrammOhneBewilligung138
 import AustrianLawLean.WRG.DiagrammZustaendigkeit98
 import AustrianLawLean.WRG.Eingriffe56
 import AustrianLawLean.WRG.Einwirkungen32
@@ -5658,9 +5660,11 @@ import AustrianLawLean.WRG.Erdwaerme31c
 import AustrianLawLean.WRG.Erloeschen28
 import AustrianLawLean.WRG.ErloeschenBetreten70
 import AustrianLawLean.WRG.Gewaesser1
+import AustrianLawLean.WRG.Gewaesseraufsicht130
 import AustrianLawLean.WRG.Gewaesserziele30
 import AustrianLawLean.WRG.Grundwasser33f
 import AustrianLawLean.WRG.Haftung26
+import AustrianLawLean.WRG.Herstellung138
 import AustrianLawLean.WRG.Hochwasserkarten55j
 import AustrianLawLean.WRG.Instandhaltung47
 import AustrianLawLean.WRG.Lageranlagen31a
@@ -5674,13 +5678,16 @@ import AustrianLawLean.WRG.Schutzbauten42
 import AustrianLawLean.WRG.Schutzgebiete34
 import AustrianLawLean.WRG.Strafen
 import AustrianLawLean.WRG.TechnikVorhaben12a
+import AustrianLawLean.WRG.Uebergang139
 import AustrianLawLean.WRG.Verunreinigung31
+import AustrianLawLean.WRG.Wasserbuch124
 import AustrianLawLean.WRG.Wassergenossenschaft73
 import AustrianLawLean.WRG.Wassergut4
 import AustrianLawLean.WRG.Wasserverband87
 import AustrianLawLean.WRG.Zielausnahmen30b
 import AustrianLawLean.WRG.Zustaendigkeit98
 import AustrianLawLean.WRG.Zwangsrechte60
+import AustrianLawLean.WRG.ZwangsrechteUeberpruefung118
 import AustrianLawLean.WrGarG.AbgabeVerfahren
 import AustrianLawLean.WrGarG.Aenderung
 import AustrianLawLean.WrGarG.Ausstattung

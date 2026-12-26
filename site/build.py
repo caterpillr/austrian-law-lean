@@ -264,6 +264,7 @@ DIAGRAMM_SEITEN = [
     ("site/wasserbewilligung-diagramm.md", "diagramme/wasserbewilligung.html"),
     ("site/bauen-am-wasser-diagramm.md", "diagramme/bauen-am-wasser.html"),
     ("site/wasserrechtsbehoerde-diagramm.md", "diagramme/wasserrechtsbehoerde.html"),
+    ("site/ohne-bewilligung-am-wasser-diagramm.md", "diagramme/ohne-bewilligung-am-wasser.html"),
     ("site/oelunfall-diagramm.md", "diagramme/oelunfall.html"),
 ]
 # Unterseiten unter „Verwandte Projekte“ (je Projekt oder Gruppe eine Seite): (Quelle, Ausgabe). Navigation „Verwandte Projekte“.
@@ -1826,6 +1827,7 @@ FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "WasserrechtsverfahrenUndEntschaedigung": 4,  # AustrianLawLean/Fragen/WasserrechtsverfahrenUndEntschaedigung.lean (§§ 102 bis 117 WRG)
     "GewaesserReinhalten": 4,  # AustrianLawLean/Fragen/GewaesserReinhalten.lean (§§ 30 bis 33 WRG)
+    "IllegalGebautWasserbuchUndStrafe": 4,  # AustrianLawLean/Fragen/IllegalGebautWasserbuchUndStrafe.lean (§§ 124 bis 138 WRG)
     "ZwangsrechteUndWassergenossenschaft": 3,  # AustrianLawLean/Fragen/ZwangsrechteUndWassergenossenschaft.lean (§§ 60 bis 86 WRG)
     "MitbestimmungImKonzern": 2,  # AustrianLawLean/Fragen/MitbestimmungImKonzern.lean (ArbVG §§ 244 bis 271)
     "BetriebsratInDerPraxis": 2,  # AustrianLawLean/Fragen/BetriebsratInDerPraxis.lean (§§ 43 bis 75 ArbVG)
