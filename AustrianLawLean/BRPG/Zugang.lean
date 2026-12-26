@@ -118,7 +118,8 @@ angetreten ist; die Wiederholung einer davon ist keine weitere.
 * Was im Einzelnen eine „mittlere Schule“, eine Schule nach einem „Organisationsstatut“ oder eine
   „Berufsberechtigung“ für ein Berufsbild ist (Eingabe), die Gruppen der Z 9 (Eingabe), die Verordnung nach Z 11 (Eingabe), die Anrechnung
   gleichwertiger Ausbildungen außerhalb der Liste (nicht vorgesehen).
-* Die Zulassung selbst (§ 4 Abs 1, 2, 4, 5: Ansuchen, Vorsitzender entscheidet, Schule, Wechsel der Kommission).
+* Die Zulassung selbst: Ansuchen, Schule und Wechsel der Kommission (§ 4 Abs 1, 2, 5) stehen in `BRPG.Kommission`; die
+  Entscheidung des Vorsitzenden (Abs 4) ist nicht modelliert.
 * § 4 Abs 3 Satz 3 (Fachbereichsprüfung bei vierjährigen Lehrberufen im Rahmen der Lehrabschlussprüfung).
 
 Keine Rechtsauskunft. Siehe README.

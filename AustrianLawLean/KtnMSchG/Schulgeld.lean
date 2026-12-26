@@ -28,7 +28,7 @@ Lesarten (der Wortlaut entscheidet sie nicht):
 * **Krankheit oder Umzug als Beispiele:** „insbesondere“ nennt Beispiele, keine abschließende Liste. Ob ein anderer Grund
   „besonders berücksichtigungswürdig“ ist, ist eine Wertung (`Wertung`), die das Modell offen lässt.
 
-Nicht modelliert: Aufnahme und Eignung (§ 4); Gemeindebeitrag zum Sachaufwand (§ 9 Abs 3 bis 7). Dort gilt nach § 9 Abs 6 keine Beitragspflicht
+Aufnahme (§ 4) und Gemeindebeitrag zum Sachaufwand (§ 9 Abs 3 bis 7) stehen in `KtnMSchG/Finanzierung.lean`. Dort gilt nach § 9 Abs 6 keine Beitragspflicht
 nach § 9 Abs 3 letzter Satz (nicht beigetretene
 Gemeinden) für Schüler mit eigenen steuerpflichtigen Einkünften über dem Anfangsgehalt der Verwendungsgruppe C (eine Eingabe, die das
 Modell nicht festlegt), und nach § 9 Abs 7 ist von diesen Schülern und von Schülern aus anderen Bundesländern ein Beitrag einzuheben;

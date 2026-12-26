@@ -216,6 +216,54 @@
       "dateien": [
         "AustrianLawLean/OoeGO/Haushalt.lean"
       ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LOO40026956",
+      "hash": "sha256:616634db7d1643e3c07fb922fca3e46c3b1228abb086b5932056862ac7eac621",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Volksrechte.lean"
+      ],
+      "historisch": [
+        "LOO40025957"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "art": "§",
+      "nummer": "38a",
+      "dokumentnummer": "LOO40026260",
+      "hash": "sha256:62d5e3add0f57400137b156cc6609d5870bac66e25458ca5df58258cb13e9f0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "art": "§",
+      "nummer": "38b",
+      "dokumentnummer": "LOO40026957",
+      "hash": "sha256:ec0eac970deb76959ad557a5e7cff27d52d2c78d2d24f90948119aa73e84a32d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Volksrechte.lean"
+      ],
+      "historisch": [
+        "LOO40019334"
+      ]
     }
   ]
 }

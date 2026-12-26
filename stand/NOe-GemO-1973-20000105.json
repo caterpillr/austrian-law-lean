@@ -271,6 +271,125 @@
       "dateien": [
         "AustrianLawLean/NOeGO/Haushalt.lean"
       ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LNO40001683",
+      "hash": "sha256:f2f2fc17618f8a66a160752bcfc2d0004382ddd27f386e52d025d9a9ba6b9250",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "LNO40085186",
+      "hash": "sha256:25273ff5d086250819e66abec211c97216b72624a47c7f4c41ee81a0d6523f16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Volksrechte.lean"
+      ],
+      "historisch": [
+        "LNO40055154"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "art": "§",
+      "nummer": "16b",
+      "dokumentnummer": "LNO40001685",
+      "hash": "sha256:dfc66e8903456009df4693c24d3c87294c833825c75178606d187d8c8a731895",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "LNO40001733",
+      "hash": "sha256:d194560ddb8f65289241722c86955eb6c97c066471014958cceac1afbab03b07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LNO40085236",
+      "hash": "sha256:b54536487536561f74193d031c3fb82cc9218be3f753333818beba418b32295c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Volksrechte.lean"
+      ],
+      "historisch": [
+        "LNO40060997"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "LNO40060998",
+      "hash": "sha256:82336822c5d75ad669d087a4fef55f674b7b4a5c5a162dc99e52605ea3fa3e3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "LNO40001736",
+      "hash": "sha256:2f291b6deb97c0cac96f2c0fa36d25525e499673699ba3ba217a338c0d56379a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "LNO40085303",
+      "hash": "sha256:bccdb949d2ba2479ce819f3a42f99d5a48689a5b78b26436a7c7535fd064ee8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Volksrechte.lean"
+      ],
+      "notiz": "Bruchzahlenberechnung",
+      "land": "Niederösterreich"
     }
   ]
 }

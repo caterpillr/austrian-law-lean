@@ -5,12 +5,14 @@ import AustrianLawLean.HbG.Dienstverhinderung
 import AustrianLawLean.HbG.Entlassung
 import AustrianLawLean.HbG.Raeumung
 import AustrianLawLean.HbG.Pflichten
+import AustrianLawLean.HbG.Dienste
+import AustrianLawLean.HbG.Verguetung
 
 /-!
 # Fragen: Hausbesorger (Hausbesorgergesetz)
 
 Beispielfragen an die Module `HbG.Geltung`, `HbG.Entgelt`, `HbG.Beendigung`, `HbG.Dienstverhinderung`, `HbG.Entlassung`,
-`HbG.Raeumung` und `HbG.Pflichten`. Die Antworten gelten im Modell (siehe Dateikopf
+`HbG.Raeumung`, `HbG.Pflichten`, `HbG.Dienste` und `HbG.Verguetung`. Die Antworten gelten im Modell (siehe Dateikopf
 der Module). **Zeitbezug:** Das Gesetz gilt nur für Dienstverträge, die vor dem 1. Juli 2000 geschlossen wurden (§ 31 Abs 5); wer
 im Dezember 2026 noch darunter fällt, ist also seit mindestens 26 Jahren im Dienst. Die Fragen gehen von solchen Altverträgen aus und rechnen
 mit dem Stand 2026. Keine Rechtsauskunft. Siehe README.
@@ -149,5 +151,54 @@ open HbG.Pflichten in
 theorem frage_hausbesorger_kaution :
     sicherstellungZulaessig false 100000 0 true = .nein ∧ rueckforderbar (sicherstellungZulaessig false 100000 0 true) = .ja := by
   decide
+
+open HbG.Dienste in
+/-- **Frage:** Müssen Sie als Hausbesorgerin in Österreich ohne besondere Vereinbarung auch die Wege innerhalb der Liegenschaft bei
+    Glatteis streuen? **Antwort:** Nein. In Österreich braucht es dafür eine besondere Vereinbarung. Den Gehsteig schulden Sie,
+    soweit die Straßenverkehrsordnung den Hauseigentümer dazu verpflichtet. Das gilt für Dienstverträge von vor Juli 2000. -/
+theorem frage_innenwege :
+    gehsteigpflicht ⟨1990, 4, 1⟩ .winterdienstInnenwege true false = some .keine ∧
+    gehsteigpflicht ⟨1990, 4, 1⟩ .umfang93Abs1 true false = some .gesetzlich := by
+  decide
+
+open HbG.Dienste in
+/-- **Frage:** Gehört die Wartung der Zentralheizung zu Ihrem normalen Entgelt als Hausbesorger in Österreich? **Antwort:** Nein.
+    In Österreich ist das eine zusätzliche Arbeit, die ausdrücklich vereinbart und eigens bezahlt werden muss. Das gilt für
+    Dienstverträge von vor Juli 2000. -/
+theorem frage_heizung :
+    einordnung .zentralheizung = .zusatzdienst ∧ leistungspflicht ⟨1990, 4, 1⟩ .zentralheizung .keine = some .nein := by decide
+
+open HbG.Dienste in
+/-- **Frage:** Sie mieten in Österreich in einem Haus mit Hausbesorger und brauchen für Ihren Haushalt drei Haustorschlüssel zu je
+    15 Euro. Können Sie sie verlangen? **Antwort:** Ja. In Österreich bekommen berechtigte Bewohner die nötigen Schlüssel gegen
+    eine Sicherstellung in Höhe der Anschaffungskosten, hier 45 Euro. Voraussetzung ist ein Hausbesorgervertrag von vor Juli 2000. -/
+theorem frage_haustorschluessel :
+    schluesselanspruch ⟨1990, 4, 1⟩ ⟨2026, 12, 26⟩ .haustor true true false false 3 1500 = some (.gegenSicherstellung 4500) := by
+  decide
+
+open HbG.Verguetung in
+/-- **Frage:** Sie sind Hausbesorger in Österreich und bekommen neben dem Entgelt einen Materialkostenersatz. Zählt er beim
+    Urlaubszuschuss mit? **Antwort:** Nein. Nach dem Hausbesorgergesetz ist er in Österreich kein Entgelt. Für Lohnsteuer und
+    Sozialversicherungsbeiträge zählt er dagegen mit. Bei der Grenze für geringfügige Beschäftigung in der
+    Arbeitslosenversicherung bleibt er außer Betracht. -/
+theorem frage_materialkosten :
+    entgeltSumme [(.entgeltanteil, 30000), (.materialkostenersatz, 1200)] = 30000 ∧
+    auszahlung [(.entgeltanteil, 30000), (.materialkostenersatz, 1200)] = 31200 := by decide
+
+open HbG.Verguetung in
+/-- **Frage:** Sie sind Hausbesorgerin in Österreich, wohnen längst woanders und haben nie schriftlich auf die Dienstwohnung
+    verzichtet. Ist Ihr Anspruch darauf weg? **Antwort:** Nein. In Österreich braucht es dafür einen schriftlichen Verzicht. Ohne
+    ihn gibt es auch kein Geld anstelle der Wohnung. Das gilt für Dienstverträge von Juli 1970 bis Juni 2000. -/
+theorem frage_dienstwohnung_ohne_verzicht :
+    verzicht ⟨1990, 4, 1⟩ .ja false = .nein ∧ ersatzentgelt (verzicht ⟨1990, 4, 1⟩ .ja false) 19600 = .keines := by decide
+
+open HbG.Verguetung in
+/-- **Frage:** Sie sind Hausbesorger in Wien und öffnen 2026 nach Mitternacht das Haustor. Ist die Höhe des Sperrgelds in Wien
+    festgelegt? **Antwort:** Ja. In Wien sind es 2026 nach Mitternacht 7,27 Euro und vor Mitternacht 6,23 Euro. Das gilt, wenn
+    der Hauseigentümer keinem Verband angehört, der Kollektivverträge schließen darf. Ihr Dienstvertrag muss von vor Juli 2000
+    sein. -/
+theorem frage_sperrgeld_quelle :
+    tarifWien ⟨1990, 4, 1⟩ ⟨2026, 12, 26⟩ true = some ⟨623, 727, 15⟩ ∧
+    sperrgeld ⟨1990, 4, 1⟩ ⟨2026, 12, 26⟩ true true true 623 727 = some (.geschuldet 727) := by decide
 
 end AustrianLawLean.Fragen.Hausbesorger
