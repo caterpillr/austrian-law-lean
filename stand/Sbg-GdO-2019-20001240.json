@@ -49,7 +49,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/SbgGO/Gemeinderat.lean"
+        "AustrianLawLean/SbgGO/Gemeinderat.lean",
+        "AustrianLawLean/SbgGO/Vorstand.lean"
       ]
     },
     {
@@ -92,6 +93,62 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/SbgGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GdO 2019",
+      "gesetzesnummer": "20001240",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LSB40023427",
+      "hash": "sha256:23502725d1a8f4b8eeb260a5c75fc5431f30e3693f033356741b71d0999bd738",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgGO/Vorstand.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GdO 2019",
+      "gesetzesnummer": "20001240",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LSB40023454",
+      "hash": "sha256:458eebd3ba4df68890dbe1551294bd8a357430886e4b4ee18d06c34a79fa79d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgGO/Vorstand.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GdO 2019",
+      "gesetzesnummer": "20001240",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LSB40023456",
+      "hash": "sha256:f8364dd3b306b485dd4e401f30e84e0ac50fecbd6815a5f391071bb544f78d54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgGO/Vorstand.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GdO 2019",
+      "gesetzesnummer": "20001240",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LSB40023465",
+      "hash": "sha256:58010c9844f73a07ade06d20c3ca45ba71d601ac870f1f89bafd9f133ed261e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SbgGO/Vorstand.lean"
       ]
     }
   ]

@@ -62,7 +62,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/OoeGO/Sitzung.lean"
+        "AustrianLawLean/OoeGO/Sitzung.lean",
+        "AustrianLawLean/OoeGO/Vorstand.lean"
       ],
       "historisch": [
         "LOO40019328"
@@ -114,6 +115,37 @@
       ],
       "historisch": [
         "LOO40012373"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LOO40008232",
+      "hash": "sha256:7a8e9eea3e2d1f80ac8bbe5d4599d77340a072cd1f01456ed1162fdcb75b493c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Vorstand.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "31a",
+      "dokumentnummer": "LOO40026955",
+      "hash": "sha256:04cd7df4d153bde8fe2fdefacee996b5c833d203f41c6f6607850d9642b9d766",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Vorstand.lean"
+      ],
+      "historisch": [
+        "LOO40019329"
       ]
     }
   ]
