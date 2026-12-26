@@ -191,8 +191,7 @@ def brSchwelleErreicht (z : BrZaehlung) (k : Nat) : Wertung :=
 
 /-- **Hauptentscheidung (§ 40 Abs 1):** Sind im Betrieb Organe der Arbeitnehmerschaft (Betriebsrat) zu bilden? Dauernd mindestens
 fünf stimmberechtigte Arbeitnehmer, ohne Heimarbeiter und ausgeschlossene Familienangehörige.
-@key p40/abs1/satz1
-@key p49/abs1 -/
+@key p40/abs1/satz1 -/
 def organeZuBilden (ps : List BrPerson) : Wertung :=
   brSchwelleErreicht (brZaehlung zaehltFuerBetriebsrat ps) 5
 
@@ -259,8 +258,7 @@ structure BrStand where
 def mitgliederzahlNachStand (s : BrStand) : Nat := mitgliederzahl s.amStichtag
 
 /-- **Freistellung (§ 117 Abs 1 ArbVG), Untergrenze nach dem Wortlaut:** mehr als 150: 1; mehr als 700: 2; mehr als 3 000: 3; für
-je volle weitere dreitausend ab 3 000 je ein weiteres Mitglied. Bruchteile regelt das Gesetz hier nicht.
-@key p117/abs1 -/
+je volle weitere dreitausend ab 3 000 je ein weiteres Mitglied. Bruchteile regelt das Gesetz hier nicht. Antrag und Entgelt: `Betriebsratsmandat115.freistellungAufAntrag`. -/
 def freistellungMindestens (n : Nat) : Nat :=
   if n ≤ 150 then 0 else if n ≤ 700 then 1 else if n ≤ 3000 then 2 else 3 + (n - 3000) / 3000
 

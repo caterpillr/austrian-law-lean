@@ -237,10 +237,10 @@ hat verlangt, dass der Betriebsrat anficht. Ob der Betriebsrat dem Verlangen nac
 (§ 170 Abs 2) ist eingerechnet (`coronaFristEnde`).
 @key p105/abs4/satz2
 @key p105/abs4/satz3
-@key p105/abs4/satz4
 @key p105/abs4/satz6
 @key p107/t1/satz1
-@key p106/abs2/satz3 -/
+Den Ausschluss des Sozialvergleichs ohne Widerspruch (§ 105 Abs 4 Satz 4) rechnet `Kuendigungsanfechtung.Kuendigung.betriebW`, § 106 Abs 2 Satz 3 mit den
+Absätzen 4 bis 7 `Kuendigungsschutz105.entlassungRechtsunwirksam`. -/
 def anfechtungsfrist (k : AVG.Fristen.Kalender) (lage : BrLage) (wer : Anfechtender) (br : BrStellung) (verlangtVonBetriebsrat : Bool)
     (verstaendigungVomAusspruch zugang : Datum) : AnfechtungsFrist :=
   match lage with

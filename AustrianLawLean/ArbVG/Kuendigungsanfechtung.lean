@@ -266,7 +266,8 @@ inductive Sozial where
 
 /-- Abs 3 Z 2 lit b mit Abs 3c als Wertung: Die betrieblichen Erfordernisse rechtfertigen die Kündigung (`betriebRechtfertigt`),
     und der Härtevergleich beseitigt das nicht: Hat der Betriebsrat widersprochen (`brStellung = widerspruch`), darf der Vergleich
-    sozialer Gesichtspunkte keine größere Härte ergeben (`nicht sozialvergleichHaerter`); sonst zählt er nicht (Kleene-„und“). -/
+    sozialer Gesichtspunkte keine größere Härte ergeben (`nicht sozialvergleichHaerter`); sonst zählt er nicht (Kleene-„und“).
+@key p105/abs4/satz4 -/
 def Kuendigung.betriebW (k : Kuendigung) : Grundlagen.Wertung.Wertung :=
   Grundlagen.Wertung.Wertung.und k.betriebRechtfertigt
     (Grundlagen.Wertung.Wertung.nicht
@@ -896,7 +897,7 @@ theorem ausgang_eq_sozialAusgang (k : Kuendigung) (h : k.motiv = none ∨ k.ande
 
 /-- **Satz (Exaktheit, `ausgang`, Schnittstelle):** Ist der Ausgang offen, gibt es zwei Verfeinerungen der Wertungen mit
     entschiedenen, verschiedenen Ausgängen: Bei `sozialwidrigkeitOffen` ergibt `ja` die Unwirksamkeit wegen Sozialwidrigkeit und
-    `nein` den Ausgang ohne Erfolg; bei `motivOffen` ergibt ein verneintes „anderes Motiv wahrscheinlicher“ die Unwirksamkeit
+    `nein` den Ausgang ohne Erfolg; bei `motivOffen` ergibt ein verneintes ‚anderes Motiv wahrscheinlicher‘ die Unwirksamkeit
     wegen des Motivs, ein bejahtes (mit entschiedenen übrigen Wertungen) einen Ausgang nach Sozialwidrigkeit. -/
 theorem ausgang_exakt : Exakt ausgang := by
   intro k ho
@@ -1030,7 +1031,7 @@ theorem wesentliche_interessen_offen_beispiele :
     der Betrieb (`ja`) und ist die Person offen, steht die Rechtfertigung fest, nur der Grund ist offen
     (`gerechtfertigtGrundOffen`, ohne Erfolg). Nach Widerspruch des Betriebsrats kann ein offener Härtevergleich die Rechtfertigung
     durch den Betrieb offen halten, ohne Widerspruch zählt er nicht. Ein glaubhaft gemachtes Motiv ist bei offenem
-    „anderes Motiv wahrscheinlicher“ offen (`motivOffen`), mit `nein` unwirksam, mit `ja` zählt die Sozialprüfung; ohne Motiv
+    ‚anderes Motiv wahrscheinlicher‘ offen (`motivOffen`), mit `nein` unwirksam, mit `ja` zählt die Sozialprüfung; ohne Motiv
     ist `anderesMotivWahrscheinlicher` ohne Bedeutung. -/
 theorem rechtfertigung_offen_beispiele :
     let k : Kuendigung := { monateImBetrieb := 72, brStellung := .keineStellungnahme,

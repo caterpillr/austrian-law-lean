@@ -141,6 +141,9 @@ structure Kandidat where
   ausschreibung : Datum
   /-- Arbeitnehmer im Sinn des § 36. -/
   arbeitnehmer : Wertung
+  /-- Vorstandsmitglied oder Angestellter einer zuständigen freiwilligen Berufsvereinigung der Arbeitnehmer, und mindestens vier Betriebsratsmitglieder
+  sind zu wählen (Abs 4 Satz 1). -/
+  funktionaerNachAbs4 : Wertung
   /-- Ehegatte, eingetragener Partner oder Verwandter bis zum zweiten Grad des Betriebsinhabers u. a. (Abs 3 Z 1). -/
   angehoerigerDesBetriebsinhabers : Bool
   /-- Ehegatte oder Verwandter ersten Grades eines Organmitglieds der juristischen Person (Abs 3 Z 2). -/
@@ -154,8 +157,9 @@ structure Kandidat where
 Tag des Beginns entspricht; fehlt er im Zielmonat, der letzte Tag des Monats). -/
 def sechsMonateBeschaeftigt (k : Kandidat) : Bool := (k.beschaeftigtSeit.plusMonate 6).le k.ausschreibung
 
-/-- **Passives Wahlrecht (§ 53 Abs 1, 3 und 5 ArbVG):** mindestens 18 Jahre am Tag der Ausschreibung, kein Ausschlussgrund nach Abs 3, Arbeitnehmer,
-und seit sechs Monaten beschäftigt oder in einem neuerrichteten oder Saisonbetrieb.
+/-- **Passives Wahlrecht (§ 53 Abs 1, 3, 4 und 5 ArbVG):** mindestens 18 Jahre am Tag der Ausschreibung, kein Ausschlussgrund nach Abs 3, und entweder
+Arbeitnehmer, seit sechs Monaten beschäftigt oder in einem neuerrichteten oder Saisonbetrieb, oder Funktionär nach Abs 4 Satz 1. Lesart: Das Alter des
+Abs 1 Z 1 gilt auch für Funktionäre. Höchstzahl und Doppelmitgliedschaft (Abs 4 Satz 2 und 3): `Wahlvorbereitung55.externeZulaessig`.
 Die Arbeitnehmergruppe ist kein Kriterium (Abs 2).
 @key p53/abs1/satz1
 @key p53/abs1/z1
@@ -165,10 +169,11 @@ Die Arbeitnehmergruppe ist kein Kriterium (Abs 2).
 @key p53/abs3/z1
 @key p53/abs3/z2
 @key p53/abs3/z3
+@key p53/abs4/satz1
 @key p53/abs5 -/
 def wahlbar (k : Kandidat) : Wertung :=
   und (ofBool (18 ≤ k.alterAmTagDerAusschreibung && !k.angehoerigerDesBetriebsinhabers && !k.angehoerigerEinesOrganmitglieds && !k.heimarbeiter))
-    (und k.arbeitnehmer (oder (ofBool (sechsMonateBeschaeftigt k)) k.neuerrichtetOderSaisonbetrieb))
+    (oder k.funktionaerNachAbs4 (und k.arbeitnehmer (oder (ofBool (sechsMonateBeschaeftigt k)) k.neuerrichtetOderSaisonbetrieb)))
 
 /-- Wahlvorschläge: Zahl der nötigen Unterstützungsunterschriften (§ 55 Abs 4 ArbVG iVm § 20 Abs 2 BRWO 1974).
     Unter 5 Arbeitnehmern kein Betriebsrat (`none`); bis 100 Arbeitnehmer doppelt so viele wie Betriebsratsmitglieder;
@@ -244,12 +249,15 @@ der Betrieb neuerrichtet ist oder saisonal arbeitet, ist nicht entschieden (`nei
 def beispielKandidat : Kandidat :=
   { alterAmTagDerAusschreibung := 30, beschaeftigtSeit := ⟨2026, 1, 1⟩, ausschreibung := ⟨2026, 7, 1⟩, arbeitnehmer := ja,
     angehoerigerDesBetriebsinhabers := false, angehoerigerEinesOrganmitglieds := false, heimarbeiter := false,
-    neuerrichtetOderSaisonbetrieb := nein }
+    neuerrichtetOderSaisonbetrieb := nein, funktionaerNachAbs4 := nein }
 
 /-- **Satz (wählbar, Alter, Grenzen beidseitig, § 53 Abs 1 Z 1):** mit 17 nicht, mit 18 ja. -/
 theorem wahlbar_grenzen_alter :
     wahlbar { beispielKandidat with alterAmTagDerAusschreibung := 17 } = nein ∧
-    wahlbar { beispielKandidat with alterAmTagDerAusschreibung := 18 } = ja := by
+    wahlbar { beispielKandidat with alterAmTagDerAusschreibung := 18 } = ja ∧
+    wahlbar { beispielKandidat with arbeitnehmer := nein, funktionaerNachAbs4 := ja } = ja ∧
+    wahlbar { beispielKandidat with arbeitnehmer := nein, funktionaerNachAbs4 := offen } = offen ∧
+    wahlbar { beispielKandidat with arbeitnehmer := nein, funktionaerNachAbs4 := ja, heimarbeiter := true } = nein := by
   decide
 
 /-- **Satz (sechs Monate, Grenzen beidseitig, § 53 Abs 1 Z 2):** Beschäftigung ab 15. Jänner: am 14. Juli noch nicht, am 15. Juli wählbar;

@@ -6,6 +6,8 @@ import AustrianLawLean.ArbVG.Mitwirkung
 
 Fassung: RIS, geltende Fassung am 26. Dezember 2026. Arbeitsverfassungsgesetz (ArbVG), Gesetzesnummer `10008329`: § 31 (`NOR40062841`),
 § 32 (`NOR12097000`), § 96 (`NOR40123095`), § 96a (`NOR12097069`), § 97 (`NOR40264545`).
+Übergang (§ 272 Abs 36 und 39 ArbVG): § 97 Abs 1 Z 27 gilt in der Fassung BGBl. I Nr. 61/2021 seit 1. April 2021, in der Fassung BGBl. I Nr. 110/2024
+(Telearbeit) seit 1. Jänner 2025; gerechnet ist die geltende Fassung.
 
 Ergänzt `ArbVG.Betriebsvereinbarung` (Abschluss, Günstigkeit, Kündigung, Nachwirkung, Zustimmungsbedarf).
 
@@ -23,20 +25,18 @@ RIS-Abfragen (Justiz, 26. 12. 2026, nur Rechtssätze): zu § 31 Abs 7 ein Treffe
 
 * **OGH RS0129992** (ECLI:AT:OGH0002:2015:RS0129992): Das Sonderkündigungsrecht des § 31 Abs 7 solle dem Erwerber ermöglichen, »Pensionszusagen des Veräußerers nicht übernehmen zu müssen«. Der im Rechtssatz genannte Vorbehalt nach § 5 AVRAG ist hier nicht modelliert.
 
-## Spannungen
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-### Sonderkündigung nach der Aufnahme eines Betriebs und die Wirkung nur für neue Arbeitsverhältnisse
-**Art:** unklarer Wortlaut
-
-**Wortlaut:** § 31 Abs 7 Satz 2 ArbVG lässt den aufnehmenden Betriebsinhaber Betriebsvereinbarungen nach § 97 Abs 1 Z 18, 18a oder 18b mit Monatsfrist für die betroffenen Arbeitnehmer kündigen; § 97 Abs 4 ArbVG sagt, die Kündigung nach Z 18a oder 18b sei „nur hinsichtlich jener Arbeitsverhältnisse wirksam, die nach dem Kündigungstermin begründet werden“.
-
-**Modell:** `ArbVG.Betriebsvereinbarung97.kuendigungNachAufnahme` rechnet nur die Monatsfrist des § 31 Abs 7; `ArbVG.Betriebsvereinbarung97.kuendigungWirktFuer` rechnet § 97 Abs 4 für sich. Wie beide zusammenwirken, entscheidet das Modell nicht.
+* § 31 Abs 7 Satz 2 lässt nach einer Aufnahme Betriebsvereinbarungen nach § 97 Abs 1 Z 18, 18a oder 18b mit Monatsfrist kündigen; § 97 Abs 4 lässt die
+  Kündigung nach Z 18a oder 18b nur für später begründete Arbeitsverhältnisse wirken. Wie beide zusammenwirken, entscheidet das Modell nicht:
+  `kuendigungNachAufnahme` rechnet nur die Monatsfrist, `kuendigungWirktFuer` nur § 97 Abs 4.
 
 ## Befunde
 
-* **Schlichtungsstelle (`schlichtung_beispiele`):** Nur bei Z 1 bis 6 und 6a (auch 1a und 1b) und bei § 96a; nur auf Antrag, ohne Einigung und soweit weder Kollektivvertrag noch Satzung regelt.
-* **Aufnahme (`geltung_umstrukturierung`):** Nach Übergang, Verselbständigung und Zusammenschluss gilt die Betriebsvereinbarung weiter; nach der Aufnahme nur, soweit der aufnehmende Betrieb die Angelegenheit nicht regelt.
-* **Jahressperre (`sperre_grenzen`):** Vor Ablauf eines Jahres nach dem Übergang darf keine nachteilige Einzelvereinbarung nach Kündigung abgeschlossen werden.
+* **Schlichtungsstelle (`arbvg_schlichtung_beispiele`):** Nur bei Z 1 bis 6 und 6a (auch 1a und 1b) und bei § 96a; nur auf Antrag, ohne Einigung und soweit weder Kollektivvertrag noch Satzung regelt.
+* **Aufnahme (`arbvg_geltung_umstrukturierung`):** Nach Übergang, Verselbständigung und Zusammenschluss gilt die Betriebsvereinbarung weiter; nach der Aufnahme nur, soweit der aufnehmende Betrieb die Angelegenheit nicht regelt.
+* **Kündigung nach Aufnahme (`arbvg_vorsorge_beispiele`):** Endet die Monatsfrist an einem freien Tag, ist der Tag der Wirkung offen.
+* **Jahressperre (`arbvg_sperre_grenzen`):** Vor Ablauf eines Jahres nach dem Übergang darf keine nachteilige Einzelvereinbarung nach Kündigung abgeschlossen werden.
 
 **Annahmen:** „Ein Jahr“ (§ 32 Abs 3 Satz 3) endet mit dem benennungsgleichen Tag; fällt er auf einen freien Tag, ist zwischen diesem und dem nächsten Werktag offen, ob die Sperre noch besteht (§ 169 ArbVG mit §§ 32, 33 AVG oder bloßer Zeitablauf). Die Angelegenheit, die eine Betriebsvereinbarung betrifft, gibt der Aufrufer an.
 
@@ -47,7 +47,7 @@ RIS-Abfragen (Justiz, 26. 12. 2026, nur Rechtssätze): zu § 31 Abs 7 ein Treffe
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 31, 32, 96, 96a, 97 ArbVG | `schlichtung_beispiele`, `geltung_umstrukturierung`, `sperre_grenzen`, `gegenstand97_schwellen`
+-- Modultabelle: §§ 31, 32, 96, 96a, 97 ArbVG | `arbvg_schlichtung_beispiele`, `arbvg_geltung_umstrukturierung`, `arbvg_sperre_grenzen`, `arbvg_gegenstand97_schwellen`
 
 namespace AustrianLawLean.ArbVG.Betriebsvereinbarung97
 
@@ -61,13 +61,14 @@ open AustrianLawLean.ArbVG.Mitwirkung
 
 /-! ## § 31: Verbindlichkeit, Heimarbeit, Umstrukturierung -/
 
-/-- **§ 31 Abs 1:** Ist eine Bestimmung der Betriebsvereinbarung unmittelbar rechtsverbindlich? Nur wenn die Vereinbarung normative Wirkung hat,
-die Bestimmung nicht die Rechtsbeziehungen zwischen den Vertragsparteien regelt und der Fall im Geltungsbereich liegt.
+/-- **§ 31 Abs 1:** Ist eine Bestimmung der Betriebsvereinbarung am Tag `tag` unmittelbar rechtsverbindlich? Nur wenn die Vereinbarung an diesem Tag
+normative Wirkung hat, die Bestimmung nicht die Rechtsbeziehungen zwischen den Vertragsparteien regelt und der Fall im Geltungsbereich liegt. Das
+Erlöschen rechnet `nachwirktFuer`.
 @key p31/abs1 -/
-def bestimmungVerbindlich (w : BvWirkung) (regeltVertragsparteien imGeltungsbereich : Wertung) : Wertung :=
+def bestimmungVerbindlich (w : BvWirkung) (regeltVertragsparteien imGeltungsbereich : Wertung) (tag : Datum) : Wertung :=
   match w with
   | .keineNormativeWirkung => nein
-  | .ab _ => und (nicht regeltVertragsparteien) imGeltungsbereich
+  | .ab d => und (ofBool (d.le tag)) (und (nicht regeltVertragsparteien) imGeltungsbereich)
   | .offen => und offen (und (nicht regeltVertragsparteien) imGeltungsbereich)
 
 /-- **§ 31 Abs 2:** Gilt die Betriebsvereinbarung für diese Person? Für Heimarbeiter nur, wenn und insoweit sie ausdrücklich einbezogen sind;
@@ -75,13 +76,6 @@ andere Arbeitnehmer nach dem Geltungsbereich. `ja` heißt: durch § 31 Abs 2 nic
 @key p31/abs2 -/
 def geltungFuerPerson (heimarbeiter : Bool) (ausdruecklichEinbezogen imGeltungsbereich : Wertung) : Wertung :=
   und imGeltungsbereich (if heimarbeiter then ausdruecklichEinbezogen else ja)
-
-/-- **§ 31 Abs 3 Satz 1:** Eine Einzelvereinbarung, die eine Bestimmung der Betriebsvereinbarung aufhebt oder beschränkt, ist insoweit ohne Wirkung;
-gerechnet wird mit `einzelvereinbarungGilt` (ungünstiger in einer geregelten Angelegenheit), dessen Ergebnis hier für aufhebende oder
-beschränkende Abreden ausgeschlossen ist.
-@key p31/abs3/satz1 -/
-def abredeBeschraenktBv (hebtAufOderBeschraenkt geregelt : Wertung) : Wertung :=
-  einzelvereinbarungGilt (nicht hebtAufOderBeschraenkt) geregelt
 
 /-- Umstrukturierung nach § 31 Abs 4 bis 7. -/
 inductive Umstrukturierung where
@@ -117,14 +111,13 @@ inductive Vorsorge where
   deriving DecidableEq, Repr
 
 /-- **§ 31 Abs 7 Satz 2:** Kann der Inhaber des aufnehmenden Betriebs kündigen, und wann wirkt das? Nur bei Z 18, 18a, 18b, nach einer Aufnahme; die
-Kündigungsfrist ist ein Monat (Fristende nach §§ 32, 33 AVG, § 169 ArbVG). `none`: dieses Kündigungsrecht besteht nicht.
+Kündigungsfrist ist ein Monat. Ob sie nach § 33 Abs 2 AVG von einem freien Tag hinausrückt, ist wie bei `Betriebsvereinbarung.fruehesterKuendigungstermin`
+in beiden Lesarten gerechnet; weichen sie ab, `offen`. `nichtMoeglich`: dieses Kündigungsrecht besteht nicht.
 @key p31/abs7/satz2 -/
-def kuendigungNachAufnahme (k : AVG.Fristen.Kalender) (art : Umstrukturierung) (gegenstand : Vorsorge) (zugang : Datum) : Option Datum :=
-  match art, gegenstand with
-  | .aufnahme, .z18 => some (Datum.ofTag (AVG.Fristen.fristEndeMonate k zugang 1))
-  | .aufnahme, .z18a => some (Datum.ofTag (AVG.Fristen.fristEndeMonate k zugang 1))
-  | .aufnahme, .z18b => some (Datum.ofTag (AVG.Fristen.fristEndeMonate k zugang 1))
-  | _, _ => none
+def kuendigungNachAufnahme (k : AVG.Fristen.Kalender) (art : Umstrukturierung) (gegenstand : Vorsorge) (zugang : Datum) : BvKuendigung :=
+  if art = .aufnahme ∧ gegenstand ≠ .sonstige then
+    if Datum.ofTag (AVG.Fristen.fristEndeMonate k zugang 1) = zugang.plusMonate 1 then .wirktAb (zugang.plusMonate 1) else .offen
+  else .nichtMoeglich
 
 /-- **§ 97 Abs 4:** Wirkt die Kündigung für dieses Arbeitsverhältnis? Bei Z 18a und 18b nur, wenn es nach dem Kündigungstermin begründet wurde.
 `true` heißt: durch Abs 4 nicht ausgeschlossen.
@@ -264,13 +257,14 @@ def bisZ6a : Gegenstand97 → Bool
   | .z1 | .z1a | .z1b | .z2 | .z3 | .z4 | .z5 | .z6 | .z6a => true
   | _ => false
 
-/-- **Art der Betriebsvereinbarung je Angelegenheit (§ 97 Abs 1 und 2, §§ 32 Abs 2, 96 Abs 2, 96a Abs 2 Satz 2):** Z 1 bis 6a sind erzwingbar, soweit weder
-Kollektivvertrag noch Satzung regelt (sonst offen); Z 24 folgt §§ 96, 96a (`nach96a`: Maßnahme des § 96a); alle anderen sind fakultativ.
+/-- **Art der Betriebsvereinbarung je Angelegenheit (§ 97 Abs 1 und 2, §§ 32 Abs 2, 96 Abs 2, 96a Abs 2 Satz 2):** Z 1 bis 6a und Z 24 mit einer Maßnahme
+des § 96a (`nach96a`) sind erzwingbar, soweit weder Kollektivvertrag noch Satzung regelt (sonst offen; § 96a Abs 2 Satz 2 verweist auf § 97 Abs 2);
+Z 24 sonst folgt § 96; alle anderen sind fakultativ.
 @key p97/abs1
 @key p96a/abs2/satz2 -/
 def sorteNach97 (g : Gegenstand97) (nach96a : Bool) (kvOderSatzungRegelt : Wertung) : BvSorte :=
-  if g == .z24 then (if nach96a then .erzwingbar else .zustimmungspflichtigNach96)
-  else if bisZ6a g then
+  if g == .z24 && !nach96a then .zustimmungspflichtigNach96
+  else if bisZ6a g || g == .z24 then
     match kvOderSatzungRegelt with
     | nein => .erzwingbar
     | _ => .offen
@@ -292,6 +286,8 @@ structure Bedingungen97 where
   aenderung : AenderungVorhaben
   /-- Wesentliche Nachteile für alle oder erhebliche Teile der Arbeitnehmerschaft (Z 4). -/
   wesentlicheNachteile : Wertung
+  /-- Z 16: Es geht um ein System der Gewinnbeteiligung, nicht um Prämien und Entgelte. -/
+  gewinnbeteiligungssystem : Bool
   /-- Z 16: Die Prämien und Entgelte sind nur für einzelne Arbeitnehmer. -/
   nurFuerEinzelne : Wertung
   /-- Z 16: Sie fallen unter § 96 Abs 1 Z 4. -/
@@ -300,33 +296,34 @@ structure Bedingungen97 where
   dauernd : Nat
 
 /-- **Kann über die Angelegenheit eine Betriebsvereinbarung geschlossen werden (§ 97 Abs 1 und 3)?** Z 4 nach § 109 Abs 3 und erst ab 20, Z 7 erst ab 51,
-Z 16 nicht für einzelne und nicht, soweit § 96 Abs 1 Z 4 gilt; die übrigen Ziffern haben keine weitere Bedingung.
+bei Z 16 die Prämien und Entgelte nicht für einzelne und nicht, soweit § 96 Abs 1 Z 4 gilt (Lesart: beide Einschränkungen betreffen nach dem Satzbau
+nur »diese Prämien und Entgelte«, nicht Gewinnbeteiligungssysteme); die übrigen Ziffern haben keine weitere Bedingung.
 @key p97/abs3 -/
 def gegenstandZulaessig97 (g : Gegenstand97) (b : Bedingungen97) : Wertung :=
   match g with
   | .z4 => betriebsvereinbarung109Moeglich b.aenderung b.wesentlicheNachteile b.dauernd
   | .z7 => ofBool (z7Anwendbar b.dauernd)
-  | .z16 => und (nicht b.nurFuerEinzelne) (nicht b.unter96Z4)
+  | .z16 => if b.gewinnbeteiligungssystem then ja else und (nicht b.nurFuerEinzelne) (nicht b.unter96Z4)
   | _ => ja
 
 /-! ## Beispiele -/
 
 /-- Verlegung mit wesentlichen Nachteilen in einem Betrieb mit 100 Arbeitnehmern. -/
 def beispielBedingungen100 : Bedingungen97 :=
-  { aenderung := verlegung, wesentlicheNachteile := ja, nurFuerEinzelne := nein, unter96Z4 := nein, dauernd := 100 }
+  { aenderung := verlegung, wesentlicheNachteile := ja, gewinnbeteiligungssystem := false, nurFuerEinzelne := nein, unter96Z4 := nein, dauernd := 100 }
 
 /-- **Satz (Abs 1, 2):** Verbindlich nur bei Wirkung, ohne Parteibezug und im Geltungsbereich; offene Wirkung bleibt offen, außer der Ausschluss steht fest. -/
-theorem verbindlich_beispiele :
-    bestimmungVerbindlich (.ab ⟨2026, 3, 11⟩) nein ja = ja ∧ bestimmungVerbindlich (.ab ⟨2026, 3, 11⟩) ja ja = nein ∧
-    bestimmungVerbindlich (.ab ⟨2026, 3, 11⟩) nein nein = nein ∧ bestimmungVerbindlich .keineNormativeWirkung nein ja = nein ∧
-    bestimmungVerbindlich .offen nein ja = offen ∧ bestimmungVerbindlich .offen ja ja = nein ∧
+theorem arbvg_verbindlich_beispiele :
+    bestimmungVerbindlich (.ab ⟨2026, 3, 11⟩) nein ja ⟨2026, 3, 11⟩ = ja ∧ bestimmungVerbindlich (.ab ⟨2026, 3, 11⟩) nein ja ⟨2026, 3, 10⟩ = nein ∧
+    bestimmungVerbindlich (.ab ⟨2026, 3, 11⟩) ja ja ⟨2026, 4, 1⟩ = nein ∧ bestimmungVerbindlich (.ab ⟨2026, 3, 11⟩) nein nein ⟨2026, 4, 1⟩ = nein ∧
+    bestimmungVerbindlich .keineNormativeWirkung nein ja ⟨2026, 4, 1⟩ = nein ∧
+    bestimmungVerbindlich .offen nein ja ⟨2026, 4, 1⟩ = offen ∧ bestimmungVerbindlich .offen ja ja ⟨2026, 4, 1⟩ = nein ∧
     geltungFuerPerson true nein ja = nein ∧ geltungFuerPerson true ja ja = ja ∧ geltungFuerPerson false nein ja = ja ∧
-    geltungFuerPerson false ja nein = nein ∧ geltungFuerPerson true offen ja = offen ∧
-    abredeBeschraenktBv ja ja = nein ∧ abredeBeschraenktBv nein ja = ja ∧ abredeBeschraenktBv ja nein = ja := by
+    geltungFuerPerson false ja nein = nein ∧ geltungFuerPerson true offen ja = offen := by
   decide
 
 /-- **Satz (§ 31 Abs 4 bis 7):** Übergang, Verselbständigung und Zusammenschluss lassen die Vereinbarung bestehen; bei der Aufnahme nur, soweit nicht geregelt. -/
-theorem geltung_umstrukturierung :
+theorem arbvg_geltung_umstrukturierung :
     geltungNachUmstrukturierung .uebergang ja = ja ∧ geltungNachUmstrukturierung .verselbstaendigung ja = ja ∧
     geltungNachUmstrukturierung .zusammenschluss ja = ja ∧ geltungNachUmstrukturierung .aufnahme ja = nein ∧
     geltungNachUmstrukturierung .aufnahme nein = ja ∧ geltungNachUmstrukturierung .aufnahme offen = offen := by
@@ -334,19 +331,22 @@ theorem geltung_umstrukturierung :
 
 /-- **Satz (§ 31 Abs 7 Satz 2, § 97 Abs 4):** Monatsfrist nach der Aufnahme nur für Z 18, 18a, 18b; bei Z 18a und 18b wirkt die Kündigung nur für
 nach dem Termin begründete Arbeitsverhältnisse, bei Z 18 ist Abs 4 nicht einschlägig. -/
-theorem vorsorge_beispiele :
-    kuendigungNachAufnahme kalender2026 .aufnahme .z18 ⟨2026, 3, 10⟩ = some ⟨2026, 4, 10⟩ ∧
-    kuendigungNachAufnahme kalender2026 .aufnahme .z18a ⟨2026, 3, 10⟩ = some ⟨2026, 4, 10⟩ ∧
-    kuendigungNachAufnahme kalender2026 .aufnahme .z18b ⟨2026, 5, 15⟩ = some ⟨2026, 6, 15⟩ ∧
-    kuendigungNachAufnahme kalender2026 .uebergang .z18 ⟨2026, 3, 10⟩ = none ∧
-    kuendigungNachAufnahme kalender2026 .aufnahme .sonstige ⟨2026, 3, 10⟩ = none ∧
+theorem arbvg_vorsorge_beispiele :
+    kuendigungNachAufnahme kalender2026 .aufnahme .z18 ⟨2026, 3, 10⟩ = .wirktAb ⟨2026, 4, 10⟩ ∧
+    kuendigungNachAufnahme kalender2026 .aufnahme .z18a ⟨2026, 3, 10⟩ = .wirktAb ⟨2026, 4, 10⟩ ∧
+    kuendigungNachAufnahme kalender2026 .aufnahme .z18b ⟨2026, 5, 15⟩ = .wirktAb ⟨2026, 6, 15⟩ ∧
+    -- 30. 5. 2026 ist ein Samstag: mit Verschiebung 1. 6., ohne 30. 5.
+    kuendigungNachAufnahme kalender2026 .aufnahme .z18 ⟨2026, 4, 30⟩ = .offen ∧
+    kuendigungNachAufnahme kalender2026 .aufnahme .z18 ⟨2026, 4, 29⟩ = .wirktAb ⟨2026, 5, 29⟩ ∧
+    kuendigungNachAufnahme kalender2026 .uebergang .z18 ⟨2026, 3, 10⟩ = .nichtMoeglich ∧
+    kuendigungNachAufnahme kalender2026 .aufnahme .sonstige ⟨2026, 3, 10⟩ = .nichtMoeglich ∧
     kuendigungWirktFuer .z18a ⟨2026, 6, 30⟩ ⟨2026, 6, 30⟩ = false ∧ kuendigungWirktFuer .z18a ⟨2026, 7, 1⟩ ⟨2026, 6, 30⟩ = true ∧
     kuendigungWirktFuer .z18b ⟨2020, 1, 1⟩ ⟨2026, 6, 30⟩ = false ∧ kuendigungWirktFuer .z18b ⟨2026, 7, 1⟩ ⟨2026, 6, 30⟩ = true ∧
     kuendigungWirktFuer .z18 ⟨2020, 1, 1⟩ ⟨2026, 6, 30⟩ = true ∧ kuendigungWirktFuer .sonstige ⟨2020, 1, 1⟩ ⟨2026, 6, 30⟩ = true := by
   decide +kernel
 
 /-- **Satz (§ 32 Abs 3 Satz 2):** Nachwirkung nur für vorher erfasste Arbeitsverhältnisse bis zur neuen Regelung. -/
-theorem nachwirkt_beispiele :
+theorem arbvg_nachwirkt_beispiele :
     nachwirktFuer .bisNeueRegelung true false false = ja ∧ nachwirktFuer .bisNeueRegelung false false false = nein ∧
     nachwirktFuer .bisNeueRegelung true true false = nein ∧ nachwirktFuer .bisNeueRegelung true false true = nein ∧
     nachwirktFuer .offen true false false = offen ∧ nachwirktFuer .keine true false false = nein ∧
@@ -355,7 +355,7 @@ theorem nachwirkt_beispiele :
 
 /-- **Satz (§ 32 Abs 3 Satz 3, Grenzen):** Übergang am 10. 3. 2026: am 10. 3. 2027 noch gesperrt, am 11. 3. frei. Übergang am 2. 1. 2026: der Jahrestag ist
 ein Samstag; am 4. 1. 2027 offen, am 5. 1. frei. Ohne Nachteil oder ohne Kündigung nach Umstrukturierung nie gesperrt. -/
-theorem sperre_grenzen :
+theorem arbvg_sperre_grenzen :
     nachteiligeAbredeZulaessig kalender2026 true true ⟨2026, 3, 10⟩ ⟨2027, 3, 10⟩ = nein ∧
     nachteiligeAbredeZulaessig kalender2026 true true ⟨2026, 3, 10⟩ ⟨2027, 3, 11⟩ = ja ∧
     nachteiligeAbredeZulaessig kalender2026 true true ⟨2026, 1, 2⟩ ⟨2027, 1, 2⟩ = nein ∧
@@ -366,7 +366,7 @@ theorem sperre_grenzen :
   decide +kernel
 
 /-- **Satz (§ 32 Abs 4, § 96a Abs 3):** Beide Pflichten einzeln; die Zustimmung nach § 96 geht vor, wenn die Menschenwürde berührt ist. -/
-theorem erloeschen_und_96 :
+theorem arbvg_erloeschen_und_96 :
     offenNachErloeschen false false = [.kundmachung, .stellenVerstaendigen] ∧ offenNachErloeschen true false = [.stellenVerstaendigen] ∧
     offenNachErloeschen false true = [.kundmachung] ∧ offenNachErloeschen true true = [] ∧
     zustimmungMit96 (.datensystem ja nein) ja = .nichtErsetzbar ∧ zustimmungMit96 (.datensystem ja nein) nein = .ersetzbarDurchSchlichtungsstelle ∧
@@ -374,16 +374,17 @@ theorem erloeschen_und_96 :
   decide
 
 /-- **Satz (Art der Vereinbarung):** erzwingbar nur Z 1 bis 6a ohne Kollektivvertrag; sonst fakultativ; Z 24 je nach § 96 oder § 96a. -/
-theorem sorte_beispiele :
+theorem arbvg_sorte_beispiele :
     sorteNach97 .z1 false nein = .erzwingbar ∧ sorteNach97 .z1a false nein = .erzwingbar ∧ sorteNach97 .z1b false nein = .erzwingbar ∧
     sorteNach97 .z6a false nein = .erzwingbar ∧ sorteNach97 .z6 false ja = .offen ∧ sorteNach97 .z2 false offen = .offen ∧
-    sorteNach97 .z7 false nein = .fakultativ ∧ sorteNach97 .z27 false ja = .fakultativ ∧ sorteNach97 .z24 true ja = .erzwingbar ∧
+    sorteNach97 .z7 false nein = .fakultativ ∧ sorteNach97 .z27 false ja = .fakultativ ∧ sorteNach97 .z24 true nein = .erzwingbar ∧ sorteNach97 .z24 true ja = .offen ∧
+    sorteNach97 .z24 true offen = .offen ∧
     sorteNach97 .z24 false nein = .zustimmungspflichtigNach96 ∧ sorteNach97 .z3 false nein = .erzwingbar ∧
     sorteNach97 .z4 false nein = .erzwingbar ∧ sorteNach97 .z5 false nein = .erzwingbar := by
   decide
 
 /-- **Satz (Schlichtungsstelle):** nur mit allen Voraussetzungen; vorgesehen für Z 1 bis 6a und § 96a. -/
-theorem schlichtung_beispiele :
+theorem arbvg_schlichtung_beispiele :
     schlichtungsstelleEntscheidet true false true nein = ja ∧ schlichtungsstelleEntscheidet true true true nein = nein ∧
     schlichtungsstelleEntscheidet true false false nein = nein ∧ schlichtungsstelleEntscheidet false false true nein = nein ∧
     schlichtungsstelleEntscheidet true false true ja = nein ∧ schlichtungsstelleEntscheidet true false true offen = offen ∧
@@ -392,12 +393,13 @@ theorem schlichtung_beispiele :
   decide
 
 /-- **Satz (Schwellen und Bedingungen):** Z 4 erst ab 20, Z 7 erst ab 51, Z 16 nicht für einzelne oder unter § 96 Abs 1 Z 4; Z 8 ohne Bedingung. -/
-theorem gegenstand97_schwellen :
+theorem arbvg_gegenstand97_schwellen :
     gegenstandZulaessig97 .z4 beispielBedingungen100 = ja ∧ gegenstandZulaessig97 .z4 { beispielBedingungen100 with dauernd := 19 } = nein ∧
     gegenstandZulaessig97 .z4 { beispielBedingungen100 with wesentlicheNachteile := nein } = nein ∧
     gegenstandZulaessig97 .z7 { beispielBedingungen100 with dauernd := 50 } = nein ∧ gegenstandZulaessig97 .z7 { beispielBedingungen100 with dauernd := 51 } = ja ∧
     gegenstandZulaessig97 .z16 beispielBedingungen100 = ja ∧ gegenstandZulaessig97 .z16 { beispielBedingungen100 with nurFuerEinzelne := ja } = nein ∧
-    gegenstandZulaessig97 .z16 { beispielBedingungen100 with unter96Z4 := ja } = nein ∧ gegenstandZulaessig97 .z8 { beispielBedingungen100 with dauernd := 5 } = ja := by
+    gegenstandZulaessig97 .z16 { beispielBedingungen100 with unter96Z4 := ja } = nein ∧
+    gegenstandZulaessig97 .z16 { beispielBedingungen100 with gewinnbeteiligungssystem := true, nurFuerEinzelne := ja, unter96Z4 := ja } = ja ∧ gegenstandZulaessig97 .z8 { beispielBedingungen100 with dauernd := 5 } = ja := by
   decide
 
 end AustrianLawLean.ArbVG.Betriebsvereinbarung97

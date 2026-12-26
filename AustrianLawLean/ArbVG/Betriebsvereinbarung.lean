@@ -191,17 +191,26 @@ def wirksamkeitsbeginn (a : BvAbschluss) : Datum := a.vereinbarterBeginn.getD a.
 /-- **Wirkung der Betriebsvereinbarung (§§ 29, 30, 31 Abs 1 ArbVG):** unmittelbar rechtsverbindlich nur bei Schriftform, Abschluss mit dem Betriebsrat,
 Vorbehalt durch Gesetz oder Kollektivvertrag und Kundmachung.
 @key p29/t1
-@key p30/abs1
-@nicht-modelliert p30/abs3: Übermittlung an Gericht, Bundesministerium und Kammern; die Rechtswirkung der Vereinbarung hängt nach Abs 1 und 2 nicht davon ab. -/
+@key p30/abs1 -/
 def bvWirkung (a : BvAbschluss) : BvWirkung :=
   match und (ofBool (a.schriftlich && a.mitBetriebsrat)) (und a.vorbehalten a.kundgemacht) with
   | ja => .ab (wirksamkeitsbeginn a)
   | nein => .keineNormativeWirkung
   | offen => .offen
 
+/-- **§ 30 Abs 3:** Hat der Betriebsinhaber am Tag `tag` noch Ausfertigungen zu übermitteln? Nach dem Wirksamwerden je eine an die zuständige gesetzliche
+Interessenvertretung der Arbeitgeber und der Arbeitnehmer. Auf die Rechtswirkung hat das keinen Einfluss.
+@key p30/abs3 -/
+def bvAusfertigungOffen (w : BvWirkung) (tag : Datum) (anArbeitgeberVertretung anArbeitnehmerVertretung : Bool) : Wertung :=
+  match w with
+  | .keineNormativeWirkung => nein
+  | .ab d => ofBool (d.le tag && !(anArbeitgeberVertretung && anArbeitnehmerVertretung))
+  | .offen => if anArbeitgeberVertretung && anArbeitnehmerVertretung then nein else offen
+
 /-- **Günstigkeitsprinzip (§ 31 Abs 3 Satz 2 ArbVG):** Die Einzelvereinbarung ist „nur gültig, soweit“ sie für den Arbeitnehmer günstiger ist oder eine Angelegenheit betrifft, die die
 Betriebsvereinbarung nicht regelt. Das Ergebnis `ja` heißt: nach § 31 Abs 3 nicht ausgeschlossen (die Bedingung des Wortlauts ist erfüllt; andere Unwirksamkeitsgründe bleiben offen); `nein`: insoweit
-ungültig. `guenstiger` ist der Günstigkeitsvergleich, `geregeltDurchBv` die Frage, ob die Betriebsvereinbarung die Angelegenheit regelt.
+ungültig. Damit ist auch Satz 1 gerechnet: Aufheben oder beschränken kann die Einzelvereinbarung nicht, günstiger regeln schon. `guenstiger` ist der Günstigkeitsvergleich, `geregeltDurchBv` die Frage, ob die Betriebsvereinbarung die Angelegenheit regelt.
+@key p31/abs3/satz1
 @key p31/abs3/satz2
 @nicht-modelliert p31/abs3/satz3: Verweis auf § 3 Abs 2 ArbVG; die Zusammenfassung zusammenhängender Bestimmungen rechnet `KollektivvertragBegriff1.gemeinsamZuVergleichen`, ihr Ergebnis geht als Wertung `guenstiger` ein. -/
 def einzelvereinbarungGilt (guenstiger geregeltDurchBv : Wertung) : Wertung := oder guenstiger (nicht geregeltDurchBv)
@@ -468,5 +477,12 @@ theorem zustimmungsbedarf_offen_nie_nein :
 theorem schwellen_97_abs3 :
     z7Anwendbar 50 = false ∧ z7Anwendbar 51 = true ∧ z4Anwendbar 19 = false ∧ z4Anwendbar 20 = true := by
   decide
+
+theorem arbvg_bv_ausfertigung :
+    bvAusfertigungOffen (.ab ⟨2026, 3, 11⟩) ⟨2026, 3, 11⟩ false true = ja ∧ bvAusfertigungOffen (.ab ⟨2026, 3, 11⟩) ⟨2026, 3, 11⟩ true false = ja ∧
+    bvAusfertigungOffen (.ab ⟨2026, 3, 11⟩) ⟨2026, 3, 11⟩ true true = nein ∧ bvAusfertigungOffen (.ab ⟨2026, 3, 11⟩) ⟨2026, 3, 10⟩ false false = nein ∧
+    bvAusfertigungOffen .keineNormativeWirkung ⟨2026, 3, 11⟩ false false = nein ∧ bvAusfertigungOffen .offen ⟨2026, 3, 11⟩ false false = offen ∧
+    bvAusfertigungOffen .offen ⟨2026, 3, 11⟩ true true = nein ∧ bvAusfertigungOffen .offen ⟨2026, 3, 11⟩ true false = offen ∧
+    bvAusfertigungOffen .offen ⟨2026, 3, 11⟩ false true = offen := by decide
 
 end AustrianLawLean.ArbVG.Betriebsvereinbarung

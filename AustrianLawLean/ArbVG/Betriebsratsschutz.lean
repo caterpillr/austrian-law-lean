@@ -128,7 +128,8 @@ def brMandatsschutz (k : AVG.Fristen.Kalender) (m : BrMandat) : BrSchutzende :=
   | none => .laufend
   | some e => .bis (if m.betriebDauerndEingestellt then m.ablaufTaetigkeitsdauer else Datum.ofTag (AVG.Fristen.fristEndeMonate k e 3))
 
-/-- Besteht der Schutz am Tag `tag`? Ab der Annahme der Wahl bis zum Ende. -/
+/-- Besteht der Schutz am Tag `tag`? Ab der Annahme der Wahl bis zum Ende.
+@key p120/abs3 -/
 def brSchutzAm (k : AVG.Fristen.Kalender) (m : BrMandat) (tag : Datum) : Bool :=
   m.annahmeDerWahl.le tag &&
     match brMandatsschutz k m with
@@ -200,6 +201,7 @@ def kuendigungWirkung120 (geschuetzt : Bool) (z : Zustimmung120) : Wirkung120 :=
   if !geschuetzt || z == .vorher then .nichtWegenSchutzUnwirksam else .rechtsunwirksam
 
 /-- **Wirkung einer Entlassung (§ 120 Abs 1, § 122 Abs 3):** vorherige Zustimmung genügt; nachträgliche nur bei Z 2 und Z 5 und nur, wenn erteilt.
+@key p120/abs1/satz1
 @key p122/abs3/satz1
 @key p122/abs3/satz2 -/
 def entlassungWirkung120 (geschuetzt : Bool) (grund : BrEntlassungsgrund) (z : Zustimmung120) : Wirkung120 :=

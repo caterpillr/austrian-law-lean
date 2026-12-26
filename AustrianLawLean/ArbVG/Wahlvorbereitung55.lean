@@ -1,4 +1,5 @@
 import AustrianLawLean.ArbVG.Wahlrecht
+import AustrianLawLean.ArbVG.Zentralorgane76
 import AustrianLawLean.AVG.Fristen
 
 /-!
@@ -6,6 +7,7 @@ import AustrianLawLean.AVG.Fristen
 
 Fassung: RIS, geltende Fassung am 26. Dezember 2026. Arbeitsverfassungsgesetz (ArbVG), Gesetzesnummer `10008329`: § 52 (`NOR40229115`), § 53 (`NOR40123091`),
 § 55 (`NOR40123092`), § 61 (`NOR40188837`).
+Übergang (§ 272 Abs 30 ArbVG): Fünf Jahre für nach dem 31. Dezember 2016 konstituierte Organe, für frühere vier. § 170 Abs 1: Verlängerung im Jahr 2020.
 
 Ergänzt `ArbVG.Wahlrecht` (Wahlrecht, Unterschriften, Ende der Tätigkeitsdauer).
 
@@ -22,12 +24,13 @@ Keine eigene Abfrage; dieses Modul stützt keinen Satz auf eine Entscheidung.
 
 ## Befunde
 
-* **Wahlvorstand (`wahlvorstand_beispiele`):** Vier Wochen für die Wahl, nach acht Wochen ist ein säumiger Wahlvorstand zu entheben.
-* **Externe (`externe_beispiele`):** Funktionäre der Berufsvereinigung sind erst ab vier Mandaten wählbar und höchstens ein Viertel.
-* **Weiterführen (`dauer_beispiele`):** Der frühere Betriebsrat führt höchstens drei Monate weiter, der angefochtene bis zur Rechtskraft.
+* **Wahlvorstand (`arbvg_wahlvorstand_beispiele`):** Vier Wochen für die Wahl, nach acht Wochen ist ein säumiger Wahlvorstand zu entheben.
+* **Externe (`arbvg_externe_beispiele`):** Funktionäre der Berufsvereinigung sind erst ab vier Mandaten wählbar und höchstens ein Viertel.
+* **Weiterführen (`arbvg_dauer_beispiele`):** Der frühere Betriebsrat führt höchstens drei Monate weiter; am Tag der neuen Konstituierung ist es offen.
+* **Angefochtene Wahl (`arbvg_dauer_beispiele`):** Wird die Klage abgewiesen, bleibt der Betriebsrat bis zum Ende seiner regulären Dauer.
 
-**Annahmen:** Wochen und Monate werden mit §§ 32, 33 AVG (§ 169 ArbVG) gerechnet. Wird die Ungültigkeitserklärung durch Konstituierung oder Fristablauf
-abgelöst, endet die Weiterführung am früheren Tag.
+**Annahmen:** Wochen werden mit §§ 32, 33 AVG (§ 169 ArbVG) gerechnet. Die drei Monate des § 61 Abs 2 werden nicht wegen Samstag oder Sonntag
+verschoben (wie beim Zentralbetriebsrat). Wurde nach dem ersten Urteil neu gewählt und die Klage dann abgewiesen, ist offen, wie lange der alte Betriebsrat bleibt.
 
 ## Nicht modelliert
 
@@ -36,13 +39,15 @@ abgelöst, endet die Weiterführung am früheren Tag.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 52, 53, 55, 61 ArbVG | `wahlvorstand_beispiele`, `externe_beispiele`, `dauer_beispiele`
+-- Modultabelle: §§ 52, 53, 55, 61 ArbVG | `arbvg_wahlvorstand_beispiele`, `arbvg_externe_beispiele`, `arbvg_dauer_beispiele`
 
 namespace AustrianLawLean.ArbVG.Wahlvorbereitung55
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.AVG
 open AustrianLawLean.AVG.Fristen (kalender2026)
+open AustrianLawLean.ArbVG.Zentralorgane76 (arbvgZbrDauer arbvgZbrWeiterfuehren)
+open AustrianLawLean.ArbVG.Fortdauer62b (Ende2020)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
@@ -137,16 +142,12 @@ def neuerWahlvorstandOffen (nachEnthebungEinberufen bestellt : Bool) : Bool := n
 
 /-- **§ 55 Abs 1 Satz 2 mit § 116:** Steht einem Mitglied des Wahlvorstands Freizeit unter Fortzahlung des Entgelts zu? Soweit sie zur Erfüllung seiner
 Obliegenheiten erforderlich ist (§ 116 gilt sinngemäß); die §§ 115 und 116 gelten auch sonst sinngemäß, die Verschwiegenheit rechnet
-`Betriebsratsmandat115.verschwiegenheit`.
+`Betriebsratsmandat115.verschwiegenheitNach115`.
 @key p55/abs1/satz2 -/
 def wahlvorstandFreizeit (mitgliedDesWahlvorstands : Bool) (fuerObliegenheitenErforderlich : Wertung) : Wertung :=
   und (ofBool mitgliedDesWahlvorstands) fuerObliegenheitenErforderlich
 
 /-! ## § 61 -/
-
-/-- **§ 61 Abs 1 Satz 1:** Ende der regulären Tätigkeitsdauer: fünf Jahre ab dem Beginn.
-@key p61/abs1/satz1 -/
-def taetigkeitsAblauf (beginn : Datum) : Datum := beginn.plusJahre 5
 
 /-- **§ 61 Abs 1 Satz 2:** Beginn der Tätigkeitsdauer: die Konstituierung; liegt sie vor dem Ablauf der früheren Tätigkeitsdauer, dieser Ablauf.
 @key p61/abs1/satz2 -/
@@ -155,42 +156,54 @@ def taetigkeitsBeginn (konstituierung : Datum) (ablaufFrueherer : Option Datum) 
   | none => konstituierung
   | some a => if konstituierung.lt a then a else konstituierung
 
-/-- Früherer Tag von zweien. -/
-def frueher (a b : Datum) : Datum := if b.lt a then b else a
+/-- **§ 61 Abs 1 mit § 272 Abs 30 und § 170 Abs 1:** Ende der regulären Tätigkeitsdauer: fünf Jahre ab dem Beginn, vier für vor 2017 konstituierte
+Betriebsräte, mit der Verlängerung von 2020. Die Regel ist dieselbe wie für den Zentralbetriebsrat (§ 82 Abs 1 verweist auf § 61).
+@key p61/abs1/satz1 -/
+def taetigkeitsAblauf (konstituierung : Datum) (ablaufFrueherer neueKonstituierung : Option Datum) : Ende2020 :=
+  arbvgZbrDauer konstituierung ablaufFrueherer neueKonstituierung
 
-/-- **§ 61 Abs 2 Satz 1 und 2:** Bis wann führt der frühere Betriebsrat nach einer Ungültigkeitserklärung weiter? Bis zur Konstituierung des neuen,
-höchstens drei Monate ab der Erklärung; nicht, wenn seine Tätigkeitsdauer vorzeitig nach § 62 geendet hat (`none`).
+/-- **§ 61 Abs 2 Satz 1 und 2:** Führt der frühere Betriebsrat am Tag `tag` nach der Ungültigkeitserklärung weiter? Bis zur Konstituierung des neuen,
+höchstens drei Monate ab der Erklärung; nicht, wenn seine Tätigkeitsdauer vorzeitig nach § 62 geendet hat. Am Tag der neuen Konstituierung offen.
+Dieselbe Regel wie beim Zentralbetriebsrat.
 @key p61/abs2/satz1
 @key p61/abs2/satz2 -/
-def fruehererFuehrtBis (k : AVG.Fristen.Kalender) (erklaert : Datum) (neuKonstituiert : Option Datum) (vorzeitigGeendet : Bool) : Option Datum :=
-  if vorzeitigGeendet then none
-  else
-    let grenze := Datum.ofTag (AVG.Fristen.fristEndeMonate k erklaert 3)
-    some (match neuKonstituiert with
-      | none => grenze
-      | some n => frueher n grenze)
+def fruehererFuehrtWeiter (vorzeitigGeendet : Bool) (erklaert : Datum) (neuKonstituiert : Option Datum) (tag : Datum) : Wertung :=
+  arbvgZbrWeiterfuehren vorzeitigGeendet erklaert neuKonstituiert tag
 
-/-- **§ 61 Abs 2a Satz 1 und 3:** Bis wann setzt der Betriebsrat, dessen Wahl ein erstes Urteil für ungültig erklärt hat, seine Tätigkeit fort? Bis zur
-Rechtskraft, längstens bis zum Ablauf der fünfjährigen Dauer, mit einer neuen Wahl bis zu deren Konstituierung.
+/-- Stand der Anfechtungsklage nach dem ersten Urteil. -/
+inductive Anfechtungsausgang where
+  | stattgegeben (rechtskraft : Datum)
+  | abgewiesen
+  | nochOffen
+  deriving DecidableEq, Repr
+
+/-- **§ 61 Abs 2a Satz 1 und 3:** Setzt der Betriebsrat, dessen Wahl ein erstes Urteil für ungültig erklärt hat, seine Tätigkeit am Tag `tag` fort?
+Bis zur rechtskräftigen Entscheidung, längstens bis zum Ablauf der regulären Dauer (`dauerBis`), bei einer neuen Wahl bis zu deren Konstituierung.
+Wird die Klage abgewiesen, bleibt er regulär im Amt; wurde vorher neu gewählt, sagt das Gesetz dazu nichts (`offen`). Am Tag der neuen
+Konstituierung ist es offen.
 @key p61/abs2a/satz1
 @key p61/abs2a/satz3
 @nicht-modelliert p61/abs2a/satz2: Verweis auf das Einberufungsrecht des § 45 Abs 2. -/
-def angefochtenerFuehrtBis (ablaufFuenfJahre : Datum) (rechtskraft neuKonstituiert : Option Datum) : Datum :=
-  let a := match rechtskraft with
-    | none => ablaufFuenfJahre
-    | some r => frueher r ablaufFuenfJahre
-  match neuKonstituiert with
-  | none => a
-  | some n => frueher n a
+def angefochtenerImAmt (dauerBis : Datum) (ausgang : Anfechtungsausgang) (neuKonstituiert : Option Datum) (tag : Datum) : Wertung :=
+  if dauerBis.lt tag then nein
+  else
+    let vorNeuwahl : Wertung := match neuKonstituiert with
+      | none => ja
+      | some n => if tag.lt n then ja else if tag = n then offen else nein
+    match ausgang with
+    | .nochOffen => vorNeuwahl
+    | .stattgegeben r => und (ofBool (tag.le r)) vorNeuwahl
+    | .abgewiesen => if vorNeuwahl = ja then ja else offen
 
-/-- **§ 61 Abs 3:** Bleibt eine Handlung des Betriebsrats gültig, obwohl die Wahl später aufgehoben wird? Die nach Beginn der Tätigkeitsdauer gesetzten ja
-(die Aufhebung ändert nichts); für andere sagt die Bestimmung nichts.
+/-- **§ 61 Abs 3:** Bleibt eine Handlung des Betriebsrats gültig, obwohl die Wahl nachträglich aufgehoben wird? Für die nach Beginn der
+Tätigkeitsdauer gesetzten berührt die Aufhebung die Gültigkeit nicht: sie bleibt, wie sie ohne die Aufhebung wäre (`sonstGueltig`). Für frühere sagt die
+Bestimmung nichts.
 @key p61/abs3 -/
 def handlungGueltig (nachBeginnGesetzt : Bool) (sonstGueltig : Wertung) : Wertung := if nachBeginnGesetzt then sonstGueltig else offen
 
 /-! ## Beispiele -/
 
-theorem externe_beispiele :
+theorem arbvg_externe_beispiele :
     externeZulaessig 3 1 false = false ∧ externeZulaessig 4 1 false = true ∧ externeZulaessig 4 2 false = false ∧
     externeZulaessig 8 2 false = true ∧ externeZulaessig 8 3 false = false ∧ externeZulaessig 8 2 true = false ∧
     externeZulaessig 2 0 false = true ∧
@@ -198,7 +211,7 @@ theorem externe_beispiele :
     saisonbetrieb ja nein = ja ∧ saisonbetrieb nein ja = ja ∧ saisonbetrieb nein nein = nein ∧ saisonbetrieb offen nein = offen := by
   decide
 
-theorem wahlvorstand_beispiele :
+theorem arbvg_wahlvorstand_beispiele :
     wahlDurchfuehrenBis kalender2026 ⟨2026, 3, 2⟩ = ⟨2026, 3, 30⟩ ∧
     offeneAufgaben [] = [.waehlerlisteVerfassen, .waehlerlisteAuflegen, .kundmachung, .einwendungen, .briefwahl, .vorschlaegeEntgegennehmen,
       .vorschlaegeEntscheiden] ∧
@@ -218,17 +231,27 @@ theorem wahlvorstand_beispiele :
     neuerWahlvorstandOffen true false = true ∧ neuerWahlvorstandOffen true true = false ∧ neuerWahlvorstandOffen false false = false := by
   decide +kernel
 
-theorem dauer_beispiele :
-    taetigkeitsAblauf ⟨2026, 3, 2⟩ = ⟨2031, 3, 2⟩ ∧
+theorem arbvg_dauer_beispiele :
+    -- fünf Jahre ab 2017, vier davor; 2016 konstituiert: Ende 1. 6. 2020, verlängert
+    taetigkeitsAblauf ⟨2026, 3, 2⟩ none none = .regulaer ⟨2031, 3, 2⟩ ∧
+    taetigkeitsAblauf ⟨2016, 6, 1⟩ none none = .verlaengert none ∧
+    taetigkeitsAblauf ⟨2016, 12, 31⟩ none none = .verlaengert none ∧
+    taetigkeitsAblauf ⟨2017, 1, 1⟩ none none = .regulaer ⟨2022, 1, 1⟩ ∧
+    taetigkeitsAblauf ⟨2014, 6, 1⟩ none none = .regulaer ⟨2018, 6, 1⟩ ∧
+    taetigkeitsAblauf ⟨2026, 3, 2⟩ (some ⟨2026, 4, 1⟩) none = .regulaer ⟨2031, 4, 1⟩ ∧
+    angefochtenerImAmt ⟨2030, 3, 1⟩ .nochOffen (some ⟨2026, 9, 1⟩) ⟨2026, 8, 31⟩ = ja ∧
+    angefochtenerImAmt ⟨2030, 3, 1⟩ .nochOffen (some ⟨2026, 9, 1⟩) ⟨2026, 9, 1⟩ = offen ∧
     taetigkeitsBeginn ⟨2026, 3, 2⟩ (some ⟨2026, 4, 1⟩) = ⟨2026, 4, 1⟩ ∧ taetigkeitsBeginn ⟨2026, 5, 4⟩ (some ⟨2026, 4, 1⟩) = ⟨2026, 5, 4⟩ ∧
     taetigkeitsBeginn ⟨2026, 3, 2⟩ none = ⟨2026, 3, 2⟩ ∧
-    fruehererFuehrtBis kalender2026 ⟨2026, 3, 2⟩ none false = some ⟨2026, 6, 2⟩ ∧
-    fruehererFuehrtBis kalender2026 ⟨2026, 3, 2⟩ (some ⟨2026, 4, 1⟩) false = some ⟨2026, 4, 1⟩ ∧
-    fruehererFuehrtBis kalender2026 ⟨2026, 3, 2⟩ none true = none ∧
-    angefochtenerFuehrtBis ⟨2030, 3, 1⟩ none none = ⟨2030, 3, 1⟩ ∧
-    angefochtenerFuehrtBis ⟨2030, 3, 1⟩ (some ⟨2027, 1, 1⟩) none = ⟨2027, 1, 1⟩ ∧
-    angefochtenerFuehrtBis ⟨2030, 3, 1⟩ (some ⟨2027, 1, 1⟩) (some ⟨2026, 9, 1⟩) = ⟨2026, 9, 1⟩ ∧
-    angefochtenerFuehrtBis ⟨2030, 3, 1⟩ (some ⟨2031, 1, 1⟩) none = ⟨2030, 3, 1⟩ ∧
+    -- drei Monate ohne Verschiebung: 2. 8. 2026 ist ein Sonntag
+    fruehererFuehrtWeiter false ⟨2026, 5, 2⟩ none ⟨2026, 8, 2⟩ = ja ∧ fruehererFuehrtWeiter false ⟨2026, 5, 2⟩ none ⟨2026, 8, 3⟩ = nein ∧
+    fruehererFuehrtWeiter false ⟨2026, 3, 2⟩ (some ⟨2026, 4, 1⟩) ⟨2026, 4, 1⟩ = offen ∧
+    fruehererFuehrtWeiter true ⟨2026, 3, 2⟩ none ⟨2026, 3, 3⟩ = nein ∧
+    angefochtenerImAmt ⟨2030, 3, 1⟩ .nochOffen none ⟨2030, 3, 1⟩ = ja ∧ angefochtenerImAmt ⟨2030, 3, 1⟩ .nochOffen none ⟨2030, 3, 2⟩ = nein ∧
+    angefochtenerImAmt ⟨2030, 3, 1⟩ (.stattgegeben ⟨2027, 1, 1⟩) none ⟨2027, 1, 2⟩ = nein ∧
+    angefochtenerImAmt ⟨2030, 3, 1⟩ .abgewiesen none ⟨2029, 1, 1⟩ = ja ∧
+    angefochtenerImAmt ⟨2030, 3, 1⟩ .nochOffen (some ⟨2026, 9, 1⟩) ⟨2026, 9, 2⟩ = nein ∧
+    angefochtenerImAmt ⟨2030, 3, 1⟩ .abgewiesen (some ⟨2026, 9, 1⟩) ⟨2029, 1, 1⟩ = offen ∧
     handlungGueltig true ja = ja ∧ handlungGueltig true nein = nein ∧ handlungGueltig false ja = offen := by
   decide +kernel
 

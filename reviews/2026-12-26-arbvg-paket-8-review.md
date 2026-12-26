@@ -178,3 +178,50 @@ RS0132898 und RS0129992 nachgelesen: Zitate und Kette stimmen. § 115 Abs 4: RS0
 - §§ 121, 122 nicht neu gelesen; `JugendOrgane131a` und die Verfahrensrecht-Module nicht auf Widersprüche verglichen.
 - `site/build.py` nicht ausgeführt; `site/befunde.md` ist unverändert.
 - Übergangsrecht außer § 272 Abs 30, 31 und § 170 (etwa § 108 Abs 5, § 97 Abs 1 Z 27) nicht geprüft.
+
+## Erledigung
+
+Alle Befunde am Normtext geprüft; alle tragen. Kein Gate, kein Vollbau.
+
+| Befund | Erledigung |
+| --- | --- |
+| K1-1 | Einstellungs- und Kündigungstag als Eingaben (`ausnahmeAlter`): bis 30. 6. 2017 eingestellt gilt die Vorfassung (nach zwei Jahren volle Regel), ab 1. 7. 2017 die neue. Kündigungen vor dem 1. 7. 2017 `offen`. Die weite Lesart des OLG Linz steht gesondert in `personBeiAlterNachOlgLinz`. |
+| K1-2 | `taetigkeitsAblauf` ruft `Zentralorgane76.arbvgZbrDauer` (vier oder fünf Jahre, Verlängerung 2020). |
+| K1-3 | `kuendigungNachAufnahme` rechnet beide Lesarten der Monatsfrist, weichen sie ab: `offen`. |
+| K1-4 | `fruehererFuehrtWeiter` ruft `arbvgZbrWeiterfuehren` (keine Verschiebung, Tag der neuen Konstituierung `offen`). Weitere Stelle mit derselben Frist nicht gefunden. |
+| K1-5 | `angefochtenerImAmt` mit dem Ausgang als Eingabe. |
+| K1-6 | `zentralbetriebsratFreistellung` mit getrennten Belegschaften je Gruppe. |
+| K1-7 | `verlangterKonzernAufschluss` nur noch für Abs 2; `pflichtenBeiUmstellung` für Abs 2a Satz 1. |
+| K1-8 | `vorlaeufigerAufschlussSchuldig` und `abschlussAbschriftBis` mit Betriebsart und Zahl. |
+| K2-1 | `sorteNach97`: § 96a beachtet Kollektivvertrag und Satzung. |
+| K2-2 | `mitteilungFuerBeiziehungOffen` hängt an der Beratung nach Satz 1, nicht an eigenen Plänen. |
+| K2-3 | `rechtzeitigBeiGericht` mit dem Anfechtenden. |
+| K2-4, K2-5 | Antworten mit Bedingungen und Klagefrist. |
+| K2-6 | `abredeBeschraenktBv` gestrichen; `einzelvereinbarungGilt` trägt auch die Marke zu Satz 1. |
+| K2-7 | Eignung der Information und verlangte Beratung getrennt. |
+| K2-8 | `informationBeiBeratung` ohne „fällig“. |
+| K2-9 | Beide Lesarten des Relativsatzes (`wichtigMitAuswirkung`). |
+| K2-10 | Gewinnbeteiligungssysteme ohne die beiden Einschränkungen. |
+| K2-11 | `verbotenNach115`, `verschwiegenheitNach115`; `sachverstaendigeBeiziehbar` sonst `offen`. |
+| K2-12 | `betriebsaenderung`: Ausmaß nur bei Z 6; kein gelesener Rechtssatz zu § 109 verlangt es für andere Ziffern. Zeile in `CORRECTIONS.md`. |
+| K3-1 | Je Marke in der Tabelle ‚Marke, vorher, jetzt‘ des Paketberichts. |
+| K3-2 | `beschlussfaehig` und `angenommen` geben bei unmöglichen Zahlen `offen`. |
+| K3-3 | `entlassungPflichtOffen` mit ‚unverzüglich‘ als Wertung; unmögliche Alterseingabe `offen`. |
+| K3-4 | `Betriebsvereinbarung.bvAusfertigungOffen`. |
+| K3-5 | `bestimmungVerbindlich` mit Tag. |
+| K3-6 | RS0051257 als Wertung und Spannung, RS0051253 im Kopf. |
+| K4-1 | Satznamen mit Präfix `arbvg_`. |
+| K4-2 | Doc von `handlungGueltig` berichtigt. |
+| K4-3 | Anführungszeichen in `Kuendigungsanfechtung` berichtigt, Text unverändert. |
+
+Mutation (`-j 1`, nur neue und geänderte Funktionen): `Kuendigungsschutz105` 54 von 61 gültigen Mutanten getötet, `Wahlvorbereitung55` 9 von 12,
+`Wahlrecht` 13 von 13, `Betriebsvereinbarung` 11 von 12, `Betriebsvereinbarung97` 30 von 30, `Informationsrechte91` 39 von 40, `Mitwirkung` 7 von 7,
+`Betriebsratsmandat115` 20 von 23, `OrganBildung40` 63 von 65. Für die Überlebenden sind Beispiele ergänzt; die Mutation wurde danach nicht wiederholt.
+Gleichwertig und ohne Beispiel sind `vertreterErsuchen` statt `wichtigMitAuswirkung` und die vertauschten Gruppen in `freistellungGetrennt`. Ohne
+gültigen Mutanten: `rechtzeitigBeiGericht`, `informationBeiBeratung`.
+
+Übergangsrecht: § 272 Abs 30, 31, 36, 39, 41 und § 170 Abs 1 in den Köpfen genannt, Abs 30 und 31 gerechnet.
+
+Offen: Die Vorgabe von höchstens 15 Abrufen von Entscheidungen wurde überschritten (etwa 24, vor allem weil die Normsuche zu § 109 jeden Rechtssatz einzeln holt).
+Zur Reichweite des § 105 Abs 3b letzter Satz nach neuem Recht wurde keine Entscheidung des OGH gefunden. `zitate_gate.py` meldet ein Fehlzitat in
+`Grundlagen/FristendeWerktag.lean`; die Datei wurde nicht geändert.

@@ -20,8 +20,8 @@ Suche »ArbVG §49 Abs3« (Normsuche, Gericht Justiz): 0 Treffer. Zu § 49 siehe
 
 ## Befunde
 
-* **Organe (`organe_beispiele`):** Getrennte Betriebsräte bringen Gruppenversammlungen und Betriebsausschuss mit sich; bei gemeinsamem Betriebsrat gibt es sie nicht.
-* **Beschlussfähigkeit (`beschluss_beispiele`):** Nach einer halben Stunde genügt jede Anwesenheit, außer beim gemeinsamen Betriebsrat, bei Umlage, Enthebung und Fortsetzung der Funktion.
+* **Organe (`arbvg_organe_beispiele`):** Getrennte Betriebsräte bringen Gruppenversammlungen und Betriebsausschuss mit sich; bei gemeinsamem Betriebsrat gibt es sie nicht.
+* **Beschlussfähigkeit (`arbvg_beschluss_beispiele`):** Nach einer halben Stunde genügt jede Anwesenheit, außer beim gemeinsamen Betriebsrat, bei Umlage, Enthebung und Fortsetzung der Funktion.
 
 **Annahmen:** „Mindestens die Hälfte“ und „mindestens ein Drittel“ zählen die Stimmberechtigten. Die Zweidrittelmehrheit beim gemeinsamen Betriebsrat misst
 sich an den aktiv Wahlberechtigten der jeweiligen Gruppe.
@@ -33,7 +33,7 @@ sich an den aktiv Wahlberechtigten der jeweiligen Gruppe.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 40, 49, 123 ArbVG | `organe_beispiele`, `beschluss_beispiele`
+-- Modultabelle: §§ 40, 49, 123 ArbVG | `arbvg_organe_beispiele`, `arbvg_beschluss_beispiele`
 
 namespace AustrianLawLean.ArbVG.OrganBildung40
 
@@ -155,39 +155,52 @@ inductive Gegenstand where
   | sonstiger
   deriving DecidableEq, Repr
 
+/-- **§ 49 Abs 1:** Ist die Person in dieser Betriebs(Gruppen-, Betriebshaupt)versammlung stimmberechtigt? Arbeitnehmer des Betriebs oder der Gruppe
+(`zugehoerig`), mindestens 16 und am Versammlungstag im Betrieb beschäftigt; die Staatsbürgerschaft ist ohne Bedeutung.
+@key p49/abs1 -/
+def stimmberechtigtInVersammlung (zugehoerig : Wertung) (alter : Nat) (amVersammlungstagBeschaeftigt : Bool) : Wertung :=
+  und (ofBool (decide (16 ≤ alter) && amVersammlungstagBeschaeftigt)) zugehoerig
+
 /-- **§ 49 Abs 2 Satz 1 und Abs 3:** Ist die Versammlung beschlussfähig? Ab der Hälfte der Stimmberechtigten; sonst nach einer halben Stunde Zuwarten,
 außer bei gemeinsamem Betriebsrat, Umlage, Enthebung des Betriebsrats und Fortsetzung der Funktion. Die Verbandswahl des Wahlvorstands und dessen Enthebung
-brauchen ein Drittel.
+brauchen ein Drittel. Ohne Stimmberechtigte oder mit mehr Anwesenden als Stimmberechtigten ist die Eingabe unmöglich (`offen`).
 @key p49/abs2/satz1
 @key p49/abs3/satz1
 @key p49/abs3/satz2
 @key p49/abs3/satz3
 @key p49/abs3/satz4 -/
-def beschlussfaehig (g : Gegenstand) (anwesend stimmberechtigt : Nat) (halbeStundeGewartet : Bool) : Bool :=
+def beschlussfaehig (g : Gegenstand) (anwesend stimmberechtigt : Nat) (halbeStundeGewartet : Bool) : Wertung :=
   let haelfte := decide (stimmberechtigt ≤ 2 * anwesend)
   let drittel := decide (stimmberechtigt ≤ 3 * anwesend)
-  match g with
-  | .gemeinsamerBetriebsrat => haelfte
-  | .umlage => haelfte
-  | .enthebungBetriebsrat => haelfte
-  | .fortsetzung => haelfte
-  | .wahlvorstandWahlVerbandseinberufung => drittel && (haelfte || halbeStundeGewartet)
-  | .enthebungWahlvorstand => drittel && (haelfte || halbeStundeGewartet)
-  | .enthebungMitglied => haelfte || halbeStundeGewartet
-  | .enthebungRechnungspruefer => haelfte || halbeStundeGewartet
-  | .sonstiger => haelfte || halbeStundeGewartet
+  if stimmberechtigt = 0 ∨ stimmberechtigt < anwesend then offen
+  else ofBool (match g with
+    | .gemeinsamerBetriebsrat => haelfte
+    | .umlage => haelfte
+    | .enthebungBetriebsrat => haelfte
+    | .fortsetzung => haelfte
+    | .wahlvorstandWahlVerbandseinberufung => drittel && (haelfte || halbeStundeGewartet)
+    | .enthebungWahlvorstand => drittel && (haelfte || halbeStundeGewartet)
+    | .enthebungMitglied => haelfte || halbeStundeGewartet
+    | .enthebungRechnungspruefer => haelfte || halbeStundeGewartet
+    | .sonstiger => haelfte || halbeStundeGewartet)
 
 /-- **§ 49 Abs 2 Satz 2 bis 4:** Ist der Beschluss angenommen? Einfache Mehrheit der abgegebenen Stimmen; Enthebung von Betriebsrat oder Mitglied: zwei
-Drittel der abgegebenen; gemeinsamer Betriebsrat: zwei Drittel der aktiv Wahlberechtigten der Gruppe.
+Drittel der abgegebenen; gemeinsamer Betriebsrat: zwei Drittel der aktiv Wahlberechtigten der Gruppe. Mehr Ja-Stimmen als abgegeben (bzw. als
+Wahlberechtigte) oder keine Wahlberechtigten: unmögliche Eingabe (`offen`).
 @key p49/abs2/satz2
 @key p49/abs2/satz3
 @key p49/abs2/satz4 -/
-def angenommen (g : Gegenstand) (dafuer abgegeben wahlberechtigtDerGruppe : Nat) : Bool :=
+def angenommen (g : Gegenstand) (dafuer abgegeben wahlberechtigtDerGruppe : Nat) : Wertung :=
   match g with
-  | .gemeinsamerBetriebsrat => decide (2 * wahlberechtigtDerGruppe ≤ 3 * dafuer)
-  | .enthebungBetriebsrat => decide (2 * abgegeben ≤ 3 * dafuer) && decide (0 < abgegeben)
-  | .enthebungMitglied => decide (2 * abgegeben ≤ 3 * dafuer) && decide (0 < abgegeben)
-  | _ => decide (abgegeben < 2 * dafuer)
+  | .gemeinsamerBetriebsrat =>
+      if wahlberechtigtDerGruppe = 0 ∨ wahlberechtigtDerGruppe < dafuer then offen
+      else ofBool (decide (2 * wahlberechtigtDerGruppe ≤ 3 * dafuer))
+  | _ =>
+      if abgegeben < dafuer then offen
+      else match g with
+        | .enthebungBetriebsrat => ofBool (decide (2 * abgegeben ≤ 3 * dafuer) && decide (0 < abgegeben))
+        | .enthebungMitglied => ofBool (decide (2 * abgegeben ≤ 3 * dafuer) && decide (0 < abgegeben))
+        | _ => ofBool (decide (abgegeben < 2 * dafuer))
 
 /-- **§ 49 Abs 2 Satz 5:** Ist geheim abzustimmen? Bei gemeinsamem Betriebsrat und bei Enthebungen.
 @key p49/abs2/satz5 -/
@@ -201,7 +214,7 @@ def geheim : Gegenstand → Bool
 
 /-! ## Beispiele -/
 
-theorem organe_beispiele :
+theorem arbvg_organe_beispiele :
     betriebsOrgane .keineOrgane = some [] ∧ betriebsOrgane .offen = none ∧
     betriebsOrgane .getrennteBetriebsraete =
       some [.betriebshauptversammlung, .gruppenversammlungen, .wahlvorstaende, .betriebsraeteJeGruppe, .betriebsausschuss, .rechnungspruefer] ∧
@@ -214,22 +227,29 @@ theorem organe_beispiele :
     jugendUnternehmensOrgane nein = some [] ∧ jugendUnternehmensOrgane offen = none := by
   decide
 
-theorem beschluss_beispiele :
-    beschlussfaehig .sonstiger 50 100 false = true ∧ beschlussfaehig .sonstiger 49 100 false = false ∧
-    beschlussfaehig .sonstiger 3 100 true = true ∧ beschlussfaehig .umlage 49 100 true = false ∧
-    beschlussfaehig .gemeinsamerBetriebsrat 49 100 true = false ∧ beschlussfaehig .enthebungBetriebsrat 49 100 true = false ∧
-    beschlussfaehig .fortsetzung 49 100 true = false ∧ beschlussfaehig .enthebungWahlvorstand 34 100 true = true ∧
-    beschlussfaehig .enthebungWahlvorstand 33 100 true = false ∧ beschlussfaehig .wahlvorstandWahlVerbandseinberufung 33 100 true = false ∧
-    beschlussfaehig .wahlvorstandWahlVerbandseinberufung 34 100 false = false ∧ beschlussfaehig .enthebungMitglied 10 100 true = true ∧
-    angenommen .sonstiger 6 10 0 = true ∧ angenommen .sonstiger 5 10 0 = false ∧ angenommen .enthebungBetriebsrat 20 30 0 = true ∧
-    angenommen .enthebungBetriebsrat 19 30 0 = false ∧ angenommen .enthebungMitglied 0 0 0 = false ∧
-    angenommen .gemeinsamerBetriebsrat 20 20 31 = false ∧ angenommen .gemeinsamerBetriebsrat 20 100 30 = true ∧
-    geheim .enthebungBetriebsrat = true ∧ geheim .enthebungWahlvorstand = true ∧ geheim .enthebungRechnungspruefer = true ∧
-    beschlussfaehig .enthebungWahlvorstand 33 99 true = true ∧ beschlussfaehig .wahlvorstandWahlVerbandseinberufung 50 100 false = true ∧
-    beschlussfaehig .wahlvorstandWahlVerbandseinberufung 34 100 true = true ∧ beschlussfaehig .enthebungRechnungspruefer 3 100 true = true ∧
-    beschlussfaehig .enthebungRechnungspruefer 3 100 false = false ∧
-    angenommen .enthebungBetriebsrat 0 0 0 = false ∧ angenommen .enthebungBetriebsrat 1 1 0 = true ∧
-    angenommen .enthebungMitglied 20 30 0 = true ∧ angenommen .enthebungMitglied 19 30 0 = false ∧ angenommen .enthebungMitglied 1 1 0 = true ∧
+theorem arbvg_beschluss_beispiele :
+    beschlussfaehig .sonstiger 50 100 false = ja ∧ beschlussfaehig .sonstiger 49 100 false = nein ∧
+    beschlussfaehig .sonstiger 3 100 true = ja ∧ beschlussfaehig .umlage 49 100 true = nein ∧
+    beschlussfaehig .gemeinsamerBetriebsrat 49 100 true = nein ∧ beschlussfaehig .enthebungBetriebsrat 49 100 true = nein ∧
+    beschlussfaehig .fortsetzung 49 100 true = nein ∧ beschlussfaehig .enthebungWahlvorstand 34 100 true = ja ∧
+    beschlussfaehig .enthebungWahlvorstand 33 100 true = nein ∧ beschlussfaehig .wahlvorstandWahlVerbandseinberufung 33 100 true = nein ∧
+    beschlussfaehig .wahlvorstandWahlVerbandseinberufung 34 100 false = nein ∧ beschlussfaehig .enthebungMitglied 10 100 true = ja ∧
+    angenommen .sonstiger 6 10 0 = ja ∧ angenommen .sonstiger 5 10 0 = nein ∧ angenommen .enthebungBetriebsrat 20 30 0 = ja ∧
+    angenommen .enthebungBetriebsrat 19 30 0 = nein ∧ angenommen .enthebungMitglied 0 0 0 = nein ∧
+    angenommen .gemeinsamerBetriebsrat 20 20 31 = nein ∧ angenommen .gemeinsamerBetriebsrat 20 100 30 = ja ∧
+    geheim .enthebungBetriebsrat = true ∧
+    beschlussfaehig .sonstiger 100 100 false = ja ∧ angenommen .gemeinsamerBetriebsrat 30 30 30 = ja ∧
+    beschlussfaehig .sonstiger 0 0 true = offen ∧ beschlussfaehig .sonstiger 101 100 false = offen ∧
+    angenommen .gemeinsamerBetriebsrat 0 0 0 = offen ∧ angenommen .gemeinsamerBetriebsrat 31 31 30 = offen ∧
+    angenommen .sonstiger 11 10 0 = offen ∧
+    stimmberechtigtInVersammlung ja 16 true = ja ∧ stimmberechtigtInVersammlung ja 15 true = nein ∧
+    stimmberechtigtInVersammlung ja 40 false = nein ∧ stimmberechtigtInVersammlung nein 40 true = nein ∧
+    stimmberechtigtInVersammlung offen 40 true = offen ∧ geheim .enthebungWahlvorstand = true ∧ geheim .enthebungRechnungspruefer = true ∧
+    beschlussfaehig .enthebungWahlvorstand 33 99 true = ja ∧ beschlussfaehig .wahlvorstandWahlVerbandseinberufung 50 100 false = ja ∧
+    beschlussfaehig .wahlvorstandWahlVerbandseinberufung 34 100 true = ja ∧ beschlussfaehig .enthebungRechnungspruefer 3 100 true = ja ∧
+    beschlussfaehig .enthebungRechnungspruefer 3 100 false = nein ∧
+    angenommen .enthebungBetriebsrat 0 0 0 = nein ∧ angenommen .enthebungBetriebsrat 1 1 0 = ja ∧
+    angenommen .enthebungMitglied 20 30 0 = ja ∧ angenommen .enthebungMitglied 19 30 0 = nein ∧ angenommen .enthebungMitglied 1 1 0 = ja ∧
     geheim .gemeinsamerBetriebsrat = true ∧ geheim .enthebungMitglied = true ∧ geheim .sonstiger = false ∧ geheim .umlage = false := by
   decide
 

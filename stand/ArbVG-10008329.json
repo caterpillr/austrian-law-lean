@@ -10,6 +10,9 @@
       "art": "§",
       "nummer": "105",
       "dokumentnummer": "NOR40245727",
+      "historisch": [
+        "NOR40123097"
+      ],
       "hash": "sha256:e1c10c04aaf3dd4a21d52e9316bad5de09089d40999163c9f79fd14e7b826cf7",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",

@@ -7,6 +7,8 @@ Fassung: RIS, geltende Fassung am 26. Dezember 2026. Arbeitsverfassungsgesetz (A
 § 92 (`NOR12097064`), § 98 (`NOR12097071`), § 99 (`NOR40143021`), § 101 (`NOR12097075`), § 108 (`NOR40275623`), § 109 (`NOR40123100`).
 
 Ergänzt `ArbVG.Mitwirkung` (Beratungsabstand, Einstellung, Versetzung, Jahresabschluss, Betriebsänderung).
+Übergang (§ 272 Abs 41 ArbVG): § 108 Abs 5 in der Fassung BGBl. I Nr. 6/2026 gilt ab dem Tag nach der Kundmachung dieses Gesetzes (2026); gerechnet ist
+die geltende Fassung.
 
 Zitate:
 * **§ 91 Abs 1 ArbVG:** „Der Betriebsinhaber ist verpflichtet, dem Betriebsrat über alle Angelegenheiten, welche die wirtschaftlichen, sozialen, gesundheitlichen oder kulturellen Interessen der Arbeitnehmer des Betriebes berühren, Auskunft zu erteilen.“
@@ -22,10 +24,17 @@ Keine eigene Abfrage; die Rechtssätze zu §§ 101 und 109 stehen im Kopf von `M
 
 ## Befunde
 
-* **Auskunft (`auskunft_beispiele`):** Berührt eine Angelegenheit eines der vier Interessen, ist Auskunft zu geben.
-* **Einsicht in Einzeldaten (`einsicht_beispiele`):** Ohne unbeschränktes Einsichtsrecht nur mit Zustimmung des Arbeitnehmers.
-* **Information bei Betriebsänderung (`information_beispiele`):** Bei der meldepflichtigen Auflösung schriftlich nach Z 1 bis 4; Z 5 gehört zum Inhalt, braucht aber keine Schriftform.
-* **Fristen (`abschluss_fristen`):** Abschrift einen Monat nach der Erstellung; vorläufiger Aufschluss, wenn sechs Monate nach Geschäftsjahresende nicht übermittelt ist.
+* **Auskunft (`arbvg_auskunft_beispiele`):** Berührt eine Angelegenheit eines der vier Interessen, ist Auskunft zu geben.
+* **Einsicht in Einzeldaten (`arbvg_einsicht_beispiele`):** Ohne unbeschränktes Einsichtsrecht nur mit Zustimmung des Arbeitnehmers.
+* **Information bei Betriebsänderung (`arbvg_information_beispiele`):** Bei der meldepflichtigen Auflösung schriftlich nach Z 1 bis 4; Z 5 gehört zum Inhalt, braucht aber keine Schriftform.
+* **Fristen (`arbvg_abschluss_fristen`):** Wo der Jahresabschluss zu übermitteln ist, einen Monat nach der Erstellung; vorläufiger Aufschluss, wenn er sechs
+  Monate nach Geschäftsjahresende noch fehlt.
+* **Umstellung (`arbvg_umstellung_beispiele`):** Bei Übergang oder Zusammenschluss ist ohne Verlangen zu informieren.
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* §§ 92 Abs 2 und 108 Abs 2: „Betriebsänderungen oder ähnlich wichtige Angelegenheiten, die erhebliche Auswirkung … haben“ kann die Auswirkung von beiden
+  oder nur von den ähnlich wichtigen verlangen (`wichtigMitAuswirkung`).
 
 **Annahmen:** „Spätestens einen Monat nach der Erstellung“ und „innerhalb von sechs Monaten“ werden mit §§ 32, 33 AVG (§ 169 ArbVG) gerechnet. Ob eine Angelegenheit die Interessen berührt oder erhebliche Auswirkungen hat, ist eine Wertung.
 
@@ -36,7 +45,7 @@ Keine eigene Abfrage; die Rechtssätze zu §§ 101 und 109 stehen im Kopf von `M
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 91, 92, 98, 99, 101, 108, 109 ArbVG | `auskunft_beispiele`, `einsicht_beispiele`, `information_beispiele`, `abschluss_fristen`
+-- Modultabelle: §§ 91, 92, 98, 99, 101, 108, 109 ArbVG | `arbvg_auskunft_beispiele`, `arbvg_einsicht_beispiele`, `arbvg_information_beispiele`, `arbvg_abschluss_fristen`
 
 namespace AustrianLawLean.ArbVG.Informationsrechte91
 
@@ -86,21 +95,29 @@ def pensionskassenBerichtSchuldig (bvNachZ18a eingelangt uebermittelt : Bool) : 
 @key p92/abs1/satz2 -/
 def beratungsunterlagen (verlangt : Bool) (zurBeratungErforderlich : Wertung) : Wertung := und (ofBool verlangt) zurBeratungErforderlich
 
-/-- **§ 92 Abs 1 Satz 1 (Rest):** Hat die Beratung auch die Information über wichtige Angelegenheiten zu enthalten, und ist sie mit dem Abstand aus
-`Mitwirkung.beratungsAbstandMonate` fällig? Die Information über wichtige Angelegenheiten gehört zur Beratung.
+/-- **§ 92 Abs 1 Satz 1 (Information):** Ist bei einer Beratung über diese Angelegenheit zu informieren? Ja, wenn sie wichtig ist, bei jeder Beratung,
+ob fällig oder zusätzlich abgehalten. Wann die nächste Beratung spätestens stattzufinden hat, rechnet `Mitwirkung.beratungSpaetestensAm`.
 @key p92/abs1/satz1 -/
-def informationBeiBeratung (angelegenheitWichtig : Wertung) (beratungFaellig : Bool) : Wertung := und (ofBool beratungFaellig) angelegenheitWichtig
+def informationBeiBeratung (angelegenheitWichtig : Wertung) : Wertung := angelegenheitWichtig
+
+/-- Betriebsänderungen oder ähnlich wichtige Angelegenheiten mit erheblicher Auswirkung (§§ 92 Abs 2, 108 Abs 2): Der Relativsatz kann sich auf beide
+oder nur auf die ähnlich wichtigen Angelegenheiten beziehen. Weichen die Lesarten ab, `offen`. -/
+def wichtigMitAuswirkung (betriebsaenderung aehnlichWichtig erheblicheAuswirkung : Wertung) : Wertung :=
+  let aufBeide := und (oder betriebsaenderung aehnlichWichtig) erheblicheAuswirkung
+  let nurAufAehnliche := oder betriebsaenderung (und aehnlichWichtig erheblicheAuswirkung)
+  if aufBeide = nurAufAehnliche then aufBeide else offen
 
 /-- **§ 92 Abs 2 Satz 1:** Dürfen Betriebsrat oder Betriebsinhaber ihre Körperschaft um einen Vertreter ersuchen? Nur, wenn über Betriebsänderungen oder
-ähnlich wichtige Angelegenheiten mit erheblicher Auswirkung beraten werden soll.
+ähnlich wichtige Angelegenheiten mit erheblicher Auswirkung beraten werden soll (beide Lesarten, `wichtigMitAuswirkung`).
 @key p92/abs2/satz1 -/
 def vertreterErsuchen (betriebsaenderung aehnlichWichtig erheblicheAuswirkung : Wertung) : Wertung :=
-  und (oder betriebsaenderung aehnlichWichtig) erheblicheAuswirkung
+  wichtigMitAuswirkung betriebsaenderung aehnlichWichtig erheblicheAuswirkung
 
-/-- **§ 92 Abs 2 Satz 2:** Ist der andere Teil noch zu verständigen, damit er seine Vertretung beiziehen kann?
+/-- **§ 92 Abs 2 Satz 2:** Ist die Mitteilung an den anderen Teil noch offen, damit er seine Vertretung beiziehen kann? Bei einer Beratung nach Satz 1
+(`beratungNachSatz1`, das Ergebnis von `vertreterErsuchen`), gleich ob man selbst einen Vertreter beiziehen will.
 @key p92/abs2/satz2 -/
-def mitteilungFuerBeiziehungSchuldig (rechtzeitigMitgeteilt eigeneBeiziehungGeplant : Bool) : Bool :=
-  eigeneBeiziehungGeplant && !rechtzeitigMitgeteilt
+def mitteilungFuerBeiziehungOffen (beratungNachSatz1 : Wertung) (rechtzeitigMitgeteilt : Wertung) : Wertung :=
+  und beratungNachSatz1 (nicht rechtzeitigMitgeteilt)
 
 /-! ## § 98 -/
 
@@ -221,13 +238,18 @@ def offenWirtschaftsinfo (s : Wirtschaftsstand) : List WirtschaftsPflicht :=
   (if s.unterlagenVerlangt && !s.unterlagenUebergeben then [.unterlagen] else []) ++
   (if s.anzeigeErstattet && !s.anzeigeMitgeteilt then [.anzeigeAmfg] else [])
 
-/-- **§ 108 Abs 2 und Abs 2a Satz 1:** Ist im Konzern auf Verlangen Aufschluss zu geben und zu beraten, oder gilt die Pflicht bei Übergang,
-Verselbständigung, Zusammenschluss oder Aufnahme? Im Konzern nur bei Betriebsänderungen oder ähnlich wichtigen Angelegenheiten mit erheblicher
-Auswirkung und auf Verlangen.
-@key p108/abs2
+/-- **§ 108 Abs 2:** Ist im Konzern auf Verlangen Aufschluss zu geben und darüber zu beraten? Nur bei Betriebsänderungen oder ähnlich wichtigen
+Angelegenheiten mit erheblicher Auswirkung (beide Lesarten, `wichtigMitAuswirkung`). `nein` heißt: kein Aufschluss nach Abs 2; die Information nach Abs 1
+bleibt unberührt.
+@key p108/abs2 -/
+def verlangterKonzernAufschluss (verlangt : Bool) (betriebsaenderung aehnlichWichtig erheblicheAuswirkung : Wertung) : Wertung :=
+  und (ofBool verlangt) (wichtigMitAuswirkung betriebsaenderung aehnlichWichtig erheblicheAuswirkung)
+
+/-- **§ 108 Abs 2a Satz 1 mit Abs 1:** Gelten die Pflichten bei Übergang, rechtlicher Verselbständigung, Zusammenschluss oder Aufnahme? Zu informieren
+ist ohne Verlangen, beraten wird auf Verlangen (erster Wert Information, zweiter Beratung). Den Aufschluss im Konzern rechnet `verlangterKonzernAufschluss`.
 @key p108/abs2a/satz1 -/
-def konzernAufschluss (verlangt : Bool) (betriebsaenderung aehnlichWichtig erheblicheAuswirkung : Wertung) : Wertung :=
-  und (ofBool verlangt) (und (oder betriebsaenderung aehnlichWichtig) erheblicheAuswirkung)
+def pflichtenBeiUmstellung (umstellungGeplant beratungVerlangt : Bool) : Bool × Bool :=
+  (umstellungGeplant, umstellungGeplant && beratungVerlangt)
 
 /-- Inhalte der Information nach § 108 Abs 2a. -/
 inductive Umstellungsinhalt where
@@ -245,31 +267,40 @@ und in Aussicht genommene Maßnahmen.
 def fehltAnUmstellungsinfo (enthalten : List Umstellungsinhalt) : List Umstellungsinhalt :=
   [.grund, .folgen, .massnahmen].filter (fun i => !enthalten.contains i)
 
-/-- **§ 108 Abs 2a Satz 2:** Ist die Information rechtzeitig und geeignet? Sie muss dem Zweck angemessen sein und eingehende Bewertung und Stellungnahme
-ermöglichen; die Beratung ist auf Verlangen durchzuführen.
+/-- **§ 108 Abs 2a Satz 2 (erster Halbsatz):** Ist die Information rechtzeitig und geeignet? Zeitpunkt, Weise und Inhalt müssen dem Zweck angemessen sein
+und dem Betriebsrat eingehende Bewertung und Stellungnahme ermöglichen. Die Beratung ist eine eigene Pflicht (`umstellungsBeratungOffen`).
 @key p108/abs2a/satz2 -/
-def umstellungsinfoGeeignet (angemessen bewertungUndStellungnahmeMoeglich : Wertung) (beratungVerlangt beraten : Bool) : Wertung :=
-  und angemessen (und bewertungUndStellungnahmeMoeglich (ofBool (!beratungVerlangt || beraten)))
+def umstellungsinfoGeeignet (angemessen bewertungUndStellungnahmeMoeglich : Wertung) : Wertung :=
+  und angemessen bewertungUndStellungnahmeMoeglich
 
-/-- **§ 108 Abs 3 Satz 1:** Letzter Tag für die Abschrift des Jahresabschlusses: ein Monat nach der Erstellung.
+/-- **§ 108 Abs 2a Satz 2 (zweiter Halbsatz):** Ist die verlangte Beratung über die geplante Maßnahme noch offen? -/
+def umstellungsBeratungOffen (verlangt beraten : Bool) : Bool := verlangt && !beraten
+
+/-- **§ 108 Abs 3 Satz 1:** Letzter Tag für die Abschrift des Jahresabschlusses: ein Monat nach der Erstellung. `none`: nach Betriebsart und
+Beschäftigtenzahl (`Mitwirkung.jahresabschlussUebermitteln`) nicht zu übermitteln.
 @key p108/abs3/satz1 -/
-def abschlussAbschriftBis (k : AVG.Fristen.Kalender) (erstellt : Datum) : Datum := Datum.ofTag (AVG.Fristen.fristEndeMonate k erstellt 1)
+def abschlussAbschriftBis (k : AVG.Fristen.Kalender) (art : BetriebsartAbschluss) (dauernd : Nat) (erstellt : Datum) : Option Datum :=
+  if jahresabschlussUebermitteln art dauernd then some (Datum.ofTag (AVG.Fristen.fristEndeMonate k erstellt 1)) else none
 
-/-- **§ 108 Abs 3 Satz 2:** Ist vorläufig durch Zwischenabschluss oder andere Unterlagen Aufschluss zu geben? Wenn die Abschrift sechs Monate nach dem
-Ende des Geschäftsjahres nicht übermittelt ist.
+/-- **§ 108 Abs 3 Satz 2:** Ist vorläufig durch Zwischenabschluss oder andere Unterlagen Aufschluss zu geben? Nur, wo der Jahresabschluss nach Satz 1 zu
+übermitteln ist, und wenn die Abschrift sechs Monate nach dem Ende des Geschäftsjahres nicht übermittelt ist.
 @key p108/abs3/satz2 -/
-def vorlaeufigerAufschlussSchuldig (k : AVG.Fristen.Kalender) (geschaeftsjahresende : Datum) (uebermittelt : Option Datum) (heute : Datum) : Bool :=
+def vorlaeufigerAufschlussSchuldig (k : AVG.Fristen.Kalender) (art : BetriebsartAbschluss) (dauernd : Nat) (geschaeftsjahresende : Datum)
+    (uebermittelt : Option Datum) (heute : Datum) : Bool :=
   let bis := Datum.ofTag (AVG.Fristen.fristEndeMonate k geschaeftsjahresende 6)
-  bis.lt heute && (match uebermittelt with
+  jahresabschlussUebermitteln art dauernd && bis.lt heute && (match uebermittelt with
     | none => true
     | some u => bis.lt u)
 
-/-- **§ 108 Abs 3 Satz 3 und Abs 4:** Letzter Tag für den Konzernabschluss samt Erläuterungen: ein Monat nach der Erstellung, wenn nach §§ 244 ff. UGB
-einer zu erstellen ist; sonst `none`.
-@key p108/abs3/satz3
+/-- **§ 108 Abs 3 Satz 3:** Stehen erforderliche Erläuterungen und Aufklärungen noch aus?
+@key p108/abs3/satz3 -/
+def erlaeuterungenOffen (erforderlich gegeben : Wertung) : Wertung := und erforderlich (nicht gegeben)
+
+/-- **§ 108 Abs 4:** Letzter Tag für den Konzernabschluss samt Erläuterungen: ein Monat nach der Erstellung, wenn nach §§ 244 ff. UGB einer zu erstellen
+ist; sonst `none`.
 @key p108/abs4 -/
 def konzernabschlussBis (k : AVG.Fristen.Kalender) (zuErstellen : Bool) (erstellt : Datum) : Option Datum :=
-  if zuErstellen then some (abschlussAbschriftBis k erstellt) else none
+  if zuErstellen then some (Datum.ofTag (AVG.Fristen.fristEndeMonate k erstellt 1)) else none
 
 /-- **§ 108 Abs 5:** Was schuldet, wer nach § 243b oder § 267a UGB berichtspflichtig ist? Unterrichten und beraten, und die schriftliche Stellungnahme des
 Betriebsrats auch dem Aufsichtsrat vorlegen; `true` heißt: offen.
@@ -309,10 +340,11 @@ Maßnahme veranlasst? Ja; die Veranlassung ändert nichts am Ergebnis.
 def pflichtBeiVeranlassung (geplant : Bool) (vorhaben : AenderungVorhaben) (_vomHerrschendenUnternehmen : Bool) : Wertung :=
   und (ofBool geplant) (betriebsaenderung vorhaben)
 
-/-- **§ 109 Abs 1a Schlussteil Satz 3:** Darf der Betriebsrat der Beratung Sachverständige beiziehen? In der Beratung über eine geplante Änderung;
-die Beiziehung der Interessenvertretung nach § 92 Abs 2 bleibt daneben.
+/-- **§ 109 Abs 1a Schlussteil Satz 3:** Darf der Betriebsrat diese Person der Beratung nach diesem Satz beiziehen? Ja für Sachverständige in der
+Beratung über eine geplante Änderung; sonst sagt der Satz nichts (`offen`). Die Beiziehung der Interessenvertretung nach § 92 Abs 2 bleibt daneben.
 @key p109/abs1a/s1/satz3 -/
-def sachverstaendigeBeiziehbar (inBeratungUeberAenderung sachverstaendig : Bool) : Wertung := ofBool (inBeratungUeberAenderung && sachverstaendig)
+def sachverstaendigeBeiziehbar (inBeratungUeberAenderung sachverstaendig : Bool) : Wertung :=
+  if inBeratungUeberAenderung && sachverstaendig then ja else offen
 
 /-- **§ 109 Abs 3 Satz 4** (die Schlichtungsstelle nach § 109 Abs 3 Satz 3 rechnet `Betriebsvereinbarung97.schlichtungsstelleEntscheidet`): Sind Nachteile zusätzlich abzugelten? Nur, soweit die Information verspätet oder mangelhaft war und die Arbeitnehmer gerade
 dadurch Nachteile erleiden.
@@ -323,7 +355,7 @@ def zusatzAbgeltung (verspaetetOderMangelhaft nachteileDadurch : Wertung) : Wert
 
 /-! ## Beispiele -/
 
-theorem auskunft_beispiele :
+theorem arbvg_auskunft_beispiele :
     auskunftGeschuldet ja nein nein nein = ja ∧ auskunftGeschuldet nein ja nein nein = ja ∧ auskunftGeschuldet nein nein ja nein = ja ∧
     auskunftGeschuldet nein nein nein ja = ja ∧ auskunftGeschuldet nein nein nein nein = nein ∧ auskunftGeschuldet offen nein nein nein = offen ∧
     offeneDatenPflichten false false false = [.mitteilung] ∧ offeneDatenPflichten true true false = [.ueberpruefung] ∧
@@ -332,21 +364,21 @@ theorem auskunft_beispiele :
     pensionskassenBerichtSchuldig true false false = false ∧ pensionskassenBerichtSchuldig true true true = false := by
   decide
 
-theorem einsicht_beispiele :
+theorem arbvg_einsicht_beispiele :
     einsichtEinzeldaten nein false = nein ∧ einsichtEinzeldaten nein true = ja ∧ einsichtEinzeldaten ja false = ja ∧
     einsichtEinzeldaten offen false = offen := by
   decide
 
-theorem beratung92_beispiele :
+theorem arbvg_beratung92_beispiele :
     beratungsunterlagen true ja = ja ∧ beratungsunterlagen false ja = nein ∧ beratungsunterlagen true nein = nein ∧
-    informationBeiBeratung ja true = ja ∧ informationBeiBeratung ja false = nein ∧ informationBeiBeratung nein true = nein ∧
+    informationBeiBeratung ja = ja ∧ informationBeiBeratung nein = nein ∧ informationBeiBeratung offen = offen ∧
     vertreterErsuchen ja nein ja = ja ∧ vertreterErsuchen nein ja ja = ja ∧ vertreterErsuchen nein nein ja = nein ∧
-    vertreterErsuchen ja nein nein = nein ∧
-    mitteilungFuerBeiziehungSchuldig false true = true ∧ mitteilungFuerBeiziehungSchuldig true true = false ∧
-    mitteilungFuerBeiziehungSchuldig false false = false := by
+    vertreterErsuchen ja nein nein = offen ∧ vertreterErsuchen nein ja nein = nein ∧ vertreterErsuchen nein nein nein = nein ∧
+    mitteilungFuerBeiziehungOffen ja nein = ja ∧ mitteilungFuerBeiziehungOffen ja ja = nein ∧ mitteilungFuerBeiziehungOffen nein nein = nein ∧
+    mitteilungFuerBeiziehungOffen offen nein = offen := by
   decide
 
-theorem einstellung_beispiele :
+theorem arbvg_einstellung_beispiele :
     personalplanungUnterrichtet true ja = ja ∧ personalplanungUnterrichtet true nein = nein ∧ personalplanungUnterrichtet false ja = nein ∧
     personalplanungUnterrichtet true offen = offen ∧
     einstellungInformationFaellig true true true = true ∧ einstellungInformationFaellig false true true = false ∧
@@ -368,7 +400,7 @@ theorem einstellung_beispiele :
 /-- Verschlechternde unbefristete Versetzung. -/
 def schlechterePosition : MwVersetzung := { voraussichtlicheWochen := none, verschlechterung := ja }
 
-theorem versetzung_beispiele :
+theorem arbvg_versetzung_beispiele :
     versetzungMitteilen schlechterePosition true = (true, true) ∧ versetzungMitteilen schlechterePosition false = (true, false) ∧
     versetzungMitteilen { schlechterePosition with voraussichtlicheWochen := some 12 } true = (false, false) ∧
     gerichtErsetztZustimmung schlechterePosition true ja = some ja ∧ gerichtErsetztZustimmung schlechterePosition true nein = some nein ∧
@@ -377,7 +409,7 @@ theorem versetzung_beispiele :
     gerichtErsetztZustimmung { schlechterePosition with verschlechterung := offen } true ja = some ja := by
   decide
 
-theorem wirtschaft_beispiele :
+theorem arbvg_wirtschaft_beispiele :
     offenWirtschaftsinfo
       { informiert := false, beratungVerlangt := true, beraten := false, unterlagenVerlangt := true,
         unterlagenUebergeben := false, anzeigeErstattet := true, anzeigeMitgeteilt := false } =
@@ -388,32 +420,40 @@ theorem wirtschaft_beispiele :
     offenWirtschaftsinfo
       { informiert := true, beratungVerlangt := false, beraten := false, unterlagenVerlangt := false,
         unterlagenUebergeben := false, anzeigeErstattet := false, anzeigeMitgeteilt := false } = [] ∧
-    konzernAufschluss true ja nein ja = ja ∧ konzernAufschluss true nein ja ja = ja ∧ konzernAufschluss false ja nein ja = nein ∧
-    konzernAufschluss true nein nein ja = nein ∧ konzernAufschluss true ja nein nein = nein ∧
+    verlangterKonzernAufschluss true ja nein ja = ja ∧ verlangterKonzernAufschluss true nein ja ja = ja ∧
+    verlangterKonzernAufschluss false ja nein ja = nein ∧ verlangterKonzernAufschluss true nein nein ja = nein ∧
+    verlangterKonzernAufschluss true ja nein nein = offen ∧ verlangterKonzernAufschluss true nein ja nein = nein ∧
     nachhaltigkeitOffen true false true false = (true, true) ∧ nachhaltigkeitOffen true true true true = (false, false) ∧
     nachhaltigkeitOffen true true false false = (false, false) ∧ nachhaltigkeitOffen false false true false = (false, false) := by
   decide
 
-theorem umstellung_beispiele :
+theorem arbvg_umstellung_beispiele :
     fehltAnUmstellungsinfo [] = [.grund, .folgen, .massnahmen] ∧ fehltAnUmstellungsinfo [.grund, .folgen, .massnahmen] = [] ∧
     fehltAnUmstellungsinfo [.grund] = [.folgen, .massnahmen] ∧
-    umstellungsinfoGeeignet ja ja false false = ja ∧ umstellungsinfoGeeignet ja ja true false = nein ∧
-    umstellungsinfoGeeignet ja ja true true = ja ∧ umstellungsinfoGeeignet nein ja false false = nein ∧
-    umstellungsinfoGeeignet ja nein false false = nein := by
+    umstellungsinfoGeeignet ja ja = ja ∧ umstellungsinfoGeeignet nein ja = nein ∧ umstellungsinfoGeeignet ja nein = nein ∧
+    umstellungsinfoGeeignet ja offen = offen ∧
+    umstellungsBeratungOffen true false = true ∧ umstellungsBeratungOffen true true = false ∧ umstellungsBeratungOffen false false = false ∧
+    pflichtenBeiUmstellung true false = (true, false) ∧ pflichtenBeiUmstellung true true = (true, true) ∧
+    pflichtenBeiUmstellung false true = (false, false) := by
   decide
 
 /-- **Satz (Fristen § 108 Abs 3 und 4):** Erstellt am 10. 3. 2026: Abschrift bis 10. 4.; Geschäftsjahresende 31. 3. 2026: am 30. 9. 2026 noch nichts
-geschuldet, am 1. 10. ohne Übermittlung schon; nach rechtzeitiger Übermittlung nicht. -/
-theorem abschluss_fristen :
-    abschlussAbschriftBis kalender2026 ⟨2026, 3, 10⟩ = ⟨2026, 4, 10⟩ ∧
+geschuldet, am 1. 10. ohne Übermittlung schon; nach rechtzeitiger Übermittlung nicht. Ein sonstiger Betrieb mit 10 Arbeitnehmern schuldet nichts. -/
+theorem arbvg_abschluss_fristen :
+    abschlussAbschriftBis kalender2026 .sonstige 70 ⟨2026, 3, 10⟩ = some ⟨2026, 4, 10⟩ ∧
+    abschlussAbschriftBis kalender2026 .sonstige 69 ⟨2026, 3, 10⟩ = none ∧
     konzernabschlussBis kalender2026 true ⟨2026, 3, 10⟩ = some ⟨2026, 4, 10⟩ ∧ konzernabschlussBis kalender2026 false ⟨2026, 3, 10⟩ = none ∧
-    vorlaeufigerAufschlussSchuldig kalender2026 ⟨2026, 3, 31⟩ none ⟨2026, 9, 30⟩ = false ∧
-    vorlaeufigerAufschlussSchuldig kalender2026 ⟨2026, 3, 31⟩ none ⟨2026, 10, 1⟩ = true ∧
-    vorlaeufigerAufschlussSchuldig kalender2026 ⟨2026, 3, 31⟩ (some ⟨2026, 9, 30⟩) ⟨2026, 10, 1⟩ = false ∧
-    vorlaeufigerAufschlussSchuldig kalender2026 ⟨2026, 3, 31⟩ (some ⟨2026, 10, 1⟩) ⟨2026, 11, 1⟩ = true := by
+    vorlaeufigerAufschlussSchuldig kalender2026 .sonstige 100 ⟨2026, 3, 31⟩ none ⟨2026, 9, 30⟩ = false ∧
+    vorlaeufigerAufschlussSchuldig kalender2026 .sonstige 100 ⟨2026, 3, 31⟩ none ⟨2026, 10, 1⟩ = true ∧
+    vorlaeufigerAufschlussSchuldig kalender2026 .sonstige 10 ⟨2026, 3, 31⟩ none ⟨2026, 10, 1⟩ = false ∧
+    vorlaeufigerAufschlussSchuldig kalender2026 .industrieBergbau 10 ⟨2026, 3, 31⟩ none ⟨2026, 10, 1⟩ = true ∧
+    vorlaeufigerAufschlussSchuldig kalender2026 .sonstige 100 ⟨2026, 3, 31⟩ (some ⟨2026, 9, 30⟩) ⟨2026, 10, 1⟩ = false ∧
+    vorlaeufigerAufschlussSchuldig kalender2026 .sonstige 100 ⟨2026, 3, 31⟩ (some ⟨2026, 10, 1⟩) ⟨2026, 11, 1⟩ = true ∧
+    erlaeuterungenOffen ja nein = ja ∧ erlaeuterungenOffen ja ja = nein ∧ erlaeuterungenOffen nein nein = nein ∧
+    erlaeuterungenOffen ja offen = offen := by
   decide +kernel
 
-theorem information_beispiele :
+theorem arbvg_information_beispiele :
     fehltBeiMeldepflichtig true [.gruende, .betroffene, .regelmaessigBeschaeftigte, .zeitraum] [.begleitmassnahmen] = [] ∧
     fehltBeiMeldepflichtig true [] [.gruende, .betroffene, .regelmaessigBeschaeftigte, .zeitraum] =
       [.gruende, .betroffene, .regelmaessigBeschaeftigte, .zeitraum, .begleitmassnahmen] ∧
@@ -421,7 +461,7 @@ theorem information_beispiele :
     fehltBeiMeldepflichtig true [.gruende, .betroffene, .regelmaessigBeschaeftigte, .zeitraum, .begleitmassnahmen] [] = [] ∧
     pflichtBeiVeranlassung true verlegung true = ja ∧ pflichtBeiVeranlassung true verlegung false = ja ∧
     pflichtBeiVeranlassung false verlegung true = nein ∧
-    sachverstaendigeBeiziehbar true true = ja ∧ sachverstaendigeBeiziehbar false true = nein ∧ sachverstaendigeBeiziehbar true false = nein ∧
+    sachverstaendigeBeiziehbar true true = ja ∧ sachverstaendigeBeiziehbar false true = offen ∧ sachverstaendigeBeiziehbar true false = offen ∧
     zusatzAbgeltung ja ja = ja ∧ zusatzAbgeltung ja nein = nein ∧ zusatzAbgeltung nein ja = nein ∧ zusatzAbgeltung offen ja = offen := by
   decide
 
