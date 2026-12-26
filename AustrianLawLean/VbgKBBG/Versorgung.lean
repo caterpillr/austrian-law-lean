@@ -60,16 +60,21 @@ die Anmeldefrist hat in der Zeit zwischen Anfang März und Ende Juni zu liegen.�
 * **„Noch nicht die Schule besucht“** und Schulstufe sind Eingaben.
 * **Abs 4 neben Abs 3:** Für Schulkinder gelten Rahmenzeit 8 bis 16 Uhr und die Ferienausnahme des Satzes 2; lit a
   (Hauptwohnsitz) wirkt auch hier.
+* **Vorrang** (Abs 5): für andere als die Kinder des Abs 5 offen.
 * **Fünf Stunden** (Abs 5) sind Mindestdauer innerhalb der Rahmenzeit 7.30 bis 17.30 Uhr.
 * **Sprachprüfung:** `regulaerSchulpflichtig` ist die Voraussetzung lit b.
 
 ## Rechtsprechung
 
-Abgefragt am 26.12.2026 (LVwG, VwGH, Justiz; Suchworte ‚Kinderbetreuungsgesetz UND Vorarlberg‘): keine Entscheidung zu
-diesem Gesetz.
+Abgefragt am 26.12.2026: Norm ‚Kinderbildungs- und -betreuungsgesetz‘ (LVwG: zwei Treffer, beide zu Oberösterreich), Norm
+‚Vbg KBBG‘ und Suchworte ‚Kinderbetreuungsgesetz UND Vorarlberg‘ (LVwG, VwGH, Justiz) sowie ‚Kinderbildungs- UND Vorarlberg‘:
+keine Entscheidung zu diesem Gesetz.
 
 ## Nicht modelliert
 
+* § 25 Abs 2 und 3 (Elterngespräch, Mitteilung des Ergebnisses); Abs 4 nur in der Eingabe `besuchGesichert`.
+* § 30 (Modellversuche: bewilligt dürfen sie von den 2. bis 4. Abschnitten abweichen; die Module rechnen ohne
+  Modellversuch) und § 48 Abs 2 (ab 2027: Bescheide für Tageseltern).
 * § 6 Abs 1 und 2 (Bedarfserhebung bis Ende April, Maßnahmenplan): Pflichten der Gemeinde ohne Rechtsfolge für den Platz.
 * § 6 Abs 3 lit c (zumutbarer Weg) und „bedarfsgerecht“, „geeignet“: Wertungen.
 * § 24 Abs 4 bis 6 (Ablehnung bei erhöhtem Förderbedarf, Mediation) und § 29 Abs 2 bis 7 (in `VbgKBBG.Strafen` die
@@ -125,6 +130,8 @@ inductive Ergebnis where
   | keiner
   /-- Hängt an der Altersfrage zum 1. September. -/
   | offen
+  /-- Sicher mindestens dieser Rahmen; ob der weitere gilt, hängt an der Altersfrage zum 1. September. -/
+  | mindestens (r : Rahmen)
   | gilt (r : Rahmen)
   deriving DecidableEq, Repr
 
@@ -155,39 +162,42 @@ def versorgung (jahr : Nat) (k : Kind) : Option Ergebnis :=
         if 2025 ≤ jahr then
           match w3, vollendetAm31August jahr 2 k.geburt with
           | .nein, w2 => nachAlter w2 rahmenZwei
+          | _, .ja => .mindestens rahmenZwei
           | _, _ => .offen
         else nachAlter w3 rahmenDrei)
 
-/-- § 6 Abs 5 zweiter Teil: Bei personell bedingtem Mangel kommen die Kinder berufstätiger Erziehungsberechtigter zuerst. -/
-def vorrang (mangel : Bool) (aBerufstaetig bBerufstaetig : Bool) : Bool :=
-  mangel && aBerufstaetig && !bBerufstaetig
+/-- § 6 Abs 5 zweiter Teil: Kommt Kind A vor Kind B, wenn Plätze aus personellen Gründen fehlen? Der Satz steht in Abs 5
+(Kinder ab zwei); für Kinder außerhalb (`beideAbZwei = false`) ist offen, ob er gilt. -/
+def vorrang (mangel aBerufstaetig bBerufstaetig beideAbZwei : Bool) : Wertung :=
+  if !(mangel && aBerufstaetig && !bBerufstaetig) then .nein
+  else if beideAbZwei then .ja else .offen
 
 /-! ## § 24 Abs 3: Aufnahme in Gemeindeeinrichtungen -/
 
 /-- § 24 Abs 3 Satz 1: Muss die Gemeindeeinrichtung das Kind aufnehmen? Nur wenn die Gemeinde Rechtsträger ist, das Kind
-angemeldet ist und die Aufnahme zur Erfüllung des Versorgungsauftrags erforderlich ist. -/
-def aufnahmepflicht (gemeindeTraeger angemeldet erforderlich : Bool) : Bool :=
-  gemeindeTraeger && angemeldet && erforderlich
-
-/-- § 24 Abs 3 Satz 2: Aus Satz 1 folgt kein Rechtsanspruch, in jedem Fall. -/
-def rechtsanspruchAusAufnahmepflicht (_ : Bool) : Bool := false
+angemeldet ist und die Aufnahme zur Erfüllung des Versorgungsauftrags erforderlich ist (`jahr` ab 2023, § 47 Abs 3). Satz 2:
+Ein Rechtsanspruch folgt daraus nicht; die Funktion sagt nur die Pflicht. -/
+def aufnahmepflicht (jahr : Nat) (gemeindeTraeger angemeldet erforderlich : Bool) : Option Bool :=
+  if jahr < 2023 then none else some (gemeindeTraeger && angemeldet && erforderlich)
 
 /-! ## § 25 Abs 1: Sprachprüfung nicht angemeldeter Kinder -/
 
 /-- § 25 Abs 1: Hat die Gemeinde die Erziehungsberechtigten im Betreuungsjahr ab September `jahr` zur Feststellung des
-Sprachförderbedarfs aufzufordern? -/
-def sprachpruefungAuffordern (jahr : Nat) (hauptwohnsitz regulaerSchulpflichtig angemeldet inKleinkindgruppeGeprueft : Bool)
-    (geburt : Datum) : Wertung :=
-  (Wertung.ofBool (hauptwohnsitz && regulaerSchulpflichtig && !angemeldet && !inKleinkindgruppeGeprueft)).und
-    (vollendetAm31August jahr 4 geburt)
+Sprachförderbedarfs aufzufordern? `besuchGesichert`: zum Besuch einer Kindergartengruppe angemeldet und weder nachträglich
+abgemeldet noch mit Besuch unter dem Pflichtumfang (Abs 4: sonst sinngemäß nach Abs 1 bis 3). Vor 2023 `none`. -/
+def sprachpruefungAuffordern (jahr : Nat) (hauptwohnsitz regulaerSchulpflichtig besuchGesichert inKleinkindgruppeGeprueft : Bool)
+    (geburt : Datum) : Option Wertung :=
+  if jahr < 2023 then none else
+  some ((Wertung.ofBool (hauptwohnsitz && regulaerSchulpflichtig && !besuchGesichert && !inKleinkindgruppeGeprueft)).und
+    (vollendetAm31August jahr 4 geburt))
 
 /-! ## § 29 Abs 1: Anmeldefrist -/
 
-/-- § 29 Abs 1 Satz 3: Liegt die festgelegte Frist zwischen Anfang März und Ende Juni desselben Jahres, und wurde sie
-spätestens eine Woche vor Beginn veröffentlicht? -/
-def anmeldefristZulaessig (beginn ende veroeffentlicht : Datum) : Bool :=
+/-- § 29 Abs 1 Satz 3: Liegt die festgelegte Frist zwischen Anfang März und Ende Juni desselben Jahres, wurde sie spätestens
+eine Woche vor Beginn veröffentlicht und blieb sie bis zum Ablauf veröffentlicht? -/
+def anmeldefristZulaessig (beginn ende veroeffentlicht veroeffentlichtBis : Datum) : Bool :=
   Datum.le ⟨beginn.jahr, 3, 1⟩ beginn && Datum.le ende ⟨beginn.jahr, 6, 30⟩ && Datum.le beginn ende &&
-    Datum.le (veroeffentlicht.plusTage 7) beginn
+    Datum.le (veroeffentlicht.plusTage 7) beginn && Datum.le ende veroeffentlichtBis
 
 /-! ## Beispiele und Sätze -/
 
@@ -198,7 +208,7 @@ def musterKind (geburt : Datum) : Kind :=
 /-- § 6 Abs 3 und 5: Kinder an den Altersgrenzen im Betreuungsjahr 2026/27. -/
 theorem versorgung_alter :
     versorgung 2026 (musterKind ⟨2023, 8, 31⟩) = some (.gilt rahmenDrei) ∧
-    versorgung 2026 (musterKind ⟨2023, 9, 1⟩) = some .offen ∧
+    versorgung 2026 (musterKind ⟨2023, 9, 1⟩) = some (.mindestens rahmenZwei) ∧
     versorgung 2026 (musterKind ⟨2023, 9, 2⟩) = some (.gilt rahmenZwei) ∧
     versorgung 2026 (musterKind ⟨2024, 8, 31⟩) = some (.gilt rahmenZwei) ∧
     versorgung 2026 (musterKind ⟨2024, 9, 1⟩) = some .offen ∧
@@ -228,31 +238,32 @@ example : versorgung 2030 { musterKind ⟨2027, 1, 1⟩ with hauptwohnsitz := fa
 
 /-- § 6 Abs 5 zweiter Teil. -/
 theorem vorrang_beispiele :
-    vorrang true true false = true ∧ vorrang false true false = false ∧ vorrang true true true = false ∧
-    vorrang true false true = false := by decide
+    vorrang true true false true = .ja ∧ vorrang false true false true = .nein ∧ vorrang true true true true = .nein ∧
+    vorrang true false true true = .nein ∧ vorrang true true false false = .offen := by decide
 
-/-- § 24 Abs 3: Pflicht zur Aufnahme, aber kein Rechtsanspruch daraus. -/
-theorem aufnahme_ohne_anspruch :
-    aufnahmepflicht true true true = true ∧ aufnahmepflicht false true true = false ∧
-    aufnahmepflicht true false true = false ∧ aufnahmepflicht true true false = false ∧
-    ∀ b, rechtsanspruchAusAufnahmepflicht b = false := by
-  refine ⟨by decide, by decide, by decide, by decide, fun _ => rfl⟩
+/-- § 24 Abs 3 Satz 1. -/
+theorem aufnahme_beispiele :
+    aufnahmepflicht 2026 true true true = some true ∧ aufnahmepflicht 2026 false true true = some false ∧
+    aufnahmepflicht 2026 true false true = some false ∧ aufnahmepflicht 2026 true true false = some false ∧
+    aufnahmepflicht 2022 true true true = none := by decide
 
-/-- § 25 Abs 1: vier Jahre am 31. August 2027, nicht angemeldet. -/
+/-- § 25 Abs 1: vier Jahre am 31. August 2027, Besuch nicht gesichert. -/
 theorem sprachpruefung_beispiele :
-    sprachpruefungAuffordern 2027 true true false false ⟨2023, 8, 31⟩ = .ja ∧
-    sprachpruefungAuffordern 2027 true true false false ⟨2023, 9, 1⟩ = .offen ∧
-    sprachpruefungAuffordern 2027 true true false false ⟨2023, 9, 2⟩ = .nein ∧
-    sprachpruefungAuffordern 2027 true true true false ⟨2023, 1, 1⟩ = .nein ∧
-    sprachpruefungAuffordern 2027 true true false true ⟨2023, 1, 1⟩ = .nein ∧
-    sprachpruefungAuffordern 2027 false true false false ⟨2023, 1, 1⟩ = .nein ∧
-    sprachpruefungAuffordern 2027 true false false false ⟨2023, 1, 1⟩ = .nein := by decide
+    sprachpruefungAuffordern 2027 true true false false ⟨2023, 8, 31⟩ = some .ja ∧
+    sprachpruefungAuffordern 2027 true true false false ⟨2023, 9, 1⟩ = some .offen ∧
+    sprachpruefungAuffordern 2027 true true false false ⟨2023, 9, 2⟩ = some .nein ∧
+    sprachpruefungAuffordern 2027 true true true false ⟨2023, 1, 1⟩ = some .nein ∧
+    sprachpruefungAuffordern 2027 true true false true ⟨2023, 1, 1⟩ = some .nein ∧
+    sprachpruefungAuffordern 2027 false true false false ⟨2023, 1, 1⟩ = some .nein ∧
+    sprachpruefungAuffordern 2027 true false false false ⟨2023, 1, 1⟩ = some .nein ∧
+    sprachpruefungAuffordern 2022 true true false false ⟨2018, 1, 1⟩ = none := by decide
 
-/-- § 29 Abs 1: März bis Juni, eine Woche Vorlauf. -/
+/-- § 29 Abs 1: März bis Juni, eine Woche Vorlauf, veröffentlicht bis zum Ablauf. -/
 theorem anmeldefrist_beispiele :
-    anmeldefristZulaessig ⟨2027, 3, 1⟩ ⟨2027, 6, 30⟩ ⟨2027, 2, 22⟩ = true ∧
-    anmeldefristZulaessig ⟨2027, 2, 28⟩ ⟨2027, 6, 30⟩ ⟨2027, 2, 1⟩ = false ∧
-    anmeldefristZulaessig ⟨2027, 3, 1⟩ ⟨2027, 7, 1⟩ ⟨2027, 2, 1⟩ = false ∧
-    anmeldefristZulaessig ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 2, 23⟩ = false := by decide
+    anmeldefristZulaessig ⟨2027, 3, 1⟩ ⟨2027, 6, 30⟩ ⟨2027, 2, 22⟩ ⟨2027, 6, 30⟩ = true ∧
+    anmeldefristZulaessig ⟨2027, 2, 28⟩ ⟨2027, 6, 30⟩ ⟨2027, 2, 1⟩ ⟨2027, 6, 30⟩ = false ∧
+    anmeldefristZulaessig ⟨2027, 3, 1⟩ ⟨2027, 7, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 7, 1⟩ = false ∧
+    anmeldefristZulaessig ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 2, 23⟩ ⟨2027, 3, 31⟩ = false ∧
+    anmeldefristZulaessig ⟨2027, 3, 1⟩ ⟨2027, 6, 30⟩ ⟨2027, 2, 1⟩ ⟨2027, 6, 29⟩ = false := by decide
 
 end AustrianLawLean.VbgKBBG.Versorgung

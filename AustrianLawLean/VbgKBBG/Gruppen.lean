@@ -59,6 +59,8 @@ Funktionen mit `stichtag` geben davor `none`. §§ 17, 21 bis 23 sind seit 1. J�
 * **Mehrheitlich** (§ 21 Abs 4): Eine Altersgruppe mit mehr als der Hälfte bestimmt die Art. Bei Gleichstand an der Spitze
   gibt die jüngere den Ausschlag („im selben Ausmaß“). Ist eine Gruppe nur relativ stärkste (etwa 4, 3 und 3), sagt der
   Wortlaut nichts Sicheres: `none`.
+* **§ 17 Abs 1 lit b** reiht drei Anforderungen mit „, … oder“; ob die Erfahrung neben Schule oder Berufsausbildung stehen
+  muss oder eine der drei genügt, ist offen (`vertretungZulaessig` gibt dann `offen`).
 * **Schulkinder** sind die schulpflichtigen Kinder, **Kleine** die bis zum vollendeten dritten Lebensjahr, die übrigen sind
   Kindergartenkinder.
 * **Fünf Wochen** (§ 17 Abs 2) sind 35 Kalendertage.
@@ -68,8 +70,9 @@ Funktionen mit `stichtag` geben davor `none`. §§ 17, 21 bis 23 sind seit 1. J�
 
 ## Rechtsprechung
 
-Abgefragt am 26.12.2026 (LVwG, VwGH, Justiz; Suchworte ‚Kinderbetreuungsgesetz UND Vorarlberg‘): keine Entscheidung zu
-diesem Gesetz.
+Abgefragt am 26.12.2026: Norm ‚Kinderbildungs- und -betreuungsgesetz‘ (LVwG: zwei Treffer, beide zu Oberösterreich), Norm
+‚Vbg KBBG‘ und Suchworte ‚Kinderbetreuungsgesetz UND Vorarlberg‘ (LVwG, VwGH, Justiz) sowie ‚Kinderbildungs- UND Vorarlberg‘:
+keine Entscheidung zu diesem Gesetz.
 
 ## Nicht modelliert
 
@@ -85,6 +88,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.VbgKBBG.Gruppen
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.VbgKBBG.Personal (personalAb)
 
 /-! ## § 17: befristete Vertretung durch Assistenzkräfte -/
@@ -101,10 +105,17 @@ structure Assistenz where
   berufsausbildung : Bool
 
 /-- § 17 Abs 1 lit a und b: Darf die Assistenzkraft an die Stelle der pädagogischen Fachkraft treten, solange keine
-geeignete zur Verfügung steht? `schulkindgruppe` unterscheidet lit b von lit a; inklusive Gruppen sind nicht erfasst. -/
-def vertretungZulaessig (schulkindgruppe fachkraftVerfuegbar : Bool) (a : Assistenz) : Bool :=
-  !fachkraftVerfuegbar && decide (12 ≤ a.erfahrungMonate) &&
-    (if schulkindgruppe then a.schule || a.berufsausbildung else decide (4 ≤ a.praxisWochen))
+geeignete zur Verfügung steht? `schulkindgruppe` unterscheidet lit b von lit a; inklusive Gruppen sind nicht erfasst. In
+lit b ist der Bezug der Aufzählung offen: `ja` nur, wenn Erfahrung und Schule oder Berufsausbildung vorliegen, `nein` nur
+ohne alle drei. -/
+def vertretungZulaessig (schulkindgruppe fachkraftVerfuegbar : Bool) (a : Assistenz) : Wertung :=
+  if fachkraftVerfuegbar then .nein else
+  let erfahrung := decide (12 ≤ a.erfahrungMonate)
+  if schulkindgruppe then
+    if erfahrung && (a.schule || a.berufsausbildung) then .ja
+    else if !erfahrung && !a.schule && !a.berufsausbildung then .nein
+    else .offen
+  else Wertung.ofBool (erfahrung && decide (4 ≤ a.praxisWochen))
 
 /-- § 17 Abs 2: Ist die Verwendung schriftlich anzuzeigen? -/
 def anzeigepflichtig (tage : Nat) (randzeit schulkindgruppe : Bool) : Bool :=
@@ -112,9 +123,9 @@ def anzeigepflichtig (tage : Nat) (randzeit schulkindgruppe : Bool) : Bool :=
 
 /-! ## § 21 Abs 3 und 4: alterserweiterte Gruppen -/
 
-/-- § 21 Abs 3: Darf ein Kind einer anderen Altersgruppe aufgenommen werden? Es muss das zweite Lebensjahr vollendet
-haben. -/
-def fremdaltrigZulaessig (alter : Nat) : Bool := decide (2 ≤ alter)
+/-- § 21 Abs 3: Ist die Altersvoraussetzung für ein Kind einer anderen Altersgruppe erfüllt (zweites Lebensjahr vollendet)?
+Eine notwendige Voraussetzung, nicht die ganze Zulässigkeit. -/
+def fremdaltrigAlterErfuellt (alter : Nat) : Bool := decide (2 ≤ alter)
 
 /-- Die Art nach § 21 Abs 2 lit a bis c. -/
 inductive Art where
@@ -143,8 +154,9 @@ def betreuungsjahrBeginn (jahr : Nat) : Datum :=
   let w := Datum.wochentag ⟨jahr, 9, 1⟩
   ⟨jahr, 9, 1 + (7 - w) % 7 + 7⟩
 
-/-- § 22 Abs 2 Satz 2: Darf an diesem Tag Ferienzeit festgelegt werden? Nur in den Hauptferien oder an schulfreien Tagen. -/
-def ferienZulaessig (hauptferien schulfrei : Bool) : Bool := hauptferien || schulfrei
+/-- § 22 Abs 2 Satz 2: Liegt der Tag so, dass Ferien festgelegt werden dürfen (Hauptferien oder schulfrei)? Notwendig, nicht
+hinreichend: der Versorgungsauftrag und Förderrichtlinien können weiter einschränken. -/
+def ferienLageErfuellt (hauptferien schulfrei : Bool) : Bool := hauptferien || schulfrei
 
 /-! ## § 23: Öffnungs-, Kern- und Randzeiten (Zeiten in Minuten ab Mitternacht) -/
 
@@ -171,10 +183,12 @@ def mittagsrandzeitZulaessig (minuten : Nat) : Bool := decide (minuten ≤ 90)
 Berufsausbildung. -/
 theorem vertretung_beispiele :
     let a : Assistenz := { erfahrungMonate := 12, praxisWochen := 4, schule := false, berufsausbildung := false }
-    vertretungZulaessig false false a = true ∧ vertretungZulaessig false false { a with erfahrungMonate := 11 } = false ∧
-    vertretungZulaessig false false { a with praxisWochen := 3 } = false ∧ vertretungZulaessig false true a = false ∧
-    vertretungZulaessig true false a = false ∧ vertretungZulaessig true false { a with schule := true } = true ∧
-    vertretungZulaessig true false { a with berufsausbildung := true, praxisWochen := 0 } = true := by decide
+    vertretungZulaessig false false a = .ja ∧ vertretungZulaessig false false { a with erfahrungMonate := 11 } = .nein ∧
+    vertretungZulaessig false false { a with praxisWochen := 3 } = .nein ∧ vertretungZulaessig false true a = .nein ∧
+    vertretungZulaessig true false a = .offen ∧ vertretungZulaessig true false { a with schule := true } = .ja ∧
+    vertretungZulaessig true false { a with berufsausbildung := true, praxisWochen := 0 } = .ja ∧
+    vertretungZulaessig true false { a with erfahrungMonate := 0, schule := true } = .offen ∧
+    vertretungZulaessig true false { a with erfahrungMonate := 0 } = .nein := by decide
 
 /-- § 17 Abs 2: 35 Tage ohne, 36 mit Anzeige; Randzeit und Schulkindgruppe ausgenommen. -/
 theorem anzeige_grenze :
@@ -182,7 +196,7 @@ theorem anzeige_grenze :
     anzeigepflichtig 100 true false = false ∧ anzeigepflichtig 100 false true = false := by decide
 
 /-- § 21 Abs 3. -/
-theorem fremdaltrig_grenze : fremdaltrigZulaessig 1 = false ∧ fremdaltrigZulaessig 2 = true := by decide
+theorem fremdaltrig_grenze : fremdaltrigAlterErfuellt 1 = false ∧ fremdaltrigAlterErfuellt 2 = true := by decide
 
 /-- § 21 Abs 4: Mehrheit, Gleichstand (jüngere Gruppe) und bloß relative Mehrheit. -/
 theorem gruppenart_beispiele :
@@ -210,7 +224,8 @@ theorem personalAb_ist_beginn_2023 : betreuungsjahrBeginn 2023 = personalAb := b
 
 /-- § 22 Abs 2 Satz 2. -/
 theorem ferien_beispiele :
-    ferienZulaessig false false = false ∧ ferienZulaessig true false = true ∧ ferienZulaessig false true = true := by decide
+    ferienLageErfuellt false false = false ∧ ferienLageErfuellt true false = true ∧ ferienLageErfuellt false true = true := by
+  decide
 
 /-- § 23 Abs 2: 7.30 bis 12.30 genügt, eine Minute später öffnen oder früher schließen nicht. -/
 theorem mindestoeffnung_grenze :

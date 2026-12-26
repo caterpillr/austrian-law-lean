@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.VbgKBBG.Besuchsausnahmen
 
 /-!
 # Vorarlberg KBBG § 46: Verwaltungsübertretungen und Strafrahmen
@@ -31,12 +32,15 @@ Das Gesetz trat am 1. Jänner 2023 in Kraft; die Funktion `uebertretung` gibt da
 * **Nur die genannten Sätze.** § 46 Abs 1 lit c zählt § 29 Abs 4 nur mit dem ersten und dritten Satz, Abs 5 nur mit dem
   ersten: Die Meldung einer Verhinderung (Abs 4 Satz 2), die Vereinbarung über elterliche Mitarbeit (Abs 5 Satz 2) und die
   Meldung ansteckender Krankheiten (Abs 7) sind dort nicht genannt. Ob ein Bescheid (lit g) sie auferlegt, ist Eingabe.
+* **Vor dem Betreuungsjahr 2023/24** gelten §§ 14 und 24 noch nicht (§ 47 Abs 3), die darauf gestützten Verstöße sind
+  dann keine Übertretung nach diesem Gesetz.
 * **Versuch** ist im Gesetz nicht genannt.
 
 ## Rechtsprechung
 
-Abgefragt am 26.12.2026 (LVwG, VwGH, Justiz; Suchworte ‚Kinderbetreuungsgesetz UND Vorarlberg‘): keine Entscheidung zu
-diesem Gesetz.
+Abgefragt am 26.12.2026: Norm ‚Kinderbildungs- und -betreuungsgesetz‘ (LVwG: zwei Treffer, beide zu Oberösterreich), Norm
+‚Vbg KBBG‘ und Suchworte ‚Kinderbetreuungsgesetz UND Vorarlberg‘ (LVwG, VwGH, Justiz) sowie ‚Kinderbildungs- UND Vorarlberg‘:
+keine Entscheidung zu diesem Gesetz.
 
 ## Nicht modelliert
 
@@ -46,7 +50,7 @@ diesem Gesetz.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 46 Vbg KBBG: welche Pflichtverstöße strafbar sind, 2.000 Euro und 440 Euro, Tageseltern ab 2027 | `uebertretung`, `strafrahmenEuro`
+-- Modultabelle: § 46 Vbg KBBG: welche Pflichtverstöße strafbar sind, 2.000 Euro und 440 Euro, Tageseltern ab 2027 | `uebertretung`, `strafrahmenCent`
 
 namespace AustrianLawLean.VbgKBBG.Strafen
 
@@ -92,13 +96,15 @@ inductive Tat where
   | sonstigerBescheid
   deriving DecidableEq, Repr
 
-/-- § 46 Abs 1: Ist die Tat am Tag `stichtag` eine Verwaltungsübertretung? Vor 2023 `none`. -/
+/-- § 46 Abs 1: Ist die Tat am Tag `stichtag` eine Verwaltungsübertretung? Vor 2023 `none`. Die Pflichten aus §§ 14 und 24
+gelten erst ab dem Betreuungsjahr 2023/24 (§ 47 Abs 3). -/
 def uebertretung (stichtag : Datum) : Tat → Option Bool :=
   fun t =>
     if Datum.lt stichtag inKraft then none else
     some (match t with
       | .verhinderungNichtGemeldet | .keineMitarbeitsvereinbarung | .krankheitNichtGemeldet => false
       | .tageseltern => Datum.le tageselternAb stichtag
+      | .leitung | .mehrfachanmeldung => Datum.le ⟨2023, 9, 11⟩ stichtag
       | _ => true)
 
 /-- Fällt die Tat unter lit c (Erziehungsberechtigte)? -/
@@ -106,44 +112,56 @@ def litC : Tat → Bool
   | .mehrfachanmeldung | .elterngespraech | .besuchspflicht | .ausnahmeBetreuung | .entwicklungsfeststellung => true
   | _ => false
 
-/-- § 46 Abs 2: Höchststrafe in Euro, wenn die Tat eine Übertretung ist. -/
-def strafrahmenEuro (stichtag : Datum) (t : Tat) : Option Nat :=
+/-- § 46 Abs 2: Höchststrafe in Cent, wenn die Tat eine Übertretung ist. Für die drei Verstöße gegen § 29 Abs 4 deckt sich
+das mit `VbgKBBG.Besuchsausnahmen.hoechststrafe` (Satz `wie_besuchsausnahmen`). -/
+def strafrahmenCent (stichtag : Datum) (t : Tat) : Option Nat :=
   match uebertretung stichtag t with
-  | some true => some (if litC t then 440 else 2000)
+  | some true => some (if litC t then 44000 else 200000)
   | _ => none
 
 /-! ## Beispiele und Sätze -/
 
+/-- Vergleich mit `VbgKBBG.Besuchsausnahmen.hoechststrafe` für die Sätze des § 29 Abs 4, an beiden Seiten von 2023. -/
+theorem wie_besuchsausnahmen :
+    ∀ s ∈ [(⟨2022, 12, 31⟩ : Datum), ⟨2023, 1, 1⟩, ⟨2026, 9, 1⟩, ⟨2027, 1, 1⟩],
+      (strafrahmenCent s .besuchspflicht = (VbgKBBG.Besuchsausnahmen.hoechststrafe s .anmeldungOderBesuch).getD none) ∧
+      (strafrahmenCent s .verhinderungNichtGemeldet =
+        (VbgKBBG.Besuchsausnahmen.hoechststrafe s .verhinderungNichtBekanntGegeben).getD none) ∧
+      (strafrahmenCent s .ausnahmeBetreuung =
+        (VbgKBBG.Besuchsausnahmen.hoechststrafe s .betreuungNichtWieAusnahme).getD none) := by decide
+
 /-- § 46 Abs 1 lit c: Von den Pflichten des § 29 ist der Verstoß gegen Abs 4 Satz 1 strafbar, das Versäumnis, eine
 Verhinderung zu melden, aber nicht. -/
-theorem meldung_nicht_strafbar :
+theorem pflichten_ausserhalb_lit_c :
     uebertretung ⟨2026, 9, 1⟩ .besuchspflicht = some true ∧
     uebertretung ⟨2026, 9, 1⟩ .verhinderungNichtGemeldet = some false ∧
     uebertretung ⟨2026, 9, 1⟩ .keineMitarbeitsvereinbarung = some false ∧
     uebertretung ⟨2026, 9, 1⟩ .krankheitNichtGemeldet = some false := by decide
 
-/-- § 46 Abs 2: 440 Euro für Erziehungsberechtigte, sonst 2.000 Euro. -/
+/-- § 46 Abs 2: 440 Euro für Erziehungsberechtigte, sonst 2.000 Euro; Leitung und Mehrfachanmeldung erst ab 2023/24. -/
 theorem strafrahmen_beispiele :
-    strafrahmenEuro ⟨2026, 9, 1⟩ .besuchspflicht = some 440 ∧
-    strafrahmenEuro ⟨2026, 9, 1⟩ .ohneBewilligung = some 2000 ∧
-    strafrahmenEuro ⟨2026, 9, 1⟩ .leitung = some 2000 ∧
-    strafrahmenEuro ⟨2026, 9, 1⟩ .verhinderungNichtGemeldet = none ∧
-    strafrahmenEuro ⟨2022, 12, 31⟩ .ohneBewilligung = none := by decide
+    strafrahmenCent ⟨2026, 9, 1⟩ .besuchspflicht = some 44000 ∧
+    strafrahmenCent ⟨2026, 9, 1⟩ .ohneBewilligung = some 200000 ∧
+    strafrahmenCent ⟨2026, 9, 1⟩ .leitung = some 200000 ∧
+    strafrahmenCent ⟨2023, 9, 10⟩ .leitung = none ∧ strafrahmenCent ⟨2023, 9, 11⟩ .leitung = some 200000 ∧
+    strafrahmenCent ⟨2023, 9, 10⟩ .mehrfachanmeldung = none ∧
+    strafrahmenCent ⟨2026, 9, 1⟩ .verhinderungNichtGemeldet = none ∧
+    strafrahmenCent ⟨2022, 12, 31⟩ .ohneBewilligung = none := by decide
 
 /-- Lit e: Tageseltern ohne Bewilligung erst ab 1. Jänner 2027. -/
 theorem tageseltern_ab_2027 :
     uebertretung ⟨2026, 12, 31⟩ .tageseltern = some false ∧ uebertretung ⟨2027, 1, 1⟩ .tageseltern = some true ∧
-    strafrahmenEuro ⟨2027, 1, 1⟩ .tageseltern = some 2000 := by decide
+    strafrahmenCent ⟨2027, 1, 1⟩ .tageseltern = some 200000 := by decide
 
 /-- § 46 Abs 2: Der Rahmen ist nie höher als 2.000 Euro. -/
-theorem hoechstens_2000 (s : Datum) (t : Tat) (e : Nat) (h : strafrahmenEuro s t = some e) : e ≤ 2000 := by
-  unfold strafrahmenEuro at h
+theorem hoechstens_2000 (s : Datum) (t : Tat) (e : Nat) (h : strafrahmenCent s t = some e) : e ≤ 200000 := by
+  unfold strafrahmenCent at h
   split at h
   · injection h with h
     subst h
     split <;> omega
   · simp at h
 
-example : (440 : Nat) ≤ 2000 := hoechstens_2000 ⟨2026, 9, 1⟩ .besuchspflicht 440 (by decide)
+example : (44000 : Nat) ≤ 200000 := hoechstens_2000 ⟨2026, 9, 1⟩ .besuchspflicht 44000 (by decide)
 
 end AustrianLawLean.VbgKBBG.Strafen
