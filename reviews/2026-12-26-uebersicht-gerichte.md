@@ -74,3 +74,7 @@ Keine Änderung an einem schon veröffentlichten Ergebnis. Geprüft gegen heutig
   * Gleichwertige Funktion (`ausserStreit` → `unterbringung`, `verkehrsstrafe` → `gemeindebescheid`): beide liefern dasselbe Gericht.
   * Andere Merkmale mit demselben Gericht (`verwaltung ⟨false, false, true⟩` → `⟨true, false, true⟩`), Strafmaß in derselben Stufe (`61` → `62`), Ortsnummer (`amtshaftung 7` → `8`, auch `erwartet` im Baum), Reihenfolge der beiden Merkmale von `firmenbuch` (beide `true`).
 * Test der Seite: an einer Kopie geprüft, dass „15 000“ → „25 000“ in den Fragen und im DOT, „Landesgericht“ → „Bezirksgericht“ im SVG und `.ausgeschlossen` → `.besteht` in der Übersicht jeweils rot werden.
+
+## Gate
+
+Volles Gate am 26. Dezember 2026 auf `f8acac5d1`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün; ein erster Lauf scheiterte an der Spalte karte, die Einordnung ist nachgetragen).
