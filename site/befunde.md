@@ -259,6 +259,9 @@ im Modell, keine Rechtsauskunft.
 
 ## 6. Strafe und Verwaltung
 
+- **Festnahme nach dem VStG.** Sie braucht eine Betretung auf frischer Tat und zusätzlich einen der drei Gründe (unbekannt und nicht feststellbar, Fluchtverdacht, Fortsetzen trotz Abmahnung); der Verdacht allein genügt nicht (`festnahme_braucht_frische_tat`, `drei_haftgruende`). Nach genau 24 Stunden ist die Anhaltung noch zulässig, eine Minute später nicht mehr (`anhaltung_24_stunden`). Die schriftliche Belehrung schuldet nach VwGH Ra 2025/01/0061 erst die Behörde, nicht schon das Organ (`belehrung_erst_bei_der_behoerde`).
+- **Sicherheit nach dem VStG wird nach zwölf Monaten frei, nach Erlag im Frühjahr 2020 ist das offen.** Ohne Verfallsausspruch wird sie frei (§ 37 Abs 4); am letzten Tag der Frist und wenn die Frist den Zeitraum 22. März bis 30. April 2020 berührt, rechnet das Modell nicht durch (`sicherheit_frei_nach_zwoelf_monaten`, `sicherheit_corona_offen`). Wegen unmöglicher Vollstreckung darf sie erst verfallen, wenn schon eine Strafe rechtskräftig ist (VwGH Ra 2015/02/0165, `verfall_erst_nach_rechtskraft`).
+- **§ 37a Abs 1 VStG: „§ 35 Z 1 und 2“ lässt zwei Lesarten.** Müssen beide Gründe vorliegen oder genügt einer? Liegt nur einer vor, sagt das Modell „offen“ (`vorlaeufige_sicherheit_faelle`). Ähnlich beim Verkauf beschlagnahmter Sachen (§ 39 Abs 5): Ob Beweisbedarf auch den Verkauf wegen raschen Verderbens hindert, bleibt offen (`veraeusserung_faelle`).
 - **Notwehr, Einbruch und Jugendstrafrecht.** Die Ehre ist kein notwehrfähiges Rechtsgut (§ 3 Abs 1 StGB; `ehre_nicht_notwehrfaehig`).
   Bei Notwehrüberschreitung aus Furcht oder Schrecken (§ 3 Abs 2, OGH RS0089266) bleibt eine
   Sachbeschädigung mangels Fahrlässigkeitstatbestand zwingend straflos (`asthenischer_exzess_ohne_fahrlaessigkeitsdelikt_straflos`); bei leichter fahrlässiger

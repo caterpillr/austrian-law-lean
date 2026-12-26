@@ -2198,6 +2198,7 @@ import AustrianLawLean.Fragen.Verwaltungsabgaben
 import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
 import AustrianLawLean.Fragen.VerwaltungspraxisWertpapiere
 import AustrianLawLean.Fragen.VerwaltungspraxisWohnung
+import AustrianLawLean.Fragen.Verwaltungsstrafe
 import AustrianLawLean.Fragen.Verwaltungsverfahren
 import AustrianLawLean.Fragen.Volksanwaltschaft
 import AustrianLawLean.Fragen.VolksanwaltschaftAllaussagen
@@ -4991,8 +4992,14 @@ import AustrianLawLean.VoGrG.Topographie
 import AustrianLawLean.VoGrG.Volksgruppen
 import AustrianLawLean.VolksAG.Kollegium
 import AustrianLawLean.VolksAG.Kommissionen
+import AustrianLawLean.VStG.Beschuldigte32a
+import AustrianLawLean.VStG.Festnahme34b
+import AustrianLawLean.VStG.Rechtfertigung40
+import AustrianLawLean.VStG.Sicherheit37
 import AustrianLawLean.VStG.Strafverfahren
+import AustrianLawLean.VStG.TatStrafe2
 import AustrianLawLean.VStG.Verjaehrung
+import AustrianLawLean.VStG.Zustaendigkeit25
 import AustrianLawLean.VwGG.AllgemeineBestimmungen
 import AustrianLawLean.VwGG.AufschiebendeWirkung
 import AustrianLawLean.VwGG.Aufwandersatz
