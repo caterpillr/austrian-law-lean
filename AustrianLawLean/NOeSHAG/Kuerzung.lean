@@ -208,7 +208,8 @@ example : kuerzungsende .arbeitskraft ⟨2026, 2, 1⟩ ⟨2026, 3, 1⟩ ⟨2026,
 
 /-- **Befund:** Die Kürzung endet nie vor der Mindestdauer und nie vor dem Ende der Weigerung. -/
 theorem kuerzungsende_ist_mindestende_oder_weigerungsende (art : Art) (tat beginn w : Datum) (n : Nat) (e : Datum)
-    (h : kuerzungsende art tat beginn w n = some e) : e = mindestende art beginn n ∨ (e = w ∧ Datum.lt (mindestende art beginn n) w = true) := by
+    (h : kuerzungsende art tat beginn w n = some e) :
+    (e = mindestende art beginn n ∧ Datum.lt (mindestende art beginn n) w = false) ∨ (e = w ∧ Datum.lt (mindestende art beginn n) w = true) := by
   unfold kuerzungsende at h
   split at h
   · cases h
@@ -216,7 +217,8 @@ theorem kuerzungsende_ist_mindestende_oder_weigerungsende (art : Art) (tat begin
     subst h
     split <;> simp_all
 
-example : (⟨2026, 6, 1⟩ : Datum) = mindestende .arbeitskraft ⟨2026, 3, 1⟩ 0 ∨ ((⟨2026, 6, 1⟩ : Datum) = ⟨2026, 3, 2⟩ ∧
+example : ((⟨2026, 6, 1⟩ : Datum) = mindestende .arbeitskraft ⟨2026, 3, 1⟩ 0 ∧
+    Datum.lt (mindestende .arbeitskraft ⟨2026, 3, 1⟩ 0) ⟨2026, 3, 2⟩ = false) ∨ ((⟨2026, 6, 1⟩ : Datum) = ⟨2026, 3, 2⟩ ∧
     Datum.lt (mindestende .arbeitskraft ⟨2026, 3, 1⟩ 0) ⟨2026, 3, 2⟩ = true) :=
   kuerzungsende_ist_mindestende_oder_weigerungsende .arbeitskraft ⟨2026, 2, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ 0 ⟨2026, 6, 1⟩ (by decide +kernel)
 

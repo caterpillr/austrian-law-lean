@@ -54,8 +54,6 @@ Abgefragt am 26. Dezember 2026: `ris.py judikatur "SHG AusführungsG NÖ 2020 §
 * @nicht-modelliert 20001239/p6/abs1: Grundsatz, dass Einkommen (auch im Ausland) berücksichtigt wird, in `vermoegenFolgemonat` vorausgesetzt.
 * @nicht-modelliert 20001239/p6/abs2/satz3: Geringfügige, durch den Zahlungsverkehr bedingte Abweichungen sind eine Wertung bei der Zuordnung.
 * @nicht-modelliert 20001239/p6/abs3: Verordnungsermächtigung.
-* @nicht-modelliert 20001239/p7/abs3/satz1: Von der Verwertung des selbst bewohnten Vermögens ist abzusehen, solange es dem Wohnbedarf dient;
-  das ist Tatsache und Eingabe `dientWohnbedarf`.
 * @nicht-modelliert 20001239/p8/abs3/satz2: Schutz während der Verfolgung; ob alle gebotenen Handlungen unternommen werden, ist eine Wertung ohne
   Rechenregel.
 * @nicht-modelliert 20001239/p7/abs1: Grundsatz der Verwertung, in `einzusetzen` vorausgesetzt.
@@ -121,15 +119,19 @@ inductive Gegenstand where
   /-- Z 3: Kraftfahrzeug; `erforderlich`: berufsbedingt oder aus besonderen Umständen. Ist es das nicht, gilt noch die Generalklausel des
       Satzes 1 (`notlageDroht`); der Freibetrag des Schonvermögens (Z 4) wird gesondert in `einzusetzen` abgezogen, auch bei `sonst`. -/
   | kraftfahrzeug (erforderlich notlageDroht : Wertung)
+  /-- Abs 3 Satz 1: unbewegliches Vermögen; `dientWohnbedarf`: es deckt den unmittelbaren Wohnbedarf der Person oder ihrer
+      unterhaltsberechtigten Angehörigen (Wohnvermögen). Sonst gilt die Generalklausel. -/
+  | unbeweglich (dientWohnbedarf : Bool) (notlageDroht : Wertung)
   /-- Alles andere: Die Generalklausel des Satzes 1 gilt (Notlage auslösen, verlängern, Überwindung gefährden). -/
   | sonst (notlageDroht : Wertung)
 
-/-- § 7 Abs 2: Darf die Verwertung verlangt werden?
-    @key p7/abs2/satz1-2 @key p7/abs2/z1 @key p7/abs2/z2 @key p7/abs2/z3 -/
+/-- § 7 Abs 2 und 3 Satz 1: Darf die Verwertung verlangt werden? Beim Wohnvermögen nicht, solange es dem Wohnbedarf dient.
+    @key p7/abs3/satz1 @key p7/abs2/satz1-2 @key p7/abs2/z1 @key p7/abs2/z2 @key p7/abs2/z3 -/
 def verwertungVerlangt : Gegenstand → Wertung
   | .erwerbOderKultur => .nein
   | .hausrat => .nein
   | .kraftfahrzeug erforderlich droht => Wertung.und (Wertung.nicht erforderlich) (Wertung.nicht droht)
+  | .unbeweglich dientWohnbedarf droht => if dientWohnbedarf then .nein else Wertung.nicht droht
   | .sonst droht => Wertung.nicht droht
 
 /-- § 7 Abs 3 Satz 2: Nach drei unmittelbar aufeinander folgenden Jahren ist die Ersatzforderung grundbücherlich sicherzustellen. Lesart: ab
@@ -243,7 +245,8 @@ example : (0 : Nat) ≤ 2000000 ∧ (2000000 : Nat) ≤ 0 + 2000000 :=
 example : verwertungVerlangt .erwerbOderKultur = .nein ∧ verwertungVerlangt .hausrat = .nein ∧
     verwertungVerlangt (.kraftfahrzeug .ja .nein) = .nein ∧ verwertungVerlangt (.kraftfahrzeug .nein .nein) = .ja ∧
     verwertungVerlangt (.kraftfahrzeug .nein .ja) = .nein ∧ verwertungVerlangt (.kraftfahrzeug .offen .nein) = .offen ∧ verwertungVerlangt (.sonst .ja) = .nein ∧
-    verwertungVerlangt (.sonst .nein) = .ja := by decide
+    verwertungVerlangt (.sonst .nein) = .ja ∧ verwertungVerlangt (.unbeweglich true .nein) = .nein ∧
+    verwertungVerlangt (.unbeweglich false .nein) = .ja ∧ verwertungVerlangt (.unbeweglich false .offen) = .offen := by decide
 
 /-- Beginn 1. März 2026: am 28. Februar 2029 noch keine Sicherstellung, am 1. März 2029 ja. -/
 example : sicherstellungFaellig ⟨2026, 3, 1⟩ ⟨2029, 2, 28⟩ true true = false ∧

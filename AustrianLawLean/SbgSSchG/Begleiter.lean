@@ -40,6 +40,8 @@ Abfrage im RIS am 26. Dezember 2026: Normsuche ‚SchischulG Slbg‘ (VwGH 29 Re
 
 * § 23 Abs 1 Satz 1 (Schriftform), Abs 2 (Stellungnahmen, Standort, Ausfertigungen), Abs 2a Satz 3 und 4 (Zustellung ins
   Ausland), Abs 3 (Verzeichnis). Die Fiktion nach Abs 2a ist `SbgSSchG.Erloeschen.giltAlsErteilt`.
+* § 22 Abs 2 letzter Satz und § 26b (Anerkennung von Ausbildungen und Berufspraxis nach § 21a): Eine anerkannte Ausbildung
+  oder Praxis gehört zu den Eingaben von `Bewerber`.
 * § 4 Abs 2 Satz 2 (§§ 13 Abs 3 und 14 gelten für die Ausgenommenen sinngemäß). Ob die Anzeige nach § 3 Abs 3 erstattet
   ist, gehört zur Wertung `ausnahme`.
 * § 24 Abs 2 (persönliche Ausübung), Abs 4 (Rücksicht), Abs 5 (Hilfeleistung).

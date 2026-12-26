@@ -79,7 +79,8 @@ def geschaeftsfuehrerGenuegt (tag : Datum) (g : Geschaeftsfuehrer) : Option Wert
   else some (und (ofBool (g.stellung != .sonstige && g.zugestimmt)) (und g.anordnungsbefugnis g.par3))
 
 /-- § 3a Abs 4 Satz 1: Darf ein Bewilligungsinhaber nach Gründung oder Umgründung einer Gesellschaft weiter ausüben?
-    Wenn die Voraussetzungen nach Abs 2 vorliegen.
+    Wenn die Voraussetzungen nach Abs 2 vorliegen. **Lesart:** ‚Der Geschäftsführer‘ des Abs 2 ist der des Abs 1, er muss also auch
+    die persönlichen Voraussetzungen (§ 3) erfüllen; fehlen sie, hat die Behörde nach Satz 3 zu untersagen.
 
     @key 10000216/p3a/abs4/satz1 -/
 def weiterNachUmgruendung (tag : Datum) (bewilligungsinhaber : Bool) (g : Geschaeftsfuehrer) : Option Wertung :=
