@@ -39,7 +39,8 @@ Modelliert ist die Fassung für Verfahren, die ab dem 21. August 2018 eingeleite
 ## Lesarten
 
 * Das Gesetz ersetzt nur die Hälfte der Gebühr, anders als die Gesetze in Kärnten, Salzburg, dem Burgenland und der
-  Steiermark, die die ganze Gebühr ersetzen.
+  Steiermark, die die ganze Gebühr ersetzen. Auch beim Bund gilt die ganze Gebühr (§ 341 Abs 1 BVergG
+  2018: Ersatz der entrichteten Gebühren, ohne Halbierung).
 * Abs 2 (Klaglosstellung) nennt „die Gebühr“ ohne Antragsart. Für die Gebühr der einstweiligen Verfügung ist daher bei
   Klaglosstellung offen, ob sie ohne die Voraussetzungen des Abs 3 halb zu ersetzen ist.
 * **Zurückziehung nach Klaglosstellung** (`vbg_rueckzug_nach_klaglosstellung`): Abs 1 (Hälfte vom Gericht) und Abs 2 (Hälfte
@@ -54,6 +55,13 @@ Modelliert ist die Fassung für Verfahren, die ab dem 21. August 2018 eingeleite
 ## Rechtsprechung
 
 Abgefragt am 26. Dezember 2026 (VwGH und Lvwg, Normtreffer ‚LVergNG Vlbg §23‘ und ‚§24‘): keine Treffer.
+
+EuGH 14. Juli 2022, C-274/21 und C-275/21 (EPIC Financial Consulting), Spruchpunkt 6: Art. 47 der Charta steht einer Regelung
+entgegen, nach der bei einem Verfahren ohne vorherige Bekanntmachung »Pauschalgebühren in nicht absehbarer Höhe zu entrichten«
+sind. Spruchpunkt 5 betrifft Ermittlungen zur Gebühr vor der Entscheidung über den Eilantrag. Die Vergabegebührenverordnung
+2018 (§ 2) staffelt nach Art des Verfahrens und des Auftrags; eine Ersatzregel wie § 340 Abs 6 BVergG 2018 für unbekannte
+Angaben haben wir darin nicht gefunden. Ob die Höhe bei einem Verfahren ohne Bekanntmachung vorhersehbar ist, ist damit
+zweifelhaft; entschieden haben wir das nicht.
 
 ## Befunde
 
@@ -84,10 +92,11 @@ def gebuehrenpflichtig : Antragsart → Option Bool
   | .nachpruefung | .einstweiligeVerfuegung | .feststellung => some true
   | .verfahrenshilfe | .ueberfuehrung | .erstreckung | .unwirksamerklaerung => some false
 
-/-- § 23 Abs 3 und 4: Hält ein Gebührensatz von `satz` Euro den Höchstbetrag von 3.800 Euro ein? `indexiert`: Der Satz ist nach
-Abs 4 an den Verbraucherpreisindex angepasst; dann ist ein höherer Satz offen. -/
-def gebuehrZulaessig (satz : Nat) (indexiert : Bool) : Wertung.Wertung :=
-  if satz ≤ 3800 then .ja else if indexiert then .offen else .nein
+/-- § 23 Abs 3 Satz 2 und Abs 4: Hält ein Gebührensatz von `satz` Euro den Höchstbetrag von 3.800 Euro ein? `indexiert`: Der Satz
+ist nach Abs 4 an den Verbraucherpreisindex angepasst; dann ist ein höherer Satz offen. Ob der Satz auch nach Abs 3 Satz 3
+sachlich abgestuft ist, prüft die Funktion nicht. `none` vor dem Geltungsbeginn. -/
+def haeltHoechstbetrag (eingeleitet : Datum) (satz : Nat) (indexiert : Bool) : Option Wertung.Wertung :=
+  abInkraft Nachpruefung.inkraft eingeleitet (if satz ≤ 3800 then .ja else if indexiert then .offen else .nein)
 
 /-- Die Hälfte eines Satzes in Euro, in Cent. -/
 def haelfte (satz : Nat) : Nat := satz * 50
@@ -119,12 +128,14 @@ def ersatzWertung (l : Lage) : Wertung.Wertung :=
 def ersatz (eingeleitet : Datum) (l : Lage) : Option Wertung.Wertung :=
   abInkraft Nachpruefung.inkraft eingeleitet (ersatzWertung l)
 
-/-- § 24 Abs 2 und 4: was der Auftraggeber für den Hauptantrag ersetzt, in Cent. `none`: offen. -/
-def ersatzCent (l : Lage) (satz : Nat) : Option Nat :=
-  match ersatzWertung l with
-  | .ja => some (haelfte satz)
-  | .nein => some 0
-  | .offen => none
+/-- § 24 Abs 2 und 4: was der Auftraggeber für den Hauptantrag ersetzt, in Cent. `none` vor dem Geltungsbeginn, `some none`:
+offen. -/
+def ersatzCent (eingeleitet : Datum) (l : Lage) (satz : Nat) : Option (Option Nat) :=
+  abInkraft Nachpruefung.inkraft eingeleitet
+    (match ersatzWertung l with
+     | .ja => some (haelfte satz)
+     | .nein => some 0
+     | .offen => none)
 
 /-- § 24 Abs 3 (und Abs 2): Ersatz der Hälfte der Gebühr des Antrags auf einstweilige Verfügung. Bei Klaglosstellung ohne die
 Voraussetzungen des Abs 3 offen. -/
@@ -142,18 +153,22 @@ def mutwillenHoechst (eingeleitet : Datum) (konzession : Bool) (auftragswertCent
     (mutwillenHoechstCent auftragswertCent (if konzession then 4000000 else 2000000))
 
 /-- Der Auftraggeber ersetzt für den Hauptantrag in keiner Lage mehr als die halbe Gebühr (wo der Ersatz offen ist, gibt es keinen Betrag). -/
-theorem vbg_ersatz_nur_haelfte (l : Lage) (satz c : Nat) (h : ersatzCent l satz = some c) : c * 2 ≤ satz * 100 := by
-  unfold ersatzCent haelfte at h
-  split at h <;> simp at h <;> omega
+theorem vbg_ersatz_nur_haelfte (t : Datum) (l : Lage) (satz c : Nat) (h : ersatzCent t l satz = some (some c)) :
+    c * 2 ≤ satz * 100 := by
+  unfold ersatzCent abInkraft haelfte at h
+  split at h
+  · split at h <;> simp at h <;> omega
+  · simp at h
 
 /-- Klaglos gestellt und zurückgezogen: die Hälfte vom Gericht und, bei feststehenden Voraussetzungen, die Hälfte vom
 Auftraggeber. -/
 theorem vbg_rueckzug_nach_klaglosstellung :
     rueckerstattung ⟨2026, 1, 5⟩ true 3800 = some 190000 ∧
-    ersatzCent ⟨true, false, false, .ja, .ja⟩ 3800 = some 190000 ∧
-    ersatzCent ⟨true, false, false, .offen, .offen⟩ 3800 = none ∧
-    ersatzCent ⟨false, true, false, .offen, .offen⟩ 3800 = some 190000 ∧
-    ersatzCent ⟨false, false, false, .offen, .offen⟩ 3800 = some 0 := by decide +kernel
+    ersatzCent ⟨2026, 1, 5⟩ ⟨true, false, false, .ja, .ja⟩ 3800 = some (some 190000) ∧
+    ersatzCent ⟨2026, 1, 5⟩ ⟨true, false, false, .offen, .offen⟩ 3800 = some none ∧
+    ersatzCent ⟨2026, 1, 5⟩ ⟨false, true, false, .offen, .offen⟩ 3800 = some (some 190000) ∧
+    ersatzCent ⟨2026, 1, 5⟩ ⟨false, false, false, .offen, .offen⟩ 3800 = some (some 0) ∧
+    ersatzCent ⟨2018, 8, 20⟩ ⟨false, true, false, .offen, .offen⟩ 3800 = none := by decide +kernel
 
 /-- Ohne Klaglosstellung gibt es bei festgestellter Chancenlosigkeit nichts, auch nicht für die einstweilige Verfügung. -/
 theorem keine_chance_kein_ersatz (l : Lage) (h : l.keineChanceFestgestellt = true) (k : l.klaglos = false) (erlassen : Bool) :
@@ -162,7 +177,8 @@ theorem keine_chance_kein_ersatz (l : Lage) (h : l.keineChanceFestgestellt = tru
 
 /-- Ein indexierter Satz über 3.800 Euro ist offen, ein nicht angepasster unzulässig; 3.800 Euro selbst sind zulässig. -/
 theorem vbg_hoechstbetrag_indexiert_offen :
-    gebuehrZulaessig 3800 false = .ja ∧ gebuehrZulaessig 3801 false = .nein ∧ gebuehrZulaessig 3801 true = .offen := by
+    haeltHoechstbetrag ⟨2026, 1, 5⟩ 3800 false = some .ja ∧ haeltHoechstbetrag ⟨2026, 1, 5⟩ 3801 false = some .nein ∧
+    haeltHoechstbetrag ⟨2026, 1, 5⟩ 3801 true = some .offen ∧ haeltHoechstbetrag ⟨2018, 8, 20⟩ 3800 false = none := by
   decide +kernel
 
 example :

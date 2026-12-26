@@ -25,7 +25,8 @@ Zitate (wörtlich, Auszüge):
 ## Geltungsbeginn
 Seit 1. Jänner 2021; davor `none`. § 27 Abs 1 lautete bis 30. April 2023 (`LKT40015166`): „Leistungen nach diesem Gesetz setzen
 einen Antrag voraus, sind aber auch ohne einen solchen anzubieten“. § 14 (Heizzuschuss), den § 27 Abs 3 noch nennt, ist seit
-1. April 2025 entfallen (`LKT40019898`); nach Art. V Abs. 3 LGBl. Nr. 82/2024 gilt für anhängige Verfahren die frühere Fassung.
+1. April 2025 entfallen (`LKT40019898`); nach Art. V Abs. 3 LGBl. Nr. 82/2024 gilt für anhängige Verfahren die frühere Fassung,
+also auch deren § 27 Abs 3. Der Verweis in der heutigen Fassung hat daher keinen Anwendungsfall.
 
 ## Rechtsprechung
 Abgefragt am 26. 12. 2026 unter „SHG Krnt 2021“ beim LVwG Kärnten: §§ 22 und 27 keine Treffer; § 31 zwei Treffer:
@@ -34,9 +35,9 @@ Mandatsbescheid sagen die modellierten Regeln dort nichts anderes.
 
 ## Befunde
 * **§ 27 Abs 3 nennt weiter Anträge auf Leistungen nach § 14, obwohl § 14 seit 1. April 2025 entfallen ist.** Das Modell gibt für
-  Anträge ab diesem Tag an, dass es die Leistung nicht mehr gibt (`paragraph14_weg`); die Verweisung läuft seither für neue
-  Anträge leer.
-* **Seit 1. Mai 2023 kann ein Verfahren auch ohne Antrag von Amts wegen laufen (`einleitung_fassung`):** vorher setzte das Gesetz
+  Anträge ab diesem Tag an, dass es die Leistung nicht mehr gibt (`paragraph14_weg`); anhängige Verfahren laufen nach der früheren
+  Fassung.
+* **Seit 1. Mai 2023 kann ein Verfahren auch ohne Antrag von Amts wegen laufen (`antragOderAmtswegig_fassung`):** vorher setzte das Gesetz
   einen Antrag voraus und verlangte nur, die Leistung anzubieten.
 
 ## Nicht modelliert
@@ -45,10 +46,11 @@ Mandatsbescheid sagen die modellierten Regeln dort nichts anderes.
 * Die Weiterleitung selbst, die Form der Anzeige, das Verfahren des § 57 AVG (Vorstellung) gegen den Mandatsbescheid.
 * § 31 Abs 3 (Auflagen, Bedingungen, Befristungen: nur „kann“), der Inhalt des Hilfeplans und seine Überprüfung in
   „angemessenen Abständen“ (§ 22 Abs 1).
+* § 22 Abs 1 Satz 3: Bei Änderungen des Hilfebedarfs oder wenn andere Maßnahmen nötig sind, ist ein neuer Plan auszuarbeiten.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 21 Abs 9, 22, 27, 31 Abs 1, 4, 5 K-SHG 2021 (Antrag, Soforthilfe, Bescheid, Hilfeplan) | `einleitung_fassung`, `bescheid_pflicht_ausnahme`
+-- Modultabelle: §§ 21 Abs 9, 22, 27, 31 Abs 1, 4, 5 K-SHG 2021 (Antrag, Soforthilfe, Bescheid, Hilfeplan) | `antragOderAmtswegig_fassung`, `bescheid_pflicht_ausnahme`
 namespace AustrianLawLean.KtnSHG.Antrag
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Fristende
@@ -61,10 +63,11 @@ structure Anlauf where
   gefahrInVerzug : Bool
   mangelndeGeschaeftsfaehigkeit : Bool
 
-/-- § 27 Abs 1: Kann eine Leistung gewährt werden? Bis 30. April 2023 nur auf Antrag (angeboten werden musste sie auch sonst).
+/-- § 27 Abs 1: Darf auf Antrag oder von Amts wegen vorgegangen werden? Ob die Leistung zusteht (§§ 6 und 7), prüft die Funktion
+    nicht. Bis 30. April 2023 nur auf Antrag (angeboten werden musste sie auch sonst).
     Seit 1. Mai 2023 auf Antrag oder mit Zustimmung von Amts wegen; die Zustimmung gilt bei Gefahr in Verzug oder mangelnder
     Geschäftsfähigkeit als gegeben. `none` vor 2021. -/
-def einleitung (stichtag : Datum) (a : Anlauf) : Option Bool :=
+def antragOderAmtswegig (stichtag : Datum) (a : Anlauf) : Option Bool :=
   (fassung stichtag).map (fun f =>
     if f = .stamm then a.antrag
     else a.antrag || a.zustimmungAmtswegig || a.gefahrInVerzug || a.mangelndeGeschaeftsfaehigkeit)
@@ -73,22 +76,22 @@ def einleitung (stichtag : Datum) (a : Anlauf) : Option Bool :=
 def musterAnlauf : Anlauf :=
   { antrag := false, zustimmungAmtswegig := false, gefahrInVerzug := false, mangelndeGeschaeftsfaehigkeit := false }
 
-theorem einleitung_fassung :
-    einleitung ⟨2023, 4, 30⟩ { musterAnlauf with zustimmungAmtswegig := true } = some false ∧
-    einleitung ⟨2023, 5, 1⟩ { musterAnlauf with zustimmungAmtswegig := true } = some true ∧
-    einleitung ⟨2023, 4, 30⟩ { musterAnlauf with gefahrInVerzug := true } = some false ∧
-    einleitung ⟨2023, 5, 1⟩ { musterAnlauf with gefahrInVerzug := true } = some true ∧
-    einleitung ⟨2023, 5, 1⟩ { musterAnlauf with mangelndeGeschaeftsfaehigkeit := true } = some true ∧
-    einleitung ⟨2026, 1, 1⟩ musterAnlauf = some false ∧ einleitung ⟨2026, 1, 1⟩ { musterAnlauf with antrag := true } = some true := by
+theorem antragOderAmtswegig_fassung :
+    antragOderAmtswegig ⟨2023, 4, 30⟩ { musterAnlauf with zustimmungAmtswegig := true } = some false ∧
+    antragOderAmtswegig ⟨2023, 5, 1⟩ { musterAnlauf with zustimmungAmtswegig := true } = some true ∧
+    antragOderAmtswegig ⟨2023, 4, 30⟩ { musterAnlauf with gefahrInVerzug := true } = some false ∧
+    antragOderAmtswegig ⟨2023, 5, 1⟩ { musterAnlauf with gefahrInVerzug := true } = some true ∧
+    antragOderAmtswegig ⟨2023, 5, 1⟩ { musterAnlauf with mangelndeGeschaeftsfaehigkeit := true } = some true ∧
+    antragOderAmtswegig ⟨2026, 1, 1⟩ musterAnlauf = some false ∧ antragOderAmtswegig ⟨2026, 1, 1⟩ { musterAnlauf with antrag := true } = some true := by
   decide
 
 /-- Ein Antrag genügt in jeder Fassung. -/
-theorem ktn_antrag_genuegt (s : Datum) (a : Anlauf) (h : a.antrag = true) : einleitung s a = (fassung s).map (fun _ => true) := by
-  unfold einleitung; cases fassung s with
+theorem ktn_antrag_genuegt (s : Datum) (a : Anlauf) (h : a.antrag = true) : antragOderAmtswegig s a = (fassung s).map (fun _ => true) := by
+  unfold antragOderAmtswegig; cases fassung s with
   | none => rfl
   | some f => simp [h]
 
-example : einleitung ⟨2021, 6, 1⟩ { musterAnlauf with antrag := true } = some true := by decide
+example : antragOderAmtswegig ⟨2021, 6, 1⟩ { musterAnlauf with antrag := true } = some true := by decide
 
 /-- Wo der Antrag eingebracht wird (§ 27 Abs 2). `imSprengel` = die Person hält sich im Wirkungsbereich der Stelle auf;
     nur dann ist es eine der in Abs 2 genannten Stellen. -/

@@ -53,6 +53,13 @@ Abgefragt am 26. Dezember 2026 (VwGH und Lvwg, Normtreffer ‚LVergRG Krnt 2018 
 beim VwGH keine Rechtssätze; beim LVwG Kärnten 4, 5 und 10 Entscheidungen; sie wurden nur nach Stichworten (klaglos, zweckentsprechend, Prozentsätze) durchsucht, nicht gelesen. Zum Ersatz wegen Klaglosstellung
 führt nur die Salzburger Rechtsprechung des VwGH weiter (`LandesVergabe.Gebuehren`).
 
+EuGH 14. Juli 2022, C-274/21 und C-275/21 (EPIC Financial Consulting), Spruchpunkt 6: Art. 47 der Charta steht einer Regelung
+entgegen, nach der bei einem Verfahren ohne vorherige Bekanntmachung »Pauschalgebühren in nicht absehbarer Höhe zu entrichten«
+sind. Spruchpunkt 5 betrifft Ermittlungen zur Gebühr vor der Entscheidung über den Eilantrag. Die Kärntner Vergabe-Pauschalgebührenverordnung – K-VPV 2019 (§§ 1 und 2) staffelt nach Art
+des Verfahrens und des Auftrags und nach dem Auftragswert im Vielfachen des Schwellenwerts; eine
+Ersatzregel wie § 340 Abs 6 BVergG 2018 für unbekannte Angaben haben wir darin nicht gefunden. Ob die Höhe bei einem Verfahren
+ohne Bekanntmachung vorhersehbar ist, ist damit zweifelhaft; entschieden haben wir das nicht.
+
 ## Befunde
 
 * **Mutwillensstrafe bei Konzessionen (`ktn_deckel_ohne_unterscheidung`):** In Kärnten bleibt es bei 20.000 Euro.

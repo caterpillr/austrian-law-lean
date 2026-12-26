@@ -48,6 +48,13 @@ Gebühr der einstweiligen Verfügung ist bei Klaglosstellung hypothetisch zu pr�
 wäre. ECLI:AT:VWGH:2023:RO2021040036.J02 und `.J05`: Ursächlichkeit und Notwendigkeit (`LandesVergabe.Gebuehren`).
 Abgefragt am 26. Dezember 2026 (VwGH und Lvwg, Normtreffer ‚LVergKG Slbg 2018 §10‘ und ‚§11‘).
 
+EuGH 14. Juli 2022, C-274/21 und C-275/21 (EPIC Financial Consulting), Spruchpunkt 6: Art. 47 der Charta steht einer Regelung
+entgegen, nach der bei einem Verfahren ohne vorherige Bekanntmachung »Pauschalgebühren in nicht absehbarer Höhe zu entrichten«
+sind. Spruchpunkt 5 betrifft Ermittlungen zur Gebühr vor der Entscheidung über den Eilantrag. Die Salzburger Vergabekontrollgebühren-Verordnung 2018 (§ 1) staffelt nach Art des
+Verfahrens und des Auftrags; eine
+Ersatzregel wie § 340 Abs 6 BVergG 2018 für unbekannte Angaben haben wir darin nicht gefunden. Ob die Höhe bei einem Verfahren
+ohne Bekanntmachung vorhersehbar ist, ist damit zweifelhaft; entschieden haben wir das nicht.
+
 ## Befunde
 
 * **Drei Stufen (`sbg_zurueckziehen_stufen`):** Zurückgezogen wird vor der Kundmachung der Verhandlung nur die Hälfte, danach

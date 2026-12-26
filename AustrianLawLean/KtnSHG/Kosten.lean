@@ -112,7 +112,7 @@ structure Gemeinde where
 def gewicht (g : Gemeinde) : Rat := (1 + g.faktor) / 2 * (g.volkszahl : Rat)
 
 /-- Bei gleicher, positiver Volkszahl zählt die finanzstärkere Gemeinde mehr. -/
-theorem gewicht_monoton (a b : Rat) (n : Nat) (h : a < b) (hn : 0 < n) : gewicht ⟨a, n⟩ < gewicht ⟨b, n⟩ := by
+theorem ktn_gewicht_monoton (a b : Rat) (n : Nat) (h : a < b) (hn : 0 < n) : gewicht ⟨a, n⟩ < gewicht ⟨b, n⟩ := by
   unfold gewicht
   have hn' : (0 : Rat) < (n : Rat) := by exact_mod_cast hn
   refine Rat.mul_lt_mul_of_pos_right ?_ hn'

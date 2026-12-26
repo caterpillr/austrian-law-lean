@@ -28,13 +28,23 @@ Vergabeverfahren ist das StVergRG 2012 anzuwenden (§ 36): kein Ergebnis für fr
 
 ## Lesarten
 
-* Das Gesetz sieht keine ermäßigte Gebühr und keine Rückerstattung bei Zurückziehung vor; das Modell führt dazu nichts.
+* Das Gesetz selbst sieht keine ermäßigte Gebühr und keine Rückerstattung bei Zurückziehung vor. Die Verordnung tut es aber:
+  Nach § 3 Abs 5 der Steiermärkischen Vergabe-Pauschalgebührenverordnung 2018 werden bei Zurückziehung vor der mündlichen
+  Verhandlung (ohne Verhandlung: vor der Entscheidung) 25 % der entrichteten Gebühr zurückerstattet; § 3 Abs 1 bis 4 ermäßigt
+  die Gebühr für die einstweilige Verfügung und weitere Anträge. Die Verordnung ist nicht modelliert.
 * § 31 Abs 2 Z 2 nennt nicht den Fall ‚im Fall der Klaglosstellung abzuweisen gewesen wäre‘ (anders Kärnten und Salzburg).
 
 ## Rechtsprechung
 
 Abgefragt am 26. Dezember 2026 (VwGH und Lvwg, Normtreffer ‚LVergRG Stmk 2018 §30‘ und ‚§31‘): keine Treffer. Die
 Übertragung der Salzburger Rechtsprechung zur Klaglosstellung ist eine **Analogie** (`LandesVergabe.Gebuehren`).
+
+EuGH 14. Juli 2022, C-274/21 und C-275/21 (EPIC Financial Consulting), Spruchpunkt 6: Art. 47 der Charta steht einer Regelung
+entgegen, nach der bei einem Verfahren ohne vorherige Bekanntmachung »Pauschalgebühren in nicht absehbarer Höhe zu entrichten«
+sind. Spruchpunkt 5 betrifft Ermittlungen zur Gebühr vor der Entscheidung über den Eilantrag. Die Steiermärkische Vergabe-Pauschalgebührenverordnung 2018 (§§ 1 und 2) staffelt nach
+Art des Verfahrens und des Auftrags und nach dem Auftragswert im Vielfachen des Schwellenwerts; eine
+Ersatzregel wie § 340 Abs 6 BVergG 2018 für unbekannte Angaben haben wir darin nicht gefunden. Ob die Höhe bei einem Verfahren
+ohne Bekanntmachung vorhersehbar ist, ist damit zweifelhaft; entschieden haben wir das nicht.
 
 ## Nicht modelliert
 

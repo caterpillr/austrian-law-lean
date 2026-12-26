@@ -24,9 +24,10 @@ Abgefragt am 26. 12. 2026 unter „SHG Krnt 2021“ beim LVwG Kärnten.
   Chancengleichheitsgesetz vor (Vorrang nicht modelliert). Nach KLVwG-94/5/2022 ist § 10 K-SHG auch im Rahmen des K-ChG anzuwenden.
 
 ## Befunde
-* **Wer wegen eines gesetzlich erlaubten Zugriffs Dritter unter das Sozialhilfeniveau fällt, hat nach dem Wortlaut keine soziale
-  Notlage (`zugriff_keine_notlage`).** Ob das auch für den Teil des Bedarfs gilt, der auch ohne den Zugriff offen wäre, sagt
-  § 7 nicht; das Modell nimmt den Zugriff als Tatsache für die ganze Situation.
+* **Wer nur wegen eines gesetzlich erlaubten Zugriffs Dritter unter das Sozialhilfeniveau fällt, hat keine soziale Notlage
+  (`nur_zugriff_keine_notlage`).**
+* **Fehlt auch ohne den Zugriff etwas, ist es offen (`zugriff_sonst_offen`):** § 7 Abs 1 Satz 2 sagt nicht, ob der erlaubte
+  Zugriff dann die Notlage für den ganzen Bedarf ausschließt. **Lesart** (nicht gewählt): Er schließt sie ganz aus.
 * **Die Befreiung vom Einsatz der Arbeitskraft (§ 10 Abs 5) sagt nichts über die Maßnahmen zur Integration, die § 7 Abs 2 Z 3
   daneben nennt:** Fehlt dort die Bereitschaft, bleibt das Ergebnis offen (`befreit_und_integration`).
 
@@ -38,7 +39,7 @@ Abgefragt am 26. 12. 2026 unter „SHG Krnt 2021“ beim LVwG Kärnten.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 7, 10 Abs 1 bis 4 K-SHG 2021 (soziale Notlage, Subsidiarität, Arbeitsbereitschaft) | `zugriff_keine_notlage`, `befreit_und_integration`
+-- Modultabelle: §§ 7, 10 Abs 1 bis 4 K-SHG 2021 (soziale Notlage, Subsidiarität, Arbeitsbereitschaft) | `nur_zugriff_keine_notlage`, `befreit_und_integration`
 namespace AustrianLawLean.KtnSHG.Notlage
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.KtnSHG.Fassungen
@@ -51,6 +52,8 @@ structure Lage where
   andereVorsorge : Wertung
   /-- Abs 1 Satz 2: andere Gesetze lassen für diese Situation Zugriffe Dritter unter das Leistungsniveau zu (etwa eine Exekution). -/
   zugriffZugelassen : Wertung
+  /-- Ist der Bedarf nur wegen dieser Zugriffe ungedeckt (ohne sie wäre er gedeckt)? -/
+  nurWegenZugriffUngedeckt : Wertung
   /-- Abs 2 Z 2: Ansprüche gegen Dritte werden nach Maßgabe des Gesetzes verfolgt. -/
   anspruecheVerfolgt : Wertung
   /-- Abs 2 Z 3, § 10 Abs 1: Bereitschaft zum zumutbaren Einsatz der Arbeitskraft samt arbeitsmarktbezogenen Leistungen. -/
@@ -60,9 +63,17 @@ structure Lage where
   /-- Abs 2 Z 3 letzter Teil: Bereitschaft zu den erforderlichen Maßnahmen zur Integration. -/
   integrationBereit : Wertung
 
+/-- § 7 Abs 1 Satz 2, zweiter Fall: `ja` = der Zugriff schließt die Notlage nicht aus. Ohne zugelassenen Zugriff nicht; kommt die
+    Lücke nur vom zugelassenen Zugriff, schließt er aus; sonst sagt der Satz es nicht (`offen`). -/
+def keinAusschlussDurchZugriff : Wertung → Wertung → Wertung
+  | .nein, _ => ja
+  | .ja, .ja => nein
+  | _, _ => offen
+
 /-- § 7 Abs 1: soziale Notlage. `none` vor 2021. -/
 def sozialeNotlage (stichtag : Datum) (l : Lage) : Option Wertung :=
-  (fassung stichtag).map (fun _ => und l.bedarfUngedeckt (und (nicht l.andereVorsorge) (nicht l.zugriffZugelassen)))
+  (fassung stichtag).map (fun _ => und l.bedarfUngedeckt (und (nicht l.andereVorsorge)
+    (keinAusschlussDurchZugriff l.zugriffZugelassen l.nurWegenZugriffUngedeckt)))
 
 /-- § 7 Abs 2 Z 3 mit § 10 Abs 1 und 5: Ist die Bereitschaft gegeben? Wer befreit ist, braucht keine Arbeitsbereitschaft. Ob die
     Befreiung auch die Maßnahmen zur Integration ergreift, sagt das Gesetz nicht: Fehlt dort die Bereitschaft, ist das Ergebnis
@@ -83,21 +94,35 @@ def ungedeckt (bedarfCent mittelCent : Nat) : Nat := bedarfCent - mittelCent
 
 /-- Muster: alle Voraussetzungen erfüllt, ohne Befreiung. -/
 def musterLage : Lage :=
-  { bedarfUngedeckt := ja, andereVorsorge := nein, zugriffZugelassen := nein, anspruecheVerfolgt := ja, arbeitBereit := ja,
-    befreit := nein, integrationBereit := ja }
+  { bedarfUngedeckt := ja, andereVorsorge := nein, zugriffZugelassen := nein, nurWegenZugriffUngedeckt := nein,
+    anspruecheVerfolgt := ja, arbeitBereit := ja, befreit := nein, integrationBereit := ja }
 
 theorem ktn_muster_voraussetzungen : voraussetzungen ⟨2026, 1, 1⟩ musterLage = some ja ∧ voraussetzungen ⟨2020, 12, 31⟩ musterLage = none := by
   decide
 
-/-- Ein zugelassener Zugriff schließt die Notlage aus, gleich wie ungedeckt der Bedarf ist. -/
-theorem zugriff_keine_notlage (s : Datum) (l : Lage) (h : l.zugriffZugelassen = ja) :
-    sozialeNotlage s l = (fassung s).map (fun _ => nein) := by
-  simp only [sozialeNotlage, h]
+/-- Kommt die Lücke nur von einem zugelassenen Zugriff, liegt keine Notlage vor. -/
+theorem nur_zugriff_keine_notlage (s : Datum) (l : Lage) (h : l.zugriffZugelassen = ja)
+    (k : l.nurWegenZugriffUngedeckt = ja) : sozialeNotlage s l = (fassung s).map (fun _ => nein) := by
+  simp only [sozialeNotlage, h, k, keinAusschlussDurchZugriff]
   cases fassung s <;> cases l.bedarfUngedeckt <;> cases l.andereVorsorge <;> rfl
 
-example : sozialeNotlage ⟨2026, 1, 1⟩ { musterLage with zugriffZugelassen := ja } = some nein := by decide
+/-- Fehlt auch ohne den Zugriff etwas (oder ist das unklar), bleibt das Ergebnis bei ungedecktem Bedarf und ohne andere Vorsorge
+    offen. -/
+theorem zugriff_sonst_offen (s : Datum) (l : Lage) (h : l.zugriffZugelassen = ja) (k : l.nurWegenZugriffUngedeckt ≠ ja)
+    (b : l.bedarfUngedeckt = ja) (v : l.andereVorsorge = nein) :
+    sozialeNotlage s l = (fassung s).map (fun _ => offen) := by
+  have z : keinAusschlussDurchZugriff l.zugriffZugelassen l.nurWegenZugriffUngedeckt = offen := by
+    rw [h]
+    cases hk : l.nurWegenZugriffUngedeckt <;> first | (exact absurd hk k) | rfl
+  simp only [sozialeNotlage, z, b, v]
+  cases fassung s <;> rfl
+
+example : sozialeNotlage ⟨2026, 1, 1⟩ { musterLage with zugriffZugelassen := ja, nurWegenZugriffUngedeckt := ja } = some nein := by decide
+example : sozialeNotlage ⟨2026, 1, 1⟩ { musterLage with zugriffZugelassen := ja } = some offen := by decide
 example : sozialeNotlage ⟨2026, 1, 1⟩ { musterLage with andereVorsorge := ja } = some nein := by decide
-example : sozialeNotlage ⟨2026, 1, 1⟩ { musterLage with zugriffZugelassen := offen } = some offen := by decide
+example : sozialeNotlage ⟨2026, 1, 1⟩ { musterLage with zugriffZugelassen := offen, nurWegenZugriffUngedeckt := ja } = some offen := by
+  decide
+example : sozialeNotlage ⟨2026, 1, 1⟩ { musterLage with nurWegenZugriffUngedeckt := ja } = some ja := by decide
 example : sozialeNotlage ⟨2026, 1, 1⟩ { musterLage with bedarfUngedeckt := nein, andereVorsorge := offen } = some nein := by decide
 
 /-- Ohne Befreiung zählt die fehlende Arbeitsbereitschaft; mit Befreiung nicht. Die fehlende Bereitschaft zur Integration schließt
@@ -118,12 +143,13 @@ inductive Massstab where
   deriving DecidableEq, Repr
 
 /-- § 10 Abs 2: Bei Bezug von Arbeitslosengeld dessen Kriterien, sonst jene der Notstandshilfe (auch ohne jeden Bezug aus der
-    Arbeitslosenversicherung). -/
-def massstab (bezugArbeitslosengeld : Bool) : Massstab :=
-  if bezugArbeitslosengeld then .arbeitslosengeld else .notstandshilfe
+    Arbeitslosenversicherung). `none` vor 2021. -/
+def massstab (stichtag : Datum) (bezugArbeitslosengeld : Bool) : Option Massstab :=
+  (fassung stichtag).map (fun _ => if bezugArbeitslosengeld then .arbeitslosengeld else .notstandshilfe)
 
-/-- Ausgewiesen: beide Fälle. -/
-theorem massstab_faelle : massstab true = .arbeitslosengeld ∧ massstab false = .notstandshilfe := ⟨rfl, rfl⟩
+/-- Ausgewiesen: beide Fälle und vor 2021. -/
+theorem massstab_faelle : massstab ⟨2026, 1, 1⟩ true = some .arbeitslosengeld ∧
+    massstab ⟨2026, 1, 1⟩ false = some .notstandshilfe ∧ massstab ⟨2020, 12, 31⟩ true = none := by decide
 
 /-- § 10 Abs 4: Darf die Behörde im Bescheid arbeitsqualifizierende Maßnahmen vorsehen? Eine Befugnis, kein Anspruch.
     `vermittelbarkeit` = die Maßnahme ermöglicht oder erhöht die Vermittelbarkeit am Arbeitsmarkt. `befreit`: vom Einsatz der Arbeitskraft befreit (§ 10 Abs 5);

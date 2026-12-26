@@ -49,6 +49,13 @@ Ergebnis (§ 25 Abs 4).
 Abgefragt am 26. Dezember 2026 (VwGH und Lvwg, Normtreffer ‚LVergRG Bgld 2006 §22‘ und ‚§23‘): keine Treffer. Die
 Übertragung der Salzburger Rechtsprechung zur Klaglosstellung ist eine **Analogie** (`LandesVergabe.Gebuehren`).
 
+EuGH 14. Juli 2022, C-274/21 und C-275/21 (EPIC Financial Consulting), Spruchpunkt 6: Art. 47 der Charta steht einer Regelung
+entgegen, nach der bei einem Verfahren ohne vorherige Bekanntmachung »Pauschalgebühren in nicht absehbarer Höhe zu entrichten«
+sind. Spruchpunkt 5 betrifft Ermittlungen zur Gebühr vor der Entscheidung über den Eilantrag. Die Burgenländische Vergabe-Pauschalgebührenverordnung (§ 1) staffelt nach Art des
+Verfahrens und des Auftrags; eine
+Ersatzregel wie § 340 Abs 6 BVergG 2018 für unbekannte Angaben haben wir darin nicht gefunden. Ob die Höhe bei einem Verfahren
+ohne Bekanntmachung vorhersehbar ist, ist damit zweifelhaft; entschieden haben wir das nicht.
+
 ## Befunde
 
 * **Erstattung und Ersatz zugleich (`bgld_rueckzug_nach_klaglosstellung`):** Ob der Antragsteller nach Klaglosstellung und

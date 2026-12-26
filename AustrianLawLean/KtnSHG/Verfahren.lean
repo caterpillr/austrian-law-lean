@@ -57,8 +57,8 @@ Siehe `KtnSHG.Fassungen` (RIS-Abkürzung „SHG Krnt 2021“): KLVwG-1961/8/2022
 * Der Lauf der Fristen bei Zustellmängeln; die Verfolgungsverjährung (§ 31 VStG) und das Verschulden (§ 5 VStG) bei § 41.
 * § 31 Abs 3 (Auflagen); Abs 1, 4 und 5 (Mandatsbescheid, Schriftform) stehen in `KtnSHG.Antrag`.
 * Der strafbare Versuch (§ 41 Abs 2); `uebertretung` behandelt nur die vollendete Tat.
-* § 28 Abs 3: Wer ohne triftigen Grund nicht mitwirkt, über den darf nach nachweislicher Ermahnung nach dem festgestellten
-  Sachverhalt entschieden werden; eine Nachzahlung ist ausgeschlossen.
+* § 28 Abs 3: Kommt die Person ohne triftigen Grund ihrer Mitwirkungspflicht nicht nach, darf nach nachweislichem Hinweis auf die
+  Folgen nach dem festgestellten Sachverhalt entschieden werden; Nachzahlungen finden nicht statt.
 
 Keine Rechtsauskunft. Siehe README.
 -/

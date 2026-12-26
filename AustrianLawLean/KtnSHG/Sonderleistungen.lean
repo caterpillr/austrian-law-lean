@@ -37,11 +37,14 @@ eigens abgefragt; unter den in `KtnSHG.Fassungen` genannten Entscheidungen haben
 ## Nicht modelliert
 * Die Höhe der zusätzlichen Leistungen außer der Deckung durch § 12 (`haertefallHoechstens`); die Pflicht zur Anonymität des § 18
   Abs 2; die Leistungen nach § 16a (`KtnSHG.Verfahren.ueberbrueckung`).
+* § 16 Abs 3 und 4 (Selbstversicherung, Leistungen bei Schwangerschaft und Entbindung), § 17 (Alterssicherung), §§ 19 und 20
+  (Schuldenberatung, Wohnungslosigkeit): Befugnisse, deren einziger Inhalt eine Wertung oder eine Tatsache ist.
+* § 18 Abs 1 Satz 2 (Angebot von Beratung und Betreuung zur Bewältigung der Gewalterfahrungen).
 * Ob ein Härtefall „notwendig“ macht, ob sich die Notlage dauerhaft überwinden lässt, wer Gewalt ausgesetzt ist: Wertungen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 15 bis 20, 21 Abs 1 K-SHG 2021 (Härtefall, Krankenversicherung, Gewaltschutz, Rechtsanspruch) | `haertefall_fassung`, `haertefall_voraussetzungen`
+-- Modultabelle: §§ 15, 16, 18, 21 Abs 1 K-SHG 2021 (Härtefall, Krankenversicherung, Gewaltschutz, Rechtsanspruch) | `haertefall_fassung`, `haertefall_voraussetzungen`
 namespace AustrianLawLean.KtnSHG.Sonderleistungen
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.KtnSHG.Fassungen
@@ -65,21 +68,29 @@ inductive Leistung where
   | wohnungslos20
   deriving DecidableEq, Repr
 
-/-- § 21 Abs 1: Besteht ein Rechtsanspruch? `ausAbs7`: Die Leistung geht an eine Person nach § 6 Abs 7; dann werden auch diese
-Leistungen nur im Weg der Privatwirtschaftsverwaltung zuerkannt (§ 6 Abs 8, seit 1. Mai 2023). -/
-def rechtsanspruch (l : Leistung) (ausAbs7 : Bool) : Bool :=
-  !ausAbs7 && match l with
-    | .lebensunterhalt12 | .kvBeitrag16 | .krankheit16 => true
-    | _ => false
+/-- § 21 Abs 1: Besteht am Stichtag ein Rechtsanspruch? `ausAbs7`: Die Leistung geht an eine Person nach § 6 Abs 7; dann werden
+auch diese Leistungen nur im Weg der Privatwirtschaftsverwaltung zuerkannt (§ 6 Abs 8, seit 1. Mai 2023). Vor 2023 gab es § 6
+Abs 7 nicht: `none`, ebenso vor 2021. -/
+def rechtsanspruch (stichtag : Datum) (l : Leistung) (ausAbs7 : Bool) : Option Bool :=
+  match fassung stichtag with
+  | none => none
+  | some f =>
+    if ausAbs7 && f == .stamm then none else
+    some (!ausAbs7 && match l with
+      | .lebensunterhalt12 | .kvBeitrag16 | .krankheit16 => true
+      | _ => false)
 
-/-- Ausgewiesen (entfaltet die Definition): Der Anspruch besteht genau in den drei Fällen, und nie nach § 6 Abs 7. -/
+/-- Ausgewiesen (entfaltet die Definition): Am 1. Jänner 2026 besteht der Anspruch genau in den drei Fällen, und nie nach § 6
+    Abs 7. -/
 theorem rechtsanspruch_nur_drei (l : Leistung) :
-    (rechtsanspruch l false = true ↔ l = .lebensunterhalt12 ∨ l = .kvBeitrag16 ∨ l = .krankheit16) ∧
-    rechtsanspruch l true = false := by
+    (rechtsanspruch ⟨2026, 1, 1⟩ l false = some true ↔ l = .lebensunterhalt12 ∨ l = .kvBeitrag16 ∨ l = .krankheit16) ∧
+    rechtsanspruch ⟨2026, 1, 1⟩ l true = some false := by
   cases l <;> decide
 
-example : rechtsanspruch .haertefall15 false = false ∧ rechtsanspruch .krankheit16 false = true ∧
-    rechtsanspruch .lebensunterhalt12 true = false := by decide
+example : rechtsanspruch ⟨2026, 1, 1⟩ .haertefall15 false = some false ∧ rechtsanspruch ⟨2026, 1, 1⟩ .krankheit16 false = some true ∧
+    rechtsanspruch ⟨2023, 5, 1⟩ .lebensunterhalt12 true = some false ∧ rechtsanspruch ⟨2023, 4, 30⟩ .lebensunterhalt12 true = none ∧
+    rechtsanspruch ⟨2023, 4, 30⟩ .lebensunterhalt12 false = some true ∧ rechtsanspruch ⟨2020, 12, 31⟩ .lebensunterhalt12 false = none := by
+  decide
 
 /-- Form einer zusätzlichen Leistung. -/
 inductive Form where
@@ -119,15 +130,6 @@ theorem krankenversorgung_faelle :
     krankenversorgung ⟨2026, 1, 1⟩ true false = some .kvBeitrag16 ∧ krankenversorgung ⟨2026, 1, 1⟩ false true = some .krankheit16 ∧
     krankenversorgung ⟨2026, 1, 1⟩ false false = none ∧ krankenversorgung ⟨2020, 12, 31⟩ true true = none := by decide
 
-/-- § 16 Abs 3: Darf das Land Beiträge für eine Selbstversicherung übernehmen? `besser` = den Zielen und den Grundsätzen der
-    Zweckmäßigkeit, Sparsamkeit und Wirtschaftlichkeit wird besser entsprochen. Ausgewiesen: gibt die Eingabe weiter. -/
-def selbstversicherung (stichtag : Datum) (besser : Wertung) : Option Wertung :=
-  (fassung stichtag).map (fun _ => besser)
-
-/-- § 16 Abs 4: Schwangerschaft oder Entbindung erlaubt Geld- oder Sachleistungen. Ausgewiesen: gibt die Eingabe weiter. -/
-def schwangerschaftsLeistung (stichtag : Datum) (schwangerOderEntbindung : Bool) : Option Bool :=
-  (fassung stichtag).map (fun _ => schwangerOderEntbindung)
-
 /-- § 16 Abs 5: Heilmittel, Heilbehelfe und Hilfsmittel darf das Land bei besonderem Bedarf leisten, wenn sie nicht schon von
     Abs 1 erfasst sind. -/
 def heilmittel (stichtag : Datum) (besondererBedarf : Wertung) (vonAbs1Erfasst : Bool) : Option Wertung :=
@@ -136,13 +138,6 @@ def heilmittel (stichtag : Datum) (besondererBedarf : Wertung) (vonAbs1Erfasst :
 theorem heilmittel_grenzen :
     heilmittel ⟨2026, 1, 1⟩ ja false = some ja ∧ heilmittel ⟨2026, 1, 1⟩ ja true = some nein ∧
     heilmittel ⟨2026, 1, 1⟩ offen false = some offen := by decide
-
-example : selbstversicherung ⟨2026, 1, 1⟩ offen = some offen ∧ schwangerschaftsLeistung ⟨2026, 1, 1⟩ true = some true := by decide
-
-/-- § 17: Darf das Land die Kosten für einen Anspruch auf Alterssicherung übernehmen? `dauerhaft` = dadurch ist zu erwarten,
-    dass die soziale Notlage dauerhaft überwunden wird. Ausgewiesen: gibt die Eingabe weiter. -/
-def alterssicherung (stichtag : Datum) (dauerhaft : Wertung) : Option Wertung :=
-  (fassung stichtag).map (fun _ => dauerhaft)
 
 /-- Wer in § 18 die Gewalt ausübt. -/
 inductive Gewalt where
@@ -167,12 +162,5 @@ theorem gewalt_kind :
     wohnmoeglichkeit18Kind ⟨2026, 1, 1⟩ .angehoerigeOderLebensgefaehrten ja ja = some nein ∧
     wohnmoeglichkeit18Kind ⟨2026, 1, 1⟩ .angehoerigeOderLebensgefaehrten ja offen = some offen ∧
     wohnmoeglichkeit18 ⟨2026, 1, 1⟩ .andere ja = none := by decide
-
-/-- § 19 und § 20: Vorsorge für Beratung bei Schulden bzw. vorübergehende Wohnmöglichkeiten bei Wohnungslosigkeit. Beides sind
-    Befugnisse („kann“); `betroffen` = Schuldenprobleme bzw. Wohnungslosigkeit. Ausgewiesen: gibt die Eingabe weiter. -/
-def vorsorge19oder20 (stichtag : Datum) (betroffen : Wertung) : Option Wertung :=
-  (fassung stichtag).map (fun _ => betroffen)
-
-example : vorsorge19oder20 ⟨2026, 1, 1⟩ ja = some ja ∧ alterssicherung ⟨2026, 1, 1⟩ nein = some nein := by decide
 
 end AustrianLawLean.KtnSHG.Sonderleistungen
