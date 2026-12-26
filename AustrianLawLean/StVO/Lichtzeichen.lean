@@ -22,6 +22,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §36“ bis „StVO �
 * **OGH RS0075243** (`ECLI:AT:OGH0002:1968:RS0075243`): Bei Gelb »besteht nicht unter allen Umständen die Pflicht, das Fahrzeug anzuhalten«.
 * **OGH 2 Ob 87/90** (Dokumentnummer `JJR_19910116_OGH0002_0020OB00087_9000000_001`): Für Rot gibt es keine »Ausnahme, wie sie im § 38 Abs 2 StVO normiert ist«. Wer bei Rot fährt, kann sich auch nicht auf einen Vorrang berufen.
 * **OGH 8 Ob 193/78** (Dokumentnummer `JJR_19781205_OGH0002_0080OB00193_7800000_001`): Bei Grünblinken muss man noch nicht so fahren, dass man bei Gelb anhalten kann.
+* **OGH RS0075300** (`ECLI:AT:OGH0002:1975:RS0075300`), aus 2 Ob 5/75: Wer bei Grün eingefahren ist und auf der Kreuzung aufgehalten wurde, »darf zwar selbst dann, wenn für ihn bereits Rotlicht gilt, weiterfahren, muss aber besonders vorsichtig fahren«.
 * **OGH RS0075345** (`ECLI:AT:OGH0002:1970:RS0075345`): »Grünes Licht bedeutet kein absolutes Gebot«; die Verkehrslage ist weiter zu beobachten.
 * **OGH RS0124318** (`ECLI:AT:OGH0002:2008:RS0124318`) und **RS0073353** (`ECLI:AT:OGH0002:1991:RS0073353`): Wer bei Grün abbiegt, darf Fußgänger und Radfahrer, die ebenfalls Grün haben, weder behindern noch gefährden, auch nicht den Radfahrer auf dem Radfahrstreifen neben ihm.
 * **VwGH 86/03/0136** (`ECLI:AT:VWGH:1987:1986030136.X01`): Gibt es mehrere Fahrstreifen, zählt »allein die für seinen Fahrstreifen geltende Regelung«.
@@ -33,14 +34,16 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §36“ bis „StVO �
 ## Befunde
 
 * **Gelb verpflichtet auch zum Weiterfahren** (`gelb_oder_rot`): Kann man nicht mehr sicher anhalten, muss man bei Gelb fahren. Bei Rot gibt es das nicht.
-* **Der erhobene Arm wirkt wie Gelb, der quer gehaltene wie Rot** (`armzeichen_beispiele`): Nur beim erhobenen Arm sagt das Gesetz, dass man durchfahren darf, wenn man nicht mehr anhalten kann.
+* **Der erhobene Arm wirkt wie Gelb, der quer gehaltene wie Rot** (`armzeichen_beispiele`): Nur beim erhobenen Arm auf einer Kreuzung sagt das Gesetz, dass man durchfährt, wenn man nicht mehr anhalten kann.
+* **Auch wenn der Posten die Arme senkt, geht der Gegenverkehr vor** (`vorrang_beim_posten`): Wer in der freien Richtung links abbiegt, muss entgegenkommende Fahrzeuge vorlassen, die geradeaus fahren oder nach rechts einbiegen.
 * **Wie lange Gelb vor Rot leuchtet, sagt § 38 nicht** (`phasen_beispiele`): Zwei Sekunden schreibt er nur für das Gelb vor, das dem Rot folgt oder mit ihm gemeinsam leuchtet.
 * **Der Polizist kann über Rot winken** (`rangfolge_der_zeichen`): Man muss aber nur folgen, wenn niemand gefährdet und nichts beschädigt wird.
 
 ## Auslegung
 
 * **Quer gehaltener Arm:** Das Modell überträgt die Ausnahme des Abs 1 (nicht mehr anhalten können) nicht auf Abs 2 und 3, weil sie dort fehlt; Rechtsprechung dazu wurde nicht gefunden.
-* **Andere Fahrtrichtungen:** Wo § 37 für eine Richtung nichts sagt, gibt `armzeichen` kein Ergebnis (`none`).
+* **Andere Fahrtrichtungen:** Wo § 37 für eine Richtung nichts sagt, gibt `armzeichen` kein Ergebnis (`none`); `mussAnhalten` und `mussWartenBeimPosten` antworten dann mit `offen`.
+* **Gesenkte Arme (Abs 6):** Gesperrt sind nur die Richtungen vor Brust und Rücken. Das Modell liest daraus, dass für die freien Richtungen die Regeln des Abs 5 weitergelten.
 * **Gelbblinken:** Es regelt den Verkehr nicht im Sinn des § 36 Abs 4 (8 Ob 173/81).
 
 ## Zeitlicher Bereich
@@ -57,7 +60,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §36“ bis „StVO �
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 36 bis 41 StVO | `gelb_oder_rot`, `rad_bei_rot_beispiele`, `abbiegen_bei_gruen_beispiele`, `rangfolge_der_zeichen`
+-- Modultabelle: §§ 36 bis 41 StVO | `gelb_oder_rot`, `vorrang_beim_posten`, `rad_bei_rot_beispiele`, `abbiegen_bei_gruen_beispiele`, `rangfolge_der_zeichen`
 
 namespace AustrianLawLean.StVO.Lichtzeichen
 
@@ -119,7 +122,7 @@ def darfEinfahren (l : Licht) (sicherAnhaltenMoeglich verkehrslageErlaubt : Wert
   | .gelbBlinkend | .gruen | .gruenBlinkend => verkehrslageErlaubt
 
 /-- § 38 Abs 2 Satz 1: Muss der Lenker, der beim Umschalten schon auf der Kreuzung ist, sie so rasch wie möglich verlassen? Das Gesetz ordnet es für Gelb an; für Rot leitet es der OGH
-    ebenso ab (2 Ob 5/75: Er darf weiterfahren, muss aber auf den Querverkehr achten).
+    ebenso ab (RS0075300 aus 2 Ob 5/75: Er darf weiterfahren, muss aber auf den Querverkehr achten).
     * @key p38/abs2/satz1 -/
 def mussKreuzungRaeumen (l : Licht) (bereitsAufKreuzung : Bool) : Bool := bereitsAufKreuzung && l.bedeutung == .halt
 
@@ -261,16 +264,17 @@ def zuflussregelungGilt (amTag : Datum) (zuflussregelung angekuendigt : Bool) : 
 def gruenendeRichtig (zuflussregelungWirksam : Bool) (malGeblinkt hellMs dunkelMs : Nat) : Bool :=
   (malGeblinkt == 4 && hellMs == 500 && dunkelMs == 500) || (zuflussregelungWirksam && malGeblinkt == 0)
 
-/-- § 38 Abs 2b und 6a: Dauert Gelb, das dem Rot folgt oder gemeinsam mit ihm leuchtet, richtig lang? Zwei Sekunden, bei der Zuflussregelung (gemeinsam mit Rot) eine Sekunde. Zulässig sind dort
-    beide Werte, weil Abs 6a die Abweichung nur erlaubt.
+/-- § 38 Abs 2b und 6a: Dauert Gelb, das dem Rot folgt oder gemeinsam mit ihm leuchtet, richtig lang? Zwei Sekunden. Nur das Gelb, das bei einer Zuflussregelung
+    gemeinsam mit Rot leuchtet (`gemeinsamMitRot`), darf auch eine Sekunde dauern; zulässig sind dort beide Werte, weil Abs 6a die Abweichung nur erlaubt.
     * @key p38/abs2b -/
-def gelbMitRotRichtig (zuflussregelungWirksam : Bool) (sekunden : Nat) : Bool := sekunden == 2 || (zuflussregelungWirksam && sekunden == 1)
+def gelbMitRotRichtig (zuflussregelungWirksam gemeinsamMitRot : Bool) (sekunden : Nat) : Bool := sekunden == 2 || (zuflussregelungWirksam && gemeinsamMitRot && sekunden == 1)
 
-/-- Befund: Grün blinkt viermal, Gelb mit Rot dauert zwei Sekunden. An angekündigten Zuflussampeln geht es seit Juli 2024 kürzer. -/
+/-- Befund: Grün blinkt viermal, Gelb mit Rot dauert zwei Sekunden. An angekündigten Zuflussampeln darf Gelb mit Rot seit Juli 2024 kürzer sein; Gelb, das dem Rot folgt, nicht. -/
 theorem phasen_beispiele :
     gruenendeRichtig false 4 500 500 = true ∧ gruenendeRichtig false 3 500 500 = false ∧ gruenendeRichtig false 4 400 500 = false ∧ gruenendeRichtig false 4 500 400 = false ∧
     gruenendeRichtig false 0 0 0 = false ∧ gruenendeRichtig true 0 0 0 = true ∧ gruenendeRichtig true 4 500 500 = true ∧
-    gelbMitRotRichtig false 2 = true ∧ gelbMitRotRichtig false 1 = false ∧ gelbMitRotRichtig true 1 = true ∧ gelbMitRotRichtig true 3 = false ∧
+    gelbMitRotRichtig false true 2 = true ∧ gelbMitRotRichtig false true 1 = false ∧ gelbMitRotRichtig true true 1 = true ∧ gelbMitRotRichtig true true 3 = false ∧
+    gelbMitRotRichtig true true 2 = true ∧ gelbMitRotRichtig true false 1 = false ∧ gelbMitRotRichtig true false 2 = true ∧
     zuflussregelungGilt ⟨2024, 7, 1⟩ true true = true ∧ zuflussregelungGilt ⟨2024, 6, 30⟩ true true = false ∧ zuflussregelungGilt ⟨2026, 12, 26⟩ true false = false ∧
     zuflussregelungGilt ⟨2026, 12, 26⟩ false true = false := by
   decide
@@ -308,18 +312,19 @@ def Fahrstreifenzeichen.regel : Fahrstreifenzeichen → Fahrstreifenregel
   | .gruenerPfeil => .gestattet
   | .gelberSchraegpfeil => .verlassen
 
-/-- § 39 Abs 2 Satz 3: Hängt die Ampel in zulässiger Höhe (Zentimeter)? Am Rand 2 m bis 3,50 m, über der Fahrbahn ab 4,50 m; mehr als 5,50 m nur in Ausnahmefällen.
+/-- § 39 Abs 2 Satz 3 und 4: Hängt die Ampel in zulässiger Höhe (Zentimeter)? Am Rand 2 m bis 3,50 m, über der Fahrbahn ab 4,50 m; mehr als 5,50 m nur in Ausnahmefällen. Ein zusätzliches Signal (`zusaetzlich`) darf auch an anderer
+    Stelle hängen; für dieses gelten die Maße hier nicht.
     * @key p39/abs2 -/
-def hoeheZulaessig (ueberDerFahrbahn ausnahmefall : Bool) (cm : Nat) : Bool :=
-  if ueberDerFahrbahn then decide (450 ≤ cm) && (decide (cm ≤ 550) || ausnahmefall) else decide (200 ≤ cm) && decide (cm ≤ 350)
+def hoeheZulaessig (zusaetzlich ueberDerFahrbahn ausnahmefall : Bool) (cm : Nat) : Bool :=
+  if zusaetzlich then true else if ueberDerFahrbahn then decide (450 ≤ cm) && (decide (cm ≤ 550) || ausnahmefall) else decide (200 ≤ cm) && decide (cm ≤ 350)
 
-/-- Befund: Das rote Kreuz sperrt den Fahrstreifen, der gelbe Pfeil verlangt, ihn zu verlassen. Am Rand gibt es für die Höhe keine Ausnahme nach oben, über der Fahrbahn schon. -/
+/-- Befund: Das rote Kreuz sperrt den Fahrstreifen, der gelbe Pfeil verlangt, ihn zu verlassen. Am Rand gibt es für die Höhe keine Ausnahme nach oben, über der Fahrbahn schon. Für zusätzliche Signale gelten die Maße nicht. -/
 theorem fahrstreifen_und_hoehe_beispiele :
     Fahrstreifenzeichen.regel .rotesKreuz = .gesperrt ∧ Fahrstreifenzeichen.regel .gelberSchraegpfeil = .verlassen ∧ Fahrstreifenzeichen.regel .gruenerPfeil = .gestattet ∧
     Fahrstreifenzeichen.regel .grenzeOderMautRot = .gesperrt ∧ Fahrstreifenzeichen.regel .grenzeOderMautGruen = .zuBenuetzen ∧
-    hoeheZulaessig false false 200 = true ∧ hoeheZulaessig false false 199 = false ∧ hoeheZulaessig false false 350 = true ∧ hoeheZulaessig false true 351 = false ∧
-    hoeheZulaessig true false 450 = true ∧ hoeheZulaessig true true 449 = false ∧ hoeheZulaessig true false 550 = true ∧ hoeheZulaessig true false 551 = false ∧
-    hoeheZulaessig true true 551 = true := by
+    hoeheZulaessig false false false 200 = true ∧ hoeheZulaessig false false false 199 = false ∧ hoeheZulaessig false false false 350 = true ∧ hoeheZulaessig false false true 351 = false ∧
+    hoeheZulaessig false true false 450 = true ∧ hoeheZulaessig false true true 449 = false ∧ hoeheZulaessig false true false 550 = true ∧ hoeheZulaessig false true false 551 = false ∧
+    hoeheZulaessig false true true 551 = true ∧ hoeheZulaessig true false false 100 = true := by
   decide
 
 /-! ## Armzeichen (§ 37) und Signalscheiben (§ 40) -/
@@ -369,30 +374,47 @@ def armzeichen : Armzeichen → Anfahrt → Option Bedeutung
   | .aufUndAb, _ => some .langsamer
   | _, _ => none
 
-/-- § 37 Abs 1 Satz 3, Abs 2 und 3: Muss der Lenker beim Zeichen „Halt“ auf der Kreuzung anhalten? Beim erhobenen Arm nicht, wenn es nicht mehr möglich ist; dann muss er durchfahren. Bei quer
-    gehaltenen Armen kennt das Gesetz diese Ausnahme nicht.
+/-- § 37 Abs 1 Satz 2 und 3, Abs 2 und 3: Muss der Lenker eines herannahenden Fahrzeugs anhalten? Gibt der Posten das Zeichen mit erhobenem Arm auf einer Kreuzung (`aufKreuzung`), nicht, wenn es nicht mehr möglich ist;
+    dann muss er durchfahren. Außerhalb der Kreuzung und bei quer gehaltenen Armen kennt das Gesetz diese Ausnahme nicht. `offen`, wo § 37 für die Richtung nichts sagt.
     * @key p37/abs1/satz2
     * @key p37/abs1/satz3
     * @key p37/abs2/satz2
     * @key p37/abs3/satz2 -/
-def mussAnhalten (z : Armzeichen) (a : Anfahrt) (anhaltenMoeglich : Wertung) : Wertung :=
-  if armzeichen z a == some .halt then (if z == .armNachOben then anhaltenMoeglich else ja) else nein
+def mussAnhalten (z : Armzeichen) (a : Anfahrt) (aufKreuzung : Bool) (anhaltenMoeglich : Wertung) : Wertung :=
+  match armzeichen z a with
+  | some .halt => if z == .armNachOben && aufKreuzung then anhaltenMoeglich else ja
+  | some _ => nein
+  | none => offen
 
-/-- § 37 Abs 1 Satz 5 und 6, Abs 5 Satz 2 bis 5: Beim Abbiegen gilt gegenüber dem Posten dieselbe Reihenfolge wie bei der grünen Ampel. Abweichung: Fußgänger, Radfahrer und Benützer der freigegebenen
-    Fahrbahn dürfen beim Einbiegen nach Abs 5 „nicht behindert werden“; von Gefährdung spricht Abs 5 nicht eigens. Beim erhobenen Arm nennt Abs 1 nur Gegenverkehr und
-    Hauptfahrbahn.
-    * @key p37/abs1/satz4
+/-- § 37 Abs 1 Satz 4: Muss der Lenker die Kreuzung so rasch verlassen, wie es möglich und erlaubt ist? Ja, wenn er beim erhobenen Arm schon auf ihr ist. Bei den anderen Zeichen sagt § 37 dazu nichts (`offen`).
+    * @key p37/abs1/satz4 -/
+def kreuzungVerlassen (z : Armzeichen) (bereitsAufKreuzung : Bool) : Wertung :=
+  if !bereitsAufKreuzung then nein else if z == .armNachOben then ja else offen
+
+/-- § 37 Abs 1 Satz 5 und 6, Abs 5 Satz 2 bis 5: Muss der Lenker, der fahren darf, den anderen vorlassen? In der freien Richtung (Arme parallel oder danach gesenkt, Abs 6) gilt dieselbe Reihenfolge wie bei der grünen Ampel. Abweichung: Fußgänger,
+    Radfahrer und Benützer der freigegebenen Fahrbahn dürfen beim Einbiegen nach Abs 5 „nicht behindert werden“; von Gefährdung spricht Abs 5 nicht eigens. Beim erhobenen Arm nennt Abs 1 nur Gegenverkehr und Hauptfahrbahn; für
+    Fußgänger, Radfahrer und Fahrstreifen bleibt es `offen`, ebenso bei quer gehaltenen und bei auf und ab bewegten Armen. `nein` heißt nur, dass § 37 hier keinen Vorrang anordnet.
     * @key p37/abs1/satz5
     * @key p37/abs1/satz6
     * @key p37/abs5/satz2
     * @key p37/abs5/satz3
     * @key p37/abs5/satz4
     * @key p37/abs5/satz5 -/
-def mussWartenBeimPosten (z : Armzeichen) (r : Richtung) (a : Anderer) : Bool :=
+def mussWartenBeimPosten (z : Armzeichen) (r : Richtung) (a : Anderer) : Wertung :=
   match z, a with
-  | .armNachOben, .querenderFussgaengerOderRad | .armNachOben, .freigegebenerFahrstreifen => false
-  | .armNachOben, _ | .armParallel, _ => mussWarten r a
-  | _, _ => false
+  | .armNachOben, .querenderFussgaengerOderRad | .armNachOben, .freigegebenerFahrstreifen => offen
+  | .armNachOben, _ | .armParallel, _ | .gesenkt, _ => ofBool (mussWarten r a)
+  | .einArmQuer, _ | .beideArmeQuer, _ | .aufUndAb, _ => offen
+
+/-- Befund: Wer in der freien Richtung links abbiegt, muss den Gegenverkehr vorlassen, der geradeaus fährt oder nach rechts einbiegt, auch wenn der Posten die Arme schon gesenkt hat. Fußgänger und Radfahrer darf er nicht behindern. Beim
+    erhobenen Arm sagt § 37 über sie nichts. -/
+theorem vorrang_beim_posten :
+    mussWartenBeimPosten .gesenkt .links .entgegenGeradeaus = ja ∧ mussWartenBeimPosten .gesenkt .links .entgegenRechts = ja ∧ mussWartenBeimPosten .gesenkt .rechts .querenderFussgaengerOderRad = ja ∧
+    mussWartenBeimPosten .gesenkt .rechts .entgegenGeradeaus = nein ∧ mussWartenBeimPosten .armParallel .links .entgegenGeradeaus = ja ∧ mussWartenBeimPosten .armParallel .rechts .querenderFussgaengerOderRad = ja ∧
+    mussWartenBeimPosten .armParallel .geradeaus .vonHauptfahrbahn = ja ∧ mussWartenBeimPosten .armNachOben .links .entgegenGeradeaus = ja ∧ mussWartenBeimPosten .armNachOben .rechts .querenderFussgaengerOderRad = offen ∧
+    mussWartenBeimPosten .armNachOben .rechts .freigegebenerFahrstreifen = offen ∧ mussWartenBeimPosten .einArmQuer .links .entgegenGeradeaus = offen ∧
+    mussWartenBeimPosten .beideArmeQuer .links .entgegenGeradeaus = offen ∧ mussWartenBeimPosten .aufUndAb .links .entgegenGeradeaus = offen := by
+  decide
 
 /-- § 37 Abs 4: Muss der Posten das Einbiegen nach rechts durch Hilfszeichen gestatten? Bei quer gehaltenen Armen, wenn die Verkehrslage es zulässt.
     * @key p37/abs4 -/
@@ -410,11 +432,11 @@ inductive Scheibe where
 def scheibe (voruebergehendErforderlich : Wertung) (s : Scheibe) : Wertung × Bedeutung :=
   (voruebergehendErforderlich, match s with | .rot => .halt | .gruen => .freieFahrt)
 
-/-- § 40 Abs 2: Darf die Behörde das Bauunternehmen beauftragen, den Verkehr mit Scheiben zu regeln? Wenn nur ein Fahrstreifen befahrbar ist und keine erheblichen Bedenken bestehen.
+/-- § 40 Abs 2: Darf das Bauunternehmen den Verkehr mit Scheiben regeln? Nur im Auftrag der Behörde (`vonBehoerdeBeauftragt`), wenn nur ein Fahrstreifen befahrbar ist und keine erheblichen Bedenken bestehen.
     * @key p40/abs2 -/
-def unternehmenDarfRegeln (nurEinFahrstreifen beauftragt : Bool) (erheblicheBedenken : Wertung) : Wertung := und (ofBool (nurEinFahrstreifen && beauftragt)) (nicht erheblicheBedenken)
+def unternehmenDarfRegeln (nurEinFahrstreifen vonBehoerdeBeauftragt : Bool) (erheblicheBedenken : Wertung) : Wertung := und (ofBool (nurEinFahrstreifen && vonBehoerdeBeauftragt)) (nicht erheblicheBedenken)
 
-/-- Befund: Beim erhobenen Arm darf durchfahren, wer nicht mehr anhalten kann; beim quer gehaltenen Arm sagt das Gesetz das nicht. Sind die Arme ausgebreitet, haben die Seiten freie Fahrt, vor Brust und
+/-- Befund: Beim erhobenen Arm auf der Kreuzung fährt durch, wer nicht mehr anhalten kann; beim quer gehaltenen Arm sagt das Gesetz das nicht. Sind die Arme ausgebreitet, haben die Seiten freie Fahrt, vor Brust und
     Rücken ist gesperrt, auch wenn der Posten die Arme wieder senkt. -/
 theorem armzeichen_beispiele :
     armzeichen .armNachOben .andere = some .halt ∧ armzeichen .armParallel .gemeinteRichtung = some .freieFahrt ∧ armzeichen .armParallel .brustOderRuecken = some .halt ∧
@@ -422,11 +444,10 @@ theorem armzeichen_beispiele :
     armzeichen .einArmQuer .gemeinteRichtung = some .halt ∧ armzeichen .einArmQuer .brustOderRuecken = some .halt ∧ armzeichen .einArmQuer .andere = none ∧
     armzeichen .beideArmeQuer .gemeinteRichtung = some .halt ∧ armzeichen .beideArmeQuer .brustOderRuecken = some .halt ∧ armzeichen .beideArmeQuer .andere = none ∧
     armzeichen .armParallel .andere = none ∧
-    mussAnhalten .armNachOben .gemeinteRichtung nein = nein ∧ mussAnhalten .armNachOben .gemeinteRichtung ja = ja ∧ mussAnhalten .einArmQuer .gemeinteRichtung nein = ja ∧
-    mussAnhalten .beideArmeQuer .gemeinteRichtung nein = ja ∧ mussAnhalten .armParallel .gemeinteRichtung ja = nein ∧
-    mussWartenBeimPosten .armParallel .rechts .querenderFussgaengerOderRad = true ∧ mussWartenBeimPosten .armNachOben .rechts .querenderFussgaengerOderRad = false ∧
-    mussWartenBeimPosten .armNachOben .rechts .freigegebenerFahrstreifen = false ∧ mussWartenBeimPosten .armNachOben .links .entgegenGeradeaus = true ∧
-    mussWartenBeimPosten .armParallel .links .entgegenGeradeaus = true ∧ mussWartenBeimPosten .einArmQuer .links .entgegenGeradeaus = false ∧
+    mussAnhalten .armNachOben .gemeinteRichtung true nein = nein ∧ mussAnhalten .armNachOben .gemeinteRichtung true ja = ja ∧ mussAnhalten .armNachOben .gemeinteRichtung false nein = ja ∧
+    mussAnhalten .einArmQuer .gemeinteRichtung true nein = ja ∧ mussAnhalten .beideArmeQuer .gemeinteRichtung true nein = ja ∧ mussAnhalten .armParallel .gemeinteRichtung true ja = nein ∧
+    mussAnhalten .einArmQuer .andere true ja = offen ∧ mussAnhalten .gesenkt .gemeinteRichtung true ja = offen ∧ mussAnhalten .aufUndAb .gemeinteRichtung true ja = nein ∧
+    kreuzungVerlassen .armNachOben true = ja ∧ kreuzungVerlassen .armNachOben false = nein ∧ kreuzungVerlassen .einArmQuer true = offen ∧
     rechtsGestatten .einArmQuer ja = ja ∧ rechtsGestatten .beideArmeQuer ja = ja ∧ rechtsGestatten .einArmQuer nein = nein ∧ rechtsGestatten .armNachOben ja = nein ∧
     scheibe ja .rot = (ja, .halt) ∧ scheibe ja .gruen = (ja, .freieFahrt) ∧
     unternehmenDarfRegeln true true nein = ja ∧ unternehmenDarfRegeln true false nein = nein ∧ unternehmenDarfRegeln false true nein = nein ∧ unternehmenDarfRegeln true true ja = nein := by

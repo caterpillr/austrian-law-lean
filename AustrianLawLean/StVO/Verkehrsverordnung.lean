@@ -8,7 +8,8 @@ Fassung: RIS, Straßenverkehrsordnung 1960 (Gesetzesnummer `10011336`), geltende
 1. Juli 2024, § 44 (`NOR40276973`) in Kraft ab 24. April 2026, § 44a (`NOR12155416`) in Kraft ab 1. Oktober 1994, § 44b (`NOR40261452`) in Kraft ab 1. Juli 2024, § 44c
 (`NOR40067384`) in Kraft ab 17. August 2005.
 
-* **Hinter jeder Verbotstafel** muss eine Verordnung der Behörde stehen. Sie gilt ab dem Anbringen der Tafel oder Bodenmarkierung.
+* **Hinter einer Verbotstafel** muss eine Verordnung der Behörde stehen. Sie gilt ab dem Anbringen der Tafel oder Bodenmarkierung. Ausnahme: Tafeln, die Polizei, Feuerwehr, Bundesheer, Straßenerhalter oder Gebrechendienst in dringenden Fällen aufstellen, und solche des
+  Straßenerhalters bei Arbeiten bis 24 Stunden gelten ohne Verordnung.
 * **Was sich nicht auf eine Tafel schreiben lässt,** wird anders bekannt gemacht, bei der Gemeinde etwa durch Anschlag auf der Amtstafel. Dann gilt es ab dem zweiten Tag danach.
 * **Tempo 30 vor Schulen und Krankenhäusern:** Die Behörde kann im Ort das Tempo in Bereichen mit besonderem Schutzbedürfnis senken, wenn das die Sicherheit erhöhen kann.
 * **Behindertenparkplatz und Ladezone** muss die Behörde einrichten, wenn die Voraussetzungen erfüllt sind.
@@ -22,7 +23,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §43“, „§44“, 
 
 *Wann eine Tafel gilt*
 
-* **VwGH Ra 2025/02/0177** (`ECLI:AT:VWGH:2026:RA2025020177.L03`): »Die Geltung einer kundgemachten Verkehrsbeschränkung setzt voraus, dass diese durch eine entsprechende Verordnung gedeckt ist«. Eine Anzeige, die sich etwa bei Regen selbst einschaltet, ist nach Rechtssatz 1 (`ECLI:AT:VWGH:2026:RA2025020177.L01`) »eine weitere Art der Kundmachung«.
+* **VwGH Ra 2025/02/0177** (`ECLI:AT:VWGH:2026:RA2025020177.L03`), zu einer Verordnung nach § 43 Abs 1, nicht zu § 44b: »Die Geltung einer kundgemachten Verkehrsbeschränkung setzt voraus, dass diese durch eine entsprechende Verordnung gedeckt ist«. Eine Anzeige, die sich etwa bei Regen selbst einschaltet, ist nach Rechtssatz 1 (`ECLI:AT:VWGH:2026:RA2025020177.L01`) »eine weitere Art der Kundmachung«.
 * **OGH RS0075296** (`ECLI:AT:OGH0002:1993:RS0075296`): Wer eine Tempotafel ohne Verordnung missachtet, haftet deswegen nicht gegenüber jemandem, der aus einer unübersichtlichen Einfahrt »in einem Zug einfährt«. Bei Vorrangzeichen und bei der Tafel für die Wartepflicht an Engstellen gelten andere Überlegungen: Dort ist nach dem Rechtssatz auch die unwirksame Tafel zu beachten.
 * **OGH RS0075190** (`ECLI:AT:OGH0002:1970:RS0075190`): »Auf die Geltung aufgestellter Verkehrszeichen muss sich jedermann verlassen können«.
 * **VwGH 2013/02/0276** (Dokumentnummer `JWR_2013020276_20141010X03`): Steht die Ortstafel 3,9 m neben dem verordneten Platz, schadet das allein nicht. Sie muss aber leicht und rechtzeitig zu erkennen sein. **Ra 2021/02/0080** (`ECLI:AT:VWGH:2022:RA2021020080.L01`): Eine teilweise abgefahrene Bodenmarkierung gilt, solange sie noch erkennbar ist.
@@ -42,13 +43,15 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §43“, „§44“, 
 
 ## Befunde
 
-* **Tafel ohne Verordnung** (`tafel_ohne_verordnung`): Sie bindet nicht, auch wenn sie echt aussieht. Der Autofahrer sieht das der Tafel aber nicht an, und bei Vorrangzeichen muss er sie trotzdem beachten.
+* **Tafel ohne Verordnung** (`tafel_ohne_verordnung`, `tafel_im_dringenden_fall`): Sie bindet nicht, außer Polizei, Feuerwehr, Bundesheer, Straßenerhalter oder Gebrechendienst haben sie im dringenden Fall aufgestellt oder der Straßenerhalter bei Arbeiten bis 24 Stunden. Der
+  Autofahrer sieht der Tafel nicht an, was dahintersteht, und sollte sie deshalb beachten. Bei Vorrangzeichen kann nach einem Unfall auch die unwirksame Tafel zählen.
 * **Hupverbot mit enger Ausnahme** (`hupverbot_beispiele`): Außerhalb eines Hupverbots genügt es, dass die Verkehrssicherheit das Hupen erfordert. Im Hupverbot muss es das einzige Mittel sein, und es muss um Menschen gehen, nicht um ein Auto.
 * **Straßenerhalter mit weniger Papier** (`dringende_massnahmen_beispiele`): Er muss die Behörde nicht verständigen, sondern nur selbst aufzeichnen, was er getan hat.
 * **Lkw mit genau 7,5 Tonnen** (`rechtsabbiegeverbot_grenze`): Das Rechtsabbiegeverbot kann ihn nicht erfassen, und ein 17-jähriger Beifahrer ersetzt den Assistenten nicht.
 
 ## Auslegung
 
+* **Lücken in der vorbereitenden Verordnung:** Fehlen die Zeiten, wirken die Tafeln nach dem VwGH nicht (96/02/0017). Fehlt ein anderer Inhalt, den § 44a oder § 44c verlangt, sagt das Gesetz die Folge nicht; dort ist das Ergebnis `offen`.
 * **Beifahrer statt Assistenzsystem:** Das Gesetz sagt, die Hilfestellung „kann“ das System ersetzen. Das Modell liest daraus, dass das Verbot dann nicht gilt.
 * **Verordnung der Landesregierung für das ganze Land:** § 44 Abs 2 gilt „sinngemäß“. Das Modell setzt an die Stelle des Bundesgebiets das Landesgebiet; darauf deutet auch Abs 2a.
 * **Fehler nach dem Aufstellen:** Fehlt nur der Aktenvermerk über das Anbringen, sagt § 44 nicht, welche Folge das hat. Das Modell macht die Wirksamkeit davon nicht abhängig. Bei dringenden Maßnahmen der Polizei hat der VwGH das für das Jahr 2012 anders entschieden; dort ist das Ergebnis `offen`, wenn die Verständigung fehlt.
@@ -76,7 +79,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §43“, „§44“, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 43, 44, 44a, 44b, 44c StVO | `tafel_ohne_verordnung`, `hupverbot_beispiele`, `rechtsabbiegeverbot_grenze`, `kundmachungsweg_beispiele`, `dringende_massnahmen_beispiele`
+-- Modultabelle: §§ 43, 44, 44a, 44b, 44c StVO | `tafel_ohne_verordnung`, `tafel_im_dringenden_fall`, `hupverbot_beispiele`, `rechtsabbiegeverbot_grenze`, `kundmachungsweg_beispiele`, `dringende_massnahmen_beispiele`
 
 namespace AustrianLawLean.StVO.Verkehrsverordnung
 
@@ -159,13 +162,13 @@ theorem verbote_und_zonen_beispiele :
 
 /-! ## Umweltschutz, Hupverbot, Parken für Bewohner (§ 43 Abs 2, 2a, 2b) -/
 
-/-- § 43 Abs 2: Muss die Behörde gegen Lärm, Geruch, Schadstoffe oder andere Gefahren oder Belästigungen Fahrverbote, eine Routenbindung oder ein Hupverbot verordnen? Wenn und soweit es zum Schutz der Bevölkerung, der Umwelt oder aus anderen
-    wichtigen Gründen erforderlich ist; dabei ist auf den Zweck und die Verkehrserfordernisse Bedacht zu nehmen.
+/-- § 43 Abs 2: Muss die Behörde gegen Lärm, Geruch, Schadstoffe oder andere Gefahren oder Belästigungen Fahrverbote, eine Routenbindung oder ein Hupverbot verordnen? Wenn und soweit es zum Schutz der Bevölkerung oder der Umwelt oder aus anderen
+    wichtigen Gründen erforderlich ist. Dabei hat sie auf den Zweck und die Verkehrserfordernisse Bedacht zu nehmen; das ist eine Regel für die Abwägung und keine eigene Voraussetzung.
     * @key p43/abs2/satz1
     * @key p43/abs2/lita
     * @key p43/abs2/litb
     * @key p43/abs2/s1 -/
-def umweltmassnahmeNoetig (schutzErfordert aufZweckUndVerkehrBedacht : Wertung) : Wertung := und schutzErfordert aufZweckUndVerkehrBedacht
+def umweltmassnahmeNoetig (schutzErfordert andereWichtigeGruendeErfordern : Wertung) : Wertung := oder schutzErfordert andereWichtigeGruendeErfordern
 
 /-- Wovor das Hupen warnen soll. -/
 inductive Hupgrund where
@@ -186,7 +189,7 @@ def hupenTrotzHupverbot : Hupgrund → Wertung
 theorem hupverbot_beispiele :
     hupenTrotzHupverbot (.gefahrFuerPersonen ja) = ja ∧ hupenTrotzHupverbot (.gefahrFuerPersonen nein) = nein ∧ hupenTrotzHupverbot (.gefahrFuerPersonen offen) = offen ∧
     hupenTrotzHupverbot .gefahrNurFuerSachen = nein ∧ hupenTrotzHupverbot .keineGefahr = nein ∧
-    umweltmassnahmeNoetig ja ja = ja ∧ umweltmassnahmeNoetig nein ja = nein ∧ umweltmassnahmeNoetig ja nein = nein := by
+    umweltmassnahmeNoetig ja nein = ja ∧ umweltmassnahmeNoetig nein ja = ja ∧ umweltmassnahmeNoetig nein nein = nein := by
   decide
 
 /-- Für wen das Parken in Kurzparkzonen erleichtert wird. -/
@@ -197,12 +200,12 @@ inductive Parkgruppe where
   | staendigTaetige
   deriving DecidableEq, Repr
 
-/-- § 43 Abs 2a: Darf die Verordnung der Gruppe erlauben, Ausnahmen für dieses Fahrzeug zu beantragen? Für Bewohner, um Erschwernisse durch Verkehrsbeschränkungen auszugleichen; für dort Tätige nur in einem solchen Gebiet und wenn es möglich
+/-- § 43 Abs 2a: Darf die Verordnung der Gruppe erlauben, Ausnahmen für dieses Fahrzeug zu beantragen? Für Bewohner, um Erschwernisse durch Verkehrsbeschränkungen auszugleichen; für dort Tätige nur in einem solchen Gebiet (nach Z 1, `gebietZumAusgleichFuerBewohner`) und wenn es möglich
     und notwendig ist. Nur für Kraftfahrzeuge bis 3 500 kg höchstes zulässiges Gesamtgewicht. Die Bewilligung selbst steht in `StVO.Ausnahmebewilligung`.
     * @key p43/abs2a/z1
     * @key p43/abs2a/z2 -/
-def parkerleichterungZulaessig (g : Parkgruppe) (hoechstesGesamtgewichtKg : Nat) (gleichtErschwernisseAus moeglichUndNotwendig : Wertung) : Wertung :=
-  und (ofBool (hoechstesGesamtgewichtKg ≤ 3500)) (und gleichtErschwernisseAus (match g with | .bewohner => ja | .staendigTaetige => moeglichUndNotwendig))
+def parkerleichterungZulaessig (g : Parkgruppe) (hoechstesGesamtgewichtKg : Nat) (gebietZumAusgleichFuerBewohner moeglichUndNotwendig : Wertung) : Wertung :=
+  und (ofBool (hoechstesGesamtgewichtKg ≤ 3500)) (und gebietZumAusgleichFuerBewohner (match g with | .bewohner => ja | .staendigTaetige => moeglichUndNotwendig))
 
 /-- § 43 Abs 2b: Darf die Polizei ein Fahrzeugdokument abnehmen oder den Wagen absperren (Zwangsmaßnahmen des § 5b)? Nur, um Übertretungen eines Fahrverbots nach Abs 2 lit a zu verhindern, und nur, solange es erforderlich ist; fällt der Grund
     weg, ist die Maßnahme aufzuheben.
@@ -338,16 +341,32 @@ def Anzeige.geeignet : Anzeige → Bool
   | .anderesZeichen => false
   | .bodenmarkierung verbotOderGebot => verbotOderGebot
 
-/-- § 44 Abs 1 Satz 1: Gilt die Verkehrsregelung, die Tafel oder Markierung anzeigt? Nur, wenn eine Verordnung dahintersteht (VwGH Ra 2025/02/0177), das Zeichen dafür geeignet und schon angebracht ist und man es leicht und rechtzeitig erkennen kann
+/-- Worauf die Tafel oder Markierung beruht. -/
+inductive Grundlage where
+  /-- Eine Verordnung der Behörde deckt sie. -/
+  | verordnung
+  /-- Maßnahme nach § 44b ohne Verordnung, im dringenden Fall oder bei kurzen Arbeiten; ob sie wirkt (`dringendesVerbotWirkt`, `kurzarbeitenRegeln`). -/
+  | nach44b (wirkt : Wertung)
+  /-- Weder noch. -/
+  | keine
+  deriving DecidableEq, Repr
+
+/-- Trägt die Grundlage die Tafel? § 44b Abs 1 und 5: Die Maßnahme wirkt, als hätte sie die Behörde getroffen. -/
+def Grundlage.traegt : Grundlage → Wertung
+  | .verordnung => ja
+  | .nach44b wirkt => wirkt
+  | .keine => nein
+
+/-- § 44 Abs 1 Satz 1: Gilt die Verkehrsregelung, die Tafel oder Markierung anzeigt? Nur, wenn eine Verordnung (VwGH Ra 2025/02/0177) oder eine wirksame Maßnahme nach § 44b dahintersteht, das Zeichen dafür geeignet und schon angebracht ist und man es leicht und rechtzeitig erkennen kann
     (`erkennbar`, § 48; VwGH 2013/02/0276).
     * @key p44/abs1/satz1 -/
-def regelungGilt (verordnungDeckt : Bool) (z : Anzeige) (angebracht : Bool) (erkennbar : Wertung) : Wertung := und (ofBool (verordnungDeckt && z.geeignet && angebracht)) erkennbar
+def regelungGilt (g : Grundlage) (z : Anzeige) (angebracht : Bool) (erkennbar : Wertung) : Wertung := und g.traegt (und (ofBool (z.geeignet && angebracht)) erkennbar)
 
-/-- Befund: Eine Tempotafel, hinter der keine Verordnung steht, bindet nicht. Mit Verordnung gilt sie ab dem Aufstellen, wenn man sie erkennen kann. Eine Leitlinie oder ein Gefahrenzeichen kann kein Verbot kundmachen. -/
+/-- Befund: Eine Tempotafel, hinter der weder eine Verordnung noch eine Maßnahme nach § 44b steht, bindet nicht. Mit Verordnung gilt sie ab dem Aufstellen, wenn man sie erkennen kann. Eine Leitlinie oder ein Gefahrenzeichen kann kein Verbot kundmachen. -/
 theorem tafel_ohne_verordnung :
-    regelungGilt false .vorschriftszeichen true ja = nein ∧ regelungGilt true .vorschriftszeichen true ja = ja ∧ regelungGilt true .vorschriftszeichen false ja = nein ∧
-    regelungGilt true .vorschriftszeichen true nein = nein ∧ regelungGilt true .vorschriftszeichen true offen = offen ∧ regelungGilt true .genanntesHinweiszeichen true ja = ja ∧
-    regelungGilt true .anderesZeichen true ja = nein ∧ regelungGilt true (.bodenmarkierung true) true ja = ja ∧ regelungGilt true (.bodenmarkierung false) true ja = nein := by
+    regelungGilt .keine .vorschriftszeichen true ja = nein ∧ regelungGilt .verordnung .vorschriftszeichen true ja = ja ∧ regelungGilt .verordnung .vorschriftszeichen false ja = nein ∧
+    regelungGilt .verordnung .vorschriftszeichen true nein = nein ∧ regelungGilt .verordnung .vorschriftszeichen true offen = offen ∧ regelungGilt .verordnung .genanntesHinweiszeichen true ja = ja ∧
+    regelungGilt .verordnung .anderesZeichen true ja = nein ∧ regelungGilt .verordnung (.bodenmarkierung true) true ja = ja ∧ regelungGilt .verordnung (.bodenmarkierung false) true ja = nein := by
   decide
 
 /-- Wer die Verordnung erlässt. -/
@@ -500,11 +519,12 @@ inductive Vorausverordnung where
   | verkehrsbeeinflussung
   deriving DecidableEq, Repr
 
-/-- § 44a Abs 1 und § 44c Abs 1: Vorhersehbare Ereignisse führen zur vorbereitenden Verordnung, nicht vorhersehbare Verhältnisse zur Verkehrsbeeinflussung. `none`: Besondere Maßnahmen sind dafür nicht nötig oder zweckmäßig.
+/-- § 44a Abs 1 und § 44c Abs 1: Vorhersehbare Ereignisse führen zur vorbereitenden Verordnung, nicht vorhersehbare Verhältnisse zur Verkehrsbeeinflussung. § 44a verlangt, dass besondere Maßnahmen
+    **notwendig** sind; dann hat die Behörde sie zu verordnen. § 44c genügt, dass sie **zweckmäßig** sind; dann kann sie es. `none`: Diese Voraussetzung fehlt.
     * @key p44a/abs1
     * @key p44c/abs1 -/
-def vorausverordnung (vorhersehbar massnahmenNoetigOderZweckmaessig : Bool) : Option Vorausverordnung :=
-  if !massnahmenNoetigOderZweckmaessig then none else if vorhersehbar then some .vorbereitend else some .verkehrsbeeinflussung
+def vorausverordnung (vorhersehbar notwendig zweckmaessig : Bool) : Option Vorausverordnung :=
+  if vorhersehbar then (if notwendig then some .vorbereitend else none) else if zweckmaessig then some .verkehrsbeeinflussung else none
 
 /-- Was in einer solchen Verordnung steht. -/
 structure Verordnungsinhalt where
@@ -528,21 +548,25 @@ structure Verordnungsinhalt where
     * @key p44c/abs2/z3 -/
 def Verordnungsinhalt.vollstaendig (i : Verordnungsinhalt) (v : Vorausverordnung) : Bool := i.strecke && i.voraussetzungen && i.massnahmen && (v == .verkehrsbeeinflussung || i.zeiten)
 
-/-- § 44a Abs 3 Satz 1 und § 44c Abs 3: Gilt die vorbereitete Maßnahme jetzt? Die vorbereitende, sobald die Tafeln angebracht oder sichtbar sind; die Verkehrsbeeinflussung nur, während ein Verkehrsbeeinflussungssystem die Zeichen anzeigt (`durchSystem`). Einer
-    unvollständigen Verordnung helfen die Tafeln nicht (VwGH 96/02/0017, zu § 44a).
+/-- § 44a Abs 3 Satz 1 und § 44c Abs 3: Gilt die vorbereitete Maßnahme jetzt? Die vorbereitende, sobald die Tafeln angebracht oder sichtbar sind; die Verkehrsbeeinflussung nur, während ein Verkehrsbeeinflussungssystem die Zeichen anzeigt (`durchSystem`). Fehlen in
+    der vorbereitenden Verordnung die Zeiten, wirken die Tafeln nicht (VwGH 96/02/0017). Fehlt etwas anderes, bleibt es `offen`.
     * @key p44a/abs3/satz1
     * @key p44c/abs3/satz1
     * @key p44c/abs3/satz2 -/
-def massnahmeGilt (v : Vorausverordnung) (i : Verordnungsinhalt) (zeichenSichtbar durchSystem : Bool) : Bool :=
-  i.vollstaendig v && zeichenSichtbar && (v == .vorbereitend || durchSystem)
+def massnahmeGilt (v : Vorausverordnung) (i : Verordnungsinhalt) (zeichenSichtbar durchSystem : Bool) : Wertung :=
+  if !(zeichenSichtbar && (v == .vorbereitend || durchSystem)) then nein
+  else if i.vollstaendig v then ja
+  else if v == .vorbereitend && !i.zeiten then nein
+  else offen
 
 /-- Befund: Fehlen in der Verordnung für das Konzert die Zeiten, wirken auch die aufgestellten Halteverbotstafeln nicht. Für die Anzeige bei Glätte braucht es keine Zeiten, aber ein System, das sie selbst schaltet. -/
 theorem vorausverordnung_beispiele :
-    vorausverordnung true true = some .vorbereitend ∧ vorausverordnung false true = some .verkehrsbeeinflussung ∧ vorausverordnung true false = none ∧
-    massnahmeGilt .vorbereitend ⟨true, true, true, true⟩ true false = true ∧ massnahmeGilt .vorbereitend ⟨true, false, true, true⟩ true false = false ∧
-    massnahmeGilt .vorbereitend ⟨true, true, true, true⟩ false false = false ∧ massnahmeGilt .vorbereitend ⟨false, true, true, true⟩ true false = false ∧
-    massnahmeGilt .vorbereitend ⟨true, true, false, true⟩ true false = false ∧ massnahmeGilt .vorbereitend ⟨true, true, true, false⟩ true false = false ∧
-    massnahmeGilt .verkehrsbeeinflussung ⟨true, false, true, true⟩ true true = true ∧ massnahmeGilt .verkehrsbeeinflussung ⟨true, false, true, true⟩ true false = false := by
+    vorausverordnung true true false = some .vorbereitend ∧ vorausverordnung true false true = none ∧ vorausverordnung false false true = some .verkehrsbeeinflussung ∧ vorausverordnung false true false = none ∧
+    massnahmeGilt .vorbereitend ⟨true, true, true, true⟩ true false = ja ∧ massnahmeGilt .vorbereitend ⟨true, false, true, true⟩ true false = nein ∧
+    massnahmeGilt .vorbereitend ⟨true, true, true, true⟩ false false = nein ∧ massnahmeGilt .vorbereitend ⟨false, true, true, true⟩ true false = offen ∧
+    massnahmeGilt .vorbereitend ⟨true, true, false, true⟩ true false = offen ∧ massnahmeGilt .vorbereitend ⟨true, true, true, false⟩ true false = offen ∧
+    massnahmeGilt .verkehrsbeeinflussung ⟨true, false, true, true⟩ true true = ja ∧ massnahmeGilt .verkehrsbeeinflussung ⟨true, false, true, true⟩ true false = nein ∧
+    massnahmeGilt .verkehrsbeeinflussung ⟨true, false, false, true⟩ true true = offen := by
   decide
 
 /-! ## Dringende Maßnahmen (§ 44b) -/
@@ -611,6 +635,15 @@ theorem dringende_massnahmen_beispiele :
     selbstAufheben ⟨nein, nein, some 24⟩ = ja ∧ selbstAufheben ⟨nein, nein, some 23⟩ = nein ∧ behoerdeVerlangtAufhebung ⟨ja, nein, none⟩ = ja ∧
     Anbringung.aufzeichnung .dringendStrassenerhalter = .eigeneDokumentation ∧ Anbringung.aufzeichnung .dringendAnderesOrgan = .verstaendigungUndAktenvermerk ∧
     Anbringung.aufzeichnung .beeinflussungssystem = .automatisch ∧ Anbringung.aufzeichnung .baufuehrer = .aktenvermerkBaufuehrer ∧ Anbringung.aufzeichnung .gewoehnlich = .aktenvermerkBehoerde := by
+  decide
+
+/-- Befund: Die Tafel, die die Feuerwehr nach einem Unfall aufstellt, gilt ohne Verordnung, ebenso die des Straßenerhalters bei einer Baustelle, die höchstens 24 Stunden dauert. Stellt ein Hausbesitzer sie auf, gilt sie nicht. Hat die Polizei die Behörde nicht
+    verständigt, ist die Wirkung offen. -/
+theorem tafel_im_dringenden_fall :
+    regelungGilt (.nach44b (dringendesVerbotWirkt .feuerwehr ja ja true)) .vorschriftszeichen true ja = ja ∧ regelungGilt (.nach44b (dringendesVerbotWirkt .strassenerhalter ja ja false)) .vorschriftszeichen true ja = ja ∧
+    regelungGilt (.nach44b (kurzarbeitenRegeln .strassenerhalter true 24 ja)) .vorschriftszeichen true ja = ja ∧ regelungGilt (.nach44b (kurzarbeitenRegeln .strassenerhalter true 25 ja)) .vorschriftszeichen true ja = nein ∧
+    regelungGilt (.nach44b (dringendesVerbotWirkt .privat ja ja true)) .vorschriftszeichen true ja = nein ∧ regelungGilt (.nach44b (dringendesVerbotWirkt .strassenaufsicht ja ja false)) .vorschriftszeichen true ja = offen ∧
+    regelungGilt (.nach44b (dringendesVerbotWirkt .feuerwehr ja ja true)) .vorschriftszeichen true nein = nein := by
   decide
 
 end AustrianLawLean.StVO.Verkehrsverordnung

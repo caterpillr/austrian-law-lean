@@ -12,7 +12,7 @@ Fassung: RIS, Straßenverkehrsordnung 1960 (Gesetzesnummer `10011336`), geltende
 * **Straßenbahn:** Naht sie heran, muss man die Gleise so rasch wie möglich verlassen. Direkt vor und nach ihr darf man die Gleise nicht überqueren. Rote Ampeln und die Pflicht, auf Sicht zu fahren, gelten auch für sie.
 * **Eine Schulklasse in Begleitung** darf man nicht unterbrechen, auch keine Prozession und keinen Leichenzug.
 * **Wollen Kinder über die Straße** und kann der Lenker das erkennen, muss er es ihnen ermöglichen und wenn nötig anhalten, auch ohne Schutzweg.
-* **Am Bauernhof** darf man mit 12 Jahren ein Pferdefuhrwerk lenken und mit 16 eine Zugmaschine, die höchstens 10 km/h fährt.
+* **Am Bauernhof** darf man mit 12 Jahren ein bespanntes Fuhrwerk lenken und mit 16 eine Zugmaschine, die höchstens 10 km/h fährt.
 
 ## Rechtsprechung
 
@@ -42,7 +42,7 @@ keiner, der hier hilft.
 
 ## Befunde
 
-* **Müllabfuhr ohne Parkverbot im Text** (`arbeitsfahrt_beispiele`): Das Gesetz befreit sie vom Halteverbot, nennt aber das Parkverbot nicht, anders als bei Straßendienst und Kanalwartung. Ob das Absicht ist, bleibt `offen`.
+* **Müllabfuhr ohne Parkverbot im Text** (`arbeitsfahrt_beispiele`): Das Gesetz befreit sie vom Halteverbot, nennt aber das Parkverbot nicht, anders als bei Straßendienst und Kanalwartung. Ob das Absicht ist, bleibt `offen`. Dafür, dass sie auch dort stehen darf, spricht, dass sie sogar vom strengeren Halteverbot befreit ist.
 * **Links ausweichen** (`ausweichseite_beispiele`): Gegenüber einem Schneepflug auf der linken Fahrbahnseite ist das Ausweichen nach links Pflicht, sonst nach rechts.
 * **Polizei nicht frei** (`geschlossener_zug_beispiele`): Auch die Straßenaufsicht darf eine Schulklasse nur unterbrechen, wenn es für den Verkehr dringend nötig ist und nichts anderes ausreicht.
 * **Zwölfjährige am Fuhrwerk** (`wirtschaftsfuhre_alter`): Bis 16 dürfen sie nicht auf Vorrangstraßen, nicht an besonders gefährlichen Stellen und nur auf Straßen, die bloß örtlichem Verkehr dienen.
@@ -122,7 +122,8 @@ structure Arbeitslage where
   ausreichendAbgesichert : Wertung
   deriving DecidableEq, Repr
 
-/-- § 27 Abs 1, 3 und 5: Darf das Fahrzeug von der Regel abweichen? Nur bei Arbeitsfahrten. `nein` heißt: § 27 erlaubt es nicht. Beim Parkverbot der Müllabfuhr `offen`, weil Abs 3 nur Halteverbote nennt.
+/-- § 27 Abs 1, 3 und 5: Darf das Fahrzeug von der Regel abweichen? Nur bei Arbeitsfahrten. `nein` heißt: § 27 erlaubt es nicht. Beim Parkverbot der Müllabfuhr `offen`, weil Abs 3 nur Halteverbote nennt; dass sie vom strengeren
+    Halteverbot befreit ist, spricht dafür, sie auch vom Parkverbot zu befreien.
     * @key p27/abs1/satz1
     * @key p27/abs1/satz2
     * @key p27/abs1/satz3
@@ -214,7 +215,7 @@ def giltFuerStrassenbahn : Schienenregel → Wertung
 inductive Gleisverhalten where
   /-- Auf den Gleisen bleiben. `vorrangNach19`: Aus § 19 Abs 2 bis 6 ergibt sich etwas anderes. -/
   | bleiben (strassenbahnNaht raeumtSoRaschWieMoeglich : Wertung) (vorrangNach19 : Bool)
-  /-- Beim Halten auf den Gleisen das Fahrzeug verlassen; `betriebszeit`: Die Schienenfahrzeuge verkehren. -/
+  /-- Als Lenker beim Halten auf den Gleisen das Fahrzeug verlassen; `betriebszeit`: Die Schienenfahrzeuge verkehren. -/
   | aussteigen (betriebszeit : Bool)
   /-- Die Gleise überqueren, während die Bahn vorbeifährt; `unmittelbarVorOderNach`: Es geschieht unmittelbar davor oder danach. -/
   | ueberqueren (unmittelbarVorOderNach : Wertung)
@@ -236,7 +237,7 @@ def Gleisverhalten.verboten : Gleisverhalten → Wertung
   | .einordnungMissachten => ja
   | .schwelleUeberfahren entlang => ofBool entlang
 
-/-- Befund: Vor der Straßenbahn muss man die Gleise räumen und darf nicht knapp vor ihr hinüber. Wer auf den Gleisen hält, muss im Wagen bleiben, solange Straßenbahnen fahren. Rot gilt auch für die Straßenbahn. -/
+/-- Befund: Vor der Straßenbahn muss man die Gleise räumen und darf nicht knapp vor ihr hinüber. Hält ein Lenker auf den Gleisen, muss er im Fahrzeug bleiben, solange Straßenbahnen fahren; für Mitfahrende sagt § 28 das nicht. Rot gilt auch für die Straßenbahn. -/
 theorem gleise_beispiele :
     (Gleisverhalten.bleiben ja nein false).verboten = ja ∧ (Gleisverhalten.bleiben ja ja false).verboten = nein ∧ (Gleisverhalten.bleiben nein nein false).verboten = nein ∧ (Gleisverhalten.bleiben ja nein true).verboten = nein ∧
     (Gleisverhalten.aussteigen true).verboten = ja ∧ (Gleisverhalten.aussteigen false).verboten = nein ∧ (Gleisverhalten.ueberqueren ja).verboten = ja ∧ (Gleisverhalten.ueberqueren nein).verboten = nein ∧
@@ -383,18 +384,21 @@ inductive Gespann where
   | bespannt
   deriving DecidableEq, Repr
 
-/-- § 30 Abs 2 und 3 Satz 1: Darf die Person die Wirtschaftsfuhre lenken? Zugmaschine bis 10 km/h ab 16 Jahren, bespanntes Fahrzeug ab 12; dazu muss sie körperlich und geistig geeignet sein. `offen`, wenn § 30 den Fall nicht regelt (schnellere Zugmaschine, andere Fahrt).
+/-- § 30 Abs 2 und 3 Satz 1: Darf die Person die Wirtschaftsfuhre lenken? Zugmaschine bis 10 km/h ab 16 Jahren, bespanntes Fahrzeug ab 12; dazu muss sie körperlich und geistig geeignet sein. `nein`, wenn die Behörde
+    die Fahrt zur Sammelstelle verboten hat (Abs 6). `offen`, wenn § 30 den Fall nicht regelt (schnellere Zugmaschine, andere Fahrt).
     * @key p30/abs2
     * @key p30/abs3/satz1 -/
 def darfWirtschaftsfuhreLenken (f : Hoffahrt) (g : Gespann) (alter : Nat) (geeignet : Wertung) : Wertung :=
-  if !f.sonderregeln then offen else
-  match g with
-  | .zugmaschine kmh => if kmh ≤ 10 then und (ofBool (16 ≤ alter)) geeignet else offen
-  | .bespannt => und (ofBool (12 ≤ alter)) geeignet
+  match f, g with
+  | .zurSammelstelle true, _ => nein
+  | .andere, _ => offen
+  | _, .zugmaschine kmh => if kmh ≤ 10 then und (ofBool (16 ≤ alter)) geeignet else offen
+  | _, .bespannt => und (ofBool (12 ≤ alter)) geeignet
 
-/-- § 30 Abs 3 Satz 2: Darf der Lenker des Fuhrwerks diese Straße benützen? Vor dem 16. Geburtstag nur, wenn sie keine Vorrangstraße ist, keine besonders gefährlichen Stellen hat und lediglich örtlichen Verkehrsbedürfnissen dient.
+/-- § 30 Abs 3 Satz 2: Steht das Alter des Lenkers der Fahrt mit dem Fuhrwerk auf dieser Straße nicht entgegen? Vor dem 16. Geburtstag nur, wenn sie keine Vorrangstraße ist, keine besonders gefährlichen Stellen hat und lediglich örtlichen Verkehrsbedürfnissen dient.
+    Andere Verbote auf der Straße, etwa ein Fahrverbot, sind nicht geprüft.
     * @key p30/abs3/satz2 -/
-def fuhrwerkStrasseErlaubt (alter : Nat) (vorrangstrasse : Bool) (besondersGefaehrlich nurOertlicherVerkehr : Wertung) : Wertung :=
+def alterStehtNichtEntgegen (alter : Nat) (vorrangstrasse : Bool) (besondersGefaehrlich nurOertlicherVerkehr : Wertung) : Wertung :=
   if 16 ≤ alter then ja else und (ofBool (!vorrangstrasse)) (und (nicht besondersGefaehrlich) nurOertlicherVerkehr)
 
 /-- § 30 Abs 5: Darf die Wirtschaftsfuhre einen Weg benützen, der nur für Fußgänger bestimmt ist? Nur außerhalb des Ortsgebiets, wenn es sonst keine Straße für Fahrzeuge gibt oder nur einen unverhältnismäßig großen Umweg.
@@ -402,14 +406,14 @@ def fuhrwerkStrasseErlaubt (alter : Nat) (vorrangstrasse : Bool) (besondersGefae
 def fussgaengerwegBefahren (f : Hoffahrt) (ortsgebiet : Bool) (keineAndereStrasse unverhaeltnismaessigerUmweg : Wertung) : Wertung :=
   und (ofBool (f.sonderregeln && !ortsgebiet)) (oder keineAndereStrasse unverhaeltnismaessigerUmweg)
 
-/-- Befund (Grenzen beidseitig): Das Pferdefuhrwerk am Hof darf man mit 12 lenken, mit 11 nicht. Die Zugmaschine bis 10 km/h darf man mit 16 lenken, mit 15 nicht; fährt sie schneller, gilt § 30 nicht. Auf eine Vorrangstraße darf der Zwölfjährige nicht. -/
+/-- Befund (Grenzen beidseitig): Das bespannte Fuhrwerk am Hof darf man mit 12 lenken, mit 11 nicht. Die Zugmaschine bis 10 km/h darf man mit 16 lenken, mit 15 nicht; fährt sie schneller, gilt § 30 nicht. Auf eine Vorrangstraße darf der Zwölfjährige nicht. -/
 theorem wirtschaftsfuhre_alter :
     darfWirtschaftsfuhreLenken .imBetrieb .bespannt 12 ja = ja ∧ darfWirtschaftsfuhreLenken .imBetrieb .bespannt 11 ja = nein ∧ darfWirtschaftsfuhreLenken .imBetrieb .bespannt 12 nein = nein ∧
     darfWirtschaftsfuhreLenken .imBetrieb (.zugmaschine 10) 16 ja = ja ∧ darfWirtschaftsfuhreLenken .imBetrieb (.zugmaschine 10) 15 ja = nein ∧ darfWirtschaftsfuhreLenken .imBetrieb (.zugmaschine 10) 16 nein = nein ∧
-    darfWirtschaftsfuhreLenken .imBetrieb (.zugmaschine 11) 16 ja = offen ∧ darfWirtschaftsfuhreLenken (.zurSammelstelle false) .bespannt 12 ja = ja ∧ darfWirtschaftsfuhreLenken (.zurSammelstelle true) .bespannt 12 ja = offen ∧
+    darfWirtschaftsfuhreLenken .imBetrieb (.zugmaschine 11) 16 ja = offen ∧ darfWirtschaftsfuhreLenken (.zurSammelstelle false) .bespannt 12 ja = ja ∧ darfWirtschaftsfuhreLenken (.zurSammelstelle true) .bespannt 12 ja = nein ∧
     darfWirtschaftsfuhreLenken .andere .bespannt 12 ja = offen ∧
-    fuhrwerkStrasseErlaubt 15 false nein ja = ja ∧ fuhrwerkStrasseErlaubt 15 true nein ja = nein ∧ fuhrwerkStrasseErlaubt 15 false ja ja = nein ∧ fuhrwerkStrasseErlaubt 15 false nein nein = nein ∧
-    fuhrwerkStrasseErlaubt 16 true ja nein = ja ∧
+    alterStehtNichtEntgegen 15 false nein ja = ja ∧ alterStehtNichtEntgegen 15 true nein ja = nein ∧ alterStehtNichtEntgegen 15 false ja ja = nein ∧ alterStehtNichtEntgegen 15 false nein nein = nein ∧
+    alterStehtNichtEntgegen 16 true ja nein = ja ∧
     fussgaengerwegBefahren .imBetrieb false ja nein = ja ∧ fussgaengerwegBefahren .imBetrieb false nein ja = ja ∧ fussgaengerwegBefahren .imBetrieb true ja ja = nein ∧ fussgaengerwegBefahren .imBetrieb false nein nein = nein ∧
     fussgaengerwegBefahren .andere false ja ja = nein := by
   decide

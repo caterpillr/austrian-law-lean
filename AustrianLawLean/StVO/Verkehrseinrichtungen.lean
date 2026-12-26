@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.StVO.BesondereBenuetzer
 
 /-!
@@ -13,7 +14,8 @@ Fassung: RIS, Straßenverkehrsordnung 1960 (Gesetzesnummer `10011336`), geltende
 * **Schild auf dem eigenen Grund:** Geht es auf der Straße nicht, muss der Nachbar es dulden. Stört es die Nutzung des Grundstücks erheblich, bekommt er eine Entschädigung.
 * **Blendende Werbung:** Gefährdet ein Gegenstand den Verkehr, muss der Besitzer ihn ändern oder, wenn das nicht reicht, entfernen.
 * **Höhe des Schildes:** neben der Fahrbahn mindestens 0,60 m, über ihr mindestens 4,50 m. Kleine Abweichungen machen das Schild nicht unwirksam.
-* **Tempolimit und Überholverbot** für eine Strecke gelten bis zur Tafel, die ihr Ende anzeigt. Ortstafel, Ortsende und Kreisverkehr beenden sie nicht.
+* **Tempolimit und Überholverbot** für eine Strecke gelten bis zur Tafel, die ihr Ende anzeigt, bis zu einer neuen Beschränkung oder, wenn eine Zusatztafel die Länge nennt, bis zum Ende dieser Länge. Ortstafel, Ortsende und Kreisverkehr
+  beenden sie nicht.
 * **Gefahrenzeichen:** Man muss sich auf die Gefahr einstellen und langsamer fahren, wenn es nötig ist.
 
 ## Rechtsprechung
@@ -43,7 +45,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §31“, „§32“, 
 
 ## Befunde
 
-* **Tempolimit nach der Ortstafel** (`streckenende_beispiele`): Ein Limit für eine bestimmte Strecke gilt weiter, bis eine Tafel sein Ende anzeigt oder ein neues Limit beginnt.
+* **Tempolimit nach der Ortstafel** (`streckenende_beispiele`): Ein Limit für eine bestimmte Strecke gilt weiter, bis eine Tafel sein Ende anzeigt, ein neues Limit beginnt oder die Strecke zu Ende ist, die eine Zusatztafel angibt (§ 54 Abs 5 lit b).
 * **Zu hoch montiert** (`schildmasse_grenzen`): Ein Schild auf 2,60 m neben der Fahrbahn ist nur im Ausnahmefall richtig, gilt aber trotzdem, wenn der Verstoß nicht wesentlich ist.
 * **Zusatztafeln zählen nicht mit** (`schilder_am_mast_beispiele`): Auf eine Säule dürfen zwei Verkehrszeichen, Zusatztafeln kommen dazu.
 * **Bahn und Linienbus zahlen nicht als Unternehmer** (`schilderkosten_beispiele`): Braucht ein Supermarkt dauernd eine Ampel, zahlt er sie. Eine Bahn oder ein Linienbusbetrieb zahlt sie nach dieser Regel nicht.
@@ -52,7 +54,9 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §31“, „§32“, 
 
 * **Werbung, die nur ablenkt,** steht nicht in der Liste des § 35 Abs 2. Die Liste ist aber nicht abschließend; der VwGH prüft auch das. Das Ergebnis ist hier eine Eingabe.
 * **Autobahn als Freilandstraße:** § 49 Abs 3 verlangt auf Freilandstraßen eine Zusatztafel mit der Entfernung. Das Modell wendet das auch auf Autobahnen an, weil sie außerhalb des Ortsgebiets liegen.
-* **Sechs Monate in § 33 Abs 2:** Das Modell lässt den Antrag an das Gericht ab dem Tag nach dem Ende der Frist zu.
+* **Sechs Monate in § 33 Abs 2:** Das Modell lässt den Antrag an das Gericht ab dem Tag nach dem Ende der Frist zu. Endet sie an einem Samstag, Sonntag oder Feiertag, ist `offen`, ob der Zahlungspflichtige den Anspruch noch am nächsten Werktag anerkennen kann.
+* **Länge auf der Zusatztafel:** Ist die angegebene Länge erreicht, endet das Verbot nach dem Modell auch ohne Endetafel, weil es nach § 54 Abs 5 lit b nur für diesen Abschnitt gilt. Unter den gelesenen Rechtssätzen zu §§ 51 und 54 war keiner dazu.
+* **Zeichen auf Fahrzeugen anderer Dienste:** § 48 Abs 3 regelt nur den Straßendienst. Ob ein Zeichen auf einem Fahrzeug der Polizei oder Feuerwehr gilt (§ 44b), ist `offen`.
 
 ## Zeitlicher Bereich
 
@@ -93,8 +97,6 @@ inductive Eingriff where
   | beschaedigen
   /-- Anbringen, entfernen, verdecken, verschieben oder in der Bedeutung verändern; `befugt`: etwa als Straßenerhalter oder Bauführer. -/
   | veraendern (befugt : Bool)
-  /-- Etwas daran befestigen oder darauf schreiben. -/
-  | beschriften
   deriving DecidableEq, Repr
 
 /-- Was an der Einrichtung angebracht wird. -/
@@ -122,12 +124,11 @@ def Aufschrift.verboten : Aufschrift → Bool
 def eingriffVerboten (verkehrseinrichtung : Bool) : Eingriff → Bool
   | .beschaedigen => verkehrseinrichtung
   | .veraendern befugt => verkehrseinrichtung && !befugt
-  | .beschriften => false
 
 /-- Befund: Ein Verkehrsschild zu verdrehen ist verboten, ein Pickerl darauf auch. Der private Verkehrsspiegel des Nachbarn ist nach § 31 nicht geschützt, solange ihn der Straßenerhalter nicht übernommen hat. -/
 theorem schilderschutz_beispiele :
     eingriffVerboten true .beschaedigen = true ∧ eingriffVerboten true (.veraendern false) = true ∧ eingriffVerboten true (.veraendern true) = false ∧ eingriffVerboten false .beschaedigen = false ∧
-    eingriffVerboten false (.veraendern false) = false ∧ eingriffVerboten true .beschriften = false ∧
+    eingriffVerboten false (.veraendern false) = false ∧
     Aufschrift.andere.verboten = true ∧ Aufschrift.taxitarif.verboten = false ∧ Aufschrift.rueckseiteNach82.verboten = false ∧ Aufschrift.bewilligt.verboten = false := by
   decide
 
@@ -208,12 +209,13 @@ theorem schilderkosten_beispiele :
     * @key p33/abs1/satz2 -/
 def duldungBescheid (aufStrassengrundMoeglich : Wertung) (einigung : Bool) : Wertung := und (nicht aufStrassengrundMoeglich) (ofBool (!einigung))
 
-/-- § 33 Abs 2: Kann der Nachbar die Entschädigung bei Gericht verlangen? Wenn das Schild die bestimmungsgemäße Verwendung erheblich beeinträchtigt und sein Anspruch nicht binnen sechs Monaten anerkannt wurde, gerechnet ab dem Tag, an dem er von der Anbringung erfuhr. Zahlen muss, wer die
+/-- § 33 Abs 2: Kann der Nachbar die Entschädigung bei Gericht verlangen? Wenn das Schild die bestimmungsgemäße Verwendung erheblich beeinträchtigt und sein Anspruch nicht binnen sechs Monaten anerkannt wurde, gerechnet ab dem Tag, an dem er von der Anbringung erfuhr. Endet die Frist an einem
+    freien Tag, bleibt es bis zum nächsten Werktag `offen`. Zahlen muss, wer die
     Kosten der Anbringung trägt (`Zweck.zahler`).
     * @key p33/abs2/satz1
     * @key p33/abs2/satz2 -/
 def entschaedigungVorGericht (erheblichBeeintraechtigt : Wertung) (kenntnis heute : Datum) (anerkannt : Bool) : Wertung :=
-  und erheblichBeeintraechtigt (ofBool (!anerkannt && (kenntnis.plusMonate 6).lt heute))
+  und erheblichBeeintraechtigt (und (ofBool (!anerkannt)) (nicht (Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (kenntnis.plusMonate 6) heute)))
 
 /-- Ausstattung eines Schildes. -/
 structure Ausstattung where
@@ -241,11 +243,12 @@ def Ausstattung.richtig (a : Ausstattung) : Wertung :=
 def erprobungZulaessig (wissenschaftlicheUntersuchung : Bool) (sicherheitsbedenken ueberwiegendesInteresse : Wertung) (inKraft endet : Datum) : Wertung :=
   und (ofBool (wissenschaftlicheUntersuchung && endet.le (inKraft.plusMonate 60))) (und (nicht sicherheitsbedenken) ueberwiegendesInteresse)
 
-/-- Befund (Fristen beidseitig): Der Nachbar kann das Gericht erst anrufen, wenn sechs Monate ohne Anerkennung vergangen sind. Eine Erprobung darf fünf Jahre dauern, keinen Tag länger. -/
+/-- Befund (Fristen beidseitig): Der Nachbar kann das Gericht erst anrufen, wenn sechs Monate ohne Anerkennung vergangen sind. Endet die Frist am Samstag, 15. August 2026, ist bis Montag offen, ob er es schon kann. Eine Erprobung darf fünf Jahre dauern, keinen Tag länger. -/
 theorem nachbargrund_und_erprobung_beispiele :
     duldungBescheid nein false = ja ∧ duldungBescheid nein true = nein ∧ duldungBescheid ja false = nein ∧
     entschaedigungVorGericht ja ⟨2026, 1, 15⟩ ⟨2026, 7, 16⟩ false = ja ∧ entschaedigungVorGericht ja ⟨2026, 1, 15⟩ ⟨2026, 7, 15⟩ false = nein ∧ entschaedigungVorGericht ja ⟨2026, 1, 15⟩ ⟨2026, 7, 16⟩ true = nein ∧
     entschaedigungVorGericht nein ⟨2026, 1, 15⟩ ⟨2026, 7, 16⟩ false = nein ∧
+    entschaedigungVorGericht ja ⟨2026, 2, 15⟩ ⟨2026, 8, 15⟩ false = nein ∧ entschaedigungVorGericht ja ⟨2026, 2, 15⟩ ⟨2026, 8, 17⟩ false = offen ∧ entschaedigungVorGericht ja ⟨2026, 2, 15⟩ ⟨2026, 8, 18⟩ false = ja ∧
     erprobungZulaessig true nein ja ⟨2026, 1, 1⟩ ⟨2031, 1, 1⟩ = ja ∧ erprobungZulaessig true nein ja ⟨2026, 1, 1⟩ ⟨2031, 1, 2⟩ = nein ∧ erprobungZulaessig false nein ja ⟨2026, 1, 1⟩ ⟨2027, 1, 1⟩ = nein ∧
     erprobungZulaessig true ja ja ⟨2026, 1, 1⟩ ⟨2027, 1, 1⟩ = nein ∧ erprobungZulaessig true nein nein ⟨2026, 1, 1⟩ ⟨2027, 1, 1⟩ = nein ∧
     (⟨ja, nein, ja, true, true⟩ : Ausstattung).richtig = ja ∧ (⟨ja, nein, ja, true, false⟩ : Ausstattung).richtig = nein ∧ (⟨ja, nein, ja, false, false⟩ : Ausstattung).richtig = ja ∧
@@ -319,10 +322,11 @@ def Schildseiten.richtig (s : Schildseiten) (lage : Strassenlage) (gefahrenOderV
   if lage == .autobahn && gefahrenOderVorschriftszeichen && !einstreifigOderGegenverkehr && !aufDienstfahrzeug then s.ueberDerFahrbahn || (s.rechts && s.links)
   else s.rechts || s.ueberDerFahrbahn
 
-/-- § 48 Abs 3 Satz 1 und 2: Gilt das Verkehrszeichen, das auf einem Fahrzeug angebracht ist, an dieser Stelle? Nur auf Fahrzeugen des Straßendienstes bei Arbeitsfahrten und nur im Bereich der Arbeiten; ein Ende muss niemand anzeigen.
+/-- § 48 Abs 3 Satz 1 und 2: Gilt das Verkehrszeichen, das auf einem Fahrzeug angebracht ist, an dieser Stelle? Auf Fahrzeugen des Straßendienstes bei Arbeitsfahrten nur im Bereich der Arbeiten; ein Ende muss niemand anzeigen.
+    `offen` bei anderen Fahrzeugen und außerhalb von Arbeitsfahrten: Das regelt § 48 Abs 3 nicht, und § 44b erlaubt Polizei, Feuerwehr und anderen, in dringenden Fällen Zeichen anzubringen.
     * @key p48/abs3/satz1
     * @key p48/abs3/satz2 -/
-def zeichenAufFahrzeugGilt (d : BesondereBenuetzer.Dienst) (arbeitsfahrt imArbeitsbereich : Bool) : Bool := d == .strassendienst && arbeitsfahrt && imArbeitsbereich
+def zeichenAufFahrzeugGilt (d : BesondereBenuetzer.Dienst) (arbeitsfahrt imArbeitsbereich : Bool) : Wertung := if d == .strassendienst && arbeitsfahrt then ofBool imArbeitsbereich else offen
 
 /-- Warum mehr als zwei Zeichen an einer Säule hängen. -/
 inductive Mehrgrund where
@@ -348,7 +352,7 @@ theorem schilder_am_mast_beispiele :
     (⟨true, false, false⟩ : Schildseiten).richtig .autobahn true false false = false ∧ (⟨true, true, false⟩ : Schildseiten).richtig .autobahn true false false = true ∧ (⟨false, true, false⟩ : Schildseiten).richtig .autobahn true false false = false ∧
     (⟨false, false, true⟩ : Schildseiten).richtig .autobahn true false false = true ∧ (⟨true, false, false⟩ : Schildseiten).richtig .autobahn false false false = true ∧ (⟨true, false, false⟩ : Schildseiten).richtig .autobahn true true false = true ∧
     (⟨true, false, false⟩ : Schildseiten).richtig .autobahn true false true = true ∧
-    zeichenAufFahrzeugGilt .strassendienst true true = true ∧ zeichenAufFahrzeugGilt .strassendienst true false = false ∧ zeichenAufFahrzeugGilt .muellabfuhr true true = false ∧ zeichenAufFahrzeugGilt .strassendienst false true = false := by
+    zeichenAufFahrzeugGilt .strassendienst true true = ja ∧ zeichenAufFahrzeugGilt .strassendienst true false = nein ∧ zeichenAufFahrzeugGilt .keiner true true = offen ∧ zeichenAufFahrzeugGilt .strassendienst false true = offen := by
   decide
 
 /-- Wo das Zeichen hängt; davon hängt ab, wie hoch sein unterer Rand sein muss. -/
@@ -448,17 +452,19 @@ inductive Streckenereignis where
   | endetafel
   /-- Eine neue Beschränkung derselben Art beginnt (§ 52 lit a Z 10b). -/
   | neueBeschraenkung
+  /-- Eine Zusatztafel gibt die Länge der Strecke an, und diese Länge ist erreicht (§ 54 Abs 5 lit b). -/
+  | laengeDerZusatztafelErreicht
   /-- Ortstafel oder Ortsende. -/
   | ortstafelOderOrtsende
   | kreisverkehr
   deriving DecidableEq, Repr
 
-/-- § 51 Abs 1 Satz 1 und 2: Endet die Beschränkung hier? Nur mit der Endetafel oder einer neuen Beschränkung, nicht mit Ortstafel, Ortsende (VwGH Ra 2024/02/0106) oder Kreisverkehr (VwGH Ra 2024/02/0022). Davor gilt sie ab der Tafel, die sie anzeigt.
+/-- § 51 Abs 1 Satz 1 und 2: Endet die Beschränkung hier? Mit der Endetafel, einer neuen Beschränkung oder dem Ende der Länge, die eine Zusatztafel angibt (§ 54 Abs 5 lit b), nicht mit Ortstafel, Ortsende (VwGH Ra 2024/02/0106) oder Kreisverkehr (VwGH Ra 2024/02/0022). Davor gilt sie ab der Tafel, die sie anzeigt.
     Gemeint ist eine Beschränkung für eine bestimmte Strecke. Die für ein ganzes Ortsgebiet (§ 44 Abs 4) steht an der Ortstafel und reicht bis zum Ortsende.
     * @key p51/abs1/satz1
     * @key p51/abs1/satz2 -/
 def Streckenereignis.beendet : Streckenereignis → Bool
-  | .endetafel | .neueBeschraenkung => true
+  | .endetafel | .neueBeschraenkung | .laengeDerZusatztafelErreicht => true
   | .ortstafelOderOrtsende | .kreisverkehr => false
 
 /-- § 51 Abs 1 Satz 4: Muss eine Zusatztafel die Länge des Überholverbots oder Tempolimits angeben? Bei mehr als 1 km, wenn die Verkehrssicherheit es erfordert (VwGH 2013/02/0014).
@@ -489,9 +495,10 @@ def kreuzungsabstandRichtig (z : Kreuzungszeichen) (ortsgebiet : Bool) (meter : 
     * @key p51/abs3 -/
 def angabeImRotenRand (einzeiligUndLeichtLesbar erkennbarkeitBeeintraechtigt : Wertung) : Wertung := und einzeiligUndLeichtLesbar (nicht erkennbarkeitBeeintraechtigt)
 
-/-- Befund (Grenzen beidseitig): Ein Tempolimit für eine Strecke endet nicht an der Ortstafel und nicht nach dem Kreisverkehr. Die Stopptafel steht im Ort höchstens 10 m vor der Kreuzung, im Freiland höchstens 20 m. -/
+/-- Befund (Grenzen beidseitig): Ein Tempolimit für eine Strecke endet nicht an der Ortstafel und nicht nach dem Kreisverkehr, wohl aber, wenn die Länge auf der Zusatztafel erreicht ist. Die Stopptafel steht im Ort höchstens 10 m vor der Kreuzung, im Freiland höchstens 20 m. -/
 theorem streckenende_beispiele :
     Streckenereignis.ortstafelOderOrtsende.beendet = false ∧ Streckenereignis.kreisverkehr.beendet = false ∧ Streckenereignis.endetafel.beendet = true ∧ Streckenereignis.neueBeschraenkung.beendet = true ∧
+    Streckenereignis.laengeDerZusatztafelErreicht.beendet = true ∧
     streckenlaengeAngeben 1001 ja = ja ∧ streckenlaengeAngeben 1000 ja = nein ∧ streckenlaengeAngeben 1001 nein = nein ∧
     kreuzungsabstandRichtig .vorrangGebenOderHalt true 10 = ja ∧ kreuzungsabstandRichtig .vorrangGebenOderHalt true 11 = nein ∧ kreuzungsabstandRichtig .vorrangGebenOderHalt false 20 = ja ∧ kreuzungsabstandRichtig .vorrangGebenOderHalt false 21 = nein ∧
     kreuzungsabstandRichtig (.einbiegenOderUmkehrenVerboten nein) false 450 = nein ∧ kreuzungsabstandRichtig (.einbiegenOderUmkehrenVerboten ja) false 100 = ja ∧

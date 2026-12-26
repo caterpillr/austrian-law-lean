@@ -34,7 +34,8 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §42“ und nach § 4
 * **„unaufschiebbar“ in Abs 3:** Das Modell bezieht das Wort auf Fahrten des Bundesheeres, der landwirtschaftlichen Arbeitsmaschinen und der humanitären Hilfe, weil sie in derselben Aufzählung stehen.
 * **Die letzten beiden Samstage vor dem 24. Dezember** sind die Samstage vom 10. bis zum 23. Dezember.
 * **Grenzminuten:** „bis 22 Uhr“ heißt, dass ab 22.00 Uhr gefahren werden darf.
-* **Lastkraftfahrzeug (Abs 6 und 8):** Der Begriff ist Eingabe. Das Modell zählt Lastkraftwagen und Sattelkraftfahrzeuge dazu, selbstfahrende Arbeitsmaschinen nicht, weil Abs 2 sie eigens nennt.
+* **Lastkraftfahrzeug (Abs 6 und 8):** § 42 erklärt den Begriff nicht. Das Modell zählt Lastkraftwagen und Sattelkraftfahrzeuge dazu. Für Zugmaschinen und selbstfahrende Arbeitsmaschinen über 7,5 t ist das Ergebnis `offen` (`nacht_zugmaschine_offen`): Abs 2 nennt die
+  Arbeitsmaschinen eigens, und § 52 lit a Z 7b nimmt Zugmaschinen von einem Verbot für Lastkraftfahrzeuge aus; daraus folgt aber keine sichere Antwort für die Nacht.
 
 ## Zeitlicher Bereich
 
@@ -49,7 +50,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §42“ und nach § 4
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 42 StVO | `feiertag_am_samstag`, `anhaenger_senkt_die_grenze`, `lkw_ladung_beispiele`, `nachtverbot_beispiele`
+-- Modultabelle: § 42 StVO | `feiertag_am_samstag`, `anhaenger_senkt_die_grenze`, `lkw_ladung_beispiele`, `nachtverbot_beispiele`, `nacht_zugmaschine_offen`
 
 namespace AustrianLawLean.StVO.Lkwfahrverbot
 
@@ -65,6 +66,8 @@ inductive Fahrzeugart where
   | lastkraftwagen
   | sattelkraftfahrzeug
   | selbstfahrendeArbeitsmaschine
+  /-- Zugmaschine, etwa ein Traktor; Abs 1 und 2 nennen sie nicht. -/
+  | zugmaschine
   /-- Andere, etwa Personenkraftwagen, Autobus, Wohnmobil. -/
   | andere
   deriving DecidableEq, Repr
@@ -100,7 +103,7 @@ def wochenendzeit (z : Zeitpunkt) : Bool :=
     * @key p42/abs2 -/
 def wochenendErfasst (f : Fahrzeug) : Bool :=
   (f.art == .lastkraftwagen && (match f.anhaengerKg with | some a => decide (3500 < f.gesamtgewichtKg) || decide (3500 < a) | none => false)) ||
-  (f.art != .andere && decide (7500 < f.gesamtgewichtKg))
+  ((f.art == .lastkraftwagen || f.art == .sattelkraftfahrzeug || f.art == .selbstfahrendeArbeitsmaschine) && decide (7500 < f.gesamtgewichtKg))
 
 /-- Befund: Fällt ein Feiertag auf einen Samstag, ist der ganze Tag gesperrt (26. Dezember 2026). An einem gewöhnlichen Samstag beginnt das Verbot um 15 Uhr, am Sonntag endet es um 22 Uhr. -/
 theorem feiertag_am_samstag :
@@ -115,7 +118,8 @@ theorem anhaenger_senkt_die_grenze :
     wochenendErfasst ⟨.lastkraftwagen, 3500, none⟩ = false ∧ wochenendErfasst ⟨.lastkraftwagen, 3500, some 3500⟩ = false ∧ wochenendErfasst ⟨.lastkraftwagen, 3500, some 3501⟩ = true ∧
     wochenendErfasst ⟨.lastkraftwagen, 3501, some 750⟩ = true ∧ wochenendErfasst ⟨.lastkraftwagen, 7500, none⟩ = false ∧ wochenendErfasst ⟨.lastkraftwagen, 7501, none⟩ = true ∧
     wochenendErfasst ⟨.sattelkraftfahrzeug, 40000, none⟩ = true ∧ wochenendErfasst ⟨.sattelkraftfahrzeug, 7500, some 3501⟩ = false ∧
-    wochenendErfasst ⟨.selbstfahrendeArbeitsmaschine, 7501, none⟩ = true ∧ wochenendErfasst ⟨.andere, 18000, some 3501⟩ = false := by
+    wochenendErfasst ⟨.selbstfahrendeArbeitsmaschine, 7501, none⟩ = true ∧ wochenendErfasst ⟨.andere, 18000, some 3501⟩ = false ∧
+    wochenendErfasst ⟨.zugmaschine, 9000, some 3501⟩ = false := by
   decide
 
 /-! ## Ausnahmen vom Wochenendverbot (§ 42 Abs 2a, 3, 3a) -/
@@ -214,8 +218,12 @@ theorem lkw_ladung_beispiele :
 /-- § 42 Abs 6 und 8: Liegt die Uhrzeit (Minuten seit 0 Uhr) in der Nachtzeit von 22 bis 5 Uhr? -/
 def nachtzeit (minute : Nat) : Bool := decide (uhr 22 0 ≤ minute) || decide (minute < uhr 5 0)
 
-/-- § 42 Abs 6 und 8: Ist das Fahrzeug ein Lastkraftfahrzeug über 7,5 t? -/
-def nachtErfasst (f : Fahrzeug) : Bool := (f.art == .lastkraftwagen || f.art == .sattelkraftfahrzeug) && decide (7500 < f.gesamtgewichtKg)
+/-- § 42 Abs 6 und 8: Ist das Fahrzeug ein Lastkraftfahrzeug über 7,5 t? Bei Zugmaschinen und selbstfahrenden Arbeitsmaschinen ist `offen`, ob sie dazugehören. -/
+def nachtErfasst (f : Fahrzeug) : Wertung :=
+  und (ofBool (decide (7500 < f.gesamtgewichtKg))) (match f.art with
+    | .lastkraftwagen | .sattelkraftfahrzeug => ja
+    | .zugmaschine | .selbstfahrendeArbeitsmaschine => offen
+    | .andere => nein)
 
 /-- Ausnahmen vom Nachtverbot. -/
 structure Nachtausnahme where
@@ -237,22 +245,23 @@ structure Nachtausnahme where
     * @key p42/abs6/litc
     * @key p42/abs7 -/
 def nachtverbot (f : Fahrzeug) (minute : Nat) (a : Nachtausnahme) : Wertung :=
-  if nachtErfasst f && nachtzeit minute then
-    nicht (oder a.heerUnumgaenglich (ofBool (a.strassendienst || (a.laermarm && a.bestaetigungMitgefuehrt) || a.streckeAusgenommen)))
-  else nein
+  und (und (nachtErfasst f) (ofBool (nachtzeit minute)))
+    (nicht (oder a.heerUnumgaenglich (ofBool (a.strassendienst || (a.laermarm && a.bestaetigungMitgefuehrt) || a.streckeAusgenommen))))
 
-/-- § 42 Abs 8: Besondere Höchstgeschwindigkeit in der Nacht in km/h; `none`, wenn Abs 8 nicht gilt. Eine Verordnung kann sie erhöhen, wenn der Schutz vor Lärm nicht leidet. Der Straßendienst ist hier nicht
-    ausgenommen.
-    * @key p42/abs8/satz1
+/-- § 42 Abs 8 Satz 1: Gilt für das Fahrzeug jetzt die besondere Höchstgeschwindigkeit in der Nacht? Der Straßendienst ist hier nicht ausgenommen.
+    * @key p42/abs8/satz1 -/
+def nachttempoGilt (f : Fahrzeug) (minute : Nat) : Wertung := und (nachtErfasst f) (ofBool (nachtzeit minute))
+
+/-- § 42 Abs 8 Satz 2: Wie hoch sie ist, in km/h. 60; eine Verordnung kann sie erhöhen, wenn der Schutz vor Lärm nicht leidet, aber nicht senken.
     * @key p42/abs8/satz2 -/
-def nachttempo (f : Fahrzeug) (minute : Nat) (verordnetKmh : Option Nat) : Option Nat :=
-  if nachtErfasst f && nachtzeit minute then some (max 60 (verordnetKmh.getD 60)) else none
+def nachttempoKmh (verordnetKmh : Option Nat) : Nat := max 60 (verordnetKmh.getD 60)
 
 /-- Keine Ausnahme. -/
 def keineNachtausnahme : Nachtausnahme :=
   { strassendienst := false, heerUnumgaenglich := nein, laermarm := false, bestaetigungMitgefuehrt := false, streckeAusgenommen := false }
 
-/-- Befund: In der Nacht dürfen schwere Lastkraftfahrzeuge nur fahren, wenn sie lärmarm sind und die Bestätigung an Bord ist; dann höchstens mit 60, wenn keine Verordnung mehr erlaubt. -/
+/-- Befund: In der Nacht dürfen schwere Lastkraftfahrzeuge fahren, wenn sie lärmarm sind und die Bestätigung an Bord ist; sonst nur der Straßendienst, das Bundesheer, soweit es für den Dienstbetrieb unumgänglich ist, und auf Strecken, die eine Verordnung für den
+    Kombinierten Verkehr ausnimmt. Auch dann gilt höchstens Tempo 60, wenn keine Verordnung mehr erlaubt. -/
 theorem nachtverbot_beispiele :
     nachtverbot sattelzug (uhr 22 0) keineNachtausnahme = ja ∧ nachtverbot sattelzug (uhr 21 59) keineNachtausnahme = nein ∧ nachtverbot sattelzug (uhr 4 59) keineNachtausnahme = ja ∧
     nachtverbot sattelzug (uhr 5 0) keineNachtausnahme = nein ∧ nachtverbot sattelzug (uhr 23 0) { keineNachtausnahme with laermarm := true } = ja ∧
@@ -260,9 +269,17 @@ theorem nachtverbot_beispiele :
     nachtverbot sattelzug (uhr 23 0) { keineNachtausnahme with laermarm := true, bestaetigungMitgefuehrt := true } = nein ∧
     nachtverbot sattelzug (uhr 23 0) { keineNachtausnahme with strassendienst := true } = nein ∧ nachtverbot sattelzug (uhr 23 0) { keineNachtausnahme with heerUnumgaenglich := offen } = offen ∧
     nachtverbot sattelzug (uhr 23 0) { keineNachtausnahme with streckeAusgenommen := true } = nein ∧ nachtverbot ⟨.lastkraftwagen, 7500, none⟩ (uhr 23 0) keineNachtausnahme = nein ∧
-    nachtverbot ⟨.lastkraftwagen, 7501, none⟩ (uhr 23 0) keineNachtausnahme = ja ∧ nachtverbot ⟨.selbstfahrendeArbeitsmaschine, 9000, none⟩ (uhr 23 0) keineNachtausnahme = nein ∧
-    nachttempo sattelzug (uhr 23 0) none = some 60 ∧ nachttempo sattelzug (uhr 23 0) (some 80) = some 80 ∧ nachttempo sattelzug (uhr 12 0) none = none ∧
-    nachttempo sattelzug (uhr 23 0) (some 50) = some 60 ∧ nachttempo ⟨.lastkraftwagen, 3500, some 3501⟩ (uhr 23 0) none = none ∧ uhr 10 30 = 630 := by
+    nachtverbot ⟨.lastkraftwagen, 7501, none⟩ (uhr 23 0) keineNachtausnahme = ja ∧
+    nachttempoGilt sattelzug (uhr 23 0) = ja ∧ nachttempoGilt sattelzug (uhr 12 0) = nein ∧ nachttempoGilt ⟨.lastkraftwagen, 3500, some 3501⟩ (uhr 23 0) = nein ∧
+    nachttempoKmh none = 60 ∧ nachttempoKmh (some 80) = 80 ∧ nachttempoKmh (some 50) = 60 ∧ uhr 10 30 = 630 := by
+  decide
+
+/-- Befund: Ob ein Traktor oder eine selbstfahrende Arbeitsmaschine über 7,5 Tonnen als Lastkraftfahrzeug gilt, sagt § 42 nicht; das Nachtverbot ist für sie `offen`. Bis 7,5 Tonnen gilt es nicht, ebenso für einen Autobus. -/
+theorem nacht_zugmaschine_offen :
+    nachtverbot ⟨.zugmaschine, 9000, none⟩ (uhr 23 0) keineNachtausnahme = offen ∧ nachtverbot ⟨.selbstfahrendeArbeitsmaschine, 9000, none⟩ (uhr 23 0) keineNachtausnahme = offen ∧
+    nachtverbot ⟨.zugmaschine, 7500, none⟩ (uhr 23 0) keineNachtausnahme = nein ∧ nachtverbot ⟨.zugmaschine, 9000, none⟩ (uhr 12 0) keineNachtausnahme = nein ∧
+    nachtverbot ⟨.zugmaschine, 9000, none⟩ (uhr 23 0) { keineNachtausnahme with strassendienst := true } = nein ∧ nachtverbot ⟨.andere, 18000, none⟩ (uhr 23 0) keineNachtausnahme = nein ∧
+    nachttempoGilt ⟨.zugmaschine, 9000, none⟩ (uhr 23 0) = offen := by
   decide
 
 /-- Befund: Am Sonntag um 22 Uhr endet das Wochenendverbot; für laute Lastkraftfahrzeuge beginnt im selben Moment das Nachtverbot. -/
@@ -273,8 +290,8 @@ theorem um_22_uhr :
 
 /-! ## Durchsetzung und Verhältnis zu anderen Verboten (§ 42 Abs 4 und 10) -/
 
-/-- § 42 Abs 4: Darf das Organ ein nötiges Dokument abnehmen oder eine Zwangsmaßnahme nach § 5b setzen? Wenn es zur Verhinderung der Übertretung erforderlich ist und das Verbot noch läuft; mit dem Ende der verbotenen
-    Zeit ist die Maßnahme aufzuheben.
+/-- § 42 Abs 4: Ist ein für die Fahrt nötiges Dokument abzunehmen oder eine Zwangsmaßnahme nach § 5b anzuwenden? Das Gesetz ordnet es an („ist … abzunehmen“), wenn es zur Verhinderung der Übertretung erforderlich ist; mit dem Ende der
+    verbotenen Zeit ist die Maßnahme aufzuheben.
     * @key p42/abs4/satz1
     * @key p42/abs4/satz2 -/
 def zwangsmassnahme (fahrtVerboten erforderlich : Wertung) (verbotszeitLaeuftNoch : Bool) : Wertung := und (und fahrtVerboten erforderlich) (ofBool verbotszeitLaeuftNoch)

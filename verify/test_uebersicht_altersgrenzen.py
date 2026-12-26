@@ -39,7 +39,7 @@ SOLL = [
     ("feuerwerkF1", "§ 15 Pyrotechnikgesetz", "NOR40113770", "PyroTG/Altersgrenzen", "edb87ce648"),
     ("pflegeKind", "§ 16 Urlaubsgesetz", "NOR40255835", "UrlG/Pflegefreistellung", "ea0feca987"),
     ("radhelm", "§ 68 Straßenverkehrsordnung", "NOR40276989", "StVO/Alter", "b2daf594c6"),
-    ("fuhrwerkHof", "§ 30 Straßenverkehrsordnung", "NOR12146622", "StVO/BesondereBenuetzer", "1f9f8b811e"),
+    ("fuhrwerkHof", "§ 30 Straßenverkehrsordnung", "NOR12146622", "StVO/BesondereBenuetzer", "0c1fd72847"),
     ("leichteArbeit", "§ 5a Kinder- und Jugendbeschäftigungsgesetz", "NOR40122532", "KJBG/Altersgrenzen", "815f23d8ef"),
     ("eigenesGeld", "§ 170 ABGB", "NOR40146782", "ABGB/Geschaeftsfaehigkeit", "87bba773a0"),
     ("dienstvertrag", "§ 171 ABGB", "NOR40146783", "ABGB/Geschaeftsfaehigkeit", "74619f2275"),
