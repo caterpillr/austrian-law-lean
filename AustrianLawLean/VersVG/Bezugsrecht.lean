@@ -19,9 +19,10 @@ Abfrage wie in `VersVG.Leben`.
 * **OGH RS0080835** (`ECLI:AT:OGH0002:1986:RS0080835`): Unwiderruflich ist eine Begünstigung nur, wenn das »ausdrücklich vereinbart« ist.
 * **OGH RS0013943** (`ECLI:AT:OGH0002:1979:RS0013943`), **RS0080839** (`ECLI:AT:OGH0002:1979:RS0080839`): Der Kunde übt sein Recht gegenüber dem Versicherer aus. Das geht »auch mündlich«.
 * **OGH RS0080995** (`ECLI:AT:OGH0002:1984:RS0080995`): Für den Versicherer zählt nur die Begünstigung, die ihm mitgeteilt wurde. Streiten mehrere um das Geld, zählt, was sie mit dem Kunden vereinbart haben, auch wenn das der Mitteilung widerspricht. Auch ein Testament kann die Begünstigung begründen, ändern oder widerrufen.
-* **OGH RS0007837** (`ECLI:AT:OGH0002:1976:RS0007837`), **RS0112822** (`ECLI:AT:OGH0002:1999:RS0112822`): Vor dem Versicherungsfall besteht »nur ein unvererbliches Anwartschaftsrecht«. Bei einer unwiderruflichen Begünstigung wird das Recht schon vorher erworben und ist vererblich.
+* **OGH RS0007837** (`ECLI:AT:OGH0002:1976:RS0007837`), **RS0112822** (`ECLI:AT:OGH0002:1999:RS0112822`): Vor dem Versicherungsfall ist das Recht noch nicht erworben, es besteht »nur ein Anwartschaftsrecht, das unvererblich ist«. Bei einer unwiderruflichen Begünstigung wird das Recht schon vorher erworben und ist vererblich.
 * **OGH RS0112824** (`ECLI:AT:OGH0002:1999:RS0112824`): Sterben Kunde und Bezugsberechtigter gleichzeitig, fällt das Geld in den Nachlass des Kunden.
 * **OGH 2 Ob 73/20d** (`ECLI:AT:OGH0002:2021:E131099`), **RS0133526** (`ECLI:AT:OGH0002:2021:RS0133526`): „Die Erben“ sind bezugsberechtigt, auch wenn ihnen die Verlassenschaft nie eingeantwortet wird, etwa weil sie überschuldet war.
+* **OGH 7 Ob 52/20b** (`ECLI:AT:OGH0002:2020:0070OB00052.20B.0916.000`): Geschiedene hatten sich vor Gericht geeinigt, dass die Versicherung dem Kunden allein gehört. Das war ein wirksamer Widerruf, auch wenn der Versicherer nichts davon wusste. Die Mitteilung schützt nur ihn vor doppelter Zahlung. Ob eine Begünstigung schon durch die Scheidung wegfällt wie ein Testament (§ 725 ABGB), ließ der OGH ausdrücklich offen.
 * **BGH, im RIS als RS0104022** (`ECLI:AT:AUSL000:1975:RS0104022`), deutsches Recht: Ist der Ehepartner als Bezugsberechtigter genannt, endet das »nicht ohne weiteres« mit der Scheidung.
 * **OGH RS0080565** (`ECLI:AT:OGH0002:1986:RS0080565`): Ein Pfandgläubiger geht dem Bezugsberechtigten vor, bis zur Höhe seiner Forderung.
 * **OGH RS0004115** (`ECLI:AT:OGH0002:1986:RS0004115`), **RS0080836** (`ECLI:AT:OGH0002:1986:RS0080836`): Gläubiger können die Rechte aus dem Vertrag trotz eines Bezugsberechtigten pfänden. Hat der betreibende Gläubiger die Begünstigung bis zum Tod des Kunden nicht widerrufen, bekommt der Bezugsberechtigte das Geld ohne Abzug.
@@ -30,14 +31,15 @@ Abfrage wie in `VersVG.Leben`.
 
 ## Befunde
 
-* **Alte Bezeichnung, neues Leben** (`versvg_bezugsrecht_aendern`): Wer sich trennt und die frühere Partnerin oder den früheren Partner nicht ändert, muss damit rechnen, dass sie oder er das Geld bekommt.
+* **Alte Bezeichnung, neues Leben** (`versvg_bezugsrecht_trennung`): Der Versicherer zahlt meist an die Person, die ihm genannt wurde, auch nach einer Trennung. Ob sie das Geld nach einer Scheidung behalten darf, ist nicht geklärt.
 * **Ausschlagen schadet nicht** (`versvg_bezugsrecht_erben`): Wer eine überschuldete Erbschaft ausschlägt, behält das Bezugsrecht, wenn „die Erben“ bezeichnet sind.
 * **Ein Monat, um die Versicherung zu retten** (`versvg_bezugsrecht_eintritt`): In der Insolvenz läuft er auch dann, wenn die Familie von der Eröffnung nichts weiß.
-* **Vergessener Widerruf** (`versvg_bezugsrecht_pfaendung`): Stirbt der Kunde, bevor der Gläubiger die Begünstigung widerruft, geht dieser leer aus.
+* **Vergessener Widerruf** (`versvg_bezugsrecht_pfaendung`): Stirbt die versicherte Person, bevor der Gläubiger die Begünstigung widerruft, geht dieser leer aus.
 
 ## Auslegung
 
 * **Am selben Tag gestorben:** Das Modell kennt nur Tage. Starb der Bezugsberechtigte am Tag des Versicherungsfalls, ist es `offen`; bei gleichzeitigem Tod erwirbt er nichts (RS0112824).
+* **Nach einer Trennung:** § 725 ABGB hebt Testamente zugunsten früherer Ehepartner, eingetragener Partner und Lebensgefährten auf. Das Berufungsgericht in 7 Ob 52/20b wendete das auch auf das Bezugsrecht an, nach deutschem Recht bleibt es bestehen. Das Modell gibt `offen`. Weiß der Versicherer nichts von einem Widerruf, wird er mit der Zahlung an die genannte Person frei.
 * **Eingetragene Partner:** § 177 gilt für sie sinngemäß (§ 43 Abs 1 Z 23 EPG).
 * **Unwiderrufliche Begünstigung und Gläubiger:** Der Bezugsberechtigte hat sein Recht schon, ein Gläubiger des Kunden kann es nicht mehr widerrufen (Folgerung aus RS0007837). Eine Anfechtung ist damit nicht ausgeschlossen.
 * **Der Monat in § 177:** Fällt sein Ende auf einen freien Tag, genügt der nächste Werktag, wie sonst im Zivilrecht. Die Anzeige muss bis dahin beim Versicherer sein.
@@ -57,7 +59,7 @@ Abfrage wie in `VersVG.Leben`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 166 bis 168, 177, 177a VersVG (Lebensversicherung: Bezugsberechtigte, Erben, Tod vor dem Versicherungsfall, Eintritt bei Pfändung und Insolvenz), OGH RS0080995, RS0007837, RS0112824, RS0133526, RS0080836, RS0114166 | `versvg_bezugsrecht_aendern`, `versvg_bezugsrecht_mitteilung`, `versvg_bezugsrecht_erwerb`, `versvg_bezugsrecht_teilen`, `versvg_bezugsrecht_erben`, `versvg_bezugsrecht_empfaenger`, `versvg_bezugsrecht_eintritt`, `versvg_bezugsrecht_eintrittspreis`, `versvg_bezugsrecht_pfaendung`
+-- Modultabelle: §§ 166 bis 168, 177, 177a VersVG (Lebensversicherung: Bezugsberechtigte, Erben, Tod vor dem Versicherungsfall, Eintritt bei Pfändung und Insolvenz), OGH RS0080995, 7 Ob 52/20b, RS0007837, RS0112824, RS0133526, RS0080836, RS0114166 | `versvg_bezugsrecht_aendern`, `versvg_bezugsrecht_mitteilung`, `versvg_bezugsrecht_trennung`, `versvg_bezugsrecht_erwerb`, `versvg_bezugsrecht_teilen`, `versvg_bezugsrecht_erben`, `versvg_bezugsrecht_empfaenger`, `versvg_bezugsrecht_eintritt`, `versvg_bezugsrecht_eintrittspreis`, `versvg_bezugsrecht_pfaendung`
 
 namespace AustrianLawLean.VersVG.Bezugsrecht
 
@@ -93,6 +95,25 @@ def massgebend {α : Type} (gegenVersicherer : Bool) (mitgeteilt vereinbart : α
 def erworben (a : Abrede) (fall : Datum) (tod : Option Datum) : Wertung :=
   if a = .unwiderruflich then .ja
   else tod.elim .ja fun t => if Datum.lt fall t then .ja else if t = fall then .offen else .nein
+
+/-- Was nach einer Trennung mit der Begünstigung der früheren Partnerin oder des früheren Partners geschah. -/
+inductive NachTrennung where
+  /-- Nichts. -/
+  | nichts
+  /-- Der Kunde hat sie danach bestätigt. -/
+  | bestaetigt
+  /-- Sie wurde wirksam widerrufen, etwa in einem Vergleich bei der Scheidung. -/
+  | widerrufen
+  deriving DecidableEq, Repr
+
+/-- **OGH 7 Ob 52/20b:** Darf die genannte Person das Geld nach einer Scheidung oder Trennung behalten? -/
+def darfBehalten : NachTrennung → Wertung
+  | .nichts => .offen
+  | .bestaetigt => .ja
+  | .widerrufen => .nein
+
+/-- **OGH RS0080995, 7 Ob 52/20b:** Hat der Versicherer seine Pflicht erfüllt, wenn er an die genannte Person zahlt? `weiss`: Er wusste vorher von der Trennung und davon, was mit der Begünstigung geschah. -/
+def zahlungBefreit (weiss : Bool) (n : NachTrennung) : Wertung := if weiss then darfBehalten n else .ja
 
 /-! ## Mehrere und die Erben -/
 
@@ -181,6 +202,11 @@ theorem versvg_bezugsrecht_aendern :
 theorem versvg_bezugsrecht_mitteilung :
     massgebend true 1 2 = 1 ∧ massgebend false 1 2 = 2 := by decide
 
+/-- **Nach der Scheidung:** Weiß der Versicherer von nichts, darf er an die genannte Person zahlen. Ob sie das Geld behalten darf, ist offen, wenn niemand etwas geregelt hat. Wurde die Begünstigung im Vergleich widerrufen, darf sie es nicht. -/
+theorem versvg_bezugsrecht_trennung :
+    zahlungBefreit false .nichts = .ja ∧ zahlungBefreit false .widerrufen = .ja ∧ zahlungBefreit true .nichts = .offen ∧ zahlungBefreit true .widerrufen = .nein ∧
+    darfBehalten .nichts = .offen ∧ darfBehalten .bestaetigt = .ja ∧ darfBehalten .widerrufen = .nein := by decide
+
 /-- **Vorher gestorben:** Wer vor dem Versicherungsfall stirbt, hat nichts erworben, außer die Bezeichnung war unwiderruflich. Tod am selben Tag: offen. -/
 theorem versvg_bezugsrecht_erwerb :
     let f : Datum := ⟨2026, 10, 6⟩
@@ -209,7 +235,7 @@ theorem versvg_bezugsrecht_eintritt :
 /-- **Preis der Übernahme:** Schulden 50.000 Euro, Rückkaufswert 12.000: Es sind 12.000 zu zahlen. -/
 theorem versvg_bezugsrecht_eintrittspreis : eintrittspreis 5000000 1200000 = 1200000 ∧ eintrittspreis 800000 1200000 = 800000 := by decide
 
-/-- **Gepfändet:** Der Gläubiger bekommt das Geld nur, wenn er vor dem Tod des Kunden kündigt oder die Begünstigung widerruft. Bei einer unwiderruflichen Begünstigung bekommt er es nicht. -/
+/-- **Gepfändet:** Der Gläubiger bekommt das Geld nur, wenn er vor dem Versicherungsfall kündigt oder die Begünstigung widerruft. Bei einer Ablebensversicherung heißt das: vor dem Tod der versicherten Person. Bei einer unwiderruflichen Begünstigung bekommt er es nicht. -/
 theorem versvg_bezugsrecht_pfaendung :
     glaeubigerBekommt none false = true ∧ glaeubigerBekommt (some .keine) false = false ∧ glaeubigerBekommt (some .keine) true = true ∧ glaeubigerBekommt (some .unwiderruflich) true = false := by decide
 

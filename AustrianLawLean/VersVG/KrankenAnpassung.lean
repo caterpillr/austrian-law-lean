@@ -30,9 +30,9 @@ Abfrage wie in `VersVG.Leben`.
 
 ## Auslegung
 
-* **Zu hohe Erhöhung:** § 178g Abs 1 nennt sie unwirksam, „insoweit“ sie dem Gesetz widerspricht. Das Modell lässt deshalb den erforderlichen Teil gelten.
+* **Zu hohe Erhöhung:** § 178g Abs 1 nennt sie unwirksam, „insoweit“ sie dem Gesetz widerspricht. Das Modell lässt deshalb den erforderlichen Teil gelten. Das ist eine Auslegung; 7 Ob 210/22s spricht dafür.
 * **Hemmung der Klagefrist:** Verlangt eine Stelle Einsicht, zählen die Tage bis zur Einsicht nicht. Das Modell hängt sie hinten an.
-* **Monatsfrist in der Gruppe:** Sie ist gehemmt, solange der Hinweis fehlt. Kommt er erst nach dem Ausscheiden, läuft ab da der ganze Monat. Es zählt, wann die Erklärung beim Versicherer ankommt.
+* **Monatsfrist in der Gruppe:** Sie ist gehemmt, solange der Hinweis fehlt. Kommt er erst nach dem Ausscheiden, läuft ab da der ganze Monat. Das Gesetz verlangt, dass man die Erklärung in der Frist „abgibt“. Ob Absenden genügt, ist damit nicht klar: Ist sie rechtzeitig abgeschickt, kommt aber zu spät an, ist es `offen`.
 * **Fristende an einem freien Tag:** nächster Werktag. Für die Klagefrist nimmt das Modell dasselbe an.
 
 ## Zeitlicher Bereich
@@ -105,7 +105,7 @@ def jugendtarifEndet (alter : Nat) : Bool := decide (alter ≤ 20)
 
 /-! ## Umfang und Beginn -/
 
-/-- **OGH RS0134295:** Um wie viel darf die Prämie höchstens steigen? `erforderlich`: was der höhere Bedarf verlangt. Gilt nicht für eine Erhöhung nach einem Index, dort zählt der Index. -/
+/-- **§ 178g Abs 1 („insoweit“) mit OGH 7 Ob 210/22s, Auslegung:** Um wie viel darf die Prämie höchstens steigen? `erforderlich`: was der höhere Bedarf verlangt. Gilt nicht für eine Erhöhung nach einem Index, dort zählt der Index. -/
 def erhoehung (erklaert erforderlich : Nat) : Nat := min erklaert erforderlich
 
 /-- **§ 178f Abs 3:** Muss der Versicherer anbieten, den Vertrag mit höchstens gleicher Prämie und angemessen geänderter Leistung fortzusetzen? `verlangt`: Der Kunde will das.
@@ -202,8 +202,10 @@ structure Ausscheiden where
   versicherbar : Bool
   /-- Der Versicherer hat ihn wegen einer Vertragsverletzung außerordentlich gekündigt. -/
   vertragsverletzung : Bool
-  /-- Tag, an dem seine Erklärung beim Versicherer ankam. -/
-  erklaert : Datum
+  /-- Tag, an dem er seine Erklärung abgeschickt hat. -/
+  abgesandt : Datum
+  /-- Tag, an dem sie beim Versicherer ankam. -/
+  zugegangen : Datum
   deriving DecidableEq, Repr
 
 /-- **§ 178m Abs 1, 2, 4:** Kann er einzeln weitermachen, ohne Wartezeit und Gesundheitsprüfung?
@@ -215,7 +217,9 @@ structure Ausscheiden where
 * @key p178m/abs4/satz1 -/
 def weiterEinzeln (a : Ausscheiden) (k : Fristkalender := argKalender) : Wertung :=
   if !a.versicherbar || a.vertragsverletzung then .nein
-  else a.hinweis.elim .ja fun h => inFrist k ((spaeter a.tag h).plusMonate 1) a.erklaert
+  else a.hinweis.elim .ja fun h =>
+    let ende := (spaeter a.tag h).plusMonate 1
+    (inFrist k ende a.zugegangen).oder ((inFrist k ende a.abgesandt).und .offen)
 
 /-- **§ 178m Abs 3, § 191b Abs 5:** Welches Alter zählt für die neue Prämie? `damals`: Alter beim Eintritt in die Gruppe. Eintritt vor 1995 ohne Zahlung der höheren Prämie (`voll`): kein Ergebnis, dann zählt nur ein Teil der Zeit.
 
@@ -261,11 +265,11 @@ theorem versvg_kranken_gericht :
     gericht false false = .handelsgerichtWien ∧ gericht true true = .handelsgerichtWien ∧ gericht true false = .wahlgericht ∧
     streitwert ⟨2026, 11, 3⟩ 9000000 = some 7500000 ∧ streitwert ⟨2026, 11, 3⟩ 500000 = some 500000 ∧ streitwert ⟨2002, 1, 1⟩ 500000 = some 500000 ∧ streitwert ⟨2001, 12, 31⟩ 500000 = none := by decide
 
-/-- **Pension am 1. September 2026, Hinweis am 6. Oktober:** Fortsetzung bis 6. November. Ohne Hinweis auch viel später. Nicht nach einer Kündigung wegen einer Vertragsverletzung. -/
+/-- **Pension am 1. September 2026, Hinweis am 6. Oktober:** Fortsetzung bis 6. November. An diesem Tag abgeschickt, aber später angekommen: offen. Ohne Hinweis auch viel später. Nicht nach einer Kündigung wegen einer Vertragsverletzung. -/
 theorem versvg_kranken_gruppe :
-    let a : Ausscheiden := ⟨⟨2026, 9, 1⟩, some ⟨2026, 10, 6⟩, true, false, ⟨2026, 11, 6⟩⟩
-    weiterEinzeln a = .ja ∧ weiterEinzeln { a with erklaert := ⟨2026, 11, 7⟩ } = .nein ∧ weiterEinzeln { a with hinweis := some ⟨2026, 8, 4⟩ } = .nein ∧
-    weiterEinzeln { a with hinweis := some ⟨2026, 8, 4⟩, erklaert := ⟨2026, 10, 1⟩ } = .ja ∧ weiterEinzeln { a with hinweis := none, erklaert := ⟨2029, 5, 8⟩ } = .ja ∧
+    let a : Ausscheiden := ⟨⟨2026, 9, 1⟩, some ⟨2026, 10, 6⟩, true, false, ⟨2026, 11, 6⟩, ⟨2026, 11, 6⟩⟩
+    weiterEinzeln a = .ja ∧ weiterEinzeln { a with zugegangen := ⟨2026, 11, 7⟩ } = .offen ∧ weiterEinzeln { a with abgesandt := ⟨2026, 11, 7⟩, zugegangen := ⟨2026, 11, 7⟩ } = .nein ∧ weiterEinzeln { a with hinweis := some ⟨2026, 8, 4⟩ } = .nein ∧
+    weiterEinzeln { a with hinweis := some ⟨2026, 8, 4⟩, abgesandt := ⟨2026, 10, 1⟩, zugegangen := ⟨2026, 10, 1⟩ } = .ja ∧ weiterEinzeln { a with hinweis := none, abgesandt := ⟨2029, 5, 8⟩, zugegangen := ⟨2029, 5, 8⟩ } = .ja ∧
     weiterEinzeln { a with versicherbar := false } = .nein ∧ weiterEinzeln { a with vertragsverletzung := true } = .nein := by decide +kernel
 
 /-- **Mit 30 in die Gruppe, mit 65 heraus:** Die neue Prämie richtet sich nach dem Alter 30. Wer vor 1995 eintrat, muss dafür mehr zahlen. -/

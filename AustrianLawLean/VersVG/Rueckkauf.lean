@@ -19,10 +19,11 @@ Den Rücktritt vom Vertrag behandelt `VersVG.RuecktrittLeben`.
 Abfrage wie in `VersVG.Leben`.
 
 * **OGH RS0128574** (`ECLI:AT:OGH0002:2012:RS0128574`): Eine Rente gegen Einmalzahlung, die sofort beginnt, kann der Kunde nach dieser Bestimmung nicht kündigen. § 165 geht dem § 8 Abs 2 vor (**RS0128575**, `ECLI:AT:OGH0002:2012:RS0128575`).
-* **OGH RS0127200** (`ECLI:AT:OGH0002:2011:RS0127200`): Bei der staatlich geförderten Zukunftsvorsorge ist die Rückforderung der Prämien »innerhalb von zumindest zehn Jahren ausgeschlossen«. Länger als zehn Jahre darf der Versicherer den Kunden nicht binden.
+* **OGH RS0127200** (`ECLI:AT:OGH0002:2011:RS0127200`): Bei der staatlich geförderten Zukunftsvorsorge ist die Rückforderung der Prämien »innerhalb von zumindest zehn Jahren ausgeschlossen«.
+* **OGH 7 Ob 34/24m** (`ECLI:AT:OGH0002:2024:0070OB00034.24M.0522.000`): Nach zehn Jahren kann der Kunde auch einen geförderten Vertrag mit 18 Jahren Laufzeit kündigen. Zahlt er »ohne einen weiteren Hinweis monatlich«, dauert die Versicherungsperiode einen Monat.
 * **OGH RS0114763** (`ECLI:AT:OGH0002:2001:RS0114763`), **RS0114764** (`ECLI:AT:OGH0002:2001:RS0114764`): Einen Teil prämienfrei zu stellen, kann der Kunde nicht verlangen, auch nicht die Rückkehr zum alten Vertrag.
 * **OGH RS0121730** (`ECLI:AT:OGH0002:2007:RS0121730`): Der Abzug muss im Vertrag »ausreichend nachvollziehbar bestimmt« sein. Ein Verweis auf „tarifliche Grundsätze“ genügt nicht.
-* **OGH 7 Ob 69/23g** (`ECLI:AT:OGH0002:2023:0070OB00069.23G.0628.000`), **RS0134439** (`ECLI:AT:OGH0002:2023:RS0134439`): Der Abzug muss dem Grunde und der Höhe nach gerechtfertigt sein. Das muss der Versicherer beweisen. Ein Prozentsatz ist bestimmt genug.
+* **OGH 7 Ob 69/23g** (`ECLI:AT:OGH0002:2023:0070OB00069.23G.0628.000`), **RS0134439** (`ECLI:AT:OGH0002:2023:RS0134439`): Der Abzug muss dem Grunde und der Höhe nach gerechtfertigt sein. Das muss der Versicherer beweisen. Ein bestimmter Betrag muss nicht im Vertrag stehen.
 * **OGH RS0131089** (`ECLI:AT:OGH0002:2016:RS0131089`): Fünf Jahre geringe Prämie und dann ein massiver Anstieg umgehen die Regel über die Abschlusskosten. Das ist nichtig.
 * **OGH RS0125837** (`ECLI:AT:OGH0002:2010:RS0125837`): Zahlt der Kunde die Provision selbst („Nettopolizze“), galt die Kürzung nach dem Recht vor Juli 2012 nicht. Das Gesetz hat das für Vereinbarungen nach dem 1. Juli 2012 geändert.
 * **OGH RS0080890** (`ECLI:AT:OGH0002:1933:RS0080890`) ist die einzige Entscheidung, die das RIS zu § 175 führt. Sie betrifft das Recht vor dem VersVG 1958.
@@ -41,11 +42,14 @@ Abfrage wie in `VersVG.Leben`.
 * **Erstes Jahr bei Verträgen von 2018:** Dass im ersten Jahr keine Kosten zählen, gilt seit 1. Jänner 2019, eine Übergangsregel fehlt. Endete ein Vertrag aus 2018 im Jahr 2019 im ersten Jahr, gibt das Modell die Grenzen an.
 * **Hinweis in der Mahnung:** § 175 Abs 3 nennt keine Folge. Das Modell folgt § 39 Abs 1, wonach eine Fristsetzung ohne die vorgeschriebenen Angaben unwirksam ist.
 * **Schriftform für die Kündigung:** Für Vereinbarungen vor Juli 2012 durfte der Vertrag sie immer verlangen, seither nur unter den Voraussetzungen von `Form.schriftformKlausel`. Am 1. Juli 2012 selbst ist es `offen`.
+* **Bestimmter Abzug:** Dass ein Prozentsatz im Vertrag genügt, folgert das Modell aus 7 Ob 69/23g.
+* **Bindung bis zur Pension:** Wer die geförderte Zukunftsvorsorge mit 50 oder später beantragt hat, konnte sich bis zum Beginn der gesetzlichen Alterspension binden (§ 108g Abs 1 Z 3 EStG). Dann nützen auch zehn Jahre nichts. Beginnt die Pension früher, bleibt eine Auszahlung in den ersten zehn Jahren ausgeschlossen (lit b); das Modell rechnet so.
+* **Die Regeln über die Abschlusskosten** gelten nur für Lebensversicherungen, die Kapital bilden; `anteil` setzt das voraus.
 * **Beträge** in Cent, Anteile abgerundet.
 
 ## Zeitlicher Bereich
 
-§ 165 gilt seit 6. April 1959. §§ 172 bis 176 in dieser Form gelten für Verträge ab 1995 (§ 191b Abs 2); für ältere kein Ergebnis. Die Aufteilung der Abschlusskosten und der Provision gilt für Verträge ab 2007 (§ 191c Abs 8). Nicht eingetragene Vermittler: beim Rückkaufswert seit 15. Jänner 2005, bei der Umwandlung seit 24. Juni 2006.
+§ 165 gilt seit 6. April 1959. §§ 172 bis 176 in dieser Form gelten für Verträge ab 1995 (§ 191b Abs 2); für ältere kein Ergebnis. Die Aufteilung der Abschlusskosten und der Provision gilt für Verträge ab 2007 (§ 191c Abs 8). Nicht eingetragene Vermittler: seit 15. Jänner 2005 (§ 191c Abs 7), beim Rückkaufswert und bei der Umwandlung.
 
 ## Nicht modelliert
 
@@ -58,7 +62,7 @@ Abfrage wie in `VersVG.Leben`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 165, 172 bis 176, 178 VersVG, § 108g EStG (Lebensversicherung: Kündigung, prämienfreie Versicherung, Rückkaufswert, Abzug, Abschlusskosten, Provision), OGH RS0128574, RS0127200, RS0121730, RS0134439, RS0125837 | `versvg_rueckkauf_kuendigung`, `versvg_rueckkauf_zukunftsvorsorge`, `versvg_rueckkauf_form`, `versvg_rueckkauf_anspruch`, `versvg_rueckkauf_abzug`, `versvg_rueckkauf_kosten`, `versvg_rueckkauf_provision`, `versvg_rueckkauf_netto`, `versvg_rueckkauf_praemienfrei`, `versvg_rueckkauf_verzug`, `versvg_rueckkauf_praemienerhoehung`
+-- Modultabelle: §§ 165, 172 bis 176, 178 VersVG, § 108g EStG (Lebensversicherung: Kündigung, prämienfreie Versicherung, Rückkaufswert, Abzug, Abschlusskosten, Provision), OGH RS0128574, RS0127200, 7 Ob 34/24m, RS0121730, RS0134439, RS0125837 | `versvg_rueckkauf_kuendigung`, `versvg_rueckkauf_zukunftsvorsorge`, `versvg_rueckkauf_form`, `versvg_rueckkauf_anspruch`, `versvg_rueckkauf_abzug`, `versvg_rueckkauf_kosten`, `versvg_rueckkauf_provision`, `versvg_rueckkauf_netto`, `versvg_rueckkauf_praemienfrei`, `versvg_rueckkauf_verzug`, `versvg_rueckkauf_praemienerhoehung`
 
 namespace AustrianLawLean.VersVG.Rueckkauf
 
@@ -78,8 +82,20 @@ def kuendbar (laufend sicher : Bool) : Bool := laufend || sicher
 /-- **§ 165 Abs 1:** Zu welchem Tag wirkt die Kündigung? `ende`: letzter Tag der Versicherungsperiode, die läuft; `naechstes`: letzter Tag der folgenden. Es zählt, wann sie beim Versicherer ankommt. -/
 def wirktZum (zugang ende naechstes : Datum) : Datum := if Datum.le zugang ende then ende else naechstes
 
-/-- **OGH RS0127200, § 108g Abs 1 Z 2 EStG:** Ist der Kunde bei der geförderten Zukunftsvorsorge an diesem Tag noch gebunden? `erster`: Tag, an dem er den ersten Beitrag gezahlt hat; `jahre`: wie lange er sich verpflichtet hat. Mehr als zehn Jahre binden ihn nicht. -/
-def nochGebunden (erster termin : Datum) (jahre : Nat) : Bool := Datum.lt termin (erster.plusJahre (min jahre 10))
+/-- Wozu sich der Kunde bei der geförderten Zukunftsvorsorge verpflichtet hat. -/
+inductive Bindung where
+  /-- So viele Jahre ab dem ersten Beitrag, mindestens zehn (§ 108g Abs 1 Z 2 EStG). -/
+  | jahre (n : Nat)
+  /-- Bis zur gesetzlichen Alterspension; wählbar, wenn er beim Antrag schon 50 war (Z 3). `pension`: Tag, ab dem er sie bezieht, `none`: noch nicht. -/
+  | bisPension (pension : Option Datum)
+  deriving DecidableEq, Repr
+
+/-- **OGH RS0127200, 7 Ob 34/24m, § 108g Abs 1 Z 2, 3 EStG:** Kann der Kunde bei der geförderten Zukunftsvorsorge an diesem Tag noch keine Auszahlung verlangen? `erster`: Tag, an dem er den ersten Beitrag gezahlt hat. Mehr als zehn vereinbarte Jahre binden ihn nicht. Weniger als zehn sind nicht erlaubt: kein Ergebnis. -/
+def nochGebunden (erster termin : Datum) (b : Bindung) : Option Bool :=
+  let zehn := Datum.lt termin (erster.plusJahre 10)
+  match b with
+  | .jahre n => if n < 10 then none else some zehn
+  | .bisPension p => some (zehn || p.all fun t => Datum.lt termin t)
 
 /-- **§ 178 Abs 1 Satz 2:** Darf der Vertrag für die Kündigung diese Form verlangen? `gerechtfertigt`, `gesondert` wie bei `Form.schriftformKlausel`.
 
@@ -91,11 +107,13 @@ def formKlausel (vereinbart : Datum) (f : Formgebot) (elektronisch gerechtfertig
 
 /-- Wodurch der Vertrag endet oder der Versicherer frei wird. -/
 inductive Ende where
-  /-- Kündigung, durch wen auch immer; zur Kündigung nach § 39 siehe aber `umwandlung`. -/
+  /-- Kündigung durch den Kunden oder den Versicherer, außer wegen offener Prämien. -/
   | kuendigung
+  /-- Kündigung des Versicherers wegen offener Prämien (§ 39): Der Vertrag wird prämienfrei (`umwandlung`). -/
+  | kuendigungPraemienverzug
   /-- Rücktritt des Versicherers, etwa wegen falscher Angaben. -/
   | ruecktrittVersicherer
-  /-- Rücktritt des Kunden nach § 5c. -/
+  /-- Rücktritt des Kunden nach § 5c oder nach den alten §§ 5b und 165a. -/
   | ruecktrittKunde
   /-- Anfechtung, etwa wegen arglistiger Täuschung. -/
   | anfechtung
@@ -105,19 +123,19 @@ inductive Ende where
   | toetung
   deriving DecidableEq, Repr
 
-/-- **§ 176 Abs 1, 1a, 2:** Muss der Versicherer nach dem Gesetz den Rückkaufswert zahlen? `sicher` wie bei `kuendbar`. Nach einem Rücktritt nach § 5c gibt es mehr oder anderes (`VersVG.RuecktrittLeben`).
+/-- **§ 176 Abs 1, 1a, 2:** Muss der Versicherer nach dem Gesetz den Rückkaufswert zahlen? `sicher` wie bei `kuendbar`. Nach einem Rücktritt des Kunden gibt es stattdessen die Prämien zurück (`VersVG.RuecktrittLeben`); für die alten §§ 5b und 165a sagt das § 191c Abs 24, wenn der Rücktritt nach 2018 erklärt wurde, für frühere Rücktritte nach § 165a folgt es aus OGH 7 Ob 10/20a.
 
 * @key p176/abs1/satz1
 * @key p176/abs1a/satz1
 * @key p176/abs2/satz1
 * @key p176/abs2/satz2 -/
-def rueckkaufswertGebuehrt (sicher : Bool) (e : Ende) : Bool := sicher && e ≠ .ruecktrittKunde && e ≠ .toetung
+def rueckkaufswertGebuehrt (sicher : Bool) (e : Ende) : Bool := sicher && e ≠ .kuendigungPraemienverzug && e ≠ .ruecktrittKunde && e ≠ .toetung
 
 /-- Der Abzug, den der Versicherer machen will. -/
 structure Abzug where
   /-- Er steht im Vertrag. -/
   vereinbart : Bool
-  /-- Seine Höhe lässt sich dort nachvollziehen, etwa ein Prozentsatz. -/
+  /-- Seine Höhe lässt sich dort nachvollziehen; ein Prozentsatz genügt (Folgerung). -/
   bestimmt : Bool
   /-- Er ist nach Grund und Höhe gerechtfertigt. Kann der Versicherer das nicht beweisen: `nein`. -/
   angemessen : Wertung
@@ -152,7 +170,7 @@ inductive Ausstieg where
   | praemienfrei
   deriving DecidableEq, Repr
 
-/-- **§ 176 Abs 5, 6:** Welcher Teil eines einmaligen Betrags höchstens zählt. `monate`: so lange lief der Vertrag oder wurden Prämien gezahlt; `dauer`: vereinbarte Dauer in Monaten. Vertrag vor 2007: kein Ergebnis.
+/-- **§ 176 Abs 5, 6:** Welcher Teil eines einmaligen Betrags bei einer Lebensversicherung, die Kapital bildet, höchstens zählt. `monate`: so lange lief der Vertrag oder wurden Prämien gezahlt; `dauer`: vereinbarte Dauer in Monaten. Vertrag vor 2007 oder Dauer null: kein Ergebnis.
 
 * @key p176/abs5/satz1
 * @key p176/abs5/satz2
@@ -162,17 +180,17 @@ inductive Ausstieg where
 def anteil (vertrag : Datum) (betrag monate dauer : Nat) (a : Ausstieg) : Option Betrag :=
   let n := min 60 dauer
   let t := betrag * min monate n / n
-  if Datum.lt vertrag ⟨2007, 1, 1⟩ then none
+  if Datum.lt vertrag ⟨2007, 1, 1⟩ || dauer = 0 then none
   else some (if 12 < monate || Datum.lt (vertrag.plusMonate monate) ⟨2019, 1, 1⟩ then .fest t
     else if a = .ende && Datum.le ⟨2019, 1, 1⟩ vertrag then .fest 0
     else .lesarten 0 t)
 
-/-- **§ 176 Abs 2a, 2b:** Abschlusskosten ohne die Provision, wenn der Vermittler beim Abschluss nicht im Register stand. `kosten` enthält `provision`. Vor Jänner 2005, bei der Umwandlung vor dem 24. Juni 2006: kein Ergebnis.
+/-- **§ 176 Abs 2a, 2b:** Abschlusskosten ohne die Provision, wenn der Vermittler beim Abschluss nicht im Register stand. `kosten` enthält `provision`. Gilt für den Rückkaufswert und die Umwandlung. Vor dem 15. Jänner 2005: kein Ergebnis.
 
 * @key p176/abs2a/satz1
 * @key p176/abs2b/satz1 -/
-def zaehlendeKosten (tag : Datum) (kosten provision : Nat) (eingetragen : Bool) (a : Ausstieg) : Option Nat :=
-  if Datum.lt tag (if a = .ende then ⟨2005, 1, 15⟩ else ⟨2006, 6, 24⟩) then none
+def zaehlendeKosten (tag : Datum) (kosten provision : Nat) (eingetragen : Bool) : Option Nat :=
+  if Datum.lt tag ⟨2005, 1, 15⟩ then none
   else some (if eingetragen then kosten else kosten - provision)
 
 /-- **§ 176 Abs 6 Satz 5 mit OGH RS0125837:** Provision, die dem Vermittler nach einem frühen Ende bleibt. `vomKunden`: Der Kunde zahlt sie selbst; `vereinbart`: Tag dieser Vereinbarung.
@@ -238,9 +256,12 @@ theorem versvg_rueckkauf_kuendigung :
     wirktZum ⟨2026, 10, 6⟩ ⟨2026, 10, 31⟩ ⟨2026, 11, 30⟩ = ⟨2026, 10, 31⟩ ∧ wirktZum ⟨2026, 10, 31⟩ ⟨2026, 10, 31⟩ ⟨2026, 11, 30⟩ = ⟨2026, 10, 31⟩ ∧
     wirktZum ⟨2026, 11, 2⟩ ⟨2026, 10, 31⟩ ⟨2026, 11, 30⟩ = ⟨2026, 11, 30⟩ := by decide
 
-/-- **Geförderte Zukunftsvorsorge:** zehn Jahre gebunden, auch wenn der Vertrag fünfzehn verlangt. -/
+/-- **Geförderte Zukunftsvorsorge:** zehn Jahre gebunden, auch wenn der Vertrag fünfzehn verlangt. Wer sich mit 50 oder später bis zur Pension gebunden hat, muss bis dahin warten. -/
 theorem versvg_rueckkauf_zukunftsvorsorge :
-    nochGebunden ⟨2016, 10, 4⟩ ⟨2026, 10, 3⟩ 10 = true ∧ nochGebunden ⟨2016, 10, 4⟩ ⟨2026, 10, 4⟩ 10 = false ∧ nochGebunden ⟨2016, 10, 4⟩ ⟨2026, 10, 31⟩ 15 = false := by decide
+    let e : Datum := ⟨2016, 10, 4⟩
+    nochGebunden e ⟨2026, 10, 3⟩ (.jahre 10) = some true ∧ nochGebunden e ⟨2026, 10, 4⟩ (.jahre 10) = some false ∧ nochGebunden e ⟨2026, 10, 31⟩ (.jahre 15) = some false ∧
+    nochGebunden e ⟨2026, 10, 31⟩ (.jahre 9) = none ∧ nochGebunden e ⟨2028, 10, 31⟩ (.bisPension none) = some true ∧ nochGebunden e ⟨2028, 10, 31⟩ (.bisPension (some ⟨2028, 11, 1⟩)) = some true ∧
+    nochGebunden e ⟨2028, 11, 1⟩ (.bisPension (some ⟨2028, 11, 1⟩)) = some false ∧ nochGebunden e ⟨2026, 10, 3⟩ (.bisPension (some ⟨2024, 1, 1⟩)) = some true := by decide
 
 /-- **Form der Kündigung:** Text darf der Vertrag immer verlangen. Eine Unterschrift nur mit gutem Grund und gesonderter Zustimmung. -/
 theorem versvg_rueckkauf_form :
@@ -248,11 +269,11 @@ theorem versvg_rueckkauf_form :
     formKlausel v .geschrieben .ja .nein false = .ja ∧ formKlausel v .schriftform .ja .ja true = .ja ∧ formKlausel v .schriftform .ja .ja false = .nein ∧
     formKlausel v .schriftform .nein .nein true = .nein ∧ formKlausel ⟨2012, 6, 30⟩ .schriftform .ja .nein false = .ja ∧ formKlausel ⟨2012, 7, 1⟩ .schriftform .ja .nein false = .offen := by decide
 
-/-- **Wann der Rückkaufswert zusteht:** auch nach einer Täuschung oder Selbsttötung. Nicht, wenn der Kunde den Versicherten getötet hat. Bei einer reinen Ablebensversicherung schreibt ihn das Gesetz nicht vor. -/
+/-- **Wann der Rückkaufswert zusteht:** auch nach einer Täuschung oder Selbsttötung. Nicht, wenn der Kunde den Versicherten getötet hat. Kündigt der Versicherer wegen offener Prämien, wird der Vertrag prämienfrei. Bei einer reinen Ablebensversicherung schreibt ihn das Gesetz nicht vor. -/
 theorem versvg_rueckkauf_anspruch :
     rueckkaufswertGebuehrt true .kuendigung = true ∧ rueckkaufswertGebuehrt true .ruecktrittVersicherer = true ∧ rueckkaufswertGebuehrt true .anfechtung = true ∧
     rueckkaufswertGebuehrt true .versichererFrei = true ∧ rueckkaufswertGebuehrt true .toetung = false ∧ rueckkaufswertGebuehrt true .ruecktrittKunde = false ∧
-    rueckkaufswertGebuehrt false .kuendigung = false := by decide
+    rueckkaufswertGebuehrt true .kuendigungPraemienverzug = false ∧ rueckkaufswertGebuehrt false .kuendigung = false := by decide
 
 /-- **Zeitwert 20.000 Euro, offene Prämien 300, Abzug 1.000:** 18.700 Euro, wenn der Abzug erlaubt ist, sonst 19.700. -/
 theorem versvg_rueckkauf_abzug :
@@ -271,9 +292,8 @@ theorem versvg_rueckkauf_kosten :
     anteil ⟨2018, 3, 1⟩ 120000 9 360 .ende = some (.fest 18000) ∧ anteil ⟨2018, 3, 1⟩ 120000 10 360 .ende = some (.offen 0 20000) ∧ anteil ⟨2019, 1, 1⟩ 120000 6 360 .ende = some (.fest 0) ∧
     anteil ⟨2018, 10, 31⟩ 120000 2 360 .ende = some (.fest 4000) ∧ anteil ⟨2018, 12, 31⟩ 120000 6 360 .ende = some (.offen 0 12000) ∧
     anteil ⟨2007, 1, 1⟩ 120000 6 360 .ende = some (.fest 12000) ∧ anteil ⟨2006, 12, 31⟩ 120000 6 360 .ende = none ∧
-    zaehlendeKosten v 120000 90000 true .ende = some 120000 ∧ zaehlendeKosten v 120000 90000 false .ende = some 30000 ∧
-    zaehlendeKosten ⟨2005, 1, 15⟩ 120000 90000 false .ende = some 30000 ∧ zaehlendeKosten ⟨2005, 1, 14⟩ 120000 90000 false .ende = none ∧
-    zaehlendeKosten ⟨2006, 6, 24⟩ 120000 90000 false .praemienfrei = some 30000 ∧ zaehlendeKosten ⟨2006, 6, 23⟩ 120000 90000 false .praemienfrei = none := by decide
+    anteil v 120000 6 0 .ende = none ∧ zaehlendeKosten v 120000 90000 true = some 120000 ∧ zaehlendeKosten v 120000 90000 false = some 30000 ∧
+    zaehlendeKosten ⟨2005, 1, 15⟩ 120000 90000 false = some 30000 ∧ zaehlendeKosten ⟨2005, 1, 14⟩ 120000 90000 false = none := by decide
 
 /-- **Provision 3.000 Euro, Ende nach 20 Monaten:** Dem Vermittler bleiben 1.000, er zahlt 2.000 zurück. Im ersten Jahr bleibt ihm nichts. -/
 theorem versvg_rueckkauf_provision :
