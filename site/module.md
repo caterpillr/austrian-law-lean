@@ -2182,8 +2182,11 @@
 | [`HbG/Pflichten.lean`](AustrianLawLean/HbG/Pflichten.lean) | §§ 4, 6, 13, 16, 25 bis 28, 30 HbG | `zwingend_grenzen`, `zusatzdienst_schluessig`, `reinigung_lit_a_alle`, `fenster_nur_bei_allen_sicherungen`, `ausstattung_grenzen` |
 | [`HbG/Raeumung.lean`](AustrianLawLean/HbG/Raeumung.lean) | §§ 19 Abs 2, 22 bis 24 HbG | `teilraeumung_nie_bei_weiterdienst`, `verlaengerung_nie_bei_feststehendem_mangel`, `hbg_einwendungen_beispiele` |
 | [`HbG/Verguetung.lean`](AustrianLawLean/HbG/Verguetung.lean) | §§ 7 Abs 5 und 6, 8, 10 bis 12, 13 Abs 2, 5 und 6, 29, 31 Abs 6 bis 8 HbG | `festsetzung_uebergang`, `massstab_untergrenze`, `material_kein_entgelt`, `kein_verzicht_ohne_schrift`, `entgelt29_nie_weniger` |
+| [`HebG/Ausuebung.lean`](AustrianLawLean/HebG/Ausuebung.lean) | §§ 3, 4, 6, 7, 17, 19, 21 HebG | `nachgeburt_genau_zwei_stunden`, `weitere_fortbildung_nach_fuenf_jahren`, `ohne_nachpruefung_sofort` |
 | [`HebG/Berechtigung.lean`](AustrianLawLean/HebG/Berechtigung.lean) | § 1 Abs 1 und 3, § 54a Abs 1 Z 3 HebG | keine Schlüsselsätze (Wortlaut; die Sätze entfalten die Definition und sind ausgewiesen) |
+| [`HebG/Gremium.lean`](AustrianLawLean/HebG/Gremium.lean) | §§ 40, 42, 42a, 42b, 42e, 46, 47, 52, 53 HebG | `drittel_genau`, `zwei_drittel_ja`, `aufbewahrung_zehn_jahre` |
 | [`HebG/Pflichten.lean`](AustrianLawLean/HebG/Pflichten.lean) | §§ 5, 6a, 8, 9, 22, 22a, 37, 42d HebG | `anzeigepflicht_bei_gefahr`, `untersagung_hoechstens_zwoelf_wochen`, `meldepflicht_ab_500_gramm` |
+| [`HebG/Wahl.lean`](AustrianLawLean/HebG/Wahl.lean) | §§ 48 und 49 HebG | `mandate_bei_51_rest`, `mandate_monoton`, `hoechstens_eine_gewaehlt` |
 | [`HeimarbG/Aufloesung.lean`](AustrianLawLean/HeimarbG/Aufloesung.lean) | §§ 18, 27a, 27b, 75 HeimarbG, OGH RS0115628 | `etappen_grenzen`, `heimarbeit_abfertigung_beispiele`, `weigerung_ungeregelt`, `feiertagsentgelt_termine` |
 | [`HeimarbG/Ausgabe.lean`](AustrianLawLean/HeimarbG/Ausgabe.lean) | §§ 14 Abs 2 und 3, 15, 17, 65 HeimarbG | `menge_vorrang_betriebsarbeit`, `umkarton_nicht_verboten`, `betriebsangehoerige_grenze`, `verbot_braucht_zwei` |
 | [`HeimarbG/Entgelt.lean`](AustrianLawLean/HeimarbG/Entgelt.lean) | §§ 13, 18, 22, 25, 27, 27a HeimarbG | `wartezeit_sprung`, `erhoehter_zuschlag_differenz`, `urlaubsentgelt_satz_vierfaches_ausmass`, `volle_arbeit_keine_differenz`, `entschaedigung_sprung` |
