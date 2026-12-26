@@ -47,7 +47,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 1 bis 11 GesAusG (Justiz, VwGH), 
 ## Auslegung
 
 * **§ 2 Abs 2 Satz 1, letzter Tag:** Fällt die Fälligkeit auf einen Sonntag oder Feiertag, genügt die Zahlung am nächsten Werktag (§ 903 Satz 3 ABGB). Beim Samstag ist das `offen`, weil § 903 ihn nicht nennt, Art 5 des Europäischen Fristenübereinkommens aber schon (`letzterZahltag`).
-* **§ 2 Abs 2 Satz 1, Verjährung:** Das Gesetz sagt nicht, ab wann die drei Jahre laufen. Das Modell rechnet ab der Fälligkeit, weil die Verjährung nach § 1478 ABGB ein Recht voraussetzt, das „an sich schon hätte ausgeübt werden können“ (`NOR12019224`). So auch bei der Umwandlung, deren Gesetz denselben Satz hat (`UmwG.Umwandlung.abfindungVerjaehrt`). Verschiebt sich der letzte Tag für die Zahlung, sind die Tage dazwischen `offen`; `UmwG` rechnet dort ohne Verschiebung.
+* **§ 2 Abs 2 Satz 1, Verjährung:** Das Gesetz sagt nicht, ab wann die drei Jahre laufen. Das Modell rechnet ab der Fälligkeit, weil die Verjährung nach § 1478 ABGB ein Recht voraussetzt, das „an sich schon hätte ausgeübt werden können“ (`NOR12019224`). So auch bei der Umwandlung, deren Gesetz denselben Satz hat (`UmwG.Umwandlung.abfindungVerjaehrt`). Verschiebt sich der letzte Tag für die Zahlung, sind die Tage dazwischen `offen`.
 * **§ 2 Abs 2 Satz 2:** Das Jahr hat 365 Tage, der Zinssatz bleibt im ganzen Zeitraum gleich, und gerundet wird auf ganze Cent abwärts.
 * **Zinsen nach der Fälligkeit:** Das Gesetz regelt sie nicht. RS0133623 spricht nur über die Zuzahlung. Für die Abfindung selbst rechnet das Modell ebenso mit 4 Prozent, als Lesart nach den Erläuterungen, die auf die allgemeinen Regeln verweisen. Verzug setzt voraus, dass der Hauptgesellschafter säumig ist. Wer seine Aktienurkunden nicht zur Übergabe anbietet, bekommt keine Verzugszinsen (§ 5 Abs 4 Satz 3).
 * **§ 5 Abs 3 mit § 3 Abs 10:** Verzichten alle auf den Treuhänder, gibt es vielleicht keinen, der etwas anzeigen könnte. Ob das Gericht dann eintragen darf, sagt das Gesetz nicht (`offen`).
@@ -92,7 +92,7 @@ def faelligkeit (bekanntmachung : Datum) : Datum := UmwG.Umwandlung.faelligkeit 
 
 /-- **§ 2 Abs 2 Satz 1 mit § 903 ABGB:** Bis wann kann ohne Verzug gezahlt werden? Bis zum Tag der Fälligkeit, an einem Sonntag oder Feiertag bis zum nächsten Werktag. Beim Samstag gibt es zwei mögliche Tage. -/
 def letzterZahltag (k : Fristkalender) (bekanntmachung : Datum) : Ende :=
-  GmbHG.Kapitalherabsetzung54.rahmenOffen54 .abgb903 .art5 k (faelligkeit bekanntmachung).toTag
+  UmwG.Umwandlung.letzterZahltag k bekanntmachung
 
 /-- **§ 2 Abs 2 Satz 2, § 6 Abs 2 Satz 3:** Die Zinsen in Cent vom Tag nach dem Beschluss bis zur Fälligkeit: zwei Prozentpunkte über dem Basiszinssatz (in Basispunkten). Bekanntmachung vor dem Beschluss: kein Ergebnis.
     * @key p2/abs2/satz2
@@ -110,10 +110,7 @@ def verzugszinsen (k : Fristkalender) (betrag : Nat) (bekanntmachung zahlung : D
 /-- **§ 2 Abs 2 Satz 1:** Ist der Anspruch verjährt, wenn am Tag `klage` geklagt wird? Drei Jahre ab der Fälligkeit, wie bei der Umwandlung. Verschiebt sich der letzte Zahltag, sind die Tage dazwischen `offen`.
     * @key p2/abs2/satz1 -/
 def verjaehrt (k : Fristkalender) (beschluss eintragung : Datum) (ediktsdatei : Option Datum) (klage : Datum) (hemmungBehauptet : Bool) : Option Wertung :=
-  (UmwG.Umwandlung.abfindungVerjaehrt k beschluss eintragung ediktsdatei klage hemmungBehauptet).bind fun a =>
-    (UGB.FirmenbuchFuehrung.bekanntmachungstag10 eintragung ediktsdatei).map fun b =>
-      let spaeter := Datum.ofTag (letzterZahltag k b).spaet
-      if ABGB.VerjaehrungKlage.verjaehrtBeiKlage k spaeter (spaeter.plusJahre 3) klage hemmungBehauptet = a then a else .offen
+  UmwG.Umwandlung.abfindungVerjaehrt k beschluss eintragung ediktsdatei klage hemmungBehauptet
 
 /-! ## Anmeldung und Eintragung (§ 5) -/
 

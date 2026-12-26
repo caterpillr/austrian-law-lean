@@ -1004,6 +1004,8 @@ import AustrianLawLean.EisbG.VerhaltenAllaussagen
 import AustrianLawLean.EKBFG.Beitrag
 import AustrianLawLean.EKBSG.Beitrag
 import AustrianLawLean.EKEG.Eigenkapitalersatz
+import AustrianLawLean.EKEG.Gesellschafter
+import AustrianLawLean.EKEG.Sicherheiten
 import AustrianLawLean.EKHG.Haftung
 import AustrianLawLean.EKPG.Datenhaltung
 import AustrianLawLean.EKPG.Geltung
@@ -1862,6 +1864,7 @@ import AustrianLawLean.Fragen.GerichtsstandBesonders
 import AustrianLawLean.Fragen.Geschwindigkeit
 import AustrianLawLean.Fragen.Gesellschaften
 import AustrianLawLean.Fragen.Gesellschafterausschluss
+import AustrianLawLean.Fragen.Gesellschafterdarlehen
 import AustrianLawLean.Fragen.Gesundheitsberufe
 import AustrianLawLean.Fragen.GesundheitsberufePflichten
 import AustrianLawLean.Fragen.Gewaehrleistung
