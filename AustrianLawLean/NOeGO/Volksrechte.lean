@@ -30,6 +30,11 @@ Zitate (wörtlich, Auszüge):
 `LNO40060997` ab 1. Juni 2022) hatten dieselben Regeln zur Nichtbehandlung und dieselben Fristen, § 64 Abs 4 verlängerte die
 Ausschreibungsfrist aber auch während der COVID-19-Maßnahmen. Funktionen mit Stichtag antworten für frühere Tage mit `none`.
 
+Übergangsbestimmung zu LGBl. Nr. 23/2022 (§§ 64 Abs 1 und 2, 65 Abs 2 ab 1. Juni 2022): ‚Volksbefragungen, deren Stichtag vor
+dem Inkrafttreten liegt, sind nach der bisherigen Rechtslage durchzuführen.‘ `ausschreibungRechtzeitig` knüpft deshalb an den
+Stichtag an. `befragungstagZulaessig` und `beschwerdeEntscheidungRechtzeitig` bekommen den Stichtag nicht und setzen voraus,
+dass er nicht vor dem 1. Juni 2022 liegt.
+
 ## Rechtsprechung
 
 Abfragen am 26. Dezember 2026 (RIS-API; Norm ‚GdO NÖ 1973‘ bzw. ‚Nö GdO 1973‘, VwGH und VfGH; Suchworte ‚Volksbefragung
@@ -185,7 +190,7 @@ außergewöhnlichen Verhältnissen (§ 44 Abs 4) zwölf Wochen länger. Die frü
 @key 20000105/p64/abs1
 @key 20000105/p64/abs4 -/
 def ausschreibungRechtzeitig (anordnung ausschreibung : Datum) (aussergewoehnlich : Bool) : Option Wertung :=
-  seit beginn64 anordnung <|
+  seit beginn64 (stichtagBefragung anordnung) <|
     if Datum.lt ausschreibung (anordnung.plusTage 8) then .nein
     else
       let ende := binnenTagen anordnung ausschreibung (if aussergewoehnlich then 112 else 28)
@@ -254,7 +259,9 @@ example : ausschreibungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 8⟩ false = som
     ausschreibungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 9⟩ false = some .ja ∧
     ausschreibungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 29⟩ false = some .ja ∧
     ausschreibungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 30⟩ false = some .nein ∧
-    ausschreibungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 12, 22⟩ true = some .ja := by decide +kernel
+    ausschreibungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 12, 22⟩ true = some .ja ∧
+    ausschreibungRechtzeitig ⟨2022, 5, 24⟩ ⟨2022, 6, 2⟩ false = none ∧
+    ausschreibungRechtzeitig ⟨2022, 5, 25⟩ ⟨2022, 6, 2⟩ false = some .ja := by decide +kernel
 example : letzterBefragungstag ⟨2026, 9, 9⟩ = ⟨2026, 10, 25⟩ ∧ letzterBefragungstag ⟨2026, 9, 13⟩ = ⟨2026, 11, 1⟩ := by
   decide +kernel
 example : befragungstagZulaessig true ⟨2026, 9, 9⟩ ⟨2026, 10, 25⟩ = some .ja ∧
