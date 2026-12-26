@@ -23,7 +23,7 @@ KOEPFE = [
 ZEILEN_LAENDER = [LAENDER, LAENDER, LAENDER, LAENDER, ORF, LAENDER]
 
 # SHA-256 (10 Stellen) je Tabellenzeile in Seitenreihenfolge. Wer eine Zeile ändert, ändert sie hier mit (nach neuem Lesen am RIS).
-SOLL_ZEILEN: list[str] = ["37e8afa320", "9e1783e524", "5846922187", "b9b83108a4", "66723ca039", "06c83909f8", "1c39899039", "90771f4a8a", "8a5bd74550", "3dedb4cb1d", "7eb577a936", "f110d96dfc", "68aee7cc2a", "056d5df0f3", "53a4fc045a", "096fc4cafe", "125c979f4d", "f28b1a7e69", "c678cbd68b", "9cf2ccda48", "4a1b2864ef", "7584f709d3", "ba11ed535d", "e5d105626d", "88a5665071", "fab21b669c", "009381e61d", "2e86d70080", "cf4b60efc2", "9201937096", "205908b2c0", "0ce62f1429", "a14198eef6", "3010fabd98", "c7976c7104", "4bd6c00df0", "e35f07b189", "8ce3b465cf", "1733c0aef4", "0a387e5a25", "a2906f4891", "08a69ae8c9", "e1642f1234", "fe3c9f2dcf", "c39b4c3e48", "384f92bad2", "a7db96ed84", "9b25e31601", "e73e7aca6f"]
+SOLL_ZEILEN: list[str] = ["37e8afa320", "9e1783e524", "5846922187", "b9b83108a4", "66723ca039", "06c83909f8", "1c39899039", "90771f4a8a", "8a5bd74550", "3dedb4cb1d", "7eb577a936", "f110d96dfc", "68aee7cc2a", "056d5df0f3", "53a4fc045a", "096fc4cafe", "125c979f4d", "f28b1a7e69", "c678cbd68b", "9cf2ccda48", "4a1b2864ef", "7584f709d3", "ba11ed535d", "e5d105626d", "88a5665071", "fab21b669c", "009381e61d", "2e86d70080", "cf4b60efc2", "9201937096", "205908b2c0", "0ce62f1429", "a14198eef6", "3010fabd98", "c7976c7104", "4bd6c00df0", "e35f07b189", "8ce3b465cf", "1733c0aef4", "0a387e5a25", "a2906f4891", "08a69ae8c9", "e1642f1234", "150d0a333a", "c39b4c3e48", "384f92bad2", "a7db96ed84", "9b25e31601", "e73e7aca6f"]
 # SHA-256 des Textes außerhalb der Tabellen.
 SOLL_REST = "57e7586479"
 
@@ -252,7 +252,7 @@ BAUZ: dict[str, tuple[str, str]] = {
     "Kärnten": ("Aufschließungsbeitrag für Kanal und Wasser; möglich auch ein Straßenbeitrag", f"Kanal {d(kan[0])} bis {d(kan[1])}, Wasser {d(was[0])} bis {d(was[1])} Euro je m²"),
     "Niederösterreich": ("Aufschließungsabgabe; bei Grenzänderung eine Ergänzung", "Grundfläche, Bauklassenkoeffizient und Einheitssatz der Gemeinde"),
     "Oberösterreich": ("Aufschließungsbeitrag für unbebautes Bauland; Verkehrsflächenbeitrag bei Baubewilligung",
-                       f"Kanal {d(ka)}, Wasser {d(kw)} Euro je m²; Straße nach Grundfläche und Einheitssatz (Land {e(es)} Euro; die Gemeinde kann davon abweichen müssen)"),
+                       f"Kanal {d(ka)}, Wasser {d(kw)} Euro je m²; Straße nach Grundfläche und Einheitssatz (Land {e(es)} Euro; in der Gemeinde kann ein anderer Satz gelten)"),
     "Salzburg": ("Beiträge für Straßenbeleuchtung, Gehsteig und Hauptkanal", "Anteil an den Kosten nach Grundstücksgröße"),
     "Steiermark": ("Bauabgabe bei der Baubewilligung", f"{d(stb)} Euro je m² Geschoßfläche; Erdgeschoß ganz, die übrigen Geschoße halb"),
     "Tirol": ("Erschließungsbeitrag bei Neubau oder Vergrößerung", f"Grundfläche und Baumasse; Satz der Gemeinde höchstens {tsatz} % eines Kostenwerts des Landes"),
