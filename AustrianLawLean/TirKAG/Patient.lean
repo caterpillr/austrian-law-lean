@@ -59,6 +59,10 @@ Anstaltsordnung ergingen und nichts zur Aufbewahrungsdauer oder Aufnahme sagen).
 **Annahmen (Lesarten):** (1) Die Aufbewahrungsfrist endet am gleichen Tag 10 oder 30 Jahre nach dem Beginn, den der Aufrufer angibt; § 15
 nennt keinen Beginn. (2) Ohne Verschiebung: Am Ende hängt keine Handlung.
 
+**Krisenverordnungen (§ 64c, seit 18. April 2020):** Die Landesregierung kann in einer Krisensituation durch Verordnung für höchstens
+sechs Monate Ausnahmen unter anderem von den §§ 5, 6a, 8, 9 und 38 vorsehen. Solche Verordnungen sind nicht gelesen; die Funktionen
+setzen voraus, dass keine gilt.
+
 ## Nicht modelliert
 
 Die Aufnahme durch die Anstaltsleitung auf Grund einer Untersuchung (§ 33 Abs 1 Satz 1), die Tagesklinik (Abs 1 Satz 2), die
