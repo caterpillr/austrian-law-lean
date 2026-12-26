@@ -66,6 +66,7 @@ SOLL = [
     ("waehlenNR", "Art 26 B-VG", "NOR40188240", "NRWO/Wahlrecht", "46d2c6b51c"),
     ("waehlenEU", "§ 10 Europawahlordnung", "NOR40245521", "EuWO/Wahlrecht", "567856ba95"),
     ("waehlenLandtag", "Art 95 B-VG", "NOR40180898", "Landesverfassung/Wahlrecht", "4cb4f6b535"),
+    ("gemeindeWaehlen", "Gemeindewahlordnungen der Länder", "", "Wahlen/Uebersicht", "d185366fa7"),
     ("motorradA1", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "d5a0610244"),
     ("traktor", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "33b7464d07"),
     ("vergehenPrivileg", "§ 4 Jugendgerichtsgesetz", "NOR40093020", "JGG/Strafmuendigkeit", "70a1a3c37c"),
@@ -108,6 +109,7 @@ SOLL = [
     ("feuerwerkF3", "§ 15 + § 17 + § 28 Pyrotechnikgesetz", "NOR40113770 NOR40113772 NOR40167835", "PyroTG/Altersgrenzen", "3b0ca22a87"),
     ("solarium", "§ 1 Solarien-Verordnung", "NOR40116925", "GewO/Koerper", "46b0f59885"),
     ("landtagWaehlbar", "Art 95 B-VG", "NOR40180898", "Landesverfassung/Wahlrecht", "daa9b5c829"),
+    ("gemeindeWaehlbar", "Gemeindewahlordnungen der Länder", "", "Wahlen/Uebersicht", "2c4138812c"),
     ("wetten", "§ 19 Wiener Wettengesetz + § 25 Wiener Wettengesetz", "LWI40012705 LWI40012683", "WrWettG/Spielerschutz", "5da5786884"),
     ("ausbildungspflichtEnde", "§ 3 Ausbildungspflichtgesetz", "NOR40262640", "APflG/Ausbildungspflicht", "72f6d5100c"),
     ("arbeitsschutzEnde", "§ 3 Kinder- und Jugendbeschäftigungsgesetz", "NOR12113234", "KJBG/Altersgrenzen", "95ac59fc4c"),
@@ -156,19 +158,20 @@ SOLL = [
 ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 27 25 16 2025 62 65 27 17 1965 2026 138 40 2 148 00 3 171 80 10 200 40 19 8 vier 7 39 52 drei 20 17 16 16 14 15 16 10 15 16 10 16 16 12 15 16 12 15 16 14 18 14 16 18 7 17 16 14 18 16 18 16 10 18 18 14 5 31 1 2 31 65 29 28 903 16 6 1963 60 1964 60 6 1964 61 1965 61 6 1965 62 1966 62 6 1966 63 1967 63 6 1967 64 1968 64 6 1968 65 neun 16 18 vier 18"
 
 # Prüfsumme der Seite ohne die Haupttabelle: Einleitung, Ländertabelle, Hinweise, Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "2a27e0953c7a971c"
+REST = "633df484e4949415"
 
 
 # Verweise auf Abschnitte der Seite: Linktext und Ziel
 ANKER = {"Fischereigesetze der Länder": "#feuerwehr-jagd-und-fischerei", "Feuerwehrgesetze der Länder": "#feuerwehr-jagd-und-fischerei",
          "Jagdgesetze der Länder": "#feuerwehr-jagd-und-fischerei", "neun Jugendschutzgesetze": "#jugendschutz-alkohol-und-tabak",
-         "Jugendschutz": "#jugendschutz-alkohol-und-tabak", "Tabelle": "#regelpensionsalter-der-frauen"}
+         "Jugendschutz": "#jugendschutz-alkohol-und-tabak",
+         "Gemeindewahlordnungen der Länder": "wahlen-land-gemeinde.html", "Tabelle": "#regelpensionsalter-der-frauen"}
 LAND = "https://www.ris.bka.gv.at/Dokumente/Landesnormen/"
 
 
 def adresse(url: str, text: str) -> bool:
     """Hat die Adresse genau die übliche Form zu ihrer Nummer, oder ist sie der Anker zum Linktext?"""
-    if url.startswith("#"):
+    if url.startswith("#") or url == "wahlen-land-gemeinde.html":
         return ANKER.get(text) == url
     if text == "Modell":
         return bool(re.fullmatch(r"AustrianLawLean/[\w/]+\.lean", url))

@@ -225,6 +225,7 @@ selbsttest test_uebersicht_jugendschutz.py
 selbsttest test_uebersicht_fristen.py
 selbsttest test_uebersicht_jagd-fischerei.py
 selbsttest test_uebersicht_bestattung.py
+selbsttest test_uebersicht_wahlen.py
 #    Rechtsprechung als Tabelle in der API-Dokumentation und Detailseiten rechtsprechung/ (tools/rechtsprechung_seite.py): Parser, Ersetzung, Querverweise.
 selbsttest test_rechtsprechung.py
 # 11. Freiwillige Aufgaben und Hall of Fame (offline, kein GitHub-Zugriff).
