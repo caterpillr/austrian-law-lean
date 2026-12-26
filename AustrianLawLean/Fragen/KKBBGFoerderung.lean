@@ -6,7 +6,8 @@ import AustrianLawLean.KKBBG.Tagesbetreuung
 # Fragen: Förderung, Tagesbetreuung und Kleingruppen in Kärnten (K-KBBG)
 
 Beispielfragen an die Module zu den §§ 11, 12, 19 und 36 bis 51d K-KBBG. Die Antworten gelten im Modell (siehe Dateikopf der Module).
-Die Jahresbeträge der Landeszuschüsse legt eine Verordnung fest; wo eine Frage rechnet, sagt sie, mit welchen Zahlen. Keine
+Die Jahresbeträge der Landeszuschüsse legt eine Verordnung fest; wo eine Frage rechnet, sagt sie, mit welchen Zahlen. Die Fragen zur
+Förderung setzen eine öffentliche oder nach § 19a Abs 2 herangezogene Einrichtung voraus (§ 36 Abs 1 und 3). Keine
 Rechtsauskunft. Siehe README.
 -/
 
@@ -55,7 +56,8 @@ theorem frage_bonus_52_wochen (h f : Nat) : bonus 52 h f = bonus 50 h f :=
   (bonus_grenzen h f).2.2.2
 
 open AustrianLawLean.KKBBG.Foerderung in
-/-- **Frage:** Bekommt eine Kindertagesstätten-Gruppe mit zehn Kindern ab September 2027 den vollen Landeszuschuss?
+/-- **Frage:** Bekommt eine Kindertagesstätten-Gruppe, die zu Beginn des Kindergartenjahres zehn Kinder hat, ab September 2027
+    den vollen Landeszuschuss?
     **Antwort:** Nein, er wird um ein Drittel gekürzt. Im Modell: aus 9000 Cent werden 6000. -/
 theorem frage_zehn_kinder : nachKinderzahl ⟨2027, 9, 1⟩ 10 9000 = some 6000 := by
   decide
@@ -82,7 +84,7 @@ open AustrianLawLean.KKBBG.Tagesbetreuung in
 /-- **Frage:** Eine Tagesmutter hat 30 Monate nicht gearbeitet, weil sie in dieser Zeit Kinderbetreuungsgeld bezogen hat.
     Muss die Bewilligung entzogen werden?
     **Antwort:** Nein. Mit einem solchen Grund darf die Unterbrechung bis zu drei Jahre dauern. -/
-theorem frage_dreissig_monate : entzugWegenUntaetigkeit 30 .ja = .nein := by
+theorem frage_dreissig_monate : entzugWegenUntaetigkeit ⟨2025, 1, 1⟩ ⟨2027, 7, 1⟩ .ja = .nein := by
   decide
 
 open AustrianLawLean.KKBBG.Tagesbetreuung in
@@ -108,9 +110,9 @@ theorem frage_sexualdelikt (v : Wertung) : eignungZuVerneinen true false true v 
 /-! ## Personalschlüssel und alterserweiterte Gruppen -/
 
 open AustrianLawLean.KKBBG.Personal in
-/-- **Frage:** Reichen 2027/28 zwei pädagogische Fachkräfte für 25 Kinder in einer Kindergartengruppe in Kärnten?
-    **Antwort:** Nein, nach dem Schlüssel braucht es drei (höchstens zwölf Kinder je Fachkraft). -/
-theorem frage_zwei_fachkraefte_25 : fachkraefte 2027 .kindergarten 25 0 false = some 3 := by
+/-- **Frage:** Reicht 2027/28 eine pädagogische Fachkraft für 13 Kinder in einer Kindergartengruppe in Kärnten?
+    **Antwort:** Nein, nach dem Schlüssel braucht es zwei (höchstens zwölf Kinder je Fachkraft). -/
+theorem frage_eine_fachkraft_13 : fachkraefte 2027 .kindergarten 13 0 false = some 2 := by
   decide
 
 open AustrianLawLean.KKBBG.Foerderung in
