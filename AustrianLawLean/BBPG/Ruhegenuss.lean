@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Rundung
 /-!
 # Bundesbahn-Pensionsgesetz (BB-PG): Ausmaß des Ruhegenusses mit Übergangsrecht und Kürzung
 
-Gesetzesnummer `20001457` (BGBl. I Nr. 86/2001, zuletzt geändert durch BGBl. I Nr. 25/2025), Fassung vom 26. Dezember 2026,
+Gesetzesnummer `20001457` (BGBl. I Nr. 86/2001, zuletzt geändert durch BGBl. I Nr. 62/2026), Fassung vom 26. Dezember 2026,
 RIS, CC BY 4.0. Dokumentnummern (NOR): § 1 `NOR40220091`, § 3a `NOR40020885` (ab 2003-01-01), § 5 `NOR40185830`
 (ab 2016-07-31), § 6 `NOR40020565` (ab 2000-10-01), § 8 `NOR40043229` (ab 2004-01-01), § 64 `NOR40058621`,
 § 66 `NOR40239109`. Modelliert: §§ 1 Abs 12, 3a Abs 1, 5 Abs 2, 3 und 5, 6 Abs 2, 8, 64 Abs 1 und 66 Abs 1 und 2.
@@ -30,6 +30,8 @@ Zitate (Wortlaut der Norm; die Anmerkungen des RIS sind nicht mitzitiert):
 * **§ 8 Abs 2 BB-PG:** „Das Höchstausmaß des Ruhegenusses beträgt 83% der Ruhegenussberechnungsgrundlage.“
 * **§ 64 Abs 1 BB-PG:** „Abweichend von § 8 Abs. 1 sind die vor dem 1. Jänner 2004 angefallenen Zeiten der ruhegenussfähigen Gesamtdienstzeit ab dem 11. Dienstjahr mit 1,7% und das 35. Dienstjahr mit 2,2% der Ruhegenussberechnungsgrundlage pro Dienstjahr beim Ausmaß des Ruhegenusses zu veranschlagen.“
 * **§ 66 Abs 1 BB-PG:** „Abschnitt XIII gilt nur für Beamte, die nach dem 31. Dezember 1954 und vor dem 1. Jänner 1976 geboren sind und sich am 31. Dezember 2004 im Dienststand befinden.“
+  § 66 steht in Abschnitt XII; Abschnitt XIII enthält die Regeln für ab 1976 Geborene. Das Modell liest den Satz als
+  Abgrenzung der Parallelrechnung des § 66 (mutmaßlicher Verweisfehler).
 * **§ 66 Abs 2 BB-PG:** „Dem Beamten gebührt der nach den Bestimmungen dieses Bundesgesetzes bemessene Ruhebezug nur in dem Ausmaß, das dem Prozentausmaß nach § 8 bzw. § 64 Abs. 1 entspricht, das sich aus der vom Beamten bis zum 31. Dezember 2004 erworbenen ruhegenussfähigen Gesamtdienstzeit ergibt.“
 * **§ 66 Abs 3 BB-PG (Auszug):** „Die Pension nach dem APG gebührt in dem Ausmaß, das der Differenz des Prozentsatzes nach Abs. 2 auf 100% entspricht.“
 
@@ -61,7 +63,7 @@ Zum Monatssatz des § 8 Abs 1 neben § 6 Abs 2 und zur Aufteilung eines angebroc
 ## Befunde
 
 * **Für Versetzungen heute zählt meist § 64 Abs 1.** Zeiten vor 2004 behalten 1,7 % je Jahr ab dem elften und 2,2 % im
-  35. Jahr. Mehr Zeit vor 2004 verringert das Ausmaß nie (`mehr_altzeit_nie_weniger`). 35 Jahre nur nach altem Recht
+  35. Jahr. Bei gleicher Zahl von Jahren und Monaten verringert mehr Zeit vor 2004 das Ausmaß nie (`mehr_altzeit_nie_weniger`). 35 Jahre nur nach altem Recht
   ergeben genau 83 % (`altrecht_35_jahre`).
 * **Für die Jahrgänge 1955 bis 1975 ist das nur ein Teil der Pension** (§ 66): Wer am 31. Dezember 2004 im Dienststand
   war, erhält den Ruhebezug nur im Ausmaß des Prozentsatzes aus der Dienstzeit bis dahin; der Rest kommt als Pension
@@ -78,8 +80,12 @@ Zum Monatssatz des § 8 Abs 1 neben § 6 Abs 2 und zur Aufteilung eines angebroc
 * **Monatssatz.** Gerechnet werden zwei Lesarten: nur volle Jahre nach § 6 Abs 2, oder volle Jahre ohne Aufrundung und
   0,1024 % je übrigem Monat.
 * **Jahr des Übergangs.** Die Dienstjahre werden in zeitlicher Folge gezählt, die Zeit vor 2004 zuerst. Ein angebrochenes
-  Jahr wird in einer Lesart dem alten, in der anderen dem neuen Recht zugerechnet.
+  Jahr wird in einer Lesart dem alten, in der anderen dem neuen Recht zugerechnet. Eine anteilige Aufteilung dieses Jahres
+  liegt zwischen den beiden. Nicht vertreten wird, § 6 Abs 2 für jeden Zeitraum gesondert anzuwenden, denn er spricht von
+  der Gesamtdienstzeit.
 * **Rundung** kaufmännisch auf zwei Kommastellen; der Text sagt nur ‚zu runden‘.
+* **§ 5 Abs 5 bei § 2b.** § 5 Abs 3 weicht von Abs 2 im Ausmaß ab; Abs 5 beschränkt Abs 2 auf nach 1954 Geborene. Ob
+  diese Grenze auch für § 2b gilt, sagt der Text nicht: `offen` (`kuerzung_vorzeitig_grenze`).
 * **§ 5 Abs 2 bei Dienstunfähigkeit.** Die Monate zählen bis zum frühesten Zeitpunkt nach § 2 Abs 1 Z 1 oder 3 (Eingabe).
 
 ## Nicht modelliert
@@ -90,6 +96,8 @@ Zum Monatssatz des § 8 Abs 1 neben § 6 Abs 2 und zur Aufteilung eines angebroc
 * § 6 Abs 1, § 7, § 9 (Zurechnung): Die Monate sind Eingaben ohne zugerechnete Zeiten.
 * §§ 53a bis 53d, § 64 Abs 2 und 3 (Vergleichsberechnungen in Euro); § 53a Abs 1 (Anspruch schon Ende 2002).
 * § 66 Abs 3 bis 6 (Höhe der APG-Pension, Frühstarterbonus), §§ 67 bis 72, § 1 Abs 8 und 9.
+* § 10 (günstigerer früherer Ruhegenuss; 75 % nach Verurteilung zu mehr als einem Jahr Freiheitsstrafe): Alle Sätze
+  setzen voraus, dass kein Fall des § 10 vorliegt.
 * Hinterbliebenenversorgung.
 
 Keine Rechtsauskunft. Siehe README.
@@ -216,13 +224,14 @@ inductive Kuerzung where
   | nichtGeregelt
   /-- Kürzung in Tausendstel Prozent. -/
   | prozent (p : Nat)
-  /-- Über 15 %: Ob der Deckel des § 5 Abs 2 auch für § 2a und § 2b gilt, ist offen. -/
+  /-- Offen: über 15 % (ob der Deckel des § 5 Abs 2 für §§ 2a und 2b gilt) oder § 2b bei Geburt bis 1954 (ob § 5
+  Abs 5 gilt). -/
   | offen
   deriving DecidableEq, Repr
 
 /-- Art der Ruhestandsversetzung, soweit § 5 sie unterscheidet. -/
 inductive VersetzungsArt where
-  /-- Alle übrigen Versetzungen, also § 2 Abs 1 Z 1, 2 oder 3 (§ 5 Abs 2); die Monate zählen bis zum frühesten Zeitpunkt
+  /-- Alle übrigen Versetzungen, also § 2 Abs 1 Z 1, 2 oder 3 und § 2 Abs 2 Z 1 bis 5 (§ 5 Abs 2); die Monate zählen bis zum frühesten Zeitpunkt
   nach Z 1 oder 3 in Verbindung mit § 54a (Lesart). -/
   | allgemein
   /-- § 2a (Schwerarbeit): 0,15 % je Monat (§ 5 Abs 3). -/
@@ -250,7 +259,8 @@ def kuerzung (stichtag : Datum) (geburt : Datum) (art : VersetzungsArt) (monate 
         if !nachStichtagGeboren geburt then .nichtAnwendbar
         else if 150 * monate ≤ 15000 then .prozent (150 * monate) else .offen
     | .vorzeitig =>
-        if 525 * monate ≤ 15000 then .prozent (525 * monate) else .offen
+        if !nachStichtagGeboren geburt then .offen
+        else if 525 * monate ≤ 15000 then .prozent (525 * monate) else .offen
 
 /-! ## Sätze -/
 
@@ -373,10 +383,13 @@ theorem kuerzung_schwer_grenze :
       kuerzung ⟨2026, 9, 1⟩ ⟨1954, 12, 31⟩ .schwerarbeit 100 = .nichtAnwendbar := by
   decide
 
-/-- § 5 Abs 3 mit § 2b: 28 Monate ergeben 14,70 %, 29 Monate sind offen. -/
+/-- § 5 Abs 3 mit § 2b: 28 Monate ergeben 14,70 %, 29 Monate sind offen; bei Geburt bis 1954 ist offen, ob § 5 Abs 5
+gilt. -/
 theorem kuerzung_vorzeitig_grenze :
     kuerzung ⟨2026, 9, 1⟩ ⟨1964, 5, 5⟩ .vorzeitig 28 = .prozent 14700 ∧
-      kuerzung ⟨2026, 9, 1⟩ ⟨1964, 5, 5⟩ .vorzeitig 29 = .offen := by
+      kuerzung ⟨2026, 9, 1⟩ ⟨1964, 5, 5⟩ .vorzeitig 29 = .offen ∧
+      kuerzung ⟨2017, 2, 1⟩ ⟨1954, 12, 31⟩ .vorzeitig 12 = .offen ∧
+      kuerzung ⟨2018, 2, 1⟩ ⟨1955, 1, 1⟩ .vorzeitig 12 = .prozent 6300 := by
   decide
 
 /-- § 5 Abs 2 letzter Satz und § 1 Abs 12: ausgenommene Versetzungen ohne Verminderung, Jahrgang 1976 nicht geregelt. -/
