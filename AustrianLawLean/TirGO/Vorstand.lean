@@ -45,8 +45,8 @@ Die Funktionen geben vor dem Beginn der modellierten Fassung `none`. Die Fassung
 
 ## Rechtsprechung
 
-Abgefragt am 26. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH, ‚Tir GdO 2001 §25‘): ein VwGH-Rechtssatz (2007/06/0084) zur
-Parteistellung im Widmungsverfahren, nicht zum Mandat.
+Abgefragt am 26. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH, ‚GdO Tir 2001 §25‘ und ‚§27‘, nur Rechtssätze): zu § 25 ein
+VwGH-Rechtssatz (2007/06/0084) zur Parteistellung im Widmungsverfahren, nicht zum Mandat; zu § 27 kein Treffer.
 
 ## Befunde
 
@@ -57,6 +57,8 @@ Parteistellung im Widmungsverfahren, nicht zum Mandat.
 
 ## Nicht modelliert
 
+* Befristete Sonderregeln der Länder zu den Fristen und Sitzungen während der COVID-19-Pandemie (2020 und danach): nicht geprüft und
+  nicht gerechnet; die Fristfunktionen rechnen auch für diese Tage mit den allgemeinen Fristen.
 * Die Wahl und Verteilung der Vorstandssitze (TGWO 1994), die Ersatzmitglieder (§ 23 Abs 5 und 6), § 26 und der Verlust des Amtes
   durch Erklärung der Landesregierung (§ 25 Abs 4 und 5).
 * Die übrigen Gründe des § 25 (Wählbarkeit, Unionsbürgerschaft, Gelöbnis) und der Amtsverlust bei Angelobung als Mitglied der

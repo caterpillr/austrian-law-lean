@@ -7,8 +7,9 @@ import AustrianLawLean.OoeGO.Sitzung
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Landesrecht Oberösterreich, Oö. Gemeindeordnung 1990, Gesetzesnummer 10000288, Fassung vom 26. Dezember 2026:
-§ 24 (`LOO40008232`, seit 1. Jänner 2008), § 31 (`LOO40025956`, seit 1. Juli 2025), § 31a (`LOO40026955`, seit 31. Juli 2026).
+Fassung: RIS, Landesrecht Oberösterreich, Oö. Gemeindeordnung 1990, Gesetzesnummer `10000288`, Fassung vom 26. Dezember 2026:
+§ 24 (`LOO40008232`, seit 1. Jänner 2008), § 31 (`LOO40025956`, seit 1. Juli 2025), § 31a (`LOO40026955`, seit 31. Juli 2026),
+§ 30 (`LOO40019981`, nur für die Rechtsfolge der Abberufung gelesen).
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Zitate:
@@ -49,8 +50,20 @@ Amtstafel); § 31a vor dem 31. Juli 2026 (`LOO40019329`) ließ für die Überpr�
 
 ## Rechtsprechung
 
-Abgefragt am 26. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH): zu § 31 kein Treffer; zu § 24 zwei VwGH-Rechtssätze zur
-Stellung von Gemeindeorganen (98/14/0083, 2009/12/0188), nicht zur Zusammensetzung.
+Volltexte am 26. Dezember 2026 gelesen, alle zur früheren Fassung des § 31 (vor der Volksabstimmung für direkt gewählte
+Bürgermeister):
+
+* VfGH 9. 6. 1992, WII-1/92 (VfSlg 13060): Über einen Misstrauensantrag wird politisch entschieden; die Gründe prüft die
+  Landesregierung nicht, wohl aber die Regeln des Verfahrens.
+* VfGH 14. 3. 1997, WII-1/96 (VfSlg 14804): Der Beschluss ist frühestens in der nächsten Sitzung nach dem Einlangen zulässig; eine
+  Sitzung erst nach acht Wochen oder ein Beschluss erst in einer späteren Sitzung macht ihn nicht ungültig. Das betroffene Mitglied
+  ist weder antrags- noch unterschriftsberechtigt und auch nicht stimmberechtigt.
+* VfGH 7. 3. 2002, WII-2/01 (VfSlg 16481): Ein früherer, später aufgehobener Mandatsverlust aus anderem Grund hindert die spätere
+  Abberufung nicht.
+
+Nach den damaligen Fassungen trat der Mandatsverlust erst mit dem Ausspruch der Landesregierung ein; nach dem geltenden § 30
+Abs 4 (`LOO40019981`) tritt er durch Abberufung von Gesetzes wegen ein. Zu § 24 zwei VwGH-Rechtssätze zur Stellung von
+Gemeindeorganen (98/14/0083, 2009/12/0188), nicht zur Zusammensetzung.
 
 ## Befunde
 
@@ -59,6 +72,8 @@ Stellung von Gemeindeorganen (98/14/0083, 2009/12/0188), nicht zur Zusammensetzu
 
 ## Nicht modelliert
 
+* Befristete Sonderregeln der Länder zu den Fristen und Sitzungen während der COVID-19-Pandemie (2020 und danach): nicht geprüft und
+  nicht gerechnet; die Fristfunktionen rechnen auch für diese Tage mit den allgemeinen Fristen.
 * Die Wahlen (§§ 25 bis 29), die Nachbesetzung (§ 32), die Kundmachung der Volksabstimmung binnen vier Wochen (§ 31 Abs 4), der Grund des Einspruchs, die Vertretung, die Aufsicht durch die Landesregierung und die Durchführung
   der Volksabstimmung im Einzelnen (§ 31a Abs 2 bis 4 und 6).
 * Verzicht und Verlust des Mandats nach § 30.

@@ -32,6 +32,8 @@ Nr 106/2013.
   Stimmengleichheit entscheidet die Stimme des Vorsitzenden.“
 * **§ 27 Abs 3:** „Disziplinarstrafen sind der Verweis und Geldstrafen bis zu 2.500 €; Ersatzfreiheitsstrafen sind nicht festzusetzen.
   Die Geldstrafen fließen dem Bergsportführerverband zu.“
+* **§ 27 Abs 2 Satz 3:** „Der Disziplinarausschuss kann weiters einen Antrag an die Landesregierung auf Entziehung der
+  Bergsportführerbewilligung stellen.“
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -47,14 +49,24 @@ Suche im RIS am 26. 12. 2026 (siehe `SbgBSFG.Umfang`): keine Entscheidung zum Sa
 * **Nach einer halben Stunde zählt die Anzahl nicht mehr (`vollversammlung_nach_halber_stunde`).** Ob dann noch Präsident oder
   Vizepräsident anwesend sein muss, sagt der Text nicht; das Modell gibt ohne beide `offen`.
 * **Der Vorstand ist mit drei Personen beschlussfähig, wenn Präsident oder Vizepräsident darunter ist (`vorstand_drei`).**
+* **Für den Antrag auf Entziehung der Bewilligung nennt § 27 Abs 2 Satz 3 keine Voraussetzung (`entziehungsantrag_grenzen`).**
+  ‚Weiters‘ kann heißen: unter den Voraussetzungen des Satzes 1, oder unabhängig davon. **Lesart:** Liegen die Voraussetzungen des
+  Satzes 1 vor, ist der Antrag jedenfalls zulässig; sonst bleibt es offen. Ohne Bewilligung gibt es nichts zu entziehen.
 
 ## Nicht modelliert
+
+* Befristete Sonderregeln der Länder zu den Fristen und Sitzungen während der COVID-19-Pandemie (2020 und danach): nicht geprüft und
+  nicht gerechnet; die Fristfunktionen rechnen auch für diese Tage mit den allgemeinen Fristen.
 
 * @nicht-modelliert p18/abs2: Rechtsform, Selbstverwaltung und Sitz des Verbands.
 * @nicht-modelliert p18/abs5: Ernennung von Ehrenmitgliedern durch die Vollversammlung (Ermessen).
 * @nicht-modelliert p21/abs1: Zusammensetzung: alle Mitglieder; ohne Rechenregel.
 * @nicht-modelliert p21/abs3: Zuständigkeitskatalog der Vollversammlung.
 * @nicht-modelliert p22/abs3: Auffangzuständigkeit des Vorstands.
+* @nicht-modelliert p18/abs3: Beginn und Ende der Mitgliedschaft; `ordentlich` rechnet keinen Zeitpunkt.
+* @nicht-modelliert p23/abs1/satz1-3: Vertretung nach außen, Vorsitz und Bindung an die Beschlüsse; ohne Rechenregel.
+* @nicht-modelliert p27/abs2/satz2: Anwendung des VStG in der Fassung bis BGBl I Nr 135/2009, also auch dessen Verjährungsregeln.
+* @nicht-modelliert p29/abs3/satz1-2: Mitteilung des Wahlergebnisses und Unterrichtungsrecht der Aufsichtsbehörde.
 * @nicht-modelliert p28/abs1: Inhaltsvorgabe für die Satzung.
 * @nicht-modelliert p29/abs2: Teilnahme- und Antragsrechte der Aufsichtsbehörde.
 * @nicht-modelliert p17/abs1: Übergabe des Abzeichens durch den Verband; der Name auf dem Abzeichen ist Tatsache.
@@ -65,7 +77,6 @@ Suche im RIS am 26. 12. 2026 (siehe `SbgBSFG.Umfang`): keine Entscheidung zum Sa
 * § 17 Abs 2 nur die Inschrift; die Gestaltung des Abzeichens ist Verbandsangelegenheit.
 * § 18 Abs 2 (Körperschaft öffentlichen Rechts, Sitz), Abs 5 (Ehrenmitglieder durch die Vollversammlung) nur als Mitgliedsart.
 * § 21 Abs 3 und § 22 Abs 3 (Zuständigkeitskataloge), § 24 (Finanzreferent), § 25 (Ausbildungsleiter).
-* § 27 Abs 2 Satz 2: Anwendung des VStG in der Fassung bis BGBl I Nr 135/2009, also auch dessen Verjährungsregeln; nicht modelliert.
 * § 19a Abs 3 und 4 (Weisungsfreiheit im eigenen, Weisungsbindung im übertragenen Wirkungsbereich) und § 25 (Einvernehmen mit dem
   Vorstandsmitglied für Canyoning): Zuständigkeits- und Verfahrensregeln.
 * § 32 Abs 6 (Aufnahme von Canyoning-Altberechtigten als ordentliche Mitglieder, Verlust nach zwei Jahren): `ordentlich` setzt voraus,
@@ -75,7 +86,7 @@ Suche im RIS am 26. 12. 2026 (siehe `SbgBSFG.Umfang`): keine Entscheidung zum Sa
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 16 bis 18, 21 bis 23, 26, 27 und 29 Salzburger Bergsportführergesetz | `freiwillig_nur_bei_genannten_gruenden`, `beitrag_untergrenze`, `vollversammlung_nach_halber_stunde`, `vorstand_drei`, `disziplinar_hoechstens`
+-- Modultabelle: §§ 16 bis 18, 21 bis 23, 26, 27 und 29 Salzburger Bergsportführergesetz | `freiwillig_nur_bei_genannten_gruenden`, `beitrag_untergrenze`, `vollversammlung_nach_halber_stunde`, `vorstand_drei`, `disziplinar_hoechstens`, `entziehungsantrag_grenzen`
 
 namespace AustrianLawLean.SbgBSFG.Verband
 
@@ -124,10 +135,9 @@ inductive Mitgliedsart where
   | ehren
   deriving DecidableEq, Repr
 
-/-- § 18 Abs 1: Ordentliches Mitglied ist, wer eine aufrechte Bewilligung hat oder Berg- und Schiführeranwärter ist. Die
-Mitgliedschaft beginnt mit der Erteilung bzw. dem Beginn der Tätigkeit und endet mit dem Erlöschen (Abs 3).
-@key p18/abs1
-@key p18/abs3 -/
+/-- § 18 Abs 1: Ordentliches Mitglied ist, wer eine aufrechte Bewilligung hat oder Berg- und Schiführeranwärter ist. Beginn und
+Ende der Mitgliedschaft (Abs 3) rechnet die Funktion nicht.
+@key p18/abs1 -/
 def ordentlich (stichtag : Datum) (aufrechteBewilligung anwaerter : Bool) : Option Bool :=
   ab stichtag (aufrechteBewilligung || anwaerter)
 
@@ -178,9 +188,9 @@ def beitragPflichtig (stichtag : Datum) (art : Mitgliedsart) : Option Bool :=
   ab stichtag (match art with | .ordentlich | .freiwillig => true | .ehren => false)
 
 /-- § 18 Abs 6 Satz 3: Die Höhe darf 25 % des empfohlenen Tagsatzes nicht unterschreiten; Beträge in Cent. Verglichen wird ohne
-Rundung: Beitrag mal vier ist mindestens der Tagsatz.
-@key p18/abs6/satz3  Nur die Mindesthöhe; dass alle Beitragspflichtigen den
-Beitrag „in gleicher Höhe“ zu entrichten haben, prüft die Funktion nicht. -/
+Rundung: Beitrag mal vier ist mindestens der Tagsatz. Nur die Mindesthöhe; dass alle Beitragspflichtigen den Beitrag „in gleicher
+Höhe“ zu entrichten haben, prüft die Funktion nicht.
+@key p18/abs6/satz3 -/
 def beitragMindesthoeheErfuellt (stichtag : Datum) (beitragCent tagsatzCent : Nat) : Option Bool :=
   ab stichtag (decide (tagsatzCent ≤ 4 * beitragCent))
 
@@ -219,13 +229,14 @@ structure Versammlung where
 
 /-- § 21 Abs 4 Sätze 1 und 2: Beschlussfähigkeit. Die Einladung aller Mitglieder ist Voraussetzung des Abs 4; die Hälfte ist mindestens
 die halbe Mitgliederzahl. Ab 30 Minuten nach Beginn entfällt das Erfordernis der Anzahl; ob dann noch Präsident oder Vizepräsident
-nötig ist, ist offen.
+nötig ist, ist offen. Unmögliche Zahlen (keine Mitglieder, mehr Anwesende als Mitglieder, der Präsident anwesend bei null
+Anwesenden) geben `none`.
 @key p21/abs4/satz1
 @key p21/abs4/satz2 -/
 def vollversammlungBeschlussfaehig (stichtag : Datum) (v : Versammlung) : Option Wertung :=
+  if v.mitglieder == 0 || v.mitglieder < v.anwesend || (v.praesidentOderVizeAnwesend && v.anwesend == 0) then none else
   ab stichtag <|
-    if v.mitglieder < v.anwesend || (v.praesidentOderVizeAnwesend && v.anwesend == 0) then .offen
-    else if !v.alleOrdnungsgemaessEingeladen then .nein
+    if !v.alleOrdnungsgemaessEingeladen then .nein
     else if decide (v.mitglieder ≤ 2 * v.anwesend) && v.praesidentOderVizeAnwesend then .ja
     else if decide (30 ≤ v.minutenNachBeginn) then (if v.praesidentOderVizeAnwesend then .ja else .offen)
     else .nein
@@ -245,6 +256,12 @@ theorem vollversammlung_nach_halber_stunde :
     vollversammlungBeschlussfaehig ⟨2026, 1, 1⟩
       { beispielVersammlung with alleOrdnungsgemaessEingeladen := false, anwesend := 10, minutenNachBeginn := 60 } = some .nein := by
   decide
+
+/-- Unmögliche Zahlen geben keine Antwort. -/
+example : vollversammlungBeschlussfaehig ⟨2026, 1, 1⟩ { beispielVersammlung with anwesend := 11 } = none ∧
+    vollversammlungBeschlussfaehig ⟨2026, 1, 1⟩ { beispielVersammlung with anwesend := 0 } = none ∧
+    vollversammlungBeschlussfaehig ⟨2026, 1, 1⟩
+      { beispielVersammlung with mitglieder := 0, anwesend := 0, praesidentOderVizeAnwesend := false } = none := by decide
 
 /-- § 21 Abs 4 Satz 3: Beschlüsse und Wahlen mit einfacher Mehrheit der abgegebenen Stimmen (**Lesart**: mehr Ja- als Nein-Stimmen,
 Stimmengleichheit ist kein Beschluss).
@@ -272,17 +289,24 @@ theorem vorstand_zusammensetzung :
     vorstandRichtig ⟨2026, 1, 1⟩ 5 1 1 4 = some false := by decide
 
 /-- § 22 Abs 2: Rechtzeitigkeit der Einberufung binnen zwei Wochen nach dem schriftlichen Verlangen eines Vorstandsmitglieds. Ob das
-Fristende an einem freien Tag rückt, ist nicht entschieden (dann `offen`).
+Fristende an einem freien Tag rückt, ist nicht entschieden (dann `offen`). `none`, wenn das Verlangen nicht schriftlich ist (es löst
+die Frist nicht aus) oder die Sitzung vor dem Verlangen einberufen wurde.
 @key p22/abs2 -/
-def einberufungRechtzeitig (verlangen einberufen : Datum) : Option Wertung :=
+def einberufungRechtzeitig (verlangen : Datum) (schriftlich : Bool) (einberufen : Datum) : Option Wertung :=
+  if !schriftlich || !Datum.le verlangen einberufen then none else
   ab verlangen (Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage verlangen 14) einberufen)
 
 /-- Zwei Wochen ab Donnerstag, 1. Jänner 2026: Donnerstag, der 15. Jänner, ja; der 16. nein. Fällt das Ende auf einen Samstag
 (17. Jänner), bleibt der Montag danach offen. -/
 theorem vorstand_einberufung_grenze :
-    einberufungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 1, 15⟩ = some .ja ∧
-    einberufungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 1, 16⟩ = some .nein ∧
-    einberufungRechtzeitig ⟨2026, 1, 3⟩ ⟨2026, 1, 19⟩ = some .offen := by decide +kernel
+    einberufungRechtzeitig ⟨2026, 1, 1⟩ true ⟨2026, 1, 15⟩ = some .ja ∧
+    einberufungRechtzeitig ⟨2026, 1, 1⟩ true ⟨2026, 1, 16⟩ = some .nein ∧
+    einberufungRechtzeitig ⟨2026, 1, 3⟩ true ⟨2026, 1, 19⟩ = some .offen := by decide +kernel
+
+/-- Ohne Schriftlichkeit und bei einer Einberufung vor dem Verlangen keine Antwort; am Tag des Verlangens rechtzeitig. -/
+example : einberufungRechtzeitig ⟨2026, 1, 8⟩ false ⟨2026, 1, 9⟩ = none ∧
+    einberufungRechtzeitig ⟨2026, 1, 8⟩ true ⟨2026, 1, 7⟩ = none ∧
+    einberufungRechtzeitig ⟨2026, 1, 8⟩ true ⟨2026, 1, 8⟩ = some .ja := by decide +kernel
 
 /-- § 22 Abs 4 Satz 1: Beschlussfähigkeit des Vorstands: Präsident oder Vizepräsident und mindestens zwei weitere Mitglieder.
 `weitere` zählt die anwesenden Mitglieder außer dem einen Vorsitzenden, der die Voraussetzung erfüllt.
@@ -296,16 +320,21 @@ theorem vorstand_drei :
     vorstandBeschlussfaehig ⟨2026, 1, 1⟩ true 2 = some true ∧ vorstandBeschlussfaehig ⟨2026, 1, 1⟩ true 1 = some false ∧
     vorstandBeschlussfaehig ⟨2026, 1, 1⟩ false 4 = some false := by decide
 
-/-- § 22 Abs 4 Satz 2: einfache Mehrheit der abgegebenen Stimmen; bei Stimmengleichheit entscheidet die Stimme des Vorsitzenden.
+/-- § 22 Abs 4 Satz 2: einfache Mehrheit der abgegebenen Stimmen; bei Stimmengleichheit entscheidet die Stimme des Vorsitzenden. `none`, wenn mehr als fünf Stimmen abgegeben wären oder der
+Vorsitzende mit Ja gestimmt haben soll, aber niemand mit Ja gestimmt hat.
 @key p22/abs4/satz2 -/
 def angenommenVorstand (stichtag : Datum) (ja nein : Nat) (vorsitzendeStimmeJa : Bool) : Option Bool :=
-  if 5 < ja + nein then none else
+  if 5 < ja + nein || (vorsitzendeStimmeJa && ja == 0) then none else
   ab stichtag (decide (nein < ja) || (decide (ja = nein) && vorsitzendeStimmeJa))
 
 /-- Der Vorsitzende entscheidet nur bei Gleichstand. -/
 theorem vorstand_stichentscheid :
     angenommenVorstand ⟨2026, 1, 1⟩ 2 2 true = some true ∧ angenommenVorstand ⟨2026, 1, 1⟩ 2 2 false = some false ∧
     angenommenVorstand ⟨2026, 1, 1⟩ 3 2 false = some true ∧ angenommenVorstand ⟨2026, 1, 1⟩ 2 3 true = some false := by decide
+
+/-- Ohne eine Ja-Stimme kann der Vorsitzende nicht mit Ja gestimmt haben; ohne jede Stimme ist nichts beschlossen. -/
+example : angenommenVorstand ⟨2026, 1, 1⟩ 0 0 true = none ∧ angenommenVorstand ⟨2026, 1, 1⟩ 0 0 false = some false ∧
+    angenommenVorstand ⟨2026, 1, 1⟩ 4 2 false = none ∧ angenommenVorstand ⟨2026, 1, 1⟩ 3 0 true = some true := by decide
 
 /-- § 23 Abs 1 Satz 4: Verbindlichkeiten begründende Rechtsgeschäfte bedürfen der Schriftform und der Unterschrift von Präsident
 und Finanzreferent. Für den Präsidenten unterschreibt bei Vertretung der Vizepräsident (§ 23 Abs 2).
@@ -381,6 +410,22 @@ theorem disziplinar_voraussetzungen :
     disziplinarstrafeMoeglich ⟨2026, 1, 1⟩ true false true = some true ∧
     disziplinarstrafeMoeglich ⟨2026, 1, 1⟩ true false false = some false ∧
     disziplinarstrafeMoeglich ⟨2026, 1, 1⟩ false true true = some false := by decide
+
+/-- § 27 Abs 2 Satz 3: Darf der Disziplinarausschuss bei der Landesregierung die Entziehung der Bewilligung beantragen?
+`bewilligung` ist die aufrechte Bergsportführerbewilligung der betroffenen Person. Mit ihr und den Voraussetzungen des Satzes 1 `ja`,
+ohne diese `offen` (**Lesart**: Ob ‚weiters‘ sie verlangt, sagt der Text nicht), ohne Bewilligung `nein`. Über die Entziehung selbst
+entscheidet die Landesregierung.
+@key p27/abs2/satz3 -/
+def entziehungsantragStellbar (stichtag : Datum) (bewilligung schaedigtAnsehen verletztPflicht : Bool) : Option Wertung :=
+  ab stichtag (if !bewilligung then .nein else if schaedigtAnsehen || verletztPflicht then .ja else .offen)
+
+/-- Die Fälle: eine Verletzung genügt für `ja`, ohne Verletzung offen, ohne Bewilligung nein. -/
+theorem entziehungsantrag_grenzen :
+    entziehungsantragStellbar ⟨2026, 1, 1⟩ true true false = some .ja ∧
+    entziehungsantragStellbar ⟨2026, 1, 1⟩ true false true = some .ja ∧
+    entziehungsantragStellbar ⟨2026, 1, 1⟩ true false false = some .offen ∧
+    entziehungsantragStellbar ⟨2026, 1, 1⟩ false true true = some .nein ∧
+    entziehungsantragStellbar ⟨2011, 3, 31⟩ true true true = none := by decide
 
 /-- Die Disziplinarstrafe nach § 27 Abs 3. -/
 inductive Strafe where

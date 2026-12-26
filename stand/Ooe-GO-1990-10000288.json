@@ -296,6 +296,20 @@
       "historisch": [
         "LOO40019329"
       ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LOO40019981",
+      "hash": "sha256:97a3701ca4aab306fa3c3ec882b22be6aeca3d8f223091b49689debb854afcbd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Vorstand.lean"
+      ]
     }
   ]
 }

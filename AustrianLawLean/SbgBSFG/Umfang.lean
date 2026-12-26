@@ -59,6 +59,7 @@ Gesetz. Kein Rechtssatz in diesem Modul.
 * @nicht-modelliert p2/t1: Einleitungssatz der Begriffsbestimmungen.
 * @nicht-modelliert p2/z1-3: Begriffe der Tätigkeit und Tourarten; im Modell die Aufzählungen `Taetigkeit` und `Tour`.
 * @nicht-modelliert p1/abs2/satz1: Einleitungssatz der Ausnahmen.
+* @nicht-modelliert p4/abs2/satz1: Einleitungssatz („sind außerdem befugt“); die Ziffern sind modelliert.
 * § 1 Abs 1 nennt nur den Grundsatz; ob eine Tätigkeit „geeignete und legitimierte“ Vereinsmitglieder, eine „geringfügige“ Führung
   Fremder oder ‚objektive Gefahren‘ betrifft, ist Wertung des Aufrufers.
 * § 2 Z 1 bis 3 (Begriffe Bergsportführertätigkeit, Schitour, Canyoningtour): die Aufzählung ist als Art der Tour modelliert; ob
@@ -76,6 +77,7 @@ namespace AustrianLawLean.SbgBSFG.Umfang
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.WertungSchnittstelle (Verfeinerbar Monoton)
 open AustrianLawLean.SbgBSFG.Befugnis (ab inkraft)
 
 /-! ## Anwendungsbereich (§ 1 Abs 2) -/
@@ -282,9 +284,11 @@ inductive Deckung where
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 1 und 2 Z 1: Befugnis des Berg- und Schiführers. Ausbilden im Schilaufen ist auf die Unterweisung der Gäste einer
-Schitour in den dafür erforderlichen Fertigkeiten beschränkt (`schiunterweisungNurFuerDieTour`). Außerhalb alpiner Gebiete und
-Pisten nennt der Wortlaut nichts.
+/-- § 4 Abs 1 und 2 Z 1: Befugnis des Berg- und Schiführers zur erwerbsmäßigen Tätigkeit. Ausbilden im Schilaufen ist auf die
+Unterweisung der Gäste einer Schitour in den dafür erforderlichen Fertigkeiten beschränkt (`schiunterweisungNurFuerDieTour`).
+Außerhalb alpiner Gebiete und Pisten nennt der Wortlaut nichts. **Lesarten:** Für Canyoningtouren verlangt § 3 Abs 1 Z 2 eine
+eigene Bewilligung, das ‚insbesondere‘ des § 4 Abs 1 reicht nicht so weit (`nichtGedeckt`). Auf Schipiste, Schiroute und Loipe
+nennt § 4 Abs 2 Z 1 nur Führen und Begleiten; Ausbilden dort ist `nichtGedeckt`, auch wenn die Unterweisung zu einer Schitour gehört.
 @key p4/abs1
 @key p4/abs2/z1 -/
 def bergfuehrerBefugnis (stichtag : Datum) (tour : Tour) (art : Taetigkeit) (ort : Gelaende) (schiunterweisungNurFuerDieTour : Bool) :
@@ -298,7 +302,8 @@ def bergfuehrerBefugnis (stichtag : Datum) (tour : Tour) (art : Taetigkeit) (ort
     | .schi, .schipiste => if art = .fuehren then .gedeckt else .nichtGedeckt
     | _, _ => .nichtGeregelt
 
-/-- Ein Berg- und Schiführer darf keine Canyoningtour führen oder ausbilden. -/
+/-- Die Befugnis als Berg- und Schiführer deckt das erwerbsmäßige Führen und Ausbilden bei Canyoningtouren nicht
+(**Lesart** wie bei `bergfuehrerBefugnis`). -/
 theorem bergfuehrer_nicht_canyoning (stichtag : Datum) (h : Datum.le inkraft stichtag = true) (art : Taetigkeit) (ort : Gelaende) (b : Bool) :
     bergfuehrerBefugnis stichtag .canyoning art ort b = some .nichtGedeckt := by
   unfold bergfuehrerBefugnis ab
@@ -402,7 +407,9 @@ inductive Antwort where
   deriving DecidableEq, Repr
 
 /-- § 3 Abs 1 mit § 1 Abs 2, § 2 Z 4, § 3 Abs 2 und § 6: Braucht diese Tätigkeit eine Salzburger Bewilligung? `dienstleistung` ist das
-Ergebnis nach § 6 und `schilehrer` das nach § 3 Abs 2; `.nein` heißt jeweils: nicht einschlägig.
+Ergebnis nach § 6 und `schilehrer` das nach § 3 Abs 2; `.nein` heißt jeweils: nicht einschlägig. Ohne Stichtag: Das befristete
+Übergangsrecht für Canyoningtouren (§ 32 Abs 3: wer schon vorher an mindestens 30 Tagen erwerbsmäßig Touren durchgeführt hat, durfte
+das noch zwei Jahre ab Inkrafttreten) rechnet `Befugnis.canyoningUebergang`, nicht diese Funktion.
 @key p3/abs1
 @key p1/abs1 -/
 def bewilligungFrage (ausgenommen : Wertung) (erwerb : Bool) (schilehrer : Bool) (dienstleistung : Wertung) : Antwort :=
@@ -436,5 +443,41 @@ theorem bewilligungFrage_ausgaenge :
     bewilligungFrage .offen true true .nein = .ohneBewilligungZulaessig ∧
     bewilligungFrage .offen true false .ja = .ohneBewilligungZulaessig ∧
     bewilligungFrage .nein true false .offen = .offen := by decide
+
+/-- Flacher Ergebnistyp: nur `offen` wird verfeinert. -/
+instance : Verfeinerbar Antwort := Verfeinerbar.flach Antwort.offen
+
+/-- Braucht es eine Bewilligung? Die drei Gründe, aus denen keine nötig ist, geben alle `nein`. -/
+def bewilligungNoetigWertung : Antwort → Wertung
+  | .bewilligungNoetig => .ja
+  | .offen => .offen
+  | _ => .nein
+
+example : bewilligungNoetigWertung .bewilligungNoetig = .ja ∧ bewilligungNoetigWertung .offen = .offen ∧
+    bewilligungNoetigWertung .nichtErwerbsmaessig = .nein := by decide
+
+/-- **Satz (Monotonie):** Verfeinert man das Ergebnis der Dienstleistungsfreiheit, bleibt `offen` oder die Antwort ändert sich
+nicht. -/
+theorem bewilligung_monoton_dienstleistung (a : Wertung) (erwerb schilehrer : Bool) :
+    Monoton (bewilligungFrage a erwerb schilehrer) := by
+  intro d d' h
+  change d = .offen ∨ d = d' at h
+  show _ = Antwort.offen ∨ _ = _
+  rcases h with h | h
+  · subst h
+    cases a <;> cases erwerb <;> cases schilehrer <;> cases d' <;> first | exact Or.inl rfl | exact Or.inr rfl
+  · subst h
+    exact Or.inr rfl
+
+/-- **Satz (Monotonie):** Ob eine Bewilligung nötig ist, bleibt bei jeder Entscheidung beider offenen Wertungen bestehen. Der
+genannte Grund der Ausnahme kann sich dabei ändern (etwa von ‚nicht erwerbsmäßig‘ zu ‚außerhalb des Gesetzes‘). -/
+theorem bewilligung_noetig_monoton (erwerb schilehrer : Bool) :
+    Monoton (fun t : Wertung × Wertung => bewilligungNoetigWertung (bewilligungFrage t.1 erwerb schilehrer t.2)) := by
+  intro ⟨a, d⟩ ⟨a', d'⟩ ⟨ha, hd⟩
+  change a = .offen ∨ a = a' at ha
+  change d = .offen ∨ d = d' at hd
+  show _ = Wertung.offen ∨ _ = _
+  rcases ha with ha | ha <;> rcases hd with hd | hd <;> subst ha <;> subst hd <;> cases erwerb <;> cases schilehrer <;>
+    (try cases a) <;> (try cases a') <;> (try cases d) <;> (try cases d') <;> first | exact Or.inl rfl | exact Or.inr rfl
 
 end AustrianLawLean.SbgBSFG.Umfang

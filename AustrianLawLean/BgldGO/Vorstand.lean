@@ -36,31 +36,42 @@ Staffel; § 26 Abs 3 nannte nur den aus der Mitte der Mitglieder gewählten Bür
 
 * **Zweidrittelmehrheit (§ 26 Abs 1).** Der Text nennt die Bezugsgröße nicht; zwei Drittel aller Mitglieder ist ja, weniger als
   zwei Drittel der Anwesenden nein, dazwischen `offen`.
-* **Misstrauen nach Abs 3 und 4.** § 26 nennt keine eigene Mehrheit; das Modell nimmt die Regel des § 42 Abs 1 (einfache Mehrheit
-  der Anwesenden, Enthaltung ist Nein) und die Beschlussfähigkeit des § 41 (zwei Drittel, in der neuerlichen
-  Sitzung die Hälfte), ebenso beim Verlangen nach Abs 1. Die ordnungsgemäße Einladung ist Annahme. Bei Abs 4 sind die
-  Stimmberechtigten die Gemeinderatsmitglieder der Partei, mit der in Abs 4 genannten Anwesenheit.
+* **Misstrauen nach Abs 3.** § 26 nennt keine eigene Mehrheit; das Modell nimmt die Regel des § 42 Abs 1 (einfache Mehrheit der
+  Anwesenden, Enthaltung gilt als Ablehnung) und die Beschlussfähigkeit des § 41 (zwei Drittel, in der neuerlichen Sitzung die
+  Hälfte), ebenso beim Verlangen nach Abs 1, wo § 26 eine Zweidrittelmehrheit vorschreibt. Die ordnungsgemäße Einladung ist
+  Annahme.
+* **Misstrauen nach Abs 4.** Abgestimmt wird unter den Gemeinderatsmitgliedern der Partei. § 42 Abs 1 (`LBG40028815`) spricht vom Beschluss der
+  „in beschlussfähiger Anzahl anwesenden Stimmberechtigten“ des Gemeinderates; ob das auch für die Abstimmung in der Partei gilt,
+  sagt § 26 Abs 4 nicht. Mehr als die Hälfte aller Parteimitglieder ist ja, höchstens die Hälfte der Anwesenden nein,
+  dazwischen `offen`.
+* **Vizebürgermeister.** § 17 Abs 1 lässt einen oder zwei zu; wie viele es sind, legt der Gemeinderat fest (§ 17 Abs 2). Das
+  Modell prüft die Zahl.
 * **Teilnahme.** „mindestens 40 %“ der Wahlberechtigten: die abgegebenen Stimmen (gültige und ungültige) sind die Teilnahme.
 
 ## Rechtsprechung
 
-Abgefragt am 26. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH, ‚Bgld GdO 2003 §26‘): kein Treffer.
+Abgefragt am 26. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH, ‚Bgld GdO 2003 §26‘, nur Rechtssätze): kein Treffer.
 
 ## Befunde
 
 * **Ohne 40 % Beteiligung bleibt der Bürgermeister (`bgld_absetzung_braucht_beteiligung`).**
+* **Zwischen den Anwesenden und der Partei ist offen, ob ein Vorstandsmitglied sein Amt verliert
+  (`bgld_misstrauen_vorstandsmitglied_offen`).**
 * **Für die Volksabstimmung braucht es zwei Schwellen (`bgld_absetzung_grenzen_beispiel`).** 40 % Beteiligung, mehr als die
   Hälfte der gültigen Stimmen.
 
 ## Nicht modelliert
 
+* Befristete Sonderregeln der Länder zu den Fristen und Sitzungen während der COVID-19-Pandemie (2020 und danach): nicht geprüft und
+  nicht gerechnet; die Fristfunktionen rechnen auch für diese Tage mit den allgemeinen Fristen.
 * Die Wahl des Bürgermeisters und der Vorstandsmitglieder und der Anteil der Parteien (§ 17 Abs 3 bis 5, Gemeindewahlordnung),
-  die Funktionsperiode, die Tagesordnung (§ 26 Abs 5) und § 26 Abs 6.
+  die Festlegung der Zahl der Vizebürgermeister in der konstituierenden Sitzung (§ 17 Abs 2 und 3a), die Funktionsperiode, die
+  Tagesordnung (§ 26 Abs 5) und § 26 Abs 6.
 * Das Ende des Mandats nach § 19.
 
 -/
 
--- Modultabelle: §§ 17 Abs 1 bis 3, 26, 41 Abs 1 BgldGO 2003 | `bgld_absetzung_braucht_beteiligung`, `bgld_absetzung_grenzen_beispiel`, `bgld_vorstand_groesse`
+-- Modultabelle: §§ 17 Abs 1, 26, 41 Abs 1 und 2 BgldGO 2003 | `bgld_absetzung_braucht_beteiligung`, `bgld_absetzung_grenzen_beispiel`, `bgld_vorstand_groesse`, `bgld_misstrauen_vorstandsmitglied_offen`
 
 namespace AustrianLawLean.BgldGO.Vorstand
 
@@ -83,6 +94,10 @@ def vorstandsgroesse (stichtag : Datum) (gemeinderaete : Nat) : Option (Option N
 um eins größer. -/
 def mitgliederMitBuergermeister (gesamtzahl : Nat) (bgmStimmberechtigt : Bool) : Nat :=
   if bgmStimmberechtigt then gesamtzahl else gesamtzahl + 1
+
+/-- § 17 Abs 1 Satz 1: einer oder höchstens zwei Vizebürgermeister. -/
+def vizebuergermeisterZulaessig (stichtag : Datum) (anzahl : Nat) : Option Bool :=
+  seit beginn stichtag (decide (1 ≤ anzahl) && decide (anzahl ≤ 2))
 
 /-- § 26 Abs 1 Satz 4: Der Antrag auf Volksabstimmung (und nach Abs 3 der Misstrauensantrag) braucht ein Viertel der
 Mitglieder. -/
@@ -117,12 +132,14 @@ def misstrauenBuergermeister (stichtag : Datum) (antragsteller ja anwesend mitgl
      else Wertung.ofBool (mindestensEinTeil 4 antragsteller mitglieder && geheim &&
        beschlussfaehig anwesend mitglieder neuerlicheSitzung && mehrAlsHaelfte ja anwesend))
 
-/-- § 26 Abs 4 (der schriftliche Antrag wird vorausgesetzt): Misstrauen gegen ein anderes Vorstandsmitglied durch die Gemeinderatsmitglieder seiner Partei: geheim, drei
-Viertel der Partei anwesend, Mehrheit der Anwesenden (*Lesart*). -/
+/-- § 26 Abs 4 (der schriftliche Antrag wird vorausgesetzt): Misstrauen gegen ein anderes Vorstandsmitglied durch die
+Gemeinderatsmitglieder seiner Partei: geheim, drei Viertel der Partei anwesend. Mehr als die Hälfte aller Parteimitglieder ist
+ja, höchstens die Hälfte der Anwesenden nein, dazwischen `offen` (die Mehrheit nennt der Absatz nicht). -/
 def misstrauenVorstandsmitglied (stichtag : Datum) (ja anwesend partei : Nat) (geheim : Bool) : Option Wertung :=
   seit beginn stichtag
     (if partei = 0 ∨ partei < anwesend ∨ anwesend < ja then .offen
-     else Wertung.ofBool (geheim && decide (3 * partei ≤ 4 * anwesend) && mehrAlsHaelfte ja anwesend))
+     else if !(geheim && decide (3 * partei ≤ 4 * anwesend) && mehrAlsHaelfte ja anwesend) then .nein
+     else if mehrAlsHaelfte ja partei then .ja else .offen)
 
 /-! ## Vorstand -/
 
@@ -168,9 +185,22 @@ example : misstrauenBuergermeister ⟨2026, 3, 1⟩ 4 6 10 15 true false = some 
     misstrauenBuergermeister ⟨2026, 3, 1⟩ 4 6 7 15 true true = some .nein ∧
     misstrauenBuergermeister ⟨2026, 3, 1⟩ 4 9 10 15 false false = some .nein := by decide +kernel
 
-/-- Partei mit acht Mitgliedern: sechs müssen anwesend sein, vier Ja von sechs reichen, drei nicht. -/
-example : misstrauenVorstandsmitglied ⟨2026, 3, 1⟩ 4 6 8 true = some .ja ∧ misstrauenVorstandsmitglied ⟨2026, 3, 1⟩ 3 6 8 true = some .nein ∧
-    misstrauenVorstandsmitglied ⟨2026, 3, 1⟩ 5 5 8 true = some .nein := by decide +kernel
+/-- Partei mit acht Mitgliedern, sechs anwesend: fünf Ja reichen; vier Ja sind die Mehrheit der Anwesenden, aber nicht der
+Partei (offen); drei reichen nicht. Sind nur fünf da, ist die Abstimmung ausgeschlossen. -/
+theorem bgld_misstrauen_vorstandsmitglied_offen :
+    misstrauenVorstandsmitglied ⟨2026, 3, 1⟩ 5 6 8 true = some .ja ∧ misstrauenVorstandsmitglied ⟨2026, 3, 1⟩ 4 6 8 true = some .offen ∧
+    misstrauenVorstandsmitglied ⟨2026, 3, 1⟩ 3 6 8 true = some .nein ∧ misstrauenVorstandsmitglied ⟨2026, 3, 1⟩ 5 5 8 true = some .nein ∧
+    misstrauenVorstandsmitglied ⟨2026, 3, 1⟩ 6 6 8 false = some .nein := by decide +kernel
+
+/-- Ränder: Partei mit einem Mitglied, ganze Partei anwesend, mehr Anwesende als Mitglieder. -/
+example : misstrauenVorstandsmitglied ⟨2026, 3, 1⟩ 1 1 1 true = some .ja ∧
+    misstrauenVorstandsmitglied ⟨2026, 3, 1⟩ 5 8 8 true = some .ja ∧
+    misstrauenVorstandsmitglied ⟨2026, 3, 1⟩ 5 9 8 true = some .offen := by decide +kernel
+
+/-- Einer und zwei Vizebürgermeister sind zulässig, keiner und drei nicht. -/
+example : vizebuergermeisterZulaessig ⟨2026, 3, 1⟩ 0 = some false ∧ vizebuergermeisterZulaessig ⟨2026, 3, 1⟩ 1 = some true ∧
+    vizebuergermeisterZulaessig ⟨2026, 3, 1⟩ 2 = some true ∧ vizebuergermeisterZulaessig ⟨2026, 3, 1⟩ 3 = some false ∧
+    vizebuergermeisterZulaessig ⟨2025, 12, 11⟩ 1 = none := by decide +kernel
 
 example : abgesetzt ⟨2025, 12, 11⟩ 400 1000 201 400 = none ∧ vorstandsgroesse ⟨2025, 12, 11⟩ 13 = none := by decide +kernel
 

@@ -1,5 +1,6 @@
 import AustrianLawLean.SbgBSFG.Befugnis
 import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Salzburger Bergsportführergesetz: Ausbildung und Prüfung (§§ 8 bis 11)
@@ -54,6 +55,7 @@ Suche im RIS am 26. 12. 2026 (siehe `SbgBSFG.Umfang`): keine Entscheidung zum Sa
 
 ## Nicht modelliert
 
+* @nicht-modelliert p9/abs1/satz1-2: Zweck und Gliederung des Lehrgangs, ohne Rechenregel.
 * @nicht-modelliert p9/abs2: Lehrstoff (Katalog).
 * @nicht-modelliert p9/abs5: Zuständigkeit für die Zulassung (Bescheid des Kommissionsvorsitzenden).
 * @nicht-modelliert p9/abs6: Gliederung und Gegenstände der Prüfung (Katalog).
@@ -80,6 +82,7 @@ namespace AustrianLawLean.SbgBSFG.Ausbildung
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.SbgBSFG.Befugnis (ab inkraft)
+open AustrianLawLean.Grundlagen.WertungSchnittstelle (Verfeinerbar Monoton)
 
 /-! ## Alter (§ 9 Abs 3, § 10 Abs 3) -/
 
@@ -185,17 +188,34 @@ inductive Genehmigung where
   | offen
   deriving DecidableEq, Repr
 
+/-- Der Ausgang ohne den Geltungsbeginn. -/
+def genehmigungErgebnis (gesetzwidrig : Bool) (nachteilig : Wertung) : Genehmigung :=
+  if gesetzwidrig then .zuVersagen
+  else match nachteilig with
+    | .ja => .zuVersagen
+    | .nein => .keinVersagungsgrund
+    | .offen => .offen
+
+/-- Flacher Ergebnistyp: nur `offen` wird verfeinert. -/
+instance : Verfeinerbar Genehmigung := Verfeinerbar.flach Genehmigung.offen
+
+/-- **Satz (Monotonie):** Entscheidet man die Nachteiligkeit, bleibt `offen` oder der Ausgang ändert sich nicht. -/
+theorem sbg_richtlinien_monoton (gesetzwidrig : Bool) : Monoton (genehmigungErgebnis gesetzwidrig) := by
+  intro a a' h
+  change a = .offen ∨ a = a' at h
+  show _ = Genehmigung.offen ∨ _ = _
+  rcases h with h | h
+  · subst h
+    cases gesetzwidrig <;> cases a' <;> first | exact Or.inl rfl | exact Or.inr rfl
+  · subst h
+    exact Or.inr rfl
+
 /-- § 8 Abs 3 und 5: Die Richtlinien bedürfen der Genehmigung; sie ist zu versagen, wenn sie gegen gesetzliche Bestimmungen verstoßen
 oder für die Interessen eines geordneten Bergsportwesens nachteilig wären (Abs 3: „Bergsportführerwesens“).
 @key p8/abs3
 @key p8/abs5 -/
 def richtlinienGenehmigung (stichtag : Datum) (gesetzwidrig : Bool) (nachteilig : Wertung) : Option Genehmigung :=
-  ab stichtag <|
-    if gesetzwidrig then .zuVersagen
-    else match nachteilig with
-      | .ja => .zuVersagen
-      | .nein => .keinVersagungsgrund
-      | .offen => .offen
+  ab stichtag (genehmigungErgebnis gesetzwidrig nachteilig)
 
 /-- Ein Gesetzesverstoß genügt, auch wenn die Nachteiligkeit offen ist. -/
 theorem richtlinien_grenzen :

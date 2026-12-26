@@ -1,5 +1,6 @@
 import AustrianLawLean.GemeindeOrdnung.Beschluss
 import AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Salzburger Gemeindeordnung 2019: Gemeindevorstehung und Ausspruch des Misstrauens
@@ -55,7 +56,9 @@ Die Gemeindeordnung 2019 gilt in allen modellierten Bestimmungen seit 1. Jänner
 
 ## Rechtsprechung
 
-Abgefragt am 26. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH, auch unter ‚Sbg GdO 1994 §50‘): kein Treffer.
+VfGH 13. 10. 1998, G297/97 und G298/97 (VfSlg 15302), Volltext gelesen am 26. Dezember 2026: Der Misstrauensausspruch der
+Gemeindevertretung mit nachfolgender Bürgerabstimmung (damals § 45 der Gemeindeordnung 1994, die Vorgängerin des § 50) ist mit
+Art 117 Abs 6 und Art 118 Abs 5 B-VG vereinbar.
 
 ## Befunde
 
@@ -83,6 +86,7 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.GemeindeOrdnung.Beschluss
 open AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
+open AustrianLawLean.Grundlagen.WertungSchnittstelle (Verfeinerbar Monoton)
 
 /-- Beginn der modellierten Fassung. -/
 def beginn : Datum := ⟨2020, 1, 1⟩
@@ -137,10 +141,33 @@ inductive Folge where
   | offen
   deriving DecidableEq, Repr
 
+/-- Ist das Misstrauen bestätigt? Bei Stimmengleichheit offen. -/
+def bestaetigt (ja nein : Nat) : Wertung :=
+  if nein < ja then .ja else if ja < nein then .nein else .offen
+
+/-- Die Folge zum Ausgang der Abstimmung. -/
+def folgeAus : Wertung → Folge
+  | .ja => .buergermeisterinScheidetAus
+  | .nein => .vertretungAufgeloest
+  | .offen => .offen
+
+/-- Flacher Ergebnistyp: nur `offen` wird verfeinert. -/
+instance : Verfeinerbar Folge := Verfeinerbar.flach Folge.offen
+
+/-- **Satz (Monotonie):** Entscheidet man die offene Frage der Bestätigung, ändert sich keine schon bestimmte Folge. -/
+theorem sbg_folge_monoton : Monoton folgeAus := by
+  intro a a' h
+  change a = .offen ∨ a = a' at h
+  show _ = Folge.offen ∨ _ = _
+  rcases h with h | h
+  · subst h
+    exact Or.inl rfl
+  · subst h
+    exact Or.inr rfl
+
 /-- § 50 Abs 3 und 4: ja und nein sind die gültigen Stimmen; die unbedingte Mehrheit entscheidet (§ 12 Abs 3). -/
 def folge (stichtag : Datum) (ja nein : Nat) : Option Folge :=
-  seit beginn stichtag
-    (if nein < ja then .buergermeisterinScheidetAus else if ja < nein then .vertretungAufgeloest else .offen)
+  seit beginn stichtag (folgeAus (bestaetigt ja nein))
 
 /-! ## Gemeindevorstehung -/
 
@@ -178,7 +205,7 @@ theorem sbg_nicht_bestaetigt_loest_vertretung_auf (ja nein : Nat) (h : ja < nein
     folge ⟨2026, 3, 1⟩ ja nein = some .vertretungAufgeloest := by
   have hb : beginn.le ⟨2026, 3, 1⟩ = true := by decide +kernel
   have h' : ¬ nein < ja := by omega
-  simp [folge, seit, hb, h', h]
+  simp [folge, folgeAus, bestaetigt, seit, hb, h', h]
 
 example : folge ⟨2026, 3, 1⟩ 600 400 = some .buergermeisterinScheidetAus ∧ folge ⟨2026, 3, 1⟩ 400 600 = some .vertretungAufgeloest ∧
     folge ⟨2026, 3, 1⟩ 500 500 = some .offen := by decide +kernel

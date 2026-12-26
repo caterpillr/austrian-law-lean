@@ -35,13 +35,15 @@ erst dann); davor geben die Funktionen
 
 * **Zweidrittelmehrheit beim Misstrauensvotum.** § 36 Abs 2 sagt nicht, wovon die zwei Drittel zu rechnen sind. Reichen die
   Stimmen für zwei Drittel aller Mitglieder, ja (bei Beschlussfähigkeit nach § 56, sonst nein); reichen sie nicht für zwei Drittel der Anwesenden (Enthaltung gilt als
-  Ablehnung), nein; dazwischen `offen`.
+  Ablehnung), nein; dazwischen `offen`. Die allgemeine Regel des § 57 Abs 1 („einfache Mehrheit der in beschlußfähiger Anzahl
+  anwesenden Stimmberechtigten“) nennt zwar die Anwesenden, gilt aber für die einfache Mehrheit, nicht für die
+  Zweidrittelmehrheit des § 36 Abs 2.
 * **Auflösung.** § 17 Abs 2 verlangt ausdrücklich zwei Drittel „seiner Mitglieder“.
 * **Einwohnerzahl.** Sie richtet sich nach § 15 Abs 2 (letzte Statistik vor der Wahlausschreibung) und ist eine Eingabe.
 
 ## Rechtsprechung
 
-Abgefragt am 26. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH, ‚Stmk GdO 1967 §36‘): kein Treffer.
+Abgefragt am 26. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH, ‚GdO Stmk 1967 §36‘, nur Rechtssätze): kein Treffer.
 
 ## Befunde
 
@@ -53,7 +55,9 @@ Abgefragt am 26. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH, ‚Stmk GdO 1
 ## Nicht modelliert
 
 * Befristete Sonderregeln der Länder zu den Fristen und Sitzungen während der COVID-19-Pandemie (2020 und danach): nicht geprüft und
-  nicht gerechnet; die Fristfunktionen rechnen auch für diese Tage mit den allgemeinen Fristen.
+  nicht gerechnet; die Fristfunktionen rechnen auch für diese Tage mit den allgemeinen Fristen. Das Steiermärkische
+  COVID-19-Fristengesetz (LGBl Nr 35/2020) unterbrach Fristen anhängiger Verfahren; ob es die Neuwahlfrist des § 36 Abs 2 erfasst,
+  ist nicht geprüft.
 * Verteilung der Vorstandssitze auf die Wahlparteien (§ 22), die Wahlen (§§ 23, 24), Anfechtung (§ 27) und Besetzung erledigter
   Stellen (§ 31).
 * § 36 Abs 3 und 4 (Ersetzung der übrigen Vorstandsmitglieder, Ausschüsse), § 17 Abs 3 und 4 (Regierungskommissär und Neuwahlen nach einer

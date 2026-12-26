@@ -1,4 +1,5 @@
 import AustrianLawLean.SbgBSFG.Befugnis
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Salzburger Bergsportführergesetz: allgemeine Pflichten und Fortbildung (§§ 7 und 12)
@@ -40,6 +41,7 @@ Suche im RIS am 26. 12. 2026 (siehe `SbgBSFG.Umfang`): keine Entscheidung zum Sa
 
 ## Nicht modelliert
 
+* @nicht-modelliert p7/abs1/satz1: Einleitungssatz der Pflichten; die Ziffern sind einzeln geführt.
 * @nicht-modelliert p7/abs1/z1: Pflicht, die Sicherheit der Gäste nicht zu gefährden; ihre Verletzung ist eine Wertung des Einzelfalls.
 * @nicht-modelliert p7/abs1/z3: Erste-Hilfe-Material mitzuführen; Tatsache ohne Rechenregel.
 * @nicht-modelliert p7/abs2/satz1: Ausrüstung der Gäste prüfen; Wertung.
@@ -61,6 +63,7 @@ namespace AustrianLawLean.SbgBSFG.Pflichten
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.SbgBSFG.Befugnis (ab inkraft)
+open AustrianLawLean.Grundlagen.WertungSchnittstelle (Verfeinerbar Monoton)
 
 /-! ## Allgemeine Pflichten (§ 7) -/
 
@@ -98,23 +101,26 @@ theorem ablehnung_grenze :
     ablehnenPflicht ⟨2026, 1, 1⟩ false false = some false ∧ ablehnenPflicht ⟨2026, 1, 1⟩ true false = some true ∧
     ablehnenPflicht ⟨2026, 1, 1⟩ false true = some true := by decide
 
-/-- Ob ein Gast allein gelassen werden darf. -/
+/-- Ob ein Gast nach § 7 Abs 4 Satz 2 allein gelassen werden darf. -/
 inductive Alleinlassen where
-  | zulaessig
+  /-- Die Bedingung des Satzes 2 ist erfüllt. Sie ist notwendig („nur dann“); Satz 3 verlangt zusätzlich, für die Sicherheit des
+  Zurückbleibenden bestmöglich zu sorgen. -/
+  | zulaessigNachSatz2
   | unzulaessig
   /-- außerhalb des alpinen Geländes sagt § 7 Abs 4 nichts. -/
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- § 7 Abs 4 Satz 2: Im alpinen Gelände nur, wenn es unbedingt erforderlich ist, um Hilfe herbeizuholen.
+/-- § 7 Abs 4 Satz 2: Im alpinen Gelände nur, wenn es unbedingt erforderlich ist, um Hilfe herbeizuholen. Ob die Sorge für den
+Zurückbleibenden nach Satz 3 erfüllt ist, prüft die Funktion nicht.
 @key p7/abs4/satz2 -/
 def alleinLassen (stichtag : Datum) (alpinesGelaende unbedingtErforderlich zumHilfeHolen : Bool) : Option Alleinlassen :=
   ab stichtag (if !alpinesGelaende then .nichtGeregelt
-    else if unbedingtErforderlich && zumHilfeHolen then .zulaessig else .unzulaessig)
+    else if unbedingtErforderlich && zumHilfeHolen then .zulaessigNachSatz2 else .unzulaessig)
 
 /-- Im alpinen Gelände nur zur Hilfe und nur, wenn unbedingt erforderlich. -/
 theorem alleinlassen_nur_zur_hilfe :
-    alleinLassen ⟨2026, 1, 1⟩ true true true = some .zulaessig ∧
+    alleinLassen ⟨2026, 1, 1⟩ true true true = some .zulaessigNachSatz2 ∧
     alleinLassen ⟨2026, 1, 1⟩ true false true = some .unzulaessig ∧
     alleinLassen ⟨2026, 1, 1⟩ true true false = some .unzulaessig ∧
     alleinLassen ⟨2026, 1, 1⟩ false false false = some .nichtGeregelt := by decide
@@ -145,23 +151,39 @@ inductive Fortbildung where
   | offen
   deriving DecidableEq, Repr
 
+/-- Das Ergebnis eines Intervalls ohne den Geltungsbeginn. -/
+def fortbildungErgebnis (verband andere : Bool) (gleichwertig grund : Wertung.Wertung) : Fortbildung :=
+  if verband then .erfuellt
+  else
+    match andere, gleichwertig with
+    | true, .ja => .erfuellt
+    | true, .offen => .offen
+    | _, _ =>
+      match grund with
+      | .ja => .naechsteTeilnehmen
+      | .nein => .versaeumt
+      | .offen => .offen
+
+/-- Flacher Ergebnistyp: nur `offen` wird verfeinert. -/
+instance : Verfeinerbar Fortbildung := Verfeinerbar.flach Fortbildung.offen
+
+/-- **Satz (Monotonie):** Verfeinert man Gleichwertigkeit und triftigen Grund, bleibt `offen` oder das Ergebnis ändert sich nicht. -/
+theorem fortbildung_monoton (verband andere : Bool) :
+    Monoton (fun t : Wertung.Wertung × Wertung.Wertung => fortbildungErgebnis verband andere t.1 t.2) := by
+  intro ⟨a, b⟩ ⟨a', b'⟩ ⟨ha, hb⟩
+  change a = .offen ∨ a = a' at ha
+  change b = .offen ∨ b = b' at hb
+  show _ = Fortbildung.offen ∨ _ = _
+  rcases ha with ha | ha <;> rcases hb with hb | hb <;> subst ha <;> subst hb <;> cases verband <;> cases andere <;>
+    (try cases a) <;> (try cases a') <;> (try cases b) <;> (try cases b') <;> first | exact Or.inl rfl | exact Or.inr rfl
+
 /-- § 12 Abs 1 bis 3: Die Pflicht ist durch die Veranstaltung des Verbands oder durch eine gleichwertige andere erfüllt; bei triftigem
 Grund verschiebt sie sich auf die nächste Veranstaltung.
 @key p12/abs1
 @key p12/abs2
 @key p12/abs3 -/
 def fortbildung (stichtag : Datum) (i : Intervall) : Option Fortbildung :=
-  ab stichtag <|
-    if i.verbandsveranstaltung then .erfuellt
-    else
-      match i.andereVeranstaltung, i.gleichwertig with
-      | true, .ja => .erfuellt
-      | true, .offen => .offen
-      | _, _ =>
-        match i.triftigerGrund with
-        | .ja => .naechsteTeilnehmen
-        | .nein => .versaeumt
-        | .offen => .offen
+  ab stichtag (fortbildungErgebnis i.verbandsveranstaltung i.andereVeranstaltung i.gleichwertig i.triftigerGrund)
 
 /-- Ein Intervall ohne jede Teilnahme und ohne Grund. -/
 def beispielIntervall : Intervall :=

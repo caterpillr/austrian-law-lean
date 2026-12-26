@@ -64,6 +64,8 @@ Mitglieder) und VwGH 2002/08/0020 (Sozialversicherung).
 
 ## Nicht modelliert
 
+* Befristete Sonderregeln der Länder zu den Fristen und Sitzungen während der COVID-19-Pandemie (2020 und danach): nicht geprüft und
+  nicht gerechnet; die Fristfunktionen rechnen auch für diese Tage mit den allgemeinen Fristen.
 * Die Sitzaufteilung auf die Wahlparteien und die Wahl (§§ 98 bis 107), die Neuwahl binnen zwei Wochen (§ 115), der Beginn und das Ende der Funktionsperiode (§ 24 Abs 2
   und 3), der Amtsverzicht (§ 111 Abs 1) und die Kundmachung (§ 111 Abs 4, § 112 Abs 4).
 * Der Verlust des Amtes durch Verlust der Wählbarkeit oder nach § 13 Bundes-Gemeindeaufsichtsgesetz (§ 111 Abs 2 und 3 lit a, b, d).

@@ -7,7 +7,7 @@ Geburt bis zur Pension. Das Alter allein genügt oft nicht: Wer etwas darf, muss
 <b>Inoffiziell, keine Rechtsauskunft.</b> Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
 </div>
 
-**Nach Alter:** [Bis 13 (19)](#bis-13-jahre) · [14 (22)](#14-jahre) · [15 bis 17 (35)](#15-bis-17-jahre) · [18 (34)](#18-jahre) · [19 bis 28 (21)](#19-bis-28-jahre) · [Ab 30 (17)](#ab-30-jahren)
+**Nach Alter:** [Bis 13 (19)](#bis-13-jahre) · [14 (22)](#14-jahre) · [15 bis 17 (35)](#15-bis-17-jahre) · [18 (35)](#18-jahre) · [19 bis 28 (21)](#19-bis-28-jahre) · [Ab 30 (17)](#ab-30-jahren)
 
 **Weiter unten:** [Außerdem wissen](#was-sie-auerdem-wissen-sollten) · [Feuerwehr, Jagd, Fischerei](#feuerwehr-jagd-und-fischerei) · [„Mit 18“](#was-heit-mit-18) · [Pensionsalter der Frauen](#regelpensionsalter-der-frauen) · [Alkohol und Tabak](#jugendschutz-alkohol-und-tabak)
 
@@ -127,6 +127,7 @@ Mit 18 sind Sie volljährig; viele Gesetze knüpfen daran an.
 | 18 | Arbeit | Sie können selbst ein Gewerbe anmelden (voll geschäftsfähig). | am Geburtstag | [§ 8 Gewerbeordnung](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40032551/NOR40032551.html) · [Modell](AustrianLawLean/GewO/Voraussetzungen8.lean) |
 | 18 | Arbeit | Frühestens Ernennung zur Beamtin oder zum Beamten im Bundesdienst. | am Geburtstag | [§ 4 Beamten-Dienstrechtsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40185488/NOR40185488.html) · [Modell](AustrianLawLean/BDG/Ernennung.lean) |
 | 18 | Arbeit | Als Wanderführerin oder Wanderführer in Vorarlberg Bergwanderungen führen (außerdem Ausbildung und Anzeige beim Bergführerverband). | am Geburtstag | [§ 23 Vorarlberger Bergführergesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40039724/LVB40039724.html) · [Modell](AustrianLawLean/VbgBergfG/Wanderfuehrer.lean) |
+| 18 | Arbeit | In Salzburg zum Ausbildungslehrgang für Berg- und Schiführer oder Canyoningführer zugelassen werden (außerdem Eignungsprüfung). | am Geburtstag | [§ 9](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40015805/LSB40015805.html) und [§ 10 Salzburger Bergsportführergesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40015806/LSB40015806.html) · [Modell](AustrianLawLean/SbgBSFG/Ausbildung.lean) |
 | 18 | Gesundheit und Körper | Sie dürfen als lebende Person ein Organ spenden. | am Geburtstag | [§ 8 Organtransplantationsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40144657/NOR40144657.html) · [Modell](AustrianLawLean/OTPG/Lebendspende.lean) |
 | 18 | Gesundheit und Körper | Sie können eine Sterbeverfügung errichten (bei schwerer Krankheit und weiteren Voraussetzungen). | am Geburtstag | [§ 6 Sterbeverfügungsgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279540/NOR40279540.html) · [Modell](AustrianLawLean/StVfG/Errichtung.lean) |
 | 18 | Gesundheit und Körper | Samen oder Eizellen für eine andere Person spenden; Eizellen nur vor dem 30. Geburtstag. | am Geburtstag | [§ 2b](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168513/NOR40168513.html) und [§ 13 Fortpflanzungsmedizingesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204956/NOR40204956.html) · [Modell](AustrianLawLean/FMedG/Spende.lean) |
