@@ -69,7 +69,11 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/VersVG/Praemienverzug.lean",
-        "AustrianLawLean/Faelle/UrlaubKreta.lean"
+        "AustrianLawLean/Faelle/UrlaubKreta.lean",
+        "AustrianLawLean/Fragen/VersicherungPraemie.lean"
+      ],
+      "historisch": [
+        "NOR12026456"
       ]
     },
     {
@@ -84,7 +88,12 @@
       "dateien": [
         "AustrianLawLean/VersVG/Praemienverzug.lean",
         "AustrianLawLean/Faelle/UrlaubKreta.lean",
-        "AustrianLawLean/Fragen/VersicherungReise.lean"
+        "AustrianLawLean/Fragen/VersicherungReise.lean",
+        "AustrianLawLean/Fragen/VersicherungPraemie.lean"
+      ],
+      "historisch": [
+        "NOR12026457",
+        "NOR12037673"
       ]
     },
     {
@@ -200,7 +209,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/UGB/SeeversicherungAnzeige.lean"
+        "AustrianLawLean/UGB/SeeversicherungAnzeige.lean",
+        "AustrianLawLean/VersVG/Anzeigepflicht.lean"
       ]
     },
     {
@@ -239,7 +249,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/UGB/SeeversicherungAnzeige.lean"
+        "AustrianLawLean/UGB/SeeversicherungAnzeige.lean",
+        "AustrianLawLean/VersVG/Anzeigepflicht.lean",
+        "AustrianLawLean/Fragen/VersicherungPraemie.lean"
+      ],
+      "historisch": [
+        "NOR12026436"
       ]
     },
     {
@@ -619,6 +634,540 @@
       "dateien": [
         "AustrianLawLean/VersVG/Gesundheitsdaten.lean"
       ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40138456",
+      "hash": "sha256:cdbabbb05a9840637053106bd33a3ad53ecfdda8711f322b864a7b190327bd27",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Anzeigepflicht.lean",
+        "AustrianLawLean/Fragen/VersicherungPraemie.lean"
+      ],
+      "historisch": [
+        "NOR12026431",
+        "NOR12037666"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR12026437",
+      "hash": "sha256:43bdbfef4950c166b8a04da8d4b8f209e73e94d3aa1868a837a79bd3b651a7f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Anzeigepflicht.lean",
+        "AustrianLawLean/Fragen/VersicherungPraemie.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12026434",
+      "hash": "sha256:da573cb90321452bcefc204adbb18f00f1c7ff2c7ef6f9becba76b56708b1dbf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Anzeigepflicht.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12026432",
+      "hash": "sha256:031106c43cb6430f05fece8635228ce3fc2c3b3a9f6dcb60b6a1496c3e824736",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Anzeigepflicht.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40138457",
+      "hash": "sha256:c591e23509dedb105f08de31d1c944404b627499c13e1c4cf0ac822d08757d0c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Anzeigepflicht.lean",
+        "AustrianLawLean/Fragen/VersicherungPraemie.lean"
+      ],
+      "historisch": [
+        "NOR12026433",
+        "NOR12037667"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR12037671",
+      "hash": "sha256:e4a31b285d74815299c77c38520303e379372b9b9279f73808e398ecec82bd1a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gefahrerhoehung.lean",
+        "AustrianLawLean/Fragen/VersicherungPraemie.lean"
+      ],
+      "historisch": [
+        "NOR12026443"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR12026446",
+      "hash": "sha256:65a37b4053abe83087b5d3e3d1a2038ccfbde4a368e13e4c91b87a7f413aefe6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gefahrerhoehung.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR12026439",
+      "hash": "sha256:6bab4c76d70072129dee627f7b9d2dcf38d876715ac16a2cfde78f5b6793839b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gefahrerhoehung.lean",
+        "AustrianLawLean/Fragen/VersicherungPraemie.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR12037669",
+      "hash": "sha256:c4091868fb89e7f8670c8728e02df488142e158e1757bbbe5438caeb61ea5c81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gefahrerhoehung.lean",
+        "AustrianLawLean/Fragen/VersicherungPraemie.lean"
+      ],
+      "historisch": [
+        "NOR12026440"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR12026445",
+      "hash": "sha256:725b61e8341e8c4fd4cf4126d2f80f31a5a6aca15aa3d5a29e7e71de0ea40bd9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gefahrerhoehung.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR12026447",
+      "hash": "sha256:a1c4bc58157575da4cb11ccc7e7984e2122d15cc91bb27d3306fca4a23d6516b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gefahrerhoehung.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR12026441",
+      "hash": "sha256:64270678b085197da6fc2edc12ff7720e173a9e3337ebb675f7a273e3fa79a13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gefahrerhoehung.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR12037670",
+      "hash": "sha256:064c2b3a22aa622009d9c7f6fcd55e516363faa0385bea1f319998a1f0024df3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gefahrerhoehung.lean",
+        "AustrianLawLean/Fragen/VersicherungPraemie.lean"
+      ],
+      "historisch": [
+        "NOR12026442"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "34a",
+      "dokumentnummer": "NOR40138458",
+      "hash": "sha256:ebfe3bc5f6fe96b08e8f915fa50a19849e8303af40386a862942878cf0585a39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gefahrerhoehung.lean"
+      ],
+      "historisch": [
+        "NOR12026450"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR12026444",
+      "hash": "sha256:447021c4acbd7f89d0b5df639cef4e1c48ae287acbca4c5e356ea2293e71946b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gefahrerhoehung.lean",
+        "AustrianLawLean/Fragen/VersicherungPraemie.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR12026438",
+      "hash": "sha256:2e8c00852b025a5ffc49c911f327c8495ec6a6e08a9dc926b42a315b0bf56ab8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gefahrerhoehung.lean",
+        "AustrianLawLean/Fragen/VersicherungPraemie.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR12026449",
+      "hash": "sha256:016021ea14eb8eb69b979dc9290f1428fa685385318acb386e915f4e5f786381",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR12037677",
+      "hash": "sha256:f456b61a2545a18287d549c1ba63198391e6bb276ea0a5d86a00e85a169b08d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Praemie.lean"
+      ],
+      "historisch": [
+        "NOR12026459"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "35b",
+      "dokumentnummer": "NOR12026453",
+      "hash": "sha256:8c24ed67ae29640d06d38ee8e40da7bb2e9f19f9753f8dae55a1dd73c2743f20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Praemie.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "41a",
+      "dokumentnummer": "NOR12026460",
+      "hash": "sha256:807f9b626a7934365e92e6ba9e00ffe5b5aac19590895e0b01ce4a5de6e8b423",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Praemie.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40138460",
+      "hash": "sha256:6f8ab8455ba8d2156969aa80500f9841bda50b5c5fd18d7a5a25a25e35eaa774",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Praemie.lean"
+      ],
+      "historisch": [
+        "NOR12026455"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40138459",
+      "hash": "sha256:836e0d960aef0632f17bbb42ebf37f8688859c1d75b979c75369c11467f0e841",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Praemie.lean"
+      ],
+      "historisch": [
+        "NOR12026451"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "35a",
+      "dokumentnummer": "NOR12026452",
+      "hash": "sha256:98d778f300e4b40024cc3c32533c43d6e21f56bfe16dd011d9bc94b395e703e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Praemie.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40144619",
+      "hash": "sha256:24fec5fd5516d6d4378ca9038aa524268e23792dfb149a88e92c433aa219acea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Praemie.lean",
+        "AustrianLawLean/Fragen/VersicherungPraemie.lean"
+      ],
+      "historisch": [
+        "NOR12026454"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR12037676",
+      "hash": "sha256:43369f400458f0fdc124d273b18dc2f5ee16e212272f8bf1cc16218c4c8811ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Praemie.lean"
+      ],
+      "historisch": [
+        "NOR12026458"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "41b",
+      "dokumentnummer": "NOR40200726",
+      "hash": "sha256:b5039094e23531fdd36488f40678bc40a16b82862ad3b1f72f7ba463a5118f6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Praemie.lean",
+        "AustrianLawLean/Fragen/VersicherungPraemie.lean"
+      ],
+      "historisch": [
+        "NOR12037678",
+        "NOR40144620"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR12026461",
+      "hash": "sha256:82206776104d7707bcba355a2fe15819021600289b2f8bba3849a2906abc3e66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Praemie.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "39a",
+      "dokumentnummer": "NOR40022166",
+      "hash": "sha256:745dae57e4cfc4773772954cbcdb4943e8b0ccea3cdd0d503b0e50aa9bb0dde8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Praemienverzug.lean",
+        "AustrianLawLean/Fragen/VersicherungPraemie.lean"
+      ],
+      "historisch": [
+        "NOR12037675"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40200789",
+      "hash": "sha256:dca254467bccaea3892c08a1729717b92c85015d599cb7b67bebc54868dfbcfd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Fragen/VersicherungPraemie.lean",
+        "AustrianLawLean/VersVG/Vertreter.lean"
+      ],
+      "historisch": [
+        "NOR12026463",
+        "NOR12037681"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40200788",
+      "hash": "sha256:1f8f6921ad5540b0e756b9739e782bd0f83c9c49d4a177b107fd75a44707e61e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Fragen/VersicherungPraemie.lean",
+        "AustrianLawLean/VersVG/Vertreter.lean"
+      ],
+      "historisch": [
+        "NOR12026462",
+        "NOR12037679",
+        "NOR40058545",
+        "NOR40118690",
+        "NOR40119967",
+        "NOR40138461",
+        "NOR40200813"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40200791",
+      "hash": "sha256:aee70aa78765ef7b615112c581bcef002beb8c314a774c60bb91ee3949fa6f76",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Vertreter.lean"
+      ],
+      "historisch": [
+        "NOR12026466",
+        "NOR12037682"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40200792",
+      "hash": "sha256:5167c5c7b227f0fdcd6a580bbd773119451b10f96c9c137ff792f69d632548f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Vertreter.lean"
+      ],
+      "historisch": [
+        "NOR12026467"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40200790",
+      "hash": "sha256:c58a9a79168dc24c96bb4276b59cc50e34870c0c1f8c32e51950a93c37cb963b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Fragen/VersicherungPraemie.lean",
+        "AustrianLawLean/VersVG/Vertreter.lean"
+      ],
+      "historisch": [
+        "NOR12026464",
+        "NOR40200814"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "43a",
+      "dokumentnummer": "NOR12037680",
+      "dateien": [
+        "AustrianLawLean/VersVG/Vertreter.lean"
+      ],
+      "notiz": "außer Kraft mit 30. 9. 2018 (§ 191c Abs 19); jetzt § 44 Abs 1",
+      "ausser_kraft": "2018-09-30"
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR12026465",
+      "dateien": [
+        "AustrianLawLean/VersVG/Vertreter.lean"
+      ],
+      "notiz": "außer Kraft mit 30. 9. 2018 (§ 191c Abs 19), ohne Nachfolger",
+      "ausser_kraft": "2018-09-30"
     }
   ],
   "judikatur": [
@@ -852,6 +1401,318 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/VersVG/Gesundheitsdaten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §16",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Anzeigepflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §17",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Anzeigepflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §18",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Anzeigepflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §19",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Anzeigepflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §20",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Anzeigepflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §21",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Anzeigepflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §22",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Anzeigepflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §23",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gefahrerhoehung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §24",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gefahrerhoehung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §25",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gefahrerhoehung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §26",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gefahrerhoehung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §27",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gefahrerhoehung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §28",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gefahrerhoehung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §29",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gefahrerhoehung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §30",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gefahrerhoehung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §31",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gefahrerhoehung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §32",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gefahrerhoehung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §34a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Gefahrerhoehung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §33",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Anzeige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §34",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Anzeige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §35",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Praemie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §35a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Praemie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §35b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Praemie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §36",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Praemie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §37",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Praemie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §40",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Praemie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §41",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Praemie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §41a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Praemie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §41b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Praemie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §42",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Praemie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §38",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Praemienverzug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §39a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Praemienverzug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §43",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Vertreter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §44",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Vertreter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §45",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Vertreter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §47",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Vertreter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §48",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Vertreter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §43a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Vertreter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §46",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Vertreter.lean"
       ]
     }
   ]
