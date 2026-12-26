@@ -95,10 +95,10 @@ theorem frage_begleitgebuehr :
 open AustrianLawLean.TirKAG.Betrieb in
 /-- **Frage:** Eine private Klinik in Tirol will im Juni 2026 schließen. Reicht die Anzeige an die Landesregierung am 2. März?
     **Antwort:** Ja, wenn die Auflassung frühestens am 2. Juni 2026 beginnt: Die Auflassung ist drei Monate vorher anzuzeigen
-    (§ 59 lit f Tir KAG). Beginnt sie am 1. Juni, ist die Anzeige zu spät. -/
+    (§ 59 lit f Tir KAG). Eine Anzeige erst am 3. März wäre für den 2. Juni zu spät. -/
 theorem frage_privatklinik :
-    anzeigeRechtzeitig .auflassung ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = .ja ∧
-      anzeigeRechtzeitig .auflassung ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ = .nein := by
+    anzeigeRechtzeitig .auflassung ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ kalender2026 = .ja ∧
+      anzeigeRechtzeitig .auflassung ⟨2026, 3, 3⟩ ⟨2026, 6, 2⟩ kalender2026 = .nein := by
   decide +kernel
 
 end AustrianLawLean.Fragen.KrankenanstaltenTirol

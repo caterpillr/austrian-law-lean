@@ -239,16 +239,19 @@ theorem rueckstandsausweis_grenze :
       rueckstandsausweisZulaessig .oeffentlich ⟨2019, 3, 2⟩ ⟨2026, 3, 31⟩ false = .offen := by
   decide +kernel
 
-/-- § 43 Abs 4: Ob der Einspruch am Tag `tag` rechtzeitig ist (Zustellung des Rückstandsausweises am `zustellung`).
+/-- § 43 Abs 4: Ob der Einspruch am Tag `tag` rechtzeitig ist (Zustellung des Rückstandsausweises am `zustellung`). Berührt die Frist die Zeit vom 22. März bis 30. April 2020, ist das Ergebnis
+`offen`: Ob die COVID-19-Unterbrechung verwaltungsrechtlicher Fristen für den Einspruch an die Anstalt galt, ist nicht geprüft.
 @key 20000190/p43/abs4 -/
 def einspruchRechtzeitig (art : Anstaltsart) (zustellung tag : Datum) (k : Fristkalender) : Wertung :=
-  if Datum.lt zustellung stichtagAb || !auchGemeinnuetzig art then .offen else handlungRechtzeitig (Datum.plusTage zustellung 14) tag none k
+  if Datum.lt zustellung stichtagAb || !auchGemeinnuetzig art then .offen else if Datum.le ⟨2020, 3, 22⟩ (Datum.plusTage zustellung 14) && Datum.le zustellung ⟨2020, 4, 30⟩ then .offen
+  else handlungRechtzeitig (Datum.plusTage zustellung 14) tag none k
 
 theorem einspruch_grenze_tir :
     einspruchRechtzeitig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ kalender2026 = .ja ∧
       einspruchRechtzeitig .oeffentlich ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ kalender2026 = .nein ∧
       einspruchRechtzeitig .oeffentlich ⟨2026, 3, 7⟩ ⟨2026, 3, 23⟩ kalender2026 = .offen ∧
-      einspruchRechtzeitig .oeffentlich ⟨2019, 3, 2⟩ ⟨2019, 3, 5⟩ kalender2026 = .offen := by
+      einspruchRechtzeitig .oeffentlich ⟨2019, 3, 2⟩ ⟨2019, 3, 5⟩ kalender2026 = .offen ∧
+      einspruchRechtzeitig .oeffentlich ⟨2020, 3, 16⟩ ⟨2020, 3, 20⟩ kalender2026 = .offen := by
   decide +kernel
 
 /-- § 43 Abs 1 und 7: Ob Rückstände gegen den `patient` mit Rückstandsausweis (Verwaltungsweg) oder gegen eine andere Person

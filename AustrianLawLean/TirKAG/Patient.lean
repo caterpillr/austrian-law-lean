@@ -1,4 +1,5 @@
 import AustrianLawLean.SKAG.Patient
+import AustrianLawLean.SKAG.Gebuehren
 
 /-!
 # Tiroler Krankenanstaltengesetz: Aufnahme, Entlassung, Krankengeschichte, Obduktion, Ambulanz (§§ 15, 33 bis 38 Tir KAG)
@@ -98,6 +99,8 @@ namespace AustrianLawLean.TirKAG.Patient
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Krankenanstalten
+open AustrianLawLean.Grundlagen.Fristende
+open AustrianLawLean.SKAG.Gebuehren (handlungRechtzeitig)
 open AustrianLawLean.SKAG.Patient
 
 /-- Ab diesem Tag rechnen die Funktionen. -/
@@ -380,21 +383,25 @@ theorem ambulanz_faelle_tir :
       ambulantZuBehandeln ⟨2026, 1, 7⟩ false .ersteHilfe = .offen ∧ ambulantZuBehandeln ⟨2019, 1, 7⟩ true .ersteHilfe = .offen := by
   decide +kernel
 
-/-- § 38 Abs 5: Beginn angezeigter Behandlungen außerhalb der Anstalt. `tage`: Tage seit dem Einlangen der Anzeige; `untersagt`: die
-Landesregierung hat untersagt. Binnen sechs Wochen (42 Tage) kann noch untersagt werden; erst danach ist der Beginn gedeckt (*Lesart*:
-der Wortlaut ‚kann begonnen werden, soweit dies ... nicht binnen sechs Wochen ... untersagt wird‘ lässt auch den Beginn vor Fristende
-zu, deshalb dort `offen`).
+/-- § 38 Abs 5: Beginn angezeigter Behandlungen außerhalb der Anstalt am Tag `beginn`, nach Anzeige mit Einlangen am `einlangen`;
+`untersagt`: die Landesregierung hat untersagt. Binnen sechs Wochen (42 Tage) kann noch untersagt werden; erst danach ist der Beginn
+gedeckt (*Lesart*: der Wortlaut ‚kann begonnen werden, soweit dies ... nicht binnen sechs Wochen ... untersagt wird‘ lässt auch den
+Beginn vor Fristende zu, deshalb dort `offen`). Fällt der 42. Tag auf einen freien Tag, ist auch die Zeit bis nach dem verschobenen
+Tag `offen`.
 @key 20000190/p38/abs5
 @key 20000190/p59/lite -/
-def beginnAusserhalb (stichtag : Datum) (angezeigt untersagt : Bool) (tage : Nat) : Wertung :=
-  if Datum.lt stichtag stichtagAb then .offen
+def beginnAusserhalb (angezeigt untersagt : Bool) (einlangen beginn : Datum) (k : Fristkalender) : Wertung :=
+  if Datum.lt einlangen stichtagAb then .offen
   else if !angezeigt || untersagt then .nein
-  else if 42 < tage then .ja else .offen
+  else if handlungRechtzeitig (Datum.plusTage einlangen 42) beginn none k == .nein then .ja else .offen
 
 theorem beginn_ausserhalb_faelle :
-    beginnAusserhalb ⟨2026, 1, 7⟩ true false 42 = .offen ∧ beginnAusserhalb ⟨2026, 1, 7⟩ true false 43 = .ja ∧
-      beginnAusserhalb ⟨2026, 1, 7⟩ false false 100 = .nein ∧ beginnAusserhalb ⟨2026, 1, 7⟩ true true 100 = .nein ∧
-      beginnAusserhalb ⟨2019, 1, 7⟩ true false 100 = .offen := by
+    beginnAusserhalb true false ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ kalender2026 = .offen ∧
+      beginnAusserhalb true false ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ kalender2026 = .ja ∧
+      beginnAusserhalb true false ⟨2026, 2, 28⟩ ⟨2026, 4, 13⟩ kalender2026 = .offen ∧
+      beginnAusserhalb false false ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ kalender2026 = .nein ∧
+      beginnAusserhalb true true ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ kalender2026 = .nein ∧
+      beginnAusserhalb true false ⟨2019, 1, 7⟩ ⟨2019, 6, 1⟩ kalender2026 = .offen := by
   decide +kernel
 
 end AustrianLawLean.TirKAG.Patient
