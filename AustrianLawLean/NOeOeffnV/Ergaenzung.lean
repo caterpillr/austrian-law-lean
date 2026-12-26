@@ -43,6 +43,10 @@ Die Funktionen rechnen ab dem 1. Jänner 2015 (ältester im RIS erfasster Stand 
 3. **§ 4 Z 1:** ‚während der dort genannten Zeiträume‘ sind die Samstagszeiten nach 18.00 Uhr des § 3 Abs 1
    (`NOeOeffnV.samstagP3Erlaubt`, ab dem 30. Dezember 2023).
 
+## Rechtsprechung
+
+Abfrage im RIS (Vwgh und Justiz, Rechtssätze) zu ‚Gesamtoffenhaltezeit‘ am 26. Dezember 2026: 0 Treffer.
+
 ## Spannungen
 
 Zur Einrechnung der Zeiten ab 5 Uhr in die 72 Stunden (§ 2 Abs 6 gegen ErläutRV 140 BlgNR XXIII. GP) siehe
@@ -122,7 +126,7 @@ def wochengrenze (g : Geschaeft) (woche : List Oeffnung) : Wertung :=
 inductive Fall where
   /-- Z 1: eine Verkaufsstelle des § 3 Abs 1 Z 1 bis 4 (Lage wie in `NOeOeffnV.Offenhaltezeiten`). -/
   | ortParagraph3 (lage : NOeOeffnV.Lage)
-  /-- Z 2: ortsansässige Verkaufsstelle bei einem Markt. `inListe`: die Katastralgemeinde ist aufgezählt. -/
+  /-- Z 2: ortsansässige Verkaufsstelle bei einem Markt. `inListe`: die Katastralgemeinde ist aufgezählt, ohne Sonderbedingung (Gloggnitz und Melk haben eigene Fälle). -/
   | markt (inListe ortsansaessig marktWaren waehrendMarkt : Bool)
   /-- Z 2, Gloggnitz: „nur während des Jahrmarktes am Sonntag des Christkönigsfestes“. -/
   | gloggnitz (ortsansaessig marktWaren waehrendMarkt christkoenigSonntag : Bool)
@@ -152,9 +156,10 @@ def fallErfuellt (d : Datum) (t : Uhrzeit) : Fall → Bool
         && Uhrzeit.zwischen (Uhrzeit.um 9 0) (Uhrzeit.um 17 0) t
 
 /-- § 4: Lässt die Verordnung die Beschäftigung zu? `nein` heißt: nicht nach § 4 (andere Ausnahmen des
-    Arbeitsruhegesetzes bleiben ungeprüft); `offen` vor 2015. -/
+    Arbeitsruhegesetzes bleiben ungeprüft); `offen` vor 2015 und für Z 1 vor dem 30. Dezember 2023, weil die frühere
+    Fassung des § 3 nicht gelesen ist. -/
 def nachPara4Zugelassen (jugendlich : Bool) (d : Datum) (t : Uhrzeit) (f : Fall) : Wertung :=
-  if !(giltAb d) then .offen
+  if !(giltAb d) || ((match f with | .ortParagraph3 _ => true | _ => false) && !(NOeOeffnV.giltP3 d)) then .offen
   else if !jugendlich && fallErfuellt d t f then .ja else .nein
 
 /-! ## Strafen (§ 6) -/
@@ -174,7 +179,7 @@ def strafnorm (d : Datum) (v : Verstoss) : Option OeZG.Offenhaltezeiten.Strafnor
 
 /-! ## Beispiele und Sätze -/
 
-/-- Die ÖZG-Zeiten zählen auch in Niederösterreich: die sicheren Minuten sind nie weniger als die des Gesetzes. -/
+/-- Montag bis Freitag zählen in Niederösterreich sicher nie weniger Minuten als nach dem Gesetz. -/
 theorem noe_sicher_ge_gesetzlich (g : Geschaeft) (o : Oeffnung)
     (h : OeZG.Offenhaltezeiten.tagesart o.tag = .montagBisFreitag) : gesetzlich (ware g) o ≤ sicher g o := by
   have h1 : OeZG.Offenhaltezeiten.werktagEnde = 21 * 60 := rfl
@@ -242,6 +247,10 @@ example : nachPara4Zugelassen false ⟨2026, 12, 19⟩ (Uhrzeit.um 19 30)
     ∧ nachPara4Zugelassen false ⟨2026, 12, 19⟩ (Uhrzeit.um 19 31)
       (.ortParagraph3 { NOeOeffnV.beispielLaden with ort := .campingplatz }) = .nein := by
   decide +kernel
+
+/-- Z 1 vor dem 30. Dezember 2023: `offen`. -/
+example : nachPara4Zugelassen false ⟨2022, 6, 18⟩ (Uhrzeit.um 19 0)
+    (.ortParagraph3 { NOeOeffnV.beispielLaden with ort := .campingplatz }) = .offen := by decide +kernel
 
 /-- § 6: Offenhalten wird nach der GewO bestraft, die Beschäftigung nach § 27 ARG. -/
 example : strafnorm ⟨2026, 12, 20⟩ .offenhalten = some .gewO

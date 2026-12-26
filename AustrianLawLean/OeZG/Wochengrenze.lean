@@ -41,6 +41,15 @@ Minuten überschreiten sie. Sonst `offen`.
 3. **Untere Summe:** Die Zeiten „gemäß Abs. 1 und 2“ werden wie in `OeZG.Offenhaltezeiten.anrechenbar` gerechnet (Montag bis
    Freitag 6 bis 21 Uhr, Samstag 6 bis 18 Uhr, Bäckereien ab 5.30 Uhr). Am 24. und 31. Dezember zählt die untere Summe
    nur die Zeit von 6 bis 14 Uhr und 6 bis 17 Uhr, die nach § 6 ÖZG jedes Geschäft offen haben darf.
+   Dass sie jedenfalls zählen, ist eine Lesart (§ 6 ist nicht „Abs. 1 und 2“); Gegenlesart: Diese Tage zählen nur
+   in die obere Summe.
+4. **Gewöhnliche Verkaufsstelle:** Die Grenze wird nur für Verkaufsstellen gerechnet, die den allgemeinen Zeiten
+   unterliegen. Für Verkaufsstellen nach § 7 ÖZG (Bahnhöfe, Flughäfen, Theater, Messen und dergleichen) und nach
+   Landesregeln mit eigenen Zeiten (etwa § 4 der Salzburger Verordnung) ist ein `nein` nicht gemeint.
+
+## Rechtsprechung
+
+Abfrage im RIS (Vwgh und Justiz, Rechtssätze) zu ‚Gesamtoffenhaltezeit‘ am 26. Dezember 2026: 0 Treffer.
 
 ## Nicht modelliert
 

@@ -34,6 +34,10 @@ frühere Tage gibt das Modell `offen`.
 2. **Was sicher zählt:** die Zeiten „gemäß Abs. 1 und 2“ des ÖZG (`OeZG.Wochengrenze`), auch die weiter reichenden
    Werktagsstunden des ÖZG, die die Verordnung enger zieht (Lesart wie in `VbgOeffnV.Offenhaltezeiten`).
 
+## Rechtsprechung
+
+Abfrage im RIS (Vwgh und Justiz, Rechtssätze) zu ‚Gesamtoffenhaltezeit‘ am 26. Dezember 2026: 0 Treffer.
+
 ## Befunde
 
 * Kerngebiet oder nicht, Süßwaren oder Mode: die Zahl ist überall 72 Stunden; verschieden ist nur die Grundlage
