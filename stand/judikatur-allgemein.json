@@ -2099,6 +2099,14 @@
       "dateien": [
         "AustrianLawLean/StmkLBG/Grab.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Vlbg WBFG §15",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VbgWBFG/Antragsberechtigung.lean"
+      ]
     }
   ]
 }

@@ -2219,6 +2219,7 @@ import AustrianLawLean.Fragen.WildschadenWest
 import AustrianLawLean.Fragen.Windkraftabgabe
 import AustrianLawLean.Fragen.WMGMindeststandards
 import AustrianLawLean.Fragen.WMGZeitreihe
+import AustrianLawLean.Fragen.WohnbauAusnahmen
 import AustrianLawLean.Fragen.WohnbauBestand
 import AustrianLawLean.Fragen.Wohnbaufoerderung
 import AustrianLawLean.Fragen.WohnbaufoerderungLaender
@@ -3161,6 +3162,7 @@ import AustrianLawLean.KtnVbegG.Volksbegehren
 import AustrianLawLean.KtnVergRSG.Nachpruefung
 import AustrianLawLean.KtnWBFG.Foerderungswerber
 import AustrianLawLean.KtnWBFG.Kuendigung
+import AustrianLawLean.KtnWBFG.Nutzung
 import AustrianLawLean.KtnWBFG.Rueckzahlung
 import AustrianLawLean.LAG.Abfertigung
 import AustrianLawLean.LAG.Arbeitszeit
@@ -4457,7 +4459,9 @@ import AustrianLawLean.TirVAG.Veranstalter
 import AustrianLawLean.TirWFG.Beihilfe
 import AustrianLawLean.TirWFG.Eigentum
 import AustrianLawLean.TirWFG.Foerderungswerber
+import AustrianLawLean.TirWFG.Gleichstellung
 import AustrianLawLean.TirWFG.Kuendigung
+import AustrianLawLean.TirWFG.Nutzung
 import AustrianLawLean.TJG.Aufenthalt
 import AustrianLawLean.TJG.Querschnitt
 import AustrianLawLean.TKBG.Besuchsausnahmen
@@ -4880,6 +4884,7 @@ import AustrianLawLean.VbgStrG.Wegefreiheit
 import AustrianLawLean.VbgVAG.Bewilligung
 import AustrianLawLean.VbgVAG.Pflichten
 import AustrianLawLean.VbgVergNG.Nachpruefung
+import AustrianLawLean.VbgWBFG.Antragsberechtigung
 import AustrianLawLean.VbgWBFG.Foerderungswerber
 import AustrianLawLean.VbgWBFG.Rueckforderung
 import AustrianLawLean.VbVG.AllgemeineStrafgesetze
