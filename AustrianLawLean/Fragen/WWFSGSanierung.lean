@@ -6,7 +6,8 @@ import AustrianLawLean.WWFSG.Sanierung
 # Fragen zu Begriffen, Neubauförderung und Wohnhaussanierung nach dem WWFSG
 
 Beispielfragen an die Module `WWFSG/Grundbegriffe`, `WWFSG/Neubau` und `WWFSG/Sanierung`. Die Antworten gelten für das Wiener
-Gesetz in der Fassung vom 26. Dezember 2026, ohne Übergangsbestimmungen. Keine Rechtsauskunft. Siehe README.
+Gesetz in der Fassung vom 26. Dezember 2026 und für Förderungen, die noch nicht oder erst unter dieser Fassung
+zugesichert sind. Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.WWFSGSanierung

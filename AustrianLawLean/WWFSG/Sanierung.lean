@@ -8,8 +8,7 @@ import AustrianLawLean.Grundlagen.Fristende
 Fassung: RIS, Landesrecht Wien, geltende Fassung am 26. Dezember 2026, CC BY 4.0. Wiener Wohnbauförderungs- und
 Wohnhaussanierungsgesetz (WWFSG; Gesetzesnummer 20000049) § 33 (`LWI40017130`, ab 1. Jänner 2025), § 34 (`LWI40016722`, ab
 1. März 2024), § 35 (`LWI40017131`, ab 1. Jänner 2025), § 36 (`LWI40016724`), § 38 (`LWI40016726`), § 39 (`LWI40016727`), § 41
-(`LWI40001216`), § 44 (`LWI40016728`), § 46 (`LWI40001221`), § 53 (`LWI40016687`), § 56 (`LWI40001232`), § 58
-(`LWI40016730`), § 59 (`LWI40001235`).
+(`LWI40001216`), § 44 (`LWI40016728`), § 46 (`LWI40001221`), § 53 (`LWI40016687`), § 56 (`LWI40001232`), § 59 (`LWI40001235`).
 
 Zitate:
 * **§ 33 Abs 3 Z 1 WWFSG (Auszug):** „Gebäude, die zu mehr als der Hälfte im Eigentum des Bundes, eines Landes oder eines
@@ -43,10 +42,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 § 33 Abs 3 Z 4 (fossile Heizkessel) und § 35 in dieser Fassung (mit Eigentümergemeinschaft) gelten ab 1. Jänner 2025; § 34, § 36,
-§ 38, § 39, § 44, § 53 und § 58 ab 1. März 2024 (davor nannte § 39 Abs 1 zehn Jahre, bei Aufzügen und Komfortmaßnahmen fünf, und
+§ 38, § 39, § 44 und § 53 ab 1. März 2024 (davor nannte § 39 Abs 1 zehn Jahre, bei Aufzügen und Komfortmaßnahmen fünf, und
 Abs 2 einen Eigenanteil). Funktionen, deren Regel sich geändert hat, nehmen einen Tag und geben davor `none`. § 41, § 46, § 56 und
-§ 59 lauten seit 2014 gleich. Die Übergangsbestimmungen der ändernden Landesgesetzblätter sind nicht gelesen: Für Ansuchen, die
-vor dem Inkrafttreten eingebracht oder zugesichert wurden, kann die alte Fassung gelten.
+§ 59 lauten seit 2014 gleich. 
+
+**Übergangsrecht:** LGBl. für Wien Nr. 42/2024 Art. II Abs 2 lautet: ‚Für alle zum Zeitpunkt des Inkrafttretens bereits
+zugesicherten Förderungen gelten die bisherigen gesetzlichen Bestimmungen.‘ (Inkrafttreten 1. Jänner 2025; Wortlaut übernommen
+aus der Prüfung zu `WWFSG/Darlehenskuendigung`, hier nicht selbst nachgelesen.) Der Tag `zusicherung` ist deshalb der Tag der
+Förderungszusicherung, ohne Zusicherung der Tag der Beurteilung. Die Übergangsbestimmungen der Novelle zum 1. März 2024 sind nicht gelesen: Für davor eingebrachte oder
+zugesicherte Förderungen kann die alte Fassung gelten.
 
 ## Rechtsprechung
 
@@ -108,8 +112,8 @@ structure Ausschlusslage where
   deriving Repr
 
 /-- § 33 Abs 3 Z 1, 3, 4: Ist von der Förderung ausgeschlossen? `none` vor 2025 (Z 4 gibt es erst seither). -/
-def ausgeschlossen (tag : Datum) (l : Ausschlusslage) : Option Wertung :=
-  if Datum.lt tag inkraft2025 then none
+def ausgeschlossen (zusicherung : Datum) (l : Ausschlusslage) : Option Wertung :=
+  if Datum.lt zusicherung inkraft2025 then none
   else some (Wertung.oder (Wertung.ofBool ((l.oeffentlicheMehrheit && !l.vomWohnungsinhaber) || l.fossilerKessel))
     (Wertung.nicht l.dringendesWohnbeduerfnis))
 
@@ -187,8 +191,8 @@ inductive Antragsteller where
 
 /-- § 35: Kommt der Antragsteller für die Maßnahme in Frage? Innerhalb von Wohnungen dürfen die Personen der Z 2 nur bei
     Sockelsanierung, Energiesystem oder Schallschutzfenstern; Z 6 (Unternehmen) ist ohne Ortsangabe. `none` vor 2025. -/
-def werberZulaessig (tag : Datum) (ort : Ort) (a : Antragsteller) (sockelOderEnergieOderSchallfenster : Bool) : Option Bool :=
-  if Datum.lt tag inkraft2025 then none
+def werberZulaessig (zusicherung : Datum) (ort : Ort) (a : Antragsteller) (sockelOderEnergieOderSchallfenster : Bool) : Option Bool :=
+  if Datum.lt zusicherung inkraft2025 then none
   else some (match a with
     | .liegenschaftseigentuemer | .bauberechtigter | .verwalter =>
         ort == .gebaeude || (ort == .wohnung && sockelOderEnergieOderSchallfenster)
