@@ -55,6 +55,9 @@ Abs 5 Z 5 werden wie jene der §§ 222 und 223 gerechnet (`ArbVG.SeBeschluesse22
 
 **Richtlinie.** Art 7 und der Anhang der Richtlinie 2001/86/EG (über CELLAR gelesen).
 
+**Geltungsbereich.** §§ 232 Abs 1 und 233 bis 243 regeln den SE-Betriebsrat kraft Gesetzes. Für einen vereinbarten SE-Betriebsrat
+(§§ 230, 231) gelten sie nur, wenn die Vereinbarung es anordnet (§ 232 Abs 2).
+
 ## Spannungen
 
 ### Überprüfung nach fünf statt nach vier Jahren
@@ -73,7 +76,16 @@ Abs 5 Z 5 werden wie jene der §§ 222 und 223 gerechnet (`ArbVG.SeBeschluesse22
 
 **Richtlinie:** Art 7 Abs 1 Buchstabe b der Richtlinie 2001/86/EG verlangt dafür auch, dass das ‚zuständige Organ jeder der beteiligten Gesellschaften der Anwendung der Auffangregelung auf die SE und damit der Fortsetzung des Verfahrens zur Eintragung der SE zugestimmt hat‘.
 
-**Modell:** folgt § 232; die Zustimmung zur Fortsetzung ist keine Voraussetzung (`arbvg_se_kraft_gesetzes`). Ein österreichisches SE-Gesetz wurde nicht geprüft.
+**Modell:** folgt § 232; die Zustimmung zur Fortsetzung ist keine Voraussetzung (`ArbVG.SeBetriebsrat232.arbvg_se_kraft_gesetzes`). Ein österreichisches SE-Gesetz wurde nicht geprüft.
+
+### Wer ohne Betriebsrat in den SE-Betriebsrat kommt (§ 234 mit § 218 Abs 3a)
+**Art:** Unionsrecht
+
+**Wortlaut:** § 234 Abs 1: „Die Entsendung der österreichischen Mitglieder des SE-Betriebsrates erfolgt gemäß den §§ 217 und 218; dies jedoch mit der Maßgabe, dass die Entsendung von Vertretern der zuständigen freiwilligen Berufsvereinigung nur zulässig ist, sofern diese Betriebsratsmitglieder gemäß § 53 Abs. 4 sind.“ Ohne Betriebsrat in Österreich entsendet nach § 218 Abs 3a die gesetzliche Interessenvertretung; § 217 Abs 1 kennt aber nur Betriebsratsmitglieder und Leute der Berufsvereinigung, und Betriebsratsmitglieder gibt es dann nicht.
+
+**Richtlinie:** Anhang Teil 1 Buchstabe a der Richtlinie 2001/86/EG: Das Vertretungsorgan setzt sich aus Arbeitnehmern zusammen, ‚die von den Arbeitnehmervertretern aus ihrer Mitte oder, in Ermangelung solcher Vertreter, von der Gesamtheit der Arbeitnehmer gewählt oder bestellt werden‘.
+
+**Modell:** lässt ohne jeden österreichischen Betriebsrat offen, wer entsendet werden kann (`ArbVG.SeBetriebsrat232.arbvg_se_entsendbar_ohne_betriebsrat`), ebenso wie beim Europäischen Betriebsrat (§ 193).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -86,17 +98,23 @@ Abs 5 Z 5 werden wie jene der §§ 222 und 223 gerechnet (`ArbVG.SeBeschluesse22
 * **Zwei Redaktionsversehen im Bundesgesetzblatt.** § 237 Abs 2 Z 3 ArbVG nennt den ‚Europäischen Betriebsrat‘, § 237 Abs 6
   verweist auf ‚Abs. 4 Z 2 bis 5‘, gemeint wohl Abs 5. Beides steht so auch in BGBl. I Nr. 82/2004 (authentisches PDF,
   geprüft).
+* **Ohne Betriebsrat ist offen, wer kommt (`arbvg_se_entsendbar_ohne_betriebsrat`).** Zum SE-Betriebsrat kraft Gesetzes dürfen
+  Gewerkschafter nur mit eigenem Betriebsratsmandat entsendet werden.
 * **Überprüfung erst nach fünf Jahren (`arbvg_se_ueberpruefung_fuenf_jahre`).** Die Richtlinie 2001/86/EG nennt vier.
 * **Nach gescheiterten Verhandlungen entsteht der SE-Betriebsrat von selbst (`arbvg_se_kraft_gesetzes`).** Außer das
   Verhandlungsgremium hat den Abbruch beschlossen.
 
-**Annahmen:** Die Tätigkeitsdauer endet als Zeitablauf am rechnerischen Tag. § 170 Abs 1 ArbVG (Verlängerung 2020) spricht von
+**Annahmen:** Die Tätigkeitsdauer endet als Zeitablauf am rechnerischen Tag. § 170 Abs 1 ArbVG nennt den Zeitraum 16. März bis
+31. Oktober 2020; BGBl. II Nr. 460/2020 hat den Endtermin auf den 31. Dezember 2020 verlängert. § 170 Abs 1 (Verlängerung 2020) spricht von
 Organen der betrieblichen Interessenvertretung, die ‚gewählt‘ werden; der SE-Betriebsrat wird entsendet. Ob er erfasst ist, sagt
 der Text nicht, daher gibt das Modell für ein Ende zwischen 16. März und 31. Dezember 2020 `offen` (die Verlängerung selbst
 rechnet Paket 2 für andere Organe). ‚Mehrheitsbeschluss‘ zum Rücktritt folgt § 235 Abs 4 (Lesart).
 
 ## Nicht modelliert
 
+* @nicht-modelliert p237@NOR40188844/abs5: Die Endgründe sind Eingaben (`BrMitgliedEnde`); die Nachbesetzung (Abs 6) rechnet
+  `seBrNachbesetzung`, die Abberufungspflicht der Z 3 wirkt wie die Abberufung, die Klagefrist der Z 5 rechnet
+  `ArbVG.SeBeschluesse221.seKlageEnde`.
 * @nicht-modelliert p233/abs1/satz2: Verweis auf § 215 Abs 3 bis 5 (Informationen, Stichtag, Verständigung), modelliert in
   `ArbVG.SeSitze215`.
 * @nicht-modelliert p237@NOR40053890/abs2: Vorfassung bis 2016; wortgleich mit der geltenden Fassung.
@@ -109,20 +127,23 @@ rechnet Paket 2 für andere Organe). ‚Mehrheitsbeschluss‘ zum Rücktritt fol
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 232 bis 234, 237, 243 ArbVG (SE-Betriebsrat kraft Gesetzes: Entstehung, Sitze, Entsendung, Dauer, Klagen, Überprüfung nach fünf Jahren) | `arbvg_se_kraft_gesetzes`, `arbvg_se_br_dauer`, `arbvg_se_ueberpruefung_fuenf_jahre`
+-- Modultabelle: §§ 232 bis 234, 237, 243 ArbVG (SE-Betriebsrat kraft Gesetzes: Entstehung, Sitze, Entsendung, Dauer, Klagen, Überprüfung nach fünf Jahren) | `arbvg_se_kraft_gesetzes`, `arbvg_se_br_dauer`, `arbvg_se_ueberpruefung_fuenf_jahre`, `arbvg_se_entsendbar_ohne_betriebsrat`
 
 namespace AustrianLawLean.ArbVG.SeBetriebsrat232
 
-open AustrianLawLean.ArbVG.SeSitze215 (seSitzeJeStaat)
+open AustrianLawLean.ArbVG.SeSitze215 (seSitzeJeStaat seSitzeGeaendert Staatenzahlen)
+open AustrianLawLean.ArbVG.SeGeltung208 (seGeltungAb)
+open AustrianLawLean.ArbVG.SeBeschluesse221 (seDrittesHauptstueckAusgeschlossen)
 open AustrianLawLean.ArbVG.SeBefugnisse235 (seBrBeschluss)
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 
-/-- **§ 232 Abs 1:** Ist ein SE-Betriebsrat kraft Gesetzes zu errichten? Vereinbart, oder ohne Vereinbarung nach Fristablauf ohne
-    Abbruchbeschluss.
+/-- **§ 232 Abs 1 mit § 227 Abs 4:** Ist ein SE-Betriebsrat kraft Gesetzes zu errichten? Vereinbart, oder ohne Vereinbarung nach
+    Fristablauf, es sei denn, das Verhandlungsgremium hat den Abbruch beschlossen oder die nach § 227 Abs 3 wieder aufgenommenen
+    Verhandlungen sind gescheitert.
     @key p232/abs1 -/
-def seBrKraftGesetzes (vereinbart fristOhneVereinbarung abbruchbeschluss : Bool) : Bool :=
-  vereinbart || (fristOhneVereinbarung && !abbruchbeschluss)
+def seBrKraftGesetzes (vereinbart fristOhneVereinbarung abbruchbeschluss wiederaufnahmeGescheitert : Bool) : Bool :=
+  vereinbart || (fristOhneVereinbarung && !seDrittesHauptstueckAusgeschlossen abbruchbeschluss wiederaufnahmeGescheitert)
 
 /-- **§ 232 Abs 2:** Gelten die Bestimmungen dieses Hauptstückes für eine Vereinbarung? Nur wenn sie es anordnet; ohne
     Vereinbarung steht nichts entgegen.
@@ -133,9 +154,9 @@ def seHauptstueckGilt (vereinbarungBesteht vereinbarungOrdnetAn : Bool) : Bool :
     @key p233/abs1/satz1 -/
 def seBrSitze (jeStaat : List Nat) : List Nat := seSitzeJeStaat jeStaat
 
-/-- **§ 233 Abs 2:** Neu zusammensetzen, wenn sich die Zusammensetzung ändern würde.
+/-- **§ 233 Abs 2:** Neu zusammensetzen, wenn sich die Zusammensetzung nach Abs 1 ändern würde (Staaten nach Namen).
     @key p233/abs2 -/
-def seBrNeuZusammensetzen (bisher neu : List Nat) : Bool := seBrSitze bisher != seBrSitze neu
+def seBrNeuZusammensetzen (bisher neu : Staatenzahlen) : Bool := seSitzeGeaendert bisher neu
 
 /-- Person, die in den SE-Betriebsrat entsandt werden soll. -/
 inductive SeBrKandidat where
@@ -147,13 +168,17 @@ inductive SeBrKandidat where
   | sonstige
   deriving DecidableEq
 
-/-- **§ 234 Abs 1:** Wer kann in den SE-Betriebsrat entsandt werden? Betriebsratsmitglieder; Gewerkschaftsvertreter nur, wenn sie
-    Betriebsratsmitglieder nach § 53 Abs 4 sind (dann eben als solche).
+/-- **§ 234 Abs 1:** Kann die Person in den SE-Betriebsrat kraft Gesetzes entsandt werden? Die Beschränkung steht im
+    3. Hauptstück (`hauptstueck3Gilt`); gilt es nicht oder ist es offen, kommt es auf die Vereinbarung an. Ohne jeden Betriebsrat in
+    Österreich ist offen, wer entsendet werden kann. Gewerkschaftsvertreter nur, wenn sie Betriebsratsmitglieder nach § 53 Abs 4 sind
+    (Lesart und Bezeichnung wie beim Europäischen Betriebsrat, § 193).
     @key p234/abs1 -/
-def seKandidatSeBr : SeBrKandidat → Bool
-  | .betriebsratsmitglied => true
-  | .gewerkschaftsvertreter br => br
-  | .sonstige => false
+def seEntsendbar234 (hauptstueck3Gilt : Wertung) (ohneBetriebsrat : Bool) (p : SeBrKandidat) : Wertung :=
+  if hauptstueck3Gilt != ja || ohneBetriebsrat then offen
+  else match p with
+    | .betriebsratsmitglied => ja
+    | .gewerkschaftsvertreter br => ofBool br
+    | .sonstige => nein
 
 /-- Empfänger der Bekanntgabe benannter Mitglieder. -/
 inductive Empfaenger where
@@ -167,10 +192,16 @@ inductive Empfaenger where
     @key p234/abs2 -/
 def seBekanntgabeAn (seBetriebsrat : Bool) : Empfaenger := if seBetriebsrat then .organDerSe else .beteiligteGesellschaften
 
-/-- **§ 237 Abs 1 mit § 272 Abs 30:** Dauer in Jahren.
+/-- **§ 237 Abs 1 mit § 272 Abs 30:** Dauer in Jahren des SE-Betriebsrates kraft Gesetzes. Vor dem 8. Oktober 2004 keine Antwort.
     @key p237@NOR40188844/abs1/satz1
     @key p237@NOR40053890/abs1/satz1 -/
-def seBrDauerJahre (konstituiert : Datum) : Nat := if konstituiert.lt ⟨2017, 1, 1⟩ then 4 else 5
+def seBrDauerJahre (konstituiert : Datum) : Option Nat :=
+  if konstituiert.lt seGeltungAb then none else some (if konstituiert.lt ⟨2017, 1, 1⟩ then 4 else 5)
+
+/-- **§ 232 Abs 2 mit § 237 Abs 1:** Gesetzliche Dauer in Jahren; `none`, wenn das 3. Hauptstück nicht gilt (dann die vereinbarte
+    Mandatsdauer, § 230 Abs 1 Z 2). -/
+def seBrDauer (vereinbarungBesteht vereinbarungOrdnetAn : Bool) (konstituiert : Datum) : Option Nat :=
+  if seHauptstueckGilt vereinbarungBesteht vereinbarungOrdnetAn then seBrDauerJahre konstituiert else none
 
 /-- **§ 237 Abs 1 Satz 2:** Beginn mit der Konstituierung, oder mit Ablauf der Dauer des früheren, wenn die Konstituierung davor
     erfolgte.
@@ -187,12 +218,17 @@ inductive Dauerende where
   | am (tag : Datum)
   /-- Ende im Zeitraum der Sonderregel von 2020: Geltung für den SE-Betriebsrat nicht geklärt. -/
   | offen2020 (regulaer : Datum)
+  /-- Vor dem 8. Oktober 2004 gibt es den VI. Teil nicht. -/
+  | vorGeltung
   deriving DecidableEq
 
-/-- Ende der Tätigkeitsdauer (Zeitablauf). -/
+/-- Ende der Tätigkeitsdauer (Zeitablauf) des SE-Betriebsrates kraft Gesetzes. -/
 def seBrEnde (konstituiert : Datum) (frueheresEnde : Option Datum) : Dauerende :=
-  let ende := (seBrBeginn konstituiert frueheresEnde).plusJahre (seBrDauerJahre konstituiert)
-  if Datum.le ⟨2020, 3, 16⟩ ende && ende.le ⟨2020, 12, 31⟩ then .offen2020 ende else .am ende
+  match seBrDauerJahre konstituiert with
+  | none => .vorGeltung
+  | some jahre =>
+    let ende := (seBrBeginn konstituiert frueheresEnde).plusJahre jahre
+    if Datum.le ⟨2020, 3, 16⟩ ende && ende.le ⟨2020, 12, 31⟩ then .offen2020 ende else .am ende
 
 /-- Gründe des vorzeitigen Endes (§ 237 Abs 2 Z 1 bis 4). -/
 inductive BrEnde where
@@ -206,20 +242,22 @@ inductive BrEnde where
   | vereinbarung
   deriving DecidableEq
 
-/-- **§ 237 Abs 2:** Endet die Tätigkeitsdauer vorzeitig?
+/-- **§ 237 Abs 2:** Endet die Tätigkeitsdauer vorzeitig? Beim Rücktritt nur mit gültigem Mehrheitsbeschluss; `none` bei
+    unmöglichen Stimmenzahlen.
     @key p237@NOR40188844/abs2 -/
-def seBrEndetVorzeitig : BrEnde → Bool
-  | .loeschung => true
-  | .ruecktritt m a d g => seBrBeschluss m a d g == some true
-  | .gerichtUngueltig => true
-  | .vereinbarung => true
+def seBrEndetVorzeitig : BrEnde → Option Bool
+  | .loeschung => some true
+  | .ruecktritt m a d g => seBrBeschluss m a d g
+  | .gerichtUngueltig => some true
+  | .vereinbarung => some true
 
-/-- **§ 237 Abs 3:** Ist ein neuer SE-Betriebsrat zu bilden? Nur nach Rücktritt und gerichtlicher Ungültigerklärung.
+/-- **§ 237 Abs 3:** Ist ein neuer SE-Betriebsrat zu bilden? Nur nach gültig beschlossenem Rücktritt und gerichtlicher
+    Ungültigerklärung.
     @key p237@NOR40188844/abs3 -/
-def seBrNeuBilden : BrEnde → Bool
-  | .ruecktritt .. => true
-  | .gerichtUngueltig => true
-  | _ => false
+def seBrNeuBilden : BrEnde → Option Bool
+  | .ruecktritt m a d g => seBrEndetVorzeitig (.ruecktritt m a d g)
+  | .gerichtUngueltig => some true
+  | _ => some false
 
 /-- **§ 237 Abs 4:** Die Mitgliedschaft beginnt mit der Bekanntgabe des Entsendungsbeschlusses.
     @key p237@NOR40188844/abs4 -/
@@ -239,22 +277,23 @@ inductive BrMitgliedEnde where
   | gerichtUngueltig
   deriving DecidableEq
 
-/-- **§ 237 Abs 5 und 6:** Nachbesetzung nach § 223 Abs 3 (Lesart: Abs 5 Z 2 bis 5). Die Pflicht zur Abberufung beim Ende
-    der Mitgliedschaft zum Betriebsrat (Z 3) wirkt wie die Abberufung.
-    @key p237@NOR40188844/abs5
+/-- **§ 237 Abs 6:** Nachbesetzung nach § 223 Abs 3 (Lesart: Abs 5 Z 2 bis 5).
     @key p237@NOR40188844/abs6 -/
 def seBrNachbesetzung : BrMitgliedEnde → Bool
   | .dauerEndet => false
   | _ => true
 
-/-- **§ 243 Abs 1 Z 1 mit § 272 Abs 30:** Tag, an dem der Beschluss über Verhandlungen zu fassen ist. -/
-def seUeberpruefungstag (konstituiert : Datum) : Datum := konstituiert.plusJahre (seBrDauerJahre konstituiert)
+/-- **§ 243 Abs 1 Z 1 mit § 272 Abs 30:** Tag, an dem der Beschluss über Verhandlungen zu fassen ist; vor dem 8. Oktober 2004
+    keine Antwort. -/
+def seUeberpruefungstag (konstituiert : Datum) : Option Datum := (seBrDauerJahre konstituiert).map konstituiert.plusJahre
 
 /-- **§ 243 Abs 1:** Ist am Tag `tag` ein Beschluss fällig? Ab dem Überprüfungstag, oder bei wesentlicher Änderung unverzüglich.
     @key p243@NOR40188845/abs1
     @key p243@NOR40053896/abs1 -/
 def seBeschlussFaellig (konstituiert tag : Datum) (wesentlicheAenderung : Wertung) : Wertung :=
-  oder (ofBool (Datum.le (seUeberpruefungstag konstituiert) tag)) wesentlicheAenderung
+  match seUeberpruefungstag konstituiert with
+  | none => offen
+  | some u => oder (ofBool (Datum.le u tag)) wesentlicheAenderung
 
 /-- Wer nach dem Beschluss verhandelt. -/
 inductive Verhandler where
@@ -278,40 +317,60 @@ def seGesetzGiltWeiter (verhandelnBeschlossen vereinbarungZustande : Bool) : Boo
 
 /-! ## Grenzfälle -/
 
-/-- **Satz (§ 232):** Ohne Vereinbarung nach Fristablauf entsteht er, mit Abbruchbeschluss nicht; vereinbart immer. -/
+/-- **Satz (§ 232 mit § 227 Abs 4):** Ohne Vereinbarung nach Fristablauf entsteht er, mit Abbruchbeschluss oder gescheiterter
+    Wiederaufnahme nicht; vereinbart immer. -/
 theorem arbvg_se_kraft_gesetzes :
-    seBrKraftGesetzes false true false = true ∧ seBrKraftGesetzes false true true = false ∧
-    seBrKraftGesetzes true false false = true ∧ seBrKraftGesetzes false false false = false ∧
+    seBrKraftGesetzes false true false false = true ∧ seBrKraftGesetzes false true true false = false ∧
+    seBrKraftGesetzes false true false true = false ∧ seBrKraftGesetzes true false false false = true ∧
+    seBrKraftGesetzes false false false false = false ∧
     seHauptstueckGilt true false = false ∧ seHauptstueckGilt true true = true ∧ seHauptstueckGilt false false = true := by decide
 
-/-- **Satz (§§ 233, 234):** Sitze wie beim Verhandlungsgremium; Gewerkschaftsvertreter ohne Betriebsratsmandat nicht. -/
+/-- **Satz (§§ 233, 234):** Sitze wie beim Verhandlungsgremium, Staaten nach Namen; Gewerkschaftsvertreter ohne
+    Betriebsratsmandat nicht. -/
 theorem arbvg_se_br_zusammensetzung :
-    seBrSitze [501, 499] = [6, 5] ∧ seBrNeuZusammensetzen [500, 500] [510, 500] = true ∧
-    seBrNeuZusammensetzen [500, 500] [501, 501] = false ∧ seKandidatSeBr .betriebsratsmitglied = true ∧
-    seKandidatSeBr (.gewerkschaftsvertreter true) = true ∧ seKandidatSeBr (.gewerkschaftsvertreter false) = false ∧
-    seKandidatSeBr .sonstige = false ∧ seBekanntgabeAn true = .organDerSe ∧ seBekanntgabeAn false = .beteiligteGesellschaften := by
-  decide
+    seBrSitze [501, 499] = [6, 5] ∧ seBrNeuZusammensetzen [("AT", 500), ("DE", 500)] [("AT", 510), ("DE", 500)] = true ∧
+    seBrNeuZusammensetzen [("AT", 500), ("DE", 500)] [("AT", 501), ("DE", 501)] = false ∧
+    seBrNeuZusammensetzen [("AT", 500), ("DE", 500)] [("DE", 500), ("FR", 0), ("AT", 500)] = false ∧
+    seEntsendbar234 ja false .betriebsratsmitglied = ja ∧ seEntsendbar234 ja false (.gewerkschaftsvertreter true) = ja ∧
+    seEntsendbar234 ja false (.gewerkschaftsvertreter false) = nein ∧ seEntsendbar234 ja false .sonstige = nein ∧
+    seEntsendbar234 nein false (.gewerkschaftsvertreter false) = offen ∧ seEntsendbar234 offen false .betriebsratsmitglied = offen ∧
+    seBekanntgabeAn true = .organDerSe ∧ seBekanntgabeAn false = .beteiligteGesellschaften := by decide
 
-/-- **Satz (§ 237 Abs 1):** Vor 2017 vier, ab 2017 fünf Jahre; konstituiert der neue früher, beginnt er erst mit dem Ablauf. -/
+/-- **Satz (§ 234 mit § 218 Abs 3a):** Ohne jeden Betriebsrat in Österreich ist offen, wer entsendet werden kann. -/
+theorem arbvg_se_entsendbar_ohne_betriebsrat :
+    seEntsendbar234 ja true .betriebsratsmitglied = offen ∧ seEntsendbar234 ja true .sonstige = offen ∧
+    seEntsendbar234 ja true (.gewerkschaftsvertreter false) = offen := by decide
+
+/-- **Satz (§ 237 Abs 1):** Vor 2017 vier, ab 2017 fünf Jahre; konstituiert der neue früher, beginnt er erst mit dem Ablauf. Vor
+    dem 8. Oktober 2004 gibt es keine Antwort. -/
 theorem arbvg_se_br_dauer :
-    seBrDauerJahre ⟨2016, 12, 31⟩ = 4 ∧ seBrDauerJahre ⟨2017, 1, 1⟩ = 5 ∧
+    seBrDauerJahre ⟨2016, 12, 31⟩ = some 4 ∧ seBrDauerJahre ⟨2017, 1, 1⟩ = some 5 ∧ seBrDauerJahre ⟨2004, 10, 8⟩ = some 4 ∧
+    seBrDauerJahre ⟨2004, 10, 7⟩ = none ∧
     seBrBeginn ⟨2026, 3, 1⟩ (some ⟨2026, 4, 1⟩) = ⟨2026, 4, 1⟩ ∧ seBrBeginn ⟨2026, 3, 1⟩ (some ⟨2026, 2, 1⟩) = ⟨2026, 3, 1⟩ ∧
     seBrBeginn ⟨2026, 3, 1⟩ none = ⟨2026, 3, 1⟩ := by decide
+
+/-- **Satz (§ 232 Abs 2):** Ein vereinbarter SE-Betriebsrat hat die gesetzliche Dauer nur, wenn die Vereinbarung das
+    3. Hauptstück anordnet. -/
+theorem arbvg_se_br_dauer_kraft_gesetzes :
+    seBrDauer true false ⟨2024, 3, 1⟩ = none ∧ seBrDauer true true ⟨2024, 3, 1⟩ = some 5 ∧
+    seBrDauer false false ⟨2024, 3, 1⟩ = some 5 := by decide
 
 /-- **Satz (§ 237 Abs 1 mit 2020):** Endet die Dauer zwischen 16. März und 31. Dezember 2020, ist offen, sonst der reguläre Tag. -/
 theorem arbvg_se_br_ende :
     seBrEnde ⟨2016, 3, 15⟩ none = .am ⟨2020, 3, 15⟩ ∧ seBrEnde ⟨2016, 3, 16⟩ none = .offen2020 ⟨2020, 3, 16⟩ ∧
     seBrEnde ⟨2016, 12, 31⟩ none = .offen2020 ⟨2020, 12, 31⟩ ∧ seBrEnde ⟨2015, 12, 31⟩ none = .am ⟨2019, 12, 31⟩ ∧
-    seBrEnde ⟨2017, 1, 1⟩ none = .am ⟨2022, 1, 1⟩ ∧ seBrEnde ⟨2016, 12, 1⟩ (some ⟨2017, 1, 1⟩) = .am ⟨2021, 1, 1⟩ ∧ seBrEnde ⟨2024, 2, 29⟩ none = .am ⟨2029, 2, 28⟩ := by decide +kernel
+    seBrEnde ⟨2017, 1, 1⟩ none = .am ⟨2022, 1, 1⟩ ∧ seBrEnde ⟨2016, 12, 1⟩ (some ⟨2017, 1, 1⟩) = .am ⟨2021, 1, 1⟩ ∧
+    seBrEnde ⟨2024, 2, 29⟩ none = .am ⟨2029, 2, 28⟩ ∧ seBrEnde ⟨2004, 10, 7⟩ none = .vorGeltung := by decide +kernel
 
-/-- **Satz (§ 237 Abs 2 und 3):** Rücktritt nur mit gültigem Mehrheitsbeschluss; neu zu bilden nur nach Rücktritt und
-    Gerichtsentscheidung. -/
+/-- **Satz (§ 237 Abs 2 und 3):** Rücktritt nur mit gültigem Mehrheitsbeschluss, ein ungültiger beendet nichts und bildet keinen
+    neuen; neu zu bilden nur nach Rücktritt und Gerichtsentscheidung. -/
 theorem arbvg_se_br_vorzeitig :
-    seBrEndetVorzeitig (.ruecktritt 9 5 3 5) = true ∧ seBrEndetVorzeitig (.ruecktritt 9 4 3 4) = false ∧
-    seBrEndetVorzeitig (.ruecktritt 9 5 2 5) = false ∧ seBrEndetVorzeitig .loeschung = true ∧
-    seBrEndetVorzeitig .gerichtUngueltig = true ∧ seBrEndetVorzeitig .vereinbarung = true ∧
-    seBrNeuBilden (.ruecktritt 9 5 3 5) = true ∧ seBrNeuBilden .gerichtUngueltig = true ∧ seBrNeuBilden .loeschung = false ∧
-    seBrNeuBilden .vereinbarung = false := by decide
+    seBrEndetVorzeitig (.ruecktritt 9 5 3 5) = some true ∧ seBrEndetVorzeitig (.ruecktritt 9 4 3 4) = some false ∧
+    seBrEndetVorzeitig (.ruecktritt 9 5 2 5) = some false ∧ seBrEndetVorzeitig .loeschung = some true ∧
+    seBrEndetVorzeitig .gerichtUngueltig = some true ∧ seBrEndetVorzeitig .vereinbarung = some true ∧
+    seBrNeuBilden (.ruecktritt 9 5 3 5) = some true ∧ seBrNeuBilden (.ruecktritt 9 4 3 4) = some false ∧
+    seBrNeuBilden (.ruecktritt 9 10 3 5) = none ∧ seBrNeuBilden .gerichtUngueltig = some true ∧
+    seBrNeuBilden .loeschung = some false ∧ seBrNeuBilden .vereinbarung = some false := by decide
 
 /-- **Satz (§ 237 Abs 4 bis 6):** Mitglied ab der Bekanntgabe; nachbesetzt wird bei jedem Grund außer dem Ablauf. -/
 theorem arbvg_se_br_mitglied :
@@ -323,8 +382,10 @@ theorem arbvg_se_br_mitglied :
 /-- **Satz (§ 243 Abs 1):** Für eine Konstituierung am 1. März 2024 fällt der Beschluss am 1. März 2029 an, für eine von 2016 nach
     vier Jahren; eine wesentliche Änderung macht ihn sofort fällig. -/
 theorem arbvg_se_ueberpruefung_fuenf_jahre :
-    seUeberpruefungstag ⟨2024, 3, 1⟩ = ⟨2029, 3, 1⟩ ∧ seUeberpruefungstag ⟨2016, 3, 1⟩ = ⟨2020, 3, 1⟩ ∧
-    seBeschlussFaellig ⟨2024, 3, 1⟩ ⟨2029, 3, 1⟩ nein = ja ∧ seBeschlussFaellig ⟨2024, 3, 1⟩ ⟨2029, 2, 28⟩ nein = nein ∧ seBeschlussFaellig ⟨2024, 3, 1⟩ ⟨2029, 3, 2⟩ nein = ja ∧
+    seUeberpruefungstag ⟨2024, 3, 1⟩ = some ⟨2029, 3, 1⟩ ∧ seUeberpruefungstag ⟨2016, 3, 1⟩ = some ⟨2020, 3, 1⟩ ∧
+    seUeberpruefungstag ⟨2004, 10, 7⟩ = none ∧ seBeschlussFaellig ⟨2004, 10, 7⟩ ⟨2029, 3, 1⟩ ja = offen ∧
+    seBeschlussFaellig ⟨2024, 3, 1⟩ ⟨2029, 3, 1⟩ nein = ja ∧ seBeschlussFaellig ⟨2024, 3, 1⟩ ⟨2029, 2, 28⟩ nein = nein ∧
+    seBeschlussFaellig ⟨2024, 3, 1⟩ ⟨2029, 3, 2⟩ nein = ja ∧
     seBeschlussFaellig ⟨2024, 3, 1⟩ ⟨2026, 1, 1⟩ ja = ja ∧ seBeschlussFaellig ⟨2024, 3, 1⟩ ⟨2026, 1, 1⟩ offen = offen := by
   decide +kernel
 

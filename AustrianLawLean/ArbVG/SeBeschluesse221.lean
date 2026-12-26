@@ -96,6 +96,12 @@ die Zeit von 16. März bis 30. April 2020 fallen, gibt das Modell als `offen` au
 
 ## Nicht modelliert
 
+* @nicht-modelliert p223/abs2/satz1: Einleitung der Aufzählung; die Gründe stehen in Z 1 bis 5 (`MitgliedEnde`).
+* @nicht-modelliert p223/abs2/z1: Ende mit der Tätigkeitsdauer des Gremiums, ohne eigene Voraussetzung; die Nachbesetzung
+  rechnet `seNachbesetzung`.
+* @nicht-modelliert p223/abs2/z2: Rücktritt ohne eigene Voraussetzung (`seNachbesetzung`).
+* @nicht-modelliert p223/abs2/z4: Ausscheiden des Betriebs oder Unternehmens ist eine Eingabe ohne eigene Rechnung (`seNachbesetzung`).
+* @nicht-modelliert p223/abs2/z5: Gerichtliche Ungültigerklärung; die Klagefrist rechnet `seKlageEnde`.
 * @nicht-modelliert p224/abs1: Sacherfordernisse in ‚angemessenem‘ Ausmaß; reine Wertung ohne Zahl.
 * @nicht-modelliert p225/abs2: Unterrichtung der Leitung ‚unmittelbar‘ nach der Konstituierung ohne Frist und ohne eigene Rechtsfolge.
 * @nicht-modelliert p227/abs3/satz2: Verweis auf die Pflichten der Leitung bei Gründungsverhandlungen (§§ 215 ff), ohne eigene
@@ -108,7 +114,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.ArbVG.SeBeschluesse221
 
-open AustrianLawLean.ArbVG.SeGeltung208 (Gruendungsform)
+open AustrianLawLean.ArbVG.SeGeltung208 (Gruendungsform seGeltungAb)
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.AVG.Fristen (Kalender verschiebe maxVerschiebung fristEndeMonate kalender2026 tagNr)
@@ -130,22 +136,27 @@ structure Abstimmung where
   /-- Mitgliedstaaten, aus denen zustimmende Mitglieder kommen. -/
   staatenDafuer : Nat
 
-/-- Sind die Zahlen möglich? -/
+/-- Sind die Zahlen möglich? Mitglieder und Arbeitnehmer gibt es, nicht mehr Stimmen und Vertretene als insgesamt, Vertretene und
+    Staaten nur bei zugehörigen Stimmen. -/
 def moeglich (a : Abstimmung) : Bool :=
-  decide (a.dafuer + a.dagegen ≤ a.mitglieder) && decide (a.anDafuer + a.anDagegen ≤ a.arbeitnehmer)
+  decide (0 < a.mitglieder ∧ 0 < a.arbeitnehmer) && decide (a.dafuer + a.dagegen ≤ a.mitglieder) &&
+  decide (a.anDafuer + a.anDagegen ≤ a.arbeitnehmer) && decide (a.staatenDafuer ≤ a.dafuer) &&
+  decide (a.anDafuer = 0 ∨ 0 < a.dafuer) && decide (a.anDagegen = 0 ∨ 0 < a.dagegen)
 
 /-- **§ 221 Abs 1:** Einfache Mehrheit der Stimmen, die auch die einfache Mehrheit der Arbeitnehmer vertritt. Ja nach beiden
-    Lesarten, nein nach beiden, sonst `offen`.
+    Lesarten, nein nach beiden, sonst `offen`; unmögliche Zahlen `offen`.
     @key p221/abs1 -/
 def seEinfacheMehrheit (a : Abstimmung) : Wertung :=
-  if a.mitglieder < 2 * a.dafuer ∧ a.arbeitnehmer < 2 * a.anDafuer then ja
+  if moeglich a = false then offen
+  else if a.mitglieder < 2 * a.dafuer ∧ a.arbeitnehmer < 2 * a.anDafuer then ja
   else if a.dagegen < a.dafuer ∧ a.anDagegen < a.anDafuer then offen
   else nein
 
 /-- **§§ 221 Abs 2 Satz 1 und 227 Abs 1:** Zwei Drittel ‚seiner Stimmen‘, die zwei Drittel der Arbeitnehmer in mindestens zwei
-    Mitgliedstaaten vertreten. -/
+    Mitgliedstaaten vertreten. Unmögliche Zahlen `offen`. -/
 def seZweiDrittel (a : Abstimmung) : Wertung :=
-  if a.staatenDafuer < 2 then nein
+  if moeglich a = false then offen
+  else if a.staatenDafuer < 2 then nein
   else if 2 * a.mitglieder ≤ 3 * a.dafuer ∧ 2 * a.arbeitnehmer ≤ 3 * a.anDafuer then ja
   else if 3 * a.dafuer < 2 * (a.dafuer + a.dagegen) ∨ 3 * a.anDafuer < 2 * (a.anDafuer + a.anDagegen) then nein
   else offen
@@ -234,11 +245,14 @@ inductive Klageende where
   | am (tag : Nat)
   /-- Frist im Frühjahr 2020: nicht geprüft. -/
   | ungeprueft2020
+  /-- Vor dem 8. Oktober 2004 gibt es den VI. Teil nicht. -/
+  | vorGeltung
   deriving DecidableEq
 
 /-- **§§ 222 Abs 2 Z 2, 223 Abs 2 Z 5 (ebenso § 237) mit § 169:** Ein Monat ab Konstituierung, verschoben nach § 33 Abs 2 AVG. -/
 def seKlageEnde (k : Kalender) (konstituiert : Datum) : Klageende :=
-  if Datum.le konstituiert ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 16⟩ (konstituiert.plusMonate 1) then .ungeprueft2020
+  if konstituiert.lt seGeltungAb then .vorGeltung
+  else if Datum.le konstituiert ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 16⟩ (konstituiert.plusMonate 1) then .ungeprueft2020
   else .am (fristEndeMonate k konstituiert 1)
 
 /-- Ist die Klage rechtzeitig, wenn sie an diesem Tag zur Post gegeben (oder bei Gericht eingebracht) wird? Postlauf
@@ -247,6 +261,7 @@ def seKlageRechtzeitig (k : Kalender) (konstituiert : Datum) (uebergabe : Nat) :
   match seKlageEnde k konstituiert with
   | .am ende => ofBool (decide (uebergabe ≤ ende))
   | .ungeprueft2020 => offen
+  | .vorGeltung => offen
 
 /-- **§ 223 Abs 1:** Die Mitgliedschaft beginnt mit der Bekanntgabe des Entsendungsbeschlusses.
     @key p223/abs1 -/
@@ -266,11 +281,21 @@ inductive MitgliedEnde where
   | gerichtUngueltig
   deriving DecidableEq
 
-/-- **§ 223 Abs 2 Z 3:** Muss das entsendende Organ abberufen? Wenn die Mitgliedschaft zum Betriebsrat oder die Tätigkeit bei der
-    Berufsvereinigung endet.
-    @key p223/abs2 -/
-def seAbberufungPflicht (mitgliedschaftBetriebsratEndet taetigkeitBerufsvereinigungEndet : Bool) : Bool :=
-  mitgliedschaftBetriebsratEndet || taetigkeitBerufsvereinigungEndet
+/-- Als was jemand entsandt wurde (§ 223 Abs 2 Z 3: ‚Betriebsrat bzw. ... Berufsvereinigung‘). -/
+inductive Entsendungsart where
+  /-- Als Betriebsratsmitglied. -/
+  | betriebsratsmitglied
+  /-- Als Funktionär oder Arbeitnehmer der Berufsvereinigung. -/
+  | berufsvereinigung
+  deriving DecidableEq
+
+/-- **§ 223 Abs 2 Z 3:** Muss das entsendende Organ abberufen? Beim Ende der Funktion, in der entsandt wurde: als
+    Betriebsratsmitglied die Mitgliedschaft zum Betriebsrat, sonst die Tätigkeit bei der Berufsvereinigung.
+    @key p223/abs2/z3 -/
+def seAbberufungPflicht (art : Entsendungsart) (mitgliedschaftBetriebsratEndet taetigkeitBerufsvereinigungEndet : Bool) : Bool :=
+  match art with
+  | .betriebsratsmitglied => mitgliedschaftBetriebsratEndet
+  | .berufsvereinigung => taetigkeitBerufsvereinigungEndet
 
 /-- **§ 223 Abs 3:** Ist ein neues Mitglied zu entsenden? Bei Z 2 bis 5, nicht beim Ende der Tätigkeitsdauer.
     @key p223/abs3 -/
@@ -306,22 +331,27 @@ def seKostenTragen (k : Kosten) (erforderlich : Wertung) : Wertung :=
   | .sonstige => erforderlich
 
 /-- **§ 226 Abs 1 und 2:** Ende des Verhandlungszeitraums: sechs Monate ab Konstituierung; einvernehmlich bis zu einem Jahr ab
-    Konstituierung (nie kürzer als sechs Monate).
+    Konstituierung (nie kürzer als sechs Monate). Vor dem 8. Oktober 2004 keine Antwort.
     @key p226/abs1
     @key p226/abs2 -/
-def seVerhandlungsende (konstituiert : Datum) (verlaengertBis : Option Datum) : Datum :=
+def seVerhandlungsende (konstituiert : Datum) (verlaengertBis : Option Datum) : Option Datum :=
+  if konstituiert.lt seGeltungAb then none else
   let sechs := konstituiert.plusMonate 6
   let jahr := konstituiert.plusMonate 12
   match verlaengertBis with
-  | none => sechs
-  | some v => if v.lt sechs then sechs else if jahr.lt v then jahr else v
+  | none => some sechs
+  | some v => some (if v.lt sechs then sechs else if jahr.lt v then jahr else v)
 
-/-- Ist der Abschluss an diesem Tag rechtzeitig? Nach dem Zeitraum nein; an einem freien letzten Tag bis zum nächsten Werktag offen. -/
+/-- Ist der Abschluss an diesem Tag rechtzeitig? Nach dem Zeitraum nein; an einem freien letzten Tag bis zum nächsten Werktag offen.
+    Ein Abschluss vor der Konstituierung ist unmöglich (`offen`). -/
 def seVereinbarungRechtzeitig (k : Kalender) (konstituiert : Datum) (verlaengertBis : Option Datum) (abschluss : Datum) : Wertung :=
-  let ende := seVerhandlungsende konstituiert verlaengertBis
-  if abschluss.toTag ≤ ende.toTag then ja
-  else if abschluss.toTag ≤ verschiebe k maxVerschiebung ende.toTag then offen
-  else nein
+  match seVerhandlungsende konstituiert verlaengertBis with
+  | none => offen
+  | some ende =>
+    if abschluss.lt konstituiert then offen
+    else if abschluss.toTag ≤ ende.toTag then ja
+    else if abschluss.toTag ≤ verschiebe k maxVerschiebung ende.toTag then offen
+    else nein
 
 /-- **§ 227 Abs 1 und 2:** Beschluss, nicht zu verhandeln oder abzubrechen: zwei Drittel; bei Umwandlung ausgeschlossen, wenn in
     der umzuwandelnden Gesellschaft Mitbestimmung besteht.
@@ -333,14 +363,16 @@ def seAbbruchbeschluss (form : Gruendungsform) (mitbestimmungBesteht : Bool) (a 
   else ergebnis (seZweiDrittel a)
 
 /-- **§ 227 Abs 3 Satz 1:** Ist das Gremium (wieder) einzuberufen? Antrag von mindestens 10 % der Arbeitnehmer, frühestens zwei
-    Jahre nach dem Beschluss, früher nur bei vereinbarter kürzerer Frist. Am Jahrestag selbst `offen`.
+    Jahre nach dem Beschluss, früher nur bei vereinbarter kürzerer Frist. Am Jahrestag selbst `offen`; ebenso bei unmöglichen
+    Zahlen (keine Arbeitnehmer, mehr Antragende als Arbeitnehmer) und für Beschlüsse vor dem 8. Oktober 2004.
     @key p227/abs3/satz1 -/
 def seWiedereinberufung (antragende arbeitnehmer : Nat) (beschluss einberufung : Datum) (kuerzereFrist : Option Datum) : Wertung :=
   let zwei := beschluss.plusJahre 2
   let ende := match kuerzereFrist with
     | some e => if e.lt zwei then e else zwei
     | none => zwei
-  if arbeitnehmer = 0 ∨ 10 * antragende < arbeitnehmer then nein
+  if beschluss.lt seGeltungAb ∨ arbeitnehmer = 0 ∨ arbeitnehmer < antragende then offen
+  else if 10 * antragende < arbeitnehmer then nein
   else if ende.lt einberufung then ja
   else if einberufung.lt ende then nein
   else offen
@@ -359,6 +391,22 @@ theorem arbvg_se_einfache_mehrheit :
     seEinfacheMehrheit ⟨10, 6, 4, 1000, 600, 400, 2⟩ = ja ∧ seEinfacheMehrheit ⟨10, 4, 3, 1000, 600, 300, 2⟩ = offen ∧
     seEinfacheMehrheit ⟨10, 5, 5, 1000, 600, 400, 2⟩ = nein ∧ seEinfacheMehrheit ⟨10, 6, 4, 1000, 500, 500, 2⟩ = nein ∧
     seEinfacheMehrheit ⟨10, 5, 4, 1000, 600, 400, 2⟩ = offen := by decide
+
+/-- **Satz (§§ 221 und 227):** Leere Abstimmungen, mehr Stimmen oder Vertretene als insgesamt, Vertretene ohne Stimme und mehr
+    Staaten als Zustimmende sind keine Entscheidung. -/
+theorem arbvg_se_abstimmung_unmoeglich :
+    seZweiDrittel ⟨0, 0, 0, 0, 0, 0, 2⟩ = offen ∧ seEinfacheMehrheit ⟨0, 0, 0, 0, 0, 0, 0⟩ = offen ∧
+    seAbbruchbeschluss .holding false ⟨0, 0, 0, 0, 0, 0, 2⟩ = .unmoeglich ∧
+    seZweiDrittel ⟨10, 0, 10, 1000, 700, 300, 2⟩ = offen ∧ seZweiDrittel ⟨10, 10, 0, 1000, 700, 300, 2⟩ = offen ∧
+    seZweiDrittel ⟨10, 1, 0, 1000, 700, 0, 2⟩ = offen ∧ seZweiDrittel ⟨10, 7, 3, 1000, 700, 301, 2⟩ = offen ∧
+    seEinfacheMehrheit ⟨10, 7, 4, 1000, 600, 400, 2⟩ = offen ∧ seZweiDrittel ⟨10, 7, 3, 0, 0, 0, 2⟩ = offen ∧
+    seEinfacheMehrheit ⟨0, 0, 0, 1000, 0, 0, 0⟩ = offen ∧ seEinfacheMehrheit ⟨10, 0, 10, 1000, 700, 300, 0⟩ = offen := by decide
+
+/-- **Satz (§§ 221 und 227), mögliche Randfälle:** Ein einziges Mitglied mit einem Arbeitnehmer, Zustimmung aus so vielen Staaten
+    wie Stimmen, keine Ja-Stimme und eine einzige Gegenstimme sind gültige Abstimmungen. -/
+theorem arbvg_se_abstimmung_moeglich :
+    seEinfacheMehrheit ⟨1, 1, 0, 1, 1, 0, 1⟩ = ja ∧ seZweiDrittel ⟨3, 2, 0, 300, 300, 0, 2⟩ = ja ∧
+    seEinfacheMehrheit ⟨10, 0, 10, 1000, 0, 700, 0⟩ = nein ∧ seEinfacheMehrheit ⟨10, 6, 1, 1000, 600, 100, 2⟩ = ja := by decide
 
 /-- **Satz (§§ 221 Abs 2, 227 Abs 1):** Sieben von zehn mit 700 von 1000 Arbeitnehmern aus zwei Staaten genügen; aus einem Staat
     nicht; sechs von zehn bei voller Abstimmung nicht; 66 % der Arbeitnehmer nicht; Enthaltungen machen offen. -/
@@ -402,10 +450,12 @@ theorem arbvg_se_gremium_ende :
     seGremiumTaetigAb ⟨2026, 4, 10⟩ ⟨2026, 4, 10⟩ = true ∧
     seGremiumMitgliedAb ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = true ∧ seGremiumMitgliedAb ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = false := by decide
 
-/-- **Satz (§ 223 Abs 2 und 3):** Abberufen muss das Organ schon beim Ende einer der beiden Funktionen; nachbesetzt wird bei
-    jedem Grund außer dem Ende der Tätigkeitsdauer. -/
+/-- **Satz (§ 223 Abs 2 und 3):** Abberufen muss das Organ beim Ende der Funktion, in der entsandt wurde; als Betriebsratsmitglied
+    Entsandte trifft das Ende einer Nebentätigkeit bei der Berufsvereinigung nicht. Nachbesetzt wird bei jedem Grund außer dem
+    Ende der Tätigkeitsdauer. -/
 theorem arbvg_se_nachbesetzung :
-    seAbberufungPflicht true false = true ∧ seAbberufungPflicht false true = true ∧ seAbberufungPflicht false false = false ∧
+    seAbberufungPflicht .betriebsratsmitglied true false = true ∧ seAbberufungPflicht .betriebsratsmitglied false true = false ∧
+    seAbberufungPflicht .berufsvereinigung false true = true ∧ seAbberufungPflicht .berufsvereinigung true false = false ∧
     seNachbesetzung .dauerEndet = false ∧ seNachbesetzung .ruecktritt = true ∧ seNachbesetzung .abberufung = true ∧
     seNachbesetzung .ausscheiden = true ∧ seNachbesetzung .gerichtUngueltig = true := by decide
 
@@ -419,11 +469,14 @@ theorem arbvg_se_kosten_genannt :
 /-- **Satz (§ 226):** Konstituiert am 15. Jänner 2026: sechs Monate bis 15. Juli, höchstens bis 15. Jänner 2027; eine zu kurze
     Verlängerung verkürzt nichts, eine zu lange wird gekappt. -/
 theorem arbvg_se_verlaengerung_hoechstens_ein_jahr :
-    seVerhandlungsende ⟨2026, 1, 15⟩ none = ⟨2026, 7, 15⟩ ∧
-    seVerhandlungsende ⟨2026, 1, 15⟩ (some ⟨2026, 9, 1⟩) = ⟨2026, 9, 1⟩ ∧
-    seVerhandlungsende ⟨2026, 1, 15⟩ (some ⟨2027, 1, 16⟩) = ⟨2027, 1, 15⟩ ∧
-    seVerhandlungsende ⟨2026, 1, 15⟩ (some ⟨2027, 1, 15⟩) = ⟨2027, 1, 15⟩ ∧
-    seVerhandlungsende ⟨2026, 1, 15⟩ (some ⟨2026, 2, 1⟩) = ⟨2026, 7, 15⟩ := by decide +kernel
+    seVerhandlungsende ⟨2026, 1, 15⟩ none = some ⟨2026, 7, 15⟩ ∧
+    seVerhandlungsende ⟨2026, 1, 15⟩ (some ⟨2026, 9, 1⟩) = some ⟨2026, 9, 1⟩ ∧
+    seVerhandlungsende ⟨2026, 1, 15⟩ (some ⟨2027, 1, 16⟩) = some ⟨2027, 1, 15⟩ ∧
+    seVerhandlungsende ⟨2026, 1, 15⟩ (some ⟨2027, 1, 15⟩) = some ⟨2027, 1, 15⟩ ∧
+    seVerhandlungsende ⟨2026, 1, 15⟩ (some ⟨2026, 2, 1⟩) = some ⟨2026, 7, 15⟩ ∧
+    seVerhandlungsende ⟨2004, 10, 7⟩ none = none ∧ seVerhandlungsende ⟨2004, 10, 8⟩ none = some ⟨2005, 4, 8⟩ ∧
+    seVereinbarungRechtzeitig kalender2026 ⟨2004, 10, 7⟩ none ⟨2004, 12, 1⟩ = offen ∧
+    seVereinbarungRechtzeitig kalender2026 ⟨2026, 2, 15⟩ none ⟨2026, 2, 14⟩ = offen := by decide +kernel
 
 /-- **Satz (§ 226):** Der 15. August 2026 ist ein Samstag und Feiertag: Am 15. rechtzeitig, am Montag, 17. August offen, am
     18. nicht mehr. -/
@@ -444,7 +497,9 @@ theorem arbvg_se_klage_fristende :
 theorem arbvg_se_klage_2020 :
     seKlageEnde kalender2026 ⟨2020, 3, 1⟩ = .ungeprueft2020 ∧ seKlageEnde kalender2026 ⟨2020, 2, 16⟩ = .ungeprueft2020 ∧ seKlageEnde kalender2026 ⟨2020, 4, 30⟩ = .ungeprueft2020 ∧
     seKlageEnde kalender2026 ⟨2020, 5, 1⟩ ≠ .ungeprueft2020 ∧ seKlageEnde kalender2026 ⟨2020, 2, 15⟩ ≠ .ungeprueft2020 ∧
-    seKlageRechtzeitig kalender2026 ⟨2020, 3, 20⟩ 0 = offen := by decide +kernel
+    seKlageRechtzeitig kalender2026 ⟨2020, 3, 20⟩ 0 = offen ∧ seKlageEnde kalender2026 ⟨2004, 10, 7⟩ = .vorGeltung ∧
+    seKlageRechtzeitig kalender2026 ⟨2004, 10, 7⟩ 0 = offen ∧ seKlageEnde kalender2026 ⟨2004, 10, 8⟩ ≠ .vorGeltung := by
+  decide +kernel
 
 /-- **Satz (§ 227 Abs 1 und 2):** Bei Umwandlung mit Mitbestimmung ausgeschlossen, ohne sie oder bei anderer Gründung möglich. -/
 theorem arbvg_se_abbruchbeschluss :
@@ -463,7 +518,10 @@ theorem arbvg_se_wiedereinberufung :
     seWiedereinberufung 100 1000 ⟨2026, 3, 1⟩ ⟨2028, 2, 29⟩ none = nein ∧
     seWiedereinberufung 100 1000 ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ (some ⟨2027, 2, 1⟩) = ja ∧
     seWiedereinberufung 100 1000 ⟨2026, 3, 1⟩ ⟨2028, 3, 2⟩ (some ⟨2029, 1, 1⟩) = ja ∧
-    seWiedereinberufung 0 0 ⟨2026, 3, 1⟩ ⟨2028, 3, 2⟩ none = nein := by decide +kernel
+    seWiedereinberufung 0 0 ⟨2026, 3, 1⟩ ⟨2028, 3, 2⟩ none = offen ∧
+    seWiedereinberufung 1001 1000 ⟨2026, 3, 1⟩ ⟨2028, 3, 2⟩ none = offen ∧
+    seWiedereinberufung 1000 1000 ⟨2026, 3, 1⟩ ⟨2028, 3, 2⟩ none = ja ∧
+    seWiedereinberufung 100 1000 ⟨2004, 10, 7⟩ ⟨2028, 3, 2⟩ none = offen := by decide +kernel
 
 /-- **Satz (§ 227 Abs 4):** Jeder der beiden Wege schließt die gesetzliche Beteiligung aus. -/
 theorem arbvg_se_ausschluss_dritteshauptstueck :

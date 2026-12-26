@@ -55,9 +55,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfragen des RIS (Justiz), je Norm ‚ArbVG §228‘ bis ‚ArbVG §231‘, am 26. Dezember 2026: 0 Treffer. VwGH und VfGH je Norm
 nicht abgefragt.
 
-* **EuGH C-706/22** (16. Mai 2024, Text über CELLAR gelesen): Art 12 Abs 2 der SE-Verordnung mit Art 3 bis 7 der Richtlinie
-  2001/86/EG schreibt für eine ohne Verhandlungen eingetragene Holding-SE ohne Arbeitnehmer nicht vor, die Verhandlungen später
-  aufzunehmen, weil die SE herrschendes Unternehmen von Töchtern mit Arbeitnehmern geworden ist. Zur Richtlinie, nicht zu § 229.
+* **EuGH C-706/22** (16. Mai 2024, Spruch über CELLAR gelesen): Art 12 Abs 2 der SE-Verordnung mit Art 3 bis 7 der Richtlinie
+  2001/86/EG schreibt für eine Holding-SE, deren beteiligte Gesellschaften keine Arbeitnehmer beschäftigen und keine Töchter mit
+  Arbeitnehmern haben und die ohne Verhandlungen eingetragen wurde, nicht vor, die Verhandlungen später aufzunehmen, weil die SE
+  herrschendes Unternehmen von Töchtern mit Arbeitnehmern geworden ist. Zur Richtlinie, nicht zu § 229.
 * **EuGH C-677/20** (18. Oktober 2022, Text über CELLAR gelesen), IG Metall und ver.di: Die Vereinbarung für eine durch
   Umwandlung geschaffene SE muss nach Art 4 Abs 4 der Richtlinie einen getrennten Wahlgang für die von Gewerkschaften
   vorgeschlagenen Aufsichtsratskandidaten vorsehen, wenn das nationale Recht ihn für die umgewandelte Gesellschaft vorschreibt.
@@ -94,7 +95,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.ArbVG.SeVereinbarung228
 
-open AustrianLawLean.ArbVG.SeSitze215 (seSitzeJeStaat)
+open AustrianLawLean.ArbVG.SeSitze215 (seSitzeJeStaat seSitzeGeaendert Staatenzahlen)
+open AustrianLawLean.ArbVG.SeGeltung208 (Gruendungsform seGeltungAb)
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 
@@ -147,9 +149,15 @@ def seAnlassTauglich : Anlass → Bool
 def seStrukturEinberufung (anlass : Anlass) (wesentlich betrifftBeteiligung : Wertung) : Wertung :=
   und (ofBool (seAnlassTauglich anlass)) (und wesentlich betrifftBeteiligung)
 
-/-- **§ 228 Abs 3 Satz 1:** Neu zusammensetzen, wenn sich die Sitze je Staat ändern.
+/-- **§ 228 Abs 3 Satz 1:** Neu zusammensetzen: ja, wenn sich die Sitze je Staat ändern (nach Namen der Staaten); sonst beim
+    SE-Betriebsrat (§ 233 Abs 2: nur Abs 1) und bei anderen Gründungsformen nein. Beim Verhandlungsgremium einer durch
+    Verschmelzung gegründeten SE verweist § 216 Abs 5 auch auf Abs 2 bis 4; ob nach der Gründung noch erlöschende Gesellschaften
+    zählen, sagt der Text nicht (`offen`).
     @key p228/abs3/satz1 -/
-def seNeuFuerVerhandlung (bisher neu : List Nat) : Bool := seSitzeJeStaat bisher != seSitzeJeStaat neu
+def seNeuFuerVerhandlung (form : Gruendungsform) (seBetriebsrat : Bool) (bisher neu : Staatenzahlen) : Wertung :=
+  if seSitzeGeaendert bisher neu then ja
+  else if seBetriebsrat || form != .verschmelzung then nein
+  else offen
 
 /-- Verfahren der Neuverhandlung. -/
 inductive Verfahren where
@@ -171,15 +179,19 @@ def seNeuVerfahren (hatRegel : Bool) (entspricht : Wertung) : Verfahren :=
     | .nein => .nachGesetz
     | .offen => .offen
 
-/-- **§ 228 Abs 5:** Scheitern die Neuverhandlungen, richtet sich der Umfang der Rechte nach der Struktur im Zeitpunkt des
-    Scheiterns; hier die Sitze nach den Zahlen an diesem Tag.
+/-- **§ 228 Abs 5:** Scheitern die Neuverhandlungen (keine Vereinbarung im Zeitraum), gelten die Bestimmungen des
+    3. Hauptstückes; der Umfang der Beteiligungsrechte bestimmt sich nach der Struktur am Tag des Scheiterns. `none`, wenn eine
+    Vereinbarung zustande gekommen ist; sonst die Struktur dieses Tages.
     @key p228/abs5 -/
-def seSitzeNachScheitern (zahlenAm : Datum → List Nat) (scheitern : Datum) : List Nat := seSitzeJeStaat (zahlenAm scheitern)
+def seNachScheitern228 {α : Type} (vereinbarungZustande : Bool) (strukturAm : Datum → α) (scheitern : Datum) : Option α :=
+  if vereinbarungZustande then none else some (strukturAm scheitern)
 
-/-- **§ 229 Abs 2:** Greift die Vermutung des Missbrauchs? Änderung iSd § 228 innerhalb eines Jahres nach der Eintragung.
+/-- **§ 229 Abs 2:** Greift die Vermutung des Missbrauchs? Änderung iSd § 228 innerhalb eines Jahres nach der Eintragung. Vor dem
+    8. Oktober 2004 keine Antwort (`offen`).
     @key p229/abs2 -/
 def seMissbrauchVermutet (eintragung aenderung : Datum) (istStrukturaenderung : Wertung) : Wertung :=
-  if aenderung.lt eintragung ∨ (eintragung.plusJahre 1).lt aenderung then nein else istStrukturaenderung
+  if aenderung.lt seGeltungAb then offen
+  else if aenderung.lt eintragung ∨ (eintragung.plusJahre 1).lt aenderung then nein else istStrukturaenderung
 
 /-- **§ 229 Abs 1 und 2:** Ist Missbrauch anzunehmen (dann ist nach § 228 neu zu verhandeln)? Greift die Vermutung und ist sie nicht widerlegt, ja; sonst ja, wenn die
     Änderung geeignet ist, Rechte zu entziehen oder vorzuenthalten. ‚Insbesondere‘ schließt andere Fälle nicht aus.
@@ -222,9 +234,10 @@ def seInhalte230 (mitbestimmungEingefuehrt : Bool) : List Inhalt :=
 def seFehltNach230 (mitbestimmungEingefuehrt : Bool) (vorhanden : List Inhalt) : List Inhalt :=
   (seInhalte230 mitbestimmungEingefuehrt).filter (fun i => !vorhanden.contains i)
 
-/-- **§ 225 Abs 1 und § 230:** Die Vereinbarung muss schriftlich sein und alle Pflichtinhalte enthalten.
+/-- **§ 225 Abs 1 und § 230:** Eine Vereinbarung über den SE-Betriebsrat muss schriftlich sein und alle Pflichtinhalte nach § 230
+    enthalten (eine Vereinbarung nach § 231 prüft `seFehltNach231`).
     @key 10008329/p225/abs1 -/
-def seVereinbarungVollstaendig (schriftlich mitbestimmungEingefuehrt : Bool) (vorhanden : List Inhalt) : Bool :=
+def seVereinbarungVollstaendig230 (schriftlich mitbestimmungEingefuehrt : Bool) (vorhanden : List Inhalt) : Bool :=
   schriftlich && (seFehltNach230 mitbestimmungEingefuehrt vorhanden).isEmpty
 
 /-- **§ 230 Abs 3:** Bei Umwandlung mindestens das bisherige Ausmaß von Unterrichtung, Anhörung und Mitbestimmung.
@@ -281,21 +294,27 @@ theorem arbvg_se_einberufung_struktur :
     seStrukturEinberufung .seBetriebsrat ja ja = ja ∧ seStrukturEinberufung (.arbeitnehmer 1 1) ja ja = ja ∧ seStrukturEinberufung .seBetriebsrat offen ja = offen ∧
     seStrukturEinberufung (.arbeitnehmer 0 0) ja ja = nein := by decide
 
-/-- **Satz (§ 228 Abs 3 bis 5):** Neu zusammensetzen bei geänderten Sitzen; die Vereinbarungsregel gilt, soweit sie entspricht;
-    für den Umfang zählt der Tag des Scheiterns. -/
+/-- **Satz (§ 228 Abs 3 bis 5):** Neu zusammensetzen bei geänderten Sitzen nach Staatennamen; bei gleichen Sitzen nein, außer beim
+    Verhandlungsgremium nach Verschmelzung (offen). Die Vereinbarungsregel gilt, soweit sie entspricht; scheitern die
+    Verhandlungen, gilt das 3. Hauptstück mit der Struktur dieses Tages. -/
 theorem arbvg_se_neuverhandlung :
-    seNeuFuerVerhandlung [500, 500] [600, 400] = true ∧ seNeuFuerVerhandlung [500, 500] [500, 500] = false ∧
+    seNeuFuerVerhandlung .holding false [("AT", 500), ("DE", 500)] [("AT", 600), ("DE", 400)] = ja ∧
+    seNeuFuerVerhandlung .holding false [("AT", 500), ("DE", 500)] [("DE", 500), ("AT", 500), ("FR", 0)] = nein ∧
+    seNeuFuerVerhandlung .verschmelzung false [("AT", 500), ("DE", 500)] [("AT", 500), ("DE", 500)] = offen ∧
+    seNeuFuerVerhandlung .verschmelzung true [("AT", 500), ("DE", 500)] [("AT", 500), ("DE", 500)] = nein ∧
     seNeuVerfahren false ja = .nachGesetz ∧ seNeuVerfahren true ja = .nachVereinbarung ∧ seNeuVerfahren true nein = .nachGesetz ∧
     seNeuVerfahren true offen = .offen ∧
-    seSitzeNachScheitern (fun d => if d.lt ⟨2027, 1, 1⟩ then [800, 200] else [500, 500]) ⟨2026, 12, 31⟩ = [8, 2] ∧
-    seSitzeNachScheitern (fun d => if d.lt ⟨2027, 1, 1⟩ then [800, 200] else [500, 500]) ⟨2027, 1, 1⟩ = [5, 5] := by decide
+    seNachScheitern228 false (fun d => if d.lt ⟨2027, 1, 1⟩ then [800, 200] else [500, 500]) ⟨2026, 12, 31⟩ = some [800, 200] ∧
+    seNachScheitern228 false (fun d => if d.lt ⟨2027, 1, 1⟩ then [800, 200] else [500, 500]) ⟨2027, 1, 1⟩ = some [500, 500] ∧
+    seNachScheitern228 true (fun _ => [1]) ⟨2027, 1, 1⟩ = none := by decide
 
 /-- **Satz (§ 229 Abs 2):** Eintragung am 1. März 2026: eine Änderung am 1. März 2027 wird vermutet, am 2. März nicht; davor auch
     nicht. -/
 theorem arbvg_se_vermutung_ein_jahr :
     seMissbrauchVermutet ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ ja = ja ∧ seMissbrauchVermutet ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ ja = nein ∧
     seMissbrauchVermutet ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ja = ja ∧ seMissbrauchVermutet ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ ja = nein ∧
-    seMissbrauchVermutet ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ offen = offen := by decide
+    seMissbrauchVermutet ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ offen = offen ∧
+    seMissbrauchVermutet ⟨2004, 1, 1⟩ ⟨2004, 10, 7⟩ ja = offen ∧ seMissbrauchVermutet ⟨2004, 1, 1⟩ ⟨2004, 10, 8⟩ ja = ja := by decide
 
 /-- **Satz (§ 229):** Vermutung ohne Gegenbeweis: Missbrauch; mit Gegenbeweis nur noch, wenn die Änderung
     geeignet ist. -/
@@ -309,9 +328,9 @@ theorem arbvg_se_mindestinhalt :
     seFehltNach230 false [.erfassteEinheiten, .zusammensetzung, .befugnisse, .haeufigkeit, .mittel] = [.laufzeit] ∧
     seFehltNach230 true [.erfassteEinheiten, .zusammensetzung, .befugnisse, .haeufigkeit, .mittel, .laufzeit]
       = [.mitbestimmungZahl, .mitbestimmungVerfahren, .mitbestimmungRechte] ∧
-    seVereinbarungVollstaendig true false (seInhalte230 false) = true ∧
-    seVereinbarungVollstaendig false false (seInhalte230 false) = false ∧
-    seVereinbarungVollstaendig true true (seInhalte230 false) = false ∧
+    seVereinbarungVollstaendig230 true false (seInhalte230 false) = true ∧
+    seVereinbarungVollstaendig230 false false (seInhalte230 false) = false ∧
+    seVereinbarungVollstaendig230 true true (seInhalte230 false) = false ∧
     seFehltNach231 [.erfassteEinheiten, .aenderungen, .befugnisse, .zusammentreten, .mittel, .laufzeit] = [.informationspflicht] ∧
     seFehltNach231 seInhalte231 = [] ∧
     seFehltNach230 true [] = [.erfassteEinheiten, .zusammensetzung, .befugnisse, .haeufigkeit, .mittel, .laufzeit,

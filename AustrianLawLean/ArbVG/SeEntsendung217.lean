@@ -1,4 +1,4 @@
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.ArbVG.SeGeltung208
 
 /-!
 # Europäische Gesellschaft: Wer entsendet in das besondere Verhandlungsgremium? (§§ 217 bis 220 ArbVG)
@@ -46,9 +46,9 @@ herangezogen.
 
 **Wortlaut:** § 218 Abs 3a: „Wenn in keinem österreichischen Betrieb des Unternehmens bzw. der Unternehmensgruppe ein Betriebsrat errichtet ist, erfolgt die Entsendung durch die zuständige gesetzliche Interessenvertretung der Arbeitnehmer.“
 
-**Richtlinie:** Art 3 Abs 2 Buchstabe b der Richtlinie 2001/86/EG: Die Mitgliedstaaten sehen vor, dass die Arbeitnehmer der Unternehmen oder Betriebe ohne Arbeitnehmervertreter ‚selbst Mitglieder für das besondere Verhandlungsgremium wählen oder bestellen dürfen‘.
+**Richtlinie:** Art 3 Abs 2 Buchstabe b der Richtlinie 2001/86/EG: Die Mitgliedstaaten sehen vor, dass die Arbeitnehmer der Unternehmen oder Betriebe, ‚in denen unabhängig vom Willen der Arbeitnehmer keine Arbeitnehmervertreter vorhanden sind, selbst Mitglieder für das besondere Verhandlungsgremium wählen oder bestellen dürfen‘. Wer keinen Betriebsrat wählen wollte, ist davon nicht erfasst.
 
-**Modell:** folgt dem Wortlaut des Gesetzes; vor dem 1. August 2023 ist der Fall nicht geregelt (`arbvg_se_ohne_betriebsrat`).
+**Modell:** folgt dem Wortlaut des Gesetzes; vor dem 1. August 2023 ist der Fall nicht geregelt (`ArbVG.SeEntsendung217.arbvg_se_ohne_betriebsrat`).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -88,6 +88,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.ArbVG.SeEntsendung217
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.ArbVG.SeGeltung208 (seGeltungAb)
 
 /-- **§ 217 Abs 1:** Wer kann als österreichisches Mitglied des Verhandlungsgremiums ernannt werden? Ein Betriebsratsmitglied,
     anstelle dessen auch ein Funktionär oder Arbeitnehmer der zuständigen freiwilligen Berufsvereinigung.
@@ -100,10 +101,12 @@ def seKandidatGremium (betriebsratsmitglied gewerkschaftsvertreter : Bool) : Boo
 def seVertretungsbeschlussNoetig (oesterreichischeSitze : Nat) : Bool := decide (1 < oesterreichischeSitze)
 
 /-- **§ 217 Abs 4:** Kommt der Entsendungsbeschluss zustande? Mindestens die Hälfte der Mitglieder anwesend, und die zustimmenden
-    Mitglieder vertreten mehr als die Hälfte der Arbeitnehmer. Unmögliche Zahlen geben `none`.
+    Mitglieder vertreten mehr als die Hälfte der Arbeitnehmer. Unmögliche Zahlen (auch kein Mitglied, keine Arbeitnehmer oder
+    Zustimmung ohne Anwesende) geben `none`.
     @key p217/abs4 -/
 def seEntsendungsbeschluss (mitglieder anwesend vertretenDafuer arbeitnehmer : Nat) : Option Bool :=
-  if mitglieder < anwesend ∨ arbeitnehmer < vertretenDafuer then none
+  if mitglieder = 0 ∨ arbeitnehmer = 0 ∨ mitglieder < anwesend ∨ arbeitnehmer < vertretenDafuer ∨
+      (anwesend = 0 ∧ 0 < vertretenDafuer) then none
   else some (decide (mitglieder ≤ 2 * anwesend) && decide (arbeitnehmer < 2 * vertretenDafuer))
 
 /-- Die Organe, die entsenden. -/
@@ -188,10 +191,11 @@ def seOrganGruppe (l : Vertretungslage) : Zustaendig :=
 def abs3aSeit : Datum := ⟨2023, 8, 1⟩
 
 /-- **§ 218:** Das Entsendeorgan am Tag der Entsendung. Ohne jeden Betriebsrat in Österreich die gesetzliche Interessenvertretung
-    (Abs 3a), vor dem 1. August 2023 nicht geregelt.
+    (Abs 3a), vor dem 1. August 2023 nicht geregelt. Vor dem 8. Oktober 2004 gibt es den VI. Teil noch nicht.
     @key p218@NOR40253114/abs3a -/
 def seEntsendeorgan (l : Vertretungslage) (ebene : Ebene) (tag : Datum) : Zustaendig :=
-  if !l.irgendeinBetriebsrat then
+  if tag.lt seGeltungAb then .nichtGeregelt
+  else if !l.irgendeinBetriebsrat then
     if Datum.le abs3aSeit tag then .organ .interessenvertretung else .nichtGeregelt
   else match ebene with
     | .betrieb => seOrganBetrieb l
@@ -219,7 +223,9 @@ private def lage (br ba mehrere verschieden : Bool) (zbr : Nat) (kv : Bool) : Ve
 /-- **Satz (§ 218 Abs 3a):** Ohne Betriebsrat: ab dem 1. August 2023 die Interessenvertretung, am Tag davor nicht geregelt. -/
 theorem arbvg_se_ohne_betriebsrat :
     seEntsendeorgan (lage false false false false 0 false) .betrieb ⟨2023, 8, 1⟩ = .organ .interessenvertretung ∧
-    seEntsendeorgan (lage false false false false 0 false) .gruppe ⟨2023, 7, 31⟩ = .nichtGeregelt := by decide
+    seEntsendeorgan (lage false false false false 0 false) .gruppe ⟨2023, 7, 31⟩ = .nichtGeregelt ∧
+    seEntsendeorgan (lage true true false false 0 false) .betrieb ⟨2004, 10, 7⟩ = .nichtGeregelt ∧
+    seEntsendeorgan (lage true true false false 0 false) .betrieb ⟨2004, 10, 8⟩ = .organ .betriebsausschuss := by decide
 
 /-- **Satz (§ 218 Abs 1 bis 3):** Die Kaskade: Betriebsausschuss vor Betriebsrat, mehrere Unternehmen Versammlung, ein oder
     mehrere Zentralbetriebsräte, Konzernvertretung vor allem. -/
@@ -241,7 +247,11 @@ theorem arbvg_se_organ_kaskade :
 theorem arbvg_se_beschluss_entsendung :
     seEntsendungsbeschluss 10 5 501 1000 = some true ∧ seEntsendungsbeschluss 10 4 501 1000 = some false ∧
     seEntsendungsbeschluss 10 10 500 1000 = some false ∧ seEntsendungsbeschluss 10 11 501 1000 = none ∧
-    seEntsendungsbeschluss 10 5 1001 1000 = none ∧ seEntsendungsbeschluss 10 10 1000 1000 = some true := by decide
+    seEntsendungsbeschluss 10 5 1001 1000 = none ∧ seEntsendungsbeschluss 10 10 1000 1000 = some true ∧
+    seEntsendungsbeschluss 0 0 1 1 = none ∧ seEntsendungsbeschluss 10 0 501 1000 = none ∧
+    seEntsendungsbeschluss 10 0 0 1000 = some false ∧ seEntsendungsbeschluss 10 5 0 0 = none ∧
+    seEntsendungsbeschluss 0 0 0 1000 = none ∧ seEntsendungsbeschluss 10 0 1 1000 = none ∧
+    seEntsendungsbeschluss 1 1 600 1000 = some true := by decide
 
 /-- **Satz (§§ 217 Abs 1 und 2, 219 Abs 2):** Gewerkschaftsvertreter sind hier wählbar; ein Vertretungsbeschluss erst ab zwei
     Sitzen; Vorsitz braucht einen Stellvertreter. -/

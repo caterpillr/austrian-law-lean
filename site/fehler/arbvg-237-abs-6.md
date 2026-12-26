@@ -3,13 +3,13 @@ titel: ArbVG § 237 Abs 6 verweist auf „Abs. 4 Z 2 bis 5“, die Ziffern stehe
 bestimmung: § 237 Abs 6 Arbeitsverfassungsgesetz (ArbVG), Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE-Betriebsrat)
 art: Verweis auf das falsche Ziel (Absatz um eins daneben)
 issue: 1007
-modul: AustrianLawLean/ArbVG/Betriebsrat.lean
+modul: AustrianLawLean/ArbVG/SeBetriebsrat232.lean
 kurz: Abs 6 verweist auf „Abs. 4 Z 2 bis 5“; Abs 4 hat keine Ziffern, die Ziffern 1 bis 5 über das Ende der Mitgliedschaft stehen in Abs 5. Der Wortlaut ist seit dem 8. Oktober 2004 so.
 ---
 
 ## Wortlaut vorher und nachher
 
-Der Verweis steht seit der ältesten im RIS geführten Fassung des § 237 (in Kraft seit 8. Oktober 2004, `NOR40053890`) unverändert im Text. Die Fassung ab 1. Jänner 2017 (heute: `NOR40188844`, Fassung vom 14. 12. 2026) hat nur Abs 1 erster Satz geändert (Tätigkeitsdauer vier statt fünf Jahre); die Absätze 4 bis 6 haben dieselben Wörter. Ein „vorher“ und „nachher“ gibt es für die Verweisstelle daher nicht; der Text war, soweit das RIS ihn führt, von Anfang an so.
+Der Verweis steht seit der ältesten im RIS geführten Fassung des § 237 (in Kraft seit 8. Oktober 2004, `NOR40053890`) unverändert im Text. Die Fassung ab 1. Jänner 2017 (heute: `NOR40188844`, Fassung vom 14. 12. 2026) hat nur Abs 1 erster Satz geändert (Tätigkeitsdauer fünf statt vier Jahre); die Absätze 4 bis 6 haben dieselben Wörter. Ein „vorher“ und „nachher“ gibt es für die Verweisstelle daher nicht; der Text war, soweit das RIS ihn führt, von Anfang an so.
 
 > § 237 Abs. 4: „Die Mitgliedschaft zum SE-Betriebsrat beginnt mit der Bekanntgabe des Entsendungsbeschlusses (§ 234).“
 
@@ -35,4 +35,4 @@ Nicht durchgesehen. Rechtsprechung: keine gefunden (RIS-Abfrage nach der Norm �
 
 ## Was das Modell tut
 
-Der SE-Betriebsrat ist nicht modelliert; kein Lean-Modul behandelt § 237 ArbVG. Als Modul ist im Kopf dieser Seite deshalb das nächstliegende des Gesetzes angegeben (`ArbVG.Betriebsrat`, Betriebsrat im Betrieb), das die Stelle nicht trägt. Das Modell ändert den Gesetzestext nicht. Issue #1007 (gefunden mit dem Verweis-Prüfwerkzeug, Stichprobe zu #911, `reviews/2026-12-13-verweise-stichprobe.md`).
+Das Modell liest den Verweis als Abs 5 Z 2 bis 5: Bei diesen Gründen ist nach § 223 Abs 3 nachzubesetzen, beim Ablauf der Tätigkeitsdauer (Z 1) nicht (`ArbVG.SeBetriebsrat232.seBrNachbesetzung`). Den Gesetzestext ändert das Modell nicht. Issue #1007 (gefunden mit dem Verweis-Prüfwerkzeug, Stichprobe zu #911, `reviews/2026-12-13-verweise-stichprobe.md`).

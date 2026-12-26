@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -55,8 +56,6 @@ je 0 Treffer. ‚SE-Betriebsrat‘ beim VfGH (Entscheidungstexte): 1 Treffer (V7
 Abs 2 der Betriebsrats-Geschäftsordnung 1974 und wird nicht verwendet. Entscheidungen der Schlichtungsstellen und des
 Bundeseinigungsamts nicht abgefragt.
 
-## Spannungen
-
 ## Befunde
 
 * **Der Sitz entscheidet nicht über alles (`arbvg_se_ausland_nur_genannte`).** Liegt der Sitz der SE nicht im Inland, gilt der
@@ -79,6 +78,9 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 208 bis 214 ArbVG (SE: Geltungsbereich, auch bei Sitz im Ausland, beteiligte Gesellschaften, Unterrichtung, Anhörung, Mitbestimmung) | `arbvg_se_geltung_inland`, `arbvg_se_ausland_nur_genannte`, `arbvg_se_beteiligte_je_gruendungsform`
 
 namespace AustrianLawLean.ArbVG.SeGeltung208
+
+/-- Seit diesem Tag gilt der VI. Teil (§ 272 Abs 16 ArbVG). Davor gibt kein Modul dieses Pakets eine Antwort. -/
+def seGeltungAb : AustrianLawLean.Grundlagen.Datum := ⟨2004, 10, 8⟩
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 

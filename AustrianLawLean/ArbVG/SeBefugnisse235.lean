@@ -1,7 +1,7 @@
 import AustrianLawLean.ArbVG.SeBeschluesse221
 
 /-!
-# Europäische Gesellschaft: Geschäftsordnung, Sitzungen und Befugnisse des SE-Betriebsrates (§§ 235, 236, 238 bis 242 ArbVG)
+# Europäische Gesellschaft: SE-Betriebsrat kraft Gesetzes, Geschäftsordnung, Sitzungen und Befugnisse (§§ 235, 236, 238 bis 242 ArbVG)
 
 Fassung: RIS, geltende Fassung am 26. Dezember 2026, CC BY 4.0, Arbeitsverfassungsgesetz (ArbVG), Gesetzesnummer `10008329`:
 § 235 (`NOR40053888`), § 236 (`NOR40053889`), § 238 (`NOR40053891`), § 239 (`NOR40053892`), § 240 (`NOR40053893`), § 241 (`NOR40053894`), § 242 (`NOR40053895`). Alle gelten seit 8. Oktober 2004 (§ 272 Abs 16 ArbVG).
@@ -34,6 +34,9 @@ Zitate (wörtlich aus dem RIS, CC BY 4.0):
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Geltungsbereich.** Diese Bestimmungen stehen im 3. Hauptstück und gelten kraft Gesetzes, für einen vereinbarten SE-Betriebsrat
+nur, wenn die Vereinbarung es anordnet (§ 232 Abs 2, `ArbVG.SeBetriebsrat232.seHauptstueckGilt`).
+
 ## Rechtsprechung
 
 Abfragen des RIS (Justiz), je Norm ‚ArbVG §235‘, ‚§236‘ und ‚§238‘ bis ‚§242‘, am 26. Dezember 2026: 0 Treffer. VwGH und VfGH je
@@ -45,8 +48,6 @@ dazu.
 
 **Europäischer Betriebsrat im Vergleich.** Dessen engerer Ausschuss darf einen Vorsitzenden und höchstens vier weitere
 Mitglieder haben (§ 195 ArbVG, Paket 5), beim SE-Betriebsrat sind es höchstens zwei weitere (§ 236).
-
-## Spannungen
 
 ## Befunde
 
@@ -74,19 +75,19 @@ Ausschuss ‚rechtfertigt‘ und ob Umstände ‚erhebliche Auswirkungen‘ habe
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 235, 236, 238 bis 242 ArbVG (SE-Betriebsrat: Geschäftsordnung, Beschlüsse, engerer Ausschuss, Kosten, Unterrichtung und Anhörung) | `arbvg_se_go_und_beschluss`, `arbvg_se_engerer_ausschuss`, `arbvg_se_jahressitzung`
+-- Modultabelle: §§ 235, 236, 238 bis 242 ArbVG (SE-Betriebsrat kraft Gesetzes: Geschäftsordnung, Beschlüsse, engerer Ausschuss, Kosten, Unterrichtung und Anhörung) | `arbvg_se_go_und_beschluss`, `arbvg_se_engerer_ausschuss`, `arbvg_se_jahressitzung`
 
 namespace AustrianLawLean.ArbVG.SeBefugnisse235
 
 open AustrianLawLean.ArbVG.SeBeschluesse221 (Kosten seKostenTragen)
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 
-/-- **§ 235 Abs 1 Satz 1 und 2:** Wer darf zur konstituierenden Sitzung einladen? Das Leitungsorgan der SE; kommt es der Pflicht
-    nicht nach, jedes Mitglied.
+/-- **§ 235 Abs 1 Satz 1 und 2:** Darf diese Person zur konstituierenden Sitzung des SE-Betriebsrates kraft Gesetzes einladen? Das
+    Leitungsorgan der SE; jedes Mitglied, sobald das Organ seiner Pflicht, ‚unverzüglich‘ einzuladen, nicht nachkommt (Wertung).
     @key p235/abs1/satz1
     @key p235/abs1/satz2 -/
-def seDarfEinladen (istOrgan istMitglied organHatEingeladen : Bool) : Bool :=
-  istOrgan || (istMitglied && !organHatEingeladen)
+def seDarfEinladen (istOrgan istMitglied : Bool) (organSaeumig : Wertung) : Wertung :=
+  if istOrgan then ja else if istMitglied then organSaeumig else nein
 
 /-- **§ 235 Abs 1 Satz 3:** Ein Vorsitzender und mindestens ein Stellvertreter sind zu wählen.
     @key p235/abs1/satz3 -/
@@ -108,16 +109,18 @@ def seVertreter (goBestimmtAnderes vorsitzenderVerhindert : Bool) : Vertreter :=
   if goBestimmtAnderes then .nachGeschaeftsordnung
   else if vorsitzenderVerhindert then .stellvertreter else .vorsitzender
 
-/-- **§ 235 Abs 3 Satz 1:** Die Geschäftsordnung braucht die Mehrheit der Stimmen der Mitglieder.
+/-- **§ 235 Abs 3 Satz 1:** Die Geschäftsordnung des SE-Betriebsrates kraft Gesetzes braucht die Mehrheit der Stimmen der Mitglieder.
+    Ohne Mitglieder oder mit mehr Stimmen als Mitgliedern keine Antwort (`none`).
     @key p235/abs3/satz1 -/
-def seGeschaeftsordnung (dafuer mitglieder : Nat) : Bool := decide (mitglieder < 2 * dafuer)
+def seGeschaeftsordnung (dafuer mitglieder : Nat) : Option Bool :=
+  if mitglieder = 0 ∨ mitglieder < dafuer then none else some (decide (mitglieder < 2 * dafuer))
 
 /-- **§ 235 Abs 4 Satz 3 und 4:** Beschluss: mindestens die Hälfte anwesend, einfache Mehrheit der abgegebenen Stimmen. Unmögliche
     Zahlen geben `none`.
     @key p235/abs4/satz3
     @key p235/abs4/satz4 -/
 def seBrBeschluss (mitglieder anwesend dafuer abgegeben : Nat) : Option Bool :=
-  if mitglieder < anwesend ∨ anwesend < abgegeben ∨ abgegeben < dafuer then none
+  if mitglieder = 0 ∨ mitglieder < anwesend ∨ anwesend < abgegeben ∨ abgegeben < dafuer then none
   else some (decide (mitglieder ≤ 2 * anwesend) && decide (abgegeben < 2 * dafuer))
 
 /-- **§ 236 Satz 1:** Ist die Lage zum engeren Ausschuss fehlerhaft? Gewählt mit mehr als zwei weiteren Mitgliedern: ja. Nicht
@@ -132,13 +135,16 @@ structure Vorbereitung where
   ausschuss : Nat
   /-- Mitglieder des SE-Betriebsrates, die unmittelbar betroffene Arbeitnehmer vertreten. -/
   betroffene : Nat
+  /-- Davon schon Mitglieder des engeren Ausschusses. -/
+  betroffeneImAusschuss : Nat
 
 /-- **§ 236 Satz 2 und § 241 Abs 2:** Teilnehmerzahl; die betroffenen Mitglieder kommen nur bei einer Sitzung zu außergewöhnlichen
-    Umständen dazu.
+    Umständen dazu, wer schon im Ausschuss sitzt, zählt einmal. Mehr im Ausschuss als betroffen oder im Ausschuss: keine Antwort.
     @key p236/t1/satz2
     @key p241/abs2 -/
-def seTeilnehmer (v : Vorbereitung) (aussergewoehnlicheUmstaende : Bool) : Nat :=
-  v.ausschuss + (if aussergewoehnlicheUmstaende then v.betroffene else 0)
+def seTeilnehmer (v : Vorbereitung) (aussergewoehnlicheUmstaende : Bool) : Option Nat :=
+  if v.ausschuss < v.betroffeneImAusschuss ∨ v.betroffene < v.betroffeneImAusschuss then none
+  else some (v.ausschuss + (if aussergewoehnlicheUmstaende then v.betroffene - v.betroffeneImAusschuss else 0))
 
 /-- **§ 238:** Kosten des SE-Betriebsrates und des engeren Ausschusses trägt die SE, dieselben Posten wie § 224.
     @key p238 -/
@@ -193,11 +199,17 @@ def seUnterlageZuUebermitteln : Unterlage → Wertung
   | .hauptversammlungsunterlage => ja
   | .sonstige => offen
 
-/-- **§ 241 Abs 1 Satz 1 und 2:** Recht auf ein Treffen: außergewöhnliche Umstände mit erheblichen Auswirkungen auf die
-    Interessen der Arbeitnehmer (beides Wertungen) und ein Antrag.
+/-- **§ 241 Abs 1 Satz 1:** Recht auf Unterrichtung ehest möglich, ohne Antrag: außergewöhnliche Umstände mit erheblichen
+    Auswirkungen auf die Interessen der Arbeitnehmer (beides Wertungen).
     @key p241/abs1/satz1 -/
+def seUnterrichtungAussergewoehnlich (aussergewoehnlicheUmstaende erheblicheAuswirkungen : Wertung) : Wertung :=
+  und aussergewoehnlicheUmstaende erheblicheAuswirkungen
+
+/-- **§ 241 Abs 1 Satz 2:** Recht auf ein Treffen mit der Leitung: außergewöhnliche Umstände mit erheblichen Auswirkungen und ein
+    Antrag.
+    @key p241/abs1/satz2 -/
 def seSondersitzung (aussergewoehnlicheUmstaende erheblicheAuswirkungen : Wertung) (antrag : Bool) : Wertung :=
-  und aussergewoehnlicheUmstaende (und erheblicheAuswirkungen (ofBool antrag))
+  und (seUnterrichtungAussergewoehnlich aussergewoehnlicheUmstaende erheblicheAuswirkungen) (ofBool antrag)
 
 /-- Gremium, das die Leitung trifft. -/
 inductive Treffen where
@@ -224,18 +236,21 @@ def seBelegschaftInformieren (verschwiegenheitspflicht : Bool) : Wertung := if v
 
 /-! ## Grenzfälle -/
 
-/-- **Satz (§ 235 Abs 1 und 2):** Lädt das Organ nicht ein, darf jedes Mitglied; sonst niemand außer dem Organ. -/
+/-- **Satz (§ 235 Abs 1 und 2):** Ist das Organ säumig, darf jedes Mitglied; solange offen ist, ob es säumig ist, bleibt es offen;
+    sonst niemand außer dem Organ. -/
 theorem arbvg_se_einladung_und_vertretung :
-    seDarfEinladen false true false = true ∧ seDarfEinladen false true true = false ∧ seDarfEinladen true false false = true ∧
-    seDarfEinladen false false false = false ∧ seBrVorsitzGewaehlt 1 2 = true ∧ seBrVorsitzGewaehlt 1 1 = true ∧ seBrVorsitzGewaehlt 1 0 = false ∧
-    seBrVorsitzGewaehlt 2 1 = false ∧ seVertreter false false = .vorsitzender ∧ seVertreter false true = .stellvertreter ∧
+    seDarfEinladen false true ja = ja ∧ seDarfEinladen false true nein = nein ∧ seDarfEinladen false true offen = offen ∧
+    seDarfEinladen true false nein = ja ∧ seDarfEinladen false false ja = nein ∧ seBrVorsitzGewaehlt 1 2 = true ∧
+    seBrVorsitzGewaehlt 1 1 = true ∧ seBrVorsitzGewaehlt 1 0 = false ∧ seBrVorsitzGewaehlt 2 1 = false ∧
+    seVertreter false false = .vorsitzender ∧ seVertreter false true = .stellvertreter ∧
     seVertreter true true = .nachGeschaeftsordnung := by decide
 
 /-- **Satz (§ 235 Abs 3 und 4):** Bei neun Mitgliedern beschließt man mit drei gegen zwei bei fünf Anwesenden; die
     Geschäftsordnung braucht fünf Ja. Vier Anwesende genügen nicht, Gleichstand auch nicht. -/
 theorem arbvg_se_go_und_beschluss :
-    seBrBeschluss 9 5 3 5 = some true ∧ seGeschaeftsordnung 3 9 = false ∧ seGeschaeftsordnung 4 9 = false ∧
-    seGeschaeftsordnung 5 9 = true ∧ seGeschaeftsordnung 4 8 = false ∧
+    seBrBeschluss 9 5 3 5 = some true ∧ seGeschaeftsordnung 3 9 = some false ∧ seGeschaeftsordnung 4 9 = some false ∧
+    seGeschaeftsordnung 5 9 = some true ∧ seGeschaeftsordnung 4 8 = some false ∧ seGeschaeftsordnung 9 9 = some true ∧
+    seGeschaeftsordnung 10 9 = none ∧ seGeschaeftsordnung 0 0 = none ∧ seBrBeschluss 0 0 0 0 = none ∧
     seBrBeschluss 9 9 5 9 = some true ∧ seBrBeschluss 9 5 5 5 = some true ∧ seBrBeschluss 10 5 3 5 = some true ∧ seBrBeschluss 9 4 3 4 = some false ∧ seBrBeschluss 10 5 2 4 = some false ∧
     seBrBeschluss 10 5 3 6 = none ∧ seBrBeschluss 10 11 3 5 = none ∧ seBrBeschluss 10 5 5 4 = none := by decide
 
@@ -244,7 +259,9 @@ theorem arbvg_se_go_und_beschluss :
 theorem arbvg_se_engerer_ausschuss :
     seAusschussFehlerhaft ja true 2 = nein ∧ seAusschussFehlerhaft ja true 3 = ja ∧ seAusschussFehlerhaft nein true 3 = ja ∧
     seAusschussFehlerhaft ja false 0 = ja ∧ seAusschussFehlerhaft nein false 0 = nein ∧
-    seAusschussFehlerhaft offen false 0 = offen ∧ seTeilnehmer ⟨3, 4⟩ true = 7 ∧ seTeilnehmer ⟨3, 4⟩ false = 3 := by decide
+    seAusschussFehlerhaft offen false 0 = offen ∧ seTeilnehmer ⟨3, 4, 0⟩ true = some 7 ∧ seTeilnehmer ⟨3, 4, 0⟩ false = some 3 ∧
+    seTeilnehmer ⟨3, 4, 2⟩ true = some 5 ∧ seTeilnehmer ⟨3, 3, 3⟩ true = some 3 ∧ seTeilnehmer ⟨3, 4, 4⟩ true = none ∧
+    seTeilnehmer ⟨3, 1, 2⟩ true = none := by decide
 
 /-- **Satz (§§ 238, 239):** Genannte Kosten auch beim SE-Betriebsrat; das Recht auf Anhörung braucht den Bezug zu Interessen oder
     die Überschreitung nationaler Befugnisse. -/
@@ -262,9 +279,11 @@ theorem arbvg_se_jahressitzung :
     seUnterlageZuUebermitteln .tagesordnungOrgan = ja ∧ seUnterlageZuUebermitteln .hauptversammlungsunterlage = ja ∧
     seUnterlageZuUebermitteln .sonstige = offen := by decide
 
-/-- **Satz (§§ 241, 242):** Sondersitzung nur auf Antrag bei erheblichen Auswirkungen; ein weiteres Treffen bei Abweichen; die
+/-- **Satz (§§ 241, 242):** Unterrichtung ohne Antrag; Sondersitzung nur auf Antrag bei erheblichen Auswirkungen; ein weiteres Treffen bei Abweichen; die
     Information hat unter Verschwiegenheit eine offene Grenze. -/
 theorem arbvg_se_sonderumstaende :
+    seUnterrichtungAussergewoehnlich ja ja = ja ∧ seUnterrichtungAussergewoehnlich ja nein = nein ∧
+    seUnterrichtungAussergewoehnlich offen ja = offen ∧ seUnterrichtungAussergewoehnlich nein offen = nein ∧
     seSondersitzung ja ja true = ja ∧ seSondersitzung ja ja false = nein ∧ seSondersitzung ja offen true = offen ∧
     seSondersitzung offen ja true = offen ∧ seSondersitzung nein ja true = nein ∧ seSondersitzung ja nein true = nein ∧
     seTreffendesGremium true = .engererAusschuss ∧ seTreffendesGremium false = .seBetriebsrat ∧ seWeiteresTreffen false = true ∧ seWeiteresTreffen true = false ∧

@@ -150,3 +150,45 @@ Vorschlag: Zusatzkandidaten und Zuteilung mitvergleichen, oder `Wertung` mit `of
 ## Nicht geprüft
 
 Lean-Übersetzung und Beweise (nichts gebaut), Mutationsangaben des Autors, Lauf von `site/build.py`, österreichisches SE-Gesetz, §§ 244 ff, §§ 250, 251, Rechtsprechung je Norm bei VwGH und VfGH, Schlichtungsstellen und Bundeseinigungsamt, Materialien.
+
+## Erledigung
+
+26. Dezember 2026. Jeden Befund am Normtext geprüft (`tools/saetze.py`, Richtlinie und EuGH-Spruch über CELLAR, § 233, § 237 am
+BGBl. I Nr. 82/2004). Alle 24 tragen. Kein Gate, kein Vollbau; die geänderten Module mit `--wfail` gebaut. Keine
+veröffentlichten Ergebnisse berührt (Paket noch nicht gemergt), daher keine Zeile in `CORRECTIONS.md`.
+
+| Befund | Erledigung |
+|---|---|
+| K1.1 | `seBrNeuBilden` sieht beim Rücktritt die Stimmen an; `seBrEndetVorzeitig` und `seBrNeuBilden` geben `Option Bool` (`none` bei unmöglichen Zahlen). |
+| K1.2 | Neue Funktion `seBrDauer` verbindet `seHauptstueckGilt` mit der Dauer; Frage beginnt mit ‚Nicht unbedingt‘. |
+| K1.3 | Frage nennt Unternehmen und Unternehmensgruppe und den Kreis der Entsendbaren. |
+| K1.4 | `seNeuZusammenzusetzen` vergleicht Sitze nach Staatennamen, bei Verschmelzung auch Zusatzkandidaten und Zuteilung, sonst `offen`; `seNeuFuerVerhandlung` und `seBrNeuZusammensetzen` ebenfalls nach Namen. |
+| K2.1 | `seEntsendbar234` (wie `arbvgEntsendbar193` im Paket 5) gibt ohne jeden Betriebsrat `offen`; Spannung zum Unionsrecht. |
+| K2.2 | Titel, Kopf, Modultabelle und Doc-Texte sagen ‚kraft Gesetzes‘; Geltungsbereich im Kopf. |
+| K2.3 | `seBrKraftGesetzes` hat die Eingabe `wiederaufnahmeGescheitert` und nutzt `seDrittesHauptstueckAusgeschlossen`. |
+| K2.4 | `seDarfEinladen` mit der Säumnis als `Wertung`. |
+| K2.5 | Unmögliche Eingaben geben `none` oder `offen` (`seSitze`, `seEntsendungsbeschluss`, `moeglich` und damit beide Mehrheiten, `seGeschaeftsordnung`, `seBrBeschluss`, `seWiedereinberufung`, `seVereinbarungRechtzeitig`). |
+| K2.6 | Je Gesellschaft höchstens ein Zusatzsitz, Arbeitnehmer aller Staaten zusammen; bei mehreren Staaten `offen`. |
+| K2.7 | Bedingung ‚unabhängig vom Willen der Arbeitnehmer‘ zitiert, Spannung darauf beschränkt. |
+| K2.8 | Vor dem 8. Oktober 2004 keine Antwort: `seEntsendeorgan` `nichtGeregelt`, `seBrDauerJahre`, `seUeberpruefungstag`, `seVerhandlungsende` `none`, `seKlageEnde` `vorGeltung`, `seBrEnde` `vorGeltung`, Fristfragen `offen`. |
+| K2.9 | `seAbberufungPflicht` nimmt die Art der Entsendung. |
+| K3.1 | `p223/abs2`: Schlüssel nur an Z 3, die übrigen `@nicht-modelliert`; `p241/abs1/satz1` an neuer `seUnterrichtungAussergewoehnlich`; `p237/abs5` `@nicht-modelliert`; `p228/abs5` neu als `seNachScheitern228`; `p216/abs5/satz1` siehe K1.4; `p215/abs4` `@nicht-modelliert`, `seArbeitnehmerzahl` entfernt. |
+| K3.2 | Fälle für ungültigen Rücktritt, zwei Staaten, gescheiterte Wiederaufnahme, leere Abstimmung; `Vorbereitung` hat `betroffeneImAusschuss` (kein doppeltes Zählen). |
+| K3.3 | `PLAN.md` führt die Hauptsitzung nach. |
+| K4.1, K4.2 | Beide Fragen neu gefasst; K4.1 mit Beispiel zu `seMissbrauch`. |
+| K4.3, K4.4 | Zwei Punkte in `befunde.md` neu, der Punkt zur Überprüfung ergänzt. |
+| K4.5 | Fehlerseite `arbvg-237-abs-6` nachgeführt. |
+| K4.6 | C-706/22: Voraussetzung sind beteiligte Gesellschaften ohne Arbeitnehmer und ohne Töchter mit Arbeitnehmern. |
+| K4.7 | Annahme nennt die Verlängerung durch BGBl. II Nr. 460/2020. |
+| K4.8 | Leere Abschnitte entfernt. |
+| K4.9 | `seAufforderungZeitgerechtSchriftlich` und `seVereinbarungVollstaendig230`. |
+| Frage 8 | Neue Seite `site/fehler/arbvg-237-abs-2-z-3.md` (`issue: keines`), ‚währen‘ dort und in `befunde.md`. |
+
+**Mutation** (`-j 1`, nur die geänderten und neuen Definitionen): 367 Mutanten, 335 gültig. Im ersten Lauf 21 Überlebende; 12
+waren echte Lücken (Randfälle von `seSitzeJeStaat`, `seSitzeNachStaat`, `seEntsendungsbeschluss`, `moeglich`), nach neuen Fällen
+getötet. Die 9 übrigen vertauschen Argumente symmetrischer Funktionen (gleiche Elemente, ‚oder‘) und sind gleichwertig;
+`seGleicheKandidaten` und `seBrNeuZusammensetzen` haben nur solche Mutanten.
+
+**Offen:** `seAnlassTauglich` nimmt mehr Antragende als Arbeitnehmer an (nicht Teil der Befunde). Die reinen Datumsvergleiche
+`seGremiumTaetigAb`, `seGremiumMitgliedAb`, `seBrMitgliedAb` haben keine Vorbedingung für den 8. Oktober 2004. Ob beim
+Verhandlungsgremium einer bereits gegründeten SE die Zusatzsitze noch zählen (§ 228 Abs 3 mit § 216 Abs 5), bleibt `offen`.
