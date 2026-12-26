@@ -1995,6 +1995,7 @@ import AustrianLawLean.Fragen.Krankenversicherung
 import AustrianLawLean.Fragen.KrankenversicherungLeistungsbezugAllaussagen
 import AustrianLawLean.Fragen.Kriegsopfer
 import AustrianLawLean.Fragen.Krypto
+import AustrianLawLean.Fragen.KtnSHGVerfahren
 import AustrianLawLean.Fragen.KuendigungDauerschuld
 import AustrianLawLean.Fragen.Kuendigungsverfahren
 import AustrianLawLean.Fragen.Kuenstler
@@ -3163,13 +3164,17 @@ import AustrianLawLean.KtnRDG.Rettungsdienst
 import AustrianLawLean.KtnSG.Pflichten
 import AustrianLawLean.KtnSG.Sammlung
 import AustrianLawLean.KtnSHG.Anspruch
+import AustrianLawLean.KtnSHG.Antrag
 import AustrianLawLean.KtnSHG.Arbeitskraft
 import AustrianLawLean.KtnSHG.Einsatz
 import AustrianLawLean.KtnSHG.Ersatz
 import AustrianLawLean.KtnSHG.Fassungen
+import AustrianLawLean.KtnSHG.Kosten
 import AustrianLawLean.KtnSHG.Kuerzung
 import AustrianLawLean.KtnSHG.Lebensunterhalt
 import AustrianLawLean.KtnSHG.LebensunterhaltAllaussagen
+import AustrianLawLean.KtnSHG.Notlage
+import AustrianLawLean.KtnSHG.Sonderleistungen
 import AustrianLawLean.KtnSHG.Verfahren
 import AustrianLawLean.KtnSHG.Zuschlaege
 import AustrianLawLean.KtnSSchG.Befugnis
