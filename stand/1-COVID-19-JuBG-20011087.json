@@ -19,6 +19,7 @@
         "AustrianLawLean/AHG/Haftung.lean",
         "AustrianLawLean/EPG/Pflichten.lean",
         "AustrianLawLean/Flurverfassung/Fristen.lean",
+        "AustrianLawLean/GmbHG/Verschmelzung96.lean",
         "AustrianLawLean/Grundlagen/HemmungFruehjahr2020.lean",
         "AustrianLawLean/KartG/Gerichtsgebuehren.lean",
         "AustrianLawLean/KartG/SchadenVergleichVerjaehrung.lean",
@@ -27,7 +28,9 @@
         "AustrianLawLean/NOeStrG/Enteignung.lean",
         "AustrianLawLean/SbgStrG/Enteignung.lean",
         "AustrianLawLean/StEG/Verfahren.lean",
-        "AustrianLawLean/UGB/JahresabschlussPandemie.lean"
+        "AustrianLawLean/UGB/JahresabschlussPandemie.lean",
+        "AustrianLawLean/HGG/Gesundheit.lean",
+        "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean"
       ],
       "notiz": "Fortlaufhemmung 22. 3. bis 30. 4. 2020; Gesetz am 30. 6. 2023 außer Kraft"
     },

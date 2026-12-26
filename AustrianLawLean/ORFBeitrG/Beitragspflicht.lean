@@ -138,6 +138,15 @@ def hoechstbetrag : Nat := 1530
     Ra 2025/15/0009, RS 1). Parameter für die Zeit nach 2029 oder eine Neufestlegung. -/
 def beitragMonat : Nat := 1530
 
+/-- Der Beitrag je Monat im Jahr `jahr`: 2026 und 2027 ist keine Änderung kundgemacht; für andere Jahre `none`. -/
+def beitragMonatImJahr (jahr : Nat) : Option Nat :=
+  if 2026 ≤ jahr ∧ jahr ≤ 2027 then some beitragMonat else none
+
+/-- **Satz:** 2026 und 2027 derselbe Beitrag, nie über dem Höchstbetrag; davor und danach `none`. -/
+theorem beitragMonatImJahr_grenzen :
+    beitragMonatImJahr 2025 = none ∧ beitragMonatImJahr 2026 = some 1530 ∧ beitragMonatImJahr 2027 = some 1530 ∧
+    beitragMonatImJahr 2028 = none ∧ (beitragMonatImJahr 2027).all (· ≤ hoechstbetrag) = true := by decide
+
 /-- Befund: Der Beitrag liegt nicht über dem Höchstbetrag des § 31 Abs 19 Z 2 ORF-G. -/
 theorem beitrag_im_hoechstbetrag : beitragMonat ≤ hoechstbetrag := by decide
 

@@ -138,6 +138,34 @@
       "historisch": [
         "LNO40078820"
       ]
+    },
+    {
+      "kurz": "NÖ GO 1973",
+      "gesetzesnummer": "20000105",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LNO40015510",
+      "hash": "sha256:11884ade9801564e1bdf72567ef241b49fc67620cf4bfcd01d788fd81580453e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeGRWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GO 1973",
+      "gesetzesnummer": "20000105",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LNO40001695",
+      "hash": "sha256:03acffc9d69f56c9e76036c747615c1bb0fb726661db7eed765ca06e420f710e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeGRWO/Wahlrecht.lean"
+      ]
     }
   ]
 }

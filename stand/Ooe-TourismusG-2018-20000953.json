@@ -160,6 +160,76 @@
         "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
       ],
       "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LOO40024550",
+      "hash": "sha256:fd66a67615a0e41c486a179dc15036b545358b684200b1c2a65e0a832ee86ee0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Ferienwohnungen.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "LOO40024551",
+      "hash": "sha256:9393c635fd407ec353419cd3e62e4d8f4ac652e6871f14c567bd2686d686dc81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Ferienwohnungen.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LOO40018517",
+      "hash": "sha256:f2a8cfbf327820a21781e9da87ac0986123557c6c0b876c4ddb5002de247d24a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Ferienwohnungen.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "LOO40022333",
+      "hash": "sha256:0bafeb6ff18efc08bd30774c8532105db58d013facde7caff6a37c74caeba7cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeTourismusG/Campieren.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "LOO40022339",
+      "hash": "sha256:37f409c5dddf47d86f5d14c307c22c1c7797e0e2c4430d2af78b3f1c9e4fedb0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeTourismusG/Campieren.lean"
+      ]
     }
   ]
 }

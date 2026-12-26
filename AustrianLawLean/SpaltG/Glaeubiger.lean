@@ -1,9 +1,10 @@
 import AustrianLawLean.AktG.Glaeubiger226
+import AustrianLawLean.SpaltG.Vorbereitung
 
 /-!
 # Spaltung: Schutz der Gläubiger (§ 15 SpaltG)
 
-Fassung: RIS, Bundesgesetz über die Spaltung von Kapitalgesellschaften (Gesetzesnummer `10003416`), geltende Fassung am 25. Dezember 2026, CC BY 4.0. § 15 (`NOR40248523`).
+Fassung: RIS, Bundesgesetz über die Spaltung von Kapitalgesellschaften (Gesetzesnummer `10003416`), geltende Fassung am 25. Dezember 2026, CC BY 4.0. § 15 (`NOR40248523`), § 19 (`NOR40248524`).
 
 * **Für alte Schulden haften alle.** Die Gesellschaft, die eine Schuld nach dem Plan übernimmt, haftet voll. Die anderen haften mit, aber nur bis zum Wert ihres eigenen Vermögens nach Abzug der Schulden.
 * **Wer schon gezahlt hat,** haftet um diesen Betrag weniger.
@@ -17,7 +18,10 @@ Zum Vergleich mit früher dient § 15 (`NOR40130172`), in Geltung von August 201
 Abfrage am 25. Dezember 2026 nach Norm zu §§ 1 bis 19 SpaltG (Justiz, VwGH, VfGH), gelesen als Rechtssätze.
 
 * **OGH RS0118145 und RS0118144** (5 Ob 182/03f): Erfasst sind alle Forderungen, deren Ursache vor dem Tag der Eintragung liegt, auch aus laufenden Verträgen. Dort endet die Mithaftung nach fünf Jahren (`mithaftungLaufend`).
-* **OGH RS0130864** (1 Ob 93/16g): Anleihen kann die Gesellschaft bei der Spaltung nicht einfach auszahlen; sie muss gleichwertige Rechte geben (`abgelten`).
+* **OGH RS0130864** (1 Ob 93/16g, zu einer Spaltung zur Aufnahme): Anleihen kann die Gesellschaft bei der Spaltung nicht einfach auszahlen; sie muss gleichwertige Rechte geben (`abgelten`).
+* **OLG Linz RL0000066** (6 R 208/06k, 20. Dezember 2006): Ist die Gesellschaft, der die Schuld zugeordnet ist, in Konkurs, übt »der Masseverwalter die den Gläubigern aus § 15 Abs 1 SpaltG zustehenden Rechte« aus. Das steht nicht im Gesetz, das Gericht leitet es aus einer Analogie ab. Wie viel die anderen schulden (`haftung`), ändert sich nicht.
+* **OLG Wien RW0000352** (4 R 108/06s, 5. Juli 2006): Hat die übertragende Gesellschaft im Vertrag ein Schiedsgericht vereinbart, kann sie sich auch darauf berufen, wenn sie nur nach § 15 mithaftet.
+* **VwGH 2005/13/0135** (4. Juni 2008): Die Haftung nach § 15 Abs 1 ist »im Rechtsweg und nicht mit Haftungsbescheid geltend zu machen«. Auch das Finanzamt muss also klagen.
 
 **Materialien** (1252 BlgNR XXIV. GP, Erläuterungen zu BGBl. I Nr. 53/2011): Seit 2011 muss der Gläubiger klagen, damit alle unbeschränkt haften. Das soll ihn ‚von einem vorschnellen (und letztlich unberechtigten) Verlangen auf Sicherheitsleistung‘ abhalten.
 
@@ -51,11 +55,13 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 1 bis 19 SpaltG (Justiz, VwGH, Vf
 * **§ 15 Abs 1 Satz 1:** Das Gesetz sagt bis zur Eintragung, der OGH vor dem Tag der Eintragung. Für eine Schuld, die an diesem Tag selbst entsteht, ist das Ergebnis `offen`.
 * **§ 15 Abs 1 Satz 2:** Zahlungen für Schulden anderer Gesellschaften verringern die Grenze.
 * **§ 15 Abs 1 Satz 3:** Ist Sicherheit geleistet, haften die anderen nicht mehr. Die Gesellschaft, der die Schuld zugeordnet ist, schuldet sie weiter.
+* **§ 15 Abs 3, Klage ohne Anspruch:** Die Haftung beginnt mit der Klage und endet, wenn sie rechtskräftig abgewiesen wird. Bis dahin haften alle also auch dann unbeschränkt, wenn am Ende kein Anspruch auf Sicherheit besteht. Die Erläuterungen wollten das so: Sie nennen den ‚Zeitpunkt der Erhebung einer entsprechenden Klage‘ und nicht erst die Zuerkennung.
+* **§ 15 Abs 2 und 3 im Frühjahr 2020:** Für Klagen zählte die Zeit vom 22. März bis 30. April 2020 nicht mit (§ 2 1. COVID-19-JuBG). Ob das auch die Meldung verlängert und ob eine Klage dann noch in der Frist des Abs 2 liegt, ist beides ungeklärt. Es kommt beide Male dasselbe heraus: `offen`.
 * **§ 15 Abs 3:** An dem Tag, an dem Sicherheit geleistet oder die Klage rechtskräftig abgewiesen wird, endet die unbeschränkte Haftung.
 
 ## Zeitlicher Bereich
 
-`sicherheit` und `unbeschraenkt` rechnen für Eintragungen ab 1. August 2011; davor kein Ergebnis. Die sechs Monate für die Klage rechnet `unbeschraenkt` im Frühjahr 2020 mit der Hemmung des § 2 1. COVID-19-JuBG; für die bloße Meldung gilt sie nicht. Für Eintragungen bis 30. November 2022 braucht es den Tag der Veröffentlichung. Wurden die Unterlagen schon vor August 2011 bereitgestellt, gilt noch altes Recht (`SpaltG.Aufnahme`). Die übrigen Funktionen haben kein Datum.
+`sicherheit` und `unbeschraenkt` rechnen für Eintragungen ab 1. August 2011; davor kein Ergebnis. Wurden die Unterlagen schon vorher bereitgestellt oder übersendet, gilt noch altes Recht (§ 19 Abs 5): kein Ergebnis; ohne Angabe des Tages ist es `offen`. Für Eintragungen bis 30. November 2022 braucht es den Tag der Veröffentlichung. Die übrigen Funktionen haben kein Datum.
 
 ## Nicht modelliert
 
@@ -65,7 +71,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 1 bis 19 SpaltG (Justiz, VwGH, Vf
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 15 SpaltG, OGH RS0118145, RS0118144, RS0130864 (Mithaftung aller beteiligten Gesellschaften für alte Schulden bis zu ihrem Nettoaktivvermögen, fünf Jahre bei laufenden Verträgen, Sicherheitsleistung in sechs Monaten, unbeschränkte Haftung ab der Klage, Anleihen und Genussrechte) | `spaltg_alte_schuld`, `spaltg_mithaftung`, `spaltg_haftung_ohne_vermoegen`, `spaltg_laufender_vertrag`, `spaltg_sicherheit`, `spaltg_unbeschraenkt`, `spaltg_anleihe`
+-- Modultabelle: § 15 SpaltG, OGH RS0118145, RS0118144, RS0130864 (Mithaftung aller beteiligten Gesellschaften für alte Schulden bis zu ihrem Nettoaktivvermögen, fünf Jahre bei laufenden Verträgen, Sicherheitsleistung in sechs Monaten, unbeschränkte Haftung ab der Klage, Anleihen und Genussrechte) | `spaltg_alte_schuld`, `spaltg_mithaftung`, `spaltg_haftung_ohne_vermoegen`, `spaltg_laufender_vertrag`, `spaltg_sicherheit`, `spaltg_sicherheit_uebergang`, `spaltg_unbeschraenkt`, `spaltg_unbeschraenkt_uebergang`, `spaltg_fristen_2020`, `spaltg_frist_gemeinsam`, `spaltg_anleihe`
 
 namespace AustrianLawLean.SpaltG.Glaeubiger
 
@@ -74,6 +80,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
+open AustrianLawLean.SpaltG.Vorbereitung (nachNeuemRecht ab2011)
 
 /-! ## Mithaftung (§ 15 Abs 1) -/
 
@@ -118,21 +125,36 @@ def mithaftungLaufend (s : Sicht) (eintragung faelligAm : KalenderTag) (vorgelei
 
 /-! ## Sicherheit (§ 15 Abs 2 bis 4) -/
 
-/-- **§ 15 Abs 2 Satz 1 und Abs 4:** Kann der Gläubiger Sicherheit verlangen? Meldung in sechs Monaten, Gefährdung glaubhaft gemacht, und er kann noch keine Zahlung verlangen. `deckungsmasse`: Er ist schon durch ein behördlich überwachtes Sondervermögen geschützt.
+/-- **§ 15 Abs 2 Satz 1, § 2 1. COVID-19-JuBG:** Hat sich der Gläubiger am Tag `tag` rechtzeitig gemeldet, sei es mit einem Brief oder mit einer Klage? Sechs Monate ab der Eintragung, bei Eintragungen bis 30. November 2022 ab ihrer Veröffentlichung. Reicht es nur, wenn die Tage vom 22. März bis 30. April 2020 nicht mitzählen, ist das Ergebnis `offen`. Fehlt der Tag der Veröffentlichung oder liegt `tag` vor dem Beginn: kein Ergebnis.
+    * @key p15/abs2/satz1 -/
+def gemeldet (k : Fristkalender) (eintragung : KalenderTag) (veroeffentlichung : Option KalenderTag) (tag : KalenderTag) : Option Wertung :=
+  (if Datum.lt eintragung.1 ⟨2022, 12, 1⟩ then veroeffentlichung else some eintragung).bind fun beginn =>
+    if tag.1.toTag < beginn.1.toTag then none
+    else some (match (GmbHG.Verschmelzung96.meldefristEnde96 k beginn).rechtzeitig tag.1.toTag, (Grundlagen.HemmungFruehjahr2020.endeMonate .zivilrecht k beginn.1 (fun d => d.plusMonate 6)).rechtzeitig tag.1.toTag with
+      | .nein, .nein => .nein
+      | .nein, _ => .offen
+      | ohneHemmung, _ => ohneHemmung)
+
+/-- Sicherheit wie nach § 226 AktG. Hängt sie nur an den nicht gezählten Tagen im Frühjahr 2020 (`gemeldet`), ist das Ergebnis `offen`. -/
+def sicherheitMitHemmung (k : Fristkalender) (eintragung : KalenderTag) (veroeffentlichung : Option KalenderTag) (meldung : KalenderTag) (deckungsmasse : Bool) (gefaehrdet zahlungVerlangbar : Wertung) : Option Ausgang :=
+  (AktG.Glaeubiger226.sicherheit226 k eintragung veroeffentlichung meldung deckungsmasse gefaehrdet zahlungVerlangbar).bind fun a =>
+    (gemeldet k eintragung veroeffentlichung meldung).map fun g =>
+      if g = .offen && !deckungsmasse && Wertung.und gefaehrdet (Wertung.nicht zahlungVerlangbar) != .nein then .offen else a
+
+/-- **§ 15 Abs 2 Satz 1 und Abs 4:** Kann der Gläubiger Sicherheit verlangen? Meldung in sechs Monaten, Gefährdung glaubhaft gemacht, und er kann noch keine Zahlung verlangen. `deckungsmasse`: Er ist schon durch ein behördlich überwachtes Sondervermögen geschützt. `bereitgestellt`: siehe `Vorbereitung.nachNeuemRecht`. Eintragung vor August 2011: kein Ergebnis.
     * @key p15/abs2/satz1
     * @key p15/abs4 -/
-def sicherheit (k : Fristkalender) (eintragung : KalenderTag) (veroeffentlichung : Option KalenderTag) (meldung : KalenderTag) (deckungsmasse : Bool) (gefaehrdet zahlungVerlangbar : Wertung) : Option Ausgang :=
-  if Datum.lt eintragung.1 ⟨2011, 8, 1⟩ then none else AktG.Glaeubiger226.sicherheit226 k eintragung veroeffentlichung meldung deckungsmasse gefaehrdet zahlungVerlangbar
+def sicherheit (k : Fristkalender) (bereitgestellt : Option KalenderTag) (eintragung : KalenderTag) (veroeffentlichung : Option KalenderTag) (meldung : KalenderTag) (deckungsmasse : Bool) (gefaehrdet zahlungVerlangbar : Wertung) : Option Ausgang :=
+  if Datum.lt eintragung.1 ab2011 then none
+  else nachNeuemRecht bereitgestellt .offen (sicherheitMitHemmung k eintragung veroeffentlichung meldung deckungsmasse gefaehrdet zahlungVerlangbar)
 
-/-- **§ 15 Abs 3:** Haften am Tag `tag` alle beteiligten Gesellschaften unbeschränkt, weil der Gläubiger am Tag `klage` auf Sicherheit geklagt hat? `erledigt`: Tag, an dem er sie bekommen oder rechtskräftig verloren hat.
-    Eintragung vor August 2011, unbekannter Tag der Veröffentlichung oder Klage davor: kein Ergebnis.
+/-- **§ 15 Abs 3:** Haften am Tag `tag` alle beteiligten Gesellschaften unbeschränkt, weil der Gläubiger am Tag `klage` auf Sicherheit geklagt hat? Es zählt dieselbe Frist wie für `sicherheit` (`gemeldet`). `erledigt`: Tag, an dem er die Sicherheit bekommen oder den Prozess darum rechtskräftig verloren hat. Bis dahin haften alle, auch wenn noch nicht feststeht, ob er zu Recht klagt.
+    Eintragung vor August 2011, unbekannter Tag der Veröffentlichung, Klage davor oder Erledigung vor der Klage: kein Ergebnis.
     * @key p15/abs3 -/
-def unbeschraenkt (k : Fristkalender) (eintragung : KalenderTag) (veroeffentlichung : Option KalenderTag) (klage : KalenderTag) (erledigt : Option KalenderTag) (tag : KalenderTag) : Option Wertung :=
-  if Datum.lt eintragung.1 ⟨2011, 8, 1⟩ then none
-  else (if Datum.lt eintragung.1 ⟨2022, 12, 1⟩ then veroeffentlichung else some eintragung).bind fun beginn =>
-    if Datum.lt klage.1 beginn.1 then none
-    else some (if Datum.lt tag.1 klage.1 || erledigt.any (fun e => Datum.le e.1 tag.1) then .nein
-      else (Grundlagen.HemmungFruehjahr2020.endeMonate .zivilrecht k beginn.1 (fun d => d.plusMonate 6)).rechtzeitig klage.1.toTag)
+def unbeschraenkt (k : Fristkalender) (bereitgestellt : Option KalenderTag) (eintragung : KalenderTag) (veroeffentlichung : Option KalenderTag) (klage : KalenderTag) (erledigt : Option KalenderTag) (tag : KalenderTag) : Option Wertung :=
+  if Datum.lt eintragung.1 ab2011 || erledigt.any (fun e => Datum.lt e.1 klage.1) then none
+  else nachNeuemRecht bereitgestellt .offen ((gemeldet k eintragung veroeffentlichung klage).map fun g =>
+    if Datum.lt tag.1 klage.1 || erledigt.any (fun e => Datum.le e.1 tag.1) then .nein else g)
 
 /-! ## Anleihen und Genussrechte (§ 15 Abs 5) -/
 
@@ -165,23 +187,99 @@ theorem spaltg_laufender_vertrag :
 
 /-- **§ 15 Abs 2 und 4:** Eingetragen am 2. März 2026: Die Meldung geht bis Mittwoch, 2. September 2026. Ohne Gefährdung gibt es keine Sicherheit, und wer schon Zahlung verlangen kann, soll das tun. -/
 theorem spaltg_sicherheit :
-    sicherheit (argKalender .offen) (kt 2026 3 2) none (kt 2026 9 2) false .ja .nein = some .besteht ∧ sicherheit (argKalender .offen) (kt 2026 3 2) none (kt 2026 9 3) false .ja .nein = some .ausgeschlossen ∧
-    sicherheit (argKalender .offen) (kt 2026 3 2) none (kt 2026 9 2) false .nein .nein = some .ausgeschlossen ∧ sicherheit (argKalender .offen) (kt 2026 3 2) none (kt 2026 9 2) false .ja .ja = some .ausgeschlossen ∧
-    sicherheit (argKalender .offen) (kt 2026 3 2) none (kt 2026 9 2) true .ja .nein = some .ausgeschlossen ∧ sicherheit (argKalender .offen) (kt 2022 11 30) none (kt 2023 1 10) false .ja .nein = none ∧
-    sicherheit (argKalender .offen) (kt 2022 11 30) (some (kt 2022 12 5)) (kt 2023 6 5) false .ja .nein = some .besteht ∧
-    sicherheit (argKalender .offen) (kt 2011 7 31) (some (kt 2011 8 3)) (kt 2011 9 1) false .ja .nein = none ∧ sicherheit (argKalender .offen) (kt 2011 8 1) (some (kt 2011 8 3)) (kt 2011 9 1) false .ja .nein = some .besteht := by
+    let s := sicherheit (argKalender .offen) (some (kt 2026 1 2)) (kt 2026 3 2) none
+    s (kt 2026 9 2) false .ja .nein = some .besteht ∧ s (kt 2026 9 3) false .ja .nein = some .ausgeschlossen ∧ s (kt 2026 9 2) false .nein .nein = some .ausgeschlossen ∧
+    s (kt 2026 9 2) false .ja .ja = some .ausgeschlossen ∧ s (kt 2026 9 2) true .ja .nein = some .ausgeschlossen := by
+  decide +kernel
+
+/-- **§ 15 Abs 2, § 19 Abs 5 und 8:** Bis 30. November 2022 zählte die Veröffentlichung; ohne ihren Tag gibt es kein Ergebnis. Wurden die Unterlagen vor August 2011 bereitgestellt, gilt altes Recht. Fehlt dieser Tag, ist das Ergebnis `offen`. -/
+theorem spaltg_sicherheit_uebergang :
+    let s := fun bereitgestellt eintragung veroeffentlichung meldung => sicherheit (argKalender .offen) bereitgestellt eintragung veroeffentlichung meldung false .ja .nein
+    s (some (kt 2022 10 3)) (kt 2022 11 30) none (kt 2023 1 10) = none ∧ s (some (kt 2022 10 3)) (kt 2022 11 30) (some (kt 2022 12 5)) (kt 2023 6 5) = some .besteht ∧ s (some (kt 2022 10 3)) (kt 2022 12 1) none (kt 2023 6 1) = some .besteht ∧
+    s (some (kt 2011 7 29)) (kt 2011 10 3) (some (kt 2011 10 5)) (kt 2011 11 2) = none ∧ s (some (kt 2011 8 1)) (kt 2011 10 3) (some (kt 2011 10 5)) (kt 2011 11 2) = some .besteht ∧ s none (kt 2011 10 3) (some (kt 2011 10 5)) (kt 2011 11 2) = some .offen ∧
+    s none (kt 2011 7 31) (some (kt 2011 8 3)) (kt 2011 9 1) = none := by
   decide +kernel
 
 /-- **§ 15 Abs 3:** Eingetragen am 2. März 2026, geklagt am 1. Juli: Ab diesem Tag haften alle voll, bis die Sicherheit am 1. Dezember geleistet wird. Wer erst nach dem 2. September klagt, erreicht das nicht. -/
 theorem spaltg_unbeschraenkt :
-    unbeschraenkt (argKalender .offen) (kt 2026 3 2) none (kt 2026 7 1) none (kt 2026 6 30) = some .nein ∧ unbeschraenkt (argKalender .offen) (kt 2026 3 2) none (kt 2026 7 1) none (kt 2026 7 1) = some .ja ∧
-    unbeschraenkt (argKalender .offen) (kt 2026 3 2) none (kt 2026 7 1) (some (kt 2026 12 1)) (kt 2026 11 30) = some .ja ∧ unbeschraenkt (argKalender .offen) (kt 2026 3 2) none (kt 2026 7 1) (some (kt 2026 12 1)) (kt 2026 12 1) = some .nein ∧
-    unbeschraenkt (argKalender .offen) (kt 2026 3 2) none (kt 2026 9 2) none (kt 2026 9 10) = some .ja ∧ unbeschraenkt (argKalender .offen) (kt 2026 3 2) none (kt 2026 9 3) none (kt 2026 9 10) = some .nein ∧
-    unbeschraenkt (argKalender .offen) (kt 2026 3 2) none (kt 2026 3 1) none (kt 2026 3 10) = none ∧ unbeschraenkt (argKalender .offen) (kt 2026 3 2) none (kt 2026 3 2) none (kt 2026 3 10) = some .ja ∧ unbeschraenkt (argKalender .offen) (kt 2022 11 30) none (kt 2023 1 10) none (kt 2023 1 10) = none ∧
-    unbeschraenkt (argKalender .offen) (kt 2022 12 1) none (kt 2023 1 10) none (kt 2023 1 10) = some .ja ∧ unbeschraenkt (argKalender .offen) (kt 2022 11 30) (some (kt 2022 12 5)) (kt 2023 6 5) none (kt 2023 6 5) = some .ja ∧
-    unbeschraenkt (argKalender .offen) (kt 2020 1 2) (some (kt 2020 1 3)) (kt 2020 8 10) none (kt 2020 8 10) = some .ja ∧ sicherheit (argKalender .offen) (kt 2020 1 2) (some (kt 2020 1 3)) (kt 2020 8 10) false .ja .nein = some .ausgeschlossen ∧
-    unbeschraenkt (argKalender .offen) (kt 2011 7 31) (some (kt 2011 8 3)) (kt 2011 9 1) none (kt 2011 9 1) = none ∧ unbeschraenkt (argKalender .offen) (kt 2011 8 1) (some (kt 2011 8 3)) (kt 2011 9 1) none (kt 2011 9 1) = some .ja := by
+    let u := unbeschraenkt (argKalender .offen) (some (kt 2026 1 2)) (kt 2026 3 2) none
+    u (kt 2026 7 1) none (kt 2026 6 30) = some .nein ∧ u (kt 2026 7 1) none (kt 2026 7 1) = some .ja ∧ u (kt 2026 7 1) (some (kt 2026 12 1)) (kt 2026 11 30) = some .ja ∧ u (kt 2026 7 1) (some (kt 2026 12 1)) (kt 2026 12 1) = some .nein ∧
+    u (kt 2026 9 2) none (kt 2026 9 10) = some .ja ∧ u (kt 2026 9 3) none (kt 2026 9 10) = some .nein ∧ u (kt 2026 3 1) none (kt 2026 3 10) = none ∧ u (kt 2026 3 2) none (kt 2026 3 10) = some .ja ∧
+    u (kt 2026 7 1) (some (kt 2026 6 30)) (kt 2026 7 1) = none ∧ u (kt 2026 7 1) (some (kt 2026 7 1)) (kt 2026 7 1) = some .nein := by
   decide +kernel
+
+/-- **§ 15 Abs 3, § 19 Abs 5:** Auch hier entscheidet, wann die Unterlagen bereitgestellt wurden. -/
+theorem spaltg_unbeschraenkt_uebergang :
+    let u := fun bereitgestellt eintragung veroeffentlichung klage => unbeschraenkt (argKalender .offen) bereitgestellt eintragung veroeffentlichung klage none klage
+    u (some (kt 2011 7 29)) (kt 2011 10 3) (some (kt 2011 10 5)) (kt 2011 11 2) = none ∧ u (some (kt 2011 8 1)) (kt 2011 10 3) (some (kt 2011 10 5)) (kt 2011 11 2) = some .ja ∧ u none (kt 2011 10 3) (some (kt 2011 10 5)) (kt 2011 11 2) = some .offen ∧
+    u none (kt 2011 7 31) (some (kt 2011 8 3)) (kt 2011 9 1) = none := by
+  decide +kernel
+
+/-- **§ 15 Abs 2 und 3 im Frühjahr 2020:** Veröffentlicht am 3. Jänner 2020: Bis 3. Juli genügen Meldung und Klage sicher. In den 40 Tagen danach ist beides `offen`, am 13. August beides zu spät. -/
+theorem spaltg_fristen_2020 :
+    let s := fun meldung gefaehrdet => sicherheit (argKalender .offen) (some (kt 2019 11 4)) (kt 2020 1 2) (some (kt 2020 1 3)) meldung false gefaehrdet .nein
+    let u := fun klage => unbeschraenkt (argKalender .offen) (some (kt 2019 11 4)) (kt 2020 1 2) (some (kt 2020 1 3)) klage none klage
+    s (kt 2020 7 3) .ja = some .besteht ∧ u (kt 2020 7 3) = some .ja ∧ s (kt 2020 8 10) .ja = some .offen ∧ u (kt 2020 8 10) = some .offen ∧ s (kt 2020 8 13) .ja = some .ausgeschlossen ∧ u (kt 2020 8 13) = some .nein ∧
+    s (kt 2020 8 10) .nein = some .ausgeschlossen ∧ s (kt 2020 8 10) .offen = some .offen := by
+  decide +kernel
+
+/-- Hilfssatz: Ist die Frist ab `beginn` ohne die Hemmung von 2020 gewahrt, gibt die Rechnung nach § 226 AktG Sicherheit. -/
+theorem spaltg_frist_kern (k : Fristkalender) (beginn klage : KalenderTag)
+    (h : (if klage.1.toTag < beginn.1.toTag then none
+      else some (match (GmbHG.Verschmelzung96.meldefristEnde96 k beginn).rechtzeitig klage.1.toTag, (Grundlagen.HemmungFruehjahr2020.endeMonate .zivilrecht k beginn.1 (fun d => d.plusMonate 6)).rechtzeitig klage.1.toTag with
+        | .nein, .nein => Wertung.nein
+        | .nein, _ => .offen
+        | ohneHemmung, _ => ohneHemmung)) = some .ja) :
+    GmbHG.Verschmelzung96.sicherheitKern96 k beginn klage false .ja .nein = some .besteht := by
+  unfold GmbHG.Verschmelzung96.sicherheitKern96
+  split at h
+  · contradiction
+  · rename_i h1
+    have hr : (GmbHG.Verschmelzung96.meldefristEnde96 k beginn).rechtzeitig klage.1.toTag = .ja := by
+      revert h
+      cases (GmbHG.Verschmelzung96.meldefristEnde96 k beginn).rechtzeitig klage.1.toTag <;>
+        cases (Grundlagen.HemmungFruehjahr2020.endeMonate .zivilrecht k beginn.1 (fun d => d.plusMonate 6)).rechtzeitig klage.1.toTag <;> simp
+    simp only [h1, hr]
+    decide
+
+/-- **§ 15 Abs 2 und 3, kein Widerspruch:** Haften am Tag der Klage alle unbeschränkt, dann ist auch die Frist für die Sicherheit gewahrt: Wer an diesem Tag eine Gefährdung glaubhaft macht und noch nicht Zahlung verlangen kann, bekommt sie. -/
+theorem spaltg_frist_gemeinsam (k : Fristkalender) (b : Option KalenderTag) (e : KalenderTag) (v : Option KalenderTag) (klage : KalenderTag) (h : unbeschraenkt k b e v klage none klage = some .ja) :
+    sicherheit k b e v klage false .ja .nein = some .besteht := by
+  have hd : ∀ d : Datum, Datum.lt d ab2011 = false → Datum.lt d AktG.Glaeubiger226.fassung226alt = false := by
+    intro d hd
+    cases hf : Datum.lt d AktG.Glaeubiger226.fassung226alt with
+    | false => rfl
+    | true =>
+      exfalso
+      have : Datum.lt d ab2011 = true := by
+        have a1 : ab2011 = ⟨2011, 8, 1⟩ := rfl
+        have a2 : AktG.Glaeubiger226.fassung226alt = ⟨2010, 8, 1⟩ := rfl
+        rw [a1]; rw [a2] at hf
+        simp [Datum.lt] at hf ⊢
+        omega
+      simp [this] at hd
+  unfold unbeschraenkt at h
+  unfold sicherheit
+  cases h1 : Datum.lt e.1 ab2011 <;> simp [h1] at h ⊢
+  have h2 := hd _ h1
+  cases b with
+  | none => simp [nachNeuemRecht] at h
+  | some t =>
+    simp only [nachNeuemRecht] at h ⊢
+    cases h3 : Datum.lt t.1 ab2011 <;> simp [h3] at h ⊢
+    have hg : gemeldet k e v klage = some .ja := by
+      have : Datum.lt klage.1 klage.1 = false := by simp [Datum.lt]
+      simpa [this] using h
+    simp only [sicherheitMitHemmung, hg, AktG.Glaeubiger226.sicherheit226, h2]
+    simp only [gemeldet] at hg
+    have kern : GmbHG.Verschmelzung96.sicherheit96 k e v klage false .ja .nein = some .besteht := by
+      unfold GmbHG.Verschmelzung96.sicherheit96
+      cases hz : Datum.lt e.1 ⟨2022, 12, 1⟩ <;> simp only [hz] at hg ⊢
+      · exact spaltg_frist_kern k e klage hg
+      · cases v with
+        | none => simp at hg
+        | some w => exact spaltg_frist_kern k w klage hg
+    simp [kern]
 
 /-- **§ 15 Abs 5, OGH RS0130864:** Nach dem Wortlaut könnte die Gesellschaft Anleihen auszahlen, nach der Rechtsprechung darf sie es nicht. -/
 theorem spaltg_anleihe : abgelten .wortlaut true = .besteht ∧ abgelten .rechtsprechung true = .ausgeschlossen ∧ abgelten .rechtsprechung false = .besteht := by

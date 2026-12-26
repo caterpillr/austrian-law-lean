@@ -1,4 +1,5 @@
 import AustrianLawLean.GemeindeWahl.Gemeinsam
+import AustrianLawLean.Wahlen.Waehler
 
 /-!
 # Steiermärkische Gemeindewahlordnung 2009: Wahlrecht, Wählbarkeit und Zahl der Gemeinderäte (§§ 3, 22, 23, 41 GWO Stmk)
@@ -40,6 +41,8 @@ Zitate:
   Monate übersteigenden Freiheitsstrafe verurteilt wurde, 2. zu einer bedingt nachgesehenen ein Jahr übersteigenden
   Freiheitsstrafe verurteilt wurde oder 3. zu einer sechs Monate übersteigenden Freiheitsstrafe verurteilt wurde, sofern diese
   Verurteilung auch oder ausschließlich wegen §§ 304 bis 307b StGB erfolgt ist.“
+* **§ 3 Abs 4 GWO Stmk:** „Die Wahl erfolgt auf die Dauer von fünf Jahren (Wahlperiode).“
+* **§ 23 Abs 1 Steiermärkische Gemeindeordnung 1967 (`LST40003423`):** „Der Bürgermeister ist vom Gemeinderat auf Grund von schriftlichen Wahlvorschlägen mittels Stimmzettel mit absoluter Mehrheit zu wählen.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -202,5 +205,16 @@ example : wahlberechtigt beispielWaehlbar ⟨2024, 1, 29⟩ = .offen ∧ wahlber
 /-- Mit 17 wahlberechtigt, aber nicht wählbar (§ 22 Abs 1 und § 41 Abs 1). -/
 example : wahlberechtigt { beispielWaehlbar with geburtstag := ⟨2010, 1, 1⟩ } ⟨2027, 3, 14⟩ = .ja ∧
     waehlbar { beispielWaehlbar with geburtstag := ⟨2010, 1, 1⟩ } ⟨2027, 3, 14⟩ = .nein := by decide
+
+/-! ## Wahlperiode und Wahl des Bürgermeisters -/
+
+/-- § 3 Abs 4: Wahlperiode. -/
+def wahlperiodeJahre : Nat := 5
+
+/-- § 23 Abs 1 Gemeindeordnung 1967. -/
+def buergermeisterWahl : AustrianLawLean.Wahlen.Wahlorgan := .gemeinderat
+
+/-- **Satz (Periode und Bürgermeister).** -/
+theorem stmk_periode_buergermeister : wahlperiodeJahre = 5 ∧ buergermeisterWahl = .gemeinderat := ⟨rfl, rfl⟩
 
 end AustrianLawLean.StmkGWO.Wahlrecht

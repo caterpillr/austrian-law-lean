@@ -1,4 +1,5 @@
 import AustrianLawLean.SpaltG.Vorbereitung
+import AustrianLawLean.SpaltG.Glaeubiger
 import AustrianLawLean.GmbHG.Stammeinlagen61
 
 /-!
@@ -14,14 +15,21 @@ Fassung: RIS, Bundesgesetz über die Spaltung von Kapitalgesellschaften (Gesetze
 
 ## Rechtsprechung
 
-Abfrage am 25. Dezember 2026 nach Norm zu §§ 1 bis 19 SpaltG (Justiz, VwGH, VfGH), gelesen als Rechtssätze. Zu diesen Regeln fand sich kein eigener Rechtssatz.
+Abfrage am 25. Dezember 2026 nach Norm zu §§ 1 bis 19 SpaltG (Justiz, VwGH, VfGH), gelesen als Rechtssätze.
+
+* **VwGH Ro 2025/07/0002** (22. April 2026): Auch bei der Abspaltung zur Aufnahme geht das Vermögen von selbst über, und zwar so, wie es der Vertrag zuordnet. Die alte Gesellschaft bleibt bestehen. Deshalb ist im Vertrag nachzusehen, bei wem ein Recht jetzt liegt. Bilanzen, auf die er verweist, gehören dazu.
+* **VwGH 2011/07/0221** (22. März 2012): Die Spaltung zur Aufnahme ist »auch eine Teilverschmelzung«. Darum gilt für die übernehmende Gesellschaft das Recht der Verschmelzung (Z 5 Satz 1).
+* **VwGH 2012/07/0102** (28. Mai 2015): Eine Vollmacht, die die übertragende Gesellschaft ihrem Anwalt gegeben hat, erlischt durch die Spaltung zur Aufnahme nicht.
+* **OGH 1 Ob 93/16g** (21. Juni 2016) betrifft eine Spaltung zur Aufnahme; es ging um Anleihen (`SpaltG.Glaeubiger`).
+
+Zum Verzicht, zur Unterrichtung und zur Wartezeit nach Z 5 und Z 7 fand sich keine Entscheidung.
 
 **Materialien** (1252 BlgNR XXIV. GP, Erläuterungen zu BGBl. I Nr. 53/2011): Z 3a verlangt eine ‚aktienrechtliche Sacheinlagenprüfung‘. Bei Z 7 genügt auch ‚ein indirektes Halten der Beteiligung‘.
 
 ## Befunde
 
 * **Verweis ohne Gesetz** (`site/fehler/spaltg-17-z-3a-verweis-ohne-gesetz.md`): § 17 Z 3a nennt die §§ 25, 26, 27, 42 und 44, sagt aber nicht, aus welchem Gesetz. Das Spaltungsgesetz hat nur 19 Paragraphen. Gemeint ist das Aktiengesetz.
-* **Eine Stimme genügt gegen den Verzicht** (`spaltg_verzicht_aller`): Ist eine AG beteiligt, müssen auf Bericht und Prüfung alle Gesellschafter aller Gesellschaften verzichten, auch die der übernehmenden.
+* **Eine Stimme genügt gegen den Verzicht** (`SpaltG.Vorbereitung`, `spaltg_verzicht_aller`): Ist eine AG beteiligt, müssen auf Bericht und Prüfung alle Gesellschafter aller Gesellschaften verzichten, auch die der übernehmenden.
 
 ## Auslegung
 
@@ -32,7 +40,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 1 bis 19 SpaltG (Justiz, VwGH, Vf
 
 ## Zeitlicher Bereich
 
-`eintragbar` rechnet ab 1. August 2011, `zusaetzlicheSicherheit` für Eintragungen ab 1. August 2010; davor kein Ergebnis. `neueFassung` sagt für jeden Tag, ob schon der neue Text gilt. Die übrigen Funktionen haben kein Datum.
+`eintragungNachWartezeit` rechnet für Unterlagen ab 1. August 2011, `gesellschafterUnterrichten` für Beschlüsse ab 3. Jänner 2018, weil § 221a AktG im Modell erst ab diesem Tag erfasst ist; davor kein Ergebnis. `zusaetzlicheSicherheit` rechnet für Eintragungen ab 1. August 2010; davor kein Ergebnis. `neueFassung` sagt für jeden Tag, ob schon der neue Text gilt. Die übrigen Funktionen haben kein Datum.
 
 ## Nicht modelliert
 
@@ -44,7 +52,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 1 bis 19 SpaltG (Justiz, VwGH, Vf
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 17, 19 SpaltG (Spaltung zur Aufnahme: Vertrag beim Notar, Kapitalherabsetzung vorher, Prüfung bei Kapitalerhöhung, zusätzliche Sicherheit, Verzicht aller Gesellschafter, kein Beschluss bei Alleinbesitz mit Wartezeit; Übergangsrecht seit 2006) | `spaltg_vertrag`, `spaltg_herabsetzung`, `spaltg_erhoehung`, `spaltg_zusaetzliche_sicherheit`, `spaltg_verzicht_aller`, `spaltg_alleinbesitz`, `spaltg_wartezeit`, `spaltg_uebergang`
+-- Modultabelle: §§ 17, 19 SpaltG (Spaltung zur Aufnahme: Vertrag beim Notar, Kapitalherabsetzung vorher, Prüfung bei Kapitalerhöhung, zusätzliche Sicherheit, Unterrichtung der eigenen Gesellschafter, kein Beschluss bei Alleinbesitz mit Wartezeit; Übergangsrecht seit 2006) | `spaltg_vertrag`, `spaltg_herabsetzung`, `spaltg_erhoehung`, `spaltg_zusaetzliche_sicherheit`, `spaltg_unterrichtung`, `spaltg_alleinbesitz`, `spaltg_wartezeit`, `spaltg_uebergang`
 
 namespace AustrianLawLean.SpaltG.Aufnahme
 
@@ -52,9 +60,10 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
+open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (notwendigeBedingung)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.SpaltG.Spaltungsplan (Art)
+open AustrianLawLean.SpaltG.Vorbereitung (ab2011)
 
 /-! ## Vertrag, Kapital, Prüfung (§ 17 Z 1 bis 3a) -/
 
@@ -62,10 +71,10 @@ open AustrianLawLean.SpaltG.Spaltungsplan (Art)
     * @key p17/z1 -/
 def vertragFormUndZeit (notariell : Bool) (abschluss anmeldung : KalenderTag) : Bool := notariell && Datum.le abschluss.1 anmeldung.1
 
-/-- **§ 17 Z 3:** Darf die Spaltung eingetragen werden, was das Kapital betrifft? Bei jeder Aufspaltung und bei einer Abspaltung mit herabgesetztem Nennkapital erst nach einer ordentlichen Kapitalherabsetzung.
+/-- **§ 17 Z 3:** Steht das Kapital der Eintragung entgegen? Bei jeder Aufspaltung und bei einer Abspaltung mit herabgesetztem Nennkapital darf erst nach einer ordentlichen Kapitalherabsetzung eingetragen werden. `ausgeschlossen`: Sie fehlt. `nichtGeregelt`: Daran scheitert es nicht; ob sonst alles stimmt, sagt diese Stelle nicht.
     * @key p17/z3 -/
 def eintragungNachHerabsetzung (art : Art) (nennkapitalSinkt : Bool) (vorschriftenEingehalten : Wertung) : Ausgang :=
-  if art == .aufspaltung || nennkapitalSinkt then GmbHG.Stammeinlagen61.ausWertung61 vorschriftenEingehalten else .nichtGeregelt
+  if art == .aufspaltung || nennkapitalSinkt then notwendigeBedingung vorschriftenEingehalten else .nichtGeregelt
 
 /-- **§ 17 Z 3a:** Muss jemand prüfen, ob das übernommene Vermögen die Kapitalerhöhung deckt? Das kann dieselbe Person sein wie bei der Spaltungsprüfung.
     * @key p17/z3a/satz1
@@ -74,18 +83,15 @@ def pruefungNoetig (uebernehmendeErhoehtKapital : Bool) : Ausgang := if ueberneh
 
 /-! ## Gläubiger, Gesellschafter, Anmeldung (§ 17 Z 4 bis 6) -/
 
-/-- **§ 17 Z 4 mit § 226 AktG:** Kann ein Gläubiger der übertragenden Gesellschaft zusätzlich Sicherheit verlangen? Nur, wenn seine Forderung einer übernehmenden Gesellschaft zugewiesen wird. Meldung in sechs Monaten wie bei einer Verschmelzung. Eintragung vor August 2010: kein Ergebnis.
+/-- **§ 17 Z 4 mit § 226 AktG:** Kann ein Gläubiger der übertragenden Gesellschaft zusätzlich Sicherheit verlangen? Nur, wenn seine Forderung einer übernehmenden Gesellschaft zugewiesen wird. Meldung in sechs Monaten wie bei einer Verschmelzung, im Frühjahr 2020 wie bei `Glaeubiger.sicherheit`. Eintragung vor August 2010: kein Ergebnis.
     * @key p17/z4 -/
 def zusaetzlicheSicherheit (k : Fristkalender) (uebernehmendeSchuldet : Bool) (eintragung : KalenderTag) (veroeffentlichung : Option KalenderTag) (meldung : KalenderTag) (deckungsmasse : Bool) (gefaehrdet zahlungVerlangbar : Wertung) : Option Ausgang :=
-  (AktG.Glaeubiger226.sicherheit226 k eintragung veroeffentlichung meldung deckungsmasse gefaehrdet zahlungVerlangbar).map fun a => if uebernehmendeSchuldet then a else .nichtGeregelt
+  (Glaeubiger.sicherheitMitHemmung k eintragung veroeffentlichung meldung deckungsmasse gefaehrdet zahlungVerlangbar).map fun a => if uebernehmendeSchuldet then a else .nichtGeregelt
 
-/-- **§ 17 Z 5 Satz 2:** Ist auf Bericht und Prüfung wirksam verzichtet? Ist eine AG beteiligt, müssen alle Gesellschafter aller Gesellschaften verzichten. Sonst zählt hier nur die übertragende Gesellschaft (§§ 4 und 5).
-    * @key p17/z5/satz2 -/
-def verzichtWirksam (aktiengesellschaftBeteiligt alleDerUebertragenden alleDerUebernehmenden : Bool) : Bool := alleDerUebertragenden && (!aktiengesellschaftBeteiligt || alleDerUebernehmenden)
-
-/-- **§ 17 Z 5 Satz 3 mit § 221a Abs 5 Satz 3 AktG:** Muss der Vorstand der übertragenden Gesellschaft die anderen Gesellschaften über eine wesentliche Änderung bei Vermögen oder Ertrag informieren?
+/-- **§ 17 Z 5 Satz 3 mit § 221a Abs 5 Satz 3 AktG:** Muss der Vorstand der übertragenden Gesellschaft ihre eigenen Gesellschafter vor dem Beschluss über eine Änderung bei Vermögen oder Ertrag unterrichten? Es zählt jede wesentliche Änderung bei irgendeiner der beteiligten Gesellschaften, nicht nur bei der eigenen, zwischen der Aufstellung des Vertrags und dem Beschluss. Beschluss vor dem 3. Jänner 2018: kein Ergebnis.
     * @key p17/z5/satz3 -/
-def andereInformieren (wesentlicheAenderung : Wertung) : Ausgang := folgeWenn wesentlicheAenderung
+def gesellschafterUnterrichten (aufstellung aenderung beschluss : KalenderTag) (wesentlich rechtfertigtAnderesVerhaeltnis : Wertung) : Option Ausgang :=
+  AktG.HauptversammlungVerschmelzung221.unterrichtung221a aufstellung aenderung beschluss wesentlich rechtfertigtAnderesVerhaeltnis
 
 /-- Die Anmeldungen bei der Spaltung zur Aufnahme. -/
 structure Anmeldungen where
@@ -113,21 +119,21 @@ def beschlussNoetig (alleAnteileBeiUebernehmenden : Bool) : Bool := !alleAnteile
 
 /-- Wie die Unterlagen zu den Gesellschaftern kommen. -/
 inductive Rechtsform where
-  /-- AG: ein Monat ab Veröffentlichung und Bereitstellung. -/
+  /-- AG: ein Monat ab der Veröffentlichung oder Bereitstellung. -/
   | ag
   /-- GmbH: 14 Tage ab der Übersendung. -/
   | gmbh
   deriving DecidableEq, Repr
 
-/-- **§ 17 Z 7 Satz 2:** Darf am Tag `tag` eingetragen werden, wenn auch in der übernehmenden Gesellschaft niemand abstimmt? Erst, wenn seit dem Tag `seit` die Wartezeit für diese Rechtsform vergangen ist. Unterlagen vor dem 1. August 2011: kein Ergebnis.
+/-- **§ 17 Z 7 Satz 2:** Steht die Wartezeit am Tag `tag` der Eintragung entgegen, wenn auch in der übernehmenden Gesellschaft niemand abstimmt? Sie läuft für diese Rechtsform ab dem Tag `seit`, an dem die Unterlagen veröffentlicht oder bereitgestellt und, bei der GmbH, übersendet wurden. `ausgeschlossen`: Es ist noch zu früh. `nichtGeregelt`: Die Wartezeit ist vorbei; ob sonst alles stimmt, sagt diese Stelle nicht. Unterlagen vor dem 1. August 2011 oder `tag` vor `seit`: kein Ergebnis.
     * @key p17/z7/satz2 -/
-def eintragbar (k : Fristkalender) (r : Rechtsform) (seit tag : KalenderTag) : Option Wertung :=
-  if Datum.lt seit.1 Vorbereitung.ab2011 then none
+def eintragungNachWartezeit (k : Fristkalender) (r : Rechtsform) (seit tag : KalenderTag) : Option Ausgang :=
+  if Datum.lt seit.1 ab2011 || Datum.lt tag.1 seit.1 then none
   else
     let ende := match r with
       | .ag => (seit.1.plusMonate 1).toTag
       | .gmbh => seit.1.toTag + 14
-    some (Wertung.nicht ((GmbHG.Kapitalherabsetzung54.rahmenOffen54 .keine .art5 k ende).rechtzeitig tag.1.toTag))
+    some (notwendigeBedingung (Wertung.nicht ((GmbHG.Kapitalherabsetzung54.rahmenOffen54 .keine .art5 k ende).rechtzeitig tag.1.toTag)))
 
 /-! ## Übergangsrecht (§ 19) -/
 
@@ -214,7 +220,7 @@ theorem spaltg_vertrag :
 /-- **§ 17 Z 3:** Bei der Aufspaltung ist die Kapitalherabsetzung immer nötig, bei der Abspaltung nur, wenn das Nennkapital sinkt. -/
 theorem spaltg_herabsetzung :
     eintragungNachHerabsetzung .aufspaltung false .nein = .ausgeschlossen ∧ eintragungNachHerabsetzung .abspaltung true .nein = .ausgeschlossen ∧ eintragungNachHerabsetzung .abspaltung false .nein = .nichtGeregelt ∧
-    eintragungNachHerabsetzung .aufspaltung true .ja = .besteht := by
+    eintragungNachHerabsetzung .aufspaltung true .ja = .nichtGeregelt ∧ eintragungNachHerabsetzung .aufspaltung true .offen = .offen := by
   decide
 
 /-- **§ 17 Z 3a und 6:** Erhöht die übernehmende Gesellschaft ihr Kapital, wird geprüft, und beide Anmeldungen gehören zusammen. -/
@@ -229,22 +235,23 @@ theorem spaltg_zusaetzliche_sicherheit :
     zusaetzlicheSicherheit (argKalender .offen) false (kt 2026 3 2) none (kt 2026 9 2) false .ja .nein = some .nichtGeregelt ∧ zusaetzlicheSicherheit (argKalender .offen) true (kt 2026 3 2) none (kt 2026 9 2) true .ja .nein = some .ausgeschlossen := by
   decide +kernel
 
-/-- **§ 17 Z 5 Satz 2 und 3:** Mit einer AG zählt auch die Zustimmung der Gesellschafter der übernehmenden Gesellschaft, ohne AG nicht. -/
-theorem spaltg_verzicht_aller :
-    verzichtWirksam true true false = false ∧ verzichtWirksam false true false = true ∧ verzichtWirksam true true true = true ∧ verzichtWirksam false false true = false ∧
-    andereInformieren .ja = .besteht ∧ andereInformieren .nein = .nichtGeregelt := by
-  decide
+/-- **§ 17 Z 5 Satz 3:** Der Vertrag ist vom 2. März 2026, der Beschluss vom 30. April. Verliert die übernehmende Gesellschaft am 1. April viel Geld, muss der Vorstand der übertragenden das seinen eigenen Gesellschaftern sagen. Früheres und Unwesentliches muss er nach dieser Stelle nicht berichten. -/
+theorem spaltg_unterrichtung :
+    let u := fun aenderung => gesellschafterUnterrichten (kt 2026 3 2) aenderung (kt 2026 4 30)
+    u (kt 2026 4 1) .ja .nein = some .besteht ∧ u (kt 2026 4 1) .nein .ja = some .besteht ∧ u (kt 2026 4 1) .nein .nein = some .nichtGeregelt ∧ u (kt 2026 4 1) .offen .nein = some .offen ∧ u (kt 2026 3 1) .ja .nein = some .nichtGeregelt ∧
+    gesellschafterUnterrichten (kt 2017 12 1) (kt 2017 12 15) (kt 2018 1 2) .ja .nein = none ∧ gesellschafterUnterrichten (kt 2017 12 1) (kt 2017 12 15) (kt 2018 1 3) .ja .nein = some .besteht := by
+  decide +kernel
 
 /-- **§ 17 Z 7 Satz 1:** Gehört die alte Gesellschaft ganz den übernehmenden, braucht es dort keinen Beschluss. -/
 theorem spaltg_alleinbesitz : beschlussNoetig true = false ∧ beschlussNoetig false = true := by
   decide
 
-/-- **§ 17 Z 7 Satz 2:** Sind die Unterlagen seit 2. März 2026 da, kann bei der AG ab 3. April eingetragen werden, bei der GmbH ab 17. März. Endet die Zeit an einem freien Tag, bleibt der nächste Tag offen. -/
+/-- **§ 17 Z 7 Satz 2:** Sind die Unterlagen seit 2. März 2026 da, ist die Wartezeit bei der AG am 3. April vorbei, bei der GmbH am 17. März. Endet sie an einem freien Tag, bleibt der nächste Tag offen. -/
 theorem spaltg_wartezeit :
-    eintragbar (argKalender .offen) .ag (kt 2026 3 2) (kt 2026 4 2) = some .nein ∧ eintragbar (argKalender .offen) .ag (kt 2026 3 2) (kt 2026 4 3) = some .ja ∧
-    eintragbar (argKalender .offen) .gmbh (kt 2026 3 2) (kt 2026 3 16) = some .nein ∧ eintragbar (argKalender .offen) .gmbh (kt 2026 3 2) (kt 2026 3 17) = some .ja ∧
-    eintragbar (argKalender .offen) .gmbh (kt 2026 3 7) (kt 2026 3 21) = some .nein ∧ eintragbar (argKalender .offen) .gmbh (kt 2026 3 7) (kt 2026 3 23) = some .offen ∧ eintragbar (argKalender .offen) .gmbh (kt 2026 3 7) (kt 2026 3 24) = some .ja ∧
-    eintragbar (argKalender .offen) .ag (kt 2011 7 31) (kt 2011 10 3) = none ∧ eintragbar (argKalender .offen) .ag (kt 2011 8 1) (kt 2011 10 3) = some .ja := by
+    let w := eintragungNachWartezeit (argKalender .offen)
+    w .ag (kt 2026 3 2) (kt 2026 4 2) = some .ausgeschlossen ∧ w .ag (kt 2026 3 2) (kt 2026 4 3) = some .nichtGeregelt ∧ w .gmbh (kt 2026 3 2) (kt 2026 3 16) = some .ausgeschlossen ∧ w .gmbh (kt 2026 3 2) (kt 2026 3 17) = some .nichtGeregelt ∧
+    w .gmbh (kt 2026 3 7) (kt 2026 3 21) = some .ausgeschlossen ∧ w .gmbh (kt 2026 3 7) (kt 2026 3 23) = some .offen ∧ w .gmbh (kt 2026 3 7) (kt 2026 3 24) = some .nichtGeregelt ∧
+    w .ag (kt 2011 7 31) (kt 2011 10 3) = none ∧ w .ag (kt 2011 8 1) (kt 2011 10 3) = some .nichtGeregelt ∧ w .ag (kt 2026 3 2) (kt 2026 3 1) = none ∧ w .ag (kt 2026 3 2) (kt 2026 3 2) = some .ausgeschlossen := by
   decide +kernel
 
 /-- **§ 19:** Für jede Änderung gilt am Tag davor das alte und am ersten Tag das neue Recht. -/

@@ -159,6 +159,20 @@
       "dateien": [
         "AustrianLawLean/VbgCampG/Bewilligung.lean"
       ]
+    },
+    {
+      "kurz": "VbgCampG",
+      "gesetzesnummer": "20000745",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LVB40041568",
+      "hash": "sha256:6b92b34e049db47bbb5b74e5da833d26b934c31334579679e4396963ca7594bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgCampG/Ausserhalb.lean"
+      ]
     }
   ],
   "judikatur": [

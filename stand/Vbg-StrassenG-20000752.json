@@ -31,7 +31,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/VbgStrG/Bauabstand.lean"
+        "AustrianLawLean/VbgStrG/Bauabstand.lean",
+        "AustrianLawLean/VbgStrG/Pflichten.lean"
       ]
     },
     {
@@ -45,7 +46,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/VbgStrG/Bauabstand.lean"
+        "AustrianLawLean/VbgStrG/Bauabstand.lean",
+        "AustrianLawLean/VbgStrG/Pflichten.lean"
       ]
     },
     {
@@ -58,7 +60,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/VbgStrG/Enteignung.lean"
+        "AustrianLawLean/VbgStrG/Enteignung.lean",
+        "AustrianLawLean/VbgStrG/Pflichten.lean"
       ],
       "land": "Vorarlberg"
     },
@@ -128,9 +131,224 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/VbgStrG/Benuetzung.lean",
         "AustrianLawLean/VbgStrG/Enteignung.lean"
       ],
       "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40041422",
+      "hash": "sha256:4f515f3f72ab4aa4ffe18ac31a18f9719273cad6d683833edf4205c52d349953",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Benuetzung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40009669",
+      "hash": "sha256:a26ce3bd02c98c358750d341a5361970f9a3dde36fe8ebef41c74affb9d13ec9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Benuetzung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40009670",
+      "hash": "sha256:ab61b61ab15bcd6360f54877910f88f06c273b21dfce708c09f9c609e7184358",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Benuetzung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LVB40041423",
+      "hash": "sha256:158968fc6ef521c37e2f928166e522308cffe6cd0d59afd477135748c73afd34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Benuetzung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LVB40009697",
+      "hash": "sha256:808987295bd9bf3ac03b9e00bd1b20db38db0c8930da995cb7d15492d892599b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Benuetzung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LVB40041432",
+      "hash": "sha256:72cd9d5b48a5f3d9863409c17195df71aa80a49a008ec38ab4b8d44848dca2ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Wegefreiheit.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LVB40041433",
+      "hash": "sha256:579055b9f16c69f84285af6d8bfec31ba82b9f2bfa6d4e9a2a9a8ca890274805",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Wegefreiheit.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LVB40041434",
+      "hash": "sha256:090e12da33726a02741139f6dbe3a77d2f3eb35e1625e5415debb0f6fd13dcbf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Wegefreiheit.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LVB40009695",
+      "hash": "sha256:476eaad8de39bb9cedc7907258cb45b5b9482b682a83153554d50d7895ffda43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Wegefreiheit.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LVB40009718",
+      "hash": "sha256:4ac38180c762ba20ec2ebca77a5248974f3946c5558be84a4fee8bbcdb22a439",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Wegefreiheit.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LVB40009715",
+      "hash": "sha256:a0330b50d53767bde6e6ee71b7808dc98ed765e66b3f3aea24ba841356c6b5f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LVB40009719",
+      "hash": "sha256:8758e61fd94845f1534631479c755b7f8156c8477f4d924597c70d39d6977da0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LVB40009720",
+      "hash": "sha256:30465ed086dd2b7961fadd562458f4e9d9ca28509196b807b7207a32ddf5c056",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "LVB40044398",
+      "hash": "sha256:5921ccaedd54a1b718f16d2a5e930e5a39d633abc68c69e3e7c95b45f1f2099e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Pflichten.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Vbg. StraßenG §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Benuetzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Vbg. StraßenG §33",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Wegefreiheit.lean"
+      ]
     }
   ]
 }

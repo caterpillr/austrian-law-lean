@@ -84,9 +84,9 @@ Das Modell führt die ungünstige Rückwirkung als Eingabe und entscheidet sie n
 * **§ 43 Abs 4 (Beseitigung):** Rechtsfolge bei vorschriftswidrigem Verhalten, nicht modelliert.
 * **Ortsgebiet:** § 44 Abs 3 spricht von „außerhalb des Ortsgebietes“; die §§ 43, 44 Abs 2 und 45 Abs 1 kommen ohne Ortsgebiet aus, das Modell
   führt es nicht.
-* **§ 44 Abs 1 (Einfriedungen, die die Benützung beeinträchtigen; Beseitigung durch die Behörde) und Abs 3 (Schneeräumung):** Wertung und Entschädigung,
-  nicht modelliert.
-* **§ 45 Abs 2 (Beseitigung von Bäumen durch Bescheid):** nicht modelliert.
+* **§ 44 Abs 1 (Einfriedungen, die die Benützung beeinträchtigen; Beseitigung durch die Behörde) und Abs 3 (Schneeräumung):** Wertung und Entschädigung; die Beseitigung siehe `VbgStrG/Pflichten.lean`, die
+  Entschädigung ist nirgends modelliert.
+* **§ 45 Abs 2 (Beseitigung von Bäumen durch Bescheid):** siehe `VbgStrG/Pflichten.lean`.
 * **§ 64 Abs 7 (alte Ausnahmen nach dem Bundesstraßengesetz 1971):** Eine Zustimmung zu einer Ausnahme oder eine Ausnahmebewilligung nach § 21
   Abs 2 BStG 1971 in der Fassung vor BGBl. I Nr. 50/2002 gilt als Zustimmung oder Zulassung nach § 43 Abs 3. Bestehende Zustimmungen sind keine
   Eingabe: Für eine danach schon erlaubte Anlage gilt das Ergebnis nicht.

@@ -1,0 +1,51 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000518",
+  "indizes": [
+    "40 Bundespolizei"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ PolStG",
+      "gesetzesnummer": "20000518",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40003470",
+      "hash": "sha256:6ba259dd505d7f8f002ee28fc0ba2ca12b19c8be69c030a7a4f2f91fda519064",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOePolStG/Draussen.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ PolStG",
+      "gesetzesnummer": "20000518",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "LNO40077401",
+      "hash": "sha256:d287e75a0b4f86ba6da4033fb81ba9d51b18a8cf21adec16e240f789f1aa2bb7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOePolStG/Draussen.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ PolStG",
+      "gesetzesnummer": "20000518",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40069543",
+      "hash": "sha256:1048f21d80487304b703d6d415399f0c3adceeb10e18215b7414287b38fff3ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOePolStG/Draussen.lean"
+      ]
+    }
+  ]
+}

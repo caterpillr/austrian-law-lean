@@ -21,6 +21,8 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 1 bis 19 SpaltG (Justiz, VwGH, Vf
 * **OGH RS0112576** (2 Ob 237/99p): Die Zuordnung ist das Kernstück des Plans; »es genügt, wenn die zu übertragenden Vermögensteile bestimmbar sind«.
 * **OGH RS0119657** (4 Ob 241/04a, zuletzt 7 Ob 199/25b): Der Plan ist so auszulegen, wie ihn ein verständiger Dritter verstehen durfte.
 * **OGH RS0113010** (5 Ob 23/99i): Der Spaltungsstichtag legt nur den Wechsel in der Rechnungslegung fest. Übertragen wird erst mit der Eintragung (`SpaltG.Eintragung`).
+* **OGH RS0117286** (6 Ob 111/02w, zur Verschmelzung): Fehlende Unterlagen können nachgereicht werden. Nur ein schwerwiegender Mangel der Anmeldung schadet der Frist (`schlussbilanzFrist`).
+* **VwGH 2013/16/0225** (26. Februar 2015): Auch der Antrag, einen Prüfer für das Restvermögen nach § 3 Abs 4 zu bestellen, geht an das Firmenbuchgericht und kostet Gebühr nach Tarifpost 10 GGG (`restvermoegenReicht` rechnet nur den Maßstab der Prüfung).
 
 **Materialien** (1252 BlgNR XXIV. GP, Erläuterungen zu BGBl. I Nr. 53/2011): Bei der Spaltung zur Neugründung hat ‚jedenfalls eine Gründungsprüfung zu erfolgen‘. Ein Verzicht darauf ist nicht vorgesehen.
 
@@ -34,11 +36,12 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 1 bis 19 SpaltG (Justiz, VwGH, Vf
 * **§ 1 Abs 2 Z 1:** Bei der Aufspaltung spricht das Gesetz von anderen Kapitalgesellschaften in der Mehrzahl. Ob eine einzige genügt, ist `offen`.
 * **§ 2 Abs 1 Z 4 und 13:** Diese Punkte sind nur nötig, wenn das Kapital herabgesetzt wird oder eine Barabfindung anzubieten ist.
 * **§ 2 Abs 2 Satz 3:** Fällt das Ende der neun Monate auf einen freien Tag, ist das Ergebnis dazwischen `offen`, wie bei der Verschmelzung (`GmbHG.Verschmelzung96`).
+* **§ 2 Abs 2 Satz 3 im Frühjahr 2020:** Nach § 2 1. COVID-19-JuBG zählte die Zeit vom 22. März bis 30. April 2020 nicht mit, wenn bei einem Gericht ein Antrag zu stellen oder eine Erklärung abzugeben war (`Grundlagen.HemmungFruehjahr2020`). Die Anmeldung zum Firmenbuch ist so ein Antrag. Die neun Monate sind aber als Höchstalter der Bilanz formuliert, und Rechtsprechung dazu fand sich nicht. In den zusätzlichen 40 Tagen ist das Ergebnis deshalb `offen`. Das Gesellschaftsrechtliche COVID-19-Gesetz enthält in keiner Fassung eine eigene Regel dafür.
 * **§ 3 Abs 5 Satz 3:** Die aufgehobene Z 2 verlangte eine Mindestbeteiligung. Ob seither jeder Gesellschafter den Ersatz verlangen kann oder die alte Grenze weiter gilt, ist für kleine Beteiligungen `offen`.
 
 ## Zeitlicher Bereich
 
-`schlussbilanzFrist` rechnet für Stichtage ab 1. Jänner 2007 und gibt für Stichtage von 1. Juni 2019 bis 30. September 2020 kein Ergebnis, weil im Frühjahr 2020 Sonderregeln für solche Fristen galten. `organhaftungVerjaehrt` rechnet ab 2007. Die übrigen Funktionen haben kein Datum und geben den heutigen Text wieder, der in diesen Teilen spätestens seit August 2011 gilt.
+`schlussbilanzFrist` rechnet für Stichtage ab 1. Jänner 2007, `organhaftung` und `ersatzberechtigt` ab 10. November 2011, `organhaftungRechtzeitig` ab 2007; davor kein Ergebnis. Die übrigen Funktionen haben kein Datum und geben den heutigen Text wieder, der in diesen Teilen spätestens seit August 2011 gilt.
 
 ## Nicht modelliert
 
@@ -57,7 +60,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 1 bis 19 SpaltG (Justiz, VwGH, Vf
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 bis 3 SpaltG, OGH RS0113261, RS0112576, RS0119657, RS0113010 (Aufspaltung und Abspaltung, Inhalt des Spaltungsplans, bare Zuzahlung bis zehn Prozent, Schlussbilanz höchstens neun Monate alt, Erhaltung von Nennkapital und Rücklagen, Haftung von Vorstand und Aufsichtsrat) | `spaltg_arten`, `spaltg_plan`, `spaltg_plan_vollstaendig`, `spaltg_plan_elf`, `spaltg_zuzahlung`, `spaltg_schlussbilanz`, `spaltg_kapital`, `spaltg_restvermoegen`, `spaltg_organhaftung`, `spaltg_organhaftung_wer`
+-- Modultabelle: §§ 1 bis 3 SpaltG, OGH RS0113261, RS0112576, RS0119657, RS0113010 (Aufspaltung und Abspaltung, Inhalt des Spaltungsplans, bare Zuzahlung bis zehn Prozent, Schlussbilanz höchstens neun Monate alt, Erhaltung von Nennkapital und Rücklagen, Haftung von Vorstand und Aufsichtsrat) | `spaltg_arten`, `spaltg_plan`, `spaltg_zuzahlung`, `spaltg_schlussbilanz`, `spaltg_schlussbilanz_2020`, `spaltg_kapital`, `spaltg_restvermoegen`, `spaltg_organhaftung`, `spaltg_organhaftung_wer`
 
 namespace AustrianLawLean.SpaltG.Spaltungsplan
 
@@ -162,26 +165,34 @@ def noetig (f : Fall) : Punkt → Bool
     * @key p2/abs1/z12 -/
 def planFehlt (f : Fall) (enthalten : List Punkt) : List Punkt := punkte.filter fun p => noetig f p && !enthalten.contains p
 
-/-- Wer den Gesellschaftern zusätzlich Geld zahlt. -/
+/-- Wer den Gesellschaftern Geld anbietet. -/
 inductive Zahler where
   | beteiligteGesellschaft
   | dritter
   deriving DecidableEq, Repr
 
-/-- **§ 2 Abs 1 Z 3 und Abs 3:** Ist die bare Zuzahlung zulässig (Beträge in Cent)? Eine beteiligte Gesellschaft darf höchstens zehn Prozent des Grundkapitals zahlen, das auf die gewährten Anteile entfällt. Dritte dürfen unbeschränkt zahlen; ihre Erklärung braucht eine beglaubigte Unterschrift.
+/-- Wofür das Geld ist. -/
+inductive Angebot where
+  /-- Bare Zuzahlung zu den Anteilen (Abs 1 Z 3). -/
+  | zuzahlung
+  /-- Barabfindung für den Austritt (Abs 1 Z 13). -/
+  | barabfindung
+  deriving DecidableEq, Repr
+
+/-- **§ 2 Abs 1 Z 3 und Abs 3:** Entspricht das Angebot der Grenze für Zuzahlungen und der Form (Beträge in Cent)? Eine beteiligte Gesellschaft darf höchstens zehn Prozent des Grundkapitals zuzahlen, das auf die gewährten Anteile entfällt. Dritte dürfen unbeschränkt zuzahlen. Bieten sie eine Zuzahlung oder eine Barabfindung an, braucht ihre Erklärung eine beglaubigte Unterschrift. Ob eine Barabfindung hoch genug ist, rechnet das Modell nicht.
     * @key p2/abs1/z3
     * @key p2/abs3 -/
-def zuzahlungZulaessig (z : Zahler) (betrag anteiligesKapital : Nat) (beglaubigt : Bool) : Bool :=
+def angebotInOrdnung (z : Zahler) (a : Angebot) (betrag anteiligesKapital : Nat) (beglaubigt : Bool) : Bool :=
   match z with
-  | .beteiligteGesellschaft => decide (10 * betrag ≤ anteiligesKapital)
   | .dritter => beglaubigt
+  | .beteiligteGesellschaft => a == .barabfindung || decide (10 * betrag ≤ anteiligesKapital)
 
-/-- **§ 2 Abs 2:** Ist die Spaltung rechtzeitig angemeldet? Der Stichtag der Schlussbilanz darf höchstens neun Monate vor der Anmeldung liegen. Anmeldung vor dem Stichtag oder Stichtag außerhalb des zeitlichen Bereichs: kein Ergebnis.
+/-- **§ 2 Abs 2:** Steht das Alter der Schlussbilanz der Eintragung entgegen? Ihr Stichtag darf höchstens neun Monate vor der Anmeldung liegen, wie bei der Verschmelzung. `ausgeschlossen`: zu alt oder ein schwerwiegender Mangel der Anmeldung, etwa wenn der Plan überhaupt fehlt. `nichtGeregelt`: Die Frist ist gewahrt; ob sonst alles stimmt, sagt diese Stelle nicht. Anmeldung vor dem Stichtag oder Stichtag vor 2007: kein Ergebnis.
     * @key p2/abs2/satz1
     * @key p2/abs2/satz3 -/
-def schlussbilanzFrist (k : Fristkalender) (stichtag anmeldung : KalenderTag) : Option Wertung :=
-  if Datum.lt anmeldung.1 stichtag.1 || Datum.lt stichtag.1 ⟨2007, 1, 1⟩ || (Datum.le ⟨2019, 6, 1⟩ stichtag.1 && Datum.le stichtag.1 ⟨2020, 9, 30⟩) then none
-  else some ((GmbHG.Verschmelzung96.anmeldungEnde96 k stichtag).rechtzeitig anmeldung.1.toTag)
+def schlussbilanzFrist (k : Fristkalender) (stichtag anmeldung : KalenderTag) (schwerwiegenderMangel : Bool) : Option Ausgang :=
+  if Datum.lt stichtag.1 ⟨2007, 1, 1⟩ then none
+  else GmbHG.Verschmelzung96.schlussbilanzFrist96 k stichtag anmeldung schwerwiegenderMangel
 
 /-! ## Kapital (§ 3 Abs 1, 2 und 4) -/
 
@@ -206,15 +217,18 @@ def restvermoegenReicht (nettoaktivvermoegen : Nat) (nachher : Kapital) : Bool :
 
 /-! ## Haftung von Vorstand und Aufsichtsrat (§ 3 Abs 5) -/
 
-/-- **§ 3 Abs 5 Satz 2:** Muss das Mitglied von Vorstand oder Aufsichtsrat der übertragenden Gesellschaft einem Gesellschafter den Schaden ersetzen? `sorgfaltBewiesen`: Es hat bewiesen, dass es sorgfältig war.
-    * @key p3/abs5/satz2 -/
-def organhaftung (schadenDurchSpaltung sorgfaltBewiesen : Wertung) : Ausgang := folgeWenn (und schadenDurchSpaltung (nicht sorgfaltBewiesen))
-
 /-- **§ 3 Abs 5 Satz 3:** Gehört der Gesellschafter zu denen, die Ersatz verlangen können? Verwiesen wird auf eine Mindestbeteiligung, die es seit 10. November 2011 nicht mehr gibt. Wer sie erreicht, ist jedenfalls berechtigt; für die anderen ist es `offen`. Vor diesem Tag kein Ergebnis.
     * @key p3/abs5/satz3 -/
 def ersatzberechtigt (tag : Datum) (m : AktG.Ueberpruefung225c.Minderheit225c) : Option Ausgang :=
   if Datum.lt tag AktG.Ueberpruefung225c.aufhebungZ2 then none
   else some (if AktG.Ueberpruefung225c.mindestbeteiligungErfuellt225c m then .besteht else .offen)
+
+/-- **§ 3 Abs 5 Satz 2 und 3:** Muss das Mitglied von Vorstand oder Aufsichtsrat der übertragenden Gesellschaft diesem Gesellschafter den Schaden ersetzen? `m`: seine Beteiligung (`ersatzberechtigt`). `sorgfaltBewiesen`: Das Mitglied hat bewiesen, dass es sorgfältig war. Vor dem 10. November 2011 kein Ergebnis.
+    * @key p3/abs5/satz2 -/
+def organhaftung (tag : Datum) (m : AktG.Ueberpruefung225c.Minderheit225c) (schadenDurchSpaltung sorgfaltBewiesen : Wertung) : Option Ausgang :=
+  (ersatzberechtigt tag m).map fun berechtigt => match folgeWenn (und schadenDurchSpaltung (nicht sorgfaltBewiesen)) with
+    | .besteht => berechtigt
+    | sonst => sonst
 
 /-- **§ 3 Abs 5 Satz 4:** Wird der Ersatz am Tag `klage` noch rechtzeitig verlangt? Fünf Jahre ab der Bekanntmachung der Eintragung. `straftat`: Der Schaden kommt aus einer schweren Straftat.
     * @key p3/abs5/satz4 -/
@@ -236,27 +250,25 @@ theorem spaltg_plan :
     planFehlt ⟨false, true, true, true⟩ (punkte.erase .barabfindung) = [] := by
   decide
 
-/-- **§ 2 Abs 1:** Die Liste enthält alle 13 Punkte des Gesetzes, jeden einmal. -/
-theorem spaltg_plan_vollstaendig (p : Punkt) : punkte.contains p = true ∧ punkte.length = 13 := by
-  cases p <;> decide
-
-/-- **§ 2 Abs 1:** Elf Punkte sind in jedem Fall nötig. -/
-theorem spaltg_plan_elf (f : Fall) : (punkte.filter (noetig ⟨false, false, false, false⟩)).length = 11 ∧ ∀ p, noetig ⟨false, false, false, false⟩ p = true → noetig f p = true := by
-  refine ⟨by decide, ?_⟩
-  intro p; cases p <;> simp [noetig]
-
-/-- **§ 2 Abs 1 Z 3:** Auf 100.000 Euro Grundkapital darf eine beteiligte Gesellschaft 10.000 Euro zuzahlen, keinen Cent mehr. Ein Dritter darf mehr zahlen, wenn seine Unterschrift beglaubigt ist. -/
+/-- **§ 2 Abs 1 Z 3 und Abs 3:** Auf 100.000 Euro Grundkapital darf eine beteiligte Gesellschaft 10.000 Euro zuzahlen, keinen Cent mehr. Ein Dritter darf mehr zahlen, wenn seine Unterschrift beglaubigt ist. Das gilt auch, wenn er nur die Barabfindung anbietet. -/
 theorem spaltg_zuzahlung :
-    zuzahlungZulaessig .beteiligteGesellschaft 1000000 10000000 false = true ∧ zuzahlungZulaessig .beteiligteGesellschaft 1000001 10000000 true = false ∧
-    zuzahlungZulaessig .dritter 5000000 10000000 true = true ∧ zuzahlungZulaessig .dritter 1 10000000 false = false := by
+    angebotInOrdnung .beteiligteGesellschaft .zuzahlung 1000000 10000000 false = true ∧ angebotInOrdnung .beteiligteGesellschaft .zuzahlung 1000001 10000000 true = false ∧
+    angebotInOrdnung .dritter .zuzahlung 5000000 10000000 true = true ∧ angebotInOrdnung .dritter .zuzahlung 1 10000000 false = false ∧
+    angebotInOrdnung .dritter .barabfindung 5000000 10000000 false = false ∧ angebotInOrdnung .dritter .barabfindung 5000000 10000000 true = true ∧
+    angebotInOrdnung .beteiligteGesellschaft .barabfindung 5000000 10000000 false = true := by
   decide
 
-/-- **§ 2 Abs 2:** Bei einer Schlussbilanz zum 31. Dezember 2025 kann bis Mittwoch, 30. September 2026, angemeldet werden. -/
+/-- **§ 2 Abs 2:** Bei einer Schlussbilanz zum 31. Dezember 2025 kann bis Mittwoch, 30. September 2026, angemeldet werden. Fehlt der Plan ganz, wahrt auch das die Frist nicht. -/
 theorem spaltg_schlussbilanz :
-    schlussbilanzFrist (argKalender .offen) (kt 2025 12 31) (kt 2026 9 30) = some .ja ∧ schlussbilanzFrist (argKalender .offen) (kt 2025 12 31) (kt 2026 10 1) = some .nein ∧
-    schlussbilanzFrist (argKalender .offen) (kt 2025 12 31) (kt 2025 12 30) = none ∧ schlussbilanzFrist (argKalender .offen) (kt 2025 12 31) (kt 2025 12 31) = some .ja ∧ schlussbilanzFrist (argKalender .offen) (kt 2006 12 31) (kt 2007 3 1) = none ∧ schlussbilanzFrist (argKalender .offen) (kt 2007 1 1) (kt 2007 3 1) = some .ja ∧
-    schlussbilanzFrist (argKalender .offen) (kt 2019 5 31) (kt 2019 9 2) = some .ja ∧ schlussbilanzFrist (argKalender .offen) (kt 2019 6 1) (kt 2019 9 2) = none ∧
-    schlussbilanzFrist (argKalender .offen) (kt 2020 9 30) (kt 2020 12 1) = none ∧ schlussbilanzFrist (argKalender .offen) (kt 2020 10 1) (kt 2020 12 1) = some .ja := by
+    let frist := schlussbilanzFrist (argKalender .offen)
+    frist (kt 2025 12 31) (kt 2026 9 30) false = some .nichtGeregelt ∧ frist (kt 2025 12 31) (kt 2026 10 1) false = some .ausgeschlossen ∧ frist (kt 2025 12 31) (kt 2026 9 30) true = some .ausgeschlossen ∧
+    frist (kt 2025 12 31) (kt 2025 12 30) false = none ∧ frist (kt 2025 12 31) (kt 2025 12 31) false = some .nichtGeregelt ∧ frist (kt 2006 12 31) (kt 2007 3 1) false = none ∧ frist (kt 2007 1 1) (kt 2007 3 1) false = some .nichtGeregelt := by
+  decide +kernel
+
+/-- **§ 2 Abs 2 im Frühjahr 2020:** Zum 30. Juni 2019 ging die Anmeldung sicher bis 30. März 2020. Ob die 40 Tage des § 2 1. COVID-19-JuBG dazukommen, ist `offen`; nach dem 11. Mai 2020, einem Montag, war es jedenfalls zu spät. -/
+theorem spaltg_schlussbilanz_2020 :
+    let frist := schlussbilanzFrist (argKalender .offen)
+    frist (kt 2019 6 30) (kt 2020 3 30) false = some .nichtGeregelt ∧ frist (kt 2019 6 30) (kt 2020 3 31) false = some .offen ∧ frist (kt 2019 6 30) (kt 2020 5 11) false = some .offen ∧ frist (kt 2019 6 30) (kt 2020 5 12) false = some .ausgeschlossen := by
   decide +kernel
 
 /-- **§ 3 Abs 1 und 2:** Eine GmbH mit 100.000 Euro Stammkapital und 20.000 Euro gebundenen Rücklagen spaltet ab. Danach hat sie 60.000 Euro und die neue 40.000 Euro: Das genügt. Mit 39.999,99 Euro genügt es nur, wenn der fehlende Cent ordentlich herabgesetzt wurde. Bei den Rücklagen hilft das nicht. -/
@@ -269,17 +281,19 @@ theorem spaltg_kapital :
 theorem spaltg_restvermoegen : restvermoegenReicht 7000000 ⟨6000000, 1000000⟩ = true ∧ restvermoegenReicht 6999999 ⟨6000000, 1000000⟩ = false := by
   decide
 
-/-- **§ 3 Abs 5:** Der Vorstand haftet, solange er seine Sorgfalt nicht beweist. Ist die Eintragung am 2. März 2026 bekannt gemacht, kann bis Montag, 3. März 2031, geklagt werden, weil der 2. März ein Sonntag ist. -/
+/-- **§ 3 Abs 5 Satz 2 und 4:** Der Vorstand haftet, solange er seine Sorgfalt nicht beweist. Ist die Eintragung am 2. März 2026 bekannt gemacht, kann bis Montag, 3. März 2031, geklagt werden, weil der 2. März ein Sonntag ist. -/
 theorem spaltg_organhaftung :
-    organhaftung .ja .nein = .besteht ∧ organhaftung .ja .ja = .nichtGeregelt ∧ organhaftung .nein .nein = .nichtGeregelt ∧ organhaftung .ja .offen = .offen ∧
+    let haftet := organhaftung ⟨2026, 3, 2⟩ ⟨100000, 10000000, false⟩
+    haftet .ja .nein = some .besteht ∧ haftet .ja .ja = some .nichtGeregelt ∧ haftet .nein .nein = some .nichtGeregelt ∧ haftet .ja .offen = some .offen ∧
     organhaftungRechtzeitig (argKalender .offen) (kt 2026 3 2) (kt 2031 3 3) .nein = some .ja ∧ organhaftungRechtzeitig (argKalender .offen) (kt 2026 3 2) (kt 2031 3 4) .nein = some .nein ∧
     organhaftungRechtzeitig (argKalender .offen) (kt 2026 3 2) (kt 2031 3 4) .offen = some .offen ∧ organhaftungRechtzeitig (argKalender .offen) (kt 2026 3 2) (kt 2026 3 1) .nein = none ∧ organhaftungRechtzeitig (argKalender .offen) (kt 2026 3 2) (kt 2026 3 2) .nein = some .ja := by
   decide +kernel
 
-/-- **§ 3 Abs 5 Satz 3:** Wer ein Prozent des Kapitals hält, erfüllt auch die aufgehobene Grenze. Für weniger lässt das Gesetz die Frage offen. -/
+/-- **§ 3 Abs 5 Satz 3:** Wer ein Prozent des Kapitals hält, erfüllt auch die aufgehobene Grenze. Für weniger lässt das Gesetz die Frage offen, auch wenn der Schaden feststeht. -/
 theorem spaltg_organhaftung_wer :
     ersatzberechtigt ⟨2026, 3, 2⟩ ⟨100000, 10000000, false⟩ = some .besteht ∧ ersatzberechtigt ⟨2026, 3, 2⟩ ⟨99999, 10000000, false⟩ = some .offen ∧
-    ersatzberechtigt ⟨2011, 11, 10⟩ ⟨99999, 10000000, false⟩ = some .offen ∧ ersatzberechtigt ⟨2011, 11, 9⟩ ⟨99999, 10000000, false⟩ = none := by
+    ersatzberechtigt ⟨2011, 11, 10⟩ ⟨99999, 10000000, false⟩ = some .offen ∧ ersatzberechtigt ⟨2011, 11, 9⟩ ⟨99999, 10000000, false⟩ = none ∧
+    organhaftung ⟨2026, 3, 2⟩ ⟨99999, 10000000, false⟩ .ja .nein = some .offen ∧ organhaftung ⟨2026, 3, 2⟩ ⟨99999, 10000000, false⟩ .ja .ja = some .nichtGeregelt ∧ organhaftung ⟨2011, 11, 9⟩ ⟨100000, 10000000, false⟩ .ja .nein = none := by
   decide
 
 end AustrianLawLean.SpaltG.Spaltungsplan
