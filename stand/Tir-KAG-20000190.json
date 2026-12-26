@@ -33,6 +33,21 @@
       ],
       "notiz": "Einbringung, Einspruch",
       "land": "Tirol"
+    },
+    {
+      "kurz": "Tir KAG",
+      "gesetzesnummer": "20000190",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LTI40043632",
+      "hash": "sha256:4787e2c324265e3cde57fbd18492dd2ab706f734f2c499a90a66356668ae2af6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirKAG/Kostenbeitrag.lean"
+      ],
+      "notiz": "Private Krankenanstalten",
+      "land": "Tirol"
     }
   ]
 }
