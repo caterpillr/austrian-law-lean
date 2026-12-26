@@ -2296,7 +2296,8 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/EStG/PraemienZukunftsvorsorge.lean",
-        "AustrianLawLean/EStG/PraemienZukunftsvorsorgeAllaussagen.lean"
+        "AustrianLawLean/EStG/PraemienZukunftsvorsorgeAllaussagen.lean",
+        "AustrianLawLean/VersVG/Rueckkauf.lean"
       ]
     },
     {
