@@ -31,7 +31,7 @@ Zu diesen Fristen nicht abgefragt.
 
 ## Befunde
 
-* **Salzburg hat nur eine Frist, Vorarlberg rechnet in Wochentagen (`fristen_werte`):** In Salzburg endet auch der mündliche Antrag am
+* **Salzburg hat nur eine Frist, Vorarlberg rechnet in Wochentagen (`wahlkarte_fristen`):** In Salzburg endet auch der mündliche Antrag am
   dritten Tag vor der Wahl; in Vorarlberg heißt es Mittwoch und Freitag davor.
 * **Vorher wählen kann man nur im Burgenland und in Kärnten (`vorwahltag_nur_burgenland_kaernten`):** am neunten Tag vor der Wahl. In
   den Gesamtfassungen der übrigen Landtags- und Gemeindewahlordnungen wurde kein vorgezogener Wahltag gefunden (nur eine Erwähnung in
@@ -45,7 +45,7 @@ beim späteren schriftlichen Antrag die Karte persönlich übergeben werden kann
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Wahlkarte und vorgezogener Wahltag bei Landtags- und Gemeinderatswahlen, alle neun Länder | `fristen_werte`, `vorwahltag_nur_burgenland_kaernten`
+-- Modultabelle: Wahlkarte und vorgezogener Wahltag bei Landtags- und Gemeinderatswahlen, alle neun Länder | `wahlkarte_fristen`, `vorwahltag_nur_burgenland_kaernten`
 
 namespace AustrianLawLean.Wahlen.Wahlkarte
 
@@ -111,7 +111,7 @@ def fristen : Bundesland → Fristen
 
 /-- **Satz (die Fristen aller Länder):** Meist schriftlich bis zum vierten und mündlich bis zum zweiten Tag, 12 Uhr; Tirol fünfter
     Tag und 14 Uhr, Salzburg dritter Tag zu den Amtsstunden, Vorarlberg Mittwoch und Freitag davor. -/
-theorem fristen_werte :
+theorem wahlkarte_fristen :
     [Bundesland.burgenland, .kaernten, .niederoesterreich, .oberoesterreich, .steiermark, .wien].map
         (fun l => ((fristen l).schriftlich, (fristen l).muendlich))
       = List.replicate 6 (.tagVor 4 none, .tagVor 2 (some 12)) ∧

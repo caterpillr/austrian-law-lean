@@ -175,7 +175,7 @@ def Baum.teilbaeume : Baum → List Baum
   | .frage f j n => .frage f j n :: (j.teilbaeume ++ n.teilbaeume)
 
 /-- **Satz (Bild und Baum):** Zu jeder Frage führt für ‚ja‘ und ‚nein‘ ein Pfeil zum Teilbaum, mit dem der Prüfer weiterrechnet. -/
-theorem antworten_haben_pfeile :
+theorem wahl_antworten_haben_pfeile :
     (baum.teilbaeume.all fun t => match t with
       | .blatt _ => true
       | .frage _ j n => hatKante diagramm t.kennung j.kennung && hatKante diagramm t.kennung n.kennung) = true := by
