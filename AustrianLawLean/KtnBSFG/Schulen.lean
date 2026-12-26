@@ -34,16 +34,20 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Suche im RIS am 26. Dezember 2026: Justiz-Rechtssätze zu ‚Bergsteigerschule‘, Entscheidungstexte von VwGH und LVwG zu
-‚Bergsteigerschule‘ und ‚Bergführergesetz‘: kein Treffer. Kein Rechtssatz in diesem Modul.
+Suche im RIS am 26. Dezember 2026: Justiz-Rechtssätze zu ‚Wanderführer‘, ‚Bergwanderführer‘, ‚Bergsteigerschule‘ und
+‚Schluchtenführer‘ ohne Treffer. Die Volltextsuche bei VwGH und LVwG nach diesen Wörtern und ‚Bergführergesetz‘ findet
+Entscheidungen zu den Gesetzen anderer Länder und zum Sozialversicherungs- und Steuerrecht; in ihren Normenangaben kommt das K-BSFG
+nicht vor (nicht alle im Volltext gelesen). Kein Rechtssatz in diesem Modul.
 
 ## Befunde
 
 * **„Bergwanderschule“ nur als Zusatz (`bergwanderschule_nie_allein`):** Anders als die „Schluchtentourenschule“ darf die Bezeichnung
   Bergwanderschule nach Abs 1b nicht für sich allein verwendet werden.
-* **Wortlautfrage ohne eigenen Rechtssatz (nicht als Spannung geführt):** § 37 Abs 1 sagt nicht, ob bei Kursen für Schluchtentouren und
-  Bergwanderungen die Berg- und Schiführer weiterhin Lehrkräfte sein dürfen oder durch Schluchten- und Bergwanderführer ersetzt werden.
-  Das Modell sagt für sie `offen`.
+* **Berg- und Schiführer in den Kursen der Abs 1a und 1b (`lehrkraft`):** § 37 Abs 1 nennt dort Schluchten- bzw.
+  Bergwanderführer; die §§ 20 Abs 1 und 27 Abs 1 behalten ihnen die entgeltliche Unterweisung vor. Annahme: Die Person hat nicht auch
+  die andere Genehmigung.
+* **Wortlautfrage ohne eigenen Rechtssatz (nicht als Spannung geführt):** § 38 Abs 2 verweist auf die „Unterweisung gemäß § 20
+  Abs. 1a“; § 20 hat keinen Abs 1a, gemeint ist wohl § 34 Abs 1a (frühere Zählung). Ohne Folge für das Modell.
 
 ## Nicht modelliert
 
@@ -114,16 +118,6 @@ theorem bergwanderschule_nie_allein (tag : Datum) (angebot : List Kurs) :
 example : bezeichnungErlaubt ⟨2026, 6, 1⟩ .bergwanderschule [.wandern, .schlucht] true ≠ some true :=
   bergwanderschule_nie_allein _ _
 
-/-- § 34 Abs 2: Die Errichtung braucht die Bewilligung der Landesregierung; ohne sie ist sie nicht zulässig. `true` heißt nur: an
-dieser Voraussetzung fehlt es nicht. -/
-def errichtungNichtAusgeschlossen (tag : Datum) (bewilligt : Bool) : Option Bool :=
-  geltend tag bewilligt
-
-/-- Mit und ohne Bewilligung. -/
-theorem errichtung_beispiele :
-    errichtungNichtAusgeschlossen ⟨2026, 6, 1⟩ true = some true ∧
-    errichtungNichtAusgeschlossen ⟨2026, 6, 1⟩ false = some false := by decide
-
 /-- § 36 Abs 2: die Umstände einer Vertretung bei der Leitung. -/
 structure Vertretungslage where
   /-- Der Inhaber ist vorübergehend erkrankt. -/
@@ -132,28 +126,35 @@ structure Vertretungslage where
   aehnlicherGrund : Wertung
   /-- Der Vertreter erfüllt die Voraussetzungen des § 35. -/
   vertreterErfuellt35 : Wertung
+  /-- § 40 Abs 2: Der Inhaber hat die körperliche und gesundheitliche Eignung verloren. -/
+  eignungVerloren : Bool
 
 /-- § 36 Abs 2 („darf nur dann erfolgen, wenn“): Ist die Vertretung nach dieser Bedingung **nicht ausgeschlossen**? `nein`: sie ist
-unzulässig; `ja`: die genannten Bedingungen sind erfüllt. -/
+unzulässig; `ja`: die genannten Bedingungen sind erfüllt. Hat der Inhaber die Eignung verloren, kann die Landesregierung nach § 40
+Abs 2 bei geeignetem Vertreter von der Rücknahme absehen; ob dann vertreten werden darf, ist `offen`. -/
 def vertretung (tag : Datum) (l : Vertretungslage) : Option Wertung :=
-  geltend tag <| Wertung.und (Wertung.oder (Wertung.ofBool l.voruebergehendErkrankt) l.aehnlicherGrund) l.vertreterErfuellt35
+  geltend tag <|
+    let verhindert := Wertung.oder (Wertung.ofBool l.voruebergehendErkrankt) l.aehnlicherGrund
+    let grund := if l.eignungVerloren then Wertung.oder verhindert .offen else verhindert
+    Wertung.und grund l.vertreterErfuellt35
 
 /-- Krankheit, anderer Grund, Vertreter ohne Voraussetzungen. -/
 theorem vertretung_beispiele :
-    vertretung ⟨2026, 6, 1⟩ ⟨true, .nein, .ja⟩ = some .ja ∧
-    vertretung ⟨2026, 6, 1⟩ ⟨false, .ja, .ja⟩ = some .ja ∧
-    vertretung ⟨2026, 6, 1⟩ ⟨false, .nein, .ja⟩ = some .nein ∧
-    vertretung ⟨2026, 6, 1⟩ ⟨true, .nein, .nein⟩ = some .nein ∧
-    vertretung ⟨2026, 6, 1⟩ ⟨false, .offen, .ja⟩ = some .offen := by decide
+    vertretung ⟨2026, 6, 1⟩ ⟨true, .nein, .ja, false⟩ = some .ja ∧
+    vertretung ⟨2026, 6, 1⟩ ⟨false, .ja, .ja, false⟩ = some .ja ∧
+    vertretung ⟨2026, 6, 1⟩ ⟨false, .nein, .ja, false⟩ = some .nein ∧
+    vertretung ⟨2026, 6, 1⟩ ⟨true, .nein, .nein, false⟩ = some .nein ∧
+    vertretung ⟨2026, 6, 1⟩ ⟨false, .offen, .ja, false⟩ = some .offen ∧
+    vertretung ⟨2026, 6, 1⟩ ⟨false, .nein, .ja, true⟩ = some .offen ∧
+    vertretung ⟨2026, 6, 1⟩ ⟨false, .nein, .nein, true⟩ = some .nein := by decide
 
 /-- Ohne die Voraussetzungen des § 35 beim Vertreter ist die Vertretung unzulässig, aus welchem Grund der Inhaber auch fehlt. -/
 theorem vertretung_nur_wenn (tag : Datum) (h : Datum.le geltungsbeginn tag = true) (l : Vertretungslage)
     (hn : l.vertreterErfuellt35 = .nein) : vertretung tag l = some .nein := by
-  simp only [vertretung, geltend, h, ite_true, hn]
-  generalize Wertung.oder (Wertung.ofBool l.voruebergehendErkrankt) l.aehnlicherGrund = w
-  cases w <;> rfl
+  have hu : ∀ w : Wertung, Wertung.und w .nein = .nein := by intro w; cases w <;> rfl
+  simp [vertretung, geltend, h, hn, hu]
 
-example : vertretung ⟨2026, 6, 1⟩ ⟨true, .ja, .nein⟩ = some .nein := vertretung_nur_wenn _ (by decide) _ rfl
+example : vertretung ⟨2026, 6, 1⟩ ⟨true, .ja, .nein, false⟩ = some .nein := vertretung_nur_wenn _ (by decide) _ rfl
 
 /-- § 36 Abs 3: die Vorgänge an der Schule. -/
 inductive Vorgang where
@@ -198,17 +199,17 @@ inductive Person where
   | wanderfuehrerAnwaerter
   deriving DecidableEq
 
-/-- § 37 Abs 1: Darf die Person als Lehrkraft in diesem Kurs verwendet werden? `some .ja`: ausdrücklich genannt; `some .offen`: die
-Lesart entscheidet (Berg- und Schiführer in den Kursen der Abs 1a und 1b); `none`: § 37 Abs 1 nennt die Person für diesen Kurs
-nicht. -/
+/-- § 37 Abs 1 mit §§ 20 Abs 1 und 27 Abs 1: Darf die Person als Lehrkraft in diesem Kurs verwendet werden? `some .ja`:
+ausdrücklich genannt; `some .nein`: die entgeltliche Unterweisung ist den Schluchten- bzw. Bergwanderführern vorbehalten, der Berg- und
+Schiführer ist es nicht schon als solcher; `none`: § 37 Abs 1 nennt die Person für diesen Kurs nicht. -/
 def lehrkraft (tag : Datum) (k : Kurs) (p : Person) : Option Wertung :=
   if Datum.le geltungsbeginn tag then
     match k, p with
     | .bergtouren, .bergfuehrer => some .ja
     | .schlucht, .schluchtenfuehrer => some .ja
     | .wandern, .wanderfuehrer => some .ja
-    | .schlucht, .bergfuehrer => some .offen
-    | .wandern, .bergfuehrer => some .offen
+    | .schlucht, .bergfuehrer => some .nein
+    | .wandern, .bergfuehrer => some .nein
     | _, _ => none
   else none
 
@@ -223,10 +224,10 @@ def hilfslehrkraft (tag : Datum) (k : Kurs) (p : Person) : Option Bool :=
     | _, _ => none
   else none
 
-/-- Lehrkräfte und Hilfslehrkräfte, je die drei Ausgänge. -/
+/-- Lehrkräfte und Hilfslehrkräfte, je alle Ausgänge. -/
 theorem lehrkraft_beispiele :
     lehrkraft ⟨2026, 6, 1⟩ .wandern .wanderfuehrer = some .ja ∧
-    lehrkraft ⟨2026, 6, 1⟩ .schlucht .bergfuehrer = some .offen ∧
+    lehrkraft ⟨2026, 6, 1⟩ .schlucht .bergfuehrer = some .nein ∧
     lehrkraft ⟨2026, 6, 1⟩ .bergtouren .wanderfuehrer = none ∧
     lehrkraft ⟨2009, 6, 1⟩ .bergtouren .bergfuehrer = none ∧
     hilfslehrkraft ⟨2026, 6, 1⟩ .wandern .wanderfuehrerAnwaerter = some true ∧

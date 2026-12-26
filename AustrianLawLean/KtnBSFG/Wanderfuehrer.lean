@@ -13,7 +13,8 @@ LGBl Nr 12/2010 stehen in der Anlage zum Gesetz (Anl. 1, `LKT12004830`).
 ## Geltungsbeginn
 
 Jede Funktion mit Stichtag antwortet vor dem Beginn der verwendeten Fassung mit `none`. § 27 Abs 4 wird in beiden Fassungen
-gerechnet: vom 9. August 2022 bis 22. Dezember 2025 galt als Gefällegrenze 25 %, seit 23. Dezember 2025 gelten 30 Grad. § 20 Abs 3
+gerechnet: vom 9. August 2022 bis 22. Dezember 2025 galt als Gefällegrenze 25 %, seit 23. Dezember 2025 gelten 30 Grad. § 27 Abs 2, 3 und 5 lauten seit
+9. August 2022 gleich und werden ab diesem Tag beantwortet. § 20 Abs 3
 (höchstens ein Schluchtenführer-Anwärter zur Unterstützung, `LKT40002358`) ist seit 23. Dezember 2025 entfallen und nicht
 modelliert. `kommissionVollstaendig`, `bestanden` und `ausscheidensgrund` nehmen keinen Stichtag: Sie geben nur den Wortlaut der
 verwendeten Fassungen wieder.
@@ -55,15 +56,19 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Suche im RIS am 26. Dezember 2026: Justiz-Rechtssätze zu ‚Wanderführer‘, ‚Bergwanderführer‘ und ‚Schluchtenführer‘, Entscheidungstexte
-von VwGH und LVwG zu ‚Wanderführer‘, ‚Schluchtenführer‘ und ‚Bergführergesetz‘: kein Treffer. Kein Rechtssatz in diesem Modul.
+Suche im RIS am 26. Dezember 2026: Justiz-Rechtssätze zu ‚Wanderführer‘, ‚Bergwanderführer‘, ‚Bergsteigerschule‘ und
+‚Schluchtenführer‘ ohne Treffer. Die Volltextsuche bei VwGH und LVwG nach diesen Wörtern und ‚Bergführergesetz‘ findet
+Entscheidungen zu den Gesetzen anderer Länder und zum Sozialversicherungs- und Steuerrecht; in ihren Normenangaben kommt das K-BSFG
+nicht vor (nicht alle im Volltext gelesen). Kein Rechtssatz in diesem Modul.
 
 ## Befunde
 
-* **§ 27 Abs 3 verbindet die vier Merkmale mit „oder“ (`abs3_gemischt_offen`):** Wörtlich genommen genügte schon eines, etwa dass keine
-  Schier verwendet werden, auch für eine Gletscherwanderung. Gemeint ist offenbar, dass alle vier vorliegen müssen (so ist das
-  Gegenstück in § 22 Abs 2 des Vorarlberger Bergführergesetzes als Verbot gefasst). Das Modell sagt `ja`, wenn alle vier erfüllt
-  sind, `nein`, wenn keines erfüllt ist, und lässt die gemischten Fälle offen (**Wortlautfrage ohne eigenen Rechtssatz**).
+* **Gletschertouren sind dem Bergwanderführer versagt (`gletscher_nein`):** Sie sind Bergtouren im Sinn des § 1 Abs 3, deren
+  entgeltliche Führung nach § 1 Abs 1 den Berg- und Schiführern vorbehalten ist.
+* **§ 27 Abs 3 verbindet die vier Merkmale mit „oder“ (`abs3_gemischt_offen`):** Wörtlich genommen genügte schon eines, etwa dass der
+  Weg nicht über einen Gletscher führt, auch für eine Tour mit Schiern. Gemeint ist offenbar, dass alle vier vorliegen müssen. Das
+  Modell sagt `ja`, wenn alle erfüllt sind, `nein` bei Gletscher, sonst `offen` (**Wortlautfrage ohne
+  eigenen Rechtssatz**).
 * **Die Gefällegrenze wurde angehoben (`gefaelle_neu_weiter_als_alt`):** 25 % sind rund 14 Grad; seit 23. Dezember 2025 sind es 30 Grad.
 * **Seilsicherungen (`selbst_angebracht_nie`):** Die Ausnahme des Abs 5 gilt nie, wenn der Führer die Sicherung selbst anbringt.
 
@@ -73,6 +78,8 @@ von VwGH und LVwG zu ‚Wanderführer‘, ‚Schluchtenführer‘ und ‚Bergfü
   und 6 gelten sinngemäß), § 22 und § 29 (Ausbildung), § 24 und § 31 (Anerkennung), § 26 und § 33 (Fortbildung: Abstand wie § 17 Abs 1,
   siehe `KtnBSFG.Befugnis.kursRechtzeitig`).
 * §§ 25 und 32: Enden, Aussetzen, Pflichten und Versicherung der §§ 8 bis 18 gelten sinngemäß und stehen in `KtnBSFG.Befugnis`.
+* § 20 Abs 2 (keine Benützung von Wasserfahrzeugen oder Schwimmkörpern): ein Verbot ohne Rechenregel.
+* § 23 Abs 5 (Ausschlussgründe für Mitglieder der Kommission).
 * § 27 Abs 6 und § 20 Abs 5 (Ausnahmen des § 2) und der Vorbehalt des § 20 Abs 1 und § 27 Abs 1: ob entgeltlich geführt wird.
 * § 23 Abs 2 bis 4 Satz 1, Abs 7, 8 und 10 (Bestellung, Ersatzmitglieder, Wahl, Verständigung, Überwachung), ausgenommen die
   Vorschlagsfrist des Abs 2.
@@ -112,7 +119,7 @@ structure Weg where
 
 /-- § 27 Abs 2: Ist es eine Bergwanderung? Feststehende Ausschlüsse (kein alpiner Weg, im Siedlungsgebiet) gehen der Wertung vor. -/
 def istBergwanderung (tag : Datum) (w : Weg) : Option Wertung :=
-  ab geltungsbeginn2025 tag <|
+  ab geltungsbeginn2022 tag <|
     if !w.alpinerWegOderSteig || !w.ausserhalbSiedlung then .nein else Wertung.nicht w.hilfsmittelNoetig
 
 /-- § 27 Abs 3 lit a bis d, je als Merkmal der Tour. -/
@@ -131,12 +138,14 @@ def abs3Erfuellt (m : Merkmale) : List Wertung :=
   [Wertung.ofBool (!m.gletscher), Wertung.ofBool (!m.alpinerSchwierigkeitsgrad), Wertung.nicht m.sicherungNoetig,
     Wertung.ofBool (!m.schier)]
 
-/-- § 27 Abs 3: Darf der Bergwanderführer die Tour führen? `ja`, wenn alle vier Merkmale erfüllt sind (dann nach beiden Lesarten);
-`nein`, wenn keines erfüllt ist; sonst `offen`, weil der Wortlaut mit „oder“ und der Zweck auseinandergehen (Befunde). -/
+/-- § 27 Abs 3 mit § 1 Abs 1 und 3: Darf der Bergwanderführer die Tour führen? Erstreckt sie sich auf den Gletscherbereich, ist sie
+eine Bergtour im Sinn des § 1 Abs 3, und deren entgeltliche Führung ist den Berg- und Schiführern vorbehalten (`nein`). Sonst `ja`, wenn
+alle vier Merkmale erfüllt sind (dann nach beiden Lesarten), sonst `offen`, weil der Wortlaut mit „oder“ und der Zweck
+auseinandergehen (Befunde). -/
 def abs3 (tag : Datum) (m : Merkmale) : Option Wertung :=
-  ab geltungsbeginn2025 tag <|
-    if abs3Erfuellt m |>.all (· == .ja) then .ja
-    else if abs3Erfuellt m |>.all (· == .nein) then .nein
+  ab geltungsbeginn2022 tag <|
+    if m.gletscher then .nein
+    else if abs3Erfuellt m |>.all (· == .ja) then .ja
     else .offen
 
 /-- Eine gewöhnliche Bergwanderung ohne Gletscher, Kletterschwierigkeit, Sicherungsbedarf und Schier. -/
@@ -146,22 +155,31 @@ def musterMerkmale : Merkmale :=
 /-- Die drei Ausgänge und die Wegmerkmale des Abs 2. -/
 theorem abs3_beispiele :
     abs3 ⟨2026, 7, 1⟩ musterMerkmale = some .ja ∧
-    abs3 ⟨2026, 7, 1⟩ { gletscher := true, alpinerSchwierigkeitsgrad := true, sicherungNoetig := .ja, schier := true } = some .nein ∧
-    abs3 ⟨2026, 7, 1⟩ { musterMerkmale with gletscher := true } = some .offen ∧
-    abs3 ⟨2025, 12, 22⟩ musterMerkmale = none ∧
+    abs3 ⟨2026, 7, 1⟩ { musterMerkmale with gletscher := true } = some .nein ∧
+    abs3 ⟨2026, 7, 1⟩ { gletscher := false, alpinerSchwierigkeitsgrad := true, sicherungNoetig := .ja, schier := true } = some .offen ∧
+    abs3 ⟨2026, 7, 1⟩ { musterMerkmale with schier := true } = some .offen ∧
+    abs3 ⟨2022, 8, 9⟩ musterMerkmale = some .ja ∧
+    abs3 ⟨2022, 8, 8⟩ musterMerkmale = none ∧
     istBergwanderung ⟨2026, 7, 1⟩ ⟨true, true, .nein⟩ = some .ja ∧
     istBergwanderung ⟨2026, 7, 1⟩ ⟨true, false, .offen⟩ = some .nein ∧
     istBergwanderung ⟨2026, 7, 1⟩ ⟨false, true, .nein⟩ = some .nein ∧
     istBergwanderung ⟨2026, 7, 1⟩ ⟨true, true, .ja⟩ = some .nein := by decide
 
-/-- Ausgewiesen: Ein Gletscher bei sonst erfüllten Merkmalen ergibt weder `ja` noch `nein`. -/
-theorem abs3_gemischt_offen (tag : Datum) (h : Datum.le geltungsbeginn2025 tag = true) (m : Merkmale)
-    (hg : m.gletscher = true) (hs : m.schier = false) : abs3 tag m = some .offen := by
-  have hA : (abs3Erfuellt m).all (· == .ja) = false := by simp [abs3Erfuellt, hg, Wertung.ofBool]
-  have hB : (abs3Erfuellt m).all (· == .nein) = false := by simp [abs3Erfuellt, hs, Wertung.ofBool]
-  simp [abs3, ab, h, hA, hB]
+/-- Eine Tour über einen Gletscher darf der Bergwanderführer nie führen, was immer sonst vorliegt. -/
+theorem gletscher_nein (tag : Datum) (h : Datum.le geltungsbeginn2022 tag = true) (m : Merkmale)
+    (hg : m.gletscher = true) : abs3 tag m = some .nein := by
+  simp [abs3, ab, h, hg]
 
-example : abs3 ⟨2026, 8, 1⟩ { musterMerkmale with gletscher := true } = some .offen :=
+example : abs3 ⟨2026, 8, 1⟩ { musterMerkmale with gletscher := true, schier := true } = some .nein :=
+  gletscher_nein _ (by decide) _ rfl
+
+/-- Ohne Gletscher, aber mit Schiern und sonst erfüllten Merkmalen gehen die Lesarten auseinander. -/
+theorem abs3_gemischt_offen (tag : Datum) (h : Datum.le geltungsbeginn2022 tag = true) (m : Merkmale)
+    (hg : m.gletscher = false) (hs : m.schier = true) : abs3 tag m = some .offen := by
+  have hA : (abs3Erfuellt m).all (· == .ja) = false := by simp [abs3Erfuellt, hs, Wertung.ofBool]
+  simp [abs3, ab, h, hg, hA]
+
+example : abs3 ⟨2026, 8, 1⟩ { musterMerkmale with schier := true } = some .offen :=
   abs3_gemischt_offen _ (by decide) _ rfl rfl
 
 /-! ## Schneelage (§ 27 Abs 4) -/
@@ -188,18 +206,24 @@ theorem abweichen_grenzen :
     abweichenNichtAusgeschlossen ⟨2026, 1, 15⟩ 0 10 17 = none ∧
     abweichenNichtAusgeschlossen ⟨2026, 1, 15⟩ 6 10 17 = none := by decide
 
-/-- Alles, was die alte Fassung nach dem Gefälle zuließ (höchstens 25 %, das sind höchstens 14 Grad), lässt die neue auch zu. -/
-theorem gefaelle_neu_weiter_als_alt (s grad : Nat) (hg : grad ≤ 14) (hs : 1 ≤ s ∧ s ≤ 2) (p : Nat) :
+/-- War das Verlassen der Wege an einem Tag der alten Fassung nicht ausgeschlossen und hat der Hang höchstens 14 Grad (25 % sind rund
+14 Grad; dieser Zusammenhang ist Voraussetzung des Satzes, nicht des Modells), so ist es auch nach der neuen Fassung nicht ausgeschlossen. -/
+theorem gefaelle_neu_weiter_als_alt (s grad p : Nat) (hg : grad ≤ 14)
+    (h : abweichenNichtAusgeschlossen ⟨2025, 1, 15⟩ s grad p = some true) :
     abweichenNichtAusgeschlossen ⟨2026, 1, 15⟩ s grad p = some true := by
-  have h2 : s ≤ 2 := hs.2
-  have h3 : grad ≤ 30 := by omega
+  have h1 : Datum.le geltungsbeginn2025 ⟨2025, 1, 15⟩ = false := by decide
+  have h2 : Datum.le geltungsbeginn2022 ⟨2025, 1, 15⟩ = true := by decide
   have h4 : Datum.le geltungsbeginn2025 ⟨2026, 1, 15⟩ = true := by decide
-  have h5 : s ≠ 0 := by omega
-  have h6 : s ≤ 5 := by omega
-  simp [abweichenNichtAusgeschlossen, h2, h3, h4, h5, h6]
+  have h3 : grad ≤ 30 := by omega
+  unfold abweichenNichtAusgeschlossen at h ⊢
+  by_cases hs : (decide (s < 1) || decide (5 < s)) = true
+  · simp only [hs, ite_true] at h
+    cases h
+  · simp only [hs, h1, h4, ab, h2, ite_true, Bool.false_eq_true, ite_false, Option.some.injEq, Bool.and_eq_true] at h ⊢
+    exact ⟨h.1, by simpa using h3⟩
 
 example : abweichenNichtAusgeschlossen ⟨2026, 1, 15⟩ 2 14 25 = some true :=
-  gefaelle_neu_weiter_als_alt 2 14 (by decide) (by decide) 25
+  gefaelle_neu_weiter_als_alt 2 14 25 (by decide) (by decide)
 
 /-! ## Querungen (§ 27 Abs 5) -/
 
@@ -215,7 +239,7 @@ inductive Querung where
 anbringt. **Lesart:** „geringfügige“ gilt für beide Arten; „mit vorhandener Seilsicherung“ gilt nur für die Wegquerung.
 `nein` heißt nur: die Ausnahme greift nicht (die Abs 2 bis 4 bleiben). -/
 def querungAusnahme (tag : Datum) (q : Querung) (geringfuegig : Wertung) (seilVorhanden selbstAngebracht : Bool) : Option Wertung :=
-  ab geltungsbeginn2025 tag <|
+  ab geltungsbeginn2022 tag <|
     if selbstAngebracht then .nein
     else match q with
       | .schneefeld => geringfuegig
@@ -228,7 +252,7 @@ theorem querung_beispiele :
     querungAusnahme ⟨2026, 7, 1⟩ .weg .ja false false = some .nein ∧
     querungAusnahme ⟨2026, 7, 1⟩ .weg .offen true false = some .offen ∧
     querungAusnahme ⟨2026, 7, 1⟩ .schneefeld .nein false false = some .nein ∧
-    querungAusnahme ⟨2025, 7, 1⟩ .weg .ja true false = none := by decide
+    querungAusnahme ⟨2022, 8, 8⟩ .weg .ja true false = none := by decide
 
 /-- Selbst angebrachte Seilsicherungen öffnen die Ausnahme nie. -/
 theorem selbst_angebracht_nie (tag : Datum) (q : Querung) (g : Wertung) (s : Bool) :
@@ -238,7 +262,7 @@ theorem selbst_angebracht_nie (tag : Datum) (q : Querung) (g : Wertung) (s : Boo
 
 example : querungAusnahme ⟨2026, 7, 1⟩ .weg .ja true true ≠ some .ja := (selbst_angebracht_nie _ _ _ _).1
 
-/-! ## Schluchtentour (§ 20 Abs 2 und 4) -/
+/-! ## Schluchtentour (§ 20 Abs 4) -/
 
 /-- § 20 Abs 4: Begehen einer wildwasserführenden Schlucht mittels Klettern, Abseilen, Rutschen, Schwimmen und Springen. Ob eine Tour ohne
 eines dieser Mittel noch darunter fällt, sagt der Wortlaut nicht (`offen`). -/
@@ -246,18 +270,12 @@ def istSchluchtentour (tag : Datum) (wildwasserSchlucht alleFuenfMittel : Bool) 
   ab geltungsbeginn2025 tag <|
     if !wildwasserSchlucht then .nein else if alleFuenfMittel then .ja else .offen
 
-/-- § 20 Abs 2: Berechtigt die Genehmigung als Schluchtenführer zur Benützung eines Wasserfahrzeugs oder Schwimmkörpers? Nie. -/
-def wasserfahrzeugBerechtigt (tag : Datum) : Option Bool :=
-  ab geltungsbeginn2025 tag false
-
-/-- Die drei Ausgänge der Schluchtentour und das Verbot. -/
+/-- Die drei Ausgänge der Schluchtentour. -/
 theorem schlucht_beispiele :
     istSchluchtentour ⟨2026, 7, 1⟩ true true = some .ja ∧
     istSchluchtentour ⟨2026, 7, 1⟩ true false = some .offen ∧
     istSchluchtentour ⟨2026, 7, 1⟩ false true = some .nein ∧
-    istSchluchtentour ⟨2025, 7, 1⟩ true true = none ∧
-    wasserfahrzeugBerechtigt ⟨2026, 7, 1⟩ = some false ∧
-    wasserfahrzeugBerechtigt ⟨2025, 7, 1⟩ = none := by decide
+    istSchluchtentour ⟨2025, 7, 1⟩ true true = none := by decide
 
 /-! ## Prüfungskommissionen (§ 23, § 30) -/
 
@@ -277,7 +295,8 @@ structure Mitglied where
   schluchtenfuehrer : Bool
   /-- Genehmigung als Bergwanderführer. -/
   wanderfuehrer : Bool
-  /-- Jahre praktischer Ausübung der betreffenden Tätigkeit (ganze Jahre; „zumindest fünfjährige“). -/
+  /-- Jahre praktischer Ausübung (ganze Jahre; „zumindest fünfjährige“). Bei der Schluchtenführerprüfung, die die Praxis „dieser
+  Tätigkeiten“ verlangt, ist die kürzere der beiden einzutragen. -/
   praxisJahre : Nat
   /-- Von der Österreichischen Bergrettung vorgeschlagen. -/
   vonBergrettung : Bool
@@ -287,22 +306,27 @@ def mindestzahl : Sparte → Nat
   | .schlucht => 3
   | .wander => 5
 
-/-- Erfüllt das Mitglied die Voraussetzungen des Abs 1? Für ein Mitglied, das die Bergrettung vorgeschlagen hat, darf von
-„einzelnen Erfordernissen“ abgesehen werden (§ 23 Abs 2, § 30 Abs 2): fehlt ihm etwas, ist das Ergebnis `offen`. -/
+/-- Erfüllt das Mitglied die Voraussetzungen des Abs 1? Für das Mitglied, das die Bergrettung vorgeschlagen hat, darf von
+„einzelnen Erfordernissen“ abgesehen werden (§ 23 Abs 2, § 30 Abs 2): fehlt ihm **eines** (Genehmigung oder Praxis), ist das Ergebnis
+`offen`, fehlen beide, `nein`. -/
 def mitgliedGeeignet (s : Sparte) (m : Mitglied) : Wertung :=
   let genehmigt := match s with
     | .schlucht => m.bergfuehrer && m.schluchtenfuehrer
     | .wander => m.wanderfuehrer
-  if genehmigt && decide (5 ≤ m.praxisJahre) then .ja
-  else if m.vonBergrettung then .offen
+  let praxis := decide (5 ≤ m.praxisJahre)
+  if genehmigt && praxis then .ja
+  else if m.vonBergrettung && (genehmigt || praxis) then .offen
   else .nein
 
-/-- § 23 Abs 1 und § 30 Abs 1: Ist die Kommission richtig zusammengesetzt? -/
+/-- § 23 Abs 1 und § 30 Abs 1: Ist die Kommission richtig zusammengesetzt? Das Vorschlagsrecht der Bergrettung gilt für ein
+Mitglied: brauchen zwei oder mehr Mitglieder die Nachsicht, ist das Ergebnis `nein`. -/
 def kommissionVollstaendig (s : Sparte) (ms : List Mitglied) : Wertung :=
   if ms.length < mindestzahl s then .nein
   else if ms.any (fun m => mitgliedGeeignet s m == .nein) then .nein
-  else if ms.any (fun m => mitgliedGeeignet s m == .offen) then .offen
-  else .ja
+  else match ms.countP (fun m => mitgliedGeeignet s m == .offen) with
+    | 0 => .ja
+    | 1 => .offen
+    | _ => .nein
 
 /-- Ein Mitglied mit allen Genehmigungen und fünf Jahren Praxis. -/
 def musterMitglied : Mitglied :=
@@ -317,6 +341,10 @@ theorem kommission_grenzen :
     kommissionVollstaendig .schlucht [musterMitglied, musterMitglied, { musterMitglied with praxisJahre := 4 }] = .nein ∧
     kommissionVollstaendig .schlucht [musterMitglied, musterMitglied, { musterMitglied with schluchtenfuehrer := false }] = .nein ∧
     kommissionVollstaendig .schlucht [musterMitglied, musterMitglied, { musterMitglied with bergfuehrer := false, vonBergrettung := true }] = .offen ∧
+    kommissionVollstaendig .schlucht
+      [musterMitglied, { musterMitglied with praxisJahre := 0, vonBergrettung := true }, { musterMitglied with praxisJahre := 0, vonBergrettung := true }] = .nein ∧
+    kommissionVollstaendig .wander
+      (List.replicate 4 musterMitglied ++ [{ musterMitglied with wanderfuehrer := false, praxisJahre := 0, vonBergrettung := true }]) = .nein ∧
     kommissionVollstaendig .wander
       (List.replicate 5 { musterMitglied with bergfuehrer := false, schluchtenfuehrer := false }) = .ja := by decide
 
@@ -393,12 +421,11 @@ def dreiJahreImFenster (inkrafttreten : Datum) (t : Taetigkeit) : Bool :=
   Datum.le ende t.danach && Datum.le ende inkrafttreten
 
 /-- LGBl Nr 60/2001 Art II Abs 4: Gilt die Person kraft Berufspraxis als Schluchtenführer? Das Inkrafttreten ist der 1. August 2001; das
-Ansuchen muss bis zum 31. Dezember 2001 gestellt sein (**Lesart:** auch ein Fristende am Feiertag rückt nicht, der 31. Dezember 2001 war
-ein Montag). `false`: diese Regel greift nicht. -/
+Ansuchen muss bis zum 31. Dezember 2001 gestellt sein (ein Montag, eine Verschiebung stellt sich nicht). `false`: diese Regel greift nicht. -/
 def schluchtKraftPraxis (antrag : Datum) (t : Taetigkeit) : Bool :=
   Datum.le antrag ⟨2001, 12, 31⟩ && dreiJahreImFenster ⟨2001, 8, 1⟩ t
 
-/-- Sechs Monate vor und drei Jahre im Fenster, beide Grenzen. -/
+/-- Ansuchen bis Jahresende und drei Jahre im Fenster, beide Grenzen. -/
 theorem schlucht_praxis_grenzen :
     schluchtKraftPraxis ⟨2001, 12, 31⟩ ⟨⟨1998, 8, 1⟩, ⟨2001, 8, 1⟩⟩ = true ∧
     schluchtKraftPraxis ⟨2002, 1, 1⟩ ⟨⟨1998, 8, 1⟩, ⟨2001, 8, 1⟩⟩ = false ∧
@@ -407,7 +434,7 @@ theorem schlucht_praxis_grenzen :
     schluchtKraftPraxis ⟨2001, 9, 1⟩ ⟨⟨1993, 1, 1⟩, ⟨1999, 7, 31⟩⟩ = false := by decide
 
 /-- LGBl Nr 12/2010 Art II Abs 4: Gilt die Person als Bergwanderführer? `inkrafttreten` ist der Tag des Inkrafttretens der Novelle (der
-dem Kundmachungstag folgende Monatserste; der Kundmachungstag ist hier Eingabe); das Ansuchen muss ‚bis sechs Monate ab Inkrafttreten‘
+der Kundmachung folgende Monatserste; er ist Eingabe); das Ansuchen muss ‚bis sechs Monate ab Inkrafttreten‘
 gestellt sein (zitiert im Dateikopf). Ob ein Ende an einem freien Tag rückt, ist offen (`Grundlagen/Fristende`). -/
 def wanderKraftPraxis (inkrafttreten antrag : Datum) (t : Taetigkeit) : Wertung :=
   if dreiJahreImFenster inkrafttreten t then rechtzeitigAvgOderArt5 (inkrafttreten.plusMonate 6) antrag else .nein

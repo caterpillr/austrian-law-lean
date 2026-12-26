@@ -11,7 +11,7 @@ Regel zur Schneelage (§ 28 Abs 3 vor der Novelle LGBl.Nr. 59/2016) ist `LVB4000
 ## Geltungsbeginn
 
 Jede Funktion mit Stichtag antwortet vor dem Beginn der verwendeten Fassung mit `none` (§§ 22 und 26: 13. Mai 2016; § 23: 1. März
-2020). `meldungNoetig` und `beginnGemeldet` nehmen keinen eigenen Stichtag außer den genannten.
+2020).
 
 ## Wortlaut
 
@@ -39,8 +39,11 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Suche im RIS am 26. Dezember 2026: Justiz-Rechtssätze sowie Entscheidungstexte von VwGH und LVwG zu ‚Wanderführer‘ und
-‚Bergführergesetz‘: kein Treffer. Kein Rechtssatz in diesem Modul.
+Suche im RIS am 26. Dezember 2026 (Volltext, VwGH und LVwG): Zum Vorarlberger Bergführergesetz finden sich LVwG Vorarlberg
+27. 1. 2025, LVwG-1-1062/2024-R22 (Ausgeben als Sportkletterlehrer oder Bergführer, § 46 Abs 1 lit a und c mit § 3) und VwGH
+20. 12. 2024, Ra 2024/08/0138 (Sozialversicherung einer Schluchtenführerin, §§ 13 und 14). Keine der beiden betrifft die hier
+modellierten Paragraphen (Einordnung nach Normenangaben und Spruch). Justiz-Rechtssätze zu ‚Wanderführer‘ und ‚Bergsteigerschule‘:
+kein Treffer.
 
 ## Befunde
 
@@ -56,7 +59,7 @@ Suche im RIS am 26. Dezember 2026: Justiz-Rechtssätze sowie Entscheidungstexte 
 * § 22 Abs 1 (Umfang der Berechtigung) und die Aufnahme in andere Berufe; § 23 Abs 1 Satz 1 (Staatsbürgerschaft, Alter, Verlässlichkeit,
   Eignung, Befähigung) außer dem Alter und der Anzeige; die Nachweise nach § 4 Abs 3 bis 7.
 * § 23 Abs 2 und 3 (Bescheinigung, Untersagung bei fehlenden Voraussetzungen), Abs 6 (Ausweisen), Abs 8 (Europäischer Berufsausweis),
-  Abs 9 (Grenzwanderungen) und § 24 (Ausbildung).
+  Abs 9 (Grenzwanderungen) und § 24 (Ausbildung); § 23 Abs 7 ist nur im Feld `gemeldet` erfasst.
 * § 25 (sinngemäße Pflichten und Versicherung), § 26 Abs 1 und 3 (Zurücklegung, Rückstellung).
 * Sonstige Übergangsregeln des § 47 (`VbgBergfG.Befugnis`).
 * Die Anerkennung für den partiellen Berufszugang (§ 35).
@@ -153,6 +156,15 @@ example : schneeZulaessig ⟨2026, 1, 1⟩ { musterAbseits with verlaesstWege :=
     schneeZulaessig ⟨2026, 1, 1⟩ { musterAbseits with verlaesstWege := false, altOhneWinterausbildung := false } :=
   (altberechtigung_enger _ { musterAbseits with verlaesstWege := false }).2 rfl
 
+/-- Die andere Lesart des § 47 Abs 4: Für die alte Berechtigung gälte bei Schneelage **nur** die alte Regel (auf den Wegen bleiben),
+nicht zusätzlich § 22 Abs 3. -/
+def lesartNurAlteRegel (s : Schneelage) : Bool := !s.verlaesstWege
+
+/-- Die Lesarten gehen auf einem gebahnten Weg auseinander, der kein Winterwanderweg ist und nicht geprüft wurde. -/
+theorem lesarten_unterschied :
+    schneeZulaessig ⟨2026, 1, 1⟩ ⟨false, false, false, true⟩ = some false ∧
+    lesartNurAlteRegel ⟨false, false, false, true⟩ = true := by decide
+
 /-! ## Aufnahme und gelegentliche Ausflüge (§ 23) -/
 
 /-- § 23 Abs 1 Satz 1 lit b und Satz 2: 18. Lebensjahr vollendet und die Anzeige ist vor Aufnahme erfolgt. `aufnahme` ist der Tag
@@ -179,6 +191,9 @@ structure Ausflug where
   reglementiert : Bool
   /-- Monate der Ausübung dort in den vorhergehenden zehn Jahren. -/
   monateInZehnJahren : Nat
+  /-- § 23 Abs 5 Satz 1 und Abs 7: Die erstmalige Aufnahme ist vorher gemeldet, oder die Meldungen eines anderen Bundeslandes sind
+  vorgelegt. -/
+  gemeldet : Bool
   /-- Die Tätigkeit ist vorübergehend im Rahmen gelegentlicher Ausflüge (Wertung). -/
   gelegentlich : Wertung
 
@@ -189,15 +204,17 @@ def ausflugZulaessig (tag : Datum) (a : Ausflug) : Option Wertung :=
   ab geltungsbeginn2020 tag <|
     if !a.niedergelassen then .nein
     else if !a.reglementiert && decide (a.monateInZehnJahren < 12) then .nein
+    else if !a.gemeldet then .nein
     else a.gelegentlich
 
 /-- Elf gegen zwölf Monate, reglementiert ohne Zeitnachweis, nicht niedergelassen. -/
 theorem ausflug_grenzen :
-    ausflugZulaessig ⟨2026, 6, 1⟩ ⟨true, false, 12, .ja⟩ = some .ja ∧
-    ausflugZulaessig ⟨2026, 6, 1⟩ ⟨true, false, 11, .ja⟩ = some .nein ∧
-    ausflugZulaessig ⟨2026, 6, 1⟩ ⟨true, true, 0, .ja⟩ = some .ja ∧
-    ausflugZulaessig ⟨2026, 6, 1⟩ ⟨false, true, 60, .ja⟩ = some .nein ∧
-    ausflugZulaessig ⟨2026, 6, 1⟩ ⟨true, true, 0, .offen⟩ = some .offen := by decide
+    ausflugZulaessig ⟨2026, 6, 1⟩ ⟨true, false, 12, true, .ja⟩ = some .ja ∧
+    ausflugZulaessig ⟨2026, 6, 1⟩ ⟨true, false, 11, true, .ja⟩ = some .nein ∧
+    ausflugZulaessig ⟨2026, 6, 1⟩ ⟨true, true, 0, true, .ja⟩ = some .ja ∧
+    ausflugZulaessig ⟨2026, 6, 1⟩ ⟨false, true, 60, true, .ja⟩ = some .nein ∧
+    ausflugZulaessig ⟨2026, 6, 1⟩ ⟨true, true, 0, true, .offen⟩ = some .offen ∧
+    ausflugZulaessig ⟨2026, 6, 1⟩ ⟨true, true, 0, false, .ja⟩ = some .nein := by decide
 
 /-- § 23 Abs 5 Satz 3: Ist am Tag `tag` eine neue Meldung nötig, um weiter tätig zu sein? Gezählt ab dem Einlangen der vollständigen
 Meldung: ab dem Tag nach dem zweiten Jahrestag (**Lesart**: der Jahrestag selbst liegt noch „innerhalb von zwei Jahren“). -/

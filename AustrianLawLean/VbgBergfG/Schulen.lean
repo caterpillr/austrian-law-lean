@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.VbgBergfG.Befugnis
 
 /-!
 # Vorarlberger Bergführergesetz: Schulen für Bergsteigen, Canyoning, Sportklettern oder Wandern (§§ 27, 29 Abs 4, 33, 48 Abs 3)
@@ -37,15 +38,19 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Suche im RIS am 26. Dezember 2026: Justiz-Rechtssätze zu ‚Bergsteigerschule‘ und Entscheidungstexte von VwGH und LVwG zu
-‚Bergsteigerschule‘ und ‚Bergführergesetz‘: kein Treffer. Kein Rechtssatz in diesem Modul.
+Suche im RIS am 26. Dezember 2026 (Volltext, VwGH und LVwG): Zum Vorarlberger Bergführergesetz finden sich LVwG Vorarlberg
+27. 1. 2025, LVwG-1-1062/2024-R22 (Ausgeben als Sportkletterlehrer oder Bergführer, § 46 Abs 1 lit a und c mit § 3) und VwGH
+20. 12. 2024, Ra 2024/08/0138 (Sozialversicherung einer Schluchtenführerin, §§ 13 und 14). Keine der beiden betrifft die hier
+modellierten Paragraphen (Einordnung nach Normenangaben und Spruch). Justiz-Rechtssätze zu ‚Wanderführer‘ und ‚Bergsteigerschule‘:
+kein Treffer.
 
 ## Befunde
 
 * **Ruhen der Konzession beendet die Schulbewilligung seit 2020 nicht mehr (`ruhen_beendet_nicht_mehr`):** Nach der Fassung bis
   29. Februar 2020 erlosch sie auch beim Ruhen.
-* **Fristende beim Tod des Inhabers:** Die zwei Monate zur Bestellung eines Stellvertreters sind keine Verfahrensfrist mit
-  Anbringen an eine Behörde. Ob ein Ende an einem freien Tag rückt, ist offen (`stellvertreterRechtzeitig`).
+* **Fristende beim Tod des Inhabers (`stellvertreterRechtzeitig`):** Annahme: Die Bestellung ist eine Handlung bis zum Ende der
+  Frist, das an Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt. Offen ist nur, ob das nach § 33 Abs 2 AVG oder
+  Art 5 EuFrÜb geschieht, wo beide auseinandergehen (24. Dezember, Karfreitag).
 * **Wortlautfrage ohne eigenen Rechtssatz (nicht als Spannung geführt):** § 29 Abs 4 Satz 2 rechnet 14 Tage zurück. Ob ein
   rechnerischer letzter Tag an einem freien Tag auf den vorangehenden Werktag rückt oder stehen bleibt, sagt er nicht;
   `gehilfeAngezeigt` rechnet beide und lässt dazwischen `offen`.
@@ -79,26 +84,61 @@ def geltungsbeginn2020 : Datum := ⟨2020, 3, 1⟩
 
 /-! ## Bewilligung (§ 27 Abs 2, 3, 5) -/
 
+/-- Die vier Berufe und Arten von Schulen (§ 27 Abs 1). -/
+inductive Fach where
+  /-- Bergführer, Schule für Bergsteigen. -/
+  | bergsteigen
+  /-- Canyoning-Führer, Schule für Canyoning. -/
+  | canyoning
+  /-- Sportkletterlehrer, Schule für Sportklettern. -/
+  | sportklettern
+  /-- Wanderführer, Schule für Wandern. -/
+  | wandern
+  deriving DecidableEq
+
 /-- Eine Person, die die Bewilligung beantragt. -/
 structure Inhaber where
-  /-- Bergführer, Canyoning-Führer, Sportkletterlehrer oder Wanderführer (§ 27 Abs 2 lit a). -/
-  berechtigt : Bool
-  /-- Nachgewiesene Jahre der Ausübung dieses Berufs (ganze Jahre; lit b verlangt mindestens fünf). -/
+  /-- Der Beruf (§ 27 Abs 2 lit a). -/
+  beruf : Fach
+  /-- Nachgewiesene Jahre der Ausübung eines dieser Berufe (ganze Jahre; lit b verlangt mindestens fünf). -/
   praxisJahre : Nat
 
-/-- § 27 Abs 2 (‚darf nur … erteilt werden, wenn‘): Fehlt eine Voraussetzung bei **einer** der Personen (Abs 3), darf nicht bewilligt
-werden. `true`: daran scheitert es nicht (weitere Voraussetzungen, etwa § 27 Abs 4, sind nicht geprüft). -/
-def bewilligungNichtAusgeschlossen (tag : Datum) (personen : List Inhaber) : Option Bool :=
-  ab geltungsbeginn2020 tag <| !personen.isEmpty && personen.all (fun p => p.berechtigt && decide (5 ≤ p.praxisJahre))
+/-- „abhängig vom Berechtigungsumfang“ (§ 27 Abs 2, § 2 Abs 1): Deckt der Beruf die Art der Schule? Der eigene Beruf immer; der
+Bergführer auch Sportklettern (§ 2 Abs 1 lit a) und Wandern (Bergwanderungen sind Bergtouren, lit d). Sonst `nein`. **Lesart:** Die
+Berechtigung für die Art der Schule muss aus dem Umfang des Berufs folgen. -/
+def umfasst : Fach → Fach → Bool
+  | .bergsteigen, .sportklettern => true
+  | .bergsteigen, .wandern => true
+  | a, b => decide (a = b)
 
-/-- Vier gegen fünf Jahre, eine von zwei Personen ungeeignet, keine Person. -/
+/-- § 27 Abs 2 lit b, für eine Sportkletterschule mit der Erleichterung des § 48 Abs 4 (zwei Jahre als Sportkletterlehrer genügen bis
+zum Ablauf von fünf Jahren, `VbgBergfG.Befugnis.erleichterungKletterschule`). -/
+def praxisReicht (tag : Datum) (schule : Fach) (p : Inhaber) : Wertung :=
+  if 5 ≤ p.praxisJahre then .ja
+  else if schule = .sportklettern ∧ p.beruf = .sportklettern then
+    (VbgBergfG.Befugnis.erleichterungKletterschule tag (decide (2 ≤ p.praxisJahre))).getD .offen
+  else .nein
+
+/-- § 27 Abs 2 („darf nur ... erteilt werden, wenn“): Ist die Bewilligung für die Art der Schule **nicht ausgeschlossen**? Jede der
+Personen muss die Voraussetzungen erfüllen (Abs 3). `nein`: sie darf nicht erteilt werden; `ja`: daran scheitert es nicht (etwa § 27
+Abs 4 ist nicht geprüft). -/
+def bewilligungNichtAusgeschlossen (tag : Datum) (schule : Fach) (personen : List Inhaber) : Option Wertung :=
+  ab geltungsbeginn2020 tag <|
+    if personen.isEmpty then .nein
+    else (personen.map fun p => Wertung.und (Wertung.ofBool (umfasst p.beruf schule)) (praxisReicht tag schule p)).foldl Wertung.und .ja
+
+/-- Vier gegen fünf Jahre, der Umfang, zwei Personen, die Erleichterung für Sportkletterschulen. -/
 theorem bewilligung_grenzen :
-    bewilligungNichtAusgeschlossen ⟨2026, 6, 1⟩ [⟨true, 5⟩] = some true ∧
-    bewilligungNichtAusgeschlossen ⟨2026, 6, 1⟩ [⟨true, 4⟩] = some false ∧
-    bewilligungNichtAusgeschlossen ⟨2026, 6, 1⟩ [⟨true, 9⟩, ⟨false, 9⟩] = some false ∧
-    bewilligungNichtAusgeschlossen ⟨2026, 6, 1⟩ [⟨true, 9⟩, ⟨true, 5⟩] = some true ∧
-    bewilligungNichtAusgeschlossen ⟨2026, 6, 1⟩ [] = some false ∧
-    bewilligungNichtAusgeschlossen ⟨2020, 2, 28⟩ [⟨true, 9⟩] = none := by decide
+    bewilligungNichtAusgeschlossen ⟨2026, 6, 1⟩ .wandern [⟨.wandern, 5⟩] = some .ja ∧
+    bewilligungNichtAusgeschlossen ⟨2026, 6, 1⟩ .wandern [⟨.wandern, 4⟩] = some .nein ∧
+    bewilligungNichtAusgeschlossen ⟨2026, 6, 1⟩ .bergsteigen [⟨.wandern, 9⟩] = some .nein ∧
+    bewilligungNichtAusgeschlossen ⟨2026, 6, 1⟩ .wandern [⟨.bergsteigen, 9⟩] = some .ja ∧
+    bewilligungNichtAusgeschlossen ⟨2026, 6, 1⟩ .canyoning [⟨.canyoning, 9⟩, ⟨.bergsteigen, 9⟩] = some .nein ∧
+    bewilligungNichtAusgeschlossen ⟨2023, 6, 1⟩ .sportklettern [⟨.sportklettern, 2⟩] = some .ja ∧
+    bewilligungNichtAusgeschlossen ⟨2023, 6, 1⟩ .sportklettern [⟨.sportklettern, 1⟩] = some .nein ∧
+    bewilligungNichtAusgeschlossen ⟨2026, 6, 1⟩ .sportklettern [⟨.sportklettern, 2⟩] = some .nein ∧
+    bewilligungNichtAusgeschlossen ⟨2026, 6, 1⟩ .wandern [] = some .nein ∧
+    bewilligungNichtAusgeschlossen ⟨2020, 2, 28⟩ .wandern [⟨.wandern, 9⟩] = none := by decide
 
 /-- § 27 Abs 5: Darf die Schule in diesem Fach unterrichten? `imUmfang`: das Fach liegt in der Bewilligung; `inhaberHatBerechtigung`:
 der Bewilligungsinhaber hat die entsprechende Konzession oder Berechtigung. `true`: nach Abs 5 nicht ausgeschlossen. -/
@@ -176,33 +216,29 @@ theorem ruhen_beendet_nicht_mehr (tag : Datum) (h : Datum.le geltungsbeginn2020 
 
 example : erloschen ⟨2030, 1, 1⟩ .ruht = some false := ruhen_beendet_nicht_mehr _ (by decide)
 
-/-- § 33 Abs 2 Satz 2: Wurde der Stellvertreter „binnen zwei Monaten“ nach dem Tod bestellt? Ob ein Ende an einem freien Tag rückt, ist
-offen. -/
+/-- § 33 Abs 2 Satz 2: Wurde der Stellvertreter „binnen zwei Monaten“ nach dem Tod bestellt? Das Ende an einem freien Tag ist
+nach `rechtzeitigAvgOderArt5` gerechnet (Befunde). -/
 def stellvertreterRechtzeitig (tod bestellt : Datum) : Option Wertung :=
   if Datum.lt bestellt tod then none
   else ab geltungsbeginn2020 tod (rechtzeitigAvgOderArt5 (tod.plusMonate 2) bestellt)
 
-/-- § 33 Abs 2 Satz 2: Darf die Schule nach dem Tod am Tag `tag` fortgeführt werden? Nur mit rechtzeitiger Bestellung („wenn“) und zwei
-Jahre lang. Den letzten Tag der zwei Jahre zählt das Modell als noch erfasst (**Lesart**, § 902 Abs 2 ABGB). -/
-def fortfuehrung (tod bestellt tag : Datum) : Option Wertung :=
-  (stellvertreterRechtzeitig tod bestellt).map fun w =>
-    Wertung.und w (Wertung.ofBool (Datum.le tag (tod.plusJahre 2)))
+/-- § 33 Abs 2 Satz 2 mit § 28 Abs 1: Darf die Schule nach dem Tod am Tag `tag` fortgeführt werden? Mit einem Stellvertreter, der die
+Voraussetzungen des § 27 Abs 2 erfüllt, binnen zwei Monaten bestellt, und zwei Jahre lang. War der Stellvertreter schon vor dem Tod
+bestellt (§ 28 Abs 1 verlangt ihn für die Verhinderung), sagt der Wortlaut nicht, ob das genügt (`offen`). Den letzten Tag der zwei
+Jahre zählt das Modell als noch erfasst (**Lesart**, § 902 Abs 2 ABGB). -/
+def fortfuehrung (tod bestellt tag : Datum) (stellvertreterErfuellt27 : Wertung) : Option Wertung :=
+  ab geltungsbeginn2020 tod <|
+    let rechtzeitig := if Datum.lt bestellt tod then .offen else (stellvertreterRechtzeitig tod bestellt).getD .offen
+    Wertung.und (Wertung.und rechtzeitig stellvertreterErfuellt27) (Wertung.ofBool (Datum.le tag (tod.plusJahre 2)))
 
-/-- Zwei Monate an beiden Grenzen: Tod am 10. März 2026, der rechnerische letzte Tag (10. Mai) ist ein Sonntag und rückt nach beiden
-Regeln auf den 11. Mai. Nach einem Tod am 24. Oktober 2026 ist der letzte Tag der 24. Dezember, an dem die Regeln auseinandergehen. -/
-theorem stellvertreter_grenzen :
-    stellvertreterRechtzeitig ⟨2026, 3, 10⟩ ⟨2026, 5, 11⟩ = some .ja ∧
-    stellvertreterRechtzeitig ⟨2026, 3, 10⟩ ⟨2026, 5, 12⟩ = some .nein ∧
-    stellvertreterRechtzeitig ⟨2026, 10, 24⟩ ⟨2026, 12, 24⟩ = some .ja ∧
-    stellvertreterRechtzeitig ⟨2026, 10, 24⟩ ⟨2026, 12, 28⟩ = some .offen := by decide
-
-/-- Fortführung bis zum zweiten Jahrestag, nicht danach, und nicht ohne rechtzeitige Bestellung. -/
+/-- Fortführung bis zum zweiten Jahrestag, nicht danach, nicht ohne rechtzeitige Bestellung oder geeigneten Stellvertreter. -/
 theorem fortfuehrung_beispiele :
-    fortfuehrung ⟨2026, 3, 10⟩ ⟨2026, 4, 1⟩ ⟨2028, 3, 10⟩ = some .ja ∧
-    fortfuehrung ⟨2026, 3, 10⟩ ⟨2026, 4, 1⟩ ⟨2028, 3, 11⟩ = some .nein ∧
-    fortfuehrung ⟨2026, 3, 10⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ = some .nein ∧
-    fortfuehrung ⟨2019, 3, 10⟩ ⟨2019, 4, 1⟩ ⟨2019, 5, 1⟩ = none ∧
-    fortfuehrung ⟨2026, 3, 10⟩ ⟨2026, 3, 9⟩ ⟨2026, 5, 1⟩ = none := by decide
+    fortfuehrung ⟨2026, 3, 10⟩ ⟨2026, 4, 1⟩ ⟨2028, 3, 10⟩ .ja = some .ja ∧
+    fortfuehrung ⟨2026, 3, 10⟩ ⟨2026, 4, 1⟩ ⟨2028, 3, 11⟩ .ja = some .nein ∧
+    fortfuehrung ⟨2026, 3, 10⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ .ja = some .nein ∧
+    fortfuehrung ⟨2026, 3, 10⟩ ⟨2026, 4, 1⟩ ⟨2026, 7, 1⟩ .nein = some .nein ∧
+    fortfuehrung ⟨2026, 3, 10⟩ ⟨2026, 3, 9⟩ ⟨2026, 5, 1⟩ .ja = some .offen ∧
+    fortfuehrung ⟨2019, 3, 10⟩ ⟨2019, 4, 1⟩ ⟨2019, 5, 1⟩ .ja = none := by decide
 
 /-- § 33 Abs 3: die Umstände eines Widerrufs. -/
 structure Betriebslage where

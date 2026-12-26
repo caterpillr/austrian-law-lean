@@ -25,11 +25,16 @@ open AustrianLawLean.KtnBSFG.Wanderfuehrer in
 theorem frage_ktn_schnee_alt : abweichenNichtAusgeschlossen ⟨2025, 1, 15⟩ 2 28 53 = some false := by decide
 
 open AustrianLawLean.KtnBSFG.Wanderfuehrer in
-/-- **Frage:** Darf sie im Juli 2026 eine Wanderung ohne Kletterstellen und ohne Schier führen, die ein Stück über einen Gletscher geht?
-    **Antwort:** Offen. Der Wortlaut des § 27 Abs 3 verbindet die Merkmale mit „oder“; nach dem Zweck wäre die Gletscherwanderung
-    ausgeschlossen. Gerichtsentscheidungen dazu sind keine bekannt. -/
+/-- **Frage:** Darf sie im Juli 2026 eine Wanderung führen, die ein Stück über einen Gletscher geht? **Antwort:** Nein. Das ist eine
+    Bergtour (§ 1 Abs 3 K-BSFG), die den Berg- und Schiführern vorbehalten ist. -/
 theorem frage_ktn_gletscher :
-    abs3 ⟨2026, 7, 1⟩ { musterMerkmale with gletscher := true } = some .offen := by decide
+    abs3 ⟨2026, 7, 1⟩ { musterMerkmale with gletscher := true } = some .nein := by decide
+
+open AustrianLawLean.KtnBSFG.Wanderfuehrer in
+/-- **Frage:** Und eine leichte Tour mit Schiern, ohne Gletscher und ohne Kletterstellen? **Antwort:** Offen. Der Wortlaut des § 27
+    Abs 3 verbindet die Merkmale mit „oder“; nach dem Zweck wäre die Schitour ausgeschlossen. -/
+theorem frage_ktn_schier :
+    abs3 ⟨2026, 7, 1⟩ { musterMerkmale with schier := true } = some .offen := by decide
 
 open AustrianLawLean.KtnBSFG.Wanderfuehrer in
 /-- **Frage:** Darf sie für eine Wegquerung selbst ein Seil anbringen? **Antwort:** Nein. § 27 Abs 5 erlaubt nur Querungen mit
@@ -57,9 +62,9 @@ theorem frage_ktn_name_schlucht :
     bezeichnungErlaubt ⟨2026, 6, 1⟩ .schluchtentourenschule [.schlucht] true = some true := by decide
 
 open AustrianLawLean.KtnBSFG.Schulen in
-/-- **Frage:** Darf ein Berg- und Schiführer an der Bergwanderschule Wanderkurse halten? **Antwort:** Offen. § 37 Abs 1 nennt für diesen
-    Fall die Bergwanderführer; ob die Berg- und Schiführer daneben bleiben, sagt er nicht. -/
-theorem frage_ktn_lehrkraft : lehrkraft ⟨2026, 6, 1⟩ .wandern .bergfuehrer = some .offen := by decide
+/-- **Frage:** Darf ein Berg- und Schiführer an der Bergwanderschule Wanderkurse halten? **Antwort:** Nein, nicht als Berg- und Schiführer
+    allein: § 37 Abs 1 nennt Bergwanderführer, und ihnen ist die entgeltliche Unterweisung vorbehalten (§ 27 Abs 1). -/
+theorem frage_ktn_lehrkraft : lehrkraft ⟨2026, 6, 1⟩ .wandern .bergfuehrer = some .nein := by decide
 
 /-! ## Wandern in Vorarlberg -/
 
@@ -88,12 +93,13 @@ theorem frage_vbg_ruht : erloschen ⟨2026, 6, 1⟩ .ruht = some false := by dec
 
 open AustrianLawLean.VbgBergfG.Schulen in
 /-- **Frage:** Der Inhaber ist am 10. März 2026 gestorben; am 1. April wird ein Stellvertreter bestellt. Darf die Schule im Juni 2027
-    weitergeführt werden? **Antwort:** Ja, bis zum zweiten Jahrestag (Annahme: § 33 Abs 3 greift nicht). -/
-theorem frage_vbg_tod : fortfuehrung ⟨2026, 3, 10⟩ ⟨2026, 4, 1⟩ ⟨2027, 6, 15⟩ = some .ja := by decide
+    weitergeführt werden? **Antwort:** Ja, bis zum zweiten Jahrestag, wenn der Stellvertreter die Voraussetzungen des § 27 Abs 2 erfüllt
+    (Annahme: § 33 Abs 3 greift nicht). -/
+theorem frage_vbg_tod : fortfuehrung ⟨2026, 3, 10⟩ ⟨2026, 4, 1⟩ ⟨2027, 6, 15⟩ .ja = some .ja := by decide
 
 open AustrianLawLean.VbgBergfG.Schulen in
 /-- **Frage:** Wer als Wanderführer seit vier Jahren arbeitet, will eine Schule für Wandern eröffnen. Geht das? **Antwort:** Nein, § 27
     Abs 2 lit b verlangt fünf Jahre. -/
-theorem frage_vbg_schule_praxis : bewilligungNichtAusgeschlossen ⟨2026, 6, 1⟩ [⟨true, 4⟩] = some false := by decide
+theorem frage_vbg_schule_praxis : bewilligungNichtAusgeschlossen ⟨2026, 6, 1⟩ .wandern [⟨.wandern, 4⟩] = some .nein := by decide
 
 end AustrianLawLean.Fragen.BergwanderSchulen
