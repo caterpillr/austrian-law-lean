@@ -1,0 +1,273 @@
+import AustrianLawLean.GemeindeOrdnung.Haushalt
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Steiermärkische Gemeindeordnung 1967: Kassenstärker, Voranschlag, Rechnungsabschluss und Genehmigungen
+
+Keine Rechtsauskunft. Siehe README.
+
+Quelle: RIS, Steiermärkische Gemeindeordnung 1967, Gesetzesnummer 20000218, Fassung vom 26. Dezember 2026, CC BY 4.0.
+Die Bestimmungen (Dokumentnummern `LST…`):
+
+* **§ 77 Abs 1 und 2** (`LST40032536`): Ohne Voranschlag darf der Bürgermeister im ersten Viertel „die gemäß § 76 Abs. 2 Z 2 für
+  das vorangegangene Haushaltsjahr beschlossenen Kassenstärker in Anspruch“ nehmen; danach „für ein weiteres Vierteljahr Abs. 1
+  sinngemäß mit der Maßgabe“, „dass der Kassenstärker in der noch nicht in Anspruch genommenen Höhe verwendet werden darf“. Er
+  hat der Aufsichtsbehörde „binnen 14 Tagen nach Ablauf des ersten Viertels des Haushaltsjahres schriftlich“ zu berichten.
+* **§ 78** (`LST40024908`): Änderungen nur durch Nachtragsvoranschlag, „der spätestens bis zum Ablauf des Haushaltsjahres in
+  Kraft treten muss“; Pflicht unter anderem, wenn Mittel „in einem im Verhältnis zu den Gesamtaufwendungen oder
+  Gesamtauszahlungen wesentlichen Umfang (mehr als ein Prozent) geleistet werden müssen“ (Z 2) oder für „bisher nicht
+  veranschlagte Investitionsvorhaben oder sonstige Investitionen“ (Z 3).
+* **§ 80 Abs 3** (`LST40024911`): Die Ermächtigung zur Darlehensaufnahme „gilt bis zum Ende des auf das laufende Haushaltsjahr
+  folgenden Haushaltsjahres“.
+* **§ 82 Abs 2** (`LST40024913`): Kassenstärker „bis zu einem Sechstel der ‚Summe Erträge des Ergebnisvoranschlages
+  Gesamthaushaltes‘“; „innerhalb eines Jahres abzudecken, sofern der Gemeinderat nicht eine Verlängerung dieser Frist beschlossen
+  hat“.
+* **§ 89 Abs 6** (`LST40025947`): Beschluss „binnen drei Monaten nach dem Ende des Haushaltsjahres“, Vorlage an die Aufsicht
+  „spätestens vier Monate nach dem Ende des Haushaltsjahres“.
+* **§ 90** (`LST40035722`): Genehmigung der Aufsichtsbehörde; frei zum Beispiel: Darlehensaufnahme, die „drei Prozent der
+  Sachanlagen des zweitvorangegangenen Haushaltsjahres nicht übersteigt und durch die Annuitätenleistung der Ausgleich des
+  Ergebnishaushaltes und die Sicherstellung der Liquidität nicht gefährdet ist“; Entscheidung „innerhalb von drei Monaten ab
+  Einlangen“, bei Erhebungen oder Parteiengehör sechs.
+
+## Geltungsbeginn
+
+§ 77 ab dem 18. April 2024, §§ 78, 80 und 82 im Modell ab dem 1. Jänner 2020 (in Kraft seit 1. Juli 2019, aber nach § 106e Abs 4 sind für das
+Haushaltsjahr 2019 die Bestimmungen in der Fassung LGBl. Nr. 131/2014 weiter anzuwenden), § 89 ab dem
+1. Jänner 2021, § 90 in der Fassung ab dem 27. Februar 2026. Für einen früheren Stichtag antwortet das Modell mit `none`.
+Frühere Fassungen des § 90 (bis zum 26. Februar 2026, `LST40032545`) kennt das Modell nicht.
+
+## Rechtsprechung
+
+Abgefragt am 26. Dezember 2026 in den Rechtssätzen (Justiz, VwGH, VfGH, LVwG): ‚GdO Stmk 1967‘ §§ 77, 80, 82, 89 und 90 ohne
+Treffer. Zur Wirkung einer fehlenden Genehmigung nach der
+NÖ Gemeindeordnung siehe OGH 5 Ob 20/20g (Modul `NOeGO/Haushalt.lean`); dort verweist der OGH für das Firmenbuch auf
+6 Ob 73/14z (§ 71 Stmk GO, nicht gelesen).
+
+## Antrag auch bei Genehmigungsfreiheit
+
+Abs 2 beginnt mit „Anträge gemäß Abs. 1 sind von der Aufsichtsbehörde unter folgenden Voraussetzungen formlos als genehmigungsfrei
+zu erklären“: Die Gemeinde beantragt die Genehmigung auch dann; nur die in Abs 6 genannten Geschäfte bedürfen „jedenfalls
+keiner Genehmigung“.
+
+## Lesarten
+
+* **Darlehensgewährung.** § 90 Abs 2 Z 3 nennt nur die Darlehensaufnahme; für die Gewährung gibt es keine Freigrenze.
+* **Mündelsichere Veranlagungen** nimmt Abs 2 Z 7 (Finanzinstrumente) von der Freigrenze aus; ob sie dann genehmigungspflichtig
+  sind, sagt der Satz nicht, das Modell gibt `offen`.
+* **Kassenstärker im dritten Vierteljahr** ohne Voranschlag: § 77 regelt nur zwei Vierteljahre; das Modell gibt `none`.
+* **Fristen an freien Tagen** wie in `GemeindeOrdnung/Sitzungsfristen.lean`.
+
+## Befunde
+
+* **Kassenstärker höchstens ein Sechstel (`StmkGO.Haushalt.kassenstaerkerZulaessig`).**
+* **Unter den Grenzen wird trotzdem beantragt.** Die Geschäfte des Abs 2 erklärt die Aufsichtsbehörde formlos für frei.
+* **Darlehen an andere sind nie frei (`gewaehrung_nie_frei`).** Auch ein sehr kleines Darlehen, das die Gemeinde gibt, braucht
+  die Genehmigung.
+* **Zweites Vierteljahr nur der Rest (`zweites_viertel_rest`).**
+
+## Nicht modelliert
+
+* § 76 (Verfahren zum Voranschlag), § 78 Abs 2 Z 1 im Einzelnen (Wertung), § 80 Abs 1, 2, 4 bis 6, § 81, § 82 Abs 1, 3 und 4 sowie die Grenze für wirtschaftliche Unternehmungen in Abs 2,
+  § 88 (Entwurf und Auflage), § 89 Abs 1 bis 5.
+* § 90 Abs 3 (wirtschaftliche Betrachtung), Abs 4 Versagungsgründe, Abs 5 und 5a (Rechtswirksamkeit erst mit Genehmigung).
+* § 76 Abs 2 Z 2: Der Gemeinderat beschließt mit dem Voranschlag die Höhe der erforderlichen Kassenstärker; ob ein Betrag
+  diese Höhe einhält, prüft das Modell nicht (nur die Grenze des § 82 Abs 2).
+* § 106g Abs 2 (Übergang): für vor dem 1. Jänner 2025 errichtete oder übernommene Beteiligungen an bestimmten
+  Erneuerbare-Energie-Genossenschaften bis 3 000 Euro besteht keine Genehmigungspflicht nach § 90 Abs 1 Z 7.
+
+-/
+
+-- Modultabelle: §§ 77, 78, 80, 82, 89 und 90 Stmk. GemO (Steiermark) | `gewaehrung_nie_frei`, `zweites_viertel_rest`, `ueber_sechstel_nie`
+
+namespace AustrianLawLean.StmkGO.Haushalt
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.GemeindeOrdnung.Haushalt
+open AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
+
+/-! ## § 82: Kassenstärker -/
+
+/-- § 82 Abs 2: Ist ein Stand von `betrag` Cent zulässig, bei Erträgen des Ergebnisvoranschlags von `ertraege` Cent? -/
+def kassenstaerkerZulaessig (betrag ertraege : Nat) (stichtag : Datum) : Option Bool :=
+  seit ⟨2020, 1, 1⟩ stichtag (imAnteil betrag ertraege 1 6)
+
+/-- Über einem Sechstel der Erträge ist ein Kassenstärker nie zulässig. -/
+theorem ueber_sechstel_nie (b e : Nat) (s : Datum) (h : e < b * 6) : kassenstaerkerZulaessig b e s ≠ some true := by
+  have hn : imAnteil b e 1 6 = false := by
+    unfold imAnteil
+    rw [decide_eq_false_iff_not]
+    omega
+  unfold kassenstaerkerZulaessig seit
+  rw [hn]
+  split <;> simp
+
+/-- § 82 Abs 2 Satz 2: abzudecken innerhalb eines Jahres ab `aufnahme`; mit beschlossener Verlängerung sagt der Text das neue
+Ende nicht. -/
+def abdeckungRechtzeitig (aufnahme rueckzahlung : Datum) (verlaengert : Bool) (stichtag : Datum) : Option Wertung :=
+  seit ⟨2020, 1, 1⟩ stichtag
+    (let w := binnenMonaten aufnahme rueckzahlung 12
+     if verlaengert then (if w = .ja then .ja else .offen) else w)
+
+/-- Beispiel: 600 000 Euro Erträge erlauben 100 000 Euro; Rückzahlung bis zum Jahrestag. -/
+example : kassenstaerkerZulaessig 10000000 60000000 ⟨2026, 1, 1⟩ = some true ∧
+    kassenstaerkerZulaessig 10000001 60000000 ⟨2026, 1, 1⟩ = some false ∧
+    kassenstaerkerZulaessig 100 60000000 ⟨2019, 12, 31⟩ = none ∧
+    abdeckungRechtzeitig ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ false ⟨2026, 3, 2⟩ = some .ja ∧
+    abdeckungRechtzeitig ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ false ⟨2026, 3, 2⟩ = some .nein ∧
+    abdeckungRechtzeitig ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ true ⟨2026, 3, 2⟩ = some .offen := by decide +kernel
+
+/-! ## § 77: Haushaltsführung ohne Voranschlag -/
+
+/-- § 77 Abs 1 Z 2 und Abs 2: Kassenstärker, die der Bürgermeister ohne Voranschlag im Vierteljahr `viertel` noch nutzen darf.
+`vorjahr` ist der für das Vorjahr beschlossene Rahmen, `verbraucht` der im ersten Viertel genutzte Teil. -/
+def verfuegbar (viertel vorjahr verbraucht : Nat) (stichtag : Datum) : Option Nat :=
+  if Datum.le ⟨2024, 4, 18⟩ stichtag then
+    if viertel = 1 then some vorjahr else if viertel = 2 then some (vorjahr - verbraucht) else none
+  else none
+
+/-- Im zweiten Vierteljahr ist nur der Rest verfügbar, nie mehr als im ersten. -/
+theorem zweites_viertel_rest (v u n m : Nat) (s : Datum) (h1 : verfuegbar 1 v u s = some n) (h2 : verfuegbar 2 v u s = some m) :
+    m ≤ n := by
+  unfold verfuegbar at h1 h2
+  split at h1
+  · rw [ite_eq_left (by assumption)] at h2
+    simp at h1 h2
+    omega
+  · simp at h1
+
+/-- § 77 Abs 2 Satz 2: Der Bericht über die nicht erfolgte Beschlussfassung geht binnen 14 Tagen nach dem ersten Viertel
+(31. März) an die Aufsichtsbehörde. -/
+def berichtRechtzeitig (jahr : Nat) (tag stichtag : Datum) : Option Wertung :=
+  seit ⟨2024, 4, 18⟩ stichtag (binnenTagen ⟨jahr, 3, 31⟩ tag 14)
+
+/-- Beispiel: 100 000 Euro Vorjahresrahmen, 70 000 Euro im ersten Viertel genutzt. -/
+example : verfuegbar 1 10000000 7000000 ⟨2026, 1, 2⟩ = some 10000000 ∧
+    verfuegbar 2 10000000 7000000 ⟨2026, 4, 2⟩ = some 3000000 ∧
+    verfuegbar 3 10000000 7000000 ⟨2026, 7, 2⟩ = none ∧
+    berichtRechtzeitig 2027 ⟨2027, 4, 14⟩ ⟨2027, 4, 1⟩ = some .ja ∧
+    berichtRechtzeitig 2027 ⟨2027, 4, 15⟩ ⟨2027, 4, 1⟩ = some .nein := by decide +kernel
+
+/-! ## § 78: Nachtragsvoranschlag -/
+
+/-- § 78 Abs 2: Verpflichtet Abs 2 den Bürgermeister, einen Nachtragsvoranschlag vorzulegen (`nein`: nicht nach Abs 2)? `ausgleich` ist Z 1 (erheblich negatives Nettoergebnis),
+`zusatz` die zusätzlichen Mittelverwendungen und `gesamt` die Gesamtaufwendungen in Cent (Z 2), `neueInvestition` Z 3. -/
+def nachtragPflichtAbs2 (ausgleich : Wertung) (zusatz gesamt : Nat) (neueInvestition : Bool) (stichtag : Datum) : Option Wertung :=
+  seit ⟨2020, 1, 1⟩ stichtag
+    (Wertung.oder ausgleich (Wertung.ofBool (!imAnteil zusatz gesamt 1 100 || neueInvestition)))
+
+/-- § 78 Abs 1: Der Nachtragsvoranschlag muss bis zum Ablauf des Haushaltsjahres in Kraft treten. -/
+def nachtragZeitig (jahr : Nat) (inkraft : Datum) : Bool := Datum.le inkraft ⟨jahr, 12, 31⟩
+
+/-- Neue Investitionen verlangen den Nachtrag unabhängig von der Höhe. -/
+theorem neue_investition_immer (a : Wertung) (z g : Nat) (s : Datum) (hs : Datum.le ⟨2020, 1, 1⟩ s = true) :
+    nachtragPflichtAbs2 a z g true s = some .ja := by
+  unfold nachtragPflichtAbs2 seit
+  rw [ite_eq_left hs]
+  cases a <;> simp [Wertung.oder, Wertung.ofBool]
+
+/-- Beispiel: Bei 1 Mio. Euro Aufwendungen sind 10 000 Euro noch nicht mehr als ein Prozent. -/
+example : nachtragPflichtAbs2 .nein 1000000 100000000 false ⟨2026, 1, 1⟩ = some .nein ∧
+    nachtragPflichtAbs2 .nein 1000001 100000000 false ⟨2026, 1, 1⟩ = some .ja ∧
+    nachtragPflichtAbs2 .offen 100 100000000 false ⟨2026, 1, 1⟩ = some .offen ∧
+    nachtragZeitig 2026 ⟨2026, 12, 31⟩ = true ∧ nachtragZeitig 2026 ⟨2027, 1, 1⟩ = false := by decide +kernel
+
+/-! ## §§ 80 und 89: Darlehensermächtigung und Rechnungsabschluss -/
+
+/-- § 80 Abs 3: Die Ermächtigung aus dem Voranschlag des Jahres `jahr` gilt bis 31. Dezember des Folgejahres. -/
+def darlehenErmaechtigt (jahr : Nat) (tag stichtag : Datum) : Option Bool :=
+  if jahr < 2020 then none
+  else seit ⟨2020, 1, 1⟩ stichtag (Datum.le ⟨jahr, 1, 1⟩ tag && Datum.le tag ⟨jahr + 1, 12, 31⟩)
+
+/-- § 89 Abs 6: Beschluss des Gemeinderates binnen drei Monaten nach dem Ende des Haushaltsjahres. -/
+def abschlussBeschlossen (jahr : Nat) (tag stichtag : Datum) : Option Wertung :=
+  seit ⟨2021, 1, 1⟩ stichtag (binnenMonaten ⟨jahr, 12, 31⟩ tag 3)
+
+/-- § 89 Abs 6: Vorlage an die Aufsichtsbehörde spätestens vier Monate nach dem Ende des Haushaltsjahres. -/
+def abschlussAnAufsicht (jahr : Nat) (tag stichtag : Datum) : Option Wertung :=
+  seit ⟨2021, 1, 1⟩ stichtag (binnenMonaten ⟨jahr, 12, 31⟩ tag 4)
+
+/-- Beispiel. -/
+example : darlehenErmaechtigt 2026 ⟨2027, 12, 31⟩ ⟨2026, 1, 1⟩ = some true ∧
+    darlehenErmaechtigt 2026 ⟨2028, 1, 1⟩ ⟨2026, 1, 1⟩ = some false ∧
+    abschlussBeschlossen 2026 ⟨2027, 3, 31⟩ ⟨2027, 1, 1⟩ = some .ja ∧
+    abschlussBeschlossen 2026 ⟨2027, 4, 1⟩ ⟨2027, 1, 1⟩ = some .nein ∧
+    abschlussAnAufsicht 2026 ⟨2027, 4, 30⟩ ⟨2027, 1, 1⟩ = some .ja := by decide +kernel
+
+/-! ## § 90: Genehmigung -/
+
+/-- § 90 Abs 1 Z 1 bis 11 samt den immer freien Geschäften des Abs 6. -/
+inductive Geschaeft where
+  | verkaufGrund (gutachtenVorBeschluss : Bool) (kaufpreis ortsueblich : Nat)
+  | belastungGrund (baurechtOderSuperaedifikat : Bool) (wert : Nat)
+  | darlehensAufnahme (wert : Nat) (annuitaetUnbedenklich : Wertung)
+  | darlehensGewaehrung (wert : Nat)
+  | haftung (wert : Nat)
+  | leasing (wert : Nat) (belastungUnbedenklich : Wertung)
+  | derivat
+  | beteiligung (anteilProzent : Nat) (beherrschung errichtung : Bool)
+  | verzichtHypothek (forderung : Nat)
+  | verzichtDienstbarkeit (wert : Nat)
+  | finanzinstrument (wert : Nat) (muendelsicher : Bool)
+  | forderungsGeschaeft (wert : Nat)
+  | nachstehung (forderung : Nat)
+  | jedenfallsFrei
+
+/-- Die Bezugsgrößen des zweitvorangegangenen Haushaltsjahres in Cent. -/
+structure Bezug where
+  sachanlagen : Nat
+  forderungen : Nat
+  finanzinstrumente : Nat
+
+/-- § 90 Abs 2 und 6: ist das Geschäft genehmigungsfrei? -/
+def frei (g : Geschaeft) (b : Bezug) : Wertung :=
+  match g with
+  | .verkaufGrund gut p o => Wertung.ofBool (gut && decide (o ≤ p))
+  | .belastungGrund bau w => Wertung.ofBool (!bau && imAnteil w b.sachanlagen 1 100)
+  | .darlehensAufnahme w a => Wertung.und (Wertung.ofBool (imAnteil w b.sachanlagen 3 100)) a
+  | .darlehensGewaehrung _ => .nein
+  | .haftung _ => .nein
+  | .leasing w a => Wertung.und (Wertung.ofBool (imAnteil w b.sachanlagen 3 100)) a
+  | .derivat => .nein
+  | .beteiligung anteil beherrschung errichtung => Wertung.ofBool (decide (anteil ≤ 20) && !beherrschung && !errichtung)
+  | .verzichtHypothek f => Wertung.ofBool (imAnteil f b.forderungen 1 100)
+  | .verzichtDienstbarkeit w => Wertung.ofBool (imAnteil w b.sachanlagen 1 100)
+  | .finanzinstrument w m => if m then .offen else Wertung.ofBool (imAnteil w b.finanzinstrumente 1 100)
+  | .forderungsGeschaeft w => Wertung.ofBool (imAnteil w b.forderungen 1 100)
+  | .nachstehung f => Wertung.ofBool (imAnteil f b.forderungen 1 100)
+  | .jedenfallsFrei => .ja
+
+/-- § 90 Abs 1: genehmigungspflichtig ist, was nicht frei ist. `nein` heißt bei den Fällen des Abs 2: die Aufsichtsbehörde hat den
+Antrag formlos als genehmigungsfrei zu erklären; der Antrag ist auch dann zu stellen. Nur bei Abs 6 braucht es keinen. -/
+def genehmigungNoetig (g : Geschaeft) (b : Bezug) (stichtag : Datum) : Option Wertung :=
+  seit ⟨2026, 2, 27⟩ stichtag (Wertung.nicht (frei g b))
+
+/-- Die Gewährung eines Darlehens ist nie genehmigungsfrei, so klein es ist. -/
+theorem gewaehrung_nie_frei (w : Nat) (b : Bezug) (s : Datum) (hs : Datum.le ⟨2026, 2, 27⟩ s = true) :
+    genehmigungNoetig (.darlehensGewaehrung w) b s = some .ja := by
+  unfold genehmigungNoetig seit
+  rw [ite_eq_left hs]
+  rfl
+
+/-- § 90 Abs 4: Die Aufsichtsbehörde entscheidet binnen drei Monaten ab Einlangen, bei Erhebungen oder Parteiengehör binnen sechs.
+Eine Folge des Schweigens nennt der Text nicht; die Funktion sagt nur, ob die Frist am Tag `tag` noch läuft. -/
+def entscheidungsfristOffen (einlangen tag : Datum) (verlaengert : Bool) (stichtag : Datum) : Option Wertung :=
+  seit ⟨2026, 2, 27⟩ stichtag (binnenMonaten einlangen tag (if verlaengert then 6 else 3))
+
+/-- Beispiel: Sachanlagen 10 Mio. Euro, Forderungen 1 Mio. Euro. -/
+example : genehmigungNoetig (.darlehensAufnahme 30000000 .ja) ⟨1000000000, 100000000, 0⟩ ⟨2026, 3, 1⟩ = some .nein ∧
+    genehmigungNoetig (.darlehensAufnahme 30000001 .ja) ⟨1000000000, 100000000, 0⟩ ⟨2026, 3, 1⟩ = some .ja ∧
+    genehmigungNoetig (.darlehensAufnahme 100 .offen) ⟨1000000000, 100000000, 0⟩ ⟨2026, 3, 1⟩ = some .offen ∧
+    genehmigungNoetig (.belastungGrund false 10000000) ⟨1000000000, 100000000, 0⟩ ⟨2026, 3, 1⟩ = some .nein ∧
+    genehmigungNoetig (.belastungGrund true 100) ⟨1000000000, 100000000, 0⟩ ⟨2026, 3, 1⟩ = some .ja ∧
+    genehmigungNoetig (.beteiligung 20 false false) ⟨0, 0, 0⟩ ⟨2026, 3, 1⟩ = some .nein ∧
+    genehmigungNoetig (.beteiligung 21 false false) ⟨0, 0, 0⟩ ⟨2026, 3, 1⟩ = some .ja ∧
+    genehmigungNoetig (.forderungsGeschaeft 1000001) ⟨0, 100000000, 0⟩ ⟨2026, 3, 1⟩ = some .ja ∧
+    genehmigungNoetig .jedenfallsFrei ⟨0, 0, 0⟩ ⟨2026, 3, 1⟩ = some .nein ∧
+    genehmigungNoetig (.finanzinstrument 1 true) ⟨0, 0, 100⟩ ⟨2026, 3, 1⟩ = some .offen ∧
+    genehmigungNoetig .derivat ⟨0, 0, 0⟩ ⟨2026, 2, 26⟩ = none ∧
+    entscheidungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ false ⟨2026, 3, 2⟩ = some .ja ∧
+    entscheidungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ false ⟨2026, 3, 2⟩ = some .nein ∧
+    entscheidungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ true ⟨2026, 3, 2⟩ = some .ja := by decide +kernel
+
+end AustrianLawLean.StmkGO.Haushalt
