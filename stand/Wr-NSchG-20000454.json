@@ -33,6 +33,62 @@
       "dateien": [
         "AustrianLawLean/WrNSchG/Campieren.lean"
       ]
+    },
+    {
+      "kurz": "Wr. NSchG",
+      "gesetzesnummer": "20000454",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LWI40009002",
+      "hash": "sha256:27a212deaf278d93b5649b33c82c592f7fc3d449489df8f70d6ceaaeb1a230fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. NSchG",
+      "gesetzesnummer": "20000454",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LWI40009004",
+      "hash": "sha256:11608d5699c1e263303923b9fe3f518f3b21496d093861cd055f8afc9db3fc36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. NSchG",
+      "gesetzesnummer": "20000454",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LWI40009005",
+      "hash": "sha256:8922ad5a4e04d0f2e46076466d98af39cb8bab980ed6c1f5275559915de722c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. NSchG",
+      "gesetzesnummer": "20000454",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LWI40009009",
+      "hash": "sha256:43833b27c07aa034d0c40214866db6a79d3aca5b1e22070557c3d7a02fd4adc4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Wien"
     }
   ]
 }

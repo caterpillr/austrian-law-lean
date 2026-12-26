@@ -25,7 +25,7 @@ SOLL_ZEILEN: list[str] = [
     "2c90127ab9", "6dede3fba2", "142c499f0c", "96c7fbfa74", "1a21aeb760", "4fd8c11bbf", "2eea4ba04b", "8b13562152", "8754bdd1ca",
     "514c1f6448",
 ]
-SOLL_REST = {"zelten-baeume": "45549eaf65", "laerm-betteln": "ab469752dc"}
+SOLL_REST = {"zelten-baeume": "b6d2d183a0", "laerm-betteln": "ab469752dc"}
 
 fehler: list[str] = []
 

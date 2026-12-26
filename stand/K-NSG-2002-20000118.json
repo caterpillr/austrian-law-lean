@@ -72,7 +72,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/KtnNSG/Draussen.lean"
+        "AustrianLawLean/KtnNSG/Draussen.lean",
+        "AustrianLawLean/Nationalparks/HoheTauernKtn.lean"
       ]
     },
     {
@@ -113,7 +114,106 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/KtnNSG/Draussen.lean"
+        "AustrianLawLean/KtnNSG/Draussen.lean",
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-NSG 2002",
+      "gesetzesnummer": "20000118",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40011636",
+      "hash": "sha256:e5ae918a8f7e395c8589c752d891d3d6baabb9266195fc0664218f5a607b0ef6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/HoheTauernKtn.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-NSG 2002",
+      "gesetzesnummer": "20000118",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT40011638",
+      "hash": "sha256:f2208a634197d5c1bce6f8a85300d42c6a00b2b97e0121ec34092cefd0348409",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/HoheTauernKtn.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-NSG 2002",
+      "gesetzesnummer": "20000118",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LKT40003619",
+      "hash": "sha256:19ef32075b9a8418ea09ca2b0a654bfa1f26b047ee2f2368cf3efb85000d4190",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-NSG 2002",
+      "gesetzesnummer": "20000118",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LKT40003620",
+      "hash": "sha256:a7cc7f65cad5552176914c1b512a93a42f01bdb28e756967d7750c92fb625add",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-NSG 2002",
+      "gesetzesnummer": "20000118",
+      "art": "§",
+      "nummer": "24a",
+      "dokumentnummer": "LKT40003621",
+      "hash": "sha256:1173d63b6c61f0fe52496ffe5e3fb7b9a21fd16aecd48f51fb754bf1493a5eb7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-NSG 2002",
+      "gesetzesnummer": "20000118",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LKT40003623",
+      "hash": "sha256:61f10d96bfbcea3d64f3c7f6994e0ecb1ba9b89a29b072c9fce64d8064073d4a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-NSG 2002",
+      "gesetzesnummer": "20000118",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LKT40003624",
+      "hash": "sha256:85d496ca91bb248a72d1ead66a2e9a12dfce9efff9a23c313e3ca1bea73d32d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
       ],
       "land": "Kärnten"
     }
