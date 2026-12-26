@@ -19,7 +19,7 @@ wie ein Gericht entscheiden würde.
 
 ## Das Bild
 
-![Diagramm des Stufenbaus: Unionsrecht links in einem gestrichelten Rahmen (Primärrecht über Sekundärrecht), rechts das österreichische Recht von den Baugesetzen über Bundesverfassungsrecht, Landesverfassungsrecht, Bundes- und Landesgesetz, Bundes- und Landesverordnung bis zum Einzelakt; ein gestrichelter Pfeil für den Anwendungsvorrang vom Unionsrecht zum österreichischen Recht; punktierte Linien zwischen Bundes- und Landesgesetz und zwischen Bundes- und Landesverordnung; daneben ein eigener gestrichelter Rahmen „Verwaltungsintern, ohne Rang“ mit den Erlässen und Richtlinien, von dem nur punktierte Linien ohne Pfeilspitze ausgehen](dot/stufenbau.svg)
+<!-- SVG:stufenbau|Diagramm des Stufenbaus: Unionsrecht links in einem gestrichelten Rahmen (Primärrecht über Sekundärrecht), rechts das österreichische Recht von den Baugesetzen über Bundesverfassungsrecht, Landesverfassungsrecht, Bundes- und Landesgesetz, Bundes- und Landesverordnung bis zum Einzelakt; ein gestrichelter Pfeil für den Anwendungsvorrang vom Unionsrecht zum österreichischen Recht; punktierte Linien zwischen Bundes- und Landesgesetz und zwischen Bundes- und Landesverordnung; daneben ein eigener gestrichelter Rahmen „Verwaltungsintern, ohne Rang“ mit den Erlässen und Richtlinien, von dem nur punktierte Linien ohne Pfeilspitze ausgehen -->
 
 So ist das Bild zu lesen:
 
@@ -147,7 +147,7 @@ besondere Bundesgesetz). Der **dicke Rand** markiert den Weg: Lex superior läss
 Weg wird in Lean ausgerechnet und endet für jede Metaregel und jedes Normenpaar im Ausgang von `AustrianLawLean.Grundlagen.Stufenbau.entscheide`
 (`AustrianLawLean.Grundlagen.StufenbauDiagramm.konfliktWeg_endet`); der Ausgang „offen“ (keine Regel entscheidet) ist ein eigener gelber Endknoten.
 
-![Diagramm des Normkonflikts: Anfang, drei Regeln nacheinander (lex superior, lex specialis, lex posterior), je mit Ausgängen a geht vor und b geht vor und einer punktierten Kante zur nächsten Regel; Endknoten Norm a geht vor, Norm b geht vor und offen; markiert ist der Weg über lex superior und lex specialis zu Norm b](dot/stufenbau-konflikt.svg)
+<!-- SVG:stufenbau-konflikt|Diagramm des Normkonflikts: Anfang, drei Regeln nacheinander (lex superior, lex specialis, lex posterior), je mit Ausgängen a geht vor und b geht vor und einer punktierten Kante zur nächsten Regel; Endknoten Norm a geht vor, Norm b geht vor und offen; markiert ist der Weg über lex superior und lex specialis zu Norm b -->
 
 <details><summary>DOT-Text (<a href="dot/stufenbau-konflikt.dot">stufenbau-konflikt.dot</a>)</summary>
 
@@ -171,7 +171,7 @@ Das Diagramm zeigt den Ablauf von `AustrianLawLean.Grundlagen.Stufenbau.anwendba
 wird ausgerechnet, folgt den Kanten des Diagramms und endet im Ergebnis von `anwendbar` (`AustrianLawLean.Grundlagen.StufenbauDiagramm.fehlerkalkuelWeg_endet`,
 `AustrianLawLean.Grundlagen.StufenbauDiagramm.fehlerkalkuelWeg_folgt_kanten`).
 
-![Diagramm des Fehlerkalküls: Frage nach der Aufhebung durch den VfGH, Frage nach dem Tatbestand vor dem Tag der Aufhebung und dem Anlassfall, Frage nach entgegenstehendem Unionsrecht; Endknoten anwendbar, nicht anwendbar wegen Aufhebung und nicht anwendbar wegen Anwendungsvorrang; markiert ist der Weg ohne Aufhebung zu anwendbar](dot/stufenbau-fehlerkalkuel.svg)
+<!-- SVG:stufenbau-fehlerkalkuel|Diagramm des Fehlerkalküls: Frage nach der Aufhebung durch den VfGH, Frage nach dem Tatbestand vor dem Tag der Aufhebung und dem Anlassfall, Frage nach entgegenstehendem Unionsrecht; Endknoten anwendbar, nicht anwendbar wegen Aufhebung und nicht anwendbar wegen Anwendungsvorrang; markiert ist der Weg ohne Aufhebung zu anwendbar -->
 
 Die fünf Beispiele des Moduls (`AustrianLawLean.Grundlagen.Stufenbau.fehlerkalkuel_beispiele`), mit demselben Bundesgesetz, das als rangwidrig (verfassungswidrig) angenommen wird:
 
