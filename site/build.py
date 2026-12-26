@@ -145,6 +145,7 @@ UEBERSICHT_SEITEN = [
     ("site/jugendschutz.md", "jugendschutz.html", "Jugendschutz", "Ausgehzeiten, Alkohol, Nikotin, Übernachten: die neun Länder nebeneinander."),
     ("site/feiertage.md", "feiertage.html", "Feiertage", "Welches Gesetz welchen Tag als Feiertag zählt, Bund und Länder."),
     ("site/zelten-baeume.md", "zelten-baeume.html", "Zelten und Bäume fällen", "Zelten, Wohnmobil, Baumschutz: die neun Länder nebeneinander."),
+    ("site/schutzgebiete.md", "schutzgebiete.html", "Nationalparks und Schutzgebiete", "Was darf man in Nationalparks und Naturschutzgebieten? Die Länder nebeneinander."),
     ("site/laerm-betteln.md", "laerm-betteln.html", "Lärm und Betteln", "Lärm und Betteln: die neun Länder nebeneinander."),
     ("site/hunde.md", "hunde.html", "Hunde", "Leine, Listenhunde, Sachkunde, Versicherung und Meldung in allen neun Ländern."),
     ("site/fristen.md", "fristen.html", "Fristen im Alltag", "Wie lange haben Sie Zeit? Beschwerde, Rücktritt, Gewährleistung, Verjährung und mehr."),
@@ -154,6 +155,7 @@ UEBERSICHT_SEITEN = [
     ("site/pflichtexemplare.md", "pflichtexemplare.html", "Pflichtexemplare", "Buch oder Zeitschrift herausgeben: wohin wie viele Stücke."),
     ("site/formvorschriften.md", "formvorschriften.html", "Formvorschriften", "Mündlich, unterschrieben oder beim Notar: welche Form das Gesetz verlangt."),
     ("site/landesabgaben.md", "landesabgaben.html", "Abgaben in Land und Gemeinde", "Übernachten, Zweitwohnung, Hund, ORF und Bauen: die neun Länder nebeneinander."),
+    ("site/gerichte.md", "gerichte.html", "Welches Gericht?", "Welches Gericht zuständig ist, erste und nächste Instanz, und alle Gerichte nach Ländern."),
 ]
 SEITEN += [(quelle, ausgabe) for quelle, ausgabe, _, _ in UEBERSICHT_SEITEN]
 
@@ -386,6 +388,7 @@ THEMA_DATEI = {
     "Rundfunkabgabe": 7,
     "FLAG/BeitragLandwirtschaft": 5, "GSpG/Gluecksspielabgabe": 5, "GSpG/Abgabenschuld": 5, "GSpG/Konzessionsabgabe": 5, "GSpG/Spielbankabgabe": 5,
     "GSpG/Landesabgaben": 5,
+    "ASGG/Zustaendigkeit": 2, "Gerichte/Uebersicht": 7, "Gerichte/Diagramm": 7,
     "tools/gesetzesgruppen": 9,  # das Werkzeug der kleinen Vorschriften (`RIS_ABWEICHUNG_WERKZEUGE`)
 }
 # ABGB: Familien-, Erwachsenenschutz- und Erbrecht (§§ 40 bis 284, 531 bis 824, 1217 bis 1266) gehören zum Thema 1, Gemeinschaft und
@@ -1787,11 +1790,13 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "Gerichte": 7,  # AustrianLawLean/Fragen/Gerichte.lean (Welches Gericht?)
     "Formvorschriften": 4,  # AustrianLawLean/Fragen/Formvorschriften.lean
     "AbfallGemeinden": 4,
     "Meldungen": 7,  # AustrianLawLean/Fragen/Meldungen.lean (wie Meldepflicht)
     "BetraegeDesJahres": 2,  # AustrianLawLean/Fragen/BetraegeDesJahres.lean
     "WahlenLandGemeinde": 7,  # AustrianLawLean/Fragen/WahlenLandGemeinde.lean
+    "Schutzgebiete": 3,  # AustrianLawLean/Fragen/Schutzgebiete.lean (Nationalparks, Naturschutzgebiete)
     "JagdGrundstueck": 4,  # AustrianLawLean/Fragen/JagdGrundstueck.lean (Jagd auf eigenem Grund, Gastkarte)
     "Feiertage": 2,  # AustrianLawLean/Fragen/Feiertage.lean
     "Aufbewahren": 5,  # AustrianLawLean/Fragen/Aufbewahren.lean (Aufheben und Löschen)
@@ -1892,6 +1897,7 @@ FRAGEN_GRUPPE = {
     "EuropawahlWahltag": 7,  # AustrianLawLean/Fragen/EuropawahlWahltag.lean
     "HeimarbeitTarife": 2,  # AustrianLawLean/Fragen/HeimarbeitTarife.lean
     "KleingartenAnlagen": 3,  # AustrianLawLean/Fragen/KleingartenAnlagen.lean
+    "Gesellschafterdarlehen": 5,  # AustrianLawLean/Fragen/Gesellschafterdarlehen.lean
     "Gesellschafterausschluss": 5,  # AustrianLawLean/Fragen/Gesellschafterausschluss.lean
     "Umgruendung": 5, "Spaltung": 5, "Patientenrechte": 1, "Fremdenpolizei": 7, "Dienstnehmerhaftung": 2, "Unterbringung": 1, "Arzneimittel": 1, "Grundrechte": 7, "Immobiliengesellschaft": 5, "Privatstiftung": 5, "Insolvenz": 5, "Krankenstand": 2, "Miete": 3, "Betriebsrat": 2, "Betriebsratsschutz": 2, "Kuendigungsverfahren": 2, "Betriebsratswahl": 2, "Betriebsvereinbarung": 2, "Sterbeverfuegung": 1, "Gemeindewahl": 7,
     "KleingartenAufkuendigung": 3,  # AustrianLawLean/Fragen/KleingartenAufkuendigung.lean

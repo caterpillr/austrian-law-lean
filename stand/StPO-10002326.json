@@ -325,7 +325,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/StPO/Beendigung.lean",
-        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean",
+        "site/gerichte.md"
       ]
     },
     {
@@ -353,7 +354,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/StPO/Beendigung.lean",
-        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean",
+        "site/gerichte.md"
       ]
     },
     {
@@ -368,7 +370,8 @@
       "dateien": [
         "AustrianLawLean/Faelle/RaufereiDiversion.lean",
         "AustrianLawLean/StPO/Beendigung.lean",
-        "AustrianLawLean/StPO/SachlicheZustaendigkeit.lean"
+        "AustrianLawLean/StPO/SachlicheZustaendigkeit.lean",
+        "site/gerichte.md"
       ]
     },
     {
@@ -1122,7 +1125,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-19",
       "dateien": [
-        "AustrianLawLean/StPO/SachlicheZustaendigkeit.lean"
+        "AustrianLawLean/StPO/SachlicheZustaendigkeit.lean",
+        "site/gerichte.md"
       ]
     },
     {
@@ -1187,7 +1191,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-19",
       "dateien": [
-        "AustrianLawLean/StPO/OertlicheZustaendigkeit.lean"
+        "AustrianLawLean/StPO/OertlicheZustaendigkeit.lean",
+        "site/gerichte.md"
       ]
     },
     {

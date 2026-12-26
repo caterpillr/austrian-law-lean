@@ -1,0 +1,37 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000830",
+  "indizes": [
+    "61 Natur- und Tierschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Ktn. VO NSG Möchlinger Au",
+      "gesetzesnummer": "20000830",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40019272",
+      "hash": "sha256:9bcadd0c773ec4c745f74d500adcfc9ebb9e17191fbaef74bc653408f6f71f95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Beispiele.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "Ktn. VO NSG Möchlinger Au",
+      "gesetzesnummer": "20000830",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40019273",
+      "hash": "sha256:4fb1db0531638b0e24937b01ac3f1b2f9fa7f678ff1ae9be5ab61602fbd37473",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Beispiele.lean"
+      ],
+      "land": "Kärnten"
+    }
+  ]
+}

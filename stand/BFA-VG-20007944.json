@@ -28,7 +28,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/BFAVG/Beschwerde.lean"
+        "AustrianLawLean/BFAVG/Beschwerde.lean",
+        "site/gerichte.md"
       ],
       "notiz": "Beschwerdefristen (Abs 1)"
     },
@@ -59,6 +60,19 @@
         "AustrianLawLean/BFAVG/Schubhaftkontrolle.lean"
       ],
       "notiz": "Rechtsschutz bei Festnahme, Anhaltung und Schubhaft; Fassung seit 19.6.2015 (BGBl. I 70/2015), seither nicht geändert"
+    },
+    {
+      "kurz": "BFA-VG",
+      "gesetzesnummer": "20007944",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40278179",
+      "hash": "sha256:869567ec18fbf009916889d0628a8a7a795dc486e24ea127e6ab20b11c6233ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.md"
+      ]
     }
   ],
   "judikatur": [

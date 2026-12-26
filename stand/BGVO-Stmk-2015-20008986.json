@@ -1,0 +1,19 @@
+{
+  "gesetzesnummer": "20008986",
+  "indizes": [],
+  "normen": [
+    {
+      "kurz": "BGVO-Stmk-2015",
+      "gesetzesnummer": "20008986",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40165689",
+      "hash": "sha256:f1a81a454e691f62561a7801b7559402a56aa6d61597ffb30699b334be9296c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    }
+  ]
+}

@@ -738,7 +738,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/MRG/Verfahren.lean"
+        "AustrianLawLean/MRG/Verfahren.lean",
+        "site/gerichte.md"
       ]
     },
     {

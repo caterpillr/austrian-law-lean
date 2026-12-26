@@ -110,8 +110,8 @@ OGH, Abfrage `ris.py judikatur "AVRAG §3" --gericht Justiz` (71 Treffer, die er
 * **Pensionszusage: bei Gesamtrechtsnachfolge nie abgelehnt (`gesamtrechtsnachfolge_nie_abgelehnt`).**
 * **Veräußererhaftung für die Abfertigung ist begrenzt und läuft ab
   (`veraeusserer_haftung_hoechstens_fiktiv`, `veraeusserer_haftung_nach_fuenf_jahren_null`,
-  `veraeusserer_haftung_antitoner`):** Höchstens der fiktive Anspruch im Zeitpunkt des Übergangs, und nur
-  bis 60 Monate nach dem Betriebsübergang.
+  `uebergang_zeitraeume`):** Höchstens der fiktive Anspruch im Zeitpunkt des Übergangs, und nur
+  für Ansprüche, die bis zum fünften Jahrestag des Betriebsübergangs entstehen.
 * **Lösungsrecht bei Verschlechterung (`loesung_nur_bei_verschlechterung`):** Binnen eines Monats ab
   Erkennen, mit den Ansprüchen wie bei Arbeitgeberkündigung (§ 3 Abs 5).
 
@@ -120,7 +120,9 @@ OGH, Abfrage `ris.py judikatur "AVRAG §3" --gericht Justiz` (71 Treffer, die er
 (materielle Frist, `inFrist`). Der Fristbeginn ist Eingabe. (2) Beträge in Cent. (3) Ob wesentlich verschlechtert wurde, ist ein unbestimmter
 Begriff und Parameter. (4) Fehlt bei § 5 Abs 1 der Vorbehalt, nimmt das Modell die Übernahme an
 (Eintritt in die bestehenden Arbeitsverhältnisse nach § 3 Abs 1; **Schluss aus § 3 Abs 1, nicht aus dem
-Wortlaut von § 5**).
+Wortlaut von § 5**). (5) Die Jahresfrist des § 4 Abs 1 und die fünf Jahre des § 6 Abs 2 sind Zeiträume, gerechnet bis
+zum Ablauf des Jahrestags (§ 902 Abs 2 ABGB); ein freier Tag verschiebt nichts. § 6 Abs 2 ist so gelesen, dass der
+Anspruch in den fünf Jahren entstehen muss.
 
 ## Nicht modelliert
 
@@ -144,7 +146,7 @@ Wortlaut von § 5**).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3 bis 6 AVRAG, OGH RS0082749, RS0126635, RS0112978 | `eintritt_ausser_konkurs`, `widerspruch_nur_bei_nichtuebernahme`, `kv_entgelt_nie_geschmaelert`, `veraeusserer_haftung_antitoner`
+-- Modultabelle: §§ 3 bis 6 AVRAG, OGH RS0082749, RS0126635, RS0112978 | `eintritt_ausser_konkurs`, `widerspruch_nur_bei_nichtuebernahme`, `kv_entgelt_nie_geschmaelert`, `uebergang_zeitraeume`
 
 namespace AustrianLawLean.AVRAG.Betriebsuebergang
 
@@ -230,20 +232,24 @@ theorem widerspruch_und_loesung_grenztage :
 /-! ## Kollektivvertrag (§ 4) -/
 
 /-- § 4 Abs 1 Satz 2: Eine Verschlechterung durch Einzelarbeitsvertrag ist gesperrt, wenn sie
-    höchstens ein Jahr (12 Monate) nach dem Betriebsübergang vereinbart wird. `false` heißt nur:
+    „innerhalb eines Jahres nach Betriebsübergang“ vereinbart wird: vom Übergangstag bis zum Ablauf des Jahrestags. Ein
+    Zeitraum, ein freier Tag verschiebt nichts. `false` heißt nur:
     § 4 Abs 1 Satz 2 sperrt nicht, nicht, dass die Verschlechterung erlaubt ist. -/
-def gesperrtNachAbs1Satz2 (zumNachteil : Bool) (monateNachUebergang : Nat) : Bool :=
-  zumNachteil && monateNachUebergang ≤ 12
+def gesperrtNachAbs1Satz2 (zumNachteil : Bool) (uebergang vereinbart : Datum) : Bool :=
+  zumNachteil && Datum.le uebergang vereinbart && Datum.le vereinbart (Datum.plusJahre uebergang 1)
 
 /-- Innerhalb eines Jahres ist jede nachteilige Änderung durch Einzelvertrag gesperrt. -/
-theorem sperre_ein_jahr (m : Nat) (h : m ≤ 12) : gesperrtNachAbs1Satz2 true m = true := by
-  simp [gesperrtNachAbs1Satz2, h]
+theorem sperre_ein_jahr (uebergang vereinbart : Datum) (h1 : Datum.le uebergang vereinbart = true)
+    (h2 : Datum.le vereinbart (Datum.plusJahre uebergang 1) = true) :
+    gesperrtNachAbs1Satz2 true uebergang vereinbart = true := by
+  simp [gesperrtNachAbs1Satz2, h1, h2]
 
 /-- Nach einem Jahr sperrt § 4 Abs 1 Satz 2 nicht mehr (das ist keine Erlaubnis, nur der Wegfall
     dieser Sperre). -/
-theorem nach_einem_jahr_keine_sperre_aus_abs1 (zumNachteil : Bool) (m : Nat) (h : 12 < m) :
-    gesperrtNachAbs1Satz2 zumNachteil m = false := by
-  simp [gesperrtNachAbs1Satz2]; omega
+theorem nach_einem_jahr_keine_sperre_aus_abs1 (zumNachteil : Bool) (uebergang vereinbart : Datum)
+    (h : Datum.le vereinbart (Datum.plusJahre uebergang 1) = false) :
+    gesperrtNachAbs1Satz2 zumNachteil uebergang vereinbart = false := by
+  simp [gesperrtNachAbs1Satz2, h]
 
 /-- § 4 Abs 2 Satz 1: das kollektivvertragliche Entgelt für die regelmäßige Arbeitsleistung in der
     Normalarbeitszeit nach dem Übergang, bei bisher `vorher` und nach dem neuen Kollektivvertrag
@@ -285,31 +291,38 @@ theorem gesamtrechtsnachfolge_nie_abgelehnt (vorbehalt : Bool) :
 /-! ## Haftung (§ 6) -/
 
 /-- Haftung des Veräußerers für Abfertigungsansprüche, die nach dem Betriebsübergang entstehen
-    (§ 6 Abs 2 Satz 1): fünf Jahre (60 Monate) nach dem Betriebsübergang und nur mit dem fiktiven
-    Abfertigungsanspruch im Zeitpunkt des Übergangs. `tatsaechlich` ist der später entstandene
-    Anspruch, `fiktiv` der fiktive Anspruch am Übergangsstichtag (Cent). Die Sonderregel bei
-    übertragener Wertpapierdeckung (Satz 3 ff) ist nicht modelliert. -/
-def veraeussererHaftungAbfertigung (monateSeitUebergang fiktiv tatsaechlich : Nat) : Nat :=
-  if monateSeitUebergang ≤ 60 then min tatsaechlich fiktiv else 0
+    (§ 6 Abs 2 Satz 1): „fünf Jahre nach dem Betriebsübergang“ und nur mit dem fiktiven
+    Abfertigungsanspruch im Zeitpunkt des Übergangs. Gelesen als Zeitraum: Der Anspruch muss bis zum Ablauf des fünften
+    Jahrestags entstehen (Lesart; ob stattdessen die Geltendmachung befristet ist, sagt der Satz nicht), ein freier Tag
+    verschiebt nichts. Für Ansprüche, die vor dem Übergang begründet wurden, gilt Abs 1, nicht diese Funktion.
+    `tatsaechlich` ist der später entstandene Anspruch, `fiktiv` der fiktive Anspruch am Übergangsstichtag (Cent). Die
+    Sonderregel bei übertragener Wertpapierdeckung (Satz 3 ff) ist nicht modelliert. -/
+def veraeussererHaftungAbfertigung (uebergang entstehung : Datum) (fiktiv tatsaechlich : Nat) : Nat :=
+  if Datum.le entstehung (Datum.plusJahre uebergang 5) then min tatsaechlich fiktiv else 0
 
 /-- Der Veräußerer haftet nie mehr als den fiktiven Anspruch und nie mehr als den tatsächlichen. -/
-theorem veraeusserer_haftung_hoechstens_fiktiv (m fiktiv tats : Nat) :
-    veraeussererHaftungAbfertigung m fiktiv tats ≤ fiktiv ∧
-    veraeussererHaftungAbfertigung m fiktiv tats ≤ tats := by
+theorem veraeusserer_haftung_hoechstens_fiktiv (uebergang entstehung : Datum) (fiktiv tats : Nat) :
+    veraeussererHaftungAbfertigung uebergang entstehung fiktiv tats ≤ fiktiv ∧
+    veraeussererHaftungAbfertigung uebergang entstehung fiktiv tats ≤ tats := by
   unfold veraeussererHaftungAbfertigung
   split <;> omega
 
 /-- Nach fünf Jahren haftet der Veräußerer für nach dem Übergang entstehende Abfertigungsansprüche
     nicht mehr. -/
-theorem veraeusserer_haftung_nach_fuenf_jahren_null (m fiktiv tats : Nat) (h : 60 < m) :
-    veraeussererHaftungAbfertigung m fiktiv tats = 0 := by
-  simp [veraeussererHaftungAbfertigung]; omega
+theorem veraeusserer_haftung_nach_fuenf_jahren_null (uebergang entstehung : Datum) (fiktiv tats : Nat)
+    (h : Datum.le entstehung (Datum.plusJahre uebergang 5) = false) :
+    veraeussererHaftungAbfertigung uebergang entstehung fiktiv tats = 0 := by
+  simp [veraeussererHaftungAbfertigung, h]
 
-/-- Mit der Zeit haftet der Veräußerer nie mehr. -/
-theorem veraeusserer_haftung_antitoner (m1 m2 fiktiv tats : Nat) (h : m1 ≤ m2) :
-    veraeussererHaftungAbfertigung m2 fiktiv tats ≤ veraeussererHaftungAbfertigung m1 fiktiv tats := by
-  unfold veraeussererHaftungAbfertigung
-  split <;> split <;> omega
+/-- § 4 Abs 1 Satz 2 und § 6 Abs 2: Grenztage. Übergang am 1. 11. 2026: die Sperre gilt bis 1. 11. 2027 (Montag), die Haftung
+    erfasst Ansprüche bis 1. 11. 2031 (Samstag; der freie Tag verschiebt nichts). -/
+theorem uebergang_zeitraeume :
+    gesperrtNachAbs1Satz2 true ⟨2026, 11, 1⟩ ⟨2027, 11, 1⟩ = true ∧
+    gesperrtNachAbs1Satz2 true ⟨2026, 11, 1⟩ ⟨2027, 11, 2⟩ = false ∧
+    gesperrtNachAbs1Satz2 true ⟨2026, 11, 1⟩ ⟨2026, 10, 31⟩ = false ∧
+    veraeussererHaftungAbfertigung ⟨2026, 11, 1⟩ ⟨2031, 11, 1⟩ 100 200 = 100 ∧
+    veraeussererHaftungAbfertigung ⟨2026, 11, 1⟩ ⟨2031, 11, 2⟩ 100 200 = 0 ∧
+    veraeussererHaftungAbfertigung ⟨2026, 11, 1⟩ ⟨2031, 11, 3⟩ 100 200 = 0 := by decide +kernel
 
 /-! ## Beispiele (Nicht-Leerheit) -/
 
@@ -324,9 +337,7 @@ example : eintritt true .sanierungOhneEigenverwaltung = .abs1GiltNicht := by dec
 
 
 
-example : gesperrtNachAbs1Satz2 true 11 = true := by decide
-example : gesperrtNachAbs1Satz2 true 13 = false := by decide
-example : gesperrtNachAbs1Satz2 false 3 = false := by decide
+example : gesperrtNachAbs1Satz2 false ⟨2026, 11, 1⟩ ⟨2027, 2, 1⟩ = false := by decide
 
 /-- Das neue Kollektivvertragsentgelt ist niedriger (2 800 statt 3 000 Euro): es bleibt bei 3 000. -/
 example : kvEntgeltNachUebergang 300000 280000 = 300000 := by decide
@@ -341,8 +352,8 @@ example : pensionszusage true true = .uebernommen := by decide
 
 /-- Abfertigung: fiktiv 10 000 Euro, später 12 000 Euro; nach drei Jahren haftet der Veräußerer
     mit 10 000 Euro, nach sechs Jahren mit nichts; bei tatsächlich nur 8 000 Euro mit 8 000. -/
-example : veraeussererHaftungAbfertigung 36 1000000 1200000 = 1000000 := by decide
-example : veraeussererHaftungAbfertigung 72 1000000 1200000 = 0 := by decide
-example : veraeussererHaftungAbfertigung 36 1000000 800000 = 800000 := by decide
+example : veraeussererHaftungAbfertigung ⟨2026, 11, 1⟩ ⟨2029, 11, 1⟩ 1000000 1200000 = 1000000 := by decide
+example : veraeussererHaftungAbfertigung ⟨2026, 11, 1⟩ ⟨2032, 11, 1⟩ 1000000 1200000 = 0 := by decide
+example : veraeussererHaftungAbfertigung ⟨2026, 11, 1⟩ ⟨2029, 11, 1⟩ 1000000 800000 = 800000 := by decide
 
 end AustrianLawLean.AVRAG.Betriebsuebergang

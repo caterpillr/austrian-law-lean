@@ -72,12 +72,12 @@ theorem frage_umwandlung_rueckgaengig :
   decide
 
 open AustrianLawLean.UmwG.Umwandlung AustrianLawLean.Grundlagen.Fristende in
-/-- **Frage:** Die Umwandlung wurde am 2. März 2026 ins Firmenbuch eingetragen. Wann bekomme ich meine Abfindung, und wie lange kann ich sie einklagen? **Antwort:** Fällig ist sie zwei Monate später, am 2. Mai 2026 (§ 2 Abs 2 Z 3 UmwG). Zinsen gibt es
-    ab dem Tag nach dem Beschluss. Einklagen können Sie sie in der Regel bis 2. Mai 2029, danach ist sie verjährt. -/
+/-- **Frage:** Die Umwandlung wurde am 4. März 2026 ins Firmenbuch eingetragen. Wann bekomme ich meine Abfindung, und wie lange kann ich sie einklagen? **Antwort:** Fällig ist sie zwei Monate später, am 4. Mai 2026 (§ 2 Abs 2 Z 3 UmwG). Zinsen gibt es
+    ab dem Tag nach dem Beschluss. Einklagen können Sie sie in der Regel bis 4. Mai 2029, danach ist sie verjährt. -/
 theorem frage_umwandlung_abfindung_faellig :
-    faelligkeit ⟨2026, 3, 2⟩ = ⟨2026, 5, 2⟩ ∧ 0 < zinsen 1000000 153 ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ ∧
-    abfindungVerjaehrt (argKalender .offen) ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ none ⟨2029, 5, 2⟩ false = some .nein ∧
-    abfindungVerjaehrt (argKalender .offen) ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ none ⟨2029, 5, 3⟩ false = some .ja := by
+    faelligkeit ⟨2026, 3, 4⟩ = ⟨2026, 5, 4⟩ ∧ 0 < zinsen 1000000 153 ⟨2026, 2, 2⟩ ⟨2026, 3, 4⟩ ∧
+    abfindungVerjaehrt (argKalender .offen) ⟨2026, 2, 2⟩ ⟨2026, 3, 4⟩ none ⟨2029, 5, 4⟩ false = some .nein ∧
+    abfindungVerjaehrt (argKalender .offen) ⟨2026, 2, 2⟩ ⟨2026, 3, 4⟩ none ⟨2029, 5, 5⟩ false = some .ja := by
   decide +kernel
 
 open AustrianLawLean.UmwG.Errichtung AustrianLawLean.Grundlagen.Fristende AustrianLawLean.ZPO.UebergangRegel in

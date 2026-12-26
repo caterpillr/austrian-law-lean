@@ -1,4 +1,6 @@
 import AustrianLawLean.KSchG.Geltungsbereich
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Zahlungskonto mit grundlegenden Funktionen („Basiskonto“) (§§ 23 bis 27, 32 VZKG)
@@ -138,7 +140,8 @@ kein Betrag nach Abs 3.
   (`ohne_grund_keine_kuendigung`).
 
 **Annahmen:** Fristen in Geschäftstagen und Monaten sind ganze Zahlen; die Zahl der Geschäftstage
-liefert der Aufrufer. Die Beträge sind Parameter (`Obergrenzen`); die Vorgabe `gesetzlich` enthält
+liefert der Aufrufer. „Mehr als 24 aufeinanderfolgende Monate“ (§ 27 Abs 2 Z 2) rechnet `zahlungsvorgangGrund` aus Daten; die
+Spanne zwischen den beiden Zählweisen ist offen. Die Beträge sind Parameter (`Obergrenzen`); die Vorgabe `gesetzlich` enthält
 **nur die Beträge des Gesetzestextes (80 und 40 Euro)**.
 
 **Issue #57, teilweise (Stand 9. 12. 2026): Valorisierung nach § 26 Abs 3.** Der Wortlaut von § 26 Abs 3 ist
@@ -189,6 +192,9 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 23 bis 27, 32 VZKG, OGH RS0132480 | `gesperrtes_konto_kein_ablehnungsgrund`, `ohne_ablehnungsgrund_muss_eroeffnet_werden`, `schutzbeduerftig_nie_teurer`, `sofort_nur_bei_z1_z3`
 
 namespace AustrianLawLean.VZKG.Basiskonto
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Wer hat das Recht, und wann darf abgelehnt werden (§§ 23, 24) -/
 
@@ -471,9 +477,22 @@ inductive Grund where
   | aenderungAbgelehnt
   deriving DecidableEq, Repr
 
-/-- § 27 Abs 2 Z 2: „mehr als 24 aufeinanderfolgenden Monaten“ ohne Zahlungsvorgang. -/
-def zahlungsvorgangGrund (monateOhneZahlungsvorgang : Nat) : Bool :=
-  decide (24 < monateOhneZahlungsvorgang)
+/-- § 27 Abs 2 Z 2: „mehr als 24 aufeinanderfolgenden Monaten“ ohne Zahlungsvorgang, gerechnet vom letzten Zahlungsvorgang
+    `letzterVorgang` bis zum Tag der Kündigung. Der Satz sagt nicht, ob Kalendermonate oder Monatsfristen ab dem Tag des
+    letzten Vorgangs gemeint sind: `nein` bis zum Ablauf des 24. Monatstags, `ja`, sobald 25 volle Kalendermonate nach dem
+    Monat des letzten Vorgangs vorbei sind (dann nach beiden Lesarten), dazwischen `offen`. Ein Zeitraum: ein freier Tag
+    verschiebt nichts. -/
+def zahlungsvorgangGrund (letzterVorgang kuendigung : Datum) : Wertung :=
+  if Datum.le kuendigung (Datum.plusMonate letzterVorgang 24) then .nein
+  else if Datum.le (Datum.plusMonate ⟨letzterVorgang.jahr, letzterVorgang.monat, 1⟩ 26) kuendigung then .ja
+  else .offen
+
+/-- § 27 Abs 2 Z 2: Grenztage. Letzter Vorgang am 15. 3. 2027: am 15. 3. 2029 noch nicht „mehr als 24“ Monate, vom 16. 3.
+    bis 30. 4. 2029 offen, ab dem 1. 5. 2029 (ein Feiertag; er verschiebt nichts) ja. -/
+theorem zahlungsvorgang_grenzen :
+    zahlungsvorgangGrund ⟨2027, 3, 15⟩ ⟨2029, 3, 15⟩ = .nein ∧ zahlungsvorgangGrund ⟨2027, 3, 15⟩ ⟨2029, 3, 16⟩ = .offen ∧
+    zahlungsvorgangGrund ⟨2027, 3, 15⟩ ⟨2029, 4, 30⟩ = .offen ∧ zahlungsvorgangGrund ⟨2027, 3, 15⟩ ⟨2029, 5, 1⟩ = .ja := by
+  decide +kernel
 
 /-- § 27 Abs 2 Z 7 mit KSchG § 1: Jedes Geschäft, das über das Konto läuft, wird als Geschäft einer
     `Partei` (der Kontoinhaber) beschrieben; unternehmerisch ist es, wenn die Partei dabei nach KSchG § 1
@@ -502,8 +521,7 @@ def wirksamAb (grund : Option Grund) (zugang : Nat) : Option Nat :=
 example :
     wirksamAb none 5 = none ∧
     wirksamAb (some .rechtswidrigeNutzung) 5 = some 5 ∧
-    wirksamAb (some .keinZahlungsvorgang) 5 = some 7 ∧
-    zahlungsvorgangGrund 24 = false ∧ zahlungsvorgangGrund 25 = true := by
+    wirksamAb (some .keinZahlungsvorgang) 5 = some 7 := by
   decide
 
 /-- Beispiel: Zwei Geschäfte als Unternehmer sind „wiederholt“, eines nicht. -/

@@ -1,0 +1,36 @@
+digraph "Wohin wende ich mich zuerst?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Wohin wende ich mich zuerst?"; labelloc=t; fontname="Helvetica";
+  "start" [label="Ihr Anliegen", URL="docs/AustrianLawLean/Gerichte/Uebersicht.html#AustrianLawLean.Gerichte.Uebersicht.tabelle", tooltip="Ihr Anliegen", fillcolor="#dbe9f7"];
+  "qbehoerde" [label="Bescheid oder Strafe von\neiner Behörde (nicht\nSozialversicherung)?", URL="docs/AustrianLawLean/VwGVG/Vorverfahren.html#AustrianLawLean.VwGVG.Vorverfahren.einbringungBisVorlage", tooltip="Bescheid oder Strafe von einer Behörde (nicht Sozialversicherung)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40147925/NOR40147925.html", fillcolor="#f2f2f2"];
+  "qsozial" [label="Gesetzliche Pension, Pflege-,\nKranken-, Unfallversicherung\noder Kinderbetreuungsgeld?", URL="docs/AustrianLawLean/ASGG/Zustaendigkeit.html#AustrianLawLean.ASGG.Zustaendigkeit.sozialZustaendig", tooltip="Gesetzliche Pension, Pflege-, Kranken-, Unfallversicherung oder Kinderbetreuungsgeld?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40119934/NOR40119934.html", fillcolor="#f2f2f2"];
+  "qarbeit" [label="Streit aus der Arbeit\n(nicht als Beamtin\noder Beamter)?", URL="docs/AustrianLawLean/ASGG/Zustaendigkeit.html#AustrianLawLean.ASGG.Zustaendigkeit.ersteInstanz", tooltip="Streit aus der Arbeit (nicht als Beamtin oder Beamter)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12014409/NOR12014409.html", fillcolor="#f2f2f2"];
+  "qschaden" [label="Schaden durch eine\nBehörde?", URL="docs/AustrianLawLean/AHG/Haftung.html#AustrianLawLean.AHG.Haftung.zustaendig", tooltip="Schaden durch eine Behörde?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12014359/NOR12014359.html", fillcolor="#f2f2f2"];
+  "qfamilie" [label="Ehe, Partnerschaft, Kinder,\nUnterhalt, Vertretung oder\nVerlassenschaftsverfahren?", URL="docs/AustrianLawLean/JN/Zustaendigkeit.html#AustrianLawLean.JN.Zustaendigkeit.sachlichZustaendig", tooltip="Ehe, Partnerschaft, Kinder, Unterhalt, Vertretung oder Verlassenschaftsverfahren?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40229287/NOR40229287.html", fillcolor="#f2f2f2"];
+  "qmiete" [label="Miete, Grenze, Besitzstörung\noder Beschlüsse im\nWohnungseigentum?", URL="docs/AustrianLawLean/JN/Zustaendigkeit.html#AustrianLawLean.JN.Zustaendigkeit.sachlichZustaendig", tooltip="Miete, Grenze, Besitzstörung oder Beschlüsse im Wohnungseigentum?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40229287/NOR40229287.html", fillcolor="#f2f2f2"];
+  "qbetrag" [label="Streitwert über\n15 000 Euro?", URL="docs/AustrianLawLean/JN/Zustaendigkeit.html#AustrianLawLean.JN.Zustaendigkeit.sachlichZustaendig", tooltip="Streitwert über 15 000 Euro?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40229287/NOR40229287.html", fillcolor="#f2f2f2"];
+  "behoerde" [label="Zuerst zur Behörde:\nRechtsmittelbelehrung lesen", URL="docs/AustrianLawLean/VwGVG/Vorverfahren.html#AustrianLawLean.VwGVG.Vorverfahren.einbringungBisVorlage", tooltip="Zuerst zur Behörde: Rechtsmittelbelehrung lesen", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40147925/NOR40147925.html", fillcolor="#c7e9c0", peripheries=2];
+  "lgArbeit" [label="Landesgericht\n(in Wien: Arbeits- und\nSozialgericht)", URL="docs/AustrianLawLean/ASGG/Zustaendigkeit.html#AustrianLawLean.ASGG.Zustaendigkeit.ersteInstanz", tooltip="Landesgericht (in Wien: Arbeits- und Sozialgericht)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12014409/NOR12014409.html", fillcolor="#c7e9c0", peripheries=2];
+  "lgSchaden" [label="Landesgericht", URL="docs/AustrianLawLean/AHG/Haftung.html#AustrianLawLean.AHG.Haftung.zustaendig", tooltip="Landesgericht", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12014359/NOR12014359.html", fillcolor="#c7e9c0", peripheries=2];
+  "bgFamilie" [label="Bezirksgericht", URL="docs/AustrianLawLean/JN/Verlassenschaftszustaendigkeit.html#AustrianLawLean.JN.Verlassenschaftszustaendigkeit.sachlichAusserStreit", tooltip="Bezirksgericht", fillcolor="#c7e9c0", peripheries=2];
+  "bgMiete" [label="Bezirksgericht", URL="docs/AustrianLawLean/JN/Zustaendigkeit.html#AustrianLawLean.JN.Zustaendigkeit.sachlichZustaendig", tooltip="Bezirksgericht", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40229287/NOR40229287.html", fillcolor="#c7e9c0", peripheries=2];
+  "lg" [label="Landesgericht\n(eingetragene Firma in Wien:\nHandelsgericht)", URL="docs/AustrianLawLean/JN/Zustaendigkeit.html#AustrianLawLean.JN.Zustaendigkeit.sachlichZustaendig", tooltip="Landesgericht (eingetragene Firma in Wien: Handelsgericht)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40229287/NOR40229287.html", fillcolor="#c7e9c0", peripheries=2];
+  "bg" [label="Bezirksgericht\n(eingetragene Firma in Wien:\nBG für Handelssachen)", URL="docs/AustrianLawLean/JN/Zustaendigkeit.html#AustrianLawLean.JN.Zustaendigkeit.sachlichZustaendig", tooltip="Bezirksgericht (eingetragene Firma in Wien: BG für Handelssachen)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40229287/NOR40229287.html", fillcolor="#c7e9c0", peripheries=2];
+  "start" -> "qbehoerde" [label=""];
+  "qbehoerde" -> "behoerde" [label="ja"];
+  "qbehoerde" -> "qsozial" [label="nein"];
+  "qsozial" -> "lgArbeit" [label="ja"];
+  "qsozial" -> "qarbeit" [label="nein"];
+  "qarbeit" -> "lgArbeit" [label="ja"];
+  "qarbeit" -> "qschaden" [label="nein"];
+  "qschaden" -> "lgSchaden" [label="ja"];
+  "qschaden" -> "qfamilie" [label="nein"];
+  "qfamilie" -> "bgFamilie" [label="ja"];
+  "qfamilie" -> "qmiete" [label="nein"];
+  "qmiete" -> "bgMiete" [label="ja"];
+  "qmiete" -> "qbetrag" [label="nein"];
+  "qbetrag" -> "lg" [label="ja"];
+  "qbetrag" -> "bg" [label="nein"];
+}

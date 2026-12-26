@@ -1,5 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.MRG.Verfahren
 
 /-!
 # Nachträgliche Übertragung ins Wohnungseigentum (§§ 15b bis 15f, 14d Abs 5 WGG)
@@ -143,7 +145,8 @@ Geschäftsräume; die Grenze von 40 m² nur für Wohnungen. Das ist eine Lesart;
 (5) Ein am 1. August 2019 geschlossener Vertrag gilt als „danach“ abgeschlossen (die Novelle gilt ab Tagesbeginn). Ein älterer Vertrag
 wird als am 1. August 2019 noch aufrecht behandelt. (6) Für ältere Verträge gelten Z 1 und Z 2 des § 15c lit a in heutiger Fassung
 (§ 39 Abs 37 Satz 3 nennt nur den Einleitungssatz). (7) Die Antragsfenster der Vorfassung verlangen die aufrechte Förderung, weil sie
-die Fälle des § 15c lit a meinen.
+die Fälle des § 15c lit a meinen. (8) Die Einwendungs- und die Erklärungsfrist (§ 15d Abs 2, § 15e Abs 3) rechnen in
+Kalendertagen (`fixpreis_fristen`); COVID-Sonderrecht (22. März bis 30. April 2020) ist nicht gerechnet.
 
 **Spannung zu § 39 Abs 21a:** Der Absatz nennt den Anspruch ‚gemäß § 15c lit. a Z 1‘, aber nicht, ob die übrigen Voraussetzungen des
 lit a (40 m², Förderung, 30 Jahre) auch für ihn gelten; Abs 21 verweist auf die §§ 15b bis f. Fehlt eine davon, ist das Ergebnis
@@ -182,6 +185,8 @@ namespace AustrianLawLean.WGG.Eigentum
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (Regel argKalender)
+open AustrianLawLean.MRG.Verfahren (endeZpoOderZivil)
 
 /-! ## Vertragszeitpunkt und Personenkreis -/
 
@@ -458,11 +463,17 @@ def angebotsfristMonate (vereinbart : Option Nat) : Option Nat :=
   | none => some 3
   | some m => if m ≤ 6 then some (max 3 m) else none
 
-/-- § 15d Abs 2: Einwendungen gegen den Fixpreis binnen sechs Monaten nach dem schriftlichen Angebot. -/
-def einwendungRechtzeitig (monateSeitAngebot : Nat) : Bool := monateSeitAngebot ≤ 6
+/-- § 15d Abs 2 mit § 18 Abs 3a Z 2: Sind die Einwendungen gegen den Fixpreis rechtzeitig gerichtlich geltend gemacht? Binnen
+    „sechs Monaten nach schriftlichem Angebot“. Die Einwendung ist eine Klagehandlung, ein Ende an einem freien Tag rückt; ob nach
+    § 126 Abs 2 ZPO oder § 903 ABGB, bleibt offen (`endeZpoOderZivil`, verschieden nur am Karfreitag). Ein Ereignis vor dem Angebot
+    wird nicht gesondert ausgeschlossen. -/
+def einwendungRechtzeitig (angebot gerichtlich : Datum) : Wertung :=
+  (endeZpoOderZivil (argKalender .offen) (Datum.plusMonate angebot 6)).rechtzeitig gerichtlich.toTag
 
-/-- § 15e Abs 3: Die Erklärung (Annahme) binnen sechs Monaten (Fristbeginn nicht modelliert). -/
-def erklaerungRechtzeitig (monate : Nat) : Bool := monate ≤ 6
+/-- § 15e Abs 3: Ist die schriftliche Erklärung binnen sechs Monaten abgegeben? Eine materiellrechtliche Erklärungsfrist
+    (`Regel.zivilrecht`, ein freier letzter Tag rückt). Den Fristbeginn sagt die Bestimmung nicht; er ist ein Parameter. -/
+def erklaerungRechtzeitig (fristBeginn erklaertAm : Datum) : Wertung :=
+  (Regel.zivilrecht.ende (argKalender .offen) (Datum.plusMonate fristBeginn 6).toTag).rechtzeitig erklaertAm.toTag
 
 /-- § 14d Abs 5 Satz 2 mit § 39 Abs 34 und Abs 36 Satz 3: Zahlungsminderung beim nachträglichen Wohnungseigentumserwerb: 60 vH der nicht
     verbrauchten Erhaltungs- und Verbesserungsbeiträge (Cent, abgerundet), bei Antrag nach § 15e oder Angebot nach § 15c lit b ab
@@ -726,12 +737,23 @@ example :
     n 8 0 = .ja ∧ n 9 1 = .nein ∧ n 5 0 = .nein ∧ n 21 0 = .nein ∧ n 11 0 = .ja ∧
     alt 11 0 = .ja ∧ alt 11 1 = .offen ∧ alt 16 0 = .ja ∧ alt 16 1 = .nein ∧ alt 8 0 = .nein := by decide +kernel
 
-/-- Angebotsfrist: drei Monate; vereinbart bis sechs zulässig, sieben unzulässig. Einwendung und
-    Erklärung binnen sechs Monaten. -/
+/-- Angebotsfrist: drei Monate; vereinbart bis sechs zulässig, sieben unzulässig. -/
 example : angebotsfristMonate none = some 3 ∧ angebotsfristMonate (some 6) = some 6 ∧
-    angebotsfristMonate (some 2) = some 3 ∧ angebotsfristMonate (some 7) = none ∧
-    einwendungRechtzeitig 6 = true ∧ einwendungRechtzeitig 7 = false ∧
-    erklaerungRechtzeitig 6 = true ∧ erklaerungRechtzeitig 7 = false := by decide
+    angebotsfristMonate (some 2) = some 3 ∧ angebotsfristMonate (some 7) = none := by decide
+
+/-- § 15d Abs 2: Angebot am 10. 3. 2027, der 10. 9. 2027 (Freitag) ist der letzte Tag; Angebot am 11. 3. 2027, der 11. 9. ist ein
+    Samstag, das Ende rückt auf Montag, 13. 9. Beide Grenztage, für die Erklärung nach § 15e Abs 3 ebenso. -/
+theorem fixpreis_fristen :
+    einwendungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 9, 10⟩ = .ja ∧ einwendungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 9, 11⟩ = .nein ∧
+    einwendungRechtzeitig ⟨2027, 3, 11⟩ ⟨2027, 9, 13⟩ = .ja ∧ einwendungRechtzeitig ⟨2027, 3, 11⟩ ⟨2027, 9, 14⟩ = .nein ∧
+    erklaerungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 9, 10⟩ = .ja ∧ erklaerungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 9, 11⟩ = .nein ∧
+    erklaerungRechtzeitig ⟨2027, 3, 11⟩ ⟨2027, 9, 13⟩ = .ja ∧ erklaerungRechtzeitig ⟨2027, 3, 11⟩ ⟨2027, 9, 14⟩ = .nein := by
+  decide +kernel
+
+/-- Endet eine der beiden Sechsmonatsfristen am Karfreitag (26. März 2027), ist der folgende Ostermontag offen. -/
+theorem fixpreis_fristen_karfreitag :
+    einwendungRechtzeitig ⟨2026, 9, 26⟩ ⟨2027, 3, 29⟩ = .offen ∧ erklaerungRechtzeitig ⟨2026, 9, 26⟩ ⟨2027, 3, 29⟩ = .offen := by
+  decide +kernel
 
 /-- 60 vH von 1000 Euro nicht verbrauchter Beiträge sind 600 Euro. -/
 example : evbAnrechnung ⟨2026, 1, 1⟩ 100000 = some 60000 := by decide
