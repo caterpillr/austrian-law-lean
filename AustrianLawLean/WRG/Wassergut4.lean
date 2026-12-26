@@ -77,7 +77,7 @@ Abgefragt am 26. 12. 2026: Justiz, `WRG §4` (27 Treffer, zehn gelesen), `WRG §
 
 ## Nicht modelliert
 
-* Die Zwecke des Abs 2 (nur als Eingabe `dienlich`), § 12 Abs 2 des Allgemeinen Grundbuchsanlegungsgesetzes, § 38 (Hochwasserabflussgebiet, siehe `WRG.Anlagen`), die Schiff- und Floßfahrt nach den besonderen Bestimmungen (§ 6 Abs 1).
+* Die Zwecke des Abs 2 (nur als Eingabe `dienlich`), § 12 Abs 2 des Allgemeinen Grundbuchsanlegungsgesetzes, § 38 (Hochwasserabflussgebiet, siehe `WRG.BautenAmWasser38`), die Schiff- und Floßfahrt nach den besonderen Bestimmungen (§ 6 Abs 1).
 * @nicht-modelliert p4/abs2/satz1: Zweckbeschreibung; das Modell führt „dienlich“ als Eingabe
 * @nicht-modelliert p4/abs2/lita: Zweck ohne eigene Rechtsfolge (Eingabe `dienlich`)
 * @nicht-modelliert p4/abs2/litb: Zweck ohne eigene Rechtsfolge (Eingabe `dienlich`)
