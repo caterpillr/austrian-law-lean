@@ -132,7 +132,7 @@ example : (sitze 3).summe = 18 := kollegium_18 3
 /-- § 10 Abs 1 Satz 2 FHG: Mindestens zwei Sitzungen im Jahr.
 
     @key p10/abs1/satz2 -/
-def sitzungenGenug (imJahr : Nat) : Bool := decide (2 ≤ imJahr)
+def sitzungenGenug (anzahl : Nat) : Bool := decide (2 ≤ anzahl)
 
 example : sitzungenGenug 1 = false ∧ sitzungenGenug 2 = true := by decide
 
