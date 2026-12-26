@@ -19,55 +19,58 @@ open AustrianLawLean.Grundlagen
 /-! ## Widerspruch -/
 
 open AustrianLawLean.BRPG.Widerspruch in
-/-- **Frage:** Man hat mir am Montag, 1. März 2027, mündlich und mit Belehrung mitgeteilt, dass ich die Teilprüfung
-    nicht bestanden habe. Reicht es, am Dienstag eine E-Mail an den Vorsitzenden zu schicken? **Antwort:** Nein. Der
-    Widerspruch muss schriftlich sein, aber nicht per E-Mail (§ 71 Abs 1 SchUG, anzuwenden nach § 10 BRPG). -/
+/-- **Frage:** Sie erfahren in Österreich am Montag, 1. März 2027, mündlich und mit Belehrung, dass Sie eine
+    Teilprüfung der Berufsreifeprüfung nicht bestanden haben. Genügt am Dienstag eine E-Mail an den Vorsitzenden?
+    **Antwort:** Nein. In Österreich muss der Widerspruch schriftlich sein, E-Mail ist aber ausdrücklich
+    ausgeschlossen. -/
 theorem frage_widerspruch_email :
     zulaessigkeit (.muendlich ⟨2027, 3, 1⟩ true) ⟨.teilpruefung, .email, ⟨2027, 3, 2⟩, true⟩ = .formUngueltig := by
   decide +kernel
 
 open AustrianLawLean.BRPG.Widerspruch in
-/-- **Frage:** Gleiche Mitteilung am 1. März 2027: Habe ich fünf Tage oder länger? Ist ein Brief, den ich am
-    15. März zur Post an den Vorsitzenden gebe, noch rechtzeitig? **Antwort:** Ja, die Berufsreifeprüfung gibt zwei Wochen
-    statt fünf Tage (§ 10 BRPG), und der Postlauf zählt nicht (§ 74 Abs 5 SchUG; Annahme des Modells,
-    denn § 10 BRPG verweist nur auf §§ 70 und 71 SchUG). Erst am 16. März aufgegeben wäre er zu
-    spät. -/
+/-- **Frage:** Sie erfahren in Österreich am 1. März 2027 mündlich und mit Belehrung, dass Sie eine Teilprüfung der
+    Berufsreifeprüfung nicht bestanden haben. Ist Ihr Brief an den Vorsitzenden noch rechtzeitig, wenn Sie ihn am 15.
+    März zur Post geben?
+    **Antwort:** Ja, nach den österreichischen Fristregeln des Schulrechts. Sie haben zwei Wochen statt der sonst
+    üblichen fünf Tage, und der Postlauf zählt nicht. Geben Sie den Brief erst am 16. März auf, ist er zu spät. -/
 theorem frage_widerspruch_zwei_wochen :
     zulaessigkeit (.muendlich ⟨2027, 3, 1⟩ true) ⟨.teilpruefung, .brief, ⟨2027, 3, 15⟩, true⟩ = .zulaessig ∧
     zulaessigkeit (.muendlich ⟨2027, 3, 1⟩ true) ⟨.teilpruefung, .brief, ⟨2027, 3, 16⟩, true⟩ = .verspaetet := by
   decide +kernel
 
 open AustrianLawLean.BRPG.Widerspruch in
-/-- **Frage:** Kann ich gegen eine nicht bestandene Abschlussprüfung meines Vorbereitungslehrgangs Widerspruch nach
-    § 10 BRPG erheben? **Antwort:** Nein. Das Bundesverwaltungsgericht (W111 2294156-2) sieht diese Prüfung nicht als
-    Teilprüfung vor der Prüfungskommission der Berufsreifeprüfung. -/
+/-- **Frage:** Sie haben in Österreich die Abschlussprüfung Ihres Vorbereitungslehrgangs zur Berufsreifeprüfung nicht
+    bestanden. Können Sie dagegen Widerspruch wie gegen eine Teilprüfung erheben?
+    **Antwort:** Nein. Das österreichische Bundesverwaltungsgericht sieht diese Abschlussprüfung nicht als Teilprüfung
+    vor der Kommission der Berufsreifeprüfung an. -/
 theorem frage_widerspruch_lehrgang :
     zulaessigkeit (.schriftlich ⟨2027, 3, 1⟩) ⟨.lehrgangsAbschluss, .brief, ⟨2027, 3, 2⟩, true⟩ = .keinWiderspruch := by
   decide +kernel
 
 open AustrianLawLean.BRPG.Widerspruch in
-/-- **Frage:** Die Note wurde mir 2027 nur mündlich und ohne jede Belehrung gesagt. Ist mein Widerspruch nach drei
-    Wochen sicher zu spät? **Antwort:** Offen. Der Wortlaut lässt die Frist mit der Verkündung beginnen, das
-    Bundesverwaltungsgericht hat in einem solchen Fall aber einen viel späteren Widerspruch fristgerecht genannt, ohne
-    das zu begründen. -/
+/-- **Frage:** Sie erfahren in Österreich am 1. März 2027 nur mündlich und ohne Belehrung, dass Sie eine Teilprüfung
+    der Berufsreifeprüfung nicht bestanden haben. Ist Ihr Widerspruch drei Wochen später sicher zu spät?
+    **Antwort:** Offen. Warten Sie nicht. In einem Fall kam der Widerspruch am Tag nach der nachgeholten Belehrung;
+    das österreichische Bundesverwaltungsgericht nannte ihn fristgerecht, ohne das zu begründen. -/
 theorem frage_widerspruch_ohne_belehrung :
     rechtzeitig (.muendlich ⟨2027, 3, 1⟩ false) ⟨2027, 3, 22⟩ = .offen := by decide +kernel
 
 /-! ## Lehrgänge -/
 
 open AustrianLawLean.BRPG.Lehrgang in
-/-- **Frage:** Ich habe ein Studium, das zum Unterricht an höheren Schulen befähigt, und ein Jahr Erfahrung als
-    Vortragende. Darf ich in einem anerkannten Lehrgang Mathematik unterrichten? Darf ich dort auch prüfen?
-    **Antwort:** Ja für das Unterrichten, Nein für das Prüfen, wenn mir die Befähigung für berufsbildende höhere Schulen
-    fehlt (§ 8 Abs 1a BRPG: der zweite Weg gilt nur „als Vortragende“). -/
+/-- **Frage:** Sie haben ein Studium, das zum Unterricht an höheren Schulen befähigt, aber keine Befähigung für
+    berufsbildende höhere Schulen, und ein Jahr Erfahrung als Vortragende. Dürfen Sie in Österreich in einem
+    anerkannten Lehrgang Mathematik prüfen?
+    **Antwort:** Nein. Mit diesem Weg dürfen Sie in Österreich dort Mathematik unterrichten, aber nicht prüfen. -/
 theorem frage_vortragen_und_pruefen :
     geeignet ⟨2026, 12, 26⟩ (musterStudium .vortragende 12) = .ja ∧
     geeignet ⟨2026, 12, 26⟩ (musterStudium .pruefer 12) = .nein := by decide
 
 open AustrianLawLean.BRPG.Lehrgang in
-/-- **Frage:** Unser Termin für die Abschlussprüfung ist am 14. Juni 2027. Bis wann muss der Lehrgang die Person für den
-    Vorsitz vorschlagen? Reicht der 12. März? **Antwort:** Ja, der 12. März reicht sicher; der 16. März wäre sicher zu
-    spät. Dazwischen liegt ein Wochenende, für das die Verschiebung nicht geregelt ist. -/
+/-- **Frage:** Sie leiten in Österreich einen Lehrgang zur Berufsreifeprüfung, und die Abschlussprüfung ist am 14.
+    Juni 2027. Reicht es, die Person für den Vorsitz am 12. März vorzuschlagen?
+    **Antwort:** Ja. In Österreich ist der 12. März sicher rechtzeitig, der 16. März wäre zu spät. Am 15. März ist es
+    offen, weil die Frist an einem Wochenende endet und eine Verschiebung nicht geregelt ist. -/
 theorem frage_vorsitz_vorschlag :
     vorschlagRechtzeitig ⟨2027, 6, 14⟩ ⟨2027, 3, 12⟩ = .ja ∧ vorschlagRechtzeitig ⟨2027, 6, 14⟩ ⟨2027, 3, 15⟩ = .offen ∧
     vorschlagRechtzeitig ⟨2027, 6, 14⟩ ⟨2027, 3, 16⟩ = .nein := by decide +kernel
@@ -75,29 +78,33 @@ theorem frage_vorsitz_vorschlag :
 /-! ## Gebühr und Wiederholung -/
 
 open AustrianLawLean.BRPG.Gebuehren in
-/-- **Frage:** Zahle ich für eine Teilprüfung im Lehrgang dieselbe Prüfungsgebühr wie an der öffentlichen Schule?
-    **Antwort:** Nein. Im Lehrgang fällt nur die Taxe für den Vorsitz an, an der Schule die Taxen der Kommission (§ 11
-    Abs 2 BRPG). Die Beträge stehen im Prüfungstaxengesetz; hier als Beispiel 15 und 42 Euro. -/
+/-- **Frage:** Sie legen in Österreich eine Teilprüfung der Berufsreifeprüfung in einem Lehrgang ab. Zahlen Sie
+    dieselbe Prüfungsgebühr wie an der öffentlichen Schule?
+    **Antwort:** Nein. In Österreich zahlen Sie im Lehrgang nur die Gebühr für den Vorsitz, an der Schule die Gebühren
+    der Prüfungskommission. Wie hoch sie sind, steht im Prüfungstaxengesetz. -/
 theorem frage_gebuehr_lehrgang :
     gebuehr ⟨2027, 1, 15⟩ .lehrgang musterTaxen = some 1500 ∧
     gebuehr ⟨2027, 1, 15⟩ .oeffentlicheSchule musterTaxen = some 4200 := by decide
 
 open AustrianLawLean.BRPG.Uebergang in
-/-- **Frage:** Ich bin dreimal durchgefallen, zuletzt im Juni 2015. Durfte ich im Jänner 2016 ein drittes Mal
-    wiederholen? **Antwort:** Offen. Nach der alten Regel gab es zwei Wiederholungen, nach der neuen drei; § 12 Abs 11
-    BRPG knüpft die neue an Prüfungen, die ab 1. September 2015 abgelegt wurden. -/
+/-- **Frage:** Sie sind in Österreich bei der Berufsreifeprüfung dreimal durchgefallen, zuletzt im Juni 2015. Durften
+    Sie im Jänner 2016 ein drittes Mal wiederholen?
+    **Antwort:** Offen. Früher gab es in Österreich zwei Wiederholungen, seit der Änderung drei. Die neue Regel gilt
+    für Prüfungen ab dem 1. September 2015. -/
 theorem frage_alter_antritt :
     wiederholung false 3 ⟨2015, 6, 15⟩ ⟨2016, 1, 15⟩ = .offen := by decide
 
 open AustrianLawLean.BRPG.Kommission in
-/-- **Frage:** Ich bin schon zugelassen und ziehe in eine andere Stadt. Darf ich die Prüfungskommission wechseln?
-    **Antwort:** Nein, nach der Zulassung ist der Wechsel nicht mehr zulässig (§ 4 Abs 5 BRPG). -/
+/-- **Frage:** Sie sind in Österreich schon zur Berufsreifeprüfung zugelassen und ziehen in eine andere Stadt. Dürfen
+    Sie die Prüfungskommission wechseln?
+    **Antwort:** Nein. In Österreich ist nach der Zulassung kein Wechsel der Prüfungskommission mehr möglich. -/
 theorem frage_kommissionswechsel : wechselZulaessig ⟨2027, 1, 15⟩ true = some false := by decide
 
 open AustrianLawLean.BRPG.Kommission in
-/-- **Frage:** Ich suche um Zulassung an, habe aber meine Lehre noch nicht abgeschlossen. Ist das Ansuchen vollständig,
-    wenn ich sonst alles angegeben habe? **Antwort:** Offen. § 4 Abs 3 BRPG erlaubt Teilprüfungen vor dem Abschluss,
-    § 4 Abs 2 Z 1 verlangt aber den Nachweis schon im Ansuchen. -/
+/-- **Frage:** Sie suchen in Österreich um Zulassung zur Berufsreifeprüfung an, haben Ihre Lehre aber noch nicht
+    abgeschlossen. Ist Ihr Ansuchen vollständig, wenn sonst alles angegeben ist?
+    **Antwort:** Offen. Einzelne Teilprüfungen dürfen Sie in Österreich schon vor dem Abschluss ablegen. Das Gesetz
+    verlangt aber, dass schon das Ansuchen den Nachweis der Voraussetzungen enthält. -/
 theorem frage_ansuchen_vor_abschluss :
     vollstaendig { musterAnsuchen with nachweisVoraussetzungen := false, ausbildungAbgeschlossen := false } = .offen := by
   decide

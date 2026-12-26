@@ -38,7 +38,7 @@ nicht bestandenen Antritts als `stichtag`.
 
 ## Rechtsprechung
 
-Abfrage am 26. Dezember 2026 (`BRPG 1997` §§ 11b, 11c): 0 Rechtssätze.
+Abfrage am 26. Dezember 2026 (`BRPG 1997` §§ 11b, 11c): 0 Rechtssätze. Entscheidungstexte: nur die in `BRPG.Widerspruch` genannten Suchen; die Treffer sind, soweit nicht dort genannt, nicht gelesen.
 
 ## Annahmen
 
@@ -151,7 +151,7 @@ theorem wahl_nur_bei_zulassung_vor_novelle (n : Novelle) (z a : Option Datum)
         | none => simp at h
         | some a => simp only at h; split at h <;> (try split at h) <;> simp at h
 
-theorem wahlrecht_grenzen :
+theorem brpg_wahlrecht_grenzen :
     wahlrecht .n2008 (some ⟨2008, 8, 31⟩) none = .zulassungsrechtOderNeuZulassung ∧
     wahlrecht .n2008 (some ⟨2008, 9, 1⟩) none = .offen ∧
     wahlrecht .n2008 (some ⟨2008, 9, 2⟩) none = .neuesRecht ∧

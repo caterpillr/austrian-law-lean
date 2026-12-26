@@ -31,7 +31,7 @@ Bildungsdirektion). `gebuehr` und `abgeltung` nehmen den Tag der Prüfung als `s
 
 ## Rechtsprechung
 
-Abfrage am 26. Dezember 2026 (`BRPG 1997 §11`, VwGH, VfGH, LVwG): 0 Rechtssätze.
+Abfrage am 26. Dezember 2026 (`BRPG 1997 §11`, VwGH, VfGH, LVwG): 0 Rechtssätze. Entscheidungstexte: nur die in `BRPG.Widerspruch` genannten Suchen; die Treffer sind, soweit nicht dort genannt, nicht gelesen.
 
 ## Annahmen
 

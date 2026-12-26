@@ -48,8 +48,21 @@ einem Stichtag geben für frühere Tage keine Antwort.
 
 ## Rechtsprechung
 
-VwGH, Justiz und VfGH, Abfragen `ris.py judikatur "FSVG §20c"`, `"FSVG §20d"`, `"FSVG §33"` (26. Dezember 2026): keine
-Rechtssätze.
+Rechtssätze (26. Dezember 2026): VwGH, Justiz und VfGH, `ris.py judikatur "FSVG §20c"`, `"FSVG §20d"`, `"FSVG §33"`: keine.
+
+Entscheidungstexte (26. Dezember 2026), Suchworte ohne `AND`: Justiz ‚FSVG Ziviltechniker Pensionsfonds‘ und ‚§ 20d FSVG‘ je 2
+(10 ObS 18/23d, 10 ObS 71/18s); VwGH ‚FSVG Pensionsfonds‘ 4, VfGH 1, BVwG 17, LVwG 7 Treffer (die übrigen sind nicht gelesen).
+Gelesen:
+
+* **OGH 21. 2. 2023, 10 ObS 18/23d** (`ECLI:AT:OGH0002:2023:010OBS00018.23D.0221.000`, außerordentliche Revision zurückgewiesen):
+  Für eine Besondere Pensionsleistung bei Anwartschaften (§ 20d) braucht es seit 1. Jänner 2014 einen Antrag; der OGH zu dieser
+  Frage: »Im Bereich des GSVG gilt das Antragsprinzip (§ 361 Abs 1 Z 1 ASVG iVm § 194 GSVG), sodass eine Leistungsgewährung auch insofern nur aufgrund eines Antrags zulässig war« (`ECLI:AT:OGH0002:2023:010OBS00018.23D.0221.000`, Rz 19). Zum Anfall
+  gibt er § 35 Abs 1 des Überleitungsstatuts wieder: Stichtag ist der Tag der Antragstellung, wenn er ein Monatserster ist, sonst
+  der folgende Monatserste. Darum heißen die Anspruchsfunktionen `alterspensionAufAntrag` und `buAufAntrag`; ohne Antrag wird nichts
+  ausgezahlt, und den Anfall rechnet das Modell nicht.
+* **OGH 19. 12. 2018, 10 ObS 71/18s** (`ECLI:AT:OGH0002:2018:010OBS00071.18S.1219.000`): Die im Pensionsfonds erworbenen Zeiten zählen nur für die in
+  § 33 Abs 3 abschließend aufgezählten Voraussetzungen, nicht für die Höhe der Pension oder die Kontoerstgutschrift
+  (`zeitGilt`, Zweck `sonstiger`).
 
 ## Spannungen
 
@@ -60,11 +73,14 @@ Keine aus Rechtsprechung oder Materialien belegt.
 * **Wartezeit bei Berufsunfähigkeit (`bu_wartezeit_grenze`):** Tritt die Erwerbsunfähigkeit nach dem 50. Geburtstag ein,
   braucht es 96 erworbene Beitragsmonate, außer die Wartezeit entfällt nach § 120 Abs 2 GSVG (Lesart). Für den Eintritt
   davor gelten die Voraussetzungen der Erwerbsunfähigkeitspension nach dem GSVG samt dessen Wartezeit.
-* **Späterer Feststellungsbescheid (`beginn_beispiele`, `beginn_nie_vor_februar_2014`):** Wird der Bescheid erst nach dem
+* **Späterer Feststellungsbescheid (`fsvg_beginn_beispiele`, `beginn_nie_vor_februar_2014`):** Wird der Bescheid erst nach dem
   1. Februar 2014 erlassen, weil seine Voraussetzungen erst später erfüllt waren, beginnt die Leistung am Monatsersten
   nach der Bescheiderlassung; vor dem 1. Februar 2014 beginnt sie nie.
 * **Witwen- und Witwerpension (`witwenpension_beispiel`):** Der Hundertsatz ist einheitlich 60, abweichend von § 145 Abs 2
   GSVG; sie ist nie höher als ihre Bemessung (`hinterbliebene_hoechstens_bemessung`).
+
+**Antrag:** Die laufenden Leistungen nach § 20c werden ohne neuen Antrag übergeleitet (Wortlaut); die Entscheidung 10 ObS 18/23d
+betrifft die Anwartschaften nach § 20d. Ob Hinterbliebene nach § 20e einen Antrag brauchen, prüft das Modell nicht.
 
 **Annahmen:** (1) Beträge sind Cent; die Rundung regelt das Gesetz nicht, das Modell rundet ab (Lesart). (2) Alter in
 vollendeten Monaten am jeweils maßgeblichen Tag; der Geburtstag wird nicht berechnet. (3) Ob eine Anwartschaft oder
@@ -118,7 +134,7 @@ def beginn (bescheidSpaeter : Bool) (bescheidTag : Datum) : Datum :=
 
 /-- § 33 Abs 9, Beispiele: Bescheid am 15. März 2014 → ab 1. April 2014; Bescheid am 1. März 2014 → ebenfalls erst ab
     dem **folgenden** Monatsersten, 1. April 2014; ohne späte Erfüllung bleibt es beim 1. Februar 2014. -/
-theorem beginn_beispiele :
+theorem fsvg_beginn_beispiele :
     beginn true ⟨2014, 3, 15⟩ = ⟨2014, 4, 1⟩ ∧ beginn true ⟨2014, 3, 1⟩ = ⟨2014, 4, 1⟩ ∧
     beginn false ⟨2014, 3, 15⟩ = leistungsbeginn ∧ beginn true ⟨2014, 1, 15⟩ = leistungsbeginn := by
   decide +kernel
@@ -151,7 +167,7 @@ example : Datum.le leistungsbeginn (beginn true ⟨2015, 12, 20⟩) = true :=
 def anpassungAb2015 (tag : Datum) : Bool := Datum.le ⟨2015, 1, 1⟩ tag
 
 /-- § 33 Abs 8, beide Seiten der Grenze. -/
-theorem anpassung_grenze : anpassungAb2015 ⟨2014, 12, 31⟩ = false ∧ anpassungAb2015 ⟨2015, 1, 1⟩ = true := by
+theorem fsvg_anpassung_grenze : anpassungAb2015 ⟨2014, 12, 31⟩ = false ∧ anpassungAb2015 ⟨2015, 1, 1⟩ = true := by
   decide
 
 /-- § 33 Abs 7: Wer im Jänner 2014 eine Leistung des Pensionsfonds bezog und am 31. Jänner 2014 noch Anspruch hatte,
@@ -163,32 +179,33 @@ def vorschuss (bezogImJaenner anspruchAm31 : Bool) (jaennerCent : Nat) : Option 
   if bezogImJaenner && anspruchAm31 then some (jaennerCent, leistungsbeginn) else none
 
 /-- § 33 Abs 7, Beispiele für alle Ausgänge. -/
-theorem vorschuss_beispiele :
+theorem fsvg_vorschuss_beispiele :
     vorschuss true true 120000 = some (120000, ⟨2014, 2, 1⟩) ∧ vorschuss true false 120000 = none ∧
     vorschuss false true 120000 = none := by decide
 
 /-! ## § 20d: Anwartschaften -/
 
-/-- § 20d Z 2 lit a: Alterspension als Besondere Pensionsleistung. Voraussetzung: Anwartschaft am 31. Dezember 2012 und
-    das im Feststellungsbescheid festgestellte frühestmögliche Anfallsalter vollendet (in vollendeten Monaten). `none` für
+/-- § 20d Z 2 lit a: Anspruch auf Alterspension als Besondere Pensionsleistung; ausgezahlt wird nur auf Antrag (OGH 10 ObS 18/23d).
+    Voraussetzung: Anwartschaft am 31. Dezember 2012 und das im Feststellungsbescheid festgestellte frühestmögliche Anfallsalter
+    vollendet (in vollendeten Monaten). `none` für
     Stichtage vor dem 1. Februar 2014 (dort galt das Statut des Pensionsfonds).
     @key 10008423/p20d/t1
     @key 10008423/p20d/z2 -/
-def alterspension (anwartschaft : Bool) (alterMonate anfallsalterMonate : Nat) (stichtag : Datum) : Option Bool :=
+def alterspensionAufAntrag (anwartschaft : Bool) (alterMonate anfallsalterMonate : Nat) (stichtag : Datum) : Option Bool :=
   if Datum.lt stichtag leistungsbeginn then none
   else some (anwartschaft && decide (anfallsalterMonate ≤ alterMonate))
 
 /-- § 20d Z 2 lit a, Beispiele: mit 65 Jahren (780 Monate) bei Anfallsalter 65 Jahre ja, einen Monat früher nein, ohne
     Anwartschaft nein, vor dem 1. Februar 2014 keine Antwort. -/
-theorem alterspension_beispiele :
-    alterspension true 780 780 ⟨2026, 1, 1⟩ = some true ∧ alterspension true 779 780 ⟨2026, 1, 1⟩ = some false ∧
-    alterspension false 800 780 ⟨2026, 1, 1⟩ = some false ∧ alterspension true 780 780 ⟨2014, 2, 1⟩ = some true ∧
-    alterspension true 780 780 ⟨2014, 1, 31⟩ = none := by decide
+theorem fsvg_alterspension_beispiele :
+    alterspensionAufAntrag true 780 780 ⟨2026, 1, 1⟩ = some true ∧ alterspensionAufAntrag true 779 780 ⟨2026, 1, 1⟩ = some false ∧
+    alterspensionAufAntrag false 800 780 ⟨2026, 1, 1⟩ = some false ∧ alterspensionAufAntrag true 780 780 ⟨2014, 2, 1⟩ = some true ∧
+    alterspensionAufAntrag true 780 780 ⟨2014, 1, 31⟩ = none := by decide
 
 /-- § 20d Z 2 lit a: Wer das Anfallsalter erreicht hat, behält den Anspruch bei höherem Alter (für jeden Stichtag). -/
-theorem alterspension_monoton (a : Bool) (x y f : Nat) (s : Datum) (h : x ≤ y)
-    (hx : alterspension a x f s = some true) : alterspension a y f s = some true := by
-  unfold alterspension at hx ⊢
+theorem fsvg_alterspension_monoton (a : Bool) (x y f : Nat) (s : Datum) (h : x ≤ y)
+    (hx : alterspensionAufAntrag a x f s = some true) : alterspensionAufAntrag a y f s = some true := by
+  unfold alterspensionAufAntrag at hx ⊢
   split at hx
   · contradiction
   · rename_i hs
@@ -196,10 +213,11 @@ theorem alterspension_monoton (a : Bool) (x y f : Nat) (s : Datum) (h : x ≤ y)
     simp only [Option.some.injEq, Bool.and_eq_true, decide_eq_true_eq] at hx ⊢
     exact ⟨hx.1, by omega⟩
 
-example : alterspension true 800 780 ⟨2026, 1, 1⟩ = some true :=
-  alterspension_monoton true 780 800 780 ⟨2026, 1, 1⟩ (by decide) (by decide)
+example : alterspensionAufAntrag true 800 780 ⟨2026, 1, 1⟩ = some true :=
+  fsvg_alterspension_monoton true 780 800 780 ⟨2026, 1, 1⟩ (by decide) (by decide)
 
-/-- § 20d Z 2 lit b: Berufsunfähigkeitspension als Besondere Pensionsleistung. Sie setzt eine Anwartschaft voraus und die
+/-- § 20d Z 2 lit b: Anspruch auf Berufsunfähigkeitspension als Besondere Pensionsleistung; ausgezahlt wird nur auf Antrag
+    (OGH 10 ObS 18/23d). Sie setzt eine Anwartschaft voraus und die
     Anspruchsvoraussetzungen der Erwerbsunfähigkeitspension nach dem GSVG (`gsvg`). Der „wobei“-Satz ändert nur eines:
     Tritt die Erwerbsunfähigkeit nach Vollendung des 50. Lebensjahres ein (`alterMonate` ≥ 600, Lesart: am Tag der
     Vollendung zählt schon), ist die Wartezeit 96 erworbene Beitragsmonate. Darunter gelten die Voraussetzungen des GSVG
@@ -208,7 +226,7 @@ example : alterspension true 800 780 ⟨2026, 1, 1⟩ = some true :=
     (**Lesart:** der Entfall gilt auch für die 96 Monate). `none` für Stichtage vor dem 1. Februar 2014 (dort galt das
     Statut des Pensionsfonds).
     @key 10008423/p20d/z2 -/
-def bu (anwartschaft : Bool) (gsvg : Wertung) (alterMonate beitragsmonate : Nat) (stichtag : Datum)
+def buAufAntrag (anwartschaft : Bool) (gsvg : Wertung) (alterMonate beitragsmonate : Nat) (stichtag : Datum)
     (entfaellt : Wertung := .offen) : Option Wertung :=
   if Datum.lt stichtag leistungsbeginn then none
   else some (
@@ -220,23 +238,23 @@ def bu (anwartschaft : Bool) (gsvg : Wertung) (alterMonate beitragsmonate : Nat)
     Wartezeit nein, mit 96 ja; mit Entfall auch bei 0 Monaten ja; ist der Entfall offen, bleibt es offen; mit 599 Monaten
     Alter entscheiden allein die GSVG-Voraussetzungen. -/
 theorem bu_wartezeit_grenze :
-    bu true .ja 600 95 ⟨2026, 1, 1⟩ .nein = some .nein ∧ bu true .ja 600 96 ⟨2026, 1, 1⟩ .nein = some .ja ∧
-    bu true .ja 600 0 ⟨2026, 1, 1⟩ .ja = some .ja ∧ bu true .ja 600 95 ⟨2026, 1, 1⟩ = some .offen ∧
-    bu true .ja 599 0 ⟨2026, 1, 1⟩ .nein = some .ja ∧ bu true .nein 599 200 ⟨2026, 1, 1⟩ = some .nein ∧
-    bu false .ja 600 200 ⟨2026, 1, 1⟩ = some .nein ∧ bu true .offen 600 96 ⟨2026, 1, 1⟩ = some .offen ∧
-    bu true .ja 600 96 ⟨2014, 2, 1⟩ = some .ja ∧ bu true .ja 600 96 ⟨2014, 1, 31⟩ = none := by decide
+    buAufAntrag true .ja 600 95 ⟨2026, 1, 1⟩ .nein = some .nein ∧ buAufAntrag true .ja 600 96 ⟨2026, 1, 1⟩ .nein = some .ja ∧
+    buAufAntrag true .ja 600 0 ⟨2026, 1, 1⟩ .ja = some .ja ∧ buAufAntrag true .ja 600 95 ⟨2026, 1, 1⟩ = some .offen ∧
+    buAufAntrag true .ja 599 0 ⟨2026, 1, 1⟩ .nein = some .ja ∧ buAufAntrag true .nein 599 200 ⟨2026, 1, 1⟩ = some .nein ∧
+    buAufAntrag false .ja 600 200 ⟨2026, 1, 1⟩ = some .nein ∧ buAufAntrag true .offen 600 96 ⟨2026, 1, 1⟩ = some .offen ∧
+    buAufAntrag true .ja 600 96 ⟨2014, 2, 1⟩ = some .ja ∧ buAufAntrag true .ja 600 96 ⟨2014, 1, 31⟩ = none := by decide
 
 
 /-- § 20d Z 2 lit b: Ohne Anwartschaft gibt es die Besondere Pensionsleistung in keinem Fall (für alle Eingaben). -/
 theorem bu_ohne_anwartschaft (g e : Wertung) (a m : Nat) (s : Datum) (h : Datum.lt s leistungsbeginn = false) :
-    bu false g a m s e = some .nein := by
-  simp [bu, h]
+    buAufAntrag false g a m s e = some .nein := by
+  simp [buAufAntrag, h]
 
-example : bu false .ja 700 300 ⟨2026, 1, 1⟩ .ja = some .nein :=
+example : buAufAntrag false .ja 700 300 ⟨2026, 1, 1⟩ .ja = some .nein :=
   bu_ohne_anwartschaft .ja .ja 700 300 _ (by decide)
 
 /-- § 20d Z 1 lit f: Die im Bescheid ausgewiesene Mindestpension bei Berufsunfähigkeit kommt nur in Betracht, wenn ein
-    Anspruch auf die Berufsunfähigkeitspension besteht (`anspruch`, siehe `bu`) und die Berufsbefugnis als Ziviltechniker
+    Anspruch auf die Berufsunfähigkeitspension besteht (`anspruch`, siehe `buAufAntrag`) und die Berufsbefugnis als Ziviltechniker
     zum Stichtag aufrecht ist. Ergebnis: der ausgewiesene Betrag in Cent **vor** der Anrechnung nach § 29 Abs 5 des
     Statuts (nicht gerechnet), `none`, wenn eine Voraussetzung fehlt oder der Bescheid keine ausweist.
     @key 10008423/p20d/z1/litf -/
@@ -312,18 +330,16 @@ inductive Geltung where
   | pflicht
   /-- Beitragszeit einer freiwilligen Versicherung nach dem FSVG. -/
   | freiwillige
-  /-- Zählt für diesen Zweck nicht nach Abs 3 (Alterspensionsbezieher nach § 20c). -/
+  /-- Zählt für diesen Zweck nicht nach Abs 3: Alterspensionsbezieher nach § 20c oder ein Zweck, den Abs 3 nicht nennt. -/
   | keineNachAbs3
-  /-- Abs 3 nennt diesen Zweck nicht. -/
-  | nichtGeregelt
   deriving DecidableEq, Repr
 
 /-- § 33 Abs 3: Gilt eine im Feststellungsbescheid festgestellte Zeit als Beitragszeit für den Zweck? Wer ausschließlich
-    eine Alterspension als Besondere Pensionsleistung nach § 20c bezieht, ist ausgenommen.
+    eine Alterspension als Besondere Pensionsleistung nach § 20c bezieht, ist ausgenommen. Die sechs Zwecke der Z 1 bis 6 sind
+    abschließend (OGH 10 ObS 71/18s); für andere Zwecke zählen die Zeiten nach Abs 3 nicht.
     @key 10008423/p33/abs3 -/
 def zeitGilt (nurAlterspension20c : Bool) (art : Zeitart) (zweck : Zweck) : Geltung :=
-  if nurAlterspension20c then .keineNachAbs3
-  else if zweck = .sonstiger then .nichtGeregelt
+  if nurAlterspension20c || zweck == .sonstiger then .keineNachAbs3
   else match art with
     | .verpflichtung => .pflicht
     | .freiwillig => .freiwillige
@@ -333,7 +349,7 @@ theorem zeitGilt_beispiele :
     zeitGilt false .verpflichtung .wartezeit = .pflicht ∧
     zeitGilt false .freiwillig .erwerbsunfaehigkeit = .freiwillige ∧
     zeitGilt true .verpflichtung .wartezeit = .keineNachAbs3 ∧
-    zeitGilt false .verpflichtung .sonstiger = .nichtGeregelt := by decide
+    zeitGilt false .verpflichtung .sonstiger = .keineNachAbs3 ∧ zeitGilt false .freiwillig .sonstiger = .keineNachAbs3 := by decide
 
 /-- § 33 Abs 3: Für die Bezieher ausschließlich einer Alterspension nach § 20c zählen die Zeiten für keinen Zweck (für jede
     Art und jeden Zweck). -/

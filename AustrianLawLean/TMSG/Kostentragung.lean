@@ -66,7 +66,8 @@ Lesarten und Annahmen:
 ## Rechtsprechung
 
 Abgefragt am 26. 12. 2026 (RIS), Norm `MSG Tir` mit §, beim `Vwgh` (nur Rechtssätze) und beim `Lvwg`: § 21 (0 und 1 Treffer; der Treffer
-ist nicht gelesen), §§ 40, 41 und 50 (je 0). Kein Rechtssatz.
+ist nicht gelesen), §§ 40, 41 und 50 (je 0). Kein Rechtssatz. Entscheidungstexte (26. Dezember 2026), Suchworte ‚Tiroler
+Mindestsicherungsgesetz‘: Justiz 8, VwGH 54, BVwG 7, LVwG 809 Treffer; nicht gelesen.
 
 ## Befunde
 
@@ -83,6 +84,7 @@ ist nicht gelesen), §§ 40, 41 und 50 (je 0). Kein Rechtssatz.
   jeweiligen Jahres“ auszuzahlen; welches Jahr gemeint ist, ist offen.
 * § 21 Abs 11: Zinsen für Teile eines Jahres (der Text nennt keine Zählweise).
 * § 40 Abs 1 bis 6, 8 (Einberufung), 9, 11 (Umlaufbeschluss, außer: keine Stimme gilt als Ablehnung), 12 bis 14.
+* § 41 Abs 2 letzter Satz („Solche Vereinbarungen sind zu befristen.“): ein Gebot ohne genannte Rechtsfolge, keine Rechnung.
 * § 41 Abs 3 (Pflichtinhalte der Vereinbarung) und Abs 4 (Förderungen), § 39 und § 48, § 50 Abs 1 bis 9, 11 und 12 (Verantwortliche,
   Datenarten, Übermittlungen) und die Datenschutz-Grundverordnung (Löschpflichten aus Art 17).
 
@@ -102,9 +104,11 @@ def p21gilt (stichtag : Datum) : Bool := Datum.le ⟨2026, 7, 1⟩ stichtag && D
 
 /-! ## § 21 Abs 3, 5 und 6: Beiträge der Gemeinden -/
 
-/-- § 21 Abs 5 Satz 1: 35 v. H. der vom Land nach Abs 3 zu tragenden Kosten, ohne die Kosten aus Vereinbarungen nach § 41 Abs 2. -/
+/-- § 21 Abs 5 Satz 1: 35 v. H. der vom Land nach Abs 3 zu tragenden Kosten, ohne die Kosten aus Vereinbarungen nach § 41 Abs 2. Die
+    Vereinbarungskosten sind Teil der Landeskosten; sind sie höher, ist die Eingabe unmöglich (`none`). -/
 def gemeindebeitrag (stichtag : Datum) (landeskosten vereinbarungskosten : Nat) : Option Nat :=
-  if !p21gilt stichtag then none else some ((landeskosten - vereinbarungskosten) * 35 / 100)
+  if !p21gilt stichtag || decide (landeskosten < vereinbarungskosten) then none
+  else some ((landeskosten - vereinbarungskosten) * 35 / 100)
 
 /-- § 21 Abs 6: 35 v. H. der Kosten für Asylberechtigte, die das Land zunächst zur Gänze trägt (auf alle Gemeinden aufzuteilen). -/
 def asylbeitrag (stichtag : Datum) (asylkosten : Nat) : Option Nat :=
@@ -233,12 +237,7 @@ def widerrufPflicht (stichtag : Datum) (bestelltesMitglied : Bool) (versaeumtInF
   if !Datum.le ⟨2024, 1, 1⟩ stichtag then none
   else some (if bestelltesMitglied ∧ 3 ≤ versaeumtInFolge then ja else offen)
 
-/-! ## §§ 41 und 50 -/
-
-/-- § 41 Abs 2: Eine Vereinbarung mit einem Leistungserbringer muss befristet sein; unbefristet widerspricht sie dem Gesetz. Ob sie
-    deshalb unwirksam ist, sagt der Text nicht. -/
-def befristungEingehalten (stichtag : Datum) (befristet : Bool) : Option Bool :=
-  if !Datum.le ⟨2017, 7, 1⟩ stichtag then none else some befristet
+/-! ## § 50 -/
 
 /-- § 50 Abs 10: letzter Tag, bis zu dem zu löschen ist: sieben Jahre nach dem Ende. -/
 def loeschungSpaetestens (ende : Datum) : Datum := Datum.plusJahre ende 7
@@ -338,7 +337,8 @@ theorem enthaltung_zaehlt_als_nein :
     abstimmung ⟨2027, 1, 1⟩ true true 8 9 true = some .unmoeglich ∧ abstimmung ⟨2023, 12, 31⟩ true true 8 5 true = none := by
   decide
 
-example : gemeindebeitrag ⟨2027, 1, 1⟩ 100000000 20000000 = some 28000000 ∧ gemeindebeitrag ⟨2029, 1, 1⟩ 100 0 = none ∧
+example : gemeindebeitrag ⟨2027, 1, 1⟩ 100 101 = none ∧ gemeindebeitrag ⟨2027, 1, 1⟩ 100 100 = some 0 ∧
+    gemeindebeitrag ⟨2027, 1, 1⟩ 100000000 20000000 = some 28000000 ∧ gemeindebeitrag ⟨2029, 1, 1⟩ 100 0 = none ∧
     gemeindebeitrag ⟨2026, 6, 30⟩ 100 0 = none ∧ asylbeitrag ⟨2028, 12, 31⟩ 10000 = some 3500 ∧ asylbeitrag ⟨2029, 1, 1⟩ 1 = none := by
   decide +kernel
 example : finanzkraftMal100 ⟨2027, 1, 1⟩ ⟨100, 200, 1000, 500, 80⟩ = some 201000 ∧
@@ -366,9 +366,7 @@ example : widerrufPflicht ⟨2027, 1, 1⟩ true 3 = some ja ∧ widerrufPflicht 
     abstimmung ⟨2027, 1, 1⟩ true true 1 1 true = some .nichtBeschlussfaehig ∧
     abstimmung ⟨2027, 1, 1⟩ true true 7 7 true = some .nichtBeschlussfaehig ∧
     abstimmung ⟨2027, 1, 1⟩ false true 15 15 true = some .nichtBeschlussfaehig ∧
-    abstimmung ⟨2027, 1, 1⟩ true false 15 15 false = some .nichtBeschlussfaehig ∧
-    befristungEingehalten ⟨2027, 1, 1⟩ true = some true ∧ befristungEingehalten ⟨2027, 1, 1⟩ false = some false ∧
-    befristungEingehalten ⟨2017, 6, 30⟩ true = none := by decide
+    abstimmung ⟨2027, 1, 1⟩ true false 15 15 false = some .nichtBeschlussfaehig := by decide
 example : loeschungSpaetestens ⟨2027, 3, 1⟩ = ⟨2034, 3, 1⟩ ∧ mussGeloeschtSein ⟨2020, 3, 1⟩ ⟨2027, 3, 1⟩ false = some offen ∧
     mussGeloeschtSein ⟨2020, 3, 1⟩ ⟨2027, 3, 2⟩ false = some ja ∧ mussGeloeschtSein ⟨2020, 3, 1⟩ ⟨2027, 3, 2⟩ true = some nein ∧
     mussGeloeschtSein ⟨2010, 1, 1⟩ ⟨2026, 6, 30⟩ false = none := by decide +kernel

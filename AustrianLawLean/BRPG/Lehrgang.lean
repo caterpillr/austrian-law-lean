@@ -53,7 +53,7 @@ abweichen (§ 11d, siehe `BRPG.Kommission.schuljahr2019`); dort geben die Fristf
 
 ## Rechtsprechung
 
-Abfrage am 26. Dezember 2026 (`BRPG 1997 §8` und `§8a`, VwGH, VfGH, LVwG): 0 Rechtssätze.
+Abfrage am 26. Dezember 2026 (`BRPG 1997 §8` und `§8a`, VwGH, VfGH, LVwG): 0 Rechtssätze. Entscheidungstexte: nur die in `BRPG.Widerspruch` genannten Suchen; die Treffer sind, soweit nicht dort genannt, nicht gelesen.
 
 ## Annahmen
 
@@ -271,7 +271,7 @@ def anerkennungWirkt (ab bis : Datum) (planGeaendert : Bool) (tag : Datum) : Wer
     | .ja => .ja
     | _ => .offen
 
-theorem dauer_grenzen :
+theorem brpg_dauer_grenzen :
     dauerZulaessig ⟨2026, 9, 1⟩ ⟨2031, 8, 31⟩ = .ja ∧ dauerZulaessig ⟨2026, 9, 1⟩ ⟨2031, 9, 1⟩ = .offen ∧
     dauerZulaessig ⟨2026, 9, 1⟩ ⟨2031, 9, 2⟩ = .nein ∧
     anerkennungWirkt ⟨2026, 9, 1⟩ ⟨2031, 8, 31⟩ false ⟨2031, 8, 31⟩ = .ja ∧

@@ -111,6 +111,7 @@ import AustrianLawLean.StmkLBG.Angehoerige
 import AustrianLawLean.WKJHG.JungeErwachsene
 import AustrianLawLean.StKJHG.JungeErwachsene
 import AustrianLawLean.TKJHG.JungeErwachsene
+import AustrianLawLean.TMSG.Verfahren
 import AustrianLawLean.KKJHG.JungeErwachsene
 
 /-!
@@ -120,7 +121,7 @@ Fassung: RIS, geltende Fassungen am 25. Dezember 2026 (Dokumentnummern der heran
 unverändert; Stichtag: § 223 Abs 2 ASVG, `NOR40134256`). Die Zeilen zu Kindergartenpflicht, Ausgehzeiten, Übernachten, Tieren,
 Hunden, Bestattung und Jugendhilfe sind am 26. Dezember 2026 gegen den Stand abgeglichen (unverändert). Die Zeilen zu
 Schulstartgeld, eigenem Antrag auf Familienbeihilfe, Online-Einwilligung, Aufenthaltstitel und Deutschnachweis sind am
-26. Dezember 2026 am RIS-Text gelesen (FLAG §§ 8 und 10, DSG § 4 `NOR40212006`, NAG §§ 19 und 21a `NOR40277981`). Die Wortlaute stehen in den jeweils importierten Modulen. Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+26. Dezember 2026 am RIS-Text gelesen (FLAG §§ 8 und 10, DSG § 4 `NOR40212006`, NAG §§ 19 und 21a `NOR40277981`; TMSG § 29 `LTI40039855`). Die Wortlaute stehen in den jeweils importierten Modulen. Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Jede Zeile der Tabelle „Altersgrenzen“ der Webseite ist ein Wert von `Zeile`. Das Alter steht einmal (`alter`), der Zeitpunkt einmal
 (`beginn`); zu jeder Zeile beweist ein Satz, dass die Fachfunktion des jeweiligen Moduls genau an diesem Alter wechselt (`wirkt_ab`
@@ -207,6 +208,7 @@ inductive Zeile
   | schutzUnmuendige
   | alleinflugSegel
   | verfahrenSelbst
+  | mindestsicherungTirol
   | abstammungAuskunft
   | idAustria
   | piercing
@@ -355,6 +357,7 @@ def alter : Zeile → Nat
   | .schutzUnmuendige => 14
   | .alleinflugSegel => 14
   | .verfahrenSelbst => 14
+  | .mindestsicherungTirol => 14
   | .abstammungAuskunft => 14
   | .idAustria => 14
   | .piercing => 14
@@ -553,7 +556,7 @@ def nurAlter : Zeile → Bool
   | .ungeboren | .kindergartenpflicht | .schulbeginn | .grundwehrdienstEnde | .behandlung | .schutz207b | .wehrpflicht | .schulpflichtEnde | .ausbildungspflichtEnde
   | .alkohol | .waehlenEU | .waehlenLandtag | .gemeindeWaehlen | .gemeindeWaehlbar | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
   | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte
-  | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radfahrausweis | .pflegeSpital | .radAllein | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .betriebsratWaehlbar | .gewerbe | .beamte | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung => false
+  | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radfahrausweis | .pflegeSpital | .radAllein | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .betriebsratWaehlbar | .gewerbe | .beamte | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung => false
   | _ => true
 
 /-- Ein Kind im Alter `n` in Ausbildung, ohne Hochschule. -/
@@ -769,7 +772,7 @@ def alleZeilen : List Zeile :=
    .fingerabdruck, .radAllein, .feuerwerkF1, .pflegeKind, .radhelm, .leichteArbeit, .eigenesGeld, .dienstvertrag,
    .notarTestament, .religionSelbst, .behandlung, .deliktsfaehig, .strafmuendig, .verwaltungsstraf, .passSelbst,
    .onlineEinwilligung, .aufenthaltstitelAusfolgung, .deutschVorZuzug,
-   .schutzUnmuendige, .alleinflugSegel, .verfahrenSelbst, .abstammungAuskunft, .idAustria, .piercing, .kindersitz,
+   .schutzUnmuendige, .alleinflugSegel, .verfahrenSelbst, .mindestsicherungTirol, .abstammungAuskunft, .idAustria, .piercing, .kindersitz,
    .staatsbuergerschaft, .ebikeHelm, .moped, .jugendlich, .schulpflichtEnde, .paragleiter, .feuerwehr,
    .integrationskurs, .waehlenNR, .waehlenEU, .waehlenLandtag, .gemeindeWaehlen, .motorradA1, .traktor,
    .vergehenPrivileg, .schutz207b, .alkohol, .segelschein, .fernpilot, .jagdkarte, .tattoo, .schoenheit, .feuerwerkF2,
@@ -820,7 +823,7 @@ def zeilenIn (a : Abschnitt) : List Zeile := alleZeilen.filter fun z => abschnit
 theorem anzahl_bis13 : (zeilenIn .bis13).length = 19 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_mit14 : (zeilenIn .mit14).length = 21 := by decide +kernel
+theorem anzahl_mit14 : (zeilenIn .mit14).length = 22 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
 theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 34 := by decide +kernel
@@ -875,7 +878,7 @@ def thema : Zeile → Thema
   | .familienbeihilfeStufe | .familienbeihilfeSchulstart | .familienbeihilfeAntrag | .familienbeihilfeGrund | .mitversicherungOhneGrund | .unterhaltsvorschuss |
     .familienbeihilfeEnde | .familienbeihilfeBehindert | .arbeitslosUnter25 | .mitversicherungEnde |
     .waisenpensionEnde | .studienbeihilfe | .schulbeihilfe | .arbeitslos39 | .arbeitslos52 | .schwerarbeit |
-    .regelpensionFrauen | .korridor | .regelpensionMaenner | .beamteRuhestand => .geldPension
+    .regelpensionFrauen | .korridor | .regelpensionMaenner | .beamteRuhestand | .mindestsicherungTirol => .geldPension
 
 /-! ## Zeilen, die noch von anderem abhängen -/
 
@@ -1355,6 +1358,14 @@ theorem verfahren_ab (tag geb : Datum)
   · rename_i hf
     simp [hf]
   · simp at h
+
+/-- § 29 Abs 5 TMSG: Minderjährige, die nicht mit einem Erziehungsberechtigten im Haushalt leben und deren Obsorge nicht beim
+Kinder- und Jugendhilfeträger liegt, beantragen die Mindestsicherung genau ab 14 im eigenen Namen. -/
+theorem mindestsicherungTirol_ab (tag geb : Datum) (h : TMSG.Verfahren.ab TMSG.Verfahren.juli2017 tag = true)
+    (hm : Datum.vollendetAmAnfang geb tag 18 = false) :
+    TMSG.Verfahren.selbstantrag tag geb false false = some .jaImEigenenNamen ↔
+      Datum.vollendetAmAnfang geb tag (alter .mindestsicherungTirol) = true := by
+  cases h14 : Datum.vollendetAmAnfang geb tag 14 <;> simp [TMSG.Verfahren.selbstantrag, h, hm, h14, alter]
 
 /-- § 20 Abs 2 FMedG: Auskunft über die Spende ab 14. -/
 theorem abstammung_ab (g s : Datum) :

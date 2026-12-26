@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Tiroler Mindestsicherung: Zuständigkeit, Antrag, Entscheidung, Mitteilung und Strafen (§§ 27, 29 bis 33, 47 MSG Tir)
@@ -31,8 +32,9 @@ Zitate (wörtlich, Auszüge):
   „In diesem Fall kann die Erlassung eines Bescheides innerhalb eines Jahres vom Tag der Mitteilung der Entscheidung an verlangt
   werden.“
 * **§ 30 Abs 5:** „Über die Feststellung des Ruhens von Grundleistungen nach § 19a ist ein Bescheid nur zu erlassen, wenn der
-  Mindestsicherungsbezieher dies begehrt.“; „Über die Feststellung des Erlöschens von Grundleistungen nach § 19a ist ein Bescheid
-  jedenfalls zu erlassen.“
+  Mindestsicherungsbezieher dies begehrt. Abs. 2 zweiter, dritter und vierter Satz gilt sinngemäß.“; „Über die Feststellung des
+  Erlöschens von Grundleistungen nach § 19a ist ein Bescheid jedenfalls zu erlassen.“ Damit gelten beim Ruhen auch die Jahresfrist für
+  das Verlangen und die Schriftform (`verlangenEnde`, `bescheidRuhen`).
 * **§ 31:** „In Verfahren über die Gewährung von Leistungen der Mindestsicherung ist ein Beschwerdeverzicht nicht zulässig.“;
   „Auch im Fall der Erhebung einer Beschwerde durch den Antragsteller ist die bescheidmäßig zuerkannte Leistung vorläufig zu
   erbringen.“
@@ -62,8 +64,15 @@ Lesarten und Annahmen:
 * § 32: Den Beginn der zwei Wochen nennt das Gesetz nicht; das Modell zählt ab dem Tag der Änderung (Lesart; Gegenlesart: ab
   Kenntnis). Die Regel der Verschiebung ist ein Parameter (`Fristende.Regel`): Für die privatrechtlich gewährten Leistungen (§ 4 Abs 4)
   käme die Zivilregel in Betracht, für den Verwaltungsweg § 33 AVG.
-* Fristen, die in die Unterbrechung vom 22. März bis 30. April 2020 (COVID-19) reichen (§§ 30 Abs 2 und 32), werden nicht gerechnet
-  (`none`): Ob und wie die Unterbrechung auf sie wirkt, ist nicht gelesen.
+* Frühjahr 2020 (§§ 30 Abs 2 und 5, § 32): Die verfahrensrechtlichen COVID-19-Regeln (Verwaltungsrechtliches COVID-19-Begleitgesetz, § 1
+  `NOR40222502`: in anhängigen Verwaltungsverfahren werden Fristen bis 30. April 2020 unterbrochen und beginnen am 1. Mai neu; § 2
+  Abs 1 Z 1 `NOR40222503`: die Zeit vom 22. März bis 30. April wird in die Frist für verfahrenseinleitende Anträge nicht eingerechnet)
+  können diese Fristen erfassen oder auch nicht. Ob das Verlangen nach § 30 Abs 2 ein solcher Antrag oder eine Frist in einem
+  anhängigen Verfahren ist und ob die Anzeigepflicht nach § 32 überhaupt darunter fällt, entscheidet das Modell nicht: Endet die
+  Frist (mit Verschiebung) am 22. März 2020 oder später und beginnt sie spätestens am 30. April, liegt das Ende zwischen dem
+  gewöhnlichen Ende und dem nach § 1 Abs 1 neu gerechneten (Jahresfrist ab 1. Mai 2020, zwei Wochen ab 1. Mai 2020); dazwischen
+  ist die Antwort `offen`. Das Ende nach § 2 liegt nie später. Ein Ausspruch der Behörde nach § 1 Abs 2 (keine Unterbrechung) ist
+  nicht gerechnet. § 6 erstreckt die Regeln auf Verwaltungsgerichte.
 * §§ 30 und 32: Wird nach dem AVG gerechnet, zählt der Postlauf nicht in die Frist (§ 33 Abs 3 AVG). Als Tag einer Anzeige oder eines
   Verlangens ist der Tag der Übergabe an den Zustelldienst bzw. der elektronischen Versendung zu übergeben, bei persönlicher Abgabe
   der Tag der Abgabe, nicht der Tag des Einlangens.
@@ -80,8 +89,11 @@ gelesen. Gelesen:
   nicht.
 * VwGH 29. 9. 2022, Ra 2021/10/0170, ECLI:AT:VWGH:2022:RA2021100170.L02: ergeht zu § 20 Abs 1 (Rückerstattung) und gibt dabei die
   Anzeigepflicht binnen zwei Wochen wieder.
-* Zu § 31 findet sich beim LVwG Tirol ein Treffer zur aufschiebenden Wirkung bei Einstellung (LVwG-2026/23/0385-6); er ist hier nicht
-  ausgewertet.
+* Zu § 31 findet sich beim LVwG Tirol ein Treffer zur aufschiebenden Wirkung bei Einstellung (LVwG-2026/23/0385-6); er ist nicht
+  gelesen.
+
+Entscheidungstexte (26. Dezember 2026), Suchworte ‚Tiroler Mindestsicherungsgesetz‘: Justiz 8, VwGH 54, BVwG 7, LVwG 809 Treffer;
+nicht gelesen, ausgenommen die oben genannten.
 
 ## Spannungen
 
@@ -270,7 +282,9 @@ def bescheidAntrag (stichtag : Datum) (imVerwaltungsweg vollGewaehrt begehrt : B
   if !ab juli2017 stichtag || !imVerwaltungsweg then none
   else some (if !vollGewaehrt || begehrt then .zuErlassen else .nurAufBegehren)
 
-/-- § 30 Abs 5: Ruhen (`erloschen = false`) nur auf Begehren, Erlöschen jedenfalls. -/
+/-- § 30 Abs 5: Ruhen (`erloschen = false`) nur auf Begehren, Erlöschen jedenfalls. Beim Ruhen gilt Abs 2 zweiter bis vierter Satz
+    sinngemäß: Ohne Bescheid kann er innerhalb eines Jahres ab Mitteilung verlangt werden (`verlangenEnde`), Bescheide ergehen
+    schriftlich. -/
 def bescheidRuhen (stichtag : Datum) (erloschen begehrt : Bool) : Option Bescheidpflicht :=
   if !ab juli2017 stichtag then none
   else some (if erloschen || begehrt then .zuErlassen else .nurAufBegehren)
@@ -281,14 +295,22 @@ def bescheidRuhen (stichtag : Datum) (erloschen begehrt : Bool) : Option Beschei
 def bescheidAnpassung (stichtag : Datum) (verlangt : Bool) : Option Bescheidpflicht :=
   if !ab juli2017 stichtag || ab juli2026 stichtag then none else some (if verlangt then .zuErlassen else .nurAufBegehren)
 
-/-- Läuft eine Frist von `von` bis `bis` (rechnerisches Ende) in die Fristenunterbrechung der COVID-19-Gesetze vom 22. März bis 30. April
-    2020? Deren Wirkung ist nicht gerechnet; die Fristfunktionen sagen dann `none`. -/
-def covidBeruehrt (von bis : Datum) : Bool := Datum.le von ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ bis
+/-- Berührt eine Frist die Zeit der COVID-19-Regeln? `von` ist der Tag des Ereignisses, `ende` das gewöhnliche Fristende: ja, wenn sie
+    spätestens am 30. April 2020 beginnt und am 22. März 2020 noch offen ist (bei verschobenem Ende gilt der spätere Tag). -/
+def covidBeruehrt (von : Datum) (ende : Fristende.Ende) : Bool :=
+  Datum.le von Grundlagen.GrundverkehrFrist.covidEnde && decide (Grundlagen.GrundverkehrFrist.covidBeginn.toTag ≤ ende.spaet)
 
-/-- § 30 Abs 2 Satz 4: Bis wann nach einer Entscheidung ohne Bescheid die Erlassung verlangt werden kann (ein Jahr ab Mitteilung). -/
+/-- Die Unsicherheit aus dem Frühjahr 2020 (Kopf): Berührt die Frist diese Zeit, endet sie frühestens wie sonst und spätestens nach dem
+    ab 1. Mai 2020 neu gerechneten Ende `neu` (§ 1 Abs 1 COVID-19-VwBG). -/
+def mitCovid (von : Datum) (normal neu : Fristende.Ende) : Fristende.Ende :=
+  if covidBeruehrt von normal then Fristende.Ende.aus normal.frueh (max normal.spaet neu.spaet) else normal
+
+/-- § 30 Abs 2 Schlussteil Satz 2, für das Ruhen mit Abs 5: Bis wann nach einer Entscheidung ohne Bescheid die Erlassung verlangt werden
+    kann (ein Jahr ab Mitteilung). Frühjahr 2020: siehe Kopf. -/
 def verlangenEnde (mitteilung : Datum) : Option Fristende.Ende :=
-  if !ab juli2017 mitteilung || covidBeruehrt mitteilung (Datum.plusJahre mitteilung 1) then none
-  else some (Fristende.Regel.avg33.ende Fristende.argKalender (Datum.plusJahre mitteilung 1).toTag)
+  if !ab juli2017 mitteilung then none
+  else some (mitCovid mitteilung (Fristende.Regel.avg33.ende Fristende.argKalender (Datum.plusJahre mitteilung 1).toTag)
+    (Fristende.Regel.avg33.ende Fristende.argKalender (Datum.plusJahre Grundlagen.GrundverkehrFrist.covidNeubeginn 1).toTag))
 
 /-- § 31 Abs 1: Ein Beschwerdeverzicht im Verfahren über die Gewährung ist nie zulässig. -/
 def verzichtWirksam (stichtag : Datum) : Option Bool :=
@@ -306,8 +328,9 @@ def vorlaeufigZuErbringen (stichtag : Datum) (beschwerdeDesAntragstellers zuerka
     Modell rechnet ab dem übergebenen Tag, nach der Lesart der Änderung; wer die Gegenlesart (ab Kenntnis) vertritt, übergibt den Tag
     der Kenntnis (`anzeige_fristbeginn`). -/
 def anzeigeEnde (r : Fristende.Regel) (aenderung : Datum) : Option Fristende.Ende :=
-  if !ab ⟨2011, 1, 1⟩ aenderung || covidBeruehrt aenderung (Datum.ofTag (aenderung.toTag + 14)) then none
-  else some (r.ende Fristende.argKalender (aenderung.toTag + 14))
+  if !ab ⟨2011, 1, 1⟩ aenderung then none
+  else some (mitCovid aenderung (r.ende Fristende.argKalender (aenderung.toTag + 14))
+    (r.ende Fristende.argKalender (Grundlagen.GrundverkehrFrist.covidNeubeginn.toTag + 14)))
 
 /-- § 32: Ist die Anzeige rechtzeitig? `tag` ist der Tag der Aufgabe, der elektronischen Versendung oder der persönlichen Abgabe (§ 33
     Abs 3 AVG: der Postlauf zählt nicht), nicht der Tag des Einlangens. -/
@@ -396,14 +419,26 @@ theorem anzeige_randtage :
     anzeigeEnde .art5 ⟨2026, 12, 10⟩ = some (.am (Datum.toTag ⟨2026, 12, 24⟩)) ∧
     anzeigeRechtzeitig .avg33 ⟨2026, 12, 10⟩ ⟨2026, 12, 28⟩ = some ja ∧
     anzeigeRechtzeitig .avg33 ⟨2026, 12, 10⟩ ⟨2026, 12, 29⟩ = some nein ∧
-    anzeigeRechtzeitig .art5 ⟨2026, 12, 10⟩ ⟨2026, 12, 25⟩ = some nein ∧ anzeigeEnde .avg33 ⟨2010, 12, 31⟩ = none := by
+    anzeigeRechtzeitig .art5 ⟨2026, 12, 10⟩ ⟨2026, 12, 25⟩ = some nein ∧ anzeigeEnde .avg33 ⟨2010, 12, 31⟩ = none ∧
+    anzeigeEnde .avg33 ⟨2011, 1, 1⟩ ≠ none := by
   decide +kernel
 
-/-- § 30 Abs 2: ein Jahr ab Mitteilung (10. März 2027 → Freitag, 10. März 2028). -/
+/-- § 30 Abs 2: ein Jahr ab Mitteilung (10. März 2027 → Freitag, 10. März 2028). Ränder des Frühjahrs 2020: Mitteilung am 20. März
+    2019 (Ende Freitag, 20. März 2020) ist unberührt; Mitteilung am 21. März 2019 (Ende Samstag, 21. März, verschoben auf Montag, 23.) und
+    am 30. April 2020 sind berührt: offen bis Montag, 3. Mai 2021 (1. Mai 2021 ist Samstag und Feiertag). Mitteilung am 1. Mai 2020 ist
+    wieder unberührt. Dasselbe bei der Anzeige: Änderung am 6. März 2020 (Ende 20. März) unberührt, am 7. März (Ende 23. März) offen
+    bis Freitag, 15. Mai 2020. -/
 theorem verlangen_randtage :
     verlangenEnde ⟨2027, 3, 10⟩ = some (.am (Datum.toTag ⟨2028, 3, 10⟩)) ∧ verlangenEnde ⟨2017, 6, 30⟩ = none ∧
-    verlangenEnde ⟨2019, 3, 21⟩ ≠ none ∧ verlangenEnde ⟨2019, 3, 22⟩ = none ∧ verlangenEnde ⟨2020, 4, 30⟩ = none ∧
-    verlangenEnde ⟨2020, 5, 1⟩ ≠ none ∧ anzeigeEnde .avg33 ⟨2020, 3, 7⟩ ≠ none ∧ anzeigeEnde .avg33 ⟨2020, 3, 8⟩ = none := by
+    verlangenEnde ⟨2019, 3, 20⟩ = some (.am (Datum.toTag ⟨2020, 3, 20⟩)) ∧
+    verlangenEnde ⟨2019, 3, 21⟩ = some (.offen (Datum.toTag ⟨2020, 3, 23⟩) (Datum.toTag ⟨2021, 5, 3⟩)) ∧
+    verlangenEnde ⟨2020, 4, 30⟩ = some (.offen (Datum.toTag ⟨2021, 4, 30⟩) (Datum.toTag ⟨2021, 5, 3⟩)) ∧
+    verlangenEnde ⟨2020, 5, 1⟩ = some (.am (Datum.toTag ⟨2021, 5, 3⟩)) ∧
+    anzeigeEnde .avg33 ⟨2020, 3, 6⟩ = some (.am (Datum.toTag ⟨2020, 3, 20⟩)) ∧
+    anzeigeEnde .avg33 ⟨2020, 3, 7⟩ = some (.offen (Datum.toTag ⟨2020, 3, 23⟩) (Datum.toTag ⟨2020, 5, 15⟩)) ∧
+    anzeigeRechtzeitig .avg33 ⟨2020, 3, 7⟩ ⟨2020, 3, 23⟩ = some ja ∧
+    anzeigeRechtzeitig .avg33 ⟨2020, 3, 7⟩ ⟨2020, 3, 24⟩ = some offen ∧
+    anzeigeRechtzeitig .avg33 ⟨2020, 3, 7⟩ ⟨2020, 5, 16⟩ = some nein := by
   decide +kernel
 
 example : organ ⟨2027, 1, 1⟩ .grundleistung false = some .bezirksverwaltungsbehoerde ∧

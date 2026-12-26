@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.BRPG.Pruefung
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Berufsreifeprüfung: Widerspruch (§ 10 BRPG mit §§ 70, 71 SchUG)
@@ -39,10 +40,21 @@ der Entscheidung; vor dem 1. September 2000 gibt es nichts an. `zulaessigkeit` u
 Bekanntgaben ab 1. Jänner 2014 (`altesRecht`, `offen` davor). § 71 Abs 1 SchUG schloss E-Mail schon in der am
 1. Jänner 2014 geltenden Fassung aus (`NOR40150926`).
 
+## Frühjahr 2020
+
+Ob das Verwaltungsrechtliche COVID-19-Begleitgesetz (§ 1 `NOR40222502`, § 2 Abs 1 Z 1 `NOR40222503`) die Widerspruchsfrist
+erfasst, ist offen: § 1 Abs 1 betrifft Fristen in anhängigen Verfahren der Verwaltungsbehörden, für die die
+Verwaltungsverfahrensgesetze gelten (für Organe, die keine Schulbehörden sind, schließt § 70 Abs 1 SchUG das AVG aus), § 2 Abs 1 Z 1
+verfahrenseinleitende Anträge nach § 13 Abs 8 AVG. Endet die Frist sonst am 22. März 2020 oder später und beginnt sie spätestens
+am 30. April, ist ein Widerspruch nach dem gewöhnlichen Ende bis zum ab 1. Mai 2020 neu gerechneten Ende `offen` statt verspätet.
+§ 82m SchUG erlaubte Abweichungen von Fristen nur für das Schulunterrichtsgesetz, nicht für § 10 BRPG.
+
 ## Rechtsprechung
 
 Verwaltungsgericht (kein Höchstgericht; Anwendungen). Abfrage am 26. Dezember 2026 beim Bundesverwaltungsgericht
-(`ris.py judikatur "BRPG §10" --gericht Bvwg`); VwGH, VfGH und OGH zu § 10 BRPG: 0 Rechtssätze.
+(`ris.py judikatur "BRPG §10" --gericht Bvwg`); VwGH, VfGH und OGH zu § 10 BRPG: 0 Rechtssätze. Entscheidungstexte: Justiz
+‚Berufsreifeprüfung‘ 17, VwGH ‚Berufsreifeprüfung Widerspruch‘ 5, BVwG ‚Berufsreifeprüfung Widerspruch Frist‘ 42, LVwG
+‚Berufsreifeprüfung‘ 5 Treffer (davon LVwG-2025/13/0450-2 aus Tirol); gelesen sind nur die unten genannten.
 
 * **BVwG W227 2221233-2** (6. 8. 2019, `ECLI:AT:BVWG:2019:W227.2221233.2.00`): Fristberechnung nach § 74 SchUG; die
   Kommission verkündete die Ergebnisse mündlich am 6. und 26. Juni 2018, die Frist endete am 20. Juni und am 10. Juli
@@ -179,19 +191,27 @@ def Bekanntgabe.tag : Bekanntgabe → Datum
   | .schriftlich z => z
   | .beides v _ => v
 
+/-- Frühjahr 2020 (Kopf): Wäre das Ergebnis ‚verspätet‘ und berührt die ab `beginn` laufende Frist die Zeit vom 22. März bis
+    30. April 2020, ist bis zum Ende einer am 1. Mai 2020 neu begonnenen Zwei-Wochen-Frist `offen`. -/
+def fruehjahr2020 (beginn tag : Datum) (w : Wertung) : Wertung :=
+  if w = .nein ∧ Datum.le beginn GrundverkehrFrist.covidEnde ∧ GrundverkehrFrist.covidBeginn.toTag ≤ (fristende beginn).spaet ∧
+      (fristende GrundverkehrFrist.covidNeubeginn).rechtzeitig (Datum.toTag tag) ≠ .nein
+  then .offen else w
+
 /-- Ist ein Antrag mit dem maßgeblichen Tag `tag` (Einlangen bei der Kommission bzw. Aufgabe zur Post an sie, Annahme 2)
     rechtzeitig? Für Bekanntgaben vor dem 1. Jänner 2014 (noch kein Widerspruch) macht das Modell keine Angabe. -/
 def rechtzeitig (b : Bekanntgabe) (tag : Datum) : Wertung :=
   if Datum.lt b.tag ⟨2014, 1, 1⟩ then .offen else
   match b with
-  | .muendlich v true => (fristende v).rechtzeitig (Datum.toTag tag)
+  | .muendlich v true => fruehjahr2020 v tag ((fristende v).rechtzeitig (Datum.toTag tag))
   | .muendlich v false => if (fristende v).rechtzeitig (Datum.toTag tag) = .ja then .ja else .offen
-  | .schriftlich z => (fristende z).rechtzeitig (Datum.toTag tag)
+  | .schriftlich z => fruehjahr2020 z tag ((fristende z).rechtzeitig (Datum.toTag tag))
   | .beides v z =>
-    if (fristende v).spaet < Datum.toTag z then
-      if (fristende v).rechtzeitig (Datum.toTag tag) = .ja then .ja
-      else if (fristende z).rechtzeitig (Datum.toTag tag) = .nein then .nein else .offen
-    else (fristende z).rechtzeitig (Datum.toTag tag)
+    fruehjahr2020 z tag
+      (if (fristende v).spaet < Datum.toTag z then
+        if (fristende v).rechtzeitig (Datum.toTag tag) = .ja then .ja
+        else if (fristende z).rechtzeitig (Datum.toTag tag) = .nein then .nein else .offen
+      else (fristende z).rechtzeitig (Datum.toTag tag))
 
 /-- **Das Ende liegt nie früher als zwei Wochen nach dem Beginn** (die Verschiebung verlängert nur). -/
 theorem fristende_frueh_nie (b : Datum) : Datum.toTag b + 14 ≤ (fristende b).frueh := by
@@ -260,6 +280,33 @@ theorem ohne_belehrung_nie_verspaetet (v t : Datum) : rechtzeitig (.muendlich v 
   simp only [rechtzeitig]; split <;> (try split) <;> simp
 
 example : rechtzeitig (.muendlich ⟨2020, 7, 7⟩ false) ⟨2020, 9, 15⟩ = .offen := by decide +kernel
+
+/-- **Frühjahr 2020, beide Ränder:** Verkündet (mit Belehrung) am Montag, 16. März 2020: gewöhnliches Ende Montag, 30. März; vom 31.
+    März bis Freitag, 15. Mai offen, am 16. Mai verspätet. Verkündet am Freitag, 6. März 2020 endet die Frist am 20. März und bleibt
+    unberührt; verkündet am 1. Mai 2020 ebenfalls. -/
+theorem fruehjahr_2020_raender :
+    rechtzeitig (.muendlich ⟨2020, 3, 16⟩ true) ⟨2020, 3, 30⟩ = .ja ∧
+    rechtzeitig (.muendlich ⟨2020, 3, 16⟩ true) ⟨2020, 3, 31⟩ = .offen ∧
+    rechtzeitig (.muendlich ⟨2020, 3, 16⟩ true) ⟨2020, 5, 15⟩ = .offen ∧
+    rechtzeitig (.muendlich ⟨2020, 3, 16⟩ true) ⟨2020, 5, 16⟩ = .nein ∧
+    rechtzeitig (.schriftlich ⟨2020, 3, 6⟩) ⟨2020, 3, 21⟩ = .nein ∧
+    rechtzeitig (.schriftlich ⟨2020, 3, 8⟩) ⟨2020, 3, 24⟩ = .offen ∧
+    rechtzeitig (.schriftlich ⟨2020, 4, 30⟩) ⟨2020, 5, 15⟩ = .offen ∧
+    rechtzeitig (.schriftlich ⟨2020, 5, 1⟩) ⟨2020, 5, 18⟩ = .nein := by
+  decide +kernel
+
+/-- **Erst mündlich, dann schriftlich** (Bekanntgabe am 1. März 2027, Frist bis 15. März): Kommt die Ausfertigung erst nach Ablauf
+    (1. April, Frist bis 15. April), ist innerhalb der ersten Frist `ja`, dazwischen `offen`, danach `nein`; kommt sie noch am letzten
+    Tag der ersten Frist, zählt sie allein. Frühjahr 2020: Eine Ausfertigung vom 6. März 2020 bleibt unberührt. Vor 2014 keine
+    Angabe. -/
+theorem beides_raender :
+    rechtzeitig (.beides ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩) ⟨2027, 3, 15⟩ = .ja ∧
+    rechtzeitig (.beides ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩) ⟨2027, 3, 20⟩ = .offen ∧
+    rechtzeitig (.beides ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩) ⟨2027, 4, 16⟩ = .nein ∧
+    rechtzeitig (.beides ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩) ⟨2027, 3, 29⟩ = .ja ∧
+    rechtzeitig (.beides ⟨2020, 3, 6⟩ ⟨2020, 3, 6⟩) ⟨2020, 3, 23⟩ = .nein ∧
+    rechtzeitig (.schriftlich ⟨2013, 12, 31⟩) ⟨2014, 1, 2⟩ = .offen := by
+  decide +kernel
 
 /-- Jeder Ausgang der Prüfung wird erreicht. Verkündet am Montag, 1. März 2027: letzter Tag ist der 15. März. -/
 theorem zulaessigkeit_ausgaenge :

@@ -51,7 +51,8 @@ unverändert. § 25 gilt seit 1. August 1996, § 27 seit 1. Jänner 1998 bzw. 20
 ## Rechtsprechung
 
 VwGH, Justiz und VfGH, Abfragen `ris.py judikatur` zu `"FSVG §4"`, `"FSVG §12"`, `"FSVG §18"`, `"FSVG §25"`,
-`"FSVG §27"`, `"FSVG §33"` (26. Dezember 2026): keine Rechtssätze.
+`"FSVG §27"`, `"FSVG §33"` (26. Dezember 2026): keine Rechtssätze. Entscheidungstexte (ebenfalls 26. Dezember 2026): Justiz
+‚§ 20d FSVG‘ 2, VwGH ‚§ 17 FSVG‘ 72, BVwG ‚FSVG Ziviltechniker‘ 40 Treffer; zu den §§ 17, 18, 25 und 27 nicht gelesen.
 
 ## Spannungen
 
@@ -71,6 +72,11 @@ VwGH, Justiz und VfGH, Abfragen `ris.py judikatur` zu `"FSVG §4"`, `"FSVG §12"
   ist das nicht abzulesen.
 * **Der alte § 16 wirkt fort (`alt16_z2_endet_mit_weiterversicherung`):** Wer 1997 wegen Weiterversicherung nach dem ASVG
   befreit war, bleibt es nur, solange diese Weiterversicherung besteht; die Befreiung wegen des Alters bleibt.
+
+**Frühjahr 2020:** Die Fristen der §§ 17 und 18 werden wie sonst gerechnet (Lesart): Die Meldung nach § 17 ist weder ein
+verfahrenseinleitender Antrag noch eine Frist in einem anhängigen Verwaltungsverfahren (Verwaltungsrechtliches COVID-19-Begleitgesetz,
+§§ 1 und 2), und die Kündigung nach § 18 ist eine privatrechtliche Erklärung gegenüber dem Versicherer (§ 2 1. COVID-19-JuBG betrifft
+nur Klagen, Anträge und Erklärungen bei Gericht).
 
 **Annahmen:** (1) Beträge in Cent, Rundung nicht geregelt: abgerundet (Lesart). (2) Der Aufwertungsfaktor nach § 47 GSVG
 ist eine Eingabe in Tausendstel. (3) Ob das 50. Lebensjahr vor dem 1. August 1996 vollendet war, ist eine Eingabe.
@@ -289,7 +295,7 @@ def aufloesung (ruecklageCent jahr : Nat) : Nat :=
   if 1 ≤ jahr ∧ jahr ≤ 5 then ruecklageCent * 20 / 100 else 0
 
 /-- § 18 Abs 2: Beispiele: je 200,00 Euro aus 1 000,00 Euro in den Jahren 1 bis 5, im Jahr 6 nichts. -/
-theorem aufloesung_beispiele :
+theorem fsvg_aufloesung_beispiele :
     aufloesung 100000 1 = 20000 ∧ aufloesung 100000 5 = 20000 ∧ aufloesung 100000 6 = 0 ∧ aufloesung 100000 0 = 0 := by
   decide
 

@@ -45,14 +45,16 @@ alt, `NOR40100904`; `terminOrgan`). Die übrigen Regeln sind nach der geltenden 
 
 **Schuljahr 2019/2020:** § 11d (`NOR40221380`, BGBl. I Nr. 13/2020, außer Kraft seit BGBl. I Nr. 2/2026) erlaubte dem Bundesminister, für dieses
 Schuljahr durch Verordnung Ausnahmen von den §§ 5, 6 und 8a zu regeln (Kommissionen, Termine, Prüfungsvorgang). Die
-Verordnung ist nicht gelesen: `terminOrgan` gibt für diese Zeit nichts an (`schuljahr2019`); `uebertragbar` und
-`vorsitz` berücksichtigen sie nicht.
+Verordnung über die abschließenden Prüfungen im Schuljahr 2019/20 (BGBl. II Nr. 167/2020) regelt den Haupttermin; ihr § 5 Abs 4
+erklärt für die Prüfungskommissionen der Berufsreifeprüfung § 5 des Gesetzes für anwendbar, § 6 setzt eigene Termine. Spätere
+Änderungen dieser Verordnung sind nicht gelesen. Das Modell gibt für das Schuljahr 2019/2020 bei `terminOrgan`, `uebertragbar` und
+`vorsitz` nichts an (`schuljahr2019`).
 
 ## Rechtsprechung
 
-Abfrage am 26. Dezember 2026 (`BRPG 1997` §§ 4 bis 7): keine Höchstgerichtsentscheidung. **BVwG W111 2311459-2**
+Abfrage am 26. Dezember 2026 (`BRPG 1997` §§ 4 bis 7): keine Rechtssätze der Höchstgerichte. **BVwG W111 2311459-2**
 (8. 7. 2025, `ECLI:AT:BVWG:2025:W111.2311459.2.00`, Verwaltungsgericht) betraf den Rechtsweg gegen eine Ablehnung der
-Zulassung; im Modell nicht ausgewertet.
+Zulassung; im Modell nicht ausgewertet. Entscheidungstexte: nur die in `BRPG.Widerspruch` genannten Suchen; die Treffer sind, soweit nicht dort genannt, nicht gelesen.
 
 ## Befunde
 
@@ -189,39 +191,50 @@ inductive Uebertragender where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 5 Abs 2 Satz 2: Darf diese Person die Vorsitzführung an einen Lehrer der Schule übertragen? Der Clusterleiter erst
-    seit 1. September 2018 und nur bei Schulen im Cluster. -/
-def uebertragbar (stichtag : Datum) (wer : Uebertragender) (schuleImCluster anLehrerDerSchule : Bool) : Bool :=
-  anLehrerDerSchule &&
-  match wer with
-  | .schulleiter => true
-  | .clusterleiter => schuleImCluster && Datum.le ⟨2018, 9, 1⟩ stichtag
-  | .andere => false
-
-/-- § 5 Abs 2: Vorsitz für eine Teilprüfung. -/
-def vorsitz (imRahmenDerReifepruefung uebertragen : Bool) : Vorsitz :=
-  if imRahmenDerReifepruefung then .reifevorsitzender
-  else if uebertragen then .uebertragenerLehrer else .schulleiter
-
-/-- Im Rahmen der Reifeprüfung geht deren Vorsitz vor, auch nach einer Übertragung (ausgewiesen: entfaltet `vorsitz`). -/
-theorem reife_vorsitz (u : Bool) : vorsitz true u = .reifevorsitzender := rfl
-
-example : vorsitz false false = .schulleiter ∧ vorsitz false true = .uebertragenerLehrer := by decide
-
-theorem uebertragbar_grenzen :
-    uebertragbar ⟨2026, 12, 26⟩ .schulleiter false true = true ∧
-    uebertragbar ⟨2026, 12, 26⟩ .schulleiter false false = false ∧
-    uebertragbar ⟨2018, 9, 1⟩ .clusterleiter true true = true ∧
-    uebertragbar ⟨2018, 8, 31⟩ .clusterleiter true true = false ∧
-    uebertragbar ⟨2026, 12, 26⟩ .clusterleiter false true = false ∧
-    uebertragbar ⟨2026, 12, 26⟩ .andere true true = false := by decide
-
-/-! ## Wer die Termine der Klausurarbeiten festlegt (§ 6 Abs 1) -/
+/-! ## Schuljahr 2019/2020 (§ 11d) -/
 
 /-- § 11d (außer Kraft): Liegt der Tag im Schuljahr 2019/2020, für das eine Verordnung von den §§ 5, 6 und 8a abweichen
     konnte? Vom 2. September 2019 bis 13. September 2020: der früheste Beginn dieses und der späteste Beginn des nächsten
     Schuljahres (erster bzw. zweiter Montag im September, je nach Bundesland). -/
 def schuljahr2019 (tag : Datum) : Bool := Datum.le ⟨2019, 9, 2⟩ tag && Datum.lt tag ⟨2020, 9, 14⟩
+
+/-! ## Vorsitzführung (§ 5 Abs 2) -/
+
+/-- § 5 Abs 2 Satz 2: Darf diese Person am `stichtag` die Vorsitzführung an einen Lehrer der Schule übertragen? Der Clusterleiter erst
+    seit 1. September 2018 und nur bei Schulen im Cluster. `none` im Schuljahr 2019/2020 (§ 11d). -/
+def uebertragbar (stichtag : Datum) (wer : Uebertragender) (schuleImCluster anLehrerDerSchule : Bool) : Option Bool :=
+  if schuljahr2019 stichtag then none
+  else some (anLehrerDerSchule &&
+    match wer with
+    | .schulleiter => true
+    | .clusterleiter => schuleImCluster && Datum.le ⟨2018, 9, 1⟩ stichtag
+    | .andere => false)
+
+/-- § 5 Abs 2: Vorsitz für eine Teilprüfung am `stichtag`. `none` im Schuljahr 2019/2020 (§ 11d). -/
+def vorsitz (stichtag : Datum) (imRahmenDerReifepruefung uebertragen : Bool) : Option Vorsitz :=
+  if schuljahr2019 stichtag then none
+  else some (if imRahmenDerReifepruefung then .reifevorsitzender
+    else if uebertragen then .uebertragenerLehrer else .schulleiter)
+
+/-- Außerhalb des Schuljahres 2019/2020 geht im Rahmen der Reifeprüfung deren Vorsitz vor, auch nach einer Übertragung. -/
+theorem reife_vorsitz (s : Datum) (u : Bool) (h : schuljahr2019 s = false) : vorsitz s true u = some .reifevorsitzender := by
+  simp [vorsitz, h]
+
+example : vorsitz ⟨2027, 1, 15⟩ false false = some .schulleiter ∧ vorsitz ⟨2027, 1, 15⟩ false true = some .uebertragenerLehrer ∧
+    vorsitz ⟨2019, 9, 1⟩ false false = some .schulleiter ∧ vorsitz ⟨2019, 9, 2⟩ false false = none ∧
+    vorsitz ⟨2020, 9, 13⟩ true false = none ∧ vorsitz ⟨2020, 9, 14⟩ false true = some .uebertragenerLehrer := by decide
+
+theorem uebertragbar_grenzen :
+    uebertragbar ⟨2026, 12, 26⟩ .schulleiter false true = some true ∧
+    uebertragbar ⟨2026, 12, 26⟩ .schulleiter false false = some false ∧
+    uebertragbar ⟨2018, 9, 1⟩ .clusterleiter true true = some true ∧
+    uebertragbar ⟨2018, 8, 31⟩ .clusterleiter true true = some false ∧
+    uebertragbar ⟨2026, 12, 26⟩ .clusterleiter false true = some false ∧
+    uebertragbar ⟨2026, 12, 26⟩ .andere true true = some false ∧
+    uebertragbar ⟨2020, 3, 16⟩ .schulleiter false true = none ∧
+    uebertragbar ⟨2019, 9, 1⟩ .schulleiter false true = some true := by decide
+
+/-! ## Wer die Termine der Klausurarbeiten festlegt (§ 6 Abs 1) -/
 
 inductive Terminorgan where
   | bundesminister

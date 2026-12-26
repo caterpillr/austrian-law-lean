@@ -51,6 +51,7 @@ Obergrenze auf § 9. § 17 hatte bis 31. März 2025 nicht den zweiten Satz des A
 LGBl. Nr. 38/2026 (1. Juli 2026) enthält keine Übergangsbestimmung (siehe `TMSG.Bemessung`, Geltungsbeginn).
 
 Lesarten und Annahmen:
+* § 8 Abs 2 regelt nur die erforderliche Überführung; für eine nicht erforderliche gibt das Modell keine Antwort (`ueberfuehrung`).
 * Beträge in ganzen Cent; Anteile werden abgerundet (das Gesetz regelt keine Rundung).
 * § 8 Abs 1: Der Wortlaut lässt offen, ob das Vermögen und die Beiträge Dritter zuerst von den tatsächlichen Kosten abgezogen und
   der Rest beim einfachen Begräbnis gedeckelt wird, oder ob zuerst gedeckelt und dann abgezogen wird. `bestattungskosten` gibt
@@ -79,6 +80,9 @@ nicht gelesen. Gelesen:
   Anspruch im Sinn des § 17 Abs 1.
 * VwGH 29. 3. 2017, Ro 2016/10/0041, ECLI:AT:VWGH:2017:RO2016100041.J02: Der Übergang nach § 24 betrifft nur das Verhältnis zwischen
   Drittem und Träger; der Anspruch auf Mindestsicherung bleibt unberührt.
+
+Entscheidungstexte (26. Dezember 2026), Suchworte ‚Tiroler Mindestsicherungsgesetz‘: Justiz 8, VwGH 54, BVwG 7, LVwG 809 Treffer; nicht
+gelesen, ausgenommen die oben genannten.
 
 ## Spannungen
 
@@ -167,9 +171,10 @@ def bestattungskosten (stichtag : Datum) (kosten gedeckt einfach : Nat) : Option
   if !ab stammfassung stichtag then none
   else some ⟨min kosten einfach - gedeckt, min (kosten - gedeckt) einfach⟩
 
-/-- § 8 Abs 2: Überführungskosten, soweit eine Überführung erforderlich ist, höchstens die Kosten eines einfachen Begräbnisses. -/
+/-- § 8 Abs 2: Überführungskosten, soweit eine Überführung erforderlich ist, höchstens die Kosten eines einfachen Begräbnisses. Über die
+    nicht erforderliche Überführung sagt Abs 2 nichts (`none`). -/
 def ueberfuehrung (stichtag : Datum) (erforderlich : Bool) (kosten einfach : Nat) : Option Nat :=
-  if !ab stammfassung stichtag then none else some (if erforderlich then min kosten einfach else 0)
+  if !ab stammfassung stichtag || !erforderlich then none else some (min kosten einfach)
 
 /-! ## § 10: Hilfe zur Erziehung und Erwerbsbefähigung -/
 
@@ -361,7 +366,7 @@ theorem uebergang_ab_einlangen (s e1 e2 t : Datum) (a w : Nat) (h1 : Datum.le e1
   simp only [h1, h2]
 
 /-- § 24 Abs 1: Es geht nie mehr über als die Aufwendungen. -/
-theorem uebergang_hoechstens (s t : Datum) (p v : Bool) (e : Option Datum) (a w n : Nat) (h : uebergang s p v e t a w = some n) :
+theorem tmsg_uebergang_hoechstens (s t : Datum) (p v : Bool) (e : Option Datum) (a w n : Nat) (h : uebergang s p v e t a w = some n) :
     n ≤ w ∧ n ≤ a := by
   unfold uebergang at h
   split at h
@@ -386,8 +391,9 @@ example : selbstbehalt ⟨2027, 1, 1⟩ true ja = some ja ∧ selbstbehalt ⟨20
     selbstbehalt ⟨2027, 1, 1⟩ false ja = some offen ∧ selbstbehalt ⟨2026, 6, 30⟩ true ja = none := by decide
 example : bestattungskosten ⟨2010, 12, 31⟩ 500000 0 400000 = none ∧ bestattungskosten ⟨2011, 1, 1⟩ 500000 0 400000 = some ⟨400000, 400000⟩ := by
   decide
-example : ueberfuehrung ⟨2027, 1, 1⟩ true 900000 400000 = some 400000 ∧ ueberfuehrung ⟨2027, 1, 1⟩ false 900000 400000 = some 0 ∧
-    ueberfuehrung ⟨2010, 12, 31⟩ true 1 1 = none := by decide
+example : ueberfuehrung ⟨2027, 1, 1⟩ true 900000 400000 = some 400000 ∧ ueberfuehrung ⟨2027, 1, 1⟩ false 900000 400000 = none ∧
+    ueberfuehrung ⟨2027, 1, 1⟩ true 300000 400000 = some 300000 ∧ ueberfuehrung ⟨2010, 12, 31⟩ true 1 1 = none ∧
+    ueberfuehrung ⟨2011, 1, 1⟩ true 1 2 = some 1 := by decide
 example : erziehungskosten ⟨2027, 1, 1⟩ 100000 30000 = some 70000 ∧ erziehungskosten ⟨2027, 1, 1⟩ 30000 100000 = some 0 ∧
     erziehungskosten ⟨2017, 3, 30⟩ 1 0 = none := by decide
 example : lohnzuschuss ⟨2027, 1, 1⟩ 200000 100000 1 = some 40000 ∧ lohnzuschuss ⟨2027, 1, 1⟩ 500000 100000 1 = some 75000 ∧
