@@ -124,6 +124,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 96 (16 Treffer), § 97 (0 T
 * **Verzicht nach § 232 Abs 2 AktG (§ 96 Abs 2):** Ob der Verzicht aller Gesellschafter aller beteiligten Gesellschaften neben § 100 Abs 1 auch die Übersendung nach § 97 Abs 1 entfallen lässt, sagt der Text nicht: `offen` (`verweisung96`).
 * **14 Tage (§ 97 Abs 1 Satz 2):** ‚Zwischen dem Tag der Aufgabe … und der Beschlußfassung muß mindestens ein Zeitraum von 14 Tagen liegen‘: als Differenz der Tage (Beschluss am 14. Tag, `Lesart97.differenz`, wie `UmgrStG.Gesellschaftsrecht.uebersendungRechtzeitig`) oder als 14 volle Tage dazwischen (`Lesart97.volleTage`). Beide rechnen (`beschlussRechtzeitigNach97`), zusammen `beschlussRechtzeitig97`; `frist97_samstag`, `frist97_feiertag`.
 * **Ende an einem freien Tag:** Ob die neun Monate des § 220 Abs 3 AktG und die Wartezeit des § 97 Abs 1 bei einem Ende am Samstag, Sonn- oder Feiertag verschoben werden, sagt der Text nicht (zur Rückrechnung als strittig bezeugt, siehe `UmgrStG.Gesellschaftsrecht`): offener Rahmen zwischen keiner Verschiebung und Art 5 EuFrÜb (`anmeldungEnde96`, `beschlussRechtzeitigNach97`). Die Meldefrist des § 226 AktG und die Zustimmungsfrist des § 99 Abs 6 sind Handlungen der Gläubiger und Gesellschafter: zwischen § 903 Satz 3 ABGB und Art 5 EuFrÜb wie § 55 (`meldefristEnde96`, `zustimmungsfristEnde99`).
+* **Neun Monate im Frühjahr 2020 (§ 2 1. COVID-19-JuBG, `NOR40221458`):** Die Zeit vom 22. März bis 30. April 2020 zählt nicht, wenn bei einem Gericht ein Antrag zu erheben oder eine Erklärung abzugeben ist. Ob die neun Monate des § 220 Abs 3 AktG, als Höchstalter der Bilanz formuliert, so eine Zeit sind, ist ungeklärt (keine Rechtsprechung gefunden): in den zusätzlichen Tagen `offen` (`anmeldungEnde96`, `schlussbilanz96_fruehjahr_2020`).
 * **Notariatsakt (§ 98 Satz 3):** Ob ein Notariatsakt über die Erklärungen der Gesellschafter die ‚notarielle Beurkundung‘ des Beschlusses ist, sagt der Satz nicht: `offen` (`form98`, wie § 49 Abs 1 nach dem Wortlaut).
 * **Zustimmungsrecht der Gesellschaft (§ 99 Abs 2):** ‚der Zustimmung dieses Gesellschafters‘ setzt ein Zustimmungsrecht eines Gesellschafters voraus; der Verweis auf § 77 betrifft die Zustimmung der Gesellschaft. Ob auch ein Zustimmungsrecht der Gesellschaft (der Regelfall der Vinkulierung) die Zustimmung eines Gesellschafters verlangt, sagt der Text nicht: `offen` (`zustimmungVinkulierung99`).
 * **Beifügung des Vertrags (§ 99 Abs 6 Satz 2):** Ob die Aufnahme oder Beifügung des Verschmelzungsvertrags Bedingung der Wirksamkeit der Zustimmung ist oder Ordnungsvorschrift, sagt der Text nicht: fehlt sie, höchstens `offen` (`zustimmungAusserhalb99`).
@@ -173,7 +174,7 @@ Alle Stellen der §§ 96 bis 101 sind in Definitionen oder Sätzen zugeordnet; e
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 96, 97, 98, 99, 100, 101 GmbHG, OGH RS0112744, RS0112745, RS0117286, RS0060147, RS0117801, RS0123152 | `downstream96_wortlaut_und_rechtsprechung`, `sicherheit96_beispiele`, `schlussbilanz96_feiertag`, `frist97_wie_umgrstg`, `mehrheit98_wie_50`, `ersetzung99_wie_77`, `vorrecht101_wie_52`
+-- Modultabelle: §§ 96, 97, 98, 99, 100, 101 GmbHG, OGH RS0112744, RS0112745, RS0117286, RS0060147, RS0117801, RS0123152 | `downstream96_wortlaut_und_rechtsprechung`, `sicherheit96_beispiele`, `schlussbilanz96_feiertag`, `schlussbilanz96_fruehjahr_2020`, `frist97_wie_umgrstg`, `mehrheit98_wie_50`, `ersetzung99_wie_77`, `vorrecht101_wie_52`
 
 namespace AustrianLawLean.GmbHG.Verschmelzung96
 
@@ -281,10 +282,12 @@ def verweisung96 : ZielAktG96 → Ausgang
   | .p221aAbs2Bereitstellung | .p221aAbs5Auflegung | .p232abs2 => .offen
   | _ => .besteht
 
-/-- **§ 96 Abs 2 mit § 220 Abs 3 Satz 3 AktG (Ende, offener Rahmen):** Die Schlussbilanz muss auf einen ‚höchstens neun Monate vor der Anmeldung der Verschmelzung liegenden Stichtag‘ aufgestellt sein: Die Anmeldung muss spätestens neun Monate nach dem Stichtag einlangen (`UmgrStG.Gesellschaftsrecht.spaetesteAnmeldung`). Ob ein Ende an einem freien Tag verschoben wird, ist strittig (siehe `UmgrStG.Gesellschaftsrecht`): zwischen `Regel.keine` und `Regel.art5` (`Kapitalherabsetzung54.rahmenOffen54`).
+/-- **§ 96 Abs 2 mit § 220 Abs 3 Satz 3 AktG (Ende, offener Rahmen):** Die Schlussbilanz muss auf einen ‚höchstens neun Monate vor der Anmeldung der Verschmelzung liegenden Stichtag‘ aufgestellt sein: Die Anmeldung muss spätestens neun Monate nach dem Stichtag einlangen (`UmgrStG.Gesellschaftsrecht.spaetesteAnmeldung`). Ob ein Ende an einem freien Tag verschoben wird, ist strittig (siehe `UmgrStG.Gesellschaftsrecht`): zwischen `Regel.keine` und `Regel.art5` (`Kapitalherabsetzung54.rahmenOffen54`). `offen` ist auch, ob die Tage vom 22. März bis 30. April 2020 mitzählen (§ 2 1. COVID-19-JuBG, `Grundlagen.HemmungFruehjahr2020`); der Rahmen reicht dann bis zum verlängerten Ende.
     * @key 10001720/p96/abs2 -/
 def anmeldungEnde96 (k : Fristkalender) (stichtag : KalenderTag) : Ende :=
-  Kapitalherabsetzung54.rahmenOffen54 .keine .art5 k (UmgrStG.Gesellschaftsrecht.spaetesteAnmeldung stichtag.val).toTag
+  let ende := Kapitalherabsetzung54.rahmenOffen54 .keine .art5 k (UmgrStG.Gesellschaftsrecht.spaetesteAnmeldung stichtag.val).toTag
+  let gehemmt := AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate .art5 k stichtag.val UmgrStG.Gesellschaftsrecht.spaetesteAnmeldung
+  Ende.aus ende.frueh (max ende.spaet gehemmt.spaet)
 
 /-- **§ 96 Abs 2 mit § 220 Abs 3 Satz 3 AktG:** Wahrt die Anmeldung vom Tag `anmeldung` die neun Monate ab dem Stichtag der Schlussbilanz? Notwendige Bedingung der Eintragung (‚müssen‘): rechtzeitig und ohne schwerwiegenden Mangel (OGH RS0117286: fehlende Unterlagen können nachgereicht werden, nur ein schwerwiegender Mangel wie das Fehlen des Verschmelzungsvertrags überhaupt wahrt die Frist nicht), durch den Verweis (`verweisung96 .p220`). Eine Anmeldung vor dem Stichtag: `none`.
     * @key 10001720/p96/abs2 -/
@@ -839,8 +842,14 @@ theorem schlussbilanz96_feiertag :
     schlussbilanzFrist96 (argKalender .offen) (kt 2026 3 8) (kt 2026 12 8) true = some .ausgeschlossen ∧
     schlussbilanzFrist96 (argKalender .offen) (kt 2026 3 8) (kt 2026 3 7) false = none ∧
     schlussbilanzFrist96 (argKalender .offen) (kt 2026 3 8) (kt 2026 3 8) false = some .nichtGeregelt ∧
-    UmgrStG.Gesellschaftsrecht.fristGewahrt ⟨2026, 3, 8⟩ ⟨⟨2026, 12, 8⟩, false⟩ = true ∧
-    UmgrStG.Gesellschaftsrecht.fristGewahrt ⟨2026, 3, 8⟩ ⟨⟨2026, 12, 9⟩, false⟩ = false := by
+    UmgrStG.Gesellschaftsrecht.fristGewahrt ⟨2026, 3, 8⟩ ⟨⟨2026, 12, 8⟩, false⟩ = .ja ∧
+    UmgrStG.Gesellschaftsrecht.fristGewahrt ⟨2026, 3, 8⟩ ⟨⟨2026, 12, 9⟩, false⟩ = .nein := by
+  decide +kernel
+
+/-- **§ 96 Abs 2 mit § 220 Abs 3 AktG im Frühjahr 2020 (§ 2 1. COVID-19-JuBG):** Stichtag 30. 6. 2019: Anmeldung am 30. 3. 2020 rechtzeitig, vom 31. 3. bis Montag, 11. 5. 2020, `offen`, am 12. 5. zu spät. -/
+theorem schlussbilanz96_fruehjahr_2020 :
+    schlussbilanzFrist96 (argKalender .offen) (kt 2019 6 30) (kt 2020 3 30) false = some .nichtGeregelt ∧ schlussbilanzFrist96 (argKalender .offen) (kt 2019 6 30) (kt 2020 3 31) false = some .offen ∧
+    schlussbilanzFrist96 (argKalender .offen) (kt 2019 6 30) (kt 2020 5 11) false = some .offen ∧ schlussbilanzFrist96 (argKalender .offen) (kt 2019 6 30) (kt 2020 5 12) false = some .ausgeschlossen := by
   decide +kernel
 
 /-- **§ 96 Abs 2 mit §§ 221, 222 und 225a AktG:** Zustimmung beider Gesellschaften erfüllt die Bedingung, eine fehlende schließt aus, eine offene bleibt offen, eine einzige Gesellschaft `none`. Ohne Beurkundung ausgeschlossen, mit Eintragung geheilt. -/
