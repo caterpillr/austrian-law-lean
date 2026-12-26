@@ -90,7 +90,7 @@ inductive Bindung where
   | bisPension (pension : Option Datum)
   deriving DecidableEq, Repr
 
-/-- **OGH RS0127200, 7 Ob 34/24m, § 108g Abs 1 Z 2, 3 EStG:** Kann der Kunde bei der geförderten Zukunftsvorsorge an diesem Tag noch keine Auszahlung verlangen? `erster`: Tag, an dem er den ersten Beitrag gezahlt hat. Mehr als zehn vereinbarte Jahre binden ihn nicht. Weniger als zehn sind nicht erlaubt: kein Ergebnis. -/
+/-- **OGH 7 Ob 34/24m, RS0127200, § 108g Abs 1 Z 2, 3 EStG:** Kann der Kunde bei der geförderten Zukunftsvorsorge an diesem Tag noch keine Auszahlung verlangen? `erster`: Tag, an dem er den ersten Beitrag gezahlt hat. Mehr als zehn vereinbarte Jahre binden ihn nicht. Weniger als zehn sind nicht erlaubt: kein Ergebnis. -/
 def nochGebunden (erster termin : Datum) (b : Bindung) : Option Bool :=
   let zehn := Datum.lt termin (erster.plusJahre 10)
   match b with

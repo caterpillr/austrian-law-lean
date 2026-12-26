@@ -19,7 +19,7 @@ Verträge ab 2019: `VersVG.Beendigung`. Das zweite alte Rücktrittsrecht, wenn U
 
 Abfrage wie in `VersVG.Leben`.
 
-* **OGH RS0130376** (`ECLI:AT:OGH0002:2015:RS0130376`): Eine falsche Angabe zur Dauer der Frist führt zu einem »unbefristeten Rücktrittsrecht«. Ob der Fehler der Grund für den späten Rücktritt war, spielt keine Rolle (Beisatz T1, 7 Ob 193/20p).
+* **OGH RS0130376** (`ECLI:AT:OGH0002:2015:RS0130376`): Eine falsche Angabe zur Dauer der Frist gibt dem Kunden »ein unbefristetes Rücktrittsrecht«. Ob der Fehler der Grund für den späten Rücktritt war, spielt keine Rolle (Beisatz T1, 7 Ob 193/20p).
 * **OGH RS0132887** (`ECLI:AT:OGH0002:2019:RS0132887`), **RS0133031** (`ECLI:AT:OGH0002:2020:RS0133031`), **RS0132997** (`ECLI:AT:OGH0002:2020:RS0132997`): Kleinere Fehler schaden nicht: ein ungenauer Beginn der Frist, die fehlende Adresse des Versicherers in der Belehrung, der Wunsch nach einer schriftlichen Erklärung.
 * **OGH RS0133738** (`ECLI:AT:OGH0002:2021:RS0133738`): Eine Belehrung nach deutschem Recht mit anderen Begriffen erschwert den Rücktritt und zählt nicht.
 * **OGH RS0133797** (`ECLI:AT:OGH0002:2021:RS0133797`): Eine richtige Belehrung erst in der Polizze genügt.

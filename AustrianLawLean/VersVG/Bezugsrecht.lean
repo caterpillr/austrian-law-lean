@@ -59,7 +59,7 @@ Abfrage wie in `VersVG.Leben`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 166 bis 168, 177, 177a VersVG (Lebensversicherung: Bezugsberechtigte, Erben, Tod vor dem Versicherungsfall, Eintritt bei Pfändung und Insolvenz), OGH RS0080995, 7 Ob 52/20b, RS0007837, RS0112824, RS0133526, RS0080836, RS0114166 | `versvg_bezugsrecht_aendern`, `versvg_bezugsrecht_mitteilung`, `versvg_bezugsrecht_trennung`, `versvg_bezugsrecht_erwerb`, `versvg_bezugsrecht_teilen`, `versvg_bezugsrecht_erben`, `versvg_bezugsrecht_empfaenger`, `versvg_bezugsrecht_eintritt`, `versvg_bezugsrecht_eintrittspreis`, `versvg_bezugsrecht_pfaendung`
+-- Modultabelle: §§ 166 bis 168, 177, 177a VersVG (Lebensversicherung: Bezugsberechtigte, Erben, Tod vor dem Versicherungsfall, Eintritt bei Pfändung und Insolvenz), OGH 7 Ob 52/20b, RS0080995, RS0007837, RS0112824, RS0133526, RS0080836, RS0114166 | `versvg_bezugsrecht_aendern`, `versvg_bezugsrecht_mitteilung`, `versvg_bezugsrecht_trennung`, `versvg_bezugsrecht_erwerb`, `versvg_bezugsrecht_teilen`, `versvg_bezugsrecht_erben`, `versvg_bezugsrecht_empfaenger`, `versvg_bezugsrecht_eintritt`, `versvg_bezugsrecht_eintrittspreis`, `versvg_bezugsrecht_pfaendung`
 
 namespace AustrianLawLean.VersVG.Bezugsrecht
 
@@ -112,7 +112,7 @@ def darfBehalten : NachTrennung → Wertung
   | .bestaetigt => .ja
   | .widerrufen => .nein
 
-/-- **OGH RS0080995, 7 Ob 52/20b:** Hat der Versicherer seine Pflicht erfüllt, wenn er an die genannte Person zahlt? `weiss`: Er wusste vorher von der Trennung und davon, was mit der Begünstigung geschah. -/
+/-- **OGH 7 Ob 52/20b, RS0080995:** Hat der Versicherer seine Pflicht erfüllt, wenn er an die genannte Person zahlt? `weiss`: Er wusste vorher von der Trennung und davon, was mit der Begünstigung geschah. -/
 def zahlungBefreit (weiss : Bool) (n : NachTrennung) : Wertung := if weiss then darfBehalten n else .ja
 
 /-! ## Mehrere und die Erben -/
