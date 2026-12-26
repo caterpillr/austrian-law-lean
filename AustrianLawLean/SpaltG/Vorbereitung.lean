@@ -4,17 +4,17 @@ import AustrianLawLean.AktG.HauptversammlungVerschmelzung221
 /-!
 # Spaltung: Bericht, Prüfung und Unterlagen vor dem Beschluss (§§ 4 bis 7 und 16a SpaltG)
 
-Fassung: RIS, Bundesgesetz über die Spaltung von Kapitalgesellschaften (Gesetzesnummer `10003416`), geltende Fassung am 25. Dezember 2026, CC BY 4.0. § 4 (`NOR40130167`), § 5 (`NOR40109019`), § 6 (`NOR40130168`), § 7 (`NOR40195758`), § 16a (`NOR40130175`).
+Fassung: RIS, Bundesgesetz über die Spaltung von Kapitalgesellschaften (Gesetzesnummer `10003416`), geltende Fassung am 25. Dezember 2026, CC BY 4.0. § 4 (`NOR40130167`), § 5 (`NOR40109019`), § 6 (`NOR40130168`), § 7 (`NOR40195758`), § 16a (`NOR40130175`), § 17 (`NOR40130173`), § 19 (`NOR40248524`).
 
 * **Bericht:** Der Vorstand erklärt die Spaltung schriftlich. **Prüfung:** Ein Spaltungsprüfer prüft den Plan. **Aufsichtsrat:** Er prüft beides und berichtet.
-* **Verzichten** können darauf nur alle Gesellschafter gemeinsam. Beim Aufsichtsrat braucht es eine eigene Erklärung.
+* **Verzichten** können darauf nur alle Gesellschafter gemeinsam. Geht der Teil an eine bestehende Gesellschaft und ist eine AG beteiligt, müssen auch die Gesellschafter der anderen Gesellschaften verzichten. Beim Aufsichtsrat braucht es eine eigene Erklärung.
 * **Bleibt die Beteiligung überall gleich,** fallen Bericht, Prüfung, Bericht des Aufsichtsrats und Zwischenbilanz von selbst weg. Wechselt dabei die Rechtsform, wird trotzdem geprüft.
 * **Veröffentlichung:** Der Plan muss mindestens einen Monat vor dem Beschluss beim Gericht liegen oder in der Ediktsdatei stehen.
 * **GmbH:** Die Unterlagen gehen mindestens 14 Tage vor dem Beschluss an alle Gesellschafter.
 
 ## Rechtsprechung
 
-Abfrage am 25. Dezember 2026 nach Norm zu §§ 1 bis 19 SpaltG (Justiz, VwGH, VfGH), gelesen als Rechtssätze: keiner zu §§ 4 bis 7 oder 16a in der geltenden Fassung.
+Abfrage am 25. Dezember 2026 nach Norm zu §§ 1 bis 19 SpaltG (Justiz, VwGH, VfGH), gelesen als Rechtssätze: keiner zu §§ 4 bis 7 oder 16a in der geltenden Fassung. Zu § 17 siehe `SpaltG.Aufnahme`.
 
 **Materialien** (1252 BlgNR XXIV. GP, Erläuterungen zu BGBl. I Nr. 53/2011): Auf die Zwischenbilanz können die Gesellschafter nicht verzichten, ‚weil diese auch dem Gläubigerschutz dient‘. Die Erleichterungen des § 16a setzen die Richtlinie um, die sie ‚bei einer verhältniswahrenden Spaltung zur Neugründung‘ verlangt. Auf die Prüfung bei einem Wechsel der Rechtsform können alle Gesellschafter gemeinsam verzichten.
 
@@ -26,13 +26,15 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 1 bis 19 SpaltG (Justiz, VwGH, Vf
 ## Auslegung
 
 * **§ 6 Abs 2:** Der Verzicht auf den Bericht des Aufsichtsrats braucht eine gesonderte schriftliche Erklärung. Ein Satz im Protokoll der Versammlung genügt hier nicht. Umgekehrt genügt eine gesonderte Erklärung auch für Bericht und Prüfung.
-* **§ 7 Abs 1:** Fällt der letzte Tag, zurückgerechnet, auf einen freien Tag, ist das Ergebnis dazwischen `offen`, wie bei der Verschmelzung (`AktG.HauptversammlungVerschmelzung221`).
+* **§ 7 Abs 1 und 1a:** Vor der Einreichung bei Gericht muss der Aufsichtsrat prüfen. Ob das auch gilt, wenn der Plan stattdessen in der Ediktsdatei steht, sagt Abs 1a nicht: `offen`. Gibt es keinen Aufsichtsrat oder entfällt seine Prüfung, kommt es darauf nicht an.
+* **§ 17 Z 5 Satz 2:** Er regelt den Verzicht nur bei Beteiligung einer AG. Sonst gilt für die übernehmende Gesellschaft das Verschmelzungsrecht, bei der GmbH also § 100 GmbHG. Ob dort alle Gesellschafter aller Gesellschaften gemeint sind, ist auch bei der Verschmelzung ungeklärt (`GmbHG.Verschmelzung96.bericht100`).
+* **§ 7 Abs 1, freier Tag:** Fällt der letzte Tag, zurückgerechnet, auf einen freien Tag, ist das Ergebnis dazwischen `offen`, wie bei der Verschmelzung (`AktG.HauptversammlungVerschmelzung221`).
 * **§ 7 Abs 4:** Ob zwischen Absendung und Beschluss 14 volle Tage liegen müssen, ist am Grenztag `offen` (`GmbHG.Verschmelzung96`).
 * **§ 16a und § 17:** Für die Spaltung zur Aufnahme ist `offen`, ob die Erleichterungen gelten.
 
 ## Zeitlicher Bereich
 
-`veroeffentlicht` und `versandRechtzeitig` rechnen für Beschlüsse ab 1. August 2011, `zwischenbilanzNoetig` und `zwischenbilanzStichtag` ab 3. Jänner 2018; davor kein Ergebnis. Die übrigen Funktionen haben kein Datum und geben den heutigen Text wieder, der in diesen Teilen seit August 2011 gilt.
+`veroeffentlicht` rechnet für Beschlüsse und `versandRechtzeitig` für Sendungen ab 1. August 2011. Wurden die Unterlagen früher bereitgestellt oder übersendet, gilt altes Recht (§ 19 Abs 5): kein Ergebnis; ohne Angabe des Tages ist es `offen`. `zwischenbilanzNoetig` und `zwischenbilanzStichtag` rechnen ab 3. Jänner 2018; davor kein Ergebnis. Die übrigen Funktionen haben kein Datum und geben den heutigen Text wieder, der in diesen Teilen seit August 2011 gilt.
 
 ## Nicht modelliert
 
@@ -52,7 +54,7 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 1 bis 19 SpaltG (Justiz, VwGH, Vf
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4 bis 7 und 16a SpaltG (Spaltungsbericht, Spaltungsprüfer, Bericht des Aufsichtsrats, Zwischenbilanz; wann sie entfallen; Veröffentlichung einen Monat vor dem Beschluss; Unterlagen für Gesellschafter, Gläubiger und Betriebsrat) | `spaltg_entbehrlich`, `spaltg_verhaeltniswahrend`, `spaltg_zwischenbilanz_kein_verzicht`, `spaltg_information`, `spaltg_pruefer`, `spaltg_veroeffentlichung`, `spaltg_unterlagen`, `spaltg_versand`, `spaltg_zwischenbilanz`
+-- Modultabelle: §§ 4 bis 7, 16a, 17 Z 5 und 19 Abs 5 SpaltG (Spaltungsbericht, Spaltungsprüfer, Bericht des Aufsichtsrats, Zwischenbilanz; wann sie entfallen; Veröffentlichung einen Monat vor dem Beschluss; Unterlagen für Gesellschafter, Gläubiger und Betriebsrat) | `spaltg_entbehrlich`, `spaltg_verzicht_aller`, `spaltg_verhaeltniswahrend`, `spaltg_zwischenbilanz_kein_verzicht`, `spaltg_information`, `spaltg_pruefer`, `spaltg_veroeffentlichung`, `spaltg_aufsichtsrat_zuerst`, `spaltg_altes_recht`, `spaltg_unterlagen`, `spaltg_versand`, `spaltg_zwischenbilanz`
 
 namespace AustrianLawLean.SpaltG.Vorbereitung
 
@@ -95,18 +97,25 @@ inductive Verzicht where
 /-- Auf wen gespalten wird. -/
 inductive Ziel where
   | neueGesellschaften
-  /-- Auch oder nur auf bestehende Gesellschaften (§ 17). -/
-  | bestehende
+  /-- Auch oder nur auf bestehende Gesellschaften (§ 17). `agBeteiligt`: Mindestens eine beteiligte Gesellschaft ist eine AG. `auchDortVerzichtet`: Auch alle Gesellschafter der übernehmenden Gesellschaften verzichten auf Bericht und Prüfung. -/
+  | bestehende (agBeteiligt auchDortVerzichtet : Bool)
   deriving DecidableEq, Repr
 
-/-- **§§ 4 Abs 2, 5 Abs 6, 6 Abs 2 Satz 1:** Entfällt der Schritt, weil alle verzichten?
+/-- **§ 17 Z 5 Satz 2:** Ist bei einer Spaltung auf eine bestehende Gesellschaft wirksam auf Bericht und Prüfung verzichtet? Ist eine AG beteiligt, müssen alle Gesellschafter aller Gesellschaften verzichten. Sind nur GmbH beteiligt, richtet sich der Verzicht bei der übernehmenden nach dem Verschmelzungsrecht. Fehlt er nur dort, ist das Ergebnis `offen`.
+    * @key p17/z5/satz2 -/
+def verzichtWirksam (agBeteiligt alleDerUebertragenden alleDerUebernehmenden : Bool) : Wertung :=
+  if !alleDerUebertragenden then .nein else if alleDerUebernehmenden then .ja else if agBeteiligt then .nein else .offen
+
+/-- **§§ 4 Abs 2, 5 Abs 6, 6 Abs 2 Satz 1:** Entfällt der Schritt, weil alle Gesellschafter der übertragenden Gesellschaft verzichten? Bei bestehenden Gesellschaften entscheidet über Bericht und Prüfung `verzichtWirksam`.
     * @key p4/abs2
     * @key p5/abs6
     * @key p6/abs2/satz1 -/
-def durchVerzicht : Schritt → Verzicht → Bool
-  | .bericht, v | .pruefung, v => v != .keiner
-  | .aufsichtsrat, v => v == .gesonderteErklaerung
-  | .zwischenbilanz, _ => false
+def durchVerzicht : Schritt → Verzicht → Ziel → Wertung
+  | .bericht, v, z | .pruefung, v, z => match z with
+    | .neueGesellschaften => ofBool (v != .keiner)
+    | .bestehende ag auchDort => verzichtWirksam ag (v != .keiner) auchDort
+  | .aufsichtsrat, v, _ => ofBool (v == .gesonderteErklaerung)
+  | .zwischenbilanz, _, _ => .nein
 
 /-- **§ 16a Abs 1, § 11 Abs 2, § 17:** Entfällt der Schritt, weil alle Gesellschafter überall im selben Verhältnis beteiligt bleiben? Wechselt die Rechtsform, bleibt die Prüfung nötig. Bei bestehenden Gesellschaften ist es `offen`.
     * @key p16a/abs1
@@ -115,12 +124,12 @@ def durchVerhaeltnis (s : Schritt) (z : Ziel) (verhaeltniswahrend rechtsformuebe
   if !verhaeltniswahrend || (s == .pruefung && rechtsformuebergreifend) then .nein
   else match z with
     | .neueGesellschaften => .ja
-    | .bestehende => .offen
+    | .bestehende _ _ => .offen
 
 /-- **§ 6 Abs 1, § 16a:** Entfällt der Schritt aus einem der beiden Gründe? Sonst ist er nötig; der Aufsichtsrat muss die Spaltung dann prüfen und schriftlich berichten.
     * @key p6/abs1 -/
 def entbehrlich (s : Schritt) (v : Verzicht) (z : Ziel) (verhaeltniswahrend rechtsformuebergreifend : Bool) : Wertung :=
-  oder (ofBool (durchVerzicht s v)) (durchVerhaeltnis s z verhaeltniswahrend rechtsformuebergreifend)
+  oder (durchVerzicht s v z) (durchVerhaeltnis s z verhaeltniswahrend rechtsformuebergreifend)
 
 /-- Worüber der Vorstand den Aufsichtsrat stattdessen informieren muss. -/
 inductive Information where
@@ -135,6 +144,15 @@ inductive Information where
     * @key p16a/abs2 -/
 def informieren (berichtetDerAufsichtsrat vomBetriebsratEntsandt : Bool) : List Information :=
   if berichtetDerAufsichtsrat then [] else .geplanteSpaltung :: (if vomBetriebsratEntsandt then [.folgenFuerArbeitnehmer] else [])
+
+/-! ## Altes oder neues Recht (§ 19 Abs 5) -/
+
+/-- **§ 19 Abs 5 Satz 2:** Rechnet das Modell mit den Regeln vom 1. August 2011? `bereitgestellt`: der Tag, an dem die Unterlagen bereitgestellt oder übersendet wurden. Vor diesem Datum gilt altes Recht: kein Ergebnis. Ist der Tag nicht angegeben, kommt statt des Ergebnisses `unbekannt` heraus.
+    * @key p19/abs5/satz2 -/
+def nachNeuemRecht {α : Type} (bereitgestellt : Option KalenderTag) (unbekannt : α) (ergebnis : Option α) : Option α :=
+  match bereitgestellt with
+  | none => ergebnis.map fun _ => unbekannt
+  | some tag => if Datum.lt tag.1 ab2011 then none else ergebnis
 
 /-! ## Der Spaltungsprüfer (§ 5) -/
 
@@ -177,17 +195,25 @@ inductive Bekanntmachung where
   | ediktsdatei (veroeffentlicht : KalenderTag)
   deriving DecidableEq, Repr
 
-/-- **§ 7 Abs 1 und 1a:** Ist der Plan mindestens einen Monat vor dem Beschluss bekannt gemacht? `rechteGenannt`: Der Hinweis nennt Gesellschaftern, Gläubigern und Betriebsrat ihre Rechte. Beschluss vor August 2011: kein Ergebnis.
+/-- Ob der Aufsichtsrat die Spaltung geprüft hat, bevor der Plan bekannt gemacht wurde. -/
+inductive Pruefungsstand where
+  | geprueft
+  | nichtGeprueft
+  /-- Es gibt keinen Aufsichtsrat, wie oft bei einer GmbH, oder seine Prüfung entfällt (§ 6 Abs 2, § 16a). -/
+  | nichtNoetig
+  deriving DecidableEq, Repr
+
+/-- **§ 7 Abs 1 und 1a:** Ist der Plan richtig und mindestens einen Monat vor dem Beschluss bekannt gemacht? `rechteGenannt`: Der Hinweis nennt Gesellschaftern, Gläubigern und Betriebsrat ihre Rechte. `aufsichtsrat`: Er muss vorher geprüft haben, wenn der Plan bei Gericht eingereicht wird. Für die Ediktsdatei wiederholt das Gesetz das nicht; fehlt die Prüfung dort, ist es `offen`. `bereitgestellt`: siehe `nachNeuemRecht`. Beschluss vor August 2011: kein Ergebnis.
     * @key p7/abs1/satz1
     * @key p7/abs1/satz2
     * @key p7/abs1a/satz1 -/
-def veroeffentlicht (k : Fristkalender) (beschluss : KalenderTag) (b : Bekanntmachung) (rechteGenannt : Bool) : Option Wertung :=
+def veroeffentlicht (k : Fristkalender) (beschluss : KalenderTag) (bereitgestellt : Option KalenderTag) (b : Bekanntmachung) (aufsichtsrat : Pruefungsstand) (rechteGenannt : Bool) : Option Wertung :=
   if Datum.lt beschluss.1 ab2011 then none
   else
     let vorher := AktG.HauptversammlungVerschmelzung221.einMonatVorher221a k beschluss
-    some (und (ofBool rechteGenannt) (match b with
-      | .gericht eingereicht hinweis => und (vorher eingereicht) (vorher hinweis)
-      | .ediktsdatei tag => vorher tag))
+    nachNeuemRecht bereitgestellt .offen (some (und (ofBool rechteGenannt) (match b with
+      | .gericht eingereicht hinweis => und (ofBool (aufsichtsrat != .nichtGeprueft)) (und (vorher eingereicht) (vorher hinweis))
+      | .ediktsdatei tag => und (if aufsichtsrat = .nichtGeprueft then .offen else .ja) (vorher tag))))
 
 /-! ## Unterlagen (§ 7 Abs 2 bis 6) -/
 
@@ -224,10 +250,10 @@ def unterlagen (e : Empfaenger) (imInternet : Bool) (erstellt : List Unterlage) 
   | .gesellschafter => erstellt
   | .glaeubigerOderBetriebsrat => if imInternet then [] else erstellt.filter fun u => [Unterlage.spaltungsplan, .abschluesse, .zwischenbilanz].contains u
 
-/-- **§ 7 Abs 4 Satz 2:** Hat die GmbH die Unterlagen früh genug zur Post gegeben? Zwischen Absendung und Beschluss müssen mindestens 14 Tage liegen. Beschluss vor August 2011: kein Ergebnis.
+/-- **§ 7 Abs 4 Satz 2:** Hat die GmbH die Unterlagen früh genug zur Post gegeben? Zwischen Absendung und Beschluss müssen mindestens 14 Tage liegen. Absendung vor August 2011 oder nach dem Beschluss: kein Ergebnis.
     * @key p7/abs4/satz2 -/
 def versandRechtzeitig (k : Fristkalender) (post beschluss : KalenderTag) : Option Wertung :=
-  if Datum.lt beschluss.1 ab2011 then none else some (GmbHG.Verschmelzung96.beschlussRechtzeitig97 k post beschluss)
+  if Datum.lt post.1 ab2011 || Datum.lt beschluss.1 post.1 then none else some (GmbHG.Verschmelzung96.beschlussRechtzeitig97 k post beschluss)
 
 /-- **§ 7 Abs 2 Z 3 und Abs 3a:** Ist eine Zwischenbilanz nötig, soweit sie nicht nach § 16a entfällt? Wenn das letzte Geschäftsjahr bei Aufstellung des Plans länger als sechs Monate vorbei ist und es keinen Halbjahresfinanzbericht nach dem Börsegesetz gibt.
     * @key p7/abs2/z3
@@ -249,10 +275,18 @@ def unterrichten (wesentlicheAenderung : Wertung) : Ausgang := folgeWenn wesentl
 
 /-- **§§ 4 bis 6, 16a, 17:** Ein Verzicht im Protokoll genügt für Bericht und Prüfung, nicht aber für den Aufsichtsrat. Bleibt die Beteiligung gleich, fällt bei neuen Gesellschaften alles weg. Bei bestehenden Gesellschaften ist das `offen`. -/
 theorem spaltg_entbehrlich :
-    entbehrlich .bericht .niederschrift .bestehende false false = .ja ∧ entbehrlich .pruefung .schriftlich .bestehende false false = .ja ∧ entbehrlich .aufsichtsrat .niederschrift .neueGesellschaften false false = .nein ∧
+    entbehrlich .bericht .niederschrift .neueGesellschaften false false = .ja ∧ entbehrlich .pruefung .schriftlich .neueGesellschaften false false = .ja ∧ entbehrlich .aufsichtsrat .niederschrift .neueGesellschaften false false = .nein ∧
     entbehrlich .aufsichtsrat .schriftlich .neueGesellschaften false false = .nein ∧ entbehrlich .aufsichtsrat .gesonderteErklaerung .neueGesellschaften false false = .ja ∧ entbehrlich .bericht .keiner .neueGesellschaften false false = .nein ∧
-    entbehrlich .bericht .keiner .bestehende true false = .offen ∧ entbehrlich .pruefung .keiner .neueGesellschaften true true = .nein ∧ entbehrlich .pruefung .keiner .neueGesellschaften true false = .ja ∧
+    entbehrlich .bericht .keiner (.bestehende true true) true false = .offen ∧ entbehrlich .pruefung .keiner .neueGesellschaften true true = .nein ∧ entbehrlich .pruefung .keiner .neueGesellschaften true false = .ja ∧
     entbehrlich .pruefung .niederschrift .neueGesellschaften true true = .ja ∧ entbehrlich .bericht .keiner .neueGesellschaften true true = .ja := by
+  decide
+
+/-- **§ 17 Z 5 Satz 2:** Ist eine AG beteiligt, genügt es nicht, wenn nur die Gesellschafter der übertragenden Gesellschaft verzichten. Sind nur GmbH beteiligt, ist das `offen`. Verzichten alle überall, entfallen Bericht und Prüfung. -/
+theorem spaltg_verzicht_aller :
+    entbehrlich .bericht .niederschrift (.bestehende true false) false false = .nein ∧ entbehrlich .pruefung .schriftlich (.bestehende true false) false false = .nein ∧
+    entbehrlich .bericht .niederschrift (.bestehende true true) false false = .ja ∧ entbehrlich .pruefung .schriftlich (.bestehende false true) false false = .ja ∧
+    entbehrlich .bericht .niederschrift (.bestehende false false) false false = .offen ∧ entbehrlich .bericht .keiner (.bestehende false true) false false = .nein ∧
+    entbehrlich .aufsichtsrat .gesonderteErklaerung (.bestehende true false) false false = .ja := by
   decide
 
 /-- **§ 16a Abs 1:** Bleiben alle überall gleich beteiligt und wechselt die Rechtsform nicht, entfällt bei neuen Gesellschaften jeder der vier Schritte ohne Verzicht. -/
@@ -261,7 +295,7 @@ theorem spaltg_verhaeltniswahrend (s : Schritt) (v : Verzicht) : entbehrlich s v
 
 /-- **§ 7 Abs 2 Z 3:** Werden die Anteile anders verteilt, hilft bei der Zwischenbilanz kein Verzicht. -/
 theorem spaltg_zwischenbilanz_kein_verzicht (v : Verzicht) (z : Ziel) (r : Bool) : entbehrlich .zwischenbilanz v z false r = .nein := by
-  cases v <;> cases z <;> cases r <;> decide
+  cases z <;> rfl
 
 /-- **§ 6 Abs 2, § 16a Abs 2:** Berichtet der Aufsichtsrat nicht, muss er wenigstens informiert werden, bei Mitgliedern vom Betriebsrat auch über die Folgen für die Beschäftigten. -/
 theorem spaltg_information :
@@ -274,10 +308,24 @@ theorem spaltg_pruefer : bestellt false = .vorstand ∧ bestellt true = .aufsich
 
 /-- **§ 7 Abs 1 und 1a:** Für einen Beschluss am Donnerstag, 30. April 2026, muss der Plan spätestens am Montag, 30. März 2026, bekannt gemacht sein, bei Gericht samt dem Hinweis. -/
 theorem spaltg_veroeffentlichung :
-    veroeffentlicht (argKalender .offen) (kt 2026 4 30) (.ediktsdatei (kt 2026 3 30)) true = some .ja ∧ veroeffentlicht (argKalender .offen) (kt 2026 4 30) (.ediktsdatei (kt 2026 3 31)) true = some .nein ∧
-    veroeffentlicht (argKalender .offen) (kt 2026 4 30) (.gericht (kt 2026 3 30) (kt 2026 3 30)) true = some .ja ∧ veroeffentlicht (argKalender .offen) (kt 2026 4 30) (.gericht (kt 2026 3 30) (kt 2026 3 31)) true = some .nein ∧
-    veroeffentlicht (argKalender .offen) (kt 2026 4 30) (.gericht (kt 2026 3 31) (kt 2026 3 30)) true = some .nein ∧ veroeffentlicht (argKalender .offen) (kt 2026 4 30) (.ediktsdatei (kt 2026 3 30)) false = some .nein ∧
-    veroeffentlicht (argKalender .offen) (kt 2011 8 1) (.ediktsdatei (kt 2011 6 1)) true = some .ja ∧ veroeffentlicht (argKalender .offen) (kt 2011 7 31) (.ediktsdatei (kt 2011 6 1)) true = none := by
+    let bekannt := veroeffentlicht (argKalender .offen) (kt 2026 4 30) (some (kt 2026 3 30))
+    bekannt (.ediktsdatei (kt 2026 3 30)) .geprueft true = some .ja ∧ bekannt (.ediktsdatei (kt 2026 3 31)) .geprueft true = some .nein ∧
+    bekannt (.gericht (kt 2026 3 30) (kt 2026 3 30)) .geprueft true = some .ja ∧ bekannt (.gericht (kt 2026 3 30) (kt 2026 3 31)) .geprueft true = some .nein ∧
+    bekannt (.gericht (kt 2026 3 31) (kt 2026 3 30)) .geprueft true = some .nein ∧ bekannt (.ediktsdatei (kt 2026 3 30)) .geprueft false = some .nein := by
+  decide +kernel
+
+/-- **§ 7 Abs 1:** Hat der Aufsichtsrat vor der Einreichung bei Gericht nicht geprüft, genügt sie nicht. Eine GmbH ohne Aufsichtsrat betrifft das nicht. -/
+theorem spaltg_aufsichtsrat_zuerst :
+    let bekannt := veroeffentlicht (argKalender .offen) (kt 2026 4 30) (some (kt 2026 3 30))
+    bekannt (.gericht (kt 2026 3 30) (kt 2026 3 30)) .nichtGeprueft true = some .nein ∧ bekannt (.gericht (kt 2026 3 30) (kt 2026 3 30)) .nichtNoetig true = some .ja ∧
+    bekannt (.ediktsdatei (kt 2026 3 30)) .nichtGeprueft true = some .offen ∧ bekannt (.ediktsdatei (kt 2026 3 30)) .nichtNoetig true = some .ja := by
+  decide +kernel
+
+/-- **§ 19 Abs 5 Satz 2:** Wurden die Unterlagen im Juli 2011 bereitgestellt, gilt für den Beschluss im September noch altes Recht. Fehlt dieser Tag, bleibt das Ergebnis `offen`. -/
+theorem spaltg_altes_recht :
+    let bekannt := fun beschluss bereitgestellt => veroeffentlicht (argKalender .offen) beschluss bereitgestellt (.ediktsdatei (kt 2011 7 1)) .geprueft true
+    bekannt (kt 2011 9 1) (some (kt 2011 7 31)) = none ∧ bekannt (kt 2011 9 1) (some (kt 2011 8 1)) = some .ja ∧ bekannt (kt 2011 9 1) none = some .offen ∧
+    bekannt (kt 2011 8 1) (some (kt 2011 8 1)) = some .ja ∧ bekannt (kt 2011 7 31) none = none := by
   decide +kernel
 
 /-- **§ 7 Abs 2 und 5:** Gläubiger bekommen Plan und Bilanzen, aber nicht die Berichte. Steht alles im Internet, müssen sie dort nachsehen. -/
@@ -289,7 +337,8 @@ theorem spaltg_unterlagen :
 /-- **§ 7 Abs 4:** Gehen die Unterlagen am Montag, 2. März 2026, zur Post, ist ein Beschluss am 18. März früh genug, am 13. März zu früh. -/
 theorem spaltg_versand :
     versandRechtzeitig (argKalender .offen) (kt 2026 3 2) (kt 2026 3 18) = some .ja ∧ versandRechtzeitig (argKalender .offen) (kt 2026 3 2) (kt 2026 3 13) = some .nein ∧ versandRechtzeitig (argKalender .offen) (kt 2026 3 2) (kt 2026 3 16) = some .offen ∧
-    versandRechtzeitig (argKalender .offen) (kt 2011 7 1) (kt 2011 7 31) = none ∧ versandRechtzeitig (argKalender .offen) (kt 2011 7 1) (kt 2011 8 1) = some .ja := by
+    versandRechtzeitig (argKalender .offen) (kt 2011 7 31) (kt 2011 9 1) = none ∧ versandRechtzeitig (argKalender .offen) (kt 2011 8 1) (kt 2011 9 1) = some .ja ∧
+    versandRechtzeitig (argKalender .offen) (kt 2026 3 2) (kt 2026 3 1) = none ∧ versandRechtzeitig (argKalender .offen) (kt 2026 3 2) (kt 2026 3 2) = some .nein := by
   decide +kernel
 
 /-- **§ 7 Abs 2 Z 3 und Abs 3a:** Das Geschäftsjahr endet am 31. Dezember 2025. Wird der Plan am 1. Juli 2026 aufgestellt, braucht es eine Zwischenbilanz, am 30. Juni noch nicht. Ihr Stichtag darf dann nicht vor dem 1. April 2026 liegen. -/

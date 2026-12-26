@@ -89,15 +89,15 @@ structure Gruppe where
   bisher : Nat
   /-- Nennkapital der übertragenden Gesellschaft. -/
   nennkapital : Nat
-  /-- Ihr gemeinsamer Anteil an der anderen Gesellschaft. -/
+  /-- Ihr gemeinsamer Anteil an einer oder mehreren beteiligten Gesellschaften, auf die es ankommt. Bei der Abspaltung kann das auch die übertragende sein. -/
   dort : Nat
-  /-- Nennkapital der anderen Gesellschaft. -/
+  /-- Nennkapital dieser Gesellschaften nach der Spaltung. -/
   nennkapitalDort : Nat
   /-- Diese Gesellschaft bekommt überwiegend Wertpapiere, Geld oder anderes nicht betrieblich genutztes Vermögen. -/
   vorAllemGeld : Bool
   deriving DecidableEq, Repr
 
-/-- **§ 8 Abs 3 Z 1 und 2:** Braucht es wegen dieser Gruppe die Zustimmung aller? Die Gruppe hält höchstens ein Zehntel und bekommt entweder mehr als die Hälfte der anderen Gesellschaft, oder sie ist dort beteiligt und diese bekommt vor allem Geld.
+/-- **§ 8 Abs 3 Z 1 und 2:** Braucht es wegen dieser Gruppe die Zustimmung aller? Die Gruppe hält höchstens ein Zehntel und bekommt entweder mehr als die Hälfte an einer oder mehreren beteiligten Gesellschaften, oder sie ist dort beteiligt und diese bekommt vor allem Geld.
     * @key p8/abs3/z1
     * @key p8/abs3/z2/satz1 -/
 def kleineGruppe (g : Gruppe) : Bool :=
@@ -148,7 +148,7 @@ def hoehereMehrheit (verlangt : Quote99) (minderheitGeschuetzt : Wertung) (ja ne
 def neueVinkulierung (freiUebertragbar inDerNeuenBeschraenkt : Bool) (gesellschafter zustimmende : Nat) : Option Ausgang :=
   GmbHG.Verschmelzung96.zustimmungAbs4_99 freiUebertragbar inDerNeuenBeschraenkt gesellschafter zustimmende
 
-/-- **§ 10 Abs 4:** Gilt eine Zustimmung nach den Absätzen 1 bis 3, die außerhalb der Versammlung erteilt wird? Beglaubigte Unterschrift, Ankunft spätestens in drei Monaten; der Plan muss beiliegen, sonst ist es höchstens `offen`.
+/-- **§ 10 Abs 4:** Gilt eine Zustimmung nach den vorhergehenden Vorschriften, die außerhalb der Versammlung erteilt wird? Beglaubigte Unterschrift, Ankunft spätestens in drei Monaten; der Plan muss beiliegen, sonst ist es höchstens `offen`.
     * @key p10/abs4/satz1
     * @key p10/abs4/satz2 -/
 def ausserhalbErteilt (k : Fristkalender) (form : Form99) (planBeigelegt : Bool) (beschluss angekommen : KalenderTag) : Ausgang :=
