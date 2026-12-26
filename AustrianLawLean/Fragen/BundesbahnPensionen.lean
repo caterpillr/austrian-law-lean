@@ -4,7 +4,7 @@ import AustrianLawLean.BBPG.Ruhegenuss
 # Fragen: Ruhegenuss der Bundesbahnbeamten
 
 Beispielfragen an das Modul `AustrianLawLean.BBPG.Ruhegenuss`. Sie gelten für Beamte im Sinne des § 1 Abs 1 BB-PG, ohne
-zugerechnete Zeiten (§ 9) und ohne Dienstunfähigkeit oder Dienstunfall nach § 3a Abs 3 oder 4. Die Prozentsätze sind das
+zugerechnete Zeiten (§ 9), ohne Fall des § 10 und ohne Dienstunfähigkeit oder Dienstunfall nach § 3a Abs 3 oder 4. Die Prozentsätze sind das
 Ausmaß, nicht der Betrag in Euro; Vergleichsberechnungen (§§ 53b bis 53d, § 64 Abs 2 und 3) können den Betrag erhöhen.
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -59,9 +59,9 @@ theorem frage_vorzeitig_29_monate :
     kuerzung ⟨2026, 9, 1⟩ ⟨1964, 5, 5⟩ .vorzeitig 29 = .offen := by decide
 
 open AustrianLawLean.BBPG.Ruhegenuss in
-/-- **Frage:** Ich wurde 1976 geboren. Richtet sich meine Pensionshöhe nach § 8 BB-PG?
-    **Antwort:** Nein. Nach § 1 Abs 12 gelten für nach dem 31. Dezember 1975 Geborene ASVG und APG (mit der
-    Kontoerstgutschrift des § 72); das Modell rechnet dafür nicht. -/
+/-- **Frage:** Ich wurde 1976 geboren. Richtet sich meine Pensionshöhe unmittelbar nach § 8 BB-PG?
+    **Antwort:** Nein. Nach § 1 Abs 12 gelten für nach dem 31. Dezember 1975 Geborene ASVG und APG. Mittelbar wirkt § 8
+    aber über die Kontoerstgutschrift zum 1. Jänner 2014 (§ 72 Abs 2); das Modell rechnet sie nicht. -/
 theorem frage_jahrgang_1976 :
     apgJahrgang ⟨1976, 3, 1⟩ = true ∧ ruhegenuss ⟨2026, 9, 1⟩ ⟨1976, 3, 1⟩ false ⟨0, 270⟩ = .nichtGeregelt := by decide
 
