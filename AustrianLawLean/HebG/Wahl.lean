@@ -21,7 +21,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine
 ## Geltungsbeginn
 
 § 48 in der gelesenen Fassung ab dem 25. Mai 2018 (die Fassung davor hatte den gleichen Abs 2, Stichprobe 2012, ist aber nicht
-modelliert), § 49 ab dem 29. April 1994. Für frühere Tage geben die Funktionen `none`.
+modelliert), § 49 ab dem 29. April 1994. Für frühere Tage geben die Funktionen mit Datum `none`; `mandate` und
+`imErstenWahlgang` rechnen ohne Datum.
 
 ## Rechtsprechung
 
@@ -45,6 +46,8 @@ Abgefragt am 26. Dezember 2026 beim OGH (Justiz), VwGH und LVwG zu ‚HebG 1994 
 * @nicht-modelliert 10010804/p48/abs4: Wählbarkeit aller Wahlberechtigten.
 * @nicht-modelliert 10010804/p48/abs5: Verordnungsermächtigung.
 * @nicht-modelliert 10010804/p48/abs6: Datenschutz.
+* @nicht-modelliert 10010804/p48/abs2/satz1: Grundsatz der Verhältniswahl; die Rechnung regeln die folgenden Sätze.
+* @nicht-modelliert 10010804/p49/abs6/satz1: Nachwahl bei Ausscheiden; Voraussetzungen und Frist stehen im nächsten Satz.
 * @nicht-modelliert 10010804/p49/abs4: Vertretung nach außen.
 * @nicht-modelliert 10010804/p49/abs5: Vorsitz im Vorstand.
 * @nicht-modelliert 10010804/p49/abs7: Verordnungsermächtigung.

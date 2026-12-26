@@ -25,7 +25,8 @@ theorem frage_nachgeburt :
 
 /-- **Frage:** Die Mutter will eine Nottaufe, der Vater nicht. Darf die Hebamme taufen?
     **Antwort:** Offen. Das Gesetz verlangt die Einwilligung der Eltern und sagt nicht, ob eine Stimme genügt (§ 6 Abs 6
-    Hebammengesetz). -/
+    Hebammengesetz). Die Regeln der Obsorge sind nicht eingerechnet: Bei gemeinsamer Obsorge braucht etwa der Eintritt in eine
+    Kirche die Zustimmung des anderen Elternteils (§ 167 Abs 2 ABGB). -/
 theorem frage_nottaufe : HebG.Ausuebung.nottaufe ⟨2026, 12, 26⟩ 2 1 = some .offen := by decide +kernel
 
 /-- **Frage:** Eine Hebamme aus Deutschland will vorübergehend in Österreich arbeiten. Ihr Abschluss muss nicht nachgeprüft

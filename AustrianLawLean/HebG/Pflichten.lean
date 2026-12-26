@@ -59,7 +59,7 @@ Prüfbericht, dazu beim LVwG zu den §§ 22 und 22a und beim VwGH zu § 10. Zur 
 
 ## Nicht modelliert
 
-* § 3, § 4, § 6 Abs 4 und 6, § 7 sind in `HebG.Ausuebung`. Nicht modelliert: § 9 Abs 1 und § 9a (Inhalt der Dokumentation,
+* § 3, § 4, § 6 Abs 2, 4 und 6, § 7 sind in `HebG.Ausuebung`. Nicht modelliert: § 9 Abs 1 und § 9a (Inhalt der Dokumentation,
   Aufklärung).
 * § 8 Abs 2 und 3 (Datenkatalog, Porto).
 * § 17, § 19, § 21 sind in `HebG.Ausuebung`. Nicht modelliert: § 22 Abs 2 bis 4 (Streichung, Verständigung).

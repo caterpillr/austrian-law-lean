@@ -84,7 +84,7 @@ Abgefragt am 26. Dezember 2026 beim OGH (Justiz), VwGH und LVwG zu ‚HebG 1994 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 4, 6, 7, 17, 19, 21 HebG | `nachgeburt_genau_zwei_stunden`, `weitere_fortbildung_nach_fuenf_jahren`, `ohne_nachpruefung_sofort`
+-- Modultabelle: §§ 3, 4, 6, 7, 17, 19, 21 HebG | `nachgeburt_genau_zwei_stunden`, `weitere_fortbildung_nach_fuenf_jahren`, `mangelndes_deutsch_schliesst_aus`
 
 namespace AustrianLawLean.HebG.Ausuebung
 
@@ -174,13 +174,16 @@ def anordnungSchwangerschaft (mehrlinge : Bool) (andererZustand : Wertung) : Wer
 def anordnungWochenbett (nachFruehgeburt : Bool) (andererZustand : Wertung) : Wertung :=
   if nachFruehgeburt then .ja else andererZustand
 
+/-- Ausgewiesen: entfaltet nur die Definition. -/
 theorem mehrlingsschwangerschaft_immer (w : Wertung) : anordnungSchwangerschaft true w = .ja := rfl
+/-- Ausgewiesen: entfaltet nur die Definition. -/
 theorem fruehgeburt_im_wochenbett (w : Wertung) : anordnungWochenbett true w = .ja := rfl
 example : anordnungSchwangerschaft false .offen = .offen := rfl
 example : anordnungWochenbett false .nein = .nein := rfl
 
 /-- § 4 Abs 1 und § 6 Abs 2: Darf die Hebamme ohne ärztliche Anordnung weiter tätig sein? Ist eine Anordnung nötig und liegt ein
-Notfall vor, stehen das Verbot und die Hilfspflicht nebeneinander (`offen`).
+Notfall vor, stehen das Verbot und die Hilfspflicht nebeneinander (`offen`). Ein `ja` heißt nur, dass § 4 nicht
+entgegensteht (§§ 2 und 5 bleiben); das Weigerungsverbot des § 6 Abs 2 selbst bildet die Funktion nicht ab.
 @key 10010804/p6/abs2 -/
 def darfOhneArzt (noetig : Wertung) (notfall : Bool) : Wertung :=
   match noetig with
@@ -188,7 +191,9 @@ def darfOhneArzt (noetig : Wertung) (notfall : Bool) : Wertung :=
   | .ja => if notfall then .offen else .nein
   | .offen => .offen
 
+/-- Ausgewiesen: entfaltet nur die Definition. -/
 theorem ohne_arzt_im_regelfall (n : Bool) : darfOhneArzt .nein n = .ja := rfl
+/-- Ausgewiesen: entfaltet nur die Definition. -/
 theorem notfall_bleibt_offen : darfOhneArzt .ja true = .offen ∧ darfOhneArzt .ja false = .nein := ⟨rfl, rfl⟩
 example : darfOhneArzt (anordnungNoetig musterGeburt) false = .ja := by decide
 
@@ -227,7 +232,8 @@ structure Offenbarung where
   /-- § 6 Abs 4: Auskunft über die Beobachtungen an die Ärztin oder den Arzt bei der Zusammenarbeit nach § 4. -/
   auskunftAnAerztinNach6Abs4 : Wertung := .offen
 
-/-- § 6 Abs 4, § 7 Abs 2 und 2a: Besteht die Verschwiegenheitspflicht für diese Offenbarung nicht? Ein `nein` heißt: Die Pflicht besteht.
+/-- § 6 Abs 4, § 7 Abs 2 und 2a: Besteht die Verschwiegenheitspflicht für diese Offenbarung nicht? Ein `nein` heißt: Keiner der hier geprüften
+Gründe greift; andere gesetzliche Pflichten (etwa die Anzeige der Geburt nach § 8 Abs 1) sind nicht geprüft.
 @key 10010804/p7/abs1
 @key 10010804/p7/abs2
 @key 10010804/p7/abs2a
@@ -299,7 +305,8 @@ example : bewilligungMoeglich { musterAntrag with gleichwertigeAusbildungAusserh
 
 /-- § 17 Abs 1: Die erste Bewilligung reicht bis zu einem Jahr und kann um ein Jahr verlängert werden (zusammen zwei), eine
 weitere Fortbildung dauert höchstens ein Jahr. *Lesart*: Endet sie vor dem Jahrestag, ist sie im Rahmen; am Jahrestag selbst
-`offen` (Zählweise), danach nein. `none`: Ende vor Beginn.
+`offen` (Zählweise), danach nein. `erstmalig` meint die Gesamtdauer der ersten Bewilligung samt Verlängerung, nicht eine
+einzelne Bewilligung. `none`: Ende vor Beginn.
 @key 10010804/p17/abs1/satz2 -/
 def dauerImRahmen (erstmalig : Bool) (beginn ende : Datum) : Option Wertung :=
   if Datum.lt ende beginn then none
@@ -377,7 +384,8 @@ def fristAbgelaufen (d : Dienstleistung) (tag : Datum) : Wertung :=
   (Fristende.rechtzeitigMitOderOhneVerschiebung (d.unterlagenVollstaendigAm.plusMonate 2) tag).nicht
 
 /-- § 21 Abs 1, 2, 4, 6 und 7: Darf die Dienstleistung an diesem Tag beginnen? Ohne Aufenthalt im Inland verlangt Abs 2 keine
-Meldung, und die Nachprüfung knüpft an die Meldung an. Der Fall einer festgestellten, noch nicht geprüften
+Meldung, und die Nachprüfung knüpft an die Meldung an. Eine Untersagung oder ein festgestellter wesentlicher Unterschied
+(Abs 6) gehen vor. Der Fall einer festgestellten, noch nicht geprüften
 Lücke ist `offen`: Abs 7 nennt den Fristablauf, Abs 6 eine Prüfung danach.
 @key 10010804/p21/abs1
 @key 10010804/p21/abs2
@@ -388,20 +396,20 @@ Lücke ist `offen`: Abs 7 nennt den Fristablauf, Abs 6 eine Prüfung danach.
 def darfBeginnen (d : Dienstleistung) (tag : Datum) : Option Wertung :=
   abStichtag ⟨2022, 5, 25⟩ tag
     (Wertung.und d.voraussetzungenAbs1
-      (if !d.aufenthaltImInland then .ja
-       else if !d.vollstaendigGemeldet then .nein
-       else if !d.nachpruefungNoetig then .ja
-       else match d.nachpruefung with
-         | .positiv => .ja
-         | .untersagt => .nein
-         | .wesentlicherUnterschied => .offen
-         | .keine => fristAbgelaufen d tag))
+      (match d.nachpruefung with
+       | .untersagt => .nein
+       | .wesentlicherUnterschied => .offen
+       | n =>
+         if !d.aufenthaltImInland then .ja
+         else if !d.vollstaendigGemeldet then .nein
+         else if !d.nachpruefungNoetig then .ja
+         else if n = .positiv then .ja else fristAbgelaufen d tag))
 
-/-- Abs 7 Z 2: Ohne Nachprüfung darf sofort nach vollständiger Meldung begonnen werden. -/
+/-- Abs 7 Z 2: Ohne Nachprüfung darf sofort nach vollständiger Meldung begonnen werden (ausgewiesen: folgt aus den Zweigen). -/
 theorem ohne_nachpruefung_sofort (d : Dienstleistung) (t : Datum) (ht : Datum.lt t ⟨2022, 5, 25⟩ = false)
-    (h1 : d.voraussetzungenAbs1 = .ja) (hm : d.vollstaendigGemeldet = true) (hn : d.nachpruefungNoetig = false) :
-    darfBeginnen d t = some .ja := by
-  cases ha : d.aufenthaltImInland <;> simp [darfBeginnen, abStichtag, ht, h1, ha, hm, hn, Wertung.und]
+    (h1 : d.voraussetzungenAbs1 = .ja) (hm : d.vollstaendigGemeldet = true) (hn : d.nachpruefungNoetig = false)
+    (hk : d.nachpruefung = .keine) : darfBeginnen d t = some .ja := by
+  cases ha : d.aufenthaltImInland <;> simp [darfBeginnen, abStichtag, ht, h1, ha, hm, hn, hk, Wertung.und]
 
 /-- § 21 Abs 3 Satz 1: Die Meldung ist einmal jährlich zu erneuern, wenn im betreffenden Jahr wieder Dienstleistungen geplant sind.
 *Lesart*: ‚Jahr‘ als Zeitraum von zwölf Monaten ab der letzten Meldung oder als Kalenderjahr; stimmen beide nicht überein oder ist der Jahrestag selbst erreicht (§ 902 ABGB), `offen`.
@@ -425,7 +433,11 @@ example : darfBeginnen { musterDienstleistung with nachpruefung := .untersagt } 
 example : darfBeginnen { musterDienstleistung with nachpruefung := .wesentlicherUnterschied } ⟨2026, 8, 3⟩ = some .offen := by decide +kernel
 example : darfBeginnen { musterDienstleistung with vollstaendigGemeldet := false } ⟨2026, 8, 3⟩ = some .nein := by decide +kernel
 example : darfBeginnen { musterDienstleistung with nachpruefungNoetig := false } ⟨2026, 3, 3⟩ = some .ja :=
-  ohne_nachpruefung_sofort _ _ (by decide +kernel) rfl rfl rfl
+  ohne_nachpruefung_sofort _ _ (by decide +kernel) rfl rfl rfl rfl
+example : darfBeginnen { musterDienstleistung with nachpruefung := .untersagt, aufenthaltImInland := false } ⟨2026, 8, 3⟩ = some .nein := by
+  decide +kernel
+example : darfBeginnen { musterDienstleistung with nachpruefung := .untersagt, nachpruefungNoetig := false } ⟨2026, 8, 3⟩ = some .nein := by
+  decide +kernel
 example : darfBeginnen { musterDienstleistung with aufenthaltImInland := false, vollstaendigGemeldet := false } ⟨2026, 3, 3⟩ = some .ja := by
   decide +kernel
 example : darfBeginnen { musterDienstleistung with voraussetzungenAbs1 := .nein } ⟨2026, 8, 3⟩ = some .nein := by decide +kernel

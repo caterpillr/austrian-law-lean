@@ -34,6 +34,11 @@ und `viertelVerlangt` rechnen ohne Datum): § 40 ab dem 25. Mai 2018, § 42 ab d
 29. April 1994, § 52 ab dem 26. Juni 2002, § 53 ab dem 1. Jänner 2003 (Tage laut RIS bei den Dokumenten). § 62 Abs 5 nennt
 das Inkrafttreten von § 53 Abs 4. Frühere Fassungen sind nicht modelliert.
 
+* @nicht-modelliert 10010804/p42/abs3/satz2: Recht auf Einsicht in den öffentlichen Teil des Registers; ohne Voraussetzung.
+* @nicht-modelliert 10010804/p46/abs7/satz2: Weitere Einberufungsberechtigte; reine Zuständigkeit.
+* @nicht-modelliert 10010804/p53/abs4/satz2: Regierungskommissär bei Abberufung des Vorstands; Organisationsfolge ohne Zahl oder Frist.
+* @nicht-modelliert 10010804/p53/abs4/satz3: Verweis auf § 49 Abs 6 für das abberufene Präsidium; dort `HebG.Wahl`.
+
 ## Rechtsprechung
 
 Abgefragt am 26. Dezember 2026 beim OGH (Justiz), VwGH und LVwG zu ‚HebG 1994 §‘ 42a, 46 und 52. Zu § 42a ein Treffer:
@@ -79,7 +84,7 @@ nach § 22 Abs 3; er betrifft die Vertrauenswürdigkeit, die im Modell eine Wert
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 40, 42, 42a, 42b, 42e, 46, 47, 52, 53 HebG | `drittel_genau`, `zwei_drittel_ja`, `aufbewahrung_zehn_jahre`
+-- Modultabelle: §§ 40, 42, 42a, 42b, 42e, 46, 47, 52, 53 HebG | `drittel_genau`, `zwei_drittel_ja`
 
 namespace AustrianLawLean.HebG.Gremium
 
@@ -144,6 +149,7 @@ def aufzubewahren (streichung tag : Datum) : Option Bool :=
   if Datum.lt tag streichung || Datum.lt tag ⟨2018, 5, 25⟩ then none
   else if Datum.le tag (streichung.plusJahre 10) then some true else none
 
+/-- Ausgewiesen: entfaltet nur die Definition. -/
 theorem aufbewahrung_zehn_jahre (s t : Datum) (h1 : Datum.lt t s = false) (h2 : Datum.lt t ⟨2018, 5, 25⟩ = false)
     (h3 : Datum.le t (s.plusJahre 10) = true) : aufzubewahren s t = some true := by
   simp [aufzubewahren, h1, h2, h3]
@@ -289,26 +295,27 @@ example : einfacheMehrheit ⟨2026, 12, 26⟩ 10 6 5 none = none := by decide +k
 Anwesenden. Zählt die vorsitzende Person mit, braucht es mehr; an der Grenze `offen`.
 @key 10010804/p46/abs6 -/
 def zweiDrittel (stichtag : Datum) (anwesendOhneVorsitz dafuer : Nat) : Option Wertung :=
-  if anwesendOhneVorsitz < dafuer then none
+  if anwesendOhneVorsitz < dafuer ∨ anwesendOhneVorsitz = 0 then none
   else abStichtag ⟨1994, 4, 29⟩ stichtag
     (if 2 * (anwesendOhneVorsitz + 1) ≤ 3 * dafuer then .ja
      else if 2 * anwesendOhneVorsitz ≤ 3 * dafuer then .offen else .nein)
 
 theorem zwei_drittel_ja (s : Datum) (a j : Nat) (hs : Datum.lt s ⟨1994, 4, 29⟩ = false) (hj : j ≤ a)
     (h : 2 * (a + 1) ≤ 3 * j) : zweiDrittel s a j = some .ja := by
-  have h1 : ¬ a < j := by omega
+  have h1 : ¬ (a < j ∨ a = 0) := by omega
   simp [zweiDrittel, abStichtag, hs, h1, h]
 
 example : zweiDrittel ⟨2026, 12, 26⟩ 30 21 = some .ja := by decide +kernel
 example : zweiDrittel ⟨2026, 12, 26⟩ 30 20 = some .offen := by decide +kernel
 example : zweiDrittel ⟨2026, 12, 26⟩ 30 19 = some .nein := by decide +kernel
 example : zweiDrittel ⟨2026, 12, 26⟩ 30 31 = none := by decide +kernel
+example : zweiDrittel ⟨2026, 12, 26⟩ 0 0 = none := by decide +kernel
 example : zweiDrittel ⟨2026, 12, 26⟩ 30 21 = some .ja :=
   zwei_drittel_ja _ _ _ (by decide +kernel) (by decide) (by decide)
 
 /-- § 46 Abs 7 Satz 1: Verlangt ein Viertel der Mitglieder eine außerordentliche Hauptversammlung?
 @key 10010804/p46/abs7/satz1 -/
-def viertelVerlangt (mitglieder verlangende : Nat) : Bool := decide (mitglieder ≤ 4 * verlangende)
+def viertelVerlangt (mitglieder verlangende : Nat) : Bool := decide (0 < mitglieder ∧ mitglieder ≤ 4 * verlangende)
 
 /-- § 46 Abs 7: Einberufung innerhalb von vierzehn Tagen ab dem Verlangen. `none`: kein Verlangen eines Viertels (dann gilt
 die Pflicht nicht), mehr Verlangende als Mitglieder, Einberufung vor dem Verlangen oder früheres Recht. *Lesart*: einberufen heißt, die Einberufung ergeht.
@@ -320,6 +327,7 @@ def einberufungRechtzeitig (mitglieder verlangende : Nat) (verlangen einberufung
 
 example : viertelVerlangt 400 100 = true := by decide
 example : viertelVerlangt 401 100 = false := by decide
+example : viertelVerlangt 0 0 = false := by decide
 example : einberufungRechtzeitig 400 100 ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = some .ja := by decide +kernel
 example : einberufungRechtzeitig 400 100 ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = some .nein := by decide +kernel
 example : einberufungRechtzeitig 400 401 ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = none := by decide +kernel
