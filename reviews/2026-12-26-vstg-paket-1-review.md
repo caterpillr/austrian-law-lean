@@ -253,7 +253,7 @@ Sätze, die nur die Definition wiederholten (Abschnitt B): ersetzt durch `tatort
 
 ### Rechtsprechung
 
-Gelesen und eingearbeitet: VwGH 85/01/0172, 98/02/0331, 99/03/0049, 82/02/0241, Ra 2025/01/0221, Ro 2018/02/0023, 2001/02/0273, 2010/03/0191. Gezielte Suchen: § 15 ein Treffer (gelesen), § 18 zwölf und § 26 27 Treffer (nur Kopfzeilen), § 34a keiner.
+Gelesen und eingearbeitet (99/03/0049 gelesen, nicht zitiert): VwGH 85/01/0172, 98/02/0331, 82/02/0241, Ra 2025/01/0221, Ro 2018/02/0023, 2001/02/0273, 2010/03/0191. Gezielte Suchen: § 15 ein Treffer (gelesen), § 18 zwölf und § 26 27 Treffer (nur Kopfzeilen), § 34a keiner.
 
 ### Prüfungen und Mutation
 
