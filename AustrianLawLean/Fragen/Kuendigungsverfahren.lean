@@ -1,4 +1,5 @@
 import AustrianLawLean.ArbVG.KuendigungsverfahrenAllaussagen
+import AustrianLawLean.ArbVG.Kuendigungsschutz105
 
 /-!
 # Fragen: Fristen bei Kündigung mit Betriebsrat (§§ 105, 107 ArbVG)
@@ -41,6 +42,30 @@ theorem frage_klage_nach_jahreswechsel :
     rechtzeitigAm (.bis ⟨2027, 1, 4⟩) ⟨2027, 1, 4⟩ = .innerhalbDerFrist ∧
     rechtzeitigAm (.bis ⟨2027, 1, 4⟩) ⟨2027, 1, 5⟩ = .nachFristende ∧
     anfechtungRechtzeitig (.bis ⟨2027, 1, 4⟩) ⟨2027, 1, 8⟩ (some ⟨2027, 1, 4⟩) = .innerhalbDerFrist := by
+  decide +kernel
+
+open AustrianLawLean.ArbVG.Kuendigungsschutz105 AustrianLawLean.ArbVG.Kuendigungsverfahren AustrianLawLean.AVG.Fristen
+  AustrianLawLean.ArbVG.Kuendigungsanfechtung AustrianLawLean.Grundlagen.Wertung.Wertung in
+/-- **Frage:** Ich wurde entlassen, und der Betriebsrat hat der Entlassung zugestimmt. Kann ich sie trotzdem anfechten?
+    **Antwort:** Ja, aber nur binnen zwei Wochen ab Zugang der Entlassung. Erfolg hat die Klage nur, wenn Sie wegen eines verbotenen Grundes wie Ihrer Gewerkschaftsmitgliedschaft entlassen wurden und selbst keinen Entlassungsgrund gesetzt haben. Als bloß sozial ungerecht können Sie die Entlassung nach der Zustimmung nicht mehr anfechten. -/
+theorem frage_entlassung_mit_zustimmung :
+    anfechtungsfrist kalender2026 .betriebsratBesteht .arbeitnehmer .zustimmung false ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = .bis ⟨2026, 3, 16⟩ ∧
+    entlassungRechtsunwirksam (.bis ⟨2026, 3, 16⟩) .arbeitnehmer .zustaendig ⟨2026, 3, 16⟩ ja nein nein true nein = ja ∧
+    entlassungRechtsunwirksam (.bis ⟨2026, 3, 16⟩) .arbeitnehmer .zustaendig ⟨2026, 3, 17⟩ ja nein nein true nein = nein ∧
+    entlassungRechtsunwirksam (.bis ⟨2026, 3, 16⟩) .arbeitnehmer .zustaendig ⟨2026, 3, 16⟩ nein nein ja true nein = nein ∧
+    entlassungRechtsunwirksam (.bis ⟨2026, 3, 16⟩) .arbeitnehmer .zustaendig ⟨2026, 3, 16⟩ ja nein ja true ja = nein := by
+  decide +kernel
+
+open AustrianLawLean.ArbVG.Kuendigungsschutz105 AustrianLawLean.ArbVG.Kuendigungsverfahren AustrianLawLean.AVG.Fristen
+  AustrianLawLean.ArbVG.Kuendigungsanfechtung AustrianLawLean.Grundlagen.Wertung.Wertung in
+/-- **Frage:** Ich bin 57 und seit 20 Jahren in der Firma. Man will mich kündigen, weil ich altersbedingt langsamer arbeite. Schützt mich mein Alter?
+    **Antwort:** Nicht unbedingt. Anfechten können Sie nur, wenn der Betriebsrat der Kündigung nicht zugestimmt hat, und nur binnen zwei Wochen ab Zugang; hat er widersprochen, kann die Frist später enden. Bei der Anfechtung darf sich der Arbeitgeber auf Ihr Tempo nur stützen, wenn die Interessen des Betriebs erheblich leiden. Wurden Sie erst mit 50 oder später und nach dem 30. Juni 2017 eingestellt, ist offen, ob diese Hürde gilt. -/
+theorem frage_kuendigung_im_alter :
+    sozial { monateImBetrieb := 240, brStellung := .zustimmung, wesentlicheInteressenBeeintraechtigt := .ja } = .ausgeschlossenDurchZustimmung ∧
+    anfechtungsfrist kalender2026 .betriebsratBesteht .arbeitnehmer .keineStellungnahme false ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = .bis ⟨2026, 3, 16⟩ ∧
+    personBeiAlter ja ja ja ja nein ⟨2006, 3, 1⟩ ⟨2026, 3, 2⟩ false = nein ∧
+    personBeiAlter ja ja ja ja ja ⟨2006, 3, 1⟩ ⟨2026, 3, 2⟩ false = ja ∧
+    personBeiAlter ja ja ja ja nein ⟨2018, 3, 1⟩ ⟨2026, 3, 2⟩ true = offen := by
   decide +kernel
 
 end AustrianLawLean.Fragen.Kuendigungsverfahren

@@ -5,7 +5,7 @@ import AustrianLawLean.AVG.Fristen
 /-!
 # Betriebsvereinbarung: Abschluss, Wirkung, Kündigung, zustimmungspflichtige Maßnahmen (§§ 29 bis 32, 96, 96a, 97 ArbVG)
 
-Fassung: RIS, geltende Fassung am 10. Dezember 2026. Arbeitsverfassungsgesetz (ArbVG), Gesetzesnummer 10008329: § 29 (`NOR12096997`),
+Fassung: RIS, geltende Fassung am 10. Dezember 2026. Arbeitsverfassungsgesetz (ArbVG), Gesetzesnummer `10008329`: § 29 (`NOR12096997`),
 § 30 (`NOR12096998`), § 31 (`NOR40062841`), § 32 (`NOR12097000`), § 96 (`NOR40123095`), § 96a (`NOR12097069`), § 97 (`NOR40264545`), § 169 (`NOR12112274`).
 
 Zitate:
@@ -124,7 +124,7 @@ Wirkungsbeginn vorliegt (Parameter `kundgemacht`).
   bleibt es bei `keineNormativeWirkung`; ist eines offen und keines verneint, bleibt es `offen`.
 * **Wirkungsbeginn (`bvWirkung_beginn`):** Ohne Bestimmung wirkt sie ab dem Tag nach der Unterzeichnung, auch über den Jahreswechsel.
 * **Günstigkeit (`einzelvereinbarungGilt_tabelle`):** Nach § 31 Abs 3 Satz 2 ist eine Einzelvereinbarung „nur gültig, soweit“ sie günstiger ist oder eine Angelegenheit betrifft, die
-  die Betriebsvereinbarung nicht regelt. Das Ergebnis `ja` heißt daher nur „durch § 31 Abs 3 nicht ausgeschlossen“ (andere Unwirksamkeitsgründe bleiben offen), `nein` „insoweit ungültig“; ob sie günstiger ist,
+  die Betriebsvereinbarung nicht regelt. Das Ergebnis `ja` heißt daher nur ‚durch § 31 Abs 3 nicht ausgeschlossen‘ (andere Unwirksamkeitsgründe bleiben offen), `nein` „insoweit ungültig“; ob sie günstiger ist,
   ist ein Parameter ohne Voreinstellung.
 * **Kündigung der fakultativen Betriebsvereinbarung (`kuendigung_drei_monate_grenzen`):** Drei Monate zum Letzten eines Kalendermonats: Zugang am Donnerstag, 26. 11. 2026
   wirkt zum 28. 2. 2027. Bei Zugang am Freitag, 27. 11. oder Montag, 30. 11. fällt das rechnerische Fristende auf ein Wochenende; ob es dann hinausrückt, ist offen, und damit auch, ob die Kündigung zum 28. 2. oder zum 31. 3. 2027 wirkt. Im Zweifel einen Monat früher kündigen. Erzwingbare Betriebsvereinbarungen sind nicht kündbar
@@ -142,10 +142,9 @@ Wirkungsbeginn vorliegt (Parameter `kundgemacht`).
 
 ## Nicht modelliert
 
-* Katalog des § 97 Abs 1 im Einzelnen (Z 1 bis 27), Schlichtungsstellenverfahren und Zusammensetzung (§§ 144 ff.), Übergang des Betriebs (§ 31 Abs 4 bis 7),
-  Heimarbeiter (§ 31 Abs 2), Übermittlung an Interessenvertretungen (§ 30 Abs 3), Auflegen und Anschlag als Form im Einzelnen (RS0114617),
-  Kündigung gleicher Art nach § 97 Abs 4, Zusammenspiel von § 96 und § 96a bei Datensystemen, die auch die Menschenwürde berühren (§ 96a Abs 3), Verhältnis zu
-  DSGVO und DSG.
+* Schlichtungsstellenverfahren und Zusammensetzung (§§ 144 ff.), Auflegen und Anschlag als Form im Einzelnen (RS0114617), Verhältnis zu DSGVO und DSG.
+* Katalog des § 97 Abs 1, Betriebsübergang (§ 31 Abs 4 bis 7), Heimarbeiter (§ 31 Abs 2), Kündigung gleicher Art (§ 97 Abs 4) und § 96a Abs 3 stehen in
+  `ArbVG.Betriebsvereinbarung97`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -185,20 +184,35 @@ inductive BvWirkung where
   | offen
   deriving DecidableEq, Repr
 
-/-- Wirksamkeitsbeginn: der vereinbarte, sonst der Tag nach der Unterzeichnung (§ 30 Abs 2 ArbVG). -/
+/-- Wirksamkeitsbeginn: der vereinbarte, sonst der Tag nach der Unterzeichnung (§ 30 Abs 2 ArbVG).
+@key p30/abs2 -/
 def wirksamkeitsbeginn (a : BvAbschluss) : Datum := a.vereinbarterBeginn.getD a.unterzeichnet.folgetag
 
 /-- **Wirkung der Betriebsvereinbarung (§§ 29, 30, 31 Abs 1 ArbVG):** unmittelbar rechtsverbindlich nur bei Schriftform, Abschluss mit dem Betriebsrat,
-Vorbehalt durch Gesetz oder Kollektivvertrag und Kundmachung. -/
+Vorbehalt durch Gesetz oder Kollektivvertrag und Kundmachung.
+@key p29/t1
+@key p30/abs1 -/
 def bvWirkung (a : BvAbschluss) : BvWirkung :=
   match und (ofBool (a.schriftlich && a.mitBetriebsrat)) (und a.vorbehalten a.kundgemacht) with
   | ja => .ab (wirksamkeitsbeginn a)
   | nein => .keineNormativeWirkung
   | offen => .offen
 
+/-- **§ 30 Abs 3:** Hat der Betriebsinhaber am Tag `tag` noch Ausfertigungen zu übermitteln? Nach dem Wirksamwerden je eine an die zuständige gesetzliche
+Interessenvertretung der Arbeitgeber und der Arbeitnehmer. Auf die Rechtswirkung hat das keinen Einfluss.
+@key p30/abs3 -/
+def bvAusfertigungOffen (w : BvWirkung) (tag : Datum) (anArbeitgeberVertretung anArbeitnehmerVertretung : Bool) : Wertung :=
+  match w with
+  | .keineNormativeWirkung => nein
+  | .ab d => ofBool (d.le tag && !(anArbeitgeberVertretung && anArbeitnehmerVertretung))
+  | .offen => if anArbeitgeberVertretung && anArbeitnehmerVertretung then nein else offen
+
 /-- **Günstigkeitsprinzip (§ 31 Abs 3 Satz 2 ArbVG):** Die Einzelvereinbarung ist „nur gültig, soweit“ sie für den Arbeitnehmer günstiger ist oder eine Angelegenheit betrifft, die die
 Betriebsvereinbarung nicht regelt. Das Ergebnis `ja` heißt: nach § 31 Abs 3 nicht ausgeschlossen (die Bedingung des Wortlauts ist erfüllt; andere Unwirksamkeitsgründe bleiben offen); `nein`: insoweit
-ungültig. `guenstiger` ist der Günstigkeitsvergleich, `geregeltDurchBv` die Frage, ob die Betriebsvereinbarung die Angelegenheit regelt. -/
+ungültig. Damit ist auch Satz 1 gerechnet: Aufheben oder beschränken kann die Einzelvereinbarung nicht, günstiger regeln schon. `guenstiger` ist der Günstigkeitsvergleich, `geregeltDurchBv` die Frage, ob die Betriebsvereinbarung die Angelegenheit regelt.
+@key p31/abs3/satz1
+@key p31/abs3/satz2
+@nicht-modelliert p31/abs3/satz3: Verweis auf § 3 Abs 2 ArbVG; die Zusammenfassung zusammenhängender Bestimmungen rechnet `KollektivvertragBegriff1.gemeinsamZuVergleichen`, ihr Ergebnis geht als Wertung `guenstiger` ein. -/
 def einzelvereinbarungGilt (guenstiger geregeltDurchBv : Wertung) : Wertung := oder guenstiger (nicht geregeltDurchBv)
 
 /-- Art der Betriebsvereinbarung für Kündigung und Nachwirkung. -/
@@ -242,7 +256,10 @@ def fruehesterKuendigungstermin (k : AVG.Fristen.Kalender) (zugang : Datum) : Op
 
 /-- **Kündigung der Betriebsvereinbarung (§§ 32 Abs 1 und 2, 96 Abs 2 ArbVG):** erzwingbare nicht; die des § 96 jederzeit ohne Frist; fakultative mit drei Monaten
 zum Letzten eines Kalendermonats; jeweils nur schriftlich (`schriftlich`: die Kündigung ist schriftlich) und nur, soweit die Betriebsvereinbarung ihre Geltungsdauer nicht selbst regelt
-(`geltungsdauerGeregelt`: `ja` → `richtetSichNachRegelung`, `nein` → die Kündigung wirkt, `offen` → `offen`). -/
+(`geltungsdauerGeregelt`: `ja` → `richtetSichNachRegelung`, `nein` → die Kündigung wirkt, `offen` → `offen`).
+@key p32/abs1
+@key p32/abs2
+@key p96/abs2/satz1 -/
 def bvKuendigung (k : AVG.Fristen.Kalender) (sorte : BvSorte) (geltungsdauerGeregelt : Wertung) (schriftlich : Bool) (zugang : Datum) : BvKuendigung :=
   match sorte with
   | .erzwingbar => .nichtMoeglich
@@ -283,7 +300,9 @@ inductive BvNachwirkung where
   deriving DecidableEq, Repr
 
 /-- **Nachwirkung (§ 32 Abs 3, § 96 Abs 2 ArbVG mit OGH RS0130915 und RS0114616):** nach Kündigung `bisNeueRegelung`, wenn die Geltungsdauer nicht ausdrücklich
-geregelt ist; bei ausdrücklicher Regelung, bei einvernehmlichem Ende, bei Wegfall des Vorbehalts und bei Betriebsvereinbarungen nach § 96 keine. -/
+geregelt ist; bei ausdrücklicher Regelung, bei einvernehmlichem Ende, bei Wegfall des Vorbehalts und bei Betriebsvereinbarungen nach § 96 keine.
+@key p32/abs3/satz1
+@key p96/abs2/satz2 -/
 def bvNachwirkung (sorte : BvSorte) (erloschen : BvErloschen) (geltungsdauerGeregelt : Wertung) : BvNachwirkung :=
   match erloschen with
   | .wegfallDesVorbehalts => .keine
@@ -320,8 +339,8 @@ inductive Massnahme96 where
   /-- Kontrollmaßnahme oder technisches System; `beruehrtMenschenwuerde` (Z 3, RS0134091, RS0121602). -/
   | kontrollsystem (beruehrtMenschenwuerde : Wertung)
   /-- Akkord- und ähnliche Entgelte (Z 4); `kvOderSatzungRegelt`: eine Regelung durch Kollektivvertrag oder Satzung besteht; `entgeltfindungsmethode`:
-  das Entgelt beruht auf einer Entgeltfindungsmethode im Sinn der Z 4. -/
-  | akkordentgelt (kvOderSatzungRegelt entgeltfindungsmethode : Wertung)
+  das Entgelt beruht auf einer Entgeltfindungsmethode im Sinn der Z 4; `heimarbeitsentgelt`: es handelt sich um Heimarbeitsentgelte (von Z 4 ausgenommen). -/
+  | akkordentgelt (kvOderSatzungRegelt entgeltfindungsmethode heimarbeitsentgelt : Wertung)
   /-- Datensystem (§ 96a Abs 1 Z 1); `ueberAllgemeineAngaben`: geht über allgemeine Angaben hinaus; `nurErfuellungVonVerpflichtungen`: die Verwendung geht
   über Verpflichtungen aus Gesetz, kollektiver Rechtsgestaltung oder Arbeitsvertrag nicht hinaus. -/
   | datensystem (ueberAllgemeineAngaben nurErfuellungVonVerpflichtungen : Wertung)
@@ -335,12 +354,15 @@ def bedarfAusWertung (w : Wertung) (wennJa : Zustimmungsbedarf) : Zustimmungsbed
   | nein => .nichtNachDiesenParagraphen
   | offen => .offen
 
-/-- **Zustimmungsbedarf (§ 96 Abs 1 und § 96a Abs 1 ArbVG).** -/
+/-- **Zustimmungsbedarf (§ 96 Abs 1 und § 96a Abs 1 ArbVG).** § 96 Abs 1 Z 4 nimmt die Heimarbeitsentgelte aus.
+@key p96/abs1
+@key p96a/abs1
+@key p96a/abs2/satz1 -/
 def zustimmungsbedarf : Massnahme96 → Zustimmungsbedarf
   | .disziplinarordnung => .nichtErsetzbar
   | .personalfragebogen w => bedarfAusWertung w .nichtErsetzbar
   | .kontrollsystem w => bedarfAusWertung w .nichtErsetzbar
-  | .akkordentgelt kv m => bedarfAusWertung (und (nicht kv) m) .nichtErsetzbar
+  | .akkordentgelt kv m h => bedarfAusWertung (und (nicht kv) (und m (nicht h))) .nichtErsetzbar
   | .datensystem u n => bedarfAusWertung (und u (nicht n)) .ersetzbarDurchSchlichtungsstelle
   | .beurteilungssystem d => bedarfAusWertung d .ersetzbarDurchSchlichtungsstelle
 
@@ -437,8 +459,10 @@ theorem zustimmungsbedarf_beispiele :
     zustimmungsbedarf (.datensystem ja nein) = .ersetzbarDurchSchlichtungsstelle ∧
     zustimmungsbedarf (.datensystem ja ja) = .nichtNachDiesenParagraphen ∧
     zustimmungsbedarf (.beurteilungssystem ja) = .ersetzbarDurchSchlichtungsstelle ∧
-    zustimmungsbedarf (.akkordentgelt ja ja) = .nichtNachDiesenParagraphen ∧
-    zustimmungsbedarf (.akkordentgelt nein ja) = .nichtErsetzbar ∧
+    zustimmungsbedarf (.akkordentgelt ja ja nein) = .nichtNachDiesenParagraphen ∧
+    zustimmungsbedarf (.akkordentgelt nein ja nein) = .nichtErsetzbar ∧
+    zustimmungsbedarf (.akkordentgelt nein ja ja) = .nichtNachDiesenParagraphen ∧
+    zustimmungsbedarf (.personalfragebogen ja) = .nichtErsetzbar ∧
     zustimmungsbedarf (.personalfragebogen nein) = .nichtNachDiesenParagraphen := by
   decide
 
@@ -446,12 +470,19 @@ theorem zustimmungsbedarf_beispiele :
 theorem zustimmungsbedarf_offen_nie_nein :
     zustimmungsbedarf (.kontrollsystem offen) = .offen ∧ zustimmungsbedarf (.personalfragebogen offen) = .offen ∧
     zustimmungsbedarf (.beurteilungssystem offen) = .offen ∧ zustimmungsbedarf (.datensystem offen nein) = .offen ∧
-    zustimmungsbedarf (.akkordentgelt offen ja) = .offen := by
+    zustimmungsbedarf (.akkordentgelt offen ja nein) = .offen := by
   decide
 
 /-- **Satz (Schwellen, Grenzen beidseitig, § 97 Abs 3):** Z 7: 50 nicht, 51 ja. Z 4: 19 nicht, 20 ja. -/
 theorem schwellen_97_abs3 :
     z7Anwendbar 50 = false ∧ z7Anwendbar 51 = true ∧ z4Anwendbar 19 = false ∧ z4Anwendbar 20 = true := by
   decide
+
+theorem arbvg_bv_ausfertigung :
+    bvAusfertigungOffen (.ab ⟨2026, 3, 11⟩) ⟨2026, 3, 11⟩ false true = ja ∧ bvAusfertigungOffen (.ab ⟨2026, 3, 11⟩) ⟨2026, 3, 11⟩ true false = ja ∧
+    bvAusfertigungOffen (.ab ⟨2026, 3, 11⟩) ⟨2026, 3, 11⟩ true true = nein ∧ bvAusfertigungOffen (.ab ⟨2026, 3, 11⟩) ⟨2026, 3, 10⟩ false false = nein ∧
+    bvAusfertigungOffen .keineNormativeWirkung ⟨2026, 3, 11⟩ false false = nein ∧ bvAusfertigungOffen .offen ⟨2026, 3, 11⟩ false false = offen ∧
+    bvAusfertigungOffen .offen ⟨2026, 3, 11⟩ true true = nein ∧ bvAusfertigungOffen .offen ⟨2026, 3, 11⟩ true false = offen ∧
+    bvAusfertigungOffen .offen ⟨2026, 3, 11⟩ false true = offen := by decide
 
 end AustrianLawLean.ArbVG.Betriebsvereinbarung

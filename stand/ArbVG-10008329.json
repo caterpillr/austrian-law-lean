@@ -10,11 +10,15 @@
       "art": "§",
       "nummer": "105",
       "dokumentnummer": "NOR40245727",
+      "historisch": [
+        "NOR40123097"
+      ],
       "hash": "sha256:e1c10c04aaf3dd4a21d52e9316bad5de09089d40999163c9f79fd14e7b826cf7",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ArbVG/Kuendigungsanfechtung.lean",
+        "AustrianLawLean/ArbVG/Kuendigungsschutz105.lean",
         "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
         "AustrianLawLean/ArbVG/KuendigungsverfahrenAllaussagen.lean",
         "AustrianLawLean/Faelle/KrankenstandKuendigung.lean",
@@ -34,6 +38,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ArbVG/Kuendigungsanfechtung.lean",
+        "AustrianLawLean/ArbVG/Kuendigungsschutz105.lean",
         "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
         "AustrianLawLean/ArbVG/KuendigungsverfahrenAllaussagen.lean",
         "AustrianLawLean/Faelle/KuendigungOhneBetriebsrat.lean"
@@ -75,7 +80,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean"
+        "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean",
+        "AustrianLawLean/ArbVG/Betriebsvereinbarung97.lean"
       ]
     },
     {
@@ -115,6 +121,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ArbVG/Informationsrechte91.lean",
         "AustrianLawLean/ArbVG/Mitwirkung.lean"
       ]
     },
@@ -128,6 +135,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ArbVG/Informationsrechte91.lean",
         "AustrianLawLean/ArbVG/Mitwirkung.lean"
       ]
     },
@@ -141,7 +149,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean"
+        "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean",
+        "AustrianLawLean/ArbVG/Betriebsvereinbarung97.lean"
       ]
     },
     {
@@ -167,6 +176,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ArbVG/Informationsrechte91.lean",
         "AustrianLawLean/ArbVG/Mitwirkung.lean"
       ]
     },
@@ -180,6 +190,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ArbVG/Kuendigungsschutz105.lean",
         "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
         "AustrianLawLean/ArbVG/KuendigungsverfahrenAllaussagen.lean"
       ]
@@ -194,6 +205,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsratsmandat115.lean",
         "AustrianLawLean/ArbVG/Betriebsratsschutz.lean",
         "AustrianLawLean/ArbVG/BetriebsratsschutzAllaussagen.lean",
         "AustrianLawLean/Faelle/KuendigungOhneBetriebsrat.lean"
@@ -282,7 +294,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean"
+        "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean",
+        "AustrianLawLean/ArbVG/Betriebsvereinbarung97.lean"
       ]
     },
     {
@@ -296,6 +309,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ArbVG/Betriebsrat.lean",
+        "AustrianLawLean/ArbVG/OrganBildung40.lean",
         "AustrianLawLean/Faelle/KuendigungOhneBetriebsrat.lean"
       ]
     },
@@ -325,7 +339,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ArbVG/Wahlrecht.lean"
+        "AustrianLawLean/ArbVG/Wahlrecht.lean",
+        "AustrianLawLean/ArbVG/Wahlvorbereitung55.lean"
       ]
     },
     {
@@ -338,7 +353,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ArbVG/Wahlrecht.lean"
+        "AustrianLawLean/ArbVG/Wahlrecht.lean",
+        "AustrianLawLean/ArbVG/Wahlvorbereitung55.lean"
       ]
     },
     {
@@ -351,7 +367,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean"
+        "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean",
+        "AustrianLawLean/ArbVG/Betriebsvereinbarung97.lean"
       ]
     },
     {
@@ -364,6 +381,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ArbVG/Informationsrechte91.lean",
         "AustrianLawLean/ArbVG/Mitwirkung.lean"
       ]
     },
@@ -377,6 +395,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsratsmandat115.lean",
         "AustrianLawLean/ArbVG/Betriebsratsschutz.lean"
       ]
     },
@@ -392,6 +411,7 @@
       "dateien": [
         "AustrianLawLean/ArbVG/Betriebsrat.lean",
         "AustrianLawLean/ArbVG/BetriebsratAllaussagen.lean",
+        "AustrianLawLean/ArbVG/Betriebsratsmandat115.lean",
         "AustrianLawLean/Fragen/Betriebsrat.lean"
       ]
     },
@@ -405,7 +425,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ArbVG/Betriebsrat.lean"
+        "AustrianLawLean/ArbVG/Betriebsrat.lean",
+        "AustrianLawLean/ArbVG/OrganBildung40.lean"
       ]
     },
     {
@@ -418,6 +439,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ArbVG/Informationsrechte91.lean",
         "AustrianLawLean/ArbVG/Mitwirkung.lean"
       ]
     },
@@ -431,7 +453,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ArbVG/Wahlrecht.lean"
+        "AustrianLawLean/ArbVG/Wahlrecht.lean",
+        "AustrianLawLean/ArbVG/Wahlvorbereitung55.lean"
       ]
     },
     {
@@ -444,7 +467,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ArbVG/Betriebsrat.lean"
+        "AustrianLawLean/ArbVG/Betriebsrat.lean",
+        "AustrianLawLean/ArbVG/OrganBildung40.lean"
       ]
     },
     {
@@ -457,7 +481,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ArbVG/Wahlrecht.lean"
+        "AustrianLawLean/ArbVG/Wahlrecht.lean",
+        "AustrianLawLean/ArbVG/Wahlvorbereitung55.lean"
       ]
     },
     {
@@ -470,7 +495,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean"
+        "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean",
+        "AustrianLawLean/ArbVG/Betriebsvereinbarung97.lean"
       ]
     },
     {
@@ -483,6 +509,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ArbVG/Informationsrechte91.lean",
         "AustrianLawLean/ArbVG/Mitwirkung.lean"
       ]
     },
