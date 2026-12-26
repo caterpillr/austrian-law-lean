@@ -76,7 +76,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §31“, „§32“, 
 * @nicht-modelliert p49/abs1/satz1: Zweck der Gefahrenzeichen.
 * @nicht-modelliert p51/abs2/satz2: Form der Schilder „Vorrang geben“ und „Halt“ von hinten.
 * @nicht-modelliert p51/abs4: siehe Modul Verkehrsverordnung.
-* Hinweiszeichen auf Pannenhilfe, Verkehrsfunk und Tankstellen (§ 84 Abs 1) und die Bewilligungen nach §§ 82 bis 84.
+* Hinweiszeichen auf Pannenhilfe, Verkehrsfunk und Tankstellen (§ 84 Abs 1) und die Bewilligungen nach §§ 82 bis 84: siehe `WerbungUndVerkauf`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
