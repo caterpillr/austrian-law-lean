@@ -20,7 +20,8 @@ Zitate (wörtlich, Auszüge):
 Die Funktionen mit Stichtag geben vor dem 1. Jänner 2021 `none`.
 
 ## Rechtsprechung
-Siehe `KtnSHG.Fassungen` (RIS-Abkürzung „SHG Krnt 2021“): Unter den dort genannten Treffern haben wir keinen zu § 10 gefunden.
+Siehe `KtnSHG.Fassungen` (RIS-Abkürzung „SHG Krnt 2021“): Zwei der dort genannten Entscheidungen betreffen
+§ 10 (siehe `KtnSHG.Notlage`).
 
 ## Befunde
 * **Z 3 verlangt Alter und fehlende Betreuung zusammen (`kind_braucht_beides`):** Ein Kind unter drei Jahren allein genügt nicht, wenn

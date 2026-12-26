@@ -63,5 +63,8 @@ Dessen Funde sind im geprüften Stand umgesetzt. Die Funde 1 bis 4 hier stehen d
 | 4 (§ 10 Abs 5) | `Notlage.massnahmeZulaessig` hat die Eingabe `befreit`; bei Befreiung höchstens offen (Lesart). |
 | 5, 6 | Durchreichende Funktionen und `rechtsanspruch_nur_drei` als ausgewiesen gekennzeichnet; Modultabelle nennt `haertefall_voraussetzungen`. |
 | 7, 8 | Docstrings der Sätze eingeschränkt; Fragen mit Datum und „zählt stärker“ statt „zahlt mehr“. |
-| 9 | Unverändert: Die Annahme zu angebrochenen Monaten steht im Docstring von `hilfeplan`. |
+| 9 | `hilfeplan` hat die Eingabe `angebrochen`: Drei Monate und ein Tag sind mehr als drei Monate. |
 | 10 | § 36 unter „Nicht modelliert“ in `Kosten`. |
+
+Bei der Schlussprüfung zusätzlich geändert: `Ersatz.verzichtBindet` gibt bei gelungener Glaubhaftmachung `offen` statt `ja`, weil
+„nur, wenn“ in § 24 Abs 3 eine notwendige Bedingung nennt; der Kopf von `Arbeitskraft` nennt die beiden Entscheidungen zu § 10.

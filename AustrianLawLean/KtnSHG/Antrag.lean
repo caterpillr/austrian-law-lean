@@ -221,17 +221,18 @@ inductive Plan where
 
 /-- § 22: Ein Plan ist bei voraussichtlich mehr als drei Monaten Bedarf zu erstellen; abgesehen werden darf, wenn nur
     Sachleistungen erbracht werden oder die Person nach Information verzichtet. `bedarfMonate` sind volle Monate der erwarteten
-    Dauer; „mehr als drei“ heißt hier ab vier (**Annahme**: angebrochene Monate unterscheidet das Modell nicht). -/
-def hilfeplan (stichtag : Datum) (bedarfMonate : Nat) (nurSachleistungen verzichtNachInformation : Bool) : Option Plan :=
+    Dauer, `angebrochen` sagt, ob dazu noch ein Teil eines Monats kommt: Drei Monate und ein Tag sind mehr als drei Monate. -/
+def hilfeplan (stichtag : Datum) (bedarfMonate : Nat) (angebrochen nurSachleistungen verzichtNachInformation : Bool) : Option Plan :=
   (fassung stichtag).map (fun _ =>
-    if bedarfMonate ≤ 3 then .keinePflicht
+    if bedarfMonate < 3 || (bedarfMonate == 3 && !angebrochen) then .keinePflicht
     else if nurSachleistungen || verzichtNachInformation then .darfAbsehen
     else .zuErstellen)
 
 theorem ktn_hilfeplan_grenze :
-    hilfeplan ⟨2026, 1, 1⟩ 3 false false = some .keinePflicht ∧ hilfeplan ⟨2026, 1, 1⟩ 4 false false = some .zuErstellen ∧
-    hilfeplan ⟨2026, 1, 1⟩ 4 true false = some .darfAbsehen ∧ hilfeplan ⟨2026, 1, 1⟩ 4 false true = some .darfAbsehen ∧
-    hilfeplan ⟨2020, 12, 31⟩ 4 false false = none := by decide
+    hilfeplan ⟨2026, 1, 1⟩ 2 true false false = some .keinePflicht ∧ hilfeplan ⟨2026, 1, 1⟩ 3 false false false = some .keinePflicht ∧
+    hilfeplan ⟨2026, 1, 1⟩ 3 true false false = some .zuErstellen ∧ hilfeplan ⟨2026, 1, 1⟩ 4 false false false = some .zuErstellen ∧
+    hilfeplan ⟨2026, 1, 1⟩ 4 false true false = some .darfAbsehen ∧ hilfeplan ⟨2026, 1, 1⟩ 4 false false true = some .darfAbsehen ∧
+    hilfeplan ⟨2020, 12, 31⟩ 4 false false false = none := by decide
 
 /-- § 21 Abs 9 Satz 2: Ohne Zustimmung der Behörde ist die Übertragung unwirksam („nur mit Zustimmung“). Ob sie mit Zustimmung
     auch nach den übrigen Regeln wirksam ist, sagt der Satz nicht (`none`). -/

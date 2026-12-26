@@ -141,7 +141,7 @@ def mutwillenHoechst (eingeleitet : Datum) (konzession : Bool) (auftragswertCent
   abInkraft Nachpruefung.inkraft eingeleitet
     (mutwillenHoechstCent auftragswertCent (if konzession then 4000000 else 2000000))
 
-/-- Der Auftraggeber ersetzt nie mehr als die halbe Gebühr; wer obsiegt (ohne festgestellte Chancenlosigkeit), erhält genau sie. -/
+/-- Der Auftraggeber ersetzt für den Hauptantrag in keiner Lage mehr als die halbe Gebühr (wo der Ersatz offen ist, gibt es keinen Betrag). -/
 theorem vbg_ersatz_nur_haelfte (l : Lage) (satz c : Nat) (h : ersatzCent l satz = some c) : c * 2 ≤ satz * 100 := by
   unfold ersatzCent haelfte at h
   split at h <;> simp at h <;> omega

@@ -343,14 +343,15 @@ theorem ktn_helfer_grenzen :
 
 /-- § 24 Abs 3: Bindet ein Unterhaltsverzicht die Behörde? Nur ein Verzicht im Rahmen eines gerichtlichen Vergleichs ist geregelt;
     er bindet nur, wenn glaubhaft gemacht wird, dass er nicht erfolgt ist, um einen Anspruch auf Sozialhilfe herbeizuführen oder
-    zu erhöhen. Für einen Verzicht anderer Art sagt die Bestimmung nichts (`none`). -/
+    zu erhöhen. „Nur, wenn“ nennt eine notwendige Bedingung: Ist es nicht glaubhaft gemacht, bindet er nicht; ist es glaubhaft gemacht,
+    sagt Abs 3 nicht, ob er dann in jedem Fall bindet (`offen`). Für einen Verzicht anderer Art sagt die Bestimmung nichts (`none`). -/
 def verzichtBindet (stichtag : Datum) (imGerichtlichenVergleich : Bool) (absichtFehltGlaubhaft : Wertung) : Option Wertung :=
   match fassung stichtag with
   | none => none
-  | some _ => if imGerichtlichenVergleich then some absichtFehltGlaubhaft else none
+  | some _ => if imGerichtlichenVergleich then some (und absichtFehltGlaubhaft offen) else none
 
 theorem verzicht_faelle :
-    verzichtBindet ⟨2026, 1, 1⟩ true ja = some ja ∧ verzichtBindet ⟨2026, 1, 1⟩ true nein = some nein ∧
+    verzichtBindet ⟨2026, 1, 1⟩ true ja = some offen ∧ verzichtBindet ⟨2026, 1, 1⟩ true nein = some nein ∧
     verzichtBindet ⟨2026, 1, 1⟩ true offen = some offen ∧ verzichtBindet ⟨2026, 1, 1⟩ false ja = none ∧
     verzichtBindet ⟨2020, 12, 31⟩ true ja = none := by decide
 
