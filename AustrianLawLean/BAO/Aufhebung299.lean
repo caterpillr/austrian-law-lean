@@ -1,4 +1,5 @@
 import AustrianLawLean.BAO.Fristen
+import AustrianLawLean.BAO.Berichtigung293
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -46,6 +47,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfragen (26. Dezember 2026, VwGH, Rechtssätze): „BAO §299“ (518 Treffer, die ersten neun gelesen), „BAO §302“ (43
 Treffer, die ersten sechs gelesen). §§ 297, 298 und 299a: VwGH und VfGH nicht abgefragt.
 
+* **VfGH E 1801/2022** (ECLI:AT:VFGH:2023:E1801.2022, 30. November 2023, Ablehnung der Beschwerde, Volltextsuche am
+  26. Dezember 2026): Zu § 299 BAO ist »Eine Verletzung des Legalitätsprinzips ist nicht zu erkennen«, auch das
+  Sachlichkeitsgebot sei nicht verletzt. Die Verfassungsmäßigkeit der Jahresfrist ist nicht Gegenstand des Modells.
+
 * **ECLI:AT:VWGH:2026:RA2026130027.L03** (§ 299 und Erkenntnisse): »Für eine Aufhebung nach § 299 BAO bleibt daher kein Raum.« Das Modell nimmt Entscheidungen eines Verwaltungsgerichts nicht als Bescheid einer Abgabenbehörde.
 * **ECLI:AT:VWGH:2026:RA2026130027.L06** (nach der Sachentscheidung des Verwaltungsgerichts): »Anträge auf Aufhebung oder Abänderung der nicht mehr im Rechtsbestand stehenden abgabenbehördlichen Bescheide sind unzulässig und daher zurückzuweisen.« Feld `vomGerichtErsetzt`.
 * **ECLI:AT:VWGH:2019:RA2019160186.L04** (auch die Beschwerdevorentscheidung ist ein Bescheid der Abgabenbehörde): »Auch Beschwerdevorentscheidungen sind Bescheide der Abgabenbehörde und daher gemäß § 299 Abs. 1 BAO aufhebbar«; dagegen kann § 300 Abs 1 stehen (`BAO.Abaenderung300`).
@@ -54,6 +59,9 @@ Treffer, die ersten sechs gelesen). §§ 297, 298 und 299a: VwGH und VfGH nicht 
 * **ECLI:AT:VWGH:2021:RA2020150081.L01** (§ 295 und § 302 Abs 1): Die Ersetzung eines abgeleiteten Bescheids ist »nur innerhalb der Festsetzungsverjährung zulässig«, sofern nicht § 209a gilt (Ausnahme ist das Feld `anderesBestimmt`).
 
 ## Befunde
+
+* **Verjährung allein sperrt nicht (`frist302_grenzfaelle`):** Hängt die Festsetzung von einem rechtzeitig vor der
+  Verjährung eingebrachten Antrag ab, darf auch danach geändert werden (§ 209a Abs 2 Satz 1).
 
 * **Die Jahresfrist des § 299 gilt für die Aufhebung selbst, nicht für den Antrag
   (`antrag_in_der_frist_rettet`):** Die Behörde darf auch nach dem Jahr aufheben, wenn der Antrag vor dem Ablauf der
@@ -69,7 +77,7 @@ Das Modell antwortet nach der seit 1. Jänner 2014 geltenden Fassung.
 
 ## Nicht modelliert
 
-Verjährungsende (Eingabe aus `BAO.Verjaehrung`), Abänderungen nach § 295 und § 295a im Einzelnen (Paket 7),
+Verjährungsende (Eingabe aus `BAO.Verjaehrung`; die Ausnahmen des § 209a sind Eingaben), Abänderungen nach § 295 und § 295a im Einzelnen (Paket 7),
 Ermessensübung, Berichtigungen nach §§ 293a bis 293c (sie fallen nur unter Abs 1, lit a nennt nur § 293), die
 Verbindung mit einem Feststellungsbescheid.
 
@@ -263,6 +271,10 @@ structure Stichtage where
   antragAm : Option Tag
   /-- Ende der Verjährungsfrist; `none`: unbekannt. -/
   verjaehrungEnde : Option Tag
+  /-- Tag der Beschwerde oder des Antrags, von dessen Erledigung die Festsetzung abhängt (§ 209a Abs 2 Satz 1). -/
+  antrag209a : Option Tag
+  /-- Greift eine andere Ausnahme von der Verjährung (§ 209a Abs 1, Abs 2 Satz 2 und weitere)? -/
+  andereAusnahme : Wertung
   /-- Eine andere Vorschrift bestimmt Anderes (§ 302 Abs 1 „soweit nicht anderes bestimmt ist“). -/
   anderesBestimmt : Bool
 
@@ -281,18 +293,16 @@ inductive Zulaessig where
   | andereVorschrift
   deriving DecidableEq, Repr
 
-/-- § 302 Abs 1 Grundfall: bis zum Ende der Verjährungsfrist. -/
-def bisVerjaehrung (handlungAm : Tag) : Option Tag → Zulaessig
-  | some e => if handlungAm ≤ e then .zulaessig else .verfristet
-  | none => .offen
+/-- Ergebnis der Zeitgrenze aus `BAO.Berichtigung293` als Ergebnis nach § 302. -/
+def ausZeitwertung : Wertung → Zulaessig
+  | .ja => .zulaessig
+  | .nein => .verfristet
+  | .offen => .offen
 
-/-- § 302 Abs 2 lit a: Berichtigung innerhalb eines Jahres ab Rechtskraft, oder Antrag in diesem Jahr. -/
-def berichtigungImJahr (k : Kalender) (s : Stichtage) : Bool :=
-  match s.rechtskraft with
-  | none => false
-  | some r =>
-    decide (s.handlungAm ≤ fristEnde k (.jahre 1) r) ||
-      (match s.antragAm with | some a => decide (a ≤ fristEnde k (.jahre 1) r) | none => false)
+/-- Die Lage zur Verjährung (§ 302 Abs 1, § 209a Abs 2) aus den Stichtagen. -/
+def zeit302 (s : Stichtage) : Berichtigung293.Zeit302 :=
+  { handlung := s.handlungAm, verjaehrungEnde := s.verjaehrungEnde, antrag209a := s.antrag209a,
+    andereAusnahme := s.andereAusnahme }
 
 /-- § 302 Abs 2 lit b: Der Antrag auf Aufhebung wurde vor dem Ende der Jahresfrist eingebracht. -/
 def antragInDerJahresfrist (k : Kalender) (s : Stichtage) : Bool :=
@@ -302,7 +312,8 @@ def antragInDerJahresfrist (k : Kalender) (s : Stichtage) : Bool :=
 
 /-- § 302 Abs 1 und 2: Ist die Maßnahme zeitlich zulässig? Die Aufhebung nach § 299 hat statt der Verjährungsfrist
     die Jahresfrist; die Berichtigung nach § 293 darf zusätzlich innerhalb des Jahres ab Rechtskraft (oder auf einen
-    darin eingebrachten Antrag) erfolgen.
+    darin eingebrachten Antrag) erfolgen. Für die Verjährung samt § 209a und für § 302 Abs 2 lit a rechnet
+    `BAO.Berichtigung293.zeit293` bzw. `zeitgrenze302`.
     @key p302/abs1
     @key p302/abs2 -/
 def frist302 (k : Kalender) (m : Massnahme) (s : Stichtage) : Zulaessig :=
@@ -311,9 +322,8 @@ def frist302 (k : Kalender) (m : Massnahme) (s : Stichtage) : Zulaessig :=
     | .aufhebung299 =>
       if decide (s.handlungAm ≤ jahresfrist299 k s.bekanntgabe) || antragInDerJahresfrist k s then .zulaessig
       else .verfristet
-    | .berichtigung293 =>
-      if berichtigungImJahr k s then .zulaessig else bisVerjaehrung s.handlungAm s.verjaehrungEnde
-    | .sonstige => bisVerjaehrung s.handlungAm s.verjaehrungEnde
+    | .berichtigung293 => ausZeitwertung (Berichtigung293.zeit293 k s.rechtskraft s.antragAm (zeit302 s))
+    | .sonstige => ausZeitwertung (Berichtigung293.zeitgrenze302 (zeit302 s))
 
 /-! ## Sätze -/
 
@@ -364,7 +374,8 @@ theorem aufhebung_amtswegig_nach_einem_jahr (k : Kalender) (s : Stichtage) (h : 
 theorem frist302_grenzfaelle :
     let s : Stichtage :=
       { handlungAm := tagNr 2027 1 4, bekanntgabe := ⟨2026, 1, 4⟩, rechtskraft := some ⟨2026, 3, 2⟩,
-        antragAm := none, verjaehrungEnde := some (tagNr 2031 12 31), anderesBestimmt := false }
+        antragAm := none, verjaehrungEnde := some (tagNr 2031 12 31), antrag209a := none, andereAusnahme := .nein,
+        anderesBestimmt := false }
     jahresfrist299 kalender2026 ⟨2026, 1, 2⟩ = tagNr 2027 1 4 ∧
     frist302 kalender2026 .aufhebung299 s = .zulaessig ∧
     frist302 kalender2026 .aufhebung299 { s with handlungAm := tagNr 2027 1 5 } = .verfristet ∧
@@ -375,6 +386,9 @@ theorem frist302_grenzfaelle :
     frist302 kalender2026 .sonstige { s with handlungAm := tagNr 2027 6 1 } = .zulaessig ∧
     frist302 kalender2026 .sonstige { s with handlungAm := tagNr 2032 1 1 } = .verfristet ∧
     frist302 kalender2026 .sonstige { s with verjaehrungEnde := none } = .offen ∧
+    frist302 kalender2026 .sonstige
+      { s with handlungAm := tagNr 2032 1 1, antrag209a := some (tagNr 2031 12 31) } = .zulaessig ∧
+    frist302 kalender2026 .sonstige { s with handlungAm := tagNr 2032 1 1, andereAusnahme := .offen } = .offen ∧
     frist302 kalender2026 .sonstige { s with anderesBestimmt := true } = .andereVorschrift ∧
     frist302 kalender2026 .berichtigung293
       { s with handlungAm := tagNr 2027 3 2, verjaehrungEnde := some (tagNr 2026 12 31) } = .zulaessig ∧
@@ -401,17 +415,22 @@ theorem zerlegung_beispiele :
   decide
 
 /-- Aufheben ändert den Stand; das Ende der Verjährungsfrist zählt mit; ohne Rechtskraft oder mit verspätetem
-    Antrag hilft § 302 Abs 2 lit a nicht. -/
+    Antrag hilft § 302 Abs 2 lit a nach der Verjährung nicht. -/
 theorem grenzfaelle_302_und_299 :
     aufheben .alt = .aufgehoben ∧
     aufhebenDesAufhebenden .alt = .alt ∧
-    bisVerjaehrung (tagNr 2031 12 31) (some (tagNr 2031 12 31)) = .zulaessig ∧
-    berichtigungImJahr kalender2026
+    frist302 kalender2026 .sonstige
+      { handlungAm := tagNr 2031 12 31, bekanntgabe := ⟨2026, 1, 4⟩, rechtskraft := none, antragAm := none,
+        verjaehrungEnde := some (tagNr 2031 12 31), antrag209a := none, andereAusnahme := .nein,
+        anderesBestimmt := false } = .zulaessig ∧
+    frist302 kalender2026 .berichtigung293
       { handlungAm := tagNr 2027 3 3, bekanntgabe := ⟨2026, 1, 4⟩, rechtskraft := none, antragAm := none,
-        verjaehrungEnde := none, anderesBestimmt := false } = false ∧
-    berichtigungImJahr kalender2026
+        verjaehrungEnde := some (tagNr 2026 12 31), antrag209a := none, andereAusnahme := .nein,
+        anderesBestimmt := false } = .verfristet ∧
+    frist302 kalender2026 .berichtigung293
       { handlungAm := tagNr 2027 6 1, bekanntgabe := ⟨2026, 1, 4⟩, rechtskraft := some ⟨2026, 3, 2⟩,
-        antragAm := some (tagNr 2027 3 3), verjaehrungEnde := none, anderesBestimmt := false } = false := by
+        antragAm := some (tagNr 2027 3 3), verjaehrungEnde := some (tagNr 2026 12 31), antrag209a := none,
+        andereAusnahme := .nein, anderesBestimmt := false } = .verfristet := by
   decide
 
 end AustrianLawLean.BAO.Aufhebung299

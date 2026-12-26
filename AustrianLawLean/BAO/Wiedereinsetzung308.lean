@@ -66,7 +66,7 @@ Suchwort ‚Kanzleikraft‘ (17 Treffer, die ersten sechs gelesen), „BAO §309
 * **Ein nur minderes Versehen schadet nicht (`minderes_versehen_schadet_nicht`, `grobes_verschulden_schadet`):** Ohne
   Ereignis, ohne Rechtsnachteil oder mit grobem Verschulden gibt es keine Wiedereinsetzung, auch wenn andere Wertungen
   noch offen sind.
-* **Drei Monate und höchstens fünf Jahre (`fristen_beispiele`):** Der Antrag braucht beides. Ein Hindernis, das erst
+* **Drei Monate und höchstens fünf Jahre (`bao308_fristen_beispiele`):** Der Antrag braucht beides. Ein Hindernis, das erst
   nach dem sechsten Jahr wegfällt, hilft nicht mehr.
 * **Die Nachholung gehört zum Antrag (`ohne_nachholung_nicht_bewilligt`).**
 
@@ -88,7 +88,7 @@ Keine Rechtsauskunft. Siehe README.
 -- @nicht-modelliert p308/abs1/satz3: Anmerkung zur Aufhebung des Abs 2
 -- @nicht-modelliert p308/abs4/satz2: Anmerkung zur Aufhebung des Abs 5
 
--- Modultabelle: §§ 308 bis 310 BAO, VwGH Ra 2025/15/0018, Ra 2024/13/0104 | `minderes_versehen_schadet_nicht`, `grobes_verschulden_schadet`, `ohne_nachholung_nicht_bewilligt`, `fristen_beispiele`
+-- Modultabelle: §§ 308 bis 310 BAO, VwGH Ra 2025/15/0018, Ra 2024/13/0104 | `minderes_versehen_schadet_nicht`, `grobes_verschulden_schadet`, `ohne_nachholung_nicht_bewilligt`, `bao308_fristen_beispiele`
 
 namespace AustrianLawLean.BAO.Wiedereinsetzung308
 
@@ -288,7 +288,7 @@ theorem ohne_nachholung_nicht_bewilligt :
     verspätet. Hindernis am 2. Februar 2026: drei Monate enden am Samstag 2. Mai 2026, also am Montag 4. Mai.
     Versäumt am 2. März 2021: Die fünf Jahre enden am Montag 2. März 2026; danach ist kein Antrag mehr
     zulässig. Versäumt am 1. März 2021: Ende Sonntag 1. März 2026, verschoben Montag 2. März: dort offen. -/
-theorem fristen_beispiele :
+theorem bao308_fristen_beispiele :
     antragsfristEnde kalender2026 ⟨2026, 4, 1⟩ = tagNr 2026 7 1 ∧
     antragsfristEnde kalender2026 ⟨2026, 2, 2⟩ = tagNr 2026 5 4 ∧
     pruefe308 kalender2026 { muster with antragAm := tagNr 2026 7 2, nachgeholtAm := some (tagNr 2026 7 2) }
@@ -300,7 +300,7 @@ theorem fristen_beispiele :
   decide
 
 /-- Die übrigen Ausgänge und Fälle, dazu Einbringungsstellen, Zuständigkeit, Angaben und Wirkung. -/
-theorem weitere_beispiele :
+theorem bao308_weitere_beispiele :
     pruefe308 kalender2026 { muster with rechtsnachteil := false, verhindertGlaubhaft := .offen }
       = .keinRechtsnachteil ∧
     pruefe308 kalender2026 { muster with verhindertGlaubhaft := .nein } = .keinEreignis ∧

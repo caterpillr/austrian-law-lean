@@ -55,11 +55,19 @@ Treffer, der jüngste gelesen): **ECLI:AT:VWGH:2024:RA2023130142.L01** (nur die 
   Verwaltungsgericht die Zustimmung mit Beschluss und Frist weitergeleitet hat und die Frist noch läuft; auch dann nur
   im Ermessen (`aufhebung300_nie_pflicht`).
 * **Sperre ab dem Tag der Vorlage (`sperre_ab_vorlage`):** Der Tag der Vorlage zählt schon zur Sperre (‚ab‘).
+* **Die Vorlageerinnerung wirkt wie die Vorlage (`bao300_vorlageerinnerung`):** Ab ihr kann die Partei zustimmen und
+  eine weitere Beschwerdevorentscheidung ist nicht mehr möglich; hat das Verwaltungsgericht die Beschwerde erledigt,
+  endet die Sperre.
 * **§§ 299 und 300 verbinden gleich (`verbindung_wie_299`):** Beide verlangen den Ersatzbescheid nur bei derselben
   Behörde; § 307 Abs 1 ebenso.
 
 **Annahmen:** ‚unter Setzung einer angemessenen Frist‘ ist eine Wertung; eine unangemessene Frist erfüllt lit b nicht (Lesart am
 Wortlaut). ‚Ab‘ schließt den Tag des Ereignisses ein. Die aufhebende Behörde ist eine Abgabenbehörde.
+Die Vorlageerinnerung steht für ‚Vorlage‘ in lit a ebenfalls (Lesart: sie ersetzt die Vorlage, § 264 Abs 6); es zählt
+der frühere Tag. Die Sperre endet mit der Erledigung der Beschwerde durch das Verwaltungsgericht (Lesart: danach ist
+keine Bescheidbeschwerde mehr anhängig); am Tag der Erledigung selbst antwortet das Modell ‚offen‘. Eine weitere
+Beschwerdevorentscheidung ist nach Vorlage oder Vorlageerinnerung nichtig (VwGH Ro 2015/15/0035); gesperrt allein
+wegen § 262 Abs 2 bis 4, bleibt die Pflicht nach Satz 2 unberührt.
 
 ## Nicht modelliert
 
@@ -72,7 +80,7 @@ Keine Rechtsauskunft. Siehe README.
 -- @nicht-modelliert p300/abs3/satz3: Anmerkung zur Aufhebung des Abs 4
 -- @nicht-modelliert p307/abs1/satz3: Anmerkung zur Aufhebung des Abs 2
 
--- Modultabelle: §§ 300, 305, 307 BAO, VwGH Ro 2015/15/0035 | `ohne_zustimmung_nichtig`, `aufhebung300_nie_pflicht`, `sperre_ab_vorlage`, `verbindung_wie_299`
+-- Modultabelle: §§ 300, 305, 307 BAO, VwGH Ro 2015/15/0035 | `ohne_zustimmung_nichtig`, `aufhebung300_nie_pflicht`, `sperre_ab_vorlage`, `bao300_vorlageerinnerung`, `verbindung_wie_299`
 
 namespace AustrianLawLean.BAO.Abaenderung300
 
@@ -92,6 +100,8 @@ structure Beschwerdestand where
   erinnerungAm : Option Tag
   /-- Fall des § 262 Abs 2 bis 4: Es ergeht keine Beschwerdevorentscheidung. -/
   keineBveNach262 : Bool
+  /-- Tag, an dem das Verwaltungsgericht die Beschwerde erledigt hat; `none`: noch anhängig. -/
+  erledigtAm : Option Tag
 
 /-- Tag des Ereignisses, ab dem gesperrt ist: früheste der genannten Daten; `none`: keine Sperre. -/
 def sperrbeginn (s : Beschwerdestand) : Option Tag :=
@@ -105,6 +115,10 @@ def gesperrt (s : Beschwerdestand) (t : Tag) : Bool :=
   match sperrbeginn s with
   | some b => decide (b ≤ t)
   | none => false
+
+/-- Tag, an dem die Sache als vorgelegt gilt: Vorlage oder Vorlageerinnerung, der frühere Tag; nur bis zum Tag `t`. -/
+def vorlageTag (s : Beschwerdestand) (t : Tag) : Option Tag :=
+  ([s.vorlageAm, s.erinnerungAm].filterMap id |>.min?).filter (fun v => decide (v ≤ t))
 
 /-- Was die Behörde tun will. -/
 inductive Akt where
@@ -162,11 +176,12 @@ def aufhebung300 (vorlage : Option Tag) (l : Aufhebungslage) (t : Tag) : Folge :
     @key p300/abs1/satz2 -/
 def akt300 (s : Beschwerdestand) (andererGegenstand : Bool) (l : Aufhebungslage) (a : Akt) (t : Tag) : Folge :=
   if andererGegenstand then .andererGegenstand
-  else if !gesperrt s t then .nichtGesperrt
+  else if !gesperrt s t || s.erledigtAm.any (fun e => decide (e < t)) then .nichtGesperrt
+  else if s.erledigtAm == some t then .offen
   else match a with
     | .abaendern => .nichtig
-    | .aufheben => aufhebung300 s.vorlageAm l t
-    | .beschwerdevorentscheidung => .bveUnberuehrt
+    | .aufheben => aufhebung300 (vorlageTag s t) l t
+    | .beschwerdevorentscheidung => if (vorlageTag s t).isSome then .nichtig else .bveUnberuehrt
 
 /-! ## Das Verwaltungsgericht wartet (§ 300 Abs 2) und die Aufhebung (Abs 3 und 5) -/
 
@@ -263,7 +278,7 @@ theorem aufhebung300_nie_pflicht (v : Option Tag) (l : Aufhebungslage) (t : Tag)
 
 /-- § 300 Abs 1: Die Sperre beginnt am Tag der Vorlage selbst und nicht vorher. -/
 theorem sperre_ab_vorlage :
-    let s : Beschwerdestand := ⟨10, some 20, none, false⟩
+    let s : Beschwerdestand := ⟨10, some 20, none, false, none⟩
     gesperrt s 19 = false ∧ gesperrt s 20 = true := by
   decide
 
@@ -275,23 +290,40 @@ theorem verbindung_wie_299 (d : Bool) :
 /-- Beispiele zu allen Ausgängen des § 300: Beschwerde am Tag 10, Vorlage am Tag 20, Zustimmung am Tag 25, Frist
     bis Tag 60. Ohne Vorlage keine Sperre; im Fall des § 262 Abs 2 bis 4 schon ab der Beschwerde. -/
 theorem akt300_beispiele :
-    let s : Beschwerdestand := ⟨10, some 20, none, false⟩
+    let s : Beschwerdestand := ⟨10, some 20, none, false, none⟩
     let l : Aufhebungslage := ⟨.ja, some 25, some 60, .ja⟩
     akt300 s false l .aufheben 30 = .ermessen ∧
     akt300 s false l .aufheben 60 = .ermessen ∧
     akt300 s false l .aufheben 61 = .nichtig ∧
     akt300 s false l .abaendern 30 = .nichtig ∧
     akt300 s false l .aufheben 15 = .nichtGesperrt ∧
-    akt300 s false l .beschwerdevorentscheidung 30 = .bveUnberuehrt ∧
+    akt300 s false l .beschwerdevorentscheidung 30 = .nichtig ∧
     akt300 s true l .abaendern 30 = .andererGegenstand ∧
     akt300 s false { l with spruchUnrichtig := .nein } .aufheben 30 = .nichtig ∧
     akt300 s false { l with spruchUnrichtig := .offen } .aufheben 30 = .offen ∧
     akt300 s false { l with fristAngemessen := .offen } .aufheben 30 = .offen ∧
     akt300 s false { l with zustimmungAm := some 19 } .aufheben 30 = .nichtig ∧
     akt300 s false { l with fristEnde := none } .aufheben 30 = .nichtig ∧
-    akt300 ⟨10, none, some 30, false⟩ false l .abaendern 30 = .nichtig ∧
-    akt300 ⟨10, none, none, true⟩ false l .abaendern 10 = .nichtig ∧
-    akt300 ⟨10, none, none, false⟩ false l .abaendern 40 = .nichtGesperrt := by
+    akt300 ⟨10, none, none, false, none⟩ false l .abaendern 40 = .nichtGesperrt := by
+  decide
+
+/-- Je eine Lage: Vorlageerinnerung am Tag 20 (Zustimmung danach trägt die Aufhebung, davor nicht); beide Ereignisse,
+    der frühere Tag zählt; § 262 Abs 2 bis 4 ohne Vorlage (Vorentscheidung bleibt, Aufhebung nichtig); nach der
+    Erledigung durch das Gericht endet die Sperre, am Tag selbst offen. -/
+theorem bao300_vorlageerinnerung :
+    let l : Aufhebungslage := ⟨.ja, some 25, some 60, .ja⟩
+    let e : Beschwerdestand := ⟨10, none, some 20, false, none⟩
+    akt300 e false l .aufheben 30 = .ermessen ∧
+    akt300 e false l .abaendern 30 = .nichtig ∧
+    akt300 e false l .beschwerdevorentscheidung 30 = .nichtig ∧
+    akt300 e false { l with zustimmungAm := some 19 } .aufheben 30 = .nichtig ∧
+    akt300 ⟨10, some 30, some 20, false, none⟩ false l .aufheben 40 = .ermessen ∧
+    akt300 ⟨10, none, none, true, none⟩ false l .abaendern 10 = .nichtig ∧
+    akt300 ⟨10, none, none, true, none⟩ false l .beschwerdevorentscheidung 30 = .bveUnberuehrt ∧
+    akt300 ⟨10, none, none, true, none⟩ false l .aufheben 30 = .nichtig ∧
+    akt300 ⟨10, some 20, none, false, some 50⟩ false l .abaendern 51 = .nichtGesperrt ∧
+    akt300 ⟨10, some 20, none, false, some 50⟩ false l .abaendern 50 = .offen ∧
+    akt300 ⟨10, some 20, none, false, some 50⟩ false l .abaendern 49 = .nichtig := by
   decide
 
 /-- Beispiele zu Abs 2 und 5 sowie §§ 305 und 307: Das Gericht wartet bis zum Ablauf der Frist, außer die Behörde
@@ -313,7 +345,7 @@ theorem abs2_zustaendigkeit_beispiele :
 /-- Die früheste Voraussetzung sperrt; eine Zustimmung am Tag der Vorlage zählt; ohne Wiederaufnahme ändert die
     Aufhebung nichts. -/
 theorem grenzfaelle_300 :
-    gesperrt ⟨10, some 20, some 30, false⟩ 25 = true ∧
+    gesperrt ⟨10, some 20, some 30, false, none⟩ 25 = true ∧
     aufhebung300 (some 20) ⟨.ja, some 20, some 60, .ja⟩ 30 = .ermessen ∧
     aufhebungDesWiederaufnahmebescheids .abgeschlossen = .abgeschlossen := by
   decide

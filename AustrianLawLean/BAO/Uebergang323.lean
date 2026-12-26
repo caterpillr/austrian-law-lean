@@ -1,4 +1,5 @@
 import AustrianLawLean.BAO.Fristen
+import AustrianLawLean.Grundlagen.Bundesland
 
 /-!
 # Inkrafttreten und Erstanwendung der BAO-Novellen (§§ 323 und 323a BAO)
@@ -31,6 +32,9 @@ Vorschriften steht in deren Modulen.
 * **Ein Satz mit ‚am‘ statt ‚nach‘ (`stichtag_am_31_12_2000`):** § 323 Abs 7 Satz 3 nennt Ansprüche, die *am*
   31. Dezember 2000 entstanden sind, die Nachbarsätze ‚nach‘ diesem Tag. Das Modell folgt dem Wortlaut.
 
+Die Anwendung des § 205c (§ 323 Abs 75) rechnet `BAO.Verzinsung205a.ustAnwendbar`, den Zeitraum des § 205a
+(§ 323 Abs 29) `BAO.Verzinsung205a.beginn205a`.
+
 **Annahmen:** Bei Sätzen mit ‚ab‘ zählt der Stichtag mit, bei ‚nach‘ nicht. Der Tag einer Kundmachung oder des
 Inkrafttretens, den der Text nicht nennt, ist Eingabe. ‚Erstmals auf im Jahr 2002 ausgeführte Umsätze‘ gilt auch für
 spätere.
@@ -44,7 +48,7 @@ Verordnungsermächtigungen, Evaluierungsaufträge, Anmerkungen und Landesgesetze
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 323, 323a BAO | `automaten_bis_2027`, `stichtag_am_31_12_2000`, `erstanwendung_grenztage`, `uebergang_323_sonderfaelle`, `uebergang_323a_faelle`
+-- Modultabelle: §§ 323, 323a BAO | `automaten_bis_2027`, `stichtag_am_31_12_2000`, `erstanwendung_grenztage`, `uebergang_323_sonderfaelle`, `uebergang_323a_faelle`, `bao323_unerledigt_und_laender`
 
 -- @nicht-modelliert p323/abs1: Inkrafttreten der BAO 1962; Grundlage von `BAO.Uebergang317.neueFristGilt`
 -- @nicht-modelliert p323/abs2/satz1: reines Inkrafttreten; wirkt nur mit Satz 2 (`neuBeiAnhaengig1993`)
@@ -160,7 +164,7 @@ inductive Regel where
   | ende189
   /-- Abs 6: § 187 *nicht mehr* auf Einkünfte; Ende des Wirtschaftsjahres. -/
   | ende187
-  /-- Abs 7: § 205 und § 240 nach der Verwaltungsreform; Entstehen des Anspruchs. -/
+  /-- Abs 7 Satz 2: § 205 (Fassung 2000); Entstehen des Anspruchs. -/
   | paragraf205_2000
   /-- Abs 7 Satz 4: § 240; Entstehen des Anspruchs. -/
   | paragraf240_2001
@@ -192,8 +196,6 @@ inductive Regel where
   | paragraf239a_2001
   /-- Abs 27: §§ 207 Abs 2, 209 Abs 4; Entstehen des Anspruchs. -/
   | verjaehrung2003
-  /-- Abs 29: § 205a; Tag der Abgabenherabsetzung. -/
-  | paragraf205a_2012
   /-- Abs 43: § 125 Abs 1 lit a; Ausführung des Umsatzes (2013 und 2014). -/
   | umsatz2013
   /-- Abs 44 Satz 2: § 240a; Tag der Einbehaltung. -/
@@ -222,7 +224,7 @@ inductive Regel where
   | veranlagung2023
   /-- § 323a Abs 1 Z 1 und 5 Satz 1: Landes- und Gemeindeabgaben. -/
   | landesabgaben2010
-  /-- § 323a Abs 1 Z 6 und 7: Anspruch bzw. Antrag. -/
+  /-- § 323a Abs 1 Z 6: Entstehen des Anspruchs. -/
   | landesAnspruch2010
   /-- § 323a Abs 4: § 239a für Länder; Entstehen des Anspruchs. -/
   | landes239a_1995
@@ -236,7 +238,6 @@ inductive Regel where
     @key p323/abs8/satz1
     @key p323/abs9/satz1
     @key p323/abs9/satz3
-    @key p323/abs10
     @key p323/abs11/satz1
     @key p323/abs11/satz2
     @key p323/abs17/satz5
@@ -264,7 +265,6 @@ inductive Regel where
     @key p323/abs82
     @key p323a/abs1/z5/satz1
     @key p323a/abs1/z6
-    @key p323a/abs1/z7
     @key p323a/abs4 -/
 def erfasst (r : Regel) (tag : Datum) : Bool :=
   match r with
@@ -282,7 +282,6 @@ def erfasst (r : Regel) (tag : Datum) : Bool :=
   | .wirtschaftsjahr2007 => Datum.lt ⟨2006, 12, 31⟩ tag
   | .erwerb2008 => Datum.lt ⟨2008, 7, 31⟩ tag
   | .paragraf214_2010 => Datum.lt ⟨2009, 12, 31⟩ tag
-  | .paragraf205a_2012 => Datum.le ⟨2012, 1, 1⟩ tag
   | .umsatz2013 => Datum.le ⟨2013, 1, 1⟩ tag
   | .einbehaltung2015 => Datum.lt ⟨2014, 12, 31⟩ tag
   | .paragraf209abs5_2006 => Datum.lt ⟨2005, 12, 31⟩ tag
@@ -299,6 +298,20 @@ def erfasst (r : Regel) (tag : Datum) : Bool :=
   | .landesabgaben2010 => Datum.le ⟨2010, 1, 1⟩ tag
   | .landesAnspruch2010 => Datum.lt ⟨2009, 12, 31⟩ tag
   | .landes239a_1995 => Datum.lt ⟨1994, 12, 31⟩ tag
+
+/-- Abs 10: Gilt die Verfahrensnovelle 2002? Ab 1. Jänner 2003 und, soweit sie Berufungen und Devolutionsanträge
+    betrifft, auch für alle an diesem Tag unerledigten (`betrifftUnerledigt2003`), gleich wann sie eingebracht wurden.
+    @key p323/abs10 -/
+def neufassung2003Gilt (tag : Datum) (betrifftUnerledigt2003 : Bool) : Bool :=
+  erfasst .berufungsreform2003 tag || betrifftUnerledigt2003
+
+/-- § 323a Abs 1 Z 7: § 212a in Burgenland, Tirol und Vorarlberg erstmals für nach dem 31. Dezember 2009 eingebrachte
+    Anträge auf Aussetzung. `none`: Für die anderen Länder sagt die Ziffer nichts.
+    @key p323a/abs1/z7 -/
+def aussetzungLandNeu2010 (land : AustrianLawLean.Grundlagen.Bundesland) (antragAm : Datum) : Option Bool :=
+  match land with
+  | .burgenland | .tirol | .vorarlberg => some (Datum.lt ⟨2009, 12, 31⟩ antragAm)
+  | _ => none
 
 /-! ## Verzinsung, Anbringen und Verfügungen -/
 
@@ -388,11 +401,6 @@ def neues14Abs2 (eroeffnet : Datum) : Bool := Datum.lt ⟨2010, 6, 30⟩ eroeffn
     @key p323/abs28 -/
 def altes240Abs2 (antragAm : Datum) : Bool := Datum.le antragAm ⟨2011, 12, 31⟩
 
-/-- Abs 29: Ab wann wird eine vor 2012 erfolgte Entrichtung für die Verzinsung nach § 205a berücksichtigt?
-    @key p323/abs29 -/
-def verzinsungAb205a (entrichtet : Datum) : Datum :=
-  if Datum.lt entrichtet ⟨2012, 1, 1⟩ then ⟨2012, 1, 1⟩ else entrichtet
-
 /-- Abs 33 Satz 2: Bleiben §§ 208 Abs 1 lit f und 293c (Fassung 2011) für eine Berichtigung anwendbar? Nur, wenn sie
     oder der Antrag vor 2013 liegen.
     @key p323/abs33/satz2 -/
@@ -406,14 +414,24 @@ inductive Rechtsmittelstelle where
   | bfg
   deriving DecidableEq, Repr
 
-/-- Abs 38: Wem ist eine Entscheidung zuzurechnen? Eine vor 2014 verkündete wird noch im Namen des Finanzsenates
-    ausgefertigt, sonst gilt sie als Entscheidung des Bundesfinanzgerichtes.
-    @key p323/abs38/satz1
-    @key p323/abs38/satz2
+/-- Abs 38 Satz 3 und 4: Wem ist eine Entscheidung zuzurechnen? Eine vor 2014 verkündete wird noch im Namen des
+    Finanzsenates ausgefertigt, eine sonst nach 2013 wirksame gilt als Entscheidung des Bundesfinanzgerichtes.
     @key p323/abs38/satz3
     @key p323/abs38/satz4 -/
 def stelle38 (verkuendetVor2014 wirksamNach2013 : Bool) : Rechtsmittelstelle :=
   if verkuendetVor2014 then .ufs else if wirksamNach2013 then .bfg else .ufs
+
+/-- Abs 38 Satz 1: Wer erledigt eine Berufung oder einen Devolutionsantrag, die am 31. Dezember 2013 beim
+    Finanzsenat anhängig waren? `none`: nicht anhängig, der Satz erfasst sie nicht.
+    @key p323/abs38/satz1 -/
+def erledigung38 (anhaengigAm31Dez2013 : Bool) : Option Rechtsmittelstelle :=
+  if anhaengigAm31Dez2013 then some .bfg else none
+
+/-- Abs 38 Satz 2: Wirkt ein Anbringen zu einem solchen Verfahren auch gegenüber dem Bundesfinanzgericht? Ab
+    1. Jänner 2014.
+    @key p323/abs38/satz2 -/
+def wirktGegenueberBfg (anhaengigAm31Dez2013 : Bool) (anbringenAm : Datum) : Bool :=
+  anhaengigAm31Dez2013 && Datum.le ⟨2014, 1, 1⟩ anbringenAm
 
 /-- Abs 42: Ist § 262 (Beschwerdevorentscheidung) anwendbar? Nicht, wenn die Berufung vor 2014 ohne
     Berufungsvorentscheidung vorgelegt wurde.
@@ -426,7 +444,8 @@ def paragraf262Anwendbar (vorgelegtAm : Datum) (mitVorentscheidung : Bool) : Boo
 def neues188lit_d (wirtschaftsjahrBeginn auftragsvergabe : Datum) : Bool :=
   Datum.lt ⟨2014, 12, 31⟩ wirtschaftsjahrBeginn && Datum.lt ⟨2014, 12, 31⟩ auftragsvergabe
 
-/-- Abs 45 Satz 3: Gelten die §§ 131b und 132a für einen Warenausgabe- oder Dienstleistungsautomaten an diesem Tag?
+/-- Abs 45 Satz 3: Ab wann sind die §§ 131b und 132a auf einen Warenausgabe- oder Dienstleistungsautomaten zeitlich
+    anzuwenden? Ob eine Pflicht zur Registrierkasse oder zum Beleg besteht, rechnet `AufzeichnungenUndKasse.erstmalig`.
     @key p323/abs45/satz3 -/
 def automatenregelGilt (tag inBetriebSeit : Datum) (entspricht : Bool) : Bool :=
   if Datum.lt inBetriebSeit ⟨2016, 1, 1⟩ && !entspricht then Datum.le ⟨2027, 1, 1⟩ tag
@@ -452,28 +471,6 @@ def satzungsaenderungBeachten (geaendertAm : Datum) : Bool := Datum.lt geaendert
     @key p323/abs66/satz3 -/
 def uebermittlungBis2020 (auszahlung : Datum) : Option Datum :=
   if Datum.lt ⟨2018, 12, 31⟩ auszahlung && Datum.lt auszahlung ⟨2019, 12, 31⟩ then some ⟨2020, 6, 30⟩ else none
-
-/-- Gegenstand der Anwendung von § 205c. -/
-inductive Fall205c where
-  /-- Satz 1: Gutschrift; das Verfahren ist bereits abgeschlossen oder nicht. -/
-  | gutschrift (abgeschlossen : Bool)
-  /-- Satz 2: Nachforderung; der Fälligkeitstag. -/
-  | nachforderung (faellig : Datum)
-  /-- Satz 3: Jahresumsatzsteuerbescheid betreffend ein Jahr. -/
-  | veranlagung (jahr : Nat)
-  /-- Satz 4: Jahresumsatzsteuerbescheid, nicht rechtskräftig am Tag nach der Kundmachung. -/
-  | bescheid (rechtskraeftig : Bool)
-
-/-- Abs 75: Ist § 205c (Fassung 2022) anzuwenden? `inkraft`: Tag nach der Kundmachung.
-    @key p323/abs75/satz1
-    @key p323/abs75/satz2
-    @key p323/abs75/satz3
-    @key p323/abs75/satz4 -/
-def paragraf205cAnwendbar (inkraft : Datum) : Fall205c → Bool
-  | .gutschrift abgeschlossen => !abgeschlossen
-  | .nachforderung f => Datum.lt inkraft f
-  | .veranlagung j => decide (2022 ≤ j)
-  | .bescheid rechtskraeftig => !rechtskraeftig
 
 /-- Abs 76 Satz 4: Erster Abfragetag nach § 158 Abs 4e Z 1: acht Wochen nach der Kundmachung.
     @key p323/abs76/satz4 -/
@@ -540,7 +537,7 @@ theorem erstanwendung_grenztage :
     erfasst .zinsen2005 ⟨2005, 1, 31⟩ = false ∧ erfasst .liquidation2005 ⟨2005, 2, 1⟩ = true ∧
     erfasst .wirtschaftsjahr2007 ⟨2006, 12, 31⟩ = false ∧ erfasst .erwerb2008 ⟨2008, 8, 1⟩ = true ∧
     erfasst .paragraf214_2010 ⟨2009, 12, 31⟩ = false ∧ erfasst .paragraf239a_2001 ⟨2001, 1, 1⟩ = true ∧
-    erfasst .paragraf205a_2012 ⟨2011, 12, 31⟩ = false ∧ erfasst .umsatz2013 ⟨2013, 1, 1⟩ = true ∧
+    erfasst .umsatz2013 ⟨2013, 1, 1⟩ = true ∧
     erfasst .einbehaltung2015 ⟨2014, 12, 31⟩ = false ∧ erfasst .paragraf209abs5_2006 ⟨2006, 1, 1⟩ = true ∧
     erfasst .veranstaltung2016 ⟨2015, 12, 31⟩ = false ∧ erfasst .paragraf22_2019 ⟨2019, 1, 1⟩ = false ∧
     erfasst .paragraf22_2019 ⟨2019, 1, 2⟩ = true ∧ erfasst .auszahlung2020 ⟨2019, 12, 31⟩ = false ∧
@@ -570,13 +567,15 @@ theorem uebergang_323_sonderfaelle :
     neues188lit_c 2007 = false ∧ neues188lit_c 2008 = true ∧
     neues14Abs2 ⟨2010, 6, 30⟩ = false ∧ neues14Abs2 ⟨2010, 7, 1⟩ = true ∧
     altes240Abs2 ⟨2011, 12, 31⟩ = true ∧ altes240Abs2 ⟨2012, 1, 1⟩ = false ∧
-    verzinsungAb205a ⟨2011, 5, 1⟩ = ⟨2012, 1, 1⟩ ∧ verzinsungAb205a ⟨2012, 5, 1⟩ = ⟨2012, 5, 1⟩ ∧
     altes293c ⟨2012, 12, 31⟩ = true ∧ altes293c ⟨2013, 1, 1⟩ = false := by
   decide
 
-/-- Die übrigen Sonderfälle: Rechtsmittel 2014, Automaten, Pilotprojekt, § 205c und Zuständigkeiten. -/
+/-- Die übrigen Sonderfälle: Rechtsmittel 2014, Automaten, Pilotprojekt und Zuständigkeiten. -/
 theorem uebergang_323_spaet :
     stelle38 true true = .ufs ∧ stelle38 false true = .bfg ∧ stelle38 false false = .ufs ∧
+    erledigung38 true = some .bfg ∧ erledigung38 false = none ∧
+    wirktGegenueberBfg true ⟨2013, 12, 31⟩ = false ∧ wirktGegenueberBfg true ⟨2014, 1, 1⟩ = true ∧
+    wirktGegenueberBfg false ⟨2014, 1, 1⟩ = false ∧
     paragraf262Anwendbar ⟨2013, 12, 31⟩ false = false ∧ paragraf262Anwendbar ⟨2013, 12, 31⟩ true = true ∧
     paragraf262Anwendbar ⟨2014, 1, 1⟩ false = true ∧
     neues188lit_d ⟨2015, 1, 1⟩ ⟨2015, 1, 1⟩ = true ∧ neues188lit_d ⟨2014, 12, 31⟩ ⟨2015, 1, 1⟩ = false ∧
@@ -587,13 +586,6 @@ theorem uebergang_323_spaet :
     satzungsaenderungBeachten ⟨2019, 6, 29⟩ = true ∧ satzungsaenderungBeachten ⟨2019, 6, 30⟩ = false ∧
     uebermittlungBis2020 ⟨2019, 1, 1⟩ = some ⟨2020, 6, 30⟩ ∧ uebermittlungBis2020 ⟨2018, 12, 31⟩ = none ∧
     uebermittlungBis2020 ⟨2019, 12, 31⟩ = none ∧
-    paragraf205cAnwendbar ⟨2022, 7, 20⟩ (.gutschrift false) = true ∧
-    paragraf205cAnwendbar ⟨2022, 7, 20⟩ (.gutschrift true) = false ∧
-    paragraf205cAnwendbar ⟨2022, 7, 20⟩ (.nachforderung ⟨2022, 7, 20⟩) = false ∧
-    paragraf205cAnwendbar ⟨2022, 7, 20⟩ (.nachforderung ⟨2022, 7, 21⟩) = true ∧
-    paragraf205cAnwendbar ⟨2022, 7, 20⟩ (.veranlagung 2021) = false ∧
-    paragraf205cAnwendbar ⟨2022, 7, 20⟩ (.veranlagung 2022) = true ∧
-    paragraf205cAnwendbar ⟨2022, 7, 20⟩ (.bescheid false) = true ∧
     paragraf27aAnwendbar ⟨2024, 7, 1⟩ none = true ∧ paragraf27aAnwendbar ⟨2024, 7, 1⟩ (some ⟨2024, 6, 30⟩) = false ∧
     paragraf27aAnwendbar ⟨2024, 7, 1⟩ (some ⟨2024, 7, 1⟩) = true ∧
     finanzamtOesterreichStatt true false false = true ∧ finanzamtOesterreichStatt false true true = true ∧
@@ -602,6 +594,17 @@ theorem uebergang_323_spaet :
 
 /-- Acht Wochen nach Kundmachung. -/
 theorem abfrage_beispiel : abfrageAb ⟨2023, 12, 1⟩ = ⟨2024, 1, 26⟩ := by decide +kernel
+
+/-- § 323 Abs 10 und § 323a Abs 1 Z 7: Eine am 1. Jänner 2003 unerledigte Berufung bekommt die neuen Regeln auch bei
+    früherem Tag; die Aussetzungsregel 2010 gilt nur in drei Ländern, für die anderen sagt sie nichts. -/
+theorem bao323_unerledigt_und_laender :
+    neufassung2003Gilt ⟨2002, 6, 1⟩ true = true ∧ neufassung2003Gilt ⟨2002, 6, 1⟩ false = false ∧
+    neufassung2003Gilt ⟨2003, 1, 1⟩ false = true ∧
+    aussetzungLandNeu2010 .tirol ⟨2009, 12, 31⟩ = some false ∧
+    aussetzungLandNeu2010 .vorarlberg ⟨2010, 1, 1⟩ = some true ∧
+    aussetzungLandNeu2010 .burgenland ⟨2010, 1, 1⟩ = some true ∧
+    aussetzungLandNeu2010 .wien ⟨2010, 1, 1⟩ = none := by
+  decide
 
 /-- § 323a an den Grenzen. -/
 theorem uebergang_323a_faelle :
@@ -633,7 +636,6 @@ theorem jeder_stichtag_323 :
    (.wirtschaftsjahr2007, ⟨2006, 12, 31⟩, ⟨2007, 1, 1⟩),
    (.erwerb2008, ⟨2008, 7, 31⟩, ⟨2008, 8, 1⟩),
    (.paragraf214_2010, ⟨2009, 12, 31⟩, ⟨2010, 1, 1⟩),
-   (.paragraf205a_2012, ⟨2011, 12, 31⟩, ⟨2012, 1, 1⟩),
    (.umsatz2013, ⟨2012, 12, 31⟩, ⟨2013, 1, 1⟩),
    (.einbehaltung2015, ⟨2014, 12, 31⟩, ⟨2015, 1, 1⟩),
    (.paragraf209abs5_2006, ⟨2005, 12, 31⟩, ⟨2006, 1, 1⟩),
@@ -661,7 +663,6 @@ theorem sonderfaelle_grenztage :
     verfuegungUnwirksam true ⟨2004, 3, 1⟩ ⟨2004, 3, 2⟩ = true ∧
     neuBeiAnhaengig1993 ⟨1993, 6, 30⟩ false = false ∧
     neuBeiAnhaengig1993 ⟨1993, 7, 2⟩ false = true ∧
-    verzinsungAb205a ⟨2011, 12, 31⟩ = ⟨2012, 1, 1⟩ ∧
     pilotFortsetzen true true ⟨2020, 1, 1⟩ true = false ∧
     uebermittlungBis2020 ⟨2019, 12, 30⟩ = some ⟨2020, 6, 30⟩ := by
   decide +kernel

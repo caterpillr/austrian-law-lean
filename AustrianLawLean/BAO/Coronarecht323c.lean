@@ -49,20 +49,22 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfrage (26. Dezember 2026, VwGH, Rechtssätze, Suchworte ‚323c BAO‘): kein Treffer. Die Entscheidungstexte sind nicht
 durchsucht, BFG und VfGH nicht abgefragt. § 323e: nicht abgefragt.
 
-**Verordnungen** (Ermächtigung im früheren § 323c Abs 5, befristet bis 31. Dezember 2020): Eine Websuche am 26. Dezember
-2026 hat keine Verordnung zur Verlängerung der Unterbrechung gezeigt; das Bundesgesetzblatt ist nicht durchgesehen. Das
-Modell rechnet nur das Gesetz.
+**Verordnungen** (Ermächtigung im früheren § 323c Abs 5, befristet bis 31. Dezember 2020): Zwei Websuchen am 26. Dezember
+2026 (Suchform: ‚Verordnung BGBl II 2020 § 323c BAO Verlängerung der Unterbrechung der Fristen Bundesminister für
+Finanzen‘) haben keine Verordnung zur Verlängerung der Unterbrechung gezeigt; das Bundesgesetzblatt ist nicht
+durchgesehen. Das Modell rechnet nur das Gesetz.
 
 ## Befunde
 
-* **Die ganze Frist begann neu (`unterbrechung_beispiele`):** Eine Beschwerdefrist, die am 17. März 2020 geendet hätte,
+* **Die ganze Frist begann neu (`bao323c_unterbrechung_beispiele`):** Eine Beschwerdefrist, die am 17. März 2020 geendet hätte,
   lief bis 2. Juni 2020.
-* **Eine Frist, die am 16. März 2020 endete, ist nicht eindeutig (`unterbrechung_beispiele`):** ‚bis zum 16. März noch
+* **Eine Frist, die am 16. März 2020 endete, ist nicht eindeutig (`bao323c_unterbrechung_beispiele`):** ‚bis zum 16. März noch
   nicht abgelaufen‘ lässt offen, ob der 16. März noch dazuzählt. Das Modell antwortet ‚offen‘.
 * **Ein Gutschriftsdatum, zwei Grenzen (`gutschrift_am_jahresende`):** Abs 6 nennt ‚bis 31. Dezember 2021‘, Abs 10 Z 2
   ‚vor dem 31. Dezember 2021 verbucht‘. Eine Gutschrift vom 31. Dezember fällt nicht unter Abs 6.
 
-**Annahmen:** Ab 1. Mai 2020 wird wie in `FinStrG.CovidFristen` in zwei Lesarten gezählt (der 1. Mai ist der maßgebende
+**Annahmen:** § 323c Abs 11b Satz 2 ist wörtlich gelesen: Er nennt ‚Abgaben‘, die in der Zeit fällig werden, ohne eine
+Stundung vorauszusetzen. Ab 1. Mai 2020 wird wie in `FinStrG.CovidFristen` in zwei Lesarten gezählt (der 1. Mai ist der maßgebende
 Tag oder zählt schon mit); liegt die Eingabe dazwischen, ist sie ‚offen‘. Eine Frist, die die Behörde nach Abs 2 alter
 Fassung festgesetzt hat, geht vor. ‚Überwiegend‘ heißt mehr als die Hälfte. Anordnungen nach Abs 4 Satz 1 und
 Verbuchungen der Gutschriften sind Eingaben.
@@ -71,12 +73,12 @@ Verbuchungen der Gutschriften sind Eingaben.
 
 Abs 8 (sinngemäße Anwendung des § 215) und Abs 9 (Verweis auf §§ 239, 239a), die Verordnung nach § 323e Abs 4, die
 Anfechtungsfreiheit der Raten nach § 323e Abs 2 Z 5 und die Höhe der Zinsen (nur der Aufschlag; Berechnung in
-`BAO.Saeumnis`).
+`BAO.Verzinsung205a`). Die Säumniszuschläge des Abs 15 rechnet `BAO.Saeumnis.ohneZuschlagCovid`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 323c, 323e BAO | `unterbrechung_beispiele`, `gutschrift_am_jahresende`, `zinsen_und_zuschlaege_beispiele`, `raten_beispiele`
+-- Modultabelle: §§ 323c, 323e BAO | `bao323c_unterbrechung_beispiele`, `gutschrift_am_jahresende`, `zinsen_und_zuschlaege_beispiele`, `bao323c_raten_beispiele`, `bao323c_antrag_mit_beantragung`, `bao323c_gutschriftszinsen_nur_insoweit`
 
 -- @nicht-modelliert p323c/abs1/satz3: Anmerkung zur Aufhebung der Abs 2 und 3
 -- @nicht-modelliert p323c/abs4/satz1: Befugnis, Maßnahmen anzuordnen, ohne Voraussetzungen außer der Gefährdungslage
@@ -126,14 +128,28 @@ structure Fristfall where
   /-- Dauer der Frist. -/
   dauer : Frist
 
-/-- § 323c Abs 1: Ist die Frist unterbrochen?
+/-- § 323c Abs 1 Satz 1 auf Tagen: `anhaengig`: behördliches Verfahren mit einer Frist des Rechtsmittelverfahrens;
+    `ereignis`: Tag des fristauslösenden Ereignisses; `ende`: letzter Tag ohne Unterbrechung.
+    @key p323c/abs1/satz1 -/
+def unterbrochenTage (anhaengig : Bool) (ereignis ende : Tag) : Unterbrechung :=
+  if !anhaengig then .nichtAnwendbar
+  else if tagNr 2020 4 30 < ereignis then .spaeter
+  else if tagNr 2020 3 16 < ereignis then .unterbrochen
+  else if ende < tagNr 2020 3 16 then .abgelaufen
+  else if ende = tagNr 2020 3 16 then .grenztag
+  else .unterbrochen
+
+/-- § 323c Abs 1: Ist die Frist unterbrochen? Die Frist wird mit dem Kalender 2020 gerechnet.
     @key p323c/abs1/satz1 -/
 def unterbrechung (f : Fristfall) : Unterbrechung :=
-  if !f.behoerdlichAnhaengig || !f.rechtsmittelfrist then .nichtAnwendbar
-  else if Datum.lt ⟨2020, 4, 30⟩ f.ereignis then .spaeter
-  else if fristEnde kalender2020 f.dauer f.ereignis < tagNr 2020 3 16 then .abgelaufen
-  else if fristEnde kalender2020 f.dauer f.ereignis = tagNr 2020 3 16 then .grenztag
-  else .unterbrochen
+  unterbrochenTage (f.behoerdlichAnhaengig && f.rechtsmittelfrist) f.ereignis.toTag
+    (fristEnde kalender2020 f.dauer f.ereignis)
+
+/-- § 323c Abs 1 Satz 2: neuer letzter Tag, wenn `rechne` ihn aus dem Auslösetag rechnet; `none`, wenn er davon abhängt,
+    ob der Neubeginn am 30. April oder am 1. Mai 2020 gerechnet wird.
+    @key p323c/abs1/satz2 -/
+def neuerLetzterTag (rechne : Tag → Tag) : Option Tag :=
+  if rechne (tagNr 2020 5 1) = rechne (tagNr 2020 4 30) then some (rechne (tagNr 2020 5 1)) else none
 
 /-- § 323c Abs 1 Satz 2: Ende der neuen Frist, wenn der 1. Mai 2020 der maßgebende Tag ist.
     @key p323c/abs1/satz2 -/
@@ -177,8 +193,9 @@ structure Gutschrift where
   verbuchtAm : Datum
   /-- Bekanntgabe des auslösenden Bescheides oder Erkenntnisses, bei Selbstberechnung die Bekanntgabe. -/
   bekanntgabe : Datum
-  /-- Selbstberechnung, Prämie, Vergütung oder Erstattung (Antrag muss gleichzeitig sein). -/
-  gleichzeitigNoetig : Bool
+  /-- Bei Selbstberechnung der Tag der Selbstberechnung und Bekanntgabe, bei Prämien, Vergütungen oder Erstattungen der
+      Tag ihrer Beantragung: An diesem Tag muss der Antrag gestellt sein. `none`: keiner dieser Fälle. -/
+  gleichzeitigMit : Option Datum
   /-- Tag des Rückzahlungsantrags über FinanzOnline; `none`: keiner. -/
   rueckzahlungsantrag : Option Datum
   /-- Rückstand, für den ein Ansuchen nach § 212 über FinanzOnline eingebracht oder eine Zahlungserleichterung
@@ -199,15 +216,16 @@ def imZeitfenster (g : Gutschrift) : Bool :=
   (Datum.lt g.verbuchtAm ⟨2020, 10, 1⟩ && Datum.lt ⟨2020, 5, 10⟩ g.bekanntgabe) ||
   (Datum.lt g.verbuchtAm ⟨2021, 12, 31⟩ && Datum.lt ⟨2021, 11, 21⟩ g.bekanntgabe)
 
-/-- § 323c Abs 6 Z 2: Rückzahlungsantrag fristgerecht: binnen eines Monats ab Bekanntgabe, bei Selbstberechnung und
-    Prämien gleichzeitig.
+/-- § 323c Abs 6 Z 2: Rückzahlungsantrag fristgerecht: binnen eines Monats ab Bekanntgabe; bei Selbstberechnung,
+    Prämien, Vergütungen und Erstattungen gleichzeitig (`gleichzeitigMit`).
     @key p323c/abs6/z2 -/
 def antragFristgerecht (g : Gutschrift) : Bool :=
   match g.rueckzahlungsantrag with
   | none => false
   | some a =>
-    if g.gleichzeitigNoetig then a == g.bekanntgabe
-    else decide (a.toTag ≤ fristEnde kalender2020 (.monate 1) g.bekanntgabe)
+    match g.gleichzeitigMit with
+    | some d => a == d
+    | none => decide (a.toTag ≤ fristEnde kalender2020 (.monate 1) g.bekanntgabe)
 
 /-- § 323c Abs 6 und 7: Betrag in Cent, der keinen Tilgungstatbestand nach § 211 erfüllt.
     @key p323c/abs6/satz1
@@ -236,36 +254,52 @@ def stundungVerlaengert (bewilligt altesEnde : Datum) (insolvenz : Option Datum)
       | none => ⟨2021, 6, 30⟩)
   else none
 
-/-- § 323c Abs 11a Satz 2 und 11b Satz 2: Zahlungsfrist von Abgaben desselben Kontos (`aufStundungskonto`) bzw. solcher,
-    die zwischen 1. Oktober 2020 und 31. Mai 2021 fällig werden; `none`: keine Verschiebung. Abs 11 erfasst dazu
-    die bis 25. September 2020 verbuchten (bei Vorauszahlungen bis 27. November 2020).
+/-- § 323c Abs 11a Satz 2 und 3, 11b Satz 2 und 3: Zahlungsfrist von Abgaben desselben Kontos (`aufStundungskonto`)
+    bzw. solcher, die zwischen 1. Oktober 2020 und 31. Mai 2021 fällig werden; `none`: keine Verschiebung. `insolvenz`:
+    Tag der Insolvenzeröffnung; mit ihr endet die gesetzliche Zahlungsfrist. Abs 11 erfasst dazu die bis
+    25. September 2020 verbuchten (bei Vorauszahlungen bis 27. November 2020).
     @key p323c/abs11a/satz2
+    @key p323c/abs11a/satz3
     @key p323c/abs11b/satz2
     @key p323c/abs11b/satz3 -/
-def zahlungsfristBis (faellig : Datum) (aufStundungskonto landesabgabe : Bool) : Option Datum :=
+def zahlungsfristBis (faellig : Datum) (aufStundungskonto landesabgabe : Bool) (insolvenz : Option Datum) :
+    Option Datum :=
   if !landesabgabe &&
       ((aufStundungskonto && Datum.le ⟨2020, 9, 26⟩ faellig && Datum.le faellig ⟨2021, 5, 31⟩) ||
        (Datum.le ⟨2020, 10, 1⟩ faellig && Datum.le faellig ⟨2021, 5, 31⟩))
-  then some ⟨2021, 6, 30⟩ else none
+  then
+    match insolvenz with
+    | some i =>
+      if Datum.le i faellig then none
+      else some (if Datum.lt i ⟨2021, 6, 30⟩ then i else ⟨2021, 6, 30⟩)
+    | none => some ⟨2021, 6, 30⟩
+  else none
 
-/-- § 323c Abs 11b Satz 1 und 11c: Bis wann ist eine beantragte Stundung abweichend von § 212 Abs 1 zu bewilligen?
+/-- § 323c Abs 11b Satz 1 und 3, 11c: Bis wann ist eine beantragte Stundung abweichend von § 212 Abs 1 zu bewilligen?
+    Die Insolvenz beendet die Stundung nur im Fenster des Abs 11b; Abs 11c sagt dazu nichts.
     @key p323c/abs11b/satz1
+    @key p323c/abs11b/satz3
     @key p323c/abs11c -/
-def stundungZuBewilligenBis (antragAm : Datum) (landesabgabe : Bool) : Option Datum :=
+def stundungZuBewilligenBis (antragAm : Datum) (landesabgabe : Bool) (insolvenz : Option Datum) : Option Datum :=
   if landesabgabe then none
-  else if Datum.le ⟨2020, 10, 1⟩ antragAm && Datum.le antragAm ⟨2021, 5, 31⟩ then some ⟨2021, 6, 30⟩
+  else if Datum.le ⟨2020, 10, 1⟩ antragAm && Datum.le antragAm ⟨2021, 5, 31⟩ then
+    match insolvenz with
+    | some i =>
+      if Datum.le i antragAm then none
+      else some (if Datum.lt i ⟨2021, 6, 30⟩ then i else ⟨2021, 6, 30⟩)
+    | none => some ⟨2021, 6, 30⟩
   else if Datum.le ⟨2021, 11, 22⟩ antragAm && Datum.le antragAm ⟨2021, 12, 31⟩ then some ⟨2022, 1, 31⟩
   else none
 
 /-- § 323c Abs 12: Zahl der Monatsraten, auf die ein Anspruch besteht: 12, bei erheblichen Härten ohne Terminverlust
-    weitere 6. `ende` ist das Ende der Stundungsfrist.
+    weitere 6 auf Antrag (`antragWeitere`). `ende` ist das Ende der Stundungsfrist.
     @key p323c/abs12/satz1
     @key p323c/abs12/satz2 -/
 def ratenAbs12 (antragAm ende : Datum) (fruehererTerminverlust terminverlustDieser : Bool)
-    (erheblicheHaerten : Wertung) (landesabgabe : Bool) : Nat × Wertung :=
+    (antragWeitere : Bool) (erheblicheHaerten : Wertung) (landesabgabe : Bool) : Nat × Wertung :=
   if landesabgabe || fruehererTerminverlust || !Datum.le antragAm ende || !Datum.le antragAm ⟨2020, 9, 30⟩ then
     (0, .nein)
-  else (12, if terminverlustDieser then .nein else erheblicheHaerten)
+  else (12, if terminverlustDieser || !antragWeitere then .nein else erheblicheHaerten)
 
 /-! ## Zinsen und Säumniszuschläge (Abs 13 bis 16) -/
 
@@ -291,25 +325,27 @@ def stundungszins (tag : Datum) (landesabgabe : Bool) : Stundungszins :=
       (Datum.le ⟨2022, 2, 1⟩ tag && Datum.le tag ⟨2024, 6, 30⟩) then .ueberBasis 200
   else .allgemein
 
-/-- § 323c Abs 14 Z 2 und Schlussteil: Anspruchszinsen der Veranlagung eines Jahres: ob die Nachforderungszinsen und
-    die Gutschriftszinsen entfallen (Gutschriftszinsen nur, soweit Nachforderungszinsen nicht vorgeschrieben wurden).
+/-- § 323c Abs 14 Z 2: Entfallen die Nachforderungszinsen der Veranlagung eines Jahres?
     @key p323c/abs14/satz1
     @key p323c/abs14/z2
-    @key p323c/abs14/s1/satz1
-    @key p323c/abs14/s1/satz2 -/
-def anspruchszinsenEntfallen (jahr : Nat) (landesabgabe : Bool) : Bool :=
+    @key p323c/abs14/s1/satz1 -/
+def nachforderungszinsenEntfallen (jahr : Nat) (landesabgabe : Bool) : Bool :=
   !landesabgabe && (jahr == 2019 || jahr == 2020)
+
+/-- § 323c Abs 14 Schlussteil Satz 2: Betrag der Gutschriftszinsen (in Cent), der nicht festzusetzen ist: nur insoweit,
+    als Nachforderungszinsen nach Z 2 nicht vorgeschrieben wurden (`nachforderungszinsenNichtVorgeschrieben`).
+    @key p323c/abs14/s1/satz2 -/
+def gutschriftszinsenNichtFestzusetzen (jahr : Nat) (landesabgabe : Bool)
+    (nachforderungszinsenNichtVorgeschrieben gutschriftszinsen : Nat) : Nat :=
+  if nachforderungszinsenEntfallen jahr landesabgabe then
+    min gutschriftszinsen nachforderungszinsenNichtVorgeschrieben
+  else 0
 
 /-- § 323c Abs 14 Z 1: Stundungszinsen aus einer vor dem 15. März 2020 bewilligten Zahlungserleichterung für die
     Zeit nach dem 15. März 2020 bis 30. Juni 2021 werden nicht vorgeschrieben.
     @key p323c/abs14/z1 -/
 def stundungszinsenAltEntfallen (bewilligt tag : Datum) (landesabgabe : Bool) : Bool :=
   !landesabgabe && Datum.lt bewilligt ⟨2020, 3, 15⟩ && Datum.lt ⟨2020, 3, 15⟩ tag && Datum.le tag ⟨2021, 6, 30⟩
-
-/-- § 323c Abs 15: Entfallen die Säumniszuschläge nach § 217 Abs 2 und 3?
-    @key p323c/abs15 -/
-def keinSaeumniszuschlag (faellig : Datum) (landesabgabe : Bool) : Bool :=
-  !landesabgabe && Datum.le ⟨2020, 3, 15⟩ faellig && Datum.le faellig ⟨2021, 6, 30⟩
 
 /-! ## Ratenzahlungsmodell (§ 323e) -/
 
@@ -338,11 +374,18 @@ def phase1 (covidAnteil gesamt : Nat) (antragAm : Datum) (andereZahlungserleicht
   if ueberwiegendCovid covidAnteil gesamt && Datum.le ⟨2021, 6, 10⟩ antragAm && Datum.le antragAm ⟨2021, 6, 30⟩ &&
       !andereZahlungserleichterung then .moeglich else .nein
 
-/-- § 323e Abs 2 Z 3 und Abs 3 Z 4: spätestes Ende der Ratenzahlung: Phase 1 am 30. September 2022, Phase 2 höchstens
-    21 Monate.
+/-- Spätestes Ende der Ratenzahlung, wie das Gesetz es bestimmt. -/
+inductive Laengstens where
+  /-- Ein fester Tag. -/
+  | bis (d : Datum)
+  /-- Eine Zahl von Monaten. -/
+  | monate (n : Nat)
+  deriving DecidableEq, Repr
+
+/-- § 323e Abs 2 Z 3 und Abs 3 Z 4: Phase 1 endet am 30. September 2022, Phase 2 dauert längstens 21 Monate.
     @key p323e/abs2/z3
     @key p323e/abs3/z4 -/
-def laengstensMonate (phase2 : Bool) : Nat := if phase2 then 21 else 15
+def laengstens (phase2 : Bool) : Laengstens := if phase2 then .monate 21 else .bis ⟨2022, 9, 30⟩
 
 /-- § 323e Abs 1 Satz 2: Zinsen nach § 323c Abs 13.
     @key p323e/abs1/satz2 -/
@@ -363,7 +406,7 @@ def neuverteilungen (phase2 : Bool) : Nat := if phase2 then 1 else 2
 def phase2 (phase1Gewaehrt : Bool) (entrichtet rueckstand : Nat) (terminverlust : Bool) (antragAm : Datum)
     (dauerMonate : Nat) (glaubhaft : Wertung) : Ratenergebnis :=
   if !phase1Gewaehrt || decide (100 * entrichtet < 40 * rueckstand) || terminverlust ||
-      !Datum.lt antragAm ⟨2022, 8, 31⟩ || decide (laengstensMonate true < dauerMonate) then .nein
+      !Datum.lt antragAm ⟨2022, 8, 31⟩ || decide (21 < dauerMonate) then .nein
   else match glaubhaft with
     | .ja => .moeglich
     | .nein => .nein
@@ -375,7 +418,7 @@ def phase2 (phase1Gewaehrt : Bool) (entrichtet rueckstand : Nat) (terminverlust 
     Frist bis 2. Juni. Zustellung 16. Februar: Ende Montag 16. März, offen. Zustellung 14. Februar: Ende Samstag
     14. März, also ebenfalls 16. März, offen. Zustellung 13. Februar: abgelaufen.
     Zustellung 1. Mai: gewöhnlich. -/
-theorem unterbrechung_beispiele :
+theorem bao323c_unterbrechung_beispiele :
     let f := fun (e : Datum) => ({ behoerdlichAnhaengig := true, rechtsmittelfrist := true, ereignis := e,
                                    dauer := Frist.monate 1 } : Fristfall)
     unterbrechung (f ⟨2020, 2, 17⟩) = .unterbrochen ∧ unterbrechung (f ⟨2020, 2, 16⟩) = .grenztag ∧
@@ -390,12 +433,12 @@ theorem unterbrechung_beispiele :
 
 /-- Muster: Gutschrift verbucht am 1. Juni 2020 aus einem am 25. Mai 2020 bekanntgegebenen Bescheid. -/
 def gutschriftMuster : Gutschrift :=
-  { verbuchtAm := ⟨2020, 6, 1⟩, bekanntgabe := ⟨2020, 5, 25⟩, gleichzeitigNoetig := false,
+  { verbuchtAm := ⟨2020, 6, 1⟩, bekanntgabe := ⟨2020, 5, 25⟩, gleichzeitigMit := none,
     rueckzahlungsantrag := some ⟨2020, 6, 25⟩, rueckstandMitZahlungserleichterung := true,
     verrechnungOderAbschreibung := false, betrag := 100000, einfuhrumsatzsteuer := 0 }
 
 /-- Abs 6, 7 und 10 an den Grenzen: Antrag am 25. Juni 2020 rechtzeitig, am 26. verspätet; EUSt mindert den Betrag. -/
-theorem gutschrift_beispiele :
+theorem bao323c_gutschrift_beispiele :
     ohneTilgung gutschriftMuster = 100000 ∧
     ohneTilgung { gutschriftMuster with rueckzahlungsantrag := some ⟨2020, 6, 26⟩ } = 0 ∧
     ohneTilgung { gutschriftMuster with rueckzahlungsantrag := none } = 0 ∧
@@ -404,9 +447,17 @@ theorem gutschrift_beispiele :
     ohneTilgung { gutschriftMuster with einfuhrumsatzsteuer := 30000 } = 70000 ∧
     ohneTilgung { gutschriftMuster with bekanntgabe := ⟨2020, 5, 10⟩, rueckzahlungsantrag := some ⟨2020, 5, 10⟩ } = 0 ∧
     ohneTilgung { gutschriftMuster with verbuchtAm := ⟨2020, 10, 1⟩ } = 0 ∧
-    ohneTilgung { gutschriftMuster with gleichzeitigNoetig := true, rueckzahlungsantrag := some ⟨2020, 5, 25⟩ }
+    ohneTilgung { gutschriftMuster with gleichzeitigMit := some ⟨2020, 5, 25⟩, rueckzahlungsantrag := some ⟨2020, 5, 25⟩ }
       = 100000 ∧
-    ohneTilgung { gutschriftMuster with gleichzeitigNoetig := true } = 0 := by
+    ohneTilgung { gutschriftMuster with gleichzeitigMit := some ⟨2020, 5, 25⟩ } = 0 := by
+  decide +kernel
+
+/-- § 323c Abs 6 Z 2: Bei einer Prämie zählt der Tag ihrer Beantragung, nicht die Bekanntgabe: Antrag am Tag der
+    Beantragung (10. Juni) ist rechtzeitig, am Tag der Bekanntgabe (25. Mai) nicht. -/
+theorem bao323c_antrag_mit_beantragung :
+    let g := { gutschriftMuster with gleichzeitigMit := some ⟨2020, 6, 10⟩ }
+    ohneTilgung { g with rueckzahlungsantrag := some ⟨2020, 6, 10⟩ } = 100000 ∧
+    ohneTilgung { g with rueckzahlungsantrag := some ⟨2020, 5, 25⟩ } = 0 := by
   decide +kernel
 
 /-- Befund: Eine am 31. Dezember 2021 verbuchte Gutschrift fällt nicht unter Abs 6, eine am 30. Dezember schon. -/
@@ -423,31 +474,41 @@ theorem zinsen_und_zuschlaege_beispiele :
     stundungszins ⟨2021, 11, 22⟩ false = .keine ∧ stundungszins ⟨2022, 2, 1⟩ false = .ueberBasis 200 ∧
     stundungszins ⟨2024, 6, 30⟩ false = .ueberBasis 200 ∧ stundungszins ⟨2024, 7, 1⟩ false = .allgemein ∧
     stundungszins ⟨2020, 6, 1⟩ true = .allgemein ∧ ratenzins ⟨2021, 8, 1⟩ = .ueberBasis 200 ∧
-    anspruchszinsenEntfallen 2019 false = true ∧ anspruchszinsenEntfallen 2020 false = true ∧
-    anspruchszinsenEntfallen 2018 false = false ∧ anspruchszinsenEntfallen 2021 false = false ∧
-    anspruchszinsenEntfallen 2019 true = false ∧
+    nachforderungszinsenEntfallen 2019 false = true ∧ nachforderungszinsenEntfallen 2020 false = true ∧
+    nachforderungszinsenEntfallen 2018 false = false ∧ nachforderungszinsenEntfallen 2021 false = false ∧
+    nachforderungszinsenEntfallen 2019 true = false ∧
     stundungszinsenAltEntfallen ⟨2020, 3, 1⟩ ⟨2020, 3, 16⟩ false = true ∧
     stundungszinsenAltEntfallen ⟨2020, 3, 15⟩ ⟨2020, 3, 16⟩ false = false ∧
-    stundungszinsenAltEntfallen ⟨2020, 3, 1⟩ ⟨2021, 7, 1⟩ false = false ∧
-    keinSaeumniszuschlag ⟨2020, 3, 15⟩ false = true ∧ keinSaeumniszuschlag ⟨2021, 6, 30⟩ false = true ∧
-    keinSaeumniszuschlag ⟨2021, 7, 1⟩ false = false ∧ keinSaeumniszuschlag ⟨2020, 6, 1⟩ true = false := by
+    stundungszinsenAltEntfallen ⟨2020, 3, 1⟩ ⟨2021, 7, 1⟩ false = false := by
   decide +kernel
 
+/-- § 323c Abs 14 Schlussteil Satz 2: Ohne nicht vorgeschriebene Nachforderungszinsen sind Gutschriftszinsen 2019
+    festzusetzen; sonst nur bis zur Höhe des Nichtvorgeschriebenen nicht. -/
+theorem bao323c_gutschriftszinsen_nur_insoweit :
+    nachforderungszinsenEntfallen 2019 false = true ∧
+    gutschriftszinsenNichtFestzusetzen 2019 false 0 8000 = 0 ∧
+    gutschriftszinsenNichtFestzusetzen 2019 false 3000 8000 = 3000 ∧
+    gutschriftszinsenNichtFestzusetzen 2020 false 9000 8000 = 8000 ∧
+    gutschriftszinsenNichtFestzusetzen 2021 false 3000 8000 = 0 ∧
+    gutschriftszinsenNichtFestzusetzen 2019 true 3000 8000 = 0 := by
+  decide
+
 /-- Stundungen und Raten (Abs 11 bis 12). -/
-theorem raten_beispiele :
+theorem bao323c_raten_beispiele :
     stundungVerlaengert ⟨2020, 4, 1⟩ ⟨2020, 9, 30⟩ none false = some ⟨2021, 6, 30⟩ ∧
     stundungVerlaengert ⟨2020, 3, 15⟩ ⟨2020, 9, 30⟩ none false = none ∧
     stundungVerlaengert ⟨2020, 4, 1⟩ ⟨2020, 10, 1⟩ (some ⟨2021, 1, 5⟩) false = some ⟨2021, 1, 5⟩ ∧
     stundungVerlaengert ⟨2020, 4, 1⟩ ⟨2020, 9, 30⟩ none true = none ∧
-    zahlungsfristBis ⟨2020, 9, 26⟩ true false = some ⟨2021, 6, 30⟩ ∧ zahlungsfristBis ⟨2020, 9, 26⟩ false false = none ∧
-    zahlungsfristBis ⟨2021, 5, 31⟩ false false = some ⟨2021, 6, 30⟩ ∧ zahlungsfristBis ⟨2021, 6, 1⟩ true false = none ∧
-    stundungZuBewilligenBis ⟨2020, 10, 1⟩ false = some ⟨2021, 6, 30⟩ ∧ stundungZuBewilligenBis ⟨2021, 6, 1⟩ false = none ∧
-    stundungZuBewilligenBis ⟨2021, 11, 22⟩ false = some ⟨2022, 1, 31⟩ ∧
-    stundungZuBewilligenBis ⟨2022, 1, 1⟩ false = none ∧ stundungZuBewilligenBis ⟨2020, 10, 1⟩ true = none ∧
-    ratenAbs12 ⟨2020, 9, 30⟩ ⟨2021, 1, 15⟩ false false .ja false = (12, .ja) ∧
-    ratenAbs12 ⟨2020, 10, 1⟩ ⟨2021, 1, 15⟩ false false .ja false = (0, .nein) ∧
-    ratenAbs12 ⟨2020, 9, 1⟩ ⟨2021, 1, 15⟩ false true .ja false = (12, .nein) ∧
-    ratenAbs12 ⟨2020, 9, 1⟩ ⟨2021, 1, 15⟩ true false .ja false = (0, .nein) := by
+    zahlungsfristBis ⟨2020, 9, 26⟩ true false none = some ⟨2021, 6, 30⟩ ∧ zahlungsfristBis ⟨2020, 9, 26⟩ false false none = none ∧
+    zahlungsfristBis ⟨2021, 5, 31⟩ false false none = some ⟨2021, 6, 30⟩ ∧ zahlungsfristBis ⟨2021, 6, 1⟩ true false none = none ∧
+    stundungZuBewilligenBis ⟨2020, 10, 1⟩ false none = some ⟨2021, 6, 30⟩ ∧ stundungZuBewilligenBis ⟨2021, 6, 1⟩ false none = none ∧
+    stundungZuBewilligenBis ⟨2021, 11, 22⟩ false none = some ⟨2022, 1, 31⟩ ∧
+    stundungZuBewilligenBis ⟨2022, 1, 1⟩ false none = none ∧ stundungZuBewilligenBis ⟨2020, 10, 1⟩ true none = none ∧
+    ratenAbs12 ⟨2020, 9, 30⟩ ⟨2021, 1, 15⟩ false false true .ja false = (12, .ja) ∧
+    ratenAbs12 ⟨2020, 10, 1⟩ ⟨2021, 1, 15⟩ false false true .ja false = (0, .nein) ∧
+    ratenAbs12 ⟨2020, 9, 1⟩ ⟨2021, 1, 15⟩ false true true .ja false = (12, .nein) ∧
+    ratenAbs12 ⟨2020, 9, 1⟩ ⟨2021, 1, 15⟩ true false true .ja false = (0, .nein) ∧
+    ratenAbs12 ⟨2020, 9, 1⟩ ⟨2021, 1, 15⟩ false false false .ja false = (12, .nein) := by
   decide +kernel
 
 /-- § 323e: Fälle an den Grenzen und die festen Zahlen. -/
@@ -461,11 +522,11 @@ theorem raten323e_beispiele :
     phase2 true 40 100 false ⟨2022, 8, 30⟩ 22 .ja = .nein ∧
     phase2 true 40 100 true ⟨2022, 8, 30⟩ 21 .ja = .nein ∧ phase2 false 40 100 false ⟨2022, 8, 30⟩ 21 .ja = .nein ∧
     phase2 true 40 100 false ⟨2022, 8, 30⟩ 21 .offen = .offen ∧ phase2 true 40 100 false ⟨2022, 8, 30⟩ 21 .nein = .nein ∧
-    laengstensMonate false = 15 ∧ laengstensMonate true = 21 ∧ neuverteilungen false = 2 ∧ neuverteilungen true = 1 := by
+    laengstens false = .bis ⟨2022, 9, 30⟩ ∧ laengstens true = .monate 21 ∧ neuverteilungen false = 2 ∧ neuverteilungen true = 1 := by
   decide +kernel
 
 /-- Abs 4: In der Verhandlung kommt zum Störungsfall der Ausschluss. -/
-theorem verstoss_beispiele : verstoss true = .stoerungUndAusschluss ∧ verstoss false = .stoerung := by decide
+theorem bao323c_verstoss_beispiele : verstoss true = .stoerungUndAusschluss ∧ verstoss false = .stoerung := by decide
 
 /-- Ereignis am 30. April noch unterbrochen; neue Fristen für eine Woche und drei Monate; Ränder der neuen Frist. -/
 theorem unterbrechung_grenztage :
@@ -497,15 +558,21 @@ theorem stundungen_grenztage :
     stundungVerlaengert ⟨2020, 4, 1⟩ ⟨2020, 9, 30⟩ (some ⟨2021, 6, 30⟩) false = some ⟨2021, 6, 30⟩ ∧
     stundungVerlaengert ⟨2020, 4, 1⟩ ⟨2020, 9, 30⟩ (some ⟨2021, 7, 1⟩) false = some ⟨2021, 6, 30⟩ ∧
     stundungVerlaengert ⟨2020, 4, 1⟩ ⟨2020, 9, 30⟩ (some ⟨2022, 1, 1⟩) false = some ⟨2021, 6, 30⟩ ∧
-    zahlungsfristBis ⟨2020, 9, 25⟩ true false = none ∧
-    zahlungsfristBis ⟨2021, 5, 31⟩ true false = some ⟨2021, 6, 30⟩ ∧
-    zahlungsfristBis ⟨2020, 9, 30⟩ false false = none ∧
-    zahlungsfristBis ⟨2020, 10, 1⟩ false false = some ⟨2021, 6, 30⟩ ∧
-    stundungZuBewilligenBis ⟨2020, 9, 30⟩ false = none ∧
-    stundungZuBewilligenBis ⟨2021, 5, 31⟩ false = some ⟨2021, 6, 30⟩ ∧
-    stundungZuBewilligenBis ⟨2021, 11, 21⟩ false = none ∧
-    stundungZuBewilligenBis ⟨2021, 12, 31⟩ false = some ⟨2022, 1, 31⟩ ∧
-    ratenAbs12 ⟨2020, 9, 1⟩ ⟨2020, 9, 1⟩ false false .ja false = (12, .ja) := by
+    zahlungsfristBis ⟨2020, 9, 25⟩ true false none = none ∧
+    zahlungsfristBis ⟨2021, 5, 31⟩ true false none = some ⟨2021, 6, 30⟩ ∧
+    zahlungsfristBis ⟨2020, 9, 30⟩ false false none = none ∧
+    zahlungsfristBis ⟨2020, 10, 1⟩ false false none = some ⟨2021, 6, 30⟩ ∧
+    stundungZuBewilligenBis ⟨2020, 9, 30⟩ false none = none ∧
+    stundungZuBewilligenBis ⟨2021, 5, 31⟩ false none = some ⟨2021, 6, 30⟩ ∧
+    stundungZuBewilligenBis ⟨2021, 11, 21⟩ false none = none ∧
+    stundungZuBewilligenBis ⟨2021, 12, 31⟩ false none = some ⟨2022, 1, 31⟩ ∧
+    ratenAbs12 ⟨2020, 9, 1⟩ ⟨2020, 9, 1⟩ false false true .ja false = (12, .ja) ∧
+    zahlungsfristBis ⟨2020, 11, 2⟩ false false (some ⟨2020, 11, 2⟩) = none ∧
+    zahlungsfristBis ⟨2020, 11, 2⟩ false false (some ⟨2021, 1, 5⟩) = some ⟨2021, 1, 5⟩ ∧
+    zahlungsfristBis ⟨2020, 11, 2⟩ false false (some ⟨2022, 1, 5⟩) = some ⟨2021, 6, 30⟩ ∧
+    stundungZuBewilligenBis ⟨2020, 11, 2⟩ false (some ⟨2020, 11, 2⟩) = none ∧
+    stundungZuBewilligenBis ⟨2020, 11, 2⟩ false (some ⟨2021, 1, 5⟩) = some ⟨2021, 1, 5⟩ ∧
+    stundungZuBewilligenBis ⟨2021, 12, 1⟩ false (some ⟨2021, 11, 30⟩) = some ⟨2022, 1, 31⟩ := by
   decide +kernel
 
 /-- Abs 13 bis 15 an den Rändern. -/
@@ -516,7 +583,6 @@ theorem zinsen_grenztage :
     stundungszinsenAltEntfallen ⟨2020, 3, 1⟩ ⟨2020, 3, 15⟩ false = false ∧
     stundungszinsenAltEntfallen ⟨2020, 3, 1⟩ ⟨2021, 6, 30⟩ false = true ∧
     stundungszinsenAltEntfallen ⟨2020, 3, 1⟩ ⟨2019, 6, 30⟩ false = false ∧
-    keinSaeumniszuschlag ⟨2020, 3, 14⟩ false = false ∧
     phase2 true 397 1000 false ⟨2022, 8, 30⟩ 21 .ja = .nein := by
   decide +kernel
 

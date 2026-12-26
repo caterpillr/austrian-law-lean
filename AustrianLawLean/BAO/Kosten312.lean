@@ -122,20 +122,23 @@ inductive Handlung where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 314: Kostenpflicht im Verbrauchsteuer- und Monopolverfahren. Für andere Handlungen sagt § 314 nichts.
+/-- § 314: Kostenpflicht im Verbrauchsteuer- und Monopolverfahren. Außerhalb dieser Verfahren und für andere
+    Handlungen sagt § 314 nichts.
     @key p314/t1/satz1
     @key p314/z1
     @key p314/z2
     @key p314/z3
     @key p314/z4
     @key p314/z5/satz1 -/
-def kostenpflichtig314 : Handlung → Option Bool
-  | .zurGewuenschtenZeit => some true
-  | .besondereUeberwachung => some true
-  | .alkoholfeststellung n imInteresse => if 2 ≤ n && imInteresse then some true else none
-  | .vergaellung => some true
-  | .untersuchungOderGutachten => some true
-  | .andere => none
+def kostenpflichtig314 (verbrauchsteuerOderMonopol : Bool) (h : Handlung) : Option Bool :=
+  if !verbrauchsteuerOderMonopol then none
+  else match h with
+    | .zurGewuenschtenZeit => some true
+    | .besondereUeberwachung => some true
+    | .alkoholfeststellung n imInteresse => if 2 ≤ n && imInteresse then some true else none
+    | .vergaellung => some true
+    | .untersuchungOderGutachten => some true
+    | .andere => none
 
 /-- § 315 Abs 2 Satz 3: Arbeitsstunden aus Minuten. Ein Rest über 30 Minuten zählt als volle Stunde; ein Rest bis
     30 Minuten ist nicht geregelt (`none`), ohne Rest die vollen Stunden.
@@ -172,12 +175,13 @@ def ersatz315Abs1 (f : Kostenfall) : Nat :=
     f.barauslagen + (if f.ausserhalbAmt then f.kommissionsgebuehr else 0)
   else 0
 
-/-- § 315 Abs 2 Satz 1 und 2: die Untersuchungsgebühr. `some 0`, wenn keine geschuldet ist; `none`, wenn die
+/-- § 315 Abs 2 Satz 1 und 2: die Untersuchungsgebühr. Sie setzt eine Untersuchung nach § 314 Z 5 voraus; eine
+    Kostenauferlegung nur in Materienvorschriften trägt sie nicht. `some 0`, wenn keine geschuldet ist; `none`, wenn die
     Stundenzahl nicht geregelt ist.
     @key p315/abs2/satz1
     @key p315/abs2/satz2 -/
 def untersuchungsgebuehr (f : Kostenfall) : Option Nat :=
-  if f.untersuchungDurchBehoerde && (f.nach314 || f.nachMaterienrecht) then
+  if f.untersuchungDurchBehoerde && f.nach314 then
     (arbeitsstunden f.minuten).map (· * f.stundensatz)
   else some 0
 
@@ -201,19 +205,21 @@ theorem halbe_stunde_offen :
 /-- Beispiele: Barauslagen 50 Euro, Kommissionsgebühr 20 Euro nur außerhalb des Amtes; Untersuchung 91 Minuten zu
     40 Euro je Stunde; §§ 312 und 314 in allen Ausgängen; Dolmetscher und seine Frist (Gutachten am 2. März 2026,
     Geltendmachung am 16. März rechtzeitig, am 17. März verspätet). -/
-theorem beispiele :
+theorem bao312_beispiele :
     let f : Kostenfall := ⟨true, false, 5000, true, 2000, true, 91, 4000⟩
     ersatz315Abs1 f = 7000 ∧ ersatz315Abs1 { f with ausserhalbAmt := false } = 5000 ∧
     ersatz315Abs1 { f with nach314 := false, nachMaterienrecht := true } = 7000 ∧
     untersuchungsgebuehr f = some 8000 ∧ untersuchungsgebuehr { f with untersuchungDurchBehoerde := false } = some 0 ∧
     untersuchungsgebuehr { f with minuten := 90 } = none ∧
     kostenDerTaetigkeit false = some .amtswegig ∧ kostenDerTaetigkeit true = none ∧
-    kostenpflichtig314 (.alkoholfeststellung 1 true) = none ∧
-    kostenpflichtig314 (.alkoholfeststellung 2 true) = some true ∧
-    kostenpflichtig314 (.alkoholfeststellung 2 false) = none ∧
-    kostenpflichtig314 .zurGewuenschtenZeit = some true ∧ kostenpflichtig314 .besondereUeberwachung = some true ∧
-    kostenpflichtig314 .vergaellung = some true ∧ kostenpflichtig314 .untersuchungOderGutachten = some true ∧
-    kostenpflichtig314 .andere = none ∧
+    kostenpflichtig314 true (.alkoholfeststellung 1 true) = none ∧
+    kostenpflichtig314 true (.alkoholfeststellung 2 true) = some true ∧
+    kostenpflichtig314 true (.alkoholfeststellung 2 false) = none ∧
+    kostenpflichtig314 true .zurGewuenschtenZeit = some true ∧
+    kostenpflichtig314 true .besondereUeberwachung = some true ∧ kostenpflichtig314 true .vergaellung = some true ∧
+    kostenpflichtig314 true .untersuchungOderGutachten = some true ∧ kostenpflichtig314 true .andere = none ∧
+    kostenpflichtig314 false .vergaellung = none ∧
+    untersuchungsgebuehr { f with nach314 := false, nachMaterienrecht := true } = some 0 ∧
     dolmetscher true .ja = some .ja ∧ dolmetscher true .offen = some .offen ∧ dolmetscher false .ja = none ∧
     dolmetschergebuehrRechtzeitig kalender2026 (some ⟨2026, 3, 2⟩) ⟨2026, 3, 9⟩
       ⟨tagNr 2026 3 16, some (tagNr 2026 3 17)⟩ = .rechtzeitig ∧

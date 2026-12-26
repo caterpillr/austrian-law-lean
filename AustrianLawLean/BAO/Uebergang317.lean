@@ -42,17 +42,17 @@ Nicht abgefragt: §§ 317 bis 324 und die Artikel sind historisches Übergangsre
   die Aufnahme 1992 auf 1993; Art 24 Z 16 (1993) wendet §§ 117 und 118 ab 1. Jänner 1993 nicht mehr an.
 
 **Annahmen:** ‚Wirksamkeitsbeginn‘ der BAO ist der 1. Jänner 1962 (§ 323 Abs 1). Der Tag des EU-Beitritts ist Eingabe;
-Art 8 nennt ihn nicht.
+Art 8 nennt ihn nicht. Auch die Inkrafttretens- und Kundmachungstage der Artikel 5 (1980) und 2 (1988) sind Eingaben.
 
 ## Nicht modelliert
 
-Die §§ 319 bis 322 und 324 sowie die reinen Verweise, Vollzugs- und Einleitungssätze (siehe die Marken), und Regeln, deren
-Stichtag der Text nicht nennt (Inkrafttreten einzelner Ziffern von Art I).
+Die §§ 319 bis 322 und 324 sowie die reinen Verweise, Vollzugs- und Einleitungssätze (siehe die Marken). Wo der Text
+das Inkrafttreten einer Ziffer des Art I nicht nennt, ist der Tag Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 317 bis 324 BAO samt Übergangsartikeln | `personenstandsaufnahme_findet_nie_statt`, `begruendung_und_fristen_beispiele`, `uebergang_grenztage`
+-- Modultabelle: §§ 317 bis 324 BAO samt Übergangsartikeln | `personenstandsaufnahme_findet_nie_statt`, `begruendung_und_fristen_beispiele`, `bao317_uebergang_grenztage`, `bao317_artikel5_grenzen`
 
 -- @nicht-modelliert p319: Fortbestand der Berufungskommissionen von 1961, ohne Voraussetzungen und historisch
 -- @nicht-modelliert p320: Aufhebungsliste der Vorschriften von 1931 bis 1954
@@ -63,23 +63,8 @@ Keine Rechtsauskunft. Siehe README.
 -- @nicht-modelliert art1@NOR40196813: Hinweis auf die Umsetzung von EU-Richtlinien
 -- @nicht-modelliert art1@NOR40230873: Hinweis auf die Umsetzung von EU-Richtlinien
 -- @nicht-modelliert art2@NOR12160476/t1: Fiktion, dass Verordnungen als auf neuer Grundlage erlassen gelten
--- @nicht-modelliert art2@NOR12160473/z2: gilt auch für früher hergestellte Ausfertigungen, ohne Zeitgrenze
--- @nicht-modelliert art2@NOR12160474/z5: Stichtag ist das Inkrafttreten von Art I Z 14, das der Text nicht nennt
--- @nicht-modelliert art5/z1: Stichtag ist das unbenannte Inkrafttreten der §§ 19 Abs 2 und 81 Abs 6
--- @nicht-modelliert art5/z4: Stichtag ist das unbenannte Inkrafttreten von Art I Z 45
--- @nicht-modelliert art5/z6: Stichtag ist das unbenannte Inkrafttreten der Art I Z 53, 61, 63
--- @nicht-modelliert art5/z7: Stichtag ist das unbenannte Inkrafttreten des § 207 Abs 2
--- @nicht-modelliert art5/z8: Stichtag ist das unbenannte Inkrafttreten des § 209 Abs 3
--- @nicht-modelliert art5/z11: Stichtag ist das unbenannte Inkrafttreten des § 221
--- @nicht-modelliert art5/z12: Stichtag ist der Tag der Kundmachung, den der Text nicht nennt
+-- @nicht-modelliert art2@NOR12160473/z2: Art I Z 4 gilt auch für früher hergestellte Ausfertigungen; die Regel hat keine Voraussetzung und keine Zeitgrenze, es gibt nichts zu rechnen
 -- @nicht-modelliert art5/z13: bloße Ersetzung eines Zitats bis Ende 1981
--- @nicht-modelliert art5/z15: Stichtag ist das unbenannte Inkrafttreten von Art I Z 105
--- @nicht-modelliert art5/z16: Anwendung ohne Zeitgrenze, soweit keine Rechtskraft entgegensteht
--- @nicht-modelliert art5/z17: Stichtag ist das unbenannte Inkrafttreten von Art I Z 107
--- @nicht-modelliert art5/z18: Stichtag ist das unbenannte Inkrafttreten des § 260 Abs 2
--- @nicht-modelliert art5/z19: Stichtag ist das unbenannte Inkrafttreten von Art I Z 124
--- @nicht-modelliert art5/z20: Stichtag ist das unbenannte Inkrafttreten des § 303 Abs 2
--- @nicht-modelliert art5/z21: Stichtag ist das unbenannte Inkrafttreten von Art I Z 141
 -- @nicht-modelliert art5/z22: Gerichtsgebühr bei Vormerkungen, Gerichtsgebührenrecht
 -- @nicht-modelliert art5/abs2/z22/s1: Schluss der Gerichtsgebührenregel
 -- @nicht-modelliert art8/t1/satz1: Einleitungssatz der Änderungsanordnungen
@@ -133,8 +118,6 @@ inductive Regel where
   | aufschub1988
   /-- 1988 Z 3: Inkrafttreten. -/
   | inkraft1988
-  /-- 1988 Z 4: Jahr des Antrags (als 31. Dezember). -/
-  | antrag1988
   /-- 1989 Z 1: Inkrafttreten. -/
   | inkraft1989
   /-- 1989 Z 2: Ende des Wirtschaftsjahres. -/
@@ -174,7 +157,6 @@ inductive Regel where
     @key art2@NOR12160474/z1
     @key art2@NOR12160474/z2
     @key art2@NOR12160474/z3
-    @key art2@NOR12160474/z4
     @key art2@NOR12160607/z1
     @key art2@NOR12160607/z2
     @key art8/z30
@@ -200,7 +182,6 @@ def erfasst (r : Regel) (tag : Datum) : Bool :=
   | .zuschlag1987 => Datum.lt ⟨1987, 6, 30⟩ tag
   | .anspruch1988 | .aufschub1988 => Datum.lt ⟨1988, 12, 31⟩ tag
   | .inkraft1988 => Datum.le ⟨1989, 1, 1⟩ tag
-  | .antrag1988 => Datum.le ⟨1989, 1, 1⟩ tag
   | .inkraft1989 => Datum.le ⟨1990, 1, 1⟩ tag
   | .wirtschaftsjahr1989 => Datum.le ⟨1990, 1, 1⟩ tag
   | .inkraft1993 => Datum.le ⟨1994, 1, 1⟩ tag
@@ -208,6 +189,11 @@ def erfasst (r : Regel) (tag : Datum) : Bool :=
   | .faelligkeit1993 => Datum.lt ⟨1994, 2, 20⟩ tag
   | .inkraft1994 => Datum.le ⟨1995, 1, 1⟩ tag
   | .inkraft2009 => Datum.le ⟨2010, 1, 1⟩ tag
+
+/-- Art 2 Z 4 (BGBl. Nr. 412/1988): § 240 Abs 6 neu für Anträge, die das Jahr 1989 oder spätere betreffen
+    (nicht: im Jahr 1989 gestellte).
+    @key art2@NOR12160474/z4 -/
+def antrag240Abs6 (betrifftJahr : Nat) : Bool := decide (1989 ≤ betrifftJahr)
 
 /-- Art 2 Z 3 (BGBl. Nr. 660/1989): Ist im Bescheid nach § 128 Abs 4 eine kürzere als die gesetzliche Frist
     angeführt, gilt die gesetzliche (Längen in Tagen).
@@ -235,20 +221,76 @@ def abJahr (betrifftJahr : Nat) (unterlagenOderRueckzahlung : Bool) : Bool :=
     @key art5/z9 -/
 def neueSaeumnisregeln (tag : Datum) : Bool := Datum.le ⟨1982, 1, 1⟩ tag
 
-/-- Art 5 Z 10 und Abs 2 (alter § 217 Abs 2 bis 31. Dezember 1981): Entsteht die Verpflichtung zum Säumniszuschlag
-    erst bei Ausstellung eines Rückstandsausweises nach Terminverlust? Nur, wenn das Ansuchen rechtzeitig
-    eingebracht (bei Eingangs- und Ausgangsabgaben innerhalb der Zahlungsfrist, sonst eine Woche vor Fälligkeit) und
-    stattgegeben wurde.
+/-- Art 5 Z 10 und Abs 2 (alter § 217 Abs 2): Entsteht die Verpflichtung zum Säumniszuschlag erst bei Ausstellung eines
+    Rückstandsausweises nach Terminverlust? Nur, wenn das Ansuchen rechtzeitig eingebracht (bei Eingangs- und
+    Ausgangsabgaben innerhalb der Zahlungsfrist, sonst eine Woche vor Fälligkeit) und stattgegeben wurde. `beginn`: Tag,
+    ab dem diese Fassung gilt (der Text nennt ihn nicht); sie endet am 31. Dezember 1981. `none`: vor `beginn` sagt die
+    Regel nichts.
     @key art5/z10
     @key art5/abs2/satz1
     @key art5/abs2/satz2 -/
-def zuschlagErstBeiRueckstandsausweis (tag : Datum) (ansuchenRechtzeitig stattgegeben : Bool) : Bool :=
-  !neueSaeumnisregeln tag && ansuchenRechtzeitig && stattgegeben
+def zuschlagErstBeiRueckstandsausweis (beginn tag : Datum) (ansuchenRechtzeitig stattgegeben : Bool) : Option Bool :=
+  if Datum.lt tag beginn then none
+  else some (!neueSaeumnisregeln tag && ansuchenRechtzeitig && stattgegeben)
+
+/-! ## Art 5 (BGBl. Nr. 151/1980): Regeln mit unbenanntem Inkrafttreten
+
+Die folgenden Ziffern knüpfen an das Inkrafttreten einer Ziffer des Art I oder an die Kundmachung an; der Text nennt den
+Tag nicht, er ist Eingabe (`inkraft`, `kundmachung`). -/
+
+/-- Art 5 Z 1: Ist eine Personenvereinigung vor dem Inkrafttreten beendigt worden, tritt an die Stelle der Beendigung das
+    Inkrafttreten.
+    @key art5/z1 -/
+def beendigungszeitpunkt (inkraft beendet : Datum) : Datum := if Datum.lt beendet inkraft then inkraft else beendet
+
+/-- Art 5 Z 4 und Z 6: Ist die frühere Fassung (§ 112 Abs 2 bzw. §§ 143 Abs 4, 173 Abs 2, 176) weiter anzuwenden? Die
+    Störung bzw. der Vernehmungstermin liegt vor dem Inkrafttreten.
+    @key art5/z4
+    @key art5/z6 -/
+def altrechtVorfall (inkraft vorfall : Datum) : Bool := Datum.lt vorfall inkraft
+
+/-- Art 5 Z 7: Ist die neue Verjährungsfrist des § 207 Abs 2 anzuwenden? Nicht, soweit sie für Zölle und sonstige
+    Eingangs- und Ausgangsabgaben länger als ein Jahr ist und beim Inkrafttreten schon verjährt war.
+    @key art5/z7 -/
+def verjaehrung207Neu (eingangsOderAusgangsabgabe fristLaengerAlsEinJahr schonVerjaehrt : Bool) : Bool :=
+  !(eingangsOderAusgangsabgabe && fristLaengerAlsEinJahr && schonVerjaehrt)
+
+/-- Art 5 Z 8: § 209 Abs 3 neu nicht, wenn die Erbschafts- und Schenkungssteuer beim Inkrafttreten schon verjährt war.
+    @key art5/z8 -/
+def paragraf209Abs3Neu (erbschaftsSteuerSchonVerjaehrt : Bool) : Bool := !erbschaftsSteuerSchonVerjaehrt
+
+/-- Art 5 Z 11 und Z 18: Ist die neue Fassung (§ 221; § 260 Abs 2 lit b und d) anzuwenden? Die Fälligkeit bzw. die
+    Berufungsentscheidung liegt nach dem Inkrafttreten.
+    @key art5/z11
+    @key art5/z18 -/
+def neuNachInkrafttreten (inkraft stichtag : Datum) : Bool := Datum.lt inkraft stichtag
+
+/-- Art 5 Z 12: § 228 alter Fassung letztmalig für Mahnungen bis zum Tag der Kundmachung.
+    @key art5/z12 -/
+def mahnungAltrecht (kundmachung mahnung : Datum) : Bool := Datum.le mahnung kundmachung
+
+/-- Art 5 Z 15, 17, 19 und 21 sowie Art 2 Z 5 (BGBl. Nr. 412/1988): frühere Fassung (§ 242, § 245 Abs 4, § 276,
+    § 315 Abs 2) weiter, wenn der Antrag bzw. die Berufungsvorentscheidung vor dem Inkrafttreten liegt.
+    @key art5/z15
+    @key art5/z17
+    @key art5/z19
+    @key art5/z21
+    @key art2@NOR12160474/z5 -/
+def altrechtVorAntrag (inkraft antragOderErlassung : Datum) : Bool := Datum.lt antragOderErlassung inkraft
+
+/-- Art 5 Z 16: § 245 Abs 1 neu, soweit die Rechtskraft eines Bescheides nicht entgegensteht.
+    @key art5/z16 -/
+def paragraf245Neu (rechtskraftStehtEntgegen : Bool) : Bool := !rechtskraftStehtEntgegen
+
+/-- Art 5 Z 20: § 303 Abs 2 neu, wenn beim Inkrafttreten die bisherige Monatsfrist (`altesEnde`: ihr letzter Tag) noch
+    nicht abgelaufen ist.
+    @key art5/z20 -/
+def paragraf303Neu (inkraft altesEnde : Datum) : Bool := Datum.le inkraft altesEnde
 
 /-! ## Art 8 (BGBl. Nr. 681/1994) -/
 
-/-- Art 8 Z 28 und Z 29: Die übrigen Änderungen gelten ab dem EU-Beitritt, § 207 Abs 2 neu für Abgabenansprüche,
-    die danach entstanden sind.
+/-- Art 8 Z 28 und Z 29: Die Ziffern 1 bis 7, 11 bis 14, 17 und 23 bis 27 gelten ab dem EU-Beitritt, § 207 Abs 2 in
+    der Fassung der Z 15 (`festsetzungsverjaehrung`) für Abgabenansprüche, die danach entstanden sind.
     @key art8/z28
     @key art8/z29 -/
 def abBeitritt (beitritt tag : Datum) (festsetzungsverjaehrung : Bool) : Bool :=
@@ -306,7 +348,7 @@ theorem begruendung_und_fristen_beispiele :
   decide
 
 /-- Die Stichtage der Artikel, je ein Tag davor und danach. -/
-theorem uebergang_grenztage :
+theorem bao317_uebergang_grenztage :
     erfasst .zahlungsaufschub1974 ⟨1974, 12, 31⟩ = false ∧ erfasst .zahlungsaufschub1974 ⟨1975, 1, 1⟩ = true ∧
     erfasst .art3_1976 ⟨1976, 12, 31⟩ = false ∧ erfasst .art3_1976 ⟨1977, 1, 1⟩ = true ∧
     erfasst .art1977 ⟨1977, 11, 30⟩ = false ∧ erfasst .art1977 ⟨1977, 12, 1⟩ = true ∧
@@ -317,7 +359,7 @@ theorem uebergang_grenztage :
     erfasst .tilgung1987 ⟨1987, 12, 1⟩ = true ∧ erfasst .zuschlag1987 ⟨1987, 6, 30⟩ = false ∧
     erfasst .zuschlag1987 ⟨1987, 7, 1⟩ = true ∧ erfasst .anspruch1988 ⟨1988, 12, 31⟩ = false ∧
     erfasst .aufschub1988 ⟨1989, 1, 1⟩ = true ∧ erfasst .inkraft1988 ⟨1988, 12, 31⟩ = false ∧
-    erfasst .antrag1988 ⟨1989, 12, 31⟩ = true ∧ erfasst .inkraft1989 ⟨1989, 12, 31⟩ = false ∧
+    antrag240Abs6 1988 = false ∧ antrag240Abs6 1989 = true ∧ erfasst .inkraft1989 ⟨1989, 12, 31⟩ = false ∧
     erfasst .wirtschaftsjahr1989 ⟨1990, 6, 30⟩ = true ∧ erfasst .inkraft1993 ⟨1993, 12, 31⟩ = false ∧
     erfasst .bauausfuehrung1993 ⟨1993, 12, 31⟩ = false ∧ erfasst .bauausfuehrung1993 ⟨1994, 1, 1⟩ = true ∧
     erfasst .wirtschaftsjahr1993 ⟨1994, 1, 1⟩ = true ∧ erfasst .zeitraum1993 ⟨1994, 1, 1⟩ = true ∧
@@ -328,17 +370,18 @@ theorem uebergang_grenztage :
   decide
 
 /-- Art 2 (1989) Z 3, Art 5, Art 8 und Art 79 an den Grenzen. -/
-theorem sonderregeln_beispiele :
+theorem bao317_sonderregeln_beispiele :
     fristAus128 10 20 = 20 ∧ fristAus128 30 20 = 30 ∧
     weiterleitungAufGefahr ⟨1980, 12, 31⟩ true false = some false ∧
     weiterleitungAufGefahr ⟨1980, 12, 31⟩ true true = some true ∧
     weiterleitungAufGefahr ⟨1981, 1, 1⟩ true false = none ∧ weiterleitungAufGefahr ⟨1980, 12, 31⟩ false false = none ∧
     abJahr 1979 false = true ∧ abJahr 1978 false = false ∧ abJahr 1975 true = true ∧ abJahr 1974 true = false ∧
     neueSaeumnisregeln ⟨1981, 12, 31⟩ = false ∧ neueSaeumnisregeln ⟨1982, 1, 1⟩ = true ∧
-    zuschlagErstBeiRueckstandsausweis ⟨1981, 12, 31⟩ true true = true ∧
-    zuschlagErstBeiRueckstandsausweis ⟨1982, 1, 1⟩ true true = false ∧
-    zuschlagErstBeiRueckstandsausweis ⟨1981, 12, 31⟩ false true = false ∧
-    zuschlagErstBeiRueckstandsausweis ⟨1981, 12, 31⟩ true false = false ∧
+    zuschlagErstBeiRueckstandsausweis ⟨1980, 6, 1⟩ ⟨1981, 12, 31⟩ true true = some true ∧
+    zuschlagErstBeiRueckstandsausweis ⟨1980, 6, 1⟩ ⟨1982, 1, 1⟩ true true = some false ∧
+    zuschlagErstBeiRueckstandsausweis ⟨1980, 6, 1⟩ ⟨1981, 12, 31⟩ false true = some false ∧
+    zuschlagErstBeiRueckstandsausweis ⟨1980, 6, 1⟩ ⟨1981, 12, 31⟩ true false = some false ∧
+    zuschlagErstBeiRueckstandsausweis ⟨1980, 6, 1⟩ ⟨1980, 5, 31⟩ true true = none ∧
     abBeitritt ⟨1995, 1, 1⟩ ⟨1995, 1, 1⟩ false = true ∧ abBeitritt ⟨1995, 1, 1⟩ ⟨1995, 1, 1⟩ true = false ∧
     zollbescheidNeu ⟨1995, 1, 1⟩ ⟨1995, 1, 2⟩ true = true ∧ zollbescheidNeu ⟨1995, 1, 1⟩ ⟨1995, 1, 1⟩ true = false ∧
     zollbescheidNeu ⟨1995, 1, 1⟩ ⟨1995, 1, 2⟩ false = false ∧
@@ -363,7 +406,6 @@ theorem jeder_stichtag_317 :
    (.anspruch1988, ⟨1988, 12, 31⟩, ⟨1989, 1, 1⟩),
    (.aufschub1988, ⟨1988, 12, 31⟩, ⟨1989, 1, 1⟩),
    (.inkraft1988, ⟨1988, 12, 31⟩, ⟨1989, 1, 1⟩),
-   (.antrag1988, ⟨1988, 12, 31⟩, ⟨1989, 1, 1⟩),
    (.inkraft1989, ⟨1989, 12, 31⟩, ⟨1990, 1, 1⟩),
    (.wirtschaftsjahr1989, ⟨1989, 12, 31⟩, ⟨1990, 1, 1⟩),
    (.inkraft1993, ⟨1993, 12, 31⟩, ⟨1994, 1, 1⟩),
@@ -376,6 +418,21 @@ theorem jeder_stichtag_317 :
    (.inkraft2009, ⟨2009, 12, 31⟩, ⟨2010, 1, 1⟩)] : List (Regel × Datum × Datum)).all
       (fun (r, aus, ein) => !erfasst r aus && erfasst r ein) = true := by
   decide +kernel
+
+/-- Art 5: die Ziffern mit unbenanntem Inkrafttreten, je am Tag des Inkrafttretens und daneben. -/
+theorem bao317_artikel5_grenzen :
+    let i : Datum := ⟨1980, 6, 1⟩
+    beendigungszeitpunkt i ⟨1980, 5, 31⟩ = i ∧ beendigungszeitpunkt i ⟨1980, 6, 2⟩ = ⟨1980, 6, 2⟩ ∧
+    altrechtVorfall i ⟨1980, 5, 31⟩ = true ∧ altrechtVorfall i i = false ∧
+    verjaehrung207Neu true true true = false ∧ verjaehrung207Neu true false true = true ∧
+    verjaehrung207Neu false true true = true ∧ verjaehrung207Neu true true false = true ∧
+    paragraf209Abs3Neu true = false ∧ paragraf209Abs3Neu false = true ∧
+    neuNachInkrafttreten i i = false ∧ neuNachInkrafttreten i ⟨1980, 6, 2⟩ = true ∧
+    mahnungAltrecht i i = true ∧ mahnungAltrecht i ⟨1980, 6, 2⟩ = false ∧
+    altrechtVorAntrag i ⟨1980, 5, 31⟩ = true ∧ altrechtVorAntrag i i = false ∧
+    paragraf245Neu false = true ∧ paragraf245Neu true = false ∧
+    paragraf303Neu i i = true ∧ paragraf303Neu i ⟨1980, 5, 31⟩ = false := by
+  decide
 
 /-- Art 8: vor und nach dem Beitrittstag, in beiden Fassungen der Frage. -/
 theorem beitritt_grenztage :

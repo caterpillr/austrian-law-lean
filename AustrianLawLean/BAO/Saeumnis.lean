@@ -87,8 +87,8 @@ Rechtsprechung abgefragt.
   (Abs 5); Zuschläge unter 50 Euro werden nicht festgesetzt (Abs 10), das ist bei einem Rückstand unter
   2 500 Euro stets der Fall (`unter_2500_euro_nie_sz`).
 * **Der erste Zuschlag ist genau 2 % (`festgesetzt_ist_zwei_prozent`).** Alle drei Zuschläge zusammen
-  betragen nominal höchstens 4 % des Abgabenbetrags (`sz_hoechstens_vier_prozent`, wenn der offene
-  Betrag nie wächst).
+  betragen höchstens 4 % des Abgabenbetrags, bis auf die Rundung auf Cent (`sz_vier_prozent_bis_auf_rundung`, wenn der
+  offene Betrag nie wächst).
 * **Zahlt man rechtzeitig, gibt es nie einen Zuschlag (`rechtzeitig_nie_sz`).**
 * **Grobes Verschulden ist eine Wertung (`erster_wie_bisher`, `erster_monoton`, `erster_exakt`, `erster_offen_beispiele`):** Ob den
   Abgabepflichtigen an der Säumnis ein grobes Verschulden trifft (Abs 7), ist ein unbestimmter Rechtsbegriff (VwGH Ra 2025/13/0022);
@@ -112,18 +112,17 @@ Rechtsprechung abgefragt.
   erhebliche Härte oder bei gefährdeter Einbringlichkeit (die nicht glaubhaft entkräftet wird) gibt es
   keine Stundung; sonst entscheidet die Behörde.
 
-**Annahmen:** Beträge in Cent, Prozentsätze ganzzahlig (abgerundet; das Gesetz nennt keine Rundung). Der
+**Annahmen:** Beträge in Cent, Zuschläge nach § 204 Abs 1 auf volle Cent gerundet (ab einem halben Cent auf). Der
 „Eintritt der Vollstreckbarkeit“ (§ 226, nicht zitiert) ist ein Parameter. Die Stichtage des zweiten und
 dritten Säumniszuschlags rechnen drei bzw. sechs Monate ab der Vollstreckbarkeit (der dritte Stichtag ist
 genau genommen drei Monate ab dem verschobenen zweiten Stichtag; die Vereinfachung kann um wenige Tage
-abweichen). Der Basiszinssatz ist ein Parameter (kein RIS-Wert); die Beispielwerte sind erfunden. Die
-Zinsrechnung mit 365 Tagen steht nicht im Wortlaut des § 212 und ist eine Vereinfachung.
+abweichen).
 
 ## Nicht modelliert
 
-* Die Sonderregeln des § 323c Abs 13 und 15 BAO (keine oder verringerte Stundungszinsen von 2020 bis 30. Juni 2024, keine
-  Säumniszuschläge für Fälligkeiten vom 15. März 2020 bis 30. Juni 2021). Die Zins- und Zuschlagsrechnung hier gilt für
-  diese Zeiträume nicht; siehe `BAO.Coronarecht323c`.
+* Die Stundungszinsen (§ 212 Abs 2, samt § 323c Abs 13) rechnet `BAO.Verzinsung205a.stundungszinsen`. Die
+  Pandemie-Ausnahme des § 323c Abs 15 (keine Säumniszuschläge) berücksichtigen `ersterMitSperren` und `szSumme`, nicht
+  `erster` allein.
 * Der zweite und dritte Säumniszuschlag unter den Sperren des Abs 4 ist nur für den zweiten Stichtag gerechnet
   (`stichtag2MitUnterbrechung`); die Zahlungsfristen des
   § 211 (Tag der Entrichtung, Gutschrift auf dem Konto), die Nachfristen des § 210 Abs 2, 4 bis 6, die
@@ -137,7 +136,7 @@ Zinsrechnung mit 365 Tagen steht nicht im Wortlaut des § 212 und ist eine Verei
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 210, 212, 217 BAO, VwGH Ra 2025/13/0022, Ra 2025/13/0016 | `rechtzeitig_nie_sz`, `festgesetzt_ist_zwei_prozent`, `unter_2500_euro_nie_sz`, `sz_hoechstens_vier_prozent`, `faelligkeit_ge_28_tage`, `erster_wie_bisher`, `erster_exakt` (kein grobes Verschulden als Wertung, Ausgang `grobesVerschuldenOffen`), `zuschlagFestgesetztW` (Sicht ohne Grund), `zuschlagFestgesetztW_exakt`
+-- Modultabelle: §§ 210, 212, 217 BAO, VwGH Ra 2025/13/0022, Ra 2025/13/0016 | `rechtzeitig_nie_sz`, `festgesetzt_ist_zwei_prozent`, `unter_2500_euro_nie_sz`, `sz_vier_prozent_bis_auf_rundung`, `faelligkeit_ge_28_tage`, `erster_wie_bisher`, `erster_exakt` (kein grobes Verschulden als Wertung, Ausgang `grobesVerschuldenOffen`), `zuschlagFestgesetztW` (Sicht ohne Grund), `zuschlagFestgesetztW_exakt`
 
 namespace AustrianLawLean.BAO.Saeumnis
 
@@ -661,26 +660,41 @@ def stichtag2 (k : Kalender) (vollstreckbar : Datum) : Tag := fristEnde k (.mona
     @key 10003940/p217/abs3/satz2 -/
 def stichtag3 (k : Kalender) (vollstreckbar : Datum) : Tag := fristEnde k (.monate 6) vollstreckbar
 
-/-- § 217 Abs 3 Satz 3 BAO: 1 Prozent des zum Stichtag nicht entrichteten Betrags (Cent, abgerundet). -/
-def einProzent (offenCent : Nat) : Nat := offenCent / 100
+/-- § 323c Abs 15 und 16: Für Bundesabgaben mit Fälligkeit zwischen 15. März 2020 und 30. Juni 2021 keine Säumniszuschläge.
+    @key 10003940/p323c/abs15, 10003940/p323c/abs16 -/
+def ohneZuschlagCovid (bundesabgabe : Bool) (faellig : Tag) : Bool :=
+  bundesabgabe && decide (tagNr 2020 3 15 ≤ faellig ∧ faellig ≤ tagNr 2021 6 30)
+
+/-- § 217 Abs 3 Satz 3 BAO: 1 Prozent des zum Stichtag nicht entrichteten Betrags, in Cent; nach § 204 Abs 1 werden
+    Bruchteile ab einem halben Cent aufgerundet.
+    @key 10003940/p204/abs1/satz2 -/
+def einProzent (offenCent : Nat) : Nat := (offenCent + 50) / 100
 
 /-- Die nominale Summe der drei Säumniszuschläge ohne Bagatellgrenze: 2 Prozent des Rückstands, 1 Prozent
-    des zum zweiten Stichtag und 1 Prozent des zum dritten Stichtag offenen Betrags. -/
-def szSumme (betragCent offen2 offen3 : Nat) : Nat := zweiProzent betragCent + einProzent offen2 + einProzent offen3
+    des zum zweiten Stichtag und 1 Prozent des zum dritten Stichtag offenen Betrags. Für Bundesabgaben mit Fälligkeit
+    vom 15. März 2020 bis 30. Juni 2021 fallen keine an (§ 323c Abs 15). -/
+def szSumme (bundesabgabe : Bool) (faellig : Tag) (betragCent offen2 offen3 : Nat) : Nat :=
+  if ohneZuschlagCovid bundesabgabe faellig then 0
+  else zweiProzent betragCent + einProzent offen2 + einProzent offen3
 
-/-- Befund: Alle drei Säumniszuschläge zusammen betragen nominal höchstens 4 Prozent des Rückstands, wenn der
-    offene Betrag nie wächst (zum zweiten Stichtag höchstens der Rückstand, zum dritten höchstens der
-    zum zweiten offene). -/
-theorem sz_hoechstens_vier_prozent (betrag offen2 offen3 : Nat) (h2 : offen2 ≤ betrag) (h3 : offen3 ≤ offen2) :
-    szSumme betrag offen2 offen3 ≤ betrag * 4 / 100 := by
+/-- Befund: Alle drei Säumniszuschläge zusammen betragen höchstens 4 Prozent des Rückstands, bis auf die Rundung der
+    drei Beträge auf volle Cent, wenn der offene Betrag nie wächst (zum zweiten Stichtag höchstens der Rückstand, zum
+    dritten höchstens der zum zweiten offene). -/
+theorem sz_vier_prozent_bis_auf_rundung (b : Bool) (f : Tag) (betrag offen2 offen3 : Nat) (h2 : offen2 ≤ betrag)
+    (h3 : offen3 ≤ offen2) : szSumme b f betrag offen2 offen3 ≤ (betrag * 4 + 150) / 100 := by
   unfold szSumme zweiProzent einProzent
-  omega
+  split <;> omega
 
 /-- Beispiele: Rückstand 6 000 Euro (600 000 Cent), vollstreckbar am 4. Jänner 2027: Stichtag 4. April 2027
     (ein Sonntag, also Montag 5. April 2027); Summe 120 + 60 + 60 Euro bei unverändertem Rückstand,
-    120 + 60 + 30 Euro, wenn zum dritten Stichtag nur noch 3 000 Euro offen sind. -/
+    120 + 60 + 30 Euro, wenn zum dritten Stichtag nur noch 3 000 Euro offen sind. Fällig am 1. Juni 2020: keine;
+    für Landesabgaben dagegen schon. Ein halber Cent wird aufgerundet. -/
 theorem sz_summe_beispiele :
-    szSumme 600000 600000 600000 = 24000 ∧ szSumme 600000 600000 300000 = 21000 ∧
+    szSumme true (tagNr 2026 12 1) 600000 600000 600000 = 24000 ∧
+    szSumme true (tagNr 2026 12 1) 600000 600000 300000 = 21000 ∧
+    szSumme true (tagNr 2020 6 1) 600000 600000 600000 = 0 ∧
+    szSumme false (tagNr 2020 6 1) 600000 600000 600000 = 24000 ∧
+    einProzent 49 = 0 ∧ einProzent 50 = 1 ∧ einProzent 149 = 1 ∧ einProzent 150 = 2 ∧
     stichtag2 kalender2026 ⟨2027, 1, 4⟩ = tagNr 2027 4 5 := by
   decide
 
@@ -723,43 +737,13 @@ theorem zahlungserleichterung_beispiele :
     zahlungserleichterung true true true = .ermessen := by
   decide
 
-/-- § 212 Abs 2 lit b BAO: Der Stundungszinssatz in Basispunkten pro Jahr: Basiszinssatz plus 4,5 Prozent
-    (450 Basispunkte). Der Basiszinssatz ist ein Parameter und kann negativ sein. -/
-def stundungszinssatzBp (basiszinssatzBp : Int) : Int := basiszinssatzBp + 450
-
-/-- Stundungszinsen in Cent für `tage` Tage (Vereinfachung: Jahr zu 365 Tagen, abgerundet). -/
-def stundungszinsenCent (betragCent : Nat) (tage : Nat) (basiszinssatzBp : Int) : Int :=
-  (betragCent : Int) * stundungszinssatzBp basiszinssatzBp * tage / (10000 * 365)
-
-/-- § 212 Abs 2 Satz 4 BAO: Stundungszinsen unter 50 Euro werden nicht festgesetzt (`none`). -/
-def stundungszinsenFestgesetzt (betragCent tage : Nat) (basiszinssatzBp : Int) : Option Int :=
-  let z := stundungszinsenCent betragCent tage basiszinssatzBp
-  if z < 5000 then none else some z
-
 /-- § 212 Abs 3 Satz 1 BAO: Ende der Nachfrist nach dem Widerruf einer Zahlungserleichterung, ein Monat ab
     der Bekanntgabe des Widerrufsbescheids.
     @key 10003940/p212/abs3/satz1 -/
 def nachfristEnde (k : Kalender) (bekanntgabe : Datum) : Tag := fristEnde k (.monate 1) bekanntgabe
 
-/-- Befund: Je länger die Stundung, desto höher die Zinsen (bei gleichem Betrag und Satz, wenn der
-    Satz nicht negativ ist). -/
-theorem zinsen_monoton_in_tagen (b : Nat) (s : Int) (hs : 0 ≤ stundungszinssatzBp s) (t1 t2 : Nat)
-    (h : t1 ≤ t2) : stundungszinsenCent b t1 s ≤ stundungszinsenCent b t2 s := by
-  unfold stundungszinsenCent
-  apply Int.ediv_le_ediv (by decide)
-  have h' : (t1 : Int) ≤ t2 := by omega
-  have h1 : stundungszinssatzBp s * t1 ≤ stundungszinssatzBp s * t2 :=
-    Int.mul_le_mul_of_nonneg_left h' hs
-  rw [Int.mul_assoc, Int.mul_assoc]
-  exact Int.mul_le_mul_of_nonneg_left h1 (Int.natCast_nonneg b)
-
-/-- Beispiele (Basiszinssatz 2 Prozent = 200 Basispunkte als erfundener Beispielwert, also 6,5 Prozent):
-    Stundung von 50 000 Euro über 365 Tage: 3 250 Euro Zinsen; über 10 Tage von 10 000 Euro: 17,80 Euro,
-    nicht festgesetzt (unter 50 Euro). Nachfrist nach Widerruf am 4. Dezember 2026: 4. Jänner 2027. -/
-theorem stundung_beispiele :
-    stundungszinsenFestgesetzt 5000000 365 200 = some 325000 ∧
-    stundungszinsenFestgesetzt 1000000 10 200 = none ∧
-    nachfristEnde kalender2026 ⟨2026, 12, 4⟩ = tagNr 2027 1 4 := by
+/-- Nachfrist nach Widerruf am 4. Dezember 2026: 4. Jänner 2027. -/
+theorem bao212_nachfrist_beispiel : nachfristEnde kalender2026 ⟨2026, 12, 4⟩ = tagNr 2027 1 4 := by
   decide
 
 /-! ## Sperren und Neuberechnung (§ 217 Abs 3, 4, 6, 8, 9 und 10 Satz 2) -/
@@ -780,11 +764,6 @@ structure Sperren4 where
     @key 10003940/p217/abs4/lita, 10003940/p217/abs4/litb, 10003940/p217/abs4/litc, 10003940/p217/abs4/litd -/
 def sperreAbs4 (h : Sperren4) : Bool :=
   h.aussetzungEinhebung || h.hemmung230 || h.aufschub212 || h.aussetzungEinbringung
-
-/-- § 323c Abs 15 und 16: Für Bundesabgaben mit Fälligkeit zwischen 15. März 2020 und 30. Juni 2021 keine Säumniszuschläge.
-    @key 10003940/p323c/abs15, 10003940/p323c/abs16 -/
-def ohneZuschlagCovid (bundesabgabe : Bool) (faellig : Tag) : Bool :=
-  bundesabgabe && decide (tagNr 2020 3 15 ≤ faellig ∧ faellig ≤ tagNr 2021 6 30)
 
 /-- § 217 Abs 4 samt Abs 1, 5, 7 und 10 und § 323c Abs 15: der erste Säumniszuschlag, wenn auch lit b bis d geprüft sind. `none` heißt: kein
     Zuschlag nach Abs 4 lit b bis d oder § 323c Abs 15. Bei Landes- und Gemeindeabgaben gilt statt der 50 Euro die Grenze von 5 Euro
