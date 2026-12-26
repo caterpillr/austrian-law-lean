@@ -2224,6 +2224,7 @@ import AustrianLawLean.Fragen.Vermoegen
 import AustrianLawLean.Fragen.VersammlungUndVerein
 import AustrianLawLean.Fragen.Verschollenheitsfristen
 import AustrianLawLean.Fragen.VersicherungBeendigung
+import AustrianLawLean.Fragen.VersicherungFeuer
 import AustrianLawLean.Fragen.VersicherungPraemie
 import AustrianLawLean.Fragen.VersicherungReise
 import AustrianLawLean.Fragen.VersicherungSchaden
@@ -5029,10 +5030,13 @@ import AustrianLawLean.VersVG.BeendigungAllaussagen
 import AustrianLawLean.VersVG.Dauer
 import AustrianLawLean.VersVG.Doppelversicherung
 import AustrianLawLean.VersVG.Faelligkeit
+import AustrianLawLean.VersVG.Feuer
 import AustrianLawLean.VersVG.Form
 import AustrianLawLean.VersVG.FremdeRechnung
 import AustrianLawLean.VersVG.Gefahrerhoehung
 import AustrianLawLean.VersVG.Gesundheitsdaten
+import AustrianLawLean.VersVG.Hagel
+import AustrianLawLean.VersVG.Hypothek
 import AustrianLawLean.VersVG.Interessewegfall
 import AustrianLawLean.VersVG.Obliegenheit
 import AustrianLawLean.VersVG.Praemie
