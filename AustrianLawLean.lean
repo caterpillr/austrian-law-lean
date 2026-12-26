@@ -689,6 +689,7 @@ import AustrianLawLean.BBG.Rehabilitation
 import AustrianLawLean.BBG.Unterstuetzungsfonds
 import AustrianLawLean.BBG.Verfahren
 import AustrianLawLean.BBG.Zusatzeintragungen
+import AustrianLawLean.BBPG.Ruhegenuss
 import AustrianLawLean.BDG.Aufloesung
 import AustrianLawLean.BDG.Dienstpflichten
 import AustrianLawLean.BDG.Dienstzeit
@@ -1766,6 +1767,7 @@ import AustrianLawLean.Fragen.Biersteuer
 import AustrianLawLean.Fragen.BlutEinrichtungen
 import AustrianLawLean.Fragen.BPGGAnspruchsuebergang
 import AustrianLawLean.Fragen.BPraesWahlTag
+import AustrianLawLean.Fragen.BundesbahnPensionen
 import AustrianLawLean.Fragen.Bundesgebuehren
 import AustrianLawLean.Fragen.Bundespraesidentenwahl
 import AustrianLawLean.Fragen.Buschenschank
@@ -2214,6 +2216,7 @@ import AustrianLawLean.Fragen.Verwaltungsabgaben
 import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
 import AustrianLawLean.Fragen.VerwaltungspraxisWertpapiere
 import AustrianLawLean.Fragen.VerwaltungspraxisWohnung
+import AustrianLawLean.Fragen.Verwaltungsstrafe
 import AustrianLawLean.Fragen.Verwaltungsverfahren
 import AustrianLawLean.Fragen.Volksanwaltschaft
 import AustrianLawLean.Fragen.VolksanwaltschaftAllaussagen
@@ -2237,6 +2240,7 @@ import AustrianLawLean.Fragen.Wettbewerb
 import AustrianLawLean.Fragen.Wetten
 import AustrianLawLean.Fragen.WettenBewilligung
 import AustrianLawLean.Fragen.WienerKindergarten
+import AustrianLawLean.Fragen.WienFischfang
 import AustrianLawLean.Fragen.WildschadenSbgKtnWien
 import AustrianLawLean.Fragen.WildschadenWest
 import AustrianLawLean.Fragen.Windkraftabgabe
@@ -2717,12 +2721,14 @@ import AustrianLawLean.HAG.Hundeabgabe
 import AustrianLawLean.HBeG.Betreuung
 import AustrianLawLean.HBeG.Foerderung
 import AustrianLawLean.HbG.Beendigung
+import AustrianLawLean.HbG.Dienste
 import AustrianLawLean.HbG.Dienstverhinderung
 import AustrianLawLean.HbG.Entgelt
 import AustrianLawLean.HbG.Entlassung
 import AustrianLawLean.HbG.Geltung
 import AustrianLawLean.HbG.Pflichten
 import AustrianLawLean.HbG.Raeumung
+import AustrianLawLean.HbG.Verguetung
 import AustrianLawLean.HebG.Berechtigung
 import AustrianLawLean.HebG.Pflichten
 import AustrianLawLean.HeimarbG.Aufloesung
@@ -5050,8 +5056,14 @@ import AustrianLawLean.VoGrG.Topographie
 import AustrianLawLean.VoGrG.Volksgruppen
 import AustrianLawLean.VolksAG.Kollegium
 import AustrianLawLean.VolksAG.Kommissionen
+import AustrianLawLean.VStG.Beschuldigte32a
+import AustrianLawLean.VStG.Festnahme34b
+import AustrianLawLean.VStG.Rechtfertigung40
+import AustrianLawLean.VStG.Sicherheit37
 import AustrianLawLean.VStG.Strafverfahren
+import AustrianLawLean.VStG.TatStrafe2
 import AustrianLawLean.VStG.Verjaehrung
+import AustrianLawLean.VStG.Zustaendigkeit25
 import AustrianLawLean.VwGG.AllgemeineBestimmungen
 import AustrianLawLean.VwGG.AufschiebendeWirkung
 import AustrianLawLean.VwGG.Aufwandersatz
@@ -5242,7 +5254,12 @@ import AustrianLawLean.WrBuG.Betrieb
 import AustrianLawLean.WrBuG.Standort
 import AustrianLawLean.WrFFG.Besuchspflicht
 import AustrianLawLean.WrFischG.Aufsicht
+import AustrianLawLean.WrFischG.Ausschuss
+import AustrianLawLean.WrFischG.Befugnisse
+import AustrianLawLean.WrFischG.Fangregeln
 import AustrianLawLean.WrFischG.Fischkarte
+import AustrianLawLean.WrFischG.Lizenz
+import AustrianLawLean.WrFischG.Nachbarn
 import AustrianLawLean.WrFischG.Pacht
 import AustrianLawLean.WrFwG.Betrieb
 import AustrianLawLean.WrFwG.Mitglieder

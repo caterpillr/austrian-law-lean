@@ -1,0 +1,112 @@
+{
+  "gesetzesnummer": "20001457",
+  "indizes": [
+    "65/02 Besonderes Pensionsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "BB-PG",
+      "gesetzesnummer": "20001457",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "NOR40020885",
+      "hash": "sha256:3cb07ea7a94a097bd5f4237642e5816e54a211ed358313991d249aa36f49c37b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BBPG/Ruhegenuss.lean"
+      ],
+      "notiz": "Abs 1 modelliert; Abs 2 bis 4 nicht"
+    },
+    {
+      "kurz": "BB-PG",
+      "gesetzesnummer": "20001457",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40185830",
+      "hash": "sha256:60c30a3128e2d9e7ddd9c653dbe232f208d377d153bc68a04a119c051bd8d1dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BBPG/Ruhegenuss.lean"
+      ],
+      "historisch": [
+        "NOR40146274"
+      ],
+      "notiz": "Abs 2, 3, 5 modelliert; Abs 1 und 4 nicht. Vorfassung 30.7.2016: Abs 2, 3, 5 gleich, Abs 4 anders"
+    },
+    {
+      "kurz": "BB-PG",
+      "gesetzesnummer": "20001457",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40020565",
+      "hash": "sha256:61024bee70c8a572b36f3ede3799e6946794cac2b571a243c3f8a1641df35345",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BBPG/Ruhegenuss.lean"
+      ],
+      "notiz": "Abs 2 modelliert; Abs 1 nicht"
+    },
+    {
+      "kurz": "BB-PG",
+      "gesetzesnummer": "20001457",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40043229",
+      "hash": "sha256:a903d41b9af63e7c10d02dc97c3841b990d0e6bf0437f4f8a478df2977670f23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BBPG/Ruhegenuss.lean"
+      ],
+      "historisch": [
+        "NOR40020687"
+      ],
+      "notiz": "Abs 1 nur für Jahre (Monatssatz Lesart), Abs 2 modelliert. Fassung vor 1.1.2004 (NOR40020687): andere Staffel"
+    },
+    {
+      "kurz": "BB-PG",
+      "gesetzesnummer": "20001457",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40220091",
+      "hash": "sha256:f6f5bed5bab78148f8098b8065a98da0402b513964a42a807f3b98eb5dba306b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BBPG/Ruhegenuss.lean"
+      ],
+      "notiz": "Abs 12 modelliert; Abs 1 als Voraussetzung im Kopf"
+    },
+    {
+      "kurz": "BB-PG",
+      "gesetzesnummer": "20001457",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40058621",
+      "hash": "sha256:00b454d5c7351b6df079823cb334504f9ab8acbf6ea6deb6006dbe96884a87f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BBPG/Ruhegenuss.lean"
+      ],
+      "notiz": "Abs 1 modelliert; Abs 2 und 3 (Vergleichsbezug in Euro) nicht"
+    },
+    {
+      "kurz": "BB-PG",
+      "gesetzesnummer": "20001457",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40239109",
+      "hash": "sha256:a77403b0eedace0a1a3dff437019840bc6efab5835f71a6cc7a8a273e1323557",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BBPG/Ruhegenuss.lean"
+      ],
+      "notiz": "Abs 1 und 2 modelliert; Abs 3 bis 6 nicht"
+    }
+  ]
+}
