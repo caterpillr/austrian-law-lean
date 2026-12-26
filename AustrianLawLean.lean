@@ -521,6 +521,7 @@ import AustrianLawLean.ASVG.Dienstgeberhaftung
 import AustrianLawLean.ASVG.Kindeseigenschaft
 import AustrianLawLean.ASVG.Kostenerstattung
 import AustrianLawLean.ASVG.Krankengeld
+import AustrianLawLean.ASVG.Meldungen
 import AustrianLawLean.ASVG.Pflichtversicherung
 import AustrianLawLean.ASVG.Rezeptgebuehr
 import AustrianLawLean.ASVG.RezeptgebuehrAufwertung
@@ -1981,6 +1982,7 @@ import AustrianLawLean.Fragen.Maut
 import AustrianLawLean.Fragen.Mediation
 import AustrianLawLean.Fragen.Meinung
 import AustrianLawLean.Fragen.Meldepflicht
+import AustrianLawLean.Fragen.Meldungen
 import AustrianLawLean.Fragen.MietAltvertraege
 import AustrianLawLean.Fragen.Miete
 import AustrianLawLean.Fragen.Mietvertragscheck
@@ -2211,6 +2213,7 @@ import AustrianLawLean.FSG.Erteilung
 import AustrianLawLean.FSG.Gutachten
 import AustrianLawLean.FSG.Klassen
 import AustrianLawLean.FSG.KlassenAllaussagen
+import AustrianLawLean.FSG.Meldungen
 import AustrianLawLean.FSG.Mindestalter
 import AustrianLawLean.FSG.Pruefung
 import AustrianLawLean.FSG.PruefungAllaussagen
@@ -2567,6 +2570,7 @@ import AustrianLawLean.Grundlagen.Jugendschutz
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Lesarten
 import AustrianLawLean.Grundlagen.MaterielleFrist
+import AustrianLawLean.Grundlagen.Meldefrist
 import AustrianLawLean.Grundlagen.Mindestabstand
 import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.Grundlagen.Pruefabstand
@@ -2899,6 +2903,7 @@ import AustrianLawLean.KartG.Zusammenschluss
 import AustrianLawLean.KatFG.Einsatzkraefte
 import AustrianLawLean.KatFG.Landesmittel
 import AustrianLawLean.KatFG.Verteilung
+import AustrianLawLean.KBGG.Antrag
 import AustrianLawLean.KBGG.AuszahlungLeistungen
 import AustrianLawLean.KBGG.Beihilfe
 import AustrianLawLean.KBGG.ElternKindPass
@@ -2925,6 +2930,7 @@ import AustrianLawLean.KFG.Begutachtung
 import AustrianLawLean.KFG.Kennzeichen
 import AustrianLawLean.KFG.Kindersitz
 import AustrianLawLean.KFG.Lenkerauskunft
+import AustrianLawLean.KFG.Meldungen
 import AustrianLawLean.KFG.Mietfahrzeug
 import AustrianLawLean.KFG.Strafen
 import AustrianLawLean.KFG.Strafrahmen
@@ -3211,7 +3217,9 @@ import AustrianLawLean.MedienG.DiagrammPflichtexemplare
 import AustrianLawLean.MedienG.Entschaedigung
 import AustrianLawLean.MedienG.Gegendarstellung
 import AustrianLawLean.MedienG.Impressum
+import AustrianLawLean.MeldeG.Amtswege
 import AustrianLawLean.MeldeG.Meldepflicht
+import AustrianLawLean.Meldepflichten.Uebersicht
 import AustrianLawLean.MinBestG.Ergaenzungssteuer
 import AustrianLawLean.MinStG.Agrardiesel
 import AustrianLawLean.MinStG.Steuersaetze
@@ -3254,6 +3262,7 @@ import AustrianLawLean.MRG.Vollziehung
 import AustrianLawLean.MRG.Wertsicherung
 import AustrianLawLean.MSchG.Entlassungsschutz
 import AustrianLawLean.MSchG.KarenzSchutz
+import AustrianLawLean.MSchG.Meldungen
 import AustrianLawLean.MSchG.Mutterschutz
 import AustrianLawLean.MSchG.Schutzfristen
 import AustrianLawLean.MSchG.SchutzfristenAllgemein
@@ -3264,6 +3273,7 @@ import AustrianLawLean.MTDG.Dienstleistung
 import AustrianLawLean.MTDG.Pflichten
 import AustrianLawLean.NAeG.Namensaenderung
 import AustrianLawLean.NAG.DauerFamilie
+import AustrianLawLean.NAG.Meldungen
 import AustrianLawLean.NAG.RWRKarte
 import AustrianLawLean.NAG.Titel
 import AustrianLawLean.NAG.Voraussetzungen
@@ -3486,6 +3496,7 @@ import AustrianLawLean.OoeWBFG.Foerderungswerber
 import AustrianLawLean.OoeWBFG.Kuendigung
 import AustrianLawLean.ORFBeitrG.Befreiung
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
+import AustrianLawLean.ORFBeitrG.Meldung
 import AustrianLawLean.ORFBeitrG.Verfahren
 import AustrianLawLean.Ortsbild.Anzeige
 import AustrianLawLean.Ortsbild.Fristablauf
@@ -3507,6 +3518,7 @@ import AustrianLawLean.PartG.Unvereinbarkeit
 import AustrianLawLean.PartG.Valorisierung
 import AustrianLawLean.PartG.Wahlwerbung
 import AustrianLawLean.PassG.Ausstellung
+import AustrianLawLean.PassG.Meldung
 import AustrianLawLean.PassG.Versagung
 import AustrianLawLean.PatVG.Patientenverfuegung
 import AustrianLawLean.PersFrBVG.Festnahme
@@ -4193,6 +4205,7 @@ import AustrianLawLean.StRegG.Auskunft
 import AustrianLawLean.StRegG.Loeschung
 import AustrianLawLean.StRegG.Mitteilungen
 import AustrianLawLean.StudFG.Beihilfe
+import AustrianLawLean.StudFG.Meldung
 import AustrianLawLean.StudFG.Studienwechsel
 import AustrianLawLean.StudHG.Ausnahmen
 import AustrianLawLean.StudHG.Entgelt
@@ -4867,6 +4880,7 @@ import AustrianLawLean.VGG.Rueckgriff
 import AustrianLawLean.VGG.Zwingend
 import AustrianLawLean.VGVG.Genehmigung
 import AustrianLawLean.VKG.Karenz
+import AustrianLawLean.VKG.Meldungen
 import AustrianLawLean.VKrG.Verbraucherkredit
 import AustrianLawLean.VoBG.Einleitung
 import AustrianLawLean.VoBG.Eintragung
@@ -4930,6 +4944,7 @@ import AustrianLawLean.WaffG.Anzahl
 import AustrianLawLean.WaffG.AnzahlStufen
 import AustrianLawLean.WaffG.Dokumente
 import AustrianLawLean.WaffG.Kategorien
+import AustrianLawLean.WaffG.Meldungen
 import AustrianLawLean.WaffG.Registrierung
 import AustrianLawLean.WaffG.Verlaesslichkeit
 import AustrianLawLean.WaffG.Vorlaeufig

@@ -8,6 +8,34 @@
       "kurz": "KFG 1967",
       "gesetzesnummer": "10011384",
       "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40217682",
+      "hash": "sha256:b51ea5a636dd6f2983578553c10596d4404665c57cd0c04f57a4271fcd41a30f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KFG/Meldungen.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40089384",
+      "hash": "sha256:fc39d28f3380167a2b1d75773263cbf59d5632cca94acf8dbebacc1e96eaa7bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KFG/Meldungen.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
       "nummer": "57a",
       "dokumentnummer": "NOR40279590",
       "bekannt": [
@@ -97,7 +125,9 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/KFG/Zulassung.lean",
-        "AustrianLawLean/Faelle/Lenkerauskunft.lean"
+        "AustrianLawLean/Faelle/Lenkerauskunft.lean",
+        "AustrianLawLean/KFG/Meldungen.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ],
       "notiz": "Abs 1 Satz 1, 3 und 4 zitiert"
     },

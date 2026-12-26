@@ -217,7 +217,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.lean"
+        "AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.lean",
+        "AustrianLawLean/KBGG/Antrag.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ]
     },
     {
@@ -585,7 +587,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/KBGG/MitteilungBerichtigungRueckforderung.lean"
+        "AustrianLawLean/KBGG/MitteilungBerichtigungRueckforderung.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ]
     },
     {

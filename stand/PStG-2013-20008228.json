@@ -66,6 +66,19 @@
       "kurz": "PStG 2013",
       "gesetzesnummer": "20008228",
       "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40258627",
+      "hash": "sha256:7303926916a690055a3f8ca85ae2c7b9bb63b5fd7732a6f67b456ef328c6998b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
+      ]
+    },
+    {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
       "nummer": "13",
       "dokumentnummer": "NOR40258628",
       "hash": "sha256:dae6188c644b312ba4afe624ca59f8d8cd11530d27fc934775e21fe9823eb44d",
