@@ -162,8 +162,8 @@ def karenzfrist (ablauf kuendigung : Datum) (monate : Nat) (k : Fristkalender) :
   let spaeter := (Datum.mk (ablauf.jahr - 1) ablauf.monat ablauf.tag).plusMonate (12 - monate)
   (Fristfunktion.rueckwaerts.ende k spaeter.toTag).rechtzeitig kuendigung.toTag
 
-/-- § 56 Abs 3 Z 1 bis 6 mit Abs 4 Satz 6: Die Ausnahme zählt nicht, wenn beim Ausscheiden ein weiteres Dienstverhältnis zu einer
-    inländischen Gebietskörperschaft besteht. @key 10000420/p56/abs4/satz6 -/
+/-- § 56 Abs 3 Z 1 bis 6 mit Abs 4 Satz 5: Die Ausnahme zählt nicht, wenn beim Ausscheiden ein weiteres Dienstverhältnis zu einer
+    inländischen Gebietskörperschaft besteht. @key 10000420/p56/abs4/satz5 -/
 def ausnahmeGreift (a : Option Ausnahme) (weiteresDienstverhaeltnis : Bool) : Wertung :=
   match a with
   | none => .nein
@@ -253,8 +253,9 @@ structure Fall where
 
 /-- § 56 Abs 1 bis 5, 9 und 13: die Abfertigung. Der halbe Betrag des Sterbekostenbeitrags wird auf ganze Cent abgerundet (Lesart). `none`: § 56 gilt nicht (Beginn ab 1. September 2003, dann § 55a, oder Ende vor dem
     1. 1. 2015, ältere Fassung), Vertragslehrperson (§ 72), beim Tod ohne unterhaltsberechtigte Erben (dann nur eine Kann-Leistung an die
-    Personen, die das Begräbnis bezahlt haben), oder ein Fall des Abs 3 oder 5 oder der wichtige Grund der Selbstkündigung ist offen. @key 10000420/p56/abs1a @key 10000420/p56/abs13/satz1-2
+    Personen, die das Begräbnis bezahlt haben), oder ein Fall des Abs 3 oder 5 oder der wichtige Grund der Selbstkündigung ist offen. @key 10000420/p56/abs1a @key 10000420/p56/abs13/satz1-6
     @key 10000420/p56/abs1
+    @nicht-modelliert 10000420/p56/abs4/satz3-4: Vorrang zwischen zwei Anspruchsberechtigten; nicht bearbeitet
     @nicht-modelliert 10000420/p56/abs6: entfallen
     @nicht-modelliert 10000420/p56/abs7: entfallen
     @nicht-modelliert 10000420/p56/abs8: entfallen
@@ -337,6 +338,7 @@ def zurechenbar : Vorzeit → Bool
 /-- § 51 Abs 6 und 7: das letzte Ende der Ausschlussfrist. Abs 6: sechs Monate nach dem Zugang, bei später fälligen Ansprüchen nach
     der Fälligkeit; Abs 7 (Entlassung): ein Monat nach dem Ende des Dienstverhältnisses. `none`: Zugang vor dem 1. 8. 2021.
     @key 10000420/p51/abs6/satz1-2 @key 10000420/p51/abs7
+    @nicht-modelliert 10000420/p51/abs6/satz3: Unwirksamkeit der Rückversetzung in ein kündbares Dienstverhältnis; nicht bearbeitet
     @nicht-modelliert 10000420/p51/abs1: Arten des Endes; hier nur über `EndeArt` für § 56 erfasst
     @nicht-modelliert 10000420/p51/abs2: Auflösung auf Probe; nicht Gegenstand dieses Moduls
     @nicht-modelliert 10000420/p51/abs3: Unwirksamkeit und Umdeutung von Kündigung und Entlassung; nicht Gegenstand dieses Moduls

@@ -69,9 +69,8 @@ Keine bekannt.
 
 ## Befunde
 
-* Ohne Feststellung der Behörde schließen die Frist zur Untersagung und das Recht zu beginnen einander aus: An keinem Tag ist
-  beides sicher
-  (`untersagung_und_baubeginn_nie_beide_sicher`).
+* Ist die vollständige Fertigstellungsanzeige eingelangt und der Abnahmebefund mängelfrei, darf der Aufzug schon vor dem Ablauf der
+  acht Wochen provisorisch benützt werden, solange die Behörde nicht untersagt (§ 7 Abs 4, `befund_nie_verboten`).
 * Eine Änderung der Zahl der Haltestellen ist in Oberösterreich auch dann wesentlich, wenn Haltestellen wegfallen.
 
 ## Nicht modelliert
@@ -83,7 +82,7 @@ Keine bekannt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4 bis 7, 13, 16 Oö. Aufzugsgesetz 1998 (Anzeige, Untersagungsfrist, Benützung, Aufzugsprüfer, Altanlagen) | `verfahren`, `baubeginn`, `untersagung_und_baubeginn_nie_beide_sicher`
+-- Modultabelle: §§ 4 bis 7, 13, 16 Oö. Aufzugsgesetz 1998 (Anzeige, Untersagungsfrist, Benützung, Aufzugsprüfer, Altanlagen) | `verfahren`, `baubeginn`, `befund_nie_verboten`
 
 namespace AustrianLawLean.OoeAufzG.Verfahren
 

@@ -266,7 +266,7 @@ theorem gleichgehalten_beispiele :
     gleichgehalten { muster with leistung := ⟨2021, 7, 31⟩, meldung := some ⟨2021, 8, 2⟩ } (argKalender .offen) = none := by
   decide +kernel
 
-/-- § 24 Abs 1: Fehlt eine Voraussetzung sicher, so ist die Antwort nie „ja“. -/
+/-- § 24 Abs 1 Z 4: Ohne schriftliche Meldung gilt die Stunde nicht als Überstunde, auch wenn die übrigen Voraussetzungen offen sind. -/
 theorem ohne_meldung_nein (n : NichtAngeordnet) (k : Fristkalender) (h : n.meldung = none)
     (hd : Datum.lt n.leistung stichtag24 = false) : gleichgehalten n k = some .nein := by
   unfold gleichgehalten
@@ -291,7 +291,8 @@ theorem sonntag_grenze :
     sonntagHalbeMinuten false 480 = 1920 ∧ sonntagHalbeMinuten false 540 = 1920 + 360 ∧ sonntagHalbeMinuten true 540 = 1620 := by
   decide
 
-/-- § 24 Abs 5a: Verlangen am 28. Tag noch rechtzeitig, am 29. Tag Geld; ohne Verlangen Geld; alte Fassung `none`. -/
+/-- § 24 Abs 5a: Vier Wochen nach dem 1. 3. 2026 ist Sonntag, der 29. 3.; das Verlangen am Montag, 30. 3., ist noch rechtzeitig, am 31. 3.
+    gibt es Geld; ohne Verlangen Geld; alte Fassung `none`. -/
 theorem sonntag_beispiele :
     sonntag ⟨2026, 3, 1⟩ (some ⟨2026, 3, 30⟩) false 60 (argKalender .offen) = some (.freizeit 240) ∧
     sonntag ⟨2026, 3, 1⟩ (some ⟨2026, 3, 31⟩) false 60 (argKalender .offen) = some .geld ∧
