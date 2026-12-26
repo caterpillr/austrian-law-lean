@@ -22,20 +22,29 @@ Zitate:
 
 ## Rechtsprechung
 
-Abgefragt am 26. 12. 2026 (VwGH und Justiz; Norm „LStG NÖ 1999 §6“, „§7“, „§14“; Justiz ohne Treffer).
+Abgefragt am 26. 12. 2026 (VwGH, LVwG und Justiz; Norm „LStG NÖ 1999 §6“, „§7“, „§14“; Justiz ohne Treffer).
 * **§ 7:** VwGH 31. 3. 2005, 2004/05/0164, ECLI:AT:VWGH:2005:2004050164.X04: »Die im § 7 Abs. 1 NÖ Straßengesetz 1999 normierte 30-Jahresfrist ist gegenwartsbezogen«; nach demselben Rechtssatz führen Widersetzungshandlungen zur Unterbrechung der erforderlichen Frist. Das Modell zählt deshalb nur die Zeit seit der letzten Widersetzung und verlangt die Benützung am Stichtag. VwGH 30. 4. 2025, Ra 2023/06/0183 und 12. 11. 2012, 2011/06/0145 betreffen Rechte Dritter im Feststellungsverfahren (nicht modelliert).
-* **§ 6:** drei Rechtssätze (2007/05/0013, 2003/05/0037) zur Widmungsverordnung nach der Vorfassung, keiner zum Planungsgebiet.
+* **§ 6:** zwei Rechtssätze (VwGH 16. 9. 2009, 2007/05/0013) zur Widmungsverordnung nach der Vorfassung, keiner zum Planungsgebiet.
+* **§ 7, weitere:** VwGH 14. 10. 2003, 2003/05/0037, ECLI:AT:VWGH:2003:2003050037.X01: Gemeingebrauch kann auch durch »eine langjährige Übung« begründet werden (zu §§ 6, 7 und 20 Abs 2).
+* **§ 7, LVwG Niederösterreich** (abgefragt am 26. 12. 2026, Norm ‚LStG NÖ 1999 §7‘, die 14 Rechtssätze gelesen; die Entscheidungstexte nicht):
+  * LVwG 26. 9. 2025, ECLI:AT:LVWGNI:2025:LVwG.AV.335.001.2025: »Es müssen deshalb für jede Art des Verkehrs kumulativ die Voraussetzungen des § 7 Abs 1 NÖ StrG erfüllt sein.« Die Eingabe `Benuetzung` gilt daher für eine Art des Verkehrs.
+  * LVwG 4. 5. 2023, ECLI:AT:LVWGNI:2023:LVwG.AV.1289.001.2023: »bedarf es hinsichtlich des praktizierten Gemeingebrauchs einer Nutzung durch einen nicht bestimmbaren Personenkreis«.
+  * LVwG 9. 2. 2024, ECLI:AT:LVWGNI:2024:LVwG.AV.2496.001.2023: Ein dienstbarkeitsgesichertes Fahrtrecht der Anrainer ändert nichts am Verkehrsbedürfnis: »ändert nichts daran, dass eine Straße der Befriedigung eines Verkehrsbedürfnisses im Sinne des § 7 Abs 1 NÖ StraßenG dient«.
 * **§ 14:** VwGH 31. 3. 2008, 2006/05/0275 (Oberflächenwässer als Duldungspflicht des Nachbarn), 12. 10. 2004, 2004/05/0152 (Vorarbeiten nach Abs 1 schon vor dem Bewilligungsverfahren).
 
 ## Geltungsbeginn
 
 Vor dem 9. 6. 2015 (§ 6) und vor dem 1. 1. 2015 (§ 7) sagen `inKraft`, `darfGebautWerden`, `behoerdeAnrufbar` und
-`istGemeindestrasse` `none`. Die Funktionen zu § 14 und `pruefe` haben kein Datum und beschreiben die Fassung seit 2015.
+`istGemeindestrasse` `none`. Die Funktionen zu § 14 und `pruefe` haben kein Datum und beschreiben die Fassung seit 1. 1. 2015.
 
 ## Lesarten
 
 * **30 Jahre (§ 7):** Ob der erste Tag der Benützung mitzählt, sagt das Gesetz nicht: Der Tag vor dem 30. Jahrestag ist `offen`, ab dem Jahrestag `ja`.
   Die Frist beginnt nach einer Widersetzung am folgenden Tag neu; nach vollendeten 30 Jahren ist die Wirkung einer Widersetzung `offen`.
+  Eine Widersetzung am Vortag des 30. Jahrestags setzt die Frist ebenfalls neu und ergibt `nein`, obwohl dieser Tag ohne Widersetzung `offen`
+  wäre (**Lesart**; Gegenlesart: auch dann `offen`).
+* **Unterbrechung der Benützung:** Eine Lücke in der Benützung ohne Widersetzung kennt die Eingabe nicht. Wer meint, sie unterbreche die
+  Frist, setzt als `seit` den Beginn nach der Lücke (**Lesart**; das Gesetz sagt „lang … benützt“).
 * **Altes Öffentlichkeitsmerkmal (§ 26 Abs 3):** Das Modell verlangt dafür weder das Verkehrsbedürfnis neu noch zählt es Widersetzungen.
 * **Fünf Jahre (§ 6 Abs 6):** Die Verordnung gilt noch am fünften Jahrestag der Erlassung (§ 903 ABGB); ab dem Tag danach nicht mehr.
   Gegenlesart: Außerkrafttreten schon am Jahrestag. Am Tag der Rechtskraft der Bewilligung gilt sie nicht mehr.
@@ -75,7 +84,7 @@ structure Benuetzung where
   benuetztAmStichtag : Bool
   /-- Von einem nicht bestimmbaren Personenkreis benützt? -/
   unbestimmterKreis : Bool
-  /-- Hat der Eigentümer ausdrücklich zugestimmt? Nach § 7 Abs 1 unerheblich (`zustimmung_unerheblich`). -/
+  /-- Hat der Eigentümer ausdrücklich zugestimmt? Nach § 7 Abs 1 unerheblich (`noe_zustimmung_unerheblich`). -/
   ausdruecklichZugestimmt : Bool
   /-- Besteht für die Straße ein Verkehrsbedürfnis (§ 4 Z 10; unbestimmter Begriff)? -/
   verkehrsbeduerfnis : Wertung
@@ -112,7 +121,7 @@ def istGemeindestrasse (b : Benuetzung) (stichtag : Datum) : Option Wertung :=
     | some beginn => some (und (dreissigJahre beginn stichtag) b.verkehrsbeduerfnis)
 
 /-- § 7 Abs 1: Die ausdrückliche Zustimmung des Eigentümers ist unerheblich. -/
-theorem zustimmung_unerheblich (b : Benuetzung) (s : Datum) :
+theorem noe_zustimmung_unerheblich (b : Benuetzung) (s : Datum) :
     istGemeindestrasse { b with ausdruecklichZugestimmt := true } s
       = istGemeindestrasse { b with ausdruecklichZugestimmt := false } s := rfl
 
@@ -308,9 +317,6 @@ example : pruefe musterVorhaben = .zustimmungZuErteilen
     ∧ pruefe { musterVorhaben with erfasst := false, wesentlichVerteuert := ja } = .nichtVerboten := by decide
 
 /-! ## § 14: Duldungspflichten der Grundeigentümer -/
-
-/-- Inkrafttreten der modellierten Fassung von § 14. -/
-def geltung14 : Datum := ⟨2015, 1, 1⟩
 
 /-- Die Fälle des § 14 Abs 1 und 2. -/
 inductive Duldungsfall where

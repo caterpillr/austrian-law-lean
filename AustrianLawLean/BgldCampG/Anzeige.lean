@@ -32,7 +32,7 @@ Zu diesen Bestimmungen gibt es noch keine Entscheidung (sie gelten erst ab 1. J�
 * **Fünf Standplätze „oder“ zehn Personen (`mikro_oder_offen`):** Wer beide Grenzen einhält, ist im Rahmen, wer beide überschreitet, nicht; wer genau eine überschreitet (sechs Standplätze mit zehn Personen), ist offen. Daneben können die Merkmale des Campingplatzes (§ 1 Abs 1) erfüllt sein; das Verhältnis regelt der Text nicht.
 * **Sechs Wochen Wohnmobil, vier Wochen Mikrocamping (`wartefrist_beispiel`):** Vor dem Ablauf darf nicht betrieben werden; endet die Frist an einem freien Tag, ist der Zeitraum bis zum nächsten Werktag offen.
 * **Ein zweiter Platz in 500 m Nähe wird untersagt (`untersagung_nachbarschaft`):** Beim Wohnmobilstellplatz zählt ein Wohnmobilstellplatz oder Mikrocampingplatz, den der Inhaber, seine Angehörigen oder eine Einflussperson im Umkreis von 500 m betreiben; beim Mikrocampingplatz nur ein Wohnmobilstellplatz dort oder ein zweiter Mikrocampingplatz im Verbund mit demselben Betrieb in der Standortgemeinde.
-* **Bestehende Plätze müssen angezeigt werden (`bestand_anzeigepflicht`):** § 31 Abs 4 erstreckt die Anzeigepflicht auf schon bestehende Wohnmobilstell- und Mikrocampingplätze; rechtmäßig bestehende und betriebene Objekte nach § 1 Abs 2 und § 20 Abs 4 gelten als bewilligt (nicht gerechnet). Ob ein bestehender Platz während der Wartefrist weiter betrieben werden darf, sagt der Text nicht: `betriebsaufnahmeErlaubt` gibt dafür `offen`.
+* **Bestehende Plätze müssen angezeigt werden (nicht gerechnet, die Regel hat keinen Tatbestand außer dem Bestand):** § 31 Abs 4 erstreckt die Anzeigepflicht auf schon bestehende Wohnmobilstell- und Mikrocampingplätze; rechtmäßig bestehende und betriebene Objekte nach § 1 Abs 2 und § 20 Abs 4 gelten als bewilligt (nicht gerechnet). Ob ein bestehender Platz während der Wartefrist weiter betrieben werden darf, sagt der Text nicht: `wartefristErfuellt` gibt dafür `offen`.
 
 **Annahmen (Lesarten):** (1) „maximale Verweildauer von einer Woche“ sind 7 Tage, „vier Wochen“ 28 Tage. (2) „höchstens 35%“ wird auf die Standplatzfläche gerechnet. (3) Alle Abstandsgrenzen (100 m, 250 m, 500 m) schließen die Grenze ein. (4) Die Wartefrist läuft ab dem Tag der Anzeige in ganzen Wochen; die Verschiebung eines Endes auf einen Werktag ist offen. (5) Die Zählung ‚im Umkreis von 500 m vom Inhaber‘ nimmt die Entfernung als Eingabe.
 
@@ -47,7 +47,7 @@ Die KFG-Begriffe ‚Wohnmobil‘ (§ 2 Z 28a KFG 1967) als Eingabe, das Verfahre
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 1 Abs 2 bis 4, §§ 2 bis 4, § 20 Abs 4, § 31 Abs 4 BgldCampG (ab 2027): Wohnmobilstell- und Mikrocampingplätze, Anzeige | `mikro_oder_offen`, `wartefrist_beispiel`, `untersagung_nachbarschaft`, `bestand_anzeigepflicht`, `verweildauer_grenze`
+-- Modultabelle: § 1 Abs 2 bis 4, §§ 2 bis 4, § 20 Abs 4, § 31 Abs 4 BgldCampG (ab 2027): Wohnmobilstell- und Mikrocampingplätze, Anzeige | `mikro_oder_offen`, `wartefrist_beispiel`, `untersagung_nachbarschaft`, `mikro_ohne_wasser_untersagt`, `verweildauer_grenze`
 
 namespace AustrianLawLean.BgldCampG.Anzeige
 
@@ -204,8 +204,10 @@ def wartefristWochen : Platz → Nat
   | .wohnmobilstellplatz => 6
   | .mikrocampingplatz => 4
 
-/-- § 3 Abs 2, § 4 Abs 2: Darf der Betrieb am Tag `heute` aufgenommen werden? `untersagt`: eine Untersagung ist erfolgt. `bestandBeimInkrafttreten`: der Platz bestand am 1. Jänner 2027 (§ 31 Abs 4 ordnet nur die Anzeige an, keine Wartefrist): `offen`. Eine Anzeige vor 2027: `offen`. `.ja` nur, wenn die Frist sicher verstrichen ist. -/
-def betriebsaufnahmeErlaubt (p : Platz) (anzeige heute : Datum) (untersagt bestandBeimInkrafttreten : Bool) : Wertung :=
+/-- § 3 Abs 2, § 4 Abs 2: Steht der Aufnahme des Betriebs am Tag `heute` die Wartefrist nicht (mehr) entgegen? `ja` heißt nicht, dass
+    betrieben werden darf: Die Wartefrist ist nur eine notwendige Bedingung („darf erst aufgenommen werden, wenn“), die übrigen
+    Anforderungen (§ 2) sind nicht geprüft. `untersagt`: eine Untersagung ist erfolgt. `bestandBeimInkrafttreten`: der Platz bestand am 1. Jänner 2027 (§ 31 Abs 4 ordnet nur die Anzeige an, keine Wartefrist): `offen`. Eine Anzeige vor 2027: `offen`. `.ja` nur, wenn die Frist sicher verstrichen ist. -/
+def wartefristErfuellt (p : Platz) (anzeige heute : Datum) (untersagt bestandBeimInkrafttreten : Bool) : Wertung :=
   if !ab2027 heute then .offen
   else if untersagt then .nein
   else if bestandBeimInkrafttreten || !ab2027 anzeige then .offen
@@ -215,41 +217,46 @@ def betriebsaufnahmeErlaubt (p : Platz) (anzeige heute : Datum) (untersagt besta
 
 /-- Anzeige am 4. Jänner 2027: Die sechs Wochen enden am 15. Februar 2027, einem Montag; die vier Wochen am 1. Februar 2027. Anzeige am 6. Februar 2027 (Samstag): vier Wochen enden am Samstag, 6. März; bis Montag, 8. März, ist es offen. -/
 theorem wartefrist_beispiel :
-    betriebsaufnahmeErlaubt .wohnmobilstellplatz ⟨2027, 1, 4⟩ ⟨2027, 2, 15⟩ false false = .nein ∧
-      betriebsaufnahmeErlaubt .wohnmobilstellplatz ⟨2027, 1, 4⟩ ⟨2027, 2, 16⟩ false false = .ja ∧
-      betriebsaufnahmeErlaubt .mikrocampingplatz ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ false false = .ja ∧
-      betriebsaufnahmeErlaubt .mikrocampingplatz ⟨2027, 2, 6⟩ ⟨2027, 3, 6⟩ false false = .nein ∧
-      betriebsaufnahmeErlaubt .mikrocampingplatz ⟨2027, 2, 6⟩ ⟨2027, 3, 8⟩ false false = .offen ∧
-      betriebsaufnahmeErlaubt .mikrocampingplatz ⟨2027, 2, 6⟩ ⟨2027, 3, 9⟩ false false = .ja ∧
-      betriebsaufnahmeErlaubt .mikrocampingplatz ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ true false = .nein ∧
-      betriebsaufnahmeErlaubt .wohnmobilstellplatz ⟨2027, 1, 4⟩ ⟨2027, 3, 1⟩ false true = .offen ∧
-      betriebsaufnahmeErlaubt .wohnmobilstellplatz ⟨2026, 12, 1⟩ ⟨2027, 3, 1⟩ false false = .offen := by
+    wartefristErfuellt .wohnmobilstellplatz ⟨2027, 1, 4⟩ ⟨2027, 2, 15⟩ false false = .nein ∧
+      wartefristErfuellt .wohnmobilstellplatz ⟨2027, 1, 4⟩ ⟨2027, 2, 16⟩ false false = .ja ∧
+      wartefristErfuellt .mikrocampingplatz ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ false false = .ja ∧
+      wartefristErfuellt .mikrocampingplatz ⟨2027, 2, 6⟩ ⟨2027, 3, 6⟩ false false = .nein ∧
+      wartefristErfuellt .mikrocampingplatz ⟨2027, 2, 6⟩ ⟨2027, 3, 8⟩ false false = .offen ∧
+      wartefristErfuellt .mikrocampingplatz ⟨2027, 2, 6⟩ ⟨2027, 3, 9⟩ false false = .ja ∧
+      wartefristErfuellt .mikrocampingplatz ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ true false = .nein ∧
+      wartefristErfuellt .wohnmobilstellplatz ⟨2027, 1, 4⟩ ⟨2027, 3, 1⟩ false true = .offen ∧
+      wartefristErfuellt .wohnmobilstellplatz ⟨2026, 12, 1⟩ ⟨2027, 3, 1⟩ false false = .offen ∧
+      wartefristErfuellt .wohnmobilstellplatz ⟨2026, 11, 2⟩ ⟨2026, 12, 31⟩ false false = .offen := by
   decide +kernel
 
 /-- Tatsachen und Wertungen zur Untersagung. Die Felder `…Im500m`: Im Umkreis von 500 m betreiben Inhaber, Angehörige (§ 36a AVG) oder eine Einflussperson einen Platz dieser Art; der Mikrocampingplatz im Umkreis zählt nur beim Wohnmobilstellplatz (§ 3 Abs 3 Z 4), der im Verbund mit demselben Betrieb nur beim Mikrocampingplatz (§ 4 Abs 3 Z 4). -/
 structure Anzeigefall where
-  widmungPasstOderMikro : Bool
+  platzartVoraussetzungen : Wertung
   anlageVoraussetzungen : Wertung
   interessenStehenEntgegen : Wertung
   wohnmobilstellplatzIm500m : Bool
   mikrocampingplatzIm500m : Bool
   mikrocampingplatzImVerbundMitBetriebInGemeinde : Bool
 
-/-- § 3 Abs 3, § 4 Abs 3: Ist der Betrieb mit Bescheid zu untersagen? `widmungPasstOderMikro`: beim Wohnmobilstellplatz § 2 Abs 2, beim Mikrocampingplatz § 2 Abs 3; `anlageVoraussetzungen`: § 2 Abs 4. -/
+/-- § 3 Abs 3, § 4 Abs 3: Ist der Betrieb mit Bescheid zu untersagen? `platzartVoraussetzungen`: **alle** Voraussetzungen der jeweiligen
+    Platzart, beim Wohnmobilstellplatz § 2 Abs 2 (Widmung, Abstellfläche, Verbindung zur Straße, Strom, Fäkalien, Kennzeichnung), beim
+    Mikrocampingplatz § 2 Abs 3 (Zusammenhang mit Betrieb, Abstand, Fläche, Trinkwasser und Entleerung, gegebenenfalls Toilette und
+    Waschgelegenheit, Kennzeichnung); `anlageVoraussetzungen`: § 2 Abs 4. -/
 def zuUntersagen (stichtag : Datum) (p : Platz) (f : Anzeigefall) : Wertung :=
   if !ab2027 stichtag then .offen
   else
     let nachbar := match p with
       | .wohnmobilstellplatz => f.wohnmobilstellplatzIm500m || f.mikrocampingplatzIm500m
       | .mikrocampingplatz => f.wohnmobilstellplatzIm500m || f.mikrocampingplatzImVerbundMitBetriebInGemeinde
-    Wertung.oder (Wertung.oder (Wertung.ofBool (!f.widmungPasstOderMikro || nachbar))
+    Wertung.oder (Wertung.oder (Wertung.oder (Wertung.nicht f.platzartVoraussetzungen) (Wertung.ofBool nachbar))
       (Wertung.nicht f.anlageVoraussetzungen)) f.interessenStehenEntgegen
 
 /-- Ein Platz ohne Mängel und ohne Konkurrenz. -/
-def beispielFall : Anzeigefall := ⟨true, .ja, .nein, false, false, false⟩
+def beispielFall : Anzeigefall := ⟨.ja, .ja, .nein, false, false, false⟩
 
 theorem untersagung_nachbarschaft :
-    zuUntersagen ⟨2027, 1, 1⟩ .wohnmobilstellplatz beispielFall = .nein ∧
+    zuUntersagen ⟨2026, 12, 31⟩ .wohnmobilstellplatz beispielFall = .offen ∧
+      zuUntersagen ⟨2027, 1, 1⟩ .wohnmobilstellplatz beispielFall = .nein ∧
       zuUntersagen ⟨2027, 1, 1⟩ .wohnmobilstellplatz { beispielFall with mikrocampingplatzIm500m := true } = .ja ∧
       zuUntersagen ⟨2027, 1, 1⟩ .mikrocampingplatz { beispielFall with mikrocampingplatzIm500m := true } = .nein ∧
       zuUntersagen ⟨2027, 1, 1⟩ .mikrocampingplatz
@@ -258,6 +265,13 @@ theorem untersagung_nachbarschaft :
       zuUntersagen ⟨2027, 1, 1⟩ .wohnmobilstellplatz { beispielFall with anlageVoraussetzungen := .nein } = .ja ∧
       zuUntersagen ⟨2027, 1, 1⟩ .wohnmobilstellplatz { beispielFall with interessenStehenEntgegen := .offen }
         = .offen := by
+  decide
+
+/-- Ein Mikrocampingplatz ohne gesicherte Trinkwasserversorgung erfüllt § 2 Abs 3 nicht (`mikroAusstattung`: Weg zum Trinkwasser über
+    250 m) und wird untersagt (§ 4 Abs 3 Z 1). -/
+theorem mikro_ohne_wasser_untersagt :
+    mikroAusstattung ⟨2027, 1, 1⟩ { beispielMikro with wegTrinkwasserEntleerungAbfallM := 500 } = some false ∧
+      zuUntersagen ⟨2027, 1, 1⟩ .mikrocampingplatz { beispielFall with platzartVoraussetzungen := .nein } = .ja := by
   decide
 
 /-- Behörde, bei der anzuzeigen ist (§ 3 Abs 1, § 4 Abs 1). -/
@@ -274,19 +288,6 @@ theorem unterlagen_beispiel :
     unterlagenMikroVollstaendig true true true true = true ∧
       unterlagenMikroVollstaendig true true true false = false ∧
       anzeigeBei .mikrocampingplatz = .gemeinde := by
-  decide
-
-/-! ## Übergang (§ 31 Abs 4) -/
-
-/-- § 31 Abs 4: Ein an diesem Tag bestehender Platz ist ebenfalls anzuzeigen. `bestandBeimInkrafttreten`: der Platz bestand am 1. Jänner 2027. -/
-def anzeigepflicht (stichtag : Datum) (bestandBeimInkrafttreten neuErrichtet : Bool) : Option Bool :=
-  if !ab2027 stichtag then none else some (bestandBeimInkrafttreten || neuErrichtet)
-
-theorem bestand_anzeigepflicht :
-    anzeigepflicht ⟨2027, 1, 1⟩ true false = some true ∧
-      anzeigepflicht ⟨2027, 1, 1⟩ false true = some true ∧
-      anzeigepflicht ⟨2027, 1, 1⟩ false false = some false ∧
-      anzeigepflicht ⟨2026, 12, 31⟩ true false = none := by
   decide
 
 end AustrianLawLean.BgldCampG.Anzeige

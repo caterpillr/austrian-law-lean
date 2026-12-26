@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.GmbHG.Uebergang1980
 
 /-!
 # Burgenländisches Camping- und Mobilheimplatzgesetz: Betriebsvorschriften, Campingplatzordnung, Zeltlager und wiederkehrende Prüfung (§§ 13, 14, 18, § 27 Abs 4 bis 7)
@@ -25,11 +26,11 @@ Keine Entscheidung zu diesen Bestimmungen gefunden (Abfragen wie in `BgldCampG.V
 
 ## Befunde
 
-* **Ein Jugendlager braucht schon bei elf Personen oder vier Tagen eine Anmeldung (`anmeldung_grenze`):** Zehn Personen für drei Tage brauchen keine; eine der beiden Grenzen genügt. Ein unvorhergesehenes Lager für eine Nächtigung ist ausgenommen.
+* **Ein Jugendlager braucht schon bei elf Personen oder vier Tagen eine Anmeldung (`bgld_zeltlager_anmeldung_grenze`):** Zehn Personen für drei Tage brauchen keine; eine der beiden Grenzen genügt. Ein unvorhergesehenes Lager für eine Nächtigung ist ausgenommen.
 * **Die Ordnung muss ab 2027 auch die Flüssiggasverordnung behandeln (`ordnung_2027`):** Eine bis 2026 vollständige Campingplatzordnung wird am 1. Jänner 2027 unvollständig, wenn sie dazu nichts sagt.
-* **Alle sechs Jahre Prüfung (`pruefung_grenze`):** Die nächste Prüfung ist sechs Jahre nach der letzten fällig.
+* **Alle sechs Jahre Prüfung (`bgld_campg_pruefung_grenze`):** Die nächste Prüfung ist sechs Jahre nach der letzten fällig.
 
-**Annahmen (Lesarten):** (1) „spätestens eine Woche vor“ sind mindestens 7 Tage. (2) Die Fälligkeit nach § 27 Abs 4 wird ab dem Tag der letzten Prüfung gerechnet (der Text sagt nur ‚alle sechs Jahre‘); am Jahrestag selbst ist noch nicht überfällig. (3) Für Zeltlager öffentlicher Freiluftveranstaltungen (Z 3) gilt nach Abs 6 die Anmeldepflicht des Abs 3 „mit der Maßgabe“; die Schwellen werden als anwendbar gerechnet.
+**Annahmen (Lesarten):** (1) „spätestens eine Woche vor“ sind mindestens 7 Tage. (2) Die Fälligkeit nach § 27 Abs 4 wird ab dem Tag der letzten Prüfung gerechnet (der Text sagt nur ‚alle sechs Jahre‘); am Jahrestag selbst ist noch nicht überfällig; fällt er auf einen freien Tag, ist bis zum nächsten Werktag offen. (3) Für Zeltlager öffentlicher Freiluftveranstaltungen (Z 3) gilt nach Abs 6 die Anmeldepflicht des Abs 3 „mit der Maßgabe“; die Schwellen werden als anwendbar gerechnet.
 
 ## Geltungsbeginn
 
@@ -42,7 +43,7 @@ Die Hygiene-, Trinkwasser- und Feuerstellenregeln des § 18 Abs 2 im Einzelnen, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 13, 14, 18, § 27 Abs 4 bis 7 BgldCampG: Erreichbarkeit, Platzordnung, Zeltlager, Prüfung | `anmeldung_grenze`, `ordnung_2027`, `pruefung_grenze`, `maengel_straffrei`
+-- Modultabelle: §§ 13, 14, 18, § 27 Abs 4 bis 7 BgldCampG: Erreichbarkeit, Platzordnung, Zeltlager, Prüfung | `bgld_zeltlager_anmeldung_grenze`, `ordnung_2027`, `bgld_campg_pruefung_grenze`, `maengel_straffrei`
 
 namespace AustrianLawLean.BgldCampG.Betrieb
 
@@ -119,7 +120,7 @@ def anmeldungNoetig (stichtag : Datum) (personen tage : Nat) (unvorhergesehenEin
   if Datum.lt stichtag ⟨1997, 6, 28⟩ then none
   else some (!unvorhergesehenEineNaechtigung && (decide (10 < personen) || decide (3 < tage)))
 
-theorem anmeldung_grenze :
+theorem bgld_zeltlager_anmeldung_grenze :
     anmeldungNoetig ⟨2026, 12, 23⟩ 10 3 false = some false ∧
       anmeldungNoetig ⟨2026, 12, 23⟩ 11 3 false = some true ∧
       anmeldungNoetig ⟨2026, 12, 23⟩ 10 4 false = some true ∧
@@ -127,11 +128,17 @@ theorem anmeldung_grenze :
       anmeldungNoetig ⟨1997, 6, 27⟩ 50 10 false = none := by
   decide
 
-/-- § 18 Abs 3: Ist eine Anmeldung am Tag `anmeldung` für eine Errichtung am Tag `errichtung` rechtzeitig (spätestens eine Woche davor)? Fällt der letzte Tag auf einen freien Tag, ist offen, ob eine Anmeldung bis zum nächsten Werktag genügt (Rückwärtsfrist). Errichtung vor 2000: `offen`. -/
+/-- § 18 Abs 3: Ist eine Anmeldung am Tag `anmeldung` für eine Errichtung am Tag `errichtung` rechtzeitig (spätestens eine Woche davor)? Fällt der letzte Tag auf einen freien Tag, ist offen, ob eine Anmeldung bis zum nächsten Werktag genügt (Rückwärtsfrist). Vor 2000 rechnet der Kalender `GmbHG.Uebergang1980.kalender1980`; Errichtung vor dem 28. Juni 1997: `offen`. -/
 def anmeldungRechtzeitig (anmeldung errichtung : Datum) : Wertung :=
+  if Datum.lt errichtung ⟨1997, 6, 28⟩ then .offen
+  else if errichtung.jahr < 2000 then
+    let letzterTag := AustrianLawLean.GmbHG.Uebergang1980.tag1980 errichtung - 7
+    if AustrianLawLean.GmbHG.Uebergang1980.tag1980 anmeldung ≤ letzterTag then .ja
+    else if (AustrianLawLean.Grundlagen.Fristende.Regel.art5.ende AustrianLawLean.GmbHG.Uebergang1980.kalender1980 letzterTag).spaet
+        < AustrianLawLean.GmbHG.Uebergang1980.tag1980 anmeldung then .nein else .offen
+  else
   let letzter := Datum.ofTag (errichtung.toTag - 7)
-  if Datum.lt errichtung ⟨2000, 1, 1⟩ then .offen
-  else if Datum.le anmeldung letzter then .ja
+  if Datum.le anmeldung letzter then .ja
   else if Datum.lt (fristendeAvg33 letzter) anmeldung then .nein else .offen
 
 /-- Errichtung Donnerstag 8. Juli 2027: letzter Tag 1. Juli. Errichtung Samstag 10. Juli: letzter Tag Samstag 3. Juli, der Montag 5. Juli ist offen. -/
@@ -140,7 +147,16 @@ theorem anmeldung_frist_grenze :
       anmeldungRechtzeitig ⟨2027, 7, 2⟩ ⟨2027, 7, 8⟩ = .nein ∧
       anmeldungRechtzeitig ⟨2027, 7, 5⟩ ⟨2027, 7, 10⟩ = .offen ∧
       anmeldungRechtzeitig ⟨2027, 7, 6⟩ ⟨2027, 7, 10⟩ = .nein ∧
-      anmeldungRechtzeitig ⟨1999, 6, 1⟩ ⟨1999, 7, 8⟩ = .offen := by
+      anmeldungRechtzeitig ⟨1999, 6, 1⟩ ⟨1999, 7, 8⟩ = .ja ∧
+      anmeldungRechtzeitig ⟨1999, 7, 1⟩ ⟨1999, 7, 8⟩ = .ja ∧
+      anmeldungRechtzeitig ⟨1999, 7, 2⟩ ⟨1999, 7, 8⟩ = .nein ∧
+      anmeldungRechtzeitig ⟨1999, 7, 5⟩ ⟨1999, 7, 10⟩ = .offen ∧
+      anmeldungRechtzeitig ⟨1999, 7, 6⟩ ⟨1999, 7, 10⟩ = .nein ∧
+      anmeldungRechtzeitig ⟨1997, 6, 1⟩ ⟨1997, 6, 27⟩ = .offen ∧
+      anmeldungRechtzeitig ⟨1997, 6, 1⟩ ⟨1997, 6, 28⟩ = .ja ∧
+      anmeldungRechtzeitig ⟨2000, 7, 1⟩ ⟨2000, 7, 8⟩ = .ja ∧
+      anmeldungRechtzeitig ⟨2000, 7, 2⟩ ⟨2000, 7, 8⟩ = .offen ∧
+      anmeldungRechtzeitig ⟨2000, 7, 4⟩ ⟨2000, 7, 8⟩ = .nein := by
   decide +kernel
 
 /-- § 18 Abs 5: Bei Teilnehmern unter 18 Jahren (nur Z 1 und 2) muss eine Aufsichts- bzw. Begleitperson anwesend sein. -/
@@ -156,14 +172,21 @@ theorem begleitperson_grenze :
 
 /-! ## Wiederkehrende Prüfung des Mobilheimplatzes (§ 27 Abs 4 bis 7) -/
 
-/-- § 27 Abs 4: Ist die wiederkehrende Prüfung überfällig? `letzte`: Tag der letzten Prüfung. -/
-def pruefungUeberfaellig (stichtag letzte : Datum) : Option Bool :=
-  if Datum.lt stichtag ⟨2018, 7, 17⟩ then none else some (Datum.lt (Datum.plusJahre letzte 6) stichtag)
+/-- § 27 Abs 4: Ist die wiederkehrende Prüfung überfällig? `letzte`: Tag der letzten Prüfung. Endet die sechs Jahre an einem freien Tag,
+    ist bis zum nächsten Werktag offen. -/
+def pruefungUeberfaellig (stichtag letzte : Datum) : Option Wertung :=
+  if Datum.lt stichtag ⟨2018, 7, 17⟩ then none
+  else
+    let ende := Datum.plusJahre letzte 6
+    some (if Datum.le stichtag ende then .nein else if Datum.lt (fristendeAvg33 ende) stichtag then .ja else .offen)
 
-theorem pruefung_grenze :
-    pruefungUeberfaellig ⟨2027, 3, 1⟩ ⟨2021, 3, 1⟩ = some false ∧
-      pruefungUeberfaellig ⟨2027, 3, 2⟩ ⟨2021, 3, 1⟩ = some true ∧
-      pruefungUeberfaellig ⟨2018, 7, 16⟩ ⟨2012, 1, 1⟩ = none := by
+theorem bgld_campg_pruefung_grenze :
+    pruefungUeberfaellig ⟨2027, 3, 1⟩ ⟨2021, 3, 1⟩ = some .nein ∧
+      pruefungUeberfaellig ⟨2027, 3, 2⟩ ⟨2021, 3, 1⟩ = some .ja ∧
+      pruefungUeberfaellig ⟨2027, 3, 1⟩ ⟨2021, 2, 27⟩ = some .offen ∧
+      pruefungUeberfaellig ⟨2027, 3, 2⟩ ⟨2021, 2, 27⟩ = some .ja ∧
+      pruefungUeberfaellig ⟨2018, 7, 16⟩ ⟨2012, 1, 1⟩ = none ∧
+      pruefungUeberfaellig ⟨2018, 7, 17⟩ ⟨2012, 1, 1⟩ = some .ja := by
   decide +kernel
 
 /-- § 27 Abs 7, ohne Stichtag (`false` sagt nur, dass diese Ausnahme nicht greift): Angezeigte Mängel sind keine Verwaltungsübertretung, wenn die Prüfbescheinigung Behebungsvorschläge mit angemessenen Fristen enthält und die Behebung innerhalb der Frist der Behörde nachgewiesen wird. -/

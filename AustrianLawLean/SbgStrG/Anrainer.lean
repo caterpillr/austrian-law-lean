@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
 # Salzburger Landesstraßengesetz 1972: Vorarbeiten, Planungsgebiet, Kostenanteile der Gemeinden, Einmündungen, Strafe (§§ 16, 20 bis 22, 26, 44)
@@ -13,6 +14,8 @@ Rechtsinformationssystem des Bundes (RIS), Landesrecht Salzburg.
 
 Zitate:
 * **§ 16 Abs 2 Satz 2:** „Vor der Bezirksverwaltungsbehörde kann ein Ersatzanspruch nur innerhalb von sechs Monaten vom Tag, an dem der Geschädigte vom Schaden Kenntnis erlangt hat, geltend gemacht werden.“
+* **§ 20 Abs 2 Satz 1:** „Im Landesstraßenplanungsgebiet sind Bauplatzerklärungen nicht zulässig und dürfen Neu-, Zu-, Auf- und Umbauten nicht bewilligt und nicht vorgenommen werden.“
+* **§ 2 Abs 1 Z 1 COVID-19-VwBG (`NOR40222503`):** „Die Zeit vom 22. März 2020 bis zum Ablauf des 30. April 2020 wird nicht eingerechnet:“ … „in die Zeit, in der ein verfahrenseinleitender Antrag (§ 13 Abs. 8 AVG) zu stellen ist,“
 * **§ 20 Abs 2 Satz 4:** „Die Straßenrechtsbehörde hat jedoch nach Anhörung der Landesstraßenverwaltung solche Maßnahmen im Landesstraßenplanungsgebiet zuzulassen, wenn diese nicht wesentlich wertsteigernd sind oder den geplanten Straßenbau nicht erheblich erschweren.“
 * **§ 20 Abs 4 Satz 1:** „Die Rechtswirksamkeit einer Verordnung gemäß Abs. 1 dauert drei Jahre.“
 * **§ 20 Abs 5:** „Grundstücke, die zum Straßenplanungsgebiet erklärt werden, dürfen erst wieder nach Ablauf von fünf Jahren neuerlich zum Straßenplanungsgebiet erklärt werden.“
@@ -36,6 +39,11 @@ Modell nur ab Kenntnis im Jahr 2001 oder später (`none` davor).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
+* **Frist des § 16 Abs 2 im Frühjahr 2020:** Der Antrag an die Bezirksverwaltungsbehörde wird als verfahrenseinleitender Antrag nach
+  § 13 Abs 8 AVG gelesen, für den § 2 Abs 1 Z 1 COVID-19-VwBG die Zeit vom 22. März bis 30. April 2020 nicht einrechnet. Ist die Frist
+  berührt, gibt das Modell bis zum so verlängerten Ende `offen` und danach `nein` (keine Entscheidung dazu; `Grundlagen.GrundverkehrFrist`
+  rechnet die Verlängerung).
+
 * § 20 Abs 2 Satz 4 verbindet die beiden Voraussetzungen der Zulassung mit „oder“ (nicht wesentlich wertsteigernd **oder** nicht erheblich
   erschwerend). Das Modell liest das wörtlich; ob „und“ gemeint ist, ist offen.
 * § 20 Abs 5: Ob die fünf Jahre ab der früheren Erklärung oder ab deren Außerkrafttreten laufen, sagt das Gesetz nicht. Das Modell rechnet
@@ -52,7 +60,7 @@ Modell nur ab Kenntnis im Jahr 2001 oder später (`none` davor).
 * § 21 Abs 2, § 22 Abs 2 bis 4, § 41 (Feststellung der Verkehrsbedeutung), § 44 Abs 2 (Ansprüche im Straferkenntnis).
 -/
 
--- Modultabelle: §§ 16, 20, 21, 22, 26, 44 Sbg. LStG 1972 (Vorarbeiten, Planungsgebiet, Kostenanteile, Einmündungen, Meldepflicht bei Beschädigung) | `drei_jahre_grenze`, `eine_genuegt`
+-- Modultabelle: §§ 16, 20, 21, 22, 26, 44 Sbg. LStG 1972 (Vorarbeiten, Planungsgebiet, Kostenanteile, Einmündungen, Meldepflicht bei Beschädigung) | `sbg_planungsgebiet_drei_jahre`, `eine_genuegt`, `sbg_antrag_2020`
 
 namespace AustrianLawLean.SbgStrG.Anrainer
 
@@ -68,19 +76,36 @@ def antragFristEnde (r : Regel) (k : Fristkalender) (kenntnis : Datum) : Ende :=
   Ende.aus (kenntnis.plusMonate 6).toTag (r.ende k (kenntnis.plusMonate 6).toTag).spaet
 
 /-- § 16 Abs 2 Satz 2: Ist die Geltendmachung vor der Bezirksverwaltungsbehörde am Tag `antrag` rechtzeitig? Lief die Frist in
-    die Zeit vom 22. März bis 30. April 2020, ist ein späterer Antrag `offen` (§ 2 COVID-19-VwBG, nicht gerechnet). `none`: Kenntnis oder Antrag vor 2001 (das Modell rechnet ältere Fristen nicht). -/
+    die Zeit vom 22. März bis 30. April 2020, ist ein Antrag nach dem gewöhnlichen Ende bis zum nach § 2 Abs 1 Z 1 COVID-19-VwBG
+    verlängerten Ende `offen`, danach wieder `nein`. `none`: Kenntnis oder Antrag vor 2001 (das Modell rechnet ältere Fristen nicht). -/
 def antragRechtzeitig (r : Regel) (k : Fristkalender) (kenntnis antrag : Datum) : Option Wertung :=
   if Datum.lt kenntnis ⟨2001, 1, 1⟩ || Datum.lt antrag ⟨2001, 1, 1⟩ then none
   else
-    let w := (antragFristEnde r k kenntnis).rechtzeitig antrag.toTag
-    if Datum.le kenntnis ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (kenntnis.plusMonate 6) && w ≠ ja then some offen else some w
+    let ende := kenntnis.plusMonate 6
+    let verlaengert := AustrianLawLean.Grundlagen.GrundverkehrFrist.verlaengertAntrag kenntnis ende
+    some (AustrianLawLean.Grundlagen.GrundverkehrFrist.offenBis ((antragFristEnde r k kenntnis).rechtzeitig antrag.toTag) (AustrianLawLean.Grundlagen.GrundverkehrFrist.beruehrt2020 kenntnis ende)
+      (Ende.aus verlaengert.toTag (r.ende k verlaengert.toTag).spaet) antrag)
+
+/-- Grenze des Zeitraums, für den gerechnet wird: Kenntnis und Antrag ab 1. Jänner 2001. -/
+theorem sbg_antrag_ab_2001 :
+    (antragRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2001, 1, 1⟩ ⟨2001, 1, 1⟩).isSome = true
+      ∧ antragRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2000, 12, 31⟩ ⟨2001, 1, 1⟩ = none
+      ∧ antragRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2001, 1, 1⟩ ⟨2000, 12, 31⟩ = none := by
+  decide +kernel
 
 /-- Am letzten Tag der sechs Monate rechtzeitig, am Tag danach nicht. -/
 example :
     antragRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 1, 14⟩ ⟨2026, 7, 14⟩ = some ja
-      ∧ antragRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 1, 14⟩ ⟨2026, 7, 15⟩ = some nein
-      ∧ antragRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2019, 12, 1⟩ ⟨2020, 6, 15⟩
-          = some offen := by
+      ∧ antragRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 1, 14⟩ ⟨2026, 7, 15⟩ = some nein := by
+  decide +kernel
+
+/-- Frühjahr 2020: Kenntnis am 1. 12. 2019, Ende der sechs Monate am 1. 6. 2020, mit den nicht eingerechneten 40 Tagen am 11. 7. 2020
+    (Samstag, also 13. 7.). Am 13. 7. 2020 noch `offen`, am 14. 7. und Jahre später `nein`. -/
+theorem sbg_antrag_2020 :
+    antragRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2019, 12, 1⟩ ⟨2020, 6, 15⟩ = some offen
+      ∧ antragRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2019, 12, 1⟩ ⟨2020, 7, 13⟩ = some offen
+      ∧ antragRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2019, 12, 1⟩ ⟨2020, 7, 14⟩ = some nein
+      ∧ antragRechtzeitig Regel.zivilrecht AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2019, 12, 1⟩ ⟨2025, 1, 10⟩ = some nein := by
   decide +kernel
 
 /-! ## § 20: Landesstraßenplanungsgebiet -/
@@ -94,15 +119,16 @@ def inKraft (wirksam s : Datum) (aufgehoben : Option Datum) : Bool :=
         | some a => Datum.lt s a)
 
 /-- Grenzen der drei Jahre. -/
-theorem drei_jahre_grenze :
+theorem sbg_planungsgebiet_drei_jahre :
     inKraft ⟨2023, 5, 2⟩ ⟨2026, 5, 2⟩ none = true ∧ inKraft ⟨2023, 5, 2⟩ ⟨2026, 5, 3⟩ none = false
       ∧ inKraft ⟨2023, 5, 2⟩ ⟨2023, 5, 1⟩ none = false ∧ inKraft ⟨2023, 5, 2⟩ ⟨2024, 1, 1⟩ (some ⟨2024, 1, 1⟩) = false
       ∧ inKraft ⟨2023, 5, 2⟩ ⟨2023, 12, 31⟩ (some ⟨2024, 1, 1⟩) = true := by decide +kernel
 
 /-- § 20 Abs 5: Darf dasselbe Grundstück am Tag `neu` wieder erklärt werden? Gerechnet ab der früheren Wirksamkeit und ab deren
-    Außerkrafttreten; dazwischen `offen`. -/
+    Außerkrafttreten; dazwischen `offen`. Unmögliche Angaben (außer Kraft vor der Wirksamkeit, neue Erklärung vor der früheren) `offen`. -/
 def neuerlichZulaessig (frueherWirksam frueherAusserKraft neu : Datum) : Wertung :=
-  if Datum.lt (frueherAusserKraft.plusJahre 5) neu then ja
+  if Datum.lt frueherAusserKraft frueherWirksam || Datum.lt neu frueherWirksam then offen
+  else if Datum.lt (frueherAusserKraft.plusJahre 5) neu then ja
   else if Datum.le neu (frueherWirksam.plusJahre 5) then nein
   else offen
 
@@ -110,10 +136,28 @@ def neuerlichZulaessig (frueherWirksam frueherAusserKraft neu : Datum) : Wertung
 example :
     neuerlichZulaessig ⟨2016, 5, 2⟩ ⟨2019, 5, 3⟩ ⟨2021, 5, 2⟩ = nein
       ∧ neuerlichZulaessig ⟨2016, 5, 2⟩ ⟨2019, 5, 3⟩ ⟨2022, 1, 1⟩ = offen
-      ∧ neuerlichZulaessig ⟨2016, 5, 2⟩ ⟨2019, 5, 3⟩ ⟨2024, 5, 4⟩ = ja := by decide +kernel
+      ∧ neuerlichZulaessig ⟨2016, 5, 2⟩ ⟨2019, 5, 3⟩ ⟨2024, 5, 4⟩ = ja
+      ∧ neuerlichZulaessig ⟨2016, 5, 2⟩ ⟨2016, 5, 1⟩ ⟨2030, 1, 1⟩ = offen
+      ∧ neuerlichZulaessig ⟨2016, 5, 2⟩ ⟨2016, 5, 2⟩ ⟨2016, 5, 1⟩ = offen
+      ∧ neuerlichZulaessig ⟨2016, 5, 2⟩ ⟨2016, 5, 2⟩ ⟨2030, 1, 1⟩ = ja
+      ∧ neuerlichZulaessig ⟨2016, 5, 2⟩ ⟨2019, 5, 3⟩ ⟨2016, 5, 2⟩ = nein
+      ∧ neuerlichZulaessig ⟨2016, 5, 2⟩ ⟨2019, 5, 3⟩ ⟨2024, 5, 3⟩ = offen := by decide +kernel
+
+/-- Art der Maßnahme. § 20 Abs 2 Satz 1 erfasst Bauplatzerklärungen und Neu-, Zu-, Auf- und Umbauten; zu anderen sagt die
+    Bestimmung nichts. -/
+inductive Massnahme where
+  | bauplatzerklaerung
+  | neubau
+  | zubau
+  | aufbau
+  | umbau
+  | andere
+  deriving DecidableEq, Repr
 
 /-- Arbeiten im Planungsgebiet nach § 20 Abs 2. -/
 structure Arbeiten where
+  /-- Die Art der Maßnahme. -/
+  art : Massnahme
   /-- Rechtlich zulässig vor der Erklärung begonnene Veränderung, Erhaltungsarbeit oder Fortführung der bisherigen Nutzung
       (Abs 2 letzter Satz). -/
   unberuehrt : Bool
@@ -122,27 +166,46 @@ structure Arbeiten where
   /-- Erschwert sie den geplanten Straßenbau erheblich? -/
   erschwert : Wertung
 
-/-- § 20 Abs 2: Ist die Maßnahme zulässig? Unberührte Arbeiten ja; sonst Zulassung, wenn nicht wesentlich wertsteigernd **oder** nicht
-    erheblich erschwerend (Wortlaut). -/
-def massnahmeZulaessig (a : Arbeiten) : Wertung :=
-  if a.unberuehrt then ja else oder (nicht a.wertsteigernd) (nicht a.erschwert)
+/-- Ergebnis nach § 20 Abs 2. -/
+inductive Zulassung where
+  /-- Vom Verbot nicht berührt (letzter Satz). -/
+  | nichtBeruehrt
+  /-- Verboten, aber von der Straßenrechtsbehörde nach Anhörung zuzulassen (Satz 4). -/
+  | zuzulassen
+  /-- Es bleibt beim Verbot des Satzes 1. -/
+  | verboten
+  | offen
+  deriving DecidableEq, Repr
 
-/-- Nach dem Wortlaut genügt eine der beiden Voraussetzungen: Wertsteigernd und nicht erschwerend ist zuzulassen. -/
-theorem eine_genuegt (a : Arbeiten) (h : a.erschwert = nein) : massnahmeZulaessig a = ja := by
-  unfold massnahmeZulaessig
-  split
-  · rfl
-  · rw [h]
+/-- § 20 Abs 2: Berührt das Verbot die Maßnahme nicht, ist sie zuzulassen oder bleibt sie verboten? Zuzulassen, wenn nicht wesentlich
+    wertsteigernd **oder** nicht erheblich erschwerend (Wortlaut). `none`: keine der erfassten Maßnahmen. -/
+def massnahmeZulassung (a : Arbeiten) : Option Zulassung :=
+  if a.unberuehrt then some .nichtBeruehrt
+  else if a.art = .andere then none
+  else some (match oder (nicht a.wertsteigernd) (nicht a.erschwert) with
+    | ja => .zuzulassen
+    | nein => .verboten
+    | Wertung.offen => .offen)
+
+/-- Nach dem Wortlaut genügt eine der beiden Voraussetzungen: Eine wertsteigernde, aber nicht erschwerende erfasste Maßnahme ist
+    zuzulassen. -/
+theorem eine_genuegt (a : Arbeiten) (hu : a.unberuehrt = false) (ha : a.art ≠ .andere) (h : a.erschwert = nein) :
+    massnahmeZulassung a = some .zuzulassen := by
+  have hw : oder (nicht a.wertsteigernd) (nicht a.erschwert) = ja := by
+    rw [h]
     cases a.wertsteigernd <;> rfl
+  simp [massnahmeZulassung, hu, ha, hw]
 
-/-- Muster: wesentlich wertsteigernd und erheblich erschwerend. -/
-def musterArbeiten : Arbeiten := { unberuehrt := false, wertsteigernd := ja, erschwert := ja }
+/-- Muster: wesentlich wertsteigernder und erheblich erschwerender Zubau. -/
+def musterArbeiten : Arbeiten := { art := .zubau, unberuehrt := false, wertsteigernd := ja, erschwert := ja }
 
-example : massnahmeZulaessig musterArbeiten = nein
-    ∧ massnahmeZulaessig { musterArbeiten with unberuehrt := true } = ja
-    ∧ massnahmeZulaessig { musterArbeiten with erschwert := nein } = ja
-    ∧ massnahmeZulaessig { musterArbeiten with wertsteigernd := nein } = ja
-    ∧ massnahmeZulaessig { musterArbeiten with erschwert := offen } = offen := by decide
+example : massnahmeZulassung musterArbeiten = some .verboten
+    ∧ massnahmeZulassung { musterArbeiten with unberuehrt := true } = some .nichtBeruehrt
+    ∧ massnahmeZulassung { musterArbeiten with art := .andere } = none
+    ∧ massnahmeZulassung { musterArbeiten with art := .bauplatzerklaerung } = some .verboten
+    ∧ massnahmeZulassung { musterArbeiten with art := .neubau, erschwert := nein } = some .zuzulassen
+    ∧ massnahmeZulassung { musterArbeiten with art := .aufbau, wertsteigernd := nein } = some .zuzulassen
+    ∧ massnahmeZulassung { musterArbeiten with art := .umbau, erschwert := offen } = some .offen := by decide
 
 /-! ## § 21 Abs 1 und § 22 Abs 1: Kostenanteile der Gemeinden -/
 
@@ -155,6 +218,8 @@ inductive Anteil where
   | cent (betrag : Nat)
   /-- Mehrere Gemeinden, Verlangen nicht für den größeren Teil: Der Text sagt nichts über die verlangende Gemeinde. -/
   | nichtGeregelt
+  /-- Die Angaben widersprechen sich (bei nur einer Gemeinde Verlangen für den größeren Teil, aber keines von ihr). -/
+  | widerspruch
   deriving DecidableEq, Repr
 
 /-- § 21 Abs 1: Anteil einer Gemeinde an den Grunderwerbskosten für die Straße in ihrem Gebiet (Hälfte, auf ganze Cent abgerundet; die
@@ -164,7 +229,8 @@ def grundkostenAnteil (mehrereGemeinden verlangtSelbst verlangtFuerGroesserenTei
     Option Anteil :=
   if Datum.le einloesung geltung21 then none
   else some (
-    if mehrereGemeinden then
+    if !mehrereGemeinden && verlangtFuerGroesserenTeil && !verlangtSelbst then .widerspruch
+    else if mehrereGemeinden then
       if verlangtFuerGroesserenTeil then .cent (kostenCent / 2)
       else if verlangtSelbst then .nichtGeregelt
       else .cent 0
@@ -180,6 +246,8 @@ example : grundkostenAnteil false false false ⟨2026, 1, 1⟩ 1000000 = some (.
     ∧ grundkostenAnteil true false true ⟨2026, 1, 1⟩ 1000000 = some (.cent 500000)
     ∧ grundkostenAnteil true true false ⟨2026, 1, 1⟩ 1000000 = some .nichtGeregelt
     ∧ grundkostenAnteil true false false ⟨2026, 1, 1⟩ 1000000 = some (.cent 0)
+    ∧ grundkostenAnteil false false true ⟨2026, 1, 1⟩ 1000000 = some .widerspruch
+    ∧ grundkostenAnteil false true true ⟨2026, 1, 1⟩ 1000000 = some (.cent 500000)
     ∧ grundkostenAnteil false true false ⟨2001, 10, 1⟩ 1000000 = none
     ∧ grundkostenAnteil false true false ⟨2001, 10, 2⟩ 1000001 = some (.cent 500000) := by decide +kernel
 

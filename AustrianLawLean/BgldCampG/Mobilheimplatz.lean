@@ -2,7 +2,7 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 
 /-!
-# Burgenländisches Camping- und Mobilheimplatzgesetz: Mobilheimplatz — Widmung, Bauwerke, Gerätehütten, Gestaltung, Freiflächen, Abstellplätze (§§ 21, 23 bis 26, 28 Abs 3)
+# Burgenländisches Camping- und Mobilheimplatzgesetz: Mobilheimplatz — Widmung, Bauwerke, Gerätehütten, Gestaltung, Freiflächen, Abstellplätze (§§ 21, 23 bis 26)
 
 Fassung: RIS, Landesrecht Burgenland, Fassung vom 23. Dezember 2026 und künftige Fassung vom 1. Jänner 2027 (LGBl. Nr. 91/2026), CC BY 4.0. Gesetzesnummer `10000156`. Dokumentnummern: § 21 `LBG40019961` / ab 2027 `LBG40029899`, § 23 `LBG40019962`, § 24 `LBG40019963`, § 25 `LBG40019964`, § 26 `LBG40003973` / `LBG40029900`, § 28 `LBG40022434`. Ergänzt `BgldCampG.Bewilligung` (Abstand, Höhe, Dachfläche).
 
@@ -16,7 +16,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Stichtage
 
-§§ 23 Abs 2, 24 und 25 Abs 2 seit 17. Juli 2018; § 21 in dieser Fassung seit 17. Juli 2018, die Fassung ab 2027 seit 1. Jänner 2027; § 26 seit 29. Jänner 2004; § 28 Abs 3 in der geltenden Fassung seit 1. Jänner 2022 (frühere Fassungen nicht gelesen). Vorher `none`. Für bestehende Mobilheime gelten §§ 23 Abs 2 und 24 nach § 31 Abs 3 nicht ohne Weiteres (siehe `BgldCampG.Bewilligung`): Die Funktionen zur Gestaltung eines Mobilheims verlangen den Tag seiner Aufstellung.
+§§ 23 Abs 2, 24 und 25 Abs 2 seit 17. Juli 2018; § 21 in dieser Fassung seit 17. Juli 2018, die Fassung ab 2027 seit 1. Jänner 2027; § 26 seit 29. Jänner 2004. Vorher `none`. Für bestehende Mobilheime gelten §§ 23 Abs 2 und 24 nach § 31 Abs 3 nicht ohne Weiteres (siehe `BgldCampG.Bewilligung`): Die Funktionen zur Gestaltung eines Mobilheims verlangen den Tag seiner Aufstellung.
 
 ## Rechtsprechung
 
@@ -27,7 +27,7 @@ Keine Entscheidung zu diesen Bestimmungen gefunden (Abfragen wie in `BgldCampG.V
 * **Bauwerke sind die Ausnahme (`bauwerk_erlaubt`):** Auf Mobilheimplätzen dürfen Bauwerke nur den in § 21 Abs 2 genannten Zwecken dienen; ein Mobilheim, das dem Gesetz und den Richtlinien des Betreibers entspricht, gilt nicht als Bauwerk.
 * **Lebende Zäune dürfen doppelt so hoch sein wie andere (`einfriedung_grenze`):** 1 m für die Einfriedung, 2 m für Hecken, aber nur, wenn das Erscheinungsbild nicht beeinträchtigt wird; Massivbauweise nie.
 * **Die Energiekennzahl gilt nur für neue Mobilheime (`energie_grenze`):** 180 kWh/m² sind zulässig, mehr nicht; für bestehende gibt das Modell `none`.
-* **Die Gerätehütte darf in die Abstandsfläche nur an der Straße (`huette_grenze`):** Sie braucht drei freie Seiten, die Lage an der Straßenfluchtlinie und 2 m zum Mobilheim im engeren Sinn.
+* **Die Gerätehütte darf in die Abstandsfläche nur an der Straße (`huette_grenze`):** Sie braucht drei freie Seiten, die Lage an der Straßenfluchtlinie, 2 m zum Mobilheim im engeren Sinn und höchstens 6 m² Grundfläche.
 
 **Annahmen (Lesarten):** (1) „bis zu einer Höhe von einem Meter“ und „nicht höher als zwei Meter“ schließen die Grenze ein. (2) „bestehende und noch funktionstüchtige Ausgestaltungen der Bodenunterkonstruktion“ sind vom Fundamentverbot ausgenommen; die Ausnahme wird als Eingabe geführt. (3) „Zahl von Abstellplätzen“ rechnet je Aufstellplatz ohne Parkmöglichkeit einen.
 
@@ -37,12 +37,12 @@ Siehe ‚Stichtage‘.
 
 ## Nicht modelliert
 
-§ 19 Abs 2 (keine Bewilligung nach dem Baugesetz und dem Naturschutz- und Landschaftspflegegesetz für das Aufstellen auf Mobilheimplätzen) und § 30 (eigener Wirkungsbereich der Gemeinde, für den Rechtsweg bedeutsam). Die Anforderungen an Sicherheit, Festigkeit, Brandschutz und Hygiene (§ 24 Abs 4 Satz 1), Lagerung und Kennzeichnung von Flüssiggas (§ 24 Abs 5) und die Verordnung nach § 24 Abs 6, die Aufstellungs- und Gestaltungsrichtlinien (§ 24 Abs 7), der Aufstellplan (§ 22), die Erhaltung der Verkehrswege (§ 26 Abs 3), das Verbot von Bauteilen über die Pachtparzelle und die Zustimmung des Betreibers nach § 27 Abs 1 bis 3. § 28 Abs 4 und 5 (COVID) wurden nicht gelesen.
+§ 19 Abs 2 (keine Bewilligung nach dem Baugesetz und dem Naturschutz- und Landschaftspflegegesetz für das Aufstellen auf Mobilheimplätzen) und § 30 (eigener Wirkungsbereich der Gemeinde, für den Rechtsweg bedeutsam). Die Anforderungen an Sicherheit, Festigkeit, Brandschutz und Hygiene (§ 24 Abs 4 Satz 1), Lagerung und Kennzeichnung von Flüssiggas (§ 24 Abs 5) und die Verordnung nach § 24 Abs 6, die Aufstellungs- und Gestaltungsrichtlinien (§ 24 Abs 7), der Aufstellplan (§ 22), die Erhaltung der Verkehrswege (§ 26 Abs 3), das Verbot von Bauteilen über die Pachtparzelle und die Zustimmung des Betreibers nach § 27 Abs 1 bis 3. § 21 Abs 1 (Widmung der Fläche), § 23 Abs 1 (Unterteilung in Aufstellplätze), § 25 Abs 1 (gärtnerische Gestaltung der Freiflächen), § 26 Abs 2 (Einleitung der Abwässer) und § 28 Abs 3 (Sperre einzelner Aufstellplätze neben der Sperre des Platzes; Ermessen der Behörde). § 28 Abs 4 und 5 (COVID) wurden nicht gelesen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 21, 23 Abs 2, 24 Abs 2, 4 und 6, 25 Abs 2, 26, 28 Abs 3 BgldCampG: Gestaltung des Mobilheimplatzes | `bauwerk_erlaubt`, `huette_grenze`, `energie_grenze`, `einfriedung_grenze`, `abstellplaetze_beispiel`
+-- Modultabelle: §§ 21, 23 Abs 2, 24 Abs 2 bis 4 und 6, 25 Abs 2, 26 BgldCampG: Gestaltung des Mobilheimplatzes | `bauwerk_erlaubt`, `huette_grenze`, `energie_grenze`, `einfriedung_grenze`, `abstellplaetze_beispiel`
 
 namespace AustrianLawLean.BgldCampG.Mobilheimplatz
 
@@ -79,17 +79,20 @@ theorem bauwerk_erlaubt :
 
 /-! ## Gerätehütte an der Straßenfluchtlinie (§ 23 Abs 2 Satz 2) -/
 
-/-- § 23 Abs 2 Satz 2: Darf die Gerätehütte in der Abstandsfläche stehen? `freieSeiten`: Zahl der freistehenden Seiten; `abstandZumMobilheimCm`: Abstand zum Mobilheim im engeren Sinn. -/
-def huetteInAbstandsflaecheZulaessig (aufgestellt : Datum) (freieSeiten abstandZumMobilheimCm : Nat)
+/-- § 23 Abs 2 Satz 2 und § 24 Abs 3 Satz 3: Darf die Gerätehütte in der Abstandsfläche stehen? `freieSeiten`: Zahl der freistehenden
+    Seiten; `abstandZumMobilheimCm`: Abstand zum Mobilheim im engeren Sinn; `flaecheM2`: Grundfläche in ganzen m². -/
+def huetteInAbstandsflaecheZulaessig (aufgestellt : Datum) (freieSeiten abstandZumMobilheimCm flaecheM2 : Nat)
     (anStrassenfluchtlinie : Bool) : Option Bool :=
   if vor2018 aufgestellt then none
-  else some (anStrassenfluchtlinie && decide (3 ≤ freieSeiten) && decide (200 ≤ abstandZumMobilheimCm))
+  else some (anStrassenfluchtlinie && decide (3 ≤ freieSeiten) && decide (200 ≤ abstandZumMobilheimCm) && decide (flaecheM2 ≤ 6))
 
 theorem huette_grenze :
-    huetteInAbstandsflaecheZulaessig ⟨2026, 12, 23⟩ 3 200 true = some true ∧
-      huetteInAbstandsflaecheZulaessig ⟨2026, 12, 23⟩ 2 200 true = some false ∧
-      huetteInAbstandsflaecheZulaessig ⟨2026, 12, 23⟩ 3 199 true = some false ∧
-      huetteInAbstandsflaecheZulaessig ⟨2026, 12, 23⟩ 4 300 false = some false := by
+    huetteInAbstandsflaecheZulaessig ⟨2026, 12, 23⟩ 3 200 6 true = some true ∧
+      huetteInAbstandsflaecheZulaessig ⟨2026, 12, 23⟩ 3 200 7 true = some false ∧
+      huetteInAbstandsflaecheZulaessig ⟨2026, 12, 23⟩ 2 200 6 true = some false ∧
+      huetteInAbstandsflaecheZulaessig ⟨2026, 12, 23⟩ 3 199 6 true = some false ∧
+      huetteInAbstandsflaecheZulaessig ⟨2026, 12, 23⟩ 4 300 6 false = some false ∧
+      huetteInAbstandsflaecheZulaessig ⟨2017, 12, 31⟩ 3 200 6 true = none := by
   decide
 
 /-! ## Unterbau und Geschoße (§ 24 Abs 2) -/
@@ -175,7 +178,7 @@ theorem einfriedung_grenze :
       einfriedungZulaessig ⟨2026, 12, 23⟩ .massiv 50 false = some false := by
   decide
 
-/-! ## Anschlüsse, Abstellen und Sperre (§ 26 Abs 1, 4 und 5, § 28 Abs 3) -/
+/-! ## Anschlüsse und Abstellen (§ 26 Abs 1, 4 und 5) -/
 
 /-- § 26 Abs 1: Jeder Aufstellplatz braucht Wasser und eine bewilligte Abwasseranlage. -/
 def aufschliessungErfuellt (stichtag : Datum) (wasser bewilligteAbwasseranlage : Bool) : Option Bool :=
@@ -198,21 +201,13 @@ theorem ladetaetigkeit_beispiel :
       abstellenAufVerkehrswegErlaubt false false true = false := by
   decide
 
-/-- § 26 Abs 5, ohne Stichtag: Zahl der Abstellplätze, die außerhalb der Aufstellplätze nötig sind: je Aufstellplatz, auf dem das Abstellen nicht gestattet ist, einer. -/
-def abstellplaetzeNoetig (aufstellplaetze mitAbstellenAufDemPlatz : Nat) : Nat :=
-  aufstellplaetze - mitAbstellenAufDemPlatz
+/-- § 26 Abs 5, ohne Stichtag: Zahl der Abstellplätze, die außerhalb der Aufstellplätze nötig sind: je Aufstellplatz, auf dem das
+    Abstellen nicht gestattet ist, einer. `none`: mehr Plätze mit Abstellen als Aufstellplätze (unmögliche Angaben). -/
+def abstellplaetzeNoetig (aufstellplaetze mitAbstellenAufDemPlatz : Nat) : Option Nat :=
+  if aufstellplaetze < mitAbstellenAufDemPlatz then none else some (aufstellplaetze - mitAbstellenAufDemPlatz)
 
 theorem abstellplaetze_beispiel :
-    abstellplaetzeNoetig 40 25 = 15 ∧ abstellplaetzeNoetig 40 40 = 0 := by
-  decide
-
-/-- § 28 Abs 3: Bei Nichtbefolgung von Aufträgen darf neben der Sperre des ganzen Mobilheimplatzes auch die Sperre einzelner Aufstellplätze verfügt werden. -/
-def sperreEinzelnerPlaetzeMoeglich (stichtag : Datum) (auftraegeNichtBefolgt : Bool) : Option Bool :=
-  if Datum.lt stichtag ⟨2022, 1, 1⟩ then none else some auftraegeNichtBefolgt
-
-theorem sperre_beispiel :
-    sperreEinzelnerPlaetzeMoeglich ⟨2026, 12, 23⟩ true = some true ∧
-      sperreEinzelnerPlaetzeMoeglich ⟨2021, 12, 31⟩ true = none := by
+    abstellplaetzeNoetig 40 25 = some 15 ∧ abstellplaetzeNoetig 40 40 = some 0 ∧ abstellplaetzeNoetig 40 41 = none := by
   decide
 
 end AustrianLawLean.BgldCampG.Mobilheimplatz

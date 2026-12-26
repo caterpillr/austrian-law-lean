@@ -40,12 +40,8 @@ theorem frage_pflicht_und_freiwillig :
     alleSchwangerenuntersuchungen.length = 5 := by
   decide
 
-/-- **Frage:** Ich habe erst in der 24. Schwangerschaftswoche von meiner Schwangerschaft erfahren. Muss ich die erste und die zweite
-    Untersuchung nachholen? **Antwort:** Nein, wenn die Schwangerschaft erst nach der 20. Woche feststellbar war oder kein
-    Anlass zu einer Untersuchung bestand und Sie das glaubhaft machen (§ 9 Abs 2 EKPUV): dann genügen die ab der Feststellung
-    vorgesehenen Untersuchungen, bei Geburt in der 40. Woche die dritte bis fünfte (Fenster ab der 24. Woche). Die
-    labormedizinischen Untersuchungen der Anlage A brauchen Sie trotzdem (siehe die nächste Frage). Ob die Voraussetzung
-    vorliegt, ist eine Wertung; solange sie offen ist, bleibt die Antwort offen. -/
+/-- **Frage:** Müssen Sie die erste und die zweite Schwangerenuntersuchung nachholen, wenn Sie erst in der 24. Woche von Ihrer Schwangerschaft erfahren?
+    **Antwort:** Nein, wenn die Schwangerschaft trotz ärztlicher Untersuchung erst nach der 20. Woche feststellbar war. Nein auch, wenn Sie glaubhaft machen, dass es keinen Anlass für eine Untersuchung gab. Dann genügen die Untersuchungen ab der Feststellung. Die Laboruntersuchungen brauchen Sie trotzdem, und ob die Voraussetzung vorliegt, ist eine Beurteilung im Einzelfall. -/
 theorem frage_spaet_festgestellt :
     erforderlich { festgestelltInWoche := 24, geburtInWoche := 40, keinAnlassGlaubhaft := .ja } erste = .nein ∧
     erforderlich { festgestelltInWoche := 24, geburtInWoche := 40, keinAnlassGlaubhaft := .ja } zweite = .nein ∧
@@ -56,12 +52,8 @@ theorem frage_spaet_festgestellt :
     erforderlich { festgestelltInWoche := 24, geburtInWoche := 40 } zweite = .offen := by
   decide
 
-/-- **Frage:** Ich habe erst in der 24. Schwangerschaftswoche von der Schwangerschaft erfahren und muss die erste Untersuchung
-    nicht nachholen. Kann ich dann auch die erste Laboruntersuchung weglassen? **Antwort:** Nein (§ 9 Abs 2 EKPUV nennt die
-    labormedizinischen Untersuchungen der Anlage A eigens; dass damit auch die erste gemeint ist, ist die Lesart des Modells).
-    Fehlt sie und ist das zu vertreten, besteht kein Anspruch in voller Höhe; konnten Sie nichts dafür, schadet es nicht
-    (§ 7 Abs 3 Z 1 KBGG). Ob die neue Verordnung für Ihr Kinderbetreuungsgeld gilt, hängt vom Tag der Bestätigung und der
-    Geburt ab (`EKPG.Geltung`). -/
+/-- **Frage:** Dürfen Sie die erste Laboruntersuchung weglassen, wenn Sie die erste Schwangerenuntersuchung nach später Feststellung nicht nachholen müssen?
+    **Antwort:** Nein, nach unserer Lesart brauchen Sie die Laboruntersuchung trotzdem. Fehlt sie aus Ihrem Verschulden, gibt es das Kinderbetreuungsgeld nicht in voller Höhe. Konnten Sie nichts dafür, schadet es nicht. -/
 theorem frage_labor_nachholen (n : Nachweis) (h : n.laborErsteRechtzeitig = false)
     (hw : n.laborErsteNichtZuVertreten = .nein) :
     kbgErfuellt { festgestelltInWoche := 24, geburtInWoche := 40, keinAnlassGlaubhaft := .ja } n = .nein ∧
@@ -69,22 +61,15 @@ theorem frage_labor_nachholen (n : Nachweis) (h : n.laborErsteRechtzeitig = fals
       { allesRechtzeitig with laborErsteRechtzeitig := false, laborErsteNichtZuVertreten := .ja } = .ja :=
   ⟨labor_erste_unentbehrlich _ n h hw, by decide⟩
 
-/-- **Frage:** Meine Schwangerschaft wurde am 30. September 2026 ärztlich bestätigt, das Kind kommt am 28. Februar 2027. Sagt
-    die Liste der Untersuchungen nach der neuen Verordnung, ob ich das Kinderbetreuungsgeld in voller Höhe bekomme?
-    **Antwort:** Offen. Die neue Fassung des § 7 Abs 1 KBGG gilt nach § 50 Abs 38 KBGG nur für Bestätigungen nach dem
-    30. September 2026 und für alle Geburten ab 1. März 2027; was sonst gilt, beantwortet das Modell nicht. Käme das Kind am
-    1. März 2027 zur Welt, würde die neue Prüfung entscheiden. -/
+/-- **Frage:** Entscheidet die neue Untersuchungsliste über Ihr Kinderbetreuungsgeld in voller Höhe, wenn die Schwangerschaft am 30. September 2026 bestätigt wurde und das Kind am 28. Februar 2027 kommt?
+    **Antwort:** Offen, denn die neue Regel gilt erst für Bestätigungen nach dem 30. September 2026 und für Geburten ab 1. März 2027. Was für frühere Fälle gilt, ist offen. Kommt Ihr Kind am 1. März 2027 zur Welt, entscheidet die neue Liste. -/
 theorem frage_alter_fall (v : Verlauf) (n : Nachweis) :
     untersuchungenFuerKbg (.amTag ⟨2026, 9, 30⟩) ⟨2027, 2, 28⟩ v n = .offen ∧
     untersuchungenFuerKbg (.amTag ⟨2026, 9, 30⟩) ⟨2027, 3, 1⟩ v n = kbgErfuellt v n :=
   ⟨untersuchungenFuerKbg_vor_maerz _ _ v n (by decide) (by decide), untersuchungenFuerKbg_ab_maerz _ _ v n (by decide)⟩
 
-/-- **Frage:** Ich habe Ärztinnen und Ärzten den Zugriff auf meine Daten im elektronischen Eltern-Kind-Pass gesperrt, deshalb
-    fehlen der Kasse die Nachweise. Kann ich sagen, ich hätte das nicht zu vertreten? **Antwort:** Nein: Die Verantwortung
-    liegt bei Ihnen (§ 10 Abs 2 EKPG; dass das „zu vertreten“ im Sinn des § 7 Abs 3 Z 1 KBGG heißt, ist die Lesart des
-    Modells). Die Bestätigungen über rechtzeitig gemachte Untersuchungen können
-    Sie trotzdem nachbringen (§ 7 Abs 3 Z 2 KBGG, bis zum 18. Lebensmonat des Kindes); bei
-    der medizinischen Versorgung und den Kosten dürfen Sie nicht benachteiligt werden (§ 10 Abs 1 EKPG, nicht modelliert). -/
+/-- **Frage:** Können Sie sich darauf berufen, nichts dafür zu können, wenn Ihre Sperre im elektronischen Eltern-Kind-Pass dazu führt, dass der Kasse Nachweise fehlen?
+    **Antwort:** Nein, die Verantwortung liegt dann bei Ihnen. Die Bestätigungen über rechtzeitig gemachte Untersuchungen können Sie bis zum 18. Lebensmonat des Kindes nachbringen. Bei medizinischer Versorgung und Kosten dürfen Sie durch die Sperre nicht benachteiligt werden. -/
 theorem frage_sperre (a : AustrianLawLean.KBGG.PauschalesKinderbetreuungsgeldKonto.Auslegung)
     (n : AustrianLawLean.KBGG.ElternKindPass.Nachweise) :
     AustrianLawLean.KBGG.ElternKindPass.unverschuldet a (nachSperre n) = .nein ∧

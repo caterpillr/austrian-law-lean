@@ -54,7 +54,7 @@ mit Datum `none`. Die Funktionen zu §§ 24, 33 und 34 haben kein Datum und besc
 * Die Vorrangregel des § 41 gegenüber Gerichten und Straßenpolizei ist Eingabe; Verschulden, Verjährung (§ 31 VStG) und Strafbemessung.
 -/
 
--- Modultabelle: §§ 3, 24, 33, 34, 35, 41 Bgld. StraßenG 2005 (stillschweigende Widmung, Planungsgebiet, Nachbarpflichten, Anschlüsse, Strafen) | `zwanzig_jahre_grenze`, `sachschaden_ohne_verschulden`, `vorrang`
+-- Modultabelle: §§ 3, 24, 33, 34, 35, 41 Bgld. StraßenG 2005 (stillschweigende Widmung, Planungsgebiet, Nachbarpflichten, Anschlüsse, Strafen) | `zwanzig_jahre_grenze`, `sachschaden_ohne_verschulden`, `bgld_strafe_vorrang`
 
 namespace AustrianLawLean.BgldStrG.Anrainer
 
@@ -388,7 +388,7 @@ def strafrahmen (t : Tat) (u : Umstaende) (stichtag : Datum) : Option Strafe :=
   else some (.bisEuro hoechstEuro)
 
 /-- *Ausgewiesen* (entfaltet die Definition): Die Höchststrafe des § 41 wird nie überschritten. -/
-theorem strafrahmen_hoechstens (t : Tat) (u : Umstaende) (s : Datum) (n : Nat) (h : strafrahmen t u s = some (.bisEuro n)) :
+theorem bgld_strafrahmen_hoechstens (t : Tat) (u : Umstaende) (s : Datum) (n : Nat) (h : strafrahmen t u s = some (.bisEuro n)) :
     n ≤ hoechstEuro := by
   unfold strafrahmen at h
   split at h
@@ -398,7 +398,7 @@ theorem strafrahmen_hoechstens (t : Tat) (u : Umstaende) (s : Datum) (n : Nat) (
     · injection h with h; injection h with h; omega
 
 /-- § 41 Satz 1: Ist die Tat gerichtlich oder straßenpolizeilich zu ahnden, ist sie nicht nach § 41 strafbar. -/
-theorem vorrang (t : Tat) (u : Umstaende) (s : Datum) (hg : Datum.lt s geltung41 = false) (h : u.anderweitigStrafbar = true) :
+theorem bgld_strafe_vorrang (t : Tat) (u : Umstaende) (s : Datum) (hg : Datum.lt s geltung41 = false) (h : u.anderweitigStrafbar = true) :
     strafrahmen t u s = some .nichtNach41 := by
   simp [strafrahmen, hg, h]
 

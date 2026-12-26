@@ -1,11 +1,12 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.BgldCampG.Bewilligung
 import AustrianLawLean.BgldCampG.Betrieb
+import AustrianLawLean.BgldCampG.Anzeige
 
 /-!
 # Burgenländisches Camping- und Mobilheimplatzgesetz: Welche Ziffer des § 29 welche Tat erfasst
 
-Fassung: RIS, Landesrecht Burgenland, Fassung vom 23. Dezember 2026 und künftige Fassung vom 1. Jänner 2027 (LGBl. Nr. 91/2026), CC BY 4.0. Gesetzesnummer `10000156`. Dokumentnummern: § 29 bis 31. Dezember 2026 `LBG40019966`, ab 1. Jänner 2027 `LBG40029901`; § 3 `LBG40029882`, § 4 `LBG40029883`. Die Höchstbeträge selbst stehen in `BgldCampG.Bewilligung`.
+Fassung: RIS, Landesrecht Burgenland, Fassung vom 23. Dezember 2026 und künftige Fassung vom 1. Jänner 2027 (LGBl. Nr. 91/2026), CC BY 4.0. Gesetzesnummer `10000156`. Dokumentnummern: § 29 bis 31. Dezember 2026 `LBG40019966`, ab 1. Jänner 2027 `LBG40029901`; § 3 `LBG40029882`, § 4 `LBG40029883`. Die Höchstbeträge der Fälle bis 2026 stehen in `BgldCampG.Bewilligung`.
 
 Zitate (wörtlich, Fassung vom 1. Jänner 2027):
 * **§ 29 Abs 1 Z 2:** „wer als Inhaber eines Camping- oder Mobilheimplatzes oder als Verantwortlicher einer Vorschrift der §§ 12, 13, 14, 15 Abs. 2 und 3 und 17 Abs. 2 zuwiderhandelt;“
@@ -40,16 +41,17 @@ Siehe ‚Stichtage‘.
 
 ## Nicht modelliert
 
-Die Z 4, 5, 7 und 8 des Abs 1 (Zeltlager, Anschluss, Verordnungen, Richtlinien und Prüfpflichten), Abs 2 Z 2 im Einzelnen (welche Bestimmung das Abstellen verbietet), die Verfolgungsverjährung.
+Die Z 1, 4, 5, 6, 7 und 8 des Abs 1 (Bewilligung, Zeltlager, Anschluss, Betrieb entgegen der Bewilligung, Verordnungen, Richtlinien und Prüfpflichten), Abs 2 Z 2 im Einzelnen (welche Bestimmung das Abstellen verbietet), die Verfolgungsverjährung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 29 Abs 1 und 2 BgldCampG: welche Ziffer welche Tat erfasst | `mikro_wechsel_nicht_genannt`, `wohnmobil_pflicht_nicht_genannt`, `benuetzer_2027`, `abstellen_2027`
+-- Modultabelle: § 29 Abs 1 und 2 BgldCampG: welche Ziffer welche Tat erfasst | `mikro_wechsel_nicht_genannt`, `wohnmobil_pflicht_nicht_genannt`, `benuetzer_2027`, `abstellen_2027`, `neue_taten_grenzen`
 
 namespace AustrianLawLean.BgldCampG.Strafen
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Die Platzarten des Gesetzes. -/
 inductive Platzart where
@@ -118,12 +120,57 @@ example : ziffer ⟨2027, 6, 1⟩ .wohnmobil .platzordnung14 = .nichtGenannt :=
 
 /-! ## Neue Tatbestände ab 2027 (Abs 1 Z 1a, 1b, 1c, 6a) -/
 
-/-- Höchststrafe in Euro für die neuen Tatbestände des Abs 1 (zu früh oder trotz Untersagung betrieben, Verweildauer oder Platzzahl überschritten, entgegen § 2); vor 2027 `none` (es gibt sie nicht). -/
-def neueTatHoechststrafe (stichtag : Datum) : Option Nat :=
-  if Datum.lt stichtag ⟨2027, 1, 1⟩ then none else some 2200
+/-- Die neuen Tatbestände des § 29 Abs 1. -/
+inductive NeueTat where
+  /-- Z 1a: errichtet oder betreibt, vor Ablauf der Wartefrist (§ 3 Abs 2, § 4 Abs 2) oder trotz Untersagung. -/
+  | zuFruehOderUntersagt (errichtetOderBetreibt : Bool) (vorFristablauf : Wertung) (trotzUntersagung : Bool)
+  /-- Z 1b: Verweildauer überschritten (§ 1 Abs 2 bis 4, § 20 Abs 4). -/
+  | verweildauer (b : Anzeige.Bereitstellung) (tage : Nat)
+  /-- Z 1c, Mikrocampingplatz: Standplätze oder Personen über der Höchstzahl (§ 1 Abs 4). -/
+  | anzahlMikro (standplaetze personen : Nat)
+  /-- Z 1c, Wohnmobilstellplatz: mehr Standplätze als erlaubt (§ 1 Abs 3). -/
+  | anzahlWohnmobil (standplaetze : Nat)
+  /-- Z 6a: errichtet oder betreibt einen Wohnmobilstell- oder Mikrocampingplatz entgegen § 2. -/
+  | entgegenPar2 (voraussetzungenDesPar2Erfuellt : Wertung)
+
+/-- § 29 Abs 1 Z 1a, 1b, 1c, 6a: Ist die Tat erfasst? Vor 2027 `none` (die Tatbestände gibt es nicht). Beim Mikrocampingplatz sind
+    fünf Standplätze und zehn Personen durch „oder“ verbunden (§ 1 Abs 4): sind beide überschritten ja, keine nein, sonst offen. -/
+def neueTatErfasst (stichtag : Datum) (t : NeueTat) : Option Wertung :=
+  if Datum.lt stichtag ⟨2027, 1, 1⟩ then none
+  else some (match t with
+    | .zuFruehOderUntersagt e vor u => Wertung.und (Wertung.ofBool e) (Wertung.oder vor (Wertung.ofBool u))
+    | .verweildauer b tage => Wertung.ofBool (decide (Anzeige.hoechstverweildauerTage b < tage))
+    | .anzahlMikro s p => if 5 < s ∧ 10 < p then .ja else if 5 < s ∨ 10 < p then .offen else .nein
+    | .anzahlWohnmobil s => Wertung.ofBool (decide (20 < s))
+    | .entgegenPar2 w => Wertung.nicht w)
+
+/-- Höchststrafe in Euro, wenn die Tat feststeht (§ 29 Abs 1: bis zu 2 200 Euro). -/
+def neueTatHoechststrafe (stichtag : Datum) (t : NeueTat) : Option Nat :=
+  if neueTatErfasst stichtag t = some .ja then some 2200 else none
 
 theorem neue_taten_erst_2027 :
-    neueTatHoechststrafe ⟨2026, 12, 31⟩ = none ∧ neueTatHoechststrafe ⟨2027, 1, 1⟩ = some 2200 := by
+    neueTatErfasst ⟨2026, 12, 31⟩ (.verweildauer .mikrocampingplatz 8) = none ∧
+      neueTatErfasst ⟨2027, 1, 1⟩ (.verweildauer .mikrocampingplatz 7) = some .nein ∧
+      neueTatErfasst ⟨2027, 1, 1⟩ (.verweildauer .mikrocampingplatz 8) = some .ja ∧
+      neueTatHoechststrafe ⟨2027, 1, 1⟩ (.verweildauer .mikrocampingplatz 8) = some 2200 ∧
+      neueTatHoechststrafe ⟨2027, 1, 1⟩ (.verweildauer .mikrocampingplatz 7) = none := by
+  decide
+
+theorem neue_taten_grenzen :
+    neueTatErfasst ⟨2027, 1, 1⟩ (.anzahlMikro 5 10) = some .nein ∧
+      neueTatErfasst ⟨2027, 1, 1⟩ (.anzahlMikro 6 10) = some .offen ∧
+      neueTatErfasst ⟨2027, 1, 1⟩ (.anzahlMikro 5 11) = some .offen ∧
+      neueTatErfasst ⟨2027, 1, 1⟩ (.anzahlMikro 6 11) = some .ja ∧
+      neueTatErfasst ⟨2027, 1, 1⟩ (.anzahlWohnmobil 20) = some .nein ∧
+      neueTatErfasst ⟨2027, 1, 1⟩ (.anzahlWohnmobil 21) = some .ja ∧
+      neueTatErfasst ⟨2027, 1, 1⟩ (.zuFruehOderUntersagt true .ja false) = some .ja ∧
+      neueTatErfasst ⟨2027, 1, 1⟩ (.zuFruehOderUntersagt true .nein true) = some .ja ∧
+      neueTatErfasst ⟨2027, 1, 1⟩ (.zuFruehOderUntersagt true .nein false) = some .nein ∧
+      neueTatErfasst ⟨2027, 1, 1⟩ (.zuFruehOderUntersagt true .offen false) = some .offen ∧
+      neueTatErfasst ⟨2027, 1, 1⟩ (.zuFruehOderUntersagt false .ja true) = some .nein ∧
+      neueTatErfasst ⟨2027, 1, 1⟩ (.entgegenPar2 .ja) = some .nein ∧
+      neueTatErfasst ⟨2027, 1, 1⟩ (.entgegenPar2 .nein) = some .ja ∧
+      neueTatErfasst ⟨2027, 1, 1⟩ (.entgegenPar2 .offen) = some .offen := by
   decide
 
 /-! ## Benützer und Abstellen (Abs 2) -/
@@ -144,6 +191,15 @@ theorem benuetzer_2027 :
 /-- § 29 Abs 2 Z 3: Nicht nur kurzzeitiges Abstellen von Wohnwagen oder Wohnmobilen auf Flächen des ruhenden Verkehrs. `false` sagt nur, dass Z 3 nicht greift (Z 2 ist nicht geprüft). `nurKurzzeitig` ist eine Feststellung (das Gesetz nennt keine Stundenzahl). Vor 2027 gibt es diesen Tatbestand nicht. -/
 def abstellenStrafbar (stichtag : Datum) (flaecheDesRuhendenVerkehrs nurKurzzeitig : Bool) : Bool :=
   Datum.le ⟨2027, 1, 1⟩ stichtag && flaecheDesRuhendenVerkehrs && !nurKurzzeitig
+
+/-- § 29 Abs 2: Höchststrafe in Euro am Tattag für das Abstellen nach Z 3; `none`: Z 3 greift nicht. -/
+def abstellenHoechststrafe (stichtag : Datum) (flaecheDesRuhendenVerkehrs nurKurzzeitig : Bool) : Option Nat :=
+  if abstellenStrafbar stichtag flaecheDesRuhendenVerkehrs nurKurzzeitig then some 730 else none
+
+theorem abstellen_strafrahmen :
+    abstellenHoechststrafe ⟨2027, 1, 1⟩ true false = some 730 ∧ abstellenHoechststrafe ⟨2027, 1, 1⟩ true true = none ∧
+      abstellenHoechststrafe ⟨2026, 12, 31⟩ true false = none := by
+  decide
 
 theorem abstellen_2027 :
     abstellenStrafbar ⟨2027, 1, 1⟩ true false = true ∧ abstellenStrafbar ⟨2026, 12, 31⟩ true false = false ∧

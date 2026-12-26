@@ -119,7 +119,8 @@ KBGG und § 24c Abs 2 Z 1 KBGG, § 9 Abs 1 und § 11 EKPUV; die Übertragung ist
   Schwangerenuntersuchung und sind mit ihnen rechtzeitig vorzunehmen. § 9 Abs 2 nennt sie bei später Feststellung eigens neben
   den „ab dem Zeitpunkt der Feststellung“ vorgesehenen Untersuchungen. Das Modell führt sie deshalb als eigene Tatsachen. Die
   **erste** verlangt es immer, auch wenn die erste Schwangerenuntersuchung nach § 9 Abs 2 nicht mehr nachzuholen ist
-  (**Lesart**: „die in Anlage A genannten“ sind nicht auf die ab der Feststellung vorgesehenen beschränkt;
+  (**Lesart**: „die in Anlage A genannten“ sind nicht auf die ab der Feststellung vorgesehenen beschränkt; Gegenlesart: Die erste
+  Laboruntersuchung gehört nach § 3 Abs 2 zur ersten Untersuchung und entfiele mit ihr;
   `labor_bei_spaeter_feststellung`). Wann eine nachgeholte Laboruntersuchung rechtzeitig ist, sagt die Verordnung nicht; das
   Modell lässt dann jede Vornahme genügen (**Lesart**). Die **zweite** entfällt nur dort, wo die Geburt nach § 9 Abs 3 die
   dritte Untersuchung entfallen lässt (**Lesart**: Abs 3 nennt die Laboruntersuchungen nicht). Ein nicht zu vertretender Grund

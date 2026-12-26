@@ -30,8 +30,8 @@ Abfragen am 26. Dezember 2026 (VwGH, VfGH, LVwG, Norm ‚Camping- und Mobilheimp
 * **Der Nachbarkreis schrumpft ab 2027 von 100 m auf 15 m (`nachbarkreis_2027`):** Die Eigentümer eines Grundstücks in 50 m Abstand sind bis 31. Dezember 2026 Nachbarn und Parteien, ab 1. Jänner 2027 nicht mehr.
 * **Die Widmung wird weiter (`widmung_2027`):** Neben ‚Grünfläche - Campingplatz‘ reicht ab 2027 auch Baugebiet für Erholungs- oder Tourismuseinrichtungen.
 * **Die Wiederholungstäterin darf nicht sofort gesperrt werden (`nur_drohen_bei_besserung`):** Beruht die Unzuverlässigkeit nur auf drei Bestrafungen und ist Besserung zu erwarten, ist die Untersagung nur anzudrohen oder befristet auszusprechen.
-* **Fünf Jahre nach einer Verurteilung (`fuenf_jahre_grenze`):** Am Jahrestag selbst ist offen, ob die Verurteilung noch „innerhalb der letzten fünf Jahre“ liegt.
-* **Zuerst Verfahrensanordnung, dann Bescheid (`erst_auffordern`):** Ohne Bewilligung wird nach § 16 Abs 1 erst nach fruchtlosem Ablauf der gesetzten Frist geschlossen; bei unmittelbar drohender Gefahr sofort (Abs 2).
+* **Fünf Jahre nach einer Verurteilung (`bgld_campg_fuenf_jahre_grenze`):** Am Jahrestag selbst ist offen, ob die Verurteilung noch „innerhalb der letzten fünf Jahre“ liegt.
+* **Zuerst Verfahrensanordnung, dann Bescheid (`erst_auffordern`):** Ohne Bewilligung wird nach § 16 Abs 1 erst nach fruchtlosem Ablauf der gesetzten Frist geschlossen; bei unmittelbar drohender Gefahr ordnet die Behörde ohne diese Frist an (Abs 2, nicht gerechnet).
 
 **Mutmaßliche Fehler im Text ab 2027** (nicht im Modell entschieden): § 16 Abs 2 nennt weiterhin die ‚öffentlichen Interessen nach § 2 Abs. 2‘ und § 18 Abs 2 lässt ‚§ 2 Abs. 2 sinngemäß‘ gelten; in der neuen Fassung regelt § 2 Abs 2 die Widmung von Wohnmobilstellplätzen, die Anforderungen an die Anlage stehen in Abs 4 (§ 10 wurde entsprechend angepasst). In § 16 Abs 1 fehlt nach „erforderliche Bewilligung oder Anzeige, für die keine Untersagung der Behörde vorliegt,“ das Prädikat des Bedingungssatzes; das Modell liest ‚vorliegt‘ für beide.
 
@@ -43,12 +43,12 @@ Siehe ‚Stichtage‘; die neuen Fassungen sind mit § 32 Abs 5 der Fassung ab 2
 
 ## Nicht modelliert
 
-Der Inhalt der Unterlagen nach § 6 Abs 1 außer Anzahl und Form, die Verhandlung selbst (§ 7 Abs 1 und 3, Einigung nach Abs 5), die Parteistellung der Standortgemeinde, die Höhe der Zumutbarkeit und die Anwendung auf juristische Personen (§ 11 Abs 3) außer als Eingabe, die Vorkehrungen nach § 17 Abs 1 und 3 (Zustand der Liegenschaft).
+Die Sofortmaßnahmen bei unmittelbar drohender Gefahr (§ 16 Abs 2; die Voraussetzung ist nur die Gefahr selbst), der Inhalt der Unterlagen nach § 6 Abs 1 außer Anzahl und Form, die Verhandlung selbst (§ 7 Abs 1 und 3, Einigung nach Abs 5), die Parteistellung der Standortgemeinde, die Höhe der Zumutbarkeit und die Anwendung auf juristische Personen (§ 11 Abs 3) außer als Eingabe, die Vorkehrungen nach § 17 Abs 1 und 3 (Zustand der Liegenschaft).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 6 bis 12, 16, 17 BgldCampG: Widmung, Nachbarn, Bewilligung, Zuverlässigkeit, Zwangsmaßnahmen | `nachbarkreis_2027`, `widmung_2027`, `nur_drohen_bei_besserung`, `fuenf_jahre_grenze`, `erst_auffordern`
+-- Modultabelle: §§ 2, 6 bis 12, 16, 17 BgldCampG: Widmung, Nachbarn, Bewilligung, Zuverlässigkeit, Zwangsmaßnahmen | `nachbarkreis_2027`, `widmung_2027`, `nur_drohen_bei_besserung`, `bgld_campg_fuenf_jahre_grenze`, `erst_auffordern`
 
 namespace AustrianLawLean.BgldCampG.Verfahren
 
@@ -175,7 +175,7 @@ def innerhalbFuenfJahren (verurteilung stichtag : Datum) : Wertung :=
   if Datum.lt stichtag (Datum.plusJahre verurteilung 5) then .ja
   else if stichtag = Datum.plusJahre verurteilung 5 then .offen else .nein
 
-theorem fuenf_jahre_grenze :
+theorem bgld_campg_fuenf_jahre_grenze :
     innerhalbFuenfJahren ⟨2021, 12, 26⟩ ⟨2026, 12, 25⟩ = .ja ∧
       innerhalbFuenfJahren ⟨2021, 12, 26⟩ ⟨2026, 12, 26⟩ = .offen ∧
       innerhalbFuenfJahren ⟨2021, 12, 26⟩ ⟨2026, 12, 27⟩ = .nein ∧
@@ -306,14 +306,6 @@ theorem erst_auffordern :
       schrittNachAbs1 ⟨2026, 12, 23⟩ true true true false = some .bescheid ∧
       schrittNachAbs1 ⟨2026, 12, 23⟩ true true true true = some .keiner ∧
       schrittNachAbs1 ⟨2026, 12, 23⟩ false true true false = some .keiner := by
-  decide
-
-/-- § 16 Abs 2: Bei unmittelbar drohender Gefahr für Leben, Gesundheit oder Eigentum sind die notwendigen Maßnahmen unmittelbar anzuordnen, ohne die Frist des Abs 1. -/
-def sofortmassnahme (stichtag : Datum) (unmittelbarDrohendeGefahr : Bool) : Option Bool :=
-  if Datum.lt stichtag ⟨2004, 1, 29⟩ then none else some unmittelbarDrohendeGefahr
-
-theorem sofort_beispiel :
-    sofortmassnahme ⟨2026, 12, 23⟩ true = some true ∧ sofortmassnahme ⟨2004, 1, 28⟩ true = none := by
   decide
 
 /-- Adressat eines Sofortauftrags. -/
