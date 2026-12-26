@@ -489,17 +489,17 @@ theorem urg_einleitung :
     erledigung { a with erklaertSolvenz := false, offenkundigInsolvent := .ja } = .abweisen ∧ bedarfNachKennzahlen krise = .ja ∧ bedarfNachKennzahlen gesund = .offen := by
   refine ⟨by decide, fun _ _ _ _ => rfl, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
 
-/-- **§ 5 Abs 2:** Der Auftrag wird am 1. September 2026 zugestellt. Der 60. Tag ist Samstag, der 31. Oktober. Der Plan kann also bis Montag, 2. November kommen. -/
+/-- **§ 5 Abs 2:** Der Auftrag wird am 1. September 2026 zugestellt. Der 60. Tag ist Samstag, der 31. Oktober. Der Plan kann also bis Montag, 2. November kommen. Bei Zustellung am 4. September geht es bis Dienstag, 3. November. -/
 theorem urg_planfrist :
     let p := fun v t => planRechtzeitig false ⟨2026, 9, 1⟩ v t ⟨2026, 11, 3⟩
     fristEnde ⟨2026, 9, 1⟩ 60 = ⟨2026, 11, 2⟩ ∧ p none (some ⟨2026, 11, 2⟩) = true ∧ p none (some ⟨2026, 11, 3⟩) = false ∧ p none none = false ∧ p (some ⟨2026, 11, 20⟩) none = true ∧ p (some ⟨2026, 11, 20⟩) (some ⟨2026, 11, 21⟩) = false ∧
-    planRechtzeitig true ⟨2026, 9, 1⟩ none none ⟨2027, 1, 1⟩ = true := by
+    planRechtzeitig false ⟨2026, 9, 4⟩ none (some ⟨2026, 11, 3⟩) ⟨2026, 11, 3⟩ = true ∧ planRechtzeitig false ⟨2026, 9, 4⟩ none (some ⟨2026, 11, 4⟩) ⟨2026, 11, 4⟩ = false ∧ planRechtzeitig true ⟨2026, 9, 1⟩ none none ⟨2027, 1, 1⟩ = true := by
   decide +kernel
 
 /-- **§ 5 Abs 2 Satz 2:** Zustellung am 1. September 2026: Der 90. Tag ist der 30. November. Bis dahin darf das Gericht verlängern. Der 1. und 2. Dezember sind offen, danach geht es nicht. Eine Frist, die im März 2020 lief, begann am 1. Mai 2020 neu. -/
 theorem urg_verlaengerung :
     let v := verlaengerbarBis ⟨2026, 9, 1⟩
-    v ⟨2026, 11, 2⟩ = .nein ∧ v ⟨2026, 11, 3⟩ = .ja ∧ v ⟨2026, 11, 30⟩ = .ja ∧ v ⟨2026, 12, 1⟩ = .offen ∧ v ⟨2026, 12, 2⟩ = .offen ∧ v ⟨2026, 12, 3⟩ = .nein ∧ fristEnde ⟨2020, 2, 3⟩ 60 = ⟨2020, 6, 30⟩ := by
+    v ⟨2026, 11, 2⟩ = .nein ∧ v ⟨2026, 11, 3⟩ = .ja ∧ v ⟨2026, 11, 30⟩ = .ja ∧ v ⟨2026, 12, 1⟩ = .offen ∧ v ⟨2026, 12, 2⟩ = .offen ∧ v ⟨2026, 12, 3⟩ = .nein ∧ verlaengerbarBis ⟨2026, 9, 4⟩ ⟨2026, 11, 3⟩ = .nein ∧ verlaengerbarBis ⟨2026, 9, 4⟩ ⟨2026, 11, 4⟩ = .ja ∧ fristEnde ⟨2020, 2, 3⟩ 60 = ⟨2020, 6, 30⟩ := by
   decide +kernel
 
 /-- **§ 6:** Über einen Kredit muss der Plan nur reden, wenn einer nötig ist. Zwei Jahre sind in Ordnung, 25 Monate sind offen. -/

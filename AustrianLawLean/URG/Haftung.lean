@@ -331,7 +331,7 @@ theorem urg_gesamtumfang :
 /-- **§ 26 Abs 1, 2:** Das Gutachten schützt nur, wenn es sofort eingeholt wurde, von einem befugten Prüfer stammt und den Bedarf verneint. Fehlt einer der fünf Punkte, ist es `offen`. -/
 theorem urg_gutachten :
     gutachtenSchuetzt .ja true true allePunkte = .ja ∧ gutachtenSchuetzt .nein true true allePunkte = .nein ∧ gutachtenSchuetzt .offen true true allePunkte = .offen ∧ gutachtenSchuetzt .ja false true allePunkte = .nein ∧ gutachtenSchuetzt .ja true false allePunkte = .nein ∧
-    (∀ p ∈ allePunkte, gutachtenSchuetzt .ja true true (allePunkte.erase p) = .offen) ∧ gutachtenSchuetzt .nein true true [] = .nein := by
+    (∀ p ∈ allePunkte, gutachtenSchuetzt .ja true true (allePunkte.erase p) = .offen) ∧ gutachtenSchuetzt .ja true true [.gefaehrdung, .gruende, .stilleReserven, .beschluesse] = .offen ∧ gutachtenSchuetzt .ja true true [.fortbestand, .gefaehrdung, .gruende, .stilleReserven] = .offen ∧ gutachtenSchuetzt .nein true true [] = .nein := by
   decide
 
 /-- **§ 26 Abs 3:** Ohne Auftrag an einen Prüfer bleibt es bei der Haftung, ebenso wenn er wieder warnt. -/

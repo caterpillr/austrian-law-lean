@@ -206,11 +206,12 @@ theorem urg_klauseln :
     klausel .kreditFaellig .einleitung = .ausgeschlossen ∧ klausel .vertragsende .einleitung = .ausgeschlossen ∧ klausel .kreditFaellig .anderer = .nichtGeregelt ∧ klausel .vertragsende .antrag = .offen ∧ klausel .keineAuszahlung .einleitung = .nichtGeregelt := by
   decide
 
-/-- **§ 20 Abs 1:** Aufhebung am 1. Juni 2026: Maßnahmen aus dem Plan zählen bis 1. Juli, später nur, solange ein Prüfer bestellt ist. Ohne Aufhebung gibt es keine Reorganisationsmaßnahme. -/
+/-- **§ 20 Abs 1:** Aufhebung am 1. Juni 2026: Maßnahmen aus dem Plan zählen bis 1. Juli, später nur, solange ein Prüfer bestellt ist. Endet die Frist am Karfreitag, ist es bis zum nächsten Werktag `offen`. Ohne Aufhebung gibt es keine Reorganisationsmaßnahme. -/
 theorem urg_reorganisationsmassnahme :
     let r := fun p b h => reorganisationsmassnahme p b ⟨2026, 3, 2⟩ (some ⟨2026, 6, 1⟩) h
     r true false ⟨2026, 7, 1⟩ = .ja ∧ r true false ⟨2026, 7, 2⟩ = .nein ∧ r true true ⟨2026, 9, 1⟩ = .ja ∧ r false true ⟨2026, 6, 15⟩ = .nein ∧ r true false ⟨2026, 3, 2⟩ = .ja ∧ r true true ⟨2026, 3, 1⟩ = .nein ∧
-    reorganisationsmassnahme true true ⟨2026, 3, 2⟩ none ⟨2026, 4, 1⟩ = .nein ∧ ueberbrueckungsmassnahme .ja ⟨2026, 3, 2⟩ none ⟨2026, 4, 1⟩ = .ja ∧ ueberbrueckungsmassnahme .ja ⟨2026, 3, 2⟩ none ⟨2026, 3, 1⟩ = .nein ∧
+    reorganisationsmassnahme true false ⟨2027, 1, 4⟩ (some ⟨2027, 2, 24⟩) ⟨2027, 3, 30⟩ = .offen ∧ reorganisationsmassnahme true false ⟨2027, 1, 4⟩ (some ⟨2027, 2, 24⟩) ⟨2027, 3, 31⟩ = .nein ∧
+    reorganisationsmassnahme true true ⟨2026, 3, 2⟩ none ⟨2026, 4, 1⟩ = .nein ∧ ueberbrueckungsmassnahme .ja ⟨2026, 3, 2⟩ none ⟨2026, 3, 2⟩ = .ja ∧ ueberbrueckungsmassnahme .ja ⟨2026, 3, 2⟩ none ⟨2026, 4, 1⟩ = .ja ∧ ueberbrueckungsmassnahme .ja ⟨2026, 3, 2⟩ none ⟨2026, 3, 1⟩ = .nein ∧
     ueberbrueckungsmassnahme .ja ⟨2026, 3, 2⟩ (some ⟨2026, 6, 1⟩) ⟨2026, 6, 1⟩ = .ja ∧ ueberbrueckungsmassnahme .ja ⟨2026, 3, 2⟩ (some ⟨2026, 6, 1⟩) ⟨2026, 6, 2⟩ = .nein ∧ ueberbrueckungsmassnahme .nein ⟨2026, 3, 2⟩ none ⟨2026, 4, 1⟩ = .nein := by
   decide +kernel
 
