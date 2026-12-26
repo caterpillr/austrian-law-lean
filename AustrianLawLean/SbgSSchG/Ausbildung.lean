@@ -40,6 +40,17 @@ Abfrage im RIS am 26. Dezember 2026 (Normsuche ‚SchischulG Slbg‘, VwGH 29 Re
 * § 20 Abs 3 und 4 (Prüfungskommission), § 27 Abs 2 bis 5 (Ausweise und Abzeichen).
 * Die Ahndung unbefugter Bezeichnungen nach dem Salzburger Landes-Polizeistrafgesetz (§ 33 Abs 4).
 
+@nicht-modelliert 10001085/p17/abs1: Aufbau der Ausbildung in zwei Teilen.
+@nicht-modelliert 10001085/p18/t1: Überschrift.
+@nicht-modelliert 10001085/p18/abs2: Inhalt der Aufnahmeprüfung.
+@nicht-modelliert 10001085/p18/abs4: Abschluss der Ausbildung durch Prüfung.
+@nicht-modelliert 10001085/p18a/abs2: Träger der Ausbildung.
+@nicht-modelliert 10001085/p20/abs1: Verordnungsermächtigung.
+@nicht-modelliert 10001085/p20/abs3: Prüfungskommission.
+@nicht-modelliert 10001085/p20/abs4: Prüfungstermine und Befangenheit der Prüfer.
+@nicht-modelliert 10001085/p27/abs2: Lichtbildausweise und Mitführpflicht.
+@nicht-modelliert 10001085/p27/abs3: entfallen (LGBl Nr 76/2018).
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
