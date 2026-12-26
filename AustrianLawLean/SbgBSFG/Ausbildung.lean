@@ -1,4 +1,5 @@
 import AustrianLawLean.SbgBSFG.Befugnis
+import AustrianLawLean.Grundlagen.Lebensalter
 
 /-!
 # Salzburger Bergsportführergesetz: Ausbildung und Prüfung (§§ 8 bis 11)
@@ -40,7 +41,8 @@ Suche im RIS am 26. 12. 2026 (siehe `SbgBSFG.Umfang`): keine Entscheidung zum Sa
 * **Ob die sechs Wochen Zulassungsbedingung zur Prüfung sind, ist offen (`pruefung_praxis_offen`):** § 9 Abs 4 verlangt nur die
   Teilnahme am Lehrgang; die Praxis nennt Abs 1 als Pflicht „während der Zeit der Ausbildung“. Ob eine Teilnahme ohne die volle
   Praxis zählt, sagt der Text nicht; das Modell gibt dort `offen`.
-* **Das 18. Lebensjahr ist mit dem Geburtstag vollendet (`lehrgang_alter_grenze`):** **Lesart** wie in § 903 Satz 1 ABGB: Das Recht besteht mit dem Anfang des Geburtstags. Bei einem Geburtstag am 29. Februar ist der 28. Februar eines Nichtschaltjahres offen.
+* **Das 18. Lebensjahr ist mit dem Geburtstag vollendet (`lehrgang_alter_grenze`):** **Lesart** wie in § 903 Satz 1 ABGB: Das Recht besteht mit dem Anfang des Geburtstags (bei Geburt am 29. Februar
+  in einem Nichtschaltjahr mit dem 28. Februar).
 * **Canyoningpraxis (`canyoning_praxis_grenze`):** mindestens zwei Wochen; dass sie unter unmittelbarer Leitung und Aufsicht stehen muss, ist Teil der Eingabe.
 
 ## Lesarten
@@ -81,18 +83,17 @@ open AustrianLawLean.SbgBSFG.Befugnis (ab inkraft)
 
 /-! ## Alter (§ 9 Abs 3, § 10 Abs 3) -/
 
-/-- Ist das 18. Lebensjahr am `tag` vollendet? Der Geburtstag zählt. Wurde die Person am 29. Februar geboren, ist der 28. Februar
-eines Nichtschaltjahres offen. -/
-def achtzehnVollendet (geburt tag : Datum) : Wertung :=
-  if geburt.monat = 2 && geburt.tag = 29 && !Datum.schaltjahr (geburt.jahr + 18) && decide (tag = ⟨geburt.jahr + 18, 2, 28⟩) then .offen
-  else if Datum.le (Datum.plusJahre geburt 18) tag then .ja else .nein
+/-- Ist das 18. Lebensjahr am `stichtag` vollendet? Mit Beginn des Geburtstags (§ 902 Abs 2 und § 903 Satz 1 ABGB,
+`Grundlagen.Datum.vollendetAmAnfang`; bei Geburt am 29. Februar im Nichtschaltjahr am 28. Februar). -/
+def achtzehnVollendet (geburt stichtag : Datum) : Wertung :=
+  if Datum.vollendetAmAnfang geburt stichtag 18 then .ja else .nein
 
 /-- § 9 Abs 3 und § 10 Abs 3: Zulassung zum Ausbildungslehrgang. Alter und die durch eine Eignungsprüfung nachgewiesenen Fertigkeiten
 sind beide notwendig („nur … die“); eine bestandene Eignungsprüfung ist der Nachweis.
 @key p9/abs3
 @key p10/abs3 -/
-def lehrgangZulassung (geburt tag : Datum) (eignungspruefungBestanden : Bool) (richtlinien : Wertung) : Option Wertung :=
-  ab tag (if !eignungspruefungBestanden then .nein else Wertung.und (achtzehnVollendet geburt tag) richtlinien)
+def lehrgangZulassung (geburt stichtag : Datum) (eignungspruefungBestanden : Bool) (richtlinien : Wertung) : Option Wertung :=
+  ab stichtag (if !eignungspruefungBestanden then .nein else Wertung.und (achtzehnVollendet geburt stichtag) richtlinien)
 
 /-- Beide Seiten des Geburtstags; ohne Eignungsprüfung nie. -/
 theorem lehrgang_alter_grenze :
@@ -100,9 +101,8 @@ theorem lehrgang_alter_grenze :
     lehrgangZulassung ⟨2008, 6, 15⟩ ⟨2026, 6, 15⟩ true .ja = some .ja ∧
     lehrgangZulassung ⟨2008, 6, 15⟩ ⟨2026, 6, 15⟩ false .ja = some .nein ∧
     lehrgangZulassung ⟨2008, 2, 29⟩ ⟨2026, 2, 27⟩ true .ja = some .nein ∧
-    lehrgangZulassung ⟨2008, 2, 29⟩ ⟨2026, 2, 28⟩ true .ja = some .offen ∧
-    lehrgangZulassung ⟨2008, 2, 29⟩ ⟨2026, 3, 1⟩ true .ja = some .ja ∧
-    lehrgangZulassung ⟨1990, 1, 1⟩ ⟨2011, 3, 31⟩ true .ja = none ∧
+    lehrgangZulassung ⟨2008, 2, 29⟩ ⟨2026, 2, 28⟩ true .ja = some .ja ∧
+        lehrgangZulassung ⟨1990, 1, 1⟩ ⟨2011, 3, 31⟩ true .ja = none ∧
     lehrgangZulassung ⟨1990, 1, 1⟩ ⟨2026, 1, 1⟩ true .offen = some .offen ∧
     lehrgangZulassung ⟨1990, 1, 1⟩ ⟨2026, 1, 1⟩ true .nein = some .nein := by decide +kernel
 
@@ -110,8 +110,8 @@ theorem lehrgang_alter_grenze :
 
 /-- § 9 Abs 1 Satz 3: mindestens sechs Wochen, gezählt als Kalenderdauer von 42 Tagen (Lesart).
 @key p9/abs1/satz3 -/
-def anwaerterPraxisErfuellt (tag : Datum) (dauerTage : Nat) : Option Bool :=
-  ab tag (decide (42 ≤ dauerTage))
+def anwaerterPraxisErfuellt (stichtag : Datum) (dauerTage : Nat) : Option Bool :=
+  ab stichtag (decide (42 ≤ dauerTage))
 
 /-- Beide Seiten der sechs Wochen. -/
 theorem anwaerter_praxis_grenze :
@@ -121,8 +121,8 @@ theorem anwaerter_praxis_grenze :
 `dauerAufsichtTage` ist die Kalenderdauer der Praxis unter dieser Aufsicht (Lesart).
 @key p10/abs1/satz3
 @key p10/abs1/satz4 -/
-def canyoningPraxisErfuellt (tag : Datum) (dauerAufsichtTage : Nat) : Option Bool :=
-  ab tag (decide (14 ≤ dauerAufsichtTage))
+def canyoningPraxisErfuellt (stichtag : Datum) (dauerAufsichtTage : Nat) : Option Bool :=
+  ab stichtag (decide (14 ≤ dauerAufsichtTage))
 
 /-- Beide Seiten der zwei Wochen. -/
 theorem canyoning_praxis_grenze :
@@ -134,13 +134,13 @@ theorem canyoning_praxis_grenze :
 /-- § 9 Abs 4: Zulassung zur Berg- und Schiführerprüfung. Ohne Teilnahme am Lehrgang nein. Ob eine Teilnahme ohne die volle Praxis
 genügt, ist offen.
 @key p9/abs4 -/
-def bergfuehrerPruefungZulassung (tag : Datum) (teilgenommen : Bool) (dauerTage : Nat) (richtlinien : Wertung) : Option Wertung :=
-  ab tag (if !teilgenommen then .nein else Wertung.und (if dauerTage < 42 then .offen else .ja) richtlinien)
+def bergfuehrerPruefungZulassung (stichtag : Datum) (teilgenommen : Bool) (dauerTage : Nat) (richtlinien : Wertung) : Option Wertung :=
+  ab stichtag (if !teilgenommen then .nein else Wertung.und (if dauerTage < 42 then .offen else .ja) richtlinien)
 
 /-- § 10 Abs 4: ebenso für die Canyoningführerprüfung.
 @key p10/abs4 -/
-def canyoningPruefungZulassung (tag : Datum) (teilgenommen : Bool) (dauerAufsichtTage : Nat) (richtlinien : Wertung) : Option Wertung :=
-  ab tag (if !teilgenommen then .nein else Wertung.und (if dauerAufsichtTage < 14 then .offen else .ja) richtlinien)
+def canyoningPruefungZulassung (stichtag : Datum) (teilgenommen : Bool) (dauerAufsichtTage : Nat) (richtlinien : Wertung) : Option Wertung :=
+  ab stichtag (if !teilgenommen then .nein else Wertung.und (if dauerAufsichtTage < 14 then .offen else .ja) richtlinien)
 
 /-- Die Praxis allein genügt nie, die Teilnahme ohne Praxis bleibt offen. -/
 theorem pruefung_praxis_offen :
@@ -157,8 +157,8 @@ theorem pruefung_praxis_offen :
 /-- § 8 Abs 1 und 2: Darf der Verband von der Durchführung eines Ausbildungslehrgangs absehen? Nur wenn die Interessierten an einer
 Ausbildung einer anderen Einrichtung teilnehmen können und diese samt Prüfungen von der Landesregierung allgemein anerkannt ist.
 @key p8/abs2 -/
-def lehrgangEntfallDarf (tag : Datum) (teilnahmeMoeglich allgemeinAnerkannt : Bool) : Option Bool :=
-  ab tag (teilnahmeMoeglich && allgemeinAnerkannt)
+def lehrgangEntfallDarf (stichtag : Datum) (teilnahmeMoeglich allgemeinAnerkannt : Bool) : Option Bool :=
+  ab stichtag (teilnahmeMoeglich && allgemeinAnerkannt)
 
 /-- Beide Bedingungen sind nötig. -/
 theorem lehrgang_entfall :
@@ -168,8 +168,8 @@ theorem lehrgang_entfall :
 /-- § 8 Abs 4: Zusammensetzung einer Prüfungskommission: drei von der Landesregierung bestellte Mitglieder, davon zwei auf Vorschlag
 des Verbands.
 @key p8/abs4 -/
-def kommissionRichtig (tag : Datum) (mitglieder vomVerbandVorgeschlagen : Nat) : Option Bool :=
-  ab tag (decide (mitglieder = 3) && decide (vomVerbandVorgeschlagen = 2))
+def kommissionRichtig (stichtag : Datum) (mitglieder vomVerbandVorgeschlagen : Nat) : Option Bool :=
+  ab stichtag (decide (mitglieder = 3) && decide (vomVerbandVorgeschlagen = 2))
 
 /-- „jeweils drei“ und „jeweils zwei“ sind feste Zahlen. -/
 theorem kommission_genau :
@@ -189,8 +189,8 @@ inductive Genehmigung where
 oder für die Interessen eines geordneten Bergsportwesens nachteilig wären (Abs 3: „Bergsportführerwesens“).
 @key p8/abs3
 @key p8/abs5 -/
-def richtlinienGenehmigung (tag : Datum) (gesetzwidrig : Bool) (nachteilig : Wertung) : Option Genehmigung :=
-  ab tag <|
+def richtlinienGenehmigung (stichtag : Datum) (gesetzwidrig : Bool) (nachteilig : Wertung) : Option Genehmigung :=
+  ab stichtag <|
     if gesetzwidrig then .zuVersagen
     else match nachteilig with
       | .ja => .zuVersagen

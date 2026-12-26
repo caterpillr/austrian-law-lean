@@ -59,3 +59,6 @@ Judikatur wiederholt: Norm ‚Bergsportführer‘, Lvwg: 0 Treffer, wie angegebe
 | F11 | Zu weite Tags und die zwei Identitäten entfernt, mit `@nicht-modelliert`. |
 | F12 | `stimmrecht` hat zwei Eingaben, Doppelrolle `offen`; Annahme beim Beitrag genannt. |
 | Prüfblatt | § 19a und § 25 als nicht modelliert geführt. |
+
+Nachtrag nach dem Review: Das Alter rechnet `Ausbildung.achtzehnVollendet` jetzt mit `Grundlagen.Datum.vollendetAmAnfang` (bei Geburt am
+29. Februar im Nichtschaltjahr am 28. Februar, nicht mehr `offen`); die Funktionen nennen ihr Datum `stichtag`.
