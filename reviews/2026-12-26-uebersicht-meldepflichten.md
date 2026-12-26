@@ -89,3 +89,7 @@ Kein veröffentlichtes Ergebnis geändert; CORRECTIONS.md unverändert.
 
 * Mutation (26. 12. 2026) von `ASVG`, `MSchG`, `VKG`, `KFG`, `PassG/Meldung`, `GSVG/Meldung`, `BAO/Anzeigen`, `VersVG/Anzeige`, `EFZG/Meldung`: alle gültigen Mutanten getötet. Sätze ohne gültigen Mutanten sind solche über feste Fristen ohne Zahl („unverzüglich“, „keine Frist“).
 * Seitentest: Die Aussage jedes Satzes steht wörtlich im Test; zusätzlich Prüfsumme je Zeile und des übrigen Textes.
+
+## Gate
+
+Volles Gate am 26. Dezember 2026 auf `4325ae601`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
