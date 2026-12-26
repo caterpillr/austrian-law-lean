@@ -23,7 +23,7 @@ Zitate (wörtlich, Auszüge):
 
 ## Geltungsbeginn
 
-§§ 6 bis 8 gelten in der modellierten Fassung ab 6. Jänner 2026, § 9 ab 1. Jänner 2020; für frühere Tage geben die Funktionen `none`.
+§§ 6 bis 8 gelten in der modellierten Fassung ab 6. Jänner 2026, § 9 ab 1. Jänner 2020; für frühere Tage geben die Funktionen mit Stichtag `none`.
 Früher (`LNO40042687` bis `LNO40042689`) fehlten die Zuordnung der Einkünfte zum Anspruchsmonat (§ 6 Abs 2), das geschützte Vermögen (§ 7 Abs 4)
 und die Unzumutbarkeit der Unterhaltsverfolgung (§ 8 Abs 4). §§ 50 und 51 enthalten keine Übergangsregel zu den Novellen; LGBl. Nr. 3/2026
 ist nicht gelesen.
@@ -49,10 +49,15 @@ Abgefragt am 26. Dezember 2026: `ris.py judikatur "SHG AusführungsG NÖ 2020 §
 ## Nicht modelliert
 
 * Der Inhalt der Verordnung nach § 6 Abs 3 (anrechenfreie Einkommen), Bewertung der Vermögensgegenstände, ärztliche Untersuchung (§ 9 Abs 3).
-* Die Zumutbarkeit einer Beschäftigung und die Arbeitsfähigkeit (§ 9 Abs 4 verweist auf das Arbeitslosenversicherungsrecht) sind Eingaben.
+* Die Zumutbarkeit einer Beschäftigung und die Arbeitsfähigkeit (§ 9 Abs 4 verweist auf das Arbeitslosenversicherungsrecht) sind Eingaben
+  (`annahmeBereit` und `Lage.arbeitsfaehig`).
 * @nicht-modelliert 20001239/p6/abs1: Grundsatz, dass Einkommen (auch im Ausland) berücksichtigt wird, in `vermoegenFolgemonat` vorausgesetzt.
 * @nicht-modelliert 20001239/p6/abs2/satz3: Geringfügige, durch den Zahlungsverkehr bedingte Abweichungen sind eine Wertung bei der Zuordnung.
 * @nicht-modelliert 20001239/p6/abs3: Verordnungsermächtigung.
+* @nicht-modelliert 20001239/p7/abs3/satz1: Von der Verwertung des selbst bewohnten Vermögens ist abzusehen, solange es dem Wohnbedarf dient;
+  das ist Tatsache und Eingabe `dientWohnbedarf`.
+* @nicht-modelliert 20001239/p8/abs3/satz2: Schutz während der Verfolgung; ob alle gebotenen Handlungen unternommen werden, ist eine Wertung ohne
+  Rechenregel.
 * @nicht-modelliert 20001239/p7/abs1: Grundsatz der Verwertung, in `einzusetzen` vorausgesetzt.
 * @nicht-modelliert 20001239/p8/abs1: Subsidiarität, Bedarfsdeckung durch Dritte ist Tatsache (VwGH Ra 2022/10/0107).
 * @nicht-modelliert 20001239/p9/abs1: allgemeine Pflicht; ihre Verletzung geht als Wertung in `bereit` ein.
@@ -126,11 +131,6 @@ def verwertungVerlangt : Gegenstand → Wertung
   | .kraftfahrzeug erforderlich => Wertung.nicht erforderlich
   | .sonst droht => Wertung.nicht droht
 
-/-- § 7 Abs 3 Satz 1: Von der Verwertung des selbst bewohnten unbeweglichen Vermögens ist abzusehen, solange es dem unmittelbaren Wohnbedarf
-    dient.
-    @key p7/abs3/satz1 -/
-def wohnvermoegenGeschont (dientWohnbedarf : Wertung) : Wertung := dientWohnbedarf
-
 /-- § 7 Abs 3 Satz 2: Nach drei unmittelbar aufeinander folgenden Jahren ist die Ersatzforderung grundbücherlich sicherzustellen. Lesart: ab
     dem dritten Jahrestag des Beginns.
     @key p7/abs3/satz2 -/
@@ -160,11 +160,6 @@ def mussVerfolgen (t geburt : Datum) (unterhalt arbeitsunfaehig behindertenpass 
   else if unterhalt && unterhaltUnzumutbar geburt t arbeitsunfaehig behindertenpass then some .nein
   else some (Wertung.und (Wertung.nicht offenbarAussichtslos) (Wertung.nicht unzumutbar))
 
-/-- § 8 Abs 3 Satz 2: Solange alle gebotenen Handlungen zur Durchsetzung unternommen werden, dürfen die unmittelbar nötigen Leistungen nicht
-    verwehrt, gekürzt oder entzogen werden. `nein` heißt: der Schutz dieses Satzes greift nicht.
-    @key p8/abs3/satz2 -/
-def schutzBeimVerfolgen (alleHandlungen : Wertung) : Wertung := alleHandlungen
-
 /-! ## § 9 Arbeitskraft -/
 
 /-- § 9 Abs 6 Z 1: die ersten vier Wochen nach dem Ende `ende` eines selbst verschuldet oder freiwillig beendeten Dienstverhältnisses.
@@ -180,8 +175,12 @@ def bereit (t : Datum) (selbstBeendet : Option Datum) (amsKuerzung : Bool) (anna
   else if (selbstBeendet.any (fun e => inSperreNachBeendigung e t)) || amsKuerzung then some .nein
   else some annahmeBereit
 
-/-- Die Ausnahmen des § 9 Abs 7. -/
+/-- Die Voraussetzungen des § 9 Abs 1 und die Ausnahmen des § 9 Abs 7. -/
 structure Lage where
+  /-- Abs 1: arbeitsfähig (Abs 4: nach dem Arbeitslosenversicherungsrecht). -/
+  arbeitsfaehig : Wertung
+  /-- Abs 1: zur Aufnahme und Ausübung einer Beschäftigung berechtigt. -/
+  berechtigt : Bool
   /-- Z 1: Regelpensionsalter nach dem ASVG erreicht. -/
   regelpensionsalter : Bool
   /-- Z 2: jüngstes Kind, gegen das eine Betreuungspflicht besteht. -/
@@ -204,16 +203,17 @@ structure Lage where
   /-- Z 8: vergleichbar gewichtige Gründe. -/
   sonstigerGrund : Wertung
 
-/-- § 9 Abs 7: Darf der Einsatz der Arbeitskraft verlangt werden? Feststehende Ausnahmen gehen der offenen Z 8 vor.
+/-- § 9 Abs 1 und 7: Darf der Einsatz der Arbeitskraft verlangt werden? Feststehende Ausnahmen und fehlende Voraussetzungen gehen offenen
+    Fragen vor.
     @key p9/abs7 @key p9/abs7/z1-8 -/
 def arbeitVerlangbar (t : Datum) (l : Lage) : Option Wertung :=
   if Datum.lt t seit9 then none
-  else if l.regelpensionsalter
+  else if !l.berechtigt || l.regelpensionsalter
       || (l.juengstesKind.any (fun g => !Datum.vollendetAmAnfang g t 3) && l.keineBetreuung)
       || (l.ueberwiegendBetreut && (decide (3 ≤ l.pflegestufe) || (l.demenzOderMinderjaehrig && decide (1 ≤ l.pflegestufe))))
       || l.begleitung || l.ausbildung || l.praesenzdienst || l.invaliditaet
   then some .nein
-  else some (Wertung.nicht l.sonstigerGrund)
+  else some (Wertung.und l.arbeitsfaehig (Wertung.nicht l.sonstigerGrund))
 
 /-! ## Beispiele und Sätze -/
 
@@ -244,8 +244,6 @@ example : verwertungVerlangt .erwerbOderKultur = .nein ∧ verwertungVerlangt .h
     verwertungVerlangt (.kraftfahrzeug .offen) = .offen ∧ verwertungVerlangt (.sonst .ja) = .nein ∧
     verwertungVerlangt (.sonst .nein) = .ja := by decide
 
-example : wohnvermoegenGeschont .ja = .ja ∧ wohnvermoegenGeschont .nein = .nein := by decide
-
 /-- Beginn 1. März 2026: am 28. Februar 2029 noch keine Sicherstellung, am 1. März 2029 ja. -/
 example : sicherstellungFaellig ⟨2026, 3, 1⟩ ⟨2029, 2, 28⟩ true true = false ∧
     sicherstellungFaellig ⟨2026, 3, 1⟩ ⟨2029, 3, 1⟩ true true = true ∧
@@ -269,8 +267,6 @@ example : mussVerfolgen ⟨2026, 7, 2⟩ ⟨2001, 7, 2⟩ true true true .nein .
     mussVerfolgen ⟨2026, 7, 2⟩ ⟨1990, 1, 1⟩ true false false .nein .offen = some .offen ∧
     mussVerfolgen ⟨2026, 1, 5⟩ ⟨1990, 1, 1⟩ true false false .nein .nein = none := by decide +kernel
 
-example : schutzBeimVerfolgen .ja = .ja ∧ schutzBeimVerfolgen .nein = .nein := by decide
-
 /-- **Befund:** Die Sperre nach Z 1 umfasst genau 28 Tage: den Endtag nicht, den 28. Tag danach noch, den 29. nicht. -/
 theorem sperre_genau_28_tage :
     inSperreNachBeendigung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ = false ∧ inSperreNachBeendigung ⟨2026, 3, 31⟩ ⟨2026, 4, 1⟩ = true ∧
@@ -282,7 +278,7 @@ example : bereit ⟨2026, 4, 28⟩ (some ⟨2026, 3, 31⟩) false .ja = some .ne
     bereit ⟨2026, 7, 1⟩ none true .ja = some .nein ∧ bereit ⟨2026, 7, 1⟩ none false .offen = some .offen ∧
     bereit ⟨2019, 12, 31⟩ none false .ja = none := by decide +kernel
 
-private def ohne : Lage := ⟨false, none, false, 0, false, false, false, false, false, false, .nein⟩
+private def ohne : Lage := ⟨.ja, true, false, none, false, 0, false, false, false, false, false, false, .nein⟩
 
 /-- Die Altersgrenze des Kindes: am Tag vor dem dritten Geburtstag befreit, am Geburtstag nicht mehr. -/
 example : arbeitVerlangbar ⟨2026, 6, 30⟩ { ohne with juengstesKind := some ⟨2023, 7, 1⟩, keineBetreuung := true } = some .nein ∧
@@ -304,5 +300,10 @@ example : arbeitVerlangbar ⟨2026, 7, 1⟩ { ohne with regelpensionsalter := tr
     arbeitVerlangbar ⟨2026, 7, 1⟩ { ohne with invaliditaet := true, sonstigerGrund := .offen } = some .nein ∧
     arbeitVerlangbar ⟨2026, 7, 1⟩ { ohne with sonstigerGrund := .offen } = some .offen ∧
     arbeitVerlangbar ⟨2019, 12, 31⟩ ohne = none := by decide +kernel
+
+/-- § 9 Abs 1: ohne Arbeitsfähigkeit oder Beschäftigungsberechtigung nie; offene Arbeitsfähigkeit bleibt offen. -/
+example : arbeitVerlangbar ⟨2026, 7, 1⟩ { ohne with arbeitsfaehig := .nein, sonstigerGrund := .offen } = some .nein ∧
+    arbeitVerlangbar ⟨2026, 7, 1⟩ { ohne with berechtigt := false, arbeitsfaehig := .offen } = some .nein ∧
+    arbeitVerlangbar ⟨2026, 7, 1⟩ { ohne with arbeitsfaehig := .offen } = some .offen := by decide +kernel
 
 end AustrianLawLean.NOeSHAG.Einsatz
