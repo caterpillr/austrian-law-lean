@@ -179,7 +179,7 @@ theorem frage_haustorschluessel :
 open HbG.Verguetung in
 /-- **Frage:** Ich putze die Stiegen und bekomme zum Entgelt einen Materialkostenersatz. Zählt er beim Urlaubszuschuss mit?
     **Antwort:** Nein: Er ist nach § 8 HbG kein Bestandteil des Entgelts, und der Urlaubszuschuss richtet sich nach dem Entgelt (§ 7
-    Abs 2). Das gilt für Dienstverträge vor dem 1. Juli 2000. -/
+    Abs 2). Für Lohnsteuer und Sozialversicherung sieht der VwGH das anders (dort zählt er). Das gilt für Dienstverträge vor dem 1. Juli 2000. -/
 theorem frage_materialkosten :
     entgeltSumme [(.entgeltanteil, 30000), (.materialkostenersatz, 1200)] = 30000 ∧
     auszahlung [(.entgeltanteil, 30000), (.materialkostenersatz, 1200)] = 31200 := by decide
