@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
@@ -35,6 +36,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §65“, „StVO §66
 * **Ein Rad mit 1,71 m Nabenabstand** muss nicht auf den Radweg. Ob es darf, sagt das Gesetz nicht.
 * **Langsam nur, wenn Kraftfahrzeuge fahren** (`ueberfahrt_beispiele`): Sind keine in unmittelbarer Nähe, gelten die 10 km/h an der Radfahrerüberfahrt nicht.
 * **Sonnenschirm und Rucksack** (`gegenstaende_beispiele`, `roller_verbote_beispiele`): Am Rad kommt es darauf an, ob der Gegenstand behindert oder gefährdet. Am E-Scooter ist jede Tasche am Lenkgriff verboten.
+* **Kind ohne Helm: Der Schutz vor Kürzung ist weg** (`helm_mitverschulden`): Bis 30. April 2026 stand in § 68 Abs 6, dass ein fehlender Helm des Kindes kein Mitverschulden an den Unfallfolgen begründet. Dieser Satz fehlt in der Fassung ab 1. Mai 2026.
 * **Strengerer Alkoholwert am E-Scooter** (`roller_alkohol_beispiele`): Schon genau 0,5 Promille sind zu viel.
 
 ## Auslegung
@@ -42,6 +44,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §65“, „StVO §66
 * **Sonstige Radfahranlagen auf Vorrangstraßen, Schienenstraßen und gegen die Einbahn:** Ob die Ausnahme des § 68 Abs 2 Satz 3 auch für sie gilt oder nur für die Fahrbahn, lässt der Satzbau offen. Ergebnis `offen`.
 * **„Es sei denn“ in § 68 Abs 3a** bezieht das Modell auf beide Pflichten, die Geschwindigkeit und das überraschende Befahren.
 * **„unmittelbar vor … und … überraschend“** versteht das Modell wie bei Fußgängern am Schutzweg: Beides muss zusammenkommen.
+* **Mitverschulden ohne Helm seit 1. Mai 2026:** Das Gesetz schweigt. Ob und wann ein fehlender Helm die Ansprüche mindert, richtet sich nach § 1304 ABGB; das Modell lässt es `offen`. Für Unfälle vor dem 1. Oktober 2022 ist die damalige Fassung nicht geprüft.
 * **Helm bei Zwölf- und Dreizehnjährigen am E-Bike:** Sie müssen ihn tragen. Ob auch die Begleitperson dafür sorgen muss, ist `offen`: Abs 6 letzter Satz spricht vom „Kind“, Satz 1 von Personen unter 14, Satz 2 von Kindern unter 12.
 * **0,5 Promille oder 0,25 mg/l:** Das Modell sieht darin zwei Messarten. Widersprechen sie einander, ist das Ergebnis `offen`.
 * **Drei nebeneinander:** § 68 Abs 2 erlaubt das Fahren „neben einem anderen Radfahrer“. Das Modell lässt daher nur zwei zu, außer beim Training mit Rennrädern.
@@ -53,27 +56,28 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §65“, „StVO §66
 ## Nicht modelliert
 
 * Mindestalter, Radfahrausweis und Helmpflicht nach dem Alter: `StVO.Alter`. Richtung und Tempo auf Radfahranlagen: `BesondereAnlagen`. Fahrradstraße: `Verkehrszonen`. Einbiegen und Vorrang: `Fahrordnung`, `Vorrang`.
-* @nicht-modelliert p65/abs1 siehe StVO.Alter: Mindestalter.
-* @nicht-modelliert p65/abs2 siehe StVO.Alter: Radfahrausweis; Bedingungen, Widerruf und Gebühr betreffen das Verfahren.
-* @nicht-modelliert p65/abs3/satz1 siehe StVO.Alter: Alter des Lenkers, hier als Eingang mitgerechnet.
+* @nicht-modelliert p65/abs1: siehe `StVO.Alter`; Mindestalter.
+* @nicht-modelliert p65/abs2: siehe `StVO.Alter`; Radfahrausweis; Bedingungen, Widerruf und Gebühr betreffen das Verfahren.
+* @nicht-modelliert p65/abs3/satz1: siehe `StVO.Alter`; Alter des Lenkers, hier als Eingang mitgerechnet.
 * @nicht-modelliert p66/abs2: Fahrradverordnung (Ausrüstung, Kinder im Anhänger, Ladegewicht).
-* @nicht-modelliert p68/abs6/satz1-3 siehe StVO.Alter: Helmpflicht.
+* @nicht-modelliert p68/abs6/satz1-3: siehe `StVO.Alter`; Helmpflicht.
 * @nicht-modelliert p68a/abs1/satz1: Verweis auf die Regeln für Radfahrer; die Funktionen dieses Moduls gelten für Rollerfahrer ebenso.
 * @nicht-modelliert p68a/abs1/satz2: Verweis auf § 68 Abs 1; `mussRadfahranlage` mit einem gewöhnlichen Rad als Eingang.
-* @nicht-modelliert p68a/abs1/satz3 siehe StVO.BesondereAnlagen: Fahrtrichtung nach § 8a.
+* @nicht-modelliert p68a/abs1/satz3: siehe `StVO.BesondereAnlagen`; Fahrtrichtung nach § 8a.
 * @nicht-modelliert p68a/abs1/satz6: Verweis auf die Pflichten gegenüber Radfahrern.
-* @nicht-modelliert p68a/abs4 siehe StVO.Alter: Alter.
+* @nicht-modelliert p68a/abs4: siehe `StVO.Alter`; Alter.
 * @nicht-modelliert p68a/abs6: Verordnungsermächtigung.
-* @nicht-modelliert p68a/abs7/satz1-2 siehe StVO.Alter: Helmpflicht.
+* @nicht-modelliert p68a/abs7/satz1-2: siehe `StVO.Alter`; Helmpflicht.
 * @nicht-modelliert p69/abs2/satz1: Verweis auf § 68 Abs 3 bis 5; `Verhalten.verboten`, `ueberfahrtRichtig`, `abstellenRichtig` und `gegenstandVerboten` gelten sinngemäß.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 65, 66, 68, 68a, 69 StVO | `radfahranlage_beispiele`, `nebeneinander_beispiele`, `ueberfahrt_beispiele`, `mitnahme_beispiele`, `roller_verbote_beispiele`, `roller_alkohol_beispiele`
+-- Modultabelle: §§ 65, 66, 68, 68a, 69 StVO | `radfahranlage_beispiele`, `nebeneinander_beispiele`, `ueberfahrt_beispiele`, `mitnahme_beispiele`, `helm_mitverschulden`, `roller_verbote_beispiele`, `roller_alkohol_beispiele`
 
 namespace AustrianLawLean.StVO.Radverkehr
 
+open Grundlagen (Datum)
 open Grundlagen.Wertung (Wertung)
 open Grundlagen.Wertung.Wertung
 open Grundlagen.WertungSchnittstelle
@@ -373,6 +377,14 @@ theorem helm_begleitung_beispiele :
     fuerHelmSorgen (.radfahren true) 14 false = nein ∧ fuerHelmSorgen .mitnehmen 11 false = ja ∧ fuerHelmSorgen .mitnehmen 12 false = nein ∧ fuerHelmSorgen .rollerfahren 11 false = ja ∧
     fuerHelmSorgen .rollerfahren 12 false = nein ∧ fuerHelmSorgen .rollerfahren 11 true = nein ∧
     radInOrdnung ja ja = ja ∧ radInOrdnung nein ja = nein ∧ radInOrdnung ja nein = nein := by
+  decide
+
+/-- § 68 Abs 6 letzter Satz in der bis 30. April 2026 geltenden Fassung: Schließt das Gesetz ein Mitverschulden aus, weil das Kind keinen Helm trug? Geprüft ist die Fassung ab 1. Oktober 2022; seit 1. Mai 2026 fehlt der Satz, und es bleibt `offen`. -/
+def helmloserUnfallOhneMitverschulden (unfalltag : Datum) : Wertung := if (⟨2022, 10, 1⟩ : Datum).le unfalltag && unfalltag.le ⟨2026, 4, 30⟩ then ja else offen
+
+/-- Befund: Für einen Unfall am 30. April 2026 schließt das Gesetz die Kürzung aus, am Tag darauf nicht mehr. -/
+theorem helm_mitverschulden :
+    helmloserUnfallOhneMitverschulden ⟨2026, 4, 30⟩ = ja ∧ helmloserUnfallOhneMitverschulden ⟨2026, 5, 1⟩ = offen ∧ helmloserUnfallOhneMitverschulden ⟨2022, 10, 1⟩ = ja ∧ helmloserUnfallOhneMitverschulden ⟨2022, 9, 30⟩ = offen := by
   decide
 
 /-! ## E-Scooter (§ 68a) -/
