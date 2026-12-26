@@ -1,387 +1,492 @@
-import AustrianLawLean.AVG.Fristen
-import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
+import AustrianLawLean.Grundlagen.MaterielleFrist
 
 /-!
-# Prämienverzug: Erst- und Folgeprämie (§§ 38, 39 VersVG)
+# Prämie nicht bezahlt (§§ 38, 39, 39a VersVG)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026. VersVG § 38 (`NOR12037672`), § 39 (`NOR12037674`).
+Fassung: RIS, Versicherungsvertragsgesetz (Gesetzesnummer `10001979`), abgefragt am 26. Dezember 2026, CC BY 4.0. § 38 (`NOR12037672`), § 39 (`NOR12037674`), § 39a (`NOR40022166`). Frühere Fassungen: § 38 (`NOR12026456`), § 39 (`NOR12026457`, `NOR12037673`), § 39a (`NOR12037675`).
 
-Zitate:
-* **§ 38 Abs 1 VersVG:** „Ist die erste oder einmalige Prämie innerhalb von 14 Tagen nach dem Abschluß
-  des Versicherungsvertrags und nach der Aufforderung zur Prämienzahlung nicht gezahlt, so ist der
-  Versicherer, solange die Zahlung nicht bewirkt ist, berechtigt, vom Vertrag zurückzutreten. Es gilt als
-  Rücktritt, wenn der Anspruch auf die Prämie nicht innerhalb dreier Monate vom Fälligkeitstag an
-  gerichtlich geltend gemacht wird.“
-* **§ 38 Abs 2 VersVG:** „Ist die erste oder einmalige Prämie zur Zeit des Eintritts des Versicherungsfalls
-  und nach Ablauf der Frist des Abs. 1 noch nicht gezahlt, so ist der Versicherer von der Verpflichtung
-  zur Leistung frei, es sei denn, daß der Versicherungsnehmer an der rechtzeitigen Zahlung der Prämie
-  ohne sein Verschulden verhindert war.“
-* **§ 38 Abs 3 VersVG:** „Die Aufforderung zur Prämienzahlung hat die im Abs. 1 und 2 vorgesehenen
-  Rechtsfolgen nur, wenn der Versicherer den Versicherungsnehmer dabei auf diese hingewiesen hat.“
-* **§ 38 Abs 4 VersVG:** „Die Nichtzahlung von Zinsen oder Kosten löst die Rechtsfolgen der Abs. 1 und 2
-  nicht aus.“
-* **§ 39 Abs 1 VersVG:** „Wird eine Folgeprämie nicht rechtzeitig gezahlt, so kann der Versicherer dem
-  Versicherungsnehmer auf dessen Kosten schriftlich eine Zahlungsfrist von mindestens zwei Wochen
-  bestimmen; zur Unterzeichnung genügt eine Nachbildung der eigenhändigen Unterschrift. Dabei sind die
-  Rechtsfolgen anzugeben, die nach Abs. 2 und 3 mit dem Ablauf der Frist verbunden sind. Eine
-  Fristbestimmung, ohne Beachtung dieser Vorschriften, ist unwirksam.“
-* **§ 39 Abs 2 VersVG:** „Tritt der Versicherungsfall nach dem Ablauf der Frist ein und ist der
-  Versicherungsnehmer zur Zeit des Eintrittes mit der Zahlung der Folgeprämie im Verzug, so ist der
-  Versicherer von der Verpflichtung zur Leistung frei, es sei denn, daß der Versicherungsnehmer an der
-  rechtzeitigen Zahlung ohne sein Verschulden verhindert war.“
-* **§ 39 Abs 3 VersVG:** „Der Versicherer kann nach dem Ablauf der Frist das Versicherungsverhältnis ohne
-  Einhaltung einer Kündigungsfrist kündigen, wenn der Versicherungsnehmer mit der Zahlung im Verzug ist.
-  Die Kündigung kann bereits mit der Bestimmung der Zahlungsfrist so verbunden werden, daß sie mit
-  Fristablauf wirksam wird, wenn der Versicherungsnehmer in diesem Zeitpunkt mit der Zahlung im Verzug
-  ist; darauf ist der Versicherungsnehmer bei der Kündigung ausdrücklich aufmerksam zu machen. Die
-  Wirkungen der Kündigung fallen fort, wenn der Versicherungsnehmer innerhalb eines Monates nach der
-  Kündigung oder, falls die Kündigung mit der Fristbestimmung verbunden worden ist, innerhalb eines
-  Monates nach dem Ablauf der Zahlungsfrist die Zahlung nachholt, sofern nicht der Versicherungsfall
-  bereits eingetreten ist.“
-* **§ 39 Abs 4 VersVG:** „Die Nichtzahlung von Zinsen oder Kosten löst die Rechtsfolgen der Abs. 1 bis 3
-  nicht aus.“
+Wer die Prämie nicht zahlt, verliert den Schutz nicht sofort. Der Versicherer muss vorher warnen.
 
-Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+* **Erste Prämie:** 14 Tage Zeit ab Vertrag und Zahlungsaufforderung. Ohne Polizze muss man noch nicht zahlen. Danach ist der Schutz weg, bis bezahlt wird, und der Versicherer kann zurücktreten. Das gilt nur, wenn er auf diese Folgen hingewiesen hat.
+* **Spätere Prämien:** Der Versicherer muss schriftlich mahnen, mindestens zwei Wochen Zeit geben und die Folgen nennen. Erst danach verliert man den Schutz, und er kann kündigen.
+* **Kleine Rückstände schaden nicht:** höchstens 10 Prozent der Jahresprämie und höchstens 60 Euro.
+* **Ohne Verschulden verhindert:** Dann bleibt der Schutz.
+* **Klagt der Versicherer die erste Prämie drei Monate lang nicht ein,** gilt das als Rücktritt.
 
 ## Rechtsprechung
 
-Abfrage `ris.py judikatur "VersVG §39" --gericht Justiz` (75 Treffer, die ersten zehn gesichtet):
-* **RS0080742** (OGH, zu § 39 Abs 1): »Die Wirkungen der Mahnung treten nur insoweit ein, als die
-  Mahnung beim Adressaten wirklich eingelangt ist. Dem Versicherer obliegt der Beweis, daß der
-  Versicherungsnehmer diese Mahnung erhalten und wann er sie erhalten hat.« Im Modell zählt der Tag,
-  an dem die Fristbestimmung dem Versicherungsnehmer zugegangen ist (`zugang`); der Beweis ist nicht
-  modelliert.
-* **RS0080582** (OGH, 1Ob224/74 vom 18. Dezember 1974; zu § 38 Abs 1): »Wenn der Anspruch auf Prämie auch
-  innerhalb von drei Monaten vom Fälligkeitstag an nicht gerichtlich geltend gemacht wird, wird der
-  Rücktritt vom Gesetz fingiert. Der Unterlassung der Klageführung wird die Bedeutung der
-  unwiderlegbaren Vermutung einer stillschweigenden Rücktrittserklärung beigemessen (SZ 25/78, SZ
-  23/348).« Die Dreimonatsfrist knüpft damit am Fälligkeitstag an (so auch der Gesetzestext, Satz 2);
-  das Modell folgt dem (Parameter `faelligkeit`).
-* **RS0080555** (OGH, 7Ob39/81 vom 17. September 1981; zu § 38 Abs 1 Satz 2): »Die sonst unwiderlegbare
-  Vermutung des Rücktritts des Versicherers vom Vertrag kann durch den Nachweis einer auch nur
-  schlüssigen Vereinbarung über die Aufrechterhaltung des Vertrages widerlegt werden; vor Ablauf der
-  Klagefrist kann diese Vereinbarung aber nur zum Vorteil des Versicherungsnehmers, das ist unter
-  Aufrechterhaltung der Deckung, geschlossen werden. Ein einseitiges Verhalten des Versicherers kann die
-  Rücktrittsvermutung nicht widerlegen.« Die Fiktion ist also nur durch eine Vereinbarung widerlegbar;
-  im Modell nicht abgebildet.
-* **RS0017546** (OGH, 3 Ob 348/58 vom 11. September 1958, zuletzt 4 Ob 546/92; zu § 38 Abs 1; Abfrage am
-  6. Dezember 2026): »§ 903 Satz 3 ABGB gilt nur für rechtsgeschäftliche Fristen oder Termine, nicht aber
-  für Verjährungsfristen und Klagsausschlußfristen. Fällt der letzte Tag der Dreimonatsfrist des § 38 Abs 1
-  VersVG auf einen Sonntag oder anerkannten Feiertag, so muß die Klage spätestens am vorangegangenen
-  letzten Werktag bei Gericht eingebracht werden.« Das war die Rechtsprechung bis 1965; nach den Angaben im RIS ist sie überholt: Das RIS führt
-  die Entscheidungen seit 2 Ob 15/65 und auch 4 Ob 546/92 als ‚gegenteilig‘, und RS0017550 wendet § 903 letzter Satz auch auf Verjährungsfristen an
-  (`Grundlagen.Fristende`). Eine Entscheidung, die das ausdrücklich für § 38 VersVG sagt, fand sich nicht; dass das Fristende der Dreimonatsfrist auf den **nächsten** Werktag rückt, ist eine Folgerung (Analogie zu den
-  Verjährungsfristen des ABGB), keine entschiedene Frage. Das Modell
-  folgt dieser Folgerung (`ruecktrittFiktion`); am Karfreitag ist das Ende `offen`.
-* **RS0038785** (OGH, 3 Ob 503/58 vom 12. März 1959, SZ 32/35; zu § 38 Abs 1): »Fordert der Versicherer
-  nach Ablauf der im § 38 Abs 1 VersVG vorgesehenen Frist die Prämie gerichtlich oder außergerichtlich
-  und nimmt er die Zahlung des Versicherungsnehmers an, so kann er sich unbeschadet einer allfälligen
-  Haftungsfreiheit nicht auf den Rücktritt vom Vertrag berufen.« Das entscheidet die Zahlung nach
-  Fristablauf nur für den Fall, dass der Versicherer die Prämie nach Fristablauf fordert **und** die
-  Zahlung annimmt; die Zahlung ohne Zutun des Versicherers und die Fiktion nach Satz 2 (statt einer
-  ausdrücklichen Erklärung) sind dort nicht entschieden. Das Modell lässt die Fiktion deshalb bei einer
-  späten Zahlung bestehen (Prüftag nach Fristablauf, Prämie am Tag nach Fristablauf noch offen) und
-  sagt nichts zu ihrer Wirkung (siehe „Nicht modelliert“). Entscheidungstext (Abfrage 9. Dezember 2026,
-  JJT_19590312_OGH0002_0030OB00503_5800000_000, SZ 32/35; die Zahlung erfolgte hier am 16. 9. 1957, zwei Tage nach der Mahnklage vom 14. 9. 1957, also nach Fristablauf): »Es ist aber ohne weiteres zulässig, nach Ablauf der dreimonatigen Frist zu vereinbaren, daß das Versicherungsverhältnis ungeachtet der genannten Bestimmung bestehen bleiben und der Rücktritt vom Vertrag aufgehoben sein soll.« Und: »Die nachträgliche gerichtliche Einklagung und Annahme der Prämie stellt eine derartige
-  Vereinbarung dar.« Der OGH stützt die Wirkung also auf eine (schlüssige) Vereinbarung (§ 863 ABGB), die
-  er im Einklagen und Annehmen der Prämie sieht; ob die bloße Annahme einer ohne Aufforderung gezahlten
-  Prämie genügt, sagt der Text nicht.
-* **7 Ob 39/81** (OGH, 17. September 1981, SZ 54/127; Entscheidungstext
-  JJT_19810917_OGH0002_0070OB00039_8100000_000; zu § 38 Abs 1 Satz 2; Abfrage 9. Dezember 2026), Grundlage
-  von RS0080555: Der Versicherer hatte die Erstprämie (bis 1. 12. 1979 gestundet) nicht binnen dreier Monate eingeklagt; der Versicherungsnehmer hatte am 6. 2. 1980, also innerhalb der drei Monate, die Prämie begleichen wollen. Der OGH (`ECLI:AT:OGH0002:1981:0070OB00039.81.0917.000`): »Nach der zutreffenden Ansicht des Berufungsgerichtes kann die sonst unwiderlegbare Vermutung des Rücktrittes vom Vertrag jedoch keinesfalls aus einem Verhalten des Versicherers während der dreimonatigen Klagefrist widerlegt werden (SZ 32/35).« Der Umstand, dass der Beklagte die Prämie begleichen wollte, helfe der klagenden Partei nicht, (`ECLI:AT:OGH0002:1981:0070OB00039.81.0917.000`) »wenn sie die Annahme der Leistung verweigerte und dennoch die Klage nicht rechtzeitig erhob«. Das betrifft ein Angebot innerhalb der Frist, das der Versicherer ablehnt; eine tatsächlich gezahlte Prämie (Modell: `gezahltAm`) ist dort nicht entschieden. Der Satz, dass die Vermutung „nur dann nicht anwendbar“ sei, wenn der Vertrag
-  durch eine ausdrückliche oder stillschweigende Vereinbarung aufrechterhalten wurde, nennt die
-  Vereinbarung als den Weg, die Fiktion zu beseitigen.
-* **RS0080566** (OGH, 1Ob467/50, 1Ob280/52, 1Ob224/74; zu § 38 Abs 1 und FristenG § 1; Abfrage 9. Dezember 2026): »§ 38 Abs 1 Satz 2 VersVG behandelt einen besonders geregelten stillschweigenden Rücktritt vom
-  Vertrag, bei dem schon der Unterlassung der fristgemäßen gerichtlichen Geltendmachung durch das Gesetz
-  die Bedeutung einer stillschweigenden Rücktrittserklärung im Sinne des § 863 ABGB beigemessen wird.«
-  Die Fiktion ist damit ein gesetzlich angeordneter stillschweigender Rücktritt.
-* **RS0080545** (OGH, 7 Ob 1/84, 7 Ob 6/07v; zu § 38; Abfrage 9. Dezember 2026): § 38 regle die Folgen
-  nicht rechtzeitiger Zahlung (RS0080545) »nur bei einem aufrecht bestehenden Versicherungsvertrag«; für eine bereits
-  beendete Versicherung enthalte er keine Fallfrist für die Einklagung der Prämie. Das Modell setzt einen
-  bestehenden Vertrag voraus (nicht geprüft).
-* Suche nach Entscheidungstexten mit Stichworten wie „Erstprämie“, „Rücktrittsvermutung“, „Dauerauftrag“,
-  „Einzugsermächtigung“ (Justiz, alle Jahre): Treffer nur 7 Ob 1/84, 7 Ob 39/81 und 3 Ob 503/58; keine
-  Entscheidung zu einer Zahlung durch Einzug, Dauerauftrag oder Dritte nach Ablauf der drei Monate. Die
-  Materialien zum Satz 2 wurden nicht gefunden: Er steht schon in § 38 VersVG 1958 (der Entscheidungstext
-  3 Ob 503/58 zitiert ihn); seine Herkunft und eine Novelle, die ihn eingeführt hätte, wurden nicht
-  geprüft.
+Abfrage am 26. Dezember 2026 nach Norm zu §§ 38, 39, 39a (Justiz), dazu Suche in den Entscheidungstexten.
+
+*Erste Prämie*
+
+* **OGH RS0114043** (`ECLI:AT:OGH0002:2000:RS0114043`): Polizze und Aufforderung samt Hinweis müssen dem Kunden zugehen; das muss der Versicherer beweisen, fehlendes Verschulden der Kunde. Wer in den 14 Tagen zahlt, ist rückwirkend geschützt.
+* **OGH RS0080486** (`ECLI:AT:OGH0002:1954:RS0080486`): Liegt die verspätete Zahlung am Versicherer, muss er trotzdem zahlen.
+* **OGH RS0080456** (`ECLI:AT:OGH0002:1960:RS0080456`): Eine Teilzahlung genügt nicht.
+* **OGH RS0080522** (`ECLI:AT:OGH0002:1962:RS0080522`): Wer die Prämie stundet, gewährt im Zweifel auch Schutz.
+* **OGH 7 Ob 178/24p** (`ECLI:AT:OGH0002:2024:0070OB00178.24P.1218.000`): Scheitert der Bankeinzug, weil das Konto leer ist, gilt die Prämie als nicht bezahlt.
+* **OGH RS0080578** (`ECLI:AT:OGH0002:1974:RS0080578`): Der Vertrag endet nicht von selbst; der Versicherer muss den Rücktritt erklären, außer es greift die Dreimonatsregel.
+
+*Rücktritt durch Schweigen*
+
+* **OGH RS0080582** (`ECLI:AT:OGH0002:1974:RS0080582`): Der unterlassenen Klage »wird die Bedeutung der unwiderlegbaren Vermutung einer stillschweigenden Rücktrittserklärung beigemessen«.
+* **OGH RS0080555** (`ECLI:AT:OGH0002:1981:RS0080555`): Nur eine Vereinbarung über die Fortsetzung ändert daran etwas; »einseitiges Verhalten des Versicherers« genügt nicht. **OGH RS0038785** (`ECLI:AT:OGH0002:1959:RS0038785`): Fordert er die Prämie nachher und nimmt sie an, kann er sich auf den Rücktritt nicht berufen.
+* **OGH RS0080545** (`ECLI:AT:OGH0002:1984:RS0080545`): Die Regel setzt einen »aufrecht bestehenden Versicherungsvertrag« voraus.
+* **OGH RS0017546** (`ECLI:AT:OGH0002:1958:RS0017546`): Zur Dreimonatsfrist sagte der OGH 1958, die Klage müsse vor einem freien Tag eingebracht werden. Das RIS führt die Entscheidungen seit 1965 als gegenteilig; siehe ‚Auslegung‘.
+
+*Spätere Prämien*
+
+* **OGH RS0080654** (`ECLI:AT:OGH0002:1972:RS0080654`): Drei Bedingungen: richtige Mahnung zugegangen, Frist abgelaufen, bei Eintritt des Versicherungsfalls noch im Verzug.
+* **OGH RS0080742** (`ECLI:AT:OGH0002:1954:RS0080742`): Den Zugang und den Tag muss der Versicherer beweisen. **OGH RS0124676** (`ECLI:AT:OGH0002:2009:RS0124676`): Der Aufgabeschein der Post beweist den Zugang nicht. **OGH RS0014098** (`ECLI:AT:OGH0002:1977:RS0014098`): Wer die Verständigung über einen hinterlegten Brief bekommen hat, muss ihn abholen.
+* **OGH RS0080624** (`ECLI:AT:OGH0002:1979:RS0080624`): Die Mahnung muss so deutlich sein, dass der Kunde »keinerlei Zweifel an den Folgen« haben kann. **OGH RS0080763** (`ECLI:AT:OGH0002:1955:RS0080763`): Ein Abschnitt am Erlagschein reicht nur, wenn er klar ins Auge fällt.
+* **OGH RS0080673** (`ECLI:AT:OGH0002:1971:RS0080673`) zu 7 Ob 182/71: Werden Rückstände aus mehreren selbständigen Verträgen so zusammen gemahnt, dass man glaubt, der Schutz aus jedem hänge vom ganzen Betrag ab, ist die Mahnung unwirksam. Der Rechtssatz zitiert dazu den BGH; dessen Satz, dass auch ein zu hoch angegebener Rückstand schadet, hat der OGH nicht übernommen (T1).
+* **OGH RS0125555** (`ECLI:AT:OGH0002:2009:RS0125555`): Wer nur die nächste Prämie zahlt und die eingemahnte offen lässt, bleibt ohne Schutz.
+* **OGH RS0107834** (`ECLI:AT:OGH0002:1997:RS0107834`): Der Auftrag an die Bank vor dem Versicherungsfall genügt.
+* **OGH RS0080229** (`ECLI:AT:OGH0002:1986:RS0080229`): Stundet der Versicherer nachträglich ohne Vorbehalt, kann er sich vorerst nicht auf den verlorenen Schutz berufen.
+
+**Materialien:** 1553 BlgNR XVIII. GP zu §§ 38, 39 und 39a.
 
 ## Befunde
 
-* **Ohne Hinweis keine Rechtsfolge bei der Erstprämie** (`erst_ohne_hinweis_folgenlos`).
-* **Unwirksame Fristbestimmung:** Eine Zahlungsfrist unter 14 Tagen, ohne Schriftform oder ohne Angabe
-  der Rechtsfolgen löst weder Leistungsfreiheit noch Kündigung aus (`folge_unwirksame_frist_folgenlos`).
-* **Rechtzeitig gezahlt, nichts passiert:** Wer die Prämie vor dem Versicherungsfall zahlt, bleibt
-  gedeckt (`erst_gezahlt_deckung`, `folge_gezahlt_deckung`).
-* **Rücktrittsfiktion:** Endet die Dreimonatsfrist für die Klage an einem Samstag, Sonntag oder Feiertag, genügt die Klage am
-  nächsten Werktag (`fiktion_freie_tage`, Folgerung); eine rechtzeitig gezahlte Prämie löst sie nie aus (`fiktion_nicht_bei_gezahlter_praemie`).
-* **Nachholen rettet nur, wenn der Versicherungsfall noch nicht eingetreten ist**
-  (`nachholen_nach_versicherungsfall_wirkungslos`).
+* **Ohne Hinweis keine Folge bei der ersten Prämie** (`erst_ohne_hinweis_folgenlos`), **ohne Polizze auch nicht** (`erst_ohne_polizze_folgenlos`), außer es soll keine geben.
+* **Eine zu frühe, zu kurze oder unvollständige Mahnung bewirkt nichts** (`folge_unwirksame_frist_folgenlos`, `versvg_verzug_mahnung`).
+* **Endet die Frist am Wochenende,** reicht die Zahlung am Montag, und ein Schaden am Sonntag ist gedeckt (`versvg_verzug_freie_tage`).
+* **Nachzahlen hilft nur, solange nichts passiert ist** (`nachholen_nach_versicherungsfall_wirkungslos`).
+* **Ein kleiner Rückstand rettet den Schutz, nicht den Vertrag** (`versvg_verzug_kleiner_rest`): § 39a nennt nur die Leistungsfreiheit. Kündigen kann der Versicherer trotzdem.
 
-**Annahmen:** (1) Tage sind Zählungen ab dem 1. Jänner 2000 (`AVG.Fristen.Tag`); „innerhalb von
-14 Tagen“ heißt, dass der letzte Zahlungstag der 14. Tag nach dem späteren der beiden Ereignisse
-(Abschluss, Aufforderung) ist; der Tag des Ereignisses wird nicht mitgezählt (Anwendung des
-Fristenrechts des ABGB nach § 902, hier nur als Rechenregel übernommen). (2) Zinsen und Kosten kennt das
-Modell nicht; es betrachtet nur die Prämie, die Abs 4 der §§ 38 und 39 entsprechen dem. (3) Die
-Monatsfristen rechnen wie `AVG.Fristen.plusMonate`.
+## Spannungen
+
+### Bei kleinem Rückstand bleibt das Recht zu kündigen
+**Art:** Materialien
+
+**Wortlaut:** § 39a VersVG: Bei kleinem Rückstand tritt „eine im § 38 oder § 39 vorgesehene Leistungsfreiheit des Versicherers nicht ein“ (`NOR40022166`). Über Rücktritt und Kündigung sagt der Satz nichts.
+
+**Materialien:** 1553 BlgNR XVIII. GP zu § 39a: Betroffen ist nur die Leistungsfreiheit; Rücktritt und Kündigung bleiben. Der Entwurf sah noch eine anteilige Kürzung vor, die nicht Gesetz wurde.
+
+**Modell:** `klein` wirkt nur in `leistungsfreiErst` und `leistungsfreiFolge`, nicht in `ruecktrittsrecht` und `darfKuendigen`.
+
+## Auslegung
+
+* **Freie Tage:** Endet eine Zahlungsfrist an einem Samstag, Sonntag oder Feiertag, genügt die Zahlung am nächsten Werktag (§ 903 ABGB). Bis dahin ist die Frist nicht abgelaufen.
+* **Dreimonatsfrist der Klage:** RS0017546 verlangte 1958 die Klage vor dem freien Tag. Seit 2 Ob 15/65 gilt § 903 Satz 3 ABGB auch für Verjährungsfristen. Eine neue Entscheidung zu § 38 fehlt; das Modell folgt der neueren Linie und verschiebt auf den nächsten Werktag. Die Tage vom 22. März bis zum 30. April 2020 zählen nicht mit.
+* **Polizze und Fälligkeit bei der ersten Prämie:** Zahlen muss der Kunde nur gegen die Polizze (§ 35 Satz 2). Vorher und vor der vereinbarten Fälligkeit gibt es daher keine Folgen. Kommt die Polizze erst nach der Aufforderung oder liegt die Fälligkeit später, steht nicht im Gesetz, ob die 14 Tage neu zu zählen sind; dazwischen ist es `offen`.
+* **Mahnung erst nach der Fälligkeit:** § 39 Abs 1 setzt voraus, dass die Prämie „nicht rechtzeitig gezahlt“ ist. Eine Mahnung, die früher ankommt, ist unwirksam. Fällt die Fälligkeit auf einen freien Tag, ist die Zahlung am nächsten Werktag noch rechtzeitig (§ 903 ABGB).
+* **Kein Hinweis, kein Rücktritt durch Schweigen:** Nach § 38 Abs 3 hat die Aufforderung ohne Hinweis nicht „die im Abs. 1 und 2 vorgesehenen Rechtsfolgen“; auch der Rücktritt durch Schweigen steht in Abs 1. 1553 BlgNR XVIII. GP zu § 38 sagt, dass „die Rechtsfolgen der Abs. 1 und 2“ dann nicht eintreten können, begründet es aber nur mit den 14 Tagen. Eine Entscheidung dazu fehlt; das Modell nimmt alle Folgen des Abs 1 aus (Folgerung).
+* **Beginn der drei Monate:** der Tag, an dem der Versicherer die Zahlung gegen die Polizze verlangen konnte (**OGH RS0080574** (`ECLI:AT:OGH0002:1952:RS0080574`)). Solange die Polizze fehlt, laufen sie nicht.
+* **Dreimonatsfrist vor Ablauf der 14 Tage:** Kam die Aufforderung so spät, dass die 14 Tage nach den drei Monaten enden, ist `offen`, ob das Schweigen schon als Rücktritt gilt.
+* **Zahlung und Schaden am selben Tag:** Die Reihenfolge ist nicht bekannt, daher `offen`.
+* **Zu hoher Betrag in der Mahnung:** Dazu fand sich im RIS nur der Satz des BGH in RS0080673, daher `offen`.
+* **Monat nach der Kündigung (§ 39 Abs 3):** eine Zahlungsfrist wie die anderen, also mit Verschiebung an freien Tagen.
+* **§ 39a, „10 vH der Jahresprämie, höchstens aber mit 60 Euro“:** Beide Grenzen müssen eingehalten sein. Ob Steuern mitzählen, ließ 7 Ob 178/24p offen.
+
+## Zeitlicher Bereich
+
+Die Regeln gelten, wenn der Verzug ab dem 1. Jänner 1995 eintrat, die Prämie also frühestens am 31. Dezember 1994 fällig war (§ 191b Abs 2 Z 8). Davor kein Ergebnis: Damals brauchte es bei der ersten Prämie weder 14 Tage noch einen Hinweis. Bis Ende 2001 lag die Grenze des § 39a bei 800 Schilling.
 
 ## Nicht modelliert
 
-* Die Beweislast für Zugang und Verschulden, das Verschulden an der Nichtzahlung („ohne sein
-  Verschulden verhindert“ ist Parameter `unverschuldetVerhindert`).
-* Die wirksame Fiktion des Rücktritts nach § 38 Abs 1 Satz 2 (Anspruch nicht binnen drei Monaten
-  gerichtlich geltend gemacht) liefert `ruecktrittFiktion` nur, wenn der Anspruch auf die Prämie bei
-  Fristablauf noch bestand (Hinweis, Frist nach Abs 1, Prämie offen); ihre Wirkung auf bestehende
-  Deckung und eine Zahlung nach Ablauf der drei Monate sind nicht modelliert. Nach RS0038785 verliert
-  der Versicherer, der nach Fristablauf die Prämie fordert und die Zahlung annimmt, das Recht, sich auf
-  den Rücktritt zu berufen; ob das auch für die Fiktion nach Satz 2 und für eine Zahlung ohne
-  Aufforderung gilt, ist offen (Issue #25, teilweise: 3 Ob 503/58 sieht den Weg in einer Vereinbarung
-  nach Fristablauf, die im Einklagen und Annehmen der Prämie liegt; 7 Ob 39/81 verlangt eine
-  Vereinbarung, einseitiges Verhalten des Versicherers genügt nicht; zur bloßen Annahme einer
-  ungeforderten Zahlung gibt es keine gefundene Entscheidung). Das Verhältnis des Beginns der Dreimonatsfrist (Fälligkeitstag,
-  RS0080582) zur 14-Tage-Frist ist im Modell so gelöst, dass die Fiktion zusätzlich ein bestehendes
-  Rücktrittsrecht am Tag nach Fristablauf verlangt (Modellannahme, nicht Wortlaut).
-* Das Versicherungsverhältnis nach Kündigung im Einzelnen, Teilzahlungen, Mahnspesen, Zahlungsort und
-  Zahlungsart, Prämienzahlung durch Dritte, Sonderregeln für die Lebensversicherung.
-* Hemmung und Unterbrechung der Dreimonatsfrist: Nach RS0080566 liegt in der unterlassenen Klage eine stillschweigende Rücktrittserklärung; ob die Regeln über
-  Verjährungs- und Präklusivfristen (8 Ob 129/08s, `Grundlagen.MaterielleFrist`) darauf passen, ist nicht geprüft. `ruecktrittFiktion` unterstellt, dass keine behauptet ist. Ebenso unterstellt es, dass eine rechtzeitige Klage gehörig fortgesetzt wurde.
+* Stundung und Ratenzahlung (siehe Rechtsprechung), Zinsen und Kosten. Dass nur Zinsen oder Kosten offen sind, löst nichts aus (§ 38 Abs 4, § 39 Abs 4); die Eingaben betreffen nur die Prämie.
+* Wann eine Überweisung als Zahlung zählt: `VersVG.Praemie`.
+* Rahmenverträge über viele Risiken (‚laufende Versicherung‘, § 187) dürfen abweichen (**OGH RS0080424** (`ECLI:AT:OGH0002:1984:RS0080424`)).
+* Ob nach einer Zahlung ohne Aufforderung, die der Versicherer nach drei Monaten bloß annimmt, der Vertrag weitergilt, ist nicht entschieden (Issue #25). Der Aufrufer gibt an, ob eine Fortsetzung vereinbart ist.
+* Hemmung der Dreimonatsfrist außer im Frühjahr 2020 und die gehörige Fortsetzung einer Klage.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 38, 39 VersVG, OGH RS0080742 | `erst_ohne_hinweis_folgenlos`, `folge_unwirksame_frist_folgenlos`, `nachholen_nach_versicherungsfall_wirkungslos`, `fiktion_nicht_bei_gezahlter_praemie`
+-- Modultabelle: §§ 38, 39, 39a VersVG (Verzug mit erster und späterer Prämie, Rücktritt durch Schweigen, kleiner Rückstand), OGH RS0080654, RS0080582, RS0080742 | `erst_ohne_hinweis_folgenlos`, `erst_gezahlt_deckung`, `folge_unwirksame_frist_folgenlos`, `folge_gezahlt_deckung`, `fiktion_nicht_bei_gezahlter_praemie`, `nachholen_nach_versicherungsfall_wirkungslos`, `erst_ohne_polizze_folgenlos`, `versvg_verzug_erste_praemie`, `versvg_verzug_erste_polizze`, `versvg_verzug_freie_tage`, `versvg_verzug_kleiner_rest`, `versvg_verzug_kuendigung`, `versvg_verzug_mahnung`
 
 namespace AustrianLawLean.VersVG.Praemienverzug
 
-open AVG.Fristen
-open Grundlagen.Wertung (Wertung)
-open Grundlagen.Fristende (Fristkalender Regel argKalender ende_frueh_nie_frueher ende_frueh_le_spaet)
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.Grundlagen.HemmungFruehjahr2020 (endenMonate beideEnden)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-! ## Erst- oder einmalige Prämie (§ 38) -/
+/-! ## Gemeinsames -/
 
-/-- Die Erstprämie eines Vertrags. -/
+/-- **§ 191b Abs 2 Z 8:** Trat der Verzug ab 1995 ein? Der Verzug beginnt am Tag nach der Fälligkeit. -/
+def neuesRecht (faellig : Datum) : Bool := Datum.le ⟨1994, 12, 31⟩ faellig
+
+/-- War die Prämie am Tag `tag` noch offen? `bezahlt`: Tag, an dem die ganze Prämie bezahlt war; fehlende Zinsen oder Kosten schaden nicht. Am Tag der Zahlung selbst `offen`.
+
+* @key p38/abs4/satz1
+* @key p39/abs4/satz1 -/
+def nochOffen (bezahlt : Option Datum) (tag : Datum) : Wertung :=
+  match bezahlt with
+  | none => .ja
+  | some z => if Datum.lt tag z then .ja else if z = tag then .offen else .nein
+
+/-- `n` Tage nach dem Tag `d`. -/
+def tageNach (d : Datum) (n : Nat) : Datum := n.repeat Datum.folgetag d
+
+/-- **§ 39a:** Ist der Rückstand so klein, dass der Schutz bleibt? Beträge in Cent, vor 2002 in Groschen.
+
+* @key p39a/t1/satz1 -/
+def klein (tag : Datum) (rueckstand jahrespraemie : Nat) : Bool :=
+  decide (10 * rueckstand ≤ jahrespraemie) && decide (rueckstand ≤ if Datum.lt tag ⟨2002, 1, 1⟩ then 80000 else 6000)
+
+/-- Was den Schutz trotz Verzugs erhält. -/
+structure Schonung where
+  /-- Der Kunde war ohne sein Verschulden verhindert, oder der Grund liegt beim Versicherer (OGH RS0080486). -/
+  verhindert : Bool
+  /-- Der Rückstand ist klein (`klein`). -/
+  kleinerRest : Bool
+  deriving DecidableEq, Repr
+
+/-- Bleibt der Schutz aus einem dieser Gründe? -/
+def Schonung.schuetzt (s : Schonung) : Bool := s.verhindert || s.kleinerRest
+
+/-! ## Erste oder einmalige Prämie (§ 38) -/
+
+/-- Was es mit der Polizze auf sich hat. -/
+inductive Polizze where
+  /-- An diesem Tag beim Kunden angekommen. -/
+  | uebermittelt (tag : Datum)
+  /-- Noch nicht angekommen. -/
+  | fehlt
+  /-- Es soll nach dem Vertrag keine geben. -/
+  | ausgeschlossen
+  deriving DecidableEq, Repr
+
+/-- Die erste Prämie eines Vertrags. -/
 structure Erstpraemie where
+  /-- Tag, an dem sie nach dem Vertrag fällig ist, ohne besondere Vereinbarung der Tag des Abschlusses (§ 35 Satz 1). -/
+  faellig : Datum
   /-- Tag des Vertragsabschlusses. -/
-  abschluss : Tag
-  /-- Tag der Aufforderung zur Prämienzahlung. -/
-  aufforderung : Tag
-  /-- § 38 Abs 3: Der Versicherer hat in der Aufforderung auf die Rechtsfolgen der Abs 1 und 2
-      hingewiesen. -/
+  abschluss : Datum
+  /-- Die Polizze. -/
+  polizze : Polizze
+  /-- Tag, an dem die Aufforderung zur Zahlung ankam. -/
+  aufforderung : Option Datum
+  /-- Sie enthielt den Hinweis auf Rücktritt und Verlust des Schutzes. -/
   hingewiesen : Bool
-  /-- Tag der Zahlung der Prämie, falls schon gezahlt. -/
-  gezahltAm : Option Tag := none
+  /-- Tag, an dem die ganze Prämie bezahlt war, auch ohne Zinsen und Kosten. -/
+  bezahlt : Option Datum
   deriving DecidableEq, Repr
 
-/-- Die Prämie ist am Tag `t` noch nicht gezahlt (die Zahlung am Tag `t` selbst zählt als gezahlt). -/
-def Erstpraemie.offenAm (e : Erstpraemie) (t : Tag) : Bool :=
-  match e.gezahltAm with
-  | none => true
-  | some z => decide (t < z)
+/-- **§ 38 Abs 1 Satz 1:** Letzter Tag der 14 Tage nach Abschluss und Aufforderung, ohne Verschiebung. -/
+def Erstpraemie.fristEnde (e : Erstpraemie) : Option Datum :=
+  e.aufforderung.map fun a => tageNach (if Datum.lt a e.abschluss then e.abschluss else a) 14
 
-/-- Letzter Tag der Frist des § 38 Abs 1: 14 Tage nach dem Abschluss und nach der Aufforderung, also
-    14 Tage nach dem späteren der beiden Ereignisse. -/
-def Erstpraemie.fristEnde (e : Erstpraemie) : Tag := max e.abschluss e.aufforderung + 14
+/-- Der spätere von zwei Tagen. -/
+def spaeter (a b : Datum) : Datum := if Datum.lt a b then b else a
 
-/-- § 38 Abs 1 Satz 1 mit Abs 3: Rücktrittsrecht des Versicherers am Tag `heute`. -/
-def ruecktrittsrecht (e : Erstpraemie) (heute : Tag) : Bool :=
-  e.hingewiesen && decide (e.fristEnde < heute) && e.offenAm heute
+/-- **§ 35 Satz 2:** Ab wann muss der Kunde zahlen? Nicht vor der Fälligkeit und nicht vor der Polizze, außer es soll keine geben. -/
+def Erstpraemie.zahlbarAb (e : Erstpraemie) : Option Datum :=
+  match e.polizze with
+  | .uebermittelt p => some (spaeter e.faellig p)
+  | .ausgeschlossen => some e.faellig
+  | .fehlt => none
 
-/-- § 38 Abs 1 Satz 2: Als Rücktritt gilt es, wenn der **Anspruch auf die Prämie** nicht innerhalb dreier
-    Monate vom Fälligkeitstag an gerichtlich geltend gemacht wird (Klage am Tag `klage`, falls schon
-    erhoben; `heute` ist der Prüftag). Die Fiktion setzt voraus, dass es am Tag nach Ablauf der drei
-    Monate noch einen Anspruch gab, den der Versicherer hätte einklagen können: Das Rücktrittsrecht nach
-    Abs 1 Satz 1 mit dem Hinweis nach Abs 3 muss dann bestanden haben (`ruecktrittsrecht`, also Frist
-    nach Abs 1 abgelaufen und Prämie noch offen). Eine vor Ablauf der drei Monate gezahlte Prämie
-    löst die Fiktion daher nicht aus. Das Verschulden des Versicherungsnehmers (Abs 1 Satz 1) ist wie
-    dort nicht modelliert. `ende` ist der letzte Tag der drei Monate. -/
-def fiktionBeiEnde (e : Erstpraemie) (ende : Tag) (klage : Option Tag) (heute : Tag) : Bool :=
-  ruecktrittsrecht e (ende + 1) &&
-    (match klage with
-     | none => decide (ende < heute)
-     | some k => decide (ende < k))
+/-- Sind die 14 Tage am Tag `tag` vorbei? Ohne Aufforderung mit Hinweis nie (§ 38 Abs 3), auch nicht, bevor der Kunde zahlen muss. Musste er erst nach der Aufforderung zahlen, ist es `offen`, solange seither keine 14 Tage vorbei sind.
 
-/-- **§ 38 Abs 1 Satz 2 VersVG mit §§ 902, 903 ABGB:** Gilt es als Rücktritt, dass die Prämie nicht binnen dreier Monate ab dem
-    Fälligkeitstag eingeklagt wurde (`fiktionBeiEnde`)? Fällt das Ende der drei Monate auf einen Samstag, Sonntag oder Feiertag,
-    genügt die Klage am nächsten Werktag. Das ist eine Folgerung aus RS0017550 (Verjährungsfristen); die ältere Entscheidung zu
-    § 38 selbst (RS0017546) ist überholt. Ist das Ende nicht geklärt (Karfreitag) und kommt es darauf an, ist die Antwort `offen`. -/
-def ruecktrittFiktion (k : Fristkalender) (e : Erstpraemie) (faelligkeit : Datum) (klage : Option Tag) (heute : Tag) : Wertung :=
-  let ende := Regel.zivilrecht.ende k (plusMonate faelligkeit 3).toTag
-  let frueh := fiktionBeiEnde e ende.frueh klage heute
-  if frueh = fiktionBeiEnde e ende.spaet klage heute then .ofBool frueh else .offen
+* @key p38/abs3/satz1 -/
+def Erstpraemie.fristVorbei (e : Erstpraemie) (tag : Datum) (k : Fristkalender) : Wertung :=
+  match e.hingewiesen, e.fristEnde, e.zahlbarAb with
+  | true, some f, some z =>
+    if Datum.lt z tag then
+      (inFrist k f tag).nicht.und (if (inFrist k (tageNach z 14) tag).nicht = .ja then .ja else .offen)
+    else .nein
+  | _, _, _ => .nein
 
-/-- § 38 Abs 2 mit Abs 3: Der Versicherer ist leistungsfrei, wenn der Versicherungsfall am Tag `vf`
-    nach Ablauf der Frist eintritt, die Prämie dann noch nicht gezahlt ist, der Hinweis erteilt wurde
-    und der Versicherungsnehmer nicht ohne sein Verschulden an der rechtzeitigen Zahlung verhindert
-    war (Parameter). -/
-def leistungsfreiErst (e : Erstpraemie) (vf : Tag) (unverschuldetVerhindert : Bool) : Bool :=
-  e.hingewiesen && decide (e.fristEnde < vf) && e.offenAm vf && !unverschuldetVerhindert
+/-- **§ 38 Abs 1 Satz 1:** Kann der Versicherer am Tag `heute` zurücktreten?
 
-/-! ## Folgeprämie (§ 39) -/
+* @key p38/abs1/satz1 -/
+def ruecktrittsrecht (e : Erstpraemie) (heute : Datum) (k : Fristkalender := argKalender) : Option Wertung :=
+  if neuesRecht e.faellig then some ((e.fristVorbei heute k).und (nochOffen e.bezahlt heute)) else none
 
-/-- Die vom Versicherer bestimmte Zahlungsfrist nach § 39 Abs 1. -/
+/-- **§ 38 Abs 2:** Ist der Versicherer für den Versicherungsfall vom Tag `fall` leistungsfrei?
+
+* @key p38/abs2/satz1 -/
+def leistungsfreiErst (e : Erstpraemie) (fall : Datum) (s : Schonung) (k : Fristkalender := argKalender) : Option Wertung :=
+  if neuesRecht e.faellig then
+    some (if s.schuetzt then .nein else (e.fristVorbei fall k).und (nochOffen e.bezahlt fall))
+  else none
+
+/-- Gilt es bei dem Fristende `ende` als Rücktritt, dass der Versicherer nicht geklagt hat? Nicht, wenn die Prämie bis dahin bezahlt war. -/
+def fiktionBeiEnde (e : Erstpraemie) (klage : Option Datum) (heute : Datum) (k : Fristkalender) (ende : Datum) : Wertung :=
+  let nachher := fun d => (inFrist k ende d).nicht
+  let anspruch : Wertung := match e.bezahlt with
+    | none => .ja
+    | some z => nachher z
+  let vierzehnTage : Wertung := match e.fristEnde with
+    | some f => if Datum.le f ende then .ja else .offen
+    | none => .nein
+  ((nachher (klage.getD heute)).und anspruch).und vierzehnTage
+
+/-- **§ 38 Abs 1 Satz 2:** Gilt der Versicherer am Tag `heute` als zurückgetreten, weil er die Prämie nicht binnen drei Monaten eingeklagt hat, seit er sie verlangen konnte? `klage`: Tag der Klage. `fortgesetzt`: Beide haben danach vereinbart, dass der Vertrag weiterläuft, etwa durch Einfordern und Annehmen der Prämie.
+
+* @key p38/abs1/satz2 -/
+def ruecktrittFiktion (e : Erstpraemie) (klage : Option Datum) (fortgesetzt : Bool) (heute : Datum) (k : Fristkalender := argKalender) : Option Wertung :=
+  if neuesRecht e.faellig then
+    some (match e.zahlbarAb with
+      | none => .nein
+      | some z => if fortgesetzt || !e.hingewiesen then .nein
+        else beideEnden (endenMonate k z (·.plusMonate 3)) (fiktionBeiEnde e klage heute k))
+  else none
+
+/-! ## Spätere Prämien (§ 39) -/
+
+/-- Welchen Betrag die Mahnung nennt. -/
+inductive Betrag where
+  /-- Höchstens den offenen Betrag aus diesem Vertrag. -/
+  | richtig
+  /-- Mehr, als offen ist. -/
+  | zuHoch
+  /-- Offene Prämien aus mehreren Verträgen, sodass man glaubt, der Schutz aus jedem hänge vom ganzen Betrag ab (OGH RS0080673). -/
+  | irrefuehrendeSammelmahnung
+  deriving DecidableEq, Repr
+
+/-- Mahnung mit Zahlungsfrist. -/
 structure Fristbestimmung where
-  /-- Schriftlich (Nachbildung der Unterschrift genügt). -/
+  /-- Tag, an dem die Prämie fällig war. -/
+  faellig : Datum
+  /-- Schriftlich; eine nachgebildete Unterschrift genügt. -/
   schriftlich : Bool
-  /-- Länge der bestimmten Zahlungsfrist in Tagen. -/
+  /-- Länge der Zahlungsfrist in Tagen ab Zugang. -/
   tage : Nat
-  /-- Die Rechtsfolgen nach Abs 2 und 3 sind angegeben. -/
+  /-- Die Folgen (Verlust des Schutzes, Kündigung) sind angegeben. -/
   rechtsfolgenAngegeben : Bool
-  /-- Tag, an dem die Fristbestimmung dem Versicherungsnehmer zugegangen ist (OGH RS0080742). -/
-  zugang : Tag
-  /-- Tag der Zahlung der Folgeprämie, falls schon gezahlt. -/
-  gezahltAm : Option Tag := none
+  /-- Der geforderte Betrag. -/
+  betrag : Betrag
+  /-- Tag, an dem sie beim Kunden ankam. -/
+  zugang : Datum
+  /-- Tag, an dem die ganze Prämie bezahlt war, auch ohne Zinsen und Kosten. -/
+  bezahlt : Option Datum
   deriving DecidableEq, Repr
 
-/-- § 39 Abs 1: Die Fristbestimmung ist wirksam: schriftlich, mindestens zwei Wochen (14 Tage),
-    Rechtsfolgen angegeben. -/
-def Fristbestimmung.wirksam (f : Fristbestimmung) : Bool :=
-  f.schriftlich && decide (14 ≤ f.tage) && f.rechtsfolgenAngegeben
+/-- **§ 39 Abs 1:** Ist die Mahnung wirksam? Mindestens zwei Wochen, schriftlich, mit den Folgen, und erst wenn die Prämie nicht rechtzeitig gezahlt ist.
 
-/-- Letzter Tag der Zahlungsfrist. -/
-def Fristbestimmung.ablauf (f : Fristbestimmung) : Tag := f.zugang + f.tage
+* @key p39/abs1/satz1
+* @key p39/abs1/satz2
+* @key p39/abs1/satz3 -/
+def Fristbestimmung.wirksam (f : Fristbestimmung) (k : Fristkalender := argKalender) : Wertung :=
+  if !f.schriftlich || !f.rechtsfolgenAngegeben || decide (f.tage < 14) then .nein
+  else (inFrist k f.faellig f.zugang).nicht.und (match f.betrag with
+    | .richtig => .ja
+    | .zuHoch => .offen
+    | .irrefuehrendeSammelmahnung => .nein)
 
-/-- Die Folgeprämie ist am Tag `t` noch nicht gezahlt (Verzug). -/
-def Fristbestimmung.verzugAm (f : Fristbestimmung) (t : Tag) : Bool :=
-  match f.gezahltAm with
-  | none => true
-  | some z => decide (t < z)
+/-- Letzter Tag der Zahlungsfrist, ohne Verschiebung. -/
+def Fristbestimmung.ablauf (f : Fristbestimmung) : Datum := tageNach f.zugang f.tage
 
-/-- § 39 Abs 2: Leistungsfreiheit, wenn der Versicherungsfall nach Ablauf der wirksam bestimmten Frist
-    am Tag `vf` eintritt und die Prämie dann noch offen ist, es sei denn, der Versicherungsnehmer war
-    ohne sein Verschulden an der Zahlung verhindert (Parameter). -/
-def leistungsfreiFolge (f : Fristbestimmung) (vf : Tag) (unverschuldetVerhindert : Bool) : Bool :=
-  f.wirksam && decide (f.ablauf < vf) && f.verzugAm vf && !unverschuldetVerhindert
+/-- Ist am Tag `tag` eine wirksam gesetzte Frist vorbei? -/
+def Fristbestimmung.fristVorbei (f : Fristbestimmung) (tag : Datum) (k : Fristkalender) : Wertung :=
+  (f.wirksam k).und (inFrist k f.ablauf tag).nicht
 
-/-- § 39 Abs 3 Satz 1: Der Versicherer kann nach Ablauf der wirksam bestimmten Frist ohne
-    Kündigungsfrist kündigen, wenn der Versicherungsnehmer im Verzug ist. -/
-def darfKuendigen (f : Fristbestimmung) (heute : Tag) : Bool :=
-  f.wirksam && decide (f.ablauf < heute) && f.verzugAm heute
+/-- **§ 39 Abs 2:** Ist der Versicherer für den Versicherungsfall vom Tag `fall` leistungsfrei?
 
-/-- § 39 Abs 3 Satz 3: Die Wirkungen der Kündigung fallen weg, wenn die Zahlung binnen eines Monats
-    nach der Kündigung (bei verbundener Kündigung nach dem Ablauf der Zahlungsfrist) nachgeholt wird,
-    sofern der Versicherungsfall nicht bereits eingetreten ist. `bezug` ist der Tag der Kündigung
-    bzw. der Ablauf der Zahlungsfrist, `nachholung` der Tag der Nachzahlung, `vf` der Tag eines
-    Versicherungsfalls, falls einer eingetreten ist. -/
-def kuendigungFaelltWeg (bezug nachholung : Datum) (vf : Option Tag) : Bool :=
-  decide (nachholung.toTag ≤ (plusMonate bezug 1).toTag) &&
-    (match vf with
-     | none => true
-     | some t => decide (nachholung.toTag < t))
+* @key p39/abs2/satz1 -/
+def leistungsfreiFolge (f : Fristbestimmung) (fall : Datum) (s : Schonung) (k : Fristkalender := argKalender) : Option Wertung :=
+  if neuesRecht f.faellig then
+    some (if s.schuetzt then .nein else (f.fristVorbei fall k).und (nochOffen f.bezahlt fall))
+  else none
 
-/-! ## Beispiele (Nicht-Leerheit) -/
+/-- **§ 39 Abs 3 Satz 1:** Kann der Versicherer am Tag `heute` fristlos kündigen?
 
-/-- Beispiel Erstprämie: Abschluss am Tag 100, Aufforderung am Tag 103, Frist bis Tag 117. Am Tag 118
-    besteht das Rücktrittsrecht (mit Hinweis), am Tag 117 noch nicht, nach Zahlung nicht, ohne Hinweis
-    nicht. Ein Versicherungsfall am Tag 120 ist ohne Zahlung leistungsfrei, mit unverschuldeter
-    Verhinderung nicht. -/
-example :
-    let e : Erstpraemie := { abschluss := 100, aufforderung := 103, hingewiesen := true }
-    e.fristEnde = 117 ∧
-    ruecktrittsrecht e 118 = true ∧ ruecktrittsrecht e 117 = false ∧
-    ruecktrittsrecht { e with gezahltAm := some 110 } 118 = false ∧
-    ruecktrittsrecht { e with hingewiesen := false } 118 = false ∧
-    leistungsfreiErst e 120 false = true ∧ leistungsfreiErst e 120 true = false ∧
-    leistungsfreiErst { e with gezahltAm := some 119 } 120 false = false := by
-  decide
+* @key p39/abs3/satz1 -/
+def darfKuendigen (f : Fristbestimmung) (heute : Datum) (k : Fristkalender := argKalender) : Option Wertung :=
+  if neuesRecht f.faellig then some ((f.fristVorbei heute k).und (nochOffen f.bezahlt heute)) else none
 
-/-- Beispiel Rücktrittsfiktion: Fälligkeit 1. Jänner 2026, die Klage am 1. April 2026 ist rechtzeitig,
-    am 2. April 2026 zu spät. -/
-example :
-    let e : Erstpraemie := { abschluss := 0, aufforderung := 0, hingewiesen := true }
-    ruecktrittFiktion (argKalender .offen) e ⟨2026, 1, 1⟩ (some (tagNr 2026 4 1)) 0 = .nein ∧
-    ruecktrittFiktion (argKalender .offen) e ⟨2026, 1, 1⟩ (some (tagNr 2026 4 2)) 0 = .ja ∧
-    ruecktrittFiktion (argKalender .offen) e ⟨2026, 1, 1⟩ none (tagNr 2026 6 1) = .ja ∧
-    -- Prämie schon gezahlt: kein Anspruch, keine Fiktion
-    ruecktrittFiktion (argKalender .offen) { e with gezahltAm := some 5 } ⟨2026, 1, 1⟩ none (tagNr 2026 6 1) = .nein ∧
-    ruecktrittFiktion (argKalender .offen) { e with hingewiesen := false } ⟨2026, 1, 1⟩ none (tagNr 2026 6 1) = .nein := by
+/-- **§ 39 Abs 3 Satz 2:** Wirkt am Tag `heute` eine Kündigung, die schon mit der Mahnung verbunden war? Nur mit ausdrücklichem Hinweis und wenn nicht bis zum Ablauf der Frist bezahlt wurde.
+
+* @key p39/abs3/satz2 -/
+def verbundeneKuendigung (f : Fristbestimmung) (hingewiesen : Bool) (heute : Datum) (k : Fristkalender := argKalender) : Option Wertung :=
+  if neuesRecht f.faellig then
+    let zuSpaet : Wertung := match f.bezahlt with
+      | none => .ja
+      | some z => (inFrist k f.ablauf z).nicht
+    some ((Wertung.ofBool hingewiesen).und ((f.fristVorbei heute k).und zuSpaet))
+  else none
+
+/-- **§ 39 Abs 3 Satz 3:** Lebt der Vertrag wieder auf, weil der Kunde nachgezahlt hat? Ein Monat ab dem Tag `ab`: der Kündigung oder, wenn sie mit der Mahnung verbunden war, dem Ablauf der Zahlungsfrist. `fall`: Tag eines Versicherungsfalls in der Zwischenzeit; am Tag der Zahlung `offen`.
+
+* @key p39/abs3/satz3 -/
+def kuendigungFaelltWeg (ab nachzahlung : Datum) (fall : Option Datum) (k : Fristkalender := argKalender) : Wertung :=
+  let nochNichtsPassiert : Wertung := match fall with
+    | none => .ja
+    | some t => if Datum.lt nachzahlung t then .ja else if t = nachzahlung then .offen else .nein
+  (inFrist k (ab.plusMonate 1) nachzahlung).und nochNichtsPassiert
+
+/-! ## Sätze -/
+
+/-- Nichts, was den Schutz erhält. -/
+def ohneSchonung : Schonung := ⟨false, false⟩
+
+/-- Beispiel: Vertrag am 1. Oktober 2026, Polizze und Aufforderung mit Hinweis am 6. Oktober, die 14 Tage enden am Dienstag, 20. Oktober. -/
+def ersteBeispiel : Erstpraemie := ⟨⟨2026, 10, 1⟩, ⟨2026, 10, 1⟩, .uebermittelt ⟨2026, 10, 6⟩, some ⟨2026, 10, 6⟩, true, none⟩
+
+/-- Beispiel: Mahnung mit 14 Tagen, angekommen am 6. Oktober 2026. -/
+def folgeBeispiel : Fristbestimmung := ⟨⟨2026, 9, 1⟩, true, 14, true, .richtig, ⟨2026, 10, 6⟩, none⟩
+
+/-- **Erste Prämie:** Bis zum 20. Oktober ist der Kunde geschützt, danach nicht mehr, bis er zahlt. War er ohne Verschulden verhindert, bleibt der Schutz. Zahlung am Tag des Schadens: offen. -/
+theorem versvg_verzug_erste_praemie :
+    let e := ersteBeispiel
+    leistungsfreiErst e ⟨2026, 10, 20⟩ ohneSchonung = some .nein ∧ leistungsfreiErst e ⟨2026, 10, 21⟩ ohneSchonung = some .ja ∧
+    leistungsfreiErst e ⟨2026, 10, 21⟩ ⟨true, false⟩ = some .nein ∧
+    leistungsfreiErst { e with bezahlt := some ⟨2026, 10, 21⟩ } ⟨2026, 10, 21⟩ ohneSchonung = some .offen ∧
+    leistungsfreiErst { e with bezahlt := some ⟨2026, 10, 21⟩ } ⟨2026, 10, 22⟩ ohneSchonung = some .nein ∧
+    leistungsfreiErst { e with bezahlt := some ⟨2026, 10, 23⟩ } ⟨2026, 10, 22⟩ ohneSchonung = some .ja ∧
+    leistungsfreiErst { e with abschluss := ⟨2026, 10, 8⟩ } ⟨2026, 10, 22⟩ ohneSchonung = some .nein ∧
+    leistungsfreiErst { e with abschluss := ⟨2026, 10, 8⟩ } ⟨2026, 10, 23⟩ ohneSchonung = some .ja ∧
+    leistungsfreiErst { e with aufforderung := none } ⟨2026, 10, 23⟩ ohneSchonung = some .nein ∧
+    ruecktrittsrecht e ⟨2026, 10, 20⟩ = some .nein ∧ ruecktrittsrecht e ⟨2026, 10, 21⟩ = some .ja ∧
+    leistungsfreiErst { e with faellig := ⟨1994, 12, 30⟩ } ⟨2026, 10, 21⟩ ohneSchonung = none ∧
+    ruecktrittsrecht { e with faellig := ⟨1994, 12, 31⟩ } ⟨2026, 10, 21⟩ = some .ja ∧
+    ruecktrittsrecht { e with faellig := ⟨1994, 12, 30⟩ } ⟨2026, 10, 21⟩ = none := by
   decide +kernel
 
-/-- Beispiel (Grenze der Lesart, Issue #25): Wird die Erstprämie erst nach Ablauf der drei Monate gezahlt
-    (hier am 10. April 2026, ohne dass das Modell eine Aufforderung oder Annahme kennt), bleibt die
-    Fiktion bestehen. Eine Zahlung am 1. April (letzter Tag der Frist) löst sie dagegen nicht aus. Die
-    Zahlung am 2. April ist ein Randeffekt des Modells, keine Aussage des Gesetzes: Es prüft, ob die Prämie am
-    Tag nach Fristablauf (`ende + 1`, `ruecktrittsrecht`, `offenAm`) noch offen ist, und eine Zahlung genau
-    an diesem Tag gilt dort schon als erfolgt, obwohl die Frist da abgelaufen ist. Ob eine Annahme der Zahlung die Fiktion beseitigt, ist nicht modelliert (Vereinbarung
-    nach 3 Ob 503/58, SZ 32/35). -/
-example :
-    let e : Erstpraemie := { abschluss := 0, aufforderung := 0, hingewiesen := true }
-    ruecktrittFiktion (argKalender .offen) { e with gezahltAm := some (tagNr 2026 4 10) } ⟨2026, 1, 1⟩ none (tagNr 2026 6 1) = .ja ∧
-    ruecktrittFiktion (argKalender .offen) { e with gezahltAm := some (tagNr 2026 4 2) } ⟨2026, 1, 1⟩ none (tagNr 2026 6 1) = .nein ∧
-    ruecktrittFiktion (argKalender .offen) { e with gezahltAm := some (tagNr 2026 4 1) } ⟨2026, 1, 1⟩ none (tagNr 2026 6 1) = .nein := by
+/-- **Ohne Polizze keine Folge,** außer es soll keine geben. Kam sie erst am 12. Oktober, sind die 14 Tage seit der Aufforderung am 20. Oktober vorbei, die seit der Polizze wegen des Feiertags erst am 27.; dazwischen ist es offen. Ebenso, wenn die Prämie erst am 12. fällig ist. Ist sie erst im November fällig, verliert man vorher nichts. -/
+theorem versvg_verzug_erste_polizze :
+    let l := fun (e : Erstpraemie) t => leistungsfreiErst e t ohneSchonung
+    let p : Erstpraemie := { ersteBeispiel with polizze := .uebermittelt ⟨2026, 10, 12⟩ }
+    let f : Erstpraemie := { ersteBeispiel with faellig := ⟨2026, 10, 12⟩ }
+    let n : Erstpraemie := { ersteBeispiel with faellig := ⟨2026, 11, 10⟩ }
+    l { ersteBeispiel with polizze := .fehlt } ⟨2026, 11, 20⟩ = some .nein ∧ l { ersteBeispiel with polizze := .ausgeschlossen } ⟨2026, 10, 21⟩ = some .ja ∧
+    ruecktrittsrecht { ersteBeispiel with polizze := .fehlt } ⟨2026, 11, 20⟩ = some .nein ∧
+    l p ⟨2026, 10, 20⟩ = some .nein ∧ l p ⟨2026, 10, 21⟩ = some .offen ∧ l p ⟨2026, 10, 27⟩ = some .offen ∧ l p ⟨2026, 10, 28⟩ = some .ja ∧
+    l f ⟨2026, 10, 21⟩ = some .offen ∧ l f ⟨2026, 10, 28⟩ = some .ja ∧ l { f with polizze := .ausgeschlossen } ⟨2026, 10, 21⟩ = some .offen ∧
+    l n ⟨2026, 11, 10⟩ = some .nein ∧ l n ⟨2026, 11, 11⟩ = some .offen ∧ l n ⟨2026, 11, 24⟩ = some .offen ∧ l n ⟨2026, 11, 25⟩ = some .ja := by
   decide +kernel
 
-/-- Beispiel (freier Endtag): Fälligkeit 9. Februar 2027, Ende am Sonntag, 9. Mai 2027: Die Klage am Montag verhindert die Fiktion, am
-    Dienstag nicht mehr; ohne Klage tritt sie am Montag noch nicht ein, am Dienstag schon. Fälligkeit 26. Dezember 2026, Ende am
-    Karfreitag, 26. März 2027: Klage am Dienstag nach Ostern `offen`, am Mittwoch zu spät. -/
+/-- **Frist endet am Wochenende:** Die Mahnung kam am Samstag, 10. Oktober 2026, die Frist endet am Samstag, 24. Oktober. Der 26. Oktober ist Nationalfeiertag, also kann der Kunde noch am Dienstag zahlen, und ein Schaden bis dahin ist gedeckt. -/
+theorem versvg_verzug_freie_tage :
+    let f : Fristbestimmung := { folgeBeispiel with zugang := ⟨2026, 10, 10⟩ }
+    leistungsfreiFolge f ⟨2026, 10, 25⟩ ohneSchonung = some .nein ∧ leistungsfreiFolge f ⟨2026, 10, 27⟩ ohneSchonung = some .nein ∧
+    leistungsfreiFolge f ⟨2026, 10, 28⟩ ohneSchonung = some .ja ∧ darfKuendigen f ⟨2026, 10, 27⟩ = some .nein ∧
+    darfKuendigen f ⟨2026, 10, 28⟩ = some .ja := by
+  decide +kernel
+
+/-- **Kleiner Rückstand:** 60 Euro bei 600 Euro Jahresprämie schaden nicht, 60,01 Euro schon, und 50 Euro bei 400 Euro auch. Kündigen kann der Versicherer trotzdem. Vor 2002 lag die Grenze bei 800 Schilling. -/
+theorem versvg_verzug_kleiner_rest :
+    klein ⟨2026, 10, 21⟩ 6000 60000 = true ∧ klein ⟨2026, 10, 21⟩ 6001 100000 = false ∧ klein ⟨2026, 10, 21⟩ 5000 40000 = false ∧
+    klein ⟨2026, 10, 21⟩ 5100 50000 = false ∧
+    klein ⟨2001, 12, 31⟩ 80000 800000 = true ∧ klein ⟨2001, 12, 31⟩ 80001 900000 = false ∧ klein ⟨2002, 1, 1⟩ 6001 900000 = false ∧
+    leistungsfreiFolge folgeBeispiel ⟨2026, 10, 21⟩ ⟨false, klein ⟨2026, 10, 21⟩ 6000 60000⟩ = some .nein ∧
+    leistungsfreiFolge folgeBeispiel ⟨2026, 10, 21⟩ ⟨false, klein ⟨2026, 10, 21⟩ 5000 40000⟩ = some .ja ∧
+    darfKuendigen folgeBeispiel ⟨2026, 10, 21⟩ = some .ja := by
+  decide +kernel
+
+/-- **Kündigung nach der Mahnung:** Sie kann schon in der Mahnung stehen. Zahlt der Kunde binnen eines Monats nach, lebt der Vertrag wieder auf, wenn noch nichts passiert ist. Endet der Monat am Sonntag, 22. November 2026, zählt noch der Montag. -/
+theorem versvg_verzug_kuendigung :
+    verbundeneKuendigung folgeBeispiel true ⟨2026, 10, 21⟩ = some .ja ∧ verbundeneKuendigung folgeBeispiel false ⟨2026, 10, 21⟩ = some .nein ∧
+    verbundeneKuendigung folgeBeispiel true ⟨2026, 10, 20⟩ = some .nein ∧
+    verbundeneKuendigung { folgeBeispiel with bezahlt := some ⟨2026, 10, 20⟩ } true ⟨2026, 10, 25⟩ = some .nein ∧
+    verbundeneKuendigung { folgeBeispiel with bezahlt := some ⟨2026, 10, 21⟩ } true ⟨2026, 10, 25⟩ = some .ja ∧
+    verbundeneKuendigung { folgeBeispiel with faellig := ⟨1994, 12, 30⟩ } true ⟨2026, 10, 21⟩ = none ∧
+    kuendigungFaelltWeg ⟨2026, 10, 22⟩ ⟨2026, 11, 23⟩ none = .ja ∧ kuendigungFaelltWeg ⟨2026, 10, 22⟩ ⟨2026, 11, 24⟩ none = .nein ∧
+    kuendigungFaelltWeg ⟨2026, 10, 22⟩ ⟨2026, 11, 10⟩ (some ⟨2026, 11, 11⟩) = .ja ∧
+    kuendigungFaelltWeg ⟨2026, 10, 22⟩ ⟨2026, 11, 10⟩ (some ⟨2026, 11, 10⟩) = .offen ∧
+    kuendigungFaelltWeg ⟨2026, 10, 22⟩ ⟨2026, 11, 10⟩ (some ⟨2026, 11, 9⟩) = .nein := by
+  decide +kernel
+
+/-- **Schweigen als Rücktritt:** Fälligkeit 9. Februar 2027, die drei Monate enden am Sonntag, 9. Mai. Die Klage am Montag verhindert den Rücktritt, am Dienstag nicht mehr. Fälligkeit 26. Dezember 2026: Das Ende fällt auf den Karfreitag, daher ist der Dienstag nach Ostern `offen`. Im Frühjahr 2020 verlängert sich die Frist. Ohne Polizze läuft sie nicht, kam sie später, beginnt sie später. -/
 theorem fiktion_freie_tage :
-    let e : Erstpraemie := { abschluss := 0, aufforderung := 0, hingewiesen := true }
-    ruecktrittFiktion (argKalender .offen) e ⟨2027, 2, 9⟩ (some (tagNr 2027 5 10)) (tagNr 2027 6 1) = .nein ∧
-    ruecktrittFiktion (argKalender .offen) e ⟨2027, 2, 9⟩ (some (tagNr 2027 5 11)) (tagNr 2027 6 1) = .ja ∧
-    ruecktrittFiktion (argKalender .offen) e ⟨2027, 2, 9⟩ none (tagNr 2027 5 10) = .nein ∧
-    ruecktrittFiktion (argKalender .offen) e ⟨2027, 2, 9⟩ none (tagNr 2027 5 11) = .ja ∧
-    ruecktrittFiktion (argKalender .offen) e ⟨2026, 12, 26⟩ (some (tagNr 2027 3 30)) (tagNr 2027 6 1) = .offen ∧
-    ruecktrittFiktion (argKalender .offen) e ⟨2026, 12, 26⟩ (some (tagNr 2027 3 31)) (tagNr 2027 6 1) = .ja := by
+    let e : Erstpraemie := ⟨⟨2027, 2, 9⟩, ⟨2027, 2, 1⟩, .uebermittelt ⟨2027, 2, 9⟩, some ⟨2027, 2, 9⟩, true, none⟩
+    let x : Erstpraemie := ⟨⟨2026, 12, 26⟩, ⟨2026, 12, 20⟩, .ausgeschlossen, some ⟨2026, 12, 26⟩, true, none⟩
+    let c : Erstpraemie := ⟨⟨2020, 1, 10⟩, ⟨2020, 1, 2⟩, .uebermittelt ⟨2020, 1, 10⟩, some ⟨2020, 1, 10⟩, true, none⟩
+    ruecktrittFiktion e (some ⟨2027, 5, 10⟩) false ⟨2027, 6, 1⟩ = some .nein ∧
+    ruecktrittFiktion e (some ⟨2027, 5, 11⟩) false ⟨2027, 6, 1⟩ = some .ja ∧
+    ruecktrittFiktion e none false ⟨2027, 5, 10⟩ = some .nein ∧ ruecktrittFiktion e none false ⟨2027, 5, 11⟩ = some .ja ∧
+    ruecktrittFiktion e none true ⟨2027, 5, 11⟩ = some .nein ∧
+    ruecktrittFiktion { e with polizze := .fehlt } none false ⟨2027, 6, 1⟩ = some .nein ∧
+    ruecktrittFiktion { e with polizze := .uebermittelt ⟨2027, 2, 16⟩ } none false ⟨2027, 5, 18⟩ = some .nein ∧
+    ruecktrittFiktion { e with polizze := .uebermittelt ⟨2027, 2, 16⟩ } none false ⟨2027, 5, 19⟩ = some .ja ∧
+    ruecktrittFiktion { e with bezahlt := some ⟨2027, 5, 11⟩ } none false ⟨2027, 6, 1⟩ = some .ja ∧
+    ruecktrittFiktion { e with bezahlt := some ⟨2027, 5, 10⟩ } none false ⟨2027, 6, 1⟩ = some .nein ∧
+    ruecktrittFiktion { e with aufforderung := some ⟨2027, 4, 30⟩ } none false ⟨2027, 6, 1⟩ = some .offen ∧
+    ruecktrittFiktion { e with aufforderung := some ⟨2027, 4, 25⟩ } none false ⟨2027, 6, 1⟩ = some .ja ∧
+    ruecktrittFiktion { e with aufforderung := none } none false ⟨2027, 6, 1⟩ = some .nein ∧
+    ruecktrittFiktion x (some ⟨2027, 3, 30⟩) false ⟨2027, 6, 1⟩ = some .offen ∧
+    ruecktrittFiktion x (some ⟨2027, 3, 31⟩) false ⟨2027, 6, 1⟩ = some .ja ∧
+    ruecktrittFiktion c (some ⟨2020, 5, 20⟩) false ⟨2020, 7, 1⟩ = some .nein ∧
+    ruecktrittFiktion c (some ⟨2020, 5, 21⟩) false ⟨2020, 7, 1⟩ = some .ja ∧
+    ruecktrittFiktion { e with faellig := ⟨1994, 12, 30⟩ } none false ⟨2027, 6, 1⟩ = none := by
   decide +kernel
 
-/-- Befund (§ 38 Abs 1 Satz 2): Wer die Prämie vor Ablauf der drei Monate gezahlt hat, gilt nicht als
-    zurückgetreten, wohin auch immer das Ende an einem freien Tag rückt. -/
-theorem fiktion_nicht_bei_gezahlter_praemie (kal : Fristkalender) (e : Erstpraemie) (z : Tag) (f : Datum) (k : Option Tag)
-    (h : Tag) (hz : e.gezahltAm = some z) (hle : z ≤ (plusMonate f 3).toTag + 1) :
-    ruecktrittFiktion kal e f k h = .nein := by
-  have hf := ende_frueh_nie_frueher Regel.zivilrecht kal (plusMonate f 3).toTag
-  have hs := ende_frueh_le_spaet Regel.zivilrecht kal (plusMonate f 3).toTag
-  have key : ∀ t, (plusMonate f 3).toTag ≤ t → fiktionBeiEnde e t k h = false := by
-    intro t ht
-    have : e.offenAm (t + 1) = false := by
-      simp [Erstpraemie.offenAm, hz, Nat.not_lt.2 (Nat.le_trans hle (Nat.add_le_add_right ht 1))]
-    simp [fiktionBeiEnde, ruecktrittsrecht, this]
-  simp [ruecktrittFiktion, key _ hf, key _ (Nat.le_trans hf hs), Wertung.ofBool]
+/-- **Ohne Hinweis auf die Folgen** gibt es bei der ersten Prämie weder Rücktritt noch Verlust des Schutzes, für jeden Tag. -/
+theorem erst_ohne_hinweis_folgenlos (e : Erstpraemie) (h : e.hingewiesen = false) (hn : neuesRecht e.faellig = true) (t : Datum)
+    (s : Schonung) (k : Fristkalender) (c : Option Datum) (b : Bool) :
+    ruecktrittsrecht e t k = some .nein ∧ leistungsfreiErst e t s k = some .nein ∧ ruecktrittFiktion e c b t k = some .nein := by
+  refine ⟨by simp [ruecktrittsrecht, Erstpraemie.fristVorbei, h, hn, Wertung.und],
+    by simp [leistungsfreiErst, Erstpraemie.fristVorbei, h, hn, Wertung.und], ?_⟩
+  simp only [ruecktrittFiktion, hn, h]
+  cases e.zahlbarAb <;> simp
 
-/-- Beispiel Folgeprämie: Frist zugegangen am Tag 200, 14 Tage, schriftlich mit Rechtsfolgen; 13 Tage
-    wären unwirksam. Der Versicherungsfall am Tag 220 ist leistungsfrei, Kündigung möglich; das
-    Nachholen am 1. Februar rettet eine Kündigung vom 15. Jänner, wenn kein Versicherungsfall war. -/
-example :
-    let f : Fristbestimmung :=
-      { schriftlich := true, tage := 14, rechtsfolgenAngegeben := true, zugang := 200 }
-    f.wirksam = true ∧ { f with tage := 13 }.wirksam = false ∧
-    leistungsfreiFolge f 220 false = true ∧ leistungsfreiFolge f 214 false = false ∧
-    leistungsfreiFolge f 220 true = false ∧
-    darfKuendigen f 215 = true ∧ darfKuendigen f 210 = false ∧
-    kuendigungFaelltWeg ⟨2026, 1, 15⟩ ⟨2026, 2, 1⟩ none = true ∧
-    kuendigungFaelltWeg ⟨2026, 1, 15⟩ ⟨2026, 2, 16⟩ none = false ∧
-    kuendigungFaelltWeg ⟨2026, 1, 15⟩ ⟨2026, 2, 1⟩ (some (tagNr 2026 1 20)) = false := by
-  decide
+/-- **Ohne Polizze** gibt es bei der ersten Prämie weder Rücktritt noch Verlust des Schutzes, für jeden Tag. -/
+theorem erst_ohne_polizze_folgenlos (e : Erstpraemie) (h : e.polizze = .fehlt) (hn : neuesRecht e.faellig = true) (t : Datum)
+    (s : Schonung) (k : Fristkalender) (c : Option Datum) (b : Bool) :
+    ruecktrittsrecht e t k = some .nein ∧ leistungsfreiErst e t s k = some .nein ∧ ruecktrittFiktion e c b t k = some .nein := by
+  have hz : e.zahlbarAb = none := by simp [Erstpraemie.zahlbarAb, h]
+  have hv : e.fristVorbei t k = .nein := by
+    unfold Erstpraemie.fristVorbei
+    rw [hz]
+    cases e.hingewiesen <;> cases e.fristEnde <;> rfl
+  simp [ruecktrittsrecht, leistungsfreiErst, ruecktrittFiktion, hz, hv, hn, Wertung.und]
 
-/-- Befund (§ 38 Abs 3): Ohne Hinweis auf die Rechtsfolgen in der Aufforderung hat der Versicherer
-    weder ein Rücktrittsrecht noch Leistungsfreiheit bei der Erstprämie. -/
-theorem erst_ohne_hinweis_folgenlos (e : Erstpraemie) (h : e.hingewiesen = false) (t : Tag)
-    (u : Bool) : ruecktrittsrecht e t = false ∧ leistungsfreiErst e t u = false := by
-  simp [ruecktrittsrecht, leistungsfreiErst, h]
+/-- Nach dem Tag der Zahlung ist nichts mehr offen. -/
+theorem nicht_offen_nach_zahlung (z t : Datum) (h : Datum.lt z t = true) : nochOffen (some z) t = .nein := by
+  have h1 : Datum.lt t z = false := by
+    simp only [Datum.lt, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq, Bool.or_eq_false_iff, Bool.and_eq_false_iff, decide_eq_false_iff_not, beq_eq_false_iff_ne] at h ⊢
+    omega
+  have h2 : z ≠ t := by
+    intro he
+    subst he
+    simp [Datum.lt] at h
+  simp [nochOffen, h1, h2]
 
-/-- Befund: Ist die Erstprämie am Tag der Prüfung gezahlt, besteht kein Rücktrittsrecht und der
-    Versicherungsfall an diesem Tag ist gedeckt. -/
-theorem erst_gezahlt_deckung (e : Erstpraemie) (z t : Tag) (hz : e.gezahltAm = some z) (ht : z ≤ t)
-    (u : Bool) : ruecktrittsrecht e t = false ∧ leistungsfreiErst e t u = false := by
-  have : e.offenAm t = false := by simp [Erstpraemie.offenAm, hz, Nat.not_lt.2 ht]
-  simp [ruecktrittsrecht, leistungsfreiErst, this]
+/-- **Wer die erste Prämie vor dem Schaden bezahlt hat, ist geschützt.** -/
+theorem erst_gezahlt_deckung (e : Erstpraemie) (z t : Datum) (hz : e.bezahlt = some z) (ht : Datum.lt z t = true)
+    (hn : neuesRecht e.faellig = true) (s : Schonung) (k : Fristkalender) :
+    ruecktrittsrecht e t k = some .nein ∧ leistungsfreiErst e t s k = some .nein := by
+  have hw : ∀ w : Wertung, w.und .nein = .nein := by intro w; cases w <;> rfl
+  simp [ruecktrittsrecht, leistungsfreiErst, hz, nicht_offen_nach_zahlung z t ht, hn, hw]
 
-/-- Befund (§ 39 Abs 1 Satz 3): Eine unwirksame Fristbestimmung (etwa kürzer als 14 Tage, nicht
-    schriftlich oder ohne Angabe der Rechtsfolgen) löst weder Leistungsfreiheit noch Kündigung aus. -/
-theorem folge_unwirksame_frist_folgenlos (f : Fristbestimmung) (h : f.wirksam = false) (t : Tag)
-    (u : Bool) : leistungsfreiFolge f t u = false ∧ darfKuendigen f t = false := by
-  simp [leistungsfreiFolge, darfKuendigen, h]
+/-- **Wer vor Ablauf der drei Monate bezahlt hat,** muss keinen Rücktritt durch Schweigen fürchten, wohin das Ende an freien Tagen auch rückt. -/
+theorem fiktion_nicht_bei_gezahlter_praemie (e : Erstpraemie) (z ende : Datum) (hz : e.bezahlt = some z) (hle : Datum.le z ende = true)
+    (c : Option Datum) (h : Datum) (k : Fristkalender) : fiktionBeiEnde e c h k ende = .nein := by
+  have hw : ∀ w v : Wertung, (w.und .nein).und v = .nein := by intro w v; cases w <;> cases v <;> rfl
+  simp [fiktionBeiEnde, hz, inFrist, hle, Wertung.nicht, hw]
 
-/-- Befund: Ist die Folgeprämie am Tag `t` gezahlt, tritt Leistungsfreiheit für diesen Tag nicht ein
-    und eine Kündigung ist nicht möglich. -/
-theorem folge_gezahlt_deckung (f : Fristbestimmung) (z t : Tag) (hz : f.gezahltAm = some z)
-    (ht : z ≤ t) (u : Bool) : leistungsfreiFolge f t u = false ∧ darfKuendigen f t = false := by
-  have : f.verzugAm t = false := by simp [Fristbestimmung.verzugAm, hz, Nat.not_lt.2 ht]
-  simp [leistungsfreiFolge, darfKuendigen, this]
+/-- **Eine unwirksame Mahnung bewirkt nichts:** zu früh, zu kurz, nicht schriftlich oder ohne die Folgen. -/
+theorem folge_unwirksame_frist_folgenlos (f : Fristbestimmung) (k : Fristkalender) (h : f.wirksam k = .nein) (hn : neuesRecht f.faellig = true)
+    (t : Datum) (s : Schonung) : leistungsfreiFolge f t s k = some .nein ∧ darfKuendigen f t k = some .nein := by
+  simp [leistungsfreiFolge, darfKuendigen, Fristbestimmung.fristVorbei, h, hn, Wertung.und]
 
-/-- Befund (§ 39 Abs 3 Satz 3): Ist der Versicherungsfall bereits vor der Nachzahlung eingetreten,
-    fallen die Wirkungen der Kündigung nicht weg. -/
-theorem nachholen_nach_versicherungsfall_wirkungslos (bezug nachholung : Datum) (t : Tag)
-    (h : t ≤ nachholung.toTag) : kuendigungFaelltWeg bezug nachholung (some t) = false := by
-  simp [kuendigungFaelltWeg, Nat.not_lt.2 h]
+/-- Wann eine Mahnung wirkt: 14 Tage genügen, 13 nicht; ohne Schriftform oder ohne die Folgen nie; mit zu hohem Betrag offen; als irreführende Sammelmahnung nie. Sie muss nach der Fälligkeit ankommen: Fällig am Samstag, 1. August 2026, ist die Zahlung am Montag noch rechtzeitig, die Mahnung wirkt erst ab Dienstag. -/
+theorem versvg_verzug_mahnung :
+    folgeBeispiel.wirksam = .ja ∧ { folgeBeispiel with tage := 13 }.wirksam = .nein ∧ { folgeBeispiel with schriftlich := false }.wirksam = .nein ∧
+    { folgeBeispiel with rechtsfolgenAngegeben := false }.wirksam = .nein ∧ { folgeBeispiel with betrag := .zuHoch }.wirksam = .offen ∧
+    { folgeBeispiel with betrag := .irrefuehrendeSammelmahnung }.wirksam = .nein ∧
+    { folgeBeispiel with zugang := ⟨2026, 9, 1⟩ }.wirksam = .nein ∧ { folgeBeispiel with zugang := ⟨2026, 9, 2⟩ }.wirksam = .ja ∧
+    { folgeBeispiel with faellig := ⟨2026, 8, 1⟩, zugang := ⟨2026, 8, 3⟩ }.wirksam = .nein ∧
+    { folgeBeispiel with faellig := ⟨2026, 8, 1⟩, zugang := ⟨2026, 8, 4⟩ }.wirksam = .ja ∧
+    leistungsfreiFolge { folgeBeispiel with faellig := ⟨2026, 12, 1⟩, zugang := ⟨2026, 11, 2⟩ } ⟨2026, 11, 20⟩ ohneSchonung = some .nein ∧
+    leistungsfreiFolge folgeBeispiel ⟨2026, 10, 21⟩ ⟨true, false⟩ = some .nein ∧
+    leistungsfreiFolge { folgeBeispiel with faellig := ⟨1994, 12, 30⟩ } ⟨2026, 10, 21⟩ ohneSchonung = none ∧
+    darfKuendigen { folgeBeispiel with faellig := ⟨1994, 12, 30⟩ } ⟨2026, 10, 21⟩ = none := by
+  decide +kernel
+
+/-- **Wer die spätere Prämie vor dem Schaden bezahlt hat, ist geschützt** und kann nicht mehr gekündigt werden. -/
+theorem folge_gezahlt_deckung (f : Fristbestimmung) (z t : Datum) (hz : f.bezahlt = some z) (ht : Datum.lt z t = true)
+    (hn : neuesRecht f.faellig = true) (s : Schonung) (k : Fristkalender) :
+    leistungsfreiFolge f t s k = some .nein ∧ darfKuendigen f t k = some .nein := by
+  have hw : ∀ w : Wertung, w.und .nein = .nein := by intro w; cases w <;> rfl
+  simp [leistungsfreiFolge, darfKuendigen, hz, nicht_offen_nach_zahlung z t ht, hn, hw]
+
+/-- **Ist der Schaden schon vor der Nachzahlung eingetreten,** lebt der Vertrag nicht wieder auf. -/
+theorem nachholen_nach_versicherungsfall_wirkungslos (ab nachzahlung t : Datum) (h : Datum.lt t nachzahlung = true) (k : Fristkalender) :
+    kuendigungFaelltWeg ab nachzahlung (some t) k = .nein := by
+  have hw : ∀ w : Wertung, w.und .nein = .nein := by intro w; cases w <;> rfl
+  have h1 : Datum.lt nachzahlung t = false := by
+    simp only [Datum.lt, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq, Bool.or_eq_false_iff, Bool.and_eq_false_iff, decide_eq_false_iff_not, beq_eq_false_iff_ne] at h ⊢
+    omega
+  have h2 : t ≠ nachzahlung := by
+    intro he
+    subst he
+    simp [Datum.lt] at h
+  simp [kuendigungFaelltWeg, h1, h2, hw]
 
 end AustrianLawLean.VersVG.Praemienverzug

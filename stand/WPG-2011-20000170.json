@@ -31,6 +31,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/WrProstG/Betrieb.lean",
         "AustrianLawLean/WrProstG/Querschnitt.lean"
       ]
     },
@@ -45,6 +46,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/WrProstG/Betrieb.lean",
         "AustrianLawLean/WrProstG/Querschnitt.lean"
       ]
     },
@@ -59,6 +61,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/WrProstG/Betrieb.lean",
         "AustrianLawLean/WrProstG/Querschnitt.lean"
       ]
     },
@@ -73,6 +76,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/WrProstG/Betrieb.lean",
         "AustrianLawLean/WrProstG/Querschnitt.lean",
         "AustrianLawLean/WrProstG/Verfahren.lean"
       ]
@@ -103,8 +107,79 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/WrProstG/Betrieb.lean",
         "AustrianLawLean/WrProstG/Querschnitt.lean",
         "AustrianLawLean/WrProstG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "WPG 2011",
+      "land": "Wien",
+      "gesetzesnummer": "20000170",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40016026",
+      "hash": "sha256:3dd1677c26c126e6f3b8e16fcff51d0ee73ddce714f020621cd361b1d11f66e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WrProstG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "WPG 2011",
+      "land": "Wien",
+      "gesetzesnummer": "20000170",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40016028",
+      "hash": "sha256:595f51cc9d2745efe316adf97a5ec70d055ad4234454314a7db3a02ee47c2de1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WrProstG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "WPG 2011",
+      "land": "Wien",
+      "gesetzesnummer": "20000170",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LWI40016035",
+      "hash": "sha256:4a6cea7558aa075d4c65191f92418af1a19c3c5c552e6f77ca7ee7521b988c4a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WrProstG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "WPG 2011",
+      "land": "Wien",
+      "gesetzesnummer": "20000170",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LWI40016039",
+      "hash": "sha256:b9752b78cb9dd1f29e19102708e7ac5bbcb18fbb9d3002289100a2002ffe9799",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WrProstG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "WPG 2011",
+      "land": "Wien",
+      "gesetzesnummer": "20000170",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LWI40003241",
+      "hash": "sha256:f686604b7621c5e830509a83d54ae867cac0bd789f813aa747d51c98afd6580c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WrProstG/Betrieb.lean"
       ]
     }
   ],
@@ -118,6 +193,14 @@
         "AustrianLawLean/WrProstG/Verfahren.lean"
       ],
       "notiz": "Ra 2024/03/0002, 25.6.2025, ECLI:AT:VWGH:2025:RA2024030002.L08 (Auslegung, nicht Wortlaut)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "WPG 2011 §17",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrProstG/Betrieb.lean"
+      ]
     }
   ]
 }

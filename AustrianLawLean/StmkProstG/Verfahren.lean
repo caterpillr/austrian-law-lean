@@ -74,7 +74,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Nicht modelliert
 
-* § 5 Abs 4 (Überprüfung in Abständen von längstens drei Jahren), § 6 Z 1 und 2 (Eigenberechtigung, Staatsangehörigkeit), § 9, § 10 Abs 2 bis 5 außer der Meldefrist des Abs 2 Z 3 lit a,
+* § 9, § 10 Abs 2 bis 5 außer der Meldefrist des Abs 2 Z 3 lit a,
   § 11 Abs 3 und 4 (Verständigung, Zwang), § 15 Abs 1 und 2 (siehe `StmkProstG.Querschnitt`), § 16 Abs 1 und 2
   (anhängige Verfahren, alte Genehmigungen nach einer ortspolizeilichen Verordnung) und § 16a.
 

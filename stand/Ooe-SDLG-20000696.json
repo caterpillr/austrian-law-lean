@@ -44,6 +44,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/OoeProstG/Betrieb.lean",
         "AustrianLawLean/OoeProstG/Querschnitt.lean"
       ]
     },
@@ -58,6 +59,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/OoeProstG/Betrieb.lean",
         "AustrianLawLean/OoeProstG/Querschnitt.lean"
       ]
     },
@@ -72,6 +74,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/OoeProstG/Betrieb.lean",
         "AustrianLawLean/OoeProstG/Querschnitt.lean"
       ]
     },
@@ -100,6 +103,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/OoeProstG/Betrieb.lean",
         "AustrianLawLean/OoeProstG/Querschnitt.lean"
       ]
     },
@@ -114,6 +118,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/OoeProstG/Betrieb.lean",
         "AustrianLawLean/OoeProstG/Querschnitt.lean",
         "AustrianLawLean/OoeProstG/Verfahren.lean"
       ]
@@ -129,6 +134,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/OoeProstG/Betrieb.lean",
         "AustrianLawLean/OoeProstG/Querschnitt.lean"
       ]
     },
@@ -173,6 +179,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/OoeProstG/Betrieb.lean",
         "AustrianLawLean/OoeProstG/Querschnitt.lean",
         "AustrianLawLean/OoeProstG/Verfahren.lean"
       ]
@@ -204,6 +211,34 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/OoeProstG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SDLG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000696",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LOO40012555",
+      "hash": "sha256:6da55ab3a00dc37578739e2179e0c393e249561f0ffbaccaf80c38c258d1fa20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeProstG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SDLG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000696",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LOO40012556",
+      "hash": "sha256:9722b90f90c1050eeb1acad855abd9d9b54b49f6530552066cc2e9958f481efb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeProstG/Betrieb.lean"
       ]
     }
   ]
