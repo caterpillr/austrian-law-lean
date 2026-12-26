@@ -18,7 +18,7 @@ Die Bestimmungen (Dokumentnummern `LNO…`):
   und ab dem 1.1.2030 sodann wieder 10 %. Kassenkredite dürfen nicht zur Bedeckung von Investitionsmaßnahmen verwendet werden.“
 * **§ 126 Abs 6 und 15** (`LNO40085308`): „§ 79 Abs. 1a tritt mit Ablauf des 31. Dezember 2026 außer Kraft.“ und „§ 79 Abs. 1a
   in der Fassung des Landesgesetzes LGBl. Nr. 10/2026 tritt am 1. Jänner 2025 in Kraft.“ Für den 2. Jänner 2027 führt das RIS
-  zwei Fassungen des § 79: eine ohne Abs 1a (`LNO40055284`, ab 1. Jänner 2027) und die mit Abs 1a (`LNO40085260`).
+  zwei Fassungen des § 79: eine ohne Abs 1a (ab 1. Jänner 2027) und die mit Abs 1a (`LNO40085260`).
 * **§ 69d Abs 2** (`LNO40085246`): „Fremdwährungsfinanzierungen sind unzulässig.“
 * **§ 73 Abs 6 und § 83 Abs 6:** „Für die Dauer außergewöhnlicher Verhältnisse (§ 44 Abs. 4) kann von der Frist zur Vorlage an den
   Gemeinderat abgewichen werden.“ Das Modell kennt diese Ausnahme nicht.
