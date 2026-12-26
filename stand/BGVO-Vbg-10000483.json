@@ -1,0 +1,71 @@
+{
+  "gesetzesnummer": "10000483",
+  "indizes": [],
+  "normen": [
+    {
+      "kurz": "BGVO-Vbg",
+      "gesetzesnummer": "10000483",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12007232",
+      "hash": "sha256:ac78e343823d4fbca03f4f4987c5eb7bf541bc0c916cb90501781aa2d8890441",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    },
+    {
+      "kurz": "BGVO-Vbg",
+      "gesetzesnummer": "10000483",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40188446",
+      "hash": "sha256:bd28443b71458bf224077ba24e4b4153267485c55b8ec76783b38553975b55ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    },
+    {
+      "kurz": "BGVO-Vbg",
+      "gesetzesnummer": "10000483",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12007234",
+      "hash": "sha256:90c1695fad44d75632bc015a649be28e1d8b000b16428cb3da97fd78df3f4c0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    },
+    {
+      "kurz": "BGVO-Vbg",
+      "gesetzesnummer": "10000483",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12007235",
+      "hash": "sha256:ee92146b55b69f7b48fc538b62acd00e462a62586d3b4a1232392b65d0fd7468",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    },
+    {
+      "kurz": "BGVO-Vbg",
+      "gesetzesnummer": "10000483",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12007236",
+      "hash": "sha256:8a6237cb5bdb67ddebe081278e4f61ac5ae4f47a1a4a8ec415330debc5dcad28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    }
+  ]
+}

@@ -1131,7 +1131,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ABGB/Schenkungsanrechnung.lean",
-        "AustrianLawLean/Faelle/SchenkungVorDemTod.lean"
+        "AustrianLawLean/Faelle/SchenkungVorDemTod.lean",
+        "AustrianLawLean/ABGB/Erbverzicht.lean"
       ]
     },
     {
@@ -1183,7 +1184,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ABGB/Nachbarrecht.lean"
+        "AustrianLawLean/ABGB/Nachbarrecht.lean",
+        "site/gerichte.md"
       ]
     },
     {
@@ -3259,7 +3261,8 @@
       "dateien": [
         "AustrianLawLean/ABGB/Verjaehrung.lean",
         "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
-        "AustrianLawLean/Faelle/Geldboerse.lean"
+        "AustrianLawLean/Faelle/Geldboerse.lean",
+        "AustrianLawLean/GesAusG/Abfindung.lean"
       ]
     },
     {
@@ -17383,7 +17386,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/ABGB/NovellenartikelUebergang.lean"
+        "AustrianLawLean/ABGB/NovellenartikelUebergang.lean",
+        "site/gerichte.md"
       ],
       "notiz": "Art. III (BGBl. I Nr. 91/2003), Z 1 bis 4 modelliert; Hash von Hand aus der Gesamtfassung (die Artikelnummer ist dort nicht eindeutig, `--hash-nachtragen` und `--hash-pruefen` finden den Artikel nicht)"
     },

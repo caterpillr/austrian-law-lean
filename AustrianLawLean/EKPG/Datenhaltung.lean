@@ -147,7 +147,7 @@ gesondert abgefragt; das Modul trifft dazu keine Aussage über den ABGB-Begriff 
 * @nicht-modelliert 20012320/p13/abs2: Wahlrecht zwischen Papierpass und eEKP für bereits geborene Kinder an einem durch Verordnung festgelegten Tag und fehlender Anspruch auf Übertragung der Daten: Die Verordnung wurde nicht gesucht, der Tag ist nicht bekannt.
 * Gesamtverträge der Krankenfürsorgeeinrichtungen im Einzelnen, mehrfache Krankenversicherung (§ 3 Abs 1 Z 1).
 * Der Inhalt der Anlagen 1 bis 3 (besondere Befunde, Daten an das Kompetenzzentrum KBG).
-* Rechte nach § 8 (Auskunft, Sperre, Erinnerung) und Nicht-Diskriminierung (§ 10), Umsetzung (§ 11): nicht untersucht, nicht beansprucht.
+* Rechte nach § 8 (Auskunft, Sperre, Erinnerung), Umsetzung (§ 11): nicht untersucht, nicht beansprucht; zur Sperre nach § 10 Abs 2 siehe `EKPG/Geltung.lean`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

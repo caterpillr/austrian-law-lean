@@ -17,7 +17,8 @@
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
         "AustrianLawLean/Faelle/Werkstattverkauf.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
-        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean",
+        "AustrianLawLean/AVRAG/Dienstzettel.lean"
       ],
       "historisch": [
         "NOR40142985"

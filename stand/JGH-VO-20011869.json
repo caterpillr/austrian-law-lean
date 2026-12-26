@@ -1,0 +1,19 @@
+{
+  "gesetzesnummer": "20011869",
+  "indizes": [],
+  "normen": [
+    {
+      "kurz": "JGH-VO",
+      "gesetzesnummer": "20011869",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40243356",
+      "hash": "sha256:8d9c8c51e4b03fb535cf0bfaa2cbd865f1e2ed51dd7cf2ece0ad24d6f3136351",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    }
+  ]
+}

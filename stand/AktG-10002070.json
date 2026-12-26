@@ -167,7 +167,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/AktG/Grundzuege.lean"
+        "AustrianLawLean/AktG/Grundzuege.lean",
+        "AustrianLawLean/GesAusG/Voraussetzungen.lean"
       ]
     },
     {
@@ -2706,7 +2707,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/AktG/Anfechtung195.lean"
+        "AustrianLawLean/AktG/Anfechtung195.lean",
+        "AustrianLawLean/GesAusG/Abfindung.lean"
       ]
     },
     {

@@ -119,6 +119,16 @@ open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist inFristMitHemmung nach_
 
 /-! ## Einvernehmliche Scheidung (§ 55a) -/
 
+/-- § 55a Abs 2: Die Vereinbarung über die Scheidungsfolgen ist dem Gericht schriftlich vorzulegen oder vor Gericht zu
+    schließen. -/
+def vereinbarungFormgerecht (schriftlichVorgelegt vorGerichtGeschlossen : Bool) : Bool :=
+  schriftlichVorgelegt || vorGerichtGeschlossen
+
+/-- **Befund:** Ein bloß mündliches Einvernehmen außerhalb des Gerichts genügt für die einvernehmliche Scheidung nicht. -/
+theorem scheidungsvereinbarung_form :
+    vereinbarungFormgerecht false false = false ∧ vereinbarungFormgerecht true false = true ∧
+    vereinbarungFormgerecht false true = true := by decide
+
 /-- Welche Gegenstände die schriftliche Vereinbarung nach § 55a Abs 2 EheG schon regelt. Ein Feld ist
     `true`, wenn die Vereinbarung den Gegenstand regelt **oder** darüber schon eine rechtskräftige
     gerichtliche Entscheidung vorliegt (Abs 3 Satz 1). -/

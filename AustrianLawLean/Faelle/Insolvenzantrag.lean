@@ -142,13 +142,13 @@ def ersichtlich : Eigenkapitalersatz.Erkennbarkeit := ⟨true, false, false⟩
     erkennbar gewesen, wäre auch Noras Darlehen nicht Eigenkapital ersetzend. -/
 theorem darlehen :
     Eigenkapitalersatz.ersetzend .kapitalgesellschaft ⟨false, 500, false⟩ (.geld 730) false lageApril
-      ersichtlich = true ∧
+      ersichtlich none = true ∧
     Eigenkapitalersatz.ersetzend .kapitalgesellschaft ⟨false, 20, false⟩ (.geld 730) false lageApril
-      ersichtlich = false ∧
+      ersichtlich none = false ∧
     Eigenkapitalersatz.ersetzend .kapitalgesellschaft ⟨false, 500, false⟩ (.geld 30) false lageApril
-      ersichtlich = false ∧
+      ersichtlich none = false ∧
     Eigenkapitalersatz.ersetzend .kapitalgesellschaft ⟨false, 500, false⟩ (.geld 730) false lageApril
-      ⟨false, false, false⟩ = false := by
+      ⟨false, false, false⟩ none = false := by
   decide
 
 /-- Teil 3a: Nora kann ihr Darlehen von 20 000 Euro nicht zurückfordern, solange die Gesellschaft nicht

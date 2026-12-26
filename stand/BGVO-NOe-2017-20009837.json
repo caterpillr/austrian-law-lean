@@ -1,0 +1,19 @@
+{
+  "gesetzesnummer": "20009837",
+  "indizes": [],
+  "normen": [
+    {
+      "kurz": "BGVO-NOe-2017",
+      "gesetzesnummer": "20009837",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40191664",
+      "hash": "sha256:8babf2e2d6488589793bbe9baf7f3a583bb88fb08bf67c4d6ba09cf8a48b2c24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    }
+  ]
+}

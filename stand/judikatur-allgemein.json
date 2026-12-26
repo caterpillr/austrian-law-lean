@@ -18,6 +18,18 @@
       ]
     },
     {
+      "gesichtet": [
+        "JFR_09879695_12G00013_01@2026-12-26",
+        "JFR_20180627_17G00030_01@2026-12-26"
+      ],
+      "norm": "Gesellschafter-AusschlussG",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GesAusG/Voraussetzungen.lean"
+      ],
+      "notiz": "Kürzel des VfGH; „GesAusG“ findet dort nichts"
+    },
+    {
       "norm": "LStG Vlbg 2013 §43",
       "gericht": "Lvwg",
       "dateien": [

@@ -18,7 +18,8 @@
         "AustrianLawLean/Fragen/Zivilprozess.lean",
         "AustrianLawLean/ZPO/Anwaltspflicht27.lean",
         "AustrianLawLean/ZPO/Verfahrensgang.lean",
-        "AustrianLawLean/ZPO/Verfahrenshilfe.lean"
+        "AustrianLawLean/ZPO/Verfahrenshilfe.lean",
+        "site/gerichte.md"
       ]
     },
     {
@@ -51,7 +52,8 @@
         "AustrianLawLean/EO/Sicherstellung370.lean",
         "AustrianLawLean/Faelle/Werklohnklage.lean",
         "AustrianLawLean/ZPO/Verfahrensgang.lean",
-        "AustrianLawLean/ZPO/Zahlungsbefehl244.lean"
+        "AustrianLawLean/ZPO/Zahlungsbefehl244.lean",
+        "site/gerichte.md"
       ],
       "notiz": "Abs 1 und 2"
     },
@@ -68,7 +70,8 @@
         "AustrianLawLean/Faelle/Werklohnklage.lean",
         "AustrianLawLean/ZPO/Notfristen464.lean",
         "AustrianLawLean/ZPO/Verfahrensgang.lean",
-        "AustrianLawLean/ZPO/Zahlungsbefehl244.lean"
+        "AustrianLawLean/ZPO/Zahlungsbefehl244.lean",
+        "site/gerichte.md"
       ]
     },
     {
@@ -684,7 +687,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/ZPO/Prozessvertretung.lean"
+        "AustrianLawLean/ZPO/Prozessvertretung.lean",
+        "site/gerichte.md"
       ]
     },
     {
@@ -3021,7 +3025,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/ZPO/Klage226.lean"
+        "AustrianLawLean/ZPO/Klage226.lean",
+        "site/gerichte.md"
       ]
     },
     {
@@ -5513,7 +5518,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-18",
       "dateien": [
-        "AustrianLawLean/ZPO/Bezirksgericht431.lean"
+        "AustrianLawLean/ZPO/Bezirksgericht431.lean",
+        "AustrianLawLean/Formvorschriften/Protokollanbringen.lean"
       ]
     },
     {
@@ -5695,7 +5701,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-18",
       "dateien": [
-        "AustrianLawLean/ZPO/Besitzstoerung454.lean"
+        "AustrianLawLean/ZPO/Besitzstoerung454.lean",
+        "site/gerichte.md"
       ]
     },
     {
@@ -5825,7 +5832,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-18",
       "dateien": [
-        "AustrianLawLean/ZPO/Berufung461.lean"
+        "AustrianLawLean/ZPO/Berufung461.lean",
+        "AustrianLawLean/Formvorschriften/Protokollanbringen.lean"
       ]
     },
     {
@@ -6542,7 +6550,8 @@
       "hash_stand": "2026-12-19",
       "dateien": [
         "AustrianLawLean/EO/Verfuegungsrekurs402.lean",
-        "AustrianLawLean/ZPO/Rekurs514.lean"
+        "AustrianLawLean/ZPO/Rekurs514.lean",
+        "AustrianLawLean/Formvorschriften/Protokollanbringen.lean"
       ]
     },
     {

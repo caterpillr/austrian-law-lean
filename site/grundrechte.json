@@ -119,6 +119,7 @@
   "BVG/Vergabe.lean": "Kompetenzverteilung (Titel: Vergabe von Aufträgen, Art 14b B-VG)",
   "BVG/VerwaltungsgerichteOrganisation.lean": "Staatsorganisation (Titel: Organisation der Verwaltungsgerichte, Art 135, 135a und 136 B-VG)",
   "BVG/VerwaltungsgerichteRechtsschutz.lean": "Rechtsschutz (Titel: Verwaltungsgerichte, Beschwerde, Revision und Fristsetzung, Art 129, 132 und 133 B-VG)",
+  "BVG/Verwaltungsgerichtszustaendigkeit.lean": "Rechtsschutz (Titel: Welches Verwaltungsgericht: die Regel des Art 131 Abs 1 bis 3 B-VG)",
   "BVG/Vollziehung.lean": "Vollziehung und Haftung (Titel: Privatwirtschaft, oberste Organe, Dienstrecht, Amtshilfe, Amtshaftung, Art 17, 19, 21, 22, 23 B-VG)",
   "EMRK/EingriffAblauf.lean": "Darstellung der Eingriffsprüfung von EMRK/Eingriff.lean als Diagramm, ohne eigene Bestimmung (Titel: Die Eingriffsprüfung als Diagramm)",
   "EMRK/Garantien.lean": "Hilfsmodul für Kataloge von Garantien (Titel: Katalog von Garantien)"

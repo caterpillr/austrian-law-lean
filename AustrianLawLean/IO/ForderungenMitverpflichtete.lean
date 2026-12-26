@@ -48,7 +48,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 14 4/44, § 15 1/10, 
 * Wie geschätzt wird (§ 14 Abs 1, § 15 Abs 2) und welcher Wechselkurs gilt. Ob ein Anspruch überhaupt anzumelden ist (RS0064079).
 * Einlösung der Forderung durch Mitverpflichtete (§ 17 Abs 3, § 1422 ABGB). Der Umfang des Rückgriffs: `ABGB.Solidarschuld`.
 * Zahlungen des Schuldners selbst nach der Eröffnung und Zinsen ab der Eröffnung (§ 58).
-* Die Voraussetzungen des § 16 EKEG.
+* Die Voraussetzungen des § 16 EKEG rechnet `EKEG.Sicherheiten`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

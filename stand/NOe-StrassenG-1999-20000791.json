@@ -47,6 +47,65 @@
         "AustrianLawLean/NOeStrG/Enteignung.lean"
       ],
       "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ StraßenG 1999",
+      "gesetzesnummer": "20000791",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40014565",
+      "hash": "sha256:b554dbc4172386d923298f5f1484eada7fe146041d21d0af017f7d18bb176a46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeStrG/Anrainer.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ StraßenG 1999",
+      "gesetzesnummer": "20000791",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LNO40082843",
+      "hash": "sha256:f69dac715b03653dfc0c55ce7e1793a7b5093020cb1a4a01e252faf65dfe50c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeStrG/Anrainer.lean"
+      ],
+      "land": "Niederösterreich",
+      "historisch": [
+        "LNO40007532"
+      ]
+    },
+    {
+      "kurz": "NÖ StraßenG 1999",
+      "gesetzesnummer": "20000791",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LNO40007544",
+      "hash": "sha256:94acb6b200fa004338e25aa9ea2bea2c3c0af831601a2dfe13720088f4f0904c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeStrG/Anrainer.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ StraßenG 1999",
+      "gesetzesnummer": "20000791",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LNO40007556",
+      "hash": "sha256:f1252b8715e9717f748d3776328c6c12b70b799a9f9caba9eaa3bbc92dc44fbc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeStrG/Anrainer.lean"
+      ],
+      "land": "Niederösterreich"
     }
   ]
 }
