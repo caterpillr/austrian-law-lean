@@ -52,25 +52,26 @@ Abgefragt am 26. Dezember 2026 (`ris.py judikatur "VeranstaltungsG Stmk 2012"`, 
 
 ## Befunde
 
-* **Eine wesentliche Änderung ohne Bewilligung wird bestraft, nicht untersagt** (`aenderung_nicht_untersagbar`, `aenderung_ist_strafbar`).
+* **Eine wesentliche Änderung ohne Bewilligung wird beim Verfügungsberechtigten bestraft, nicht untersagt** (`aenderung_ist_strafbar`;
+  `aenderung_nicht_untersagbar` ist ausgewiesen).
 * **Eine Bewilligung nach diesem Gesetz erlischt nach § 22 Abs 2 durch Fristablauf oder Verzicht,** nicht durch den Tod des Inhabers
   (für alte Betriebsstätten kommt § 31 Abs 3 Z 2 dazu)
-  (`stmk_staette_erloeschen`); die Veranstalterberechtigung dagegen auch durch Tod (`stmk_veranstaltung_erloeschen`).
-* **Die Lärmwerte sind nur eine Untergrenze für das Urteil ‚unzumutbar‘:** Darunter ist nichts entschieden
+  (`stmk_staette_erloeschen`, ausgewiesen); die Veranstalterberechtigung dagegen auch durch Tod (`stmk_veranstaltung_erloeschen`).
+* **Die Lärmwerte für Motorsportanlagen sind nur eine Untergrenze für das Urteil ‚unzumutbar‘:** Darunter ist nichts entschieden
   (`laerm_darunter_offen`).
 * **Die Mängelkette ist zweistufig:** Erst nach Fristablauf (oder bei unmittelbarer Gefahr) wird abgebrochen
   (`abbruch_beispiele`).
 
 ## Annahmen und Lesarten
 
-1. **§ 16 Abs 2:** Pegel in Zehnteln eines Dezibels; ‚überschritten‘ heißt echt größer. Z 4: häufiger als 19-mal heißt
+1. **§ 16 Abs 2:** gilt nur für Motorsportanlagen (Überschrift des § 16); für andere Stätten gibt das Modell `offen`. Pegel in Zehnteln eines Dezibels; ‚überschritten‘ heißt echt größer. Z 4: häufiger als 19-mal heißt
    mindestens zwanzigmal über 99 dB. Unterhalb aller Werte ist die Zumutbarkeit nach § 15 Abs 7 und § 16 Abs 1 zu prüfen
    (`offen`).
 2. **§ 18 Abs 2 und 3:** ‚insbesondere‘ in Abs 2: Trifft weder Z 1 noch Z 2 zu und liegt kein gleichartiger Ersatz vor, ist
    `offen`; Abs 3 (‚jedenfalls‘) betrifft den Ersatz selbst und geht Abs 2 Z 2 vor, nicht aber den nicht umfassten
    Veranstaltungstagen der Z 1 (dann `offen`).
 3. **§ 20 Abs 1:** Die Frist der Bewilligung (höchstens zehn Jahre) ist die Eingabe; das Modell begrenzt nur.
-4. **§ 16 Abs 4 und § 17 Abs 2:** ‚Innerhalb von‘ vier bzw. zwei Monaten endet am entsprechenden Monatsende; ob ein freier
+4. **§ 16 Abs 4 und § 17 Abs 2:** ‚Innerhalb von‘ vier bzw. zwei Monaten endet am entsprechenden Monatstag (§ 32 Abs 2 AVG; 30. Juni: 30. Oktober); ob ein freier
    letzter Tag nach § 33 Abs 2 AVG verschiebt, ist offen (beide Enden gerechnet).
 5. **§ 29:** Nach Abs 3 fließt die Geldstrafe der Gemeinde der Begehung zu, wenn sie für Meldung, Anzeige oder Bewilligung der
    Veranstaltung oder Betriebsstätte im eigenen Wirkungsbereich zuständig ist; Ersatzfreiheitsstrafe höchstens zwei Wochen nach § 16 Abs 2 VStG,
@@ -81,7 +82,8 @@ Abgefragt am 26. Dezember 2026 (`ris.py judikatur "VeranstaltungsG Stmk 2012"`, 
 * § 19 (Pflichten des Inhabers).
 * § 14 Abs 1 bis 3, 7 bis 9 (Befugnisse, Zwangsgewalt, Kennzeichnung), § 15 (Bewilligung der Stätte, teilweise in
   `StmkVAG.Verfahren`), § 16 Abs 1, 3 und 5.
-* § 21 Abs 1 bis 3, 6, § 22 Abs 1 und 4, § 23 bis § 28, § 30, § 31 Abs 1, 2, 4 Z 1, 5.
+* § 21 Abs 1 bis 3, 6 (§ 21 Abs 3 nennt die ‚Verständigung nach § 20 Abs. 4‘, die unverzügliche Verständigung steht in § 20
+  Abs 3; der Verweis ist ungeklärt, die Fassungsgeschichte nicht geprüft), § 22 Abs 1 und 4, § 23 bis § 28, § 30, § 31 Abs 1, 2, 4 Z 1, 5.
 * § 29 Abs 1 Z 2 bis 16 außer Z 15 im Einzelnen (nur als vollendete Übertretung).
 
 Keine Rechtsauskunft. Siehe README.
@@ -133,6 +135,11 @@ Bewilligungsvoraussetzungen wegfallen. -/
 def entziehungZwingend (untersagungsgrund voraussetzungenWeg : Wertung) (tag : Datum) : Option Wertung :=
   if gilt inKraft2014 tag then some (Wertung.oder untersagungsgrund voraussetzungenWeg) else none
 
+theorem entziehung_beispiele :
+    entziehungZwingend .ja .nein ⟨2026, 6, 1⟩ = some .ja ∧ entziehungZwingend .nein .nein ⟨2026, 6, 1⟩ = some .nein ∧
+      entziehungZwingend .offen .nein ⟨2026, 6, 1⟩ = some .offen ∧ entziehungZwingend .ja .ja ⟨2013, 12, 31⟩ = none := by
+  decide
+
 /-- Ereignisse bei der Stättenbewilligung (§ 22 Abs 2). -/
 structure StaettenEreignisse where
   fristAbgelaufen : Bool
@@ -144,7 +151,7 @@ structure StaettenEreignisse where
 def staettenberechtigungErloschen (e : StaettenEreignisse) (tag : Datum) : Option Bool :=
   if gilt inKraft2014 tag then some (e.fristAbgelaufen || e.verzichtWirksam) else none
 
-/-- § 22 Abs 1 und 2: Das Ende des Inhabers ändert nichts. -/
+/-- § 22 Abs 1 und 2: Das Ende des Inhabers ändert nichts (ausgewiesen: die Funktion liest das Feld nicht). -/
 theorem stmk_staette_erloeschen (e : StaettenEreignisse) (b : Bool) (tag : Datum) :
     staettenberechtigungErloschen { e with inhaberEndet := b } tag = staettenberechtigungErloschen e tag := by
   rfl
@@ -211,22 +218,27 @@ structure Messung where
   /-- Zahl der Überschreitungen von 99 dB zur Tageszeit. -/
   ueber99Tags : Nat
 
-/-- § 16 Abs 2 Z 1 bis 4: Wird ein Wert überschritten, ist die Belästigung jedenfalls unzumutbar (`ja`); sonst ist offen
-(Abs 1 und § 15 Abs 7). `none` vor dem 1. November 2012. -/
-def laermUnzumutbar (m : Messung) (tag : Datum) : Option Wertung :=
+/-- § 16 Abs 2 Z 1 bis 4 (‚Besondere Bestimmungen für Motorsportanlagen‘): Wird bei einer Motorsportanlage ein Wert
+überschritten, ist die Belästigung jedenfalls unzumutbar (`ja`); sonst, und für andere Stätten, ist offen (Abs 1 und § 15 Abs 7).
+`none` vor dem 1. November 2012. -/
+def laermUnzumutbar (motorsportanlage : Bool) (m : Messung) (tag : Datum) : Option Wertung :=
   if gilt inKraft2012 tag then
-    some (if 650 < m.jahresmittelTag || 1150 < m.maximal || 800 < m.mittel24h || decide (19 < m.ueber99Tags) then .ja else .offen)
+    some (if motorsportanlage && (650 < m.jahresmittelTag || 1150 < m.maximal || 800 < m.mittel24h || decide (19 < m.ueber99Tags))
+      then .ja else .offen)
   else none
 
 theorem laerm_grenzen :
-    laermUnzumutbar ⟨650, 1150, 800, 19⟩ ⟨2026, 6, 1⟩ = some .offen ∧ laermUnzumutbar ⟨651, 0, 0, 0⟩ ⟨2026, 6, 1⟩ = some .ja ∧
-      laermUnzumutbar ⟨0, 1151, 0, 0⟩ ⟨2026, 6, 1⟩ = some .ja ∧ laermUnzumutbar ⟨0, 0, 801, 0⟩ ⟨2026, 6, 1⟩ = some .ja ∧
-      laermUnzumutbar ⟨0, 0, 0, 20⟩ ⟨2026, 6, 1⟩ = some .ja ∧ laermUnzumutbar ⟨0, 0, 0, 0⟩ ⟨2012, 10, 31⟩ = none := by
+    laermUnzumutbar true ⟨650, 1150, 800, 19⟩ ⟨2026, 6, 1⟩ = some .offen ∧
+      laermUnzumutbar true ⟨651, 0, 0, 0⟩ ⟨2026, 6, 1⟩ = some .ja ∧ laermUnzumutbar true ⟨0, 1151, 0, 0⟩ ⟨2026, 6, 1⟩ = some .ja ∧
+      laermUnzumutbar true ⟨0, 0, 801, 0⟩ ⟨2026, 6, 1⟩ = some .ja ∧ laermUnzumutbar true ⟨0, 0, 0, 20⟩ ⟨2026, 6, 1⟩ = some .ja ∧
+      laermUnzumutbar false ⟨660, 0, 0, 0⟩ ⟨2026, 6, 1⟩ = some .offen ∧
+      laermUnzumutbar true ⟨0, 0, 0, 0⟩ ⟨2012, 10, 31⟩ = none := by
   decide
 
 /-- § 16 Abs 2: Unterhalb der Werte sagt Abs 2 nichts. -/
-theorem laerm_darunter_offen (m : Messung) (tag : Datum) (h : gilt inKraft2012 tag = true) (h1 : m.jahresmittelTag ≤ 650)
-    (h2 : m.maximal ≤ 1150) (h3 : m.mittel24h ≤ 800) (h4 : m.ueber99Tags ≤ 19) : laermUnzumutbar m tag = some .offen := by
+theorem laerm_darunter_offen (anlage : Bool) (m : Messung) (tag : Datum) (h : gilt inKraft2012 tag = true)
+    (h1 : m.jahresmittelTag ≤ 650) (h2 : m.maximal ≤ 1150) (h3 : m.mittel24h ≤ 800) (h4 : m.ueber99Tags ≤ 19) :
+    laermUnzumutbar anlage m tag = some .offen := by
   simp [laermUnzumutbar, h, Nat.not_lt.2 h1, Nat.not_lt.2 h2, Nat.not_lt.2 h3, Nat.not_lt.2 h4]
 
 /-- § 16 Abs 4: Der Bericht ist innerhalb von vier Monaten nach Ablauf des Betriebsjahres vorzulegen. Ob ein freier letzter Tag
@@ -365,27 +377,32 @@ strafbare Tat (§ 22 Abs 1 VStG: nicht nach diesem Gesetz). `none` vor dem
 def strafnorm (vollendet gerichtlichStrafbar : Bool) (tag : Datum) : Option Sanktion :=
   if gilt inKraft2014 tag then some (if vollendet && !gerichtlichStrafbar then .strafe 1500000 else .keine) else none
 
-/-- § 29 Abs 1 Z 15: Wesentliche Änderungen ohne Bewilligung nach § 18 sind eine Übertretung. -/
-def aenderungOhneBewilligungStraf (wesentlich : Wertung) (bewilligt gerichtlichStrafbar : Bool) (tag : Datum) : Option (Option Sanktion) :=
+/-- § 29 Abs 1 Z 15: Wer ‚als Verfügungsberechtigte/Verfügungsberechtigter über eine bewilligte Veranstaltungsstätte‘ wesentliche
+Änderungen ohne Bewilligung nach § 18 vornimmt, begeht eine Übertretung. Für andere Personen erfasst Z 15 die Tat nicht; eine
+Verantwortung nach anderen Regeln prüft das Modell nicht (innerer Wert `none`, offen). -/
+def aenderungOhneBewilligungStraf (verfuegungsberechtigt : Bool) (wesentlich : Wertung) (bewilligt gerichtlichStrafbar : Bool)
+    (tag : Datum) : Option (Option Sanktion) :=
   if gilt inKraft2014 tag then
     some (if bewilligt || gerichtlichStrafbar then some .keine else match wesentlich with
-      | .ja => strafnorm true gerichtlichStrafbar tag
+      | .ja => if verfuegungsberechtigt then strafnorm true gerichtlichStrafbar tag else none
       | .nein => some .keine
       | .offen => none)
   else none
 
-/-- § 14 Abs 4 (LVwG Steiermark 43.19-6636/2022-21): Die unbewilligte Änderung ist kein Untersagungsgrund. -/
+/-- § 14 Abs 4 (LVwG Steiermark 43.19-6636/2022-21): Die unbewilligte Änderung ist kein Untersagungsgrund
+(ausgewiesen: die Funktion liest das Feld nicht). -/
 theorem aenderung_nicht_untersagbar (u : Untersagung) (b : Bool) (tag : Datum) :
     untersagungPflicht { u with unbewilligteAenderung := b } tag = untersagungPflicht u tag := by
   rfl
 
-/-- § 29 Abs 1 Z 15: Die unbewilligte wesentliche Änderung ist eine Übertretung. -/
+/-- § 29 Abs 1 Z 15: Die unbewilligte wesentliche Änderung durch den Verfügungsberechtigten ist eine Übertretung. -/
 theorem aenderung_ist_strafbar :
-    aenderungOhneBewilligungStraf .ja false false ⟨2026, 6, 1⟩ = some (some (.strafe 1500000)) ∧
-      aenderungOhneBewilligungStraf .ja true false ⟨2026, 6, 1⟩ = some (some .keine) ∧
-      aenderungOhneBewilligungStraf .ja false true ⟨2026, 6, 1⟩ = some (some .keine) ∧
-      aenderungOhneBewilligungStraf .offen false false ⟨2026, 6, 1⟩ = some none ∧
-      aenderungOhneBewilligungStraf .offen false true ⟨2026, 6, 1⟩ = some (some .keine) ∧
+    aenderungOhneBewilligungStraf true .ja false false ⟨2026, 6, 1⟩ = some (some (.strafe 1500000)) ∧
+      aenderungOhneBewilligungStraf false .ja false false ⟨2026, 6, 1⟩ = some none ∧
+      aenderungOhneBewilligungStraf true .ja true false ⟨2026, 6, 1⟩ = some (some .keine) ∧
+      aenderungOhneBewilligungStraf true .ja false true ⟨2026, 6, 1⟩ = some (some .keine) ∧
+      aenderungOhneBewilligungStraf true .offen false false ⟨2026, 6, 1⟩ = some none ∧
+      aenderungOhneBewilligungStraf true .offen false true ⟨2026, 6, 1⟩ = some (some .keine) ∧
       strafnorm false false ⟨2026, 6, 1⟩ = some .keine := by
   decide
 
@@ -405,16 +422,16 @@ def altstaetteErloschen (verordnungInKraft : Option Datum) (vorgelegtAm : Option
     else none)
 
 /-- § 31 Abs 4 Z 2: Alte Bewilligungen für Varieté-, Zirkus- und pratermäßige Veranstaltungen endeten mit dem Abschluss des
-Verfahrens nach § 10, spätestens drei Jahre nach dem 1. November 2012 (31. Oktober 2015). -/
+Verfahrens nach § 10, spätestens drei Jahre nach dem 1. November 2012 (bis einschließlich 1. November 2015, gezählt wie bei Abs 3). -/
 def altbewilligungZirkus (verfahrenAbgeschlossen : Bool) (tag : Datum) : Option Bool :=
-  if gilt inKraft2012 tag then some (!verfahrenAbgeschlossen && Datum.le tag ⟨2015, 10, 31⟩) else none
+  if gilt inKraft2012 tag then some (!verfahrenAbgeschlossen && Datum.le tag ⟨2015, 11, 1⟩) else none
 
 theorem uebergang_grenzen :
     altstaetteErloschen (some ⟨2014, 3, 1⟩) none ⟨2019, 3, 1⟩ = some false ∧
       altstaetteErloschen (some ⟨2014, 3, 1⟩) none ⟨2019, 3, 2⟩ = some true ∧
       altstaetteErloschen (some ⟨2014, 3, 1⟩) (some ⟨2019, 3, 1⟩) ⟨2026, 1, 1⟩ = some false ∧
       altstaetteErloschen none none ⟨2026, 1, 1⟩ = none ∧
-      altbewilligungZirkus false ⟨2015, 10, 31⟩ = some true ∧ altbewilligungZirkus false ⟨2015, 11, 1⟩ = some false ∧
+      altbewilligungZirkus false ⟨2015, 11, 1⟩ = some true ∧ altbewilligungZirkus false ⟨2015, 11, 2⟩ = some false ∧
       altbewilligungZirkus true ⟨2013, 1, 1⟩ = some false := by
   decide +kernel
 

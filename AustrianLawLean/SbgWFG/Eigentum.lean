@@ -44,7 +44,8 @@ Grundstücksgröße Salzburg‘ (VwGH, LVwG, Justiz, Entscheidungstexte): je kei
 ## Lesarten
 
 * **Lesart: Die zwölf Monate sind eine rückwärts gerechnete Grenze**; ob sie auf den nächsten Werktag rückt, sagt das Gesetz nicht:
-  zwischen dem rechnerischen und dem verschobenen Ende `offen`. Ist das Ereignis noch nicht eingetreten, `offen`.
+  zwischen dem rechnerischen und dem verschobenen Ende `offen`. Fehlt das Datum
+  des Ereignisses oder liegt es nach dem Ansuchen, `offen`.
 * **Lesart zu Abs 4 Z 3:** Die Hofübergabe ‚spätestens‘ ein Jahr nach der Anzeige mit derselben Rechnung; ist sie noch nicht
   erfolgt, `offen` bis zum Ende der Frist, danach `nein`.
 -/
@@ -133,7 +134,7 @@ def ergebnis (stichtag : Datum) (a : Antrag) : Option Wertung :=
     (Wertung.und (.ofBool a.rechtAmGrundstueck)
       (Wertung.und a.mindestfremdmittel
         (Wertung.und (investitionWertung a)
-          (Wertung.und (zwoelfMonate stichtag a.ereignis)
+          (Wertung.und (if a.ereignis.any (fun e => Datum.lt stichtag e) then .offen else zwoelfMonate stichtag a.ereignis)
             (Wertung.und (grundstueckOk a.art a.grundstueckM2 a.wohnungen) (uebergangMietkauf stichtag a)))))))
 
 /-! ## Austragwohnung (§ 21 Abs 4) -/

@@ -18,9 +18,9 @@ open AustrianLawLean.SbgLVBG.Urlaub in
 theorem frage_urlaub_43 : grundausmass 2026 ⟨1983, 8, 10⟩ ⟨2016, 1, 1⟩ = some 440 := by decide
 
 open AustrianLawLean.SbgLVBG.Urlaub in
-/-- **Frage:** Sie sind im Vertragsdienst des Landes Salzburg und haben Urlaub aus 2024, den Sie nicht verbraucht haben. Ohne Karenz und ohne Hindernis: Ist er am 2. Jänner 2026 verfallen?
-**Antwort:** Ja, in Salzburg verfällt er, wenn er nicht bis 31. Dezember des Folgejahres verbraucht ist. Konnten Sie ihn aus dienstlichen Gründen oder wegen einer ärztlich bescheinigten Krankheit nicht verbrauchen, gibt es ein Jahr mehr. -/
-theorem frage_urlaub_verfall : verfallen 2024 0 .nein ⟨2026, 1, 2⟩ = some .ja := by decide +kernel
+/-- **Frage:** Sie sind im Vertragsdienst des Landes Salzburg und haben Urlaub aus 2024, den Sie nicht verbraucht haben. Ohne Karenz und ohne Hindernis, und der Dienstgeber hat Sie zum Verbrauch aufgefordert und auf den Verfall hingewiesen: Ist er am 2. Jänner 2026 verfallen?
+**Antwort:** Ja, in Salzburg verfällt er, wenn er nicht bis 31. Dezember des Folgejahres verbraucht ist. Konnten Sie ihn aus dienstlichen Gründen oder wegen einer ärztlich bescheinigten Krankheit nicht verbrauchen, gibt es ein Jahr mehr. Ohne die Aufforderung ist der Verfall für die ersten vier Wochen nach Unionsrecht offen. -/
+theorem frage_urlaub_verfall : verfallen 2024 0 .nein true .ja ⟨2026, 1, 2⟩ = some .ja := by decide +kernel
 
 open AustrianLawLean.SbgLVBG.Urlaub in
 /-- **Frage:** Sie werden im März 2025 aus Ihrem eigenen Verschulden entlassen und haben noch 40 Stunden Urlaub, der nicht verfallen ist. Bekommt man dafür im Salzburger Landesdienst eine Urlaubsentschädigung?
@@ -54,9 +54,9 @@ theorem frage_neue_abfertigung :
     anspruch ⟨2005, 1, 1⟩ ⟨2025, 6, 30⟩ .dienstgeberKuendigung 246 = some .mitarbeitervorsorge := by decide
 
 open AustrianLawLean.SbgLVBG.Freistellung in
-/-- **Frage:** Ihre erste Woche Pflegefreistellung ist verbraucht (40 Stunden bei Vollzeit). Ihr Kind, das bei Ihnen wohnt und noch nicht 15 ist, ist wieder krank. Haben Sie in Salzburg noch eine Woche?
+/-- **Frage:** Ihre erste Woche Pflegefreistellung ist verbraucht (40 Stunden bei Vollzeit). Ihr Kind, das bei Ihnen wohnt und 12 Jahre alt ist, ist wieder krank. Haben Sie in Salzburg noch eine Woche?
 **Antwort:** Ja, bis zum Ausmaß einer weiteren Woche im Kalenderjahr. -/
-theorem frage_zweite_woche : pflegeRest ⟨2025, 3, 1⟩ 40 80 true true false = some 80 := by decide
+theorem frage_zweite_woche : pflegeRest ⟨2025, 3, 1⟩ 40 80 true 12 false = some 80 := by decide
 
 open AustrianLawLean.SbgLVBG.Freistellung in
 /-- **Frage:** Eine Leistung nach dem Gesetz wurde am 1. März 2023 erbracht. Sie machen den Anspruch am 2. März 2026 geltend. Ist er verjährt?

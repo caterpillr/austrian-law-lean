@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Salzburger Landes-Vertragsbedienstetengesetz 2000 (L-VBG): Abfertigung (Dienstverhältnisse von vor 2003)
@@ -42,7 +43,8 @@ Landes-Vertragsbedienstetengesetz UND Abfertigung‘: kein Treffer.
 
 ## Lesarten
 
-* **Binnen sechs Monaten.** Der Tag sechs Monate nach dem Ereignis liegt noch in der Frist; vor dem Ereignis zählt nicht.
+* **Binnen sechs Monaten.** Der Tag sechs Monate nach dem Ereignis liegt noch in der Frist; vor dem Ereignis zählt nicht. Fällt
+  das Ende auf einen freien Tag (Kalender wie § 33 Abs 2 AVG), ist die Verschiebung auf den nächsten Werktag offen (§ 903 ABGB).
 * **Spätestens drei Monate vor Ablauf der Karenz.** Kündigung plus drei Monate darf höchstens auf das Karenzende fallen.
 * **Unter drei Jahren.** Die Staffel nennt kein Vielfaches; das Modell rechnet null.
 * **Geschlecht und Alter.** `alterErreicht` sagt, ob beim Aussprechen der Kündigung das 65. (Männer) oder 60. (Frauen) Lebensjahr
@@ -65,11 +67,12 @@ Landes-Vertragsbedienstetengesetz UND Abfertigung‘: kein Treffer.
 * Wer die gesetzlichen Erben mit Unterhaltsanspruch sind (Abs 12) und das Ermessen für andere Personen.
 -/
 
--- Modultabelle: § 70 L-VBG 2000 (Abfertigung: Ausschlüsse, Ausnahmen bei Selbstkündigung, Höhe, Sterbekostenbeitrag) | `vielfaches_stufen`, `selbstkuendigung_familie`, `sterbekosten_haelfte`
+-- Modultabelle: § 70 L-VBG 2000 (Abfertigung: Ausschlüsse, Ausnahmen bei Selbstkündigung, Höhe, Sterbekostenbeitrag) | `vielfaches_stufen`, `selbstkuendigung_familie`, `abfertigung_beispiele`
 
 namespace AustrianLawLean.SbgLVBG.Abfertigung
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- § 70 Abs 3 Z 1 bis 6: Anlass, aus dem eine eigene Kündigung die Abfertigung nicht verliert. -/
 inductive Familienfall where
@@ -94,15 +97,18 @@ inductive Pensionsfall where
   /-- Abs 6: Gleitpension. -/
   | gleitpension
 
-/-- § 70 Abs 3 und 4: Die Frist- und Kindvoraussetzungen eines Familienfalls bei Kündigung am `kuendigung`. -/
-def familienfallErfuellt (f : Familienfall) (kuendigung : Datum) (kindLebtImHaushalt weiteresDienstverhaeltnis : Bool) : Bool :=
-  !weiteresDienstverhaeltnis &&
-  match f with
-  | .ehe t => Datum.le t kuendigung && Datum.le kuendigung (Datum.plusMonate t 6)
-  | .kind t unterZwei =>
-    kindLebtImHaushalt && unterZwei && Datum.le t kuendigung && Datum.le kuendigung (Datum.plusMonate t 6)
-  | .karenzEnde e => kindLebtImHaushalt && Datum.le (Datum.plusMonate kuendigung 3) e
-  | .teilzeit => kindLebtImHaushalt
+/-- § 70 Abs 3 und 4: Die Frist- und Kindvoraussetzungen eines Familienfalls bei Kündigung am `kuendigung`. `offen`: die sechs
+Monate enden an einem freien Tag und die Kündigung liegt zwischen diesem und dem nächsten Werktag. -/
+def familienfallErfuellt (f : Familienfall) (kuendigung : Datum) (kindLebtImHaushalt weiteresDienstverhaeltnis : Bool) : Wertung :=
+  let binnenSechs (t : Datum) : Wertung :=
+    if Datum.lt kuendigung t then .nein
+    else AustrianLawLean.Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate t 6) kuendigung
+  if weiteresDienstverhaeltnis then .nein
+  else match f with
+  | .ehe t => binnenSechs t
+  | .kind t unterZwei => if kindLebtImHaushalt && unterZwei then binnenSechs t else .nein
+  | .karenzEnde e => if kindLebtImHaushalt && Datum.le (Datum.plusMonate kuendigung 3) e then .ja else .nein
+  | .teilzeit => if kindLebtImHaushalt then .ja else .nein
 
 /-- § 70 Abs 5 und 6: Ist der Pensionsanlass mit der Dienstdauer (volle Monate, ununterbrochen) erfüllt? -/
 def pensionsfallErfuellt (p : Pensionsfall) (ununterbrocheneMonate : Nat) (alterErreicht : Bool) : Bool :=
@@ -119,7 +125,7 @@ inductive Ende where
   | dienstgeberKuendigungWegenVerhaltens
   /-- Andere Kündigung durch den Dienstgeber. -/
   | dienstgeberKuendigung
-  /-- Z 3 mit den Ausnahmen der Abs 3, 5 und 6. -/
+  /-- Z 3 mit den Ausnahmen der Abs 3, 5 und 6; `familie` ist nur wahr, wenn `familienfallErfuellt` `ja` gibt. -/
   | eigeneKuendigung (familie pension : Bool)
   /-- Z 4 und 5: Entlassung mit Verschulden oder nach § 69 Abs 3 oder 4. -/
   | entlassungVerschuldet
@@ -203,14 +209,15 @@ example : vielfaches 100 ≤ vielfaches 200 := vielfaches_monoton 100 200 (by de
 /-- § 70 Abs 3 Z 1 und 2: Bis zum Tag sechs Monate nach dem Ereignis, danach nicht; ein weiteres Dienstverhältnis zu einer
 Gebietskörperschaft schließt aus; ohne Kind im Haushalt nicht. -/
 theorem selbstkuendigung_familie :
-    familienfallErfuellt (.kind ⟨2025, 1, 10⟩ true) ⟨2025, 7, 10⟩ true false = true ∧
-    familienfallErfuellt (.kind ⟨2025, 1, 10⟩ true) ⟨2025, 7, 11⟩ true false = false ∧
-    familienfallErfuellt (.kind ⟨2025, 1, 10⟩ true) ⟨2025, 7, 10⟩ false false = false ∧
-    familienfallErfuellt (.ehe ⟨2025, 1, 10⟩) ⟨2025, 3, 1⟩ false false = true ∧
-    familienfallErfuellt (.ehe ⟨2025, 1, 10⟩) ⟨2025, 3, 1⟩ false true = false ∧
-    familienfallErfuellt (.karenzEnde ⟨2025, 6, 30⟩) ⟨2025, 3, 30⟩ true false = true ∧
-    familienfallErfuellt (.karenzEnde ⟨2025, 6, 30⟩) ⟨2025, 4, 1⟩ true false = false := by
-  decide
+    familienfallErfuellt (.kind ⟨2025, 1, 10⟩ true) ⟨2025, 7, 10⟩ true false = .ja ∧
+    familienfallErfuellt (.kind ⟨2025, 1, 10⟩ true) ⟨2025, 7, 11⟩ true false = .nein ∧
+    familienfallErfuellt (.kind ⟨2025, 1, 12⟩ true) ⟨2025, 7, 14⟩ true false = .offen ∧
+    familienfallErfuellt (.kind ⟨2025, 1, 10⟩ true) ⟨2025, 7, 10⟩ false false = .nein ∧
+    familienfallErfuellt (.ehe ⟨2025, 1, 10⟩) ⟨2025, 3, 3⟩ false false = .ja ∧
+    familienfallErfuellt (.ehe ⟨2025, 1, 10⟩) ⟨2025, 3, 3⟩ false true = .nein ∧
+    familienfallErfuellt (.karenzEnde ⟨2025, 6, 30⟩) ⟨2025, 3, 30⟩ true false = .ja ∧
+    familienfallErfuellt (.karenzEnde ⟨2025, 6, 30⟩) ⟨2025, 4, 1⟩ true false = .nein := by
+  decide +kernel
 
 /-- § 70 Abs 5: Alterskündigung braucht zehn Jahre, die Pensionen der Z 2 keine. -/
 theorem pension_mindestdauer :
@@ -230,7 +237,7 @@ theorem abfertigung_beispiele :
     anspruch ⟨1998, 1, 1⟩ ⟨2020, 7, 31⟩ .dienstgeberKuendigung 270 = none := by
   decide
 
-/-- § 70 Abs 2 und 9: Für jede Dauer (an diesen Tagen) gibt es beim Ende durch Übernahme nichts und bei der Kündigung durch den
+/-- Ausgewiesen (entfaltet nur die Definition). § 70 Abs 2 und 9: Für jede Dauer (an diesen Tagen) gibt es beim Ende durch Übernahme nichts und bei der Kündigung durch den
 Dienstgeber ohne Verhaltensgrund das Vielfache der Staffel. -/
 theorem uebernahme_ohne_abfertigung (m : Nat) :
     anspruch ⟨1998, 1, 1⟩ ⟨2025, 6, 30⟩ .uebernahme m = some .keiner ∧
@@ -239,7 +246,7 @@ theorem uebernahme_ohne_abfertigung (m : Nat) :
 /-- Beispiel zu `uebernahme_ohne_abfertigung`. -/
 example : anspruch ⟨1998, 1, 1⟩ ⟨2025, 6, 30⟩ .uebernahme 60 = some .keiner := (uebernahme_ohne_abfertigung 60).1
 
-/-- § 70 Abs 12: Der Sterbekostenbeitrag ist für jeden Bezug und jedes Ausmaß halb so hoch wie die Abfertigung. -/
+/-- Ausgewiesen (entfaltet nur die Definition). § 70 Abs 12: Der Sterbekostenbeitrag ist für jeden Bezug und jedes Ausmaß halb so hoch wie die Abfertigung. -/
 theorem sterbekosten_haelfte (v bezug : Nat) (q : Rat) :
     betrag (.sterbekosten v) bezug q = (betrag (.abfertigung v) bezug q).map (· / 2) := rfl
 

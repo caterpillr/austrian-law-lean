@@ -54,6 +54,8 @@ und 19 fand sich kein Rechtssatz, der die hier modellierten Regeln auslegt; LVwG
 1. **§ 5 Z 3:** ‚Bis zu einem Tag vor Beginn‘ heißt bis einschließlich des Vortags.
 2. **§ 10 Abs 3:** Treffen mehrere Ziffern zu, gilt die höhere Instanz (Landesregierung vor Bezirksverwaltungsbehörde vor
    Gemeinde); die Z 3 (Landesregierung) nennt Fälle, die Z 2 (Bezirk) mit erfassen könnte.
+   Angenommen ist, dass keine Übertragungsverordnung nach § 17 Abs 2 (Betriebsstätten über 500 Besucher, auf Antrag der
+   Gemeinde an eine staatliche Behörde) besteht.
 3. **§ 14 Abs 1:** Gerichtlich strafbare Taten sind nach dem Einleitungssatz am Ende der Aufzählung ausgenommen; ein bloßer
    Versuch ist mangels Anordnung nicht strafbar.
 4. **§ 19 Abs 1:** Ohne festgesetzte Frist gelten alte Genehmigungen weiter (kein Ablauf festgesetzt); ‚andere gesetzliche
@@ -173,7 +175,7 @@ structure Betriebsstaette where
   themenparkOderGefaehrlicheTiere : Bool
   musikfestival : Bool
 
-/-- § 10 Abs 3: wer bewilligt die Betriebsstätte? `none` vor dem 1. Jänner 2026. -/
+/-- § 10 Abs 3: wer bewilligt die Betriebsstätte? Ohne Übertragungsverordnung nach § 17 Abs 2. `none` vor dem 1. Jänner 2026. -/
 def staetteBehoerde (s : Betriebsstaette) (tag : Datum) : Option Behoerde :=
   if gilt inKraft2026 tag then
     some (

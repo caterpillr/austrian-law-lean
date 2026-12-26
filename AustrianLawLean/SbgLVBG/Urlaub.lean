@@ -51,6 +51,23 @@ Dienstverhältnisses ab diesem Tag). § 28 gilt seit 1. 1. 2013; für Tage nach 
 Abgefragt am 26. 12. 2026 (`ris.py judikatur ‚L-VBG §23‘`, `§28`, `§32`, Justiz, Rechtssätze; Entscheidungstexte mit den
 Suchworten ‚Salzburger Landes-Vertragsbedienstetengesetz UND Urlaubsausmaß‘ und ‚… UND Urlaubsentschädigung‘): kein Treffer.
 
+## Spannungen
+
+### Verfall des Urlaubs auch ohne Aufforderung durch den Dienstgeber
+**Art:** Unionsrecht
+
+**Wortlaut:** § 28 L-VBG: „Der Anspruch auf Erholungsurlaub verfällt, wenn der Vertragsbedienstete den Erholungsurlaub nicht bis
+zum 31. Dezember des dem Urlaubsjahr folgenden Kalenderjahres verbraucht hat.“ (`LSB40014429`)
+
+**Rechtsprechung:** EuGH 6. November 2018, C-684/16 (Max-Planck-Gesellschaft), ECLI:EU:C:2018:874: Art. 7 RL 2003/88 und
+Art. 31 Abs. 2 der Charta stehen einer Regelung entgegen, nach der der Anspruch ohne Antrag automatisch erlischt, ohne dass
+geprüft wird, ob der Arbeitgeber den Arbeitnehmer durch angemessene Aufklärung tatsächlich in die Lage versetzt hat, den
+Urlaub zu nehmen.
+
+**Modell:** Für den Mindesturlaub von vier Wochen steht der Verfall nur fest, wenn der Dienstgeber zum Verbrauch aufgefordert und
+auf den Verfall hingewiesen hat (`hingewirkt = .ja`), sonst `offen` (`verfall_ohne_aufforderung_offen`). Der darüber
+hinausgehende Teil verfällt nach dem Wortlaut.
+
 ## Lesarten
 
 * **Einheit.** Gerechnet wird in halben Stunden (Abs 5 rundet auf die nächste halbe Stunde auf).
@@ -138,15 +155,17 @@ def verfallStichtag (urlaubsjahr : Nat) (verhindert : Bool) : Datum :=
 def verfallEnde (urlaubsjahr karenzTage : Nat) (verhindert : Bool) : Datum :=
   Datum.plusTage (verfallStichtag urlaubsjahr verhindert) karenzTage
 
-/-- § 28: Ist am Tag `tag` der Anspruch verfallen? `offen`, solange nur die Verhinderung offen ist und darüber entscheidet.
-`none`: außerhalb der Fassung (Urlaubsjahr vor 2013 oder ein Tag nach dem 30. 6. 2027). -/
-def verfallen (urlaubsjahr karenzTage : Nat) (verhindert : Wertung) (tag : Datum) : Option Wertung :=
+/-- § 28 mit EuGH C-684/16: Ist am Tag `tag` der Anspruch verfallen? `mindesturlaub`: der gefragte Teil gehört zu den ersten
+vier Wochen; `hingewirkt`: der Dienstgeber hat zum Verbrauch aufgefordert und auf den Verfall hingewiesen. `offen`, solange die
+Verhinderung offen ist und darüber entscheidet, oder wenn beim Mindesturlaub das Hinwirken nicht feststeht. `none`: außerhalb der Fassung (Urlaubsjahr vor 2013 oder ein Tag nach dem 30. 6. 2027). -/
+def verfallen (urlaubsjahr karenzTage : Nat) (verhindert : Wertung) (mindesturlaub : Bool) (hingewirkt : Wertung) (tag : Datum) :
+    Option Wertung :=
   let kurz := verfallEnde urlaubsjahr karenzTage false
   let lang := verfallEnde urlaubsjahr karenzTage true
   let ende := if verhindert = .nein then kurz else lang
   if urlaubsjahr < 2013 || Datum.lt ⟨2027, 6, 30⟩ tag then none
   else some <|
-    if Datum.lt ende tag then .ja
+    if Datum.lt ende tag then (if !mindesturlaub then .ja else match hingewirkt with | .ja => .ja | _ => .offen)
     else if Datum.lt kurz tag && verhindert = .offen then .offen
     else .nein
 
@@ -171,7 +190,8 @@ inductive Endart where
   | sonst
   deriving DecidableEq, Repr
 
-/-- § 32 Abs 1 und 3: Gebührt eine Urlaubsentschädigung für einen nicht verbrauchten Urlaub? `none`: Ende vor dem 1. 8. 2022
+/-- § 32 Abs 1 und 3: Gebührt eine Urlaubsentschädigung für einen nicht verbrauchten Urlaub? `verfallen` ist nur wahr, wenn der
+Verfall feststeht (`Urlaub.verfallen` gibt `ja`, nicht `offen`). `none`: Ende vor dem 1. 8. 2022
 oder nach dem 30. 6. 2027. -/
 def gebuehrtEntschaedigung (ende : Datum) (art : Endart) (offeneHalbstunden : Nat) (verfallen : Bool) : Option Bool :=
   if Datum.lt ende ⟨2022, 8, 1⟩ || Datum.lt ⟨2027, 6, 30⟩ ende then none
@@ -237,11 +257,18 @@ theorem verbrauch_anfang_grenze :
     verbrauchImAnfang 400 7 400 = none := by
   decide
 
-/-- § 28: Der Urlaub 2024 ist am 31. 12. 2025 noch da, am 1. 1. 2026 verfallen; bei Verhinderung erst 2027. -/
+/-- § 28: Der Urlaub 2024 ist am 31. 12. 2025 noch da, am 1. 1. 2026 nach Aufforderung verfallen; bei Verhinderung erst 2027. -/
 theorem verfall_verhindert_spaeter :
-    verfallen 2024 0 .nein ⟨2025, 12, 31⟩ = some .nein ∧ verfallen 2024 0 .nein ⟨2026, 1, 1⟩ = some .ja ∧
-    verfallen 2024 0 .ja ⟨2026, 12, 31⟩ = some .nein ∧ verfallen 2024 0 .ja ⟨2027, 1, 1⟩ = some .ja ∧
-    verfallen 2024 0 .offen ⟨2026, 3, 1⟩ = some .offen := by
+    verfallen 2024 0 .nein true .ja ⟨2025, 12, 31⟩ = some .nein ∧ verfallen 2024 0 .nein true .ja ⟨2026, 1, 1⟩ = some .ja ∧
+    verfallen 2024 0 .ja true .ja ⟨2026, 12, 31⟩ = some .nein ∧ verfallen 2024 0 .ja true .ja ⟨2027, 1, 1⟩ = some .ja ∧
+    verfallen 2024 0 .offen true .ja ⟨2026, 3, 1⟩ = some .offen := by
+  decide +kernel
+
+/-- § 28 mit EuGH C-684/16: Ohne feststehende Aufforderung bleibt der Verfall des Mindesturlaubs offen; der Teil über vier Wochen
+verfällt nach dem Wortlaut. -/
+theorem verfall_ohne_aufforderung_offen :
+    verfallen 2024 0 .nein true .nein ⟨2026, 1, 2⟩ = some .offen ∧ verfallen 2024 0 .nein true .offen ⟨2026, 1, 2⟩ = some .offen ∧
+    verfallen 2024 0 .nein false .nein ⟨2026, 1, 2⟩ = some .ja := by
   decide +kernel
 
 /-- § 28 letzter Satz: 90 Tage Karenz schieben den Verfall vom 31. 12. 2025 auf den 31. 3. 2026. -/

@@ -50,3 +50,13 @@ weil § 8 Abs 1 die ganze Behandlung an die Zustimmung bindet, nicht erst das Ei
 - § 7 Abs 1, § 8 Abs 1, 3, 4, 5 laut Zitaten im Kopf von `Verfahren.lean`; `diff.txt`; beide Lean-Dateien.
 - § 1 Abs 2 nur nach der Wiedergabe im Docstring von `beginn`.
 - Nicht geprüft (kein Abruf erlaubt): die RIS-Abfragen zur Rechtsprechung mit Trefferzahlen im Befund.
+
+## Erledigung
+
+| Fund | Erledigung |
+| --- | --- |
+| F1 | Behoben: geprüft wird gegen den Beginn der Behandlung. |
+| F2 | Behoben: Antwort am Beginntag nennt die Reihenfolge. |
+| F3 | Behoben: Gegenlesart genannt. |
+| F4 | Behoben: Schlüsselsatz ist `zustimmung_vor_beginn_grenze`, nicht der ausgewiesene Satz. |
+

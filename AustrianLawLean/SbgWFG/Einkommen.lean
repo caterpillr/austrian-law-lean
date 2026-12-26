@@ -37,7 +37,8 @@ Entscheidungstexte): je keine Treffer.
   (`paragraph68_fassungen`).
 * **Familienbeihilfe, Pflegegeld nach dem Bundespflegegeldgesetz und Ferialverdienst zählen nie** (`ausgenommen_nie`); ein
   Erwerbseinkommen nur bei minderjährigen Familienmitgliedern nicht (`minderjaehrige`).
-* **Haushaltspersonal in der Wohnung zählt nicht zum Haushaltseinkommen** (`personal_zaehlt_nie`).
+* **Nach dem Zugang zählt Haushaltspersonal, das weder Eigentümer noch Mieter ist, nicht zum Haushaltseinkommen**; beim
+  Zugang zählt es mit, wenn es als nahestehende Person im Ansuchen genannt ist (`personal_zaehlt_nach_zugang_nicht`).
 
 ## Nicht modelliert
 
@@ -59,7 +60,7 @@ Entscheidungstexte): je keine Treffer.
   beiden Gruppen, ohne dass sicher ist, welche; das Modell gibt für beide `offen`.
 -/
 
--- Modultabelle: §§ 13, 14 SWFG 2025 | `paragraph68_fassungen`, `unterhalt_ehegatten`, `personal_zaehlt_nie`
+-- Modultabelle: §§ 13, 14 SWFG 2025 | `paragraph68_fassungen`, `unterhalt_ehegatten`, `personal_zaehlt_nach_zugang_nicht`
 
 namespace AustrianLawLean.SbgWFG.Einkommen
 
@@ -125,11 +126,13 @@ structure Ehegattenunterhalt where
   bezogen : Nat
   deriving Repr
 
-/-- § 13 Abs 1 Z 6 lit a: die anzusetzende Unterhaltsleistung. 250 € bei Vereinbarung ohne Gericht oder bei Nichtverfolgung gegen
+/-- § 13 Abs 1 Z 6 lit a: die anzusetzende Unterhaltsleistung. Gezählt wird nur, was auf einem Anspruch beruht (ohne Anspruch
+    null, auch wenn gezahlt wird). 250 € bei Vereinbarung ohne Gericht oder bei Nichtverfolgung gegen
     den getrennt lebenden Partner. `none`: nicht geregelt (Zahlung über 250 €, oder Nichtverfolgung gegen einen Geschiedenen, den
     der Satz nicht nennt). -/
 def unterhaltEhegatte (u : Ehegattenunterhalt) : Option Nat :=
-  if !u.anspruch || u.ausnahme14 || !(u.nichtVerfolgt || u.ohneGericht) then some u.bezogen
+  if !u.anspruch then some 0
+  else if u.ausnahme14 || !(u.nichtVerfolgt || u.ohneGericht) then some u.bezogen
   else if u.ohneGericht || !u.geschieden then (if u.bezogen ≤ 25000 then some 25000 else none)
   else if 25000 ≤ u.bezogen then some u.bezogen
   else none
@@ -150,9 +153,11 @@ structure Kindesunterhalt where
 
 /-- § 13 Abs 1 Z 6 lit b: die anzusetzende Leistung. Ohne Mitwirkung bei getrennten Eltern mindestens der Bedarf, bei
     Doppelresidenz mindestens der halbe (aufgerundet, damit er nicht unterschritten wird). Ob der Doppelresidenz-Satz auch bei
-    ordnungsgemäß festgesetztem Unterhalt gilt, ist nicht sicher: dann `none`, wenn weniger als die Hälfte bezogen wird. -/
+    ordnungsgemäß festgesetztem Unterhalt gilt, ist nicht sicher: dann `none`, wenn weniger als die Hälfte bezogen wird.
+    Bei nicht dauernd getrennten Eltern zählt nach Satz 1 nur ein gerichtlich oder unter Mitwirkung der Kinder- und Jugendhilfe
+    festgesetzter Anspruch; fehlt die Mitwirkung (`ohneMitwirkung`), sagt das Modell `none`. -/
 def unterhaltKind (k : Kindesunterhalt) : Option Nat :=
-  if !k.elternGetrennt then some k.bezogen
+  if !k.elternGetrennt then (if k.ohneMitwirkung then none else some k.bezogen)
   else if k.ohneMitwirkung then
     some (max k.bezogen (if k.doppelresidenz then (k.bedarf + 1) / 2 else k.bedarf))
   else if k.doppelresidenz && decide (k.bezogen < (k.bedarf + 1) / 2) then none
@@ -286,12 +291,13 @@ theorem einkunftsarten :
 /-- Getrennt lebend, Anspruch, nicht verfolgt, nichts bezogen. -/
 def beispielEhegatte : Ehegattenunterhalt := ⟨true, false, true, false, false, 0⟩
 
-/-- § 13 Abs 1 Z 6 lit a: 250 € bei Nichtverfolgung; ohne Anspruch nichts; beim Geschiedenen ohne Verfolgung nicht geregelt. -/
+/-- § 13 Abs 1 Z 6 lit a: 250 € bei Nichtverfolgung; ohne Anspruch nichts, auch bei Zahlung; beim Geschiedenen ohne Verfolgung nicht geregelt. -/
 theorem unterhalt_ehegatten :
     unterhaltEhegatte beispielEhegatte = some 25000 ∧
     unterhaltEhegatte { beispielEhegatte with bezogen := 25000 } = some 25000 ∧
     unterhaltEhegatte { beispielEhegatte with bezogen := 25001 } = none ∧
     unterhaltEhegatte { beispielEhegatte with anspruch := false } = some 0 ∧
+    unterhaltEhegatte { beispielEhegatte with anspruch := false, bezogen := 10000 } = some 0 ∧
     unterhaltEhegatte { beispielEhegatte with ausnahme14 := true } = some 0 ∧
     unterhaltEhegatte { beispielEhegatte with nichtVerfolgt := false, bezogen := 10000 } = some 10000 ∧
     unterhaltEhegatte { beispielEhegatte with geschieden := true } = none ∧
@@ -305,7 +311,8 @@ theorem unterhalt_kinder :
     unterhaltKind beispielKind = some 50000 ∧ unterhaltKind { beispielKind with bezogen := 60000 } = some 60000 ∧
     unterhaltKind { beispielKind with doppelresidenz := true } = some 25000 ∧
     unterhaltKind { beispielKind with doppelresidenz := true, bedarf := 50001 } = some 25001 ∧
-    unterhaltKind { beispielKind with elternGetrennt := false } = some 0 ∧
+    unterhaltKind { beispielKind with elternGetrennt := false } = none ∧
+    unterhaltKind { beispielKind with elternGetrennt := false, ohneMitwirkung := false, bezogen := 10000 } = some 10000 ∧
     unterhaltKind { beispielKind with ohneMitwirkung := false, bezogen := 10000 } = some 10000 ∧
     unterhaltKind { beispielKind with ohneMitwirkung := false, doppelresidenz := true, bezogen := 10000 } = none ∧
     unterhaltKind { beispielKind with ohneMitwirkung := false, doppelresidenz := true, bezogen := 25000 } = some 25000 := by decide
@@ -333,8 +340,8 @@ def beispielMieterin : Person := ⟨true, false, true, true, false, false⟩
 /-- Pflegerin, die in der Wohnung lebt. -/
 def beispielPflegerin : Person := ⟨false, false, false, true, true, false⟩
 
-/-- § 14 Abs 1 Z 2: Das Einkommen der Pflegerin wird nicht eingerechnet. -/
-theorem personal_zaehlt_nie :
+/-- § 14 Abs 1 Z 2: Nach dem Zugang wird das Einkommen der Pflegerin nicht eingerechnet (beim Zugang nur, wenn sie genannt ist). -/
+theorem personal_zaehlt_nach_zugang_nicht :
     haushaltseinkommen .imUebrigen [(beispielMieterin, 2000000), (beispielPflegerin, 1500000)] = some 2000000 ∧
     haushaltseinkommen .imUebrigen [(beispielMieterin, 2000000), ({ beispielPflegerin with haushaltsOderPflegepersonal := false },
       1500000)] = some 3500000 ∧

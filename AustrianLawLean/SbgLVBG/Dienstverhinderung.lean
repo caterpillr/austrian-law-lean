@@ -69,6 +69,10 @@ Landes-Vertragsbedienstetengesetz UND Dienstverhinderung‘: nur 9 ObA 86/18i.
 * **Vierzehn Tage.** ‚Frühestens 14 Tage nach Dienstantritt‘ heißt: ab dem Tag des Dienstantritts plus 14.
 * **Dienstdauer.** Fünf und zehn Jahre sind 60 und 120 volle Monate beim Eintritt der Verhinderung; wird die Stufe während der
   Verhinderung erreicht, sagt der Text nichts, das Modell rechnet den Stand beim Eintritt.
+* **Verständigung drei Monate vor Ablauf.** ‚Spätestens drei Monate vor Ablauf‘ rechnet das Modell vorwärts: Verständigung plus
+  drei Monate, am Monatsende geklemmt, höchstens der Tag des Ablaufs (30. 11. ist zum 28. 2. noch rechtzeitig).
+* **Beginn vor dem Dienstantritt.** ‚Nach Antritt des Dienstes‘: Eine vorher begonnene Verhinderung, die in den Dienst
+  hineinreicht, beantwortet das Modell nicht.
 * **Krankheit vor dem 14. Tag.** Dauert sie darüber hinaus, ist offen, ob der Anspruch ab dem 14. Tag entsteht (`none`).
 * **Dienstmonate.** Die Eingabe lässt Zeiten eines Karenzurlaubs weg (§ 36 Abs 1; Ausnahmen Abs 2 bis 4) und zählt nur nach
   § 60 die Zeiten des Abs 10 mit; § 21 LB-GG hat keinen solchen Absatz.
@@ -170,8 +174,10 @@ def stufe (verhinderung dienstantritt : Datum) (optionWirksamAb : Option Datum) 
   if Datum.lt verhinderung ⟨2000, 1, 1⟩ || Datum.lt ⟨2027, 6, 30⟩ verhinderung then none
   else some <|
     if !anspruchBeginnt (rechtsgrundlage dienstantritt optionWirksamAb verhinderung) unfall dienstantritt verhinderung then
-      -- dauert eine zu früh begonnene Krankheit über den 14. Tag hinaus, ist offen, ob dann der Anspruch beginnt
-      if Datum.le (Datum.plusTage dienstantritt 14) (Datum.plusTage verhinderung (n - 1)) then none else some .keiner
+      -- dauert eine zu früh begonnene Verhinderung über die Grenze hinaus an, ist offen, ob dann der Anspruch beginnt
+      let grenze := if unfall || rechtsgrundlage dienstantritt optionWirksamAb verhinderung = .lbgg21 then dienstantritt
+        else Datum.plusTage dienstantritt 14
+      if Datum.le grenze (Datum.plusTage verhinderung (n - 1)) then none else some .keiner
     else match vorsatzOderGrob with
       | .ja => some .keiner
       | .nein => some (bezugAmTag s dienstmonate n)

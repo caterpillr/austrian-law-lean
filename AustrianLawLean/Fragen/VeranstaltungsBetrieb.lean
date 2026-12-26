@@ -64,7 +64,7 @@ vorgenommen. Kann uns die Behörde deshalb eine Veranstaltung mit Bescheid unter
 Veranstaltung)?
     Vorausgesetzt, die Veranstaltung selbst bleibt von der Bewilligung umfasst.
     **Antwort:** Nein: § 14 Abs 4 nennt die unbewilligte Änderung nicht, so auch LVwG Steiermark 43.19-6636/2022-21. Sie ist
-    aber nach § 29 Abs 1 Z 15 strafbar. Bei Verstößen oder unmittelbarer Gefahr greifen § 14 Abs 5 und 6
+    aber für den Verfügungsberechtigten über die Stätte nach § 29 Abs 1 Z 15 strafbar. Bei Verstößen oder unmittelbarer Gefahr greifen § 14 Abs 5 und 6
     (Behebungsauftrag, Abbruch); ein Betriebsverbot kommt aus den Gründen des § 21 Abs 4 in Betracht. -/
 theorem frage_stmk_aenderung :
     StmkVAG.Betrieb.untersagungPflicht ⟨false, false, false, false, false, true⟩ ⟨2026, 12, 26⟩ = some false := by
@@ -73,10 +73,11 @@ theorem frage_stmk_aenderung :
 /-- **Frage:** Unsere Motorsportanlage in der Steiermark hält alle Höchstwerte des § 16 Abs 2 ein. Ist die Lärmbelästigung
 damit zumutbar?
     **Antwort:** Offen. Überschreitet ein Wert, ist sie jedenfalls unzumutbar. Darunter entscheidet die Behörde nach § 15 Abs 7
-    und § 16 Abs 1 (volkswirtschaftlicher Nutzen, Tradition, Nutzungszeiten u. a.); bei Stätten nach § 17 Abs 1 (beim Inkrafttreten am
-    1. November 2012 genutzt; öffentliches Gut oder über 10 000 Personen mit nachgewiesenen Kriterien) zählt § 15 Abs 7 Z 1 lit d nicht. -/
+    und § 16 Abs 1 (volkswirtschaftlicher Nutzen, Tradition, Nutzungszeiten u. a.); bei Stätten nach § 17 Abs 1 (auf
+    öffentlichem Gut, oder beim Inkrafttreten am 1. November 2012 genutzt mit über 10 000 Personen; Kriterien überwiegend
+    nachgewiesen) zählt § 15 Abs 7 Z 1 lit d nicht. -/
 theorem frage_stmk_laerm :
-    StmkVAG.Betrieb.laermUnzumutbar ⟨640, 1100, 790, 10⟩ ⟨2026, 12, 26⟩ = some .offen := by
+    StmkVAG.Betrieb.laermUnzumutbar true ⟨640, 1100, 790, 10⟩ ⟨2026, 12, 26⟩ = some .offen := by
   decide
 
 /-- **Frage:** Der Inhaber einer bewilligten Veranstaltungsstätte in der Steiermark ist gestorben. Ist die Bewilligung damit

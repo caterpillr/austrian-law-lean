@@ -59,8 +59,8 @@ VwGH 13. 2. 2024, Ra 2024/02/0025 (`ECLI:AT:VWGH:2024:RA2024020025.L01`, `…L02
 * **Gleichartiger Ersatz ist keine wesentliche Änderung,** solange keine nachteiligen Auswirkungen möglich sind, keine anderen
   Veranstaltungsarten hinzukommen und die Ausnahme nicht wegfällt
   (`ersatz_nicht_wesentlich`); trifft zugleich ein Grund für ‚wesentlich‘ zu, ist offen.
-* **Tod, Untergang und Verzicht beenden die Veranstalterberechtigung,** nicht aber die Stättengenehmigung: diese endet nur
-  durch Frist, Verzicht oder Entziehung (`staette_erlischt_nicht_mit_tod`).
+* **Tod und Untergang beenden die Veranstalterberechtigung,** nicht aber die Stättengenehmigung: diese endet nur
+  durch Frist, Verzicht oder Entziehung (`staette_erlischt_nicht_mit_tod`, ausgewiesen).
 * **Der Versuch ist strafbar** (§ 30 Abs 3, `strafe_beispiele`), anders als in Niederösterreich und in der Steiermark, deren
   Gesetze das nicht anordnen.
 
@@ -175,20 +175,34 @@ theorem ersatz_nicht_wesentlich :
       wesentlich ⟨false, false, false, false⟩ = .offen ∧ wesentlich ⟨false, false, true, true⟩ = .ja := by
   decide
 
-/-- § 10 Abs 1 und 1a: braucht die wesentliche Änderung eine (neue) Genehmigung? Bei einer ausgenommenen Stätte entfällt sie,
-wenn die Änderung nach GewO 1994 oder Bauordnung bewilligungspflichtig war und bewilligt wurde; `none` vor dem
-1. November 2017. -/
-def neueGenehmigungNoetig (genehmigt : Bool) (aenderungWesentlich : Wertung) (andersBewilligt : Bool) (tag : Datum) :
+/-- Die Stätte, an der geändert wird. -/
+inductive StaettenArt where
+  /-- § 10 Abs 1: eine genehmigte Stätte oder Einrichtung. -/
+  | genehmigt
+  /-- § 10 Abs 1a: nach § 9 Abs 3 lit a, c oder d ausgenommen, oder als Stätte genutzte Betriebsanlage im Sinne der lit b. -/
+  | ausgenommenAbs1a
+  /-- jede andere Stätte: § 10 Abs 1 und 1a nennen sie nicht. -/
+  | sonstige
+  deriving DecidableEq, Repr
+
+/-- § 10 Abs 1 und 1a: braucht die wesentliche Änderung eine (neue) Genehmigung? Bei einer Stätte nach Abs 1a entfällt sie,
+wenn die Änderung nach GewO 1994 oder Bauordnung bewilligungspflichtig war und bewilligt wurde; für sonstige Stätten `offen`;
+`none` vor dem 1. November 2017. -/
+def neueGenehmigungNoetig (art : StaettenArt) (aenderungWesentlich : Wertung) (andersBewilligt : Bool) (tag : Datum) :
     Option Wertung :=
   if gilt inKraft2017 tag then
-    some (if !genehmigt && andersBewilligt then .nein else aenderungWesentlich)
+    some (match art with
+      | .genehmigt => aenderungWesentlich
+      | .ausgenommenAbs1a => if andersBewilligt then .nein else aenderungWesentlich
+      | .sonstige => .offen)
   else none
 
-/-- § 10 Abs 1a: Die gewerbe- oder baurechtliche Bewilligung ersetzt nur bei ausgenommenen Stätten die Genehmigung. -/
+/-- § 10 Abs 1a: Die gewerbe- oder baurechtliche Bewilligung ersetzt nur bei den dort genannten Stätten die Genehmigung. -/
 theorem ausgenommene_mit_baubewilligung :
-    neueGenehmigungNoetig false .ja true ⟨2026, 6, 1⟩ = some .nein ∧
-      neueGenehmigungNoetig true .ja true ⟨2026, 6, 1⟩ = some .ja ∧
-      neueGenehmigungNoetig false .ja false ⟨2026, 6, 1⟩ = some .ja := by
+    neueGenehmigungNoetig .ausgenommenAbs1a .ja true ⟨2026, 6, 1⟩ = some .nein ∧
+      neueGenehmigungNoetig .genehmigt .ja true ⟨2026, 6, 1⟩ = some .ja ∧
+      neueGenehmigungNoetig .ausgenommenAbs1a .ja false ⟨2026, 6, 1⟩ = some .ja ∧
+      neueGenehmigungNoetig .sonstige .ja false ⟨2026, 6, 1⟩ = some .offen := by
   decide
 
 /-! ## § 12 Abs 1a und 1b: Prüfpflichten -/
@@ -264,7 +278,8 @@ def staetteErloschen (e : StaettenEreignisse) (tag : Datum) : Option Bool :=
     some ((e.fristVorgesehen && e.fristAbgelaufen) || e.verzichtWirksam || e.entzogen)
   else none
 
-/-- § 17 Abs 3 und § 9 Abs 10: Das Ende des Verfügungsberechtigten beendet die Genehmigung nicht. -/
+/-- § 17 Abs 3 und § 9 Abs 10: Das Ende des Verfügungsberechtigten beendet die Genehmigung nicht (ausgewiesen: die Funktion liest
+das Feld nicht). -/
 theorem staette_erlischt_nicht_mit_tod (e : StaettenEreignisse) (tag : Datum) (b : Bool) :
     staetteErloschen { e with verfuegungsberechtigterEndet := b } tag = staetteErloschen e tag := by
   rfl

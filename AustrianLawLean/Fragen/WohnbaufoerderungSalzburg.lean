@@ -164,12 +164,12 @@ theorem frage_grundstueck_700 :
 theorem frage_zwoelf_monate :
     Eigentum.zwoelfMonate ⟨2026, 3, 11⟩ (some ⟨2025, 3, 10⟩) = .nein := by decide +kernel
 
-/-- **Frage:** Ihr Vorhaben hat eine Objektförderung beantragt und Sie haben vor Abschluss des Förderungsvertrags zu bauen
+/-- **Frage:** Für Ihr Vorhaben haben Sie eine Objektförderung beantragt und Sie haben vor Abschluss des Förderungsvertrags zu bauen
     begonnen. Können Sie die Zustimmung noch nachträglich beantragen? **Antwort:** Ja. Ob sie erteilt wird, steht der
     Landesregierung offen, und ein Anspruch auf Förderung folgt auch aus ihr nicht. Liegt keine Zustimmung vor, war der Beginn
     unzulässig; dass eine spätere Zustimmung das heilt, ist eine Lesart. -/
 theorem frage_vorzeitiger_baubeginn :
-    Wohnbedarf.baubeginnZulaessig ⟨2026, 1, 1⟩ true true ⟨2026, 4, 1⟩ ⟨2026, 5, 1⟩ = some .ja ∧
-    Wohnbedarf.baubeginnZulaessig ⟨2026, 1, 1⟩ true false ⟨2026, 4, 1⟩ ⟨2026, 5, 1⟩ = some .nein := by decide
+    Wohnbedarf.baubeginnZulaessig (.objekt ⟨2026, 4, 1⟩) ⟨2026, 1, 1⟩ true ⟨2026, 5, 1⟩ = some .ja ∧
+    Wohnbedarf.baubeginnZulaessig (.objekt ⟨2026, 4, 1⟩) ⟨2026, 1, 1⟩ false ⟨2026, 5, 1⟩ = some .nein := by decide
 
 end AustrianLawLean.Fragen.WohnbaufoerderungSalzburg

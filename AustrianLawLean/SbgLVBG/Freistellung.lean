@@ -46,14 +46,16 @@ Landes-Vertragsbedienstetengesetz‘ und ‚Pflegefreistellung‘ bzw ‚Verjäh
 
 ## Lesarten
 
-* **Fünfzehntes Lebensjahr.** Nicht überschritten heißt: vor dem 15. Geburtstag; am Geburtstag ist es vollendet.
+* **Fünfzehntes Lebensjahr.** Ob ‚noch nicht überschritten‘ vor dem 15. Geburtstag endet oder erst mit dem 16. (dieselbe Frage
+  wie beim zwölften Lebensjahr im LDG, Issue #275), bleibt offen: Zwischen den beiden Geburtstagen gibt `kindAlterPasst` `offen`
+  und `pflegeRest` `none`, wenn es darauf ankommt (`kind_fuenfzehn_offen`).
 * **Verjährung am freien Tag.** Ob sich das Ende auf den nächsten Werktag verschiebt (§ 903 ABGB), ist offen: beide Enden werden
   gerechnet.
 * **Zeiten der COVID-Hemmung.** Liegt die Frist zwischen 22. 3. und 30. 4. 2020, sagt das Modell nichts.
 
 ## Befunde
 
-* Die zweite Woche Pflegefreistellung verdoppelt das Höchstausmaß (`pflege_doppelt`); bei erhöhter Familienbeihilfe entfällt die
+* Die zweite Woche Pflegefreistellung verdoppelt das Höchstausmaß (`pflege_zweite_woche`); bei erhöhter Familienbeihilfe entfällt die
   Altersgrenze.
 
 ## Nicht modelliert
@@ -72,9 +74,10 @@ namespace AustrianLawLean.SbgLVBG.Freistellung
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- § 39 Abs 4: Ist das Kind noch im Alter, oder wird erhöhte Familienbeihilfe gewährt? -/
-def kindAlterPasst (unterFuenfzehn erhoehteFamilienbeihilfe : Bool) : Bool :=
-  unterFuenfzehn || erhoehteFamilienbeihilfe
+/-- § 39 Abs 4: Ist das Kind noch im Alter, oder wird erhöhte Familienbeihilfe gewährt? `alter` in vollendeten Lebensjahren; mit
+15 ist es offen. -/
+def kindAlterPasst (alter : Nat) (erhoehteFamilienbeihilfe : Bool) : Wertung :=
+  if erhoehteFamilienbeihilfe || alter < 15 then .ja else if alter = 15 then .offen else .nein
 
 /-- § 39 Abs 3 und 4: Höchstausmaß in halben Stunden im Kalenderjahr. `wochenstunden` ist die dienstplanmäßige Dienstzeit einer
 Woche (bei Teilzeit schon vermindert). `zweiteWoche`: das Kind ist erfasst (im gemeinsamen Haushalt, Abs 4 Z 2). -/
@@ -82,12 +85,19 @@ def pflegeHoechstausmass (wochenstunden : Nat) (zweiteWoche : Bool) : Nat :=
   2 * wochenstunden * (if zweiteWoche then 2 else 1)
 
 /-- § 39 Abs 3 und 4: noch verfügbare halbe Stunden. `kindImHaushaltErkrankt`: ein Kind im Sinn des Abs 4 Z 2 im gemeinsamen
-Haushalt ist erkrankt und zu pflegen. `none`: vor dem 8. 7. 2023 oder nach dem 30. 6. 2027. -/
+Haushalt ist erkrankt und zu pflegen; `alter` sind seine vollendeten Lebensjahre. `none`: vor dem 8. 7. 2023, nach dem
+30. 6. 2027, oder das Kind ist 15 und davon hängt das Ergebnis ab. -/
 def pflegeRest (tag : Datum) (wochenstunden verbraucht : Nat)
-    (kindImHaushaltErkrankt unterFuenfzehn erhoehteFamilienbeihilfe : Bool) : Option Nat :=
+    (kindImHaushaltErkrankt : Bool) (alter : Nat) (erhoehteFamilienbeihilfe : Bool) : Option Nat :=
   if Datum.lt tag ⟨2023, 7, 8⟩ || Datum.lt ⟨2027, 6, 30⟩ tag then none
-  else some (pflegeHoechstausmass wochenstunden
-    (kindImHaushaltErkrankt && kindAlterPasst unterFuenfzehn erhoehteFamilienbeihilfe) - verbraucht)
+  else
+    let eine := pflegeHoechstausmass wochenstunden false - verbraucht
+    let zwei := pflegeHoechstausmass wochenstunden true - verbraucht
+    if !kindImHaushaltErkrankt then some eine
+    else match kindAlterPasst alter erhoehteFamilienbeihilfe with
+      | .ja => some zwei
+      | .nein => some eine
+      | .offen => if eine = zwei then some eine else none
 
 /-- § 39 Abs 6: verbrauchte Stunden nach einer Änderung des Beschäftigungsausmaßes umrechnen, auf volle Stunden aufgerundet. -/
 def umrechnen (verbrauchtStunden altWoche neuWoche : Nat) : Option Nat :=
@@ -108,7 +118,8 @@ def verjaehrungsStichtag (leistung : Datum) : Datum :=
 
 /-- § 52 Abs 1: Ist die Geltendmachung am `tag` rechtzeitig? Fällt das Ende auf einen freien Tag, ist die Verschiebung offen.
 `vordienstAnspruch`: Anspruch aus neu berücksichtigten Vordienstzeiten, für den Zeiten nicht angerechnet werden (§ 83 Abs 6,
-§ 84 Abs 8, § 85 Abs 6). `none`: ein solcher Anspruch, eine Frist über die Hemmung 2020 oder eine Leistung nach dem
+§ 84 Abs 8, § 85 Abs 6). `nein` setzt voraus, dass die Verjährung weder gehemmt noch unterbrochen war
+(§ 52 Abs 4, nicht modelliert). `none`: ein solcher Anspruch, eine Frist über die Hemmung 2020 oder eine Leistung nach dem
 30. 6. 2027. -/
 def rechtzeitigGeltend (leistung tag : Datum) (vordienstAnspruch : Bool) : Option Wertung :=
   let ende := verjaehrungsStichtag leistung
@@ -124,12 +135,18 @@ def klagefristStichtag (ablauf : Datum) : Datum :=
 
 /-- § 39 Abs 3 und 4: bei 40 Wochenstunden eine Woche (80 halbe Stunden), für das Kind zwei. -/
 theorem pflege_zweite_woche :
-    pflegeRest ⟨2025, 3, 1⟩ 40 0 false false false = some 80 ∧ pflegeRest ⟨2025, 3, 1⟩ 40 80 true true false = some 80 ∧
-    pflegeRest ⟨2025, 3, 1⟩ 40 80 true false false = some 0 ∧ pflegeRest ⟨2025, 3, 1⟩ 40 80 true false true = some 80 ∧
-    pflegeRest ⟨2025, 3, 1⟩ 40 80 false true false = some 0 ∧ pflegeRest ⟨2023, 7, 7⟩ 40 0 false false false = none := by
+    pflegeRest ⟨2025, 3, 1⟩ 40 0 false 5 false = some 80 ∧ pflegeRest ⟨2025, 3, 1⟩ 40 80 true 14 false = some 80 ∧
+    pflegeRest ⟨2025, 3, 1⟩ 40 80 true 16 false = some 0 ∧ pflegeRest ⟨2025, 3, 1⟩ 40 80 true 16 true = some 80 ∧
+    pflegeRest ⟨2025, 3, 1⟩ 40 80 false 5 false = some 0 ∧ pflegeRest ⟨2023, 7, 7⟩ 40 0 false 5 false = none := by
   decide
 
-/-- § 39 Abs 3: Die zweite Woche verdoppelt das Höchstausmaß, für jede Wochenstundenzahl. -/
+/-- § 39 Abs 4: Mit 15 Jahren hängt die zweite Woche an der Lesart. -/
+theorem kind_fuenfzehn_offen :
+    kindAlterPasst 14 false = .ja ∧ kindAlterPasst 15 false = .offen ∧ kindAlterPasst 16 false = .nein ∧
+    pflegeRest ⟨2025, 3, 1⟩ 40 80 true 15 false = none := by
+  decide
+
+/-- Ausgewiesen (entfaltet nur die Definition). § 39 Abs 3: Die zweite Woche verdoppelt das Höchstausmaß, für jede Wochenstundenzahl. -/
 theorem pflege_doppelt (w : Nat) : pflegeHoechstausmass w true = 2 * pflegeHoechstausmass w false := by
   simp [pflegeHoechstausmass, Nat.mul_comm]
 

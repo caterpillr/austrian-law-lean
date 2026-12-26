@@ -45,6 +45,8 @@ das S.WFG; sonst keine.
 
 ## Lesarten
 
+* **Lesart: Für § 34 geht § 50 Abs 1 Z 1 der Z 2 vor** (auch für früher beantragte Beihilfen); `einstellungAm` gibt für
+  Änderungen vor 2025 `none`.
 * **Lesart zu Abs 6: Z 2 nimmt die rückwirkende Pension oder den Ruhegenuss aus, nicht die Z 1.**
 * **Lesart zu Abs 8:** Ob ‚die Voraussetzungen gemäß Abs 7‘ zusätzlich zur Uneinbringlichkeit oder zum hohen Aufwand nötig sind oder
   für sich genügen, lässt die Aufzählung offen; das Modell gibt `offen`, wo die Lesarten auseinandergehen.
@@ -124,9 +126,9 @@ def einzustellen (l : Lage) : Wertung :=
     (Wertung.oder (Wertung.nicht l.voraussetzungenBestehen) l.widrigeBenuetzung)
 
 /-- § 34 Abs 3 letzter Satz: Die Einstellung wirkt mit Beginn des auf die Änderung folgenden Monats; steht die Einstellung nicht
-    fest, `none`. -/
+    fest oder liegt die Änderung vor 2025, `none`. -/
 def einstellungAm (aenderung : Datum) (l : Lage) : Option Datum :=
-  if einzustellen l = .ja then some (einstellungAb aenderung) else none
+  if Personen.gilt aenderung && einzustellen l = .ja then some (einstellungAb aenderung) else none
 
 /-! ## Rückzahlung und Absehen (§ 34 Abs 6 bis 8) -/
 
@@ -205,7 +207,8 @@ theorem einstellung_je_grund :
 theorem einstellung_wirkt_folgemonat :
     einstellungAm ⟨2026, 3, 1⟩ { beispielLage with mietvertragAufrecht := false } = some ⟨2026, 4, 1⟩ ∧
     einstellungAm ⟨2026, 3, 31⟩ { beispielLage with mietvertragAufrecht := false } = some ⟨2026, 4, 1⟩ ∧
-    einstellungAm ⟨2026, 3, 31⟩ beispielLage = none := by decide
+    einstellungAm ⟨2026, 3, 31⟩ beispielLage = none ∧
+    einstellungAm ⟨2024, 3, 10⟩ { beispielLage with mietvertragAufrecht := false } = none := by decide
 
 /-- § 34 Abs 6 Z 2: Nur die rückwirkende Pension ist ausgenommen; Z 1 bleibt. -/
 theorem pension_ist_ausgenommen :
