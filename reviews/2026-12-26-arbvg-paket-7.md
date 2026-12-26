@@ -87,7 +87,7 @@ Zitiert nur VwGH 93/02/0240 (zu § 160, als Vergleich). Art. 1 bis 4 und 79 nich
 
 ## Mutation
 
-`tools/mutiere.py -j 1`, drei Läufe (`/home/hsy/scratch/mut/arbvg7/`). Letzter Stand:
+`tools/mutiere.py -j 1`, drei Läufe. Letzter Stand:
 
 | Modul | gültig | getötet | überlebt |
 |---|---|---|---|
