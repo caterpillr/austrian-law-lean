@@ -46,6 +46,8 @@ einem Abs 2 über Verkaufsverbote durch Verordnung, `LWI40008678`). Für Tage da
   erteilte Bewilligung für Besitz oder Handel deckt, ist offen und bestimmt sich nach dem Bescheid.
 * **Anzeige der Trockenlegung (§ 43 Abs 2):** Ob sich eine rückwärts berechnete Frist auf den vorangehenden Werktag
   verschiebt, sagt der Text nicht; dazwischen ist die Rechtzeitigkeit offen.
+* **Weder eigenes noch überlassenes Gerät (§ 65 Abs 1), etwa gestohlenes:** Der Satz nennt nur Eigentum des Täters oder
+  Mitschuldigen und Überlassung durch den Verfügungsberechtigten. Ob ‚ohne Unterschied‘ darüber hinausreicht, ist offen.
 * **Verfall nach § 65 Abs 2:** Ohne die Regel des Abs 1 über das Eigentum gilt § 17 Abs 1 VStG (Eigentum des Täters oder
   Mitschuldigen oder eine vorwerfbare Überlassung). § 65 Abs 2 nennt § 52 und die Verordnung nach § 45 Abs 1, nicht § 45 Abs 3.
 
@@ -58,8 +60,9 @@ Treffer, VfGH zwei, LVwG fünf. Nur LVwG-AV-555/001-2015 führt das Wiener Fisch
 ## Befunde
 
 * **Ausnahmebewilligung hilft nicht gegen den Drahtsetzkescher (`ausnahme_nicht_fuer_kescher`).**
-* **Wer fremdes Gerät verwendet (`verfall_fremdes_geraet`):** Verbotene Geräte verfallen auch, wenn sie einem unbeteiligten
-  Dritten gehören; die gefangenen Fische nach § 65 Abs 2 nur unter den Voraussetzungen des § 17 VStG.
+* **Überlassenes fremdes Gerät (`verfall_fremdes_geraet`):** Verbotene Geräte verfallen nach § 65 Abs 1 auch, wenn der
+  Verfügungsberechtigte sie dem Täter überlassen hat, ohne die Übertretung erkennen zu müssen; Fische und andere Geräte nach
+  § 65 Abs 2 dann nicht (§ 17 Abs 1 VStG).
 
 ## Nicht modelliert
 
@@ -388,18 +391,32 @@ inductive Verfall where
   | moeglich
   /-- § 65 trägt keinen Verfall. -/
   | keiner
+  /-- Der Text entscheidet es nicht (Lesart im Dateikopf). -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- § 65 Abs 1 und 2 mit § 17 Abs 1 VStG. `vstgZulaessig`: die Gegenstände stehen im Eigentum des Täters oder eines
-    Mitschuldigen oder wurden ihnen trotz erkennbarer Verfallsgefahr überlassen; nur Abs 2 hängt davon ab.
+/-- Wem die Sache gehört und wie sie zum Täter kam (§ 65 Abs 1, § 17 Abs 1 VStG). -/
+inductive Herkunft where
+  /-- Eigentum des Täters oder eines Mitschuldigen. -/
+  | eigen
+  /-- Vom Verfügungsberechtigten überlassen, der die Verwendung für die Übertretung hätte erkennen müssen. -/
+  | ueberlassenErkennbar
+  /-- Vom Verfügungsberechtigten überlassen, ohne dass er das hätte erkennen müssen. -/
+  | ueberlassenNichtErkennbar
+  /-- Weder eigen noch überlassen, etwa gestohlen. -/
+  | wederNoch
+  deriving DecidableEq, Repr
+
+/-- § 65 Abs 1 und 2 mit § 17 Abs 1 VStG. Nach Abs 1 genügt Eigentum oder jede Überlassung; für andere Sachen ist er offen
+    (Lesart). Nach Abs 2 gilt § 17 Abs 1 VStG: Bei Überlassung muss die Verwendung erkennbar gewesen sein.
     @key p65/abs1
     @key p65/abs2 -/
-def verfall (tag : Datum) (a : Anlass) (vstgZulaessig : Bool) : Option Verfall :=
+def verfall (tag : Datum) (a : Anlass) (h : Herkunft) : Option Verfall :=
   abStand stand2014 tag <|
     match a with
-    | .verbotenesGeraet => Verfall.zwingend
-    | .selbstfang => Verfall.zwingend
-    | .befugnisOderSchonzeit => if vstgZulaessig then Verfall.moeglich else Verfall.keiner
+    | .verbotenesGeraet | .selbstfang => if h = .wederNoch then Verfall.offen else Verfall.zwingend
+    | .befugnisOderSchonzeit =>
+        if h = .eigen || h = .ueberlassenErkennbar then Verfall.moeglich else Verfall.keiner
     | .sonstiger => Verfall.keiner
 
 /-- § 65 Abs 3: Darf selbständig auf Verfall erkannt werden? Ja, wenn keine bestimmte Person verfolgt oder verurteilt werden
@@ -420,11 +437,12 @@ theorem ausnahme_hebt_auf (tag : Datum) (h : Datum.lt tag stand2014 = false) (m 
     (hm : m ≠ .drahtsetzkescher) : mittelVerboten tag m w ja = some nein := by
   cases w <;> cases m <;> simp_all [mittelVerboten, abStand, mittelUnweidgerecht] <;> decide
 
-/-- **Satz (§ 65 Abs 1):** Der Verfall verbotener Geräte hängt nicht am Eigentum. -/
-theorem verfall_fremdes_geraet (tag : Datum) (h : Datum.lt tag stand2014 = false) (v : Bool) :
-    verfall tag .verbotenesGeraet v = some .zwingend ∧
-    verfall tag .befugnisOderSchonzeit false = some .keiner := by
-  simp [verfall, abStand, h]
+/-- **Satz (§ 65 Abs 1 und 2):** Verbotene Geräte verfallen, ob sie dem Täter gehören oder ihm überlassen wurden. Musste der
+    Verfügungsberechtigte die Übertretung nicht erkennen, gibt es nach Abs 2 dagegen keinen Verfall. -/
+theorem verfall_fremdes_geraet (tag : Datum) (hs : Datum.lt tag stand2014 = false) (h : Herkunft) (hh : h ≠ .wederNoch) :
+    verfall tag .verbotenesGeraet h = some .zwingend ∧
+    verfall tag .befugnisOderSchonzeit .ueberlassenNichtErkennbar = some .keiner := by
+  simp [verfall, abStand, hs, hh]
 
 /-- **Satz (§ 45 Abs 3):** Für den Verbleib wirkt die Schonzeit gleich wie das Mindestmaß. -/
 theorem schonzeit_wie_untermass (tag : Datum) (v h a : Bool) (w : Wertung) :
@@ -509,15 +527,22 @@ example : mitfuehrenVerboten ⟨2026, 5, 1⟩ false (.fahrzeugOderAnlage false) 
     verbotenesGeraetVerboten ⟨2026, 5, 1⟩ true true false = some true ∧
     verbotenesGeraetVerboten ⟨2026, 5, 1⟩ true true true = some false := by decide
 
-example : verfall ⟨2026, 5, 1⟩ .selbstfang false = some .zwingend ∧ verfall ⟨2026, 5, 1⟩ .befugnisOderSchonzeit true = some .moeglich ∧
-    verfall ⟨2026, 5, 1⟩ .sonstiger true = some .keiner ∧ selbstaendigerVerfall ⟨2026, 5, 1⟩ true true = some true ∧
+example : verfall ⟨2026, 5, 1⟩ .selbstfang .eigen = some .zwingend ∧
+    verfall ⟨2026, 5, 1⟩ .selbstfang .wederNoch = some .offen ∧
+    verfall ⟨2026, 5, 1⟩ .verbotenesGeraet .wederNoch = some .offen ∧
+    verfall ⟨2026, 5, 1⟩ .befugnisOderSchonzeit .eigen = some .moeglich ∧
+    verfall ⟨2026, 5, 1⟩ .befugnisOderSchonzeit .ueberlassenErkennbar = some .moeglich ∧
+    verfall ⟨2026, 5, 1⟩ .befugnisOderSchonzeit .wederNoch = some .keiner ∧
+    verfall ⟨2013, 12, 31⟩ .verbotenesGeraet .eigen = none ∧
+    verfall ⟨2026, 5, 1⟩ .sonstiger .eigen = some .keiner ∧ selbstaendigerVerfall ⟨2026, 5, 1⟩ true true = some true ∧
     selbstaendigerVerfall ⟨2026, 5, 1⟩ false true = some false ∧
     selbstaendigerVerfall ⟨2013, 12, 31⟩ true true = none := by decide
 
 example : mittelVerboten ⟨2026, 5, 1⟩ .drahtsetzkescher nein ja = some ja :=
   ausnahme_nicht_fuer_kescher _ (by decide) _ _
 example : mittelVerboten ⟨2026, 5, 1⟩ .gift nein ja = some nein := ausnahme_hebt_auf _ (by decide) _ _ (by decide)
-example : verfall ⟨2026, 5, 1⟩ .verbotenesGeraet false = some .zwingend := (verfall_fremdes_geraet _ (by decide) false).1
+example : verfall ⟨2026, 5, 1⟩ .verbotenesGeraet .ueberlassenNichtErkennbar = some .zwingend :=
+  (verfall_fremdes_geraet _ (by decide) _ (by decide)).1
 example : verbleib ⟨2026, 5, 1⟩ ⟨true, false, true, true, ja, false⟩ = verbleib ⟨2026, 5, 1⟩ ⟨false, true, true, true, ja, false⟩ :=
   schonzeit_wie_untermass _ _ _ _ _
 example : verbleib ⟨2026, 5, 1⟩ ⟨false, false, false, false, ja, false⟩ = some .nichtZuruecksetzen :=

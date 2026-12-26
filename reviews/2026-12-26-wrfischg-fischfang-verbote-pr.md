@@ -91,3 +91,10 @@ Die Funktion hat keine Eingabe zur Person und gibt jedem `ja`. Vorschlag: `Perso
 | 3.2 | Unter „Nicht modelliert“ aufgenommen. |
 | 3.3 | Als Annahme im Docstring genannt. |
 | 4 | Wien in den Fragen genannt, Unmündige ergänzt, zwei Docstrings berichtigt, „nur“ gestrichen und Gegenschluss als Lesart genannt, Bezug bei `beschlagnahme` erklärt. |
+
+## Nachtrag: Endkontrolle vor dem PR
+
+Eine weitere Durchsicht (Claude) der Definitionen gegen den Wortlaut fand einen Fehler der Klasse 1: `verfall` erklärte verbotene
+Geräte nach § 65 Abs 1 ohne Rücksicht auf ihre Herkunft für verfallen, also auch gestohlene. Der Text nennt nur Eigentum des Täters
+oder eines Mitschuldigen und Überlassung durch den Verfügungsberechtigten. Behoben: Die Herkunft ist jetzt eine Eingabe
+(`Herkunft`), für weder eigene noch überlassene Geräte ist das Ergebnis `offen`; Satz, Befund und Beispiele sind angepasst.

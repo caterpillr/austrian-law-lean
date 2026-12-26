@@ -186,7 +186,7 @@ theorem frage_materialkosten :
 
 open HbG.Verguetung in
 /-- **Frage:** Ich wohne längst woanders und habe nie schriftlich auf die Dienstwohnung verzichtet. Ist mein Anspruch darauf weg?
-    **Antwort:** Nein: § 13 Abs 5 HbG verlangt einen schriftlichen Verzicht Ein Ersatzentgelt nach Abs 6 gibt es ohne wirksamen Verzicht
+    **Antwort:** Nein: § 13 Abs 5 HbG verlangt einen schriftlichen Verzicht. Ein Ersatzentgelt nach Abs 6 gibt es ohne wirksamen Verzicht
     nicht. Das gilt für Dienstverträge, die vom 1. Juli 1970 bis 30. Juni 2000 geschlossen wurden (§ 31 Abs 5). -/
 theorem frage_dienstwohnung_ohne_verzicht :
     verzicht ⟨1990, 4, 1⟩ .ja false = .nein ∧ ersatzentgelt (verzicht ⟨1990, 4, 1⟩ .ja false) 19600 = .keines := by decide
