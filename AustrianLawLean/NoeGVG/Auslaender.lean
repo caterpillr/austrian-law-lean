@@ -30,9 +30,17 @@ Rechtsgeschäfte ist die frühere Fassung anzuwenden).
 ## Lesarten
 
 * „Überwiegend“ und „in der Mehrheit“ heißt mehr als die Hälfte.
+* Alle Funktionen setzen Rechtsgeschäfte unter Lebenden voraus (§ 17 Abs 1).
 * § 15 Z 2: Ohne die eidesstattliche Erklärung gegenüber dem Grundbuchsgericht (oder in der Vertragsurkunde) gilt die
   Ausnahme nicht; das Modell verlangt beides, Freiheit und Erklärung.
 * § 17 Abs 2: Ob derselbe wirtschaftliche Zweck erreicht wird, ist eine Wertung.
+
+## Befunde
+
+* Ein gewöhnlicher Mietvertrag einer ausländischen Person braucht nur bei demselben wirtschaftlichen Zweck eine
+  Genehmigung (§ 17 Abs 2).
+* Ohne Interesse des Landes oder einer Gemeinde und ohne zehn Jahre Hauptwohnsitz ist § 19 nie erfüllt
+  (`ohne_interesse_und_wohnsitz_nie`).
 
 ## Nicht modelliert
 
@@ -44,8 +52,8 @@ Rechtsgeschäfte ist die frühere Fassung anzuwenden).
 * @nicht-modelliert p3/z3: Betrieb, für die anderen Abschnitte.
 * @nicht-modelliert p3/z4: Interessent, für das Interessentenverfahren.
 * @nicht-modelliert p3/litc: Förderungsfonds und Grundbesitz, für die anderen Abschnitte.
-* @nicht-modelliert p19/z1: in `NoeGVG.Verfahren.keinHindernisParagraph19`.
-* @nicht-modelliert p19/z2: in `NoeGVG.Verfahren.keinHindernisParagraph19`.
+* @nicht-modelliert p19/z1: bereits modelliert in `NoeGVG.Verfahren.keinHindernisParagraph19`.
+* @nicht-modelliert p19/z2: bereits modelliert in `NoeGVG.Verfahren.keinHindernisParagraph19`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -60,7 +68,7 @@ open AustrianLawLean.NoeGVG.Verfahren (novelle2019 Auslaender keinHindernisParag
 
 /-! ## Ausländische Person (§ 3 Z 6) -/
 
-/-- § 3 Z 6 lit a bis e; Anteile in Prozent. -/
+/-- § 3 Z 6 lit a bis e; Anteile in Hundertstelprozent (5000 ist die Hälfte). -/
 inductive Erwerber where
   | mensch (oesterreicher : Bool)
   /-- lit b: juristische Person; `sitzImAusland` oder überwiegend ausländischer Besitz der Anteile. -/
@@ -77,16 +85,16 @@ inductive Erwerber where
     @key p3/z6 -/
 def istAuslaendisch : Erwerber → Bool
   | .mensch oe => !oe
-  | .juristisch sitz anteile => sitz || decide (50 < anteile)
-  | .personengesellschaft v => decide (50 < v)
-  | .verein m => decide (50 < m)
-  | .stiftung b verwaltung => decide (50 < b) || verwaltung
+  | .juristisch sitz anteile => sitz || decide (5000 < anteile)
+  | .personengesellschaft v => decide (5000 < v)
+  | .verein m => decide (5000 < m)
+  | .stiftung b verwaltung => decide (5000 < b) || verwaltung
 
 /-- § 3 Z 6 lit b bis e: Die Hälfte genügt nicht, eine überwiegend ausländische Verwaltung der Stiftung schon. -/
-theorem haelfte_genuegt_nicht : istAuslaendisch (.juristisch false 50) = false
-    ∧ istAuslaendisch (.verein 50) = false ∧ istAuslaendisch (.personengesellschaft 50) = false
-    ∧ istAuslaendisch (.stiftung 50 false) = false ∧ istAuslaendisch (.stiftung 0 true) = true
-    ∧ istAuslaendisch (.juristisch false 51) = true := by decide
+theorem haelfte_genuegt_nicht : istAuslaendisch (.juristisch false 5000) = false
+    ∧ istAuslaendisch (.verein 5000) = false ∧ istAuslaendisch (.personengesellschaft 5000) = false
+    ∧ istAuslaendisch (.stiftung 5000 false) = false ∧ istAuslaendisch (.stiftung 0 true) = true
+    ∧ istAuslaendisch (.juristisch false 5100) = true := by decide
 
 /-! ## Gleichstellung (§ 15) -/
 
@@ -131,7 +139,7 @@ def artPflichtig : Art → Wertung → Wertung
   | .anderes, derselbeZweck => derselbeZweck
   | _, _ => .ja
 
-/-- § 17 Abs 2: Umgehungsgeschäfte zählen, sonstige nicht.
+/-- § 17 Abs 2: Umgehungsgeschäfte zählen, sonstige nicht (ausgewiesen: folgt unmittelbar aus der Definition).
     @key p17/abs2 -/
 theorem umgehung (w : Wertung) : artPflichtig .anderes w = w ∧ artPflichtig .eigentum w = .ja := by
   exact ⟨rfl, rfl⟩
@@ -142,13 +150,13 @@ theorem umgehung (w : Wertung) : artPflichtig .anderes w = w ∧ artPflichtig .e
 def genehmigungNoetig (stichtag : Datum) (e : Erwerber) (g : Gleichstellung) (art : Art) (derselbeZweck : Wertung)
     (verhaeltnis : Ausnahme18) : Option Wertung :=
   if Datum.lt stichtag novelle2019 then none
-  else if !istAuslaendisch e || genehmigungsfrei18 verhaeltnis then some .nein
+  else if !istAuslaendisch e || genehmigungsfrei18 { verhaeltnis with stichtag := stichtag } then some .nein
   else some (Wertung.und (artPflichtig art derselbeZweck)
     (Wertung.nicht (gleichgestellt (match e with | .mensch _ => true | _ => false) g)))
 
 /-- Inländer und Ausnahmen nach § 18 brauchen nie eine Genehmigung. -/
 theorem frei_wenn (stichtag : Datum) (e : Erwerber) (g : Gleichstellung) (art : Art) (z : Wertung) (v : Ausnahme18)
-    (hs : Datum.lt stichtag novelle2019 = false) (h : istAuslaendisch e = false ∨ genehmigungsfrei18 v = true) :
+    (hs : Datum.lt stichtag novelle2019 = false) (h : istAuslaendisch e = false ∨ genehmigungsfrei18 { v with stichtag := stichtag } = true) :
     genehmigungNoetig stichtag e g art z v = some .nein := by
   unfold genehmigungNoetig
   rcases h with h | h <;> simp [hs, h]
@@ -172,7 +180,7 @@ example : genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch true) ⟨.offen, false, fa
 
 /-! ## Die Voraussetzung des § 19 Z 3 -/
 
-/-- § 19 Z 3 und VwGH Ra 2025/11/0118 (`ECLI:AT:VWGH:2026:RA2025110118.L01`): Rechtsprechungssatz: Ohne Interesse des Landes
+/-- § 19 Z 3 und VwGH Ra 2025/11/0118 (`ECLI:AT:VWGH:2026:RA2025110118.L01`): Ohne Interesse des Landes
     oder einer Gemeinde und ohne zehn Jahre Hauptwohnsitz ist § 19 nie erfüllt, mag auch sonst nichts entgegenstehen.
     @key p19/t1 -/
 theorem ohne_interesse_und_wohnsitz_nie (a : Auslaender) (h1 : a.landesinteresse = .nein) (h2 : a.hauptwohnsitzJahre < 10) :
