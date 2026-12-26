@@ -2536,6 +2536,8 @@
 | [`KtnBiWG/Zucht.lean`](AustrianLawLean/KtnBiWG/Zucht.lean) | §§ 12, 13 K-BiWG (Schutz- und Reinzuchtgebiete) | `ktn_schutzgebiet_fuenf_km`, `ktn_reinzuchtgebiet_radius` |
 | [`KtnBSFG/Befugnis.lean`](AustrianLawLean/KtnBSFG/Befugnis.lean) | §§ 5, 6, 10, 11, 17, 35, 40, 41 Kärntner Berg- und Schiführergesetz | `grob_ohne_wirkung`, `strafrahmen_hoechstens`, `aussetzung_sperrt`, `ktn_nachweis_grenze` |
 | [`KtnBSFG/Bergfuehrer.lean`](AustrianLawLean/KtnBSFG/Bergfuehrer.lean) | § 4 Abs 2, § 5 Abs 2, 3, § 8 Abs 3 Kärntner Berg- und Schiführergesetz | `verlaesslichkeit_beschraenkt_offen`, `gewinnsucht_mit_beschraenkt_nein`, `gewinnsucht_allgemein`, `sprache_allgemein`, `genehmigung_ja_nur_wenn` |
+| [`KtnBSFG/Schulen.lean`](AustrianLawLean/KtnBSFG/Schulen.lean) | §§ 34, 36, 37 des Kärntner Berg- und Schiführergesetzes (Bergsteigerschulen) | `bergwanderschule_nie_allein`, `vertretung_nur_wenn` |
+| [`KtnBSFG/Wanderfuehrer.lean`](AustrianLawLean/KtnBSFG/Wanderfuehrer.lean) | §§ 20, 23, 27, 30 und Übergangsrecht des Kärntner Berg- und Schiführergesetzes | `gefaelle_neu_weiter_als_alt`, `abs3_gemischt_offen` |
 | [`KtnBStG/Angehoerige.lean`](AustrianLawLean/KtnBStG/Angehoerige.lean) | § 14 Abs 2 bis 4 K-BStG (Kärnten) | `ehegatte_vor_allen`, `haushalt_gdw`, `niemand_da_gemeinde` |
 | [`KtnBStG/Bestimmung.lean`](AustrianLawLean/KtnBStG/Bestimmung.lean) | §§ 13 Abs 5, 17 Kärntner Bestattungsgesetz (Bestimmungsrecht, Asche nur in Bestattungsanlagen) | `garten_ohne_anlage` |
 | [`KtnBStG/Fristen.lean`](AustrianLawLean/KtnBStG/Fristen.lean) | § 14 Abs 1 K-BStG (Kärnten) | `untergrenze`, `keine_obergrenze` |
@@ -2987,7 +2989,10 @@
 | [`OoeJagdG/Jagdkarte.lean`](AustrianLawLean/OoeJagdG/Jagdkarte.lean) | §§ 30 bis 33, 35 Oö. Jagdgesetz 2024 | `unter_sechzehn_nie`, `waffenverbot_verweigert_immer`, `sonstige_verurteilung_nur_bei_zweifel`, `strafregister_sperrt_trotz_abs5`, `minderjaehrig_nur_begleitet` |
 | [`OoeJagdG/Wild.lean`](AustrianLawLean/OoeJagdG/Wild.lean) | §§ 42, 63, 64 Oö. Jagdgesetz 2024 | `ganzjaehrig_geschont_kein_ersatz`, `abgelehnte_schutzmassnahme_verliert`, `wechselwild_rueckgriff_nur_bei_fehlenden_vorkehrungen` |
 | [`OoeJSchG/QuerschnittAllaussagen.lean`](AustrianLawLean/OoeJSchG/QuerschnittAllaussagen.lean) | §§ 5, 8 Oö. JSchG 2001 (Allaussagen) | `erlaubteZeit_unter14_gdw`, `erlaubteZeit_mono`, `stoffVerboten_gdw` |
+| [`OoeKAG/Betrieb.lean`](AustrianLawLean/OoeKAG/Betrieb.lean) | §§ 41a, 42, 75 bis 77, 89 Oö. KAG (Arzneimittelkommission, Abgangsdeckung, Gemeindebeiträge, Fortbetrieb) | `hoechstdeckung` |
+| [`OoeKAG/Gebuehren.lean`](AustrianLawLean/OoeKAG/Gebuehren.lean) | §§ 51, 53 bis 56 Oö. KAG (Pflegegebühren, Ärztehonorar, Zahlungspflicht, Rechnung, Zinsen, Einspruch) | `zinsen_erst_nach_sechs_wochen` |
 | [`OoeKAG/Kostenbeitrag.lean`](AustrianLawLean/OoeKAG/Kostenbeitrag.lean) | § 52 Oö. KAG 1997 (Kostenbeitrag je Pflegetag) | `ooe_hoechstens_2026` |
+| [`OoeKAG/Patient.lean`](AustrianLawLean/OoeKAG/Patient.lean) | §§ 20 Abs 5, 21, 46, 48, 49 Oö. KAG (Auskunft, Aufbewahrung, Einsicht, Aufnahme, Entlassung, Obduktion) | `unabweisbar_muss_aufgenommen` |
 | [`OoeKBBG/Betrieb.lean`](AustrianLawLean/OoeKBBG/Betrieb.lean) | §§ 3, 8, 9, 11, 27 Oö. KBBG | `wochen_grenze`, `regeloeffnung_grenzen`, `randzeit_grenzen`, `personal_grenzen`, `beitragsart_beispiele` |
 | [`OoeKBBG/Gruppen.lean`](AustrianLawLean/OoeKBBG/Gruppen.lean) | § 7 Oö. KBBG mit Übergangsrecht LGBl 56/2023, 45/2024 | `hoechst_fallend`, `mindest_le_hoechst`, `krabbelstube_teilung_grenzen`, `aufteilung_haelt_hoechstzahl`, `aufteilung_unter_mindest_formen` |
 | [`OoeKBBG/Kindergartenpflicht.lean`](AustrianLawLean/OoeKBBG/Kindergartenpflicht.lean) | §§ 3a, 3b, 3c Oö. KBBG | `beginn_lesarten_verschieden_gdw`, `kein_zugleich_pflichtig`, `kindergartenpflichtig_gdw`, `abmeldung_frist_grenze` |
@@ -4313,6 +4318,8 @@
 | [`VbgBauG/Querschnitt.lean`](AustrianLawLean/VbgBauG/Querschnitt.lean) | §§ 18, 19, 20 Vbg. BauG | `gartenhaus_randfaelle`, `ohne_abstaende_bewilligung`, `pool_anzeige` |
 | [`VbgBergfG/Befugnis.lean`](AustrianLawLean/VbgBergfG/Befugnis.lean) | §§ 17, 18, 19, 20, 44, 46, 47, 48 Vorarlberger Bergführergesetz | `vbg_erlischt_grenze`, `winterbergfuehrer_monate`, `vbg_strafe_hoechstens` |
 | [`VbgBergfG/Bergfuehrer.lean`](AustrianLawLean/VbgBergfG/Bergfuehrer.lean) | § 4 Abs 1, 3, 4 Vorarlberger Bergführergesetz | `vbg_ausschluss_schlaegt_offen`, `konzession_ja_nur_wenn`, `widerruf_grenze_beidseitig`, `achtzehn_grenze_beidseitig`, `vbg_geltungsbeginn_grenze` |
+| [`VbgBergfG/Schulen.lean`](AustrianLawLean/VbgBergfG/Schulen.lean) | §§ 27, 29 Abs 4, 33, 48 Abs 3 des Vorarlberger Bergführergesetzes (Schulen) | `ruhen_beendet_nicht_mehr` |
+| [`VbgBergfG/Wanderfuehrer.lean`](AustrianLawLean/VbgBergfG/Wanderfuehrer.lean) | §§ 22, 23, 26, 47 Abs 4 des Vorarlberger Bergführergesetzes (Wanderführer) | `altberechtigung_enger`, `untersagung_braucht_beides` |
 | [`VbgBestG/Bestimmung.lean`](AustrianLawLean/VbgBestG/Bestimmung.lean) | §§ 3 Abs 2 und 6, 25 Abs 7 Vorarlberger Bestattungsgesetz (Bestimmungsrecht, Urne außerhalb) | `teil_auf_friedhof_noetig` |
 | [`VbgBestG/Fristen.lean`](AustrianLawLean/VbgBestG/Fristen.lean) | §§ 7 Abs 1, 22 Abs 1 Vbg. BestG: Totenbeschau, Bestattungspflicht 72 Stunden und zehn Tage, Genehmigung | `bestattung_grenze_mit_kuehlung`, `klaerung_offen_offen` |
 | [`VbgBestG/Grab.lean`](AustrianLawLean/VbgBestG/Grab.lean) | §§ 26, 35, 38, 39, 40, 45, 66 Vorarlberger Bestattungsgesetz | `genehmigung_gebunden`, `altrecht_erloschen`, `auflassung_faelle` |
