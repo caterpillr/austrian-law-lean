@@ -146,6 +146,10 @@ Definitionen ohne gültigen Werkzeug-Mutanten (`giltAlsOriginalurkunde9a`, `Einl
 
 **Nachlauf nach dem Review** (`--def` auf `zuruecknahmeDerAnmeldung9`, `vereinfachtMoeglich9a`, `restschuld10`, `mindestersatz10`, `-j 2`, `~/scratch/mut/gmbhg/fix1/anm9`): 36 Mutanten, 23 gültig, 23 getötet, 0 überlebt, 13 ungültig.
 
+## Kundmachung auf EVI
+
+**Heute:** § 6 Abs 1 Satz 1 WZEVI-Gesetz (`NOR40252952`): „Die in Bundesgesetzen angeordneten Verlautbarungen in der Wiener Zeitung oder im Amtsblatt zur Wiener Zeitung haben anstelle dieses Mediums auf EVI zu erfolgen.“ (seit 1. Juli 2023, § 12 Abs 1 und 2, `NOR40269681`). EVI ist die Elektronische Verlautbarungs- und Informationsplattform des Bundes. Die Ausnahme des § 12 Satz 1 gilt der Bekanntmachung im Amtsblatt; folgt man dem, entfällt bei der Gründung auch die Verlautbarung auf EVI, die § 10 UGB heute an dessen Stelle vorsieht (Lesart; der Text sagt dazu nichts).
+
 ## Nicht modelliert
 
 Nicht abgebildet sind die Rechtsmittel im Firmenbuchverfahren (RS0005933, RS0006925, RS0059507), die Prüfung durch das Firmenbuchgericht (RS0113659, RS0059639, RS0059773, RS0087395), Insolvenz- und Exekutionsrecht (RS0049450, RS0087648), die außer Kraft getretene Gründungsprivilegierung und frühere Fassungen (RS0132873, RS0131800, RS0130284, RS0131364, RS0129708), die Publizität nach dem HGB (RS0059686), die Gesellschafterliste (RS0059346) sowie Genossenschafts-, Vertretungs- und Prozessfragen (RS0059165, RS0059691, RS0035330, RS0087475).

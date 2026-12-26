@@ -35,6 +35,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt (10. 12. 2026): OGH-Rechtssätze zu §§ 40, 105 und 107 ArbVG (Justiz). Es gibt keinen gefundenen Rechtssatz, der ausdrücklich sagt, dass eine Kündigung
 ganz ohne Verständigung rechtsunwirksam ist (siehe Annahmen).
 
+* **OGH RS0052030** (ECLI:AT:OGH0002:1994:RS0052030): »In die Anfechtungsfrist der §§ 105 Abs 4 und 107 ArbVG sind gemäß § 169
+  ArbVG in Verbindung mit § 33 Abs 3 AVG die Tage des Postenlaufes nicht einzurechnen.«
 * **OGH RS0051100** (ECLI:AT:OGH0002:1986:RS0051100): »Die Pflicht, Belegschaftsorgane zu bilden, trifft nicht den Betriebsinhaber, sondern die Arbeiterschaft
   des Unternehmens. Die Rechte der Arbeitnehmer sind, wenn ein Betriebsrat nicht besteht, durch § 107 ArbVG geschützt. Ein betriebsverfassungsrechtliches
   Vorverfahren im Sinne des § 105 ArbVG findet in derartigen Fällen nicht statt.« Im Modell: `pflichtenBeiKuendigung`, `brLage`.
@@ -68,12 +70,14 @@ ganz ohne Verständigung rechtsunwirksam ist (siehe Annahmen).
   Betriebsrat zur Anfechtung verlangt hat und der Betriebsrat dem nicht nachkommt (Satz 3, RS0133000; ob der Betriebsrat dem Verlangen nachkommt, ist hier nicht geprüft: das Modell nennt nur das Fristende des
   Arbeitnehmers); ohne Betriebsrat, aber mit Errichtungspflicht, zwei Wochen ab Zugang (§ 107).
 * **Rechtzeitigkeit (`rechtzeitigAm_grenzen`, `anfechtungsfrist_verschiebung`):** Am letzten Tag der Frist rechtzeitig, am Tag danach nicht mehr. Fällt das Ende auf einen freien Tag, rückt es nach § 33 Abs 2 AVG auf den nächsten anderen Tag: Zugang am 23. 12. 2026, zwei Wochen enden rechnerisch am Feiertag 6. 1. 2027 und damit am 7. 1. 2027.
+* **Bei der Post reicht das Aufgeben (`anfechtung_aufgabe_zaehlt`):** Wer die Klage am letzten Tag zur Post gibt, ist rechtzeitig.
 * **Entlassung (`beratungsfrist_entlassung`):** Beratung binnen drei Arbeitstagen nach der Verständigung, Betriebskalender als Parameter.
 
 **Annahmen:** Zeitpunkte sind Kalendertage (`Grundlagen.Datum`). Fristen werden nach § 169 ArbVG mit §§ 32 und 33 AVG berechnet (`AVG.Fristen`): Der Tag des Ereignisses zählt nicht mit; eine Frist von einer oder
 zwei Wochen endet mit Ablauf des benennungsgleichen Tages; fällt das Ende auf einen Samstag, Sonntag, Feiertag, Karfreitag oder den 24. Dezember, ist der nächste andere Tag der letzte Tag der Frist (§ 33 Abs 2 AVG).
-Welche Tage frei sind, gibt der Aufrufer als `Kalender` an (Beispiel: `AVG.Fristen.kalender2026`). Der Postlauf (§ 33 Abs 3 AVG) ist nicht modelliert: Als Tag der Anfechtung zählt der Tag des Einlangens der Klage bei
-Gericht; ob § 33 Abs 3 AVG auf die Klage anzuwenden ist, wurde nicht geprüft. **Lesart:** Wurde der Betriebsrat vor der Kündigung überhaupt nicht verständigt (`Verstaendigung.keine`), ist die Kündigung nach dem Modell rechtsunwirksam
+Welche Tage frei sind, gibt der Aufrufer als `Kalender` an (Beispiel: `AVG.Fristen.kalender2026`). Der Postlauf zählt nicht (§ 33 Abs 3 AVG, RS0052030):
+Wird die Klage zur Post gegeben, ist der Tag der Aufgabe maßgeblich, sonst der Tag des Einlangens bei Gericht
+(`anfechtungRechtzeitig`; `rechtzeitigAm` bekommt den maßgeblichen Tag). **Lesart:** Wurde der Betriebsrat vor der Kündigung überhaupt nicht verständigt (`Verstaendigung.keine`), ist die Kündigung nach dem Modell rechtsunwirksam
 (`unwirksamOhneVerstaendigung`); ist zweifelhaft, ob eine Äußerung als Verständigung genügt (`Verstaendigung.zweifelhaft`), bleibt der Ausgang `offen`. Der Wortlaut des § 105 Abs 2 Satz 2 spricht nur von einer Kündigung „vor Ablauf dieser Frist“; die Frist beginnt mit der Verständigung, ohne sie läuft sie nicht ab. Ein Rechtssatz,
 der das ausdrücklich sagt, wurde nicht gefunden (RIS-Abfrage zu § 105 Abs 1 und 2 am 10. 12. 2026 mit allen Rechtssätzen durchgesehen). Die Wirkung `ohneMangelDesVorverfahrens` heißt nur, dass die Kündigung nicht wegen des Vorverfahrens unwirksam ist; andere Gründe (Sozialwidrigkeit, Motiv,
 Kündigungsschutzgesetze) bleiben offen (siehe `ArbVG.Kuendigungsanfechtung`).
@@ -226,6 +230,11 @@ def rechtzeitigAm (f : AnfechtungsFrist) (tag : Datum) : Rechtzeitigkeit :=
   | .keinAnfechtungsrecht => .keinAnfechtungsrecht
   | .offen => .offen
 
+/-- **Rechtzeitig mit Postlauf (§ 169 ArbVG mit § 33 Abs 3 AVG, RS0052030):** `aufgabe`: Tag der Übergabe an die Post, falls so
+eingebracht; dann zählt er, sonst der Tag des Einlangens bei Gericht. -/
+def anfechtungRechtzeitig (f : AnfechtungsFrist) (eingelangt : Datum) (aufgabe : Option Datum) : Rechtzeitigkeit :=
+  rechtzeitigAm f (aufgabe.getD eingelangt)
+
 /-- Der nächste Arbeitstag nach `d` im Betriebskalender `istArbeitstag` (RS0111403; Suche höchstens `fuel` Tage, danach der Folgetag). -/
 def naechsterArbeitstag (istArbeitstag : Datum → Bool) (d : Datum) : Nat → Datum
   | 0 => d.folgetag
@@ -304,6 +313,14 @@ theorem rechtzeitigAm_grenzen :
     rechtzeitigAm (.bis ⟨2026, 3, 16⟩) ⟨2026, 3, 16⟩ = .innerhalbDerFrist ∧
     rechtzeitigAm (.bis ⟨2026, 3, 16⟩) ⟨2026, 3, 17⟩ = .nachFristende ∧
     rechtzeitigAm .keinAnfechtungsrecht ⟨2026, 3, 16⟩ = .keinAnfechtungsrecht ∧ rechtzeitigAm .offen ⟨2026, 3, 16⟩ = .offen := by
+  decide
+
+/-- **Satz (Postlauf, § 33 Abs 3 AVG):** Fristende 16. 3. 2026: aufgegeben am 16. 3., eingelangt am 20. 3.: rechtzeitig; aufgegeben am
+17. 3.: nicht; ohne Aufgabe zählt das Einlangen. -/
+theorem anfechtung_aufgabe_zaehlt :
+    anfechtungRechtzeitig (.bis ⟨2026, 3, 16⟩) ⟨2026, 3, 20⟩ (some ⟨2026, 3, 16⟩) = .innerhalbDerFrist ∧
+    anfechtungRechtzeitig (.bis ⟨2026, 3, 16⟩) ⟨2026, 3, 20⟩ (some ⟨2026, 3, 17⟩) = .nachFristende ∧
+    anfechtungRechtzeitig (.bis ⟨2026, 3, 16⟩) ⟨2026, 3, 20⟩ none = .nachFristende := by
   decide
 
 /-- **Satz (Verschiebung nach § 33 Abs 2 AVG, § 169 ArbVG):** Zugang am Mittwoch, 23. 12. 2026: Zwei Wochen enden rechnerisch am 6. 1. 2027 (Heilige Drei Könige), die Frist daher am 7. 1.; Zugang am Freitag, 18. 12. 2026:

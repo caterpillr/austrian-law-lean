@@ -62,8 +62,6 @@ Abfrage in `BAO.Verwaltungskostenbeitrag`.
 @nicht-modelliert p115/abs1/satz1: Ermittlungspflicht; ihre Einschränkung ist modelliert
 @nicht-modelliert p115/abs2: Parteiengehör als Auftrag, ohne eigene Rechtsfolge im Wortlaut
 @nicht-modelliert p115/abs3: Würdigung auch zugunsten, ohne eigene Rechtsfolge im Wortlaut
-@nicht-modelliert p118/abs4/s1: elektronische Einbringung nur bei inländischer Steuernummer, siehe `elektronischEinzubringen`
-@nicht-modelliert p118/abs5/satz2: Auswahl unter mehreren zuständigen Finanzämtern nach der ersten Kenntnis (Tatsache)
 @nicht-modelliert p118b/abs2/satz3: Inhalt des Antrags (Unternehmer, Steuerverwaltungen, Risiken), ohne eigene Rechtsfolge
 @nicht-modelliert p118b/abs2/satz6: Kenntnisnahme der Datenverarbeitung, siehe Abs 6
 @nicht-modelliert p118b/abs2/satz7: Verordnungsermächtigung
@@ -232,7 +230,8 @@ structure Antrag where
 def antragVollstaendig (a : Antrag) : Bool :=
   a.sachverhalt && a.besonderesInteresseDargelegt && a.rechtsproblem && a.rechtsfragen && a.rechtsansicht && a.beitragsangaben
 
-/-- § 118 Abs 4 Schlussteil: Ist elektronisch in FinanzOnline einzubringen? Wenn eine inländische Steuernummer besteht. -/
+/-- § 118 Abs 4 Schlussteil: Ist elektronisch in FinanzOnline einzubringen? Wenn eine inländische Steuernummer besteht.
+    @key 10003940/p118/abs4/s1 -/
 def elektronischEinzubringen (inlaendischeSteuernummer : Bool) : Option Bool :=
   if inlaendischeSteuernummer then some true else none
 
@@ -255,6 +254,21 @@ inductive Amt where
     Verwirklichung voraussichtlich zuständig wäre.
     @key 10003940/p118/abs5/satz1 -/
 def zustaendiges (erhebendesVorhanden : Bool) : Amt := if erhebendesVorhanden then .erhebendesOderFeststellendes else .voraussichtlich
+
+/-- Welches von zwei zuständigen Finanzämtern den Bescheid erlässt. -/
+inductive Bescheidamt where
+  | erstes
+  | zweites
+  deriving DecidableEq, Repr
+
+/-- § 118 Abs 5 Satz 2: Sind mehrere Finanzämter zuständig, erlässt das den Bescheid, das als erstes Kenntnis vom Antrag erlangt
+    (Tage der Kenntnis). `none`: am selben Tag; der Text sagt nicht, welches.
+    @key 10003940/p118/abs5/satz2 -/
+def bescheidzustaendigkeit (kenntnisErstes kenntnisZweites : AustrianLawLean.AVG.Fristen.Tag) : Option Bescheidamt :=
+  if kenntnisErstes < kenntnisZweites then some .erstes else if kenntnisZweites < kenntnisErstes then some .zweites else none
+
+example : bescheidzustaendigkeit 1 2 = some .erstes ∧ bescheidzustaendigkeit 3 2 = some .zweites ∧
+    bescheidzustaendigkeit 2 2 = none := by decide
 
 /-- § 118 Abs 5a: Zieltag für den Auskunftsbescheid, zwei Monate nach der Antragstellung (§ 108).
     Vor dem 1. Juli 2019 gibt es die Regel nicht (`none`).

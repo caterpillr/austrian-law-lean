@@ -201,7 +201,11 @@
         "AustrianLawLean/UGB/SeeversicherungDoppel.lean",
         "AustrianLawLean/UGB/SeeversicherungEntschaedigung.lean",
         "AustrianLawLean/UGB/SeeversicherungPraemieGefahr.lean",
-        "AustrianLawLean/UGB/SeeversicherungWert.lean"
+        "AustrianLawLean/UGB/SeeversicherungWert.lean",
+        "AustrianLawLean/VersVG/Geltung.lean"
+      ],
+      "historisch": [
+        "NOR12026625"
       ]
     },
     {
@@ -338,7 +342,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/VersVG/Form.lean"
+        "AustrianLawLean/VersVG/Form.lean",
+        "AustrianLawLean/VersVG/Geltung.lean"
       ]
     },
     {
@@ -3467,6 +3472,239 @@
         "NOR40018144",
         "NOR40022167"
       ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "185",
+      "dokumentnummer": "NOR12026624",
+      "hash": "sha256:2b8523acfaf3cde9641d37f8652825b25c0fd2cb1489d0bd825ca6d128eeb39d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Unfall.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "180",
+      "dokumentnummer": "NOR12026619",
+      "hash": "sha256:013b931e44e90924218c3615a497317c56581c65be55c38133149e75995ff12f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Unfall.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "181",
+      "dokumentnummer": "NOR12026620",
+      "hash": "sha256:9c79661ad5babe7bd1b7dc359c308641d5a0f28d22a82698c2e67d46b19b0641",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Unfall.lean",
+        "AustrianLawLean/Fragen/VersicherungUnfall.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "182",
+      "dokumentnummer": "NOR12026621",
+      "hash": "sha256:664af135488e5a1ce2809d5e1b394f17334141d1df26a08ad16acf7f7be93367",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Unfall.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "183",
+      "dokumentnummer": "NOR12026622",
+      "hash": "sha256:6a62b93e97238f53361ea3bdeb5146d83670159b37a87bf993f42063e77e5e63",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Unfall.lean",
+        "AustrianLawLean/Fragen/VersicherungUnfall.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "179",
+      "dokumentnummer": "NOR40200796",
+      "hash": "sha256:2fa05e637aca7328afdb37faf257833e2dbaa850be2fc2080cdf6e1061fb8e7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Unfall.lean",
+        "AustrianLawLean/Fragen/VersicherungUnfall.lean"
+      ],
+      "historisch": [
+        "NOR12026618",
+        "NOR12037725"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "184",
+      "dokumentnummer": "NOR12026623",
+      "hash": "sha256:0ef0ff6631687c50192141d48b20cc76a0a708cee4f739d4dbe5820e213547ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/UnfallInvaliditaet.lean",
+        "AustrianLawLean/Fragen/VersicherungUnfall.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "189",
+      "dokumentnummer": "NOR12026628",
+      "hash": "sha256:d24bff6957d742fefd4282781852ce21adbd218f743846a7605dc09b12bec9a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "191",
+      "dokumentnummer": "NOR12026630",
+      "hash": "sha256:3519612dac4ff5349cdc68a8d1bb8e499fdc72699d112dca4972ab395efeb66e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "192",
+      "dokumentnummer": "NOR12026632",
+      "hash": "sha256:7ec623559e4ad4149ac9fd443fb9289c65b8ef541ff9775d24bd9fb9bce1fd63",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "191c",
+      "dokumentnummer": "NOR40279618",
+      "hash": "sha256:4457823080bbef16e10dacbb47af7472eb4c6687779f352356e0326882c02571",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "190",
+      "dokumentnummer": "NOR12026629",
+      "hash": "sha256:1c18fa91a988d84731a9920d28721f20fe94df4e97821e651e0c6431bf68514b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "191d",
+      "dokumentnummer": "NOR40279619",
+      "hash": "sha256:5c1e9043bc66193708037b9ce22ab841c30d1a4384211a0ebd39df74997a7d9a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "191a",
+      "dokumentnummer": "NOR12026631",
+      "hash": "sha256:bd8caa67c2300194046bd47fe76f8f9d3a58bec9e241545e07f5bca29ae839f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "191b",
+      "dokumentnummer": "NOR12039292",
+      "hash": "sha256:5fc57d290fd43d7b01ee3277b8ccf0b353a53287bdc3e78c05ec26c58ea30ada",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geltung.lean",
+        "AustrianLawLean/Fragen/VersicherungUnfall.lean"
+      ],
+      "historisch": [
+        "NOR12037727",
+        "NOR12037803"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "188",
+      "dokumentnummer": "NOR12026627",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geltung.lean"
+      ],
+      "notiz": "außer Kraft mit 11. 6. 2003, ohne Nachfolger",
+      "ausser_kraft": "2003-06-11"
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40244233",
+      "historisch": [
+        "NOR40204679"
+      ],
+      "dateien": [
+        "AustrianLawLean/VersVG/Geltung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -5337,6 +5575,150 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/VersVG/KrankenAnpassung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §179",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Unfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §180",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Unfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §181",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Unfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §182",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Unfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §183",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Unfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §185",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Unfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §184",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/UnfallInvaliditaet.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §186",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §187",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §189",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §190",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §191",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §191a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §191b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §191c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §191d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §192",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §188",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VersVG/Geltung.lean"
       ]
     }
   ]
