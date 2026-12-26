@@ -17,7 +17,8 @@
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
         "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
         "AustrianLawLean/StGB/Verkehrsunfall.lean",
-        "AustrianLawLean/StVO/Alkohol.lean"
+        "AustrianLawLean/StVO/Alkohol.lean",
+        "AustrianLawLean/StVO/AlkoholKontrolle.lean"
       ]
     },
     {
@@ -30,7 +31,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/StVO/Vorrang.lean"
+        "AustrianLawLean/StVO/Vorrang.lean",
+        "AustrianLawLean/StVO/Vorrangverzicht.lean"
       ]
     },
     {
@@ -44,6 +46,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
+        "AustrianLawLean/StVO/Fahrmanoever.lean",
         "AustrianLawLean/StVO/Geschwindigkeit.lean"
       ]
     },
@@ -170,9 +173,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/StVO/Fahrordnung.lean"
+        "AustrianLawLean/StVO/Fahrordnung.lean",
+        "AustrianLawLean/StVO/Vorrangverzicht.lean"
       ],
-      "notiz": "Abs 1 bis 5 Satz 1 zitiert; Abs 5 Satz 2 nicht modelliert"
+      "notiz": "Abs 1 bis 5 zitiert; Abs 5 Satz 2 in StVO.Vorrangverzicht"
     },
     {
       "kurz": "StVO 1960",
@@ -238,6 +242,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/StVO/Einsatzfahrzeug.lean",
+        "AustrianLawLean/StVO/Geltungsbereich.lean",
         "AustrianLawLean/StVO/Geschwindigkeit.lean",
         "AustrianLawLean/StVO/HaltenParken.lean",
         "AustrianLawLean/StVO/HaltenParkenAllaussagen.lean",
@@ -254,6 +260,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/StVO/BesondereAnlagen.lean",
         "AustrianLawLean/StVO/HaltenParken.lean",
         "AustrianLawLean/StVO/HaltenParkenAllaussagen.lean"
       ]
@@ -270,6 +277,7 @@
       "dateien": [
         "AustrianLawLean/Faelle/ParkenSchutzweg.lean",
         "AustrianLawLean/Fragen/Parken.lean",
+        "AustrianLawLean/StVO/Bodenmarkierungen.lean",
         "AustrianLawLean/StVO/Schutzweg.lean",
         "AustrianLawLean/StVO/Strafen.lean"
       ]
@@ -297,6 +305,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/StVO/Fahrmanoever.lean",
         "AustrianLawLean/StVO/Ueberholvorgang.lean"
       ]
     },
@@ -311,6 +320,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Fragen/Parken.lean",
+        "AustrianLawLean/StVO/Aufstellen.lean",
         "AustrianLawLean/StVO/HaltenParken.lean",
         "AustrianLawLean/StVO/HaltenParkenAllaussagen.lean"
       ]
@@ -327,6 +337,7 @@
       "dateien": [
         "AustrianLawLean/Faelle/ParkenSchutzweg.lean",
         "AustrianLawLean/Fragen/Parken.lean",
+        "AustrianLawLean/StVO/Aufstellen.lean",
         "AustrianLawLean/StVO/HaltenParken.lean",
         "AustrianLawLean/StVO/HaltenParkenAllaussagen.lean",
         "AustrianLawLean/StVO/Strafen.lean"
@@ -344,6 +355,7 @@
       "dateien": [
         "AustrianLawLean/Faelle/ParkenSchutzweg.lean",
         "AustrianLawLean/Fragen/Parken.lean",
+        "AustrianLawLean/StVO/Aufstellen.lean",
         "AustrianLawLean/StVO/Kurzparkzone.lean",
         "AustrianLawLean/StVO/Strafen.lean"
       ]
@@ -447,6 +459,162 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/StVO/Alter.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12146590",
+      "hash": "sha256:a89616d47898b54c45b6d623294fabbd2dd34710266042a3e56f63f73f26ebc4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Geltungsbereich.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12146595",
+      "hash": "sha256:c5667a9b7f34106a735220c7c82a7966aff4f648ee9045d3ee7a82380eb204d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Geltungsbereich.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40276966",
+      "hash": "sha256:50224738f6dea9f4fd79ed536d3de05f4422d6fa6ac47bab7d4e35a2ad24d9f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/AlkoholKontrolle.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "5b",
+      "dokumentnummer": "NOR40030436",
+      "hash": "sha256:87f4f5820902b8122c163fa15758508eb51512a93c0bb7d261d21096ef895b28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/AlkoholKontrolle.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "NOR40245668",
+      "hash": "sha256:172076668283111bfcaa2d87a770b78835c02d38ce6171845bab0c6815d496ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/BesondereAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "8b",
+      "dokumentnummer": "NOR40147676",
+      "hash": "sha256:2b11b28a6a1653fa4e3a6848e42af19a88ecff004ebec8b7b85f205b2f12328d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/BesondereAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12146599",
+      "hash": "sha256:6d9061620521b4187c49251540c8461a3dac1f7d8984f2b223a7e6ea76bcfe88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Fahrmanoever.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12159062",
+      "hash": "sha256:48300bbe99ebe7e5bf6f1b326787356d5571ef6d259db5bcd5d5dbd30ee65164",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Fahrmanoever.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12146603",
+      "hash": "sha256:8faf21ecff2a0608ac2dc6b93b2eff4af17dca92028cf312c4da6aaeac2b597e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Fahrmanoever.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40245673",
+      "hash": "sha256:5a49f3e2322a2c90573e17c5c5af806806a14f1b5fa6fed0362df3e9fb2e4cc8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Fahrmanoever.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40245676",
+      "hash": "sha256:f82f2f54df9e6b9210c46d54d2b2b8cf7cbb660776fa5e3cb7e42c85d21edcd0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Einsatzfahrzeug.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "26a",
+      "dokumentnummer": "NOR40261449",
+      "hash": "sha256:9cf20ac9eb2499e0108dcac64415b343df3656e7f7c4832038d3de9150c764fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Einsatzfahrzeug.lean"
       ]
     }
   ],

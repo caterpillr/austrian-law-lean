@@ -96,18 +96,23 @@ inductive Seite where
   | offen
   deriving DecidableEq, Repr
 
-/-- Abs 2 lit a: Rechts ist zu überholen, wenn der Lenker die Absicht angezeigt hat, nach links einzubiegen oder zum linken Fahrbahnrand zuzufahren, **und** das Fahrzeug links eingeordnet ist; sonst gilt Abs 1. -/
+/-- Abs 2 lit a: Rechts ist zu überholen, wenn der Lenker die Absicht angezeigt hat, nach links einzubiegen oder zum linken Fahrbahnrand zuzufahren, **und** das Fahrzeug links eingeordnet ist; sonst gilt Abs 1.
+    * @key 10011336/p15/abs1
+    * @key 10011336/p15/abs2/satz1
+    * @key 10011336/p15/abs2/lita -/
 def seiteLinksAbbieger (absichtAngezeigt linksEingeordnet : Bool) : Seite :=
   if absichtAngezeigt && linksEingeordnet then .rechtsPflicht else .nurLinks
 
-/-- Abs 2 lit b: Schienenfahrzeuge sind rechts zu überholen, wenn der Abstand zwischen ihnen und dem rechten Fahrbahnrand genügend groß ist (Wertung); auf Einbahnstraßen dürfen sie auch dann links überholt werden. Ist der Abstand nicht genügend groß, gilt Abs 1. -/
+/-- Abs 2 lit b: Schienenfahrzeuge sind rechts zu überholen, wenn der Abstand zwischen ihnen und dem rechten Fahrbahnrand genügend groß ist (Wertung); auf Einbahnstraßen dürfen sie auch dann links überholt werden. Ist der Abstand nicht genügend groß, gilt Abs 1.
+    * @key 10011336/p15/abs2/litb -/
 def seiteSchienenfahrzeug (einbahn : Bool) (abstandRechtsGenuegt : Wertung) : Seite :=
   match abstandRechtsGenuegt with
   | .ja => if einbahn then .linksOderRechts else .rechtsPflicht
   | .nein => .nurLinks
   | .offen => .offen
 
-/-- Abs 2a: Fahrzeuge des Straßendienstes auf Arbeitsfahrt in einem anderen als dem rechten Fahrstreifen dürfen rechts überholt werden, wenn links nicht mehr genügend Platz ist (`nochPlatzLinks`, Wertung) und sich aus Straßenverkehrszeichen nichts anderes ergibt (`zeichenAnders`, Wertung). `linksOderRechts`: die Erlaubnis zum Rechtsüberholen, links bleibt (Lesart, siehe `Seite.linksOderRechts`) daneben erlaubt; sonst `nurLinks`. -/
+/-- Abs 2a: Fahrzeuge des Straßendienstes auf Arbeitsfahrt in einem anderen als dem rechten Fahrstreifen dürfen rechts überholt werden, wenn links nicht mehr genügend Platz ist (`nochPlatzLinks`, Wertung) und sich aus Straßenverkehrszeichen nichts anderes ergibt (`zeichenAnders`, Wertung). `linksOderRechts`: die Erlaubnis zum Rechtsüberholen, links bleibt (Lesart, siehe `Seite.linksOderRechts`) daneben erlaubt; sonst `nurLinks`.
+    * @key 10011336/p15/abs2a -/
 def seiteStrassendienst (arbeitsfahrtAndererFahrstreifen : Bool) (nochPlatzLinks zeichenAnders : Wertung) : Seite :=
   if !arbeitsfahrtAndererFahrstreifen then .nurLinks
   else match und (nicht nochPlatzLinks) (nicht zeichenAnders) with
@@ -147,7 +152,8 @@ theorem fahrzeugreihen_grenze :
 
 /-- Abs 3: Der Überholende hat den bevorstehenden Überholvorgang nach § 11 (Fahrstreifenwechsel) und nach § 22 (Warnzeichen) rechtzeitig anzuzeigen; auch gegenüber dem Überholten (VwGH 97/03/0364). Das Warnzeichen ist nach § 22 Abs 1 Satz 1 nur zu geben, „wenn es die Verkehrssicherheit erfordert“: Ist es nicht erforderlich
 (`warnzeichenErforderlich` = `nein`), fehlt es der Anzeige nicht. `fahrstreifenwechselAngezeigt`: der bevorstehende Wechsel des Fahrstreifens wurde angezeigt (Wertung; `ja` auch, wenn nach der Lage kein Wechsel anzuzeigen war). `ja`: erfüllt; `nein`: der Wechsel wurde nicht angezeigt oder ein erforderliches Warnzeichen fehlt;
-`offen`: sonst. -/
+`offen`: sonst.
+    * @key 10011336/p15/abs3 -/
 def anzeigeErfuellt (fahrstreifenwechselAngezeigt warnzeichenErforderlich warnzeichenAbgegeben : Wertung) : Wertung :=
   und fahrstreifenwechselAngezeigt (oder (nicht warnzeichenErforderlich) warnzeichenAbgegeben)
 
@@ -169,14 +175,16 @@ inductive Mindest where
   | nurSatz1
   deriving DecidableEq, Repr
 
-/-- Abs 4 Satz 2: Überholt ein Kraftfahrzeug einen Radfahrer oder Rollerfahrer, sind es im Ortsgebiet mindestens 150 cm und außerhalb mindestens 200 cm; bei höchstens 30 km/h ist der Abstand reduzierbar. Sonst gilt nur Satz 1. -/
+/-- Abs 4 Satz 2: Überholt ein Kraftfahrzeug einen Radfahrer oder Rollerfahrer, sind es im Ortsgebiet mindestens 150 cm und außerhalb mindestens 200 cm; bei höchstens 30 km/h ist der Abstand reduzierbar. Sonst gilt nur Satz 1.
+    * @key 10011336/p15/abs4/satz2 -/
 def mindestabstand (kraftfahrzeugUeberholt radOderRoller ortsgebiet : Bool) (geschwindigkeitKmh : Nat) : Mindest :=
   if kraftfahrzeugUeberholt && radOderRoller then
     if geschwindigkeitKmh ≤ 30 then .reduzierbar
     else if ortsgebiet then .cm 150 else .cm 200
   else .nurSatz1
 
-/-- Ist Abs 4 erfüllt? Berührung ist immer ein Verstoß; ein festes Mindestmaß, das unterschritten ist, ebenfalls; sonst entscheidet Satz 1 (`satz1`, Wertung: der Verkehrssicherheit und der Fahrgeschwindigkeit entsprechender Abstand). `ja`: erfüllt; `nein`: verletzt; `offen`: hängt an Satz 1. -/
+/-- Ist Abs 4 erfüllt? Berührung ist immer ein Verstoß; ein festes Mindestmaß, das unterschritten ist, ebenfalls; sonst entscheidet Satz 1 (`satz1`, Wertung: der Verkehrssicherheit und der Fahrgeschwindigkeit entsprechender Abstand). `ja`: erfüllt; `nein`: verletzt; `offen`: hängt an Satz 1.
+    * @key 10011336/p15/abs4/satz1 -/
 def seitenabstandErfuellt (m : Mindest) (abstandCm : Nat) (beruehrung : Bool) (satz1 : Wertung) : Wertung :=
   if beruehrung then nein
   else match m with
@@ -201,7 +209,9 @@ theorem spannung_seitenabstand :
 
 /-! ## Abs 5: Der Überholte -/
 
-/-- Abs 5: Der Überholte darf die Geschwindigkeit nicht erhöhen, sobald ihm der Überholvorgang angezeigt worden ist oder er ihn nach den Verkehrsverhältnissen sonst wahrgenommen haben musste (`haetteWahrnehmenMuessen`, Wertung); nicht für Schienenfahrzeuge. Jede Erhöhung genügt (VwGH 86/18/0097). `ja`: Verstoß. -/
+/-- Abs 5: Der Überholte darf die Geschwindigkeit nicht erhöhen, sobald ihm der Überholvorgang angezeigt worden ist oder er ihn nach den Verkehrsverhältnissen sonst wahrgenommen haben musste (`haetteWahrnehmenMuessen`, Wertung); nicht für Schienenfahrzeuge. Jede Erhöhung genügt (VwGH 86/18/0097). `ja`: Verstoß.
+    * @key 10011336/p15/abs5/satz1
+    * @key 10011336/p15/abs5/satz2 -/
 def verstossAbs5 (schienenfahrzeug angezeigt : Bool) (haetteWahrnehmenMuessen : Wertung) (vorherKmh nachherKmh : Nat) : Wertung :=
   if schienenfahrzeug || nachherKmh ≤ vorherKmh then nein
   else oder (ofBool angezeigt) haetteWahrnehmenMuessen

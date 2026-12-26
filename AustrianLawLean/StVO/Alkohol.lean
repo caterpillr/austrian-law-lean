@@ -87,7 +87,7 @@ wird entweder der Blut- oder der Atemluftwert; das Modell nimmt **eine** Messung
 ## Nicht modelliert
 
 * Beeinträchtigung durch **Suchtgift** und die Untersuchungspflichten nach § 5 Abs 2 bis 12 StVO,
-  die Verweigerung der Untersuchung (§ 99 Abs 1 lit b und c StVO), der Versuch (§ 99 Abs 5 StVO).
+  wann eine Untersuchung geduldet werden muss (§ 5 StVO; siehe `StVO.AlkoholKontrolle`), der Versuch (§ 99 Abs 5 StVO).
 * Ob jemand **unter 0,8 ‰ beeinträchtigt** ist (§ 5 Abs 1 Satz 1 StVO), ist Wertung und ein
   Parameter (`sonstBeeintraechtigt`).
 * Verhältnis zwischen Atemluft- und Blutwert, wenn beide gemessen wurden.
@@ -260,6 +260,15 @@ def sanktion (l : Lenker) (m : Messung) : Sanktion :=
   | .fsg14Abs8 => .geldstrafe ⟨300, 3700⟩
   | .nullKommaEinsUeberschritten => if l.probezeit then .nurNachschulung else .nichtModelliert
   | .keinVerstoss => .keine
+
+/-- § 99 Abs 1 lit b und c StVO: Strafe für den, der eine Untersuchung der Atemluft, das Vorführen, die ärztliche Untersuchung oder
+    die Blutabnahme verweigert, obwohl er sie nach § 5 StVO dulden muss (`mussDulden`). Der Rahmen ist derselbe wie ab 1,6 ‰ (lit a). -/
+def strafeVerweigerung (mussDulden : Bool) : Sanktion := if mussDulden then .geldstrafe ⟨1600, 5900⟩ else .keine
+
+/-- Befund: Wer den Alkomattest verweigert, für den gilt derselbe Strafrahmen wie für einen Lenker mit 1,6 ‰, nicht der mildere ab 1,2 ‰. -/
+theorem verweigerung_wie_1_6_promille :
+    strafeVerweigerung true = sanktion {} (.blut 160) ∧ strafeVerweigerung true ≠ sanktion {} (.blut 159) ∧ strafeVerweigerung false = .keine := by
+  decide
 
 /-- Befund: Die Strafrahmen sind gestaffelt; § 37a FSG und § 99 Abs 1b StVO haben dieselbe
     Obergrenze. -/

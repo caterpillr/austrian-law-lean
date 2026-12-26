@@ -197,7 +197,10 @@ inductive Art where
   deriving DecidableEq, Repr
 
 /-- Z 26 bis 28: `erzwungen` ist eine Wertung („durch die Verkehrslage oder durch sonstige wichtige Umstände“). Nicht erzwungen: bis zu
-    zehn Minuten (600 Sekunden) oder während einer Ladetätigkeit ist es Halten, sonst Parken. -/
+    zehn Minuten (600 Sekunden) oder während einer Ladetätigkeit ist es Halten, sonst Parken.
+    * @key 10011336/p2/abs1/z26
+    * @key 10011336/p2/abs1/z27
+    * @key 10011336/p2/abs1/z28 -/
 def art (erzwungen : Wertung) (dauerSekunden : Nat) (ladetaetigkeit : Bool) : Art :=
   match erzwungen with
   | .ja => .anhalten
@@ -212,16 +215,36 @@ inductive Verbot where
   | abs3a | abs3b | abs3c | abs3d | abs3e | abs3f | abs3g | abs3h | abs3i
   deriving DecidableEq, Repr
 
-/-- Abs 1 lit a bis p. -/
+/-- Abs 1 lit a bis p.
+    * @key 10011336/p24/abs1/satz1
+    * @key 10011336/p24/abs1/lita
+    * @key 10011336/p24/abs1/litb
+    * @key 10011336/p24/abs1/litf
+    * @key 10011336/p24/abs1/litg
+    * @key 10011336/p24/abs1/lith
+    * @key 10011336/p24/abs1/litj
+    * @key 10011336/p24/abs1/litk
+    * @key 10011336/p24/abs1/litl
+    * @key 10011336/p24/abs1/litm
+    * @key 10011336/p24/abs1/litn
+    * @key 10011336/p24/abs1/lito
+    * @key 10011336/p24/abs1/litp
+    * @key 10011336/p24/abs1/liti/satz1 -/
 def verbote1 : List Verbot :=
   [.abs1a, .abs1b, .abs1c, .abs1d, .abs1e, .abs1f, .abs1g, .abs1h, .abs1i, .abs1j, .abs1k, .abs1l, .abs1m, .abs1n, .abs1o, .abs1p]
 
-/-- Abs 3 lit a bis i. -/
+/-- Abs 3 lit a bis i.
+    * @key 10011336/p24/abs3/satz1
+    * @key 10011336/p24/abs3/lita
+    * @key 10011336/p24/abs3/litc
+    * @key 10011336/p24/abs3/litg
+    * @key 10011336/p24/abs3/lith -/
 def verbote3 : List Verbot :=
   [.abs3a, .abs3b, .abs3c, .abs3d, .abs3e, .abs3f, .abs3g, .abs3h, .abs3i]
 
 /-- Abs 2: Die Verbote Abs 1 lit b bis n und Abs 3 lit d gelten nicht, wenn sich aus Straßenverkehrszeichen oder Bodenmarkierungen etwas
-    anderes ergibt. Die übrigen (Abs 1 lit a, o, p; Abs 3 lit a, b, c, e bis i) sind davon nicht betroffen. -/
+    anderes ergibt. Die übrigen (Abs 1 lit a, o, p; Abs 3 lit a, b, c, e bis i) sind davon nicht betroffen.
+    * @key 10011336/p24/abs2 -/
 def Verbot.zeichenAusnahmefaehig : Verbot → Bool
   | .abs1a | .abs1o | .abs1p => false
   | .abs3a | .abs3b | .abs3c | .abs3e | .abs3f | .abs3g | .abs3h | .abs3i => false
@@ -255,7 +278,8 @@ structure Abs3aLage where
   kurzAusEinsteigenlassen : Wertung := offen
   deriving DecidableEq, Repr
 
-/-- § 23 Abs 3a: `ja`, wenn alle Voraussetzungen feststehen; `nein`, sobald eine sicher fehlt; sonst `offen`. -/
+/-- § 23 Abs 3a: `ja`, wenn alle Voraussetzungen feststehen; `nein`, sobald eine sicher fehlt; sonst `offen`.
+    * @key 10011336/p23/abs3a -/
 def abs3aAusnahme (e : Abs3aLage) : Wertung :=
   und (ofBool e.beguenstigtesFahrzeug) (und (nicht e.aufOderVorSchutzweg) (und (nicht e.haltenIn50mMoeglich)
     (und e.verkehrNichtBeeintraechtigt e.kurzAusEinsteigenlassen)))
@@ -309,7 +333,8 @@ def verboteFuer : Art → List Verbot
   | _ => []
 
 /-- **Darf ich hier halten oder parken?** (§ 24 Abs 1 bis 4 StVO): Erzwungenes Anhalten ist weder Halten noch Parken; auf Autobahnen und Autostraßen gilt
-    Abs 4; sonst prüft das Modul die Verbote des Abs 1 (Halten) beziehungsweise der Abs 1 und 3 (Parken). Ist die Art offen, bleibt das Ergebnis offen. -/
+    Abs 4; sonst prüft das Modul die Verbote des Abs 1 (Halten) beziehungsweise der Abs 1 und 3 (Parken). Ist die Art offen, bleibt das Ergebnis offen.
+    * @key 10011336/p24/abs4 -/
 def pruefe (a : Art) (l : Lage) : Ergebnis :=
   match a with
   | .anhalten => .keinHaltenOderParken
@@ -556,7 +581,8 @@ theorem abs3a_ja_gdw (e : Abs3aLage) : abs3aAusnahme e = ja ↔
 
 /-- § 24 Abs 1 lit c: Auf Schutzwegen und Radfahrerüberfahrten und, wenn deren Benützung nicht durch Lichtzeichen geregelt ist, 5 m davor (aus der Sicht des ankommenden
     Verkehrs). `abstandCm`: Abstand des nächsten Fahrzeugteils vor dem Schutzweg in Zentimetern auf der Seite des ankommenden Verkehrs; `some 0`: das Fahrzeug steht auf dem
-    Schutzweg oder ragt hinein (VwGH 86/02/0056); `none`: kein Schutzweg in Betracht. Ab 5 m: genau 500 cm `offen` (der Wortlaut ordnet den Randpunkt nicht zu). `ja`: verboten. -/
+    Schutzweg oder ragt hinein (VwGH 86/02/0056); `none`: kein Schutzweg in Betracht. Ab 5 m: genau 500 cm `offen` (der Wortlaut ordnet den Randpunkt nicht zu). `ja`: verboten.
+    * @key 10011336/p24/abs1/litc -/
 def schutzwegBereich (abstandCm : Option Nat) (lichtgeregelt : Bool) : Wertung :=
   match abstandCm with
   | none => nein
@@ -564,11 +590,13 @@ def schutzwegBereich (abstandCm : Option Nat) (lichtgeregelt : Bool) : Wertung :
   | some d => if lichtgeregelt then nein else if d < 500 then ja else if d = 500 then offen else nein
 
 /-- § 24 Abs 1 lit d: „im Bereich von weniger als 5 m vom nächsten Schnittpunkt einander kreuzender Fahrbahnränder“; `abstandCm`: Abstand des nächsten Fahrzeugteils vom
-    Schnittpunkt. `ja`: verboten (unter 500 cm), `nein` ab 500 cm (Wortlaut „weniger als“). -/
+    Schnittpunkt. `ja`: verboten (unter 500 cm), `nein` ab 500 cm (Wortlaut „weniger als“).
+    * @key 10011336/p24/abs1/litd -/
 def kreuzungsBereich (abstandCm : Nat) : Wertung := if abstandCm < 500 then ja else nein
 
 /-- § 24 Abs 1 lit e: Haltestellenbereich „innerhalb von 15 m vor und nach den Haltestellentafeln, während der Betriebszeiten“. `abstandZurTafelCm`: Abstand zur Haltestellentafel.
-    Außerhalb der Betriebszeiten `nein`; ab 15 m `nein`; genau 1500 cm `offen` („innerhalb von 15 m“ ordnet den Randpunkt nicht ausdrücklich zu). -/
+    Außerhalb der Betriebszeiten `nein`; ab 15 m `nein`; genau 1500 cm `offen` („innerhalb von 15 m“ ordnet den Randpunkt nicht ausdrücklich zu).
+    * @key 10011336/p24/abs1/lite -/
 def haltestellenBereich (abstandZurTafelCm : Nat) (betriebszeit : Bool) : Wertung :=
   if !betriebszeit then nein
   else if abstandZurTafelCm < 1500 then ja else if abstandZurTafelCm = 1500 then offen else nein
@@ -636,7 +664,8 @@ structure Einfahrt where
   deriving DecidableEq, Repr
 
 /-- § 24 Abs 3 lit b: Wirkt das Parkverbot vor Haus- und Grundstückseinfahrten? `ja`: verboten. Für den allein Berechtigten und für das Parken gegenüber gilt lit b nicht; bei einem
-    anderen Standort entscheidet das Modul nicht (`offen`); vor der Einfahrt entscheiden die äußeren Merkmale. Die Erlaubnis des Berechtigten und die Bewilligung der Einfahrt ändern nichts. -/
+    anderen Standort entscheidet das Modul nicht (`offen`); vor der Einfahrt entscheiden die äußeren Merkmale. Die Erlaubnis des Berechtigten und die Bewilligung der Einfahrt ändern nichts.
+    * @key 10011336/p24/abs3/litb -/
 def parkenVorEinfahrt (e : Einfahrt) : Wertung :=
   if e.alleinBerechtigt then nein
   else match e.lage with
@@ -647,13 +676,15 @@ def parkenVorEinfahrt (e : Einfahrt) : Wertung :=
 /-- § 23 Abs 1 beim Parken gegenüber der Einfahrt (VwGH 86/18/0251, Rechtssatz `.X03`): Der Tatbestand hängt davon ab, ob ein durchschnittlich ausgebildeter und geschickter
     Lenker „ohne komplizierte Lenkmanöver unter größerem Zeitaufwand“ wegfahren kann; „worunter freilich ein kurzes zwei bis dreimaliges Reversieren nicht zu verstehen sein wird“ (im Rechtssatz vorsichtig formuliert).
     Der Rechtssatz lässt zwei Lesarten zu: Behinderung, wenn eines der beiden Merkmale (komplizierte Lenkmanöver, größerer Zeitaufwand) vorliegt, oder erst, wenn beide zusammen vorliegen. Beide Lesarten ergeben dasselbe, wenn beide Merkmale `ja` oder beide `nein` sind;
-    sonst entscheidet die Lesart, und das Ergebnis ist `offen`. `ja`: der Lenker der Einfahrt wird behindert. -/
+    sonst entscheidet die Lesart, und das Ergebnis ist `offen`. `ja`: der Lenker der Einfahrt wird behindert.
+    * @key 10011336/p23/abs1/satz1 -/
 def behindertDurchGegenueber (komplizierteManoever groessererZeitaufwand : Wertung) : Wertung :=
   if und komplizierteManoever groessererZeitaufwand = oder komplizierteManoever groessererZeitaufwand
   then und komplizierteManoever groessererZeitaufwand else offen
 
 /-- § 23 Abs 3: Wer vor einer Einfahrt hält, muss im Fahrzeug bleiben und beim Herannahen eines Fahrzeugs, dessen Lenker die Einfahrt benützen will, unverzüglich freimachen. `ja`: Pflicht
-    verletzt (nicht im Fahrzeug, oder trotz Herannahens nicht unverzüglich freigemacht). `unverzueglich` ist Wertung. -/
+    verletzt (nicht im Fahrzeug, oder trotz Herannahens nicht unverzüglich freigemacht). `unverzueglich` ist Wertung.
+    * @key 10011336/p23/abs3 -/
 def haltenVorEinfahrtVerletzt (imFahrzeug herannahendMitEinfahrtswunsch : Bool) (unverzueglichFreigemacht : Wertung) : Wertung :=
   if !imFahrzeug then ja
   else if herannahendMitEinfahrtswunsch then nicht unverzueglichFreigemacht
@@ -702,7 +733,8 @@ inductive Fahrbahn where
 
 /-- Abs 3 lit d: Parken auf Fahrbahnen mit Gegenverkehr ist verboten, wenn nicht mindestens zwei Fahrstreifen für den fließenden Verkehr freibleiben; Abs 3 lit e: auf der **linken Seite** von Einbahnstraßen, wenn nicht mindestens
     ein Fahrstreifen freibleibt. `ja`: das Verbot trifft zu (ein Zeichen nach Abs 2 bei lit d prüft `pruefe`). `nein`: es trifft nicht zu (auch auf der rechten Seite einer Einbahnstraße). `offen` bei unbekannter Zahl der freibleibenden Fahrstreifen.
-    Das ist nur der Wortlaut, gerechnet mit der **Zahl** der Fahrstreifen; ob eine Breite in Zentimetern einen Fahrstreifen ergibt und welche Breite links zählt, sagt die Rechtsprechung (`zuWenigRestbreite`, `parkenLinksZuWenig`). -/
+    Das ist nur der Wortlaut, gerechnet mit der **Zahl** der Fahrstreifen; ob eine Breite in Zentimetern einen Fahrstreifen ergibt und welche Breite links zählt, sagt die Rechtsprechung (`zuWenigRestbreite`, `parkenLinksZuWenig`).
+    * @key 10011336/p24/abs3/litd -/
 def zuWenigFahrstreifen (f : Fahrbahn) (frei : Option Nat) : Wertung :=
   match f, frei with
   | .andere, _ => nein
@@ -740,7 +772,8 @@ structure EinbahnLinks where
   deriving DecidableEq, Repr
 
 /-- Abs 3 lit e mit der Subsidiarität des Parkens links (VwGH 93/02/0042): Es zählt die Breite, die neben dem eigenen und einem rechts zulässigerweise abgestellten Fahrzeug bleibt. Ist die Breite rechts unbekannt, ist das Ergebnis `offen`, außer es ist
-    schon ohne Fahrzeug rechts zu eng. -/
+    schon ohne Fahrzeug rechts zu eng.
+    * @key 10011336/p24/abs3/lite -/
 def parkenLinksZuWenig (e : EinbahnLinks) : Wertung :=
   match e.rechtsZulaessigCm with
   | some b => zuWenigRestbreite .einbahnLinks e.geraderVerlauf (e.fahrbahnCm - e.eigenesCm - b) e.restbreiteReicht
@@ -780,7 +813,10 @@ inductive Flaeche where
   deriving DecidableEq, Repr
 
 /-- § 23 Abs 1 Satz 2 bis 4: Hineinragen von Fahrzeugteilen auf eine Verkehrsfläche. Auf Flächen des Fahrradverkehrs verboten (keine Ausnahme). Auf Flächen des Fußgängerverkehrs ausgenommen:
-    geringfügiges Ausmaß (Wertung) oder Ladetätigkeit bis 10 Minuten (600 Sekunden); „in jedem Fall“ muss der freibleibende Querschnitt mindestens 1,5 m (150 cm) betragen. `ja`: ausgenommen, das Hineinragen ist nach Satz 2 nicht verboten (andere Verbote, etwa nach § 24, bleiben ungeprüft); `nein`: verboten; `offen`: hängt an der Wertung. -/
+    geringfügiges Ausmaß (Wertung) oder Ladetätigkeit bis 10 Minuten (600 Sekunden); „in jedem Fall“ muss der freibleibende Querschnitt mindestens 1,5 m (150 cm) betragen. `ja`: ausgenommen, das Hineinragen ist nach Satz 2 nicht verboten (andere Verbote, etwa nach § 24, bleiben ungeprüft); `nein`: verboten; `offen`: hängt an der Wertung.
+    * @key 10011336/p23/abs1/satz2
+    * @key 10011336/p23/abs1/satz3
+    * @key 10011336/p23/abs1/satz4 -/
 def hineinragenErlaubt (f : Flaeche) (geringfuegig : Wertung) (ladetaetigkeitSekunden : Option Nat) (freierQuerschnittCm : Nat) : Wertung :=
   match f with
   | .fahrrad => nein
@@ -808,7 +844,8 @@ inductive GehsteigErgebnis where
   | offen
   deriving DecidableEq, Repr
 
-/-- Aufstellen auf dem Gehsteig (§ 8 Abs 4, § 23 Abs 2 Satz 4): ohne Bodenmarkierung verboten; mit Bodenmarkierung nur bis 3 500 kg Gesamtgewicht (Wortlaut) und dann als Lesart zulässig (siehe Spannung). -/
+/-- Aufstellen auf dem Gehsteig (§ 8 Abs 4, § 23 Abs 2 Satz 4): ohne Bodenmarkierung verboten; mit Bodenmarkierung nur bis 3 500 kg Gesamtgewicht (Wortlaut) und dann als Lesart zulässig (siehe Spannung).
+    * @key 10011336/p23/abs2/satz4 -/
 def gehsteigAufstellen (bodenmarkierungSiehtVor : Wertung) (gesamtgewichtKg : Nat) : GehsteigErgebnis :=
   match bodenmarkierungSiehtVor with
   | .nein => .verbotenAbs8Abs4
@@ -822,7 +859,8 @@ theorem gehsteig_beispiele :
   decide
 
 /-- § 23 Abs 2 Satz 1: Außerhalb von Parkplätzen am Fahrbahnrand und parallel dazu, sofern sich aus Bodenmarkierungen oder Straßenverkehrszeichen nichts anderes ergibt. `aufParkplatz` und `zeichenAnders` sind Wertungen. `ja`: Satz 1 steht dem Aufstellen nicht entgegen
-    (auf einem Parkplatz, oder ein Zeichen ordnet etwas anderes an, oder am Rand und parallel); `nein`: Satz 1 ist verletzt (nicht auf einem Parkplatz, kein anderslautendes Zeichen, nicht am Rand und parallel). -/
+    (auf einem Parkplatz, oder ein Zeichen ordnet etwas anderes an, oder am Rand und parallel); `nein`: Satz 1 ist verletzt (nicht auf einem Parkplatz, kein anderslautendes Zeichen, nicht am Rand und parallel).
+    * @key 10011336/p23/abs2/satz1 -/
 def abs2Satz1Erfuellt (aufParkplatz zeichenAnders : Wertung) (amRandUndParallel : Bool) : Wertung :=
   oder aufParkplatz (oder zeichenAnders (ofBool amRandUndParallel))
 
@@ -836,7 +874,9 @@ theorem abs2_satz1_beispiele :
 
 /-- § 24 Abs 5 Satz 1 und 2: Ein zur selbständigen Berufsausübung berechtigter Arzt darf auf einer Stelle mit Halte- oder Parkverbot abstellen, wenn er bei einer Fahrt zur ärztlichen Hilfe (konkreter Fall, VwGH 89/17/0124; nicht notwendig dringend, VwGH 89/18/0134)
     sein selbst gelenktes Fahrzeug für die Dauer der Hilfeleistung abstellt, in der unmittelbaren Nähe kein Platz frei ist (`keinPlatzInNaehe`, Wertung) und die Sicherheit des Verkehrs nicht beeinträchtigt wird (`sicherheitNichtBeeintraechtigt`, Wertung). Die Tafel „Arzt im Dienst“ mit Amtssiegel verlangt Satz 2 „während
-    einer solchen Aufstellung“; **Lesart**: Ob ihr Fehlen die Ausnahme nach Satz 1 entfallen lässt, sagt der Wortlaut nicht; fehlt die Tafel, ist das Ergebnis höchstens `offen`. `ja`: Ausnahme greift; `nein`: sie greift sicher nicht; `offen`: nicht entschieden. -/
+    einer solchen Aufstellung“; **Lesart**: Ob ihr Fehlen die Ausnahme nach Satz 1 entfallen lässt, sagt der Wortlaut nicht; fehlt die Tafel, ist das Ergebnis höchstens `offen`. `ja`: Ausnahme greift; `nein`: sie greift sicher nicht; `offen`: nicht entschieden.
+    * @key 10011336/p24/abs5/satz1
+    * @key 10011336/p24/abs5/satz2 -/
 def arztAusnahme (berechtigterArzt fahrtZurHilfe selbstGelenkt tafel : Bool) (keinPlatzInNaehe sicherheitNichtBeeintraechtigt : Wertung) : Wertung :=
   und (ofBool (berechtigterArzt && fahrtZurHilfe && selbstGelenkt)) (und (und keinPlatzInNaehe sicherheitNichtBeeintraechtigt) (if tafel then ja else offen))
 

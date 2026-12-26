@@ -183,7 +183,11 @@ inductive Traeger where
   deriving DecidableEq, Repr
 
 /-- **Erstreckung auf freie Dienstverhältnisse (§ 272 Abs 40):** Wer am 1. Jänner 2026 kollektivvertragsfähig war, ist es seit diesem Tag auch für sie (in seinem
-Wirkungsbereich). Wer erst später fähig wird, fällt nicht unter diesen Satz (`offen`: § 1 Abs 1 und § 4 sagen es nicht ausdrücklich). -/
+Wirkungsbereich). Wer erst später fähig wird, fällt nicht unter diesen Satz (`offen`: § 1 Abs 1 und § 4 sagen es nicht ausdrücklich).
+    @key 10008329/p272/abs40/satz1
+    @key 10008329/p272/abs40/satz2
+    @key 10008329/p272/abs40/satz3
+    @key 10008329/p272/abs40/satz4 -/
 def erstrecktAufFreie (_ : Traeger) (bestandAmStichtag : Bool) (tag : Datum) : Wertung :=
   if Datum.lt tag ⟨2026, 1, 1⟩ then nein else if bestandAmStichtag then ja else offen
 
