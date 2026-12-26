@@ -156,6 +156,9 @@ geprüften Absätze; andere Vorschriften (§§ 13, 15, 19 und weitere) bleiben u
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10011336/p7/abs3/satz3: Für den Wechsel des Fahrstreifens gilt § 11 Abs 1 (`wechselErlaubt`).
+* @nicht-modelliert 10011336/p7/abs4/satz1: Ob andere gefährdet oder behindert werden, ist Wertung des Aufrufers.
+* @nicht-modelliert 10011336/p7/abs5/satz3: Leit- oder Sperrlinien gegen die Einbahn anzubringen ist Sache der Behörde.
 * Die Strafen (§ 99 StVO), das Verschulden und die Verschuldensteilung (Rechtssätze oben), die Reihenfolge des Einlassens beim
   Reißverschlusssystem (Abs 5, „jeweils im Wechsel“), der Reißverschluss bei Radfahrstreifen und Radwegen (Abs 5 Satz 2), die Sicherung
   der Gegenfahrbahn durch Leit- und Sperrlinien (§ 7 Abs 5 Satz 3), Gleise an beiden Fahrbahnrändern über die Wertung hinaus (§ 7 Abs 1 Satz 2
@@ -180,17 +183,20 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
     zumutbar (`zumutbar`) und ohne Gefährdung, Behinderung oder Belästigung anderer (`ohneGefaehrdungAnderer`), ohne eigene Gefährdung
     (`ohneEigeneGefaehrdung`) und ohne Beschädigung von Sachen (`ohneSachschaden`) möglich ist. Kleene-„und“ der vier Wertungen:
     `ja` heißt, die Pflicht besteht im Umfang des Möglichen; `nein`, mindestens ein Merkmal fehlt; `offen`, es hängt an einer
-    offenen Wertung. -/
+    offenen Wertung.
+    * @key 10011336/p7/abs1/satz1 -/
 def rechtsfahren (zumutbar ohneGefaehrdungAnderer ohneEigeneGefaehrdung ohneSachschaden : Wertung) : Wertung :=
   und zumutbar (und ohneGefaehrdungAnderer (und ohneEigeneGefaehrdung ohneSachschaden))
 
 /-- § 7 Abs 1 Satz 2: Gleise, die an beiden Rändern der Fahrbahn liegen, dürfen nicht in der Längsrichtung befahren werden, wenn der
-    übrige Teil der Fahrbahn genügend Platz bietet (`genugPlatz`, Wertung). `ja` heißt: Das Befahren der Gleise ist verboten. -/
+    übrige Teil der Fahrbahn genügend Platz bietet (`genugPlatz`, Wertung). `ja` heißt: Das Befahren der Gleise ist verboten.
+    * @key 10011336/p7/abs1/satz2 -/
 def gleiseBefahrenVerboten (gleiseAnBeidenRaendern : Bool) (genugPlatz : Wertung) : Wertung :=
   und (ofBool gleiseAnBeidenRaendern) genugPlatz
 
 /-- § 7 Abs 2: Die Pflicht, am rechten Fahrbahnrand zu fahren, wenn es die Verkehrssicherheit erfordert (`erfordert`, Wertung; die im
-    Gesetz genannten Fälle sind Beispiele), „er darf hiebei aber nicht Personen gefährden oder Sachen beschädigen“ (`gefaehrdet`). -/
+    Gesetz genannten Fälle sind Beispiele), „er darf hiebei aber nicht Personen gefährden oder Sachen beschädigen“ (`gefaehrdet`).
+    * @key 10011336/p7/abs2 -/
 def rechterRandPflicht (erfordert gefaehrdet : Wertung) : Wertung :=
   und erfordert (nicht gefaehrdet)
 
@@ -198,25 +204,29 @@ def rechterRandPflicht (erfordert gefaehrdet : Wertung) : Wertung :=
     die betreffende Fahrtrichtung“ hat und es die Leichtigkeit und Flüssigkeit des Verkehrs erfordert (`erfordert`, Wertung).
     `nein` bei nur einem Fahrstreifen ist der **Umkehrschluss** aus der Beschränkung auf Straßen mit wenigstens zwei Fahrstreifen (Lesart). Für
     Lenker, die keine Kraftfahrzeuge lenken, regelt Abs 3 nichts: `offen` (nicht „verboten“; etwa Radfahrer dürfen nach § 68 Abs 2
-    StVO unter bestimmten Voraussetzungen nebeneinander fahren, das prüft das Modul nicht). -/
+    StVO unter bestimmten Voraussetzungen nebeneinander fahren, das prüft das Modul nicht).
+    * @key 10011336/p7/abs3/satz1 -/
 def nebeneinanderFahrenErlaubt (fahrstreifen : Nat) (kraftfahrzeug : Bool) (erfordert : Wertung) : Wertung :=
   if !kraftfahrzeug then offen
   else if 2 ≤ fahrstreifen then erfordert else nein
 
 /-- § 7 Abs 3 Satz 2: Beim Nebeneinanderfahren nach Satz 1 darf, „außer auf Einbahnstraßen, die Fahrbahnmitte nicht überfahren“ werden.
     **Ausgewiesen** (Definition): Der Wert ist die Aussage des Gesetzes. `false` heißt nur, dass Satz 2 das Überfahren beim
-    Nebeneinanderfahren nicht gestattet; das Überfahren der Fahrbahnmitte außerhalb des Nebeneinanderfahrens regelt Satz 2 nicht. -/
+    Nebeneinanderfahren nicht gestattet; das Überfahren der Fahrbahnmitte außerhalb des Nebeneinanderfahrens regelt Satz 2 nicht.
+    * @key 10011336/p7/abs3/satz2 -/
 def fahrbahnmitteUeberfahrenErlaubt (einbahn : Bool) : Bool := einbahn
 
 /-- § 7 Abs 3a: Im Ortsgebiet darf der Lenker eines Kraftfahrzeuges auf Straßen mit mindestens zwei durch Leit- oder Sperrlinien
     gekennzeichneten Fahrstreifen für die Fahrtrichtung den Fahrstreifen frei wählen. `false` heißt nur, dass Abs 3a die freie
-    Wahl nicht einräumt; ob der Lenker sonst (etwa nach § 7 Abs 1) einen Fahrstreifen wählen muss, sagt das nicht. -/
+    Wahl nicht einräumt; ob der Lenker sonst (etwa nach § 7 Abs 1) einen Fahrstreifen wählen muss, sagt das nicht.
+    * @key 10011336/p7/abs3a -/
 def fahrstreifenFreiWaehlbar (ortsgebiet kraftfahrzeug : Bool) (gekennzeichneteFahrstreifen : Nat) : Bool :=
   ortsgebiet && kraftfahrzeug && 2 ≤ gekennzeichneteFahrstreifen
 
 /-- § 7 Abs 4 Satz 2: Das Zufahren zum linken Fahrbahnrand ist, außer in Einbahnstraßen, bei starkem Verkehr (`starkerVerkehr`, Wertung), auf
     unübersichtlichen Straßenstellen (`unuebersichtlich`, Wertung), auf Vorrangstraßen im Ortsgebiet und auf Fahrbahnen mit Gleisen von
-    Schienenfahrzeugen verboten (`ja` heißt verboten). Satz 1 (keine Gefährdung oder Behinderung) gilt zusätzlich und ist hier nicht abgebildet. -/
+    Schienenfahrzeugen verboten (`ja` heißt verboten). Satz 1 (keine Gefährdung oder Behinderung) gilt zusätzlich und ist hier nicht abgebildet.
+    * @key 10011336/p7/abs4/satz2 -/
 def zufahrenLinkerRandVerboten (einbahn : Bool) (starkerVerkehr unuebersichtlich : Wertung)
     (vorrangstrasseImOrtsgebiet gleise : Bool) : Wertung :=
   if einbahn then nein
@@ -225,13 +235,16 @@ def zufahrenLinkerRandVerboten (einbahn : Bool) (starkerVerkehr unuebersichtlich
 /-- § 7 Abs 5 Satz 1 und 2: Darf eine Einbahnstraße entgegen der angezeigten Fahrtrichtung befahren werden? Nur für die durch
     Verordnung ausgenommenen Gruppen von Straßenbenützern (`durchVerordnungAusgenommen`, Tatsache des Aufrufers) und für Radfahrer in
     Einbahnstraßen, die zugleich Wohnstraßen im Sinne des § 76b sind. `false` heißt: Abs 5 erlaubt es nicht; Ausnahmen aus anderen
-    Vorschriften (etwa Wegerecht nach § 26) prüft das Modul nicht. -/
+    Vorschriften (etwa Wegerecht nach § 26) prüft das Modul nicht.
+    * @key 10011336/p7/abs5/satz1
+    * @key 10011336/p7/abs5/satz2 -/
 def einbahnGegenrichtungErlaubt (durchVerordnungAusgenommen radfahrer wohnstrasse : Bool) : Bool :=
   durchVerordnungAusgenommen || (radfahrer && wohnstrasse)
 
 /-- § 7 Abs 6: Mit Kraftfahrzeugen ist es verboten, dieselbe Straße oder dieselben Straßenzüge innerhalb eines örtlichen Bereiches ohne
     zwingenden Grund (`zwingenderGrund`, Wertung) mehrmals hintereinander zu befahren (`mehrfach`) oder den Motor am Stand länger als
-    unbedingt notwendig (`motorLaenger`, Wertung) laufen zu lassen. `ja` heißt: Verstoß. -/
+    unbedingt notwendig (`motorLaenger`, Wertung) laufen zu lassen. `ja` heißt: Verstoß.
+    * @key 10011336/p7/abs6 -/
 def abs6Verstoss (kraftfahrzeug mehrfach : Bool) (zwingenderGrund motorLaenger : Wertung) : Wertung :=
   und (ofBool kraftfahrzeug) (oder (und (ofBool mehrfach) (nicht zwingenderGrund)) motorLaenger)
 
@@ -335,7 +348,10 @@ inductive WechselErgebnis where
 /-- § 11 Abs 1 und 2 mit OGH RS0074341: Prüfung in der Reihenfolge Abs 1 (überzeugt, keine Gefährdung oder Behinderung; gilt auch für
     Schienenfahrzeuge), dann bei Schienenfahrzeugen Abs 4 (Anzeige eisenbahnrechtlich, bei offener Wertung zu Abs 1 `offen`), sonst
     Abs 2 (angezeigt und rechtzeitig). Ein Verstoß steht fest, sobald ein Element verneint ist; ein Nichtverstoß nur, wenn alle
-    Elemente feststehen. -/
+    Elemente feststehen.
+    * @key 10011336/p11/abs1
+    * @key 10011336/p11/abs2/satz1
+    * @key 10011336/p11/abs4 -/
 def wechselErlaubt (w : Wechsel) : WechselErgebnis :=
   if !w.ueberzeugt || w.gefaehrdung == .ja || w.behindert == .ja then .verstossAbs1
   else if w.schienenfahrzeug then
@@ -385,14 +401,16 @@ inductive AnzeigeMittel where
   deriving DecidableEq, Repr
 
 /-- § 11 Abs 3: Die Anzeige erfolgt mit den Vorrichtungen am Fahrzeug; sind sie nicht vorhanden oder gestört, durch Handzeichen; sind
-    auch diese wegen der Beschaffenheit des Fahrzeuges oder seiner Ladung nicht erkennbar, mit einer Signalstange. -/
+    auch diese wegen der Beschaffenheit des Fahrzeuges oder seiner Ladung nicht erkennbar, mit einer Signalstange.
+    * @key 10011336/p11/abs3 -/
 def anzeigeMittel (vorrichtungVorhanden gestoert handzeichenErkennbar : Bool) : AnzeigeMittel :=
   if vorrichtungVorhanden && !gestoert then .vorrichtung
   else if handzeichenErkennbar then .handzeichen
   else .signalstange
 
 /-- § 11 Abs 2 Satz 2: Die Anzeige ist zu beenden, wenn der Lenker sein Vorhaben ausgeführt hat oder von ihm Abstand nimmt.
-    **Ausgewiesen** (Definition, kein Befund): Der Wert ist die Aussage des Gesetzes. -/
+    **Ausgewiesen** (Definition, kein Befund): Der Wert ist die Aussage des Gesetzes.
+    * @key 10011336/p11/abs2/satz2 -/
 def anzeigeBeenden (ausgefuehrt abstandGenommen : Bool) : Bool := ausgefuehrt || abstandGenommen
 
 /-- Befund (§ 11 Abs 2 und 3): Alle drei Mittel in der Stufung des Gesetzes; die Anzeige endet mit der Ausführung oder dem Abstandnehmen,
@@ -405,7 +423,8 @@ theorem anzeige_beispiele :
   decide
 
 /-- § 11 Abs 5 Satz 1: Das Reißverschlusssystem gilt auf Straßen mit „mehr als einem Fahrstreifen“ für die Fahrtrichtung, wenn das
-    durchgehende Befahren eines Fahrstreifens nicht möglich oder nicht zulässig ist oder ein Fahrstreifen endet. -/
+    durchgehende Befahren eines Fahrstreifens nicht möglich oder nicht zulässig ist oder ein Fahrstreifen endet.
+    * @key 10011336/p11/abs5/satz1 -/
 def reissverschlussGilt (fahrstreifen : Nat) (durchgehendNichtMoeglichOderZulaessig fahrstreifenEndet : Bool) : Bool :=
   1 < fahrstreifen && (durchgehendNichtMoeglichOderZulaessig || fahrstreifenEndet)
 
@@ -437,7 +456,10 @@ inductive Streifen where
   | jeder
   deriving DecidableEq, Repr
 
-/-- § 12 Abs 1 bis 3: Der Fahrstreifen für die Absicht. -/
+/-- § 12 Abs 1 bis 3: Der Fahrstreifen für die Absicht.
+    * @key 10011336/p12/abs1/satz1
+    * @key 10011336/p12/abs2
+    * @key 10011336/p12/abs3 -/
 def einordnung (a : Absicht) (einbahn : Bool) : Streifen :=
   match a with
   | .linksEinbiegen => if einbahn then .linkerBeiEinbahn else .zurFahrbahnmitte
@@ -460,7 +482,9 @@ inductive Einordnen where
 
 /-- § 12 Abs 1 bis 4: Prüfung in der Reihenfolge Abs 4 (Schienenfahrzeug-Regel oder Bodenmarkierung entgegen: `nichtGeboten`;
     Fahrbahnbreite als Wertung), Abs 1 Satz 2 (Radfahrer mit befreiendem Hinweiszeichen), Abs 1 Satz 1 (Überzeugung, nur beim Linkseinbiegen),
-    dann die Einordnung. -/
+    dann die Einordnung.
+    * @key 10011336/p12/abs1/satz2
+    * @key 10011336/p12/abs4 -/
 def einordnen (a : Absicht) (einbahn radfahrerBefreit ueberzeugtNiemandUeberholt schienenregelEntgegen bodenmarkierungAnders : Bool)
     (breiteLaesstZu : Wertung) : Einordnen :=
   if schienenregelEntgegen || bodenmarkierungAnders then .nichtGeboten
@@ -498,7 +522,8 @@ theorem rechts_einbiegen_rechter_streifen (e r u : Bool) :
     nur vorfahren, wenn ausreichend Platz vorhanden ist (`ausreichendPlatz`, Wertung) und Lenker, die ihre Einbiegeabsicht angezeigt haben,
     nicht behindert werden (`behindertEinbiegende`, Wertung). `ja` heißt: Die beiden genannten Bedingungen sind erfüllt; das Vorfahren ist
     nur dann nach Abs 5 zulässig, wenn auch die Voraussetzungen des Satzes vorliegen (einspuriges, später ankommendes Fahrzeug, angehaltene
-    Fahrzeuge vor Kreuzung oder dergleichen), die das Modell als Tatsachen des Aufrufers voraussetzt. -/
+    Fahrzeuge vor Kreuzung oder dergleichen), die das Modell als Tatsachen des Aufrufers voraussetzt.
+    * @key 10011336/p12/abs5 -/
 def vorfahrenEinspurig (ausreichendPlatz behindertEinbiegende : Wertung) : Wertung :=
   und ausreichendPlatz (nicht behindertEinbiegende)
 

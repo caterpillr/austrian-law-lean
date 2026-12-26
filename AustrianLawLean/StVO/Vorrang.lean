@@ -136,7 +136,8 @@ def Ergebnis.tausch : Ergebnis → Ergebnis
   | .zweites => .erstes
   | .nichtGeregelt => .nichtGeregelt
 
-/-- Abs 2: Einsatzfahrzeuge haben immer den Vorrang. -/
+/-- Abs 2: Einsatzfahrzeuge haben immer den Vorrang.
+    * @key 10011336/p19/abs2 -/
 def regelAbs2 (a b : Fahrzeug) : Option Ergebnis :=
   match a.einsatzfahrzeug, b.einsatzfahrzeug with
   | true, false => some .erstes
@@ -144,21 +145,25 @@ def regelAbs2 (a b : Fahrzeug) : Option Ergebnis :=
   | true, true => some .nichtGeregelt
   | false, false => none
 
-/-- Abs 6: fließender Verkehr vor Fahrzeugen aus Ausfahrten und dergleichen. -/
+/-- Abs 6: fließender Verkehr vor Fahrzeugen aus Ausfahrten und dergleichen.
+    * @key 10011336/p19/abs6 -/
 def regelAbs6 (a b : Fahrzeug) : Option Ergebnis :=
   match a.herkunft, b.herkunft with
   | .fliessenderVerkehr, .ausfahrtOderDergleichen => some .erstes
   | .ausfahrtOderDergleichen, .fliessenderVerkehr => some .zweites
   | _, _ => none
 
-/-- Abs 3 und 4: Wer durch Vorrangstraße oder Zeichen wartepflichtig ist, wartet. -/
+/-- Abs 3 und 4: Wer durch Vorrangstraße oder Zeichen wartepflichtig ist, wartet.
+    * @key 10011336/p19/abs3
+    * @key 10011336/p19/abs4/satz1 -/
 def regelAbs3und4 (a b : Fahrzeug) : Option Ergebnis :=
   match a.wartepflichtDurchZeichen, b.wartepflichtDurchZeichen with
   | false, true => some .erstes
   | true, false => some .zweites
   | _, _ => none
 
-/-- Abs 5: Beim Entgegenkommen wartet der Linksabbieger. -/
+/-- Abs 5: Beim Entgegenkommen wartet der Linksabbieger.
+    * @key 10011336/p19/abs5 -/
 def regelAbs5 (a b : Fahrzeug) (l : Lage) : Option Ergebnis :=
   match l with
   | .entgegen =>
@@ -168,7 +173,8 @@ def regelAbs5 (a b : Fahrzeug) (l : Lage) : Option Ergebnis :=
     | _, _ => none
   | _ => none
 
-/-- Abs 1: Rechtsregel; Schienenfahrzeuge haben den Vorrang auch von links. -/
+/-- Abs 1: Rechtsregel; Schienenfahrzeuge haben den Vorrang auch von links.
+    * @key 10011336/p19/abs1 -/
 def regelAbs1 (a b : Fahrzeug) (l : Lage) : Ergebnis :=
   match l with
   | .entgegen => .nichtGeregelt
