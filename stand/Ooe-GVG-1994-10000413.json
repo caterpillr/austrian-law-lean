@@ -16,6 +16,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/OoeGVG/Erwerber.lean",
         "AustrianLawLean/OoeGVG/Genehmigung.lean"
       ],
       "notiz": "Abs 1 und 2 (Ziele, Geltungsbereich)"
@@ -46,9 +47,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/OoeGVG/Erwerber.lean",
         "AustrianLawLean/OoeGVG/Genehmigung.lean"
       ],
-      "notiz": "Abs 1 lit a bis e, Abs 2, 5, 6 (Untersagung)"
+      "notiz": "Abs 1 lit a bis e, Abs 2, 5, 6 (Untersagung)",
+      "bekannt": [
+        "LOO40027112"
+      ]
     },
     {
       "kurz": "Oö. GVG 1994",
@@ -198,7 +203,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/OoeGVG/Verfahren.lean"
+        "AustrianLawLean/OoeGVG/Verfahren.lean",
+        "AustrianLawLean/OoeGVG/Zwangsversteigerung.lean"
       ]
     },
     {
@@ -230,6 +236,20 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/OoeGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GVG 1994",
+      "gesetzesnummer": "10000413",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40025106",
+      "hash": "sha256:51badec0de8e7e440bfca555893adc6940dee7105013ad058fc34aaf158291f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeGVG/Erwerber.lean"
       ]
     }
   ]
