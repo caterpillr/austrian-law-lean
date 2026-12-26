@@ -285,6 +285,71 @@
       ],
       "notiz": "Bruchzahlenberechnung",
       "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LNO40085195",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Vorstand.lean"
+      ],
+      "hash": "sha256:e0d04baf22fcf6178e2c76629eba079137db0caa0c31f059fa9458f059fb363e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "historisch": [
+        "LNO40001693"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "LNO40085293",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Vorstand.lean"
+      ],
+      "hash": "sha256:410a97d39b96cc85b0e730b219b02376005ccf5c1af2751981e3f4383a203453",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "historisch": [
+        "LNO40024318"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "112",
+      "dokumentnummer": "LNO40085294",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Vorstand.lean"
+      ],
+      "hash": "sha256:9903a38690a32eb9b8737f5f71a9eff1da7a1cef36a1e7a2d2babbdd8fa40e34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "historisch": [
+        "LNO40056419"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LNO40001688",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Vorstand.lean"
+      ],
+      "hash": "sha256:b3942f92542bef041c359efadf637f009e8d982c8bd4ef0f409903fe2a0a5055",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26"
     }
   ]
 }

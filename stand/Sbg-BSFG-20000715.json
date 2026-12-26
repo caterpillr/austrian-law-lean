@@ -60,7 +60,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/SbgBSFG/Befugnis.lean"
+        "AustrianLawLean/Fragen/BergsportSalzburg.lean",
+        "AustrianLawLean/SbgBSFG/Befugnis.lean",
+        "AustrianLawLean/SbgBSFG/Pflichten.lean"
       ]
     },
     {
@@ -104,6 +106,321 @@
       "dateien": [
         "AustrianLawLean/SbgBSFG/Befugnis.lean"
       ]
+    },
+    {
+      "kurz": "S.BFG",
+      "gesetzesnummer": "20000715",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40012260",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Umfang.lean",
+        "AustrianLawLean/Fragen/BergsportSalzburg.lean"
+      ],
+      "hash": "sha256:1e8564edebf63d3b68d7af9dc473893434f1c9873fca40c2a96c4953ee7539e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26"
+    },
+    {
+      "kurz": "S.BFG",
+      "gesetzesnummer": "20000715",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40012261",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Umfang.lean",
+        "AustrianLawLean/Fragen/BergsportSalzburg.lean"
+      ],
+      "hash": "sha256:9a07aeb4a418d9971963162668a24b7f82f45c10790ec8354102f482ae77ce27",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26"
+    },
+    {
+      "kurz": "S.BFG",
+      "gesetzesnummer": "20000715",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40012455",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Umfang.lean",
+        "AustrianLawLean/Fragen/BergsportSalzburg.lean"
+      ],
+      "hash": "sha256:35e105f875db98285fdb4932bd35ca68bc603f447b70c8d80cadf7583a1a4497",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26"
+    },
+    {
+      "kurz": "S.BFG",
+      "gesetzesnummer": "20000715",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB40012263",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Umfang.lean",
+        "AustrianLawLean/Fragen/BergsportSalzburg.lean"
+      ],
+      "hash": "sha256:f682b2f1d7e7d870c7f25910d821dbb4e0937cb3a2bcded482f4a642bdea9247",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26"
+    },
+    {
+      "kurz": "S.BFG",
+      "gesetzesnummer": "20000715",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40012264",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Umfang.lean",
+        "AustrianLawLean/Fragen/BergsportSalzburg.lean"
+      ],
+      "hash": "sha256:bdf15d77216679055ba8f110221adaf593f0318a04cc01e35ad01c062d3e64df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26"
+    },
+    {
+      "kurz": "S.BFG",
+      "gesetzesnummer": "20000715",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40019487",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Umfang.lean",
+        "AustrianLawLean/Fragen/BergsportSalzburg.lean"
+      ],
+      "hash": "sha256:bdc0a28dcc97bba56fc39c5cbc459832eca40ccb8e8228125c6113f80e4f3b05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26"
+    },
+    {
+      "kurz": "S.BFG",
+      "gesetzesnummer": "20000715",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40012266",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Pflichten.lean",
+        "AustrianLawLean/Fragen/BergsportSalzburg.lean"
+      ],
+      "hash": "sha256:13e541f1d2313f0fa8ef5610f9a68c9dc6c172978c14ac3979181743826a348a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26"
+    },
+    {
+      "kurz": "S.BFG",
+      "gesetzesnummer": "20000715",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40019488",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Ausbildung.lean",
+        "AustrianLawLean/Fragen/BergsportSalzburg.lean"
+      ],
+      "hash": "sha256:1f1b0bdcbf7ef2e9434f0fa02929b89ba0cdfe29c4eb7e367fad989c3bbec01e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26"
+    },
+    {
+      "kurz": "S.BFG",
+      "gesetzesnummer": "20000715",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB40015805",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Ausbildung.lean",
+        "AustrianLawLean/Fragen/BergsportSalzburg.lean"
+      ],
+      "hash": "sha256:2091f63b0a19f02c2c332f513f303c848be74a24c355817dd0523fab7d02e7bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26"
+    },
+    {
+      "kurz": "S.BFG",
+      "gesetzesnummer": "20000715",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB40015806",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Ausbildung.lean",
+        "AustrianLawLean/Fragen/BergsportSalzburg.lean"
+      ],
+      "hash": "sha256:615d70460eadff167ce82e13e7c64d35be1afcda1908b86924d7a56fc6d5a4fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26"
+    },
+    {
+      "kurz": "S.BFG",
+      "gesetzesnummer": "20000715",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LSB40019489",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Ausbildung.lean",
+        "AustrianLawLean/Fragen/BergsportSalzburg.lean"
+      ],
+      "hash": "sha256:6ec7692aa1222c225d4565bbd20929294a072c575c08ef892d76eac46c6f6aef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26"
+    },
+    {
+      "kurz": "S.BFG",
+      "gesetzesnummer": "20000715",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LSB40012275",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Verband.lean",
+        "AustrianLawLean/Fragen/BergsportSalzburg.lean"
+      ],
+      "hash": "sha256:f2f086bb567a432e0b49c6ab489816390c6aabab1d48bdfe94125c7a2e12f337",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26"
+    },
+    {
+      "kurz": "S.BFG",
+      "gesetzesnummer": "20000715",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LSB40012276",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Verband.lean",
+        "AustrianLawLean/Fragen/BergsportSalzburg.lean"
+      ],
+      "hash": "sha256:2552ff9add2e8bb19ff1e816b779eccc85853cf998dc84a096447a1db77fb4fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26"
+    },
+    {
+      "kurz": "S.BFG",
+      "gesetzesnummer": "20000715",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LSB40019491",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Verband.lean",
+        "AustrianLawLean/Fragen/BergsportSalzburg.lean"
+      ],
+      "hash": "sha256:ca27fa33c3aacf7ed58924effe0cf1caa13a712af1f33ee7b3cf8b69d02cc47b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26"
+    },
+    {
+      "kurz": "S.BFG",
+      "gesetzesnummer": "20000715",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LSB40012280",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Verband.lean",
+        "AustrianLawLean/Fragen/BergsportSalzburg.lean"
+      ],
+      "hash": "sha256:0c9f274d6631da3da39b6ca4d9e0b70c880870d5a0c95c6cbb517539b1c1bf85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26"
+    },
+    {
+      "kurz": "S.BFG",
+      "gesetzesnummer": "20000715",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LSB40012281",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Verband.lean",
+        "AustrianLawLean/Fragen/BergsportSalzburg.lean"
+      ],
+      "hash": "sha256:fac6369ef24f34807e9d4ee5f7e9af2d1ba44861a4140e3fae64b7737fc1acef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26"
+    },
+    {
+      "kurz": "S.BFG",
+      "gesetzesnummer": "20000715",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LSB40012282",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Verband.lean",
+        "AustrianLawLean/Fragen/BergsportSalzburg.lean"
+      ],
+      "hash": "sha256:aae2bf3e1b2973cfc9365c690920866f4bead09554d35173c75cc691a2ebce7c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26"
+    },
+    {
+      "kurz": "S.BFG",
+      "gesetzesnummer": "20000715",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LSB40012285",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Verband.lean",
+        "AustrianLawLean/Fragen/BergsportSalzburg.lean"
+      ],
+      "hash": "sha256:8c550bcef3ad430c83c346d48e50b8979e700de84bf08ab3283c3ca72b6406a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26"
+    },
+    {
+      "kurz": "S.BFG",
+      "gesetzesnummer": "20000715",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LSB40015807",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Verband.lean",
+        "AustrianLawLean/Fragen/BergsportSalzburg.lean"
+      ],
+      "hash": "sha256:d65ed3e333f3c16c8422ada7308098bacc8b220c8cd64199612f7cd948ebc8a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26"
+    },
+    {
+      "kurz": "S.BFG",
+      "gesetzesnummer": "20000715",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LSB40012287",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Verband.lean",
+        "AustrianLawLean/Fragen/BergsportSalzburg.lean"
+      ],
+      "hash": "sha256:541919a84f63b6f5125accab35e00c16d1507739704157a46c19d912e3503b1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26"
+    },
+    {
+      "kurz": "S.BFG",
+      "gesetzesnummer": "20000715",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LSB40012288",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Verband.lean",
+        "AustrianLawLean/Fragen/BergsportSalzburg.lean"
+      ],
+      "hash": "sha256:197cebffc075cfdd5884ae03f62e7d98463f2e3ee132e6c776faf9228354be71",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26"
     }
   ]
 }
