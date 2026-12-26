@@ -98,19 +98,20 @@ def zahlungsfristEnde (zustellung : Datum) : Option Ende :=
     `none` auch, wenn die Frist die COVID-19-Unterbrechung im Frühjahr 2020 berührt (nicht gerechnet).
     @key p26/abs4/satz1 -/
 def beschwerdeRechtzeitig (zustellung tag : Datum) : Option Bool :=
-  if Datum.lt zustellung stand26 || GrundverkehrFrist.beruehrt2020 zustellung (zustellung.plusTage 14) then none
+  if Datum.lt zustellung stand26 || tag.jahr < 2000 || GrundverkehrFrist.beruehrt2020 zustellung (zustellung.plusTage 14) then none
   else some (decide (tag.toTag ≤ (fristendeAvg33 (zustellung.plusTage 14)).toTag))
 
 /-- § 26 Abs 4 Satz 2: Der Beitrag ist neu festzusetzen, wenn er unrichtig ermittelt wurde.
     @key p26/abs4/satz2 -/
-def neuFestsetzen (unrichtigErmittelt : Wertung) : Wertung := unrichtigErmittelt
+def neuFestsetzen (tag : Datum) (unrichtigErmittelt : Wertung) : Option Wertung :=
+  if Datum.lt tag stand26 then none else some unrichtigErmittelt
 
 /-- § 26 Abs 5: Darf der rückständige Beitrag am `tag` über Antrag des Ausschusses eingetrieben werden? Nur nach Mahnung mit
     Nachfrist von vier Wochen und Hinweis auf die Rechtsfolgen und fruchtlosem Ablauf; in den letzten Tagen offen, wenn das
     Ende der Nachfrist strittig ist. Annahme: Gemahnt wird erst nach Ablauf der Zahlungsfrist des Abs 3 (Zahlungsverzug).
     @key p26/abs5 -/
 def eintreibbar (mahnung tag : Datum) (mitFristUndHinweis bezahlt : Bool) : Option Wertung :=
-  if Datum.lt mahnung stand26 then none else
+  if Datum.lt mahnung stand26 || tag.jahr < 2000 then none else
     let e := endeAvgOderArt5 (mahnung.plusTage 28)
     some <|
       if !mitFristUndHinweis || bezahlt then nein
@@ -167,7 +168,7 @@ example : beitragspflichtig ⟨2026, 1, 1⟩ .eigentuemerVerpachtet = some false
     beitragspflichtig ⟨2026, 1, 1⟩ .eigentuemerSelbst = some true ∧
     beitragspflichtig ⟨2026, 1, 1⟩ (.ohneRevier 2500) = some false ∧
     beitragspflichtig ⟨2026, 1, 1⟩ (.ohneRevier 2501) = some true ∧ beitragspflichtig ⟨2026, 1, 1⟩ .paechter = some true ∧
-    neuFestsetzen offen = offen := by decide
+    neuFestsetzen ⟨2026, 5, 1⟩ offen = some offen ∧ neuFestsetzen ⟨2013, 12, 31⟩ ja = none := by decide
 
 -- Zustellung am 7. Jänner 2026: 28 Tage später ist Mittwoch, 4. Februar; 14 Tage später Mittwoch, 21. Jänner.
 example : (zahlungsfristEnde ⟨2026, 1, 7⟩).map Ende.frueh = some (Datum.toTag ⟨2026, 2, 4⟩) ∧

@@ -127,7 +127,7 @@ def verunreinigungAnzeigen (tag : Datum) (fischerkarte wahrgenommen : Bool) : Op
     stattdessen „unverzüglich“ (`trockenlegungGefahr`).
     @key p43/abs2/satz1 -/
 def trockenlegungMindestfrist (k : Fristkalender) (anzeige beginn : Datum) : Option Wertung :=
-  if Datum.lt beginn stand2014 then none else
+  if Datum.lt beginn stand2014 || anzeige.jahr < 2000 then none else
     let spaet := beginn.toTag - 14
     let frueh := vorangehenderWerktag k spaet
     let a := anzeige.toTag
@@ -144,10 +144,11 @@ def trockenlegungGefahr (tag : Datum) (gefahrImVerzug : Bool) (unverzueglich : W
     `festgesetzt`: die festgesetzte Frist in Tagen, sofern es einen Streit und eine Festsetzung gibt. Ohne Festsetzung
     entscheidet die Angemessenheit (Wertung).
     @key p43/abs1 -/
-def verfuegungNochMoeglich (vergangeneTage : Nat) (festgesetzt : Option Nat) (angemessen : Wertung) : Wertung :=
-  match festgesetzt with
+def verfuegungNochMoeglich (tag : Datum) (vergangeneTage : Nat) (festgesetzt : Option Nat) (angemessen : Wertung) :
+    Option Wertung :=
+  abStand stand2014 tag (match festgesetzt with
   | some f => ofBool (decide (vergangeneTage ≤ f))
-  | none => angemessen
+  | none => angemessen)
 
 /-! ## Gefangene Fische (§ 45) -/
 
@@ -247,14 +248,14 @@ inductive Methode where
     @key p49/abs1
     @key p49/abs2
     @key p49/abs7 -/
-def mittelUnweidgerecht (m : Mittel) (widerspricht : Wertung) : Wertung :=
+private def mittelUnweidgerecht (m : Mittel) (widerspricht : Wertung) : Wertung :=
   match m with
   | .anderes => widerspricht
   | _ => ja
 
 /-- § 49 Abs 1 und 3 ohne Ausnahme.
     @key p49/abs3 -/
-def methodeUnweidgerecht (m : Methode) (widerspricht : Wertung) : Wertung :=
+private def methodeUnweidgerecht (m : Methode) (widerspricht : Wertung) : Wertung :=
   match m with
   | .andere => widerspricht
   | _ => ja
@@ -270,8 +271,9 @@ def ausnahmeZuBewilligen (tag : Datum) (antrag : Bool) (interesse keinGelinderes
 /-- § 49a Abs 2: Deckt die Bewilligung den Gebrauch? Ohne Bewilligung oder außerhalb von Befristung und Bedingungen nein; bei
     verletzter Auflage offen (§ 64 Abs 1 lit b bestraft sie eigens).
     @key p49a/abs2 -/
-def bewilligungDeckt (bewilligt fristUndBedingungen auflagenEingehalten : Bool) : Wertung :=
-  if !(bewilligt && fristUndBedingungen) then nein else if auflagenEingehalten then ja else offen
+def bewilligungDeckt (tag : Datum) (bewilligt fristUndBedingungen auflagenEingehalten : Bool) : Option Wertung :=
+  abStand stand2014 tag
+    (if !(bewilligt && fristUndBedingungen) then nein else if auflagenEingehalten then ja else offen)
 
 /-- § 49 Abs 1 bis 3, 7 mit § 49a: Ist der Gebrauch des Mittels verboten? `deckt`: `bewilligungDeckt`. Eine Ausnahme hilft nicht
     gegen den Drahtsetzkescher (Abs 7).
@@ -398,8 +400,8 @@ def verfall (tag : Datum) (a : Anlass) (vstgZulaessig : Bool) : Option Verfall :
 /-- § 65 Abs 3: Darf selbständig auf Verfall erkannt werden? Ja, wenn keine bestimmte Person verfolgt oder verurteilt werden
     kann und die übrigen Voraussetzungen vorliegen (Ermessen: „kann“). Ohne Stichtag; Fassung seit 2014.
     @key p65/abs3 -/
-def selbstaendigerVerfall (personNichtVerfolgbar uebrigeVoraussetzungen : Bool) : Bool :=
-  personNichtVerfolgbar && uebrigeVoraussetzungen
+def selbstaendigerVerfall (tag : Datum) (personNichtVerfolgbar uebrigeVoraussetzungen : Bool) : Option Bool :=
+  abStand stand2014 tag (personNichtVerfolgbar && uebrigeVoraussetzungen)
 
 /-! ## Sätze -/
 
@@ -445,8 +447,9 @@ example : trockenlegungMindestfrist argKalender ⟨2026, 6, 6⟩ ⟨2026, 6, 21�
     trockenlegungMindestfrist argKalender ⟨2026, 6, 8⟩ ⟨2026, 6, 21⟩ = some nein := by decide +kernel
 
 example : trockenlegungGefahr ⟨2026, 6, 1⟩ true offen = some offen ∧ trockenlegungGefahr ⟨2026, 6, 1⟩ false ja = none ∧
-    verfuegungNochMoeglich 10 (some 10) nein = ja ∧ verfuegungNochMoeglich 11 (some 10) ja = nein ∧
-    verfuegungNochMoeglich 11 none ja = ja := by decide
+    verfuegungNochMoeglich ⟨2014, 1, 1⟩ 10 (some 10) nein = some ja ∧ verfuegungNochMoeglich ⟨2013, 12, 31⟩ 11 (some 10) ja = none ∧
+    verfuegungNochMoeglich ⟨2026, 5, 1⟩ 11 (some 10) ja = some nein ∧
+    verfuegungNochMoeglich ⟨2026, 5, 1⟩ 11 none ja = some ja := by decide
 
 example : verbleib ⟨2026, 5, 1⟩ ⟨false, true, true, true, ja, false⟩ = some .zuruecksetzen ∧
     verbleib ⟨2026, 5, 1⟩ ⟨true, false, true, true, nein, false⟩ = some .toetenEinbringen ∧
@@ -471,7 +474,7 @@ example : mittelVerboten ⟨2026, 5, 1⟩ .strom nein nein = some ja ∧ mittelV
     methodeVerboten ⟨2026, 5, 1⟩ .andere nein nein = some nein ∧
     ausnahmeZuBewilligen ⟨2026, 5, 1⟩ true ja ja nein = some nein ∧ ausnahmeZuBewilligen ⟨2026, 5, 1⟩ true ja offen ja = some offen ∧
     ausnahmeZuBewilligen ⟨2026, 5, 1⟩ true ja ja ja = some ja ∧ ausnahmeZuBewilligen ⟨2026, 5, 1⟩ false ja ja ja = some nein ∧
-    bewilligungDeckt true false true = nein ∧ bewilligungDeckt true true false = offen ∧ bewilligungDeckt true true true = ja ∧
+    bewilligungDeckt ⟨2026, 5, 1⟩ true false true = some nein ∧ bewilligungDeckt ⟨2026, 5, 1⟩ true true false = some offen ∧ bewilligungDeckt ⟨2026, 5, 1⟩ true true true = some ja ∧
     angelzeugVerboten ⟨2026, 5, 1⟩ true false = some true ∧
     angelzeugVerboten ⟨2026, 5, 1⟩ true true = some false := by decide
 
@@ -499,8 +502,9 @@ example : mitfuehrenVerboten ⟨2026, 5, 1⟩ false (.fahrzeugOderAnlage false) 
     verbotenesGeraetVerboten ⟨2026, 5, 1⟩ true true true = some false := by decide
 
 example : verfall ⟨2026, 5, 1⟩ .selbstfang false = some .zwingend ∧ verfall ⟨2026, 5, 1⟩ .befugnisOderSchonzeit true = some .moeglich ∧
-    verfall ⟨2026, 5, 1⟩ .sonstiger true = some .keiner ∧ selbstaendigerVerfall true true = true ∧
-    selbstaendigerVerfall false true = false := by decide
+    verfall ⟨2026, 5, 1⟩ .sonstiger true = some .keiner ∧ selbstaendigerVerfall ⟨2026, 5, 1⟩ true true = some true ∧
+    selbstaendigerVerfall ⟨2026, 5, 1⟩ false true = some false ∧
+    selbstaendigerVerfall ⟨2013, 12, 31⟩ true true = none := by decide
 
 example : mittelVerboten ⟨2026, 5, 1⟩ .drahtsetzkescher nein ja = some ja :=
   ausnahme_nicht_fuer_kescher _ (by decide) _ _
