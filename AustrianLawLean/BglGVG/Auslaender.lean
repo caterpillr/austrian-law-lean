@@ -39,8 +39,18 @@ nicht modelliert; § 33 wendet auf Rechtsgeschäfte vor dem Inkrafttreten das Gr
   „weiters“, nicht zu den übrigen Angehörigen.
 * § 11 Abs 2: „nur erteilt werden, wenn“ ist eine notwendige Bedingung: `ja` heißt nur, dass § 11 nicht entgegensteht
   (die Voraussetzungen der §§ 4 oder 7 bleiben unberührt).
-* Die zehn Jahre nach § 11 Abs 2 Z 2 sind erfüllt, wenn der zehnte Jahrestag des Beginns spätestens der Vertragstag ist;
-  es ist ein bloßer Zeitablauf, der nicht auf den nächsten Werktag verschoben wird.
+* § 11 Abs 2 Z 2: Ist der zehnte Jahrestag am Vertragstag erreicht, ist die Frist erfüllt; wird er erst bis zur Entscheidung
+  erreicht, ist das Ergebnis `offen`. Ein bloßer Zeitablauf wird nicht auf den nächsten Werktag verschoben.
+* Alle Funktionen setzen Rechtserwerbe unter Lebenden voraus (§ 11 Abs 1).
+* Verweise im Text: § 11 Abs 1 verweist für ‚ausländische Staatsangehörige‘ auf § 2 Abs. 3, die Begriffsbestimmung steht
+  aber in Abs 7; § 1 Abs 3 nennt § 2 Abs. 1 und 2 für land- und forstwirtschaftliche Grundstücke und Baugrundstücke, die in
+  Abs 2 und 5 stehen. Das Modell folgt den Begriffsbestimmungen.
+
+## Befunde
+
+* Stiftungen mit genau halber ausländischer Verwaltung gelten nicht als ausländisch, Gesellschaften mit halber
+  ausländischer Beteiligung schon (`haelfte`).
+* Zehn Jahre legaler Aufenthalt ersetzen das Landesinteresse (`zehn_jahre`).
 
 ## Nicht modelliert
 
@@ -75,7 +85,7 @@ def ab : Datum := ⟨2014, 6, 19⟩
 
 /-! ## Ausländische Staatsangehörige (§ 2 Abs 7) -/
 
-/-- § 2 Abs 7 Z 1 bis 4; Anteile in Prozent. -/
+/-- § 2 Abs 7 Z 1 bis 4; Anteile in Hundertstelprozent (5000 ist die Hälfte). -/
 inductive Erwerber where
   | mensch (oesterreicher : Bool)
   /-- Z 2 und 3: juristische Person, Personen- oder Erwerbsgesellschaft. -/
@@ -89,12 +99,12 @@ inductive Erwerber where
     @key p2/abs7 -/
 def istAuslaendisch : Erwerber → Bool
   | .mensch oe => !oe
-  | .gesellschaft inland beteiligung organe => !inland || decide (50 ≤ beteiligung) || decide (50 ≤ organe)
-  | .stiftung beguenstigt verwaltung => decide (50 ≤ beguenstigt) || decide (50 < verwaltung)
+  | .gesellschaft inland beteiligung organe => !inland || decide (5000 ≤ beteiligung) || decide (5000 ≤ organe)
+  | .stiftung beguenstigt verwaltung => decide (5000 ≤ beguenstigt) || decide (5000 < verwaltung)
 
 /-- Gesellschaft mit genau der Hälfte Ausländer ist ausländisch, Stiftung mit halber ausländischer Verwaltung nicht. -/
-theorem haelfte : istAuslaendisch (.gesellschaft true 50 0) = true ∧ istAuslaendisch (.gesellschaft true 49 49) = false
-    ∧ istAuslaendisch (.stiftung 49 50) = false ∧ istAuslaendisch (.stiftung 49 51) = true
+theorem haelfte : istAuslaendisch (.gesellschaft true 5000 0) = true ∧ istAuslaendisch (.gesellschaft true 4900 4900) = false
+    ∧ istAuslaendisch (.stiftung 4900 5000) = false ∧ istAuslaendisch (.stiftung 4900 5100) = true
     ∧ istAuslaendisch (.gesellschaft false 0 0) = true := by decide
 
 /-! ## Gleichstellung und Ausnahmen (§§ 3, 12, 5 Abs 1) -/
@@ -129,7 +139,8 @@ def genehmigungsfrei12 (a : Ausnahmen) : Bool :=
     | .fremd => false)
   || a.aufteilungNachTrennung || a.miteigentuemer || a.gemeinsamMitInlaender
 
-/-- § 5 Abs 1 Z 1: Zwischen Onkel und Nichte nur, wenn eine erwerbende Person unmittelbar gesetzliche Erbin ist. -/
+/-- § 5 Abs 1 Z 1: Zwischen Onkel und Nichte nur, wenn eine erwerbende Person unmittelbar gesetzliche Erbin ist
+    (ausgewiesen: folgt unmittelbar aus der Definition). -/
 theorem onkel_nur_als_erbe (e : Bool) : genehmigungsfrei12 ⟨.onkelNichte e, false, false, false⟩ = e := by
   cases e <;> rfl
 
@@ -182,37 +193,44 @@ structure Antrag where
   /-- Z 2: Wird ein wichtiges öffentliches Interesse beeinträchtigt? -/
   wichtigesInteresseBeeintraechtigt : Wertung
 
-/-- § 11 Abs 2 Z 2: Ist der zehnte Jahrestag des Beginns spätestens der Vertragstag? -/
-def zehnJahre (legalSeit : Option Datum) (stichtag : Datum) : Bool :=
+/-- § 11 Abs 2 Z 2 („sich seit mindestens zehn Jahren legal in Österreich aufhält“): Ist der zehnte Jahrestag des
+    Beginns spätestens der Vertragstag, `ja`; liegt er erst zwischen Vertrag und Entscheidung, `offen` (der Text nennt den
+    Stichtag nicht); sonst `nein`. -/
+def zehnJahre (legalSeit : Option Datum) (stichtag entscheidung : Datum) : Wertung :=
   match legalSeit with
-  | some d => Datum.le (Datum.plusJahre d 10) stichtag
-  | none => false
+  | some d =>
+    if Datum.le (Datum.plusJahre d 10) stichtag then .ja
+    else if Datum.le (Datum.plusJahre d 10) entscheidung then .offen else .nein
+  | none => .nein
 
-/-- § 11 Abs 2: Steht die Bestimmung der Genehmigung nicht entgegen? `none` vor dem Geltungsbeginn.
+/-- § 11 Abs 2: Steht die Bestimmung der Genehmigung nicht entgegen? `stichtag` ist der Vertragstag, `entscheidung` der Tag
+    der Behördenentscheidung. `none` vor dem Geltungsbeginn.
     @key p11/abs2 -/
-def nichtEntgegen11 (stichtag : Datum) (a : Antrag) : Option Wertung :=
+def nichtEntgegen11 (stichtag entscheidung : Datum) (a : Antrag) : Option Wertung :=
   if Datum.lt stichtag ab then none
   else some (Wertung.und (Wertung.nicht a.staatspolitikBeeintraechtigt)
     (Wertung.oder a.landesinteresse
-      (if zehnJahre a.legalSeit stichtag then Wertung.nicht a.wichtigesInteresseBeeintraechtigt else .nein)))
+      (Wertung.und (zehnJahre a.legalSeit stichtag entscheidung) (Wertung.nicht a.wichtigesInteresseBeeintraechtigt))))
 
 /-- Wird ein staatspolitisches Interesse beeinträchtigt, darf nicht genehmigt werden, was sonst auch vorliegt. -/
-theorem staatspolitik_schliesst_aus (stichtag : Datum) (a : Antrag) (hs : Datum.lt stichtag ab = false)
-    (h : a.staatspolitikBeeintraechtigt = .ja) : nichtEntgegen11 stichtag a = some .nein := by
+theorem staatspolitik_schliesst_aus (stichtag entscheidung : Datum) (a : Antrag) (hs : Datum.lt stichtag ab = false)
+    (h : a.staatspolitikBeeintraechtigt = .ja) : nichtEntgegen11 stichtag entscheidung a = some .nein := by
   simp [nichtEntgegen11, hs, h, Wertung.und, Wertung.nicht]
 
-/-- § 11 Abs 2 Z 2: genau am zehnten Jahrestag reicht der Aufenthalt, einen Tag früher nicht; ohne Landesinteresse. -/
+/-- § 11 Abs 2 Z 2: genau am zehnten Jahrestag reicht der Aufenthalt, einen Tag früher nicht; wird er bis zur
+    Entscheidung voll, bleibt es `offen`. -/
 theorem zehn_jahre :
-    nichtEntgegen11 ⟨2026, 3, 2⟩ ⟨.nein, .nein, some ⟨2016, 3, 2⟩, .nein⟩ = some .ja
-      ∧ nichtEntgegen11 ⟨2026, 3, 1⟩ ⟨.nein, .nein, some ⟨2016, 3, 2⟩, .nein⟩ = some .nein
-      ∧ nichtEntgegen11 ⟨2026, 3, 1⟩ ⟨.nein, .ja, none, .nein⟩ = some .ja
-      ∧ nichtEntgegen11 ⟨2026, 3, 2⟩ ⟨.nein, .nein, some ⟨2016, 3, 2⟩, .offen⟩ = some .offen
-      ∧ nichtEntgegen11 ⟨2026, 3, 2⟩ ⟨.ja, .ja, some ⟨2016, 3, 2⟩, .nein⟩ = some .nein := by
+    nichtEntgegen11 ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨.nein, .nein, some ⟨2016, 3, 2⟩, .nein⟩ = some .ja
+      ∧ nichtEntgegen11 ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨.nein, .nein, some ⟨2016, 3, 2⟩, .nein⟩ = some .nein
+      ∧ nichtEntgegen11 ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨.nein, .nein, some ⟨2016, 3, 2⟩, .nein⟩ = some .offen
+      ∧ nichtEntgegen11 ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨.nein, .ja, none, .nein⟩ = some .ja
+      ∧ nichtEntgegen11 ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ ⟨.nein, .nein, some ⟨2016, 3, 2⟩, .offen⟩ = some .offen
+      ∧ nichtEntgegen11 ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ ⟨.ja, .ja, some ⟨2016, 3, 2⟩, .nein⟩ = some .nein := by
   decide +kernel
 
 /-- Beispiel zu `staatspolitik_schliesst_aus`. -/
-example : nichtEntgegen11 ⟨2026, 3, 2⟩ ⟨.ja, .ja, none, .offen⟩ = some .nein :=
-  staatspolitik_schliesst_aus _ _ (by decide +kernel) rfl
+example : nichtEntgegen11 ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ ⟨.ja, .ja, none, .offen⟩ = some .nein :=
+  staatspolitik_schliesst_aus _ _ _ (by decide +kernel) rfl
 
 /-- Beispiel zu `gleichgestellte_frei`. -/
 example : genehmigungNoetig ⟨2026, 3, 2⟩ ⟨.mensch false, true, .offen⟩ true ⟨.fremd, false, false, false⟩ = some .nein :=

@@ -20,10 +20,11 @@ Zitate:
 
 ## Rechtsprechung
 
-* OGH 2. 9. 2015, 7 Ob 13/15k, RS0130384: »kommt es allein auf die Absicht des Rechtserwerbers und nicht auf den
-  übereinstimmenden Parteiwillen an.« Die Freizeitwohnsitz-Absicht ist deshalb eine Eingabe zum Erwerber
+* OGH 2. 9. 2015, 7 Ob 13/15k, RS0130384, `ECLI:AT:OGH0002:2015:RS0130384` (zu § 8 Abs 2 Z 2): »kommt es allein auf die Absicht des Rechtserwerbers und nicht auf den
+  übereinstimmenden Parteiwillen an.« Dass auch für die Freizeitfrage des § 9 die Absicht des Erwerbers zählt, ist eine
+  **Analogie**. Die Freizeitwohnsitz-Absicht ist deshalb eine Eingabe zum Erwerber
   (`Vorgang.freizeitAbsichtDesErwerbers`, Satz `absicht_des_erwerbers_entscheidet`).
-* OGH 2. 9. 2015, 7 Ob 13/15k, RS0130383: § 8 Abs 2 Z 2 ist »auf einen Bestandvertrag durch eine Kapitalgesellschaft
+* OGH 2. 9. 2015, 7 Ob 13/15k, RS0130383, `ECLI:AT:OGH0002:2015:RS0130383`: § 8 Abs 2 Z 2 ist »auf einen Bestandvertrag durch eine Kapitalgesellschaft
   nicht von vornherein ausgeschlossen«; `genehmigungNoetig` unterscheidet bei der Bestandnahme nicht nach der Rechtsform.
 
 ## Geltungsbeginn
@@ -35,13 +36,19 @@ nimmt Rechtstitel vor dem 1. Dezember 1994 überhaupt aus.
 ## Lesarten
 
 * „Überwiegend“ und „mehrheitlich“ heißt mehr als die Hälfte; „mindestens zur Hälfte“ schließt die Hälfte ein.
-* § 9 Abs 2 letzter Satz (Freizeitwohnsitz): Er nennt nur natürliche Personen mit Inlandswohnsitz, die als Arbeitnehmer oder
-  Niedergelassene hier leben. Ob Abs 2 Satz 1 für andere EWR-Berechtigte auch beim Erwerb eines Freizeitwohnsitzes gilt,
+* Alle Funktionen setzen einen Rechtserwerb unter Lebenden voraus (§ 1 Abs 2); Erbschaften sind nicht erfasst.
+* § 9 Abs 2 letzter Satz (Freizeitwohnsitz): Er nennt nur natürliche Personen, die ihren Wohnsitz in Ausübung der
+  Freizügigkeit der Arbeitnehmer oder der Niederlassungsfreiheit im Inland haben. Ob Abs 2 Satz 1 für andere EWR-Berechtigte auch beim Erwerb eines Freizeitwohnsitzes gilt,
   bleibt `offen`.
 * § 8 Abs 3 letzter Satz (Grundstücke nach § 30 Abs 6 bis 8a Oö. ROG): „nur dann … wenn“ ist eine weitere notwendige
   Bedingung neben Satz 1.
 * § 8 Abs 4: „sind zu genehmigen, wenn“ ist eine hinreichende Bedingung. Das Ergebnis `nein` von `anspruchAufGenehmigung`
   heißt nur: Aus Abs 4 folgt kein Anspruch.
+
+## Befunde
+
+* Beim Ausländerbegriff zählt bei den Organen schon die Hälfte, bei der Beteiligung erst mehr (`halbe_organe_genuegen`).
+* Die Hypothek einer Bank und die Privatzimmervermietung unterliegen dem Gesetz nicht (`bank_und_privatzimmer`).
 
 ## Nicht modelliert
 
@@ -62,7 +69,7 @@ nimmt Rechtstitel vor dem 1. Dezember 1994 überhaupt aus.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2 Abs 4, 8, 9 Oö. GVG (Ausländer, EU/EWR, Genehmigungspflicht) | `eu_nie`, `halbe_organe_genuegen`
+-- Modultabelle: §§ 2 Abs 4, 8, 9 Oö. GVG (Ausländer, EU/EWR, Genehmigungspflicht) | `eu_immer_ausgenommen`, `halbe_organe_genuegen`
 
 namespace AustrianLawLean.OoeGVG.Auslaender
 
@@ -74,7 +81,7 @@ def ab : Datum := ⟨2021, 7, 1⟩
 
 /-! ## Wer ist Ausländer (§ 2 Abs 4) -/
 
-/-- § 2 Abs 4 Z 1 bis 5: der Erwerber. Anteile sind Zahlen von hundert. -/
+/-- § 2 Abs 4 Z 1 bis 5: der Erwerber. Anteile sind in Hundertstelprozent angegeben (5000 ist die Hälfte). -/
 inductive Erwerber where
   /-- Z 1: natürliche Person. -/
   | mensch (oesterreicher : Bool)
@@ -86,24 +93,24 @@ inductive Erwerber where
   | stiftung (auslaenderBeguenstigt : Nat) (oesterreichischeOrgane : Nat)
   deriving DecidableEq, Repr
 
-/-- § 2 Abs 4: Ist der Erwerber Ausländer? Die Werte sind Prozent.
+/-- § 2 Abs 4: Ist der Erwerber Ausländer? Die Anteile sind in Hundertstelprozent.
     @key p2/abs4 -/
 def istAuslaender : Erwerber → Bool
   | .mensch oe => !oe
-  | .gesellschaft sitz beteiligung organe => !sitz || decide (50 < beteiligung) || decide (50 ≤ organe)
-  | .verein mitglieder leitung => decide (50 < mitglieder) || decide (50 < leitung)
-  | .stiftung beguenstigt oeOrgane => decide (50 ≤ beguenstigt) || decide (oeOrgane < 50)
+  | .gesellschaft sitz beteiligung organe => !sitz || decide (5000 < beteiligung) || decide (5000 ≤ organe)
+  | .verein mitglieder leitung => decide (5000 < mitglieder) || decide (5000 < leitung)
+  | .stiftung beguenstigt oeOrgane => decide (5000 ≤ beguenstigt) || decide (oeOrgane < 5000)
 
 /-- § 2 Abs 4 Z 3: Bei den Organen genügt genau die Hälfte, bei der Beteiligung nicht. -/
-theorem halbe_organe_genuegen (a : Nat) (h : a ≤ 50) :
-    istAuslaender (.gesellschaft true a 50) = true ∧ istAuslaender (.gesellschaft true 50 49) = false
-      ∧ (istAuslaender (.gesellschaft true a 49) = false) := by
-  have h' : ¬ 50 < a := by omega
+theorem halbe_organe_genuegen (a : Nat) (h : a ≤ 5000) :
+    istAuslaender (.gesellschaft true a 5000) = true ∧ istAuslaender (.gesellschaft true 5000 4900) = false
+      ∧ (istAuslaender (.gesellschaft true a 4900) = false) := by
+  have h' : ¬ 5000 < a := by omega
   simp [istAuslaender, h']
 
 /-- Beispiel zu `halbe_organe_genuegen`; beim Verein genügt die Hälfte nicht, bei der Stiftung schon. -/
-example : istAuslaender (.gesellschaft true 40 50) = true ∧ istAuslaender (.verein 50 50) = false
-    ∧ istAuslaender (.stiftung 50 100) = true ∧ istAuslaender (.stiftung 49 50) = false
+example : istAuslaender (.gesellschaft true 4000 5000) = true ∧ istAuslaender (.verein 5000 5000) = false
+    ∧ istAuslaender (.stiftung 5000 10000) = true ∧ istAuslaender (.stiftung 4900 5000) = false
     ∧ istAuslaender (.gesellschaft false 0 0) = true ∧ istAuslaender (.mensch true) = false := by decide
 
 /-! ## EU und EWR (§ 9) -/
@@ -120,8 +127,9 @@ structure Person where
   unionsGleichgestellt : Bool
   /-- § 9 Abs 2: nachgewiesene Berechtigung nach dem EWR-Abkommen (Abs 3), sonst `none`. -/
   ewr : Option Freiheit
-  /-- Natürliche Person mit Wohnsitz in Österreich (§ 9 Abs 2 letzter Satz). -/
-  inlandsWohnsitz : Bool
+  /-- § 9 Abs 2 letzter Satz: Hat die Person ihren Wohnsitz in Ausübung der Freizügigkeit der Arbeitnehmer oder der
+  Niederlassungsfreiheit im Inland? -/
+  wohnsitzInAusuebung : Bool
   /-- § 8 Abs 5: Stehen völkerrechtliche Verpflichtungen der Anwendung entgegen? -/
   voelkerrechtSteht : Wertung
 
@@ -130,31 +138,28 @@ structure Person where
     @key p9/abs1 -/
 def ausgenommen (p : Person) (freizeit : Bool) : Wertung :=
   if p.unionsGleichgestellt then .ja
+  else if freizeit && (match p.erwerber with | .mensch _ => true | _ => false) && p.wohnsitzInAusuebung then .ja
   else match p.ewr with
     | none => .nein
-    | some f =>
-      if !freizeit then .ja
-      else if (match p.erwerber with | .mensch _ => true | _ => false) && p.inlandsWohnsitz
-          && (f == .arbeitnehmer || f == .niederlassung) then .ja
-      else .offen
+    | some _ => if freizeit then .offen else .ja
 
 /-- § 9 Abs 1: Für EU-Gleichgestellte gilt § 8 nie, was immer sonst vorliegt.
     @key p9/abs1 -/
-theorem eu_nie (p : Person) (f : Bool) (h : p.unionsGleichgestellt = true) : ausgenommen p f = .ja := by
+theorem eu_immer_ausgenommen (p : Person) (f : Bool) (h : p.unionsGleichgestellt = true) : ausgenommen p f = .ja := by
   simp [ausgenommen, h]
 
-/-- § 9 Abs 2 letzter Satz: Ein EWR-Arbeitnehmer mit Inlandswohnsitz braucht für den Freizeitwohnsitz keine Genehmigung,
-    ein EWR-Kapitalanleger bekommt `offen`; ohne Freizeitzweck genügt jede Freiheit.
+/-- § 9 Abs 2 letzter Satz: Wer als EWR-Arbeitnehmer oder Niedergelassener hier wohnt, braucht für den Freizeitwohnsitz
+    keine Genehmigung; wer nur sonst berechtigt ist, bekommt dafür `offen`; ohne Freizeitzweck genügt jede Freiheit.
     @key p9/abs2 -/
 theorem ewr_freizeit (f : Freiheit) (w : Wertung) :
-    ausgenommen ⟨.mensch false, false, some .arbeitnehmer, true, w⟩ true = .ja
-      ∧ ausgenommen ⟨.mensch false, false, some .kapital, true, w⟩ true = .offen
+    ausgenommen ⟨.mensch false, false, some .kapital, true, w⟩ true = .ja
+      ∧ ausgenommen ⟨.mensch false, false, some .kapital, false, w⟩ true = .offen
       ∧ ausgenommen ⟨.mensch false, false, some f, false, w⟩ false = .ja
       ∧ ausgenommen ⟨.mensch false, false, none, true, w⟩ false = .nein := by
   cases f <;> simp [ausgenommen]
 
-/-- Beispiel zu `eu_nie`: ein Unionsbürger, der einen Freizeitwohnsitz schafft. -/
-example : ausgenommen ⟨.mensch false, true, none, false, .offen⟩ true = .ja := eu_nie _ _ rfl
+/-- Beispiel zu `eu_immer_ausgenommen`: ein Unionsbürger, der einen Freizeitwohnsitz schafft. -/
+example : ausgenommen ⟨.mensch false, true, none, false, .offen⟩ true = .ja := eu_immer_ausgenommen _ _ rfl
 
 /-! ## Genehmigungspflicht (§ 8 Abs 1 bis 3a) -/
 
@@ -167,9 +172,12 @@ inductive Grundstueck where
 
 /-- § 1 Abs 2 Z 1 bis 6: Art des Rechtserwerbs. -/
 inductive Art where
-  | eigentum | fruchtnutzung | baurecht | pfandrecht
-  /-- Z 4: Bestandnahme oder sonstige Überlassung zur Nutzung. -/
-  | bestand
+  | eigentum | fruchtnutzung | baurecht
+  /-- Z 5: Pfandrecht; erfasst nur zugunsten von Nutzungsberechtigten, nicht für Banken oder Versicherungen und nicht,
+  wenn es unmittelbar Bestandteil eines genehmigungsbedürftigen Rechtsgeschäfts ist. -/
+  | pfandrecht (zugunstenNutzungsberechtigter bankOderVersicherung bestandteilEinesGeschaefts : Bool)
+  /-- Z 4: Bestandnahme oder sonstige Überlassung zur Nutzung; nicht die Überlassung in der Privatzimmervermietung. -/
+  | bestand (privatzimmer : Bool)
   /-- Z 6: Anteile an Gesellschaften mit Grundbesitz; `mehrheit`: Ausländer erlangen die Anteilsmehrheit. -/
   | anteile (mehrheit : Bool)
   deriving DecidableEq, Repr
@@ -195,9 +203,11 @@ structure Vorgang where
     @key p8/abs1, p8/abs3a -/
 def artGenehmigungspflichtig (v : Vorgang) : Bool :=
   match v.art with
-  | .eigentum | .fruchtnutzung | .baurecht | .pfandrecht => true
+  | .eigentum | .fruchtnutzung | .baurecht => true
+  | .pfandrecht nutzungsberechtigt bank bestandteil => nutzungsberechtigt && !bank && !bestandteil
   | .anteile mehrheit => mehrheit
-  | .bestand =>
+  | .bestand true => false
+  | .bestand false =>
     match v.grund with
     | .baugrund | .sonstig =>
       v.zuWohnzwecken && (v.grundbuchEintragung || (v.freizeitAbsichtDesErwerbers && v.vorbehaltsgebiet))
@@ -231,22 +241,35 @@ theorem inlaender_und_ausgenommene_frei (stichtag : Datum) (p : Person) (v : Vor
     Erwerbers, einen Freizeitwohnsitz zu begründen.
     @key p8/abs2 -/
 theorem absicht_des_erwerbers_entscheidet (g : Bool) :
-    artGenehmigungspflichtig ⟨.bestand, .baugrund, true, false, g, true, false, false⟩ = g
-      ∧ artGenehmigungspflichtig ⟨.bestand, .baugrund, true, false, g, false, false, false⟩ = false := by
+    artGenehmigungspflichtig ⟨.bestand false, .baugrund, true, false, g, true, false, false⟩ = g
+      ∧ artGenehmigungspflichtig ⟨.bestand false, .baugrund, true, false, g, false, false, false⟩ = false := by
   cases g <;> simp [artGenehmigungspflichtig]
 
 /-- § 8 Abs 3 und 3a: Pacht von Acker über einem Hektar (10 000 m²) braucht die Genehmigung, genau ein Hektar nicht;
     Anteile ohne Mehrheit nicht.
     @key p8/abs3 -/
 theorem hektargrenze :
-    artGenehmigungspflichtig ⟨.bestand, .landForst true 10000 false, false, false, false, false, false, false⟩ = false
-      ∧ artGenehmigungspflichtig ⟨.bestand, .landForst true 10001 false, false, false, false, false, false, false⟩ = true
-      ∧ artGenehmigungspflichtig ⟨.bestand, .landForst false 500 true, false, false, false, false, false, false⟩ = true
-      ∧ artGenehmigungspflichtig ⟨.bestand, .landForst true 20000 false, true, false, false, false, true, false⟩ = false
+    artGenehmigungspflichtig ⟨.bestand false, .landForst true 10000 false, false, false, false, false, false, false⟩ = false
+      ∧ artGenehmigungspflichtig ⟨.bestand false, .landForst true 10001 false, false, false, false, false, false, false⟩ = true
+      ∧ artGenehmigungspflichtig ⟨.bestand false, .landForst false 500 true, false, false, false, false, false, false⟩ = true
+      ∧ artGenehmigungspflichtig ⟨.bestand false, .landForst true 20000 false, true, false, false, false, true, false⟩ = false
       ∧ artGenehmigungspflichtig ⟨.anteile false, .baugrund, false, false, false, false, false, false⟩ = false := by
   decide
 
-/-- Beispiel zu `inlaender_und_ausgenommene_frei` und zur Pflicht: Ein Schweizer (ohne EWR) kauft ein Haus; ohne
+/-- § 1 Abs 2 Z 4 und 5: Eine Hypothek einer Bank und die Privatzimmervermietung fallen nicht darunter.
+    @key p8/abs1 -/
+theorem bank_und_privatzimmer (g : Grundstueck) :
+    artGenehmigungspflichtig ⟨.pfandrecht true true false, g, false, false, false, false, false, false⟩ = false
+      ∧ artGenehmigungspflichtig ⟨.bestand true, g, true, true, true, true, false, false⟩ = false := by
+  simp [artGenehmigungspflichtig]
+
+/-- Beispiel zu `bank_und_privatzimmer`; ein Pfandrecht zugunsten eines Nutzungsberechtigten ist dagegen erfasst. -/
+example : artGenehmigungspflichtig ⟨.pfandrecht true false false, .baugrund, false, false, false, false, false, false⟩ = true
+    ∧ artGenehmigungspflichtig ⟨.pfandrecht true false true, .baugrund, false, false, false, false, false, false⟩ = false
+    ∧ artGenehmigungspflichtig ⟨.pfandrecht false false false, .baugrund, false, false, false, false, false, false⟩ = false :=
+  by decide
+
+/-- Beispiel zu `inlaender_und_ausgenommene_frei` und zur Pflicht: Ein Drittstaatsangehöriger ohne EWR-Recht kauft ein Haus; ohne
     entgegenstehendes Völkerrecht braucht er die Genehmigung. -/
 example : genehmigungNoetig ⟨2026, 3, 2⟩ ⟨.mensch false, false, none, false, .nein⟩
       ⟨.eigentum, .baugrund, true, true, false, false, false, false⟩ = some .ja

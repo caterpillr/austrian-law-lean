@@ -22,17 +22,25 @@ keinen Treffer.
 ## Geltungsbeginn
 
 Die Funktionen geben für Rechtsgeschäfte vor dem 1. Jänner 2022 `none`: Ab diesem Tag führt das RIS die geltende Fassung des
-§ 15; § 13 gilt seit 1. September 2012, §§ 6 und 7 seit 1. April 2004. Frühere Fassungen sind nicht modelliert; § 36 ordnet
-an, anhängige Verfahren nach dem Gesetz von 1994 zu Ende zu führen.
+§ 15; § 13 gilt seit 1. September 2012, §§ 6 und 7 seit 1. April 2004. Frühere Fassungen sind nicht modelliert.
 
 ## Lesarten
 
 * „Ausschließlich oder überwiegend“ heißt mehr als die Hälfte.
+* Alle Funktionen setzen Rechtsgeschäfte unter Lebenden voraus (§ 13 Abs 1); Erbschaften sind nicht erfasst.
+* § 15 Abs 1 lit e knüpft an den ‚Rechtserwerb‘, das Modell rechnet auch dort mit dem Vertragstag.
 * § 15 Abs 1: Die Literae a und b sind mit „und“, die übrigen mit „oder“ verbunden. Ob lit a (Flächenwidmung) auch zu lit c
   bis e gehört oder nur zu lit b, sagt die Gliederung nicht; wo beide Lesarten verschieden ausgehen, ist das Ergebnis
   `offen`.
 * § 15 Abs 1 lit b und e: „Mindestens fünf Jahre“ Hauptwohnsitz sind erfüllt, wenn der fünfte Jahrestag des Beginns
   spätestens der Vertragstag ist (bloßer Zeitablauf, nicht verschoben).
+
+## Befunde
+
+* Eine Bestandnahme ist erst genehmigungsbedürftig, wenn die Dauer drei Jahre übersteigt; bei unbestimmter Dauer bleibt
+  das Modell `offen`.
+* Ob die Flächenwidmung (§ 15 Abs 1 lit a) auch für die Gründe der lit c bis e gilt, ist nach der Gliederung offen
+  (`widmung_offen`).
 
 ## Nicht modelliert
 
@@ -61,7 +69,7 @@ def ab : Datum := ⟨2022, 1, 1⟩
 
 /-! ## Wer ist Ausländer (§§ 6 und 7) -/
 
-/-- § 6 lit a bis e; Anteile in Prozent. -/
+/-- § 6 lit a bis e; Anteile in Hundertstelprozent (5000 ist die Hälfte). -/
 inductive Erwerber where
   | mensch (oesterreicher : Bool)
   /-- lit b und c: juristische Person oder Personengemeinschaft. `bindungInOesterreich`: Sitz, Hauptverwaltung oder
@@ -77,14 +85,19 @@ inductive Erwerber where
     @key p6 -/
 def istAuslaender : Erwerber → Bool
   | .mensch oe => !oe
-  | .gesellschaft bindung beteiligung macht => !bindung || decide (50 < beteiligung) || macht
-  | .verein m => decide (50 < m)
-  | .stiftung b => decide (50 < b)
+  | .gesellschaft bindung beteiligung macht => !bindung || decide (5000 < beteiligung) || macht
+  | .verein m => decide (5000 < m)
+  | .stiftung b => decide (5000 < b)
 
 /-- § 6 lit c bis e: Genau die Hälfte macht noch nicht zum Ausländer. -/
-theorem haelfte_genuegt_nicht : istAuslaender (.gesellschaft true 50 false) = false ∧ istAuslaender (.verein 50) = false
-    ∧ istAuslaender (.stiftung 50) = false ∧ istAuslaender (.gesellschaft true 51 false) = true
+theorem haelfte_genuegt_nicht : istAuslaender (.gesellschaft true 5000 false) = false ∧ istAuslaender (.verein 5000) = false
+    ∧ istAuslaender (.stiftung 5000) = false ∧ istAuslaender (.gesellschaft true 5100 false) = true
     ∧ istAuslaender (.gesellschaft true 0 true) = true ∧ istAuslaender (.gesellschaft false 0 false) = true := by decide
+
+/-- § 7 Abs 1 lit a bis e. -/
+inductive Freiheit where
+  | arbeitnehmer | niederlassung | dienstleistung | aufenthalt | kapital
+  deriving DecidableEq, Repr
 
 /-- § 7: die Umstände der Gleichstellung. -/
 structure Gleichstellung where
@@ -92,26 +105,25 @@ structure Gleichstellung where
   euEwrAngehoerig : Bool
   /-- Abs 1 lit a bis e: Erwerb in Ausübung der Freizügigkeit, der Niederlassungs-, Dienstleistungs-, Aufenthalts- oder
   Kapitalverkehrsfreiheit (nach Abs 2 nachgewiesen). -/
-  inAusuebung : Option Nat
+  inAusuebung : Option Freiheit
   /-- Abs 1 Satz 2: ansässig in einem EU- oder EWR-Staat. -/
   imEwrAnsaessig : Bool
   /-- Abs 3: Gleichstellung aus sonstigen Staatsverträgen oder EU-Verträgen mit anderen Staaten. -/
   staatsvertrag : Wertung
 
-/-- § 7: Ist der Erwerber Inländern gleichgestellt? `lit` 3 (Dienstleistung) und 5 (Kapital) genügt die Ansässigkeit,
-    die Staatsangehörigkeit ist unbeachtlich (Abs 1 Satz 2).
+/-- § 7: Ist der Erwerber Inländern gleichgestellt? Für Dienstleistung (lit c) und Kapitalverkehr (lit e) genügt die
+    Ansässigkeit, die Staatsangehörigkeit ist unbeachtlich (Abs 1 Satz 2).
     @key p7/abs1, p7/abs3 -/
 def gleichgestellt (g : Gleichstellung) : Wertung :=
   match g.inAusuebung with
-  | some lit =>
-    if lit == 3 || lit == 5 then (if g.euEwrAngehoerig || g.imEwrAnsaessig then .ja else g.staatsvertrag)
-    else if (lit == 1 || lit == 2 || lit == 4) && g.euEwrAngehoerig then .ja
-    else g.staatsvertrag
+  | some .dienstleistung | some .kapital => if g.euEwrAngehoerig || g.imEwrAnsaessig then .ja else g.staatsvertrag
+  | some _ => if g.euEwrAngehoerig then .ja else g.staatsvertrag
   | none => g.staatsvertrag
 
 /-- § 7 Abs 1 Satz 2: Für den Kapitalverkehr genügt die Ansässigkeit, für die Freizügigkeit nicht. -/
-theorem ansaessigkeit_genuegt : gleichgestellt ⟨false, some 5, true, .nein⟩ = .ja
-    ∧ gleichgestellt ⟨false, some 1, true, .nein⟩ = .nein ∧ gleichgestellt ⟨true, some 1, false, .nein⟩ = .ja
+theorem ansaessigkeit_genuegt : gleichgestellt ⟨false, some .kapital, true, .nein⟩ = .ja
+    ∧ gleichgestellt ⟨false, some .arbeitnehmer, true, .nein⟩ = .nein
+    ∧ gleichgestellt ⟨true, some .arbeitnehmer, false, .nein⟩ = .ja
     ∧ gleichgestellt ⟨true, none, false, .nein⟩ = .nein ∧ gleichgestellt ⟨false, none, false, .offen⟩ = .offen := by
   decide
 
@@ -123,8 +135,9 @@ inductive Art where
   | eigentum
   /-- lit b: Fruchtgenuss, Gebrauch, Wohnrecht oder ähnliche Überlassung. -/
   | nutzungsrecht
-  /-- lit c: Bestandnahme, Dauer in Monaten (zusammengerechnet nach lit c). -/
-  | bestand (monate : Nat)
+  /-- lit c: Bestandnahme; Dauer in vollen Monaten und zusätzlichen Tagen (zusammengerechnet nach lit c), `none` bei
+  unbestimmter Dauer. -/
+  | bestand (dauer : Option (Nat × Nat))
   /-- lit d: Baurecht oder Bauwerk auf fremdem Grund. -/
   | baurecht
   /-- lit e bis g: weitere im Gesetz genannte Überlassungen, Pfandrechte mit Nutzung, Mitbenützungsrechte. -/
@@ -144,59 +157,68 @@ structure Ausnahmen where
   /-- lit d: durch einen Miteigentümer bei Aufhebung der Gemeinschaft oder Änderung der Quoten. -/
   miteigentuemer : Bool
   /-- lit e: Ehegatten oder Partner begründen gemeinsam Miteigentum, einer ist Österreicher oder gleichgestellt und
-  erwirbt diesen Anteil in Prozent; `none` sonst. -/
+  erwirbt diesen Anteil in Hundertstelprozent; `none` sonst. -/
   gemeinsamMitInlaenderAnteil : Option Nat
   /-- Abs 3: Vergrößerung eines Ausländergrundstücks zur Arrondierung: genehmigungsfrei schon erworbene Fläche der letzten
   zehn Jahre samt diesem Kauf in m², `none` ohne Arrondierungszweck. -/
   arrondierungM2 : Option Nat
 
-/-- § 13 Abs 1 lit c: Ist diese Art an sich genehmigungsbedürftig? Bestand nur bei mehr als drei Jahren.
+/-- § 13 Abs 1 lit c: Ist diese Art an sich genehmigungsbedürftig? Bestand nur, wenn die Dauer drei Jahre übersteigt;
+    bei unbestimmter Dauer sagt der Text das nicht (`offen`).
     @key p13/abs1 -/
-def artPflichtig : Art → Bool
-  | .bestand m => decide (36 < m)
-  | _ => true
+def artPflichtig : Art → Wertung
+  | .bestand none => .offen
+  | .bestand (some (m, t)) => if 36 < m || (m == 36 && 0 < t) then .ja else .nein
+  | _ => .ja
 
 /-- § 13 Abs 2 und 3: Ist das Geschäft ausgenommen?
     @key p13/abs2 -/
-def ausnahme (a : Ausnahmen) : Bool :=
+def ausnahme (art : Art) (a : Ausnahmen) : Bool :=
   a.agrarOderDienstbarkeit || a.liegenschaftsteilung || a.angehoerige || a.miteigentuemer
-  || (match a.gemeinsamMitInlaenderAnteil with | some p => decide (50 ≤ p) | none => false)
-  || (match a.arrondierungM2 with | some m => decide (m ≤ 500) | none => false)
+  || (match a.gemeinsamMitInlaenderAnteil with | some p => decide (5000 ≤ p) | none => false)
+  || (art == .eigentum && (match a.arrondierungM2 with | some m => decide (m ≤ 500) | none => false))
 
-/-- § 13 Abs 3 lit b: 500 m² sind noch frei, 501 m² nicht; beim gemeinsamen Erwerb zählt ein Anteil ab 50 %.
+/-- § 13 Abs 3 lit b: 500 m² Grundstückskauf sind noch frei, 501 m² nicht, ein Baurecht gar nicht; beim gemeinsamen Erwerb
+    zählt ein Anteil ab 50 %.
     @key p13/abs3 -/
-theorem arrondierung : ausnahme ⟨false, false, false, false, none, some 500⟩ = true
-    ∧ ausnahme ⟨false, false, false, false, none, some 501⟩ = false
-    ∧ ausnahme ⟨false, false, false, false, some 50, none⟩ = true
-    ∧ ausnahme ⟨false, false, false, false, some 49, none⟩ = false := by decide
+theorem arrondierung : ausnahme .eigentum ⟨false, false, false, false, none, some 500⟩ = true
+    ∧ ausnahme .eigentum ⟨false, false, false, false, none, some 501⟩ = false
+    ∧ ausnahme .baurecht ⟨false, false, false, false, none, some 500⟩ = false
+    ∧ ausnahme .eigentum ⟨false, false, false, false, some 5000, none⟩ = true
+    ∧ ausnahme .eigentum ⟨false, false, false, false, some 4999, none⟩ = false := by decide
 
 /-- § 13 Abs 1: Braucht das Geschäft die Genehmigung der Bezirksverwaltungsbehörde? `none` vor dem Geltungsbeginn.
     @key p13/abs1 -/
 def genehmigungNoetig (stichtag : Datum) (e : Erwerber) (g : Gleichstellung) (art : Art) (a : Ausnahmen) :
     Option Wertung :=
   if Datum.lt stichtag ab then none
-  else if !istAuslaender e || !artPflichtig art || ausnahme a then some .nein
-  else some (Wertung.nicht (gleichgestellt g))
+  else if !istAuslaender e || ausnahme art a then some .nein
+  else some (Wertung.und (artPflichtig art) (Wertung.nicht (gleichgestellt g)))
 
 /-- Gleichgestellte, Inländer und Ausnahmen: nie eine Genehmigung. -/
 theorem frei_wenn (stichtag : Datum) (e : Erwerber) (g : Gleichstellung) (art : Art) (a : Ausnahmen)
-    (hs : Datum.lt stichtag ab = false) (h : istAuslaender e = false ∨ ausnahme a = true ∨ gleichgestellt g = .ja) :
+    (hs : Datum.lt stichtag ab = false) (h : istAuslaender e = false ∨ ausnahme art a = true ∨ gleichgestellt g = .ja) :
     genehmigungNoetig stichtag e g art a = some .nein := by
   unfold genehmigungNoetig
   rcases h with h | h | h
   · simp [hs, h]
   · simp [hs, h]
   · simp only [hs, Bool.false_eq_true, ite_false, h]
-    split <;> rfl
+    split
+    · rfl
+    · unfold artPflichtig
+      split <;> (try split) <;> rfl
 
-/-- Beispiel: Ein US-Bürger mietet drei Jahre (frei) oder 37 Monate (pflichtig). -/
-example : genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨false, none, false, .nein⟩ (.bestand 36)
+/-- Beispiel: Ein US-Bürger mietet drei Jahre (frei), einen Tag länger (pflichtig) oder auf unbestimmte Zeit (`offen`). -/
+example : genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨false, none, false, .nein⟩ (.bestand (some (36, 0)))
       ⟨false, false, false, false, none, none⟩ = some .nein
-    ∧ genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨false, none, false, .nein⟩ (.bestand 37)
+    ∧ genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨false, none, false, .nein⟩ (.bestand (some (36, 1)))
       ⟨false, false, false, false, none, none⟩ = some .ja
+    ∧ genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨false, none, false, .nein⟩ (.bestand none)
+      ⟨false, false, false, false, none, none⟩ = some .offen
     ∧ genehmigungNoetig ⟨2021, 12, 31⟩ (.mensch false) ⟨false, none, false, .nein⟩ .eigentum
       ⟨false, false, false, false, none, none⟩ = none
-    ∧ genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨true, some 1, false, .nein⟩ .eigentum
+    ∧ genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨true, some .arbeitnehmer, false, .nein⟩ .eigentum
       ⟨false, false, false, false, none, none⟩ = some .nein := by decide +kernel
 
 /-- Beispiel zu `frei_wenn`. -/
@@ -265,12 +287,14 @@ theorem zweites_grundstueck :
       ∧ zuGenehmigen ⟨2026, 3, 2⟩ ⟨.ja, false, true, some ⟨2021, 3, 2⟩, .ja, .nein, .nein, true⟩ = some .ja := by
   decide +kernel
 
-/-- § 15 Abs 3: Zulässige Befristung der Auflage in Monaten; bei unbebautem Grund sechs bis zehn Jahre zur Bebauung.
+/-- § 15 Abs 3: Liegt eine Frist einer Auflage (Monate) in den gesetzlichen Grenzen? Die Verwendungsauflage höchstens zehn
+    Jahre ab Rechtskraft; die Bebauungsfrist beim Eigentumserwerb an unbebautem Grund nach § 3 Abs 2 lit a Z 1
+    (`bebauungsfrist`) nicht weniger als sechs und nicht mehr als zehn Jahre.
     @key p15/abs3 -/
-def auflagenfristZulaessig (unbebaut : Bool) (monate : Nat) : Bool :=
-  decide (monate ≤ 120) && (!unbebaut || decide (72 ≤ monate))
+def auflagenfristZulaessig (bebauungsfrist : Bool) (monate : Nat) : Bool :=
+  decide (monate ≤ 120) && (!bebauungsfrist || decide (72 ≤ monate))
 
-/-- § 15 Abs 3: Höchstens zehn Jahre (120 Monate); bei unbebautem Grund mindestens sechs (72). -/
+/-- § 15 Abs 3: Höchstens zehn Jahre (120 Monate); die Bebauungsfrist mindestens sechs (72). -/
 theorem auflagenfrist_grenzen : auflagenfristZulaessig true 72 = true ∧ auflagenfristZulaessig true 71 = false
     ∧ auflagenfristZulaessig true 120 = true ∧ auflagenfristZulaessig false 121 = false
     ∧ auflagenfristZulaessig false 24 = true := by decide

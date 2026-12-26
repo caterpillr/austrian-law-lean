@@ -39,13 +39,14 @@ theorem ooe_usa : genehmigungNoetig ⟨2026, 3, 2⟩ ⟨.mensch false, false, no
 /-! ## Burgenland -/
 
 open AustrianLawLean.BglGVG.Auslaender in
-/-- **Frage:** Sie sind Schweizerin, leben seit genau zehn Jahren legal in Österreich und kaufen im Burgenland ein
+/-- **Frage:** Sie sind Staatsangehörige eines Drittstaats, leben seit genau zehn Jahren legal in Österreich und kaufen im Burgenland ein
     Baugrundstück, ohne dass ein Staatsvertrag Sie gleichstellt. Kann die Genehmigung erteilt werden, obwohl kein
     Interesse des Landes besteht?
     **Antwort:** Ja, die Ausländerregel steht dann nicht entgegen, wenn weder staatspolitische Interessen noch ein
-    wichtiges öffentliches Interesse beeinträchtigt werden. Einen Tag vor dem zehnten Jahrestag wäre die Antwort Nein. -/
-theorem bgld_zehn_jahre : nichtEntgegen11 ⟨2026, 3, 2⟩ ⟨.nein, .nein, some ⟨2016, 3, 2⟩, .nein⟩ = some .ja
-    ∧ nichtEntgegen11 ⟨2026, 3, 1⟩ ⟨.nein, .nein, some ⟨2016, 3, 2⟩, .nein⟩ = some .nein := by decide +kernel
+    wichtiges öffentliches Interesse beeinträchtigt werden. Fehlt am Vertragstag noch ein Tag und wird auch bis zur Entscheidung
+    nichts daraus, ist die Antwort Nein; wird der zehnte Jahrestag erst während des Verfahrens erreicht, ist sie offen. -/
+theorem bgld_zehn_jahre : nichtEntgegen11 ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨.nein, .nein, some ⟨2016, 3, 2⟩, .nein⟩ = some .ja
+    ∧ nichtEntgegen11 ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨.nein, .nein, some ⟨2016, 3, 2⟩, .nein⟩ = some .nein := by decide +kernel
 
 open AustrianLawLean.BglGVG.Auslaender in
 /-- **Frage:** Sie sind Staatsbürger eines Drittstaats und kaufen 2026 im Burgenland gemeinsam mit Ihrer
@@ -59,9 +60,9 @@ theorem bgld_ehepaar : genehmigungNoetig ⟨2026, 3, 2⟩ ⟨.mensch false, fals
 open AustrianLawLean.KGVG.Auslaender in
 /-- **Frage:** Sie sind Staatsbürger eines Drittstaats ohne gleichstellenden Staatsvertrag und mieten 2026 in Kärnten
     eine Wohnung für genau drei Jahre. Brauchen Sie die Genehmigung nach dem Ausländergrundverkehr?
-    **Antwort:** Nein, erst wenn die Bestanddauer drei Jahre übersteigt. Aufeinanderfolgende Verträge werden
-    zusammengerechnet. -/
-theorem ktn_miete : genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨false, none, false, .nein⟩ (.bestand 36)
+    **Antwort:** Nein, erst wenn die Bestanddauer drei Jahre übersteigt. Zusammenhängende Verträge zwischen denselben
+    Parteien oder mit Angehörigen im gemeinsamen Haushalt werden dabei zusammengerechnet. -/
+theorem ktn_miete : genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨false, none, false, .nein⟩ (.bestand (some (36, 0)))
     ⟨false, false, false, false, none, none⟩ = some .nein := by decide +kernel
 
 open AustrianLawLean.KGVG.Auslaender in
@@ -69,7 +70,8 @@ open AustrianLawLean.KGVG.Auslaender in
     zweite Wohnung für Ihren Sohn, obwohl Sie schon Rechte an einem Grundstück haben. Wird genehmigt, wenn die Nutzung
     zur Widmung passt und kein Wegzug zu erwarten ist?
     **Antwort:** Ja, wenn Sie beim Vertragsabschluss seit mindestens fünf Jahren ununterbrochen den Hauptwohnsitz in
-    Österreich hatten. Sonst Nein. -/
+    Österreich hatten. Sonst nach diesem Grund Nein; andere Gründe (Betriebsstätte, Raumordnung,
+    Freizeitwohnsitz) bleiben möglich. -/
 theorem ktn_zweite_wohnung : zuGenehmigen ⟨2026, 3, 2⟩ ⟨.ja, true, false, some ⟨2021, 3, 2⟩, .ja, .nein, .nein, false⟩
       = some .ja
     ∧ zuGenehmigen ⟨2026, 3, 2⟩ ⟨.ja, true, false, some ⟨2021, 3, 3⟩, .ja, .nein, .nein, false⟩ = some .nein := by
@@ -80,8 +82,8 @@ theorem ktn_zweite_wohnung : zuGenehmigen ⟨2026, 3, 2⟩ ⟨.ja, true, false, 
 open AustrianLawLean.NoeGVG.Auslaender in
 /-- **Frage:** Sie sind US-Bürger ohne gleichstellendes Recht und mieten 2026 in Niederösterreich eine Wohnung mit
     einem gewöhnlichen Mietvertrag. Brauchen Sie eine Genehmigung der Landesregierung?
-    **Antwort:** Nein, außer der Vertrag erreicht denselben wirtschaftlichen Zweck wie ein Kauf, ein Wohnrecht oder ein
-    Baurecht. -/
+    **Antwort:** Nein. Anders, wenn der Vertrag Ihnen eine Stellung wie einem Eigentümer oder Wohnberechtigten gibt oder
+    denselben wirtschaftlichen Zweck erreicht wie ein Kauf, ein Wohnrecht oder ein Baurecht. -/
 theorem noe_miete : genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨.nein, false, false⟩ .anderes .nein fremd
     = some .nein := by decide +kernel
 
