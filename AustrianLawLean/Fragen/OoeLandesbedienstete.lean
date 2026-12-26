@@ -37,7 +37,7 @@ open AustrianLawLean.OoeLVBG.Urlaub in
 nachgewiesen habe. Habe ich 2026 mehr als 200 Stunden Urlaub?
 **Antwort:** Ja, 240 Stunden (nach den ersten sechs Monaten des Dienstverhältnisses): 200 nach § 34 Abs 1 und 40 nach § 35 Abs 2 (vorausgesetzt, eine Grundlage des § 35 Abs 1 liegt
 vor). -/
-theorem frage_behinderung :
+theorem frage_ooe_behinderung :
     jahresausmass { musterLage with grundlage := true, nachweisBisStichtag := true, grad := 50 } = some 14400 := by decide
 
 open AustrianLawLean.OoeLVBG.Urlaub in
@@ -45,7 +45,7 @@ open AustrianLawLean.OoeLVBG.Urlaub in
 **Antwort:** Nein, bei mehr als drei Kalendertagen keine Anrechnung (§ 41 Abs 1 und 2; mit ärztlicher Bestätigung beim
 Wiederantritt; ohne Vorsatz, grobe Fahrlässigkeit oder
 ursächliche Nebenerwerbstätigkeit). -/
-theorem frage_krank_im_urlaub : keineAnrechnung 4 false .ja false = .ja := by decide
+theorem frage_ooe_krank_im_urlaub : keineAnrechnung 4 false .ja false = .ja := by decide
 
 open AustrianLawLean.OoeLVBG.Urlaub in
 /-- **Frage:** Ich bin Vertragsbedienstete des Landes Oberösterreich (keine Lehrperson) und trete unberechtigt vorzeitig aus. Verliere ich damit die Urlaubsersatzleistung ganz?

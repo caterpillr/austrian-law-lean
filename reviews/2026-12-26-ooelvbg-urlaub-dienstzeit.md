@@ -42,7 +42,7 @@ Fall: `nachtZulaessig true 480 7000 = true` (so bewiesen), obwohl 7 000 Minuten 
 
 ### 2. Klasse 1: Blinde ohne Grundlage des § 35 Abs 1 bekommen nichts
 
-`OoeLVBG/Urlaub.lean`, `erhoehung` (Zeile 137), `erhoehung_grenzen`. § 35 Abs 3: „Ein blinder Vertragsbediensteter hat jedenfalls
+`OoeLVBG/Urlaub.lean`, `erhoehung` (Zeile 137), `ooe_erhoehung_grenzen`. § 35 Abs 3: „Ein blinder Vertragsbediensteter hat jedenfalls
 Anspruch auf Erhöhung des Urlaubsausmaßes um 40 Stunden.“ Das Modell verlangt auch hier `grundlage` (Rente oder Bescheid) und den
 Nachweis bis zum Stichtag. Fall: `erhoehung false false true 0 = 0`; `erhoehung false true true 80 = 0` ist sogar bewiesen.
 Jedenfalls ist es eine nicht genannte Lesart, die zulasten der Bediensteten fest verdrahtet ist. Vorschlag: `blind` allein gibt 2 400,
@@ -158,9 +158,9 @@ Zwischenspeicher laufen lassen.
   widerspricht `vollendet51` (Geburtstag 1. Oktober: offen).
 * Ebenda steht „25 Jahre Dienstalter“ in Gesetzesanführung; im Gesetz steht ‚bei einem Dienstalter von 25 Jahren‘.
 * `frage_stichtag_offen`: Annahme Dienstalter unter 25 Jahren fehlt (sonst 240 Stunden).
-* `frage_behinderung`: In den ersten sechs Monaten bleibt § 35 beim Entstehen außer Betracht (§ 33 Abs 3).
+* `frage_ooe_behinderung`: In den ersten sechs Monaten bleibt § 35 beim Entstehen außer Betracht (§ 33 Abs 3).
 * `frage_ausbildung`: Maßgebend ist das Ausscheiden; bei Kündigung nach 30 Monaten zählt die Kündigungsfrist mit.
-* `frage_krank_im_urlaub`: Das ärztliche Zeugnis beim Wiederantritt (§ 41 Abs 2) nennen.
+* `frage_ooe_krank_im_urlaub`: Das ärztliche Zeugnis beim Wiederantritt (§ 41 Abs 2) nennen.
 * `anspruchRest`: ‚noch mögliche Minuten im Kalenderjahr‘ gibt bei `verbraucht = 0` nur die erste Woche, obwohl beim Kind zwei
   möglich sind.
 * `bemessungsbasis`: Die Beträge müssen für den Zeitraum des ganzen Jahresurlaubs eingegeben werden; der Docstring sagt das nicht

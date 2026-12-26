@@ -99,7 +99,7 @@ theorem krankheit_genuegt (w : Bool) (g : Wertung) : abmeldungImSchuljahr true t
   simp [abmeldungImSchuljahr]
 
 /-- Feststehend schlägt offen: ohne die beiden Gründe und ohne ähnlich schweren Grund ist die Abmeldung unzulässig. -/
-theorem ohne_grund_unzulaessig : abmeldungImSchuljahr true false false .nein = .unzulaessig := rfl
+theorem noe_abmeldung_ohne_grund : abmeldungImSchuljahr true false false .nein = .unzulaessig := rfl
 
 example : abmeldungImSchuljahr true false true .nein = .zulaessig ∧ abmeldungImSchuljahr true false false .offen = .offen
     ∧ abmeldungImSchuljahr true false false .ja = .zulaessig ∧ abmeldungImSchuljahr false false false .nein = .nichtGeregelt := by decide

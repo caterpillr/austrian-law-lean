@@ -161,7 +161,7 @@ example : errechnetePersonalkostenCent 300000 50000 10000 = 4260000 := rfl
 /-- § 13 Abs 3: höchstens 10 % der Gesamtmittel als Strukturförderung (bis 2026 waren es 5 %, `NOeMSchG/Foerderung.lean`). -/
 def strukturZulaessig (strukturCent gesamtCent : Nat) : Bool := strukturCent * 10 ≤ gesamtCent
 
-theorem struktur_genau (s g : Nat) : strukturZulaessig s g = true ↔ s * 100 ≤ g * 10 := by
+theorem struktur_genau_ab_2027 (s g : Nat) : strukturZulaessig s g = true ↔ s * 100 ≤ g * 10 := by
   unfold strukturZulaessig
   simp only [decide_eq_true_eq]
   omega

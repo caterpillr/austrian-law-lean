@@ -46,8 +46,8 @@ kein Rechtssatz und keine Entscheidung zu § 29 gefunden.
 
 ## Befunde
 
-* **Die Anspruchsdauer springt** mit fünf und zehn Dienstjahren (`anspruchstage_grenzen`).
-* **Renten verlängern**: Bei einem Grad der Behinderung ab 70% zählt ein Tag der Schädigung nur halb (`gewicht_grenzen`).
+* **Die Anspruchsdauer springt** mit fünf und zehn Dienstjahren (`ooe_anspruchstage_grenzen`).
+* **Renten verlängern**: Bei einem Grad der Behinderung ab 70% zählt ein Tag der Schädigung nur halb (`ooe_gewicht_grenzen`).
 * **Beim Dienstunfall ist nach den vollen Tagen offen, was weiter gebührt** (`dienstunfall_nie_nichts`): Abs 6 ordnet Leistungen nach
   Abs 1 und 3 über die Zeiträume hinaus an, ohne zu sagen, in welcher Höhe.
 * **Die späte Verständigung verschiebt das Ende** (`ende_bei_spaeter_verstaendigung`).
@@ -81,7 +81,7 @@ Zuordnung der übrigen Stellen:
 
 -/
 
--- Modultabelle: § 29 Oö. LVBG (Entgelt bei Dienstverhinderung, Ende nach einem Jahr) | `anspruchstage_grenzen`, `gewicht_grenzen`, `dienstunfall_nie_nichts`, `ende_bei_spaeter_verstaendigung`
+-- Modultabelle: § 29 Oö. LVBG (Entgelt bei Dienstverhinderung, Ende nach einem Jahr) | `ooe_anspruchstage_grenzen`, `ooe_gewicht_grenzen`, `dienstunfall_nie_nichts`, `ende_bei_spaeter_verstaendigung`
 
 namespace AustrianLawLean.OoeLVBG.Dienstverhinderung
 
@@ -96,16 +96,16 @@ def anspruchstage (dienstMonate : Nat) : Nat :=
   if dienstMonate < 60 then 42 else if dienstMonate < 120 then 91 else 182
 
 /-- Grenzen der Staffel. -/
-theorem anspruchstage_grenzen :
+theorem ooe_anspruchstage_grenzen :
     anspruchstage 59 = 42 ∧ anspruchstage 60 = 91 ∧ anspruchstage 119 = 91 ∧ anspruchstage 120 = 182 := by decide
 
 /-- Längere Dienstzeit verkürzt die Anspruchsdauer nie. -/
-theorem anspruchstage_monoton (a b : Nat) (h : a ≤ b) : anspruchstage a ≤ anspruchstage b := by
+theorem ooe_anspruchstage_monoton (a b : Nat) (h : a ≤ b) : anspruchstage a ≤ anspruchstage b := by
   unfold anspruchstage
   repeat' split
   all_goals omega
 
-example : anspruchstage 30 ≤ anspruchstage 200 := anspruchstage_monoton 30 200 (by omega)
+example : anspruchstage 30 ≤ anspruchstage 200 := ooe_anspruchstage_monoton 30 200 (by omega)
 
 /-- § 29 Abs 2: Gewicht eines Tages der auf die Schädigung zurückzuführenden Verhinderung in Sechsteln: ganz (6), bei Rente nach
 KOVG oder OFG und Grad der Behinderung ab 50% zwei Drittel (4), ab 70% die Hälfte (3).
@@ -114,7 +114,7 @@ def gewichtSechstel (renteKovgOderOfg : Bool) (gradProzent : Nat) : Nat :=
   if renteKovgOderOfg = false ∨ gradProzent < 50 then 6 else if gradProzent < 70 then 4 else 3
 
 /-- Grenzen der Gewichte bei 50% und 70%; ohne Rente keine Verlängerung. -/
-theorem gewicht_grenzen :
+theorem ooe_gewicht_grenzen :
     gewichtSechstel true 49 = 6 ∧ gewichtSechstel true 50 = 4 ∧ gewichtSechstel true 69 = 4 ∧ gewichtSechstel true 70 = 3 ∧
     gewichtSechstel false 100 = 6 := by decide
 
@@ -225,7 +225,7 @@ theorem ohne_antwort :
     anspruch { musterKrank with gewicht := 0 } 1 = none := by decide
 
 /-- Sonstige Gründe: 15 Tage voll, 15 Tage halb, davor nichts Geregeltes ohne einmonatige Dienstleistung. -/
-theorem abs7_grenzen :
+theorem ooe_abs7_grenzen :
     anspruch { musterKrank with grund := .sonstiger } 15 = some .voll ∧
     anspruch { musterKrank with grund := .sonstiger } 16 = some .haelfte ∧
     anspruch { musterKrank with grund := .sonstiger } 30 = some .haelfte ∧

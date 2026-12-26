@@ -43,7 +43,7 @@ Abgefragt am 26. 12. 2026 (‚Oö. LVBG §23a‘ bei Justiz, VwGH und LVwG; Such
 ## Befunde
 
 * **Leitende mit Pauschale und Betriebe sind ganz ausgenommen**, Kernaufgaben nur, soweit die Besonderheit zwingend entgegensteht
-  (`ausnahmen`).
+  (`ooe_ausnahmen_dienstzeit`).
 * **Wer bei den Tätigkeiten des § 23a Abs 2 länger als 13 Stunden arbeitet, holt die Ruhe nach** (`ruhe_verlaengerung`).
 
 ## Lesarten
@@ -72,7 +72,7 @@ Zuordnung der übrigen Stellen:
 
 -/
 
--- Modultabelle: §§ 23a bis 23f Oö. LVBG (Höchstdienstzeit, Pausen, Ruhezeiten, Nachtarbeit, Ausnahmen) | `tagesgrenze`, `ruhe_verlaengerung`, `ausnahmen`
+-- Modultabelle: §§ 23a bis 23f Oö. LVBG (Höchstdienstzeit, Pausen, Ruhezeiten, Nachtarbeit, Ausnahmen) | `tagesgrenze`, `ruhe_verlaengerung`, `ooe_ausnahmen_dienstzeit`
 
 namespace AustrianLawLean.OoeLVBG.Arbeitszeit
 
@@ -118,7 +118,7 @@ def musterPerson : Person :=
   { leitendPauschaliert := false, betrieb := false, kernaufgabe := false, zwingendEntgegen := .offen }
 
 /-- Ohne Ausnahme gelten die Grenzen; Leitende mit Pauschale und Betriebe nicht; Kernaufgaben je nach Entgegenstehen. -/
-theorem ausnahmen :
+theorem ooe_ausnahmen_dienstzeit :
     schutzGilt tagBeispiel musterPerson = some .ja ∧
     schutzGilt tagBeispiel { musterPerson with leitendPauschaliert := true } = some .nein ∧
     schutzGilt tagBeispiel { musterPerson with betrieb := true } = some .nein ∧
@@ -165,7 +165,7 @@ theorem wochengrenze :
 def pause (stichtag : Datum) (minuten : Nat) : Option Nat := ab geltungsbeginn stichtag (if 360 < minuten then 30 else 0)
 
 /-- Sechs Stunden ohne, darüber mit halbstündiger Pause. -/
-theorem pause_grenze : pause tagBeispiel 360 = some 0 ∧ pause tagBeispiel 361 = some 30 := by decide
+theorem ooe_pause_grenze : pause tagBeispiel 360 = some 0 ∧ pause tagBeispiel 361 = some 30 := by decide
 
 /-- § 23c: tägliche Ruhezeit von mindestens elf Stunden.
 @key 10000420/p23c -/
@@ -203,7 +203,7 @@ theorem nacht_grenzen :
     nachtZulaessig tagBeispiel false 720 6720 = some true ∧ nachtZulaessig tagBeispiel false 480 6721 = some false := by decide
 
 /-- Am Vortag des Beginns antwortet das Modell nicht, am Beginn schon. -/
-theorem beginn_grenze :
+theorem ooe_beginn_grenze :
     tagZulaessig ⟨2001, 12, 31⟩ 780 false false = none ∧ tagZulaessig ⟨2002, 1, 1⟩ 780 false false = some true ∧
     schutzGilt ⟨2011, 11, 30⟩ musterPerson = none ∧ schutzGilt ⟨2011, 12, 1⟩ musterPerson = some .ja := by decide
 

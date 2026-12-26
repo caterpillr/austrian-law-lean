@@ -62,8 +62,8 @@ unter `## Nicht modelliert` § 2 mit den Ausnahmen nennen.
 
 ### 5. Klasse 3: Die Fragen sind für sich nicht verständlich
 
-`Fragen/OoeLandesbedienstete.lean`. `frage_verfall`, `frage_krank_im_urlaub`, `frage_austritt` und `frage_zweite_woche` nennen weder
-Land noch Oberösterreich; `frage_behinderung`, `frage_tagesdienst`, `frage_ausbildung`, `frage_stichtag_offen` sagen nur ‚Land‘. Wer
+`Fragen/OoeLandesbedienstete.lean`. `frage_verfall`, `frage_ooe_krank_im_urlaub`, `frage_austritt` und `frage_zweite_woche` nennen weder
+Land noch Oberösterreich; `frage_ooe_behinderung`, `frage_tagesdienst`, `frage_ausbildung`, `frage_stichtag_offen` sagen nur ‚Land‘. Wer
 ‚beim Land arbeitet‘, kann Beamtin sein. Vorschlag: jede Frage beginnt mit ‚Ich bin Vertragsbedienstete des Landes Oberösterreich
 (keine Lehrperson)‘. Die Annahme ‚kein Vertragslehrer‘ fehlt in den Urlaubsfragen weiter (erstes Review, Fund 7).
 
@@ -115,7 +115,7 @@ Nachgelesen: §§ 39, 43 und 74. §§ 39 und 43 haben keine Wirkung auf die gere
 | Fund | Erledigung |
 | --- | --- |
 | 1 | Beispiele auf 181 Diensttage (3550 und 2360 Minuten). `ersatzAusmass` leitet die Jahrestage aus `endeTag` ab (Parameter `jahresTage` entfällt) und gibt `none`, wenn mehr Diensttage angegeben sind, als bis zum Ende vergangen sind. |
-| 2 | Lesart im Kopf von `Urlaub` neu gefasst; `sechs_monate_grenze` um den Fall mit `none` ergänzt. |
+| 2 | Lesart im Kopf von `Urlaub` neu gefasst; `ooe_sechs_monate_grenze` um den Fall mit `none` ergänzt. |
 | 3 | `grundLiegtVor`: Die Begleitung verlangt das erkrankte Kind; Grenzsatz in `gruende`. |
 | 4 | § 2 im Abschnitt ‚Nicht modelliert‘ aller fünf Module. |
 | 5 | Jede Frage nennt Land Oberösterreich und ‚keine Lehrperson‘. |

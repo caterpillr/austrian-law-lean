@@ -191,7 +191,7 @@ def erhoehung (grundlage nachweisBisStichtag blind : Bool) (grad : Nat) : Nat :=
   else if 10 ≤ grad then 960 else 0
 
 /-- Die Stufen 10, 30, 40 und 50%; ohne Nachweis nach dem Grad nichts, Blinde jedenfalls 40 Stunden. -/
-theorem erhoehung_grenzen :
+theorem ooe_erhoehung_grenzen :
     erhoehung true true false 9 = 0 ∧ erhoehung true true false 10 = 960 ∧ erhoehung true true false 29 = 960 ∧
     erhoehung true true false 30 = 1440 ∧ erhoehung true true false 40 = 1920 ∧ erhoehung true true false 50 = 2400 ∧
     erhoehung true true true 10 = 2400 ∧ erhoehung true false false 80 = 0 ∧ erhoehung false true true 80 = 2400 ∧ erhoehung false false true 0 = 2400 := by decide
@@ -289,7 +289,7 @@ def nachKaerzung (ausmass karenzTage jahresTage verbraucht : Nat) : Nat :=
   ausmass * (jahresTage - karenzTage) / jahresTage - verbraucht
 
 /-- Halbes Jahr Karenz halbiert; wer mehr verbraucht hat, dem bleibt nichts (eine Rückforderung ordnet Abs 4 nicht an). -/
-theorem karenz_beispiele :
+theorem ooe_karenz_beispiele :
     nachKaerzung 12000 0 365 0 = 12000 ∧ nachKaerzung 14600 73 365 0 = 11680 ∧ nachKaerzung 14600 73 365 1000 = 10680 ∧
     nachKaerzung 12000 365 365 0 = 0 ∧ nachKaerzung 12000 200 365 9000 = 0 := by decide
 
@@ -404,7 +404,7 @@ def rueckerstattung (zuViel : Nat) (erklaerungAm endeTag : Datum) (berufsunfaehi
     | .offen => none
 
 /-- Erklärung am 30. Juni bei Ende am 31. Dezember genügt, am 1. Juli nicht. -/
-theorem sechs_monate_grenze :
+theorem ooe_sechs_monate_grenze :
     rueckerstattung 480 ⟨2026, 6, 30⟩ ⟨2026, 12, 31⟩ false = some 0 ∧
     rueckerstattung 480 ⟨2026, 7, 1⟩ ⟨2026, 12, 31⟩ false = some 480 ∧
     rueckerstattung 480 ⟨2026, 7, 1⟩ ⟨2026, 12, 31⟩ true = some 0 ∧
