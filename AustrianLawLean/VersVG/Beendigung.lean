@@ -122,7 +122,7 @@ des Versicherungsnehmers nach § 15a Abs 1 nicht berufen; § 96 ist dort nicht g
 * § 5c: Verträge ab 2019; davor `VersVG.RuecktrittAlt`. Der Ausschluss für den Fernabsatz (Abs 7 Z 2) gilt erst für Verträge nach dem 30. September 2026
   (§ 191c Abs 25); für ältere ist `fernabsatzVerbraucher` nicht zu setzen. Abs 5 gilt für jeden Rücktritt ab 2019 (§ 191c Abs 24).
 * § 8 Abs 3: Verträge nach dem 31. März 1994. Ältere kann der Kunde mit sechs Monaten Frist zum Ende jeder Versicherungsperiode kündigen, die zum
-  31. Dezember 1999 oder später endet (§ 191b Abs 3); das rechnet das Modell nicht. Die Funktionen rechnen nur mit Tagen ab dem Jahr 2000.
+  31. Dezember 1999 oder später endet (§ 191b Abs 3, `Geltung.altvertragKuendbar`). Die Funktionen rechnen nur mit Tagen ab dem Jahr 2000.
 
 ## Nicht modelliert
 

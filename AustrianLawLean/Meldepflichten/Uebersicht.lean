@@ -37,6 +37,8 @@ import AustrianLawLean.VersVG.Leben
 import AustrianLawLean.VersVG.Schiff
 import AustrianLawLean.VersVG.Tier
 import AustrianLawLean.VersVG.Transport
+import AustrianLawLean.VersVG.Unfall
+import AustrianLawLean.VersVG.UnfallInvaliditaet
 import AustrianLawLean.VersVG.Veraeusserung
 import AustrianLawLean.MRG.Eintritt
 
@@ -369,6 +371,12 @@ theorem fund_geschaedigt :
     VersVG.Geschaedigter.rechtzeitigGemeldet ⟨2020, 1, 1⟩ false ⟨2026, 10, 6⟩ ⟨2026, 10, 21⟩ ⟨2026, 10, 21⟩ false (.text true) = .nein ∧
     VersVG.Geschaedigter.rechtzeitigGemeldet ⟨2020, 1, 1⟩ true ⟨2026, 10, 5⟩ ⟨2026, 10, 19⟩ ⟨2026, 10, 19⟩ false (.text true) = .nein ∧
     VersVG.Geschaedigter.rechtzeitigGemeldet ⟨2010, 1, 1⟩ false ⟨2026, 10, 5⟩ ⟨2026, 10, 6⟩ ⟨2026, 10, 6⟩ true (.text true) = .nein := by decide +kernel
+
+/-- Private Unfallversicherung: Den Unfall unverzüglich melden; Geld für bleibende Schäden meist binnen 15 Monaten verlangen, je nach Vertrag (VersVG § 182 mit § 33). -/
+theorem fund_unfall :
+    VersVG.Anzeige.anzeigeFrist = .unverzueglich ∧ VersVG.Unfall.meldepflichtiger false = .kunde ∧ VersVG.Unfall.meldepflichtiger true = .dritter ∧
+    VersVG.UnfallInvaliditaet.rechtzeitigVerlangt ⟨⟨2025, 6, 1⟩, 15, ⟨2026, 9, 1⟩, false, false, false, false⟩ = .ja ∧
+    VersVG.UnfallInvaliditaet.rechtzeitigVerlangt ⟨⟨2025, 6, 1⟩, 15, ⟨2026, 9, 2⟩, false, false, false, false⟩ = .nein := by decide +kernel
 
 /-- Reisepass oder Personalausweis verloren oder gestohlen (PassG-DV § 3 Abs 2, § 15). -/
 theorem fund_passverlust :

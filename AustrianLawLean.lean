@@ -2288,6 +2288,7 @@ import AustrianLawLean.Fragen.VersicherungLebenKranken
 import AustrianLawLean.Fragen.VersicherungPraemie
 import AustrianLawLean.Fragen.VersicherungReise
 import AustrianLawLean.Fragen.VersicherungSchaden
+import AustrianLawLean.Fragen.VersicherungUnfall
 import AustrianLawLean.Fragen.Versicherungsvertrag
 import AustrianLawLean.Fragen.VersicherungTierTransport
 import AustrianLawLean.Fragen.Vertragsbedienstete
@@ -5167,6 +5168,7 @@ import AustrianLawLean.VersVG.Feuer
 import AustrianLawLean.VersVG.Form
 import AustrianLawLean.VersVG.FremdeRechnung
 import AustrianLawLean.VersVG.Gefahrerhoehung
+import AustrianLawLean.VersVG.Geltung
 import AustrianLawLean.VersVG.Geschaedigter
 import AustrianLawLean.VersVG.Gesundheitsdaten
 import AustrianLawLean.VersVG.Haftpflicht
@@ -5190,6 +5192,8 @@ import AustrianLawLean.VersVG.Schadensfeststellung
 import AustrianLawLean.VersVG.Schiff
 import AustrianLawLean.VersVG.Tier
 import AustrianLawLean.VersVG.Transport
+import AustrianLawLean.VersVG.Unfall
+import AustrianLawLean.VersVG.UnfallInvaliditaet
 import AustrianLawLean.VersVG.Veraeusserung
 import AustrianLawLean.VersVG.Verjaehrung
 import AustrianLawLean.VersVG.Versicherungsschein
