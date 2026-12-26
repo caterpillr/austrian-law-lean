@@ -3,6 +3,7 @@ import AustrianLawLean.ABGB.Geschaeftsfaehigkeit
 import AustrianLawLean.Wahlen.Uebersicht
 import AustrianLawLean.AlVG.Arbeitslosengeld
 import AustrianLawLean.ArbVG.WahlrechtAllaussagen
+import AustrianLawLean.ArbVG.Jugendvertretung124
 import AustrianLawLean.AussStrG.MinderjaehrigeImVerfahren
 import AustrianLawLean.AesthOpG.Altersgrenze
 import AustrianLawLean.BDG.Ernennung
@@ -313,6 +314,7 @@ inductive Zeile
   | linienpilot
   | jugendhilfeEnde
   | schischuleKaernten
+  | jugendvertrauensrat
   | motorradADirekt
   | bus
   | familienbeihilfeEnde
@@ -474,6 +476,7 @@ def alter : Zeile → Nat
   | .linienpilot => 21
   | .jugendhilfeEnde => 21
   | .schischuleKaernten => 23
+  | .jugendvertrauensrat => 23
   | .motorradADirekt => 24
   | .bus => 24
   | .familienbeihilfeEnde => 24
@@ -583,6 +586,7 @@ def beginn : Zeile → Beginn
   | .beamteRuhestand => .monatsende
   | .betriebsratWaehlen => .betriebsversammlung
   | .betriebsratWaehlbar => .ausschreibung
+  | .jugendvertrauensrat => .ausschreibung
   | .radhelm => .umGeburtstag
   | .ebikeHelm => .umGeburtstag
   | .rollerHelm => .umGeburtstag
@@ -597,7 +601,7 @@ def nurAlter : Zeile → Bool
   | .ungeboren | .kindergartenpflicht | .schulbeginn | .grundwehrdienstEnde | .behandlung | .schutz207b | .wehrpflicht | .schulpflichtEnde | .ausbildungspflichtEnde
   | .alkohol | .waehlenEU | .waehlenLandtag | .gemeindeWaehlen | .gemeindeWaehlbar | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
   | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte
-  | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radfahrausweis | .pflegeSpital | .radAllein | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung => false
+  | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radfahrausweis | .pflegeSpital | .radAllein | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat => false
   | _ => true
 
 /-- Ein Kind im Alter `n` in Ausbildung, ohne Hochschule. -/
@@ -828,7 +832,7 @@ def alleZeilen : List Zeile :=
    .betriebsratWaehlbar, .gewerbe, .beamte, .wanderfuehrerVbg, .bergsportfuehrerSbg, .assistenzKinderbetreuungVbg, .lebendspende, .sterbeverfuegung, .keimzellspende, .spitalsbeitrag,
    .feuerwerkF3, .solarium, .landtagWaehlbar, .gemeindeWaehlbar, .wetten, .bordellZutritt, .ausbildungspflichtEnde, .arbeitsschutzEnde,
    .familienbeihilfeGrund, .mitversicherungOhneGrund, .nachtruhe, .unterhaltsvorschuss, .hundGefaehrlich, .bestattung,
-   .berufsreife, .motorradAVorbesitz, .studienberechtigungFH, .jungerErwachsenerEnde, .lkw, .waffenKategorieC, .linienpilot, .jugendhilfeEnde, .schischuleKaernten,
+   .berufsreife, .motorradAVorbesitz, .studienberechtigungFH, .jungerErwachsenerEnde, .lkw, .waffenKategorieC, .linienpilot, .jugendhilfeEnde, .schischuleKaernten, .jugendvertrauensrat,
    .motorradADirekt, .bus, .familienbeihilfeEnde, .fischereiausschussWien, .familienbeihilfeBehindert, .waffenbesitzkarte, .adoption,
    .arbeitslosUnter25, .geschworene, .sterilisation, .mitversicherungEnde, .waisenpensionEnde, .mediator, .verjaehrung,
    .studienbeihilfe, .bundespraesident, .zivildienstEnde, .grundwehrdienstEnde, .schulbeihilfe, .jungfamilieTirol, .arbeitslos39,
@@ -878,7 +882,7 @@ theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 37 := by decide +ker
 theorem anzahl_mit18 : (zeilenIn .mit18).length = 37 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 23 := by decide +kernel
+theorem anzahl_von19bis28 : (zeilenIn .von19bis28).length = 24 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
 theorem anzahl_ab30 : (zeilenIn .ab30).length = 19 := by decide +kernel
@@ -909,7 +913,7 @@ def thema : Zeile → Thema
     .ausbildungspflichtEnde | .berufsreife | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH |
     .schischuleKaernten => .schuleAusbildung
   | .karenz | .elternteilzeit | .pflegeSpital | .pflegeKind | .leichteArbeit | .dienstvertrag | .jugendlich |
-    .betriebsratWaehlen | .sozialjahr | .kinderbetreuungTirol | .berufspilot | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .arbeitsschutzEnde |
+    .betriebsratWaehlen | .sozialjahr | .kinderbetreuungTirol | .berufspilot | .betriebsratWaehlbar | .jugendvertrauensrat | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .arbeitsschutzEnde |
     .nachtruhe | .linienpilot | .mediator => .arbeit
   | .radfahrausweis | .radAllein | .radhelm | .kindersitz | .ebikeHelm | .moped | .motorradA1 | .traktor | .rollerHelm |
     .aufsichtRad | .l17 | .auto | .motorradA2 | .lkwC1 | .motorradAVorbesitz | .lkw | .motorradADirekt | .bus => .verkehr
@@ -1930,5 +1934,15 @@ theorem abfertigungSelbstkuendigung_ab :
     SbgLVBG.Abfertigung.pensionsfallErfuellt .alter 120 true = true ∧
     SbgLVBG.Abfertigung.pensionsfallErfuellt .alter 120 false = false ∧
     SbgLVBG.Abfertigung.pensionsfallErfuellt .alter 119 true = false := by decide +kernel
+
+/-- § 126 Abs 5 Z 1 ArbVG: Wer am Tag der Wahlausschreibung 23 oder älter ist, kann nicht in den Jugendvertrauensrat gewählt werden;
+mit 22 geht es noch (sechs Monate im Betrieb). -/
+theorem jugendvertrauensrat_bis (k : ArbVG.Jugendvertretung124.JvrKandidat)
+    (h : alter .jugendvertrauensrat ≤ k.alterBeiAusschreibung) :
+    ArbVG.Jugendvertretung124.waehlbarJvr k = nein ∧
+    ArbVG.Jugendvertretung124.waehlbarJvr ⟨alter .jugendvertrauensrat - 1, 6, nein, false, false⟩ = ja := by
+  refine ⟨?_, by decide⟩
+  have h' : ¬ k.alterBeiAusschreibung < 23 := Nat.not_lt.mpr h
+  simp [ArbVG.Jugendvertretung124.waehlbarJvr, h', ofBool, und]
 
 end AustrianLawLean.Altersgrenzen.Uebersicht

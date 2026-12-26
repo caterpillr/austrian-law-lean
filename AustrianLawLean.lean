@@ -496,8 +496,11 @@ import AustrianLawLean.ArbVG.Betriebsratsfonds73
 import AustrianLawLean.ArbVG.Betriebsratsschutz
 import AustrianLawLean.ArbVG.BetriebsratsschutzAllaussagen
 import AustrianLawLean.ArbVG.Betriebsvereinbarung
+import AustrianLawLean.ArbVG.Einigungsamt141
+import AustrianLawLean.ArbVG.EuropaGeltung171
 import AustrianLawLean.ArbVG.Fortdauer62b
 import AustrianLawLean.ArbVG.Geschaeftsfuehrung66
+import AustrianLawLean.ArbVG.JugendOrgane131a
 import AustrianLawLean.ArbVG.Jugendvertretung124
 import AustrianLawLean.ArbVG.KollektivvertragBegriff1
 import AustrianLawLean.ArbVG.KollektivvertragKundmachung14
@@ -510,6 +513,7 @@ import AustrianLawLean.ArbVG.KuendigungsverfahrenAllaussagen
 import AustrianLawLean.ArbVG.Mitwirkung
 import AustrianLawLean.ArbVG.Organzustaendigkeit113
 import AustrianLawLean.ArbVG.SatzungMindestlohntarif18
+import AustrianLawLean.ArbVG.Schlichtungsstelle144
 import AustrianLawLean.ArbVG.SeBefugnisse235
 import AustrianLawLean.ArbVG.SeBeschluesse221
 import AustrianLawLean.ArbVG.SeBetriebsrat232
@@ -517,7 +521,10 @@ import AustrianLawLean.ArbVG.SeEntsendung217
 import AustrianLawLean.ArbVG.SeGeltung208
 import AustrianLawLean.ArbVG.SeSitze215
 import AustrianLawLean.ArbVG.SeVereinbarung228
+import AustrianLawLean.ArbVG.Sonderbetriebe133
 import AustrianLawLean.ArbVG.SozialeMitwirkung94
+import AustrianLawLean.ArbVG.Strafbestimmungen160
+import AustrianLawLean.ArbVG.Tendenzbetriebe132
 import AustrianLawLean.ArbVG.Versammlung43
 import AustrianLawLean.ArbVG.Wahlanfechtung59
 import AustrianLawLean.ArbVG.Wahlrecht
@@ -2306,6 +2313,7 @@ import AustrianLawLean.Fragen.Tanzschulen
 import AustrianLawLean.Fragen.TanzschulenAusbau
 import AustrianLawLean.Fragen.Teilzeitnutzung
 import AustrianLawLean.Fragen.Telekom
+import AustrianLawLean.Fragen.TendenzbetriebUndSchlichtung
 import AustrianLawLean.Fragen.Testament
 import AustrianLawLean.Fragen.TestamentZerstoerung
 import AustrianLawLean.Fragen.Teuerungszuschuesse
