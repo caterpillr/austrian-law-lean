@@ -41,28 +41,32 @@ keiner zu §§ 10, 25, 26 oder 33; die LVwG-Entscheidungen zu § 8 sind nicht ge
 
 ## Annahmen und Lesarten
 
+0. **Geltung:** Vorausgesetzt ist eine öffentliche Veranstaltung, für die das Gesetz gilt; die Ausnahmen des § 1 Abs 2 und 3
+   sind nicht modelliert.
 1. **§ 25 Abs 1:** Ob sich eine Veranstaltung auf mehrere Gemeinden oder Bezirke erstreckt, ist eine Eingabe. Innerhalb eines
    Bezirks mit einer Gemeinde gilt lit a. Sondervorschriften des § 21 Abs 1 bleiben außen.
-2. **§ 25 Abs 2 lit a:** „jedoch mit Ausnahme der betriebstechnischen Angelegenheiten“ gehört zur Landespolizeidirektion in
-   Innsbruck. Wer die betriebstechnischen Angelegenheiten in Innsbruck überwacht, sagt Abs 2 nicht (`nichtBenannt`, *Lesart*).
+2. **§ 25 Abs 2:** „jedoch mit Ausnahme der betriebstechnischen Angelegenheiten“ nimmt diese von der Zuständigkeit der
+   Landespolizeidirektion in Innsbruck aus; sie bleiben bei der Behörde der Grundregel (§ 10 Abs 6 setzt das voraus). Bei lit a ist
+   das die Behörde nach Abs 1, bei lit b Bürgermeister oder Bezirkshauptmannschaft, in Innsbruck der Stadtmagistrat (*Lesart*).
+   Innsbruck ist eine Statutarstadt: Mehrere Gemeinden mit Innsbruck in nur einem Bezirk gibt es nicht (`none`).
 3. **§ 26 Abs 3 lit a Z 1:** Die unmittelbar drohende Gefahr und die Notwendigkeit sind Wertungen; lit a ist eine Befugnis.
 4. **§ 33 Abs 2:** Alte Rechte „bleiben aufrecht“; ob eine konkrete Bewilligung rechtskräftig oder rechtmäßig war, ist eine Tatsache.
 
 ## Befunde
 
-* Ohne den Einstellungsgrund des Jugendzutritts (bis 5. Mai 2023) reicht ein verbotener Zutritt seit dem 6. Mai 2023 nicht mehr
-  für die sofortige Einstellung nach § 26 Abs 1; eine Befristung dafür nennt Abs 1 nicht (`einstellung_gruende`).
+* Der Fassungsvergleich zeigt: Bis 5. Mai 2023 nannte § 26 Abs 1 auch den Zutritt von Kindern und Jugendlichen als
+  Einstellungsgrund; die geltende Fassung nennt ihn nicht mehr. Ihre Gründe sind die fünf Eingaben von `einstellung_gruende`.
 
 ## Nicht modelliert
 
 * § 8 Abs 2 bis 5 (Ankündigungsbeschränkung, Befristung, Ordner- und Feuerwehrdienst als Ermessen), § 20 (Staats- oder
-  Landestrauer: Verordnung nach Ermessen), § 26 Abs 2 (Zwangsgewalt), § 26b (Sachverständige), § 27 bis § 31, § 32 Abs 1 bis 3 (in
+  Landestrauer: Verordnung nach Ermessen), § 26 Abs 2 (Zwangsgewalt), § 26b (Sachverständige), § 33 Abs 5 (Mindeststand der Technik), § 27 bis § 31, § 32 Abs 1 bis 3 (in
   `TirVAG.Anmeldung`), § 33 Abs 1 und 3 bis 7, 9 und 10.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 8, 10, 25, 26, 32, 33 Tiroler Veranstaltungsgesetz (Zuständigkeit, Einstellung, Räumung, Auflagen, Verfall) | `einstellung_gruende`, `bezirk_schlaegt_gemeinde`
+-- Modultabelle: §§ 8, 10, 25, 26, 32, 33 Abs 2 Tiroler Veranstaltungsgesetz (Zuständigkeit, Einstellung, Räumung, Auflagen, Verfall) | `einstellung_gruende`, `bezirk_schlaegt_gemeinde`
 
 namespace AustrianLawLean.TirVAG.Vollzug
 
@@ -90,8 +94,6 @@ inductive Behoerde where
   | bezirkshauptmannschaft
   | landesregierung
   | landespolizeidirektion
-  /-- Das Gesetz benennt keine. -/
-  | nichtBenannt
   deriving DecidableEq, Repr
 
 /-- Die räumliche Lage einer Veranstaltung. -/
@@ -103,7 +105,7 @@ structure Ort where
 
 /-- § 25 Abs 1: die Behörde, soweit nichts anderes bestimmt ist. Mehrere Bezirke gehen vor, dann mehrere Gemeinden. -/
 def behoerde (stichtag : Datum) (o : Ort) : Option Behoerde :=
-  if Datum.le fassung25 stichtag then
+  if Datum.le fassung25 stichtag && !(o.innsbruck && o.mehrereGemeinden && !o.mehrereBezirke) then
     some (if o.mehrereBezirke then .landesregierung
       else if o.mehrereGemeinden then .bezirkshauptmannschaft
       else if o.innsbruck then .stadtmagistrat else .buergermeister)
@@ -122,16 +124,13 @@ inductive Gegenstand where
 /-- § 25 Abs 2: die Überwachungsbehörde. -/
 def ueberwachung (stichtag : Datum) (o : Ort) : Gegenstand → Option Behoerde
   | g =>
-    if Datum.le fassung25 stichtag then
+    (behoerde stichtag o).map fun grund =>
       match g with
-      | .anmeldepflichtig tech =>
-        if o.innsbruck then some (if tech then .nichtBenannt else .landespolizeidirektion)
-        else behoerde stichtag o
+      | .anmeldepflichtig tech => if o.innsbruck && !tech then .landespolizeidirektion else grund
       | .nichtAnmeldepflichtig eine tech =>
-        some (if o.innsbruck then (if tech then .nichtBenannt else .landespolizeidirektion)
-          else if eine then .buergermeister else .bezirkshauptmannschaft)
-      | .verbot => some (if o.innsbruck then .landespolizeidirektion else .bezirkshauptmannschaft)
-    else none
+        if o.innsbruck then (if tech then (if eine then .stadtmagistrat else .bezirkshauptmannschaft) else .landespolizeidirektion)
+        else if eine then .buergermeister else .bezirkshauptmannschaft
+      | .verbot => if o.innsbruck then .landespolizeidirektion else .bezirkshauptmannschaft
 
 /-- Was § 26 Abs 1 an der Veranstaltung feststellt. -/
 structure Verstoss where
@@ -168,9 +167,13 @@ Veranstaltungen. -/
 def darfRaeumen (stichtag : Datum) (unmittelbareGefahr anscheinStrafbar : Wertung) : Option Wertung :=
   if Datum.le fassung10 stichtag then some (Wertung.oder unmittelbareGefahr anscheinStrafbar) else none
 
-/-- § 10 Abs 1 und 2: Haben die Organe Zutritt? Während der Betriebszeiten, außerhalb nur bei Gefahr im Verzug. -/
-def zutritt (stichtag : Datum) (waehrendBetriebszeit : Bool) (gefahrImVerzug : Wertung) : Option Wertung :=
-  if Datum.le fassung10 stichtag then some (Wertung.oder (Wertung.ofBool waehrendBetriebszeit) gefahrImVerzug) else none
+/-- § 10 Abs 1 und 2: Haben die Organe Zutritt? Zur Wahrnehmung ihrer Aufgaben im erforderlichen Ausmaß während der
+Betriebszeiten, außerhalb bei Gefahr im Verzug. -/
+def zutritt (stichtag : Datum) (zurAufgabeErforderlich : Wertung) (waehrendBetriebszeit : Bool) (gefahrImVerzug : Wertung) :
+    Option Wertung :=
+  if Datum.le fassung10 stichtag then
+    some (Wertung.und zurAufgabeErforderlich (Wertung.oder (Wertung.ofBool waehrendBetriebszeit) gefahrImVerzug))
+  else none
 
 /-- § 8 Abs 1 Satz 1 und 2: Darf die Behörde eine Auflage vorschreiben? Sie muss zur Erfüllung der Erfordernisse nach § 3
 notwendig und verhältnismäßig sein. -/
@@ -188,28 +191,40 @@ Verhältnis des Wertes zu Verschulden und Schaden. -/
 def verfallZulaessig (stichtag : Datum) (nachVstg wertAngemessen : Wertung) : Option Wertung :=
   if Datum.le fassung26 stichtag then some (Wertung.und nachVstg wertAngemessen) else none
 
-/-- § 32 Abs 6: Am welchen Ort gilt eine Übertretung mit Spielautomaten als begangen? `inTirol`: in Tirol begangen. -/
+/-- § 32 Abs 6: An welchem Ort gilt eine Übertretung mit Spielautomaten als begangen? -/
 inductive Tatort where
   | tatsaechlich
   /-- der Ort, von dem aus die Teilnahme in Tirol erfolgt. -/
   | teilnahmeort
+  /-- nicht in Tirol begangen und keine Teilnahme in Tirol: Abs 6 sagt nichts. -/
+  | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- § 32 Abs 6. -/
-def tatort (stichtag : Datum) (inTirol : Bool) : Option Tatort :=
-  if Datum.le fassung26 stichtag then some (if inTirol then .tatsaechlich else .teilnahmeort) else none
+/-- § 32 Abs 6, für Übertretungen mit Spielautomaten. -/
+def tatort (stichtag : Datum) (inTirolBegangen teilnahmeInTirol : Bool) : Option Tatort :=
+  if Datum.le fassung26 stichtag then
+    some (if inTirolBegangen then .tatsaechlich else if teilnahmeInTirol then .teilnahmeort else .nichtGeregelt)
+  else none
 
-/-- § 33 Abs 2 Satz 1: Bleibt eine alte Berechtigung aufrecht? `rechtsgueltig`: rechtskräftige Bewilligung oder rechtmäßige
-Anmeldung nach dem Veranstaltungsgesetz 1982 oder Bewilligung nach dem Lichtspielgesetz. -/
-def altesRechtAufrecht (stichtag : Datum) (rechtsgueltig : Bool) : Option Bool :=
-  if Datum.le fassung26 stichtag then some rechtsgueltig else none
+/-- Die Rechte, die § 33 Abs 2 aus der Zeit vor dem Gesetz nennt. -/
+inductive Altrecht where
+  /-- Satz 1: Bewilligung oder Anmeldung; `rechtsgueltig`: rechtskräftig bzw. rechtmäßig. -/
+  | bewilligungOderAnmeldung (rechtsgueltig : Bool)
+  /-- Satz 1: Fortbetriebsrecht. -/
+  | fortbetriebsrecht
+  /-- Satz 2: sonstige Anordnung; `vorschreibbar`: sie könnte nach diesem Gesetz vorgeschrieben werden. -/
+  | sonstigeAnordnung (vorschreibbar : Bool)
+  deriving Repr
 
-/-- § 33 Abs 5 Satz 1: Auf welchen Zeitpunkt kommt es für den Stand der Technik an? Den der Errichtung oder Inbetriebnahme, nach
-einer wesentlichen Änderung den der Änderung. -/
-def massgeblichFuerStandDerTechnik (inbetriebnahme : Datum) (wesentlicheAenderung : Option Datum) : Datum :=
-  match wesentlicheAenderung with
-  | some a => a
-  | none => inbetriebnahme
+/-- § 33 Abs 2: Bleibt das alte Recht aufrecht? -/
+def altesRechtAufrecht (stichtag : Datum) : Altrecht → Option Bool
+  | r =>
+    if Datum.le fassung26 stichtag then
+      some (match r with
+        | .bewilligungOderAnmeldung g => g
+        | .fortbetriebsrecht => true
+        | .sonstigeAnordnung v => v)
+    else none
 
 /-- § 26 Abs 1: Die fünf Gründe sind abschließend; keiner davon erfüllt heißt kein Einstellungszwang. -/
 theorem einstellung_gruende (s : Datum) (hs : Datum.le fassung26 s = true) (v : Verstoss) :
@@ -240,7 +255,7 @@ example : behoerde beispielTag { beispielKitzbuehel with mehrereGemeinden := tru
 example : behoerde beispielTag { beispielKitzbuehel with mehrereBezirke := true } = some .landesregierung := by decide +kernel
 example : behoerde ⟨2021, 11, 22⟩ beispielIbk = none := by decide +kernel
 example : ueberwachung beispielTag beispielIbk (.anmeldepflichtig false) = some .landespolizeidirektion := by decide +kernel
-example : ueberwachung beispielTag beispielIbk (.anmeldepflichtig true) = some .nichtBenannt := by decide +kernel
+example : ueberwachung beispielTag beispielIbk (.anmeldepflichtig true) = some .stadtmagistrat := by decide +kernel
 example : ueberwachung beispielTag beispielKitzbuehel (.anmeldepflichtig false) = some .buergermeister := by decide +kernel
 example : ueberwachung beispielTag beispielKitzbuehel (.nichtAnmeldepflichtig true false) = some .buergermeister := by
   decide +kernel
@@ -262,18 +277,21 @@ example : darfUnterbinden beispielTag .nein false .nein = some .nein := by decid
 example : darfUnterbinden beispielTag .nein true .nein = some .ja := by decide +kernel
 example : darfUnterbinden beispielTag .offen false .nein = some .offen := by decide +kernel
 example : darfRaeumen beispielTag .nein .ja = some .ja := by decide +kernel
-example : zutritt beispielTag false .nein = some .nein ∧ zutritt beispielTag false .ja = some .ja := by decide +kernel
-example : zutritt beispielTag true .nein = some .ja := by decide +kernel
+example : zutritt beispielTag .ja false .nein = some .nein ∧ zutritt beispielTag .ja false .ja = some .ja := by decide +kernel
+example : zutritt beispielTag .ja true .nein = some .ja ∧ zutritt beispielTag .nein true .ja = some .nein := by decide +kernel
 example : auflageZulaessig beispielTag .ja .nein = some .nein := by decide +kernel
 example : auflageAufzuheben beispielTag false .ja = some .nein ∧ auflageAufzuheben beispielTag true .ja = some .ja := by
   decide +kernel
 example : auflageZulaessig ⟨2024, 5, 3⟩ .ja .ja = none := by decide +kernel
 example : verfallZulaessig beispielTag .ja .nein = some .nein := by decide +kernel
-example : tatort beispielTag false = some .teilnahmeort ∧ tatort beispielTag true = some .tatsaechlich := by decide +kernel
-example : altesRechtAufrecht beispielTag true = some true ∧ altesRechtAufrecht beispielTag false = some false := by
-  decide +kernel
-example : massgeblichFuerStandDerTechnik ⟨1995, 6, 1⟩ (some ⟨2010, 3, 1⟩) = ⟨2010, 3, 1⟩ := by decide
-example : massgeblichFuerStandDerTechnik ⟨1995, 6, 1⟩ none = ⟨1995, 6, 1⟩ := by decide
+example : tatort beispielTag false true = some .teilnahmeort ∧ tatort beispielTag true false = some .tatsaechlich := by decide +kernel
+example : altesRechtAufrecht beispielTag (.bewilligungOderAnmeldung true) = some true := by decide +kernel
+example : altesRechtAufrecht beispielTag (.bewilligungOderAnmeldung false) = some false := by decide +kernel
+example : altesRechtAufrecht beispielTag .fortbetriebsrecht = some true := by decide +kernel
+example : altesRechtAufrecht beispielTag (.sonstigeAnordnung false) = some false := by decide +kernel
+example : tatort beispielTag false false = some .nichtGeregelt := by decide +kernel
+example : behoerde beispielTag ⟨true, true, false⟩ = none := by decide +kernel
+example : ueberwachung beispielTag beispielIbk (.nichtAnmeldepflichtig false true) = some .bezirkshauptmannschaft := by decide +kernel
 example : mussEinstellen beispielTag beispielOhneVerstoss = some false :=
   (einstellung_gruende _ (by decide +kernel) _).mpr ⟨rfl, rfl, rfl, rfl, rfl⟩
 example : behoerde beispielTag ⟨false, true, true⟩ = some .landesregierung := bezirk_schlaegt_gemeinde _ (by decide +kernel) _ _

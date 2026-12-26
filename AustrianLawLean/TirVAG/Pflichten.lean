@@ -13,10 +13,6 @@ Wortlaut (RIS, Auszug):
 § 10 Abs 4 (Satzteile): „Die Verpflichtungen nach den Z 1 bis 3 bestehen nicht, sofern der Veranstalter dadurch sich selbst oder eine
 der im § 38 VStG genannten Personen der Gefahr einer Strafverfolgung aussetzen würde. Derartige Gründe sind glaubhaft zu machen.“
 
-§ 16 Abs 1 Satz 1: „Der Veranstalter hat während der Veranstaltung im Bereich der Betriebsanlage anwesend zu sein oder für die
-Anwesenheit einer volljährigen, entscheidungsfähigen, körperlich und geistig geeigneten, verlässlichen und mit dem Betrieb
-vertrauten Aufsichtsperson zu sorgen.“
-
 § 16 Abs 3: „Der Veranstalter hat die Veranstaltung sofort zu unterbrechen, abzubrechen oder abzusagen sowie alle sonst
 erforderlichen Maßnahmen zu treffen, wenn er erkennt, dass die Erfordernisse nach § 3 erheblich beeinträchtigt werden.“
 
@@ -37,11 +33,13 @@ Jede Funktion nimmt den Tag (`stichtag`) und gibt vor dem Inkrafttreten der mode
 Gesucht am 26. Dezember 2026 im RIS nach der Norm ‚VeranstaltungsG Tir 2003‘ (VwGH 15, LVwG 31 Treffer; die Rechtssätze des VwGH zu
 §§ 2, 16 und 32 gelesen). »Adressat der im § 16 Tir VeranstG
 normierten besonderen Pflichten ist ebenfalls der Veranstalter.« (VwGH 2005/05/0192, ECLI:AT:VWGH:2005:2005050192.X01). Die
-Voraussetzungen der Aufsichtsperson prüft die Behörde gegenüber dem Veranstalter (ECLI:AT:VWGH:2005:2005050192.X02); die
+Voraussetzungen der Aufsichtsperson (§ 16 Abs 1, modelliert in `TirVAG.Veranstalter`) prüft die Behörde gegenüber dem Veranstalter (ECLI:AT:VWGH:2005:2005050192.X02); die
 Aufsichtsperson selbst hat daraus kein Recht auf Zulassung. Zu §§ 10, 17 und 22 kein Rechtssatz unter den Treffern des VwGH.
 
 ## Annahmen und Lesarten
 
+0. **Geltung:** Vorausgesetzt ist eine öffentliche Veranstaltung, für die das Gesetz gilt; die Ausnahmen des § 1 Abs 2 und 3
+   sind nicht modelliert.
 1. **Wertungen** (Eignung und Verlässlichkeit, Beeinträchtigung nach § 3, „erkennt“, Eignung der Betriebsanlage) setzt der Aufrufer.
 2. **§ 16 Abs 2 Satz 2:** Die Überwachungsbehörde ist zusätzlich zu verständigen, wenn die Gemeinde sie nicht ist. Die Voraussetzung
    („erfahrungsgemäß nicht ausgeschlossen“) ist eine Wertung.
@@ -57,14 +55,15 @@ Aufsichtsperson selbst hat daraus kein Recht auf Zulassung. Zu §§ 10, 17 und 2
 
 ## Nicht modelliert
 
-* § 16 Abs 4 (Mindestalter, siehe `TirVAG.Filmalter`), § 17 Abs 1 (allgemeines Verhalten der Besucher ohne greifbare Voraussetzung);
+* § 16 Abs 1 steht in `TirVAG.Veranstalter`; § 16 Abs 4 (Mindestalter, siehe `TirVAG.Filmalter`), § 16 Abs 7 (Sicherheitsdienst auf Anordnung),
+  § 17 Abs 1 (allgemeines Verhalten der Besucher ohne greifbare Voraussetzung);
   § 10 Abs 1, 2, 3, 5 und 6 stehen in `TirVAG.Vollzug`.
 * § 22 Satz 2: Die Ankündigung „jugendfrei“ und „Jugendverbot“ ist ein Recht („kann“).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 10 Abs 4, 16, 17, 22 Tiroler Veranstaltungsgesetz (Aufsicht, Abbruch, Rauchen, Vermummung) | `selbstbelastung_nur_unterlagen`, `verhuellung_ohne_zweck_erlaubt`
+-- Modultabelle: §§ 10 Abs 4, 16, 17, 22 Tiroler Veranstaltungsgesetz (Gebäude, Abbruch, Rauchen, Vermummung) | `selbstbelastung_nur_unterlagen`, `verhuellung_ohne_zweck_nicht_verboten`
 
 namespace AustrianLawLean.TirVAG.Pflichten
 
@@ -84,30 +83,10 @@ def fassung17 : Datum := { jahr := 2012, monat := 11, tag := 21 }
 /-- Inkrafttreten der modellierten Fassung des § 22. -/
 def fassung22 : Datum := { jahr := 2019, monat := 1, tag := 1 }
 
-/-- Eine Aufsichtsperson nach § 16 Abs 1. -/
-structure Aufsicht where
-  volljaehrig : Bool
-  entscheidungsfaehig : Wertung
-  geeignet : Wertung
-  verlaesslich : Wertung
-  mitBetriebVertraut : Wertung
-  anwesend : Bool
-  deriving Repr
-
-/-- § 16 Abs 1: Ist die Anwesenheit gesichert? Der Veranstalter selbst oder eine geeignete, anwesende Aufsichtsperson. -/
-def anwesenheit (stichtag : Datum) (veranstalterAnwesend : Bool) (aufsicht : Option Aufsicht) : Option Wertung :=
-  if Datum.le fassung16 stichtag then
-    some (if veranstalterAnwesend then .ja
-      else match aufsicht with
-        | none => .nein
-        | some a => Wertung.und (Wertung.ofBool (a.anwesend && a.volljaehrig))
-            (Wertung.und a.entscheidungsfaehig (Wertung.und a.geeignet (Wertung.und a.verlaesslich a.mitBetriebVertraut))))
-  else none
-
-/-- § 16 Abs 2 Satz 1: Darf der Veranstalter die Veranstaltung in einem Gebäude zulassen? `umfasst`: Sie ist vom baurechtlichen
-Verwendungszweck oder von der gewerberechtlichen Betriebsform umfasst. -/
-def inGebaeudeZulaessig (stichtag : Datum) (umfasst : Wertung) : Option Wertung :=
-  if Datum.le fassung16 stichtag then some umfasst else none
+/-- § 16 Abs 2 Satz 1: Zulassen in einem Gebäude. „darf nur solche“: Ist die Veranstaltung nicht vom baurechtlichen
+Verwendungszweck oder der gewerberechtlichen Betriebsform umfasst, `nein`; sonst sagt der Satz nicht mehr (`offen`). -/
+def inGebaeudeZulassen (stichtag : Datum) (umfasst : Wertung) : Option Wertung :=
+  if Datum.le fassung16 stichtag then some (match umfasst with | .nein => .nein | _ => .offen) else none
 
 /-- Wen der Veranstalter nach § 16 Abs 2 Satz 2 zu verständigen hat. -/
 inductive Verstaendigung where
@@ -142,19 +121,15 @@ structure Vorfuehrer where
   vertraut : Wertung
   deriving Repr
 
-/-- § 16 Abs 5: Darf die Person als Filmvorführer beschäftigt werden? -/
-def vorfuehrerZulaessig (stichtag : Datum) (v : Vorfuehrer) : Option Wertung :=
+/-- § 16 Abs 5: Erfüllt die Person die Voraussetzungen als Filmvorführer („dürfen nur“: `ja` heißt nur, sie liegen vor)? -/
+def vorfuehrerVoraussetzungen (stichtag : Datum) (v : Vorfuehrer) : Option Wertung :=
   if Datum.le fassung16 stichtag then
     some (Wertung.und (Wertung.ofBool v.volljaehrig)
       (Wertung.und v.entscheidungsfaehig (Wertung.und v.geeignet v.vertraut)))
   else none
 
-/-- § 16 Abs 7: Braucht es einen Ordnungs-, Feuerschutz- und Rettungsdienst? Unbeschadet des Ordnerdienstes nach § 18 Abs 2. -/
-def sicherheitsdienstPflicht (stichtag : Datum) (nichtAusgeschlossen : Wertung) : Option Wertung :=
-  if Datum.le fassung16 stichtag then some nichtAusgeschlossen else none
-
 /-- § 16 Abs 8 Satz 1: Sind Rauchen, offenes Feuer und glimmende oder pyrotechnische Gegenstände im Zuschauerraum verboten?
-`anlageGeeignet`: die Betriebsanlage ist hiefür geeignet. Außerhalb von Gebäuden regelt Abs 8 nichts (`none`). -/
+`anlageGeeignet`: die Betriebsanlage ist hiefür geeignet. `nein` sagt nur, dass § 16 Abs 8 nichts verbietet. Außerhalb von Gebäuden regelt Abs 8 nichts (`none`). -/
 def rauchverbot (stichtag : Datum) (inGebaeude imZuschauerraum : Bool) (anlageGeeignet : Wertung) : Option Wertung :=
   if Datum.le fassung16 stichtag then
     if inGebaeude && imZuschauerraum then some (Wertung.nicht anlageGeeignet) else none
@@ -211,34 +186,23 @@ theorem selbstbelastung_nur_unterlagen (s : Datum) (hs : Datum.le fassung10 s = 
     pflichtNach10 s v .ja .ja = some .nein ↔ v = .einsicht ∨ v = .kopien ∨ v = .auskunft := by
   cases v <;> simp [pflichtNach10, hs, Wertung.und, Wertung.nicht]
 
-/-- § 17 Abs 2: Ohne den Zweck, die Wiedererkennung zu verhindern, ist eine Verhüllung nicht verboten. -/
-theorem verhuellung_ohne_zweck_erlaubt (s : Datum) (hs : Datum.le fassung17 s = true) (v : Bool) (z : Wertung) :
+/-- Nach § 17 Abs 2: Ohne den Zweck, die Wiedererkennung zu verhindern, ist eine Verhüllung nicht verboten. -/
+theorem verhuellung_ohne_zweck_nicht_verboten (s : Datum) (hs : Datum.le fassung17 s = true) (v : Bool) (z : Wertung) :
     vermummungVerboten s v z .nein = some .nein := by
   cases v <;> cases z <;> simp [vermummungVerboten, hs, Wertung.und, Wertung.ofBool]
 
 /-- Stichtag der Beispiele. -/
 def beispielTag : Datum := { jahr := 2027, monat := 7, tag := 10 }
 
-def beispielAufsicht : Aufsicht :=
-  { volljaehrig := true, entscheidungsfaehig := .ja, geeignet := .ja, verlaesslich := .ja, mitBetriebVertraut := .ja,
-    anwesend := true }
-
-example : anwesenheit beispielTag true none = some .ja := by decide +kernel
-example : anwesenheit beispielTag false none = some .nein := by decide +kernel
-example : anwesenheit beispielTag false (some beispielAufsicht) = some .ja := by decide +kernel
-example : anwesenheit beispielTag false (some { beispielAufsicht with anwesend := false }) = some .nein := by decide +kernel
-example : anwesenheit beispielTag false (some { beispielAufsicht with volljaehrig := false }) = some .nein := by decide +kernel
-example : anwesenheit beispielTag false (some { beispielAufsicht with verlaesslich := .offen }) = some .offen := by decide +kernel
-example : anwesenheit ⟨2023, 5, 5⟩ true none = none := by decide +kernel
-example : inGebaeudeZulaessig beispielTag .nein = some .nein := by decide +kernel
+example : inGebaeudeZulassen beispielTag .nein = some .nein ∧ inGebaeudeZulassen beispielTag .ja = some .offen := by decide +kernel
+example : inGebaeudeZulassen ⟨2023, 5, 5⟩ .nein = none := by decide +kernel
 example : verstaendigung beispielTag .ja true = some .gemeinde := by decide +kernel
 example : verstaendigung beispielTag .ja false = some .gemeindeUndUeberwachung := by decide +kernel
 example : verstaendigung beispielTag .nein false = some .keine := by decide +kernel
 example : verstaendigung beispielTag .offen false = some .offen := by decide +kernel
 example : mussAbbrechen beispielTag .ja .ja = some .ja ∧ mussAbbrechen beispielTag .ja .nein = some .nein := by decide +kernel
-example : vorfuehrerZulaessig beispielTag ⟨true, .ja, .ja, .ja⟩ = some .ja := by decide +kernel
-example : vorfuehrerZulaessig beispielTag ⟨false, .ja, .ja, .ja⟩ = some .nein := by decide +kernel
-example : sicherheitsdienstPflicht beispielTag .ja = some .ja := by decide +kernel
+example : vorfuehrerVoraussetzungen beispielTag ⟨true, .ja, .ja, .ja⟩ = some .ja := by decide +kernel
+example : vorfuehrerVoraussetzungen beispielTag ⟨false, .ja, .ja, .ja⟩ = some .nein := by decide +kernel
 example : rauchverbot beispielTag true true .nein = some .ja := by decide +kernel
 example : rauchverbot beispielTag true true .ja = some .nein := by decide +kernel
 example : rauchverbot beispielTag false true .nein = none := by decide +kernel
@@ -254,6 +218,6 @@ example : aushang ⟨2018, 12, 31⟩ none = none := by decide +kernel
 example : pflichtNach10 beispielTag .kopien .ja .ja = some .nein :=
   (selbstbelastung_nur_unterlagen _ (by decide +kernel) _).mpr (Or.inr (Or.inl rfl))
 example : vermummungVerboten beispielTag true .ja .nein = some .nein :=
-  verhuellung_ohne_zweck_erlaubt _ (by decide +kernel) _ _
+  verhuellung_ohne_zweck_nicht_verboten _ (by decide +kernel) _ _
 
 end AustrianLawLean.TirVAG.Pflichten
