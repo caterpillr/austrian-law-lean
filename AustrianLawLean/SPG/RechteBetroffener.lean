@@ -4,7 +4,7 @@ import AustrianLawLean.SPG.Behoerden
 # Was darf ich verlangen, wenn die Polizei einschreitet? (§§ 30, 31 SPG)
 
 Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fassung am 26. Dezember 2026. § 30 (`NOR12063332`) und § 31 (`NOR12063333`) in Kraft ab 1. Mai 1993.
-Dazu die Richtlinien-Verordnung (RLV): § 4 (`NOR12064329`), § 8 (`NOR12064333`) und § 9 (`NOR12064334`), alle in Kraft ab 1. Mai 1993.
+Dazu die Richtlinien-Verordnung (RLV, Gesetzesnummer `10005857`): § 4 (`NOR12064329`), § 6 (`NOR12064331`), § 8 (`NOR12064333`) und § 9 (`NOR12064334`), alle in Kraft ab 1. Mai 1993.
 
 * **Dienstnummer:** Auf Verlangen muss der Polizist sie nennen, in der Regel mit einer Karte. Seinen Namen muss er nicht sagen.
 * **Grund:** Auf Verlangen muss die Polizei sagen, warum und wozu sie einschreitet.
@@ -40,16 +40,17 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 30 und 31 SPG; die neues
 
 ## Nicht modelliert
 
-* @nicht-modelliert p30/abs2/satz2: Rechte in einem Verwaltungsverfahren bleiben daneben bestehen.
-* @nicht-modelliert p31/abs1, p31/abs2, p31/abs3: Auftrag an das Innenministerium und Inhalt der Richtlinien-Verordnung.
+* @nicht-modelliert 10005792/p30/abs2/satz2: Rechte in einem Verwaltungsverfahren bleiben daneben bestehen.
+* @nicht-modelliert 10005792/p31/abs1, 10005792/p31/abs2, 10005792/p31/abs3: Auftrag an das Innenministerium und Inhalt der Richtlinien-Verordnung.
 * @nicht-modelliert 10005857/p4, 10005857/p9/abs1/satz3, 10005857/p9/abs3: Freiwillige Mitwirkung, Dienstnummer aus anderen Anlässen und Auskunft durch den Kommandanten.
+* @nicht-modelliert 10005857/p6: Umgang mit Betroffenen. Rechte auf Verlangen mitteilen, Zweck nennen, Regeln für Befragung und Vernehmung.
 * @nicht-modelliert 10005857/p8/abs2, 10005857/p8/abs3: Verständigung durch die Behörde und Beiziehung eines eigenen Arztes.
 * Die übrigen Paragraphen der Richtlinien-Verordnung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 30, 31 SPG, §§ 8, 9 RLV, VwGH Ra 2024/01/0035, Ro 2021/01/0008, Ra 2022/01/0226 | `spg_rechte`, `spg_dienstnummer_verkehr`, `spg_dienstnummer_form`, `spg_hinweis_vertrauensperson`
+-- Modultabelle: §§ 30, 31 SPG, §§ 8, 9 RLV, VwGH Ra 2024/01/0035, Ro 2021/01/0008, Ra 2022/01/0226 | `spg_rechte`, `spg_dienstnummer_verkehr`, `spg_dienstnummer_richtlinie_weiter`, `spg_dienstnummer_form`, `spg_hinweis_vertrauensperson`
 
 namespace AustrianLawLean.SPG.RechteBetroffener
 
@@ -83,12 +84,12 @@ structure Amtshandlung where
   deriving DecidableEq, Repr
 
 /-- § 30: Muss die Polizei das Recht jetzt gewähren?
-    * @key p30/abs1/satz1
-    * @key p30/abs1/z1
-    * @key p30/abs1/z2
-    * @key p30/abs1/z3
-    * @key p30/abs1/z4
-    * @key p30/abs2/satz1 -/
+    * @key 10005792/p30/abs1/satz1
+    * @key 10005792/p30/abs1/z1
+    * @key 10005792/p30/abs1/z2
+    * @key 10005792/p30/abs1/z3
+    * @key 10005792/p30/abs1/z4
+    * @key 10005792/p30/abs2/satz1 -/
 def Amtshandlung.recht (a : Amtshandlung) (r : Recht) : Wertung :=
   und (ofBool (a.gebiet.sicherheitsverwaltung && (!r.nurAufVerlangen || a.verlangt))) (und a.betroffen (nicht a.gefaehrdetEinsatz))
 

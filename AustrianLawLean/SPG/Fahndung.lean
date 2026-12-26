@@ -51,21 +51,26 @@ open Grundlagen.WertungSchnittstelle
 /-- Was über einen Menschen bekannt ist, dessen Aufenthalt gesucht wird. -/
 structure Gesuchter where
   /-- Anordnung zur Festnahme nach Art 4 Abs 1, 2 oder 4 des Bundesverfassungsgesetzes über den Schutz der persönlichen Freiheit. -/
-  festnahmeanordnung : Bool := false
+  festnahmeanordnung : Bool
   /-- Der Mensch ist abgängig. -/
-  abgaengig : Bool := false
+  abgaengig : Bool
   /-- Zu befürchten ist Selbstmord, eine Gewalttat oder ein Unfall. -/
-  schlimmesZuBefuerchten : Wertung := nein
-  psychischBeeintraechtigt : Wertung := nein
+  schlimmesZuBefuerchten : Wertung
+  psychischBeeintraechtigt : Wertung
   /-- Deshalb hilflos. -/
-  hilflos : Wertung := nein
+  hilflos : Wertung
   /-- Er gefährdet deshalb Leben oder Gesundheit anderer ernstlich und erheblich. -/
-  gefaehrdetAndere : Wertung := nein
+  gefaehrdetAndere : Wertung
   /-- Ein Ersuchen, den Aufenthalt eines Minderjährigen zu ermitteln (§ 162 Abs 1 ABGB, § 107 Abs 3 Z 4 oder § 111c AußStrG). -/
-  ersuchenFuerMinderjaehrigen : Bool := false
+  ersuchenFuerMinderjaehrigen : Bool
   /-- Eine gerichtliche Verfügung zum Wohl einer vertretenen Person (§ 259 Abs 4 ABGB). -/
-  verfuegungZumWohl : Bool := false
+  verfuegungZumWohl : Bool
   deriving DecidableEq, Repr
+
+/-- Ausgangspunkt der Beispiele: Kein Grund für eine Fahndung liegt vor. -/
+def beispielOhneGrund : Gesuchter :=
+  { festnahmeanordnung := false, abgaengig := false, schlimmesZuBefuerchten := nein, psychischBeeintraechtigt := nein, hilflos := nein,
+    gefaehrdetAndere := nein, ersuchenFuerMinderjaehrigen := false, verfuegungZumWohl := false }
 
 /-- § 24 Abs 1: Muss die Polizei nach diesem Menschen fahnden? Einer der Gründe genügt.
     * @key p24/abs1/satz1
@@ -84,16 +89,16 @@ def sachenfahndung (entzogen zurKlaerungNoetig : Wertung) : Wertung := oder entz
 
 /-- Befund: Nach einem Vermissten wird gesucht, wenn Schlimmes zu befürchten ist. Verschwunden sein allein genügt nicht. -/
 theorem spg_vermisst :
-    ({ abgaengig := true, schlimmesZuBefuerchten := ja } : Gesuchter).fahndung = ja ∧ ({ abgaengig := true } : Gesuchter).fahndung = nein ∧
-    ({ schlimmesZuBefuerchten := ja } : Gesuchter).fahndung = nein ∧ ({ abgaengig := true, schlimmesZuBefuerchten := offen } : Gesuchter).fahndung = offen := by
+    ({ beispielOhneGrund with abgaengig := true, schlimmesZuBefuerchten := ja } : Gesuchter).fahndung = ja ∧ ({ beispielOhneGrund with abgaengig := true } : Gesuchter).fahndung = nein ∧
+    ({ beispielOhneGrund with schlimmesZuBefuerchten := ja } : Gesuchter).fahndung = nein ∧ ({ beispielOhneGrund with abgaengig := true, schlimmesZuBefuerchten := offen } : Gesuchter).fahndung = offen := by
   decide
 
 /-- Die anderen Gründe: Festnahmeanordnung, Ersuchen für ein Kind, Verfügung des Gerichts, psychische Beeinträchtigung mit Hilflosigkeit oder Gefahr für andere. -/
 theorem spg_personenfahndung :
-    ({ festnahmeanordnung := true } : Gesuchter).fahndung = ja ∧ ({ ersuchenFuerMinderjaehrigen := true } : Gesuchter).fahndung = ja ∧
-    ({ verfuegungZumWohl := true } : Gesuchter).fahndung = ja ∧ ({ psychischBeeintraechtigt := ja, hilflos := ja } : Gesuchter).fahndung = ja ∧
-    ({ psychischBeeintraechtigt := ja, gefaehrdetAndere := ja } : Gesuchter).fahndung = ja ∧ ({ psychischBeeintraechtigt := ja } : Gesuchter).fahndung = nein ∧
-    ({ hilflos := ja } : Gesuchter).fahndung = nein ∧ ({} : Gesuchter).fahndung = nein := by
+    ({ beispielOhneGrund with festnahmeanordnung := true } : Gesuchter).fahndung = ja ∧ ({ beispielOhneGrund with ersuchenFuerMinderjaehrigen := true } : Gesuchter).fahndung = ja ∧
+    ({ beispielOhneGrund with verfuegungZumWohl := true } : Gesuchter).fahndung = ja ∧ ({ beispielOhneGrund with psychischBeeintraechtigt := ja, hilflos := ja } : Gesuchter).fahndung = ja ∧
+    ({ beispielOhneGrund with psychischBeeintraechtigt := ja, gefaehrdetAndere := ja } : Gesuchter).fahndung = ja ∧ ({ beispielOhneGrund with psychischBeeintraechtigt := ja } : Gesuchter).fahndung = nein ∧
+    ({ beispielOhneGrund with hilflos := ja } : Gesuchter).fahndung = nein ∧ beispielOhneGrund.fahndung = nein := by
   decide
 
 /-- Befund: Gesucht werden gestohlene Sachen und Beweismittel, nicht bloß verlorene. -/

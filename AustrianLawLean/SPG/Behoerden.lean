@@ -54,7 +54,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 1 bis 10, 14 und 14a SPG
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 bis 5, 6 bis 15 SPG, VwGH 2003/01/0596, 99/01/0427, Ro 2025/01/0005, 2013/01/0059, Ra 2025/03/0051 | `spg_polizeistaedte`, `spg_instanzen`, `spg_sicherheitsverwaltung`, `spg_fremder_sprengel`, `spg_landespolizeidirektor`, `spg_organe`, `spg_gemeindewache`, `spg_fundbehoerde`
+-- Modultabelle: §§ 1 bis 5, 6 bis 15 SPG, VwGH 2003/01/0596, 99/01/0427, Ro 2025/01/0005, 2013/01/0059, Ra 2025/03/0051 | `spg_polizeistaedte`, `spg_polizeistaedte_land`, `spg_instanzen`, `spg_sicherheitsverwaltung`, `spg_fremder_sprengel`, `spg_landespolizeidirektor`, `spg_organe`, `spg_gemeindewache`, `spg_fundbehoerde`
 
 namespace AustrianLawLean.SPG.Behoerden
 

@@ -20,7 +20,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach § 15a SPG.
 
 ## Befunde
 
-* **Anwälte werden kontrolliert** (`spg_waffe_im_amt`): Im Gericht sind sie in der Regel von der Kontrolle befreit (§ 4 GOG), beim Bundesamt für Fremdenwesen und Asyl nicht.
+* **Anwälte werden kontrolliert** (`spg_kontrolle_verweigert`): Im Gericht sind sie in der Regel von der Kontrolle befreit (§ 4 GOG), beim Bundesamt für Fremdenwesen und Asyl nicht.
 * **Nicht nur Schusswaffen** (`spg_waffe_im_amt`): Als Waffe gilt nach § 1 Abs 1 GOG (`NOR12016068`) „jeder besonders gefährliche, zur Bedrohung von Leib oder Leben geeignete Gegenstand“, also auch etwa ein großes Messer.
 * **Erst androhen** (`spg_kontrolle_verweigert`): Ohne Androhung darf die Wegweisung nicht mit Gewalt durchgesetzt werden, die Durchsuchung überhaupt nicht.
 
@@ -69,10 +69,6 @@ def darfWaffeMitnehmen (p : Person) (sicherheitVerlangtVerbot : Wertung) : Wertu
     * @key p15a/abs1/satz2 -/
 def mussAbgeben (p : Person) (sicherheitVerlangtVerbot : Wertung) : Wertung := nicht (darfWaffeMitnehmen p sicherheitVerlangtVerbot)
 
-/-- § 15a Abs 2 Satz 1: Muss sie sich kontrollieren lassen? Jeder, der dazu aufgefordert wird, auch Anwälte (VwGH Ro 2018/01/0012).
-    * @key p15a/abs2/satz1 -/
-def mussKontrolleDulden (_p : Person) (aufgefordert : Bool) : Bool := aufgefordert
-
 /-- Was die Bediensteten mit der Person machen wollen. -/
 inductive Massnahme where
   /-- Tasche und Kleidung unter möglichster Schonung durchsuchen, Kleidung nach Möglichkeit durch jemanden desselben Geschlechts. -/
@@ -82,7 +78,10 @@ inductive Massnahme where
   | wegweisungErzwingen
   deriving DecidableEq, Repr
 
+/-- Die Lage bei der Kontrolle. Wer die Person ist, spielt keine Rolle; auch Anwälte müssen sich kontrollieren lassen (VwGH Ro 2018/01/0012). -/
 structure Lage where
+  /-- Sie wurde aufgefordert, sich kontrollieren zu lassen oder die Waffe abzugeben. -/
+  aufgefordert : Bool
   /-- Die Person lehnt die Kontrolle oder die Abgabe der Waffe zu Unrecht ab. -/
   verweigert : Bool
   /-- Sie befolgt die Wegweisung nicht. -/
@@ -92,34 +91,36 @@ structure Lage where
   angemessen : Wertung
   deriving DecidableEq, Repr
 
-/-- § 15a Abs 2 Satz 3, Abs 3: Ist die Maßnahme erlaubt?
+/-- § 15a Abs 2 Satz 1 und 3, Abs 3: Ist die Maßnahme erlaubt?
+    * @key p15a/abs2/satz1
     * @key p15a/abs2/satz3
     * @key p15a/abs3/satz1
     * @key p15a/abs3/satz2 -/
 def Lage.erlaubt (l : Lage) : Massnahme → Wertung
-  | .durchsuchen => ofBool (!l.verweigert)
-  | .wegweisen => ofBool l.verweigert
-  | .wegweisungErzwingen => und (ofBool (l.verweigert && l.bleibt && l.zwangAngedroht)) l.angemessen
+  | .durchsuchen => ofBool (l.aufgefordert && !l.verweigert)
+  | .wegweisen => ofBool (l.aufgefordert && l.verweigert)
+  | .wegweisungErzwingen => und (ofBool (l.aufgefordert && l.verweigert && l.bleibt && l.zwangAngedroht)) l.angemessen
 
 /-- § 15a Abs 4: Gilt die Person als unentschuldigt säumig, wenn sie wegen der Wegweisung einen Termin versäumt? `besondereUmstaende`: Etwas spricht für eine Ausnahme.
     * @key p15a/abs4 -/
 def unentschuldigtSaeumig (weggewiesenNachWeigerung pflichtVersaeumt : Bool) (besondereUmstaende : Bool) : Wertung :=
   und (ofBool (weggewiesenNachWeigerung && pflichtVersaeumt)) (if besondereUmstaende then offen else ja)
 
-/-- Befund: Nur die zugeteilte Dienstwaffe darf hinein, und auch sie nicht, wenn die Sicherheit es verlangt. Besucher und Anwälte müssen ihre Waffe abgeben und sich kontrollieren lassen. -/
+/-- Befund: Nur die zugeteilte Dienstwaffe darf hinein, und auch sie nicht, wenn die Sicherheit es verlangt. Besucher und Anwälte müssen ihre Waffe abgeben. -/
 theorem spg_waffe_im_amt :
     darfWaffeMitnehmen .besucher nein = nein ∧ mussAbgeben .besucher nein = ja ∧ darfWaffeMitnehmen .rechtsvertreter nein = nein ∧
-    mussKontrolleDulden .rechtsvertreter true = true ∧ mussKontrolleDulden .besucher false = false ∧ darfWaffeMitnehmen (.dienstwaffentraeger true) nein = ja ∧
+    mussAbgeben .rechtsvertreter nein = ja ∧ darfWaffeMitnehmen (.dienstwaffentraeger true) nein = ja ∧
     darfWaffeMitnehmen (.dienstwaffentraeger false) nein = nein ∧ darfWaffeMitnehmen (.dienstwaffentraeger true) ja = nein ∧ mussAbgeben (.dienstwaffentraeger true) ja = ja := by
   decide
 
 /-- Befund: Wer sich weigert, wird weggewiesen, aber nicht durchsucht. Gewalt gegen den, der bleibt, nur nach Androhung und angemessen. -/
 theorem spg_kontrolle_verweigert :
-    let l : Lage := ⟨true, true, true, ja⟩
+    let l : Lage := ⟨true, true, true, true, ja⟩
     l.erlaubt .durchsuchen = nein ∧ l.erlaubt .wegweisen = ja ∧ l.erlaubt .wegweisungErzwingen = ja ∧ { l with zwangAngedroht := false }.erlaubt .wegweisungErzwingen = nein ∧
     { l with bleibt := false }.erlaubt .wegweisungErzwingen = nein ∧ { l with angemessen := nein }.erlaubt .wegweisungErzwingen = nein ∧
     { l with verweigert := false }.erlaubt .durchsuchen = ja ∧ { l with verweigert := false }.erlaubt .wegweisen = nein ∧
-    { l with verweigert := false }.erlaubt .wegweisungErzwingen = nein := by
+    { l with verweigert := false }.erlaubt .wegweisungErzwingen = nein ∧ { l with aufgefordert := false }.erlaubt .wegweisen = nein ∧
+    { l with aufgefordert := false }.erlaubt .wegweisungErzwingen = nein ∧ { l with aufgefordert := false, verweigert := false }.erlaubt .durchsuchen = nein := by
   decide
 
 /-- Wer nach einer Weigerung weggewiesen wird und deshalb einen Termin versäumt, ist grundsätzlich säumig. -/
