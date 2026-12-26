@@ -2072,6 +2072,7 @@ import AustrianLawLean.Fragen.PolizeistrafTatbestaende
 import AustrianLawLean.Fragen.PraemienAllaussagen
 import AustrianLawLean.Fragen.Privatstiftung
 import AustrianLawLean.Fragen.Produkthaftung
+import AustrianLawLean.Fragen.ProstitutionBetrieb
 import AustrianLawLean.Fragen.ProstitutionLaender
 import AustrianLawLean.Fragen.ProstitutionVerfahren
 import AustrianLawLean.Fragen.Pruefungsfahrzeug
@@ -3125,6 +3126,7 @@ import AustrianLawLean.KtnOBG.Verfahren
 import AustrianLawLean.KtnPFG.Foerderung
 import AustrianLawLean.KtnPFG.Raten
 import AustrianLawLean.KtnPFG.Wahlwerbung
+import AustrianLawLean.KtnProstG.Betrieb
 import AustrianLawLean.KtnProstG.Querschnitt
 import AustrianLawLean.KtnProstG.Verfahren
 import AustrianLawLean.KtnRDG.Beitraege
@@ -3540,6 +3542,7 @@ import AustrianLawLean.OoeNSchG.Baeume
 import AustrianLawLean.OoePolStG.Strafrahmen
 import AustrianLawLean.OoePolStG.Tatbestaende
 import AustrianLawLean.OoePolStG.Tierhaltung
+import AustrianLawLean.OoeProstG.Betrieb
 import AustrianLawLean.OoeProstG.Querschnitt
 import AustrianLawLean.OoeProstG.Verfahren
 import AustrianLawLean.OoeSHG.Anspruch
@@ -4078,6 +4081,7 @@ import AustrianLawLean.StmkLTWO.Wahlrecht
 import AustrianLawLean.StmkOBG.Bewilligung
 import AustrianLawLean.StmkOBG.Strafen
 import AustrianLawLean.StmkOeffnV.Offenhaltezeiten
+import AustrianLawLean.StmkProstG.Betrieb
 import AustrianLawLean.StmkProstG.Querschnitt
 import AustrianLawLean.StmkProstG.Verfahren
 import AustrianLawLean.StmkRDG.Rettungsdienst
@@ -5211,6 +5215,7 @@ import AustrianLawLean.WrLBG.Totenbeschau
 import AustrianLawLean.WrLBG.Urne
 import AustrianLawLean.WrNSchG.Campieren
 import AustrianLawLean.WrParkG.Parkometer
+import AustrianLawLean.WrProstG.Betrieb
 import AustrianLawLean.WrProstG.Querschnitt
 import AustrianLawLean.WrProstG.Verfahren
 import AustrianLawLean.WrSG.Pflichten
