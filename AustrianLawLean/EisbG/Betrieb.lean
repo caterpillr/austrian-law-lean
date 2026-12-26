@@ -95,7 +95,7 @@ Abgefragt: `ris.py judikatur "EisenbahnG 1957 §19" --gericht Vwgh --text` (33 T
 
 **Annahmen:** (1) „Zeitraum von jeweils fünf Jahren“ (§ 19a) liest das Modell als fünf Jahre ab der letzten Prüfung bis zum Ablauf des Jahrestags (§ 902 Abs 2 ABGB; Lesart ohne Rechtsprechungsfund; fällt der
 Jahrestag auf einen freien Tag, ist offen, ob die Frist rückt; die erste Prüfung
-und die Frist ab Inbetriebnahme sind nicht modelliert). (2) Praxiszeiten in Monaten (7 Jahre = 84, 3 Jahre = 36). (3) Ob Bedenken hinsichtlich Verlässlichkeit und Eignung
+und die Frist ab Inbetriebnahme sind nicht modelliert; COVID-Sonderrecht ist nicht gerechnet). (2) Praxiszeiten in Monaten (7 Jahre = 84, 3 Jahre = 36). (3) Ob Bedenken hinsichtlich Verlässlichkeit und Eignung
 bestehen, und der Nachweis der Befähigung auf andere Weise sind Parameter. (4) Abstände in Zentimetern; bei Bahnhöfen gilt statt des Gleisabstands die Bahnhofsgrenze (`bauverbot`
 rechnet nur den Abstand von der Gleismitte; für eine Anlage innerhalb der Bahnhofsgrenze oder bis 12 m davon sagt `ausserhalbBereich` also nichts, die Befunde zum Bauverbot gelten
 für die freie Strecke). (5) „In der Regel“ in § 43 Abs 2 wird als Regelwert gelesen.

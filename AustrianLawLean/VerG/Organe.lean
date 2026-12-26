@@ -312,6 +312,13 @@ theorem vertreter_frist_grenzen :
     ohneVertreterAufzuloesen ⟨2026, 3, 6⟩ none ⟨2027, 3, 9⟩ = .ja := by
   decide +kernel
 
+/-- **Satz (§ 2 Abs 3, Karfreitag):** Entstehung am 26. März 2026, das Jahr endet am Karfreitag 2027. Ob er zählt, ist offen; die
+    Antwort bleibt offen, solange es darauf ankommt (Ostermontag ohne Bestellung; Bestellung am Ostermontag, später geprüft). -/
+theorem vertreter_frist_karfreitag :
+    ohneVertreterAufzuloesen ⟨2026, 3, 26⟩ none ⟨2027, 3, 29⟩ = .offen ∧
+    ohneVertreterAufzuloesen ⟨2026, 3, 26⟩ (some ⟨2027, 3, 29⟩) ⟨2027, 3, 31⟩ = .offen := by
+  decide +kernel
+
 /-- **Satz (§ 28 Abs 2, beide Grenztage und freier Tag):** Auflösung am 1. März 2027: rechtzeitig am 29. März (Ostermontag,
     daher erst recht am 30. März), verspätet am 31. März. Auflösung am 26. November 2027: Die vier Wochen enden am
     24. Dezember, einem Freitag; am Montag, dem 27. Dezember, ist offen, ob die Mitteilung noch rechtzeitig ist. -/

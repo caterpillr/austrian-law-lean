@@ -319,4 +319,11 @@ theorem beweislage_digital_grenzen :
     beweislageDigitalesElement (.fortlaufendBefristet 36) ⟨2027, 3, 13⟩ ⟨2030, 3, 14⟩ = .verbraucherBeweist := by
   decide +kernel
 
+/-- § 11 Abs 2 mit § 10 Abs 2 VGG: Bei Waren mit digitalen Elementen dauert der Zeitraum mindestens zwei Jahre, auch wenn die
+    fortlaufende Bereitstellung nur für zwölf Monate vereinbart ist. -/
+theorem beweislage_digital_mindestens_zwei_jahre :
+    beweislageDigitalesElement (.fortlaufendBefristet 12) ⟨2027, 3, 13⟩ ⟨2029, 3, 13⟩ = .unternehmerBeweistVertragsmaessigkeit ∧
+    beweislageDigitalesElement (.fortlaufendBefristet 12) ⟨2027, 3, 13⟩ ⟨2029, 3, 14⟩ = .verbraucherBeweist := by
+  decide +kernel
+
 end AustrianLawLean.VGG.Frist

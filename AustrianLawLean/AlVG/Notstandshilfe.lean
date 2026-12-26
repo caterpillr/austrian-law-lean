@@ -51,11 +51,11 @@ Eingabe aus dem früheren Arbeitslosengeld).
   (43,61 Euro), sind es 95 % von Grundbetrag und Ergänzungsbetrag; darüber 92 % des Grundbetrages, aber
   mindestens 95 % des Dreißigstels (41,43 Euro).
 * **Voraussetzungen (`notstandshilfe_braucht_alles`):** Ohne erschöpften Anspruch, ohne Verfügbarkeit,
-  ohne Notlage oder nach Fristablauf (60 Monate, verlängert um Zeiten nach § 15 und § 81 Abs 10) sind die
+  ohne Notlage oder nach Fristablauf (fünf Jahre, verlängert um Zeiten nach § 15 und § 81 Abs 10) sind die
   Voraussetzungen nicht erfüllt.
 
 **Annahmen:** (1) § 33 Abs 1 sagt „kann“; das Modell prüft nur die Voraussetzungen
-(`voraussetzungenErfuellt`), ob und wie die Behörde Ermessen übt, ist nicht abgefragt. (2) Verfügbarkeit
+(`voraussetzungenErfuellt`), ob und wie die Behörde Ermessen übt, ist nicht abgefragt. (2) Die fünf Jahre des § 33 Abs 4 rechnen in Kalendertagen; COVID-Sonderrecht ist nicht gerechnet. Verfügbarkeit
 und Notlage sind Parameter (unbestimmte Begriffe). (3) Beträge in Cent, kaufmännische Rundung wie bei
 `prozent`.
 

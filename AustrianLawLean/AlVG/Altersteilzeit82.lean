@@ -449,6 +449,12 @@ def erfuellungSchadetNicht (regelpensionsalterBinnenFuenfJahren : Bool) (laufzei
     if !bezug && nurErfuellung && Datum.le laufzeitBeginn tag && Datum.lt tag (Datum.plusMonate laufzeitBeginn (6 * n)) then some true else none
   | _ => none
 
+/-- § 82 Abs 8: Der Tag des Laufzeitbeginns gehört zum Zeitraum, der Tag davor nicht. -/
+theorem erfuellung_am_laufzeitbeginn :
+    erfuellungSchadetNicht true (d 2026 1 1) (d 2026 1 1) false true = some true ∧
+    erfuellungSchadetNicht true (d 2026 1 1) (d 2025 12 31) false true = none := by
+  decide +kernel
+
 /-- **Satz (Beispiele, beidseitig):** 31. 12. 2025 keine Aussage, 1. 1. 2026 788 Wochen; 31. 3. 2026 788, 1. 4. 2026 796; 31. 12. 2028 876, 1. 1. 2029 884; weit danach weiter 884. Satz 2: nur Erfüllung ohne Bezug und nur innerhalb der Höchstdauer (bei Laufzeit ab 1. 1. 2026 bis 30. 6. 2030, einem Sonntag; ab 1. 1. 2027 bis 31. 12. 2030; ab 1. 1. 2028 bis 30. 6. 2031). -/
 theorem wochen_beispiele :
     wochenErforderlich (d 2025 12 31) = none ∧ wochenErforderlich (d 2026 1 1) = some 788 ∧ wochenErforderlich (d 2026 3 31) = some 788 ∧ wochenErforderlich (d 2026 4 1) = some 796 ∧

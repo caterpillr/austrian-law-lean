@@ -28,7 +28,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 RIS Justiz, Abfrage „WGG §15d“ (2 Treffer, beide gelesen), „WGG §15e“ (0 Treffer):
-* **OGH RS0124635** (`ECLI:AT:OGH0002:2009:RS0124635`): »Nach dem eindeutigen Gesetzeswortlaut des § 18 Abs 3b WGG idF WRN 2002 liegt die „offenkundige Unangemessenheit" des Fixpreises in jedem Fall der Preisermittlung im Übersteigen des ortsüblichen Preises für gleichwertige freifinanzierte Objekte« (die Feststellung ist Eingabe; der Vergleich steht in `WGG.EndabrechnungEinwendungen`).
+* **OGH RS0124635** (`ECLI:AT:OGH0002:2009:RS0124635`): »Nach dem eindeutigen Gesetzeswortlaut des § 18 Abs 3b WGG idF WRN 2002 liegt die „offenkundige Unangemessenheit“ des Fixpreises in jedem Fall der Preisermittlung im Übersteigen des ortsüblichen Preises für gleichwertige freifinanzierte Objekte« (die Feststellung ist Eingabe; der Vergleich steht in `WGG.EndabrechnungEinwendungen`).
 * **OGH RS0131042** (`ECLI:AT:OGH0002:2016:RS0131042`): »Die vom Mieter oder sonstigen Nutzungsberechtigten auf seine Kosten durchgeführten werterhöhenden Investitionen sind vielmehr (nur) insofern relevant und zu bewerten, als sie nach den Vorgaben des § 20 Abs 5 WGG kaufpreismindernd zu berücksichtigen sind.« (Höhe nicht gerechnet).
 
 VwGH und VfGH nicht abgefragt.

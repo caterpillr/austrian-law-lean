@@ -434,4 +434,7 @@ example : preisbasisOk ⟨2026, 3, 13⟩ ⟨2027, 3, 13⟩ = true ∧ preisbasis
     preisbasisOk ⟨2026, 3, 13⟩ ⟨2027, 3, 15⟩ = false ∧ preisbasisOk ⟨2027, 3, 13⟩ ⟨2027, 3, 12⟩ = false ∧
     rueckerstattungVorBaubeginn 100000 350 2 = 107000 ∧ rueckerstattungVorBaubeginn 10000000 350 1 = 10350000 := by decide
 
+/-- § 17 Abs 6: Preisbasis und Abschluss am selben Tag sind zulässig. -/
+example : preisbasisOk ⟨2026, 3, 13⟩ ⟨2026, 3, 13⟩ = true := by decide
+
 end AustrianLawLean.WGG.Finanzierungsbeitrag

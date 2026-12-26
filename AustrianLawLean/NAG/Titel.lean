@@ -80,7 +80,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "NAG §11" --gericht Vwgh` (für die Kernbestimmung des Pakets, § 11, siehe
-`NAG/Voraussetzungen.lean`). Zu §§ 8, 20 und 24 keine eigene Abfrage; keine Rechtsprechung zitiert.
+`NAG/Voraussetzungen.lean`). Zu §§ 8, 20 und 24 keine eigene Abfrage. Zu § 19 Abs 7 (2 Treffer) und § 21a mit
+Suchwort `unmündig*` (3 Treffer) abgefragt (VwGH):
+* **VwGH 2009/22/0197** (`ECLI:AT:VWGH:2010:2009220197.X01`): »Nach dem eindeutigen Gesetzeswortlaut wird nur hinsichtlich der Fremden
+  selbst die "persönliche" Ausfolgung gefordert.« (`persoenlicheAusfolgung`: beim gesetzlichen Vertreter ist sie nicht persönlich.)
+* **VwGH Ra 2020/22/0018** (`ECLI:AT:VWGH:2021:RA2020220018.L01`): »Eine Verpflichtung zum Nachweis von Sprachkenntnissen für Unmündige
+  (§ 21a Abs. 4 Z 1 NAG 2005)« … »liegt nicht vor« (`unmuendigVomDeutschnachweisBefreit`).
 
 ## Befunde
 
@@ -103,7 +108,7 @@ Abgefragt: `ris.py judikatur "NAG §11" --gericht Vwgh` (für die Kernbestimmung
   24 aufeinander folgenden Monaten außerhalb des EWR; mehr Abwesenheit hilft nie
   (`abwesenheit_nie_besser`).
 
-**Annahmen:** (1) Regeldauern und Abwesenheiten sind ganze Monate; die sechs Monate des § 20 Abs 2 werden aus Daten
+**Annahmen:** (1) Regeldauern sind ganze Monate, Abwesenheiten vom EWR-Gebiet rechnen auf den Tag (`daueraufenthaltErloschen`); die sechs Monate des § 20 Abs 2 werden aus Daten
 gerechnet; bei Anträgen zählt die Lage des Antrags (`Lage`); die tagesgenaue Berechnung von „drei Monate vor Ablauf“ und „zwei Wochen nach Wegfall“ ist
 nicht modelliert. (2) Die Regeldauer nach § 20 Abs 1 und 1a wird nur für Titel angegeben, für die dieses
 Modul keine eigene Dauerregel kennt; Titel mit Sonderdauer (Blaue Karte EU, Forscher, Aufenthaltsbewilligung,

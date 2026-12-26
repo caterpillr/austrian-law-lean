@@ -548,6 +548,11 @@ theorem abschreibung_le (a : Nat) (art : Aufwand) (j : Nat) : abschreibung a art
         Nat.div_le_div_right (Nat.mul_le_mul_left _ (by omega))
     _ = a := Nat.mul_div_cancel _ hp
 
+/-- § 20 Abs 5: Eine Aufwendung am Tag der Beendigung liegt im Rückblickszeitraum, eine danach nicht. -/
+theorem aufwendung_am_beendigungstag :
+    inLetzten20Jahren ⟨2024, 3, 10⟩ ⟨2024, 3, 10⟩ = true ∧ inLetzten20Jahren ⟨2024, 3, 11⟩ ⟨2024, 3, 10⟩ = false := by
+  decide +kernel
+
 /-- Der Ersatz ist nie höher als der Aufwand. -/
 theorem ersatz_le (a : Nat) (art : Aufwand) (tag beendigung : Datum) : ersatz a art tag beendigung ≤ a := by
   unfold ersatz

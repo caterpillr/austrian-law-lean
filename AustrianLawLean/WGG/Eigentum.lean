@@ -145,7 +145,8 @@ Geschäftsräume; die Grenze von 40 m² nur für Wohnungen. Das ist eine Lesart;
 (5) Ein am 1. August 2019 geschlossener Vertrag gilt als „danach“ abgeschlossen (die Novelle gilt ab Tagesbeginn). Ein älterer Vertrag
 wird als am 1. August 2019 noch aufrecht behandelt. (6) Für ältere Verträge gelten Z 1 und Z 2 des § 15c lit a in heutiger Fassung
 (§ 39 Abs 37 Satz 3 nennt nur den Einleitungssatz). (7) Die Antragsfenster der Vorfassung verlangen die aufrechte Förderung, weil sie
-die Fälle des § 15c lit a meinen.
+die Fälle des § 15c lit a meinen. (8) Die Einwendungs- und die Erklärungsfrist (§ 15d Abs 2, § 15e Abs 3) rechnen in
+Kalendertagen (`fixpreis_fristen`); COVID-Sonderrecht (22. März bis 30. April 2020) ist nicht gerechnet.
 
 **Spannung zu § 39 Abs 21a:** Der Absatz nennt den Anspruch ‚gemäß § 15c lit. a Z 1‘, aber nicht, ob die übrigen Voraussetzungen des
 lit a (40 m², Förderung, 30 Jahre) auch für ihn gelten; Abs 21 verweist auf die §§ 15b bis f. Fehlt eine davon, ist das Ergebnis
@@ -747,6 +748,11 @@ theorem fixpreis_fristen :
     einwendungRechtzeitig ⟨2027, 3, 11⟩ ⟨2027, 9, 13⟩ = .ja ∧ einwendungRechtzeitig ⟨2027, 3, 11⟩ ⟨2027, 9, 14⟩ = .nein ∧
     erklaerungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 9, 10⟩ = .ja ∧ erklaerungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 9, 11⟩ = .nein ∧
     erklaerungRechtzeitig ⟨2027, 3, 11⟩ ⟨2027, 9, 13⟩ = .ja ∧ erklaerungRechtzeitig ⟨2027, 3, 11⟩ ⟨2027, 9, 14⟩ = .nein := by
+  decide +kernel
+
+/-- Endet eine der beiden Sechsmonatsfristen am Karfreitag (26. März 2027), ist der folgende Ostermontag offen. -/
+theorem fixpreis_fristen_karfreitag :
+    einwendungRechtzeitig ⟨2026, 9, 26⟩ ⟨2027, 3, 29⟩ = .offen ∧ erklaerungRechtzeitig ⟨2026, 9, 26⟩ ⟨2027, 3, 29⟩ = .offen := by
   decide +kernel
 
 /-- 60 vH von 1000 Euro nicht verbrauchter Beiträge sind 600 Euro. -/

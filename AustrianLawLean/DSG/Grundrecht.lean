@@ -816,6 +816,10 @@ theorem beschwerde_jahr_grenztage :
     beschwerdeRechtzeitig ⟨2027, 3, 11⟩ ⟨2027, 3, 11⟩ ⟨2028, 3, 14⟩ = some .nein := by
   decide +kernel
 
+/-- § 24 Abs 4 DSG: Kenntnis und Einbringung am Tag des Ereignisses sind eine mögliche Zeitfolge und rechtzeitig. -/
+theorem beschwerde_am_ereignistag : beschwerdeRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = some .ja := by
+  decide +kernel
+
 /-- § 24 Abs 7 und 8 DSG: Das Bundesverwaltungsgericht kann befasst werden, wenn sich die
     Datenschutzbehörde nicht mit der Beschwerde befasst oder die betroffene Person nicht innerhalb
     von drei Monaten über Stand oder Ergebnis informiert hat. `einbringung` ist der Tag der Beschwerde, `pruefTag` der
