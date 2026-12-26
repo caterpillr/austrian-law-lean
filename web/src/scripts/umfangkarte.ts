@@ -47,7 +47,7 @@ const farbe = (p: number) => {
   const t = Math.min(1, Math.sqrt(p));
   return 'rgb(' + Math.round(165 - 125 * t) + ',' + Math.round(214 - 94 * t) + ',' + Math.round(167 - 110 * t) + ')';
 };
-const fmt = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const fmt = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
 const kurz = (s: string, w: number, f: number) => { const n = Math.floor(w / (f * 0.56)); return n < 4 ? '' : s.length <= n ? s : s.slice(0, n - 1) + '…'; };
 const sum = (l: Gesetz[]) => l.reduce((a, g) => a + g[3], 0);
 const cov = (l: Gesetz[]) => l.reduce((a, g) => a + Math.min(g[4], g[3]), 0);
