@@ -37,7 +37,8 @@ ein Ende vor dem 1. 1. 2015 `none`. § 51 Abs 6 lautete in der Fassung bis 31. 7
 Abgefragt am 26. 12. 2026 (`ris.py judikatur`): Rechtssätze zu § 51 und § 56 (Justiz, Vwgh) kein Treffer; Entscheidungstexte mit den
 Suchworten ‚Oö. LVBG UND Abfertigung‘ sechs Treffer und ‚Oö. LVBG UND Verjährung‘ fünf.
 * OGH 9 ObA 94/16p, 18. 8. 2016 (ECLI:AT:OGH0002:2016:009OBA00094.16P.0818.000): Der Abfertigungsanspruch wird erst mit dem Ende des
-  Dienstverhältnisses fällig, die Sechsmonatsfrist beginnt dann. Darum ist `faellig` eine Eingabe, bei Abfertigung das Ende.
+  Dienstverhältnisses fällig, die Sechsmonatsfrist beginnt dann; eine Eigenkündigung aus wichtigem Grund steht ihr nicht entgegen
+  (RS0060132, RS0031717). Darum ist `faellig` eine Eingabe, bei Abfertigung das Ende.
 * OGH 9 ObA 13/21h, 29. 4. 2021 (ECLI:AT:OGH0002:2021:009OBA00013.21H.0429.000): zur früheren Fassung des § 51 Abs 6.
 * OGH 9 ObA 6/05f, 29. 6. 2005 (ECLI:AT:OGH0002:2005:009OBA00006.05F.0629.000): Bemessung nach dem letzten Bezug, auch bei
   nicht nur vorübergehender Teilzeit (zu § 56 Abs 9).
@@ -46,7 +47,8 @@ Suchworten ‚Oö. LVBG UND Abfertigung‘ sechs Treffer und ‚Oö. LVBG UND Ve
 
 ## Befunde
 
-* **Selbstkündigung schließt die Abfertigung nicht immer aus.** Abs 3 und 5 geben sie nach Eheschließung, Geburt, vor dem Ende
+* **Selbstkündigung schließt die Abfertigung nicht immer aus.** Aus wichtigem Grund wahrt sie den Anspruch (OGH 9 ObA 94/16p,
+  `eigenkuendigung_wichtiger_grund`); Abs 3 und 5 geben ihn nach Eheschließung, Geburt, vor dem Ende
   einer Karenz oder bei Pension (`selbstkuendigung_mit_kind`, `ohne_grund_keine`).
 * **Die Staffel ist eine Stufenfunktion** mit Sprüngen nach 3, 5, 10, 15, 20 und 25 Jahren (`monatsbezuege_stufen`).
 
@@ -63,7 +65,7 @@ Suchworten ‚Oö. LVBG UND Abfertigung‘ sechs Treffer und ‚Oö. LVBG UND Ve
 
 * § 56 Abs 2 Z 2 bis 8 Ausführungen: Welche Entlassungsgründe verschuldet sind, prüft das Modell nicht (Eingabe `verschuldet`).
 * § 56 Abs 4 Satz 3 und 4 (Vorrang zwischen zwei Anspruchsberechtigten), Abs 10 bis 18 außer der Wahl der Bezugsbasis (`bezugsbasis`)
-  und der Zurechnung (`zurechenbar`): Abs 13 letzter Teil (wer den Sterbekostenbeitrag bekommt) und Abs 17 und 18.
+  und der Zurechnung (`zurechenbar`): Abs 13 letzter Teil (wer den Sterbekostenbeitrag bekommt) Abs 17 (außer der Bezugsbasis) und Abs 18.
 * § 56a (Pensionskasse).
 * § 72 (Vertragslehrpersonen: `anspruch` gibt `none`); der Anwendungsbereich nach § 2 (ausgenommene Gruppen) ist vorausgesetzt.
 -/
@@ -109,8 +111,8 @@ def ausgeschlossen : EndeArt → Bool
   | .uebernahme => true
   | .tod => false
 
-/-- § 56 Abs 3: der Grund, aus dem trotz Selbstkündigung eine Abfertigung gebührt. Die Fristen stehen in `ehefrist`, `geburtsfrist`,
-    `karenzfrist` und `bildungskarenzfrist`; die Eingaben hier sagen, ob sie gewahrt sind. -/
+/-- § 56 Abs 3: der Grund, aus dem trotz Selbstkündigung eine Abfertigung gebührt. Die Fristen stehen für die Ehe in `ehefrist`, für die Karenz in
+    `karenzfrist`; die übrigen sind Eingabe; die Eingaben hier sagen, ob sie gewahrt sind. -/
 inductive Ausnahme where
   /-- Abs 3 Z 1: Kündigung innerhalb von sechs Monaten nach der Eheschließung. -/
   | eheschliessung (fristGewahrt : Bool) (schonFuerDieseEheBezogen : Bool)
@@ -135,13 +137,14 @@ def Ausnahme.greift : Ausnahme → Bool
 
 /-- § 56 Abs 3 Z 1: Kündigung innerhalb von sechs Monaten nach der Eheschließung; das Ende der Frist verschiebt sich (Art 5 EuFrÜb). -/
 def ehefrist (hochzeit kuendigung : Datum) (k : Fristkalender) : Wertung :=
-  (Regel.zivilrecht.ende k (hochzeit.plusMonate 6).toTag).rechtzeitig kuendigung.toTag
+  if Datum.lt kuendigung hochzeit = true then .nein
+  else (Regel.zivilrecht.ende k (hochzeit.plusMonate 6).toTag).rechtzeitig kuendigung.toTag
 
 /-- § 56 Abs 3 Z 3 und 4: spätestens zwei Monate vor Ablauf der Karenz (zurückberechnet, zwischen zwei Lesarten offen).
     `ablauf` ist der erste Tag nach dem letzten Karenztag, die Frist endet dann zwei Monate davor. -/
 def karenzfrist (ablauf kuendigung : Datum) (monate : Nat) (k : Fristkalender) : Wertung :=
-  let spaeter := ablauf.plusMonate (12 - monate)
-  (Fristfunktion.rueckwaerts.ende k (Datum.mk (spaeter.jahr - 1) spaeter.monat spaeter.tag).toTag).rechtzeitig kuendigung.toTag
+  let spaeter := (Datum.mk (ablauf.jahr - 1) ablauf.monat ablauf.tag).plusMonate (12 - monate)
+  (Fristfunktion.rueckwaerts.ende k spaeter.toTag).rechtzeitig kuendigung.toTag
 
 /-- § 56 Abs 3 Z 1 bis 6 mit Abs 4 Satz 6: Die Ausnahme zählt nicht, wenn beim Ausscheiden ein weiteres Dienstverhältnis zu einer
     inländischen Gebietskörperschaft besteht. @key 10000420/p56/abs4/satz6 -/
@@ -197,7 +200,8 @@ inductive Zahlung where
   | sterbekosten (cent : Nat)
   deriving DecidableEq, Repr
 
-/-- Eingaben der Abfertigung. `dauerMonate` enthält die zugerechneten Zeiten (`zurechenbar`); `bezugCent` ist der Monatsbezug samt
+/-- Eingaben der Abfertigung. `dauerMonate` enthält die zugerechneten Zeiten (`zurechenbar`), ohne die Dauer einer
+    Freistellung aus dem Zeitwertkonto (§ 25c Abs 7); `bezugCent` ist der Monatsbezug samt
     Kinderbeihilfe der richtigen Basis (`bezugsbasis`). -/
 structure Fall where
   /-- Beginn des Dienstverhältnisses. -/
@@ -218,11 +222,14 @@ structure Fall where
   abs5 : Option Alterslage
   /-- Besteht beim Ausscheiden ein weiteres Dienstverhältnis zu einer inländischen Gebietskörperschaft? -/
   weiteresDienstverhaeltnis : Bool
+  /-- OGH 9 ObA 94/16p (RS0060132, RS0031717): Ist aus der Selbstkündigung klar erkennbar, dass ein wichtiger Lösungsgrund in Anspruch
+      genommen wird, und liegt er vor? Dann steht sie der Abfertigung nicht entgegen. Nur bei `kuendigungSelbst` gelesen. -/
+  eigenkuendigungWichtig : Wertung
   /-- Vertragslehrperson: für sie ändert § 72 den § 56 (Unterrichtsperioden, andere Bemessung), das rechnet das Modell nicht. -/
   vertragslehrer : Bool
 
-/-- § 56 Abs 1 bis 5, 9 und 13: die Abfertigung. `none`: § 56 gilt nicht (Beginn ab 1. September 2003, dann § 55a, oder Ende vor dem
-    1. 1. 2015, ältere Fassung), Vertragslehrperson (§ 72) oder ein Fall des Abs 5 ist offen. @key 10000420/p56/abs1a @key 10000420/p56/abs13/satz1-2 -/
+/-- § 56 Abs 1 bis 5, 9 und 13: die Abfertigung. Der halbe Betrag des Sterbekostenbeitrags wird auf ganze Cent abgerundet (Lesart). `none`: § 56 gilt nicht (Beginn ab 1. September 2003, dann § 55a, oder Ende vor dem
+    1. 1. 2015, ältere Fassung), Vertragslehrperson (§ 72), oder ein Fall des Abs 5 oder der wichtige Grund der Selbstkündigung ist offen. @key 10000420/p56/abs1a @key 10000420/p56/abs13/satz1-2 -/
 def anspruch (f : Fall) : Option Zahlung :=
   if f.vertragslehrer = true ∨ ¬ Datum.lt f.beginn ⟨2003, 9, 1⟩ = true ∨ Datum.lt f.ende ⟨2015, 1, 1⟩ = true then none
   else if f.art = .tod then
@@ -231,12 +238,15 @@ def anspruch (f : Fall) : Option Zahlung :=
     let voll : Zahlung := if monatsbezuege f.dauerMonate = 0 then .keine else .abfertigung (monatsbezuege f.dauerMonate * f.bezugCent)
     if ausgeschlossen f.art = false then some voll
     else if f.art = .kuendigungSelbst ∧ ausnahmeGreift f.ausnahme f.weiteresDienstverhaeltnis = true then some voll
-    else match f.abs5 with
-      | none => some .keine
+    else if f.art = .kuendigungSelbst ∧ f.eigenkuendigungWichtig = .ja then some voll
+    else
+      let sonst : Option Zahlung := if f.art = .kuendigungSelbst ∧ f.eigenkuendigungWichtig = .offen then none else some .keine
+      match f.abs5 with
+      | none => sonst
       | some a =>
         match abs5Greift a f.art f.ununterbrochenMonate with
         | .ja => some voll
-        | .nein => some .keine
+        | .nein => sonst
         | .offen => none
 
 /-- § 56 Abs 10, 11, 15 und 16: welcher Monatsbezug die Grundlage ist. -/
@@ -246,8 +256,8 @@ inductive Bezugsfall where
   | elternteilzeitAndereBeendigung
   /-- Selbstkündigung während der Elternteilzeit (Abs 3 Z 5): Durchschnitt der letzten fünf Jahre ohne Karenz (Abs 11). -/
   | elternteilzeitSelbst
-  /-- Ende während oder mit Ablauf einer Bildungskarenz: letzter Monat davor (Abs 15; § 48a Abs 6 auch für die Bildungsteilzeit;
-      § 56 Abs 17: sinngemäß bei Familienhospiz nach § 47a Abs 1 Z 3). -/
+  /-- Ende während oder mit Ablauf einer Bildungskarenz: letzter Monat davor (Abs 15; § 48a Abs 4 auch für die Bildungsteilzeit;
+      § 56 Abs 17: sinngemäß bei Familienhospiz nach § 47a Abs 1 Z 2 oder 3). -/
   | bildungskarenz
   /-- Freistellung oder Teilzeit aus dem Zeitwertkonto: Ausmaß im Monat davor (§ 25c Abs 7). -/
   | zeitwertkonto
@@ -320,11 +330,11 @@ theorem monatsbezuege_monoton {a b : Nat} (h : a ≤ b) : monatsbezuege a ≤ mo
 
 example : monatsbezuege 40 ≤ monatsbezuege 200 := monatsbezuege_monoton (by omega)
 
-/-- Ein Musterfall: Dienstbeginn 2000, Ende 2026, 26 Jahre, Monatsbezug 3 000 Euro, Kündigung durch den Dienstgeber ohne Z 1, 3, 6. -/
+/-- Ein Musterfall: Dienstbeginn 2000, Ende 2026, 27 Jahre, Monatsbezug 3 000 Euro, Kündigung durch den Dienstgeber ohne Z 1, 3, 6. -/
 def muster : Fall :=
   { beginn := ⟨2000, 1, 1⟩, ende := ⟨2026, 12, 31⟩, art := .kuendigungDienstgeber false, dauerMonate := 324,
     ununterbrochenMonate := 324, bezugCent := 300000, ausnahme := none, abs5 := none, weiteresDienstverhaeltnis := false,
-    vertragslehrer := false }
+    eigenkuendigungWichtig := .nein, vertragslehrer := false }
 
 /-- § 56: die Grenzfälle am Stichtag 1. 9. 2003 und 1. 1. 2015, Zwölffaches, Selbstkündigung, Tod. -/
 theorem anspruch_beispiele :
@@ -362,15 +372,22 @@ theorem ausnahme_beispiele :
     (Ausnahme.karenz true false).greift = true ∧ (Ausnahme.karenz false false).greift = false ∧
     (Ausnahme.bildungskarenz true false).greift = true ∧ (Ausnahme.eheschliessung true false).greift = true := by decide
 
+/-- Eigenkündigung aus wichtigem Grund (OGH 9 ObA 94/16p): wahrt die Abfertigung; offen bleibt offen, außer eine Ausnahme des Abs 3 greift. -/
+theorem eigenkuendigung_wichtiger_grund :
+    anspruch { muster with art := .kuendigungSelbst, eigenkuendigungWichtig := .ja } = some (.abfertigung 3600000) ∧
+    anspruch { muster with art := .kuendigungSelbst, eigenkuendigungWichtig := .offen } = none ∧
+    anspruch { muster with art := .kuendigungSelbst, eigenkuendigungWichtig := .offen, ausnahme := some .teilzeit }
+      = some (.abfertigung 3600000) := by decide
+
 /-- § 56 Abs 2 bis 5: ohne Ausnahme und ohne Fall des Abs 5 gibt eine ausgeschlossene Beendigung nie eine Abfertigung. -/
 theorem ohne_grund_keine (f : Fall) (ha : ausgeschlossen f.art = true) (hb : f.ausnahme = none) (hc : f.abs5 = none)
-    (hv : f.vertragslehrer = false) (hd : Datum.lt f.beginn ⟨2003, 9, 1⟩ = true) (he : Datum.lt f.ende ⟨2015, 1, 1⟩ = false) : anspruch f = some .keine := by
+    (hw : f.eigenkuendigungWichtig = .nein) (hv : f.vertragslehrer = false) (hd : Datum.lt f.beginn ⟨2003, 9, 1⟩ = true) (he : Datum.lt f.ende ⟨2015, 1, 1⟩ = false) : anspruch f = some .keine := by
   have ht : f.art ≠ .tod := by
     intro h; rw [h] at ha; simp [ausgeschlossen] at ha
-  simp [anspruch, hv, hd, he, ht, ha, hb, hc, ausnahmeGreift]
+  simp [anspruch, hw, hv, hd, he, ht, ha, hb, hc, ausnahmeGreift]
 
 example : anspruch { muster with art := .uebernahme } = some .keine :=
-  ohne_grund_keine _ (by decide) rfl rfl rfl (by decide) (by decide)
+  ohne_grund_keine _ (by decide) rfl rfl rfl rfl (by decide) (by decide)
 
 /-- § 56 Abs 5 Z 1: Altersgrenze 60 für Frauen, am 60. Geburtstag offen, am Tag danach ja; zehn Jahre nötig. -/
 theorem abs5_alter_grenze :
@@ -398,6 +415,7 @@ theorem zurechenbar_liste :
 /-- § 56 Abs 3 Z 1: Hochzeit am 20. 5. 2026, sechs Monate enden am 20. 11. 2026 (Freitag). -/
 theorem ehefrist_grenze :
     ehefrist ⟨2026, 5, 20⟩ ⟨2026, 11, 20⟩ (argKalender .offen) = .ja ∧
+    ehefrist ⟨2026, 5, 20⟩ ⟨2026, 5, 19⟩ (argKalender .offen) = .nein ∧
     ehefrist ⟨2026, 5, 20⟩ ⟨2026, 11, 21⟩ (argKalender .offen) = .nein ∧
     ehefrist ⟨2026, 5, 28⟩ ⟨2026, 11, 30⟩ (argKalender .offen) = .ja := by decide +kernel
 
@@ -406,7 +424,8 @@ theorem ehefrist_grenze :
 theorem karenzfrist_grenze :
     karenzfrist ⟨2026, 7, 1⟩ ⟨2026, 4, 30⟩ 2 (argKalender .offen) = .ja ∧
     karenzfrist ⟨2026, 7, 1⟩ ⟨2026, 5, 1⟩ 2 (argKalender .offen) = .offen ∧
-    karenzfrist ⟨2026, 7, 1⟩ ⟨2026, 5, 4⟩ 2 (argKalender .offen) = .nein := by decide +kernel
+    karenzfrist ⟨2026, 7, 1⟩ ⟨2026, 5, 4⟩ 2 (argKalender .offen) = .nein ∧
+    karenzfrist ⟨2027, 4, 29⟩ ⟨2027, 3, 1⟩ 2 (argKalender .offen) = .nein := by decide +kernel
 
 /-- § 51 Abs 6 und 7: Zugang am 15. 1. 2026, sechs Monate später Mittwoch, 15. 7. 2026; später fällig beginnt ab Fälligkeit; die
     Entlassung ein Monat nach dem Ende; außergerichtlich genügt nicht; Zugang vor dem 1. 8. 2021 `none`. -/

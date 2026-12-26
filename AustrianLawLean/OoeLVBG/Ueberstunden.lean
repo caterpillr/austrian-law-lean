@@ -24,7 +24,7 @@ Zitate:
 ## Geltungsbeginn
 
 § 24 in der Fassung seit 1. 8. 2021. Die Fassungen von 2002, 2005 und 2009 sind nicht verglichen (die von 2019 kennt Abs 5 bis 5b nicht):
-die Funktionen nehmen einen Leistungstag und geben vor dem 1. 8. 2021 `none`. § 25 ist seit 1994 unverändert (Liste der Bestimmungen).
+die Funktionen mit einem Leistungstag geben vor dem 1. 8. 2021 `none`; die übrigen Rechenhilfen prüfen keinen Stichtag. § 25 ist seit 1994 unverändert (Liste der Bestimmungen).
 
 ## Rechtsprechung
 
@@ -35,8 +35,9 @@ Abgefragt am 26. 12. 2026 (`ris.py judikatur`): Rechtssätze zu § 24 (Justiz, V
 
 * **Sonntagsüberstunden werden nicht von selbst in Freizeit ausgeglichen.** Ohne Verlangen binnen vier Wochen sind sie abzugelten
   (Abs 5a Z 1), auf Verlangen 1:2 bis zur achten und 1:3 ab der neunten Stunde (`sonntag_grenze`).
-* **Teilzeit:** Zusätzliche Stunden bis zur vollen Wochendienstzeit sind 1:1 (werktags) oder 1:1,5 (sonn- und feiertags auf Verlangen)
-  auszugleichen; darüber gelten die Sätze der Vollzeit (`teilzeit_grenze`).
+* **Teilzeit:** Zusätzliche Stunden bis zur vollen Wochendienstzeit sind werktags 1:1 in Freizeit auszugleichen oder abzugelten, sonn-
+  und feiertags abzugelten oder auf Verlangen 1:1,5 auszugleichen; außerhalb des Normaldienstplans sind sie abzugelten, Freizeit nur
+  auf Antrag binnen einer Woche (Abs 4a, `ausserhalbNormaldienstplan`). Darüber gelten die Sätze der Vollzeit (`teilzeit_grenze`).
 
 ## Lesarten
 
@@ -120,11 +121,36 @@ def teilzeitFreizeitHalbeMinuten (wochenstunden vollzeit zusatzMinuten : Nat) : 
   let a := teilzeitAufteilung wochenstunden vollzeit zusatzMinuten
   2 * a.1 + 3 * a.2
 
-/-- § 24 Abs 5: die Reihenfolge des Ausgleichs, Stunden außerhalb der Nachtzeit (22 bis 6 Uhr) vor Nachtstunden. -/
-def ausgleichsreihenfolge (ausserNacht nacht : List Nat) : List Nat := ausserNacht ++ nacht
-
-/-- § 24 Abs 5: Gehört die Stunde (Beginn in Stunden 0 bis 23) zur Nachtzeit? -/
+/-- § 24 Abs 5 (Stunden außerhalb der Nachtzeit sind vor Nachtstunden auszugleichen): Gehört die Stunde (Beginn 0 bis 23) zur Nachtzeit? -/
 def nachtzeit (beginnStunde : Nat) : Bool := decide (22 ≤ beginnStunde ∨ beginnStunde < 6)
+
+/-- Die Art, in der zusätzliche Stunden außerhalb des Normaldienstplans abgegolten werden. -/
+inductive Ausgleich4a where
+  /-- Nach besoldungsrechtlichen Vorschriften. -/
+  | geld
+  /-- Durch Freizeit (auf Antrag). -/
+  | freizeit
+  deriving DecidableEq, Repr
+
+/-- § 24 Abs 4a: Teilzeit, Stunden außerhalb des Normaldienstplans oder Rahmens bis zur vollen Wochendienstzeit: Geld, außer die
+    Freizeit wird binnen einer Woche beantragt. `none`: Leistung vor dem 1. 8. 2021 oder die Verschiebung der Woche ist offen.
+    @key 10000420/p24/abs4a -/
+def ausserhalbNormaldienstplan (leistung : Datum) (antrag : Option Datum) (k : Fristkalender) : Option Ausgleich4a :=
+  if Datum.lt leistung fassung24 = true then none
+  else
+    match antrag with
+    | none => some .geld
+    | some a =>
+      match (Regel.zivilrecht.ende k (leistung.plusTage 7).toTag).rechtzeitig a.toTag with
+      | .ja => some .freizeit
+      | .nein => some .geld
+      | .offen => none
+
+/-- § 24 Abs 4a: Antrag am siebten Tag wirkt, am achten nicht. -/
+theorem ausserhalb_grenze :
+    ausserhalbNormaldienstplan ⟨2026, 3, 2⟩ none (argKalender .offen) = some .geld ∧
+    ausserhalbNormaldienstplan ⟨2026, 3, 2⟩ (some ⟨2026, 3, 9⟩) (argKalender .offen) = some .freizeit ∧
+    ausserhalbNormaldienstplan ⟨2026, 3, 2⟩ (some ⟨2026, 3, 10⟩) (argKalender .offen) = some .geld := by decide +kernel
 
 /-- § 24 Abs 5a Z 2 und 5b: Freizeit in halben Minuten für Sonn- und Feiertagsüberstunden auf Verlangen: 1:2 bis zur achten Stunde
     (480 Minuten), 1:3 ab der neunten; Teilzeit bis zur vollen Wochendienstzeit 1:1,5. -/
@@ -161,16 +187,20 @@ def monatsendeNach (d : Datum) (n : Nat) : Datum :=
   ⟨m.jahr, m.monat, Datum.tageImMonat m.jahr m.monat⟩
 
 /-- § 24 Abs 3 und 6: Endet die Mitteilung (nächster Monat) oder der Freizeitausgleich (sechster Monat) rechtzeitig? Die Frist kann mit
-    Zustimmung erstreckt werden (`erstrecktBis`). `none`: Leistung vor dem 1. 8. 2021. @key 10000420/p24/abs3 @key 10000420/p24/abs6 -/
+    Zustimmung erstreckt werden (`erstrecktBis`); eine Erstreckung verkürzt sie nie. `none`: Leistung vor dem 1. 8. 2021. @key 10000420/p24/abs3 @key 10000420/p24/abs6 -/
 def fristGewahrt (monate : Nat) (leistung tag : Datum) (erstrecktBis : Option Datum) (k : Fristkalender) : Option Wertung :=
   if Datum.lt leistung fassung24 = true then none
   else
-    let e := Regel.zivilrecht.ende k (erstrecktBis.getD (monatsendeNach leistung monate)).toTag
+    let gesetzlich := monatsendeNach leistung monate
+    let ende := match erstrecktBis with
+      | some b => if Datum.lt gesetzlich b = true then b else gesetzlich
+      | none => gesetzlich
+    let e := Regel.zivilrecht.ende k ende.toTag
     some (e.rechtzeitig tag.toTag)
 
 /-- § 24 Abs 3: Mitteilung der Abgeltungsart bis Ende des folgenden Monats. -/
-def mitteilungRechtzeitig (leistung mitteilung : Datum) (k : Fristkalender) : Option Wertung :=
-  fristGewahrt 1 leistung mitteilung none k
+def mitteilungRechtzeitig (leistung mitteilung : Datum) (erstrecktBis : Option Datum) (k : Fristkalender) : Option Wertung :=
+  fristGewahrt 1 leistung mitteilung erstrecktBis k
 
 /-- § 24 Abs 6: Freizeitausgleich bis Ende des sechsten folgenden Monats. -/
 def ausgleichRechtzeitig (leistung ausgleich : Datum) (erstrecktBis : Option Datum) (k : Fristkalender) : Option Wertung :=
@@ -263,17 +293,18 @@ theorem sonntag_beispiele :
     sonntag ⟨2026, 3, 1⟩ none false 60 (argKalender .offen) = some .geld ∧
     sonntag ⟨2021, 7, 25⟩ none false 60 (argKalender .offen) = none := by decide +kernel
 
-/-- § 24 Abs 5: Nachtzeit 22 bis 6 Uhr, außerhalb zuerst. -/
+/-- § 24 Abs 5: Nachtzeit 22 bis 6 Uhr. -/
 theorem nacht_grenzen :
-    nachtzeit 22 = true ∧ nachtzeit 5 = true ∧ nachtzeit 6 = false ∧ nachtzeit 21 = false ∧
-    ausgleichsreihenfolge [1, 2] [3] = [1, 2, 3] := by decide
+    nachtzeit 22 = true ∧ nachtzeit 5 = true ∧ nachtzeit 6 = false ∧ nachtzeit 21 = false := by decide
 
 /-- § 24 Abs 3 und 6: Leistung im März 2026: Mitteilung bis 30. 4. 2026 (Donnerstag), Ausgleich bis 30. 9. 2026 (Mittwoch); mit
     Erstreckung später. -/
 theorem fristen_beispiele :
     monatsendeNach ⟨2026, 3, 15⟩ 1 = ⟨2026, 4, 30⟩ ∧ monatsendeNach ⟨2026, 8, 31⟩ 6 = ⟨2027, 2, 28⟩ ∧
-    mitteilungRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 4, 30⟩ (argKalender .offen) = some .ja ∧
-    mitteilungRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 5, 1⟩ (argKalender .offen) = some .nein ∧
+    mitteilungRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 4, 30⟩ none (argKalender .offen) = some .ja ∧
+    mitteilungRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 5, 1⟩ none (argKalender .offen) = some .nein ∧
+    mitteilungRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 5, 29⟩ (some ⟨2026, 5, 29⟩) (argKalender .offen) = some .ja ∧
+    ausgleichRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 8, 1⟩ (some ⟨2026, 7, 1⟩) (argKalender .offen) = some .ja ∧
     ausgleichRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 9, 30⟩ none (argKalender .offen) = some .ja ∧
     ausgleichRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 10, 1⟩ none (argKalender .offen) = some .nein ∧
     ausgleichRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 10, 1⟩ (some ⟨2026, 10, 30⟩) (argKalender .offen) = some .ja := by decide +kernel
