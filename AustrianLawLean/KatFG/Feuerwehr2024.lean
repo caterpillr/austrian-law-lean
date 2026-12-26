@@ -48,8 +48,8 @@ Treffer, die drei Treffer des VwGH nennen § 5 nicht).
 
 * Die Rücklage: Der Wortlaut sagt, die Erhöhung komme „aus der Rücklage“ und „erforderlichenfalls“.
   Ob und wie die Rücklage die Erhöhung begrenzt, ist offen: § 5 Abs 4 lässt die Mittel aus § 3 Z 4
-  lit a und b für „die Leistungen gemäß den Abs. 2 bis 3“ zu, wenn die Rücklage erschöpft ist, und
-  die Rücklage dient auch den Schäden nach Abs 2. Abs 4 nimmt dabei die „Mittel zur Beseitigung und zur
+  lit a und b „für die Finanzierung der Leistungen gemäß den Abs. 2 bis 3“ zu, wenn die Rücklage erschöpft ist,
+  und die Rücklage dient auch den Schäden nach Abs 2. Abs 4 nimmt dabei die „Mittel zur Beseitigung und zur
   Vorbeugung von Hochwasser- und Lawinenschäden“ aus. Das Modell gibt den Fehlbetrag vor einer
   Begrenzung aus und sagt nichts zur Deckung.
 * Die frühere Grenze von 95 Millionen Euro (Jahre 2013 bis 2023, `NOR40216919`), die Kundmachung
