@@ -14,7 +14,7 @@ function eineStelle(x: number): string {
 
 /** 12345 → „12 345“ (`zahl` in tools/gesetze_seite.py). */
 export function zahl(n: number): string {
-  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
 }
 
 /** Anteil x von y in Prozent: ganze Zahl ab 10 %, sonst eine Stelle mit Komma (`prozent` in tools/gesetze_seite.py). „100 %“ steht nur bei
