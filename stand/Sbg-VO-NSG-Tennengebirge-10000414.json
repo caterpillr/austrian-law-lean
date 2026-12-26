@@ -1,0 +1,23 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000414",
+  "indizes": [
+    "8 Natur- und Tierschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. VO NSG Tennengebirge",
+      "gesetzesnummer": "10000414",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB12005190",
+      "hash": "sha256:4cf142ed820037c52ed8a061944e6bf0bcd2eef85de53b6a58cb59f8ee0659de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Beispiele.lean"
+      ],
+      "land": "Salzburg"
+    }
+  ]
+}

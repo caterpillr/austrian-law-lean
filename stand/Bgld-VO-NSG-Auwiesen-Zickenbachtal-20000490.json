@@ -1,0 +1,37 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20000490",
+  "indizes": [
+    "5500 Baumschutz, Landschaftsschutz, Naturschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. VO NSG Auwiesen-Zickenbachtal",
+      "gesetzesnummer": "20000490",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40006552",
+      "hash": "sha256:4ed4fe500eb4c1fbb480964195f3c9a137ececd6bafcb205234790854aa89111",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Beispiele.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. VO NSG Auwiesen-Zickenbachtal",
+      "gesetzesnummer": "20000490",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LBG40006554",
+      "hash": "sha256:be71610da1a14f48ba80be15625c98e89dab9a401b99271078d201d685557656",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Beispiele.lean"
+      ],
+      "land": "Burgenland"
+    }
+  ]
+}

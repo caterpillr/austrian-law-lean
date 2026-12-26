@@ -1,0 +1,23 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000060",
+  "indizes": [
+    "60 Naturschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. VO NSG Pesenbachtal",
+      "gesetzesnummer": "10000060",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO12000536",
+      "hash": "sha256:90dc0a8e47d6ca43237f71ef153904827bcdaa4970f3fcff4c61a9e29b3383f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Beispiele.lean"
+      ],
+      "land": "Oberösterreich"
+    }
+  ]
+}

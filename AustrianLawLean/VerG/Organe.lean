@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Fristende
+
 /-!
 # Verein: Entstehung, Haftung der Organwalter, Ende (§§ 2, 12, 13, 23, 24, 27, 28, 29 VerG 2002)
 
@@ -99,8 +101,12 @@ Abfragen (4. Dezember 2026): `ris.py judikatur "VerG 2002 §23"` und `"VerG §24
   ist; sonst endet die Rechtspersönlichkeit mit der Eintragung der Auflösung
   (`ohne_abwicklung_endet_mit_aufloesung`).
 
-**Annahmen:** Fristen in ganzen Wochen und Monaten („innerhalb eines Jahres“ heißt „höchstens 12 Monate“;
-„binnen vier Wochen“ heißt, nach vier ganzen Wochen ohne Erklärung entsteht der Verein).
+**Annahmen:** Die Entstehung nach §§ 2, 13 rechnet `entstanden` in ganzen Wochen (nach vier ganzen Wochen ohne
+Erklärung entsteht der Verein; tagesgenau in `VerG.Gruendung`). Das Jahr des § 2 Abs 3 (`ohneVertreterAufzuloesen`)
+und die vier Wochen des § 28 Abs 2 (`mitteilungRechtzeitig`) sind Kalenderrechnungen. Beide Fristen verlangen eine
+Handlung; der freie letzte Tag rückt (Art 5 EuFrÜb; VwGH 95/18/0786 zu materiellrechtlichen Fristen des
+Verwaltungsrechts, siehe `Grundlagen.Fristende`). COVID-Sonderrecht (22. März bis 30. April 2020) ist nicht
+berücksichtigt; für Fristen, die diesen Zeitraum berühren, gilt das Ergebnis nur unter Vorbehalt.
 
 ## Nicht modelliert
 
@@ -120,6 +126,10 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.VerG.Organe
 
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Regel argKalender rechtzeitigAvgOderArt5)
+
 /-- § 2 Abs 1 Satz 3, § 13: Der Verein entsteht mit Ablauf der Frist von vier Wochen (bei Verlängerung nach
     § 12 Abs 3 sechs Wochen) nach Einlangen der Errichtungsanzeige, wenn die Vereinsbehörde nicht die
     Gründung mit Bescheid nach § 12 Abs 1 untersagt hat, oder schon mit früherer Einladung durch Bescheid
@@ -136,10 +146,21 @@ def handelndeHaften (imNamenDesVereinsVorEntstehung : Bool) : Bool := imNamenDes
 def wirksamFuerVerein (vonGruendernOderBestelltenVertretern vereinEntstanden : Bool) : Bool :=
   vonGruendernOderBestelltenVertretern && vereinEntstanden
 
-/-- § 2 Abs 3 Satz 1: Hat der Verein nicht innerhalb eines Jahres ab seiner Entstehung (Monate seit der
-    Entstehung) organschaftliche Vertreter bestellt, ist er von der Vereinsbehörde aufzulösen. -/
-def ohneVertreterAufzuloesen (monateSeitEntstehung : Nat) (vertreterBestellt : Bool) : Bool :=
-  !vertreterBestellt && decide (12 < monateSeitEntstehung)
+/-- § 2 Abs 3 Satz 1: Hat der Verein nicht innerhalb eines Jahres ab seiner Entstehung organschaftliche Vertreter
+    bestellt, ist er von der Vereinsbehörde aufzulösen. `bestellt` ist der Tag der Bestellung (`none`: nicht bestellt),
+    `pruefTag` der Tag, an dem gefragt wird. Die Bestellung ist eine Handlung innerhalb der Frist; ein freier letzter
+    Tag rückt auf den nächsten Werktag (Art 5 EuFrÜb, § 903 Satz 3 ABGB, `Regel.zivilrecht`; Karfreitag bei offener
+    Notifikation `offen`). Die Verlängerung nach Abs 3 Satz 2 ist nicht modelliert. -/
+def ohneVertreterAufzuloesen (entstehung : Datum) (bestellt : Option Datum) (pruefTag : Datum) : Wertung :=
+  let ende := Regel.zivilrecht.ende (argKalender .offen) (Datum.plusJahre entstehung 1).toTag
+  let nochNichtVersaeumt := ende.rechtzeitig pruefTag.toTag
+  match bestellt with
+  | none => Wertung.nicht nochNichtVersaeumt
+  | some b =>
+    match ende.rechtzeitig b.toTag with
+    | .ja => .nein
+    | .offen => Wertung.und .offen (Wertung.nicht nochNichtVersaeumt)
+    | .nein => Wertung.nicht nochNichtVersaeumt
 
 /-- Warum ein Organwalter oder ein Mitglied einem Dritten persönlich haftet (§ 23 Satz 2). -/
 inductive Haftungsgrund where
@@ -195,9 +216,11 @@ def rechtspersoenlichkeitBesteht (aufloesungEingetragen abwicklungErforderlich b
   else if abwicklungErforderlich then !beendigungEingetragen
   else false
 
-/-- § 28 Abs 2: Die freiwillige Auflösung ist der Vereinsbehörde binnen vier Wochen nach der Auflösung
-    mitzuteilen. -/
-def mitteilungRechtzeitig (wochenSeitAufloesung : Nat) : Bool := decide (wochenSeitAufloesung ≤ 4)
+/-- § 28 Abs 2: Die freiwillige Auflösung ist der Vereinsbehörde binnen vier Wochen nach der Auflösung mitzuteilen.
+    Die Mitteilung ist eine Handlung innerhalb der Frist. Ob das Fristende an einem freien Tag nach § 33 Abs 2 AVG
+    oder nach Art 5 EuFrÜb rückt, ändert nur am 24. Dezember und Karfreitag etwas; dort `offen`. -/
+def mitteilungRechtzeitig (aufloesung mitteilung : Datum) : Wertung :=
+  rechtzeitigAvgOderArt5 (Datum.plusTage aufloesung 28) mitteilung
 
 /-- § 29 Abs 1: Behördliche Auflösung mit Bescheid, wenn die Voraussetzungen des Art 11 Abs 2 EMRK vorliegen
     und der Verein gegen Strafgesetze verstößt, seinen statutenmäßigen Wirkungskreis überschreitet oder
@@ -273,10 +296,37 @@ theorem ohne_abwicklung_endet_mit_aufloesung (b : Bool) :
 theorem entstehung_beispiele :
     entstanden 4 false false false = true ∧ entstanden 3 false false false = false ∧
     entstanden 4 true false false = false ∧ entstanden 6 true false false = true ∧
-    entstanden 1 false false true = true ∧ entstanden 8 false true false = false ∧
-    ohneVertreterAufzuloesen 13 false = true ∧ ohneVertreterAufzuloesen 12 false = false ∧
-    ohneVertreterAufzuloesen 30 true = false := by
+    entstanden 1 false false true = true ∧ entstanden 8 false true false = false := by
   decide
+
+/-- **Satz (§ 2 Abs 3, beide Grenztage und freier Tag):** Entstanden am 10. März 2026: Am 10. März 2027 ist noch nicht
+    aufzulösen, am 11. März 2027 schon; eine Bestellung am 10. März 2027 verhindert das, eine am 11. März nicht.
+    Entstanden am 6. März 2026, endet die Frist am Samstag, dem 6. März 2027: Am Montag, dem 8. März, ist noch nicht
+    aufzulösen, am 9. März schon. -/
+theorem vertreter_frist_grenzen :
+    ohneVertreterAufzuloesen ⟨2026, 3, 10⟩ none ⟨2027, 3, 10⟩ = .nein ∧
+    ohneVertreterAufzuloesen ⟨2026, 3, 10⟩ none ⟨2027, 3, 11⟩ = .ja ∧
+    ohneVertreterAufzuloesen ⟨2026, 3, 10⟩ (some ⟨2027, 3, 10⟩) ⟨2028, 1, 1⟩ = .nein ∧
+    ohneVertreterAufzuloesen ⟨2026, 3, 10⟩ (some ⟨2027, 3, 11⟩) ⟨2028, 1, 1⟩ = .ja ∧
+    ohneVertreterAufzuloesen ⟨2026, 3, 6⟩ none ⟨2027, 3, 8⟩ = .nein ∧
+    ohneVertreterAufzuloesen ⟨2026, 3, 6⟩ none ⟨2027, 3, 9⟩ = .ja := by
+  decide +kernel
+
+/-- **Satz (§ 2 Abs 3, Karfreitag):** Entstehung am 26. März 2026, das Jahr endet am Karfreitag 2027. Ob er zählt, ist offen; die
+    Antwort bleibt offen, solange es darauf ankommt (Ostermontag ohne Bestellung; Bestellung am Ostermontag, später geprüft). -/
+theorem vertreter_frist_karfreitag :
+    ohneVertreterAufzuloesen ⟨2026, 3, 26⟩ none ⟨2027, 3, 29⟩ = .offen ∧
+    ohneVertreterAufzuloesen ⟨2026, 3, 26⟩ (some ⟨2027, 3, 29⟩) ⟨2027, 3, 31⟩ = .offen := by
+  decide +kernel
+
+/-- **Satz (§ 28 Abs 2, beide Grenztage und freier Tag):** Auflösung am 1. März 2027: rechtzeitig am 29. März (Ostermontag,
+    daher erst recht am 30. März), verspätet am 31. März. Auflösung am 26. November 2027: Die vier Wochen enden am
+    24. Dezember, einem Freitag; am Montag, dem 27. Dezember, ist offen, ob die Mitteilung noch rechtzeitig ist. -/
+theorem mitteilung_grenzen :
+    mitteilungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ = .ja ∧ mitteilungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = .nein ∧
+    mitteilungRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 5, 31⟩ = .ja ∧ mitteilungRechtzeitig ⟨2027, 5, 3⟩ ⟨2027, 6, 1⟩ = .nein ∧
+    mitteilungRechtzeitig ⟨2027, 11, 26⟩ ⟨2027, 12, 27⟩ = .offen := by
+  decide +kernel
 
 /-- Beispiele für Haftung, Freistellung, Mitteilung und behördliche Auflösung (§§ 23, 24, 28, 29). -/
 theorem haftung_beispiele :
@@ -284,7 +334,6 @@ theorem haftung_beispiele :
     haftetDemVerein false true .grob false false = true ∧ haftetDemVerein false false .vorsatz false false = false ∧
     haftetDemVerein true true .keines false false = false ∧
     kannFreistellungVerlangen true .leicht = true ∧ kannFreistellungVerlangen false .leicht = false ∧
-    mitteilungRechtzeitig 4 = true ∧ mitteilungRechtzeitig 5 = false ∧
     behoerdlichAufloesbar true true false false = true ∧ behoerdlichAufloesbar true false false false = false ∧
     behoerdlichAufloesbar false true false false = false := by
   decide

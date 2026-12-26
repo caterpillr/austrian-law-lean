@@ -1,0 +1,23 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20001384",
+  "indizes": [
+    "60 Naturschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. VO Kalkalpen Managementplan",
+      "gesetzesnummer": "20001384",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LOO40026700",
+      "hash": "sha256:92eeb3e9eaecba18a4aaf5060a8e9e71a0ce8778090b138a92882fc9c875b624",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/Kalkalpen.lean"
+      ],
+      "land": "Oberösterreich"
+    }
+  ]
+}

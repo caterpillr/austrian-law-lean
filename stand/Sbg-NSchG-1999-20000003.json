@@ -72,7 +72,92 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/SbgNSchG/Baeume.lean"
+        "AustrianLawLean/SbgNSchG/Baeume.lean",
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. NSchG 1999",
+      "gesetzesnummer": "20000003",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LSB40028854",
+      "hash": "sha256:5138623062647e22fc4ec30e525686eabea85166c3d0afb26179f022c6dfe141",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. NSchG 1999",
+      "gesetzesnummer": "20000003",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LSB40028856",
+      "hash": "sha256:f957dac365a455aa4d532b06d9b1b489957c8e3d1889327426ba240bc6688318",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. NSchG 1999",
+      "gesetzesnummer": "20000003",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LSB40000136",
+      "hash": "sha256:c7be3f91b03e2fa88ca043d68487697978549586fa9fec40ba68ce728fdfe5f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. NSchG 1999",
+      "gesetzesnummer": "20000003",
+      "art": "§",
+      "nummer": "22a",
+      "dokumentnummer": "LSB40028858",
+      "hash": "sha256:2963411cb5366c127796112d90d35e4d8b740ec959ebbe2a6238b4aab6f199ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. NSchG 1999",
+      "gesetzesnummer": "20000003",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LSB40019212",
+      "hash": "sha256:5f3278136cf7adb977e02ed813e80876f89388622cfc78cf4292701fe7124a42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. NSchG 1999",
+      "gesetzesnummer": "20000003",
+      "art": "§",
+      "nummer": "23a",
+      "dokumentnummer": "LSB40028859",
+      "hash": "sha256:801be681e38b9b96928116fa948b69e6013e494b3487ce64df56382ea800de9a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
       ],
       "land": "Salzburg"
     }

@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Verbrauchergewährleistung: objektive Eigenschaften und Aktualisierungspflicht (§§ 6, 7 VGG)
@@ -314,11 +315,12 @@ def aktualisierungMonate (ware : Bool) : Bereitstellung → Option Nat
   | .fortlaufendBefristet n => some (if ware then max n 24 else n)
   | .fortlaufendUnbestimmt => none
 
-/-- Besteht die Aktualisierungspflicht noch `m` Monate nach Übergabe oder Bereitstellung? Das Ende der Frist gehört
-    noch dazu (Monatsrechnung nach § 902 Abs 2 ABGB). -/
-def aktualisierungspflichtNoch (ware : Bool) (b : Bereitstellung) (m : Nat) : Bool :=
+/-- Besteht die Aktualisierungspflicht noch am `tag`, gerechnet ab der `uebergabe` oder Bereitstellung? Das Ende der
+    Frist gehört noch dazu (Monatsrechnung nach § 902 Abs 2 ABGB); ein bloßer Zeitablauf rückt an einem freien Tag
+    nicht. -/
+def aktualisierungspflichtNoch (ware : Bool) (b : Bereitstellung) (uebergabe tag : AustrianLawLean.Grundlagen.Datum) : Bool :=
   match aktualisierungMonate ware b with
-  | some n => decide (m ≤ n)
+  | some n => AustrianLawLean.Grundlagen.Datum.le tag (AustrianLawLean.Grundlagen.Datum.plusMonate uebergabe n)
   | none => true
 
 /-- § 7 Abs 3: Haftet der Unternehmer für einen Mangel, der auf das Unterbleiben einer angebotenen Aktualisierung
@@ -562,11 +564,11 @@ example :
 /-- Aktualisierung: Ein Kopfhörer mit App (Cloud nur 12 Monate bereitzustellen) wird 24 Monate lang aktualisiert;
     ein Abo über 12 Monate 12 Monate; ein Abo ohne Ende ohne Grenze. -/
 theorem beispiele_aktualisierung :
-    aktualisierungspflichtNoch true (.fortlaufendBefristet 12) 24 = true ∧
-    aktualisierungspflichtNoch true (.fortlaufendBefristet 12) 25 = false ∧
-    aktualisierungspflichtNoch false (.fortlaufendBefristet 12) 13 = false ∧
-    aktualisierungspflichtNoch false .fortlaufendUnbestimmt 1000 = true ∧
-    aktualisierungspflichtNoch true (.einzeln 36) 36 = true ∧
+    aktualisierungspflichtNoch true (.fortlaufendBefristet 12) ⟨2027, 3, 10⟩ ⟨2029, 3, 10⟩ = true ∧
+    aktualisierungspflichtNoch true (.fortlaufendBefristet 12) ⟨2027, 3, 10⟩ ⟨2029, 3, 11⟩ = false ∧
+    aktualisierungspflichtNoch false (.fortlaufendBefristet 12) ⟨2027, 3, 10⟩ ⟨2028, 3, 11⟩ = false ∧
+    aktualisierungspflichtNoch false .fortlaufendUnbestimmt ⟨2027, 3, 10⟩ ⟨2090, 1, 1⟩ = true ∧
+    aktualisierungspflichtNoch true (.einzeln 36) ⟨2027, 3, 10⟩ ⟨2030, 3, 10⟩ = true ∧
     haftetFuerUnterlasseneAktualisierung true true false = false ∧
     haftetFuerUnterlasseneAktualisierung true true true = true := by
   decide

@@ -227,6 +227,27 @@
       "dateien": [
         "AustrianLawLean/NAG/Voraussetzungen.lean"
       ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2009220197_20100615X01@2026-12-26",
+        "JWR_2022220173_20221221L04@2026-12-26"
+      ],
+      "norm": "NAG 2005 §19",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NAG/Titel.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2020220018_20210310L01@2026-12-26"
+      ],
+      "norm": "NAG 2005 §21a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NAG/Titel.lean"
+      ]
     }
   ]
 }

@@ -1,4 +1,7 @@
 import AustrianLawLean.AlVG.Arbeitslosengeld
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Notstandshilfe: Voraussetzungen und Ausmaß (§§ 33, 36 AlVG)
@@ -48,11 +51,11 @@ Eingabe aus dem früheren Arbeitslosengeld).
   (43,61 Euro), sind es 95 % von Grundbetrag und Ergänzungsbetrag; darüber 92 % des Grundbetrages, aber
   mindestens 95 % des Dreißigstels (41,43 Euro).
 * **Voraussetzungen (`notstandshilfe_braucht_alles`):** Ohne erschöpften Anspruch, ohne Verfügbarkeit,
-  ohne Notlage oder nach Fristablauf (60 Monate, verlängert um Zeiten nach § 15 und § 81 Abs 10) sind die
+  ohne Notlage oder nach Fristablauf (fünf Jahre, verlängert um Zeiten nach § 15 und § 81 Abs 10) sind die
   Voraussetzungen nicht erfüllt.
 
 **Annahmen:** (1) § 33 Abs 1 sagt „kann“; das Modell prüft nur die Voraussetzungen
-(`voraussetzungenErfuellt`), ob und wie die Behörde Ermessen übt, ist nicht abgefragt. (2) Verfügbarkeit
+(`voraussetzungenErfuellt`), ob und wie die Behörde Ermessen übt, ist nicht abgefragt. (2) Die fünf Jahre des § 33 Abs 4 rechnen in Kalendertagen; COVID-Sonderrecht ist nicht gerechnet. Verfügbarkeit
 und Notlage sind Parameter (unbestimmte Begriffe). (3) Beträge in Cent, kaufmännische Rundung wie bei
 `prozent`.
 
@@ -71,13 +74,18 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.AlVG.Notstandshilfe
 
 open Arbeitslosengeld
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigAvgOderArt5)
 
 /-- Voraussetzungen des § 33 AlVG: Anspruch auf Arbeitslosengeld oder Übergangsgeld erschöpft (Abs 1),
     Verfügbarkeit für die Vermittlung (Abs 2), Notlage (Abs 2 und 3), Bewerbung innerhalb von fünf
-    Jahren (60 Monate) nach der Erschöpfung, verlängert um `verlaengerung` Monate (Abs 4). -/
-def voraussetzungenErfuellt (erschoepft verfuegbar notlage : Bool) (monateSeitErschoepfung
-    verlaengerung : Nat) : Bool :=
-  erschoepft && verfuegbar && notlage && decide (monateSeitErschoepfung ≤ 60 + verlaengerung)
+    Jahren nach der Erschöpfung, verlängert um `verlaengerungTage` Tage (Abs 4). Die Bewerbung ist eine Handlung; ein freier
+    letzter Tag rückt nach § 33 Abs 2 AVG wie nach Art 5 EuFrÜb (`rechtzeitigAvgOderArt5`). -/
+def voraussetzungenErfuellt (erschoepft verfuegbar notlage : Bool) (erschoepfungstag bewerbung : Datum)
+    (verlaengerungTage : Nat) : Wertung :=
+  Wertung.und (Wertung.ofBool (erschoepft && verfuegbar && notlage))
+    (rechtzeitigAvgOderArt5 (Datum.plusTage (Datum.plusJahre erschoepfungstag 5) verlaengerungTage) bewerbung)
 
 /-- Tägliche Notstandshilfe ohne Einkommensanrechnung in Cent (§ 36 Abs 1 AlVG). `grundbetrag` und
     `ergaenzung` sind die Bestandteile des gebührenden täglichen Arbeitslosengeldes, `richtsatz` der
@@ -125,15 +133,20 @@ theorem notstandshilfe_mit_familienzuschlag :
     ausmass ASVG.Beitragsgrundlage.richtsatzAlleinstehend2026 5000 0 9000 (some 3000) = 7200 := by
   decide
 
-/-- Befund: Ohne eine der Voraussetzungen oder nach Fristablauf gibt es keine Notstandshilfe; mit allen
-    ja (Frist 60 Monate, mit Verlängerung später). -/
+/-- Befund: Ohne eine der Voraussetzungen oder nach Fristablauf gibt es keine Notstandshilfe. Erschöpfung am 10. 3. 2027:
+    letzter Tag der Bewerbung ist der 10. 3. 2032; Erschöpfung am 13. 3. 2027: der 13. 3. 2032 ist ein Samstag, das Ende
+    rückt auf Montag, 15. 3. 2032; eine Verlängerung um 30 Tage schiebt das Ende um 30 Tage. -/
 theorem notstandshilfe_braucht_alles :
-    voraussetzungenErfuellt true true true 12 0 = true ∧
-    voraussetzungenErfuellt false true true 12 0 = false ∧
-    voraussetzungenErfuellt true false true 12 0 = false ∧
-    voraussetzungenErfuellt true true false 12 0 = false ∧
-    voraussetzungenErfuellt true true true 61 0 = false ∧
-    voraussetzungenErfuellt true true true 61 6 = true := by
-  decide
+    voraussetzungenErfuellt true true true ⟨2027, 3, 10⟩ ⟨2028, 3, 10⟩ 0 = .ja ∧
+    voraussetzungenErfuellt false true true ⟨2027, 3, 10⟩ ⟨2028, 3, 10⟩ 0 = .nein ∧
+    voraussetzungenErfuellt true false true ⟨2027, 3, 10⟩ ⟨2028, 3, 10⟩ 0 = .nein ∧
+    voraussetzungenErfuellt true true false ⟨2027, 3, 10⟩ ⟨2028, 3, 10⟩ 0 = .nein ∧
+    voraussetzungenErfuellt true true true ⟨2027, 3, 10⟩ ⟨2032, 3, 10⟩ 0 = .ja ∧
+    voraussetzungenErfuellt true true true ⟨2027, 3, 10⟩ ⟨2032, 3, 11⟩ 0 = .nein ∧
+    voraussetzungenErfuellt true true true ⟨2027, 3, 13⟩ ⟨2032, 3, 15⟩ 0 = .ja ∧
+    voraussetzungenErfuellt true true true ⟨2027, 3, 13⟩ ⟨2032, 3, 16⟩ 0 = .nein ∧
+    voraussetzungenErfuellt true true true ⟨2027, 3, 10⟩ ⟨2032, 4, 9⟩ 30 = .ja ∧
+    voraussetzungenErfuellt true true true ⟨2027, 3, 10⟩ ⟨2032, 4, 10⟩ 30 = .nein := by
+  decide +kernel
 
 end AustrianLawLean.AlVG.Notstandshilfe
