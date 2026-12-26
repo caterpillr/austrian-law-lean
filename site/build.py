@@ -1892,6 +1892,7 @@ FRAGEN_GRUPPE = {
     "LandesVeranstaltungenRest": 6,  # AustrianLawLean/Fragen/LandesVeranstaltungenRest.lean
     "SbgVeranstaltungsrecht": 6,  # AustrianLawLean/Fragen/SbgVeranstaltungsrecht.lean
     "VeranstaltungenTirolVorarlberg": 6,  # AustrianLawLean/Fragen/VeranstaltungenTirolVorarlberg.lean
+    "VeranstaltungTirolVbgVollzug": 6,  # AustrianLawLean/Fragen/VeranstaltungTirolVbgVollzug.lean
     "LandesProstitution": 7,  # AustrianLawLean/Fragen/LandesProstitution.lean
     "ProstitutionLaender": 7,  # AustrianLawLean/Fragen/ProstitutionLaender.lean
     "ProstitutionVerfahren": 7,  # AustrianLawLean/Fragen/ProstitutionVerfahren.lean

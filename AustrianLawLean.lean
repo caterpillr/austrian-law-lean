@@ -2248,6 +2248,7 @@ import AustrianLawLean.Fragen.VeranlagungAllaussagen
 import AustrianLawLean.Fragen.Veranstaltungen
 import AustrianLawLean.Fragen.VeranstaltungenTirolVorarlberg
 import AustrianLawLean.Fragen.VeranstaltungsBetrieb
+import AustrianLawLean.Fragen.VeranstaltungTirolVbgVollzug
 import AustrianLawLean.Fragen.Verband
 import AustrianLawLean.Fragen.Verbrechensopfer
 import AustrianLawLean.Fragen.VerbrechensopferAntrag
@@ -4619,10 +4620,13 @@ import AustrianLawLean.TirStrG.Enteignungsverfahren
 import AustrianLawLean.TirStrG.Pflichten
 import AustrianLawLean.TirStrG.Strafen
 import AustrianLawLean.TirVAG.Anmeldung
+import AustrianLawLean.TirVAG.Begriffe
 import AustrianLawLean.TirVAG.Betriebsanlage
 import AustrianLawLean.TirVAG.Filmalter
+import AustrianLawLean.TirVAG.Pflichten
 import AustrianLawLean.TirVAG.Untersagung
 import AustrianLawLean.TirVAG.Veranstalter
+import AustrianLawLean.TirVAG.Vollzug
 import AustrianLawLean.TirWFG.Beihilfe
 import AustrianLawLean.TirWFG.Eigentum
 import AustrianLawLean.TirWFG.Foerderungswerber
@@ -5067,6 +5071,7 @@ import AustrianLawLean.VbgStrG.Pflichten
 import AustrianLawLean.VbgStrG.Wegefreiheit
 import AustrianLawLean.VbgVAG.Bewilligung
 import AustrianLawLean.VbgVAG.Pflichten
+import AustrianLawLean.VbgVAG.Verfahren
 import AustrianLawLean.VbgVergNG.Gebuehren
 import AustrianLawLean.VbgVergNG.Nachpruefung
 import AustrianLawLean.VbgWBFG.Antragsberechtigung

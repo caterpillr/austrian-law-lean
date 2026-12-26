@@ -28,7 +28,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/VbgVAG/Bewilligung.lean"
+        "AustrianLawLean/VbgVAG/Bewilligung.lean",
+        "AustrianLawLean/VbgVAG/Verfahren.lean"
       ]
     },
     {
@@ -42,7 +43,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/VbgVAG/Bewilligung.lean"
+        "AustrianLawLean/VbgVAG/Bewilligung.lean",
+        "AustrianLawLean/VbgVAG/Verfahren.lean"
       ]
     },
     {
@@ -85,7 +87,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/VbgVAG/Bewilligung.lean"
+        "AustrianLawLean/VbgVAG/Bewilligung.lean",
+        "AustrianLawLean/VbgVAG/Verfahren.lean"
       ]
     },
     {
@@ -127,7 +130,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/VbgVAG/Pflichten.lean"
+        "AustrianLawLean/VbgVAG/Pflichten.lean",
+        "AustrianLawLean/VbgVAG/Verfahren.lean"
       ]
     },
     {
@@ -155,7 +159,60 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/VbgVAG/Pflichten.lean"
+        "AustrianLawLean/VbgVAG/Pflichten.lean",
+        "AustrianLawLean/VbgVAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "VG Vbg",
+      "gesetzesnummer": "20000253",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40003470",
+      "hash": "sha256:efaed2d5a0620c64a15176eb760664a759d480c1b5bfd853bd63bce69ba69097",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgVAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "VG Vbg",
+      "gesetzesnummer": "20000253",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40003476",
+      "hash": "sha256:6a947d635c23a754da37e1062faf128e0385384c87d7e8bd4eaa59a01c921e26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgVAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "VG Vbg",
+      "gesetzesnummer": "20000253",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LVB40032985",
+      "hash": "sha256:9626b0b1800272ba21d8e40cbffba92691d19a889ba8eb0031a0a04c46106185",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgVAG/Verfahren.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "VG Vbg §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VbgVAG/Verfahren.lean"
       ]
     }
   ]
