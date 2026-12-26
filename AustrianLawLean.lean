@@ -721,6 +721,7 @@ import AustrianLawLean.BgldFwG.Kosten
 import AustrianLawLean.BgldFwG.Mitglieder
 import AustrianLawLean.BgldGO.Gemeinderat
 import AustrianLawLean.BgldGO.Sitzung
+import AustrianLawLean.BgldGO.Volksrechte
 import AustrianLawLean.BgldGWO.Wahlrecht
 import AustrianLawLean.BgldGWO.Wahlvorschlag
 import AustrianLawLean.BgldJagdG.Jagdgebiet
@@ -1812,6 +1813,7 @@ import AustrianLawLean.Fragen.Gemeindegrundabgabe
 import AustrianLawLean.Fragen.Gemeinderat
 import AustrianLawLean.Fragen.GemeindeSitzung
 import AustrianLawLean.Fragen.GemeindeVertragsbedienstete
+import AustrianLawLean.Fragen.GemeindeVolksrechte
 import AustrianLawLean.Fragen.Gemeindewahl
 import AustrianLawLean.Fragen.GemischterZweck
 import AustrianLawLean.Fragen.Genossenschaften
@@ -3003,6 +3005,7 @@ import AustrianLawLean.KtnAG.Pruefung
 import AustrianLawLean.KtnAG.Sicherheitspruefung
 import AustrianLawLean.KtnAGO.Gemeinderat
 import AustrianLawLean.KtnAGO.Sitzung
+import AustrianLawLean.KtnAGO.Volksrechte
 import AustrianLawLean.KtnBiWG.Bienenstand
 import AustrianLawLean.KtnBiWG.Strafen
 import AustrianLawLean.KtnBiWG.Wanderung
@@ -3334,6 +3337,7 @@ import AustrianLawLean.NOeFwG.Mitglieder
 import AustrianLawLean.NOeFwG.Pflichten
 import AustrianLawLean.NOeGO.Gemeinderat
 import AustrianLawLean.NOeGO.Sitzung
+import AustrianLawLean.NOeGO.Volksrechte
 import AustrianLawLean.NoeGVG.Genehmigung
 import AustrianLawLean.NoeGVG.Verfahren
 import AustrianLawLean.NOeHHG.Fuehren
@@ -3413,6 +3417,7 @@ import AustrianLawLean.OoeFwG.Mitglieder
 import AustrianLawLean.OoeFwG.Pflichten
 import AustrianLawLean.OoeGO.Gemeinderat
 import AustrianLawLean.OoeGO.Sitzung
+import AustrianLawLean.OoeGO.Volksrechte
 import AustrianLawLean.OoeGVG.Genehmigung
 import AustrianLawLean.OoeGVG.Verfahren
 import AustrianLawLean.OoeHHG.Hundehaltung
@@ -3614,6 +3619,7 @@ import AustrianLawLean.SbgFwG.Kosten
 import AustrianLawLean.SbgFwG.Mitglieder
 import AustrianLawLean.SbgGO.Gemeinderat
 import AustrianLawLean.SbgGO.Sitzung
+import AustrianLawLean.SbgGO.Volksrechte
 import AustrianLawLean.SbgGVBG.Dienstverhaeltnis
 import AustrianLawLean.SbgGVBG.Ende
 import AustrianLawLean.SbgGVBG.Entgeltfortzahlung
@@ -4261,6 +4267,7 @@ import AustrianLawLean.TirFischG.Gastkarte
 import AustrianLawLean.TirFischG.Versagung
 import AustrianLawLean.TirGO.Gemeinderat
 import AustrianLawLean.TirGO.Sitzung
+import AustrianLawLean.TirGO.Volksrechte
 import AustrianLawLean.TirGSDG.Bestattung
 import AustrianLawLean.TirGVBG.Dienstverhaeltnis
 import AustrianLawLean.TirGVBG.Ende

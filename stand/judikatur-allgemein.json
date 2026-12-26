@@ -2079,6 +2079,38 @@
         "AustrianLawLean/HeimarbG/Tarif.lean",
         "AustrianLawLean/HeimarbG/Gesamtvertrag.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Nö GdO 1973 §16",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Nö GdO 1973 §63",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Nö GdO 1973 §16b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Tir GemeindeO 2001 §61",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/TirGO/Volksrechte.lean"
+      ]
     }
   ]
 }
