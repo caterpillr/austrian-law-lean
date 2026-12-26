@@ -1822,6 +1822,7 @@ FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "MitbestimmungImKonzern": 2,  # AustrianLawLean/Fragen/MitbestimmungImKonzern.lean (ArbVG §§ 244 bis 271)
     "BetriebsratInDerPraxis": 2,  # AustrianLawLean/Fragen/BetriebsratInDerPraxis.lean (§§ 43 bis 75 ArbVG)
+    "SeBetriebsrat": 2,  # AustrianLawLean/Fragen/SeBetriebsrat.lean
     "BetriebsratRechteUndAufsichtsrat": 2,  # AustrianLawLean/Fragen/BetriebsratRechteUndAufsichtsrat.lean (ArbVG §§ 89 bis 131)
     "SteuerbescheidAufheben": 5,  # AustrianLawLean/Fragen/SteuerbescheidAufheben.lean (BAO §§ 297 bis 324)
     "SteuerbescheidUndBuecher": 5,  # AustrianLawLean/Fragen/SteuerbescheidUndBuecher.lean (wie Abgabenverfahren)
@@ -1959,7 +1960,7 @@ FRAGEN_GRUPPE = {
     "Gesellschafterausschluss": 5,  # AustrianLawLean/Fragen/Gesellschafterausschluss.lean
     "Abgabenhaftung": 5,  # AustrianLawLean/Fragen/Abgabenhaftung.lean (BAO §§ 6 bis 41a: Haftung, Wohnsitz, Gemeinnützigkeit)
     "SteuerschuldUndRatenzahlung": 5,  # AustrianLawLean/Fragen/SteuerschuldUndRatenzahlung.lean (BAO §§ 205a bis 253)
-    "Umgruendung": 5, "Spaltung": 5, "Patientenrechte": 1, "Fremdenpolizei": 7, "Dienstnehmerhaftung": 2, "Unterbringung": 1, "Arzneimittel": 1, "Grundrechte": 7, "Immobiliengesellschaft": 5, "Privatstiftung": 5, "Insolvenz": 5, "Krankenstand": 2, "Miete": 3, "Betriebsrat": 2, "Betriebsratsschutz": 2, "Kuendigungsverfahren": 2, "Betriebsratswahl": 2, "Betriebsvereinbarung": 2, "Sterbeverfuegung": 1, "Gemeindewahl": 7,
+    "Umgruendung": 5, "Spaltung": 5, "Patientenrechte": 1, "Fremdenpolizei": 7, "Dienstnehmerhaftung": 2, "Unterbringung": 1, "Arzneimittel": 1, "Grundrechte": 7, "Immobiliengesellschaft": 5, "Privatstiftung": 5, "Insolvenz": 5, "Krankenstand": 2, "Miete": 3, "Betriebsrat": 2, "EuropaeischerBetriebsrat": 2, "Betriebsratsschutz": 2, "Kuendigungsverfahren": 2, "Betriebsratswahl": 2, "Betriebsvereinbarung": 2, "Sterbeverfuegung": 1, "Gemeindewahl": 7,
     "KleingartenAufkuendigung": 3,  # AustrianLawLean/Fragen/KleingartenAufkuendigung.lean
     "Firmenkrise": 5,  # AustrianLawLean/Fragen/Firmenkrise.lean
     "VersicherungFeuer": 4,  # AustrianLawLean/Fragen/VersicherungFeuer.lean
@@ -2021,6 +2022,7 @@ FRAGEN_GRUPPE = {
     "ZivildienstBezuege": 7,  # AustrianLawLean/Fragen/ZivildienstBezuege.lean
     "FamilienzeitbonusPersonen": 1,  # AustrianLawLean/Fragen/FamilienzeitbonusPersonen.lean
     "SteuererklaerungUndBetriebspruefung": 5,  # AustrianLawLean/Fragen/SteuererklaerungUndBetriebspruefung.lean
+    "TendenzbetriebUndSchlichtung": 2,
 }
 
 

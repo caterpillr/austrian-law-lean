@@ -53,6 +53,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/AVG/Fristen.lean",
+        "AustrianLawLean/ArbVG/EuropaSchluss202.lean",
         "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
         "AustrianLawLean/ArbVG/KuendigungsverfahrenAllaussagen.lean",
         "AustrianLawLean/Befunde/Register.lean",
