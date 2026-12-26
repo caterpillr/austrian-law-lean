@@ -270,7 +270,7 @@ example : angehoerig ⟨2026, 1, 1⟩ .lebensgefaehrte = some false := lebensgef
 
 /-- § 10 Abs 4: Landwirt, wenn er bewirtschaftet und zur Gänze, vorwiegend oder doch zu einem Teil davon lebt, oder nach
     dem Erwerb in gleicher Weise tätig sein will und die Fähigkeiten durch praktische Tätigkeit oder fachliche Ausbildung
-    hat. -/
+    hat (`taetigkeit`, `ausbildung`: sie vermittelt die nötigen Fähigkeiten). -/
 def landwirt (stichtag : Datum) (bewirtschaftet zumTeil will taetigkeit ausbildung : Wertung) : Option Wertung :=
   if Datum.lt stichtag paragraph10Ab then none
   else some (Wertung.oder (Wertung.und bewirtschaftet zumTeil)
@@ -310,23 +310,27 @@ def litL (stichtag : Datum) (noetigUndGeeignet angebotErfuellt besserAlsVorgeseh
   if Datum.lt stichtag paragraph10Ab then none
   else some (Wertung.und noetigUndGeeignet (Wertung.und angebotErfuellt besserAlsVorgesehen))
 
-/-- § 10 Abs 2 lit b: kein Landwirt, es sei denn, bei Beurteilung nach lit l liegt kein Versagungsgrund vor. -/
-def versagungLitB (stichtag : Datum) (istLandwirt noetigUndGeeignet angebotErfuellt besserAlsVorgesehen : Wertung) :
+/-- § 10 Abs 2 lit b: kein Landwirt, es sei denn, bei Beurteilung nach lit l liegt kein Versagungsgrund vor. `abbauZweck`: Das Grundstück soll nur
+    vorübergehend bergbaulichen Zwecken oder dem Abbau von Sand oder Schotter dienen oder ist dafür erforderlich; dann liegt
+    nach § 10 Abs 1 Satz 2 jedenfalls kein Widerspruch vor. -/
+def versagungLitB (stichtag : Datum) (istLandwirt noetigUndGeeignet angebotErfuellt besserAlsVorgesehen abbauZweck : Wertung) :
     Option Wertung :=
-  (litL stichtag noetigUndGeeignet angebotErfuellt besserAlsVorgesehen).map (Wertung.und (Wertung.nicht istLandwirt))
+  (litL stichtag noetigUndGeeignet angebotErfuellt besserAlsVorgesehen).map
+    (fun l => Wertung.und (Wertung.nicht abbauZweck) (Wertung.und (Wertung.nicht istLandwirt) l))
 
 /-- Ohne bereiten Nachbarbetrieb wird auch ein Nichtlandwirt nicht nach lit b abgewiesen. -/
-theorem ohne_angebot_kein_litB (stichtag : Datum) (l n b : Wertung) (ht : Datum.lt stichtag paragraph10Ab = false) :
-    versagungLitB stichtag l n .nein b = some .nein := by
+theorem ohne_angebot_kein_litB (stichtag : Datum) (l n b z : Wertung) (ht : Datum.lt stichtag paragraph10Ab = false) :
+    versagungLitB stichtag l n .nein b z = some .nein := by
   unfold versagungLitB litL
   simp [ht]
-  cases l <;> cases n <;> cases b <;> rfl
+  cases l <;> cases n <;> cases b <;> cases z <;> rfl
 
-example : versagungLitB ⟨2026, 1, 1⟩ .nein .ja .ja .ja = some .ja := by decide
-example : versagungLitB ⟨2026, 1, 1⟩ .ja .ja .ja .ja = some .nein := by decide
-example : versagungLitB ⟨2026, 1, 1⟩ .nein .ja .nein .ja = some .nein := ohne_angebot_kein_litB _ _ _ _ (by decide)
-example : versagungLitB ⟨2026, 1, 1⟩ .offen .ja .ja .ja = some .offen := by decide
-example : versagungLitB ⟨2012, 8, 31⟩ .nein .ja .ja .ja = none := by decide
+example : versagungLitB ⟨2026, 1, 1⟩ .nein .ja .ja .ja .nein = some .ja := by decide
+example : versagungLitB ⟨2026, 1, 1⟩ .ja .ja .ja .ja .nein = some .nein := by decide
+example : versagungLitB ⟨2026, 1, 1⟩ .nein .ja .nein .ja .nein = some .nein := ohne_angebot_kein_litB _ _ _ _ _ (by decide)
+example : versagungLitB ⟨2026, 1, 1⟩ .offen .ja .ja .ja .nein = some .offen := by decide
+example : versagungLitB ⟨2026, 1, 1⟩ .nein .ja .ja .ja .ja = some .nein := by decide
+example : versagungLitB ⟨2012, 8, 31⟩ .nein .ja .ja .ja .nein = none := by decide
 example : litL ⟨2026, 1, 1⟩ .ja .ja .offen = some .offen := by decide
 
 end AustrianLawLean.KGVG.Erwerber

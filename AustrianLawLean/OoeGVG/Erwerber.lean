@@ -82,7 +82,8 @@ Rechtserwerbe aus, deren Titel vor dem 1. Dezember 1994 entstanden ist.
 das Kaufanbot nach Abs 3 (Abs 1) und der Schlusssatz über verspätete Anbote sprechen für die Gegenlesart. Ohne ein
 rechtzeitiges Anbot dieser Person sagt das Modell deshalb `offen`. (2) Die Bekanntmachungsfrist von einem Monat rechnet das Modell ab dem Tag der
 Bekanntmachung bis zum Tag gleicher Zahl im Folgemonat (§ 32 Abs 2 AVG, nach § 31 Abs 1 Oö. GVG anzuwenden) und mit den Verschiebungen aus
-`Grundlagen.GrundverkehrFrist.antragsfrist`; ob ein Kaufanbot ein Antrag bei der Behörde ist, sagt der Text nicht.
+`Grundlagen.GrundverkehrFrist.antragsfrist`; ob ein Kaufanbot ein Antrag bei der Behörde ist, sagt der Text nicht. Ist es eines, zählt der Postlauf nicht mit (§ 33 Abs 3
+AVG); wer `eingang` setzt, wendet diese Lesart an oder lässt die Rechtzeitigkeit offen.
 (3) Die 5.000 m² sind das Gesamtausmaß der Flächen, die derselbe Erwerber in diesem Rechtsgeschäft erwirbt; ob frühere
 Erwerbe zusammenzurechnen sind, sagt der Text nicht.
 
@@ -262,8 +263,8 @@ structure Erwerb5 where
   flaecheM2 : Nat
   /-- § 5 Abs 5 Z 1: Erwerb durch nahe Angehörige. -/
   naheAngehoerige : Bool
-  /-- § 5 Abs 5 Z 2: Selbstbewirtschaftung durch den Eigentümer voraussichtlich mindestens zehn Jahre wegen unauflösbarer
-      Rechte Dritter unmöglich. -/
+  /-- § 5 Abs 5 Z 2: Selbstbewirtschaftung durch den Eigentümer an landwirtschaftlichen Grundstücken voraussichtlich
+      mindestens zehn Jahre wegen unauflösbarer Rechte Dritter unmöglich. -/
   zehnJahreRechteDritter : Bool
   /-- § 5 Abs 5 Z 3: Erwerb auf Grund einer Zwangsversteigerung. -/
   zwangsversteigerung : Bool
@@ -306,7 +307,7 @@ structure Anbot where
   alleFlaechen : Bool
   /-- Angebotener Preis in Cent. -/
   preisCent : Nat
-  /-- Tag der Vorlage bei der Behörde. -/
+  /-- Tag der Vorlage bei der Behörde; bei Versendung mit der Post nach Lesart (2) der Tag der Übergabe an die Post. -/
   eingang : Datum
   /-- § 5 Abs 4: mindestens bis einen Monat nach Rechtskraft verbindlich (`bindungGenuegt`). -/
   bindungGenuegend : Bool
@@ -325,12 +326,13 @@ def anbotTaugt (bekanntmachung : Datum) (ortsueblichCent : Nat) (a : Anbot) : We
 def aufstockerTaugt (selbstGlaubhaft benoetigtAufstockung erwerbsfaehig : Wertung) : Wertung :=
   Wertung.und selbstGlaubhaft (Wertung.und benoetigtAufstockung erwerbsfaehig)
 
-/-- § 5 Abs 3: Ist der Erwerb (nach Abs 1) zu untersagen? `abs2Fall` sagt, ob über ihn schon nach Abs 2 Satz 1 zu
+/-- § 5 Abs 3: Ist der Erwerb (nach Abs 1) zu untersagen? `abs1Fall`: Es ist ein Fall, in dem nach Abs 1 bekanntzumachen war
+    (mehr als 5.000 m², keine Selbstbewirtschaftung, keine Ausnahme nach Abs 5; `bekanntmachungNoetig`). `abs2Fall` sagt, ob über ihn schon nach Abs 2 Satz 1 zu
     entscheiden ist (Versagung nach § 4 Abs 6 oder Genehmigung nach § 4 Abs 5 anzunehmen): Dann gilt Abs 3 nicht.
     `aufstockerAnbot`: die Person nach Z 1 hat selbst rechtzeitig ein Kaufanbot gelegt. Z 1 verlangt keines, der Hinweis
     in Abs 1 und der Schlusssatz des Abs 3 lassen aber auch die Gegenlesart zu: ohne Anbot `offen`. `anbot := none` heißt:
     kein Anbot des Fonds. `none` vor dem 19. Juli 2024. -/
-def untersagenAbs3 (stichtag : Datum) (abs2Fall : Wertung) (aufstocker : Wertung) (aufstockerAnbot : Bool)
+def untersagenAbs3 (stichtag : Datum) (abs1Fall abs2Fall : Wertung) (aufstocker : Wertung) (aufstockerAnbot : Bool)
     (bekanntmachung : Datum) (ortsueblichCent : Nat) (anbot : Option Anbot) : Option Wertung :=
   if Datum.lt stichtag paragraph5Ab then none
   else
@@ -338,13 +340,13 @@ def untersagenAbs3 (stichtag : Datum) (abs2Fall : Wertung) (aufstocker : Wertung
     let fonds := match anbot with
       | none => Wertung.nein
       | some a => anbotTaugt bekanntmachung ortsueblichCent a
-    some (Wertung.und (Wertung.nicht abs2Fall) (Wertung.oder z1 fonds))
+    some (Wertung.und abs1Fall (Wertung.und (Wertung.nicht abs2Fall) (Wertung.oder z1 fonds)))
 
 /-- Ein Anbot nach Fristende zählt nicht: Ohne Person zur Aufstockung wird dann nicht nach Abs 3 untersagt. -/
 theorem verspaetetes_anbot_zaehlt_nicht (stichtag bek : Datum) (abs2 : Wertung) (n : Bool) (p : Nat) (a : Anbot)
     (ht : Datum.lt stichtag paragraph5Ab = false)
     (h : GrundverkehrFrist.antragsfrist bek (fristEnde bek) a.eingang = .nein) :
-    untersagenAbs3 stichtag abs2 .nein n bek p (some a) = some .nein := by
+    untersagenAbs3 stichtag .ja abs2 .nein n bek p (some a) = some .nein := by
   have hz : anbotTaugt bek p a = .nein := by
     unfold anbotTaugt
     rw [h]
@@ -369,22 +371,24 @@ example : anbotTaugt ⟨2026, 3, 2⟩ 30000000 { musterAnbot ⟨2026, 4, 1⟩ wi
   decide +kernel
 example : anbotTaugt ⟨2026, 3, 2⟩ 30000000 { musterAnbot ⟨2026, 4, 1⟩ with inAufgabenerfuellung := .offen } = .offen := by
   decide +kernel
-example : untersagenAbs3 ⟨2026, 3, 2⟩ .nein .nein false ⟨2026, 3, 2⟩ 30000000 (some (musterAnbot ⟨2026, 5, 4⟩)) =
+example : untersagenAbs3 ⟨2026, 3, 2⟩ .ja .nein .nein false ⟨2026, 3, 2⟩ 30000000 (some (musterAnbot ⟨2026, 5, 4⟩)) =
     some .nein := verspaetetes_anbot_zaehlt_nicht _ _ _ _ _ _ (by decide) (by decide +kernel)
-example : untersagenAbs3 ⟨2026, 3, 2⟩ .nein .nein false ⟨2026, 3, 2⟩ 30000000 (some (musterAnbot ⟨2026, 4, 1⟩)) =
+example : untersagenAbs3 ⟨2026, 3, 2⟩ .ja .nein .nein false ⟨2026, 3, 2⟩ 30000000 (some (musterAnbot ⟨2026, 4, 1⟩)) =
     some .ja := by decide +kernel
-example : untersagenAbs3 ⟨2026, 3, 2⟩ .nein .nein false ⟨2026, 3, 2⟩ 30000001 (some (musterAnbot ⟨2026, 4, 1⟩)) =
+example : untersagenAbs3 ⟨2026, 3, 2⟩ .ja .nein .nein false ⟨2026, 3, 2⟩ 30000001 (some (musterAnbot ⟨2026, 4, 1⟩)) =
     some .nein := by decide +kernel
-example : untersagenAbs3 ⟨2026, 3, 2⟩ .nein (aufstockerTaugt .ja .ja .ja) true ⟨2026, 3, 2⟩ 1 none = some .ja := by decide
+example : untersagenAbs3 ⟨2026, 3, 2⟩ .ja .nein (aufstockerTaugt .ja .ja .ja) true ⟨2026, 3, 2⟩ 1 none = some .ja := by decide
 /-- Die beiden Lesarten zu Z 1: ohne eigenes Anbot `offen`, mit Anbot `ja`. -/
-example : untersagenAbs3 ⟨2026, 3, 2⟩ .nein (aufstockerTaugt .ja .ja .ja) false ⟨2026, 3, 2⟩ 1 none = some .offen := by
+example : untersagenAbs3 ⟨2026, 3, 2⟩ .ja .nein (aufstockerTaugt .ja .ja .ja) false ⟨2026, 3, 2⟩ 1 none = some .offen := by
   decide
-example : untersagenAbs3 ⟨2026, 3, 2⟩ .nein (aufstockerTaugt .ja .ja .nein) true ⟨2026, 3, 2⟩ 1 none = some .nein := by
+example : untersagenAbs3 ⟨2026, 3, 2⟩ .ja .nein (aufstockerTaugt .ja .ja .nein) true ⟨2026, 3, 2⟩ 1 none = some .nein := by
   decide
-example : untersagenAbs3 ⟨2026, 3, 2⟩ .ja (aufstockerTaugt .ja .ja .ja) true ⟨2026, 3, 2⟩ 1 none = some .nein := by decide
-example : untersagenAbs3 ⟨2026, 3, 2⟩ .offen (aufstockerTaugt .ja .ja .ja) true ⟨2026, 3, 2⟩ 1 none = some .offen := by
+example : untersagenAbs3 ⟨2026, 3, 2⟩ .ja .ja (aufstockerTaugt .ja .ja .ja) true ⟨2026, 3, 2⟩ 1 none = some .nein := by decide
+example : untersagenAbs3 ⟨2026, 3, 2⟩ .ja .offen (aufstockerTaugt .ja .ja .ja) true ⟨2026, 3, 2⟩ 1 none = some .offen := by
   decide
-example : untersagenAbs3 ⟨2024, 7, 18⟩ .nein .ja true ⟨2024, 7, 18⟩ 1 none = none := by decide
+example : untersagenAbs3 ⟨2026, 3, 2⟩ .nein .nein (aufstockerTaugt .ja .ja .ja) true ⟨2026, 3, 2⟩ 1 none = some .nein := by
+  decide
+example : untersagenAbs3 ⟨2024, 7, 18⟩ .ja .nein .ja true ⟨2024, 7, 18⟩ 1 none = none := by decide
 example : bindungGenuegt ⟨2026, 10, 1⟩ ⟨2026, 9, 1⟩ = true := by decide
 example : bindungGenuegt ⟨2026, 9, 30⟩ ⟨2026, 9, 1⟩ = false := by decide
 

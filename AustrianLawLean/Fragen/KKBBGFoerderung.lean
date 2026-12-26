@@ -27,7 +27,7 @@ theorem frage_anmeldung_nach_dem_fuenfzehnten :
   decide
 
 open AustrianLawLean.KKBBG.Foerderung in
-/-- **Frage:** Zählt für den Ersatz, ob ein Kind im Kindergarten lange Tage hat, wenn es nur 19 Stunden in der Woche
+/-- **Frage (Kärnten):** Zählt für den Ersatz, ob ein Kind im Kindergarten lange Tage hat, wenn es nur 19 Stunden in der Woche
     angemeldet ist?
     **Antwort:** Nein. Unter 20 Wochenstunden ist es in beiden Fällen die Hälfte des Betrags für höchstens sechs Stunden
     täglich. -/
@@ -36,7 +36,7 @@ theorem frage_neunzehn_stunden (a b : Bool) :
   unter_zwanzig_ohne_tagesdauer .kindergarten 19 (by omega) a b
 
 open AustrianLawLean.KKBBG.Foerderung in
-/-- **Frage:** Gibt es im Pflichtjahr die 85 Euro nach § 42b zusätzlich zum Elternbeitragsersatz nach § 37?
+/-- **Frage (Kärnten):** Gibt es im Pflichtjahr die 85 Euro nach § 42b zusätzlich zum Elternbeitragsersatz nach § 37?
     **Antwort:** Nein, wenn eine Förderung nach § 37 bezogen wird. -/
 theorem frage_pflichtjahr_neben_37 : pflichtjahrErsatz ⟨2027, 3, 1⟩ true true 3 false = some 0 := by
   decide
@@ -44,19 +44,19 @@ theorem frage_pflichtjahr_neben_37 : pflichtjahrErsatz ⟨2027, 3, 1⟩ true tru
 /-! ## Landeszuschuss und Bonus -/
 
 open AustrianLawLean.KKBBG.Foerderung in
-/-- **Frage:** Bringt eine Kindergartengruppe, die 65 statt 60 Stunden in der Woche offen hat, mehr Landeszuschuss?
+/-- **Frage (Kärnten):** Bringt eine Kindergartengruppe, die 65 statt 60 Stunden in der Woche offen hat, mehr Landeszuschuss?
     **Antwort:** Nein. Gezählt werden höchstens 60 Stunden, gleich welche Beträge die Verordnung für das Jahr festlegt. -/
 theorem frage_fuenfundsechzig_stunden (s : Satz) : grundbetrag s 65 = grundbetrag s 60 :=
   zuschuss_deckel s 65 (by omega)
 
 open AustrianLawLean.KKBBG.Foerderung in
-/-- **Frage:** Gibt es den Öffnungszeitenbonus für die 51. und 52. offene Woche?
+/-- **Frage (Kärnten):** Gibt es den Öffnungszeitenbonus für die 51. und 52. offene Woche?
     **Antwort:** Nein. Über 42 Wochen hinaus zählen höchstens acht Wochen. -/
 theorem frage_bonus_52_wochen (h f : Nat) : bonus 52 h f = bonus 50 h f :=
   (bonus_grenzen h f).2.2.2
 
 open AustrianLawLean.KKBBG.Foerderung in
-/-- **Frage:** Bekommt eine Kindertagesstätten-Gruppe, die zu Beginn des Kindergartenjahres zehn Kinder hat, ab September 2027
+/-- **Frage (Kärnten):** Bekommt eine Kindertagesstätten-Gruppe, die zu Beginn des Kindergartenjahres zehn Kinder hat, ab September 2027
     den vollen Landeszuschuss?
     **Antwort:** Nein, er wird um ein Drittel gekürzt. Im Modell: aus 9000 Cent werden 6000. -/
 theorem frage_zehn_kinder : nachKinderzahl ⟨2027, 9, 1⟩ 10 9000 = some 6000 := by
@@ -65,13 +65,13 @@ theorem frage_zehn_kinder : nachKinderzahl ⟨2027, 9, 1⟩ 10 9000 = some 6000 
 /-! ## Fristen und Horte -/
 
 open AustrianLawLean.KKBBG.Foerderung in
-/-- **Frage:** Kann eine Trägerin die Förderung für 2028 noch am 1. Juli 2027 beantragen?
+/-- **Frage (Kärnten):** Kann eine Trägerin die Förderung für 2028 noch am 1. Juli 2027 beantragen?
     **Antwort:** Nein. Die Frist endet am 30. Juni 2027, einem Mittwoch. -/
 theorem frage_antrag_erster_juli : antragRechtzeitig 2028 ⟨2027, 7, 1⟩ = .nein := by
   decide
 
 open AustrianLawLean.KKBBG.Foerderung in
-/-- **Frage:** Ein Hort führt in den Sommerferien keine Gruppe, obwohl 14 Eltern Bedarf gemeldet haben. Wird die Förderung
+/-- **Frage (Kärnten):** Ein Hort führt in den Sommerferien keine Gruppe, obwohl 14 Eltern Bedarf gemeldet haben. Wird die Förderung
     gekürzt?
     **Antwort:** Offen. Ab 15 Meldungen muss eine Gruppe geführt werden; dass bei weniger kein Bedarf besteht, sagt das Gesetz
     nicht. -/
@@ -81,30 +81,30 @@ theorem frage_hort_vierzehn_meldungen : kuerzungAnzuwenden 14 false = .offen := 
 /-! ## Tagesmütter, Tagesväter und Kleingruppen -/
 
 open AustrianLawLean.KKBBG.Tagesbetreuung in
-/-- **Frage:** Eine Tagesmutter hat 30 Monate nicht gearbeitet, weil sie in dieser Zeit Kinderbetreuungsgeld bezogen hat.
+/-- **Frage (Kärnten):** Eine Tagesmutter hat 30 Monate nicht gearbeitet, weil sie in dieser Zeit Kinderbetreuungsgeld bezogen hat.
     Muss die Bewilligung entzogen werden?
     **Antwort:** Nein. Mit einem solchen Grund darf die Unterbrechung bis zu drei Jahre dauern. -/
 theorem frage_dreissig_monate : entzugWegenUntaetigkeit ⟨2025, 1, 1⟩ ⟨2027, 7, 1⟩ .ja = .nein := by
   decide
 
 open AustrianLawLean.KKBBG.Tagesbetreuung in
-/-- **Frage:** Darf eine Kleingruppe mit sieben gleichzeitig anwesenden Kindern je Gruppe bewilligt werden?
+/-- **Frage (Kärnten):** Darf eine Kleingruppe mit sieben gleichzeitig anwesenden Kindern je Gruppe bewilligt werden?
     **Antwort:** Nein. Höchstens sechs Kinder je Gruppe. -/
 theorem frage_sieben_kinder : kleingruppeBewilligung ⟨2027, 1, 1⟩ ⟨.ja, .ja, 7, 1, .ja⟩ = some .zuVersagen := by
   decide
 
 open AustrianLawLean.KKBBG.Tagesbetreuung in
-/-- **Frage:** Eine Kindergruppe wird ohne Bewilligung betrieben und deshalb gesperrt. Sagt § 19, wann die Sperre
+/-- **Frage (Kärnten):** Eine Kindergruppe wird ohne Bewilligung betrieben und deshalb gesperrt. Sagt § 19, wann die Sperre
     aufzuheben ist?
     **Antwort:** Nein. Für diesen Sperrgrund nennt Abs 2 keine Voraussetzung. -/
 theorem frage_sperre_ohne_bewilligung (b : Behebung) : aufzuheben .ohneBewilligung b = none :=
   (aufhebung_ohne_bewilligung .ohneBewilligung b).mpr rfl
 
 open AustrianLawLean.KKBBG.Tagesbetreuung in
-/-- **Frage:** Muss die persönliche Eignung als Tagesvater verneint werden, wenn eine rechtskräftige, noch nicht getilgte
+/-- **Frage (Kärnten):** Muss die persönliche Eignung als Tagesvater verneint werden, wenn eine rechtskräftige, noch nicht getilgte
     Verurteilung nach den §§ 201 bis 220a StGB vorliegt?
     **Antwort:** Ja. -/
-theorem frage_sexualdelikt (v : Wertung) : eignungZuVerneinen true false true v = .ja := by
+theorem frage_sexualdelikt_kkbbg (v : Wertung) : eignungZuVerneinen true false true v = .ja := by
   cases v <;> decide
 
 /-! ## Personalschlüssel und alterserweiterte Gruppen -/
@@ -116,7 +116,7 @@ theorem frage_eine_fachkraft_13 : fachkraefte 2027 .kindergarten 13 0 false = so
   decide
 
 open AustrianLawLean.KKBBG.Foerderung in
-/-- **Frage:** Wird eine alterserweiterte Gruppe ab dem ersten Lebensjahr ab September 2027 mit zwei Kindern unter drei Jahren
+/-- **Frage (Kärnten):** Wird eine alterserweiterte Gruppe ab dem ersten Lebensjahr ab September 2027 mit zwei Kindern unter drei Jahren
     wie eine Kindertagesstätte gefördert?
     **Antwort:** Nein, wie ein Kindergarten. Es braucht mindestens drei Kinder unter drei Jahren und 15 betreute Kinder. -/
 theorem frage_zwei_unter_drei :

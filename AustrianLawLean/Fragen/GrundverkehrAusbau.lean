@@ -56,7 +56,8 @@ theorem bgld_bruder : angehoerigenAusnahme ⟨2026, 6, 1⟩ .ersteGruppe false =
 open AustrianLawLean.BglGVG.Zwangsversteigerung in
 /-- **Frage:** Sie waren im Burgenland bei einer Zwangsversteigerung die meistbietende Person, zum zweiten Termin
     kommt niemand. Bekommen Sie den Acker von selbst?
-    **Antwort:** Nein, im Burgenland wird der Zuschlag erst auf Ihren Antrag wirksam. -/
+    **Antwort:** Nein, im Burgenland wird der Zuschlag erst auf Ihren Antrag wirksam (wenn Sie den Genehmigungsantrag nach dem
+    ersten Termin rechtzeitig gestellt haben). -/
 theorem bgld_zweiter_termin :
     neutermin ⟨2026, 6, 1⟩ true false false false = some .zuschlagErstenNurAufAntrag := by decide
 

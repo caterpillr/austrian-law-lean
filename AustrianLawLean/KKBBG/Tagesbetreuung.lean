@@ -55,6 +55,8 @@ Abgefragt am 26.12.2026 (Justiz, VwGH, VfGH, LVwG): ‚K-KBBG §19‘ und ‚K-K
 
 ## Nicht modelliert
 
+* § 36 Abs 2 lit e (Kindergärten und -tagesstätten): Elternbeiträge sind dort bis zum Beginn der Schulpflicht beschränkt;
+  `beitragZulaessig` bildet nur die §§ 50, 51 und 51d ab.
 * Die Verordnungen nach §§ 46 Abs 2, 48, 50 Abs 3, 51 Abs 3, 51b und 51d Abs 3 (Räume, Kinderzahl bei Tagesmüttern,
   Förderhöhen, Mindestentlohnung).
 * § 46 Abs 3 (Anerkennung), § 49 außer dem Verweis auf § 19, § 51c außer demselben Verweis.
@@ -66,7 +68,7 @@ Abgefragt am 26.12.2026 (Justiz, VwGH, VfGH, LVwG): ‚K-KBBG §19‘ und ‚K-K
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 19, 45, 46, 50 bis 51d K-KBBG (Kärnten): Sperre, Bewilligung für Tagesmütter und Kleingruppen, Eignung, Förderbedingungen | `aufhebung_ohne_bewilligung`, `entzug_grenzen`, `kleingruppe_grenzen`
+-- Modultabelle: §§ 19, 45, 46, 50 bis 51d K-KBBG (Kärnten): Sperre, Bewilligung für Tagesmütter und Kleingruppen, Eignung, Förderbedingungen | `aufhebung_ohne_bewilligung`, `entzug_grenzen`, `kleingruppe_grenzen_kkbbg`
 
 namespace AustrianLawLean.KKBBG.Tagesbetreuung
 
@@ -120,7 +122,7 @@ theorem aufhebung_ohne_bewilligung (g : Sperrgrund) (b : Behebung) : aufzuheben 
 
 /-- Beispiele: erfüllte Aufträge heben die Sperre auf, ohne Bewilligung bleibt es ungeregelt, eine offene Prognose zur
 Aufsicht bleibt offen. -/
-theorem aufhebung_beispiele :
+theorem aufhebung_beispiele_kkbbg :
     aufzuheben .auftraegeNichtErfuellt ⟨false, true, false, .nein, false⟩ = some .ja ∧
       aufzuheben .ohneBewilligung ⟨true, true, true, .ja, true⟩ = none ∧
       aufzuheben .aufsichtBehindert ⟨true, true, true, .offen, true⟩ = some .offen ∧
@@ -175,10 +177,12 @@ def entzugWegenSperre (sperre tag : Datum) (aufgehoben : Option Datum) : Bool :=
 
 /-- § 45 Abs 5 lit b: Die Tätigkeit ruht seit `seit` ununterbrochen, gesehen am `tag`. Bis zwei Jahre kein Entzug; mit
 Krankheit, Kinderbetreuungsgeld, Pflegekarenz, Familienhospizkarenz oder einem anderen berücksichtigungswürdigen Grund
-(`grund`) bis drei Jahre kein Entzug. -/
+(`grund`) bis drei Jahre kein Entzug. Für den Zeitraum der Unterbrechung zählt nach Art. II Abs. 3 LGBl. Nr. 72/2014 nur die
+Zeit ab 1. Jänner 2015; ein früherer Beginn `seit` wird auf diesen Tag gesetzt. -/
 def entzugWegenUntaetigkeit (seit tag : Datum) (grund : Wertung) : Wertung :=
-  if !Datum.lt (seit.plusJahre 2) tag then .nein
-  else if !Datum.lt (seit.plusJahre 3) tag then grund.nicht
+  let ab : Datum := if Datum.lt seit ⟨2015, 1, 1⟩ then ⟨2015, 1, 1⟩ else seit
+  if !Datum.lt (ab.plusJahre 2) tag then .nein
+  else if !Datum.lt (ab.plusJahre 3) tag then grund.nicht
   else .ja
 
 /-- Grenzen des Abs 5: sechs Monate und der Tag danach; zwei und drei Jahre und der Tag danach. -/
@@ -191,11 +195,12 @@ theorem entzug_grenzen :
       entzugWegenUntaetigkeit ⟨2025, 3, 1⟩ ⟨2028, 3, 1⟩ .ja = .nein ∧
       entzugWegenUntaetigkeit ⟨2025, 3, 1⟩ ⟨2028, 3, 2⟩ .ja = .ja ∧
       entzugWegenUntaetigkeit ⟨2025, 3, 1⟩ ⟨2027, 9, 1⟩ .offen = .offen ∧
+      entzugWegenUntaetigkeit ⟨2010, 1, 1⟩ ⟨2016, 6, 1⟩ .nein = .nein ∧
       meldungRechtzeitig ⟨2027, 3, 9⟩ ⟨2027, 3, 10⟩ = true ∧ meldungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = false := by
   decide
 
 /-- Beispiel zur Antragsfrist: Aufnahme am 15. Juni 2027, vier Monate davor ist der 15. Februar (ein Montag). -/
-theorem antrag_beispiele :
+theorem antrag_beispiele_kkbbg :
     antragRechtzeitig ⟨2027, 6, 15⟩ ⟨2027, 2, 15⟩ = .ja ∧ antragRechtzeitig ⟨2027, 6, 15⟩ ⟨2027, 2, 16⟩ = .nein ∧
       entscheidungBis ⟨2027, 1, 31⟩ = ⟨2027, 4, 30⟩ := by
   decide
@@ -220,7 +225,7 @@ def ausbildungErfuellt (stichtag : Datum) (einheiten praktikum praxisMonate : Na
   if Datum.lt stichtag beginnEignung then none
   else some
     (if !altausbildung then (if 320 ≤ einheiten ∧ 80 ≤ praktikum then .ja else ersatz)
-     else if einheiten < 320 then .offen
+     else if einheiten < 320 then (if ersatz = .ja then .ja else .offen)
      else if 80 ≤ praktikum ∨ 3 ≤ praxisMonate ∨ stichtag.jahr < 2029 then .ja
      else if stichtag.jahr = 2029 then .offen
      else ersatz)
@@ -240,13 +245,15 @@ theorem eignung_beispiele :
       ausbildungErfuellt ⟨2027, 1, 1⟩ 320 0 0 true .nein = some .ja ∧
       ausbildungErfuellt ⟨2031, 1, 1⟩ 320 0 3 true .nein = some .ja ∧
       ausbildungErfuellt ⟨2031, 1, 1⟩ 320 0 2 true .nein = some .nein ∧
+      ausbildungErfuellt ⟨2027, 1, 1⟩ 300 0 0 true .nein = some .offen ∧
+      ausbildungErfuellt ⟨2027, 1, 1⟩ 300 0 0 true .ja = some .ja ∧
       eignungZuVerneinen true false true .nein = .ja ∧ eignungZuVerneinen true true true .ja = .nein ∧
       eignungZuVerneinen false false true .ja = .nein ∧ eignungZuVerneinen true false false .offen = .offen := by
   decide
 
 /-! ## Förderbedingungen (§§ 50, 51, 51d) -/
 
-/-- §§ 50 Abs 2 lit c, 51 Abs 2 lit c und 51d Abs 2 lit c (auch § 36 Abs 2 lit e): Elternbeiträge sind nur für
+/-- §§ 50 Abs 2 lit c, 51 Abs 2 lit c und 51d Abs 2 lit c: Elternbeiträge sind nur für
 Zusatzleistungen zulässig und dürfen deren tatsächlich entstandene Kosten nicht überschreiten. `false` heißt unzulässig;
 `true` heißt nur, dass diese Obergrenze eingehalten ist (welche Zusatzleistungen und welche Höchstbeträge gelten, bestimmt die
 Verordnung). -/
@@ -265,19 +272,22 @@ structure Anstellungstraegerin where
   betreuungGesetzmaessig : Bool
   beitraegeZulaessig : Bool
   mindestzahlUndEntlohnung : Wertung
+  /-- § 51 Abs 4: die weiteren Voraussetzungen der Verordnung. -/
+  verordnungErfuellt : Wertung
   keineEigeneFoerderungDerAngestellten : Bool
   verwendungsnachweisZugesagt : Bool
 
 /-- § 51 Abs 2: alle Bedingungen zugleich; `nein`, sobald eine feststehende fehlt. -/
 def anstellungFoerderbar (a : Anstellungstraegerin) : Wertung :=
   if a.alleMitBewilligung && a.betreuungGesetzmaessig && a.beitraegeZulaessig && a.keineEigeneFoerderungDerAngestellten &&
-      a.verwendungsnachweisZugesagt then a.mindestzahlUndEntlohnung
+      a.verwendungsnachweisZugesagt then a.mindestzahlUndEntlohnung.und a.verordnungErfuellt
   else .nein
 
 theorem anstellung_beispiele :
-    anstellungFoerderbar ⟨true, true, true, .ja, true, true⟩ = .ja ∧
-      anstellungFoerderbar ⟨true, true, true, .offen, true, true⟩ = .offen ∧
-      anstellungFoerderbar ⟨true, true, true, .offen, false, true⟩ = .nein := by
+    anstellungFoerderbar ⟨true, true, true, .ja, .ja, true, true⟩ = .ja ∧
+      anstellungFoerderbar ⟨true, true, true, .offen, .ja, true, true⟩ = .offen ∧
+      anstellungFoerderbar ⟨true, true, true, .offen, .ja, false, true⟩ = .nein ∧
+      anstellungFoerderbar ⟨true, true, true, .ja, .offen, true, true⟩ = .offen := by
   decide
 
 /-! ## Kleingruppen (§ 51a) -/
@@ -308,7 +318,7 @@ def kleingruppeBewilligung (stichtag : Datum) (k : Kleingruppe) : Option Erteilu
     let zahlen : Wertung := if zahlenEingehalten k.kinderJeGruppe k.gruppenAmStandort then .ja else .nein
     some (Erteilungsausgang.aus .zuErteilen (((k.traegerin.und k.personal).und zahlen).und k.grundsaetze))
 
-theorem kleingruppe_grenzen :
+theorem kleingruppe_grenzen_kkbbg :
     zahlenEingehalten 6 2 = true ∧ zahlenEingehalten 7 2 = false ∧ zahlenEingehalten 6 3 = false ∧
       kleingruppeBewilligung ⟨2026, 8, 31⟩ ⟨.ja, .ja, 6, 2, .ja⟩ = none ∧
       kleingruppeBewilligung ⟨2026, 9, 1⟩ ⟨.ja, .ja, 6, 2, .ja⟩ = some .zuErteilen ∧

@@ -7,7 +7,7 @@ import AustrianLawLean.BglGVG.Verfahren
 # NÖ Grundverkehrsgesetz 2007: Landwirt, Interessent, Angehörige, Kaution, Nutzungsverbot (§§ 3, 5, 6, 36, 38)
 
 Fassung: RIS, Gesetzesnummer 20001061, abgefragt am 26. Dezember 2026. Dokumentnummern: § 3 (`LNO40041027`, ab 7. Mai
-2019), § 33 (`LNO40012363`), § 5 (`LNO40041029`, ab 7. Mai 2019), § 36 (`LNO40012366`, ab 1. Jänner 2015), § 38 (`LNO40041062`, ab 7. Mai 2019).
+2019), § 33 (`LNO40012363`), § 5 (`LNO40041029`, ab 7. Mai 2019), § 6 (`LNO40041030`, ab 7. Mai 2019), § 36 (`LNO40012366`, ab 1. Jänner 2015), § 38 (`LNO40041062`, ab 7. Mai 2019).
 
 Zitate (wörtlich, RIS):
 * **§ 3 Z 2 (Auszug):** „Landwirte oder Landwirtinnen (im Voll-, Zu- oder Nebenerwerb): a) wer einen land- und
@@ -28,6 +28,9 @@ Zitate (wörtlich, RIS):
 * **§ 5 Abs 1 Z 6 (Auszug):** „das Rechtsgeschäft innerhalb von zwei Jahren nach rechtskräftiger Scheidung,
   Nichtigerklärung oder Auflösung der Ehe zwischen den seinerzeitigen Ehegatten zur Aufteilung des ehelichen
   Gebrauchsvermögens oder der ehelichen Ersparnisse [...] abgeschlossen wird“
+* **§ 6 Abs 2 (Auszug):** „Die Genehmigung ist insbesondere nicht zu erteilen, wenn“ (Z 1) „der Rechtserwerber oder die
+  Rechtserwerberin kein Landwirt oder keine Landwirtin ist und zumindest ein Interessent oder eine Interessentin
+  vorhanden ist“
 * **§ 36 Abs 4:** „Eine Kaution ist unter Berücksichtigung der wirtschaftlichen Verhältnisse des Erwerbers oder der
   Erwerberin in einer der wirtschaftlichen Bedeutung des Rechtserwerbes angemessenen Höhe bis zu 20 % des vereinbarten
   Entgeltes oder, wenn kein Entgelt vereinbart ist, bis zu 75.000 Euro zu bemessen.“
@@ -64,7 +67,7 @@ Nr. 38/2019 abgeschlossen wurden, die frühere Fassung; die Fassung vom 7. Mai 2
 * **Niederösterreich und Kärnten messen den Landwirt verschieden (`noe_verlangt_ausbildung`,
   `noe_verlangt_taetigkeit`):** § 3 Z 2 lit b verlangt
   Ausbildung und praktische Tätigkeit; das Kärntner Gesetz lässt eines von beiden genügen (`KGVG.Erwerber`).
-* **Die Kaution darf in Niederösterreich höher sein (`noe_kaution_hoechstens_bgld`):** 20 % oder 75 000 Euro, im
+* **Die Kaution darf in Niederösterreich höher sein (`noe_kaution_mindestens_bgld`):** 20 % oder 75 000 Euro, im
   Burgenland 15 % oder 72 700 Euro.
 * **Verletzte Interessen führen zum Nutzungsverbot (`nutzungsverbot_bei_verletzung`);** nach dem Text ungeachtet einer
   Verwaltungsübertretung.
@@ -78,7 +81,7 @@ Nr. 38/2019 abgeschlossen wurden, die frühere Fassung; die Fassung vom 7. Mai 2
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 5, 36, 38 NÖ GVG 2007 | `noe_verlangt_ausbildung`, `noe_kaution_hoechstens_bgld`
+-- Modultabelle: §§ 3, 5, 6, 36, 38 NÖ GVG 2007 | `noe_verlangt_ausbildung`, `noe_kaution_mindestens_bgld`
 
 namespace AustrianLawLean.NoeGVG.Erwerber
 
@@ -95,7 +98,7 @@ def paragraph36Ab : Datum := ⟨2015, 1, 1⟩
 
 /-- § 3 Z 2: Landwirt, entweder weil er bewirtschaftet und zu einem erheblichen Teil davon lebt (lit a), oder weil er das
     nach dem Erwerb will, mit ausreichenden Gründen (`absichtBelegt`) und Fähigkeiten aus Ausbildung und praktischer
-    Tätigkeit (lit b). Juristische Personen und eine KG sind nie Landwirte (VwGH Ra 2026/11/0010, L01).
+    Tätigkeit (lit b); `ausbildung` und `taetigkeit` heißen: sie vermitteln die nötigen Fähigkeiten. Juristische Personen und eine KG sind nie Landwirte (VwGH Ra 2026/11/0010, L01).
     `stichtag`: Tag des Vertragsabschlusses (§ 39 Abs 3). -/
 def landwirt (stichtag : Datum) (natuerlichePerson : Bool)
     (bewirtschaftet erheblicherTeil absichtBelegt ausbildung taetigkeit : Wertung) : Option Wertung :=
@@ -183,7 +186,8 @@ example : interessent ⟨2019, 5, 6⟩ .landwirte .ja .ja .ja .ja false = none :
 
 /-- § 6 Abs 2 Z 1 (`LNO40041030`): Versagungsgrund, wenn die erwerbende Person kein Landwirt ist und zumindest ein
     Interessent vorhanden ist. `zulassungZurVersteigerung`: Es geht um die Zulassung nach § 31 Abs 2; dafür gilt Z 1 nicht
-    (§ 33 Satz 2, `LNO40012363`). `none` vor dem 7. Mai 2019. -/
+    (§ 33 Satz 2, `LNO40012363`). `none` vor dem 7. Mai 2019. Auch bei `ja` kann die Genehmigung nach § 6 Abs 1 zu erteilen
+    sein (dortige Lesart, `NoeGVG.Genehmigung.abs1_traegt`). -/
 def versagungZ1 (stichtag : Datum) (zulassungZurVersteigerung : Bool)
     (erwerberIstLandwirt interessentVorhanden : Wertung) : Option Wertung :=
   if Datum.lt stichtag novelle2019 then none
@@ -260,7 +264,7 @@ def kautionHoechstCent (stichtag : Datum) (entgeltCent : Option Nat) : Option Na
     | none => 7500000)
 
 /-- Die Kaution ist in Niederösterreich nie niedriger begrenzt als im Burgenland. -/
-theorem noe_kaution_hoechstens_bgld (stichtag : Datum) (e : Option Nat) (ht : Datum.lt stichtag paragraph36Ab = false) :
+theorem noe_kaution_mindestens_bgld (stichtag : Datum) (e : Option Nat) (ht : Datum.lt stichtag paragraph36Ab = false) :
     ∃ k, kautionHoechstCent stichtag e = some k ∧ BglGVG.Verfahren.kautionHoechstCent e ≤ k := by
   cases e with
   | none => exact ⟨7500000, by simp [kautionHoechstCent, ht], by decide⟩
@@ -273,9 +277,9 @@ example : kautionHoechstCent ⟨2026, 1, 1⟩ (some 100000000) = some 20000000 :
 example : kautionHoechstCent ⟨2026, 1, 1⟩ none = some 7500000 := by decide
 example : kautionHoechstCent ⟨2014, 12, 31⟩ none = none := by decide
 example : ∃ k, kautionHoechstCent ⟨2026, 1, 1⟩ none = some k ∧ BglGVG.Verfahren.kautionHoechstCent none ≤ k :=
-  noe_kaution_hoechstens_bgld _ _ (by decide)
+  noe_kaution_mindestens_bgld _ _ (by decide)
 
-/-- § 36 Abs 6: Verfällt die Kaution? Aufgehoben oder fristgerecht erfüllt: nein. Verspätet erfüllt: offen (der Text
+/-- § 36 Abs 6: Verfällt die Kaution? Vorausgesetzt ist, dass die Frist für die Auflage abgelaufen ist. Aufgehoben oder fristgerecht erfüllt: nein. Verspätet erfüllt: offen (der Text
     sagt nicht, ob die spätere Erfüllung die Kaution frei macht). Sonst hängt es an Vorsatz oder grober Fahrlässigkeit. -/
 def kautionVerfaellt (stichtag : Datum) (erfuellt verspaetet aufgehoben : Bool) (vorsatzOderGrob : Wertung) :
     Option Wertung :=

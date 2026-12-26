@@ -125,7 +125,7 @@ theorem leitung_grenzen :
 nicht geregelt; das Modell gibt den genauen Anteil (24 Stunden sind 1440 Minuten). -/
 def fortbildungMinuten (prozent : Nat) : Rat := 1440 * (prozent : Rat) / 100
 
-theorem fortbildung_beispiele : fortbildungMinuten 100 = 1440 ∧ fortbildungMinuten 50 = 720 := by
+theorem fortbildung_beispiele_kkbbg : fortbildungMinuten 100 = 1440 ∧ fortbildungMinuten 50 = 720 := by
   decide +kernel
 
 end AustrianLawLean.KKBBG.Personal
