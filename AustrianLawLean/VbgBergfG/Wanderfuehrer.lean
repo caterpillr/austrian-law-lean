@@ -63,6 +63,8 @@ kein Treffer.
 * § 25 (sinngemäße Pflichten und Versicherung), § 26 Abs 1 und 3 (Zurücklegung, Rückstellung).
 * Sonstige Übergangsregeln des § 47 (`VbgBergfG.Befugnis`).
 * Die Anerkennung für den partiellen Berufszugang (§ 35).
+* Die Ausnahmen vom Geltungsbereich des § 1 Abs 2 (etwa Führen ohne Entgelt im Familien- und Freundeskreis oder auf leicht begehbaren
+  Spazier- und Wanderwegen): Die Funktionen setzen voraus, dass das Gesetz gilt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -109,14 +111,17 @@ structure Schneelage where
   ungefaehrlich : Bool
   /-- Die Tour verlässt markierte und gebahnte Wege. -/
   verlaesstWege : Bool
-  /-- § 47 Abs 4: vor der Novelle 2016 ohne Winterwanderführerausbildung berechtigt. -/
+  /-- § 47 Abs 4: vor der Novelle 2016 ohne Winterwanderführerausbildung berechtigt. Annahme: Die Ausbildung wurde auch seither nicht
+  nachgeholt (für diesen Fall, vgl. § 28 Abs 3 Satz 2 alt, sagt das Modell nichts). -/
   altOhneWinterausbildung : Bool
 
 /-- Bei Schneelage (§ 22 Abs 3; bei alter Berechtigung zusätzlich § 47 Abs 4 mit § 28 Abs 3 alt): Ist die Durchführung zulässig?
 Für die alte Berechtigung gilt **Lesart**: § 47 Abs 4 schränkt sie auf die alte Regel ein, die Ausübung bleibt zusätzlich an § 22
-Abs 3 gebunden. `false` heißt „darf nicht“, `true` nur ‚nach dieser Regel nicht ausgeschlossen‘. -/
+Abs 3 gebunden. `false` heißt „darf nicht“, `true` nur ‚nach dieser Regel nicht ausgeschlossen‘. `none` auch bei der unmöglichen Angabe,
+die Tour bleibe auf Winterwanderwegen und verlasse zugleich die gebahnten Wege. -/
 def schneeZulaessig (tag : Datum) (s : Schneelage) : Option Bool :=
-  ab geltungsbeginn2016 tag <|
+  if s.winterwanderweg && s.verlaesstWege then none
+  else ab geltungsbeginn2016 tag <|
     (s.winterwanderweg || s.ungefaehrlich) && !(s.altOhneWinterausbildung && s.verlaesstWege)
 
 /-- Eine Tour abseits der Wege bei ungefährlicher Lage. -/
@@ -133,7 +138,8 @@ theorem tour_beispiele :
     schneeZulaessig ⟨2026, 1, 1⟩ musterAbseits = some true ∧
     schneeZulaessig ⟨2026, 1, 1⟩ { musterAbseits with ungefaehrlich := false } = some false ∧
     schneeZulaessig ⟨2026, 1, 1⟩ ⟨true, false, false, false⟩ = some true ∧
-    schneeZulaessig ⟨2026, 1, 1⟩ { musterAbseits with altOhneWinterausbildung := true } = some false := by decide
+    schneeZulaessig ⟨2026, 1, 1⟩ { musterAbseits with altOhneWinterausbildung := true } = some false ∧
+    schneeZulaessig ⟨2026, 1, 1⟩ ⟨true, false, true, false⟩ = none := by decide
 
 /-- Mit alter Berechtigung ist nie mehr zulässig als ohne, und auf gebahnten Wegen gleich viel. -/
 theorem altberechtigung_enger (tag : Datum) (s : Schneelage) :
@@ -142,15 +148,9 @@ theorem altberechtigung_enger (tag : Datum) (s : Schneelage) :
     (s.verlaesstWege = false →
       schneeZulaessig tag { s with altOhneWinterausbildung := true } =
         schneeZulaessig tag { s with altOhneWinterausbildung := false }) := by
-  unfold schneeZulaessig ab
-  constructor
-  · intro h
-    split at h
-    · simp only [Option.some.injEq, Bool.and_eq_true] at h
-      simp [*]
-    · simp at h
-  · intro hw
-    simp [hw]
+  cases s with
+  | mk w u v a =>
+    cases w <;> cases u <;> cases v <;> cases h : Datum.le geltungsbeginn2016 tag <;> simp [schneeZulaessig, ab, h]
 
 example : schneeZulaessig ⟨2026, 1, 1⟩ { musterAbseits with verlaesstWege := false, altOhneWinterausbildung := true } =
     schneeZulaessig ⟨2026, 1, 1⟩ { musterAbseits with verlaesstWege := false, altOhneWinterausbildung := false } :=
@@ -191,8 +191,8 @@ structure Ausflug where
   reglementiert : Bool
   /-- Monate der Ausübung dort in den vorhergehenden zehn Jahren. -/
   monateInZehnJahren : Nat
-  /-- § 23 Abs 5 Satz 1 und Abs 7: Die erstmalige Aufnahme ist vorher gemeldet, oder die Meldungen eines anderen Bundeslandes sind
-  vorgelegt. -/
+  /-- § 23 Abs 5 und 7: Eine aktuelle Meldung liegt vor (erstmalig vor der Aufnahme, danach erneuert, siehe
+  `meldungErneuernNoetig`), oder die Meldungen eines anderen Bundeslandes sind vorgelegt. -/
   gemeldet : Bool
   /-- Die Tätigkeit ist vorübergehend im Rahmen gelegentlicher Ausflüge (Wertung). -/
   gelegentlich : Wertung

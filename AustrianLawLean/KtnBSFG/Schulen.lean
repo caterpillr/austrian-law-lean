@@ -46,7 +46,7 @@ nicht vor (nicht alle im Volltext gelesen). Kein Rechtssatz in diesem Modul.
 * **Berg- und Schiführer in den Kursen der Abs 1a und 1b (`lehrkraft`):** § 37 Abs 1 nennt dort Schluchten- bzw.
   Bergwanderführer; die §§ 20 Abs 1 und 27 Abs 1 behalten ihnen die entgeltliche Unterweisung vor. Annahme: Die Person hat nicht auch
   die andere Genehmigung.
-* **Wortlautfrage ohne eigenen Rechtssatz (nicht als Spannung geführt):** § 38 Abs 2 verweist auf die ‚Unterweisung gemäß § 20
+* **Mutmaßlicher Verweisfehler im Gesetzestext:** § 38 Abs 2 verweist auf die ‚Unterweisung gemäß § 20
   Abs. 1a‘; § 20 hat keinen Abs 1a, gemeint ist wohl § 34 Abs 1a (frühere Zählung). Ohne Folge für das Modell.
 
 ## Nicht modelliert
@@ -200,8 +200,8 @@ inductive Person where
   deriving DecidableEq
 
 /-- § 37 Abs 1 mit §§ 20 Abs 1 und 27 Abs 1: Darf die Person als Lehrkraft in diesem Kurs verwendet werden? `some .ja`:
-ausdrücklich genannt; `some .nein`: die entgeltliche Unterweisung ist den Schluchten- bzw. Bergwanderführern vorbehalten, der Berg- und
-Schiführer ist es nicht schon als solcher; `none`: § 37 Abs 1 nennt die Person für diesen Kurs nicht. -/
+ausdrücklich genannt; `some .nein`: die entgeltliche Unterweisung ist den Schluchten- bzw. Bergwanderführern vorbehalten; der Berg- und
+Schiführer und der Führer der anderen Sparte sind es nicht schon als solche; `none`: § 37 Abs 1 nennt die Person für diesen Kurs nicht. -/
 def lehrkraft (tag : Datum) (k : Kurs) (p : Person) : Option Wertung :=
   if Datum.le geltungsbeginn tag then
     match k, p with
@@ -210,6 +210,8 @@ def lehrkraft (tag : Datum) (k : Kurs) (p : Person) : Option Wertung :=
     | .wandern, .wanderfuehrer => some .ja
     | .schlucht, .bergfuehrer => some .nein
     | .wandern, .bergfuehrer => some .nein
+    | .schlucht, .wanderfuehrer => some .nein
+    | .wandern, .schluchtenfuehrer => some .nein
     | _, _ => none
   else none
 
