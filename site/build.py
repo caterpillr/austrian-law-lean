@@ -1825,6 +1825,7 @@ FRAGEN_GRUPPE = {
     "Formvorschriften": 4,  # AustrianLawLean/Fragen/Formvorschriften.lean
     "AbfallGemeinden": 4,
     "Meldungen": 7,  # AustrianLawLean/Fragen/Meldungen.lean (wie Meldepflicht)
+    "SchaetzungUndZeugenImSteuerverfahren": 5,  # AustrianLawLean/Fragen/SchaetzungUndZeugenImSteuerverfahren.lean (BAO §§ 161 bis 203a)
     "BetraegeDesJahres": 2,  # AustrianLawLean/Fragen/BetraegeDesJahres.lean
     "WahlenLandGemeinde": 7,  # AustrianLawLean/Fragen/WahlenLandGemeinde.lean
     "Schutzgebiete": 3,  # AustrianLawLean/Fragen/Schutzgebiete.lean (Nationalparks, Naturschutzgebiete)
