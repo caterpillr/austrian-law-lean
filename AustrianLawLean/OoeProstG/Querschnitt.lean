@@ -78,15 +78,10 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Nicht modelliert
 
 * Erlöschen, Widerruf, Schließung, Überprüfung, Freiheitsstrafen und das Übergangsrecht des § 19 Abs 4 und 6: `OoeProstG.Verfahren`.
-* § 3 Abs 1 Z 2 bis 4 (pflegschaftsbehördliche Bedenken, Gesundheitsbuch, Tuberkulose-Reihenuntersuchung): Tatsachen, die nicht
-  als Rechnung geführt werden; sie gehen in die Eingaben der Bewilligung ein, ohne Modell.
-* § 3 Abs 2 bis 4 im Übrigen (Mitführen des Gesundheitsbuchs, Überlassung von Räumen, Bewerbungsverbote, Verordnung über
-  Nutzung nach Abs 4): nur die Strafbarkeit der Verbote in § 17 ist mit den Strafrahmen verbunden.
-* § 5 Abs 1 Z 1 (Eigenberechtigung), Z 2 (Staatsangehörigkeit und Aufenthaltstitel), Abs 3 und 4 (juristische Personen, Geschäftsführung): Eingaben.
+* Die weiteren Verbote des § 3 Abs 1 Z 2 bis 4 und Abs 3 Z 1 bis 3, § 4 Abs 3, § 5 Abs 1 und 3, § 7 Abs 2 Z 2 und Abs 3,
+  § 8 Abs 2 Z 1, § 9, § 12 Abs 1, § 13 und die Adressaten des § 17: `OoeProstG.Betrieb`; was dort fehlt, nennt dessen Kopf.
 * § 6 Abs 1 Z 2 bis 6 (Verordnungen der Gemeinde, Verkehr und Nachbarschaft, Gebäudenutzung, Sicherheit, Hygiene) und Abs 2
   (Verordnung der Landesregierung).
-* § 7 (Antrag), § 9 (Vertretung), § 11 Abs 1 (Mängelauftrag), § 12 (Peep-Shows), § 13 (Hausbesuche), § 16 (Mitwirkung),
-  § 17 Abs 1 Z 3 bis 9 (Tatbestände), Abs 5.
 * § 18 (Verweisungen) und § 19 Abs 2, 3 und 5 (Außerkrafttreten, alte Verordnungen, Anpassung an die Verordnung nach § 6 Abs 2).
 
 Keine Rechtsauskunft. Siehe README.

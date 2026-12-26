@@ -16,6 +16,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/StmkProstG/Betrieb.lean",
         "AustrianLawLean/StmkProstG/Querschnitt.lean"
       ]
     },
@@ -30,6 +31,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/StmkProstG/Betrieb.lean",
         "AustrianLawLean/StmkProstG/Querschnitt.lean"
       ]
     },
@@ -59,6 +61,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/StmkProstG/Betrieb.lean",
         "AustrianLawLean/StmkProstG/Querschnitt.lean",
         "AustrianLawLean/StmkProstG/Verfahren.lean"
       ]
@@ -103,6 +106,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/StmkProstG/Betrieb.lean",
         "AustrianLawLean/StmkProstG/Verfahren.lean"
       ]
     },
@@ -161,6 +165,48 @@
       "dateien": [
         "AustrianLawLean/StmkProstG/Verfahren.lean"
       ]
+    },
+    {
+      "kurz": "ProstG Stmk 1998",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000301",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40021366",
+      "hash": "sha256:16390fb3604bbfba44616223978dde815a776eed6532eebe2c4a80cf75c93445",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "ProstG Stmk 1998",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000301",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40004761",
+      "hash": "sha256:316b4971f1490f2fe447be012ff517766d7132394fead63d21e9634ddc0b5c88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "ProstG Stmk 1998",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000301",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LST40011229",
+      "hash": "sha256:0e7fdabab302a0017819dfed1b21381c0f550bba00f61787079a9db47afbaac8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Betrieb.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -179,6 +225,22 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/StmkProstG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ProstG Stmk 1998 §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Betrieb.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ProstG Stmk 1998 §3",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Betrieb.lean"
       ]
     }
   ]
