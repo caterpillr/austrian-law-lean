@@ -32,12 +32,13 @@
       "dateien": [
         "AustrianLawLean/BgldStrG/Enteignung.lean",
         "AustrianLawLean/Grundlagen/GrundverkehrFrist.lean",
+        "AustrianLawLean/KtnOBG/Verfahren.lean",
         "AustrianLawLean/KtnStrG/Enteignung.lean",
         "AustrianLawLean/LandesVergabe/Nachpruefung.lean",
         "AustrianLawLean/NOeStrG/Enteignung.lean",
         "AustrianLawLean/SbgStrG/Enteignung.lean",
-        "AustrianLawLean/VbgStrG/Enteignung.lean",
-        "AustrianLawLean/KtnOBG/Verfahren.lean"
+        "AustrianLawLean/TTG/Pflichten.lean",
+        "AustrianLawLean/VbgStrG/Enteignung.lean"
       ],
       "notiz": "Nichteinrechnung 22. 3. bis 30. 4. 2020; Fassung vom 15. 4. 2020",
       "ausser_kraft": "2020-12-31"

@@ -68,15 +68,16 @@ theorem frage_ausbildungskosten :
     Ausscheiden.ersatzSechzigstel .kuendigungVb (Ausscheiden.demGrunde true false true 600000 300000) 600000 12 false
       = 480000 * 60 := by decide
 
-/-- **Frage:** Gilt für mich nach dem Ausscheiden das Beschäftigungsverbot, wenn mein letztes Monatsentgelt das Siebzehnfache
-der täglichen Höchstbeitragsgrundlage nicht übersteigt?
-**Antwort:** Nein (hier: genau 170 bei einer Höchstbeitragsgrundlage von 10). -/
+/-- **Frage:** Ich habe bei der Gemeinde wenig verdient. Kann mir nach dem Ausscheiden ein Wechsel zu einer Firma verboten sein,
+mit der ich dienstlich zu tun hatte?
+**Antwort:** Nach § 97a nicht, wenn das Entgelt des letzten Monats höchstens das Siebzehnfache der täglichen
+Höchstbeitragsgrundlage der Sozialversicherung ausmacht (hier: genau 170 bei einer Grundlage von 10). -/
 theorem frage_folgebeschaeftigung :
     Ausscheiden.verbot ⟨2026, 3, 1⟩ ⟨2026, 1, 1⟩ false true .ja .nein .nein 170 10 false = some .nein := by decide
 
 /-- **Frage:** Ich mache am 3. März 2026 eine Zulage geltend, die am 2. März 2023 entstanden ist. Ist das rechtzeitig?
 **Antwort:** Nein, die drei Jahre endeten am 2. März 2026 (ein Montag), wenn die Verjährung weder gehemmt noch
 unterbrochen war. -/
-theorem frage_verjaehrung : Ausscheiden.rechtzeitigGeltend ⟨2023, 3, 2⟩ ⟨2026, 3, 3⟩ false = some .nein := by decide
+theorem frage_zulage_verjaehrt : Ausscheiden.rechtzeitigGeltend ⟨2023, 3, 2⟩ ⟨2026, 3, 3⟩ false = some .nein := by decide
 
 end AustrianLawLean.Fragen.TirGemeindedienst

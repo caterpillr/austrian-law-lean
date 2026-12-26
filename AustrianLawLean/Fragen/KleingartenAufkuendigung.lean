@@ -39,7 +39,7 @@ theorem frage_klausel : unterpachtKlauselNichtig true none = .ja := by
     nicht widersprochen und binnen 14 Tagen wurde nicht geklagt. Endet der Vertrag trotzdem? **Antwort:** Nein, er gilt als auf
     unbestimmte Zeit verlängert (§ 6 Abs 6 KlGG mit § 569 ZPO). Angenommen ist, dass der Vertrag ohne Kündigung durch Zeitablauf
     erloschen wäre. -/
-theorem frage_verlaengerung : generalpachtVerlaengert true true true .ja .nein = some .ja := by
+theorem frage_generalpacht_verlaengert : generalpachtVerlaengert true true true .ja .nein = some .ja := by
   decide
 
 /-- **Frage:** Der Grundeigentümer kündigt zum 31. Dezember 2027, um zu bauen; der Baubeginn ist für März 2029 geplant. Scheitert
@@ -49,8 +49,8 @@ theorem frage_jahresfrist :
     Kuendigung.bebauungInnerhalbEinesJahresW none ⟨2027, 12, 31⟩ ⟨2029, 3, 1⟩ = .offen := by
   decide
 
-/-- **Frage:** Kann ich als Unterpächter verlangen, dass der Generalpächter nach den Abrechnungsregeln des § 11a auch für 1999
-    abrechnet? **Antwort:** Nein, § 11a gilt erst für Abrechnungsperioden, die nach dem 31. Dezember 1999 beginnen (Art IX Z 10
+/-- **Frage:** Kann ich als Unterpächter nach dem Kleingartengesetz eine Jahresabrechnung des Generalpächters auch für 1999
+    verlangen? **Antwort:** Nach § 11a nicht: Er gilt erst für Abrechnungsperioden, die nach dem 31. Dezember 1999 beginnen (Art IX Z 10
     BGBl. I Nr. 147/1999). -/
 theorem frage_1999 :
     Pachtzins.abrechnungNachPar11a .zivilrecht Pachtzins.beispielKalender 1999 ⟨2000, 6, 30⟩ = none := by

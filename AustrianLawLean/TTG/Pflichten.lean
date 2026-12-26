@@ -57,8 +57,9 @@ Das Gesetz gilt seit 1. August 2007 (§ 24 Abs 1). §§ 10, 11, 12, 15, 16, 17 u
 * **Monatsfrist des § 5 Abs 6:** „innerhalb eines Monats“ nach Abschluss, mit Verschiebung des letzten Tages nach § 33 Abs 2 AVG
   (Lesart: Verfahrensfrist). Ebenso vertretbar ist eine materielle Frist ohne diese Verschiebung; zwischen dem rechnerischen und dem
   verschobenen Ende ist die Sperre `offen`. Sie besteht nach dem Ende der Frist, bis die Daten vorliegen.
-* **Ruhen von Verwaltungsfristen 2020:** Eine Aussetzung nach den COVID-19-Gesetzen ist nicht gerechnet; sie konnte Fristen um den April
-  2020 berühren.
+* **Frühjahr 2020:** § 2 Abs 1 Z 1 COVID-19-VwBG (BGBl. I Nr. 16/2020, `NOR40222503`) rechnet die Zeit vom 22. März bis 30. April 2020 nicht in
+  Fristen für verfahrenseinleitende Anträge ein. Ob die Meldung nach § 10 Abs 2 ein solcher Antrag ist und wie das bei einer rückwärts
+  gerechneten Frist wirkt, ist nicht geklärt: Berührt das Meldefenster diese Zeit, ist eine Meldung nach dem Dreimonatstag `offen`.
 * **„wiederholt oder ernsthaft“:** zwei Wertungen; eine genügt.
 
 ## Rechtsprechung
@@ -68,7 +69,7 @@ Das Gesetz gilt seit 1. August 2007 (§ 24 Abs 1). §§ 10, 11, 12, 15, 16, 17 u
 
 ## Befunde
 
-* **Mehr als sechs Monate vor Ablauf ist zu früh, weniger als drei Monate zu spät (`fenster_beispiel`):** Die Meldung nach § 10 Abs 2
+* **Mehr als sechs Monate vor Ablauf ist zu früh, weniger als drei Monate zu spät (`zulassung_fenster_beispiel`):** Die Meldung nach § 10 Abs 2
   hat ein Fenster (die Grenztage hängen am Ablauf, zum Beispiel); außerhalb gibt es keinen Anspruch auf Verlängerung. Was dann gilt, sagt die Norm nicht (eine neue Zulassung bleibt
   möglich).
 * **Die Sperre nach § 5 Abs 6 endet mit der Vorlage (`sperre_endet_mit_vorlage`),** auch wenn sie nach Fristende erfolgt.
@@ -151,7 +152,8 @@ def gesperrt (abschluss : Datum) (vorlage : Option Datum) (heute : Datum) : Opti
 /-! ## Verlängerung und Entzug der Zulassung (§ 10 Abs 2 und 3, § 11 Abs 1) -/
 
 /-- Ist die Meldung am Tag `meldung` früh und spät genug („spätestens drei Monate und längstens sechs Monate vor Ablauf“)? `offen` an den
-    Grenztagen, wenn die zurückgerechnete Grenze auf einen freien Tag fällt. Der Ablauf ist der Tag, an dem die Zulassung endet.
+    Grenztagen, wenn die zurückgerechnete Grenze auf einen freien Tag fällt, und bei einer Meldung nach dem Dreimonatstag, wenn das
+    Fenster die Zeit vom 22. März bis 30. April 2020 berührt (§ 2 Abs 1 Z 1 COVID-19-VwBG). Der Ablauf ist der Tag, an dem die Zulassung endet.
     @key 20005398/p10/abs2 -/
 def meldefenster (ablauf meldung : Datum) : Wertung :=
   if ablauf.jahr < 2000 then .offen else
@@ -165,6 +167,7 @@ def meldefenster (ablauf meldung : Datum) : Wertung :=
     if e.spaet ≤ meldung.toTag then Wertung.ja else if meldung.toTag < e.frueh then .nein else .offen
   let drei := DatumZurueck.monateZurueck ablauf 3
   let sechs := DatumZurueck.monateZurueck ablauf 6
+  if Datum.le ⟨2020, 3, 22⟩ drei && Datum.le sechs ⟨2020, 4, 30⟩ && Datum.lt drei meldung && Datum.le meldung ablauf then .offen else
   Wertung.und (einig (spaetGenug drei) (spaetGenug (anders drei))) (einig (nichtZuFrueh sechs) (nichtZuFrueh (anders sechs)))
 
 /-- § 10 Abs 2 (auch § 11 Abs 1): Ist die Verlängerung um fünf Jahre zu erteilen? Die Voraussetzungen müssen weiterhin vorliegen
@@ -339,7 +342,7 @@ example : gesperrt ⟨2022, 8, 31⟩ none ⟨2026, 1, 1⟩ = none := by decide +
 /-- **Das Fenster an einem Beispiel:** Die Zulassung läuft am 30. September 2027 (Donnerstag) ab. Sechs Monate vorher ist der 30. März 2027
     (Dienstag), drei Monate vorher der 30. Juni 2027 (Mittwoch). Weil der Ablauf ein Monatsletzter ist, ist der 30. März offen (von Monatsletztem
     gezählt begänne das Fenster am 31. März). -/
-theorem fenster_beispiel :
+theorem zulassung_fenster_beispiel :
     meldefenster ⟨2027, 9, 30⟩ ⟨2027, 3, 29⟩ = .nein ∧ meldefenster ⟨2027, 9, 30⟩ ⟨2027, 3, 30⟩ = .offen ∧ meldefenster ⟨2027, 9, 30⟩ ⟨2027, 3, 31⟩ = .ja ∧
       meldefenster ⟨2027, 9, 30⟩ ⟨2027, 6, 30⟩ = .ja ∧ meldefenster ⟨2027, 9, 30⟩ ⟨2027, 7, 1⟩ = .nein := by
   decide +kernel
@@ -351,6 +354,13 @@ example : meldefenster ⟨2027, 2, 28⟩ ⟨2026, 11, 27⟩ = .ja ∧ meldefenst
 -- Ablauf 3. Juli 2027: drei Monate vorher ist Samstag, der 3. April 2027; zwischen Freitag, 2. April, und dem Samstag ist offen.
 example : meldefenster ⟨2027, 7, 3⟩ ⟨2027, 4, 2⟩ = .ja ∧ meldefenster ⟨2027, 7, 3⟩ ⟨2027, 4, 3⟩ = .offen ∧
     meldefenster ⟨2027, 7, 3⟩ ⟨2027, 4, 4⟩ = .nein := by decide +kernel
+
+-- Frühjahr 2020: Dreimonatstag 1. April 2020, Meldung am 15. April: offen; Dreimonatstag 20. März 2020 (vor der Zeit): zu spät. Eine
+-- Meldung vor der Sechsmonatsgrenze bleibt zu früh, eine nach dem Ablauf zu spät.
+example : meldefenster ⟨2020, 7, 1⟩ ⟨2020, 4, 1⟩ = .ja ∧ meldefenster ⟨2020, 7, 1⟩ ⟨2020, 4, 15⟩ = .offen ∧
+    meldefenster ⟨2020, 6, 20⟩ ⟨2020, 4, 15⟩ = .nein ∧ meldefenster ⟨2020, 7, 1⟩ ⟨2019, 12, 2⟩ = .nein ∧
+    meldefenster ⟨2020, 7, 1⟩ ⟨2020, 7, 2⟩ = .nein ∧ meldefenster ⟨2020, 6, 22⟩ ⟨2020, 3, 23⟩ = .offen ∧
+    meldefenster ⟨2020, 10, 30⟩ ⟨2020, 7, 31⟩ = .offen ∧ meldefenster ⟨2020, 11, 2⟩ ⟨2020, 8, 3⟩ = .nein := by decide +kernel
 
 example : verlaengerung ⟨2027, 9, 30⟩ ⟨2027, 5, 3⟩ .ja .nein = some .ja := by decide +kernel
 example : verlaengerung ⟨2027, 9, 30⟩ ⟨2027, 5, 3⟩ .ja .ja = some .nein := by decide +kernel

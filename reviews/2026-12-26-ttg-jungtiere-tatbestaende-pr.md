@@ -96,3 +96,11 @@ auf ein Beispiel. Korrektur: „zum Beispiel“.
 | F7 | Docstring: nur die Betragsgrenze. |
 | F8 | Beide Voraussetzungen als vorausgesetzt genannt. |
 | F9 | Befund als Beispiel formuliert. |
+
+## Nachtrag der Endkontrolle (26. 12. 2026)
+
+* `meldefenster` (§ 10 Abs 2) sagte im Frühjahr 2020 `nein` für eine Meldung nach dem Dreimonatstag, obwohl § 2 Abs 1 Z 1 COVID-19-VwBG
+  (`NOR40222503`) die Zeit vom 22. März bis 30. April 2020 in Antragsfristen nicht einrechnet. Jetzt `offen`, mit Beispielen auf beiden
+  Seiten und im Kopf genannt.
+* Rechtssätze zu § 21 (9 Treffer, VwGH) und das Zitat aus L05 erneut gelesen: stimmen.
+* Zwei Fragen (Lamm ins Nachbarland, Hund im Flugzeug) sprachlich berichtigt.

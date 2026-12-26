@@ -161,7 +161,7 @@ example : unterpachtKuendigungW Kuendigung.beispielKalender false ⟨2026, 12, 1
 /-- Gerichtlich, rechtzeitig und mit Grund: wirksam. Verspätet zugestellt: mit Rüge nicht, ohne Rüge offen; ein Tag, der kein
     Termin ist, auch ohne Rüge nicht. Ein befristeter Generalpachtvertrag kann nicht wegen Eigenbedarfs (lit a) gekündigt
     werden. Ein offener Grund bleibt offen. -/
-theorem kuendigung_beispiele :
+theorem klgg_kuendigung_beispiele :
     unterpachtKuendigungW Kuendigung.beispielKalender true ⟨2026, 12, 1⟩ ⟨2027, 3, 31⟩ true .ja = .ja ∧
     unterpachtKuendigungW Kuendigung.beispielKalender true ⟨2027, 1, 4⟩ ⟨2027, 3, 31⟩ true .ja = .nein ∧
     unterpachtKuendigungW Kuendigung.beispielKalender true ⟨2027, 1, 4⟩ ⟨2027, 3, 31⟩ false .ja = .offen ∧
@@ -200,7 +200,7 @@ def grundDringtDurch (einwendungen angefuehrt : Bool) (nachgewiesen : Wertung) :
   if einwendungen then some (Wertung.und (Wertung.ofBool angefuehrt) nachgewiesen) else none
 
 /-- Nachweis misslungen: nein; nicht angeführt: nein; ohne Einwendungen nicht geregelt. -/
-theorem nachweis_beispiele :
+theorem klgg_nachweis_beispiele :
     grundDringtDurch true true .ja = some .ja ∧ grundDringtDurch true true .nein = some .nein ∧
     grundDringtDurch true false .ja = some .nein ∧ grundDringtDurch false true .nein = none := by
   decide
@@ -227,7 +227,7 @@ def unterpachtKlauselNichtig (unbeschraenkt : Bool) (weitererGrund : Option Wert
     | some wichtig => wichtig.nicht
 
 /-- Unbeschränkt ist immer nichtig; lit a ist beim befristeten Vertrag zu weit, beim unbefristeten nicht. -/
-theorem klausel_beispiele :
+theorem klgg_klausel_beispiele :
     generalpachtKlauselNichtig false true false [] = true ∧ generalpachtKlauselNichtig false false false [.a, .d] = false ∧
     generalpachtKlauselNichtig true false false [.a] = true ∧ generalpachtKlauselNichtig false false true [.d] = true ∧
     unterpachtKlauselNichtig true none = .ja ∧ unterpachtKlauselNichtig false none = .nein ∧
