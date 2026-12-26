@@ -16,7 +16,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/WWFSG/Eigenmittelersatz.lean"
+        "AustrianLawLean/WWFSG/Eigenmittelersatz.lean",
+        "AustrianLawLean/WWFSG/Grundbegriffe.lean"
       ],
       "notiz": "Wiener Wohnbauförderungs- und Wohnhaussanierungsgesetz; Z 12 (Jungfamilie) zitiert"
     },
@@ -230,6 +231,328 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/WWFSG/Veraeusserung.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40017121",
+      "hash": "sha256:3252b17b3489029f5eff6795459e07c9a07359005bc5f37cde7e138f109d3557",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Grundbegriffe.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40017739",
+      "hash": "sha256:b4d2f03453f14d9e106bfae05cd235b4a141ede262c20ddbdb39d66cb34a653b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Neubau.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40013183",
+      "hash": "sha256:8ffe9731c0c96d043019e11b844cd37ce5e03e95c42ea40bbfee747ac3d7eb90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Neubau.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40016678",
+      "hash": "sha256:54e8d53b4cf85452289a66faea0ba4e3b15c22b03d34ad2f4010bb35ed0c917c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Neubau.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LWI40016679",
+      "hash": "sha256:447449c44786effcc4e48938a2e3cfb354c1dc97d51011905ed5136962ee5374",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Neubau.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LWI40016681",
+      "hash": "sha256:2959ecc5549abea98a484755bdd14d626925cac7830389c9af91e00fddac37f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Neubau.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LWI40017129",
+      "hash": "sha256:955fac0ae14396b6e0166f1ec9ec5ebe294aa6d3e2d21542698722bce9c8c246",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Neubau.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LWI40001206",
+      "hash": "sha256:34d98a73e345eb99b41984b86232d139f3f69231a671d8dc06da295d79c8e342",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Neubau.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "LWI40001254",
+      "hash": "sha256:63d5d379301590939c8c753963ef9c16b4a75e4222000a2caa8d85abc8849e00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Neubau.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LWI40017130",
+      "hash": "sha256:0fa235ef1f2a5e8f5ac4c5eb8eb03336a1b5b87866e156625aaee1589097aff1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LWI40016722",
+      "hash": "sha256:bad2a6365edca9c1db13b1c60cfce8853e9f4c298ac3ad7af130ff509fa16c91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LWI40017131",
+      "hash": "sha256:8b9431e465e886e48f51081fe600a4815c72df974d54ad590a1099479b44df06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LWI40016724",
+      "hash": "sha256:975fc3efe6eadc11a51f4540407a61f408c14ca17d66096a01e012bdba0eb321",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LWI40016726",
+      "hash": "sha256:8922497a6ce6bd94432da1c96330d1e21a0d5e8a5f170039262177889675ef0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LWI40016727",
+      "hash": "sha256:c59f333485772429a75695f2021ae1f0147086889a2cbd790dd089f479526d06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LWI40001216",
+      "hash": "sha256:04d9b46bc9226eb16425bb1d95014129c654749bb27936bcdaafc69a1c94ad8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LWI40016728",
+      "hash": "sha256:206e05514e7ed97f084c93d6f98dfc15689956dcf28e3734cf5a7d2b22e1ebd9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LWI40001221",
+      "hash": "sha256:7192d09134d256bd9d642bcb4a979c64c9f5182577410821495fe65b605bae10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LWI40016687",
+      "hash": "sha256:381762586c1d63b1d6e01368507fcd0c1a15a202205a747778304e4001d8431d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LWI40001232",
+      "hash": "sha256:2ae28a84a7ae681f5bd17bbd501cfce1882c739ce77c530fa5ba05b179834f66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LWI40001235",
+      "hash": "sha256:a7e4f2847051ffa8741406a0a6ee4eda89b4092ed2347c2f64d68ddf939866c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LWI40001186",
+      "hash": "sha256:630b12606eb20252c94abc2bec9aed97c2514d68d73f30ba334a3768847d5098",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Neubau.lean"
+      ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "25b",
+      "dokumentnummer": "LWI40001199",
+      "hash": "sha256:f5bf2638e4d12e41937694339b2d1a8015674344fa13cbb38bf334228640a28e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Neubau.lean"
       ]
     }
   ],
