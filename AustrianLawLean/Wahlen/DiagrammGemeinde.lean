@@ -14,7 +14,7 @@ Siehe die eingebundenen Module.
 ## Befunde
 
 * **Baum und Module stimmen überein (`baum_wie_module`):** für alle neun Länder, 15 und 16 Jahre, jede Staatsangehörigkeit,
-  Hauptwohnsitz oder weiteren Wohnsitz und kurzen, vorübergehenden Aufenthalt.
+  Hauptwohnsitz oder weiteren Wohnsitz, mit und ohne Eintragung in die Wählerevidenz und kurzen, vorübergehenden Aufenthalt.
 
 Vereinfacht: Der Ausschluss durch ein Gericht steht nicht im Baum (Hinweis am Ende), ebenso wenig Sonderfälle von Graz und Innsbruck,
 die wie das übrige Land sind.
@@ -44,6 +44,7 @@ inductive Frage where
   | burgenlandMitWohnsitz
   | kurzInTirolVorarlberg
   | wienUndNichtOesterreich
+  | euBurgenlandOhneEintragung
   deriving DecidableEq, Repr
 
 /-- Die Antwort auf eine Frage. -/
@@ -54,6 +55,7 @@ def antwort (l : Bundesland) (w : Waehler) : Frage → Bool
   | .burgenlandMitWohnsitz => decide (l = .burgenland) && w.weitererWohnsitz
   | .kurzInTirolVorarlberg => decide (l = .tirol ∨ l = .vorarlberg) && w.nurVoruebergehend
   | .wienUndNichtOesterreich => decide (l = .wien) && (w.staatsangehoerigkeit != .oesterreich)
+  | .euBurgenlandOhneEintragung => decide (l = .burgenland) && (w.staatsangehoerigkeit != .oesterreich) && !w.eingetragen
 
 /-- Die Enden. -/
 inductive Ergebnis where
@@ -74,7 +76,8 @@ def auswerten (l : Bundesland) (w : Waehler) : Baum → Ergebnis
 
 /-- Ab „Ja, Sie haben dort einen Wohnsitz, der zählt“. -/
 def nachWohnsitz : Baum :=
-  .frage .kurzInTirolVorarlberg (.blatt .nein) (.frage .wienUndNichtOesterreich (.blatt .nurBezirk) (.blatt .ja))
+  .frage .euBurgenlandOhneEintragung (.blatt .nein)
+    (.frage .kurzInTirolVorarlberg (.blatt .nein) (.frage .wienUndNichtOesterreich (.blatt .nurBezirk) (.blatt .ja)))
 
 /-- Der Baum. -/
 def baum : Baum :=
@@ -94,8 +97,9 @@ def nachModulen (l : Bundesland) (w : Waehler) : Ergebnis :=
 def lagen : List Waehler :=
   [15, 16].flatMap fun a =>
     [Staatsangehoerigkeit.oesterreich, .euMitgliedstaat, .andere].flatMap fun s =>
-      [(true, false), (false, true), (false, false)].flatMap fun p =>
-        [true, false].map fun v => ⟨a, s, p.1, p.2, none, false, false, v⟩
+      [Wohnsitzlage.haupt, .ohneHaupt true none, .ohneHaupt false none].flatMap fun p =>
+        [true, false].flatMap fun e =>
+          [true, false].map fun v => ⟨a, s, p, e, false, v⟩
 
 /-- **Satz (Baum und Module):** In jeder der geprüften Lagen und in jedem Land führt der Baum zu dem, was die Module sagen. -/
 theorem baum_wie_module : ∀ l ∈ Landesverfassung.Tabelle.alleLaender, ∀ w ∈ lagen,
@@ -122,7 +126,9 @@ def diagrammKnoten : List Knoten :=
       `AustrianLawLean.Wahlen.Uebersicht.gemeindeWaehlt,
     knoten "wienUndNichtOesterreich" "Wien, aber nicht\nösterreichisch?" .zwischen
       `AustrianLawLean.Wahlen.Uebersicht.gemeindeWaehlt (risLand "LWI40005972"),
-    knoten "ja" "Ja, Sie dürfen wählen,\nwenn kein Gericht Sie\nausgeschlossen hat." .erfuellt
+    knoten "euBurgenlandOhneEintragung" "Burgenland, Unionsbürger:\nweder in der Wählerevidenz\nnoch (Zweitwohnsitz) bis zum\nStichtag beantragt?" .zwischen
+      `AustrianLawLean.Wahlen.Uebersicht.gemeindeWaehlt (risLand "LBG40024267"),
+    knoten "ja" "Ja, wenn Sie am Stichtag\nim Wählerverzeichnis stehen\nund kein Gericht Sie\nausgeschlossen hat." .erfuellt
       `AustrianLawLean.Wahlen.Uebersicht.gemeindeWaehlt,
     knoten "nurBezirk" "Gemeinderat: nein.\nBezirksvertretung: ja." .ende `AustrianLawLean.Wahlen.Uebersicht.gemeindeWaehlt
       (risLand "LWI40005972"),
@@ -138,14 +144,16 @@ def diagramm : Diagramm where
       { von := "alter16", nach := "nein", beschriftung := "nein" },
       { von := "staatOderEu", nach := "hauptwohnsitz", beschriftung := "ja" },
       { von := "staatOderEu", nach := "nein", beschriftung := "nein" },
-      { von := "hauptwohnsitz", nach := "kurzInTirolVorarlberg", beschriftung := "ja" },
+      { von := "hauptwohnsitz", nach := "euBurgenlandOhneEintragung", beschriftung := "ja" },
       { von := "hauptwohnsitz", nach := "burgenlandMitWohnsitz", beschriftung := "nein" },
-      { von := "burgenlandMitWohnsitz", nach := "kurzInTirolVorarlberg", beschriftung := "ja" },
+      { von := "burgenlandMitWohnsitz", nach := "euBurgenlandOhneEintragung", beschriftung := "ja" },
       { von := "burgenlandMitWohnsitz", nach := "nein", beschriftung := "nein" },
       { von := "kurzInTirolVorarlberg", nach := "nein", beschriftung := "ja" },
       { von := "kurzInTirolVorarlberg", nach := "wienUndNichtOesterreich", beschriftung := "nein" },
       { von := "wienUndNichtOesterreich", nach := "nurBezirk", beschriftung := "ja" },
-      { von := "wienUndNichtOesterreich", nach := "ja", beschriftung := "nein" } ]
+      { von := "wienUndNichtOesterreich", nach := "ja", beschriftung := "nein" },
+      { von := "euBurgenlandOhneEintragung", nach := "nein", beschriftung := "ja" },
+      { von := "euBurgenlandOhneEintragung", nach := "kurzInTirolVorarlberg", beschriftung := "nein" } ]
 
 def Frage.kennung : Frage → String
   | .alter16 => "alter16"
@@ -154,6 +162,7 @@ def Frage.kennung : Frage → String
   | .burgenlandMitWohnsitz => "burgenlandMitWohnsitz"
   | .kurzInTirolVorarlberg => "kurzInTirolVorarlberg"
   | .wienUndNichtOesterreich => "wienUndNichtOesterreich"
+  | .euBurgenlandOhneEintragung => "euBurgenlandOhneEintragung"
 
 def Baum.kennung : Baum → String
   | .blatt .ja => "ja"

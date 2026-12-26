@@ -32,6 +32,20 @@
       "dateien": [
         "AustrianLawLean/NOeLTWO/Wahlrecht.lean"
       ]
+    },
+    {
+      "kurz": "NÖ LWO",
+      "gesetzesnummer": "20000067",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LNO40057734",
+      "hash": "sha256:36a80ff9842d9f1488fea6b52ccb34d3ba7c5e8f16ee133bf1b655da506db26d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Wahlen/Wahlkarte.lean"
+      ]
     }
   ]
 }

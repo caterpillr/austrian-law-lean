@@ -46,6 +46,20 @@
       "dateien": [
         "AustrianLawLean/TirGWO/Wahlrecht.lean"
       ]
+    },
+    {
+      "kurz": "TGWO 1994",
+      "gesetzesnummer": "20000186",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "34a",
+      "dokumentnummer": "LTI40055547",
+      "hash": "sha256:4140870f6daa3de1bd214cb199856bb091a556e6d322ad1beeb92f31ec7592eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Wahlen/Wahlkarte.lean"
+      ]
     }
   ]
 }

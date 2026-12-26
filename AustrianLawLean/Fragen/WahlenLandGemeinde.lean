@@ -41,11 +41,13 @@ theorem noe_buergermeister : buergermeister .niederoesterreich = .gemeinderat :=
 
 /-- **Frage:** Ich bin vor drei Jahren von Vorarlberg nach Deutschland gezogen und Österreicherin. Darf ich den Landtag wählen
 oder selbst kandidieren?
-    **Antwort:** Wählen ja, wenn die Verlegung des Hauptwohnsitzes nicht mehr als zehn Jahre zurückliegt (§ 19 Abs 2 LTWG).
-Gewählt werden nein: Wählbar sind nur Landesbürger (§ 21 Abs 1 LTWG). -/
+    **Antwort:** Wählen ja, wenn die Verlegung des Hauptwohnsitzes nicht mehr als zehn Jahre zurückliegt (§ 19 Abs 2 LTWG) und
+Sie sich bei Ihrer letzten Gemeinde auf Antrag in die Wählerkartei eintragen lassen (§§ 3 Abs 2, 4 Wählerkarteigesetz).
+Ohne Eintragung nicht. Gewählt werden nein: Wählbar sind nur Landesbürger (§ 21 Abs 1 LTWG). -/
 theorem vorarlberg_aus_dem_ausland :
-    landtagWaehlt .vorarlberg (.imAusland 30 3 false) = true ∧ landtagWaehlt .vorarlberg (.imAusland 30 11 false) = false ∧
-      landtagWaehlbar .vorarlberg (.imAusland 30 3 false) = false := by
+    landtagWaehlt .vorarlberg (.imAusland 30 3 true) = true ∧ landtagWaehlt .vorarlberg (.imAusland 30 3 false) = false ∧
+      landtagWaehlt .vorarlberg (.imAusland 30 11 true) = false ∧
+      landtagWaehlbar .vorarlberg (.imAusland 30 3 true) = false := by
   decide +kernel
 
 end AustrianLawLean.Fragen.WahlenLandGemeinde

@@ -24,7 +24,7 @@ Am 25. Dezember 2026 im RIS beim VfGH, VwGH und bei den Landesverwaltungsgericht
 
 ## Nicht modelliert
 
-Wählerverzeichnis, Ausschluss und Verurteilungsfolgen (Eingabe `ausgeschlossen`), Stichtag (§ 22).
+Wählerverzeichnis, Ausschluss und Verurteilungsfolgen (Eingabe `ausgeschlossen`), Stichtag (§ 22). Wer im Ausland lebt, wählt nur mit Eintragung in die Wählerkartei; das prüft erst `Wahlen.Uebersicht.eintragungErfuellt`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -161,6 +161,34 @@
       "dateien": [
         "AustrianLawLean/BgldGWO/Wahlrecht.lean"
       ]
+    },
+    {
+      "kurz": "Bgld. GWO 1992",
+      "gesetzesnummer": "10000304",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "30b",
+      "dokumentnummer": "LBG40027751",
+      "hash": "sha256:a86c1575d81e6ed21a2001d06689b699e8a09b2f5d7916cd158c482fc8c6e387",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Wahlen/Wahlkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GWO 1992",
+      "gesetzesnummer": "10000304",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "55b",
+      "dokumentnummer": "LBG40024289",
+      "hash": "sha256:594b69e6154c5f8a0128992f4e80d099e0f7572bd035ac9d8d943fa9f82a9640",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Wahlen/Wahlkarte.lean"
+      ]
     }
   ]
 }

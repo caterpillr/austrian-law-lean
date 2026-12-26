@@ -3,7 +3,7 @@
 Seite `site/wahlen-land-gemeinde.md`, zwei Tabellen (Landtag, Gemeinde) mit je neun Ländern; Vergleich in `Wahlen/Uebersicht.lean`.
 Neu: `Wahlrecht.lean` für die Landtagswahlen in Burgenland, Niederösterreich, Oberösterreich, Steiermark und Vorarlberg, die
 Wiener Gemeindewahlordnung und die Gemeindewahlen in Kärnten, Niederösterreich, Oberösterreich, Tirol, Vorarlberg und Graz;
-`Wahlen/Waehler.lean`, `Wahlen/DiagrammGemeinde.lean`, `Fragen/WahlenLandGemeinde.lean` (4 Fragen). Ergänzt: Burgenland, Salzburg,
+`Wahlen/Waehler.lean`, `Wahlen/DiagrammGemeinde.lean`, `Wahlen/Wahlkarte.lean` (Fristen der Wahlkarte und vorgezogener Wahltag), `Fragen/WahlenLandGemeinde.lean` (4 Fragen). Ergänzt: Burgenland, Salzburg,
 Steiermark (Wahlperiode, Bürgermeisterwahl); Altersgrenzen um Gemeindewahl (16 und 18).
 
 ## Tabellenzeile → Funktion → Paragraf
@@ -16,10 +16,10 @@ Steiermark (Wahlperiode, Bürgermeisterwahl); Altersgrenzen um Gemeindewahl (16 
 | Kärnten | `KtnLWO.wahlberechtigt`/`waehlbar`, `Uebersicht.landtagWaehlt` | § 17 K-LTWO LKT40014935 |
 | Niederösterreich | `NOeLTWO.wahlberechtigt`/`waehlbar`, `Uebersicht.landtagWaehlt` | § 21 NÖ LWO LNO40060718 |
 | Oberösterreich | `OoeLTWO.wahlberechtigt`/`waehlbar`, `Uebersicht.landtagWaehlt` | § 20 Oö. LWO LOO40021887 |
-| Salzburg | `SbgLTWO.wahlberechtigt`/`waehlbar`, `Uebersicht.landtagWaehlt` | § 20 LTWO LSB40026587 |
+| Salzburg | `SbgLTWO.wahlberechtigt`/`waehlbar`, `Uebersicht.landtagWaehlt` | § 20 LTWO LSB40026587, § 22a LSB40026591 und § 21 LSB40026588 (Antrag aus dem Ausland) |
 | Steiermark | `StmkLTWO.wahlberechtigt`/`waehlbar`, `Uebersicht.landtagWaehlt` | § 20 LTWO LST40024623 |
-| Tirol | `TirLTWO.wahlberechtigt`/`waehlbar`, `Uebersicht.landtagWaehlt` | § 2 TLWO LTI40039983 |
-| Vorarlberg | `VbgLTWG.wahlberechtigt`/`waehlbar`, `Uebersicht.landtagWaehlt` | § 19 LTWG LVB40000881 |
+| Tirol | `TirLTWO.wahlberechtigt`/`waehlbar`, `Uebersicht.landtagWaehlt` | § 2 TLWO LTI40039983, § 17 LTI40055499 (Antrag aus dem Ausland) |
+| Vorarlberg | `VbgLTWG.wahlberechtigt`/`waehlbar`, `Uebersicht.landtagWaehlt` | § 19 LTWG LVB40000881, § 23 LVB40044099, §§ 3, 4 Wählerkarteigesetz (Antrag aus dem Ausland) |
 | Wien | `WrGWO.Wahlrecht.wahlberechtigtGemeinderat`/`waehlbarGemeinderat`, `Uebersicht.landtagWaehlt` | § 16 GWO LWI40005972 |
 
 ### Gemeinde
@@ -38,23 +38,28 @@ Steiermark (Wahlperiode, Bürgermeisterwahl); Altersgrenzen um Gemeindewahl (16 
 
 Wahlperiode des Landtages: `Landesverfassung.Wahlrecht.wahlperiode`.
 
+Wahlkarte: `Wahlen.Wahlkarte.fristen`, je Land eine Instanz; die Paragraphen stehen in der Tabelle der Seite und im Modulkopf.
+
 ## Auslegungen
 
 - Die älteren Module rechnen mit Geburtstag und Wahltag: verglichen wird eine Person, die am gedachten Wahltag genau `alter` Jahre
   alt ist und am 1. Jänner Geburtstag hat. Der Geburtstag am Tag nach der Wahl kommt so nicht vor.
 - Niederösterreich: Nach dem Wortlaut von § 41 NÖ LWO sind alle nach § 21 Wahlberechtigten wählbar, also auch die eingetragenen
   Auslandsniederösterreicher.
-- Burgenland: Unionsbürger gelten im Vergleich als in die Gemeinde-Wählerevidenz eingetragen; auf der Seite steht die Bedingung.
+- `Waehler.eingetragen` steht für die Eintragung auf Antrag: aus dem Ausland (Niederösterreich, Salzburg, Tirol, Vorarlberg) und für
+  Unionsbürger in die Gemeinde-Wählerevidenz im Burgenland.
+- `landtagWaehlt` heißt „kann wählen“ und schließt die Eintragung aus dem Ausland ein.
 - Ausschluss nach Verurteilungen ist in allen neuen Modulen Eingabe.
 - Vorarlberg: Der Ausschluss wegen kurzen vorübergehenden Aufenthalts steht beim Wahlrecht (§ 8 GWG), nicht bei der Wählbarkeit
   (§ 9); das Modell trennt beides.
 
 ## Fehlt
 
-- Tabelle zu Wahlkarte und Vorwahltag: die Vorschriften wurden nicht vollständig gelesen.
-- Berichtigung des Wählerverzeichnisses je Land, Wahltermine.
-- Stichtag außer in Oberösterreich; Wählbarkeit zum Bürgermeister; zusätzliche Voraussetzungen für Unionsbürger als Kandidaten
-  (nur als Hinweis mit Link); Ausnahmen der direkten Bürgermeisterwahl (nur als Hinweis mit Beispiel Kärnten).
+- Wahltermine, Rücksendung der Wahlkarte, Fristen der Berichtigung des Wählerverzeichnisses je Land (die Seite sagt nur, dass
+  man während der Einsichtsfrist eine Berichtigung beantragen kann).
+- Stichtag außer in Kärnten und Oberösterreich (Landtag); zusätzliche Voraussetzungen für Unionsbürger als Kandidaten (nur als
+  Hinweis mit Beispielen); Ausnahmen der direkten Bürgermeisterwahl (nur als Hinweis mit Beispiel Kärnten).
+- Ein vorgezogener Wahltag wurde nur in Burgenland und Kärnten gefunden; gesucht wurde in den Gesamtfassungen der Wahlordnungen.
 
 ## Korrekturen
 
@@ -77,12 +82,13 @@ Satz im Modul): alle erkannt.
 Geprüft: die neuen Landesmodule, `Waehler`, `Uebersicht`, `DiagrammGemeinde` und die zwei neuen Definitionen in Burgenland,
 Salzburg und Steiermark. Überlebende Mutanten beim Wiener Bezirkswahlrecht, beim Grazer Wahlalter und bei der niederösterreichischen
 Auslandsfrist wurden mit neuen Sätzen getötet (`bezirk_grenzen`, `graz_waehlbar_alter`, `eintragung_allein_nicht`); dazu kam
-`ausgeschlossen_nirgends`. Danach bleiben nur diese, alle begründet:
+`ausgeschlossen_nirgends`. Danach bleiben nur diese, alle begründet (Stand nach der Behebung der Review-Befunde):
 
-- `Uebersicht` (16): Wahltag ±1 und Geburtstag am 1. Jänner (Tag, Monat) ändern kein Alter am 10. Oktober; 11 statt 12 Monate je
+- `Uebersicht` (15): Wahltag ±1 und Geburtstag am 1. Jänner (Tag, Monat) ändern kein Alter am 10. Oktober; 11 statt 12 Monate je
   Jahr trennt 10 und 11 Jahre ebenso; die Vorgabe `getD` wirkt nur ohne Auslandsaufenthalt, wo die Schalter aus sind; die
   Schalter zum Ende des Ausschlusses und zum Antrag ändern kein `.ja`; bei den Lebensbereichen zählt nur die Schwelle zwei.
-- `DiagrammGemeinde` (21): alle in `lagen`, der Testmenge des Satzes `baum_wie_module`.
-- `Waehler` (5): Schalter, die bei diesem Konstruktor nichts bewirken.
+- `DiagrammGemeinde` (20): alle in `lagen`, der Testmenge des Satzes `baum_wie_module`.
+- `Waehler` (2): der Schalter ‚nur vorübergehend‘ wirkt ohne Hauptwohnsitz nicht.
+- `Wahlkarte` (2): Burgenland und Kärnten sowie Nieder- und Oberösterreich haben gleiche Fristen (gleichwertig).
 - `OoeLTWO` (2): die 82 Tage des Stichtags; sie bindet der Seitentest.
 - `StmkLTWO` (1): `wahlberechtigt` statt `landesbuerger` bei der Wählbarkeit, gleichwertig wegen „ab 18“.

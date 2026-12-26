@@ -19,6 +19,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Am 25. Dezember 2026 im RIS beim VfGH, VwGH und bei den Landesverwaltungsgerichten abgefragt: ‚TGWO 1994 §7‘, ‚Tir GdWO 1994 §7‘, ‚Innsbrucker WahlO 2011 §5‘. Gefunden: nichts. Andere Schreibweisen der Norm sind damit nicht ausgeschlossen.
 
+VfGH 18. 9. 2024, W I 1/2024 (ECLI:AT:VFGH:2024:WI1.2024), Leitsatz gelesen: Die Anfechtung der Innsbrucker Gemeinderats- und Bürgermeisterwahl 2024 blieb ohne Erfolg; die direkte Wahl des Bürgermeisters ist durch eine Verfassungsbestimmung der Wahlordnung verfassungskonform angeordnet.
+
 ## Befunde
 
 * **Kurzer, nur vorübergehender Aufenthalt (`tir_kurz_voruebergehend_nicht`):** Trotz Hauptwohnsitz kein Wahlrecht, in Tirol und in Innsbruck.

@@ -146,6 +146,20 @@
       "dateien": [
         "AustrianLawLean/SbgGWO/Wahlrecht.lean"
       ]
+    },
+    {
+      "kurz": "Sbg. GWO 1998",
+      "gesetzesnummer": "10001108",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LSB40027472",
+      "hash": "sha256:7733ecfa9d3f669d8a625d1111165b6372a4557fb7a48a415df6899972a0fd15",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Wahlen/Wahlkarte.lean"
+      ]
     }
   ]
 }

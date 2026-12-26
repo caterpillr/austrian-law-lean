@@ -67,7 +67,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Am 22. Dezember 2026 im RIS mit der Normbezeichnung ‚GdWO Bgld‘ abgefragt (sie erfasst auch ‚GdWO Bgld 1992‘ und die Vorgänger):
 beim VfGH 21 Rechtssätze und 25 Entscheidungstexte, beim VwGH zwei Rechtssätze und zwei Entscheidungstexte. Die Suche nach
 ‚GWO Bgld‘ gab nichts. Gelesen sind die Erwägungen von B 2515/97, B 123/08, B 1904/07, B 2003/07 und WII-2/97, B 124/08 und
-VwGH 2002/01/0490 (Zurückweisung wegen Unzuständigkeit, in der Sache ohne Aussage); von B 2516/97 und G 287/97 nur Leitsatz und
+VwGH 2002/01/0490 (Zurückweisung wegen Unzuständigkeit, in der Sache ohne Aussage). Zur gleichlautenden Regel des
+§ 24 Abs 3 LTWO verlangt VfGH 17. 6. 2025, W IV 1/2025 (ECLI:AT:VFGH:2025:WIV1.2025), ebenfalls zwei Kriterien (nur familiäre
+Anknüpfung genügt nicht); von B 2516/97 und G 287/97 nur Leitsatz und
 Spruch. Die übrigen Treffer sind **nicht** gelesen. Zum Wohnsitz:
 
 * VfGH 1. 3. 1999, B 2515/97 (ECLI:AT:VFGH:1999:B2515.1997), zu einer früheren Fassung des § 17: Der Beschwerdeführer hielt die

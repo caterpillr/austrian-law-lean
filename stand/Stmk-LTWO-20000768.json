@@ -32,6 +32,20 @@
       "dateien": [
         "AustrianLawLean/StmkLTWO/Wahlrecht.lean"
       ]
+    },
+    {
+      "kurz": "Stmk. LTWO",
+      "gesetzesnummer": "20000768",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LST40031766",
+      "hash": "sha256:3e2c38811f27837ea857461a4d7667e0396991f65618ae7ca301f78dd37d1f0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Wahlen/Wahlkarte.lean"
+      ]
     }
   ]
 }

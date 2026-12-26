@@ -33,6 +33,20 @@
       "dateien": [
         "AustrianLawLean/WrGWO/Wahlrecht.lean"
       ]
+    },
+    {
+      "kurz": "Wr. GWO 1996",
+      "gesetzesnummer": "20000320",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LWI40017250",
+      "hash": "sha256:2c95d00eee6ef7ae97e72edc82b3cf7c06be757e8f4b44cd272cd03cb90b54f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Wahlen/Wahlkarte.lean"
+      ]
     }
   ]
 }

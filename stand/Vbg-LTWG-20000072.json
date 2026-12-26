@@ -32,6 +32,34 @@
       "dateien": [
         "AustrianLawLean/VbgLTWG/Wahlrecht.lean"
       ]
+    },
+    {
+      "kurz": "Vbg. LTWG",
+      "gesetzesnummer": "20000072",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40044087",
+      "hash": "sha256:62f5e43c213ef2d33e9e72e372376788c7e40684fa20047430ca853846f24af1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Wahlen/Wahlkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. LTWG",
+      "gesetzesnummer": "20000072",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LVB40044099",
+      "hash": "sha256:23d67121f207da2f5715aef0bd60f00170f8a79ff238c55de08799ea0e62ac87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Wahlen/Uebersicht.lean"
+      ]
     }
   ]
 }

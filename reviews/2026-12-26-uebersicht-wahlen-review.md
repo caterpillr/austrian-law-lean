@@ -156,3 +156,44 @@ K1: 3, K2: 4, K3: 6, K4: 2.
 - K4-2 Männliche Formen.
 
 **Urteil: nicht reif.**
+
+## Erledigung
+
+26. Dezember 2026. Jeder Befund wurde am Normtext nachgelesen; alle 15 tragen.
+
+- **K1-1:** In allen vier Zellen ‚Ja, nur auf Antrag‘ mit Fundstelle je Land; für Salzburg und Tirol der Zusatz ‚letzter Hauptwohnsitz‘.
+  `Uebersicht.eintragungErfuellt` gilt für Salzburg, Tirol und Vorarlberg; `landtag_ausland_ohne_eintragung` sagt jetzt ‚nirgends‘.
+  Die Module `SbgLTWO` und `TirLTWO` und die Frage für Tirol waren richtig.
+- **K1-2:** `vorarlberg_aus_dem_ausland` verlangt die Wählerkartei und hat den Gegenfall ohne Eintragung.
+- **K1-3:** Eigener Knoten im Baum, Zelle und Hinweis; `bgldPerson` setzt die Eintragung nicht mehr still (`bgld_eu_ohne_eintragung`).
+- **K2-1:** Satz zum Wählerverzeichnis und Stichtag vor den Tabellen und im Endknoten.
+- **K2-2:** ‚Hauptwohnsitz; sonst ein weiterer, wenn er zählt‘.
+- **K2-3:** Meldung und ‚offensichtlich nur vorübergehend‘ ergänzt.
+- **K2-4:** ‚in Kärnten und Oberösterreich‘; `KtnLWO.stichtagTageVorWahl`, Satz `stichtag_kaernten_ooe`.
+- **K3-1:** Fundstellen für Wahlperiode und Bürgermeister in jeder Zeile.
+- **K3-2:** Link auf § 16 GemWO.
+- **K3-3:** Spalte ‚In den Gemeinderat gewählt werden‘ mit Paragraf je Land.
+- **K3-4:** W IV 1/2025 im Volltext gelesen und in `BgldLTWO` (mit Beispielsatz `nur_familie_reicht_nicht`) und `BgldGWO` aufgenommen;
+  W I 1/2024 (Leitsatz gelesen) in `TirGWO`.
+- **K3-5:** `ausgeschlossen_nirgends` und `kurz_voruebergehend` prüfen auch die Wählbarkeit. Den dritten Fall (falsche Landesfunktion
+  mit gleichen Werten) kann kein Satz unterscheiden; ihn hält der Seitentest mit einer Liste der Aufrufe je Zweig fest.
+- **K3-6:** `BgldLTWO.weitererWohnsitzZaehlt` ruft `BgldGWO.wohnsitzBegruendet` auf und liefert eine `Wertung`. `Waehler` hat statt
+  zweier unabhängiger Felder die Aufzählung `Wohnsitzlage`.
+- **K4-1:** Linktexte je Paragraf.
+- **K4-2:** Neutrale Formen auf der Seite, wo der Satz dadurch nicht länger wird.
+
+Dazu: Tabelle zu Wahlkarte und Vorwahltag (`Wahlen/Wahlkarte.lean`, alle Fundstellen selbst gelesen), ein Absatz zur Berichtigung
+des Wählerverzeichnisses, Staatsbürgerschaft für das Bürgermeisteramt. Für Vorarlberg verlangt § 9 Abs 3 ‚Bürger der Gemeinde‘; das
+Land steht deshalb nicht in dieser Aufzählung.
+
+Offen:
+- Das Wählerkarteigesetz hat keinen Eintrag in `stand/` (Gesetzesnummer nicht ermittelt, Abrufgrenze erreicht); seine
+  Dokumentnummern stehen nicht in den Modulköpfen, die Seite verlinkt § 4.
+- Die neuen Einträge in `stand/` wurden aus zwischengespeicherten Gesamtfassungen ergänzt, ohne neuen Abruf.
+- Dass es außerhalb von Burgenland und Kärnten keinen vorgezogenen Wahltag gibt, stützt sich auf die Wortsuche in den
+  Gesamtfassungen.
+
+Keine Zeile in `CORRECTIONS.md`: An schon veröffentlichten Ergebnissen hat sich nichts geändert.
+
+Mutationsprüfung der geänderten und neuen Definitionen: siehe Paketbericht; die Überlebenden sind dort begründet. Die
+Wählbarkeit in `BgldLTWO`, `KtnGBWO`, `OoeKWO` und `VbgGWG` gegen die Sätze von `Uebersicht`: 30 von 30 Mutanten getötet.

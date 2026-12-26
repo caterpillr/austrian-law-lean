@@ -46,6 +46,20 @@
       "dateien": [
         "AustrianLawLean/GrazGWO/Wahlrecht.lean"
       ]
+    },
+    {
+      "kurz": "Graz GWO",
+      "gesetzesnummer": "20000539",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LST40035514",
+      "hash": "sha256:dd0eec06bf5d578d1af57ab617873172c061fc9708a8cffc888b64a24d8a4431",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Wahlen/Wahlkarte.lean"
+      ]
     }
   ]
 }

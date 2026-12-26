@@ -46,6 +46,20 @@
       "dateien": [
         "AustrianLawLean/OoeLTWO/Wahlrecht.lean"
       ]
+    },
+    {
+      "kurz": "Oö. LWO",
+      "gesetzesnummer": "10000538",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LOO40021903",
+      "hash": "sha256:dbb2092650f42abc8294b9c91e116c57f513019108a61b1bdb1ac790f4c0a956",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Wahlen/Wahlkarte.lean"
+      ]
     }
   ]
 }

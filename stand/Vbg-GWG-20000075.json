@@ -60,6 +60,20 @@
       "dateien": [
         "AustrianLawLean/VbgGWG/Wahlrecht.lean"
       ]
+    },
+    {
+      "kurz": "Vbg. GWG",
+      "gesetzesnummer": "20000075",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40044140",
+      "hash": "sha256:996d4d1f5c864b37e7d0d502aa7f95b92e670fb7488a1383f6e2e2603a6d5b68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Wahlen/Wahlkarte.lean"
+      ]
     }
   ]
 }

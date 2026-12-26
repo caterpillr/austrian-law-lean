@@ -46,6 +46,34 @@
       "dateien": [
         "AustrianLawLean/BgldLTWO/Wahlrecht.lean"
       ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LBG40026893",
+      "hash": "sha256:306cf66b52b88999cf12afe6481ba30796371b4f615ae305353220bf87d8296c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Wahlen/Wahlkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. LTWO",
+      "gesetzesnummer": "10000427",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "54b",
+      "dokumentnummer": "LBG40024414",
+      "hash": "sha256:b6dd93e8b62f0ce330241963ec1e52556a5ce7abed76b57a6daa57f60fc2fb0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Wahlen/Wahlkarte.lean"
+      ]
     }
   ]
 }

@@ -65,7 +65,7 @@ theorem ausland_ohne_eintragung_nicht : wahlberechtigt (Waehler.imAusland 30 1 f
 
 /-- **Satz (nie ausgezogen):** Ohne Hauptwohnsitz und ohne Verlegung ins Ausland hilft die Eintragung nicht. -/
 theorem eintragung_allein_nicht :
-    wahlberechtigt ⟨30, .oesterreich, false, false, none, true, false, false⟩ = false := by
+    wahlberechtigt ⟨30, .oesterreich, .ohneHaupt false none, true, false, false⟩ = false := by
   decide
 
 example : waehlbar (Waehler.mitHauptwohnsitz 17 .oesterreich) = false := by decide

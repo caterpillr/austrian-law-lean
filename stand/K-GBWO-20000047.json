@@ -32,6 +32,34 @@
       "dateien": [
         "AustrianLawLean/KtnGBWO/Wahlrecht.lean"
       ]
+    },
+    {
+      "kurz": "K-GBWO",
+      "gesetzesnummer": "20000047",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LKT40021197",
+      "hash": "sha256:c651361e20bf1bcea62ff5181c9709f6df90a75b4fb824a7ae8a341d36221e71",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Wahlen/Wahlkarte.lean"
+      ]
+    },
+    {
+      "kurz": "K-GBWO",
+      "gesetzesnummer": "20000047",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "69a",
+      "dokumentnummer": "LKT40014993",
+      "hash": "sha256:016cc48ad219454c416aaacf725d19cf73488f5000530b0a0211e3e95ed80d1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Wahlen/Wahlkarte.lean"
+      ]
     }
   ]
 }

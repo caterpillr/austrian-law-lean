@@ -31,7 +31,9 @@ Funktion des Landesmoduls gebunden. Die Quellen mit Wortlaut und RIS-Nummer steh
 
 Die Module älteren Stils rechnen mit Geburtstag und Wahltag. Die Tabellen geben ihnen eine Person, die am Wahltag (ein gedachter
 10. Oktober 2027) genau `alter` Jahre alt ist und am 1. Jänner Geburtstag hat; der Randfall „Geburtstag am Tag danach“ kommt so
-nicht vor. Für Burgenland gilt ein Unionsbürger als in die Gemeinde-Wählerevidenz eingetragen.
+nicht vor. `landtagWaehlt` heißt „kann wählen“: In Salzburg, Tirol und Vorarlberg nennt das Gesetz die Wahlberechtigung aus dem
+Ausland ohne Antrag, ins Wählerverzeichnis (nur wer darin steht, wählt) kommt aber nur, wer auf Antrag in der Auslandsevidenz steht
+(`eintragungErfuellt`).
 
 ## Rechtsprechung
 
@@ -40,15 +42,26 @@ Siehe die eingebundenen Module.
 ## Befunde
 
 * **Alter in allen neun Ländern 16 und 18 (`landtag_alter`, `gemeinde_alter`).**
-* **Aus dem Ausland in vier Ländern beim Landtag (`landtag_ausland`):** Niederösterreich (mit Antrag), Salzburg, Tirol und Vorarlberg.
+* **Aus dem Ausland in vier Ländern beim Landtag, immer nur auf Antrag (`landtag_ausland`, `landtag_ausland_ohne_eintragung`):**
+  Niederösterreich, Salzburg, Tirol und Vorarlberg.
+* **EU-Bürger im Burgenland nur mit Eintragung in die Wählerevidenz (`bgld_eu_ohne_eintragung`).**
 * **Ein weiterer Wohnsitz reicht nur im Burgenland (`zweitwohnsitz_nur_burgenland`).**
 * **Bürgermeisterwahl (`buergermeister_direkt`):** direkt in Burgenland, Kärnten, Oberösterreich, Salzburg, Tirol und Vorarlberg;
   durch den Gemeinderat in Niederösterreich, der Steiermark und Wien.
 
+## Rechtsgrundlagen zum Antrag aus dem Ausland
+
+* Salzburg, § 22a Abs 3 LTWO (`LSB40026591`): „auf schriftlichen Antrag“; § 21 Abs 1 (`LSB40026588`): „An der Wahl nehmen nur
+  Wahlberechtigte teil, deren Namen im abgeschlossenen Wählerverzeichnis enthalten sind.“
+* Tirol, § 17 Abs 2 TLWO (`LTI40055499`): „auf Antrag“. In Salzburg und Tirol muss der Hauptwohnsitz vor dem Wegzug der letzte in
+  Österreich gewesen sein.
+* Vorarlberg, § 3 Abs 2 und § 4 Abs 1 Wählerkarteigesetz: „auf Antrag (§ 4)“; § 23 Abs 1 LTWG
+  (`LVB40044099`): ins Wählerverzeichnis nur, wer am Stichtag in der Wählerkartei steht.
+
 ## Nicht modelliert
 
 Alles, was die eingebundenen Module nicht modellieren; insbesondere Ausschlüsse nach Verurteilungen (Eingabe), Stichtage außer
-in Oberösterreich, Wahlkarten und Berichtigung des Wählerverzeichnisses.
+in Kärnten und Oberösterreich und die Berichtigung des Wählerverzeichnisses. Wahlkarten: `Wahlen.Wahlkarte`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -82,16 +95,20 @@ def tirPerson (w : Waehler) : TirLTWO.Person :=
   ⟨geburt w.alter, istAT w, w.hauptwohnsitz, w.jahreImAusland.isSome, w.jahreImAusland.isSome,
     ⟨12 * w.jahreImAusland.getD 0, 0⟩, w.ausgeschlossen, []⟩
 
-/-- Landtagswahl: wahlberechtigt. -/
+/-- Wer ohne Hauptwohnsitz aus dem Ausland wählt, muss in die Auslandsevidenz eingetragen sein (Salzburg, Tirol, Vorarlberg). -/
+def eintragungErfuellt (w : Waehler) : Bool :=
+  w.hauptwohnsitz || w.eingetragen
+
+/-- Landtagswahl: kann wählen (wahlberechtigt und, wo nötig, eingetragen). -/
 def landtagWaehlt : Bundesland → Waehler → Bool
   | .burgenland, w => BgldLTWO.Wahlrecht.wahlberechtigt w
   | .kaernten, w => KtnLWO.wahlberechtigt (ktnPerson w) wahltag
   | .niederoesterreich, w => NOeLTWO.Wahlrecht.wahlberechtigt w
   | .oberoesterreich, w => OoeLTWO.Wahlrecht.wahlberechtigt w
-  | .salzburg, w => SbgLTWO.wahlberechtigt (sbgPerson w) wahltag
+  | .salzburg, w => SbgLTWO.wahlberechtigt (sbgPerson w) wahltag && eintragungErfuellt w
   | .steiermark, w => StmkLTWO.Wahlrecht.wahlberechtigt w
-  | .tirol, w => TirLTWO.wahlberechtigt (tirPerson w) wahltag
-  | .vorarlberg, w => VbgLTWG.Wahlrecht.wahlberechtigt w
+  | .tirol, w => TirLTWO.wahlberechtigt (tirPerson w) wahltag && eintragungErfuellt w
+  | .vorarlberg, w => VbgLTWG.Wahlrecht.wahlberechtigt w && eintragungErfuellt w
   | .wien, w => WrGWO.Wahlrecht.wahlberechtigtGemeinderat w
 
 /-- Landtagswahl: wählbar. -/
@@ -108,8 +125,8 @@ def landtagWaehlbar : Bundesland → Waehler → Bool
 
 /-- Eingaben für die Module Burgenland, Salzburg und Steiermark (Gemeinde). -/
 def bgldPerson (w : Waehler) : BgldGWO.Wahlrecht.Person :=
-  { geburtstag := geburt w.alter, staatsangehoerigkeit := w.staatsangehoerigkeit, inWaehlerevidenz := true,
-    antragBisStichtag := true,
+  { geburtstag := geburt w.alter, staatsangehoerigkeit := w.staatsangehoerigkeit, inWaehlerevidenz := w.eingetragen,
+    antragBisStichtag := w.eingetragen,
     wohnsitz := ⟨w.hauptwohnsitz, w.weitererWohnsitz, .ofBool w.weitererWohnsitz, if w.weitererWohnsitz then 2 else 0,
       false, .nein, true⟩,
     gerichtlichAusgeschlossen := w.ausgeschlossen, ausschlussEndetInEinsichtsfrist := false, verurteilung := none }
@@ -188,25 +205,28 @@ theorem gemeinde_alter : ∀ l ∈ Landesverfassung.Tabelle.alleLaender, ∀ a �
 
 /-- **Satz (ohne Wohnsitz im Land):** Ohne Wohnsitz und ohne Auslandsregel wählt niemand den Landtag. -/
 theorem landtag_ohne_wohnsitz : ∀ l ∈ Landesverfassung.Tabelle.alleLaender,
-    landtagWaehlt l ⟨30, .oesterreich, false, false, none, false, false, false⟩ = false := by
+    landtagWaehlt l ⟨30, .oesterreich, .ohneHaupt false none, false, false, false⟩ = false := by
   decide +kernel
 
-/-- **Satz (Ausschluss):** Wer vom Wahlrecht ausgeschlossen ist, wählt in keinem Land, weder Landtag noch Gemeinderat. -/
+/-- **Satz (Ausschluss):** Wer vom Wahlrecht ausgeschlossen ist, wählt und wird in keinem Land gewählt, weder Landtag noch
+    Gemeinderat. -/
 theorem ausgeschlossen_nirgends : ∀ l ∈ Landesverfassung.Tabelle.alleLaender,
     landtagWaehlt l { Waehler.mitHauptwohnsitz 30 .oesterreich with ausgeschlossen := true } = false ∧
-      gemeindeWaehlt l { Waehler.mitHauptwohnsitz 30 .oesterreich with ausgeschlossen := true } = false := by
+      gemeindeWaehlt l { Waehler.mitHauptwohnsitz 30 .oesterreich with ausgeschlossen := true } = false ∧
+      landtagWaehlbar l { Waehler.mitHauptwohnsitz 30 .oesterreich with ausgeschlossen := true } = false ∧
+      gemeindeWaehlbar l { Waehler.mitHauptwohnsitz 30 .oesterreich with ausgeschlossen := true } = false := by
   decide +kernel
 
-/-- **Satz (Ausland beim Landtag):** Wer vor zehn Jahren oder kürzer ins Ausland gezogen ist, wählt in Niederösterreich (eingetragen),
-    Salzburg, Tirol und Vorarlberg, sonst nicht; nach mehr als zehn Jahren nirgends. -/
+/-- **Satz (Ausland beim Landtag):** Wer vor zehn Jahren oder kürzer ins Ausland gezogen und eingetragen ist, wählt in
+    Niederösterreich, Salzburg, Tirol und Vorarlberg, sonst nicht; nach mehr als zehn Jahren nirgends. -/
 theorem landtag_ausland : ∀ l ∈ Landesverfassung.Tabelle.alleLaender,
     landtagWaehlt l (.imAusland 30 10 true) = decide (l ∈ [.niederoesterreich, .salzburg, .tirol, .vorarlberg]) ∧
       landtagWaehlt l (.imAusland 30 11 true) = false := by
   decide +kernel
 
-/-- **Satz (Niederösterreich, Antrag):** Ohne Eintragung wählt man dort aus dem Ausland nicht; in den drei anderen Ländern schon. -/
+/-- **Satz (Antrag nötig):** Ohne Eintragung wählt man aus dem Ausland in keinem Land. -/
 theorem landtag_ausland_ohne_eintragung : ∀ l ∈ Landesverfassung.Tabelle.alleLaender,
-    landtagWaehlt l (.imAusland 30 5 false) = decide (l ∈ [.salzburg, .tirol, .vorarlberg]) := by
+    landtagWaehlt l (.imAusland 30 5 false) = false := by
   decide +kernel
 
 /-- **Satz (aus dem Ausland gewählt werden):** Nur in Niederösterreich (eingetragen). -/
@@ -219,12 +239,21 @@ theorem landtag_periode : ∀ l ∈ Landesverfassung.Tabelle.alleLaender,
     landtagPeriode l = some (if l = .oberoesterreich then 6 else 5) := by
   decide +kernel
 
-/-- **Satz (Unionsbürger in der Gemeinde):** Sie wählen den Gemeinderat überall außer in Wien, wo sie nur die Bezirksvertretung
-    wählen; gewählt werden sie ebenso. -/
+/-- **Satz (Unionsbürger in der Gemeinde):** Eingetragen wählen sie den Gemeinderat überall außer in Wien, wo sie nur die
+    Bezirksvertretung wählen; gewählt werden sie ebenso. -/
 theorem gemeinde_eu : ∀ l ∈ Landesverfassung.Tabelle.alleLaender,
-    gemeindeWaehlt l (.mitHauptwohnsitz 30 .euMitgliedstaat) = decide (l ≠ .wien) ∧
-      gemeindeWaehlbar l (.mitHauptwohnsitz 30 .euMitgliedstaat) = decide (l ≠ .wien) ∧
+    gemeindeWaehlt l { Waehler.mitHauptwohnsitz 30 .euMitgliedstaat with eingetragen := true } = decide (l ≠ .wien) ∧
+      gemeindeWaehlbar l { Waehler.mitHauptwohnsitz 30 .euMitgliedstaat with eingetragen := true } = decide (l ≠ .wien) ∧
       WrGWO.Wahlrecht.wahlberechtigtBezirk (.mitHauptwohnsitz 30 .euMitgliedstaat) = true := by
+  decide +kernel
+
+/-- **Satz (Burgenland, Eintragung):** Ohne Eintragung oder Antrag wählen Unionsbürger im Burgenland nicht, mit weiterem
+    Wohnsitz ebenso wenig; mit Eintragung dort schon. -/
+theorem bgld_eu_ohne_eintragung : ∀ l ∈ Landesverfassung.Tabelle.alleLaender,
+    gemeindeWaehlt l (.mitHauptwohnsitz 30 .euMitgliedstaat) = decide (l ≠ .wien ∧ l ≠ .burgenland) ∧
+      gemeindeWaehlbar l (.mitHauptwohnsitz 30 .euMitgliedstaat) = decide (l ≠ .wien ∧ l ≠ .burgenland) ∧
+      gemeindeWaehlt .burgenland (.nurWeitererWohnsitz 30 .euMitgliedstaat) = false ∧
+      gemeindeWaehlt .burgenland { Waehler.nurWeitererWohnsitz 30 .euMitgliedstaat with eingetragen := true } = true := by
   decide +kernel
 
 /-- **Satz (Drittstaatsangehörige):** Sie wählen den Gemeinderat in keinem Land. -/
@@ -239,10 +268,12 @@ theorem zweitwohnsitz_nur_burgenland : ∀ l ∈ Landesverfassung.Tabelle.alleLa
       landtagWaehlt l (.nurWeitererWohnsitz 30 .oesterreich) = decide (l = .burgenland) := by
   decide +kernel
 
-/-- **Satz (kurzer, vorübergehender Aufenthalt):** Er nimmt in Tirol und Vorarlberg das Wahlrecht in der Gemeinde. -/
+/-- **Satz (kurzer, vorübergehender Aufenthalt):** Er nimmt in Tirol und Vorarlberg das Wahlrecht in der Gemeinde; die
+    Wählbarkeit nimmt er nur in Tirol. -/
 theorem kurz_voruebergehend : ∀ l ∈ Landesverfassung.Tabelle.alleLaender,
     gemeindeWaehlt l { Waehler.mitHauptwohnsitz 30 .oesterreich with nurVoruebergehend := true }
-      = decide (l ≠ .tirol ∧ l ≠ .vorarlberg) := by
+      = decide (l ≠ .tirol ∧ l ≠ .vorarlberg) ∧
+      gemeindeWaehlbar l { Waehler.mitHauptwohnsitz 30 .oesterreich with nurVoruebergehend := true } = decide (l ≠ .tirol) := by
   decide +kernel
 
 /-- **Satz (Bürgermeister):** direkt in sechs Ländern, sonst durch den Gemeinderat. -/
@@ -254,6 +285,11 @@ theorem buergermeister_direkt : ∀ l ∈ Landesverfassung.Tabelle.alleLaender,
 theorem gemeinde_periode : ∀ l ∈ Landesverfassung.Tabelle.alleLaender,
     gemeindePeriode l = (if l ∈ [.kaernten, .oberoesterreich, .tirol] then 6 else 5) := by
   decide +kernel
+
+/-- **Satz (Stichtag):** In Kärnten und Oberösterreich liegt er am 82. Tag vor dem Wahltag. -/
+theorem stichtag_kaernten_ooe :
+    KtnLWO.stichtagTageVorWahl = 82 ∧ OoeLTWO.Wahlrecht.stichtagTageVorWahl = 82 := by
+  decide
 
 /-- **Satz (Graz und Innsbruck):** Graz wie die übrige Steiermark (16, Unionsbürger, Hauptwohnsitz, Bürgermeister durch den
     Gemeinderat, fünf Jahre), Innsbruck wie das übrige Tirol. -/
