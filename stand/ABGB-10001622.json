@@ -1131,7 +1131,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ABGB/Schenkungsanrechnung.lean",
-        "AustrianLawLean/Faelle/SchenkungVorDemTod.lean"
+        "AustrianLawLean/Faelle/SchenkungVorDemTod.lean",
+        "AustrianLawLean/ABGB/Erbverzicht.lean"
       ]
     },
     {

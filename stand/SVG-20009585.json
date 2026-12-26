@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20009585",
+  "indizes": [
+    "20/12 Urkunden"
+  ],
+  "normen": [
+    {
+      "kurz": "SVG",
+      "gesetzesnummer": "20009585",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40184733",
+      "hash": "sha256:5afd98b3aba80cdcfb8b849470274f4c3b40a3601fed4ad1455ef4c23c62b93d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/SVG/Schriftform.lean"
+      ]
+    }
+  ]
+}

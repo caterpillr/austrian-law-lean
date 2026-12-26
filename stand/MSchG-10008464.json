@@ -51,7 +51,8 @@
         "AustrianLawLean/MSchG/Entlassungsschutz.lean",
         "AustrianLawLean/MSchG/Mutterschutz.lean",
         "AustrianLawLean/MSchG/Schutzfristen.lean",
-        "AustrianLawLean/MSchG/SchutzfristenAllgemein.lean"
+        "AustrianLawLean/MSchG/SchutzfristenAllgemein.lean",
+        "AustrianLawLean/MSchG/Aufloesung.lean"
       ]
     },
     {

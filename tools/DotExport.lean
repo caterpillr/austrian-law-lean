@@ -15,6 +15,7 @@ import AustrianLawLean.StPO.DiagrammZustaendigkeit
 import AustrianLawLean.WrBO.DiagrammKurzzeitvermietung
 import AustrianLawLean.Aufbewahrung.DiagrammDarfDasWeg
 import AustrianLawLean.Draussen.DiagrammBaum
+import AustrianLawLean.Formvorschriften.DiagrammTestament
 import AustrianLawLean.MedienG.DiagrammPflichtexemplare
 import AustrianLawLean.Bestattung.Diagramm
 import AustrianLawLean.Hundehaltung.DiagrammAnschaffung
@@ -43,6 +44,7 @@ def beispiele : List (String × Diagramm) :=
     ("emrk-eingriff", EMRK.EingriffAblauf.pfadBeispiel),
     ("darf-das-weg", Aufbewahrung.DiagrammDarfDasWeg.diagramm),
     ("baum-faellen", Draussen.DiagrammBaum.diagramm),
+    ("testament-form", Formvorschriften.DiagrammTestament.diagramm),
     ("fischen-darf-ich", JagdFischerei.DiagrammFischen.diagramm),
     ("stufenbau", Grundlagen.StufenbauDiagramm.stufenbau),
     ("stufenbau-konflikt", Grundlagen.StufenbauDiagramm.konfliktBeispiel),

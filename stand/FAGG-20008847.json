@@ -44,7 +44,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/FAGG/Ruecktrittsfrist.lean"
+        "AustrianLawLean/FAGG/Ruecktrittsfrist.lean",
+        "AustrianLawLean/FAGG/Formgebote.lean"
       ]
     },
     {
@@ -143,6 +144,32 @@
       "hash_stand": "2026-12-18",
       "dateien": [
         "AustrianLawLean/TNG/Abgrenzung.lean"
+      ]
+    },
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40279254",
+      "hash": "sha256:4735f4028f6af2af213bf96e92660b0980046a8ee51ea01605b4848ed1d9fa46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FAGG/Formgebote.lean"
+      ]
+    },
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40192492",
+      "hash": "sha256:103156fd908f9101e25655153dd0ba973941714ac2b41476207545c6b53deeb7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FAGG/Formgebote.lean"
       ]
     }
   ],
