@@ -117,8 +117,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/LandesVergabe/Verfuegung.lean"
-      ]
+        "AustrianLawLean/LandesVergabe/Verfuegung.lean",
+        "AustrianLawLean/StmkVergRSG/Gebuehren.lean"
+      ],
+      "notiz": "Gebühren, Gebührenersatz oder Mutwillensstrafe."
     },
     {
       "kurz": "StVergRG 2018",
@@ -190,6 +192,36 @@
       "dateien": [
         "AustrianLawLean/LandesVergabe/Rechtsfolgen.lean"
       ]
+    },
+    {
+      "kurz": "StVergRG 2018",
+      "gesetzesnummer": "20001432",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LST40022674",
+      "hash": "sha256:c151a516463b7bdde32e6337da7fbbc8c1c3e283eb8454a40f80d9527f185b6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkVergRSG/Gebuehren.lean"
+      ],
+      "notiz": "Gebühren, Gebührenersatz oder Mutwillensstrafe."
+    },
+    {
+      "kurz": "StVergRG 2018",
+      "gesetzesnummer": "20001432",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LST40022675",
+      "hash": "sha256:db469a8f0b7628fcf9e664d004857cb850ccf1fdf2ab4152091c4346f544f9b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkVergRSG/Gebuehren.lean"
+      ],
+      "notiz": "Gebühren, Gebührenersatz oder Mutwillensstrafe."
     }
   ]
 }

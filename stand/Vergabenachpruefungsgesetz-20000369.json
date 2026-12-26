@@ -104,8 +104,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/LandesVergabe/Verfuegung.lean"
-      ]
+        "AustrianLawLean/LandesVergabe/Verfuegung.lean",
+        "AustrianLawLean/VbgVergNG/Gebuehren.lean"
+      ],
+      "notiz": "Gebühren, Gebührenersatz oder Mutwillensstrafe."
     },
     {
       "kurz": "Vergabenachprüfungsgesetz",
@@ -232,6 +234,36 @@
       "dateien": [
         "AustrianLawLean/LandesVergabe/Rechtsfolgen.lean"
       ]
+    },
+    {
+      "kurz": "Vergabenachprüfungsgesetz",
+      "gesetzesnummer": "20000369",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LVB40036017",
+      "hash": "sha256:1c84cff5ba9401dd18deb0213c368fb98eed3e4a95f4b3c07b6da9f2df15790d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgVergNG/Gebuehren.lean"
+      ],
+      "notiz": "Gebühren, Gebührenersatz oder Mutwillensstrafe."
+    },
+    {
+      "kurz": "Vergabenachprüfungsgesetz",
+      "gesetzesnummer": "20000369",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LVB40005103",
+      "hash": "sha256:26db0eed29f89ae72b4fbd5f31a07f14aab895200a5fe7d3a2e42467d3027d84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgVergNG/Gebuehren.lean"
+      ],
+      "notiz": "Gebühren, Gebührenersatz oder Mutwillensstrafe."
     }
   ]
 }

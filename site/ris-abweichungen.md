@@ -1,4 +1,4 @@
-# Abweichungen im RIS
+# Fehler im RIS
 
 *Inoffiziell, keine Rechtsauskunft.*
 

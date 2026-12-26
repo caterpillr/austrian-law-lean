@@ -71,7 +71,7 @@ Analogie (nicht Rechtsprechung zu diesem Gesetz): VwGH Ro 2021/04/0035, ECLI:AT:
 
 * Feststellungsverfahren (§§ 8, 13 bis 16, 19) und einstweilige Verfügung (§ 20) stehen in `LandesVergabe.Verfuegung`, `LandesVergabe.Feststellung` und `LandesVergabe.Rechtsfolgen`.
 * Die Antragslegitimation (§ 3), die Arten der Verfahren (§ 4) und der Inhalt der Anträge (§ 5).
-* Die Mutwillensstrafen (§ 22) und die Gebühren (§ 23).
+* Mutwillensstrafen, Gebühren und Gebührenersatz (§§ 22 bis 24): `VbgVergNG.Gebuehren`.
 * Die Widerrufsentscheidung und ihre Frist nach der Anlage (§ 25 Abs 6).
 * Die Frist zur Vorlage von Wettbewerbsarbeiten und für Teilnahmeanträge als eigener Bezug: Sie ist als `angebotsfristEnde` einzugeben.
 * Der Fristsetzungsantrag (§ 38 VwGG, siehe gemeinsamer Rahmen).

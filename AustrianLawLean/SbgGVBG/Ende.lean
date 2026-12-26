@@ -102,7 +102,7 @@ nicht gefunden.
   inländischen Gebietskörperschaft: Teil der Eingabe `sonder`), Abs 6 bis 8 (Gleitpension), Abs 10 und 11 (Beschäftigungsausmaß, Zurechnung).
 * Ob eine Kündigung wirksam ist (§ 116 mit § 114 Abs 3 Gem-VBG: Form und Grund) und der besondere Kündigungsschutz
   (Mutter- und Elternschutz, § 122; Arbeitsplatz-Sicherungsgesetz, § 123; Behinderteneinstellungsgesetz; Personalvertretung).
-* § 118 (Sonderurlaub zur Arbeitssuche), § 119 (Entlassungs- und Austrittsgründe: Eingabe), § 120a (BMSVG).
+* § 118 und § 119 Abs 2a bis 6 stehen in `SbgGVBG.Aufloesung` (Entlassungsgründe des Abs 2: Eingabe); § 120a (BMSVG).
 
 Keine Rechtsauskunft. Siehe README.
 -/
