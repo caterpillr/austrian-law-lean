@@ -2132,6 +2132,7 @@ import AustrianLawLean.Fragen.Schadenersatz
 import AustrianLawLean.Fragen.Schenkung
 import AustrianLawLean.Fragen.Schifffahrt
 import AustrianLawLean.Fragen.Schischulen
+import AustrianLawLean.Fragen.SchischulenBegleiter
 import AustrianLawLean.Fragen.SchischulenBetrieb
 import AustrianLawLean.Fragen.SchischulenLaender
 import AustrianLawLean.Fragen.SchischulenPflichten
@@ -3198,9 +3199,12 @@ import AustrianLawLean.KtnSHG.Lebensunterhalt
 import AustrianLawLean.KtnSHG.LebensunterhaltAllaussagen
 import AustrianLawLean.KtnSHG.Verfahren
 import AustrianLawLean.KtnSHG.Zuschlaege
+import AustrianLawLean.KtnSSchG.Aufsicht
+import AustrianLawLean.KtnSSchG.Ausbildung
 import AustrianLawLean.KtnSSchG.Befugnis
 import AustrianLawLean.KtnSSchG.Betrieb
 import AustrianLawLean.KtnSSchG.Erloeschen
+import AustrianLawLean.KtnSSchG.Gesellschaft
 import AustrianLawLean.KtnSSchG.Schischulbewilligung
 import AustrianLawLean.KtnSSchG.Strafen
 import AustrianLawLean.KtnStrG.Anrainer
@@ -3847,7 +3851,9 @@ import AustrianLawLean.SbgSG.Pflichten
 import AustrianLawLean.SbgSG.Sammlung
 import AustrianLawLean.SbgSHG.Ansprueche
 import AustrianLawLean.SbgSHG.Ersatz
+import AustrianLawLean.SbgSSchG.Ausbildung
 import AustrianLawLean.SbgSSchG.Befugnis
+import AustrianLawLean.SbgSSchG.Begleiter
 import AustrianLawLean.SbgSSchG.Betrieb
 import AustrianLawLean.SbgSSchG.Erloeschen
 import AustrianLawLean.SbgSSchG.Schischulbewilligung
