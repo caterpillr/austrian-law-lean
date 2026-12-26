@@ -1,4 +1,5 @@
 import AustrianLawLean.EisbG.Genehmigung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Betrieb: Prüfung, Betriebsleiter, Eisenbahnbedienstete, Unfallmeldung und Bauverbotsbereich (§§ 19a, 19c, 21, 21b, 40, 42, 43 EisbG)
@@ -79,7 +80,7 @@ Abgefragt: `ris.py judikatur "EisenbahnG 1957 §19" --gericht Vwgh --text` (33 T
 ## Befunde
 
 * **Die Prüfung nach § 19a alle fünf Jahre entfällt mit Sicherheitsmanagementsystem (`pruefstand_grenze`):** Wer ein zertifiziertes oder genehmigtes
-  Sicherheitsmanagementsystem hat, unterliegt nicht der Fünfjahresprüfung; sonst ist sie nach 60 Monaten fällig, 61 Monate nach der letzten Prüfung ist sie überfällig.
+  Sicherheitsmanagementsystem hat, unterliegt nicht der Fünfjahresprüfung; sonst ist sie bis zum fünften Jahrestag der letzten fällig, danach überfällig.
 * **Betriebsleiter immer mit Stellvertreter (`betriebsleiter_mit_stellvertreter`):** Wo die Pflicht zur Bestellung besteht, ist stets auch ein Stellvertreter zu
   bestellen; eine Genehmigung der Behörde ist nur nicht erforderlich bei Anschlussbahnen mit Eigenbetrieb mittels sonstiger Verschubeinrichtungen (§ 21 Abs 7).
   Ein Sicherheitsmanagementsystem, eine Sicherheitsbescheinigung oder -genehmigung ersetzt die Betriebsleiterpflicht (§ 21 Abs 9).
@@ -92,8 +93,9 @@ Abgefragt: `ris.py judikatur "EisenbahnG 1957 §19" --gericht Vwgh --text` (33 T
 * **Bauverbot gilt bis einschließlich 12 m (`bauverbot_grenze`; freie Strecke, Annahme 4):** Eine bahnfremde Anlage 12,00 m von der Mitte des äußersten Gleises ist noch verboten, 12,01 m nicht
   mehr; eine Ausnahme der Behörde oder eine Einigung mit dem Eisenbahnunternehmen macht sie zulässig. Für die Eisenbahnanlage selbst gilt das Bauverbot nicht.
 
-**Annahmen:** (1) „Zeitraum von jeweils fünf Jahren“ (§ 19a) liest das Modell als 60 Monate ab der letzten Prüfung (Lesart ohne Rechtsprechungsfund; die erste Prüfung
-und die Frist ab Inbetriebnahme sind nicht modelliert). (2) Praxiszeiten in Monaten (7 Jahre = 84, 3 Jahre = 36). (3) Ob Bedenken hinsichtlich Verlässlichkeit und Eignung
+**Annahmen:** (1) „Zeitraum von jeweils fünf Jahren“ (§ 19a) liest das Modell als fünf Jahre ab der letzten Prüfung bis zum Ablauf des Jahrestags (§ 902 Abs 2 ABGB; Lesart ohne Rechtsprechungsfund; fällt der
+Jahrestag auf einen freien Tag, ist offen, ob die Frist rückt; die erste Prüfung
+und die Frist ab Inbetriebnahme sind nicht modelliert; COVID-Sonderrecht ist nicht gerechnet). (2) Praxiszeiten in Monaten (7 Jahre = 84, 3 Jahre = 36). (3) Ob Bedenken hinsichtlich Verlässlichkeit und Eignung
 bestehen, und der Nachweis der Befähigung auf andere Weise sind Parameter. (4) Abstände in Zentimetern; bei Bahnhöfen gilt statt des Gleisabstands die Bahnhofsgrenze (`bauverbot`
 rechnet nur den Abstand von der Gleismitte; für eine Anlage innerhalb der Bahnhofsgrenze oder bis 12 m davon sagt `ausserhalbBereich` also nichts, die Befunde zum Bauverbot gelten
 für die freie Strecke). (5) „In der Regel“ in § 43 Abs 2 wird als Regelwert gelesen.
@@ -117,6 +119,8 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.EisbG.Betrieb
 
 open EisbG.Genehmigung (Bahnart oeffentlich)
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
 /-! ## Wiederkehrende Prüfung (§ 19a) -/
 
@@ -124,25 +128,32 @@ open EisbG.Genehmigung (Bahnart oeffentlich)
 inductive Pruefstand where
   /-- Das Eisenbahnunternehmen hat ein zertifiziertes oder genehmigtes Sicherheitsmanagementsystem: § 19a Abs 1 gilt nicht. -/
   | keinePflichtWegenSicherheitsmanagement
-  /-- Die letzte Prüfung liegt höchstens 60 Monate zurück. -/
+  /-- Der fünfte Jahrestag der letzten Prüfung ist noch nicht vorbei. -/
   | rechtzeitig
-  /-- Die letzte Prüfung liegt mehr als 60 Monate zurück. -/
+  /-- Der fünfte Jahrestag der letzten Prüfung ist vorbei. -/
   | ueberfaellig
+  /-- Der fünfte Jahrestag ist ein freier Tag, und der Stichtag liegt zwischen ihm und dem nächsten Werktag: offen, ob die Frist rückt. -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- § 19a Abs 1: Wie steht es um die wiederkehrende Prüfung? (Annahme 1: 60 Monate.) -/
-def pruefstand (hatSicherheitsmanagementsystem : Bool) (monateSeitLetzterPruefung : Nat) : Pruefstand :=
+/-- § 19a Abs 1: Wie steht es um die wiederkehrende Prüfung? `letzte` ist der Tag der letzten Prüfung. (Annahme 1: fünf Jahre
+    bis zum Ablauf des Jahrestags; an einem freien Jahrestag offen, ob er rückt.) -/
+def pruefstand (hatSicherheitsmanagementsystem : Bool) (letzte heute : Datum) : Pruefstand :=
   if hatSicherheitsmanagementsystem then .keinePflichtWegenSicherheitsmanagement
-  else if monateSeitLetzterPruefung ≤ 60 then .rechtzeitig
-  else .ueberfaellig
+  else match rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre letzte 5) heute with
+    | .ja => .rechtzeitig
+    | .nein => .ueberfaellig
+    | .offen => .offen
 
-/-- Grenzfälle (§ 19a): 60 Monate seit der letzten Prüfung sind noch rechtzeitig, 61 überfällig; mit Sicherheitsmanagementsystem nie überfällig. -/
+/-- Grenzfälle (§ 19a): am fünften Jahrestag noch rechtzeitig, am Tag danach überfällig; an einem freien Jahrestag
+    (Samstag, 13. 3. 2027) ist der Montag offen, der Dienstag überfällig; mit Sicherheitsmanagementsystem nie überfällig. -/
 theorem pruefstand_grenze :
-    pruefstand false 60 = .rechtzeitig ∧ pruefstand false 61 = .ueberfaellig ∧
-    pruefstand true 61 = .keinePflichtWegenSicherheitsmanagement := by decide
+    pruefstand false ⟨2022, 3, 11⟩ ⟨2027, 3, 11⟩ = .rechtzeitig ∧ pruefstand false ⟨2022, 3, 11⟩ ⟨2027, 3, 12⟩ = .ueberfaellig ∧
+    pruefstand false ⟨2022, 3, 13⟩ ⟨2027, 3, 15⟩ = .offen ∧ pruefstand false ⟨2022, 3, 13⟩ ⟨2027, 3, 16⟩ = .ueberfaellig ∧
+    pruefstand true ⟨2022, 3, 11⟩ ⟨2027, 3, 12⟩ = .keinePflichtWegenSicherheitsmanagement := by decide +kernel
 
 /-- Befund: Mit Sicherheitsmanagementsystem ist die Prüfung nie überfällig, wie lange die letzte auch her ist. -/
-theorem sicherheitsmanagement_nie_ueberfaellig (m : Nat) : pruefstand true m ≠ .ueberfaellig := by simp [pruefstand]
+theorem sicherheitsmanagement_nie_ueberfaellig (l h : Datum) : pruefstand true l h ≠ .ueberfaellig := by simp [pruefstand]
 
 /-! ## Meldung von Unfällen und Störungen (§ 19c) -/
 

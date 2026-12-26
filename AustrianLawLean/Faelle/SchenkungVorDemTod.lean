@@ -99,18 +99,18 @@ def geschenk100kCent : Nat := 10000000
     über die **VPI-Aufwertung** (§ 755 Abs 1, § 788 ABGB) aus: Ist der Verbraucherpreisindex seit
     der Schenkung um 20 % gestiegen (z. B. von 100 auf 120), zählt das 100 000-€-Geschenk beim Tod
     mit **120 000 €**! -/
-theorem sohn1_kein_zeitlimit_und_vpi_aufwertung (nJahre : Nat) :
+theorem sohn1_kein_zeitlimit_und_vpi_aufwertung (uebergang tod : AustrianLawLean.Grundlagen.Datum) :
     let s : SchenkungPflichtteil :=
       { empfaengerBeiSchenkungPflichtteilsberechtigt := true,
         empfaengerBeiTodPflichtteilsberechtigt := true,
         verlangenderDamalsBerechtigt782Abs2 := true,
         ausnahme784 := .keine,
         trotzAusnahmeVereinbart := false,
-        opfer := ⟨12 * nJahre, false⟩,
+        opfer := ⟨uebergang, tod, false⟩,
         anrechnungErlassen785 := false }
     pruefeHinzurechnungPflichtteil s false = .hinzuzurechnenUnbefristet783 ∧
     aufgewerteterWertCent geschenk100kCent 1000 1200 (by omega) = 12000000 :=
-  ⟨kind_schenkung_immer_unbefristet (12 * nJahre) false false, by decide⟩
+  ⟨kind_schenkung_immer_unbefristet uebergang tod false false, by decide⟩
 
 /-- Teil 2 (Kein Testament — gesetzliche Erbfolge der beiden Söhne, §§ 753, 755 ABGB):
     **Frage:** Die Mutter stirbt ohne Testament (Haus 400 000 €, aufgewertetes Geschenk an Sohn 1:
@@ -149,7 +149,7 @@ theorem testament_sohn1_pflichtteil_sohn2_trotz_erlass785 :
         verlangenderDamalsBerechtigt782Abs2 := true,
         ausnahme784 := .keine,
         trotzAusnahmeVereinbart := false,
-        opfer := ⟨300, false⟩,
+        opfer := ⟨⟨2002, 3, 10⟩, ⟨2027, 3, 10⟩, false⟩,
         anrechnungErlassen785 := true }
     let ptOhne := rechnePflichtteilMitSchenkung hausNachlassCent 0 0 0 Quote.viertel (some Quote.viertel) 0 false
     let ptMit := rechnePflichtteilMitSchenkung hausNachlassCent 0 geschenk100kCent 0 Quote.viertel
@@ -165,8 +165,8 @@ theorem testament_sohn1_pflichtteil_sohn2_trotz_erlass785 :
     **Frage:** Angenommen, die Mutter schenkte die 100 000 € nicht Sohn 1, sondern einem guten
     Freund (Nicht-Pflichtteilsberechtigter). Für welche `N` zählt das Geschenk beim Pflichtteil?
     **Antwort:** Hier gilt die scharfe **2-Jahres-Grenze** (§ 782 Abs 1 ABGB):
-    * `N = 1` Jahr (`12 ≤ 24` Monate): hinzurechnungspflichtig → Pflichtteil Sohn 2 = **125 000 €**.
-    * `N = 3` Jahre (`36 > 24` Monate): **verfristet** → Pflichtteil Sohn 2 nur **100 000 €** —
+    * `N = 1` Jahr (Übergang 10. 3. 2026, Tod 10. 3. 2027): hinzurechnungspflichtig → Pflichtteil Sohn 2 = **125 000 €**.
+    * `N = 3` Jahre (Übergang 10. 3. 2024): **verfristet** → Pflichtteil Sohn 2 nur **100 000 €** —
       und nach **OGH RS0133711** läuft diese 2-Jahres-Frist seit dem ErbRÄG 2015 auch dann ab, wenn
       sich die Mutter ein Fruchtgenussrecht vorbehalten hatte!
     * `N = 10` Jahre bei einer Privatstiftung mit alle Punkte umfassendem, vom Stifter allein
@@ -179,11 +179,11 @@ theorem dritter_zwei_jahres_grenze_alle_varianten :
         verlangenderDamalsBerechtigt782Abs2 := true,
         ausnahme784 := .keine,
         trotzAusnahmeVereinbart := false,
-        opfer := ⟨12, false⟩,
+        opfer := ⟨⟨2026, 3, 10⟩, ⟨2027, 3, 10⟩, false⟩,
         anrechnungErlassen785 := false }
     let s1Jahr := basis
-    let s3Jahre := { basis with opfer := ⟨36, false⟩ }
-    let s10JahreStiftung := { basis with opfer := ⟨120, true⟩ }
+    let s3Jahre := { basis with opfer := ⟨⟨2024, 3, 10⟩, ⟨2027, 3, 10⟩, false⟩ }
+    let s10JahreStiftung := { basis with opfer := ⟨⟨2017, 3, 10⟩, ⟨2027, 3, 10⟩, true⟩ }
     let ptFuer (s : SchenkungPflichtteil) :=
       let g := if istHinzuzurechnen (pruefeHinzurechnungPflichtteil s false) then geschenk100kCent else 0
       (rechnePflichtteilMitSchenkung hausNachlassCent 0 g 0 Quote.viertel none g false).geldpflichtteilCent
@@ -210,7 +210,7 @@ theorem ausnahme784_und_eigenes_geschenk_sohn2 :
         verlangenderDamalsBerechtigt782Abs2 := true,
         ausnahme784 := .ausEinkuenftenOhneStammvermoegen,
         trotzAusnahmeVereinbart := false,
-        opfer := ⟨12, false⟩,
+        opfer := ⟨⟨2026, 3, 10⟩, ⟨2027, 3, 10⟩, false⟩,
         anrechnungErlassen785 := false }
     let ptSohn2Eigenes := rechnePflichtteilMitSchenkung hausNachlassCent 0 geschenk100kCent
       geschenk100kCent Quote.viertel (some Quote.viertel) geschenk100kCent false

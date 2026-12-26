@@ -95,11 +95,11 @@ theorem dragana_entgelt :
     Basiskonto.entgeltZulaessig Basiskonto.gesetzlich true 4000 = true := by
   decide
 
-/-- Teil 3: 26 Monate ohne Zahlungsvorgang tragen die Kündigung im Monat 30; sie wirkt ab Monat 32. Aus
+/-- Teil 3: 26 Monate ohne Zahlungsvorgang (15. 3. 2027 bis 15. 5. 2029) tragen die Kündigung im Monat 30; sie wirkt ab Monat 32. Aus
     Z 1 wäre sie sofort wirksam, ohne Grund unzulässig. Zwei unternehmerische Nutzungen wären „wiederholt“
     (Z 7), eine nicht. -/
 theorem dragana_kuendigung :
-    Basiskonto.zahlungsvorgangGrund 26 = true ∧
+    Basiskonto.zahlungsvorgangGrund ⟨2027, 3, 15⟩ ⟨2029, 5, 15⟩ = .ja ∧
     Basiskonto.wirksamAb (some .keinZahlungsvorgang) 30 = some 32 ∧
     Basiskonto.wirksamAb (some .rechtswidrigeNutzung) 30 = some 30 ∧
     Basiskonto.wirksamAb none 30 = none ∧

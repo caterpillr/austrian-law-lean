@@ -95,9 +95,9 @@ Abgefragt: `ris.py judikatur "DSG §24" --gericht Vwgh`.
   Bundesverwaltungsgericht offen. Vorher rechnete die Funktion ganze Monate und verneinte das noch drei Monate und
   zwanzig Tage nach der Beschwerde; je länger die Behörde nicht unterrichtet, desto eher, nie umgekehrt.
 
-**Annahmen:** (1) Fristen zählen in ganzen Monaten, „ein Jahr“ sind 12, „drei Jahre“ 36 Monate;
-die tagesgenaue Berechnung (§ 32 AVG) ist bei § 24 Abs 4 nicht modelliert (dort kann ein angefangener Monat falsch
-zählen); § 24 Abs 8 rechnet in Kalendertagen (`bvwgAnrufbar`). (2) Das schutzwürdige Interesse, allgemeine
+**Annahmen:** (1) § 24 Abs 4 und 8 rechnen in Kalendertagen (`beschwerdeRechtzeitig`, `bvwgAnrufbar`); bei Abs 4 rückt ein
+freier letzter Tag (§ 33 Abs 2 AVG bzw. Art 5 EuFrÜb), Postlauf und das COVID-19-Verwaltungsverfahrensrecht von März und April
+2020 sind nicht gerechnet. (2) Das schutzwürdige Interesse, allgemeine
 Verfügbarkeit, mangelnde Rückführbarkeit sowie die Eingriffsrechtfertigungen des § 1 Abs 2 (lebenswichtiges
 Interesse, Zustimmung, überwiegendes berechtigtes Interesse, Gesetz nach Art 8 Abs 2 EMRK, besonders
 schutzwürdige Daten, wichtiges öffentliches Interesse mit Garantien, gelindestes Mittel) sind dreiwertige
@@ -163,6 +163,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.DSG.Grundrecht
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigAvgOderArt5)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle (entscheideWertung entscheideWertung_verfeinert
   entscheideWertung_ne_offen entscheideWertung_und_ja entscheideWertung_und_nein entscheideWertung_oder_ja
   entscheideWertung_oder_nein entscheideWertung_nicht_ja entscheideWertung_nicht_nein)
@@ -772,40 +773,52 @@ example :
 /-! ## § 24 Abs 4, 7, 8: Beschwerde an die Datenschutzbehörde -/
 
 /-- § 24 Abs 4 DSG: Der Anspruch auf Behandlung einer Beschwerde besteht, wenn sie binnen eines
-    Jahres (12 Monate) nach Kenntnis vom beschwerenden Ereignis und längstens binnen drei Jahren
-    (36 Monate) nach dem Ereignis eingebracht wird. Alle Zeitpunkte sind Monate seit einem
-    beliebigen Bezugspunkt. Eine unmögliche Zeitfolge (Kenntnis vor dem Ereignis oder Einbringung
-    vor der Kenntnis) ist keine Frage der Rechtzeitigkeit: `none`. -/
-def beschwerdeRechtzeitig (kenntnis ereignis einbringung : Nat) : Option Bool :=
-  if kenntnis < ereignis || einbringung < kenntnis then none
-  else some (decide (einbringung ≤ kenntnis + 12 ∧ einbringung ≤ ereignis + 36))
+    Jahres nach Kenntnis vom beschwerenden Ereignis und längstens binnen drei Jahren nach dem Ereignis eingebracht wird.
+    Beide Fristen sind Handlungsfristen; ein freier letzter Tag rückt nach § 33 Abs 2 AVG, wie nach Art 5 EuFrÜb
+    (`rechtzeitigAvgOderArt5`, dazwischen offen). `einbringung` ist der Tag der Einbringung; der Postlauf ist nicht
+    modelliert. Eine unmögliche Zeitfolge (Kenntnis vor dem Ereignis oder Einbringung vor der Kenntnis) ist keine Frage der
+    Rechtzeitigkeit: `none`. -/
+def beschwerdeRechtzeitig (kenntnis ereignis einbringung : AustrianLawLean.Grundlagen.Datum) : Option Wertung :=
+  if AustrianLawLean.Grundlagen.Datum.lt kenntnis ereignis || AustrianLawLean.Grundlagen.Datum.lt einbringung kenntnis then none
+  else some (Wertung.und (rechtzeitigAvgOderArt5 (AustrianLawLean.Grundlagen.Datum.plusJahre kenntnis 1) einbringung)
+    (rechtzeitigAvgOderArt5 (AustrianLawLean.Grundlagen.Datum.plusJahre ereignis 3) einbringung))
 
-/-- Befund: Eine rechtzeitige Beschwerde ist nie später als drei Jahre nach dem Ereignis
-    eingebracht. -/
-theorem beschwerde_hoechstens_drei_jahre (k e b : Nat)
-    (h : beschwerdeRechtzeitig k e b = some true) : b ≤ e + 36 := by
+/-- Befund: Eine rechtzeitige Beschwerde ist immer auch innerhalb der drei Jahre ab dem Ereignis eingebracht. -/
+theorem beschwerde_hoechstens_drei_jahre (k e b : AustrianLawLean.Grundlagen.Datum)
+    (h : beschwerdeRechtzeitig k e b = some .ja) : rechtzeitigAvgOderArt5 (AustrianLawLean.Grundlagen.Datum.plusJahre e 3) b = .ja := by
   unfold beschwerdeRechtzeitig at h
   split at h
   · cases h
-  · simp at h
-    omega
+  · simp only [Option.some.injEq] at h
+    generalize rechtzeitigAvgOderArt5 (AustrianLawLean.Grundlagen.Datum.plusJahre k 1) b = x at h
+    generalize rechtzeitigAvgOderArt5 (AustrianLawLean.Grundlagen.Datum.plusJahre e 3) b = y at h ⊢
+    cases x <;> cases y <;> first | rfl | (exact absurd h (by decide))
 
 /-- Befund: Bei unmöglicher Zeitfolge antwortet das Modell weder „rechtzeitig“ noch „verspätet“. -/
 theorem beschwerde_unmoegliche_zeitfolge :
-    beschwerdeRechtzeitig 10 10 0 = none ∧ beschwerdeRechtzeitig 0 5 3 = none := by
-  decide
+    beschwerdeRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ ⟨2027, 3, 9⟩ = none ∧
+    beschwerdeRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 3, 11⟩ ⟨2027, 3, 12⟩ = none := by
+  decide +kernel
 
-/-- Befund: Erfährt jemand erst 30 Monate nach dem Ereignis davon (sonst gilt das Jahr ab
-    Kenntnis), bleiben ihm nur sechs Monate; im 7. Monat nach der Kenntnis ist es zu spät. -/
+/-- Befund: Erfährt jemand erst zweieinhalb Jahre nach dem Ereignis (10. 3. 2025) davon, endet das Recht mit der
+    Dreijahresfrist am 10. 3. 2028, obwohl das Jahr ab Kenntnis länger liefe. -/
 theorem spaete_kenntnis_hilft_nur_bis_zur_dreijahresfrist :
-    beschwerdeRechtzeitig 30 0 36 = some true ∧ beschwerdeRechtzeitig 30 0 37 = some false := by
-  decide
+    beschwerdeRechtzeitig ⟨2027, 9, 10⟩ ⟨2025, 3, 10⟩ ⟨2028, 3, 10⟩ = some .ja ∧
+    beschwerdeRechtzeitig ⟨2027, 9, 10⟩ ⟨2025, 3, 10⟩ ⟨2028, 3, 11⟩ = some .nein := by
+  decide +kernel
 
-/-- Beispiele für beide Ausgänge: Ereignis und Kenntnis im Monat 0; im Monat 12 ist die
-    Beschwerde rechtzeitig, im Monat 13 nicht. -/
-example :
-    beschwerdeRechtzeitig 0 0 12 = some true ∧ beschwerdeRechtzeitig 0 0 13 = some false := by
-  decide
+/-- Befund: Grenztage des Jahres: Kenntnis am 10. 3. 2027, der 10. 3. 2028 (Freitag) ist der letzte Tag. Kenntnis am
+    11. 3. 2027: der 11. 3. 2028 ist ein Samstag, das Ende rückt auf Montag, 13. 3. -/
+theorem beschwerde_jahr_grenztage :
+    beschwerdeRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ ⟨2028, 3, 10⟩ = some .ja ∧
+    beschwerdeRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ ⟨2028, 3, 11⟩ = some .nein ∧
+    beschwerdeRechtzeitig ⟨2027, 3, 11⟩ ⟨2027, 3, 11⟩ ⟨2028, 3, 13⟩ = some .ja ∧
+    beschwerdeRechtzeitig ⟨2027, 3, 11⟩ ⟨2027, 3, 11⟩ ⟨2028, 3, 14⟩ = some .nein := by
+  decide +kernel
+
+/-- § 24 Abs 4 DSG: Kenntnis und Einbringung am Tag des Ereignisses sind eine mögliche Zeitfolge und rechtzeitig. -/
+theorem beschwerde_am_ereignistag : beschwerdeRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = some .ja := by
+  decide +kernel
 
 /-- § 24 Abs 7 und 8 DSG: Das Bundesverwaltungsgericht kann befasst werden, wenn sich die
     Datenschutzbehörde nicht mit der Beschwerde befasst oder die betroffene Person nicht innerhalb
