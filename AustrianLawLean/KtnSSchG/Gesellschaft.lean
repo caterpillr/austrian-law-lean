@@ -29,6 +29,7 @@ Entscheidung.
 
 * § 3a Abs 3 (Aufgaben und Verantwortung des Geschäftsführers).
 * Die Untersagung der Tätigkeit nach Abs 4 Satz 3 binnen vier Monaten: `KtnSSchG.Betrieb.untersagung`.
+* Die Bewilligung der Gesellschaft (§§ 1, 5) und die sachlichen Anforderungen (§ 4).
 * Die persönlichen Voraussetzungen des § 3 selbst (`KtnSSchG.Schischulbewilligung`): Eingabe.
 
 @nicht-modelliert 10000216/p3a/abs3: Aufgaben und Verantwortung wie beim Inhaber; kein eigener Tatbestand.
@@ -66,12 +67,14 @@ structure Geschaeftsfuehrer where
   /-- Er erfüllt die persönlichen Voraussetzungen des § 3. -/
   par3 : Wertung
 
-/-- § 3a Abs 1 und 2: Darf die Gesellschaft mit diesem Geschäftsführer die Schilehrertätigkeit ausüben? `none` vor dem
-    9. 8. 2022.
+/-- § 3a Abs 1 und 2: Genügt dieser Geschäftsführer, damit die Gesellschaft die Schilehrertätigkeit ausüben kann? Geprüft
+    ist nur diese Voraussetzung; die Bewilligung (§§ 1, 5) und die sachlichen Anforderungen (§ 4) sind nicht geprüft.
+    **Lesart:** Zustimmung und Anordnungsbefugnis (Abs 2) gelten für alle drei Stellungen, nicht nur für den Arbeitnehmer.
+    `none` vor dem 9. 8. 2022.
 
     @key 10000216/p3a/abs1
     @key 10000216/p3a/abs2 -/
-def darfAusueben (tag : Datum) (g : Geschaeftsfuehrer) : Option Wertung :=
+def geschaeftsfuehrerGenuegt (tag : Datum) (g : Geschaeftsfuehrer) : Option Wertung :=
   if Datum.lt tag inkraft then none
   else some (und (ofBool (g.stellung != .sonstige && g.zugestimmt)) (und g.anordnungsbefugnis g.par3))
 
@@ -80,7 +83,7 @@ def darfAusueben (tag : Datum) (g : Geschaeftsfuehrer) : Option Wertung :=
 
     @key 10000216/p3a/abs4/satz1 -/
 def weiterNachUmgruendung (tag : Datum) (bewilligungsinhaber : Bool) (g : Geschaeftsfuehrer) : Option Wertung :=
-  (darfAusueben tag g).map fun w => und (ofBool bewilligungsinhaber) w
+  (geschaeftsfuehrerGenuegt tag g).map fun w => und (ofBool bewilligungsinhaber) w
 
 /-- § 3a Abs 4 Satz 2: Ist die Anzeige vier Wochen (28 Tage) vor der Aufnahme der Tätigkeit erstattet? Rückwärtsfrist wie
     `KtnSSchG.Betrieb.verlegungRechtzeitig`: Fällt der 28. Tag davor auf einen freien Tag, ist der Zeitraum ab dem
@@ -97,15 +100,15 @@ def beispielGf : Geschaeftsfuehrer := ⟨.organ, true, ja, ja⟩
 
 /-- Ohne Anordnungsbefugnis auch kein haftender Gesellschafter. -/
 theorem ktn_gf_befugnis :
-    darfAusueben ⟨2026, 1, 1⟩ beispielGf = some ja ∧
-    darfAusueben ⟨2026, 1, 1⟩ { beispielGf with stellung := .haftenderGesellschafter } = some ja ∧
-    darfAusueben ⟨2026, 1, 1⟩ { beispielGf with stellung := .arbeitnehmer } = some ja ∧
-    darfAusueben ⟨2026, 1, 1⟩ { beispielGf with stellung := .sonstige } = some nein ∧
-    darfAusueben ⟨2026, 1, 1⟩ { beispielGf with stellung := .haftenderGesellschafter, anordnungsbefugnis := nein }
+    geschaeftsfuehrerGenuegt ⟨2026, 1, 1⟩ beispielGf = some ja ∧
+    geschaeftsfuehrerGenuegt ⟨2026, 1, 1⟩ { beispielGf with stellung := .haftenderGesellschafter } = some ja ∧
+    geschaeftsfuehrerGenuegt ⟨2026, 1, 1⟩ { beispielGf with stellung := .arbeitnehmer } = some ja ∧
+    geschaeftsfuehrerGenuegt ⟨2026, 1, 1⟩ { beispielGf with stellung := .sonstige } = some nein ∧
+    geschaeftsfuehrerGenuegt ⟨2026, 1, 1⟩ { beispielGf with stellung := .haftenderGesellschafter, anordnungsbefugnis := nein }
       = some nein ∧
-    darfAusueben ⟨2026, 1, 1⟩ { beispielGf with zugestimmt := false, par3 := offen } = some nein ∧
-    darfAusueben ⟨2026, 1, 1⟩ { beispielGf with par3 := offen } = some offen ∧
-    darfAusueben ⟨2022, 8, 8⟩ beispielGf = none ∧
+    geschaeftsfuehrerGenuegt ⟨2026, 1, 1⟩ { beispielGf with zugestimmt := false, par3 := offen } = some nein ∧
+    geschaeftsfuehrerGenuegt ⟨2026, 1, 1⟩ { beispielGf with par3 := offen } = some offen ∧
+    geschaeftsfuehrerGenuegt ⟨2022, 8, 8⟩ beispielGf = none ∧
     weiterNachUmgruendung ⟨2026, 1, 1⟩ true beispielGf = some ja ∧
     weiterNachUmgruendung ⟨2026, 1, 1⟩ false beispielGf = some nein := by
   decide
@@ -113,7 +116,11 @@ theorem ktn_gf_befugnis :
 /-- Aufnahme am 1. Dezember 2026: Der 28. Tag davor ist der 3. November, ein Dienstag. -/
 theorem ktn_gesellschaft_anzeige_grenze :
     anzeigeRechtzeitig AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2026, 11, 3⟩ ⟨2026, 12, 1⟩ = some ja ∧
-    anzeigeRechtzeitig AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2026, 11, 4⟩ ⟨2026, 12, 1⟩ = some nein := by
+    anzeigeRechtzeitig AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2026, 11, 4⟩ ⟨2026, 12, 1⟩ = some nein ∧
+    -- Aufnahme am 6. Dezember 2026: Der 28. Tag davor ist Sonntag, der 8. November.
+    anzeigeRechtzeitig AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2026, 11, 6⟩ ⟨2026, 12, 6⟩ = some ja ∧
+    anzeigeRechtzeitig AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2026, 11, 8⟩ ⟨2026, 12, 6⟩ = some offen ∧
+    anzeigeRechtzeitig AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2026, 11, 9⟩ ⟨2026, 12, 6⟩ = some nein := by
   decide
 
 end AustrianLawLean.KtnSSchG.Gesellschaft

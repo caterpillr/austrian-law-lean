@@ -16,7 +16,8 @@ ab 1. 12. 2018), § 22 (`LSB40015426`), § 24 (`LSB40015428`) (ab 31. 12. 2013),
 
 ## Geltungsbeginn
 
-Die Funktionen geben für einen Tag vor dem 1. Dezember 2018 `none` aus. Frühere Fassungen nennen die Landesregierung statt
+Die Funktionen mit Stichtag geben für einen Tag vor dem 1. Dezember 2018 `none` aus; `darfUebernehmen`,
+`untersagungOffenSteht` und `praxisGenug` kennen kein Datum und gelten für die geltende Fassung. Frühere Fassungen nennen die Landesregierung statt
 der Schischulbehörde (§§ 4, 25, 26); § 22 verlangte vor 2014 die Praxis an einer österreichischen Schischule oder an einer
 Sportanstalt des Bundes oder eines Landes, ohne den Anteil im alpinen Gebiet, und statt der Schiführerprüfung den
 Schiführerlehrgang. Bewilligungen, die bis zum 1. Dezember 2018 erlangt wurden, gelten weiter (§ 37 Abs 9): Sie sind die
@@ -30,15 +31,17 @@ Abfrage im RIS am 26. Dezember 2026: Normsuche ‚SchischulG Slbg‘ (VwGH 29 Re
 
 ## Befunde
 
-* **Ein nur mangelhaft besuchter Kurs zählt beim Begleiter (`sbg_begleiter_mangelhaft`):** § 25 Abs 3 lässt die Untersagung
-  auch bei mangelhafter Teilnahme zu. § 21 Abs 4 nennt für Lehrkräfte nur das Nichtbesuchen.
-* **Auf der Piste liegt die Grenze bei zwölf Gästen, abseits bei acht (`sbg_begleiter_gruppe_grenze`):** 13 bis 15 nur
+* **Beim Begleiter eröffnet schon die nur mangelhafte Teilnahme die Untersagung (`sbg_begleiter_mangelhaft`):** § 25 Abs 3
+  nennt sie ausdrücklich. § 21 Abs 4 nennt für Lehrkräfte nur das Nichtbesuchen.
+* **Auf der Piste liegt die Grenze bei zwölf Gästen, pistennah bei acht (`sbg_begleiter_gruppe_grenze`):** 13 bis 15 nur
   ausnahmsweise und kurzfristig bei besonderen Gründen.
 
 ## Nicht modelliert
 
 * § 23 Abs 1 Satz 1 (Schriftform), Abs 2 (Stellungnahmen, Standort, Ausfertigungen), Abs 2a Satz 3 und 4 (Zustellung ins
   Ausland), Abs 3 (Verzeichnis). Die Fiktion nach Abs 2a ist `SbgSSchG.Erloeschen.giltAlsErteilt`.
+* § 4 Abs 2 Satz 2 (§§ 13 Abs 3 und 14 gelten für die Ausgenommenen sinngemäß). Ob die Anzeige nach § 3 Abs 3 erstattet
+  ist, gehört zur Wertung `ausnahme`.
 * § 24 Abs 2 (persönliche Ausübung), Abs 4 (Rücksicht), Abs 5 (Hilfeleistung).
 * § 25 Abs 2 (Inhalt des Kurses). Das ärztliche Zeugnis ab 65 (§ 26 Abs 3) ist `SbgSSchG.Erloeschen.zeugnisPflicht`.
 
@@ -86,7 +89,7 @@ structure Taetigkeit where
     Snowboardbegleiter. `none` vor dem 1. 12. 2018.
 
     @key 10001085/p4/abs1
-    @key 10001085/p4/abs2
+    @key 10001085/p4/abs2/satz1
     @key 10001085/p4/abs3
     @key 10001085/p4a -/
 def befugt (tag : Datum) (t : Taetigkeit) (g : Gelaende) : Option Wertung :=
@@ -112,14 +115,14 @@ structure Bewerber where
   fortbildungen : Bool
   schifuehrerpruefung : Bool
   alpinlehrgang : Bool
-  /-- Tage als Lehrkraft nach der Lehrerprüfung. -/
+  /-- Kalendertage der Tätigkeit als Lehrkraft nach der Lehrerprüfung (nicht Unterrichtstage). -/
   praxisTage : Nat
-  /-- Davon Tage in einem Gebiet mit alpinem Charakter. -/
+  /-- Davon Kalendertage in einem Gebiet mit alpinem Charakter. -/
   alpinTage : Nat
   unternehmerpruefung : Bool
 
 /-- § 22 Abs 2 lit c, § 26a Abs 2 lit c: mindestens zehn Wochen (70 Tage) Praxis, davon mindestens zwei Drittel im alpinen
-    Gebiet. **Lesart:** Die zehn Wochen sind als Tage gezählt. -/
+    Gebiet. **Lesart:** Die zehn Wochen sind als 70 Kalendertage der Tätigkeit gezählt, nicht als Unterrichtstage. -/
 def praxisGenug (praxisTage alpinTage : Nat) : Bool := 70 ≤ praxisTage && 2 * praxisTage ≤ 3 * alpinTage
 
 /-- § 22 Abs 1 und 2, § 26a: Ist die Bewilligung zu erteilen? Unmögliche Angaben (mehr alpine Tage als Praxistage) und
@@ -146,7 +149,7 @@ def erteilung (antrag : Datum) (b : Bewerber) : Option Wertung :=
 
     @key 10001085/p23/abs1/satz2 -/
 def unterlageAktuell (ausgestellt eingebracht : Datum) : Option Wertung :=
-  if Datum.lt eingebracht inkraft2018 then none
+  if Datum.lt eingebracht inkraft2018 || Datum.lt eingebracht ausgestellt then none
   else some (bisEndeOffen (ausgestellt.plusMonate 3) eingebracht)
 
 /-- § 24 Abs 1: Darf ein Schibegleiter (nach § 26b sinngemäß ein Snowboardbegleiter) in diesem Gelände auf Schiabfahrten
@@ -190,7 +193,8 @@ inductive Fortbildung where
 
 /-- § 25 Abs 1: Ist die Pflicht am `tag` erfüllt, wenn der letzte Kurs am `letzter` war? Alle drei Jahre, mit Aufschub ein
     Jahr länger. Bis zum Jahrestag `ja`, bis zum Ende jenes Kalenderjahres `offen` (**Lesart** wie
-    `SbgSSchG.Betrieb.fortbildungErfuellt`), danach `nein`.
+    `SbgSSchG.Betrieb.fortbildungErfuellt`), danach `nein`. **Lesart:** `schischulbewilligung` ist die Bewilligung einer
+    Schischule, beim Snowboardbegleiter (§ 26b, sinngemäß) die der Snowboardschule.
 
     @key 10001085/p25/abs1/satz1
     @key 10001085/p25/abs1/satz2
@@ -208,14 +212,14 @@ def fortbildung (letzter tag : Datum) (aufschub schischulbewilligung : Bool) : O
     erfolgloser Ermahnung. `ja` heißt nur, dass das Ermessen (‚kann‘) eröffnet ist.
 
     @key 10001085/p25/abs3 -/
-def untersagungOffenSteht (ungerechtfertigtVersaeumt nachAufschubTrotzAufforderung mangelhaft ermahnungErfolglos : Bool) :
-    Bool :=
-  (ungerechtfertigtVersaeumt || nachAufschubTrotzAufforderung || mangelhaft) && ermahnungErfolglos
+def untersagungOffenSteht (ungerechtfertigtVersaeumt : Wertung) (nachAufschubTrotzAufforderung : Bool)
+    (mangelhaft : Wertung) (ermahnungErfolglos : Bool) : Wertung :=
+  und (oder ungerechtfertigtVersaeumt (oder (ofBool nachAufschubTrotzAufforderung) mangelhaft)) (ofBool ermahnungErfolglos)
 
 /-- Die Umstände des § 26 Abs 2. -/
 structure Verhalten where
   /-- lit a: Eine persönliche Voraussetzung (§ 22 Abs 2 bzw. § 26a Abs 2) ist weggefallen. -/
-  voraussetzungWeg : Bool
+  voraussetzungWeg : Wertung
   /-- lit b: Die Bewilligung wurde während einer Wintersaison nicht ausgeübt. -/
   saisonNichtAusgeuebt : Bool
   /-- lit c: Interessen des Tourismus, der Sicherheit oder schisportliche Belange werden grob geschädigt. -/
@@ -230,7 +234,7 @@ structure Verhalten where
     @key 10001085/p26b -/
 def entziehen (tag : Datum) (v : Verhalten) : Option Wertung :=
   if Datum.lt tag inkraft2018 then none
-  else some (oder (ofBool (v.voraussetzungWeg || v.saisonNichtAusgeuebt)) (oder v.grobGeschaedigt v.wiederholtVerstoss))
+  else some (oder v.voraussetzungWeg (oder (ofBool v.saisonNichtAusgeuebt) (oder v.grobGeschaedigt v.wiederholtVerstoss)))
 
 /-- § 26 Abs 1: Erlischt die Begleiter-Bewilligung? Durch Verzicht, Tod oder Entziehung. Anders als bei der Schischule
     (§ 15 Abs 2) gibt es keinen Fortbetrieb.
@@ -308,7 +312,7 @@ theorem sbg_unterlage_grenze :
     unterlageAktuell ⟨2026, 1, 8⟩ ⟨2026, 4, 8⟩ = some ja ∧ unterlageAktuell ⟨2026, 1, 8⟩ ⟨2026, 4, 9⟩ = some nein ∧
     -- Der 8. August 2026 ist ein Samstag: am Sonntag und Montag offen.
     unterlageAktuell ⟨2026, 5, 8⟩ ⟨2026, 8, 10⟩ = some offen ∧ unterlageAktuell ⟨2026, 5, 8⟩ ⟨2026, 8, 11⟩ = some nein ∧
-    unterlageAktuell ⟨2018, 9, 1⟩ ⟨2018, 11, 30⟩ = none := by
+    unterlageAktuell ⟨2018, 9, 1⟩ ⟨2018, 11, 30⟩ = none ∧ unterlageAktuell ⟨2026, 5, 8⟩ ⟨2026, 5, 7⟩ = none := by
   decide
 
 /-- Touren über den Pistenbereich hinaus: mit nur dem Alpinlehrgang `nein`, sonst hier nicht geregelt. -/
@@ -367,20 +371,20 @@ theorem sbg_begleiter_fortbildung_grenze :
 /-- Bei Lehrkräften und Begleitern verschieden: Schon die mangelhafte Teilnahme eröffnet beim Begleiter die Untersagung,
     aber erst nach erfolgloser Ermahnung. -/
 theorem sbg_begleiter_mangelhaft :
-    untersagungOffenSteht false false true true = true ∧ untersagungOffenSteht true false false true = true ∧
-    untersagungOffenSteht false true false true = true ∧ untersagungOffenSteht false false false true = false ∧
-    untersagungOffenSteht true true true false = false := by
+    untersagungOffenSteht nein false ja true = ja ∧ untersagungOffenSteht ja false nein true = ja ∧
+    untersagungOffenSteht nein true nein true = ja ∧ untersagungOffenSteht nein false nein true = nein ∧
+    untersagungOffenSteht ja true ja false = nein ∧ untersagungOffenSteht offen false nein true = offen := by
   decide
 
 /-- Entziehung: jeder der vier Umstände genügt. -/
 theorem sbg_begleiter_entziehen :
-    entziehen ⟨2026, 1, 1⟩ ⟨true, false, nein, nein⟩ = some ja ∧
-    entziehen ⟨2026, 1, 1⟩ ⟨false, true, nein, nein⟩ = some ja ∧
-    entziehen ⟨2026, 1, 1⟩ ⟨false, false, ja, nein⟩ = some ja ∧
-    entziehen ⟨2026, 1, 1⟩ ⟨false, false, nein, ja⟩ = some ja ∧
-    entziehen ⟨2026, 1, 1⟩ ⟨false, false, nein, nein⟩ = some nein ∧
-    entziehen ⟨2026, 1, 1⟩ ⟨false, false, offen, nein⟩ = some offen ∧
-    entziehen ⟨2018, 11, 30⟩ ⟨true, false, nein, nein⟩ = none := by
+    entziehen ⟨2026, 1, 1⟩ ⟨ja, false, nein, nein⟩ = some ja ∧
+    entziehen ⟨2026, 1, 1⟩ ⟨nein, true, nein, nein⟩ = some ja ∧
+    entziehen ⟨2026, 1, 1⟩ ⟨nein, false, ja, nein⟩ = some ja ∧
+    entziehen ⟨2026, 1, 1⟩ ⟨nein, false, nein, ja⟩ = some ja ∧
+    entziehen ⟨2026, 1, 1⟩ ⟨nein, false, nein, nein⟩ = some nein ∧
+    entziehen ⟨2026, 1, 1⟩ ⟨offen, false, nein, nein⟩ = some offen ∧
+    entziehen ⟨2018, 11, 30⟩ ⟨ja, false, nein, nein⟩ = none := by
   decide
 
 /-- Der Tod beendet die Begleiter-Bewilligung; die Schischulbewilligung kann dagegen fortbetrieben werden. -/
