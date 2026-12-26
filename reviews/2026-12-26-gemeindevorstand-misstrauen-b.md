@@ -84,7 +84,7 @@ der Gemeinderatsbeschluss?“) oder „im Modell endet das Amt nur über `amtEnd
   Stimmen), `misstrauenVorstandsmitglied` (mit der genannten Lesart).
 * Kärnten: `amtEndet`, `abwahlAntrag`, `nachwahlRechtzeitig`, die Zählung aller Parteimitglieder in `abwahlDurchPartei`.
 * Fragen `frage_tirol_zwei_stellvertreter`, `frage_bgld_beteiligung`, `frage_bgld_vier_von_fuenfzehn`, `frage_ktn_drei_von_sieben`.
-* Judikaturabfrage wiederholt (`ris_gate.py`, VfGH, ‚K-AGO §67‘ und zusätzlich ‚K-AGO §22‘): je 0 Treffer in den Rechtssätzen; die Angabe
+* Judikaturabfrage wiederholt (RIS, VfGH, ‚K-AGO §67‘ und zusätzlich ‚K-AGO §22‘): je 0 Treffer in den Rechtssätzen; die Angabe
   zu § 67 stimmt.
 
 ## Erledigung (26. 12. 2026)
