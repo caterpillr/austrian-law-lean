@@ -87,7 +87,8 @@ theorem ktn_antrag_genuegt (s : Datum) (a : Anlauf) (h : a.antrag = true) : einl
 
 example : einleitung ⟨2021, 6, 1⟩ { musterAnlauf with antrag := true } = some true := by decide
 
-/-- Wo der Antrag eingebracht wird (§ 27 Abs 2). `imSprengel` = die Person hält sich im Wirkungsbereich der Stelle auf. -/
+/-- Wo der Antrag eingebracht wird (§ 27 Abs 2). `imSprengel` = die Person hält sich im Wirkungsbereich der Stelle auf;
+    nur dann ist es eine der in Abs 2 genannten Stellen. -/
 inductive Stelle where
   | gemeinde (imSprengel : Bool)
   | bezirksverwaltungsbehoerde (imSprengel : Bool)
@@ -104,16 +105,18 @@ inductive Einbringung where
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- § 27 Abs 2: Gemeinde oder Bezirksverwaltungsbehörde des Aufenthalts oder die Landesregierung. -/
-def einbringen : Stelle → Einbringung
-  | .gemeinde true | .bezirksverwaltungsbehoerde true | .landesregierung => .richtig
-  | .gemeinde false | .bezirksverwaltungsbehoerde false => .weiterleiten
-  | .andere => .nichtGeregelt
+/-- § 27 Abs 2: Genannt sind die Gemeinde und die Bezirksverwaltungsbehörde des Aufenthalts und die Landesregierung. Ist eine
+    genannte Stelle im Einzelfall unzuständig (`zustaendig = false`), muss sie unverzüglich weiterleiten. Für andere Stellen,
+    auch eine Gemeinde außerhalb des Aufenthalts, sagt Abs 2 nichts (`nichtGeregelt`; dort gilt § 6 AVG). -/
+def einbringen (stelle : Stelle) (zustaendig : Bool) : Einbringung :=
+  match stelle with
+  | .gemeinde true | .bezirksverwaltungsbehoerde true | .landesregierung => if zustaendig then .richtig else .weiterleiten
+  | .gemeinde false | .bezirksverwaltungsbehoerde false | .andere => .nichtGeregelt
 
 theorem einbringen_faelle :
-    einbringen (.gemeinde true) = .richtig ∧ einbringen (.gemeinde false) = .weiterleiten ∧
-    einbringen (.bezirksverwaltungsbehoerde false) = .weiterleiten ∧ einbringen .landesregierung = .richtig ∧
-    einbringen .andere = .nichtGeregelt := by decide
+    einbringen (.gemeinde true) true = .richtig ∧ einbringen (.gemeinde true) false = .weiterleiten ∧
+    einbringen (.bezirksverwaltungsbehoerde true) false = .weiterleiten ∧ einbringen .landesregierung true = .richtig ∧
+    einbringen (.gemeinde false) false = .nichtGeregelt ∧ einbringen .andere false = .nichtGeregelt := by decide
 
 /-- § 27 Abs 3 und § 14: Gibt es die Leistung nach § 14 noch für einen Antrag an diesem Tag? Seit 1. April 2025 entfallen.
     `none` vor 2021. -/
@@ -132,7 +135,8 @@ inductive Mangel where
   deriving DecidableEq, Repr
 
 /-- § 27 Abs 4: `fristende` = letzter Tag der von der Behörde gesetzten Frist (rechnerisch); fällt er auf einen freien Tag, endet
-    sie am nächsten Werktag (§ 33 Abs 2 AVG). `behobenAm` = Tag der Verbesserung. -/
+    sie am nächsten Werktag (§ 33 Abs 2 AVG). `behobenAm` = Tag, an dem die Verbesserung als eingebracht gilt (der Postlauf nach
+    § 33 Abs 3 AVG ist darin schon berücksichtigt). -/
 def maengelstand (fristende : Datum) (behobenAm : Option Datum) (heute : Datum) : Option Mangel :=
   (fassung fristende).map (fun _ =>
     let ende := fristendeAvg33 fristende
@@ -172,18 +176,21 @@ inductive Gegenstand where
 /-- § 31 Abs 4 und 5: Muss die Behörde schriftlich mit Bescheid absprechen? `anpassung` = Neubemessung einer Dauerleistung wegen
     der Anpassung regelmäßiger gesetzlicher Leistungen, die in die Berechnung eingehen; `schlechter` = daraus folgt eine Minderung
     oder Einstellung; `verlangt` = rechtzeitig ausdrücklich verlangt (`KtnSHG.Verfahren.bescheidVerlangenBis`).
-    Bei Gegenständen außerhalb der Liste sagt Abs 4 nichts (`none`). -/
+    Die Ausnahme des Abs 5 betrifft nur die Neubemessung der Leistung (**Lesart**: Kürzung, Rückerstattung, Einstellung und
+    eigene Mittel sind keine Neubemessung). Bei Gegenständen außerhalb der Liste sagt Abs 4 nichts (`none`). -/
 def bescheidPflicht (stichtag : Datum) (g : Gegenstand) (anpassung schlechter verlangt : Bool) : Option Bool :=
   match fassung stichtag, g with
   | none, _ => none
   | some _, .sonstiges => none
-  | some _, _ => some (!anpassung || schlechter || verlangt)
+  | some _, .leistung => some (!anpassung || schlechter || verlangt)
+  | some _, _ => some true
 
 theorem bescheid_pflicht_ausnahme :
     bescheidPflicht ⟨2026, 1, 1⟩ .leistung true false false = some false ∧
     bescheidPflicht ⟨2026, 1, 1⟩ .leistung true true false = some true ∧
     bescheidPflicht ⟨2026, 1, 1⟩ .leistung true false true = some true ∧
     bescheidPflicht ⟨2026, 1, 1⟩ .leistung false false false = some true ∧
+    bescheidPflicht ⟨2026, 1, 1⟩ .rueckerstattung true false false = some true ∧
     bescheidPflicht ⟨2026, 1, 1⟩ .sonstiges false true true = none ∧
     bescheidPflicht ⟨2020, 12, 31⟩ .kuerzung false false false = none := by decide
 
@@ -193,7 +200,7 @@ theorem verschlechterung_bescheid (s : Datum) (g : Gegenstand) (a v : Bool) (h :
   unfold bescheidPflicht
   cases fassung s with
   | none => cases g <;> rfl
-  | some _ => cases g <;> first | (exact absurd rfl h) | (cases a <;> cases v <;> rfl)
+  | some _ => cases g <;> first | (exact absurd rfl h) | (cases a <;> cases v <;> rfl) | rfl
 
 example : bescheidPflicht ⟨2026, 1, 1⟩ .kuerzung true true false = some true := by decide
 
@@ -205,7 +212,8 @@ inductive Plan where
   deriving DecidableEq, Repr
 
 /-- § 22: Ein Plan ist bei voraussichtlich mehr als drei Monaten Bedarf zu erstellen; abgesehen werden darf, wenn nur
-    Sachleistungen erbracht werden oder die Person nach Information verzichtet. -/
+    Sachleistungen erbracht werden oder die Person nach Information verzichtet. `bedarfMonate` sind volle Monate der erwarteten
+    Dauer; „mehr als drei“ heißt hier ab vier (**Annahme**: angebrochene Monate unterscheidet das Modell nicht). -/
 def hilfeplan (stichtag : Datum) (bedarfMonate : Nat) (nurSachleistungen verzichtNachInformation : Bool) : Option Plan :=
   (fassung stichtag).map (fun _ =>
     if bedarfMonate ≤ 3 then .keinePflicht
@@ -217,9 +225,19 @@ theorem ktn_hilfeplan_grenze :
     hilfeplan ⟨2026, 1, 1⟩ 4 true false = some .darfAbsehen ∧ hilfeplan ⟨2026, 1, 1⟩ 4 false true = some .darfAbsehen ∧
     hilfeplan ⟨2020, 12, 31⟩ 4 false false = none := by decide
 
-/-- § 21 Abs 9 Satz 2: Die Übertragung eines Anspruchs ist nur mit Zustimmung der Behörde wirksam. -/
+/-- § 21 Abs 9 Satz 2: Ohne Zustimmung der Behörde ist die Übertragung unwirksam („nur mit Zustimmung“). Ob sie mit Zustimmung
+    auch nach den übrigen Regeln wirksam ist, sagt der Satz nicht (`none`). -/
 def uebertragungWirksam (stichtag : Datum) (zustimmung : Bool) : Option Bool :=
-  (fassung stichtag).map (fun _ => zustimmung)
+  match fassung stichtag with
+  | none => none
+  | some _ => if zustimmung then none else some false
+
+/-- § 21 Abs 9 Satz 1: Ansprüche auf Leistungen dürfen weder gepfändet noch verpfändet werden. -/
+def pfaendbar (stichtag : Datum) : Option Bool :=
+  (fassung stichtag).map (fun _ => false)
+
+/-- Ausgewiesen: seit 2021 nie pfändbar. -/
+theorem nicht_pfaendbar : pfaendbar ⟨2026, 1, 1⟩ = some false ∧ pfaendbar ⟨2020, 12, 31⟩ = none := by decide
 
 /-- § 21 Abs 9 Satz 3: Die Zustimmung ist zu erteilen, wenn die Übertragung im Interesse der Person liegt und der Erfolg der
     Leistung nicht gefährdet wird. -/
@@ -230,6 +248,6 @@ theorem ktn_zustimmung_grenzen :
     zustimmungZuErteilen ⟨2026, 1, 1⟩ ja nein = some ja ∧ zustimmungZuErteilen ⟨2026, 1, 1⟩ ja ja = some nein ∧
     zustimmungZuErteilen ⟨2026, 1, 1⟩ nein offen = some nein ∧ zustimmungZuErteilen ⟨2026, 1, 1⟩ ja offen = some offen := by decide
 
-example : uebertragungWirksam ⟨2026, 1, 1⟩ false = some false ∧ uebertragungWirksam ⟨2026, 1, 1⟩ true = some true := by decide
+example : uebertragungWirksam ⟨2026, 1, 1⟩ false = some false ∧ uebertragungWirksam ⟨2026, 1, 1⟩ true = none := by decide
 
 end AustrianLawLean.KtnSHG.Antrag
