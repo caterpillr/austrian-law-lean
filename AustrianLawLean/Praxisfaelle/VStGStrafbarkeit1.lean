@@ -91,10 +91,10 @@ open AustrianLawLean.VStG.Verjaehrung
 /-- Die Tat: Dauerdelikt, beendet am 2. März 2017 (Randzahl 19). -/
 def tat : Tat := { abgeschlossen := ⟨2017, 3, 2⟩ }
 
-/-- Nicht eingerechnete Tage: Verfahren vor VfGH und VwGH vom 18. 3. 2019 bis 16. 3. 2020 (365 Tage, beide Randtage
-    gezählt) und COVID-19-VwBG vom 22. 3. bis 30. 4. 2020 (40 Tage). -/
-def hemmung : Nat :=
-  (tagNr 2020 3 16 - tagNr 2019 3 18 + 1) + (tagNr 2020 4 30 - tagNr 2020 3 22 + 1)
+/-- Nicht eingerechnete Tage nach § 31 Abs 2: Verfahren vor VfGH und VwGH vom 18. 3. 2019 bis 16. 3. 2020 (365 Tage,
+    beide Randtage gezählt). Die 40 Tage des COVID-19-VwBG vom 22. 3. bis 30. 4. 2020 rechnet `strafbarkeitsfristEnde`
+    selbst hinzu; das Gericht zählt zusammen 405. -/
+def hemmung : Nat := tagNr 2020 3 16 - tagNr 2019 3 18 + 1
 
 /-- Zustellung des Erkenntnisses des Landesverwaltungsgerichts: Montag, 12. April 2021. -/
 def erlassen : Tag := tagNr 2021 4 12
@@ -102,9 +102,9 @@ def erlassen : Tag := tagNr 2021 4 12
 /-- Kalender des Jahres 2021 für das Fristende im April: nur Samstag und Sonntag. -/
 def kalender : Kalender := {}
 
-/-- **Frage:** Waren es 405 nicht eingerechnete Tage, und endete die Dreijahresfrist des § 31 Abs 2 VStG, die für ein am 2. März 2017 beendetes Dauerdelikt am 2. März 2020 abgelaufen wäre, rechnerisch am Sonntag, dem 11. April 2021, und nach § 33 Abs 2 AVG am Montag, dem 12. April 2021? **Antwort:** Ja, die Hemmung ergibt 405 Tage, das rohe Fristende ist Sonntag, der 11. April 2021, das Fristende mit Verschiebung Montag, der 12. April 2021, so wie es der VwGH in Ra 2021/17/0092 rechnet. -/
+/-- **Frage:** Waren es 405 nicht eingerechnete Tage, und endete die Dreijahresfrist des § 31 Abs 2 VStG, die für ein am 2. März 2017 beendetes Dauerdelikt am 2. März 2020 abgelaufen wäre, rechnerisch am Sonntag, dem 11. April 2021, und nach § 33 Abs 2 AVG am Montag, dem 12. April 2021? **Antwort:** Ja, die Hemmungen ergeben 365 und 40, zusammen 405 Tage, das rohe Fristende ist Sonntag, der 11. April 2021, das Fristende mit Verschiebung Montag, der 12. April 2021, so wie es der VwGH in Ra 2021/17/0092 rechnet. -/
 theorem fristende_wie_entschieden :
-    hemmung = 405 ∧
+    hemmung = 365 ∧ covidTage tat.beginn ((AustrianLawLean.Grundlagen.Datum.plusJahre tat.beginn 3).toTag + hemmung) = 40 ∧
     strafbarkeitsfristEnde tat hemmung = tagNr 2021 4 11 ∧
     wtNr (strafbarkeitsfristEnde tat hemmung) = 6 ∧
     strafbarkeitsfristEndeKal (some kalender) tat hemmung = tagNr 2021 4 12 := by

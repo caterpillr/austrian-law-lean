@@ -115,6 +115,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   große Vereine und Abschlussprüfer (§ 22), Gründungsverfahren und Behördenfristen (§§ 2, 11–13),
   Haftung der Organwalter (§§ 23–26) und Auflösung (§§ 28–30). Statuten, die eine zulässige
   Delegiertenversammlung oder vorläufige Prüferbestellung vorsehen, erfasst das Modell nicht.
+* Die abgabenrechtlichen Anforderungen an die Statuten (§ 41 BAO) rechnet `BAO.Satzung41`, nicht dieses Modul.
 
 Keine Rechtsauskunft. Siehe README.
 -/
