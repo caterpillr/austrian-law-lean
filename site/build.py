@@ -1782,6 +1782,7 @@ FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "AbfallGemeinden": 4,
     "JagdGrundstueck": 4,  # AustrianLawLean/Fragen/JagdGrundstueck.lean (Jagd auf eigenem Grund, Gastkarte)
+    "WienFischfang": 4,  # AustrianLawLean/Fragen/WienFischfang.lean (Fangverbote, Lizenz, Betreten am Wasser)
     "Feiertage": 2,  # AustrianLawLean/Fragen/Feiertage.lean
     "Aufbewahren": 5,  # AustrianLawLean/Fragen/Aufbewahren.lean (Aufheben und Löschen)
     "Alltagsfristen": 6,  # AustrianLawLean/Fragen/Alltagsfristen.lean

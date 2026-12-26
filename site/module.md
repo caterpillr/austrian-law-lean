@@ -4477,7 +4477,12 @@
 | [`WrBuG/Betrieb.lean`](AustrianLawLean/WrBuG/Betrieb.lean) | §§ 2, 3, 5, 8, 10, 12 WrBuG | `preisregel_je_liter`, `zukauf_sperrt_zwei_jahre` |
 | [`WrBuG/Standort.lean`](AustrianLawLean/WrBuG/Standort.lean) | §§ 4, 5, 7 WrBuG | `fuenf_tage_mit_feiertag`, `standort_grenzen` |
 | [`WrFischG/Aufsicht.lean`](AustrianLawLean/WrFischG/Aufsicht.lean) | §§ 29, 56, 57, 57c und 64 Wiener Fischereigesetz: Gastkarte, Fangstatistik, Fischereiaufseher, Strafrahmen | `dreimal_nicht_getilgt`, `zweimal_genuegt_nicht`, `strafrahmen_hoechstens_wrfisch` |
+| [`WrFischG/Ausschuss.lean`](AustrianLawLean/WrFischG/Ausschuss.lean) | §§ 26, 32 Wiener Fischereigesetz: Wirtschaftsbeitrag, Stimmen und Wählbarkeit im Fischereiausschuss | `unter_2500_keine_stimme`, `stimmen_monoton` |
+| [`WrFischG/Befugnisse.lean`](AustrianLawLean/WrFischG/Befugnisse.lean) | §§ 57a, 58, 61 Wiener Fischereigesetz: Bestätigung, Anhalten, Festnahme, Beschlagnahme, Beteiligung | `keine_festnahme_wegen_vwue`, `nur_ein_umstand_offen` |
+| [`WrFischG/Fangregeln.lean`](AustrianLawLean/WrFischG/Fangregeln.lean) | §§ 37, 42, 43, 45 bis 47, 49 bis 52, 65 Wiener Fischereigesetz: Fangverbote, Schonstätten, Verfall | `ausnahme_nicht_fuer_kescher`, `verfall_fremdes_geraet` |
 | [`WrFischG/Fischkarte.lean`](AustrianLawLean/WrFischG/Fischkarte.lean) | Wiener Fischereigesetz §§ 27, 30 (Unmündige, Verweigerung) | `unmuendigFischenGestattet`, `karteVerweigertLitA` |
+| [`WrFischG/Lizenz.lean`](AustrianLawLean/WrFischG/Lizenz.lean) | §§ 27a, 28b, 31, 53 bis 55 Wiener Fischereigesetz: Fischereiprüfung, Lizenz, Entzug, Besatz | `begleitung_ohne_lizenz` |
+| [`WrFischG/Nachbarn.lean`](AustrianLawLean/WrFischG/Nachbarn.lean) | §§ 39, 40 Wiener Fischereigesetz: Betretungsrecht auf Ufergrundstücken, Überflutungen | `befahren_nicht_zum_fischen` |
 | [`WrFischG/Pacht.lean`](AustrianLawLean/WrFischG/Pacht.lean) | §§ 13, 17 bis 21 Wiener Fischereigesetz: Pachtdauer, Genehmigungs- und Verlängerungsfristen, Sicherstellung, Tod des Pächters | `mindestdauer_laenger`, `begehren_zu_frueh`, `bevorzugt_ab_vierzig` |
 | [`WrFwG/Betrieb.lean`](AustrianLawLean/WrFwG/Betrieb.lean) | §§ 14 bis 16 W-FWG | `ersatz_alle_dann_ausrueckung`, `fristen_feiertag` |
 | [`WrFwG/Mitglieder.lean`](AustrianLawLean/WrFwG/Mitglieder.lean) | §§ 5, 8, 12 W-FWG | `minderjaehrige_brauchen_zustimmung`, `verurteilung_schlaegt_offen`, `aufnahme_monoton` |
