@@ -69,7 +69,7 @@ Die Tabelle gibt nur die Zahlen der Gesetzestexte wieder. Zur Lesart der Ortslag
 * Alle weiteren Absätze und Paragraphen der drei Gesetze, die Naturschutzgesetze von Burgenland, Kärnten, Niederösterreich, Steiermark, Vorarlberg und Wien, Verordnungen der Landesregierungen (Verkleinerung, Vergrößerung, Ausnahmen für geschlossene Ortschaften), die Bewilligungsvoraussetzungen, die Anzeigepflichten (Oö. § 6) und die Strafen der Abs 1, 4 und 5 des § 56 Oö. NSchG 2001.
 * Verordnungen nach § 10 Abs 4 Oö. NSchG 2001, die für einzelne örtliche Bereiche Vorhaben von der Bewilligungspflicht ausnehmen (nach dem Ausschussbericht 1103/2019 gilt die Donauuferschutz-Ausnahmeverordnung insoweit weiter; ihr Inhalt wurde nicht gelesen).
 * Das Übergangsrecht der Novelle 2019: Am 1. August 2019 anhängige Feststellungsverfahren nach §§ 9 und 10 waren nach der alten Fassung weiterzuführen (Art. IV Abs 2 LGBl. Nr. 54/2019).
-* Das Zusammenspiel mit dem Wasserrecht (`AustrianLawLean.WRG.Anlagen`), dem Forstrecht (`AustrianLawLean.ForstG.Wald`) und der Bauordnung: ein Vorhaben kann mehrere Bewilligungen brauchen (§ 24 Abs 5 Salzburger NSchG 1999 nennt die Ersetzungswirkung für andere naturschutzbehördliche Bewilligungen).
+* Das Zusammenspiel mit dem Wasserrecht (`AustrianLawLean.WRG.BautenAmWasser38`), dem Forstrecht (`AustrianLawLean.ForstG.Wald`) und der Bauordnung: ein Vorhaben kann mehrere Bewilligungen brauchen (§ 24 Abs 5 Salzburger NSchG 1999 nennt die Ersetzungswirkung für andere naturschutzbehördliche Bewilligungen).
 
 Keine Rechtsauskunft. Siehe README.
 -/

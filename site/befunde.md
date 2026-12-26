@@ -177,6 +177,12 @@ im Modell, keine Rechtsauskunft.
 - **Wem beide Ufer eines Bachs gehören, dem gehört damit noch nicht der Bach.** Dafür braucht es einen besonderen Rechtstitel aus der Zeit vor 1870. Ohne ihn ist ein gewöhnlicher Bach ein öffentliches Gewässer.
 - **Bei Gewässerverunreinigung durch mehrere teilt das Wasserrecht anders als das allgemeine Zivilrecht.** Lässt sich nicht klären, wer wie viel verursacht hat, und gab es nur ein Versehen, zahlt jeder gleich viel. Bei grober Sorglosigkeit muss jeder notfalls alles zahlen.
 - **Im Winterlager der Fische nennt das Gesetz das Baden nicht, in der Laichschonstätte schon.** In der Laichschonstätte ist in der festgelegten Zeit jede gefährdende Tätigkeit verboten, auch das Baden (§ 15 Abs 4 WRG). Für das Winterlager zählt das Gesetz nur das Entfernen der Eisdecke und das Entnehmen von Material und Pflanzen auf.
+- **Die alte Kleinkläranlage ist heute nicht mehr bewilligungsfrei.** Die Ausnahme für alte häusliche Anlagen ist spätestens seit 23. Dezember 2021 ausgelaufen. Seither braucht die Einleitung eine Bewilligung, außer ein anderer Grund deckt sie.
+- **Ein Zaun nahe am Bach ist kein Bau am Ufer, im Hochwassergebiet aber doch bewilligungspflichtig.** Bau an Ufern ist nur, was am Rand des Gewässerbettes steht. Liegt der Zaun im Gebiet eines 30-jährlichen Hochwassers, braucht er als Anlage eine wasserrechtliche Bewilligung.
+- **Ein Paragraf des Wasserrechtsgesetzes verweist auf sich selbst.** Seit 2012 soll eine Frist ‚unbeschadet‘ desselben Absatzes verlängert werden. Die Absätze sind nach vorn gerückt, die Verweise im Text nicht ([Fehlerseite](fehler/wrg-33c-verweise-abs.html)).
+- **Nachbargemeinden müssen ihre Barauslagen schnell verlangen.** Wer bei Hochwassergefahr geholfen hat, verliert den Ersatz, wenn er ihn nicht binnen drei Monaten nach dem Ende der Hilfe geltend macht.
+- **Eine Ufersicherung ohne Bewilligung als Schutzbau kann trotzdem eine brauchen.** Steht sie am Ufer oder im Hochwassergebiet, ist gesondert zu prüfen, ob sie als Anlage am Wasser bewilligt werden muss. Wo das Gesetz offen lässt, sagt das Diagramm ‚offen‘.
+- **Beim Ändern des Wasserlaufs kommt es darauf an, ob unten gebaut ist.** Auf unverbautem Ackerland darf der Nachbar oben den natürlichen Abfluss nicht willkürlich zu Ihrem Schaden ändern. Bei verbauten Grundstücken gilt das nur, soweit das Baurecht nichts regelt.
 
 ## 5. Unternehmen und Steuern
 
