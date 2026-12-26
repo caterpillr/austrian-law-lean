@@ -117,8 +117,9 @@ nicht modelliert.
   (Euro) der Aufwertungszahl 2027, plus 5 Euro, auf volle Euro gerundet; ohne die Novelle wäre es 231 Euro
   mal Aufwertungszahl gewesen. Der Zuschlag hebt die Grenze bei jeder Aufwertungszahl um genau 5 Euro
   (`hbg2027_ist_alt_plus_5`); bei einer Aufwertungszahl von mindestens 1,000 liegt sie nie unter 236 Euro
-  (`hbg2027_mindestens_236`). Die Aufwertungszahl 2027 steht am 7. Dezember 2026 in keiner Kundmachung;
-  deshalb gibt es keinen Betrag für 2027, nur die Formel (`hbg2027Euro`, Parameter `az`). Der Betrag 2026
+  (`hbg2027_mindestens_236`). Mit der Aufwertungszahl 2027 von 1,046 (BGBl. II Nr. 386/2026) ergeben sich
+  247 Euro je Kalendertag, so auch kundgemacht (`werte2027_nach_formel`); für einen vollen Monat
+  7 410 Euro. Der Betrag 2026
   folgt derselben Rundung: 215 Euro mal 1,073 sind 230,695 und ergeben 231 Euro
   (`hbg2026_nachgerechnet`).
 * **Pensionsversicherungsbeitrag neben der Pension (`abs7_summe`):** Nach § 51 Abs 7 in der Fassung ab
@@ -129,12 +130,17 @@ nicht modelliert.
   Bis 31. Dezember 2026 galt für aufgeschobene Pensionen nur die Hälfte beider Teile
   (`Aenderungen.pvSelbstBis2026`).
 
+**Werte für 2027** (BGBl. II Nr. 386/2026, kundgemacht am 23. Dezember 2026,
+https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_386/BGBLA_2026_II_386.html, abgerufen am
+26. Dezember 2026): Aufwertungszahl 2027 1,046; tägliche Höchstbeitragsgrundlage 247,00 Euro; Richtsätze
+des § 293: 2 132,24 Euro (lit a sublit aa), 1 351,57 Euro (sublit bb), Kindererhöhung 208,54 Euro. Die
+Richtsätze 2027 werden abweichend von § 293 Abs 2 mit 1,033 vervielfacht (§ 823 Abs 5 ASVG,
+`NOR40279636`), nicht mit dem Anpassungsfaktor (`werte2027_nach_formel`).
+
 **Annahmen:** (1) Beträge in Cent, Prozentsätze in Hundertstel Prozent (Basispunkten). (2) Beiträge
-werden abgerundet; der Normtext sagt dazu nichts (Annahme). (3) Die Höchstbeitragsgrundlage für 2027
-steht nicht im RIS-Text und ist ein Parameter (`hbgTag`); 2026 sind es 231 Euro. Für 2027 gibt § 108 Abs 3
-nur die Formel (231 Euro mal Aufwertungszahl 2027 plus 5 Euro); die Aufwertungszahl 2027 ist nicht
-kundgemacht (Stand 7. Dezember 2026), die Rundung „auf den vollen Eurobetrag“ ist als kaufmännische
-Rundung gelesen (Annahme, stimmt mit 2026 überein). Die Person nach § 51 Abs 7 ist ein Parameter. (4) „Auf den
+werden abgerundet; der Normtext sagt dazu nichts (Annahme). (3) Die tägliche Höchstbeitragsgrundlage ist
+Parameter (`hbgTag`); 2026 sind es 231 Euro, 2027 247 Euro. Die Rundung „auf den vollen Eurobetrag“ ist
+als kaufmännische Rundung gelesen (stimmt mit den Kundmachungen für 2026 und 2027 überein). Die Person nach § 51 Abs 7 ist ein Parameter. (4) „Auf den
 Kalendertag entfällt im Durchschnitt“ wird als `Beitragsgrundlage ≤ hbgTag · Tage` gerechnet (gleich
 gerechnet, ohne Rundung des Tagesdurchschnitts).
 
@@ -172,9 +178,16 @@ def hbgTag2026 : Nat := 23100
 
 /-- § 108 Abs 3 Satz 1 ASVG ab 1. Jänner 2027 (`NOR40279633`): Höchstbeitragsgrundlage 2027 je Kalendertag
     in ganzen Euro: 231 Euro mal Aufwertungszahl 2027 (`az` in Tausendsteln, 1,073 ist 1073) plus 5 Euro,
-    auf den vollen Eurobetrag gerundet (kaufmännisch, Annahme). Die Aufwertungszahl 2027 ist nicht
-    kundgemacht; sie bleibt Parameter, das Modell rechnet sie nie hoch. -/
+    auf den vollen Eurobetrag gerundet (kaufmännisch, Annahme). Die kundgemachte Zahl ist
+    `aufwertungszahl2027`. -/
 def hbg2027Euro (az : Nat) : Nat := (231 * az + 5000 + 500) / 1000
+
+/-- Aufwertungszahl für 2027 in Tausendsteln (BGBl. II Nr. 386/2026): 1,046. -/
+def aufwertungszahl2027 : Nat := 1046
+
+/-- Tägliche Höchstbeitragsgrundlage 2027 in Cent: 247,00 Euro, aus der Formel des § 108 Abs 3 ASVG mit
+    der kundgemachten Aufwertungszahl (BGBl. II Nr. 386/2026 nennt denselben Betrag). -/
+def hbgTag2027 : Nat := 100 * hbg2027Euro aufwertungszahl2027
 
 /-- § 108 Abs 3 ASVG: Regel für jedes Folgekalenderjahr (Satz 2 der Fassung bis 31. Dezember 2026,
     `NOR40248131`, Satz 3 der Fassung ab 1. Jänner 2027; ohne Zuschlag): Höchstbeitragsgrundlage des
@@ -235,6 +248,28 @@ def richtsatzAlleinstehend2026 : Nat := EO.Existenzminimum.richtsatz2026
 /-- Der Richtsatz nach § 293 Abs 1 lit a sublit aa ASVG für 2026 (im gemeinsamen Haushalt mit dem
     Ehegatten oder eingetragenen Partner), in Cent: 2 064,12 Euro. -/
 def richtsatzPaar2026 : Nat := 206412
+
+/-- Erhöhung des Richtsatzes je Kind nach § 293 Abs 1 lit a letzter Satz ASVG für 2026, in Cent: 201,88 Euro
+    (Anmerkung zu § 293). -/
+def richtsatzKind2026 : Nat := 20188
+
+/-- Richtsatz § 293 Abs 1 lit a sublit bb ASVG für 2027 in Cent (BGBl. II Nr. 386/2026): 1 351,57 Euro. -/
+def richtsatzAlleinstehend2027 : Nat := EO.Existenzminimum.richtsatz2027
+
+/-- Richtsatz § 293 Abs 1 lit a sublit aa ASVG für 2027 in Cent (BGBl. II Nr. 386/2026): 2 132,24 Euro. -/
+def richtsatzPaar2027 : Nat := 213224
+
+/-- Erhöhung des Richtsatzes je Kind für 2027 in Cent (BGBl. II Nr. 386/2026): 208,54 Euro. -/
+def richtsatzKind2027 : Nat := 20854
+
+/-- **Satz (die Werte 2027 folgen aus Gesetz und Aufwertungszahl):** Die Höchstbeitragsgrundlage 2027 ist
+    247 Euro je Kalendertag, und die drei Richtsätze 2027 sind die von 2026 mal 1,033 (§ 823 Abs 5 ASVG),
+    kaufmännisch auf Cent gerundet. -/
+theorem werte2027_nach_formel :
+    hbgTag2027 = 24700 ∧ (richtsatzAlleinstehend2026 * 1033 + 500) / 1000 = richtsatzAlleinstehend2027 ∧
+    (richtsatzPaar2026 * 1033 + 500) / 1000 = richtsatzPaar2027 ∧
+    (richtsatzKind2026 * 1033 + 500) / 1000 = richtsatzKind2027 := by
+  decide
 
 /-- § 51 Abs 3 Z 2 mit Abs 7 ASVG ab 1. Jänner 2027 (`NOR40280816`): Wer trägt den Pensionsversicherungsbeitrag
     aus einer Beitragsgrundlage? Beträge in Cent. -/

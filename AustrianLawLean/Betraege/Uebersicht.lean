@@ -1,0 +1,319 @@
+import AustrianLawLean.ASVG.Beitragsgrundlage
+import AustrianLawLean.ASVG.Pensionsanpassung2027
+import AustrianLawLean.ASVG.Pflichtversicherung
+import AustrianLawLean.ASVG.RezeptgebuehrAufwertung
+import AustrianLawLean.ASVG.Wochengeld
+import AustrianLawLean.BPGG.Angehoerigenbonus
+import AustrianLawLean.BPGG.Pflegegeld
+import AustrianLawLean.BStMG.Vignette
+import AustrianLawLean.EO.Existenzminimum
+import AustrianLawLean.EStG.Absetzbetraege
+import AustrianLawLean.EStG.Kinderzuschlag
+import AustrianLawLean.EStG.Tarif
+import AustrianLawLean.FLAG.Familienbeihilfe
+import AustrianLawLean.FLAG.Mehrkindzuschlag
+import AustrianLawLean.FamZeitbG.Hoehe
+import AustrianLawLean.GebG.Reisedokumente
+import AustrianLawLean.KBGG.Kinderbetreuungsgeld
+import AustrianLawLean.ORFBeitrG.Beitragspflicht
+
+/-!
+# Übersicht: Beträge des Jahres 2026 und 2027
+
+Grundlage der Seite `site/betraege.md`. Das Modul rechnet nichts neu: Jede Zeile der Tabellen ist der
+Aufruf einer Funktion oder Konstante eines Fachmoduls, und je Zeile hält ein Satz (`zeile…`) die Werte für
+2026 und 2027 in Cent fest. Die Quellen (Paragrafen, Verordnungen und ihre Dokumentnummern) stehen in den
+Fachmodulen. Eine leere Liste heißt: am 26. Dezember 2026 noch nicht kundgemacht. Stichtag der jährlich
+wechselnden Werte ist der 1. Juli des Jahres.
+
+Warum 2027 bei manchen Zeilen wie 2026 ist:
+* Familienbeihilfe, Mehrkindzuschlag, Kinderabsetzbetrag, Kinderbetreuungsgeld und Familienzeitbonus:
+  Die jährliche Anpassung ist für 2026 bis 2028 ausgesetzt (§ 55 Abs 68 FLAG, § 124b Z 475 EStG, § 51
+  Abs 1 KBGG, § 12 Abs 10 FamZeitbG).
+* Geringfügigkeitsgrenze: § 824 Abs 2a ASVG.
+* Familienbonus Plus, Pendlereuro, Passgebühren, Höchstbetrag des ORF-Beitrags: keine Änderung
+  kundgemacht; der Familienbonus und der Pendlereuro werden nicht jährlich angepasst.
+
+Die Pensionserhöhung 2027 steht in `ASVG.Pensionsanpassung2027`.
+
+## Annahmen
+
+Die Höchstbeitragsgrundlage je Monat ist die eines vollen Monats mit 30 Tagen (§ 45 Abs 1 Satz 3 ASVG).
+`sehrViel` ist ein Eingabewert weit über jeder Grenze; er macht die Höchstbeträge der Fachfunktionen
+sichtbar.
+
+## Mutationstest
+
+`tools/mutiere.py` (26. Dezember 2026): Überlebende Mutanten sind gleichwertig: Sie rufen dieselbe
+Fachfunktion für ein anderes Jahr, einen anderen Tag oder ein anderes Alter derselben Stufe auf, wo der Wert
+gleich ist (Aussetzung der Anpassung 2026 bis 2028), oder ändern `sehrViel` um einen Cent. Sätze ohne
+brechenden Mutanten sind Zeilen, deren Definition eine Konstante eines Fachmoduls nur weiterreicht.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: Jahreswerte 2026 und 2027 aus den Fachmodulen (ASVG, BPGG, EStG, EO, FLAG, KBGG, GebG, BStMG, ORF) | `zeileHoechstbeitragsgrundlage`, `zeileRichtsatzAlleinstehend`, `zeileExistenzminimumOhneSonderzahlung`
+
+namespace AustrianLawLean.Betraege.Uebersicht
+
+open AustrianLawLean
+open AustrianLawLean.ASVG.Beitragsgrundlage
+open AustrianLawLean.EO.Existenzminimum (allgemeinerGrundbetrag unterhaltsgrundbetrag hoechstgrundlage richtsatz2026 richtsatz2027)
+
+/-- Die zwei Jahre der Übersicht. -/
+inductive Jahr where
+  | j2026
+  | j2027
+  deriving DecidableEq, Repr
+
+/-- Ein Betrag weit über jeder Grenze, in Cent (10 Millionen Euro). -/
+def sehrViel : Entgelt := { laufend := 1000000000 }
+
+/-- Geringfügigkeitsgrenze je Monat, in Cent. -/
+def geringfuegigkeit : Jahr → List Nat
+  | .j2026 => [ASVG.Pflichtversicherung.grenze2026]
+  | .j2027 => [ASVG.Pflichtversicherung.grenze2027]
+
+/-- Höchstbeitragsgrundlage für laufendes Entgelt je vollem Monat (30 Tage), in Cent. -/
+def hoechstbeitragsgrundlage : Jahr → List Nat
+  | .j2026 => [beitragsgrundlageMonat hbgTag2026 sehrViel]
+  | .j2027 => [beitragsgrundlageMonat hbgTag2027 sehrViel]
+
+/-- Rezeptgebühr je Packung, in Cent. -/
+def rezeptgebuehr : Jahr → List Nat
+  | .j2026 => (ASVG.RezeptgebuehrAufwertung.kundgemacht 2026).toList
+  | .j2027 => (ASVG.RezeptgebuehrAufwertung.kundgemacht 2027).toList
+
+/-- Wochengeld je Tag für Selbstversicherte nach § 19a ASVG, in Cent. -/
+def wochengeldSelbstversichert : Jahr → List Nat
+  | .j2026 => [ASVG.Wochengeld.selbstversichertTag2026]
+  | .j2027 => [ASVG.Wochengeld.selbstversichertTag2027]
+
+/-- Beitrag je Monat zur Selbstversicherung bei geringfügiger Beschäftigung, in Cent. -/
+def selbstversicherung : Jahr → List Nat
+  | .j2026 => [ASVG.Pflichtversicherung.selbstversicherungBeitrag2026]
+  | .j2027 => [ASVG.Pflichtversicherung.selbstversicherungBeitrag2027]
+
+/-- Familienbeihilfe je Kind und Monat: unter 3, ab 3, ab 10, ab 19 Jahren, in Cent. -/
+def familienbeihilfe (_ : Jahr) : List Nat := [0, 3, 10, 19].map FLAG.Familienbeihilfe.grundbetragCent
+
+/-- Kinderabsetzbetrag je Kind und Monat, in Cent. -/
+def kinderabsetzbetrag : Jahr → List Nat
+  | .j2026 => (EStG.Absetzbetraege.kabMonatCent 2026).toList
+  | .j2027 => (EStG.Absetzbetraege.kabMonatCent 2027).toList
+
+/-- Zuschlag im August je Kind von 6 bis 15 Jahren, in Cent. -/
+def schulstartgeld (_ : Jahr) : List Nat := [FLAG.Familienbeihilfe.augustzuschlagCent]
+
+/-- Mehrkindzuschlag je Monat für das dritte und jedes weitere Kind, in Cent. -/
+def mehrkindzuschlag : Jahr → List Nat
+  | .j2026 => (FLAG.Mehrkindzuschlag.betragCent ⟨2026, 7, 1⟩).toList
+  | .j2027 => (FLAG.Mehrkindzuschlag.betragCent ⟨2027, 7, 1⟩).toList
+
+/-- Kinderbetreuungsgeld-Konto je Tag bei 365 Tagen Bezug, in Cent. -/
+def kinderbetreuungsgeldKonto (_ : Jahr) : List Nat := [KBGG.Kinderbetreuungsgeld.kontoTagesbetrag365Cent]
+
+/-- Einkommensabhängiges Kinderbetreuungsgeld: höchster Tagesbetrag, in Cent. -/
+def kinderbetreuungsgeldEinkommen (_ : Jahr) : List Nat := [KBGG.Kinderbetreuungsgeld.eaeTagesbetragCent sehrViel.laufend]
+
+/-- Familienzeitbonus je Tag, in Cent. -/
+def familienzeitbonus : Jahr → List Nat
+  | .j2026 => (FamZeitbG.Hoehe.tagesbetrag true 2026).toList
+  | .j2027 => (FamZeitbG.Hoehe.tagesbetrag true 2027).toList
+
+/-- Ausgleichszulagenrichtsatz je Monat, alleinstehend, in Cent. -/
+def richtsatzAlleinstehend : Jahr → List Nat
+  | .j2026 => [richtsatzAlleinstehend2026]
+  | .j2027 => [richtsatzAlleinstehend2027]
+
+/-- Richtsatz je Monat für Paare im gemeinsamen Haushalt, in Cent. -/
+def richtsatzPaar : Jahr → List Nat
+  | .j2026 => [richtsatzPaar2026]
+  | .j2027 => [richtsatzPaar2027]
+
+/-- Erhöhung des Richtsatzes je Kind und Monat, in Cent. -/
+def richtsatzKind : Jahr → List Nat
+  | .j2026 => [richtsatzKind2026]
+  | .j2027 => [richtsatzKind2027]
+
+/-- Pflegegeld Stufe 1 je Monat, in Cent. -/
+def pflegegeldStufe1 : Jahr → List Nat
+  | .j2026 => [BPGG.Pflegegeld.betrag BPGG.Pflegegeld.betraege2026 .s1]
+  | .j2027 => [BPGG.Pflegegeld.betrag BPGG.Pflegegeld.betraege2027 .s1]
+
+/-- Pflegegeld Stufe 2 je Monat, in Cent. -/
+def pflegegeldStufe2 : Jahr → List Nat
+  | .j2026 => [BPGG.Pflegegeld.betrag BPGG.Pflegegeld.betraege2026 .s2]
+  | .j2027 => [BPGG.Pflegegeld.betrag BPGG.Pflegegeld.betraege2027 .s2]
+
+/-- Pflegegeld Stufe 3 je Monat, in Cent. -/
+def pflegegeldStufe3 : Jahr → List Nat
+  | .j2026 => [BPGG.Pflegegeld.betrag BPGG.Pflegegeld.betraege2026 .s3]
+  | .j2027 => [BPGG.Pflegegeld.betrag BPGG.Pflegegeld.betraege2027 .s3]
+
+/-- Pflegegeld Stufe 4 je Monat, in Cent. -/
+def pflegegeldStufe4 : Jahr → List Nat
+  | .j2026 => [BPGG.Pflegegeld.betrag BPGG.Pflegegeld.betraege2026 .s4]
+  | .j2027 => [BPGG.Pflegegeld.betrag BPGG.Pflegegeld.betraege2027 .s4]
+
+/-- Pflegegeld Stufe 5 je Monat, in Cent. -/
+def pflegegeldStufe5 : Jahr → List Nat
+  | .j2026 => [BPGG.Pflegegeld.betrag BPGG.Pflegegeld.betraege2026 .s5]
+  | .j2027 => [BPGG.Pflegegeld.betrag BPGG.Pflegegeld.betraege2027 .s5]
+
+/-- Pflegegeld Stufe 6 je Monat, in Cent. -/
+def pflegegeldStufe6 : Jahr → List Nat
+  | .j2026 => [BPGG.Pflegegeld.betrag BPGG.Pflegegeld.betraege2026 .s6]
+  | .j2027 => [BPGG.Pflegegeld.betrag BPGG.Pflegegeld.betraege2027 .s6]
+
+/-- Pflegegeld Stufe 7 je Monat, in Cent. -/
+def pflegegeldStufe7 : Jahr → List Nat
+  | .j2026 => [BPGG.Pflegegeld.betrag BPGG.Pflegegeld.betraege2026 .s7]
+  | .j2027 => [BPGG.Pflegegeld.betrag BPGG.Pflegegeld.betraege2027 .s7]
+
+/-- Angehörigenbonus je Monat, in Cent. -/
+def angehoerigenbonus : Jahr → List Nat
+  | .j2026 => (BPGG.Angehoerigenbonus.bonusBetrag 2026).toList
+  | .j2027 => (BPGG.Angehoerigenbonus.bonusBetrag 2027).toList
+
+/-- Einkommensteuer: Stufengrenze 1 des Jahreseinkommens (bis hierher 0 %), in Cent. -/
+def tarifgrenze1 : Jahr → List Nat
+  | .j2026 => [100 * EStG.Tarif.tarif2026.g1]
+  | .j2027 => [100 * EStG.Tarif.tarif2027.g1]
+
+/-- Einkommensteuer: Stufengrenze 2 des Jahreseinkommens (bis hierher 20 %), in Cent. -/
+def tarifgrenze2 : Jahr → List Nat
+  | .j2026 => [100 * EStG.Tarif.tarif2026.g2]
+  | .j2027 => [100 * EStG.Tarif.tarif2027.g2]
+
+/-- Einkommensteuer: Stufengrenze 3 des Jahreseinkommens (bis hierher 30 %), in Cent. -/
+def tarifgrenze3 : Jahr → List Nat
+  | .j2026 => [100 * EStG.Tarif.tarif2026.g3]
+  | .j2027 => [100 * EStG.Tarif.tarif2027.g3]
+
+/-- Einkommensteuer: Stufengrenze 4 des Jahreseinkommens (bis hierher 40 %), in Cent. -/
+def tarifgrenze4 : Jahr → List Nat
+  | .j2026 => [100 * EStG.Tarif.tarif2026.g4]
+  | .j2027 => [100 * EStG.Tarif.tarif2027.g4]
+
+/-- Einkommensteuer: Stufengrenze 5 des Jahreseinkommens (bis hierher 48 %), in Cent. -/
+def tarifgrenze5 : Jahr → List Nat
+  | .j2026 => [100 * EStG.Tarif.tarif2026.g5]
+  | .j2027 => [100 * EStG.Tarif.tarif2027.g5]
+
+/-- Verkehrsabsetzbetrag je Jahr, in Cent. -/
+def verkehrsabsetzbetrag : Jahr → List Nat
+  | .j2026 => [100 * EStG.Absetzbetraege.betraege2026.vab]
+  | .j2027 => [100 * EStG.Absetzbetraege.betraege2027.vab]
+
+/-- Alleinverdiener- und Alleinerzieherabsetzbetrag je Jahr bei einem Kind, in Cent. -/
+def alleinverdiener : Jahr → List Nat
+  | .j2026 => [100 * EStG.Absetzbetraege.betraege2026.avab1]
+  | .j2027 => [100 * EStG.Absetzbetraege.betraege2027.avab1]
+
+/-- Pendlereuro je Kilometer einfacher Strecke und Jahr, in Cent. -/
+def pendlereuro (_ : Jahr) : List Nat := [EStG.Absetzbetraege.pendlereuroCent true true 1]
+
+/-- Familienbonus Plus je Kind und Monat: bis 18, ab 18, in Cent. -/
+def familienbonus (_ : Jahr) : List Nat := [false, true].map EStG.Absetzbetraege.fbpMonatCent
+
+/-- Kinderzuschlag je Kind und Monat (Juli des Jahres), in Cent. -/
+def kinderzuschlag : Jahr → List Nat
+  | .j2026 => (EStG.Kinderzuschlag.kinderzuschlagBetrag 2026 7).toList
+  | .j2027 => (EStG.Kinderzuschlag.kinderzuschlagBetrag 2027 7).toList
+
+/-- Unpfändbarer Grundbetrag je Monat für Personen mit Urlaubs- und Weihnachtsgeld, in Cent. -/
+def existenzminimumMitSonderzahlung : Jahr → List Nat
+  | .j2026 => [allgemeinerGrundbetrag richtsatz2026 true]
+  | .j2027 => [allgemeinerGrundbetrag richtsatz2027 true]
+
+/-- Unpfändbarer Grundbetrag je Monat ohne Sonderzahlungen, in Cent. -/
+def existenzminimumOhneSonderzahlung : Jahr → List Nat
+  | .j2026 => [allgemeinerGrundbetrag richtsatz2026 false]
+  | .j2027 => [allgemeinerGrundbetrag richtsatz2027 false]
+
+/-- Zuschlag zum unpfändbaren Grundbetrag je unterhaltsberechtigter Person und Monat, in Cent. -/
+def unterhaltsZuschlag : Jahr → List Nat
+  | .j2026 => [unterhaltsgrundbetrag richtsatz2026 1]
+  | .j2027 => [unterhaltsgrundbetrag richtsatz2027 1]
+
+/-- Höchstberechnungsgrundlage je Monat, in Cent. -/
+def hoechstberechnungsgrundlage : Jahr → List Nat
+  | .j2026 => [hoechstgrundlage 2000 richtsatz2026]
+  | .j2027 => [hoechstgrundlage 2000 richtsatz2027]
+
+/-- Jahresvignette für Pkw, in Cent. -/
+def vignettePkwJahr : Jahr → List Nat
+  | .j2026 => [BStMG.Vignette.preis BStMG.Vignette.preise2025 .mehrspurig .jahres]
+  | .j2027 => []
+
+/-- Jahresvignette für Motorräder, in Cent. -/
+def vignetteMotorradJahr : Jahr → List Nat
+  | .j2026 => [BStMG.Vignette.preis BStMG.Vignette.preise2025 .einspurig .jahres]
+  | .j2027 => []
+
+/-- Zehntagesvignette für Pkw, in Cent. -/
+def vignettePkwZehnTage : Jahr → List Nat
+  | .j2026 => [BStMG.Vignette.preis BStMG.Vignette.preise2025 .mehrspurig .zehntages]
+  | .j2027 => []
+
+/-- Eintagesvignette für Pkw, in Cent. -/
+def vignettePkwEinTag : Jahr → List Nat
+  | .j2026 => [BStMG.Vignette.preis BStMG.Vignette.preise2025 .mehrspurig .eintages]
+  | .j2027 => []
+
+/-- Reisepass: Gebühr ab 12 Jahren, unter 12 Jahren, in Cent. -/
+def reisepass (_ : Jahr) : List Nat := [GebG.Reisedokumente.gebuehrCent (.reisepass .normal false), GebG.Reisedokumente.gebuehrCent (.reisepass .normal true)]
+
+/-- Personalausweis: Gebühr ab 16 Jahren, unter 16 Jahren, in Cent. -/
+def personalausweis (_ : Jahr) : List Nat := [GebG.Reisedokumente.gebuehrCent (.personalausweis false), GebG.Reisedokumente.gebuehrCent (.personalausweis true)]
+
+/-- ORF-Beitrag je Monat, in Cent. -/
+def orfBeitrag (_ : Jahr) : List Nat := [ORFBeitrG.Beitragspflicht.beitragMonat]
+
+theorem zeileGeringfuegigkeit : geringfuegigkeit .j2026 = [55110] ∧ geringfuegigkeit .j2027 = [55110] := by decide
+theorem zeileHoechstbeitragsgrundlage : hoechstbeitragsgrundlage .j2026 = [693000] ∧ hoechstbeitragsgrundlage .j2027 = [741000] := by decide
+theorem zeileRezeptgebuehr : rezeptgebuehr .j2026 = [755] ∧ rezeptgebuehr .j2027 = [790] := by decide
+theorem zeileWochengeldSelbstversichert : wochengeldSelbstversichert .j2026 = [1219] ∧ wochengeldSelbstversichert .j2027 = [1260] := by decide
+theorem zeileSelbstversicherung : selbstversicherung .j2026 = [8349] ∧ selbstversicherung .j2027 = [8733] := by decide
+theorem zeileFamilienbeihilfe : familienbeihilfe .j2026 = [13840, 14800, 17180, 20040] ∧ familienbeihilfe .j2027 = [13840, 14800, 17180, 20040] := by decide
+theorem zeileKinderabsetzbetrag : kinderabsetzbetrag .j2026 = [7090] ∧ kinderabsetzbetrag .j2027 = [7090] := by decide
+theorem zeileSchulstartgeld : schulstartgeld .j2026 = [12140] ∧ schulstartgeld .j2027 = [12140] := by decide
+theorem zeileMehrkindzuschlag : mehrkindzuschlag .j2026 = [2440] ∧ mehrkindzuschlag .j2027 = [2440] := by decide
+theorem zeileKinderbetreuungsgeldKonto : kinderbetreuungsgeldKonto .j2026 = [4114] ∧ kinderbetreuungsgeldKonto .j2027 = [4114] := by decide
+theorem zeileKinderbetreuungsgeldEinkommen : kinderbetreuungsgeldEinkommen .j2026 = [8012] ∧ kinderbetreuungsgeldEinkommen .j2027 = [8012] := by decide
+theorem zeileFamilienzeitbonus : familienzeitbonus .j2026 = [5487] ∧ familienzeitbonus .j2027 = [5487] := by decide
+theorem zeileRichtsatzAlleinstehend : richtsatzAlleinstehend .j2026 = [130839] ∧ richtsatzAlleinstehend .j2027 = [135157] := by decide
+theorem zeileRichtsatzPaar : richtsatzPaar .j2026 = [206412] ∧ richtsatzPaar .j2027 = [213224] := by decide
+theorem zeileRichtsatzKind : richtsatzKind .j2026 = [20188] ∧ richtsatzKind .j2027 = [20854] := by decide
+theorem zeilePflegegeldStufe1 : pflegegeldStufe1 .j2026 = [20620] ∧ pflegegeldStufe1 .j2027 = [21320] := by decide
+theorem zeilePflegegeldStufe2 : pflegegeldStufe2 .j2026 = [38030] ∧ pflegegeldStufe2 .j2027 = [39320] := by decide
+theorem zeilePflegegeldStufe3 : pflegegeldStufe3 .j2026 = [59260] ∧ pflegegeldStufe3 .j2027 = [61270] := by decide
+theorem zeilePflegegeldStufe4 : pflegegeldStufe4 .j2026 = [88850] ∧ pflegegeldStufe4 .j2027 = [91870] := by decide
+theorem zeilePflegegeldStufe5 : pflegegeldStufe5 .j2026 = [120690] ∧ pflegegeldStufe5 .j2027 = [124790] := by decide
+theorem zeilePflegegeldStufe6 : pflegegeldStufe6 .j2026 = [168540] ∧ pflegegeldStufe6 .j2027 = [174270] := by decide
+theorem zeilePflegegeldStufe7 : pflegegeldStufe7 .j2026 = [221480] ∧ pflegegeldStufe7 .j2027 = [229010] := by decide
+theorem zeileAngehoerigenbonus : angehoerigenbonus .j2026 = [13430] ∧ angehoerigenbonus .j2027 = [13890] := by decide
+theorem zeileTarifgrenze1 : tarifgrenze1 .j2026 = [1353900] ∧ tarifgrenze1 .j2027 = [1384600] := by decide
+theorem zeileTarifgrenze2 : tarifgrenze2 .j2026 = [2199200] ∧ tarifgrenze2 .j2027 = [2249100] := by decide
+theorem zeileTarifgrenze3 : tarifgrenze3 .j2026 = [3645800] ∧ tarifgrenze3 .j2027 = [3728500] := by decide
+theorem zeileTarifgrenze4 : tarifgrenze4 .j2026 = [7036500] ∧ tarifgrenze4 .j2027 = [7196000] := by decide
+theorem zeileTarifgrenze5 : tarifgrenze5 .j2026 = [10485900] ∧ tarifgrenze5 .j2027 = [10723600] := by decide
+theorem zeileVerkehrsabsetzbetrag : verkehrsabsetzbetrag .j2026 = [49600] ∧ verkehrsabsetzbetrag .j2027 = [50800] := by decide
+theorem zeileAlleinverdiener : alleinverdiener .j2026 = [61200] ∧ alleinverdiener .j2027 = [62600] := by decide
+theorem zeilePendlereuro : pendlereuro .j2026 = [600] ∧ pendlereuro .j2027 = [600] := by decide
+theorem zeileFamilienbonus : familienbonus .j2026 = [16668, 5834] ∧ familienbonus .j2027 = [16668, 5834] := by decide
+theorem zeileKinderzuschlag : kinderzuschlag .j2026 = [6160] ∧ kinderzuschlag .j2027 = [6370] := by decide
+theorem zeileExistenzminimumMitSonderzahlung : existenzminimumMitSonderzahlung .j2026 = [130800] ∧ existenzminimumMitSonderzahlung .j2027 = [135100] := by decide
+theorem zeileExistenzminimumOhneSonderzahlung : existenzminimumOhneSonderzahlung .j2026 = [152600] ∧ existenzminimumOhneSonderzahlung .j2027 = [157600] := by decide
+theorem zeileUnterhaltsZuschlag : unterhaltsZuschlag .j2026 = [26100] ∧ unterhaltsZuschlag .j2027 = [27000] := by decide
+theorem zeileHoechstberechnungsgrundlage : hoechstberechnungsgrundlage .j2026 = [522000] ∧ hoechstberechnungsgrundlage .j2027 = [540000] := by decide
+theorem zeileVignettePkwJahr : vignettePkwJahr .j2026 = [10680] ∧ vignettePkwJahr .j2027 = [] := by decide
+theorem zeileVignetteMotorradJahr : vignetteMotorradJahr .j2026 = [4270] ∧ vignetteMotorradJahr .j2027 = [] := by decide
+theorem zeileVignettePkwZehnTage : vignettePkwZehnTage .j2026 = [1280] ∧ vignettePkwZehnTage .j2027 = [] := by decide
+theorem zeileVignettePkwEinTag : vignettePkwEinTag .j2026 = [960] ∧ vignettePkwEinTag .j2027 = [] := by decide
+theorem zeileReisepass : reisepass .j2026 = [11200, 4400] ∧ reisepass .j2027 = [11200, 4400] := by decide
+theorem zeilePersonalausweis : personalausweis .j2026 = [9100, 3900] ∧ personalausweis .j2027 = [9100, 3900] := by decide
+theorem zeileOrfBeitrag : orfBeitrag .j2026 = [1530] ∧ orfBeitrag .j2027 = [1530] := by decide
+
+end AustrianLawLean.Betraege.Uebersicht

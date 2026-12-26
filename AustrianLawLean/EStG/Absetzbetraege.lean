@@ -8,6 +8,7 @@ Fassung: RIS, geltende Fassung vom 15. Dezember 2026
 1. Jänner 2027 (<https://ris.bka.gv.at/eli/bgbl/1988/400/P33/NOR40279911>) und
 Inflationsanpassungsverordnung 2027, BGBl. II Nr. 260/2026, § 3
 (<https://ris.bka.gv.at/eli/bgbl/ii/2026/260/P3/NOR40280617>).
+EStG 1988 (Gesetzesnummer `10004570`): § 124b (`NOR40280839`, Z 475).
 
 § 33 Abs 1a EStG 1988 (Auszug): „Die für die Anwendung der Steuersätze für Einkommensteile bis eine
 Million Euro festgesetzten Grenzbeträge sowie die für die Anwendung des Abs. 4, des Abs. 5 Z 1 bis 3,
@@ -132,7 +133,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Nicht modelliert
 
 * Kinderabsetzbetrag (§ 33 Abs 3: gemeinsame Auszahlung mit der Familienbeihilfe, keine Verrechnung
-  mit der Einkommensteuer; Anpassung nach § 108f ASVG).
+  mit der Einkommensteuer): nur der Monatsbetrag (`kabMonatCent`), nicht Anspruch und Auszahlung.
 * Aufenthaltsprüfung (EU, EWR oder Schweiz) im Detail, Familienbeihilfe-Vorfrage (FLAG 1967) und
   ausländische Differenzzahlungen (VwGH Ra 2021/15/0067).
 * Verfahrensrechtliche Rückwirkung nach § 295a BAO (Abs 3a Z 3 lit d–e / ab 2027 Z 5–6).
@@ -270,6 +271,19 @@ theorem betraege2027_nach_verordnung :
   decide
 
 /-! ## Familienbonus Plus (§ 33 Abs 3a): Beträge und Aufteilung 2026 vs. 2027 -/
+
+/-- § 33 Abs 3 EStG: Kinderabsetzbetrag je Kind und Monat in Cent. Der Gesetzestext nennt 67,80 Euro, die
+    Anmerkung für 2025 70,90 Euro (BGBl. II Nr. 314/2024); nach § 124b Z 475 (`NOR40280839`: „§ 33 Abs. 3
+    Z 2 […] ist für die Kalenderjahre 2026 bis 2028 nicht anzuwenden“) bleibt es 2026 bis 2028 bei diesem
+    Betrag. Andere Jahre: `none`. -/
+def kabMonatCent (jahr : Nat) : Option Nat :=
+  if 2025 ≤ jahr ∧ jahr ≤ 2028 then some 7090 else none
+
+/-- **Satz:** Der Kinderabsetzbetrag ist von 2025 bis 2028 gleich; davor und danach steht er nicht im Modell. -/
+theorem kabMonatCent_grenzen :
+    kabMonatCent 2024 = none ∧ kabMonatCent 2025 = some 7090 ∧ kabMonatCent 2028 = some 7090 ∧
+    kabMonatCent 2029 = none := by
+  decide
 
 /-- § 33 Abs 3a Z 1 EStG: Monatlicher Familienbonus Plus in Cent — 166,68 € bis zum Ablauf des
     18. Geburtstagsmonats (`volljaehrig = false`), danach 58,34 € (`volljaehrig = true`).

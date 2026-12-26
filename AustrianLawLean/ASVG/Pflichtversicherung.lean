@@ -3,9 +3,9 @@ import AustrianLawLean.BPGG.Pflegegeld
 /-!
 # Pflichtversicherung und Geringfügigkeit (§§ 4, 5, 7, 18b, 19a ASVG)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. ASVG § 4 (`NOR40242654`), § 5
+Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 4 (`NOR40242654`), § 5
 (`NOR40264322`), § 7 (`NOR40276428`), § 18b (`NOR40250330`), § 19a (`NOR40088140`), § 810
-(`NOR40269758`), § 824 (`NOR40279637`); Verordnung
+(`NOR40269758`), § 824 (`NOR40279637`), § 77 (`NOR40188778`); Verordnung
 „Aufwertung und Anpassung nach dem ASVG, GSVG, BSVG, B-KUVG sowie dem Bundespflegegeldgesetz für das
 Kalenderjahr 2026“ (BGBl. II Nr. 263/2025), Art. 1 § 1 (`NOR40272988`).
 
@@ -71,6 +71,13 @@ Zitate:
 * **Art. 1 § 1 der Verordnung BGBl. II Nr. 263/2025:** „Für das Kalenderjahr bzw. Beitragsjahr 2026
   wurden ermittelt: 1. die Aufwertungszahl auf Grund des § 108 Abs. 2 ASVG in Verbindung mit § 108a ASVG
   mit 1,073; 2. die tägliche Höchstbeitragsgrundlage auf Grund des § 108 Abs. 3 ASVG mit 231,00 €;“
+
+* **§ 77 Abs 2a ASVG:** „An die Stelle des Betrages von 41,79 € (Anm. 1) tritt ab 1. Jänner eines jeden
+  Jahres der unter Bedachtnahme auf § 108 Abs. 6 mit der jeweiligen Aufwertungszahl (§ 108a Abs. 1)
+  vervielfachte Betrag.“ Die Anmerkung nennt für 2026 83,49 Euro; BGBl. II Nr. 386/2026 (kundgemacht am
+  23. Dezember 2026, abgerufen am 26. Dezember 2026,
+  https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_386/BGBLA_2026_II_386.html) setzt
+  für 2027 in § 77 Abs 2a statt 83,49 Euro den Betrag von 87,33 Euro fest.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -171,6 +178,19 @@ theorem grenze2026_wert : grenze2026 = 55110 ∧ grenze2026Aufgewertet = 59133 :
     erster Satz nach § 824 Abs 2a ASVG für 2027 „nicht zu vervielfachen“ ist (Gleichsetzung mit dem
     Betrag 2026, siehe Dateikopf). -/
 def grenze2027 : Nat := grenze2026
+
+/-- § 77 Abs 2a ASVG: monatlicher Beitrag zur Selbstversicherung in der Kranken- und Pensionsversicherung nach
+    § 19a für 2026 in Cent (83,49 Euro). -/
+def selbstversicherungBeitrag2026 : Nat := 8349
+
+/-- § 77 Abs 2a ASVG: derselbe Beitrag für 2027 in Cent (87,33 Euro, BGBl. II Nr. 386/2026). -/
+def selbstversicherungBeitrag2027 : Nat := 8733
+
+/-- **Satz:** Der Beitrag 2027 ist der von 2026 mal der Aufwertungszahl 2027 von 1,046, kaufmännisch auf Cent
+    gerundet (§ 108 Abs 6 ASVG). -/
+theorem selbstversicherungBeitrag2027_nach_aufwertung :
+    (selbstversicherungBeitrag2026 * 1046 + 500) / 1000 = selbstversicherungBeitrag2027 := by
+  decide
 
 /-- Die Grenze 2027 gleicht der Grenze 2026 und 2025: 551,10 Euro (§ 810 Abs 3 und § 824 Abs 2a ASVG). -/
 theorem grenze2027_wert : grenze2027 = 55110 ∧ grenze2027 = grenze2026 := by

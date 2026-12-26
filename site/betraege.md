@@ -1,0 +1,128 @@
+# Beträge des Jahres: 2026 und 2027
+
+Was 2026 gilt und was 2027 kommt: die Euro-Beträge, die man im Alltag nachschlägt. Von Arbeit und Familie über Pension und Steuern bis zu Vignette und Reisepass.
+
+Alle Werte für 2027 sind kundgemacht, außer wo „noch nicht kundgemacht“ steht. „unverändert“ heißt: Es gilt der Wert von 2026.
+
+<div class="warnung">
+<b>Inoffiziell, keine Rechtsauskunft.</b> Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.
+</div>
+
+## Arbeit und Versicherung
+
+| Wofür | 2026 | 2027 | Quelle und Modell |
+|---|---|---|---|
+| Geringfügig: höchstens dieser Verdienst im Monat | 551,10 € | unverändert | [§ 5 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264322/NOR40264322.html), [§ 824](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279637/NOR40279637.html) · [Modell](AustrianLawLean/ASVG/Pflichtversicherung.lean) |
+| Sozialversicherung: Beiträge vom Monatslohn höchstens bis | 6 930 € je Monat | 7 410 € je Monat | [§ 45 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12113450/NOR12113450.html), [BGBl. II 386/2026](https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_386/BGBLA_2026_II_386.html) · [Modell](AustrianLawLean/ASVG/Beitragsgrundlage.lean) |
+| Rezeptgebühr | 7,55 € je Packung | 7,90 € je Packung | [§ 136 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269464/NOR40269464.html), [BGBl. II 386/2026](https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_386/BGBLA_2026_II_386.html) · [Modell](AustrianLawLean/ASVG/RezeptgebuehrAufwertung.lean) |
+| Wochengeld, wenn Sie geringfügig beschäftigt und selbstversichert sind | 12,19 € je Tag | 12,60 € je Tag | [§ 162 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40262585/NOR40262585.html), [BGBl. II 386/2026](https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_386/BGBLA_2026_II_386.html) · [Modell](AustrianLawLean/ASVG/Wochengeld.lean) |
+| Selbstversicherung bei geringfügiger Beschäftigung (Kranken und Pension) | 83,49 € je Monat | 87,33 € je Monat | [§ 77 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40188778/NOR40188778.html), [BGBl. II 386/2026](https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_386/BGBLA_2026_II_386.html) · [Modell](AustrianLawLean/ASVG/Pflichtversicherung.lean) |
+
+Geringfügig: Mehrere Jobs zählen zusammen. Wer darüber liegt, ist voll versichert. Lehrlinge sind nie geringfügig beschäftigt.
+Die Grenze von 6 930 € bzw. 7 410 € gilt für einen vollen Monat. Urlaubs- und Weihnachtsgeld zählen dabei nicht mit.
+
+## Familie
+
+| Wofür | 2026 | 2027 | Quelle und Modell |
+|---|---|---|---|
+| Familienbeihilfe je Kind und Monat, nach Alter des Kindes | unter 3: 138,40 €; ab 3: 148,00 €; ab 10: 171,80 €; ab 19: 200,40 € | unverändert | [§ 8 FLAG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269646/NOR40269646.html), [§ 55](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280955/NOR40280955.html) · [Modell](AustrianLawLean/FLAG/Familienbeihilfe.lean) |
+| Kinderabsetzbetrag, wird mit der Familienbeihilfe ausgezahlt | 70,90 € je Kind und Monat | unverändert | [§ 33 EStG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279893/NOR40279893.html), [§ 124b](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280839/NOR40280839.html) · [Modell](AustrianLawLean/EStG/Absetzbetraege.lean) |
+| Schulstartgeld (Zuschlag zur Familienbeihilfe im August), Kinder von 6 bis 15 | 121,40 € je Kind | unverändert | [§ 8 FLAG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269646/NOR40269646.html) · [Modell](AustrianLawLean/FLAG/Familienbeihilfe.lean) |
+| Mehrkindzuschlag ab dem dritten Kind, nur auf Antrag und bei kleinerem Einkommen | 24,40 € je Monat | unverändert | [§ 9 FLAG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272263/NOR40272263.html) · [Modell](AustrianLawLean/FLAG/Mehrkindzuschlag.lean) |
+| Kinderbetreuungsgeld-Konto bei 365 Tagen | 41,14 € je Tag | unverändert | [§ 3 KBGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269655/NOR40269655.html) · [Modell](AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean) |
+| Einkommensabhängiges Kinderbetreuungsgeld, höchstens | 80,12 € je Tag | unverändert | [§ 24a KBGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269656/NOR40269656.html) · [Modell](AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean) |
+| Familienzeitbonus („Papamonat“) | 54,87 € je Tag | unverändert | [§ 3 FamZeitbG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269660/NOR40269660.html) · [Modell](AustrianLawLean/FamZeitbG/Hoehe.lean) |
+
+Die Beträge dieser Tabelle werden 2026 bis 2028 nicht an die Teuerung angepasst. Für die Familienbeihilfe kommen Zuschläge dazu, etwa für Geschwister oder ein behindertes Kind.
+Den Mehrkindzuschlag gibt es nur, wenn das zu versteuernde Einkommen (mit dem Partner im gemeinsamen Haushalt, siehe § 9a) höchstens 55 000 € beträgt.
+Zum Kinderbetreuungsgeld gehören Zuverdienstgrenzen: Beim Konto 18 000 € im Jahr (oder eine höhere persönliche Grenze), beim einkommensabhängigen 8 600 €.
+
+## Pension und Pflege
+
+| Wofür | 2026 | 2027 | Quelle und Modell |
+|---|---|---|---|
+| Ausgleichszulage zur eigenen Pension: aufgestockt wird bis (alleinstehend) | 1 308,39 € je Monat | 1 351,57 € je Monat | [§ 293 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270820/NOR40270820.html), [§ 823](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279636/NOR40279636.html) · [Modell](AustrianLawLean/ASVG/Beitragsgrundlage.lean) |
+| dasselbe für Ehepaare oder eingetragene Partner im gemeinsamen Haushalt | 2 064,12 € je Monat | 2 132,24 € je Monat | [§ 293 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270820/NOR40270820.html), [§ 823](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279636/NOR40279636.html) · [Modell](AustrianLawLean/ASVG/Beitragsgrundlage.lean) |
+| dazu je Kind | 201,88 € je Monat | 208,54 € je Monat | [§ 293 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270820/NOR40270820.html), [§ 823](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279636/NOR40279636.html) · [Modell](AustrianLawLean/ASVG/Beitragsgrundlage.lean) |
+| Pflegegeld Stufe 1 | 206,20 € je Monat | 213,20 € je Monat | [§ 5 BPGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40215950/NOR40215950.html), [BGBl. II 386/2026](https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_386/BGBLA_2026_II_386.html) · [Modell](AustrianLawLean/BPGG/Pflegegeld.lean) |
+| Pflegegeld Stufe 2 | 380,30 € je Monat | 393,20 € je Monat | [§ 5 BPGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40215950/NOR40215950.html) · [Modell](AustrianLawLean/BPGG/Pflegegeld.lean) |
+| Pflegegeld Stufe 3 | 592,60 € je Monat | 612,70 € je Monat | [§ 5 BPGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40215950/NOR40215950.html) · [Modell](AustrianLawLean/BPGG/Pflegegeld.lean) |
+| Pflegegeld Stufe 4 | 888,50 € je Monat | 918,70 € je Monat | [§ 5 BPGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40215950/NOR40215950.html) · [Modell](AustrianLawLean/BPGG/Pflegegeld.lean) |
+| Pflegegeld Stufe 5 | 1 206,90 € je Monat | 1 247,90 € je Monat | [§ 5 BPGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40215950/NOR40215950.html) · [Modell](AustrianLawLean/BPGG/Pflegegeld.lean) |
+| Pflegegeld Stufe 6 | 1 685,40 € je Monat | 1 742,70 € je Monat | [§ 5 BPGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40215950/NOR40215950.html) · [Modell](AustrianLawLean/BPGG/Pflegegeld.lean) |
+| Pflegegeld Stufe 7 | 2 214,80 € je Monat | 2 290,10 € je Monat | [§ 5 BPGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40215950/NOR40215950.html) · [Modell](AustrianLawLean/BPGG/Pflegegeld.lean) |
+| Angehörigenbonus für die Pflege naher Angehöriger zu Hause ab Pflegegeld Stufe 4 | 134,30 € je Monat | 138,90 € je Monat | [§ 21g BPGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277593/NOR40277593.html), [BGBl. II 386/2026](https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_386/BGBLA_2026_II_386.html) · [Modell](AustrianLawLean/BPGG/Angehoerigenbonus.lean) |
+
+**Pensionserhöhung 2027:** Bei einer Gesamtpension bis 6 930 € im Monat steigt sie um 2,95 %, darüber um 204,44 €. Begann die Pension mit Stichtag im Jahr 2026, gibt es 2027 nur die Hälfte.
+([§ 823 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279636/NOR40279636.html), [Modell](AustrianLawLean/ASVG/Pensionsanpassung2027.lean))
+
+**Ausgleichszulage:** Bezahlt wird die Differenz bis zum Richtsatz. Angerechnet werden die Pension, Ihr übriges Nettoeinkommen, weitere Beträge nach § 294 und das Nettoeinkommen des Partners im gemeinsamen Haushalt;
+es gibt sie nur bei rechtmäßigem, gewöhnlichem Aufenthalt in Österreich ([§ 292 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270819/NOR40270819.html)).
+Die Sonderzahlungen im April und Oktober enthalten sie ebenfalls ([§ 105 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270808/NOR40270808.html)).
+
+**Pflegegeld** gibt es zwölfmal im Jahr. **Angehörigenbonus:** Sie brauchen dafür eine Selbst- oder Weiterversicherung in der Pension wegen dieser Pflege (§ 21g) oder, ohne diese, mindestens ein Jahr Pflege und ein
+monatliches Nettoeinkommen bis 1 710,90 € (2026) bzw. 1 789,60 € (2027) ([§ 21h BPGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277594/NOR40277594.html)).
+
+## Steuern für Arbeitnehmer
+
+Die ersten fünf Zeilen gelten für das zu versteuernde Jahreseinkommen, nicht für das Bruttogehalt.
+
+| Wofür | 2026 | 2027 | Quelle und Modell |
+|---|---|---|---|
+| Steuerfrei (0 %) bis | 13 539 € im Jahr | 13 846 € im Jahr | [§ 33 EStG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279893/NOR40279893.html), [BGBl. II 260/2026](https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_260/BGBLA_2026_II_260.html) · [Modell](AustrianLawLean/EStG/Tarif.lean) |
+| Darüber 20 % bis | 21 992 € | 22 491 € | [§ 33 EStG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279893/NOR40279893.html) · [Modell](AustrianLawLean/EStG/Tarif.lean) |
+| Darüber 30 % bis | 36 458 € | 37 285 € | [§ 33 EStG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279893/NOR40279893.html) · [Modell](AustrianLawLean/EStG/Tarif.lean) |
+| Darüber 40 % bis | 70 365 € | 71 960 € | [§ 33 EStG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279893/NOR40279893.html) · [Modell](AustrianLawLean/EStG/Tarif.lean) |
+| Darüber 48 % bis | 104 859 € | 107 236 € | [§ 33 EStG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279893/NOR40279893.html) · [Modell](AustrianLawLean/EStG/Tarif.lean) |
+| Verkehrsabsetzbetrag (für Arbeitnehmer, senkt die Steuer) | 496 € im Jahr | 508 € im Jahr | [§ 33 EStG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279893/NOR40279893.html) · [Modell](AustrianLawLean/EStG/Absetzbetraege.lean) |
+| Alleinverdiener- oder Alleinerzieherabsetzbetrag, ein Kind | 612 € im Jahr | 626 € im Jahr | [§ 33 EStG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279893/NOR40279893.html) · [Modell](AustrianLawLean/EStG/Absetzbetraege.lean) |
+| Pendlereuro (nur mit Pendlerpauschale) | 6 € je km einfacher Strecke und Jahr | unverändert | [§ 33 EStG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279893/NOR40279893.html) · [Modell](AustrianLawLean/EStG/Absetzbetraege.lean) |
+| Familienbonus Plus je Kind, bis 18 und ab 18 | bis 18: 166,68 € je Monat; danach: 58,34 € | unverändert | [§ 33 EStG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279893/NOR40279893.html) · [Modell](AustrianLawLean/EStG/Absetzbetraege.lean) |
+| Kinderzuschlag, nur unter Bedingungen (§ 104) | 61,60 € je Kind und Monat | 63,70 € je Kind und Monat | [§ 104 EStG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274904/NOR40274904.html) · [Modell](AustrianLawLean/EStG/Kinderzuschlag.lean) |
+
+Ein Prozentsatz gilt nur für den Teil des Einkommens in seiner Stufe. Darüber hinaus gelten 50 % bis zu einer Million, darüber 55 %.
+Absetzbeträge senken die Steuer, nicht das Einkommen. Der Familienbonus senkt die Steuer höchstens bis auf null.
+Alleinverdienende: Ihr Partner darf höchstens 7 411 € (2026) bzw. 7 579 € (2027) Einkünfte im Jahr haben. Alleinverdiener- und Alleinerzieherabsetzbetrag setzen ein Kind voraus. Mehr Steuerthemen auf der Seite [Steuern](steuern.html).
+
+## Schulden und Pfändung
+
+Beim Lohn pfändet man nie alles: Ein Teil bleibt Ihnen ([§ 291a EO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233792/NOR40233792.html)).
+
+| Wofür | 2026 | 2027 | Quelle und Modell |
+|---|---|---|---|
+| Unpfändbarer Grundbetrag, wenn Sie Urlaubs- und Weihnachtsgeld bekommen | 1 308 € je Monat | 1 351 € je Monat | [§ 291a EO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233792/NOR40233792.html) · [Modell](AustrianLawLean/EO/Existenzminimum.lean) |
+| Unpfändbarer Grundbetrag ohne Sonderzahlungen | 1 526 € je Monat | 1 576 € je Monat | [§ 291a EO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233792/NOR40233792.html) · [Modell](AustrianLawLean/EO/Existenzminimum.lean) |
+| Dazu je unterhaltsberechtigter Person, höchstens fünf | 261 € je Monat | 270 € je Monat | [§ 291a EO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233792/NOR40233792.html) · [Modell](AustrianLawLean/EO/Existenzminimum.lean) |
+| Netto darüber ist voll pfändbar | 5 220 € je Monat | 5 400 € je Monat | [§ 291a EO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233792/NOR40233792.html) · [Modell](AustrianLawLean/EO/Existenzminimum.lean) |
+
+Von dem, was über dem Grundbetrag liegt, bleibt Ihnen zusätzlich ein Teil. Gerechnet wird mit dem Netto nach Abzügen, auf 20 € abgerundet.
+Für Unterhaltsschulden gelten strengere Regeln.
+
+## Unterwegs, Ausweise und Rundfunk
+
+| Wofür | 2026 | 2027 | Quelle und Modell |
+|---|---|---|---|
+| Jahresvignette Pkw (bis 3,5 t) | 106,80 € | noch nicht kundgemacht | [§ 12 BStMG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272739/NOR40272739.html), [Verordnung 2025](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272304/NOR40272304.html) · [Modell](AustrianLawLean/BStMG/Vignette.lean) |
+| Jahresvignette Motorrad | 42,70 € | noch nicht kundgemacht | [§ 12 BStMG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272739/NOR40272739.html) · [Modell](AustrianLawLean/BStMG/Vignette.lean) |
+| Zehntagesvignette Pkw | 12,80 € | noch nicht kundgemacht | [§ 12 BStMG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272739/NOR40272739.html) · [Modell](AustrianLawLean/BStMG/Vignette.lean) |
+| Eintagesvignette Pkw | 9,60 € | noch nicht kundgemacht | [§ 12 BStMG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272739/NOR40272739.html) · [Modell](AustrianLawLean/BStMG/Vignette.lean) |
+| Reisepass, ab 12 und unter 12 Jahren | 112 €; unter 12: 44 € | unverändert | [§ 14 GebG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278450/NOR40278450.html) · [Modell](AustrianLawLean/GebG/Reisedokumente.lean) |
+| Personalausweis, ab 16 und unter 16 Jahren | 91 €; unter 16: 39 € | unverändert | [§ 14 GebG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278450/NOR40278450.html) · [Modell](AustrianLawLean/GebG/Reisedokumente.lean) |
+| ORF-Beitrag je Adresse | 15,30 € je Monat | unverändert | [§ 31 ORF-G](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279759/NOR40279759.html) · [Modell](AustrianLawLean/ORFBeitrG/Beitragspflicht.lean) |
+
+**Vignette 2027:** Die Jahresvignette 2027 gilt schon ab 1. Dezember 2026. Eine neue Preisverordnung ist im RIS nicht kundgemacht; die Verordnung von 2025 nennt kein Ende ([§ 6](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272309/NOR40272309.html)). Prüfen Sie den Preis beim Kauf.
+Bei Ausweisen zählt das Alter am Tag des Antrags. Einige Länder verlangen zum ORF-Beitrag zusätzlich eine Landesabgabe ([Modell](AustrianLawLean/LandesAbg/Sonderabgaben.lean)).
+
+## Welche Beträge sich von selbst ändern
+
+* **Mit der Aufwertungszahl** (BGBl. II 386/2026, 1,046): Höchstbeitragsgrundlage (2027 mit 5 € Zuschlag), Rezeptgebühr und Selbstversicherungsbeitrag.
+* **Mit dem Anpassungsfaktor** (BGBl. II 308/2026, 1,034): Pflegegeld, Wochengeld der Selbstversicherten und Angehörigenbonus.
+* **Ausgesetzt bis 2028:** Familienbeihilfe, Kinderabsetzbetrag, Kinderbetreuungsgeld und Familienzeitbonus.
+* **Jährlich per Verordnung:** die Steuerstufen und die meisten Absetzbeträge.
+* **Die Ausgleichszulagen-Richtsätze 2027** steigen nach einer eigenen Regel um 3,3 %.
+
+Den Kostenbeitrag im Spital regeln die Länder, zum Beispiel [Oberösterreich](AustrianLawLean/OoeKAG/Kostenbeitrag.lean).
+
+## Fragen dazu
+
+[Pensionserhöhung 2027, Pfändung 2027, Familienbeihilfe 2027](fragen.html) · [Fristen im Alltag](fristen.html)

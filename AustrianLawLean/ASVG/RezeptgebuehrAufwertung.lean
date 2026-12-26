@@ -50,7 +50,10 @@ Rechtssätze zum Begriff des Heilmittels, keinen zur Höhe der Rezeptgebühr. Di
 * **Schwelle für 2027 (`gebuehr2027_schwelle`):** Mit 7,55 Euro als Betrag vom 31. Dezember 2026 bleibt die Gebühr bei Aufwertungszahlen von 1,000
   bis 1,003 bei 7,55 Euro und steigt ab 1,004 auf mindestens 7,60 Euro (Annahme: die Aufwertungszahl 2027 ist 1,000 oder mehr, § 108a Abs 1 Satz 3;
   Fassung am 13. Dezember 2026, in der die Ausnahme des § 809 Abs 3 nur das Jahr 2026 betrifft).
-  Die Aufwertungszahl 2027 steht in der Anmerkung 1 zu § 108a ASVG (RIS-Text, abgerufen am 14. Dezember 2026) nicht; ob eine Kundmachung außerhalb dieser Anmerkung vorliegt, ist nicht festgestellt. Sie bleibt daher Parameter.
+  Kundgemacht (BGBl. II Nr. 386/2026 vom 23. Dezember 2026,
+  https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_386/BGBLA_2026_II_386.html, abgerufen am
+  26. Dezember 2026): Aufwertungszahl 2027 1,046, Rezeptgebühr ab 1. Jänner 2027 7,90 Euro; die Rechnung des
+  Modells ergibt denselben Betrag (`kundgemacht_tabellen`).
 
 **Annahmen:** Beträge in Cent, Aufwertungszahlen in Tausendsteln (1,073 ist 1073). **Lesart:** „Auf fünf Cent zu runden“ ist kaufmännisch (ab 2,5 Cent
 auf, darunter ab) gelesen; der Wortlaut sagt nichts über den Halbfall. Der Halbfall (genau 2,5 Cent) tritt nur auf, wenn der Vorjahresbetrag mal
@@ -60,7 +63,7 @@ trifft sie unter dieser Lesart; sie widerlegt sie auch nicht), was die Lesart im
 ## Nicht modelliert
 
 * Die Aufwertungszahl selbst (§ 108a Abs 1 und 2: Verhältnis der durchschnittlichen Beitragsgrundlagen), die Berechnung und Kundmachung (§ 108 Abs 2 bis 5).
-* Beträge vor 2020 und ab 2027 (Aufwertungszahl 2027 in der Anmerkung des RIS nicht verzeichnet), die Obergrenze nach § 30a Abs 1 Z 15 (§ 809 Abs 4) und die Befreiungen
+* Beträge vor 2020 und ab 2028 (noch nicht kundgemacht), die Obergrenze nach § 30a Abs 1 Z 15 (§ 809 Abs 4) und die Befreiungen
   (siehe `ASVG.Rezeptgebuehr`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -78,7 +81,7 @@ def auf5Runden (p : Nat) : Nat := (p + 2500) / 5000 * 5
 (in Tausendsteln), gerundet auf fünf Cent. -/
 def fortschreibung (vorjahr az : Nat) : Nat := auf5Runden (vorjahr * az)
 
-/-- Kundgemachte Beträge in Cent nach der Anmerkung 1 zu § 136 ASVG (2020 bis 2025) und für 2026 nach § 809 Abs 3 (Betrag von 2025). Andere Jahre: `none`
+/-- Kundgemachte Beträge in Cent nach der Anmerkung 1 zu § 136 ASVG (2020 bis 2025), für 2026 nach § 809 Abs 3 (Betrag von 2025) und für 2027 nach BGBl. II Nr. 386/2026. Andere Jahre: `none`
 (nicht modelliert, nie „0“). -/
 def kundgemacht : Nat → Option Nat
   | 2020 => some 630
@@ -88,9 +91,10 @@ def kundgemacht : Nat → Option Nat
   | 2024 => some 710
   | 2025 => some 755
   | 2026 => some ASVG.Rezeptgebuehr.gebuehr2026
+  | 2027 => some 790
   | _ => none
 
-/-- Aufwertungszahlen in Tausendsteln nach der Anmerkung 1 zu § 108a ASVG (2021 bis 2026); andere Jahre `none`. -/
+/-- Aufwertungszahlen in Tausendsteln nach der Anmerkung 1 zu § 108a ASVG (2021 bis 2026) und BGBl. II Nr. 386/2026 (2027); andere Jahre `none`. -/
 def aufwertungszahl : Nat → Option Nat
   | 2021 => some 1033
   | 2022 => some 1021
@@ -98,9 +102,10 @@ def aufwertungszahl : Nat → Option Nat
   | 2024 => some 1035
   | 2025 => some 1063
   | 2026 => some 1073
+  | 2027 => some 1046
   | _ => none
 
-/-- **Gebühr für 2027** bei einer (im RIS-Text nicht verzeichneten) Aufwertungszahl `az` (Parameter): Ausgangsbetrag ist der am 31. Dezember 2026 geltende Betrag,
+/-- **Gebühr für 2027** bei einer Aufwertungszahl `az` (Parameter; kundgemacht sind 1,046): Ausgangsbetrag ist der am 31. Dezember 2026 geltende Betrag,
 7,55 Euro (§ 809 Abs 3, § 108 Abs 6 Satz 1), nicht der aufgewertete Rechenwert 8,10 Euro. -/
 def gebuehr2027 (az : Nat) : Nat := fortschreibung ASVG.Rezeptgebuehr.gebuehr2026 az
 
@@ -118,11 +123,11 @@ def jahrStimmt (j : Nat) : Bool :=
   | some v, some a, some w => fortschreibung v a == w
   | _, _, _ => false
 
-/-- Dieselbe Nachrechnung, aus den Tabellen `kundgemacht` und `aufwertungszahl` gelesen: kein Jahr von 2021 bis 2025 wird ausgelassen. Für 2027 (keine Tabelle) ist
+/-- Dieselbe Nachrechnung, aus den Tabellen `kundgemacht` und `aufwertungszahl` gelesen: die Jahre 2021 bis 2025 und 2027 stimmen. Für 2028 (keine Tabelle) ist
 das Ergebnis `false`, nicht wahr. -/
 theorem kundgemacht_tabellen :
     jahrStimmt 2021 = true ∧ jahrStimmt 2022 = true ∧ jahrStimmt 2023 = true ∧ jahrStimmt 2024 = true ∧ jahrStimmt 2025 = true ∧
-    jahrStimmt 2027 = false := by
+    jahrStimmt 2027 = true ∧ jahrStimmt 2028 = false := by
   decide
 
 /-- **Satz (ohne § 809 Abs 3 wären es 8,10 Euro):** Die Formel mit der Aufwertungszahl 1,073 angewandt auf 7,55 Euro gäbe für 2026 810 Cent; das Gesetz
