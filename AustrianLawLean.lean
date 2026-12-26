@@ -1718,6 +1718,7 @@ import AustrianLawLean.Fragen.Asyl
 import AustrianLawLean.Fragen.Aufbewahren
 import AustrianLawLean.Fragen.Aufenthalt
 import AustrianLawLean.Fragen.Aufzuege
+import AustrianLawLean.Fragen.AufzuegeVerfahren
 import AustrianLawLean.Fragen.Aufzugsbetrieb
 import AustrianLawLean.Fragen.AuslBGPunkte
 import AustrianLawLean.Fragen.Auslegung
@@ -3459,6 +3460,7 @@ import AustrianLawLean.NO.ZentraleRegister
 import AustrianLawLean.NOeAufzO.Betrieb
 import AustrianLawLean.NOeAufzO.Pruefung
 import AustrianLawLean.NOeAufzO.Sicherheitspruefung
+import AustrianLawLean.NOeAufzO.Verfahren
 import AustrianLawLean.NOeBestG.Bestimmung
 import AustrianLawLean.NOeBestG.Fristen
 import AustrianLawLean.NOeBestG.Grab
@@ -3553,6 +3555,7 @@ import AustrianLawLean.OFG.Tatbestaende
 import AustrianLawLean.OoeAufzG.Betrieb
 import AustrianLawLean.OoeAufzG.Pruefung
 import AustrianLawLean.OoeAufzG.Sicherheitspruefung
+import AustrianLawLean.OoeAufzG.Verfahren
 import AustrianLawLean.OoeAWG.Anzeige
 import AustrianLawLean.OoeAWG.Gemeinde
 import AustrianLawLean.OoeAWG.Sammlung
@@ -4464,6 +4467,7 @@ import AustrianLawLean.TilgG.Tilgungsfrist
 import AustrianLawLean.TirAufzHG.Betrieb
 import AustrianLawLean.TirAufzHG.Pruefung
 import AustrianLawLean.TirAufzHG.Sicherheitspruefung
+import AustrianLawLean.TirAufzHG.Verfahren
 import AustrianLawLean.TirAWG.Einloesung
 import AustrianLawLean.TirAWG.Feststellung
 import AustrianLawLean.TirAWG.Sammlung
@@ -5266,6 +5270,7 @@ import AustrianLawLean.WMG.Zeitreihe
 import AustrianLawLean.WrAufzG.Betrieb
 import AustrianLawLean.WrAufzG.Pruefung
 import AustrianLawLean.WrAufzG.Sicherheitspruefung
+import AustrianLawLean.WrAufzG.Verfahren
 import AustrianLawLean.WrBaumSchG.Abgabe
 import AustrianLawLean.WrBaumSchG.Bewilligung
 import AustrianLawLean.WrBaumSchG.Draussen

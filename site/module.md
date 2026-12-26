@@ -2867,6 +2867,7 @@
 | [`NOeAufzO/Betrieb.lean`](AustrianLawLean/NOeAufzO/Betrieb.lean) | §§ 7, 8, 11, 16 NÖ Aufzugsordnung 2016, §§ 16 bis 19 NÖ ATV 2017 (Sperre, Befreiung, Strafen) | `ausserordentlich`, `sperrgrund`, `strafrahmen` |
 | [`NOeAufzO/Pruefung.lean`](AustrianLawLean/NOeAufzO/Pruefung.lean) | § 12 NÖ Aufzugstechnikverordnung 2017, § 7 NÖ Aufzugsordnung 2016 (Abstände, Toleranz) | `intervall`, `rechtzeitig` |
 | [`NOeAufzO/Sicherheitspruefung.lean`](AustrianLawLean/NOeAufzO/Sicherheitspruefung.lean) | § 9 NÖ Aufzugsordnung 2016, § 13 NÖ ATV 2017 (Fristen nach Baujahr) | `baujahrTermin`, `pruefungRechtzeitig` |
+| [`NOeAufzO/Verfahren.lean`](AustrianLawLean/NOeAufzO/Verfahren.lean) | §§ 4, 6, 12, 15, 20 NÖ Aufzugsordnung 2016 (Bewilligung, Abnahme, Betriebsanlagen, Inspektionsstellen) | `bewilligungspflichtig`, `betriebsregelnGelten`, `betriebsanlage_vorher_nachher` |
 | [`NOeBestG/Bestimmung.lean`](AustrianLawLean/NOeBestG/Bestimmung.lean) | §§ 12, 17 Abs 2 NÖ Bestattungsgesetz 2007 (Bestimmungsrecht, Urne außerhalb des Friedhofs) | `lebensgefaehrte_vor_kindern` |
 | [`NOeBestG/Fristen.lean`](AustrianLawLean/NOeBestG/Fristen.lean) | §§ 6 Abs 1, 11 Abs 1 und 2 NÖ BestG 2007: Totenbeschau-Frist, Bestattungsfrist mit und ohne Kühlung, Aufschub | `kuehlung_verlaengert`, `bestattung_grenze_mit_kuehlung`, `offen_nur_nach_zehn` |
 | [`NOeBestG/Grab.lean`](AustrianLawLean/NOeBestG/Grab.lean) | §§ 19, 27, 28, 29, 30, 33 NÖ Bestattungsgesetz 2007 (Grabrecht) | `erdgrab_ende`, `eintritt_frist`, `mahnung_jahreswechsel` |
@@ -2960,6 +2961,7 @@
 | [`OoeAufzG/Betrieb.lean`](AustrianLawLean/OoeAufzG/Betrieb.lean) | §§ 7, 8, 10, 14, 15 Oö. Aufzugsgesetz 1998, §§ 6, 8 bis 11 Oö. Aufzugsverordnung 2010 (Benützung, Mängel, Sperre, Kontrolle, Strafe) | `untersagt_in_der_frist`, `sperre_bei_jedem_grund`, `vier_monate_nur_mit_abs3` |
 | [`OoeAufzG/Pruefung.lean`](AustrianLawLean/OoeAufzG/Pruefung.lean) | §§ 6, 10 Oö. Aufzugsverordnung 2010, § 8 Oö. Aufzugsgesetz 1998 (Abstände, Anordnung, Toleranz) | `intervall`, `rechtzeitig`, `anordnung_nur_strenger` |
 | [`OoeAufzG/Sicherheitspruefung.lean`](AustrianLawLean/OoeAufzG/Sicherheitspruefung.lean) | § 6a Oö. Aufzugsverordnung 2010 (Fristen der sicherheitstechnischen Prüfung) | `fristJahre_monoton`, `nach_der_spaeteren_frist_zu_spaet`, `sicherheitspruefung_lesarten_weichen_ab` |
+| [`OoeAufzG/Verfahren.lean`](AustrianLawLean/OoeAufzG/Verfahren.lean) | §§ 4 bis 7, 13, 16 Oö. Aufzugsgesetz 1998 (Anzeige, Untersagungsfrist, Benützung, Aufzugsprüfer, Altanlagen) | `verfahren`, `baubeginn`, `untersagung_und_baubeginn_nie_beide_sicher` |
 | [`OoeAWG/Anzeige.lean`](AustrianLawLean/OoeAWG/Anzeige.lean) | § 23 Abs 3, 4, 6 Oö AWG 2009 | `fristEnde`, `untersagungRechtzeitig`, `beginnDarf`, `wirksamkeitEnde` |
 | [`OoeAWG/Gemeinde.lean`](AustrianLawLean/OoeAWG/Gemeinde.lean) | §§ 5 Abs 8, 6 Abs 3 und 4, 18 Abs 1 und 10, 21 Abs 2 Oö AWG 2009 | `meldungRechtzeitig`, `genehmigung`, `gebuehrPflichtig`, `gebuehrBeginn`, `abbruchMeldepflichtig` |
 | [`OoeAWG/Sammlung.lean`](AustrianLawLean/OoeAWG/Sammlung.lean) | § 5 Abs 2, 3 und 5 Oö AWG 2009 | `hausabfallAbstand`, `biotonneAbstand`, `gewerbeAbstand` |
@@ -3865,6 +3867,7 @@
 | [`TirAufzHG/Betrieb.lean`](AustrianLawLean/TirAufzHG/Betrieb.lean) | §§ 9 bis 12, 14, 20 Tiroler Aufzugs- und Hebeanlagengesetz 2012 (Mängelfrist, Sperre, Befreiung, Strafen) | `untersagungsgrund`, `ausserordentlich_kosten`, `hoechststrafeEuro` |
 | [`TirAufzHG/Pruefung.lean`](AustrianLawLean/TirAufzHG/Pruefung.lean) | § 10 Abs 3 Tiroler Aufzugs- und Hebeanlagengesetz 2012 (Intervalle, Toleranz, Stichtag) | `intervall`, `rechtzeitig` |
 | [`TirAufzHG/Sicherheitspruefung.lean`](AustrianLawLean/TirAufzHG/Sicherheitspruefung.lean) | § 17 Tiroler Aufzugsgesetz, §§ 6, 8 Tiroler Aufzugsverordnung 2015 (Fristen nach Baujahr) | `baujahrTermin`, `planungRechtzeitig` |
+| [`TirAufzHG/Verfahren.lean`](AustrianLawLean/TirAufzHG/Verfahren.lean) | §§ 4 bis 6, 15, 16, 23 Tiroler Aufzugs- und Hebeanlagengesetz 2012 (wesentliche Änderung, Abnahme, Betreuung, Prüfer) | `wesentlich`, `tir_wien_foerderhoehe_senken`, `betreuungVermerkt` |
 | [`TirAWG/Einloesung.lean`](AustrianLawLean/TirAWG/Einloesung.lean) | §§ 6 Abs 4 und 6, 6a Abs 4, 7 Tiroler AWG | `bausperre`, `einloesungAnspruch`, `zustimmungGilt`, `verguetungsAntrag` |
 | [`TirAWG/Feststellung.lean`](AustrianLawLean/TirAWG/Feststellung.lean) | § 3 Abs 3 Satz 2 und 3 Tiroler AWG | `abaenderungsEnde`, `abaenderungRechtzeitig`, `tir_abaenderung_grenze`, `ende_am_freien_tag` |
 | [`TirAWG/Sammlung.lean`](AustrianLawLean/TirAWG/Sammlung.lean) | §§ 11 Abs 2 und 3, 14 Abs 3, 15 Abs 2 lit d, 15a Tiroler AWG | `abholpflicht`, `bioabfallRichtig`, `sperrmuellSystem`, `eigentumGeht` |
@@ -4664,6 +4667,7 @@
 | [`WrAufzG/Betrieb.lean`](AustrianLawLean/WrAufzG/Betrieb.lean) | §§ 12 bis 15, 20 Wiener Aufzugsgesetz 2006 (Betriebskontrolle, Notbefreiung, Sperre, Strafe) | `hoechstabstand`, `vier_monate_nur_mit_allen`, `sperre_immer_bei_grund` |
 | [`WrAufzG/Pruefung.lean`](AustrianLawLean/WrAufzG/Pruefung.lean) | § 11 Abs 2 Wiener Aufzugsgesetz 2006 (Intervalle, Toleranz, Stichtag) | `rechtzeitig`, `nie_nein_in_der_toleranz`, `ausser_betrieb_nie_nein` |
 | [`WrAufzG/Sicherheitspruefung.lean`](AustrianLawLean/WrAufzG/Sicherheitspruefung.lean) | § 22 Wiener Aufzugsgesetz 2006 (Sicherheitsprüfung, Maßnahmenfristen, Verständigung) | `fristAbs4_monoton`, `massnahmenFrist_nie_spaeter`, `verstaendigung_nur_mit_mangel` |
+| [`WrAufzG/Verfahren.lean`](AustrianLawLean/WrAufzG/Verfahren.lean) | §§ 3, 5 bis 8, 21, 26 Wiener Aufzugsgesetz 2006 (wesentliche Änderung, Vorprüfung, Abnahme, Anzeige, Übergang) | `wesentlich`, `foerderhoehe_senken_nicht_wesentlich`, `auflageEntfaellt` |
 | [`WrBaumSchG/Abgabe.lean`](AustrianLawLean/WrBaumSchG/Abgabe.lean) | § 9 Wiener Baumschutzgesetz | `satz_wechsel`, `baum_festsetzung_faelle`, `baum_kundmachung_grenze` |
 | [`WrBaumSchG/Bewilligung.lean`](AustrianLawLean/WrBaumSchG/Bewilligung.lean) | §§ 4 bis 7, 9, 11a Wiener Baumschutzgesetz | `ersatz_angefangene_15`, `ersatz_z4_wie_gemeindeabg`, `einheitssatz_wechsel`, `anspruch_monoton` |
 | [`WrBaumSchG/Draussen.lean`](AustrianLawLean/WrBaumSchG/Draussen.lean) | Wiener Ersatzbäume (§ 7 Abs 2) und Schutzschwelle für die Übersicht | `ersatzbaum_unter_40` |
