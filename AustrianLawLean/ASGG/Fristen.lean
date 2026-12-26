@@ -35,7 +35,7 @@ ausgewertet.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 39 Abs 4 ASGG | `asg_sommer_keine_hemmung`, `asg_wochenende`, `asg_nie_spaeter_als_mit_hemmung`
+-- Modultabelle: § 39 Abs 4 ASGG | `asg_sommer_keine_hemmung`, `asg_wochenende`, `asg_weihnachten_keine_hemmung`
 
 namespace AustrianLawLean.ASGG.Fristen
 
@@ -65,7 +65,7 @@ theorem asg_wochenende :
 
 /-- **Satz (Beispiel Weihnachten):** Zustellung am 10. Dezember 2026, vier Wochen: ohne Hemmung Ende am 7. Jänner 2027, mit Hemmung in
     einem gewöhnlichen Berufungsverfahren später. -/
-theorem asg_nie_spaeter_als_mit_hemmung :
+theorem asg_weihnachten_keine_hemmung :
     notfristEndeArbeitsUndSozialsache kalender2026 (tagNr 2026 12 10) 28 = tagNr 2027 1 7 ∧
     notfristEndeArbeitsUndSozialsache kalender2026 (tagNr 2026 12 10) 28 <
       notfristEndeTag kalender2026 .berufung Notfristlage.gewoehnlich (tagNr 2026 12 10) 28 := by

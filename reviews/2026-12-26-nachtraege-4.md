@@ -71,7 +71,7 @@ Belassen, weil die Eingabe als vollendete Monate oder Jahre beschrieben ist und 
 ## D. Notfristen in Arbeits- und Sozialrechtssachen
 
 Neu: `ASGG.Fristen.notfristEndeArbeitsUndSozialsache` (§ 39 Abs 4 ASGG: „§ 222 ZPO ist nicht anzuwenden“), mit
-`asg_sommer_keine_hemmung`, `asg_wochenende`, `asg_nie_spaeter_als_mit_hemmung`. Die übrigen Absätze von § 39 sind
+`asg_sommer_keine_hemmung`, `asg_wochenende`, `asg_weihnachten_keine_hemmung`. Die übrigen Absätze von § 39 sind
 `@nicht-modelliert`. `ZPO/Fristberechnung125` ist unverändert.
 
 ## E. § 2 Z 2 S.CampG (`mengenErfuellt`)

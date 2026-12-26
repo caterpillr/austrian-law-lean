@@ -508,7 +508,7 @@
 | [`ASchG/Praeventivdienste.lean`](AustrianLawLean/ASchG/Praeventivdienste.lean) | §§ 73, 77a, 78a, 82a ASchG | `praeventionszeit_monoton`, `anteile_mindestens_75`, `groessere_staette_nie_seltener`, `lehrlinge_bis_53` |
 | [`ASchG/Sicherheitsvertrauenspersonen.lean`](AustrianLawLean/ASchG/Sicherheitsvertrauenspersonen.lean) | § 10, § 130 Abs 1 Z 12 ASchG, VwGH 2005/02/0198 | `pflicht_iff`, `luecke_11_bis_50`, `einwand_bei_genau_einem_drittel` |
 | [`ASchG/Strafbestimmungen.lean`](AustrianLawLean/ASchG/Strafbestimmungen.lean) | § 130 ASchG (Rahmen) | `wiederholung_nie_milder`, `arbeitnehmer_milder`, `unter_mindeststrafe_unzulaessig` |
-| [`ASGG/Fristen.lean`](AustrianLawLean/ASGG/Fristen.lean) | § 39 Abs 4 ASGG | `asg_sommer_keine_hemmung`, `asg_wochenende`, `asg_nie_spaeter_als_mit_hemmung` |
+| [`ASGG/Fristen.lean`](AustrianLawLean/ASGG/Fristen.lean) | § 39 Abs 4 ASGG | `asg_sommer_keine_hemmung`, `asg_wochenende`, `asg_weihnachten_keine_hemmung` |
 | [`AStG/Ablehnung.lean`](AustrianLawLean/AStG/Ablehnung.lean) | §§ 6 Abs 5 und 6, 13, 17, 31 AStG (Ablehnungsgründe, Kostenfreiheit, Ende des Verfahrens; keine Rechtsprechung im RIS) | `nichts_vorgesehen`, `schliessung_bei_ablehnung`, `streitwert_an_der_schwelle`, `verbraucher_beitrag_nur_geringfuegig`, `z6_lesarten` |
 | [`AStG/Anwendungsbereich.lean`](AustrianLawLean/AStG/Anwendungsbereich.lean) | §§ 1, 4 AStG (keine Rechtsprechung im RIS) | `feststehend_schlaegt_offen`, `offen_bleibt_offen`, `pruefen_wie_bisher`, `pruefen_exakt`, `zustaendige_faelle` |
 | [`AStG/Beispielfall.lean`](AustrianLawLean/AStG/Beispielfall.lean) | Fiktiver Fall zu §§ 1, 4, 12, 14, 18, 19, 29 AStG | `fall_ergebnis` |
