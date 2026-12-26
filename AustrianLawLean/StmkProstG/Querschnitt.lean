@@ -70,16 +70,14 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * § 15 Abs 1 Z 9 bis 12 im Einzelnen (der Versuch nach Abs 3, die Verlässlichkeit nach § 6 Z 3, § 8 Abs 2, § 11 und § 16 Abs 3, 4 und
   § 16b stehen in `StmkProstG.Verfahren`).
-* § 3 Abs 2 Z 1 und Abs 3 (Anbahnung und Ausübung nur in bewilligten Örtlichkeiten), Abs 2 Z 2 (Hausbesuche; nur zitiert), Abs 4 (Verbote der
-  Wohnungsprostitution, der Kennzeichnung und der Werbung) und Abs 5 (Ausweis nach § 10 Abs 1 Z 2).
-* § 4 Abs 4 und Abs 5 (Antrag, Unterlagen), § 5 (mündliche Verhandlung, Ortsaugenschein), § 6 Z 1 und 2, § 7 Z 2 bis 6 (Schiffe, Wohnwagen,
-  Gebäude mit anderen Zwecken, Hygiene, Brandschutz), § 9 (verantwortliche Vertretung im Einzelnen), § 10 Abs 3 bis 5
-  (Zutritt, Auskunft), § 13 (Verordnungen), § 15 Abs 1 (Einzelne Tatbestände mit
-  Strafrahmen; im Modell nur die Höchst- und Mindestbeträge der Ziffern 1 bis 12).
+* § 3 Abs 2, 3 und 4 Z 1 und 3, § 4 Abs 5 Z 7, § 5 Abs 4, § 6 Z 1 und 2, § 7 Z 2 bis 6, § 10 Abs 1 und § 13 Abs 2 rechnet `StmkProstG.Betrieb`.
+  Nicht modelliert: § 3 Abs 4 Z 2 (Kennzeichnung und Beleuchtung) und Abs 5 außer über § 10 Abs 1, § 4 Abs 4 und 5 im Übrigen (Antrag, Unterlagen), § 5 Abs 1 bis 3 (mündliche Verhandlung, Stellungnahme,
+  Befristung), § 9 (verantwortliche Vertretung im Einzelnen), § 10 Abs 3 bis 5 (Zutritt, Auskunft), § 13 Abs 1 (Verordnung über den
+  Betrieb), § 15 Abs 1 (Einzelne Tatbestände mit Strafrahmen; im Modell nur die Höchst- und Mindestbeträge der Ziffern 1 bis 12).
 * § 11a Abs 5 und 6 (Bestätigung des Eintritts der Genehmigung, Anwendung der §§ 68 bis 70 AVG) und die Einzelheiten der elektronischen Zustellung nach Abs 2; § 9 Abs 2 (persönliche Voraussetzungen der Vertreterin oder des Vertreters).
 * § 8 Abs 1 Satz 2 (vorherige Anzeige von Aufnahme, Unterbrechung und Wiederaufnahme des Betriebs).
 * § 1 (Geltungsbereich) und § 2 (Begriffe); das Modell setzt voraus, dass das Gesetz anwendbar ist. § 4 Abs 1 bis 3 (Bewilligungspflicht für
-  Bordelle und deren Änderung), § 10 Abs 1 (Überlassung der Räume nur an Personen ohne Verbot nach § 3 Abs 1 und mit Ausweis), § 10 Abs 2 Z 1,
+  Bordelle und deren Änderung), § 10 Abs 2 Z 1,
   Z 2 und Z 3 lit b, § 12 (Behörden), § 14 (Mitwirkung der Sicherheitsorgane), §§ 15a und 15b, § 16 Abs 1 und 2, § 16a, § 16c (Übergang, Bezeichnungen),
   § 17 und § 18 (Inkrafttreten und Inkrafttreten der Novellen; für die Beispiele ab 2027 gilt die zitierte geltende Fassung).
 

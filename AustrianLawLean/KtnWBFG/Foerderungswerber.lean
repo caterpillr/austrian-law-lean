@@ -108,7 +108,7 @@ angegeben). Es gibt deshalb hier keinen Rechtsprechungssatz zu den modellierten 
 * § 22 Abs 2 (Zusage der grundsätzlichen Förderungsbereitschaft bei Wohnhäusern mit mehr als zwei Wohnungen): nicht modelliert.
 * § 5 Z 1 bis 20 (Begriffe Wohnraum, Wohnung, Gesamtbaukosten, Nutzfläche): nicht modelliert; die Nutzfläche ist eine Zahl
   in m² im Modell.
-* Die Ausnahmen zu § 5 Z 21 lit d (Dienstnehmerwohnung, Zustimmung des Landes): nicht modelliert; `altwohnungAufgabe` ist eine Tatsache.
+* Die Ausnahmen zu § 5 Z 21 lit d (Dienstnehmerwohnung, Zustimmung des Landes): hier eine Tatsache (`altwohnungAufgabe`); modelliert in `KtnWBFG.Nutzung.aufgabePflicht`.
 * Künftige Verordnungsanpassungen der Beträge nach § 5 Z 22 Satz 2 (Verbraucherpreisindex): nur als neue `Grenzen` einzugeben;
   der Index wird nicht gerechnet.
 * Die Richtlinien nach § 15 Abs 6 und § 22 Abs 3 (Förderhöhe, Annuitätenzuschüsse, Kaufpreis je m²): nicht modelliert.

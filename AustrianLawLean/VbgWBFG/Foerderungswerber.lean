@@ -78,7 +78,7 @@ und ist im Modell nicht verwendet, sondern nur als Quelle des Befunds zur Wohnbe
 
 * Die Verordnung nach § 18 Abs 1 (Einkommensgrenzen lit e, Hundertsatz lit j, Kostenobergrenzen lit c, energetische
   Mindestanforderungen lit d, anrechenbare Nutzfläche lit i): Das Modell führt die Grenze und den Hundertsatz als Eingabe.
-* § 3 Abs 3 (Ersterwerb innerhalb von drei Jahren nach Meldung der Vollendung): nicht modelliert.
+* § 3 Abs 3 (Ersterwerb): hier nicht; siehe `VbgWBFG.Antragsberechtigung`.
 * § 3 Abs 2 lit a Z 4 und Z 5 (Errichtung von Wohnungen durch Zu-, Ein- und Umbauten, Wohnungserweiterungen): sind kein `Vorhaben` des Modells und
   nicht modelliert (die Erneuerung nach § 10 ist ein anderes Vorhaben).
 * § 3 Abs 2 lit b bis f (welche Vorhaben Gemeinden, Bauvereinigungen, Unternehmungen und juristische Personen gefördert bekommen):

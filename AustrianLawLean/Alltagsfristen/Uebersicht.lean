@@ -307,18 +307,27 @@ def frei : Zeile → Frei
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
-/-- Verwaltung: die Funktionen verwenden die Dauer der Tabelle. -/
-theorem wirkt_verwaltung (k : AVG.Fristen.Kalender) (b : Tag) (z : Tag) :
+/-- Verwaltung: die Funktionen verwenden die Dauer der Tabelle (für Ausfertigung und Übergabe nach dem 30. April 2020;
+    zum Frühjahr 2020 siehe `VStG.Strafverfahren`). -/
+theorem wirkt_verwaltung (k : AVG.Fristen.Kalender) (b : Tag) (z : Tag)
+    (h : tagNr 2020 4 30 < b) :
     VwGVG.Beschwerde.beschwerdefristEnde k .bescheid b = AVG.Fristen.fristEndeWochen k b (dauer .bescheidbeschwerde).zahl ∧
     VStG.Strafverfahren.einspruchRechtzeitig k b z =
       decide (z ≤ AVG.Fristen.fristEndeWochen k b (dauer .einspruchStrafverfuegung).zahl) ∧
     (VStG.Strafverfahren.anonymStatus k b (some z) = .bezahlt ↔ z ≤ AVG.Fristen.fristEndeWochen k b (dauer .anonymverfuegung).zahl) ∧
-    VStG.Strafverfahren.organZahlungsfristEnde k b = AVG.Fristen.fristEndeWochen k b (dauer .organmandat).zahl ∧
+    VStG.Strafverfahren.organZahlungsfristEnde k b = some (AVG.Fristen.fristEndeWochen k b (dauer .organmandat).zahl) ∧
     AVG.Erlassung.vorstellungsfristEnde k b = AVG.Fristen.fristEndeWochen k b (dauer .vorstellung).zahl ∧
     VwGVG.Vorverfahren.vorlageantragFristEnde k b = AVG.Fristen.fristEndeWochen k b (dauer .vorlageantrag).zahl := by
-  refine ⟨rfl, rfl, ?_, rfl, rfl, rfl⟩
-  simp only [VStG.Strafverfahren.anonymStatus, dauer, Dauer.zahl]
-  split <;> simp_all
+  refine ⟨rfl, rfl, ?_, ?_, rfl, rfl⟩
+  all_goals
+    have h0 : tagNr 2020 3 22 ≤ tagNr 2020 4 30 := by decide
+    have h1 : VStG.Strafverfahren.imFruehjahr2020 b = false := by
+      simp only [VStG.Strafverfahren.imFruehjahr2020, decide_eq_false_iff_not]
+      exact fun x => Nat.not_le.mpr h x.2
+    have h2 : ¬ b < tagNr 2020 3 22 := Nat.not_lt.mpr (Nat.le_trans h0 (Nat.le_of_lt h))
+  · simp only [VStG.Strafverfahren.anonymStatus, h1, h2, false_and, ite_false, dauer, Dauer.zahl]
+    split <;> simp_all
+  · simp [VStG.Strafverfahren.organZahlungsfristEnde, h1, h2, dauer, Dauer.zahl]
 
 /-- Finanzamt: ein Monat (`BAO.monatsfristEnde`, Vorlageantrag ebenso). -/
 theorem wirkt_finanzamt (k : AVG.Fristen.Kalender) (b : Tag) :
@@ -434,7 +443,7 @@ theorem dauer_passt_verwaltung :
     VStG.Strafverfahren.anonymStatus AVG.Fristen.kalender2026 (tagNr 2027 1 11)
       (some (((dauer .anonymverfuegung).ab ⟨2027, 1, 11⟩).toTag + 1)) = .gegenstandslos ∧
     VStG.Strafverfahren.organZahlungsfristEnde AVG.Fristen.kalender2026 (tagNr 2027 1 11) =
-      ((dauer .organmandat).ab ⟨2027, 1, 11⟩).toTag ∧
+      some ((dauer .organmandat).ab ⟨2027, 1, 11⟩).toTag ∧
     AVG.Erlassung.vorstellungsfristEnde AVG.Fristen.kalender2026 (tagNr 2027 1 11) = ((dauer .vorstellung).ab ⟨2027, 1, 11⟩).toTag ∧
     VwGVG.Vorverfahren.vorlageantragFristEnde AVG.Fristen.kalender2026 (tagNr 2027 1 11) =
       ((dauer .vorlageantrag).ab ⟨2027, 1, 11⟩).toTag ∧
@@ -539,7 +548,7 @@ theorem frei_passt_verwaltung :
       (VStG.Strafverfahren.einspruchRechtzeitig AVG.Fristen.kalender2026 (tagNr 2026 12 10)) = some true ∧
     (frei .anonymverfuegung).nachHeiligabend.map
       (fun t => VStG.Strafverfahren.anonymStatus AVG.Fristen.kalender2026 (tagNr 2026 11 26) (some t)) = some .bezahlt ∧
-    some (VStG.Strafverfahren.organZahlungsfristEnde AVG.Fristen.kalender2026 (tagNr 2026 12 10)) =
+    VStG.Strafverfahren.organZahlungsfristEnde AVG.Fristen.kalender2026 (tagNr 2026 12 10) =
       (frei .organmandat).nachHeiligabend ∧
     some (AVG.Erlassung.vorstellungsfristEnde AVG.Fristen.kalender2026 (tagNr 2026 12 10)) = (frei .vorstellung).nachHeiligabend ∧
     some (VwGVG.Vorverfahren.vorlageantragFristEnde AVG.Fristen.kalender2026 (tagNr 2026 12 10)) =
@@ -741,7 +750,7 @@ theorem frei_passt_kuendigung :
 /-- Samstag, 5. Dezember 2026: Wo verschoben wird, ist es der Montag, 7. Dezember; die Kündigung zum Monatsletzten rückt nie (§ 560 ZPO
     „ohne Rücksicht auf Sonn- und Feiertage“). -/
 theorem samstag_rueckt_oder_nicht :
-    VStG.Strafverfahren.organZahlungsfristEnde AVG.Fristen.kalender2026 (tagNr 2026 11 21) = tagNr 2026 12 7 ∧
+    VStG.Strafverfahren.organZahlungsfristEnde AVG.Fristen.kalender2026 (tagNr 2026 11 21) = some (tagNr 2026 12 7) ∧
     ZPO.Notfristen464.einspruchsfristEnde Grundlagen.Fristende.kalender2026 (tagNr 2026 11 7) = tagNr 2026 12 7 ∧
     FAGG.Ruecktrittsfrist.fristende argKalender ⟨2026, 11, 21⟩ .dienstleistung .rechtzeitig = some (.am (tagNr 2026 12 7)) ∧
     ZPO.Aufkuendigung560.letzterZustelltag560 (.wohnungsmiete true) ⟨2027, 1, 31⟩ = .am (tagNr 2026 12 31) := by decide +kernel

@@ -4,7 +4,8 @@ import AustrianLawLean.AVG.Fristen
 # Verjährung im Verwaltungsstrafverfahren (§§ 31, 32 VStG)
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026. VStG § 31 (`NOR40205633`), § 32 (`NOR40205634`).
-Zu § 49a Abs 6 VStG (Anonymverfügung, keine Verfolgungshandlung) siehe `VStG/Strafverfahren.lean`.
+Zu § 49a Abs 6 VStG (Anonymverfügung, keine Verfolgungshandlung) siehe `VStG/Strafverfahren.lean`. Für das Frühjahr 2020
+rechnet das Modul § 2 Abs 1 Z 3 COVID-19-VwBG (`NOR40222503`) mit.
 
 Zitate:
 * **§ 31 Abs 1 VStG:** „Die Verfolgung einer Person ist unzulässig, wenn gegen sie binnen einer Frist
@@ -32,6 +33,8 @@ Zitate:
   Beratung, Strafverfügung u. dgl.), und zwar auch dann, wenn die Behörde zu dieser Amtshandlung nicht
   zuständig war, die Amtshandlung ihr Ziel nicht erreicht oder der Beschuldigte davon keine Kenntnis
   erlangt hat.“
+* **§ 2 Abs 1 COVID-19-VwBG:** „Die Zeit vom 22. März 2020 bis zum Ablauf des 30. April 2020 wird nicht eingerechnet:
+  […] 3. in Verjährungsfristen.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -41,6 +44,9 @@ Abfrage: `ris.py judikatur "VStG §31" --gericht Vwgh` (1585 Treffer, die ersten
 `ris.py judikatur "VStG §31 Abs1" / "VStG §32 Abs2" --gericht Vwgh` (nach „Samstag“, „Feiertag“,
 „§ 33 AVG“ durchsucht, am 4. Dezember 2026 mit jeweils bis zu 100 Treffern erneut: in den Rechtssätzen
 keine Aussage zu § 33 Abs 2 AVG; gefunden in den Entscheidungstexten, siehe die vier folgenden Erkenntnisse).
+* **VwGH Ra 2021/06/0030 (22. 4. 2021, Entscheidungstext, Jahresfrist des Abs 1 im Frühjahr 2020):** »Nach Ablauf der
+  Fristhemmung am 30. April 2020 lief die Frist in dem bis zum 21. März 2020 noch nicht abgelaufenen Ausmaß - im
+  vorliegenden Fall also im Ausmaß von 27 Tagen - weiter.« (ECLI:AT:VWGH:2021:RA2021060030.L00).
 * **VwGH Ra 2017/17/0456 (6. 9. 2018, Entscheidungstext; betrifft nicht § 31 VStG, sondern das Außerkrafttreten des Straferkenntnisses nach 15 Monaten, § 43 Abs 1 VwGVG, mit Hemmung von 114 Tagen nach § 86a VfGG; § 43 VwGVG ist nicht modelliert; die Fristrechnung mit § 33 Abs 2 AVG ist dieselbe):**
   »Unter Hinzurechnung des Hemmungszeitraumes von 114 Tagen endete die Frist daher am Samstag, dem
   23. April 2017. Gemäß § 33 Abs. 2 AVG ist jedoch, wenn das Ende der Frist auf einen Samstag fällt, der
@@ -80,11 +86,11 @@ keine Aussage zu § 33 Abs 2 AVG; gefunden in den Entscheidungstexten, siehe die
 
 **Wortlaut:** § 31 Abs 2 VStG: „In die Verjährungsfrist werden nicht eingerechnet: […] 4. die Zeit eines Verfahrens vor dem Verwaltungsgerichtshof, vor dem Verfassungsgerichtshof oder vor dem Gerichtshof der Europäischen Union.“ (`NOR40205633`).
 
-**Rechtsprechung:** VwGH Ra 2021/17/0092, 15. 9. 2021, Randzahl 20 (Entscheidungstext): Die Zeit eines Verfahrens vor dem VfGH und nach Abtretung vor dem VwGH, „sohin die Zeit vom Einlangen der […] Beschwerde beim Verfassungsgerichtshof am selben Tag bis zur Zustellung des Erkenntnisses des Verwaltungsgerichtshofes […] an das LVwG am 16. März 2020“, wird nicht eingerechnet (365 Tage in einem Stück). Dagegen VwGH Ra 2021/02/0198, 27. 1. 2022 (RIS `JWR_2021020198_20220127L06`): „Bis zur Vorlage der Revision an den VwGH läuft die Verjährung weiter, um ab dem Tag der Vorlage bis zur Zustellung des aufhebenden Erkenntnisses des VwGH an das VwG wieder gehemmt zu sein. Die Zeiten, die nicht in die Verjährungsfrist eingerechnet werden, sind demnach im Falle einer Abtretung für das Verfahren beim Verfassungs- und beim Verwaltungsgerichtshof jeweils getrennt zu berechnen.“
+**Rechtsprechung:** VwGH Ra 2021/17/0092, 15. 9. 2021, Randzahl 20 (Entscheidungstext): Die Zeit eines Verfahrens vor dem VfGH und nach Abtretung vor dem VwGH, „sohin die Zeit vom Einlangen der […] Beschwerde beim Verfassungsgerichtshof am selben Tag bis zur Zustellung des Erkenntnisses des Verwaltungsgerichtshofes […] an das LVwG am 16. März 2020“, wird nicht eingerechnet (365 Tage in einem Stück). Dagegen VwGH Ra 2021/02/0198, 27. 1. 2022 (RIS JWR_2021020198_20220127L06): „Bis zur Vorlage der Revision an den VwGH läuft die Verjährung weiter, um ab dem Tag der Vorlage bis zur Zustellung des aufhebenden Erkenntnisses des VwGH an das VwG wieder gehemmt zu sein. Die Zeiten, die nicht in die Verjährungsfrist eingerechnet werden, sind demnach im Falle einer Abtretung für das Verfahren beim Verfassungs- und beim Verwaltungsgerichtshof jeweils getrennt zu berechnen.“
 
-**Stand der Suche (Issue #115, teilweise):** Die Zählung von Ra 2021/17/0092 ist dort nicht begründet: Randzahl 20 übernimmt sie mit „Wie in der Revision zutreffend ausgeführt“ (Entscheidungstext `JWT_2021170092_20210915L00`; Rechtssatz `JWR_2021170092_20210915L03`: „Es wird die Zeit eines Verfahrens vor dem VfGH sowie nach Abtretung der Beschwerde an den VwGH die Zeit des Verfahrens vor dem VwGH gemäß § 31 Abs. 2 Z 4 VStG nicht in die Strafbarkeitsverjährungsfrist eingerechnet“, ohne Aussage zur Zeit zwischen Abtretung und Vorlage). Ra 2021/02/0198 (Entscheidungstext `JWT_2021020198_20220127L00`) begründet die getrennte Zählung mit dem Wortlaut der Z 4 (Randzahl 22: „kann nach dem Wortlaut des § 31 Abs. 2 Z 4 VStG („die Zeit eines Verfahrens vor dem Verwaltungsgerichtshof“) dieser Zeitraum nicht in die Verjährungsfrist eingerechnet werden“) und zitiert Ra 2021/17/0092 nur für Beginn und Ende der Hemmung (Randzahl 17: Zustellung des aufhebenden Erkenntnisses an die belangte Behörde), nicht zur Zählung. Eine ausdrückliche Abkehr von Ra 2021/17/0092 steht in keiner Entscheidung. Spätere Entscheidungen übernehmen den Stammrechtssatz nur im ersten Satz (VwGH Ro 2022/02/0020, 5. 11. 2024, `JWR_2022020020_20241105J01`; Ra 2022/12/0046, 27. 5. 2024; Ra 2022/16/0034, 19. 9. 2023: jeweils „GRS wie Ra 2021/02/0198 E 27. Jänner 2022 RS 6 (hier nur der erste Satz)“); die getrennte Zählung selbst ist damit nur in Ra 2021/02/0198 ausgesprochen. Das Modell entscheidet die Zählweise weiterhin nicht (siehe **Modell**); entschieden ist die Frage nicht.
+**Stand der Suche (Issue #115, teilweise):** Die Zählung von Ra 2021/17/0092 ist dort nicht begründet: Randzahl 20 übernimmt sie mit „Wie in der Revision zutreffend ausgeführt“ (Entscheidungstext JWT_2021170092_20210915L00; Rechtssatz JWR_2021170092_20210915L03: „Es wird die Zeit eines Verfahrens vor dem VfGH sowie nach Abtretung der Beschwerde an den VwGH die Zeit des Verfahrens vor dem VwGH gemäß § 31 Abs. 2 Z 4 VStG nicht in die Strafbarkeitsverjährungsfrist eingerechnet“, ohne Aussage zur Zeit zwischen Abtretung und Vorlage). Ra 2021/02/0198 (Entscheidungstext JWT_2021020198_20220127L00) begründet die getrennte Zählung mit dem Wortlaut der Z 4 (Randzahl 22: „kann nach dem Wortlaut des § 31 Abs. 2 Z 4 VStG („die Zeit eines Verfahrens vor dem Verwaltungsgerichtshof“) dieser Zeitraum nicht in die Verjährungsfrist eingerechnet werden“) und zitiert Ra 2021/17/0092 nur für Beginn und Ende der Hemmung (Randzahl 17: Zustellung des aufhebenden Erkenntnisses an die belangte Behörde), nicht zur Zählung. Eine ausdrückliche Abkehr von Ra 2021/17/0092 steht in keiner Entscheidung. Spätere Entscheidungen übernehmen den Stammrechtssatz nur im ersten Satz (VwGH Ro 2022/02/0020, 5. 11. 2024, JWR_2022020020_20241105J01; Ra 2022/12/0046, 27. 5. 2024; Ra 2022/16/0034, 19. 9. 2023: jeweils „GRS wie Ra 2021/02/0198 E 27. Jänner 2022 RS 6 (hier nur der erste Satz)“); die getrennte Zählung selbst ist damit nur in Ra 2021/02/0198 ausgesprochen. Das Modell entscheidet die Zählweise weiterhin nicht (siehe **Modell**); entschieden ist die Frage nicht.
 
-**Modell:** `pruefe` nimmt die nicht eingerechneten Tage als Eingabe und entscheidet die Zählweise nicht. Wie viel davon abhängt, zeigt `hemmung_tage_entscheiden`: Mit den 405 Tagen von Ra 2021/17/0092 (Praxisfall 1) ist ein Straferkenntnis vom 12. 4. 2021 rechtzeitig, mit 403 Tagen wäre es verjährt. Ob die spätere Zählweise dort weniger Tage ergäbe, hängt am Tag der Vorlage der Revision, den der Text nicht nennt; der Praxisfall setzt die Tage des Gerichts ein und prüft nur die Verschiebung des Fristendes.
+**Modell:** `pruefe` nimmt die nicht eingerechneten Tage als Eingabe und entscheidet die Zählweise nicht. Wie viel davon abhängt, zeigt `hemmung_tage_entscheiden`: Mit den 365 Tagen von Ra 2021/17/0092 (Praxisfall 1, dazu die 40 Tage des Frühjahrs 2020) ist ein Straferkenntnis vom 12. 4. 2021 rechtzeitig, mit 363 Tagen wäre es verjährt. Ob die spätere Zählweise dort weniger Tage ergäbe, hängt am Tag der Vorlage der Revision, den der Text nicht nennt; der Praxisfall setzt die Tage des Gerichts ein und prüft nur die Verschiebung des Fristendes.
 
 ## Befunde
 
@@ -111,7 +117,15 @@ keine Aussage zu § 33 Abs 2 AVG; gefunden in den Entscheidungstexten, siehe die
   (kein Konstruktor von `Amtshandlung`).
 
 **Annahmen:** Die Zeit der Tat ist ein Datum (Tag der Tat oder später eingetretener Erfolg). Die Nichteinrechnung
-nach Abs 2 und 3 wird als Zahl von Tagen eingegeben.
+nach Abs 2 und 3 wird als Zahl von Tagen eingegeben; diese Zahl zählt nur Tage außerhalb des 22. März bis 30. April
+2020, denn die Zeit dieser Wochen rechnet das Modul selbst hinzu (sonst zählte sie doppelt).
+
+Frühjahr 2020: Die Zeit vom 22. März bis 30. April 2020 wird in die Frist des Abs 1 (VwGH Ra 2021/06/0030) und in die
+Fristen der Abs 2 und 3 (dort nennt das VStG selbst die ‚Verjährungsfrist‘) nicht eingerechnet. Beginnt eine Frist in
+dieser Zeit, zählen die Tage ab dem Beginn (Lesart: § 2 Abs 1 sagt ‚die Zeit … wird nicht eingerechnet‘ für jede
+Verjährungsfrist). Lag das rechnerische Ende vor dem 22. März 2020, wird nichts hinzugerechnet, auch wenn es erst
+durch § 33 Abs 2 AVG über den 21. März hinausrückt (Lesart; das betrifft allein ein Ende am Samstag, dem 21. März 2020;
+Gegenlesart: auch dann 40 Tage). Zuerst wird hinzugerechnet, dann nach § 33 Abs 2 AVG verschoben.
 
 ## Nicht modelliert
 
@@ -166,18 +180,28 @@ def istVerfolgungshandlung (a : Amtshandlung) (gegenBestimmtenBeschuldigten : Bo
     | .anonymverfuegung => false
     | _ => true
 
-/-- § 31 Abs 1 VStG: Letzter Tag der Frist von einem Jahr. `some k`: mit Verschiebung nach § 33 Abs 2 AVG,
+/-- § 2 Abs 1 Z 3 COVID-19-VwBG: Zahl der Tage vom 22. März bis 30. April 2020, die in eine Verjährungsfrist mit dem
+    Beginn `beginn` und dem rechnerischen Ende `ende` nicht eingerechnet werden. Null, wenn die Frist nicht in diese Zeit
+    reicht. -/
+def covidTage (beginn : Datum) (ende : Tag) : Nat :=
+  if beginn.toTag ≤ tagNr 2020 4 30 ∧ tagNr 2020 3 22 ≤ ende then tagNr 2020 4 30 - max beginn.toTag (tagNr 2020 3 21)
+  else 0
+
+/-- § 31 Abs 1 VStG: Letzter Tag der Frist von einem Jahr (samt der 2020 nicht eingerechneten Zeit). `some k`: mit Verschiebung nach § 33 Abs 2 AVG,
     wenn das Ende auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember fällt (so rechnet der
     VwGH, siehe Dateikopf); `kalender = none`: ohne Verschiebung (rein § 32 Abs 2 AVG), nur noch Vergleichswert. -/
 def verfolgungsfristEnde (kalender : Option Kalender) (t : Tat) : Tag :=
+  let roh := (plusJahre t.beginn 1).toTag
+  let e := roh + covidTage t.beginn roh
   match kalender with
-  | none => (plusJahre t.beginn 1).toTag
-  | some k => verschiebe k maxVerschiebung (plusJahre t.beginn 1).toTag
+  | none => e
+  | some k => verschiebe k maxVerschiebung e
 
 /-- § 31 Abs 2 VStG: Letzter Tag der Frist von drei Jahren, verlängert um die nicht eingerechneten
-    Zeiten (Z 1 bis 4, als Zahl von Tagen). -/
+    Zeiten (Z 1 bis 4, als Zahl von Tagen ohne die Zeit vom 22. März bis 30. April 2020, die hier hinzukommt). -/
 def strafbarkeitsfristEnde (t : Tat) (nichtEingerechnet : Nat) : Tag :=
-  (plusJahre t.beginn 3).toTag + nichtEingerechnet
+  let roh := (plusJahre t.beginn 3).toTag + nichtEingerechnet
+  roh + covidTage t.beginn roh
 
 /-- § 31 Abs 2 VStG mit § 33 Abs 2 AVG: Letzter Tag der Dreijahresfrist, wenn das rechnerische Ende auf einen
     Samstag, Sonntag oder freien Tag fällt, am nächsten Tag, der keiner davon ist (VwGH Ra 2021/17/0092,
@@ -217,7 +241,8 @@ def pruefe (kalender : Option Kalender) (t : Tat) (nichtEingerechnet : Nat) (han
 /-- § 31 Abs 3 VStG: Letzter Tag, an dem eine rechtskräftig verhängte Strafe noch vollstreckt werden darf
     (drei Jahre ab rechtskräftiger Verhängung, verlängert um die nicht eingerechneten Zeiten). -/
 def vollstreckungsfristEnde (rechtskraft : Datum) (nichtEingerechnet : Nat) : Tag :=
-  (plusJahre rechtskraft 3).toTag + nichtEingerechnet
+  let roh := (plusJahre rechtskraft 3).toTag + nichtEingerechnet
+  roh + covidTage rechtskraft roh
 
 /-- § 31 Abs 3 VStG: Darf am Tag `heute` noch vollstreckt werden? -/
 def vollstreckbar (rechtskraft : Datum) (nichtEingerechnet : Nat) (heute : Tag) : Bool :=
@@ -254,8 +279,19 @@ theorem hemmung_nur_dritte_frist (t : Tat) (n m : Nat) (h : n ≤ m) :
     ∀ (kal : Option Kalender) (hs : List Tag) (e : Tag),
       (pruefe kal t n hs e = .verfolgungsverjaehrt ↔ pruefe kal t m hs e = .verfolgungsverjaehrt) := by
   refine ⟨?_, ?_⟩
-  · unfold strafbarkeitsfristEnde
-    exact Nat.add_le_add_left h _
+  · have mono : ∀ a b : Nat, a ≤ b → a + covidTage t.beginn a ≤ b + covidTage t.beginn b := by
+      intro a b hab
+      unfold covidTage
+      by_cases h1 : t.beginn.toTag ≤ tagNr 2020 4 30
+      · by_cases h2 : tagNr 2020 3 22 ≤ a
+        · have h3 : tagNr 2020 3 22 ≤ b := Nat.le_trans h2 hab
+          rw [ite_eq_left ⟨h1, h2⟩, ite_eq_left ⟨h1, h3⟩]
+          exact Nat.add_le_add_right hab _
+        · rw [ite_eq_right (fun h => h2 h.2)]
+          exact Nat.le_trans hab (Nat.le_add_right _ _)
+      · rw [ite_eq_right (fun h => h1 h.1), ite_eq_right (fun h => h1 h.1)]
+        exact hab
+    exact mono _ _ (Nat.add_le_add_left h _)
   · intro kal hs e
     unfold pruefe
     by_cases h1 : verfolgungszeitig kal t hs = true
@@ -283,15 +319,15 @@ theorem fristende_samstag :
 
 /-- Befund (Praxisfall 1): Auch die Dreijahresfrist des Abs 2 wird nach § 33 Abs 2 AVG verschoben, nie nach
     vorn; und ein Straferkenntnis, das am ersten Werktag nach einem Sonntag als Fristende zugestellt wird,
-    ist nicht verjährt, ohne Verschiebung wäre es das. Tat beendet am 2. 3. 2017, 405 Tage nicht eingerechnet:
-    rechnerisches Ende Sonntag 11. 4. 2021. -/
+    ist nicht verjährt, ohne Verschiebung wäre es das. Tat beendet am 2. 3. 2017, 365 Tage nicht eingerechnet, dazu 40
+    Tage Frühjahr 2020: rechnerisches Ende Sonntag 11. 4. 2021. -/
 theorem strafbarkeit_verschiebung :
     (∀ (k : Kalender) (t : Tat) (n : Nat),
       strafbarkeitsfristEnde t n ≤ strafbarkeitsfristEndeKal (some k) t n) ∧
-    wtNr (strafbarkeitsfristEnde { abgeschlossen := ⟨2017, 3, 2⟩ } 405) = 6 ∧
-    pruefe none { abgeschlossen := ⟨2017, 3, 2⟩ } 405 [tagNr 2017 3 20] (tagNr 2021 4 12)
+    wtNr (strafbarkeitsfristEnde { abgeschlossen := ⟨2017, 3, 2⟩ } 365) = 6 ∧
+    pruefe none { abgeschlossen := ⟨2017, 3, 2⟩ } 365 [tagNr 2017 3 20] (tagNr 2021 4 12)
       = .strafbarkeitsverjaehrt ∧
-    pruefe (some {}) { abgeschlossen := ⟨2017, 3, 2⟩ } 405 [tagNr 2017 3 20] (tagNr 2021 4 12)
+    pruefe (some {}) { abgeschlossen := ⟨2017, 3, 2⟩ } 365 [tagNr 2017 3 20] (tagNr 2021 4 12)
       = .nichtVerjaehrt := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro k t n
@@ -300,14 +336,31 @@ theorem strafbarkeit_verschiebung :
   all_goals decide
 
 /-- Befund (Spannung zur Zählung der Hemmung, siehe Dateikopf): Das Ergebnis hängt an der Zahl der nicht
-    eingerechneten Tage. Dieselbe Tat (beendet am 2. 3. 2017) und derselbe Erlassungstag (12. 4. 2021): Mit 405 Tagen
-    ist das Straferkenntnis rechtzeitig, mit 403 Tagen (Fristende Freitag, 9. 4. 2021) verjährt. -/
+    eingerechneten Tage. Dieselbe Tat (beendet am 2. 3. 2017) und derselbe Erlassungstag (12. 4. 2021): Mit 365 Tagen
+    ist das Straferkenntnis rechtzeitig, mit 363 Tagen (Fristende Freitag, 9. 4. 2021) verjährt. -/
 theorem hemmung_tage_entscheiden :
-    pruefe (some {}) { abgeschlossen := ⟨2017, 3, 2⟩ } 405 [tagNr 2017 3 20] (tagNr 2021 4 12)
+    pruefe (some {}) { abgeschlossen := ⟨2017, 3, 2⟩ } 365 [tagNr 2017 3 20] (tagNr 2021 4 12)
       = .nichtVerjaehrt ∧
-    wtNr (strafbarkeitsfristEnde { abgeschlossen := ⟨2017, 3, 2⟩ } 403) = 4 ∧
-    pruefe (some {}) { abgeschlossen := ⟨2017, 3, 2⟩ } 403 [tagNr 2017 3 20] (tagNr 2021 4 12)
+    wtNr (strafbarkeitsfristEnde { abgeschlossen := ⟨2017, 3, 2⟩ } 363) = 4 ∧
+    pruefe (some {}) { abgeschlossen := ⟨2017, 3, 2⟩ } 363 [tagNr 2017 3 20] (tagNr 2021 4 12)
       = .strafbarkeitsverjaehrt := by
+  decide
+
+/-- **Befund (Frühjahr 2020):** Die Tat vom 17. April 2019 (Fall von Ra 2021/06/0030) hat die Jahresfrist bis 27. Mai 2020,
+    nicht bis 17. April; eine am 1. April 2020 beginnende Frist zählt erst ab dem 30. April. Wer schon vor der Sperre verjährt
+    war (Tat vom 20. März 2019), bleibt es; die drei Jahre und die Vollstreckungsfrist verlängern sich um dieselben Tage. -/
+theorem fruehjahr2020_verjaehrung :
+    verfolgungsfristEnde none { abgeschlossen := ⟨2019, 4, 17⟩ } = tagNr 2020 5 27 ∧
+    verfolgungsfristEnde none { abgeschlossen := ⟨2019, 3, 20⟩ } = tagNr 2020 3 20 ∧
+    verfolgungsfristEnde none { abgeschlossen := ⟨2019, 3, 21⟩ } = tagNr 2020 3 21 ∧
+    verfolgungsfristEnde none { abgeschlossen := ⟨2019, 3, 22⟩ } = tagNr 2020 5 1 ∧
+    verfolgungsfristEnde none { abgeschlossen := ⟨2020, 4, 1⟩ } = tagNr 2021 4 30 ∧
+    verfolgungsfristEnde none { abgeschlossen := ⟨2020, 4, 30⟩ } = tagNr 2021 4 30 ∧
+    verfolgungsfristEnde none { abgeschlossen := ⟨2020, 5, 1⟩ } = tagNr 2021 5 1 ∧
+    strafbarkeitsfristEnde { abgeschlossen := ⟨2017, 3, 22⟩ } 0 = tagNr 2020 5 1 ∧
+    strafbarkeitsfristEnde { abgeschlossen := ⟨2017, 3, 20⟩ } 0 = tagNr 2020 3 20 ∧
+    vollstreckungsfristEnde ⟨2017, 6, 1⟩ 0 = tagNr 2020 7 11 ∧
+    vollstreckbar ⟨2017, 6, 1⟩ 0 (tagNr 2020 7 11) = true ∧ vollstreckbar ⟨2017, 6, 1⟩ 0 (tagNr 2020 7 12) = false := by
   decide
 
 /-- Befund: Die Anonymverfügung unterbricht die Verjährung nicht, die Strafverfügung, Ladung und

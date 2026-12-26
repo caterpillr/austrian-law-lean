@@ -44,7 +44,8 @@
       "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/TirWFG/Beihilfe.lean",
-        "AustrianLawLean/TirWFG/Foerderungswerber.lean"
+        "AustrianLawLean/TirWFG/Foerderungswerber.lean",
+        "AustrianLawLean/TirWFG/Gleichstellung.lean"
       ],
       "land": "Tirol"
     },
@@ -58,7 +59,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
-        "AustrianLawLean/TirWFG/Foerderungswerber.lean"
+        "AustrianLawLean/TirWFG/Foerderungswerber.lean",
+        "AustrianLawLean/TirWFG/Gleichstellung.lean"
       ],
       "land": "Tirol"
     },
@@ -73,7 +75,8 @@
       "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/TirWFG/Foerderungswerber.lean",
-        "AustrianLawLean/TirWFG/Kuendigung.lean"
+        "AustrianLawLean/TirWFG/Kuendigung.lean",
+        "AustrianLawLean/TirWFG/Nutzung.lean"
       ],
       "land": "Tirol"
     },
@@ -199,6 +202,38 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/TirWFG/Eigentum.lean"
+      ]
+    },
+    {
+      "kurz": "TWFG 1991",
+      "gesetzesnummer": "20000205",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40051020",
+      "hash": "sha256:5b49ce5d250363ede5c2c69b91e50be88c5db11338e6b8e56ee7b4990c38eefc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirWFG/Gleichstellung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "TWFG 1991 §17a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirWFG/Gleichstellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TWFG 1991 §18",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirWFG/Nutzung.lean"
       ]
     }
   ]

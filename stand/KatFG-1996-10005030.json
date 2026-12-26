@@ -51,11 +51,15 @@
       "art": "§",
       "nummer": "5",
       "dokumentnummer": "NOR40263051",
+      "historisch": [
+        "NOR40216919"
+      ],
       "hash": "sha256:6d0f6eb6eb29f5935faa7e5cac7d78724e8075e8374afdb551acc367dee217b5",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/KatFG/Landesmittel.lean"
+        "AustrianLawLean/KatFG/Landesmittel.lean",
+        "AustrianLawLean/KatFG/Feuerwehr2024.lean"
       ]
     },
     {

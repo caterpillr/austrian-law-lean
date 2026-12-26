@@ -15,7 +15,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
-        "AustrianLawLean/KtnWBFG/Foerderungswerber.lean"
+        "AustrianLawLean/KtnWBFG/Foerderungswerber.lean",
+        "AustrianLawLean/KtnWBFG/Nutzung.lean"
       ],
       "land": "Kärnten"
     },
@@ -43,7 +44,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
-        "AustrianLawLean/KtnWBFG/Foerderungswerber.lean"
+        "AustrianLawLean/KtnWBFG/Foerderungswerber.lean",
+        "AustrianLawLean/KtnWBFG/Nutzung.lean"
       ],
       "land": "Kärnten"
     },
@@ -174,6 +176,52 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/KtnWBFG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "gesetzesnummer": "20000312",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LKT40011853",
+      "hash": "sha256:374cc128ab5bcd6541291085c2d9f8da6e029b32a5f1ff5712e33295be59d794",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Nutzung.lean"
+      ]
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "gesetzesnummer": "20000312",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LKT40019920",
+      "hash": "sha256:37372013f43b102770c6bcdb126fca7c824b4807ed9fe0206c40cbbd8f3305f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Nutzung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "K-WBFG 2017 §33",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Nutzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "K-WBFG 2017 §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Nutzung.lean"
       ]
     }
   ]
