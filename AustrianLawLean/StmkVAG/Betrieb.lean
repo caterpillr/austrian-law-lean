@@ -301,8 +301,8 @@ theorem aenderung_grenze :
 
 /-! ## § 20 und § 21: Betrieb, Überprüfung, Untersagung -/
 
-/-- § 20 Abs 1: Die Frist der Bewilligung für die nächste Überprüfung ist höchstens zehn Jahre. -/
-def fristZulaessig (jahre : Nat) : Bool := decide (jahre ≤ 10)
+/-- § 20 Abs 1: Der in der Bewilligung bestimmte Termin der nächsten Überprüfung liegt höchstens zehn Jahre nach der letzten. -/
+def fristZulaessig (letzte termin : Datum) : Bool := Datum.le termin (Datum.plusJahre letzte 10)
 
 /-- § 20 Abs 1: der späteste Termin der nächsten Überprüfung nach der letzten; `none` vor dem 1. Jänner 2014. -/
 def naechstePruefungSpaetestens (letzte : Datum) (jahreLautBewilligung : Option Nat) : Option Datum :=
@@ -311,7 +311,7 @@ def naechstePruefungSpaetestens (letzte : Datum) (jahreLautBewilligung : Option 
   else none
 
 theorem pruefung_beispiele :
-    fristZulaessig 10 = true ∧ fristZulaessig 11 = false ∧
+    fristZulaessig ⟨2027, 6, 1⟩ ⟨2037, 6, 1⟩ = true ∧ fristZulaessig ⟨2027, 6, 1⟩ ⟨2037, 6, 2⟩ = false ∧
       naechstePruefungSpaetestens ⟨2028, 2, 29⟩ none = some ⟨2038, 2, 28⟩ ∧
       naechstePruefungSpaetestens ⟨2027, 6, 1⟩ (some 5) = some ⟨2032, 6, 1⟩ ∧
       naechstePruefungSpaetestens ⟨2027, 6, 1⟩ (some 20) = some ⟨2037, 6, 1⟩ := by
