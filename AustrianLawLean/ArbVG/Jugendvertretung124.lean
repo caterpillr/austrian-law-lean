@@ -1,14 +1,14 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.ArbVG.Betriebsrat
-import AustrianLawLean.ArbVG.Konzernvertretung88a
+import AustrianLawLean.ArbVG.Fortdauer62b
 
 /-!
 # Jugendversammlung, Jugendvertrauensrat und Rechtsausübung Minderjähriger (§§ 124 bis 131 ArbVG)
 
 Fassung: RIS, geltende Fassung am 26. Dezember 2026. Arbeitsverfassungsgesetz (ArbVG), Gesetzesnummer `10008329`: § 124
 (`NOR40123104`), § 125 (`NOR40123105`), § 126 (`NOR40123106`), § 127 (`NOR12097102`), § 128 (`NOR12097103`), § 129
-(`NOR12112272`), § 130 (`NOR12097105`), § 131 (`NOR12097106`). § 123 (Jugendliche und Schwelle) steht in `ArbVG.Betriebsrat`; § 170 Abs 1 und `fortdauer2020` in
-`ArbVG.Konzernvertretung88a`.
+(`NOR12112272`), § 130 (`NOR12097105`), § 131 (`NOR12097106`). § 123 (Jugendliche und Schwelle) steht in `ArbVG.Betriebsrat`; § 170 Abs 1 (`arbvgEnde2020`) in
+`ArbVG.Fortdauer62b`.
 Vorfassung (historisch, bis 31. Dezember 2010): § 126 (`NOR40073553`).
 
 Zitate:
@@ -130,7 +130,7 @@ namespace AustrianLawLean.ArbVG.Jugendvertretung124
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
-open AustrianLawLean.ArbVG.Konzernvertretung88a (Ablauf2020 fortdauer2020)
+open AustrianLawLean.ArbVG.Fortdauer62b (Ende2020 arbvgEnde2020)
 
 /-- **§ 123 Abs 3 (Wiederholung):** Jugendliche: unter 18 Jahren, Lehrlinge unter 21 Jahren. -/
 def istJugendlich (alter : Nat) (lehrling : Bool) : Bool := alter < 18 || (lehrling && alter < 21)
@@ -204,9 +204,9 @@ def jvrZahl (jugendliche : Nat) : Nat :=
 def getrennteWahl (arbeiter angestellte : Nat) : Bool := 5 ≤ arbeiter && 5 ≤ angestellte
 
 /-- **§ 126 Abs 1 Satz 1 mit § 170 Abs 1:** Ende der Tätigkeitsdauer des Jugendvertrauensrates: zwei Jahre ab der Konstituierung,
-    im Frühjahr 2020 verlängert.
+    im Jahr 2020 verlängert.
     @key 10008329/p126/abs1/satz1 -/
-def jvrTaetigkeitsEnde (konstituiert : Datum) : Ablauf2020 := fortdauer2020 (konstituiert.plusJahre 2)
+def jvrTaetigkeitsEnde (konstituiert : Datum) : Ende2020 := arbvgEnde2020 (konstituiert.plusJahre 2) none
 
 /-- **§ 126 Abs 3:** Wahlvorstand: zwei wahlberechtigte oder wählbare Arbeitnehmer und ein Betriebsratsmitglied. Ohne
     Betriebsrat oder ohne rechtzeitige Entsendung (`ohneEntsendung`) drei Personen: wahlberechtigte oder wählbare Arbeitnehmer
@@ -340,7 +340,7 @@ theorem arbvg_jvr_waehlbar_ausschluesse :
 
 /-- **Satz (§ 126 Abs 1 mit § 170):** Konstituiert im April 2018 lief die Tätigkeit 2020 weiter; 2024 endet sie 2026. -/
 theorem arbvg_jvr_taetigkeitsende :
-    jvrTaetigkeitsEnde ⟨2018, 4, 1⟩ = .verlaengert ∧ jvrTaetigkeitsEnde ⟨2024, 4, 1⟩ = .regulaer ⟨2026, 4, 1⟩ := by
+    jvrTaetigkeitsEnde ⟨2018, 4, 1⟩ = .verlaengert none ∧ jvrTaetigkeitsEnde ⟨2024, 4, 1⟩ = .regulaer ⟨2026, 4, 1⟩ := by
   decide +kernel
 
 /-- **Satz (§ 124 Abs 2 Z 3, Abs 7):** Hälfte anwesend und Mehrheit: beschlossen; Gleichstand nicht; weniger als die Hälfte offen. -/

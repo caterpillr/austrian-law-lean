@@ -94,6 +94,10 @@ Keine belegte Spannung (keine Rechtsprechung abgefragt gefunden).
 * Zeiten sind ganze Tage (`AVG.Fristen`); der Aufrufer nennt den Kalender der freien Tage und den Tag des Einlangens.
 * Ob das Edikt rechtmäßig verlautbart wurde, ist eine Wertung mit der Voreinstellung offen.
 
+## Kundmachung auf EVI
+
+**Heute:** § 6 Abs 1 Satz 1 WZEVI-Gesetz (`NOR40252952`): „Die in Bundesgesetzen angeordneten Verlautbarungen in der Wiener Zeitung oder im Amtsblatt zur Wiener Zeitung haben anstelle dieses Mediums auf EVI zu erfolgen.“ (seit 1. Juli 2023, § 12 Abs 1 und 2, `NOR40269681`). EVI ist die Elektronische Verlautbarungs- und Informationsplattform des Bundes. Das Edikt wird heute statt im Amtsblatt auf EVI verlautbart; die beiden Tageszeitungen bleiben. Der Parameter `amtsblatt` meint diese Verlautbarung.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p44b/abs2/satz2: Recht der Beteiligten auf Abschriften und Kopien, ohne Tatbestand.

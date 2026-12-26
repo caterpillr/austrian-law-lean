@@ -138,7 +138,7 @@ Gegenlesart: auch dann 40 Tage). Zuerst wird hinzugerechnet, dann nach § 33 Abs
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 31, 32 VStG, VwGH Ro 2022/02/0026 | `jahr_und_drei_jahre`, `spaetere_handlung_ohne_wirkung`, `fristende_samstag`, `strafbarkeit_verschiebung`, `hemmung_tage_entscheiden`, `anonymverfuegung_unterbricht_nicht`
+-- Modultabelle: §§ 31, 32 VStG, VwGH Ro 2022/02/0026 | `jahr_und_drei_jahre`, `spaetere_handlung_ohne_wirkung`, `fristende_samstag`, `strafbarkeit_verschiebung`, `hemmung_tage_entscheiden`, `anonymverfuegung_unterbricht_nicht`, `beschuldigter_und_erstreckung`
 
 namespace AustrianLawLean.VStG.Verjaehrung
 
@@ -173,23 +173,66 @@ inductive Amtshandlung where
   deriving DecidableEq, Repr
 
 /-- § 32 Abs 2 VStG und § 49a Abs 6 Satz 1 VStG: Eine Amtshandlung ist eine Verfolgungshandlung, wenn sie
-    gegen eine bestimmte Person als Beschuldigten gerichtet ist; die Anonymverfügung ist keine. -/
+    gegen eine bestimmte Person als Beschuldigten gerichtet ist; die Anonymverfügung ist keine.
+    * @key 10005770/p32/abs2 -/
 def istVerfolgungshandlung (a : Amtshandlung) (gegenBestimmtenBeschuldigten : Bool) : Bool :=
   gegenBestimmtenBeschuldigten &&
     match a with
     | .anonymverfuegung => false
     | _ => true
 
+/-! ## Beschuldigter und Erstreckung der Verfolgungshandlung (§ 32 Abs 1 und 3) -/
+
+/-- § 32 Abs 1 VStG: Beschuldigter von der ersten Verfolgungshandlung bis zum Abschluss der Strafsache; er ist Partei nach dem AVG.
+    * @key 10005770/p32/abs1/satz1
+    * @key 10005770/p32/abs1/satz2 -/
+def istBeschuldigter (verfolgungshandlungGesetzt strafsacheAbgeschlossen : Bool) : Bool :=
+  verfolgungshandlungGesetzt && !strafsacheAbgeschlossen
+
+/-- Die Personen des § 9 VStG. -/
+inductive Verantwortlicher where
+  /-- Zur Vertretung nach außen berufen (§ 9 Abs 1). -/
+  | vertretungsbefugt
+  /-- Unternehmer (§ 9 Abs 3). -/
+  | unternehmer
+  /-- Verantwortlicher Beauftragter. -/
+  | beauftragter
+  deriving DecidableEq, Repr
+
+/-- § 32 Abs 3 VStG: Wirkt eine gegen `gegen` gerichtete Verfolgungshandlung auch gegen `auf`? `none`: Abs 3 sagt dazu nichts.
+    * @key 10005770/p32/abs3/satz1
+    * @key 10005770/p32/abs3/satz2 -/
+def verfolgungshandlungErstreckt (gegen auf : Verantwortlicher) : Option Bool :=
+  match gegen, auf with
+  | .vertretungsbefugt, .vertretungsbefugt | .vertretungsbefugt, .beauftragter | .unternehmer, .beauftragter => some true
+  | _, _ => none
+
+theorem beschuldigter_und_erstreckung :
+    istBeschuldigter true false = true ∧ istBeschuldigter true true = false ∧ istBeschuldigter false false = false ∧
+    verfolgungshandlungErstreckt .vertretungsbefugt .beauftragter = some true ∧
+    verfolgungshandlungErstreckt .vertretungsbefugt .vertretungsbefugt = some true ∧
+    verfolgungshandlungErstreckt .unternehmer .beauftragter = some true ∧
+    verfolgungshandlungErstreckt .beauftragter .vertretungsbefugt = none ∧
+    verfolgungshandlungErstreckt .unternehmer .vertretungsbefugt = none := by
+  decide
+
 /-- § 2 Abs 1 Z 3 COVID-19-VwBG: Zahl der Tage vom 22. März bis 30. April 2020, die in eine Verjährungsfrist mit dem
     Beginn `beginn` und dem rechnerischen Ende `ende` nicht eingerechnet werden. Null, wenn die Frist nicht in diese Zeit
-    reicht. -/
+    reicht.
+    * @key 20011086/p2/abs1/satz1
+    * @key 20011086/p2/abs1/z3
+    * @nicht-modelliert 20011086/p2/abs1/z1: verfahrenseinleitende Anträge; nicht die Verjährung
+    * @nicht-modelliert 20011086/p2/abs1/z2: Entscheidungsfristen; nicht die Verjährung
+    * @nicht-modelliert 20011086/p2/abs1/s1: Verlängerung der Entscheidungsfristen der Z 2 -/
 def covidTage (beginn : Datum) (ende : Tag) : Nat :=
   if beginn.toTag ≤ tagNr 2020 4 30 ∧ tagNr 2020 3 22 ≤ ende then tagNr 2020 4 30 - max beginn.toTag (tagNr 2020 3 21)
   else 0
 
 /-- § 31 Abs 1 VStG: Letzter Tag der Frist von einem Jahr (samt der 2020 nicht eingerechneten Zeit). `some k`: mit Verschiebung nach § 33 Abs 2 AVG,
     wenn das Ende auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember fällt (so rechnet der
-    VwGH, siehe Dateikopf); `kalender = none`: ohne Verschiebung (rein § 32 Abs 2 AVG), nur noch Vergleichswert. -/
+    VwGH, siehe Dateikopf); `kalender = none`: ohne Verschiebung (rein § 32 Abs 2 AVG), nur noch Vergleichswert.
+    * @key 10005770/p31/abs1/satz1
+    * @key 10005770/p31/abs1/satz2 -/
 def verfolgungsfristEnde (kalender : Option Kalender) (t : Tat) : Tag :=
   let roh := (plusJahre t.beginn 1).toTag
   let e := roh + covidTage t.beginn roh
@@ -198,7 +241,13 @@ def verfolgungsfristEnde (kalender : Option Kalender) (t : Tat) : Tag :=
   | some k => verschiebe k maxVerschiebung e
 
 /-- § 31 Abs 2 VStG: Letzter Tag der Frist von drei Jahren, verlängert um die nicht eingerechneten
-    Zeiten (Z 1 bis 4, als Zahl von Tagen ohne die Zeit vom 22. März bis 30. April 2020, die hier hinzukommt). -/
+    Zeiten (Z 1 bis 4, als Zahl von Tagen ohne die Zeit vom 22. März bis 30. April 2020, die hier hinzukommt).
+    * @key 10005770/p31/abs2/satz2
+    * @key 10005770/p31/abs2/satz3
+    * @key 10005770/p31/abs2/z1
+    * @key 10005770/p31/abs2/z2
+    * @key 10005770/p31/abs2/z3
+    * @key 10005770/p31/abs2/z4 -/
 def strafbarkeitsfristEnde (t : Tat) (nichtEingerechnet : Nat) : Tag :=
   let roh := (plusJahre t.beginn 3).toTag + nichtEingerechnet
   roh + covidTage t.beginn roh
@@ -231,7 +280,8 @@ inductive Ausgang where
 
 /-- § 31 Abs 1 und 2 VStG: Ist die Bestrafung zulässig? `erlassen` ist der Tag, an dem das
     Straferkenntnis (oder die bestätigende Entscheidung des Verwaltungsgerichts) dem Beschuldigten
-    rechtswirksam zugestellt oder verkündet wurde (VwGH Ro 2022/02/0026). -/
+    rechtswirksam zugestellt oder verkündet wurde (VwGH Ro 2022/02/0026).
+    * @key 10005770/p31/abs2/satz1 -/
 def pruefe (kalender : Option Kalender) (t : Tat) (nichtEingerechnet : Nat) (handlungen : List Tag)
     (erlassen : Tag) : Ausgang :=
   if !verfolgungszeitig kalender t handlungen then .verfolgungsverjaehrt
@@ -239,12 +289,17 @@ def pruefe (kalender : Option Kalender) (t : Tat) (nichtEingerechnet : Nat) (han
   else .nichtVerjaehrt
 
 /-- § 31 Abs 3 VStG: Letzter Tag, an dem eine rechtskräftig verhängte Strafe noch vollstreckt werden darf
-    (drei Jahre ab rechtskräftiger Verhängung, verlängert um die nicht eingerechneten Zeiten). -/
+    (drei Jahre ab rechtskräftiger Verhängung, verlängert um die nicht eingerechneten Zeiten).
+    * @key 10005770/p31/abs3/satz2
+    * @key 10005770/p31/abs3/z1
+    * @key 10005770/p31/abs3/z2
+    * @key 10005770/p31/abs3/z3 -/
 def vollstreckungsfristEnde (rechtskraft : Datum) (nichtEingerechnet : Nat) : Tag :=
   let roh := (plusJahre rechtskraft 3).toTag + nichtEingerechnet
   roh + covidTage rechtskraft roh
 
-/-- § 31 Abs 3 VStG: Darf am Tag `heute` noch vollstreckt werden? -/
+/-- § 31 Abs 3 VStG: Darf am Tag `heute` noch vollstreckt werden?
+    * @key 10005770/p31/abs3/satz1 -/
 def vollstreckbar (rechtskraft : Datum) (nichtEingerechnet : Nat) (heute : Tag) : Bool :=
   decide (heute ≤ vollstreckungsfristEnde rechtskraft nichtEingerechnet)
 

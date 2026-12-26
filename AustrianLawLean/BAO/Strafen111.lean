@@ -201,6 +201,21 @@ theorem bao_zwangsstrafe_wie_zeugen (e : Wertung) (an : Androhung) (eigen : Bool
       by_cases hb : euro ≤ b <;>
         simp [AustrianLawLean.FinStrG.Zeugen.zwangsstrafe, darfFestsetzen, aufforderungTraegt, musterLage, h, hb, Wertung.ofBool, Wertung.und, Wertung.nicht]
 
+/-- Womit man sich gegen die Zwangsstrafe wenden will. -/
+inductive Zwangsstrafenschritt where
+  | androhung
+  | festsetzung
+  deriving DecidableEq, Repr
+
+/-- § 111 Abs 4: Gegen die Androhung ist kein abgesondertes Rechtsmittel zulässig (`some false`). Zur Festsetzung sagt Abs 4
+    nichts (`none`).
+    @key 10003940/p111/abs4 -/
+def abgesondertesRechtsmittel111 : Zwangsstrafenschritt → Option Bool
+  | .androhung => some false
+  | .festsetzung => none
+
+example : abgesondertesRechtsmittel111 .androhung = some false ∧ abgesondertesRechtsmittel111 .festsetzung = none := by decide
+
 /-! ## Ordnungsstrafe (§ 112) -/
 
 /-- § 112 Abs 3 und 5: Was folgt aus einer beleidigenden Schreibweise in Eingaben? Eine Ordnungsstrafe bis 700 Euro; wer als

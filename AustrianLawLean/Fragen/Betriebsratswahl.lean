@@ -38,7 +38,7 @@ theorem frage_wahlvorschlag_kandidaten_unterschreiben :
   decide
 
 open AustrianLawLean.ArbVG.Wahlrecht AustrianLawLean.ArbVG.WahlrechtAllaussagen AustrianLawLean.Grundlagen.Wertung.Wertung in
-/-- **Frage:** Unser Betriebsrat hat zwei Mitglieder, eines ist ausgetreten. Ist er jetzt funktionsunfähig? Und wie wäre es bei vier Mitgliedern, von denen eines ausgetreten ist? (Kein Ersatzmitglied rückt nach, § 64 ist nicht modelliert.)
+/-- **Frage:** Unser Betriebsrat hat zwei Mitglieder, eines ist ausgetreten. Ist er jetzt funktionsunfähig? Und wie wäre es bei vier Mitgliedern, von denen eines ausgetreten ist? (Kein Ersatzmitglied rückt nach.)
     **Antwort:** Ja bei zwei Mitgliedern (das Indiz des Modells ist `ja`), offen bei vier; ob dadurch die Tätigkeitsdauer endet, beantwortet der Satz nicht (er prüft nur das Indiz des § 62 Z 2, nicht `endetVorzeitig`; ob das Indiz „dauernd funktionsunfähig“ trifft, ist die Lesart unten). Der OGH sagt in RS0050976: „Scheidet bei einem Betriebsrat mit nur zwei Mitgliedern ein Mitglied aus, wird der Betriebsrat
     funktionsunfähig.“ Dass das auch die »dauernde« Funktionsunfähigkeit des § 62 Z 2 ArbVG ist, ist eine **Lesart** des Modells (Spannungen in `ArbVG.Wahlrecht`). Bei vier
     Mitgliedern ist nach dem Wortlaut („unter die Hälfte“) mit drei verbleibenden Mitgliedern die Hälfte nicht unterschritten (erst bei einem verbleibenden: ja); das Modell sagt dann nicht »nein«, sondern »offen«,

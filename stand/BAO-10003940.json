@@ -437,6 +437,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BAO/Begriffe3.lean",
         "AustrianLawLean/Grundlagen/Abgabenarten.lean"
       ],
       "notiz": "Abs 1 und 2 zitiert"
@@ -448,6 +449,7 @@
       "nummer": "118",
       "dokumentnummer": "NOR40254848",
       "dateien": [
+        "AustrianLawLean/BAO/Ermittlung113.lean",
         "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean",
         "AustrianLawLean/Fragen/Bundesgebuehren.lean"
       ],
@@ -568,7 +570,8 @@
       ],
       "notiz": "Nur Abs 2 Satz 1 zitiert (Zustellregel für elektronisch zugestellte Dokumente, Verweisziel von § 227 Abs 4 lit a bis 2026). Ab 2027-01-01 NOR40274635 ohne Abs 1a und 2 (BGBl. I Nr. 97/2025); die Zustellregel steht dann in § 99 Abs 4 (Issue #388).",
       "dateien": [
-        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean",
+        "AustrianLawLean/BAO/Zustellung97.lean"
       ]
     },
     {
@@ -580,7 +583,8 @@
       "gilt_ab": "2027-01-01",
       "notiz": "Neu durch BGBl. I Nr. 97/2025 (Art. 13 Z 14), gilt ab 2027-01-01; vorher gibt es im RIS keinen § 99 BAO. Nur Abs 3 und Abs 4 Satz 1 zitiert: Abs 3 ist das Ziel des Verweises in § 227 Abs 4 lit a und § 228, Abs 4 enthält die Zustellregel des bisherigen § 98 Abs 2 (Issue #388). Das Feld gilt_ab lässt ris.py stand die Fassung vom 1. 1. 2027 prüfen.",
       "dateien": [
-        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean",
+        "AustrianLawLean/BAO/Zustellung97.lean"
       ]
     },
     {

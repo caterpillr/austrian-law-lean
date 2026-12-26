@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.ArbVG.Fortdauer62b
 import AustrianLawLean.Grundlagen.DatumZurueck
 import AustrianLawLean.NRWO.Mandatsverteilung
 
@@ -54,22 +55,19 @@ Abgefragt am 26. Dezember 2026 (Justiz): zu § 88a drei Rechtssätze, zu § 88b 
   keinem zustimmenden Zentralbetriebsrat zugehört.
 * **Delegierte je Zentralbetriebsrat (`arbvg_kvDelegierte_grenzen`):** Zwei bis 500 Arbeitnehmer, ab dem 501. drei; Bruchteile von 500
   zählen voll.
-* **Frühjahr 2020 verlängert (`arbvg_kvEnde_fruehjahr2020`):** Lief die Tätigkeitsdauer zwischen 16. März und 31. Oktober 2020 ab,
-  lief sie bis zur Konstituierung eines danach gewählten Organs weiter.
+* **2020 verlängert (`arbvg_kvEnde_fruehjahr2020`):** Lief die Tätigkeitsdauer zwischen 16. März und 31. Dezember 2020 ab, lief
+  sie bis zur Konstituierung des neu gewählten Organs weiter (gerechnet in `ArbVG.Fortdauer62b`).
 
 **Annahmen:** Wird ein Betriebsausschuss oder Betriebsrat nach § 88a Abs 8 an Stelle eines Zentralbetriebsrates tätig, steht er in
 der Liste wie ein Zentralbetriebsrat. Die Zahl der im Konzern Beschäftigten ist Eingabe (§ 88a Abs 1 letzter Satz: Zahlen der
 letzten Zentralbetriebsratswahlen). Die Tätigkeitsdauer wird ab der Konstituierung in Jahren gezählt (§ 61 Abs 1 zweiter Satz mit
-dem Beginn nach Ablauf der früheren Dauer nicht gerechnet). Ob eine Verordnung den Endtermin 31. Oktober 2020 verlängert hat
-(§ 272 Abs 34), wurde nicht geprüft: Für Abläufe bis 31. Dezember 2020 danach ist das Ergebnis offen. Die Frist des § 88b Abs 7
+dem Beginn nach Ablauf der früheren Dauer nicht gerechnet). Den Endtermin 31. Oktober 2020 hat BGBl. II Nr. 460/2020
+(§ 272 Abs 34) bis 31. Dezember 2020 verlängert. Die Frist des § 88b Abs 7
 ist rückwärts ohne Verschiebung an freien Tagen gerechnet (Lesart; die Gegenlesart verschiebt). Allgemeine COVID-Regeln für
 Klagefristen im Frühjahr 2020 (§ 88b Abs 5 Z 5) wurden nicht geprüft.
 
 ## Nicht modelliert
 
-* @nicht-modelliert p170/abs2: Hemmung der Fristen der §§ 105 Abs 4 und 107 bis 30. April 2020; betrifft Kündigungs- und Entlassungsanfechtung.
-* @nicht-modelliert p170/abs3: Betriebsvereinbarungen zur Corona-Kurzarbeit (§ 97 Abs 1 Z 13).
-* @nicht-modelliert p170/abs4: Sinngemäße Geltung für Land- und Forstarbeiter.
 * @nicht-modelliert p88a/abs3/satz1: Einberufung der Versammlung der Zentralbetriebsratsvorsitzenden durch einen Vorsitzenden; Verfahrensschritt.
 * @nicht-modelliert p88a/abs3/satz2: Leitung der Versammlung; Organisation.
 * @nicht-modelliert p88a/abs4/satz1: Feststellung der Delegiertenzahl durch Beschluß; das Ergebnis rechnet `kvDelegierte`, der Beschluss selbst ist Verfahrensschritt.
@@ -103,6 +101,7 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.DatumZurueck (monateZurueck)
 open AustrianLawLean.AVG.Fristen (Kalender fristEndeMonate kalender2026 tagNr)
+open AustrianLawLean.ArbVG.Fortdauer62b (Ende2020 arbvgEnde2020)
 open AustrianLawLean.NRWO.Mandatsverteilung (dhondtListe)
 
 /-- Konzern, für den eine Konzernvertretung in Betracht kommt. -/
@@ -200,25 +199,9 @@ def kvZweiDrittel (stimmen delegierte : Nat) : Bool := 2 * delegierte ≤ 3 * st
     @key 10008329/p88b/abs5/satz1 -/
 def kvDauerJahre (konstituiert : Datum) : Nat := if konstituiert.lt ⟨2017, 1, 1⟩ then 4 else 5
 
-/-- Folge des § 170 Abs 1 für eine Tätigkeitsdauer, die an einem Tag abläuft. -/
-inductive Ablauf2020 where
-  /-- Keine Verlängerung: Ablauf am regulären Tag. -/
-  | regulaer (tag : Datum)
-  /-- Verlängert bis zur Konstituierung des nach dem 31. Oktober 2020 gewählten Organs. -/
-  | verlaengert
-  /-- Ablauf nach dem 31. Oktober bis Ende 2020: Verlängerung des Endtermins durch Verordnung nicht geprüft. -/
-  | offenerEndtermin
-  deriving DecidableEq
-
-/-- **§ 170 Abs 1:** Verlängerung, wenn der reguläre Ablauf zwischen 16. März und 31. Oktober 2020 liegt.
-    @key 10008329/p170/abs1 -/
-def fortdauer2020 (regulaer : Datum) : Ablauf2020 :=
-  if (⟨2020, 3, 16⟩ : Datum).le regulaer && regulaer.le ⟨2020, 10, 31⟩ then .verlaengert
-  else if (⟨2020, 10, 31⟩ : Datum).lt regulaer && regulaer.le ⟨2020, 12, 31⟩ then .offenerEndtermin
-  else .regulaer regulaer
-
 /-- **§ 88b Abs 5 Satz 1 mit § 170 Abs 1:** Ende der Tätigkeitsdauer der Konzernvertretung (Zeitablauf, keine Verschiebung). -/
-def kvTaetigkeitsEnde (konstituiert : Datum) : Ablauf2020 := fortdauer2020 (konstituiert.plusJahre (kvDauerJahre konstituiert))
+def kvTaetigkeitsEnde (konstituiert : Datum) : Ende2020 :=
+  arbvgEnde2020 (konstituiert.plusJahre (kvDauerJahre konstituiert)) none
 
 /-- Gründe, die die Tätigkeit vorzeitig beenden (§ 88b Abs 5 Z 1 bis 5). -/
 inductive KvEnde where
@@ -315,13 +298,12 @@ theorem arbvg_kvDauer_grenzen :
     kvDauerJahre ⟨2016, 12, 31⟩ = 4 ∧ kvDauerJahre ⟨2017, 1, 1⟩ = 5 ∧ kvMitgliedschaftErloschen false true false = true ∧
     kvMitgliedschaftErloschen false false false = false := by decide
 
-/-- **Satz (§ 170 Abs 1):** Konstituiert am 1. Juni 2016 (vier Jahre) lief die Konzernvertretung weiter; 15. März 2020 nicht, 16. März
-    und 31. Oktober schon, danach bis Jahresende offen, 2021 regulär. -/
+/-- **Satz (§ 170 Abs 1):** Konstituiert am 1. Juni 2016 (vier Jahre) lief die Konzernvertretung weiter, ebenso bei regulärem Ablauf
+    am 16. März oder 31. Dezember 2020; am 15. März 2020 und nach 2020 endete sie regulär. -/
 theorem arbvg_kvEnde_fruehjahr2020 :
-    kvTaetigkeitsEnde ⟨2016, 6, 1⟩ = .verlaengert ∧ fortdauer2020 ⟨2020, 3, 15⟩ = .regulaer ⟨2020, 3, 15⟩ ∧
-    fortdauer2020 ⟨2020, 3, 16⟩ = .verlaengert ∧ fortdauer2020 ⟨2020, 10, 31⟩ = .verlaengert ∧
-    fortdauer2020 ⟨2020, 11, 1⟩ = .offenerEndtermin ∧ fortdauer2020 ⟨2020, 12, 31⟩ = .offenerEndtermin ∧
-    fortdauer2020 ⟨2021, 1, 1⟩ = .regulaer ⟨2021, 1, 1⟩ ∧ kvTaetigkeitsEnde ⟨2024, 2, 29⟩ = .regulaer ⟨2029, 2, 28⟩ := by
+    kvTaetigkeitsEnde ⟨2016, 6, 1⟩ = .verlaengert none ∧ kvTaetigkeitsEnde ⟨2016, 3, 15⟩ = .regulaer ⟨2020, 3, 15⟩ ∧
+    kvTaetigkeitsEnde ⟨2016, 3, 16⟩ = .verlaengert none ∧ kvTaetigkeitsEnde ⟨2016, 12, 31⟩ = .verlaengert none ∧
+    kvTaetigkeitsEnde ⟨2017, 1, 1⟩ = .regulaer ⟨2022, 1, 1⟩ ∧ kvTaetigkeitsEnde ⟨2024, 2, 29⟩ = .regulaer ⟨2029, 2, 28⟩ := by
   decide +kernel
 
 /-- **Satz (§ 88b Abs 7):** Läuft die Tätigkeit am 31. Mai 2027 ab, ist der letzte Tag der 28. Februar 2027. -/
