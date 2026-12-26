@@ -86,3 +86,7 @@ Texte bei MRG §§ 53 bis 56 und nicht mehr auffindbare ABGB-Übergangsartikel.
 Mutation nach der Behebung des Reviews: siehe den Abschnitt ‚Erledigung‘ in
 `reviews/2026-12-26-uebersicht-formvorschriften-review.md`. Der Seitentest prüft jetzt auch die Antworten in
 `Fragen/Formvorschriften.lean`, die Knotentexte des Baums (DOT und SVG) und den Kurztext in `site/build.py`.
+
+## Gate
+
+Volles Gate am 26. Dezember 2026 auf `6c501d62f`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
