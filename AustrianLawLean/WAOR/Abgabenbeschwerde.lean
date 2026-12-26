@@ -21,7 +21,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Nicht abgefragt.
+Abfrage am 26. Dezember 2026 nach der Norm § 5 WAOR: VfGH zwei Rechtssätze, VwGH, Justiz und Landesverwaltungsgerichte keiner.
+
+* **VfGH G 139/2014** (ECLI:AT:VFGH:2015:G139.2014, VfSlg 19.945, 27. Februar 2015): Das Land durfte dem Bundesfinanzgericht auch die Strafen zur Parkometerabgabe übertragen (Art 131 Abs 5 B-VG). Der Antrag des Bundesfinanzgerichts, § 5 insoweit aufzuheben, wurde abgewiesen.
+* **VfGH G 182/2017 ua** (ECLI:AT:VFGH:2017:G182.2017, VfSlg 20.212, 27. November 2017): Das Bundesfinanzgericht hatte für diese Strafen 24 statt 15 Monate Zeit (§ 24 Abs 1 BFGG). Diese längere Frist war gleichheitswidrig und wurde aufgehoben. An der Zuständigkeit änderte das nichts.
 
 ## Nicht modelliert
 
