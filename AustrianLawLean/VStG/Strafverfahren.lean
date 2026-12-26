@@ -10,7 +10,7 @@ Fassung: RIS, geltende Fassung am 4. Dezember 2026. VStG § 19 (`NOR40147706`), 
 § 49 (`NOR40205647`), § 49a (`NOR40280810`), § 50 (`NOR40280811`). COVID-19-VwBG (Gesetzesnummer `20011086`)
 § 2 Abs 2 (`NOR40222503`) für die Zahlungsfristen im Frühjahr 2020. § 31 und § 32 stehen in
 `VStG/Verjaehrung.lean`. Aus den allgemeinen Bestimmungen: § 16 (`NOR12063098`),
-§ 17 (`NOR12063099`), § 24 (`NOR40280807`); Stand 26. Dezember 2026. Zu §§ 5 und 9 (RIS-Texte derselben
+§ 17 (`NOR12063099`), § 24 (`NOR40280807`); Stand 26. Dezember 2026. Zu §§ 5 und 9 (RIS-Texte vom selben
 Stand) siehe auch `LMSVG/Verfolgung.lean`.
 
 Zitate:
@@ -117,7 +117,7 @@ Entscheidungstext, der sagt, ob § 33 Abs 2 AVG die Zahlungsfrist verschiebt.
 ## Spannungen
 
 ### Ob die Zahlungsfrist der Anonymverfügung und des Organmandats auf den nächsten Werktag rückt
-**Art:** Lücke
+**Art:** Höchstgericht
 
 **Wortlaut:** § 49a Abs 6 VStG: „Sie wird gegenstandslos, wenn der vorgeschriebene Strafbetrag nicht binnen vier Wochen nach
 Ausfertigung gezahlt wird.“ § 24 VStG: „Soweit sich aus diesem Bundesgesetz nicht anderes ergibt, gilt das AVG auch im

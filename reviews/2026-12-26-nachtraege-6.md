@@ -14,7 +14,7 @@ Keine. Alle neuen Funktionen kommen dazu; bestehende Rechnungen sind unveränder
 
 ## Zahlungsfrist der Anonymverfügung und des Organmandats am freien Tag
 
-Das Modell behält die Verschiebung auf den nächsten Werktag (§ 24 VStG: AVG gilt, § 33 AVG ist nicht ausgenommen) und nennt sie als Lesart mit Gegenlesart (materiell-rechtliche Frist, VwGH Ra 2022/04/0026 zur Abgrenzung): Spannung „Lücke“ in `VStG/Strafverfahren`, Satz `zahlungsfrist_freier_tag`. Eine Entscheidung dazu wurde nicht gefunden. Die Alternative wäre `offen` zwischen Kalendertag und Werktag; das würde `Alltagsfristen/Uebersicht` und `site/fristen.md` ändern.
+Das Modell behält die Verschiebung auf den nächsten Werktag (§ 24 VStG: AVG gilt, § 33 AVG ist nicht ausgenommen) und nennt sie als Lesart mit Gegenlesart (materiell-rechtliche Frist, VwGH Ra 2022/04/0026 zur Abgrenzung): Spannung in `VStG/Strafverfahren`, Satz `zahlungsfrist_freier_tag`. Eine Entscheidung dazu wurde nicht gefunden. Die Alternative wäre `offen` zwischen Kalendertag und Werktag; das würde `Alltagsfristen/Uebersicht` und `site/fristen.md` ändern.
 
 ## Weitere Lesarten
 
