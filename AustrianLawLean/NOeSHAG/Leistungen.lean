@@ -22,7 +22,7 @@ Zitate (wörtlich, Auszüge):
 
 § 14 gilt in der modellierten Fassung ab 6. Jänner 2026, § 12 ab 1. Dezember 2022, § 17 ab 1. Jänner 2020; für frühere Tage geben die
 Funktionen mit Stichtag `none` (die übrigen sind Rechenbausteine der genannten Fassung). Die Fassung davor (`LNO40073734`) hatte in Abs 1a einen Bildungszuschlag, der entfallen ist. §§ 50 und 51 enthalten keine
-Übergangsregel dazu; LGBl. Nr. 3/2026 ist nicht gelesen.
+Übergangsregel dazu, ebenso wenig LGBl. Nr. 3/2026.
 
 Die Beträge selbst setzt die Verordnung der Landesregierung fest (§ 14 Abs 1); hier stehen nur die Anteile am Richtsatz (Promille) und
 Cent-Beträge als Eingaben.

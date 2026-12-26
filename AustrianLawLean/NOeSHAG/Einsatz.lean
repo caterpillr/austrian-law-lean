@@ -25,8 +25,7 @@ Zitate (wörtlich, Auszüge):
 
 §§ 6 bis 8 gelten in der modellierten Fassung ab 6. Jänner 2026, § 9 ab 1. Jänner 2020; für frühere Tage geben die Funktionen mit Stichtag `none`; die übrigen sind Rechenbausteine der genannten Fassung.
 Früher (`LNO40042687` bis `LNO40042689`) fehlten die Zuordnung der Einkünfte zum Anspruchsmonat (§ 6 Abs 2), das geschützte Vermögen (§ 7 Abs 4)
-und die Unzumutbarkeit der Unterhaltsverfolgung (§ 8 Abs 4). §§ 50 und 51 enthalten keine Übergangsregel zu den Novellen; LGBl. Nr. 3/2026
-ist nicht gelesen.
+und die Unzumutbarkeit der Unterhaltsverfolgung (§ 8 Abs 4). §§ 50 und 51 enthalten keine Übergangsregel zu den Novellen, ebenso wenig LGBl. Nr. 3/2026.
 
 ## Rechtsprechung
 

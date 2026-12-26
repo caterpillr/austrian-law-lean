@@ -24,7 +24,8 @@ Zitate (wörtlich, Auszüge):
 schloss § 5 Abs 4 Z 6 (`LNO40063154`) auch ‚Personen, welche nicht vom Personenkreis nach Abs. 2 erfasst sind‘ aus; die Z 6 ist durch
 LGBl. Nr. 43/2025 entfallen (zur früheren Fassung VwGH Ra 2023/10/0314). Die Übergangsbestimmungen (§ 50) regeln nur den Wechsel vom
 NÖ Mindestsicherungsgesetz mit 1. Jänner 2020; §§ 50 und 51 enthalten keine Übergangsregel zu den Novellen 2025 und 2026. Die
-Kundmachungen selbst (LGBl. Nr. 43/2025 und Nr. 3/2026) sind nicht gelesen.
+Kundmachungen selbst (LGBl. Nr. 43/2025: Aufhebung mit Ablauf des 31. März 2026; Nr. 3/2026: kein Übergangsartikel) sind am 26. Dezember
+2026 gelesen.
 
 ## Rechtsprechung
 

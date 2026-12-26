@@ -25,7 +25,7 @@ Zitate (wörtlich, Auszüge):
 § 26 gilt in der modellierten Fassung ab 6. Jänner 2026; davor (`LNO40042707`) wurde der Antrag nach Abs 1 abgewiesen statt zurückgewiesen.
 § 11 gilt in der modellierten Fassung für Pflichtverletzungen ab 6. Jänner 2026. Davor (`LNO40042692`) war die Mindestdauer vier Wochen, jede
 weitere Pflichtverletzung verlängerte sie um zwei Wochen, und Abs 1a fehlte. §§ 50 und 51 enthalten keine Übergangsregel; für Verletzungen vor dem
-6. Jänner 2026 geben die Funktionen mit Stichtag `none` (die übrigen sind Rechenbausteine der genannten Fassung), und LGBl. Nr. 3/2026 ist nicht gelesen.
+6. Jänner 2026 geben die Funktionen mit Stichtag `none` (die übrigen sind Rechenbausteine der genannten Fassung), auch LGBl. Nr. 3/2026 enthält keine.
 
 ## Rechtsprechung
 
