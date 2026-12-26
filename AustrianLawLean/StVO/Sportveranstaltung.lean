@@ -21,14 +21,13 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §64“ und „StVO �
 
 ## Befunde
 
-* **Ohne Bewilligung kein Volkslauf** (`bewilligung_beispiele`): Auch ein Lauf auf der Straße braucht sie, nicht nur ein Rennen mit Kraftfahrzeugen.
-* **Rallye auf gesperrter Straße** (`bewilligung_beispiele`): Ohne Haftpflichtversicherung darf sie nicht bewilligt werden.
-* **Ausnahmen von den Fahrregeln** (`sperre_beispiele`) kann die Behörde nur auf einer gesperrten Straße zulassen.
-* **Lücke bei Motorsport über die Landesgrenze** (`zustaendig_beispiele`): Die Zuständigkeit der Landesregierung ist nur für die Bewilligung nach Abs 1 geregelt, nicht für die nach Abs 3a.
+* **Ohne Bewilligung kein Volkslauf** (`stvo_sport_bewilligung`): Auch ein Lauf auf der Straße braucht sie, nicht nur ein Rennen mit Kraftfahrzeugen.
+* **Rallye auf gesperrter Straße** (`stvo_sport_bewilligung`): Ohne Haftpflichtversicherung darf sie nicht bewilligt werden.
+* **Ausnahmen von den Fahrregeln** (`stvo_sport_sperre`) kann die Behörde nur auf einer gesperrten Straße zulassen.
 
 ## Auslegung
 
-* **Motorsport:** Ein Rennen oder Wettbewerb ist auch eine Sportveranstaltung nach Abs 1; das Modell prüft daher beide Absätze. Ob Trainings, Tests und Vorführungen mit Kraftfahrzeugen auch die Voraussetzungen des Abs 1 erfüllen müssen, bleibt `offen`.
+* **Motorsport:** Ein Rennen oder Wettbewerb ist auch eine Sportveranstaltung nach Abs 1; das Modell prüft daher beide Absätze, und über Landesgrenzen bewilligt nach Abs 4 die Landesregierung am Start. Ob Trainings, Tests und Vorführungen mit Kraftfahrzeugen auch unter Abs 1 fallen, bleibt `offen`, ebenso daher, ob für sie Abs 4 gilt oder die allgemeine Zuständigkeit (§§ 94a, 94b).
 * **Teilnehmer ohne Ausnahme:** Welche Fahrregeln beim bewilligten Radrennen dennoch gelten, sagt der OGH nur für den Einzelfall. Das Modell rechnet es nicht.
 
 ## Zeitlicher Bereich
@@ -44,7 +43,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §64“ und „StVO �
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 64 StVO | `bewilligung_beispiele`, `sperre_beispiele`, `zustaendig_beispiele`
+-- Modultabelle: § 64 StVO | `stvo_sport_bewilligung`, `stvo_sport_sperre`, `stvo_sport_zustaendig`
 
 namespace AustrianLawLean.StVO.Sportveranstaltung
 
@@ -89,7 +88,7 @@ def bewilligungMoeglich (a : Art) (verkehrWesentlichBeeintraechtigt umweltschaed
 def auflagenNoetig (schutzErfordert verkehrErfordert : Wertung) : Wertung := oder schutzErfordert verkehrErfordert
 
 /-- Befund: Auch der Volkslauf braucht eine Bewilligung. Die Rallye auf gesperrter Straße bekommt sie nur mit Haftpflichtversicherung. -/
-theorem bewilligung_beispiele :
+theorem stvo_sport_bewilligung :
     bewilligungNoetig .sportOhneKfz = true ∧ bewilligungNoetig .motorsportRennen = true ∧ bewilligungNoetig .motorsportTraining = true ∧ bewilligungNoetig .keinSport = false ∧
     bewilligungMoeglich .sportOhneKfz nein nein true false = some ja ∧ bewilligungMoeglich .sportOhneKfz ja nein true true = some nein ∧ bewilligungMoeglich .sportOhneKfz nein ja true true = some nein ∧
     bewilligungMoeglich .motorsportRennen nein nein true false = some nein ∧ bewilligungMoeglich .motorsportRennen nein nein true true = some ja ∧ bewilligungMoeglich .motorsportRennen nein nein false false = some ja ∧ bewilligungMoeglich .motorsportRennen nein ja true true = some nein ∧
@@ -107,7 +106,7 @@ def sperreMoeglich (sicherheitErfordert verkehrslageLaesstZu : Wertung) : Wertun
 def ausnahmeMoeglich (gesperrt : Bool) (bedenken : Wertung) : Wertung := und (ofBool gesperrt) (nicht bedenken)
 
 /-- Befund: Ohne Sperre keine Ausnahme von den Fahrregeln. -/
-theorem sperre_beispiele :
+theorem stvo_sport_sperre :
     sperreMoeglich ja ja = ja ∧ sperreMoeglich nein ja = nein ∧ sperreMoeglich ja nein = nein ∧ ausnahmeMoeglich true nein = ja ∧ ausnahmeMoeglich false nein = nein ∧ ausnahmeMoeglich true ja = nein := by
   decide
 
@@ -116,21 +115,21 @@ inductive Zustaendig where
   | behoerde
   /-- Landesregierung des Landes, in dem die Veranstaltung beginnt. -/
   | landesregierungAmStart
-  /-- Für diesen Fall nicht geregelt. -/
+  /-- Hängt davon ab, ob die Veranstaltung auch unter Abs 1 fällt. -/
   | offen
   deriving DecidableEq, Repr
 
-/-- § 64 Abs 4: Wer bewilligt? Geht die Veranstaltung durch zwei oder mehr Bundesländer, die Landesregierung am Start. Das Gesetz sagt das nur für die Bewilligung nach Abs 1; für den Motorsport nach Abs 3a schweigt es. `none`: § 64 gilt nicht.
+/-- § 64 Abs 4: Wer bewilligt? Geht die Veranstaltung durch zwei oder mehr Bundesländer, die Landesregierung am Start. Das gilt für die Bewilligung nach Abs 1, also auch für das Rennen mit Kraftfahrzeugen; bei Trainings und Tests ist es `offen`. `none`: § 64 gilt nicht.
     * @key p64/abs4 -/
 def zustaendig (a : Art) (bundeslaender : Nat) : Option Zustaendig :=
   match a with
   | .keinSport => none
-  | .sportOhneKfz => some (if 2 ≤ bundeslaender then .landesregierungAmStart else .behoerde)
-  | .motorsportRennen | .motorsportTraining => some (if 2 ≤ bundeslaender then .offen else .behoerde)
+  | .sportOhneKfz | .motorsportRennen => some (if 2 ≤ bundeslaender then .landesregierungAmStart else .behoerde)
+  | .motorsportTraining => some (if 2 ≤ bundeslaender then .offen else .behoerde)
 
-/-- Befund: Ein Radrennen durch zwei Bundesländer bewilligt die Landesregierung am Start; für die Rallye fehlt eine eigene Regel. -/
-theorem zustaendig_beispiele :
-    zustaendig .sportOhneKfz 1 = some .behoerde ∧ zustaendig .sportOhneKfz 2 = some .landesregierungAmStart ∧ zustaendig .motorsportRennen 2 = some .offen ∧ zustaendig .motorsportTraining 2 = some .offen ∧ zustaendig .motorsportRennen 1 = some .behoerde ∧
+/-- Befund: Ein Radrennen durch zwei Bundesländer bewilligt die Landesregierung am Start, ebenso die Rallye. -/
+theorem stvo_sport_zustaendig :
+    zustaendig .sportOhneKfz 1 = some .behoerde ∧ zustaendig .sportOhneKfz 2 = some .landesregierungAmStart ∧ zustaendig .motorsportRennen 2 = some .landesregierungAmStart ∧ zustaendig .motorsportTraining 1 = some .behoerde ∧ zustaendig .motorsportTraining 2 = some .offen ∧ zustaendig .motorsportRennen 1 = some .behoerde ∧
     zustaendig .keinSport 2 = none := by
   decide
 

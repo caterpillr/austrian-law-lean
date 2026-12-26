@@ -29,9 +29,9 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §55“, „StVO §56
 
 ## Befunde
 
-* **Halb abgefahrene gelbe Linie** (`verbot_beispiele`): Das Verbot gilt, solange man die Linie erkennt.
+* **Halb abgefahrene gelbe Linie** (`stvo_gelbe_linie`): Das Verbot gilt, solange man die Linie erkennt.
 * **Unterführung statt Zebrastreifen** (`schutzweg_beispiele`): Auch an einer Ampel im Ort muss es dann keinen Schutzweg geben.
-* **Zebrastreifen ohne Ampel** (`sicherung_beispiele`): Er braucht gelbes Blinklicht oder das blaue Hinweiszeichen.
+* **Zebrastreifen ohne Ampel** (`stvo_sicherung`): Er braucht gelbes Blinklicht oder das blaue Hinweiszeichen.
 * **Zwei Sperrlinien** (`linien_beispiele`): Sind in jeder Richtung mindestens zwei Fahrstreifen markiert, trennt eine doppelte Sperrlinie die Richtungen.
 
 ## Auslegung
@@ -58,7 +58,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §55“, „StVO §56
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 55, 56, 56a, 57 StVO | `linien_beispiele`, `verbot_beispiele`, `schutzweg_beispiele`, `sicherung_beispiele`, `rueckstrahler_beispiele`
+-- Modultabelle: §§ 55, 56, 56a, 57 StVO | `linien_beispiele`, `stvo_gelbe_linie`, `schutzweg_beispiele`, `stvo_sicherung`, `rueckstrahler_beispiele`
 
 namespace AustrianLawLean.StVO.Leiteinrichtungen
 
@@ -169,7 +169,7 @@ def verbotZuBeachten : Zustand → Bool
   | .nichtMehrErkennbar => false
 
 /-- Befund: Eine halb abgefahrene gelbe Linie gilt noch, eine nicht mehr erkennbare nicht. -/
-theorem verbot_beispiele : verbotZuBeachten .gut = true ∧ verbotZuBeachten .teilweiseAbgefahren = true ∧ verbotZuBeachten .nichtMehrErkennbar = false := by
+theorem stvo_gelbe_linie : verbotZuBeachten .gut = true ∧ verbotZuBeachten .teilweiseAbgefahren = true ∧ verbotZuBeachten .nichtMehrErkennbar = false := by
   decide
 
 /-! ## Schutzweg und Radfahrerüberfahrt (§§ 56, 56a) -/
@@ -223,7 +223,7 @@ def gesichert (s : Sicherung) (verkehrErfordertAmpel : Wertung) : Wertung :=
   | .keine => nein
 
 /-- Befund: Ein Zebrastreifen ohne Ampel braucht Blinklicht oder das Hinweiszeichen; die Streifen allein genügen nicht. -/
-theorem sicherung_beispiele :
+theorem stvo_sicherung :
     gesichert .ampel ja = ja ∧ gesichert .blinklicht nein = ja ∧ gesichert .hinweiszeichen nein = ja ∧ gesichert .hinweiszeichen ja = nein ∧ gesichert .blinklicht ja = nein ∧ gesichert .keine nein = nein ∧ gesichert .hinweiszeichen Wertung.offen = Wertung.offen := by
   decide
 

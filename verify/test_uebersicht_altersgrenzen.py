@@ -30,6 +30,7 @@ SOLL = [
     ("genehmigtesGeschaeft", "§ 865 ABGB", "NOR40193077", "ABGB/Geschaeftsfaehigkeit", "f6a8f0342a"),
     ("fischerkarte", "Fischereigesetze der Länder", "", "Altersgrenzen/Uebersicht", "d0a39247a4"),
     ("elternteilzeit", "§ 15h Mutterschutzgesetz + § 15j Mutterschutzgesetz", "NOR40255815 NOR40178140", "MSchG/Mutterschutz", "f166dbc149"),
+    ("radKindersitz", "§ 65 Straßenverkehrsordnung", "NOR40276988", "StVO/Radverkehr", "80ed9c1502"),
     ("radfahrausweis", "§ 65 Straßenverkehrsordnung", "NOR40276988", "StVO/Alter", "309655b4c4"),
     ("religionAnhoeren", "§ 2 Kindererziehungsgesetz", "NOR12121494", "RelKEG/Kindererziehung", "3e2706a511"),
     ("pflegeSpital", "§ 16 Urlaubsgesetz", "NOR40255835", "UrlG/Pflegefreistellung", "de94734d73"),
@@ -93,7 +94,7 @@ SOLL = [
     ("aufsichtRad", "§ 65 + § 68a Straßenverkehrsordnung", "NOR40276988 NOR40276991", "StVO/Alter", "49369194c2"),
     ("zugmaschineLangsam", "§ 30 Straßenverkehrsordnung", "NOR12146622", "StVO/BesondereBenuetzer", "1f6f3472d9"),
     ("reitenAllein", "§ 79 Straßenverkehrsordnung", "NOR40214083", "StVO/Tiere", "e186ec2a0b"),
-    ("fuhrwerkLenken", "§ 70 Straßenverkehrsordnung", "NOR40175087", "StVO/Fuhrwerk", "96e102fef5"),
+    ("fuhrwerkLenken", "§ 70 Straßenverkehrsordnung", "NOR40175087", "StVO/Fuhrwerk", "9ddb61ca56"),
     ("ausgehzeiten", "neun Jugendschutzgesetze", "", "Jugendschutz/Uebersicht", "7813a35754"),
     ("naechtigung", "§ 26 Salzburger Jugendgesetz + § 16 Tiroler Jugendgesetz", "LSB12014033 LTI40038244", "SJG/Aufenthalt TJG/Aufenthalt", "c8908f330e"),
     ("tierAbgabe", "§ 12 Tierschutzgesetz", "NOR40245985", "TSchG/Hundehaltung", "510cae59c8"),
@@ -190,7 +191,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "7bf865468356d545"
+REST = "7a6097c4c8b1c525"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),

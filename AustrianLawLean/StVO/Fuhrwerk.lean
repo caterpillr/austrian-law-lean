@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 Fassung: RIS, Straßenverkehrsordnung 1960 (Gesetzesnummer `10011336`), geltende Fassung am 26. Dezember 2026. § 70 (`NOR40175087`) in Kraft ab 6. Oktober 2015; § 71 (`NOR12146664`), § 72 (`NOR12146665`) und § 74 (`NOR12146667`) in Kraft ab 1. Oktober 1964;
 § 73 (`NOR12146666`) und § 75 (`NOR12146668`) in Kraft ab 1. Jänner 1961.
 
-* **Lenken** darf man ein Fuhrwerk ab 16, in der Ausbildung an der landwirtschaftlichen Fachschule mit Lehrer ein Gespann ab 15.
+* **Lenken** darf man ein Fuhrwerk ab 16, in der Ausbildung an der landwirtschaftlichen Fachschule ein Gespann ab 15, wenn ein Fahrlehrer oder geprüfter Fahrinstruktor dabei ist.
 * **Handwagen:** Hoch beladen muss man ihn ziehen und darf ihn nicht schieben. Bergab darauf sitzend zu fahren ist verboten.
 * **Maße:** gewöhnliche Wagen höchstens 10 m lang, 2,20 m breit und samt Ladung 3,80 m hoch; loses Heu bis 3,50 m breit.
 * **Gewicht:** Einspänner bis 2 t, Zweispänner bis 4,8 t, in der Ebene mehr, nie über 10 t.
@@ -28,8 +28,8 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §70“ bis „StVO �
 
 * **Mit 16 am Kutschbock** (`fuhrwerk_alter`): Für die Kutsche genügt das Alter; einen Führerschein nennt § 70 nicht.
 * **Heufuhre** (`masse_grenzen`): Loses Heu darf 3,50 m breit sein, viel breiter als der Wagen, solange die Fuhre nicht länger als 11 m ist.
-* **Zehn Tonnen** (`gewicht_grenzen`): Mehr ist nie erlaubt, auch nicht mit sechs Pferden.
-* **Hupe verboten, Schellen erlaubt** (`ausstattung_beispiele`): Schall- und Blinkzeichen darf nur das Fuhrwerk hinter einer Zugmaschine haben.
+* **Zehn Tonnen** (`stvo_fuhrwerk_gewicht`): Mehr ist nie erlaubt, auch nicht mit sechs Pferden.
+* **Hupe verboten, Schellen erlaubt** (`stvo_fuhrwerk_ausstattung`): Schall- und Blinkzeichen darf nur das Fuhrwerk hinter einer Zugmaschine haben.
 * **Gleitschutz fürs Pferd, nicht fürs Rind** (`zugtier_beispiele`).
 * **Ein Anhänger, höchstens 16 m** (`ankoppeln_beispiele`).
 
@@ -58,7 +58,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §70“ bis „StVO �
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 70 bis 75 StVO | `fuhrwerk_alter`, `masse_grenzen`, `gewicht_grenzen`, `ausstattung_beispiele`, `zugtier_beispiele`, `ankoppeln_beispiele`
+-- Modultabelle: §§ 70 bis 75 StVO | `fuhrwerk_alter`, `masse_grenzen`, `stvo_fuhrwerk_gewicht`, `stvo_fuhrwerk_ausstattung`, `zugtier_beispiele`, `ankoppeln_beispiele`
 
 namespace AustrianLawLean.StVO.Fuhrwerk
 
@@ -71,7 +71,7 @@ open Grundlagen.WertungSchnittstelle
 /-- § 70 Abs 1: Darf die Person das Fuhrwerk lenken? Ab 16; ein Gespann schon ab 15, wenn es zur Ausbildung an einer landwirtschaftlichen Fachschule gehört und ein geprüfter Fahrinstruktor oder Fahrlehrer dabei ist. Für Wirtschaftsfuhren gilt § 30
     (`BesondereBenuetzer.darfWirtschaftsfuhreLenken`).
     * @key p70/abs1 -/
-def darfLenken (alter : Nat) (ausbildungFachschule lehrerDabei : Bool) : Bool := 16 ≤ alter || (15 ≤ alter && ausbildungFachschule && lehrerDabei)
+def darfLenken (alter : Nat) (ausbildungFachschule fahrlehrerDabei : Bool) : Bool := 16 ≤ alter || (15 ≤ alter && ausbildungFachschule && fahrlehrerDabei)
 
 /-- § 70 Abs 2: Ist die Benützung des Handwagens oder Handkarrens verboten? Hochbeladen darf man ihn nicht schieben, sondern muss ihn ziehen; bergab darauf sitzend fahren darf man nie.
     * @key p70/abs2/satz1
@@ -86,7 +86,7 @@ def zweitePersonNoetig (frachtstueckeGeladen geteiltesFahrzeug hintererTeilFreiB
     * @key p70/abs4 -/
 def personenRichtigUntergebracht (beeintraechtigenSicherheit gefahrlos : Wertung) : Wertung := und (nicht beeintraechtigenSicherheit) gefahrlos
 
-/-- Befund (Grenzen beidseitig): Den Pferdewagen darf man ab 16 lenken, mit 15 nur in der Ausbildung an der landwirtschaftlichen Fachschule mit Lehrer. -/
+/-- Befund (Grenzen beidseitig): Den Pferdewagen darf man ab 16 lenken, mit 15 nur in der Ausbildung an der landwirtschaftlichen Fachschule im Beisein eines Fahrlehrers oder geprüften Fahrinstruktors. -/
 theorem fuhrwerk_alter :
     darfLenken 16 false false = true ∧ darfLenken 15 false false = false ∧ darfLenken 15 true true = true ∧ darfLenken 14 true true = false ∧ darfLenken 15 true false = false ∧ darfLenken 15 false true = false ∧
     handwagenVerboten ja true false = ja ∧ handwagenVerboten ja false false = nein ∧ handwagenVerboten nein true false = nein ∧ handwagenVerboten nein false true = ja ∧
@@ -211,7 +211,7 @@ def amBerg (zugtiere : Nat) : Gespannlage := ⟨zugtiere, false, ja, true, nein�
 def inDerEbene (zugtiere : Nat) (kraeftig : Wertung) (reifen : Bool) : Gespannlage := ⟨zugtiere, true, kraeftig, reifen, nein⟩
 
 /-- Befund (Grenzen beidseitig): Ein Pferd darf einen Wagen bis 2 t ziehen, zwei Pferde bis 4,8 t. In der Ebene ist mehr erlaubt, am Berg nicht. Mehr als 10 t sind nie erlaubt. Auch unter der Höchstzahl ist zu schwer, was die Tiere überfordert. -/
-theorem gewicht_grenzen :
+theorem stvo_fuhrwerk_gewicht :
     gewichtErlaubt (amBerg 1) 2000 = ja ∧ gewichtErlaubt (amBerg 1) 2001 = nein ∧ gewichtErlaubt (amBerg 2) 4800 = ja ∧ gewichtErlaubt (amBerg 2) 4801 = nein ∧
     gewichtErlaubt (inDerEbene 1 ja false) 2500 = ja ∧ gewichtErlaubt (inDerEbene 1 ja false) 2501 = nein ∧ gewichtErlaubt (inDerEbene 2 ja false) 5500 = ja ∧ gewichtErlaubt (inDerEbene 2 ja false) 5501 = nein ∧
     gewichtErlaubt (inDerEbene 1 nein false) 2001 = nein ∧ gewichtErlaubt (inDerEbene 1 offen false) 2001 = offen ∧
@@ -276,7 +276,7 @@ def rueckstrahler (b : Bauart) : Nat := if b.vonHand then 1 else 2
 def lichtquelleErlaubt (fackelOderOffenesLicht : Bool) : Bool := !fackelOderOffenesLicht
 
 /-- Befund: Die Kutsche darf keine Hupe haben, Glocken am Pferd schon. Sie braucht Bremsen und bei Dunkelheit zwei Lampen; der Handwagen kommt ohne Bremse und mit einer Lampe aus. Fackeln sind nie erlaubt. -/
-theorem ausstattung_beispiele :
+theorem stvo_fuhrwerk_ausstattung :
     warnvorrichtungErlaubt false false = false ∧ warnvorrichtungErlaubt false true = true ∧ warnvorrichtungErlaubt true false = true ∧
     bremsenNoetig .andere = true ∧ bremsenNoetig .zweiraedrigerKarren = false ∧ bremsenNoetig .handwagenOderHandkarren = false ∧ bremsenNoetig .handschlitten = false ∧
     bremshilfeErlaubt .radschuh ja false = ja ∧ bremshilfeErlaubt .radschuh nein true = nein ∧ bremshilfeErlaubt .kette ja false = nein ∧ bremshilfeErlaubt .kette nein true = ja ∧

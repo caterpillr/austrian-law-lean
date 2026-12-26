@@ -33,14 +33,14 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §65“, „StVO §66
 
 ## Befunde
 
-* **Am achten Geburtstag fehlt die Regel** (`mitnahme_beispiele`): Einen Kindersitz braucht, wer noch nicht acht ist; ein besonders gebautes Rad, wer mehr als acht Jahre alt ist. Für den Geburtstag selbst sagt das Gesetz nichts.
+* **Am achten Geburtstag fehlt die Regel** (`stvo_rad_mitnahme`): Einen Kindersitz braucht, wer noch nicht acht ist; ein besonders gebautes Rad, wer mehr als acht Jahre alt ist. Für den Geburtstag selbst sagt das Gesetz nichts.
 * **Lastenrad bis 100 cm darf, breiter nicht** (`radfahranlage_beispiele`): Mit einem Lastenrad von 101 cm Breite ist der Radweg verboten, mit 100 cm erlaubt.
 * **Ein Rad mit 1,71 m Nabenabstand** muss nicht auf den Radweg. Ob es darf, sagt das Gesetz nicht.
 * **Langsam nur, wenn Kraftfahrzeuge fahren** (`ueberfahrt_beispiele`): Sind keine in unmittelbarer Nähe, gelten die 10 km/h an der Radfahrerüberfahrt nicht.
 * **Sonnenschirm und Rucksack** (`gegenstaende_beispiele`, `roller_verbote_beispiele`): Am Rad kommt es darauf an, ob der Gegenstand behindert oder gefährdet. Am E-Scooter ist jede Tasche am Lenkgriff verboten.
 * **Kind ohne Helm: Der Schutz vor Kürzung ist weg** (`helm_mitverschulden`): Bis 30. April 2026 schloss § 68 Abs 6 aus, dass ein fehlender Helm des Kindes als Mitverschulden zählt. Seit 1. Mai 2026 fehlt dieser Satz; nach den Materialien (ErläutRV 411 BlgNR 28. GP) ist
   das beabsichtigt, die Kürzung beurteilen die Gerichte.
-* **E-Bike ohne Helm** (`helm_mitverschulden`): Erwachsene müssen keinen tragen. Bei einem Unfall bekommen sie dennoch weniger Schmerzengeld, wenn der Helm Verletzungen vermieden hätte; beim gewöhnlichen Radfahren nicht.
+* **E-Bike ohne Helm** (`helm_mitverschulden`): Erwachsene müssen keinen tragen. Bei einem Unfall bekommen sie dennoch weniger Schmerzengeld, wenn der Helm Verletzungen vermieden hätte. Beim gewöhnlichen Radfahren hat der OGH das für einen Unfall von 2017 abgelehnt; für heute ist es offen.
 * **Strengerer Alkoholwert am E-Scooter** (`roller_alkohol_beispiele`): Schon genau 0,5 Promille sind zu viel.
 
 ## Auslegung
@@ -48,7 +48,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §65“, „StVO §66
 * **Sonstige Radfahranlagen auf Vorrangstraßen, Schienenstraßen und gegen die Einbahn:** Ob die Ausnahme des § 68 Abs 2 Satz 3 auch für sie gilt oder nur für die Fahrbahn, lässt der Satzbau offen. Ergebnis `offen`.
 * **„Es sei denn“ in § 68 Abs 3a** bezieht das Modell auf beide Pflichten, die Geschwindigkeit und das überraschende Befahren.
 * **„unmittelbar vor … und … überraschend“** versteht das Modell wie bei Fußgängern am Schutzweg: Beides muss zusammenkommen.
-* **Mitverschulden ohne Helm:** Beim Kind seit 1. Mai 2026 und vor dem 1. April 2019 (Fassung nicht geprüft) `offen`. Für das gewöhnliche Radfahren Erwachsener übernimmt das Modell das Nein des OGH auch für heutige Unfälle; der OGH stellt auf das allgemeine Bewusstsein ab, das sich
+* **Mitverschulden ohne Helm:** Beim Kind seit 1. Mai 2026 und vor dem 1. April 2019 (Fassung nicht geprüft) `offen`. Für das gewöhnliche Radfahren Erwachsener ist das Nein des OGH nur für 2017 übernommen, sonst `offen`; er stellt auf das allgemeine Bewusstsein ab, das sich
   ändern kann. E-Biker mit 12 und 13, die seit 1. Mai 2026 einen Helm tragen müssen, und ältere Jugendliche rechnet das Modell hier nicht.
 * **Helm bei Zwölf- und Dreizehnjährigen am E-Bike:** Sie müssen ihn tragen. Ob auch die Begleitperson dafür sorgen muss, ist `offen`: Abs 6 letzter Satz spricht vom „Kind“, Satz 1 von Personen unter 14, Satz 2 von Kindern unter 12.
 * **0,5 Promille oder 0,25 mg/l:** Das Modell sieht darin zwei Messarten. Widersprechen sie einander, ist das Ergebnis `offen`.
@@ -78,7 +78,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §65“, „StVO §66
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 65, 66, 68, 68a, 69 StVO | `radfahranlage_beispiele`, `nebeneinander_beispiele`, `ueberfahrt_beispiele`, `mitnahme_beispiele`, `helm_mitverschulden`, `roller_verbote_beispiele`, `roller_alkohol_beispiele`
+-- Modultabelle: §§ 65, 66, 68, 68a, 69 StVO | `radfahranlage_beispiele`, `stvo_rad_verhalten`, `nebeneinander_beispiele`, `stvo_rad_verband`, `ueberfahrt_beispiele`, `abstellen_beispiele`, `gegenstaende_beispiele`, `stvo_rad_mitnahme`, `helm_begleitung_beispiele`, `helm_mitverschulden`, `roller_verbote_beispiele`, `roller_alkohol_beispiele`, `rollerausruestung_beispiele`, `moped_beispiele`
 
 namespace AustrianLawLean.StVO.Radverkehr
 
@@ -164,7 +164,7 @@ def Verhalten.verboten : Verhalten → Wertung
   | .telefonieren frei => ofBool (!frei)
 
 /-- Befund: Telefonieren ist nur mit Freisprecheinrichtung erlaubt, freihändig fahren nie. -/
-theorem verhalten_beispiele :
+theorem stvo_rad_verhalten :
     Verhalten.verboten .gehsteigDerLaengeNach = ja ∧ Verhalten.verboten .fussgaengerGefaehrden = ja ∧ Verhalten.verboten .freihaendig = ja ∧ Verhalten.verboten .fuesseWeg = ja ∧
     Verhalten.verboten .ziehenLassen = ja ∧ Verhalten.verboten .anderesFahrzeugMitfuehren = ja ∧ Verhalten.verboten (.nichtVerkehrsgemaess ja) = ja ∧ Verhalten.verboten (.nichtVerkehrsgemaess offen) = offen ∧
     Verhalten.verboten (.telefonieren false) = ja ∧ Verhalten.verboten (.telefonieren true) = nein := by
@@ -264,7 +264,7 @@ def Verband.richtig (v : Verband) : Wertung :=
   und (ofBool (v.vorrangBeachtet && v.handzeichen && v.warnwestenErsterUndLetzter)) (oder (nicht v.absteigenErforderlich) (ofBool v.abgestiegen))
 
 /-- Befund: Ab zehn Personen darf die Gruppe geschlossen queren, wenn Vorrang, Handzeichen und Warnwesten stimmen. -/
-theorem verband_beispiele :
+theorem stvo_rad_verband :
     verbandQuerenLassen 10 = true ∧ verbandQuerenLassen 9 = false ∧
     Verband.richtig ⟨true, true, nein, false, true⟩ = ja ∧ Verband.richtig ⟨false, true, nein, false, true⟩ = nein ∧ Verband.richtig ⟨true, false, nein, false, true⟩ = nein ∧
     Verband.richtig ⟨true, true, nein, false, false⟩ = nein ∧ Verband.richtig ⟨true, true, ja, false, true⟩ = nein ∧ Verband.richtig ⟨true, true, ja, true, true⟩ = ja ∧
@@ -348,7 +348,7 @@ def mitnahmeErlaubt (lenkerAlter mitfahrerAlter : Nat) (achterGeburtstag kinders
      else ofBool radFuerMehrere)
 
 /-- Befund: Mit sieben braucht das Kind einen Kindersitz, mit neun ein Rad für mehrere Personen. Am achten Geburtstag selbst fehlt eine Regel. Wer 15 ist, darf niemanden mitnehmen. -/
-theorem mitnahme_beispiele :
+theorem stvo_rad_mitnahme :
     mitnahmeErlaubt 16 7 false true false = ja ∧ mitnahmeErlaubt 16 7 false false true = nein ∧ mitnahmeErlaubt 16 8 true true false = offen ∧ mitnahmeErlaubt 16 8 true false true = offen ∧
     mitnahmeErlaubt 16 8 true true true = ja ∧ mitnahmeErlaubt 16 8 false true false = nein ∧ mitnahmeErlaubt 16 8 false false true = ja ∧ mitnahmeErlaubt 16 9 false true false = nein ∧
     mitnahmeErlaubt 16 9 true false true = ja ∧ mitnahmeErlaubt 15 7 false true true = nein ∧ mitnahmeErlaubt 16 7 true false false = nein := by
@@ -395,15 +395,15 @@ inductive OhneHelm where
   deriving DecidableEq, Repr
 
 /-- § 68 Abs 6, § 1304 ABGB: Trägt der Verletzte ein Mitverschulden, weil er keinen Helm trug? Beim Kind schloss § 68 Abs 6 das bis 30. April 2026 aus (geprüft ab 1. April 2019); seither entscheiden die Gerichte. Erwachsene müssen keinen Helm tragen; der OGH
-    bejaht ein Mitverschulden trotzdem am E-Bike (jedenfalls ab 2023) und beim sportlichen Fahren (Unfall 2008), beim gewöhnlichen Fahren verneint er es (Unfall 2017). Frühere Unfälle bleiben `offen`. -/
+    bejaht ein Mitverschulden trotzdem am E-Bike (jedenfalls ab 2023) und beim sportlichen Fahren (Unfall 2008). Beim gewöhnlichen Fahren verneinte er es für einen Unfall von 2017. Es kommt auf das allgemeine Bewusstsein zur Unfallzeit an; andere Zeiten bleiben daher `offen`. -/
 def helmMitverschulden (o : OhneHelm) (unfalltag : Datum) : Wertung :=
   match o with
   | .kind => if (⟨2019, 4, 1⟩ : Datum).le unfalltag && unfalltag.le ⟨2026, 4, 30⟩ then nein else offen
   | .erwachsenerEBike => if (⟨2023, 1, 1⟩ : Datum).le unfalltag then ja else offen
   | .erwachsenerSportlich => if (⟨2008, 1, 1⟩ : Datum).le unfalltag then ja else offen
-  | .erwachsenerGewoehnlich => nein
+  | .erwachsenerGewoehnlich => if unfalltag.jahr = 2017 then nein else offen
 
-/-- OGH 2 Ob 15/25g: Wie viel Schmerzengeld bleibt? Gekürzt wird nur der Teil für Folgen, die der Helm vermieden hätte (`vermeidbar`), um den Anteil des Mitverschuldens in Prozent. Alle Beträge in Cent; Bruchteile eines Cents bleiben beim Verletzten.
+/-- OGH 2 Ob 15/25g: Wie viel Schmerzengeld bleibt? `gesamt` ist das Schmerzengeld nach Abzug eines allfälligen Mitverschuldens am Unfall selbst; erst danach folgt dieser Schritt. Gekürzt wird nur der Teil für Folgen, die der Helm vermieden hätte (`vermeidbar`), um den Anteil des Mitverschuldens in Prozent. Alle Beträge in Cent; Bruchteile eines Cents bleiben beim Verletzten.
     Anderer Schadenersatz wird wegen des Helms nicht gekürzt. -/
 def schmerzengeldOhneHelm (gesamt vermeidbar anteilProzent : Nat) : Nat := gesamt - min gesamt vermeidbar * min 100 anteilProzent / 100
 
@@ -411,7 +411,7 @@ def schmerzengeldOhneHelm (gesamt vermeidbar anteilProzent : Nat) : Nat := gesam
 theorem helm_mitverschulden :
     helmMitverschulden .kind ⟨2026, 4, 30⟩ = nein ∧ helmMitverschulden .kind ⟨2026, 5, 1⟩ = offen ∧ helmMitverschulden .kind ⟨2019, 4, 1⟩ = nein ∧ helmMitverschulden .kind ⟨2019, 3, 31⟩ = offen ∧
     helmMitverschulden .erwachsenerEBike ⟨2023, 1, 1⟩ = ja ∧ helmMitverschulden .erwachsenerEBike ⟨2022, 12, 31⟩ = offen ∧ helmMitverschulden .erwachsenerSportlich ⟨2008, 1, 1⟩ = ja ∧ helmMitverschulden .erwachsenerSportlich ⟨2007, 12, 31⟩ = offen ∧
-    helmMitverschulden .erwachsenerGewoehnlich ⟨2026, 12, 26⟩ = nein ∧
+    helmMitverschulden .erwachsenerGewoehnlich ⟨2017, 1, 1⟩ = nein ∧ helmMitverschulden .erwachsenerGewoehnlich ⟨2017, 12, 31⟩ = nein ∧ helmMitverschulden .erwachsenerGewoehnlich ⟨2016, 12, 31⟩ = offen ∧ helmMitverschulden .erwachsenerGewoehnlich ⟨2018, 1, 1⟩ = offen ∧
     schmerzengeldOhneHelm 1500000 300000 20 = 1440000 ∧ schmerzengeldOhneHelm 1500000 0 20 = 1500000 ∧ schmerzengeldOhneHelm 1000 2000 50 = 500 ∧ schmerzengeldOhneHelm 1000 1000 200 = 0 ∧ schmerzengeldOhneHelm 1000 500 200 = 500 ∧ schmerzengeldOhneHelm 1000 3 50 = 999 := by
   decide
 
