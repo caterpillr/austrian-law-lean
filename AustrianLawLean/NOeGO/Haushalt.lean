@@ -21,7 +21,9 @@ Die Bestimmungen (Dokumentnummern `LNO…`):
   zwei Fassungen des § 79: eine ohne Abs 1a (ab 1. Jänner 2027) und die mit Abs 1a (`LNO40085260`).
 * **§ 69d Abs 2** (`LNO40085246`): „Fremdwährungsfinanzierungen sind unzulässig.“
 * **§ 73 Abs 6 und § 83 Abs 6:** „Für die Dauer außergewöhnlicher Verhältnisse (§ 44 Abs. 4) kann von der Frist zur Vorlage an den
-  Gemeinderat abgewichen werden.“ Das Modell kennt diese Ausnahme nicht.
+  Gemeinderat abgewichen werden.“ Ob solche Verhältnisse vorliegen, ist Eingabe (`aussergewoehnlich`); liegen sie vor und ist
+  die Frist um, ist die Antwort `offen`, denn wie weit abgewichen werden darf, sagt der Satz nicht. § 84 kennt keine solche
+  Ausnahme.
 * **§ 83 Abs 5** (`LNO40085264`): Der Entwurf des Rechnungsabschlusses ist „vor der Vorlage an den Gemeinderat, die spätestens
   drei Monate nach Ablauf des Finanzjahres zu erfolgen hat, zwei Wochen hindurch im Gemeindeamt zur öffentlichen Einsicht
   aufzulegen“.
@@ -57,15 +59,22 @@ Abs 4 Z 1 NÖ GO geforderte Nachweis wurde damit jedenfalls nicht erbracht.« Ab
 (VwGH 18. November 1975, 0540/75, `ECLI:AT:VWGH:1975:1975000540.X01`: gegen die Versagung kann nur die Gemeinde beschweren,
 nicht der Vertragspartner; alte Fassung).
 
+## COVID-19
+
+LGBl. Nr. 34/2020 hat §§ 73 Abs 6 und 83 Abs 6 eingefügt; sie gelten unbefristet. Die COVID-Gesetze LGBl. Nr. 107/2020 und
+35/2021 ändern an den gerechneten Fristen nichts.
+
 ## Lesarten
 
 * **Gilt § 79 Abs 1a ab 2027 noch?** Abs 1a nennt Sätze bis 2030 und ab dann, § 126 Abs 6 lässt Abs 1a aber mit Ablauf des
   31. Dezember 2026 außer Kraft treten. Entweder ist Abs 6 durch die spätere Neufassung überholt, oder ab 2027 gelten nur die
-  10 % des Abs 1. Das Modell entscheidet das nicht: Ab dem Finanzjahr 2027 antwortet `kassenkreditZulaessig` nur dort mit
+  10 % des Abs 1. Das Modell entscheidet das nicht: Ab dem Finanzjahr 2027 antwortet `kassenkreditGrenzeEingehalten` nur dort mit
   Ja oder Nein, wo beide Lesarten übereinstimmen. Auch das ausdrückliche Verbot für Investitionen steht nur in Abs 1a; ohne
   Abs 1a ist es im Modell `offen`, nicht erlaubt.
 * **Die Maßnahme, die die 10 % überschreitet** (Anwendung): „jede weitere Maßnahme“ kann erst die nach dem Überschreiten
   meinen oder schon die, mit der die Summe die 10 % übersteigt. Das Modell gibt dafür `offen`.
+* **Entscheidung und Fiktion (§ 90 Abs 7).** Nur eine Entscheidung innerhalb der Frist hindert die Fiktion. Eine spätere
+  nimmt die schon erteilte Genehmigung nicht weg; am letzten Tag einer Frist an einem freien Tag bleibt es `offen`.
 * **Befreite Maßnahmen** nach Abs 4 zählen nicht zur Summe (Abs 2 letzter Satz); der Aufrufer gibt nur die übrigen an.
   Grundstücke (Z 1) zählen ebenfalls nicht dazu, denn Abs 2 nennt nur Z 2 und 3.
 * **Fristen an freien Tagen** wie in `GemeindeOrdnung/Sitzungsfristen.lean`.
@@ -76,7 +85,7 @@ nicht der Vertragspartner; alte Fassung).
   14 %, für 2029 12 %, ab 2030 10 % (`prozent_fallend`). Der Gemeinderat kann nur einen niedrigeren Satz festlegen
   (`gemeinderat_senkt_nur`).
 * **Widerspruch ab 2027 (mutmaßlicher Fehler im Text).** § 126 Abs 6 setzt Abs 1a mit Ende 2026 außer Kraft, obwohl Abs 1a
-  Sätze für die Jahre danach nennt. Zwischen 10 % und dem Satz des Abs 1a ist ein Kassenkredit ab 2027 daher `offen`; bis
+  Sätze für die Jahre danach nennt (LGBl. Nr. 10/2026 hat Abs 1a ersetzt und Abs 6 aus LGBl. Nr. 18/2021 stehen lassen). Zwischen 10 % und dem Satz des Abs 1a ist ein Kassenkredit ab 2027 daher `offen`; bis
   10 % ist er in Euro, nicht für Investitionen und ohne niedrigeren Satz des Gemeinderats jedenfalls zulässig
   (`bis_zehn_prozent_sicher`).
 * **Nach Erreichen der 10 % hilft keine kleine Maßnahme mehr (`ueber_zehn_immer`).** Jedes weitere Darlehen braucht dann die
@@ -114,11 +123,17 @@ def beginnKassen : Datum := ⟨2025, 1, 1⟩
 
 /-- § 73 Abs 1: Entwurf spätestens sechs Wochen (42 Tage) vor dem 1. Jänner des Finanzjahres `jahr`. -/
 def entwurfRechtzeitig (jahr : Nat) (erstellt stichtag : Datum) : Option Wertung :=
-  seit beginn2026 stichtag (vorDemTagRueckwaerts ⟨jahr, 1, 1⟩ erstellt 42)
+  if jahr < 2027 then none
+  else seit beginn2026 stichtag (vorDemTagRueckwaerts ⟨jahr, 1, 1⟩ erstellt 42)
 
-/-- § 73 Abs 2: Vorlage an den Gemeinderat mindestens zwei Wochen (14 Tage) vor Beginn des Finanzjahres. -/
-def vorlageRechtzeitig (jahr : Nat) (vorgelegt stichtag : Datum) : Option Wertung :=
-  seit beginn2026 stichtag (vorDemTagRueckwaerts ⟨jahr, 1, 1⟩ vorgelegt 14)
+/-- § 73 Abs 2 und 6: Vorlage an den Gemeinderat mindestens zwei Wochen (14 Tage) vor Beginn des Finanzjahres.
+`aussergewoehnlich`: außergewöhnliche Verhältnisse nach § 44 Abs 4. `none` auch für Finanzjahre vor 2027 (deren Frist lag vor
+dem Geltungsbeginn). -/
+def vorlageRechtzeitig (jahr : Nat) (vorgelegt : Datum) (aussergewoehnlich : Wertung) (stichtag : Datum) : Option Wertung :=
+  if jahr < 2027 then none
+  else
+    let r := vorDemTagRueckwaerts ⟨jahr, 1, 1⟩ vorgelegt 14
+    seit beginn2026 stichtag (Wertung.oder r (Wertung.und aussergewoehnlich .offen))
 
 /-- § 73 Abs 1: Auflage „durch zwei Wochen“ (Rechenhilfe ohne Stichtag). -/
 def auflageReicht (tage : Nat) : Bool := decide (14 ≤ tage)
@@ -139,10 +154,11 @@ def geltenderProzent (gesetzlich : Nat) (gemeinderat : Option Nat) : Nat :=
   | some g => min g gesetzlich
   | none => gesetzlich
 
-/-- § 79: Ist ein Stand an Kassenkrediten von `betrag` Cent zulässig, bei Erträgen des Ergebnisvoranschlags von `ertraege` Cent?
+/-- § 79: Hält ein Stand an Kassenkrediten von `betrag` Cent die Höchstgrenze ein (nicht: ist er zulässig; Zweck und Rückzahlung
+prüft die Funktion nicht), bei Erträgen des Ergebnisvoranschlags von `ertraege` Cent?
 § 69d Abs 2: in Fremdwährung nie (vor dem 27. Jänner 2026: ältere Fassung nicht gelesen, `offen`).
 Ab 2027 werden beide Lesarten zu § 126 Abs 6 gerechnet (mit Abs 1a; nur die 10 % des Abs 1); wo sie abweichen: `offen`. -/
-def kassenkreditZulaessig (betrag ertraege : Nat) (gemeinderat : Option Nat) (fuerInvestition fremdwaehrung : Bool) (jahr : Nat)
+def kassenkreditGrenzeEingehalten (betrag ertraege : Nat) (gemeinderat : Option Nat) (fuerInvestition fremdwaehrung : Bool) (jahr : Nat)
     (stichtag : Datum) : Option Wertung :=
   match kassenkreditProzent jahr with
   | none => none
@@ -174,8 +190,8 @@ theorem gemeinderat_senkt_nur (p : Nat) (g : Option Nat) : geltenderProzent p g 
 
 /-- Für Investitionen bejaht das Modell einen Kassenkredit in keinem Jahr. -/
 theorem nie_fuer_investition (b e : Nat) (g : Option Nat) (w : Bool) (j : Nat) (s : Datum) :
-    kassenkreditZulaessig b e g true w j s ≠ some .ja := by
-  unfold kassenkreditZulaessig seit
+    kassenkreditGrenzeEingehalten b e g true w j s ≠ some .ja := by
+  unfold kassenkreditGrenzeEingehalten seit
   split
   · simp
   · split
@@ -187,7 +203,7 @@ theorem nie_fuer_investition (b e : Nat) (g : Option Nat) (w : Bool) (j : Nat) (
 /-- Bis 10 % (ohne niedrigeren Satz des Gemeinderates, nicht für Investitionen) ist der Kassenkredit in jedem Jahr ab 2025
 zulässig, unter beiden Lesarten. -/
 theorem bis_zehn_prozent_sicher (b e j : Nat) (s : Datum) (hj : 2025 ≤ j) (hb : imAnteil b e 10 100 = true)
-    (hs : Datum.le beginnKassen s = true) : kassenkreditZulaessig b e none false false j s = some .ja := by
+    (hs : Datum.le beginnKassen s = true) : kassenkreditGrenzeEingehalten b e none false false j s = some .ja := by
   have hp : ∃ p, kassenkreditProzent j = some p ∧ 10 ≤ p := by
     unfold kassenkreditProzent
     repeat' split
@@ -197,43 +213,56 @@ theorem bis_zehn_prozent_sicher (b e j : Nat) (s : Datum) (hj : 2025 ≤ j) (hb 
     unfold imAnteil at *
     rw [decide_eq_true_eq] at *
     exact Nat.le_trans hb (Nat.mul_le_mul_left e h10)
-  unfold kassenkreditZulaessig seit
+  unfold kassenkreditGrenzeEingehalten seit
   simp only [hp, geltenderProzent, h1, hb, Bool.not_false, Bool.and_self, ite_eq_left hs]
   simp [Wertung.ofBool]
 
 /-- Beispiel: 2026 sind 16 % möglich, ein Cent mehr nicht; 2027 ist alles über 10 % bis 16 % offen; 2030 sind es 10 %. -/
-example : kassenkreditZulaessig 1600 10000 none false false 2026 ⟨2026, 3, 1⟩ = some .ja ∧
-    kassenkreditZulaessig 1601 10000 none false false 2026 ⟨2026, 3, 1⟩ = some .nein ∧
-    kassenkreditZulaessig 1000 10000 none false false 2027 ⟨2027, 3, 1⟩ = some .ja ∧
-    kassenkreditZulaessig 1001 10000 none false false 2027 ⟨2027, 3, 1⟩ = some .offen ∧
-    kassenkreditZulaessig 1600 10000 none false false 2027 ⟨2027, 3, 1⟩ = some .offen ∧
-    kassenkreditZulaessig 1601 10000 none false false 2027 ⟨2027, 3, 1⟩ = some .nein ∧
-    kassenkreditZulaessig 100 10000 none true false 2027 ⟨2027, 3, 1⟩ = some .offen ∧
-    kassenkreditZulaessig 100 10000 none true false 2026 ⟨2026, 3, 1⟩ = some .nein ∧
-    kassenkreditZulaessig 1001 10000 none false false 2030 ⟨2030, 3, 1⟩ = some .nein ∧
-    kassenkreditZulaessig 1600 10000 (some 15) false false 2026 ⟨2026, 3, 1⟩ = some .nein ∧
-    kassenkreditZulaessig 1600 10000 none false false 2024 ⟨2026, 3, 1⟩ = none ∧
-    kassenkreditZulaessig 1600 10000 none false false 2026 ⟨2024, 12, 31⟩ = none ∧
-    kassenkreditZulaessig 100 10000 none false true 2026 ⟨2026, 3, 1⟩ = some .nein := by decide +kernel
+example : kassenkreditGrenzeEingehalten 1600 10000 none false false 2026 ⟨2026, 3, 1⟩ = some .ja ∧
+    kassenkreditGrenzeEingehalten 1601 10000 none false false 2026 ⟨2026, 3, 1⟩ = some .nein ∧
+    kassenkreditGrenzeEingehalten 1000 10000 none false false 2027 ⟨2027, 3, 1⟩ = some .ja ∧
+    kassenkreditGrenzeEingehalten 1001 10000 none false false 2027 ⟨2027, 3, 1⟩ = some .offen ∧
+    kassenkreditGrenzeEingehalten 1600 10000 none false false 2027 ⟨2027, 3, 1⟩ = some .offen ∧
+    kassenkreditGrenzeEingehalten 1601 10000 none false false 2027 ⟨2027, 3, 1⟩ = some .nein ∧
+    kassenkreditGrenzeEingehalten 100 10000 none true false 2027 ⟨2027, 3, 1⟩ = some .offen ∧
+    kassenkreditGrenzeEingehalten 100 10000 none true false 2026 ⟨2026, 3, 1⟩ = some .nein ∧
+    kassenkreditGrenzeEingehalten 1001 10000 none false false 2030 ⟨2030, 3, 1⟩ = some .nein ∧
+    kassenkreditGrenzeEingehalten 1600 10000 (some 15) false false 2026 ⟨2026, 3, 1⟩ = some .nein ∧
+    kassenkreditGrenzeEingehalten 1600 10000 none false false 2024 ⟨2026, 3, 1⟩ = none ∧
+    kassenkreditGrenzeEingehalten 1600 10000 none false false 2026 ⟨2024, 12, 31⟩ = none ∧
+    kassenkreditGrenzeEingehalten 100 10000 none false true 2026 ⟨2026, 3, 1⟩ = some .nein := by decide +kernel
 
 example : kassenkreditProzent 2027 = some 16 ∧ kassenkreditProzent 2028 = some 14 ∧ kassenkreditProzent 2029 = some 12 ∧
     kassenkreditProzent 2030 = some 10 := by decide
 
 /-! ## §§ 83, 84: Rechnungsabschluss -/
 
-/-- § 83 Abs 5: Vorlage an den Gemeinderat spätestens drei Monate nach Ablauf des Finanzjahres `jahr`. -/
-def abschlussAnGemeinderat (jahr : Nat) (tag stichtag : Datum) : Option Wertung :=
-  seit beginn2026 stichtag (binnenMonaten ⟨jahr, 12, 31⟩ tag 3)
+/-- § 83 Abs 5 und 6: Vorlage an den Gemeinderat spätestens drei Monate nach Ablauf des Finanzjahres `jahr`.
+`aussergewoehnlich`: außergewöhnliche Verhältnisse nach § 44 Abs 4. `none`: Jahr vor 2025 oder Vorlage vor dem 31. Dezember
+des Jahres. -/
+def abschlussAnGemeinderat (jahr : Nat) (tag : Datum) (aussergewoehnlich : Wertung) (stichtag : Datum) : Option Wertung :=
+  if jahr < 2025 || Datum.lt tag ⟨jahr, 12, 31⟩ then none
+  else seit beginn2026 stichtag
+    (Wertung.oder (binnenMonaten ⟨jahr, 12, 31⟩ tag 3) (Wertung.und aussergewoehnlich .offen))
 
-/-- § 84: der Aufsichtsbehörde spätestens vier Monate nach Ablauf des Finanzjahres. -/
+/-- § 84: der Aufsichtsbehörde spätestens vier Monate nach Ablauf des Finanzjahres. `none`: Jahr vor 2025 oder Vorlage vor dem
+31. Dezember des Jahres. -/
 def abschlussAnAufsicht (jahr : Nat) (tag stichtag : Datum) : Option Wertung :=
-  seit beginn2026 stichtag (binnenMonaten ⟨jahr, 12, 31⟩ tag 4)
+  if jahr < 2025 || Datum.lt tag ⟨jahr, 12, 31⟩ then none
+  else seit beginn2026 stichtag (binnenMonaten ⟨jahr, 12, 31⟩ tag 4)
 
-/-- Beispiel: Für 2026 ist der 31. März 2027 rechtzeitig, der 1. April 2027 nicht; die Aufsicht hat bis 30. April 2027. -/
-example : abschlussAnGemeinderat 2026 ⟨2027, 3, 31⟩ ⟨2027, 1, 1⟩ = some .ja ∧
-    abschlussAnGemeinderat 2026 ⟨2027, 4, 1⟩ ⟨2027, 1, 1⟩ = some .nein ∧
+/-- Beispiel: Für 2026 ist der 31. März 2027 rechtzeitig, der 1. April 2027 nicht (außer bei außergewöhnlichen Verhältnissen:
+dann `offen`); die Aufsicht hat bis 30. April 2027. -/
+example : abschlussAnGemeinderat 2026 ⟨2027, 3, 31⟩ .nein ⟨2027, 1, 1⟩ = some .ja ∧
+    abschlussAnGemeinderat 2026 ⟨2027, 4, 1⟩ .nein ⟨2027, 1, 1⟩ = some .nein ∧
+    abschlussAnGemeinderat 2026 ⟨2027, 4, 1⟩ .ja ⟨2027, 1, 1⟩ = some .offen ∧
+    abschlussAnGemeinderat 2026 ⟨2027, 3, 31⟩ .ja ⟨2027, 1, 1⟩ = some .ja ∧
+    abschlussAnGemeinderat 2026 ⟨2026, 12, 30⟩ .nein ⟨2027, 1, 1⟩ = none ∧
+    abschlussAnGemeinderat 2024 ⟨2026, 3, 1⟩ .nein ⟨2027, 1, 1⟩ = none ∧
     abschlussAnAufsicht 2026 ⟨2027, 4, 30⟩ ⟨2027, 1, 1⟩ = some .ja ∧
-    abschlussAnAufsicht 2026 ⟨2027, 5, 3⟩ ⟨2027, 1, 1⟩ = some .nein := by decide +kernel
+    abschlussAnAufsicht 2026 ⟨2027, 5, 3⟩ ⟨2027, 1, 1⟩ = some .nein ∧
+    abschlussAnAufsicht 2026 ⟨2026, 12, 30⟩ ⟨2027, 1, 1⟩ = none ∧
+    abschlussAnAufsicht 2025 ⟨2025, 12, 31⟩ ⟨2027, 1, 1⟩ = some .ja := by decide +kernel
 
 /-! ## § 90: Genehmigung der Landesregierung -/
 
@@ -326,36 +355,78 @@ inductive Gehoer where
   | ohneUnterlagen
   | unterlagenAngefordert (fristbeginn : Option Datum)
 
-/-- § 90 Abs 7: Gilt die Genehmigung am Tag `tag` als erteilt, weil die Landesregierung nicht entschieden hat? -/
-def alsErteilt (einlangen tag : Datum) (entschieden : Bool) (gehoer : Gehoer) (stichtag : Datum) : Option Wertung :=
-  seit beginn2026 stichtag
-    (if entschieden then .nein
-     else match gehoer with
-       | .keines => Wertung.nicht (binnenMonaten einlangen tag 3)
-       | .ohneUnterlagen => Wertung.nicht (binnenMonaten einlangen tag 6)
-       | .unterlagenAngefordert none => .nein
-       | .unterlagenAngefordert (some b) => if Datum.lt tag b then .nein else Wertung.nicht (binnenMonaten b tag 3))
+/-- Beginn und Länge der Entscheidungsfrist in Monaten; `none`: Sie läuft noch nicht. -/
+def entscheidungsfrist (einlangen : Datum) : Gehoer → Option (Datum × Nat)
+  | .keines => some (einlangen, 3)
+  | .ohneUnterlagen => some (einlangen, 6)
+  | .unterlagenAngefordert none => none
+  | .unterlagenAngefordert (some b) => some (b, 3)
 
-/-- Nach einer Entscheidung der Landesregierung gibt es keine Fiktion. -/
-theorem entschieden_keine_fiktion (e t s : Datum) (g : Gehoer) : alsErteilt e t true g s ≠ some .ja := by
+/-- Angaben, die es nicht geben kann: Frage, Entscheidung oder Stellungnahme vor dem Einlangen. -/
+def fiktionsangabenUnmoeglich (einlangen tag : Datum) (entschiedenAm : Option Datum) (gehoer : Gehoer) : Bool :=
+  Datum.lt tag einlangen || entschiedenAm.any (Datum.lt · einlangen) ||
+    match gehoer with
+    | .unterlagenAngefordert (some b) => Datum.lt b einlangen
+    | _ => false
+
+/-- § 90 Abs 7: Gilt die Genehmigung am Tag `tag` als erteilt, weil die Landesregierung nicht rechtzeitig entschieden hat?
+`entschiedenAm`: Tag ihrer Entscheidung, `none`: keine. Eine Entscheidung nach Ende der Frist nimmt die Fiktion nicht weg. `none`:
+Stichtag vor dem 27. Jänner 2026 oder unmögliche Angaben. -/
+def alsErteilt (einlangen tag : Datum) (entschiedenAm : Option Datum) (gehoer : Gehoer) (stichtag : Datum) : Option Wertung :=
+  if fiktionsangabenUnmoeglich einlangen tag entschiedenAm gehoer then none
+  else seit beginn2026 stichtag
+    (match entscheidungsfrist einlangen gehoer with
+     | none => .nein
+     | some (b, n) =>
+       let abgelaufen := if Datum.lt tag b then .nein else Wertung.nicht (binnenMonaten b tag n)
+       match entschiedenAm with
+       | none => abgelaufen
+       | some d =>
+         Wertung.und abgelaufen (Wertung.nicht (if Datum.lt d b then .ja else binnenMonaten b d n)))
+
+/-- Nach einer rechtzeitigen Entscheidung der Landesregierung gibt es keine Fiktion. -/
+theorem rechtzeitig_entschieden_keine_fiktion (e t d s : Datum) (h : binnenMonaten e d 3 = .ja) :
+    alsErteilt e t (some d) .keines s ≠ some .ja := by
+  have hr : (if Datum.lt d e then Wertung.ja else binnenMonaten e d 3) = .ja := by
+    split <;> simp [h]
+  have key : ∀ x : Wertung, Wertung.und x (Wertung.nicht .ja) = .nein := by
+    intro x; cases x <;> rfl
   unfold alsErteilt seit
-  split <;> simp
+  split
+  · simp
+  · split
+    · simp only [entscheidungsfrist, hr, key]
+      simp
+    · simp
 
 /-- Solange die Stellungnahme zu angeforderten Unterlagen fehlt, gibt es keine Fiktion. -/
-theorem ohne_stellungnahme_keine_fiktion (e t s : Datum) (d : Bool) :
+theorem ohne_stellungnahme_keine_fiktion (e t s : Datum) (d : Option Datum) :
     alsErteilt e t d (.unterlagenAngefordert none) s ≠ some .ja := by
   unfold alsErteilt seit
   split
-  · cases d <;> simp
   · simp
+  · split <;> simp [entscheidungsfrist]
 
-/-- Beispiel: Antrag am 1. Februar 2027: am 30. April noch nicht, am 4. Mai erteilt; mit Parteiengehör oder angeforderten
-Unterlagen erst später. -/
-example : alsErteilt ⟨2027, 2, 1⟩ ⟨2027, 4, 30⟩ false .keines ⟨2027, 2, 1⟩ = some .nein ∧
-    alsErteilt ⟨2027, 2, 1⟩ ⟨2027, 5, 4⟩ false .keines ⟨2027, 2, 1⟩ = some .ja ∧
-    alsErteilt ⟨2027, 2, 1⟩ ⟨2027, 5, 4⟩ false .ohneUnterlagen ⟨2027, 2, 1⟩ = some .nein ∧
-    alsErteilt ⟨2027, 2, 1⟩ ⟨2027, 5, 4⟩ false (.unterlagenAngefordert none) ⟨2027, 2, 1⟩ = some .nein ∧
-    alsErteilt ⟨2027, 2, 1⟩ ⟨2027, 9, 2⟩ false (.unterlagenAngefordert (some ⟨2027, 6, 1⟩)) ⟨2027, 2, 1⟩ = some .ja := by
+/-- Beispiel: Antrag am 1. März 2027, drei Monate bis Dienstag, 1. Juni. Eine Entscheidung an diesem Tag hindert die Fiktion,
+eine am Tag danach nicht. -/
+example : alsErteilt ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ none .keines ⟨2027, 3, 1⟩ = some .nein ∧
+    alsErteilt ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ none .keines ⟨2027, 3, 1⟩ = some .ja ∧
+    alsErteilt ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ (some ⟨2027, 6, 1⟩) .keines ⟨2027, 3, 1⟩ = some .nein ∧
+    alsErteilt ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ (some ⟨2027, 6, 2⟩) .keines ⟨2027, 3, 1⟩ = some .ja ∧
+    alsErteilt ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ (some ⟨2027, 4, 1⟩) (.unterlagenAngefordert (some ⟨2027, 5, 1⟩)) ⟨2027, 3, 1⟩
+      = some .nein ∧
+    alsErteilt ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ none .keines ⟨2027, 3, 1⟩ = none ∧
+    alsErteilt ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ (some ⟨2027, 2, 28⟩) .keines ⟨2027, 3, 1⟩ = none ∧
+    alsErteilt ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ none (.unterlagenAngefordert (some ⟨2027, 2, 28⟩)) ⟨2027, 3, 1⟩ = none ∧
+    alsErteilt ⟨2027, 3, 1⟩ ⟨2027, 9, 2⟩ none .ohneUnterlagen ⟨2027, 3, 1⟩ = some .ja ∧
+    alsErteilt ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ none .ohneUnterlagen ⟨2027, 3, 1⟩ = some .nein ∧
+    alsErteilt ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ none (.unterlagenAngefordert none) ⟨2027, 3, 1⟩ = some .nein ∧
+    alsErteilt ⟨2027, 3, 1⟩ ⟨2027, 9, 2⟩ none (.unterlagenAngefordert (some ⟨2027, 6, 1⟩)) ⟨2027, 3, 1⟩ = some .ja ∧
+    alsErteilt ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ none .keines ⟨2026, 1, 26⟩ = none := by
+  decide +kernel
+
+/-- Vor dem Einlangen der Stellungnahme gibt es keine Fiktion, auch nicht offen. -/
+example : alsErteilt ⟨2027, 3, 1⟩ ⟨2027, 4, 30⟩ none (.unterlagenAngefordert (some ⟨2027, 5, 1⟩)) ⟨2027, 3, 1⟩ = some .nein := by
   decide +kernel
 
 /-! ## §§ 73 Abs 1 und 2 an einem Jahr -/
@@ -363,8 +434,12 @@ example : alsErteilt ⟨2027, 2, 1⟩ ⟨2027, 4, 30⟩ false .keines ⟨2027, 2
 /-- Beispiel: für 2027 ist der Entwurf bis 20. November 2026 zu erstellen und bis 18. Dezember 2026 vorzulegen. -/
 example : entwurfRechtzeitig 2027 ⟨2026, 11, 20⟩ ⟨2026, 11, 1⟩ = some .ja ∧
     entwurfRechtzeitig 2027 ⟨2026, 11, 21⟩ ⟨2026, 11, 1⟩ = some .nein ∧
-    vorlageRechtzeitig 2027 ⟨2026, 12, 18⟩ ⟨2026, 11, 1⟩ = some .ja ∧
-    vorlageRechtzeitig 2027 ⟨2026, 12, 19⟩ ⟨2026, 11, 1⟩ = some .nein ∧
+    entwurfRechtzeitig 2026 ⟨2025, 11, 19⟩ ⟨2026, 3, 1⟩ = none ∧
+    vorlageRechtzeitig 2027 ⟨2026, 12, 18⟩ .nein ⟨2026, 11, 1⟩ = some .ja ∧
+    vorlageRechtzeitig 2027 ⟨2026, 12, 19⟩ .nein ⟨2026, 11, 1⟩ = some .nein ∧
+    vorlageRechtzeitig 2027 ⟨2026, 12, 19⟩ .ja ⟨2026, 11, 1⟩ = some .offen ∧
+    vorlageRechtzeitig 2027 ⟨2026, 12, 19⟩ .offen ⟨2026, 11, 1⟩ = some .offen ∧
+    vorlageRechtzeitig 2026 ⟨2025, 12, 1⟩ .nein ⟨2026, 3, 1⟩ = none ∧
     auflageReicht 14 = true ∧ auflageReicht 13 = false := by decide +kernel
 
 end AustrianLawLean.NOeGO.Haushalt

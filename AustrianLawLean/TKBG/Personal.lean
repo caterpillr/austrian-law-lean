@@ -122,7 +122,7 @@ Lebensjahr vollendet‘ rechnet das Modell ab dem 17. Geburtstag; die Verschiebu
 ## Nicht modelliert
 
 * § 29 Abs 1 (körperliche, persönliche, fachliche Eignung, Sprachkenntnis; Hauspersonal), Abs 2 (Gruppenführung), Abs 7
-  (Abweichung mit Genehmigung: Ermessen), Abs 11 Satz 2 bis 4 (Vertretung), Abs 12 (Vorstrafen: siehe `TKBG.Errichtung`).
+  (Abweichung mit Genehmigung: Ermessen), Abs 11 Satz 2 (Pflicht zur Vertretung) und Satz 4 (Vertretung durch eine weitere Fachkraft), Abs 12 (Vorstrafen: siehe `TKBG.Errichtung`).
 * § 31 (Anstellungserfordernisse, ein Katalog von Abschlüssen): Ob eine Person sie erfüllt, ist Eingabe.
 * §§ 30 (Leitung; Aufgaben und Zeit), 34, 34a, 35, 36 (Aufsicht, Meldung, Verschwiegenheit).
 * § 32 Abs 1 lit b Z 1 (‚hinreichende Erfahrung‘): Wertung.
@@ -179,9 +179,10 @@ def mindesteinsatz (stichtag : Datum) (g : Gruppenform) : Option Besetzung :=
     | .integration => ⟨2, 0⟩
 
 /-- § 49 Abs 13: In einer Integrationsgruppe darf anstelle einer weiteren Fachkraft eine Assistenzkraft stehen, die seit dem
-1. September 2014 in dieser Gruppe eingesetzt ist. `seit`: Beginn des Einsatzes in der Gruppe. Geprüft wird nur die Kopfzahl; die Sonderqualifikation nach § 29 Abs 6 siehe `sonderfachkraefte`. -/
+1. September 2014 in dieser Gruppe eingesetzt ist. `seit`: Beginn des Einsatzes in der Gruppe (`none`, wenn er nach dem
+Stichtag liegt). Geprüft wird nur die Kopfzahl; die Sonderqualifikation nach § 29 Abs 6 siehe `sonderfachkraefte`. -/
 def integrationBesetzt (stichtag seit : Datum) (b : Besetzung) : Option Bool :=
-  if Datum.lt stichtag personalBeginn then none else
+  if Datum.lt stichtag personalBeginn || Datum.lt stichtag seit then none else
   some <| decide (2 ≤ b.fachkraefte) ||
     (b.fachkraefte == 1 && decide (1 ≤ b.assistenzkraefte) && Datum.le seit ⟨2014, 9, 1⟩)
 
@@ -210,7 +211,11 @@ nicht für Assistenzkräfte nach Abs 1a) statt umgekehrt (Abs 10). Vor der Novel
 genannt (in Abs 10 schon) und geht dort nur als sonstiger Grund (`none`: ob sie einer ist, ist nicht entschieden). `keineFachkraftVerfuegbar`: Nach Abs 11 Satz 3 darf eine Assistenzkraft als Vertretung herangezogen
 werden, wenn keine Fachkraft mit den Anstellungserfordernissen zur Verfügung steht; der Satz nennt keine Tagesgrenze. Er verlangt weder eine
 Anordnung noch schließt er Assistenzkräfte nach Abs 1a aus. Wie er sich zu den Grenzen des Abs 9 (fünf Tage, Anordnung,
-nicht Abs 1a) verhält, ist nicht entschieden (`none`). -/
+nicht Abs 1a) verhält, ist nicht entschieden (`none`).
+
+Satz 4 („Assistenzkräfte können auch von pädagogischen Fachkräften vertreten werden“) ändert nichts an Abs 10. *Lesart*: Er
+meint eine weitere Fachkraft, die an die Stelle der Assistenzkraft tritt, nicht die ohnehin anwesende; sonst wären die fünf
+Tage des Abs 10 ohne Inhalt. Satz 3 hat dagegen eine eigene Voraussetzung, deshalb bleibt sein Fall offen. -/
 def alleinvertretungZulaessig (stichtag : Datum) (assistenzSpringtEin anordnung abs1a keineFachkraftVerfuegbar : Bool)
     (g : Abwesenheit) (tage : Nat) : Option Bool :=
   if Datum.lt stichtag personalBeginn then none
@@ -224,9 +229,11 @@ def abwesenheitZuMelden (tage : Nat) : Bool := decide (20 < tage)
 /-! ## Alter, Erste Hilfe, Strafregister, Fortbildung -/
 
 /-- § 29 Abs 1 und 1a: Alter einer Betreuungsperson. Volljährig; als Assistenzkraft auch ab dem 17. Geburtstag, wenn in
-Ausbildung nach § 32a oder § 31 Abs 1 oder mit abgeschlossener Ausbildung und die übrigen Voraussetzungen vorliegen. -/
-def alterZulaessig (geburt stichtag : Datum) (assistenzkraft ausbildung uebrigeVoraussetzungen : Bool) : Bool :=
-  Datum.le (geburt.plusJahre 18) stichtag ||
+Ausbildung nach § 32a oder § 31 Abs 1 oder mit abgeschlossener Ausbildung und die übrigen Voraussetzungen vorliegen. `none`:
+Stichtag vor der Geburt. -/
+def alterZulaessig (geburt stichtag : Datum) (assistenzkraft ausbildung uebrigeVoraussetzungen : Bool) : Option Bool :=
+  if Datum.lt stichtag geburt then none else
+  some <| Datum.le (geburt.plusJahre 18) stichtag ||
     (assistenzkraft && ausbildung && uebrigeVoraussetzungen && Datum.le (geburt.plusJahre 17) stichtag)
 
 /-- Ob eine Handlung innerhalb einer Frist liegt, die mit Jahren endet: `ja` bis zum Jahrestag, `offen` bis zum nächsten
@@ -239,8 +246,10 @@ def fristAm (ende : Datum) (tag : Datum) : Wertung :=
 def ersteHilfeRechtzeitig (stunden : Nat) (beginn nachweis : Datum) : Wertung :=
   Wertung.und (Wertung.ofBool (decide (16 ≤ stunden))) (fristAm (beginn.plusJahre 1) nachweis)
 
-/-- § 29a Abs 1 lit a: Ist der letzte Erste-Hilfe-Kurs am Stichtag noch nicht älter als vier Jahre? -/
-def ersteHilfeAktuell (letzter stichtag : Datum) : Bool := Datum.le stichtag (letzter.plusJahre 4)
+/-- § 29a Abs 1 lit a: Ist der letzte Erste-Hilfe-Kurs am Stichtag noch nicht älter als vier Jahre? `none`: Kurs nach dem
+Stichtag. -/
+def ersteHilfeAktuell (letzter stichtag : Datum) : Option Bool :=
+  if Datum.lt stichtag letzter then none else some (Datum.le stichtag (letzter.plusJahre 4))
 
 /-- § 29a Abs 1 lit b und Abs 2: Reicht die Fortbildung in einem Jahr? Befreit ist, wer im Mindestzeitraum einer
 berufsspezifischen Ausbildung steht (seit 16. November 2024). `none`: vor dem 10. Juli 2024. -/
@@ -248,9 +257,10 @@ def fortbildungErfuellt (stichtag : Datum) (inAusbildung : Bool) (stunden : Nat)
   if Datum.lt stichtag personalBeginn then none
   else some <| (inAusbildung && !Datum.lt stichtag novelle2024) || decide (15 ≤ stunden)
 
-/-- § 29 Abs 13: Die Strafregisterbescheinigung darf am Tag der Vorlage nicht älter als drei Monate sein. -/
-def bescheinigungAktuell (ausstellung vorlage : Datum) : Bool :=
-  Datum.le ausstellung vorlage && Datum.le vorlage (ausstellung.plusMonate 3)
+/-- § 29 Abs 13: Die Strafregisterbescheinigung darf am Tag der Vorlage nicht älter als drei Monate sein. `none`: Vorlage vor
+der Ausstellung. -/
+def bescheinigungAktuell (ausstellung vorlage : Datum) : Option Bool :=
+  if Datum.lt vorlage ausstellung then none else some (Datum.le vorlage (ausstellung.plusMonate 3))
 
 /-! ## Befristete Verwendung (§ 32) -/
 
@@ -309,9 +319,11 @@ def ersatzZulaessig (stichtag : Datum) (bewerberFehlen kuendbar : Bool) (f : Fun
 Einsatzes. `seit2016`: am 31. August 2016 tätig und das Dienstverhältnis seither aufrecht (§ 49 Abs 14).
 `none`: Aufnahme vor dem 1. September 2022 ohne den Fall des § 49 Abs 14; oder Aufnahme vor dem 16. November 2024 mit dem
 Erfordernis nur einer anderen Organisationsform (damals Pflicht, nach dem heutigen Wortlaut keine; eine Übergangsregel steht
-nicht im Gesetz). -/
+nicht im Gesetz). `none` auch bei unmöglichen Angaben: das Erfordernis der Organisationsform ohne irgendeines, oder `seit2016`
+bei einer Aufnahme nach dem 31. August 2016. -/
 def lehrgangPflicht (aufnahme : Datum) (erfuelltIrgendeines erfuelltFuerForm seit2016 : Bool) : Option Bool :=
-  if seit2016 then some false
+  if (!erfuelltIrgendeines && erfuelltFuerForm) || (seit2016 && Datum.lt ⟨2016, 8, 31⟩ aufnahme) then none
+  else if seit2016 then some false
   else if Datum.lt aufnahme fachkraftBeginn then none
   else if Datum.lt aufnahme novelle2024 then
     (if erfuelltIrgendeines && !erfuelltFuerForm then none else some (!erfuelltFuerForm))
@@ -354,9 +366,10 @@ inductive LeitungErgebnis where
 Den Lehrgang verlangt § 33 erst seit dem 1. September 2016 (`LTI40038814`; davor `LTI40029298`). Bei einer Aufnahme davor sagt das
 Gesetz nicht, ob die fünf Jahre schon ab der Aufnahme liefen; auch ab dem 1. September 2016 gerechnet waren sie am 1. September
 2021 um. Die Antwort `nachholfristAbgelaufen` gilt also nach beiden Lesarten, `bis` nennt die Rechnung ab der Aufnahme.
-`none`: Stichtag vor dem 1. September 2022. -/
+`none`: Stichtag vor dem 1. September 2022, oder 20 Jahre Leitung am 31. August 2016 bei einer Aufnahme nach dem
+1. September 1996 (unmöglich). -/
 def leitung (stichtag aufnahme : Datum) (l : Leitung) : Option LeitungErgebnis :=
-  if Datum.lt stichtag fachkraftBeginn then none
+  if Datum.lt stichtag fachkraftBeginn || (l.zwanzigJahre2016 && Datum.lt ⟨1996, 9, 1⟩ aufnahme) then none
   else if !l.erfordernis then some .darfNicht
   else if !(decide (36 ≤ l.praxisMonate) || l.bewerberMitPraxisFehlen) then some .darfNicht
   else if l.lehrgang then some .darf
@@ -382,7 +395,8 @@ theorem integration_alt :
     integrationBesetzt personalBeginn ⟨2014, 9, 1⟩ ⟨1, 1⟩ = some true ∧
       integrationBesetzt personalBeginn ⟨2014, 9, 2⟩ ⟨1, 1⟩ = some false ∧
       integrationBesetzt personalBeginn ⟨2014, 9, 1⟩ ⟨1, 0⟩ = some false ∧
-      integrationBesetzt personalBeginn ⟨2025, 1, 1⟩ ⟨2, 0⟩ = some true := by
+      integrationBesetzt personalBeginn ⟨2024, 7, 11⟩ ⟨2, 0⟩ = none ∧
+      integrationBesetzt ⟨2025, 1, 1⟩ ⟨2025, 1, 1⟩ ⟨2, 0⟩ = some true := by
   decide
 
 /-- **Sonderqualifikation je zwei Integrationsgruppen:** ein oder zwei Gruppen eine Kraft, drei und vier zwei. -/
@@ -419,16 +433,17 @@ theorem alleinvertretung_faelle :
   decide
 
 /-- Meldung der Abwesenheit erst ab dem 21. Öffnungstag. -/
-theorem meldung_grenze : abwesenheitZuMelden 20 = false ∧ abwesenheitZuMelden 21 = true := by decide
+theorem tkbg_meldung_grenze : abwesenheitZuMelden 20 = false ∧ abwesenheitZuMelden 21 = true := by decide
 
 /-- **Alter:** Assistenzkraft ab dem 17. Geburtstag mit Ausbildung, sonst ab 18. -/
-theorem alter_grenzen :
-    alterZulaessig ⟨2009, 3, 10⟩ ⟨2026, 3, 10⟩ true true true = true ∧
-      alterZulaessig ⟨2009, 3, 10⟩ ⟨2026, 3, 9⟩ true true true = false ∧
-      alterZulaessig ⟨2009, 3, 10⟩ ⟨2026, 3, 10⟩ false true true = false ∧
-      alterZulaessig ⟨2009, 3, 10⟩ ⟨2026, 3, 10⟩ true false true = false ∧
-      alterZulaessig ⟨2009, 3, 10⟩ ⟨2027, 3, 10⟩ false false false = true ∧
-      alterZulaessig ⟨2009, 3, 10⟩ ⟨2027, 3, 9⟩ false false false = false := by
+theorem tkbg_alter_grenzen :
+    alterZulaessig ⟨2009, 3, 10⟩ ⟨2026, 3, 10⟩ true true true = some true ∧
+      alterZulaessig ⟨2009, 3, 10⟩ ⟨2026, 3, 9⟩ true true true = some false ∧
+      alterZulaessig ⟨2009, 3, 10⟩ ⟨2026, 3, 10⟩ false true true = some false ∧
+      alterZulaessig ⟨2009, 3, 10⟩ ⟨2026, 3, 10⟩ true false true = some false ∧
+      alterZulaessig ⟨2009, 3, 10⟩ ⟨2027, 3, 10⟩ false false false = some true ∧
+      alterZulaessig ⟨2009, 3, 10⟩ ⟨2027, 3, 9⟩ false false false = some false ∧
+      alterZulaessig ⟨2009, 3, 10⟩ ⟨2009, 3, 9⟩ true true true = none := by
   decide
 
 /-- **Erste Hilfe:** binnen eines Jahres (der Jahrestag 2. März 2026 ist ein Montag); mindestens 16 Stunden. -/
@@ -440,9 +455,10 @@ theorem erste_hilfe_grenzen :
 
 /-- Der Kurs wirkt vier Jahre; die Bescheinigung aus dem Strafregister drei Monate. -/
 theorem vier_jahre_und_drei_monate :
-    ersteHilfeAktuell ⟨2022, 5, 4⟩ ⟨2026, 5, 4⟩ = true ∧ ersteHilfeAktuell ⟨2022, 5, 4⟩ ⟨2026, 5, 5⟩ = false ∧
-      bescheinigungAktuell ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ = true ∧ bescheinigungAktuell ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = false ∧
-      bescheinigungAktuell ⟨2026, 1, 15⟩ ⟨2026, 1, 14⟩ = false := by
+    ersteHilfeAktuell ⟨2022, 5, 4⟩ ⟨2026, 5, 4⟩ = some true ∧ ersteHilfeAktuell ⟨2022, 5, 4⟩ ⟨2026, 5, 5⟩ = some false ∧
+      ersteHilfeAktuell ⟨2022, 5, 4⟩ ⟨2022, 5, 3⟩ = none ∧
+      bescheinigungAktuell ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ = some true ∧
+      bescheinigungAktuell ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = some false ∧ bescheinigungAktuell ⟨2026, 1, 15⟩ ⟨2026, 1, 14⟩ = none := by
   decide
 
 /-- **Fortbildung:** 15 Stunden; in einer Ausbildung erst seit 16. November 2024 befreit. -/
@@ -479,8 +495,10 @@ November 2024 frei; bei früherer Aufnahme ist es offen. -/
 theorem lehrgang_wechsel :
     lehrgangPflicht ⟨2024, 11, 15⟩ true false false = none ∧
       lehrgangPflicht ⟨2024, 11, 15⟩ false false false = some true ∧ lehrgangPflicht ⟨2024, 11, 15⟩ true true false = some false ∧ lehrgangPflicht ⟨2024, 11, 16⟩ true false false = some false ∧
-      lehrgangPflicht ⟨2024, 11, 16⟩ false false false = some true ∧ lehrgangPflicht ⟨2024, 11, 16⟩ false false true = some false ∧
-      lehrgangPflicht ⟨2022, 8, 31⟩ false false false = none ∧ lehrgangPflicht ⟨2015, 1, 1⟩ false false true = some false := by
+      lehrgangPflicht ⟨2024, 11, 16⟩ false false false = some true ∧
+      lehrgangPflicht ⟨2022, 8, 31⟩ false false false = none ∧ lehrgangPflicht ⟨2015, 1, 1⟩ false false true = some false ∧
+      lehrgangPflicht ⟨2025, 1, 1⟩ false true false = none ∧ lehrgangPflicht ⟨2016, 9, 1⟩ false false true = none ∧
+      lehrgangPflicht ⟨2016, 8, 31⟩ false false true = some false := by
   decide
 
 /-- Der Lehrgang binnen drei Jahren mit mindestens 300 Stunden (der Jahrestag 1. März 2027 ist ein Montag). -/
@@ -495,7 +513,8 @@ theorem leitung_nachholen :
       leitung ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨true, 36, false, true, false⟩ = some .darf ∧
       leitung ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨true, 35, false, true, false⟩ = some .darfNicht ∧
       leitung ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨true, 0, true, true, false⟩ = some .darf ∧
-      leitung ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨false, 100, true, true, true⟩ = some .darfNicht := by
+      leitung ⟨2026, 9, 1⟩ ⟨1990, 9, 1⟩ ⟨false, 100, true, true, true⟩ = some .darfNicht ∧
+      leitung ⟨2026, 9, 1⟩ ⟨1996, 9, 2⟩ ⟨true, 100, false, false, true⟩ = none := by
   decide
 
 /-- **Die Frist läuft ab:** Fünf Jahre nach der Aufnahme am 1. September 2019 enden rechnerisch am Sonntag, dem 1. September
@@ -514,5 +533,10 @@ theorem leitung_uebergang_offen :
       leitung ⟨2026, 9, 1⟩ ⟨1990, 9, 1⟩ ⟨true, 400, false, false, true⟩ = some .offen ∧
       leitung ⟨2022, 8, 31⟩ ⟨1990, 9, 1⟩ ⟨true, 400, false, false, true⟩ = none := by
   decide
+
+/-- Ränder: fünf Tage sind auch ohne verfügbare Fachkraft beantwortet; 20 Jahre Leitung am 31. August 2016 bei Aufnahme am 1.
+September 1996 sind noch möglich. -/
+example : alleinvertretungZulaessig novelle2024 true true false true .krankheit 5 = some true ∧
+    leitung ⟨2026, 8, 31⟩ ⟨1996, 9, 1⟩ ⟨true, 100, false, false, true⟩ = some .darf := by decide
 
 end AustrianLawLean.TKBG.Personal

@@ -29,11 +29,11 @@ Die Bestimmungen (Dokumentnummern `LBG…`):
   übersteigt“, für Darlehen (außer Kassenkrediten und Förderdarlehen), Haftungen und Immobilienleasing.
 
 **§ 61 Abs 4** (`LBG40018438`): „Finanzgeschäfte mit Fremdwährungsrisiko dürfen nicht getätigt oder abgeschlossen werden.“
-`genehmigungNachAbs2` und `weiteresDarlehen` prüfen dieses Verbot nicht.
+`genehmigungNachAbs2` und `fuenfjahresgrenzeEingehalten` prüfen dieses Verbot nicht.
 
 ## Geltungsbeginn
 
-§ 68 und § 70 ab dem 1. Jänner 2020, § 69 seit dem 13. August 2003, § 72 ab dem 12. Dezember 2025, § 74 ab dem 1. Jänner 2023,
+§ 68 und § 70 ab dem 1. Jänner 2020, § 72 ab dem 12. Dezember 2025, § 74 ab dem 1. Jänner 2023,
 § 75 ab dem 1. Juli 2021, § 87 ab dem 1. Jänner 2020. Für einen früheren Stichtag antwortet das Modell mit `none`. Bis
 31. Dezember 2022 galt für § 74 ein Abs 4 (im Haushaltsjahr 2022 ein Viertel statt ein Sechstel, `LBG40024549`), und § 72
 kannte vor dem 12. Dezember 2025 keinen Abs 1a (`LBG40024557`).
@@ -45,12 +45,20 @@ Treffer; § 75 VwGH 1 (13. August 2020, Ra 2020/01/0213: Zuständigkeit bei der 
 (20. September 2012, 2010/06/0206: die Verbreiterung einer Gemeindestraße braucht keine Zustimmung). Beide ändern an den
 Antworten nichts.
 
+## COVID-19
+
+LGBl. Nr. 34/2020 (bis 30. Juni 2021) und 5/2021 (1. Juli bis 31. Dezember 2021) haben § 72 Abs 5, § 74 Abs 4 und § 75 Abs 7
+befristet geändert. Die Zeiten, für die das Modell diese Fragen beantwortet (§ 74 ab 2023, § 72 Abs 1a ab 12. Dezember 2025,
+§ 75 ab 1. Juli 2021 für Abschlüsse ab 2021), sind davon nicht berührt.
+
 ## Lesarten
 
 * **Jahrestag bei § 72 Abs 1a:** Ob das zweite Darlehen genau am fünften Jahrestag noch „innerhalb“ des Zeitraums liegt, sagt
   der Satz nicht; das Modell gibt `offen`.
 * **§ 72 Abs 1a nach fünf Jahren:** Ob mit dem nächsten Darlehen eine neue Frist von fünf Jahren beginnt, sagt der Satz nicht;
-  `weiteresDarlehen` setzt voraus, dass seit `erstes` noch keines aufgenommen wurde.
+  `fuenfjahresgrenzeEingehalten` setzt voraus, dass seit `erstes` noch keines aufgenommen wurde.
+* **Kassenkredite ohne Beschluss:** Die Höhe beschließt der Gemeinderat (§ 68 Abs 2 Z 2); ohne Voranschlag nutzt der
+  Bürgermeister nach § 69 Abs 2 Z 3 die Höhe des Vorjahres. `gedecktDurchBeschluss` sagt, ob der Betrag davon gedeckt ist.
 * **§ 70 Abs 3 Z 3 „jeweils“:** Kreditübertragungen und Mehreinzahlungen werden je für sich mit den 10 % verglichen.
 * **Fristen an freien Tagen** wie in `GemeindeOrdnung/Sitzungsfristen.lean`.
 
@@ -62,13 +70,13 @@ Antworten nichts.
 
 ## Nicht modelliert
 
-* §§ 67 (Gliederung), 68 Abs 1 bis 3 und 5, 70 Abs 1, 2, 4 und 5, 71 (Anordnung), 72 Abs 1 (Zweck und Gefährdung als
+* §§ 67 (Gliederung), 68 Abs 1 bis 3 und 5, 69 (Haushaltsführung ohne Voranschlag: Ermächtigung des Bürgermeisters), 70 Abs 1, 2, 4 und 5, 71 (Anordnung), 72 Abs 1 (Zweck und Gefährdung als
   Voraussetzungen), Abs 2 bis 4, 73 (Gewähren von Darlehen und Haftungen).
 * § 87 Abs 2 Z 8 und 9 (Unternehmungen, Veranlagungen), Abs 3 (Versagung), Abs 4 (Rechtswirksamkeit).
 
 -/
 
--- Modultabelle: §§ 68, 69, 70, 72, 74, 75 und 87 Bgld. GemO (Burgenland) | `nie_fuer_projekt`, `weiteres_darlehen_in_fuenf_jahren`, `verkauf_bis_fuenf_prozent_frei`
+-- Modultabelle: §§ 68, 70, 72, 74, 75 und 87 Bgld. GemO (Burgenland) | `nie_fuer_projekt`, `weiteres_darlehen_in_fuenf_jahren`, `verkauf_bis_fuenf_prozent_frei`
 
 namespace AustrianLawLean.BgldGO.Haushalt
 
@@ -79,24 +87,30 @@ open AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
 
 /-! ## § 74: Kassenkredite -/
 
-/-- § 74 und § 61 Abs 4 (kein Fremdwährungsrisiko): `betrag` ist die Gesamtsumme aller Kassenkredite (§ 74 Abs 3), `einzahlungen` sind die veranschlagten Einzahlungen ohne die Projekte des Investitionsnachweises. -/
-def kassenkreditZulaessig (betrag einzahlungen : Nat) (fuerProjekt fremdwaehrungsrisiko : Bool) (stichtag : Datum) : Option Bool :=
-  seit ⟨2023, 1, 1⟩ stichtag (!fuerProjekt && !fremdwaehrungsrisiko && imAnteil betrag einzahlungen 1 6)
+/-- § 74 und § 61 Abs 4 (kein Fremdwährungsrisiko): `betrag` ist die Gesamtsumme aller Kassenkredite (§ 74 Abs 3), `einzahlungen`
+sind die veranschlagten Einzahlungen ohne die Projekte des Investitionsnachweises, `gedecktDurchBeschluss`: Der Betrag liegt in
+der vom Gemeinderat beschlossenen Höhe (§ 68 Abs 2 Z 2) oder wird ohne Voranschlag nach § 69 Abs 2 Z 3 genutzt. Zweck und
+Rückzahlung prüft die Funktion sonst nicht. -/
+def kassenkreditGrenzeEingehalten (betrag einzahlungen : Nat) (gedecktDurchBeschluss fuerProjekt fremdwaehrungsrisiko : Bool)
+    (stichtag : Datum) : Option Bool :=
+  seit ⟨2023, 1, 1⟩ stichtag
+    (gedecktDurchBeschluss && !fuerProjekt && !fremdwaehrungsrisiko && imAnteil betrag einzahlungen 1 6)
 
 /-- § 74 Abs 2: Rückzahlung innerhalb des Haushaltsjahres `jahr`. -/
 def rueckzahlungRechtzeitig (jahr : Nat) (tag stichtag : Datum) : Option Bool :=
   seit ⟨2023, 1, 1⟩ stichtag (Datum.le ⟨jahr, 1, 1⟩ tag && Datum.le tag ⟨jahr, 12, 31⟩)
 
 /-- Für Projekte im Nachweis der Investitionstätigkeit ist ein Kassenkredit nie zulässig. -/
-theorem nie_fuer_projekt (b e : Nat) (w : Bool) (s : Datum) : kassenkreditZulaessig b e true w s ≠ some true := by
-  unfold kassenkreditZulaessig seit
+theorem nie_fuer_projekt (b e : Nat) (g w : Bool) (s : Datum) : kassenkreditGrenzeEingehalten b e g true w s ≠ some true := by
+  unfold kassenkreditGrenzeEingehalten seit
   split <;> simp
 
-/-- Beispiel: bei 600 000 Euro Einzahlungen sind 100 000 Euro möglich. -/
-example : kassenkreditZulaessig 10000000 60000000 false false ⟨2026, 1, 1⟩ = some true ∧
-    kassenkreditZulaessig 10000001 60000000 false false ⟨2026, 1, 1⟩ = some false ∧
-    kassenkreditZulaessig 100 60000000 false false ⟨2022, 12, 31⟩ = none ∧
-    kassenkreditZulaessig 100 60000000 false true ⟨2026, 1, 1⟩ = some false ∧
+/-- Beispiel: bei 600 000 Euro Einzahlungen sind 100 000 Euro möglich, wenn der Gemeinderat sie beschlossen hat. -/
+example : kassenkreditGrenzeEingehalten 10000000 60000000 true false false ⟨2026, 1, 1⟩ = some true ∧
+    kassenkreditGrenzeEingehalten 10000001 60000000 true false false ⟨2026, 1, 1⟩ = some false ∧
+    kassenkreditGrenzeEingehalten 100 60000000 false false false ⟨2026, 1, 1⟩ = some false ∧
+    kassenkreditGrenzeEingehalten 100 60000000 true false false ⟨2022, 12, 31⟩ = none ∧
+    kassenkreditGrenzeEingehalten 100 60000000 true false true ⟨2026, 1, 1⟩ = some false ∧
     rueckzahlungRechtzeitig 2026 ⟨2026, 12, 31⟩ ⟨2026, 1, 1⟩ = some true ∧
     rueckzahlungRechtzeitig 2026 ⟨2027, 1, 1⟩ ⟨2026, 1, 1⟩ = some false := by decide +kernel
 
@@ -105,47 +119,43 @@ example : kassenkreditZulaessig 10000000 60000000 false false ⟨2026, 1, 1⟩ =
 /-- § 72 Abs 1a: Ist ein weiteres Darlehen am Tag `neu` zulässig, wenn das erste am Tag `erstes` aufgenommen wurde?
 `erstes` ist das letzte Darlehen,
 das die Fünfjahresfrist ausgelöst hat, und seither wurde noch kein weiteres aufgenommen. `ja` heißt nur: Die Fünfjahresgrenze steht
-nicht entgegen. -/
-def weiteresDarlehen (erstes neu stichtag : Datum) : Option Wertung :=
-  seit ⟨2025, 12, 12⟩ stichtag
-    (if erstes.jahr < 2000 ∨ Datum.lt neu erstes then .offen
+nicht entgegen. `none`: `neu` vor `erstes`. -/
+def fuenfjahresgrenzeEingehalten (erstes neu stichtag : Datum) : Option Wertung :=
+  if Datum.lt neu erstes then none
+  else seit ⟨2025, 12, 12⟩ stichtag
+    (if erstes.jahr < 2000 then .offen
      else if Datum.lt neu (erstes.plusJahre 5) then .nein
      else if neu = erstes.plusJahre 5 then .offen
      else .ja)
 
 /-- Vor dem fünften Jahrestag ist ein weiteres Darlehen unzulässig. -/
 theorem weiteres_darlehen_in_fuenf_jahren (a b s : Datum) (hs : Datum.le ⟨2025, 12, 12⟩ s = true) (ha : 2000 ≤ a.jahr)
-    (hab : Datum.lt b a = false) (h : Datum.lt b (a.plusJahre 5) = true) : weiteresDarlehen a b s = some .nein := by
-  unfold weiteresDarlehen seit
-  have h1 : ¬(a.jahr < 2000 ∨ Datum.lt b a = true) := by
-    rw [hab]
-    simp
-    omega
-  rw [ite_eq_left hs, ite_eq_right h1, ite_eq_left h]
+    (hab : Datum.lt b a = false) (h : Datum.lt b (a.plusJahre 5) = true) : fuenfjahresgrenzeEingehalten a b s = some .nein := by
+  unfold fuenfjahresgrenzeEingehalten seit
+  have h1 : ¬(a.jahr < 2000) := by omega
+  simp [hab, ite_eq_left hs, h1, h]
 
 /-- Beispiel: erstes Darlehen am 1. März 2026. -/
-example : weiteresDarlehen ⟨2026, 3, 1⟩ ⟨2031, 2, 28⟩ ⟨2026, 3, 1⟩ = some .nein ∧
-    weiteresDarlehen ⟨2026, 3, 1⟩ ⟨2031, 3, 1⟩ ⟨2026, 3, 1⟩ = some .offen ∧
-    weiteresDarlehen ⟨2026, 3, 1⟩ ⟨2031, 3, 2⟩ ⟨2026, 3, 1⟩ = some .ja ∧
-    weiteresDarlehen ⟨2026, 3, 1⟩ ⟨2031, 3, 2⟩ ⟨2025, 12, 11⟩ = none := by decide +kernel
+example : fuenfjahresgrenzeEingehalten ⟨2026, 3, 1⟩ ⟨2031, 2, 28⟩ ⟨2026, 3, 1⟩ = some .nein ∧
+    fuenfjahresgrenzeEingehalten ⟨2026, 3, 1⟩ ⟨2031, 3, 1⟩ ⟨2026, 3, 1⟩ = some .offen ∧
+    fuenfjahresgrenzeEingehalten ⟨2026, 3, 1⟩ ⟨2031, 3, 2⟩ ⟨2026, 3, 1⟩ = some .ja ∧
+    fuenfjahresgrenzeEingehalten ⟨2026, 3, 1⟩ ⟨2031, 3, 2⟩ ⟨2025, 12, 11⟩ = none ∧
+    fuenfjahresgrenzeEingehalten ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ ⟨2026, 3, 1⟩ = none := by decide +kernel
 
-/-! ## §§ 68 und 69: ohne Voranschlag -/
+/-! ## § 68 Abs 4: ohne Voranschlag -/
 
-/-- § 68 Abs 4: Entwurf an die Aufsichtsbehörde bis spätestens 31. Jänner, wenn der Voranschlag nicht rechtzeitig kommt. -/
+/-- § 68 Abs 4: Entwurf an die Aufsichtsbehörde bis spätestens 31. Jänner, wenn der Voranschlag nicht rechtzeitig kommt. `none`:
+Haushaltsjahr vor 2020. -/
 def entwurfAnAufsicht (jahr : Nat) (tag stichtag : Datum) : Option Wertung :=
-  seit ⟨2020, 1, 1⟩ stichtag (if Datum.lt tag ⟨jahr, 1, 1⟩ then .ja else binnenTagen ⟨jahr, 1, 1⟩ tag 30)
-
-/-- § 69 Abs 2 und 3: Ist der Bürgermeister im Vierteljahr `viertel` ermächtigt, wenn kein Beschluss vorliegt? `none` für das
-dritte Vierteljahr und später: § 69 regelt nur zwei. -/
-def buergermeisterErmaechtigt (viertel : Nat) (stichtag : Datum) : Option Bool :=
-  if Datum.le ⟨2003, 8, 13⟩ stichtag then (if viertel = 1 ∨ viertel = 2 then some true else none) else none
+  if jahr < 2020 then none
+  else seit ⟨2020, 1, 1⟩ stichtag (if Datum.lt tag ⟨jahr, 1, 1⟩ then .ja else binnenTagen ⟨jahr, 1, 1⟩ tag 30)
 
 /-- Beispiel: der 31. Jänner 2027 ist ein Sonntag, der 1. Februar daher offen. -/
 example : entwurfAnAufsicht 2027 ⟨2026, 12, 20⟩ ⟨2027, 1, 1⟩ = some .ja ∧
     entwurfAnAufsicht 2027 ⟨2027, 1, 31⟩ ⟨2027, 1, 1⟩ = some .ja ∧
     entwurfAnAufsicht 2027 ⟨2027, 2, 1⟩ ⟨2027, 1, 1⟩ = some .offen ∧
     entwurfAnAufsicht 2027 ⟨2027, 2, 2⟩ ⟨2027, 1, 1⟩ = some .nein ∧
-    buergermeisterErmaechtigt 2 ⟨2026, 4, 1⟩ = some true ∧ buergermeisterErmaechtigt 3 ⟨2026, 7, 1⟩ = none := by
+    entwurfAnAufsicht 2019 ⟨2019, 1, 2⟩ ⟨2020, 1, 1⟩ = none := by
   decide +kernel
 
 /-! ## § 70 Abs 3: Nachtragsvoranschlag -/
@@ -167,17 +177,24 @@ example : nachtragPflichtAbs3 .nein .nein 10000000 10000000 100000000 ⟨2026, 1
 
 /-- § 75 Abs 3: Vorlage an den Gemeinderat spätestens drei Monate nach Ablauf des Haushaltsjahres. -/
 def abschlussAnGemeinderat (jahr : Nat) (tag stichtag : Datum) : Option Wertung :=
-  seit ⟨2021, 7, 1⟩ stichtag (binnenMonaten ⟨jahr, 12, 31⟩ tag 3)
+  if jahr < 2021 || Datum.lt tag ⟨jahr, 12, 31⟩ then none
+  else seit ⟨2021, 7, 1⟩ stichtag (binnenMonaten ⟨jahr, 12, 31⟩ tag 3)
 
 /-- § 75 Abs 5: der Aufsichtsbehörde spätestens vier Monate nach Ablauf des Haushaltsjahres. -/
 def abschlussAnAufsicht (jahr : Nat) (tag stichtag : Datum) : Option Wertung :=
-  seit ⟨2021, 7, 1⟩ stichtag (binnenMonaten ⟨jahr, 12, 31⟩ tag 4)
+  if jahr < 2021 || Datum.lt tag ⟨jahr, 12, 31⟩ then none
+  else seit ⟨2021, 7, 1⟩ stichtag (binnenMonaten ⟨jahr, 12, 31⟩ tag 4)
 
 /-- Beispiel. -/
 example : abschlussAnGemeinderat 2026 ⟨2027, 3, 31⟩ ⟨2027, 1, 1⟩ = some .ja ∧
     abschlussAnGemeinderat 2026 ⟨2027, 4, 1⟩ ⟨2027, 1, 1⟩ = some .nein ∧
     abschlussAnAufsicht 2026 ⟨2027, 4, 30⟩ ⟨2027, 1, 1⟩ = some .ja ∧
-    abschlussAnAufsicht 2026 ⟨2027, 5, 3⟩ ⟨2027, 1, 1⟩ = some .nein := by decide +kernel
+    abschlussAnAufsicht 2026 ⟨2027, 5, 3⟩ ⟨2027, 1, 1⟩ = some .nein ∧
+    abschlussAnGemeinderat 2020 ⟨2021, 3, 1⟩ ⟨2021, 7, 1⟩ = none ∧
+    abschlussAnGemeinderat 2026 ⟨2026, 12, 30⟩ ⟨2027, 1, 1⟩ = none ∧
+    abschlussAnAufsicht 2020 ⟨2021, 3, 1⟩ ⟨2021, 7, 1⟩ = none ∧
+    abschlussAnAufsicht 2026 ⟨2026, 12, 30⟩ ⟨2027, 1, 1⟩ = none ∧
+    abschlussAnAufsicht 2021 ⟨2021, 12, 31⟩ ⟨2022, 1, 1⟩ = some .ja := by decide +kernel
 
 /-! ## § 87 Abs 2: Genehmigung der Landesregierung -/
 

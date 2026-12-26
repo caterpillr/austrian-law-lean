@@ -71,7 +71,8 @@ LVwG Tirol, 1. September 2014, LVwG-2014/32/2243-2 (ECLI:AT:LVWGTI:2014:LVwG.201
 § 42, deren Abs 2 und 3 wie heute lauteten: »Eine - wie mit dem gegenständlichen Bescheid angeordnete - unbefristete
 Untersagung des Betriebes einer Kinderbetreuungseinrichtungen iSd § 42 Abs 2 TKKG ist im Gesetz nicht vorgesehen.«
 Die Untersagung ist eine vorübergehende Maßnahme bis zur Behebung; bei unbehebbaren Mängeln ist die Genehmigung nach Abs 3
-lit d zu entziehen. Ein Landesverwaltungsgericht, kein Höchstgericht.
+lit d zu entziehen. Zur Untersagung nach Abs 2 gehört zuvor der Auftrag nach Abs 1: »Ohne diesen Mängelbehebungsauftrag ist
+eine Untersagung des Betriebs nicht zulässig«. Ein Landesverwaltungsgericht, kein Höchstgericht.
 
 LVwG Tirol, 31. Jänner 2023, LVwG-2022/32/1972-11 (ECLI:AT:LVWGTI:2023:LVwG.2022.32.1972.11): Die Entscheidung über die
 Errichtungsanzeige fällt weg, wenn die Anzeige zurückgezogen wird; der Versagungsbescheid war ersatzlos zu beheben.
@@ -185,19 +186,26 @@ def fiktion (ende : Datum) (erledigt : Option Datum) (heute : Datum) : Stand :=
     else if heute.toTag ≤ e.frueh then .schwebend
     else .offen
 
+/-- Unmögliche Angaben zu einer Anzeige: Stand vor der vollständigen Anzeige, Untersagung davor oder in der Zukunft, oder
+Untersagung und Zustimmung zugleich. -/
+def angabenUnmoeglich (vollstaendig : Datum) (untersagung : Option Datum) (zugestimmt : Bool) (heute : Datum) : Bool :=
+  Datum.lt heute vollstaendig ||
+    untersagung.any (fun u => Datum.lt u vollstaendig || Datum.lt heute u || zugestimmt)
+
 /-- § 12 Abs 7 und 8: vier Wochen nach der vollständigen Anzeige. `zustimmung`: ausdrückliche Zustimmung. `none`: vor dem
-1. September 2022. -/
+1. September 2022 oder bei unmöglichen Angaben (`angabenUnmoeglich`). -/
 def nutzungsaenderungStand (vollstaendig : Datum) (untersagung : Option Datum) (zustimmung : Bool) (heute : Datum) :
     Option Stand :=
-  if Datum.lt vollstaendig beginn2022 then none
-  else if zustimmung && untersagung.isNone then some .genehmigt
+  if Datum.lt vollstaendig beginn2022 || angabenUnmoeglich vollstaendig untersagung zustimmung heute then none
+  else if zustimmung then some .genehmigt
   else some (fiktion (vollstaendig.plusTage 28) untersagung heute)
 
 /-- § 13 Abs 4 und 5: zwei Monate nach Einlangen der vollständigen Anzeige. `genehmigt`: Die Landesregierung hat bescheidmäßig
-genehmigt, auch unter Bedingungen oder Auflagen. `none`: vor dem 16. November 2024. -/
+genehmigt, auch unter Bedingungen oder Auflagen. `none`: vor dem 16. November 2024 oder bei unmöglichen Angaben
+(`angabenUnmoeglich`). -/
 def errichtungStand (vollstaendig : Datum) (untersagung : Option Datum) (genehmigt : Bool) (heute : Datum) : Option Stand :=
-  if Datum.lt vollstaendig beginn2024 then none
-  else if genehmigt && untersagung.isNone then some .genehmigt
+  if Datum.lt vollstaendig beginn2024 || angabenUnmoeglich vollstaendig untersagung genehmigt heute then none
+  else if genehmigt then some .genehmigt
   else some (fiktion (vollstaendig.plusMonate 2) untersagung heute)
 
 /-- § 13 Abs 4: Ergebnis der Prüfung, wenn eine Voraussetzung fehlt. -/
@@ -250,9 +258,9 @@ inductive Wiederaufnahme where
   deriving DecidableEq, Repr
 
 /-- § 14 Abs 4: innerhalb von fünf Jahren nach der Stilllegung genügt die Mitteilung. `none`: Wiederaufnahme vor dem
-1. Dezember 2025. -/
+1. Dezember 2025 oder vor der Stilllegung. -/
 def wiederaufnahmeForm (stilllegung wiederaufnahme : Datum) : Option Wiederaufnahme :=
-  if Datum.lt wiederaufnahme beginn2025 then none
+  if Datum.lt wiederaufnahme beginn2025 || Datum.lt wiederaufnahme stilllegung then none
   else some (if Datum.le wiederaufnahme (stilllegung.plusJahre 5) then .mitteilung else .anzeige)
 
 /-- § 14 Abs 4 lit a: Mitteilung drei Monate vor der Wiederaufnahme. -/
@@ -288,7 +296,8 @@ structure Massnahmen where
   deriving DecidableEq, Repr
 
 /-- § 42 Abs 1 bis 3. Die Untersagung nach Abs 2 betrifft ‚einen solchen‘, also behebbaren, Mangel; Abs 3 lit d erfasst den
-unbehebbaren mit erheblicher und unmittelbarer Gefährdung. -/
+unbehebbaren mit erheblicher und unmittelbarer Gefährdung. Die Untersagung setzt den Auftrag nach Abs 1 voraus (LVwG Tirol,
+LVwG-2014/32/2243-2); `untersagung` sagt nur, ob die Voraussetzungen des Mangels vorliegen. -/
 def aufsichtsmassnahmen (l : Lage) : Massnahmen where
   behebungsauftrag := l.behebbar
   untersagung := Wertung.und l.behebbar l.erheblichUnmittelbar
@@ -300,9 +309,9 @@ def aufsichtsmassnahmen (l : Lage) : Massnahmen where
 /-! ## Kinderschutzkonzept, Tagesbetreuung -/
 
 /-- § 17 Abs 2: Ist die Evaluierung am Stichtag noch fristgerecht (mindestens alle zwei Jahre seit der letzten)? `none`: vor dem
-1. September 2023. -/
+1. September 2023 oder bei einer Evaluierung nach dem Stichtag. -/
 def evaluierungAktuell (letzte stichtag : Datum) : Option Bool :=
-  if Datum.lt stichtag beginn2023 then none else some (Datum.le stichtag (letzte.plusJahre 2))
+  if Datum.lt stichtag beginn2023 || Datum.lt stichtag letzte then none else some (Datum.le stichtag (letzte.plusJahre 2))
 
 /-- § 49 Abs 18: Vorlage des Kinderschutzkonzepts für am 31. August 2023 bestehende Einrichtungen bis 1. September 2024. -/
 def konzeptAltbestandRechtzeitig (vorlage : Datum) : Wertung :=
@@ -310,9 +319,9 @@ def konzeptAltbestandRechtzeitig (vorlage : Datum) : Wertung :=
   (Ende.aus (⟨2024, 9, 1⟩ : Datum).toTag (fristendeAvg33 ⟨2024, 9, 1⟩).toTag).rechtzeitig vorlage.toTag
 
 /-- § 43 Abs 4: Ist die Genehmigung der Tagesbetreuung erloschen, wenn zuletzt am `zuletzt` betreut wurde? `none`: vor dem
-1. September 2023. -/
+1. September 2023 oder bei einer letzten Betreuung nach `heute`. -/
 def tagesbetreuungErloschen (zuletzt heute : Datum) : Option Wertung :=
-  if Datum.lt heute beginn2023 then none
+  if Datum.lt heute beginn2023 || Datum.lt heute zuletzt then none
   else some <|
     if Datum.lt heute (zuletzt.plusJahre 5) then .nein
     else if heute == zuletzt.plusJahre 5 then .offen
@@ -358,7 +367,11 @@ theorem nutzungsaenderung_fiktion :
       nutzungsaenderungStand ⟨2026, 3, 2⟩ (some ⟨2026, 3, 30⟩) false ⟨2026, 4, 1⟩ = some .untersagt ∧
       nutzungsaenderungStand ⟨2026, 3, 2⟩ (some ⟨2026, 3, 31⟩) false ⟨2026, 4, 1⟩ = some .genehmigt ∧
       nutzungsaenderungStand ⟨2026, 3, 2⟩ none true ⟨2026, 3, 3⟩ = some .genehmigt ∧
-      nutzungsaenderungStand ⟨2022, 8, 31⟩ none false ⟨2022, 9, 30⟩ = none := by
+      nutzungsaenderungStand ⟨2022, 8, 31⟩ none false ⟨2022, 9, 30⟩ = none ∧
+      nutzungsaenderungStand ⟨2026, 3, 2⟩ none false ⟨2026, 3, 1⟩ = none ∧
+      nutzungsaenderungStand ⟨2026, 3, 2⟩ (some ⟨2026, 3, 1⟩) false ⟨2026, 4, 1⟩ = none ∧
+      nutzungsaenderungStand ⟨2026, 3, 2⟩ (some ⟨2026, 3, 10⟩) true ⟨2026, 4, 1⟩ = none ∧
+      nutzungsaenderungStand ⟨2026, 3, 2⟩ (some ⟨2026, 4, 2⟩) false ⟨2026, 4, 1⟩ = none := by
   decide
 
 /-- **Zwei Monate:** vollständig am 31. Dezember 2025, Ende rechnerisch Samstag, der 28. Februar 2026: bis Montag offen. -/
@@ -370,14 +383,14 @@ theorem errichtung_fiktion :
   decide
 
 /-- Untersagung, Auflagen und die nicht heilbare Berechtigung. -/
-theorem pruefung_faelle :
+theorem tkbg_pruefung_faelle :
     errichtungPruefung true true false = .keineBeanstandung ∧ errichtungPruefung true false true = .genehmigtMitAuflagen ∧
       errichtungPruefung true false false = .untersagen ∧ errichtungPruefung false true true = .untersagen := by
   decide
 
 /-- **Verlässlichkeit:** Ein Jahr Strafdrohung schließt nicht aus, mehr als ein Jahr bei Vorsatz schon; Tilgung hebt auf;
 Vermögensdelikte genügen ohne Schwelle. -/
-theorem verlaesslichkeit_grenzen :
+theorem tkbg_verlaesslichkeit_grenzen :
     schliesstAus ⟨false, true, 12, false, false⟩ = false ∧ schliesstAus ⟨false, true, 13, false, false⟩ = true ∧
       schliesstAus ⟨false, false, 120, false, false⟩ = false ∧ schliesstAus ⟨false, false, 1, true, false⟩ = true ∧
       schliesstAus ⟨true, false, 1, false, false⟩ = true ∧ schliesstAus ⟨true, true, 120, true, true⟩ = false ∧
@@ -390,6 +403,7 @@ theorem verlaesslichkeit_grenzen :
 theorem wiederaufnahme_grenze :
     wiederaufnahmeForm ⟨2021, 3, 1⟩ ⟨2026, 3, 1⟩ = some .mitteilung ∧ wiederaufnahmeForm ⟨2021, 3, 1⟩ ⟨2026, 3, 2⟩ = some .anzeige ∧
       wiederaufnahmeForm ⟨2021, 3, 1⟩ ⟨2025, 11, 30⟩ = none ∧
+      wiederaufnahmeForm ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = none ∧
       wiederaufnahmeMitteilungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 2, 27⟩ = .ja ∧
       wiederaufnahmeMitteilungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 3, 3⟩ = .nein := by
   decide
@@ -410,7 +424,7 @@ theorem unbehebbar_gefaehrlich_entzug (l : Lage) (h : l.behebbar = .nein) (g : l
 
 /-- Die Fälle des § 42: behebbarer gefährlicher Mangel (Auftrag und Untersagung, kein Entzug), verfehlter Auftrag mit
 erheblichen Mängeln (Entzug), offene Behebbarkeit. -/
-theorem massnahmen_faelle :
+theorem tkbg_massnahmen_faelle :
     aufsichtsmassnahmen ⟨.ja, .ja, false, false, false, .nein⟩ = ⟨.ja, .ja, .nein⟩ ∧
       aufsichtsmassnahmen ⟨.ja, .nein, false, false, true, .ja⟩ = ⟨.ja, .nein, .ja⟩ ∧
       aufsichtsmassnahmen ⟨.ja, .nein, false, false, true, .nein⟩ = ⟨.ja, .nein, .nein⟩ ∧
@@ -420,17 +434,23 @@ theorem massnahmen_faelle :
   decide
 
 /-- Evaluierung alle zwei Jahre; Konzept der Altbestände bis 1. September 2024 (Sonntag: bis Montag offen). -/
-theorem kinderschutz_grenzen :
+theorem tkbg_kinderschutz_grenzen :
     evaluierungAktuell ⟨2024, 1, 10⟩ ⟨2026, 1, 10⟩ = some true ∧ evaluierungAktuell ⟨2024, 1, 10⟩ ⟨2026, 1, 11⟩ = some false ∧
-      evaluierungAktuell ⟨2021, 1, 10⟩ ⟨2023, 8, 31⟩ = none ∧ konzeptAltbestandRechtzeitig ⟨2024, 9, 1⟩ = .ja ∧
+      evaluierungAktuell ⟨2021, 1, 10⟩ ⟨2023, 8, 31⟩ = none ∧ evaluierungAktuell ⟨2026, 1, 11⟩ ⟨2026, 1, 10⟩ = none ∧ konzeptAltbestandRechtzeitig ⟨2024, 9, 1⟩ = .ja ∧
       konzeptAltbestandRechtzeitig ⟨2024, 9, 2⟩ = .offen ∧ konzeptAltbestandRechtzeitig ⟨2024, 9, 3⟩ = .nein := by
   decide
 
 /-- **Fünf Jahre ohne Tagesbetreuung:** am Jahrestag offen, danach erloschen. -/
-theorem tagesbetreuung_grenze :
+theorem tkbg_tagesbetreuung_grenze :
     tagesbetreuungErloschen ⟨2021, 6, 30⟩ ⟨2026, 6, 29⟩ = some .nein ∧ tagesbetreuungErloschen ⟨2021, 6, 30⟩ ⟨2026, 6, 30⟩ = some .offen ∧
       tagesbetreuungErloschen ⟨2021, 6, 30⟩ ⟨2026, 7, 1⟩ = some .ja ∧
-      tagesbetreuungErloschen ⟨2018, 1, 1⟩ ⟨2023, 8, 31⟩ = none := by
+      tagesbetreuungErloschen ⟨2018, 1, 1⟩ ⟨2023, 8, 31⟩ = none ∧
+      tagesbetreuungErloschen ⟨2026, 7, 2⟩ ⟨2026, 7, 1⟩ = none := by
   decide
+
+/-- Untersagung am Tag der vollständigen Anzeige ist möglich; Genehmigung und Untersagung zugleich nicht. -/
+example : nutzungsaenderungStand ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) false ⟨2026, 3, 2⟩ = some .untersagt ∧
+    errichtungStand ⟨2026, 3, 2⟩ (some ⟨2026, 3, 10⟩) false ⟨2026, 6, 1⟩ = some .untersagt ∧
+    errichtungStand ⟨2026, 3, 2⟩ (some ⟨2026, 3, 10⟩) true ⟨2026, 6, 1⟩ = none := by decide
 
 end AustrianLawLean.TKBG.Errichtung

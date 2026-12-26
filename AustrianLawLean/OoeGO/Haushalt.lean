@@ -45,9 +45,18 @@ für Maßnahmen des Haushaltsjahres 2019 die bisherigen haushaltsrechtlichen Bes
 
 Abgefragt am 26. Dezember 2026 in den Rechtssätzen (Justiz, VwGH, VfGH, LVwG): ‚GdO OÖ 1990‘ §§ 79, 83, 84 und 85 ohne
 Treffer; § 106 nur VwGH 2 (18. Mai 2010, 2010/06/0035, und 28. Juni 1994, 94/05/0146: einen Rechtsanspruch in Verfahren
-nach § 106 hat nur die Gemeinde; ändert an den Antworten nichts). Allgemein zur Genehmigungspflicht eines
+nach § 106 hat nach 2010/06/0035 nur die Gemeinde; nach 94/05/0146 hat außerhalb der §§ 102 und 106 niemand einen Anspruch auf
+Ausübung des Aufsichtsrechts; beide ändern an den Antworten nichts). Allgemein zur Genehmigungspflicht eines
 Leasingelements nach einer anderen Gemeindeordnung: OGH 25. Juni 2021, 8 Ob 103/20k (`ECLI:AT:OGH0002:2022:E132369`,
 § 104 K-AGO): ein nicht genehmigtes Geschäft ist schwebend unwirksam (nicht auf Oberösterreich übertragen).
+
+## COVID-19
+
+LGBl. Nr. 35/2020 (außer Kraft seit 31. Dezember 2020) Art I § 1 Abs 1: Bei Anzeigen und Anträgen mit Genehmigungsfiktion, die
+ab dem 14. April 2020 und bis zum 29. Mai 2020 einlangten, begann die Frist am 2. Juni 2020. LGBl. Nr. 116/2020 Art I § 1
+Abs 1: Bei Einlangen ab dem 24. November 2020 und bis zum 31. März 2021 verdoppelt sich die Frist, höchstens auf sechs Monate.
+Beides ist in `untersagungsfristOffen` (§ 85) und `alsErteilt` (§ 106) gerechnet. *Lesart:* Die Nichtuntersagung nach § 85
+Abs 4 zählt als Genehmigungsfiktion. Verordnungen, die diese Zeiten verlängern, wurden nicht gefunden (RIS, Landesgesetzblatt).
 
 ## Lesarten
 
@@ -66,7 +75,7 @@ Leasingelements nach einer anderen Gemeindeordnung: OGH 25. Juni 2021, 8 Ob 103/
 * **Viertel, Drittel, Viertel (`OoeGO.Haushalt.kassenkredit_nie_ueber_drittel`, `darlehen_bis_drittel_frei`).** Kassenkredite
   höchstens ein Viertel, mit Verordnung bis ein Drittel; Ein Euro-Darlehen mit fixem oder EURIBOR-Zins, das nicht endfällig ist oder der Vorfinanzierung öffentlicher
   Fördermittel dient, braucht bis zu einem Drittel Gesamtschuld keine Genehmigung.
-* **Schweigen der Aufsicht gilt als Genehmigung (`schweigen_genehmigt`),** nach drei Monaten ab vollständigem Antrag.
+* **Schweigen der Aufsicht gilt als Genehmigung (`ooego_schweigen_genehmigt`),** nach drei Monaten ab vollständigem Antrag.
 
 ## Nicht modelliert
 
@@ -80,7 +89,7 @@ Leasingelements nach einer anderen Gemeindeordnung: OGH 25. Juni 2021, 8 Ob 103/
 
 -/
 
--- Modultabelle: §§ 79, 83, 84, 85, 92, 93 und 106 Oö. GemO (Oberösterreich) | `kassenkredit_nie_ueber_drittel`, `darlehen_bis_drittel_frei`, `schweigen_genehmigt`
+-- Modultabelle: §§ 79, 83, 84, 85, 92, 93 und 106 Oö. GemO (Oberösterreich) | `kassenkredit_nie_ueber_drittel`, `darlehen_bis_drittel_frei`, `ooego_schweigen_genehmigt`
 
 namespace AustrianLawLean.OoeGO.Haushalt
 
@@ -116,8 +125,9 @@ structure Kassenkredit where
   verordnet : Option Nat
   beschlossen : Bool
 
-/-- § 83 Abs 1 und 3: Währung, Zinssatz und Höhe. -/
-def kassenkreditZulaessig (k : Kassenkredit) (stichtag : Datum) : Option Bool :=
+/-- § 83 Abs 1 und 3: Währung, Zinssatz und Höhe (Zweck und Rückzahlung prüfen `investitionsBedingungenErfuellt` und
+`rueckzahlungRechtzeitig`). -/
+def kassenkreditGrenzeEingehalten (k : Kassenkredit) (stichtag : Datum) : Option Bool :=
   seit ⟨2020, 10, 30⟩ stichtag
     (k.euro && k.zinsFixOderEuribor &&
       (imAnteil k.betrag k.einzahlungen 1 4 ||
@@ -127,7 +137,7 @@ def kassenkreditZulaessig (k : Kassenkredit) (stichtag : Datum) : Option Bool :=
 
 /-- Über ein Drittel der Einzahlungen geht es auch mit Verordnung nicht. -/
 theorem kassenkredit_nie_ueber_drittel (k : Kassenkredit) (s : Datum) (h : k.einzahlungen < k.betrag * 3) :
-    kassenkreditZulaessig k s ≠ some true := by
+    kassenkreditGrenzeEingehalten k s ≠ some true := by
   have h3 : imAnteil k.betrag k.einzahlungen 1 3 = false := by
     unfold imAnteil
     rw [decide_eq_false_iff_not]
@@ -136,35 +146,37 @@ theorem kassenkredit_nie_ueber_drittel (k : Kassenkredit) (s : Datum) (h : k.ein
     unfold imAnteil
     rw [decide_eq_false_iff_not]
     omega
-  unfold kassenkreditZulaessig seit
+  unfold kassenkreditGrenzeEingehalten seit
   rw [h3, h4]
   split
   · cases k.verordnet <;> simp
   · simp
 
 /-- Beispiel: 1,2 Mio. Euro Einzahlungen: 300 000 Euro gehen, 400 000 nur mit Verordnung und Beschluss. -/
-example : kassenkreditZulaessig ⟨30000000, 120000000, true, true, none, false⟩ ⟨2026, 1, 1⟩ = some true ∧
-    kassenkreditZulaessig ⟨40000000, 120000000, true, true, none, false⟩ ⟨2026, 1, 1⟩ = some false ∧
-    kassenkreditZulaessig ⟨40000000, 120000000, true, true, some 40000000, true⟩ ⟨2026, 1, 1⟩ = some true ∧
-    kassenkreditZulaessig ⟨40000000, 120000000, true, true, some 40000000, false⟩ ⟨2026, 1, 1⟩ = some false ∧
-    kassenkreditZulaessig ⟨30000000, 120000000, false, true, none, false⟩ ⟨2026, 1, 1⟩ = some false ∧
-    kassenkreditZulaessig ⟨30000000, 120000000, true, true, none, false⟩ ⟨2020, 10, 29⟩ = none := by decide +kernel
+example : kassenkreditGrenzeEingehalten ⟨30000000, 120000000, true, true, none, false⟩ ⟨2026, 1, 1⟩ = some true ∧
+    kassenkreditGrenzeEingehalten ⟨40000000, 120000000, true, true, none, false⟩ ⟨2026, 1, 1⟩ = some false ∧
+    kassenkreditGrenzeEingehalten ⟨40000000, 120000000, true, true, some 40000000, true⟩ ⟨2026, 1, 1⟩ = some true ∧
+    kassenkreditGrenzeEingehalten ⟨40000000, 120000000, true, true, some 40000000, false⟩ ⟨2026, 1, 1⟩ = some false ∧
+    kassenkreditGrenzeEingehalten ⟨30000000, 120000000, false, true, none, false⟩ ⟨2026, 1, 1⟩ = some false ∧
+    kassenkreditGrenzeEingehalten ⟨30000000, 120000000, true, true, none, false⟩ ⟨2020, 10, 29⟩ = none := by decide +kernel
 
 /-- § 83 Abs 2: Verwendung für Investitionen. -/
-def fuerInvestitionZulaessig (ausgleich : Wertung) (einzahlungImJahr rueckzahlungNichtGefaehrdet : Wertung)
+def investitionsBedingungenErfuellt (ausgleich : Wertung) (einzahlungImJahr rueckzahlungNichtGefaehrdet : Wertung)
     (stichtag : Datum) : Option Wertung :=
   seit ⟨2020, 10, 30⟩ stichtag (Wertung.und ausgleich (Wertung.und einzahlungImJahr rueckzahlungNichtGefaehrdet))
 
-/-- § 83 Abs 1 Satz 2: Rückzahlung binnen Jahresfrist. -/
+/-- § 83 Abs 1 Satz 2: Rückzahlung binnen Jahresfrist. `none`: Rückzahlung vor der Aufnahme. -/
 def rueckzahlungRechtzeitig (aufnahme rueckzahlung stichtag : Datum) : Option Wertung :=
-  seit ⟨2020, 10, 30⟩ stichtag (binnenMonaten aufnahme rueckzahlung 12)
+  if Datum.lt rueckzahlung aufnahme then none
+  else seit ⟨2020, 10, 30⟩ stichtag (binnenMonaten aufnahme rueckzahlung 12)
 
 /-- Beispiel. -/
-example : fuerInvestitionZulaessig .ja .ja .ja ⟨2026, 1, 1⟩ = some .ja ∧
-    fuerInvestitionZulaessig .ja .nein .offen ⟨2026, 1, 1⟩ = some .nein ∧
-    fuerInvestitionZulaessig .offen .ja .ja ⟨2026, 1, 1⟩ = some .offen ∧
+example : investitionsBedingungenErfuellt .ja .ja .ja ⟨2026, 1, 1⟩ = some .ja ∧
+    investitionsBedingungenErfuellt .ja .nein .offen ⟨2026, 1, 1⟩ = some .nein ∧
+    investitionsBedingungenErfuellt .offen .ja .ja ⟨2026, 1, 1⟩ = some .offen ∧
     rueckzahlungRechtzeitig ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ ⟨2026, 3, 2⟩ = some .ja ∧
-    rueckzahlungRechtzeitig ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ ⟨2026, 3, 2⟩ = some .nein := by decide +kernel
+    rueckzahlungRechtzeitig ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ ⟨2026, 3, 2⟩ = some .nein ∧
+    rueckzahlungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ = none := by decide +kernel
 
 /-! ## § 84: Darlehen -/
 
@@ -219,30 +231,67 @@ example : darlehenGenehmigungNoetig ⟨true, true, false, 30000000, 90000000⟩ 
 def haftungGenehmigungNoetig (stand einzahlungen : Nat) (stichtag : Datum) : Option Bool :=
   seit ⟨2020, 1, 1⟩ stichtag (!imAnteil stand einzahlungen 1 4)
 
-/-- § 85 Abs 4: Läuft die Achtwochenfrist zur Untersagung am Tag `tag` noch? -/
+/-! ### Fristen in der Pandemie -/
+
+/-- LGBl. Nr. 35/2020 Art I § 1 Abs 1: Bei Einlangen vom 14. April bis 29. Mai 2020 beginnt die Frist am 2. Juni 2020. -/
+def fristbeginn (einlangen : Datum) : Datum :=
+  if Datum.le ⟨2020, 4, 14⟩ einlangen && Datum.le einlangen ⟨2020, 5, 29⟩ then ⟨2020, 6, 2⟩ else einlangen
+
+/-- LGBl. Nr. 116/2020 Art I § 1 Abs 1: Bei Einlangen vom 24. November 2020 bis 31. März 2021 verdoppelt sich die Frist. -/
+def fristVerdoppelt (einlangen : Datum) : Bool :=
+  Datum.le ⟨2020, 11, 24⟩ einlangen && Datum.le einlangen ⟨2021, 3, 31⟩
+
+/-- § 85 Abs 4: Läuft die Achtwochenfrist zur Untersagung am Tag `tag` noch? `none`: Tag vor dem Einlangen. -/
 def untersagungsfristOffen (einlangen tag stichtag : Datum) : Option Wertung :=
-  seit ⟨2020, 1, 1⟩ stichtag (binnenTagen einlangen tag 56)
+  if Datum.lt tag einlangen then none
+  else seit ⟨2020, 1, 1⟩ stichtag
+    (let b := fristbeginn einlangen
+     if Datum.lt tag b then .ja else binnenTagen b tag (if fristVerdoppelt einlangen then 112 else 56))
 
 /-- Beispiel: Anzeige vollständig am 2. März 2026, Fristende 27. April 2026. -/
 example : haftungGenehmigungNoetig 25 100 ⟨2026, 1, 1⟩ = some false ∧ haftungGenehmigungNoetig 26 100 ⟨2026, 1, 1⟩ = some true ∧
     untersagungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 4, 27⟩ ⟨2026, 3, 2⟩ = some .ja ∧
-    untersagungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 4, 28⟩ ⟨2026, 3, 2⟩ = some .nein := by decide +kernel
+    untersagungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 4, 28⟩ ⟨2026, 3, 2⟩ = some .nein ∧
+    untersagungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ = none := by decide +kernel
+
+/-- Die Ränder der Pandemiefristen: 13. April 2020 noch ab Einlangen, 14. April und 29. Mai ab 2. Juni (acht Wochen bis 28.
+Juli), 30. Mai wieder ab Einlangen; ab 24. November 2020 verdoppelt. -/
+example : untersagungsfristOffen ⟨2020, 4, 13⟩ ⟨2020, 6, 9⟩ ⟨2020, 6, 9⟩ = some .nein ∧
+    untersagungsfristOffen ⟨2020, 4, 14⟩ ⟨2020, 7, 28⟩ ⟨2020, 6, 2⟩ = some .ja ∧
+    untersagungsfristOffen ⟨2020, 4, 14⟩ ⟨2020, 7, 29⟩ ⟨2020, 6, 2⟩ = some .nein ∧
+    untersagungsfristOffen ⟨2020, 4, 14⟩ ⟨2020, 5, 1⟩ ⟨2020, 5, 1⟩ = some .ja ∧
+    untersagungsfristOffen ⟨2020, 5, 29⟩ ⟨2020, 7, 28⟩ ⟨2020, 6, 2⟩ = some .ja ∧
+    untersagungsfristOffen ⟨2020, 5, 30⟩ ⟨2020, 7, 28⟩ ⟨2020, 6, 2⟩ = some .nein ∧
+    untersagungsfristOffen ⟨2020, 11, 23⟩ ⟨2021, 1, 19⟩ ⟨2020, 11, 24⟩ = some .nein ∧
+    untersagungsfristOffen ⟨2020, 11, 24⟩ ⟨2021, 3, 16⟩ ⟨2020, 11, 24⟩ = some .ja ∧
+    untersagungsfristOffen ⟨2021, 3, 31⟩ ⟨2021, 5, 27⟩ ⟨2021, 3, 31⟩ = some .ja ∧
+    untersagungsfristOffen ⟨2021, 4, 1⟩ ⟨2021, 5, 28⟩ ⟨2021, 4, 1⟩ = some .nein := by decide +kernel
+
+/-- Der letzte Tag der verdoppelten Frist (112 Tage ab 1. März 2021: 21. Juni 2021) und der Tag danach. -/
+example : untersagungsfristOffen ⟨2021, 3, 1⟩ ⟨2021, 6, 21⟩ ⟨2021, 3, 1⟩ = some .ja ∧
+    untersagungsfristOffen ⟨2021, 3, 1⟩ ⟨2021, 6, 22⟩ ⟨2021, 3, 1⟩ = some .nein := by decide +kernel
 
 /-! ## §§ 92, 93: Rechnungsabschluss -/
 
 /-- § 92 Abs 3: Vorlage an den Gemeinderat spätestens drei Monate nach Ablauf des Haushaltsjahres. -/
 def abschlussAnGemeinderat (jahr : Nat) (tag stichtag : Datum) : Option Wertung :=
-  seit ⟨2025, 7, 1⟩ stichtag (binnenMonaten ⟨jahr, 12, 31⟩ tag 3)
+  if jahr < 2025 || Datum.lt tag ⟨jahr, 12, 31⟩ then none
+  else seit ⟨2025, 7, 1⟩ stichtag (binnenMonaten ⟨jahr, 12, 31⟩ tag 3)
 
 /-- § 93 Abs 3: Kenntnis der Aufsichtsbehörde spätestens vier Monate nach Ablauf. -/
 def abschlussAnAufsicht (jahr : Nat) (tag stichtag : Datum) : Option Wertung :=
-  seit ⟨2025, 7, 1⟩ stichtag (binnenMonaten ⟨jahr, 12, 31⟩ tag 4)
+  if jahr < 2025 || Datum.lt tag ⟨jahr, 12, 31⟩ then none
+  else seit ⟨2025, 7, 1⟩ stichtag (binnenMonaten ⟨jahr, 12, 31⟩ tag 4)
 
 /-- Beispiel. -/
 example : abschlussAnGemeinderat 2026 ⟨2027, 3, 31⟩ ⟨2027, 1, 1⟩ = some .ja ∧
     abschlussAnGemeinderat 2026 ⟨2027, 4, 1⟩ ⟨2027, 1, 1⟩ = some .nein ∧
     abschlussAnAufsicht 2026 ⟨2027, 4, 30⟩ ⟨2027, 1, 1⟩ = some .ja ∧
-    abschlussAnGemeinderat 2024 ⟨2025, 3, 31⟩ ⟨2025, 3, 31⟩ = none := by decide +kernel
+    abschlussAnGemeinderat 2024 ⟨2025, 3, 31⟩ ⟨2025, 7, 1⟩ = none ∧
+    abschlussAnGemeinderat 2025 ⟨2026, 3, 31⟩ ⟨2025, 6, 30⟩ = none ∧
+    abschlussAnGemeinderat 2026 ⟨2026, 12, 30⟩ ⟨2027, 1, 1⟩ = none ∧
+    abschlussAnGemeinderat 2025 ⟨2025, 12, 31⟩ ⟨2026, 1, 1⟩ = some .ja ∧
+    abschlussAnAufsicht 2026 ⟨2026, 12, 30⟩ ⟨2027, 1, 1⟩ = none := by decide +kernel
 
 /-! ## § 106: Erwerb, Verkauf und Leasing -/
 
@@ -258,18 +307,25 @@ def erwerbGenehmigungNoetig (preis einzahlungen : Nat) (binnenDreiMonaten hypoth
 def veraeusserungGenehmigungNoetig (wert einzahlungen : Nat) (stichtag : Datum) : Option Bool :=
   seit ⟨2020, 10, 30⟩ stichtag (!imAnteil wert einzahlungen 20 100)
 
-/-- § 106 Abs 3: Gilt die Genehmigung als erteilt? `reagiert` heißt: die Aufsichtsbehörde hat binnen der Frist versagt, Bedenken
-geäußert oder um Aufklärung ersucht. -/
-def alsErteilt (vollstaendigerAntrag tag : Datum) (reagiert : Bool) (stichtag : Datum) : Option Wertung :=
-  seit ⟨2020, 10, 30⟩ stichtag
-    (if reagiert then .nein else Wertung.nicht (binnenMonaten vollstaendigerAntrag tag 3))
+/-- § 106 Abs 3: Gilt die Genehmigung am Tag `tag` als erteilt? `reagiertAm`: Tag, an dem die Aufsichtsbehörde versagt, Bedenken
+geäußert oder um Aufklärung ersucht hat (`none`: nicht). Nur eine Reaktion innerhalb der Frist hindert die Fiktion. Mit den
+Pandemiefristen (`fristbeginn`, `fristVerdoppelt`). `none`: Tag oder Reaktion vor dem Einlangen. -/
+def alsErteilt (vollstaendigerAntrag tag : Datum) (reagiertAm : Option Datum) (stichtag : Datum) : Option Wertung :=
+  if Datum.lt tag vollstaendigerAntrag || reagiertAm.any (Datum.lt · vollstaendigerAntrag) then none
+  else seit ⟨2020, 10, 30⟩ stichtag
+    (let b := fristbeginn vollstaendigerAntrag
+     let n := if fristVerdoppelt vollstaendigerAntrag then 6 else 3
+     let abgelaufen := if Datum.lt tag b then .nein else Wertung.nicht (binnenMonaten b tag n)
+     match reagiertAm with
+     | none => abgelaufen
+     | some d => Wertung.und abgelaufen (Wertung.nicht (if Datum.lt d b then .ja else binnenMonaten b d n)))
 
-/-- Schweigt die Aufsichtsbehörde bis nach dem Ende der Frist, gilt die Genehmigung als erteilt. -/
-theorem schweigen_genehmigt (a t s : Datum) (hs : Datum.le ⟨2020, 10, 30⟩ s = true) (h : binnenMonaten a t 3 = .nein) :
-    alsErteilt a t false s = some .ja := by
+/-- Schweigt die Aufsichtsbehörde bis nach dem Ende der Frist, gilt die Genehmigung als erteilt (ohne Pandemiefristen). -/
+theorem ooego_schweigen_genehmigt (a t s : Datum) (hs : Datum.le ⟨2020, 10, 30⟩ s = true) (ha : Datum.lt t a = false)
+    (hb : fristbeginn a = a) (hv : fristVerdoppelt a = false) (h : binnenMonaten a t 3 = .nein) :
+    alsErteilt a t none s = some .ja := by
   unfold alsErteilt seit
-  rw [ite_eq_left hs, h]
-  rfl
+  simp [ha, ite_eq_left hs, hb, hv, h, Wertung.nicht]
 
 /-- Beispiel: Einzahlungen 1 Mio. Euro, 20 % sind 200 000 Euro. -/
 example : erwerbGenehmigungNoetig 20000001 100000000 false false ⟨2026, 1, 1⟩ = some .ja ∧
@@ -278,8 +334,20 @@ example : erwerbGenehmigungNoetig 20000001 100000000 false false ⟨2026, 1, 1�
     erwerbGenehmigungNoetig 100 100000000 false true ⟨2026, 1, 1⟩ = some .offen ∧
     veraeusserungGenehmigungNoetig 20000000 100000000 ⟨2026, 1, 1⟩ = some false ∧
     veraeusserungGenehmigungNoetig 20000001 100000000 ⟨2026, 1, 1⟩ = some true ∧
-    alsErteilt ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ false ⟨2026, 3, 2⟩ = some .ja ∧
-    alsErteilt ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ false ⟨2026, 3, 2⟩ = some .nein ∧
-    alsErteilt ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ true ⟨2026, 3, 2⟩ = some .nein := by decide +kernel
+    alsErteilt ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ none ⟨2026, 3, 2⟩ = some .ja ∧
+    alsErteilt ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ none ⟨2026, 3, 2⟩ = some .nein ∧
+    alsErteilt ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ (some ⟨2026, 6, 2⟩) ⟨2026, 3, 2⟩ = some .nein ∧
+    alsErteilt ⟨2026, 3, 2⟩ ⟨2026, 6, 4⟩ (some ⟨2026, 6, 3⟩) ⟨2026, 3, 2⟩ = some .ja ∧
+    alsErteilt ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ none ⟨2026, 3, 2⟩ = none ∧
+    alsErteilt ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ (some ⟨2026, 3, 1⟩) ⟨2026, 3, 2⟩ = none ∧
+    alsErteilt ⟨2020, 4, 14⟩ ⟨2020, 9, 2⟩ none ⟨2020, 11, 1⟩ = some .nein ∧
+    alsErteilt ⟨2020, 4, 14⟩ ⟨2020, 9, 3⟩ none ⟨2020, 11, 1⟩ = some .ja ∧
+    alsErteilt ⟨2020, 4, 14⟩ ⟨2020, 5, 1⟩ none ⟨2020, 11, 1⟩ = some .nein ∧
+    alsErteilt ⟨2020, 11, 24⟩ ⟨2021, 5, 23⟩ none ⟨2020, 11, 24⟩ = some .nein ∧
+    alsErteilt ⟨2020, 11, 24⟩ ⟨2021, 5, 25⟩ none ⟨2020, 11, 24⟩ = some .offen ∧
+    alsErteilt ⟨2020, 11, 24⟩ ⟨2021, 5, 26⟩ none ⟨2020, 11, 24⟩ = some .ja := by decide +kernel
+
+/-- Eine Reaktion noch vor dem 2. Juni 2020 hindert die Fiktion. -/
+example : alsErteilt ⟨2020, 4, 14⟩ ⟨2020, 9, 3⟩ (some ⟨2020, 5, 1⟩) ⟨2020, 11, 1⟩ = some .nein := by decide +kernel
 
 end AustrianLawLean.OoeGO.Haushalt

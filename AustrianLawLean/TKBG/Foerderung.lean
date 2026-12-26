@@ -59,7 +59,7 @@ LVwG, VwGH und VfGH): keine Entscheidung zu §§ 38 bis 38b gefunden.
 * Die Tabelle ist eine Formel: Je Wochenstunde steigt jeder Satz bis 20 Stunden um 1, darüber um 3 Prozentpunkte
   (`tabelle_formel`; für die Stunden 15 bis 60 bewiesen).
 * Abs 2 verlangt erste > zweite > dritte > jede weitere Gruppe; die Tabelle hält das für jede Stundenzahl ein
-  (`staffelung`).
+  (`tkbg_staffelung`).
 * Die Umstellung auf die Entlohnungsstufe 8 ändert die Prozentsätze nicht, nur die Bezugsgröße (`stufe_2027`).
 * Ab welcher Gruppenart gezählt wird, ist je Art getrennt: Eine zweite Gruppe einer anderen Art zählt wieder als erste
   (`zweiteArt_wieder_erste`).
@@ -84,7 +84,7 @@ der Zählung des Erhalters nummeriert. Die Förderungen zählen innerhalb des Ki
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 38, 38a, 38b TKBG (Tirol): Beiträge je Gruppe nach Wochenöffnungszeit, Doppelbesetzung, Leitung, Referenzstufe | `beitragGruppe`, `tabelle_formel`, `staffelung`
+-- Modultabelle: §§ 38, 38a, 38b TKBG (Tirol): Beiträge je Gruppe nach Wochenöffnungszeit, Doppelbesetzung, Leitung, Referenzstufe | `beitragGruppe`, `tabelle_formel`, `tkbg_staffelung`
 
 namespace AustrianLawLean.TKBG.Foerderung
 
@@ -177,11 +177,20 @@ inductive Erhalter where
   | sonstiger
   deriving DecidableEq, Repr
 
+/-- Stimmt die Zählung der Gruppen? Je Art gibt es nur eine erste, zweite und so weiter (Abs 2 Satz 2 und 3), und die n-te
+setzt eine (n−1)-te derselben Art voraus. Integrationsgruppen zählen nicht mit (Abs 2 letzter Satz). -/
+def nummerierungMoeglich (gruppen : List Gruppe) : Bool :=
+  let gewoehnlich := gruppen.filter (fun g => !g.integration)
+  gewoehnlich.all fun g =>
+    (gewoehnlich.filter (fun h => h.art == g.art && h.nummer == g.nummer)).length == 1 &&
+      (g.nummer ≤ 1 || gruppen.any (fun h => h.art == g.art && h.nummer + 1 == g.nummer))
+
 /-- Die gesamte Förderung nach § 38a Abs 1 im Kindergartenjahr in v.H. des Referenzbetrags. `none`: vor dem 1. September
-2022, oder eine Gruppe hat eine Stundenzahl oder Nummer außerhalb der Tabelle. Bund und Land: 0 (§ 38 Abs 2). -/
+2022, eine Gruppe hat eine Stundenzahl oder Nummer außerhalb der Tabelle, oder die Zählung ist unmöglich (doppelte oder
+fehlende Nummer, `nummerierungMoeglich`). Bund und Land: 0 (§ 38 Abs 2). -/
 def foerderungImKindergartenjahr (stichtag : Datum) (e : Erhalter) (gruppen : List Gruppe) : Option Nat :=
   if e == .bundOderLand then some 0
-  else if Datum.lt stichtag tabellenBeginn then none
+  else if Datum.lt stichtag tabellenBeginn || !nummerierungMoeglich gruppen then none
   else match gruppen.mapM (beitragGruppe stichtag) with
     | none => none
     | some bs =>
@@ -211,11 +220,11 @@ theorem tabelle_formel :
   decide
 
 /-- Die Tabelle hat jede Stundenzahl von 15 bis 60 genau einmal. -/
-theorem tabelle_vollstaendig : tabelle.map (·.1) = (List.range 46).map (fun i => 60 - i) := by decide
+theorem tkbg_tabelle_vollstaendig : tabelle.map (·.1) = (List.range 46).map (fun i => 60 - i) := by decide
 
 /-- **§ 38a Abs 2 Satz 2 eingehalten:** In jeder Zeile ist der Satz der ersten Gruppe höher als der der zweiten, dieser höher als
 der der dritten und dieser höher als der jeder weiteren. -/
-theorem staffelung : ∀ z ∈ tabelle, z.2.2.1 < z.2.1 ∧ z.2.2.2.1 < z.2.2.1 ∧ z.2.2.2.2 < z.2.2.2.1 := by decide
+theorem tkbg_staffelung : ∀ z ∈ tabelle, z.2.2.1 < z.2.1 ∧ z.2.2.2.1 < z.2.2.1 ∧ z.2.2.2.2 < z.2.2.2.1 := by decide
 
 /-- **Wochenöffnungszeit wirkt:** Mehr Stunden geben in der Tabelle für jede Gruppennummer mehr. -/
 theorem mehr_stunden_mehr :
@@ -254,11 +263,15 @@ theorem foerderung_faelle :
       foerderungImKindergartenjahr ⟨2027, 1, 1⟩ .bundOderLand [⟨.hort, 1, false, 20, 5⟩] = some 0 ∧
       foerderungImKindergartenjahr ⟨2027, 1, 1⟩ .sonstiger [⟨.hort, 1, false, 61, 0⟩] = none ∧
       foerderungImKindergartenjahr ⟨2022, 8, 31⟩ .sonstiger [⟨.hort, 1, false, 20, 0⟩] = none ∧
-      beitragGruppe ⟨2027, 1, 1⟩ ⟨.hort, 0, false, 20, 0⟩ = none := by
+      beitragGruppe ⟨2027, 1, 1⟩ ⟨.hort, 0, false, 20, 0⟩ = none ∧
+      foerderungImKindergartenjahr ⟨2027, 1, 1⟩ .sonstiger [⟨.hort, 1, false, 20, 0⟩, ⟨.hort, 1, false, 20, 0⟩] = none ∧
+      foerderungImKindergartenjahr ⟨2027, 1, 1⟩ .sonstiger [⟨.hort, 2, false, 20, 0⟩] = none ∧
+      foerderungImKindergartenjahr ⟨2027, 1, 1⟩ .sonstiger [⟨.hort, 1, true, 20, 0⟩, ⟨.hort, 1, true, 20, 0⟩]
+        = some (80 + 80 + 9) := by
   decide
 
 /-- **Leitungsbeitrag:** eine Gruppe 7 v.H., drei Gruppen 11 v.H., keine Gruppe 0. -/
-theorem leitung_faelle : beitragLeitung 1 = 7 ∧ beitragLeitung 3 = 11 ∧ beitragLeitung 0 = 0 := by decide
+theorem tkbg_leitung_faelle : beitragLeitung 1 = 7 ∧ beitragLeitung 3 = 11 ∧ beitragLeitung 0 = 0 := by decide
 
 /-- **Außerhalb des Kindergartenjahres:** zwei Gruppen, je 100 geöffnete Stunden: 1800 Zehntausendstel (18 v.H.). -/
 theorem ausserhalb_faelle : beitragAusserhalb 2 100 = 1800 ∧ beitragAusserhalb 1 1 = 9 := by decide
