@@ -24,9 +24,9 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach §§ 100, 101 StVO;
 
 ## Befunde
 
-* **Haft beim zweiten Mal** (`stvo_vorstrafen_haft`): statt der Geldstrafe, nicht zusätzlich. Ab der dritten Tat ist beides zugleich möglich.
+* **Haft beim zweiten Mal** (`stvo_vorstrafen_haft`): Die Behörde kann sie an Stelle der Geldstrafe verhängen, nicht zusätzlich. Ab der dritten Tat ist beides zugleich möglich.
 * **Mehrere Taten** (`stvo_zahl_der_strafen`): Fehlen am Fahrrad Licht, Bremse und Glocke, gibt es eine Strafe, nicht drei.
-* **Parkkralle** (`stvo_parkkralle`): Wer im Halteverbot steht, dem droht sie; wer vor einer Hauseinfahrt parkt, nicht. Deren Verbot (§ 24 Abs 3 lit b) steht nicht in der Liste.
+* **Parkkralle** (`stvo_parkkralle`): Im Halteverbot ist sie möglich, aber nur, wenn die Verfolgung des Lenkers aus Gründen in seiner Person offenbar unmöglich oder wesentlich erschwert wäre. Vor einer Hauseinfahrt ist sie nach dieser Bestimmung nicht möglich. Deren Verbot (§ 24 Abs 3 lit b) steht nicht in der Liste.
 * **70 Euro statt mindestens 200 Euro** (`stvo_organstrafe_geschwindigkeit`): Bei 31 km/h zu viel darf die Polizei 70 Euro sofort einheben. Kommt es zu einem Strafverfahren, drohen für dieselbe Fahrt mindestens 200 Euro (§ 99 Abs 2d).
 * **Anonymverfügung auf der Autobahn** (`stvo_anonymverfuegung_autobahn`): Die festen Beträge von 30, 45 und 60 Euro stehen nur noch bis 31. Dezember 2026 im Gesetz.
 * **Verweis ins Leere** (`stvo_fahrt_unterbrechen`): Abs 3b erlaubt, die Weiterfahrt zu verhindern, solange „die gemäß Abs. 3 festgesetzte vorläufige Sicherheit“ fehlt. Der alte Abs 3 mit dieser Sicherheit ist durch BGBl I 123/2015 aufgehoben. Seit 2022 regelt Abs 3 Mängel am Fahrrad. Ob eine Sicherheit nach § 37a VStG genügt, ist offen. Dafür spricht die Regierungsvorlage (775 der Beilagen, XXV. GP, zu Z 18): Abs 3 entfiel, weil § 37a VStG selbst keine niedrige Obergrenze mehr hat; an Abs 3b denkt sie dabei nicht.
@@ -88,7 +88,7 @@ def haft (vorstrafenGleicheTat : Nat) (notwendig : Wertung) : Haft :=
     | .offen => .offen
     | .ja => if vorstrafenGleicheTat = 1 then .stattGeldstrafe else .auchNebenGeldstrafe
 
-/-- Befund: Die erste Tat bringt nie Haft. Beim zweiten Mal ersetzt sie die Geldstrafe, ab dem dritten Mal ist beides möglich. -/
+/-- Befund: Die erste Tat bringt nie Haft. Beim zweiten Mal kann sie an die Stelle der Geldstrafe treten, ab dem dritten Mal ist beides zugleich möglich. -/
 theorem stvo_vorstrafen_haft :
     haft 0 ja = .keine ∧ haft 1 ja = .stattGeldstrafe ∧ haft 2 ja = .auchNebenGeldstrafe ∧ haft 3 ja = .auchNebenGeldstrafe ∧ haft 1 nein = .keine ∧ haft 2 nein = .keine ∧ haft 1 offen = .offen ∧ haft 0 offen = .keine := by
   decide
@@ -135,19 +135,34 @@ theorem stvo_parkkralle :
     parkkralle true (.verbot .abs1a) offen = offen ∧ parkkralle false (.verbot .abs1a) ja = nein ∧ (HaltenParken.verbote1 ++ HaltenParken.verbote3).filter (fun v => (Abstellverstoss.verbot v).inListe) = [.abs1a, .abs1d, .abs1e, .abs1f, .abs1i, .abs1k, .abs1m, .abs1n, .abs3a, .abs3f, .abs3i] := by
   decide
 
-/-- § 100 Abs 3a Satz 4, Abs 3b Satz 3: Muss die Sperre sofort weg?
+/-- Wie weit das Strafverfahren gegen den Lenker ist. -/
+inductive Verfahrensstand where
+  | nichtAbgeschlossen
+  /-- Abgeschlossen, die Strafe ist noch nicht vollzogen. -/
+  | strafeOffen
+  | strafeVollzogen
+  /-- Ohne Strafe beendet, etwa eingestellt. -/
+  | ohneStrafe
+  deriving DecidableEq, Repr
+
+/-- § 100 Abs 3a Satz 4, Abs 3b Satz 3: Muss die Sperre sofort weg? Endet das Verfahren ohne Strafe, sagt der Text nichts, weil es keine Strafe zu vollziehen gibt: `offen`. Dass die Sperre dann bleiben dürfte, folgt daraus nicht.
     * @key p100/abs3a/satz4
     * @key p100/abs3b/satz3 -/
-def sperreAufheben (verfahrenAbgeschlossen strafeVollzogen sicherheitGeleistet : Bool) : Bool := (verfahrenAbgeschlossen && strafeVollzogen) || sicherheitGeleistet
+def sperreAufheben (v : Verfahrensstand) (sicherheitGeleistet : Bool) : Wertung :=
+  if sicherheitGeleistet then ja else
+    match v with
+    | .strafeVollzogen => ja
+    | .ohneStrafe => offen
+    | .nichtAbgeschlossen | .strafeOffen => nein
 
-/-- Befund: Es genügt, die Sicherheit zu zahlen. Ist das Verfahren zu Ende, aber die Strafe offen, darf die Sperre bleiben. -/
-theorem stvo_sperre_aufheben : sperreAufheben false false true = true ∧ sperreAufheben true true false = true ∧ sperreAufheben true false false = false ∧ sperreAufheben false true false = false := by
+/-- Befund: Es genügt, die Sicherheit zu zahlen. Ist das Verfahren zu Ende, aber die Strafe offen, darf die Sperre bleiben. Nach einer Einstellung ist es nach dem Wortlaut offen. -/
+theorem stvo_sperre_aufheben : sperreAufheben .nichtAbgeschlossen true = ja ∧ sperreAufheben .strafeVollzogen false = ja ∧ sperreAufheben .strafeOffen false = nein ∧ sperreAufheben .nichtAbgeschlossen false = nein ∧ sperreAufheben .ohneStrafe false = offen ∧ sperreAufheben .ohneStrafe true = ja := by
   decide
 
 /-- Was nach § 100 Abs 3b mit der Fahrt geschieht. -/
 inductive Unterbrechung where
-  /-- Weiterfahren ist erlaubt. -/
-  | keine
+  /-- Abs 3b gibt keine Handhabe, die Weiterfahrt zu verhindern. Andere Bestimmungen können es erlauben, etwa § 5b bei Alkohol. -/
+  | nichtNachAbs3b
   /-- Ob die Weiterfahrt verhindert werden darf, ist wegen des Verweises auf den aufgehobenen Abs 3 offen. -/
   | grundlageOffen
   /-- Wie `grundlageOffen`; nach 72 Stunden kommt die Beschlagnahme des Kraftfahrzeugs dazu. -/
@@ -158,12 +173,12 @@ inductive Unterbrechung where
     * @key p100/abs3b/satz1
     * @key p100/abs3b/satz4 -/
 def unterbrechung (sicherheitFestgesetzt gezahlt kraftfahrzeug : Bool) (minuten : Nat) : Unterbrechung :=
-  if !sicherheitFestgesetzt || gezahlt then .keine
+  if !sicherheitFestgesetzt || gezahlt then .nichtNachAbs3b
   else if kraftfahrzeug && 72 * 60 < minuten then .grundlageOffenAuchBeschlagnahme else .grundlageOffen
 
-/-- Befund: Wer zahlt, darf weiterfahren. Sonst ist offen, ob Abs 3b noch eine Grundlage gibt. -/
+/-- Befund: Wer die Sicherheit zahlt, darf nach Abs 3b nicht mehr festgehalten werden. Sonst ist offen, ob Abs 3b noch eine Grundlage gibt. -/
 theorem stvo_fahrt_unterbrechen :
-    unterbrechung true true true 0 = .keine ∧ unterbrechung false false true 5000 = .keine ∧ unterbrechung true false true 4320 = .grundlageOffen ∧ unterbrechung true false true 4321 = .grundlageOffenAuchBeschlagnahme ∧ unterbrechung true false false 4321 = .grundlageOffen := by
+    unterbrechung true true true 0 = .nichtNachAbs3b ∧ unterbrechung false false true 5000 = .nichtNachAbs3b ∧ unterbrechung true false true 4320 = .grundlageOffen ∧ unterbrechung true false true 4321 = .grundlageOffenAuchBeschlagnahme ∧ unterbrechung true false false 4321 = .grundlageOffen := by
   decide
 
 /-! ## Strafzettel und Anonymverfügung (§ 100 Abs 5 bis 5c) -/

@@ -36,7 +36,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 94 bis 95 StVO; die meis
 
 * **§ 95 Abs 1a und 1b:** Nach den Materialien (ErläutRV 411 BlgNR 28. GP) wirken sie erst, wenn ein Landesgesetz dasselbe bestimmt. Ob es eines gibt, ist Eingabe; unbekannt heißt `offen`.
 * **Strafen:** § 94b nennt sie nicht eigens. Das Modell folgt VwGH 0949/79 und ordnet sie der Bezirksverwaltungsbehörde zu.
-* **Anzeige eines Umzugs außerhalb reiner Gemeindestraßen:** § 94b nennt sie nicht. Ob daher das Land oder der Bezirk sie entgegennimmt, bleibt `offen`.
+* **Anzeige eines Umzugs außerhalb reiner Gemeindestraßen:** § 94b nennt sie nicht. Für das Land spricht seine allgemeine Zuständigkeit (§ 94a Abs 1, VwGH Ra 2025/02/0079). Für den Bezirk spricht, dass er den Verkehr überwacht und regelt (§ 94b Abs 1 lit a), worauf die Anzeige zielt, und dass § 95 sie in Polizeistädten der Landespolizeidirektion gibt. In den gelesenen Rechtssätzen steht dazu nichts; das Ergebnis bleibt `offen`.
 * **Abschlepptarife an anderen Straßen:** § 94b Abs 1 lit c nimmt sie aus; das Modell ordnet sie daher dem Land zu.
 * **Baustellenverordnung auf der Autobahn** (§ 43 Abs 1a): vom Ministerium ausgenommen; es gilt die allgemeine Regel nach dem Gebiet.
 * **Wien:** Der Magistrat ist Gemeinde und Bezirksverwaltungsbehörde zugleich; das Modell nennt, in welcher Rolle er entscheidet.
@@ -445,6 +445,7 @@ structure Anhoerung where
 
 /-- § 94f: Wen muss die Behörde vorher anhören? `gemeindeBetroffen`: Der Akt betrifft eine Gemeinde (beim Bescheid: das Gebiet nur einer). `polizeistadtBetroffen`: Er erstreckt sich auf eine Polizeistadt. `berufsgruppe`: Interessen von Mitgliedern einer Berufsgruppe sind berührt.
     Ist die Gemeinde selbst Straßenerhalter, entfällt ihre Anhörung; dann ist sie als Straßenerhalter beteiligt (§ 98 Abs 1).
+    Vor Strafen und vor der Anordnung von Verkehrsunterricht ist niemand anzuhören. Eine Gemeinde entscheidet darüber nie (§ 94c Abs 2 Satz 2); `gemeindeEntscheidet` ist dort ohne Bedeutung.
     * @key p94f/abs1/satz1
     * @key p94f/abs1/lita/satz1
     * @key p94f/abs1/lita/z1
@@ -465,13 +466,13 @@ def anzuhoeren (gemeindeEntscheidet : Bool) (a : Akt) (gefahrImVerzug : Wertung)
   | .verordnung true => ⟨nein, nein, nein⟩
   | .verordnung false => ⟨gem, pol, und noetig berufsgruppe⟩
   | .bescheid => ⟨gem, pol, nein⟩
-  | .strafeOderVerkehrsunterricht => ⟨nein, if gemeindeEntscheidet then pol else nein, nein⟩
+  | .strafeOderVerkehrsunterricht => ⟨nein, nein, nein⟩
 
 /-- Befund: Vor einem Halteverbot muss der Bezirk die Gemeinde anhören, außer sie erhält die Straße selbst. Vor einer Strafe ist niemand anzuhören. -/
 theorem stvo_anhoerung :
     anzuhoeren false (.verordnung false) nein true false false ja = ⟨ja, nein, ja⟩ ∧ anzuhoeren false (.verordnung false) nein true true true nein = ⟨nein, ja, nein⟩ ∧ anzuhoeren false (.verordnung false) ja true false true ja = ⟨nein, nein, nein⟩ ∧
     anzuhoeren false (.verordnung true) nein true false true ja = ⟨nein, nein, nein⟩ ∧ anzuhoeren true (.verordnung false) nein true false true ja = ⟨nein, ja, ja⟩ ∧ anzuhoeren false .bescheid nein true false true ja = ⟨ja, ja, nein⟩ ∧ anzuhoeren false .bescheid nein false false false ja = ⟨nein, nein, nein⟩ ∧
-    anzuhoeren false .strafeOderVerkehrsunterricht nein true false true ja = ⟨nein, nein, nein⟩ ∧ anzuhoeren true .strafeOderVerkehrsunterricht nein true false true ja = ⟨nein, ja, nein⟩ := by
+    anzuhoeren false .strafeOderVerkehrsunterricht nein true false true ja = ⟨nein, nein, nein⟩ := by
   decide
 
 end AustrianLawLean.StVO.Zustaendigkeit

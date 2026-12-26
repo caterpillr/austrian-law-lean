@@ -38,7 +38,7 @@ SOLL = [
     ("religionNichtGegenWillen", "§ 5 Kindererziehungsgesetz", "NOR12121497", "RelKEG/Kindererziehung", "3bbaf26eec"),
     ("fingerabdruck", "§ 8 Passgesetz", "NOR40105904", "PassG/Ausstellung", "ac46d4039e"),
     ("radAllein", "§ 65 + § 68a Straßenverkehrsordnung", "NOR40276988 NOR40276991", "StVO/Alter", "e12514b574"),
-    ("rollschuheAllein", "§ 88a Straßenverkehrsordnung", "NOR40147690", "StVO/SpielUndWintersport", "4e1135528e"),
+    ("rollschuheAllein", "§ 88a Straßenverkehrsordnung", "NOR40147690", "StVO/SpielUndWintersport", "d8a01e0e08"),
     ("feuerwerkF1", "§ 15 Pyrotechnikgesetz", "NOR40113770", "PyroTG/Altersgrenzen", "edb87ce648"),
     ("pflegeKind", "§ 16 Urlaubsgesetz", "NOR40255835", "UrlG/Pflegefreistellung", "ea0feca987"),
     ("radhelm", "§ 68 Straßenverkehrsordnung", "NOR40276989", "StVO/Alter", "b2daf594c6"),

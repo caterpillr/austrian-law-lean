@@ -10,7 +10,7 @@ Fassung: RIS, Straßenverkehrsordnung 1960 (Gesetzesnummer `10011336`), geltende
 * **Drei Stufen:** Die Polizei nimmt das Fahrzeug vor Ort weg (vorläufige Beschlagnahme). Die Behörde muss das binnen zwei Wochen mit Bescheid bestätigen (Beschlagnahme). Am Ende kann sie das Fahrzeug für verfallen erklären.
 * **Vor Ort:** mehr als 60 km/h zu schnell im Ortsgebiet, mehr als 70 außerhalb, mit einem Messgerät festgestellt.
 * **Beschlagnahme und Verfall:** mehr als 80 oder 90 km/h zu schnell. Wurde der Führerschein in den letzten vier Jahren wegen eines schweren Verkehrsdelikts entzogen, reichen mehr als 60 oder 70 km/h.
-* **Fremdes Auto:** Bis 30. September 2027 bekommen es Eigentümer, Miteigentümer oder Leasinggeber zurück. Der Lenker darf dieses Auto dann nicht mehr lenken. Danach entfällt diese Ausnahme; der VfGH hat sie aufgehoben.
+* **Fremdes Auto:** Die Polizei nimmt es trotzdem vorläufig weg. Bei Taten bis 30. September 2027 bekommen es Eigentümer, Miteigentümer oder Leasinggeber zurück, wenn sie ihr Recht nachweisen. Hat der Lenker die Grenzen für Beschlagnahme und Verfall überschritten, darf er dieses Auto nicht mehr lenken. Für spätere Taten entfällt diese Ausnahme; der VfGH hat sie aufgehoben.
 
 ## Rechtsprechung
 
@@ -26,7 +26,7 @@ Gesucht in der Judikatur des VfGH nach „StVO §99b“ (ein Treffer) und des OG
 ## Befunde
 
 * **Vor Ort weggenommen, aber nicht behalten** (`stvo_stufen`): Wer ohne früheren Entzug 61 bis 80 km/h zu schnell im Ortsgebiet fährt, verliert das Auto vorläufig. Bestätigen darf die Behörde das nicht. Die Polizei kann den früheren Entzug vor Ort nicht prüfen; so begründen es die Erläuterungen.
-* **Leasingauto** (`stvo_fremdes_auto`): Bis 30. September 2027 wird es nicht beschlagnahmt, ab 1. Oktober 2027 schon.
+* **Leasingauto** (`stvo_fremdes_auto`): Auch ein fremdes Auto nimmt die Polizei vor Ort vorläufig weg; § 99a kennt keine Ausnahme. Mit Bescheid beschlagnahmen darf es die Behörde bei Taten bis 30. September 2027 nicht. Der Eigentümer bekommt es zurück, der Raser darf es nicht mehr lenken. Bei Taten ab 1. Oktober 2027 kann es auch die Behörde beschlagnahmen.
 * **Section Control** (`stvo_stufen`): Ohne Anhaltung gibt es keine vorläufige Beschlagnahme. Die Behörde kann das Fahrzeug aber mit Bescheid beschlagnahmen.
 * **Zwei Wochen ohne Bescheid** (`stvo_erloeschen`): Dann erlischt die vorläufige Beschlagnahme von selbst.
 
@@ -35,7 +35,8 @@ Gesucht in der Judikatur des VfGH nach „StVO §99b“ (ein Treffer) und des OG
 * **Erste Stufe nur bei Anhaltung:** Der Wortlaut des § 99a Abs 1 sagt das nicht ausdrücklich; die Erläuterungen (2092 BlgNR 27. GP, zu § 99b) sagen, bei automatischer Überwachung finde keine vorläufige Beschlagnahme statt, weil der Kontakt zum Lenker fehlt.
 * **Letzte vier Jahre:** Das Modell zählt vom Tag der früheren Entziehung bis zum Stichtag, den der Aufrufer wählt. Ob die neue Tat oder der Bescheid zählt, sagt das Gesetz nicht. Am vierten Jahrestag selbst ist das Ergebnis `offen`.
 * **Fristende am freien Tag:** Ob die zwei Wochen dann bis zum nächsten Werktag laufen, ist `offen`.
-* **Ab 1. Oktober 2027:** Das Fahrzeug eines Dritten kann beschlagnahmt werden, wenn er die Verwendung ermöglicht hat. Beim gestohlenen Fahrzeug schließt der VfGH den Verfall aus. Damit fehlt auch der Zweck der Beschlagnahme, ihn zu sichern (Folgerung des Modells).
+* **Stichtag ist der Tag der Tat:** Auf Taten, die bis zum Ablauf der Frist begangen sind, ist das aufgehobene Gesetz weiter anzuwenden (Art 140 Abs 7 B-VG).
+* **Taten ab 1. Oktober 2027:** Das Fahrzeug eines Dritten kann beschlagnahmt werden, wenn er die Verwendung ermöglicht hat. Beim gestohlenen Fahrzeug schließt der VfGH den Verfall aus. Damit fehlt auch der Zweck der Beschlagnahme, ihn zu sichern (Folgerung des Modells).
 
 ## Zeitlicher Bereich
 
@@ -132,10 +133,17 @@ inductive Fahrzeug where
   | fremdesEntzogen
   deriving DecidableEq, Repr
 
-/-- Gilt an dem Tag noch die Ausnahme für fremde Fahrzeuge? Bis 30. September 2027 (VfGH G30/2025). -/
-def ausnahmeGilt (tag : Datum) : Bool := tag.le ⟨2027, 9, 30⟩
+/-- Gilt für eine Tat an diesem Tag noch die Ausnahme für fremde Fahrzeuge? Für Taten bis 30. September 2027 (VfGH G30/2025, Art 140 Abs 7 B-VG). -/
+def ausnahmeGilt (tattag : Datum) : Bool := tattag.le ⟨2027, 9, 30⟩
 
-/-- § 99b Abs 1 und 2 Satz 2: Muss die Behörde das Fahrzeug beschlagnahmen? Der Verfall muss zu sichern sein (`geboten`), und die Überschreitung muss gemessen und schwer genug sein. Fremde Fahrzeuge sind bis 30. September 2027 ausgenommen, gestohlene auch danach.
+/-- Können Beschlagnahme und Verfall dieses Fahrzeug nach einer Tat an diesem Tag überhaupt treffen? Fremde nur bei Taten ab 1. Oktober 2027, gestohlene nie. -/
+def Fahrzeug.erfasst (fz : Fahrzeug) (tattag : Datum) : Bool :=
+  match fz with
+  | .eigenes => true
+  | .fremdesUeberlassen => !ausnahmeGilt tattag
+  | .fremdesEntzogen => false
+
+/-- § 99b Abs 1 und 2 Satz 2: Muss die Behörde das Fahrzeug beschlagnahmen? Der Verfall muss zu sichern sein (`geboten`), und die Überschreitung muss gemessen und schwer genug sein. Fremde Fahrzeuge sind bei Taten bis 30. September 2027 ausgenommen, gestohlene auch danach. Die vorläufige Beschlagnahme durch die Polizei (`vorlaeufig`) trifft auch fremde Fahrzeuge.
     Eine Beschwerde schiebt die Beschlagnahme nicht auf.
     * @key p99b/abs1/satz1
     * @key p99b/abs1/s1
@@ -143,14 +151,9 @@ def ausnahmeGilt (tag : Datum) : Bool := tag.le ⟨2027, 9, 30⟩
     * @key p99b/abs2/z1
     * @key p99b/abs2/z2
     * @key p99b/abs2/z3 -/
-def beschlagnahme (f : Feststellung) (schwer geboten : Wertung) (fz : Fahrzeug) (tag : Datum) : Wertung :=
-  let moeglich := match fz with
-    | .eigenes => true
-    | .fremdesUeberlassen => !ausnahmeGilt tag
-    | .fremdesEntzogen => false
-  und (ofBool (f.technisch && moeglich)) (und schwer geboten)
+def beschlagnahme (f : Feststellung) (schwer geboten : Wertung) (fz : Fahrzeug) (tattag : Datum) : Wertung := und (ofBool (f.technisch && fz.erfasst tattag)) (und schwer geboten)
 
-/-- § 99d: Was gilt für das fremde Fahrzeug bis 30. September 2027? -/
+/-- § 99d: Was gilt für das fremde Fahrzeug bei Taten bis 30. September 2027? -/
 inductive FolgeFremd where
   /-- Der Berechtigte bekommt es, nur er (Abs 1). Der Lenker darf dieses Fahrzeug nicht mehr lenken (Abs 2), nach den Erläuterungen lebenslang. -/
   | herausgabeUndLenkverbot
@@ -161,17 +164,17 @@ inductive FolgeFremd where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 99d Abs 1 und 2 Satz 1: Folge für ein beschlagnahmtes oder vorläufig beschlagnahmtes Fahrzeug, an dem ein anderer sein Recht nachweist. Ab 1. Oktober 2027 gibt es § 99d nicht mehr.
+/-- § 99d Abs 1 und 2 Satz 1: Folge für ein beschlagnahmtes oder vorläufig beschlagnahmtes Fahrzeug, an dem ein anderer sein Recht nachweist. Für Taten ab 1. Oktober 2027 gibt es § 99d nicht mehr.
     * @key p99d/abs1
     * @key p99d/abs2/satz1 -/
-def folgeFremd (schwer : Wertung) (fz : Fahrzeug) (tag : Datum) : FolgeFremd :=
-  if fz == .eigenes || !ausnahmeGilt tag then .keine else
+def folgeFremd (schwer : Wertung) (fz : Fahrzeug) (tattag : Datum) : FolgeFremd :=
+  if fz == .eigenes || !ausnahmeGilt tattag then .keine else
     match schwer with
     | .ja => .herausgabeUndLenkverbot
     | .nein => .nurHerausgabe
     | .offen => .offen
 
-/-- Befund: Das Leasingauto wird bis 30. September 2027 nicht beschlagnahmt; der Lenker darf es aber nicht mehr lenken. Ab 1. Oktober 2027 wird es behandelt wie ein eigenes. Ein gestohlenes bleibt verschont. -/
+/-- Befund: Das Leasingauto nimmt die Polizei vorläufig weg. Bei Taten bis 30. September 2027 darf die Behörde es nicht behalten; der Eigentümer bekommt es zurück, und der Lenker darf es nicht mehr lenken. Bei Taten ab 1. Oktober 2027 wird es behandelt wie ein eigenes. Ein gestohlenes bleibt verschont. -/
 theorem stvo_fremdes_auto :
     beschlagnahme .gemessenMitAnhaltung ja ja .eigenes ⟨2026, 12, 26⟩ = ja ∧ beschlagnahme .gemessenOhneAnhaltung ja ja .eigenes ⟨2026, 12, 26⟩ = ja ∧ beschlagnahme .geschaetzt ja ja .eigenes ⟨2026, 12, 26⟩ = nein ∧
     beschlagnahme .gemessenMitAnhaltung nein ja .eigenes ⟨2026, 12, 26⟩ = nein ∧ beschlagnahme .gemessenMitAnhaltung ja nein .eigenes ⟨2026, 12, 26⟩ = nein ∧
@@ -180,15 +183,15 @@ theorem stvo_fremdes_auto :
     folgeFremd offen .fremdesEntzogen ⟨2026, 12, 26⟩ = .offen ∧ folgeFremd ja .eigenes ⟨2026, 12, 26⟩ = .keine := by
   decide
 
-/-- § 99c Abs 1: Erklärt die Behörde das Fahrzeug für verfallen? Nur ein von ihr beschlagnahmtes, zusätzlich zur Geldstrafe, bei schwerer Überschreitung, und nur wenn es nötig scheint, um den Täter von weiteren solchen Taten abzuhalten (`prognose`). Nie ein gestohlenes (VfGH G30/2025).
+/-- § 99c Abs 1: Erklärt die Behörde das Fahrzeug für verfallen? Nur ein von ihr beschlagnahmtes, zusätzlich zur Geldstrafe, bei schwerer Überschreitung, und nur wenn es nötig scheint, um den Täter von weiteren solchen Taten abzuhalten (`prognose`). Ein fremdes nur bei Taten ab 1. Oktober 2027, ein gestohlenes nie (VfGH G30/2025).
     * @key p99c/abs1 -/
-def verfall (beschlagnahmt geldstrafeVerhaengt : Bool) (schwer prognose : Wertung) (fz : Fahrzeug) : Wertung :=
-  und (ofBool (beschlagnahmt && geldstrafeVerhaengt && fz != .fremdesEntzogen)) (und schwer prognose)
+def verfall (beschlagnahmt geldstrafeVerhaengt : Bool) (schwer prognose : Wertung) (fz : Fahrzeug) (tattag : Datum) : Wertung :=
+  und (ofBool (beschlagnahmt && geldstrafeVerhaengt && fz.erfasst tattag)) (und schwer prognose)
 
 /-- Befund: Der Verfall ist nicht automatisch. Ohne ungünstige Prognose bleibt es bei der Geldstrafe. -/
 theorem stvo_verfall :
-    verfall true true ja ja .eigenes = ja ∧ verfall true true ja nein .eigenes = nein ∧ verfall true true ja offen .eigenes = offen ∧ verfall true true nein ja .eigenes = nein ∧ verfall false true ja ja .eigenes = nein ∧ verfall true false ja ja .eigenes = nein ∧
-    verfall true true ja ja .fremdesUeberlassen = ja ∧ verfall true true ja ja .fremdesEntzogen = nein := by
+    verfall true true ja ja .eigenes ⟨2026, 12, 26⟩ = ja ∧ verfall true true ja nein .eigenes ⟨2026, 12, 26⟩ = nein ∧ verfall true true ja offen .eigenes ⟨2026, 12, 26⟩ = offen ∧ verfall true true nein ja .eigenes ⟨2026, 12, 26⟩ = nein ∧ verfall false true ja ja .eigenes ⟨2026, 12, 26⟩ = nein ∧ verfall true false ja ja .eigenes ⟨2026, 12, 26⟩ = nein ∧
+    verfall true true ja ja .fremdesUeberlassen ⟨2027, 9, 30⟩ = nein ∧ verfall true true ja ja .fremdesUeberlassen ⟨2027, 10, 1⟩ = ja ∧ verfall true true ja ja .fremdesEntzogen ⟨2027, 10, 1⟩ = nein := by
   decide
 
 /-- § 99c Abs 2 Satz 2: Wer bekommt den Erlös? 70 Prozent der Verkehrssicherheitsfonds, 30 Prozent die Gebietskörperschaft, die die Strafbehörde bezahlt. In Cent, (Fonds, Gebietskörperschaft); ein angebrochener Cent geht an die Gebietskörperschaft (Annahme).

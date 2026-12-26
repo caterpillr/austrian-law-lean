@@ -18,7 +18,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 96 bis 98 StVO, die meis
 * **VwGH 90/03/0172** (Dokumentnummer `JWR_1990030172_19901128X02`): Haltezeichen bei der Verkehrsregelung (§ 37) sind »nicht um individuelle Aufforderungen, sondern um generelle Anordnungen«. Wer sie missachtet, verstößt nicht gegen § 97 Abs 5.
 * **VwGH 2001/03/0180** (Dokumentnummer `JWR_2001030180_20031118X03`): Ein Beamter in Zivil muss erklären, dass er im Dienst ist. Dafür genügt es, dass er auf Verlangen den Dienstausweis vorweist.
 * **VwGH Ra 2019/02/0132** (`ECLI:AT:VWGH:2020:RA2019020132.L01`): Für den Geschwindigkeitstrichter vor einer Kontrolle »ist ein Aktenvermerk erforderlich«; ohne ihn ist die Beschränkung nicht wirksam.
-* **VwGH Ro 2023/02/0013** (`ECLI:AT:VWGH:2024:RO2023020013.J05`): Einen Verkehrsspiegel darf der Straßenerhalter »auch ohne behördlichen Auftrag« anbringen.
+* **VwGH Ro 2023/02/0013** (Dokumentnummer `JWR_2023020013_20240613J06`): Einen Verkehrsspiegel darf der Straßenerhalter »auch ohne behördlichen Auftrag« anbringen.
 * **VwGH Ra 2023/02/0078** (`ECLI:AT:VWGH:2024:RA2023020078.L01`): Auch andere Verkehrsstrafen, die nicht im Verzeichnis nach § 96 Abs 7 stehen, dürfen bei der Strafhöhe zählen. Das Verzeichnis »steht der Berücksichtigung sonstiger Verstöße« »nicht entgegen«.
 * **OGH 6Ob503/82** (`ECLI:AT:OGH0002:1982:RS0030105`): Der Straßenerhalter kann Verstöße gegen die StVO nicht selbst vor Gericht abstellen lassen; dafür ist die Behörde da.
 
@@ -37,7 +37,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 96 bis 98 StVO, die meis
 
 ## Zeitlicher Bereich
 
-* Das Modell gibt die geltende Fassung wieder. Seit 1. Mai 2026 muss die Polizei bei Verstößen aus der Zufahrtskontrolle (§ 98h) nicht mitwirken.
+* Das Modell gibt die geltende Fassung wieder. Seit 1. Mai 2026 muss die Polizei bei Verstößen aus der Zufahrtskontrolle (§ 98h) nicht helfen, das Strafverfahren einzuleiten.
 
 ## Nicht modelliert
 
@@ -46,6 +46,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 96 bis 98 StVO, die meis
 * @nicht-modelliert p96/abs4, p96/abs5, p96/abs6: Taxistandplätze, Haltestellen und besondere Überwachung; Aufgaben der Behörde.
 * @nicht-modelliert p96/abs7/satz2: Meldung an die Behörde des Hauptwohnsitzes.
 * @nicht-modelliert p96/abs1a/satz3, p96/abs7/satz3: nur Anmerkungen des RIS zu aufgehobenen Absätzen.
+* @nicht-modelliert p97/abs1/lita, p97/abs1/litc: Vorbeugung und Zwang; Aufgaben ohne eigene Bedingung.
 * @nicht-modelliert p97/abs1/s1/satz3, p97/abs1/s1/satz4: Ermächtigung von Gemeindewachen.
 * @nicht-modelliert p97/abs2: Vereidigung und Dienstabzeichen.
 * @nicht-modelliert p97/abs3/satz2, p97/abs3/satz3: Armbinde und Ausweis; Regelung an Straßenbahnhaltestellen.
@@ -124,7 +125,7 @@ inductive Reaktion where
   | befolgen
   /-- Er darf nicht folgen, weil jemand gefährdet oder etwas beschädigt würde. -/
   | nichtBefolgen
-  /-- Die Person hat keine Befugnis dazu. -/
+  /-- § 97 gibt der Person diese Befugnis nicht. Ob man eine Anordnung verweigern darf, die ein Polizist ohne Notwendigkeit gibt, ist damit nicht gesagt; das rechnet das Modell nicht. -/
   | keineBefugnis
   | offen
   deriving DecidableEq, Repr
@@ -163,17 +164,15 @@ inductive Quelle where
   | sonst
   deriving DecidableEq, Repr
 
-/-- § 97 Abs 1 lit a bis c und Satz 2: Muss die Bundespolizei an dem Strafverfahren mitwirken?
+/-- § 97 Abs 1 lit b und Satz 2: Muss die Bundespolizei dabei mitwirken, das Strafverfahren einzuleiten? Vorbeugen (lit a) und Zwang anwenden (lit c) muss sie unabhängig davon.
     * @key p97/abs1/satz1
-    * @key p97/abs1/lita
     * @key p97/abs1/litb
-    * @key p97/abs1/litc
     * @key p97/abs1/s1/satz1
     * @key p97/abs1/s1/satz2 -/
-def bundespolizeiWirktMit (q : Quelle) : Bool := q == .sonst
+def bundespolizeiLeitetStrafverfahrenMitEin (q : Quelle) : Bool := q == .sonst
 
-/-- Befund: Für das Gemeinderadar und die Zufahrtskontrolle ist die Bundespolizei nicht zuständig. -/
-theorem stvo_mitwirkung : bundespolizeiWirktMit .zufahrtskontrolle = false ∧ bundespolizeiWirktMit .gemeinderadar = false ∧ bundespolizeiWirktMit .sonst = true := by decide
+/-- Befund: Bei Verstößen aus dem Gemeinderadar und der Zufahrtskontrolle muss die Bundespolizei nicht helfen, das Strafverfahren einzuleiten. -/
+theorem stvo_mitwirkung : bundespolizeiLeitetStrafverfahrenMitEin .zufahrtskontrolle = false ∧ bundespolizeiLeitetStrafverfahrenMitEin .gemeinderadar = false ∧ bundespolizeiLeitetStrafverfahrenMitEin .sonst = true := by decide
 
 /-! ## Schülerlotsen (§ 97a) -/
 

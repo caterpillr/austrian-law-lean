@@ -174,10 +174,28 @@ def wesentlichBeeintraechtigt (v : Vorhaben) : Wertung :=
 def bewilligen (v : Vorhaben) : Wertung :=
   und (ofBool (!v.polizeiErklaertGefahr)) (und (nicht (wesentlichBeeintraechtigt v)) (oder (nicht v.laerm) offen))
 
-/-- § 82 Abs 5 Satz 2 und Abs 6: Darf die Tätigkeit trotz Bewilligung nicht weitergehen? Sie endet mit dem Widerruf, wenn die Voraussetzungen weggefallen sind. Die Polizei darf sie vorübergehend untersagen, wenn es die Verkehrssicherheit erfordert.
+/-- Was einer bewilligten Tätigkeit droht. -/
+inductive Eingriff where
+  /-- Widerrufen oder untersagt: Sie darf nicht weitergehen. -/
+  | beendet
+  /-- Die Behörde muss die Bewilligung widerrufen. Bis dahin gilt sie. -/
+  | behoerdeMussWiderrufen
+  /-- Die Polizei darf die Tätigkeit vorübergehend untersagen. Bis dahin darf sie weitergehen. -/
+  | polizeiDarfUntersagen
+  | keiner
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 82 Abs 5 Satz 2 und Abs 6: Was gilt für eine bewilligte Tätigkeit? Sie endet erst mit dem Widerruf der Behörde oder mit der Untersagung durch die Polizei. Die Behörde muss widerrufen, wenn die Voraussetzungen weggefallen sind. Die Polizei darf vorübergehend untersagen, wenn es die Verkehrssicherheit erfordert; das kann zum Widerruf dazukommen.
     * @key p82/abs5/satz2
     * @key p82/abs6 -/
-def zuBeenden (voraussetzungenWeggefallen verkehrssicherheitErfordertEs : Wertung) : Wertung := oder voraussetzungenWeggefallen verkehrssicherheitErfordertEs
+def eingriff (widerrufenOderUntersagt : Bool) (voraussetzungenWeggefallen verkehrssicherheitErfordertEs : Wertung) : Eingriff :=
+  if widerrufenOderUntersagt then .beendet else
+    match voraussetzungenWeggefallen, verkehrssicherheitErfordertEs with
+    | .ja, _ => .behoerdeMussWiderrufen
+    | _, .ja => .polizeiDarfUntersagen
+    | .nein, .nein => .keiner
+    | _, _ => .offen
 
 /-- Beispiel: Tafel 2,30 m über dem Gehsteig, stört niemanden. -/
 def tafel : Vorhaben := ⟨false, false, [(.gehsteig, 230)], false, 30, nein, nein, false⟩
@@ -187,10 +205,10 @@ theorem stvo_bewilligung :
     bewilligen tafel = ja ∧ bewilligen { tafel with darueber := [(.gehsteig, 219)] } = nein ∧ bewilligen { tafel with darueber := [(.gehsteig, 220)] } = ja ∧ bewilligen { tafel with behindertFussgaenger := true } = nein ∧ bewilligen { tafel with behindertFussgaenger := true, cmVonFahrbahn := 59 } = nein ∧ bewilligen { tafel with behindertFussgaenger := true, cmVonFahrbahn := 60 } = ja := by
   decide
 
-/-- Befund: Auch Schäden, verdeckte Tafeln, Ablenkung oder eine Erklärung der Polizei verhindern die Bewilligung; beim Lärm ist es offen. -/
+/-- Befund: Auch Schäden, verdeckte Tafeln, Ablenkung oder eine Erklärung der Polizei verhindern die Bewilligung; beim Lärm ist es offen. Fallen die Voraussetzungen später weg, muss die Behörde widerrufen; erst damit ist Schluss. -/
 theorem stvo_versagung :
     bewilligen { tafel with strasseBeschaedigt := true } = nein ∧ bewilligen { tafel with beleuchtungOderTafelnVerdeckt := true } = nein ∧ bewilligen { tafel with sonstWesentlichBeeintraechtigt := ja } = nein ∧ bewilligen { tafel with laerm := ja } = offen ∧ bewilligen { tafel with polizeiErklaertGefahr := true } = nein ∧
-    zuBeenden ja nein = ja ∧ zuBeenden nein ja = ja ∧ zuBeenden nein nein = nein := by
+    eingriff true nein nein = .beendet ∧ eingriff false ja nein = .behoerdeMussWiderrufen ∧ eingriff false nein ja = .polizeiDarfUntersagen ∧ eingriff false offen ja = .polizeiDarfUntersagen ∧ eingriff false nein nein = .keiner ∧ eingriff false nein offen = .offen ∧ eingriff false offen nein = .offen := by
   decide
 
 /-! ## Werbung neben der Straße (§ 84) -/

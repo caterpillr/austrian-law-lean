@@ -19,14 +19,14 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 87, 88 und 88a StVO (15 
 * **OGH 2Ob18/08y** (`ECLI:AT:OGH0002:2008:RS0124214`): Ob der Micro-Scooter am Gehsteig jemanden gefährdet, hängt »von der Neigung oder Breite des Gehsteigs oder Gehwegs, sowie von der Fahrzeug- beziehungsweise der Benutzerfrequenz ab«.
 * **OGH 2Ob346/97i** (`ECLI:AT:OGH0002:1998:RS0111362`): »Auf Wohnstraßen darf nur mit "fahrzeugähnlichem Kinderspielzeug" gespielt werden.« Ein Kinderfahrrad zählt dazu, wenn es klein und langsam ist.
 * **OGH 2Ob171/04t** (Dokumentnummer `JJR_20040923_OGH0002_0020OB00171_04T0000_001`): »Rollerbladesfahrer müssen auf Gehsteigen nicht Schrittgeschwindigkeit fahren; die Wahl der zulässigen Geschwindigkeit hängt vielmehr von den konkreten Verhältnissen ab.«
-* **OGH 2Ob193/69** (Dokumentnummer `JJR_19690704_OGH0002_0020OB00193_6900000_001`): Wer trotz Verbots auf der Straße rodelt und mit einem Auto zusammenstößt, trägt einen Teil des Schadens selbst; im Fall ein Fünftel, weil auch der Autofahrer ein Fahrverbot missachtet hatte.
+* **OGH 2Ob193/69** (Dokumentnummer `JJR_19690704_OGH0002_0020OB00193_6900000_001`): Wer trotz Verbots auf der Straße rodelt und mit einem Auto zusammenstößt, trägt einen Teil des Schadens selbst, im Fall ein Fünftel. Der fast dreizehnjährige Rodler fuhr zu schnell in eine unübersichtliche Kurve. Der Autofahrer trug vier Fünftel, weil er ein Fahrverbot missachtete und vor der Kurve nicht am rechten Fahrbahnrand fuhr.
 
 ## Befunde
 
 * **Tretroller und Rollschuhe haben verschiedene Altersgrenzen** (`stvo_aufsicht`): Mit dem Tretroller darf ein Kind schon über 8 allein auf den Gehsteig, mit Rollschuhen erst ab 12, außer es hat einen Radfahrausweis.
 * **Rollschuhe in der Wohnstraße** (`stvo_aufsicht`): Dort brauchen Kinder jeden Alters nach der StVO keine Aufsicht.
 * **Rodeln auf der Gemeindestraße** (`stvo_wintersport`): Außerhalb des Ortsgebiets verbietet es § 87 auf einer Straße ohne Vorrang nicht.
-* **Rollschuhe auf der Fahrbahn** (`stvo_rollschuh`): Überqueren ist erlaubt, entlangfahren nur an den Orten, die das Gesetz aufzählt. Auf dem Radfahrstreifen einer Freilandstraße ist es verboten.
+* **Rollschuhe auf der Fahrbahn** (`stvo_rollschuh`): Überqueren ist erlaubt, entlangfahren nur an den Orten, die das Gesetz aufzählt. Auf dem Radfahrstreifen einer Freilandstraße ist es verboten. Auch auf einem Radweg kann es eine Verordnung verbieten.
 
 ## Auslegung
 
@@ -180,7 +180,7 @@ inductive Rollschuhort where
   | freigegeben
   deriving DecidableEq, Repr
 
-/-- § 88a Abs 1: Darf man hier mit Rollschuhen fahren?
+/-- § 88a Abs 1: Darf man hier nach dem Gesetz mit Rollschuhen fahren? Die Behörde kann Rollschuhfahrern die Benützung von Radfahranlagen durch Verordnung verbieten (§§ 43, 94d Z 4 lit c); das prüft diese Funktion nicht.
     * @key p88a/abs1/satz1
     * @key p88a/abs1/satz2
     * @key p88a/abs1/z1

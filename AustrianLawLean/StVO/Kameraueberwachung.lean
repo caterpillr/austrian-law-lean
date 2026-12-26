@@ -17,12 +17,13 @@ Gesucht in der Judikatur des VfGH nach „StVO §98a“ (ein Treffer) und des OG
 
 * **VfGH G72/2019 ua, 11. 12. 2019** (`ECLI:AT:VFGH:2019:G72.2019`): Der VfGH hat § 98a Abs 2 erster Satz aufgehoben. Danach musste die Behörde die Daten der Section Control auf Ersuchen an die Polizei übermitteln. Er sah eine »Verletzung im Recht auf Datenschutz und Achtung des Privatlebens«.
 * **VwGH Ra 2023/07/0129** (`ECLI:AT:VWGH:2023:RA2023070129.L01`): Zur Abstandsmessung, die nur Schnellfahren feststellt. Der VwGH findet in den Erläuterungen nicht ausdrücklich, dass es dann »auf einen (zunächst) begründeten Verdacht einer Unterschreitung des erforderlichen Sicherheitsabstandes nicht ankäme«.
+* **VwGH Ra 2023/07/0129** (Dokumentnummer `JWT_2023070129_20231012L00`), Rn 21: Ob die Anlage die Geschwindigkeit nur bei Verdacht einer Abstandsverletzung messen darf, »kann im vorliegenden Fall jedoch dahinstehen«. Der VwGH hat die Frage offengelassen; das Verwaltungsgericht hatte den Verdacht nicht verlangt.
 * **VwGH Ra 2023/07/0129** (`ECLI:AT:VWGH:2023:RA2023070129.L02`): Stellt die Anlage nur Schnellfahren fest, gibt es »keine Beschränkung auf die Verwendung von Daten des auffahrenden Fahrzeuges«; verfolgt werden kann also auch der Vordermann.
 
 ## Befunde
 
 * **Handy auf dem Radarfoto** (`stvo_verwendung`): Es darf bestraft werden, aber nur, wenn das Gerät auch eine Übertretung festgestellt hat, für die es da ist. Die Zufahrtskontrolle darf dafür nicht verwendet werden.
-* **Abstandsmessung und Tempo** (`stvo_abstandsmessung`): Sie darf auch jemanden überführen, der nur zu schnell war. Zuerst muss aber der Verdacht bestanden haben, dass jemand zu knapp auffährt.
+* **Abstandsmessung und Tempo** (`stvo_abstandsmessung`): Sie darf auch jemanden überführen, der nur zu schnell war. Ob das auch gilt, wenn vorher niemand im Verdacht stand, zu knapp aufzufahren, ist offen.
 * **Section Control für die Fahndung** (`stvo_verwendung`): nein, seit der VfGH die Übermittlung an die Polizei aufgehoben hat. Bei der Zufahrtskontrolle schließt das Gesetz sie ausdrücklich aus.
 * **Verweis ins Leere:** § 98a Abs 1 verlangt weiter eine Meldung an die Landespolizeidirektion sieben Tage vor dem Einsatz, „für Zwecke des Abs. 2 erster Satz“. Dieser Satz ist seit 28. Dezember 2019 aufgehoben. Im heutigen ersten Satz des Abs 2 kommt die Landespolizeidirektion nicht vor.
 * **Busspur allein** (`stvo_zufahrt`): Eine Kamera, die nur eine Busspur oder eine Fußgängerzone überwacht, ist nicht erlaubt. Bei der Schulstraße geht es.
@@ -31,7 +32,7 @@ Gesucht in der Judikatur des VfGH nach „StVO §98a“ (ein Treffer) und des OG
 ## Auslegung
 
 * **Anderes Delikt nur auf dem Beweisfoto:** § 98g sagt nur „ermittelte Daten“. Die Erläuterungen (1356 BlgNR 25. GP) sprechen vom Beweisfoto. Daten ohne Verstoß sind zu löschen oder dürfen gar nicht entstehen. Das Modell verlangt deshalb einen festgestellten Verstoß.
-* **Verkehrsbeobachtung** (§ 98f) ist keine Überwachung von Übertretungen; die Bilder dürfen nicht gespeichert werden.
+* **Verkehrsbeobachtung** (§ 98f) ist keine Überwachung von Übertretungen; die Bilder dürfen nicht gespeichert werden, ausgenommen kurze Bildfolgen für Medien.
 * **Ein Jahr Löschfrist** (§ 98h Abs 2): Am letzten Tag selbst ist noch nicht zu löschen; „nach Ablauf“ ist als „ab dem Folgetag“ gelesen.
 
 ## Zeitlicher Bereich
@@ -183,7 +184,7 @@ def Anlage.eigeneDelikte : Anlage → List Zweck
   | .polizeiauto => []
 
 /-- § 98a Abs 2, § 98b Abs 2 und 3, § 98c Abs 1 Satz 3 und Abs 2, § 98d Abs 2 und 3, § 98e Abs 2 und 3, § 98g Abs 1 Satz 1 und Abs 2, § 98h Abs 2: Darf die Behörde die Bilder dafür verwenden?
-    `festgestellt`: Die Anlage hat ein Delikt festgestellt, für das sie da ist; im Polizeiauto: Der Polizist hat das Delikt selbst wahrgenommen, um das es geht. `abstandVerdacht`: Bevor die Abstandsmessung Daten erfasst hat, bestand der begründete Verdacht, dass jemand zu knapp auffährt (§ 98c Abs 1 Satz 3); für andere Anlagen ohne Bedeutung.
+    `festgestellt`: Die Anlage hat ein Delikt festgestellt, für das sie da ist; im Polizeiauto: Der Polizist hat das Delikt selbst wahrgenommen, um das es geht. `abstandVerdacht`: Bevor die Abstandsmessung Daten erfasst hat, bestand der begründete Verdacht, dass jemand zu knapp auffährt (§ 98c Abs 1 Satz 3). Fehlt er, ist das Ergebnis `offen` (VwGH Ra 2023/07/0129, Rn 21). Für andere Anlagen ohne Bedeutung.
     * @key p98a/abs2/satz1
     * @key p98b/abs2/satz1
     * @key p98b/abs3
@@ -199,23 +200,24 @@ def Anlage.eigeneDelikte : Anlage → List Zweck
     * @key p98h/abs2/satz1
     * @key p98h/abs2/satz3
     * @key p98h/abs2/satz6 -/
-def verwendbar (a : Anlage) (festgestellt abstandVerdacht : Bool) (z : Zweck) : Bool :=
-  festgestellt && z != .fahndung && (a != .abstandsmessung || abstandVerdacht) &&
-    (a == .polizeiauto || a.eigeneDelikte.contains z || (z == .handyGurtHelm && a != .zufahrtskontrolle))
+def verwendbar (a : Anlage) (festgestellt abstandVerdacht : Bool) (z : Zweck) : Wertung :=
+  if festgestellt && z != .fahndung && (a == .polizeiauto || a.eigeneDelikte.contains z || (z == .handyGurtHelm && a != .zufahrtskontrolle)) then
+    (if a == .abstandsmessung && !abstandVerdacht then offen else ja)
+  else nein
 
 /-- Befund: Das Handy auf dem Radarfoto darf bestraft werden, wenn der Lenker auch zu schnell war. Die Zufahrtskontrolle darf nur unberechtigte Zufahrten erfassen. Für die Fahndung ist keine dieser Kameras da. -/
 theorem stvo_verwendung :
-    verwendbar .radar true false .zuSchnell = true ∧ verwendbar .radar false false .zuSchnell = false ∧ verwendbar .radar true false .handyGurtHelm = true ∧ verwendbar .radar false false .handyGurtHelm = false ∧ verwendbar .radar true false .beiRotGefahren = false ∧
-    verwendbar .sectionControl true false .zuSchnell = true ∧ verwendbar .sectionControl true false .andereUebertretung = false ∧ verwendbar .sectionControl true false .fahndung = false ∧
-    verwendbar .rotlichtkamera true false .beiRotGefahren = true ∧ verwendbar .rotlichtkamera true false .zuSchnell = false ∧
-    verwendbar .zufahrtskontrolle true false .zufahrtVerboten = true ∧ verwendbar .zufahrtskontrolle true false .handyGurtHelm = false ∧ verwendbar .zufahrtskontrolle true false .fahndung = false ∧
-    verwendbar .polizeiauto true false .andereUebertretung = true ∧ verwendbar .polizeiauto false false .andereUebertretung = false ∧ verwendbar .polizeiauto true false .handyGurtHelm = true ∧ verwendbar .polizeiauto true false .fahndung = false := by
+    verwendbar .radar true false .zuSchnell = ja ∧ verwendbar .radar false false .zuSchnell = nein ∧ verwendbar .radar true false .handyGurtHelm = ja ∧ verwendbar .radar false false .handyGurtHelm = nein ∧ verwendbar .radar true false .beiRotGefahren = nein ∧
+    verwendbar .sectionControl true false .zuSchnell = ja ∧ verwendbar .sectionControl true false .andereUebertretung = nein ∧ verwendbar .sectionControl true false .fahndung = nein ∧
+    verwendbar .rotlichtkamera true false .beiRotGefahren = ja ∧ verwendbar .rotlichtkamera true false .zuSchnell = nein ∧
+    verwendbar .zufahrtskontrolle true false .zufahrtVerboten = ja ∧ verwendbar .zufahrtskontrolle true false .handyGurtHelm = nein ∧ verwendbar .zufahrtskontrolle true false .fahndung = nein ∧
+    verwendbar .polizeiauto true false .andereUebertretung = ja ∧ verwendbar .polizeiauto false false .andereUebertretung = nein ∧ verwendbar .polizeiauto true false .handyGurtHelm = ja ∧ verwendbar .polizeiauto true false .fahndung = nein := by
   decide
 
-/-- Befund: Die Abstandsmessung darf auch reines Schnellfahren belegen. Es muss aber zuerst der Verdacht bestanden haben, dass jemand zu knapp auffährt. -/
+/-- Befund: Die Abstandsmessung darf auch reines Schnellfahren belegen. Bestand vorher kein Verdacht, dass jemand zu knapp auffährt, ist es offen. -/
 theorem stvo_abstandsmessung :
-    verwendbar .abstandsmessung true true .zuWenigAbstand = true ∧ verwendbar .abstandsmessung true true .zuSchnell = true ∧ verwendbar .abstandsmessung true false .zuSchnell = false ∧ verwendbar .abstandsmessung false true .zuWenigAbstand = false ∧
-    verwendbar .abstandsmessung true true .handyGurtHelm = true ∧ verwendbar .abstandsmessung true true .beiRotGefahren = false := by
+    verwendbar .abstandsmessung true true .zuWenigAbstand = ja ∧ verwendbar .abstandsmessung true true .zuSchnell = ja ∧ verwendbar .abstandsmessung true false .zuSchnell = offen ∧ verwendbar .abstandsmessung true false .beiRotGefahren = nein ∧ verwendbar .abstandsmessung false true .zuWenigAbstand = nein ∧
+    verwendbar .abstandsmessung true true .handyGurtHelm = ja ∧ verwendbar .abstandsmessung true true .beiRotGefahren = nein := by
   decide
 
 /-! ## Unkenntlich machen und löschen -/
@@ -261,7 +263,7 @@ theorem stvo_unkenntlich :
     unkenntlichMachen .radar .anderesKennzeichen false false = none := by
   decide
 
-/-- § 98a Abs 2 Satz 2, § 98h Abs 2 Satz 2 und 4: Muss die Behörde die Daten heute gelöscht haben? Ohne Verstoß sofort. Bei der Zufahrtskontrolle auch bei Verdacht nach einem Jahr, außer es läuft ein Straf- oder Vollstreckungsverfahren.
+/-- § 98a Abs 2 Satz 2, § 98h Abs 2 Satz 2 und 4: Muss die Behörde die Daten heute gelöscht haben? Ohne Verstoß sofort. Bei der Zufahrtskontrolle erlaubt das Gesetz dabei „die Berücksichtigung einer zulässigen Verweildauer“, etwa wenn man eine Zeit lang im Bereich bleiben darf; diese Spanne rechnet das Modell nicht. Bei Verdacht ist dort nach einem Jahr zu löschen, außer es läuft ein Straf- oder Vollstreckungsverfahren.
     `none`: Für diesen Fall nennt das Gesetz hier keine Löschfrist.
     * @key p98a/abs2/satz2
     * @key p98h/abs2/satz2
@@ -272,7 +274,7 @@ def zuLoeschen (a : Anlage) (verstoss verfahrenLaeuft : Bool) (erfasst heute : D
   | .zufahrtskontrolle => some (!verstoss || (!verfahrenLaeuft && (erfasst.plusJahre 1).lt heute))
   | _ => none
 
-/-- Befund: Wer berechtigt zugefahren ist, dessen Daten sind sofort zu löschen. Bei Verdacht ist nach einem Jahr Schluss, wenn kein Verfahren läuft. -/
+/-- Befund: Wer berechtigt zugefahren ist, dessen Daten sind sofort zu löschen, wenn nicht erst eine erlaubte Verweildauer abzuwarten ist. Bei Verdacht ist nach einem Jahr Schluss, wenn kein Verfahren läuft. -/
 theorem stvo_loeschung :
     zuLoeschen .zufahrtskontrolle false false ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ = some true ∧ zuLoeschen .zufahrtskontrolle true false ⟨2026, 6, 1⟩ ⟨2027, 6, 1⟩ = some false ∧ zuLoeschen .zufahrtskontrolle true false ⟨2026, 6, 1⟩ ⟨2027, 6, 2⟩ = some true ∧
     zuLoeschen .zufahrtskontrolle true true ⟨2026, 6, 1⟩ ⟨2028, 6, 2⟩ = some false ∧ zuLoeschen .sectionControl false false ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ = some true ∧ zuLoeschen .sectionControl true false ⟨2026, 6, 1⟩ ⟨2028, 6, 1⟩ = none ∧
@@ -292,7 +294,7 @@ def beobachtenErlaubt (erforderlich : Wertung) (erkennbar : Bool) (zwingendErfor
     * @key p98f/abs3/satz2 -/
 def speichernErlaubt (fuerMedienAufAnfrage vonHandAusgewaehlt erkennbar : Bool) : Bool := fuerMedienAufAnfrage && vonHandAusgewaehlt && !erkennbar
 
-/-- Befund: Die Verkehrskamera darf zusehen, aber nichts aufzeichnen. -/
+/-- Befund: Die Verkehrskamera darf zusehen, aber grundsätzlich nichts aufzeichnen. Erlaubt sind nur kurze Bildfolgen für Medien ohne erkennbare Personen oder Fahrzeuge. -/
 theorem stvo_beobachtung :
     beobachtenErlaubt ja false nein = ja ∧ beobachtenErlaubt ja true nein = nein ∧ beobachtenErlaubt ja true ja = ja ∧ beobachtenErlaubt nein false nein = nein ∧
     speichernErlaubt false true false = false ∧ speichernErlaubt true true false = true ∧ speichernErlaubt true true true = false ∧ speichernErlaubt true false false = false := by
@@ -329,8 +331,8 @@ def zufahrtUeberwachbar (u : Ueberwacht) (mehrspurig teilGroesserenBereichs : Bo
 inductive Betrieb where
   /-- Durchgehend filmen. -/
   | dauerfilm
-  /-- Kennzeichen sofort mit der Datenbank der Behörde für ausgenommene Fahrzeuge vergleichen, soweit das nötig ist. -/
-  | abfrageAusnahmen
+  /-- Kennzeichen sofort mit der Datenbank der Behörde für ausgenommene Fahrzeuge vergleichen; ob das erforderlich ist, um diese auszuschließen. -/
+  | abfrageAusnahmen (erforderlich : Wertung)
   /-- Kennzeichen sofort mit einer anderen Datenbank vergleichen. -/
   | abfrageAndere
   deriving DecidableEq, Repr
@@ -338,15 +340,15 @@ inductive Betrieb where
 /-- § 98h Abs 3 Satz 3, Abs 4: Ist diese Betriebsart erlaubt?
     * @key p98h/abs3/satz3
     * @key p98h/abs4 -/
-def betriebErlaubt : Betrieb → Bool
-  | .abfrageAusnahmen => true
-  | .dauerfilm | .abfrageAndere => false
+def betriebErlaubt : Betrieb → Wertung
+  | .abfrageAusnahmen erforderlich => erforderlich
+  | .dauerfilm | .abfrageAndere => nein
 
 /-- Befund: Eine Kamera nur für die Busspur ist verboten, nur für die Schulstraße erlaubt. Fahrräder und Motorräder bleiben unerfasst. -/
 theorem stvo_zufahrt :
     zufahrtUeberwachbar .fahrverbot true false = true ∧ zufahrtUeberwachbar .fahrverbot false true = false ∧ zufahrtUeberwachbar .busspur true false = false ∧ zufahrtUeberwachbar .busspur true true = true ∧
     zufahrtUeberwachbar .fussgaengerzone true false = false ∧ zufahrtUeberwachbar .gehUndRadweg true false = false ∧ zufahrtUeberwachbar .schulstrasse true false = true ∧ zufahrtUeberwachbar .anderes true true = false ∧
-    betriebErlaubt .dauerfilm = false ∧ betriebErlaubt .abfrageAusnahmen = true ∧ betriebErlaubt .abfrageAndere = false := by
+    betriebErlaubt .dauerfilm = nein ∧ betriebErlaubt (.abfrageAusnahmen ja) = ja ∧ betriebErlaubt (.abfrageAusnahmen nein) = nein ∧ betriebErlaubt .abfrageAndere = nein := by
   decide
 
 end AustrianLawLean.StVO.Kameraueberwachung

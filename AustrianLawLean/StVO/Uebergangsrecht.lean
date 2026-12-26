@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 Fassung: RIS, Straßenverkehrsordnung 1960 (Gesetzesnummer `10011336`), geltende Fassung am 26. Dezember 2026. § 102 (`NOR12146705`) in Kraft ab 1. Jänner 1961, § 103 (`NOR40280101`) in Kraft ab 30. Juli 2026, § 104 (`NOR40276997`) in Kraft ab 1. Mai 2026, § 105 (`NOR40276982`) in Kraft ab 24. April 2026, § 106 (`NOR40077272`) in Kraft ab 9. Mai 2006.
 
 * **Alte Verkehrszeichen** waren nach fünf von sieben Regeln bis zu einem festen Tag zu ersetzen. Die letzte Frist endete am 31. Dezember 2024.
-* **Falsch angebrachte Zeichen** aus der Zeit vor Oktober 2022 bleiben gültig, bis sie neu angebracht werden.
+* **Zeichen, die nach der alten Fassung richtig angebracht waren,** aber der Novelle vom Oktober 2022 nicht entsprechen, bleiben gültig, bis sie neu angebracht werden.
 * **Alte Bewilligungen** von vor 1961 gelten weiter, wenn sie der StVO nicht widersprechen.
 
 ## Rechtsprechung
@@ -19,7 +19,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 102 bis 104 StVO.
 ## Befunde
 
 * **Gilt ein altes Verkehrszeichen noch?** (`stvo_altes_zeichen`): Bis zum Ende der Frist ja, soweit das Gesetz es sagt. Danach sagt § 104 nichts mehr dazu; das Modell gibt `offen`.
-* **Ohne Frist** (`stvo_ersatzfristen`): Für falsch angebrachte Zeichen nach den Novellen 2015 und 2022 gibt es kein Enddatum.
+* **Ohne Frist** (`stvo_ersatzfristen`): Für Zeichen, die nur wegen der Novellen 2015 und 2022 nicht mehr richtig angebracht sind, gibt es kein Enddatum.
 * **Lücke im Text:** § 104 Abs 14 nennt die Novelle mit „BGBl. I Nr. /2022“, ohne Nummer. Nach § 103 Abs 25 ist die Novelle gemeint, die seit 1. Oktober 2022 gilt.
 * **Alte Bewilligung** (`stvo_alte_bewilligung`): Widerspricht sie der StVO, ist sie erloschen. Der Bescheid der Behörde stellt das nur fest.
 
@@ -29,11 +29,12 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 102 bis 104 StVO.
 
 ## Zeitlicher Bereich
 
-* Das Modell rechnet mit dem Tag, an dem das Zeichen gelten soll.
+* Das Modell rechnet mit dem Tag, an dem das Zeichen gelten soll. Eine untere Grenze prüft es nicht: Bevor die Änderung in Kraft war, galt das Zeichen schon als richtiges.
 
 ## Nicht modelliert
 
 * @nicht-modelliert p102: Straßenverwaltungsgesetze, Eisenbahnrecht und Arbeitsrecht bleiben unberührt; Abgrenzung ohne Rechnung.
+* @nicht-modelliert p102a: Verweise auf andere Bundesgesetze meinen deren jeweils geltende Fassung; Regel für das Lesen des Gesetzes ohne Rechnung.
 * @nicht-modelliert p103/abs1/satz2, p103/abs2, p103/abs2a, p103/abs2b, p103/abs2c/satz2, p103/abs2c/satz3, p103/abs2e, p103/abs2f: Inkrafttreten alter Fassungen.
 * @nicht-modelliert p103/abs3, p103/abs4, p103/abs6, p103/abs7, p103/abs8, p103/abs9, p103/abs10, p103/abs11, p103/abs12: Inkrafttreten alter Fassungen; Straßenpolizeigesetz 1946.
 * @nicht-modelliert p103/abs13, p103/abs14, p103/abs15, p103/abs16, p103/abs17, p103/abs18, p103/abs19, p103/abs20, p103/abs21, p103/abs22, p103/abs23, p103/abs24: Inkrafttreten alter Fassungen.

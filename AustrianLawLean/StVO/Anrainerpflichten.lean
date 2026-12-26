@@ -20,6 +20,8 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 90 bis 93 StVO; gelesen 
 * **OGH 2Ob76/23z** (Dokumentnummer `JJR_20230516_OGH0002_0020OB00076_23Z0000_000`): Über den Gehsteig hinaus muss niemand räumen, »auch wenn der Gehsteig schmäler als 1m ist«.
 * **OGH 2Ob156/05p** (Dokumentnummer `JJR_20070323_OGH0002_0020OB00156_05P0000_003`): Die Pflicht gilt auch für einen öffentlich benützten Gehsteig, der dem Anrainer selbst gehört.
 * **OGH 1Ob625/78** (Dokumentnummer `JJR_19780607_OGH0002_0010OB00625_7800000_003`): Wer die Pflicht vertraglich übernimmt, »tritt« »in jeder, insbesonders auch in zivilrechtlicher Hinsicht, an die Stelle des Eigentümers«.
+* **OGH 3Ob512/80** (`ECLI:AT:OGH0002:1981:RS0030023`): Wer nach § 93 räumen muss, ist nicht Halter des Weges nach § 1319a ABGB und hat »auch für leichte Fahrlässigkeit einzustehen«. Verletzt sich jemand, haftet er also strenger als der Halter des Weges.
+* **OGH 2Ob156/05p** (Dokumentnummer `JJR_20070323_OGH0002_0020OB00156_05P0000_004`): »Auch eine nur teilweise Überbindung der Pflichten gemäß § 93 Abs 1 StVO ist möglich«.
 * **OGH 2Ob112/59** (`ECLI:AT:OGH0002:1959:RS0023277`): Die Grenze der Streupflicht liegt auch »an der Zumutbarkeit für den Streupflichtigen«.
 * **VwGH 2000/03/0312** (Dokumentnummer `JWR_2000030312_20010228X01`): Verschmutzt jemand die Straße gröblich, gilt § 99 Abs 4 lit g; gefährdet die Verschmutzung andere, gilt § 99 Abs 3 lit a.
 * **VwGH 2009/02/0206** (`ECLI:AT:VWGH:2013:2009020206.X01`): »Auch ein nicht strafbares Zuwiderhandeln (zB ohne Verschulden) verpflichtet nach Abs. 3 zur Kostentragung.«
@@ -35,8 +37,10 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 90 bis 93 StVO; gelesen 
 
 * **Ackerfläche im Ortsgebiet** (`stvo_wer`): Ausgenommen ist nur, was unverbaut **und** land- oder forstwirtschaftlich genutzt ist. Das leere Baugrundstück ist nicht ausgenommen.
 * **Nachts** (`stvo_zeit`): Zwischen 22 und 6 Uhr verlangt § 93 kein Räumen.
-* **Hecke** (`stvo_hecke`): Eine Strafe oder Pflicht folgt erst aus der Aufforderung der Behörde. Geld gibt es nur für Obstbäume, die nicht über die Straße ragen.
-* **Ölspur** (`stvo_verunreinigung`): Gefährdet sie andere, drohen bis 726 Euro, sonst bis 72 Euro bei gröblicher Verunreinigung. Die Reinigung bezahlt auch, wen kein Verschulden trifft.
+* **Hecke** (`stvo_hecke`): Eine Strafe oder Pflicht folgt erst aus der Aufforderung der Behörde. Geld kann es nur für Obstbäume geben, die nicht über die Straße ragen.
+* **Baustellentempo** (`stvo_baustelle`): Anordnen darf es nur die Behörde, und nur so streng wie unbedingt nötig. Ein aufgestelltes Zeichen ist aber zu befolgen, auch wenn man es für zu streng hält.
+* **Winterdienst** (`stvo_wer`): Mit der Übernahme der ganzen Pflicht wechselt sie. Ist nur ein Teil übertragen, trägt den Rest der Eigentümer; wer für eine bestimmte Arbeit zuständig ist, hängt vom Vertrag ab (`nachVertrag`).
+* **Ölspur** (`stvo_verunreinigung`): Gefährdet sie andere, drohen bis 726 Euro, sonst bis 72 Euro bei gröblicher Verunreinigung. Die Behörde kann den Verursacher reinigen oder die Reinigung bezahlen lassen, auch wenn ihn kein Verschulden trifft.
 
 ## Auslegung
 
@@ -53,12 +57,12 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 90 bis 93 StVO; gelesen 
 * @nicht-modelliert p90/abs3/satz1: Auflagen der Bewilligung; Entscheidung der Behörde.
 * @nicht-modelliert p91/abs2/satz2: Verfahren über die Entschädigung.
 * @nicht-modelliert p93/abs5/satz1: Hausbesorgergesetz und andere Vorschriften bleiben unberührt.
-* Haftung bei Stürzen und Dachlawinen (§§ 1295, 1311, 1319, 1319a ABGB), Reinigungsregeln der Gemeinden.
+* Haftung bei Stürzen und Dachlawinen im Einzelnen (§§ 1295, 1311, 1319, 1319a ABGB), Reinigungsregeln der Gemeinden.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 90 bis 93 StVO, OGH 2Ob35/22v, 2Ob76/23z, VwGH 2008/02/0242, 2000/03/0312, 2009/02/0206 | `stvo_wer`, `stvo_zeit`, `stvo_raeumflaeche`, `stvo_raeumen`, `stvo_dach`, `stvo_verunreinigung`, `stvo_hecke`, `stvo_zaun`, `stvo_baustelle`
+-- Modultabelle: §§ 90 bis 93 StVO, OGH 2Ob35/22v, 2Ob76/23z, 3Ob512/80, 2Ob156/05p, VwGH 2008/02/0242, 2000/03/0312, 2009/02/0206 | `stvo_wer`, `stvo_zeit`, `stvo_raeumflaeche`, `stvo_raeumen`, `stvo_dach`, `stvo_verunreinigung`, `stvo_hecke`, `stvo_zaun`, `stvo_baustelle`
 
 namespace AustrianLawLean.StVO.Anrainerpflichten
 
@@ -83,19 +87,34 @@ inductive Pflichtiger where
   | eigentuemer
   /-- Wer die Pflicht durch Vertrag übernommen hat, etwa ein Winterdienst. -/
   | uebernehmer
+  /-- Nur ein Teil der Pflicht ist übertragen: Wer für die einzelne Arbeit zuständig ist, sagt der Vertrag. Den Rest trägt der Eigentümer. -/
+  | nachVertrag
   | niemand
+  deriving DecidableEq, Repr
+
+/-- Ob die Pflicht durch Vertrag übertragen ist. -/
+inductive Uebertragung where
+  | keine
+  /-- Nur zum Teil, etwa nur das Streuen oder nur an Wochentagen (OGH 2Ob156/05p). -/
+  | teilweise
+  | ganz
   deriving DecidableEq, Repr
 
 /-- § 93 Abs 1 Satz 1 und 3, Abs 5 Satz 2: Wer muss räumen und streuen?
     * @key p93/abs1/satz3
     * @key p93/abs5/satz2 -/
-def pflichtiger (l : Liegenschaft) (vertraglichUebertragen : Bool) : Pflichtiger :=
-  if l.ortsgebiet && (l.verkaufshuette || !(l.unverbaut && l.landOderForstwirtschaft)) then (if vertraglichUebertragen then .uebernehmer else .eigentuemer) else .niemand
+def pflichtiger (l : Liegenschaft) (u : Uebertragung) : Pflichtiger :=
+  if l.ortsgebiet && (l.verkaufshuette || !(l.unverbaut && l.landOderForstwirtschaft)) then
+    match u with
+    | .keine => .eigentuemer
+    | .teilweise => .nachVertrag
+    | .ganz => .uebernehmer
+  else .niemand
 
 /-- Befund: Hausbesitzer und Besitzer leerer Baugründe müssen räumen, der Acker nicht. Mit dem Winterdienst-Vertrag wechselt die Pflicht. -/
 theorem stvo_wer :
-    pflichtiger ⟨true, false, false, false⟩ false = .eigentuemer ∧ pflichtiger ⟨true, false, false, false⟩ true = .uebernehmer ∧ pflichtiger ⟨true, false, true, false⟩ false = .eigentuemer ∧ pflichtiger ⟨true, false, true, true⟩ false = .niemand ∧ pflichtiger ⟨true, false, false, true⟩ false = .eigentuemer ∧
-    pflichtiger ⟨false, false, false, false⟩ false = .niemand ∧ pflichtiger ⟨true, true, true, true⟩ false = .eigentuemer := by
+    pflichtiger ⟨true, false, false, false⟩ .keine = .eigentuemer ∧ pflichtiger ⟨true, false, false, false⟩ .ganz = .uebernehmer ∧ pflichtiger ⟨true, false, false, false⟩ .teilweise = .nachVertrag ∧ pflichtiger ⟨true, false, true, false⟩ .keine = .eigentuemer ∧ pflichtiger ⟨true, false, true, true⟩ .keine = .niemand ∧ pflichtiger ⟨true, false, false, true⟩ .keine = .eigentuemer ∧
+    pflichtiger ⟨false, false, false, false⟩ .keine = .niemand ∧ pflichtiger ⟨true, true, true, true⟩ .keine = .eigentuemer := by
   decide
 
 /-- § 93 Abs 1 Satz 1, Abs 4 lit a: Gilt die Pflicht zu dieser Zeit? Minuten seit Mitternacht; von 6 bis 22 Uhr, außer die Behörde hat die Zeiten eingeschränkt. -/
@@ -167,18 +186,18 @@ def dachPflichtErfuellt (waechteOderEis entfernt absperrenNoetig abgesperrt alle
     * @key p93/abs6/satz2 -/
 def schneeAblagernBewilligen (verkehrBeeintraechtigt : Wertung) : Wertung := nicht verkehrBeeintraechtigt
 
-/-- § 93 Abs 4: Muss die Behörde die Pflicht einschränken, etwa Zeiten, Breite oder Arten der Arbeit? Soweit es Fußgänger und der übrige Verkehr erlauben; durch Verordnung oder auf Antrag durch Bescheid.
+/-- § 93 Abs 4: Liegt die Voraussetzung vor, die Pflicht einzuschränken, etwa Zeiten, Breite oder Arten der Arbeit? Nur soweit weder Fußgänger noch der übrige Verkehr die Arbeit brauchen. Dann schränkt die Behörde durch Verordnung ein oder, wenn im Einzelfall ein Antrag des Verpflichteten in Betracht kommt, durch Bescheid; welchen Weg sie wählt, rechnet das Modell nicht.
     * @key p93/abs4/satz1
     * @key p93/abs4/lita
     * @key p93/abs4/litb
     * @key p93/abs4/litc
     * @key p93/abs4/litd -/
-def einschraenken (fussgaengerBrauchenEs verkehrBrauchtEs : Wertung) : Wertung := und (nicht fussgaengerBrauchenEs) (nicht verkehrBrauchtEs)
+def einschraenkungVoraussetzung (fussgaengerBrauchenEs verkehrBrauchtEs : Wertung) : Wertung := und (nicht fussgaengerBrauchenEs) (nicht verkehrBrauchtEs)
 
 /-- Befund: Die Wächte muss weg, und unten ist abzusperren, wenn es nötig ist. Schnee vom Hof auf die Straße braucht eine Bewilligung, die nur ohne Behinderung erteilt wird. -/
 theorem stvo_dach :
     dachPflichtErfuellt true true true true true = true ∧ dachPflichtErfuellt true false false false true = false ∧ dachPflichtErfuellt true true true false true = false ∧ dachPflichtErfuellt true true false false true = true ∧ dachPflichtErfuellt true true false false false = false ∧ dachPflichtErfuellt false false false false true = true ∧
-    schneeAblagernBewilligen nein = ja ∧ schneeAblagernBewilligen ja = nein ∧ einschraenken nein nein = ja ∧ einschraenken ja nein = nein ∧ einschraenken nein ja = nein := by
+    schneeAblagernBewilligen nein = ja ∧ schneeAblagernBewilligen ja = nein ∧ einschraenkungVoraussetzung nein nein = ja ∧ einschraenkungVoraussetzung ja nein = nein ∧ einschraenkungVoraussetzung nein ja = nein := by
   decide
 
 /-! ## Schmutz und Hundekot (§ 92) -/
@@ -224,19 +243,19 @@ theorem stvo_verunreinigung :
     * @key p91/abs1 -/
 def aufforderungHecke (sichtOderSicherheitBeeintraechtigt benuetzbarkeitBeeintraechtigt : Wertung) : Wertung := oder sichtOderSicherheitBeeintraechtigt benuetzbarkeitBeeintraechtigt
 
-/-- § 91 Abs 2 Satz 1: Gibt es eine Entschädigung?
+/-- § 91 Abs 2 Satz 1: Gibt es eine Entschädigung? Nur für Obstbäume, die nicht über die Straße ragen; ob und wie viel dort zusteht, entscheidet die Behörde, daher `offen`.
     * @key p91/abs2/satz1 -/
-def entschaedigung (obstbaum ragtUeberDieStrasse : Bool) : Bool := obstbaum && !ragtUeberDieStrasse
+def entschaedigung (obstbaum ragtUeberDieStrasse : Bool) : Wertung := if obstbaum && !ragtUeberDieStrasse then offen else nein
 
-/-- Befund: Für die Hecke gibt es kein Geld, für den Obstbaum neben der Straße schon. -/
+/-- Befund: Für die Hecke gibt es kein Geld, für den Obstbaum neben der Straße ist es möglich. -/
 theorem stvo_hecke :
-    aufforderungHecke ja nein = ja ∧ aufforderungHecke nein ja = ja ∧ aufforderungHecke nein nein = nein ∧ entschaedigung true false = true ∧ entschaedigung true true = false ∧ entschaedigung false false = false := by
+    aufforderungHecke ja nein = ja ∧ aufforderungHecke nein ja = ja ∧ aufforderungHecke nein nein = nein ∧ entschaedigung true false = offen ∧ entschaedigung true true = nein ∧ entschaedigung false false = nein := by
   decide
 
-/-- § 91 Abs 3 und 5: Sind Stacheldraht oder Glasscherben am Zaun erlaubt? Maße in cm. Näher als zwei Meter zur Straße nur höher als zwei Meter und so, dass niemand gefährdet ist.
+/-- § 91 Abs 3: Sind Stacheldraht oder Glasscherben am Zaun nach der StVO erlaubt? Maße in cm. Bis zwei Meter neben der Straße nur höher als zwei Meter und so, dass niemand gefährdet ist. Für Zäune, die weiter weg stehen, sagt § 91 nichts: `offen`, etwa wegen des Baurechts.
     * @key p91/abs3 -/
 def spitzesErlaubt (abstandStrasse hoehe : Nat) (gefaehrdungAusgeschlossen : Wertung) : Wertung :=
-  if 200 < abstandStrasse then ja else und (ofBool (decide (200 < hoehe))) gefaehrdungAusgeschlossen
+  if 200 < abstandStrasse then offen else und (ofBool (decide (200 < hoehe))) gefaehrdungAusgeschlossen
 
 /-- § 91 Abs 5: Muss auf frische Farbe hingewiesen werden? Solange sie abfärbt.
     * @key p91/abs5 -/
@@ -244,15 +263,15 @@ def hinweisFrischeFarbe (anDerStrasse faerbtAb : Bool) : Bool := anDerStrasse &&
 
 /-- Befund: Der Stacheldraht in 1,80 m Höhe direkt am Gehsteig ist verboten. -/
 theorem stvo_zaun :
-    spitzesErlaubt 0 180 ja = nein ∧ spitzesErlaubt 200 200 ja = nein ∧ spitzesErlaubt 200 201 ja = ja ∧ spitzesErlaubt 200 250 nein = nein ∧ spitzesErlaubt 201 100 nein = ja ∧ hinweisFrischeFarbe true true = true ∧ hinweisFrischeFarbe true false = false ∧ hinweisFrischeFarbe false true = false := by
+    spitzesErlaubt 0 180 ja = nein ∧ spitzesErlaubt 200 200 ja = nein ∧ spitzesErlaubt 200 201 ja = ja ∧ spitzesErlaubt 200 250 nein = nein ∧ spitzesErlaubt 201 100 nein = offen ∧ hinweisFrischeFarbe true true = true ∧ hinweisFrischeFarbe true false = false ∧ hinweisFrischeFarbe false true = false := by
   decide
 
 /-! ## Baustellen (§ 90) -/
 
 /-- Welche Arbeit auf oder neben der Straße. -/
 inductive Arbeit where
-  /-- Bauarbeit, etwa ein Gerüst oder eine Künette. -/
-  | bau
+  /-- Jede Arbeit, die keiner der folgenden Fälle ist, etwa ein Gerüst oder eine Künette. -/
+  | sonstige
   /-- Mautanlage, Erhaltung, Pflege oder Reinigung der Straße, Vermessung. -/
   | erhaltungOderVermessung
   /-- Kurze dringende Reparatur an öffentlichen Einrichtungen, etwa ein Rohrbruch. -/
@@ -264,20 +283,21 @@ inductive Arbeit where
 /-- § 90 Abs 1 Satz 1, Abs 2 Satz 1: Braucht die Arbeit eine Bewilligung nach § 90?
     * @key p90/abs1/satz1
     * @key p90/abs2/satz1 -/
-def bewilligung90Noetig (a : Arbeit) (verkehrBeeintraechtigt : Wertung) : Wertung := und (ofBool (a == .bau)) verkehrBeeintraechtigt
+def bewilligung90Noetig (a : Arbeit) (verkehrBeeintraechtigt : Wertung) : Wertung := und (ofBool (a == .sonstige)) verkehrBeeintraechtigt
 
 /-- § 90 Abs 1 Satz 2: Muss die Behörde bewilligen?
     * @key p90/abs1/satz2 -/
 def bewilligung90Erteilen (wesentlichBeeintraechtigt andersVorgesorgt : Wertung) : Wertung := oder (nicht wesentlichBeeintraechtigt) andersVorgesorgt
 
-/-- § 90 Abs 3 Satz 2: Gilt das Tempolimit an der Baustelle? Nur wenn es die Behörde angeordnet hat, nur so niedrig und nur auf der Strecke, wie es unbedingt nötig ist.
+/-- § 90 Abs 3 Satz 2: Durfte dieses Tempolimit an der Baustelle so angeordnet werden? Nur von der Behörde, nur so niedrig und nur auf der Strecke, wie es unbedingt nötig ist. Sind diese Bedingungen erfüllt, bleibt es `offen`, weil auch die übrigen Voraussetzungen einer Verordnung vorliegen müssen (§§ 43, 44).
+    Ein `nein` heißt nicht, dass man schneller fahren darf: Ein aufgestelltes Verkehrszeichen ist zu befolgen, bis es aufgehoben ist.
     * @key p90/abs3/satz2 -/
-def tempolimitRechtmaessig (vonBehoerde : Bool) (ausmassNoetig streckeNoetig : Wertung) : Wertung := und (ofBool vonBehoerde) (und ausmassNoetig streckeNoetig)
+def tempolimitAnordnungZulaessig (vonBehoerde : Bool) (ausmassNoetig streckeNoetig : Wertung) : Wertung := und (und (ofBool vonBehoerde) (und ausmassNoetig streckeNoetig)) offen
 
 /-- Befund: Das Gerüst am Gehsteig braucht eine Bewilligung, der Rohrbruch nicht. Der Bauführer darf kein Tempolimit selbst festlegen. -/
 theorem stvo_baustelle :
-    bewilligung90Noetig .bau ja = ja ∧ bewilligung90Noetig .bau nein = nein ∧ bewilligung90Noetig .dringendeReparatur ja = nein ∧ bewilligung90Noetig .erhaltungOderVermessung ja = nein ∧ bewilligung90Noetig .nachParagraph82 ja = nein ∧ bewilligung90Erteilen ja nein = nein ∧ bewilligung90Erteilen ja ja = ja ∧ bewilligung90Erteilen nein nein = ja ∧
-    tempolimitRechtmaessig true ja ja = ja ∧ tempolimitRechtmaessig false ja ja = nein ∧ tempolimitRechtmaessig true ja nein = nein ∧ tempolimitRechtmaessig true nein ja = nein := by
+    bewilligung90Noetig .sonstige ja = ja ∧ bewilligung90Noetig .sonstige nein = nein ∧ bewilligung90Noetig .dringendeReparatur ja = nein ∧ bewilligung90Noetig .erhaltungOderVermessung ja = nein ∧ bewilligung90Noetig .nachParagraph82 ja = nein ∧ bewilligung90Erteilen ja nein = nein ∧ bewilligung90Erteilen ja ja = ja ∧ bewilligung90Erteilen nein nein = ja ∧
+    tempolimitAnordnungZulaessig true ja ja = offen ∧ tempolimitAnordnungZulaessig false ja ja = nein ∧ tempolimitAnordnungZulaessig true ja nein = nein ∧ tempolimitAnordnungZulaessig true nein ja = nein := by
   decide
 
 end AustrianLawLean.StVO.Anrainerpflichten

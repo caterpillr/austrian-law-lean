@@ -24,18 +24,18 @@ theorem frage_abschleppen_einfahrt :
     entfernungErlaubt (.beeintraechtigung (.andererLenkerOderEinfahrt ja)) .privater ja = nein ∧ entfernungErlaubt (.beeintraechtigung (.andererLenkerOderEinfahrt ja)) .anderesOrgan ja = ja ∧ entfernungErlaubt (.beeintraechtigung (.andererLenkerOderEinfahrt ja)) .anderesOrgan nein = nein ∧ entfernungErlaubt (.beeintraechtigung (.andererLenkerOderEinfahrt ja)) .behoerde nein = ja := by decide
 
 open StVO.Abschleppen in
-/-- **Frage:** Sie haben erlaubt geparkt, dann wurde eine Halteverbotstafel aufgestellt und Ihr Auto abgeschleppt. Müssen Sie zahlen? **Antwort:** Nein, wenn Sie vom kommenden Verbot nichts wussten. Dann trägt in Österreich die öffentliche Stelle die Kosten, die abschleppen ließ. Wussten Sie davon, etwa durch eine Ankündigung, zahlen Sie. -/
+/-- **Frage:** Sie haben erlaubt geparkt, dann wurde eine Halteverbotstafel aufgestellt und Ihr Auto abgeschleppt. Müssen Sie zahlen? **Antwort:** Nein, wenn Sie vom kommenden Verbot nichts wussten und es auch nicht voraussehen konnten. Dann trägt in Österreich die öffentliche Stelle die Kosten, die abschleppen ließ. Wussten Sie davon, etwa durch eine Ankündigung, zahlen Sie. Konnten Sie es voraussehen, ist es offen; nach der Rechtsprechung müssen Sie auch belegen, dass beim Parken noch alles in Ordnung war. -/
 theorem frage_abschleppen_tafel_spaeter :
-    zahler ja ⟨nein, nein, nein⟩ false = .rechtstraeger ∧ zahler ja ⟨nein, ja, nein⟩ false = .inhaberOderZulassungsbesitzer := by decide
+    zahler ja ⟨nein, nein, nein, nein⟩ false = .rechtstraeger ∧ zahler ja ⟨nein, ja, ja, nein⟩ false = .inhaberOderZulassungsbesitzer ∧ zahler ja ⟨nein, nein, ja, nein⟩ false = .offen := by decide
 
 open StVO.Anrainerpflichten in
-/-- **Frage:** Müssen Sie vor Ihrem Haus Schnee räumen? **Antwort:** Ja, im Ortsgebiet müssen Sie als Eigentümer in Österreich den Gehsteig zwischen 6 und 22 Uhr räumen und streuen, soweit das zumutbar ist. Gibt es keinen Gehsteig, ist es ein Streifen von 1 m am Straßenrand. Übernimmt ein Winterdienst die Pflicht mit Vertrag, trifft sie diesen. Ist der Gehsteig breiter als 3 m, sind sich die Höchstgerichte über den Rest nicht einig. -/
+/-- **Frage:** Müssen Sie vor Ihrem Haus Schnee räumen? **Antwort:** Ja, im Ortsgebiet müssen Sie als Eigentümer in Österreich den Gehsteig in höchstens 3 m Entfernung zwischen 6 und 22 Uhr räumen und streuen, soweit das zumutbar ist. Gibt es keinen Gehsteig, ist es ein Streifen von 1 m am Straßenrand. Übernimmt ein Winterdienst die ganze Pflicht mit Vertrag, trifft sie diesen. Ist der Gehsteig breiter als 3 m, sind sich die Höchstgerichte über den Rest nicht einig. -/
 theorem frage_schnee_raeumen :
-    pflichtiger ⟨true, false, false, false⟩ false = .eigentuemer ∧ pflichtiger ⟨true, false, false, false⟩ true = .uebernehmer ∧ pflichtiger ⟨false, false, false, false⟩ false = .niemand ∧ zeitErfasst 359 false = false ∧ zeitErfasst 360 false = true ∧ zeitErfasst 1320 false = true ∧ zeitErfasst 1321 false = false ∧
-    zuRaeumen (.gehsteig 0 200) 200 = ja ∧ zuRaeumen .strassenrand 100 = ja ∧ zuRaeumen .strassenrand 101 = nein ∧ zuRaeumen (.gehsteig 0 400) 350 = offen ∧ verletzt .schnee true false ja = ja ∧ verletzt .schnee true true ja = nein := by decide
+    pflichtiger ⟨true, false, false, false⟩ .keine = .eigentuemer ∧ pflichtiger ⟨true, false, false, false⟩ .ganz = .uebernehmer ∧ pflichtiger ⟨false, false, false, false⟩ .keine = .niemand ∧ zeitErfasst 359 false = false ∧ zeitErfasst 360 false = true ∧ zeitErfasst 1320 false = true ∧ zeitErfasst 1321 false = false ∧
+    zuRaeumen (.gehsteig 0 200) 200 = ja ∧ zuRaeumen (.gehsteig 301 100) 301 = nein ∧ zuRaeumen .strassenrand 100 = ja ∧ zuRaeumen .strassenrand 101 = nein ∧ zuRaeumen (.gehsteig 0 400) 350 = offen ∧ verletzt .schnee true false ja = ja ∧ verletzt .schnee true true ja = nein := by decide
 
 open StVO.Anrainerpflichten in
-/-- **Frage:** Müssen Sie den Hundekot Ihres Hundes wegräumen? **Antwort:** Ja. In Österreich dürfen Sie Ihren Hund Gehsteig, Gehweg, Fußgängerzone, Wohnstraße und Begegnungszone nicht verschmutzen lassen. Sonst drohen bis zu 72 Euro Strafe, und die Behörde kann die Kosten der Reinigung verlangen. Für andere Orte kann die Gemeinde eigene Regeln haben. -/
+/-- **Frage:** Müssen Sie den Hundekot Ihres Hundes wegräumen? **Antwort:** Ja. In Österreich dürfen Sie Ihren Hund Gehsteig, Gehweg, Geh- und Radweg, Fußgängerzone, Wohnstraße und Begegnungszone nicht verschmutzen lassen. Sonst drohen bis zu 72 Euro Strafe, und die Behörde kann die Kosten der Reinigung verlangen. Für andere Orte kann die Gemeinde eigene Regeln haben. -/
 theorem frage_hundekot :
     verschmutzungVerboten (.hund true) = ja ∧ strafrahmenVerschmutzung (.hund true) = some ⟨0, 7200, 0, 48⟩ := by decide
 
@@ -81,10 +81,10 @@ theorem frage_haft_erste_uebertretung :
     haft 0 ja = .keine ∧ haft 1 ja = .stattGeldstrafe ∧ haft 2 ja = .auchNebenGeldstrafe ∧ haft 2 nein = .keine := by decide
 
 open StVO.Beschlagnahme in
-/-- **Frage:** Kann Ihnen die Polizei wegen Raserei das Auto wegnehmen? **Antwort:** Ja. Wer in Österreich im Ortsgebiet mehr als 60 km/h oder außerhalb mehr als 70 km/h zu schnell gemessen und dabei angehalten wird, verliert das Auto vorläufig. Endgültig verfallen kann es ab mehr als 80 oder 90 km/h, nach einem Führerscheinentzug wegen eines schweren Verkehrsdelikts in den letzten vier Jahren schon ab mehr als 60 oder 70 km/h. Ein geliehenes oder geleastes Auto bekommt der Eigentümer zurück, wenn das bis 30. September 2027 geschieht. -/
+/-- **Frage:** Kann Ihnen die Polizei wegen Raserei das Auto wegnehmen? **Antwort:** Ja. Wer in Österreich im Ortsgebiet mehr als 60 km/h oder außerhalb mehr als 70 km/h zu schnell gemessen und dabei angehalten wird, verliert das Auto vorläufig. Endgültig verfallen kann es ab mehr als 80 oder 90 km/h, nach einem Führerscheinentzug wegen eines schweren Verkehrsdelikts in den letzten vier Jahren schon ab mehr als 60 oder 70 km/h. Wurde mit einem geliehenen oder geleasten Auto bis 30. September 2027 gerast, bekommt es der Eigentümer zurück; bei so schweren Fällen dürfen Sie es dann nicht mehr lenken. -/
 theorem frage_auto_beschlagnahmt :
     vorlaeufig .ortsgebiet 61 .gemessenMitAnhaltung = true ∧ vorlaeufig .ortsgebiet 60 .gemessenMitAnhaltung = false ∧ vorlaeufig .freilandstrasse 71 .gemessenMitAnhaltung = true ∧ schwerGenug .ortsgebiet 81 none ⟨2026, 12, 26⟩ = ja ∧ schwerGenug .ortsgebiet 61 none ⟨2026, 12, 26⟩ = nein ∧
-    schwerGenug .ortsgebiet 61 (some ⟨2024, 5, 1⟩) ⟨2026, 12, 26⟩ = ja ∧ beschlagnahme .gemessenMitAnhaltung ja ja .fremdesUeberlassen ⟨2027, 9, 30⟩ = nein ∧ beschlagnahme .gemessenMitAnhaltung ja ja .fremdesUeberlassen ⟨2027, 10, 1⟩ = ja := by decide
+    schwerGenug .ortsgebiet 61 (some ⟨2024, 5, 1⟩) ⟨2026, 12, 26⟩ = ja ∧ beschlagnahme .gemessenMitAnhaltung ja ja .fremdesUeberlassen ⟨2027, 9, 30⟩ = nein ∧ beschlagnahme .gemessenMitAnhaltung ja ja .fremdesUeberlassen ⟨2027, 10, 1⟩ = ja ∧ folgeFremd ja .fremdesUeberlassen ⟨2027, 9, 30⟩ = .herausgabeUndLenkverbot := by decide
 
 open StVO.Strafkatalog in
 /-- **Frage:** Sie haben bei einem Unfall ein Verkehrszeichen umgefahren. Müssen Sie das melden? **Antwort:** Ja. Melden Sie es ohne unnötigen Aufschub mit Ihren Daten der Polizei oder dem Straßenerhalter. Dann sind Sie in Österreich wegen der Beschädigung nach der Straßenverkehrsordnung nicht strafbar. Den Schaden müssen Sie oder Ihre Haftpflichtversicherung unabhängig davon regeln. -/

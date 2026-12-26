@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 Fassung: RIS, Straßenverkehrsordnung 1960 (Gesetzesnummer `10011336`), geltende Fassung am 26. Dezember 2026. § 99 (`NOR40280099`).
 
 * **Dieses Modul ergänzt `StVO.Strafen`:** Es ordnet die übrigen Taten des § 99 ihrem Strafrahmen zu.
-* **Mindeststrafen** gibt es für das Lkw-Fahrverbot (218 Euro), für das Lenken trotz Lenkverbots nach Beschlagnahme (700 Euro) und für Rettungsgasse, Pannenstreifen, Stopptafel und Rotlicht mit Folgen (72 Euro).
+* **Mindeststrafen** gibt es für das Lkw-Fahrverbot (218 Euro), für das Lenken trotz Lenkverbots nach Beschlagnahme (700 Euro), für Rettungsgasse, Pannenstreifen, Stopptafel und Rotlicht mit Folgen (72 Euro) sowie für unbefugt veränderte oder beschädigte Verkehrszeichen und das Lenken trotz eines Verbots nach § 59 (36 Euro).
 * **Klein bleibt es** bei Hundekot, Schnee auf dem Gehsteig, Spielen auf der Fahrbahn: höchstens 72 Euro.
 
 ## Rechtsprechung
@@ -22,11 +22,11 @@ Gesucht in der Judikatur des OGH und des VwGH nach § 99 StVO, die meistzitierte
 
 ## Befunde
 
-* **Rettungsgasse und Pannenstreifen** (`stvo_folge`): Die Mindeststrafe von 72 Euro gilt nur, wenn dadurch ein Einsatzfahrzeug, der Straßendienst oder der Pannendienst behindert wurde. Ohne Behinderung drohen bis 726 Euro, ohne Mindeststrafe.
+* **Rettungsgasse und Pannenstreifen** (`stvo_folge`): Die Mindeststrafe von 72 Euro gilt nur, wenn dadurch ein Einsatzfahrzeug, der Straßendienst oder der Pannendienst behindert wurde. Ohne Behinderung drohen bis 726 Euro ohne Mindeststrafe, außer bei besonders gefährlichen Verhältnissen oder besonderer Rücksichtslosigkeit (Abs 2 lit c: ab 36 Euro).
 * **Lkw-Fahrverbot** (`stvo_fahrverbot`): In den ersten zwei Stunden drohen bis 726 Euro ohne Mindeststrafe, danach 218 bis 2 180 Euro.
 * **Umgefahrenes Verkehrszeichen** (`stvo_einrichtung`): Wer es bei einem Unfall beschädigt und das ohne unnötigen Aufschub mit seinen Daten meldet, ist nicht nach Abs 2 lit e strafbar. Auch beim Unfall ist die Meldung nötig.
-* **Handy am Rad** (`stvo_radtelefon`): 50 Euro an Ort und Stelle. Wer nicht zahlt, dem drohen bis 72 Euro.
-* **Lücke in der Aufzählung:** Abs 3 lit a nennt die Absätze, die ihm vorgehen, aber nicht den Abs 2f. Den Rahmen für mehr als 60 oder 70 km/h zu viel berechnet `StVO.Geschwindigkeit`; dort geht Abs 2f vor.
+* **Handy am Rad** (`stvo_radtelefon`): 50 Euro an Ort und Stelle, wenn es bei einer Anhaltung festgestellt wird. Wer nicht zahlt, dem drohen bis 72 Euro.
+* **Lücke in der Aufzählung:** Abs 3 lit a nennt die Absätze, die ihm vorgehen, aber nicht die Abs 2f und 2g. Den Rahmen für mehr als 60 oder 70 km/h zu viel berechnet `StVO.Geschwindigkeit`; dort geht Abs 2f vor. Ebenso geht hier Abs 2g vor, weil er die besondere Bestimmung ist.
 
 ## Auslegung
 
@@ -51,7 +51,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach § 99 StVO, die meistzitierte
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 99 Abs 2 lit e und f, 2a, 2b, 2c Z 5 bis 10, 2g, 3 lit c bis k, 4, 4a, 5, 6 lit e, 7 StVO | `stvo_rahmen`, `stvo_fahrverbot`, `stvo_folge`, `stvo_einrichtung`, `stvo_versuch`, `stvo_radtelefon`, `stvo_bestrafung`
+-- Modultabelle: § 99 Abs 2 lit e und f, 2a, 2b, 2c Z 5 bis 10, 2g, 3 lit c bis k, 4, 4a, 5, 6, 7 StVO | `stvo_rahmen`, `stvo_fahrverbot`, `stvo_folge`, `stvo_einrichtung`, `stvo_versuch`, `stvo_radtelefon`, `stvo_bestrafung`
 
 namespace AustrianLawLean.StVO.Strafkatalog
 
@@ -242,15 +242,21 @@ def radtelefon (zahltSofort : Bool) : Nat × Nat := if zahltSofort then (5000, 5
 /-- Befund: 50 Euro an Ort und Stelle, sonst bis 72 Euro. -/
 theorem stvo_radtelefon : radtelefon true = (5000, 5000) ∧ radtelefon false = (0, 7200) := by decide
 
-/-- § 99 Abs 6 lit e, Abs 7 Satz 1: Kann die Tat nach § 99 bestraft werden? Nicht, wenn die Aufsichtsperson beim Kinderhelm ihre Pflicht verletzt (§ 68 Abs 6, § 68a Abs 7). Auch auf einer österreichischen Grenzstelle, die im Ausland liegt.
+/-- § 99 Abs 6, Abs 7 Satz 1: Steht der Bestrafung nach § 99 keiner dieser Gründe entgegen? Straffrei ist die Aufsichtsperson, die beim Kinderhelm ihre Pflicht verletzt (lit e; § 68 Abs 6, § 68a Abs 7). Die Ausschlüsse der lit a bis d prüft `Strafen.Abs6`. Strafbar sind Taten im Inland und auf einer österreichischen Grenzstelle, die im Ausland liegt.
     * @key p99/abs6/satz1
     * @key p99/abs6/lite
     * @key p99/abs7/satz1 -/
-def bestrafungMoeglich (nurHelmpflichtDerAufsicht imInland anOesterreichischerGrenzstelle : Bool) : Bool := !nurHelmpflichtDerAufsicht && (imInland || anOesterreichischerGrenzstelle)
+def keinAusschluss (nurHelmpflichtDerAufsicht imInland anOesterreichischerGrenzstelle : Bool) (litAbisD : Strafen.Abs6) : Wertung :=
+  if nurHelmpflichtDerAufsicht || !(imInland || anOesterreichischerGrenzstelle) then nein else
+    match litAbisD.ausschluss with
+    | .greift _ => nein
+    | .keiner => ja
+    | .offen => offen
 
-/-- Befund: Fährt das Kind ohne Helm, wird die Aufsichtsperson nicht bestraft. -/
+/-- Befund: Fährt das Kind ohne Helm, wird die Aufsichtsperson nicht nach der StVO bestraft. Auch eine gerichtlich strafbare Tat ist keine Verwaltungsübertretung. -/
 theorem stvo_bestrafung :
-    bestrafungMoeglich true true false = false ∧ bestrafungMoeglich false true false = true ∧ bestrafungMoeglich false false true = true ∧ bestrafungMoeglich false false false = false := by
+    keinAusschluss true true false .alleNein = nein ∧ keinAusschluss false true false .alleNein = ja ∧ keinAusschluss false false true .alleNein = ja ∧ keinAusschluss false false false .alleNein = nein ∧
+    keinAusschluss false true false { Strafen.Abs6.alleNein with gerichtlichStrafbar := ja } = nein ∧ keinAusschluss false true false { Strafen.Abs6.alleNein with gerichtlichStrafbar := offen } = offen := by
   decide
 
 end AustrianLawLean.StVO.Strafkatalog
