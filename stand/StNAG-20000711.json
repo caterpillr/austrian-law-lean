@@ -15,7 +15,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean",
+        "AustrianLawLean/TourismusAbg/Ferienwohnungen.lean"
       ],
       "land": "Steiermark"
     },
@@ -43,7 +44,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean",
+        "AustrianLawLean/TourismusAbg/Ferienwohnungen.lean"
       ],
       "land": "Steiermark"
     },

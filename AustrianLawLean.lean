@@ -1961,6 +1961,7 @@ import AustrianLawLean.Fragen.LandarbeitsG
 import AustrianLawLean.Fragen.LandesAbfall
 import AustrianLawLean.Fragen.Landesabgaben1
 import AustrianLawLean.Fragen.Landesabgaben2
+import AustrianLawLean.Fragen.Landesabgabenuebersicht
 import AustrianLawLean.Fragen.LandesOeffnungszeiten
 import AustrianLawLean.Fragen.LandesParteienfoerderung
 import AustrianLawLean.Fragen.LandesParteienfoerderungAusbau
@@ -3142,6 +3143,7 @@ import AustrianLawLean.LandesAbg.NaturabgabenAllaussagen
 import AustrianLawLean.LandesAbg.NaturabgabenIndex
 import AustrianLawLean.LandesAbg.Sonderabgaben
 import AustrianLawLean.LandesAbg.SonderabgabenAllaussagen
+import AustrianLawLean.LandesAbg.Uebersicht
 import AustrianLawLean.LandesAbg.Umlagen
 import AustrianLawLean.LandesAbg.UmlagenAllaussagen
 import AustrianLawLean.LandesAbg.Verwaltungsabgaben
@@ -4419,6 +4421,7 @@ import AustrianLawLean.TNG.Werbung
 import AustrianLawLean.TNG.Zahlung
 import AustrianLawLean.TNRSG.Jugendliche
 import AustrianLawLean.TNRSG.Rauchverbot
+import AustrianLawLean.TourismusAbg.Ferienwohnungen
 import AustrianLawLean.TourismusAbg.Naechtigungsabgabe
 import AustrianLawLean.TourismusAbg.NaechtigungsabgabeAllaussagen
 import AustrianLawLean.TourismusAbg.Tourismusbeitrag

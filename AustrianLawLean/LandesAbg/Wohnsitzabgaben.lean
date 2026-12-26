@@ -9,7 +9,7 @@ bei Tirol, Steiermark, Salzburg und Vorarlberg gleich (gleiche Dokumente, gleich
 wechselt zum 1. 1. 2027 das Gesetz** (K-ZWAG außer Kraft, Kärntner Zweitwohnungsabgabegesetz 2027, LGBl. Nr. 40/2026),
 und die Salzburger Höchstbeträge ändern sich durch eine Verordnung (LGBl. Nr. 114/2026). Beides ist als `Fassung` modelliert.
 
-Rechtsgrundlage der Gemeinden: § 16 Abs 1 Z 4 und Z 4a FAG 2024 (Zweitwohnsitzabgaben und Abgaben auf Wohnungsleerstände
+Einordnung als Gemeindeabgaben: § 16 Abs 1 Z 4 und Z 4a FAG 2024 (Zweitwohnsitzabgaben und Abgaben auf Wohnungsleerstände
 als ausschließliche Gemeindeabgaben, `NOR40261443`), § 8 Abs 5 F-VG 1948: Das **Höchstausmaß** muss im Landesgesetz stehen.
 Deshalb liegt der Rahmen im Landesgesetz oder (wo das Gesetz es zulässt) in einer Verordnung der Landesregierung; den
 Satz setzt der Gemeinderat durch Verordnung fest. Das Modell gibt daher den **Rahmen** an und prüft einen Satz der
@@ -22,7 +22,7 @@ Gemeinde (Eingabe) gegen ihn. Die Verordnungen der Gemeinden sind nicht gelesen.
 | Salzburg | Zweitwohnsitz- und Wohnungsleerstandsabgabengesetz (ZWAG), §§ 1 bis 14; Verordnungen LGBl. Nr. 88/2024 und 114/2026 | `LSB40026209`, `LSB40026211`, `LSB40026212`, `LSB40026213`, `LSB40026215`, `LSB40027832`, `LSB40026217`, `LSB40026218`, `LSB40026219`, `LSB40026221`; `LSB40028685`, `LSB40028686` (bis 31. 12. 2026), `LSB40032063`, `LSB40032064` (ab 1. 1. 2027) |
 | Vorarlberg | Zweitwohnungsabgabegesetz (ZAG), §§ 1 bis 7 | `LVB40043709`, `LVB40043984`, `LVB40043711`, `LVB40043712`, `LVB40043985`, `LVB40043714`, `LVB40043986` |
 | Kärnten | K-ZWAG (bis 31. 12. 2026), §§ 1 bis 7; K-ZwaHV LGBl. Nr. 87/2013; Zweitwohnungsabgabegesetz 2027 (K-ZWAG 2027), §§ 1 bis 8 und 12 | `LKT40004687`, `LKT40004688`, `LKT40004689`, `LKT40009630`, `LKT40004692`, `LKT40004693`, `LKT40004694`, `LKT40017634`; `LKT40021111`, `LKT40021112`, `LKT40021113`, `LKT40021114`, `LKT40021115`, `LKT40021116`, `LKT40021117`, `LKT40021118`, `LKT40021122` |
-| Burgenland, Niederösterreich, Oberösterreich, Wien | **nicht gefunden** (siehe Befunde) | – |
+| Burgenland, Niederösterreich, Oberösterreich, Wien | **kein eigenes Zweitwohnsitz- oder Leerstandsabgabengesetz gefunden** (siehe Befunde; Oberösterreich und Burgenland kennen Abgaben auf Ferienwohnungen in den Tourismusgesetzen) | – |
 
 ## Die Abgabenarten je Land
 
@@ -80,10 +80,12 @@ Zitate (Wortlaut RIS):
 
 ## Befunde
 
-* **Kein Landesgesetz gefunden für Burgenland, Niederösterreich, Oberösterreich und Wien.** Suche im RIS (Landesrecht, geltende Fassung am
+* **Kein eigenes Zweitwohnsitz- oder Leerstandsabgabengesetz gefunden für Burgenland, Niederösterreich, Oberösterreich und Wien.** Suche im RIS (Landesrecht, geltende Fassung am
   7. Dezember 2026) nach den Suchworten „Zweitwohnsitz“, „Freizeitwohnsitz“, „Leerstandsabgabe“ und „Ferienwohnung“: in Oberösterreich nur das Grundverkehrsgesetz
   und die Beitragsgruppenordnung, im Burgenland das Grundverkehrsgesetz, die Grundverkehrsverordnung und das Tourismusgesetz 2021, in Niederösterreich und Wien kein Treffer.
-  Das heißt: **nicht gefunden, nicht „gibt es nicht“**. Die Gemeinden können sich unmittelbar auf § 16 Abs 1 Z 4 FAG 2024 stützen; ob eine Landesabgabe
+  Diese Suche übersah die Freizeitwohnungspauschale des Oö. Tourismusgesetzes 2018 (§§ 54 bis 57) und den Tourismusbeitrag für Ferienwohnungen im Burgenland (§ 22):
+  beide modelliert `AustrianLawLean/TourismusAbg/Ferienwohnungen.lean` (26. 12. 2026). Die Funktionen dieses Moduls antworten für diese Länder weiterhin `nichtGefunden`, weil sie nur Zweitwohnsitz- und Leerstandsabgaben rechnen.
+  Das heißt: **nicht gefunden, nicht „gibt es nicht“**. § 16 Abs 1 Z 4 FAG 2024 ordnet Zweitwohnsitzabgaben nur als Gemeindeabgaben ein; das freie Beschlussrecht der Gemeinden in § 17 Abs 3 nennt sie nicht (Lesart: ohne Landesgesetz kann die Gemeinde sie nicht selbst beschließen). Ob eine Landesabgabe
   der Länder oder Gemeindeverordnungen bestehen, ist nicht geprüft (`Ergebnis.nichtGefunden`).
 * **Tirol: Grundbetrag und geltender Wert.** Das Gesetz nennt Höchstbeträge von 280 bis 2.530 Euro; die Verordnung der Landesregierung LGBl. Nr. 85/2025
   setzt sie ab 1. 1. 2026 auf 309 bis 2.788 Euro. Die Mindestbeträge bleiben (115 bis 1.060 Euro). Eine Verordnung für 2027 ist im RIS am 7. 12. 2026 nicht kundgemacht;
@@ -144,7 +146,7 @@ nimmt für jede Überlassung den Inhaber.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zweitwohnsitz-, Freizeitwohnsitz- und Leerstandsabgaben nach den Landesgesetzen von Kärnten (K-ZWAG bis 2026, K-ZWAG 2027 ab 1. 1. 2027), Salzburg, Steiermark, Tirol und Vorarlberg: Rahmen (Höchstbetrag nach Nutzfläche oder Geschoßfläche) mit Grundbetrag und geltendem Wert getrennt (Tiroler Verordnung LGBl. Nr. 85/2025, Salzburger Verordnungen 2025/2026 und ab 2027, Kärntner Höchstsatzverordnung), Schwelle der Leerstandstage (`none` statt „nein“, wo das Gesetz keine Wochenschwelle nennt), Schuldner bei Überlassung, Kärntner Abschläge; Burgenland, Niederösterreich, Oberösterreich und Wien: nicht gefunden (nicht „gibt es nicht“); VfGH V220/2025, V236/2025, V260/2022 | `tirol_staffel`, `tirol_geltend_beide_fassungen`, `tirol_leerstand_dreissig_prozent`, `tirol_leerstand_ohne_basismietwert`, `tirol_pruefung`, `stmk_linear`, `sbg_drei_stufen`, `sbg_neubau_2027_nicht_doppelt`, `vbg_hoechstbetrag`, `ktn_2026_und_2027`, `ktn_2027_hoeher`, `ktn_2027_neunzig_quadratmeter`, `nicht_gefunden`, `schwelle_ktn_2027`, `schuldner_ueberlassung`, `ktn_abschlag`, `wien_nichtGefunden_ausgewiesen`, `tirol_stufen`, `sbg_stufen`, `ktn_stufen`, `rahmen_monoton`, `innerhalb_bleibt_ausser_tirol`, `tirol_mindestbetrag_steigt`, `vbg_deckel_150`, `tirol_vo_faktor`, `sbg_vo_fuenf_prozent`, `sbg_neubau_rundung`, `ktn_vo_faktor`
+-- Modultabelle: Zweitwohnsitz-, Freizeitwohnsitz- und Leerstandsabgaben nach den Landesgesetzen von Kärnten (K-ZWAG bis 2026, K-ZWAG 2027 ab 1. 1. 2027), Salzburg, Steiermark, Tirol und Vorarlberg: Rahmen (Höchstbetrag nach Nutzfläche oder Geschoßfläche) mit Grundbetrag und geltendem Wert getrennt (Tiroler Verordnung LGBl. Nr. 85/2025, Salzburger Verordnungen 2025/2026 und ab 2027, Kärntner Höchstsatzverordnung), Schwelle der Leerstandstage (`none` statt „nein“, wo das Gesetz keine Wochenschwelle nennt), Schuldner bei Überlassung, Kärntner Abschläge; Burgenland, Niederösterreich, Oberösterreich und Wien: kein eigenes Gesetz gefunden (nicht „gibt es nicht“; Ferienwohnungen: `TourismusAbg/Ferienwohnungen.lean`); VfGH V220/2025, V236/2025, V260/2022 | `tirol_staffel`, `tirol_geltend_beide_fassungen`, `tirol_leerstand_dreissig_prozent`, `tirol_leerstand_ohne_basismietwert`, `tirol_pruefung`, `stmk_linear`, `sbg_drei_stufen`, `sbg_neubau_2027_nicht_doppelt`, `vbg_hoechstbetrag`, `ktn_2026_und_2027`, `ktn_2027_hoeher`, `ktn_2027_neunzig_quadratmeter`, `nicht_gefunden`, `schwelle_ktn_2027`, `schuldner_ueberlassung`, `ktn_abschlag`, `wien_nichtGefunden_ausgewiesen`, `tirol_stufen`, `sbg_stufen`, `ktn_stufen`, `rahmen_monoton`, `innerhalb_bleibt_ausser_tirol`, `tirol_mindestbetrag_steigt`, `vbg_deckel_150`, `tirol_vo_faktor`, `sbg_vo_fuenf_prozent`, `sbg_neubau_rundung`, `ktn_vo_faktor`
 
 namespace AustrianLawLean.LandesAbg.Wohnsitzabgaben
 
@@ -459,7 +461,7 @@ theorem ktn_2027_neunzig_quadratmeter :
     rahmen .kaernten .zweitwohnsitz .ab2027 .geltend ⟨90, 1, false, .c, none⟩ = .rahmen ⟨0, 8300⟩ ∧
     rahmen .kaernten .zweitwohnsitz .ab2027 .geltend ⟨91, 1, false, .c, none⟩ = .rahmen ⟨0, 13000⟩ := by decide
 
-/-- Kärnten kennt im Wortlaut keine Leerstandsabgabe; Burgenland, Niederösterreich, Oberösterreich und Wien: kein Gesetz gefunden. -/
+/-- Kärnten kennt im Wortlaut keine Leerstandsabgabe; Burgenland, Niederösterreich, Oberösterreich und Wien: kein Zweitwohnsitz- oder Leerstandsabgabengesetz gefunden. -/
 theorem nicht_gefunden (a : Art) (f : Fassung) (s : Stufe) (w : Wohnung) :
     rahmen .kaernten .leerstand f s w = .nichtGefunden ∧ rahmen .burgenland a f s w = .nichtGefunden ∧
     rahmen .niederoesterreich a f s w = .nichtGefunden ∧ rahmen .oberoesterreich a f s w = .nichtGefunden ∧
