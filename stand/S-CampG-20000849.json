@@ -19,7 +19,11 @@
       ],
       "hash": "sha256:c77d4a6cd13ff2859f273b1dab351faca50bb278014bdb43edf6a87c45512547",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-14"
+      "hash_stand": "2026-12-14",
+      "historisch": [
+        "LSB40014877",
+        "LSB40026097"
+      ]
     },
     {
       "kurz": "S.CampG",

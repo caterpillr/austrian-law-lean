@@ -264,11 +264,20 @@ def vorschuss (g : Grund) (b : Bemessung) : Option Nat :=
 def gewaehrungsmonate (m voraussichtlich : Nat) : Nat :=
   min (min voraussichtlich 60) (217 - m)
 
-/-- § 18 UVG: Voraussetzungen der Weitergewährung: Antrag spätestens drei Monate nach Ablauf des
-    Monats des letzten Vorschusses, keine Bedenken gegen das Weiterbestehen der Voraussetzungen und
-    nicht wahrscheinlich, dass der laufende Unterhalt künftig voll eingeht (Abs 2). -/
-def weitergewaehrung (monateNachLetztem : Nat) (bedenken wahrscheinlichVoll : Bool) : Bool :=
-  decide (monateNachLetztem ≤ 3) && !bedenken && !wahrscheinlichVoll
+/-- § 18 UVG: Voraussetzungen der Weitergewährung: Antrag spätestens innerhalb von drei Monaten nach Ablauf des
+    Monats, für den der letzte Vorschuss gezahlt wird, keine Bedenken gegen das Weiterbestehen der Voraussetzungen und
+    nicht wahrscheinlich, dass der laufende Unterhalt künftig voll eingeht (Abs 2). `letzterVorschuss` ist ein Tag
+    dieses Monats, `antrag` der Antragstag. Ist der letzte Tag der Frist frei, ist bis zum nächsten Werktag offen
+    (`none`), ob die Frist rückt. -/
+def weitergewaehrung (letzterVorschuss antrag : Grundlagen.Datum) (bedenken wahrscheinlichVoll : Bool) : Option Bool :=
+  if bedenken || wahrscheinlichVoll then some false
+  else
+    let ende := Grundlagen.Datum.vortag
+      (Grundlagen.Datum.plusMonate ⟨letzterVorschuss.jahr, letzterVorschuss.monat, 1⟩ 4)
+    match AustrianLawLean.Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung ende antrag with
+    | .ja => some true
+    | .nein => some false
+    | .offen => none
 
 /-- § 24 Satz 1 UVG: Pauschalgebühr des Unterhaltsschuldners in Höhe des gewährten monatlichen
     Vorschussbetrags (Cent). -/
@@ -536,8 +545,12 @@ theorem beispiel_sondervorschuss :
 /-- Beispiele zur Dauer, Weitergewährung, Rückzahlung und Verteilung. -/
 theorem beispiel_dauer_rueckzahlung :
     gewaehrungsmonate 63 100 = 60 ∧ gewaehrungsmonate 63 24 = 24 ∧ gewaehrungsmonate 200 100 = 17 ∧
-    weitergewaehrung 2 false false = true ∧ weitergewaehrung 4 false false = false ∧
-    weitergewaehrung 2 true false = false ∧ weitergewaehrung 2 false true = false ∧
+    weitergewaehrung ⟨2027, 4, 15⟩ ⟨2027, 8, 2⟩ false false = none ∧
+    weitergewaehrung ⟨2027, 4, 15⟩ ⟨2027, 7, 30⟩ false false = some true ∧
+    weitergewaehrung ⟨2027, 3, 1⟩ ⟨2027, 6, 30⟩ false false = some true ∧
+    weitergewaehrung ⟨2027, 3, 31⟩ ⟨2027, 7, 1⟩ false false = some false ∧
+    weitergewaehrung ⟨2027, 3, 1⟩ ⟨2027, 6, 30⟩ true false = some false ∧
+    weitergewaehrung ⟨2027, 3, 1⟩ ⟨2027, 6, 30⟩ false true = some false ∧
     rueckzahler .titel = .kindSoweitHereingebracht ∧ rueckzahler .festsetzung = .schuldnerAnBund ∧
     rueckzahler .haft = .schuldnerNachBilligkeit ∧
     rueckzahlungZ2 16900 5000 = 5000 ∧ kindZahltZurueck 20000 40000 = 20000 ∧
