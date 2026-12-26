@@ -93,4 +93,28 @@ theorem frage_strafe_nach_einspruch :
     strafeNachEinspruch 150 300 = 150 := by
   decide
 
+open VStG.Strafverfahren AVG.Fristen in
+/-- **Frage:** Ich habe die Anonymverfügung einen Tag zu spät bezahlt. Was passiert jetzt?
+    **Antwort:** Die Anonymverfügung ist gegenstandslos. Ist Ihr Geld aber eingegangen, bevor die Behörde Nachforschungen nach dem
+    Täter eingeleitet hat, darf sie nicht mehr verfolgen. Sonst bekommen Sie den Betrag zurück oder er wird angerechnet, wenn Sie
+    die Zahlung im Verfahren nachweisen. -/
+theorem frage_anonymverfuegung_zu_spaet :
+    anonymStatus kalender2026 (tagNr 2026 11 2) (some (tagNr 2026 12 1)) = .gegenstandslos ∧
+    verfolgungUnterlassen .gegenstandslos true = .ja ∧ verfolgungUnterlassen .gegenstandslos false = .nein ∧
+    erstattungOderAnrechnung false true = true := by
+  decide
+
+open VStG.Strafverfahren AVG.Fristen in
+/-- **Frage:** Was passiert, wenn ich beim Organmandat nicht zahle oder die Zahlung verweigere?
+    **Antwort:** Dann ist das Mandat gegenstandslos und es wird Anzeige an die Behörde erstattet. Mit dem Zahlschein haben Sie zwei
+    Wochen Zeit, und das Geld muss in dieser Zeit mit der richtigen Kennnummer auf dem Konto ankommen. Ein Rechtsmittel gegen das
+    Mandat selbst gibt es nicht. -/
+theorem frage_organmandat_nicht_bezahlt :
+    organStatus kalender2026 (tagNr 2026 11 26) true none = .gegenstandslos ∧
+    organStatus kalender2026 (tagNr 2026 11 26) false none = .gegenstandslos ∧
+    organStatus kalender2026 (tagNr 2026 11 26) false (some (tagNr 2026 12 10)) = .bezahlt ∧
+    organStatus kalender2026 (tagNr 2026 11 26) false (some (tagNr 2026 12 11)) = .gegenstandslos ∧
+    rechtsbehelf .organstrafverfuegung = .keiner := by
+  decide
+
 end AustrianLawLean.Fragen.Verwaltungsverfahren

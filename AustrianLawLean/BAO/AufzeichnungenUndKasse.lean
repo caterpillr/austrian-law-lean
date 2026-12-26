@@ -245,6 +245,27 @@ example : aenderungSollErfuellt .zeitpunktUngewiss false true true = false ∧
     aenderungSollErfuellt .keine true true true = true ∧
     aenderungSollErfuellt .ursprungUndZeitpunktErkennbar false false false = true := by decide
 
+/-! ## Einzelaufzeichnung der Barvorgänge (§ 131 Abs 1 Z 2 lit b und c BAO) -/
+
+/-- Wie die Barvorgänge festgehalten werden sollen. -/
+inductive Barerfassung where
+  /-- In den Büchern oder Grundaufzeichnungen täglich einzeln (lit b). -/
+  | taeglichEinzeln
+  /-- Jedes Bargeschäft einzeln (lit c). -/
+  | einzeln
+  deriving DecidableEq, Repr
+
+/-- § 131 Abs 1 Z 2 lit b und c: Bei Buchführungspflicht (§§ 124, 125) oder freiwillig geführten Büchern täglich einzeln; bei
+    Aufzeichnungspflicht nach § 126 Abs 2 und 3 alle Bargeschäfte einzeln. `none`: keine der beiden Voraussetzungen; lit b und c
+    sagen dann nichts. Soll-Vorschriften; Erleichterungen nach Abs 4 sind nicht berücksichtigt.
+    @key 10003940/p131/abs1/z2/litb, 10003940/p131/abs1/z2/litc -/
+def barerfassungSoll (buecherPflicht124oder125 buecherOhnePflicht aufzeichnungspflicht126 : Bool) : Option Barerfassung :=
+  if buecherPflicht124oder125 || buecherOhnePflicht then some .taeglichEinzeln
+  else if aufzeichnungspflicht126 then some .einzeln else none
+
+example : barerfassungSoll true false false = some .taeglichEinzeln ∧ barerfassungSoll false true true = some .taeglichEinzeln ∧
+    barerfassungSoll false false true = some .einzeln ∧ barerfassungSoll false false false = none := by decide
+
 /-! ## Beginn der Registrierkassen- und Belegerteilungspflicht (§ 131b, § 132a BAO, BarUV) -/
 
 /-- Wie die Pflichten zu den Umsätzen einzuordnen sind (vorab geprüft; die Voraussetzungen der Einordnung selbst sind nicht modelliert). -/

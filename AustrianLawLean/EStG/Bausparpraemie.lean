@@ -102,6 +102,10 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
 
 `tools/mutiere.py`, Stand 15. Dezember 2026 (nach der Korrekturrunde): 151 Mutanten, 143 gültig, 142 getötet, 1 überlebt (8 ungültig). Sätze ohne brechenden Mutanten und Definitionen ohne Killer: keine. Der eine Überlebende ändert in `erhoehungAbJahr` den Tag 31 in 32 in einem Datumsvergleich: Es gibt keinen 32. Jänner, daher kein Unterschied für gültige Daten (äquivalent).
 
+## Kundmachung auf EVI
+
+**Heute:** § 6 Abs 1 Satz 1 WZEVI-Gesetz (`NOR40252952`): „Die in Bundesgesetzen angeordneten Verlautbarungen in der Wiener Zeitung oder im Amtsblatt zur Wiener Zeitung haben anstelle dieses Mediums auf EVI zu erfolgen.“ (seit 1. Juli 2023, § 12 Abs 1 und 2, `NOR40269681`). EVI ist die Elektronische Verlautbarungs- und Informationsplattform des Bundes. Die Festsetzung ist heute auf EVI kundzumachen.
+
 ## Nicht modelliert
 
 * @nicht-modelliert p108/abs3/z1/satz1: Form und Zeitpunkt der Abgabenerklärung (amtlicher Vordruck, im Wege der Bausparkasse, mit dem Antrag auf Abschluss des Bausparvertrages): Formvorschrift ohne Zahl oder Rechenregel

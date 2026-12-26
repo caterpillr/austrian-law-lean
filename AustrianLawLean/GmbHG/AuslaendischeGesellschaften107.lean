@@ -92,6 +92,10 @@ Alle sieben Überlebenden sind gleichwertig: vertauschte Argumente von `Vertrags
 
 Nachlauf nach dem Review mit `-j 1` über die neue Definition `angabenVollstaendig107` (Angaben nach §§ 3 und 5 FBG als Wertung): 4 Mutanten, 3 gültig, 3 getötet, 0 überlebt, 1 ungültig.
 
+## Kundmachung auf EVI
+
+**Heute:** § 6 Abs 1 Satz 1 WZEVI-Gesetz (`NOR40252952`): „Die in Bundesgesetzen angeordneten Verlautbarungen in der Wiener Zeitung oder im Amtsblatt zur Wiener Zeitung haben anstelle dieses Mediums auf EVI zu erfolgen.“ (seit 1. Juli 2023, § 12 Abs 1 und 2, `NOR40269681`). EVI ist die Elektronische Verlautbarungs- und Informationsplattform des Bundes. Über den Verweis auf § 51 Abs 2 ist die Verlautbarung heute auf EVI vorzunehmen.
+
 ## Nicht modelliert
 
 Nicht abgebildet sind die Anerkennung ausländischer Gesellschaften nach dem Gründungsrecht (RS0112341), die Bestimmung des Personalstatuts (RS0112342), die Folgen mangelhafter Buchführung (RS0022723), der Inhalt der Angaben nach §§ 3 und 5 FBG (nicht gelesen; ob sie eingetragen sind, ist in `angabenVollstaendig107` eine Wertung) und das Gericht am Ort der Zweigniederlassung nach § 114.

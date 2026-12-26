@@ -112,6 +112,10 @@ das prüft der Aufrufer. (3) Ob eine Schenkung vorliegt, ist ein Parameter (`Vor
 * Die Zusammenrechnung mehrerer Erwerbe von verschiedenen Personen und die Reihenfolge, in der mehrere
   Erwerbe an einem Tag anfallen.
 
+@nicht-modelliert 10003940/p121a/abs6/satz1: Verordnungsermächtigung zu Form, Inhalt und elektronischer Übermittlung der Anzeige
+@nicht-modelliert 10003940/p121a/abs6/satz2: Anmerkung zum aufgehobenen Abs 7
+@nicht-modelliert 10003940/p121a/abs9: Verweisung auf das Erbschafts- und Schenkungssteuergesetz 1955 in der Fassung vor BGBl. I Nr. 85/2008
+
 Keine Rechtsauskunft. Siehe README.
 -/
 

@@ -2,10 +2,10 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.AVG.Fristen
 
 /-!
-# Amtswegigkeit, Anzeigepflicht, Zuständigkeit, Absehen, Medieninformation (§§ 25, 26, 28, 29, 29a, 34, 34a VStG)
+# Amtswegigkeit, Anzeigepflicht, Zuständigkeit, Absehen, Medieninformation (§§ 25, 26, 27, 28, 29, 29a, 30, 34, 34a VStG)
 
 Fassung: RIS, geltende Fassung am 26. Dezember 2026, CC BY 4.0, VStG (Gesetzesnummer `10005770`): § 25 (`NOR40147709`), § 26
-(`NOR40205630`), § 28 (`NOR12063111`), § 29 (`NOR12063112`), § 29a (`NOR40139121`), § 34 (`NOR40205636`), § 34a (`NOR40270757`).
+(`NOR40205630`), § 27 (`NOR40205631`), § 28 (`NOR12063111`), § 29 (`NOR12063112`), § 29a (`NOR40139121`), § 30 (`NOR40205632`), § 34 (`NOR40205636`), § 34a (`NOR40270757`).
 § 25 Abs 3 und § 34 in dieser Fassung seit 1. Juli 2013 (§ 69 Abs 19 Z 3), § 26 Abs 3 seit 1. Jänner 2019 (§ 69 Abs 20 Z 2), § 34a Abs 2 und 3
 seit 1. September 2025 (§ 69 Abs 24). Gerechnet wird die geltende Fassung; frühere Fassungen sind nicht gelesen.
 
@@ -16,12 +16,18 @@ Zitate:
 * **§ 26 Abs 1 VStG:** „Enthalten die Verwaltungsvorschriften über die sachliche Zuständigkeit keine Bestimmungen, so sind in Verwaltungsstrafsachen die Bezirksverwaltungsbehörden zuständig.“
 * **§ 26 Abs 2 VStG:** „In Verwaltungsstrafsachen in den Angelegenheiten des sachlichen Wirkungsbereiches der Landespolizeidirektionen ist jedoch im Gebiet einer Gemeinde, für das die Landespolizeidirektion zugleich Sicherheitsbehörde erster Instanz ist, die Landespolizeidirektion zuständig.“
 * **§ 26 Abs 3 VStG:** „Ob und inwieweit die Organe des öffentlichen Sicherheitsdienstes durch Ausübung der in diesem Bundesgesetz geregelten Befugnisse am Strafverfahren mitzuwirken haben, bestimmen die Verwaltungsvorschriften.“
+* **§ 27 Abs 1 VStG:** „Örtlich zuständig ist die Behörde, in deren Sprengel die Verwaltungsübertretung begangen worden ist, auch wenn der zum Tatbestand gehörende Erfolg in einem anderen Sprengel eingetreten ist.“
+* **§ 27 Abs 2 VStG:** „Ist danach die Zuständigkeit mehrerer Behörden begründet oder ist es ungewiß, in welchem Sprengel die Übertretung begangen worden ist, so ist die Behörde zuständig, die zuerst eine Verfolgungshandlung (§ 32 Abs. 2) vorgenommen hat.“
+* **§ 27 Abs 2a VStG:** „Ist die Verwaltungsübertretung nicht im Inland begangen worden, so richtet sich die Zuständigkeit 1. in Verwaltungsstrafsachen, die sich auf den Betrieb eines Unternehmens oder die Ausübung einer sonstigen dauernden Tätigkeit beziehen: zunächst nach dem Ort, an dem das Unternehmen betrieben oder die Tätigkeit ausgeübt wird, dann nach dem Hauptwohnsitz des Beschuldigten, dann nach seinem Aufenthalt; 2. in sonstigen Verwaltungsstrafsachen: zunächst nach dem Hauptwohnsitz des Beschuldigten, dann nach seinem Aufenthalt. Wenn keiner dieser Zuständigkeitsgründe in Betracht kommen kann, ist die Behörde zuständig, die zuerst von der Verwaltungsübertretung Kenntnis erlangt (§ 28).“
 * **§ 28 VStG:** „Die Behörde, die zuerst von einer Verwaltungsübertretung Kenntnis erlangt, ist zur Verfolgung zuständig, solange nicht ein Umstand hervorgekommen ist, der nach § 27 Abs. 1 die Zuständigkeit einer anderen Behörde begründet.“
 * **§ 29 Abs 1 VStG:** „Die Zuständigkeit einer Behörde für das Strafverfahren gegen einen Täter begründet auch ihre örtliche Zuständigkeit gegenüber allen Mitschuldigen.“
 * **§ 29 Abs 2 Satz 1 VStG:** „Das Strafverfahren gegen alle diese Personen ist womöglich gleichzeitig durchzuführen.“
 * **§ 29 Abs 2 Satz 2 VStG:** „Die Behörde kann jedoch aus Zweckmäßigkeitsgründen, insbesondere zur Beschleunigung des Verfahrens, von der gemeinsamen Durchführung absehen und das Verfahren gegen einzelne Mitbeschuldigte abgesondert zum Abschluß bringen.“
 * **§ 29a Satz 1 VStG:** „Wenn hiedurch das Verfahren wesentlich vereinfacht oder beschleunigt wird, kann die zuständige Behörde das Strafverfahren oder den Strafvollzug an die sachlich zuständige Behörde übertragen, in deren Sprengel der Beschuldigte seinen Hauptwohnsitz oder Aufenthalt hat.“
 * **§ 29a Satz 2 VStG:** „Das Strafverfahren darf nur an eine Behörde im selben Bundesland, der Strafvollzug nur an eine Bezirksverwaltungsbehörde oder Landespolizeidirektion, insoweit diese zugleich Sicherheitsbehörde erster Instanz ist, übertragen werden.“
+* **§ 30 Abs 2 VStG:** „Ist aber eine Tat von den Behörden nur zu ahnden, wenn sie nicht den Tatbestand einer in die Zuständigkeit anderer Verwaltungsbehörden oder der Gerichte fallenden strafbaren Handlung bildet, und ist es zweifelhaft, ob diese Voraussetzung erfüllt ist, so hat die Behörde das Strafverfahren auszusetzen, bis über diese Frage von der sonst in Betracht kommenden Verwaltungsbehörde oder vom Gericht rechtskräftig entschieden ist.“
+* **§ 30 Abs 3 VStG:** „Hat die Behörde vor dieser Entscheidung ein Straferkenntnis erlassen, so darf es vorläufig nicht vollstreckt werden. Ergibt sich später, daß das Verwaltungsstrafverfahren nicht hätte durchgeführt werden sollen, so hat die Behörde das Straferkenntnis außer Kraft zu setzen und das Verfahren einzustellen.“
+* **§ 30 Abs 4 VStG:** „Die Gerichte und die sonst in Betracht kommenden Verwaltungsbehörden haben eine entgegen Abs. 3 vollstreckte Verwaltungsstrafe auf die von ihnen wegen derselben Tat verhängte Strafe anzurechnen.“
 * **§ 34 Satz 1 VStG:** „Die Behörde kann von der Einleitung oder Fortführung des Strafverfahrens vorläufig absehen, solange“
 * **§ 34 Z 1 VStG:** „die Strafverfolgung voraussichtlich nicht möglich ist oder“
 * **§ 34 Z 2 VStG:** „die Strafverfolgung voraussichtlich einen Aufwand verursachen würde, der gemessen an der Bedeutung des strafrechtlich geschützten Rechtsgutes und der Intensität seiner Beeinträchtigung durch die Tat unverhältnismäßig wäre.“
@@ -58,12 +64,12 @@ Abgefragt am 26. Dezember 2026: OGH (§ 25 zwei Treffer; §§ 26, 28, 29, 29a, 3
 
 ## Nicht modelliert
 
-* § 27 (örtliche Zuständigkeit, andere Module), § 45 (Einstellung), §§ 56, die Verwaltungsvorschriften über die sachliche Zuständigkeit.
+* § 45 (Einstellung), §§ 56, die Verwaltungsvorschriften über die sachliche Zuständigkeit.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 25, 26, 28, 29, 29a, 34, 34a VStG | `zustaendig_bvb_oder_lpd`, `anzeigebefreiung_braucht_beides`, `uebertragung_nur_im_bundesland`, `medieninfo_verboten`
+-- Modultabelle: §§ 25, 26, 27, 28, 29, 29a, 30, 34, 34a VStG | `zustaendig_bvb_oder_lpd`, `anzeigebefreiung_braucht_beides`, `uebertragung_nur_im_bundesland`, `medieninfo_verboten`
 
 namespace AustrianLawLean.VStG.Zustaendigkeit25
 
@@ -87,6 +93,81 @@ def anzeigepflichtEntfaelltNach25Abs3 (bedeutungGering intensitaetGering : Wertu
 theorem anzeigebefreiung_braucht_beides :
     anzeigepflichtEntfaelltNach25Abs3 .ja .ja = .ja ∧ anzeigepflichtEntfaelltNach25Abs3 .ja .nein = .nein ∧
     anzeigepflichtEntfaelltNach25Abs3 .nein .ja = .nein ∧ vonAmtsWegen false = true ∧ vonAmtsWegen true = false := by decide
+
+/-! ## Örtliche Zuständigkeit (§ 27) -/
+
+/-- Wonach sich die örtliche Zuständigkeit richtet. -/
+inductive Anknuepfung where
+  | tatort
+  | ersteVerfolgungshandlung
+  | unternehmensort
+  | hauptwohnsitz
+  | aufenthalt
+  | ersteKenntnis
+  deriving DecidableEq, Repr
+
+/-- § 27 Abs 1 und 2: Im Inland der Tatort (auch wenn der Erfolg in einem anderen Sprengel eingetreten ist); sind mehrere Behörden
+    zuständig oder ist der Sprengel ungewiss, die erste Verfolgungshandlung.
+    * @key 10005770/p27/abs1
+    * @key 10005770/p27/abs2
+    * @nicht-modelliert 10005770/p27/abs3/satz1: Zurechnung der Amtshandlungen der Sicherheitsorgane ohne eigenen Tatbestand
+    * @nicht-modelliert 10005770/p27/abs3/satz2: Anmerkung zum aufgehobenen Abs 4 -/
+def anknuepfungInland (mehrereBehoerdenZustaendig sprengelUngewiss : Bool) : Anknuepfung :=
+  if mehrereBehoerdenZustaendig || sprengelUngewiss then .ersteVerfolgungshandlung else .tatort
+
+/-- § 27 Abs 2a: Nicht im Inland begangen. `betriebsbezogen` (Z 1): zuerst der Ort des Unternehmens oder der Tätigkeit; dann
+    Hauptwohnsitz, dann Aufenthalt, sonst erste Kenntnis (§ 28). Die Merkmale sagen, welcher Ort im Inland liegt.
+    * @key 10005770/p27/abs2a/satz1
+    * @key 10005770/p27/abs2a/z1
+    * @key 10005770/p27/abs2a/z2
+    * @key 10005770/p27/abs2a/s1 -/
+def anknuepfungAusland (betriebsbezogen unternehmensortBekannt hauptwohnsitz aufenthalt : Bool) : Anknuepfung :=
+  if betriebsbezogen && unternehmensortBekannt then .unternehmensort
+  else if hauptwohnsitz then .hauptwohnsitz
+  else if aufenthalt then .aufenthalt
+  else .ersteKenntnis
+
+theorem oertliche_zustaendigkeit_beispiele :
+    anknuepfungInland false false = .tatort ∧ anknuepfungInland true false = .ersteVerfolgungshandlung ∧
+    anknuepfungInland false true = .ersteVerfolgungshandlung ∧
+    anknuepfungAusland true true true true = .unternehmensort ∧ anknuepfungAusland true false true true = .hauptwohnsitz ∧
+    anknuepfungAusland false true true true = .hauptwohnsitz ∧ anknuepfungAusland false true false true = .aufenthalt ∧
+    anknuepfungAusland true false false false = .ersteKenntnis := by
+  decide
+
+/-! ## Zusammentreffen mit anderen strafbaren Handlungen (§ 30) -/
+
+/-- § 30 Abs 2 VStG: Ist die Tat nur subsidiär strafbar und die Voraussetzung zweifelhaft (Wertung des Aufrufers), ist das
+    Verfahren auszusetzen, bis rechtskräftig darüber entschieden ist. `nein`: keine Aussetzung nach Abs 2.
+    * @key 10005770/p30/abs2
+    * @nicht-modelliert 10005770/p30/abs1: unabhängige Verfolgung; das Verhältnis zum Doppelverfolgungsverbot rechnet `EMRK.Doppelbestrafung.zweiteVerfolgungZulaessig` -/
+def aussetzungsPflicht (nurSubsidiaer : Bool) (zweifelhaft : Wertung) (rechtskraeftigEntschieden : Bool) : Wertung :=
+  if nurSubsidiaer && !rechtskraeftigEntschieden then zweifelhaft else .nein
+
+/-- § 30 Abs 3 Satz 1 VStG: Ein vor der Entscheidung erlassenes Straferkenntnis darf vorläufig nicht vollstreckt werden. `none`:
+    der Satz greift nicht.
+    * @key 10005770/p30/abs3/satz1 -/
+def vorlaeufigVollstreckbar (vorEntscheidungErlassen entschieden : Bool) : Option Bool :=
+  if vorEntscheidungErlassen && !entschieden then some false else none
+
+/-- § 30 Abs 3 Satz 2 VStG: Ergibt sich, dass das Verfahren nicht hätte durchgeführt werden sollen, ist das Straferkenntnis außer
+    Kraft zu setzen und das Verfahren einzustellen.
+    * @key 10005770/p30/abs3/satz2 -/
+def ausserKraftZuSetzen (straferkenntnisErlassen : Bool) (haetteNichtGefuehrtWerdenSollen : Wertung) : Wertung :=
+  if straferkenntnisErlassen then haetteNichtGefuehrtWerdenSollen else .nein
+
+/-- § 30 Abs 4 VStG: Eine entgegen Abs 3 vollstreckte Verwaltungsstrafe (Euro) ist auf die Strafe anzurechnen, die Gericht oder
+    Behörde wegen derselben Tat verhängen; der Rest ist noch zu vollstrecken.
+    * @key 10005770/p30/abs4 -/
+def restNachAnrechnung (verhaengt vollstrecktEntgegenAbs3 : Nat) : Nat := verhaengt - vollstrecktEntgegenAbs3
+
+theorem aussetzung_beispiele :
+    aussetzungsPflicht true .ja false = .ja ∧ aussetzungsPflicht true .ja true = .nein ∧ aussetzungsPflicht false .ja false = .nein ∧
+    aussetzungsPflicht true .nein false = .nein ∧ vorlaeufigVollstreckbar true false = some false ∧
+    vorlaeufigVollstreckbar true true = none ∧ vorlaeufigVollstreckbar false false = none ∧
+    ausserKraftZuSetzen true .ja = .ja ∧ ausserKraftZuSetzen false .ja = .nein ∧
+    restNachAnrechnung 500 200 = 300 ∧ restNachAnrechnung 200 500 = 0 := by
+  decide
 
 /-! ## Zuständigkeit (§§ 26, 28, 29, 29a) -/
 

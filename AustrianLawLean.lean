@@ -669,6 +669,7 @@ import AustrianLawLean.BAO.Aussenpruefung147
 import AustrianLawLean.BAO.Aussetzung212a
 import AustrianLawLean.BAO.Befangenheit76
 import AustrianLawLean.BAO.BegleitendeKontrolle153a
+import AustrianLawLean.BAO.Begriffe3
 import AustrianLawLean.BAO.Beistand158
 import AustrianLawLean.BAO.Berichtigung293
 import AustrianLawLean.BAO.Bescheid91
