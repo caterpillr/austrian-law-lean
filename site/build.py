@@ -1854,6 +1854,7 @@ FRAGEN_GRUPPE = {
     "AufzuegeVerfahren": 2,  # AustrianLawLean/Fragen/AufzuegeVerfahren.lean (Landesrecht: Einbau und Umbau von Aufzügen)
     "FamilienbeihilfeAnspruch": 1,  # AustrianLawLean/Fragen/FamilienbeihilfeAnspruch.lean
     "GewaesserUndWasserrecht": 4,  # AustrianLawLean/Fragen/GewaesserUndWasserrecht.lean
+    "WasserPlanungUndHochwasserkarten": 4,  # AustrianLawLean/Fragen/WasserPlanungUndHochwasserkarten.lean
     "WasserschutzUndHochwasser": 4,  # AustrianLawLean/Fragen/WasserschutzUndHochwasser.lean
     "WWFSGMietzins": 3,  # AustrianLawLean/Fragen/WWFSGMietzins.lean (wie Wohnen und Bauen)
     "RuecktrittFreieTage": 4,  # AustrianLawLean/Fragen/RuecktrittFreieTage.lean (wie Konsumentenschutz)

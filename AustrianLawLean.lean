@@ -2413,6 +2413,7 @@ import AustrianLawLean.Fragen.Waffen
 import AustrianLawLean.Fragen.WahlenLandGemeinde
 import AustrianLawLean.Fragen.WaldBegriff
 import AustrianLawLean.Fragen.WaldFlaechen
+import AustrianLawLean.Fragen.WasserPlanungUndHochwasserkarten
 import AustrianLawLean.Fragen.WasserschutzUndHochwasser
 import AustrianLawLean.Fragen.WasserWald
 import AustrianLawLean.Fragen.Wegzug
@@ -5620,6 +5621,7 @@ import AustrianLawLean.WRG.Bewilligung
 import AustrianLawLean.WRG.DiagrammBauenAmWasser38
 import AustrianLawLean.WRG.DiagrammBewilligung
 import AustrianLawLean.WRG.DiagrammOelunfall31
+import AustrianLawLean.WRG.Eingriffe56
 import AustrianLawLean.WRG.Einwirkungen32
 import AustrianLawLean.WRG.Erdwaerme31c
 import AustrianLawLean.WRG.Erloeschen28
@@ -5627,9 +5629,13 @@ import AustrianLawLean.WRG.Gewaesser1
 import AustrianLawLean.WRG.Gewaesserziele30
 import AustrianLawLean.WRG.Grundwasser33f
 import AustrianLawLean.WRG.Haftung26
+import AustrianLawLean.WRG.Hochwasserkarten55j
 import AustrianLawLean.WRG.Instandhaltung47
 import AustrianLawLean.WRG.Lageranlagen31a
 import AustrianLawLean.WRG.NutzungWiderstreit13
+import AustrianLawLean.WRG.Planungsorgan55
+import AustrianLawLean.WRG.Planungszyklus55c
+import AustrianLawLean.WRG.Regionalprogramm55g
 import AustrianLawLean.WRG.Schutzbauten42
 import AustrianLawLean.WRG.Schutzgebiete34
 import AustrianLawLean.WRG.Strafen
