@@ -53,7 +53,7 @@ Abgefragt am 26. 12. 2026: Justiz, `WRG §26` (87 Treffer, zehn gelesen). VfGH: 
 
 ## Befunde
 
-* **Befund in Alltagssprache (`haftung_ohne_verschulden`):** Wer durch eine bewilligte Anlage geschädigt wird, mit dem die Behörde nicht gerechnet hat, bekommt Ersatz ohne Verschulden.
+* **Befund in Alltagssprache (`haftung_ohne_verschulden`):** Richtet eine bewilligte und rechtmäßig betriebene Anlage einen Schaden an, mit dem die Behörde nicht oder zu wenig gerechnet hat, muss der Betreiber auch ohne Verschulden zahlen, außer bei höherer Gewalt.
 * **Befund in Alltagssprache (`versehen_unbestimmbar_gleiche_teile`):** Verschmutzen mehrere ein Gewässer nur aus Versehen und lässt sich nichts aufteilen, zahlt jeder gleich viel.
 * **Ohne Verschulden nur in den Fällen der Abs 2 und 3 (`sonstige_gegenstaende_nur_nach_abgb`):** Für alle anderen Schäden gilt das ABGB.
 * **Zwei Ausschlüsse (`hoehere_gewalt_und_wasserbuch`):** Höhere Gewalt und, nur beim Wasserbenutzungsrecht, das fehlende Wasserbuch schließen die Haftung ohne Verschulden aus; die Haftung nach dem ABGB bleibt davon unberührt.
