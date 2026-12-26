@@ -1,5 +1,7 @@
 # ArbVG Paket 3: §§ 83 bis 131 (26. Dezember 2026)
 
+Stand nach dem Review; was sich geändert hat, steht im Review-Bericht unter ‚Erledigung‘.
+
 Branch `arbvg-3`. Acht Module, eine Fragen-Datei, ein Eintrag in `FRAGEN_GRUPPE`, drei Punkte in `site/befunde.md`.
 Kein DOT-Bild (die Sperre des § 104a ist im Text kürzer). Kein Gate und kein Vollbau (Auftrag).
 
@@ -15,10 +17,9 @@ Kein DOT-Bild (die Sperre des § 104a ist im Text kürzer). Kein Gate und kein V
 | `ArbVG/Wirtschaftseinspruch111` | §§ 111, 112 |
 | `ArbVG/Organzustaendigkeit113` | §§ 113, 114, 116, 118, 119 |
 | `ArbVG/Jugendvertretung124` | §§ 124 bis 131 |
-| `Fragen/BetriebsratRechteUndAufsichtsrat` | acht Fragen |
+| `Fragen/BetriebsratRechteUndAufsichtsrat` | neun Fragen |
 
-Stellen: `tools/stellen.py --streng AustrianLawLean/ArbVG/*.lean`: 146/146 Absätze, 393/393 Sätze zugeordnet, 0 Fehler
-(einschließlich § 134a und § 169). Nicht modelliert: je Stelle mit Grund im Kopf der Module (Einleitungssätze, Verweisungen,
+Stellen: `tools/stellen.py --streng`: 0 Fehler (einschließlich § 134a, § 169 und § 170). Nicht modelliert: je Stelle mit Grund im Kopf der Module (Einleitungssätze, Verweisungen,
 Organisations- und Verfahrensschritte, bloße Befugnisse ohne Voraussetzung, Ordnungsgebote).
 
 ## Wortvergleich
@@ -76,14 +77,16 @@ Organisations- und Verfahrensschritte, bloße Befugnisse ohne Voraussetzung, Ord
 Gelesen und zitiert (Justiz, Rechtssätze, abgefragt 26. Dezember 2026): RS0051078, RS0051077, RS0051098, RS0051087, RS0129697,
 RS0132546, RS0117802, RS0051109, RS0035156, RS0127819, RS0114761, RS0051165, RS0053043, RS0051344, RS0029832, RS0051117,
 RS0018047, RS0121278, RS0102111, RS0121160, RS0051198, RS0132767, RS0051311, RS0113032; Entscheidungen 9ObA56/23k und
-9ObA137/14h (§ 104a). Entfallen: deutsche Entscheidungen (AUSL000) und Rechtssätze zu anderen Sachverhalten. Nicht abgefragt:
-VwGH und VfGH, Schlichtungsstellen und Bundeseinigungsamt, die übrigen Entscheidungstexte zu § 104a. Suchen ohne Treffer:
+9ObA137/14h (§ 104a). Entfallen: deutsche Entscheidungen (AUSL000) und Rechtssätze zu anderen Sachverhalten. VwGH (Rechtssätze je Norm, `ArbVG §89` fünf, `§115` 16, `§118` fünf Treffer) und VfGH (`ArbVG §110` drei, `§113` zwei Treffer) sind
+abgefragt; zitiert werden davon VwGH 86/01/0170, 82/01/0014, 1844/77 und VfGH G215/01. Zusätzlich RS0101813 und RS0129120.
+Nicht abgefragt: Schlichtungsstellen und Bundeseinigungsamt, die übrigen Entscheidungstexte zu § 104a. Suchen ohne Treffer:
 siehe Kopf der Module.
 
 ## Spannungen
 
-* § 110 Abs 2a (40 Prozent) und Abs 2b (30 Prozent) erfassen beide börsennotierte Unternehmen; die Änderung des Abs 2b auf
-  nicht börsennotierte Unternehmen konnte nach RIS-Vermerk nicht durchgeführt werden (Lesart: beide gelten).
+* § 110 Abs 2b: Redaktionsfehler. Art 3 Z 3 BGBl. I Nr. 25/2026 wollte die 30 Prozent auf nicht börsennotierte Unternehmen
+  beschränken, traf aber den alten Wortlaut nicht. Bis 100 Arbeitnehmervertreter ändert das am Ergebnis nichts
+  (`arbvg_quote_vierzig_genuegt`).
 * § 110 Abs 2a Satz 1: ‚40 Prozent … Arbeitnehmerinnen bzw. Arbeitnehmer‘ trifft wörtlich auf alle zu (gelesen als je Geschlecht).
 * § 127 Abs 4 nimmt die Vollendung des 21. Lebensjahres aus, § 126 Abs 5 Z 1 verlangt 23.
 
@@ -92,6 +95,9 @@ siehe Kopf der Module.
 * d’Hondt für die Verteilung nach § 110 Abs 2 und 6 (Gesetz nennt kein Rundungsverfahren); das Verhältnis des § 110 Abs 6 ließe
   sich auch als h zu c lesen.
 * § 111 Abs 2: aufschiebende Wirkung als 28 Tage ohne Verschiebung an freien Tagen.
+* §§ 88b Abs 7, 118 Abs 4: rückwärts gerechnete Fristen (bei § 88b ohne Verschiebung als Lesart; bei § 118 am freien Tag offen).
+* § 170 Abs 1: Ob eine Verordnung den Endtermin 31. Oktober 2020 verlängert hat, wurde nicht geprüft (offen bis Ende 2020).
+* Allgemeine COVID-Regeln für Klagefristen im Frühjahr 2020 (§§ 88b, 104a) wurden nicht geprüft.
 * ‚Arbeitstag‘ in § 104a ist nicht definiert; letzter Sperrtag ist Eingabe.
 * Ob die Staatliche Wirtschaftskommission (§ 112) heute eingerichtet ist, wurde nicht am RIS nachgewiesen.
 * §§ 111, 112 gelten nach §§ 132, 133 nicht für Theaterunternehmen, ORF und kircheninterne Verwaltungen (nicht gerechnet).
@@ -104,7 +110,8 @@ siehe Kopf der Module.
 
 ## Geänderte veröffentlichte Ergebnisse und Signaturen
 
-Keine. Vorhandene Module, Sätze und Signaturen sind unverändert.
+Keine an veröffentlichten Ergebnissen: Alle geänderten Definitionen stammen aus diesem noch nicht veröffentlichten Paket.
+Vorhandene Module sind unverändert.
 
 ## Prüfungen
 
@@ -117,20 +124,6 @@ Keine. Vorhandene Module, Sätze und Signaturen sind unverändert.
 
 ## Mutation
 
-`tools/mutiere.py -j 1` über die acht Module (Kopien unter `~/scratch/mut/arbvg3`): 671 von 699 gültigen Mutanten getötet, 28
-überlebt. Ein erster Lauf hatte mehr Überlebende; dafür sind Sätze ergänzt worden.
-
-| Modul | getötet / gültig |
-|---|---|
-| `ZentralbetriebsratGeschaeft83` | 99 / 104 |
-| `Konzernvertretung88a` | 89 / 91 |
-| `AllgemeineBefugnisse89` | 50 / 50 |
-| `SozialeMitwirkung94` | 43 / 43 |
-| `Aufsichtsratsentsendung110` | 114 / 124 |
-| `Wirtschaftseinspruch111` | 54 / 56 |
-| `Organzustaendigkeit113` | 88 / 92 |
-| `Jugendvertretung124` | 134 / 139 |
-
-Überlebende: gleichwertige Grenzen (`jvrZahl` bei 100 und 1 000, `kvDelegierte` bei 500, die Ausschussverweise auf denselben
-Absatz, Konstanten in `anzahl40`), die Testvorlage `lageBasis` sowie einzelne Werte in `baZustaendig`, `vertreterHerrschend` und
-den Fristfunktionen, deren Ergebnis durch die Verschiebung an freien Tagen gleich bleibt.
+Stand bei Abgabe: `tools/mutiere.py -j 1` über die acht Module, 671 von 699 gültigen Mutanten getötet. Nach dem Review wurden die
+geänderten und neuen Definitionen erneut mutiert: 309 von 312 gültigen Mutanten getötet, die drei Überlebenden sind gleichwertig
+(Einzelheiten im Review-Bericht unter ‚Erledigung‘).

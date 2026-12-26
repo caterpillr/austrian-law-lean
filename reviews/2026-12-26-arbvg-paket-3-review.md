@@ -185,3 +185,71 @@ Paket 2 rechnet ebenso nach § 169 mit §§ 32, 33 AVG; der Unterschied liegt nu
 - §§ 88a ff: keine eigene Judikatursuche. Vorfassungen (§§ 88, 88b, 118, 126) nicht im Wortlaut gelesen; AktG § 86 Abs 9 nicht gelesen.
 - OLG-Rechtsprechung zu § 104a nur angerissen (9Ra36/25t).
 - Judikatur: rund 43 Suchabfragen, mit den Volltextabrufen deutlich mehr als die vorgesehenen 30.
+
+## Erledigung
+
+Alle 28 Befunde wurden am Normtext geprüft; keiner wurde verworfen.
+
+| Befund | Erledigung |
+|---|---|
+| K1-1 | `konzernZustaendig .aufsichtsrat110` nur für den Aufsichtsrat des herrschenden Unternehmens (`Lage.aufsichtsratHerrschendesUnternehmen`). |
+| K1-2 | Geplante Betriebsstätte: Konzern nur, wenn für das Unternehmen noch kein Organ zuständig ist, Zentralbetriebsrat nur ohne zuständigen Betriebsrat (zwei neue Felder in `Lage`). |
+| K1-3 | `erweiterteFreistellung` nimmt bei getrennten Betriebsräten die Gruppengröße. |
+| K1-4 | `Konzernlage` mit Rechtsform des herrschenden Unternehmens; Abs 6 und 6a (ohne Betriebsrat, reine Beteiligungsverwaltung) gerechnet; `BeherrschtArt` mit Z 1 bis 6. |
+| K1-5 | `quoteMindest` nimmt den Wahltag des Organs: vor 2018 gewählte Organe ohne alte Quote (§ 272 Abs 32). |
+| K1-6 | `wahlvorstandZulaessig` mit Verbandspersonen und fehlender Entsendung (§ 126 Abs 3 Satz 2). |
+| K1-7 | `waehlbarJvr` mit Angehörigen, Heimarbeitern, neuen Betrieben und Saisonbetrieben. |
+| K1-8 | `auflosungUnwirksam` mit Stichtag: laufende, noch nicht genutzte Frist `offen`; Klage ohne Schreiben in der Woche `offen`. |
+| K2-1 | `disziplinar`: fehlende Bedingung `nein`, erfüllte Bedingungen nur mit sonstiger Rechtmäßigkeit (neues Feld, Vorgabe `offen`). |
+| K2-2 | `konzernDarfAusueben` über die Übertragungen: wirksame nötig, weitere Voraussetzungen als Wertung. |
+| K2-3 | `kvTeilnehmer`: Teilkonzern ohne Konzernvertretung `offen`. |
+| K2-4 | Als Redaktionsfehler dargestellt (BGBl. I Nr. 25/2026 gelesen), Befunde-Punkt neu; `arbvg_quote_vierzig_genuegt` bis 100 Vertreter. |
+| K3-1 | Voraussetzungen ergänzt (entsendbar, Betriebsrat bei § 104a, Einspruch bei der aufschiebenden Wirkung, Interessen bei Besichtigungen, Rechtsform im Konzern). |
+| K3-2 | `@key` ohne Rechnung entfernt und als `@nicht-modelliert` mit Grund geführt oder die Rechnung ergänzt (§ 110 Abs 5). |
+| K3-3 | Funktionen, die nur Eingabe oder Konstante zurückgaben, entfernt oder mit echter Rechnung. |
+| K3-4 | Unmögliche Eingaben geben `none`. |
+| K3-5 | Fristen des § 112 Abs 1 gerechnet; Ankündigung nach § 118 Abs 4 am freien Tag `offen`; § 170 Abs 1 modelliert. |
+| K4-1 | 9ObA56/23k richtig als Fall einer Entlassung eingeordnet. |
+| K4-2 | Vergleich ‚halb so viel‘ gestrichen. |
+| K4-3 | `quoteAlt` durch `gerundet30` ersetzt. |
+| K4-4 | Zwei Fragen (Wählbarkeit, Erlaubnis der Eltern). |
+| K4-5 | Frist von drei Tagen in der Antwort. |
+| K4-6 | Betriebsrat und aktives Wahlrecht in der Antwort. |
+| K4-7 | ‚Bis zu‘ und anerkannte Schulungen. |
+| K4-8 | Bloße Verwarnung ohne Nachteil. |
+| K4-9 | Befunde-Punkt zur Auflösung neu formuliert. |
+| K4-10 | Einrichtungen für Ehemalige als Folgerung, im Modell `offen`. |
+| K4-11 | VwGH (Rechtssätze je Norm: § 89 fünf, § 115 16, § 118 fünf Treffer) und VfGH (§ 110 drei, § 113 zwei) abgefragt; VwGH 86/01/0170, 82/01/0014, 1844/77, VfGH G215/01 sowie RS0101813 und RS0129120 gelesen und eingeordnet. |
+
+### Geänderte Signaturen (nur unveröffentlichtes Paket)
+
+`Lage` (drei neue Felder), `konzernDarfAusueben`, `nachrueckerAnspruch`, `erweiterteFreistellung`, `ankuendigungRechtzeitig` (statt
+`ankuendigungSpaetestens`), `quoteMindest`, `Konzernlage`, `vertreterHerrschend`, `kapitalMehrheit`, `beschlussWirksam`,
+`aufschiebendeWirkung`, `kvTeilnehmer`, `kvVorsitzGewaehlt`, `versammlungKannEntheben`, `wahlvorstandZulaessig`, `waehlbarJvr`,
+`einwilligungNoetig`, `DisziplinarFall`, `werkwohnungPflichten`, `sperreNachP104a`, `auflosungUnwirksam`, `pflichtenBei`,
+`wohlfahrtseinrichtungZulaessig`, `zbrPrueferGewaehlt`. Entfallen: unter anderem `freizeit`, `jvrDauerJahre`,
+`jvrMandatErlischtDurchBr`, `teilnahmeAnBrSitzung`, `ausbildungsMitwirkungRecht`, `besichtigungZulaessig`,
+`arbeitsschutzUnverzueglich`, `zbrSachaufwandTraeger`.
+
+### Offen
+
+* Verlängerung des Endtermins des § 170 Abs 1 durch Verordnung nicht geprüft; § 170 Abs 2 nicht modelliert.
+* Allgemeine COVID-Regeln für Klagefristen im Frühjahr 2020 (§§ 88b, 104a) nicht geprüft.
+* § 49 Abs 3 bei der Enthebung des Jugendvertrauensrates: Ergebnis ohne die Hälfte `offen`.
+* VfGH G447/2016 und B313/80 nicht gelesen.
+
+### Mutation der geänderten und neuen Definitionen
+
+| Modul | getötet / gültig |
+|---|---|
+| `Organzustaendigkeit113` | 55 / 55 |
+| `Aufsichtsratsentsendung110` | 62 / 63 |
+| `Wirtschaftseinspruch111` | 23 / 23 |
+| `Konzernvertretung88a` | 41 / 43 |
+| `Jugendvertretung124` | 64 / 64 |
+| `SozialeMitwirkung94` | 47 / 47 |
+| `AllgemeineBefugnisse89` | 8 / 8 |
+| `ZentralbetriebsratGeschaeft83` | 9 / 9 |
+
+Überlebende: in `fortdauer2020` zwei Grenzänderungen am 31. Oktober 2020, die der vorige Zweig schon abfängt; in
+`vertreterHerrschend` nach Ausschluss der übrigen Fundstellen der Index von `headD` bei nicht leerer Liste.
