@@ -164,9 +164,10 @@ def rechtzeitigGekuendigt (stichtag bekannt kuendigung : Datum) (mitGruenden : B
   else some .offen
 
 /-- § 116 Abs 5 und § 119 Abs 6: Ist eine Anfechtung am Tag `erhebung` noch rechtzeitig? `monate`: sechs bei Kündigung, drei
-bei Entlassung. -/
+bei Entlassung. `offen` für Tage vor 2000 und für eine Erhebung vor dem Zugang. -/
 def anfechtungRechtzeitig (k : Fristkalender) (zugang erhebung : Datum) (monate : Nat) : Wertung :=
-  (Regel.zivilrecht.ende k (Datum.toTag (Datum.plusMonate zugang monate))).rechtzeitig (Datum.toTag erhebung)
+  if Datum.lt zugang ⟨2000, 1, 1⟩ ∨ Datum.lt erhebung zugang then .offen
+  else (Regel.zivilrecht.ende k (Datum.toTag (Datum.plusMonate zugang monate))).rechtzeitig (Datum.toTag erhebung)
 
 /-- § 116 Abs 5: Kündigung durch die Gemeinde; nur für Bedienstete, auf die das Gemeinde-Personalvertretungsgesetz anzuwenden
 ist (sonst `none`). -/
@@ -289,7 +290,8 @@ theorem sbg_anfechtung_grenzen :
     kuendigungAnfechtbar (argKalender .nein) true ⟨2027, 1, 4⟩ ⟨2027, 7, 6⟩ = some .nein ∧
     kuendigungAnfechtbar (argKalender .nein) false ⟨2027, 1, 4⟩ ⟨2027, 7, 5⟩ = none ∧
     entlassungAnfechtbar (argKalender .nein) true ⟨2027, 1, 4⟩ ⟨2027, 4, 5⟩ = some .ja ∧
-    entlassungAnfechtbar (argKalender .nein) true ⟨2027, 1, 4⟩ ⟨2027, 4, 6⟩ = some .nein := by
+    entlassungAnfechtbar (argKalender .nein) true ⟨2027, 1, 4⟩ ⟨2027, 4, 6⟩ = some .nein ∧
+    entlassungAnfechtbar (argKalender .nein) true ⟨2027, 1, 4⟩ ⟨2027, 1, 3⟩ = some .offen := by
   decide +kernel
 
 /-- § 118: Selbstkündigung ein Zehntel, sonst ein Fünftel der Wochendienstzeit (in Zehntelstunden: 40 Stunden sind 4 bzw. 8
