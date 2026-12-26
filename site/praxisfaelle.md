@@ -1,4 +1,4 @@
-# Praxis: entschiedene Fälle
+# Echte Entscheidungen, nachgerechnet
 
 Kommt das Modell zum selben Ergebnis wie OGH, VwGH oder VfGH? Jeder **Praxisfall** rechnet eine echte Entscheidung nach.
 [Mehr dazu](#wozu-praxisfalle) unter der Liste.

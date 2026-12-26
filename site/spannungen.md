@@ -1,4 +1,4 @@
-# Spannungen
+# Gesetz und Gerichte: Spannungen
 
 Manchmal gibt der Wortlaut eines Gesetzes allein eine andere Antwort als die Rechtsprechung. Gerichte legen
 aus, ergänzen, schränken ein, übertragen Regeln auf ungeregelte Fälle, und Unionsrecht geht vor. Materialien
