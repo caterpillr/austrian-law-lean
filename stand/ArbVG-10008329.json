@@ -1576,7 +1576,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/ArbVG/Kollektivvertragsfaehigkeit4.lean"
+        "AustrianLawLean/ArbVG/Kollektivvertragsfaehigkeit4.lean",
+        "AustrianLawLean/ArbVG/Wirksamkeit272.lean"
       ]
     },
     {
@@ -1959,6 +1960,435 @@
         "AustrianLawLean/ArbVG/KollektivvertragBegriff1.lean"
       ],
       "notiz": "Kopf des Gesetzes (Titel, Fundstellen, Vermerke); Hash von Hand über den Text des Einzeldokuments NOR11008479 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "244",
+      "dokumentnummer": "NOR40053897",
+      "hash": "sha256:03a2485aa917db5ed60adca7e329089d0ba1bd9858773f668b08099156e7bd9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/MitbestimmungKraftGesetzes244.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "245",
+      "dokumentnummer": "NOR40053898",
+      "hash": "sha256:149be4470969effb077e49e89b7461ee80cd512ce265e3691e989c2e2fa1793d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/MitbestimmungKraftGesetzes244.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "246",
+      "dokumentnummer": "NOR40053899",
+      "hash": "sha256:d81465213dc5305cafb1f9fb7e6013bcd6328e71857219c0bf835cde58328066",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/MitbestimmungKraftGesetzes244.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "247",
+      "dokumentnummer": "NOR40277167",
+      "hash": "sha256:1d0a9711db29ea7422202cab636fe2c534d0e90823707f4c2c493fdf76c9f386",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/MitbestimmungsRechte247.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "248",
+      "dokumentnummer": "NOR40078756",
+      "hash": "sha256:94c4ee4af60fde3661fd352c61d561b38f4f32356d54f54f804f3dd7dffcb72f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/MitbestimmungsRechte247.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "249",
+      "dokumentnummer": "NOR40053902",
+      "hash": "sha256:6d24aa867187cacd43edaf72762eef2f8649b142b41690f9b9884aedcee4ca69",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/MitbestimmungsRechte247.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "250",
+      "dokumentnummer": "NOR40053903",
+      "hash": "sha256:1ca0fa9f85957ab01c31dd69dc9db0f8c5f18d225b19a1a95fa58e49332dad7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/MitbestimmungsRechte247.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "251",
+      "dokumentnummer": "NOR40053904",
+      "hash": "sha256:9a7fba386a3b932c622d122bba20a5bd4b456f50c99c1cb6f3a9de11c321a962",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/MitbestimmungsRechte247.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "252",
+      "dokumentnummer": "NOR40053905",
+      "hash": "sha256:f4e51aa409718efd61abc2203f6ccfe681473d433225bd0e93829aec18c02d38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/SeStrafbestimmungen252.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "253",
+      "dokumentnummer": "NOR40053906",
+      "hash": "sha256:5d6149aaf77e1e955a1b578159b1e95e4982582ad8ef202c460b2713eea1bf53",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/SeStrafbestimmungen252.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "254",
+      "dokumentnummer": "NOR40078757",
+      "hash": "sha256:087d8529e61ee37734ef8e07f1a2c2b71c7453abd9824e03776016f652f69b0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/EuropaeischeGenossenschaft254.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "255",
+      "dokumentnummer": "NOR40078758",
+      "hash": "sha256:9051a9e3a884a8ebf7fe5bad76511d69b5f1d42f5159e0ca6a8ee2b52d379ee6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/EuropaeischeGenossenschaft254.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "256",
+      "dokumentnummer": "NOR40078759",
+      "hash": "sha256:2686c0885d698168d15213fe420379b275afe67f4d228d10b5926b535622aac3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/EuropaeischeGenossenschaft254.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "257",
+      "dokumentnummer": "NOR40078760",
+      "hash": "sha256:45a344f13fea8d433d57e8a3d2269568afbb9f506e04ac524efeab2be354cf47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/EuropaeischeGenossenschaft254.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "258",
+      "dokumentnummer": "NOR40253115",
+      "hash": "sha256:9838d7f4cbd58626fe364d00cb48709c5225045d892d430aafea88421af15efd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/MitbestimmungUmgruendung258.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "259",
+      "dokumentnummer": "NOR40253116",
+      "hash": "sha256:0c535ccc96081b08c654ab7b035b243bac538cf6225d86695e42ef5db486e744",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/MitbestimmungUmgruendung258.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "260",
+      "dokumentnummer": "NOR40091861",
+      "hash": "sha256:1162805ef7657511279f71b7fc52f19cd6ef0f199c95e213a534c4da1c8b1761",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/MitbestimmungUmgruendung258.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "261",
+      "dokumentnummer": "NOR40253117",
+      "hash": "sha256:02f67b6378a6ed2d4a6fab661781c45820a7e7e3b5fd7a6e92eeb4bf7437d10e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/MitbestimmungUmgruendung258.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "262",
+      "dokumentnummer": "NOR40253118",
+      "hash": "sha256:24f1d8aaf31b5b62dd036b3aed3cb224a88a3350e2274c8e84e4a4e3c91b2f6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/MitbestimmungUmgruendung258.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "263",
+      "dokumentnummer": "NOR40253121",
+      "hash": "sha256:0911774fbd9cd708396b0536fda15ab5fe531c31487dcfacc0238ef87a8c546f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/MitbestimmungUmgruendung258.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "264",
+      "dokumentnummer": "NOR40253122",
+      "hash": "sha256:e04077b4799f9d62afe10addb7d903043f89f31b6d928a028f6ae4b183023c3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/MitbestimmungUmgruendung258.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "265",
+      "dokumentnummer": "NOR40253123",
+      "hash": "sha256:1cb7f55cf7d716973514424a6acbe238e326b7e7985e830822eecabbf5923ad1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/MitbestimmungUmgruendung258.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "266",
+      "dokumentnummer": "NOR40253124",
+      "hash": "sha256:26f70e748231dfa6e810b97932ff80224db6d188db876813704def5b44cb756e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/MitbestimmungUmgruendung258.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "267",
+      "dokumentnummer": "NOR40253125",
+      "hash": "sha256:1a1303ef223e3179290ed5bf73dcf357396cddd2b0dc509f2edbaff89bf6f7dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/MitbestimmungUmgruendung258.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "268",
+      "dokumentnummer": "NOR40253126",
+      "hash": "sha256:1bf317cf58c3dc2ddc95c8772469605f9eee085c654cf05474c489180edcaa32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/MitbestimmungUmgruendung258.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "269",
+      "dokumentnummer": "NOR40253127",
+      "hash": "sha256:bdf083de12de0db9379973d55542c088abd15dc8292ee1f8fca7b4f652717926",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/MitbestimmungUmgruendung258.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "270",
+      "dokumentnummer": "NOR40253128",
+      "hash": "sha256:dbe58411935e1ceabe17bbadac17ebb28e99fefd326484936e0b6726cbc2b4fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/MitbestimmungUmgruendung258.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "271",
+      "dokumentnummer": "NOR40253119",
+      "hash": "sha256:0f57f40dfe5005fd7457ca917e3d7252e39513c5cb0c29881c42738e3a438f01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/MitbestimmungUmgruendung258.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40062844",
+      "hash": "sha256:0b9290ccf988de521ceed321d7a17458584aa836c57e9b1a1d656fcff4deeeca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Wirksamkeit272.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12161246",
+      "hash": "sha256:52a1abe8d0b3a2ac83a4184d8532721626994befea75dee490ddfd6aa8a1cc09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Wirksamkeit272.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "Art.",
+      "nummer": "3",
+      "dokumentnummer": "NOR40253140",
+      "hash": "sha256:fc8d76c320e5237607bdea1131ee0f55703f7c7f829793f0629c9d121536837c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Wirksamkeit272.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "NOR40277169",
+      "hash": "sha256:28bc6fd95070463cc4bf175d75c31205086071261078f1fb7b64f9acc6b47376",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Wirksamkeit272.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "Art.",
+      "nummer": "79",
+      "dokumentnummer": "NOR40113050",
+      "hash": "sha256:c301b74e11250a9b7db80c114e66889cc051b2ae609a523495c2f51d7280861d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Wirksamkeit272.lean"
+      ]
     }
   ],
   "judikatur": [
