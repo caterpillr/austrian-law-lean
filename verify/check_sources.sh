@@ -218,6 +218,7 @@ selbsttest test_pflichtexemplare.py
 # Tage der Seite Feiertage gegen die Module.
 selbsttest test_feiertage.py
 selbsttest test_uebersicht_altersgrenzen.py
+selbsttest test_uebersicht_draussen.py
 selbsttest test_uebersicht_aufbewahrung.py
 selbsttest test_uebersicht_hunde.py
 selbsttest test_uebersicht_jugendschutz.py
