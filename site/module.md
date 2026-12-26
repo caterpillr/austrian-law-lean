@@ -2144,6 +2144,9 @@
 | [`HGG/Einkommen.lean`](AustrianLawLean/HGG/Einkommen.lean) | §§ 26 bis 28, 30 Abs 4 und 5, 38, 61 Abs 10 HGG 2001 | `ohne_erklaerung_unterschied`, `kuerzen_nie_ueber_grenze`, `zweiter_hoechstens_eigener` |
 | [`HGG/Entschaedigung.lean`](AustrianLawLean/HGG/Entschaedigung.lean) | §§ 36, 37, 39 bis 43 HGG 2001 | `zusatz_hoechstens`, `gemischt_lesarten_beispiel`, `entschaedigung_antragsfristen` |
 | [`HGG/Familienunterhalt.lean`](AustrianLawLean/HGG/Familienunterhalt.lean) | §§ 23 bis 26, 29 bis 32, 35, 54 HGG 2001, VwGH Ra 2020/11/0191, 2012/11/0150 | `verspaetet_nach_antrag`, `viertes_kind_bringt_nichts`, `mehr_im_haushalt_nie_weniger`, `mehrkosten_lesarten`, `wkb_und_familienunterhalt`, `anspruch_offen_gdw` |
+| [`HGG/Gesundheit.lean`](AustrianLawLean/HGG/Gesundheit.lean) | §§ 18 bis 21 und 61 Abs 5 HGG 2001 | `zahnersatz_wochenende`, `zustimmung_hoechstens`, `fortsetzung_nie_verweigern` |
+| [`HGG/Pflichten.lean`](AustrianLawLean/HGG/Pflichten.lean) | §§ 33, 34, 49b, 50, 51 Abs 5, 52 HGG 2001 | `hgg_mitteilung_grenzen`, `vorsorgebeitrag_monoton` |
+| [`HGG/Sachleistungen.lean`](AustrianLawLean/HGG/Sachleistungen.lean) | §§ 8a, 10, 12 bis 15, 17 HGG 2001, VwGH Ra 2020/10/0055 | `netzkarte_laesst_zwei`, `pflege_nur_erstmals`, `verteidigung_hoechstens` |
 | [`HGG/Verjaehrung.lean`](AustrianLawLean/HGG/Verjaehrung.lean) | §§ 55, 56, 56a HGG 2001 | `rueckforderung_vor_2019`, `verjaehrung_grenzen`, `haerte_hoechstens_ausmass` |
 | [`HOG/Anspruch.lean`](AustrianLawLean/HOG/Anspruch.lean) | § 1 HOG, OGH RS0143764, RS0133504, RS0133915 | `anspruchDemGrunde`, `nachweis_genuegt_ohne_entschaedigung`, `zeitraum_grenzen` |
 | [`HOG/Rente.lean`](AustrianLawLean/HOG/Rente.lean) | § 2 und § 5 Abs 6 HOG | `rund_grenze`, `rente_mono_faktor`, `ruht_nicht_bei_hausarrest` |
@@ -2918,6 +2921,10 @@
 | [`OoeProstG/Querschnitt.lean`](AustrianLawLean/OoeProstG/Querschnitt.lean) | § 3 Abs 1 Z 1, § 5 Abs 2, § 6 Abs 1 Z 1, § 17 Abs 3 und 4 Oö. SDLG | ausgewiesene Sätze zu Abstand, Abgrenzung und Geldstrafe |
 | [`OoeProstG/Verfahren.lean`](AustrianLawLean/OoeProstG/Verfahren.lean) | §§ 8, 10, 11, 15, 17, 19 Oö. SDLG | `bestand_abstand_entbehrlich`, `altberechtigung_grenze`, `schliessung_nachtraeglich` |
 | [`OoeSHG/Anspruch.lean`](AustrianLawLean/OoeSHG/Anspruch.lean) | § 6 Oö. SHG 1998 (persönliche Voraussetzungen, Rechtsform) | `fuenf_jahre_nur_18_19`, `asylwerber_privat`, `ohne_aufenthalt_nur_haerte` |
+| [`OoeSHG/Ersatz.lean`](AustrianLawLean/OoeSHG/Ersatz.lean) | §§ 45 bis 49 und 52 Oö. SHG 1998 (Ersatz, Übergang von Ansprüchen) | `grosseltern_enkel_nie`, `kinder_nie_fuer_heim`, `schadenersatz_nur_festgesetzt` |
+| [`OoeSHG/Leistung.lean`](AustrianLawLean/OoeSHG/Leistung.lean) | §§ 9, 17 Abs 5 und 61 Oö. SHG 1998 (Kostenbeitrag, Heimanspruch, Kosten Dritter) | `antrag_vier_monate`, `drittkosten_grenze` |
+| [`OoeSHG/Rueckerstattung.lean`](AustrianLawLean/OoeSHG/Rueckerstattung.lean) | §§ 27 und 28 Oö. SHG 1998 (Einstellung, Anzeige, Rückerstattung) | `ooe_anzeige_zwei_wochen`, `nachsicht_drei_gruende` |
+| [`OoeSHG/Verjaehrung.lean`](AustrianLawLean/OoeSHG/Verjaehrung.lean) | § 51 Oö. SHG 1998 (Verjährung der Ersatzansprüche) | `ooe_verjaehrung_jahresende`, `unterbrechung_offen` |
 | [`OoeStrG/Anrainer.lean`](AustrianLawLean/OoeStrG/Anrainer.lean) | §§ 19, 20 Oö. Straßengesetz 1991 (Pflanzabstände neben Straßen, Wald an Landesverkehrsflächen, Anschlüsse an Landesstraßen) | `zustimmung_heilt_beeintraechtigung_nicht`, `ausserorts_anderer_weg` |
 | [`OoeStrG/Bauabstand.lean`](AustrianLawLean/OoeStrG/Bauabstand.lean) | §§ 2, 8, 18, 40a Oö. StrG 1991, VwGH 99/05/0137, 97/05/0340 | `zone_grenze`, `zone_grenze_40a`, `zustimmung_je_merkmal`, `ein_merkmal_entscheidet`, `vwgh_lesart_unterschied`, `pruefe_monoton_exakt`, `anrainer_landesstrasse_ausserorts` |
 | [`OoeStrG/Enteignung.lean`](AustrianLawLean/OoeStrG/Enteignung.lean) | § 38 Oö. Straßengesetz 1991 (Rückübereignung: Sechs-, Ein- und Zehnjahresfrist, Veräußerungsverbot, Rückersatz) | `fruehe_aufforderung_laeuft_vor_antragsrecht_ab`, `nach_zehn_jahren_erloschen` |

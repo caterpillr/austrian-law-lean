@@ -1858,6 +1858,7 @@ import AustrianLawLean.Fragen.Haftentschaedigung
 import AustrianLawLean.Fragen.HaltenParkenAllgemein
 import AustrianLawLean.Fragen.Hausbesorger
 import AustrianLawLean.Fragen.Heeresgebuehren
+import AustrianLawLean.Fragen.HeeresgebuehrenLeistungen
 import AustrianLawLean.Fragen.Heimarbeit
 import AustrianLawLean.Fragen.HeimarbeitTarife
 import AustrianLawLean.Fragen.Heime
@@ -2086,6 +2087,7 @@ import AustrianLawLean.Fragen.SozialhilfeAnsprueche
 import AustrianLawLean.Fragen.SozialhilfeKaernten
 import AustrianLawLean.Fragen.SozialhilfeLaender
 import AustrianLawLean.Fragen.SozialhilfeLaender3
+import AustrianLawLean.Fragen.SozialhilfeOberoesterreich
 import AustrianLawLean.Fragen.Sozialversicherung
 import AustrianLawLean.Fragen.Staatsbuergerschaft
 import AustrianLawLean.Fragen.StartUpBeteiligung
@@ -2691,6 +2693,9 @@ import AustrianLawLean.HGG.Bezuege
 import AustrianLawLean.HGG.Einkommen
 import AustrianLawLean.HGG.Entschaedigung
 import AustrianLawLean.HGG.Familienunterhalt
+import AustrianLawLean.HGG.Gesundheit
+import AustrianLawLean.HGG.Pflichten
+import AustrianLawLean.HGG.Sachleistungen
 import AustrianLawLean.HGG.Verjaehrung
 import AustrianLawLean.HOG.Anspruch
 import AustrianLawLean.HOG.Rente
@@ -3473,6 +3478,10 @@ import AustrianLawLean.OoePolStG.Tierhaltung
 import AustrianLawLean.OoeProstG.Querschnitt
 import AustrianLawLean.OoeProstG.Verfahren
 import AustrianLawLean.OoeSHG.Anspruch
+import AustrianLawLean.OoeSHG.Ersatz
+import AustrianLawLean.OoeSHG.Leistung
+import AustrianLawLean.OoeSHG.Rueckerstattung
+import AustrianLawLean.OoeSHG.Verjaehrung
 import AustrianLawLean.OoeStrG.Anrainer
 import AustrianLawLean.OoeStrG.Bauabstand
 import AustrianLawLean.OoeStrG.Enteignung
