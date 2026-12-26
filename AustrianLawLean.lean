@@ -2120,6 +2120,7 @@ import AustrianLawLean.Fragen.Tierrecht
 import AustrianLawLean.Fragen.Tierversuche
 import AustrianLawLean.Fragen.Tilgung
 import AustrianLawLean.Fragen.TimesharingDokument
+import AustrianLawLean.Fragen.TirMindestsicherungVerfahren
 import AustrianLawLean.Fragen.Todeserklaerung
 import AustrianLawLean.Fragen.Tourismusabgaben
 import AustrianLawLean.Fragen.Umgruendung
@@ -4403,9 +4404,12 @@ import AustrianLawLean.TKJHG.Strafen
 import AustrianLawLean.TMSG.Anspruch
 import AustrianLawLean.TMSG.Bemessung
 import AustrianLawLean.TMSG.Ersatz
+import AustrianLawLean.TMSG.Kostentragung
 import AustrianLawLean.TMSG.Kuerzung
 import AustrianLawLean.TMSG.Leistungen
 import AustrianLawLean.TMSG.Mittel
+import AustrianLawLean.TMSG.Sonstige
+import AustrianLawLean.TMSG.Verfahren
 import AustrianLawLean.TNG.Abgrenzung
 import AustrianLawLean.TNG.Begriffe
 import AustrianLawLean.TNG.Drittstaat
