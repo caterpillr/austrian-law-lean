@@ -31,6 +31,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/NoeGVG/Erwerber.lean",
         "AustrianLawLean/NoeGVG/Genehmigung.lean"
       ],
       "notiz": "Abs 1 Z 3 bis 9 (Auszug), Abs 2"
@@ -46,6 +47,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/NoeGVG/Erwerber.lean",
         "AustrianLawLean/NoeGVG/Genehmigung.lean"
       ],
       "notiz": "Abs 1 Z 1, 2 (Erteilung), Abs 2 (Versagung Z 1 bis 4)"
@@ -91,6 +93,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/NoeGVG/Erwerber.lean",
         "AustrianLawLean/NoeGVG/Genehmigung.lean"
       ],
       "notiz": "Begriffe (Kopf, nur Eingabe)"
@@ -123,6 +126,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/NoeGVG/Erwerber.lean",
         "AustrianLawLean/NoeGVG/Verfahren.lean"
       ]
     },
@@ -236,7 +240,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/NoeGVG/Verfahren.lean"
+        "AustrianLawLean/NoeGVG/Verfahren.lean",
+        "AustrianLawLean/NoeGVG/Zwangsversteigerung.lean"
       ]
     },
     {
@@ -250,7 +255,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/NoeGVG/Verfahren.lean"
+        "AustrianLawLean/NoeGVG/Verfahren.lean",
+        "AustrianLawLean/NoeGVG/Zwangsversteigerung.lean"
       ]
     },
     {
@@ -278,6 +284,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/NoeGVG/Erwerber.lean",
         "AustrianLawLean/NoeGVG/Verfahren.lean"
       ]
     },
@@ -307,6 +314,34 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/NoeGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GVG 2007",
+      "gesetzesnummer": "20001061",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LNO40012366",
+      "hash": "sha256:1f9fd910273c18c3b6d78dabcf96156e1d58601c185e0c9b68d53368f5a1a8ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NoeGVG/Erwerber.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GVG 2007",
+      "gesetzesnummer": "20001061",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LNO40012363",
+      "hash": "sha256:c366b975d2075269bb4eadf2991950207e17791b08c7b164ed8262e2e6144bc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NoeGVG/Erwerber.lean"
       ]
     }
   ],

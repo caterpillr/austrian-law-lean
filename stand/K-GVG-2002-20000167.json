@@ -61,6 +61,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/KGVG/Erwerber.lean",
         "AustrianLawLean/KGVG/Genehmigung.lean",
         "AustrianLawLean/KGVG/Verfahren.lean"
       ],
@@ -77,6 +78,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/KGVG/Erwerber.lean",
         "AustrianLawLean/KGVG/Genehmigung.lean"
       ],
       "notiz": "Abs 1 (Begriff, nur erwähnt; Grundstücksbegriff als Eingabe)"
@@ -194,7 +196,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/KGVG/Verfahren.lean"
+        "AustrianLawLean/KGVG/Verfahren.lean",
+        "AustrianLawLean/KGVG/Zwangsversteigerung.lean"
       ],
       "historisch": [
         "LKT40009296"
@@ -257,6 +260,48 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/KGVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "gesetzesnummer": "20000167",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40004064",
+      "hash": "sha256:50ba4b2ad49904e853fe486d281d9fda1ee685998f44944749a99e37e7800aba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KGVG/Erwerber.lean"
+      ]
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "gesetzesnummer": "20000167",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "LKT40007464",
+      "hash": "sha256:e397d1051c36861a458739641c04628da838065d2d3729b8ad3f2bc8dd7cbd40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KGVG/Erwerber.lean"
+      ]
+    },
+    {
+      "kurz": "K-GVG 2002",
+      "gesetzesnummer": "20000167",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40004063",
+      "hash": "sha256:5d50431b48fbe36bbe76ff1eb1a8f20b1f07798173bbd2f9f7bf6a0b48e42f94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KGVG/Erwerber.lean"
       ]
     }
   ]
