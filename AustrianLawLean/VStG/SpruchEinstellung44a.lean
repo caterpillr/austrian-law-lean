@@ -297,7 +297,7 @@ theorem ermahnung_nur_bei_festgestellter_tat (l : Einstellungslage) (g : Wertung
 
 /-- Beispiele zur Ermahnung: alle Z-4-Merkmale und geboten: erlaubt; nicht geboten: nicht; bei Zusammentreffen mit
     Z 3 offen; ohne Tat ausgeschlossen. -/
-theorem ermahnung_beispiele :
+theorem ermahnung45_beispiele :
     ermahnungErlaubt { beispielLage with rechtsgutGering := .ja, intensitaetGering := .ja, verschuldenGering := .ja } .ja = .ja ∧
     ermahnungErlaubt { beispielLage with rechtsgutGering := .ja, intensitaetGering := .ja, verschuldenGering := .ja } .nein = .nein ∧
     ermahnungErlaubt { beispielLage with rechtsgutGering := .ja, intensitaetGering := .ja, verschuldenGering := .ja, verfolgungAusgeschlossen := .ja } .ja = .offen ∧
@@ -407,7 +407,7 @@ def ausfertigungPflichtteile (verfahrenshilfeNoetig : Bool) : List Ausfertigungs
 def disziplinarvorgesetztenVerstaendigen (soldat strafeVerhaengt : Bool) : Bool := soldat && strafeVerhaengt
 
 /-- Beispiele: acht Teile mit, sieben ohne Verfahrenshilfebelehrung; Mitteilung nur bei Soldaten mit Strafe. -/
-theorem ausfertigung_beispiele :
+theorem ausfertigung46_beispiele :
     ausfertigungPflichtteile true = [.behoerde, .vorUndFamiliennameDerParteien, .wohnortDerParteien, .spruch,
       .begruendung, .rechtsmittelbelehrung, .verfahrenshilfeBelehrung, .datum] ∧
     (ausfertigungPflichtteile true).length = 8 ∧ (ausfertigungPflichtteile false).length = 7 ∧

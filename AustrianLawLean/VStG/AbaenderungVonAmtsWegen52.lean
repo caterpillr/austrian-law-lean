@@ -132,7 +132,7 @@ def anspruchAufAufhebung : Bool := false
 theorem kein_anspruch_auf_aufhebung : anspruchAufAufhebung = false := rfl
 
 /-- Beispiele: alle Ausschlüsse; feststehend schlägt offen. -/
-theorem aufhebung_beispiele :
+theorem aufhebung52a_beispiele :
     aufhebungErlaubt .behoerde false .ja .ja = .ja ∧ aufhebungErlaubt .behoerde true .ja .ja = .nein ∧
     aufhebungErlaubt .verwaltungsgericht false .ja .ja = .nein ∧ aufhebungErlaubt .behoerde false .offen .nein = .nein ∧
     aufhebungErlaubt .behoerde false .nein .offen = .nein ∧ aufhebungErlaubt .behoerde false .ja .offen = .offen ∧

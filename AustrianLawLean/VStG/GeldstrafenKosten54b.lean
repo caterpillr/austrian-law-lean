@@ -76,7 +76,7 @@ modelliert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 54b, 64, 66 VStG, VwGH und VfGH zur Vollstreckung | `zahlungsfrist_beispiele`, `kostenbeitrag_grenzen`, `kosten_nach_einstellung`
+-- Modultabelle: §§ 54b, 64, 66 VStG, VwGH und VfGH zur Vollstreckung | `zahlungsfrist54b_beispiele`, `kostenbeitrag_grenzen`, `kosten_nach_einstellung`
 
 namespace AustrianLawLean.VStG.GeldstrafenKosten54b
 
@@ -128,7 +128,7 @@ def mahnfristHoechstensZweiWochen (tage : Nat) : Bool := decide (tage ≤ 14)
 
 /-- Beispiele: Rechtskraft Montag, 1. Juni 2026: Die Zahlungsfrist endet am 15. Juni; am 15. läuft sie noch, am 16.
     nicht. Bei Fluchtgefahr vor der Zahlung keine Mahnung. -/
-theorem zahlungsfrist_beispiele :
+theorem zahlungsfrist54b_beispiele :
     zahlungsfristEnde kalender2026 (tagNr 2026 6 1) = tagNr 2026 6 15 ∧
     naechsterSchritt kalender2026 (tagNr 2026 6 1) (tagNr 2026 6 15) false .ja none = .fristLaeuft ∧
     naechsterSchritt kalender2026 (tagNr 2026 6 1) (tagNr 2026 6 16) false .ja none = .sofortVollstreckenOhneMahnung ∧
@@ -220,7 +220,7 @@ def barauslagenErsatz (dolmetscherDesBeschuldigten : Bool) (verschuldenAndererPe
 -- @nicht-modelliert 10005770/p64/abs6: sinngemäße Anwendung der Kostenregeln bei abgewiesener Wiederaufnahme, eigene Rechnung fehlt
 
 /-- Beispiele zu § 64 Abs 3. -/
-theorem barauslagen_beispiele :
+theorem barauslagen64_beispiele :
     barauslagenErsatz false .nein = .ja ∧ barauslagenErsatz false .ja = .nein ∧ barauslagenErsatz false .offen = .offen ∧
     barauslagenErsatz true .nein = .nein := by
   decide

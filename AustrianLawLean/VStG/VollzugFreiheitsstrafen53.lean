@@ -210,7 +210,7 @@ def zuwarten (hoechstgerichtAngerufen : Bool) (fluchtsorge : Wertung) : Option W
   if hoechstgerichtAngerufen then some (Wertung.nicht fluchtsorge) else none
 
 /-- Beispiele: Fluchtsorge führt sofort zur Vorführung; sonst Stufen; die Höchstgerichte verschieben den Vollzug. -/
-theorem antritt_beispiele :
+theorem strafantritt53_beispiele :
     anordnendeStelle false true = .behoerde ∧ anordnendeStelle true true = .vollzugsgericht ∧
     anordnendeStelle true false = .strafvollzugsbehoerde ∧
     antrittSchritt .ja false false = .vorfuehren ∧ antrittSchritt .nein false false = .auffordern ∧
