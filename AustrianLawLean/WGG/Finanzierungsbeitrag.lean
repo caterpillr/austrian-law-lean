@@ -240,10 +240,12 @@ def nachfolgerForderungOk (bewilligungsjahr : Nat) (bezug : Option Datum) (forde
   | some r => Wertung.ofBool (decide (forderungCent ≤ r))
   | none => .offen
 
-/-- § 17 Abs 6 Satz 1: Die Preisbasis liegt höchstens ein Jahr (12 Monate) vor dem Vertragsabschluss.
+/-- § 17 Abs 6 Satz 1: Die Preisbasis liegt höchstens ein Jahr vor dem Vertragsabschluss (bis zum Jahrestag der Preisbasis;
+    ein Zeitraum, ein freier Tag verschiebt nichts). Eine Preisbasis nach dem Abschluss liegt nicht zurück.
 
     @key p17/abs6/satz1 -/
-def preisbasisOk (monateVorVertragsabschluss : Nat) : Bool := monateVorVertragsabschluss ≤ 12
+def preisbasisOk (preisbasis vertragsabschluss : Datum) : Bool :=
+  Datum.le preisbasis vertragsabschluss && Datum.le vertragsabschluss (Datum.plusJahre preisbasis 1)
 
 /-- § 17 Abs 6 Satz 2: Bei Vertragsauflösung vor Baubeginn volle Rückerstattung samt Zinsen, jährlich
     verzinst (`zinsBp` = Zinsfuß nach § 14 Abs 1 Z 3 in Hundertstel Prozent, für ganze Jahre).
@@ -426,9 +428,13 @@ example : nachfolgerForderungOk 2009 (some ⟨2009, 1, 1⟩) 1162000 1400000 17 
     nachfolgerForderungOk 2009 none 1 1400000 17 = .offen := by
   decide +kernel
 
-/-- Preisbasis: 12 Monate ja, 13 Monate nein. Vor Baubeginn: 1000 Euro bei 3,5 vH und 2 Jahren
+/-- Preisbasis am 13. 3. 2026: Abschluss bis 13. 3. 2027 (ein Samstag) ja, am 15. 3. 2027 nein; nach dem Abschluss nein. Vor Baubeginn: 1000 Euro bei 3,5 vH und 2 Jahren
     kommen mit 70 Euro Zinsen zurück. -/
-example : preisbasisOk 12 = true ∧ preisbasisOk 13 = false ∧
+example : preisbasisOk ⟨2026, 3, 13⟩ ⟨2027, 3, 13⟩ = true ∧ preisbasisOk ⟨2026, 3, 13⟩ ⟨2027, 3, 14⟩ = false ∧
+    preisbasisOk ⟨2026, 3, 13⟩ ⟨2027, 3, 15⟩ = false ∧ preisbasisOk ⟨2027, 3, 13⟩ ⟨2027, 3, 12⟩ = false ∧
     rueckerstattungVorBaubeginn 100000 350 2 = 107000 ∧ rueckerstattungVorBaubeginn 10000000 350 1 = 10350000 := by decide
+
+/-- § 17 Abs 6: Preisbasis und Abschluss am selben Tag sind zulässig. -/
+example : preisbasisOk ⟨2026, 3, 13⟩ ⟨2026, 3, 13⟩ = true := by decide
 
 end AustrianLawLean.WGG.Finanzierungsbeitrag

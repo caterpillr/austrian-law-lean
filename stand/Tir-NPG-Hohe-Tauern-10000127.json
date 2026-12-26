@@ -1,0 +1,79 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "10000127",
+  "indizes": [
+    "5505 Nationalpark"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir. NPG Hohe Tauern",
+      "gesetzesnummer": "10000127",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40037364",
+      "hash": "sha256:cfd5d11672504bbd512c160cbed610ae92c3a338f615b7a2a046ebbabfde7a6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/HoheTauernTir.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. NPG Hohe Tauern",
+      "gesetzesnummer": "10000127",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI12003416",
+      "hash": "sha256:ed004d1b12c9de05672b1d4e802e9a9c5ae51280b144cbf65dfb01acd388f567",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/HoheTauernTir.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. NPG Hohe Tauern",
+      "gesetzesnummer": "10000127",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI12003417",
+      "hash": "sha256:4c5e561e5434da1ab2d38191c14088181e10f70664146d23dc02786fd6443e2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/HoheTauernTir.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. NPG Hohe Tauern",
+      "gesetzesnummer": "10000127",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI12003412",
+      "hash": "sha256:e0c3be0c51b11e18378ae758985f7c26a481db070861fb1a86f1cee3babb270c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/HoheTauernTir.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. NPG Hohe Tauern",
+      "gesetzesnummer": "10000127",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI12003418",
+      "hash": "sha256:6752e1a06865cc361cd257dfab2171db55362738bf79542953119955b15ab647",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/HoheTauernTir.lean"
+      ],
+      "land": "Tirol"
+    }
+  ]
+}

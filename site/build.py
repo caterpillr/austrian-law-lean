@@ -145,6 +145,7 @@ UEBERSICHT_SEITEN = [
     ("site/jugendschutz.md", "jugendschutz.html", "Jugendschutz", "Ausgehzeiten, Alkohol, Nikotin, Übernachten: die neun Länder nebeneinander."),
     ("site/feiertage.md", "feiertage.html", "Feiertage", "Welches Gesetz welchen Tag als Feiertag zählt, Bund und Länder."),
     ("site/zelten-baeume.md", "zelten-baeume.html", "Zelten und Bäume fällen", "Zelten, Wohnmobil, Baumschutz: die neun Länder nebeneinander."),
+    ("site/schutzgebiete.md", "schutzgebiete.html", "Nationalparks und Schutzgebiete", "Was darf man in Nationalparks und Naturschutzgebieten? Die Länder nebeneinander."),
     ("site/laerm-betteln.md", "laerm-betteln.html", "Lärm und Betteln", "Lärm und Betteln: die neun Länder nebeneinander."),
     ("site/hunde.md", "hunde.html", "Hunde", "Leine, Listenhunde, Sachkunde, Versicherung und Meldung in allen neun Ländern."),
     ("site/fristen.md", "fristen.html", "Fristen im Alltag", "Wie lange haben Sie Zeit? Beschwerde, Rücktritt, Gewährleistung, Verjährung und mehr."),
@@ -1795,6 +1796,7 @@ FRAGEN_GRUPPE = {
     "Meldungen": 7,  # AustrianLawLean/Fragen/Meldungen.lean (wie Meldepflicht)
     "BetraegeDesJahres": 2,  # AustrianLawLean/Fragen/BetraegeDesJahres.lean
     "WahlenLandGemeinde": 7,  # AustrianLawLean/Fragen/WahlenLandGemeinde.lean
+    "Schutzgebiete": 3,  # AustrianLawLean/Fragen/Schutzgebiete.lean (Nationalparks, Naturschutzgebiete)
     "JagdGrundstueck": 4,  # AustrianLawLean/Fragen/JagdGrundstueck.lean (Jagd auf eigenem Grund, Gastkarte)
     "Feiertage": 2,  # AustrianLawLean/Fragen/Feiertage.lean
     "Aufbewahren": 5,  # AustrianLawLean/Fragen/Aufbewahren.lean (Aufheben und Löschen)
@@ -1899,6 +1901,7 @@ FRAGEN_GRUPPE = {
     "Gesellschafterausschluss": 5,  # AustrianLawLean/Fragen/Gesellschafterausschluss.lean
     "Umgruendung": 5, "Spaltung": 5, "Patientenrechte": 1, "Fremdenpolizei": 7, "Dienstnehmerhaftung": 2, "Unterbringung": 1, "Arzneimittel": 1, "Grundrechte": 7, "Immobiliengesellschaft": 5, "Privatstiftung": 5, "Insolvenz": 5, "Krankenstand": 2, "Miete": 3, "Betriebsrat": 2, "Betriebsratsschutz": 2, "Kuendigungsverfahren": 2, "Betriebsratswahl": 2, "Betriebsvereinbarung": 2, "Sterbeverfuegung": 1, "Gemeindewahl": 7,
     "KleingartenAufkuendigung": 3,  # AustrianLawLean/Fragen/KleingartenAufkuendigung.lean
+    "Firmenkrise": 5,  # AustrianLawLean/Fragen/Firmenkrise.lean
     "Schifffahrt": 6,  # AustrianLawLean/Fragen/Schifffahrt.lean
     "Behindertengremien": 2,  # AustrianLawLean/Fragen/Behindertengremien.lean
     "Genossenschaften": 5,  # AustrianLawLean/Fragen/Genossenschaften.lean

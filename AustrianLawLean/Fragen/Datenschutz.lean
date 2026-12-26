@@ -49,8 +49,9 @@ open DSG.Grundrecht in
     eines Jahres ab Kenntnis vom beschwerenden Ereignis (und längstens drei Jahren ab dem Ereignis)
     beschwert; nach zwölf Monaten ginge es noch. -/
 theorem frage_beschwerde_frist :
-    beschwerdeRechtzeitig 0 0 14 = some false ∧ beschwerdeRechtzeitig 0 0 12 = some true := by
-  decide
+    beschwerdeRechtzeitig ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ ⟨2027, 5, 10⟩ = some .nein ∧
+    beschwerdeRechtzeitig ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ ⟨2027, 3, 10⟩ = some .ja := by
+  decide +kernel
 
 /-! ## Umzug und Meldung -/
 

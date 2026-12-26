@@ -102,8 +102,8 @@ open AVRAG AngG.Arbeitsvertrag ASVG.Beitragsgrundlage
 theorem betriebsuebergang :
     Betriebsuebergang.eintritt true .keines = .erwerberTrittEin ∧
     Betriebsuebergang.kvEntgeltNachUebergang 300000 290000 = 300000 ∧
-    Betriebsuebergang.gesperrtNachAbs1Satz2 true 3 = true ∧
-    Betriebsuebergang.gesperrtNachAbs1Satz2 true 13 = false := by
+    Betriebsuebergang.gesperrtNachAbs1Satz2 true ⟨2026, 11, 1⟩ ⟨2027, 2, 1⟩ = true ∧
+    Betriebsuebergang.gesperrtNachAbs1Satz2 true ⟨2026, 11, 1⟩ ⟨2027, 12, 1⟩ = false := by
   decide
 
 /-- Teil 2: Berger ist kein Gesamtrechtsnachfolger und hat durch Vorbehalt abgelehnt; Sabine kann binnen
@@ -181,8 +181,8 @@ theorem daniel_ausbildung :
 /-- Teil 6: Huber haftet für Sabines später entstehende Abfertigung zwei Monate nach dem Übergang nur mit
     dem fiktiven Anspruch von 15 600 Euro (entstanden sind 18 000 Euro); nach sechs Jahren gar nicht. -/
 theorem haftung_abfertigung :
-    Betriebsuebergang.veraeussererHaftungAbfertigung 2 1560000 1800000 = 1560000 ∧
-    Betriebsuebergang.veraeussererHaftungAbfertigung 72 1560000 1800000 = 0 := by
+    Betriebsuebergang.veraeussererHaftungAbfertigung ⟨2026, 11, 1⟩ ⟨2027, 1, 1⟩ 1560000 1800000 = 1560000 ∧
+    Betriebsuebergang.veraeussererHaftungAbfertigung ⟨2026, 11, 1⟩ ⟨2032, 11, 1⟩ 1560000 1800000 = 0 := by
   decide
 
 /-- Bergers Dienstzettel für Daniel: alle Pflichtangaben, nur die Angabe des Arbeitgebers (Z 1) nennt

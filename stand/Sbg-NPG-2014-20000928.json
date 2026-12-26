@@ -1,0 +1,63 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000928",
+  "indizes": [
+    "8 Natur- und Tierschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg. NPG 2014",
+      "gesetzesnummer": "20000928",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40026404",
+      "hash": "sha256:faa750aa25c18bb989da880af2721f633d2cab394127c0639b5dc469c329f929",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/HoheTauernSbg.lean"
+      ],
+      "land": "Salzburg",
+      "bekannt": [
+        "LSB40032133"
+      ],
+      "befristet": "2026-12-31"
+    },
+    {
+      "kurz": "Sbg. NPG 2014",
+      "gesetzesnummer": "20000928",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40016698",
+      "hash": "sha256:ba92df12a98d83dafe18c55879ceb5c28b47c61b3eba08884bf472f84bcd33e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/HoheTauernSbg.lean"
+      ],
+      "land": "Salzburg",
+      "bekannt": [
+        "LSB40032135"
+      ],
+      "befristet": "2026-12-31"
+    },
+    {
+      "kurz": "Sbg. NPG 2014",
+      "gesetzesnummer": "20000928",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40026405",
+      "hash": "sha256:c0a9e365a4024d516481ccf90bb04519bd749551533238b401f93e70105e245e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/HoheTauernSbg.lean"
+      ],
+      "land": "Salzburg",
+      "bekannt": [
+        "LSB40032136"
+      ],
+      "befristet": "2026-12-31"
+    }
+  ]
+}

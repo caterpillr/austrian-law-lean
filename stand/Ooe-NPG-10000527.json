@@ -1,0 +1,51 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000527",
+  "indizes": [
+    "60 Naturschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. NPG",
+      "gesetzesnummer": "10000527",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LOO40002300",
+      "hash": "sha256:65f78b3b0770175cd092109f77d5f10ac8941c5ebe53495c0188bfdcd39cd4d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/Kalkalpen.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. NPG",
+      "gesetzesnummer": "10000527",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LOO40026999",
+      "hash": "sha256:6dd9258ab5b6ebe89e7f5ee243cf14ef81195b9f8597c409fbbe9f3a0d07ff1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/Kalkalpen.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. NPG",
+      "gesetzesnummer": "10000527",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LOO40027000",
+      "hash": "sha256:b0585594ef399faf2eb7b8110ce875bc51b332d05f391d8003fee0dabc321a05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/Kalkalpen.lean"
+      ],
+      "land": "Oberösterreich"
+    }
+  ]
+}

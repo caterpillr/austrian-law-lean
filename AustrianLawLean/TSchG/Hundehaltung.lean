@@ -46,7 +46,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "TierschutzG §24a" --gericht Vwgh` (0 Treffer) und `"TierschutzG §13"`
 (16 Treffer, Rechtssätze zur Haltereignung und Zurechnungsfähigkeit nach VStG; keine zu Abs 4, dessen
-neue Fassung erst seit 1. Juli 2026 gilt). Keine Rechtssätze zitiert.
+neue Fassung erst seit 1. Juli 2026 gilt). `"TierschutzG §24a" --gericht Lvwg`: 51 Treffer (Entscheidungstexte und
+Rechtssätze), davon acht Rechtssätze gelesen, die übrigen nicht.
+
+* **LVwG Steiermark 30.6-1804/2018** (`ECLI:AT:LVWGST:2019:LVwG.30.6.1804.2018`): »sind im Bundesgebiet gehaltene Hunde
+  (Welpen) vom Halter spätestens mit einem Alter von drei Monaten von einem Tierarzt kennzeichnen zu lassen, sowie gemäß § 24a
+  Abs 4 TSchG binnen eines Monats nach der Kennzeichnung oder Übernahme zu melden« (deckt sich mit
+  `kennzeichnungRechtzeitig` und `meldungRechtzeitig`). Nach diesem Rechtssatz sind beide Unterlassungen gesondert zu bestrafen.
+* **LVwG Niederösterreich LVwG-S-1814/001-2023** (`ECLI:AT:LVWGNI:2024:LVwG.S.1814.001.2023`): »ist lediglich ein Verstoß
+  gegen die Kennzeichnungspflicht zu ahnden« (also Konsumtion, anders als das LVwG Steiermark). Die Zahl der Strafen ist nicht
+  modelliert.
 
 ## Befunde
 

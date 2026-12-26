@@ -1,0 +1,23 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000319",
+  "indizes": [
+    "5500 Naturschutz, Baumschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk. VO NSG Grüner See",
+      "gesetzesnummer": "20000319",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40005126",
+      "hash": "sha256:72b34cd00105dcab5e367d089bd80747ff75384da6f744537d5374b0941312bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Beispiele.lean"
+      ],
+      "land": "Steiermark"
+    }
+  ]
+}

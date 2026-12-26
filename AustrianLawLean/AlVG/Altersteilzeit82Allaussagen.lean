@@ -17,16 +17,16 @@ Alle Sätze gelten für das **Modell** (Lesarten der Spannungen im Ausgangsmodul
   wenn die Voraussetzungen des Satzes 1 vorliegen, die Vereinbarung später wirksam wurde und die Bedingung des Satzes 2 fehlt (mit ihr bleibt es `offen`: die Bedingung ist notwendig, nicht hinreichend).
 * **Abs 5: COVID-19 (`covid_schadet_ja`, `covid_fortsetzung_feststehend`, `covid_schadet_nein_oder_wertung`, `tage_covid_schranke`, `jahreszeitraum_schranken`):** `ja` steht nur, wenn die Wertung `ja` ist, beide Enden im Zeitraum liegen, die Unterbrechung nicht rückwärts läuft und das Dienstverhältnis fortgesetzt wird;
   wird es nicht fortgesetzt, ist das Ergebnis `nein`, auch bei offener Wertung (Feststehend schlägt offen). `nein` heißt wie im Grundmodul nur, dass Abs 5 nicht eingreift, nicht, dass die Unterbrechung schadet; eine nur teilweise im Zeitraum liegende Unterbrechung erfasst `covidSchadetNicht` nicht (Lesart des Grundmoduls). Die im Zeitraum liegenden Tage einer Unterbrechung sind höchstens die Länge des Zeitraums (`tage_covid_schranke`) und nie mehr als die Länge der Unterbrechung (`tage_covid_im_intervall`); der verlängerte Jahreszeitraum liegt damit höchstens um diese Länge über den Basistagen.
-* **Abs 6 (`abs6_satz1_gdw`, `abs6_satz2_gdw`):** Satz 1 greift (bei früherem Pensionsantrittsalter) für jeden Bewilligungstag bis 31. Dezember 2022 (Jahr höchstens 2022; Stichtag 1. Jänner 2023 ist Annahme des Ausgangsmoduls), Satz 2 für jeden Antragstag bis 31. Dezember 2023 (Jahr höchstens 2023; „Ende 2023“ als 31. Dezember ist Lesart des Ausgangsmoduls), bei weiblichen Versicherten und höchstens sechs Monaten nach dem Regelpensionsalter.
+* **Abs 6 (`abs6_satz1_gdw`, `abs6_satz2_gdw`):** Satz 1 greift (bei früherem Pensionsantrittsalter) für jeden Bewilligungstag bis 31. Dezember 2022 (Jahr höchstens 2022; Stichtag 1. Jänner 2023 ist Annahme des Ausgangsmoduls), Satz 2 für jeden Antragstag bis 31. Dezember 2023 (Jahr höchstens 2023; „Ende 2023“ als 31. Dezember ist Lesart des Ausgangsmoduls), bei weiblichen Versicherten und einem Ende der Vereinbarung spätestens sechs Monate nach der Vollendung des Regelpensionsalters.
 * **Abs 7 (`neues_recht_blockzeit_gdw`, `berechnung_blockzeit_ja`, `neues_recht_blockzeit_mono`, `aufwandsersatz_schranken`, `aufwandsersatz_antiton`):** Die Neufassung gilt für jeden Laufzeitbeginn ab dem 1. November 2026
   und dann für jeden späteren; der offene Fall des Satzes 5 (Anspruchsbeginn nach Laufzeitbeginn) entsteht dort nicht: das Ergebnis ist `ja`, unabhängig vom Anspruchsbeginn, und `offen` kommt nur bei Laufzeit bis 31. Oktober 2026 mit Anspruchsbeginn ab 1. November 2026 vor (`berechnung_blockzeit_offen_nur`). Die Neufassung betrifft nach Satz 4 nur § 27 Abs 2 Z 3 lit a und Abs 5 erster Satz; das Modell hat keinen Blockzeit-Parameter (die Sätze gelten für Blockzeitvereinbarungen, von denen Satz 4 spricht). Dass der Fall mit Laufzeit bis 31. Oktober 2026 und Anspruchsbeginn danach `offen` bleibt, ist die Entscheidung des Grundmoduls (wie zu § 79 Abs 194); nach dem letzten Satz des Abs 7 liegt auch die Lesart nahe, dass dann die Neufassung gilt. Soweit das Modell einen Anteil nach Abs 7 ausweist (`some p`), ist er
   höchstens 42,5 vH und null genau ab dem maßgeblichen Jahr 2029; er steigt mit dem maßgeblichen Jahr nie (bei gleichem Antragstag). Bewiesen ist das für die Promillewerte 425, 350, 275, 200, 100 und 0 des Modells (`aufwandsersatzPromille`).
-* **Abs 8 (`hoechstdauer_antiton`, `hoechstdauer_schranken`, `erfuellung_schranken`, `erfuellung_antiton_monate`, `wochen_schranken`, `wochen_monoton`, `wochen_aussage_gdw`):** Soweit das Modell eine Höchstdauer in Halbjahren bestimmt, ist sie mindestens dreieinhalb und höchstens viereinhalb Jahre (7 bis 9 Halbjahre)
-  und wird mit dem Laufzeitbeginn nie länger; ab Laufzeit 1. Jänner 2029 bestimmt das Modell keine (`some .offen`, wörtlich träfen Z 1 und Z 2 weiter zu), dort sagt der Satz nichts. Eine bloße Erfüllung (ohne Bezug, bei Regelpensionsalter binnen fünf Jahren) schadet nicht, solange höchstens sechs Monate je Halbjahr der Höchstdauer, also höchstens 54 Monate, seit Laufzeitbeginn vergangen sind (`erfuellung_schadet_nicht_bis`) (Zählung ab Laufzeitbeginn in vollen Monaten ist Lesart des Ausgangsmoduls); danach sagt Abs 8 nichts (`none`). Das gilt auch bei weniger Monaten (`erfuellung_antiton_monate`). Die erforderlichen
+* **Abs 8 (`hoechstdauer_antiton`, `hoechstdauer_schranken`, `erfuellung_schranken`, `erfuellung_antiton_zeit`, `wochen_schranken`, `wochen_monoton`, `wochen_aussage_gdw`):** Soweit das Modell eine Höchstdauer in Halbjahren bestimmt, ist sie mindestens dreieinhalb und höchstens viereinhalb Jahre (7 bis 9 Halbjahre)
+  und wird mit dem Laufzeitbeginn nie länger; ab Laufzeit 1. Jänner 2029 bestimmt das Modell keine (`some .offen`, wörtlich träfen Z 1 und Z 2 weiter zu), dort sagt der Satz nichts. Eine bloße Erfüllung (ohne Bezug, bei Regelpensionsalter binnen fünf Jahren) schadet nicht vom Laufzeitbeginn bis vor den Monatstag sechs Monate je Halbjahr der Höchstdauer danach, also höchstens 54 Monate (`erfuellung_schadet_nicht_bis`) (Zählung ab Laufzeitbeginn auf den Tag ist Lesart des Ausgangsmoduls); danach sagt Abs 8 nichts (`none`). Das gilt auch an jedem früheren Tag ab Laufzeitbeginn (`erfuellung_antiton_zeit`). Die erforderlichen
   Wochen liegen für jeden Laufzeitbeginn zwischen 788 und 884, sinken mit späterem Laufzeitbeginn nie und sind genau dann bestimmt, wenn die Laufzeit nach dem 31. Dezember 2025 beginnt.
 
 **Annahmen:** (1) Alle Sätze betreffen die Definitionen von `AlVG.Altersteilzeit82` in der dort geprüften Fassung; ändert eine Novelle eine Zahl, bricht der Beweis. (2) Die Lesarten
-des Ausgangsmoduls werden hier nicht entschieden, aber fortgeschrieben, wo es sie festlegt: die spätere Ziffer geht vor (Abs 8 Z 1 bis 3), der Zeitraum des Abs 8 Schlussteil Satz 2 zählt ab Laufzeitbeginn in vollen Monaten,
+des Ausgangsmoduls werden hier nicht entschieden, aber fortgeschrieben, wo es sie festlegt: die spätere Ziffer geht vor (Abs 8 Z 1 bis 3), der Zeitraum des Abs 8 Schlussteil Satz 2 zählt ab Laufzeitbeginn in Kalendermonaten auf den Tag,
 „Ende 2023“ ist der 31. Dezember 2023 (Abs 6 Satz 2), der Stichtag 1. Jänner 2023 (Abs 6 Satz 1). Gilt eine andere Lesart, gelten die betroffenen Sätze für `hoechstdauerHalbjahre`, `erfuellungSchadetNicht`, `abs6Satz1`, `abs6Satz2` nur wie definiert.
 (3) „Antiton“ heißt: nie steigend; „monoton“: nie fallend.
 
@@ -202,18 +202,19 @@ theorem abs6_satz1_gdw (b : Datum) (f : Bool) (hm : 1 ≤ b.monat) (ht : 1 ≤ b
   unfold abs6Satz1
   cases f <;> simp [datum_lt_iff, d] <;> omega
 
-/-- **Satz (Abs 6 Satz 2, für jeden Tag):** Satz 2 greift für jeden Antragstag (Monat höchstens 12, Tag höchstens 31; „Ende 2023“ als 31. 12. 2023 ist Lesart des Ausgangsmoduls) genau dann, wenn die Versicherte weiblich ist, das Jahr des Antrags höchstens 2023 ist und höchstens sechs Monate
-    nach dem Regelpensionsalter liegen.
+/-- **Satz (Abs 6 Satz 2, für jeden Tag):** Satz 2 greift für jeden Antragstag (Monat höchstens 12, Tag höchstens 31; „Ende 2023“ als 31. 12. 2023 ist Lesart des Ausgangsmoduls) genau dann, wenn die Versicherte weiblich ist, das Jahr des Antrags höchstens 2023 ist und die Vereinbarung spätestens sechs Monate
+    nach Vollendung des Regelpensionsalters endet.
     @key art7p82/abs6/satz2 -/
-theorem abs6_satz2_gdw (w : Bool) (a : Datum) (m : Nat) (hm : a.monat ≤ 12) (ht : a.tag ≤ 31) :
-    abs6Satz2 w a m = some true ↔ w = true ∧ a.jahr ≤ 2023 ∧ m ≤ 6 := by
+theorem abs6_satz2_gdw (w : Bool) (a v e : Datum) (hm : a.monat ≤ 12) (ht : a.tag ≤ 31) :
+    abs6Satz2 w a v e = some true ↔ w = true ∧ a.jahr ≤ 2023 ∧ Datum.le e (Datum.plusMonate v 6) = true := by
   unfold abs6Satz2
-  cases w <;> by_cases h : Datum.le a (d 2023 12 31) = true <;> by_cases h2 : m ≤ 6 <;>
+  cases w <;> by_cases h : Datum.le a (d 2023 12 31) = true <;> by_cases h2 : Datum.le e (Datum.plusMonate v 6) = true <;>
     simp [h, h2] <;> simp [datum_le_iff, d] at h <;> omega
 
 /-- Beispiel zu `abs6_satz1_gdw` und `abs6_satz2_gdw`: bewilligt am 31. 12. 2022 ja, am 1. 1. 2023 nicht; Antrag am 31. 12. 2023 ja, am 1. 1. 2024 nicht. -/
 example : abs6Satz1 (d 2022 12 31) true = some true ∧ abs6Satz1 (d 2023 1 1) true = none ∧
-    abs6Satz2 true (d 2023 12 31) 6 = some true ∧ abs6Satz2 true (d 2024 1 1) 6 = none := by decide
+    abs6Satz2 true (d 2023 12 31) (d 2023 1 15) (d 2023 7 15) = some true ∧
+    abs6Satz2 true (d 2024 1 1) (d 2023 1 15) (d 2023 7 15) = none := by decide
 
 /-! ## Abs 7: Blockzeitvereinbarungen -/
 
@@ -320,21 +321,22 @@ theorem hoechstdauer_schranken (w : Datum) (n : Nat) (h : hoechstdauerHalbjahre 
 example : hoechstdauerHalbjahre true (d 2026 6 15) = some (.halbjahre 9) ∧ hoechstdauerHalbjahre true (d 2027 6 15) = some (.halbjahre 8) ∧
     hoechstdauerHalbjahre true (d 2028 6 15) = some (.halbjahre 7) := by decide
 
-/-- **Satz (Abs 8 Schlussteil Satz 2, hinreichend):** Bestimmt das Modell eine Höchstdauer von `n` Halbjahren, so schadet eine bloße Erfüllung ohne Bezug nicht, solange höchstens
-    `6 · n` Monate seit Laufzeitbeginn vergangen sind (Annahme: Regelpensionsalter binnen fünf Jahren; Zählung in vollen Monaten ab Laufzeitbeginn ist Lesart des Ausgangsmoduls). -/
-theorem erfuellung_schadet_nicht_bis (l : Datum) (m n : Nat) (h : hoechstdauerHalbjahre true l = some (.halbjahre n)) (hm : m ≤ 6 * n) :
-    erfuellungSchadetNicht true l m false true = some true := by
-  simp [erfuellungSchadetNicht, h, hm]
+/-- **Satz (Abs 8 Schlussteil Satz 2, hinreichend):** Bestimmt das Modell eine Höchstdauer von `n` Halbjahren, so schadet eine bloße Erfüllung ohne Bezug nicht an jedem Tag vom
+    Laufzeitbeginn bis vor dem Monatstag `6 · n` Monate danach (Annahme: Regelpensionsalter binnen fünf Jahren; Zählung ab Laufzeitbeginn ist Lesart des Ausgangsmoduls). -/
+theorem erfuellung_schadet_nicht_bis (l t : Datum) (n : Nat) (h : hoechstdauerHalbjahre true l = some (.halbjahre n))
+    (h1 : Datum.le l t = true) (h2 : Datum.lt t (Datum.plusMonate l (6 * n)) = true) :
+    erfuellungSchadetNicht true l t false true = some true := by
+  simp [erfuellungSchadetNicht, h, h1, h2]
 
-example : erfuellungSchadetNicht true (d 2027 1 1) 48 false true = some true :=
-  erfuellung_schadet_nicht_bis (d 2027 1 1) 48 8 (by decide) (by decide)
+example : erfuellungSchadetNicht true (d 2027 1 1) (d 2030 12 31) false true = some true :=
+  erfuellung_schadet_nicht_bis (d 2027 1 1) (d 2030 12 31) 8 (by decide) (by decide) (by decide)
 
 /-- **Satz (Abs 8 Schlussteil Satz 2, Schranken):** Steht fest, dass die Erfüllung nicht schadet (`some true`), dann bei Regelpensionsalter binnen fünf Jahren, ohne Bezug, bei bloßer Erfüllung und
-    höchstens 54 Monate nach dem Laufzeitbeginn (Zählung ab Laufzeitbeginn: Lesart des Ausgangsmoduls). Eine Implikation: danach sagt Abs 8 nichts (`none`), nicht „schadet“.
+    ab dem Laufzeitbeginn vor dem Ablauf von höchstens neun Halbjahren (Zählung ab Laufzeitbeginn: Lesart des Ausgangsmoduls). Eine Implikation: danach sagt Abs 8 nichts (`none`), nicht „schadet“.
     @key art7p82/abs8/s1/satz2 -/
-theorem erfuellung_schranken (r : Bool) (l : Datum) (m : Nat) (bez nur : Bool)
-    (h : erfuellungSchadetNicht r l m bez nur = some true) :
-    r = true ∧ bez = false ∧ nur = true ∧ m ≤ 54 := by
+theorem erfuellung_schranken (r : Bool) (l t : Datum) (bez nur : Bool)
+    (h : erfuellungSchadetNicht r l t bez nur = some true) :
+    r = true ∧ bez = false ∧ nur = true ∧ Datum.le l t = true ∧ ∃ n, n ≤ 9 ∧ Datum.lt t (Datum.plusMonate l (6 * n)) = true := by
   cases r
   · simp [erfuellungSchadetNicht, hoechstdauerHalbjahre] at h
   · unfold erfuellungSchadetNicht at h
@@ -343,28 +345,31 @@ theorem erfuellung_schranken (r : Bool) (l : Datum) (m : Nat) (bez nur : Bool)
       have := hoechstdauer_schranken l n hd
       split at h
       · rename_i hc
-        simp only [Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq] at hc
-        exact ⟨rfl, hc.1.1, hc.1.2, by have := hc.2; omega⟩
+        simp only [Bool.and_eq_true, Bool.not_eq_true'] at hc
+        exact ⟨rfl, hc.1.1.1, hc.1.1.2, hc.1.2, n, this.2, hc.2⟩
       · cases h
     · cases h
 
-/-- **Satz (Abs 8 Schlussteil Satz 2, antiton in den Monaten):** Was nach `m` Monaten nicht schadet, schadet auch nach weniger Monaten nicht. -/
-theorem erfuellung_antiton_monate (r : Bool) (l : Datum) (m m' : Nat) (bez nur : Bool) (h : m' ≤ m)
-    (hs : erfuellungSchadetNicht r l m bez nur = some true) : erfuellungSchadetNicht r l m' bez nur = some true := by
+/-- **Satz (Abs 8 Schlussteil Satz 2, antiton in der Zeit):** Was an einem Tag nicht schadet, schadet auch an keinem früheren Tag ab Laufzeitbeginn. -/
+theorem erfuellung_antiton_zeit (r : Bool) (l t u : Datum) (bez nur : Bool) (h1 : Datum.le l u = true) (h2 : Datum.le u t = true)
+    (hs : erfuellungSchadetNicht r l t bez nur = some true) : erfuellungSchadetNicht r l u bez nur = some true := by
   unfold erfuellungSchadetNicht at hs ⊢
   split at hs
   · rename_i n hd
-    simp only [Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq] at hs ⊢
     split at hs
     · rename_i hc
-      have hp : (bez = false ∧ nur = true) ∧ m' ≤ 6 * n := ⟨hc.1, by have := hc.2; omega⟩
-      simp [hp]
+      simp only [Bool.and_eq_true, Bool.not_eq_true'] at hc
+      have h3 : Datum.lt u (Datum.plusMonate l (6 * n)) = true := by
+        have h4 := hc.2
+        simp only [Datum.le, Datum.lt, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h2 h4 ⊢
+        omega
+      simp [hc.1.1.1, hc.1.1.2, h1, h3]
     · cases hs
   · cases hs
 
-/-- Beispiel zu `erfuellung_schranken` und `erfuellung_antiton_monate`: Bei Laufzeit ab 1. 1. 2026 (54 Monate) nach 54 Monaten ja, nach 30 Monaten ja, nach 55 Monaten keine Aussage. -/
-example : erfuellungSchadetNicht true (d 2026 1 1) 54 false true = some true ∧ erfuellungSchadetNicht true (d 2026 1 1) 30 false true = some true ∧
-    erfuellungSchadetNicht true (d 2026 1 1) 55 false true = none := by decide
+/-- Beispiel zu `erfuellung_schranken` und `erfuellung_antiton_zeit`: Bei Laufzeit ab 1. 1. 2026 (54 Monate) bis 30. 6. 2030 ja, früher ja, am 1. 7. 2030 keine Aussage. -/
+example : erfuellungSchadetNicht true (d 2026 1 1) (d 2030 6 30) false true = some true ∧ erfuellungSchadetNicht true (d 2026 1 1) (d 2028 6 30) false true = some true ∧
+    erfuellungSchadetNicht true (d 2026 1 1) (d 2030 7 1) false true = none := by decide
 
 /-- Ausgewiesen (durch `decide`): Die Tabelle des Abs 8 steigt Zeile für Zeile. -/
 theorem wochen_tabelle_sortiert : wochenTabelle.Pairwise (fun x y => x.2 ≤ y.2) := by decide
@@ -452,7 +457,7 @@ example := tage_covid_im_intervall ⟨2020, 4, 1⟩ ⟨2020, 6, 1⟩
 example := jahreszeitraum_schranken true .ja 365 ⟨2020, 4, 1⟩ ⟨2020, 6, 1⟩ _ rfl
 example := covid_zeitraum_747
 example := abs6_satz1_gdw ⟨2025, 6, 1⟩ true (by decide) (by decide)
-example := abs6_satz2_gdw true ⟨2025, 6, 1⟩ 24 (by decide) (by decide)
+example := abs6_satz2_gdw true ⟨2025, 6, 1⟩ ⟨2023, 1, 15⟩ ⟨2023, 7, 15⟩ (by decide) (by decide)
 example := neues_recht_blockzeit_gdw ⟨2026, 11, 1⟩ (by decide) (by decide) (by decide)
 example := berechnung_blockzeit_ja ⟨2026, 11, 1⟩ ⟨2026, 11, 1⟩ ⟨2027, 1, 1⟩ (by decide +kernel)
 example := neues_recht_blockzeit_mono ⟨2026, 11, 1⟩ ⟨2027, 1, 1⟩ (by decide +kernel) (by decide +kernel)
@@ -462,8 +467,8 @@ example := aufwandsersatz_schranken true ⟨2025, 3, 1⟩ ⟨2025, 3, 1⟩ ⟨20
 example := aufwandsersatz_antiton ⟨2025, 3, 1⟩ ⟨2025, 3, 1⟩ ⟨2028, 3, 1⟩ ⟨2028, 3, 1⟩ ⟨2028, 3, 1⟩ _ _ (by decide +kernel) rfl rfl
 example := hoechstdauer_antiton ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ (by decide +kernel) 9 8 (by decide +kernel) (by decide +kernel)
 example := hoechstdauer_schranken ⟨2026, 3, 1⟩ 9 (by decide +kernel)
-example := erfuellung_schranken true ⟨2026, 3, 1⟩ 1 false true (by decide +kernel)
-example := erfuellung_antiton_monate true ⟨2026, 3, 1⟩ 6 1 false true (by decide) (by decide +kernel)
+example := erfuellung_schranken true ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ false true (by decide +kernel)
+example := erfuellung_antiton_zeit true ⟨2026, 3, 1⟩ ⟨2026, 9, 1⟩ ⟨2026, 4, 1⟩ false true (by decide) (by decide) (by decide +kernel)
 example := wochen_tabelle_sortiert
 example := wochen_tabelle_schranken
 example := wochen_tabelle_ab_2025
