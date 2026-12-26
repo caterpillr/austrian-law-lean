@@ -39,7 +39,7 @@ Zitate (wörtlich, Auszüge in „…“):
 ## Geltungsbeginn
 
 `wohnungNutzflaecheGenuegt`, `aufgabePflicht`, `aufgabeRechtzeitig` und `anpassung` antworten ab dem 1. Jänner 2025 (Fassung des
-§ 5), `zweiteWohnungFuer` und `vermietungVoraussetzungen` ab dem 1. Jänner 2018 (§§ 14 und 33), `antragEingebracht` ab dem
+§ 5), `zweiteWohnungFuer` und `vermietungVoraussetzungen` ab dem 1. Jänner 2018 (§§ 14 und 33), `antragEingebracht` und `ablehnungWegenFalscherAngaben` ab dem
 1. Jänner 2025 (§ 42). `vermietungVoraussetzungen`, `aufgabePflicht`, `aufgabeRechtzeitig` und `zweiteWohnungFuer` antworten außerdem nur
 für Förderungen, die nach dem 1. Jänner 2018 beantragt wurden (§ 50 Abs 6: Für frühere Vorhaben gilt das frühere Recht). Vorher `none`; die früheren Fassungen sind nicht modelliert.
 
@@ -251,7 +251,7 @@ def vermietungVoraussetzungen (v : Vermietung) (foerderungBeantragt stichtag : D
 
 /-- § 42 Abs 5: Gilt der Antrag als eingebracht? Ist nach baurechtlichen Vorschriften eine Bewilligung erforderlich oder verlangt das Gesetz oder die Richtlinie
     den Nachweis über die Übermittlung von Energieausweis oder -beratungsprotokoll und fehlt die Beilage, gilt er nicht als
-    eingebracht. `none` vor dem 1. Jänner 2025.
+    eingebracht. `true` heißt nur: nicht nach Abs 5 als nicht eingebracht. `none` vor dem 1. Jänner 2025.
     @key p42/abs5 -/
 def antragEingebracht (bewilligungErforderlich bewilligungBeigelegt nachweisErforderlich nachweisBeigelegt : Bool)
     (stichtag : Datum) : Option Bool :=
@@ -260,8 +260,9 @@ def antragEingebracht (bewilligungErforderlich bewilligungBeigelegt nachweisErfo
 
 /-- § 42 Abs 10: Nachweislich falsche Angaben führen zur Ablehnung; ohne sie sagt der Absatz nichts (`offen`).
     @key p42/abs10 -/
-def ablehnungWegenFalscherAngaben (nachweislichFalsch : Bool) : Wertung :=
-  if nachweislichFalsch then .ja else .offen
+def ablehnungWegenFalscherAngaben (nachweislichFalsch : Bool) (stichtag : Datum) : Option Wertung :=
+  if Datum.lt stichtag fassung5Ab then none
+  else some (if nachweislichFalsch then .ja else .offen)
 
 /-! ## Beispiele -/
 
@@ -322,7 +323,9 @@ theorem antrag_ohne_beilage :
     antragEingebracht true true true true ⟨2025, 6, 1⟩ = some true ∧
     antragEingebracht false false false false ⟨2025, 6, 1⟩ = some true ∧
     antragEingebracht false false false false ⟨2024, 12, 31⟩ = none ∧
-    ablehnungWegenFalscherAngaben true = .ja ∧ ablehnungWegenFalscherAngaben false = .offen := by decide +kernel
+    ablehnungWegenFalscherAngaben true ⟨2025, 6, 1⟩ = some .ja ∧
+    ablehnungWegenFalscherAngaben false ⟨2025, 6, 1⟩ = some .offen ∧
+    ablehnungWegenFalscherAngaben true ⟨2024, 12, 31⟩ = none := by decide +kernel
 
 example : wohnungNutzflaecheGenuegt 2500 ⟨2025, 6, 1⟩ = some true ∧ wohnungNutzflaecheGenuegt 2499 ⟨2025, 6, 1⟩ = some false ∧
     wohnungNutzflaecheGenuegt 2500 ⟨2024, 12, 31⟩ = none := by decide +kernel

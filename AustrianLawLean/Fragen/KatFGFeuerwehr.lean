@@ -18,11 +18,11 @@ theorem frage_aufstockung_130 :
     erhoehung ⟨2024, 6, 1⟩ 9000000000 4000000000 = some 1000000000 := by decide
 
 /-- **Frage:** Dieselben 130 Millionen Euro fallen in das Jahr 2023. Gibt es dann eine Aufstockung?
-    **Antwort:** Nicht geregelt: Die Regel gilt „ab dem Jahr 2024“, und das Modell sagt für 2023 nichts (`none`). Ob für 2023 eine frühere Regel galt, ist nicht abgefragt. -/
-theorem frage_2023_nicht_geregelt :
+    **Antwort:** Das beantwortet das Modell nicht (`none`). Für 2023 galt eine frühere Fassung von § 5 Abs 2b mit einer Grenze von 95 Millionen Euro; sie ist hier nicht modelliert. -/
+theorem frage_2023_nicht_modelliert :
     erhoehung ⟨2023, 6, 1⟩ 9000000000 4000000000 = none := by decide
 
-/-- **Frage:** Die Summe erreicht 140 Millionen Euro genau. Gibt es eine Aufstockung? Und einen Cent darunter?
+/-- **Frage:** Die Summe erreicht im Jahr 2024 genau 140 Millionen Euro. Gibt es eine Aufstockung? Und einen Cent darunter?
     **Antwort:** Nein, bei genau 140 Millionen Euro gibt es keine Erhöhung (0 Euro), weil die Summe die Grenze nicht unterschreitet. Einen Cent darunter ist die Erhöhung genau ein Cent. -/
 theorem frage_grenze_genau :
     erhoehung ⟨2024, 1, 1⟩ 14000000000 0 = some 0 ∧ erhoehung ⟨2024, 1, 1⟩ 13999999999 0 = some 1 := by

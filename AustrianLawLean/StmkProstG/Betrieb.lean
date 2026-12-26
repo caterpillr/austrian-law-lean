@@ -290,7 +290,8 @@ theorem pruefung_drei_jahre :
 
 /-- § 13 Abs 2: Gilt eine Verordnung, die die Anbahnung im Freien erlaubt, am Stichtag noch? Sie erklärt sie „für einen Zeitraum von
 jeweils drei Jahren“ für zulässig; `beginn` ist der erste Tag dieses Zeitraums, der also am Tag vor dem dritten Jahrestag endet
-(Lesart). Ein freier Tag verschiebt den bloßen Zeitablauf nicht (Lesart). -/
+(Lesart). Ein freier Tag verschiebt den bloßen Zeitablauf nicht (Lesart). Angenommen ist, dass die Verordnung weder aufgehoben
+noch kürzer befristet wurde. -/
 def verordnungGilt (beginn stichtag : Datum) : Option Bool :=
   if ab2014 beginn && zeitfolge beginn stichtag then some (Datum.lt stichtag (Datum.plusMonate beginn 36))
   else none

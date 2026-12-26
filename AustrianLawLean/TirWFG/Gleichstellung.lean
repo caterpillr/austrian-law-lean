@@ -52,8 +52,8 @@ Wohnbeihilfe Hauptwohnsitz (VwGH, VfGH, ordentliche Gerichte): kein Treffer.
 * **Kinder und Enkel eines Unionsbürgers ohne Unterhalt sind als Angehörige (lit b) nur bis zum 21. Geburtstag gleichgestellt** (`nachkomme_bis_21`),
   und wegen der Volljährigkeit nach lit b erst ab dem 18.: ein Fenster von drei Jahren. Verwandte aufsteigender Linie brauchen
   immer den Unterhalt (`vorfahre_ohne_unterhalt`).
-* **Die Gleichstellung nach Unions- und Staatsvertragsrecht (Abs 3) ist offen**, solange sie nicht entschieden ist: Keine Person
-  ist nach dem Wortlaut allein sicher nicht gleichgestellt (`drittstaat_nur_offen`).
+* **Die Gleichstellung nach Unions- und Staatsvertragsrecht (Abs 3) ist offen**, solange sie nicht entschieden ist: So bleibt etwa
+  bei Drittstaatsangehörigen offen, ob sie gleichgestellt sind (`drittstaat_nur_offen`, ein Beispiel).
 
 ## Annahmen und Lesarten
 
@@ -217,7 +217,7 @@ def bauvereinigungAusgeschlossen (b : Bauvereinigung) (errichtung : Bool) (stich
   if Datum.lt stichtag fassungAb then none
   else some (b.offeneMaengel || (b.verwaltungsvereinigung && errichtung) || b.gemeinnuetzigkeitEntzogen)
 
-/-- § 2 Abs 12: Jungfamilie, wenn im Zeitpunkt der Einbringung kein Mitglied das 35. Lebensjahr vollendet hat. `none` vor dem
+/-- § 2 Abs 12 (angenommen, die übergebenen Personen bilden eine Familie): Jungfamilie, wenn im Zeitpunkt der Einbringung kein Mitglied das 35. Lebensjahr vollendet hat. `none` vor dem
     1. September 2024 und ohne Mitglieder.
     @key p2/abs12 -/
 def jungfamilie (geburten : List Datum) (einbringung : Datum) : Option Bool :=

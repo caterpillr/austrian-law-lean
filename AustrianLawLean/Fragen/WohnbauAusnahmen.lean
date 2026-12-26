@@ -49,8 +49,11 @@ theorem frage_tirol_alte_wohnung :
 
 open AustrianLawLean.TirWFG.Nutzung in
 /-- **Frage:** Darf ich meine geförderte Wohnung in Tirol an eine begünstigte Person vermieten, die nicht Österreicherin ist?
-    **Antwort:** Ja. § 18 Abs 5 verlangt für den Mieter nur, dass er begünstigt ist. Ins Eigentum übertragen dürfte man sie
-    nach Abs 4 nur an begünstigte Personen mit österreichischer Staatsbürgerschaft (oder Gleichgestellte). -/
+    **Antwort:** Offen. Die Mieterin oder der Mieter braucht keine Staatsbürgerschaft, es genügt, begünstigt zu sein (§ 18 Abs 5
+    TWFG 1991). Ob Sie überhaupt vermieten dürfen, hängt aber an weiteren Regeln: Nutzen weder Sie noch Ihnen nahestehende Personen
+    eine für Ihre eigene Nutzung bestimmte Wohnung, ist der Förderungskredit zu kündigen, außer bei vorübergehender Abwesenheit aus
+    wichtigem Grund (§ 23 Abs 2 lit a); auch die Zusicherung kann Grenzen setzen. An eine Privatperson verkaufen dürfen Sie nur, wenn
+    sie begünstigt und österreichisch oder gleichgestellt ist. -/
 theorem frage_tirol_vermieten :
     mieterImKreis .wohnung (.person .ja) false ⟨2025, 3, 1⟩ = some .ja ∧
     erwerberImKreis .wohnung (.person .ja .nein) ⟨2025, 3, 1⟩ = some .nein := by
@@ -60,8 +63,8 @@ theorem frage_tirol_vermieten :
 
 open AustrianLawLean.VbgWBFG.Antragsberechtigung in
 /-- **Frage:** Fördert Vorarlberg eine Gemeinde, die ein neues Wohnheim vom Bauträger kauft?
-    **Antwort:** Nein, vorgesehen ist dieser Fall nicht: Er ist nicht aufgezählt. § 3 Abs 2 lit b nennt für Gemeinden beim Wohnheim nur die
-    Errichtung; der Ersterwerb ist nur bei Mietwohnungen genannt. -/
+    **Antwort:** Offen. Vorgesehen ist dieser Fall nicht, ein ausdrückliches Verbot steht aber nicht im Gesetz. § 3 Abs 2 lit b nennt für Gemeinden beim Wohnheim nur die
+    Errichtung; der Ersterwerb ist nur bei Mietwohnungen genannt. Ausnahmen im Einzelfall sind möglich (§ 18 Abs 4). -/
 theorem frage_vbg_gemeinde_wohnheim :
     inAbs2Genannt .gemeinde .wohnheim .ersterwerb ⟨2025, 3, 1⟩ = some false := by
   decide +kernel
@@ -108,7 +111,7 @@ theorem frage_ktn_alte_wohnung :
 
 open AustrianLawLean.KtnWBFG.Nutzung in
 /-- **Frage:** Kann ich in Kärnten die zweite geförderte Wohnung (Förderung 2023 beantragt) für meine Ehefrau nehmen?
-    **Antwort:** Nein. § 14 Abs 2 erlaubt für die zweite Wohnung eine nahestehende begünstigte Person, aber ausdrücklich nicht
+    **Antwort:** Nein, jedenfalls nicht bei der Förderung der Errichtung von Eigentum. § 14 Abs 2 erlaubt für die zweite Wohnung eine nahestehende begünstigte Person, aber ausdrücklich nicht
     Ehegatten, eingetragene Partner oder Lebensgefährten. -/
 theorem frage_ktn_zweite_wohnung :
     zweiteWohnungFuer .ehegatte ⟨2023, 1, 1⟩ ⟨2025, 3, 1⟩ = some false := by

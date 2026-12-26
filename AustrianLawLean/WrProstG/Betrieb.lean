@@ -89,8 +89,9 @@ def ab2023 (t : Datum) : Bool := zeitfolge ⟨2023, 6, 1⟩ t
 /-! ## Meldung der ausübenden Person (§ 5) -/
 
 /-- § 5 Abs 5 und 7: Ist vor der Wiederaufnahme eine neue Meldung nach Abs 1 nötig? Ja, wenn die Person die Beendigung bekannt gegeben
-hat (Abs 6) oder ohne diese Mitteilung länger als sechs Monate nicht zur Kontrolluntersuchung erschienen ist (Abs 5), auch wenn das
-schon früher war und sie seither wieder untersucht wurde. Eingaben: die Mitteilung der Beendigung, eine frühere solche Lücke, der
+hat (Abs 6) oder ohne diese Mitteilung länger als sechs Monate nicht zur Kontrolluntersuchung erschienen ist (Abs 5), auch wenn sie
+seither wieder untersucht wurde. Beide Angaben gelten nur für die Zeit seit der letzten Meldung; wer seither neu gemeldet hat, gibt
+`false` an. Eingaben: die Mitteilung der Beendigung, eine frühere solche Lücke seit der letzten Meldung, der
 Tag der letzten Kontrolluntersuchung und der Stichtag. Die sechs Monate sind `Datum.plusMonate` (Zählweise als Lesart); ob das Ende
 auf einen Werktag rückt, ist offen. -/
 def neueMeldungNoetig (beendigungGemeldet frueherSechsMonateGefehlt : Bool) (letzteKontrolle stichtag : Datum) : Option Wertung :=
@@ -161,13 +162,16 @@ structure Betriebslage where
   stilllegungOhneNeueKenntnisnahme : Bool
   /-- § 7 Abs 3c: Der Betreiber hat gewechselt und der neue hat noch keine eigene rechtskräftige Kenntnisnahme. -/
   wechselOhneNeueKenntnisnahme : Bool
-  /-- § 13 Abs 6: Eine Untersagung ist rechtskräftig (die Kenntnisnahme erlischt). -/
+  /-- § 13 Abs 6 und § 17 Abs 2 lit b: Eine vollstreckbare Untersagung liegt vor. Der Bescheid ist sofort vollstreckbar, auch während
+  einer Beschwerde. -/
   untersagt : Bool
+  /-- § 14 und § 17 Abs 2 lit e: Das Lokal ist behördlich geschlossen. -/
+  geschlossen : Bool
 
 /-- Eine Lage, in der betrieben werden darf. -/
 def beispielBetriebslage : Betriebslage :=
   { kenntnisnahmeRechtskraeftig := true, stilllegungOhneNeueKenntnisnahme := false,
-    wechselOhneNeueKenntnisnahme := false, untersagt := false }
+    wechselOhneNeueKenntnisnahme := false, untersagt := false, geschlossen := false }
 
 /-- § 7 Abs 3b letzter Satz: Ist die Kenntnisnahme erloschen, weil das Lokal mehr als ein Jahr nicht betrieben wurde?
 `letzterBetrieb` ist der letzte Betriebstag (bei einem noch nie begonnenen Lokal ist die Frage nicht geregelt). Das Jahr wird als
@@ -183,10 +187,11 @@ theorem kenntnisnahme_jahr_grenze :
     kenntnisnahmeErloschen ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ = some .ja := by decide +kernel
 
 /-- § 7 Abs 3, 3b, 3c und § 13 Abs 6: Darf das Lokal betrieben werden? `erloschen` ist das Ergebnis von `kenntnisnahmeErloschen`
-(Abs 3b letzter Satz). Die Untersagung und die fehlende Kenntnisnahme ergeben `nein`; sonst folgt das Ergebnis dem Erlöschen.
-Die übrigen Regeln (Aufträge nach § 11, Schließung nach § 14) sind nicht geprüft. -/
+(Abs 3b letzter Satz). Die vollstreckbare Untersagung, die Schließung und die fehlende Kenntnisnahme ergeben `nein`; sonst folgt das
+Ergebnis dem Erlöschen. Aufträge nach § 11 und die Voraussetzungen einer Schließung nach § 14 sind nicht geprüft. -/
 def darfBetreiben (b : Betriebslage) (erloschen : Wertung) : Wertung :=
-  if !b.kenntnisnahmeRechtskraeftig || b.stilllegungOhneNeueKenntnisnahme || b.wechselOhneNeueKenntnisnahme || b.untersagt then .nein
+  if !b.kenntnisnahmeRechtskraeftig || b.stilllegungOhneNeueKenntnisnahme || b.wechselOhneNeueKenntnisnahme || b.untersagt
+      || b.geschlossen then .nein
   else Wertung.nicht erloschen
 
 /-- Ohne rechtskräftige Kenntnisnahme wird nie betrieben, gleich was sonst gilt. -/
@@ -199,6 +204,7 @@ example : darfBetreiben beispielBetriebslage .nein = .ja ∧ darfBetreiben beisp
     darfBetreiben { beispielBetriebslage with wechselOhneNeueKenntnisnahme := true } .nein = .nein ∧
     darfBetreiben { beispielBetriebslage with stilllegungOhneNeueKenntnisnahme := true } .nein = .nein ∧
     darfBetreiben { beispielBetriebslage with untersagt := true } .nein = .nein ∧
+    darfBetreiben { beispielBetriebslage with geschlossen := true } .nein = .nein ∧
     darfBetreiben { beispielBetriebslage with kenntnisnahmeRechtskraeftig := false } .nein = .nein := by decide
 
 /-- § 7 Abs 2 lit b: Ist eine Stilllegung anzuzeigen („mehr als drei Monate andauernde“, beabsichtigt oder schon erfolgt)?
@@ -346,16 +352,17 @@ example : abs2Hoechststrafe true false = some 7000 ∧ abs2Hoechststrafe true tr
 /-! ## Sicherstellung und Daten (§ 15 Abs 3, § 19 Abs 4) -/
 
 /-- § 15 Abs 3: Sichergestellte Sachen sind verfallen, wenn sie innerhalb von sechs Monaten ab Entfall des Sicherstellungszwecks
-nicht ausgefolgt werden können, weil keine berechtigte Person bekannt wurde. `none`: vor dem 1. Juni 2023 oder unmögliche
+nicht ausgefolgt werden können, weil keine berechtigte Person bekannt wurde. Die Eingabe fragt, ob innerhalb dieser Frist eine bekannt
+wurde; wird sie erst danach bekannt, bleibt es beim Verfall. `none`: vor dem 1. Juni 2023 oder unmögliche
 Zeitfolge. Die sechs Monate sind `Datum.plusMonate` (Zählweise als Lesart), ob das Ende auf einen Werktag rückt, ist offen. -/
-def verfallen (zweckEntfallen stichtag : Datum) (berechtigteBekannt : Bool) : Option Wertung :=
+def verfallen (zweckEntfallen stichtag : Datum) (innerhalbDerFristBekannt : Bool) : Option Wertung :=
   if ab2023 stichtag && zeitfolge zweckEntfallen stichtag then
-    if berechtigteBekannt then some .nein
+    if innerhalbDerFristBekannt then some .nein
     else some (Wertung.nicht (bisFristende (Datum.plusMonate zweckEntfallen 6) stichtag))
   else none
 
-/-- Zweck entfällt am 2. März 2026: am 2. September noch nicht verfallen, am 3. September schon; mit bekannter berechtigter Person
-nie. -/
+/-- Zweck entfällt am 2. März 2026: am 2. September noch nicht verfallen, am 3. September schon; mit innerhalb der Frist bekannter
+berechtigter Person nie. -/
 theorem verfall_sechs_monate :
     verfallen ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ false = some .nein ∧
     verfallen ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ false = some .ja ∧

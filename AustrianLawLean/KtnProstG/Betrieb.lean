@@ -49,8 +49,8 @@ Die Übergangsbestimmungen der Novellen stehen in `KtnProstG.Verfahren`.
 
 ## Befunde
 
-* **Ein Verlängerungsantrag ist ein Neuantrag** (LVwG Kärnten); das Modell prüft dabei alle Voraussetzungen, auch den Umkreis von
-  300 m (Anwendung).
+* **Ein Verlängerungsantrag ist ein Neuantrag** (LVwG Kärnten): Es gilt das Verfahren einer neuen Bewilligung, und dabei ist auch
+  der Umkreis von 300 m zu prüfen (Anwendung). Das Modell prüft die Voraussetzungen selbst hier nicht.
 * **Im Zweifel kein Zutritt:** Kann eine Besucherin oder ein Besucher die Volljährigkeit nicht nachweisen, ist der Zutritt zu
   untersagen, auch wenn die Person in Wahrheit volljährig ist (§ 8 Abs 4; `zweifel_ohne_nachweis`).
 * **Wer die Auskunft aus Selbstschutz verweigert, begeht keine Übertretung** (§ 16 Abs 3), wohl aber, wer den Zutritt verweigert.
@@ -105,7 +105,7 @@ def werbungVerboten (stichtag : Datum) (w : Werbung) : Option Wertung :=
     some (Wertung.oder (Wertung.ofBool (w.ortMitKindern || w.unsafeSex)) (Wertung.oder w.aufdringlich w.stoerend))
   else none
 
-/-- Ein Plakat vor einer Schule ist verboten, auch wenn es weder aufdringlich noch störend ist. -/
+/-- Bordellwerbung an einem Ort mit Kindern (etwa ein Plakat vor einer Schule) ist verboten, auch wenn es weder aufdringlich noch störend ist. -/
 theorem werbung_bei_kindern (w : Werbung) (h : w.ortMitKindern = true) :
     werbungVerboten ⟨2026, 1, 1⟩ w = some .ja := by
   have : ab2012 ⟨2026, 1, 1⟩ = true := by decide
@@ -177,7 +177,8 @@ example : ueberlassungZulaessig ⟨2026, 1, 1⟩ .nein beispielAusweis = some .j
     ueberlassungZulaessig ⟨2026, 1, 1⟩ .ja beispielAusweis = some .nein := by decide
 
 /-- § 8 Abs 4: Ist einer Besucherin oder einem Besucher der Zutritt zu untersagen? Minderjährigen ist er verboten; bei Zweifeln an der
-Volljährigkeit ist zu prüfen, und kann die Person sie nicht nachweisen, ist er zu untersagen. `none`: Stichtag vor dem
+Volljährigkeit ist zu prüfen, und kann die Person sie nicht nachweisen, ist er zu untersagen. `false` heißt nur: nicht nach Abs 4;
+andere Gründe (§ 8 Abs 3, Störung von Ruhe und Ordnung) sind nicht geprüft. `none`: Stichtag vor dem
 10. November 2012 oder keine mögliche Zeitfolge. -/
 def zutrittZuUntersagen (geburt stichtag : Datum) (zweifel nachgewiesen : Bool) : Option Bool :=
   if ab2012 stichtag then

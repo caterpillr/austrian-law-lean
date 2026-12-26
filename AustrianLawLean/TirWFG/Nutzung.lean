@@ -41,7 +41,7 @@ Abgefragt am 26. 12. 2026: `ris.py judikatur` zu „TWFG 1991 §18“ (VwGH, Rec
 
 * **Die Ausnahmen von der Aufgabe der alten Wohnung sind nicht abschließend** (`ausnahme_nie_ausgeschlossen`): „insbesondere“.
   Wer keinen der beiden genannten Gründe hat, ist nicht sicher ohne Ausnahme; das Modell antwortet `offen`.
-* **Vermieten darf man auch an Nicht-Österreicher, ins Eigentum übertragen nicht** (`miete_ohne_staatsbuergerschaft`): Abs 5
+* **Beim Mieterkreis verlangt das Gesetz keine Staatsbürgerschaft, beim Übertragen ins Eigentum schon** (`miete_ohne_staatsbuergerschaft`): Abs 5
   verlangt für den Mieter nur, dass er begünstigt ist; Abs 4 verlangt für den Erwerber begünstigte Personen, „die österreichische
   Staatsbürger sind“ (dazu Gleichgestellte nach § 17a).
 * **Gemeindeunternehmen brauchen mehr als die Hälfte** (`unternehmung_mehr_als_haelfte`): genau 50 % genügen nicht.
@@ -60,7 +60,8 @@ Abgefragt am 26. 12. 2026: `ris.py judikatur` zu „TWFG 1991 §18“ (VwGH, Rec
 * § 18 Abs 1 und 2 (begünstigte Person): siehe `TirWFG.Foerderungswerber`.
 * § 18 Abs 6 (Förderung für nahestehende begünstigte Personen), die Auflage zur Aufgabe weiterer Wohnungen (Abs 3 Satz 3) und
   ihre Frist.
-* Folgen eines Verstoßes (Kündigung, § 23): siehe `TirWFG.Kuendigung`.
+* Ob überhaupt vermietet werden darf (etwa § 23 Abs 2 lit a, Zusicherung) und die Folgen eines Verstoßes: siehe
+  `TirWFG.Kuendigung`; die Funktionen hier prüfen nur den Personenkreis.
 * @nicht-modelliert 20000205/p18/abs1: Begünstigung im Zeitpunkt des Ansuchens; Gegenstand von `Foerderungswerber`.
 * @nicht-modelliert 20000205/p18/abs2: Begriff der begünstigten Person; Gegenstand von `Foerderungswerber`.
 * @nicht-modelliert 20000205/p18/abs6: Befugnis zur Förderung von Wohnungen für nahestehende Personen nach § 15 Abs 1.
