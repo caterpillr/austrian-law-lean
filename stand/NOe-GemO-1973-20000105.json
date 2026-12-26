@@ -270,6 +270,21 @@
       "dateien": [
         "AustrianLawLean/NOeGO/Volksrechte.lean"
       ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "gesetzesnummer": "20000105",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "LNO40085303",
+      "hash": "sha256:bccdb949d2ba2479ce819f3a42f99d5a48689a5b78b26436a7c7535fd064ee8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Volksrechte.lean"
+      ],
+      "notiz": "Bruchzahlenberechnung",
+      "land": "Niederösterreich"
     }
   ]
 }
