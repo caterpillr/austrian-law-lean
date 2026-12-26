@@ -1949,6 +1949,7 @@ import AustrianLawLean.Fragen.Kartellgericht
 import AustrianLawLean.Fragen.Kartellrecht
 import AustrianLawLean.Fragen.Kartellschaden
 import AustrianLawLean.Fragen.Katastrophenfonds
+import AustrianLawLean.Fragen.KatFGFeuerwehr
 import AustrianLawLean.Fragen.KennzeichenMiete
 import AustrianLawLean.Fragen.Kfzsteuern
 import AustrianLawLean.Fragen.KfzsteuernAllaussagen
@@ -2957,6 +2958,7 @@ import AustrianLawLean.KartG.Verjaehrung
 import AustrianLawLean.KartG.Vollstreckung
 import AustrianLawLean.KartG.Zusammenschluss
 import AustrianLawLean.KatFG.Einsatzkraefte
+import AustrianLawLean.KatFG.Feuerwehr2024
 import AustrianLawLean.KatFG.Landesmittel
 import AustrianLawLean.KatFG.Verteilung
 import AustrianLawLean.KBGG.AuszahlungLeistungen
