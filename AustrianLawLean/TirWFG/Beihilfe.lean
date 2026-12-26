@@ -57,6 +57,10 @@ Keine Entscheidung zu § 11 TWFG 1991 gefunden.
 
 * Die Höhe der Beihilfe, die anrechenbare Nutzfläche und das Familieneinkommen (Richtlinien, § 2), § 11 Abs 3 letzter Satz (Auszahlung an den
   Kreditempfänger), Abs 7 (gemeinsame Berechnung).
+* Langfristig Aufenthaltsberechtigte: Art 11 Abs 1 lit d und f der Richtlinie 2003/109/EG (Gleichbehandlung beim Sozialschutz und
+  beim Zugang zu Wohnraum, mit den Grenzen des Abs 4) und EuGH 10. 6. 2021, C-94/20, *Land Oberösterreich* (Sprachnachweis bei der
+  Wohnbeihilfe). Ob und wie § 17a Abs 3 TWFG sie erfasst, ist nicht geprüft; `persoenlich` gibt für sie ohne fünf Jahre
+  Hauptwohnsitz `offen`.
 * § 45 Abs 5 (Beihilfen für Wohnungen mit Bundesförderung) außer als Teil der Eingabe `gefoerdert`.
 * @nicht-modelliert 20000205/p11/abs3/satz3: Auszahlung an den Kreditempfänger nach § 9 Abs 1; ein Zahlungsweg ohne Frist oder Betrag.
 * @nicht-modelliert 20000205/p11/abs7: Befugnis zur gemeinsamen Berechnung bei Errichtung und Sanierung; die Höhe der Beihilfe ist nicht modelliert.
@@ -107,6 +111,9 @@ structure Antrag where
   /-- Seit wann der Hauptwohnsitz in Tirol liegt (lit b); `none`: keiner. -/
   hauptwohnsitzSeit : Option Datum
   volljaehrigEntscheidungsfaehig : Bool
+  /-- Langfristig aufenthaltsberechtigt im Sinn der Richtlinie 2003/109/EG (nicht schon als `staatsbuerger` geführt). Ob eine solche
+  Person die Beihilfe ohne fünf Jahre Hauptwohnsitz beanspruchen kann, ist offen. -/
+  langfristigAufenthaltsberechtigt : Bool
   /-- § 17 Abs 6: dringende soziale Gründe, von Volljährigkeit und Entscheidungsfähigkeit abzusehen. -/
   dringendeSozialeGruende : Wertung
   /-- Monatlicher Wohnungsaufwand in Cent nach Abzug anderer Zuschüsse, für die angemessene Nutzfläche. -/
@@ -124,12 +131,14 @@ def belastet (a : Antrag) : Wertung :=
   | none => if a.einkommenCent * 250 < a.aufwandCent * 1000 then .ja else if a.aufwandCent = 0 then .nein else .offen
 
 /-- § 17 Abs 4 und 6: Staatsbürger oder seit mindestens fünf Jahren Hauptwohnsitz in Tirol, und volljährig und entscheidungsfähig; davon kann aus
-    dringenden sozialen Gründen abgesehen werden (dann `offen`, Ermessen).
+    dringenden sozialen Gründen abgesehen werden (dann `offen`, Ermessen). Ohne beides ergibt langfristige Aufenthaltsberechtigung
+    `offen` (Unionsrecht, Dateikopf).
     @key 20000205/p17/abs4
     @key 20000205/p17/abs6 -/
 def persoenlich (heute : Datum) (a : Antrag) : Wertung :=
   Wertung.und
-    (Wertung.ofBool (a.staatsbuerger || (a.hauptwohnsitzSeit.map (fun s => Datum.le (Datum.plusJahre s 5) heute)).getD false))
+    (Wertung.oder (Wertung.ofBool (a.staatsbuerger || (a.hauptwohnsitzSeit.map (fun s => Datum.le (Datum.plusJahre s 5) heute)).getD false))
+      (if a.langfristigAufenthaltsberechtigt then .offen else .nein))
     (if a.volljaehrigEntscheidungsfaehig then .ja
      else match a.dringendeSozialeGruende with
        | .nein => .nein
@@ -203,7 +212,8 @@ def rueckzahlungCent (empfangenCent zustehendCent : Nat) : Nat := empfangenCent 
 /-- Mieter, Staatsbürger, 500 Euro Aufwand bei 1 500 Euro Einkommen. -/
 def musterAntrag : Antrag :=
   { natuerlichePerson := true, gefoerdert := true, wohnung := .mieter, haertefall := .nein, staatsbuerger := true, hauptwohnsitzSeit := none,
-    volljaehrigEntscheidungsfaehig := true, dringendeSozialeGruende := .nein, aufwandCent := 50000, einkommenCent := 150000, zumutbarPromille := none }
+    volljaehrigEntscheidungsfaehig := true, langfristigAufenthaltsberechtigt := false, dringendeSozialeGruende := .nein, aufwandCent := 50000,
+    einkommenCent := 150000, zumutbarPromille := none }
 
 def heute2026 : Datum := ⟨2026, 11, 2⟩
 
@@ -233,7 +243,9 @@ theorem persoenliche_voraussetzungen :
     persoenlich heute2026 { musterAntrag with staatsbuerger := false, hauptwohnsitzSeit := some ⟨2021, 11, 3⟩ } = .nein ∧
     persoenlich heute2026 { musterAntrag with staatsbuerger := false } = .nein ∧
     persoenlich heute2026 { musterAntrag with volljaehrigEntscheidungsfaehig := false } = .nein ∧
-    persoenlich heute2026 { musterAntrag with volljaehrigEntscheidungsfaehig := false, dringendeSozialeGruende := .ja } = .offen := by decide
+    persoenlich heute2026 { musterAntrag with volljaehrigEntscheidungsfaehig := false, dringendeSozialeGruende := .ja } = .offen ∧
+    persoenlich heute2026 { musterAntrag with staatsbuerger := false, langfristigAufenthaltsberechtigt := true } = .offen ∧
+    persoenlich heute2026 { musterAntrag with langfristigAufenthaltsberechtigt := true } = .ja := by decide
 
 theorem sonstiges_eigenheim_haertefall :
     anspruchsvoraussetzungen heute2026 { musterAntrag with wohnung := .sonstigesEigenheim } = some .nein ∧

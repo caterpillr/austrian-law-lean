@@ -113,6 +113,7 @@ SOLL = [
     ("betriebsratWaehlbar", "§ 53 Arbeitsverfassungsgesetz", "NOR40123091", "ArbVG/Wahlrecht", "816000ec72"),
     ("gewerbe", "§ 8 Gewerbeordnung", "NOR40032551", "GewO/Voraussetzungen8", "fed8f2471e"),
     ("beamte", "§ 4 Beamten-Dienstrechtsgesetz", "NOR40185488", "BDG/Ernennung", "e37df412bf"),
+    ("wanderfuehrerVbg", "§ 23 Vorarlberger Bergführergesetz", "LVB40039724", "VbgBergfG/Wanderfuehrer", "fff46590fb"),
     ("lebendspende", "§ 8 Organtransplantationsgesetz", "NOR40144657", "OTPG/Lebendspende", "d386ef9399"),
     ("sterbeverfuegung", "§ 6 Sterbeverfügungsgesetz", "NOR40279540", "StVfG/Errichtung", "b546ed8da4"),
     ("keimzellspende", "§ 2b + § 13 Fortpflanzungsmedizingesetz", "NOR40168513 NOR40204956", "FMedG/Spende", "1ba118fa0b"),
@@ -122,6 +123,7 @@ SOLL = [
     ("landtagWaehlbar", "Art 95 B-VG + Wählen in Land und Gemeinde", "NOR40180898", "Landesverfassung/Wahlrecht", "8d1ac2a5d4"),
     ("gemeindeWaehlbar", "Gemeindewahlordnungen der Länder", "", "Wahlen/Uebersicht", "8461c11039"),
     ("wetten", "§ 19 Wiener Wettengesetz + § 25 Wiener Wettengesetz", "LWI40012705 LWI40012683", "WrWettG/Spielerschutz", "235c6475b7"),
+    ("bordellZutritt", "§ 8 Kärntner Prostitutionsgesetz + § 8 Oö. Sexualdienstleistungsgesetz + § 10 Steiermärkisches Prostitutionsgesetz", "LKT40008312 LOO40018709 LST40033178", "KtnProstG/Betrieb", "e6129802c5"),
     ("ausbildungspflichtEnde", "§ 3 Ausbildungspflichtgesetz", "NOR40262640", "APflG/Ausbildungspflicht", "ecddad03a1"),
     ("arbeitsschutzEnde", "§ 3 Kinder- und Jugendbeschäftigungsgesetz", "NOR12113234", "KJBG/Altersgrenzen", "d84f4dd2ab"),
     ("familienbeihilfeGrund", "§ 2 Familienlastenausgleichsgesetz", "NOR40280887", "FLAG/Familienbeihilfe", "c1fd3af79b"),
@@ -156,6 +158,7 @@ SOLL = [
     ("zivildienstEnde", "§ 7 + § 21 Zivildienstgesetz", "NOR40263249 NOR40221549", "ZDG/Dauer", "a4c0ef9110"),
     ("grundwehrdienstEnde", "§ 20 Wehrgesetz", "NOR40218184", "WG/Wehrpflicht", "b0dea981c9"),
     ("schulbeihilfe", "§ 2 Schülerbeihilfengesetz", "NOR40153546", "SchBG/Anspruch", "4c5315e148"),
+    ("jungfamilieTirol", "§ 2 Tiroler Wohnbauförderungsgesetz", "LTI40051020", "TirWFG/Gleichstellung", "feedf8cf65"),
     ("arbeitslos39", "§ 18 Arbeitslosenversicherungsgesetz", "NOR40262564", "AlVG/Arbeitslosengeld", "0ee3a17300"),
     ("ivfFrau", "§ 4 IVF-Fonds-Gesetz", "NOR40235176", "IVFFondsG/Anspruch", "53801099bf"),
     ("eizellenDritter", "§ 3 Fortpflanzungsmedizingesetz", "NOR40168491", "FMedG/Zulaessigkeit", "aa15d7ead1"),
@@ -174,7 +177,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "29134ecf57385919"
+REST = "0affc5950df89c95"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),
