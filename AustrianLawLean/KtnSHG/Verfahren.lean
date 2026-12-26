@@ -53,9 +53,9 @@ Siehe `KtnSHG.Fassungen` (RIS-Abkürzung „SHG Krnt 2021“): KLVwG-1961/8/2022
 ## Nicht modelliert
 * Die Höhe der Rückerstattung und ihres Ersatzes, ihre Verjährung und andere Grundlagen einer Rückforderung; der Hinweis nach § 34
   Abs 7 hat im Modell keine Folge.
-* § 21 Abs 6 bis 9 (Sachleistung, Anrechnung, Pfändung, Übertragung).
+* § 21 Abs 6 bis 8 (Sachleistung und ihre Anrechnung); Abs 9 (Pfändung, Übertragung) steht in `KtnSHG.Antrag`.
 * Der Lauf der Fristen bei Zustellmängeln; die Verfolgungsverjährung (§ 31 VStG) und das Verschulden (§ 5 VStG) bei § 41.
-* § 31 Abs 1, 3 und 4 (Mandatsbescheid, Auflagen, Schriftform).
+* § 31 Abs 3 (Auflagen); Abs 1, 4 und 5 (Mandatsbescheid, Schriftform) stehen in `KtnSHG.Antrag`.
 * Der strafbare Versuch (§ 41 Abs 2); `uebertretung` behandelt nur die vollendete Tat.
 * § 28 Abs 3: Bei verletzter Mitwirkung wird nach dem festgestellten Sachverhalt entschieden, eine Nachzahlung ist ausgeschlossen.
 

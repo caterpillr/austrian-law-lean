@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.DatumZurueck
 /-!
 # K-SHG 2021: Kostenersatz (§§ 23 bis 26)
 
-Fassung: RIS, Stand 25. Dezember 2026, CC BY 4.0. Kärntner Sozialhilfegesetz 2021 (Gesetzesnummer 20000380), § 23
+Fassung: RIS, Stand 26. Dezember 2026, CC BY 4.0. Kärntner Sozialhilfegesetz 2021 (Gesetzesnummer 20000380), § 23
 (`LKT40018065`; davor `LKT40015162`), § 24 (`LKT40018066`; davor `LKT40015163`), § 25 (`LKT40018067`; davor `LKT40015164`), § 26
 (`LKT40015165`), Anlage 1 (`LKT40020465`).
 
@@ -20,6 +20,12 @@ Zitate (wörtlich, Auszüge):
   gestellt werden, wenn mehr als drei Jahre seit Ablauf des Jahres verstrichen sind, in dem eine Leistung nach § 12 erbracht wurde;“
 * **§ 26 Abs 2 Satz 1:** „Ersetzbar sind nur die Kosten, die innerhalb von drei Monaten, wenn jedoch die Hilfe in einer Krankenanstalt
   geleistet wurde, innerhalb von fünf Monaten vor ihrer Geltendmachung entstanden sind.“
+
+Weitere Zitate (§§ 24 und 25, Abs 3 bis 5):
+* **§ 24 Abs 3 (Auszug):** „bindet die Behörde nur, wenn der Hilfe Suchende glaubhaft macht“
+* **§ 24 Abs 5 (Auszug):** „nur insoweit bewirkt werden, als bei rechtzeitiger Leistung des Verpflichteten die Leistung nicht oder
+  nicht im erbrachten Umfang gewährt worden wäre.“
+* **§ 25 Abs 5 (Auszug):** „oder kein Anspruch nach § 24 Abs. 4 übergeht, im Verwaltungsweg geltend zu machen.“
 
 ## Geltungsbeginn
 Vor dem 1. Jänner 2021 `none`. Für Verfahren über Leistungen, die vor 2021 bezogen wurden, gilt das Mindestsicherungsgesetz (§ 44 Abs 5).
@@ -44,14 +50,13 @@ und stützt sich auf VwGH 2009/10/0128 und 2007/10/0262. Wir lesen das auch für
   Einkommen beruht (`erben_nur_einkommen_offen`):** Dann wäre die Grenze null; das Modell entscheidet nicht.
 
 ## Nicht modelliert
-* Die Unterbrechung der Verjährung (§ 1497 ABGB sinngemäß), § 25 Abs 2, 4 und 5 (Verhältnisse der Unterhaltspflichtigen,
-  Vereinbarung, Verwaltungsweg).
-* § 24 Abs 3 (Unterhaltsverzicht), Abs 4 und 5 (Übergang durch Anzeige) über den Zeitraum des Abs 6 hinaus.
+* Die Unterbrechung der Verjährung (§ 1497 ABGB sinngemäß) und § 25 Abs 2 (Bedachtnahme auf die Verhältnisse der
+  Unterhaltspflichtigen, ohne Rechenregel).
 * § 26 Abs 4 und 5 (Verfahren, Krankenanstalten).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 23 bis 26 K-SHG 2021 (Ersatz durch Bezieher, Erben, Dritte; Verjährung; Ersatz an Helfer) | `ersatz_hoechstens`, `eltern_ab_25`, `verjaehrung_vermoegenserwerb_nicht_genannt`
+-- Modultabelle: §§ 23 bis 26 K-SHG 2021 (Ersatz durch Bezieher, Erben, Dritte; Verzicht, Übergang, Weg; Verjährung; Ersatz an Helfer) | `ersatz_hoechstens`, `eltern_ab_25`, `verjaehrung_vermoegenserwerb_nicht_genannt`
 namespace AustrianLawLean.KtnSHG.Ersatz
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Fristende
@@ -323,5 +328,67 @@ theorem ktn_helfer_grenzen :
     ersatzHelfer ja false ⟨2026, 9, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ 100 500 = some 0 ∧
     ersatzHelfer nein false ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ 100 500 = some 0 ∧
     ersatzHelfer offen false ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ 100 500 = none := by decide
+
+/-- § 24 Abs 3: Bindet ein Unterhaltsverzicht die Behörde? Nur ein Verzicht im Rahmen eines gerichtlichen Vergleichs ist geregelt;
+    er bindet nur, wenn glaubhaft gemacht wird, dass er nicht erfolgt ist, um einen Anspruch auf Sozialhilfe herbeizuführen oder
+    zu erhöhen. Für einen Verzicht anderer Art sagt die Bestimmung nichts (`none`). -/
+def verzichtBindet (stichtag : Datum) (imGerichtlichenVergleich : Bool) (absichtFehltGlaubhaft : Wertung) : Option Wertung :=
+  match fassung stichtag with
+  | none => none
+  | some _ => if imGerichtlichenVergleich then some absichtFehltGlaubhaft else none
+
+theorem verzicht_faelle :
+    verzichtBindet ⟨2026, 1, 1⟩ true ja = some ja ∧ verzichtBindet ⟨2026, 1, 1⟩ true nein = some nein ∧
+    verzichtBindet ⟨2026, 1, 1⟩ true offen = some offen ∧ verzichtBindet ⟨2026, 1, 1⟩ false ja = none ∧
+    verzichtBindet ⟨2020, 12, 31⟩ true ja = none := by decide
+
+/-- § 24 Abs 4 und 5: In welcher Höhe geht ein Anspruch gegen Dritte durch schriftliche Anzeige auf das Land über? Höchstens der
+    Anspruch, höchstens die Aufwendungen, und nur insoweit, als bei rechtzeitiger Leistung des Dritten weniger Sozialhilfe
+    gewährt worden wäre (`ersparnisCent`). `none` für Personen ohne Leistungen nach § 12, ohne schriftliche Anzeige oder vor 2021. -/
+def uebergangsBetrag (stichtag : Datum) (bezieht12 schriftlicheAnzeige : Bool) (anspruchCent aufwandCent ersparnisCent : Nat) :
+    Option Nat :=
+  match fassung stichtag with
+  | none => none
+  | some _ => if bezieht12 && schriftlicheAnzeige then some (min anspruchCent (min aufwandCent ersparnisCent)) else none
+
+theorem ktn_uebergang_grenzen :
+    uebergangsBetrag ⟨2026, 1, 1⟩ true true 500 400 300 = some 300 ∧ uebergangsBetrag ⟨2026, 1, 1⟩ true true 200 400 300 = some 200 ∧
+    uebergangsBetrag ⟨2026, 1, 1⟩ true true 500 100 300 = some 100 ∧ uebergangsBetrag ⟨2026, 1, 1⟩ true true 500 400 0 = some 0 ∧
+    uebergangsBetrag ⟨2026, 1, 1⟩ true false 500 400 300 = none ∧ uebergangsBetrag ⟨2026, 1, 1⟩ false true 500 400 300 = none := by
+  decide
+
+/-- Der übergegangene Betrag übersteigt weder den Anspruch noch die Aufwendungen noch die Ersparnis. -/
+theorem uebergang_deckel (s : Datum) (a b c n : Nat) (h : uebergangsBetrag s true true a b c = some n) :
+    n ≤ a ∧ n ≤ b ∧ n ≤ c := by
+  unfold uebergangsBetrag at h
+  cases hf : fassung s with
+  | none => simp [hf] at h
+  | some _ =>
+      simp [hf] at h
+      omega
+
+example : uebergangsBetrag ⟨2026, 1, 1⟩ true true 100000 90000 90000 = some 90000 := by decide
+
+/-- Der Weg der Geltendmachung (§ 25 Abs 4 und 5). -/
+inductive Weg where
+  /-- Vereinbarung mit der Wirkung eines gerichtlichen Vergleichs. -/
+  | vereinbarung
+  | verwaltungsweg
+  deriving DecidableEq, Repr
+
+/-- § 25 Abs 4 und 5: Ersatzansprüche nach §§ 23 und 24. Besteht eine aufrechte Vereinbarung, gilt sie; fehlt sie und geht auch
+    kein Anspruch nach § 24 Abs 4 über, ist der Verwaltungsweg. Geht ein Anspruch über, sagt Abs 5 mit „oder“ nicht eindeutig,
+    welcher Weg gilt: `none`. -/
+def weg (stichtag : Datum) (vereinbarungAufrecht anspruchUebergegangen : Bool) : Option Weg :=
+  match fassung stichtag with
+  | none => none
+  | some _ =>
+      if vereinbarungAufrecht then some .vereinbarung
+      else if anspruchUebergegangen then none
+      else some .verwaltungsweg
+
+theorem weg_faelle :
+    weg ⟨2026, 1, 1⟩ true false = some .vereinbarung ∧ weg ⟨2026, 1, 1⟩ false false = some .verwaltungsweg ∧
+    weg ⟨2026, 1, 1⟩ false true = none ∧ weg ⟨2020, 12, 31⟩ false false = none := by decide
 
 end AustrianLawLean.KtnSHG.Ersatz
