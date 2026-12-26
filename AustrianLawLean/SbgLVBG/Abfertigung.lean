@@ -55,7 +55,7 @@ die Kündigung von Arbeitnehmern mit Anspruch auf Alterspension erlaubt, ist unm
 wenn Frauen diesen Anspruch fünf Jahre früher erwerben. Ob das auch für diese Voraussetzung der Abfertigung gilt, sagt das
 Urteil nicht; Entscheidungen österreichischer Gerichte dazu sind nicht ausgewertet.
 
-**Modell:** Folgt dem Wortlaut: `alterErreicht` meint bei Männern 65 und bei Frauen 60 Jahre. Die ähnlichen
+**Modell:** Folgt dem Wortlaut: Die Altersgrenze in `SbgLVBG.Abfertigung.pensionsfallErfuellt` ist für Männer 65 und für Frauen 60 Jahre. Die ähnlichen
 Voraussetzungen in `AngG.AbfertigungAlt` und `BUAG.Abfertigung` sind ebenso nach dem Wortlaut gerechnet.
 
 ## Lesarten
