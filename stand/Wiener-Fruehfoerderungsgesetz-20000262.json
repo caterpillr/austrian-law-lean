@@ -1,0 +1,37 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000262",
+  "indizes": [
+    "60/20 Jugendschutz und Jugendwohlfahrt, Kindertagesheimwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "WFfG",
+      "gesetzesnummer": "20000262",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40013499",
+      "hash": "sha256:336399cb9179d0f6dccc5dcad5a03dd080f0f27cec9dd5830686d5286132ef92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WrFFG/Besuchspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "WFfG",
+      "gesetzesnummer": "20000262",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40013501",
+      "hash": "sha256:0bb33cb1a01bfc7f89fc140c9388b13344ac5beefb45c476f201daa0ece309c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WrFFG/Besuchspflicht.lean"
+      ]
+    }
+  ]
+}

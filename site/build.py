@@ -1543,7 +1543,7 @@ def api_links(body: str, basis: str, seite: str, eigenes_modul: str = "", import
 
 
 # Markdown-Tabellen, die sortier- und filterbar werden (`web/src/scripts/tabelle.ts`, AGENTS.md 3c): Kopfzeile → Filter je Spalte
-SORTIERBARE_MD_TABELLEN = {("Alter", "Was sich ändert", "Ab wann", "Gesetz und Modell"): ("zahl", "text", "wahl", "text"),
+SORTIERBARE_MD_TABELLEN = {("Alter", "Thema", "Was sich ändert", "Ab wann", "Gesetz und Modell"): ("zahl", "wahl", "text", "wahl", "text"),
                            ("Datei", "Bestimmungen", "Beispiele für Sätze"): ("text", "text", "text"),
                            ("Bereich", "Merkmal", "Offenes Recht", "dieses Projekt"): ("wahl", "text", "text", "text"),
                            ("Land", "Karte und Erlaubnis", "Prüfung", "Alter und Kinder", "Gastkarte", "Gesetz und Modell"): ("text",) * 6,

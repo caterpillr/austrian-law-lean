@@ -5091,6 +5091,7 @@ import AustrianLawLean.WrBO.Querschnitt
 import AustrianLawLean.WrBuG.Ausschank
 import AustrianLawLean.WrBuG.Betrieb
 import AustrianLawLean.WrBuG.Standort
+import AustrianLawLean.WrFFG.Besuchspflicht
 import AustrianLawLean.WrFischG.Aufsicht
 import AustrianLawLean.WrFischG.Fischkarte
 import AustrianLawLean.WrFischG.Pacht
