@@ -137,7 +137,9 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Studienwechsel.lean",
-        "AustrianLawLean/StudFG/Studienwechsel.lean"
+        "AustrianLawLean/StudFG/Studienwechsel.lean",
+        "AustrianLawLean/StudFG/Meldung.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ]
     },
     {

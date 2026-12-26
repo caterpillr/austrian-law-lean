@@ -222,6 +222,7 @@ selbsttest test_uebersicht_draussen.py
 selbsttest test_uebersicht_aufbewahrung.py
 selbsttest test_uebersicht_hunde.py
 selbsttest test_uebersicht_jugendschutz.py
+selbsttest test_uebersicht_meldepflichten.py
 selbsttest test_uebersicht_fristen.py
 selbsttest test_uebersicht_jagd-fischerei.py
 selbsttest test_uebersicht_bestattung.py

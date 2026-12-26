@@ -117,14 +117,12 @@ Höchstdauer selbst und zu § 19 (Fahrt in einen benachbarten Mitgliedstaat) sag
 
 ## Nicht modelliert
 
-* Vollzug, Überwachung, Kontroll- und Krisenpläne (§§ 3 bis 9), Zulassungen und Befähigungsnachweise (§§ 10 bis 13).
-* Besondere Bestimmungen für Transporte nach § 14, tierseuchenrechtliche Mindestanforderungen (§ 15, nur der Strafrahmen nach § 21 Abs 2),
-  zusätzliche Pflichten bei Luft- und Schienentransport (§§ 16, 17), das vorübergehende Beförderungsverbot (§ 20).
-* § 20a Abs 2 bis 4 und 7 (junge Tiere innerbetrieblich und auf Weiden, Ruhezeit bei Jungtieren, Evaluierung, Änderung der Anlage 2) und die
-  Ruhezeit selbst (Anhang I Kapitel V der Verordnung (EG) Nr. 1/2005).
-* Die Strafbarkeit im Ausland (§ 21 Abs 3), § 21 Abs 4, die Widmung der Strafgelder (§ 22) und die Datenverarbeitung (§ 22a).
-* Die Subsidiarität des § 21 Abs 1 (Tat als gerichtlich strafbare Handlung) und die Strafbemessung im Einzelfall; der Strafrahmen ist der
-  Rahmen, nicht die Strafe.
+* In diesem Modul nicht: die Jungtierregeln des § 20a Abs 2 und 3 (`TTG.Jungtiere`), die Tatbestände des § 21 samt § 22
+  (`TTG.Tatbestaende`), Zulassung, Kontrollfolgen, Seuchenschutz, Flug- und Bahntransporte sowie § 20 (`TTG.Pflichten`).
+* § 20a Abs 4 und 7 (Evaluierung, Änderung der Anlage 2) und die Ruhezeit selbst (Anhang I Kapitel V der Verordnung (EG) Nr. 1/2005).
+* Kontrollorgane und Behörden (§§ 3 bis 9, soweit nicht in den genannten Modulen), Lehrgänge und Befähigungsnachweise (§ 12, außer Abs 4 in `TTG.Pflichten`), Schiffe (§ 13) und die
+  Verordnungen nach § 14.
+* Die Datenverarbeitung (§ 22a) und die Strafbemessung im Einzelfall; der Strafrahmen ist der Rahmen, nicht die Strafe.
 -/
 
 -- Modultabelle: §§ 18, 19, 20a, 21 TTG 2007, Anlage 2 | `schlacht_ueber_verlaengerung_nein`, `kaelber_regel_gdw`, `strafklasse_vollstaendig`

@@ -17,7 +17,9 @@
         "AustrianLawLean/Faelle/EinKindKommt.lean",
         "AustrianLawLean/Faelle/Wochenbett.lean",
         "AustrianLawLean/MSchG/Mutterschutz.lean",
-        "AustrianLawLean/MSchG/Schutzfristen.lean"
+        "AustrianLawLean/MSchG/Schutzfristen.lean",
+        "AustrianLawLean/MSchG/Meldungen.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ]
     },
     {
@@ -33,7 +35,8 @@
         "AustrianLawLean/Faelle/EinKindKommt.lean",
         "AustrianLawLean/Faelle/Wochenbett.lean",
         "AustrianLawLean/MSchG/Mutterschutz.lean",
-        "AustrianLawLean/MSchG/Schutzfristen.lean"
+        "AustrianLawLean/MSchG/Schutzfristen.lean",
+        "AustrianLawLean/MSchG/Meldungen.lean"
       ]
     },
     {
@@ -69,7 +72,9 @@
         "AustrianLawLean/MSchG/KarenzSchutz.lean",
         "AustrianLawLean/MSchG/Mutterschutz.lean",
         "AustrianLawLean/MSchG/Schutzfristen.lean",
-        "AustrianLawLean/VKG/Karenz.lean"
+        "AustrianLawLean/VKG/Karenz.lean",
+        "AustrianLawLean/MSchG/Meldungen.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ],
       "historisch": [
         "NOR40057690",
@@ -90,7 +95,9 @@
         "AustrianLawLean/Faelle/EinKindKommt.lean",
         "AustrianLawLean/MSchG/KarenzSchutz.lean",
         "AustrianLawLean/MSchG/Mutterschutz.lean",
-        "AustrianLawLean/VKG/Karenz.lean"
+        "AustrianLawLean/VKG/Karenz.lean",
+        "AustrianLawLean/MSchG/Meldungen.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ],
       "historisch": [
         "NOR40111597"

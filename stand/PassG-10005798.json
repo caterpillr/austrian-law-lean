@@ -70,7 +70,9 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/PassG/Versagung.lean",
-        "AustrianLawLean/Faelle/Reisepaesse.lean"
+        "AustrianLawLean/Faelle/Reisepaesse.lean",
+        "AustrianLawLean/PassG/Meldung.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ],
       "notiz": "nur Abs 1 zitiert"
     },
@@ -127,7 +129,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/PassG/Versagung.lean",
-        "AustrianLawLean/Faelle/Reisepaesse.lean"
+        "AustrianLawLean/Faelle/Reisepaesse.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ]
     },
     {
@@ -172,7 +175,8 @@
       "dateien": [
         "AustrianLawLean/PassG/Versagung.lean",
         "AustrianLawLean/PassG/Ausstellung.lean",
-        "AustrianLawLean/Faelle/Reisepaesse.lean"
+        "AustrianLawLean/Faelle/Reisepaesse.lean",
+        "AustrianLawLean/PassG/Meldung.lean"
       ],
       "notiz": "Abs 1, 2, 5 zitiert"
     }

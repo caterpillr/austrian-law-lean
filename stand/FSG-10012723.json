@@ -100,7 +100,9 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
-        "AustrianLawLean/StVO/Alkohol.lean"
+        "AustrianLawLean/StVO/Alkohol.lean",
+        "AustrianLawLean/FSG/Meldungen.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ]
     },
     {
@@ -335,7 +337,9 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/FSG/Pruefung.lean",
-        "AustrianLawLean/FSG/PruefungAllaussagen.lean"
+        "AustrianLawLean/FSG/PruefungAllaussagen.lean",
+        "AustrianLawLean/FSG/Meldungen.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ],
       "historisch": [
         "NOR40030449",
