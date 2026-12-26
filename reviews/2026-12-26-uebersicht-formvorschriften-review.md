@@ -192,3 +192,74 @@ RIS-Schreibfehler: keine aufgefallen.
 - F28 K4 Signatur im Kopf
 
 Zahl je Klasse: K1 6, K2 13, K3 5, K4 4. **Urteil: nicht reif.**
+
+## Erledigung
+
+Inoffiziell, keine Rechtsauskunft. Bearbeitet von einem KI-Agenten der Maintainer am 26. Dezember 2026. Alle 28 Befunde
+wurden am Normtext geprüft; keiner wurde verworfen.
+
+| Befund | Erledigung |
+|---|---|
+| F1 | Baum fragt zuerst das Alter; Zellen der Testamente mit ‚ab 18‘; Punkt ‚von 14 bis 17 nur mündlich vor einem Notar‘. |
+| F2 | 8 Ob 74/24a (Rz 32 bis 34) und 8 Ob 102/16g im Volltext gelesen; `MRG/Kuendigung`, Kopf der Übersicht, Zelle, Punkt und Paketbericht berichtigt. |
+| F3 | Eigene Zeile Einspruch, mündlich möglich, zwei Wochen (`einspruchFormZulaessig` in `VStG/Strafverfahren`). |
+| F4 | Zeile ‚Beschwerde gegen einen Bescheid‘ mit Vorbehalt für E-Mail und Finanzamt. |
+| F5 | `BAO/Anbringenweg.istEingabe` nimmt Art und Tag; Telefax nie für die Ausnahmen des § 2 Telekopie-Verordnung. |
+| F6 | Eigene Frage ‚als Zeuge‘; `baum_wie_gesetz` prüft jeden Weg, auch den fehlenden Zusatz. |
+| F7 | §§ 85, 86a BAO in beiden Fassungen gelesen; die Zelle gilt ab 2027, der alte Stand steht im Punkt; `stand/` ergänzt. |
+| F8 | Eigene Zeile Klage ohne Anwalt (`Formvorschriften/Protokollanbringen`); §§ 465, 520 ZPO: nicht für Berufung und Rekurs. |
+| F9 | Punkte zu Handzeichen, Vorlesen, losen Blättern (RS0132929) und ausgeschlossenen Zeugen. |
+| F10 | Zelle nennt eigenen Zusatz und Zeugenzusatz. |
+| F11 | Zelle: höchstens acht Jahre. |
+| F12 | Zelle: nach der Probezeit zusätzlich Bestätigung. |
+| F13 | Zeile und Punkt nennen Karenz und Väter (§ 15 MSchG, § 7 VKG). |
+| F14 | Satz zu § 32 VBG. |
+| F15 | Mindestdauer fünf bzw. drei Jahre; ‚Mietrechtsgesetz‘ erklärt, Reichweite nach § 1 MRG. |
+| F16 | Zelle: Papier; elektronisch nur, wenn Sie das wählen. |
+| F17 | Vorbehalte (Frist, Finanzamt) in der Zelle. |
+| F18 | Halbsatz zur behördlichen Genehmigung gestrichen. |
+| F19 | Aufwandersatz richtig beschrieben; Bauträger ‚bis zum Ende der Sicherungspflicht‘. |
+| F20 | Kopf von `Formvorschriften/Uebersicht` benennt die eingesetzten Werte und die frei formulierten Zellentexte. |
+| F21 | Test prüft Antworten der Fragen, Knotentexte in DOT und SVG und den Kurztext; je eine absichtliche Änderung wurde erkannt. |
+| F22 | Liste unten. |
+| F23 | `@key` für nicht umgesetzte Sätze durch `@nicht-modelliert` ersetzt (`ABGB/Erbverzicht`, `BAG/Lehrvertrag`). |
+| F24 | Satz zu § 5b KSchG; Zelle: zuerst bestätigt die Firma. |
+| F25 bis F28 | Online-Knopf neu formuliert; Verein ‚Verfahren beginnt nicht sicher‘ mit Frist; ‚Arbeitsverhältnis‘ und ‚persönlich, inländisch‘ ergänzt; Signatur im Kopf erklärt. |
+
+Zusätzlich aufgenommen: Rücktritt vom Haustürgeschäft, einvernehmliche Scheidung, FlexKapG. Die Tabelle hat jetzt
+44 Zeilen. CORRECTIONS.md: keine Zeile; an den schon veröffentlichten Modulen kamen nur Rechtsprechung, Funktionen und
+`@nicht-modelliert`-Angaben dazu, und kein anderes Modul und keine Frage nannte die E-Mail-Kündigung offen.
+
+### Offenes
+
+* Ob das Telefax ans Finanzamt ab 2027 noch zählt: Die Telekopie-Verordnung steht in Kraft, verweist aber auf einen Satz
+  des § 86a BAO, den es ab 2027 nicht mehr gibt.
+* E-Mail ans Finanzamt ab 2027: nur die FinanzOnline-Verordnung 2027 gelesen, andere Verordnungen nicht.
+* E-Mail und Telefax ans Zivilgericht bleiben offen.
+* Rücktritts-, Beschwerde- und Widerspruchsfristen sind nicht neu modelliert.
+* Kein Vollbau und kein Gate in diesem Lauf; gebaut wurden die geänderten Module und ihre direkten Aufrufer.
+
+### Mutation
+
+| Modul (Definitionen) | gültig | getötet | überlebt | ungültig |
+|---|---|---|---|---|
+| `BAO/Anbringenweg` | 14 | 14 | 0 | 0 |
+| `Formvorschriften/Protokollanbringen` | 1 | 1 | 0 | 0 |
+| `einspruchFormZulaessig` | 1 | 1 | 0 | 0 |
+| `erklaerungsweiseZulaessig` | 1 | 1 | 0 | 0 |
+| `vereinbarungFormgerecht` | 3 | 3 | 0 | 0 |
+| `Formvorschriften/DiagrammTestament` | 30 | 29 | 1 | 10 |
+| `Formvorschriften/Uebersicht` | 580 | 415 | 165 | 66 |
+
+Im Baum überlebt nur die Farbe des Anfangsknotens. Die 165 Überlebenden der Übersicht, je Art mit einem Beispiel:
+
+| Art | Zahl | Beispiel | Warum folgenlos |
+|---|---|---|---|
+| `stufen` | 83 | bei `kauf` wird `.text` zu `.unterschrift` | Nur die schwächste genügende Form steht auf der Seite. |
+| `genuegt`, Vergleich der Stufe | 16 | `formwirkung false (s == .muendlich)` | Ohne Formgebot, oder wo beide Weisen genügen, hängt das Ergebnis nicht an der Form. |
+| `genuegt`, Argumente, Verknüpfung, Zahl | 16 | `erlaubt ⟨true, true, false, false⟩` | Das Argument ändert das Ergebnis der Fachfunktion nicht; bei `heirat` und `klageProtokoll` haben beide Teile denselben Wert. |
+| `folge`, Argumente und Zahl | 32 | `telefonGebunden true false` | Dieselbe Folge. |
+| Hilfswerte (`privaturkunde` 10, `befristet` 4, `anzeige`, `lage`, `trauung`, `wev` je 1) | 18 | `befristet 61` statt `60` | Das Feld entscheidet den verglichenen Punkt nicht. |
+
+`formZelle` und `folgeZelle` haben keine gültigen Mutanten; sie sind durch `zellen_form` und `zellen_folge` wörtlich
+festgehalten.
