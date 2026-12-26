@@ -78,13 +78,14 @@ Leistung bestanden hat und was der Feststellungsbescheid ausweist, sind Eingaben
   § 29 Abs 5 des Statuts.
 * @nicht-modelliert 10008423/p20c/z1: Höhe: der Betrag steht im Feststellungsbescheid, keine eigene Rechnung.
 * @nicht-modelliert 10008423/p20c/z2: Verweis auf die Bezugs- und Anpassungsbestimmungen des GSVG.
+* @nicht-modelliert 10008423/p20d/z1/satz1: Einleitung: Bestehen und Höhe ergeben sich aus dem Feststellungsbescheid (Eingabe).
 * @nicht-modelliert 10008423/p20d/z1/lita: Art der Leistung, aus dem Bescheid.
 * @nicht-modelliert 10008423/p20d/z1/litb: Leistungshöhe aus dem Bescheid.
 * @nicht-modelliert 10008423/p20d/z1/litc: Alter zum Stichtag (Eingabe der Ermittlung).
 * @nicht-modelliert 10008423/p20d/z1/litd: Verminderung laut Bescheid.
 * @nicht-modelliert 10008423/p20d/z1/lite: Veränderung laut Bescheid.
 * @nicht-modelliert 10008423/p20d/z1/litg: Aufwertung nach § 20f.
-* @nicht-modelliert 10008423/p33/abs3/satz2: Anwendung der §§ 119 und 119a Abs 2 GSVG.
+* @nicht-modelliert 10008423/p33/abs3/s1: Anwendung der §§ 119 und 119a Abs 2 GSVG.
 * @nicht-modelliert 10008423/p20f/t1: Aufwertung nach § 30 des Statuts der Wohlfahrtseinrichtungen (nicht im RIS).
 * @nicht-modelliert 10008423/p33/abs1: Inkrafttreten, im Kopf berücksichtigt.
 * @nicht-modelliert 10008423/p33/abs2: Außerkrafttreten des § 20b.

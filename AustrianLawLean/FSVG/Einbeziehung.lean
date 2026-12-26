@@ -433,14 +433,16 @@ example : pvMitUebergang { Pflichtversicherung.musterApotheker with gruppe := .z
     rechtzeitig? Bis zum Ablauf des Beitragsjahres, spätestens aber bis zum Stichtag (§ 113 Abs 2 GSVG): das frühere der
     beiden (Lesart); `none` für andere Jahre als 2013 bis 2015. Der 31. Dezember war in diesen Jahren ein Werktag. Der
     Stichtag ist ein Monatserster und kann auf einen freien Tag fallen; ob er sich dann verschiebt, sagt der Text nicht:
-    bis zu vier Tage danach `offen` (längste Verschiebung über ein Wochenende mit Feiertag).
+    bis zu vier Tage danach `offen` (längste Verschiebung über ein Wochenende mit Feiertag);
+    Stichtage vor 2000 `none` (Tageszählung).
     @key 10008423/p33/abs5 -/
 def antragVorlaeufigRechtzeitig (beitragsjahr : Nat) (antrag : Datum) (stichtag : Option Datum) : Option Wertung :=
   if 2013 ≤ beitragsjahr ∧ beitragsjahr ≤ 2015 then
     let jahresende : Datum := ⟨beitragsjahr, 12, 31⟩
     match stichtag with
     | some s =>
-      if Datum.lt s jahresende then
+      if Datum.lt s ⟨2000, 1, 1⟩ || Datum.lt antrag ⟨2000, 1, 1⟩ then none
+      else if Datum.lt s jahresende then
         if Datum.le antrag s then some .ja
         else if antrag.toTag ≤ s.toTag + 4 then some .offen else some .nein
       else some (Wertung.ofBool (Datum.le antrag jahresende))
