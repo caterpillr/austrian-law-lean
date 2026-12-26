@@ -1811,6 +1811,7 @@ import AustrianLawLean.Fragen.Freiwilligendienst
 import AustrianLawLean.Fragen.Freiwilligenorganisation
 import AustrianLawLean.Fragen.Fremdenpolizei
 import AustrianLawLean.Fragen.FsvgBeitragAllaussagen
+import AustrianLawLean.Fragen.FSVGPensionsfonds
 import AustrianLawLean.Fragen.FuehrerscheinKlassen
 import AustrianLawLean.Fragen.FundUndVerjaehrung
 import AustrianLawLean.Fragen.Garagen
@@ -2227,7 +2228,9 @@ import AustrianLawLean.FSGGV.Zucker
 import AustrianLawLean.FSGPV.Pruefungsfahrzeug
 import AustrianLawLean.FSVG.Beitrag
 import AustrianLawLean.FSVG.BeitragAllaussagen
+import AustrianLawLean.FSVG.Einbeziehung
 import AustrianLawLean.FSVG.Einkauf
+import AustrianLawLean.FSVG.Pensionsfonds
 import AustrianLawLean.FSVG.Pflichtversicherung
 import AustrianLawLean.GBG.AbschreibungZustaendigkeit
 import AustrianLawLean.GBG.Anmerkung
