@@ -58,6 +58,8 @@ Lesarten und Annahmen:
 * § 32: Den Beginn der zwei Wochen nennt das Gesetz nicht; das Modell zählt ab dem Tag der Änderung (Lesart; Gegenlesart: ab
   Kenntnis). Die Regel der Verschiebung ist ein Parameter (`Fristende.Regel`): Für die privatrechtlich gewährten Leistungen (§ 4 Abs 4)
   käme die Zivilregel in Betracht, für den Verwaltungsweg § 33 AVG.
+* Fristen, die in die Unterbrechung vom 22. März bis 30. April 2020 (COVID-19) reichen (§§ 30 Abs 2 und 32), werden nicht gerechnet
+  (`none`): Ob und wie die Unterbrechung auf sie wirkt, ist nicht gelesen.
 * § 29 Abs 5: ‚Mündig‘ und ‚minderjährig‘ sind nach § 21 ABGB das vollendete 14. und das noch nicht vollendete 18. Lebensjahr; das
   Lebensjahr ist mit Beginn des Geburtstags vollendet (Lesart, `Datum.vollendetAmAnfang`).
 
@@ -250,9 +252,13 @@ def bescheidRuhen (stichtag : Datum) (erloschen begehrt : Bool) : Option Beschei
 def bescheidAnpassung (stichtag : Datum) (verlangt : Bool) : Option Bescheidpflicht :=
   if !ab juli2017 stichtag then none else some (if verlangt then .zuErlassen else .nurAufBegehren)
 
+/-- Läuft eine Frist von `von` bis `bis` (rechnerisches Ende) in die Fristenunterbrechung der COVID-19-Gesetze vom 22. März bis 30. April
+    2020? Deren Wirkung ist nicht gerechnet; die Fristfunktionen sagen dann `none`. -/
+def covidBeruehrt (von bis : Datum) : Bool := Datum.le von ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ bis
+
 /-- § 30 Abs 2 Satz 4: Bis wann nach einer Entscheidung ohne Bescheid die Erlassung verlangt werden kann (ein Jahr ab Mitteilung). -/
 def verlangenEnde (mitteilung : Datum) : Option Fristende.Ende :=
-  if !ab juli2017 mitteilung then none
+  if !ab juli2017 mitteilung || covidBeruehrt mitteilung (Datum.plusJahre mitteilung 1) then none
   else some (Fristende.Regel.avg33.ende Fristende.argKalender (Datum.plusJahre mitteilung 1).toTag)
 
 /-- § 31 Abs 1 und 2: Ein Beschwerdeverzicht im Verfahren über die Gewährung ist nie zulässig. -/
@@ -269,7 +275,7 @@ def vorlaeufigZuErbringen (stichtag : Datum) (beschwerdeDesAntragstellers zuerka
 
 /-- § 32: letzter Tag, um eine Änderung vom `aenderung` anzuzeigen: zwei Wochen danach, verschoben nach der Regel `r`. -/
 def anzeigeEnde (r : Fristende.Regel) (aenderung : Datum) : Option Fristende.Ende :=
-  if !ab ⟨2011, 1, 1⟩ aenderung then none
+  if !ab ⟨2011, 1, 1⟩ aenderung || covidBeruehrt aenderung (Datum.ofTag (aenderung.toTag + 14)) then none
   else some (r.ende Fristende.argKalender (aenderung.toTag + 14))
 
 /-- § 32: Ist die Anzeige am `tag` noch rechtzeitig? -/
@@ -355,7 +361,9 @@ theorem anzeige_randtage :
 
 /-- § 30 Abs 2: ein Jahr ab Mitteilung (10. März 2027 → Freitag, 10. März 2028). -/
 theorem verlangen_randtage :
-    verlangenEnde ⟨2027, 3, 10⟩ = some (.am (Datum.toTag ⟨2028, 3, 10⟩)) ∧ verlangenEnde ⟨2017, 6, 30⟩ = none := by
+    verlangenEnde ⟨2027, 3, 10⟩ = some (.am (Datum.toTag ⟨2028, 3, 10⟩)) ∧ verlangenEnde ⟨2017, 6, 30⟩ = none ∧
+    verlangenEnde ⟨2019, 3, 21⟩ ≠ none ∧ verlangenEnde ⟨2019, 3, 22⟩ = none ∧ verlangenEnde ⟨2020, 4, 30⟩ = none ∧
+    verlangenEnde ⟨2020, 5, 1⟩ ≠ none ∧ anzeigeEnde .avg33 ⟨2020, 3, 7⟩ ≠ none ∧ anzeigeEnde .avg33 ⟨2020, 3, 8⟩ = none := by
   decide +kernel
 
 example : organ ⟨2027, 1, 1⟩ .grundleistung false = some .bezirksverwaltungsbehoerde ∧
