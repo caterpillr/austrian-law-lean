@@ -23,8 +23,9 @@ Zitate:
 
 ## Geltungsbeginn
 
-`anspruchRest` nimmt den Tag der Verhinderung und gibt vor dem 1. August 2022 `none`: Bis dahin verlangte Z 1 bei Angehörigen den
-gemeinsamen Haushalt, und Abs 4 kannte die erhöhte Familienbeihilfe nicht (Fassung am 31. Juli 2021 gelesen).
+`anspruchRest` nimmt den Tag der Verhinderung und gibt vor dem 1. August 2022 `none`: Gelesen sind die geltende Fassung (im RIS seit
+1. August 2022) und die am 31. Juli 2021, in der Z 1 bei Angehörigen den gemeinsamen Haushalt verlangte und Abs 4 die erhöhte
+Familienbeihilfe nicht kannte; die Fassung dazwischen ist nicht gelesen.
 
 ## Rechtsprechung
 
@@ -72,6 +73,8 @@ structure Lage where
   tag : Datum
   /-- Grund. -/
   grund : Grund
+  /-- Ist das Kind erkrankt (nicht bloß verunglückt)? Abs 4 nennt nur das erkrankte Kind. -/
+  erkrankt : Bool
   /-- Z 1: naher Angehöriger (Abs 2) oder Person im gemeinsamen Haushalt. -/
   nahestehend : Bool
   /-- Geburtstag des Kindes, sofern es um ein Kind des Abs 1 Z 3 oder Abs 4 geht. -/
@@ -102,10 +105,10 @@ unter 12 Jahren oder mit erhöhter Familienbeihilfe.
 @key 10000420/p50/abs9 -/
 def weitereWocheMoeglich (l : Lage) : Bool :=
   match l.grund, l.kindGeburt with
-  | .pflege, some g => (l.kindImHaushalt || l.eigenesKind) && (juengerAls g l.tag 12 || l.erhoehteBeihilfe)
+  | .pflege, some g => l.erkrankt && (l.kindImHaushalt || l.eigenesKind) && (juengerAls g l.tag 12 || l.erhoehteBeihilfe)
   | _, _ => false
 
-/-- § 50 Abs 1, 3 und 4: noch mögliche Minuten im Kalenderjahr. `wochenMinuten` ist die dienstplanmäßige Wochendienstzeit,
+/-- § 50 Abs 1, 3 und 4: die als Nächstes offenen Minuten im Kalenderjahr (erst die erste Woche, danach die weitere). `wochenMinuten` ist die dienstplanmäßige Wochendienstzeit,
 `verbraucht` die im Jahr schon verbrauchte Pflegefreistellung. Die weitere Woche gibt es erst, wenn die erste verbraucht ist; die
 erste Woche steht dann nicht mehr offen. `none` vor dem 1. August 2022; ohne Grund 0.
 @key 10000420/p50/abs3 -/
@@ -119,7 +122,7 @@ def anspruchRest (l : Lage) (wochenMinuten verbraucht : Nat) : Option Nat :=
 /-- Muster: krankes eigenes Kind im Haushalt, geboren am 1. März 2015, am 2. März 2026. -/
 def musterKind : Lage :=
   { tag := ⟨2026, 3, 2⟩, grund := .pflege, nahestehend := true, kindGeburt := some ⟨2015, 3, 1⟩, kindImHaushalt := true,
-    eigenesKind := true, erhoehteBeihilfe := false }
+    eigenesKind := true, erhoehteBeihilfe := false, erkrankt := true }
 
 /-- Erste Woche, dann die zweite, beim 11-jährigen Kind; ab dem 12. Geburtstag nur mit erhöhter Familienbeihilfe. -/
 theorem zweite_woche :
@@ -131,6 +134,7 @@ theorem zweite_woche :
 
 /-- Ohne nahestehende Person und vor 2022 keine Freistellung bzw. keine Antwort; die Spitalsbegleitung endet mit dem 14. Geburtstag. -/
 theorem gruende :
+    anspruchRest { musterKind with erkrankt := false } 2400 2400 = some 0 ∧
     anspruchRest { musterKind with nahestehend := false } 2400 0 = some 0 ∧
     anspruchRest { musterKind with tag := ⟨2022, 7, 31⟩ } 2400 0 = none ∧
     anspruchRest { musterKind with grund := .begleitung, tag := ⟨2029, 2, 28⟩ } 2400 0 = some 2400 ∧

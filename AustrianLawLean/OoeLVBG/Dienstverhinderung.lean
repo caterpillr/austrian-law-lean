@@ -62,6 +62,8 @@ kein Rechtssatz und keine Entscheidung zu § 29 gefunden.
 
 ## Nicht modelliert
 
+* § 30 Abs 3: Eine Dienstfreistellung zur Kur gilt als krankheitsbedingte Abwesenheit; sie ist hier als Krankheit einzugeben.
+* § 29 Abs 9 Satz 2 (Zusammenrechnung unterbrochener Verhinderungen in der Jahresfrist).
 * Die Nebengebühren und ihr Ruhen (§ 28); welche Bezüge die Leistungen sind (Oö. GG 2001 oder Monatsentgelt).
 * § 29 Abs 4 (Ende mit dem Dienstverhältnis): Die Tage sind solche eines aufrechten Dienstverhältnisses.
 * § 29 Abs 9: die Fortsetzung durch ein befristetes Dienstverhältnis und die Zustellung der Verständigung (Eingabe: der Tag).
@@ -232,10 +234,11 @@ theorem dienstunfall_nie_nichts (l : Lage) (tag : Nat) (h : l.grund = .dienstunf
 example : anspruch { musterKrank with grund := .dienstunfall } 500 ≠ some .nichts :=
   dienstunfall_nie_nichts _ 500 rfl
 
-/-- § 29 Abs 9: die Jahresfrist ab dem Beginn der Verhinderung als früherer und späterer möglicher letzter Tag (Lesarten).
+/-- § 29 Abs 9: die Jahresfrist einer ununterbrochenen Verhinderung ab ihrem Beginn als früherer und späterer möglicher letzter
+Tag (Lesarten). `none`, wenn sie unterbrochen war: Dann rechnet Abs 9 Satz 2 die Zeiten zusammen, was nicht gerechnet ist.
 @key 10000420/p29/abs9 -/
-def jahresfrist (beginn : Datum) : Datum × Datum :=
-  (Datum.vortag (Datum.plusJahre beginn 1), Datum.plusJahre beginn 1)
+def jahresfrist (ununterbrochen : Bool) (beginn : Datum) : Option (Datum × Datum) :=
+  if ununterbrochen then some (Datum.vortag (Datum.plusJahre beginn 1), Datum.plusJahre beginn 1) else none
 
 /-- § 29 Abs 9: letzter Tag des Dienstverhältnisses nach der Verständigung. Erfolgt sie spätestens drei Monate vor dem Fristende,
 bleibt es beim Fristende, sonst sind es drei Monate ab der Verständigung. `none`, wenn die Fortsetzung vereinbart wurde oder der
@@ -255,6 +258,7 @@ theorem ende_bei_spaeter_verstaendigung :
     ende ⟨2027, 3, 1⟩ ⟨2026, 12, 2⟩ false true = none := by decide
 
 /-- Beginn am 2. März 2026: letzter Tag 1. oder 2. März 2027. -/
-theorem jahresfrist_beispiel : jahresfrist ⟨2026, 3, 2⟩ = (⟨2027, 3, 1⟩, ⟨2027, 3, 2⟩) := by decide
+theorem jahresfrist_beispiel :
+    jahresfrist true ⟨2026, 3, 2⟩ = some (⟨2027, 3, 1⟩, ⟨2027, 3, 2⟩) ∧ jahresfrist false ⟨2026, 3, 2⟩ = none := by decide
 
 end AustrianLawLean.OoeLVBG.Dienstverhinderung

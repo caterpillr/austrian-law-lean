@@ -23,8 +23,9 @@ Zitate:
 
 ## Geltungsbeginn
 
-`ersatz` nimmt den Tag des Ausscheidens und gibt vor dem 1. Jänner 2015 `none` (frühere Fassung nicht gelesen). Zu § 59 selbst ist
-keine Übergangsregel gefunden (§§ 79 bis 88 und Art XII gelesen).
+`ersatz` nimmt den Tag des Ausscheidens und gibt vor dem 1. Jänner 2015 `none` (frühere Fassung nicht gelesen). Nach § 80 Abs 6
+ist für Ausbildungen, die vor Ablauf des 30. September 2007 begonnen haben, § 59 in der Fassung LGBl. Nr. 49/2005 weiterhin
+anzuwenden; für sie gibt `ersatz` ebenfalls `none`.
 
 ## Rechtsprechung
 
@@ -96,25 +97,31 @@ example : anteil 600000 40 ≤ anteil 600000 12 := anteil_antiton 600000 12 40 (
 def ueberSchwelle (aufwandCent bezuegeCent schwelleCent : Nat) : Bool := decide (schwelleCent < aufwandCent + bezuegeCent)
 
 /-- § 59 Abs 1 bis 4: Ersatz in Cent. `kostenCent` sind die Ausbildungskosten ohne Bezüge (Abs 5 Z 5), `monate` die vollen
-Kalendermonate nach dem Abschlussmonat (Abs 6 berücksichtigt). `none` vor 2015 und bei einem Sondervertrag (Abs 7, 7a).
+Kalendermonate nach dem Abschlussmonat (Abs 6 berücksichtigt). `none` für Ausbildungen mit Beginn vor dem 1. Oktober 2007 (§ 80 Abs 6), vor 2015 und bei einem
+Sondervertrag (Abs 7, 7a).
 @key 10000420/p59/abs1/satz1
 @key 10000420/p59/abs4
 @key 10000420/p59/abs5/z5 -/
-def ersatz (ausscheiden : Datum) (sondervertrag : Bool) (art : Ende) (befreiung : Befreiung)
+def ersatz (ausbildungsBeginn ausscheiden : Datum) (sondervertrag : Bool) (art : Ende) (befreiung : Befreiung)
     (kostenCent bezuegeCent schwelleCent monate : Nat) : Option Nat :=
-  if Datum.lt ausscheiden ⟨2015, 1, 1⟩ || sondervertrag then none
+  if Datum.lt ausbildungsBeginn ⟨2007, 10, 1⟩ || Datum.lt ausscheiden ⟨2015, 1, 1⟩ || sondervertrag then none
   else if art = .sonstiges || befreiung = .eine then some 0
   else if !ueberSchwelle kostenCent bezuegeCent schwelleCent then some 0
   else some (anteil kostenCent monate)
 
 /-- Kosten 6 000 Euro, Bezüge 5 000 Euro, Schwelle 10 000 Euro: Die Schwelle ist erreicht, ersetzt werden nur die 6 000 Euro. -/
 theorem bezuege_nur_schwelle :
-    ersatz ⟨2026, 6, 30⟩ false .pflichtig .keine 600000 500000 1000000 0 = some 600000 ∧
-    ersatz ⟨2026, 6, 30⟩ false .pflichtig .keine 600000 0 1000000 0 = some 0 ∧
-    ersatz ⟨2026, 6, 30⟩ false .pflichtig .keine 600000 400000 1000000 0 = some 0 ∧
-    ersatz ⟨2026, 6, 30⟩ false .pflichtig .eine 600000 500000 1000000 0 = some 0 ∧
-    ersatz ⟨2026, 6, 30⟩ false .sonstiges .keine 600000 500000 1000000 0 = some 0 ∧
-    ersatz ⟨2026, 6, 30⟩ true .pflichtig .keine 600000 500000 1000000 0 = none ∧
-    ersatz ⟨2014, 12, 31⟩ false .pflichtig .keine 600000 500000 1000000 0 = none := by decide
+    ersatz ⟨2020, 1, 1⟩ ⟨2026, 6, 30⟩ false .pflichtig .keine 600000 500000 1000000 0 = some 600000 ∧
+    ersatz ⟨2020, 1, 1⟩ ⟨2026, 6, 30⟩ false .pflichtig .keine 600000 0 1000000 0 = some 0 ∧
+    ersatz ⟨2020, 1, 1⟩ ⟨2026, 6, 30⟩ false .pflichtig .keine 600000 400000 1000000 0 = some 0 ∧
+    ersatz ⟨2020, 1, 1⟩ ⟨2026, 6, 30⟩ false .pflichtig .eine 600000 500000 1000000 0 = some 0 ∧
+    ersatz ⟨2020, 1, 1⟩ ⟨2026, 6, 30⟩ false .sonstiges .keine 600000 500000 1000000 0 = some 0 ∧
+    ersatz ⟨2020, 1, 1⟩ ⟨2026, 6, 30⟩ true .pflichtig .keine 600000 500000 1000000 0 = none ∧
+    ersatz ⟨2020, 1, 1⟩ ⟨2014, 12, 31⟩ false .pflichtig .keine 600000 500000 1000000 0 = none := by decide
+
+/-- § 80 Abs 6: Beginn am 30. September 2007 altes Recht, am 1. Oktober 2007 geltendes. -/
+theorem uebergang_2007 :
+    ersatz ⟨2007, 9, 30⟩ ⟨2015, 6, 30⟩ false .pflichtig .keine 600000 500000 1000000 0 = none ∧
+    ersatz ⟨2007, 10, 1⟩ ⟨2015, 6, 30⟩ false .pflichtig .keine 600000 500000 1000000 0 = some 600000 := by decide
 
 end AustrianLawLean.OoeLVBG.Ausbildungskosten
