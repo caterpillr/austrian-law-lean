@@ -137,3 +137,7 @@ Nicht gelaufen (Auftrag: kein Gate, kein Vollbau): Gate, Bau der Wurzeldatei und
 | Belegschaft37 | `befugnisseFreiwilliger` | § 39 Abs 5 | „Die den zuständigen freiwilligen Berufsvereinigungen der Arbeitgeber und der Arbeitnehmer eingeräumten Befugnisse kommen nur“ |
 | Belegschaft37 | `gruppe` | § 41 Abs 2 (und 4 weitere Stellen) | „Die Gruppenversammlung der Arbeiter besteht aus den Arbeitnehmern, die der Gruppe der Arbeiter, die“ |
 | Belegschaft37 | `obliegt` | § 42 Abs 1 Satz 1 (und 10 weitere Stellen) | „Der Betriebs(Gruppen)versammlung obliegt:“ |
+
+## Gate
+
+Volles Gate am 26. Dezember 2026 auf `d362f3703`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
