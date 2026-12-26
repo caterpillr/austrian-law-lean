@@ -52,8 +52,14 @@ Lesarten und Annahmen:
   fünfte Werktag nach dem Fälligkeitstag. Der Säumniszuschlag ist ein einmaliger Satz von 4 v. H. (nicht je Jahr).
 * § 21 Abs 8: die vier Wochen enden nach der Regel des § 33 Abs 2 AVG (Parameter `Fristende.Regel`), Beginn mit der Zustellung.
 * § 21 Abs 10: „vor dem Fälligkeitszeitpunkt“: am Fälligkeitstag selbst ist es offen (der Zeitpunkt kann eine Uhrzeit sein).
-* § 40 Abs 10: „die Mehrheit der Stimmen der Anwesenden“: mehr als die Hälfte; Enthaltungen zählen als Nein. Ob die
-  Beschlussfähigkeit: Der Vorsitzende zählt bei der Hälfte mit, weil er nach Abs 3 lit a und Abs 6 selbst Mitglied ist.
+* § 40 Abs 10: „die Mehrheit der Stimmen der Anwesenden“: mehr als die Hälfte; Enthaltungen zählen als Nein. Bei der
+  Beschlussfähigkeit zählt der Vorsitzende bei der Hälfte mit, weil er nach Abs 3 lit a und Abs 6 selbst Mitglied ist. Abgebildet ist
+  die Abstimmung in einer Sitzung, nicht der Umlaufweg (Abs 11).
+* § 40 Abs 3 lit a: Fünfzehn Mitglieder ergeben sich, wenn für Mindestsicherung, Landesfinanzen und Gemeinden drei verschiedene
+  Mitglieder der Landesregierung zuständig sind (Annahme; liegen Angelegenheiten in einer Hand, sind es weniger).
+* § 21 Abs 8 und 10: Gerechnet nach dem AVG zählt der Postlauf nicht in die Frist (§ 33 Abs 3 AVG). Als Tag des Antrags nach Abs 8
+  ist daher der Tag der Übergabe an den Zustelldienst bzw. der elektronischen Versendung zu übergeben, bei persönlicher Abgabe der
+  Tag der Abgabe. Ob das auch für „vor dem Fälligkeitszeitpunkt … einzubringen“ (Abs 10) gilt, ist offen.
 * § 21 Abs 5: `landeskosten` sind die Kosten nach Abs 3 **ohne** die Kosten für Asylberechtigte (Abs 6, eigener Beitrag) und ohne die
   Hilfe nach § 14a (Abs 12, trägt das Land) (Lesart).
 
@@ -135,8 +141,9 @@ def vorschussHoechstens (stichtag : Datum) (erwartet : Nat) : Option Nat :=
 def festsetzungsantragEnde (r : Fristende.Regel) (zustellung : Datum) : Option Fristende.Ende :=
   if !p21gilt zustellung then none else some (r.ende Fristende.argKalender (zustellung.toTag + 28))
 
-/-- § 21 Abs 8: Gilt die Mitteilung als vollstreckbarer Rückstandsausweis? `antrag` ist der Tag eines **schriftlichen** Antrags auf
-    bescheidmäßige Festsetzung (ein mündlicher ist `none`); ein Antrag nach Ablauf der Frist zählt nicht. -/
+/-- § 21 Abs 8: Gilt die Mitteilung als vollstreckbarer Rückstandsausweis? `antrag` ist der Tag, an dem ein **schriftlicher** Antrag auf
+    bescheidmäßige Festsetzung aufgegeben, elektronisch versendet oder persönlich abgegeben wurde (§ 33 Abs 3 AVG: nicht der Tag des
+    Einlangens) (ein mündlicher ist `none`); ein Antrag nach Ablauf der Frist zählt nicht. -/
 def rueckstandsausweis (r : Fristende.Regel) (zustellung : Datum) (antrag : Option Datum) (heute : Datum) : Option Wertung :=
   match festsetzungsantragEnde r zustellung with
   | none => none
@@ -166,7 +173,8 @@ def saeumniszuschlag (faellig heute : Datum) (zahlung : Option Datum) (aushaften
   | some frist => some (if Datum.le (zahlung.getD heute) frist then 0 else aushaftend * 4 / 100)
 
 /-- § 21 Abs 10: Kann Stundung oder Ratenzahlung bewilligt werden? „kann“, wenn der schriftliche, begründete Antrag vor der Fälligkeit
-    eingebracht ist, die wirtschaftlichen Verhältnisse es erfordern und die Einbringlichkeit nicht gefährdet ist. -/
+    eingebracht ist, die wirtschaftlichen Verhältnisse es erfordern und die Einbringlichkeit nicht gefährdet ist. `antrag` ist der Tag
+    der Einbringung; liegen Aufgabe und Einlangen auf verschiedenen Seiten der Fälligkeit, ist offen, welcher zählt. -/
 def stundungMoeglich (antrag faellig : Datum) (schriftlichBegruendet : Bool) (erforderlich gefaehrdet : Wertung) :
     Option Wertung :=
   if !p21gilt antrag then none
@@ -201,15 +209,19 @@ inductive Ergebnis where
   | angenommen
   /-- Kein Beschluss. -/
   | abgelehnt
-  /-- Mehr Stimmen als Anwesende: unmögliche Eingabe. -/
+  /-- Der Beirat ist nicht beschlussfähig (§ 40 Abs 10 Satz 1). -/
+  | nichtBeschlussfaehig
+  /-- Mehr Anwesende als Mitglieder oder mehr Stimmen als Anwesende: unmögliche Eingabe. -/
   | unmoeglich
   deriving DecidableEq, Repr
 
-/-- § 40 Abs 10: `ja` Stimmen unter `anwesend` Anwesenden; alle anderen (Nein, Enthaltung) zählen als Nein. Bei Stimmengleichheit
-    entscheidet, ob der Vorsitzende dafür gestimmt hat. -/
-def abstimmung (stichtag : Datum) (anwesend ja_ : Nat) (vorsitzDafuer : Bool) : Option Ergebnis :=
+/-- § 40 Abs 10: Abstimmung in einer Sitzung mit `ja_` Stimmen unter `anwesend` Anwesenden; alle anderen (Nein, Enthaltung) zählen als
+    Nein. Einen Beschluss gibt es nur im beschlussfähigen Beirat (`beschlussfaehig`). Bei Stimmengleichheit entscheidet, ob der
+    Vorsitzende (oder sein Stellvertreter) dafür gestimmt hat. -/
+def abstimmung (stichtag : Datum) (alleEingeladen vorsitz : Bool) (anwesend ja_ : Nat) (vorsitzDafuer : Bool) : Option Ergebnis :=
   if !Datum.le ⟨2024, 1, 1⟩ stichtag then none
-  else some (if anwesend < ja_ || (vorsitzDafuer && ja_ == 0) then .unmoeglich
+  else some (if beiratsmitglieder < anwesend || anwesend < ja_ || (vorsitzDafuer && (ja_ == 0 || !vorsitz)) then .unmoeglich
+    else if !(alleEingeladen && vorsitz && decide (beiratsmitglieder ≤ 2 * anwesend)) then .nichtBeschlussfaehig
     else if anwesend < 2 * ja_ then .angenommen
     else if 2 * ja_ = anwesend ∧ vorsitzDafuer then .angenommen else .abgelehnt)
 
@@ -320,9 +332,9 @@ theorem beirat_beschlussfaehig_ab_acht (n : Nat) (hn : n ≤ 15) : beschlussfaeh
 
 /-- § 40 Abs 10: Stimmenthaltung gilt als Ablehnung: Bei acht Anwesenden reichen drei Ja gegen null Nein nicht. -/
 theorem enthaltung_zaehlt_als_nein :
-    abstimmung ⟨2027, 1, 1⟩ 8 3 true = some .abgelehnt ∧ abstimmung ⟨2027, 1, 1⟩ 8 4 true = some .angenommen ∧
-    abstimmung ⟨2027, 1, 1⟩ 8 4 false = some .abgelehnt ∧ abstimmung ⟨2027, 1, 1⟩ 8 5 false = some .angenommen ∧
-    abstimmung ⟨2027, 1, 1⟩ 8 9 true = some .unmoeglich ∧ abstimmung ⟨2023, 12, 31⟩ 8 5 true = none := by
+    abstimmung ⟨2027, 1, 1⟩ true true 8 3 true = some .abgelehnt ∧ abstimmung ⟨2027, 1, 1⟩ true true 8 4 true = some .angenommen ∧
+    abstimmung ⟨2027, 1, 1⟩ true true 8 4 false = some .abgelehnt ∧ abstimmung ⟨2027, 1, 1⟩ true true 8 5 false = some .angenommen ∧
+    abstimmung ⟨2027, 1, 1⟩ true true 8 9 true = some .unmoeglich ∧ abstimmung ⟨2023, 12, 31⟩ true true 8 5 true = none := by
   decide
 
 example : gemeindebeitrag ⟨2027, 1, 1⟩ 100000000 20000000 = some 28000000 ∧ gemeindebeitrag ⟨2029, 1, 1⟩ 100 0 = none ∧
@@ -347,7 +359,12 @@ example : beschlussfaehig ⟨2027, 1, 1⟩ true true 8 = some true ∧ beschluss
     beschlussfaehig ⟨2027, 1, 1⟩ false true 15 = some false ∧ beschlussfaehig ⟨2027, 1, 1⟩ true false 15 = some false := by decide
 example : widerrufPflicht ⟨2027, 1, 1⟩ true 3 = some ja ∧ widerrufPflicht ⟨2027, 1, 1⟩ true 2 = some offen ∧
     widerrufPflicht ⟨2027, 1, 1⟩ false 3 = some offen ∧ beschlussfaehig ⟨2027, 1, 1⟩ true true 16 = none ∧
-    abstimmung ⟨2027, 1, 1⟩ 0 0 true = some .unmoeglich ∧
+    abstimmung ⟨2027, 1, 1⟩ true true 0 0 true = some .unmoeglich ∧
+    abstimmung ⟨2027, 1, 1⟩ true true 16 9 true = some .unmoeglich ∧
+    abstimmung ⟨2027, 1, 1⟩ true true 1 1 true = some .nichtBeschlussfaehig ∧
+    abstimmung ⟨2027, 1, 1⟩ true true 7 7 true = some .nichtBeschlussfaehig ∧
+    abstimmung ⟨2027, 1, 1⟩ false true 15 15 true = some .nichtBeschlussfaehig ∧
+    abstimmung ⟨2027, 1, 1⟩ true false 15 15 false = some .nichtBeschlussfaehig ∧
     befristungEingehalten ⟨2027, 1, 1⟩ true = some true ∧ befristungEingehalten ⟨2027, 1, 1⟩ false = some false ∧
     befristungEingehalten ⟨2017, 6, 30⟩ true = none := by decide
 example : loeschungSpaetestens ⟨2027, 3, 1⟩ = ⟨2034, 3, 1⟩ ∧ mussGeloeschtSein ⟨2020, 3, 1⟩ ⟨2027, 3, 1⟩ false = some offen ∧

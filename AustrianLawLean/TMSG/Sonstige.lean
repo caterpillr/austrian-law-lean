@@ -57,7 +57,9 @@ Lesarten und Annahmen:
   beide Werte als `Spanne` zurück und entscheidet nicht (`bestattung_lesarten_verschieden`).
 * § 11 Abs 1 lit a: Die Grenze von 75 v.H. wird auf den Zuschuss eines Monats bezogen (Lesart; die Gegenlesart, die Grenze auf den
   Zuschuss der ganzen zwölf Monate zu beziehen, ergibt weniger, siehe `lohnzuschuss_lesart`).
-* § 24 Abs 1: „bis zur Höhe der Aufwendungen“ ist als Minimum aus Anspruch und Aufwendungen gefasst.
+* § 24 Abs 1: „bis zur Höhe der Aufwendungen“ ist als Minimum aus Anspruch und Aufwendungen gefasst. § 24 Abs 1 erfasst „Ansprüche
+  auf Leistungen nach § 17 Abs. 1“; Leistungen, die nach § 17 Abs 1 Satz 2 davon nicht umfasst sind (Verordnung nach § 15 Abs 2),
+  gehen daher nicht über (Lesart, ab 1. April 2025).
 
 ## Rechtsprechung
 
@@ -230,14 +232,14 @@ def mussVerfolgen (stichtag : Datum) (inVerordnung : Bool) (aussichtslos unzumut
   if !ab ⟨2025, 4, 1⟩ stichtag then none
   else some (if inVerordnung then nein else nicht (oder aussichtslos unzumutbar))
 
-/-- § 17 Abs 2: Vorausleistung. `berechtigtBisDurchsetzung`: Ist die Person bis zur Durchsetzung anspruchsberechtigt?
-    Verneint der Text das nicht, sagt er über den Fall ohne Berechtigung nichts (`offen`). -/
+/-- § 17 Abs 2: Vorausleistung. `berechtigtBisDurchsetzung`: Ist die Person bis zur Durchsetzung anspruchsberechtigt? Wenn ja, ist zu
+    leisten; für den Fall ohne Berechtigung ordnet Abs 2 nichts an (`offen`). -/
 def vorausleistung (stichtag : Datum) (berechtigtBisDurchsetzung : Wertung) : Option Wertung :=
   if !ab ⟨2025, 4, 1⟩ stichtag then none
   else some (if berechtigtBisDurchsetzung = ja then ja else offen)
 
 /-- VwGH Ro 2014/10/0004: Eine Forderung gegen Dritte zählt nur zu den eigenen Mitteln, soweit sie liquide oder rasch liquidierbar ist
-    (dann wird der Anspruch auf Mindestsicherung um `betrag` gekürzt, sonst gar nicht). -/
+    (dann zählt sie mit `betrag` zu den eigenen Mitteln, sonst gar nicht). -/
 def anrechenbareForderung (rasch : Wertung) (betrag : Nat) : Option Nat :=
   match rasch with
   | ja => some betrag
@@ -249,11 +251,12 @@ def anrechenbareForderung (rasch : Wertung) (betrag : Nat) : Option Nat :=
 /-- § 24 Abs 1 und 2: Der Teil eines Anspruchs, der durch die schriftliche Anzeige auf den Träger der Mindestsicherung übergeht.
     `aufwendungen` sind die Aufwendungen im Bezugszeitraum (Beginn bis Beendigung), `einlangen` das Einlangen der Anzeige beim Dritten,
     `tag` der betrachtete Tag. Vor dem Einlangen und ohne Anzeige geht nichts über. Ergibt sich aus § 42 (Vorschriften über die
-    Beziehungen zu den Sozialversicherungsträgern) etwas anderes (`anderesAusParagraph42`), sagt das Modell nichts (`none`). -/
-def uebergang (stichtag : Datum) (anderesAusParagraph42 : Bool) (einlangen : Option Datum) (tag : Datum) (anspruch aufwendungen : Nat) :
+    Beziehungen zu den Sozialversicherungsträgern) etwas anderes (`anderesAusParagraph42`), sagt das Modell nichts (`none`).
+    `inVerordnung`: Die Leistung steht in der Verordnung nach § 15 Abs 2 und ist ab 1. April 2025 nicht umfasst (§ 17 Abs 1 Satz 2). -/
+def uebergang (stichtag : Datum) (anderesAusParagraph42 inVerordnung : Bool) (einlangen : Option Datum) (tag : Datum) (anspruch aufwendungen : Nat) :
     Option Nat :=
   if !ab stammfassung stichtag || anderesAusParagraph42 then none
-  else some (match einlangen with
+  else some (if inVerordnung && ab ⟨2025, 4, 1⟩ stichtag then 0 else match einlangen with
     | none => 0
     | some e => if Datum.le e tag then min anspruch aufwendungen else 0)
 
@@ -315,12 +318,13 @@ theorem lohnzuschuss_nach_zwoelf (l a m : Nat) (hm : 12 < m) : lohnzuschuss ⟨2
   · omega
   · rfl
 
-/-- Die Lesart je Monat unterscheidet sich von der Lesart für alle zwölf Monate: Bei 3 000 Euro Lohnkosten (600 Euro Zuschuss) und
-    1 000 Euro Ausgangsbetrag (Grenze 750) zahlt die Monatslesart in zwölf Monaten 7 200 Euro, die Gesamtlesart höchstens 750. -/
+/-- Nach der Monatslesart zahlen die Monate 1 bis 12 zusammen 7 200 Euro (3 000 Euro Lohnkosten, 1 000 Euro Ausgangsbetrag, Grenze je
+    Monat 750). Die Gegenlesart, die 75 v.H. auf die zwölf Monate zusammen zu beziehen, ergäbe höchstens 750 Euro und ist nicht
+    modelliert. -/
 theorem lohnzuschuss_lesart :
-    lohnzuschuss ⟨2027, 1, 1⟩ 300000 100000 12 = some 60000 ∧ lohnzuschuss ⟨2027, 1, 1⟩ 300000 100000 13 = some 0 ∧
-    min (12 * 60000) (100000 * 75 / 100) = 75000 := by
-  decide
+    ((List.range 12).map (fun m => (lohnzuschuss ⟨2027, 1, 1⟩ 300000 100000 (m + 1)).getD 0)).sum = 720000 ∧
+    100000 * 75 / 100 < 720000 := by
+  decide +kernel
 
 /-- § 11 Abs 2: Die Hilfe zur Arbeit wird nie bejaht, nur verneint oder offen gelassen. -/
 theorem arbeitshilfe_nie_ja (s : Datum) (f w : Wertung) (g p : Bool) : arbeitshilfe s f w g p ≠ some ja := by
@@ -343,8 +347,8 @@ theorem hilfeplan_grenze :
     hilfeplan ⟨2027, 1, 1⟩ 6 offen = some offen := by
   decide
 
-/-- § 17 Abs 1: Außerhalb der Verordnung entfällt die Pflicht genau dann mit „ja“ (es muss nicht verfolgt werden), wenn die
-    Verfolgung offensichtlich aussichtslos oder unzumutbar ist. -/
+/-- § 17 Abs 1: Außerhalb der Verordnung ist die Pflicht zur Verfolgung genau dann verneint (`nein`), wenn die Verfolgung
+    offensichtlich aussichtslos oder unzumutbar ist. -/
 theorem verfolgung_entfaellt_gdw (a u : Wertung) :
     mussVerfolgen ⟨2027, 1, 1⟩ false a u = some nein ↔ a = ja ∨ u = ja := by
   cases a <;> cases u <;> decide
@@ -352,24 +356,27 @@ theorem verfolgung_entfaellt_gdw (a u : Wertung) :
 /-- § 24 Abs 2 (ausgewiesen, entfaltet die Definition): Wann die Anzeige einlangt, ändert den übergehenden Betrag nicht, sobald sie
     eingelangt ist. -/
 theorem uebergang_ab_einlangen (s e1 e2 t : Datum) (a w : Nat) (h1 : Datum.le e1 t = true) (h2 : Datum.le e2 t = true) :
-    uebergang s false (some e1) t a w = uebergang s false (some e2) t a w := by
+    uebergang s false false (some e1) t a w = uebergang s false false (some e2) t a w := by
   unfold uebergang
   simp only [h1, h2]
 
 /-- § 24 Abs 1: Es geht nie mehr über als die Aufwendungen. -/
-theorem uebergang_hoechstens (s t : Datum) (p : Bool) (e : Option Datum) (a w n : Nat) (h : uebergang s p e t a w = some n) : n ≤ w ∧ n ≤ a := by
+theorem uebergang_hoechstens (s t : Datum) (p v : Bool) (e : Option Datum) (a w n : Nat) (h : uebergang s p v e t a w = some n) :
+    n ≤ w ∧ n ≤ a := by
   unfold uebergang at h
   split at h
   · cases h
   · injection h with h
     subst h
-    cases e with
-    | none => exact ⟨Nat.zero_le _, Nat.zero_le _⟩
-    | some e =>
-      dsimp only
-      split
-      · exact ⟨Nat.min_le_right _ _, Nat.min_le_left _ _⟩
-      · exact ⟨Nat.zero_le _, Nat.zero_le _⟩
+    split
+    · exact ⟨Nat.zero_le _, Nat.zero_le _⟩
+    · cases e with
+      | none => exact ⟨Nat.zero_le _, Nat.zero_le _⟩
+      | some e =>
+        dsimp only
+        split
+        · exact ⟨Nat.min_le_right _ _, Nat.min_le_left _ _⟩
+        · exact ⟨Nat.zero_le _, Nat.zero_le _⟩
 
 example : krankenschutz ⟨2027, 1, 1⟩ true true = some .gesetzlicheBeitraege ∧
     krankenschutz ⟨2027, 1, 1⟩ false true = some .freiwilligOderKosten ∧
@@ -404,11 +411,13 @@ example : vorausleistung ⟨2027, 1, 1⟩ ja = some ja ∧ vorausleistung ⟨202
     vorausleistung ⟨2025, 3, 31⟩ ja = none := by decide
 example : anrechenbareForderung ja 50000 = some 50000 ∧ anrechenbareForderung nein 50000 = some 0 ∧
     anrechenbareForderung offen 50000 = none := by decide
-example : uebergang ⟨2027, 1, 1⟩ false (some ⟨2027, 3, 1⟩) ⟨2027, 2, 28⟩ 100000 60000 = some 0 ∧
-    uebergang ⟨2027, 1, 1⟩ false (some ⟨2027, 3, 1⟩) ⟨2027, 3, 1⟩ 100000 60000 = some 60000 ∧
-    uebergang ⟨2027, 1, 1⟩ false none ⟨2027, 3, 1⟩ 100000 60000 = some 0 ∧
-    uebergang ⟨2027, 1, 1⟩ false (some ⟨2027, 3, 1⟩) ⟨2027, 4, 1⟩ 40000 60000 = some 40000 ∧
-    uebergang ⟨2027, 1, 1⟩ true (some ⟨2027, 3, 1⟩) ⟨2027, 4, 1⟩ 40000 60000 = none ∧
-    uebergang ⟨2010, 12, 31⟩ false none ⟨2010, 12, 31⟩ 1 1 = none := by decide
+example : uebergang ⟨2027, 1, 1⟩ false false (some ⟨2027, 3, 1⟩) ⟨2027, 2, 28⟩ 100000 60000 = some 0 ∧
+    uebergang ⟨2027, 1, 1⟩ false false (some ⟨2027, 3, 1⟩) ⟨2027, 3, 1⟩ 100000 60000 = some 60000 ∧
+    uebergang ⟨2027, 1, 1⟩ false false none ⟨2027, 3, 1⟩ 100000 60000 = some 0 ∧
+    uebergang ⟨2027, 1, 1⟩ false false (some ⟨2027, 3, 1⟩) ⟨2027, 4, 1⟩ 40000 60000 = some 40000 ∧
+    uebergang ⟨2027, 1, 1⟩ true false (some ⟨2027, 3, 1⟩) ⟨2027, 4, 1⟩ 40000 60000 = none ∧
+    uebergang ⟨2010, 12, 31⟩ false false none ⟨2010, 12, 31⟩ 1 1 = none ∧
+    uebergang ⟨2027, 1, 1⟩ false true (some ⟨2027, 3, 1⟩) ⟨2027, 4, 1⟩ 40000 60000 = some 0 ∧
+    uebergang ⟨2025, 3, 31⟩ false true (some ⟨2025, 3, 1⟩) ⟨2025, 3, 31⟩ 40000 60000 = some 40000 := by decide
 
 end AustrianLawLean.TMSG.Sonstige

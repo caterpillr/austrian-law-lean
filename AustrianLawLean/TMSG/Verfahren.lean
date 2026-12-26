@@ -51,7 +51,9 @@ Zitate (wörtlich, Auszüge):
 Jede Funktion hat einen `stichtag` (Tag des Antrags, der Änderung oder der Tat) und sagt vor dem Beginn der modellierten Fassung
 `none`. Die früheren Fassungen sind nicht modelliert. Gelesen wurde die Fassung bis 30. Juni 2026 bei §§ 27 und 29a: § 27 Abs 4 nannte
 Rehabilitationsmaßnahmen nach dem Rehabilitationsgesetz statt der Teilhabe nach dem Teilhabegesetz, § 29a gliederte die
-Unterlagen Fremder anders. Die Novelle LGBl. Nr. 38/2026 enthält keine Übergangsbestimmung (`TMSG.Bemessung`, Geltungsbeginn).
+Unterlagen Fremder anders. Auch der geltende § 27 Abs 4 spricht neben
+den „Maßnahmen der Teilhabe“ noch vom „Bezieher von Rehabilitationsmaßnahmen“; das Modell liest darunter die Bezieher der
+Maßnahmen der Teilhabe (Lesart). Die Novelle LGBl. Nr. 38/2026 enthält keine Übergangsbestimmung (`TMSG.Bemessung`, Geltungsbeginn).
 
 Lesarten und Annahmen:
 * § 30 Abs 1 und 2: Die Fristen laufen nach dem AVG (Verwaltungsweg): Monats- und Jahresfristen enden an dem Tag mit derselben Zahl,
@@ -62,6 +64,9 @@ Lesarten und Annahmen:
   käme die Zivilregel in Betracht, für den Verwaltungsweg § 33 AVG.
 * Fristen, die in die Unterbrechung vom 22. März bis 30. April 2020 (COVID-19) reichen (§§ 30 Abs 2 und 32), werden nicht gerechnet
   (`none`): Ob und wie die Unterbrechung auf sie wirkt, ist nicht gelesen.
+* §§ 30 und 32: Wird nach dem AVG gerechnet, zählt der Postlauf nicht in die Frist (§ 33 Abs 3 AVG). Als Tag einer Anzeige oder eines
+  Verlangens ist der Tag der Übergabe an den Zustelldienst bzw. der elektronischen Versendung zu übergeben, bei persönlicher Abgabe
+  der Tag der Abgabe, nicht der Tag des Einlangens.
 * § 29 Abs 5: ‚Mündig‘ und ‚minderjährig‘ sind nach § 21 ABGB das vollendete 14. und das noch nicht vollendete 18. Lebensjahr; das
   Lebensjahr ist mit Beginn des Geburtstags vollendet (Lesart, `Datum.vollendetAmAnfang`).
 
@@ -84,7 +89,6 @@ gelesen. Gelesen:
 
 ## Befunde
 
-* **Ein bei der Gemeinde eingebrachter Antrag zählt mit dem Tag bei der Gemeinde** (`einbringungstag_gemeinde`): § 29 Abs 2.
 * **Die Entscheidungsfrist gilt nur im Verwaltungsweg** (`entscheidungsfrist_nur_verwaltungsweg`): Für die privatrechtlich gewährten
   sonstigen Leistungen (etwa Hilfe zur Arbeit) nennt § 30 Abs 1 keine Frist.
 
@@ -156,7 +160,8 @@ inductive Organ where
   deriving DecidableEq, Repr
 
 /-- § 27 Abs 1, 3 und 4. `teilhabeBezug`: Die Entscheidung betrifft Bezieherinnen und Bezieher von Maßnahmen der Teilhabe (für die Dauer
-    der Gewährung) oder ihre im Haushalt lebenden unterhaltsberechtigten Angehörigen. Abs 4 gilt nur für die Angelegenheiten des Abs 1. -/
+    der Gewährung) oder ihre im Haushalt lebenden unterhaltsberechtigten Angehörigen (der Text sagt hier „Rehabilitationsmaßnahmen“,
+    Lesart im Kopf). Abs 4 gilt nur für die Angelegenheiten des Abs 1. -/
 def organ (stichtag : Datum) (a : Angelegenheit) (teilhabeBezug : Bool) : Option Organ :=
   if !ab juli2026 stichtag then none
   else some (match a with
@@ -229,13 +234,14 @@ def selbstantrag (stichtag geburtsdatum : Datum) (imHaushaltErziehungsberechtigt
     else if Datum.vollendetAmAnfang geburtsdatum stichtag 14 && !imHaushaltErziehungsberechtigter && !obsorgeKJHT
     then .jaImEigenenNamen else .allgemeineVertretung)
 
-/-- § 29a Abs 2 mit § 33 Satz 3: Sind Angaben und Unterlagen (neuerlich) beizubringen? Nein, soweit die Behörde sie aus einer früheren
-    Antragstellung hat; ja, wenn sich die Umstände geändert haben oder die Vorlage ausdrücklich aufgetragen ist. Nachweise, die über
-    standardisierte Abfragen erhoben werden können (`abfragbar`), nimmt § 33 von der Mitwirkung aus; ob das auch einem ausdrücklichen
+/-- § 29a Abs 2 mit § 33 Satz 3: Ist eine Angabe, eine Unterlage oder ein Nachweis (neuerlich) beizubringen? Nein, soweit die Behörde
+    die Information aus einer früheren Antragstellung hat; ja, wenn sich die Umstände geändert haben oder die Vorlage ausdrücklich
+    aufgetragen ist. Nachweise und Unterlagen (`nachweisOderUnterlage`, nicht bloße Angaben), die über standardisierte Abfragen erhoben
+    werden können (`abfragbar`), nimmt § 33 von der Mitwirkung aus; ob das auch einem ausdrücklichen
     Auftrag oder geänderten Umständen vorgeht, ist offen. -/
-def beizubringen (stichtag : Datum) (behoerdeHatSie geaendert aufgetragen abfragbar : Bool) : Option Wertung :=
+def beizubringen (stichtag : Datum) (behoerdeHatSie geaendert aufgetragen nachweisOderUnterlage abfragbar : Bool) : Option Wertung :=
   if !ab juli2026 stichtag then none
-  else some (if abfragbar then (if geaendert || aufgetragen then offen else nein)
+  else some (if nachweisOderUnterlage && abfragbar then (if geaendert || aufgetragen then offen else nein)
     else ofBool (!behoerdeHatSie || geaendert || aufgetragen))
 
 /-! ## §§ 30 und 31: Entscheidung, Bescheid, Beschwerde -/
@@ -283,7 +289,7 @@ def verlangenEnde (mitteilung : Datum) : Option Fristende.Ende :=
   if !ab juli2017 mitteilung || covidBeruehrt mitteilung (Datum.plusJahre mitteilung 1) then none
   else some (Fristende.Regel.avg33.ende Fristende.argKalender (Datum.plusJahre mitteilung 1).toTag)
 
-/-- § 31 Abs 1 und 2: Ein Beschwerdeverzicht im Verfahren über die Gewährung ist nie zulässig. -/
+/-- § 31 Abs 1: Ein Beschwerdeverzicht im Verfahren über die Gewährung ist nie zulässig. -/
 def verzichtWirksam (stichtag : Datum) : Option Bool :=
   if !ab ⟨2014, 1, 1⟩ stichtag then none else some false
 
@@ -302,7 +308,8 @@ def anzeigeEnde (r : Fristende.Regel) (aenderung : Datum) : Option Fristende.End
   if !ab ⟨2011, 1, 1⟩ aenderung || covidBeruehrt aenderung (Datum.ofTag (aenderung.toTag + 14)) then none
   else some (r.ende Fristende.argKalender (aenderung.toTag + 14))
 
-/-- § 32: Ist die Anzeige am `tag` noch rechtzeitig? -/
+/-- § 32: Ist die Anzeige rechtzeitig? `tag` ist der Tag der Aufgabe, der elektronischen Versendung oder der persönlichen Abgabe (§ 33
+    Abs 3 AVG: der Postlauf zählt nicht), nicht der Tag des Einlangens. -/
 def anzeigeRechtzeitig (r : Fristende.Regel) (aenderung tag : Datum) : Option Wertung :=
   (anzeigeEnde r aenderung).map (fun e => e.rechtzeitig tag.toTag)
 
@@ -335,9 +342,11 @@ def tatbestandsmaessig (stichtag : Datum) (t : Tatbild) : Option Bool :=
 /-! ## Sätze -/
 
 /-- § 29 Abs 2 (ausgewiesen, entfaltet die Definition): Ein Antrag bei der zuständigen Gemeinde zählt mit dem Tag bei der Gemeinde. -/
-theorem einbringungstag_gemeinde (s g o o' : Datum) : einbringungstag s (some g) o = einbringungstag s (some g) o' := by
-  unfold einbringungstag
-  rfl
+theorem einbringungstag_gemeinde (s g o : Datum) (h : ab juli2017 s = true) : einbringungstag s (some g) o = some g := by
+  simp [einbringungstag, h]
+
+example : einbringungstag ⟨2027, 1, 1⟩ (some ⟨2027, 1, 4⟩) ⟨2027, 1, 20⟩ = some ⟨2027, 1, 4⟩ :=
+  einbringungstag_gemeinde _ _ _ (by decide)
 
 /-- § 30 Abs 1: Die Dreimonatsfrist gibt es nur für Grundleistungen und die Leistungen nach § 10 und § 14 Abs 3, also im Verwaltungsweg. -/
 theorem entscheidungsfrist_nur_verwaltungsweg (e : Datum) (a : Angelegenheit) (x : Fristende.Ende)
@@ -410,10 +419,12 @@ example : oertlich ⟨2027, 1, 1⟩ false false true true true = some .hauptwohn
     oertlich ⟨2026, 6, 30⟩ false false true true true = none := by decide
 example : einbringungstag ⟨2027, 1, 1⟩ none ⟨2027, 1, 5⟩ = some ⟨2027, 1, 5⟩ ∧
     einbringungstag ⟨2017, 6, 30⟩ none ⟨2017, 6, 30⟩ = none := by decide
-example : beizubringen ⟨2027, 1, 1⟩ true false false false = some nein ∧ beizubringen ⟨2027, 1, 1⟩ false false false false = some ja ∧
-    beizubringen ⟨2027, 1, 1⟩ true true false false = some ja ∧ beizubringen ⟨2027, 1, 1⟩ true false true false = some ja ∧
-    beizubringen ⟨2027, 1, 1⟩ false false false true = some nein ∧ beizubringen ⟨2027, 1, 1⟩ false false true true = some offen ∧
-    beizubringen ⟨2026, 6, 30⟩ true false false false = none := by decide
+example : beizubringen ⟨2027, 1, 1⟩ true false false true false = some nein ∧
+    beizubringen ⟨2027, 1, 1⟩ false false false true false = some ja ∧ beizubringen ⟨2027, 1, 1⟩ true true false true false = some ja ∧
+    beizubringen ⟨2027, 1, 1⟩ true false true true false = some ja ∧ beizubringen ⟨2027, 1, 1⟩ false false false true true = some nein ∧
+    beizubringen ⟨2027, 1, 1⟩ false false true true true = some offen ∧
+    beizubringen ⟨2027, 1, 1⟩ false false false false true = some ja ∧
+    beizubringen ⟨2026, 6, 30⟩ true false false true false = none := by decide
 example : bescheidAntrag ⟨2027, 1, 1⟩ true false false = some .zuErlassen ∧
     bescheidAntrag ⟨2027, 1, 1⟩ true true false = some .nurAufBegehren ∧ bescheidAntrag ⟨2027, 1, 1⟩ false false false = none ∧
     bescheidRuhen ⟨2027, 1, 1⟩ false false = some .nurAufBegehren ∧ bescheidRuhen ⟨2027, 1, 1⟩ true false = some .zuErlassen ∧
