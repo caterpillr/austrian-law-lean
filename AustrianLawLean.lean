@@ -2154,6 +2154,7 @@ import AustrianLawLean.Fragen.SozialhilfeAnsprueche
 import AustrianLawLean.Fragen.SozialhilfeKaernten
 import AustrianLawLean.Fragen.SozialhilfeLaender
 import AustrianLawLean.Fragen.SozialhilfeLaender3
+import AustrianLawLean.Fragen.SozialhilfeNiederoesterreich
 import AustrianLawLean.Fragen.SozialhilfeOberoesterreich
 import AustrianLawLean.Fragen.Sozialversicherung
 import AustrianLawLean.Fragen.Spaltung
@@ -3522,7 +3523,13 @@ import AustrianLawLean.NOeProstG.Verfahren
 import AustrianLawLean.NoeRDG.Beitrag
 import AustrianLawLean.NoeRDG.Rettungsdienst
 import AustrianLawLean.NOeSHAG.Ansprueche
+import AustrianLawLean.NOeSHAG.Berechtigung
+import AustrianLawLean.NOeSHAG.Deckel
+import AustrianLawLean.NOeSHAG.Einsatz
 import AustrianLawLean.NOeSHAG.Ersatz
+import AustrianLawLean.NOeSHAG.Kuerzung
+import AustrianLawLean.NOeSHAG.Leistungen
+import AustrianLawLean.NOeSHAG.Ruhen
 import AustrianLawLean.NOeStrG.Anrainer
 import AustrianLawLean.NOeStrG.Bauabstand
 import AustrianLawLean.NOeStrG.Enteignung
