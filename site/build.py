@@ -360,7 +360,7 @@ THEMA_GESETZ = {
     4: "BSpG ABGB FAGG KSchG VGG PRG VKrG TNG AStG ZivMediatG EO PHG ZaDiG VZKG VersVG KHVG VOEG TKG ECG EKHG EisbBFG MarkSchG NOeFischG OoeFischG BWG ESAEG FMGwG "
        "NOeJagdG OoeJagdG StmkFischG WRG ForstG Naturschutz AWG OoeAWG StmkAWG TirAWG UVPG IGL LMSVG "
        "BgldJagdG StmkJagdG TirJagdG VbgJagdG BgldFischG KtnFischG SbgFischG TirFischG VbgFischG WrFischG SbgJagdG KtnJG WrJagdG BgldBZG KtnBiWG OoeBZG StmkBZG TirBWG VbgBZG",
-    5: "AktG BAO EStG FinStrG FlexKapGG GenG GewO GmbHG IO InvFG KStG KommStG KryptowaehrungsVO UGB UStG UmgrStG SpaltG UmwG WAG KMG BoerseG VAG "
+    5: "AktG BAO EStG FinStrG FlexKapGG GenG GesAusG GewO GmbHG IO InvFG KStG KommStG KryptowaehrungsVO UGB UStG UmgrStG SpaltG UmwG WAG KMG BoerseG VAG "
        "VbVG VerG WiEReG UWG KartG WettbG PSG StiftEG OeZG BVergG LandesVergabe KtnVergRSG SbgVergKG VbgVergNG BgldVergRSG StmkVergRSG GebG NoVAG MinStG NEHG ALSAG LFAbgabe LandesAbg Einfuhr PakStG FlugAbgG VersStG EKEG URG HAG BgldKFBG "
        "ElAbgG ErdgasAbgG KohleAbgG EnAbgVergG EKBSG EKBFG Energieabgaben TabStG AlkStG BierStG TabMG SchaumwStG KfzStG "
        "WrTanzG OoeTanzG StmkTanzG WKG AKG LWKammer WerbeAbgG KatFG DigiStG StabAbgG MinBestG ZuwAbgG VfGG VwGG BVwAbgV KGG PunzG TAeG ZTG FSchStG TourismusAbg GemeindeAbg AbgEO "
@@ -1890,6 +1890,7 @@ FRAGEN_GRUPPE = {
     "EuropawahlWahltag": 7,  # AustrianLawLean/Fragen/EuropawahlWahltag.lean
     "HeimarbeitTarife": 2,  # AustrianLawLean/Fragen/HeimarbeitTarife.lean
     "KleingartenAnlagen": 3,  # AustrianLawLean/Fragen/KleingartenAnlagen.lean
+    "Gesellschafterausschluss": 5,  # AustrianLawLean/Fragen/Gesellschafterausschluss.lean
     "Umgruendung": 5, "Spaltung": 5, "Patientenrechte": 1, "Fremdenpolizei": 7, "Dienstnehmerhaftung": 2, "Unterbringung": 1, "Arzneimittel": 1, "Grundrechte": 7, "Immobiliengesellschaft": 5, "Privatstiftung": 5, "Insolvenz": 5, "Krankenstand": 2, "Miete": 3, "Betriebsrat": 2, "Betriebsratsschutz": 2, "Kuendigungsverfahren": 2, "Betriebsratswahl": 2, "Betriebsvereinbarung": 2, "Sterbeverfuegung": 1, "Gemeindewahl": 7,
     "KleingartenAufkuendigung": 3,  # AustrianLawLean/Fragen/KleingartenAufkuendigung.lean
     "Schifffahrt": 6,  # AustrianLawLean/Fragen/Schifffahrt.lean

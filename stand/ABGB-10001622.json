@@ -3259,7 +3259,8 @@
       "dateien": [
         "AustrianLawLean/ABGB/Verjaehrung.lean",
         "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
-        "AustrianLawLean/Faelle/Geldboerse.lean"
+        "AustrianLawLean/Faelle/Geldboerse.lean",
+        "AustrianLawLean/GesAusG/Abfindung.lean"
       ]
     },
     {
