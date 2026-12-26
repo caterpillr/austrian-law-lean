@@ -1,0 +1,53 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000129",
+  "indizes": [
+    "30 Finanzrecht (F)",
+    "30/10 Abgaben, Gebühren, Beiträge"
+  ],
+  "normen": [
+    {
+      "kurz": "WAOR",
+      "gesetzesnummer": "20000129",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40002470",
+      "hash": "sha256:8412c61733190a69b37d1dc9fdd01316b3c928bff2125ee910d808465468956f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WAOR/Abgabenbeschwerde.lean"
+      ]
+    },
+    {
+      "kurz": "WAOR",
+      "gesetzesnummer": "20000129",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40014884",
+      "hash": "sha256:af07b6528ef36395c520b0489f48ce2f6e4a08be5895ff919b06a7d68a05bc5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WAOR/Abgabenbeschwerde.lean"
+      ]
+    },
+    {
+      "kurz": "WAOR",
+      "gesetzesnummer": "20000129",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40015641",
+      "hash": "sha256:a0562a3ff995190e15d879b96b21eebf96878d780b71a694be19b3d84e93a899",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WAOR/Abgabenbeschwerde.lean",
+        "site/gerichte.md"
+      ]
+    }
+  ]
+}

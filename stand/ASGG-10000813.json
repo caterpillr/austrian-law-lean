@@ -14,7 +14,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/DHG/Arbeitsgericht.lean"
+        "AustrianLawLean/DHG/Arbeitsgericht.lean",
+        "site/gerichte.md"
       ],
       "notiz": "Gerichtsstände in Arbeitsrechtssachen (Z 1 bis 3)"
     },
@@ -40,7 +41,8 @@
       "dokumentnummer": "NOR40279872",
       "dateien": [
         "AustrianLawLean/ASGG/Zustaendigkeit.lean",
-        "AustrianLawLean/DHG/Arbeitsgericht.lean"
+        "AustrianLawLean/DHG/Arbeitsgericht.lean",
+        "site/gerichte.md"
       ],
       "notiz": "geltende Fassung NOR40119934 (ab 1. 8. 2010), neue Fassung ab 1. 1. 2027 NOR40279872; Abs 1 in ASGG/Zustaendigkeit modelliert, gleicher Wortlaut in beiden (Abgleich 26. 12. 2026)",
       "bekannt": [
@@ -60,7 +62,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/ZPO/Fristberechnung125.lean"
+        "AustrianLawLean/ZPO/Fristberechnung125.lean",
+        "site/gerichte.md"
       ],
       "notiz": "nur Abs 4 (§ 222 ZPO nicht anzuwenden) als Grenze genannt"
     },
@@ -87,7 +90,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/ASGG/Zustaendigkeit.lean"
+        "AustrianLawLean/ASGG/Zustaendigkeit.lean",
+        "site/gerichte.md"
       ]
     },
     {
@@ -97,6 +101,32 @@
       "nummer": "65",
       "dokumentnummer": "NOR40257215",
       "hash": "sha256:fce7a419086025a1f56f064e88c5555e12fd83d419c926815b3676d20a936ab9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.md"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40150743",
+      "hash": "sha256:de5d9dbaa264c26b9e4dc370eeb96e6c05622550a7f94911ad9ba5e91a460478",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.md"
+      ]
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40214643",
+      "hash": "sha256:21142adb6cbffd0c88461a0d3fd61b00cd3ec11b90dd624359b80d44f80d91ca",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [

@@ -184,3 +184,29 @@ Zu viel oder doppelt: Die beiden Firmenzeilen wiederholen die Geldzeilen samt Zu
 | K3-1 | Test nur an `tabelle_werte` gebunden |
 | K3-2 | Modulwerte, Docstrings und Mutationsbeleg lückenhaft |
 | K4-1 | Amtssprache, Satzname doppelt, Antwort verkürzt |
+
+## Erledigung
+
+| Nr. | Erledigung |
+|---|---|
+| K1-1 | Landes- und Oberlandesgerichte ohne Link (außer Arbeits- und Sozialgericht Wien), Satz darüber berichtigt, Stand zur Strafvollzugs-Sprengelverordnung entfernt. |
+| K1-2 | Neues Modul `WAOR/Abgabenbeschwerde`; Zeilen Verkehrsstrafe, Gemeindebescheid, Steuerbescheid und die Frage nennen für Wien das Bundesfinanzgericht. |
+| K1-3 | Kinderbetreuungsgeld, Familienzeitbonus und Insolvenz-Entgelt in Zeile und Baum; Arbeitslosengeld als eigene Zeile (Bundesverwaltungsgericht). |
+| K1-4 | Beide Strafzeilen berichtigt, Taten des § 31 Abs 3 StPO im Punkt darunter. |
+| K1-5 | Verlassenschaftsverfahren und Wohnungseigentum eingegrenzt; Pflichtteil und Geldforderungen gehen nach dem Wert. |
+| K1-6 | Baum neu: Grenze und Besitzstörung zum Bezirksgericht, Amtshaftung zum Landesgericht, der Betrag zuletzt. |
+| K2-1 | Abschnitt „Achtung, Fristen“. § 39 Abs 4 ASGG (§ 222 ZPO gilt nicht) steht nicht auf der Seite, weil die Liste nur Klage- und Rechtsmittelfristen nennt. |
+| K2-2 | Abschnitt „Wo gebe ich die Beschwerde ab?“. |
+| K2-3 | Abschnitt „Falsches Gericht und Anwalt“. |
+| K2-4 | Art III BGBl I 2003/91 verlinkt, drei Wege genannt. |
+| K2-5 | Zwei Zeilen: gerade Linie (außer Streit) und Partner. |
+| K2-6 | Streit „aus der Ehe oder Partnerschaft selbst“, eingetragene Partnerschaft ergänzt. |
+| K2-7 | „im Firmenbuch eingetragen“ in Zeile, Zusätzen, Baum und Frage; eine statt zwei Firmenzeilen. |
+| K2-8 | „gesetzliche“ in Zeile und Baum. |
+| K2-9 | Baum beginnt mit dem Schreiben der Behörde; Gemeindeberufung in der Zeile. |
+| K2-10 | Nicht zugeordnet (kein RIS-Text gefunden); die Seite sagt das und nennt die Gerichtssuche. |
+| K3-1 | Test bindet Sätze, Fragen samt Text, Knoten und Kanten in DOT und SVG; die vier Änderungen werden rot. |
+| K3-2 | Unterhalt der Kinder über `ausserStreit`; `sozialZustaendig` wählt aus `Orte` die für die Sache maßgebende Liste; `oertlich_arbeit` und `oertlich_straf` beweisen alle genannten Fälle; keine stillen Ersatzzweige; Mutation neu (siehe Paketbericht). |
+| K4-1 | „allgemeinen Gerichtsstand“ in den Zellen ersetzt, Satz heißt `gericht_ausnahmen`, Antwort ergänzt. |
+
+Offen: Zuordnung der Bezirksgerichte zu Landesgerichten; Vorschriften, die Landes- und Oberlandesgerichte einrichten. Keine Änderung an einem veröffentlichten Ergebnis. Mutation: `WAOR` 18 von 18, `ASGG/Zustaendigkeit` 4 von 4, `Gerichte/Diagramm` 20 von 22, `Gerichte/Uebersicht` 120 von 201; die Überlebenden sind nach Durchsicht gleichwertig (Liste im Paketbericht).

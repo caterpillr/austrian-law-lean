@@ -1183,7 +1183,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ABGB/Nachbarrecht.lean"
+        "AustrianLawLean/ABGB/Nachbarrecht.lean",
+        "site/gerichte.md"
       ]
     },
     {
@@ -17382,7 +17383,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/ABGB/NovellenartikelUebergang.lean"
+        "AustrianLawLean/ABGB/NovellenartikelUebergang.lean",
+        "site/gerichte.md"
       ],
       "notiz": "Art. III (BGBl. I Nr. 91/2003), Z 1 bis 4 modelliert; Hash von Hand aus der Gesamtfassung (die Artikelnummer ist dort nicht eindeutig, `--hash-nachtragen` und `--hash-pruefen` finden den Artikel nicht)"
     },

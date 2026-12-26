@@ -1,18 +1,22 @@
 import AustrianLawLean.Gerichte.Uebersicht
 import AustrianLawLean.Grundlagen.DiagrammLinks
+import AustrianLawLean.VwGVG.Vorverfahren
 
 /-!
-# Zu welchem Gericht muss ich? Ein Entscheidungsbaum
+# Wohin wende ich mich? Ein Entscheidungsbaum
 
-Der Baum stellt die häufigen Fragen hintereinander: Arbeit oder Sozialversicherungsleistung, Streit mit einer Behörde, Familie oder Nachlass, Miete oder Wohnungseigentum,
-und zuletzt der Betrag. Die Arbeit und Sozialversicherung stehen zuerst, weil auch gegen den Bescheid einer Pensionsversicherung das Arbeits- und Sozialgericht zuständig ist und nicht das Verwaltungsgericht.
-Beamtinnen und Beamte streiten mit ihrem Dienstgeber vor der Behörde und dem Verwaltungsgericht. Er rechnet nichts neu: Die Endpunkte stimmen mit den Werten der Funktionen in `Gerichte.Uebersicht` überein (`endknoten_wert`). Er
-zeigt nur die erste Instanz, nicht das Gericht am Ort, und deckt Strafsachen nicht ab.
+Der Baum stellt höchstens sieben Fragen hintereinander: Schreiben einer Behörde, gesetzliche Sozialversicherung, Arbeit, Schaden durch eine Behörde, Familie oder Verlassenschaft,
+Miete oder Grenze oder Besitzstörung und zuletzt den Betrag. Er rechnet nichts neu: Jeder Weg endet bei den Gerichten, die die Funktionen in `Gerichte.Uebersicht` nennen (`gericht_weg_pruefung`). Er
+zeigt nur die erste Stelle, nicht das Gericht am Ort, und deckt Strafsachen, Register und Insolvenz nicht ab.
+
+**Befund** (`behoerde_zuerst`): Wer ein Schreiben einer Behörde bekommen hat (nicht der Sozialversicherung), geht zuerst zur Behörde, nicht zum Gericht.
+
+**Befund** (`gericht_weg_pruefung`): Jeder Weg führt zu den Gerichten, die die Funktionen nennen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Entscheidungsbaum ‚Zu welchem Gericht muss ich?‘ (erste Instanz) | `weg_ende`, `weg_folgt_kanten`, `endknoten_wert`, `endknoten_erreichbar`, `sozial_vor_behoerde`
+-- Modultabelle: Entscheidungsbaum ‚Wohin wende ich mich?‘ (erste Stelle) | `gericht_weg_pruefung`, `behoerde_zuerst`, `gericht_weg_folgt_kanten`, `endknoten_wert`, `gericht_endknoten_erreichbar`
 
 namespace AustrianLawLean.Gerichte.Diagramm
 
@@ -25,69 +29,105 @@ private def kn (id beschriftung : String) (art : Knotenart) (modul decl : Lean.N
 private def k (von nach beschriftung : String) : Kante := { von := von, nach := nach, beschriftung := beschriftung }
 
 def gerichtDiagramm : Diagramm where
-  titel := "Zu welchem Gericht muss ich? (erste Instanz)"
+  titel := "Wohin wende ich mich zuerst?"
   richtung := .obenUnten
   knoten :=
     [ kn "start" "Ihr Anliegen" .anfang `AustrianLawLean.Gerichte.Uebersicht ``tabelle "",
-      kn "qarbeit" "Streit mit dem Arbeitgeber\n(nicht als Beamtin oder Beamter),\noder Pension, Pflegegeld,\nKranken- oder Unfallleistung?" .zwischen `AustrianLawLean.ASGG.Zustaendigkeit ``ASGG.Zustaendigkeit.ersteInstanz "NOR12014409",
-      kn "qbehoerde" "Beschwerde gegen den\nBescheid einer Behörde?" .zwischen `AustrianLawLean.BVG.Verwaltungsgerichtszustaendigkeit ``BVG.Verwaltungsgerichtszustaendigkeit.verwaltungsgericht "NOR40260257",
-      kn "qfamilie" "Ehe, Kinder, Unterhalt,\nErwachsenenvertretung\noder Nachlass?" .zwischen `AustrianLawLean.JN.Zustaendigkeit ``JN.Zustaendigkeit.sachlichZustaendig "NOR40229287",
-      kn "qmiete" "Miete oder\nWohnungseigentum?" .zwischen `AustrianLawLean.JN.Zustaendigkeit ``JN.Zustaendigkeit.sachlichZustaendig "NOR40229287",
+      kn "qbehoerde" "Bescheid oder Strafe von\neiner Behörde (nicht\nSozialversicherung)?" .zwischen `AustrianLawLean.VwGVG.Vorverfahren ``VwGVG.Vorverfahren.einbringungBisVorlage "NOR40147925",
+      kn "qsozial" "Gesetzliche Pension, Pflege-,\nKranken-, Unfallversicherung\noder Kinderbetreuungsgeld?" .zwischen `AustrianLawLean.ASGG.Zustaendigkeit ``ASGG.Zustaendigkeit.sozialZustaendig "NOR40119934",
+      kn "qarbeit" "Streit aus der Arbeit\n(nicht als Beamtin\noder Beamter)?" .zwischen `AustrianLawLean.ASGG.Zustaendigkeit ``ASGG.Zustaendigkeit.ersteInstanz "NOR12014409",
+      kn "qschaden" "Schaden durch eine\nBehörde?" .zwischen `AustrianLawLean.AHG.Haftung ``AHG.Haftung.zustaendig "NOR12014359",
+      kn "qfamilie" "Ehe, Partnerschaft, Kinder,\nUnterhalt, Vertretung oder\nVerlassenschaftsverfahren?" .zwischen `AustrianLawLean.JN.Zustaendigkeit ``JN.Zustaendigkeit.sachlichZustaendig "NOR40229287",
+      kn "qmiete" "Miete, Grenze, Besitzstörung\noder Beschlüsse im\nWohnungseigentum?" .zwischen `AustrianLawLean.JN.Zustaendigkeit ``JN.Zustaendigkeit.sachlichZustaendig "NOR40229287",
       kn "qbetrag" "Streitwert über\n15 000 Euro?" .zwischen `AustrianLawLean.JN.Zustaendigkeit ``JN.Zustaendigkeit.sachlichZustaendig "NOR40229287",
-      kn "verwaltung" "Verwaltungsgericht\n(Land oder Bund)" .erfuellt `AustrianLawLean.BVG.Verwaltungsgerichtszustaendigkeit ``BVG.Verwaltungsgerichtszustaendigkeit.verwaltungsgericht "NOR40260257",
-      kn "bgFamilie" "Bezirksgericht" .erfuellt `AustrianLawLean.JN.Verlassenschaftszustaendigkeit ``JN.Verlassenschaftszustaendigkeit.sachlichAusserStreit "",
+      kn "behoerde" "Zuerst zur Behörde:\nRechtsmittelbelehrung lesen" .erfuellt `AustrianLawLean.VwGVG.Vorverfahren ``VwGVG.Vorverfahren.einbringungBisVorlage "NOR40147925",
       kn "lgArbeit" "Landesgericht\n(in Wien: Arbeits- und\nSozialgericht)" .erfuellt `AustrianLawLean.ASGG.Zustaendigkeit ``ASGG.Zustaendigkeit.ersteInstanz "NOR12014409",
+      kn "lgSchaden" "Landesgericht" .erfuellt `AustrianLawLean.AHG.Haftung ``AHG.Haftung.zustaendig "NOR12014359",
+      kn "bgFamilie" "Bezirksgericht" .erfuellt `AustrianLawLean.JN.Verlassenschaftszustaendigkeit ``JN.Verlassenschaftszustaendigkeit.sachlichAusserStreit "",
       kn "bgMiete" "Bezirksgericht" .erfuellt `AustrianLawLean.JN.Zustaendigkeit ``JN.Zustaendigkeit.sachlichZustaendig "NOR40229287",
-      kn "lg" "Landesgericht\n(Klage gegen Firma in Wien:\nHandelsgericht)" .erfuellt `AustrianLawLean.JN.Zustaendigkeit ``JN.Zustaendigkeit.sachlichZustaendig "NOR40229287",
-      kn "bg" "Bezirksgericht\n(Klage gegen Firma in Wien:\nBezirksgericht für Handelssachen)" .erfuellt `AustrianLawLean.JN.Zustaendigkeit ``JN.Zustaendigkeit.sachlichZustaendig "NOR40229287" ]
+      kn "lg" "Landesgericht\n(eingetragene Firma in Wien:\nHandelsgericht)" .erfuellt `AustrianLawLean.JN.Zustaendigkeit ``JN.Zustaendigkeit.sachlichZustaendig "NOR40229287",
+      kn "bg" "Bezirksgericht\n(eingetragene Firma in Wien:\nBG für Handelssachen)" .erfuellt `AustrianLawLean.JN.Zustaendigkeit ``JN.Zustaendigkeit.sachlichZustaendig "NOR40229287" ]
   kanten :=
-    [ k "start" "qarbeit" "",
-      k "qarbeit" "lgArbeit" "ja", k "qarbeit" "qbehoerde" "nein",
-      k "qbehoerde" "verwaltung" "ja", k "qbehoerde" "qfamilie" "nein",
+    [ k "start" "qbehoerde" "",
+      k "qbehoerde" "behoerde" "ja", k "qbehoerde" "qsozial" "nein",
+      k "qsozial" "lgArbeit" "ja", k "qsozial" "qarbeit" "nein",
+      k "qarbeit" "lgArbeit" "ja", k "qarbeit" "qschaden" "nein",
+      k "qschaden" "lgSchaden" "ja", k "qschaden" "qfamilie" "nein",
       k "qfamilie" "bgFamilie" "ja", k "qfamilie" "qmiete" "nein",
       k "qmiete" "bgMiete" "ja", k "qmiete" "qbetrag" "nein",
       k "qbetrag" "lg" "ja", k "qbetrag" "bg" "nein" ]
 
 /-- Die Antworten auf die Fragen des Baums. -/
 structure Anliegen where
-  bescheid : Bool
-  familieOderNachlass : Bool
-  arbeitOderSozial : Bool
-  mieteOderWohnungseigentum : Bool
+  behoerdenschreiben : Bool
+  sozialversicherung : Bool
+  arbeit : Bool
+  schadenDurchBehoerde : Bool
+  familieOderVerlassenschaft : Bool
+  mieteGrenzeWohnung : Bool
   streitwert : Nat
 
 /-- Der Weg durch den Baum; der Betrag ist in Cent. -/
 def weg (a : Anliegen) : List String :=
-  if a.arbeitOderSozial then ["start", "qarbeit", "lgArbeit"]
-  else if a.bescheid then ["start", "qarbeit", "qbehoerde", "verwaltung"]
-  else if a.familieOderNachlass then ["start", "qarbeit", "qbehoerde", "qfamilie", "bgFamilie"]
-  else if a.mieteOderWohnungseigentum then ["start", "qarbeit", "qbehoerde", "qfamilie", "qmiete", "bgMiete"]
-  else ["start", "qarbeit", "qbehoerde", "qfamilie", "qmiete", "qbetrag",
+  if a.behoerdenschreiben then ["start", "qbehoerde", "behoerde"]
+  else if a.sozialversicherung then ["start", "qbehoerde", "qsozial", "lgArbeit"]
+  else if a.arbeit then ["start", "qbehoerde", "qsozial", "qarbeit", "lgArbeit"]
+  else if a.schadenDurchBehoerde then ["start", "qbehoerde", "qsozial", "qarbeit", "qschaden", "lgSchaden"]
+  else if a.familieOderVerlassenschaft then ["start", "qbehoerde", "qsozial", "qarbeit", "qschaden", "qfamilie", "bgFamilie"]
+  else if a.mieteGrenzeWohnung then ["start", "qbehoerde", "qsozial", "qarbeit", "qschaden", "qfamilie", "qmiete", "bgMiete"]
+  else ["start", "qbehoerde", "qsozial", "qarbeit", "qschaden", "qfamilie", "qmiete", "qbetrag",
     if zivil none a.streitwert = .lg then "lg" else "bg"]
 
-/-- **Der Betrag entscheidet nur zuletzt:** ohne die anderen Antworten führt ein Betrag bis 15 000 Euro zum Bezirksgericht, darüber zum Landesgericht. -/
-theorem weg_ende (w : Nat) :
-    (weg ⟨false, false, false, false, w⟩).getLast? = some (if w ≤ 1500000 then "bg" else "lg") := by
-  by_cases h : w ≤ 1500000 <;>
-    simp [weg, zivil, ofArt, JN.Zustaendigkeit.sachlichZustaendig, JN.Zustaendigkeit.grenzeBezirksgericht, h]
+/-- Die Gerichte, die ein Endknoten nennt; `behoerde` nennt keines. -/
+def knotenGerichte : String → List Stelle
+  | "lgArbeit" => [.lg, .asg]
+  | "lgSchaden" => [.lg]
+  | "bgFamilie" => [.bg]
+  | "bgMiete" => [.bg]
+  | "lg" => [.lg]
+  | "bg" => [.bg]
+  | _ => []
 
-/-- **Die Endpunkte sind die Werte der Funktionen:** Familie und Nachlass im Bezirksgericht (Ehe, Unterhalt mit und ohne Betrag, Außerstreit), Miete und
-    Wohnungseigentum im Bezirksgericht, Arbeit und Sozialversicherung im Landesgericht, in Wien im Arbeits- und Sozialgericht. -/
+/-- Die Gerichte, die die Fachfunktionen für das Anliegen nennen (dieselbe Rangfolge wie im Baum). -/
+def erwartet (a : Anliegen) : List Stelle :=
+  if a.behoerdenschreiben then []
+  else if a.sozialversicherung || a.arbeit then [arbeit false, arbeit true]
+  else if a.schadenDurchBehoerde then (amtshaftung 7).toList
+  else if a.familieOderVerlassenschaft then [ausserStreit]
+  else if a.mieteGrenzeWohnung then [zivil (some .bestand) a.streitwert]
+  else [zivil none a.streitwert]
+
+/-- **Jeder Weg gegen die Fachfunktion:** Der letzte Knoten nennt genau die Gerichte, die die Funktionen nennen. -/
+theorem gericht_weg_pruefung (a : Anliegen) : knotenGerichte ((weg a).getLast?.getD "") = erwartet a := by
+  obtain ⟨b, s, ar, sch, f, m, w⟩ := a
+  by_cases h : w ≤ 1500000 <;> cases b <;> cases s <;> cases ar <;> cases sch <;> cases f <;> cases m <;>
+    simp [weg, erwartet, knotenGerichte, zivil, ofArt, ausserStreit, arbeit, amtshaftung, AHG.Haftung.zustaendig,
+      ASGG.Zustaendigkeit.ersteInstanz, JN.Verlassenschaftszustaendigkeit.sachlichAusserStreit,
+      JN.Zustaendigkeit.sachlichZustaendig, JN.Zustaendigkeit.grenzeBezirksgericht, h]
+
+/-- **Zuerst die Behörde:** Mit einem Schreiben einer Behörde endet der Weg bei ihr, was auch sonst gilt. -/
+theorem behoerde_zuerst (a : Anliegen) (h : a.behoerdenschreiben = true) : (weg a).getLast? = some "behoerde" := by
+  simp [weg, h]
+
+/-- **Endpunkte:** Familie und Verlassenschaft (Ehe, Unterhalt, außer Streit), Miete, Grenze, Besitzstörung und Wohnungseigentum im
+    Bezirksgericht, Arbeit und Sozialversicherung im Landesgericht (in Wien Arbeits- und Sozialgericht), Amtshaftung im Landesgericht. -/
 theorem endknoten_wert :
     ausserStreit = .bg ∧ zivil (some .ehesache) 100000000 = .bg ∧ zivil (some .unterhalt) 100000000 = .bg ∧
-    zivil (some .bestand) 100000000 = .bg ∧ wegGericht = .bg ∧ arbeit false = .lg ∧ arbeit true = .asg := by
+    zivil (some .bestand) 100000000 = .bg ∧ zivil (some .grenzen) 100000000 = .bg ∧ zivil (some .besitzstoerung) 100000000 = .bg ∧
+    wegGericht true = some .bg ∧ arbeit false = .lg ∧ arbeit true = .asg ∧ amtshaftung 7 = some .lg := by
   decide
 
-/-- Alle sechs Endpunkte sind erreichbar. -/
-theorem endknoten_erreichbar :
-    ([ (⟨true, false, false, false, 0⟩ : Anliegen), ⟨false, true, false, false, 0⟩, ⟨false, false, true, false, 0⟩,
-       ⟨false, false, false, true, 0⟩, ⟨false, false, false, false, 1500001⟩, ⟨false, false, false, false, 1500000⟩ ].map
-      (fun a => (weg a).getLast?)) =
-    [some "verwaltung", some "bgFamilie", some "lgArbeit", some "bgMiete", some "lg", some "bg"] := by
+/-- Alle sieben Endpunkte sind erreichbar. -/
+theorem gericht_endknoten_erreichbar :
+    ([ (⟨true, false, false, false, false, false, 0⟩ : Anliegen), ⟨false, true, false, false, false, false, 0⟩,
+       ⟨false, false, false, true, false, false, 0⟩, ⟨false, false, false, false, true, false, 0⟩,
+       ⟨false, false, false, false, false, true, 0⟩, ⟨false, false, false, false, false, false, 1500001⟩,
+       ⟨false, false, false, false, false, false, 1500000⟩ ].map (fun a => (weg a).getLast?)) =
+    [some "behoerde", some "lgArbeit", some "lgSchaden", some "bgFamilie", some "bgMiete", some "lg", some "bg"] := by
   decide +kernel
 
 /-- **Jeder Weg beginnt am Start und folgt den Kanten.** -/
-theorem weg_folgt_kanten (a : Anliegen) :
+theorem gericht_weg_folgt_kanten (a : Anliegen) :
     (weg a).head? = some "start" ∧ folgtKanten gerichtDiagramm (weg a) = true := by
   unfold weg
   split
@@ -98,11 +138,11 @@ theorem weg_folgt_kanten (a : Anliegen) :
   · decide +kernel
   split
   · decide +kernel
+  split
+  · decide +kernel
+  split
+  · decide +kernel
   split <;> decide +kernel
-
-/-- **Sozialversicherung geht der Behörde vor:** Auch wer gegen den Bescheid einer Pensionsversicherung vorgeht, kommt zum Arbeits- und Sozialgericht. -/
-theorem sozial_vor_behoerde (a : Anliegen) (h : a.arbeitOderSozial = true) : (weg a).getLast? = some "lgArbeit" := by
-  simp [weg, h]
 
 theorem gericht_verlinkt : alleKnotenVerlinkt gerichtDiagramm = true := by decide +kernel
 

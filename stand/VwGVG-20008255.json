@@ -18,7 +18,8 @@
         "AustrianLawLean/Faelle/Informationsbegehren.lean",
         "AustrianLawLean/Faelle/Strafverfuegung.lean",
         "AustrianLawLean/VwGVG/Beschwerde.lean",
-        "AustrianLawLean/ZustG/OeffentlicheBekanntmachung.lean"
+        "AustrianLawLean/ZustG/OeffentlicheBekanntmachung.lean",
+        "site/gerichte.md"
       ]
     },
     {
@@ -234,7 +235,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/VwGVG/Vorverfahren.lean"
+        "AustrianLawLean/VwGVG/Vorverfahren.lean",
+        "site/gerichte.md"
       ]
     },
     {

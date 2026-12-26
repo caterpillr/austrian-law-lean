@@ -808,135 +808,97 @@
   {
    "land": "Burgenland",
    "art": "LG",
-   "name": "Landesgericht Eisenstadt",
-   "nor": "NOR40210992",
-   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2013/124/ANL1/NOR40210992"
+   "name": "Landesgericht Eisenstadt"
   },
   {
    "land": "Kärnten",
    "art": "LG",
-   "name": "Landesgericht Klagenfurt",
-   "nor": "NOR40210992",
-   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2013/124/ANL1/NOR40210992"
+   "name": "Landesgericht Klagenfurt"
   },
   {
    "land": "Niederösterreich",
    "art": "LG",
-   "name": "Landesgericht Korneuburg",
-   "nor": "NOR40210992",
-   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2013/124/ANL1/NOR40210992"
+   "name": "Landesgericht Korneuburg"
   },
   {
    "land": "Niederösterreich",
    "art": "LG",
-   "name": "Landesgericht Krems an der Donau",
-   "nor": "NOR40210992",
-   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2013/124/ANL1/NOR40210992"
+   "name": "Landesgericht Krems an der Donau"
   },
   {
    "land": "Niederösterreich",
    "art": "LG",
-   "name": "Landesgericht St. Pölten",
-   "nor": "NOR40210992",
-   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2013/124/ANL1/NOR40210992"
+   "name": "Landesgericht St. Pölten"
   },
   {
    "land": "Niederösterreich",
    "art": "LG",
-   "name": "Landesgericht Wiener Neustadt",
-   "nor": "NOR40210992",
-   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2013/124/ANL1/NOR40210992"
+   "name": "Landesgericht Wiener Neustadt"
   },
   {
    "land": "Oberösterreich",
    "art": "LG",
-   "name": "Landesgericht Linz",
-   "nor": "NOR40210992",
-   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2013/124/ANL1/NOR40210992"
+   "name": "Landesgericht Linz"
   },
   {
    "land": "Oberösterreich",
    "art": "LG",
-   "name": "Landesgericht Ried im Innkreis",
-   "nor": "NOR40210992",
-   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2013/124/ANL1/NOR40210992"
+   "name": "Landesgericht Ried im Innkreis"
   },
   {
    "land": "Oberösterreich",
    "art": "LG",
-   "name": "Landesgericht Steyr",
-   "nor": "NOR40210992",
-   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2013/124/ANL1/NOR40210992"
+   "name": "Landesgericht Steyr"
   },
   {
    "land": "Oberösterreich",
    "art": "LG",
-   "name": "Landesgericht Wels",
-   "nor": "NOR40210992",
-   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2013/124/ANL1/NOR40210992"
+   "name": "Landesgericht Wels"
   },
   {
    "land": "Salzburg",
    "art": "LG",
-   "name": "Landesgericht Salzburg",
-   "nor": "NOR40210992",
-   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2013/124/ANL1/NOR40210992"
+   "name": "Landesgericht Salzburg"
   },
   {
    "land": "Steiermark",
    "art": "LG",
-   "name": "Landesgericht für Strafsachen Graz",
-   "nor": "NOR40210992",
-   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2013/124/ANL1/NOR40210992"
+   "name": "Landesgericht für Strafsachen Graz"
   },
   {
    "land": "Steiermark",
    "art": "LG",
-   "name": "Landesgericht für Zivilrechtssachen Graz",
-   "nor": "NOR40243726",
-   "quelle": "https://www.ris.bka.gv.at/eli/rgbl/1895/111/P118/NOR40243726"
+   "name": "Landesgericht für Zivilrechtssachen Graz"
   },
   {
    "land": "Steiermark",
    "art": "LG",
-   "name": "Landesgericht Leoben",
-   "nor": "NOR40210992",
-   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2013/124/ANL1/NOR40210992"
+   "name": "Landesgericht Leoben"
   },
   {
    "land": "Tirol",
    "art": "LG",
-   "name": "Landesgericht Innsbruck",
-   "nor": "NOR40210992",
-   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2013/124/ANL1/NOR40210992"
+   "name": "Landesgericht Innsbruck"
   },
   {
    "land": "Vorarlberg",
    "art": "LG",
-   "name": "Landesgericht Feldkirch",
-   "nor": "NOR40210992",
-   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2013/124/ANL1/NOR40210992"
+   "name": "Landesgericht Feldkirch"
   },
   {
    "land": "Wien",
    "art": "LG",
-   "name": "Landesgericht für Strafsachen Wien",
-   "nor": "NOR40210992",
-   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2013/124/ANL1/NOR40210992"
+   "name": "Landesgericht für Strafsachen Wien"
   },
   {
    "land": "Wien",
    "art": "LG",
-   "name": "Landesgericht für Zivilrechtssachen Wien",
-   "nor": "NOR12014408",
-   "quelle": "https://ris.bka.gv.at/eli/bgbl/1985/104/P2/NOR12014408"
+   "name": "Landesgericht für Zivilrechtssachen Wien"
   },
   {
    "land": "Wien",
    "art": "LG",
-   "name": "Handelsgericht Wien",
-   "nor": "NOR40152817",
-   "quelle": "https://www.ris.bka.gv.at/eli/rgbl/1895/111/P53/NOR40152817"
+   "name": "Handelsgericht Wien"
   },
   {
    "land": "Wien",
@@ -948,30 +910,22 @@
   {
    "land": "Steiermark, Kärnten",
    "art": "OLG",
-   "name": "Oberlandesgericht Graz",
-   "nor": "NOR40210992",
-   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2013/124/ANL1/NOR40210992"
+   "name": "Oberlandesgericht Graz"
   },
   {
    "land": "Tirol, Vorarlberg",
    "art": "OLG",
-   "name": "Oberlandesgericht Innsbruck",
-   "nor": "NOR40210992",
-   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2013/124/ANL1/NOR40210992"
+   "name": "Oberlandesgericht Innsbruck"
   },
   {
    "land": "Oberösterreich, Salzburg",
    "art": "OLG",
-   "name": "Oberlandesgericht Linz",
-   "nor": "NOR40210992",
-   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2013/124/ANL1/NOR40210992"
+   "name": "Oberlandesgericht Linz"
   },
   {
    "land": "Wien, Niederösterreich, Burgenland",
    "art": "OLG",
-   "name": "Oberlandesgericht Wien",
-   "nor": "NOR40210992",
-   "quelle": "https://www.ris.bka.gv.at/eli/bgbl/ii/2013/124/ANL1/NOR40210992"
+   "name": "Oberlandesgericht Wien"
   },
   {
    "land": "Burgenland",

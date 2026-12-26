@@ -16,7 +16,8 @@
       "dateien": [
         "AustrianLawLean/JN/Zustaendigkeit.lean",
         "AustrianLawLean/Faelle/Werklohnklage.lean",
-        "AustrianLawLean/JN/ZustaendigkeitErgaenzung.lean"
+        "AustrianLawLean/JN/ZustaendigkeitErgaenzung.lean",
+        "site/gerichte.md"
       ],
       "notiz": "Abs 1 und 2 (Auszug) zitiert"
     },
@@ -76,7 +77,8 @@
         "AustrianLawLean/EO/Schutzmassnahmen420.lean",
         "AustrianLawLean/Faelle/Werklohnklage.lean",
         "AustrianLawLean/JN/Zustaendigkeit.lean",
-        "AustrianLawLean/JN/ZustaendigkeitErgaenzung.lean"
+        "AustrianLawLean/JN/ZustaendigkeitErgaenzung.lean",
+        "site/gerichte.md"
       ],
       "notiz": "Abs 1 und 3 zitiert"
     },
@@ -91,7 +93,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/JN/Zustaendigkeit.lean",
-        "AustrianLawLean/JN/ZustaendigkeitErgaenzung.lean"
+        "AustrianLawLean/JN/ZustaendigkeitErgaenzung.lean",
+        "site/gerichte.md"
       ],
       "notiz": "Abs 1 zitiert"
     },
@@ -585,7 +588,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/JN/Handelssachen.lean"
+        "AustrianLawLean/JN/Handelssachen.lean",
+        "site/gerichte.md"
       ],
       "historisch": [
         "NOR40070365",
@@ -602,7 +606,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/JN/Handelssachen.lean"
+        "AustrianLawLean/JN/Handelssachen.lean",
+        "site/gerichte.md"
       ]
     },
     {
@@ -849,7 +854,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/JN/Unzustaendigkeit.lean"
+        "AustrianLawLean/JN/Unzustaendigkeit.lean",
+        "site/gerichte.md"
       ],
       "historisch": [
         "NOR12039779"
@@ -1145,7 +1151,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/JN/AusschliesslicherGerichtsstand.lean"
+        "AustrianLawLean/JN/AusschliesslicherGerichtsstand.lean",
+        "site/gerichte.md"
       ]
     },
     {
@@ -1210,7 +1217,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/JN/Ehegerichtsstand.lean"
+        "AustrianLawLean/JN/Ehegerichtsstand.lean",
+        "site/gerichte.md"
       ],
       "historisch": [
         "NOR12020855"
@@ -1653,7 +1661,8 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/JN/Verlassenschaftszustaendigkeit.lean",
-        "AustrianLawLean/UGB/HavereiSicherheitDispache.lean"
+        "AustrianLawLean/UGB/HavereiSicherheitDispache.lean",
+        "site/gerichte.md"
       ]
     },
     {
@@ -1666,7 +1675,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/JN/Verlassenschaftszustaendigkeit.lean"
+        "AustrianLawLean/JN/Verlassenschaftszustaendigkeit.lean",
+        "site/gerichte.md"
       ],
       "historisch": [
         "NOR12020896"
@@ -1724,7 +1734,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/JN/Pflegschaftszustaendigkeit.lean"
+        "AustrianLawLean/JN/Pflegschaftszustaendigkeit.lean",
+        "site/gerichte.md"
       ],
       "historisch": [
         "NOR12020900",
@@ -1861,7 +1872,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/JN/Familienzustaendigkeit.lean"
+        "AustrianLawLean/JN/Familienzustaendigkeit.lean",
+        "site/gerichte.md"
       ],
       "historisch": [
         "NOR40013446",
@@ -1990,7 +2002,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/JN/RealUndGrundbuchsgericht.lean"
+        "AustrianLawLean/JN/RealUndGrundbuchsgericht.lean",
+        "site/gerichte.md"
       ],
       "historisch": [
         "NOR40105035",
@@ -2007,7 +2020,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/JN/Firmenbuchgericht.lean"
+        "AustrianLawLean/JN/Firmenbuchgericht.lean",
+        "site/gerichte.md"
       ]
     },
     {

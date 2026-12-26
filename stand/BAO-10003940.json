@@ -223,7 +223,8 @@
       "dokumentnummer": "NOR40145084",
       "dateien": [
         "AustrianLawLean/BAO/Beschwerde.lean",
-        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+        "AustrianLawLean/Faelle/Steuerbescheid.lean",
+        "site/gerichte.md"
       ],
       "notiz": "gilt bis 31.12.2026; ab 1.1.2027 NOR40274688 (nur Abs 5: § 86 Abs 1 statt § 85 Abs 2)",
       "bekannt": [
@@ -752,6 +753,19 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/PSG/UmwandlungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "249",
+      "dokumentnummer": "NOR40145087",
+      "hash": "sha256:b4434908d466fb39eac26a9a644fc08604a2c5aceebcb7dd0386131df0657121",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.md"
       ]
     }
   ],
