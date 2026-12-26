@@ -188,3 +188,9 @@ Zwischenspeicher laufen lassen.
 | 15 | behoben: Prüfblatt ergänzt, § 30 Abs 3 in Dienstverhinderung |
 | 16 | bearbeitet in der Integration: jede Stelle mit `@key` oder `@nicht-modelliert` |
 | 17 | behoben bis auf den fehlenden Satz zur Lesart ‚am Beginn der Verhinderung‘ (die Monate sind Eingabe, es gibt nichts zu vergleichen) |
+
+### Nachtrag nach dem Gate (nicht erneut reviewt)
+
+* `Arbeitszeit`: Jede Funktion nimmt jetzt den Tag des Dienstes und gibt vor dem 1. Jänner 2002 (§ 23f: 1. Dezember 2011) `none`.
+* `Urlaub.rueckerstattung`: Die rückwärts gerechneten sechs Monate laufen über `BgldLBG.Grab.mindestensMonateVor`; gehen die
+  Zählweisen auseinander, ist das Ergebnis `none`.

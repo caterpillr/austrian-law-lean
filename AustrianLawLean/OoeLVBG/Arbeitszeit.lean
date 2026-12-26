@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -31,8 +32,9 @@ Zitate:
 
 ## Geltungsbeginn
 
-Die Funktionen rechnen die am 26. Dezember 2026 geltende Fassung (§ 23f seit 1. Dezember 2011, die übrigen seit 2001 bzw. 2021);
-sie nehmen kein Datum, und für frühere Zeiträume sagt das Modell nichts.
+Jede Funktion nimmt den Tag des Dienstes (`stichtag`) und gibt vor dem Beginn `none`. §§ 23a bis 23e: Die Fassungen am 1. Jänner 2002
+tragen dieselben Dokumentnummern wie die geltenden (LGBl. Nr. 23/2001); das Modell antwortet ab dem 1. Jänner 2002, für die Zeit
+davor nicht. § 23f: ab der geltenden Fassung, dem 1. Dezember 2011.
 
 ## Rechtsprechung
 
@@ -71,7 +73,17 @@ Zuordnung der übrigen Stellen:
 
 namespace AustrianLawLean.OoeLVBG.Arbeitszeit
 
+open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- Ab diesem Tag antworten die Funktionen zu den §§ 23a bis 23e. -/
+def geltungsbeginn : Datum := ⟨2002, 1, 1⟩
+
+/-- Geltungsbeginn der gelesenen Fassung des § 23f. -/
+def geltungsbeginn23f : Datum := ⟨2011, 12, 1⟩
+
+/-- Der Wert `x`, wenn der Tag des Dienstes nicht vor dem `beginn` liegt, sonst `none`. -/
+def ab {α : Type} (beginn stichtag : Datum) (x : α) : Option α := if Datum.lt stichtag beginn then none else some x
 
 /-- Welche der §§ 23a bis 23e gelten (§ 23f). -/
 structure Person where
@@ -88,10 +100,14 @@ structure Person where
 @key 10000420/p23f/abs1
 @key 10000420/p23f/abs2
 @key 10000420/p23f/abs4 -/
-def schutzGilt (p : Person) : Wertung :=
-  if p.leitendPauschaliert || p.betrieb then .nein
-  else if p.kernaufgabe then Wertung.nicht p.zwingendEntgegen
-  else .ja
+def schutzGilt (stichtag : Datum) (p : Person) : Option Wertung :=
+  ab geltungsbeginn23f stichtag
+    (if p.leitendPauschaliert || p.betrieb then .nein
+     else if p.kernaufgabe then Wertung.nicht p.zwingendEntgegen
+     else .ja)
+
+/-- Tag der Beispiele. -/
+def tagBeispiel : Datum := ⟨2026, 3, 2⟩
 
 /-- Muster ohne Ausnahme. -/
 def musterPerson : Person :=
@@ -99,78 +115,91 @@ def musterPerson : Person :=
 
 /-- Ohne Ausnahme gelten die Grenzen; Leitende mit Pauschale und Betriebe nicht; Kernaufgaben je nach Entgegenstehen. -/
 theorem ausnahmen :
-    schutzGilt musterPerson = .ja ∧ schutzGilt { musterPerson with leitendPauschaliert := true } = .nein ∧
-    schutzGilt { musterPerson with betrieb := true } = .nein ∧
-    schutzGilt { musterPerson with kernaufgabe := true } = .offen ∧
-    schutzGilt { musterPerson with kernaufgabe := true, zwingendEntgegen := .nein } = .ja ∧
-    schutzGilt { musterPerson with kernaufgabe := true, zwingendEntgegen := .ja } = .nein := by decide
+    schutzGilt tagBeispiel musterPerson = some .ja ∧
+    schutzGilt tagBeispiel { musterPerson with leitendPauschaliert := true } = some .nein ∧
+    schutzGilt tagBeispiel { musterPerson with betrieb := true } = some .nein ∧
+    schutzGilt tagBeispiel { musterPerson with kernaufgabe := true } = some .offen ∧
+    schutzGilt tagBeispiel { musterPerson with kernaufgabe := true, zwingendEntgegen := .nein } = some .ja ∧
+    schutzGilt tagBeispiel { musterPerson with kernaufgabe := true, zwingendEntgegen := .ja } = some .nein := by decide
 
 /-- § 23a Abs 1 und 2: Ist die Tagesdienstzeit (in Minuten) zulässig? Über 13 Stunden nur bei einer Tätigkeit des Abs 2 mit
 Verlängerung der Ruhezeit.
 @key 10000420/p23a/abs1
 @key 10000420/p23a/abs2 -/
-def tagZulaessig (minuten : Nat) (ausnahmeTaetigkeit ruheWirdVerlaengert : Bool) : Bool :=
-  decide (minuten ≤ 780) || (ausnahmeTaetigkeit && ruheWirdVerlaengert)
+def tagZulaessig (stichtag : Datum) (minuten : Nat) (ausnahmeTaetigkeit ruheWirdVerlaengert : Bool) : Option Bool :=
+  ab geltungsbeginn stichtag (decide (minuten ≤ 780) || (ausnahmeTaetigkeit && ruheWirdVerlaengert))
 
 /-- 13 Stunden sind erlaubt, eine Minute mehr nur mit Ausnahme und Ausgleich. -/
 theorem tagesgrenze :
-    tagZulaessig 780 false false = true ∧ tagZulaessig 781 false false = false ∧
-    tagZulaessig 781 true false = false ∧ tagZulaessig 781 false true = false ∧ tagZulaessig 900 true true = true := by decide
+    tagZulaessig tagBeispiel 780 false false = some true ∧ tagZulaessig tagBeispiel 781 false false = some false ∧
+    tagZulaessig tagBeispiel 781 true false = some false ∧ tagZulaessig tagBeispiel 781 false true = some false ∧
+    tagZulaessig tagBeispiel 900 true true = some true := by decide
 
 /-- § 23a Abs 2 letzter Satz: die Verlängerung der Ruhezeit in Minuten (innerhalb der nächsten 14 Kalendertage). -/
-def ruheZusatz (minuten : Nat) : Nat := minuten - 780
+def ruheZusatz (stichtag : Datum) (minuten : Nat) : Option Nat := ab geltungsbeginn stichtag (minuten - 780)
 
 /-- Bei 15 Stunden sind zwei Stunden Ruhe nachzuholen, bis 13 Stunden keine. -/
-theorem ruhe_verlaengerung : ruheZusatz 900 = 120 ∧ ruheZusatz 780 = 0 ∧ ruheZusatz 700 = 0 := by decide
+theorem ruhe_verlaengerung : ruheZusatz tagBeispiel 900 = some 120 ∧ ruheZusatz tagBeispiel 780 = some 0 ∧
+    ruheZusatz tagBeispiel 700 = some 0 := by decide
 
 /-- § 23a Abs 3 und 4: zulässige Summe der zählenden Wochen (in Minuten) im Durchschnitt von 48 Stunden, darüber nur mit
 Zustimmung. `wochen` ist die Zahl der zählenden Wochen.
 @key 10000420/p23a/abs3
 @key 10000420/p23a/abs4 -/
-def wochenDurchschnittZulaessig (summeMinuten wochen : Nat) (zustimmung : Bool) : Bool :=
-  zustimmung || decide (summeMinuten ≤ wochen * 2880)
+def wochenDurchschnittZulaessig (stichtag : Datum) (summeMinuten wochen : Nat) (zustimmung : Bool) : Option Bool :=
+  ab geltungsbeginn stichtag (zustimmung || decide (summeMinuten ≤ wochen * 2880))
 
 /-- 17 Wochen: 816 Stunden sind die Grenze. -/
 theorem wochengrenze :
-    wochenDurchschnittZulaessig 48960 17 false = true ∧ wochenDurchschnittZulaessig 48961 17 false = false ∧
-    wochenDurchschnittZulaessig 48961 17 true = true := by decide
+    wochenDurchschnittZulaessig tagBeispiel 48960 17 false = some true ∧
+    wochenDurchschnittZulaessig tagBeispiel 48961 17 false = some false ∧
+    wochenDurchschnittZulaessig tagBeispiel 48961 17 true = some true := by decide
 
 /-- § 23b Abs 1: Mindestpause in Minuten: eine halbe Stunde, wenn die Tagesdienstzeit mehr als sechs Stunden beträgt.
 @key 10000420/p23b/abs1/satz1 -/
-def pause (minuten : Nat) : Nat := if 360 < minuten then 30 else 0
+def pause (stichtag : Datum) (minuten : Nat) : Option Nat := ab geltungsbeginn stichtag (if 360 < minuten then 30 else 0)
 
 /-- Sechs Stunden ohne, darüber mit halbstündiger Pause. -/
-theorem pause_grenze : pause 360 = 0 ∧ pause 361 = 30 := by decide
+theorem pause_grenze : pause tagBeispiel 360 = some 0 ∧ pause tagBeispiel 361 = some 30 := by decide
 
 /-- § 23c: tägliche Ruhezeit von mindestens elf Stunden.
 @key 10000420/p23c -/
-def tagesruheGenuegt (minuten : Nat) : Bool := decide (660 ≤ minuten)
+def tagesruheGenuegt (stichtag : Datum) (minuten : Nat) : Option Bool := ab geltungsbeginn stichtag (decide (660 ≤ minuten))
 
 /-- § 23d: wöchentliche Ruhezeit von mindestens 36 Stunden. Ergebnis: um wie viele Minuten die nächstfolgende Woche zu verlängern ist.
 @key 10000420/p23d/abs1/satz1
 @key 10000420/p23d/abs2 -/
-def wochenruheFehlt (minuten : Nat) : Nat := 2160 - minuten
+def wochenruheFehlt (stichtag : Datum) (minuten : Nat) : Option Nat := ab geltungsbeginn stichtag (2160 - minuten)
 
 /-- 11 und 36 Stunden. -/
 theorem ruhezeiten_grenzen :
-    tagesruheGenuegt 660 = true ∧ tagesruheGenuegt 659 = false ∧ wochenruheFehlt 2160 = 0 ∧ wochenruheFehlt 1800 = 360 := by
+    tagesruheGenuegt tagBeispiel 660 = some true ∧ tagesruheGenuegt tagBeispiel 659 = some false ∧
+    wochenruheFehlt tagBeispiel 2160 = some 0 ∧ wochenruheFehlt tagBeispiel 1800 = some 360 := by
   decide
 
 /-- § 23e Abs 1: Nachtarbeit ist regelmäßiger Dienst von mindestens drei Stunden zwischen 22 und 6 Uhr. -/
-def istNachtarbeiter (regelmaessig : Bool) (minutenNachts : Nat) : Bool := regelmaessig && decide (180 ≤ minutenNachts)
+def istNachtarbeiter (stichtag : Datum) (regelmaessig : Bool) (minutenNachts : Nat) : Option Bool :=
+  ab geltungsbeginn stichtag (regelmaessig && decide (180 ≤ minutenNachts))
 
 /-- § 23e Abs 1 und 2: Ist die Dienstzeit eines Nachtarbeiters zulässig? Immer zählt der Durchschnitt von 14 Kalendertagen
 (`summe14Tage`, Abs 1); bei Nachtschwerarbeit darf zusätzlich kein 24-Stunden-Zeitraum mit Nachtarbeit (`hoechsterMinuten`) acht
 Stunden überschreiten (Abs 2).
 @key 10000420/p23e/abs1
 @key 10000420/p23e/abs2/satz1 -/
-def nachtZulaessig (nachtschwer : Bool) (hoechsterMinuten summe14Tage : Nat) : Bool :=
-  decide (summe14Tage ≤ 14 * 480) && (!nachtschwer || decide (hoechsterMinuten ≤ 480))
+def nachtZulaessig (stichtag : Datum) (nachtschwer : Bool) (hoechsterMinuten summe14Tage : Nat) : Option Bool :=
+  ab geltungsbeginn stichtag (decide (summe14Tage ≤ 14 * 480) && (!nachtschwer || decide (hoechsterMinuten ≤ 480)))
 
 /-- Nachtarbeit erst ab drei Stunden; bei Schwerarbeit gelten Durchschnitt und Einzelgrenze nebeneinander. -/
 theorem nacht_grenzen :
-    istNachtarbeiter true 180 = true ∧ istNachtarbeiter true 179 = false ∧ istNachtarbeiter false 480 = false ∧
-    nachtZulaessig true 481 6000 = false ∧ nachtZulaessig true 480 6720 = true ∧ nachtZulaessig true 480 7000 = false ∧
-    nachtZulaessig false 720 6720 = true ∧ nachtZulaessig false 480 6721 = false := by decide
+    istNachtarbeiter tagBeispiel true 180 = some true ∧ istNachtarbeiter tagBeispiel true 179 = some false ∧
+    istNachtarbeiter tagBeispiel false 480 = some false ∧
+    nachtZulaessig tagBeispiel true 481 6000 = some false ∧ nachtZulaessig tagBeispiel true 480 6720 = some true ∧
+    nachtZulaessig tagBeispiel true 480 7000 = some false ∧
+    nachtZulaessig tagBeispiel false 720 6720 = some true ∧ nachtZulaessig tagBeispiel false 480 6721 = some false := by decide
+
+/-- Am Vortag des Beginns antwortet das Modell nicht, am Beginn schon. -/
+theorem beginn_grenze :
+    tagZulaessig ⟨2001, 12, 31⟩ 780 false false = none ∧ tagZulaessig ⟨2002, 1, 1⟩ 780 false false = some true ∧
+    schutzGilt ⟨2011, 11, 30⟩ musterPerson = none ∧ schutzGilt ⟨2011, 12, 1⟩ musterPerson = some .ja := by decide
 
 end AustrianLawLean.OoeLVBG.Arbeitszeit

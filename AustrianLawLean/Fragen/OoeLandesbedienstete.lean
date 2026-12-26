@@ -63,7 +63,7 @@ open AustrianLawLean.OoeLVBG.Arbeitszeit in
 /-- **Frage:** Darf mich das Land ohne Weiteres 14 Stunden an einem Tag arbeiten lassen?
 **Antwort:** Nein, die Grenze ist 13 Stunden. Länger geht es bei den Tätigkeiten des § 23a Abs 2 mit verlängerter Ruhezeit, bei
 außergewöhnlichen Ereignissen (§ 23a Abs 5) und, wo die Grenze nach § 23f nicht gilt (etwa Betriebe). -/
-theorem frage_tagesdienst : tagZulaessig 840 false false = false := by decide
+theorem frage_tagesdienst : tagZulaessig ⟨2026, 3, 2⟩ 840 false false = some false := by decide
 
 open AustrianLawLean.OoeLVBG.Ausbildungskosten in
 /-- **Frage:** Ich scheide nach meiner Kündigung 30 volle Monate nach dem Abschluss einer vom Land bezahlten Ausbildung (6 000 Euro Kosten, über der
