@@ -1,3 +1,4 @@
+import AustrianLawLean.GesAusG.Voraussetzungen
 import AustrianLawLean.UmgrStG.Gesellschaftsrecht
 import AustrianLawLean.UGB.FirmenbuchFuehrung
 import AustrianLawLean.ABGB.VerjaehrungKlage
@@ -240,7 +241,7 @@ def zustimmung (groessterAnteil kapital : Nat) : Zustimmung :=
 /-- **§ 5 Abs 2 Satz 1 mit § 1 Abs 3 GesAusG:** Die Anteile eines Gesellschafters samt denen verbundener Unternehmen. Diese zählen nur, wenn die Verbindung im ganzen letzten Jahr vor dem Beschluss bestand (zweiter Wert).
     * @key p5/abs2/satz1 -/
 def anteileMitVerbundenen (eigene : Nat) (verbundene : List (Nat × Bool)) : Nat :=
-  eigene + ((verbundene.filter (·.2)).map (·.1)).sum
+  GesAusG.Voraussetzungen.anteileMitVerbundenen eigene verbundene
 
 /-- 60 000 eigene Anteile und 30 000 einer Tochter, die es seit mehr als einem Jahr ist: Die Zustimmung dieses Gesellschafters reicht. Ist sie es kürzer, braucht es alle. -/
 theorem verbundene_anteile :

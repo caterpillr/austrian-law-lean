@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "10001679",
+  "indizes": [
+    "20/13 Sonstiges Privatrecht Allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "NotAktG",
+      "gesetzesnummer": "10001679",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40108891",
+      "hash": "sha256:99072018b1a91e21a7b8ab934e85a26fc2b897ebc4122e5099cc00ad60606e03",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NotariatsaktsG/Pflicht.lean"
+      ]
+    }
+  ]
+}

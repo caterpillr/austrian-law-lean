@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Fristende
 /-!
 # Burgenländisches Camping- und Mobilheimplatzgesetz (BgldCampG): Erlöschen der Bewilligung, Abstand und Größe der Mobilheime auf Mobilheimplätzen, Strafrahmen (§ 8 Abs 3, § 20 Abs 1, § 23 Abs 2, § 24 Abs 1 und 3, § 29 Abs 1 und 2)
 
-Fassung: RIS, Landesrecht Burgenland, Fassung vom 23. Dezember 2026, CC BY 4.0 (gilt nach dem Text bis 31. Dezember 2026). Camping- und Mobilheimplatzgesetz (Gesetzesnummer `10000156`, LGBl. Nr. 44/1982, zuletzt geändert durch LGBl. Nr. 83/2020). Dokumentnummern: § 8 bis 31. 12. 2026 `LBG40015415`, ab 1. 1. 2027 `LBG40029887`; § 23 `LBG40019962` (seit 17. 7. 2018; Abs 2 lautet in der Fassung 2027 gleich); § 24 `LBG40019963` (seit 17. 7. 2018); § 29 bis 31. 12. 2026 `LBG40019966`, ab 1. 1. 2027 `LBG40029901`. Die Fassung ab 1. Jänner 2027 (LGBl. Nr. 91/2026) hat die Kernsätze dieser Stellen (Erlöschensfrist, Abstand, Höhe, Dachfläche, Strafhöhen) nach dem Abgleich der Gesamttexte mit demselben Wortlaut; das ist ein Abgleich der Kernsätze, nicht der ganzen Paragraphen (siehe ‚Nicht modelliert‘).
+Fassung: RIS, Landesrecht Burgenland, Fassung vom 23. Dezember 2026, CC BY 4.0 (gilt nach dem Text bis 31. Dezember 2026). Camping- und Mobilheimplatzgesetz (Gesetzesnummer `10000156`, LGBl. Nr. 44/1982, zuletzt geändert durch LGBl. Nr. 83/2020). Dokumentnummern: § 8 bis 31. 12. 2026 `LBG40015415`, ab 1. 1. 2027 `LBG40029887`; § 23 `LBG40019962` (seit 17. 7. 2018; Abs 2 lautet in der Fassung 2027 gleich); § 24 `LBG40019963` (seit 17. 7. 2018); § 29 bis 31. 12. 2026 `LBG40019966`, ab 1. 1. 2027 `LBG40029901`. Die Fassung ab 1. Jänner 2027 (LGBl. Nr. 91/2026) hat die Kernsätze dieser Stellen (Erlöschensfrist, Abstand, Höhe, Dachfläche) nach dem Abgleich der Gesamttexte mit demselben Wortlaut und dieselben Höchstbeträge der Strafen, § 29 aber neu gegliedert (siehe unten); das ist ein Abgleich der Kernsätze, nicht der ganzen Paragraphen (siehe ‚Nicht modelliert‘).
 
 Frühere Fassungen, die für die Stichtage gelesen sind: § 8 `LBG40003958` (2004), § 29 `LBG40009481` (2002).
 
@@ -26,7 +26,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Zu § 8 Abs 3, § 23 Abs 2, § 24 und § 29 wurde keine Entscheidung gefunden (LVwG, Suchworte ‚Campingplatzgesetz‘, ‚Campingplatz‘, ‚Mobilheim‘, ‚Mobilheimplatz‘, abgefragt am 23. Dezember 2026: keine Entscheidung eines LVwG Burgenland zum Gesetz). Die VwGH-Suchen „Camping“ und „Mobilheimplatz“ mit „erlöschen“ (Textsuche, Runde 2) ergaben keine Treffer; die Suche „Mobilheim“ liefert Burgenland-Entscheidungen von 1994: 92/06/0180 ist gelesen und betrifft die Auftragsadressatin (siehe `BgldCampG.Begriff`), 92/06/0188 ist nicht gelesen.
+Zu § 8 Abs 3, § 23 Abs 2, § 24 und § 29 wurde keine Entscheidung gefunden (LVwG, Suchworte ‚Campingplatzgesetz‘, ‚Campingplatz‘, ‚Mobilheim‘, ‚Mobilheimplatz‘, abgefragt am 23. Dezember 2026: keine Entscheidung eines LVwG Burgenland zum Gesetz). Die VwGH-Suchen „Camping“ und „Mobilheimplatz“ mit „erlöschen“ (Textsuche, Runde 2) ergaben keine Treffer; die Suche „Mobilheim“ liefert Burgenland-Entscheidungen von 1994: 92/06/0180 ist gelesen und betrifft die Auftragsadressatin (siehe `BgldCampG.Begriff`), 92/06/0188 ist eine Zurückweisung wegen Verspätung (siehe `BgldCampG.Verfahren`).
 
 ## Befunde
 
@@ -36,7 +36,7 @@ Zu § 8 Abs 3, § 23 Abs 2, § 24 und § 29 wurde keine Entscheidung gefunden (L
 * **Der Abstand ist eine Alternative (`abstand_grenze`):** „entweder … oder“ lässt es genügen, eine der beiden Entfernungen einzuhalten: 50 cm zur Grenze und 300 cm zum nächsten Mobilheim sind zulässig.
 * **Die Höhe hat zwei Grenzen (`hoehe_grenze`):** Vier Meter über dem verglichenen Niveau und 70 cm für die Fußbodenoberkante. Beide Messungen in Zentimetern.
 * **Die überdachte Fläche (`ueberdacht_grenze`):** Höchstens 60 m², Gerätehütten höchstens 6 m². Die Dachvorsprünge bis 70 cm Tiefe sind herausgerechnet, tiefere voll (Eingabe).
-* **Die Strafe für Benützer ist niedriger (`bgld_strafe_grenze`):** Höchstens 2 200 Euro nach Abs 1, höchstens 730 Euro nach Abs 2 für den Benützer eines Mobilheimplatzes, der die dort genannten Vorschriften verletzt, darunter der Abstand des § 23 Abs 2.
+* **Die Strafe für Benützer ist niedriger (`bgld_strafe_grenze`):** Bis 31. Dezember 2026 höchstens 2 200 Euro nach Abs 1, höchstens 730 Euro nach Abs 2 für den Benützer eines Mobilheimplatzes, der die dort genannten Vorschriften verletzt, darunter der Abstand des § 23 Abs 2.
 
 **Annahmen (Lesarten):** (1) § 23 Abs 2 wird nach dem Wortlaut als Alternative gerechnet. (2) Die Fünf-Jahres-Frist des § 8 Abs 3 ist `Datum.plusJahre` (Klemmregel); der Rahmen für ein Ende an einem freien Tag ist Parameter, ohne ihn offen (`offen` zwischen beiden Enden). (3) Die Höhe wird ab dem verglichenen Niveau gemessen, das die Eingabe ist. (4) Die Zuordnung der Verstöße zu § 29 Abs 1 (Inhaber, Verantwortlicher) und Abs 2 (Benützer) ist nicht vollständig gerechnet; die Strafhöhen sind Konstanten.
 
@@ -48,11 +48,11 @@ Sätze, die nur die Definition an ihren Grenzen entfalten (`*_grenze`, `*_monoto
 
 ## Geltungsbeginn
 
-Das Modell rechnet die Fassung bis 31. Dezember 2026; die Fassung ab 1. Jänner 2027 (LGBl. Nr. 91/2026) lautet in den Kernsätzen gleich. Die Stichtage stehen oben.
+Das Modell rechnet die Fassung bis 31. Dezember 2026; die Fassung ab 1. Jänner 2027 (LGBl. Nr. 91/2026) lautet in den Kernsätzen der Erlöschensfrist, der Maße und der Strafhöhen gleich, § 29 Abs 2 ist dort aber neu gegliedert: die Strafe für den Benützer (`strafeAbs2Benuetzer`) ist nur nach der Fassung bis 31. Dezember 2026 beschrieben. Die Stichtage stehen oben.
 
 ## Nicht modelliert
 
-Die Bewilligungspflicht (§ 5), das Ansuchen (§ 6), die mündliche Verhandlung (§ 7), die Erteilung und die Auflagen (§ 8 Abs 1 und 2), die nachträglichen Vorschreibungen (§ 10), die Zuverlässigkeit des Inhabers (§ 11), die Aufstellrichtlinien (§ 24 Abs 7), das Energiekennzeichen von höchstens 180 kWh/m² (§ 24 Abs 4), die übrigen Vorschriften des Gesetzes und die Neuerungen der Fassung ab 1. Jänner 2027 (Wohnmobilstellplätze, Mikrocampingplätze, Anzeigepflichten nach §§ 3 und 4 neu) sind nicht gerechnet. Die Voraussetzungen der Übergangsregeln des § 31 Abs 2 und Abs 3 (Brandschutz durch Früherkennung und Gutachten, Wechsel der Innehabung, Austausch, Änderungen nach § 24 Abs 7) werden nicht geprüft; für sie gibt es keine Antwort. Ebenso nicht: § 24 Abs 2 (Unterkellerung, Geschoße, Terrassen, Fundamente), die Ausnahme des § 27 Abs 7 (in der Prüfbescheinigung gemeldete und fristgerecht behobene Mängel sind keine Übertretung) und die sinngemäße Anwendung des 1. Abschnitts nach § 28 Abs 1. Die Übergangsregel des § 31 Abs 4 in der Fassung 2027 ist nicht gerechnet: Bestehende Mikrocamping- und Wohnmobilstellplätze sind anzuzeigen; Objekte nach § 1 Abs 2 und § 20 Abs 4, die beim Inkrafttreten rechtmäßig bestehen, gelten als bewilligt. Welche Tat unter welche Ziffer des § 29 Abs 1 fällt, ist nicht gerechnet; ebenso nicht die in der Fassung ab 2027 neuen Tatbestände (Abs 1 Z 1a bis 1c, 2a und 6a, Abs 2 Z 2 und 3), die Höchstbeträge sind dort gleich.
+Ansuchen, Verhandlung, Bewilligung, Auflagen und Zuverlässigkeit (§§ 6 bis 11) stehen in `BgldCampG.Verfahren`, Gestaltung des Mobilheimplatzes (§ 24 Abs 2, 4 und 6) in `BgldCampG.Mobilheimplatz`, Betriebspflichten und Prüfung in `BgldCampG.Betrieb`, die Ziffern des § 29 in `BgldCampG.Strafen`. Nicht gerechnet sind: die Bewilligungspflicht nach § 5 (ob eine Änderung die Interessen des § 2 beeinträchtigen kann), die Aufstellungsrichtlinien (§ 24 Abs 7), die übrigen Vorschriften zur Sicherheit (§ 24 Abs 4 Satz 1 und Abs 5), die Voraussetzungen der Übergangsregeln des § 31 Abs 2 und Abs 3 (Brandschutz durch Früherkennung und Gutachten, Wechsel der Innehabung, Austausch, Änderungen nach § 24 Abs 7; für sie gibt es keine Antwort) und die sinngemäße Anwendung des 1. Abschnitts nach § 28 Abs 1.
 
 Keine Rechtsauskunft. Siehe README.
 -/

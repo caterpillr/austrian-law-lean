@@ -42,6 +42,12 @@ Zitate:
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "MRG §30"` und `"MRG §33"` (Justiz).
+* **Form der Kündigung durch den Mieter (E-Mail):** OGH 8 Ob 102/16g (28. 3. 2017) und OGH 8 Ob 74/24a
+  (27. 2. 2025, Rz 32 bis 34), beide im Volltext gelesen am 26. Dezember 2026. Eine gewöhnliche E-Mail ohne
+  elektronische Signatur genügt der Schriftform des § 33 Abs 1 MRG nicht: »Einfache, nicht mit elektronischer Signatur versehene E-Mails entsprechen mangels Unterschrift nicht dem Schriftformerfordernis des § 33 Abs 1 MRG«. Nach 8 Ob 74/24a
+  genügen eine qualifiziert elektronisch signierte E-Mail (§ 4 Abs 1 SVG), ein unterschriebenes Telefax und, dort
+  gleich gewertet, ein eingescannter unterschriebener Text per E-Mail. Das Modell unterscheidet nur
+  gerichtlich, schriftlich (mit Unterschrift) und mündlich; eine gewöhnliche E-Mail ist nicht schriftlich.
 * **OGH RS0042773** (`ECLI:AT:OGH0002:1993:RS0042773`): »Dem Rechtsanwender ist bei Beurteilung eines
   bestimmten Verhaltens als grobes Verschulden an der nicht rechtzeitigen Zahlung des Mietzinses ein
   gewisser Beurteilungsspielraum eingeräumt.« Das Modell führt das grobe Verschulden als Wertung

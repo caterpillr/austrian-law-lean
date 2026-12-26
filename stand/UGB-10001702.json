@@ -1849,6 +1849,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/GesAusG/Voraussetzungen.lean",
         "AustrianLawLean/UGB/RechnungslegungBegriffe.lean"
       ]
     },
@@ -10246,6 +10247,18 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/UGB/UebergangAnwendungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "228",
+      "dokumentnummer": "NOR40069943",
+      "ausser_kraft": "2015-07-19",
+      "notiz": "aufgehoben durch BGBl. I Nr. 22/2015 (§ 906 Abs 28 UGB); nur zitiert, nicht modelliert",
+      "dateien": [
+        "AustrianLawLean/GesAusG/Voraussetzungen.lean"
       ]
     }
   ],
