@@ -62,9 +62,10 @@ theorem frage_praemie_ueberwiesen :
   decide
 
 open VersVG.Praemie in
-/-- **Frage:** Die Versicherung verlangt drei Euro extra, weil Sie mit Erlagschein zahlen. Darf sie das? **Antwort:** Nein, eine Gebühr für die Zahlungsart ist seit November 2009 verboten, auch wenn sie im Vertrag steht. Verlangen darf sie nur den Mehraufwand, den Sie selbst verursacht haben, etwa für eine Mahnung. Bei Verträgen aus der Zeit vor 1995 gibt das Modell keine Antwort. -/
+/-- **Frage:** Die Versicherung verlangt drei Euro extra, weil Sie mit Erlagschein zahlen. Darf sie das? **Antwort:** Nein, eine Gebühr für die Zahlungsart ist verboten, auch wenn sie im Vertrag steht. Das gilt für Verträge ab November 2009, für ältere seit 2013. Verlangen darf sie nur den Mehraufwand, den Sie selbst verursacht haben, etwa für eine Mahnung. Bei Verträgen aus der Zeit vor 1995 gibt das Modell keine Antwort. -/
 theorem frage_erlagscheingebuehr :
     gebuehr ⟨2020, 1, 1⟩ ⟨2026, 11, 2⟩ .zahlungsart = some .nein ∧ gebuehr ⟨2020, 1, 1⟩ ⟨2026, 11, 2⟩ .mehraufwand = some .ja ∧
+    gebuehr ⟨2005, 6, 1⟩ ⟨2026, 11, 2⟩ .zahlungsart = some .nein ∧ gebuehr ⟨2005, 6, 1⟩ ⟨2012, 11, 2⟩ .zahlungsart = some .offen ∧
     gebuehr ⟨1994, 6, 1⟩ ⟨2026, 11, 2⟩ .zahlungsart = none := by
   decide
 

@@ -22,7 +22,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 35 bis 37 und 40 bis 42 (Justiz),
 * **OGH RS0079930** (`ECLI:AT:OGH0002:1969:RS0079930`): Zur Prämie gehören auch Versicherungssteuer und Gebühren.
 * **OGH RS0080381** (`ECLI:AT:OGH0002:1965:RS0080381`): Rechtzeitig ist die Zahlung nach dem »Zeitpunkt des Überweisungsauftrages«, der bei der Bank eingelangt sein muss. **OGH RS0080588** (`ECLI:AT:OGH0002:1989:RS0080588`): Bei Bareinzahlung zählt der Tag der Einzahlung, wenn das Geld später gutgeschrieben wird.
 * **OGH RS0078893** (`ECLI:AT:OGH0002:1995:RS0078893`): Der Versicherer darf offene Prämien auch von der Zahlung an einen Dritten abziehen, wenn beides »auf demselben Vertrag« beruht. **OGH RS0080240** (`ECLI:AT:OGH0002:1987:RS0080240`): Gegen einen Pfandgläubiger gilt das nicht.
-* **OGH RS0129528** (`ECLI:AT:OGH0002:2014:RS0129528`): Gebühren für bestimmte Zahlungsarten sind seit 1. November 2009 unwirksam, auch bei Versicherungen.
+* **OGH RS0129528** (`ECLI:AT:OGH0002:2014:RS0129528`): Gebühren für bestimmte Zahlungsarten sind in Verträgen ab 1. November 2009 unwirksam, auch bei Versicherungen.
 * **OGH RS0122043** (`ECLI:AT:OGH0002:2007:RS0122043`): Eine Klausel, nach der die Überweisung »auf Gefahr und Kosten des Versicherungsnehmers erfolgt«, war in der Lebensversicherung unzulässig.
 
 **Materialien:** 1553 BlgNR XVIII. GP zu §§ 40 und 41b; 2005 BlgNR XXIV. GP zu §§ 36 und 41b.
@@ -44,14 +44,14 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 35 bis 37 und 40 bis 42 (Justiz),
 
 **Modell:** `vertragsstrafe` folgt den Materialien.
 
-### Gebühr für den Erlagschein vor November 2009
+### Gebühr für den Erlagschein in Verträgen vor November 2009
 **Art:** Materialien
 
 **Wortlaut:** § 41b VersVG in der Fassung von 1995 erlaubte nur Gebühren „der Abgeltung von Mehraufwendungen […], die durch das Verhalten des Versicherungsnehmers veranlaßt worden sind“ (`NOR12037678`). Ob die Zahlung mit Erlagschein ein solches Verhalten ist, stand nicht da.
 
 **Materialien:** 1553 BlgNR XVIII. GP zu § 41b hielten eine Erlagscheingebühr für erlaubt.
 
-**Modell:** Bis Oktober 2009 `offen`, weil der OGH die Frage nur für die Zeit ab 1. November 2009 entschieden hat (`gebuehr`).
+**Modell:** In älteren Verträgen bis Ende 2012 `offen`, weil der OGH nur über Verträge ab 1. November 2009 entschieden hat. Seit 1. Jänner 2013 behält § 41b selbst das Verbot des Zahlungsdienstegesetzes vor; das Modell wendet es ab dann auf alle Verträge an (`gebuehr`, Folgerung).
 
 ## Auslegung
 
@@ -66,7 +66,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 35 bis 37 und 40 bis 42 (Justiz),
 * § 36: Regeln für Verträge ab 1. Februar 2013 (§ 191c Abs 14), davor die Rechtsprechung.
 * § 37: Seit Juli 2012 genügt geschriebene Form, davor schriftlich (§ 191c Abs 11).
 * § 40: Verträge ab 1995. Für ältere Verträge gibt es kein Ergebnis; dort bekam der Versicherer oft die Prämie bis zum Ende der Periode (§ 191b Abs 2 Z 1).
-* § 41b: Verträge ab 1995, mit der Regel für Zahlungsarten ab 1. November 2009.
+* § 41b: Verträge ab 1995. Keine Gebühr für Zahlungsarten in Verträgen ab 1. November 2009, in älteren ab 2013.
 
 ## Nicht modelliert
 
@@ -254,7 +254,7 @@ def gebuehr (vertrag tag : Datum) (g : Gebuehr) : Option Wertung :=
   else some (match g with
     | .mehraufwand => .ja
     | .allgemein => .nein
-    | .zahlungsart => if Datum.lt tag ⟨2009, 11, 1⟩ || Datum.lt vertrag ⟨2009, 11, 1⟩ && Datum.lt tag ⟨2013, 1, 1⟩ then .offen else .nein)
+    | .zahlungsart => if Datum.lt vertrag ⟨2009, 11, 1⟩ && Datum.lt tag ⟨2013, 1, 1⟩ then .offen else .nein)
 
 /-- **§ 42 mit OGH RS0080424:** Kann sich der Versicherer auf eine Klausel berufen, die von §§ 37 bis 41a abweicht? `rahmenvertrag`: laufende Versicherung nach § 187.
 
@@ -305,7 +305,7 @@ theorem versvg_praemie_herabsetzung :
     herabsetzung true true false = true ∧ herabsetzung true false true = true ∧ herabsetzung true false false = false ∧
     herabsetzung false true false = false := by decide
 
-/-- **Gebühren:** eine Mahnung ja, das Einheben der Prämie nein, der Erlagschein seit November 2009 nein. -/
+/-- **Gebühren:** eine Mahnung ja, das Einheben der Prämie nein, der Erlagschein in Verträgen ab November 2009 nein, in älteren seit 2013. -/
 theorem versvg_praemie_gebuehr :
     gebuehr ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ .mehraufwand = some .ja ∧ gebuehr ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ .allgemein = some .nein ∧
     gebuehr ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ .zahlungsart = some .nein ∧ gebuehr ⟨2009, 11, 1⟩ ⟨2009, 11, 1⟩ .zahlungsart = some .nein ∧

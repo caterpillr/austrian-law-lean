@@ -305,6 +305,7 @@ theorem versvg_verzug_freie_tage :
 /-- **Kleiner Rückstand:** 60 Euro bei 600 Euro Jahresprämie schaden nicht, 60,01 Euro schon, und 50 Euro bei 400 Euro auch. Kündigen kann der Versicherer trotzdem. Vor 2002 lag die Grenze bei 800 Schilling. -/
 theorem versvg_verzug_kleiner_rest :
     klein ⟨2026, 10, 21⟩ 6000 60000 = true ∧ klein ⟨2026, 10, 21⟩ 6001 100000 = false ∧ klein ⟨2026, 10, 21⟩ 5000 40000 = false ∧
+    klein ⟨2026, 10, 21⟩ 5100 50000 = false ∧
     klein ⟨2001, 12, 31⟩ 80000 800000 = true ∧ klein ⟨2001, 12, 31⟩ 80001 900000 = false ∧ klein ⟨2002, 1, 1⟩ 6001 900000 = false ∧
     leistungsfreiFolge folgeBeispiel ⟨2026, 10, 21⟩ ⟨false, klein ⟨2026, 10, 21⟩ 6000 60000⟩ = some .nein ∧
     leistungsfreiFolge folgeBeispiel ⟨2026, 10, 21⟩ ⟨false, klein ⟨2026, 10, 21⟩ 5000 40000⟩ = some .ja ∧

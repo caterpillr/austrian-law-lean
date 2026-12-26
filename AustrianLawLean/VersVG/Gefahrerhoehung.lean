@@ -339,6 +339,7 @@ theorem versvg_gefahr_nicht_gemeldet :
 theorem versvg_gefahr_versicherer_schweigt :
     let f : Fall := { beispiel with kenntnis := some ⟨2026, 9, 15⟩ }
     leistung f = some .voll ∧ leistung { f with tag := ⟨2026, 10, 15⟩ } = some .nichts ∧
+    leistung { f with herkunft := .fremd, kuendigung := some ⟨2026, 10, 12⟩, tag := ⟨2026, 10, 12⟩ } = some .voll ∧
     leistung { f with kuendigung := some ⟨2026, 10, 15⟩, einfluss := .keiner } = some .nichts ∧
     leistung { f with kuendigung := some ⟨2026, 10, 16⟩ } = some .voll ∧
     leistung { f with kuendigung := some ⟨2026, 10, 12⟩, tag := ⟨2026, 10, 12⟩, einfluss := .keiner } = some .offen ∧
@@ -352,6 +353,7 @@ theorem versvg_gefahr_versicherer_schweigt :
 /-- **Neue Gesetze muss man nicht melden,** und der Versicherer hat ein Jahr Zeit. Ob das Jahr mit dem Gesetz oder mit seiner Kenntnis beginnt, ist offen. -/
 theorem versvg_gefahr_gesetzesaenderung :
     meldepflicht .allgemein ⟨2025, 1, 1⟩ = false ∧ meldepflicht .fremd ⟨2025, 1, 1⟩ = true ∧ meldepflicht .allgemein ⟨1994, 12, 31⟩ = true ∧
+    meldepflicht .allgemein ⟨1995, 1, 1⟩ = false ∧
     nochKuendbar .allgemein ⟨2025, 6, 2⟩ ⟨2025, 9, 3⟩ ⟨2026, 6, 2⟩ = .ja ∧ nochKuendbar .allgemein ⟨2025, 6, 2⟩ ⟨2025, 9, 3⟩ ⟨2026, 6, 3⟩ = .offen ∧
     nochKuendbar .allgemein ⟨2025, 6, 2⟩ ⟨2025, 9, 3⟩ ⟨2026, 9, 3⟩ = .offen ∧ nochKuendbar .allgemein ⟨2025, 6, 2⟩ ⟨2025, 9, 3⟩ ⟨2026, 9, 4⟩ = .nein ∧
     nochKuendbar .fremd ⟨2025, 6, 2⟩ ⟨2025, 9, 3⟩ ⟨2025, 10, 6⟩ = .nein ∧
