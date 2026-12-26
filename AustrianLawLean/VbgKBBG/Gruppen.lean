@@ -83,7 +83,7 @@ keine Entscheidung zu diesem Gesetz.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 17 Abs 1 lit a und b und Abs 2, 21 Abs 3 und 4, 22 Abs 1 und 2, 23 Abs 2 bis 4 Vbg KBBG: Assistenzkräfte als Vertretung, Anzeige nach fünf Wochen, Art der alterserweiterten Gruppe, zweiter Montag im September, Mindestöffnung, Kernzeit, Randzeiten | `vertretungZulaessig`, `gruppenart`, `betreuungsjahrBeginn`, `randzeitZulaessig`
+-- Modultabelle: §§ 17 Abs 1 lit a und b und Abs 2, 21 Abs 3 und 4, 22 Abs 1 und 2, 23 Abs 2 bis 4 Vbg KBBG: Assistenzkräfte als Vertretung, Anzeige nach fünf Wochen, Art der alterserweiterten Gruppe, zweiter Montag im September, Mindestöffnung, Kernzeit, Randzeiten | `vertretungZulaessig`, `gruppenart`, `betreuungsjahrBeginn`, `randzeitGrenzeEingehalten`
 
 namespace AustrianLawLean.VbgKBBG.Gruppen
 
@@ -103,19 +103,25 @@ structure Assistenz where
   schule : Bool
   /-- Abgeschlossene Berufsausbildung. -/
   berufsausbildung : Bool
+  /-- § 14 Abs 3: die allgemeinen Voraussetzungen jeder Assistenzkraft (18 Jahre, verlässlich, gesundheitlich und sonst
+  geeignet; vor 18 nur mit berufsspezifischer Ausbildung). -/
+  grundvoraussetzungen : Wertung
 
 /-- § 17 Abs 1 lit a und b: Darf die Assistenzkraft an die Stelle der pädagogischen Fachkraft treten, solange keine
-geeignete zur Verfügung steht? `schulkindgruppe` unterscheidet lit b von lit a; inklusive Gruppen sind nicht erfasst. In
-lit b ist der Bezug der Aufzählung offen: `ja` nur, wenn Erfahrung und Schule oder Berufsausbildung vorliegen, `nein` nur
-ohne alle drei. -/
+geeignete zur Verfügung steht? Die Voraussetzungen des § 14 Abs 3 für jede Assistenzkraft gelten dazu
+(`grundvoraussetzungen`). `schulkindgruppe` unterscheidet lit b von lit a; inklusive Gruppen sind nicht erfasst. In lit b ist
+der Bezug der Aufzählung offen: `ja` nur, wenn Erfahrung und Schule oder Berufsausbildung vorliegen, `nein` nur ohne alle
+drei. -/
 def vertretungZulaessig (schulkindgruppe fachkraftVerfuegbar : Bool) (a : Assistenz) : Wertung :=
   if fachkraftVerfuegbar then .nein else
   let erfahrung := decide (12 ≤ a.erfahrungMonate)
-  if schulkindgruppe then
-    if erfahrung && (a.schule || a.berufsausbildung) then .ja
-    else if !erfahrung && !a.schule && !a.berufsausbildung then .nein
-    else .offen
-  else Wertung.ofBool (erfahrung && decide (4 ≤ a.praxisWochen))
+  let litText : Wertung :=
+    if schulkindgruppe then
+      if erfahrung && (a.schule || a.berufsausbildung) then .ja
+      else if !erfahrung && !a.schule && !a.berufsausbildung then .nein
+      else .offen
+    else Wertung.ofBool (erfahrung && decide (4 ≤ a.praxisWochen))
+  litText.und a.grundvoraussetzungen
 
 /-- § 17 Abs 2: Ist die Verwendung schriftlich anzuzeigen? -/
 def anzeigepflichtig (tage : Nat) (randzeit schulkindgruppe : Bool) : Bool :=
@@ -167,31 +173,35 @@ def mindestoeffnungErfuellt (stichtag : Datum) (ausgenommen : Bool) (von_ bis : 
   if ausgenommen then none else some (decide (von_ ≤ 450) && decide (750 ≤ bis))
 
 /-- § 23 Abs 3 Satz 2: Kernzeit bis 12.30 Uhr und höchstens 20 Stunden je Woche. -/
-def kernzeitZulaessig (ende minutenJeWoche : Nat) : Bool :=
+def kernzeitGrenzeEingehalten (ende minutenJeWoche : Nat) : Bool :=
   decide (ende ≤ 750) && decide (minutenJeWoche ≤ 1200)
 
 /-- § 23 Abs 4 Satz 1: Die Randzeiten am Anfang und Ende eines Tages zusammen höchstens 5 % der Wochenöffnungszeit. -/
-def randzeitZulaessig (randMinutenTaeglich wochenoeffnung : Nat) : Bool :=
+def randzeitGrenzeEingehalten (randMinutenTaeglich wochenoeffnung : Nat) : Bool :=
   decide (20 * randMinutenTaeglich ≤ wochenoeffnung)
 
 /-- § 23 Abs 4 Satz 2: die Mittagszeit als Randzeit höchstens eineinhalb Stunden. -/
-def mittagsrandzeitZulaessig (minuten : Nat) : Bool := decide (minuten ≤ 90)
+def mittagsrandzeitGrenzeEingehalten (minuten : Nat) : Bool := decide (minuten ≤ 90)
 
 /-! ## Beispiele und Sätze -/
 
 /-- § 17 Abs 1: ein Jahr Erfahrung und vier Wochen Praxis (Kleinkind, Kindergarten); in Schulkindgruppen Schule oder
 Berufsausbildung. -/
-theorem vertretung_beispiele :
-    let a : Assistenz := { erfahrungMonate := 12, praxisWochen := 4, schule := false, berufsausbildung := false }
+theorem vbg_kbbg_vertretung_beispiele :
+    let a : Assistenz :=
+      { erfahrungMonate := 12, praxisWochen := 4, schule := false, berufsausbildung := false, grundvoraussetzungen := .ja }
     vertretungZulaessig false false a = .ja ∧ vertretungZulaessig false false { a with erfahrungMonate := 11 } = .nein ∧
     vertretungZulaessig false false { a with praxisWochen := 3 } = .nein ∧ vertretungZulaessig false true a = .nein ∧
     vertretungZulaessig true false a = .offen ∧ vertretungZulaessig true false { a with schule := true } = .ja ∧
     vertretungZulaessig true false { a with berufsausbildung := true, praxisWochen := 0 } = .ja ∧
     vertretungZulaessig true false { a with erfahrungMonate := 0, schule := true } = .offen ∧
-    vertretungZulaessig true false { a with erfahrungMonate := 0 } = .nein := by decide
+    vertretungZulaessig true false { a with erfahrungMonate := 0 } = .nein ∧
+    vertretungZulaessig false false { a with grundvoraussetzungen := .nein } = .nein ∧
+    vertretungZulaessig false false { a with grundvoraussetzungen := .offen } = .offen ∧
+    vertretungZulaessig false false { a with erfahrungMonate := 11, grundvoraussetzungen := .offen } = .nein := by decide
 
 /-- § 17 Abs 2: 35 Tage ohne, 36 mit Anzeige; Randzeit und Schulkindgruppe ausgenommen. -/
-theorem anzeige_grenze :
+theorem vbg_kbbg_anzeige_grenze :
     anzeigepflichtig 35 false false = false ∧ anzeigepflichtig 36 false false = true ∧
     anzeigepflichtig 100 true false = false ∧ anzeigepflichtig 100 false true = false := by decide
 
@@ -238,8 +248,8 @@ theorem mindestoeffnung_grenze :
 /-- § 23 Abs 3 und 4: Kernzeit und Randzeiten an ihren Grenzen; bei 50 Stunden Wochenöffnung sind 150 Minuten Randzeit
 täglich die Grenze. -/
 theorem zeiten_grenzen :
-    kernzeitZulaessig 750 1200 = true ∧ kernzeitZulaessig 751 1200 = false ∧ kernzeitZulaessig 750 1201 = false ∧
-    randzeitZulaessig 150 3000 = true ∧ randzeitZulaessig 151 3000 = false ∧
-    mittagsrandzeitZulaessig 90 = true ∧ mittagsrandzeitZulaessig 91 = false := by decide
+    kernzeitGrenzeEingehalten 750 1200 = true ∧ kernzeitGrenzeEingehalten 751 1200 = false ∧ kernzeitGrenzeEingehalten 750 1201 = false ∧
+    randzeitGrenzeEingehalten 150 3000 = true ∧ randzeitGrenzeEingehalten 151 3000 = false ∧
+    mittagsrandzeitGrenzeEingehalten 90 = true ∧ mittagsrandzeitGrenzeEingehalten 91 = false := by decide
 
 end AustrianLawLean.VbgKBBG.Gruppen

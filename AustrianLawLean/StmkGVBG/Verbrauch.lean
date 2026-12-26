@@ -38,6 +38,9 @@ Verzögerung“ beim Wiederantritt; sonst hat Abs 1 keine Anwendung. Abs 6: Abs 
 infolge eines Unfalles. Abs 7: „Die Abs. 1 und 4 gelten auch für die notwendige Pflege eines Angehörigen gemäß § 30b Abs. 2
 und 4 während des Erholungsurlaubes“.
 
+**§ 30b Abs 7 GVBG (LST40030908):** „Die Dauer einer Urlaubsunterbrechung gemäß § 26g Abs. 7 ist auf das nach Abs. 3 und 4
+jeweils in Betracht kommende Ausmaß anzurechnen.“
+
 **§ 26i Abs 2 GVBG (LST40027522, in Kraft seit 1. März 2015):** Wer wegen einer abändernden dienstlichen Verfügung den Urlaub
 nicht antreten kann oder zurückberufen wird, dem „sind ihr/ihm die hiedurch entstandenen unvermeidlichen Mehrauslagen zu
 ersetzen, soweit sie nicht gemäß § 15 des Landes-Reisegebührengesetzes“ zu ersetzen sind; das umfasst die Mehrauslagen für
@@ -67,7 +70,8 @@ Anordnung, 8. April bis 31. Dezember 2020) ist befristet außer Kraft und nicht 
   ursächliche Erwerbstätigkeit, fehlende Mitteilung oder Bestätigung) gehen offenen Wertungen vor.
 * **Pflege (Abs 7):** Es gelten die Abs 1 und 4: die Dreitagesgrenze, die Ausnahme für Vorsatz und grobe Fahrlässigkeit (auf
   das Herbeiführen der Erkrankung bezogen, *Lesart*) und die Mitteilung; die Pflege muss notwendig sein. Abs 2 und 3 nennt
-  Abs 7 nicht.
+  Abs 7 nicht. Die Unterbrechung wird auf das restliche Ausmaß der Pflegefreistellung angerechnet (§ 30b Abs 7); *Lesart:*
+  Nur so viele Stunden bleiben vom Urlaub frei, wie von diesem Ausmaß noch übrig sind (`restPflegefreistellung`).
 
 ## Befunde
 
@@ -133,7 +137,7 @@ def dienstmonat (beginn tag : Datum) : Option Nat :=
       decide ((Datum.plusMonate beginn m).tag < beginn.tag ∧ tag = Datum.plusMonate beginn m) then none
   else [1, 2, 3, 4, 5, 6].find? fun m => Datum.lt tag (Datum.plusMonate beginn m)
 
-/-- § 26e Abs 2: Darf in den ersten sechs Dienstmonaten der Verbrauch am `tag` insgesamt `stunden` erreichen? `none` vor dem
+/-- § 26e Abs 2: Hält in den ersten sechs Dienstmonaten der Verbrauch von insgesamt `stunden` am `tag` die Obergrenze ein? `none` vor dem
 1. März 2015, vor dem Beginn und nach dem sechsten Monat. -/
 def verbrauchAmAnfang (beginn tag : Datum) (jahresStunden stunden : Nat) : Option Bool :=
   if Datum.lt tag ⟨2015, 3, 1⟩ then none
@@ -184,6 +188,8 @@ structure Verhinderung where
   pflichtenErfuellt : Wertung
   /-- Abs 7: Die Pflege eines Angehörigen im Sinn der Pflegefreistellung ist notwendig (nur beim Anlass Pflege). -/
   pflegeNotwendig : Wertung
+  /-- § 30b Abs 7: noch nicht verbrauchte Stunden der Pflegefreistellung nach Abs 3 und 4 (nur beim Anlass Pflege). -/
+  restPflegefreistellung : Nat
 
 /-- § 26g Abs 2 und 3 und die Vorsatzausnahme des Abs 1 als eine Wertung (bei Pflege nur Vorsatz und Notwendigkeit, siehe Lesarten). -/
 def keinAusschluss (v : Verhinderung) : Wertung :=
@@ -196,11 +202,12 @@ def nichtAnzurechnen (v : Verhinderung) : Wertung :=
   if v.kalendertage ≤ 3 then .nein
   else Wertung.und (keinAusschluss v) v.pflichtenErfuellt
 
-/-- § 26g Abs 1: nicht angerechnete Stunden; `none`, solange die Wertung offen ist. Für Urlaubsjahre vor 2016 `none`. -/
+/-- § 26g Abs 1 (bei Pflege mit § 30b Abs 7 auf das restliche Ausmaß der Pflegefreistellung begrenzt): nicht angerechnete
+Stunden; `none`, solange die Wertung offen ist. Für Urlaubsjahre vor 2016 `none`. -/
 def freieStunden (jahr : Nat) (v : Verhinderung) : Option Nat :=
   if jahr < erstesJahr then none
   else match nichtAnzurechnen v with
-    | .ja => some v.dienststunden
+    | .ja => some (if v.anlass = .pflege then min v.dienststunden v.restPflegefreistellung else v.dienststunden)
     | .nein => some 0
     | .offen => none
 
@@ -285,7 +292,7 @@ theorem stmk_vorgriff :
 def beispielKrank : Verhinderung :=
   { anlass := .krankheit, kalendertage := 4, dienststunden := 32, vorsatzOderGrobeFahrlaessigkeit := .nein,
     imAusland := false, krankenanstalt := false, erwerbstaetigkeitUrsaechlich := .nein, pflichtenErfuellt := .ja,
-    pflegeNotwendig := .ja }
+    pflegeNotwendig := .ja, restPflegefreistellung := 40 }
 
 /-- § 26g, Grenzen: vier Tage zählen nicht als Urlaub, drei schon; im Ausland nur mit Krankenanstalt; Vorsatz, ursächliche
 Erwerbstätigkeit und fehlende Meldung schließen aus; der Unfall ist gleich behandelt. -/
@@ -309,7 +316,11 @@ theorem stmk_pflege_ausland :
     freieStunden 2027 { beispielKrank with anlass := .pflege, kalendertage := 3 } = some 0 ∧
     freieStunden 2027 { beispielKrank with anlass := .pflege, pflichtenErfuellt := .nein } = some 0 ∧
     freieStunden 2027 { beispielKrank with anlass := .pflege, pflegeNotwendig := .nein } = some 0 ∧
-    freieStunden 2027 { beispielKrank with anlass := .pflege, vorsatzOderGrobeFahrlaessigkeit := .ja } = some 0 := by
+    freieStunden 2027 { beispielKrank with anlass := .pflege, vorsatzOderGrobeFahrlaessigkeit := .ja } = some 0 ∧
+    freieStunden 2027 { beispielKrank with anlass := .pflege, restPflegefreistellung := 8 } = some 8 ∧
+    freieStunden 2027 { beispielKrank with anlass := .pflege, restPflegefreistellung := 32 } = some 32 ∧
+    freieStunden 2027 { beispielKrank with anlass := .pflege, restPflegefreistellung := 0 } = some 0 ∧
+    freieStunden 2027 { beispielKrank with restPflegefreistellung := 0 } = some 32 := by
   decide
 
 /-- § 26i Abs 2: ohne Verfügung nichts; Reisegebühren werden abgezogen; Angehörige nur bei Unzumutbarkeit. -/

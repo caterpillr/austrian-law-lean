@@ -108,9 +108,11 @@ inductive Grundlage where
   | keine
   deriving DecidableEq, Repr
 
-/-- § 9 Abs 1: Darf der Betrieb aufgenommen werden? Bewilligung und Benützungsberechtigung nach dem Baugesetz. Bei einer
-alten Anzeige (§ 47 Abs 4) gilt die Einrichtung als bewilligt. -/
-def aufnahmeZulaessig (g : Grundlage) (benuetzungsberechtigung : Bool) : Bool :=
+/-- § 9 Abs 1: Liegen die beiden dort genannten Erfordernisse der Betriebsaufnahme vor (Bewilligung und
+Benützungsberechtigung nach dem Baugesetz)? Der Satz nennt notwendige Bedingungen: `false` heißt, der Betrieb darf nicht
+aufgenommen werden; `true` sagt nur, dass diese beiden erfüllt sind. Bei einer alten Anzeige (§ 47 Abs 4) gilt die
+Einrichtung als bewilligt. -/
+def aufnahmeErfordernisseErfuellt (g : Grundlage) (benuetzungsberechtigung : Bool) : Bool :=
   g != .keine && benuetzungsberechtigung
 
 /-- § 9 Abs 3 Satz 1: Ende der Entscheidungsfrist (rechnerisch). -/
@@ -172,28 +174,28 @@ def einstellungRechtzeitig (bekanntgegeben betriebsjahrEnde : Datum) (schriftlic
 
 /-- § 9a Satz 3: Erlischt die Bewilligung, weil der Betrieb ab `ersterTagOhne` bis zur Wiederaufnahme am `wiederaufnahme`
 eingestellt wird? Maßgebend ist, ob der Zeitraum länger als drei Jahre ist. Einstellungen, die vor dem 18. August 2026
-beginnen: `none`. -/
+beginnen, und eine Wiederaufnahme vor dem ersten Tag ohne Betrieb: `none`. -/
 def bewilligungErloschen (ersterTagOhne wiederaufnahme : Datum) : Option Bool :=
-  if Datum.lt ersterTagOhne novelle2026 then none else
+  if Datum.lt ersterTagOhne novelle2026 || Datum.lt wiederaufnahme ersterTagOhne then none else
   some (Datum.lt (ersterTagOhne.plusJahre 3) wiederaufnahme)
 
 /-! ## Beispiele und Sätze -/
 
 /-- § 9 Abs 1: beide Voraussetzungen und die alte Anzeige. -/
-theorem aufnahme_beispiele :
-    aufnahmeZulaessig .bewilligt true = true ∧ aufnahmeZulaessig .alteAnzeige true = true ∧
-    aufnahmeZulaessig .bewilligt false = false ∧ aufnahmeZulaessig .keine true = false := by decide
+theorem vbg_kbbg_betrieb_aufnahme_beispiele :
+    aufnahmeErfordernisseErfuellt .bewilligt true = true ∧ aufnahmeErfordernisseErfuellt .alteAnzeige true = true ∧
+    aufnahmeErfordernisseErfuellt .bewilligt false = false ∧ aufnahmeErfordernisseErfuellt .keine true = false := by decide
 
 /-- § 9 Abs 1: ohne Benützungsberechtigung nie. -/
-theorem ohne_benuetzung_nie (g : Grundlage) : aufnahmeZulaessig g false = false := by
-  simp [aufnahmeZulaessig]
+theorem ohne_benuetzung_nie (g : Grundlage) : aufnahmeErfordernisseErfuellt g false = false := by
+  simp [aufnahmeErfordernisseErfuellt]
 
-example : aufnahmeZulaessig .bewilligt false = false := ohne_benuetzung_nie _
+example : aufnahmeErfordernisseErfuellt .bewilligt false = false := ohne_benuetzung_nie _
 
 /-- § 9 Abs 4: Antrag vollständig am 1. März 2026 (Freitag, 1. Mai, ist frei). Ohne Bescheid ist am 30. April noch nichts
 eingetreten, am 2. und 3. Mai offen und ab 5. Mai die Bewilligung fingiert; ein Bescheid am 30. April verhindert sie. Ein vor
 dem 11. September 2023 eingeleitetes Verfahren läuft nach altem Recht, auch wenn der Antrag später vollständig wird. -/
-theorem fiktion_beispiele :
+theorem vbg_kbbg_fiktion_beispiele :
     fiktionEingetreten ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ none ⟨2026, 4, 30⟩ = some .nein ∧
     fiktionEingetreten ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ none ⟨2026, 5, 1⟩ = some .nein ∧
     fiktionEingetreten ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ none ⟨2026, 5, 2⟩ = some .offen ∧
@@ -224,7 +226,7 @@ theorem oeffnungszeiten_und_einfluss :
     aenderungBewilligungspflichtig ⟨2023, 9, 10⟩ a = none := by decide
 
 /-- § 9a: Ende des Betreuungsjahres 2026/27 ist der 12. September 2027; zwei Monate, Schriftform und Dauer. -/
-theorem einstellung_beispiele :
+theorem vbg_kbbg_einstellung_beispiele :
     einstellungRechtzeitig ⟨2027, 7, 12⟩ ⟨2027, 9, 12⟩ true true = some true ∧
     einstellungRechtzeitig ⟨2027, 7, 13⟩ ⟨2027, 9, 12⟩ true true = some false ∧
     einstellungRechtzeitig ⟨2027, 7, 1⟩ ⟨2027, 9, 12⟩ false true = some false ∧
@@ -233,9 +235,10 @@ theorem einstellung_beispiele :
     einstellungRechtzeitig ⟨2026, 8, 17⟩ ⟨2026, 9, 13⟩ true true = none := by decide +kernel
 
 /-- § 9a Satz 3: Genau drei Jahre lassen die Bewilligung bestehen, ein Tag mehr beendet sie. -/
-theorem erloeschen_grenze :
+theorem vbg_kbbg_erloeschen_grenze :
     bewilligungErloschen ⟨2027, 9, 13⟩ ⟨2030, 9, 13⟩ = some false ∧
     bewilligungErloschen ⟨2027, 9, 13⟩ ⟨2030, 9, 14⟩ = some true ∧
-    bewilligungErloschen ⟨2026, 8, 17⟩ ⟨2030, 1, 1⟩ = none := by decide
+    bewilligungErloschen ⟨2026, 8, 17⟩ ⟨2030, 1, 1⟩ = none ∧
+    bewilligungErloschen ⟨2027, 9, 13⟩ ⟨2027, 9, 12⟩ = none := by decide
 
 end AustrianLawLean.VbgKBBG.Betrieb

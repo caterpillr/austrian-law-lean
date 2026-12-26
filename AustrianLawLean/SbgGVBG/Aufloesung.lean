@@ -67,7 +67,7 @@ Ersatz entfiel erst mehr als fünf Jahre nach der Ausbildung. Das Modell rechnet
 
 * **Ausbildungskosten sinken monatlich (`sbg_ausbildung_monoton`, `sbg_ausbildung_staffel`):** Der Ersatz steigt mit der
   Dauer nie; an den Beispielwerten ist er je vollendetem Monat um ein Achtundvierzigstel kleiner und nach 48 Monaten null.
-* **Sichere Häfen sind keine Fristen (`sbg_sechs_wochen_grenze`):** Nach Ablauf der sechs Wochen sagt der Satz nicht, dass die
+* **Sichere Häfen sind keine Fristen (`sbg_gvbg_sechs_wochen_grenze`):** Nach Ablauf der sechs Wochen sagt der Satz nicht, dass die
   Kündigung verspätet ist.
 
 ## Rechtsprechung
@@ -90,7 +90,7 @@ für unwirksam. OGH 9ObA9/17i (ECLI:AT:OGH0002:2017:009OBA00009.17I.0228.000) be
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 114, 116 Abs 2 Z 7, Abs 5, 6, 118, 119 Gem-VBG (Salzburg) | `sbg_ausbildung_monoton`, `sbg_sechs_wochen_grenze`
+-- Modultabelle: §§ 114, 116 Abs 2 Z 7, Abs 5, 6, 118, 119 Gem-VBG (Salzburg) | `sbg_ausbildung_monoton`, `sbg_gvbg_sechs_wochen_grenze`
 
 namespace AustrianLawLean.SbgGVBG.Aufloesung
 
@@ -159,9 +159,10 @@ def organisationsgrund (stichtag : Datum) (notwendig : Wertung) (alterMonate die
   else if 600 ≤ alterMonate ∧ 120 ≤ dienstMonate then some .nein
   else some notwendig
 
-/-- § 116 Abs 6: sicherer Hafen für die Rechtzeitigkeit der Kündigung mit Gründen. -/
+/-- § 116 Abs 6: sicherer Hafen für die Rechtzeitigkeit der Kündigung mit Gründen. `none` vor dem 1. 8. 2026 und bei einer
+Kündigung vor dem Bekanntwerden. -/
 def rechtzeitigGekuendigt (stichtag bekannt kuendigung : Datum) (mitGruenden : Bool) : Option Wertung :=
-  if Datum.lt stichtag ⟨2026, 8, 1⟩ then none
+  if Datum.lt stichtag ⟨2026, 8, 1⟩ || Datum.lt kuendigung bekannt then none
   else if mitGruenden && Datum.le kuendigung (Datum.plusTage bekannt 42) then some .ja
   else some .offen
 
@@ -273,10 +274,11 @@ theorem sbg_organisationsgrund_grenze :
   decide
 
 /-- § 116 Abs 6: am 42. Tag sicher rechtzeitig, am 43. offen (nicht „verspätet“), ohne Gründe offen. -/
-theorem sbg_sechs_wochen_grenze :
+theorem sbg_gvbg_sechs_wochen_grenze :
     rechtzeitigGekuendigt ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 2, 12⟩ true = some .ja ∧
     rechtzeitigGekuendigt ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 2, 13⟩ true = some .offen ∧
-    rechtzeitigGekuendigt ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 2⟩ false = some .offen := by
+    rechtzeitigGekuendigt ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 2⟩ false = some .offen ∧
+    rechtzeitigGekuendigt ⟨2027, 1, 1⟩ ⟨2027, 1, 2⟩ ⟨2027, 1, 1⟩ true = none := by
   decide +kernel
 
 /-- § 119 Abs 2a: vier Werktage sicher, fünf offen. -/

@@ -1,0 +1,39 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000417",
+  "indizes": [
+    "31 Kinderbildung- und Betreuung"
+  ],
+  "normen": [
+    {
+      "kurz": "Vbg. KJHG",
+      "gesetzesnummer": "20000417",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LVB40042985",
+      "hash": "sha256:298a5e4e2dcce46d5c7d55541fc999f3728e11402c5f3e4ba8f675d26b0c99fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Strafen.lean"
+      ],
+      "notiz": "Fassung bis 31. 12. 2026"
+    },
+    {
+      "kurz": "Vbg. KJHG",
+      "gesetzesnummer": "20000417",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LVB40042989",
+      "hash": "sha256:38e6c17e8713070ff292679edf2041b328fc35d906ca7d15f2e9dc106a24b9c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Strafen.lean"
+      ],
+      "notiz": "Fassung bis 31. 12. 2026"
+    }
+  ]
+}

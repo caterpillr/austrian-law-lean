@@ -72,8 +72,7 @@ Abfragen (RIS, 26. 12. 2026), Entscheidungstexte der Justiz: ‚Gemeinde-Vertrag
 ‚… Kündigung Salzburg‘ (3), ‚… Urlaub Erkrankung‘ (0), ‚Gemeindevertragsbedienstetengesetz Ausbildungskosten‘ (1, anderes Land);
 Rechtssätze zu ‚Stmk GVBG §35‘, ‚Sbg Gem-VBG §116‘ und ‚§119‘: keine Treffer. Die Treffer wurden nur auf Fundstellen zu den
 modellierten Bestimmungen durchsucht. OGH 9ObA46/20k (ECLI:AT:OGH0002:2020:009OBA00046.20K.0729.000) betraf Entlassung und
-Eventualkündigung nach dem Stmk G-VBG, bei der die Vorinstanzen keinen Entlassungs- oder Kündigungsgrund sahen; die Folge des
-§ 33 Abs 3 Satz 2 entspricht dem.
+Eventualkündigung nach dem Stmk G-VBG, bei der die Vorinstanzen keinen Entlassungs- oder Kündigungsgrund sahen.
 
 ## Nicht modelliert
 
@@ -208,9 +207,9 @@ def sonderurlaubKind (stichtag : Datum) (ansuchen gemeinsamerHaushalt erhoehteBe
 
 /-- § 30 Abs 5: Braucht ein ununterbrochener Sonderurlaub vom `beginn` bis `ende` die Zustimmung des Gemeinderates (mehr als
 drei Monate, Monatsrechnung)? `none` vor dem 1. März 2015 und, wenn der dritte Monat den Tag des Beginns nicht hat
-(Beginn 31. März), für ein Ende am geklemmten letzten Tag (dort offen). -/
+(Beginn 31. März), für ein Ende am geklemmten letzten Tag (dort offen), und bei einem Ende vor dem Beginn. -/
 def brauchtGemeinderat (beginn ende : Datum) : Option Bool :=
-  if Datum.lt beginn ⟨2015, 3, 1⟩ then none
+  if Datum.lt beginn ⟨2015, 3, 1⟩ || Datum.lt ende beginn then none
   else if (Datum.plusMonate beginn 3).tag < beginn.tag ∧ ende = Datum.plusMonate beginn 3 then none
   else some (Datum.lt (Datum.vortag (Datum.plusMonate beginn 3)) ende)
 
@@ -295,7 +294,7 @@ theorem stmk_austritt :
     austrittsgrund ⟨2020, 10, 13⟩ true true true = none := by
   decide
 
-/-- § 30 Abs 2 und 4: bis fünf Arbeitstage je Jahr; bei entgegenstehenden Erfordernissen offen. -/
+/-- § 30 Abs 2 und 4: bis fünf Arbeitstage je Jahr; stehen zwingende Erfordernisse entgegen, 0; ist das offen, `none`. -/
 theorem stmk_sonderurlaub :
     sonderurlaubKind ⟨2027, 1, 1⟩ true true true 0 5 .nein = some 5 ∧
     sonderurlaubKind ⟨2027, 1, 1⟩ true true true 3 5 .nein = some 2 ∧
@@ -312,7 +311,7 @@ theorem stmk_sonderurlaub :
 theorem stmk_gemeinderat_grenze :
     brauchtGemeinderat ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ = some false ∧
     brauchtGemeinderat ⟨2027, 1, 1⟩ ⟨2027, 4, 1⟩ = some true ∧
-    brauchtGemeinderat ⟨2027, 3, 31⟩ ⟨2027, 6, 30⟩ = none ∧ brauchtGemeinderat ⟨2015, 2, 28⟩ ⟨2015, 3, 1⟩ = none := by
+    brauchtGemeinderat ⟨2027, 3, 31⟩ ⟨2027, 6, 30⟩ = none ∧ brauchtGemeinderat ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = none ∧ brauchtGemeinderat ⟨2015, 2, 28⟩ ⟨2015, 3, 1⟩ = none := by
   decide
 
 end AustrianLawLean.StmkGVBG.Aufloesung

@@ -24,7 +24,10 @@ Einigung zustande, ist der Dienstgeber „nach einer erfolgten schriftlichen Auf
 zu setzenden Frist zu verbrauchen, berechtigt, den Verbrauch von nicht verfallenem Erholungsurlaub aus vorangegangenen
 Kalenderjahren im Umfang von maximal zwei Wochen bzw 80 Stunden (bei Teilzeit gemäß § 41 aliquot) durch kalendermäßige
 Festsetzung anzuordnen.“ Abs 2: Ein Urlaubstag je Kalenderjahr kann einseitig bestimmt werden; der Zeitpunkt ist dem
-Dienstgeber „spätestens drei Monate im Vorhinein schriftlich bekannt zu geben.“
+Dienstgeber „spätestens drei Monate im Vorhinein schriftlich bekannt zu geben.“ Satz 3: „Kann die oder der
+Vertragsbedienstete den Urlaubstag auf Grund einer Verfügung gemäß § 46 nicht antreten, sind Dienstleistungen an diesem Tag
+besoldungsrechtlich wie Dienstleistungen an einem Sonn- oder Feiertag zu behandeln.“ Satz 4: „In diesem Fall besteht für das
+laufende Kalenderjahr kein Recht auf die neuerliche einseitige Bestimmung eines Urlaubstages.“
 
 **§ 44 Gem-VBG (LSB40003612, in Kraft seit 1. Jänner 2002):** Vertragsbediensteten „kann bei Vorliegen besonders
 berücksichtigungswürdiger Umstände auf ihren Antrag der Verbrauch des ganzen oder eines Teils des im nächsten Kalenderjahr
@@ -129,6 +132,14 @@ def bekanntgabeRechtzeitig (stichtag bekanntgabe urlaubstag : Datum) : Option We
       else if !vorwaerts ∧ !Datum.le bekanntgabe letzter ∧
           (Grundlagen.Fristende.endeAvgOderArt5 letzter).spaet < bekanntgabe.toTag then .nein
       else .offen)
+
+/-- § 42 Abs 2 Satz 3: Ist eine Dienstleistung am einseitig bestimmten Urlaubstag besoldungsrechtlich wie an einem Sonn- oder
+Feiertag zu behandeln? `some true`, wenn der bestimmte Tag (`bestimmt`) wegen einer Verfügung nach § 46
+(`wegenVerfuegung`) nicht angetreten werden konnte und an ihm Dienst geleistet wurde. Sonst sagt der Satz nichts (`none`),
+ebenso vor 2023. -/
+def dienstWieSonntag (stichtag : Datum) (bestimmt wegenVerfuegung dienstGeleistet : Bool) : Option Bool :=
+  if Datum.lt stichtag ⟨2023, 1, 1⟩ then none
+  else if bestimmt && wegenVerfuegung && dienstGeleistet then some true else none
 
 /-- § 42 Abs 2: Kann in diesem Kalenderjahr (noch) ein Tag einseitig bestimmt werden? `bestimmt` sagt, ob schon einer
 bestimmt wurde, auch einer, der wegen einer Verfügung nach § 46 nicht angetreten werden konnte. -/
@@ -254,6 +265,14 @@ theorem sbg_bekanntgabe_grenze :
     bekanntgabeRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 1, 16⟩ ⟨2027, 4, 15⟩ = some .nein ∧
     bekanntgabeRechtzeitig ⟨2027, 1, 1⟩ ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = some .offen ∧
     einseitigerTag ⟨2027, 1, 1⟩ false = some true ∧ einseitigerTag ⟨2027, 1, 1⟩ true = some false := by
+  decide
+
+/-- § 42 Abs 2 Satz 3 und 4: Nach einer Verfügung wird der Dienst an diesem Tag wie an einem Sonntag behandelt, und ein neuer
+Tag kann im Jahr nicht bestimmt werden. -/
+theorem sbg_gvbg_verfuegung_urlaubstag :
+    dienstWieSonntag ⟨2027, 1, 1⟩ true true true = some true ∧ einseitigerTag ⟨2027, 1, 1⟩ true = some false ∧
+    dienstWieSonntag ⟨2027, 1, 1⟩ true false true = none ∧ dienstWieSonntag ⟨2027, 1, 1⟩ false true true = none ∧
+    dienstWieSonntag ⟨2027, 1, 1⟩ true true false = none ∧ dienstWieSonntag ⟨2022, 12, 31⟩ true true true = none := by
   decide
 
 /-- § 44: Ermessen nur mit Antrag und Umständen, nur auf das nächste Jahr. -/

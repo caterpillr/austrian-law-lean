@@ -31,7 +31,7 @@ Fassungen, § 46 seit 1. 1. 2005 (§ 115 Abs 9); für frühere Ansprüche ist ni
 * **Der Vater muss seine Arbeitsunfähigkeit ab 60, die Mutter ab 55 nicht mehr nachweisen
   (`arbeitsfaehigkeit_entfaellt`).**
 * **Die Elternrente nach § 46 Abs 1 wird ab der Einkommensgrenze nicht gezahlt, knapp darunter in Höhe des Mindestbetrags
-  (`mindestbetrag_grenze`); ohne jedes Einkommen tritt der Richtsatz nach dem ASVG an ihre Stelle (`ohne_einkommen`).**
+  (`kovg_mindestbetrag_grenze`); ohne jedes Einkommen tritt der Richtsatz nach dem ASVG an ihre Stelle (`ohne_einkommen`).**
 
 **Annahmen:** (1) Die Beträge sind die der Anmerkungen des RIS für 2026; für andere Jahre `none`. (2) ‚insoweit zu zahlen,
 als das Einkommen den Betrag nicht erreicht‘ wird als `min(Rente, Grenze minus Einkommen)` gelesen; die Erhöhung nach Abs 3
@@ -48,7 +48,7 @@ Einkommen liegt unter der Grenze.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 44 bis 46 KOVG | `arbeitsfaehigkeit_entfaellt`, `mindestbetrag_grenze`, `ohne_einkommen`
+-- Modultabelle: §§ 44 bis 46 KOVG | `arbeitsfaehigkeit_entfaellt`, `kovg_mindestbetrag_grenze`, `ohne_einkommen`
 
 namespace AustrianLawLean.KOVG.Elternrente
 
@@ -125,7 +125,8 @@ def zuschlag (b : Betraege) (einkommen : Nat) : Nat := b.schwelle - einkommen
 /-- § 45 Abs 2 und § 46: die monatliche Elternrente in Cent bei der Erstfestsetzung. `arbeitsunfaehig`: nicht arbeitsfähig oder
 die Prüfung entfällt (`pruefungEntfaellt`). Ohne jedes Einkommen (`einkommen = 0`) tritt der Richtsatz an die Stelle von
 Abs 1 und 3 (Abs 4). `some 0`: nicht bedürftig oder arbeitsfähig. `none` für andere Jahre als 2026 und außer bei der
-Erstfestsetzung.
+Erstfestsetzung. Fällt später eine Voraussetzung weg, wird bis zum Monatsende gezahlt (§ 52 Abs 3,
+`KOVG.Leistungsbeginn.gezahltNachWegfall`).
 @key 10008166/p46/abs2
 @key 10008166/p46/abs3
 @key 10008166/p46/abs4
@@ -149,7 +150,7 @@ theorem beispiele_2026 :
     renteCent ⟨2027, 1, 1⟩ true false false true 130000 20000 = none := by decide
 
 /-- § 46 Abs 2, 5 und § 67: knapp unter der Grenze (1 031,70 €) der gerundete Mindestbetrag 5,10 €, ab der Grenze nichts. -/
-theorem mindestbetrag_grenze :
+theorem kovg_mindestbetrag_grenze :
     renteCent ⟨2026, 1, 1⟩ true false false true 130000 103169 = some 510 ∧
     renteCent ⟨2026, 1, 1⟩ true false false true 130000 102500 = some 670 ∧
     renteCent ⟨2026, 1, 1⟩ true false false true 130000 103170 = some 0 := by decide

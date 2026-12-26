@@ -101,7 +101,7 @@ def dauerErfuellt (ende stichtag : Datum) : Wertung :=
   else if Datum.lt ende stichtag then .ja else .offen
 
 /-- Beide Seiten des Jahrestags. -/
-theorem dauer_grenzen :
+theorem kovg_dauer_grenzen :
     dauerErfuellt ⟨2026, 3, 1⟩ ⟨2026, 2, 27⟩ = .nein ∧ dauerErfuellt ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = .offen ∧
     dauerErfuellt ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = .offen ∧ dauerErfuellt ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ = .ja := by decide
 
@@ -159,7 +159,8 @@ def eheEnde (e : Ehe) : Datum :=
   | _ => e.tod
 
 /-- § 34, § 36 und § 37 KOVG: Gebührt Witwen- oder Witwerrente dem Grunde nach? `tod`: `todZaehlt`. `none` vor dem 1. 7. 2005
-(Fassung der §§ 36 und 37), für eingetragene Partner vor dem 1. 1. 2010 (§ 111 Abs 2). `.offen` nur am Rand der Jahresfrist.
+(Fassung der §§ 36 und 37), für eingetragene Partner vor dem 1. 1. 2010 (§ 111 Abs 2) und bei einem Tod vor der Heirat.
+`.offen` nur am Rand der Jahresfrist.
 @key 10008166/p37/abs1
 @key 10008166/p37/abs2
 @key 10008166/p37/abs1/z1
@@ -168,7 +169,7 @@ def eheEnde (e : Ehe) : Datum :=
 @key 10008166/p37/abs2/z2
 @key 10008166/p111/abs2 -/
 def anspruch (stichtag : Datum) (tod : Bool) (e : Ehe) : Option Wertung :=
-  if Datum.lt stichtag ⟨2005, 7, 1⟩ ||
+  if Datum.lt stichtag ⟨2005, 7, 1⟩ || Datum.lt e.tod e.heirat ||
       (e.stellung == .eingetragenerPartner &&
         (Datum.lt stichtag ⟨2010, 1, 1⟩ || Datum.lt e.tod ⟨2010, 1, 1⟩)) then none
   else some (
@@ -187,7 +188,7 @@ def musterEhe : Ehe :=
 def musterSpaet : Ehe := { musterEhe with ereignisVorEhe := true, heirat := ⟨2025, 3, 1⟩, tod := ⟨2026, 2, 27⟩ }
 
 /-- § 37: alle Ausgänge. -/
-theorem anspruch_beispiele :
+theorem kovg_anspruch_beispiele :
     anspruch ⟨2026, 3, 3⟩ true musterEhe = some .ja ∧ anspruch ⟨2026, 3, 3⟩ false musterEhe = some .nein ∧
     anspruch ⟨2026, 3, 3⟩ true musterSpaet = some .nein ∧
     anspruch ⟨2026, 3, 3⟩ true { musterSpaet with tod := ⟨2026, 3, 1⟩ } = some .offen ∧
@@ -196,6 +197,7 @@ theorem anspruch_beispiele :
     anspruch ⟨2026, 3, 3⟩ true { musterEhe with stellung := .geschieden false ⟨2020, 1, 1⟩ } = some .nein ∧
     anspruch ⟨2026, 3, 3⟩ true { musterEhe with alleinschuld := true } = some .nein ∧
     anspruch ⟨2005, 6, 30⟩ true musterEhe = none ∧
+    anspruch ⟨2026, 3, 3⟩ true { musterEhe with heirat := ⟨2026, 3, 3⟩ } = none ∧
     anspruch ⟨2026, 12, 26⟩ true { musterSpaet with stellung := .geschieden true ⟨2025, 5, 1⟩, tod := ⟨2026, 6, 1⟩ } =
       some .nein := by decide
 
@@ -209,33 +211,33 @@ theorem lebensgefaehrtin_nie (tod : Bool) (e : Ehe) (h : e.stellung = .lebensgef
     (ha : anspruch ⟨2026, 12, 26⟩ tod e = some a) : a = .nein := by
   have hd : Datum.lt ⟨2026, 12, 26⟩ ⟨2005, 7, 1⟩ = false := by decide
   simp [anspruch, hd, h] at ha
-  exact ha.symm
+  exact ha.2.symm
 
 /-- Zu `lebensgefaehrtin_nie`. -/
 example : Wertung.nein = .nein :=
   lebensgefaehrtin_nie true { musterEhe with stellung := .lebensgefaehrtin } rfl _ (by decide)
 
 /-- § 37 Abs 2 Z 2: Eine vor dem Ereignis geschlossene Ehe braucht keine Dauer, auch nicht bei Tod am Hochzeitstag. -/
-theorem ehe_vor_ereignis_keine_jahresfrist (heirat tod : Datum) :
+theorem ehe_vor_ereignis_keine_jahresfrist (heirat tod : Datum) (hv : Datum.lt tod heirat = false) :
     anspruch ⟨2026, 12, 26⟩ true { musterEhe with heirat := heirat, tod := tod } = some .ja := by
   have hd : Datum.lt ⟨2026, 12, 26⟩ ⟨2005, 7, 1⟩ = false := by decide
   have hs : (Stellung.witwe == Stellung.lebensgefaehrtin) = false := by decide
-  simp [anspruch, hd, musterEhe, ohneUnterhalt, hs]
+  simp [anspruch, hd, hv, musterEhe, ohneUnterhalt, hs]
 
 /-- Zu `ehe_vor_ereignis_keine_jahresfrist`. -/
 example : anspruch ⟨2026, 12, 26⟩ true { musterEhe with heirat := ⟨2026, 5, 1⟩, tod := ⟨2026, 5, 1⟩ } = some .ja :=
-  ehe_vor_ereignis_keine_jahresfrist _ _
+  ehe_vor_ereignis_keine_jahresfrist _ _ (by decide)
 
 /-- § 37 Abs 2 Z 2: Ein versorgungsberechtigtes Kind aus der Ehe hebt die Jahresfrist auf, egal wie kurz die Ehe war. -/
-theorem kind_hebt_jahresfrist (heirat tod : Datum) :
+theorem kind_hebt_jahresfrist (heirat tod : Datum) (hv : Datum.lt tod heirat = false) :
     anspruch ⟨2026, 12, 26⟩ true { musterSpaet with heirat := heirat, tod := tod, kind := true } = some .ja := by
   have hd : Datum.lt ⟨2026, 12, 26⟩ ⟨2005, 7, 1⟩ = false := by decide
   have hs : (Stellung.witwe == Stellung.lebensgefaehrtin) = false := by decide
-  simp [anspruch, hd, musterSpaet, musterEhe, ohneUnterhalt, hs]
+  simp [anspruch, hd, hv, musterSpaet, musterEhe, ohneUnterhalt, hs]
 
 /-- Zu `kind_hebt_jahresfrist`. -/
 example : anspruch ⟨2026, 12, 26⟩ true { musterSpaet with heirat := ⟨2026, 1, 1⟩, tod := ⟨2026, 2, 1⟩, kind := true } =
-    some .ja := kind_hebt_jahresfrist _ _
+    some .ja := kind_hebt_jahresfrist _ _ (by decide)
 
 /-! ## Höhe (§ 35) -/
 
@@ -338,7 +340,8 @@ inductive Heiratsfolge where
   deriving DecidableEq, Repr
 
 /-- § 38 Abs 1 und 3 KOVG: `grund` ist der Monatsbetrag der Grundrente im Monat der Wiederverehelichung, `schwer`: Die neue
-Ehe (oder eingetragene Partnerschaft, § 111 Abs 2) wird mit einem Schwerbeschädigten geschlossen. `none` vor dem 1. 7. 2005.
+Ehe (oder eingetragene Partnerschaft, § 111 Abs 2) wird mit einem Schwerbeschädigten geschlossen. Bis wann die Rente noch
+gezahlt wird, rechnet `Leistungsbeginn.gezahltNachErloeschen`. `none` vor dem 1. 7. 2005.
 @key 10008166/p38/abs1
 @key 10008166/p38/abs3/satz1 -/
 def heirat (stichtag : Datum) (grund : Nat) (schwer : Bool) : Option Heiratsfolge :=
@@ -386,7 +389,7 @@ def musterAufloesung : Aufloesung :=
     abfertigungBezogen := true, erloschen := ⟨2024, 1, 10⟩ }
 
 /-- § 38 Abs 2: die Grenze der zweieinhalb Jahre und die Ausschlüsse. -/
-theorem wiederaufleben_beispiele :
+theorem kovg_wiederaufleben_beispiele :
     lebtAuf ⟨2026, 7, 8⟩ musterAufloesung = some .nein ∧ lebtAuf ⟨2026, 7, 9⟩ musterAufloesung = some .offen ∧
     lebtAuf ⟨2026, 7, 10⟩ musterAufloesung = some .offen ∧ lebtAuf ⟨2026, 7, 11⟩ musterAufloesung = some .ja ∧
     lebtAuf ⟨2024, 2, 1⟩ { musterAufloesung with abfertigungBezogen := false } = some .ja ∧

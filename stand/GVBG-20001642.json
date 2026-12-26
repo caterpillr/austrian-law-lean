@@ -266,6 +266,20 @@
       "dateien": [
         "AustrianLawLean/StmkGVBG/Aufloesung.lean"
       ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "30b",
+      "dokumentnummer": "LST40030908",
+      "hash": "sha256:65ee1969901f171a292733fd81b5ad3f82fd02a2c8d8534b100f25fc93ad269d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Verbrauch.lean"
+      ]
     }
   ]
 }

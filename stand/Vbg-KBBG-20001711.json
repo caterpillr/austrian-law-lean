@@ -316,6 +316,32 @@
         "AustrianLawLean/VbgKBBG/Gruppen.lean",
         "AustrianLawLean/VbgKBBG/Versorgung.lean"
       ]
+    },
+    {
+      "kurz": "Vbg. KBBG",
+      "gesetzesnummer": "20001711",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "37c",
+      "dokumentnummer": "LVB40045901",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Strafen.lean"
+      ],
+      "notiz": "tritt am 1. 1. 2027 in Kraft",
+      "gilt_ab": "2027-01-01"
+    },
+    {
+      "kurz": "Vbg. KBBG",
+      "gesetzesnummer": "20001711",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40045904",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Strafen.lean"
+      ],
+      "notiz": "Fassung ab 1. 1. 2027",
+      "gilt_ab": "2027-01-01"
     }
   ]
 }

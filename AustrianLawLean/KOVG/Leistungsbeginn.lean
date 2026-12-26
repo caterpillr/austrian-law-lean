@@ -43,7 +43,7 @@ Auszahlungstag wird für Jahre ab 2001 gerechnet.
 * **Eine einkommensabhängige Neubemessung gibt es seit 1. 2. 2017 nicht mehr (`keine_einkommensneubemessung`); der
   Ausgleich des § 52 Abs 2 greift dann nicht.**
 * **Vor einem Wochenende oder Feiertag wird früher gezahlt; am 1. Jänner zählt der Werktag vor dem 31. Dezember
-  (`auszahlung_beispiele`).**
+  (`kovg_auszahlung_beispiele`).**
 
 **Annahmen:** (1) Fälligkeit und Wirksamkeit werden als erster Tag des Monats angegeben. (2) Ob der Antrag nach Ablauf eines
 Jahres kommt, wird nach § 33 Abs 2 AVG und Art 5 EuFrÜb gerechnet; gehen die beiden Regeln auseinander, ist das Ergebnis
@@ -84,7 +84,7 @@ Abs 1 Z 3.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 51 bis 55b, 61, 66 KOVG, VwGH 89/09/0115 | `spaeter_antrag`, `rueckersatz_grenzen`, `auszahlung_beispiele`
+-- Modultabelle: §§ 51 bis 55b, 61, 66 KOVG, VwGH 89/09/0115 | `spaeter_antrag`, `kovg_rueckersatz_grenzen`, `kovg_auszahlung_beispiele`, `kovg_zahlung_bis_monatsende`
 
 namespace AustrianLawLean.KOVG.Leistungsbeginn
 
@@ -119,7 +119,7 @@ Voraussetzungen fällig.
 def faelligSofort (voraussetzungen : Datum) : Datum := voraussetzungen
 
 /-- § 51 Abs 1 und 3: Folgemonat, Monat der Erfüllung, Tag der Erfüllung. -/
-theorem faellig_beispiele :
+theorem kovg_faellig_beispiele :
     faelligBeschaedigt ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = some ⟨2026, 4, 1⟩ ∧
     faelligSchwerstzulage ⟨2026, 3, 1⟩ ⟨2026, 3, 15⟩ = some ⟨2026, 3, 1⟩ ∧
     faelligSofort ⟨2026, 3, 15⟩ = ⟨2026, 3, 15⟩ ∧ faelligBeschaedigt ⟨2005, 6, 30⟩ ⟨2005, 6, 1⟩ = none := by decide
@@ -135,10 +135,10 @@ inductive Beginn where
 Ablauf eines Jahres nach dem Sterbetag: Folgemonat des Sterbetags, sonst Folgemonat des Antrags. Berührt das Jahr die Zeit
 vom 22. 3. bis 30. 4. 2020 und kommt der Antrag bis zu 43 Tage nach dem Jahr, ist es `offen` (§ 2 Abs 1 Z 1 COVID-19-VwBG,
 `NOR40222503`, nimmt diese Zeit aus Fristen für verfahrenseinleitende Anträge aus; ob das Jahr des § 51 Abs 2 eine solche
-Frist ist, ist offen). `none` vor dem 1. 7. 2005.
+Frist ist, ist offen). `none` vor dem 1. 7. 2005 und bei einem Antrag vor dem Sterbetag.
 @key 10008166/p51/abs2 -/
 def beginnHinterbliebene (sterbetag antrag : Datum) : Option Beginn :=
-  if Datum.lt sterbetag ⟨2005, 7, 1⟩ then none
+  if Datum.lt sterbetag ⟨2005, 7, 1⟩ || Datum.lt antrag sterbetag then none
   else
     let ende := Datum.plusJahre sterbetag 1
     let gehemmt := Datum.le sterbetag ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende && Datum.le antrag (Datum.plusTage ende 43)
@@ -153,6 +153,7 @@ theorem spaeter_antrag :
     beginnHinterbliebene ⟨2025, 3, 15⟩ ⟨2026, 3, 16⟩ = some (.ab ⟨2025, 4, 1⟩) ∧
     beginnHinterbliebene ⟨2025, 3, 15⟩ ⟨2026, 3, 17⟩ = some (.ab ⟨2026, 4, 1⟩) ∧
     beginnHinterbliebene ⟨2005, 6, 30⟩ ⟨2005, 7, 1⟩ = none ∧
+    beginnHinterbliebene ⟨2025, 3, 15⟩ ⟨2025, 3, 14⟩ = none ∧
     beginnHinterbliebene ⟨2019, 6, 3⟩ ⟨2020, 7, 1⟩ = some (.offen ⟨2019, 7, 1⟩ ⟨2020, 8, 1⟩) ∧
     beginnHinterbliebene ⟨2019, 6, 3⟩ ⟨2020, 8, 3⟩ = some (.ab ⟨2020, 9, 1⟩) := by decide +kernel
 
@@ -190,7 +191,7 @@ def wirksamAb (stichtag : Datum) (a : Aenderung) : Option Datum :=
   | .familienzulage z => if Datum.lt stichtag zeitpunkt then some (ersterDesMonats z) else none
 
 /-- § 52 Abs 3: alle fünf Fälle am 15. 3. 2016, die einkommensbezogenen seit 2017 nicht mehr. -/
-theorem wirksam_beispiele :
+theorem kovg_wirksam_beispiele :
     wirksamAb ⟨2016, 3, 15⟩ (.allgemein ⟨2016, 3, 15⟩) = some ⟨2016, 4, 1⟩ ∧
     wirksamAb ⟨2016, 3, 15⟩ (.herabsetzung ⟨2016, 3, 15⟩) = some ⟨2016, 5, 1⟩ ∧
     wirksamAb ⟨2016, 3, 15⟩ (.erhoehung ⟨2016, 3, 15⟩) = some ⟨2016, 4, 1⟩ ∧
@@ -198,6 +199,36 @@ theorem wirksam_beispiele :
     wirksamAb ⟨2016, 3, 15⟩ (.familienzulage ⟨2016, 3, 15⟩) = some ⟨2016, 3, 1⟩ ∧
     wirksamAb ⟨2026, 3, 15⟩ (.einkommensgesetz ⟨2026, 3, 15⟩) = none ∧
     wirksamAb ⟨2005, 6, 30⟩ (.allgemein ⟨2005, 6, 1⟩) = none := by decide
+
+/-- § 52 Abs 2 Satz 1 und Abs 3 Satz 1 KOVG: Wird nach dem Wegfall einer Voraussetzung am Tag `wegfall` am `stichtag` noch
+gezahlt? Die Einstellung wirkt mit dem Monat nach der Veränderung (`wirksamAb`), bis dahin wird gezahlt. `none` vor dem
+1. 7. 2005. Gilt nur für Tage, an denen die Voraussetzungen vorher bestanden. -/
+def gezahltNachWegfall (stichtag wegfall : Datum) : Option Bool :=
+  (wirksamAb stichtag (.allgemein wegfall)).map fun ab => Datum.lt stichtag ab
+
+/-- Wie `gezahltNachWegfall`, wenn das Gesetz den Anspruch mit dem Ereignis selbst erlöschen lässt (§ 38 Abs 1: Im Falle der
+Wiederverehelichung ‚erlischt‘ der Anspruch; § 41 Abs 2: ‚erlischt mit der Verehelichung‘): vor dem Ereignis `ja`, ab dem
+Folgemonat `nein`, dazwischen `offen`, weil offen ist, ob das Erlöschen schon am Tag selbst wirkt oder erst mit der
+Einstellung nach § 52 Abs 3. `none` vor dem 1. 7. 2005. -/
+def gezahltNachErloeschen (stichtag ereignis : Datum) : Option Wertung :=
+  (gezahltNachWegfall stichtag ereignis).map fun weiter =>
+    if Datum.lt stichtag ereignis then .ja else if weiter then .offen else .nein
+
+/-- § 52 Abs 3: Ein Wegfall am Tag vor dem Monatsende, am Monatsletzten oder am Monatsersten: gezahlt wird bis zum Ende des
+Monats des Wegfalls. -/
+theorem kovg_zahlung_bis_monatsende :
+    gezahltNachWegfall ⟨2026, 5, 31⟩ ⟨2026, 5, 30⟩ = some true ∧ gezahltNachWegfall ⟨2026, 6, 1⟩ ⟨2026, 5, 30⟩ = some false ∧
+    gezahltNachWegfall ⟨2026, 5, 31⟩ ⟨2026, 5, 31⟩ = some true ∧ gezahltNachWegfall ⟨2026, 6, 1⟩ ⟨2026, 5, 31⟩ = some false ∧
+    gezahltNachWegfall ⟨2026, 6, 30⟩ ⟨2026, 6, 1⟩ = some true ∧ gezahltNachWegfall ⟨2026, 7, 1⟩ ⟨2026, 6, 1⟩ = some false ∧
+    gezahltNachWegfall ⟨2005, 6, 30⟩ ⟨2005, 6, 1⟩ = none := by decide
+
+/-- § 38 Abs 1 und § 41 Abs 2: vor dem Ereignis, im Rest des Monats und ab dem Folgemonat. -/
+theorem kovg_zahlung_nach_erloeschen :
+    gezahltNachErloeschen ⟨2026, 5, 9⟩ ⟨2026, 5, 10⟩ = some .ja ∧
+    gezahltNachErloeschen ⟨2026, 5, 10⟩ ⟨2026, 5, 10⟩ = some .offen ∧
+    gezahltNachErloeschen ⟨2026, 5, 31⟩ ⟨2026, 5, 10⟩ = some .offen ∧
+    gezahltNachErloeschen ⟨2026, 6, 1⟩ ⟨2026, 5, 10⟩ = some .nein ∧
+    gezahltNachErloeschen ⟨2005, 6, 30⟩ ⟨2005, 6, 1⟩ = none := by decide
 
 /-- § 113j Abs 1 Z 3 KOVG: Werden einkommensabhängige Renten noch neu bemessen? -/
 def einkommensneubemessung (stichtag : Datum) : Bool := Datum.lt stichtag zeitpunkt
@@ -219,7 +250,7 @@ def ausgleich (stichtag : Datum) (mindestElternrenteEingestellt : Bool) (renteAl
   else some ((renteAlt + einkommenAlt) - (renteNeu + einkommenNeu))
 
 /-- § 52 Abs 2: Die Rente fällt um 300, das Einkommen steigt um 100: 200 Ausgleich. -/
-theorem ausgleich_beispiele :
+theorem kovg_ausgleich_beispiele :
     ausgleich ⟨2016, 1, 1⟩ false 500 1000 200 1100 = some 200 ∧ ausgleich ⟨2016, 1, 1⟩ false 500 1000 200 1500 = some 0 ∧
     ausgleich ⟨2016, 1, 1⟩ true 500 1000 0 1100 = some 0 ∧ ausgleich ⟨2017, 2, 1⟩ false 500 1000 200 1100 = none := by decide
 
@@ -261,7 +292,7 @@ def anzeigefrist (kenntnis : Datum) (einkommensaenderungZ4 : Bool) : Option Ende
   if einkommensaenderungZ4 then none else some (endeAvgOderArt5 (Datum.plusTage kenntnis 14))
 
 /-- § 53: Kenntnis am Freitag, 6. 3. 2026: Ende am Freitag, 20. 3. 2026. -/
-theorem anzeige_beispiel :
+theorem kovg_anzeige_beispiel :
     anzeigefrist ⟨2026, 3, 6⟩ false = some (.am (Datum.toTag ⟨2026, 3, 20⟩)) ∧ anzeigefrist ⟨2026, 3, 6⟩ true = none := by
   decide +kernel
 
@@ -281,7 +312,7 @@ def rueckersatz (zahlung kenntnis : Datum) (handlung gutglaeubig : Bool) : Optio
     else .offen)
 
 /-- § 54 Abs 1: Kenntnis am 15. 3. 2026: die drei Jahre ab 1. 3. 2023. -/
-theorem rueckersatz_grenzen :
+theorem kovg_rueckersatz_grenzen :
     rueckersatz ⟨2023, 3, 1⟩ ⟨2026, 3, 15⟩ false false = some .ja ∧
     rueckersatz ⟨2023, 2, 28⟩ ⟨2026, 3, 15⟩ false false = some .nein ∧
     rueckersatz ⟨2026, 2, 28⟩ ⟨2026, 3, 15⟩ false false = some .ja ∧
@@ -316,7 +347,7 @@ gedeckt sind. -/
 def uebergangPflegezulage (zulage verpflegskosten ausRente : Nat) : Nat := min (zulage * 80 / 100) (verpflegskosten - ausRente)
 
 /-- § 55b Abs 1: Rente 1 000 €, Kosten 600 €: 600 € gehen über; bei Kosten 2 000 € 800 € und von der Zulage 400 €. -/
-theorem uebergang_beispiele :
+theorem kovg_uebergang_beispiele :
     uebergangBetrag 100000 60000 0 = 60000 ∧ uebergangBetrag 100000 200000 0 = 80000 ∧
     uebergangPflegezulage 50000 200000 80000 = 40000 ∧ uebergangPflegezulage 50000 80000 80000 = 0 := by decide
 
@@ -353,7 +384,7 @@ def ruhtAb (eintritt : Datum) : Datum := folgemonat eintritt
 def wiederAb (wegfall : Datum) : Datum := ersterDesMonats wegfall
 
 /-- § 61: eine Freiheitsstrafe bis zu einem Monat lässt den Anspruch nicht ruhen; Beginn und Ende. -/
-theorem ruhen_beispiele :
+theorem kovg_ruhen_beispiele :
     ruht (.freiheitsstrafe false) = false ∧ ruht (.freiheitsstrafe true) = true ∧ ruht .massnahme = true ∧
     ruhtAb ⟨2026, 3, 1⟩ = ⟨2026, 4, 1⟩ ∧ wiederAb ⟨2026, 4, 30⟩ = ⟨2026, 4, 1⟩ := by decide
 
@@ -376,7 +407,7 @@ def auszahlungstag (jahr monat : Nat) : Option Ende :=
 
 /-- § 66 Abs 2: 1. Jänner 2027 (Werktag vor dem 31. 12.), Samstag 1. 8. 2026 (Freitag, 31. 7.), Mittwoch 1. 4. 2026 selbst,
 Sonntag 1. 11. 2026 (Freitag oder Samstag). -/
-theorem auszahlung_beispiele :
+theorem kovg_auszahlung_beispiele :
     auszahlungstag 2027 1 = some (.am (Datum.toTag ⟨2026, 12, 30⟩)) ∧
     auszahlungstag 2026 8 = some (.am (Datum.toTag ⟨2026, 7, 31⟩)) ∧
     auszahlungstag 2026 4 = some (.am (Datum.toTag ⟨2026, 4, 1⟩)) ∧

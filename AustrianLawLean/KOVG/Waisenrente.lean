@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.KOVG.Witwenrente
+import AustrianLawLean.KOVG.Leistungsbeginn
 
 /-!
 # Waisenrente (§§ 39 bis 43 KOVG 1957)
@@ -14,6 +15,9 @@ Zitate:
 * **§ 40 Abs 1 Z 1 KOVG:** „seine unehelichen Kinder und die Stiefkinder, wenn er für deren Unterhalt gesorgt hat“.
 * **§ 41 Abs 2 KOVG:** „Der Anspruch auf Waisenrente erlischt mit der Verehelichung, wenn der Waise hiedurch gegenüber ihrem
   Ehegatten ein Anspruch auf Unterhalt erwächst.“
+* **§ 52 Abs 2 Satz 1 und Abs 3 Satz 1 KOVG** (Zahlungsende, `NOR40067157`): „Wenn eine Voraussetzung für die Leistung von
+  Beschädigtenrente oder Hinterbliebenenrente wegfällt, ist die Rente einzustellen“; die Einstellung „wird mit dem auf die
+  maßgebende Veränderung folgenden Monate wirksam“.
 * **§ 42 Abs 2 KOVG:** „Beim Zusammentreffen mehrerer Ansprüche auf Waisenversorgung nach diesem Bundesgesetz gebührt nur
   eine Waisenrente.“
 
@@ -28,9 +32,13 @@ Gerechnet wird mit den oben genannten Fassungen (§ 42 und § 43 seit 1. 1. 2002
 
 ## Befunde
 
+* **Die Voraussetzungen und die Zahlung sind zwei Fragen:** `voraussetzungenErfuellt` gilt für den Tag; gezahlt wird bis zum
+  Ende des Monats, in dem eine Voraussetzung wegfällt (`kovg_waisenrente_bis_monatsende`,
+  `KOVG.Leistungsbeginn.gezahltNachWegfall`).
 * **Nach dem 18. Geburtstag läuft die Rente nur auf Antrag weiter, höchstens bis 27 bei Ausbildung, ohne Altersgrenze bei
-  früh eingetretener Erwerbsunfähigkeit (`alter_grenzen`, `gebrechen_ohne_hoechstalter`).**
-* **Die Verehelichung beendet den Anspruch nur, wenn daraus ein Unterhaltsanspruch erwächst (`ehe_ohne_unterhalt`).**
+  früh eingetretener Erwerbsunfähigkeit (`kovg_waisen_alter_grenzen`, `gebrechen_ohne_hoechstalter`).**
+* **Die Verehelichung beendet den Anspruch nur, wenn daraus ein Unterhaltsanspruch erwächst (`ehe_ohne_unterhalt`).** Ob
+  die Rente für den Rest des Monats der Heirat noch gezahlt wird, ist offen (`KOVG.Leistungsbeginn.gezahltNachErloeschen`).
 
 **Annahmen:** (1) Ein Lebensjahr ist mit Ablauf des Tages vor dem Geburtstag vollendet (Lesart wie in `KOVG/Rente.lean`).
 (2) Die Voraussetzungen des § 41 Abs 1 Z 1 (Ausbildung, sich noch nicht selbst erhalten können, bei Einrichtungen nach § 3
@@ -50,7 +58,7 @@ sonst `none`; gerundet nach § 67. § 111 Abs 2 erstreckt § 41 auf eingetragene
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 39 bis 43 KOVG, VwGH 89/09/0070 | `alter_grenzen`, `gebrechen_ohne_hoechstalter`, `beitraege_2026`
+-- Modultabelle: §§ 39 bis 43, 52 KOVG, VwGH 89/09/0070: Voraussetzungen der Waisenrente, Zahlung bis zum Monatsende | `kovg_waisen_alter_grenzen`, `gebrechen_ohne_hoechstalter`, `beitraege_2026`, `kovg_waisenrente_bis_monatsende`
 
 namespace AustrianLawLean.KOVG.Waisenrente
 
@@ -94,14 +102,16 @@ structure Waise where
   jeVerheiratetMitUnterhalt : Bool
   deriving DecidableEq, Repr
 
-/-- § 34, § 39 bis 41 und § 43 KOVG: Gebührt die Waisenrente am Stichtag? `tod` ist `Witwenrente.todZaehlt` (§ 43 wie § 36 für
-Schwerbeschädigte). `none` vor dem 1. 1. 2002 (Fassung des § 43).
+/-- § 34, § 39 bis 41 und § 43 KOVG: Sind die Voraussetzungen der Waisenrente am Stichtag erfüllt? Das ist nicht das Ende der
+Zahlung: Fällt eine weg, wird bis zum Monatsende gezahlt (§ 52 Abs 3, `Leistungsbeginn.gezahltNachWegfall`). `tod` ist
+`Witwenrente.todZaehlt` (§ 43 wie § 36 für Schwerbeschädigte). `none` vor dem 1. 1. 2002 (Fassung des § 43) und vor der
+Geburt.
 @key 10008166/p41/abs1/z1
 @key 10008166/p41/abs1/z2
 @key 10008166/p41/abs2
 @key 10008166/p43 -/
-def anspruch (stichtag : Datum) (tod : Bool) (w : Waise) : Option Bool :=
-  if Datum.lt stichtag ⟨2002, 1, 1⟩ then none
+def voraussetzungenErfuellt (stichtag : Datum) (tod : Bool) (w : Waise) : Option Bool :=
+  if Datum.lt stichtag ⟨2002, 1, 1⟩ || Datum.lt stichtag w.geburt then none
   else some (
     tod && istWaise w.kind && !w.jeVerheiratetMitUnterhalt &&
       (!Datum.vollendetAmAnfang w.geburt stichtag 18 ||
@@ -113,22 +123,32 @@ def musterWaise : Waise :=
     jeVerheiratetMitUnterhalt := false }
 
 /-- § 39 und § 41 Abs 1: beide Seiten von 18 und 27. -/
-theorem alter_grenzen :
-    anspruch ⟨2026, 5, 14⟩ true musterWaise = some true ∧ anspruch ⟨2026, 5, 15⟩ true musterWaise = some false ∧
-    anspruch ⟨2026, 5, 15⟩ true { musterWaise with ausbildung := true, antrag := true } = some true ∧
-    anspruch ⟨2026, 5, 15⟩ true { musterWaise with ausbildung := true } = some false ∧
-    anspruch ⟨2035, 5, 14⟩ true { musterWaise with ausbildung := true, antrag := true } = some true ∧
-    anspruch ⟨2035, 5, 15⟩ true { musterWaise with ausbildung := true, antrag := true } = some false ∧
-    anspruch ⟨2026, 5, 14⟩ false musterWaise = some false ∧ anspruch ⟨2001, 12, 31⟩ true musterWaise = none := by decide
+theorem kovg_waisen_alter_grenzen :
+    voraussetzungenErfuellt ⟨2026, 5, 14⟩ true musterWaise = some true ∧ voraussetzungenErfuellt ⟨2026, 5, 15⟩ true musterWaise = some false ∧
+    voraussetzungenErfuellt ⟨2026, 5, 15⟩ true { musterWaise with ausbildung := true, antrag := true } = some true ∧
+    voraussetzungenErfuellt ⟨2026, 5, 15⟩ true { musterWaise with ausbildung := true } = some false ∧
+    voraussetzungenErfuellt ⟨2035, 5, 14⟩ true { musterWaise with ausbildung := true, antrag := true } = some true ∧
+    voraussetzungenErfuellt ⟨2035, 5, 15⟩ true { musterWaise with ausbildung := true, antrag := true } = some false ∧
+    voraussetzungenErfuellt ⟨2026, 5, 14⟩ false musterWaise = some false ∧ voraussetzungenErfuellt ⟨2001, 12, 31⟩ true musterWaise = none := by decide
+
+/-- § 41 Abs 1 mit § 52 Abs 3: Wird ein Kind 18 (ohne Ausbildung und Antrag), wird bis zum Ende dieses Monats gezahlt. Geboren
+am Tag vor Monatsende, am Monatsletzten und am Monatsersten (dort vollendet es das Jahr mit dem Vormonat, Annahme 1). -/
+theorem kovg_waisenrente_bis_monatsende :
+    voraussetzungenErfuellt ⟨2026, 5, 31⟩ true musterWaise = some false ∧
+    Leistungsbeginn.gezahltNachWegfall ⟨2026, 5, 31⟩ (Datum.vortag ⟨2026, 5, 15⟩) = some true ∧
+    Leistungsbeginn.gezahltNachWegfall ⟨2026, 6, 1⟩ (Datum.vortag ⟨2026, 5, 15⟩) = some false ∧
+    Leistungsbeginn.gezahltNachWegfall ⟨2026, 5, 31⟩ (Datum.vortag ⟨2026, 5, 30⟩) = some true ∧
+    Leistungsbeginn.gezahltNachWegfall ⟨2026, 6, 1⟩ (Datum.vortag ⟨2026, 5, 31⟩) = some false ∧
+    Leistungsbeginn.gezahltNachWegfall ⟨2026, 6, 1⟩ (Datum.vortag ⟨2026, 6, 1⟩) = some false := by decide
 
 /-- § 41 Abs 1 Z 2: Mit Gebrechen und Antrag gibt es keine Altersgrenze. -/
 theorem gebrechen_ohne_hoechstalter :
-    anspruch ⟨2080, 1, 1⟩ true { musterWaise with gebrechen := true, antrag := true } = some true := by decide
+    voraussetzungenErfuellt ⟨2080, 1, 1⟩ true { musterWaise with gebrechen := true, antrag := true } = some true := by decide
 
 /-- § 41 Abs 2: Die Verehelichung ohne Unterhaltsanspruch lässt den Anspruch bestehen, mit Unterhaltsanspruch erlischt er. -/
 theorem ehe_ohne_unterhalt :
-    anspruch ⟨2026, 1, 1⟩ true musterWaise = some true ∧
-    anspruch ⟨2026, 1, 1⟩ true { musterWaise with jeVerheiratetMitUnterhalt := true } = some false := by decide
+    voraussetzungenErfuellt ⟨2026, 1, 1⟩ true musterWaise = some true ∧
+    voraussetzungenErfuellt ⟨2026, 1, 1⟩ true { musterWaise with jeVerheiratetMitUnterhalt := true } = some false := by decide
 
 /-! ## Höhe (§ 42) -/
 
@@ -169,7 +189,7 @@ def erhoehungCent (stichtag : Datum) (erstfestsetzung ueberAchtzehn doppelwaise 
   else some (if ueberAchtzehn || doppelwaise then runden10 (grenzeCent richtsatz doppelwaise - einkommen) else 0)
 
 /-- § 42 Abs 3 mit angenommenem Richtsatz 1 300 €: Grenzen 676 € (einfach) und 1 014 € (doppelt). -/
-theorem erhoehung_beispiele :
+theorem kovg_erhoehung_beispiele :
     erhoehungCent ⟨2026, 1, 1⟩ true true false 130000 50000 = some 17600 ∧
     erhoehungCent ⟨2026, 1, 1⟩ true false false 130000 0 = some 0 ∧
     erhoehungCent ⟨2026, 1, 1⟩ true false true 130000 50000 = some 51400 ∧

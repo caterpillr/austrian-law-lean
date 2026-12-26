@@ -1,8 +1,9 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.VbgKBBG.Besuchsausnahmen
 
 /-!
-# Vorarlberg KBBG § 46: Verwaltungsübertretungen und Strafrahmen
+# Vorarlberg KBBG § 46 und Kinder- und Jugendhilfegesetz § 47: Verwaltungsübertretungen und Strafrahmen
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -22,10 +23,25 @@ erforderliche Bewilligung nach § 37c ausübt“).
 Geldstrafe bis zu 2.000 Euro zu bestrafen. Verwaltungsübertretungen nach Abs. 1 lit. c sind von der Bezirkshauptmannschaft mit
 einer Geldstrafe bis zu 440 Euro zu bestrafen.“
 
+Bis 31. Dezember 2026 braucht die Tagesbetreuung eine Bewilligung nach dem Vorarlberger Kinder- und Jugendhilfegesetz (KJH-G,
+Gesetzesnummer 20000417), § 30 (LVB40042985) und § 47 (LVB40042989).
+
+§ 30 Abs 1 KJH-G: „Natürliche Personen, ausgenommen nahe Angehörige und Pflegeeltern, die Kinder unter 14 Jahren für einen Teil
+des Tages regelmäßig und gegen Entgelt betreuen, bedürfen einer Bewilligung der Landesregierung.“
+
+§ 47 Abs 1 lit d KJH-G: „ein Kind ohne die erforderliche Bewilligung gemäß § 30 betreut“ oder die Betreuung nach Widerruf
+fortsetzt. Abs 2: „von der Bezirkshauptmannschaft mit einer Geldstrafe bis zu 2.000 Euro zu bestrafen“, sofern die Tat nicht
+gerichtlich strafbar oder nach anderen Verwaltungsstrafbestimmungen strenger bedroht ist. Abs 4: „Der Versuch ist strafbar.“
+
+Ab 1. Jänner 2027 (LGBl. Nr. 52/2026) steht die Bewilligung in § 37c KBBG (LVB40045901); § 1 Abs 2 lit e (LVB40045904) nimmt
+die Betreuung durch Verwandte oder Verschwägerte bis zum dritten Grad, Wahleltern und sonst mit Pflege oder Erziehung betraute
+Personen aus.
+
 ## Geltungsbeginn
 
-Das Gesetz trat am 1. Jänner 2023 in Kraft; die Funktion `uebertretung` gibt davor `none`. Die Tageseltern-Ziffer gilt erst ab
-1. Jänner 2027.
+Das Gesetz trat am 1. Jänner 2023 in Kraft; die Funktion `uebertretung` gibt davor `none`. Die Tageseltern-Ziffer des § 46
+gilt erst ab 1. Jänner 2027. `tageselternUebertretung` rechnet vor 2027 nach dem KJH-G in der seit 1. Jänner 2023 geltenden
+Fassung, davor `none`.
 
 ## Lesarten
 
@@ -34,7 +50,13 @@ Das Gesetz trat am 1. Jänner 2023 in Kraft; die Funktion `uebertretung` gibt da
   Meldung ansteckender Krankheiten (Abs 7) sind dort nicht genannt. Ob ein Bescheid (lit g) sie auferlegt, ist Eingabe.
 * **Vor dem Betreuungsjahr 2023/24** gelten §§ 14 und 24 noch nicht (§ 47 Abs 3), die darauf gestützten Verstöße sind
   dann keine Übertretung nach diesem Gesetz.
-* **Versuch** ist im Gesetz nicht genannt.
+* **Versuch** ist im KBBG nicht genannt (im KJH-G schon).
+* **`some false` bei `uebertretung`** heißt nur: nicht nach § 46 KBBG. Andere Gesetze sind damit nicht geprüft; für die
+  Tagesbetreuung rechnet `tageselternUebertretung` das KJH-G mit.
+* **Verfahren alten Rechts** (§ 47 Abs 3 letzter Satz): Für Betriebsaufnahmeverfahren, die vor dem 11. September 2023
+  eingeleitet wurden, gilt statt § 9 das frühere Recht; `uebertretung .ohneBewilligung` prüft das nicht.
+* **Tageseltern ab 2027:** Weder § 37c noch ein anderer Satz sagt, ab welchem Alter des Kindes oder ob ohne Entgelt eine
+  ‚Tätigkeit als Tageseltern‘ vorliegt. Fehlt eines der Merkmale des § 30 KJH-G, ist die Antwort `offen`.
 
 ## Rechtsprechung
 
@@ -50,11 +72,12 @@ keine Entscheidung zu diesem Gesetz.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 46 Vbg KBBG: welche Pflichtverstöße strafbar sind, 2.000 Euro und 440 Euro, Tageseltern ab 2027 | `uebertretung`, `strafrahmenCent`
+-- Modultabelle: § 46 Vbg KBBG und §§ 30, 47 KJH-G: welche Pflichtverstöße strafbar sind, 2.000 Euro und 440 Euro, Tageseltern schon vor 2027 nach dem KJH-G | `uebertretung`, `strafrahmenCent`, `tageselternUebertretung`
 
 namespace AustrianLawLean.VbgKBBG.Strafen
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Inkrafttreten (§ 47 Abs 1). -/
 def inKraft : Datum := ⟨2023, 1, 1⟩
@@ -98,7 +121,8 @@ inductive Tat where
   | sonstigerBescheid
   deriving DecidableEq, Repr
 
-/-- § 46 Abs 1: Ist die Tat am Tag `stichtag` eine Verwaltungsübertretung? Vor 2023 `none`. Die Pflichten aus §§ 14 und 24
+/-- § 46 Abs 1: Ist die Tat am Tag `stichtag` eine Verwaltungsübertretung nach diesem Gesetz (`some false`: nicht nach § 46,
+andere Gesetze nicht geprüft)? Vor 2023 `none`. Die Pflichten aus §§ 14 und 24
 gelten erst ab dem Betreuungsjahr 2023/24 (§ 47 Abs 3), jene aus § 34 Abs 3 schon ab 2023. -/
 def uebertretung (stichtag : Datum) : Tat → Option Bool :=
   fun t =>
@@ -121,7 +145,59 @@ def strafrahmenCent (stichtag : Datum) (t : Tat) : Option Nat :=
   | some true => some (if litC t then 44000 else 200000)
   | _ => none
 
+/-! ## Tagesbetreuung ohne Bewilligung: KJH-G bis 2026, KBBG ab 2027 -/
+
+/-- Merkmale der Betreuung eines Kindes ohne Bewilligung. -/
+structure Tagesbetreuung where
+  /-- Das Kind ist unter 14 Jahren. -/
+  unter14 : Bool
+  /-- Die Betreuung dauert einen Teil des Tages. -/
+  teilDesTages : Bool
+  regelmaessig : Bool
+  gegenEntgelt : Bool
+  /-- Ausgenommener Kreis: bis 2026 nahe Angehörige und Pflegeeltern (§ 30 Abs 1 KJH-G), ab 2027 Verwandte oder
+  Verschwägerte bis zum dritten Grad, Wahleltern und sonst mit Pflege oder Erziehung betraute Personen (§ 1 Abs 2 lit e). -/
+  ausgenommen : Bool
+  deriving DecidableEq, Repr
+
+/-- Alle Merkmale des § 30 Abs 1 KJH-G. -/
+def Tagesbetreuung.merkmale (b : Tagesbetreuung) : Bool :=
+  b.unter14 && b.teilDesTages && b.regelmaessig && b.gegenEntgelt
+
+/-- § 30 Abs 1 mit § 47 Abs 1 lit d KJH-G bis 2026, § 37c mit § 46 Abs 1 lit e KBBG ab 2027: Ist die Betreuung ohne die
+erforderliche Bewilligung eine Verwaltungsübertretung? Ausgenommener Kreis: `nein`. Ab 2027 ohne die Merkmale des § 30 KJH-G:
+`offen` (siehe Lesarten). Vor 2023 `none`. -/
+def tageselternUebertretung (stichtag : Datum) (b : Tagesbetreuung) : Option Wertung :=
+  if Datum.lt stichtag inKraft then none else
+  if b.ausgenommen then some .nein else
+  if Datum.lt stichtag tageselternAb then some (.ofBool b.merkmale)
+  else some (if b.merkmale then .ja else .offen)
+
+/-- Höchststrafe in Cent, wenn die Betreuung sicher eine Übertretung ist (§ 47 Abs 2 KJH-G, § 46 Abs 2 KBBG). -/
+def tageselternHoechststrafeCent (stichtag : Datum) (b : Tagesbetreuung) : Option Nat :=
+  if tageselternUebertretung stichtag b = some .ja then some 200000 else none
+
+/-- Muster: regelmäßig gegen Entgelt, Kind unter 14, nicht ausgenommen. -/
+def musterTagesbetreuung : Tagesbetreuung :=
+  { unter14 := true, teilDesTages := true, regelmaessig := true, gegenEntgelt := true, ausgenommen := false }
+
 /-! ## Beispiele und Sätze -/
+
+/-- KJH-G bis 2026, KBBG ab 2027: beide Seiten des Wechsels, ausgenommener Kreis, fehlende Merkmale, vor 2023. -/
+theorem vbg_kbbg_tagesbetreuung_beide_gesetze :
+    tageselternUebertretung ⟨2026, 12, 31⟩ musterTagesbetreuung = some .ja ∧
+    tageselternUebertretung ⟨2027, 1, 1⟩ musterTagesbetreuung = some .ja ∧
+    tageselternHoechststrafeCent ⟨2026, 12, 31⟩ musterTagesbetreuung = some 200000 ∧
+    tageselternUebertretung ⟨2026, 12, 31⟩ { musterTagesbetreuung with ausgenommen := true } = some .nein ∧
+    tageselternUebertretung ⟨2027, 1, 1⟩ { musterTagesbetreuung with ausgenommen := true } = some .nein ∧
+    tageselternUebertretung ⟨2026, 12, 31⟩ { musterTagesbetreuung with gegenEntgelt := false } = some .nein ∧
+    tageselternUebertretung ⟨2026, 12, 31⟩ { musterTagesbetreuung with unter14 := false } = some .nein ∧
+    tageselternUebertretung ⟨2026, 12, 31⟩ { musterTagesbetreuung with regelmaessig := false } = some .nein ∧
+    tageselternUebertretung ⟨2026, 12, 31⟩ { musterTagesbetreuung with teilDesTages := false } = some .nein ∧
+    tageselternUebertretung ⟨2027, 1, 1⟩ { musterTagesbetreuung with gegenEntgelt := false } = some .offen ∧
+    tageselternHoechststrafeCent ⟨2027, 1, 1⟩ { musterTagesbetreuung with gegenEntgelt := false } = none ∧
+    tageselternUebertretung ⟨2023, 1, 1⟩ musterTagesbetreuung = some .ja ∧
+    tageselternUebertretung ⟨2022, 12, 31⟩ musterTagesbetreuung = none := by decide
 
 /-- Vergleich mit `VbgKBBG.Besuchsausnahmen.hoechststrafe` für die Sätze des § 29 Abs 4, an beiden Seiten von 2023. -/
 theorem wie_besuchsausnahmen :

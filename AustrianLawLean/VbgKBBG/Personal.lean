@@ -84,7 +84,8 @@ keine Entscheidung zu diesem Gesetz.
 
 * § 14 Abs 2 und 5 (gesundheitliche und fachliche Eignung im Ganzen, Stellvertretung der Leitung) als eigene Prüfung.
 * § 5 (Rechtsträger) und § 34 Abs 2 (Personal der Spielgruppen, mit § 15 sinngemäß).
-* § 47 Abs 6 nur als Führungserlaubnis (`uebergangsFuehrung`); welche Gruppen ‚bestehende‘ sind, ist Eingabe.
+* § 47 Abs 6 nur als Führungserlaubnis (`uebergangsFuehrung`); welche Gruppen ‚bestehende‘ sind und wer darin überwiegend
+  betreut wird, ist Eingabe. Für andere Gruppen (etwa überwiegend Zweijährige) sagt Abs 6 nichts.
 * § 16 Abs 6 (Sprachförderung, „sollen“) und Abs 7 (Zeugnisse) und Abs 1 Satz 2 (Verordnung über weitere Ausbildungen).
 * § 18 Abs 1 bis 3 und 6 bis 9 (Anerkennung nach Unionsrecht und Nostrifikation); nur die Fristen des Abs 4.
 * § 18 Abs 5 (Eignungsprüfung binnen sechs Monaten).
@@ -93,7 +94,7 @@ keine Entscheidung zu diesem Gesetz.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 14 Abs 3 und 4, 15 Abs 1 und 2, 16 Abs 1 bis 5, 18 Abs 4, 19 Abs 1, 47 Abs 8 und 9 Vbg KBBG: Assistenzalter, Leitungsausbildung in drei Jahren, Verlässlichkeit, Zeugnisalter, Befähigung je Gruppe und Fassung, Anerkennungsfristen, Fortbildungsstunden | `assistenzAlterErfuellt`, `leitungZulaessig`, `befaehigt`, `fortbildungStunden`
+-- Modultabelle: §§ 14 Abs 3 und 4, 15 Abs 1 und 2, 16 Abs 1 bis 5, 18 Abs 4, 19 Abs 1, 47 Abs 8 und 9 Vbg KBBG: Assistenzalter, Leitungsausbildung in drei Jahren, Verlässlichkeit, Zeugnisalter, Befähigung je Gruppe und Fassung, Anerkennungsfristen, Fortbildungsstunden | `assistenzAlterErfuellt`, `leitungBefaehigungErfuellt`, `befaehigt`, `fortbildungStunden`
 
 namespace AustrianLawLean.VbgKBBG.Personal
 
@@ -124,10 +125,11 @@ structure Leitung where
   /-- § 47 Abs 8: am 1. Jänner 2023 bereits mit der Leitung betraut. -/
   schonAmStichtag2023 : Bool
 
-/-- § 14 Abs 4 Satz 2: Darf die Person die Leitung am Tag `heute` ausüben? Nur eine pädagogische Fachkraft, befähigt oder mit
-Ausbildung innerhalb von drei Jahren; `offen`, wenn das Fristende auf einen freien Tag fällt und es darauf ankommt. Wer am
-1. Jänner 2023 schon leitete, darf weiter (§ 47 Abs 8). Vor dem 11. September 2023 `none`. -/
-def leitungZulaessig (l : Leitung) (heute : Datum) : Option Wertung :=
+/-- § 14 Abs 4 Satz 2: Ist am Tag `heute` die Voraussetzung der Befähigung zur Leitung erfüllt? Nur eine pädagogische
+Fachkraft, befähigt oder mit Ausbildung innerhalb von drei Jahren (notwendige Bedingung, `ja` sagt nicht mehr); `offen`, wenn
+das Fristende auf einen freien Tag fällt und es darauf ankommt. Wer am 1. Jänner 2023 schon leitete, darf weiter
+(§ 47 Abs 8). Vor dem 11. September 2023 `none`. -/
+def leitungBefaehigungErfuellt (l : Leitung) (heute : Datum) : Option Wertung :=
   if Datum.lt heute personalAb then none else
   if l.schonAmStichtag2023 then some .ja else
   if !l.fachkraft then some .nein else
@@ -166,7 +168,7 @@ def verlaesslich (l : List Verurteilung) : Wertung :=
 /-- § 15 Abs 2 letzter Satz: Ist ein ausländischer Nachweis bei der Vorlage höchstens drei Monate alt? Für inländische
 Zeugnisse nennt der Satz keine Grenze (`none`). -/
 def zeugnisAktuell (auslaendisch : Bool) (ausgestellt vorgelegt : Datum) : Option Bool :=
-  if !auslaendisch then none else some (Datum.le vorgelegt (ausgestellt.plusMonate 3))
+  if !auslaendisch || Datum.lt vorgelegt ausgestellt then none else some (Datum.le vorgelegt (ausgestellt.plusMonate 3))
 
 /-! ## § 16: fachliche Befähigung -/
 
@@ -257,16 +259,34 @@ def befaehigt (stichtag : Datum) (g : Gruppe) (n : Nachweis) : Option Wertung :=
   if g ≠ .kleinkind ∧ Datum.lt stichtag (nachweisAb n) then some .nein
   else some (befaehigtKern g n)
 
-/-- § 47 Abs 9: Wer am 1. Jänner 2023 schon rechtmäßig in einer Einrichtung tätig war, darf diese Tätigkeit weiter ausüben,
-auch ohne Befähigung nach § 16. -/
-def darfTaetigSein (befaehigung : Wertung) (schonAmStichtag2023Taetig : Bool) : Wertung :=
-  befaehigung.oder (Wertung.ofBool schonAmStichtag2023Taetig)
+/-- § 14 Abs 2: Die pädagogische Fachkraft muss fachlich befähigt, verlässlich und gesundheitlich geeignet sein
+(„insbesondere“). Fehlt eines, `nein`; sind alle drei erfüllt, bleibt die übrige Eignung `offen`. -/
+def eignungFachkraft (befaehigung verlaesslichkeit gesundheit : Wertung) : Wertung :=
+  if (befaehigung.und (verlaesslichkeit.und gesundheit)) = .nein then .nein else .offen
 
-/-- § 47 Abs 6: Übergang für beim Inkrafttreten bestehende Gruppen nach dem Kinder- und Jugendhilfegesetz: Darf eine
-Fachkraft nach § 16 Abs 1 die Gruppe im Betreuungsjahr ab September `jahr` führen? `dreijaehrige`: überwiegend
-Dreijährige (lit a, bis 2025/26), sonst überwiegend Vier- und Fünfjährige (lit b, bis 2023/24). -/
-def uebergangsFuehrung (jahr : Nat) (bestehendeGruppe dreijaehrige : Bool) : Bool :=
-  bestehendeGruppe && decide (2023 ≤ jahr) && decide (jahr ≤ if dreijaehrige then 2025 else 2023)
+/-- § 47 Abs 9: Wer am 1. Jänner 2023 schon rechtmäßig tätig war, kann diese Tätigkeit (`dieselbeTaetigkeit`) weiter
+ausüben (`ja`), auch ohne Befähigung nach § 16. Sonst schließt eine fehlende Befähigung aus (`nein`); sie allein genügt nicht
+(§ 14 Abs 2: `offen`). -/
+def darfTaetigSein (befaehigung : Wertung) (schonAmStichtag2023RechtmaessigTaetig dieselbeTaetigkeit : Bool) : Wertung :=
+  if schonAmStichtag2023RechtmaessigTaetig && dieselbeTaetigkeit then .ja
+  else if befaehigung = .nein then .nein else .offen
+
+/-- Wer in der Gruppe überwiegend betreut wird (§ 47 Abs 6). -/
+inductive Ueberwiegend where
+  | dreijaehrige
+  | vierUndFuenfjaehrige
+  /-- Etwa Zweijährige: weder lit a noch lit b. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 47 Abs 6: Übergang für beim Inkrafttreten bestehende Gruppen nach dem Kinder- und Jugendhilfegesetz: Erlaubt der Satz
+einer Fachkraft nach § 16 Abs 1, die Gruppe im Betreuungsjahr ab September `jahr` zu führen? Dreijährige (lit a) bis 2025/26,
+Vier- und Fünfjährige (lit b) bis 2023/24. Vor 2023/24 `none` (es gilt noch das frühere Recht, § 47 Abs 3) und für andere
+Gruppen `none` (Abs 6 sagt nichts). -/
+def uebergangsFuehrung (jahr : Nat) (bestehendeGruppe : Bool) : Ueberwiegend → Option Bool
+  | .andere => none
+  | g => if jahr < 2023 then none
+    else some (bestehendeGruppe && decide (jahr ≤ if g = .dreijaehrige then 2025 else 2023))
 
 /-! ## § 18 Abs 4: Fristen der Anerkennung -/
 
@@ -318,13 +338,13 @@ theorem assistenz_grenze :
 theorem leitung_frist :
     let l : Leitung :=
       { befaehigt := false, uebernahme := ⟨2024, 3, 1⟩, abschluss := none, fachkraft := true, schonAmStichtag2023 := false }
-    leitungZulaessig l ⟨2027, 3, 1⟩ = some .ja ∧
-    leitungZulaessig l ⟨2027, 3, 2⟩ = some .nein ∧
-    leitungZulaessig { l with abschluss := some ⟨2027, 3, 1⟩ } ⟨2030, 1, 1⟩ = some .ja ∧
-    leitungZulaessig { l with abschluss := some ⟨2027, 3, 2⟩ } ⟨2030, 1, 1⟩ = some .nein ∧
-    leitungZulaessig { l with schonAmStichtag2023 := true } ⟨2030, 1, 1⟩ = some .ja ∧
-    leitungZulaessig { l with fachkraft := false, befaehigt := true } ⟨2025, 1, 1⟩ = some .nein ∧
-    leitungZulaessig l ⟨2023, 9, 10⟩ = none := by decide
+    leitungBefaehigungErfuellt l ⟨2027, 3, 1⟩ = some .ja ∧
+    leitungBefaehigungErfuellt l ⟨2027, 3, 2⟩ = some .nein ∧
+    leitungBefaehigungErfuellt { l with abschluss := some ⟨2027, 3, 1⟩ } ⟨2030, 1, 1⟩ = some .ja ∧
+    leitungBefaehigungErfuellt { l with abschluss := some ⟨2027, 3, 2⟩ } ⟨2030, 1, 1⟩ = some .nein ∧
+    leitungBefaehigungErfuellt { l with schonAmStichtag2023 := true } ⟨2030, 1, 1⟩ = some .ja ∧
+    leitungBefaehigungErfuellt { l with fachkraft := false, befaehigt := true } ⟨2025, 1, 1⟩ = some .nein ∧
+    leitungBefaehigungErfuellt l ⟨2023, 9, 10⟩ = none := by decide
 
 /-- § 15 Abs 1: die Verurteilung mit mehr als einem Jahr Drohung schließt aus; genau ein Jahr, Fahrlässigkeit, Tilgung und
 beschränkte Auskunft nicht; beim Sexualdelikt hilft die beschränkte Auskunft nicht, die Tilgung schon. -/
@@ -345,10 +365,11 @@ theorem verlaesslich_nie_ja (l : List Verurteilung) : verlaesslich l ≠ .ja := 
 example : verlaesslich [] ≠ .ja := verlaesslich_nie_ja _
 
 /-- § 15 Abs 2: Drei Monate genau sind noch aktuell, ein Tag mehr nicht. -/
-theorem zeugnis_grenze :
+theorem vbg_kbbg_zeugnis_grenze :
     zeugnisAktuell true ⟨2026, 3, 15⟩ ⟨2026, 6, 15⟩ = some true ∧
     zeugnisAktuell true ⟨2026, 3, 15⟩ ⟨2026, 6, 16⟩ = some false ∧
-    zeugnisAktuell false ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ = none := by decide
+    zeugnisAktuell false ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ = none ∧
+    zeugnisAktuell true ⟨2026, 3, 15⟩ ⟨2026, 3, 14⟩ = none := by decide
 
 /-- § 16 Abs 2: Der Bachelor befähigt für den Kindergarten erst ab 18. August 2026, der Quereinstieg ab 7. September 2023,
 Master und Universitätslehrgang ab 10. August 2024. -/
@@ -378,12 +399,21 @@ theorem befaehigung_gruppen :
     befaehigt ⟨2027, 1, 1⟩ .inklusivSchulkind .sondererzieher = some .ja := by decide
 
 /-- § 47 Abs 9 und Abs 6. -/
-theorem uebergang_beispiele :
-    darfTaetigSein .nein true = .ja ∧ darfTaetigSein .nein false = .nein ∧
-    uebergangsFuehrung 2025 true true = true ∧ uebergangsFuehrung 2026 true true = false ∧
-    uebergangsFuehrung 2023 true false = true ∧ uebergangsFuehrung 2024 true false = false ∧
-    uebergangsFuehrung 2024 false true = false ∧
-    uebergangsFuehrung 2019 true true = false := by decide
+theorem vbg_kbbg_uebergang :
+    darfTaetigSein .nein true true = .ja ∧ darfTaetigSein .nein true false = .nein ∧
+    darfTaetigSein .nein false true = .nein ∧ darfTaetigSein .ja false true = .offen ∧
+    darfTaetigSein .offen false false = .offen ∧
+    uebergangsFuehrung 2025 true .dreijaehrige = some true ∧ uebergangsFuehrung 2026 true .dreijaehrige = some false ∧
+    uebergangsFuehrung 2023 true .vierUndFuenfjaehrige = some true ∧
+    uebergangsFuehrung 2024 true .vierUndFuenfjaehrige = some false ∧
+    uebergangsFuehrung 2024 false .dreijaehrige = some false ∧
+    uebergangsFuehrung 2022 true .dreijaehrige = none ∧ uebergangsFuehrung 2019 true .dreijaehrige = none ∧
+    uebergangsFuehrung 2024 true .andere = none := by decide
+
+/-- § 14 Abs 2: Jede fehlende Voraussetzung schließt aus, alle drei zusammen reichen noch nicht für `ja`. -/
+theorem vbg_kbbg_eignung_fachkraft :
+    eignungFachkraft .nein .ja .ja = .nein ∧ eignungFachkraft .ja .nein .ja = .nein ∧
+    eignungFachkraft .ja .ja .nein = .nein ∧ eignungFachkraft .ja .ja .ja = .offen := by decide
 
 /-- § 16 Abs 4: Die kombinierten Prüfungen tragen auch die Kindergartengruppe, Erzieher und Lehramt nur die
 Schulkindgruppe. -/
@@ -398,7 +428,7 @@ theorem hort_nachweise :
     befaehigt ⟨2027, 1, 1⟩ .inklusivSchulkind .lehramt = some .nein := by decide
 
 /-- § 18 Abs 4: Fristen mit beiden Seiten (der 30. Juli und 30. April 2026 sind Werktage). -/
-theorem anerkennung_fristen :
+theorem vbg_kbbg_anerkennung_fristen :
     bestaetigungRechtzeitig ⟨2026, 3, 30⟩ ⟨2026, 4, 30⟩ = .ja ∧
     bestaetigungRechtzeitig ⟨2026, 3, 30⟩ ⟨2026, 5, 4⟩ = .nein ∧
     entscheidungRechtzeitig ⟨2026, 3, 30⟩ ⟨2026, 7, 30⟩ = .ja ∧

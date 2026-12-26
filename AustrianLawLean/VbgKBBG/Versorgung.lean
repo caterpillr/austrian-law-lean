@@ -86,7 +86,7 @@ keine Entscheidung zu diesem Gesetz.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6 Abs 3 bis 5, 24 Abs 3, 25 Abs 1, 29 Abs 1 Vbg KBBG: Versorgungsauftrag ab zwei, drei und bis zur vierten Schulstufe, Rahmenzeit, kein Rechtsanspruch, Aufforderung zur Sprachprüfung, Anmeldefrist zwischen März und Juni | `versorgung`, `sprachpruefungAuffordern`, `anmeldefristZulaessig`
+-- Modultabelle: §§ 6 Abs 3 bis 5, 24 Abs 3, 25 Abs 1, 29 Abs 1 Vbg KBBG: Versorgungsauftrag ab zwei, drei und bis zur vierten Schulstufe, Rahmenzeit, kein Rechtsanspruch, Aufforderung zur Sprachprüfung, Anmeldefrist zwischen März und Juni | `versorgung`, `sprachpruefungAuffordern`, `anmeldefristVorgabenErfuellt`
 
 namespace AustrianLawLean.VbgKBBG.Versorgung
 
@@ -203,14 +203,14 @@ def sprachpruefungAuffordern (jahr : Nat) (hauptwohnsitz wirdRegulaerSchulpflich
 /-! ## § 29 Abs 1: Anmeldefrist -/
 
 /-- § 29 Abs 1 Satz 3: Liegt die festgelegte Frist zwischen Anfang März und Ende Juni desselben Jahres, wurde sie spätestens
-eine Woche vor Beginn veröffentlicht und blieb sie bis zum Ablauf veröffentlicht? Die Woche wird zurückgerechnet: Fällt
-der Tag eine Woche vor Beginn auf einen freien Tag, ist für eine spätere Veröffentlichung als am Werktag davor `offen`.
-Vor 2023 `none`. -/
-def anmeldefristZulaessig (beginn ende veroeffentlicht veroeffentlichtBis : Datum) : Option Wertung :=
+eine Woche vor Beginn veröffentlicht und blieb sie bis zum Ablauf veröffentlicht? Die Woche wird zurückgerechnet (eine
+Veröffentlichung, kein Anbringen an eine Behörde): Fällt der Tag eine Woche vor Beginn auf einen Sonntag oder Feiertag, ist
+für eine Veröffentlichung nach dem Werktag davor `offen`. `ja` heißt nur, dass diese Vorgaben erfüllt sind. Vor 2023 `none`. -/
+def anmeldefristVorgabenErfuellt (beginn ende veroeffentlicht veroeffentlichtBis : Datum) : Option Wertung :=
   if Datum.lt beginn ⟨inkraftJahr, 1, 1⟩ || veroeffentlicht.jahr < 2000 || beginn.jahr < 2000 then none else
   let lage := Datum.le ⟨beginn.jahr, 3, 1⟩ beginn && Datum.le ende ⟨beginn.jahr, 6, 30⟩ && Datum.le beginn ende &&
     Datum.le ende veroeffentlichtBis
-  let spaetestens := Fristfunktion.rueckwaertsBehoerde.ende (argKalender .offen) (beginn.toTag - 7)
+  let spaetestens := Fristfunktion.rueckwaerts.ende (argKalender .offen) (beginn.toTag - 7)
   some ((Wertung.ofBool lage).und (spaetestens.rechtzeitig veroeffentlicht.toTag))
 
 /-! ## Beispiele und Sätze -/
@@ -251,13 +251,13 @@ example : versorgung 2030 { musterKind ⟨2027, 1, 1⟩ with hauptwohnsitz := fa
   ohne_hauptwohnsitz_keiner 2030 (by decide) _ rfl
 
 /-- § 6 Abs 5 zweiter Teil. -/
-theorem vorrang_beispiele :
+theorem vbg_kbbg_vorrang_beispiele :
     vorrang 2026 true true false true = .ja ∧ vorrang 2026 false true false true = .nein ∧ vorrang 2026 true true true true = .nein ∧
     vorrang 2026 true false true true = .nein ∧ vorrang 2026 true true false false = .offen ∧
     vorrang 2024 true true false true = .offen := by decide
 
 /-- § 24 Abs 3 Satz 1. -/
-theorem aufnahme_beispiele :
+theorem vbg_kbbg_versorgung_aufnahme_beispiele :
     aufnahmepflicht 2026 true true true false = some true ∧ aufnahmepflicht 2026 false true true false = some false ∧
     aufnahmepflicht 2026 true false true false = some false ∧ aufnahmepflicht 2026 true true false false = some false ∧
     aufnahmepflicht 2026 true true true true = some false ∧
@@ -275,14 +275,17 @@ theorem sprachpruefung_beispiele :
     sprachpruefungAuffordern 2022 true true false false ⟨2018, 1, 1⟩ = none := by decide
 
 /-- § 29 Abs 1: März bis Juni, eine Woche Vorlauf, veröffentlicht bis zum Ablauf. Eine Woche vor Montag, 8. März 2027, ist
-der 1. März (Werktag); eine Woche vor Samstag, 13. März, ist ein Samstag, dort bleibt der 6. März `offen`. -/
+der 1. März (Werktag); eine Woche vor Samstag, 13. März, der Samstag 6. März (bleibt); eine Woche vor Sonntag, 14. März, ein
+Sonntag, dort ist der 7. März `offen` und der 6. März rechtzeitig. -/
 theorem anmeldefrist_beispiele :
-    anmeldefristZulaessig ⟨2027, 3, 8⟩ ⟨2027, 6, 30⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 30⟩ = some .ja ∧
-    anmeldefristZulaessig ⟨2027, 3, 8⟩ ⟨2027, 6, 30⟩ ⟨2027, 3, 2⟩ ⟨2027, 6, 30⟩ = some .nein ∧
-    anmeldefristZulaessig ⟨2027, 3, 13⟩ ⟨2027, 6, 30⟩ ⟨2027, 3, 6⟩ ⟨2027, 6, 30⟩ = some .offen ∧
-    anmeldefristZulaessig ⟨2027, 2, 28⟩ ⟨2027, 6, 30⟩ ⟨2027, 2, 1⟩ ⟨2027, 6, 30⟩ = some .nein ∧
-    anmeldefristZulaessig ⟨2027, 3, 8⟩ ⟨2027, 7, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 7, 1⟩ = some .nein ∧
-    anmeldefristZulaessig ⟨2027, 3, 8⟩ ⟨2027, 6, 30⟩ ⟨2027, 2, 1⟩ ⟨2027, 6, 29⟩ = some .nein ∧
-    anmeldefristZulaessig ⟨2022, 3, 8⟩ ⟨2022, 6, 30⟩ ⟨2022, 2, 1⟩ ⟨2022, 6, 30⟩ = none := by decide +kernel
+    anmeldefristVorgabenErfuellt ⟨2027, 3, 8⟩ ⟨2027, 6, 30⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 30⟩ = some .ja ∧
+    anmeldefristVorgabenErfuellt ⟨2027, 3, 8⟩ ⟨2027, 6, 30⟩ ⟨2027, 3, 2⟩ ⟨2027, 6, 30⟩ = some .nein ∧
+    anmeldefristVorgabenErfuellt ⟨2027, 3, 13⟩ ⟨2027, 6, 30⟩ ⟨2027, 3, 6⟩ ⟨2027, 6, 30⟩ = some .ja ∧
+    anmeldefristVorgabenErfuellt ⟨2027, 3, 14⟩ ⟨2027, 6, 30⟩ ⟨2027, 3, 7⟩ ⟨2027, 6, 30⟩ = some .offen ∧
+    anmeldefristVorgabenErfuellt ⟨2027, 3, 14⟩ ⟨2027, 6, 30⟩ ⟨2027, 3, 6⟩ ⟨2027, 6, 30⟩ = some .ja ∧
+    anmeldefristVorgabenErfuellt ⟨2027, 2, 28⟩ ⟨2027, 6, 30⟩ ⟨2027, 2, 1⟩ ⟨2027, 6, 30⟩ = some .nein ∧
+    anmeldefristVorgabenErfuellt ⟨2027, 3, 8⟩ ⟨2027, 7, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 7, 1⟩ = some .nein ∧
+    anmeldefristVorgabenErfuellt ⟨2027, 3, 8⟩ ⟨2027, 6, 30⟩ ⟨2027, 2, 1⟩ ⟨2027, 6, 29⟩ = some .nein ∧
+    anmeldefristVorgabenErfuellt ⟨2022, 3, 8⟩ ⟨2022, 6, 30⟩ ⟨2022, 2, 1⟩ ⟨2022, 6, 30⟩ = none := by decide +kernel
 
 end AustrianLawLean.VbgKBBG.Versorgung

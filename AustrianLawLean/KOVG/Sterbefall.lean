@@ -61,7 +61,7 @@ Waisen nicht in häuslicher Gemeinschaft lebten), ist das Sterbegeld `offen` (`o
   Ergebnis hier sicher und nicht `offen` wie beim Beschädigten ohne Sterbevierteljahr.
 * **Eine noch nicht ausgezahlte Geldleistung steht nach dem Tod zuerst dem Ehegatten (eingetragenen Partner) zu, dann den
   Kindern und weiteren Angehörigen; wer weder unterhaltsverbunden noch im Haushalt war, wird übergangen
-  (`reihenfolge_beispiele`).**
+  (`kovg_reihenfolge_beispiele`).**
 
 **Annahmen:** (1) Geldleistungen werden nach § 67 auf volle 10 Cent gerundet (936,03 € zu 936,00 €, die Hälfte 468,015 € zu
 468,00 €). (2) § 47 Abs 3 ‚in halber Höhe des sich aus Abs. 2 ergebenden Betrages‘ wird als Hälfte nach der
@@ -80,7 +80,7 @@ des § 14 (`Zusatzrente.diaetGruppe`): § 46b Abs 1 nennt dieselben Beträge und
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 46b bis 48a, 113k KOVG, VwGH 91/09/0194 | `sterbegeld_entfaellt`, `ohne_vierteljahr_offen`, `reihenfolge_beispiele`
+-- Modultabelle: §§ 46b bis 48a, 113k KOVG, VwGH 91/09/0194 | `sterbegeld_entfaellt`, `ohne_vierteljahr_offen`, `kovg_reihenfolge_beispiele`
 
 namespace AustrianLawLean.KOVG.Sterbefall
 
@@ -112,7 +112,7 @@ zu einer.
 def diaetAuszahlungen (ansprueche : Nat) : Nat := min ansprueche 1
 
 /-- § 46b Abs 2. -/
-theorem diaet_nur_einmal : diaetAuszahlungen 3 = 1 := by decide
+theorem kovg_diaet_nur_einmal : diaetAuszahlungen 3 = 1 := by decide
 
 /-- § 47 Abs 1 und 3 KOVG: wer gestorben ist. -/
 inductive Verstorben where
@@ -208,23 +208,45 @@ def anrechnung (tod : Datum) : Bool := Datum.lt tod zeitpunktSterbevierteljahr
 /-- Für Todesfälle ab dem 1. 7. 2015 wird nicht angerechnet. -/
 theorem anrechnung_seit_2015 : anrechnung ⟨2015, 6, 30⟩ = true ∧ anrechnung ⟨2015, 7, 1⟩ = false := by decide
 
-/-- § 48 Abs 2 KOVG: Bezugsberechtigt sind Ehegatte oder waisenrentenberechtigte Kinder, die mit dem Verstorbenen in
-häuslicher Gemeinschaft gelebt haben; die Berechtigung besteht auch, wenn der Verstorbene beim Tod auf Dauer in einem Alters-
+/-- § 48 Abs 2 KOVG: die Stellung zum Verstorbenen. -/
+inductive VierteljahrStellung where
+  /-- Ehegatte oder eingetragener Partner (§ 111 Abs 2). -/
+  | ehegatte
+  | waisenberechtigtesKind
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 48 Abs 2 KOVG: Bezugsberechtigt sind nacheinander der Ehegatte und die waisenrentenberechtigten Kinder, die mit dem
+Verstorbenen in häuslicher Gemeinschaft gelebt haben. Ein Kind kommt nur zum Zug, wenn kein selbst berechtigter Ehegatte
+vorhanden ist (`ehegatteBerechtigtVorhanden`); andere Personen nie. Die Berechtigung besteht auch, wenn der Verstorbene beim Tod auf Dauer in einem Alters-
 oder Pflegeheim war und seit der Aufnahme (`heimSeit`) nicht mehr als sechs Monate verstrichen sind. Eine frühere
 Gemeinschaft verlangt der Wortlaut dafür nicht (VwGH 0792/70 zur früheren Fassung: Die Heimaufnahme auf Dauer hebt die
 Gemeinschaft auf).
 @key 10008166/p48/abs2 -/
-def vierteljahrBerechtigt (tod : Datum) (gemeinschaftBeimTod : Bool) (heimSeit : Option Datum) : Bool :=
-  gemeinschaftBeimTod || match heimSeit with
+def vierteljahrBerechtigt (tod : Datum) (stellung : VierteljahrStellung) (ehegatteBerechtigtVorhanden gemeinschaftBeimTod : Bool)
+    (heimSeit : Option Datum) : Bool :=
+  (match stellung with
+    | .ehegatte => true
+    | .waisenberechtigtesKind => !ehegatteBerechtigtVorhanden
+    | .andere => false) &&
+  (gemeinschaftBeimTod || match heimSeit with
     | some a => Datum.le tod (Datum.plusMonate a 6)
-    | none => false
+    | none => false)
 
 /-- § 48 Abs 2: genau sechs Monate nach der Heimaufnahme noch berechtigt, einen Tag später nicht. -/
-theorem heim_sechs_monate :
-    vierteljahrBerechtigt ⟨2026, 7, 10⟩ false (some ⟨2026, 1, 10⟩) = true ∧
-    vierteljahrBerechtigt ⟨2026, 7, 11⟩ false (some ⟨2026, 1, 10⟩) = false ∧
-    vierteljahrBerechtigt ⟨2026, 7, 10⟩ false none = false ∧
-    vierteljahrBerechtigt ⟨2026, 7, 10⟩ true none = true := by decide
+theorem kovg_heim_sechs_monate :
+    vierteljahrBerechtigt ⟨2026, 7, 10⟩ .ehegatte false false (some ⟨2026, 1, 10⟩) = true ∧
+    vierteljahrBerechtigt ⟨2026, 7, 11⟩ .ehegatte false false (some ⟨2026, 1, 10⟩) = false ∧
+    vierteljahrBerechtigt ⟨2026, 7, 10⟩ .ehegatte false false none = false ∧
+    vierteljahrBerechtigt ⟨2026, 7, 10⟩ .ehegatte false true none = true := by decide
+
+/-- § 48 Abs 2: Der Ehegatte geht den Kindern vor, andere Personen sind nie berechtigt. -/
+theorem kovg_vierteljahr_rangfolge :
+    vierteljahrBerechtigt ⟨2026, 7, 10⟩ .ehegatte true true none = true ∧
+    vierteljahrBerechtigt ⟨2026, 7, 10⟩ .waisenberechtigtesKind true true none = false ∧
+    vierteljahrBerechtigt ⟨2026, 7, 10⟩ .waisenberechtigtesKind false true none = true ∧
+    vierteljahrBerechtigt ⟨2026, 7, 10⟩ .waisenberechtigtesKind false false none = false ∧
+    vierteljahrBerechtigt ⟨2026, 7, 10⟩ .andere false true none = false := by decide
 
 /-- § 48a Abs 1 KOVG: die Reihenfolge der Bezugsberechtigten einer fälligen, noch nicht ausgezahlten Geldleistung. -/
 inductive Klasse where
@@ -244,7 +266,7 @@ def bezugsberechtigt (personen : List (Klasse × Bool)) : Option (Klasse × Nat)
     if n = 0 then none else some (k, n)
 
 /-- § 48a: Ehegatte vor Kind, ein Ehegatte ohne Bindung wird übergangen, zwei Geschwister teilen, sonst Nachlass. -/
-theorem reihenfolge_beispiele :
+theorem kovg_reihenfolge_beispiele :
     bezugsberechtigt [(.leiblichesKind, true), (.ehegatte, true)] = some (.ehegatte, 1) ∧
     bezugsberechtigt [(.ehegatte, false), (.leiblichesKind, true), (.leiblichesKind, true)] = some (.leiblichesKind, 2) ∧
     bezugsberechtigt [(.geschwister, true), (.geschwister, true), (.vater, false)] = some (.geschwister, 2) ∧
