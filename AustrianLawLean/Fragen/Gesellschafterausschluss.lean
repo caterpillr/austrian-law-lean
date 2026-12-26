@@ -30,10 +30,11 @@ theorem frage_ausschluss_gemeinsam :
 
 open AustrianLawLean.GesAusG.Abfindung in
 /-- **Frage:** Ich wurde aus einer AG ausgeschlossen, und die Abfindung ist mir zu niedrig. Was kann ich tun? **Antwort:** Sie können bei Gericht die Überprüfung beantragen, auch wenn Sie zugestimmt haben (§ 6 GesAusG).
-    Der Antrag muss in einem Monat ab der Eintragung bei Gericht sein: Bei Eintragung am 2. März 2026 ist das der 2. April 2026. Den Beschluss selbst können Sie wegen der Höhe nicht anfechten. -/
+    Der Antrag muss in einem Monat ab der Eintragung bei Gericht sein: Bei Eintragung am 2. März 2026 ist das der 2. April 2026. Hat schon ein anderer einen Antrag gestellt, geht es vielleicht auch später noch, sicher ist das nicht. Den Beschluss selbst können Sie wegen der Höhe nicht anfechten. -/
 theorem frage_ausschluss_preis :
     antragUeberpruefung (.gesellschafter true) false = .besteht ∧ ueberpruefungRechtzeitig (argKalender .offen) (kt 2026 3 2) none none (kt 2026 4 2) (kt 2026 4 2) true = some .ja ∧
-    ueberpruefungRechtzeitig (argKalender .offen) (kt 2026 3 2) none none (kt 2026 4 3) (kt 2026 4 3) true = some .nein ∧ klageMoeglich .rechtsprechung .anfechtung .abfindungZuNiedrig = .nein := by
+    ueberpruefungRechtzeitig (argKalender .offen) (kt 2026 3 2) none none (kt 2026 4 3) (kt 2026 4 3) true = some .nein ∧
+    ueberpruefungRechtzeitig (argKalender .offen) (kt 2026 3 2) none (some (kt 2026 5 4)) (kt 2026 6 2) (kt 2026 6 2) true = some .offen ∧ klageMoeglich .rechtsprechung .anfechtung .abfindungZuNiedrig = .nein := by
   decide +kernel
 
 open AustrianLawLean.GesAusG.Abfindung in

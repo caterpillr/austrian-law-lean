@@ -41,6 +41,10 @@ Rechtssätze nach Norm zu §§ 1 bis 11 (Justiz, VwGH, VfGH), abgefragt am 26. D
 
 Neu aus dem RIS geholt: das ganze Gesetz samt alten Fassungen. Der `.ris-cache` muss vor dem Gate kopiert werden.
 
+## Nach dem Review von #1417
+
+Die Module wurden auf dieselben Muster durchgesehen (`ja` aus einer nur notwendigen Bedingung, unmögliche Eingaben, fest verdrahtete Lesart). Geändert wurde eine Antwort: Beim Preis nennt sie jetzt auch den Antrag eines anderen. Der Beginn der Verjährung (Fälligkeit) steht als Auslegung im Kopf und kommt weiter aus `UmwG.Umwandlung.abfindungVerjaehrt`, weil beide Gesetze denselben Satz haben.
+
 ## Prüfungen
 
 * `lake build --wfail` für die drei Module in `GesAusG/`, die vier in `UmwG/`, `Fragen.Gesellschafterausschluss`, `Fragen.Umgruendung`, `Fragen.Spaltung` und `Faelle.Umgruendung` (nach dem Einmischen von main): Exit 0.
