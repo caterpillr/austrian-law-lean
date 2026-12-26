@@ -7,13 +7,16 @@ import AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Kärnten, Kärntner Allgemeine Gemeindeordnung, Gesetzesnummer 10000276, Fassung vom 26. Dezember 2026:
-§ 22 (`LKT40010148`, seit 1. April 2015), § 24 (`LKT40017173`, Nachwahl), § 66 (`LKT12005024`, seit 6. Oktober 1998), § 67 (`LKT40017195`, seit
+§ 18 (`LKT40020034`), § 22 (`LKT40010148`, seit 1. April 2015), §§ 37 bis 39 (`LKT40009141`, `LKT12004996`, `LKT40015699`), § 24 (`LKT40017173`, Nachwahl), § 66 (`LKT12005024`, seit 6. Oktober 1998), § 67 (`LKT40017195`, seit
 1. Jänner 2023). Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Zitate:
 * **§ 22 Abs 1:** „Der Gemeindevorstand besteht aus dem Bürgermeister und zwei Vizebürgermeistern und in Gemeinden mit mehr als
   1000 Einwohnern auch aus weiteren Mitgliedern.“ Die Gesamtzahl: 15 Mitglieder des Gemeinderates 4, 19: 5, 23: 6, 27, 31 und
   35: 7.
+* **§ 37 Abs 1 und 2:** beschlussfähig mit „mindestens zwei Drittel seiner Mitglieder“, in der zweiten Sitzung mit „mindestens die
+  Hälfte seiner Mitglieder einschließlich des Bürgermeisters“; § 38 verlangt für Wahlen dasselbe.
+* **§ 39 Abs 2:** „Stimmenthaltung und Erklärungen, weder zuzustimmen noch abzulehnen, gelten als Ablehnung.“
 * **§ 22 Abs 3:** „Der Bürgermeister ist in die Gesamtzahl der Mitglieder des Gemeindevorstandes (Abs. 1) nur dann einzurechnen,
   wenn er einer Gemeinderatspartei angehört, die Anspruch auf Vertretung im Gemeindevorstand hat“
 * **§ 66 Abs 2:** „Für einen Beschluß des Gemeinderates auf Erlassung einer Verordnung auf Durchführung eines Volksentscheides zur
@@ -23,7 +26,8 @@ Zitate:
   Bürgermeisters abgegeben, so endet das Amt des Bürgermeisters“
 * **§ 67 Abs 2:** „Ein Antrag auf Abwahl nach Abs. 1 lit. a muß von mehr als der Hälfte der Mitglieder jener Gemeinderatspartei,
   auf deren Vorschlag“ das Mitglied gewählt wurde, „in einer Sitzung des Gemeinderates eingebracht werden.“
-* **§ 67 Abs 4:** „Über einen ordnungsgemäßen Antrag auf Abwahl ist in geheimer Wahl mit Stimmzetteln zu entscheiden“; abgewählt
+* **§ 67 Abs 4:** „Über einen ordnungsgemäßen Antrag auf Abwahl ist in geheimer Wahl mit Stimmzetteln zu entscheiden, wobei die
+  Stimmabgabe in einer Wahlzelle zu erfolgen hat.“; abgewählt
   ist, wenn die Ja-Stimmen (lit a) „mehr als der Hälfte der Mitglieder jener Gemeinderatspartei“ entsprechen oder (lit b) „mehr
   als die Hälfte der abgegebenen Stimmen“ auf Abberufung lautet.
 * **§ 24 Abs 8:** „Im Falle des Endens des Amtes eines Vizebürgermeisters oder eines sonstigen Mitgliedes des Gemeindevorstandes
@@ -33,12 +37,16 @@ Zitate:
 
 § 22 gilt seit 1. April 2015; die Änderung der Gesamtzahl war ‚mit Beginn der auf die Kundmachung dieses Gesetzes folgenden
 Amtsperiode des Gemeinderates‘ anzuwenden (LGBl. Nr. 3/2015), davor (`LKT12004978`) hatten 35 Gemeinderatsmitglieder einen
-Vorstand mit 9. Weil die Amtsperiode im Frühjahr 2015 begann, wendet das Modell die neue Zahl ab 1. April 2015 an (*Lesart*) und
-gibt davor `none`. § 66 gilt seit 1998, § 67 seit 2023; davor `none`.
+Vorstand mit 9. Die Amtsperiode begann nach der Wahl 2015 je Gemeinde mit der ersten Sitzung; das Modell wendet die neue Zahl erst ab
+1. Jänner 2016 an (*Lesart*) und gibt davor `none`. § 66 gilt seit 1998, §§ 39 und 67 in der gelesenen Fassung seit 2023; davor
+`none` (der Beschluss zum Volksentscheid braucht § 39 und beginnt erst 2023).
 
 ## Lesarten
 
-* **„zwei Dritteln der Stimmen“ (§ 66 Abs 2).** Die abgegebenen Stimmen; die Anwesenheit ist gesondert gefordert.
+* **„zwei Dritteln der Stimmen“ (§ 66 Abs 2).** Nach § 39 Abs 2 gilt die Enthaltung als Ablehnung: zwei Drittel aller
+  Anwesenden ist ja, weniger als zwei Drittel von ja und nein ist nein, dazwischen `offen`.
+* **Abwahl im Gemeinderat.** Sie ist eine Wahl (§ 67 Abs 4); das Modell verlangt die Anwesenheit nach §§ 37 und 38. Die
+  Stimmabgabe in der Wahlzelle und die Tagesordnung nach § 67 Abs 3 sind Annahmen.
 * **Ersatzmitglieder.** § 67 erfasst sie ebenso.
 * **Acht Wochen.** 56 Tage ab dem Ende des Amtes.
 
@@ -59,7 +67,7 @@ Abgefragt am 26. Dezember 2026 (`ris.py judikatur`, VfGH und VwGH, ‚K-AGO §66
 
 -/
 
--- Modultabelle: §§ 22, 24 Abs 8, 66, 67 K-AGO | `ktn_vorstand_35_sieben`, `ktn_abwahl_zaehlt_alle_parteimitglieder`, `ktn_absetzung_beschluss_beispiel`
+-- Modultabelle: §§ 22, 24 Abs 8, 37 bis 39, 66, 67 K-AGO | `ktn_vorstand_35_sieben`, `ktn_abwahl_zaehlt_alle_parteimitglieder`, `ktn_absetzung_beschluss_beispiel`
 
 namespace AustrianLawLean.KtnAGO.Vorstand
 
@@ -69,7 +77,7 @@ open AustrianLawLean.GemeindeOrdnung.Beschluss
 open AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
 
 /-- Beginn der modellierten Fassung des § 22. -/
-def beginn22 : Datum := ⟨2015, 4, 1⟩
+def beginn22 : Datum := ⟨2016, 1, 1⟩
 
 /-- Beginn der modellierten Fassung des § 66. -/
 def beginn66 : Datum := ⟨1998, 10, 6⟩
@@ -78,21 +86,28 @@ def beginn66 : Datum := ⟨1998, 10, 6⟩
 def beginn67 : Datum := ⟨2023, 1, 1⟩
 
 /-- § 22 Abs 1: Gesamtzahl des Gemeindevorstandes nach der Zahl der Gemeinderatsmitglieder; `some none`, wenn die Staffel die
-Zahl nicht nennt. -/
+Zahl nicht nennt. Bei 11
+Mitgliedern (bis 1000 Einwohner, § 18) sind es Bürgermeister und zwei Vizebürgermeister. -/
 def vorstandsgroesse (stichtag : Datum) (gemeinderaete : Nat) : Option (Option Nat) :=
   seit beginn22 stichtag
-    (if gemeinderaete = 15 then some 4 else if gemeinderaete = 19 then some 5 else if gemeinderaete = 23 then some 6
+    (if gemeinderaete = 11 then some 3 else if gemeinderaete = 15 then some 4 else if gemeinderaete = 19 then some 5 else if gemeinderaete = 23 then some 6
      else if gemeinderaete = 27 ∨ gemeinderaete = 31 ∨ gemeinderaete = 35 then some 7 else none)
 
 /-- § 22 Abs 3: Zahl der Personen im Vorstand: der Bürgermeister ist nur eingerechnet, wenn seine Partei Anspruch hat. -/
 def mitgliederMitBuergermeister (gesamtzahl : Nat) (bgmFraktionMitAnspruch : Bool) : Nat :=
   if bgmFraktionMitAnspruch then gesamtzahl else gesamtzahl + 1
 
-/-- § 66 Abs 2: Beschluss zum Volksentscheid: drei Viertel der Mitglieder anwesend, zwei Drittel der Stimmen. -/
+/-- § 37 Abs 1 und 2, § 38: Beschlussfähigkeit mit zwei Dritteln, in der zweiten Sitzung mit der Hälfte. -/
+def beschlussfaehig (anwesend mitglieder : Nat) (zweiteSitzung : Bool) : Bool :=
+  mindestensZweiDrittel anwesend mitglieder || (zweiteSitzung && mindestensHaelfte anwesend mitglieder)
+
+/-- § 66 Abs 2: Beschluss zum Volksentscheid: drei Viertel der Mitglieder anwesend, zwei Drittel der Stimmen (*Lesart* zu
+Enthaltungen nach § 39 Abs 2). -/
 def absetzungEingeleitet (stichtag : Datum) (anwesend mitglieder ja nein : Nat) : Option Wertung :=
-  seit beginn66 stichtag
+  seit beginn67 stichtag
     (if mitglieder = 0 ∨ mitglieder < anwesend ∨ anwesend < ja + nein then .offen
-     else Wertung.ofBool (decide (3 * mitglieder ≤ 4 * anwesend) && decide (0 < ja) && mindestensZweiDrittel ja (ja + nein)))
+     else if !(decide (3 * mitglieder ≤ 4 * anwesend) && decide (0 < ja) && mindestensZweiDrittel ja (ja + nein)) then .nein
+     else if mindestensZweiDrittel ja anwesend then .ja else .offen)
 
 /-- § 66 Abs 3: Das Amt endet bei mehr als der Hälfte der gültigen Stimmen für die Absetzung. -/
 def amtEndet (stichtag : Datum) (ja gueltige : Nat) : Option Wertung :=
@@ -102,14 +117,22 @@ def amtEndet (stichtag : Datum) (ja gueltige : Nat) : Option Wertung :=
 def abwahlAntrag (stichtag : Datum) (unterschriften partei : Nat) : Option Wertung :=
   seit beginn67 stichtag (pruefeZahl unterschriften partei (mehrAlsHaelfte unterschriften partei))
 
-/-- § 67 Abs 4 lit a: Abwahl durch die Partei: mehr Ja-Stimmen als die Hälfte der Parteimitglieder. -/
-def abwahlDurchPartei (stichtag : Datum) (ja partei : Nat) (geheim : Bool) : Option Wertung :=
-  seit beginn67 stichtag (Wertung.und (Wertung.ofBool geheim) (pruefeZahl ja partei (mehrAlsHaelfte ja partei)))
+/-- § 67 Abs 4 lit a mit §§ 37, 38: Abwahl durch die Partei in geheimer Wahl in beschlussfähiger Sitzung: mehr Ja-Stimmen als
+die Hälfte der Parteimitglieder. -/
+def abwahlDurchPartei (stichtag : Datum) (ja partei anwesend mitglieder : Nat) (geheim zweiteSitzung : Bool) : Option Wertung :=
+  seit beginn67 stichtag
+    (if mitglieder = 0 ∨ mitglieder < anwesend ∨ mitglieder < partei ∨ anwesend < ja then .offen
+     else Wertung.und (Wertung.ofBool (geheim && beschlussfaehig anwesend mitglieder zweiteSitzung))
+       (pruefeZahl ja partei (mehrAlsHaelfte ja partei)))
 
-/-- § 67 Abs 4 lit b: Abwahl eines nach § 24 Abs 7a gewählten Mitglieds durch den Gemeinderat: mehr als die Hälfte der
-abgegebenen Stimmen. -/
-def abwahlDurchGemeinderat (stichtag : Datum) (ja abgegeben : Nat) (geheim : Bool) : Option Wertung :=
-  seit beginn67 stichtag (Wertung.und (Wertung.ofBool geheim) (pruefeZahl ja abgegeben (mehrAlsHaelfte ja abgegeben)))
+/-- § 67 Abs 4 lit b mit §§ 37, 38: Abwahl eines nach § 24 Abs 7a gewählten Mitglieds durch den Gemeinderat: mehr als die Hälfte
+der abgegebenen Stimmen. -/
+def abwahlDurchGemeinderat (stichtag : Datum) (ja abgegeben anwesend mitglieder : Nat) (geheim zweiteSitzung : Bool) :
+    Option Wertung :=
+  seit beginn67 stichtag
+    (if mitglieder = 0 ∨ mitglieder < anwesend ∨ anwesend < abgegeben then .offen
+     else Wertung.und (Wertung.ofBool (geheim && beschlussfaehig anwesend mitglieder zweiteSitzung))
+       (pruefeZahl ja abgegeben (mehrAlsHaelfte ja abgegeben)))
 
 /-- § 24 Abs 8: Nachwahl innerhalb von acht Wochen. -/
 def nachwahlRechtzeitig (ende wahl : Datum) : Option Wertung :=
@@ -117,19 +140,21 @@ def nachwahlRechtzeitig (ende wahl : Datum) : Option Wertung :=
 
 /-! ## Vorstandsgröße -/
 
-/-- Ab 2015 sind es bei 35 Gemeinderatsmitgliedern sieben; vor April 2015 sagt das Modell nichts. -/
+/-- Ab 2016 sind es bei 35 Gemeinderatsmitgliedern sieben; davor sagt das Modell nichts. -/
 theorem ktn_vorstand_35_sieben :
-    vorstandsgroesse ⟨2026, 3, 1⟩ 35 = some (some 7) ∧ vorstandsgroesse ⟨2015, 3, 31⟩ 35 = none := by decide +kernel
+    vorstandsgroesse ⟨2026, 3, 1⟩ 35 = some (some 7) ∧ vorstandsgroesse ⟨2015, 12, 31⟩ 35 = none := by decide +kernel
 
-example : vorstandsgroesse ⟨2026, 3, 1⟩ 15 = some (some 4) ∧ vorstandsgroesse ⟨2026, 3, 1⟩ 23 = some (some 6) ∧
-    vorstandsgroesse ⟨2026, 3, 1⟩ 21 = some none ∧ mitgliederMitBuergermeister 5 false = 6 := by decide +kernel
+example : vorstandsgroesse ⟨2026, 3, 1⟩ 11 = some (some 3) ∧ vorstandsgroesse ⟨2026, 3, 1⟩ 15 = some (some 4) ∧
+    vorstandsgroesse ⟨2026, 3, 1⟩ 23 = some (some 6) ∧ vorstandsgroesse ⟨2026, 3, 1⟩ 21 = some none ∧
+    mitgliederMitBuergermeister 5 false = 6 := by decide +kernel
 
 /-! ## Absetzung -/
 
-/-- Bei 19 Mitgliedern braucht es 15 Anwesende; 10 von 15 Stimmen reichen. -/
+/-- Bei 19 Mitgliedern braucht es 15 Anwesende; 10 Ja bei 15 Anwesenden reichen, 9 Ja, 4 Nein nicht sicher. -/
 theorem ktn_absetzung_beschluss_beispiel :
     absetzungEingeleitet ⟨2026, 3, 1⟩ 15 19 10 5 = some .ja ∧ absetzungEingeleitet ⟨2026, 3, 1⟩ 14 19 14 0 = some .nein ∧
-    absetzungEingeleitet ⟨2026, 3, 1⟩ 15 19 9 6 = some .nein := by decide +kernel
+    absetzungEingeleitet ⟨2026, 3, 1⟩ 15 19 9 4 = some .offen ∧ absetzungEingeleitet ⟨2026, 3, 1⟩ 15 19 9 6 = some .nein := by
+  decide +kernel
 
 example : amtEndet ⟨2026, 3, 1⟩ 501 1000 = some .ja ∧ amtEndet ⟨2026, 3, 1⟩ 500 1000 = some .nein ∧
     amtEndet ⟨1998, 10, 5⟩ 501 1000 = none := by decide +kernel
@@ -138,11 +163,16 @@ example : amtEndet ⟨2026, 3, 1⟩ 501 1000 = some .ja ∧ amtEndet ⟨2026, 3,
 
 /-- Bei sieben Parteimitgliedern braucht die Abwahl vier Ja, auch wenn nur drei abstimmen und alle Ja sagen. -/
 theorem ktn_abwahl_zaehlt_alle_parteimitglieder :
-    abwahlDurchPartei ⟨2026, 3, 1⟩ 4 7 true = some .ja ∧ abwahlDurchPartei ⟨2026, 3, 1⟩ 3 7 true = some .nein ∧
-    abwahlDurchGemeinderat ⟨2026, 3, 1⟩ 3 3 true = some .ja := by decide +kernel
+    abwahlDurchPartei ⟨2026, 3, 1⟩ 4 7 19 23 true false = some .ja ∧ abwahlDurchPartei ⟨2026, 3, 1⟩ 3 7 19 23 true false = some .nein ∧
+    abwahlDurchGemeinderat ⟨2026, 3, 1⟩ 3 3 19 23 true false = some .ja := by decide +kernel
+
+/-- Ohne Beschlussfähigkeit keine Abwahl: 12 von 23 reichen nur in der zweiten Sitzung. -/
+example : abwahlDurchPartei ⟨2026, 3, 1⟩ 4 7 12 23 true false = some .nein ∧
+    abwahlDurchPartei ⟨2026, 3, 1⟩ 4 7 12 23 true true = some .ja ∧
+    abwahlDurchGemeinderat ⟨2026, 3, 1⟩ 3 3 3 23 true true = some .nein := by decide +kernel
 
 example : abwahlAntrag ⟨2026, 3, 1⟩ 4 7 = some .ja ∧ abwahlAntrag ⟨2026, 3, 1⟩ 3 7 = some .nein ∧
-    abwahlDurchPartei ⟨2026, 3, 1⟩ 7 7 false = some .nein := by decide +kernel
+    abwahlDurchPartei ⟨2026, 3, 1⟩ 7 7 19 23 false false = some .nein := by decide +kernel
 
 /-- Acht Wochen ab Montag, 2. März: bis Montag, 27. April. -/
 example : nachwahlRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 27⟩ = some .ja ∧

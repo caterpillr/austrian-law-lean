@@ -7,10 +7,13 @@ import AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Tirol, Tiroler Gemeindeordnung 2001, Gesetzesnummer 20000101, Fassung vom 26. Dezember 2026:
-§ 23 (`LTI40040211`, seit 25. August 2017), § 25 (`LTI40042516`, seit 12. Juli 2019), § 27 (`LTI40016992`, seit 1. Juli 2001).
+§ 23 (`LTI40040211`, seit 25. August 2017), § 25 (`LTI40042516`, seit 12. Juli 2019), § 27 (`LTI40016992`, seit 1. Juli 2001), § 35 (`LTI40017000`), § 45 (`LTI40017010`).
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Zitate:
+* **§ 35 Abs 3:** „Über einen Antrag auf Selbstauflösung des Gemeinderates darf nur dann abgestimmt werden, wenn dieser in der in der
+  Einladung bekannt gegebenen Tagesordnung enthalten ist.“
+* **§ 45 Abs 3:** „Stimmenthaltung gilt als Ablehnung.“
 * **§ 23 Abs 3:** „In Gemeinden mit höchstens 1000 Einwohnern ist ein Bürgermeister-Stellvertreter zu wählen. In Gemeinden mit
   mehr als 1000 und höchstens 5000 Einwohnern kann der Gemeinderat einen zweiten Bürgermeister-Stellvertreter wählen, wenn dies
   zur Erfüllung der Aufgaben des Gemeindevorstandes erforderlich ist. In Gemeinden mit mehr als 5000 Einwohnern sind zwei
@@ -34,7 +37,11 @@ Die Funktionen geben vor dem Beginn der modellierten Fassung `none`. Die Fassung
 
 * **Der zweite Stellvertreter zwischen 1001 und 5000.** Ob er „erforderlich“ ist, ist eine Wertung.
 * **Weitere Mitglieder.** Mindestens eines: Abs 1 lit c nennt „einem oder mehreren weiteren stimmberechtigten Mitgliedern“.
-* **Zwei Drittel der abgegebenen Stimmen.** `ja` und `nein` sind abgegebene gültige Stimmen; Enthaltungen sind nicht gerechnet.
+* **Enthaltungen.** § 27 Abs 2 rechnet zwei Drittel „der abgegebenen Stimmen“, nach § 45 Abs 3 gilt die Enthaltung als
+  Ablehnung. Erreicht `ja` zwei Drittel aller Anwesenden, ja; erreicht es nicht einmal zwei Drittel von ja und nein, nein;
+  dazwischen `offen`.
+* **Weigerung.** Das dreimalige Fernbleiben ist ein Fall der Weigerung; eine ausdrückliche Weigerung ist eine eigene Eingabe.
+  Den Verlust spricht die Landesregierung mit Bescheid aus; `weigerung` prüft nur den Grund.
 
 ## Rechtsprechung
 
@@ -43,10 +50,10 @@ Parteistellung im Widmungsverfahren, nicht zum Mandat.
 
 ## Befunde
 
-* **Drei Fehlzeiten in Folge (`tir_weigerung_erst_beim_dritten_mal`).** Zwei reichen nie; die Aufforderung und das Fehlen eines
-  Entschuldigungsgrundes müssen hinzukommen.
-* **Die Selbstauflösung rechnet Stimmen, nicht Mitglieder (`tir_aufloesung_braucht_anwesenheit`).** Sieben Ja-Stimmen bei zehn
-  abgegebenen reichen, wenn mehr als die Hälfte der Mitglieder anwesend ist.
+* **Ohne ausdrückliche Weigerung erst beim dritten Fernbleiben (`tir_weigerung_erst_beim_dritten_mal`).** Die Aufforderung und das
+  Fehlen eines Entschuldigungsgrundes müssen hinzukommen.
+* **Die Selbstauflösung rechnet Stimmen, nicht Mitglieder (`tir_aufloesung_braucht_anwesenheit`).** Ohne mehr als die Hälfte der
+  Mitglieder gibt es keine Auflösung; eine Enthaltung kann die Antwort offen machen.
 
 ## Nicht modelliert
 
@@ -57,7 +64,7 @@ Parteistellung im Widmungsverfahren, nicht zum Mandat.
 
 -/
 
--- Modultabelle: §§ 23 Abs 3 und 4, 25 Abs 2 lit c, 27 Abs 2 TirGO 2001 | `tir_weigerung_erst_beim_dritten_mal`, `tir_aufloesung_braucht_anwesenheit`, `tir_stellvertreter_grenzen`
+-- Modultabelle: §§ 23 Abs 3 und 4, 25 Abs 2 lit c, 27 Abs 2, 35 Abs 3, 45 Abs 3 TirGO 2001 | `tir_weigerung_erst_beim_dritten_mal`, `tir_aufloesung_braucht_anwesenheit`, `tir_stellvertreter_grenzen`
 
 namespace AustrianLawLean.TirGO.Vorstand
 
@@ -87,17 +94,21 @@ def stellvertreterZulaessig (stichtag : Datum) (anzahl einwohner : Nat) (erforde
 def weitereZulaessig (stichtag : Datum) (weitere gemeinderaete : Nat) : Option Bool :=
   seit beginn23 stichtag (decide (1 ≤ weitere) && decide (4 * weitere ≤ gemeinderaete))
 
-/-- § 27 Abs 2: Selbstauflösung: mehr als die Hälfte der Mitglieder anwesend, wenigstens zwei Drittel der abgegebenen Stimmen. -/
-def selbstaufloesung (stichtag : Datum) (anwesend mitglieder ja nein : Nat) : Option Wertung :=
+/-- § 27 Abs 2, § 35 Abs 3, § 45 Abs 3: Selbstauflösung: auf der Tagesordnung der Einladung, mehr als die Hälfte der
+Mitglieder anwesend, wenigstens zwei Drittel der Stimmen (*Lesart* zu Enthaltungen, siehe Kopf). -/
+def selbstaufloesung (stichtag : Datum) (anwesend mitglieder ja nein : Nat) (aufTagesordnung : Bool) : Option Wertung :=
   seit beginn27 stichtag
     (if mitglieder = 0 ∨ mitglieder < anwesend ∨ anwesend < ja + nein then .offen
-     else Wertung.ofBool (mehrAlsHaelfteDerMitglieder anwesend mitglieder && decide (0 < ja) &&
-       mindestensZweiDrittel ja (ja + nein)))
+     else if !(aufTagesordnung && mehrAlsHaelfteDerMitglieder anwesend mitglieder && decide (0 < ja) &&
+       mindestensZweiDrittel ja (ja + nein)) then .nein
+     else if mindestensZweiDrittel ja anwesend then .ja else .offen)
 
-/-- § 25 Abs 2 lit c: Weigerung: dreimaliges aufeinander folgendes unentschuldigtes Fernbleiben, trotz Aufforderung. -/
-def weigerung (stichtag : Datum) (fehlInFolge : Nat) (aufgefordert : Bool) (triftigerGrund : Wertung) : Option Wertung :=
+/-- § 25 Abs 2 lit c: Weigerung trotz Aufforderung und ohne triftigen Grund: ausdrücklich oder durch dreimaliges aufeinander
+folgendes unentschuldigtes Fernbleiben. -/
+def weigerung (stichtag : Datum) (ausdruecklich : Bool) (fehlInFolge : Nat) (aufgefordert : Bool)
+    (triftigerGrund : Wertung) : Option Wertung :=
   seit beginn25 stichtag
-    (Wertung.und (Wertung.ofBool (decide (3 ≤ fehlInFolge) && aufgefordert)) (Wertung.nicht triftigerGrund))
+    (Wertung.und (Wertung.ofBool ((ausdruecklich || decide (3 ≤ fehlInFolge)) && aufgefordert)) (Wertung.nicht triftigerGrund))
 
 /-! ## Vorstand -/
 
@@ -114,26 +125,30 @@ example : weitereZulaessig ⟨2026, 3, 1⟩ 4 17 = some true ∧ weitereZulaessi
 
 /-! ## Selbstauflösung -/
 
-/-- Sieben von zehn abgegebenen Stimmen reichen bei 11 von 17 Anwesenden; bei nur 8 Anwesenden fehlt die Anwesenheit. -/
+/-- Zehn von elf Anwesenden stimmen ab: sieben Ja reichen bei elf nicht sicher, acht sicher; bei acht Anwesenden fehlt die
+Anwesenheit. -/
 theorem tir_aufloesung_braucht_anwesenheit :
-    selbstaufloesung ⟨2026, 3, 1⟩ 11 17 7 3 = some .ja ∧ selbstaufloesung ⟨2026, 3, 1⟩ 8 17 7 1 = some .nein ∧
-    selbstaufloesung ⟨2026, 3, 1⟩ 11 17 6 4 = some .nein := by decide +kernel
+    selbstaufloesung ⟨2026, 3, 1⟩ 11 17 8 3 true = some .ja ∧ selbstaufloesung ⟨2026, 3, 1⟩ 8 17 7 1 true = some .nein ∧
+    selbstaufloesung ⟨2026, 3, 1⟩ 11 17 7 3 true = some .offen ∧ selbstaufloesung ⟨2026, 3, 1⟩ 11 17 6 4 true = some .nein ∧
+    selbstaufloesung ⟨2026, 3, 1⟩ 11 17 8 3 false = some .nein := by decide +kernel
 
 /-- Unmögliche Zahlen bleiben offen. -/
-example : selbstaufloesung ⟨2026, 3, 1⟩ 10 17 8 5 = some .offen := by decide +kernel
+example : selbstaufloesung ⟨2026, 3, 1⟩ 10 17 8 5 true = some .offen := by decide +kernel
 
 /-! ## Weigerung -/
 
-/-- Drei Fehlzeiten mit Aufforderung reichen, wenn kein Grund besteht; zwei nie. -/
+/-- Ohne ausdrückliche Weigerung reichen zwei Fehlzeiten nie. -/
 theorem tir_weigerung_erst_beim_dritten_mal (grund : Wertung) (a : Bool) :
-    weigerung ⟨2026, 3, 1⟩ 2 a grund = some .nein := by
+    weigerung ⟨2026, 3, 1⟩ false 2 a grund = some .nein := by
   have hb : beginn25.le ⟨2026, 3, 1⟩ = true := by decide +kernel
   cases grund <;> cases a <;> simp [weigerung, seit, hb] <;> decide
 
-example : weigerung ⟨2026, 3, 1⟩ 3 true .nein = some .ja ∧ weigerung ⟨2026, 3, 1⟩ 3 false .nein = some .nein ∧
-    weigerung ⟨2026, 3, 1⟩ 3 true .offen = some .offen ∧ weigerung ⟨2026, 3, 1⟩ 3 true .ja = some .nein := by decide +kernel
+example : weigerung ⟨2026, 3, 1⟩ false 3 true .nein = some .ja ∧ weigerung ⟨2026, 3, 1⟩ false 3 false .nein = some .nein ∧
+    weigerung ⟨2026, 3, 1⟩ false 3 true .offen = some .offen ∧ weigerung ⟨2026, 3, 1⟩ false 3 true .ja = some .nein ∧
+    weigerung ⟨2026, 3, 1⟩ true 0 true .nein = some .ja ∧ weigerung ⟨2026, 3, 1⟩ true 0 false .nein = some .nein := by
+  decide +kernel
 
-example : stellvertreterZulaessig ⟨2017, 8, 24⟩ 1 100 .ja = none ∧ weigerung ⟨2019, 7, 11⟩ 3 true .nein = none ∧
-    selbstaufloesung ⟨2001, 6, 30⟩ 11 17 7 3 = none := by decide +kernel
+example : stellvertreterZulaessig ⟨2017, 8, 24⟩ 1 100 .ja = none ∧ weigerung ⟨2019, 7, 11⟩ false 3 true .nein = none ∧
+    selbstaufloesung ⟨2001, 6, 30⟩ 11 17 7 3 true = none := by decide +kernel
 
 end AustrianLawLean.TirGO.Vorstand

@@ -23,7 +23,8 @@ Zitate:
 * **§ 26 Abs 3:** „Der Misstrauensantrag muss von mindestens einem Viertel der Gemeinderatsmitglieder unterfertigt sein.“
 * **§ 26 Abs 4:** „Bei Vornahme der Abstimmung über den Misstrauensantrag müssen mindestens drei Viertel der Mitglieder des
   Gemeinderats der betreffenden Gemeinderatspartei anwesend sein.“
-* **§ 41 Abs 1:** „mindestens zwei Drittel bei der Beschlussfassung anwesend sind.“ (Beschlussfähigkeit)
+* **§ 41 Abs 1:** „mindestens zwei Drittel bei der Beschlussfassung anwesend sind.“ In der neuerlichen Sitzung: „Der Gemeinderat ist
+  in diesem Falle beschlussfähig, wenn mindestens die Hälfte der Mitglieder anwesend ist.“
 
 ## Geltungsbeginn
 
@@ -36,7 +37,8 @@ Staffel; § 26 Abs 3 nannte nur den aus der Mitte der Mitglieder gewählten Bür
 * **Zweidrittelmehrheit (§ 26 Abs 1).** Der Text nennt die Bezugsgröße nicht; zwei Drittel aller Mitglieder ist ja, weniger als
   zwei Drittel der Anwesenden nein, dazwischen `offen`.
 * **Misstrauen nach Abs 3 und 4.** § 26 nennt keine eigene Mehrheit; das Modell nimmt die Regel des § 42 Abs 1 (einfache Mehrheit
-  der Anwesenden, Enthaltung ist Nein) und für Abs 3 die Beschlussfähigkeit des § 41 (zwei Drittel). Bei Abs 4 sind die
+  der Anwesenden, Enthaltung ist Nein) und die Beschlussfähigkeit des § 41 (zwei Drittel, in der neuerlichen
+  Sitzung die Hälfte), ebenso beim Verlangen nach Abs 1. Die ordnungsgemäße Einladung ist Annahme. Bei Abs 4 sind die
   Stimmberechtigten die Gemeinderatsmitglieder der Partei, mit der in Abs 4 genannten Anwesenheit.
 * **Teilnahme.** „mindestens 40 %“ der Wahlberechtigten: die abgegebenen Stimmen (gültige und ungültige) sind die Teilnahme.
 
@@ -87,10 +89,15 @@ Mitglieder. -/
 def antragUnterfertigt (stichtag : Datum) (unterschriften mitglieder : Nat) : Option Wertung :=
   seit beginn stichtag (pruefeZahl unterschriften mitglieder (mindestensEinTeil 4 unterschriften mitglieder))
 
+/-- § 41 Abs 1: Beschlussfähigkeit bei der Beschlussfassung. -/
+def beschlussfaehig (anwesend mitglieder : Nat) (neuerlicheSitzung : Bool) : Bool :=
+  mindestensZweiDrittel anwesend mitglieder || (neuerlicheSitzung && mindestensHaelfte anwesend mitglieder)
+
 /-- § 26 Abs 1 Satz 2: Der Gemeinderat verlangt die Volksabstimmung mit Zweidrittelmehrheit (*Lesart* zur Bezugsgröße). -/
-def verlangenBeschlossen (stichtag : Datum) (ja anwesend mitglieder : Nat) : Option Wertung :=
+def verlangenBeschlossen (stichtag : Datum) (ja anwesend mitglieder : Nat) (neuerlicheSitzung : Bool) : Option Wertung :=
   seit beginn stichtag
     (if mitglieder = 0 ∨ mitglieder < anwesend ∨ anwesend < ja then .offen
+     else if !beschlussfaehig anwesend mitglieder neuerlicheSitzung then .nein
      else if mindestensZweiDrittel ja mitglieder then .ja
      else if mindestensZweiDrittel ja anwesend then .offen else .nein)
 
@@ -102,13 +109,13 @@ def abgesetzt (stichtag : Datum) (teilgenommen wahlberechtigte ja gueltige : Nat
      else Wertung.ofBool (decide (2 * wahlberechtigte ≤ 5 * teilgenommen) && mehrAlsHaelfte ja gueltige))
 
 /-- § 26 Abs 3: Misstrauen gegen einen vom Gemeinderat gewählten Bürgermeister: Antrag eines Viertels, geheime Abstimmung,
-Beschlussfähigkeit (§ 41: zwei Drittel) und einfache Mehrheit (§ 42, *Lesart*). -/
-def misstrauenBuergermeister (stichtag : Datum) (antragsteller ja anwesend mitglieder : Nat) (geheim : Bool) :
+Beschlussfähigkeit (§ 41) und einfache Mehrheit (§ 42, *Lesart*). -/
+def misstrauenBuergermeister (stichtag : Datum) (antragsteller ja anwesend mitglieder : Nat) (geheim neuerlicheSitzung : Bool) :
     Option Wertung :=
   seit beginn stichtag
     (if mitglieder = 0 ∨ mitglieder < anwesend ∨ anwesend < ja ∨ mitglieder < antragsteller then .offen
      else Wertung.ofBool (mindestensEinTeil 4 antragsteller mitglieder && geheim &&
-       mindestensZweiDrittel anwesend mitglieder && mehrAlsHaelfte ja anwesend))
+       beschlussfaehig anwesend mitglieder neuerlicheSitzung && mehrAlsHaelfte ja anwesend))
 
 /-- § 26 Abs 4: Misstrauen gegen ein anderes Vorstandsmitglied durch die Gemeinderatsmitglieder seiner Partei: geheim, drei
 Viertel der Partei anwesend, Mehrheit der Anwesenden (*Lesart*). -/
@@ -147,15 +154,19 @@ theorem bgld_absetzung_grenzen_beispiel :
 example : antragUnterfertigt ⟨2026, 3, 1⟩ 4 15 = some .ja ∧ antragUnterfertigt ⟨2026, 3, 1⟩ 3 15 = some .nein := by
   decide +kernel
 
-example : verlangenBeschlossen ⟨2026, 3, 1⟩ 10 12 15 = some .ja ∧ verlangenBeschlossen ⟨2026, 3, 1⟩ 8 12 15 = some .offen ∧
-    verlangenBeschlossen ⟨2026, 3, 1⟩ 7 12 15 = some .nein ∧ verlangenBeschlossen ⟨2026, 3, 1⟩ 13 12 15 = some .offen := by
+example : verlangenBeschlossen ⟨2026, 3, 1⟩ 10 12 15 false = some .ja ∧ verlangenBeschlossen ⟨2026, 3, 1⟩ 8 12 15 false = some .offen ∧
+    verlangenBeschlossen ⟨2026, 3, 1⟩ 7 12 15 false = some .nein ∧ verlangenBeschlossen ⟨2026, 3, 1⟩ 13 12 15 false = some .offen ∧
+    verlangenBeschlossen ⟨2026, 3, 1⟩ 8 8 15 false = some .nein ∧ verlangenBeschlossen ⟨2026, 3, 1⟩ 8 8 15 true = some .offen ∧
+    verlangenBeschlossen ⟨2026, 3, 1⟩ 7 7 15 true = some .nein := by
   decide +kernel
 
-example : misstrauenBuergermeister ⟨2026, 3, 1⟩ 4 6 10 15 true = some .ja ∧
-    misstrauenBuergermeister ⟨2026, 3, 1⟩ 4 5 10 15 true = some .nein ∧
-    misstrauenBuergermeister ⟨2026, 3, 1⟩ 3 9 10 15 true = some .nein ∧
-    misstrauenBuergermeister ⟨2026, 3, 1⟩ 4 9 9 15 true = some .nein ∧
-    misstrauenBuergermeister ⟨2026, 3, 1⟩ 4 9 10 15 false = some .nein := by decide +kernel
+example : misstrauenBuergermeister ⟨2026, 3, 1⟩ 4 6 10 15 true false = some .ja ∧
+    misstrauenBuergermeister ⟨2026, 3, 1⟩ 4 5 10 15 true false = some .nein ∧
+    misstrauenBuergermeister ⟨2026, 3, 1⟩ 3 9 10 15 true false = some .nein ∧
+    misstrauenBuergermeister ⟨2026, 3, 1⟩ 4 9 9 15 true false = some .nein ∧
+    misstrauenBuergermeister ⟨2026, 3, 1⟩ 4 6 8 15 true true = some .ja ∧
+    misstrauenBuergermeister ⟨2026, 3, 1⟩ 4 6 7 15 true true = some .nein ∧
+    misstrauenBuergermeister ⟨2026, 3, 1⟩ 4 9 10 15 false false = some .nein := by decide +kernel
 
 /-- Partei mit acht Mitgliedern: sechs müssen anwesend sein, vier Ja von sechs reichen, drei nicht. -/
 example : misstrauenVorstandsmitglied ⟨2026, 3, 1⟩ 4 6 8 true = some .ja ∧ misstrauenVorstandsmitglied ⟨2026, 3, 1⟩ 3 6 8 true = some .nein ∧
