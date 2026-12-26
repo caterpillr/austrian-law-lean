@@ -90,8 +90,79 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/BgldNG/Draussen.lean"
+        "AustrianLawLean/BgldNG/Draussen.lean",
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
       ]
+    },
+    {
+      "kurz": "Bgld. NG 1990",
+      "gesetzesnummer": "10000254",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LBG12003954",
+      "hash": "sha256:82b82fd474c3e74fbf19d639536b8c668123226bb3f5c2e9ef5e160ce8b2125c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. NG 1990",
+      "gesetzesnummer": "10000254",
+      "art": "§",
+      "nummer": "21a",
+      "dokumentnummer": "LBG40027862",
+      "hash": "sha256:4348ef515f7ab5c25c768252f44e99c273f57e6cc241b6e790cc8e2f2ba421c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. NG 1990",
+      "gesetzesnummer": "10000254",
+      "art": "§",
+      "nummer": "22b",
+      "dokumentnummer": "LBG40017792",
+      "hash": "sha256:47c3004dbd69ccf99d5ff16e8bddc6350b1b62745f2093acd52a633c59217d4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. NG 1990",
+      "gesetzesnummer": "10000254",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LBG40021019",
+      "hash": "sha256:0a79e88111e7d5a1e3abb8b8d8e7a9dddcbbd82b38d88d922b5a15faebd51c9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. NG 1990",
+      "gesetzesnummer": "10000254",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LBG40023004",
+      "hash": "sha256:8e26f83c51dee5c82649cd8bdbf98c975c02bd4e316b1ee1cc09caf27b97ce20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Burgenland"
     }
   ]
 }

@@ -191,14 +191,18 @@ def beweislage (verbrauchergeschaeft : Bool) (uebergabe hervorgekommen : Datum) 
     .vermutungBeiUebergabe
   else .verbraucherBeweist
 
-/-- § 11 Abs 2 VGG: Bei Waren mit fortlaufend bereitgestellter digitaler Leistung trägt der Unternehmer während der
-    Bereitstellung (bzw. der Mindestfrist von zwei Jahren) die Beweislast für die Vertragsmäßigkeit. -/
-def beweislageDigitalesElement (b : Mangel.Bereitstellung) (monateSeitUebergabe : Nat) : Beweislage :=
+/-- § 11 Abs 1 und 2 VGG für Waren mit digitalen Elementen: Bei einmal oder mehrmals einzeln bereitzustellender
+    Leistung gilt die Vermutung für Mängel, die innerhalb eines Jahres nach Übergabe hervorkommen (Abs 1); bei
+    fortlaufender Bereitstellung trägt der Unternehmer während des Zeitraums des § 10 Abs 2 die Beweislast (Abs 2).
+    Beides sind Zeiträume, in denen etwas hervorkommt, keine Handlungsfristen: Sie enden am gleich bezifferten Tag, auch
+    wenn er frei ist. -/
+def beweislageDigitalesElement (b : Mangel.Bereitstellung) (uebergabe hervorgekommen : Datum) : Beweislage :=
   match b with
-  | .einzeln _ => if monateSeitUebergabe ≤ 12 then .vermutungBeiUebergabe else .verbraucherBeweist
+  | .einzeln _ =>
+    if Datum.le hervorgekommen (Datum.plusJahre uebergabe 1) then .vermutungBeiUebergabe else .verbraucherBeweist
   | _ =>
     -- Zeitraum des § 10 Abs 2: Dauer der Bereitstellung, mindestens zwei Jahre (wie bei der Aktualisierung)
-    if Mangel.aktualisierungspflichtNoch true b monateSeitUebergabe then .unternehmerBeweistVertragsmaessigkeit
+    if Mangel.aktualisierungspflichtNoch true b uebergabe hervorgekommen then .unternehmerBeweistVertragsmaessigkeit
     else .verbraucherBeweist
 
 /-- § 28 Abs 3: Eine Mangelanzeige innerhalb der Verjährungsfrist erhält die Einrede gegen die Entgeltforderung
@@ -300,9 +304,26 @@ theorem beispiele_beweislage :
     beweislage true ⟨2027, 1, 10⟩ ⟨2027, 6, 10⟩ false = .vermutungBeiUebergabe ∧
     beweislage true ⟨2027, 1, 10⟩ ⟨2028, 2, 10⟩ false = .verbraucherBeweist ∧
     beweislage true ⟨2027, 1, 10⟩ ⟨2027, 6, 10⟩ true = .verbraucherBeweist ∧
-    beweislageDigitalesElement (.fortlaufendBefristet 36) 30 = .unternehmerBeweistVertragsmaessigkeit ∧
-    beweislageDigitalesElement (.fortlaufendBefristet 36) 37 = .verbraucherBeweist ∧
+    beweislageDigitalesElement (.fortlaufendBefristet 36) ⟨2027, 1, 10⟩ ⟨2029, 7, 10⟩ = .unternehmerBeweistVertragsmaessigkeit ∧
+    beweislageDigitalesElement (.fortlaufendBefristet 36) ⟨2027, 1, 10⟩ ⟨2030, 1, 11⟩ = .verbraucherBeweist ∧
     rechtsmangelVerjaehrungEnde ⟨2026, 11, 1⟩ ⟨2026, 11, 20⟩ = .am (tagNr 2028 11 20) := by
+  decide +kernel
+
+/-- § 11 Abs 1 und 2 VGG: Grenztage der digitalen Elemente. Übergabe am 12. 3. 2027: bei einzelner Bereitstellung endet die
+    Vermutung mit dem 12. 3. 2028 (ein Sonntag; er verschiebt nichts). Fortlaufend für 36 Monate ab dem 13. 3. 2027: bis
+    13. 3. 2030. -/
+theorem beweislage_digital_grenzen :
+    beweislageDigitalesElement (.einzeln 1) ⟨2027, 3, 12⟩ ⟨2028, 3, 12⟩ = .vermutungBeiUebergabe ∧
+    beweislageDigitalesElement (.einzeln 1) ⟨2027, 3, 12⟩ ⟨2028, 3, 13⟩ = .verbraucherBeweist ∧
+    beweislageDigitalesElement (.fortlaufendBefristet 36) ⟨2027, 3, 13⟩ ⟨2030, 3, 13⟩ = .unternehmerBeweistVertragsmaessigkeit ∧
+    beweislageDigitalesElement (.fortlaufendBefristet 36) ⟨2027, 3, 13⟩ ⟨2030, 3, 14⟩ = .verbraucherBeweist := by
+  decide +kernel
+
+/-- § 11 Abs 2 mit § 10 Abs 2 VGG: Bei Waren mit digitalen Elementen dauert der Zeitraum mindestens zwei Jahre, auch wenn die
+    fortlaufende Bereitstellung nur für zwölf Monate vereinbart ist. -/
+theorem beweislage_digital_mindestens_zwei_jahre :
+    beweislageDigitalesElement (.fortlaufendBefristet 12) ⟨2027, 3, 13⟩ ⟨2029, 3, 13⟩ = .unternehmerBeweistVertragsmaessigkeit ∧
+    beweislageDigitalesElement (.fortlaufendBefristet 12) ⟨2027, 3, 13⟩ ⟨2029, 3, 14⟩ = .verbraucherBeweist := by
   decide +kernel
 
 end AustrianLawLean.VGG.Frist

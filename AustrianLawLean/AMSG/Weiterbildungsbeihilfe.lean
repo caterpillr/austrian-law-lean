@@ -1,4 +1,6 @@
 import AustrianLawLean.AVRAG.Weiterbildung
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.DatumZurueck
 
 /-!
 # Weiterbildungsbeihilfe (§ 37e AMSG)
@@ -154,8 +156,10 @@ structure Antrag where
   monateWochengeldMitzaehlend : Nat := 0
   /-- Befristetes Arbeitsverhältnis in einem Saisonbetrieb (drei statt zwölf Monate). -/
   saison : Bool := false
-  /-- Monate zwischen Antrag und Beginn der Freistellung (Abs 2 Satz 4: höchstens drei). -/
-  antragMonateVorBeginn : Nat := 0
+  /-- Tag des Antrags und Beginn der Freistellung (Abs 2 Satz 4: frühestens drei Monate vor Beginn; rückwärts gerechnet,
+      ein freier Tag verschiebt nichts). -/
+  antragTag : AustrianLawLean.Grundlagen.Datum := ⟨2027, 1, 1⟩
+  beginn : AustrianLawLean.Grundlagen.Datum := ⟨2027, 1, 1⟩
   /-- Bruttoentgelt (Cent monatlich) und Höchstbeitragsgrundlage (Cent monatlich), Abs 7. -/
   bruttoMonat : Nat := 0
   hbgMonat : Nat := 0
@@ -174,7 +178,8 @@ def mindestensHaelfteHbg (a : Antrag) : Bool := decide (a.hbgMonat ≤ 2 * a.bru
     Abs 7 Satz 6. -/
 def pruefe (a : Antrag) : Entscheidung :=
   if !a.freistellung then .nichtMoeglich .keineFreistellung
-  else if 3 < a.antragMonateVorBeginn then .nichtMoeglich .antragZuFrueh
+  else if AustrianLawLean.Grundlagen.Datum.lt a.antragTag (AustrianLawLean.Grundlagen.DatumZurueck.monateZurueck a.beginn 3)
+    then .nichtMoeglich .antragZuFrueh
   else if a.wochenstunden < (if a.betreuung then 16 else 20) then .nichtMoeglich .kursZuKlein
   else if a.studiumAbgeschlossen && a.wochenBeschaeftigt < 208
     then .nichtMoeglich .zuWenigWochenNachStudium
@@ -251,11 +256,20 @@ theorem beispiel_moeglich :
     pruefe { wochenstunden := 20, monateBeschaeftigt := 24, bruttoMonat := 600000,
              hbgMonat := 900000 } = .moeglich := by decide
 
+/-- § 37e Abs 2 Satz 4: Grenztage. Beginn am 13. 6. 2027: ab dem 13. 3. 2027 (ein Samstag; er verschiebt nichts) ist der
+    Antrag nicht zu früh, am 12. 3. ist er es. -/
+theorem antrag_grenztage :
+    pruefe { wochenstunden := 20, monateBeschaeftigt := 24, bruttoMonat := 600000, hbgMonat := 900000,
+             antragTag := ⟨2027, 3, 13⟩, beginn := ⟨2027, 6, 13⟩ } = .moeglich ∧
+    pruefe { wochenstunden := 20, monateBeschaeftigt := 24, bruttoMonat := 600000, hbgMonat := 900000,
+             antragTag := ⟨2027, 3, 12⟩, beginn := ⟨2027, 6, 13⟩ } = .nichtMoeglich .antragZuFrueh := by
+  decide +kernel
+
 /-- Jeder Grund. -/
 theorem beispiele_gruende :
     pruefe { freistellung := false, wochenstunden := 20, monateBeschaeftigt := 24 }
       = .nichtMoeglich .keineFreistellung ∧
-    pruefe { wochenstunden := 20, monateBeschaeftigt := 24, antragMonateVorBeginn := 4 }
+    pruefe { wochenstunden := 20, monateBeschaeftigt := 24, antragTag := ⟨2027, 3, 12⟩, beginn := ⟨2027, 6, 13⟩ }
       = .nichtMoeglich .antragZuFrueh ∧
     pruefe { wochenstunden := 12, monateBeschaeftigt := 24 } = .nichtMoeglich .kursZuKlein ∧
     pruefe { wochenstunden := 16, monateBeschaeftigt := 24, betreuung := true,

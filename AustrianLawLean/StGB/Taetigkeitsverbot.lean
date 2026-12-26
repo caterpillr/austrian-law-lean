@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Tätigkeitsverbot (§ 220b StGB)
@@ -36,12 +37,14 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text: § 220b (3 Treffer, alle geles
 ## Befunde
 
 * **Verbot nur bei erfüllten Voraussetzungen (`beispiele_verbot`):** Anlasstat gegen Leib, Leben, Freiheit oder sexuelle Integrität, vorsätzlich, mit mehr als einem Jahr bedroht (13 Monate genügen, 12 nicht), Minderjährige (Abs 1) oder wehrlose Person (Abs 2) als Opfer und Gefahr; sonst „nein“, bei offenen Wertungen „offen“. Fehlt die Tätigkeit zur Tatzeit bei erfülltem Wortlaut, weichen die Lesarten ab und das Ergebnis ist „offen“ (nicht „nein“).
-* **Überprüfung (`pruefung_ueberfaellig`):** Die Überprüfung ist spätestens nach fünf Jahren (60 Monaten) fällig; nach 61 Monaten ohne Überprüfung ist sie überfällig.
+* **Überprüfung (`pruefung_ueberfaellig`):** Die Überprüfung ist spätestens am fünften Jahrestag der letzten fällig, ab dem Tag danach
+  überfällig; fällt der Jahrestag auf einen freien Tag, bleibt der Zeitraum bis zum nächsten Werktag offen.
 * **Aufhebung (`aufhebung_beispiele`):** Fällt eine Voraussetzung nachträglich weg, ist das Verbot aufzuheben; besteht sie weiter, nicht; bei abweichenden Lesarten (Tätigkeit zur Tatzeit fehlt) bleibt die Aufhebung offen.
 * **Zuwiderhandeln (`beispiele_zuwiderhandeln`):** sechs Monate oder 360 Tagessätze, nur bei bestehendem Verbot und ausgeübter Tätigkeit.
 
 **Annahmen:**
 * Unbestimmte Begriffe (Anlasstat, Tätigkeit, Gefahr, Wehrlosigkeit, Vorsatz) sind Wertungen mit der Voreinstellung `offen`; die Obergrenze der Strafdrohung der Anlasstat steht in Monaten als Eingabe.
+* Die fünf Jahre des Abs 3 Satz 2 sind nach § 902 Abs 2 ABGB gezählt; COVID-Sonderrecht ist nicht gerechnet.
 * Das Verbot wird nur als Ergebnis „geboten“ geführt; die Entscheidung des Gerichts (Zuständigkeit, Verfahren, Berufung) ist nicht modelliert.
 
 ## Nicht modelliert
@@ -58,6 +61,8 @@ namespace AustrianLawLean.StGB.Taetigkeitsverbot
 
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
 /-- Strafdrohung: Freiheitsstrafe bis zu so vielen Monaten, wahlweise Geldstrafe bis zu so vielen Tagessätzen. -/
 structure Rahmen where
@@ -145,10 +150,12 @@ def verbotGeboten (s : Anlass) : Wertung :=
 def verbotBesteht (rechtskraftErreicht aufgehoben : Bool) : Bool :=
   rechtskraftErreicht && !aufgehoben
 
-/-- Überprüfung (Abs 3 Satz 2): Das Gericht hat mindestens alle fünf Jahre zu überprüfen; überfällig, wenn seit der letzten Überprüfung (oder Rechtskraft) mehr als 60 Monate vergangen sind.
+/-- Überprüfung (Abs 3 Satz 2): Das Gericht hat mindestens alle fünf Jahre zu überprüfen; `letzte` ist die letzte Überprüfung
+    (oder die Rechtskraft). Überfällig nach dem Ablauf des fünften Jahrestags. Fällt er auf einen freien Tag, ist offen, ob die
+    Frist (eine Pflicht des Gerichts) rückt: bis zum Jahrestag nein, nach dem nächsten Werktag ja, dazwischen `offen`.
     @key p220b/abs3/satz2 -/
-def pruefungUeberfaellig (monateSeitLetzterPruefung : Nat) : Bool :=
-  decide (60 < monateSeitLetzterPruefung)
+def pruefungUeberfaellig (letzte heute : Datum) : Wertung :=
+  nicht (rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre letzte 5) heute)
 
 /-- Aufhebung (Abs 3 Satz 3): Treten nachträglich Umstände ein oder werden sie bekannt, bei deren Vorliegen im Zeitpunkt des Urteils kein Verbot ausgesprochen worden wäre, ist es aufzuheben:
     das Verbot ist aufzuheben, wenn es mit dem nachträglich geänderten Sachverhalt nicht mehr geboten wäre.
@@ -204,10 +211,13 @@ theorem verbot_ab_rechtskraft :
     verbotBesteht true false = true ∧ verbotBesteht false false = false ∧ verbotBesteht true true = false := by
   decide
 
-/-- Befund (Abs 3 Satz 2): Nach 60 Monaten ist die Überprüfung noch nicht überfällig, nach 61 Monaten schon. -/
+/-- Befund (Abs 3 Satz 2): Am fünften Jahrestag ist die Überprüfung noch nicht überfällig, am Tag danach schon. Ist der
+    Jahrestag ein Samstag (13. 3. 2027), ist der folgende Montag offen, der Dienstag überfällig. -/
 theorem pruefung_ueberfaellig :
-    pruefungUeberfaellig 60 = false ∧ pruefungUeberfaellig 61 = true ∧ pruefungUeberfaellig 0 = false := by
-  decide
+    pruefungUeberfaellig ⟨2022, 3, 11⟩ ⟨2027, 3, 11⟩ = nein ∧ pruefungUeberfaellig ⟨2022, 3, 11⟩ ⟨2027, 3, 12⟩ = ja ∧
+    pruefungUeberfaellig ⟨2022, 3, 13⟩ ⟨2027, 3, 13⟩ = nein ∧ pruefungUeberfaellig ⟨2022, 3, 13⟩ ⟨2027, 3, 15⟩ = offen ∧
+    pruefungUeberfaellig ⟨2022, 3, 13⟩ ⟨2027, 3, 16⟩ = ja := by
+  decide +kernel
 
 /-- Befund (Abs 3 Satz 3): Fällt die Gefahr nachträglich weg, ist das Verbot aufzuheben; besteht sie fort, nicht; ist sie offen, bleibt es offen. -/
 theorem aufhebung_beispiele :

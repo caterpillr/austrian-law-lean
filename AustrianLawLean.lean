@@ -2119,6 +2119,7 @@ import AustrianLawLean.Fragen.Schule
 import AustrianLawLean.Fragen.SchulNebengesetze
 import AustrianLawLean.Fragen.Schulorganisation
 import AustrianLawLean.Fragen.Schulversuche
+import AustrianLawLean.Fragen.Schutzgebiete
 import AustrianLawLean.Fragen.Sonderabgaben
 import AustrianLawLean.Fragen.Sozialbeitraege
 import AustrianLawLean.Fragen.Sozialhilfe
@@ -3335,6 +3336,15 @@ import AustrianLawLean.NAG.Meldungen
 import AustrianLawLean.NAG.RWRKarte
 import AustrianLawLean.NAG.Titel
 import AustrianLawLean.NAG.Voraussetzungen
+import AustrianLawLean.Nationalparks.Begriffe
+import AustrianLawLean.Nationalparks.DonauAuen
+import AustrianLawLean.Nationalparks.Gesaeuse
+import AustrianLawLean.Nationalparks.HoheTauernKtn
+import AustrianLawLean.Nationalparks.HoheTauernSbg
+import AustrianLawLean.Nationalparks.HoheTauernTir
+import AustrianLawLean.Nationalparks.Kalkalpen
+import AustrianLawLean.Nationalparks.NeusiedlerSee
+import AustrianLawLean.Nationalparks.Thayatal
 import AustrianLawLean.Naturschutz.Tabelle
 import AustrianLawLean.NEHG.Entlastung
 import AustrianLawLean.NEHG.Inverkehrbringen
@@ -3828,6 +3838,9 @@ import AustrianLawLean.SchUG.Kopftuchverbot
 import AustrianLawLean.SchUG.Verstaendigung
 import AustrianLawLean.SchUG.Widerspruch
 import AustrianLawLean.SchUGBKV.Dauer
+import AustrianLawLean.Schutzgebiete.Beispiele
+import AustrianLawLean.Schutzgebiete.Formen
+import AustrianLawLean.Schutzgebiete.Uebersicht
 import AustrianLawLean.SchVG.Bund
 import AustrianLawLean.SchVG.Landesvertretung
 import AustrianLawLean.SchVG.Sitzungen

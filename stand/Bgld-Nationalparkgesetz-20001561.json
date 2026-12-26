@@ -1,0 +1,23 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001561",
+  "indizes": [
+    "5505 Nationalpark, Biospärenpark"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. Nationalparkgesetz",
+      "gesetzesnummer": "20001561",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LBG40029135",
+      "hash": "sha256:7d680afcf447b4022da3293dde4a1dc12f2a3d18b57d8aff97861896a623498a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/NeusiedlerSee.lean"
+      ],
+      "land": "Burgenland"
+    }
+  ]
+}
