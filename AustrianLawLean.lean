@@ -1524,6 +1524,7 @@ import AustrianLawLean.FAGG.Ruecktrittsfrist
 import AustrianLawLean.FAGG.Verbraucherkauf
 import AustrianLawLean.FamZeitbG.Anspruch
 import AustrianLawLean.FamZeitbG.Hoehe
+import AustrianLawLean.FamZeitbG.Personenkreis
 import AustrianLawLean.FeiertagsruheG.Feiertage
 import AustrianLawLean.FeiertagsruheG.Vergleich
 import AustrianLawLean.FHG.Abschluss
@@ -1779,6 +1780,7 @@ import AustrianLawLean.Fragen.Familie
 import AustrianLawLean.Fragen.FamilienbeihilfeAnspruch
 import AustrianLawLean.Fragen.FamilienbeihilfeVerlaengerung
 import AustrianLawLean.Fragen.Familienzeitbonus
+import AustrianLawLean.Fragen.FamilienzeitbonusPersonen
 import AustrianLawLean.Fragen.FamilieUndEhe
 import AustrianLawLean.Fragen.Feiertage
 import AustrianLawLean.Fragen.Feuerwehr
@@ -2003,6 +2005,7 @@ import AustrianLawLean.Fragen.Nationalrat
 import AustrianLawLean.Fragen.NationalratAblauf
 import AustrianLawLean.Fragen.NationalratAnfragen
 import AustrianLawLean.Fragen.Naturabgaben
+import AustrianLawLean.Fragen.NOeLandesbedienstete
 import AustrianLawLean.Fragen.NotarAmt
 import AustrianLawLean.Fragen.Notargebuehren
 import AustrianLawLean.Fragen.Notariatstarif
@@ -2203,6 +2206,7 @@ import AustrianLawLean.Fragen.Zahlungsdienste
 import AustrianLawLean.Fragen.Zeitkarte
 import AustrianLawLean.Fragen.Zeugengebuehr
 import AustrianLawLean.Fragen.Zivildienst
+import AustrianLawLean.Fragen.ZivildienstBezuege
 import AustrianLawLean.Fragen.Zivilprozess
 import AustrianLawLean.Fragen.Zulassung
 import AustrianLawLean.FreiwG.Dienste
@@ -3397,7 +3401,12 @@ import AustrianLawLean.NOeKGG.Besuch
 import AustrianLawLean.NOeKGG.Pflichtjahr
 import AustrianLawLean.NOeKGG.Strafe
 import AustrianLawLean.NOeLTWO.Wahlrecht
+import AustrianLawLean.NOeLVBG.Arbeitszeit
+import AustrianLawLean.NOeLVBG.Ausbildungskosten
+import AustrianLawLean.NOeLVBG.Dienstverhinderung
 import AustrianLawLean.NOeLVBG.Kuendigung
+import AustrianLawLean.NOeLVBG.Laufbahn
+import AustrianLawLean.NOeLVBG.Urlaub
 import AustrianLawLean.NOeMSchG.Schulgeld
 import AustrianLawLean.NOeNSchG.Draussen
 import AustrianLawLean.NOeOeffnV.Offenhaltezeiten
@@ -5178,10 +5187,13 @@ import AustrianLawLean.WWFSG.Mietzins
 import AustrianLawLean.WWFSG.Veraeusserung
 import AustrianLawLean.ZaDiG.NichtAutorisiert
 import AustrianLawLean.ZDG.Aufschub
+import AustrianLawLean.ZDG.Bezuege
 import AustrianLawLean.ZDG.Dauer
 import AustrianLawLean.ZDG.Dienstfreistellung
 import AustrianLawLean.ZDG.Freiwilligendienst
+import AustrianLawLean.ZDG.Pflichten
 import AustrianLawLean.ZDG.Strafen
+import AustrianLawLean.ZDG.Vertretung
 import AustrianLawLean.ZDG.Zivildiensterklaerung
 import AustrianLawLean.ZDG.Zuweisung
 import AustrianLawLean.ZivMediatG.Antrag
