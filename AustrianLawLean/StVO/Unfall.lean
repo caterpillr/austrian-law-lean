@@ -194,6 +194,9 @@ nicht gilt, entschieden ist es nicht.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10011336/p4/abs5b/satz3: Bericht auf Wunsch gegen die Gebühr; keine eigene Berechnung.
+* @nicht-modelliert 10011336/p4/abs5b/satz4: Vorschreibung der Gebühr durch Bescheid.
+* @nicht-modelliert 10011336/p4/abs5b/satz5: Wem die Gebühr zufließt.
 * Strafrahmen und Strafbarkeit (§ 99 StVO, zweiter Lauf von AP 178), Anschluss an das Strafrecht außer dem Hinweis auf
   `StGB.Imstichlassen`, Zeugenpflichten nach § 95 StGB, Verschulden im Einzelnen (§ 5 VStG, Entschuldigungsgründe wie Schock,
   VwGH 2002/03/0112), Beweisfragen (Gutachten über Wahrnehmbarkeit, Ra 2020/02/0249).
@@ -299,7 +302,8 @@ def mitwirkenWortlaut (s : Sachverhalt) : Wertung := s.beteiligt
 /-- Abs 1 lit c mit VwGH Ra 2026/02/0124 (`.L04`, `.L05`): Die Mitwirkung besteht nur, wenn es zu einer amtlichen Aufnahme kommt oder
     zu kommen hat, das heißt bei Personenschaden (Verständigungspflicht nach Abs 2), bei Fremdschaden ohne genügenden Nachweis
     (Verständigungspflicht nach Abs 5) oder wenn ein Beteiligter das Einschreiten eines Organs verlangt oder ein Organ von sich aus
-    aufnimmt (`amtlicheAufnahme`). Bei Sachschaden nur am eigenen Fahrzeug besteht sie nicht. -/
+    aufnimmt (`amtlicheAufnahme`). Bei Sachschaden nur am eigenen Fahrzeug besteht sie nicht.
+    * @key 10011336/p4/abs1/litc -/
 def mitwirken (s : Sachverhalt) : Wertung :=
   und s.beteiligt
     (match s.schaden with
@@ -311,7 +315,14 @@ def mitwirken (s : Sachverhalt) : Wertung :=
 /-- Die Pflichten der Beteiligten nach Abs 1, 2 und 5 (Rechtsprechung: Anhalten bei jedem Unfall mit Sachschaden, VwGH
     Ra 2026/01/0011; Abs 5 nur bei ausschließlichem Sachschaden, VwGH 2004/02/0003). Bei Sachschaden nur am eigenen Fahrzeug
     liefert die Verständigung nach Abs 5 `offen` (kein gelesener Rechtssatz entscheidet sie). Wer kein Fahrzeug lenkt, hat die
-    Anhaltepflicht nicht. -/
+    Anhaltepflicht nicht.
+    * @key 10011336/p4/abs1/satz1
+    * @key 10011336/p4/abs1/lita
+    * @key 10011336/p4/abs1/litb
+    * @key 10011336/p4/abs2/satz1
+    * @key 10011336/p4/abs2/satz2
+    * @key 10011336/p4/abs5/satz1
+    * @key 10011336/p4/abs5/satz2 -/
 def pflichten (s : Sachverhalt) : Pflichten where
   anhalten := und s.beteiligt (ofBool (s.lenker && s.schaden != .keiner))
   massnahmen := und s.beteiligt s.weitereSchaeden
@@ -502,7 +513,8 @@ inductive ZeugenPflicht where
     Verletzung anderer wichtiger Interessen möglich wäre“. Die beiden genannten Gründe sind **nicht abschließend** („insbesondere“):
     `erheblicheGefaehrdung`: eigene Gefährdung; `wichtigeInteressen`: Wertung, ob andere wichtige Interessen verletzt würden;
     `sonstigeGruende`: Wertung, ob ein weiterer, im Gesetz nicht genannter Grund die Hilfe unzumutbar macht (der Aufrufer
-    entscheidet; `nein` heißt hier: kein weiterer Grund festgestellt (das allein heißt nicht, dass die Hilfe zumutbar ist)). -/
+    entscheidet; `nein` heißt hier: kein weiterer Grund festgestellt (das allein heißt nicht, dass die Hilfe zumutbar ist)).
+    * @key 10011336/p4/abs3/satz2 -/
 def zumutbar (erheblicheGefaehrdung : Wertung) (wichtigeInteressen : Wertung) (sonstigeGruende : Wertung) : Wertung :=
   nicht (oder erheblicheGefaehrdung (oder wichtigeInteressen sonstigeGruende))
 
@@ -510,7 +522,10 @@ def zumutbar (erheblicheGefaehrdung : Wertung) (wichtigeInteressen : Wertung) (s
     (nur bei Personen, die die Folgen wahrnehmen), andere sorgen für Hilfe, nicht fähig (fremde Hilfe holen), sonst nach der
     Wertung `zumutbar`. Ob Satz 3 auch gilt, wenn andere schon sorgen, ist eine Lesart des Zusammenhangs (siehe Annahmen im Kopf).
     Beim Zeugen mit „offensichtlich nicht mehr erforderlich“ liefert das Modell `offen` (der Wortlaut nennt die Ausnahme nur für
-    Personen, die die Folgen wahrnehmen). -/
+    Personen, die die Folgen wahrnehmen).
+    * @key 10011336/p4/abs3/satz1
+    * @key 10011336/p4/abs3/satz3
+    * @key 10011336/p4/abs3/satz4 -/
 def zeuge (art : ZeugenArt) (verletzte : Bool) (offensichtlichNichtErforderlich : Bool) (andereSorgen : Bool)
     (faehig : Bool) (zumutbarW : Wertung) : ZeugenPflicht :=
   if !verletzte then .keineVerletzten
@@ -525,7 +540,8 @@ def zeuge (art : ZeugenArt) (verletzte : Bool) (offensichtlichNichtErforderlich 
 
 /-- Abs 4: „Jedermann ist unter den im Abs. 3 bezeichneten Voraussetzungen verpflichtet, die Herbeiholung einer Hilfe […] zu
     ermöglichen.“ Er gilt, wo Abs 3 eine Hilfe oder fremde Hilfe verlangt; ist die Hilfe nicht zumutbar oder die Zumutbarkeit
-    offen, ist Abs 4 `offen` (die Voraussetzung „zumutbar“ bezieht sich im Wortlaut auf die Hilfe, nicht auf das Ermöglichen). -/
+    offen, ist Abs 4 `offen` (die Voraussetzung „zumutbar“ bezieht sich im Wortlaut auf die Hilfe, nicht auf das Ermöglichen).
+    * @key 10011336/p4/abs4 -/
 def ermoeglichen : ZeugenPflicht → Wertung
   | .zumutbareHilfeLeisten => ja
   | .fremdeHilfeHolen => ja
@@ -603,14 +619,16 @@ theorem abs5_tatbestand_beispiele :
 /-- Abs 2 Satz 3: Das Unternehmen darf die Polizeidienststelle auch verständigen, wenn ein Schienenfahrzeug oder ein Omnibus des
     Kraftfahrlinienverkehrs beteiligt ist und sich eine verletzte Person erst nach dem Wegfahren meldet. `true`: Abs 2 Satz 3 gibt
     dem Unternehmen diese Möglichkeit; `false`: Abs 2 Satz 3 greift nicht (das ist **nicht** das Verbot für das Unternehmen; es kann die
-    Polizei dann nach allgemeinem Recht verständigen; Abs 2 Satz 3 sagt dazu nichts). -/
+    Polizei dann nach allgemeinem Recht verständigen; Abs 2 Satz 3 sagt dazu nichts).
+    * @key 10011336/p4/abs2/satz3 -/
 def unternehmenDarfVerstaendigen (schienenfahrzeugOderLinienomnibus : Bool) (meldetSichErstNachWegfahrt : Bool) : Bool :=
   schienenfahrzeugOderLinienomnibus && meldetSichErstNachWegfahrt
 
 /-- Abs 5a: Verständigt eine beteiligte Person die Polizei nach einem Unfall mit nur Sachschaden, obwohl Abs 5 es nicht verlangt, so
     haben die Organe auf Verlangen die Meldung entgegenzunehmen. `verstaendigungNachAbs5Noetig` ist eine Wertung (etwa
     `(pflichten s).polizeiOhneAufschub`): Ist sie `offen`, bleibt auch die Entgegennahme `offen`. Ein `nein` heißt nur: Abs 5a
-    verpflichtet die Organe nicht; es heißt nicht, dass die Organe die Meldung ablehnen dürfen. -/
+    verpflichtet die Organe nicht; es heißt nicht, dass die Organe die Meldung ablehnen dürfen.
+    * @key 10011336/p4/abs5a -/
 def meldungEntgegenzunehmen (nurSachschaden : Bool) (verstaendigungNachAbs5Noetig : Wertung) (verlangt : Bool) : Wertung :=
   und (ofBool (nurSachschaden && verlangt)) (nicht verstaendigungNachAbs5Noetig)
 
@@ -623,7 +641,8 @@ inductive Anlass where
   | meldungAbs5a
   deriving DecidableEq, Repr
 
-/-- Die Gebühr nach Abs 5b Satz 1 in Cent: 36 Euro. -/
+/-- Die Gebühr nach Abs 5b Satz 1 in Cent: 36 Euro.
+    * @key 10011336/p4/abs5b/satz1 -/
 def gebuehrCent : Nat := 3600
 
 /-- Ergebnis zur Gebühr. -/
@@ -636,7 +655,8 @@ inductive Gebuehr where
 
 /-- Abs 5b Satz 1 und 2: 36 Euro für Verständigungen nach Abs 5 und Meldungen nach Abs 5a, außer die Verständigung erfolgte, weil der
     Nachweis nicht möglich war; befreit sind Gebietskörperschaften, Lenker ihrer Fahrzeuge und Reiter ihrer Dienstpferde und Lenker von
-    Rettungs- und Feuerwehrfahrzeugen (`befreit`). -/
+    Rettungs- und Feuerwehrfahrzeugen (`befreit`).
+    * @key 10011336/p4/abs5b/satz2 -/
 def gebuehr (a : Anlass) (befreit : Bool) : Gebuehr :=
   if befreit then .keine
   else match a with
@@ -656,7 +676,8 @@ theorem gebuehr_beispiele :
   decide
 
 /-- Abs 6: Aus der Verletzung der Hilfeleistungspflicht lassen sich keine Ersatzansprüche nach dem bürgerlichen Recht ableiten.
-    **Ausgewiesen** (Definition, kein Befund): Der Wert ist die Aussage des Gesetzes. -/
+    **Ausgewiesen** (Definition, kein Befund): Der Wert ist die Aussage des Gesetzes.
+    * @key 10011336/p4/abs6 -/
 def ersatzAusHilfeverletzung : Bool := false
 
 /-- Befund (Abs 2, Abs 5a): Das Unternehmen darf verständigen, wenn Schienenfahrzeug oder Linienomnibus beteiligt sind und die

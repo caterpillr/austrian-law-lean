@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, geltende Fassung vom 10. Dezember 2026, CC BY 4.0. Die Abfrage zum 1. Juli 2027 liefert für alle drei Paragraphen
 denselben Text; eine künftige Fassung ist nicht bekannt. StVO 1960 (Gesetzesnummer 10011336): § 16 `NOR12155397`, § 17 `NOR40276967`,
-§ 18 `NOR12155399`. Das Überholen selbst regelt § 15 StVO (nicht modelliert); § 17 heißt „Vorbeifahren“, nicht „Überholen“.
+§ 18 `NOR12155399`. Das Überholen selbst regelt § 15 StVO (`StVO.Ueberholvorgang`); § 17 heißt „Vorbeifahren“, nicht „Überholen“.
 
 **§ 16 StVO (Überholverbote).**
 * **Abs 1:** „Der Lenker eines Fahrzeuges darf nicht überholen: a) wenn andere Straßenbenützer, insbesondere entgegenkommende,
@@ -167,6 +167,9 @@ Abstandsrahmen von Abs 1 setzt „plötzliches Abbremsen“ als zwei Grenzfälle
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10011336/p16/abs3: An Eisenbahnübergängen entscheiden die eisenbahnrechtlichen Vorschriften; `ueberholenErgebnis` meldet dort `nachEisenbahnrecht`.
+* @nicht-modelliert 10011336/p17/abs1/satz2: Verweis auf § 15 für Anzeige, Abstand und Schienenfahrzeuge (`StVO.Ueberholvorgang`).
+* @nicht-modelliert 10011336/p17/abs2a/satz2: Verordnung über das Aussehen der Tafel.
 * § 15 StVO (Überholen), § 13 Abs 2 (Anzeige des Linkseinbiegens, nur als Tatsache in Abs 1 Satz 3), das Vorbeifahren an Schienenfahrzeugen und die Anzeige des Vorbeifahrens (Verweis auf § 15), Abs 2a Satz 2
   (Verordnung über die Tafel), die Verordnungen zu Überholverboten (Vorschriftszeichen nach § 52), die Strafen (§ 99 StVO, zweiter Lauf von AP 178), Verschulden und Haftung.
 * Die Berechnung des Anhaltewegs aus Geschwindigkeit, Reaktionszeit und Verzögerung (Parameter des Aufrufers; kein Gesetz und kein gelesener Rechtssatz nennt Werte), Abstandsmessung und Messtoleranz
@@ -202,7 +205,17 @@ structure Eingeholt where
   selbstUeberholend : Bool
   deriving DecidableEq, Repr
 
-/-- Die acht Überholverbote des § 16 Abs 1 und 2. -/
+/-- Die acht Überholverbote des § 16 Abs 1 und 2.
+    * @key 10011336/p16/abs1/satz1
+    * @key 10011336/p16/abs1/lita
+    * @key 10011336/p16/abs1/litb
+    * @key 10011336/p16/abs1/litc
+    * @key 10011336/p16/abs1/litd
+    * @key 10011336/p16/abs2/satz1
+    * @key 10011336/p16/abs2/lita
+    * @key 10011336/p16/abs2/litb
+    * @key 10011336/p16/abs2/litc
+    * @key 10011336/p16/abs2/litd/satz1 -/
 inductive Verbot where
   /-- Abs 1 lit a: Gefährdung, Behinderung oder nicht genügend Platz. -/
   | abs1a
@@ -267,7 +280,9 @@ structure Lage where
   deriving Repr
 
 /-- Abs 2 lit d, die Ausnahmen: Auf der Autobahn bei getrennten Fahrbahnen mit mindestens drei Fahrstreifen in der Fahrtrichtung (Z 1); auf
-    anderen Straßen bei Sperrlinie, mindestens drei Leitlinien-Fahrstreifen und nicht überragter Sperrlinie (Z 2). -/
+    anderen Straßen bei Sperrlinie, mindestens drei Leitlinien-Fahrstreifen und nicht überragter Sperrlinie (Z 2).
+    * @key 10011336/p16/abs2/litd/z1
+    * @key 10011336/p16/abs2/litd/z2 -/
 def Lage.ausnahmeAbs2d (l : Lage) : Bool :=
   match l.strasse with
   | .autobahn => l.getrennteFahrbahnen && 3 ≤ l.fahrstreifen
@@ -416,7 +431,16 @@ inductive Seite where
   | rechts
   deriving DecidableEq, Repr
 
-/-- Die Verbote und Bedingungen des § 17 Abs 1 bis 4. -/
+/-- Die Verbote und Bedingungen des § 17 Abs 1 bis 4.
+    * @key 10011336/p17/abs1/satz1
+    * @key 10011336/p17/abs1/satz3
+    * @key 10011336/p17/abs2/satz1
+    * @key 10011336/p17/abs2a/satz1
+    * @key 10011336/p17/abs3/satz1
+    * @key 10011336/p17/abs3/z1
+    * @key 10011336/p17/abs3/z2
+    * @key 10011336/p17/abs3/z3
+    * @key 10011336/p17/abs3/s1 -/
 inductive Verbot17 where
   /-- Abs 1 Satz 1: andere Straßenbenützer werden gefährdet oder behindert. -/
   | abs1Satz1
@@ -469,11 +493,13 @@ structure VorbeiLage where
   deriving Repr
 
 /-- Abs 4: Das Vorbeifahren an nach § 18 Abs 3 anhaltenden Fahrzeugen ist nur zulässig bei wenigstens zwei Fahrstreifen, ohne Überfahren der Mitte oder
-    Sperrlinie bei Gegenverkehr und wenn nicht auch der weitere Fahrstreifen blockiert ist. -/
+    Sperrlinie bei Gegenverkehr und wenn nicht auch der weitere Fahrstreifen blockiert ist.
+    * @key 10011336/p17/abs4 -/
 def VorbeiLage.ausnahmeAbs4 (l : VorbeiLage) : Bool :=
   2 ≤ l.fahrstreifen && !(l.gegenverkehr && l.mitteUeberfahren) && !l.weitererStreifenAuchAbs18Abs3
 
-/-- Abs 2 Satz 2: Die Ausnahme von Abs 2 Satz 1: Alle Türen sind geschlossen und der Lenker hat sich vergewissert. -/
+/-- Abs 2 Satz 2: Die Ausnahme von Abs 2 Satz 1: Alle Türen sind geschlossen und der Lenker hat sich vergewissert.
+    * @key 10011336/p17/abs2/satz2 -/
 def VorbeiLage.ausnahmeAbs2 (l : VorbeiLage) : Bool := l.tuerenGeschlossen && l.vergewissert
 
 /-- Die Wertung zu jedem Verbot des § 17: `ja` heißt, das Verbot greift. -/
@@ -576,7 +602,8 @@ structure Anhalten where
 
 /-- § 18 Abs 1: Reicht der Abstand? `ja`, wenn schon bei augenblicklichem Stillstand des vorderen Fahrzeugs rechtzeitig angehalten werden kann (der Abstand
     mindestens so groß wie der eigene Anhalteweg); `nein`, wenn es nicht einmal reicht, wenn das vordere Fahrzeug so stark bremst wie das eigene (Abstand plus
-    dessen Bremsweg kleiner als der eigene Anhalteweg); sonst `offen` (Wertung). -/
+    dessen Bremsweg kleiner als der eigene Anhalteweg); sonst `offen` (Wertung).
+    * @key 10011336/p18/abs1 -/
 def abstandsrahmen (a : Anhalten) : Wertung :=
   if a.eigenerAnhalteweg ≤ a.abstand then ja
   else if a.abstand + a.vorderBremsweg < a.eigenerAnhalteweg then nein
@@ -647,7 +674,8 @@ inductive Abs2Ergebnis where
 
 /-- § 18 Abs 2: Der Abstand muss den Straßen- und Witterungsverhältnissen angemessen sein (`angemessen`, Wertung), „mindestens etwa 20 m“:
     Unter dem Richtwert bleibt das Ergebnis `offen` (das Gesetz sagt „etwa“), ab dem Richtwert entscheidet die Wertung. `anwendbar = false`: Abs 2
-    gilt nicht (kein Schienenfahrzeug, oder der Lenker will überholen und kann es). -/
+    gilt nicht (kein Schienenfahrzeug, oder der Lenker will überholen und kann es).
+    * @key 10011336/p18/abs2 -/
 def schienenabstand (anwendbar : Bool) (abstand : Nat) (angemessen : Wertung) : Abs2Ergebnis :=
   if !anwendbar then .nichtAnwendbar
   else match und (if schienenRichtwert ≤ abstand then ja else offen) angemessen with
@@ -665,7 +693,8 @@ theorem schienenabstand_beispiele :
   decide
 
 /-- § 18 Abs 3: Reicht die Reihe der anhaltenden Fahrzeuge bis zu einer Querstraße, einem Schutzweg, einer Radfahrerüberfahrt oder einer die Fahrbahn querenden Gleisanlage
-    zurück, müssen weitere auf demselben Fahrstreifen herannahende Fahrzeuge so anhalten, dass der Verkehr dort nicht behindert wird (`ja`: die Pflicht trifft den Lenker). -/
+    zurück, müssen weitere auf demselben Fahrstreifen herannahende Fahrzeuge so anhalten, dass der Verkehr dort nicht behindert wird (`ja`: die Pflicht trifft den Lenker).
+    * @key 10011336/p18/abs3 -/
 def freihaltenPflicht (muessenAnhalten reichtBisZurueck selberFahrstreifen : Bool) : Bool :=
   muessenAnhalten && reichtBisZurueck && selberFahrstreifen
 
@@ -681,7 +710,8 @@ def abs4Mindestabstand : Nat := 5000
 
 /-- § 18 Abs 4: Wer ein Fahrzeug mit größeren Längsabmessungen (Wertung `grosseLaengsabmessung`: Lastfahrzeuge, Kraftwagenzüge, Omnibusse und dergleichen) lenkt und auf einer
     Freilandstraße einem solchen Fahrzeug (`vorderesAuch`, Wertung) folgt, muss mindestens 50 m Abstand halten. `ja` heißt: Verstoß; `nein`: kein Verstoß (Abs 4 gilt nicht oder
-    der Abstand genügt); `offen`: Verstoß hängt an einer offenen Wertung. -/
+    der Abstand genügt); `offen`: Verstoß hängt an einer offenen Wertung.
+    * @key 10011336/p18/abs4 -/
 def abs4Verstoss (freiland : Bool) (grosseLaengsabmessung vorderesAuch : Wertung) (abstand : Nat) : Wertung :=
   und (ofBool freiland) (und grosseLaengsabmessung (und vorderesAuch (ofBool (abstand < abs4Mindestabstand))))
 
