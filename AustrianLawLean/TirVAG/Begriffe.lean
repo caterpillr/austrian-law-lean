@@ -59,9 +59,9 @@ beurteilen; »diese Gesetzesbestimmungen räumen keinerlei Ermessen ein.« (VwGH
 
 ## Befunde
 
-* Ein Gerät, das Gewinne in Aussicht stellt, deren Verlust und Gewinn vom Zufall abhängen, ist nach dem Wortlaut Spielautomat oder
-  Glücksspielautomat nur, wenn die Entscheidung im Gerät selbst fällt; bei zentraler Entscheidung nennt § 2 keines von beiden
-  (`zentrale_entscheidung_keiner`).
+* Ein Gerät, das Gewinne in Aussicht stellt, deren Verlust und Gewinn vom Zufall abhängen, ist nach dem Wortlaut
+  Glücksspielautomat nur, wenn die Entscheidung im Gerät selbst fällt; bei zentraler Entscheidung nennt § 2 weder Spiel- noch
+  Glücksspielautomat (`zentrale_entscheidung_keiner`).
 
 ## Nicht modelliert
 
@@ -224,12 +224,14 @@ def fahrdienstVoraussetzungen (stichtag : Datum) (pferde : Bool) (f : Fahrer) : 
       (if pferde then f.mitPferdenVertraut else .ja))
   else none
 
-/-- § 2 Abs 6 und 7: Mit Zufallsentscheidung außerhalb des Geräts nennt das Gesetz weder Spiel- noch Glücksspielautomat. -/
+/-- § 2 Abs 6 und 7: Mit Zufallsentscheidung außerhalb des Geräts nennt das Gesetz weder Spiel- noch Glücksspielautomat
+(ausgewiesen: folgt unmittelbar aus der Definition). -/
 theorem zentrale_entscheidung_keiner (s : Datum) (g : Geraetelage) (hs : Datum.le fassung2 s = true) (he : g.gegenEntgelt = true)
     (hl : g.leistung = true) (hz : g.zufall = .ja) (hc : g.zentralseitig = true) : einstufung s g = some .keiner := by
   simp [einstufung, hs, he, hl, hz, hc]
 
-/-- § 33 Abs 8: Ein Altfahrer mit mehr als 180 Tagen braucht keine Lenkberechtigung; alles andere gilt. -/
+/-- § 33 Abs 8: Ein Altfahrer mit mehr als 180 Tagen braucht keine Lenkberechtigung; alles andere gilt (ausgewiesen: folgt
+unmittelbar aus der Definition). -/
 theorem fahrdienst_altfall (s : Datum) (pferde : Bool) (f : Fahrer) (hs : Datum.le fassung16 s = true)
     (ha : 180 < f.tageVorInkrafttreten) (hv : f.volljaehrig = true) (he : f.entscheidungsfaehig = .ja)
     (hp : f.mitPferdenVertraut = .ja) : fahrdienstVoraussetzungen s pferde f = some .ja := by

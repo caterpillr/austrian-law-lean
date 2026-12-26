@@ -31,9 +31,8 @@ theorem frage_vereinsfest_oeffentlich :
   decide +kernel
 
 /-- **Frage:** Ich veranstalte in Tirol ein Konzert und bin nicht selbst da. Genügt eine Aufsichtsperson, die volljährig, verlässlich
-und mit dem Betrieb vertraut ist?
-    **Antwort:** Nein. Sie muss nach § 16 Abs 1 auch entscheidungsfähig sowie körperlich und geistig geeignet sein; im Beispiel fehlt
-die Eignung. -/
+und mit dem Betrieb vertraut, aber körperlich nicht geeignet ist?
+    **Antwort:** Nein. Sie muss nach § 16 Abs 1 auch entscheidungsfähig sowie körperlich und geistig geeignet sein. -/
 theorem frage_aufsichtsperson :
     TirVAG.Veranstalter.aufsichtErfuellt ⟨2027, 7, 10⟩ false true true .ja .nein .ja .ja = some .nein := by
   decide +kernel
@@ -60,10 +59,13 @@ theorem frage_abweichung_einstellen :
     TirVAG.Vollzug.mussEinstellen tag ⟨false, true, false, false, false⟩ = some true := by
   decide +kernel
 
-/-- **Frage:** Eine Veranstaltung in Tirol erstreckt sich über mehrere Bezirke. Ist dafür die Bezirkshauptmannschaft zuständig?
-    **Antwort:** Nein. Die Landesregierung ist zuständig (§ 25 Abs 1 lit c). -/
+/-- **Frage:** Muss ich eine anmeldepflichtige Veranstaltung in Tirol, die sich über mehrere Bezirke erstreckt, bei der
+Bezirkshauptmannschaft anmelden?
+    **Antwort:** Nein, bei der Landesregierung (§ 4 Abs 1 mit § 25 Abs 1 lit c). Das betrifft nur die Anmeldung: Bei der Überwachung
+kann die Bezirkshauptmannschaft zuständig sein, etwa für die Verbote nach § 19 Abs 1 (§ 25 Abs 2 lit c). -/
 theorem frage_mehrere_bezirke :
-    TirVAG.Vollzug.behoerde tag ⟨false, true, true⟩ = some .landesregierung := by
+    TirVAG.Vollzug.behoerde tag ⟨false, true, true⟩ = some .landesregierung ∧
+      TirVAG.Vollzug.ueberwachung tag ⟨false, true, true⟩ .verbot = some .bezirkshauptmannschaft := by
   decide +kernel
 
 /-- **Frage:** Ich betreibe in Tirol Pferdekutschen. Erfüllt eine Person ohne Führerschein für Pkw die

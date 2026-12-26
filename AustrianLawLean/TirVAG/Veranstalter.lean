@@ -67,7 +67,8 @@ eine Entscheidung über die aufschiebende Wirkung ohne Aussage zum Inhalt der Ve
   Landespolizeidirektion (Abs 7).
 * Die Stellungnahme der Sicherheitsbehörde (§ 6a Abs 3) und die Anordnungen nach § 18 Abs 1 (Ermessen).
 * §§ 1 bis 3 und § 6 Abs 1, 4 bis 6.
-* § 16 Abs 2 bis 8 und § 33 Abs 8 stehen in `TirVAG.Pflichten` und `TirVAG.Begriffe`.
+* § 16 Abs 2, 3, 5, 6 und 8 (Verbot) und § 33 Abs 8 stehen in `TirVAG.Pflichten` und `TirVAG.Begriffe`; § 16 Abs 4 und 7 sind
+  dort nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/

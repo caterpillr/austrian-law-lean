@@ -181,12 +181,13 @@ def aushang (stichtag : Datum) (zugelassenAb : Option Nat) : Option Aushang :=
       | none => .nichtFuerJugendliche)
   else none
 
-/-- § 10 Abs 4: Die Selbstbelastung befreit nur von Unterlagen und Auskünften. -/
+/-- § 10 Abs 4: Die Selbstbelastung befreit nur von Unterlagen und Auskünften (ausgewiesen: folgt unmittelbar aus der Definition). -/
 theorem selbstbelastung_nur_unterlagen (s : Datum) (hs : Datum.le fassung10 s = true) (v : Verlangen) :
     pflichtNach10 s v .ja .ja = some .nein ↔ v = .einsicht ∨ v = .kopien ∨ v = .auskunft := by
   cases v <;> simp [pflichtNach10, hs, Wertung.und, Wertung.nicht]
 
-/-- Nach § 17 Abs 2: Ohne den Zweck, die Wiedererkennung zu verhindern, ist eine Verhüllung nicht verboten. -/
+/-- Nach § 17 Abs 2: Ohne den Zweck, die Wiedererkennung zu verhindern, ist eine Verhüllung nicht verboten (ausgewiesen: folgt unmittelbar aus der
+Definition). -/
 theorem verhuellung_ohne_zweck_nicht_verboten (s : Datum) (hs : Datum.le fassung17 s = true) (v : Bool) (z : Wertung) :
     vermummungVerboten s v z .nein = some .nein := by
   cases v <;> cases z <;> simp [vermummungVerboten, hs, Wertung.und, Wertung.ofBool]

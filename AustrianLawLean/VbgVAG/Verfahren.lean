@@ -51,6 +51,11 @@ ECLI:AT:VWGH:2017:RA2016020181.L01). Zu §§ 1, 4, 5, 6, 10, 11 und 15 kein Tref
    notwendig“, ohne Nachforderung über die Sicherheit hinaus).
 3. **§ 10 Abs 2:** Die Anordnung der besonderen Überwachung geht von der Gemeinde auf die Bezirkshauptmannschaft über, wenn andere
    als Gemeindewachkörper eingesetzt werden sollen.
+4. **§ 4 Abs 3 und § 33 Abs 2 AVG:** Ob das Ende einer von der Behörde bestimmten Frist, das auf einen Samstag, Sonntag oder
+   Feiertag fällt, auf den nächsten Werktag rückt, ist als offene Lesart geführt: bis zum bestimmten Tag `ja`, bis zum
+   verschobenen Ende `offen`, danach `nein`.
+5. **§ 1 Abs 2:** Ohne eines der drei Merkmale gilt die Veranstaltung als nicht öffentlich (*Lesart*: Gegenschluss aus den zwei
+   Fällen des Satzes 1 und der Erwerbsabsicht).
 
 ## Befunde
 
@@ -135,12 +140,14 @@ def auskunftspflicht (stichtag : Datum) (bewilligungsfrei mitwirkend verlangt : 
 def nachweispflicht (stichtag : Datum) (bewilligungsfrei istVeranstalter verlangt : Bool) : Option Bool :=
   if Datum.le fassung4 stichtag then some (bewilligungsfrei && istVeranstalter && verlangt) else none
 
-/-- § 4 Abs 3: War dem Verlangen rechtzeitig nachgekommen? `fristTag`: von der Behörde bestimmte Frist; fällt sie auf einen
-Samstag, Sonntag oder Feiertag, endet sie nach § 33 Abs 2 AVG am nächsten Werktag. `none`: unverzüglich, eine Wertung. -/
+/-- § 4 Abs 3: War dem Verlangen rechtzeitig nachgekommen? `fristTag`: von der Behörde bestimmte Frist; `fristTag = none`:
+unverzüglich, eine Wertung. Fällt der bestimmte Tag auf einen Samstag, Sonntag oder Feiertag, ist offen, ob die Frist nach § 33
+Abs 2 AVG erst am nächsten Werktag endet (Lesart 4). Das Ergebnis `none` heißt: Tag vor der Fassung. -/
 def nachgekommen (stichtag : Datum) (tag : Datum) (fristTag : Option Datum) (unverzueglich : Wertung) : Option Wertung :=
   if Datum.le fassung4 stichtag then
     some (match fristTag with
-      | some f => Wertung.ofBool (Datum.le tag (Fristende.fristendeAvg33 f))
+      | some f =>
+        if Datum.le tag f then .ja else if Datum.le tag (Fristende.fristendeAvg33 f) then .offen else .nein
       | none => unverzueglich)
   else none
 
@@ -159,8 +166,9 @@ sind die Sprengel in der Reihenfolge der Veranstaltungen. `none`: keine Angabe o
 def zustaendigeBh (stichtag : Datum) (sprengel : List Nat) : Option Nat :=
   if Datum.le fassung5 stichtag then sprengel.head? else none
 
-/-- § 6 Abs 1 und 2: die Verwendung der Sicherheitsleistung in Cent. `wiederherstellung`: Aufwand für Auflagen zur
-Wiederherstellung des bisherigen Zustandes. -/
+/-- § 6 Abs 1 und 2: die Verwendung der Sicherheitsleistung in Cent. `wiederherstellung`: der aus der Sicherheit zu deckende
+Aufwand, der zur Erfüllung der Auflagen zur Wiederherstellung des bisherigen Zustandes notwendig ist; stellt der Veranstalter
+selbst wieder her, ist er 0. -/
 def verwendungCent (stichtag : Datum) (sicherheit wiederherstellung : Nat) : Option Nat :=
   if Datum.le fassung6 stichtag then some (min sicherheit wiederherstellung) else none
 
@@ -204,13 +212,13 @@ Vorschriften erworben (Abs 1); `alteLichtspielbewilligungImUmherziehen`: Abs 5. 
 def altesRecht (stichtag : Datum) (alteBerechtigung alteLichtspielbewilligungImUmherziehen : Bool) : Option Bool :=
   if Datum.le fassung1 stichtag then some (alteBerechtigung || alteLichtspielbewilligungImUmherziehen) else none
 
-/-- § 6 Abs 2: Die Verwendung übersteigt nie die Sicherheit. -/
+/-- § 6 Abs 2: Die Verwendung übersteigt nie die Sicherheit (ausgewiesen: folgt unmittelbar aus der Definition). -/
 theorem verwendung_hoechstens_sicherheit (s : Datum) (hs : Datum.le fassung6 s = true) (sicherheit aufwand v : Nat)
     (h : verwendungCent s sicherheit aufwand = some v) : v ≤ sicherheit ∧ v ≤ aufwand := by
   simp [verwendungCent, hs] at h
   omega
 
-/-- § 5 Abs 3 und 4 sagen nie Ja: Beide sind nur notwendige Bedingungen. -/
+/-- § 5 Abs 3 und 4 sagen nie Ja: Beide sind nur notwendige Bedingungen (ausgewiesen: folgt unmittelbar aus der Definition). -/
 theorem bewilligung_nie_ja (s : Datum) (z g : Wertung) : bewilligung s z g ≠ some .ja := by
   unfold bewilligung
   split
@@ -240,8 +248,10 @@ example : nachgekommen beispielTag ⟨2027, 7, 21⟩ (some ⟨2027, 7, 20⟩) .o
 example : nachgekommen beispielTag ⟨2027, 7, 21⟩ none .offen = some .offen := by decide +kernel
 example : bewilligung beispielTag .nein .ja = some .nein ∧ bewilligung beispielTag .ja .nein = some .nein := by decide +kernel
 example : bewilligung beispielTag .ja .ja = some .offen := by decide +kernel
-/-- Der 24. Juli 2027 ist ein Samstag: die Frist läuft bis Montag. -/
-example : nachgekommen beispielTag ⟨2027, 7, 26⟩ (some ⟨2027, 7, 24⟩) .offen = some .ja := by decide +kernel
+/-- Der 24. Juli 2027 ist ein Samstag: Am Montag ist offen, ob die Frist noch lief; am Dienstag nicht mehr. -/
+example : nachgekommen beispielTag ⟨2027, 7, 24⟩ (some ⟨2027, 7, 24⟩) .offen = some .ja := by decide +kernel
+example : nachgekommen beispielTag ⟨2027, 7, 26⟩ (some ⟨2027, 7, 24⟩) .offen = some .offen := by decide +kernel
+example : nachgekommen beispielTag ⟨2027, 7, 27⟩ (some ⟨2027, 7, 24⟩) .offen = some .nein := by decide +kernel
 example : ueberwachung beispielTag true false false false = some .bhBregenz := by decide +kernel
 example : anordnungsbehoerde beispielTag true false = some .bhBregenz := by decide +kernel
 example : zustaendigeBh beispielTag [3, 1, 2] = some 3 := by decide +kernel

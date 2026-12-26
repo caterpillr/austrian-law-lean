@@ -47,8 +47,11 @@ keiner zu §§ 10, 25, 26 oder 33; die LVwG-Entscheidungen zu § 8 sind nicht ge
    Bezirks mit einer Gemeinde gilt lit a. Sondervorschriften des § 21 Abs 1 bleiben außen.
 2. **§ 25 Abs 2:** „jedoch mit Ausnahme der betriebstechnischen Angelegenheiten“ nimmt diese von der Zuständigkeit der
    Landespolizeidirektion in Innsbruck aus; sie bleiben bei der Behörde der Grundregel (§ 10 Abs 6 setzt das voraus). Bei lit a ist
-   das die Behörde nach Abs 1, bei lit b Bürgermeister oder Bezirkshauptmannschaft, in Innsbruck der Stadtmagistrat (*Lesart*).
-   Innsbruck ist eine Statutarstadt: Mehrere Gemeinden mit Innsbruck in nur einem Bezirk gibt es nicht (`none`).
+   das die Behörde nach Abs 1. Bei lit b ist in Innsbruck der Stadtmagistrat angenommen, wenn die Bedeutung nicht über eine Gemeinde
+   hinausreicht (*Lesart*); reicht sie darüber hinaus, nennt der Text für die betriebstechnischen Angelegenheiten keine Behörde,
+   denn Innsbruck als Statutarstadt hat keine Bezirkshauptmannschaft (`none`). Ebenso `none`: mehrere Gemeinden mit Innsbruck in
+   nur einem Bezirk (gibt es nicht), Innsbruck mit mehreren Bezirken (die Landespolizeidirektion ist nur für das Stadtgebiet
+   genannt) und eine Veranstaltung auf mehreren Gemeindegebieten, deren Bedeutung nicht über eine Gemeinde hinausreichen soll.
 3. **§ 26 Abs 3 lit a Z 1:** Die unmittelbar drohende Gefahr und die Notwendigkeit sind Wertungen; lit a ist eine Befugnis.
 4. **§ 33 Abs 2:** Alte Rechte „bleiben aufrecht“; ob eine konkrete Bewilligung rechtskräftig oder rechtmäßig war, ist eine Tatsache.
 
@@ -124,13 +127,16 @@ inductive Gegenstand where
 /-- § 25 Abs 2: die Überwachungsbehörde. -/
 def ueberwachung (stichtag : Datum) (o : Ort) : Gegenstand → Option Behoerde
   | g =>
-    (behoerde stichtag o).map fun grund =>
-      match g with
-      | .anmeldepflichtig tech => if o.innsbruck && !tech then .landespolizeidirektion else grund
+    (behoerde stichtag o).bind fun grund =>
+      if o.innsbruck && o.mehrereBezirke then none
+      else match g with
+      | .anmeldepflichtig tech => some (if o.innsbruck && !tech then .landespolizeidirektion else grund)
       | .nichtAnmeldepflichtig eine tech =>
-        if o.innsbruck then (if tech then (if eine then .stadtmagistrat else .bezirkshauptmannschaft) else .landespolizeidirektion)
-        else if eine then .buergermeister else .bezirkshauptmannschaft
-      | .verbot => if o.innsbruck then .landespolizeidirektion else .bezirkshauptmannschaft
+        if eine && (o.mehrereGemeinden || o.mehrereBezirke) then none
+        else if o.innsbruck then
+          (if tech then (if eine then some .stadtmagistrat else none) else some .landespolizeidirektion)
+        else some (if eine then .buergermeister else .bezirkshauptmannschaft)
+      | .verbot => some (if o.innsbruck then .landespolizeidirektion else .bezirkshauptmannschaft)
 
 /-- Was § 26 Abs 1 an der Veranstaltung feststellt. -/
 structure Verstoss where
@@ -226,7 +232,8 @@ def altesRechtAufrecht (stichtag : Datum) : Altrecht → Option Bool
         | .sonstigeAnordnung v => v)
     else none
 
-/-- § 26 Abs 1: Die fünf Gründe sind abschließend; keiner davon erfüllt heißt kein Einstellungszwang. -/
+/-- § 26 Abs 1: Im Modell entscheiden allein die fünf Gründe; keiner davon erfüllt heißt kein Einstellungszwang (ausgewiesen:
+folgt unmittelbar aus der Definition). -/
 theorem einstellung_gruende (s : Datum) (hs : Datum.le fassung26 s = true) (v : Verstoss) :
     mussEinstellen s v = some false ↔
       v.ohneAnmeldungOderUntersagt = false ∧ v.abweichendVonAnmeldung = false ∧ v.vorschreibungMissachtet = false ∧
@@ -234,7 +241,7 @@ theorem einstellung_gruende (s : Datum) (hs : Datum.le fassung26 s = true) (v : 
   simp [mussEinstellen, hs, and_assoc]
 
 /-- § 25 Abs 1 lit c geht vor lit b: Erstreckt sich die Veranstaltung auf mehrere Bezirke, ist die Landesregierung zuständig,
-auch wenn sie dabei mehrere Gemeinden berührt. -/
+auch wenn sie dabei mehrere Gemeinden berührt (ausgewiesen: folgt unmittelbar aus der Definition). -/
 theorem bezirk_schlaegt_gemeinde (s : Datum) (hs : Datum.le fassung25 s = true) (i m : Bool) :
     behoerde s ⟨i, m, true⟩ = some .landesregierung := by
   simp [behoerde, hs]
@@ -260,6 +267,8 @@ example : ueberwachung beispielTag beispielKitzbuehel (.anmeldepflichtig false) 
 example : ueberwachung beispielTag beispielKitzbuehel (.nichtAnmeldepflichtig true false) = some .buergermeister := by
   decide +kernel
 example : ueberwachung beispielTag beispielKitzbuehel (.nichtAnmeldepflichtig false false) = some .bezirkshauptmannschaft := by
+  decide +kernel
+example : ueberwachung beispielTag beispielIbk (.nichtAnmeldepflichtig false false) = some .landespolizeidirektion := by
   decide +kernel
 example : ueberwachung beispielTag beispielIbk (.nichtAnmeldepflichtig true false) = some .landespolizeidirektion := by
   decide +kernel
@@ -291,7 +300,11 @@ example : altesRechtAufrecht beispielTag .fortbetriebsrecht = some true := by de
 example : altesRechtAufrecht beispielTag (.sonstigeAnordnung false) = some false := by decide +kernel
 example : tatort beispielTag false false = some .nichtGeregelt := by decide +kernel
 example : behoerde beispielTag ⟨true, true, false⟩ = none := by decide +kernel
-example : ueberwachung beispielTag beispielIbk (.nichtAnmeldepflichtig false true) = some .bezirkshauptmannschaft := by decide +kernel
+example : ueberwachung beispielTag beispielIbk (.nichtAnmeldepflichtig false true) = none := by decide +kernel
+example : ueberwachung beispielTag beispielIbk (.nichtAnmeldepflichtig true true) = some .stadtmagistrat := by decide +kernel
+example : ueberwachung beispielTag { beispielIbk with mehrereBezirke := true } .verbot = none := by decide +kernel
+example : ueberwachung beispielTag { beispielKitzbuehel with mehrereBezirke := true } (.nichtAnmeldepflichtig true false) = none := by
+  decide +kernel
 example : mussEinstellen beispielTag beispielOhneVerstoss = some false :=
   (einstellung_gruende _ (by decide +kernel) _).mpr ⟨rfl, rfl, rfl, rfl, rfl⟩
 example : behoerde beispielTag ⟨false, true, true⟩ = some .landesregierung := bezirk_schlaegt_gemeinde _ (by decide +kernel) _ _

@@ -89,7 +89,8 @@ Die übrigen Treffer sind nicht gelesen.
 * Die Aufzählung des § 4 Abs 2 (lit a bis h) ist eine Eingabe (`ausnahmeListe`); § 4 Abs 3 (Feststellungsbescheid).
 * § 6 Abs 1 und 3 bis 6 (Arten der Anmeldung, Inhalt, Unterlagen, elektronische Einbringung; lit f in `TirVAG.Veranstalter`);
   § 6b (Verhandlung).
-* § 16 Abs 2 bis 8 und § 33 Abs 8 stehen in `TirVAG.Pflichten` und `TirVAG.Begriffe`.
+* § 16 Abs 2, 3, 5, 6 und 8 (Verbot) und § 33 Abs 8 stehen in `TirVAG.Pflichten` und `TirVAG.Begriffe`; § 16 Abs 4 und 7 sind
+  dort nicht modelliert.
 * §§ 8, 10, 17, 22, 25, 26 stehen in `TirVAG.Pflichten` und `TirVAG.Vollzug`; §§ 20, 26b bis 31 (Trauer, Sachverständige,
   Mitwirkung, Daten, Verweisungen) sind nicht modelliert.
 * § 32 Abs 3 lit b (Auflagen und Vorschreibungen), Abs 5 (Versuch); Verjährung (§ 31 VStG) und Tilgung.
