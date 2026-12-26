@@ -229,3 +229,7 @@ RIS-Justiz, Normsuche (nur Rechtssätze), etwa 24 Abrufe: »ArbVG §105 Abs3b« 
 | `Wahlrecht.unterschriftenNoetig` | p55/abs4/satz2, p55/abs4/satz3 | „Sie sind in Betrieben (Arbeitnehmergruppen) mit weniger als 101 Arbeitnehmern nur dann gültig eingebracht, …“ / „In Betrieben (Arbeitnehmergruppen) ab 101 Arbeitnehmern ist für je weitere 100 Arbeitnehmer, in Betrieben …“ | Wahlvorschläge: Zahl der nötigen Unterstützungsunterschriften (§ 55 Abs 4 ArbVG iVm § 20 Abs 2 BRWO 1974). |
 | `Wahlrecht.wahlvorschlagGueltig` | p55/abs4/satz4, p55/abs4/satz5 | „Unterschriften von Wahlwerbern werden auf die erforderliche Zahl von Unterstützungsunterschriften nur bis zur Hälfte …“ / „Ist diese Hälftezahl keine ganze Zahl, so ist die nächstniedrigere ganze Zahl heranzuziehen.“ | Unterschriften anderer wahlberechtigter Arbeitnehmer plus Wahlwerber-Unterschriften, diese nur bis zur (abgerundeten) Hälfte der nötigen Zahl. |
 | `Wahlrecht.endetVorzeitig` | p62/t1/satz1, p62/z1, p62/z2, p62/z3, p62/z4, p62/z5, p62/z6, p62/z7 | „Vor Ablauf des im § 61 Abs. 1 bezeichneten Zeitraumes endet die Tätigkeitsdauer des …“ / „der Betrieb dauernd eingestellt wird;“ | Beendet ein Grund des § 62 die Tätigkeitsdauer? |
+
+## Gate
+
+Volles Gate am 26. Dezember 2026 auf `945216c01`: alle Spalten 0, die Negativkontrollen waren nicht nötig und sind nicht gelaufen (kein Prüfcode geändert).
