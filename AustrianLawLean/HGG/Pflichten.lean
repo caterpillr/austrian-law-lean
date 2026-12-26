@@ -2,6 +2,7 @@ import AustrianLawLean.GehG.Gehaltsschema
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 import AustrianLawLean.HGG.Familienunterhalt
 import AustrianLawLean.HGG.Gesundheit
 
@@ -43,7 +44,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 * Keine: Die Abfrage der Rechtssätze von OGH und VwGH zu ‚HGG 2001 §33, §34, §49b, §50, §52‘ am 25. 12. 2026 ergab keinen
-  Treffer Zu § 51 liefert die VwGH-Abfrage drei Rechtssätze (Ro 2020/11/0023, 2001/11/0227), keiner zu
+  Treffer. Zu § 51 liefert die VwGH-Abfrage drei Rechtssätze zu zwei Geschäftszahlen (Ro 2020/11/0023, 2001/11/0227), keiner zu
   Abs 5; Entscheidungstexte nicht durchsucht.
 
 ## Lesarten
@@ -58,6 +59,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
    auf den nächsten Werktag (§ 33 Abs 2 AVG, Art 5 EuFrÜb; `offen` nur, wo beide auseinandergehen). „Ehestmöglich“
    verlangt schon früher zu melden; wann das verletzt ist, ist Wertung.
 3. § 49b: Der Beitrag wird wie andere Beträge des Gesetzes kaufmännisch auf ganze Cent gerundet (§ 54 Abs 3).
+4. **COVID-19, § 34 Abs 1:** § 2 Abs 1 des Verwaltungsrechtlichen COVID-19-Begleitgesetzes (`NOR40222503`) nennt Antrags-,
+   Entscheidungs- und Verjährungsfristen, keine Mitteilungspflichten; § 1 Abs 1 unterbricht Fristen in anhängigen Verfahren bis
+   30. April 2020. Ob das für die zwei Wochen gilt, ist nicht entschieden: Berührt die Frist den 22. März bis 30. April 2020 und wäre
+   die Mitteilung sonst verspätet, ist sie bis zwei Wochen nach dem 1. Mai 2020 `offen`.
 
 ## Befunde
 
@@ -83,7 +88,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 33, 34, 49b, 50, 51 Abs 5, 52 HGG 2001 | `mitteilung_grenzen`, `vorsorgebeitrag_monoton`
+-- Modultabelle: §§ 33, 34, 49b, 50, 51 Abs 5, 52 HGG 2001 | `hgg_mitteilung_grenzen`, `vorsorgebeitrag_monoton`
 
 namespace AustrianLawLean.HGG.Pflichten
 
@@ -169,23 +174,32 @@ example : aufschiebendeWirkung ⟨2026, 7, 1⟩ true nein ja = some ja ∧ aufsc
 /-! ## § 34: Mitteilungspflicht -/
 
 /-- § 34 Abs 1 (Satz 1): Liegt die Mitteilung am Tag `mitteilung` innerhalb der Höchstfrist von zwei Wochen nach Kenntnis
-    (Lesart 2)? Ob sie auch „ehestmöglich“ war, prüft die Funktion nicht.
+    (Lesart 2)? Ob sie auch „ehestmöglich“ war, prüft die Funktion nicht. Im Frühjahr 2020 `offen` (Lesart 4). `none` vor 2010 und bei
+    einer Mitteilung vor der Kenntnis.
     @key 20001214/p34/abs1/satz1 -/
 def mitteilungInHoechstfrist (kenntnis mitteilung : Datum) : Option Wertung :=
-  if le seit2010 kenntnis then
+  if le seit2010 kenntnis && le kenntnis mitteilung then
     let r := plusTage kenntnis 14
-    some (if lt mitteilung ⟨2000, 1, 1⟩ then offen else (endeAvgOderArt5 r).rechtzeitig mitteilung.toTag)
+    some (GrundverkehrFrist.offenBis ((endeAvgOderArt5 r).rechtzeitig mitteilung.toTag) (GrundverkehrFrist.beruehrt2020 kenntnis r)
+      (endeAvgOderArt5 (plusTage GrundverkehrFrist.covidNeubeginn 14)) mitteilung)
   else none
 
 /-- Kenntnis am Dienstag, 1. 6. 2027: rechnerisches Ende Dienstag, 15. 6. 2027 (rechtzeitig), am 16. 6. verspätet. Kenntnis am
     Samstag, 5. 6. 2027: Ende Samstag, 19. 6., Montag, 21. 6. rechtzeitig, Dienstag verspätet. -/
-theorem mitteilung_grenzen :
+theorem hgg_mitteilung_grenzen :
     mitteilungInHoechstfrist ⟨2027, 6, 1⟩ ⟨2027, 6, 15⟩ = some ja ∧
     mitteilungInHoechstfrist ⟨2027, 6, 1⟩ ⟨2027, 6, 16⟩ = some nein ∧
     mitteilungInHoechstfrist ⟨2027, 6, 5⟩ ⟨2027, 6, 19⟩ = some ja ∧
     mitteilungInHoechstfrist ⟨2027, 6, 5⟩ ⟨2027, 6, 21⟩ = some ja ∧
     mitteilungInHoechstfrist ⟨2027, 6, 5⟩ ⟨2027, 6, 22⟩ = some nein ∧
     mitteilungInHoechstfrist ⟨2009, 12, 1⟩ ⟨2009, 12, 2⟩ = none := by decide +kernel
+
+/-- **COVID-19:** Kenntnis am 15. März 2020: bis 15. Mai offen, danach nein; Kenntnis am 2. März 2020: nicht berührt. Eine Mitteilung vor
+    der Kenntnis ist unmöglich. -/
+example : mitteilungInHoechstfrist ⟨2020, 3, 15⟩ ⟨2020, 4, 15⟩ = some offen ∧
+    mitteilungInHoechstfrist ⟨2020, 3, 15⟩ ⟨2020, 5, 15⟩ = some offen ∧ mitteilungInHoechstfrist ⟨2020, 3, 15⟩ ⟨2020, 5, 16⟩ = some nein ∧
+    mitteilungInHoechstfrist ⟨2020, 3, 2⟩ ⟨2020, 3, 18⟩ = some nein ∧ mitteilungInHoechstfrist ⟨2027, 6, 1⟩ ⟨2027, 5, 31⟩ = none ∧
+    mitteilungInHoechstfrist ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ = some ja := by decide +kernel
 
 /-- § 34 Abs 1 (Satz 2 und 3): nach Antritt auch bei der militärischen Dienststelle, die das Heerespersonalamt unverzüglich
     zu informieren hat.
@@ -213,10 +227,11 @@ def Vorsorgebasis.summe (b : Vorsorgebasis) : Nat :=
 
 /-- § 49b (Satz 1): Beitrag des Bundes (Cent) an die BV-Kasse: 1,53 vH der Summe, nur im Ausbildungsdienst ab dem 13. Monat.
     `ausbildungsdienstSeit` ist auch bei einem anschließenden Aufschubpräsenzdienst der Beginn des Ausbildungsdienstes
-    (§ 52), sonst `none` für andere Wehrdienste.
+    (§ 52), sonst `none` für andere Wehrdienste. `none` auch für einen Stichtag vor Dienstbeginn.
     @key 20001214/p49b/t1/satz1 -/
 def vorsorgebeitrag (stichtag : Datum) (ausbildungsdienstSeit : Option Datum) (b : Vorsorgebasis) : Option Nat :=
-  ab seit2021 stichtag (match ausbildungsdienstSeit with
+  if Gesundheit.vorDienstbeginn stichtag ausbildungsdienstSeit then none
+  else ab seit2021 stichtag (match ausbildungsdienstSeit with
     | none => 0
     | some a => if le (Gesundheit.dreizehnterMonat a) stichtag then rundeKaufm (153 * b.summe) 10000 else 0)
 
@@ -228,7 +243,12 @@ def bvKasse (stichtag : Datum) (aufrechtesDienstverhaeltnis : Bool) : Option Str
 
 theorem vorsorgebeitrag_monoton (s : Datum) (a : Option Datum) (x y : Vorsorgebasis) (h : x.summe ≤ y.summe) (n m : Nat)
     (hx : vorsorgebeitrag s a x = some n) (hy : vorsorgebeitrag s a y = some m) : n ≤ m := by
-  unfold vorsorgebeitrag ab at hx hy
+  unfold vorsorgebeitrag at hx hy
+  split at hx
+  · cases hx
+  rename_i hv
+  rw [ite_eq_right hv] at hy
+  unfold ab at hx hy
   split at hx
   · rename_i hs
     rw [ite_eq_left hs] at hy
@@ -249,6 +269,7 @@ example : vorsorgebeitrag ⟨2027, 3, 2⟩ (some ⟨2026, 3, 2⟩) ⟨100000, 0,
     vorsorgebeitrag ⟨2029, 2, 28⟩ (some ⟨2028, 2, 29⟩) ⟨100000, 0, 0, 0, 0, 0, 0, 0⟩ = some 0 ∧
     vorsorgebeitrag ⟨2029, 3, 1⟩ (some ⟨2028, 2, 29⟩) ⟨100000, 0, 0, 0, 0, 0, 0, 0⟩ = some 1530 ∧
     vorsorgebeitrag ⟨2021, 7, 31⟩ (some ⟨2020, 3, 2⟩) ⟨100000, 0, 0, 0, 0, 0, 0, 0⟩ = none ∧
+    vorsorgebeitrag ⟨2026, 3, 1⟩ (some ⟨2026, 3, 2⟩) ⟨100000, 0, 0, 0, 0, 0, 0, 0⟩ = none ∧
     bvKasse ⟨2026, 7, 1⟩ true = some "BV-Kasse des letzten Arbeitgebers" := by decide +kernel
 
 /-! ## § 50: Strafbestimmung -/
@@ -285,25 +306,20 @@ example : hoechststrafe ⟨2026, 7, 1⟩ .mitteilung nein = some 70000 ∧ hoech
 
 /-! ## § 52: Aufschubpräsenzdienst -/
 
-/-- § 52: Welche Ansprüche im Aufschubpräsenzdienst gelten. `wie` den Wehrdienst, aus dem die Entlassung aufgeschoben wurde;
-    nach einem Grundwehrdienst im Einsatz oder in unmittelbarer Vorbereitung zusätzlich das Einsatzmonatsgeld neben der
-    Grundvergütung. -/
-structure Aufschub where
-  wieVordienst : Bool
-  einsatzmonatsgeldZusaetzlich : Bool
-  deriving DecidableEq, Repr
-
-/-- § 52 (Satz 1 und 2).
-    @key 20001214/p52/t1/satz1
+/-- § 52 (Satz 2): Gebührt neben der Grundvergütung das Einsatzmonatsgeld? Nur im Aufschubpräsenzdienst im Anschluss an den
+    Grundwehrdienst während eines Einsatzes oder seiner unmittelbaren Vorbereitung. `none` vor dem 1. 8. 2021.
+    @nicht-modelliert 20001214/p52/t1/satz1: Verweis auf die Ansprüche des aufgeschobenen Wehrdienstes; die Funktionen dieses Gesetzes
+    nehmen dafür dessen Angaben entgegen (etwa den Beginn des Ausbildungsdienstes).
     @key 20001214/p52/t1/satz2 -/
-def aufschub (stichtag : Datum) (nachGrundwehrdienst einsatzOderVorbereitung : Bool) : Option Aufschub :=
-  ab seit2021 stichtag ⟨true, nachGrundwehrdienst && einsatzOderVorbereitung⟩
+def aufschubEinsatzgeld (stichtag : Datum) (nachGrundwehrdienst einsatzOderVorbereitung : Bool) : Option Bool :=
+  ab seit2021 stichtag (nachGrundwehrdienst && einsatzOderVorbereitung)
 
+/-- Ohne Einsatz oder ohne vorangegangenen Grundwehrdienst gibt es das Einsatzmonatsgeld nach § 52 nicht. -/
 theorem aufschub_einsatzgeld (s : Datum) (h : le seit2021 s = true) (g e : Bool) :
-    (aufschub s g e).map (·.einsatzmonatsgeldZusaetzlich) = some (g && e) := by
-  simp [aufschub, ab, h]
+    aufschubEinsatzgeld s g e = some (g && e) := by
+  simp [aufschubEinsatzgeld, ab, h]
 
-example : aufschub ⟨2026, 7, 1⟩ true true = some ⟨true, true⟩ ∧ aufschub ⟨2026, 7, 1⟩ false true = some ⟨true, false⟩ ∧
-    aufschub ⟨2021, 7, 31⟩ true true = none := by decide
+example : aufschubEinsatzgeld ⟨2026, 7, 1⟩ true true = some true ∧ aufschubEinsatzgeld ⟨2026, 7, 1⟩ false true = some false ∧
+    aufschubEinsatzgeld ⟨2026, 7, 1⟩ true false = some false ∧ aufschubEinsatzgeld ⟨2021, 7, 31⟩ true true = none := by decide
 
 end AustrianLawLean.HGG.Pflichten

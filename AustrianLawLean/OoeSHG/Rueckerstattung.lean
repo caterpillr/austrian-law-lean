@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 import AustrianLawLean.OoeSHG.Ersatz
 
 /-!
@@ -37,8 +38,17 @@ zur Anzeige und zur Rückerstattung nehmen den Tag der Kenntnis oder des Bezugs 
 * Die zwei Wochen beginnen mit der Kenntnis der Änderung (‚jede ihr bekannte Änderung … binnen zwei Wochen‘).
 * Ob ein Ende an einem freien Tag auf den nächsten Werktag rückt, ordnet § 28 nicht ausdrücklich an; § 23 verweist für das
   behördliche Verfahren auf das AVG. Zwischen dem rechnerischen Ende und dem Werktag nach § 33 Abs 2 AVG ist die Antwort offen.
+* **COVID-19:** § 2 Abs 1 des Verwaltungsrechtlichen COVID-19-Begleitgesetzes (`NOR40222503`) nennt Antrags-, Entscheidungs- und
+  Verjährungsfristen, keine Anzeigepflichten; § 1 Abs 1 unterbricht Fristen in anhängigen Verfahren bis 30. April 2020. Ob das für die
+  zwei Wochen gilt, ist nicht entschieden: Berührt die Frist den 22. März bis 30. April 2020 und wäre die Anzeige sonst verspätet, ist
+  sie bis zwei Wochen nach dem 1. Mai 2020 (15. Mai) `offen`.
 * § 28 Abs 2 verlangt beides: Die Hilfe kam zu Unrecht zu und eine der drei genannten Ursachen. Die Ursächlichkeit steckt in den
   Eingaben.
+
+## Abgrenzung
+
+Für die Sozialhilfe zum Lebensunterhalt und Wohnen gilt das Oö. Sozialhilfe-Ausführungsgesetz mit eigenen Regeln über die
+Rückerstattung; sie sind hier nicht gerechnet.
 
 ## Rechtsprechung
 
@@ -62,7 +72,7 @@ Abfragen `judikatur "SHG Oö 1998 §27"` und `§28` beim VwGH (RIS, 25. Dezember
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 27 und 28 Oö. SHG 1998 (Einstellung, Anzeige, Rückerstattung) | `anzeige_zwei_wochen`, `nachsicht_drei_gruende`
+-- Modultabelle: §§ 27 und 28 Oö. SHG 1998 (Einstellung, Anzeige, Rückerstattung) | `ooe_anzeige_zwei_wochen`, `nachsicht_drei_gruende`
 
 namespace AustrianLawLean.OoeSHG.Rueckerstattung
 
@@ -102,20 +112,30 @@ example : folge false true false false = .einstellen ∧ folge true false true f
 def anzeigeEnde (bekannt : Datum) : Datum := bekannt.plusTage 14
 
 /-- § 28 Abs 1: War die Anzeige am `anzeige` rechtzeitig? `bekannt`: Tag der Kenntnis der maßgeblichen Änderung. Zwischen dem rechnerischen
-    Ende und dem Werktag nach § 33 Abs 2 AVG ist offen. `none` vor 2018. -/
+    Ende und dem Werktag nach § 33 Abs 2 AVG ist offen; ebenso im Frühjahr 2020 bis 15. Mai (siehe Kopf). `none` vor 2018 und bei
+    einer Anzeige vor der Kenntnis. -/
 def anzeigeRechtzeitig (bekannt anzeige : Datum) : Option Wertung :=
-  if Datum.lt bekannt Ersatz.giltAb then none
-  else some (if Datum.le anzeige (anzeigeEnde bekannt) then .ja
-    else if Datum.le anzeige (fristendeAvg33 (anzeigeEnde bekannt)) then .offen
-    else .nein)
+  if Datum.lt bekannt Ersatz.giltAb || Datum.lt anzeige bekannt then none
+  else some (Grundlagen.GrundverkehrFrist.offenBis
+    (if Datum.le anzeige (anzeigeEnde bekannt) then .ja
+      else if Datum.le anzeige (fristendeAvg33 (anzeigeEnde bekannt)) then .offen
+      else .nein)
+    (Grundlagen.GrundverkehrFrist.beruehrt2020 bekannt (anzeigeEnde bekannt))
+    (Grundlagen.GrundverkehrFrist.endeAvgOderArt5 (Grundlagen.GrundverkehrFrist.covidNeubeginn.plusTage 14)) anzeige)
 
 /-- **Zwei Wochen:** Kenntnis am Montag, 2. März 2026: am 16. März rechtzeitig, am 17. nicht. Kenntnis am Samstag, 7. März: Das
     rechnerische Ende ist Samstag, 21. März; der Montag danach ist offen, der Dienstag zu spät. -/
-theorem anzeige_zwei_wochen :
+theorem ooe_anzeige_zwei_wochen :
     anzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = some .ja ∧ anzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = some .nein ∧
       anzeigeRechtzeitig ⟨2026, 3, 7⟩ ⟨2026, 3, 21⟩ = some .ja ∧ anzeigeRechtzeitig ⟨2026, 3, 7⟩ ⟨2026, 3, 23⟩ = some .offen ∧
       anzeigeRechtzeitig ⟨2026, 3, 7⟩ ⟨2026, 3, 24⟩ = some .nein ∧ anzeigeRechtzeitig ⟨2017, 12, 31⟩ ⟨2018, 1, 2⟩ = none := by
   decide +kernel
+
+/-- **COVID-19:** Kenntnis am 15. März 2020: die zwei Wochen berühren den Zeitraum; bis 15. Mai offen, danach nein. Kenntnis am
+    2. März 2020: nicht berührt. Eine Anzeige vor der Kenntnis ist unmöglich. -/
+example : anzeigeRechtzeitig ⟨2020, 3, 15⟩ ⟨2020, 4, 15⟩ = some .offen ∧ anzeigeRechtzeitig ⟨2020, 3, 15⟩ ⟨2020, 5, 15⟩ = some .offen ∧
+    anzeigeRechtzeitig ⟨2020, 3, 15⟩ ⟨2020, 5, 16⟩ = some .nein ∧ anzeigeRechtzeitig ⟨2020, 3, 2⟩ ⟨2020, 3, 18⟩ = some .nein ∧
+    anzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none ∧ anzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = some .ja := by decide +kernel
 
 /-! ## Rückerstattung (§ 28 Abs 2) -/
 

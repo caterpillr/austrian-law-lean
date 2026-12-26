@@ -54,7 +54,8 @@ keine Übergangsbestimmung; ihr Art. III lautet: ‚Dieses Landesgesetz tritt mi
 
 **§ 330a ASVG** (Verfassungsbestimmung, seit 1. Jänner 2018) verbietet im Rahmen der Sozialhilfe den Zugriff auf das Vermögen von
 Personen in stationären Pflegeeinrichtungen, ihrer Angehörigen, Erben und Geschenknehmer zur Abdeckung der Pflegekosten; § 707a
-Abs 2 ASVG stellt laufende Verfahren ein. Die §§ 46 bis 48 in der geltenden Fassung knüpfen an Einkommen, Unterhalt und Leistungen
+Abs 2 ASVG (`NOR40196132`, Verfassungsbestimmung) sagt: „Ab diesem Zeitpunkt dürfen Ersatzansprüche nicht mehr geltend gemacht
+werden, laufende Verfahren sind einzustellen.“ Die §§ 46 bis 48 in der geltenden Fassung knüpfen an Einkommen, Unterhalt und Leistungen
 an, nicht an Vermögen; ob einzelne nach § 49 übergehende Ansprüche ein unzulässiger Zugriff auf Vermögen sind, ist nicht modelliert
 (`vermoegenszugriff` ist Eingabe).
 
@@ -97,7 +98,8 @@ Grund eines Unfalls oder eines sonstigen Ereignisses zustehen“ (`LOO40018746`)
   trotzdem übergehen (`gehtUeber`). Für ambulante Hilfe an die Eltern schließt der Wortlaut volljährige Kinder nicht aus.
 * **Wo ein Kostenbeitrag ausgeschlossen ist (nach § 9 Abs 3 bei Beratung), ist nach § 45 auch nichts zu ersetzen** (ausgewiesen in
   `ersatzfaehigCent`).
-* **Existenzgefährdung sperrt jede Geltendmachung (`existenz_sperrt`), die Härte verlangt Nachsicht (`haerte_nachsicht`):**
+* **Existenzgefährdung sperrt jede Geltendmachung (`existenz_sperrt`; ohne Gefährdung ist damit noch nichts erlaubt), die Härte verlangt
+  Nachsicht (`haerte_nachsicht`):**
   § 52 Abs 5 sagt „ist … nachzusehen“, anders als die „kann“-Vorschrift des § 28 Abs 6 für die Rückerstattung.
 
 ## Nicht modelliert
@@ -235,9 +237,11 @@ def monatErfasst (geburt : Datum) (jahr monat : Nat) : Wertung :=
 /-- Betrag nach § 48 allein (`some 0` heißt: nach § 48 nichts; wie er sich zum Unterhaltsersatz nach § 47 verhält, sagt das Gesetz
     nicht). Ob die Kosten nach § 45 ersatzfähig sind (`ersatzfaehig`) und § 52 sind gesondert. § 48: Ersatz der Eltern in Höhe der Leistungen, die sie für das Kind noch beanspruchen können (`leistungen`, Eingabe, Cent), höchstens
     der ersatzfähigen Kosten, für Hilfe in stationären Einrichtungen und spezifischen Wohnformen (`heim`). `none` vor 2018 und wenn
-    die Lebensalter-Lesart offen ist. -/
+    die Lebensalter-Lesart offen ist, außerdem bei unmöglichen Eingaben (Monat außerhalb 1 bis 12 oder Hilfe nach dem Monat der
+    Entscheidung). -/
 def elternersatzCent (entscheidung geburt : Datum) (jahr monat : Nat) (heim : Bool) (ersatzfaehig leistungen : Nat) : Option Nat :=
   if Datum.lt entscheidung giltAb then none
+  else if monat < 1 || 12 < monat || decide (entscheidung.jahr < jahr ∨ (entscheidung.jahr = jahr ∧ entscheidung.monat < monat)) then none
   else if !heim then some 0
   else match monatErfasst geburt jahr monat with
     | .ja => some (min ersatzfaehig leistungen)
@@ -245,10 +249,11 @@ def elternersatzCent (entscheidung geburt : Datum) (jahr monat : Nat) (heim : Bo
     | .offen => if min ersatzfaehig leistungen = 0 then some 0 else none
 
 /-- **Ohne Leistungen für das Kind kein Ersatz:** Können die Eltern nichts mehr beanspruchen, ist nichts zu ersetzen. -/
-theorem eltern_ohne_leistungen (t g : Datum) (j m k : Nat) (h : Bool) (ht : ¬ Datum.lt t giltAb = true) :
+theorem eltern_ohne_leistungen (t g : Datum) (j m k : Nat) (h : Bool) (ht : ¬ Datum.lt t giltAb = true)
+    (hm : ¬ (decide (m < 1) || decide (12 < m) || decide (t.jahr < j ∨ (t.jahr = j ∧ t.monat < m))) = true) :
     elternersatzCent t g j m h k 0 = some 0 := by
   unfold elternersatzCent
-  rw [ite_eq_right ht]
+  rw [ite_eq_right ht, ite_eq_right hm]
   split
   · rfl
   · cases monatErfasst g j m <;> simp
@@ -263,19 +268,28 @@ example : elternersatzCent ⟨2026, 5, 1⟩ ⟨2008, 3, 15⟩ 2026 4 true 100000
 
 /-- Beispiel: Anwendung von `eltern_ohne_leistungen`. -/
 example : elternersatzCent ⟨2026, 5, 1⟩ ⟨2008, 3, 15⟩ 2026 4 true 100000 0 = some 0 :=
-  eltern_ohne_leistungen _ _ _ _ _ _ (by decide +kernel)
+  eltern_ohne_leistungen _ _ _ _ _ _ (by decide +kernel) (by decide +kernel)
+
+/-- **Unmögliche Eingaben:** Monat 0 oder 13 und Hilfe nach dem Monat der Entscheidung geben keine Antwort; der Monat der Entscheidung
+    selbst zählt. -/
+example : elternersatzCent ⟨2026, 5, 1⟩ ⟨2000, 1, 1⟩ 2026 0 true 100 100 = none ∧
+    elternersatzCent ⟨2026, 5, 1⟩ ⟨2000, 1, 1⟩ 2025 13 true 100 100 = none ∧
+    elternersatzCent ⟨2026, 5, 1⟩ ⟨2000, 1, 1⟩ 2025 12 true 100 100 = some 100 ∧
+    elternersatzCent ⟨2026, 5, 1⟩ ⟨2000, 1, 1⟩ 2026 5 true 100 100 = some 100 ∧
+    elternersatzCent ⟨2026, 5, 1⟩ ⟨2000, 1, 1⟩ 2026 6 true 100 100 = none ∧
+    elternersatzCent ⟨2026, 5, 1⟩ ⟨2000, 1, 1⟩ 2027 1 false 100 100 = none := by decide +kernel
 
 /-! ## Übergang von Ansprüchen (§ 49) -/
 
 /-- Der Anspruch gegen den Dritten, der nach § 49 übergehen kann. -/
 inductive Anspruchsart where
   /-- Vertraglich oder gerichtlich festgesetzter Anspruch, der denselben Bedarf deckt. ‚Festgesetzt‘ heißt ziffernmäßig bestimmt;
-      ein Prozentsatz vom Einkommen genügt nicht (OGH 5 Ob 10/25v). -/
+      ein Prozentsatz eines betragsmäßig nicht angeführten Nettoeinkommens genügt nicht (OGH 5 Ob 10/25v). -/
   | festgesetzt
   /-- Laufende Ausgedingeleistung aus einem Übergabsvertrag gegen Kinder, Enkel oder deren Ehegatten oder Partner. -/
   | ausgedinge
   /-- Schadenersatz aus Unfall oder sonstigem Ereignis, ohne Schmerzengeld; `festgesetzt`: vertraglich oder gerichtlich
-      festgesetzt (OGH 2 Ob 39/07k). -/
+      festgesetzt (OGH 2 Ob 39/07k). Vorausgesetzt ist, dass er denselben Bedarf deckt (Lesart: Abs 2 verweist auf Abs 1). -/
   | schadenersatz (festgesetzt : Bool)
   | schmerzengeld
   /-- Ein Anspruch, der weder festgesetzt noch Schadenersatz ist. -/
@@ -327,8 +341,8 @@ example : gehtUeber ⟨2026, 5, 1⟩ (.schadenersatz false) true false false .ne
 /-! ## Angehörige: alles zusammen (§§ 45, 47, 52 Abs 1) -/
 
 /-- Schuldet eine angehörige Person Ersatz? `pflicht`: das Ergebnis von `angehoerigePflicht` (§ 47); dazu der Rechtsanspruch auf die
-    Leistung und kein ausgeschlossener Kostenbeitrag (§ 45), keine Existenzgefährdung (§ 52 Abs 1). Die Nachsicht nach § 52 Abs 5 und die
-    Höhe bleiben gesondert. -/
+    Leistung und kein ausgeschlossener Kostenbeitrag (§ 45), keine Existenzgefährdung (§ 52 Abs 1). Die Nachsicht nach § 52 Abs 5, die
+    Höhe und die Verjährung (§ 51, `Verjaehrung.verjaehrt`) bleiben gesondert: `ja` sagt nicht, dass noch geltend gemacht werden darf. -/
 def angehoerigeSchuldet (rechtsanspruch beitragAusgeschlossen : Bool) (existenzGefaehrdet pflicht : Wertung) : Wertung :=
   und (Wertung.ofBool (rechtsanspruch && !beitragAusgeschlossen)) (und (nicht existenzGefaehrdet) pflicht)
 
@@ -339,11 +353,15 @@ example : angehoerigeSchuldet true false .nein .ja = .ja ∧ angehoerigeSchuldet
 /-! ## Geltendmachung und Nachsicht (§ 52) -/
 
 /-- § 52 Abs 1: Die Geltendmachung ist verboten, wenn dadurch die wirtschaftliche Existenz der Ersatzpflichtigen, der
-    Unterhaltsberechtigten oder der Lebenspartner gefährdet wird (Wertung). -/
-def geltendmachbar (existenzGefaehrdet : Wertung) : Wertung := nicht existenzGefaehrdet
+    Unterhaltsberechtigten oder der Lebenspartner gefährdet wird (Wertung). Ohne Gefährdung ist damit noch nichts erlaubt
+    (Verjährung, die Grenzen der Verordnung nach Satz 2): `offen`, nie `ja`. -/
+def geltendmachbar (existenzGefaehrdet : Wertung) : Wertung :=
+  match existenzGefaehrdet with
+  | .ja => .nein
+  | .nein | .offen => .offen
 
 /-- **Existenzgefährdung sperrt die Geltendmachung.** Ausgewiesen (entfaltet `geltendmachbar`). -/
-theorem existenz_sperrt : geltendmachbar .ja = .nein ∧ geltendmachbar .nein = .ja ∧ geltendmachbar .offen = .offen := by decide
+theorem existenz_sperrt : geltendmachbar .ja = .nein ∧ geltendmachbar .nein = .offen ∧ geltendmachbar .offen = .offen := by decide
 
 /-- § 52 Abs 5: Die Nachsicht ist zwingend (mindestens zum Teil), wenn eine der drei Voraussetzungen vorliegt. -/
 inductive Nachsicht where

@@ -879,7 +879,8 @@
         "AustrianLawLean/BgldSHG/Ersatz.lean",
         "AustrianLawLean/SbgSHG/Ansprueche.lean",
         "AustrianLawLean/SbgSHG/Ersatz.lean",
-        "AustrianLawLean/TirHPG/Kostenersatz.lean"
+        "AustrianLawLean/TirHPG/Kostenersatz.lean",
+        "AustrianLawLean/OoeSHG/Ersatz.lean"
       ],
       "notiz": "Verbot des Pflegeregresses"
     },
@@ -897,7 +898,8 @@
         "AustrianLawLean/BgldSHG/Ersatz.lean",
         "AustrianLawLean/SbgSHG/Ansprueche.lean",
         "AustrianLawLean/SbgSHG/Ersatz.lean",
-        "AustrianLawLean/TirHPG/Kostenersatz.lean"
+        "AustrianLawLean/TirHPG/Kostenersatz.lean",
+        "AustrianLawLean/OoeSHG/Ersatz.lean"
       ],
       "notiz": "Verbot des Pflegeregresses"
     },

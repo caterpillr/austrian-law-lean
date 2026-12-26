@@ -29,13 +29,18 @@ verjähren.
   30. April 2020 in Verjährungsfristen nicht eingerechnet. Ob das auch für die Verjährung nach § 51 gilt, ist nicht entschieden; für Hilfe
   der Jahre 2017 bis 2019, deren Frist damals lief, ist bis zum um 40 Tage verlängerten Ende `offen`.
 
+## Abgrenzung
+
+Für die Sozialhilfe zum Lebensunterhalt und Wohnen gilt das Oö. Sozialhilfe-Ausführungsgesetz mit eigenen Regeln; sie sind hier nicht
+gerechnet.
+
 ## Rechtsprechung
 
 Abfrage `judikatur "SHG Oö 1998 §51"` beim VwGH (RIS, 25. Dezember 2026): 0 Treffer.
 
 ## Befunde
 
-* **Erst nach drei vollen Jahren (`verjaehrung_jahresende`):** Ein Anspruch aus Hilfe des Jahres 2026 ist am 31. Dezember 2029 noch
+* **Erst nach drei vollen Jahren (`ooe_verjaehrung_jahresende`):** Ein Anspruch aus Hilfe des Jahres 2026 ist am 31. Dezember 2029 noch
   nicht verjährt, am 1. Jänner 2030 verjährt (der 31. Dezember 2029 ist ein Werktag). Fällt der 31. Dezember auf einen freien Tag
   (etwa 2033, ein Samstag), ist bis zum nächsten Werktag offen.
 
@@ -48,7 +53,7 @@ Abfrage `judikatur "SHG Oö 1998 §51"` beim VwGH (RIS, 25. Dezember 2026): 0 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 51 Oö. SHG 1998 (Verjährung der Ersatzansprüche) | `verjaehrung_jahresende`, `unterbrechung_offen`
+-- Modultabelle: § 51 Oö. SHG 1998 (Verjährung der Ersatzansprüche) | `ooe_verjaehrung_jahresende`, `unterbrechung_offen`
 
 namespace AustrianLawLean.OoeSHG.Verjaehrung
 
@@ -64,9 +69,9 @@ def spaetestesEnde (jahr : Nat) : Datum :=
   if 2017 ≤ jahr ∧ jahr ≤ 2019 then fristendeAvg33 ((ende jahr).plusTage 40) else fristendeAvg33 (ende jahr)
 
 /-- § 51: Ist der Ersatzanspruch für Hilfe des Jahres `jahr` am `tag` verjährt? `zugang`: Tag, an dem die Geltendmachung des Kostenersatzes
-    zuging. `none` vor 2018. -/
+    zuging. `none` vor 2018 und wenn der Zugang vor dem Jahr der Hilfe läge. -/
 def verjaehrt (jahr : Nat) (tag : Datum) (zugang : Option Datum) : Option Wertung :=
-  if Datum.lt tag Ersatz.giltAb then none
+  if Datum.lt tag Ersatz.giltAb || (match zugang with | some z => decide (z.jahr < jahr) | none => false) then none
   else some
     (if Datum.le tag (ende jahr) then .nein
     else match zugang with
@@ -76,7 +81,7 @@ def verjaehrt (jahr : Nat) (tag : Datum) (zugang : Option Datum) : Option Wertun
 /-- **Jahresende:** Hilfe aus 2026: am 31. Dezember 2029 nicht verjährt; das Fristende ist ein Montag, also ohne Verschiebung ab
     1. Jänner 2030 verjährt. Hilfe aus 2030: Der 31. Dezember 2033 ist ein Samstag; der 2. Jänner 2034 ist offen, der 3. Jänner
     verjährt. -/
-theorem verjaehrung_jahresende :
+theorem ooe_verjaehrung_jahresende :
     verjaehrt 2026 ⟨2029, 12, 31⟩ none = some .nein ∧ verjaehrt 2026 ⟨2030, 1, 1⟩ none = some .ja ∧
       verjaehrt 2030 ⟨2033, 12, 31⟩ none = some .nein ∧ verjaehrt 2030 ⟨2034, 1, 2⟩ none = some .offen ∧
       verjaehrt 2030 ⟨2034, 1, 3⟩ none = some .ja := by decide +kernel
@@ -93,5 +98,9 @@ example : verjaehrt 2017 ⟨2021, 1, 15⟩ none = some .offen ∧ verjaehrt 2017
     verjaehrt 2017 ⟨2021, 2, 10⟩ none = some .ja ∧ verjaehrt 2020 ⟨2024, 1, 3⟩ none = some .ja := by decide +kernel
 
 example : verjaehrt 2014 ⟨2017, 12, 31⟩ none = none ∧ verjaehrt 2015 ⟨2018, 1, 1⟩ none = some .nein := by decide +kernel
+
+/-- Ein Zugang vor dem Jahr der Hilfe ist unmöglich; einer im Jahr der Hilfe nicht. -/
+example : verjaehrt 2026 ⟨2031, 1, 1⟩ (some ⟨2025, 12, 31⟩) = none ∧
+    verjaehrt 2026 ⟨2031, 1, 1⟩ (some ⟨2026, 1, 1⟩) = some .offen := by decide +kernel
 
 end AustrianLawLean.OoeSHG.Verjaehrung

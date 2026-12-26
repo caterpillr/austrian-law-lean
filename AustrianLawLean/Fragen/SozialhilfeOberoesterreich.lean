@@ -16,66 +16,47 @@ namespace AustrianLawLean.Fragen.SozialhilfeOberoesterreich
 
 open AustrianLawLean.OoeSHG
 
-/-- **Frage:** Meine Mutter ist in Oberösterreich in einem Pflegeheim, das Land zahlt. Ich bin erwachsen. Muss ich die Heimkosten
-    ersetzen?
-    **Antwort:** Nein. Volljährige Kinder dürfen für Sozialhilfe, die einem Elternteil in einer stationären Einrichtung geleistet
-    wurde, nicht als unterhaltspflichtige Angehörige zum Ersatz herangezogen werden (§ 47 Abs 2 Z 3 Oö. SHG). Vertraglich oder
-    gerichtlich festgesetzte Ansprüche Ihrer Mutter gegen Sie können nach § 49 trotzdem übergehen, laufende Ausgedingeleistungen
-    aus einem Übergabsvertrag bei Hilfe im Heim aber nicht (§ 49 Abs 1 Satz 2). -/
+/-- **Frage:** Ihre Mutter lebt in Oberösterreich in einem Pflegeheim, und die Sozialhilfe zahlt. Sie sind erwachsen. Müssen Sie als Kind die Heimkosten ersetzen?
+    **Antwort:** Nein, in Oberösterreich nicht als unterhaltspflichtige Angehörige. Hat Ihre Mutter gegen Sie einen vertraglich oder gerichtlich festgesetzten Anspruch, kann er aber auf den Sozialhilfeträger übergehen. -/
 theorem kind_heimkosten_oberoesterreich :
     Ersatz.angehoerigePflicht ⟨2026, 5, 1⟩ (.kind false) true .ja .nein .nein = some .nein := by decide +kernel
 
-/-- **Frage:** Mein Enkel bekommt in Oberösterreich Hilfe nach dem Sozialhilfegesetz (etwa zur Pflege). Kann man von mir als Großmutter Ersatz verlangen?
-    **Antwort:** Nein, nicht als unterhaltspflichtige Angehörige (§ 47 Abs 2 Z 1); festgesetzte Ansprüche nach § 49 bleiben möglich. -/
+/-- **Frage:** Ihr Enkel bekommt in Oberösterreich Sozialhilfe, etwa zur Pflege. Kann man von Ihnen als Großmutter Ersatz verlangen?
+    **Antwort:** Nein, in Oberösterreich nicht wegen Ihrer Unterhaltspflicht. Ein vertraglich oder gerichtlich festgesetzter Anspruch Ihres Enkels gegen Sie kann trotzdem übergehen. -/
 theorem grossmutter_oberoesterreich :
     Ersatz.angehoerigePflicht ⟨2026, 5, 1⟩ .grosselternteil false .ja .nein .nein = some .nein := by decide +kernel
 
-/-- **Frage:** Mein Ehemann bekommt in Oberösterreich Hilfe zur Pflege nach dem Sozialhilfegesetz. Muss ich im Rahmen meiner Unterhaltspflicht Ersatz leisten?
-    **Antwort:** Ja, wenn auf die Hilfe ein Rechtsanspruch besteht und kein Kostenbeitrag ausgeschlossen ist (§ 45), Sie
-    unterhaltspflichtig sind, der Ersatz nicht wegen seines Verhaltens sittlich ungerechtfertigt wäre, den Erfolg der Hilfe nicht
-    gefährdet und Ihre wirtschaftliche Existenz nicht bedroht (§ 47 Abs 1, § 52 Abs 1). Bei besonderer Härte ist der Ersatz mindestens
-    zum Teil nachzusehen (§ 52 Abs 5). Diese Umstände sind Annahmen. -/
+/-- **Frage:** Ihr Ehemann bekommt in Oberösterreich Hilfe zur Pflege, auf die er einen Anspruch hat, und dafür wurde noch kein Kostenbeitrag gezahlt. Müssen Sie als Ehefrau im Rahmen Ihrer Unterhaltspflicht Ersatz leisten?
+    **Antwort:** Ja, in Oberösterreich grundsätzlich, soweit Sie ihm Unterhalt schulden. Keinen Ersatz schulden Sie, wenn er Ihnen wegen des Verhaltens Ihres Mannes sittlich nicht zuzumuten ist oder den Erfolg der Hilfe gefährdet. Auch Ihre wirtschaftliche Existenz darf nicht bedroht werden. Bei besonderer Härte wird der Ersatz zumindest zum Teil nachgesehen. Ältere Forderungen können verjährt sein. -/
 theorem ehegatte_oberoesterreich :
     Ersatz.angehoerigePflicht ⟨2026, 5, 1⟩ .ehegatte false .ja .nein .nein = some .ja ∧
       Ersatz.angehoerigeSchuldet true false .nein .ja = .ja := by
   decide +kernel
 
-/-- **Frage:** Die Behörde in Oberösterreich will, dass ich 2030 für Hilfe zur Pflege aus dem Jahr 2026 Kostenersatz leiste. Ich habe seither kein
-    Schreiben bekommen. Geht das noch?
-    **Antwort:** Nein. Ersatzansprüche nach §§ 46 bis 48 verjähren nach mehr als drei Jahren ab dem Ablauf des Jahres der Hilfe
-    (§ 51 Oö. SHG); für 2026 endet die Frist am 31. Dezember 2029. Für die Rückerstattung zu Unrecht bezogener Hilfe (§ 28) gilt
-    § 51 nicht. -/
+/-- **Frage:** Die Behörde in Oberösterreich verlangt 2030 von Ihnen Kostenersatz für Hilfe zur Pflege aus dem Jahr 2026. Seither haben Sie kein Schreiben dazu bekommen. Geht das noch?
+    **Antwort:** Nein, in Oberösterreich ist der Anspruch dann verjährt. Er verjährt nach mehr als drei Jahren ab dem Ende des Jahres der Hilfe, hier also mit Ablauf des 31. Dezember 2029. Für die Rückzahlung zu Unrecht bezogener Hilfe gilt diese Frist nicht. -/
 theorem verjaehrt_2030 :
     Verjaehrung.verjaehrt 2026 ⟨2030, 1, 5⟩ none = some .ja := by decide +kernel
 
-/-- **Frage:** Ich bekomme in Oberösterreich Hilfe zur Pflege nach dem Sozialhilfegesetz und habe seit drei Monaten ein höheres Einkommen. Ich habe das nicht
-    gemeldet, und die Behörde hat weitergezahlt. Muss ich zu Unrecht Erhaltenes zurückzahlen?
-    **Antwort:** Ja, wenn die Hilfe zu Unrecht zukam und die Verletzung der Anzeigepflicht die Ursache war (§ 28 Abs 2). Änderungen der
-    Einkommensverhältnisse sind binnen zwei Wochen anzuzeigen (§ 28 Abs 1). -/
+/-- **Frage:** Sie bekommen in Oberösterreich Hilfe zur Pflege und haben seit drei Monaten ein höheres Einkommen. Sie haben das nicht gemeldet, und die Hilfe kam Ihnen dadurch zu Unrecht weiter zu. Müssen Sie zurückzahlen?
+    **Antwort:** Ja, in Oberösterreich müssen Sie die zu Unrecht bezogene Hilfe zurückzahlen oder angemessen ersetzen. Änderungen beim Einkommen sind binnen zwei Wochen anzuzeigen. Die Behörde kann die Rückzahlung aber teilweise oder ganz nachsehen. -/
 theorem einkommen_nicht_gemeldet :
     Rueckerstattung.rueckerstattung ⟨2026, 3, 1⟩ .ja .ja .nein .nein = some .ja := by decide +kernel
 
-/-- **Frage:** Ich bin in Oberösterreich in eine andere Bezirkshauptmannschaft gezogen. Wird deshalb meine Hilfe im Pflegeheim eingestellt?
-    **Antwort:** Nein, wenn es sich um Hilfe im Sinn des § 17 Abs 5 (Heim) handelt; bei anderer Hilfe nach dem Oö. Sozialhilfegesetz schon (§ 27 Abs 1). -/
+/-- **Frage:** Sie ziehen in Oberösterreich in den Bereich einer anderen Bezirkshauptmannschaft und leben im Pflegeheim. Wird deshalb Ihre Hilfe eingestellt?
+    **Antwort:** Nein, in Oberösterreich nicht, wenn es um Hilfe im Heim oder in einer Wohnform für pflegebedürftige chronisch Kranke geht. Bei anderer Hilfe nach dem Sozialhilfegesetz führt der Umzug zur Einstellung. -/
 theorem umzug_bezirk :
     Rueckerstattung.folge false true true false ≠ .einstellen ∧ Rueckerstattung.folge false true false false = .einstellen := by
   decide
 
-/-- **Frage:** Kann ich in Oberösterreich für eine Beratung nach dem Sozialhilfegesetz zu einem Kostenbeitrag herangezogen werden?
-    **Antwort:** Nein. Für persönliche Hilfe in Form von Beratung darf kein Kostenbeitrag verlangt werden (§ 9 Abs 3). -/
+/-- **Frage:** Sie lassen sich in Oberösterreich im Rahmen der Sozialhilfe beraten. Müssen Sie dafür einen Kostenbeitrag zahlen?
+    **Antwort:** Nein, in Oberösterreich darf für eine solche Beratung kein Kostenbeitrag verlangt werden. -/
 theorem beratung_kostenlos :
     Leistung.beitragspflichtig ⟨2026, 1, 1⟩ .beratung false = some false := by decide +kernel
 
-/-- **Frage:** Ich brauche wegen meines Alters Pflege, die man nicht anders abdecken kann, aber das Heim hat mir noch keinen Platz
-    zugesagt. Habe ich in Oberösterreich schon ein Recht auf den Heimplatz?
-    **Antwort:** Nein. Der Rechtsanspruch nach § 17 Abs 5 verlangt auch die Zusicherung der Einrichtung. -/
+/-- **Frage:** Sie brauchen in Oberösterreich wegen Ihres Alters Pflege, die man nicht anders abdecken kann, aber das Heim hat Ihnen noch keinen Platz zugesagt. Haben Sie schon einen Rechtsanspruch auf den Heimplatz?
+    **Antwort:** Nein, in Oberösterreich gehört auch die Zusage der Einrichtung dazu. -/
 theorem ohne_zusage_kein_recht :
     Leistung.rechtsanspruchHeim ⟨2026, 1, 1⟩ .ja .ja .nein false = some .nein := by decide +kernel
-
-/-- **Frage:** Mein Vater hat 2015 in Oberösterreich Hilfe nach dem Sozialhilfegesetz bekommen. Sagt das Modell, ob er sie nach der damaligen Regel aus seinem
-    Vermögen ersetzen musste?
-    **Antwort:** Offen. Die Fassungen vor 2018 sind nicht modelliert; für einen Entscheidungstag davor gibt das Modell keine Antwort. -/
-theorem vor_2018_nicht_modelliert :
-    Ersatz.empfaengerPflicht ⟨2017, 12, 31⟩ .ja .nein = none := by decide +kernel
 
 end AustrianLawLean.Fragen.SozialhilfeOberoesterreich

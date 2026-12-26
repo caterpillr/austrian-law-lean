@@ -220,7 +220,8 @@ inductive Gegenstand where
     der Prüfung) der Person? Die ausgegebenen Waffen, Bekleidungs- und Ausrüstungsgegenstände bleiben Eigentum des Bundes, außer
     der Leibwäsche. Sachprämien gehören der Person schon mit der Übergabe (Abs 4).
     @key 20001214/p12/abs4/s1/satz2
-    @key 20001214/p12/abs1
+    @key 20001214/p12/abs1/satz2
+    @nicht-modelliert 20001214/p12/abs1/satz1: Anspruch auf die militärisch erforderliche Ausstattung; ohne Betrag, Frist oder weitere Voraussetzung.
     @key 20001214/p12/abs3
     @key 20001214/p12/abs5/satz2 -/
 def eigentumDerPerson (stichtag : Datum) : Gegenstand → Option Bool
@@ -278,11 +279,22 @@ def pruefungsnacht (stichtag : Datum) (tag : Prueftag) (reiseZumutbar : Wertung 
 def prueflingErsatzUnterkunft (stichtag : Datum) (unterkunftNichtBenuetzt : Bool) : Option Bool :=
   if le seit2010 stichtag && unterkunftNichtBenuetzt then some false else none
 
-/-- § 13 Abs 4: Bediensteten kann gegen angemessene Vergütung eine Unterkunft zugewiesen werden, wenn und solange dienstliche
-    Gründe es erfordern. Es entsteht kein Bestandsverhältnis.
+/-- Wem nach § 13 Abs 4 eine Unterkunft gegen Vergütung zugewiesen werden kann. -/
+inductive Zuweisungskreis where
+  /-- Soldaten in einem Dienstverhältnis nach § 1 Abs 3 Z 2 WG 2001. -/
+  | soldatImDienstverhaeltnis
+  /-- Sonstige im Zuständigkeitsbereich des Verteidigungsministers Dienst versehende Bedienstete. -/
+  | bediensteter
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 13 Abs 4: Diesen Bediensteten kann gegen angemessene Vergütung eine Unterkunft zugewiesen werden, wenn und solange dienstliche
+    Gründe es erfordern. Für andere Personen sagt Abs 4 nichts (`none`). Es entsteht kein Bestandsverhältnis.
     @key 20001214/p13/abs4 -/
-def zuweisungGegenVerguetung (stichtag : Datum) (dienstlicheGruende : Wertung := .offen) : Option Wertung :=
-  ab seit2019 stichtag dienstlicheGruende
+def zuweisungGegenVerguetung (stichtag : Datum) (kreis : Zuweisungskreis) (dienstlicheGruende : Wertung := .offen) : Option Wertung :=
+  match kreis with
+  | .andere => none
+  | .soldatImDienstverhaeltnis | .bediensteter => ab seit2019 stichtag dienstlicheGruende
 
 def bestandsverhaeltnisDurchZuweisung (stichtag : Datum) : Option Bool := ab seit2019 stichtag false
 
@@ -292,10 +304,12 @@ theorem pruefungsnacht_waehrend (s : Datum) (h : le seit2010 s = true) (w : Wert
       pruefungsnacht s .amTagVorher nein = some ja ∧ pruefungsnacht s .amTagNachher ja = some nein := by
   simp [pruefungsnacht, ab, h, Wertung.nicht]
 
-example : zuweisungGegenVerguetung ⟨2019, 11, 30⟩ ja = none ∧
+example : zuweisungGegenVerguetung ⟨2019, 11, 30⟩ .bediensteter ja = none ∧
+    zuweisungGegenVerguetung ⟨2026, 7, 1⟩ .andere ja = none ∧
+    zuweisungGegenVerguetung ⟨2026, 7, 1⟩ .soldatImDienstverhaeltnis nein = some nein ∧
     unentgeltlicheUnterkunft ⟨2026, 7, 1⟩ .anspruchsberechtigt = some true ∧ pruefungsnacht ⟨2026, 7, 1⟩ .amTagVorher = some offen ∧
     prueflingErsatzUnterkunft ⟨2026, 7, 1⟩ true = some false ∧ prueflingErsatzUnterkunft ⟨2026, 7, 1⟩ false = none ∧
-    zuweisungGegenVerguetung ⟨2026, 7, 1⟩ ja = some ja ∧ bestandsverhaeltnisDurchZuweisung ⟨2026, 7, 1⟩ = some false := by
+    zuweisungGegenVerguetung ⟨2026, 7, 1⟩ .bediensteter ja = some ja ∧ bestandsverhaeltnisDurchZuweisung ⟨2026, 7, 1⟩ = some false := by
   decide
 
 /-! ## § 14: Verpflegung -/

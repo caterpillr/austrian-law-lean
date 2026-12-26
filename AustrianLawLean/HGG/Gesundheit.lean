@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Heeresgebühren: ärztliche Behandlung, Bestattung und Ersatzansprüche (§§ 18 bis 21, § 61 Abs 5 HGG 2001)
@@ -62,6 +63,14 @@ Z 2 bei Desertion); das prüfen die Funktionen nicht.
 3. § 19 Abs 4: Liegt eine Behandlung in der dienstfreien Zeit und mit schriftlicher Zustimmung, sagt der Text nicht, ob Z 1
    oder Z 2 die Kosten regelt (`none`); „jedenfalls mit schriftlicher Zustimmung“ spricht für Z 2, ist aber nicht entschieden.
 4. § 19 Abs 3 Z 2: Der Bund trägt den vereinbarten Kostensatz; gibt es keinen, die tatsächlichen Kosten.
+5. **COVID-19, § 18 Abs 4:** § 2 Abs 1 Z 1 des Verwaltungsrechtlichen COVID-19-Begleitgesetzes (`NOR40222503`): „Die Zeit vom
+   22. März 2020 bis zum Ablauf des 30. April 2020 wird nicht eingerechnet“ in die Zeit, in der ein verfahrenseinleitender Antrag zu
+   stellen ist. Die Geltendmachung bei der Behörde rechnet das Modell als solchen Antrag; wo die Zählungen der nicht eingerechneten
+   Tage auseinandergehen, `offen`.
+6. **COVID-19, § 21 Abs 2:** § 2 Abs 1 COVID-19-VwBG betrifft Verwaltungssachen. § 2 1. COVID-19-JuBG (`NOR40221458`) nimmt dieselbe
+   Zeit aus der Frist aus, in der „bei einem Gericht eine Klage oder ein Antrag zu erheben oder eine Erklärung abzugeben ist“. Ob das
+   Begehren nach § 21 Abs 2 bei Gericht zu erheben sein muss, sagt der Satz nicht: wo die Verlängerung das Ergebnis ändert, `offen`.
+   § 6 AHG ändert die Dreijahresfrist nicht (Abs 1 betrifft Ersatzansprüche des Geschädigten, Abs 2 ist ausgenommen).
 
 ## Befunde
 
@@ -73,6 +82,7 @@ Z 2 bei Desertion); das prüfen die Funktionen nicht.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20001214/p18/abs2: Aufzählung der drei Teile der Behandlung, ohne eigene Voraussetzung oder Rechtsfolge.
 * @nicht-modelliert 20001214/p18/abs6: Wer heereseigene Sanitätseinrichtungen mitbenützen darf; Zutritt ohne Anspruch auf
   Geld oder Frist.
 * @nicht-modelliert 20001214/p18/abs3/satz1: Umfang der Krankenbehandlung (ärztliche Hilfe, Heilmittel, Heilbehelfe,
@@ -81,7 +91,10 @@ Z 2 bei Desertion); das prüfen die Funktionen nicht.
 * @nicht-modelliert 20001214/p19/abs5/satz2: Pflicht, sich auf Anordnung zur Dienstfähigkeit untersuchen zu lassen.
 * @nicht-modelliert 20001214/p21/abs3: Berechnung des Aufwands nach Durchschnittskosten, die eine Verordnung festsetzt.
 * § 19a (besondere Hilfeleistungen nach §§ 23a bis 23c und 23f GehG): Das GehG ist dafür nicht modelliert.
-* @nicht-modelliert 20001214/p21/abs2/satz2: sinngemäße Anwendung der Bestimmungen des Amtshaftungsgesetzes über den Rückersatz.
+* Aus den sinngemäß geltenden Bestimmungen des Amtshaftungsgesetzes über den Rückersatz rechnet `rueckersatz` den Ausschluss bei
+  Weisung (§ 4 AHG). Die Mäßigung bei grober Fahrlässigkeit (§ 3 Abs 2 AHG) ist Ermessen des Gerichts; bei Kollegialorganen haften nach
+  § 3 Abs 3 AHG nur die Stimmführer, die dafür gestimmt haben (gesondert). Die übrigen Regeln des Gesetzes über den Rückersatz sind
+  nicht modelliert.
 * § 21 Abs 1: die Schadenersatzansprüche gegen Dritte selbst.
 * Die Kostensätze, Gebühren der allgemeinen Klasse und tatsächlichen Kosten sind Eingaben.
 
@@ -131,10 +144,15 @@ def ausgeschlossen (stichtag : Datum) : Option Datum → Bool
   | none => false
   | some b => le (dreizehnterMonat b) stichtag
 
+/-- Unmögliche Eingabe: der Stichtag liegt vor dem Beginn des Ausbildungsdienstes. -/
+def vorDienstbeginn (stichtag : Datum) : Option Datum → Bool
+  | none => false
+  | some b => lt stichtag b
+
 /-- Der Wortlaut ab `seit2010`, für die Ausbildungsdienst-Sperre ab `seit2014`; `none` vorher und wenn die Bestimmung nach § 19
     Abs 5 nicht anzuwenden ist. -/
 def anwendbar (stichtag : Datum) (ad : Option Datum) {α : Type} (w : α) : Option α :=
-  if ausgeschlossen stichtag ad then none
+  if vorDienstbeginn stichtag ad || ausgeschlossen stichtag ad then none
   else ab (match ad with | some _ => seit2014 | none => seit2010) stichtag w
 
 theorem ausgeschlossen_nie_etwas (s b : Datum) (h : le (dreizehnterMonat b) s = true) {α : Type} (w : α) :
@@ -143,11 +161,11 @@ theorem ausgeschlossen_nie_etwas (s b : Datum) (h : le (dreizehnterMonat b) s = 
 
 /-- § 18 Abs 1 bis 3 und § 19 Abs 5 (Satz 1): Gebührt am `stichtag` unentgeltliche ärztliche Behandlung? Anspruchsberechtigten
     ja; im Ausbildungsdienst ab dem 13. Monat nicht. `ausbildungsdienstSeit` ist der Beginn dieses Dienstes (auch bei anschließendem
-    Aufschubpräsenzdienst, § 52), `none` für andere Wehrdienste.
+    Aufschubpräsenzdienst, § 52), `none` für andere Wehrdienste. `none` auch für einen Stichtag vor Dienstbeginn.
     @key 20001214/p18/abs1/satz1
     @key 20001214/p19/abs5/satz1 -/
 def freieBehandlung (stichtag : Datum) (ausbildungsdienstSeit : Option Datum) : Option Bool :=
-  ab (match ausbildungsdienstSeit with | some _ => seit2014 | none => seit2010) stichtag (match ausbildungsdienstSeit with
+  if vorDienstbeginn stichtag ausbildungsdienstSeit then none else ab (match ausbildungsdienstSeit with | some _ => seit2014 | none => seit2010) stichtag (match ausbildungsdienstSeit with
     | none => true
     | some b => lt stichtag (dreizehnterMonat b))
 
@@ -196,18 +214,25 @@ def zahnersatzGebuehrt (stichtag : Datum) (ad : Option Datum) (verhuetetSchwereS
     @key 20001214/p18/abs4/satz3 -/
 def zahnersatzRechtzeitig (ad : Option Datum) (festgestelltWaehrendDienst : Bool) (entlassung geltend : Datum) : Option Wertung :=
   if festgestelltWaehrendDienst && le seit2010 entlassung then
-    some (if ausgeschlossen entlassung ad then offen else rechtzeitig (plusMonate entlassung 6) geltend)
+    some (if ausgeschlossen entlassung ad then offen
+      else HemmungFruehjahr2020.beideEnden
+        (HemmungFruehjahr2020.endenMonate (argKalender .offen) entlassung (fun d => plusMonate d 6))
+        (fun ende => rechtzeitig ende geltend))
   else none
+
+/-- **COVID-19:** Entlassung am 15. Oktober 2019: Die sechs Monate enden rechnerisch am 15. April 2020, mit den nicht eingerechneten
+    Tagen am 25. Mai. Entlassung am 15. September 2019: Ende vor dem Zeitraum (16. März). -/
+theorem zahnersatz_frueh_2020 :
+    zahnersatzRechtzeitig none true ⟨2019, 10, 15⟩ ⟨2020, 4, 30⟩ = some ja ∧
+    zahnersatzRechtzeitig none true ⟨2019, 10, 15⟩ ⟨2020, 5, 25⟩ = some ja ∧
+    zahnersatzRechtzeitig none true ⟨2019, 10, 15⟩ ⟨2020, 5, 26⟩ = some nein ∧
+    zahnersatzRechtzeitig none true ⟨2019, 9, 15⟩ ⟨2020, 3, 16⟩ = some ja ∧
+    zahnersatzRechtzeitig none true ⟨2019, 9, 15⟩ ⟨2020, 3, 17⟩ = some nein := by decide +kernel
 
 /-- § 18 Abs 5 (letzter Satz): Tage der Anstaltspflege für die Entbindung, höchstens zehn.
     Der Beistand während Schwangerschaft, Entbindung und Beschäftigungsverbot (Satz 1) ist nicht einzeln geführt.
     @key 20001214/p18/abs5 -/
 def entbindungstage (stichtag : Datum) (ad : Option Datum) (benoetigt : Nat) : Option Nat := anwendbar stichtag ad (min benoetigt 10)
-
-/-- § 18 Abs 2: die drei Teile der ärztlichen Behandlung.
-    @key 20001214/p18/abs2 -/
-def behandlungsarten : List String := ["Krankenbehandlung und Anstaltspflege", "Zahnbehandlung und Zahnersatz",
-  "Behandlung im Falle der Mutterschaft"]
 
 /-- § 18 Abs 3 (letzter Satz): Erfordert es die Art der Erkrankung oder Verletzung, tritt an die Stelle der Krankenbehandlung
     die Anstaltspflege in einer heereseigenen Sanitätseinrichtung.
@@ -216,22 +241,24 @@ def anstaltspflege (stichtag : Datum) (ad : Option Datum) (artErfordertEs : Wert
   anwendbar stichtag ad artErfordertEs
 
 /-- Ausgewiesen (entfaltet `freieBehandlung`): Nach zwölf Monaten Ausbildungsdienst endet die unentgeltliche Behandlung. -/
-theorem ausbildungsdienst_ab_dem_13_monat (b s : Datum) (h : le seit2014 s = true) :
+theorem ausbildungsdienst_ab_dem_13_monat (b s : Datum) (h : le seit2014 s = true) (hb : lt s b = false) :
     freieBehandlung s (some b) = some (lt s (dreizehnterMonat b)) := by
-  simp [freieBehandlung, ab, h]
+  simp [freieBehandlung, vorDienstbeginn, ab, h, hb]
 
 /-- Muster: Ausbildungsdienst ab 2. 3. 2026: am 1. 3. 2027 noch unentgeltliche Behandlung, am 2. 3. 2027 nicht mehr. -/
 example : freieBehandlung ⟨2027, 3, 1⟩ (some ⟨2026, 3, 2⟩) = some true ∧
     freieBehandlung ⟨2027, 3, 2⟩ (some ⟨2026, 3, 2⟩) = some false ∧
     freieBehandlung ⟨2026, 3, 2⟩ none = some true ∧ freieBehandlung ⟨2009, 12, 31⟩ none = none ∧
-    freieBehandlung ⟨2013, 12, 31⟩ (some ⟨2013, 6, 1⟩) = none := by decide +kernel
+    freieBehandlung ⟨2013, 12, 31⟩ (some ⟨2013, 6, 1⟩) = none ∧
+    freieBehandlung ⟨2026, 3, 1⟩ (some ⟨2026, 3, 2⟩) = none ∧
+    freieBehandlung ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) = some true := by decide +kernel
 
 example : behandlungNachAbs1 ⟨2026, 7, 1⟩ none true true .andererArzt = some false ∧ behandlungNachAbs1 ⟨2026, 7, 1⟩ none false true .andererArzt = some true ∧
     behandlungNachAbs1 ⟨2026, 7, 1⟩ none false true .privateAnstalt = some false ∧ behandlungNachAbs1 ⟨2026, 7, 1⟩ none false false .privateAnstalt = some true ∧
     behandlungNachAbs1 ⟨2026, 7, 1⟩ none false true .oeffentlicheAnstalt = some true ∧ behandlungNachAbs1 ⟨2026, 7, 1⟩ none true true .heereseigen = some true ∧
     zahnersatzGebuehrt ⟨2026, 7, 1⟩ none nein ja = some ja ∧ zahnersatzGebuehrt ⟨2026, 7, 1⟩ none nein nein = some nein ∧
     entbindungstage ⟨2026, 7, 1⟩ none 7 = some 7 ∧ entbindungstage ⟨2026, 7, 1⟩ none 14 = some 10 ∧
-    anstaltspflege ⟨2026, 7, 1⟩ none offen = some offen ∧ behandlungsarten.length = 3 := by decide
+    anstaltspflege ⟨2026, 7, 1⟩ none offen = some offen := by decide
 
 /-- Entlassung am 30. 11. 2026: sechs Monate später ist Sonntag, der 30. 5. 2027. Bis Montag, 31. 5., `ja`, am Dienstag
     `nein`. Entlassung am 26. 9. 2026: Ende am Karfreitag, 26. 3. 2027; am Dienstag nach Ostern `offen`. -/
@@ -299,7 +326,7 @@ theorem zustimmung_hoechstens (s : Datum) (k : Option Nat) (t n : Nat) (h : bund
 
 theorem fortsetzung_nie_verweigern (s : Datum) (h : le seit2010 s = true) (w : Wertung) :
     verweigerungZulaessig s none w true = some nein ∧ verweigerungZulaessig s none ja false = some nein := by
-  simp [verweigerungZulaessig, anwendbar, ausgeschlossen, ab, h]
+  simp [verweigerungZulaessig, anwendbar, vorDienstbeginn, ausgeschlossen, ab, h]
 
 example : extern ⟨2026, 7, 1⟩ none false false = some false ∧ extern ⟨2026, 7, 1⟩ none true false = some true ∧
     extern ⟨2026, 7, 1⟩ none false true = some true ∧ verweigerungZulaessig ⟨2026, 7, 1⟩ none nein false = some offen ∧
@@ -313,7 +340,7 @@ example : extern ⟨2026, 7, 1⟩ none false false = some false ∧ extern ⟨20
     bundErsetztAbs2 ⟨2026, 7, 1⟩ none false false (some 3000) 5000 = none := by decide
 
 /-- Muster: Ausbildungsdienst ab 2. 3. 2026: ab dem 2. 3. 2027 ist keine der Regeln über die Behandlung mehr anzuwenden. -/
-example : extern ⟨2027, 3, 2⟩ (some ⟨2026, 3, 2⟩) true false = none ∧ extern ⟨2027, 3, 1⟩ (some ⟨2026, 3, 2⟩) true false = some true ∧
+example : extern ⟨2026, 3, 1⟩ (some ⟨2026, 3, 2⟩) true false = none ∧ extern ⟨2027, 3, 2⟩ (some ⟨2026, 3, 2⟩) true false = none ∧ extern ⟨2027, 3, 1⟩ (some ⟨2026, 3, 2⟩) true false = some true ∧
     bundTraegtAbs1 ⟨2027, 3, 2⟩ (some ⟨2026, 3, 2⟩) false 0 none 100 = none ∧
     entbindungstage ⟨2027, 3, 2⟩ (some ⟨2026, 3, 2⟩) 5 = none ∧
     zahnersatzRechtzeitig (some ⟨2026, 3, 2⟩) true ⟨2027, 3, 2⟩ ⟨2027, 4, 1⟩ = some offen := by decide +kernel
@@ -379,20 +406,35 @@ example : ueberfuehrung ⟨2026, 7, 1⟩ true false false true = some ⟨true, f
     @key 20001214/p21/abs1 -/
 def uebergegangen (stichtag : Datum) (anspruch aufwand : Nat) : Option Nat := ab seit2010 stichtag (min anspruch aufwand)
 
-theorem uebergang_grenzen (s : Datum) (a w n : Nat) (h : uebergegangen s a w = some n) : n ≤ a ∧ n ≤ w := by
+theorem hgg_uebergang_grenzen (s : Datum) (a w n : Nat) (h : uebergegangen s a w = some n) : n ≤ a ∧ n ≤ w := by
   unfold uebergegangen ab at h
   split at h
   · cases h; omega
   · cases h
 
+/-- § 4 AHG: Kein Rückersatz für eine Handlung auf Weisung eines Vorgesetzten, außer das Organ hätte die Weisung eines offenbar
+    unzuständigen Vorgesetzten befolgt oder in Befolgung der Weisung gegen strafgesetzliche Vorschriften verstoßen. -/
+def weisungSperrt (aufWeisung offenbarUnzustaendig gegenStrafgesetz : Wertung) : Wertung :=
+  aufWeisung.und (offenbarUnzustaendig.oder gegenStrafgesetz).nicht
+
 /-- § 21 Abs 2: Kann der Bund von seinem Organ Rückersatz begehren? Voraussetzung ist, dass der Bund durch Leistungen oder
     Kostentragung einen Schaden ersetzt hat, den der Geschädigte sonst nach dem Amtshaftungsgesetz hätte geltend machen können
-    (`amtshaftungsschadenErsetzt`; ohne das `nein`). Nur bei vorsätzlicher oder grob fahrlässiger
-    Rechtsverletzung, binnen drei Jahren ab Eintritt des Ereignisses (Lesart 1).
-    @key 20001214/p21/abs2/satz1 -/
-def rueckersatz (amtshaftungsschadenErsetzt : Bool) (vorsatzOderGrob : Wertung) (ereignis begehren : Datum) : Option Wertung :=
-  if le seit2010 ereignis then
-    some (if amtshaftungsschadenErsetzt then vorsatzOderGrob.und (ausschlussRechtzeitig (plusJahre ereignis 3) begehren) else nein)
+    (`amtshaftungsschadenErsetzt`; ohne das `nein`). Nur bei vorsätzlicher oder grob fahrlässiger Rechtsverletzung, nicht bei
+    gesperrter Weisung (§ 4 AHG, `weisungSperrt`), binnen drei Jahren ab Eintritt des Ereignisses (Lesarten 1 und 6). Bei grober
+    Fahrlässigkeit kann das Gericht mäßigen (§ 3 Abs 2 AHG): `ja` sagt nichts zur Höhe. `none` für Ereignisse vor 2010 und für ein
+    Begehren vor dem Ereignis.
+    @key 20001214/p21/abs2/satz1
+    @key 20001214/p21/abs2/satz2 -/
+def rueckersatz (amtshaftungsschadenErsetzt : Bool) (vorsatzOderGrob aufWeisung offenbarUnzustaendig gegenStrafgesetz : Wertung)
+    (ereignis begehren : Datum) : Option Wertung :=
+  if le seit2010 ereignis && le ereignis begehren then
+    let ohne := ausschlussRechtzeitig (plusJahre ereignis 3) begehren
+    let mit2020 := HemmungFruehjahr2020.beideEnden
+      (HemmungFruehjahr2020.endenMonate (argKalender .offen) ereignis (fun d => plusJahre d 3))
+      (fun ende => ausschlussRechtzeitig ende begehren)
+    let frist := if ohne = mit2020 then ohne else offen
+    some (if amtshaftungsschadenErsetzt then
+      vorsatzOderGrob.und ((weisungSperrt aufWeisung offenbarUnzustaendig gegenStrafgesetz).nicht.und frist) else nein)
   else none
 
 example : uebergegangen ⟨2026, 7, 1⟩ 800000 300000 = some 300000 ∧ uebergegangen ⟨2026, 7, 1⟩ 100000 300000 = some 100000 := by
@@ -400,10 +442,33 @@ example : uebergegangen ⟨2026, 7, 1⟩ 800000 300000 = some 300000 ∧ ueberge
 
 /-- Ereignis am 1. 6. 2027, rechnerisches Ende Samstag, 1. 6. 2030: danach offen bis Montag, 3. 6., dann nein. Leichte
     Fahrlässigkeit schließt den Rückersatz von vornherein aus. -/
-example : rueckersatz true ja ⟨2027, 6, 1⟩ ⟨2030, 6, 1⟩ = some ja ∧ rueckersatz true ja ⟨2027, 6, 1⟩ ⟨2030, 6, 3⟩ = some offen ∧
-    rueckersatz true ja ⟨2027, 6, 1⟩ ⟨2030, 6, 4⟩ = some nein ∧ rueckersatz true nein ⟨2027, 6, 1⟩ ⟨2030, 6, 1⟩ = some nein ∧
-    rueckersatz false ja ⟨2027, 6, 1⟩ ⟨2030, 6, 1⟩ = some nein ∧
-    rueckersatz true ja ⟨2009, 6, 1⟩ ⟨2010, 6, 1⟩ = none := by
+example : rueckersatz true ja nein nein nein ⟨2027, 6, 1⟩ ⟨2030, 6, 1⟩ = some ja ∧
+    rueckersatz true ja nein nein nein ⟨2027, 6, 1⟩ ⟨2030, 6, 3⟩ = some offen ∧
+    rueckersatz true ja nein nein nein ⟨2027, 6, 1⟩ ⟨2030, 6, 4⟩ = some nein ∧
+    rueckersatz true nein nein nein nein ⟨2027, 6, 1⟩ ⟨2030, 6, 1⟩ = some nein ∧
+    rueckersatz false ja nein nein nein ⟨2027, 6, 1⟩ ⟨2030, 6, 1⟩ = some nein ∧
+    rueckersatz true ja nein nein nein ⟨2009, 6, 1⟩ ⟨2010, 6, 1⟩ = none ∧
+    rueckersatz true ja nein nein nein ⟨2027, 6, 1⟩ ⟨2027, 5, 31⟩ = none ∧
+    rueckersatz true ja nein nein nein ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ = some ja := by
+  decide +kernel
+
+/-- **Weisung (§ 4 AHG):** Auf Weisung gibt es keinen Rückersatz, außer der Vorgesetzte war offenbar unzuständig oder die Befolgung
+    verstieß gegen Strafgesetze. -/
+theorem weisung_sperrt_rueckersatz :
+    rueckersatz true ja ja nein nein ⟨2027, 6, 1⟩ ⟨2028, 1, 3⟩ = some nein ∧
+    rueckersatz true ja ja ja nein ⟨2027, 6, 1⟩ ⟨2028, 1, 3⟩ = some ja ∧
+    rueckersatz true ja ja nein ja ⟨2027, 6, 1⟩ ⟨2028, 1, 3⟩ = some ja ∧
+    rueckersatz true ja offen nein nein ⟨2027, 6, 1⟩ ⟨2028, 1, 3⟩ = some offen ∧
+    rueckersatz true ja ja offen nein ⟨2027, 6, 1⟩ ⟨2028, 1, 3⟩ = some offen ∧
+    rueckersatz false ja nein nein nein ⟨2027, 6, 1⟩ ⟨2028, 1, 3⟩ = some nein := by
+  decide +kernel
+
+/-- **COVID-19:** Ereignis am 1. April 2017: Die drei Jahre enden rechnerisch am 1. April 2020. Bis dahin ja, danach offen bis
+    11. Mai (40 Tage), dann nein. -/
+example : rueckersatz true ja nein nein nein ⟨2017, 4, 1⟩ ⟨2020, 4, 1⟩ = some ja ∧
+    rueckersatz true ja nein nein nein ⟨2017, 4, 1⟩ ⟨2020, 4, 15⟩ = some offen ∧
+    rueckersatz true ja nein nein nein ⟨2017, 4, 1⟩ ⟨2020, 5, 11⟩ = some offen ∧
+    rueckersatz true ja nein nein nein ⟨2017, 4, 1⟩ ⟨2020, 5, 12⟩ = some nein := by
   decide +kernel
 
 end AustrianLawLean.HGG.Gesundheit

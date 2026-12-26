@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Oberösterreichisches Sozialhilfegesetz 1998: Kostenbeitrag, Anspruch auf den Heimplatz, Kosten Dritter (§§ 9, 17 Abs 5 und 61 Oö. SHG)
@@ -39,6 +40,10 @@ kam dazu. Die Funktionen antworten vor den genannten Tagen mit `none`; ältere F
   für persönlich oder elektronisch Eingebrachtes fest.
 * § 61 Abs 2 Z 1: Ob die vier Monate eine Verfahrensfrist (AVG) oder eine materiellrechtliche Frist sind (Art 5 EuFrÜb), ist offen;
   wo beide dasselbe ergeben, steht die Antwort fest.
+* **COVID-19:** § 2 Abs 1 Z 1 des Verwaltungsrechtlichen COVID-19-Begleitgesetzes (`NOR40222503`): „Die Zeit vom 22. März 2020 bis zum
+  Ablauf des 30. April 2020 wird nicht eingerechnet“ in die Zeit, in der ein verfahrenseinleitender Antrag zu stellen ist. Der Antrag
+  nach § 61 ist ein solcher; das Fristende verschiebt sich um die nicht eingerechneten Tage. Endet die Frist rechnerisch am
+  21. März 2020 (Samstag) oder beginnt sie im Zeitraum, rechnet das Modell beide Zählungen und sagt `offen`, wo sie auseinandergehen.
 
 ## Rechtsprechung
 
@@ -58,7 +63,8 @@ Abfragen (RIS, 25. Dezember 2026) beim VwGH: `§9` 30 Treffer (10 gelesen), `§1
 * **Beratung ist beitragsfrei (`beratung_frei`).**
 * **Der Heimplatz ist erst ein Recht mit allen drei Voraussetzungen (`heim_ohne_zusicherung`):** Ohne Zusage der Einrichtung besteht
   kein Rechtsanspruch.
-* **Vier Monate für die Kosten Dritter (`antrag_vier_monate`).**
+* **Vier Monate für die Kosten Dritter (`antrag_vier_monate`).** Im Frühjahr 2020 kamen die nicht eingerechneten Tage dazu
+  (`antrag_frueh_2020`).
 
 ## Nicht modelliert
 
@@ -74,8 +80,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.OoeSHG.Leistung
 
-open AustrianLawLean.Grundlagen (Datum)
-open AustrianLawLean.Grundlagen.Fristende (rechtzeitigAvgOderArt5)
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigAvgOderArt5 argKalender)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder)
 
@@ -152,16 +158,36 @@ example : rechtsanspruchHeim ⟨2026, 1, 1⟩ .ja .nein .nein true = some .ja �
 /-- Seit diesem Tag gilt § 61 in der geltenden Fassung. -/
 def giltAb61 : Datum := ⟨2011, 10, 1⟩
 
-/-- § 61 Abs 2 Z 1: War der Antrag rechtzeitig? Rechnerisch vier Monate ab Beginn der Hilfeleistung (§ 32 Abs 2 AVG). -/
-def antragRechtzeitig (beginn antrag : Datum) : Wertung :=
-  rechtzeitigAvgOderArt5 (beginn.plusMonate 4) antrag
+/-- § 61 Abs 2 Z 1: War der Antrag rechtzeitig? Rechnerisch vier Monate ab Beginn der Hilfeleistung (§ 32 Abs 2 AVG), ohne die Zeit
+    vom 22. März bis 30. April 2020 (COVID-19, siehe Kopf). `none`, wenn die Hilfe vor dem 1. Oktober 2011 begann oder der Antrag
+    vor dem Beginn der Hilfe liegt. -/
+def antragRechtzeitig (beginn antrag : Datum) : Option Wertung :=
+  if Datum.lt beginn giltAb61 || Datum.lt antrag beginn then none
+  else some (HemmungFruehjahr2020.beideEnden
+    (HemmungFruehjahr2020.endenMonate (argKalender .offen) beginn (fun d => d.plusMonate 4))
+    (fun ende => rechtzeitigAvgOderArt5 ende antrag))
 
 /-- **Vier Monate:** Beginn der Hilfe am 2. März 2026: Antrag am 2. Juli rechtzeitig, am 3. Juli nicht. Beginn am 4. April 2026: Das
     rechnerische Ende 4. August ist ein Dienstag, der 5. zu spät. Beginn am 7. März 2026: Antrag am 7. Juli rechtzeitig. -/
 theorem antrag_vier_monate :
-    antragRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 7, 2⟩ = .ja ∧ antragRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 7, 3⟩ = .nein ∧
-      antragRechtzeitig ⟨2026, 4, 4⟩ ⟨2026, 8, 5⟩ = .nein ∧ antragRechtzeitig ⟨2026, 3, 7⟩ ⟨2026, 7, 7⟩ = .ja := by
+    antragRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 7, 2⟩ = some .ja ∧ antragRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 7, 3⟩ = some .nein ∧
+      antragRechtzeitig ⟨2026, 4, 4⟩ ⟨2026, 8, 5⟩ = some .nein ∧ antragRechtzeitig ⟨2026, 3, 7⟩ ⟨2026, 7, 7⟩ = some .ja := by
   decide +kernel
+
+/-- **COVID-19:** Beginn am 1. Dezember 2019: Das rechnerische Ende 1. April 2020 rückt um 40 Tage auf den 11. Mai (Montag). Beginn
+    am 1. November 2019: Das Ende liegt vor dem Zeitraum (1. März, ein Sonntag, also 2. März). Beginn am 30. April 2020: nicht berührt
+    (31. August). Beginn am 21. November 2019: Ende am Samstag, 21. März: bis 23. März ja, danach bis 30. April offen. -/
+theorem antrag_frueh_2020 :
+    antragRechtzeitig ⟨2019, 12, 1⟩ ⟨2020, 4, 15⟩ = some .ja ∧ antragRechtzeitig ⟨2019, 12, 1⟩ ⟨2020, 5, 11⟩ = some .ja ∧
+      antragRechtzeitig ⟨2019, 12, 1⟩ ⟨2020, 5, 12⟩ = some .nein ∧ antragRechtzeitig ⟨2019, 11, 1⟩ ⟨2020, 3, 2⟩ = some .ja ∧
+      antragRechtzeitig ⟨2019, 11, 1⟩ ⟨2020, 3, 3⟩ = some .nein ∧ antragRechtzeitig ⟨2020, 4, 30⟩ ⟨2020, 8, 31⟩ = some .ja ∧
+      antragRechtzeitig ⟨2020, 4, 30⟩ ⟨2020, 9, 1⟩ = some .nein ∧ antragRechtzeitig ⟨2019, 11, 21⟩ ⟨2020, 3, 23⟩ = some .ja ∧
+      antragRechtzeitig ⟨2019, 11, 21⟩ ⟨2020, 3, 24⟩ = some .offen ∧ antragRechtzeitig ⟨2019, 11, 21⟩ ⟨2020, 5, 1⟩ = some .nein := by
+  decide +kernel
+
+/-- **Unmögliche Eingaben:** Antrag vor dem Beginn der Hilfe oder Beginn vor dem 1. Oktober 2011: keine Antwort. -/
+example : antragRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none ∧ antragRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = some .ja ∧
+    antragRechtzeitig ⟨2011, 9, 30⟩ ⟨2011, 10, 3⟩ = none := by decide +kernel
 
 /-- § 61: Ersatz der Kosten Dritter in Cent. `dringend` (Behörde nicht rechtzeitig zu benachrichtigen, Abs 1), `rechtzeitig`
     (Abs 2 Z 1), `keinAndererErsatz` (Abs 2 Z 2, trotz angemessener Rechtsverfolgung), `anspruchAusSozialhilfe` (VwGH
