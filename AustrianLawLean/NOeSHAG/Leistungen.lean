@@ -21,7 +21,7 @@ Zitate (wörtlich, Auszüge):
 ## Geltungsbeginn
 
 § 14 gilt in der modellierten Fassung ab 6. Jänner 2026, § 12 ab 1. Dezember 2022, § 17 ab 1. Jänner 2020; für frühere Tage geben die
-Funktionen `none`. Die Fassung davor (`LNO40073734`) hatte in Abs 1a einen Bildungszuschlag, der entfallen ist. §§ 50 und 51 enthalten keine
+Funktionen mit Stichtag `none` (die übrigen sind Rechenbausteine der genannten Fassung). Die Fassung davor (`LNO40073734`) hatte in Abs 1a einen Bildungszuschlag, der entfallen ist. §§ 50 und 51 enthalten keine
 Übergangsregel dazu; LGBl. Nr. 3/2026 ist nicht gelesen.
 
 Die Beträge selbst setzt die Verordnung der Landesregierung fest (§ 14 Abs 1); hier stehen nur die Anteile am Richtsatz (Promille) und
@@ -29,20 +29,26 @@ Cent-Beträge als Eingaben.
 
 ## Rechtsprechung
 
-Abgefragt am 26. Dezember 2026: `ris.py judikatur "SHG AusführungsG NÖ 2020 §N" --gericht Vwgh` für §§ 8, 14 (2 und 10 Rechtssätze) und `§16`, `§17`
-(je 1), `--gericht Vfgh` (0); alle zur Fassung vor 2026. Abs 1 Z 1 bis 5 und Abs 2 Sätze 1 bis 3 sind unverändert.
+Abgefragt am 26. Dezember 2026: `ris.py judikatur "SHG AusführungsG NÖ 2020 §N" --gericht Vwgh` für §§ 12, 14 und 17 (11, 10 und 1 Rechtssätze),
+`--gericht Vfgh` (0); alle zur Fassung vor 2026. § 14 Abs 1 Z 1 bis 5 und Abs 2 Sätze 1 bis 3 sind unverändert.
 * **VwGH 27. Oktober 2023, Ro 2022/10/0028** (`ECLI:AT:VWGH:2023:RO2022100028.J01`): Liegen die Mietkosten unter dem Höchstbetrag, ist der Wohnzuschuss
   von den tatsächlichen Kosten abzuziehen: »den Unterstützungsbeziehern lediglich die Differenz als Wohnbedarf zuzusprechen«.
 * **VwGH 25. November 2021, Ra 2020/10/0160** (`ECLI:AT:VWGH:2021:RA2020100160.L01`): Die Anrechnung des Wohnzuschusses auf den Richtsatz entspricht
   dem Gesetz. Zusammen: der Wohnbetrag ist der kleinere aus Höchstbetrag und tatsächlichen Kosten, abzüglich des Zuschusses (`wohnbetrag`).
+* **VwGH 16. März 2022, Ra 2020/10/0111** (`ECLI:AT:VWGH:2022:RA2020100111.L02`): verwirft die Ansicht, der Wohnzuschuss sei von den Miet- und
+  Stromkosten abzuziehen, um so den Richtsatz für den Wohnbedarf zu berechnen; die Leistung zum Wohnbedarf ist zu reduzieren.
+* **VwGH 5. Oktober 2021, Ra 2020/10/0134** (`ECLI:AT:VWGH:2021:RA2020100134.L04`, zu § 12 Abs 4): »Leistungen für den Wohnbedarf, sofern dies
+  nicht unwirtschaftlich oder unzweckmäßig ist, in Form von Sachleistungen zu gewähren sind«. Die Wertung ist nicht modelliert.
+* **VwGH 29. Februar 2024, Ra 2022/10/0115** (`ECLI:AT:VWGH:2024:RA2022100115.L02`, zum Oö. Gesetz): nennt § 12 Abs 9 NÖ als Beispiel dafür,
+  dass ein Gesetz die Weitergewährung zeitlich einschränken kann: »anders etwa § 12 Abs. 9 NÖ SHG Ausführungsgesetz 2020«.
 * **VwGH 10. Jänner 2023, Ro 2022/10/0027** (`ECLI:AT:VWGH:2023:RO2022100027.J01`): Der Behindertenzuschlag setzt einen Behindertenpass voraus und
   beginnt mit dessen Gültigkeit.
 
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* Ob Abs 3 (6 Wochen) auch greift, wenn das Ende der sechs Wochen auf einen freien Tag fällt, richtet sich nach § 33 Abs 2 AVG oder Art 5 EuFrÜb
-  (`weiterohneUnterbrechung` rechnet mit beiden).
+* Ob Abs 9 (6 Wochen) auch greift, wenn das Ende der sechs Wochen auf einen freien Tag fällt, richtet sich nach § 33 Abs 2 AVG oder Art 5 EuFrÜb
+  (`weiterOhneUnterbrechung` rechnet mit beiden).
 
 ## Befunde
 
@@ -54,7 +60,8 @@ Abgefragt am 26. Dezember 2026: `ris.py judikatur "SHG AusführungsG NÖ 2020 §
 ## Nicht modelliert
 
 * Sachleistungen und ihre Bewertung außer der Anrechnung (§ 14 Abs 6), die Aliquotierung nicht monatlich anfallender Wohnkosten (VwGH Ra 2020/10/0110),
-  die jährliche Neubemessung (§ 14 Abs 8), § 15 (entfallen), §§ 18 bis 20 (Krankheit, Zusatzleistungen, Bestattung).
+  die jährliche Neubemessung (§ 14 Abs 8), die rückwirkende Neubemessung und Einstellung bei geänderten oder weggefallenen Voraussetzungen und die
+  Neubemessung bei geänderter Personenzahl (§ 27), § 15 (entfallen), §§ 18 bis 20 (Krankheit, Zusatzleistungen, Bestattung).
 * @nicht-modelliert 20001239/p12/abs1: Aufzählung der Leistungsarten ohne eigene Regel.
 * @nicht-modelliert 20001239/p12/abs2: Geld- und Sachleistungen, Begriff.
 * @nicht-modelliert 20001239/p12/abs4: Vorrang der Sachleistung, Ermessen und Zweckmäßigkeit.
@@ -135,13 +142,13 @@ def richtsatzErwachsen (t : Datum) (basis : Nat) (alleinOderAlleinerziehend betr
   else some (anteil basis (satzErwachsen alleinOderAlleinerziehend betreuteWohnform rang
     + zuschlagAlleinerziehende alleinerziehend kinder + zuschlagBehinderung pass t))
 
-/-- § 14 Abs 2 Satz 1: Geldleistung für den Lebensunterhalt (60 %) und Höchstbetrag für den Wohnbedarf (40 %, bei Eigentumswohnung oder
-    Eigenheim 20 %).
+/-- § 14 Abs 2 Satz 1: Geldleistung für den Lebensunterhalt (60 %) aus dem Grundbetrag, also der Leistung nach Abs 1 Z 1 oder 2 ohne die
+    Zuschläge der Z 4 und 5 (diese dienen ganz dem Lebensunterhalt).
     @key p14/abs2/satz1 @key p14/abs2/satz2 -/
-def lebensunterhalt (richtsatz : Nat) : Nat := anteil richtsatz 600
+def lebensunterhalt (grundbetrag : Nat) : Nat := anteil grundbetrag 600
 
-/-- Höchstbetrag für den Wohnbedarf, § 14 Abs 2 Satz 1 und 2. -/
-def wohnHoechstbetrag (richtsatz : Nat) (eigentum : Bool) : Nat := anteil richtsatz (if eigentum then 200 else 400)
+/-- Höchstbetrag für den Wohnbedarf aus demselben Grundbetrag (40 %, bei Eigentumswohnung oder Eigenheim 20 %), § 14 Abs 2 Satz 1 und 2. -/
+def wohnHoechstbetrag (grundbetrag : Nat) (eigentum : Bool) : Nat := anteil grundbetrag (if eigentum then 200 else 400)
 
 /-- § 14 Abs 2 Satz 3 nach Ro 2022/10/0028 und Ra 2020/10/0160: der kleinere aus Höchstbetrag und tatsächlichem Aufwand, abzüglich anderer
     bedarfsdeckender Leistungen (Wohnzuschuss).
@@ -179,12 +186,13 @@ def befristungHoechstMonate (erstmalig dauerndErwerbsunfaehig : Bool) : Option N
 
 /-- § 12 Abs 9 Satz 2: Wird der Antrag auf Weitergewährung nach dem Ende der befristeten Leistung (`ende`, letzter Tag) gestellt, läuft die
     Leistung ohne Unterbrechung weiter, wenn er innerhalb von sechs Wochen nach dem Ende einlangt und die Verspätung nicht vorwerfbar ist.
-    Rechtzeitig (bis zum Ende) gestellt: `ja`. Das Ende der sechs Wochen nach § 33 Abs 2 AVG oder Art 5 EuFrÜb.
+    Die Anspruchsvoraussetzungen (`voraussetzungen`) müssen vorliegen; rechtzeitig ist der Antrag bis zum Ende. Das Ende der sechs Wochen nach § 33 Abs 2 AVG oder Art 5 EuFrÜb.
     @key p12/abs9/satz2 -/
-def weiterOhneUnterbrechung (t ende antrag : Datum) (vorwerfbar : Wertung) : Option Wertung :=
+def weiterOhneUnterbrechung (t ende antrag : Datum) (voraussetzungen vorwerfbar : Wertung) : Option Wertung :=
   if Datum.lt t seit12 then none
-  else if Datum.le antrag ende then some .ja
-  else some (Wertung.und ((endeAvgOderArt5 (ende.plusTage 42)).rechtzeitig antrag.toTag) (Wertung.nicht vorwerfbar))
+  else if Datum.le antrag ende then some voraussetzungen
+  else some (Wertung.und voraussetzungen
+    (Wertung.und ((endeAvgOderArt5 (ende.plusTage 42)).rechtzeitig antrag.toTag) (Wertung.nicht vorwerfbar)))
 
 /-! ## § 17 Freibetrag für Erwerbstätigkeit -/
 
@@ -196,10 +204,10 @@ def freibetragBerechtigt (bezugSeit arbeitsbeginn : Datum) (durchgehend gemeinnu
   else some (durchgehend && !gemeinnuetzig && Datum.le (bezugSeit.plusMonate 1) arbeitsbeginn)
 
 /-- § 17 Abs 2 und 3: Monate, für die der Freibetrag noch gewährt werden kann: höchstens 12; nach fünf Jahren ab dem Ende der letzten
-    Bezugsdauer wieder 12, davor nur der nicht ausgeschöpfte Rest.
+    Bezugsdauer wieder 12 (‚erst nach Ablauf‘: ab dem Tag nach dem fünften Jahrestag), bis dahin nur der nicht ausgeschöpfte Rest.
     @key p17/abs2 @key p17/abs3 -/
 def restMonate (t ende : Datum) (genutzt : Nat) : Nat :=
-  if Datum.le (ende.plusJahre 5) t then 12 else 12 - genutzt
+  if Datum.lt (ende.plusJahre 5) t then 12 else 12 - genutzt
 
 /-- § 17 Abs 1 und 2: Freibetrag in Cent: 35 % des monatlichen Nettoeinkommens, solange Monate offen sind (abgerundet).
     @key p17/abs1 @key p17/abs2 -/
@@ -264,7 +272,7 @@ theorem wohnbetrag_grenzen (r a z : Nat) : wohnbetrag r a z ≤ r ∧ wohnbetrag
 example : wohnbetrag 40000 50000 15000 ≤ 40000 ∧ wohnbetrag 40000 50000 15000 ≤ 50000 - 15000 := wohnbetrag_grenzen _ _ _
 
 /-- **Befund:** Die Gegenlesart, den Zuschuss vom tatsächlichen Aufwand abzuziehen und dann zu deckeln, ergäbe bei Aufwand über dem
-    Höchstbetrag mehr: 350 statt 250 Euro. -/
+    Höchstbetrag mehr: 350 statt 250 Euro. Der VwGH verwirft sie (Ra 2020/10/0111). -/
 theorem wohnbetrag_gegenlesart : wohnbetrag 40000 50000 15000 = 25000 ∧ min 40000 (50000 - 15000) = 35000 := by decide
 
 /-- Aufwand unter dem Höchstbetrag (Ro 2022/10/0028): Differenz zwischen Aufwand und Zuschuss. -/
@@ -283,16 +291,18 @@ example : befristungHoechstMonate true false = some 6 ∧ befristungHoechstMonat
     befristungHoechstMonate false false = some 12 ∧ befristungHoechstMonate false true = none := by decide
 
 /-- Ende am 31. März 2026: rechtzeitig bis zum 31. März; die sechs Wochen enden am 12. Mai (Dienstag). -/
-example : weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ .ja = some .ja ∧
-    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 12⟩ .nein = some .ja ∧
-    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 13⟩ .nein = some .nein ∧
-    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 12⟩ .ja = some .nein ∧
-    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 12⟩ .offen = some .offen := by decide +kernel
+example : weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ .ja .ja = some .ja ∧
+    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 12⟩ .ja .nein = some .ja ∧
+    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 13⟩ .ja .nein = some .nein ∧
+    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 12⟩ .ja .ja = some .nein ∧
+    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 12⟩ .ja .offen = some .offen ∧
+    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ .nein .nein = some .nein ∧
+    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 12⟩ .offen .nein = some .offen := by decide +kernel
 
 /-- Ende am 3. April 2026: die sechs Wochen enden rechnerisch am 15. Mai, dem Fenstertag nach Christi Himmelfahrt. Beispiel für ein Ende am
     Wochenende: Ende am 4. April 2026, sechs Wochen bis 16. Mai (Samstag), verschoben auf Montag, 18. Mai. -/
-example : weiterOhneUnterbrechung ⟨2026, 4, 4⟩ ⟨2026, 4, 4⟩ ⟨2026, 5, 18⟩ .nein = some .ja ∧
-    weiterOhneUnterbrechung ⟨2026, 4, 4⟩ ⟨2026, 4, 4⟩ ⟨2026, 5, 19⟩ .nein = some .nein := by decide +kernel
+example : weiterOhneUnterbrechung ⟨2026, 4, 4⟩ ⟨2026, 4, 4⟩ ⟨2026, 5, 18⟩ .ja .nein = some .ja ∧
+    weiterOhneUnterbrechung ⟨2026, 4, 4⟩ ⟨2026, 4, 4⟩ ⟨2026, 5, 19⟩ .ja .nein = some .nein := by decide +kernel
 
 example : freibetragBerechtigt ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ true false = some true ∧
     freibetragBerechtigt ⟨2026, 3, 1⟩ ⟨2026, 3, 31⟩ true false = some false ∧
@@ -306,9 +316,9 @@ theorem hoechstens_zwoelf (t ende : Datum) (genutzt : Nat) : restMonate t ende g
 
 example : restMonate ⟨2030, 1, 1⟩ ⟨2026, 1, 1⟩ 12 ≤ 12 := hoechstens_zwoelf _ _ _
 
-/-- Nach Ausschöpfung am 1. März 2026 (Ende der Bezugsdauer): bis 28. Februar 2031 nichts, ab 1. März 2031 wieder 12 Monate; mit
+/-- Nach Ausschöpfung am 1. März 2026 (Ende der Bezugsdauer): bis 1. März 2031 nichts, ab 2. März 2031 wieder 12 Monate; mit
     Rest davor nur der Rest. -/
-example : restMonate ⟨2031, 2, 28⟩ ⟨2026, 3, 1⟩ 12 = 0 ∧ restMonate ⟨2031, 3, 1⟩ ⟨2026, 3, 1⟩ 12 = 12 ∧
+example : restMonate ⟨2031, 3, 1⟩ ⟨2026, 3, 1⟩ 12 = 0 ∧ restMonate ⟨2031, 3, 2⟩ ⟨2026, 3, 1⟩ 12 = 12 ∧
     restMonate ⟨2028, 1, 1⟩ ⟨2026, 3, 1⟩ 5 = 7 ∧ restMonate ⟨2028, 1, 1⟩ ⟨2026, 3, 1⟩ 14 = 0 := by decide +kernel
 
 example : freibetrag 100000 12 = 35000 ∧ freibetrag 100000 0 = 0 := by decide

@@ -18,7 +18,7 @@ Zitate (wörtlich, Auszüge):
 
 ## Geltungsbeginn
 
-§ 28 gilt in der modellierten Fassung ab 1. Jänner 2020; für frühere Tage geben die Funktionen `none`. §§ 50 und 51 enthalten dazu keine
+§ 28 gilt in der modellierten Fassung ab 1. Jänner 2020; für frühere Tage geben die Funktionen mit Stichtag `none`. §§ 50 und 51 enthalten dazu keine
 Übergangsregel außer dem Wechsel vom Mindestsicherungsgesetz (§ 50 Abs 3).
 
 ## Rechtsprechung
@@ -37,8 +37,7 @@ Abgefragt am 26. Dezember 2026: `ris.py judikatur "SHG AusführungsG NÖ 2020 §
 ## Nicht modelliert
 
 * Ob eine Einstellung nach § 27 Abs 1 statt des Ruhens zu erfolgen hat (Wertung bei Z 2 als Eingabe), die Form des Bescheides.
-* @nicht-modelliert 20001239/p28/abs1/z3/satz1: Ruhen für die Dauer des Auslandsaufenthaltes ist mit Satz 2 in `ruhtAusland` modelliert.
-
+* 
 Keine Rechtsauskunft. Siehe README.
 -/
 

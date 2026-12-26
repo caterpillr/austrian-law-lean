@@ -25,12 +25,13 @@ theorem subsidiaer_kein_anspruch :
     NOeSHAG.Berechtigung.anspruch ⟨2026, 7, 1⟩ ⟨.ja, true, .ja, .subsidiaerSchutzberechtigt, ⟨false, 0, false⟩⟩ = some .nein := by
   decide +kernel
 
-/-- **Frage:** Ich bin aus Deutschland, seit April 2026 in Niederösterreich und arbeite nicht. Kann ich im Juli Sozialhilfe bekommen?
+/-- **Frage:** Ich bin aus Deutschland, seit April 2026 in Niederösterreich, habe hier nie gearbeitet und gehöre auch nicht zur Familie einer
+    erwerbstätigen Person. Kann ich im Juli Sozialhilfe bekommen?
     **Antwort:** Nein. Unionsbürger ohne Arbeitnehmer- oder Selbständigeneigenschaft sind in den ersten drei Monaten und auch danach
     ausgeschlossen (§ 5 Abs 4 Z 1). Anders nur, wenn Sie seit fünf Jahren hier sind und ein Daueraufenthaltsrecht haben; dann ist die
     Frage offen. -/
 theorem unionsbuerger_ohne_arbeit :
-    NOeSHAG.Berechtigung.personenkreis ⟨2026, 7, 15⟩ (.ewr false ⟨2026, 4, 1⟩ .ja .ja) = .nein := by decide +kernel
+    NOeSHAG.Berechtigung.personenkreis ⟨2026, 7, 15⟩ (.ewr .nein ⟨2026, 4, 1⟩ .ja .ja) = .nein := by decide +kernel
 
 /-- **Frage:** Ich habe einen Aufenthaltstitel, den das Gesetz nicht aufzählt, und lebe seit 2019 rechtmäßig hier. Bin ich damit
     ausgeschlossen?
@@ -47,14 +48,15 @@ theorem selbstkuendigung :
     NOeSHAG.Einsatz.bereit ⟨2026, 4, 15⟩ (some ⟨2026, 3, 31⟩) false .ja = some .nein ∧
       NOeSHAG.Einsatz.bereit ⟨2026, 4, 29⟩ (some ⟨2026, 3, 31⟩) false .ja = some .ja := by decide +kernel
 
-/-- **Frage:** Mein Kind wird am 1. Juli 2026 drei Jahre alt, und es gibt keinen Betreuungsplatz. Muss ich ab dann arbeiten?
-    **Antwort:** Ja. Die Ausnahme gilt nur, solange das Kind das dritte Lebensjahr noch nicht vollendet hat (§ 9 Abs 7 Z 2). Andere Gründe
-    (Z 8) sind damit nicht ausgeschlossen. -/
+/-- **Frage:** Mein Kind wird am 1. Juli 2026 drei Jahre alt, und es gibt keinen Betreuungsplatz. Befreit mich das Kind auch ab dann noch vom
+    Arbeitseinsatz?
+    **Antwort:** Nein. Die Ausnahme des § 9 Abs 7 Z 2 gilt nur, solange das Kind das dritte Lebensjahr noch nicht vollendet hat. Ob Ihnen eine
+    Stelle zumutbar ist (Abs 4) oder ein anderer gewichtiger Grund vorliegt (Z 8), ist damit nicht gesagt. -/
 theorem kind_drei_jahre :
     NOeSHAG.Einsatz.arbeitVerlangbar ⟨2026, 7, 1⟩
-        ⟨false, some ⟨2023, 7, 1⟩, true, 0, false, false, false, false, false, false, .nein⟩ = some .ja ∧
+        ⟨.ja, true, false, some ⟨2023, 7, 1⟩, true, 0, false, false, false, false, false, false, .nein⟩ = some .ja ∧
       NOeSHAG.Einsatz.arbeitVerlangbar ⟨2026, 6, 30⟩
-        ⟨false, some ⟨2023, 7, 1⟩, true, 0, false, false, false, false, false, false, .nein⟩ = some .nein := by decide +kernel
+        ⟨.ja, true, false, some ⟨2023, 7, 1⟩, true, 0, false, false, false, false, false, false, .nein⟩ = some .nein := by decide +kernel
 
 /-- **Frage:** Ich habe Schmerzengeld auf demselben Konto wie mein Erspartes. Zählt es als Vermögen?
     **Antwort:** Ja. Es bleibt nur außer Betracht, wenn es eindeutig abgrenzbar ist und das Kreditinstitut die getrennte Veranlagung
@@ -66,21 +68,23 @@ theorem schmerzengeld_vermischt :
 
 /-- **Frage:** Ich habe nach dem Zuspruch der Sozialhilfe eine zumutbare Stelle abgelehnt, es dann aber nach einer Woche bereut. Endet die
     Kürzung damit?
-    **Antwort:** Nein. Die Kürzung um 50 % dauert für die Weigerung, mindestens jedoch drei Monate (§ 11 Abs 1). Beginnt sie am 1. März 2026,
-    läuft sie bis Ende Mai. -/
+    **Antwort:** Nein. Die Kürzung um 50 % dauert für die Weigerung, mindestens jedoch drei Monate (§ 11 Abs 1). Beginnt sie am 1. März 2026
+    und gibt es keine Maßnahme des AMS, läuft sie bis Ende Mai. -/
 theorem weigerung_eine_woche :
     NOeSHAG.Kuerzung.kuerzungsende .arbeitskraft ⟨2026, 2, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 8⟩ 0 = some ⟨2026, 6, 1⟩ ∧
       NOeSHAG.Kuerzung.gekuerzt ⟨2026, 2, 1⟩ true .arbeitskraft 80000 = some 40000 := by decide +kernel
 
-/-- **Frage:** Kann meine Sozialhilfe auch gekürzt werden, bevor sie je zugesprochen wurde?
-    **Antwort:** Nein. Die Kürzung trifft nur Zeiträume, für die schon eine Leistung zugesprochen ist (VwGH Ra 2022/10/0062). Bei fehlender
-    Bereitschaft besteht dann aber gar kein Anspruch. -/
+/-- **Frage:** Ich lehne eine zumutbare Stelle ab, bevor mir Sozialhilfe zugesprochen wurde. Wird sie dann um 50 % gekürzt?
+    **Antwort:** Nein. Die Kürzung nach § 11 Abs 1 trifft nur Zeiträume, für die schon eine Leistung zugesprochen ist (VwGH Ra 2022/10/0062). Bei
+    fehlender Bereitschaft besteht dann aber gar kein Anspruch. Für die Kürzung wegen der Integrationspflichten (Abs 4) gilt diese Voraussetzung
+    nicht. -/
 theorem vor_zuspruch :
     NOeSHAG.Kuerzung.gekuerzt ⟨2026, 7, 1⟩ false .arbeitskraft 80000 = none := by decide +kernel
 
 /-- **Frage:** Das AMS hat mir das Arbeitslosengeld gesperrt. Gleicht die Sozialhilfe das aus?
-    **Antwort:** Nein. Sie wird nur in dem Ausmaß gezahlt, das ohne die Sperre zustünde (§ 11 Abs 2), außer Sie sind nach § 9 Abs 7 vom
-    Arbeitseinsatz ausgenommen. -/
+    **Antwort:** Nein. Es gibt höchstens so viel, wie ohne die Sperre zustünde (§ 11 Abs 2), außer Sie sind nach § 9 Abs 7 vom Arbeitseinsatz
+    ausgenommen. Zusätzlich gelten Sie während der Sperre als nicht arbeitsbereit (§ 9 Abs 6 Z 2), und die Sozialhilfe kann darüber hinaus
+    entfallen oder gekürzt werden (§ 11 Abs 1). -/
 theorem ams_sperre :
     NOeSHAG.Kuerzung.beiAmsSperre ⟨2026, 7, 1⟩ false 100000 70000 0 = some 30000 ∧
       NOeSHAG.Kuerzung.beiAmsSperre ⟨2026, 7, 1⟩ true 100000 70000 0 = some 100000 := by decide +kernel
@@ -106,7 +110,7 @@ theorem drei_erwachsene :
 theorem zuschlag_ohne_pass :
     NOeSHAG.Leistungen.zuschlagBehinderung none ⟨2026, 7, 1⟩ = 0 := by decide
 
-/-- **Frage:** Ich habe seit März 2026 Sozialhilfe und fange am 1. April zu arbeiten an. Bleibt ein Teil des Lohns anrechnungsfrei?
+/-- **Frage:** Ich bekomme seit 1. März 2026 erstmals und ohne Unterbrechung Sozialhilfe und fange am 1. April zu arbeiten an. Bleibt ein Teil des Lohns anrechnungsfrei?
     **Antwort:** Ja, 35 % des Nettoeinkommens, höchstens zwölf Monate lang (§ 17 Abs 1 und 2), sofern es keine gemeinnützige Hilfstätigkeit
     ist. -/
 theorem freibetrag_nach_einem_monat :
@@ -114,9 +118,9 @@ theorem freibetrag_nach_einem_monat :
       NOeSHAG.Leistungen.freibetrag 100000 12 = 35000 := by decide +kernel
 
 /-- **Frage:** Meine befristete Sozialhilfe lief am 31. März 2026 aus, ich stelle den neuen Antrag am 4. Mai. Geht es ohne Lücke weiter?
-    **Antwort:** Ja, wenn die Verspätung nicht vorwerfbar ist: Der Antrag liegt innerhalb von sechs Wochen nach dem Ende (§ 12 Abs 9). -/
+    **Antwort:** Ja, wenn die Anspruchsvoraussetzungen weiter vorliegen und die Verspätung nicht vorwerfbar ist: Der Antrag liegt innerhalb von sechs Wochen nach dem Ende (§ 12 Abs 9). -/
 theorem verspaeteter_antrag :
-    NOeSHAG.Leistungen.weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 4⟩ .nein = some .ja := by decide +kernel
+    NOeSHAG.Leistungen.weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 4⟩ .ja .nein = some .ja := by decide +kernel
 
 /-- **Frage:** Ich bin vom 10. März bis 5. Mai 2026 im Spital, das die Krankenkasse bezahlt. Ruht meine Sozialhilfe für März?
     **Antwort:** Nein. Im Eintritts- und im Austrittsmonat ruht sie nicht (§ 28 Abs 1 Z 1); für April ruht sie, außer beim Wohnbedarf, wenn

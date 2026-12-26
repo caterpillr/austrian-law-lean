@@ -41,6 +41,10 @@ Rechtssätze ergingen zu früheren Fassungen; § 5 Abs 1 bis 3 lauten unverände
 
 ## Spannungen
 
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* § 5 Abs 4 Z 1 nennt die ersten drei Monate und ‚auch danach‘ die Personen ohne Arbeitnehmer- oder Selbständigeneigenschaft ‚in den genannten
+  Fällen‘. Ob Erwerbstätige in den ersten drei Monaten ausgeschlossen sind, lässt sich so oder so lesen; `personenkreis` gibt `offen`.
+
 ### Alleinerziehend: die neue Definition nennt Kinder, die frühere Rechtsprechung verlangte minderjährige Personen
 **Art:** Novelle
 
@@ -56,7 +60,8 @@ unterhaltsberechtigten Personen in einer Haushaltsgemeinschaft« (Materialienzit
 
 * Nach der Novelle schließt das Gesetz nicht mehr jede nicht aufgezählte Person aus; wer weder aufgezählt noch ausgeschlossen ist und seit fünf
   Jahren rechtmäßig im Land ist, hat nach der Rechtsprechung nicht von vornherein keinen Anspruch (`sonstiger_titel_nach_fuenf_jahren_offen`).
-* Feststehende Ausschlüsse (Asylverfahren, subsidiärer Schutz, Strafhaft, kein Hauptwohnsitz) gehen offenen Fragen vor (`ausschluss_vor_offen`).
+* Strafhaft und fehlender Hauptwohnsitz schließen auch bei offenen Fragen aus (`ausschluss_vor_offen`); Asylverfahren und subsidiärer Schutz
+  führen auch bei sicherer Notlage zu keinem Anspruch (`grundversorgung_statt_sozialhilfe`).
 
 ## Nicht modelliert
 
@@ -89,9 +94,10 @@ inductive Status where
   | oesterreich
   /-- Familienangehörige von Österreicherinnen und Österreichern (§ 5 Abs 2 Z 1): mit Aufenthaltstitel „Familienangehöriger“ und
       rechtmäßig im Bundesgebiet seit `rechtmaessigSeit`. -/
-  | angehoeriger (titelFamilienangehoeriger : Bool) (rechtmaessigSeit : Datum)
-  /-- EWR oder Schweiz samt Familienangehörigen (§ 5 Abs 2 Z 2, Abs 4 Z 1). -/
-  | ewr (arbeitnehmerOderSelbstaendig : Bool) (einreise : Datum)
+  | angehoeriger (titelFamilienangehoeriger : Bool) (rechtmaessigSeit : Datum) (unionsOderVoelkerrecht : Wertung)
+  /-- EWR oder Schweiz samt Familienangehörigen (§ 5 Abs 2 Z 2, Abs 4 Z 1). `arbeitnehmerOderSelbstaendig`: ob die Eigenschaft zukommt; `offen`
+      etwa für Familienangehörige, die sie nur von einer erwerbstätigen Person ableiten (Unionsrecht, nicht geprüft). -/
+  | ewr (arbeitnehmerOderSelbstaendig : Wertung) (einreise : Datum)
       (aufenthaltsrechtBleibt nichtZumBezugEingereist : Wertung)
   | asylberechtigt
   | daueraufenthaltEU
@@ -127,20 +133,25 @@ def fuenfJahre (seit t : Datum) : Bool := Datum.le (seit.plusJahre 5) t
     @key p5/abs2 @key p5/abs4/z1 @key p5/abs4/z2 @key p5/abs4/z3 @key p5/abs4/z4 @key p5/abs1/z3 -/
 def personenkreis (t : Datum) : Status → Wertung
   | .oesterreich => .ja
-  | .angehoeriger titel seit =>
-    if titel && fuenfJahre seit t then .ja
-    else if fuenfJahre seit t then .offen
-    else .nein
+  | .angehoeriger titel seit recht =>
+    if fuenfJahre seit t then (if titel then .ja else .offen) else recht
   | .ewr erwerb einreise bleibt nichtZweck =>
     -- Z 2: beide Voraussetzungen zusammen (Lesart zum Wort „oder“: erfüllt nur eine, bleibt es offen).
     let weiteres : Wertung :=
       if bleibt = .ja && nichtZweck = .ja then .ja
       else if bleibt = .nein && nichtZweck = .nein then .nein else .offen
     if inErstenDreiMonaten einreise t then
-      if erwerb then Wertung.und .offen weiteres else .nein
-    else if erwerb then weiteres
-    -- ohne Erwerbseigenschaft: nach fünf Jahren kann Unionsrecht (Daueraufenthalt, Art 16 RL 2004/38) entgegenstehen
-    else if fuenfJahre einreise t then .offen else .nein
+      match erwerb with
+      | .nein => .nein
+      | _ => Wertung.und .offen weiteres
+    else
+      let w : Wertung :=
+        match erwerb with
+        | .ja => weiteres
+        | .offen => Wertung.und .offen weiteres
+        | .nein => .nein
+      -- nach fünf Jahren kann Unionsrecht (Daueraufenthalt, Art 16 RL 2004/38) entgegenstehen
+      if fuenfJahre einreise t && w = .nein then .offen else w
   | .asylberechtigt => .ja
   | .daueraufenthaltEU => .ja
   | .daueraufenthaltAndererStaat => .ja
@@ -157,7 +168,8 @@ structure Person where
   status : Status
   haft : Haft
 
-/-- § 5 Abs 1 und 4: Anspruch am Tag `t`; `none` vor dem 1. April 2026.
+/-- § 5 Abs 1 und 4: Anspruch am Tag `t`, nur nach den Voraussetzungen des § 5; Einsatz von Einkommen, Vermögen und Arbeitskraft (§§ 6 bis 11)
+    sind gesondert zu prüfen. `none` vor dem 1. April 2026.
     @key p5/abs1 @key p5/abs4 -/
 def anspruch (t : Datum) (p : Person) : Option Wertung :=
   if Datum.lt t seit5 then none
@@ -200,18 +212,24 @@ example : haftAusschluss ⟨true, 6, true⟩ = true ∧ haftAusschluss ⟨true, 
 example : anspruch ⟨2026, 3, 31⟩ (muster .oesterreich) = none ∧ anspruch ⟨2026, 4, 1⟩ (muster .oesterreich) = some .ja := by decide +kernel
 
 /-- Familienangehörige: am Tag vor dem fünften Jahrestag `nein`, am Jahrestag `ja`, ohne Titel `offen`. -/
-example : personenkreis ⟨2026, 6, 30⟩ (.angehoeriger true ⟨2021, 7, 1⟩) = .nein ∧
-    personenkreis ⟨2026, 7, 1⟩ (.angehoeriger true ⟨2021, 7, 1⟩) = .ja ∧
-    personenkreis ⟨2026, 7, 1⟩ (.angehoeriger false ⟨2021, 7, 1⟩) = .offen := by decide +kernel
+example : personenkreis ⟨2026, 6, 30⟩ (.angehoeriger true ⟨2021, 7, 1⟩ .nein) = .nein ∧
+    personenkreis ⟨2026, 7, 1⟩ (.angehoeriger true ⟨2021, 7, 1⟩ .nein) = .ja ∧
+    personenkreis ⟨2026, 7, 1⟩ (.angehoeriger false ⟨2021, 7, 1⟩ .nein) = .offen ∧
+    personenkreis ⟨2026, 6, 30⟩ (.angehoeriger true ⟨2021, 7, 1⟩ .ja) = .ja ∧
+    personenkreis ⟨2026, 6, 30⟩ (.angehoeriger false ⟨2021, 7, 1⟩ .offen) = .offen := by decide +kernel
 
 /-- Unionsbürger ohne Arbeit: in den ersten drei Monaten und danach kein Anspruch, mit Arbeit nach den drei Monaten ja. -/
-example : personenkreis ⟨2026, 7, 1⟩ (.ewr false ⟨2026, 4, 1⟩ .ja .ja) = .nein ∧
-    personenkreis ⟨2026, 7, 2⟩ (.ewr false ⟨2026, 4, 1⟩ .ja .ja) = .nein ∧
-    personenkreis ⟨2026, 7, 1⟩ (.ewr true ⟨2026, 4, 1⟩ .ja .ja) = .offen ∧
-    personenkreis ⟨2026, 7, 2⟩ (.ewr true ⟨2026, 4, 1⟩ .ja .ja) = .ja ∧
-    personenkreis ⟨2026, 7, 2⟩ (.ewr true ⟨2026, 4, 1⟩ .ja .nein) = .offen ∧
-    personenkreis ⟨2026, 7, 2⟩ (.ewr true ⟨2026, 4, 1⟩ .nein .nein) = .nein ∧
-    personenkreis ⟨2031, 4, 1⟩ (.ewr false ⟨2026, 4, 1⟩ .ja .ja) = .offen := by decide +kernel
+example : personenkreis ⟨2026, 7, 1⟩ (.ewr .nein ⟨2026, 4, 1⟩ .ja .ja) = .nein ∧
+    personenkreis ⟨2026, 7, 2⟩ (.ewr .nein ⟨2026, 4, 1⟩ .ja .ja) = .nein ∧
+    personenkreis ⟨2026, 7, 1⟩ (.ewr .ja ⟨2026, 4, 1⟩ .ja .ja) = .offen ∧
+    personenkreis ⟨2026, 7, 2⟩ (.ewr .ja ⟨2026, 4, 1⟩ .ja .ja) = .ja ∧
+    personenkreis ⟨2026, 7, 2⟩ (.ewr .ja ⟨2026, 4, 1⟩ .ja .nein) = .offen ∧
+    personenkreis ⟨2026, 7, 2⟩ (.ewr .ja ⟨2026, 4, 1⟩ .nein .nein) = .nein ∧
+    personenkreis ⟨2031, 4, 1⟩ (.ewr .nein ⟨2026, 4, 1⟩ .ja .ja) = .offen ∧
+    personenkreis ⟨2026, 7, 1⟩ (.ewr .offen ⟨2026, 4, 1⟩ .ja .ja) = .offen ∧
+    personenkreis ⟨2026, 7, 2⟩ (.ewr .offen ⟨2026, 4, 1⟩ .ja .ja) = .offen ∧
+    personenkreis ⟨2026, 7, 2⟩ (.ewr .offen ⟨2026, 4, 1⟩ .nein .nein) = .nein ∧
+    personenkreis ⟨2031, 4, 2⟩ (.ewr .ja ⟨2026, 4, 1⟩ .nein .nein) = .offen := by decide +kernel
 
 /-- Alle übrigen Status: Asylberechtigte und Daueraufenthalt ja; Asylverfahren, subsidiärer Schutz und Besuch nein. -/
 example : personenkreis ⟨2026, 7, 1⟩ .asylberechtigt = .ja ∧ personenkreis ⟨2026, 7, 1⟩ .daueraufenthaltEU = .ja ∧

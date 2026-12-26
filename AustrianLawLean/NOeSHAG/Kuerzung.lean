@@ -46,14 +46,17 @@ Fassung vor 2026, der Kern (Kürzung nur bei schon gewährter Leistung) folgt au
 
 ## Befunde
 
-* Jede Kürzung dauert mindestens drei Monate, auch wenn die Weigerung nur einen Tag dauert (`nie_kuerzer_als_drei_monate`); mehr Wiederholungen
-  verkürzen sie nie (`mindestende_monoton`).
+* Ohne Maßnahme des AMS endet die Kürzung nach dem Modell nie vor der Mindestdauer, auch wenn die Weigerung nur einen Tag dauert
+  (`kuerzungsende_ist_mindestende_oder_weigerungsende`); jede weitere Verletzung verlängert die Mindestdauer nach Abs 1 um 28 Tage
+  (`mindestende_monoton`). Bei einer Maßnahme des AMS bleibt das Ende offen (`endeNachAms`).
+* Den vorherigen Zuspruch verlangen nur Abs 1 und 3 (‚nach Gewährung einer Leistung‘), nicht die Kürzung nach Abs 4.
 * Eine Sperre des AMS wird durch die Sozialhilfe nicht ausgeglichen, außer die Person ist nach § 9 Abs 7 vom Einsatz befreit
   (`ams_sperre_hebt_sozialhilfe_nie`).
 
 ## Nicht modelliert
 
-* Die Wertung, ob eine Weigerung oder eine Verletzung vorliegt, und die ausnahmsweise weitergehende Kürzung im Einzelfall (nur die Befugnis).
+* Die Wertung, ob eine Weigerung oder eine Verletzung vorliegt, und die Aufteilung zwischen Abs 1 Satz 4 und Abs 2.
+* @nicht-modelliert 20001239/p11/abs1/satz5: ausnahmsweise weitergehende Kürzung oder Einstellung, Befugnis im Einzelfall ohne Rechenregel.
 * @nicht-modelliert 20001239/p10/abs1: Pflicht zu Maßnahmen für Vermittelbarkeit; ihre Verletzung ist Eingabe (`Art.vermittelbarkeit`).
 * @nicht-modelliert 20001239/p10/abs2: Befugnis zum Angebot gemeinnütziger Hilfstätigkeiten; ihre Ablehnung geht als Verletzung in Abs 3 ein.
 
@@ -62,7 +65,7 @@ Fassung vor 2026, der Kern (Kürzung nur bei schon gewährter Leistung) folgt au
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 10, 11, 26 NÖ SAG (Kürzung 50 und 25 %, Mindestdauer, Wiedergewährung, AMS) | `nie_kuerzer_als_drei_monate`, `ams_sperre_hebt_sozialhilfe_nie`
+-- Modultabelle: §§ 10, 11, 26 NÖ SAG (Kürzung 50 und 25 %, Mindestdauer, Wiedergewährung, AMS) | `kuerzungsende_ist_mindestende_oder_weigerungsende`, `ams_sperre_hebt_sozialhilfe_nie`
 
 namespace AustrianLawLean.NOeSHAG.Kuerzung
 
@@ -87,11 +90,12 @@ def prozent : Art → Nat
   | .vermittelbarkeit => 50
   | .integration => 25
 
-/-- § 11 Abs 1 und 4: die gekürzte Leistung in Cent; `none` vor dem 6. Jänner 2026 oder ohne schon zugesprochene Leistung für die Zeit
-    (Ra 2022/10/0062: dann ist nicht zu kürzen, sondern über den Anspruch zu entscheiden). Gerundet wird nicht (Ergebnis als `Rat`).
+/-- § 11 Abs 1, 3 und 4: die gekürzte Leistung in Cent; `none` vor dem 6. Jänner 2026. Abs 1 und 3 verlangen eine Verletzung ‚nach Gewährung
+    einer Leistung‘: ohne schon zugesprochene Leistung für die Zeit `none` (Ra 2022/10/0062: dann ist über den Anspruch zu entscheiden). Abs 4
+    (§ 16c IntG) nennt diese Voraussetzung nicht. Gerundet wird nicht (Ergebnis als `Rat`).
     @key p11/abs1/satz1 -/
 def gekuerzt (tat : Datum) (leistungZugesprochen : Bool) (art : Art) (betrag : Nat) : Option Rat :=
-  if Datum.lt tat seit || !leistungZugesprochen then none
+  if Datum.lt tat seit || (art != .integration && !leistungZugesprochen) then none
   else some ((betrag : Rat) * ((100 - prozent art : Nat) : Rat) / 100)
 
 /-- § 11 Abs 1 Satz 2 und 3, Abs 4 Satz 2 und 3: erster Tag nach der Mindestdauer: drei Monate ab `beginn`, zuzüglich je weiterer
@@ -144,11 +148,6 @@ def endeNachAms (tat beginn : Datum) (amsTage : Nat) : Option (Datum × Datum) :
     let m := mindestende .arbeitskraft beginn 0
     some (if Datum.lt a m then (a, m) else (m, a))
 
-/-- § 11 Abs 1 Satz 5: Eine weitergehende Kürzung oder gänzliche Einstellung ist ausnahmsweise zulässig, insbesondere bei wiederholter
-    Verweigerung; die Wertung ‚besonderer Fall‘ entscheidet.
-    @key p11/abs1/satz5 -/
-def weitergehendZulaessig (besondererFall : Wertung) : Wertung := besondererFall
-
 /-- § 11 Abs 1a: Nach gänzlicher Einstellung wird erneut frühestens nach sechs Monaten gewährt, außer die Person weist nach, dass die Gründe
     beseitigt sind. Am Tag sechs Monate nach der Einstellung offen.
     @key p11/abs1a -/
@@ -160,7 +159,8 @@ def wiedergewaehrung (einstellung t : Datum) (gruendeBeseitigtNachgewiesen : Boo
     some (if Datum.lt g t then .ja else if Datum.lt t g then .nein else .offen)
 
 /-- § 11 Abs 2: Sozialhilfe neben einer Kürzung oder Einstellung des AMS: nur in dem Ausmaß, das ohne diese gebühren würde, also mit dem
-    ungekürzten AMS-Bezug als Einkommen; bei Umständen nach § 9 Abs 7 mit dem tatsächlichen.
+    ungekürzten AMS-Bezug als Einkommen; bei Umständen nach § 9 Abs 7 mit dem tatsächlichen. Das ist nur die Obergrenze des Abs 2: Daneben gilt die
+    Person nach § 9 Abs 6 Z 2 als nicht bereit (`Einsatz.bereit`) und ist nach Abs 1 Satz 4 zu kürzen (`endeNachAms`).
     @key p11/abs2 -/
 def beiAmsSperre (tat : Datum) (befreit : Bool) (richtsatz amsUngekuerzt amsGekuerzt : Nat) : Option Nat :=
   if Datum.lt tat seit then none
@@ -194,7 +194,8 @@ example : prozent .arbeitskraft = 50 ∧ prozent .vermittelbarkeit = 50 ∧ proz
 
 /-- 800 Euro: um 50 % auf 400 Euro, um 25 % auf 600 Euro; ein Cent bei ungeradem Betrag bleibt als halber Cent. -/
 example : gekuerzt ⟨2026, 2, 1⟩ true .arbeitskraft 80000 = some 40000 ∧ gekuerzt ⟨2026, 2, 1⟩ true .integration 80000 = some 60000 ∧
-    gekuerzt ⟨2026, 2, 1⟩ false .arbeitskraft 80000 = none ∧ gekuerzt ⟨2026, 1, 5⟩ true .arbeitskraft 80000 = none ∧
+    gekuerzt ⟨2026, 2, 1⟩ false .arbeitskraft 80000 = none ∧ gekuerzt ⟨2026, 2, 1⟩ false .vermittelbarkeit 80000 = none ∧
+    gekuerzt ⟨2026, 2, 1⟩ false .integration 80000 = some 60000 ∧ gekuerzt ⟨2026, 1, 5⟩ true .arbeitskraft 80000 = none ∧
     gekuerzt ⟨2026, 1, 6⟩ true .arbeitskraft 1 = some (1 / 2) := by decide +kernel
 
 /-- Beginn 1. März 2026: mindestens bis 1. Juni, mit einer weiteren Verletzung bis 29. Juni (Abs 1), bei § 16c IntG bis 1. Juli (Abs 4). -/
@@ -206,7 +207,7 @@ example : kuerzungsende .arbeitskraft ⟨2026, 2, 1⟩ ⟨2026, 3, 1⟩ ⟨2026,
     kuerzungsende .arbeitskraft ⟨2026, 1, 5⟩ ⟨2026, 3, 1⟩ ⟨2026, 9, 1⟩ 0 = none := by decide +kernel
 
 /-- **Befund:** Die Kürzung endet nie vor der Mindestdauer und nie vor dem Ende der Weigerung. -/
-theorem nie_kuerzer_als_drei_monate (art : Art) (tat beginn w : Datum) (n : Nat) (e : Datum)
+theorem kuerzungsende_ist_mindestende_oder_weigerungsende (art : Art) (tat beginn w : Datum) (n : Nat) (e : Datum)
     (h : kuerzungsende art tat beginn w n = some e) : e = mindestende art beginn n ∨ (e = w ∧ Datum.lt (mindestende art beginn n) w = true) := by
   unfold kuerzungsende at h
   split at h
@@ -217,7 +218,7 @@ theorem nie_kuerzer_als_drei_monate (art : Art) (tat beginn w : Datum) (n : Nat)
 
 example : (⟨2026, 6, 1⟩ : Datum) = mindestende .arbeitskraft ⟨2026, 3, 1⟩ 0 ∨ ((⟨2026, 6, 1⟩ : Datum) = ⟨2026, 3, 2⟩ ∧
     Datum.lt (mindestende .arbeitskraft ⟨2026, 3, 1⟩ 0) ⟨2026, 3, 2⟩ = true) :=
-  nie_kuerzer_als_drei_monate .arbeitskraft ⟨2026, 2, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ 0 ⟨2026, 6, 1⟩ (by decide +kernel)
+  kuerzungsende_ist_mindestende_oder_weigerungsende .arbeitskraft ⟨2026, 2, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ 0 ⟨2026, 6, 1⟩ (by decide +kernel)
 
 /-- **Befund:** Jede weitere Verletzung verlängert die Mindestdauer um genau 28 Tage (Abs 1). -/
 theorem mindestende_monoton (beginn : Datum) (n : Nat) :
@@ -243,8 +244,6 @@ theorem zwei_lesarten_nach_pause :
 example : endeNachAms ⟨2026, 2, 1⟩ ⟨2026, 3, 1⟩ 42 = some (⟨2026, 4, 12⟩, ⟨2026, 6, 1⟩) ∧
     endeNachAms ⟨2026, 2, 1⟩ ⟨2026, 3, 1⟩ 180 = some (⟨2026, 6, 1⟩, ⟨2026, 8, 28⟩) ∧
     endeNachAms ⟨2026, 1, 5⟩ ⟨2026, 3, 1⟩ 42 = none := by decide +kernel
-
-example : weitergehendZulaessig .ja = .ja ∧ weitergehendZulaessig .offen = .offen := by decide
 
 /-- Einstellung am 1. März 2026: am 31. August noch nicht, am 1. September offen, am 2. September möglich; mit Nachweis sofort. -/
 example : wiedergewaehrung ⟨2026, 3, 1⟩ ⟨2026, 8, 31⟩ false = some .nein ∧

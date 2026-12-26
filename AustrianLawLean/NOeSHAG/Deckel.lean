@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Niederösterreich: Die Begrenzung der Geldleistungen je Haushalt (§ 16 NÖ SAG)
@@ -29,8 +30,9 @@ Monatsweise), `--gericht Vfgh` (0). Kein Rechtssatz zur Deckelung selbst. Zum gl
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* Abs 4 lässt die 20 % je Person von der Kürzung aus; ob die so fehlende Kürzung auf die anderen umgelegt wird, sagt Abs 2 nicht. Das Modell
-  legt nichts um: Dann kann die Summe die Grenze übersteigen (`freibetrag_sprengt_deckel`).
+* Abs 4 lässt die 20 % je Person von der Kürzung aus; ob die so fehlende Kürzung auf die anderen Teile und Personen umgelegt wird (Abs 2 verlangt,
+  ‚dass ihre Summe‘ die Grenze ergibt), sagt der Text nicht. Greift die Untergrenze, rechnet `gekuerzt` nur, wenn die Eingabe `ohneUmlegung`
+  diese Lesart bejaht, sonst `none`; die Rechnung mit Umlegung ist nicht modelliert.
 * Übersteigen schon die nach § 9 Abs 7 ausgenommenen Personen allein die Grenze, regelt der Text nicht, was mit den übrigen geschieht
   (`none`).
 
@@ -38,8 +40,8 @@ Monatsweise), `--gericht Vfgh` (0). Kein Rechtssatz zur Deckelung selbst. Zum gl
 
 * Ohne die Untergrenze des Abs 4 erreicht die gekürzte Summe genau 175 %, die ausgenommenen Personen bleiben unberührt
   (`summe_nach_kuerzung`, `befreite_unberuehrt`).
-* Die Untergrenze wirkt je Person: Bei neun Volljährigen, die alle mindestens 20 % Lebensunterhalt bekommen, liegt die Summe schon wegen ihr über
-  175 % (`freibetrag_sprengt_deckel`).
+* Neun Volljährige mit je mindestens 20 % Lebensunterhalt liegen schon mit diesen Beträgen allein über 175 %, mit und ohne Umlegung
+  (`untergrenzen_sprengen_deckel`, `freibetrag_sprengt_deckel`).
 
 ## Nicht modelliert
 
@@ -48,11 +50,12 @@ Monatsweise), `--gericht Vfgh` (0). Kein Rechtssatz zur Deckelung selbst. Zum gl
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 16 NÖ SAG (Deckel 175 %, Ausnahmen, Untergrenze 20 %) | `summe_nach_kuerzung`, `freibetrag_sprengt_deckel`
+-- Modultabelle: § 16 NÖ SAG (Deckel 175 %, Ausnahmen, Untergrenze 20 %) | `summe_nach_kuerzung`, `untergrenzen_sprengen_deckel`
 
 namespace AustrianLawLean.NOeSHAG.Deckel
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Beginn der Fassung des § 16. -/
 def seit : Datum := ⟨2026, 1, 6⟩
@@ -96,13 +99,20 @@ def kuerzePerson (basis f : Rat) (p : Person) : Person :=
     lebensunterhalt := max (f * p.lebensunterhalt) (min p.lebensunterhalt (untergrenze basis))
     wohnen := f * p.wohnen }
 
-/-- § 16: der gekürzte Haushalt am Tag `t`. `none` vor dem 6. Jänner 2026 und wenn die ausgenommenen Personen allein über der Grenze liegen
-    (nicht geregelt).
+/-- § 16 Abs 4: Greift für die Person bei Faktor `f` die Untergrenze? -/
+def untergrenzeGreift (basis f : Rat) (p : Person) : Bool :=
+  !p.befreit && decide (f * p.lebensunterhalt < min p.lebensunterhalt (untergrenze basis))
+
+/-- § 16: der gekürzte Haushalt am Tag `t`. `none` vor dem 6. Jänner 2026, wenn die ausgenommenen Personen allein über der Grenze liegen
+    (nicht geregelt) und wenn die Untergrenze greift, ohne dass `ohneUmlegung` die Lesart bejaht, dass nichts umgelegt wird.
     @key p16 -/
-def gekuerzt (t : Datum) (basis : Rat) (haushalt : List Person) : Option (List Person) :=
+def gekuerzt (t : Datum) (basis : Rat) (haushalt : List Person) (ohneUmlegung : Wertung) : Option (List Person) :=
   if Datum.lt t seit then none
   else if grenze basis < summe (haushalt.filter (·.befreit)) then none
-  else some (haushalt.map (kuerzePerson basis (faktor basis haushalt)))
+  else
+    let f := faktor basis haushalt
+    if haushalt.any (untergrenzeGreift basis f) && ohneUmlegung != .ja then none
+    else some (haushalt.map (kuerzePerson basis f))
 
 /-! ## Sätze -/
 
@@ -144,9 +154,9 @@ example : summeMit (faktor 1000 drei) drei = grenze 1000 :=
 
 /-- Kein Kürzen unter der Grenze; ausgenommene bleiben unverändert. -/
 example : faktor 1000 [⟨600, 400, false⟩] = 1 ∧
-    gekuerzt ⟨2026, 2, 1⟩ 1000 [⟨600, 400, false⟩] = some [⟨600, 400, false⟩] ∧
-    gekuerzt ⟨2026, 1, 5⟩ 1000 [⟨600, 400, false⟩] = none ∧
-    gekuerzt ⟨2026, 2, 1⟩ 1000 [⟨1200, 800, true⟩] = none ∧
+    gekuerzt ⟨2026, 2, 1⟩ 1000 [⟨600, 400, false⟩] .offen = some [⟨600, 400, false⟩] ∧
+    gekuerzt ⟨2026, 1, 5⟩ 1000 [⟨600, 400, false⟩] .offen = none ∧
+    gekuerzt ⟨2026, 2, 1⟩ 1000 [⟨1200, 800, true⟩] .offen = none ∧
     (kuerzePerson 1000 (1 / 2) ⟨420, 280, true⟩).wohnen = 280 ∧
     (kuerzePerson 1000 (1 / 10) ⟨420, 280, false⟩).lebensunterhalt = 200 ∧
     (kuerzePerson 1000 (1 / 10) ⟨150, 100, false⟩).lebensunterhalt = 150 := by decide +kernel
@@ -154,9 +164,12 @@ example : faktor 1000 [⟨600, 400, false⟩] = 1 ∧
 /-- Neun Volljährige je 270 Euro Lebensunterhalt und 180 Euro Wohnen (45 %). -/
 private def neun : List Person := List.replicate 9 ⟨270, 180, false⟩
 
-/-- **Befund (§ 16 Abs 4):** Bei neun Volljährigen liegt die Summe nach der Kürzung über 175 %, weil jede und jeder mindestens 20 % Lebensunterhalt
-    behält. -/
+/-- **Befund (§ 16 Abs 4):** Neun Untergrenzen allein übersteigen 175 %; keine Umlegung kann das ändern. -/
+theorem untergrenzen_sprengen_deckel : grenze 1000 < 9 * untergrenze 1000 := by decide +kernel
+
+/-- Greift die Untergrenze, hängt das Ergebnis an der Lesart zur Umlegung; ohne Umlegung liegt die Summe bei 2 500. -/
 theorem freibetrag_sprengt_deckel :
-    (gekuerzt ⟨2026, 2, 1⟩ 1000 neun).map summe = some 2500 ∧ grenze 1000 < 2500 := by decide +kernel
+    (gekuerzt ⟨2026, 2, 1⟩ 1000 neun .ja).map summe = some 2500 ∧ gekuerzt ⟨2026, 2, 1⟩ 1000 neun .offen = none ∧
+      gekuerzt ⟨2026, 2, 1⟩ 1000 neun .nein = none := by decide +kernel
 
 end AustrianLawLean.NOeSHAG.Deckel
