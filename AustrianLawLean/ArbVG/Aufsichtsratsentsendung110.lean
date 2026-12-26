@@ -39,19 +39,23 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 26. Dezember 2026 (Justiz, Abfrage `ArbVG §110`); Rechtssätze zu anderen Sachverhalten (Abschlussprüfer, Fonds) nicht
-übernommen.
+übernommen. VfGH (Rechtssätze, `ArbVG §110`) drei Treffer: G215/01 (ein Landesgesetz zum Entsendungsrecht, siehe
+`ArbVG.Organzustaendigkeit113`), G447/2016 (zu § 133 Abs 6) und B313/80 (zu § 110 Abs 2 und § 157); die beiden letzten nicht
+gelesen.
 
 * **RS0121278** (`ECLI:AT:OGH0002:2006:RS0121278`, 9ObA130/05s; 2006-09-27): »Wird für eine GmbH ohne gesetzliche Verpflichtung ein Aufsichtsrat bestellt, sind dennoch die zwingenden gesetzlichen Bestimmungen zu beachten, zu denen auch § 110 ArbVG über die Entsendung von Arbeitnehmervertretern zählt.« Trägt `rechtsformErfasst` (die GmbH mit Aufsichtsrat gleich welchen Grundes).
 * **RS0102111** (`ECLI:AT:OGH0002:1996:RS0102111`, 2Ob556/95; 1996-05-30): »Ein in der Satzung - und gleichlautend in der Geschäftsordnung des Aufsichtsrates - vorgesehenes Dirimierungsrecht "bei Stimmengleichheit entscheidet die Stimme des Leiters der Sitzung" bewirkt auch bei der Feststellung des Zustimmungsgrades der Aktionärsvertreter im Sinne des § 110 Abs 3 Satz 4 ArbVG die Mehrheit« Trägt den Fall mit Stichentscheid in `kapitalMehrheit`.
 
 ## Spannungen
 
-### Zwei Geschlechterquoten für börsennotierte Unternehmen
-**Art:** Widerspruch zwischen Absätzen
-§ 110 Abs 2a verlangt für börsennotierte Unternehmen 40 Prozent, der folgende Abs 2b nennt weiterhin börsennotierte Unternehmen
-und solche mit dauernd mehr als 1 000 Arbeitnehmern mit 30 Prozent. Der RIS-Vermerk sagt, die vorgesehene Änderung des Abs 2b
-auf nicht börsennotierte Unternehmen konnte nicht durchgeführt werden. Gerechnet werden beide Schwellen nebeneinander (die
-strengere gilt, Lesart `quoteMindest`).
+### Redaktionsfehler bei der Geschlechterquote börsennotierter Unternehmen
+**Art:** Novelle
+Art 3 Z 3 BGBl. I Nr. 25/2026 ersetzt im nunmehrigen § 110 Abs 2b die Wortfolge ‚In börsennotierten Unternnehmen sowie in
+Unternehmen‘ durch ‚In nicht börsennotierten Unternehmen‘ (authentischer Text, abgerufen am 26. Dezember 2026). Gewollt waren
+also die 30 Prozent nur für nicht börsennotierte Unternehmen. Die Anordnung konnte laut RIS-Vermerk nicht durchgeführt werden,
+wohl weil der alte Text ‚börsenotierten Unternehmen‘ lautet (Folgerung). Gerechnet wird der Wortlaut mit beiden Schwellen
+(`ArbVG.Aufsichtsratsentsendung110.quoteMindest`); am Ergebnis ändert das nichts, weil die 40-Prozent-Zahl bis 100 Vertreter nie
+unter der 30-Prozent-Zahl liegt (`ArbVG.Aufsichtsratsentsendung110.arbvg_quote_vierzig_genuegt`).
 
 ### Wortlaut der 40-Prozent-Vorgabe
 **Art:** unklarer Wortlaut
@@ -63,6 +67,8 @@ trifft wörtlich auf alle zu. Das Modell liest ‚jedes der beiden Geschlechter 
 * **Zahl der Vertreter (`arbvg_entsendung_zahl`):** Je zwei Kapitalvertreter ein Arbeitnehmervertreter, bei ungerader Zahl einer mehr.
 * **Konzernschwelle (`arbvg_konzern_teilnahme_grenzen`):** Die Teilnahme am Konzernaufsichtsrat setzt voraus, dass das herrschende
   Unternehmen höchstens halb so viele Beschäftigte hat wie die beherrschten zusammen.
+* **Ältere Organe ohne Quote (`arbvg_quote_alte_organe`):** Bei Organen, die vor 2018 gewählt wurden, gilt für Entsendungen bis
+  Ende 2026 kein Mindestanteil.
 
 **Annahmen:** Das Verhältnis, nach dem Nominierungsrechte und Sitze auf Gruppen verteilt werden, nennt § 110 nicht als
 Rundungsverfahren; hier nach d’Hondt (Lesart). Die Verteilung zwischen herrschendem Unternehmen und beherrschten nach Abs 6 wird
@@ -74,24 +80,14 @@ Anteil h zu c lesen). ‚Dauernd‘ ist Eingabe.
 * @nicht-modelliert p110/abs2/satz3: Listenkoppelung ist zulässig; Erlaubnis.
 * @nicht-modelliert p110/abs2/satz4: angemessene Vertretung der Arbeiter und Angestellten ‚soll‘ bedacht werden; Ordnungsgebot.
 * @nicht-modelliert p110/abs2/satz5: Bindung an die Nominierungsvorschläge; in `nominierungsRecht` mitgedacht, ohne Rechenfolge.
-* @nicht-modelliert p110/abs2a/satz6: Nachnominierung jederzeit, Rundung und einvernehmliches Verfahren; die Rundung rechnet `quoteAlt`, die Nachnominierung ist Erlaubnis, das Verfahren des Abs 2e Organisation.
+* @nicht-modelliert p110/abs2a/satz6: Nachnominierung jederzeit, Rundung und einvernehmliches Verfahren; die Rundung rechnet `gerundet30`, die Nachnominierung ist Erlaubnis, das Verfahren des Abs 2e Organisation.
 * @nicht-modelliert p110/abs3/satz1: Ehrenamt und Barauslagenersatz; keine Rechenregel.
 * @nicht-modelliert p110/abs3/satz2: Ausschluss von Bestimmungen des Aktiengesetzes für die Arbeitnehmervertreter; Verweisung.
 * @nicht-modelliert p110/abs3/satz3: Berichtsverlangen zweier Arbeitnehmervertreter; Minderheitsrecht ohne Voraussetzung.
 * @nicht-modelliert p110/abs3/satz6: gleiche Rechte und Pflichten; Gleichstellung ohne Rechenfolge.
 * @nicht-modelliert p110/abs3/satz8: Abberufung und Neuentsendung bei Änderung der Mitgliederzahl; die Zahl rechnet `anzahlVertreter`.
 * @nicht-modelliert p110/abs5/satz1: Einleitungssatz zur Aufzählung der Rechtsformen.
-* @nicht-modelliert p110/abs5/z1: GmbH; in `rechtsformErfasst`.
-* @nicht-modelliert p110/abs5/z2: Versicherungsverein auf Gegenseitigkeit; in `rechtsformErfasst`.
-* @nicht-modelliert p110/abs5/z3: Österreichische Postsparkasse; in `rechtsformErfasst` (Institution nicht mehr unter diesem Namen, Rechtsstand des Wortlauts).
-* @nicht-modelliert p110/abs5/z5: Sparkassen; in `rechtsformErfasst`.
 * @nicht-modelliert p110/abs6/satz1: Einleitung zur Konzernentsendung; die Voraussetzungen rechnet `konzernTeilnahme`.
-* @nicht-modelliert p110/abs6/z1: Aktiengesellschaften als Beteiligte; in der Eingabe `beherrschtErfasst`.
-* @nicht-modelliert p110/abs6/z2: aufsichtsratspflichtige GmbH; in `beherrschtErfasst`.
-* @nicht-modelliert p110/abs6/z3: GmbH nach § 29 Abs 2 Z 1 GmbHG; in `beherrschtErfasst`.
-* @nicht-modelliert p110/abs6/z4: aufsichtsratspflichtige Genossenschaften; in `beherrschtErfasst`.
-* @nicht-modelliert p110/abs6/z5: Europäische Gesellschaften; in `beherrschtErfasst`.
-* @nicht-modelliert p110/abs6/z6: Europäische Genossenschaften; in `beherrschtErfasst`.
 * @nicht-modelliert p110/abs6/s1/satz4: Wahlverfahren der übrigen Vertreter durch die Betriebsräte der Töchter (Verweise auf das Wahlrecht).
 * @nicht-modelliert p110/abs6a/satz2: Wahl durch die Betriebsräte der Töchter nach Abs 6; Verweisung.
 * @nicht-modelliert p110/abs6b/satz3: Vorschlag der übrigen Vertreter durch die Konzernvertretungsmitglieder der Töchter.
@@ -105,7 +101,7 @@ Anteil h zu c lesen). ‚Dauernd‘ ist Eingabe.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 110 ArbVG, OGH RS0121278, RS0102111 | `arbvg_entsendung_zahl`, `arbvg_quote_neu_beispiele`, `arbvg_konzern_teilnahme_grenzen`, `arbvg_vorstand_doppelte_mehrheit`
+-- Modultabelle: § 110 ArbVG, OGH RS0121278, RS0102111 | `arbvg_entsendung_zahl`, `arbvg_quote_neu_beispiele`, `arbvg_konzern_teilnahme_grenzen`, `arbvg_vorstand_doppelte_mehrheit`, `arbvg_quote_alte_organe`
 
 namespace AustrianLawLean.ArbVG.Aufsichtsratsentsendung110
 
@@ -131,8 +127,12 @@ inductive Rechtsform where
   | sonstige
 
 /-- **§ 110 Abs 1 und 5:** Gilt die Vertretung im Aufsichtsrat? AG, GmbH (auch mit freiwilligem Aufsichtsrat, RS0121278),
-    VVaG, Postsparkasse, Genossenschaften mit mindestens 40 dauernd Beschäftigten und Sparkassen.
-    @key 10008329/p110/abs5/z4 -/
+    VVaG, Postsparkasse (Rechtsstand des Wortlauts), Genossenschaften mit mindestens 40 dauernd Beschäftigten und Sparkassen.
+    @key 10008329/p110/abs5/z1
+    @key 10008329/p110/abs5/z2
+    @key 10008329/p110/abs5/z3
+    @key 10008329/p110/abs5/z4
+    @key 10008329/p110/abs5/z5 -/
 def rechtsformErfasst : Rechtsform → Bool
   | .ag | .gmbh | .vvag | .postsparkasse | .sparkasse => true
   | .genossenschaft n => 40 ≤ n
@@ -145,9 +145,12 @@ inductive Entsender where
   /-- Betriebsrat, wenn nur ein Betrieb besteht. -/
   | betriebsrat
 
-/-- **§ 110 Abs 1 Satz 1:** entsendendes Organ.
-    @key 10008329/p110/abs1/satz1 -/
+/-- **§ 110 Abs 1 Satz 1:** entsendendes Organ. -/
 def entsendendesOrgan (nurEinBetrieb : Bool) : Entsender := if nurEinBetrieb then .betriebsrat else .zentralbetriebsrat
+
+/-- **§ 110 Abs 1 Satz 1:** Entsendbar ist nur ein Betriebsratsmitglied mit aktivem Wahlrecht zum Betriebsrat.
+    @key 10008329/p110/abs1/satz1 -/
+def entsendbar (betriebsratsmitglied aktivWahlberechtigt : Bool) : Bool := betriebsratsmitglied && aktivWahlberechtigt
 
 /-- **§ 110 Abs 1:** Zahl der Arbeitnehmervertreter: je zwei Kapitalvertreter einer, bei ungerader Zahl ein weiterer.
     @key 10008329/p110/abs1/satz2 -/
@@ -194,15 +197,17 @@ def anzahl40 (vertreter : Nat) : Nat :=
 /-- Entsendungen ab diesem Tag unterliegen der neuen Fassung (§ 272 Abs 42). -/
 def neueFassung (entsendung : Datum) : Bool := Datum.lt ⟨2026, 12, 31⟩ entsendung
 
-/-- **§ 110 Abs 2a ff:** Mindestzahl je Geschlecht. Alte Fassung: 30 Prozent (gerundet) unter den Voraussetzungen; neue Fassung: die
-    strengere von 40 Prozent (börsennotiert) und 30 Prozent (Abs 2b).
+/-- **§ 110 Abs 2a ff:** Mindestzahl je Geschlecht. Alte Fassung (bis 31. Dezember 2026): 30 Prozent (gerundet) unter den
+    Voraussetzungen, aber nur bei Organen, deren Wahl (`wahlOrgan`) nach dem 31. Dezember 2017 erfolgte (§ 272 Abs 32). Neue
+    Fassung: die strengere von 40 Prozent (börsennotiert) und 30 Prozent (Abs 2b).
     @key 10008329/p110/abs2a/satz4
     @key 10008329/p110/abs2a/satz5 -/
-def quoteMindest (entsendung : Datum) (u : Unternehmen) (vertreter : Nat) : Nat :=
+def quoteMindest (entsendung wahlOrgan : Datum) (u : Unternehmen) (vertreter : Nat) : Nat :=
   let dreissig := if quote30Anwendbar u vertreter then gerundet30 vertreter else 0
   if neueFassung entsendung then
     Nat.max dreissig (if u.boersennotiert then anzahl40 vertreter else 0)
-  else dreissig
+  else if Datum.lt ⟨2017, 12, 31⟩ wahlOrgan then dreissig
+  else 0
 
 /-- **§ 110 Abs 2c:** Ein Sitz, dessen Besetzung die Quote verfehlen ließe, bleibt unbesetzt, außer die Gesamtbetrachtung nach
     § 86 Abs 9 AktG ist erfüllt.
@@ -212,16 +217,17 @@ def sitzBleibtFrei (wahrtQuote gesamtbetrachtungErfuellt : Bool) : Bool := !wahr
 /-! ## Mehrheiten, Ende, Ausschüsse -/
 
 /-- **§ 110 Abs 3 Satz 4 und 5 mit RS0102111:** Mehrheit der bestellten Kapitalvertreter; bei Stimmengleichheit mit Dirimierungsrecht
-    des Vorsitzenden aus dem Kreis der Kapitalvertreter.
+    des Vorsitzenden aus dem Kreis der Kapitalvertreter. Mehr Ja-Stimmen als Kapitalvertreter: `none` (unmögliche Eingabe).
     @key 10008329/p110/abs3/satz4 -/
-def kapitalMehrheit (ja kapitalvertreter : Nat) (vorsitzDirimiertDafuer : Bool) : Bool :=
-  kapitalvertreter < 2 * ja || (2 * ja == kapitalvertreter && vorsitzDirimiertDafuer)
+def kapitalMehrheit (ja kapitalvertreter : Nat) (vorsitzDirimiertDafuer : Bool) : Option Bool :=
+  if kapitalvertreter < ja then none
+  else some (kapitalvertreter < 2 * ja || (2 * ja == kapitalvertreter && vorsitzDirimiertDafuer))
 
 /-- **§ 110 Abs 3 Satz 4, 5:** Bestellung und Abberufung des Vorstandes, Wahl des Vorsitzenden und ersten Stellvertreters: doppelte
     Mehrheit.
     @key 10008329/p110/abs3/satz5 -/
-def beschlussWirksam (allgemeineMehrheit : Bool) (ja kapitalvertreter : Nat) (dirimiert : Bool) : Bool :=
-  allgemeineMehrheit && kapitalMehrheit ja kapitalvertreter dirimiert
+def beschlussWirksam (allgemeineMehrheit : Bool) (ja kapitalvertreter : Nat) (dirimiert : Bool) : Option Bool :=
+  (kapitalMehrheit ja kapitalvertreter dirimiert).map (allgemeineMehrheit && ·)
 
 /-- **§ 110 Abs 3 Satz 7:** Ende der Mitgliedschaft.
     @key 10008329/p110/abs3/satz7 -/
@@ -235,6 +241,40 @@ def ausschussVertreter (kapitalImAusschuss : Nat) (vorstandsbeziehungen : Bool) 
 
 /-! ## Konzern -/
 
+/-- Art eines beherrschten Unternehmens (§ 110 Abs 6 Z 1 bis 6). -/
+inductive BeherrschtArt where
+  /-- Aktiengesellschaft (Z 1). -/
+  | aktiengesellschaft
+  /-- Aufsichtsratspflichtige GmbH (Z 2). -/
+  | gmbhAufsichtsratspflichtig
+  /-- GmbH nach § 29 Abs 2 Z 1 GmbHG (Z 3). -/
+  | gmbh29
+  /-- Aufsichtsratspflichtige Genossenschaft (Z 4). -/
+  | genossenschaftAufsichtsratspflichtig
+  /-- Europäische Gesellschaft (Z 5). -/
+  | europaeischeGesellschaft
+  /-- Europäische Genossenschaft (Z 6). -/
+  | europaeischeGenossenschaft
+  /-- Keine der Z 1 bis 6. -/
+  | andere
+
+/-- **§ 110 Abs 6 Z 1 bis 6:** Zählt ein beherrschtes Unternehmen dieser Art?
+    @key 10008329/p110/abs6/z1
+    @key 10008329/p110/abs6/z2
+    @key 10008329/p110/abs6/z3
+    @key 10008329/p110/abs6/z4
+    @key 10008329/p110/abs6/z5
+    @key 10008329/p110/abs6/z6 -/
+def beherrschteArtErfasst : BeherrschtArt → Bool
+  | .andere => false
+  | _ => true
+
+/-- **§ 110 Abs 6 Schlussteil („(Z 1 bis 4)“):** Nehmen die Betriebsräte eines beherrschten Unternehmens dieser Art teil? Nur die
+    der Z 1 bis 4. -/
+def toechterBetriebsraeteNehmenTeil : BeherrschtArt → Bool
+  | .aktiengesellschaft | .gmbhAufsichtsratspflichtig | .gmbh29 | .genossenschaftAufsichtsratspflichtig => true
+  | _ => false
+
 /-- Verhältnis des herrschenden zu den beherrschten Unternehmen. -/
 structure Konzernlage where
   /-- Einheitliche Leitung nach § 15 Abs 1 AktG. -/
@@ -247,25 +287,41 @@ structure Konzernlage where
   beherrschte : Nat
   /-- Bank oder Versicherung. -/
   bankOderVersicherung : Bool
-  /-- Die beherrschten Unternehmen sind von der Art der Z 1 bis 4. -/
+  /-- Die beherrschten Unternehmen sind von der Art der Z 1 bis 6 (`beherrschteArtErfasst`). -/
   beherrschtErfasst : Bool
+  /-- Rechtsform des herrschenden Unternehmens. -/
+  herrschendeForm : Rechtsform
+  /-- Im herrschenden Unternehmen ist kein Betriebsrat zu errichten. -/
+  herrschendOhneBetriebsrat : Bool
+  /-- Die Tätigkeit des herrschenden Unternehmens beschränkt sich auf die Verwaltung der Anteile. -/
+  nurBeteiligungsverwaltung : Bool
 
-/-- **§ 110 Abs 6:** Konzernentsendung: Leitung oder unmittelbare Mehrheit, herrschende höchstens halb so groß, keine Bank oder
-    Versicherung.
+/-- Die Rechtsformen, in deren Aufsichtsrat nach Abs 6 entsandt wird. -/
+def herrschendeFormErfasst : Rechtsform → Bool
+  | .ag | .gmbh | .genossenschaft _ => true
+  | _ => false
+
+/-- **§ 110 Abs 6 und 6a:** Konzernentsendung: Aktiengesellschaft, GmbH oder Genossenschaft, Leitung oder unmittelbare Mehrheit,
+    herrschende höchstens halb so groß, keine Bank oder Versicherung. Ohne Betriebsrat im herrschenden Unternehmen nur, wenn
+    dieses mehr tut als Anteile zu verwalten (Abs 6a).
     @key 10008329/p110/abs6/s1/satz1
-    @key 10008329/p110/abs6/s1/satz5 -/
+    @key 10008329/p110/abs6/s1/satz5
+    @key 10008329/p110/abs6a/satz1 -/
 def konzernTeilnahme (l : Konzernlage) : Wertung :=
-  und (ofBool (2 * l.herrschend ≤ l.beherrschte && !l.bankOderVersicherung && l.beherrschtErfasst))
+  und (ofBool (herrschendeFormErfasst l.herrschendeForm && 2 * l.herrschend ≤ l.beherrschte && !l.bankOderVersicherung &&
+      l.beherrschtErfasst && (!l.herrschendOhneBetriebsrat || !l.nurBeteiligungsverwaltung)))
     (oder l.einheitlicheLeitung (ofBool l.unmittelbarMehrheit))
 
-/-- **§ 110 Abs 6 Satz 2, 3 und 6a:** Vertreter des herrschenden Unternehmens: Anteil nach d’Hondt (Lesart), mindestens einer;
-    bei reiner Beteiligungsverwaltung keine Mindestzahl, sondern nur der Anteil.
+/-- **§ 110 Abs 6 Satz 2 und 3:** Vertreter, die der Betriebsrat des herrschenden Unternehmens entsendet: Anteil nach d’Hondt
+    (Lesart), mindestens einer; bei reiner Beteiligungsverwaltung keine Mindestzahl, sondern nur der Anteil. Ohne Betriebsrat
+    dort keine (Abs 6a Satz 2: dann wählen die Betriebsräte der Töchter).
     @key 10008329/p110/abs6/s1/satz2
-    @key 10008329/p110/abs6/s1/satz3
-    @key 10008329/p110/abs6a/satz1 -/
-def vertreterHerrschend (l : Konzernlage) (vertreter : Nat) (nurBeteiligungsverwaltung : Bool) : Nat :=
-  let anteil := (dhondtListe 2 vertreter (fun i => if i = 0 then l.herrschend else l.beherrschte)).headD 0
-  if nurBeteiligungsverwaltung then anteil else Nat.max 1 anteil
+    @key 10008329/p110/abs6/s1/satz3 -/
+def vertreterHerrschend (l : Konzernlage) (vertreter : Nat) : Nat :=
+  if l.herrschendOhneBetriebsrat then 0
+  else
+    let anteil := (dhondtListe 2 vertreter (fun i => if i = 0 then l.herrschend else l.beherrschte)).headD 0
+    if l.nurBeteiligungsverwaltung then anteil else Nat.max 1 anteil
 
 /-- Wer im Konzern entsendet. -/
 inductive KonzernEntsender where
@@ -303,10 +359,22 @@ theorem arbvg_quote_neu_beispiele :
     Börsennotierung; 30 Prozent nur ab drei Vertretern, 1 001 Beschäftigten oder Börsennotierung und 20 Prozent Minderheit. -/
 theorem arbvg_quote_uebergang :
     neueFassung ⟨2026, 12, 31⟩ = false ∧ neueFassung ⟨2027, 1, 1⟩ = true ∧
-    quoteMindest ⟨2026, 12, 31⟩ ⟨true, 500, 30⟩ 5 = 2 ∧ quoteMindest ⟨2027, 1, 1⟩ ⟨true, 500, 30⟩ 5 = 2 ∧
-    quoteMindest ⟨2026, 12, 31⟩ ⟨true, 500, 30⟩ 7 = 2 ∧ quoteMindest ⟨2027, 1, 1⟩ ⟨true, 500, 30⟩ 7 = 3 ∧
-    quoteMindest ⟨2027, 1, 1⟩ ⟨false, 1000, 30⟩ 5 = 0 ∧ quoteMindest ⟨2027, 1, 1⟩ ⟨false, 1001, 30⟩ 5 = 2 ∧
-    quoteMindest ⟨2027, 1, 1⟩ ⟨false, 1001, 19⟩ 5 = 0 ∧ quote30Anwendbar ⟨false, 1001, 30⟩ 2 = false := by decide +kernel
+    quoteMindest ⟨2026, 12, 31⟩ ⟨2024, 1, 1⟩ ⟨true, 500, 30⟩ 5 = 2 ∧ quoteMindest ⟨2027, 1, 1⟩ ⟨2024, 1, 1⟩ ⟨true, 500, 30⟩ 5 = 2 ∧
+    quoteMindest ⟨2026, 12, 31⟩ ⟨2024, 1, 1⟩ ⟨true, 500, 30⟩ 7 = 2 ∧ quoteMindest ⟨2027, 1, 1⟩ ⟨2024, 1, 1⟩ ⟨true, 500, 30⟩ 7 = 3 ∧
+    quoteMindest ⟨2027, 1, 1⟩ ⟨2024, 1, 1⟩ ⟨false, 1000, 30⟩ 5 = 0 ∧ quoteMindest ⟨2027, 1, 1⟩ ⟨2024, 1, 1⟩ ⟨false, 1001, 30⟩ 5 = 2 ∧
+    quoteMindest ⟨2027, 1, 1⟩ ⟨2024, 1, 1⟩ ⟨false, 1001, 19⟩ 5 = 0 ∧ quote30Anwendbar ⟨false, 1001, 30⟩ 2 = false := by decide +kernel
+
+/-- **Satz (§ 272 Abs 32):** Organ 2014 gewählt: 2015 und 2026 kein Mindestanteil; Wahl am 31. Dezember 2017 zählt noch nicht,
+    am 1. Jänner 2018 schon. -/
+theorem arbvg_quote_alte_organe :
+    quoteMindest ⟨2015, 1, 1⟩ ⟨2014, 1, 1⟩ ⟨true, 500, 30⟩ 5 = 0 ∧ quoteMindest ⟨2026, 12, 31⟩ ⟨2014, 1, 1⟩ ⟨true, 500, 30⟩ 5 = 0 ∧
+    quoteMindest ⟨2018, 6, 1⟩ ⟨2017, 12, 31⟩ ⟨true, 500, 30⟩ 5 = 0 ∧ quoteMindest ⟨2018, 6, 1⟩ ⟨2018, 1, 1⟩ ⟨true, 500, 30⟩ 5 = 2 := by
+  decide +kernel
+
+/-- **Satz (§ 110 Abs 2a, 2b):** Bis 100 Arbeitnehmervertreter liegt die 40-Prozent-Zahl ab drei Vertretern nie unter der
+    30-Prozent-Zahl. -/
+theorem arbvg_quote_vierzig_genuegt :
+    (List.range 101).all (fun n => decide (n < 3) || decide (gerundet30 n ≤ anzahl40 n)) = true := by decide +kernel
 
 /-- **Satz (§ 110 Abs 2c):** Sitz bleibt frei, außer die Gesamtbetrachtung deckt die Quote. -/
 theorem arbvg_quote_sitz :
@@ -314,24 +382,49 @@ theorem arbvg_quote_sitz :
 
 /-- **Satz (§ 110 Abs 3):** Drei von sechs Kapitalvertretern genügen nur mit Stichentscheid; ohne allgemeine Mehrheit nichts. -/
 theorem arbvg_vorstand_doppelte_mehrheit :
-    beschlussWirksam true 4 6 false = true ∧ beschlussWirksam true 3 6 false = false ∧ beschlussWirksam true 3 6 true = true ∧
-    beschlussWirksam false 6 6 false = false ∧ mandatEndet false true = true := by decide
+    beschlussWirksam true 4 6 false = some true ∧ beschlussWirksam true 3 6 false = some false ∧
+    beschlussWirksam true 3 6 true = some true ∧ beschlussWirksam false 6 6 false = some false ∧
+    beschlussWirksam true 7 6 false = none ∧ mandatEndet false true = true := by decide
+
+/-- **Satz (§ 110 Abs 1 Satz 1):** Nur Betriebsratsmitglieder mit aktivem Wahlrecht. -/
+theorem arbvg_entsendbar :
+    entsendbar true true = true ∧ entsendbar false true = false ∧ entsendbar true false = false := by decide
 
 /-- **Satz (§ 110 Abs 4):** Ausschüsse nach demselben Verhältnis, Vorstandsbeziehungen ausgenommen. -/
 theorem arbvg_ausschuss_faelle : ausschussVertreter 3 false = 2 ∧ ausschussVertreter 3 true = 0 := by decide
 
-/-- **Satz (§ 110 Abs 6):** Genau halb so viele genügt, einer mehr nicht; Banken nie; offene Leitung ohne Mehrheit offen. -/
-theorem arbvg_konzern_teilnahme_grenzen :
-    konzernTeilnahme ⟨offen, true, 100, 200, false, true⟩ = ja ∧ konzernTeilnahme ⟨offen, true, 101, 200, false, true⟩ = nein ∧
-    konzernTeilnahme ⟨offen, false, 100, 200, false, true⟩ = offen ∧ konzernTeilnahme ⟨ja, false, 100, 200, false, true⟩ = ja ∧
-    konzernTeilnahme ⟨offen, true, 100, 200, true, true⟩ = nein := by decide
+private def konzernBeispiel : Konzernlage := ⟨offen, true, 100, 200, false, true, .ag, false, false⟩
 
-/-- **Satz (§ 110 Abs 6, 6b):** Kleine Mutter erhält mindestens einen Sitz, außer bei reiner Beteiligungsverwaltung; mit
-    Konzernvertretung entsendet diese. -/
+/-- **Satz (§ 110 Abs 6, 6a):** Genau halb so viele genügt, einer mehr nicht; Banken nie; offene Leitung ohne Mehrheit offen;
+    Verein als herrschendes Unternehmen nicht; ohne Betriebsrat nur, wenn es mehr als Anteile verwaltet. -/
+theorem arbvg_konzern_teilnahme_grenzen :
+    konzernTeilnahme konzernBeispiel = ja ∧ konzernTeilnahme { konzernBeispiel with herrschend := 101 } = nein ∧
+    konzernTeilnahme { konzernBeispiel with unmittelbarMehrheit := false } = offen ∧
+    konzernTeilnahme { konzernBeispiel with einheitlicheLeitung := ja, unmittelbarMehrheit := false } = ja ∧
+    konzernTeilnahme { konzernBeispiel with bankOderVersicherung := true } = nein ∧
+    konzernTeilnahme { konzernBeispiel with herrschendeForm := .sonstige } = nein ∧
+    konzernTeilnahme { konzernBeispiel with herrschendeForm := .gmbh } = ja ∧
+    konzernTeilnahme { konzernBeispiel with herrschendOhneBetriebsrat := true } = ja ∧
+    konzernTeilnahme { konzernBeispiel with nurBeteiligungsverwaltung := true } = ja ∧
+    konzernTeilnahme { konzernBeispiel with herrschendOhneBetriebsrat := true, nurBeteiligungsverwaltung := true } = nein := by
+  decide
+
+/-- **Satz (§ 110 Abs 6):** Eine Mutter, die nur eine Europäische Gesellschaft beherrscht, ist erfasst, deren Betriebsräte nehmen
+    aber nicht teil. -/
+theorem arbvg_konzern_europaeisch :
+    beherrschteArtErfasst .europaeischeGesellschaft = true ∧ toechterBetriebsraeteNehmenTeil .europaeischeGesellschaft = false ∧
+    beherrschteArtErfasst .europaeischeGenossenschaft = true ∧ toechterBetriebsraeteNehmenTeil .europaeischeGenossenschaft = false ∧
+    toechterBetriebsraeteNehmenTeil .gmbh29 = true ∧ toechterBetriebsraeteNehmenTeil .genossenschaftAufsichtsratspflichtig = true ∧
+    toechterBetriebsraeteNehmenTeil .aktiengesellschaft = true ∧ toechterBetriebsraeteNehmenTeil .gmbhAufsichtsratspflichtig = true ∧
+    beherrschteArtErfasst .andere = false ∧ toechterBetriebsraeteNehmenTeil .andere = false := by decide
+
+/-- **Satz (§ 110 Abs 6, 6b):** Kleine Mutter erhält mindestens einen Sitz, außer bei reiner Beteiligungsverwaltung; ohne
+    Betriebsrat keinen; mit Konzernvertretung entsendet diese. -/
 theorem arbvg_konzern_sitze :
-    vertreterHerrschend ⟨ja, true, 10, 1000, false, true⟩ 4 false = 1 ∧
-    vertreterHerrschend ⟨ja, true, 10, 1000, false, true⟩ 4 true = 0 ∧
-    vertreterHerrschend ⟨ja, true, 100, 200, false, true⟩ 6 false = 2 ∧
+    vertreterHerrschend { konzernBeispiel with herrschend := 10, beherrschte := 1000 } 4 = 1 ∧
+    vertreterHerrschend { konzernBeispiel with herrschend := 10, beherrschte := 1000, nurBeteiligungsverwaltung := true } 4 = 0 ∧
+    vertreterHerrschend konzernBeispiel 6 = 2 ∧
+    vertreterHerrschend { konzernBeispiel with herrschendOhneBetriebsrat := true } 6 = 0 ∧
     konzernEntsender true = .konzernvertretung ∧ konzernEntsender false = .zbrUndToechter := by decide +kernel
 
 /-- **Satz (§ 110 Abs 1, 5):** Alle genannten Rechtsformen sind erfasst. -/
@@ -350,5 +443,12 @@ theorem arbvg_quote_grenzen :
 theorem arbvg_mandatEnde_einzeln :
     mandatEndet true false = true ∧ mandatEndet false false = false := by decide
 
+
+/-- **Satz (§ 110 Abs 6):** Eine kleine Genossenschaft kann herrschendes Unternehmen sein, eine Sparkasse nicht; von fünf
+    Vertretern entfallen beim Verhältnis 1 zu 2 zwei auf das herrschende Unternehmen. -/
+theorem arbvg_konzern_herrschende_form :
+    konzernTeilnahme { konzernBeispiel with herrschendeForm := .genossenschaft 5 } = ja ∧
+    konzernTeilnahme { konzernBeispiel with herrschendeForm := .sparkasse } = nein ∧
+    vertreterHerrschend konzernBeispiel 5 = 2 := by decide +kernel
 
 end AustrianLawLean.ArbVG.Aufsichtsratsentsendung110

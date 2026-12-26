@@ -1,12 +1,14 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.ArbVG.Betriebsrat
+import AustrianLawLean.ArbVG.Konzernvertretung88a
 
 /-!
 # Jugendversammlung, Jugendvertrauensrat und Rechtsausübung Minderjähriger (§§ 124 bis 131 ArbVG)
 
 Fassung: RIS, geltende Fassung am 26. Dezember 2026. Arbeitsverfassungsgesetz (ArbVG), Gesetzesnummer `10008329`: § 124
 (`NOR40123104`), § 125 (`NOR40123105`), § 126 (`NOR40123106`), § 127 (`NOR12097102`), § 128 (`NOR12097103`), § 129
-(`NOR12112272`), § 130 (`NOR12097105`), § 131 (`NOR12097106`). § 123 (Jugendliche und Schwelle) steht in `ArbVG.Betriebsrat`.
+(`NOR12112272`), § 130 (`NOR12097105`), § 131 (`NOR12097106`). § 123 (Jugendliche und Schwelle) steht in `ArbVG.Betriebsrat`; § 170 Abs 1 und `fortdauer2020` in
+`ArbVG.Konzernvertretung88a`.
 Vorfassung (historisch, bis 31. Dezember 2010): § 126 (`NOR40073553`).
 
 Zitate:
@@ -60,11 +62,14 @@ Fassung). Wer nach der Ausschreibung 21 wird, verliert daher nach beiden Bestimm
 
 * **Stufen der Mitglieder (`arbvg_jvrZahl_grenzen`):** 5 bis 10 Jugendliche ein Vertreter, 11 bis 30 zwei, 31 bis 50 drei, 51 bis 100
   vier, je angefangene 100 einer mehr, über 1 000 je angefangene 500.
+* **Ausschlüsse bei der Wählbarkeit (`arbvg_jvr_waehlbar_ausschluesse`):** Nahe Angehörige des Betriebsinhabers und Heimarbeiter
+  sind nicht wählbar; in neuen Betrieben und Saisonbetrieben braucht es keine sechs Monate.
 * **Keine Zustimmung der Eltern (`arbvg_minderjaehrige_ohne_einwilligung`):** Die Rechte und Pflichten dieses Hauptstücks üben
   Minderjährige ohne Einwilligung des gesetzlichen Vertreters aus.
 
 **Annahmen:** Alter als vollendete Lebensjahre am jeweiligen Stichtag (Eingabe); ‚Jugendliche‘ nach § 123 Abs 3 (unter 18, Lehrlinge
-unter 21). Die Stufen über 1 000 ersetzen dort die Hunderterstufe.
+unter 21). Die Stufen über 1 000 ersetzen dort die Hunderterstufe. Ob § 49 Abs 3 (Zuwarten einer halben Stunde) auch für die
+Enthebung des Jugendvertrauensrates gilt, sagt der sinngemäße Verweis nicht; ohne die Hälfte ist das Ergebnis offen.
 
 ## Nicht modelliert
 
@@ -83,21 +88,21 @@ unter 21). Die Stufen über 1 000 ersetzen dort die Hunderterstufe.
 * @nicht-modelliert p125/abs4: Verhältnisvertretung der Geschlechter ‚soll‘; Ordnungsgebot.
 * @nicht-modelliert p126/abs1/satz2: Beginn der Tätigkeitsdauer; Zeitpunktregel ohne Rechnung.
 * @nicht-modelliert p126/abs2: Bestellung des Wahlvorstandes durch die Jugendversammlung; Organisation.
-* @nicht-modelliert p126/abs3/satz2: Ersatzzusammensetzung ohne Betriebsrat; in `wahlvorstandZulaessig` über `ohneBr`.
 * @nicht-modelliert p126/abs3/satz4: je ein Wahlvorstandsmitglied je Gruppe bei getrennter Wahl; Organisation.
 * @nicht-modelliert p126/abs6/satz1: getrennte Wahlvorschläge; Verfahren.
 * @nicht-modelliert p126/abs6/satz2: Wahl am selben Ort zur gleichen Zeit; Verfahren.
-* @nicht-modelliert p126/abs7/satz1: Verweis auf Wahlvorschriften.
 * @nicht-modelliert p126/abs7/satz2: Anfechtungsrecht jedes Betriebsrates; Klagebefugnis ohne Voraussetzung.
-* @nicht-modelliert p127/abs1: Ende mit Zeitablauf; die Dauer steht in `jvrDauerJahre`.
+* @nicht-modelliert p127/abs1: Ende mit Zeitablauf; die Dauer rechnet `jvrTaetigkeitsEnde`.
 * @nicht-modelliert p127/abs2: Verweis auf § 62.
+* @nicht-modelliert p127/abs3/satz1: Die Mitgliedschaft erlischt mit der Annahme der Wahl zum Betriebsrat; bloße Wiedergabe ohne Rechnung.
 * @nicht-modelliert p127/abs3/satz2: Verweis auf § 64 Abs 1 und 3.
 * @nicht-modelliert p127/abs4/satz2: Klagebefugte zur Aberkennung; Aufzählung.
 * @nicht-modelliert p128/abs2/satz2: Verweis auf §§ 66 Abs 7 und 68 Abs 2.
 * @nicht-modelliert p128/abs3: Vertretung durch Vorsitzenden oder Stellvertreter; Organisation.
 * @nicht-modelliert p128/abs4/satz1: Einladung des Betriebsrates zu Sitzungen; Organisation.
 * @nicht-modelliert p128/abs4/satz2: Teilnahme des Betriebsrates mit beratender Stimme; Erlaubnis.
-* @nicht-modelliert p128/abs4/satz3: Einladung des Jugendvertrauensrates; in `teilnahmeAnBrSitzung`.
+* @nicht-modelliert p128/abs4/satz3: Einladung des Jugendvertrauensrates; Ordnungsvorschrift.
+* @nicht-modelliert p128/abs4/satz4: Teilnahme durch einen Vertreter mit beratender Stimme; bloße Befugnis ohne Voraussetzung.
 * @nicht-modelliert p128/abs5/satz1: Beschlüsse zur Kenntnis bringen; Ordnungsvorschrift.
 * @nicht-modelliert p128/abs5/satz2: Beratung des Betriebsrates in Anwesenheit; Pflicht ohne Voraussetzung.
 * @nicht-modelliert p128/abs6: Bedachtnahme auf Gruppenzugehörigkeit; Ordnungsgebot.
@@ -109,9 +114,10 @@ unter 21). Die Stufen über 1 000 ersetzen dort die Hunderterstufe.
 * @nicht-modelliert p129/abs3/z3: Teilnahme an Unterweisungen; Befugnis.
 * @nicht-modelliert p129/abs3/z4: Vorschlagsrecht zur Berufsausbildung.
 * @nicht-modelliert p129/abs3/z5: Teilnahme an Beratungen zwischen Betriebsrat und Betriebsinhaber; Befugnis.
-* @nicht-modelliert p129/abs3/z6: Teilnahme an Betriebsratssitzungen; in `teilnahmeAnBrSitzung`.
+* @nicht-modelliert p129/abs3/z6: Teilnahme an Betriebsratssitzungen; bloße Befugnis.
 * @nicht-modelliert p129/abs4: Auskunftspflicht; Pflicht ohne Voraussetzung.
 * @nicht-modelliert p130/abs1/satz1: Verweis auf §§ 115, 116, 120 bis 122 (Schutz wie Betriebsräte, `ArbVG.Betriebsratsschutz`).
+* @nicht-modelliert p130/abs2/satz2: Dauer der Hemmung (von Bewerbung, Bestellung oder Annahme bis Ablauf der Anfechtungsfrist bzw. der Tätigkeitsdauer); Zeitraum aus Tagen, die das Modell nicht führt.
 * @nicht-modelliert p130/abs2/satz3: Zustimmung zur vorzeitigen Auflösung bei Tatbestand des § 121; Verweisung.
 * @nicht-modelliert p130/abs3/satz2: Verweis auf § 118 Abs 4 und 6.
 
@@ -122,7 +128,9 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.ArbVG.Jugendvertretung124
 
+open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.ArbVG.Konzernvertretung88a (Ablauf2020 fortdauer2020)
 
 /-- **§ 123 Abs 3 (Wiederholung):** Jugendliche: unter 18 Jahren, Lehrlinge unter 21 Jahren. -/
 def istJugendlich (alter : Nat) (lehrling : Bool) : Bool := alter < 18 || (lehrling && alter < 21)
@@ -146,9 +154,15 @@ def gehoertZurJugendversammlung (p : Teilnehmer) : Bool := istJugendlich p.alter
     @key 10008329/p124/abs6 -/
 def stimmberechtigt (p : Teilnehmer) : Bool := gehoertZurJugendversammlung p && p.beschaeftigt
 
-/-- **§ 124 Abs 2 Z 3:** Die Jugendversammlung beschließt über die Enthebung des Jugendvertrauensrates.
+/-- **§ 124 Abs 2 Z 3 und Abs 7 (mit § 49 Abs 2 Satz 1 und 2, Abs 3):** Ist die Enthebung des Jugendvertrauensrates beschlossen?
+    Einfache Mehrheit der abgegebenen Stimmen; bei Anwesenheit mindestens der Hälfte der Stimmberechtigten gültig, sonst offen
+    (§ 49 Abs 3 sinngemäß). Unmögliche Zahlen geben `none`.
     @key 10008329/p124/abs2/z3 -/
-def versammlungKannEntheben (stimmberechtigteJaMehrheit : Bool) : Bool := stimmberechtigteJaMehrheit
+def versammlungKannEntheben (stimmberechtigte anwesend jaStimmen abgegeben : Nat) : Option Wertung :=
+  if stimmberechtigte < anwesend ∨ anwesend < abgegeben ∨ abgegeben < jaStimmen then none
+  else if 2 * jaStimmen ≤ abgegeben then some nein
+  else if stimmberechtigte ≤ 2 * anwesend then some ja
+  else some offen
 
 /-- **§ 124 Abs 3:** Mindestens einmal je Kalenderhalbjahr.
     @key 10008329/p124/abs3 -/
@@ -189,32 +203,51 @@ def jvrZahl (jugendliche : Nat) : Nat :=
     @key 10008329/p125/abs2/satz1 -/
 def getrennteWahl (arbeiter angestellte : Nat) : Bool := 5 ≤ arbeiter && 5 ≤ angestellte
 
-/-- **§ 126 Abs 1 Satz 1:** Tätigkeitsdauer in Jahren.
+/-- **§ 126 Abs 1 Satz 1 mit § 170 Abs 1:** Ende der Tätigkeitsdauer des Jugendvertrauensrates: zwei Jahre ab der Konstituierung,
+    im Frühjahr 2020 verlängert.
     @key 10008329/p126/abs1/satz1 -/
-def jvrDauerJahre : Nat := 2
+def jvrTaetigkeitsEnde (konstituiert : Datum) : Ablauf2020 := fortdauer2020 (konstituiert.plusJahre 2)
 
-/-- **§ 126 Abs 3:** Wahlvorstand: zwei wahlberechtigte oder wählbare Arbeitnehmer und ein Betriebsratsmitglied, ohne
-    Betriebsrat drei; mindestens zwei Mitglieder Arbeitnehmer des Betriebes.
+/-- **§ 126 Abs 3:** Wahlvorstand: zwei wahlberechtigte oder wählbare Arbeitnehmer und ein Betriebsratsmitglied. Ohne
+    Betriebsrat oder ohne rechtzeitige Entsendung (`ohneEntsendung`) drei Personen: wahlberechtigte oder wählbare Arbeitnehmer
+    (`berechtigte`) oder auch Vorstandsmitglieder oder Angestellte einer Berufsvereinigung oder Interessenvertretung
+    (`verbandspersonen`). Mindestens zwei Mitglieder Arbeitnehmer des Betriebes.
     @key 10008329/p126/abs3/satz1
+    @key 10008329/p126/abs3/satz2
     @key 10008329/p126/abs3/satz3 -/
-def wahlvorstandZulaessig (ohneBr : Bool) (berechtigte brMitglieder arbeitnehmerDesBetriebes : Nat) : Bool :=
-  (if ohneBr then berechtigte == 3 && brMitglieder == 0 else berechtigte == 2 && brMitglieder == 1) && 2 ≤ arbeitnehmerDesBetriebes
+def wahlvorstandZulaessig (ohneEntsendung : Bool) (berechtigte brMitglieder verbandspersonen arbeitnehmerDesBetriebes : Nat) :
+    Bool :=
+  (if ohneEntsendung then berechtigte + verbandspersonen == 3 && brMitglieder == 0
+    else berechtigte == 2 && brMitglieder == 1 && verbandspersonen == 0) &&
+  2 ≤ arbeitnehmerDesBetriebes && arbeitnehmerDesBetriebes ≤ berechtigte + brMitglieder
 
 /-- **§ 126 Abs 4:** Wahlberechtigt: Jugendliche, die an beiden Tagen beschäftigt sind.
     @key 10008329/p126/abs4 -/
 def wahlberechtigt (jugendlichBeiAusschreibung beschaeftigtBeiAusschreibung beschaeftigtBeiWahl : Bool) : Bool :=
   jugendlichBeiAusschreibung && beschaeftigtBeiAusschreibung && beschaeftigtBeiWahl
 
-/-- **§ 126 Abs 5:** Wählbar: bei der Ausschreibung noch nicht 23, am Wahltag seit mindestens sechs Monaten beschäftigt.
+/-- Angaben zu einer Person, die gewählt werden will. -/
+structure JvrKandidat where
+  /-- Vollendete Lebensjahre am Tag der Wahlausschreibung. -/
+  alterBeiAusschreibung : Nat
+  /-- Monate im Betrieb am Wahltag. -/
+  monateBeschaeftigtAmWahltag : Nat
+  /-- Neuerrichteter Betrieb oder Saisonbetrieb (§ 53 Abs 5, 6). -/
+  neuerrichtetOderSaisonbetrieb : Wertung
+  /-- Angehörige des Betriebsinhabers oder eines Organmitglieds nach § 53 Abs 3 Z 1 oder 2. -/
+  angehoerigerNachP53 : Bool
+  /-- Heimarbeiter (§ 53 Abs 3 Z 3). -/
+  heimarbeiter : Bool
+
+/-- **§ 126 Abs 5 mit Abs 7 Satz 1 und § 53 Abs 3, 5:** Wählbar: bei der Ausschreibung noch nicht 23, am Wahltag seit sechs
+    Monaten beschäftigt (in neuen Betrieben und Saisonbetrieben nicht nötig), weder naher Angehöriger noch Heimarbeiter.
     @key 10008329/p126/abs5/satz1
     @key 10008329/p126/abs5/z1
-    @key 10008329/p126/abs5/z2 -/
-def waehlbarJvr (alterBeiAusschreibung monateBeschaeftigtAmWahltag : Nat) : Bool :=
-  alterBeiAusschreibung < 23 && 6 ≤ monateBeschaeftigtAmWahltag
-
-/-- **§ 127 Abs 3 Satz 1:** Wer die Wahl in den Betriebsrat annimmt, verliert das Mandat im Jugendvertrauensrat.
-    @key 10008329/p127/abs3/satz1 -/
-def jvrMandatErlischtDurchBr (nimmtBrWahlAn : Bool) : Bool := nimmtBrWahlAn
+    @key 10008329/p126/abs5/z2
+    @key 10008329/p126/abs7/satz1 -/
+def waehlbarJvr (k : JvrKandidat) : Wertung :=
+  und (ofBool (k.alterBeiAusschreibung < 23 && !k.angehoerigerNachP53 && !k.heimarbeiter))
+    (oder (ofBool (6 ≤ k.monateBeschaeftigtAmWahltag)) k.neuerrichtetOderSaisonbetrieb)
 
 /-- **§ 127 Abs 4 Satz 1:** Aberkennung, wenn die Wählbarkeit aus anderem Grund als der Vollendung des 21. Lebensjahres fehlt.
     @key 10008329/p127/abs4/satz1 -/
@@ -224,11 +257,6 @@ def mandatAbzuerkennen (waehlbarkeitFehlt nurWegenAlter21 : Bool) : Bool := waeh
     @key 10008329/p128/abs1
     @key 10008329/p128/abs2/satz1 -/
 def geschaeftsfuehrungNachBr (mitglieder : Nat) : Bool := 3 ≤ mitglieder
-
-/-- **§ 128 Abs 4 Satz 4:** Ein Vertreter des Jugendvertrauensrates darf an Sitzungen des Betriebsrates und des Betriebsausschusses mit
-    beratender Stimme teilnehmen (kein Stimmrecht).
-    @key 10008329/p128/abs4/satz4 -/
-def teilnahmeAnBrSitzung : Bool × Bool := (true, false)
 
 /-- **§ 129 Abs 1 Satz 2:** Mit Betriebsrat im Einvernehmen mit ihm.
     @key 10008329/p129/abs1/satz2 -/
@@ -250,8 +278,7 @@ def antragAdressat (betriebsratBesteht : Bool) : Adressat := if betriebsratBeste
 def zusatzEntlassungsgruende (lehrling : Bool) : List String := if lehrling then ["c", "f"] else []
 
 /-- **§ 130 Abs 2:** Ablauf der Frist nach § 18 BAG ist gehemmt durch Bewerbung, Bestellung in den Wahlvorstand und Wahl.
-    @key 10008329/p130/abs2/satz1
-    @key 10008329/p130/abs2/satz2 -/
+    @key 10008329/p130/abs2/satz1 -/
 def bagFristGehemmt (beworben imWahlvorstand gewaehlt : Bool) : Bool := beworben || imWahlvorstand || gewaehlt
 
 /-- **§ 130 Abs 3:** Bildungsfreistellung mit Entgelt bis zwei Wochen je Funktionsperiode.
@@ -267,9 +294,11 @@ def anfechtungsGrundJvr (frueheresMandat bewerbung wahlvorstand ersatzmitglied :
   frueheresMandat || bewerbung || wahlvorstand || ersatzmitglied
 
 /-- **§ 131:** Braucht die Ausübung eines Rechts oder die Übernahme einer Pflicht nach diesem Hauptstück die Einwilligung des
-    gesetzlichen Vertreters? Nein.
+    gesetzlichen Vertreters? Für Rechte und Pflichten dieses Hauptstücks nein, gleich ob minderjährig; über andere sagt der
+    Paragraf nichts (`none`).
     @key 10008329/p131/t1 -/
-def einwilligungNoetig (_minderjaehrig : Bool) : Bool := false
+def einwilligungNoetig (minderjaehrig rechtNachDiesemHauptstueck : Bool) : Option Bool :=
+  if rechtNachDiesemHauptstueck then some false else if minderjaehrig then none else some false
 
 /-! ## Grenzfälle -/
 
@@ -292,39 +321,67 @@ theorem arbvg_jvrZahl_grenzen :
     jvrZahl 51 = 4 ∧ jvrZahl 100 = 4 ∧ jvrZahl 101 = 5 ∧ jvrZahl 200 = 5 ∧ jvrZahl 201 = 6 ∧ jvrZahl 1000 = 13 ∧
     jvrZahl 1001 = 14 ∧ jvrZahl 1500 = 14 ∧ jvrZahl 1501 = 15 := by decide
 
-/-- **Satz (§§ 125 Abs 2, 126):** Getrennt ab je fünf; 22 wählbar, 23 nicht; fünf Monate zu kurz. -/
+/-- **Satz (§§ 125 Abs 2, 126):** Getrennt ab je fünf; 22 wählbar, 23 nicht; fünf Monate zu kurz; ohne Betriebsrat auch zwei
+    Arbeitnehmer und ein Angestellter der Gewerkschaft. -/
 theorem arbvg_jvr_waehlbar_grenzen :
-    getrennteWahl 5 5 = true ∧ getrennteWahl 5 4 = false ∧ waehlbarJvr 22 6 = true ∧ waehlbarJvr 23 6 = false ∧
-    waehlbarJvr 22 5 = false ∧ wahlberechtigt true true false = false ∧ wahlvorstandZulaessig false 2 1 2 = true ∧
-    wahlvorstandZulaessig true 3 0 2 = true ∧ wahlvorstandZulaessig true 3 0 1 = false ∧ jvrDauerJahre = 2 := by decide
+    getrennteWahl 5 5 = true ∧ getrennteWahl 5 4 = false ∧ waehlbarJvr ⟨22, 6, nein, false, false⟩ = ja ∧
+    waehlbarJvr ⟨23, 6, nein, false, false⟩ = nein ∧ waehlbarJvr ⟨22, 5, nein, false, false⟩ = nein ∧
+    wahlberechtigt true true false = false ∧ wahlvorstandZulaessig false 2 1 0 2 = true ∧
+    wahlvorstandZulaessig true 3 0 0 2 = true ∧ wahlvorstandZulaessig true 2 0 1 2 = true ∧
+    wahlvorstandZulaessig true 1 0 2 2 = false ∧ wahlvorstandZulaessig true 3 0 0 1 = false ∧
+    wahlvorstandZulaessig true 3 0 0 4 = false ∧ wahlvorstandZulaessig false 2 1 1 2 = false := by decide
 
-/-- **Satz (§§ 127 bis 130):** Zwei Wochen Bildungsfreistellung (bei fünf Arbeitstagen zehn Tage), halb so viel wie Betriebsräte vor
-    der Erhöhung; Zweierrat handelt gemeinsam. -/
+/-- **Satz (§ 126 Abs 7 mit § 53):** Neuer Betrieb, 20 Jahre, drei Monate: wählbar; ohne neuen Betrieb nicht, offene Frage offen;
+    Sohn des Inhabers und Heimarbeiter nie. -/
+theorem arbvg_jvr_waehlbar_ausschluesse :
+    waehlbarJvr ⟨20, 3, ja, false, false⟩ = ja ∧ waehlbarJvr ⟨20, 3, nein, false, false⟩ = nein ∧
+    waehlbarJvr ⟨20, 3, offen, false, false⟩ = offen ∧ waehlbarJvr ⟨20, 12, ja, true, false⟩ = nein ∧
+    waehlbarJvr ⟨20, 12, ja, false, true⟩ = nein := by decide
+
+/-- **Satz (§ 126 Abs 1 mit § 170):** Konstituiert im April 2018 lief die Tätigkeit 2020 weiter; 2024 endet sie 2026. -/
+theorem arbvg_jvr_taetigkeitsende :
+    jvrTaetigkeitsEnde ⟨2018, 4, 1⟩ = .verlaengert ∧ jvrTaetigkeitsEnde ⟨2024, 4, 1⟩ = .regulaer ⟨2026, 4, 1⟩ := by
+  decide +kernel
+
+/-- **Satz (§ 124 Abs 2 Z 3, Abs 7):** Hälfte anwesend und Mehrheit: beschlossen; Gleichstand nicht; weniger als die Hälfte offen. -/
+theorem arbvg_jvr_enthebung :
+    versammlungKannEntheben 10 5 3 5 = some ja ∧ versammlungKannEntheben 10 6 3 6 = some nein ∧
+    versammlungKannEntheben 10 4 3 4 = some offen ∧ versammlungKannEntheben 10 11 3 4 = none ∧
+    versammlungKannEntheben 10 5 3 6 = none ∧ versammlungKannEntheben 10 5 4 3 = none := by decide
+
+/-- **Satz (§§ 127 bis 130):** Zwei Wochen Bildungsfreistellung (bei fünf Arbeitstagen zehn Tage); Zweierrat handelt gemeinsam. -/
 theorem arbvg_jvr_bildungsfreistellung :
     jvrBildungsfreistellungTage 5 = 10 ∧ geschaeftsfuehrungNachBr 2 = false ∧ geschaeftsfuehrungNachBr 3 = true ∧
-    jvrMandatErlischtDurchBr true = true ∧ mandatAbzuerkennen true true = false ∧ mandatAbzuerkennen true false = true := by
+    mandatAbzuerkennen true true = false ∧ mandatAbzuerkennen true false = true := by
   decide
 
-/-- **Satz (§§ 128 Abs 4, 129, 130):** Beratende Stimme, Einvernehmen nur mit Betriebsrat, Zusatzgründe nur bei Lehrlingen. -/
+/-- **Satz (§§ 129, 130):** Einvernehmen nur mit Betriebsrat, Zusatzgründe nur bei Lehrlingen. -/
 theorem arbvg_jvr_rechte_faelle :
-    teilnahmeAnBrSitzung = (true, false) ∧ brauchtEinvernehmen true false = true ∧ brauchtEinvernehmen false false = false ∧
+    brauchtEinvernehmen true false = true ∧ brauchtEinvernehmen false false = false ∧
     zusatzEntlassungsgruende true = ["c", "f"] ∧ zusatzEntlassungsgruende false = [] ∧ bagFristGehemmt true false false = true ∧
     anfechtungsGrundJvr false false false true = true ∧ anfechtungsGrundJvr false false false false = false := by
-  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-- **Satz (§ 131):** Auch Minderjährige brauchen keine Einwilligung. -/
-theorem arbvg_minderjaehrige_ohne_einwilligung : einwilligungNoetig true = false := rfl
+/-- **Satz (§ 131):** Ob minderjährig oder nicht, die Einwilligung ist nicht nötig; außerhalb des Hauptstücks sagt der Paragraf
+    nichts über Minderjährige. -/
+theorem arbvg_minderjaehrige_ohne_einwilligung :
+    einwilligungNoetig true true = some false ∧ einwilligungNoetig false true = some false ∧
+    einwilligungNoetig true false = none ∧ einwilligungNoetig false false = some false := by decide
 
 /-- **Satz (§§ 124, 126, 129, 130):** Jede Voraussetzung und jeder Grund zählt für sich. -/
 theorem arbvg_jvr_einzeln :
-    versammlungKannEntheben true = true ∧ versammlungKannEntheben false = false ∧ jugendversammlungFaellig false = true ∧
+    jugendversammlungFaellig false = true ∧
     jugendversammlungFaellig true = false ∧ antragAdressat true = .betriebsrat ∧ antragAdressat false = .betriebsinhaber ∧
-    getrennteWahl 4 5 = false ∧ wahlvorstandZulaessig true 3 1 2 = false ∧ wahlvorstandZulaessig true 2 0 2 = false ∧
-    wahlvorstandZulaessig false 2 0 2 = false ∧ wahlvorstandZulaessig false 3 1 2 = false ∧
+    getrennteWahl 4 5 = false ∧ wahlvorstandZulaessig true 3 1 0 2 = false ∧ wahlvorstandZulaessig true 2 0 0 2 = false ∧
+    wahlvorstandZulaessig false 2 0 0 2 = false ∧ wahlvorstandZulaessig false 3 1 0 2 = false ∧
     wahlberechtigt true true true = true ∧ wahlberechtigt false true true = false ∧ wahlberechtigt true false true = false ∧
     bagFristGehemmt false true false = true ∧ bagFristGehemmt false false true = true ∧
     bagFristGehemmt false false false = false ∧ anfechtungsGrundJvr true false false false = true ∧
     anfechtungsGrundJvr false true false false = true ∧ anfechtungsGrundJvr false false true false = true := by
-  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-- **Satz (§ 124 Abs 2 Z 3):** Alle anwesend oder alle Stimmen dafür sind möglich. -/
+theorem arbvg_jvr_enthebung_alle_stimmen :
+    versammlungKannEntheben 10 10 6 10 = some ja ∧ versammlungKannEntheben 10 5 5 5 = some ja := by decide
 
 end AustrianLawLean.ArbVG.Jugendvertretung124

@@ -37,7 +37,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 26. Dezember 2026 (Justiz). Zum Datenschutz bei der Einsicht in Lohnlisten brachte die Volltextsuche
-`Einsicht UND Lohnlisten UND Betriebsrat UND Datenschutz` (Justiz, Rechtssätze) keinen Treffer.
+`Einsicht UND Lohnlisten UND Betriebsrat UND Datenschutz` (Justiz, Rechtssätze) keinen Treffer. VwGH (Rechtssätze, `ArbVG §89`)
+fünf Treffer, zu `ArbVG §115` 16 Treffer.
 
 * **RS0129697** (`ECLI:AT:OGH0002:2014:RS0129697`, 6ObA1/14m; 2025-02-27): »Die Befugnisse des Betriebsrates werden durch das DSG 2000 nicht berührt.«
 * **RS0132546** (`ECLI:AT:OGH0002:2019:RS0132546`, 9ObA9/19t; 2023-06-28): »Der in der Generalklausel des § 89 ArbVG enthaltene Begriff „Rechtsvorschrift“ ist nicht auf Gesetz, Verordnung oder Kollektivvertrag, Satzung, Mindestlohn oder Betriebsvereinbarungen beschränkt, sondern umfassender auch im Sinne von betrieblichen Übungen, die zumindest einen Teil der Belegschaft betreffen, zu verstehen.«
@@ -45,7 +46,8 @@ Abgefragt am 26. Dezember 2026 (Justiz). Zum Datenschutz bei der Einsicht in Loh
 * **RS0051109** (`ECLI:AT:OGH0002:1988:RS0051109`, 9ObA147/88; 1988-08-31): »Eine Befugnis zu einem Eingriff in von der Rechtsordnung geschützte Interessen des Arbeitgebers kann aus den Bestimmungen über die Betriebsverfassung nicht abgeleitet werden.« Einordnung: Grenze jeder Befugnis, nicht gerechnet.
 * **RS0035156** (`ECLI:AT:OGH0002:1981:RS0035156`, 4Ob24/81; 2014-01-29): »Der Betriebsrat ist nicht der (gesetzliche) Vertreter der Belegschaft oder einzelner Arbeitnehmer in Bezug auf deren privatrechtliche Ansprüche« Einordnung: Grenze der Intervention des § 90; trägt `interventionKlagebefugnis`.
 * **RS0127819** (`ECLI:AT:OGH0002:2012:RS0127819`, 8ObA31/11h; 2012-04-24): »§ 92a Abs 3 Satz 3 ArbVG, der die Folgen der Unterlassung der Befassung des Betriebsrats und des Arbeitsschutzausschusses regelt, bezieht die Sanktion der Unwirksamkeit nur auf die Bestellung von Sicherheitsfachkräften und Arbeitsmedizinern, nicht aber auf deren Abberufung.« Trägt `bestellungUnwirksam`.
-* **RS0114761** (`ECLI:AT:OGH0002:2001:RS0114761`, 8ObA182/00y; 2005-06-30): »Auch Wohlfahrtsaktivitäten zugunsten in den Ruhestand getretener ehemaliger Arbeitnehmer und ihrer Angehöriger (Sterbekasse) sind dem Betriebsratsfonds zuzurechnen.«
+* **RS0114761** (`ECLI:AT:OGH0002:2001:RS0114761`, 8ObA182/00y; 2005-06-30): »Auch Wohlfahrtsaktivitäten zugunsten in den Ruhestand getretener ehemaliger Arbeitnehmer und ihrer Angehöriger (Sterbekasse) sind dem Betriebsratsfonds zuzurechnen.« Einordnung: betrifft die Zurechnung zum Betriebsratsfonds; dass § 93 Einrichtungen auch für Ehemalige erlaubt, ist eine **Folgerung** (im Modell offen).
+* **VwGH 1844/77** (`ECLI:AT:VWGH:1979:1977001844.X01`, 1979-07-06): »Die Frage, ob der einzelne Arbeitnehmer im einigungsämtlichen Verfahren subjektive Rechte verfolgen kann, wird in dem konkreten Fall bejaht.« Einordnung: zu § 89 Z 4 und § 115 Abs 4; Verfahrensfrage, nicht gerechnet. Ein zweiter Rechtssatz derselben Entscheidung (`ECLI:AT:VWGH:1979:1977001844.X02`) zur Offenlegung vertraulicher Daten: Verstoß gegen § 115 Abs 4 letzter Satz.
 
 ## Spannungen
 
@@ -55,6 +57,8 @@ Abgefragt am 26. Dezember 2026 (Justiz). Zum Datenschutz bei der Einsicht in Loh
   Bezüge (§ 89 Z 1) verlangt das Gesetz kein Einverständnis, für den Personalakt (§ 89 Z 4) schon.
 * **Abberufung bleibt wirksam (`arbvg_bestellung_unwirksam_faelle`):** Ohne Beratung unwirksam ist nur die Bestellung von
   Sicherheitsfachkräften und Arbeitsmedizinern, nicht die Abberufung und nicht die Bestellung anderer Personen.
+* **Beiziehung bei behördlichen Besichtigungen nur unter Voraussetzung (`arbvg_ueberwachung_faelle`):** Bei behördlichen
+  Verfahren nur, wenn Interessen der Arbeitnehmerschaft berührt werden; bei Kontrollen des Arbeitnehmerschutzes immer.
 
 **Annahmen:** ‚Kann besichtigen‘ und ‚ist berechtigt‘ sind als Befugnis, ‚hat zu gewähren‘ und ‚ist verpflichtet‘ als Pflicht
 gerechnet; ob eine Angelegenheit die Interessen der Arbeitnehmer berührt, ist Wertung des Aufrufers.
@@ -63,11 +67,18 @@ gerechnet; ob eine Angelegenheit die Interessen der Arbeitnehmer berührt, ist W
 
 * @nicht-modelliert p89/t1/satz2: Einleitungssatz zur Aufzählung der Befugnisse.
 * @nicht-modelliert p89/z1/satz2: Erstreckung der Einsicht auf andere durch Rechtsvorschriften vorgesehene Aufzeichnungen; in `einsichtAufzeichnungen` als eigene Art erfasst.
+* @nicht-modelliert p89/z2/satz2: Kollektivverträge auflegen, Betriebsvereinbarungen aushängen: Gegenstand einer Aufsicht ohne eigene Rechnung.
+* @nicht-modelliert p89/z3/satz1: Überwachung der Vorschriften über Arbeitnehmerschutz, Sozialversicherung, Altersversorgung und Berufsausbildung; Befugnis ohne Voraussetzung.
+* @nicht-modelliert p89/z3/satz2: Besichtigungsrecht zum Zweck der Überwachung; bloße Befugnis.
 * @nicht-modelliert p89/z2/satz3: Erstreckung der Überwachung der Auflage auf Rechtsvorschriften anderer Gesetze; kein eigener Tatbestand.
 * @nicht-modelliert p90/abs1/satz2: Einleitungssatz zur Aufzählung der Interventionsrechte.
 * @nicht-modelliert p90/abs1/z1: Anträge zur Einhaltung der Rechtsvorschriften; Antragsrecht ohne Entscheidungsfolge.
 * @nicht-modelliert p90/abs1/z2: Vorschläge zu Arbeitsbedingungen, Ausbildung und Unfallverhütung; Antragsrecht ohne Entscheidungsfolge.
 * @nicht-modelliert p90/abs1/z3: sonstige Maßnahmen zugunsten der Arbeitnehmer; Antragsrecht ohne Entscheidungsfolge.
+* @nicht-modelliert p92a/abs1/satz1: Anhörung und Beratung in Sicherheitsfragen; Pflicht ohne Voraussetzung.
+* @nicht-modelliert p92a/abs1/z1: Anhörung bei neuen Technologien; Pflicht ohne Voraussetzung.
+* @nicht-modelliert p92a/abs1/z3: Beteiligung an Gefahrenermittlung und Unterweisung; Pflicht ohne Voraussetzung.
+* @nicht-modelliert p92a/abs2/z5: Information über Grenzwertüberschreitungen; bloße Wiedergabe.
 * @nicht-modelliert p92a/abs1/satz2: Einleitungssatz zu Z 1 bis 3.
 * @nicht-modelliert p92a/abs1/z2: Beteiligung bei der Auswahl der Schutzausrüstung; Beteiligungsform ohne Rechtsfolge im Text, die Delegierung rechnet `delegierbar`.
 * @nicht-modelliert p92a/abs2/satz1: Einleitungssatz zur Aufzählung der Informationspflichten.
@@ -116,39 +127,36 @@ def einsichtDurchAusdruck (stimmtVollstaendigUeberein : Bool) : Bool := stimmtVo
 /-- **§ 89 Z 2:** Überwachungsgegenstände: Kollektivverträge, Betriebsvereinbarungen, sonstige arbeitsrechtliche Vereinbarungen
     (und nach RS0132546 betriebliche Übungen zumindest eines Teils der Belegschaft).
     @key 10008329/p89/t1/satz1
-    @key 10008329/p89/z2/satz1
-    @key 10008329/p89/z2/satz2 -/
+    @key 10008329/p89/z2/satz1 -/
 def ueberwachungsGegenstand (kv betriebsvereinbarung arbeitsrechtlicheVereinbarung betrieblicheUebung rechtsvorschrift : Bool) :
     Bool := kv || betriebsvereinbarung || arbeitsrechtlicheVereinbarung || betrieblicheUebung || rechtsvorschrift
 
-/-- Handlungen des Betriebsinhabers, die § 89 Z 3 nach einem Ereignis verlangt. -/
+/-- Ereignisse, an die § 89 Z 3 Pflichten des Betriebsinhabers knüpft. -/
 inductive Ereignis where
   /-- Ein Arbeitsunfall ist geschehen. -/
   | arbeitsunfall
-  /-- Eine behördliche Verhandlung oder Ankunft eines Organs zur Betriebsbesichtigung. -/
-  | behoerdlicheBesichtigung
+  /-- Betriebsbesichtigung: berührt sie Interessen der Arbeitnehmerschaft (§ 38), und wird sie von den Organen des
+      Arbeitnehmerschutzes oder mit deren Beteiligung durchgeführt? -/
+  | behoerdlicheBesichtigung (interessenBeruehrt : Wertung) (durchArbeitnehmerschutz : Bool)
 
 /-- Folge eines Ereignisses für den Betriebsinhaber. -/
 structure Verstaendigung where
   /-- Unverzügliche Verständigung des Betriebsrates. -/
-  unverzueglich : Bool
+  unverzueglich : Wertung
   /-- Der Betriebsrat ist beizuziehen. -/
-  beiziehen : Bool
+  beiziehen : Wertung
   deriving DecidableEq
 
 /-- **§ 89 Z 3 Satz 3 bis 5:** Nach Arbeitsunfall unverzüglich informieren; zu behördlichen Besichtigungen beiziehen und
-    unverzüglich verständigen.
+    unverzüglich verständigen, wenn Interessen der Arbeitnehmerschaft berührt werden oder der Arbeitnehmerschutz besichtigt.
     @key 10008329/p89/z3/satz3
     @key 10008329/p89/z3/satz4
     @key 10008329/p89/z3/satz5 -/
 def pflichtenBei : Ereignis → Verstaendigung
-  | .arbeitsunfall => ⟨true, false⟩
-  | .behoerdlicheBesichtigung => ⟨true, true⟩
-
-/-- **§ 89 Z 3 Satz 1 und 2:** Besichtigen „kann“ der Betriebsrat die Räume und Anlagen zum Zweck der Überwachung.
-    @key 10008329/p89/z3/satz1
-    @key 10008329/p89/z3/satz2 -/
-def besichtigungZulaessig (zumZweckDerUeberwachung : Bool) : Bool := zumZweckDerUeberwachung
+  | .arbeitsunfall => ⟨ja, nein⟩
+  | .behoerdlicheBesichtigung interessen arbeitnehmerschutz =>
+    let b := oder (ofBool arbeitnehmerschutz) interessen
+    ⟨b, b⟩
 
 /-- **§ 90 Abs 1 Satz 1 und Abs 2:** Antrag und Anhörung: in allen Angelegenheiten, die die Interessen der Arbeitnehmer
     berühren; anzuhören ist auf Verlangen.
@@ -160,14 +168,6 @@ def anhoerungPflicht (beruehrtArbeitnehmerinteressen : Wertung) (verlangt : Bool
 /-- **RS0035156:** Darf der Betriebsrat privatrechtliche Ansprüche einzelner Arbeitnehmer geltend machen? Nur mit eigenem
     privatrechtlich begründeten Akt (zum Beispiel Abtretung). -/
 def interventionKlagebefugnis (eigenerPrivatrechtlicherAkt : Bool) : Bool := eigenerPrivatrechtlicherAkt
-
-/-- **§ 92a Abs 1 Satz 1 und Abs 2 Z 5:** Anhören und beraten ist in Arbeitsschutzsachen geschuldet; Grenzwertüberschreitungen
-    sind unverzüglich mitzuteilen.
-    @key 10008329/p92a/abs1/satz1
-    @key 10008329/p92a/abs1/z1
-    @key 10008329/p92a/abs1/z3
-    @key 10008329/p92a/abs2/z5 -/
-def arbeitsschutzUnverzueglich (grenzwertUeberschritten : Bool) : Bool := grenzwertUeberschritten
 
 /-- Wer bestellt oder abberufen werden soll. -/
 inductive Funktion where
@@ -205,11 +205,11 @@ def delegierungWirksam (ziffer : Nat) (absatz : Nat) (verstaendigtSvpUndInhaber 
 def frauenfoerderungBeratungspflicht (imRahmenDerBeratung92 vorschlagOderAntrag : Bool) : Bool :=
   imRahmenDerBeratung92 || vorschlagOderAntrag
 
-/-- **§ 93:** Der Betriebsrat darf Wohlfahrtseinrichtungen für Arbeitnehmer und Angehörige errichten und allein verwalten
-    (RS0114761: auch für Ruheständler und Angehörige).
+/-- **§ 93:** Der Betriebsrat darf Wohlfahrtseinrichtungen „zugunsten der Arbeitnehmer und ihrer Familienangehörigen“ errichten
+    und allein verwalten. Nur für Ehemalige: offen (Folgerung aus RS0114761, das die Zurechnung zum Fonds betrifft).
     @key 10008329/p93/t1 -/
-def wohlfahrtseinrichtungZulaessig (arbeitnehmerOderAngehoerige ehemaligeOderAngehoerige : Bool) : Bool :=
-  arbeitnehmerOderAngehoerige || ehemaligeOderAngehoerige
+def wohlfahrtseinrichtungZulaessig (arbeitnehmerOderAngehoerige ehemaligeOderAngehoerige : Bool) : Wertung :=
+  if arbeitnehmerOderAngehoerige then ja else if ehemaligeOderAngehoerige then offen else nein
 
 /-! ## Grenzfälle -/
 
@@ -222,11 +222,13 @@ theorem arbvg_einsicht_faelle :
 theorem arbvg_personalakt_einverstaendnis :
     einsichtRecht (.personalakt true) = true ∧ einsichtRecht (.personalakt false) = false := by decide
 
-/-- **Satz (§ 89 Z 2, 3):** Betriebliche Übung zählt; bei Besichtigung Beiziehung, bei Arbeitsunfall nur Information. -/
+/-- **Satz (§ 89 Z 2, 3):** Betriebliche Übung zählt; bei Arbeitsunfall nur Information; bei behördlichem Verfahren nur, wenn
+    Interessen berührt sind, bei Arbeitnehmerschutz-Kontrollen immer. -/
 theorem arbvg_ueberwachung_faelle :
     ueberwachungsGegenstand false false false true false = true ∧ ueberwachungsGegenstand false false false false false = false ∧
-    (pflichtenBei .behoerdlicheBesichtigung).beiziehen = true ∧ (pflichtenBei .arbeitsunfall).beiziehen = false ∧
-    besichtigungZulaessig true = true := by decide
+    (pflichtenBei .arbeitsunfall) = ⟨ja, nein⟩ ∧ (pflichtenBei (.behoerdlicheBesichtigung nein false)) = ⟨nein, nein⟩ ∧
+    (pflichtenBei (.behoerdlicheBesichtigung ja false)) = ⟨ja, ja⟩ ∧ (pflichtenBei (.behoerdlicheBesichtigung nein true)) = ⟨ja, ja⟩ ∧
+    (pflichtenBei (.behoerdlicheBesichtigung offen false)) = ⟨offen, offen⟩ := by decide
 
 /-- **Satz (§ 90):** Anhören auf Verlangen; Klagen für Einzelne nur mit eigenem Akt. -/
 theorem arbvg_intervention_faelle :
@@ -244,19 +246,21 @@ theorem arbvg_bestellung_unwirksam_faelle :
 /-- **Satz (§ 92a Abs 4):** Nur Abs 1 Z 1 bis 3 und erst mit Verständigung; Abs 2 ist nicht delegierbar. -/
 theorem arbvg_delegierung_faelle :
     delegierungWirksam 3 1 true = true ∧ delegierungWirksam 3 1 false = false ∧ delegierungWirksam 4 1 true = false ∧
-    delegierungWirksam 1 2 true = false ∧ arbeitsschutzUnverzueglich true = true := by decide
+    delegierungWirksam 1 2 true = false := by decide
 
-/-- **Satz (§§ 92b, 93):** Beratung im Rahmen des § 92 oder auf Vorschlag; Einrichtung auch für Ehemalige. -/
+/-- **Satz (§§ 92b, 93):** Beratung im Rahmen des § 92 oder auf Vorschlag; Einrichtung für Arbeitnehmer und Angehörige, nur für
+    Ehemalige offen. -/
 theorem arbvg_foerderung_wohlfahrt :
     frauenfoerderungBeratungspflicht false true = true ∧ frauenfoerderungBeratungspflicht false false = false ∧
-    wohlfahrtseinrichtungZulaessig false true = true ∧ wohlfahrtseinrichtungZulaessig false false = false := by decide
+    wohlfahrtseinrichtungZulaessig true false = ja ∧ wohlfahrtseinrichtungZulaessig false true = offen ∧
+    wohlfahrtseinrichtungZulaessig false false = nein := by decide
 
 /-- **Satz (§§ 89 Z 2, 3 und 92a Abs 4):** Jeder Überwachungsgegenstand genügt allein; beide Ereignisse lösen die unverzügliche
     Verständigung aus; delegierbar sind Z 1, 2 und 3. -/
 theorem arbvg_befugnisse_einzeln :
     ueberwachungsGegenstand true false false false false = true ∧ ueberwachungsGegenstand false true false false false = true ∧
     ueberwachungsGegenstand false false true false false = true ∧ ueberwachungsGegenstand false false false false true = true ∧
-    (pflichtenBei .arbeitsunfall).unverzueglich = true ∧ (pflichtenBei .behoerdlicheBesichtigung).unverzueglich = true ∧
+    (pflichtenBei .arbeitsunfall).unverzueglich = ja ∧ (pflichtenBei (.behoerdlicheBesichtigung ja true)).unverzueglich = ja ∧
     delegierungWirksam 1 1 true = true ∧ delegierungWirksam 2 1 true = true := by decide
 
 end AustrianLawLean.ArbVG.AllgemeineBefugnisse89

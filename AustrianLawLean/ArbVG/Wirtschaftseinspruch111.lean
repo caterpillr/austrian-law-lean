@@ -40,11 +40,12 @@ Schlichtungskommission und der Staatlichen Wirtschaftskommission wurden nicht ab
 * **Schiedsspruch nur freiwillig (`arbvg_schiedsspruch_unterwerfung`):** Ohne vorherige schriftliche Unterwerfungserklärung beider
   Teile kann die Schlichtungskommission nicht entscheiden, nur vermitteln.
 * **Aufschiebende Wirkung höchstens vier Wochen (`arbvg_aufschub_grenzen`):** ab der Mitteilung des Betriebsinhabers, nicht ab dem
-  Einspruch.
+  Einspruch; ohne Einspruchsrecht (Betrieb bis 200) oder bei verspätetem Einspruch gar nicht.
 
 **Annahmen:** Die Einspruchsfrist von drei Tagen, die Wochen- und die weiteren Fristen werden nach §§ 32, 33 AVG (§ 169 ArbVG)
 gezählt. Die aufschiebende Wirkung wird ohne Verschiebung an freien Tagen als Zeitraum von 28 Tagen nach der Mitteilung gerechnet
-(Lesart). Ob die Staatliche Wirtschaftskommission heute eingerichtet ist, wurde nicht am RIS nachgewiesen (Abs 4 nennt
+(Lesart). Die zwei Wochen ab Antragstellung des § 112 Abs 1 Z 1 werden wie die übrigen Wochenfristen nach § 33 Abs 2 AVG
+verschoben (Lesart). Ob die Staatliche Wirtschaftskommission heute eingerichtet ist, wurde nicht am RIS nachgewiesen (Abs 4 nennt
 Bundesministerien in der Fassung des Bundesministeriengesetzes 1973).
 
 ## Nicht modelliert
@@ -110,11 +111,14 @@ def einigungBis (k : Kalender) (einspruch : Nat) : Nat := fristEndeWochen k eins
     @key 10008329/p111/abs3 -/
 def antragBis (k : Kalender) (einspruch : Nat) : Nat := fristEndeTage k (einigungBis k einspruch) 3
 
-/-- **§ 111 Abs 2:** Aufschiebende Wirkung an diesem Tag? Nur bei Einspruch gegen eine geplante Stillegung, längstens vier Wochen ab
-    der Mitteilung.
+/-- **§ 111 Abs 2:** Aufschiebende Wirkung an diesem Tag? Nur wenn der Betriebsrat Einspruch erheben darf (Abs 1, die Stilllegung
+    ist eine Betriebsänderung), rechtzeitig gegen eine geplante Stillegung Einspruch erhoben hat, und längstens vier Wochen ab der
+    Mitteilung.
     @key 10008329/p111/abs2 -/
-def aufschiebendeWirkung (stillegung einspruchErhoben : Bool) (mitteilung tag : Nat) : Bool :=
-  stillegung && einspruchErhoben && mitteilung ≤ tag && tag ≤ mitteilung + 28
+def aufschiebendeWirkung (k : Kalender) (g : Groesse) (stillegung : Bool) (kenntnis : Nat) (einspruch : Option Nat)
+    (mitteilung tag : Nat) : Bool :=
+  einspruchGroesse g && stillegung && (einspruch.map (fun e => decide (e ≤ einspruchBis k kenntnis))).getD false &&
+    mitteilung ≤ tag && tag ≤ mitteilung + 28
 
 /-- **§ 111 Abs 4 Satz 2:** Schiedsspruch nur nach vorheriger schriftlicher Unterwerfung beider Streitteile.
     @key 10008329/p111/abs4/satz2 -/
@@ -153,6 +157,18 @@ def wirtschaftskommissionRecht (g : Groesse) (m : Massnahme) (s : Schlichtungsst
     @key 10008329/p112/abs3/satz2 -/
 def gutachtenZuErstatten (einigung : Bool) : Bool := !einigung
 
+/-- **§ 112 Abs 1 Z 1:** Letzter Tag der zwei Wochen ab Antragstellung bei der Schlichtungskommission. -/
+def schlichtungZweiWochenBis (k : Kalender) (antrag : Nat) : Nat := fristEndeWochen k antrag 2
+
+/-- **§ 112 Abs 1 Z 1:** Letzter Tag des Einspruches bei der Staatlichen Wirtschaftskommission: eine weitere Woche.
+    @key 10008329/p112/abs1/z1 -/
+def swkEinspruchBisMitKommission (k : Kalender) (antrag : Nat) : Nat := fristEndeWochen k (schlichtungZweiWochenBis k antrag) 1
+
+/-- **§ 112 Abs 1 Z 2:** Ohne errichtete Schlichtungskommission: eine Woche ab Erhebung des Einspruches ohne Einigung, dann eine
+    weitere Woche.
+    @key 10008329/p112/abs1/z2/satz1 -/
+def swkEinspruchBisOhneKommission (k : Kalender) (einspruch : Nat) : Nat := fristEndeWochen k (einigungBis k einspruch) 1
+
 /-! ## Grenzfälle -/
 
 /-- **Satz (Schwellen):** 200 Beschäftigte nicht, 201 ja; Unternehmen 401 mit 201 Betroffenen ja, mit 200 nicht; Kommission erst ab
@@ -172,10 +188,24 @@ theorem arbvg_massnahme_faelle :
     einspruchRecht ⟨300, none, 0⟩ (.andere offen) = offen ∧ einspruchRecht ⟨100, none, 0⟩ .betriebsaenderung = nein := by
   decide
 
-/-- **Satz (§ 111 Abs 2):** Am 28. Tag nach der Mitteilung noch, am 29. nicht mehr; ohne Stillegung nie. -/
+/-- **Satz (§ 111 Abs 2):** Am 28. Tag nach der Mitteilung noch, am 29. nicht mehr; ohne Stillegung, ohne Einspruch, bei
+    verspätetem Einspruch oder in einem Betrieb mit 100 Leuten nie. -/
 theorem arbvg_aufschub_grenzen :
-    aufschiebendeWirkung true true 100 128 = true ∧ aufschiebendeWirkung true true 100 129 = false ∧
-    aufschiebendeWirkung false true 100 110 = false ∧ aufschiebendeWirkung true false 100 110 = false := by decide
+    aufschiebendeWirkung kalender2026 ⟨300, none, 0⟩ true (tagNr 2026 4 1) (some (tagNr 2026 4 7)) 100 128 = true ∧
+    aufschiebendeWirkung kalender2026 ⟨300, none, 0⟩ true (tagNr 2026 4 1) (some (tagNr 2026 4 7)) 100 129 = false ∧
+    aufschiebendeWirkung kalender2026 ⟨300, none, 0⟩ false (tagNr 2026 4 1) (some (tagNr 2026 4 7)) 100 110 = false ∧
+    aufschiebendeWirkung kalender2026 ⟨300, none, 0⟩ true (tagNr 2026 4 1) none 100 110 = false ∧
+    aufschiebendeWirkung kalender2026 ⟨300, none, 0⟩ true (tagNr 2026 4 1) (some (tagNr 2026 4 8)) 100 110 = false ∧
+    aufschiebendeWirkung kalender2026 ⟨100, none, 0⟩ true (tagNr 2026 4 1) (some (tagNr 2026 4 7)) 100 110 = false := by
+  decide +kernel
+
+/-- **Satz (§ 112 Abs 1):** Antrag an die Schlichtungskommission am Freitag, 17. April 2026: die zwei Wochen enden am Montag,
+    4. Mai (1. Mai Feiertag), der Einspruch bei der Staatlichen Wirtschaftskommission ist bis 11. Mai möglich. Ohne Kommission:
+    Einspruch am 7. April, Einigungswoche bis 14. April, Einspruch bis 21. April. -/
+theorem arbvg_wirtschaftskommission_fristen :
+    schlichtungZweiWochenBis kalender2026 (tagNr 2026 4 17) = tagNr 2026 5 4 ∧
+    swkEinspruchBisMitKommission kalender2026 (tagNr 2026 4 17) = tagNr 2026 5 11 ∧
+    swkEinspruchBisOhneKommission kalender2026 (tagNr 2026 4 7) = tagNr 2026 4 21 := by decide +kernel
 
 /-- **Satz (Fristen, § 169):** Kenntnis am Mittwoch, 1. April 2026: Einspruch bis Dienstag, 7. April (der 4. ist Samstag, 6. April
     Ostermontag); Einigung bis 14. April, Antrag bis Freitag, 17. April. -/
@@ -198,7 +228,9 @@ theorem arbvg_kommission_unternehmen :
 /-- **Satz (§ 111 Abs 1, 2 und 5):** Ohne freie Tage endet die Einspruchsfrist am dritten Tag; die aufschiebende Wirkung beginnt am
     Tag der Mitteilung; ohne Schiedsspruch und Vereinbarung keine Betriebsvereinbarung. -/
 theorem arbvg_einspruch_weitere :
-    einspruchBis kalender2026 (tagNr 2026 4 13) = tagNr 2026 4 16 ∧ aufschiebendeWirkung true true 100 100 = true ∧
+    einspruchBis kalender2026 (tagNr 2026 4 13) = tagNr 2026 4 16 ∧
+    aufschiebendeWirkung kalender2026 ⟨201, none, 0⟩ true 90 (some 91) 100 100 = true ∧
+    aufschiebendeWirkung kalender2026 ⟨201, none, 0⟩ true 90 (some 91) 100 99 = false ∧
     giltAlsBetriebsvereinbarung true false = true ∧ giltAlsBetriebsvereinbarung false false = false := by decide +kernel
 
 

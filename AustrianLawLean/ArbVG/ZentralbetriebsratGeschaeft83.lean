@@ -60,6 +60,7 @@ Wahl als Tag ihrer Konstituierung angenommen (§ 272 Abs 30 ArbVG: die Neufassun
 * @nicht-modelliert p134a/abs2: Gleichstellung von Arbeitsstätten mit mehr als 10 Arbeitnehmern; Organisation des Betriebsbegriffs.
 * @nicht-modelliert p134a/abs4: Maßgabe zu § 97 Abs 3 (Betriebsvereinbarung); Paket der Betriebsvereinbarungen.
 * @nicht-modelliert p134a/abs5: Zusammenfassung mehrerer Betriebe eines land- und forstwirtschaftlichen Bundesunternehmens; Organisation.
+* @nicht-modelliert p84/abs1: Räumlichkeiten, Kanzlei- und Sacherfordernisse stellt der Betriebsinhaber (sinngemäß § 72); bloße Wiedergabe.
 * @nicht-modelliert p86/t1/satz1: Zusammensetzung des Zentralbetriebsratsfonds und Zuweisung der Rechtspersönlichkeit; keine Rechenregel, die Verwaltung durch den Zentralbetriebsrat ist Organisation.
 * @nicht-modelliert p88/abs1/satz3: Verweis auf § 58 Z 4 (zweiter Wahlgang mit den beiden meistgewählten Vorschlägen, Los); Ablauf der Wahl, nicht gerechnet.
 * @nicht-modelliert p88/abs1/satz4: Zeitpunkt der erstmaligen Wahl (anläßlich des Umlagebeschlusses); Verfahrensschritt ohne eigene Rechtsfolge im Modell.
@@ -113,18 +114,12 @@ def zbrAusschussZulaessig : ZbrAusschuss → Bool
   | .laufend => zbrVerweisGilt ⟨69, 3⟩
   | .geschaeftsfuehrend => zbrVerweisGilt ⟨69, 4⟩
 
-/-- Wer eine Aufwendung trägt. -/
+/-- Wer die Barauslagen trägt. -/
 inductive ZbrTraeger where
-  /-- Der Betriebsinhaber, unentgeltlich (§ 84 Abs 1 mit § 72). -/
-  | betriebsinhaber
   /-- Der Zentralbetriebsratsfonds. -/
   | zentralbetriebsratsfonds
   /-- Der Betriebsratsfonds des entsendenden Betriebes. -/
   | betriebsratsfondsEntsendend
-
-/-- **§ 84 Abs 1:** Räumlichkeiten, Kanzlei- und Sacherfordernisse stellt der Betriebsinhaber zur Verfügung (sinngemäß § 72).
-    @key 10008329/p84/abs1 -/
-def zbrSachaufwandTraeger : ZbrTraeger := .betriebsinhaber
 
 /-- **§ 84 mit RS0051078:** Ist eine abweichende Vereinbarung über die Tragung des Sachaufwandes wirksam? Nein (absolut zwingend). -/
 def zbrSachaufwandAbweichungWirksam : Bool := false
@@ -239,9 +234,10 @@ def zbrPrueferWaehlbar (k : ZbrPrueferKandidat) : Bool := k.inVersammlung && !k.
 /-- Zahl der Rechnungsprüfer (§ 88 Abs 1 Satz 1). -/
 def zbrPrueferZahl : Nat := 2
 
-/-- **§ 88 Abs 1 Satz 1:** Mehrheit der abgegebenen Stimmen.
+/-- **§ 88 Abs 1 Satz 1:** Mehrheit der abgegebenen Stimmen. Mehr Stimmen als abgegeben: `none`.
     @key 10008329/p88/abs1/satz1 -/
-def zbrPrueferGewaehlt (stimmen abgegeben : Nat) : Bool := abgegeben < 2 * stimmen
+def zbrPrueferGewaehlt (stimmen abgegeben : Nat) : Option Bool :=
+  if abgegeben < stimmen then none else some (abgegeben < 2 * stimmen)
 
 /-- Tätigkeitsdauer in Jahren: fünf für Organe mit Konstituierung nach dem 31. Dezember 2016, davor vier (§ 88 Abs 2 aF).
     @key 10008329/p88/abs2/satz1 -/
@@ -262,12 +258,12 @@ theorem arbvg_zbrAusschuss_faelle :
     zbrAusschussZulaessig .einzelfall = true ∧ zbrAusschussZulaessig .laufend = true ∧
     zbrAusschussZulaessig .geschaeftsfuehrend = false := by decide
 
-/-- **Satz (§ 84):** Sachaufwand trägt der Betriebsinhaber, eine abweichende Vereinbarung ist nicht wirksam; Barauslagen nie er. -/
+/-- **Satz (§ 84):** Eine abweichende Vereinbarung über den Sachaufwand ist nicht wirksam; Barauslagen kommen aus dem Fonds. -/
 theorem arbvg_zbrAufwand :
-    zbrSachaufwandTraeger = .betriebsinhaber ∧ zbrSachaufwandAbweichungWirksam = false ∧
+    zbrSachaufwandAbweichungWirksam = false ∧
     zbrBarauslagenTraeger true = .zentralbetriebsratsfonds ∧
     zbrBarauslagenTraeger false = .betriebsratsfondsEntsendend := by
-  exact ⟨rfl, rfl, rfl, rfl⟩
+  exact ⟨rfl, rfl, rfl⟩
 
 /-- **Satz (§§ 85 Abs 1, 86):** Wohlfahrtseinrichtungen ja, Wohlfahrtsmaßnahmen nicht. -/
 theorem arbvg_zbrMittel_wohlfahrtsmassnahme :
@@ -310,7 +306,8 @@ theorem arbvg_zbrFondsVerweis :
 /-- **Satz (§ 88 Abs 1):** Zwei Prüfer aus der Versammlung, nicht aus dem Zentralbetriebsrat, mit Mehrheit der abgegebenen Stimmen. -/
 theorem arbvg_zbrPruefer_faelle :
     zbrPrueferZahl = 2 ∧ zbrPrueferWaehlbar ⟨true, false⟩ = true ∧ zbrPrueferWaehlbar ⟨true, true⟩ = false ∧
-    zbrPrueferWaehlbar ⟨false, false⟩ = false ∧ zbrPrueferGewaehlt 6 10 = true ∧ zbrPrueferGewaehlt 5 10 = false := by decide
+    zbrPrueferWaehlbar ⟨false, false⟩ = false ∧ zbrPrueferGewaehlt 6 10 = some true ∧ zbrPrueferGewaehlt 5 10 = some false ∧
+    zbrPrueferGewaehlt 11 10 = none ∧ zbrPrueferGewaehlt 10 10 = some true := by decide
 
 /-- **Satz (Übergang):** Konstituierung am 31. 12. 2016 vier Jahre, am 1. 1. 2017 fünf. -/
 theorem arbvg_zbrPruefer_dauer_grenzen :

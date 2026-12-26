@@ -1468,6 +1468,19 @@
         "AustrianLawLean/ArbVG/KollektivvertragBegriff1.lean"
       ],
       "notiz": "Kopf des Gesetzes (Titel, Fundstellen, Vermerke); Hash von Hand über den Text des Einzeldokuments NOR11008479 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "170",
+      "dokumentnummer": "NOR40222272",
+      "hash": "sha256:d92d33bf84bed2f87832748e7d69905ba96ae16bbc9e38e5a843547d4144f6c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Konzernvertretung88a.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -1843,7 +1856,7 @@
         "§ 164": "nicht modelliert: Schluss- und Übergangsbestimmungen (Vorbehalt, Außerkrafttreten, Weitergelten, COVID-19)",
         "§ 165": "nicht modelliert: Schluss- und Übergangsbestimmungen (Vorbehalt, Außerkrafttreten, Weitergelten, COVID-19)",
         "§ 169": "modelliert: Fristenberechnung nach §§ 32 und 33 AVG, in den ArbVG-Modulen mit `AVG.Fristen` (Kalender als Eingabe); Postlauf nicht",
-        "§ 170": "nicht modelliert: Schluss- und Übergangsbestimmungen (Vorbehalt, Außerkrafttreten, Weitergelten, COVID-19)",
+        "§ 170": "modelliert: Abs 1 (COVID-19-Verlängerung der Tätigkeitsdauer) in ArbVG.Konzernvertretung88a; Abs 2 (Hemmung der Fristen der §§ 105 Abs 4 und 107) nicht modelliert",
         "§ 171": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
         "§ 172": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
         "§ 173": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",

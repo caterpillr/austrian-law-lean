@@ -7,7 +7,7 @@ import AustrianLawLean.NRWO.Mandatsverteilung
 # Konzernvertretung (§§ 88a und 88b ArbVG)
 
 Fassung: RIS, geltende Fassung am 26. Dezember 2026. Arbeitsverfassungsgesetz (ArbVG), Gesetzesnummer `10008329`: § 88a
-(`NOR12097059`), § 88b (`NOR40188840`), § 169 (`NOR12112274`). Vorfassung (historisch, bis 31. Dezember 2016): § 88b (`NOR12097060`).
+(`NOR12097059`), § 88b (`NOR40188840`), § 169 (`NOR12112274`), § 170 (`NOR40222272`). Vorfassung (historisch, bis 31. Dezember 2016): § 88b (`NOR12097060`).
 
 Zitate:
 * **§ 88a Abs 1 Satz 1 ArbVG:** „In einem Konzern im Sinne des § 15 des Aktiengesetzes 1965 oder des § 115 des Gesetzes über Gesellschaften mit beschränkter Haftung, in dem in mehr als einem Unternehmen Betriebsräte bestehen, kann eine Konzernvertretung zur Vertretung der gemeinsamen Interessen der in diesem Konzern beschäftigten Arbeitnehmer errichtet werden.“
@@ -34,6 +34,7 @@ Zitate:
 * **§ 88b Abs 6 Z 2 ArbVG:** „die Mitgliedschaft zum Zentralbetriebsrat (Betriebsrat) erlischt,“
 * **§ 88b Abs 7 Satz 1 ArbVG:** „Spätestens drei Monate vor Ablauf der Tätigkeitsdauer hat eine vom Vorsitzenden einzuberufende Versammlung der Zentralbetriebsratsvorsitzenden die Zahl der jeweiligen Delegierten und Ersatzdelegierten (§ 88a Abs. 6) für die nächste Tätigkeitsdauer mit Beschluß zu bestimmen.“
 * **§ 169 ArbVG:** „Für die Berechnung und den Lauf der in diesem Bundesgesetz festgesetzten Fristen gelten die Bestimmungen der §§ 32 und 33 des Allgemeinen Verwaltungsverfahrensgesetzes 1991, BGBl. Nr. 51.“
+* **§ 170 Abs 1 ArbVG:** „Die Tätigkeitsdauer von Organen der betrieblichen Interessenvertretung nach diesem Gesetz sowie der Behindertenvertrauenspersonen nach § 22a BEinstG, die im Zeitraum von 16. März 2020 bis 31. Oktober 2020 endet, verlängert sich bis zur Konstituierung eines entsprechenden Organs der betrieblichen Interessenvertretung, das nach dem 31. Oktober 2020 unter Einhaltung der dafür vorgesehenen Fristen gewählt worden ist.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -53,13 +54,22 @@ Abgefragt am 26. Dezember 2026 (Justiz): zu § 88a drei Rechtssätze, zu § 88b 
   keinem zustimmenden Zentralbetriebsrat zugehört.
 * **Delegierte je Zentralbetriebsrat (`arbvg_kvDelegierte_grenzen`):** Zwei bis 500 Arbeitnehmer, ab dem 501. drei; Bruchteile von 500
   zählen voll.
+* **Frühjahr 2020 verlängert (`arbvg_kvEnde_fruehjahr2020`):** Lief die Tätigkeitsdauer zwischen 16. März und 31. Oktober 2020 ab,
+  lief sie bis zur Konstituierung eines danach gewählten Organs weiter.
 
 **Annahmen:** Wird ein Betriebsausschuss oder Betriebsrat nach § 88a Abs 8 an Stelle eines Zentralbetriebsrates tätig, steht er in
 der Liste wie ein Zentralbetriebsrat. Die Zahl der im Konzern Beschäftigten ist Eingabe (§ 88a Abs 1 letzter Satz: Zahlen der
-letzten Zentralbetriebsratswahlen).
+letzten Zentralbetriebsratswahlen). Die Tätigkeitsdauer wird ab der Konstituierung in Jahren gezählt (§ 61 Abs 1 zweiter Satz mit
+dem Beginn nach Ablauf der früheren Dauer nicht gerechnet). Ob eine Verordnung den Endtermin 31. Oktober 2020 verlängert hat
+(§ 272 Abs 34), wurde nicht geprüft: Für Abläufe bis 31. Dezember 2020 danach ist das Ergebnis offen. Die Frist des § 88b Abs 7
+ist rückwärts ohne Verschiebung an freien Tagen gerechnet (Lesart; die Gegenlesart verschiebt). Allgemeine COVID-Regeln für
+Klagefristen im Frühjahr 2020 (§ 88b Abs 5 Z 5) wurden nicht geprüft.
 
 ## Nicht modelliert
 
+* @nicht-modelliert p170/abs2: Hemmung der Fristen der §§ 105 Abs 4 und 107 bis 30. April 2020; betrifft Kündigungs- und Entlassungsanfechtung.
+* @nicht-modelliert p170/abs3: Betriebsvereinbarungen zur Corona-Kurzarbeit (§ 97 Abs 1 Z 13).
+* @nicht-modelliert p170/abs4: Sinngemäße Geltung für Land- und Forstarbeiter.
 * @nicht-modelliert p88a/abs3/satz1: Einberufung der Versammlung der Zentralbetriebsratsvorsitzenden durch einen Vorsitzenden; Verfahrensschritt.
 * @nicht-modelliert p88a/abs3/satz2: Leitung der Versammlung; Organisation.
 * @nicht-modelliert p88a/abs4/satz1: Feststellung der Delegiertenzahl durch Beschluß; das Ergebnis rechnet `kvDelegierte`, der Beschluss selbst ist Verfahrensschritt.
@@ -85,7 +95,7 @@ letzten Zentralbetriebsratswahlen).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 88a, 88b ArbVG, OGH RS0051098 | `arbvg_kvErrichtung_grenzen`, `arbvg_kvDelegierte_grenzen`, `arbvg_kvBeendigung_faelle`, `arbvg_kvKlage_frist`
+-- Modultabelle: §§ 88a, 88b ArbVG, OGH RS0051098 | `arbvg_kvErrichtung_grenzen`, `arbvg_kvDelegierte_grenzen`, `arbvg_kvBeendigung_faelle`, `arbvg_kvKlage_frist`, `arbvg_kvEnde_fruehjahr2020`
 
 namespace AustrianLawLean.ArbVG.Konzernvertretung88a
 
@@ -160,16 +170,20 @@ def kvNachAenderung (art : KvAenderung) (vertreten : Nat) (bisher : Nat) : Nat :
   | .ausscheidendesUnternehmen => 0
 
 /-- **§ 88a Abs 10:** Bei Teilkonzernen nehmen die dort errichteten Konzernvertretungen an der Errichtung teil, nicht die
-    Zentralbetriebsräte dieser Teilkonzerne unmittelbar.
+    Zentralbetriebsräte dieser Teilkonzerne unmittelbar. Nimmt aus diesem Bereich eine Vertretung teil? Für einen Teilkonzern ohne
+    Konzernvertretung sagt der Satz nichts (`offen`).
     @key 10008329/p88a/abs10 -/
-def kvTeilnehmer (imTeilkonzern teilkonzernvertretung : Bool) : Bool := !imTeilkonzern || teilkonzernvertretung
+def kvTeilnehmer (imTeilkonzern teilkonzernvertretung : Bool) : Wertung :=
+  if !imTeilkonzern || teilkonzernvertretung then ja else offen
 
 /-- **§ 88b Abs 2:** Wahl des Vorsitzenden gültig bei Anwesenheit mindestens der Hälfte der Delegierten, gewählt mit einfacher
-    Mehrheit der abgegebenen Stimmen.
+    Mehrheit der abgegebenen Stimmen. Unmögliche Zahlen (mehr Anwesende als Delegierte, mehr Stimmen als abgegeben, mehr
+    abgegeben als anwesend) geben `none`.
     @key 10008329/p88b/abs2/satz1
     @key 10008329/p88b/abs2/satz2 -/
-def kvVorsitzGewaehlt (delegierte anwesend stimmen abgegeben : Nat) : Bool :=
-  delegierte ≤ 2 * anwesend && abgegeben < 2 * stimmen
+def kvVorsitzGewaehlt (delegierte anwesend stimmen abgegeben : Nat) : Option Bool :=
+  if delegierte < anwesend ∨ anwesend < abgegeben ∨ abgegeben < stimmen then none
+  else some (delegierte ≤ 2 * anwesend && abgegeben < 2 * stimmen)
 
 /-- **§ 88b Abs 3 Satz 2:** Muss der Vorsitzende einberufen? Seit dem Jahresbeginn noch keine Sitzung, oder mindestens ein Viertel
     der Delegierten verlangt es.
@@ -185,6 +199,26 @@ def kvZweiDrittel (stimmen delegierte : Nat) : Bool := 2 * delegierte ≤ 3 * st
 /-- Tätigkeitsdauer in Jahren: fünf, für Organe mit Konstituierung bis 31. Dezember 2016 vier.
     @key 10008329/p88b/abs5/satz1 -/
 def kvDauerJahre (konstituiert : Datum) : Nat := if konstituiert.lt ⟨2017, 1, 1⟩ then 4 else 5
+
+/-- Folge des § 170 Abs 1 für eine Tätigkeitsdauer, die an einem Tag abläuft. -/
+inductive Ablauf2020 where
+  /-- Keine Verlängerung: Ablauf am regulären Tag. -/
+  | regulaer (tag : Datum)
+  /-- Verlängert bis zur Konstituierung des nach dem 31. Oktober 2020 gewählten Organs. -/
+  | verlaengert
+  /-- Ablauf nach dem 31. Oktober bis Ende 2020: Verlängerung des Endtermins durch Verordnung nicht geprüft. -/
+  | offenerEndtermin
+  deriving DecidableEq
+
+/-- **§ 170 Abs 1:** Verlängerung, wenn der reguläre Ablauf zwischen 16. März und 31. Oktober 2020 liegt.
+    @key 10008329/p170/abs1 -/
+def fortdauer2020 (regulaer : Datum) : Ablauf2020 :=
+  if (⟨2020, 3, 16⟩ : Datum).le regulaer && regulaer.le ⟨2020, 10, 31⟩ then .verlaengert
+  else if (⟨2020, 10, 31⟩ : Datum).lt regulaer && regulaer.le ⟨2020, 12, 31⟩ then .offenerEndtermin
+  else .regulaer regulaer
+
+/-- **§ 88b Abs 5 Satz 1 mit § 170 Abs 1:** Ende der Tätigkeitsdauer der Konzernvertretung (Zeitablauf, keine Verschiebung). -/
+def kvTaetigkeitsEnde (konstituiert : Datum) : Ablauf2020 := fortdauer2020 (konstituiert.plusJahre (kvDauerJahre konstituiert))
 
 /-- Gründe, die die Tätigkeit vorzeitig beenden (§ 88b Abs 5 Z 1 bis 5). -/
 inductive KvEnde where
@@ -227,7 +261,7 @@ def kvMitgliedschaftErloschen (dauerBeendet zbrMitgliedschaftErloschen ruecktrit
   dauerBeendet || zbrMitgliedschaftErloschen || ruecktrittOderAbberufung
 
 /-- **§ 88b Abs 7 Satz 1:** Die Versammlung bestimmt spätestens drei Monate vor Ablauf der Tätigkeitsdauer die Delegiertenzahl:
-    letzter Tag dafür, gezählt drei Monate vor dem Ende (ohne Verschiebung; eine Rückwärtsfrist).
+    letzter Tag dafür, gezählt drei Monate vor dem Ende (Rückwärtsfrist; ohne Verschiebung an freien Tagen, Lesart).
     @key 10008329/p88b/abs7/satz1 -/
 def kvVorbereitungSpaetestens (ablauf : Datum) : Datum := monateZurueck ablauf 3
 
@@ -255,16 +289,18 @@ theorem arbvg_kvDelegierte_grenzen :
 theorem arbvg_kvEntsendung_beispiel :
     kvEntsendung 2 501 (fun i => if i = 0 then 60 else 40) = [2, 1] := by decide +kernel
 
-/-- **Satz (§ 88a Abs 7, 10):** Neue Unternehmen bringen ihre Delegierten dazu, ausscheidende verlieren sie; im Teilkonzern nur die
-    Konzernvertretung. -/
+/-- **Satz (§ 88a Abs 7, 10):** Neue Unternehmen bringen ihre Delegierten dazu, ausscheidende verlieren sie; im Teilkonzern mit
+    Konzernvertretung nimmt diese teil, ohne sie ist offen. -/
 theorem arbvg_kvAenderung_faelle :
     kvNachAenderung .neuesUnternehmen 501 0 = 3 ∧ kvNachAenderung .ausscheidendesUnternehmen 501 3 = 0 ∧
-    kvTeilnehmer true false = false ∧ kvTeilnehmer true true = true ∧ kvTeilnehmer false false = true := by decide
+    kvTeilnehmer true false = offen ∧ kvTeilnehmer true true = ja ∧ kvTeilnehmer false false = ja := by decide
 
 /-- **Satz (§ 88b Abs 2 und 3):** Die Hälfte anwesend genügt; bei Stimmengleichheit ist niemand gewählt; ein Viertel verlangt die
     Sitzung. -/
 theorem arbvg_kvVorsitz_grenzen :
-    kvVorsitzGewaehlt 10 5 3 5 = true ∧ kvVorsitzGewaehlt 10 4 3 4 = false ∧ kvVorsitzGewaehlt 10 6 3 6 = false ∧
+    kvVorsitzGewaehlt 10 5 3 5 = some true ∧ kvVorsitzGewaehlt 10 4 3 4 = some false ∧
+    kvVorsitzGewaehlt 10 6 3 6 = some false ∧ kvVorsitzGewaehlt 10 20 30 5 = none ∧ kvVorsitzGewaehlt 10 11 3 5 = none ∧
+    kvVorsitzGewaehlt 10 5 3 6 = none ∧ kvVorsitzGewaehlt 10 6 4 3 = none ∧
     kvEinberufenPflicht false 3 12 = true ∧ kvEinberufenPflicht false 2 12 = false ∧ kvEinberufenPflicht true 0 12 = true := by decide
 
 /-- **Satz (§ 88b Abs 5):** Genau die Hälfte repräsentiert beendet die Tätigkeit, mehr als die Hälfte nicht; acht von zwölf Delegierten
@@ -278,6 +314,15 @@ theorem arbvg_kvBeendigung_faelle :
 theorem arbvg_kvDauer_grenzen :
     kvDauerJahre ⟨2016, 12, 31⟩ = 4 ∧ kvDauerJahre ⟨2017, 1, 1⟩ = 5 ∧ kvMitgliedschaftErloschen false true false = true ∧
     kvMitgliedschaftErloschen false false false = false := by decide
+
+/-- **Satz (§ 170 Abs 1):** Konstituiert am 1. Juni 2016 (vier Jahre) lief die Konzernvertretung weiter; 15. März 2020 nicht, 16. März
+    und 31. Oktober schon, danach bis Jahresende offen, 2021 regulär. -/
+theorem arbvg_kvEnde_fruehjahr2020 :
+    kvTaetigkeitsEnde ⟨2016, 6, 1⟩ = .verlaengert ∧ fortdauer2020 ⟨2020, 3, 15⟩ = .regulaer ⟨2020, 3, 15⟩ ∧
+    fortdauer2020 ⟨2020, 3, 16⟩ = .verlaengert ∧ fortdauer2020 ⟨2020, 10, 31⟩ = .verlaengert ∧
+    fortdauer2020 ⟨2020, 11, 1⟩ = .offenerEndtermin ∧ fortdauer2020 ⟨2020, 12, 31⟩ = .offenerEndtermin ∧
+    fortdauer2020 ⟨2021, 1, 1⟩ = .regulaer ⟨2021, 1, 1⟩ ∧ kvTaetigkeitsEnde ⟨2024, 2, 29⟩ = .regulaer ⟨2029, 2, 28⟩ := by
+  decide +kernel
 
 /-- **Satz (§ 88b Abs 7):** Läuft die Tätigkeit am 31. Mai 2027 ab, ist der letzte Tag der 28. Februar 2027. -/
 theorem arbvg_kvVorbereitung_beispiel :
@@ -293,5 +338,9 @@ theorem arbvg_kvKlage_frist :
 theorem arbvg_kvSchwellen_weitere :
     kvZustimmungReicht [⟨400, true⟩, ⟨400, true⟩, ⟨50, false⟩, ⟨50, false⟩] 900 = false ∧
     kvNachAenderung .neuesUnternehmen 501 2 = 5 ∧ kvEinberufenPflicht false 2 10 = false := by decide
+
+/-- **Satz (§ 88b Abs 2):** Alle Delegierten anwesend und alle Stimmen für eine Person sind möglich. -/
+theorem arbvg_kvVorsitz_alle_stimmen :
+    kvVorsitzGewaehlt 10 10 6 10 = some true ∧ kvVorsitzGewaehlt 10 5 5 5 = some true := by decide
 
 end AustrianLawLean.ArbVG.Konzernvertretung88a
