@@ -37,8 +37,12 @@ ein Ende vor dem 1. 1. 2015 `none`. § 51 Abs 6 lautete in der Fassung bis 31. 7
 Abgefragt am 26. 12. 2026 (`ris.py judikatur`): Rechtssätze zu § 51 und § 56 (Justiz, Vwgh) kein Treffer; Entscheidungstexte mit den
 Suchworten ‚Oö. LVBG UND Abfertigung‘ sechs Treffer und ‚Oö. LVBG UND Verjährung‘ fünf.
 * OGH 9 ObA 94/16p, 18. 8. 2016 (ECLI:AT:OGH0002:2016:009OBA00094.16P.0818.000): Der Abfertigungsanspruch wird erst mit dem Ende des
-  Dienstverhältnisses fällig, die Sechsmonatsfrist beginnt dann; eine Eigenkündigung aus wichtigem Grund steht ihr nicht entgegen
-  (RS0060132, RS0031717). Darum ist `faellig` eine Eingabe, bei Abfertigung das Ende.
+  Dienstverhältnisses fällig, die Sechsmonatsfrist beginnt dann. Darum ist `faellig` eine Eingabe, bei Abfertigung das Ende. Ob die
+  Selbstkündigung in diesem Fall den Anspruch wahrte, entschied der OGH nicht: Das war nach den Voraussetzungen der Rechtsprechung im
+  fortgesetzten Verfahren zu prüfen.
+* OGH RS0060132 (zur GewO 1859, auch zu 9 ObA 94/16p geführt): Ist aus der Erklärung klar erkennbar, dass der Arbeitnehmer einen
+  wichtigen Lösungsgrund in Anspruch nimmt, steht der Abfertigung nicht entgegen, dass er kündigte, statt auszutreten. Ebenso
+  RS0031717 (zum AngG) für eine Kündigung, die in Wahrheit ein begründeter Austritt ist.
 * OGH 9 ObA 13/21h, 29. 4. 2021 (ECLI:AT:OGH0002:2021:009OBA00013.21H.0429.000): zur früheren Fassung des § 51 Abs 6.
 * OGH 9 ObA 6/05f, 29. 6. 2005 (ECLI:AT:OGH0002:2005:009OBA00006.05F.0629.000): Bemessung nach dem letzten Bezug, auch bei
   nicht nur vorübergehender Teilzeit (zu § 56 Abs 9).
@@ -47,7 +51,7 @@ Suchworten ‚Oö. LVBG UND Abfertigung‘ sechs Treffer und ‚Oö. LVBG UND Ve
 
 ## Befunde
 
-* **Selbstkündigung schließt die Abfertigung nicht immer aus.** Aus wichtigem Grund, der klar erkennbar geltend gemacht wird, wahrt sie den Anspruch (OGH 9 ObA 94/16p,
+* **Selbstkündigung schließt die Abfertigung nicht immer aus.** Aus wichtigem Grund, der klar erkennbar geltend gemacht wird, wahrt sie den Anspruch (RS0060132, RS0031717;
   `eigenkuendigung_wichtiger_grund`); Abs 3 und 5 geben ihn nach Eheschließung, Geburt, vor dem Ende
   einer Karenz oder bei Pension (`selbstkuendigung_mit_kind`, `ohne_grund_keine`).
 * **Die Staffel ist eine Stufenfunktion** mit Sprüngen nach 3, 5, 10, 15, 20 und 25 Jahren (`monatsbezuege_stufen`).
@@ -242,7 +246,7 @@ structure Fall where
   abs5 : Option Alterslage
   /-- Besteht beim Ausscheiden ein weiteres Dienstverhältnis zu einer inländischen Gebietskörperschaft? -/
   weiteresDienstverhaeltnis : Bool
-  /-- OGH 9 ObA 94/16p (RS0060132, RS0031717): Ist aus der Selbstkündigung klar erkennbar, dass ein wichtiger Lösungsgrund in Anspruch
+  /-- RS0060132, RS0031717 (für § 56 herangezogen in OGH 9 ObA 94/16p): Ist aus der Selbstkündigung klar erkennbar, dass ein wichtiger Lösungsgrund in Anspruch
       genommen wird, und liegt er vor? Dann steht sie der Abfertigung nicht entgegen. Nur bei `kuendigungSelbst` gelesen. -/
   eigenkuendigungWichtig : Wertung
   /-- § 56 Abs 13 Satz 4: Sind gesetzliche Erben vorhanden, zu deren Erhaltung der Erblasser gesetzlich verpflichtet war? Nur bei `tod`
@@ -416,7 +420,7 @@ theorem ausnahme_beispiele :
     (Ausnahme.karenz .ja false).greift = .ja ∧ (Ausnahme.karenz .nein false).greift = .nein ∧
     (Ausnahme.bildungskarenz .ja false).greift = .ja ∧ (Ausnahme.eheschliessung .ja false).greift = .ja := by decide
 
-/-- Eigenkündigung aus wichtigem Grund (OGH 9 ObA 94/16p): wahrt die Abfertigung; offen bleibt offen, außer eine Ausnahme des Abs 3 greift. -/
+/-- Eigenkündigung aus wichtigem Grund (RS0060132, RS0031717): wahrt die Abfertigung; offen bleibt offen, außer eine Ausnahme des Abs 3 greift. -/
 theorem eigenkuendigung_wichtiger_grund :
     anspruch { muster with art := .kuendigungSelbst, eigenkuendigungWichtig := .ja } = some (.abfertigung 3600000) ∧
     anspruch { muster with art := .kuendigungSelbst, eigenkuendigungWichtig := .offen } = none ∧
