@@ -280,7 +280,7 @@ def arbvgEnde2020 (regulaer : Datum) (neueKonstituierung : Option Datum) : Ende2
 
 /-! ## Nicht gerechnet
 
-@nicht-modelliert p170/abs2: Fristenhemmung im Frühjahr 2020 nur für §§ 105 Abs 4 und 107; siehe die Kündigungsmodule
+@nicht-modelliert p170/abs2: Fristenhemmung im Frühjahr 2020 nur für §§ 105 Abs 4 und 107; dort gerechnet (`ArbVG.Kuendigungsverfahren.coronaFristEnde`)
 @nicht-modelliert p170/abs3: Betriebsvereinbarungen zur Kurzarbeit im Frühjahr 2020
 @nicht-modelliert p170/abs4: Geltung im Landarbeitsrecht
 @nicht-modelliert p62c/abs1/satz3: Verweis auf die Regeln für den Betriebsrat; die Module gelten dafür
