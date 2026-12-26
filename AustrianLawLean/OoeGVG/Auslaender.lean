@@ -47,7 +47,7 @@ nimmt Rechtstitel vor dem 1. Dezember 1994 überhaupt aus.
 
 ## Befunde
 
-* Beim Ausländerbegriff zählt bei den Organen schon die Hälfte, bei der Beteiligung erst mehr (`halbe_organe_genuegen`).
+* Bei Gesellschaften zählt beim Ausländerbegriff für die Organe schon die Hälfte, bei der Beteiligung erst mehr (`halbe_organe_genuegen`).
 * Die Hypothek einer Bank und die Privatzimmervermietung unterliegen dem Gesetz nicht (`bank_und_privatzimmer`).
 
 ## Nicht modelliert
@@ -152,8 +152,8 @@ theorem eu_immer_ausgenommen (p : Person) (f : Bool) (h : p.unionsGleichgestellt
     keine Genehmigung; wer nur sonst berechtigt ist, bekommt dafür `offen`; ohne Freizeitzweck genügt jede Freiheit.
     @key p9/abs2 -/
 theorem ewr_freizeit (f : Freiheit) (w : Wertung) :
-    ausgenommen ⟨.mensch false, false, some .kapital, true, w⟩ true = .ja
-      ∧ ausgenommen ⟨.mensch false, false, some .kapital, false, w⟩ true = .offen
+    ausgenommen ⟨.mensch false, false, some f, true, w⟩ true = .ja
+      ∧ ausgenommen ⟨.mensch false, false, some f, false, w⟩ true = .offen
       ∧ ausgenommen ⟨.mensch false, false, some f, false, w⟩ false = .ja
       ∧ ausgenommen ⟨.mensch false, false, none, true, w⟩ false = .nein := by
   cases f <;> simp [ausgenommen]

@@ -70,7 +70,8 @@ theorem frage_stimmzettel_vergessen : (ausgabe ⟨2028, 4, 23⟩ true false true
 
 open BPraesWG.Wahlwerbung in
 /-- **Frage:** Darf eine Wahlwerberin am 1. März 2028 eine anonyme Spende von 200 Euro annehmen?
-    **Antwort:** Nein, anonyme Spenden über 150 Euro sind verboten (§ 24a Abs 5 Z 8 BPräsWG). Angenommen ist eine Wahl mit
+    **Antwort:** Nein, anonyme Spenden über 150 Euro sind verboten (§ 24a Abs 5 Z 8 BPräsWG). Die Regel gilt nur vom
+    Stichtag bis zur Wahl. Angenommen ist eine Wahl mit
     Stichtag 22. Februar und Wahltag 23. April 2028 (Abs 8). Bei der Wahl 2022 lag die Grenze bei 1 000 Euro. -/
 theorem frage_anonyme_spende :
     annahmeVerboten beispielStichtag beispielWahltag ⟨2028, 3, 1⟩ { musterSpende 20000 with anonymerSpender := true } =
@@ -82,15 +83,16 @@ theorem frage_anonyme_spende :
 open BPraesWG.Wahlwerbung in
 /-- **Frage:** Muss eine Spende von 600 Euro vom 1. März 2028 mit Namen und Anschrift ausgewiesen werden?
     **Antwort:** Ja, wenn es der Gesamtbetrag dieser Person ist (§ 24a Abs 3 BPräsWG; das Modell liest den Gesamtbetrag je
-    Spender). Angenommen ist eine Wahl mit Stichtag 22. Februar und Wahltag 23. April 2028 (Abs 8). -/
+    Spender). Die Regel gilt nur vom Stichtag bis zur Wahl. Angenommen ist eine Wahl mit Stichtag 22. Februar und Wahltag 23. April 2028 (Abs 8). -/
 theorem frage_ausweisen_600 : ausweispflichtig beispielStichtag beispielWahltag ⟨2028, 3, 1⟩ 60000 = some .ja ∧
     ausweispflichtig beispielStichtag beispielWahltag ⟨2028, 3, 1⟩ 50000 = some .nein := by
   decide
 
 open BPraesWG.Kosten in
 /-- **Frage:** Bekommt eine Gemeinde mit 4 000 Wahlberechtigten für eine Wahl 2028 ohne zweiten Wahlgang 6 680 Euro?
-    **Antwort:** Offen. Nach dem am 26. Dezember 2026 abgerufenen Text ja (1,67 Euro je Wahlberechtigtem, § 25 Abs 1
-    BPräsWG); bis zur Wahl kann sich der Satz aber nach Abs 2 mit dem Verbraucherpreisindex ändern. -/
+    **Antwort:** Offen. Nach dem Stand vom 26. Dezember 2026 wären es 6 680 Euro (1,67 Euro je Wahlberechtigtem, § 25
+    Abs 1 BPräsWG). Steigt der Verbraucherpreisindex bis zur Wahl um mehr als zehn Prozent, ändert sich der Satz
+    (Abs 2). -/
 theorem frage_gemeinde_entschaedigung : entschaedigung ⟨2028, 4, 23⟩ false 4000 = some 668000 := by
   decide
 

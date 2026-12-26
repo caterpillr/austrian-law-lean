@@ -125,4 +125,10 @@ example : anweisungFristEnde ⟨2028, 4, 23⟩ = ⟨2030, 4, 23⟩ ∧ anweisung
     anweisungRechtzeitig ⟨2028, 4, 23⟩ ⟨2030, 4, 24⟩ = false ∧ anweisungFristEnde ⟨2028, 2, 29⟩ = ⟨2030, 2, 28⟩ := by
   decide +kernel
 
+/-- Grenztage der Sätze. -/
+example : satz ⟨2011, 10, 1⟩ false = some 67 ∧ satz ⟨2017, 7, 12⟩ false = some 67 ∧ satz ⟨2017, 7, 13⟩ false = some 75 ∧
+    satz ⟨2022, 3, 31⟩ false = some 75 ∧ satz ⟨2022, 4, 1⟩ false = some 84 ∧ satz ⟨2023, 3, 31⟩ false = some 84 ∧
+    satz ⟨2023, 4, 1⟩ false = some 93 := by
+  decide
+
 end AustrianLawLean.BPraesWG.Kosten

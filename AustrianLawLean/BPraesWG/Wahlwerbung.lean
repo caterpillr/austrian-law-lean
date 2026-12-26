@@ -268,8 +268,8 @@ structure Spende where
   entgeltlicheWerbung : Bool
 
 /-- Abs 5 Z 5 in der am Tag geltenden Fassung. Seit 2024: jeder unmittelbare Anteil oder mittelbar mindestens 10 %. Davor:
-    „mit mindestens 25 vH beteiligt“; ob mittelbare Anteile mitzählen, sagt der Text nicht: Erreicht erst die Summe beider
-    25 %, ist das Ergebnis `offen`. -/
+    „mit mindestens 25 vH beteiligt“; ob mittelbare Anteile mitzählen, sagt der Text nicht: Reicht der unmittelbare Anteil allein nicht, die Summe mit dem mittelbaren aber schon, ist das Ergebnis
+    `offen`. -/
 def beteiligungVerbot (tag : Datum) (s : Spende) : Option Wertung :=
   if tag.lt ⟨2012, 7, 5⟩ then none
   else if tag.lt ⟨2024, 1, 1⟩ then

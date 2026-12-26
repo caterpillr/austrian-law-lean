@@ -205,7 +205,7 @@ structure Rahmen where
   verfall : Bool
   deriving DecidableEq
 
-/-- Geltungsbeginn je Handlung. -/
+/-- Beginn der modellierten Fassung je Handlung (§ 28 Abs 2 und 3). -/
 def tatGiltAb : Tat → Datum
   | .herstellenOderVerteilen => ⟨2002, 1, 1⟩
   | .kennzeichnen => ⟨2004, 1, 1⟩
@@ -222,6 +222,14 @@ example : strafrahmen .herstellenOderVerteilen ⟨2028, 4, 1⟩ false false = so
     strafrahmen .kennzeichnen ⟨2028, 4, 1⟩ true false = none ∧ strafrahmen .kennzeichnen ⟨2028, 4, 1⟩ false true = none ∧
     strafrahmen .kennzeichnen ⟨2003, 12, 31⟩ false false = none ∧
     strafrahmen .herstellenOderVerteilen ⟨2001, 12, 31⟩ false false = none := by
+  decide
+
+/-- Grenztage: 1. Jänner 2024 sowie Beginn der modellierten Strafbestimmungen 2002 und 2004. -/
+example : ausgabe ⟨2024, 1, 1⟩ false true true = some ⟨true, true⟩ ∧ kuvertfarbe ⟨2024, 1, 1⟩ false = some .blau ∧
+    kuvertfarbe ⟨2023, 12, 31⟩ false = none ∧ verzeichnisZulaessig ⟨2024, 1, 1⟩ musterVerzeichnis = some true ∧
+    verzeichnisZulaessig ⟨2023, 12, 31⟩ musterVerzeichnis = none ∧
+    strafrahmen .herstellenOderVerteilen ⟨2002, 1, 1⟩ false false = some ⟨21800, 14, true⟩ ∧
+    strafrahmen .kennzeichnen ⟨2004, 1, 1⟩ false false = some ⟨21800, 14, false⟩ := by
   decide
 
 end AustrianLawLean.BPraesWG.Stimmabgabe

@@ -152,7 +152,8 @@ structure Ausnahmen where
   /-- lit b: §§ 13 und 15 Liegenschaftsteilungsgesetz. -/
   liegenschaftsteilung : Bool
   /-- lit c: zwischen Ehegatten, eingetragenen Partnern, Verwandten in gerader Linie und bis zum zweiten Grad der
-  Seitenlinie sowie Wahlkindern. -/
+  Seitenlinie sowie Wahlkindern, auch wenn der Ehegatte oder Partner einer dieser Personen gemeinsam mit ihr
+  erwirbt. -/
   angehoerige : Bool
   /-- lit d: durch einen Miteigentümer bei Aufhebung der Gemeinschaft oder Änderung der Quoten. -/
   miteigentuemer : Bool
@@ -174,8 +175,9 @@ def artPflichtig : Art → Wertung
 /-- § 13 Abs 2 und 3: Ist das Geschäft ausgenommen?
     @key p13/abs2 -/
 def ausnahme (art : Art) (a : Ausnahmen) : Bool :=
-  a.agrarOderDienstbarkeit || a.liegenschaftsteilung || a.angehoerige || a.miteigentuemer
-  || (match a.gemeinsamMitInlaenderAnteil with | some p => decide (5000 ≤ p) | none => false)
+  a.agrarOderDienstbarkeit || a.liegenschaftsteilung || a.angehoerige
+  || (art == .eigentum && a.miteigentuemer)
+  || (art == .eigentum && (match a.gemeinsamMitInlaenderAnteil with | some p => decide (5000 ≤ p) | none => false))
   || (art == .eigentum && (match a.arrondierungM2 with | some m => decide (m ≤ 500) | none => false))
 
 /-- § 13 Abs 3 lit b: 500 m² Grundstückskauf sind noch frei, 501 m² nicht, ein Baurecht gar nicht; beim gemeinsamen Erwerb
@@ -185,7 +187,9 @@ theorem arrondierung : ausnahme .eigentum ⟨false, false, false, false, none, s
     ∧ ausnahme .eigentum ⟨false, false, false, false, none, some 501⟩ = false
     ∧ ausnahme .baurecht ⟨false, false, false, false, none, some 500⟩ = false
     ∧ ausnahme .eigentum ⟨false, false, false, false, some 5000, none⟩ = true
-    ∧ ausnahme .eigentum ⟨false, false, false, false, some 4999, none⟩ = false := by decide
+    ∧ ausnahme .eigentum ⟨false, false, false, false, some 4999, none⟩ = false
+    ∧ ausnahme .baurecht ⟨false, false, false, false, some 5000, none⟩ = false
+    ∧ ausnahme .baurecht ⟨false, false, false, true, none, none⟩ = false := by decide
 
 /-- § 13 Abs 1: Braucht das Geschäft die Genehmigung der Bezirksverwaltungsbehörde? `none` vor dem Geltungsbeginn.
     @key p13/abs1 -/

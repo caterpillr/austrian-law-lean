@@ -51,7 +51,8 @@ theorem frage_pauschalierte_landwirtschaft :
 
 /-- **Frage:** Unsere Schule hat nur neun Monate Unterricht. Bekomme ich weniger Schulbeihilfe?
     **Antwort:** Ja, neun Zehntel, wenn jeder der neun Monate mindestens zur Hälfte Unterricht hat (§ 9 Abs 5 SchBG).
-    Nicht, wenn das Unterrichtsjahr nur wegen einer Abschlussprüfung oder Ferialpraxis verkürzt ist. -/
+    Nicht, wenn das Unterrichtsjahr nur wegen der Matura, einer Diplom- oder Abschlussprüfung
+    oder einer Ferialpraxis verkürzt ist. -/
 theorem frage_neun_monate : zehntel 2026 (List.replicate 9 ⟨30, 30⟩) false = some 9 := by decide
 
 /-- **Frage:** Unterricht ist von September bis Juni, im September aber nur eine Woche. Wird gekürzt?

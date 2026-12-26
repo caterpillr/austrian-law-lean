@@ -50,7 +50,8 @@ nicht modelliert; § 33 wendet auf Rechtsgeschäfte vor dem Inkrafttreten das Gr
 
 * Stiftungen mit genau halber ausländischer Verwaltung gelten nicht als ausländisch, Gesellschaften mit halber
   ausländischer Beteiligung schon (`haelfte`).
-* Zehn Jahre legaler Aufenthalt ersetzen das Landesinteresse (`zehn_jahre`).
+* Zehn Jahre legaler Aufenthalt ersetzen das Landesinteresse, wenn auch kein wichtiges öffentliches Interesse
+  beeinträchtigt wird (§ 11 Abs 2 Z 2, `zehn_jahre`).
 
 ## Nicht modelliert
 

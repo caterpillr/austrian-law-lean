@@ -37,8 +37,8 @@ Rechtsgeschäfte ist die frühere Fassung anzuwenden).
 
 ## Befunde
 
-* Ein gewöhnlicher Mietvertrag einer ausländischen Person braucht nur bei demselben wirtschaftlichen Zweck eine
-  Genehmigung (§ 17 Abs 2).
+* Ein gewöhnlicher Mietvertrag einer ausländischen Person braucht keine Genehmigung, außer er verschafft eine Stellung wie einem Eigentümer oder Wohnberechtigten
+  (§ 17 Abs 1 Z 2) oder erreicht denselben wirtschaftlichen Zweck (§ 17 Abs 2).
 * Ohne Interesse des Landes oder einer Gemeinde und ohne zehn Jahre Hauptwohnsitz ist § 19 nie erfüllt
   (`ohne_interesse_und_wohnsitz_nie`).
 
@@ -145,18 +145,20 @@ theorem umgehung (w : Wertung) : artPflichtig .anderes w = w ∧ artPflichtig .e
   exact ⟨rfl, rfl⟩
 
 /-- §§ 17 und 18: Braucht der Erwerb die Genehmigung der Landesregierung? `frei` sind die Ausnahmen des § 18
-    (`Verfahren.genehmigungsfrei18`). `stichtag` ist der Vertragstag; `none` vor dem 7. Mai 2019.
+    (`Verfahren.genehmigungsfrei18`); Z 4 (Liegenschaftsteilung) befreit nur die Übertragung von Eigentum. `stichtag` ist der Vertragstag; `none` vor dem 7. Mai 2019.
     @key p17/abs1 -/
 def genehmigungNoetig (stichtag : Datum) (e : Erwerber) (g : Gleichstellung) (art : Art) (derselbeZweck : Wertung)
     (verhaeltnis : Ausnahme18) : Option Wertung :=
   if Datum.lt stichtag novelle2019 then none
-  else if !istAuslaendisch e || genehmigungsfrei18 { verhaeltnis with stichtag := stichtag } then some .nein
+  else if !istAuslaendisch e || genehmigungsfrei18 
+      { verhaeltnis with stichtag := stichtag, liegenschaftsteilung := verhaeltnis.liegenschaftsteilung && art == .eigentum } then some .nein
   else some (Wertung.und (artPflichtig art derselbeZweck)
     (Wertung.nicht (gleichgestellt (match e with | .mensch _ => true | _ => false) g)))
 
 /-- Inländer und Ausnahmen nach § 18 brauchen nie eine Genehmigung. -/
 theorem frei_wenn (stichtag : Datum) (e : Erwerber) (g : Gleichstellung) (art : Art) (z : Wertung) (v : Ausnahme18)
-    (hs : Datum.lt stichtag novelle2019 = false) (h : istAuslaendisch e = false ∨ genehmigungsfrei18 { v with stichtag := stichtag } = true) :
+    (hs : Datum.lt stichtag novelle2019 = false) (h : istAuslaendisch e = false ∨ genehmigungsfrei18 
+      { v with stichtag := stichtag, liegenschaftsteilung := v.liegenschaftsteilung && art == .eigentum } = true) :
     genehmigungNoetig stichtag e g art z v = some .nein := by
   unfold genehmigungNoetig
   rcases h with h | h <;> simp [hs, h]
@@ -195,5 +197,12 @@ theorem ohne_interesse_und_wohnsitz_nie (a : Auslaender) (h1 : a.landesinteresse
 /-- Beispiel zu `ohne_interesse_und_wohnsitz_nie`: neun Jahre Hauptwohnsitz, unbescholten, ohne Landesinteresse. -/
 example : keinHindernisParagraph19 ⟨.nein, 0, false, .nein, 9⟩ = .nein :=
   ohne_interesse_und_wohnsitz_nie _ rfl (by decide)
+
+/-- § 18 Abs 1 Z 4: Die Liegenschaftsteilung befreit die Übertragung von Eigentum, nicht das Baurecht. -/
+example : genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨.nein, false, false⟩ .eigentum .nein
+        { fremd with liegenschaftsteilung := true } = some .nein
+    ∧ genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨.nein, false, false⟩ .baurecht .nein
+        { fremd with liegenschaftsteilung := true } = some .ja := by
+  decide +kernel
 
 end AustrianLawLean.NoeGVG.Auslaender

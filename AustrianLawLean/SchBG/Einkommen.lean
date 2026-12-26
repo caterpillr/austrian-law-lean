@@ -53,7 +53,7 @@ in der Anmerkung des RIS zu § 4: 5 944 Euro ab 1. 9. 2023 (BGBl. II Nr. 268/202
 
 1. **§ 5 Z 1, wiederkehrende Leistungen:** Der Halbsatz „sofern es sich dabei um wiederkehrende Leistungen
    handelt“ steht nach der Aufzählung aus § 3 Abs 1 und vor § 112 Z 1; er kann § 112 Z 1 nicht erfassen. Das Modell
-   bezieht ihn auf die ganze Aufzählung aus § 3 Abs 1 (Plural „Leistungen“). Die Gegenlesart, er betreffe nur Z 28,
+   bezieht ihn auf die ganze Aufzählung aus § 3 Abs 1 (Plural „Leistungen“). Die Gegenlesarten, er betreffe nur die mit „sowie“ angeschlossenen Z 25, 27 und 28 oder nur Z 28; die zweite
    rechnet `hinzurechnungZ1EngeLesart`; den Unterschied zeigt `enge_lesart_rechnet_einmalige_hinzu`. Die Ausnahme
    für Hilflosenzuschuss, Pflege- und Blindenleistungen steht nach „Z 3 lit. a“ und gilt im Modell nur dort.
 2. **§ 6 Z 3, Verlust:** Erhöht werden „Gewinne“; bei einem Verlust rechnet das Modell keine Erhöhung. Ein
@@ -76,8 +76,8 @@ in der Anmerkung des RIS zu § 4: 5 944 Euro ab 1. 9. 2023 (BGBl. II Nr. 268/202
 ## Geltungsbeginn
 
 Jede Funktion nimmt das Schuljahr; sein 1. September ist der Stichtag. Die Fassungen gelten ab den oben genannten
-Tagen (§ 26 Abs 2, 6 und 7 für §§ 4 bis 6 und 23a); Schuljahre davor geben `none`. Übergangsregeln, nach denen für
-spätere Schuljahre altes Recht gälte, enthält § 26 nicht.
+Tagen (§ 26; die Fassung des § 4 ab 1. September 2022 beruht auf § 26 Abs 22 Z 1 zu § 4 Abs 4); Schuljahre davor geben `none`. Übergangsregeln, nach denen für
+spätere Schuljahre altes Recht gälte, enthält § 26 für die modellierten Bestimmungen nicht.
 
 ## Befunde
 
@@ -91,6 +91,8 @@ spätere Schuljahre altes Recht gälte, enthält § 26 nicht.
 * Die Einkommensermittlung nach § 2 Abs 2 EStG 1988 selbst (Eingabe) und die Beträge, die § 5 Z 2 aufzählt
   (Eingabe: die abgezogene Summe).
 * § 3 Abs 3 (Nachweise) und die Hinzurechnung nach § 4 Abs 2 Satz 2 und 3 über die Wahl des Jahres hinaus.
+* Der Abzug der nach § 4 Abs 4 und § 23a außer Betracht bleibenden Beträge in `einkommen` (Eingabe: vermindertes `estg`).
+* § 23b (Schulversuche).
 * Wie geschätzt wird (§ 184 BAO) und wie nach § 3 Abs 5 Satz 2 auf ein Kalenderjahr umgerechnet wird.
 
 * @nicht-modelliert 10009531/art2p3/abs1: Maßgebliche Umstände; Familienstand und Familiengröße gehen in `SchBG/Hoehe.lean` ein.
@@ -132,7 +134,7 @@ def schaetzungPflicht (schuljahr bisher erwartet monate : Nat) (ursache : Ursach
     decide (ursache = .andere))
 
 /-- **Satz:** An der Grenze genau: 30 000 auf 27 000 Euro für zwölf Monate ist zu schätzen; ein Cent mehr
-    erwartetes Einkommen oder elf Monate nicht; und eine saisonale Verminderung auf null nie. -/
+    erwartetes Einkommen oder elf Monate nicht; und eine saisonale Verminderung auf null auch nicht. -/
 theorem schaetzungPflicht_grenze :
     schaetzungPflicht 2026 3000000 2700000 12 .andere = some true ∧
     schaetzungPflicht 2026 3000000 2700001 12 .andere = some false ∧
@@ -208,7 +210,9 @@ example :
 /-! ## Einkommen (§ 4 Abs 1 und 2) -/
 
 /-- § 4 Abs 1: Einkommen nach dem SchBG in Cent (das Einkommen nach § 2 Abs 2 EStG 1988 kann negativ sein).
-    Ausgewiesen: die Summe, wie sie der Text nennt.
+    Ausgewiesen: die Summe, wie sie der Text nennt. Die Beträge, die nach
+    § 4 Abs 4 und § 23a außer Betracht bleiben, zieht diese Funktion nicht ab: `estg` ist schon um sie vermindert
+    einzugeben.
 
     @key 10009531/art2p4/abs1 -/
 def einkommen (schuljahr : Nat) (estg : Int) (hinzurechnungen ausgleich : Nat) : Option Int :=
@@ -242,8 +246,8 @@ def istFerialarbeit (nurInFerien ueberwiegendInHauptferien : Bool) (tageAusserha
   nurInFerien || (ueberwiegendInHauptferien && decide (tageAusserhalb ≤ 14))
 
 /-- **Satz:** Für Tätigkeiten, die überwiegend in den Hauptferien liegen, gilt: 14 Tage außerhalb sind noch
-    Ferialarbeit, 15 nicht mehr; was ausschließlich in Ferien liegt (auch in Semester- oder Osterferien), zählt
-    immer. -/
+    Ferialarbeit, 15 nicht mehr; was ausschließlich in Ferien liegt (auch in Semester- oder Osterferien), zählt auch mit vielen Tagen außerhalb der
+    Hauptferien. -/
 theorem ferialarbeit_grenze :
     istFerialarbeit false true 14 = true ∧ istFerialarbeit false true 15 = false ∧
     istFerialarbeit true false 100 = true ∧ istFerialarbeit false false 0 = false := by decide

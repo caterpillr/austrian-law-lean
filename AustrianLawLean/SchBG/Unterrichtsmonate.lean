@@ -40,6 +40,10 @@ davon weniger als zur Hälfte Unterricht hat. Die Gegenlesart, die solche Monate
 rechnet `zehntelStrengeLesart`; den Unterschied zeigt `halbmonat_erst_unter_der_schwelle`. Ein Höchstgericht hat
 die Frage, soweit gefunden, nicht entschieden.
 
+* **BVwG 24. 3. 2026, W277 2316443-1** (ECLI:AT:BVWG:2026:W277.2316443.1.00, Verwaltungsgericht): Vom Lehrplan
+  vorgeschriebene Pflichtpraktika während des Unterrichtsjahres zählen zum Unterricht im Sinn des § 9 Abs 5. Ihre
+  Tage gehören daher zu den `unterrichtsTage`.
+
 ## Geltungsbeginn
 
 Modelliert sind die Fassungen der §§ 9, 11 und 11a ab 1. September 2022, also ab dem Schuljahr 2022/23; der
@@ -86,7 +90,8 @@ namespace AustrianLawLean.SchBG.Unterrichtsmonate
 open AustrianLawLean.SchBG.Hoehe
 
 /-- Ein Monat des Unterrichtsjahres, in dem Unterricht erteilt wird: seine Tage und die Tage, die der Unterricht
-    umfasst. Monate ohne Unterricht stehen nicht in der Liste. -/
+    umfasst (vom Lehrplan vorgeschriebene Pflichtpraktika eingeschlossen, BVwG W277 2316443-1). Monate ohne Unterricht
+    zählen nicht. -/
 structure Monat where
   tage : Nat
   unterrichtsTage : Nat
@@ -110,7 +115,7 @@ def zaehlendeMonate (ms : List Monat) : Nat := (ms.filter Monat.zaehlt).length
     @key 10009531/art2p11/abs6/satz2 -/
 def zehntel (schuljahr : Nat) (ms : List Monat) (nurPruefungOderPraxis : Bool) : Option Nat :=
   if schuljahr < 2022 then none
-  else some (if nurPruefungOderPraxis || decide (10 ≤ ms.length) then 10 else min 10 (zaehlendeMonate ms))
+  else some (if nurPruefungOderPraxis || decide (10 ≤ (ms.filter fun m => decide (0 < m.unterrichtsTage)).length) then 10 else min 10 (zaehlendeMonate ms))
 
 /-- Gegenlesart: Schon die Schwelle zählt nur Monate, die die Halbmonatsregel erfüllen. -/
 def zehntelStrengeLesart (schuljahr : Nat) (ms : List Monat) (nurPruefungOderPraxis : Bool) : Option Nat :=

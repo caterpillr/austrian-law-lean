@@ -43,8 +43,8 @@ open AustrianLawLean.BglGVG.Auslaender in
     Baugrundstück, ohne dass ein Staatsvertrag Sie gleichstellt. Kann die Genehmigung erteilt werden, obwohl kein
     Interesse des Landes besteht?
     **Antwort:** Ja, die Ausländerregel steht dann nicht entgegen, wenn weder staatspolitische Interessen noch ein
-    wichtiges öffentliches Interesse beeinträchtigt werden. Fehlt am Vertragstag noch ein Tag und wird auch bis zur Entscheidung
-    nichts daraus, ist die Antwort Nein; wird der zehnte Jahrestag erst während des Verfahrens erreicht, ist sie offen. -/
+    wichtiges öffentliches Interesse beeinträchtigt werden. Sind die zehn Jahre auch am Tag der Entscheidung noch nicht voll, ist die Antwort Nein; werden sie erst während
+    des Verfahrens voll, ist sie offen. -/
 theorem bgld_zehn_jahre : nichtEntgegen11 ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨.nein, .nein, some ⟨2016, 3, 2⟩, .nein⟩ = some .ja
     ∧ nichtEntgegen11 ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨.nein, .nein, some ⟨2016, 3, 2⟩, .nein⟩ = some .nein := by decide +kernel
 
@@ -70,8 +70,7 @@ open AustrianLawLean.KGVG.Auslaender in
     zweite Wohnung für Ihren Sohn, obwohl Sie schon Rechte an einem Grundstück haben. Wird genehmigt, wenn die Nutzung
     zur Widmung passt und kein Wegzug zu erwarten ist?
     **Antwort:** Ja, wenn Sie beim Vertragsabschluss seit mindestens fünf Jahren ununterbrochen den Hauptwohnsitz in
-    Österreich hatten. Sonst nach diesem Grund Nein; andere Gründe (Betriebsstätte, Raumordnung,
-    Freizeitwohnsitz) bleiben möglich. -/
+    Österreich hatten. Sonst nach diesem Grund Nein; andere Gründe (Betriebsstätte, Raumordnung) bleiben möglich. -/
 theorem ktn_zweite_wohnung : zuGenehmigen ⟨2026, 3, 2⟩ ⟨.ja, true, false, some ⟨2021, 3, 2⟩, .ja, .nein, .nein, false⟩
       = some .ja
     ∧ zuGenehmigen ⟨2026, 3, 2⟩ ⟨.ja, true, false, some ⟨2021, 3, 3⟩, .ja, .nein, .nein, false⟩ = some .nein := by
@@ -88,8 +87,8 @@ theorem noe_miete : genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨.nein,
     = some .nein := by decide +kernel
 
 open AustrianLawLean.NoeGVG.Verfahren in
-/-- **Frage:** Sie sind Drittstaatsangehöriger, wohnen seit neun Jahren in Österreich und wollen in Niederösterreich ein
-    Haus kaufen. Ein Interesse des Landes oder einer Gemeinde gibt es nicht. Kann das genehmigt werden?
+/-- **Frage:** Sie sind Drittstaatsangehörige ohne gleichstellendes Recht, haben seit neun Jahren den Hauptwohnsitz in
+    Österreich und wollen allein in Niederösterreich ein Haus kaufen. Ein Interesse des Landes oder einer Gemeinde gibt es nicht. Kann das genehmigt werden?
     **Antwort:** Nein, ohne ein solches Interesse braucht es mindestens zehn Jahre Hauptwohnsitz in Österreich. -/
 theorem noe_neun_jahre : keinHindernisParagraph19 ⟨.nein, 0, false, .nein, 9⟩ = .nein := by decide
 
