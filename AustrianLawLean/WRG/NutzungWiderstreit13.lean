@@ -66,6 +66,7 @@ Abgefragt am 26. 12. 2026: Justiz, `WRG §13` (3 Treffer), `WRG §14` (1), `WRG 
 
 ## Befunde
 
+* **Befund in Alltagssprache (`zweifel_alter_bedarf`):** Ist unklar, wie viel Wasser eine alte Anlage nutzen darf, gilt meist nur der Bedarf von damals.
 * **Alter Bedarf als Regel (`zweifel_alter_bedarf`):** Bei Zweifeln über das Maß einer bestehenden Anlage erstreckt sich das Recht in der Regel bloß auf den Bedarf zur Zeit der Bewilligung, wenn die Anlage nicht weniger leisten kann.
 * **Restwasser (`restwasser_ausnahme_nur_befristet`):** Die Ausnahme von der Restwasserbeschränkung geht nur befristet und ohne wesentliche Beeinträchtigung.
 * **Mitbenutzung: zwei Bedingungen und eine von zwei weiteren (`mitbenutzung_bedingungen`):** am zweckmäßigsten durch Mitbenutzung und nicht erheblich beeinträchtigt, dazu öffentliches Interesse oder wesentlich größere Vorteile.
@@ -259,7 +260,7 @@ theorem zweifel_alter_bedarf :
   decide
 
 /-- Ein entzogener Bedarf genügt. -/
-theorem entziehung_beispiele :
+theorem wrg_entziehung_beispiele :
     entziehtErforderliches .ja .nein .nein = .ja ∧ entziehtErforderliches .nein .ja .nein = .ja ∧ entziehtErforderliches .nein .nein .ja = .ja ∧
     entziehtErforderliches .nein .nein .nein = .nein ∧ entziehtErforderliches .nein .nein .offen = .offen := by
   decide

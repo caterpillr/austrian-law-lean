@@ -54,13 +54,17 @@ Abgefragt: `ris.py judikatur "WRG 1959 §9" --gericht Vwgh --text` (219 Treffer,
 * Die Merkmale des Gemeingebrauchs nach § 8 Abs 1 sind Eingaben (Wahrheitswerte); ob eine Nutzung „gewöhnlich“ ist, ob eine Vorrichtung eine „besondere“ ist
   oder ob ein öffentliches Interesse beeinträchtigt wird, sind unbestimmte Rechtsbegriffe, die das Modell nicht entscheidet. Die Beispiele („insbesondere zum Baden, Waschen …“)
   sind keine abschließende Liste und stehen nicht im Modell.
-* Der Gemeingebrauch nach § 8 Abs 1 gilt für **öffentliche** Gewässer; für private Gewässer gibt § 8 Abs 2 nur das Tränken und das Schöpfen mit Handgefäßen (`Ergebnis.gemeingebrauch`
-  steht in beiden Fällen für ‚ohne Bewilligung und unentgeltlich gestattet‘).
-* § 9 Abs 2: Die Möglichkeit der dort genannten Einwirkungen ist eine Eingabe (`einflussMoeglich`).
+* Der Gemeingebrauch nach § 8 Abs 1 gilt für **öffentliche** Gewässer; für **private Flüsse, Bäche und Seen** gibt § 8 Abs 2 nur das Tränken und das Schöpfen mit Handgefäßen (`Ergebnis.gemeingebrauch`
+  steht in beiden Fällen für ‚ohne Bewilligung und unentgeltlich gestattet‘). Für andere private Tagwässer, etwa einen Teich, gibt § 8 Abs 2 nichts: Es gelten § 9 Abs 2 und die Verfügung des Eigentümers (§ 5 Abs 2).
+* Errichtung oder Änderung der zur Benutzung dienenden Anlagen: bei öffentlichen Gewässern ein eigener Auslöser (§ 9 Abs 1), bei privaten Tagwässern nur unter der Bedingung des § 9 Abs 2 (in `einflussMoeglich`
+  mit umfasst, ob Benutzung oder Anlage so wirken können).
+* § 9 Abs 2: Die Möglichkeit der dort genannten Einwirkungen durch Benutzung oder Anlage ist eine Eingabe (`einflussMoeglich`).
 * § 10 Abs 1: Der notwendige Haus- und Wirtschaftsbedarf und das angemessene Verhältnis zum eigenen Grund sind unbestimmte Begriffe und Eingaben.
 
 ## Befunde
 
+* **Befund in Alltagssprache (`privat_drei_ergebnisse`):** Aus einem privaten Bach darf man mit Eimern schöpfen; bei einem Teich gilt dieses Recht für alle nicht.
+* **Befund in Alltagssprache (`anlage_oeffentlich_bewilligungspflichtig`):** Auch wer nur badet, braucht für einen neuen oder geänderten Steg an einem öffentlichen Gewässer eine Bewilligung.
 * **Pumpe oder Hand (`handpumpe_und_motorpumpe`):** Der Grundeigentümer, der für den notwendigen Haus- und Wirtschaftsbedarf Grundwasser nur mit einer handbetriebenen Pumpe fördert, braucht
   keine Bewilligung; fördert er mit Motor und steht die Entnahme nicht in einem angemessenen Verhältnis zum eigenen Grund, braucht er sie (`beurteileGrundwasser`).
 * **Artesisch geht vor (`artesisch_immer_bewilligungspflichtig`):** Ein artesischer Brunnen ist unabhängig von den Merkmalen des § 10 Abs 1 bewilligungspflichtig (§ 10 Abs 3).
@@ -90,8 +94,10 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 inductive Gewaesser where
   /-- Ein öffentliches Gewässer (§ 8 Abs 1, § 9 Abs 1). -/
   | oeffentlich
-  /-- Ein privates Tagwasser (§ 9 Abs 2) oder ein privater Fluss, Bach oder See (§ 8 Abs 2). -/
-  | privat
+  /-- Ein privater Fluss, Bach oder See (§ 8 Abs 2, § 9 Abs 2). -/
+  | privatFlussBachSee
+  /-- Ein anderes privates Tagwasser, etwa ein Teich (§ 9 Abs 2; § 8 Abs 2 gilt nicht). -/
+  | privatSonstiges
   deriving DecidableEq, Repr
 
 /-- Die Merkmale des Gemeingebrauchs nach § 8 Abs 1 WRG: Eine Benutzung ist Gemeingebrauch, wenn alle zutreffen. -/
@@ -139,18 +145,19 @@ inductive Ergebnis where
   | keineBewilligungNachParagraph9
   deriving DecidableEq, Repr
 
-/-- §§ 8 und 9 WRG: Bewilligungspflicht der Benutzung. Öffentliches Gewässer: Gemeingebrauch, sonst bewilligungspflichtig (§ 9 Abs 1). Privates Gewässer: Tränken und Schöpfen mit
-    Handgefäßen sind Gemeingebrauch (§ 8 Abs 2); sonst ist die Benutzung bewilligungspflichtig, wenn die in § 9 Abs 2 genannten Einwirkungen möglich sind
-    (`einflussMoeglich`), andernfalls gibt es keine Bewilligung nach § 9.
+/-- §§ 8 und 9 WRG: Bewilligungspflicht. `anlage`: Die zur Benutzung dienenden Anlagen werden errichtet oder geändert. Öffentliches Gewässer: Gemeingebrauch ohne Anlage, sonst bewilligungspflichtig
+    (§ 9 Abs 1). Privater Fluss, Bach oder See: Tränken und Schöpfen mit Handgefäßen ohne Anlage sind gestattet (§ 8 Abs 2). Sonst bei privaten Tagwässern bewilligungspflichtig, wenn Benutzung oder Anlage
+    die in § 9 Abs 2 genannten Einwirkungen haben können (`einflussMoeglich`), andernfalls keine Bewilligung nach § 9.
     @key p9/abs1/satz1
     @key p9/abs2 -/
-def beurteile (g : Gewaesser) (b : Benutzung) (einflussMoeglich : Bool) : Ergebnis :=
+def beurteile (g : Gewaesser) (b : Benutzung) (einflussMoeglich anlage : Bool) : Ergebnis :=
   match g with
-  | .oeffentlich => if istGemeingebrauchOeffentlich b then .gemeingebrauch else .bewilligungspflichtig
-  | .privat =>
-      if istGestattetPrivat b then .gemeingebrauch
+  | .oeffentlich => if istGemeingebrauchOeffentlich b && !anlage then .gemeingebrauch else .bewilligungspflichtig
+  | .privatFlussBachSee =>
+      if istGestattetPrivat b && !anlage then .gemeingebrauch
       else if einflussMoeglich then .bewilligungspflichtig
       else .keineBewilligungNachParagraph9
+  | .privatSonstiges => if einflussMoeglich then .bewilligungspflichtig else .keineBewilligungNachParagraph9
 
 /-- Sachverhalt der Grundwassernutzung nach § 10 WRG. -/
 structure Grundwassernutzung where
@@ -186,18 +193,23 @@ def beurteileGrundwasser (g : Grundwassernutzung) : GrundwasserErgebnis :=
     .keineBewilligungNachParagraph10
   else .bewilligungspflichtig
 
-/-- § 8 Abs 1 und § 9 Abs 1 WRG: Für ein öffentliches Gewässer ist die Benutzung genau dann Gemeingebrauch, wenn alle sieben Merkmale zutreffen, gleich ob Einflüsse im Sinn des § 9 Abs 2 möglich sind (die gelten nur für
-    private Gewässer; Definitionssatz, ausgewiesen: entfaltet `beurteile`). -/
+/-- § 8 Abs 1 und § 9 Abs 1 WRG: Ohne Errichtung oder Änderung einer Anlage ist die Benutzung eines öffentlichen Gewässers genau dann Gemeingebrauch, wenn alle sieben Merkmale zutreffen, gleich ob Einflüsse im Sinn
+    des § 9 Abs 2 möglich sind (die gelten nur für private Gewässer; Definitionssatz, ausgewiesen: entfaltet `beurteile`). -/
 theorem gemeingebrauch_oeffentlich_iff (b : Benutzung) (e : Bool) :
-    beurteile .oeffentlich b e = .gemeingebrauch ↔ istGemeingebrauchOeffentlich b = true := by
+    beurteile .oeffentlich b e false = .gemeingebrauch ↔ istGemeingebrauchOeffentlich b = true := by
   unfold beurteile
   cases h : istGemeingebrauchOeffentlich b <;> simp
 
 /-- Verwendet die Benutzung besondere Vorrichtungen, so ist sie an einem öffentlichen Gewässer nie Gemeingebrauch, sondern bewilligungspflichtig (§ 8 Abs 1, § 9 Abs 1; Definitionssatz, ausgewiesen: entfaltet `beurteile`). -/
-theorem ohne_vorrichtungen_nie_gemeingebrauch (b : Benutzung) (h : b.ohneBesondereVorrichtungen = false) (e : Bool) :
-    beurteile .oeffentlich b e = .bewilligungspflichtig := by
+theorem ohne_vorrichtungen_nie_gemeingebrauch (b : Benutzung) (h : b.ohneBesondereVorrichtungen = false) (e a : Bool) :
+    beurteile .oeffentlich b e a = .bewilligungspflichtig := by
   unfold beurteile istGemeingebrauchOeffentlich
   simp [h]
+
+/-- § 9 Abs 1 WRG: Wer an einem öffentlichen Gewässer eine Anlage errichtet oder ändert, braucht die Bewilligung, auch wenn die Benutzung Gemeingebrauch wäre (Definitionssatz, ausgewiesen: entfaltet `beurteile`). -/
+theorem anlage_oeffentlich_bewilligungspflichtig (b : Benutzung) (e : Bool) : beurteile .oeffentlich b e true = .bewilligungspflichtig := by
+  unfold beurteile
+  cases istGemeingebrauchOeffentlich b <;> simp
 
 /-- § 10 Abs 3 WRG: Ein artesischer Brunnen ist bewilligungspflichtig, welche Merkmale des Abs 1 auch vorliegen (Definitionssatz, ausgewiesen: entfaltet `beurteileGrundwasser`). -/
 theorem artesisch_immer_bewilligungspflichtig (g : Grundwassernutzung) (h : g.artesisch = true) :
@@ -223,25 +235,33 @@ theorem befreit_nur_unter_bedingungen (g : Grundwassernutzung) (h : beurteileGru
 theorem baden_und_pumpanlage :
     beurteile .oeffentlich
       { gewoehnlich := true, ohneBesondereVorrichtungen := true, gleicheBenutzungDurchAndereMoeglich := true, nichtGefaehrdetLaufBeschaffenheitUfer := true,
-        keinRechtVerletzt := true, oeffentlichesInteresseNichtBeeintraechtigt := true, keinSchaden := true } false = .gemeingebrauch ∧
+        keinRechtVerletzt := true, oeffentlichesInteresseNichtBeeintraechtigt := true, keinSchaden := true } false false = .gemeingebrauch ∧
     beurteile .oeffentlich
       { gewoehnlich := true, ohneBesondereVorrichtungen := false, gleicheBenutzungDurchAndereMoeglich := true, nichtGefaehrdetLaufBeschaffenheitUfer := true,
-        keinRechtVerletzt := true, oeffentlichesInteresseNichtBeeintraechtigt := true, keinSchaden := true } false = .bewilligungspflichtig := by
+        keinRechtVerletzt := true, oeffentlichesInteresseNichtBeeintraechtigt := true, keinSchaden := true } false false = .bewilligungspflichtig := by
   decide
 
-/-- Private Gewässer (§ 8 Abs 2, § 9 Abs 2): Tränken mit Handgefäßen ist gestattet; ein Staubecken an einem privaten Tagwasser, das den Wasserstand eines
-    fremden Gewässers beeinflussen kann, ist bewilligungspflichtig; ein privates Tagwasser ohne solche Einwirkungen braucht keine Bewilligung nach § 9. Alle drei Ergebnisse kommen vor. -/
+/-- Private Gewässer (§ 8 Abs 2, § 9 Abs 2): Tränken mit Handgefäßen ist am Fluss, Bach oder See gestattet, am Teich nicht von § 8 Abs 2 erfasst; ein Staubecken an einem privaten Tagwasser, das den Wasserstand eines
+    fremden Gewässers beeinflussen kann, ist bewilligungspflichtig; ein privates Tagwasser ohne solche Einwirkungen braucht keine Bewilligung nach § 9. -/
 theorem privat_drei_ergebnisse :
-    beurteile .privat
+    beurteile .privatFlussBachSee
       { gewoehnlich := true, ohneBesondereVorrichtungen := true, gleicheBenutzungDurchAndereMoeglich := true, nichtGefaehrdetLaufBeschaffenheitUfer := true,
         keinRechtVerletzt := true, oeffentlichesInteresseNichtBeeintraechtigt := true, keinSchaden := true,
-        nurTraenkenOderSchoepfenMitHandgefaessen := true, ohneVerletzungUndMitErlaubtemZugang := true } false = .gemeingebrauch ∧
-    beurteile .privat
+        nurTraenkenOderSchoepfenMitHandgefaessen := true, ohneVerletzungUndMitErlaubtemZugang := true } false false = .gemeingebrauch ∧
+    beurteile .privatSonstiges
+      { gewoehnlich := true, ohneBesondereVorrichtungen := true, gleicheBenutzungDurchAndereMoeglich := true, nichtGefaehrdetLaufBeschaffenheitUfer := true,
+        keinRechtVerletzt := true, oeffentlichesInteresseNichtBeeintraechtigt := true, keinSchaden := true,
+        nurTraenkenOderSchoepfenMitHandgefaessen := true, ohneVerletzungUndMitErlaubtemZugang := true } false false = .keineBewilligungNachParagraph9 ∧
+    beurteile .privatFlussBachSee
+      { gewoehnlich := true, ohneBesondereVorrichtungen := true, gleicheBenutzungDurchAndereMoeglich := true, nichtGefaehrdetLaufBeschaffenheitUfer := true,
+        keinRechtVerletzt := true, oeffentlichesInteresseNichtBeeintraechtigt := true, keinSchaden := true,
+        nurTraenkenOderSchoepfenMitHandgefaessen := true, ohneVerletzungUndMitErlaubtemZugang := true } false true = .keineBewilligungNachParagraph9 ∧
+    beurteile .privatSonstiges
       { gewoehnlich := false, ohneBesondereVorrichtungen := false, gleicheBenutzungDurchAndereMoeglich := true, nichtGefaehrdetLaufBeschaffenheitUfer := true,
-        keinRechtVerletzt := true, oeffentlichesInteresseNichtBeeintraechtigt := true, keinSchaden := true } true = .bewilligungspflichtig ∧
-    beurteile .privat
+        keinRechtVerletzt := true, oeffentlichesInteresseNichtBeeintraechtigt := true, keinSchaden := true } true true = .bewilligungspflichtig ∧
+    beurteile .privatFlussBachSee
       { gewoehnlich := false, ohneBesondereVorrichtungen := false, gleicheBenutzungDurchAndereMoeglich := true, nichtGefaehrdetLaufBeschaffenheitUfer := true,
-        keinRechtVerletzt := true, oeffentlichesInteresseNichtBeeintraechtigt := true, keinSchaden := true } false = .keineBewilligungNachParagraph9 := by
+        keinRechtVerletzt := true, oeffentlichesInteresseNichtBeeintraechtigt := true, keinSchaden := true } false false = .keineBewilligungNachParagraph9 := by
   decide
 
 /-- Beispiele zum Grundwasser (§ 10): Hauseigentümer mit Handpumpe für den Haushalt: keine Bewilligung; derselbe mit Motorpumpe und Entnahme außer Verhältnis zum eigenen Grund:
@@ -353,11 +373,14 @@ theorem sicherstellung_beispiele :
     sicherstellung true .nein = .aufzuheben ∧ sicherstellung true .offen = .offen := by
   decide
 
-/-- § 8 Abs 2: Am privaten Gewässer braucht es beides; eines allein ist kein gestatteter Gebrauch, auch wenn alle Merkmale des Abs 1 zutreffen. -/
+/-- § 8 Abs 2: Am privaten Fluss, Bach oder See braucht es beides; eines allein ist kein gestatteter Gebrauch, auch wenn alle Merkmale des Abs 1 zutreffen. Eine neue Anlage nimmt die Freistellung,
+    ohne Einwirkung bleibt es aber bei keiner Bewilligung nach § 9. Ein Teich hat die Freistellung des § 8 Abs 2 nicht. -/
 theorem privat_braucht_beides :
-    beurteile .privat ⟨true, true, true, true, true, true, true, true, false⟩ true = .bewilligungspflichtig ∧
-    beurteile .privat ⟨true, true, true, true, true, true, true, false, true⟩ true = .bewilligungspflichtig ∧
-    beurteile .privat ⟨false, false, false, false, false, false, false, true, true⟩ true = .gemeingebrauch := by
+    beurteile .privatFlussBachSee ⟨true, true, true, true, true, true, true, true, false⟩ true false = .bewilligungspflichtig ∧
+    beurteile .privatFlussBachSee ⟨true, true, true, true, true, true, true, false, true⟩ true false = .bewilligungspflichtig ∧
+    beurteile .privatFlussBachSee ⟨false, false, false, false, false, false, false, true, true⟩ true false = .gemeingebrauch ∧
+    beurteile .privatFlussBachSee ⟨false, false, false, false, false, false, false, true, true⟩ true true = .bewilligungspflichtig ∧
+    beurteile .privatSonstiges ⟨true, true, true, true, true, true, true, true, true⟩ true false = .bewilligungspflichtig := by
   decide
 
 end AustrianLawLean.WRG.Benutzung

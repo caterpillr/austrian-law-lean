@@ -104,3 +104,60 @@ Prüfläufe: `hinweise.py` 0 Fehler; `check_sources.sh --ohne-tests` OK; `kernlo
 - Die „nichts gefunden“-Vermerke (Gewaesser1 zu lit d, Haftung26 zu „schon bestanden“) nicht belastbar nachgeprüft: eine Suche ohne Treffer, lit d nicht gesucht. VfGH nicht abgefragt.
 - Eigene Stichtagsfälle nicht für jedes Modul gerechnet; Übergangsrecht (§ 145) nicht selbst gelesen.
 - Verordnungen, Anhang A, § 117.
+
+## Erledigung
+
+Alle Befunde wurden am Normtext geprüft. Keiner wurde verworfen.
+
+| Befund | Erledigung |
+|---|---|
+| K1-1 | `vorbehalt52` gestrichen; § 52 Abs 2 Satz 2 ist nur eine Hinweispflicht und steht so im Kopf. |
+| K1-2 | Versumpfung in Frage und Diagramm ergänzt. |
+| K2-1 | Auch externe Verantwortliche müssen erreichbar sein. |
+| K2-2 | `.unterbrechung` verlangt Wegfall oder Zerstörung der Vorrichtungen. |
+| K2-3 | `beurteile` und der Baum unterscheiden private Flüsse, Bäche und Seen von sonstigen Privatgewässern. |
+| K2-4 | Endknoten nennen Gemeingebrauch nach §§ 9, 10 und den Hinweis auf § 5 Abs 2; § 8 Abs 4 und § 15 Abs 4 stehen als nicht geprüft auf der Seite. |
+| K2-5 | Errichtung oder Änderung von Anlagen ist eine eigene Eingabe; §§ 31c, 34 stehen als nicht geprüft auf der Seite. |
+| K2-6 | Ergebnis heißt `.nichtAusgeschlossen`; der 1.11.1934 selbst ist offen. |
+| K2-7 | Nur die Neubildung im Gewässerbett ist dem Bund vorbehalten. |
+| K2-8 | Auch Flächen der Bundesforste werden nach Abs 1 geprüft; offene Dienlichkeit bleibt offen. |
+| K2-9 | Abs 3 nur, wenn Abs 2 sicher nicht gilt; Rechtmäßigkeit geht in Abs 3 ein (nein: offen); § 26 Abs 5 hat die Eingabe Gewässerverunreinigung. Bei rechtswidrigem Betrieb gelten Abs 1 (ABGB) und nicht Abs 2; Abs 3 bleibt offen. |
+| K2-10 | Zumutbarkeit ist eine Wertung. |
+| K2-11 | Die beiden Beispiele sind hinreichend, nicht notwendig: sonst offen. |
+| K2-12 | Die Anzeige bei kleinen Anlagen (Abs 6 Satz 2) ist gerechnet. |
+| K2-13 | Mehrere mit Vertrag: offen. |
+| K2-14 | Sondergesetz geht vor; `gehoert` fragt die Art des Gewässers ab. |
+| K2-15 | Verweise in `ABGB.ZuwachsNatuerlich` auf `WRG.Wassergut4`. |
+| K3-1 | `kuenftigeEntschaedigungen` ergänzt. |
+| K3-2 | `bezeichnungZeitpunkt` rechnet neue und bestehende Anlagen. |
+| K3-3 | `letzteBewertungNoetig` ergänzt. |
+| K3-4 | Proben für externe nicht erreichbare Person, Insel durch Teilung in Arme und beide Seiten des 1.11.1934. |
+| K4-1 | 13 Satznamen umbenannt. |
+| K4-2 | Satz zum Rechtsweg berichtigt. |
+| K4-3 | Satz heißt `sonstiges_gewaesser_ohne_titel_oeffentlich`. |
+| K4-4, K4-5 | Fragen neu gefasst (Antwort zuerst, fester Sachverhalt). |
+| K4-6 | `fallLitG`. |
+| K4-7 | Eintrag in `site/suche.json`. |
+| K4-8 | `gerichtDarfFristErgaenzen`; Doc sagt rechtskräftig. |
+
+Frage 14: Beide Fehler stehen schon im BGBl (I 82/2003; I 98/2013). Zwei Fehlerseiten in `site/fehler/`
+(`wrg-21a-abs-1.md`, `wrg-29a-abs-2.md`).
+
+Geändertes veröffentlichtes Ergebnis: `Benutzung.beurteile` samt Diagramm (Zeile in CORRECTIONS.md).
+
+### Offenes
+- Abs 3 des § 26 bei nicht rechtmäßigem Betrieb ist nicht entschieden (offen).
+- Nicht gelaufen: Gate, Vollbau, Linkprüfung, `DotExport --pruefen`.
+
+### Mutation der geänderten und neuen Definitionen
+| Modul | gültig | getötet | überlebt |
+|---|---|---|---|
+| Abaenderung21a | 29 | 29 | 0 |
+| Erloeschen28 | 36 | 36 | 0 |
+| Gewaesser1 | 12 | 9 | 3 |
+| Wassergut4 | 35 | 34 | 1 |
+| Haftung26 | 43 | 43 | 0 |
+| Benutzung | 17 | 17 | 0 |
+
+Alle vier Überlebenden sind gleichwertig: In `Gewaesser1.status` und `gehoert` werden `imAnhangA` und `alsOeffentlichBehandelt` vertauscht,
+die nur symmetrisch (mit ‚oder‘) verbunden sind. In `Wassergut4.insel` wird `schiffbar` in dem Zweig verneint, der nie eine Neubildung sieht.

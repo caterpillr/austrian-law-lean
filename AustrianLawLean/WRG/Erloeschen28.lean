@@ -78,6 +78,8 @@ Abgefragt am 26. 12. 2026: Justiz, `WRG §27` (7 Treffer), `WRG §28` (1), `WRG 
 
 ## Befunde
 
+* **Befund in Alltagssprache (`erloeschensgruende`):** Ist eine Anlage weg oder zerstört und ruht die Nutzung mehr als drei Jahre, erlischt das Recht von selbst; bloß Nichtnutzen genügt dafür nicht.
+* **Befund in Alltagssprache (`wrg_vorkehrungen_beispiele`):** Fällt die behördliche Überprüfung weg, sagt das Gesetz nicht, wann die Erhaltungspflicht endet.
 * **Acht Gründe (`erloeschensgruende`):** Jeder der acht Buchstaben hat eigene Voraussetzungen; lit b verlangt Nichteinwendung, Bewilligung und Ausführung.
 * **Entziehung nur nach wiederholter Mahnung (`entziehung_nur_nach_wiederholter_mahnung`):** Eine einzelne Mahnung genügt nicht, der Hinweis auf die Rechtsfolgen ist nötig.
 * **Mitbenutzung (`mitbenutzung_nach_ablauf_weg`):** Erlischt das Recht durch Zeitablauf, erlischt auch das Mitbenutzungsrecht; in den anderen Fällen bleibt es, wenn der Mitbenutzer die Instandhaltung übernimmt.
@@ -92,8 +94,6 @@ Abgefragt am 26. 12. 2026: Justiz, `WRG §27` (7 Treffer), `WRG §28` (1), `WRG 
 * @nicht-modelliert p29/abs7/satz2: Folge der Anzeige (Verantwortung für die Ausführung) ohne eigene Voraussetzung
 * @nicht-modelliert p29a/abs3/satz3: Verweis auf § 29 Abs 4
 * @nicht-modelliert p28/abs1/satz2: Inhalt des Feststellungsbescheids, Wertung der Behörde
-* @nicht-modelliert p29/abs6/satz2: Folge des Abs 6 Satz 1 (keine Überprüfung nach Abs 4), in `bekanntgabeStattUeberpruefung` enthalten
-* @nicht-modelliert p29a/abs1: Verweis auf Anhang I der Richtlinie und Bewertung nach § 134a
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -123,8 +123,9 @@ inductive Ereignis where
   | enteignung (enteignet : Bool)
   /-- lit f: Bau nicht begonnen oder Anlage nicht fertiggestellt binnen der (verlängerten) Frist. -/
   | baufristVersaeumt (nichtBegonnenOderNichtFertig fristAbgelaufen : Bool)
-  /-- lit g: Unterbrechung über die Frist (`beginn`, `stichtag`, `fristMonate`). -/
-  | unterbrechung (beginn stichtag : Datum) (fristMonate : Nat)
+  /-- lit g: Wegfall oder Zerstörung der zur Wasserbenutzung nötigen Vorrichtungen (auch nur wesentlicher Teile), mit Unterbrechung über die Frist (`beginn`: Tag des Wegfalls, `stichtag`,
+      `fristMonate`). Bloßes Nichtbenützen ist kein Fall der lit g. -/
+  | unterbrechung (wegfallOderZerstoerung : Bool) (beginn stichtag : Datum) (fristMonate : Nat)
   /-- lit h: Zweck weggefallen oder eigenmächtig geändert; `anZweckGebunden`: Recht im Sinn des § 21 Abs 4 an den Zweck gebunden. -/
   | zweckWeg (wegOderGeaendert anZweckGebunden : Bool)
   deriving DecidableEq, Repr
@@ -146,7 +147,7 @@ def erlischt : Ereignis → Bool
   | .zurueckgenommenOderEntzogen a => a
   | .enteignung e => e
   | .baufristVersaeumt n f => n && f
-  | .unterbrechung b s m => Bewilligung.erloschenDurchUnterbrechung b s m
+  | .unterbrechung w b s m => w && Bewilligung.erloschenDurchUnterbrechung b s m
   | .zweckWeg w g => w && g
 
 /-- § 27 Abs 3 WRG: Darf die Behörde eine Frist zur Wiederaufnahme mit Androhung setzen? Anlage hergestellt und in Betrieb gesetzt, drei aufeinanderfolgende Jahre eingestellt, nicht schon nach lit g erloschen,
@@ -186,16 +187,22 @@ inductive Abaenderung where
   | zulaessigMitSicherstellung
   | unzulaessig
   | nichtNoetig
+  /-- Die Wertungen reichen nicht. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- § 28 Abs 2 Satz 1 und 2 WRG: Stehen öffentliche Interessen entgegen, sind die billigerweise zumutbaren Abänderungen vorzuschreiben; darüber hinausgehende nur mit sichergestellter Entschädigung.
     @key p28/abs2/satz1
     @key p28/abs2/satz2 -/
-def abaenderung (interessenStehenEntgegen zumutbar entschaedigungSichergestellt : Bool) : Abaenderung :=
-  if !interessenStehenEntgegen then .nichtNoetig
-  else if zumutbar then .vorzuschreiben
-  else if entschaedigungSichergestellt then .zulaessigMitSicherstellung
-  else .unzulaessig
+def abaenderung (interessenStehenEntgegen zumutbar : Wertung) (entschaedigungSichergestellt : Bool) : Abaenderung :=
+  match interessenStehenEntgegen with
+  | .nein => .nichtNoetig
+  | .offen => .offen
+  | .ja =>
+      match zumutbar with
+      | .ja => .vorzuschreiben
+      | .nein => if entschaedigungSichergestellt then .zulaessigMitSicherstellung else .unzulaessig
+      | .offen => .offen
 
 /-- § 28 Abs 3 WRG: Braucht die Wiederherstellung eine neue Bewilligung? Nicht, wenn die im Feststellungsbescheid bestimmte Vollendungsfrist eingehalten wird.
     @key p28/abs3 -/
@@ -208,7 +215,7 @@ def vorkehrungenAussprechen (oeffentlicheRuecksichten andereWasserberechtigte an
 
 /-- § 29 Abs 2 WRG: Schon vor dem Erlöschen nach lit g dürfen Vorkehrungen vorgeschrieben werden, soweit erforderlich.
     @key p29/abs2 -/
-def vorbeugendeVorkehrungen (falLitG erforderlichGegenVerletzung : Bool) : Bool := falLitG && erforderlichGegenVerletzung
+def vorbeugendeVorkehrungen (fallLitG erforderlichGegenVerletzung : Bool) : Bool := fallLitG && erforderlichGegenVerletzung
 
 /-- Wer die Überlassung der Wasserbauten ohne Entgelt verlangen kann. -/
 inductive Ueberlassung where
@@ -224,9 +231,11 @@ inductive Ueberlassung where
 def ueberlassungVerlangbar (imOeffentlichenInteresseErforderlich nurInteresseDerBeteiligtenWuenschenswert : Bool) : Ueberlassung :=
   if imOeffentlichenInteresseErforderlich then .koerperschaften else if nurInteresseDerBeteiligtenWuenschenswert then .beteiligte else .keine
 
-/-- § 29 Abs 3 Satz 2 WRG: Unter mehreren Körperschaften hat jene den Vorzug, die mit dem bisher Berechtigten einen Vertrag über die Übernahme abgeschlossen hat.
+/-- § 29 Abs 3 Satz 2 WRG: Unter mehreren Körperschaften hat jene den Vorzug, die mit dem bisher Berechtigten einen Vertrag über die Übernahme abgeschlossen hat. Haben auch andere einen solchen Vertrag,
+    sagt der Satz nicht, wer den Vorzug hat (`offen`). `nein`: kein Vorzug aus Satz 2.
     @key p29/abs3/satz2 -/
-def hatVorzug (vertrag : Bool) (andereHaben : Bool) : Bool := vertrag && !andereHaben
+def hatVorzug (vertrag : Bool) (andereHaben : Bool) : Wertung :=
+  if !vertrag then .nein else if andereHaben then .offen else .ja
 
 /-- Wer eine nach dem Erlöschen verbliebene Anlage weiter erhalten muss. -/
 inductive Erhalter where
@@ -234,22 +243,44 @@ inductive Erhalter where
   | bisherBerechtigter
   /-- Niemand mehr nach § 29 Abs 4. -/
   | niemand
+  /-- Die Überprüfung entfällt und die Ausführungsanzeige ist erstattet: Ob die Pflicht damit endet, sagt das Gesetz nicht. -/
+  | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- § 29 Abs 3 Satz 3 und Abs 4 WRG: Nach Überlassung die Übernehmer. Sonst der bisher Berechtigte nur, solange nicht durch Bescheid festgestellt ist, dass er den Anordnungen entsprochen hat.
+/-- § 29 Abs 3 Satz 3, Abs 4 und Abs 6 Satz 2 WRG: Nach Überlassung die Übernehmer. Sonst der bisher Berechtigte, solange nicht durch Bescheid festgestellt ist, dass er den Anordnungen entsprochen hat.
+    Entfällt die Überprüfung nach Abs 6 und ist die Ausführungsanzeige erstattet (`angezeigtStattUeberpruefung`), ergeht kein solcher Bescheid; das Gesetz sagt nicht, ob die Pflicht endet.
     @key p29/abs3/satz3
-    @key p29/abs4 -/
-def erhaltungspflicht (ueberlassen anordnungenBescheidmaessigBestaetigt : Bool) : Erhalter :=
-  if ueberlassen then .uebernehmer else if anordnungenBescheidmaessigBestaetigt then .niemand else .bisherBerechtigter
+    @key p29/abs4
+    @key p29/abs6/satz2 -/
+def erhaltungspflicht (ueberlassen anordnungenBescheidmaessigBestaetigt angezeigtStattUeberpruefung : Bool) : Erhalter :=
+  if ueberlassen then .uebernehmer
+  else if anordnungenBescheidmaessigBestaetigt then .niemand
+  else if angezeigtStattUeberpruefung then .nichtGeregelt
+  else .bisherBerechtigter
+
+/-- Wer die erst künftig fällig werdenden Entschädigungen zahlt (§ 29 Abs 3 Satz 3). -/
+inductive Zahler where
+  | uebernehmer
+  /-- Satz 3 legt sie nicht auf die Übernehmer: nicht überlassen, kein Zwangsrecht aufrecht oder nicht erst künftig fällig. -/
+  | nichtNachSatz3
+  deriving DecidableEq, Repr
+
+/-- § 29 Abs 3 Satz 3 WRG: Die künftig fällig werdenden Entschädigungen für aufrecht bleibende Zwangsrechte (§ 70 Abs 1) obliegen denjenigen, denen die Anlage überlassen wurde.
+    @key p29/abs3/satz3 -/
+def kuenftigeEntschaedigungen (ueberlassen zwangsrechtBleibtAufrecht erstKuenftigFaellig : Bool) : Zahler :=
+  if ueberlassen && zwangsrechtBleibtAufrecht && erstKuenftigFaellig then .uebernehmer else .nichtNachSatz3
 
 /-- § 29 Abs 5 WRG: Entbehrlich gewordene, nicht im Grundbuch eingetragene Dienstbarkeiten sind als erloschen auszusprechen.
     @key p29/abs5 -/
 def dienstbarkeitErloschenAuszusprechen (entbehrlich imGrundbuch : Bool) : Bool := entbehrlich && !imGrundbuch
 
-/-- § 29 Abs 6 WRG: Darf die Behörde im Erlöschensbescheid die Bekanntgabe nach Abs 7 oder Abs 8 statt der Überprüfung vorschreiben? Nur bei Anlagen ohne besondere Bedeutung (die weder öffentliche Interessen in
-    größerem Umfang berühren noch fremden Rechten nachteilig sind).
+/-- § 29 Abs 6 Satz 1 WRG: Darf die Behörde im Erlöschensbescheid die Bekanntgabe nach Abs 7 oder Abs 8 statt der Überprüfung vorschreiben? Ja bei Anlagen ohne besondere Bedeutung; wer weder öffentliche
+    Interessen in größerem Umfang berührt noch fremden Rechten nachteilig ist, gehört ausdrücklich dazu. Das Gesetz nennt das nur als Beispiel („ua.“): Sonst bleibt es `offen`.
     @key p29/abs6/satz1 -/
-def bekanntgabeStattUeberpruefung (oeffentlicheInteressenInGroesseremUmfang fremdenRechtenNachteilig : Bool) : Bool := !oeffentlicheInteressenInGroesseremUmfang && !fremdenRechtenNachteilig
+def bekanntgabeStattUeberpruefung (oeffentlicheInteressenInGroesseremUmfang fremdenRechtenNachteilig : Wertung) : Wertung :=
+  match oeffentlicheInteressenInGroesseremUmfang, fremdenRechtenNachteilig with
+  | .nein, .nein => .ja
+  | _, _ => .offen
 
 /-- Eine Ausführungsanzeige nach Abs 7, wahlweise mit Bestätigung nach Abs 8. -/
 structure Ausfuehrungsanzeige where
@@ -275,6 +306,11 @@ inductive Massnahme where
   | gefaehrdungOhneBericht
   deriving DecidableEq, Repr
 
+/-- § 29a Abs 1 WRG: Muss der Betreiber den Stand der Grundwasserverschmutzung ein letztes Mal bewerten? Bei endgültiger Einstellung der Tätigkeiten einer Anlage mit Tätigkeiten nach Anhang I.
+    Die Bewertung richtet sich nach § 134a; die übrigen Pflichten nach § 29 bleiben.
+    @key p29a/abs1 -/
+def letzteBewertungNoetig (anhangITaetigkeit endgueltigEingestellt : Bool) : Bool := anhangITaetigkeit && endgueltigEingestellt
+
 /-- § 29a Abs 2 WRG: Welche Maßnahmen bei endgültiger Einstellung. `bericht`: Bericht über den Ausgangszustand liegt vor. `erheblicheVerschmutzungGegenueberBericht` (Z 1), `ernsteGefaehrdungVorStichtag`: ernsthafte Gefährdung infolge
     vor dem 7. Jänner 2013 genehmigt verursachter Grundwasserverschmutzung (Z 2), `ernsteGefaehrdungGenehmigt`: ernsthafte Gefährdung infolge genehmigter gleichartiger Tätigkeiten (Z 3).
     @key p29a/abs2/satz1
@@ -298,12 +334,12 @@ theorem erloeschensgruende :
     erlischt (.nichtEinwendung true true true false) = false ∧ erlischt (.nichtEinwendung true false true true) = false ∧ erlischt (.zeitablauf true) = true ∧
     erlischt (.todBeiHoechstpersoenlich true false) = false ∧ erlischt (.todBeiHoechstpersoenlich true true) = true ∧ erlischt (.dauerndNach21a false) = false ∧
     erlischt (.zurueckgenommenOderEntzogen true) = true ∧ erlischt (.enteignung true) = true ∧ erlischt (.baufristVersaeumt true false) = false ∧
-    erlischt (.baufristVersaeumt true true) = true ∧ erlischt (.unterbrechung ⟨2020, 1, 1⟩ ⟨2023, 1, 1⟩ 36) = false ∧
-    erlischt (.unterbrechung ⟨2020, 1, 1⟩ ⟨2023, 1, 2⟩ 36) = true ∧ erlischt (.zweckWeg true false) = false ∧ erlischt (.zweckWeg true true) = true := by
+    erlischt (.baufristVersaeumt true true) = true ∧ erlischt (.unterbrechung true ⟨2020, 1, 1⟩ ⟨2023, 1, 1⟩ 36) = false ∧
+    erlischt (.unterbrechung true ⟨2020, 1, 1⟩ ⟨2023, 1, 2⟩ 36) = true ∧ erlischt (.unterbrechung false ⟨2020, 1, 1⟩ ⟨2030, 1, 2⟩ 36) = false ∧ erlischt (.zweckWeg true false) = false ∧ erlischt (.zweckWeg true true) = true := by
   decide
 
 /-- Die Wiederaufnahmefrist: nur bei allen Voraussetzungen; drei Jahre und zwölf Monate sind die Grenzen. -/
-theorem wiederaufnahme_beispiele :
+theorem wrg_wiederaufnahme_beispiele :
     wiederaufnahmefristSetzbar true 3 false .nein 12 = .ja ∧ wiederaufnahmefristSetzbar true 2 false .nein 12 = .nein ∧
     wiederaufnahmefristSetzbar true 3 false .ja 12 = .nein ∧ wiederaufnahmefristSetzbar true 3 false .nein 11 = .nein ∧
     wiederaufnahmefristSetzbar true 3 true .nein 12 = .nein ∧ wiederaufnahmefristSetzbar false 3 false .nein 12 = .nein ∧
@@ -325,33 +361,38 @@ theorem mitbenutzung_nach_ablauf_weg :
 theorem wiederherstellung_beispiele :
     anzeigeHemmt true ⟨2025, 1, 10⟩ ⟨2025, 1, 10⟩ = .ja ∧ anzeigeHemmt true ⟨2025, 1, 10⟩ ⟨2025, 1, 14⟩ = .nein ∧
     anzeigeHemmt false ⟨2025, 1, 10⟩ ⟨2025, 1, 10⟩ = .nein ∧ anzeigeHemmt true ⟨2025, 1, 11⟩ ⟨2025, 1, 13⟩ = .offen ∧
-    abaenderung true true false = .vorzuschreiben ∧ abaenderung true false true = .zulaessigMitSicherstellung ∧ abaenderung true false false = .unzulaessig ∧
-    abaenderung false true true = .nichtNoetig ∧
+    abaenderung .ja .ja false = .vorzuschreiben ∧ abaenderung .ja .nein true = .zulaessigMitSicherstellung ∧ abaenderung .ja .nein false = .unzulaessig ∧
+    abaenderung .nein .ja true = .nichtNoetig ∧ abaenderung .offen .ja true = .offen ∧ abaenderung .ja .offen true = .offen ∧
     neueBewilligungNoetig true true = .nein ∧ neueBewilligungNoetig true false = .offen ∧ neueBewilligungNoetig false true = .offen := by
   decide +kernel
 
 /-- Vorkehrungen, Überlassung, Vorzug und Erhaltung. -/
-theorem vorkehrungen_beispiele :
+theorem wrg_vorkehrungen_beispiele :
     vorkehrungenAussprechen false false true = true ∧ vorkehrungenAussprechen false false false = false ∧ vorbeugendeVorkehrungen true true = true ∧
     vorbeugendeVorkehrungen false true = false ∧ ueberlassungVerlangbar true true = .koerperschaften ∧ ueberlassungVerlangbar false true = .beteiligte ∧
-    ueberlassungVerlangbar false false = .keine ∧ hatVorzug true false = true ∧ hatVorzug true true = false ∧ hatVorzug false false = false ∧
-    erhaltungspflicht true false = .uebernehmer ∧ erhaltungspflicht false true = .niemand ∧ erhaltungspflicht false false = .bisherBerechtigter ∧
+    ueberlassungVerlangbar false false = .keine ∧ hatVorzug true false = .ja ∧ hatVorzug true true = .offen ∧ hatVorzug false false = .nein ∧ hatVorzug false true = .nein ∧
+    erhaltungspflicht true false false = .uebernehmer ∧ erhaltungspflicht false true false = .niemand ∧ erhaltungspflicht false false false = .bisherBerechtigter ∧
+    erhaltungspflicht false false true = .nichtGeregelt ∧ erhaltungspflicht false true true = .niemand ∧ erhaltungspflicht true false true = .uebernehmer ∧
+    kuenftigeEntschaedigungen true true true = .uebernehmer ∧ kuenftigeEntschaedigungen false true true = .nichtNachSatz3 ∧ kuenftigeEntschaedigungen true false true = .nichtNachSatz3 ∧
+    kuenftigeEntschaedigungen true true false = .nichtNachSatz3 ∧
     dienstbarkeitErloschenAuszusprechen true false = true ∧ dienstbarkeitErloschenAuszusprechen true true = false ∧ dienstbarkeitErloschenAuszusprechen false false = false := by
   decide
 
-/-- Kleine Anlagen: Bekanntgabe nur, wenn beides fehlt; die Anzeige nach Abs 8 braucht die Bestätigung. -/
+/-- Kleine Anlagen: Bekanntgabe jedenfalls, wenn beides fehlt, sonst offen; die Anzeige nach Abs 8 braucht die Bestätigung. -/
 theorem kleine_anlagen_beispiele :
-    bekanntgabeStattUeberpruefung false false = true ∧ bekanntgabeStattUeberpruefung true false = false ∧ bekanntgabeStattUeberpruefung false true = false ∧
+    bekanntgabeStattUeberpruefung .nein .nein = .ja ∧ bekanntgabeStattUeberpruefung .ja .nein = .offen ∧ bekanntgabeStattUeberpruefung .nein .ja = .offen ∧
+    bekanntgabeStattUeberpruefung .offen .nein = .offen ∧
     anzeigeVollstaendig false ⟨true, false, false, false⟩ = true ∧ anzeigeVollstaendig true ⟨true, true, true, false⟩ = false ∧
     anzeigeVollstaendig true ⟨true, true, true, true⟩ = true ∧ anzeigeVollstaendig false ⟨false, true, true, true⟩ = false := by
   decide
 
 /-- Stilllegung: mit Bericht Z 1 und Z 2, ohne Bericht Z 3; keine Pflichten ohne Einstellung oder Anlage; Anzeige und Auftrag, sobald es Maßnahmen gibt. -/
-theorem stilllegung_beispiele :
+theorem wrg_stilllegung_beispiele :
     stilllegungsMassnahmen true true true true true false = [.zurueckfuehren, .altlastGefaehrdung] ∧
     stilllegungsMassnahmen true true true false false true = [] ∧ stilllegungsMassnahmen true true false true true true = [.gefaehrdungOhneBericht] ∧
     stilllegungsMassnahmen true false true true true true = [] ∧ stilllegungsMassnahmen false true true true true true = [] ∧
-    anzeigeNoetig [.zurueckfuehren] = true ∧ anzeigeNoetig [] = false := by
+    anzeigeNoetig [.zurueckfuehren] = true ∧ anzeigeNoetig [] = false ∧
+    letzteBewertungNoetig true true = true ∧ letzteBewertungNoetig true false = false ∧ letzteBewertungNoetig false true = false := by
   decide
 
 /-- § 29 Abs 1: Jeder der drei Gründe genügt für sich. -/

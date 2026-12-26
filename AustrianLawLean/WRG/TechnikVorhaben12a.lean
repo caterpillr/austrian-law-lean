@@ -58,6 +58,7 @@ Abgefragt am 26. 12. 2026, Justiz: `WRG §12a`, `WRG §12b` und `WRG §12c`, je 
 
 ## Befunde
 
+* **Befund in Alltagssprache (`ohne_verordnung_nicht_frei`):** Ohne eigene Verordnung ist kein Vorhaben von der Bewilligung befreit.
 * **Stand der Technik braucht beides (`stand_braucht_entwicklung_und_erprobung`):** fortschrittlicher Entwicklungsstand auf wissenschaftlicher Grundlage und erprobte, erwiesene Funktionstüchtigkeit.
 * **Ausnahme nur befristet (`ausnahme_ist_befristet`):** Lässt sich der Stand der Technik nicht einhalten, darf eine Bewilligung mit weniger strengen Regeln erteilt werden, wenn das vorübergehend hinnehmbar ist, und nur kurz befristet.
 * **Bewilligungsfrei nur durch Verordnung (`ohne_verordnung_nicht_frei`):** Ohne Verordnung nach § 12b Abs 1 gibt es keine Freistellung; die Meldepflicht bleibt; der Landeshauptmann kann die Pflicht wieder anordnen.

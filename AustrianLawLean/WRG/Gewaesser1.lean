@@ -47,11 +47,15 @@ Abgefragt am 26. 12. 2026: Justiz, `WRG §1` (2 Treffer, beide gelesen), `WRG §
 
 * **„ferner, soweit nicht die Bestimmungen des § 2 Abs. 1 lit. a und b entgegenstehen“ (§ 3 Abs 1):** Der Satzteil steht am Ende der lit c, nach dem Strichpunkt und vor lit d und e. Das Modell bezieht ihn auf lit d (Seen) und lit e (Abflüsse), nicht auf lit a bis c. So folgt: Ein See, der nach lit a oder b öffentlich ist, ist kein Privatgewässer nach lit d; ein Teich, Brunnen oder Grundwasser bleibt privat (`vorbehalt_nur_bei_see_und_abfluss`). Für lit e sagt das VwGH 2005/07/0170 (siehe Rechtsprechung); zu lit d wurde unter den gelesenen Treffern nichts gefunden (VwGH `WRG 1959 §2` und OGH `WRG §3`, je die ersten zehn Treffer).
 * Ein Merkmal, das nicht geklärt ist, ist `offen`; ein Nein folgt nie aus dem Schweigen.
+* § 3 Abs 2: Für Salzquellen, Zement- und Grubenwässer gelten die besonderen Gesetze; das Modell gibt dort auch mit Privatrechtstitel ‚Sondergesetz‘ aus.
+* § 3 Abs 1 Satz 1 ordnet die Gewässer der lit a bis e dem Grundeigentümer zu, ‚außer den im § 2 Abs. 2 bezeichneten‘; für die durch Titel privat gewordenen und die Sondergesetz-Gewässer sagt er nichts (`nichtNachAbs1`).
 * „von der betreffenden Stelle angefangen“ (§ 2 Abs 1 lit b): Die Eingabe `alsOeffentlichBehandelt` gilt für die Stelle, um die es geht.
 
 ## Befunde
 
-* **Fließgewässer ohne Privatrechtstitel sind öffentlich (`fliessgewaesser_oeffentlich`):** Wer nicht zu den Fällen des § 3 gehört, ist öffentlich, ob er in Anhang A steht oder nicht (§ 2 Abs 1 lit c).
+* **Befund in Alltagssprache (`sonstiges_gewaesser_ohne_titel_oeffentlich`):** Ein Bach gehört nicht schon deshalb Ihnen, weil Ihnen beide Ufer gehören; ohne alten Titel ist er öffentlich.
+* **Befund in Alltagssprache (`wrg_gehoert_beispiele`):** Dass Privatgewässer dem Grundeigentümer gehören, sagt das Gesetz nur für Grundwasser, Regenwasser, Teich, Brunnen und bestimmte Seen und Abflüsse.
+* **Gewässer außerhalb des § 3 ohne Privatrechtstitel sind öffentlich (`sonstiges_gewaesser_ohne_titel_oeffentlich`):** Wer nicht zu den Fällen des § 3 gehört, ist öffentlich, ob er in Anhang A steht oder nicht (§ 2 Abs 1 lit c).
 * **Ufer oder Bett zu besitzen reicht nicht (`ufereigentum_wie_kein_titel`):** Der besondere Privatrechtstitel muss vor 1870 entstanden sein; das Eigentum am Ufer oder am Bett ist keiner.
 * **Ableitung zu Verbrauchszwecken (`ableitung_verbrauch_privat`):** Wird Wasser aus einem öffentlichen Gewässer für Verbrauchszwecke abgeleitet, ist der abgeleitete Teil privat (§ 3 Abs 1 lit c); ist der Zweck ein anderer, bleibt er öffentlich (§ 2 Abs 3).
 
@@ -64,7 +68,7 @@ Abgefragt am 26. 12. 2026: Justiz, `WRG §1` (2 Treffer, beide gelesen), `WRG §
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 bis 3 WRG: öffentliche und private Gewässer, Privatrechtstitel, Zugehör nach Uferlänge, OGH RS0082049 | `fliessgewaesser_oeffentlich`, `ufereigentum_wie_kein_titel`, `vorbehalt_nur_bei_see_und_abfluss`
+-- Modultabelle: §§ 1 bis 3 WRG: öffentliche und private Gewässer, Privatrechtstitel, Zugehör nach Uferlänge, OGH RS0082049 | `sonstiges_gewaesser_ohne_titel_oeffentlich`, `ufereigentum_wie_kein_titel`, `vorbehalt_nur_bei_see_und_abfluss`
 
 namespace AustrianLawLean.WRG.Gewaesser1
 
@@ -174,6 +178,7 @@ def statusOhneTitel (art : Art) (imAnhangA alsOeffentlichBehandelt : Wertung) : 
     Titel gilt); ist der Titel nicht beurteilt, steht nur ein privates Ergebnis fest. Unterirdische und nicht ständig wasserführende Strecken eines
     öffentlichen Gewässers bleiben öffentlich (§ 2 Abs 4): Die Angaben beziehen sich auf das Gewässer als Ganzes. -/
 def status (art : Art) (imAnhangA alsOeffentlichBehandelt : Wertung) (titel : Titel) : Status :=
+  if statusOhneTitel art imAnhangA alsOeffentlichBehandelt = .sondergesetz then .sondergesetz else
   match titelTraegt titel with
   | .ja => .privat
   | .nein => statusOhneTitel art imAnhangA alsOeffentlichBehandelt
@@ -188,16 +193,23 @@ inductive Gehoert where
   | grundeigentuemer
   /-- Den Personen, die ein Recht daran erworben haben. -/
   | erworbeneRechte
+  /-- § 3 Abs 1 sagt nichts: öffentliches Gewässer, ein durch Titel privat gewordenes (§ 2 Abs 2) oder Sondergesetz (§ 3 Abs 2). -/
+  | nichtNachAbs1
   /-- Nicht geklärt. -/
   | offen
   deriving DecidableEq, Repr
 
-/-- § 3 Abs 1 Satz 1 WRG: „wenn nicht von anderen erworbene Rechte vorliegen, dem Grundeigentümer“.
+/-- § 3 Abs 1 Satz 1 WRG: „wenn nicht von anderen erworbene Rechte vorliegen, dem Grundeigentümer“, und zwar für die Gewässer der lit a bis e; die Eingaben zur Art und zum Titel sind die der `status`-Prüfung.
     @key p3/abs1/satz1 -/
-def gehoert (erworbeneRechteAnderer : Wertung) : Gehoert :=
-  match erworbeneRechteAnderer with
-  | .ja => .erworbeneRechte
-  | .nein => .grundeigentuemer
+def gehoert (art : Art) (imAnhangA alsOeffentlichBehandelt : Wertung) (titel : Titel) (erworbeneRechteAnderer : Wertung) : Gehoert :=
+  match statusOhneTitel art imAnhangA alsOeffentlichBehandelt with
+  | .privat =>
+      match erworbeneRechteAnderer with
+      | .ja => .erworbeneRechte
+      | .nein => .grundeigentuemer
+      | .offen => .offen
+  | .oeffentlich => if titelTraegt titel = .offen then .offen else .nichtNachAbs1
+  | .sondergesetz => .nichtNachAbs1
   | .offen => .offen
 
 /-- § 3 Abs 3 WRG: Die Aufteilung eines privaten Sees oder Abflusses (lit d, e) nach der Uferlänge. `flaeche` in einer ganzzahligen Einheit; der Anteil
@@ -209,15 +221,18 @@ def anteilNachUferlaenge (anderesNachgewiesen : Bool) (flaeche eigeneUferlaenge 
   else if eigeneUferlaenge ≤ gesamtUferlaenge then some (flaeche * eigeneUferlaenge / gesamtUferlaenge)
   else none
 
-/-- Fließgewässer und alle anderen Gewässer außerhalb des § 3 sind ohne Titel öffentlich, gleich ob Anhang A sie nennt (§ 2 Abs 1 lit c). -/
-theorem fliessgewaesser_oeffentlich (a b : Wertung) : status .sonstiges a b .nichtErwiesen = .oeffentlich := by
+/-- Gewässer außerhalb des § 3 sind ohne Titel öffentlich, gleich ob Anhang A sie nennt (§ 2 Abs 1 lit c). Abflüsse aus Privatgewässern (lit e) fallen nicht darunter. -/
+theorem sonstiges_gewaesser_ohne_titel_oeffentlich (a b : Wertung) : status .sonstiges a b .nichtErwiesen = .oeffentlich := by
   cases a <;> cases b <;> rfl
 
 /-- § 2 Abs 2 Satz 2: Das Eigentum an Ufer oder Bett wirkt wie kein Titel. -/
 theorem ufereigentum_wie_kein_titel (art : Art) (a b : Wertung) : status art a b .nurUferOderBett = status art a b .nichtErwiesen := rfl
 
-/-- Ein vor 1870 entstandener, nachgewiesener Titel macht jedes Gewässer privat. -/
-theorem titel_vor_1870_privat (art : Art) (a b : Wertung) : status art a b .besondererVor1870 = .privat := rfl
+/-- Ein vor 1870 entstandener, nachgewiesener Titel macht jedes Gewässer privat, für das nicht die Sondergesetze gelten. -/
+theorem titel_vor_1870_privat (art : Art) (a b : Wertung) (h : statusOhneTitel art a b ≠ .sondergesetz) : status art a b .besondererVor1870 = .privat := by
+  unfold status
+  rw [ite_eq_right h]
+  rfl
 
 /-- Der Vorbehalt des § 2 Abs 1 lit a und b wirkt nur bei See und Abfluss: Teich, Brunnen und Grundwasser bleiben privat, ein öffentlich genannter See
     ist öffentlich, auch wenn er nicht gespeist wird. -/
@@ -238,17 +253,23 @@ theorem ableitung_verbrauch_privat (a b : Wertung) :
 /-- Ein nicht beurteilter Titel lässt nur das private Ergebnis stehen. -/
 theorem titel_nicht_beurteilt_beispiel :
     status .sonstiges .nein .nein .nichtBeurteilt = .offen ∧ status .behaelter .nein .nein .nichtBeurteilt = .privat ∧
-    status .sondergesetz .nein .nein .nichtBeurteilt = .offen ∧ status .sondergesetz .nein .nein .nichtErwiesen = .sondergesetz := by
+    status .sondergesetz .nein .nein .nichtBeurteilt = .sondergesetz ∧ status .sondergesetz .nein .nein .nichtErwiesen = .sondergesetz ∧
+    status .sondergesetz .nein .nein .besondererVor1870 = .sondergesetz := by
   decide
 
 /-- Benutzungs- und Fischereirechte, Titel ab 1870 und bloße Nichtnachweise tragen nicht; der nicht beurteilte Titel ist offen. -/
-theorem titel_beispiele :
+theorem wrg_titel_beispiele :
     titelTraegt .nurBenutzungOderFischerei = .nein ∧ titelTraegt .ab1870 = .nein ∧ titelTraegt .nichtErwiesen = .nein ∧
     titelTraegt .besondererVor1870 = .ja ∧ titelTraegt .nichtBeurteilt = .offen := by
   decide
 
-/-- Wem das Privatgewässer gehört: alle drei Ausgänge. -/
-theorem gehoert_beispiele : gehoert .nein = .grundeigentuemer ∧ gehoert .ja = .erworbeneRechte ∧ gehoert .offen = .offen := by decide
+/-- Wem das Privatgewässer gehört: Teich dem Grundeigentümer oder den Berechtigten; Titelgewässer, öffentliche und Sondergesetz-Gewässer regelt Abs 1 nicht. -/
+theorem wrg_gehoert_beispiele :
+    gehoert .behaelter .nein .nein .nichtErwiesen .nein = .grundeigentuemer ∧ gehoert .behaelter .nein .nein .nichtErwiesen .ja = .erworbeneRechte ∧
+    gehoert .behaelter .nein .nein .nichtErwiesen .offen = .offen ∧ gehoert .sonstiges .nein .nein .besondererVor1870 .nein = .nichtNachAbs1 ∧
+    gehoert .sonstiges .nein .nein .nichtErwiesen .nein = .nichtNachAbs1 ∧ gehoert .sonstiges .nein .nein .nichtBeurteilt .nein = .offen ∧
+    gehoert .sondergesetz .nein .nein .nichtErwiesen .nein = .nichtNachAbs1 ∧ gehoert (.see .nein) .offen .nein .nichtErwiesen .nein = .offen := by
+  decide
 
 /-- Uferanteile: 30 von 100 Metern an einer Fläche von 1 000 Einheiten ergeben 300; das Ganze beim alleinigen Ufer; kein Anteil bei Gegenbeweis,
     Uferlänge 0 oder zu großer eigener Länge. -/

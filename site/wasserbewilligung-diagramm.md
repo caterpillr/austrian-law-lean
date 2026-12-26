@@ -9,12 +9,12 @@ Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index
 So ist das Bild zu lesen:
 
 * Kästen mit **einfachem Rand** sind Fragen; bei einer Liste heißt ‚nein‘: Mindestens ein Punkt trifft nicht zu.
-* Kästen mit **doppeltem Rand** sind Ergebnisse. Das Wort am Anfang nennt das Ergebnis: <span class="farbe besteht"></span> OHNE BEWILLIGUNG,
+* Kästen mit **doppeltem Rand** sind Ergebnisse. Das Wort am Anfang nennt das Ergebnis: <span class="farbe besteht"></span> KEINE BEWILLIGUNG wegen Gemeingebrauch,
   <span class="farbe ausgeschlossen"></span> BEWILLIGUNG NÖTIG, die übrigen: keine Bewilligung nach dem genannten Paragrafen.
 
 <!-- SVG:wasserbewilligung|Entscheidungsbaum zur wasserrechtlichen Bewilligung: öffentliches Gewässer, privates Gewässer und Grundwasser -->
 
-‚Keine Bewilligung nach § 9 oder § 10‘ heißt nicht ‚erlaubt‘: Andere Bewilligungen (etwa für Abwasser oder Bauten am Ufer) und fremde Rechte bleiben unberührt. Ob Ihr Gewässer öffentlich oder privat ist, sagen die §§ 2 und 3 WRG. Werkskanäle und Anzeigepflichten sind nicht im Baum.
+‚Keine Bewilligung nach § 9 oder § 10‘ heißt nicht ‚erlaubt‘. Nicht geprüft sind Verbote und Anordnungen (etwa §§ 8 Abs 4 und 15 Abs 4), Sand- und Kiesgewinnung, Abwasser, Schutzgebiete und Bauten am Ufer (§§ 31c, 32, 34, 38 WRG) sowie das Naturschutzrecht der Länder. Ob Ihr Gewässer öffentlich oder privat ist, sagen die §§ 2 und 3 WRG; Werkskanäle und Anzeigepflichten sind nicht im Baum.
 
 ## Was bewiesen ist
 
