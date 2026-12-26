@@ -1,3 +1,4 @@
+import AustrianLawLean.BgldLBG.Grab
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
@@ -372,17 +373,22 @@ theorem austritt_kuerzt :
 
 /-- § 45 Abs 4: Muss zu viel verbrauchter Urlaub zurückerstattet werden? Nein, wenn das Ende infolge Berufsunfähigkeit oder
 Invalidität eintritt oder die schriftliche Erklärung mindestens sechs Monate vor dem Beendigungstag übermittelt wurde. `zuViel` in
-Minuten; die Nachsicht aus besonderen Gründen ist nicht gerechnet. `none` für ein Ende vor dem 1. August 2021 (andere Fassung).
+Minuten; die Nachsicht aus besonderen Gründen ist nicht gerechnet. `none` für ein Ende vor dem 1. August 2021 (andere Fassung) und
+wenn die Zählweisen der rückwärts gerechneten Frist auseinandergehen (`BgldLBG.Grab.mindestensMonateVor`: Monatsende, freie Tage).
 @key 10000420/p45/abs4 -/
 def rueckerstattung (zuViel : Nat) (erklaerungAm endeTag : Datum) (berufsunfaehigkeit : Bool) : Option Nat :=
   if Datum.lt endeTag ⟨2021, 8, 1⟩ then none
-  else some (if berufsunfaehigkeit || Datum.le (Datum.plusMonate erklaerungAm 6) endeTag then 0 else zuViel)
+  else if berufsunfaehigkeit then some 0
+  else match AustrianLawLean.BgldLBG.Grab.mindestensMonateVor 6 erklaerungAm endeTag with
+    | .ja => some 0
+    | .nein => some zuViel
+    | .offen => none
 
 /-- Erklärung am 30. Juni bei Ende am 31. Dezember genügt, am 1. Juli nicht. -/
 theorem sechs_monate_grenze :
     rueckerstattung 480 ⟨2026, 6, 30⟩ ⟨2026, 12, 31⟩ false = some 0 ∧
     rueckerstattung 480 ⟨2026, 7, 1⟩ ⟨2026, 12, 31⟩ false = some 480 ∧
     rueckerstattung 480 ⟨2026, 7, 1⟩ ⟨2026, 12, 31⟩ true = some 0 ∧
-    rueckerstattung 480 ⟨2021, 1, 1⟩ ⟨2021, 7, 31⟩ false = none := by decide
+    rueckerstattung 480 ⟨2021, 1, 1⟩ ⟨2021, 7, 31⟩ false = none := by decide +kernel
 
 end AustrianLawLean.OoeLVBG.Urlaub
