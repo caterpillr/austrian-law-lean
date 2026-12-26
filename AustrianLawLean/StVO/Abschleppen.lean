@@ -25,11 +25,11 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 89 und 89a StVO, die mei
 
 ## Befunde
 
-* **Halteverbot nachträglich aufgestellt** (`kosten_beispiele`): Wer erlaubt geparkt hat und vom kommenden Verbot nichts wusste, zahlt nicht. Dann trägt die Kosten der Rechtsträger, dessen Organ abschleppen ließ. Auch sein Eigentum bleibt ihm.
-* **Zu Unrecht abgeschleppt** (`kosten_beispiele`): Dann darf die Behörde keine Kosten vorschreiben.
-* **Drei Jahre** (`kostenbescheid_beispiele`): Danach darf die Behörde die Kosten nicht mehr vorschreiben.
-* **Zwei Monate in der Abschleppzone** (`eigentum_beispiele`): Die kürzere Abholfrist gilt nach dem Wortlaut nicht nur für Autos ohne Kennzeichen, sondern auch für jedes Fahrzeug, das aus einer Abschleppzone entfernt wurde.
-* **Pannendreieck** (`warneinrichtung_beispiele`): Nach § 89 Abs 2 ist es im Ortsgebiet nicht verpflichtend, auf der Freilandstraße nur bei Kurven, schlechter Sicht, Dämmerung oder Dunkelheit.
+* **Halteverbot nachträglich aufgestellt** (`stvo_kosten`): Wer erlaubt geparkt hat und vom kommenden Verbot nichts wusste, zahlt nicht. Dann trägt die Kosten der Rechtsträger, dessen Organ abschleppen ließ. Auch sein Eigentum bleibt ihm.
+* **Zu Unrecht abgeschleppt** (`stvo_kosten`): Dann darf die Behörde keine Kosten vorschreiben.
+* **Drei Jahre** (`stvo_kostenbescheid`): Danach darf die Behörde die Kosten nicht mehr vorschreiben.
+* **Zwei Monate in der Abschleppzone** (`stvo_eigentum`): Die kürzere Abholfrist gilt nach dem Wortlaut nicht nur für Autos ohne Kennzeichen, sondern auch für jedes Fahrzeug, das aus einer Abschleppzone entfernt wurde.
+* **Pannendreieck** (`stvo_warneinrichtung`): Nach § 89 Abs 2 ist es im Ortsgebiet nicht verpflichtend, auf der Freilandstraße nur bei Kurven, schlechter Sicht, Dämmerung oder Dunkelheit.
 
 ## Auslegung
 
@@ -56,7 +56,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 89 und 89a StVO, die mei
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 89, 89a StVO, VwGH Ra 2026/02/0034, Ra 2019/02/0192, 2009/02/0273, 2013/02/0091, Ra 2024/02/0118, OGH 1Ob6/97g | `warneinrichtung_beispiele`, `kennzeichnung_beispiele`, `abschleppen_beispiele`, `weitere_lagen_beispiele`, `kosten_beispiele`, `kostenbescheid_beispiele`, `eigentum_beispiele`, `eigentum_bleibt_beispiele`, `entsorgung_beispiel`
+-- Modultabelle: §§ 89, 89a StVO, VwGH Ra 2026/02/0034, Ra 2019/02/0192, 2009/02/0273, 2013/02/0091, Ra 2024/02/0118, OGH 1Ob6/97g | `stvo_warneinrichtung`, `stvo_kennzeichnung`, `stvo_abschleppen`, `stvo_weitere_lagen`, `stvo_kosten`, `stvo_kostenbescheid`, `stvo_eigentum`, `stvo_eigentum_bleibt`, `stvo_entsorgung`
 
 namespace AustrianLawLean.StVO.Abschleppen
 
@@ -79,7 +79,7 @@ def raeumpflichtErfuellt (keileBenuetzt keileEntfernt stehtImWeg : Bool) (eheste
   und (ofBool (!keileBenuetzt || keileEntfernt)) (oder (ofBool (!stehtImWeg)) ehestensEntfernt)
 
 /-- Befund: Auf der Freilandstraße bei Dunkelheit muss das Pannendreieck stehen, im Ortsgebiet verlangt es § 89 nicht. -/
-theorem warneinrichtung_beispiele :
+theorem stvo_warneinrichtung :
     warneinrichtungNoetig true true nein ja nein = ja ∧ warneinrichtungNoetig true true ja nein nein = ja ∧ warneinrichtungNoetig true true nein nein nein = nein ∧ warneinrichtungNoetig true false ja ja nein = nein ∧ warneinrichtungNoetig false true ja ja nein = nein ∧ warneinrichtungNoetig true true ja ja ja = nein ∧
     raeumpflichtErfuellt true false false ja = nein ∧ raeumpflichtErfuellt true true false nein = ja ∧ raeumpflichtErfuellt false false true nein = nein ∧ raeumpflichtErfuellt false false true ja = ja ∧ raeumpflichtErfuellt false false false nein = ja := by
   decide
@@ -111,7 +111,7 @@ def kennzeichnung (harmlosAmRandUndErkennbar lichtNoetig beiderseitsVorbei : Boo
   else .gefahrenzeichen
 
 /-- Befund: Der Schutthaufen in der Fahrbahn braucht am Tag ein Gefahrenzeichen, nachts auch Licht. -/
-theorem kennzeichnung_beispiele :
+theorem stvo_kennzeichnung :
     kennzeichnung true true false = .keine ∧ kennzeichnung false false false = .gefahrenzeichen ∧ kennzeichnung false true true = .gefahrenzeichenUndLicht .gelb ∧ kennzeichnung false true false = .gefahrenzeichenUndLicht .rotUndWeiss := by
   decide
 
@@ -192,14 +192,14 @@ def entfernungErlaubt (g : Grund) (v : Veranlasser) (unaufschiebbar : Wertung) :
   | .privater => nein
 
 /-- Befund: Vor der Einfahrt genügt die begründete Besorgnis. Am Behindertenparkplatz ohne Ausweis wird abgeschleppt, auch wenn gerade niemand kommt. Der Besitzer der Einfahrt darf nach § 89a nicht selbst abschleppen lassen. -/
-theorem abschleppen_beispiele :
+theorem stvo_abschleppen :
     entfernungErlaubt (.beeintraechtigung (.andererLenkerOderEinfahrt ja)) .behoerde nein = ja ∧ entfernungErlaubt (.beeintraechtigung (.andererLenkerOderEinfahrt nein)) .behoerde ja = nein ∧ entfernungErlaubt (.beeintraechtigung (.andererLenkerOderEinfahrt ja)) .privater ja = nein ∧
     entfernungErlaubt (.beeintraechtigung (.behindertenparkplatz false nein)) .behoerde nein = ja ∧ entfernungErlaubt (.beeintraechtigung (.behindertenparkplatz true nein)) .behoerde nein = nein ∧ entfernungErlaubt (.beeintraechtigung (.behindertenparkplatz true ja)) .behoerde nein = ja ∧
     entfernungErlaubt (.beeintraechtigung (.schienenfahrzeug ja)) .anderesOrgan ja = ja ∧ entfernungErlaubt (.beeintraechtigung (.schienenfahrzeug ja)) .anderesOrgan nein = nein := by
   decide
 
 /-- Befund: Auf Schutzweg und Buszone reicht das Abstellen, am Gehsteig muss die Behinderung erheblich sein. Ohne Kennzeichen und in der Abschleppzone braucht es keine Behinderung. -/
-theorem weitere_lagen_beispiele :
+theorem stvo_weitere_lagen :
     beeintraechtigt .schutzwegOderUeberfahrt = ja ∧ beeintraechtigt (.buszone false) = ja ∧ beeintraechtigt (.buszone true) = nein ∧ beeintraechtigt (.gehsteig nein) = nein ∧ beeintraechtigt (.gehsteig ja) = ja ∧ beeintraechtigt (.radweg offen) = offen ∧
     beeintraechtigt (.linienbus ja) = ja ∧ beeintraechtigt (.taxistandplatz nein) = nein ∧ beeintraechtigt (.andere ja) = ja ∧ entfernungErlaubt .weggeworfenOderOhneKennzeichen .behoerde nein = ja ∧ entfernungErlaubt .abschleppzone .behoerde nein = ja := by
   decide
@@ -248,7 +248,7 @@ def zahler (rechtmaessigEntfernt : Wertung) (a : Abstellen) (entzogen : Bool) : 
   | .ja, .nein => if entzogen then .dieb else .inhaberOderZulassungsbesitzer
 
 /-- Befund: Der Falschparker zahlt, beim Diebstahl der Dieb. Wer erlaubt geparkt hat, bevor die Halteverbotstafel kam, zahlt nicht, außer er wusste davon. -/
-theorem kosten_beispiele :
+theorem stvo_kosten :
     zahler ja ⟨ja, nein, ja⟩ false = .inhaberOderZulassungsbesitzer ∧ zahler ja ⟨ja, nein, ja⟩ true = .dieb ∧ zahler ja ⟨nein, nein, nein⟩ false = .rechtstraeger ∧ zahler ja ⟨nein, ja, nein⟩ false = .inhaberOderZulassungsbesitzer ∧ zahler ja ⟨nein, nein, ja⟩ false = .inhaberOderZulassungsbesitzer ∧
     zahler nein ⟨ja, nein, ja⟩ false = .keineVorschreibung ∧ zahler ja ⟨ja, nein, nein⟩ false = .inhaberOderZulassungsbesitzer ∧ zahler ja ⟨nein, offen, nein⟩ false = .offen ∧ zahler offen ⟨ja, nein, ja⟩ false = .offen := by
   decide
@@ -258,7 +258,7 @@ theorem kosten_beispiele :
 def kostenbescheidZulaessig (entferntAm tag : Datum) : Wertung := Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (entferntAm.plusJahre 3) tag
 
 /-- Befund: Am 2. März 2026 abgeschleppt: Der Bescheid ist bis Freitag, 2. März 2029 möglich. -/
-theorem kostenbescheid_beispiele :
+theorem stvo_kostenbescheid :
     kostenbescheidZulaessig ⟨2026, 3, 2⟩ ⟨2029, 3, 2⟩ = ja ∧ kostenbescheidZulaessig ⟨2026, 3, 2⟩ ⟨2029, 3, 3⟩ = nein := by
   decide +kernel
 
@@ -280,13 +280,13 @@ def eigentumVerloren (g : Grund) (rechtmaessigEntfernt : Wertung) (zugestelltAm 
     und rechtmaessigEntfernt (und (nicht (geschuetzt a)) (nicht (Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (z.plusMonate (abholfristMonate g)) stichtag)))
 
 /-- Befund: Zugestellt am 2. März 2026: Das Auto aus der Einfahrt ist nach dem 2. September verloren, das aus der Abschleppzone schon nach dem 4. Mai. -/
-theorem eigentum_beispiele :
+theorem stvo_eigentum :
     eigentumVerloren (.beeintraechtigung (.andererLenkerOderEinfahrt ja)) ja (some ⟨2026, 3, 2⟩) none ⟨ja, nein, ja⟩ ⟨2026, 9, 2⟩ = nein ∧ eigentumVerloren (.beeintraechtigung (.andererLenkerOderEinfahrt ja)) ja (some ⟨2026, 3, 2⟩) none ⟨ja, nein, ja⟩ ⟨2026, 9, 3⟩ = ja ∧
     eigentumVerloren .abschleppzone ja (some ⟨2026, 3, 2⟩) none ⟨ja, nein, ja⟩ ⟨2026, 5, 2⟩ = nein ∧ eigentumVerloren .abschleppzone ja (some ⟨2026, 3, 2⟩) none ⟨ja, nein, ja⟩ ⟨2026, 5, 4⟩ = offen ∧ eigentumVerloren .weggeworfenOderOhneKennzeichen ja (some ⟨2026, 3, 2⟩) none ⟨ja, nein, ja⟩ ⟨2026, 5, 5⟩ = ja := by
   decide +kernel
 
 /-- Befund: Ohne gültige Aufforderung, nach rechtzeitiger Abholung oder wenn der Inhaber geschützt ist, bleibt das Eigentum. -/
-theorem eigentum_bleibt_beispiele :
+theorem stvo_eigentum_bleibt :
     eigentumVerloren .abschleppzone ja none none ⟨ja, nein, ja⟩ ⟨2027, 5, 4⟩ = nein ∧ eigentumVerloren .abschleppzone ja (some ⟨2026, 3, 2⟩) (some ⟨2026, 4, 1⟩) ⟨ja, nein, ja⟩ ⟨2026, 9, 1⟩ = nein ∧ eigentumVerloren .abschleppzone ja (some ⟨2026, 3, 2⟩) (some ⟨2026, 9, 1⟩) ⟨ja, nein, ja⟩ ⟨2026, 8, 3⟩ = ja ∧
     eigentumVerloren .abschleppzone ja (some ⟨2026, 3, 2⟩) none ⟨nein, nein, nein⟩ ⟨2026, 9, 1⟩ = nein ∧ eigentumVerloren .abschleppzone nein (some ⟨2026, 3, 2⟩) none ⟨ja, nein, ja⟩ ⟨2026, 9, 1⟩ = nein := by
   decide +kernel
@@ -297,6 +297,6 @@ theorem eigentum_bleibt_beispiele :
 def entsorgungskosten (kosten erloes : Nat) : Nat := kosten - erloes
 
 /-- Beispiel: 300 Euro Kosten, 80 Euro Schrottwert: 220 Euro. -/
-theorem entsorgung_beispiel : entsorgungskosten 30000 8000 = 22000 ∧ entsorgungskosten 5000 8000 = 0 := by decide
+theorem stvo_entsorgung : entsorgungskosten 30000 8000 = 22000 ∧ entsorgungskosten 5000 8000 = 0 := by decide
 
 end AustrianLawLean.StVO.Abschleppen

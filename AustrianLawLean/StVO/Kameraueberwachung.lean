@@ -21,12 +21,12 @@ Gesucht in der Judikatur des VfGH nach „StVO §98a“ (ein Treffer) und des OG
 
 ## Befunde
 
-* **Handy auf dem Radarfoto** (`verwendung_beispiele`): Es darf bestraft werden, aber nur, wenn das Gerät auch eine Übertretung festgestellt hat, für die es da ist. Die Zufahrtskontrolle darf dafür nicht verwendet werden.
-* **Abstandsmessung und Tempo** (`abstandsmessung_beispiele`): Sie darf auch jemanden überführen, der nur zu schnell war. Zuerst muss aber der Verdacht bestanden haben, dass jemand zu knapp auffährt.
-* **Section Control für die Fahndung** (`verwendung_beispiele`): nein, seit der VfGH die Übermittlung an die Polizei aufgehoben hat. Bei der Zufahrtskontrolle schließt das Gesetz sie ausdrücklich aus.
+* **Handy auf dem Radarfoto** (`stvo_verwendung`): Es darf bestraft werden, aber nur, wenn das Gerät auch eine Übertretung festgestellt hat, für die es da ist. Die Zufahrtskontrolle darf dafür nicht verwendet werden.
+* **Abstandsmessung und Tempo** (`stvo_abstandsmessung`): Sie darf auch jemanden überführen, der nur zu schnell war. Zuerst muss aber der Verdacht bestanden haben, dass jemand zu knapp auffährt.
+* **Section Control für die Fahndung** (`stvo_verwendung`): nein, seit der VfGH die Übermittlung an die Polizei aufgehoben hat. Bei der Zufahrtskontrolle schließt das Gesetz sie ausdrücklich aus.
 * **Verweis ins Leere:** § 98a Abs 1 verlangt weiter eine Meldung an die Landespolizeidirektion sieben Tage vor dem Einsatz, „für Zwecke des Abs. 2 erster Satz“. Dieser Satz ist seit 28. Dezember 2019 aufgehoben. Im heutigen ersten Satz des Abs 2 kommt die Landespolizeidirektion nicht vor.
-* **Busspur allein** (`zufahrt_beispiele`): Eine Kamera, die nur eine Busspur oder eine Fußgängerzone überwacht, ist nicht erlaubt. Bei der Schulstraße geht es.
-* **Motorräder und Fahrräder** (`zufahrt_beispiele`) darf die Zufahrtskontrolle nicht erfassen, nur mehrspurige Fahrzeuge.
+* **Busspur allein** (`stvo_zufahrt`): Eine Kamera, die nur eine Busspur oder eine Fußgängerzone überwacht, ist nicht erlaubt. Bei der Schulstraße geht es.
+* **Motorräder und Fahrräder** (`stvo_zufahrt`) darf die Zufahrtskontrolle nicht erfassen, nur mehrspurige Fahrzeuge.
 
 ## Auslegung
 
@@ -49,7 +49,7 @@ Gesucht in der Judikatur des VfGH nach „StVO §98a“ (ein Treffer) und des OG
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 98a bis 98h StVO, VfGH G72/2019, VwGH Ra 2023/07/0129 | `einsatz_beispiele`, `weitere_kameras_einsatz`, `sectionControl_beispiele`, `meldefrist_beispiel`, `zufahrtskontrolle_einsatz`, `verwendung_beispiele`, `abstandsmessung_beispiele`, `unkenntlich_beispiele`, `beobachtung_beispiele`, `zufahrt_beispiele`, `loeschung_beispiele`
+-- Modultabelle: §§ 98a bis 98h StVO, VfGH G72/2019, VwGH Ra 2023/07/0129 | `stvo_einsatz`, `stvo_weitere_kameras_einsatz`, `stvo_sectionControl`, `stvo_meldefrist`, `stvo_zufahrtskontrolle_einsatz`, `stvo_verwendung`, `stvo_abstandsmessung`, `stvo_unkenntlich`, `stvo_beobachtung`, `stvo_zufahrt`, `stvo_loeschung`
 
 namespace AustrianLawLean.StVO.Kameraueberwachung
 
@@ -125,13 +125,13 @@ def sectionControlAb (gemeldetAm : Datum) : Datum := gemeldetAm.plusTage 7
 def allesDa : Einsatz := ⟨true, true, true, true, true, true, ja, nein⟩
 
 /-- Befund: Für das Radar genügt, dass es erforderlich ist. Eine Ankündigung verlangt das Gesetz dort nicht. -/
-theorem einsatz_beispiele :
+theorem stvo_einsatz :
     einsatzErlaubt .radar allesDa = ja ∧ einsatzErlaubt .radar { allesDa with zahlTempolimit := false } = nein ∧ einsatzErlaubt .radar { allesDa with erforderlich := nein } = nein ∧
     einsatzErlaubt .radar { allesDa with verordnung := false, angekuendigt := false } = ja := by
   decide
 
 /-- Befund: Abstandsmessung nur begrenzt, Kamera im Polizeiauto nur nach eigener Wahrnehmung; die Rotlichtkamera hat keine weitere Bedingung. -/
-theorem weitere_kameras_einsatz :
+theorem stvo_weitere_kameras_einsatz :
     einsatzErlaubt .abstandsmessung allesDa = ja ∧ einsatzErlaubt .abstandsmessung { allesDa with begrenzt := false } = nein ∧
     einsatzErlaubt .polizeiauto allesDa = ja ∧ einsatzErlaubt .polizeiauto { allesDa with eigeneWahrnehmung := false } = nein ∧
     einsatzErlaubt .rotlichtkamera { allesDa with erforderlich := nein } = ja := by
@@ -141,17 +141,17 @@ theorem weitere_kameras_einsatz :
 def dringend : Einsatz := { allesDa with dringendErforderlich := ja }
 
 /-- Befund: Section Control muss dringend erforderlich, verordnet und angekündigt sein. -/
-theorem sectionControl_beispiele :
+theorem stvo_sectionControl :
     einsatzErlaubt .sectionControl allesDa = nein ∧ einsatzErlaubt .sectionControl dringend = ja ∧ einsatzErlaubt .sectionControl { dringend with verordnung := false } = nein ∧
     einsatzErlaubt .sectionControl { dringend with angekuendigt := false } = nein ∧ einsatzErlaubt .sectionControl { dringend with zahlTempolimit := false } = nein := by
   decide
 
 /-- Beispiel: Gemeldet am 2. November 2026, darf die Section Control ab 9. November laufen. -/
-theorem meldefrist_beispiel : sectionControlAb ⟨2026, 11, 2⟩ = ⟨2026, 11, 9⟩ := by
+theorem stvo_meldefrist : sectionControlAb ⟨2026, 11, 2⟩ = ⟨2026, 11, 9⟩ := by
   decide +kernel
 
 /-- Befund: Die Zufahrtskontrolle braucht zusätzlich die Prüfung vorab. -/
-theorem zufahrtskontrolle_einsatz :
+theorem stvo_zufahrtskontrolle_einsatz :
     einsatzErlaubt .zufahrtskontrolle { dringend with zahlTempolimit := false } = ja ∧ einsatzErlaubt .zufahrtskontrolle { dringend with vorpruefung := false } = nein ∧
     einsatzErlaubt .zufahrtskontrolle { dringend with angekuendigt := false } = nein ∧ einsatzErlaubt .zufahrtskontrolle { dringend with verordnung := false } = nein ∧
     einsatzErlaubt .zufahrtskontrolle allesDa = nein := by
@@ -204,7 +204,7 @@ def verwendbar (a : Anlage) (festgestellt abstandVerdacht : Bool) (z : Zweck) : 
     (a == .polizeiauto || a.eigeneDelikte.contains z || (z == .handyGurtHelm && a != .zufahrtskontrolle))
 
 /-- Befund: Das Handy auf dem Radarfoto darf bestraft werden, wenn der Lenker auch zu schnell war. Die Zufahrtskontrolle darf nur unberechtigte Zufahrten erfassen. Für die Fahndung ist keine dieser Kameras da. -/
-theorem verwendung_beispiele :
+theorem stvo_verwendung :
     verwendbar .radar true false .zuSchnell = true ∧ verwendbar .radar false false .zuSchnell = false ∧ verwendbar .radar true false .handyGurtHelm = true ∧ verwendbar .radar false false .handyGurtHelm = false ∧ verwendbar .radar true false .beiRotGefahren = false ∧
     verwendbar .sectionControl true false .zuSchnell = true ∧ verwendbar .sectionControl true false .andereUebertretung = false ∧ verwendbar .sectionControl true false .fahndung = false ∧
     verwendbar .rotlichtkamera true false .beiRotGefahren = true ∧ verwendbar .rotlichtkamera true false .zuSchnell = false ∧
@@ -213,7 +213,7 @@ theorem verwendung_beispiele :
   decide
 
 /-- Befund: Die Abstandsmessung darf auch reines Schnellfahren belegen. Es muss aber zuerst der Verdacht bestanden haben, dass jemand zu knapp auffährt. -/
-theorem abstandsmessung_beispiele :
+theorem stvo_abstandsmessung :
     verwendbar .abstandsmessung true true .zuWenigAbstand = true ∧ verwendbar .abstandsmessung true true .zuSchnell = true ∧ verwendbar .abstandsmessung true false .zuSchnell = false ∧ verwendbar .abstandsmessung false true .zuWenigAbstand = false ∧
     verwendbar .abstandsmessung true true .handyGurtHelm = true ∧ verwendbar .abstandsmessung true true .beiRotGefahren = false := by
   decide
@@ -254,7 +254,7 @@ def unkenntlichMachen (a : Anlage) (wer : Abgebildet) (verdaechtig zwingendNoeti
     | .sectionControl | .radar | .rotlichtkamera | .polizeiauto => none
 
 /-- Befund: Der Beifahrer auf dem Radarfoto ist unkenntlich zu machen, außer er ist selbst verdächtig, etwa weil er keinen Gurt trägt. Bei der Zufahrtskontrolle gibt es keine Ausnahme. -/
-theorem unkenntlich_beispiele :
+theorem stvo_unkenntlich :
     unkenntlichMachen .radar .mitfahrer false false = some true ∧ unkenntlichMachen .radar .mitfahrer true false = some false ∧ unkenntlichMachen .radar .passant false true = some true ∧ unkenntlichMachen .zufahrtskontrolle .mitfahrer true true = some true ∧
     unkenntlichMachen .polizeiauto .passant false true = some false ∧ unkenntlichMachen .polizeiauto .passant false false = some true ∧ unkenntlichMachen .polizeiauto .passant true false = some false ∧
     unkenntlichMachen .abstandsmessung .anderesKennzeichen false false = some true ∧ unkenntlichMachen .abstandsmessung .anderesKennzeichen false true = some false ∧ unkenntlichMachen .zufahrtskontrolle .anderesKennzeichen false true = some true ∧
@@ -273,7 +273,7 @@ def zuLoeschen (a : Anlage) (verstoss verfahrenLaeuft : Bool) (erfasst heute : D
   | _ => none
 
 /-- Befund: Wer berechtigt zugefahren ist, dessen Daten sind sofort zu löschen. Bei Verdacht ist nach einem Jahr Schluss, wenn kein Verfahren läuft. -/
-theorem loeschung_beispiele :
+theorem stvo_loeschung :
     zuLoeschen .zufahrtskontrolle false false ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ = some true ∧ zuLoeschen .zufahrtskontrolle true false ⟨2026, 6, 1⟩ ⟨2027, 6, 1⟩ = some false ∧ zuLoeschen .zufahrtskontrolle true false ⟨2026, 6, 1⟩ ⟨2027, 6, 2⟩ = some true ∧
     zuLoeschen .zufahrtskontrolle true true ⟨2026, 6, 1⟩ ⟨2028, 6, 2⟩ = some false ∧ zuLoeschen .sectionControl false false ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ = some true ∧ zuLoeschen .sectionControl true false ⟨2026, 6, 1⟩ ⟨2028, 6, 1⟩ = none ∧
     zuLoeschen .radar true false ⟨2026, 6, 1⟩ ⟨2028, 6, 1⟩ = none := by
@@ -293,7 +293,7 @@ def beobachtenErlaubt (erforderlich : Wertung) (erkennbar : Bool) (zwingendErfor
 def speichernErlaubt (fuerMedienAufAnfrage vonHandAusgewaehlt erkennbar : Bool) : Bool := fuerMedienAufAnfrage && vonHandAusgewaehlt && !erkennbar
 
 /-- Befund: Die Verkehrskamera darf zusehen, aber nichts aufzeichnen. -/
-theorem beobachtung_beispiele :
+theorem stvo_beobachtung :
     beobachtenErlaubt ja false nein = ja ∧ beobachtenErlaubt ja true nein = nein ∧ beobachtenErlaubt ja true ja = ja ∧ beobachtenErlaubt nein false nein = nein ∧
     speichernErlaubt false true false = false ∧ speichernErlaubt true true false = true ∧ speichernErlaubt true true true = false ∧ speichernErlaubt true false false = false := by
   decide
@@ -343,7 +343,7 @@ def betriebErlaubt : Betrieb → Bool
   | .dauerfilm | .abfrageAndere => false
 
 /-- Befund: Eine Kamera nur für die Busspur ist verboten, nur für die Schulstraße erlaubt. Fahrräder und Motorräder bleiben unerfasst. -/
-theorem zufahrt_beispiele :
+theorem stvo_zufahrt :
     zufahrtUeberwachbar .fahrverbot true false = true ∧ zufahrtUeberwachbar .fahrverbot false true = false ∧ zufahrtUeberwachbar .busspur true false = false ∧ zufahrtUeberwachbar .busspur true true = true ∧
     zufahrtUeberwachbar .fussgaengerzone true false = false ∧ zufahrtUeberwachbar .gehUndRadweg true false = false ∧ zufahrtUeberwachbar .schulstrasse true false = true ∧ zufahrtUeberwachbar .anderes true true = false ∧
     betriebErlaubt .dauerfilm = false ∧ betriebErlaubt .abfrageAusnahmen = true ∧ betriebErlaubt .abfrageAndere = false := by

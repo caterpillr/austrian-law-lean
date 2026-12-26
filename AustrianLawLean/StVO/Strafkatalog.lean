@@ -10,14 +10,22 @@ Fassung: RIS, Straßenverkehrsordnung 1960 (Gesetzesnummer `10011336`), geltende
 * **Mindeststrafen** gibt es für das Lkw-Fahrverbot (218 Euro), für das Lenken trotz Lenkverbots nach Beschlagnahme (700 Euro) und für Rettungsgasse, Pannenstreifen, Stopptafel und Rotlicht mit Folgen (72 Euro).
 * **Klein bleibt es** bei Hundekot, Schnee auf dem Gehsteig, Spielen auf der Fahrbahn: höchstens 72 Euro.
 
-RECHTSPRECHUNG
+## Rechtsprechung
+
+Gesucht in der Judikatur des OGH und des VwGH nach § 99 StVO, die meistzitierten und die neuesten Rechtssätze zu den hier behandelten Absätzen gelesen.
+
+* **VwGH Ro 2023/02/0013** (`ECLI:AT:VWGH:2024:RO2023020013.J03`): Wer bei einem Unfall ein Verkehrszeichen beschädigt und nicht meldet, wird nach § 99 Abs 2 lit e bestraft, »nicht aber nach der allgemeinen Bestimmung des § 4 Abs. 5«.
+* **VwGH Ro 2023/02/0013** (`ECLI:AT:VWGH:2024:RO2023020013.J08`): Ein Verkehrsspiegel, den eine Privatperson ohne Straßenerhalter und Behörde aufgestellt hat, »kommt nicht als Tatobjekt« des Abs 2 lit e »in Betracht«.
+* **VwGH 94/11/0409** (Dokumentnummer `JWR_1994110409_19950117X01`): Die Alkoholfahrt ist »bereits dann vollendet wenn das Fahrzeug in Betrieb genommen wird, wozu auch das Starten des Motors zählt«. Danach hilft das Aufgeben nicht mehr.
+* **VwGH 2009/02/0230** (Dokumentnummer `JWR_2009020230_20130319X01`): Bei verbotener Werbung ist nicht nach Abs 3 lit j strafbar, wem nur vorgeworfen wird, dass er »das Anbringen der Ankündigung nicht verhindert hat«.
+* **VwGH Ra 2026/02/0049** (`ECLI:AT:VWGH:2026:RA2026020049.L01`): Abs 3 droht keine primäre Freiheitsstrafe an, nur die Ersatzfreiheitsstrafe bei Uneinbringlichkeit.
 
 ## Befunde
 
-* **Rettungsgasse und Pannenstreifen** (`folge_beispiele`): Die Mindeststrafe von 72 Euro gilt nur, wenn dadurch ein Einsatzfahrzeug, der Straßendienst oder der Pannendienst behindert wurde. Ohne Behinderung drohen bis 726 Euro, ohne Mindeststrafe.
-* **Lkw-Fahrverbot** (`fahrverbot_beispiele`): In den ersten zwei Stunden drohen bis 726 Euro ohne Mindeststrafe, danach 218 bis 2 180 Euro.
-* **Umgefahrenes Verkehrszeichen** (`einrichtung_beispiele`): Wer es bei einem Unfall beschädigt und das ohne unnötigen Aufschub mit seinen Daten meldet, ist nicht nach Abs 2 lit e strafbar. Auch beim Unfall ist die Meldung nötig.
-* **Handy am Rad** (`radtelefon_beispiele`): 50 Euro an Ort und Stelle. Wer nicht zahlt, dem drohen bis 72 Euro.
+* **Rettungsgasse und Pannenstreifen** (`stvo_folge`): Die Mindeststrafe von 72 Euro gilt nur, wenn dadurch ein Einsatzfahrzeug, der Straßendienst oder der Pannendienst behindert wurde. Ohne Behinderung drohen bis 726 Euro, ohne Mindeststrafe.
+* **Lkw-Fahrverbot** (`stvo_fahrverbot`): In den ersten zwei Stunden drohen bis 726 Euro ohne Mindeststrafe, danach 218 bis 2 180 Euro.
+* **Umgefahrenes Verkehrszeichen** (`stvo_einrichtung`): Wer es bei einem Unfall beschädigt und das ohne unnötigen Aufschub mit seinen Daten meldet, ist nicht nach Abs 2 lit e strafbar. Auch beim Unfall ist die Meldung nötig.
+* **Handy am Rad** (`stvo_radtelefon`): 50 Euro an Ort und Stelle. Wer nicht zahlt, dem drohen bis 72 Euro.
 * **Lücke in der Aufzählung:** Abs 3 lit a nennt die Absätze, die ihm vorgehen, aber nicht den Abs 2f. Den Rahmen für mehr als 60 oder 70 km/h zu viel berechnet `StVO.Geschwindigkeit`; dort geht Abs 2f vor.
 
 ## Auslegung
@@ -43,7 +51,7 @@ RECHTSPRECHUNG
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 99 Abs 2 lit e und f, 2a, 2b, 2c Z 5 bis 10, 2g, 3 lit c bis k, 4, 4a, 5, 6 lit e, 7 StVO | `rahmen_beispiele`, `fahrverbot_beispiele`, `folge_beispiele`, `einrichtung_beispiele`, `versuch_beispiele`, `radtelefon_beispiele`, `bestrafung_beispiele`
+-- Modultabelle: § 99 Abs 2 lit e und f, 2a, 2b, 2c Z 5 bis 10, 2g, 3 lit c bis k, 4, 4a, 5, 6 lit e, 7 StVO | `stvo_rahmen`, `stvo_fahrverbot`, `stvo_folge`, `stvo_einrichtung`, `stvo_versuch`, `stvo_radtelefon`, `stvo_bestrafung`
 
 namespace AustrianLawLean.StVO.Strafkatalog
 
@@ -140,7 +148,7 @@ def rahmen : Tat → Rahmen
   | .aufspringen | .strassenverkauf | .wintersport | .spielen | .zaunOderAnstrich | .verunreinigung | .gehsteigNichtGesaeubert => ⟨0, 7200, 0, 48⟩
 
 /-- Befund: Für jede Tat steht der Rahmen fest. Der Gehsteig mit Schnee kostet höchstens 72 Euro, ein Verstoß gegen einen Bescheid bis 726 Euro. -/
-theorem rahmen_beispiele :
+theorem stvo_rahmen :
     rahmen .verkehrszeichenVeraendert = ⟨3600, 218000, 24, 1008⟩ ∧ rahmen .lenkenTrotzVerbot59 = Strafen.rahmenDerTat .abs2litC ∧ rahmen .stopptafel = ⟨7200, 218000, 24, 1008⟩ ∧ rahmen .rotMitNoetigung = Strafen.rahmenDerTat .abs2cZ1 ∧
     rahmen .lenkverbot99d = ⟨70000, 220000, 24, 1008⟩ ∧ rahmen .bescheidMissachtet = Strafen.rahmenDerTat .abs3litA ∧ rahmen .laerm = ⟨0, 72600, 0, 336⟩ ∧
     rahmen .gehsteigNichtGesaeubert = ⟨0, 7200, 0, 48⟩ ∧ rahmen .spielen = ⟨0, 7200, 0, 48⟩ := by
@@ -150,7 +158,7 @@ theorem rahmen_beispiele :
 def fahrverbotTat (minutenSeitBeginn : Nat) : Tat := if minutenSeitBeginn ≤ 120 then .fahrverbot42Anfang else .fahrverbot42
 
 /-- Befund: Beginnt das Fahrverbot um 15 Uhr, drohen um 17 Uhr noch bis 726 Euro, um 17:01 Uhr mindestens 218 Euro. -/
-theorem fahrverbot_beispiele :
+theorem stvo_fahrverbot :
     rahmen (fahrverbotTat 0) = ⟨0, 72600, 0, 336⟩ ∧ rahmen (fahrverbotTat 120) = ⟨0, 72600, 0, 336⟩ ∧ rahmen (fahrverbotTat 121) = ⟨21800, 218000, 48, 1008⟩ := by
   decide
 
@@ -189,17 +197,17 @@ def rahmenAutobahn (v : Autobahnverstoss) (b : Behinderter) (besondersGefaehrlic
   | _, _ => some (rahmen .rettungsgasseMitBehinderung)
 
 /-- Befund: Wer keine Rettungsgasse bildet und die Rettung aufhält, zahlt mindestens 72 Euro. Wurde niemand aufgehalten, gibt es keine Mindeststrafe, außer die Verhältnisse waren besonders gefährlich. -/
-theorem folge_beispiele :
+theorem stvo_folge :
     rahmenAutobahn .keineRettungsgasse .einsatzfahrzeug nein = some ⟨7200, 218000, 24, 1008⟩ ∧ rahmenAutobahn .keineRettungsgasse .niemand nein = some ⟨0, 72600, 0, 336⟩ ∧ rahmenAutobahn .rettungsgasseBefahren .pannendienst offen = some ⟨7200, 218000, 24, 1008⟩ ∧
     rahmenAutobahn .rettungsgasseBefahren .niemand ja = some ⟨3600, 218000, 24, 1008⟩ ∧ rahmenAutobahn .pannenstreifen .niemand offen = none ∧ rahmenAutobahn .pannenstreifen .strassenaufsicht nein = some ⟨7200, 218000, 24, 1008⟩ ∧
     rahmenAutobahn .keineRettungsgasse .strassenaufsicht nein = some ⟨0, 72600, 0, 336⟩ ∧ rahmenAutobahn .rettungsgasseBefahren .strassenaufsicht nein = some ⟨0, 72600, 0, 336⟩ ∧ rahmenAutobahn .pannenstreifen .strassendienst nein = some ⟨7200, 218000, 24, 1008⟩ := by
   decide
 
-/-- § 99 Abs 2 lit e: Ist die Beschädigung eines Verkehrszeichens nach dieser Bestimmung strafbar? Nicht bei einem Unfall, wenn Polizei oder Straßenerhalter ohne unnötigen Aufschub erfahren, wer es war. -/
+/-- § 99 Abs 2 lit e: Ist die Beschädigung eines Verkehrszeichens, das Straßenerhalter oder Behörde aufgestellt haben, nach dieser Bestimmung strafbar? Nicht bei einem Unfall, wenn Polizei oder Straßenerhalter ohne unnötigen Aufschub erfahren, wer es war. -/
 def beschaedigungStrafbar (beiUnfall mitDatenGemeldet : Bool) (ohneAufschub : Wertung) : Wertung := nicht (und (ofBool (beiUnfall && mitDatenGemeldet)) ohneAufschub)
 
 /-- Befund: Der Unfall allein entschuldigt nicht; es braucht die rasche Meldung mit den eigenen Daten. -/
-theorem einrichtung_beispiele :
+theorem stvo_einrichtung :
     beschaedigungStrafbar true true ja = nein ∧ beschaedigungStrafbar true false ja = ja ∧ beschaedigungStrafbar false true ja = ja ∧ beschaedigungStrafbar true true nein = ja ∧ beschaedigungStrafbar true true offen = offen := by
   decide
 
@@ -210,20 +218,20 @@ inductive Beeintraechtigung where
   | suchtgift
   deriving DecidableEq, Repr
 
-/-- § 99 Abs 5: Ist der Versuch strafbar? Ja; außer ein Alkoholisierter will ein Fahrzeug in Betrieb nehmen und gibt es auf, auch wenn ihn erst jemand darauf aufmerksam macht.
+/-- § 99 Abs 5: Ist der Versuch strafbar? Ja; außer ein Alkoholisierter will ein Fahrzeug in Betrieb nehmen und gibt es auf, auch wenn ihn erst jemand darauf aufmerksam macht. Läuft der Motor schon, ist die Tat vollendet und strafbar (VwGH 94/11/0409).
     * @key p99/abs5/satz1
     * @key p99/abs5/satz2 -/
-def versuchStrafbar (b : Beeintraechtigung) (nurInbetriebnahme aufgegeben : Bool) : Wertung :=
-  if nurInbetriebnahme && aufgegeben then
+def versuchStrafbar (b : Beeintraechtigung) (nurInbetriebnahme motorGestartet aufgegeben : Bool) : Wertung :=
+  if nurInbetriebnahme && !motorGestartet && aufgegeben then
     match b with
     | .alkohol => nein
     | .suchtgift => offen
     | .keine => ja
   else ja
 
-/-- Befund: Wer betrunken aufsperrt und sich vom Wirt abhalten lässt, bleibt straflos. -/
-theorem versuch_beispiele :
-    versuchStrafbar .alkohol true true = nein ∧ versuchStrafbar .alkohol true false = ja ∧ versuchStrafbar .suchtgift true true = offen ∧ versuchStrafbar .keine true true = ja ∧ versuchStrafbar .alkohol false true = ja := by
+/-- Befund: Wer betrunken aufsperrt und sich vom Wirt abhalten lässt, bleibt straflos. Mit laufendem Motor ist es zu spät. -/
+theorem stvo_versuch :
+    versuchStrafbar .alkohol true false true = nein ∧ versuchStrafbar .alkohol true true true = ja ∧ versuchStrafbar .alkohol true false false = ja ∧ versuchStrafbar .suchtgift true false true = offen ∧ versuchStrafbar .keine true false true = ja ∧ versuchStrafbar .alkohol false false true = ja := by
   decide
 
 /-- § 99 Abs 4a: Telefonieren am Rad ohne Freisprecheinrichtung, festgestellt bei einer Anhaltung: (Mindestbetrag, Höchstbetrag) in Cent.
@@ -232,7 +240,7 @@ theorem versuch_beispiele :
 def radtelefon (zahltSofort : Bool) : Nat × Nat := if zahltSofort then (5000, 5000) else (0, 7200)
 
 /-- Befund: 50 Euro an Ort und Stelle, sonst bis 72 Euro. -/
-theorem radtelefon_beispiele : radtelefon true = (5000, 5000) ∧ radtelefon false = (0, 7200) := by decide
+theorem stvo_radtelefon : radtelefon true = (5000, 5000) ∧ radtelefon false = (0, 7200) := by decide
 
 /-- § 99 Abs 6 lit e, Abs 7 Satz 1: Kann die Tat nach § 99 bestraft werden? Nicht, wenn die Aufsichtsperson beim Kinderhelm ihre Pflicht verletzt (§ 68 Abs 6, § 68a Abs 7). Auch auf einer österreichischen Grenzstelle, die im Ausland liegt.
     * @key p99/abs6/satz1
@@ -241,7 +249,7 @@ theorem radtelefon_beispiele : radtelefon true = (5000, 5000) ∧ radtelefon fal
 def bestrafungMoeglich (nurHelmpflichtDerAufsicht imInland anOesterreichischerGrenzstelle : Bool) : Bool := !nurHelmpflichtDerAufsicht && (imInland || anOesterreichischerGrenzstelle)
 
 /-- Befund: Fährt das Kind ohne Helm, wird die Aufsichtsperson nicht bestraft. -/
-theorem bestrafung_beispiele :
+theorem stvo_bestrafung :
     bestrafungMoeglich true true false = false ∧ bestrafungMoeglich false true false = true ∧ bestrafungMoeglich false false true = true ∧ bestrafungMoeglich false false false = false := by
   decide
 

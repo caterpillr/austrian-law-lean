@@ -19,14 +19,15 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 96 bis 98 StVO, die meis
 * **VwGH 2001/03/0180** (Dokumentnummer `JWR_2001030180_20031118X03`): Ein Beamter in Zivil muss erklären, dass er im Dienst ist. Dafür genügt es, dass er auf Verlangen den Dienstausweis vorweist.
 * **VwGH Ra 2019/02/0132** (`ECLI:AT:VWGH:2020:RA2019020132.L01`): Für den Geschwindigkeitstrichter vor einer Kontrolle »ist ein Aktenvermerk erforderlich«; ohne ihn ist die Beschränkung nicht wirksam.
 * **VwGH Ro 2023/02/0013** (`ECLI:AT:VWGH:2024:RO2023020013.J05`): Einen Verkehrsspiegel darf der Straßenerhalter »auch ohne behördlichen Auftrag« anbringen.
+* **VwGH Ra 2023/02/0078** (`ECLI:AT:VWGH:2024:RA2023020078.L01`): Auch andere Verkehrsstrafen, die nicht im Verzeichnis nach § 96 Abs 7 stehen, dürfen bei der Strafhöhe zählen. Das Verzeichnis »steht der Berücksichtigung sonstiger Verstöße« »nicht entgegen«.
 * **OGH 6Ob503/82** (`ECLI:AT:OGH0002:1982:RS0030105`): Der Straßenerhalter kann Verstöße gegen die StVO nicht selbst vor Gericht abstellen lassen; dafür ist die Behörde da.
 
 ## Befunde
 
-* **Kontrolle ohne Verdacht** (`anhalten_beispiele`): Schon die bloße Lenker- oder Fahrzeugkontrolle rechtfertigt das Anhalten. Ein Privater darf es nicht.
-* **Winkt mich der Polizist über Rot?** (`anordnung_beispiele`): Dann gilt seine Anordnung. Wer dabei jemanden gefährden würde, darf ihr nicht folgen.
-* **Schülerlotse an der Ampel** (`lotse_beispiele`): Er darf dort nicht regeln.
-* **Verzeichnis der Strafen** (`verzeichnis_beispiele`): Schwere Verstöße stehen fünf Jahre im Verzeichnis der Behörde. Eine gewöhnliche Strafe nach Abs 3 kommt nicht hinein.
+* **Kontrolle ohne Verdacht** (`stvo_anhalten`): Schon die bloße Lenker- oder Fahrzeugkontrolle rechtfertigt das Anhalten. Ein Privater darf es nicht.
+* **Winkt mich der Polizist über Rot?** (`stvo_anordnung`): Dann gilt seine Anordnung. Wer dabei jemanden gefährden würde, darf ihr nicht folgen.
+* **Schülerlotse an der Ampel** (`stvo_lotse`): Er darf dort nicht regeln.
+* **Verzeichnis der Strafen** (`stvo_verzeichnis`): Schwere Verstöße stehen fünf Jahre im Verzeichnis der Behörde. Eine gewöhnliche Strafe nach Abs 3 kommt nicht hinein.
 * **Lücke seit 2009:** § 96 Abs 7 nennt „§ 99 Abs. 1 bis 2“. Die Absätze 2a bis 2g stehen dahinter; nach dem Wortlaut kommen Strafen für sehr hohe Geschwindigkeit nicht in dieses Verzeichnis.
 
 ## Auslegung
@@ -57,7 +58,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 96 bis 98 StVO, die meis
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 96 bis 98 StVO, VwGH 90/03/0172, 2001/03/0180, Ra 2019/02/0132, Ro 2023/02/0013 | `anhalten_beispiele`, `anordnung_beispiele`, `mitwirkung_beispiele`, `lotse_beispiele`, `behoerde_beispiele`, `verzeichnis_beispiele`, `strassenerhalter_beispiele`
+-- Modultabelle: §§ 96 bis 98 StVO, VwGH 90/03/0172, 2001/03/0180, Ra 2019/02/0132, Ro 2023/02/0013 | `stvo_anhalten`, `stvo_anordnung`, `stvo_mitwirkung`, `stvo_lotse`, `stvo_behoerde`, `stvo_verzeichnis`, `stvo_strassenerhalter`
 
 namespace AustrianLawLean.StVO.Strassenaufsicht
 
@@ -108,7 +109,7 @@ inductive Anlass where
 def mussAnhalten (p : Person) (a : Anlass) (deutlichesZeichen : Wertung) : Wertung := und (ofBool (p.istOrgan && a != .anderes)) deutlichesZeichen
 
 /-- Befund: Die Polizei darf ohne Verdacht kontrollieren. Einem Beamten in Zivil, der sich nicht erklärt, muss niemand folgen. -/
-theorem anhalten_beispiele :
+theorem stvo_anhalten :
     mussAnhalten .organ .kontrolle ja = ja ∧ mussAnhalten .organ .verkehrserhebung ja = ja ∧ mussAnhalten .organ .amtshandlung ja = ja ∧ mussAnhalten .organ .anderes ja = nein ∧ mussAnhalten .organ .kontrolle nein = nein ∧ mussAnhalten (.zoll true) .kontrolle ja = ja ∧ mussAnhalten (.zoll false) .kontrolle ja = nein ∧
     mussAnhalten .zivilOhneErklaerung .kontrolle ja = nein ∧ mussAnhalten .privater .kontrolle ja = nein ∧ mussAnhalten .betraut .kontrolle ja = nein := by
   decide
@@ -148,7 +149,7 @@ def anordnung (p : Person) (verkehrErfordertEs ohneGefahrMoeglich : Wertung) : R
     | _, _ => .offen
 
 /-- Befund: Die Anweisung der Polizei geht vor. Würde sie jemanden gefährden, darf man ihr nicht folgen. -/
-theorem anordnung_beispiele :
+theorem stvo_anordnung :
     anordnung .organ ja ja = .befolgen ∧ anordnung .organ ja nein = .nichtBefolgen ∧ anordnung .organ nein ja = .keineBefugnis ∧ anordnung .organ ja offen = .offen ∧ anordnung .organ offen ja = .offen ∧ anordnung .betraut ja ja = .befolgen ∧ anordnung (.zoll true) ja ja = .befolgen ∧ anordnung (.zoll false) ja ja = .keineBefugnis ∧
     anordnung (.mautpersonal true) ja ja = .befolgen ∧ anordnung (.mautpersonal false) ja ja = .keineBefugnis ∧ anordnung .privater ja ja = .keineBefugnis ∧ anordnung .zivilOhneErklaerung ja ja = .keineBefugnis ∧
     trichterGilt ja true true = ja ∧ trichterGilt ja true false = nein ∧ trichterGilt ja false true = nein ∧ trichterGilt nein true true = nein := by
@@ -172,7 +173,7 @@ inductive Quelle where
 def bundespolizeiWirktMit (q : Quelle) : Bool := q == .sonst
 
 /-- Befund: Für das Gemeinderadar und die Zufahrtskontrolle ist die Bundespolizei nicht zuständig. -/
-theorem mitwirkung_beispiele : bundespolizeiWirktMit .zufahrtskontrolle = false ∧ bundespolizeiWirktMit .gemeinderadar = false ∧ bundespolizeiWirktMit .sonst = true := by decide
+theorem stvo_mitwirkung : bundespolizeiWirktMit .zufahrtskontrolle = false ∧ bundespolizeiWirktMit .gemeinderadar = false ∧ bundespolizeiWirktMit .sonst = true := by decide
 
 /-! ## Schülerlotsen (§ 97a) -/
 
@@ -186,7 +187,7 @@ def lotseBefolgen (betrautUndAusgeruestet deutlichesZeichen ampelRegelt : Bool) 
   und (ofBool (betrautUndAusgeruestet && deutlichesZeichen && !ampelRegelt)) (oder schulwegNaheSchuleOderKindergarten (ofBool begleitetGeschlosseneGruppe))
 
 /-- Befund: Vor der Schule muss man anhalten; an der Ampel darf der Lotse nicht regeln. -/
-theorem lotse_beispiele :
+theorem stvo_lotse :
     lotseBefolgen true true false ja false = ja ∧ lotseBefolgen true true false nein true = ja ∧ lotseBefolgen true true false nein false = nein ∧ lotseBefolgen true true true ja false = nein ∧ lotseBefolgen false true false ja false = nein ∧ lotseBefolgen true false false ja false = nein := by
   decide
 
@@ -203,7 +204,7 @@ def unfallhaeufung (wiederholtUnfaelle massnahmeFestgestellt moeglich : Wertung)
 def pruefungUeberfaellig (zuletzt heute : Datum) : Bool := (zuletzt.plusJahre 5).lt heute
 
 /-- Befund: Zuletzt am 1. März 2021 geprüft: am 1. März 2026 noch rechtzeitig, am Tag darauf überfällig. -/
-theorem behoerde_beispiele :
+theorem stvo_behoerde :
     unfallhaeufung ja nein ja = (ja, nein) ∧ unfallhaeufung ja ja ja = (ja, ja) ∧ unfallhaeufung nein ja nein = (nein, nein) ∧ pruefungUeberfaellig ⟨2021, 3, 1⟩ ⟨2026, 3, 1⟩ = false ∧ pruefungUeberfaellig ⟨2021, 3, 1⟩ ⟨2026, 3, 2⟩ = true := by
   decide
 
@@ -225,7 +226,7 @@ def imVerzeichnis (g : Strafgrund) (bestraftAm heute : Datum) : Bool :=
   (g == .abs1Bis2 || g == .fsg37a) && heute.le (bestraftAm.plusJahre 5)
 
 /-- Befund: Die Alkoholstrafe bleibt fünf Jahre vorgemerkt; Falschparken nie. -/
-theorem verzeichnis_beispiele :
+theorem stvo_verzeichnis :
     imVerzeichnis .abs1Bis2 ⟨2021, 12, 26⟩ ⟨2026, 12, 26⟩ = true ∧ imVerzeichnis .abs1Bis2 ⟨2021, 12, 25⟩ ⟨2026, 12, 26⟩ = false ∧ imVerzeichnis .fsg37a ⟨2024, 1, 1⟩ ⟨2026, 12, 26⟩ = true ∧ imVerzeichnis .abs3Oder4 ⟨2026, 1, 1⟩ ⟨2026, 12, 26⟩ = false ∧ imVerzeichnis .abs2aBis2g ⟨2026, 1, 1⟩ ⟨2026, 12, 26⟩ = false := by
   decide
 
@@ -255,7 +256,7 @@ def erhalterIstPartei : Verfahren → Bool
 def erhalterDarfAnbringen (brauchtVerordnung behoerdeVerlangtEntfernung : Bool) : Bool := !brauchtVerordnung && !behoerdeVerlangtEntfernung
 
 /-- Befund: Den Verkehrsspiegel darf der Straßenerhalter selbst anbringen, die Tempo-30-Tafel nicht. -/
-theorem strassenerhalter_beispiele :
+theorem stvo_strassenerhalter :
     erhalterIstPartei .anderes = true ∧ erhalterIstPartei (.strafe false) = false ∧ erhalterIstPartei (.strafe true) = true ∧ erhalterIstPartei .lenkverbotRadausweisUnterricht = false ∧ erhalterDarfAnbringen false false = true ∧ erhalterDarfAnbringen true false = false ∧ erhalterDarfAnbringen false true = false := by
   decide
 

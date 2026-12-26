@@ -28,14 +28,14 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 90 bis 93 StVO; gelesen 
 
 ## Spannungen
 
-* **Gehsteig breiter als drei Meter** (`raeumflaeche_beispiele`): Der OGH verlangt die ganze Breite, der VwGH nur die ersten drei Meter. Das Modell gibt für den Teil jenseits von drei Metern `offen`.
+* **Gehsteig breiter als drei Meter** (`stvo_raeumflaeche`): Der OGH verlangt die ganze Breite, der VwGH nur die ersten drei Meter. Das Modell gibt für den Teil jenseits von drei Metern `offen`.
 
 ## Befunde
 
-* **Ackerfläche im Ortsgebiet** (`wer_beispiele`): Ausgenommen ist nur, was unverbaut **und** land- oder forstwirtschaftlich genutzt ist. Das leere Baugrundstück ist nicht ausgenommen.
-* **Nachts** (`zeit_beispiele`): Zwischen 22 und 6 Uhr verlangt § 93 kein Räumen.
-* **Hecke** (`hecke_beispiele`): Eine Strafe oder Pflicht folgt erst aus der Aufforderung der Behörde. Geld gibt es nur für Obstbäume, die nicht über die Straße ragen.
-* **Ölspur** (`verunreinigung_beispiele`): Gefährdet sie andere, drohen bis 726 Euro, sonst bis 72 Euro bei gröblicher Verunreinigung. Die Reinigung bezahlt auch, wen kein Verschulden trifft.
+* **Ackerfläche im Ortsgebiet** (`stvo_wer`): Ausgenommen ist nur, was unverbaut **und** land- oder forstwirtschaftlich genutzt ist. Das leere Baugrundstück ist nicht ausgenommen.
+* **Nachts** (`stvo_zeit`): Zwischen 22 und 6 Uhr verlangt § 93 kein Räumen.
+* **Hecke** (`stvo_hecke`): Eine Strafe oder Pflicht folgt erst aus der Aufforderung der Behörde. Geld gibt es nur für Obstbäume, die nicht über die Straße ragen.
+* **Ölspur** (`stvo_verunreinigung`): Gefährdet sie andere, drohen bis 726 Euro, sonst bis 72 Euro bei gröblicher Verunreinigung. Die Reinigung bezahlt auch, wen kein Verschulden trifft.
 
 ## Auslegung
 
@@ -57,7 +57,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 90 bis 93 StVO; gelesen 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 90 bis 93 StVO, OGH 2Ob35/22v, 2Ob76/23z, VwGH 2008/02/0242, 2000/03/0312, 2009/02/0206 | `wer_beispiele`, `zeit_beispiele`, `raeumflaeche_beispiele`, `raeumen_beispiele`, `dach_beispiele`, `verunreinigung_beispiele`, `hecke_beispiele`, `zaun_beispiele`, `baustelle_beispiele`
+-- Modultabelle: §§ 90 bis 93 StVO, OGH 2Ob35/22v, 2Ob76/23z, VwGH 2008/02/0242, 2000/03/0312, 2009/02/0206 | `stvo_wer`, `stvo_zeit`, `stvo_raeumflaeche`, `stvo_raeumen`, `stvo_dach`, `stvo_verunreinigung`, `stvo_hecke`, `stvo_zaun`, `stvo_baustelle`
 
 namespace AustrianLawLean.StVO.Anrainerpflichten
 
@@ -92,7 +92,7 @@ def pflichtiger (l : Liegenschaft) (vertraglichUebertragen : Bool) : Pflichtiger
   if l.ortsgebiet && (l.verkaufshuette || !(l.unverbaut && l.landOderForstwirtschaft)) then (if vertraglichUebertragen then .uebernehmer else .eigentuemer) else .niemand
 
 /-- Befund: Hausbesitzer und Besitzer leerer Baugründe müssen räumen, der Acker nicht. Mit dem Winterdienst-Vertrag wechselt die Pflicht. -/
-theorem wer_beispiele :
+theorem stvo_wer :
     pflichtiger ⟨true, false, false, false⟩ false = .eigentuemer ∧ pflichtiger ⟨true, false, false, false⟩ true = .uebernehmer ∧ pflichtiger ⟨true, false, true, false⟩ false = .eigentuemer ∧ pflichtiger ⟨true, false, true, true⟩ false = .niemand ∧ pflichtiger ⟨true, false, false, true⟩ false = .eigentuemer ∧
     pflichtiger ⟨false, false, false, false⟩ false = .niemand ∧ pflichtiger ⟨true, true, true, true⟩ false = .eigentuemer := by
   decide
@@ -101,7 +101,7 @@ theorem wer_beispiele :
 def zeitErfasst (minute : Nat) (behoerdeNimmtAus : Bool) : Bool := decide (360 ≤ minute) && decide (minute ≤ 1320) && !behoerdeNimmtAus
 
 /-- Befund: Um 5:59 Uhr noch nicht, um 6 Uhr schon; nach 22 Uhr nicht mehr. -/
-theorem zeit_beispiele : zeitErfasst 359 false = false ∧ zeitErfasst 360 false = true ∧ zeitErfasst 1320 false = true ∧ zeitErfasst 1321 false = false ∧ zeitErfasst 600 true = false := by decide
+theorem stvo_zeit : zeitErfasst 359 false = false ∧ zeitErfasst 360 false = true ∧ zeitErfasst 1320 false = true ∧ zeitErfasst 1321 false = false ∧ zeitErfasst 600 true = false := by decide
 
 /-- Was vor der Liegenschaft liegt; Maße in cm. -/
 inductive Weg where
@@ -124,7 +124,7 @@ def zuRaeumen (w : Weg) (cm : Nat) : Wertung :=
   | .strassenrand | .zoneOhneGehsteig => ofBool (decide (cm ≤ 100))
 
 /-- Befund: Zwei Meter Gehsteig sind ganz zu räumen. Beginnt er erst nach drei Metern, gar nicht. Ohne Gehsteig ist es ein Meter. -/
-theorem raeumflaeche_beispiele :
+theorem stvo_raeumflaeche :
     zuRaeumen (.gehsteig 0 200) 200 = ja ∧ zuRaeumen (.gehsteig 0 200) 201 = nein ∧ zuRaeumen (.gehsteig 0 400) 300 = ja ∧ zuRaeumen (.gehsteig 0 400) 301 = offen ∧ zuRaeumen (.gehsteig 300 100) 300 = ja ∧ zuRaeumen (.gehsteig 301 100) 301 = nein ∧ zuRaeumen (.gehsteig 100 100) 99 = nein ∧
     zuRaeumen .strassenrand 100 = ja ∧ zuRaeumen .strassenrand 101 = nein ∧ zuRaeumen .zoneOhneGehsteig 100 = ja ∧ zuRaeumen .zoneOhneGehsteig 101 = nein := by
   decide
@@ -148,7 +148,7 @@ def verletzt (z : Zustand) (geraeumt gestreut : Bool) (zumutbar : Wertung) : Wer
     | .sauber => false))
 
 /-- Befund: Schnee nur wegschaufeln genügt nicht; es ist auch zu streuen. -/
-theorem raeumen_beispiele :
+theorem stvo_raeumen :
     verletzt .schnee true true ja = nein ∧ verletzt .schnee true false ja = ja ∧ verletzt .schnee false true ja = ja ∧ verletzt .glatteis false true ja = nein ∧ verletzt .glatteis true false ja = ja ∧ verletzt .verunreinigt false false ja = ja ∧ verletzt .verunreinigt true false ja = nein ∧
     verletzt .sauber false false ja = nein ∧ verletzt .schnee false false nein = nein ∧ verletzt .schnee false false offen = offen := by
   decide
@@ -175,7 +175,7 @@ def schneeAblagernBewilligen (verkehrBeeintraechtigt : Wertung) : Wertung := nic
 def einschraenken (fussgaengerBrauchenEs verkehrBrauchtEs : Wertung) : Wertung := und (nicht fussgaengerBrauchenEs) (nicht verkehrBrauchtEs)
 
 /-- Befund: Die Wächte muss weg, und unten ist abzusperren, wenn es nötig ist. Schnee vom Hof auf die Straße braucht eine Bewilligung, die nur ohne Behinderung erteilt wird. -/
-theorem dach_beispiele :
+theorem stvo_dach :
     dachPflichtErfuellt true true true true true = true ∧ dachPflichtErfuellt true false false false true = false ∧ dachPflichtErfuellt true true true false true = false ∧ dachPflichtErfuellt true true false false true = true ∧ dachPflichtErfuellt true true false false false = false ∧ dachPflichtErfuellt false false false false true = true ∧
     schneeAblagernBewilligen nein = ja ∧ schneeAblagernBewilligen ja = nein ∧ einschraenken nein nein = ja ∧ einschraenken ja nein = nein ∧ einschraenken nein ja = nein := by
   decide
@@ -212,7 +212,7 @@ def strafrahmenVerschmutzung : Verschmutzung → Option Rahmen
   | _ => none
 
 /-- Befund: Die gefährliche Ölspur kostet bis 726 Euro, Hundekot am Gehsteig bis 72 Euro. Für die Wiese neben der Straße gilt § 92 Abs 2 nicht. -/
-theorem verunreinigung_beispiele :
+theorem stvo_verunreinigung :
     verschmutzungVerboten (.stoffe nein ja) = ja ∧ verschmutzungVerboten (.stoffe ja nein) = ja ∧ verschmutzungVerboten (.stoffe nein nein) = nein ∧ verschmutzungVerboten (.fluessigkeitBeiGlatteisgefahr true) = ja ∧ verschmutzungVerboten (.erdeAnRaedern true) = ja ∧ verschmutzungVerboten (.hund true) = ja ∧ verschmutzungVerboten (.hund false) = nein ∧
     strafrahmenVerschmutzung (.stoffe ja ja) = some ⟨0, 72600, 0, 336⟩ ∧ strafrahmenVerschmutzung (.stoffe ja nein) = some ⟨0, 7200, 0, 48⟩ ∧ strafrahmenVerschmutzung (.hund true) = some ⟨0, 7200, 0, 48⟩ ∧ strafrahmenVerschmutzung (.hund false) = none ∧ strafrahmenVerschmutzung (.stoffe ja offen) = none := by
   decide
@@ -228,7 +228,7 @@ def aufforderungHecke (sichtOderSicherheitBeeintraechtigt benuetzbarkeitBeeintra
 def entschaedigung (obstbaum ragtUeberDieStrasse : Bool) : Bool := obstbaum && !ragtUeberDieStrasse
 
 /-- Befund: Für die Hecke gibt es kein Geld, für den Obstbaum neben der Straße schon. -/
-theorem hecke_beispiele :
+theorem stvo_hecke :
     aufforderungHecke ja nein = ja ∧ aufforderungHecke nein ja = ja ∧ aufforderungHecke nein nein = nein ∧ entschaedigung true false = true ∧ entschaedigung true true = false ∧ entschaedigung false false = false := by
   decide
 
@@ -242,7 +242,7 @@ def spitzesErlaubt (abstandStrasse hoehe : Nat) (gefaehrdungAusgeschlossen : Wer
 def hinweisFrischeFarbe (anDerStrasse faerbtAb : Bool) : Bool := anDerStrasse && faerbtAb
 
 /-- Befund: Der Stacheldraht in 1,80 m Höhe direkt am Gehsteig ist verboten. -/
-theorem zaun_beispiele :
+theorem stvo_zaun :
     spitzesErlaubt 0 180 ja = nein ∧ spitzesErlaubt 200 200 ja = nein ∧ spitzesErlaubt 200 201 ja = ja ∧ spitzesErlaubt 200 250 nein = nein ∧ spitzesErlaubt 201 100 nein = ja ∧ hinweisFrischeFarbe true true = true ∧ hinweisFrischeFarbe true false = false ∧ hinweisFrischeFarbe false true = false := by
   decide
 
@@ -274,7 +274,7 @@ def bewilligung90Erteilen (wesentlichBeeintraechtigt andersVorgesorgt : Wertung)
 def tempolimitRechtmaessig (vonBehoerde : Bool) (ausmassNoetig streckeNoetig : Wertung) : Wertung := und (ofBool vonBehoerde) (und ausmassNoetig streckeNoetig)
 
 /-- Befund: Das Gerüst am Gehsteig braucht eine Bewilligung, der Rohrbruch nicht. Der Bauführer darf kein Tempolimit selbst festlegen. -/
-theorem baustelle_beispiele :
+theorem stvo_baustelle :
     bewilligung90Noetig .bau ja = ja ∧ bewilligung90Noetig .bau nein = nein ∧ bewilligung90Noetig .dringendeReparatur ja = nein ∧ bewilligung90Noetig .erhaltungOderVermessung ja = nein ∧ bewilligung90Noetig .nachParagraph82 ja = nein ∧ bewilligung90Erteilen ja nein = nein ∧ bewilligung90Erteilen ja ja = ja ∧ bewilligung90Erteilen nein nein = ja ∧
     tempolimitRechtmaessig true ja ja = ja ∧ tempolimitRechtmaessig false ja ja = nein ∧ tempolimitRechtmaessig true ja nein = nein ∧ tempolimitRechtmaessig true nein ja = nein := by
   decide

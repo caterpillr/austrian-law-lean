@@ -26,10 +26,10 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 94 bis 95 StVO; die meis
 
 ## Befunde
 
-* **Tempo 30 auf der Gemeindestraße** (`gemeinde_beispiele`): Das verordnet die Gemeinde. Ein Fahrverbot in derselben Straße verordnet der Bezirk.
-* **Eine Straße, zwei Behörden** (`gemeinde_beispiele`): Den Schanigarten an der Landesstraße bewilligt der Bezirk, um die Ecke die Gemeinde.
-* **Falschparken in der Stadt mit Polizeidirektion** (`strafe_beispiele`): Ob die Polizei oder der Bezirk straft, hängt von einem Landesgesetz ab.
-* **Radar ohne Gemeindewache** (`uebertragung_beispiele`): Seit 1. Juli 2024 darf das Land auch solchen Gemeinden die punktuelle Messung der Geschwindigkeit übertragen, sonst aber keine Verkehrspolizei.
+* **Tempo 30 auf der Gemeindestraße** (`stvo_gemeinde`): Das verordnet die Gemeinde. Ein Fahrverbot in derselben Straße verordnet der Bezirk.
+* **Eine Straße, zwei Behörden** (`stvo_gemeinde`): Den Schanigarten an der Landesstraße bewilligt der Bezirk, um die Ecke die Gemeinde.
+* **Falschparken in der Stadt mit Polizeidirektion** (`stvo_strafe`): Ob die Polizei oder der Bezirk straft, hängt von einem Landesgesetz ab.
+* **Radar ohne Gemeindewache** (`stvo_uebertragung`): Seit 1. Juli 2024 darf das Land auch solchen Gemeinden die punktuelle Messung der Geschwindigkeit übertragen, sonst aber keine Verkehrspolizei.
 * **Verweis ins Leere:** § 95 Abs 2 verweist auf „§ 94 Abs. 3“. § 94 hat keine Absätze.
 
 ## Auslegung
@@ -58,7 +58,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 94 bis 95 StVO; die meis
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 94 bis 95 StVO, VwGH Ra 2025/02/0079, 87/18/0016, 0949/79, 1565/66, Ra 2023/02/0200, OGH 2 Ob 53/99d | `gemeinde_auf_gemeindestrasse`, `gemeinde_beispiele`, `strafe_beispiele`, `behoerden_beispiele`, `landesverkehrspolizei_beispiele`, `uebertragung_beispiele`, `kamera_erst_nach_uebertragung`, `anhoerung_beispiele`
+-- Modultabelle: §§ 94 bis 95 StVO, VwGH Ra 2025/02/0079, 87/18/0016, 0949/79, 1565/66, Ra 2023/02/0200, OGH 2 Ob 53/99d | `stvo_gemeinde_auf_gemeindestrasse`, `stvo_gemeinde`, `stvo_strafe`, `stvo_behoerden`, `stvo_landesverkehrspolizei`, `stvo_uebertragung`, `stvo_kamera_erst_nach_uebertragung`, `stvo_anhoerung`
 
 namespace AustrianLawLean.StVO.Zustaendigkeit
 
@@ -322,11 +322,11 @@ def Fall.zustaendig (f : Fall) : Behoerde :=
       | _ => nachGebiet f.gebiet
 
 /-- Auf reinen Gemeindestraßen und ohne Polizeidirektion entscheidet in allen Sachen des § 94d die Gemeinde. -/
-theorem gemeinde_auf_gemeindestrasse (g : Gemeindesache) (l : Wertung) : (⟨.gemeindesache g, .gemeindestrasse, .eineGemeinde, false, l⟩ : Fall).zustaendig = .gemeinde := by
+theorem stvo_gemeinde_auf_gemeindestrasse (g : Gemeindesache) (l : Wertung) : (⟨.gemeindesache g, .gemeindestrasse, .eineGemeinde, false, l⟩ : Fall).zustaendig = .gemeinde := by
   cases g <;> rfl
 
 /-- Befund: Tempolimit, Halteverbot und Schanigarten auf der Gemeindestraße sind Sache der Gemeinde, das Fahrverbot nicht. An der Landesstraße entscheidet der Bezirk. -/
-theorem gemeinde_beispiele :
+theorem stvo_gemeinde :
     let f : Gemeindesache → Strasse → Fall := fun g s => ⟨.gemeindesache g, s, .eineGemeinde, false, nein⟩
     (f .tempolimit .gemeindestrasse).zustaendig = .gemeinde ∧ (f .tempolimit .landesstrasse).zustaendig = .bezirksverwaltungsbehoerde ∧ (f .tempolimit .autobahn).zustaendig = .ministerium ∧ (f .verkehrsfremdeBenuetzung .landesstrasse).zustaendig = .bezirksverwaltungsbehoerde ∧
     (f .verkehrsfremdeBenuetzung .autobahn).zustaendig = .bezirksverwaltungsbehoerde ∧ (f .umzugsanzeige .landesstrasse).zustaendig = .offen ∧ (f .abschlepptarif .landesstrasse).zustaendig = .landesregierung ∧ (f .schulweg .landesstrasse).zustaendig = .bezirksverwaltungsbehoerde ∧
@@ -336,7 +336,7 @@ theorem gemeinde_beispiele :
   decide
 
 /-- Befund: In der Polizeistadt straft die Polizei, beim Falschparken nur, wenn kein Landesgesetz das dem Bezirk gibt. Schanigärten ohne Bewilligung straft immer der Bezirk. -/
-theorem strafe_beispiele :
+theorem stvo_strafe :
     let f : Verstoss → Bool → Wertung → Fall := fun v p l => ⟨.strafe v, .gemeindestrasse, .eineGemeinde, p, l⟩
     (f .anderer false nein).zustaendig = .bezirksverwaltungsbehoerde ∧ (f .anderer true ja).zustaendig = .landespolizeidirektion ∧ (f .verkehrsfremd true nein).zustaendig = .bezirksverwaltungsbehoerde ∧ (f .halteUndParken true ja).zustaendig = .bezirksverwaltungsbehoerde ∧
     (f .halteUndParken true nein).zustaendig = .landespolizeidirektion ∧ (f .halteUndParken true offen).zustaendig = .offen ∧ (f .zufahrtskontrolle true ja).zustaendig = .bezirksverwaltungsbehoerde ∧
@@ -345,7 +345,7 @@ theorem strafe_beispiele :
   decide
 
 /-- Befund: Vorrangstraßen auf Bundesstraßen legt das Ministerium fest. Das Lenkverbot für Radfahrer spricht der Bezirk aus, in der Polizeistadt die Polizei. Den Radfahrausweis gibt es immer beim Bezirk. -/
-theorem behoerden_beispiele :
+theorem stvo_behoerden :
     let f : Sache → Strasse → Gebiet → Bool → Behoerde := fun s t g p => (⟨s, t, g, p, nein⟩ : Fall).zustaendig
     f .autostrasseOderVorrangstrasse .bundesstrasse .einBezirk false = .ministerium ∧ f .autostrasseOderVorrangstrasse .landesstrasse .einBezirk false = .bezirksverwaltungsbehoerde ∧ f .autostrasseOderVorrangstrasse .landesstrasse .mehrereBezirke false = .landesregierung ∧
     f .baustellenverordnung .autobahn .einBezirk false = .bezirksverwaltungsbehoerde ∧ f .andereVerkehrsverordnung .autobahn .einBezirk false = .ministerium ∧ f .lenkverbot .landesstrasse .einBezirk false = .bezirksverwaltungsbehoerde ∧ f .lenkverbot .landesstrasse .einBezirk true = .landespolizeidirektion ∧
@@ -376,7 +376,7 @@ inductive Einsatz where
     * @key p94a/abs4 -/
 def landDarfEinsetzen (e : Einsatz) (polizeistadt : Bool) : Bool := e == .autobahn || !polizeistadt
 
-theorem landesverkehrspolizei_beispiele :
+theorem stvo_landesverkehrspolizei :
     landDarfEinsetzen .autobahn true = true ∧ landDarfEinsetzen .verkehrsreicheStrasse true = false ∧ landDarfEinsetzen .verkehrsreicheStrasse false = true ∧ landDarfEinsetzen .schwereUebertretungen true = false := by decide
 
 /-! ## Übertragung auf die Gemeinde (§ 94c) -/
@@ -412,7 +412,7 @@ def uebertragbar (u : Uebertragung) (nurDieseGemeinde polizeistadt gemeindewache
     | .sonstige => ja)
 
 /-- Befund: Ohne Gemeindewache kann die Gemeinde nur das Radar übertragen bekommen. Strafverfahren bleiben immer beim Bezirk, Organmandate nicht. -/
-theorem uebertragung_beispiele :
+theorem stvo_uebertragung :
     uebertragbar .radarmessung true false false ja ja = ja ∧ uebertragbar .radarmessung true false false ja nein = nein ∧ uebertragbar .radarmessung true false true ja nein = ja ∧ uebertragbar .radarmessung true true true ja ja = nein ∧
     uebertragbar .andereVerkehrspolizei true false false ja ja = nein ∧ uebertragbar .andereVerkehrspolizei true false true ja nein = ja ∧ uebertragbar .andereVerkehrspolizei true true true ja ja = nein ∧ uebertragbar (.strafverfahren false) true false true ja ja = nein ∧
     uebertragbar (.strafverfahren true) true false false ja nein = ja ∧ uebertragbar .verkehrsunterricht true false true ja ja = nein ∧ uebertragbar .sonstige true false false ja nein = ja ∧ uebertragbar .sonstige false false false ja nein = nein ∧ uebertragbar .sonstige true false false nein nein = nein := by
@@ -422,7 +422,7 @@ theorem uebertragung_beispiele :
     * @key p95/abs1c -/
 def zufahrtskontrolleMoeglich (polizeistadt : Bool) (landesgesetz : Wertung) : Wertung := oder (ofBool (!polizeistadt)) landesgesetz
 
-theorem kamera_erst_nach_uebertragung : zufahrtskontrolleMoeglich true nein = nein ∧ zufahrtskontrolleMoeglich true ja = ja ∧ zufahrtskontrolleMoeglich true offen = offen ∧ zufahrtskontrolleMoeglich false nein = ja := by decide
+theorem stvo_kamera_erst_nach_uebertragung : zufahrtskontrolleMoeglich true nein = nein ∧ zufahrtskontrolleMoeglich true ja = ja ∧ zufahrtskontrolleMoeglich true offen = offen ∧ zufahrtskontrolleMoeglich false nein = ja := by decide
 
 /-! ## Anhörung (§ 94f) -/
 
@@ -468,7 +468,7 @@ def anzuhoeren (gemeindeEntscheidet : Bool) (a : Akt) (gefahrImVerzug : Wertung)
   | .strafeOderVerkehrsunterricht => ⟨nein, if gemeindeEntscheidet then pol else nein, nein⟩
 
 /-- Befund: Vor einem Halteverbot muss der Bezirk die Gemeinde anhören, außer sie erhält die Straße selbst. Vor einer Strafe ist niemand anzuhören. -/
-theorem anhoerung_beispiele :
+theorem stvo_anhoerung :
     anzuhoeren false (.verordnung false) nein true false false ja = ⟨ja, nein, ja⟩ ∧ anzuhoeren false (.verordnung false) nein true true true nein = ⟨nein, ja, nein⟩ ∧ anzuhoeren false (.verordnung false) ja true false true ja = ⟨nein, nein, nein⟩ ∧
     anzuhoeren false (.verordnung true) nein true false true ja = ⟨nein, nein, nein⟩ ∧ anzuhoeren true (.verordnung false) nein true false true ja = ⟨nein, ja, ja⟩ ∧ anzuhoeren false .bescheid nein true false true ja = ⟨ja, ja, nein⟩ ∧ anzuhoeren false .bescheid nein false false false ja = ⟨nein, nein, nein⟩ ∧
     anzuhoeren false .strafeOderVerkehrsunterricht nein true false true ja = ⟨nein, nein, nein⟩ ∧ anzuhoeren true .strafeOderVerkehrsunterricht nein true false true ja = ⟨nein, ja, nein⟩ := by

@@ -23,11 +23,11 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 82 bis 85 StVO, die meis
 
 ## Befunde
 
-* **Reifen wechseln vor der Werkstatt** (`ausnahme_beispiele`): Kleine Arbeiten brauchen keine Bewilligung, wenn die Werkstatt dazu befugt ist und man dort halten und parken darf.
-* **Schild 2,10 m über dem Gehsteig** (`hoehe_beispiele`): zu niedrig. In einer Fußgängerzone ohne Gehsteig gilt die kleinere Höhe nur für die ersten 1,5 m vor der Häuserfront.
-* **Werbung 100 m neben der Freilandstraße** (`werbung_beispiele`): verboten; bei 101 m nicht mehr. Im Ortsgebiet gilt § 84 nicht.
-* **Bauland genügt** (`werbung_beispiele`): Seit 2015 kann eine Tafel im Bauland bewilligt werden, auch wenn sie den Autofahrern nichts nützt. Den Verkehr darf sie nicht beeinträchtigen.
-* **Kisten auf dem Parkplatz** (`parkflaeche_beispiel`): Mit Kisten, Brettern oder Tafeln darf niemand einen Parkplatz freihalten.
+* **Reifen wechseln vor der Werkstatt** (`stvo_ausnahme`): Kleine Arbeiten brauchen keine Bewilligung, wenn die Werkstatt dazu befugt ist und man dort halten und parken darf.
+* **Schild 2,10 m über dem Gehsteig** (`stvo_hoehe`): zu niedrig. In einer Fußgängerzone ohne Gehsteig gilt die kleinere Höhe nur für die ersten 1,5 m vor der Häuserfront.
+* **Werbung 100 m neben der Freilandstraße** (`stvo_werbung`): verboten; bei 101 m nicht mehr. Im Ortsgebiet gilt § 84 nicht.
+* **Bauland genügt** (`stvo_werbung`): Seit 2015 kann eine Tafel im Bauland bewilligt werden, auch wenn sie den Autofahrern nichts nützt. Den Verkehr darf sie nicht beeinträchtigen.
+* **Kisten auf dem Parkplatz** (`stvo_parkflaeche`): Mit Kisten, Brettern oder Tafeln darf niemand einen Parkplatz freihalten.
 
 ## Auslegung
 
@@ -53,7 +53,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 82 bis 85 StVO, die meis
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 82 Abs 2 bis 7, 83, 84, 85 StVO, VwGH Ra 2020/02/0223, Ra 2022/02/0208, Ra 2024/02/0202, OGH 2Ob56/12t | `ausnahme_beispiele`, `hoehe_beispiele`, `bewilligung_beispiele`, `versagung_beispiele`, `parkflaeche_beispiel`, `werbung_beispiele`, `verkauf_beispiele`
+-- Modultabelle: §§ 82 Abs 2 bis 7, 83, 84, 85 StVO, VwGH Ra 2020/02/0223, Ra 2022/02/0208, Ra 2024/02/0202, OGH 2Ob56/12t | `stvo_ausnahme`, `stvo_hoehe`, `stvo_bewilligung`, `stvo_versagung`, `stvo_parkflaeche`, `stvo_werbung`, `stvo_verkauf`
 
 namespace AustrianLawLean.StVO.WerbungUndVerkauf
 
@@ -104,7 +104,7 @@ def bewilligungNoetig : Benuetzung → Bool
   | .kleineReparaturVorWerkstatt befugt erlaubt => !(befugt && erlaubt)
 
 /-- Befund: Das abgemeldete Auto braucht eine Bewilligung, der Reifenwechsel vor der Werkstatt nicht. -/
-theorem ausnahme_beispiele :
+theorem stvo_ausnahme :
     bewilligungNoetig .ohneKennzeichen = true ∧ bewilligungNoetig .andere = true ∧ bewilligungNoetig (.gewerbeAmGehsteig false) = false ∧ bewilligungNoetig (.gewerbeAmGehsteig true) = true ∧ bewilligungNoetig .pannenfahrzeugWegschaffen = false ∧ bewilligungNoetig .strassenbaumaterial = false ∧
     bewilligungNoetig (.pannenfahrzeugRichten true false) = false ∧ bewilligungNoetig (.pannenfahrzeugRichten true true) = true ∧ bewilligungNoetig (.pannenfahrzeugRichten false false) = true ∧ bewilligungNoetig (.wesensgemaessAufDerStrasse true) = false ∧ bewilligungNoetig (.wesensgemaessAufDerStrasse false) = true ∧
     bewilligungNoetig (.werbungFalschfahrertafel true true true) = false ∧ bewilligungNoetig (.werbungFalschfahrertafel false true true) = true ∧ bewilligungNoetig (.werbungFalschfahrertafel true false true) = true ∧ bewilligungNoetig (.werbungFalschfahrertafel true true false) = true ∧
@@ -116,7 +116,7 @@ theorem ausnahme_beispiele :
 def gegenstandErlaubt (aufParkflaeche kisteBrettOderTafel : Bool) : Bool := !(aufParkflaeche && kisteBrettOderTafel)
 
 /-- Befund: Den Parkplatz mit einer Kiste freihalten ist verboten. -/
-theorem parkflaeche_beispiel : gegenstandErlaubt true true = false ∧ gegenstandErlaubt false true = true ∧ gegenstandErlaubt true false = true := by decide
+theorem stvo_parkflaeche : gegenstandErlaubt true true = false ∧ gegenstandErlaubt false true = true ∧ gegenstandErlaubt true false = true := by decide
 
 /-! ## Wann die Behörde bewilligt (§§ 82 Abs 5, 83) -/
 
@@ -137,7 +137,7 @@ def mindesthoehe : Darueber → Nat
   | .zoneOhneGehsteig cm => if cm ≤ 150 then 220 else 450
 
 /-- Befund: 2,20 m über dem Gehsteig, 4,50 m über der Fahrbahn; in der Fußgängerzone zählt der Abstand zum Haus. -/
-theorem hoehe_beispiele :
+theorem stvo_hoehe :
     mindesthoehe .gehsteig = 220 ∧ mindesthoehe .fahrbahn = 450 ∧ mindesthoehe (.zoneOhneGehsteig 150) = 220 ∧ mindesthoehe (.zoneOhneGehsteig 151) = 450 := by
   decide
 
@@ -181,12 +181,12 @@ def zuBeenden (voraussetzungenWeggefallen verkehrssicherheitErfordertEs : Wertun
 def tafel : Vorhaben := ⟨false, false, [(.gehsteig, 230)], false, 30, nein, nein, false⟩
 
 /-- Befund: Die harmlose Tafel ist zu bewilligen, auch 30 cm neben der Fahrbahn. Hängt sie zu tief oder zwingt sie Fußgänger zum Ausweichen, nicht. -/
-theorem bewilligung_beispiele :
+theorem stvo_bewilligung :
     bewilligen tafel = ja ∧ bewilligen { tafel with darueber := [(.gehsteig, 219)] } = nein ∧ bewilligen { tafel with darueber := [(.gehsteig, 220)] } = ja ∧ bewilligen { tafel with behindertFussgaenger := true } = nein ∧ bewilligen { tafel with behindertFussgaenger := true, cmVonFahrbahn := 60 } = ja := by
   decide
 
 /-- Befund: Auch Schäden, verdeckte Tafeln, Ablenkung oder eine Erklärung der Polizei verhindern die Bewilligung; beim Lärm ist es offen. -/
-theorem versagung_beispiele :
+theorem stvo_versagung :
     bewilligen { tafel with strasseBeschaedigt := true } = nein ∧ bewilligen { tafel with beleuchtungOderTafelnVerdeckt := true } = nein ∧ bewilligen { tafel with sonstWesentlichBeeintraechtigt := ja } = nein ∧ bewilligen { tafel with laerm := ja } = offen ∧ bewilligen { tafel with polizeiErklaertGefahr := true } = nein ∧
     zuBeenden ja nein = ja ∧ zuBeenden nein ja = ja ∧ zuBeenden nein nein = nein := by
   decide
@@ -226,7 +226,7 @@ def ausnahmeBewilligen (dringlichesBeduerfnis erheblichesInteresse : Wertung) (b
 def entfernen (ortsgebiet : Bool) (meter : Nat) (bewilligt : Bool) : Bool := werbungVerboten ortsgebiet .andere meter && !bewilligt
 
 /-- Befund: Bis 100 m neben der Freilandstraße ist Werbung verboten, im Ortsgebiet nicht. Im Bauland ist eine Ausnahme möglich. -/
-theorem werbung_beispiele :
+theorem stvo_werbung :
     werbungVerboten false .andere 100 = true ∧ werbungVerboten false .andere 101 = false ∧ werbungVerboten true .andere 5 = false ∧ werbungVerboten false (.werkstattTankstelleVerkehrsfunk true) 5 = false ∧ werbungVerboten false (.werkstattTankstelleVerkehrsfunk false) 150 = true ∧ werbungVerboten false .falschfahrertafel 1 = false ∧
     ausnahmeBewilligen nein nein true nein = ja ∧ ausnahmeBewilligen nein nein false nein = nein ∧ ausnahmeBewilligen nein ja false nein = ja ∧ ausnahmeBewilligen ja nein false nein = ja ∧ ausnahmeBewilligen ja ja true ja = nein ∧ ausnahmeBewilligen nein nein true offen = offen ∧
     entfernen false 50 false = true ∧ entfernen false 50 true = false ∧ entfernen true 50 false = false := by
@@ -245,7 +245,7 @@ def umherziehenVerboten (starkerVerkehr laermendeWerbung nahe : Wertung) : Wertu
 def auslageOrdnen (schwacherVerkehr behindert : Wertung) : Wertung := und schwacherVerkehr (nicht behindert)
 
 /-- Befund: Laut werbender Verkauf vor der Schule ist während des Unterrichts verboten. Ohne Lärm, bei wenig Verkehr und fern solcher Orte nicht. -/
-theorem verkauf_beispiele :
+theorem stvo_verkauf :
     umherziehenVerboten nein ja ja = ja ∧ umherziehenVerboten ja nein ja = ja ∧ umherziehenVerboten nein nein nein = nein ∧ umherziehenVerboten ja nein nein = offen ∧ umherziehenVerboten nein nein ja = offen ∧
     auslageOrdnen ja nein = ja ∧ auslageOrdnen nein nein = nein ∧ auslageOrdnen ja ja = nein := by
   decide

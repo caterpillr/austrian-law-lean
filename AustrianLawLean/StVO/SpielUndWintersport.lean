@@ -23,10 +23,10 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 87, 88 und 88a StVO (15 
 
 ## Befunde
 
-* **Tretroller und Rollschuhe haben verschiedene Altersgrenzen** (`aufsicht_beispiele`): Mit dem Tretroller darf ein Kind schon über 8 allein auf den Gehsteig, mit Rollschuhen erst ab 12, außer es hat einen Radfahrausweis.
-* **Rollschuhe in der Wohnstraße** (`aufsicht_beispiele`): Dort brauchen Kinder jeden Alters nach der StVO keine Aufsicht.
-* **Rodeln auf der Gemeindestraße** (`wintersport_beispiele`): Außerhalb des Ortsgebiets verbietet es § 87 auf einer Straße ohne Vorrang nicht.
-* **Rollschuhe auf der Fahrbahn** (`rollschuh_beispiele`): Überqueren ist erlaubt, entlangfahren nur an den Orten, die das Gesetz aufzählt. Auf dem Radfahrstreifen einer Freilandstraße ist es verboten.
+* **Tretroller und Rollschuhe haben verschiedene Altersgrenzen** (`stvo_aufsicht`): Mit dem Tretroller darf ein Kind schon über 8 allein auf den Gehsteig, mit Rollschuhen erst ab 12, außer es hat einen Radfahrausweis.
+* **Rollschuhe in der Wohnstraße** (`stvo_aufsicht`): Dort brauchen Kinder jeden Alters nach der StVO keine Aufsicht.
+* **Rodeln auf der Gemeindestraße** (`stvo_wintersport`): Außerhalb des Ortsgebiets verbietet es § 87 auf einer Straße ohne Vorrang nicht.
+* **Rollschuhe auf der Fahrbahn** (`stvo_rollschuh`): Überqueren ist erlaubt, entlangfahren nur an den Orten, die das Gesetz aufzählt. Auf dem Radfahrstreifen einer Freilandstraße ist es verboten.
 
 ## Auslegung
 
@@ -47,7 +47,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 87, 88 und 88a StVO (15 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 87, 88, 88a StVO, OGH 2Ob243/13v, 2Ob18/08y, 2Ob171/04t | `wintersport_beispiele`, `spielen_beispiele`, `aufsicht_beispiele`, `rollschuh_beispiele`
+-- Modultabelle: §§ 87, 88, 88a StVO, OGH 2Ob243/13v, 2Ob18/08y, 2Ob171/04t | `stvo_wintersport`, `stvo_spielen`, `stvo_aufsicht`, `stvo_rollschuh`
 
 namespace AustrianLawLean.StVO.SpielUndWintersport
 
@@ -77,7 +77,7 @@ def wintersportVerboten (s : Strasse) : Wertung := und (ofBool ((s.ortsgebiet ||
 def ruecksichtVerletzt (ruecksichtGenommen ausgewichen : Wertung) : Wertung := nicht (und ruecksichtGenommen ausgewichen)
 
 /-- Befund: In der Ortsstraße verboten; auf der Gemeindestraße draußen ohne Vorrang nicht. Ausweichen muss immer der Rodler. -/
-theorem wintersport_beispiele :
+theorem stvo_wintersport :
     wintersportVerboten ⟨true, false, false, false, nein⟩ = ja ∧ wintersportVerboten ⟨false, true, false, false, nein⟩ = ja ∧ wintersportVerboten ⟨false, false, true, false, nein⟩ = ja ∧ wintersportVerboten ⟨false, false, false, false, nein⟩ = nein ∧
     wintersportVerboten ⟨true, false, false, true, nein⟩ = nein ∧ wintersportVerboten ⟨true, false, false, false, ja⟩ = nein ∧ wintersportVerboten ⟨true, false, false, false, offen⟩ = offen ∧
     ruecksichtVerletzt ja ja = nein ∧ ruecksichtVerletzt ja nein = ja ∧ ruecksichtVerletzt nein ja = ja := by
@@ -128,7 +128,7 @@ def erlaubt (o : Ort) (t : Taetigkeit) (u : Umstaende) : Wertung :=
 def stoerungVerboten (stoert belaestigt : Wertung) : Wertung := oder stoert belaestigt
 
 /-- Befund: Ball spielen auf der Fahrbahn ist verboten, in der Wohnstraße erlaubt. Am Gehsteig geht es, solange niemand behindert wird. -/
-theorem spielen_beispiele :
+theorem stvo_spielen :
     erlaubt .fahrbahn .spielen ⟨ja, ja, nein⟩ = nein ∧ erlaubt .fahrbahn .geraetFahren ⟨ja, ja, nein⟩ = nein ∧ erlaubt .wohnstrasse .spielen ⟨nein, nein, nein⟩ = ja ∧ erlaubt .freigegebeneFahrbahn .spielen ⟨nein, nein, nein⟩ = ja ∧
     erlaubt .freigegebeneFahrbahn .geraetFahren ⟨nein, ja, nein⟩ = nein ∧ erlaubt .freigegebeneFahrbahn .geraetFahren ⟨ja, nein, nein⟩ = ja ∧
     erlaubt .gehsteig .geraetFahren ⟨nein, ja, nein⟩ = ja ∧ erlaubt .gehsteig .geraetFahren ⟨nein, nein, nein⟩ = nein ∧ erlaubt .gehsteig .spielen ⟨nein, nein, nein⟩ = ja ∧ erlaubt .gehsteig .spielen ⟨ja, ja, ja⟩ = nein ∧ erlaubt .gehsteig .spielen ⟨ja, ja, offen⟩ = offen ∧
@@ -157,7 +157,7 @@ def aufsichtNoetig (g : Geraet) (o : Ort) (alter : Nat) (radfahrausweis : Bool) 
   | .motor => if o == .gehsteig then some (!Alter.alleinErlaubt alter radfahrausweis) else none
 
 /-- Befund: Mit 8 darf das Kind allein mit dem Tretroller auf den Gehsteig, mit Rollschuhen erst mit 12 oder mit Radfahrausweis. -/
-theorem aufsicht_beispiele :
+theorem stvo_aufsicht :
     aufsichtNoetig .muskelkraft .gehsteig 7 false = some true ∧ aufsichtNoetig .muskelkraft .gehsteig 8 false = some false ∧ aufsichtNoetig .motor .gehsteig 11 false = some true ∧ aufsichtNoetig .motor .gehsteig 12 false = some false ∧ aufsichtNoetig .motor .gehsteig 10 true = some false ∧
     aufsichtNoetig .rollschuhe .gehsteig 11 false = some true ∧ aufsichtNoetig .rollschuhe .gehsteig 12 false = some false ∧ aufsichtNoetig .rollschuhe .gehsteig 9 true = some false ∧ aufsichtNoetig .rollschuhe .wohnstrasse 5 false = some false ∧ aufsichtNoetig .rollschuhe .freigegebeneFahrbahn 11 false = some true ∧
     aufsichtNoetig .muskelkraft .wohnstrasse 5 false = none ∧ aufsichtNoetig .motor .freigegebeneFahrbahn 11 false = none := by
@@ -207,7 +207,7 @@ def verhaltenRichtig (o : Rollschuhort) (gefaehrdetOderBehindert tempoAngepasst 
     | _ => ja)
 
 /-- Befund: Rollschuhe dürfen auf den Radweg, aber nicht auf den Radfahrstreifen der Freilandstraße. -/
-theorem rollschuh_beispiele :
+theorem stvo_rollschuh :
     rollschuhErlaubt .gehsteigGehwegSchutzweg = true ∧ rollschuhErlaubt .fahrbahnUeberqueren = true ∧ rollschuhErlaubt .fahrbahnEntlang = false ∧ rollschuhErlaubt (.radfahrstreifen true) = true ∧ rollschuhErlaubt (.radfahrstreifen false) = false ∧ rollschuhErlaubt .radweg = true ∧
     rollschuhErlaubt .wohnstrasseBegegnungszoneFussgaengerzone = true ∧ rollschuhErlaubt .freigegeben = true ∧ giltRadfahrerregel .radweg = true ∧ giltRadfahrerregel (.radfahrstreifen true) = true ∧ giltRadfahrerregel .gehsteigGehwegSchutzweg = false ∧
     verhaltenRichtig .gehsteigGehwegSchutzweg nein nein = nein ∧ verhaltenRichtig .wohnstrasseBegegnungszoneFussgaengerzone nein offen = offen ∧ verhaltenRichtig .radweg nein nein = ja ∧ verhaltenRichtig .radweg ja ja = nein := by

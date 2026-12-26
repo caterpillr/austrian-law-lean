@@ -25,10 +25,10 @@ Gesucht in der Judikatur des VfGH nach „StVO §99b“ (ein Treffer) und des OG
 
 ## Befunde
 
-* **Vor Ort weggenommen, aber nicht behalten** (`stufen_beispiele`): Wer ohne früheren Entzug 61 bis 80 km/h zu schnell im Ortsgebiet fährt, verliert das Auto vorläufig. Bestätigen darf die Behörde das nicht. Die Polizei kann den früheren Entzug vor Ort nicht prüfen; so begründen es die Erläuterungen.
-* **Leasingauto** (`fremdes_auto_beispiele`): Bis 30. September 2027 wird es nicht beschlagnahmt, ab 1. Oktober 2027 schon.
-* **Section Control** (`stufen_beispiele`): Ohne Anhaltung gibt es keine vorläufige Beschlagnahme. Die Behörde kann das Fahrzeug aber mit Bescheid beschlagnahmen.
-* **Zwei Wochen ohne Bescheid** (`erloeschen_beispiele`): Dann erlischt die vorläufige Beschlagnahme von selbst.
+* **Vor Ort weggenommen, aber nicht behalten** (`stvo_stufen`): Wer ohne früheren Entzug 61 bis 80 km/h zu schnell im Ortsgebiet fährt, verliert das Auto vorläufig. Bestätigen darf die Behörde das nicht. Die Polizei kann den früheren Entzug vor Ort nicht prüfen; so begründen es die Erläuterungen.
+* **Leasingauto** (`stvo_fremdes_auto`): Bis 30. September 2027 wird es nicht beschlagnahmt, ab 1. Oktober 2027 schon.
+* **Section Control** (`stvo_stufen`): Ohne Anhaltung gibt es keine vorläufige Beschlagnahme. Die Behörde kann das Fahrzeug aber mit Bescheid beschlagnahmen.
+* **Zwei Wochen ohne Bescheid** (`stvo_erloeschen`): Dann erlischt die vorläufige Beschlagnahme von selbst.
 
 ## Auslegung
 
@@ -57,7 +57,7 @@ Gesucht in der Judikatur des VfGH nach „StVO §99b“ (ein Treffer) und des OG
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 99a bis 99d StVO, VfGH G30/2025, VwGH Ra 2025/02/0060, Ra 2025/02/0075 | `stufen_beispiele`, `erloeschen_beispiele`, `fremdes_auto_beispiele`, `verfall_beispiele`, `erloes_beispiele`
+-- Modultabelle: §§ 99a bis 99d StVO, VfGH G30/2025, VwGH Ra 2025/02/0060, Ra 2025/02/0075 | `stvo_stufen`, `stvo_erloeschen`, `stvo_fremdes_auto`, `stvo_verfall`, `stvo_erloes`
 
 namespace AustrianLawLean.StVO.Beschlagnahme
 
@@ -101,7 +101,7 @@ def schwerGenug (s : Strassenart) (zuSchnell : Nat) (entzogenAm : Option Datum) 
   oder (ofBool (schwelleZ3 s < zuSchnell)) (und (ofBool (schwelle2f s < zuSchnell)) (frueherEntzogen entzogenAm stichtag))
 
 /-- Befund: 61 km/h zu schnell im Ortsgebiet genügen vor Ort. Für die Beschlagnahme durch die Behörde braucht es dann einen Entzug in den letzten vier Jahren; ohne ihn mehr als 80 km/h. -/
-theorem stufen_beispiele :
+theorem stvo_stufen :
     vorlaeufig .ortsgebiet 60 .gemessenMitAnhaltung = false ∧ vorlaeufig .ortsgebiet 61 .gemessenMitAnhaltung = true ∧ vorlaeufig .autobahn 70 .gemessenMitAnhaltung = false ∧ vorlaeufig .autobahn 71 .gemessenMitAnhaltung = true ∧
     vorlaeufig .ortsgebiet 100 .gemessenOhneAnhaltung = false ∧ vorlaeufig .ortsgebiet 100 .geschaetzt = false ∧
     schwerGenug .ortsgebiet 80 none ⟨2026, 12, 26⟩ = nein ∧ schwerGenug .ortsgebiet 81 none ⟨2026, 12, 26⟩ = ja ∧ schwerGenug .freilandstrasse 90 none ⟨2026, 12, 26⟩ = nein ∧ schwerGenug .freilandstrasse 91 none ⟨2026, 12, 26⟩ = ja ∧
@@ -117,7 +117,7 @@ def vorlaeufigAufrecht (anzeigeEingelangt : Datum) (bescheidAm : Option Datum) (
   | none => Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (anzeigeEingelangt.plusTage 14) heute
 
 /-- Befund: Langt die Anzeige am Montag, 2. November 2026 ein, muss der Bescheid bis Montag, 16. November da sein. Fällt der letzte Tag auf einen Samstag, ist bis Montag offen, ob die Beschlagnahme noch gilt. -/
-theorem erloeschen_beispiele :
+theorem stvo_erloeschen :
     vorlaeufigAufrecht ⟨2026, 11, 2⟩ none ⟨2026, 11, 16⟩ = ja ∧ vorlaeufigAufrecht ⟨2026, 11, 2⟩ none ⟨2026, 11, 17⟩ = nein ∧
     vorlaeufigAufrecht ⟨2026, 11, 7⟩ none ⟨2026, 11, 21⟩ = ja ∧ vorlaeufigAufrecht ⟨2026, 11, 7⟩ none ⟨2026, 11, 23⟩ = offen ∧ vorlaeufigAufrecht ⟨2026, 11, 7⟩ none ⟨2026, 11, 24⟩ = nein ∧
     vorlaeufigAufrecht ⟨2026, 11, 2⟩ (some ⟨2026, 11, 10⟩) ⟨2026, 11, 9⟩ = ja ∧ vorlaeufigAufrecht ⟨2026, 11, 2⟩ (some ⟨2026, 11, 10⟩) ⟨2026, 11, 10⟩ = nein ∧
@@ -174,7 +174,7 @@ def folgeFremd (schwer : Wertung) (fz : Fahrzeug) (tag : Datum) : FolgeFremd :=
     | .offen => .offen
 
 /-- Befund: Das Leasingauto wird bis 30. September 2027 nicht beschlagnahmt; der Lenker darf es aber nicht mehr lenken. Ab 1. Oktober 2027 wird es behandelt wie ein eigenes. Ein gestohlenes bleibt verschont. -/
-theorem fremdes_auto_beispiele :
+theorem stvo_fremdes_auto :
     beschlagnahme .gemessenMitAnhaltung ja ja .eigenes ⟨2026, 12, 26⟩ = ja ∧ beschlagnahme .gemessenOhneAnhaltung ja ja .eigenes ⟨2026, 12, 26⟩ = ja ∧ beschlagnahme .geschaetzt ja ja .eigenes ⟨2026, 12, 26⟩ = nein ∧
     beschlagnahme .gemessenMitAnhaltung nein ja .eigenes ⟨2026, 12, 26⟩ = nein ∧ beschlagnahme .gemessenMitAnhaltung ja nein .eigenes ⟨2026, 12, 26⟩ = nein ∧
     beschlagnahme .gemessenMitAnhaltung ja ja .fremdesUeberlassen ⟨2027, 9, 30⟩ = nein ∧ beschlagnahme .gemessenMitAnhaltung ja ja .fremdesUeberlassen ⟨2027, 10, 1⟩ = ja ∧ beschlagnahme .gemessenMitAnhaltung ja ja .fremdesEntzogen ⟨2027, 10, 1⟩ = nein ∧
@@ -188,7 +188,7 @@ def verfall (beschlagnahmt geldstrafeVerhaengt : Bool) (schwer prognose : Wertun
   und (ofBool (beschlagnahmt && geldstrafeVerhaengt && fz != .fremdesEntzogen)) (und schwer prognose)
 
 /-- Befund: Der Verfall ist nicht automatisch. Ohne ungünstige Prognose bleibt es bei der Geldstrafe. -/
-theorem verfall_beispiele :
+theorem stvo_verfall :
     verfall true true ja ja .eigenes = ja ∧ verfall true true ja nein .eigenes = nein ∧ verfall true true ja offen .eigenes = offen ∧ verfall true true nein ja .eigenes = nein ∧ verfall false true ja ja .eigenes = nein ∧ verfall true false ja ja .eigenes = nein ∧
     verfall true true ja ja .fremdesUeberlassen = ja ∧ verfall true true ja ja .fremdesEntzogen = nein := by
   decide
@@ -198,6 +198,6 @@ theorem verfall_beispiele :
 def erloes (cent : Nat) : Nat × Nat := (cent * 70 / 100, cent - cent * 70 / 100)
 
 /-- Beispiel: Bringt das Auto 40 000 Euro, bekommt der Fonds 28 000 Euro und die Gebietskörperschaft 12 000 Euro. Der Lenker bekommt nichts. -/
-theorem erloes_beispiele : erloes 4000000 = (2800000, 1200000) ∧ erloes 101 = (70, 31) ∧ erloes 99 = (69, 30) := by decide
+theorem stvo_erloes : erloes 4000000 = (2800000, 1200000) ∧ erloes 101 = (70, 31) ∧ erloes 99 = (69, 30) := by decide
 
 end AustrianLawLean.StVO.Beschlagnahme

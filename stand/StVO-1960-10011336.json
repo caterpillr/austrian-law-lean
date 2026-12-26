@@ -73,6 +73,7 @@
         "AustrianLawLean/StVO/Alkohol.lean",
         "AustrianLawLean/StVO/Geschwindigkeit.lean",
         "AustrianLawLean/StVO/Strafen.lean",
+        "AustrianLawLean/StVO/Strafkatalog.lean",
         "AustrianLawLean/StVO/Verkehrsfremd.lean"
       ]
     },
@@ -101,8 +102,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Faelle/Einzelkundgebung.lean",
         "AustrianLawLean/StVO/Verkehrsfremd.lean",
-        "AustrianLawLean/Faelle/Einzelkundgebung.lean"
+        "AustrianLawLean/StVO/WerbungUndVerkauf.lean"
       ],
       "notiz": "Abs 1, 3 und 5 zitiert; Spannung zur Rsp (politische Flugblätter)"
     },
@@ -116,7 +118,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/StVO/Verkehrsfremd.lean"
+        "AustrianLawLean/StVO/Verkehrsfremd.lean",
+        "AustrianLawLean/StVO/WerbungUndVerkauf.lean"
       ],
       "notiz": "nur genannt (Prüfung des Vorhabens), nicht modelliert"
     },
@@ -384,7 +387,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
-        "AustrianLawLean/Gruppen/SectionControl.lean"
+        "AustrianLawLean/Gruppen/SectionControl.lean",
+        "AustrianLawLean/StVO/Kameraueberwachung.lean"
       ],
       "notiz": "Abs 1 (Messstrecke durch Verordnung festzulegen; Satz 4, Mitteilung an die Landespolizeidirektion, seit 25. 5. 2018) und Abs 4 (Beginn und Ende anzukündigen); geltende Fassung seit 28. 12. 2019. Die älteren Fassungen stehen als eigene Einträge (Abs 1 Sätze 1 bis 3 und Abs 4 gleich, Satz 4 erst seit 25. 5. 2018)",
       "historisch": [
@@ -402,7 +406,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
-        "AustrianLawLean/Gruppen/SectionControl.lean"
+        "AustrianLawLean/Gruppen/SectionControl.lean",
+        "AustrianLawLean/StVO/Strafverfahren.lean"
       ],
       "notiz": "geltende Fassung: Abs 5b (Organmandat) und Abs 5d (Messstrecke als Ort der Begehung); die älteren Fassungen stehen als eigene Einträge",
       "historisch": [
@@ -448,7 +453,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/StVO/Alter.lean"
+        "AustrianLawLean/StVO/Alter.lean",
+        "AustrianLawLean/StVO/SpielUndWintersport.lean"
       ]
     },
     {
@@ -1425,6 +1431,513 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/StVO/Sportveranstaltung.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "99a",
+      "dokumentnummer": "NOR40253987",
+      "hash": "sha256:3f44eb3171456104b60cd7bc641bc13926f885713b942340e68401f3e247779e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Beschlagnahme.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "99b",
+      "dokumentnummer": "NOR40253988",
+      "hash": "sha256:4b3eee04a3f98f88e45261047999ad30517a0eaae858b6ab071e0c85755713fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Beschlagnahme.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "99c",
+      "dokumentnummer": "NOR40253989",
+      "hash": "sha256:cefd0540e65c35f7af9fb907b58e415a219a95a10d964dbd5bdb00c3defe8119",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Beschlagnahme.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "99d",
+      "dokumentnummer": "NOR40253990",
+      "hash": "sha256:6e4f6780f1b849f5df1e20e045b838e22747af05189d7e26f9bf3ac8c67244ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Beschlagnahme.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "98b",
+      "dokumentnummer": "NOR40104587",
+      "hash": "sha256:6806384a276b5f4401764d4e797b2fa2d4546bdb30c78ab53fcbf7a239e8e21d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Kameraueberwachung.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "98c",
+      "dokumentnummer": "NOR40147699",
+      "hash": "sha256:b1284cf9017b54f8cf95cee5cde3a5c78fda19e9fee551472187c4cdc4c3f96b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Kameraueberwachung.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "98d",
+      "dokumentnummer": "NOR40104589",
+      "hash": "sha256:642c880c15ffdc5de398ee3aaec04dbb84dcf70460e2459c5f71b367328fb88a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Kameraueberwachung.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "98e",
+      "dokumentnummer": "NOR40104590",
+      "hash": "sha256:dbbf8dfcba8f7eb6e8c1efdb7dac33dfb486ed675cb1562db851a5dfe465f640",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Kameraueberwachung.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "98f",
+      "dokumentnummer": "NOR40104591",
+      "hash": "sha256:e61a87aaa7e90312127facaea075c72b808eef56332a8678867955f3b0e6faa4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Kameraueberwachung.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "98g",
+      "dokumentnummer": "NOR40188589",
+      "hash": "sha256:c14799e359e8ffc5622c44efef2876d1cfd605c386a3efc2bcff638a168eda22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Kameraueberwachung.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "98h",
+      "dokumentnummer": "NOR40276998",
+      "hash": "sha256:f083a78a23342e5aaf13cecbce7b7c202bf361ca77cf6fbe39b98bbdf14c50fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Kameraueberwachung.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR12146682",
+      "hash": "sha256:0d8ce518e58c0b011495a13accaeb24f1f0083f5ea2b550c059bca935c3a0709",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/SpielUndWintersport.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "NOR40214084",
+      "hash": "sha256:4b37642aa3a2ce221a82186ffb7b399677d9f4df5d8abc38e58705feaf8fb151",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/SpielUndWintersport.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR40175089",
+      "hash": "sha256:de14b0d54b3838d146aedb63c4bf4db8b43c7cca8f69d789678a438e1c179c9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/WerbungUndVerkauf.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR12146680",
+      "hash": "sha256:ece5fee3d729610cdba5be8238d549a2dc366fe8049e78ddb685377ea017c591",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/WerbungUndVerkauf.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "NOR12146684",
+      "hash": "sha256:8d9ea81107026008e811592603f95bf7c555ef27fdec9084518f1f57ea23cc1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Abschleppen.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "89a",
+      "dokumentnummer": "NOR40245692",
+      "hash": "sha256:5b87fbe081f8f93857786586bc9805bf6f1cd0ed499e32d2ead4945829b8667a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Abschleppen.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR40147692",
+      "hash": "sha256:5461b9091c14fa5e15c0dc7e9b7b7cb82e7e0beb63219512382fc6942f1e1b28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Anrainerpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR40108960",
+      "hash": "sha256:8ee3e9ffa3ad0d2f62c3188172ca475cadeddeb5a328b1c7123008044dc1f13a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Anrainerpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR40147693",
+      "hash": "sha256:2a53e6e9868b254779436b9efb01fc68bc0742bf61114ca0745251cbaacf8c2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Anrainerpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR40245693",
+      "hash": "sha256:cecb973c9774767b0b23ffac8a7cb07fb97ee0a12fc13df14924c30f339b9ef2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Anrainerpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR40276979",
+      "hash": "sha256:7069f1f551c9606b09988a299228575828a844a59347ab6d5d9bf6dc2e20fd98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Strassenaufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR40276995",
+      "hash": "sha256:5a851d8b968ea8fd22bbc1c7ddf2d65ba3a746a9612dfe83ad0cf37446a12008",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Strassenaufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "97a",
+      "dokumentnummer": "NOR12155445",
+      "hash": "sha256:e332c7d77d023de91099d7f938ef92f37a0401590a6d69c0d8b664b380927b06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Strassenaufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR40147698",
+      "hash": "sha256:4349f35bce3dddca22087254ee767a283ea4d5e7173fa8fc14161d45e5aec792",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Strassenaufsicht.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR40276977",
+      "hash": "sha256:635853e2a3a3bed7d1cef33106ff52d4a15872312c2e58bf0f4312cedba0bae4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "94e",
+      "dokumentnummer": "NOR40276978",
+      "hash": "sha256:5deaeb81a191a36798a32d7b0c487f3591d8ffee64c58f7ec4a3a3e6dbf1727c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "94a",
+      "dokumentnummer": "NOR40139295",
+      "hash": "sha256:3cf7666a16b7c43cd7a577337f0403e3332f4097e9f0592753c2d3e77a281c5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "94f",
+      "dokumentnummer": "NOR40139298",
+      "hash": "sha256:c2c753c108e9a1258469fe99b0d65ec503ef471ee7ca56af70974948e25c9d1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "94b",
+      "dokumentnummer": "NOR40147696",
+      "hash": "sha256:3ef364e991d78e55763ba926127154412100b82ba267c0f81b2367ed0991239a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "94c",
+      "dokumentnummer": "NOR40261455",
+      "hash": "sha256:aefd83a7ca4c720214a1226e917a6d5d609521f9603dea0f66373c22b9403b31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "94d",
+      "dokumentnummer": "NOR40276990",
+      "hash": "sha256:6805be5f4a8a9ab00b07848af0001758a9845aca1387e70865f14411624be13d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR40276994",
+      "hash": "sha256:7b49a283ae60c2410814fdd876babbfe21923c9021821092afc1e948ae6d1d66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "101",
+      "dokumentnummer": "NOR40147702",
+      "hash": "sha256:a5b6cf6bd123fd5f82a75bc209b831d7382de1b35470c8de0015714a09e61b36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Strafverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "102",
+      "dokumentnummer": "NOR12146705",
+      "hash": "sha256:98865f2398d80aba7c3c2df9527b86a6b150cc4bf911c94f9ed505a6a6188f52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "103",
+      "dokumentnummer": "NOR40280101",
+      "hash": "sha256:6cba3c3f682cbbe547ec9c4210cc3b13242cc54bb818f8aa3ba89692471a072f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "104",
+      "dokumentnummer": "NOR40276997",
+      "hash": "sha256:4f2f3223f2ba4252ab7e9edf837c56168dd6bfb9fb21eec9f98445477ab2cd02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "NOR40276982",
+      "hash": "sha256:95ab3696462de22e6c0b3ffc2ca950d2a09f72b450d38bf5ced7d21bee509253",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "NOR40077272",
+      "hash": "sha256:2f74468aab3a1618acf222d7b409b414c345fe4668a9fb390a2867ec118e02c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StVO/Uebergangsrecht.lean"
       ]
     }
   ],
