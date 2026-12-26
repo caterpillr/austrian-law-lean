@@ -30,10 +30,18 @@ Zitate:
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Befund:** Über Jugendliche, die zur Tatzeit noch nicht 16 sind, darf keine Freiheitsstrafe verhängt werden
+(`jugendstrafen_grenzen`). Der gesetzliche Vertreter darf zugunsten des Jugendlichen auch gegen dessen Willen
+Rechtsmittel einlegen (`jugendrechte_beispiele`).
+
 ## Rechtsprechung
 
-Abfragen am 26. Dezember 2026: VwGH zu „VStG §58“ (3 Treffer, alle gelesen); OGH, VfGH und LVwG zu §§ 59 bis 62 nicht
-abgefragt.
+Abfragen am 26. Dezember 2026: VwGH zu „VStG §58“ (3 Treffer, alle gelesen) und zu § 60; OGH, VfGH und LVwG zu §§ 59
+bis 62 nicht abgefragt. Zur Ersatzfreiheitsstrafe unter 16 wurde in den VwGH-Entscheidungstexten nichts gefunden.
+
+* **VwGH 98/02/0015 (23. 10. 1998):** `ECLI:AT:VWGH:1998:1998020015.X01`: Zum Vertreter nach § 60; der Jugendliche ist selbst prozessfähig, das Straferkenntnis wird erst mit der Zustellung an ihn wirksam (Wiedergabe, ohne Zitat).
+* **VwGH 94/18/0185 (8. 2. 1996):** `ECLI:AT:VWGH:1996:1994180185.X01`: Der gesetzliche Vertreter handelt im eigenen Namen; der Jugendliche kann seine Beschwerde nicht darauf stützen, dass der Vertreter nicht verständigt wurde (Wiedergabe).
+* **VwGH 87/02/0150 (18. 5. 1988):** `ECLI:AT:VWGH:1988:1987020150.X01`: Ein Rechtsmittelverzicht des Jugendlichen nimmt dem Vertreter sein Recht nicht (Wiedergabe).
 
 * **VwGH 86/02/0147 (9. 7. 1987):** `ECLI:AT:VWGH:1987:1986020147.X03`: »Das VStG kennt keine Bestimmung, wonach bei jugendlichen Beschuldigten andere Strafsätze anzuwenden sind als bei erwachsenen Beschuldigten.«
 * **VwGH 0783/68 (21. 10. 1968):** `ECLI:AT:VWGH:1968:1968000783.X01`: »Im Verwaltungsstrafverfahren bedürfen Jugendliche als Strafmündige grundsätzlich keiner Vertretung.«
@@ -82,19 +90,24 @@ def stufe (geburt tat : Datum) : Stufe :=
   else if tat.toTag < (Datum.plusJahre geburt 18).toTag then .ab16
   else .erwachsen
 
-/-- § 58 Abs 2: Darf eine (primäre) Freiheitsstrafe von `tage` Tagen verhängt werden? Unter 16 nie, ab 16 höchstens zwei
-    Wochen aus besonderen Gründen; für Erwachsene und Unmündige sagt Abs 2 nichts.
+/-- § 58 Abs 2: Darf eine (primäre) Freiheitsstrafe von `tage` Tagen verhängt werden? Unter 16 nie. Ab 16 höchstens zwei
+    Wochen aus besonderen Gründen, und nur, wenn die Verwaltungsvorschrift eine Freiheitsstrafe androht und sie
+    notwendig ist, um von weiteren Übertretungen gleicher Art abzuhalten (§ 11 VStG). Für Erwachsene und Unmündige sagt
+    Abs 2 nichts.
     @key 10005770/p58/abs2/satz1
     @key 10005770/p58/abs2/satz2 -/
-def freiheitsstrafeZulaessig (s : Stufe) (tage : Nat) (besondereGruende : Wertung) : Option Wertung :=
+def freiheitsstrafeZulaessig (s : Stufe) (tage : Nat) (strafdrohung notwendigNach11 besondereGruende : Wertung) :
+    Option Wertung :=
   match s with
   | .unter16 => some .nein
-  | .ab16 => some (Wertung.und (Wertung.ofBool (decide (tage ≤ 14))) besondereGruende)
+  | .ab16 => some (Wertung.und (Wertung.ofBool (decide (tage ≤ 14)))
+      (Wertung.und strafdrohung (Wertung.und notwendigNach11 besondereGruende)))
   | .unmuendig => none
   | .erwachsen => none
 
 /-- § 58 Abs 2 Satz 2 zweiter Halbsatz: Bei Jugendlichen ab 16 darf auch die Ersatzfreiheitsstrafe zwei Wochen nicht
-    übersteigen; unter 16 verbietet Satz 1 eine Freiheitsstrafe, der Vollzug ist nach § 54 Abs 1 ausgeschlossen. -/
+    übersteigen. Ob Satz 1 unter 16 auch die Ersatzfreiheitsstrafe ausschließt, sagt der Text nicht ausdrücklich
+    (`none`); vollzogen werden darf an ihnen keine (§ 54 Abs 1). -/
 def ersatzfreiheitsstrafeImRahmen (s : Stufe) (tage : Nat) : Option Bool :=
   match s with
   | .ab16 => some (decide (tage ≤ 14))
@@ -106,9 +119,14 @@ theorem jugendstrafen_grenzen :
     stufe ⟨2010, 6, 15⟩ ⟨2024, 6, 14⟩ = .unmuendig ∧ stufe ⟨2010, 6, 15⟩ ⟨2024, 6, 15⟩ = .unter16 ∧
     stufe ⟨2010, 6, 15⟩ ⟨2026, 6, 14⟩ = .unter16 ∧ stufe ⟨2010, 6, 15⟩ ⟨2026, 6, 15⟩ = .ab16 ∧
     stufe ⟨2010, 6, 15⟩ ⟨2027, 6, 15⟩ = .ab16 ∧ stufe ⟨2010, 6, 15⟩ ⟨2028, 6, 15⟩ = .erwachsen ∧
-    freiheitsstrafeZulaessig .unter16 1 .ja = some .nein ∧ freiheitsstrafeZulaessig .ab16 14 .ja = some .ja ∧
-    freiheitsstrafeZulaessig .ab16 15 .ja = some .nein ∧ freiheitsstrafeZulaessig .ab16 7 .nein = some .nein ∧
-    freiheitsstrafeZulaessig .ab16 7 .offen = some .offen ∧ freiheitsstrafeZulaessig .erwachsen 7 .ja = none ∧
+    freiheitsstrafeZulaessig .unter16 1 .ja .ja .ja = some .nein ∧
+    freiheitsstrafeZulaessig .ab16 14 .ja .ja .ja = some .ja ∧
+    freiheitsstrafeZulaessig .ab16 15 .ja .ja .ja = some .nein ∧
+    freiheitsstrafeZulaessig .ab16 7 .nein .ja .ja = some .nein ∧
+    freiheitsstrafeZulaessig .ab16 7 .ja .nein .ja = some .nein ∧
+    freiheitsstrafeZulaessig .ab16 7 .ja .ja .nein = some .nein ∧
+    freiheitsstrafeZulaessig .ab16 7 .ja .offen .ja = some .offen ∧
+    freiheitsstrafeZulaessig .erwachsen 7 .ja .ja .ja = none ∧
     ersatzfreiheitsstrafeImRahmen .ab16 14 = some true ∧ ersatzfreiheitsstrafeImRahmen .ab16 15 = some false ∧
     ersatzfreiheitsstrafeImRahmen .unter16 1 = none := by
   decide
@@ -182,7 +200,11 @@ def verteidigerBestellbar (vertreterBeteiligt : Bool) (entwicklungVerlangtEs ver
 def alsVerteidigerGeeignet (beamterDerBehoerde andereGeeignetePerson : Bool) : Bool :=
   beamterDerBehoerde || andereGeeignetePerson
 
--- @nicht-modelliert 10005770/p62/t1: Mitteilungspflicht, deren Voraussetzung (Maßnahme erforderlich) eine Wertung und zugleich die ganze Regel ist
+/-- § 62: Erlangt die Behörde von Umständen Kenntnis, die eine pflegschaftsbehördliche Maßnahme erfordern, teilt sie das
+    dem Pflegschaftsgericht mit.
+    @key 10005770/p62/t1 -/
+def pflegschaftsMitteilung (behoerdeKennt : Bool) (massnahmeErforderlich : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool behoerdeKennt) massnahmeErforderlich
 
 -- @nicht-modelliert 10005770/p58/abs1/satz1: Soll-Vorschrift zur Mithilfe von Anstalten und Jugendfürsorge ohne Rechtsfolge
 -- @nicht-modelliert 10005770/p58/abs1/satz2: Beschreibung dieser Mithilfe, keine Voraussetzung und keine Rechtsfolge
@@ -193,7 +215,9 @@ theorem amtsverteidiger_beispiele :
     verteidigerBestellbar true .nein .nein = .ja ∧ verteidigerBestellbar false .ja .ja = .ja ∧
     verteidigerBestellbar false .ja .nein = .nein ∧ verteidigerBestellbar false .nein .ja = .nein ∧
     verteidigerBestellbar false .offen .ja = .offen ∧ alsVerteidigerGeeignet false false = false ∧
-    alsVerteidigerGeeignet true false = true ∧ alsVerteidigerGeeignet false true = true := by
+    alsVerteidigerGeeignet true false = true ∧ alsVerteidigerGeeignet false true = true ∧
+    pflegschaftsMitteilung true .ja = .ja ∧ pflegschaftsMitteilung false .ja = .nein ∧
+    pflegschaftsMitteilung true .nein = .nein ∧ pflegschaftsMitteilung true .offen = .offen := by
   decide
 
 end AustrianLawLean.VStG.Jugendliche58

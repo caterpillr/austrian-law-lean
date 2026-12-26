@@ -1,5 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.VStG.Strafverfahren
+import AustrianLawLean.VStG.TatStrafe2
 
 /-!
 # Vollstreckung von Geldstrafen und Kosten (§§ 54b, 64, 66 VStG)
@@ -42,6 +44,10 @@ Zitate:
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Befund:** Raten oder Aufschub gibt es nur für eine einbringliche Strafe, deren sofortige Zahlung nicht zumutbar ist
+(`zahlungserleichterung_nur_einbringlich`). Den Kostenbeitrag gibt es im ordentlichen Verfahren, nicht bei der
+Strafverfügung (`kostenbeitrag_nur_straferkenntnis`).
+
 ## Rechtsprechung
 
 Abfragen am 26. Dezember 2026, je die ersten zehn Treffer: VwGH zu „VStG §54b“ (180 Treffer), „VStG §64“ (299);
@@ -49,6 +55,8 @@ VfGH zu „VStG §54b“ (14) und mit Suchworten; LVwG zu „VStG §54b“ (217 
 gelesen. OGH zu „VStG §64“ ein Treffer (RS0038706, ‚Kosten eines Verwaltungsstrafverfahrens als Schadenersatz‘), nicht
 modelliert.
 
+* **VwGH Ro 2019/04/0228 (5. 6. 2020):** `ECLI:AT:VWGH:2020:RO2019040228.J03`: »Eine beantragte Zahlungserleichterung setzt zunächst die Einbringlichkeit der verhängten Geldstrafen voraus.«
+* **VwGH 88/03/0255 (12. 4. 1989):** `ECLI:AT:VWGH:1989:1988030255.X02`: »Besteht die Annahme, dass die verhängten Geldstrafen uneinbringlich sind, zu Recht, dann ist es nicht rechtswidrig, dem Antrag auf Aufschub und Teilzahlung nicht stattzugeben«.
 * **VwGH Ra 2022/12/0178:** `ECLI:AT:VWGH:2023:RA2022120178.L01`: Anträge auf Aufschub oder Teilzahlung nach § 54b Abs 3 sind »eine Verwaltungsstrafsache«.
 * **VwGH 2011/06/0117:** `ECLI:AT:VWGH:2011:2011060117.X01`: Ist die Ersatzfreiheitsstrafe schon vollzogen, kommt eine Stattgebung eines Antrags auf Zahlungserleichterung »nicht mehr in Frage«.
 * **VfGH B 628/2013:** `ECLI:AT:VFGH:2013:B628.2013`: Gemeinnützige Leistungen statt der Ersatzfreiheitsstrafe sieht das VStG nicht vor; das liegt im Gestaltungsspielraum (Leitsatz, ohne Zitat).
@@ -65,29 +73,41 @@ modelliert.
 * Der Kostenbeitrag rechnet in ganzen Euro Strafe; dann sind die 10 % ganze Cent. Rundung von Cent-Strafen regelt der
   Text nicht und kommt nicht vor.
 * Ersatzfreiheitsstrafen zählen nicht als ‚Freiheitsstrafe‘ im Sinn des § 64 Abs 2 (verhängt ist die Geldstrafe).
-* Frühjahr 2020: Ob die Unterbrechung nach § 1 COVID-19-VwBG auch die Zahlungsfrist des § 54b Abs 1 traf, entscheidet
-  dieses Modul nicht; Zahlungsfristen mit Berührung von 22. März bis 30. April 2020 sind nicht gerechnet.
+* Frühjahr 2020: Ob die Unterbrechung nach § 1 Abs 1 COVID-19-VwBG (`NOR40222502`, ‚in anhängigen behördlichen
+  Verfahren‘) auch die Zahlungsfrist des § 54b Abs 1 traf, entscheidet dieses Modul nicht. Berührt die Frist die Zeit
+  vom 22. März bis 30. April 2020, gibt es kein Fristende (`none`), und wo nur diese Frage den Schritt entscheidet,
+  `offen`.
+* Kostenbeitrag bei Anonym- und Organstrafverfügung: keiner (Lesart: § 64 Abs 1 spricht vom Straferkenntnis, § 48 Z 6
+  nennt bei der Strafverfügung nur die Barauslagen).
 
 ## Nicht modelliert
 
 * Die Höhe der ausstehenden Ersatzfreiheitsstrafe in Stunden bei ungerader Teilung (es werden beide Rundungen
-  ausgegeben), Verfall, Exekution nach dem VVG, die Eintreibungsgrenze des § 14 Abs 1 VStG.
+  ausgegeben), Verfall, Exekution nach dem VVG, die Eintreibungsgrenze bei der Geldstrafe selbst (§ 14 Abs 1 VStG,
+  siehe `VStG/TatStrafe2.lean`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 54b, 64, 66 VStG, VwGH und VfGH zur Vollstreckung | `zahlungsfrist54b_beispiele`, `kostenbeitrag_grenzen`, `kosten_nach_einstellung`
+-- Modultabelle: §§ 54b, 64, 66 VStG, VwGH und VfGH zur Vollstreckung | `zahlungsfrist54b_beispiele`, `zahlungserleichterung_nur_einbringlich`, `kostenbeitrag_nur_straferkenntnis`, `kosten_nach_einstellung`
 
 namespace AustrianLawLean.VStG.GeldstrafenKosten54b
 
 open AustrianLawLean.AVG.Fristen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.VStG.Strafverfahren (Verfahrensart)
 
 /-! ## Zahlung, Mahnung, Vollstreckung (§ 54b Abs 1 bis 1b) -/
 
-/-- § 54b Abs 1 Satz 1: letzter Tag der Zahlungsfrist, zwei Wochen nach Eintritt der Rechtskraft.
+/-- Trifft die zweiwöchige Frist ab `rechtskraft` die Zeit vom 22. März bis 30. April 2020? -/
+def zahlungsfristBeruehrtFruehjahr2020 (k : Kalender) (rechtskraft : Tag) : Bool :=
+  decide (rechtskraft ≤ tagNr 2020 4 30) && decide (tagNr 2020 3 22 ≤ fristEndeWochen k rechtskraft 2)
+
+/-- § 54b Abs 1 Satz 1: letzter Tag der Zahlungsfrist, zwei Wochen nach Eintritt der Rechtskraft; `none`, wenn die
+    Frist das Frühjahr 2020 berührt (§ 1 COVID-19-VwBG nicht beurteilt).
     @key 10005770/p54b/abs1/satz1 -/
-def zahlungsfristEnde (k : Kalender) (rechtskraft : Tag) : Tag := fristEndeWochen k rechtskraft 2
+def zahlungsfristEnde (k : Kalender) (rechtskraft : Tag) : Option Tag :=
+  if zahlungsfristBeruehrtFruehjahr2020 k rechtskraft then none else some (fristEndeWochen k rechtskraft 2)
 
 /-- Was mit einer nicht bezahlten Geldstrafe geschehen kann. -/
 inductive Schritt where
@@ -95,6 +115,8 @@ inductive Schritt where
   | fristLaeuft
   /-- Gezahlt: nichts mehr zu tun. -/
   | erledigt
+  /-- Aufschub oder Teilzahlung ist bewilligt und kein Terminsverlust eingetreten: nicht vollstrecken. -/
+  | aufgeschoben
   /-- Sofort vollstrecken oder Ersatzfreiheitsstrafe, ohne Mahnung. -/
   | sofortVollstreckenOhneMahnung
   /-- Mahnen (Ermessen) oder vollstrecken. -/
@@ -103,19 +125,24 @@ inductive Schritt where
   | mahnfristLaeuft
   /-- Vollstrecken. -/
   | vollstrecken
-  /-- Offen, weil die Annahme ‚nicht bereit oder uneinbringlich‘ offen ist. -/
+  /-- Offen, weil die Annahme ‚nicht bereit oder uneinbringlich‘ oder die Frist vom Frühjahr 2020 offen ist. -/
   | offen
   deriving DecidableEq, Repr
 
-/-- § 54b Abs 1 Satz 2 bis 4: Schritt am Tag `heute`. `nichtBereitOderUneinbringlich`: mit Grund anzunehmen.
-    `mahnfristEnde` ist `none`, solange nicht gemahnt wurde.
+/-- § 54b Abs 1 Satz 2 bis 4 und Abs 3: Schritt am Tag `heute`. `bewilligtOhneTerminsverlust`: Aufschub oder
+    Teilzahlung ist bewilligt und die Vollstreckung dadurch aufgeschoben. `nichtBereitOderUneinbringlich`: mit Grund
+    anzunehmen. `mahnfristEnde` ist `none`, solange nicht gemahnt wurde. Berührt die Zahlungsfrist das Frühjahr 2020,
+    ist zwischen dem gewöhnlichen Ende und dem Ende einer am 1. Mai 2020 neu begonnenen Frist alles offen.
     @key 10005770/p54b/abs1/satz2
     @key 10005770/p54b/abs1/satz3
     @key 10005770/p54b/abs1/satz4 -/
-def naechsterSchritt (k : Kalender) (rechtskraft heute : Tag) (gezahlt : Bool) (nichtBereitOderUneinbringlich : Wertung)
-    (mahnfristEnde : Option Tag) : Schritt :=
+def naechsterSchritt (k : Kalender) (rechtskraft heute : Tag) (gezahlt bewilligtOhneTerminsverlust : Bool)
+    (nichtBereitOderUneinbringlich : Wertung) (mahnfristEnde : Option Tag) : Schritt :=
   if gezahlt then .erledigt
-  else if heute ≤ zahlungsfristEnde k rechtskraft then .fristLaeuft
+  else if bewilligtOhneTerminsverlust then .aufgeschoben
+  else if heute ≤ fristEndeWochen k rechtskraft 2 then .fristLaeuft
+  else if zahlungsfristBeruehrtFruehjahr2020 k rechtskraft && decide (heute ≤ fristEndeWochen k (tagNr 2020 5 1) 2) then
+    .offen
   else match nichtBereitOderUneinbringlich with
     | .ja => .sofortVollstreckenOhneMahnung
     | .offen => .offen
@@ -127,16 +154,29 @@ def naechsterSchritt (k : Kalender) (rechtskraft heute : Tag) (gezahlt : Bool) (
 def mahnfristHoechstensZweiWochen (tage : Nat) : Bool := decide (tage ≤ 14)
 
 /-- Beispiele: Rechtskraft Montag, 1. Juni 2026: Die Zahlungsfrist endet am 15. Juni; am 15. läuft sie noch, am 16.
-    nicht. Bei Fluchtgefahr vor der Zahlung keine Mahnung. -/
+    nicht. Ist zu erwarten, dass nicht gezahlt wird, entfällt die Mahnung. Bewilligte Raten sperren die Vollstreckung.
+    Rechtskraft 16. März 2020: nach dem 30. März bis zum 15. Mai offen, danach nicht mehr. Die Frist zur Rechtskraft vom
+    2. März 2020 endet noch vor dem 22. März. -/
 theorem zahlungsfrist54b_beispiele :
-    zahlungsfristEnde kalender2026 (tagNr 2026 6 1) = tagNr 2026 6 15 ∧
-    naechsterSchritt kalender2026 (tagNr 2026 6 1) (tagNr 2026 6 15) false .ja none = .fristLaeuft ∧
-    naechsterSchritt kalender2026 (tagNr 2026 6 1) (tagNr 2026 6 16) false .ja none = .sofortVollstreckenOhneMahnung ∧
-    naechsterSchritt kalender2026 (tagNr 2026 6 1) (tagNr 2026 6 16) false .nein none = .mahnbar ∧
-    naechsterSchritt kalender2026 (tagNr 2026 6 1) (tagNr 2026 6 16) false .offen none = .offen ∧
-    naechsterSchritt kalender2026 (tagNr 2026 6 1) (tagNr 2026 6 30) false .nein (some (tagNr 2026 6 30)) = .mahnfristLaeuft ∧
-    naechsterSchritt kalender2026 (tagNr 2026 6 1) (tagNr 2026 7 1) false .nein (some (tagNr 2026 6 30)) = .vollstrecken ∧
-    naechsterSchritt kalender2026 (tagNr 2026 6 1) (tagNr 2026 7 1) true .ja none = .erledigt ∧
+    zahlungsfristEnde kalender2026 (tagNr 2026 6 1) = some (tagNr 2026 6 15) ∧
+    naechsterSchritt kalender2026 (tagNr 2026 6 1) (tagNr 2026 6 15) false false .ja none = .fristLaeuft ∧
+    naechsterSchritt kalender2026 (tagNr 2026 6 1) (tagNr 2026 6 16) false false .ja none = .sofortVollstreckenOhneMahnung ∧
+    naechsterSchritt kalender2026 (tagNr 2026 6 1) (tagNr 2026 6 16) false false .nein none = .mahnbar ∧
+    naechsterSchritt kalender2026 (tagNr 2026 6 1) (tagNr 2026 6 16) false false .offen none = .offen ∧
+    naechsterSchritt kalender2026 (tagNr 2026 6 1) (tagNr 2026 6 30) false false .nein (some (tagNr 2026 6 30)) = .mahnfristLaeuft ∧
+    naechsterSchritt kalender2026 (tagNr 2026 6 1) (tagNr 2026 7 1) false false .nein (some (tagNr 2026 6 30)) = .vollstrecken ∧
+    naechsterSchritt kalender2026 (tagNr 2026 6 1) (tagNr 2026 7 1) false true .ja none = .aufgeschoben ∧
+    naechsterSchritt kalender2026 (tagNr 2026 6 1) (tagNr 2026 7 1) true false .ja none = .erledigt ∧
+    zahlungsfristEnde kalender2026 (tagNr 2020 3 2) = some (tagNr 2020 3 16) ∧
+    zahlungsfristEnde kalender2026 (tagNr 2020 3 9) = none ∧
+    zahlungsfristEnde kalender2026 (tagNr 2020 3 16) = none ∧
+    zahlungsfristEnde kalender2026 (tagNr 2020 4 30) = none ∧
+    zahlungsfristEnde kalender2026 (tagNr 2020 5 1) = some (tagNr 2020 5 15) ∧
+    zahlungsfristEnde kalender2026 (tagNr 2020 5 4) = some (tagNr 2020 5 18) ∧
+    naechsterSchritt kalender2026 (tagNr 2020 3 16) (tagNr 2020 3 30) false false .nein none = .fristLaeuft ∧
+    naechsterSchritt kalender2026 (tagNr 2020 3 16) (tagNr 2020 3 31) false false .nein none = .offen ∧
+    naechsterSchritt kalender2026 (tagNr 2020 3 16) (tagNr 2020 5 15) false false .nein none = .offen ∧
+    naechsterSchritt kalender2026 (tagNr 2020 3 16) (tagNr 2020 5 18) false false .nein none = .mahnbar ∧
     mahnfristHoechstensZweiWochen 14 = true ∧ mahnfristHoechstensZweiWochen 15 = false := by
   decide
 
@@ -164,20 +204,34 @@ theorem mahnung_beispiele :
 
 /-! ## Ersatzfreiheitsstrafe und Zahlungserleichterung (§ 54b Abs 2 und 3) -/
 
-/-- § 54b Abs 2 Satz 1 und 2: Ersatzfreiheitsstrafe (in der Einheit der Ersatzstrafe) für den offenen Betrag bei
-    Uneinbringlichkeit: anteilig, untere und obere Rundung; wird gezahlt, entfällt der Vollzug im Ausmaß der Zahlung.
-    @key 10005770/p54b/abs2/satz1
+/-- § 54b Abs 2 Satz 1: Die Ersatzfreiheitsstrafe ist zu vollziehen, soweit die Geldstrafe uneinbringlich ist oder dies
+    mit Grund anzunehmen ist.
+    @key 10005770/p54b/abs2/satz1 -/
+def ersatzVollzugGeschuldet (uneinbringlich mitGrundAnzunehmen : Wertung) : Wertung :=
+  Wertung.oder uneinbringlich mitGrundAnzunehmen
+
+/-- § 54b Abs 2 Satz 1 und 2: Ersatzfreiheitsstrafe (in der Einheit der Ersatzstrafe) für den offenen Betrag:
+    anteilig, untere und obere Rundung; wird gezahlt, entfällt der Vollzug im Ausmaß der Zahlung. `none`, wenn es keine
+    Geldstrafe gibt oder mehr offen wäre als verhängt.
     @key 10005770/p54b/abs2/satz2 -/
-def ersatzAnteil (ersatzGesamt geldGesamt offen : Nat) : Nat × Nat :=
-  (ersatzGesamt * offen / geldGesamt, (ersatzGesamt * offen + (geldGesamt - 1)) / geldGesamt)
+def ersatzAnteil (ersatzGesamt geldGesamt offen : Nat) : Option (Nat × Nat) :=
+  if geldGesamt = 0 ∨ geldGesamt < offen then none
+  else some (ersatzGesamt * offen / geldGesamt, (ersatzGesamt * offen + (geldGesamt - 1)) / geldGesamt)
 
 -- @nicht-modelliert 10005770/p54b/abs2/satz3: Inhalt der Aufforderung (Hinweis auf Abwendung durch Zahlung), ohne Rechnung
 
-/-- § 54b Abs 3 Satz 1: Pflicht zur Zahlungserleichterung bei Antrag und wirtschaftlicher Unzumutbarkeit; bewilligt
-    schiebt die Vollstreckung auf.
+/-- § 54b Abs 3 Satz 1: Pflicht zu Aufschub oder Teilzahlung bei Antrag und wirtschaftlicher Unzumutbarkeit, wenn die
+    Strafe einbringlich ist (VwGH Ro 2019/04/0228, 88/03/0255); bewilligt schiebt die Vollstreckung auf.
     @key 10005770/p54b/abs3/satz1 -/
-def zahlungserleichterungGeschuldet (antrag : Bool) (ausWirtschaftlichenGruendenNichtZumutbar : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool antrag) ausWirtschaftlichenGruendenNichtZumutbar
+def zahlungserleichterungGeschuldet (antrag : Bool) (uneinbringlich ausWirtschaftlichenGruendenNichtZumutbar : Wertung) :
+    Wertung :=
+  Wertung.und (Wertung.ofBool antrag)
+    (Wertung.und (Wertung.nicht uneinbringlich) ausWirtschaftlichenGruendenNichtZumutbar)
+
+/-- **Satz:** Ist die Strafe uneinbringlich, ist weder Aufschub noch Teilzahlung geschuldet. -/
+theorem zahlungserleichterung_nur_einbringlich (antrag : Bool) (u : Wertung) :
+    zahlungserleichterungGeschuldet antrag .ja u = .nein := by
+  cases antrag <;> cases u <;> rfl
 
 /-- § 54b Abs 3 Satz 2: Terminsverlust bei Verzug mit mindestens zwei Raten.
     @key 10005770/p54b/abs3/satz2 -/
@@ -185,44 +239,83 @@ def terminsverlust (ratenImVerzug : Nat) : Bool := decide (2 ≤ ratenImVerzug)
 
 /-- Beispiele: halb offen heißt halbe Ersatzstrafe; ungerade Teilung lässt die Rundung offen; eine Rate genügt nicht. -/
 theorem ersatzstrafe_beispiele :
-    ersatzAnteil 10 1000 500 = (5, 5) ∧ ersatzAnteil 10 1000 1000 = (10, 10) ∧ ersatzAnteil 10 1000 0 = (0, 0) ∧
-    ersatzAnteil 10 300 100 = (3, 4) ∧ ersatzAnteil 1 3 1 = (0, 1) ∧ zahlungserleichterungGeschuldet true .ja = .ja ∧ zahlungserleichterungGeschuldet false .ja = .nein ∧
-    zahlungserleichterungGeschuldet true .offen = .offen ∧ terminsverlust 1 = false ∧ terminsverlust 2 = true := by
+    ersatzAnteil 10 1000 500 = some (5, 5) ∧ ersatzAnteil 10 1000 1000 = some (10, 10) ∧
+    ersatzAnteil 10 1000 0 = some (0, 0) ∧ ersatzAnteil 10 300 100 = some (3, 4) ∧ ersatzAnteil 1 3 1 = some (0, 1) ∧
+    ersatzAnteil 10 1000 1001 = none ∧ ersatzAnteil 10 0 0 = none ∧
+    ersatzVollzugGeschuldet .ja .nein = .ja ∧ ersatzVollzugGeschuldet .nein .ja = .ja ∧
+    ersatzVollzugGeschuldet .nein .nein = .nein ∧ ersatzVollzugGeschuldet .offen .nein = .offen ∧
+    zahlungserleichterungGeschuldet true .nein .ja = .ja ∧ zahlungserleichterungGeschuldet false .nein .ja = .nein ∧
+    zahlungserleichterungGeschuldet true .nein .nein = .nein ∧ zahlungserleichterungGeschuldet true .offen .ja = .offen ∧
+    zahlungserleichterungGeschuldet true .nein .offen = .offen ∧ terminsverlust 1 = false ∧ terminsverlust 2 = true := by
   decide
 
 /-! ## Kosten des Strafverfahrens (§ 64) -/
 
-/-- § 64 Abs 1 und 2 Satz 1: Kostenbeitrag erster Instanz in Cent; `geldEuro` die verhängte Geldstrafe in Euro,
-    `haftTage` die verhängte Freiheitsstrafe.
+/-- § 64 Abs 1 und 2 Satz 1: Kostenbeitrag erster Instanz in Cent, nur beim Straferkenntnis (`ordentlich`);
+    `geldEuro` die verhängte Geldstrafe in Euro, `haftTage` die verhängte Freiheitsstrafe.
     @key 10005770/p64/abs1
     @key 10005770/p64/abs2/satz1 -/
-def kostenbeitragCent (geldEuro haftTage : Nat) : Nat := max 1000 (10 * (geldEuro + 100 * haftTage))
+def kostenbeitragCent (v : Verfahrensart) (geldEuro haftTage : Nat) : Nat :=
+  if v = .ordentlich then max 1000 (10 * (geldEuro + 100 * haftTage)) else 0
 
 /-- **Satz (Grenzen beidseitig):** Unter 100 Euro Strafe gilt der Mindestbeitrag, ab 101 Euro die 10 %; ein Tag
     Freiheitsstrafe zählt wie 100 Euro. -/
 theorem kostenbeitrag_grenzen :
-    kostenbeitragCent 0 0 = 1000 ∧ kostenbeitragCent 99 0 = 1000 ∧ kostenbeitragCent 100 0 = 1000 ∧
-    kostenbeitragCent 101 0 = 1010 ∧ kostenbeitragCent 365 0 = 3650 ∧ kostenbeitragCent 0 1 = 1000 ∧
-    kostenbeitragCent 0 14 = 14000 ∧ kostenbeitragCent 50 2 = 2500 := by
+    kostenbeitragCent .ordentlich 0 0 = 1000 ∧ kostenbeitragCent .ordentlich 99 0 = 1000 ∧
+    kostenbeitragCent .ordentlich 100 0 = 1000 ∧ kostenbeitragCent .ordentlich 101 0 = 1010 ∧
+    kostenbeitragCent .ordentlich 365 0 = 3650 ∧ kostenbeitragCent .ordentlich 0 1 = 1000 ∧
+    kostenbeitragCent .ordentlich 0 14 = 14000 ∧ kostenbeitragCent .ordentlich 50 2 = 2500 := by
   decide
+
+/-- **Satz:** Ohne Straferkenntnis (Straf-, Anonym-, Organstrafverfügung) kommt kein Beitrag dazu. -/
+theorem kostenbeitrag_nur_straferkenntnis (g h : Nat) :
+    kostenbeitragCent .strafverfuegung g h = 0 ∧ kostenbeitragCent .anonymverfuegung g h = 0 ∧
+    kostenbeitragCent .organstrafverfuegung g h = 0 := by
+  simp [kostenbeitragCent]
 
 /-- § 64 Abs 3: Ersatz der Barauslagen durch den Bestraften, außer sie sind durch Verschulden eines anderen verursacht
     oder Gebühren des für ihn beigestellten Dolmetschers oder Übersetzers.
-    @key 10005770/p64/abs3/satz1
     @key 10005770/p64/abs3/satz2
     @key 10005770/p64/abs3/satz3 -/
 def barauslagenErsatz (dolmetscherDesBeschuldigten : Bool) (verschuldenAndererPerson : Wertung) : Wertung :=
   if dolmetscherDesBeschuldigten then .nein else Wertung.nicht verschuldenAndererPerson
 
--- @nicht-modelliert 10005770/p64/abs4: Absehen von der Eintreibung bei erwarteter Erfolglosigkeit; die Wertung ist die ganze Regel
+/-- Wo der Betrag der Barauslagen festgesetzt wird. -/
+inductive Festsetzung where
+  /-- Im Straferkenntnis oder in der Strafverfügung. -/
+  | imErkenntnis
+  /-- Durch besonderen Bescheid. -/
+  | besondererBescheid
+  /-- Offen, ob die Festsetzung im Erkenntnis tunlich ist. -/
+  | offen
+  deriving DecidableEq, Repr
 
--- @nicht-modelliert 10005770/p64/abs5: Verweisung auf §§ 14 und 54b Abs 1 bis 1b (Zahlungsfrist, Mahnung, Mahnkosten), die dort gerechnet sind
--- @nicht-modelliert 10005770/p64/abs6: sinngemäße Anwendung der Kostenregeln bei abgewiesener Wiederaufnahme, eigene Rechnung fehlt
+/-- § 64 Abs 3 Satz 1: wenn tunlich im Erkenntnis (der Strafverfügung), sonst durch besonderen Bescheid.
+    @key 10005770/p64/abs3/satz1 -/
+def festsetzung (imErkenntnisTunlich : Wertung) : Festsetzung :=
+  match imErkenntnisTunlich with
+  | .ja => .imErkenntnis
+  | .nein => .besondererBescheid
+  | .offen => .offen
+
+/-- § 64 Abs 5 mit § 14 Abs 1: Wie viel der Kosten darf eingetrieben werden? Gerechnet wie bei der Geldstrafe
+    (`VStG.TatStrafe2.eintreibbarCent`).
+    @key 10005770/p64/abs5 -/
+def kostenEintreibbarCent (tag : Tag) (kostenCent : Nat) (ohneGefaehrdungCent : Option Nat) : Option Nat :=
+  VStG.TatStrafe2.eintreibbarCent tag kostenCent ohneGefaehrdungCent
+
+-- @nicht-modelliert 10005770/p64/abs4: Die einzige Voraussetzung ist die Prognose ‚erfolglos‘ selbst; eine Funktion gäbe nur die Eingabe zurück
+
+-- @nicht-modelliert 10005770/p64/abs6: ‚sinngemäß die vorhergehenden Bestimmungen‘ sagt nicht, wie sie auf den abgewiesenen Wiederaufnahmsantrag passen
 
 /-- Beispiele zu § 64 Abs 3. -/
 theorem barauslagen64_beispiele :
     barauslagenErsatz false .nein = .ja ∧ barauslagenErsatz false .ja = .nein ∧ barauslagenErsatz false .offen = .offen ∧
-    barauslagenErsatz true .nein = .nein := by
+    barauslagenErsatz true .nein = .nein ∧ festsetzung .ja = .imErkenntnis ∧ festsetzung .nein = .besondererBescheid ∧
+    festsetzung .offen = .offen ∧
+    kostenEintreibbarCent (tagNr 2026 6 1) 3000 (some 1000) = some 1000 ∧
+    kostenEintreibbarCent (tagNr 2026 6 1) 3000 (some 5000) = some 3000 ∧
+    kostenEintreibbarCent (tagNr 2026 6 1) 3000 none = none := by
   decide
 
 /-! ## Kosten nach Einstellung oder Aufhebung (§ 66) -/

@@ -54,6 +54,10 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Befund:** Liegt ein Einstellungsgrund vor, muss die Behörde einstellen; nur im Fall der Geringfügigkeit darf sie
+stattdessen ermahnen (`ermahnung_statt_einstellung`). Bis 7 500 Euro ohne Freiheitsstrafe entfällt die Belehrung über
+den Verfahrenshilfeverteidiger (`verfahrenshilfe_grenze_7500`).
+
 ## Rechtsprechung
 
 Abfragen am 26. Dezember 2026, je die ersten zehn Treffer: VwGH zu „VStG §44a“ (5249 Treffer), „VStG §45 Abs1“ (436),
@@ -62,6 +66,7 @@ OGH: unter den Normen dieser Paragraphen keine Treffer. LVwG: zu § 45 Abs 1 nur
 nicht gelesen. VfGH zu diesen Paragraphen nicht abgefragt.
 
 * **VwGH Ra 2017/11/0301 (13. 12. 2018, Stammrechtssatz):** `ECLI:AT:VWGH:2026:RA2024040436.L06`: »so präzise zu sein, dass der Beschuldigte seine Verteidigungsrechte wahren kann und er nicht der Gefahr einer Doppelbestrafung ausgesetzt ist« (Wiedergabe im Beschluss Ra 2024/04/0436).
+* **VwGH Ra 2021/03/0328 (verstärkter Senat, 27. 6. 2022, Fundstelle zu Z 2 und 3):** `ECLI:AT:VWGH:2022:RA2021030328.L00`: Die Fundstelle der letzten Novelle muss nicht jedenfalls im Spruch stehen; maßgeblich ist, dass der Beschuldigte sich verteidigen kann, keine Doppelbestrafung droht und die Strafnorm prüfbar ist (Wiedergabe, ohne Zitat).
 * **VwGH Ra 2025/07/0290:** `ECLI:AT:VWGH:2026:RA2025070290.L01`: Die Tat ist bereits im Spruch zu umschreiben, »und nicht erst in der Begründung«.
 * **VwGH Ra 2025/07/0310:** `ECLI:AT:VWGH:2026:RA2025070310.L01`: Ungenauigkeiten schaden auch bei Z 2 und 3 nicht, »wenn dadurch keine Beeinträchtigung der Verteidigungsrechte des Beschuldigten und keine Gefahr der Doppelbestrafung bewirkt werden«. So rechnet `konkretisierungGenuegt`.
 * **VwGH Ra 2025/06/0091:** `ECLI:AT:VWGH:2026:RA2025060091.L02`: »Bei einem Dauerdelikt ist es zur Feststellung der Identität der Tat erforderlich, Anfang und Ende des strafbaren Verhaltens im Spruch anzuführen«.
@@ -71,7 +76,7 @@ nicht gelesen. VfGH zu diesen Paragraphen nicht abgefragt.
 * **VwGH Ra 2024/16/0045 (Behindertenparkplatz):** `ECLI:AT:VWGH:2026:RA2024160045.L01`: Die Bedeutung der Mobilität stark Gehbehinderter durch bevorzugte Parkmöglichkeiten »kann nicht als gering angesehen werden«.
 * **VwGH Ra 2016/02/0065 (Z 6, Bauarbeitenkoordination):** `ECLI:AT:VWGH:2016:RA2016020065.L02`: Sicherheit und Gesundheit der Arbeitnehmer sind nicht »von vorneherein als geringfügig« einzustufen.
 * **VwGH Ra 2021/17/0033 (Übersetzung):** `ECLI:AT:VWGH:2024:RA2021170033.L01`: Der Wortlaut des § 46 Abs 1a wird wiedergegeben; ob die Ausnahmen greifen, prüft die Behörde. Nicht gesondert modelliert.
-* **VwGH Ra 2025/01/0061:** `ECLI:AT:VWGH:2026:RA2025010061.L07`: Er nennt die Grenze von 7 500 Euro ohne Freiheitsstrafe und das abgekürzte Verfahren (zu § 36a, mit Blick auf § 46 Abs 1a).
+* **VwGH Ra 2025/01/0061:** `ECLI:AT:VWGH:2026:RA2025010061.L07`: Er nennt die Grenze von 7 500 Euro ohne Freiheitsstrafe und das abgekürzte Verfahren zu § 36a (mit Blick auf § 46 Abs 1a); laut Rechtssatz stammt die Grenze dort aus den Materialien (RV 193 BlgNR 26. GP), nicht aus dem Wortlaut.
 
 Zu § 44b, § 46 Abs 2 und 3 und § 48 wurde in den gelesenen Treffern nichts Weiteres ausgewertet; die Treffer zu § 48
 (Liste) wurden nicht im Wortlaut gelesen.
@@ -94,7 +99,7 @@ Zu § 44b, § 46 Abs 2 und 3 und § 48 wurde in den gelesenen Treffern nichts We
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 44a, 44b, 45, 46, 48 VStG, VwGH zu Spruch und Ermahnung | `einstellung_gruende_beispiele`, `ermahnung_nur_bei_festgestellter_tat`, `uebersetzung_ausnahme`, `verfahrenshilfe_grenze_7500`
+-- Modultabelle: §§ 44a, 44b, 45, 46, 48 VStG, VwGH zu Spruch und Ermahnung | `einstellung_gruende_beispiele`, `ermahnung_statt_einstellung`, `ermahnung_nur_bei_festgestellter_tat`, `uebersetzung_ausnahme`, `verfahrenshilfe_grenze_7500`
 
 namespace AustrianLawLean.VStG.SpruchEinstellung44a
 
@@ -224,13 +229,13 @@ def z2 (l : Einstellungslage) : Wertung := Wertung.oder l.nichtBegangen l.strafb
 def z4 (l : Einstellungslage) : Wertung :=
   Wertung.und l.rechtsgutGering (Wertung.und l.intensitaetGering l.verschuldenGering)
 
-/-- § 45 Abs 1 Satz 1 und Z 1 bis 6: Ist das Verfahren einzustellen? Jede Ziffer genügt für sich; `ja` ist eine
-    Pflicht (‚hat‘).
+/-- § 45 Abs 1 Satz 1 und Z 1 bis 6: Liegt ein Einstellungsgrund vor? Jede Ziffer genügt für sich. Ob die Einstellung
+    geschuldet ist, sagt `einstellungGeschuldet`.
     @key 10005770/p45/abs1/satz1
     @key 10005770/p45/abs1/z3
     @key 10005770/p45/abs1/z5
     @key 10005770/p45/abs1/z6 -/
-def einzustellen (l : Einstellungslage) : Wertung :=
+def einstellungsgrund (l : Einstellungslage) : Wertung :=
   Wertung.oder (z1 l) (Wertung.oder (z2 l) (Wertung.oder l.verfolgungAusgeschlossen
     (Wertung.oder (z4 l) (Wertung.oder l.verfolgungUnmoeglich l.aufwandUnverhaeltnismaessig))))
 
@@ -249,6 +254,18 @@ def ermahnungErlaubt (l : Einstellungslage) (geboten : Wertung) : Wertung :=
   | .ja, .nein, .nein => .ja
   | _, _, _ => .offen
 
+/-- § 45 Abs 1: Muss die Behörde einstellen? Ja bei einem Einstellungsgrund, außer sie darf statt dessen ermahnen.
+    @key 10005770/p45/abs1/satz1 -/
+def einstellungGeschuldet (l : Einstellungslage) (geboten : Wertung) : Wertung :=
+  Wertung.und (einstellungsgrund l) (Wertung.nicht (ermahnungErlaubt l geboten))
+
+/-- **Satz:** Wo die Ermahnung erlaubt ist, ist die Einstellung nicht geschuldet. -/
+theorem ermahnung_statt_einstellung (l : Einstellungslage) (g : Wertung) (h : ermahnungErlaubt l g = .ja) :
+    einstellungGeschuldet l g = .nein := by
+  unfold einstellungGeschuldet
+  rw [h]
+  cases einstellungsgrund l <;> rfl
+
 /-- Eine Lage, in der nichts feststeht und nichts vorliegt. -/
 def beispielLage : Einstellungslage where
   nichtErweisbar := .nein
@@ -265,31 +282,31 @@ def beispielLage : Einstellungslage where
 /-- Beispiele zu allen sechs Ziffern: Jede genügt für sich; Z 4 braucht alle drei Merkmale; ohne Grund wird nicht
     eingestellt. -/
 theorem einstellung_gruende_beispiele :
-    einzustellen beispielLage = .nein ∧
-    einzustellen { beispielLage with nichtErweisbar := .ja } = .ja ∧
-    einzustellen { beispielLage with keineUebertretung := .ja } = .ja ∧
-    einzustellen { beispielLage with nichtBegangen := .ja } = .ja ∧
-    einzustellen { beispielLage with strafbarkeitAusgeschlossen := .ja } = .ja ∧
-    einzustellen { beispielLage with verfolgungAusgeschlossen := .ja } = .ja ∧
-    einzustellen { beispielLage with rechtsgutGering := .ja, intensitaetGering := .ja, verschuldenGering := .ja } = .ja ∧
-    einzustellen { beispielLage with rechtsgutGering := .ja, intensitaetGering := .ja } = .nein ∧
-    einzustellen { beispielLage with verschuldenGering := .ja, intensitaetGering := .ja, rechtsgutGering := .offen } = .offen ∧
-    einzustellen { beispielLage with verfolgungUnmoeglich := .ja } = .ja ∧
-    einzustellen { beispielLage with aufwandUnverhaeltnismaessig := .ja } = .ja ∧
-    einzustellen { beispielLage with aufwandUnverhaeltnismaessig := .offen } = .offen := by
+    einstellungsgrund beispielLage = .nein ∧
+    einstellungsgrund { beispielLage with nichtErweisbar := .ja } = .ja ∧
+    einstellungsgrund { beispielLage with keineUebertretung := .ja } = .ja ∧
+    einstellungsgrund { beispielLage with nichtBegangen := .ja } = .ja ∧
+    einstellungsgrund { beispielLage with strafbarkeitAusgeschlossen := .ja } = .ja ∧
+    einstellungsgrund { beispielLage with verfolgungAusgeschlossen := .ja } = .ja ∧
+    einstellungsgrund { beispielLage with rechtsgutGering := .ja, intensitaetGering := .ja, verschuldenGering := .ja } = .ja ∧
+    einstellungsgrund { beispielLage with rechtsgutGering := .ja, intensitaetGering := .ja } = .nein ∧
+    einstellungsgrund { beispielLage with verschuldenGering := .ja, intensitaetGering := .ja, rechtsgutGering := .offen } = .offen ∧
+    einstellungsgrund { beispielLage with verfolgungUnmoeglich := .ja } = .ja ∧
+    einstellungsgrund { beispielLage with aufwandUnverhaeltnismaessig := .ja } = .ja ∧
+    einstellungsgrund { beispielLage with aufwandUnverhaeltnismaessig := .offen } = .offen := by
   decide
 
 /-- **Satz:** Die Ermahnung gibt es nur, wo auch eingestellt werden müsste, und nie ohne festgestellte Tat: Ist Z 1
     oder Z 2 erfüllt, ist sie ausgeschlossen; ohne Z 4 sowieso. -/
 theorem ermahnung_nur_bei_festgestellter_tat (l : Einstellungslage) (g : Wertung) (h : ermahnungErlaubt l g = .ja) :
-    z4 l = .ja ∧ g = .ja ∧ z1 l = .nein ∧ z2 l = .nein ∧ einzustellen l = .ja := by
+    z4 l = .ja ∧ g = .ja ∧ z1 l = .nein ∧ z2 l = .nein ∧ einstellungsgrund l = .ja := by
   unfold ermahnungErlaubt at h
   generalize h4 : z4 l = v4 at h ⊢
   generalize h1 : z1 l = v1 at h ⊢
   generalize h2 : z2 l = v2 at h ⊢
-  have he : einzustellen l = Wertung.oder v1 (Wertung.oder v2 (Wertung.oder l.verfolgungAusgeschlossen
+  have he : einstellungsgrund l = Wertung.oder v1 (Wertung.oder v2 (Wertung.oder l.verfolgungAusgeschlossen
       (Wertung.oder v4 (Wertung.oder l.verfolgungUnmoeglich l.aufwandUnverhaeltnismaessig)))) := by
-    simp [einzustellen, h1, h2, h4]
+    simp [einstellungsgrund, h1, h2, h4]
   rw [he]
   revert h
   cases v4 <;> cases g <;> cases v1 <;> cases v2 <;> cases l.verfolgungAusgeschlossen <;>

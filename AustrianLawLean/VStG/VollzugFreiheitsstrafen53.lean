@@ -68,6 +68,10 @@ Zitate:
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Befund:** Nach 42 Tagen Haft ohne Unterbrechung muss aufgeschoben werden, außer der Bestrafte stimmt zu oder es
+besteht Fluchtsorge (`zwingender_aufschub_grenze_42`). An Jugendlichen unter 16 Jahren darf keine Freiheitsstrafe
+vollzogen werden (`haftunfaehigkeit_beispiele`).
+
 ## Rechtsprechung
 
 Abfragen am 26. Dezember 2026, je die ersten zehn Treffer: VwGH zu „VStG §53b“ (62 Treffer), „VStG §54“ (6),
@@ -92,7 +96,7 @@ Abfragen am 26. Dezember 2026, je die ersten zehn Treffer: VwGH zu „VStG §53b
 
 ## Nicht modelliert
 
-* § 53c Abs 1 Satz 1, Abs 2, Abs 3 Satz 3 bis 5 und Abs 6: Haftbedingungen, Räume und Hausordnung ohne eigene
+* § 53c Abs 1 Satz 1, Abs 2, Abs 3 Satz 3 und 4 und Abs 6: Haftbedingungen, Räume und Hausordnung ohne eigene
   Voraussetzungen, die ein Fall entscheiden würde.
 * Der Vollzug selbst nach dem StVG und dem JGG, auf die verwiesen wird (siehe `StVG/`).
 * Die Höhe des Kostenbeitrags nach § 32 Abs 2 StVG (Eingabe).
@@ -259,7 +263,32 @@ def briefueberwachung : Briefpartner → Ueberwachung
   | .konsularvertreterAuslaender => .keine
   | .sonstige => .stichproben
 
--- @nicht-modelliert 10005770/p53c/abs3/satz2: Zurückhalten offenbar strafbaren Schriftverkehrs, Voraussetzung ist eine Wertung und zugleich die ganze Regel
+/-- § 53c Abs 3 Satz 2: Schriftstücke, die offenbar der Vorbereitung oder Weiterführung strafbarer Handlungen oder deren
+    Verschleierung dienen, sind zurückzuhalten.
+    @key 10005770/p53c/abs3/satz2 -/
+def schriftstueckZurueckhalten (vorbereitung weiterfuehrung verschleierung : Wertung) : Wertung :=
+  Wertung.oder vorbereitung (Wertung.oder weiterfuehrung verschleierung)
+
+/-- Was mit einer Sache aus einer Sendung geschieht. -/
+inductive Sachfolge where
+  /-- Sie wird ausgefolgt. -/
+  | ausfolgen
+  /-- Sie wird erst bei der Entlassung ausgefolgt. -/
+  | beiEntlassung
+  /-- Sie muss vernichtet werden. -/
+  | vernichten
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 53c Abs 3 Satz 5: Sachen, die Sicherheit und Ordnung gefährden können, erst bei der Entlassung, sofern sie nicht
+    wegen ihrer Beschaffenheit vernichtet werden müssen.
+    @key 10005770/p53c/abs3/satz5 -/
+def sacheAusfolgen (kannGefaehrden mussVernichtetWerden : Wertung) : Sachfolge :=
+  match kannGefaehrden, mussVernichtetWerden with
+  | .nein, _ => .ausfolgen
+  | .ja, .nein => .beiEntlassung
+  | .ja, .ja => .vernichten
+  | _, _ => .offen
 
 /-- § 53c Abs 4: Besuche in den Amtsstunden, soweit ohne Gefährdung von Sicherheit, Ordnung und Dienstbetrieb möglich.
     @key 10005770/p53c/abs4 -/
@@ -272,11 +301,14 @@ def besuchErlaubt (innerhalbAmtsstunden : Bool) (gefaehrdetOrdnung stoertDienstb
 def stvgAusgenommen : List (Nat × Nat) :=
   [(31, 2), (32, 0), (45, 1), (54, 3), (115, 0), (127, 0), (128, 0), (132, 4), (149, 1), (149, 4)]
 
-/-- § 53d Abs 1: Gilt eine StVG-Bestimmung im Verwaltungsstrafvollzug sinngemäß? Nicht, wenn ausgenommen; sonst nur,
-    soweit sie nicht außer Verhältnis steht (Wertung). -/
-def stvgAnwendbar (paragraf absatz : Nat) (ausserVerhaeltnis : Wertung) : Wertung :=
-  if stvgAusgenommen.contains (paragraf, 0) || stvgAusgenommen.contains (paragraf, absatz) then .nein
-  else Wertung.nicht ausserVerhaeltnis
+/-- § 53d Abs 1: Gilt eine StVG-Bestimmung beim Vollzug in einem gerichtlichen Gefangenenhaus oder einer
+    Strafvollzugsanstalt sinngemäß? Nicht, wenn ausgenommen; sonst nur, soweit sie nicht außer Verhältnis steht. Für den
+    Haftraum der Behörde sagt Abs 1 nichts (`none`). -/
+def stvgAnwendbar (paragraf absatz : Nat) (inGefangenenhausOderAnstalt : Bool) (ausserVerhaeltnis : Wertung) :
+    Option Wertung :=
+  if !inGefangenenhausOderAnstalt then none
+  else if stvgAusgenommen.contains (paragraf, 0) || stvgAusgenommen.contains (paragraf, absatz) then some .nein
+  else some (Wertung.nicht ausserVerhaeltnis)
 
 -- @nicht-modelliert 10005770/p53d/abs1/satz2: Gerichtsorganisation (Einzelrichter) ohne Voraussetzung
 
@@ -306,7 +338,6 @@ def jggVollzugsrechtGilt (jugendlicher inGefangenenhausOderAnstalt : Bool) : Opt
 -- @nicht-modelliert 10005770/p53c/abs2/satz4: Sicherstellen der Meldung von Vorfällen, keine Rechnung
 -- @nicht-modelliert 10005770/p53c/abs3/satz3: freie Geld- und Paketsendungen ohne Voraussetzung
 -- @nicht-modelliert 10005770/p53c/abs3/satz4: Öffnen der Pakete in Gegenwart des Häftlings, Verfahrensregel ohne Voraussetzung
--- @nicht-modelliert 10005770/p53c/abs3/satz5: Verwahrung gefährlicher Sachen bis zur Entlassung, die Gefährlichkeit ist eine Wertung und zugleich die ganze Regel
 -- @nicht-modelliert 10005770/p53c/abs6/satz1: Verordnungsermächtigung für die Hausordnung
 -- @nicht-modelliert 10005770/p53c/abs6/satz2: Inhalt der Hausordnung
 -- @nicht-modelliert 10005770/p53c/abs6/satz3: sinngemäße Geltung der §§ 76 ff StVG zur Unfallfürsorge
@@ -320,12 +351,20 @@ theorem haftalltag_beispiele :
     briefueberwachung .behoerdeRechtsbeistandMenschenrechtsorgan = .keine ∧
     briefueberwachung .konsularvertreterAuslaender = .keine ∧ briefueberwachung .sonstige = .stichproben ∧
     besuchErlaubt true .nein .nein = .ja ∧ besuchErlaubt false .nein .nein = .nein ∧ besuchErlaubt true .offen .ja = .nein ∧
-    stvgAnwendbar 32 1 .nein = .nein ∧ stvgAnwendbar 31 2 .nein = .nein ∧ stvgAnwendbar 31 1 .nein = .ja ∧
-    stvgAnwendbar 149 4 .nein = .nein ∧ stvgAnwendbar 149 2 .nein = .ja ∧ stvgAnwendbar 45 2 .ja = .nein ∧
-    stvgAnwendbar 20 1 .offen = .offen ∧
-    stvgAnwendbar 32 2 .nein = .nein ∧ stvgAnwendbar 45 1 .nein = .nein ∧ stvgAnwendbar 45 2 .nein = .ja ∧ stvgAnwendbar 54 3 .nein = .nein ∧
-    stvgAnwendbar 115 2 .nein = .nein ∧ stvgAnwendbar 127 2 .nein = .nein ∧ stvgAnwendbar 128 2 .nein = .nein ∧
-    stvgAnwendbar 132 4 .nein = .nein ∧ stvgAnwendbar 149 1 .nein = .nein ∧ hausgeld 10000 2500 = 7500 ∧
+    stvgAnwendbar 32 1 true .nein = some .nein ∧ stvgAnwendbar 31 2 true .nein = some .nein ∧
+    stvgAnwendbar 31 1 true .nein = some .ja ∧ stvgAnwendbar 31 1 false .nein = none ∧
+    stvgAnwendbar 149 4 true .nein = some .nein ∧ stvgAnwendbar 149 2 true .nein = some .ja ∧
+    stvgAnwendbar 45 2 true .ja = some .nein ∧ stvgAnwendbar 20 1 true .offen = some .offen ∧
+    stvgAnwendbar 32 2 true .nein = some .nein ∧ stvgAnwendbar 45 1 true .nein = some .nein ∧
+    stvgAnwendbar 45 2 true .nein = some .ja ∧ stvgAnwendbar 54 3 true .nein = some .nein ∧
+    stvgAnwendbar 115 2 true .nein = some .nein ∧ stvgAnwendbar 127 2 true .nein = some .nein ∧
+    stvgAnwendbar 128 2 true .nein = some .nein ∧ stvgAnwendbar 132 4 true .nein = some .nein ∧
+    stvgAnwendbar 149 1 true .nein = some .nein ∧ hausgeld 10000 2500 = 7500 ∧
+    schriftstueckZurueckhalten .nein .nein .nein = .nein ∧ schriftstueckZurueckhalten .ja .nein .nein = .ja ∧
+    schriftstueckZurueckhalten .nein .ja .nein = .ja ∧ schriftstueckZurueckhalten .nein .nein .ja = .ja ∧
+    schriftstueckZurueckhalten .offen .nein .nein = .offen ∧
+    sacheAusfolgen .nein .offen = .ausfolgen ∧ sacheAusfolgen .ja .nein = .beiEntlassung ∧
+    sacheAusfolgen .ja .ja = .vernichten ∧ sacheAusfolgen .ja .offen = .offen ∧ sacheAusfolgen .offen .nein = .offen ∧
     verguenstigungBleibt true = some true ∧ verguenstigungBleibt false = none ∧
     jugendTrennung true true = true ∧ jugendTrennung true false = false ∧
     jggVollzugsrechtGilt true true = some true ∧ jggVollzugsrechtGilt true false = none := by
@@ -444,18 +483,24 @@ def bewilligungWiderrufen (bewilligt : Bool) (fluchtsorge : Wertung) : Wertung :
 def verbuessteTage (tageSeitAntritt tageUnterbrochen : Nat) : Nat := tageSeitAntritt - tageUnterbrochen
 
 /-- § 54a Abs 3: Zwingender Aufschub oder Unterbrechung für mindestens sechs Monate, wenn in den letzten sechs Monaten
-    ununterbrochen sechs Wochen (42 Tage) Verwaltungshaft lagen und der Bestrafte nicht ausdrücklich zustimmt.
+    ununterbrochen sechs Wochen (42 Tage) Verwaltungshaft lagen und der Bestrafte nicht ausdrücklich zustimmt. Bei
+    Fluchtsorge darf nach Abs 4 nicht aufgeschoben werden.
     @key 10005770/p54a/abs3 -/
-def zwingenderAufschub (ununterbrocheneHaftTage : Nat) (stimmtAusdruecklichZu : Bool) : Bool :=
-  decide (42 ≤ ununterbrocheneHaftTage) && !stimmtAusdruecklichZu
+def zwingenderAufschub (ununterbrocheneHaftTage : Nat) (stimmtAusdruecklichZu : Bool) (fluchtsorge : Wertung) :
+    Wertung :=
+  Wertung.und (Wertung.ofBool (decide (42 ≤ ununterbrocheneHaftTage) && !stimmtAusdruecklichZu))
+    (Wertung.nicht fluchtsorge)
 
 /-- § 54a Abs 3: frühestes Ende eines zwingenden Aufschubs (sechs Monate). -/
 def mindestAufschubBis (beginn : Datum) : Datum := Datum.plusMonate beginn 6
 
-/-- **Satz (Grenze beidseitig):** 41 Tage genügen nicht, 42 genügen; mit ausdrücklicher Zustimmung wird weitervollzogen.
-    Sechs Monate ab dem 31. August reichen bis zum Monatsende im Februar. -/
+/-- **Satz (Grenze beidseitig):** 41 Tage genügen nicht, 42 genügen; mit ausdrücklicher Zustimmung oder bei
+    Fluchtsorge wird nicht zwingend aufgeschoben. Sechs Monate ab dem 31. August reichen bis zum Monatsende im
+    Februar. -/
 theorem zwingender_aufschub_grenze_42 :
-    zwingenderAufschub 41 false = false ∧ zwingenderAufschub 42 false = true ∧ zwingenderAufschub 42 true = false ∧
+    zwingenderAufschub 41 false .nein = .nein ∧ zwingenderAufschub 42 false .nein = .ja ∧
+    zwingenderAufschub 42 true .nein = .nein ∧ zwingenderAufschub 42 false .ja = .nein ∧
+    zwingenderAufschub 42 false .offen = .offen ∧
     mindestAufschubBis ⟨2026, 8, 31⟩ = ⟨2027, 2, 28⟩ ∧
     aufschubErlaubt true .ja .nein .nein .nein = .ja ∧ aufschubErlaubt true .nein .nein .ja .nein = .ja ∧
     aufschubErlaubt false .ja .ja .ja .nein = .nein ∧ aufschubErlaubt true .ja .offen .offen .ja = .nein ∧

@@ -20,6 +20,10 @@ Zitate:
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Befund:** Die Wiederaufnahme nach einer Einstellung geht nur innerhalb der Jahresfrist; die Zeit vom 22. März bis
+30. April 2020 zählt darin nicht mit (`wiederaufnahme_zeit_beispiele`). Aufheben von Amts wegen darf nur eine Behörde
+ihren eigenen oder einen nachgeordneten Bescheid, nie ein Erkenntnis des Verwaltungsgerichts (`aufhebung52a_beispiele`).
+
 ## Rechtsprechung
 
 Abfragen am 26. Dezember 2026, je die ersten zehn Treffer: VwGH zu „VStG §52“ (18 Treffer) und „VStG §52a“ (64);
@@ -37,9 +41,8 @@ VfGH und LVwG nicht abgefragt.
 
 * Der Tag, an dem die Wiederaufnahme verfügt wird, ist die Eingabe. Die Frist des § 31 Abs 1 (ein Jahr ab Abschluss
   der Tat) rechnet `VStG.Verjaehrung.verfolgungsfristEnde` mit der Verschiebung nach § 33 Abs 2 AVG.
-* **Frühjahr 2020:** Ob die Jahresfrist eine ‚Verjährungsfrist‘ im Sinn des § 2 Abs 1 Z 3 COVID-19-VwBG ist und die Zeit
-  vom 22. März bis 30. April 2020 nicht einrechnet, ist nicht entschieden. Berührt die Frist diesen Zeitraum und liegt die
-  Wiederaufnahme nach dem rechnerischen Ende, aber höchstens 40 Tage danach, sagt das Modell `offen`.
+* **Frühjahr 2020:** Die Zeit vom 22. März bis 30. April 2020 wird in die Jahresfrist nicht eingerechnet (VwGH
+  Ra 2021/06/0030, gerechnet in `VStG.Verjaehrung.verfolgungsfristEnde`).
 
 ## Nicht modelliert
 
@@ -49,7 +52,7 @@ VfGH und LVwG nicht abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 52, 52a VStG, VwGH zur Aufhebung von Amts wegen | `wiederaufnahme_zeit_beispiele`, `kein_anspruch_auf_aufhebung`, `wiedergutmachung_beispiele`
+-- Modultabelle: §§ 52, 52a VStG, VwGH zur Aufhebung von Amts wegen | `wiederaufnahme_zeit_beispiele`, `aufhebung52a_beispiele`, `wiedergutmachung_beispiele`
 
 namespace AustrianLawLean.VStG.AbaenderungVonAmtsWegen52
 
@@ -59,35 +62,29 @@ open AustrianLawLean.VStG.Verjaehrung
 
 /-! ## Wiederaufnahme nach Einstellung (§ 52) -/
 
-/-- Erster Tag des im Frühjahr 2020 nicht eingerechneten Zeitraums. -/
-def covidVon : Tag := tagNr 2020 3 22
-
-/-- Letzter Tag dieses Zeitraums. -/
-def covidBis : Tag := tagNr 2020 4 30
-
 /-- § 52: Ist die Wiederaufnahme am Tag `tag` zulässig? Nur innerhalb der Frist des § 31 Abs 1, gerechnet ab dem Beginn
-    der Tat. `offen` bei Berührung des Frühjahrs 2020, wenn nur diese Frage entscheidet.
+    der Tat.
     @key 10005770/p52/t1 -/
 def wiederaufnahmeZeitgerecht (k : Kalender) (t : Tat) (tag : Tag) : Wertung :=
-  let ende := verfolgungsfristEnde (some k) t
-  if tag ≤ ende then .ja
-  else if decide (t.beginn.toTag ≤ covidBis) && decide (covidVon ≤ ende) && decide (tag ≤ ende + 40) then .offen
-  else .nein
+  if tag ≤ verfolgungsfristEnde (some k) t then .ja else .nein
 
 /-- Beispiele: Die Jahresfrist zur Tat vom 4. Dezember 2026 endet am Montag, dem 6. Dezember 2027 (der 4. Dezember
-    2027 ist ein Samstag): an diesem Tag noch zulässig, am 7. nicht mehr. Die Tat vom 1. Oktober 2019 (ein Jahr: 1.
-    Oktober 2020) berührt das Frühjahr 2020: bis 40 Tage danach offen, dann unzulässig. -/
+    2027 ist ein Samstag): an diesem Tag noch zulässig, am 7. nicht mehr. Die Tat vom 1. Oktober 2019 hat wegen des
+    Frühjahrs 2020 bis 10. November 2020. Bei der Tat vom 20. April 2019 führen die 40 Tage auf Samstag, den 30. Mai
+    2020; über den Pfingstmontag rückt das Ende auf den 2. Juni. -/
 theorem wiederaufnahme_zeit_beispiele :
     wiederaufnahmeZeitgerecht kalender2026 tat20261204 (tagNr 2027 12 6) = .ja ∧
     wiederaufnahmeZeitgerecht kalender2026 tat20261204 (tagNr 2027 12 7) = .nein ∧
-    wiederaufnahmeZeitgerecht kalender2026 { abgeschlossen := ⟨2019, 10, 1⟩ } (tagNr 2020 10 1) = .ja ∧
-    wiederaufnahmeZeitgerecht kalender2026 { abgeschlossen := ⟨2019, 10, 1⟩ } (tagNr 2020 10 2) = .offen ∧
-    wiederaufnahmeZeitgerecht kalender2026 { abgeschlossen := ⟨2019, 10, 1⟩ } (tagNr 2020 11 10) = .offen ∧
+    wiederaufnahmeZeitgerecht kalender2026 { abgeschlossen := ⟨2019, 10, 1⟩ } (tagNr 2020 11 10) = .ja ∧
     wiederaufnahmeZeitgerecht kalender2026 { abgeschlossen := ⟨2019, 10, 1⟩ } (tagNr 2020 11 11) = .nein ∧
     wiederaufnahmeZeitgerecht kalender2026 { abgeschlossen := ⟨2019, 3, 19⟩ } (tagNr 2020 3 20) = .nein ∧
-    wiederaufnahmeZeitgerecht kalender2026 { abgeschlossen := ⟨2019, 3, 23⟩ } (tagNr 2020 3 24) = .offen ∧
-    wiederaufnahmeZeitgerecht kalender2026 { abgeschlossen := ⟨2020, 4, 30⟩ } (tagNr 2021 5 1) = .offen ∧
-    wiederaufnahmeZeitgerecht kalender2026 { abgeschlossen := ⟨2020, 5, 1⟩ } (tagNr 2021 5 4) = .nein := by
+    wiederaufnahmeZeitgerecht kalender2026 { abgeschlossen := ⟨2019, 3, 23⟩ } (tagNr 2020 5 4) = .ja ∧
+    wiederaufnahmeZeitgerecht kalender2026 { abgeschlossen := ⟨2019, 3, 23⟩ } (tagNr 2020 5 5) = .nein ∧
+    wiederaufnahmeZeitgerecht kalender2026 { abgeschlossen := ⟨2020, 4, 30⟩ } (tagNr 2021 5 1) = .nein ∧
+    wiederaufnahmeZeitgerecht kalender2026 { abgeschlossen := ⟨2020, 5, 1⟩ } (tagNr 2021 5 3) = .ja ∧
+    wiederaufnahmeZeitgerecht kalender2026 { abgeschlossen := ⟨2020, 5, 1⟩ } (tagNr 2021 5 4) = .nein ∧
+    wiederaufnahmeZeitgerecht { freieTage := [tagNr 2020 6 1] } { abgeschlossen := ⟨2019, 4, 20⟩ } (tagNr 2020 6 2) = .ja ∧
+    wiederaufnahmeZeitgerecht { freieTage := [tagNr 2020 6 1] } { abgeschlossen := ⟨2019, 4, 20⟩ } (tagNr 2020 6 3) = .nein := by
   decide
 
 /-! ## Aufhebung und Abänderung von Amts wegen (§ 52a) -/
@@ -123,13 +120,7 @@ inductive Organ where
     kommende Oberbehörde. -/
 def aufhebungBefugt (o : Organ) : Bool := o == .erlassendeBehoerde || o == .sachlicheOberbehoerde
 
-/-- § 52a Abs 1 Satz 2 mit § 68 Abs 7 AVG: Auf die Aufhebung hat niemand ein Recht (VwGH 2012/02/0291).
-    @key 10005770/p52a/abs1/satz2 -/
-def anspruchAufAufhebung : Bool := false
-
-/-- **Satz (kein Anspruch):** Weder der Bestrafte noch sonst wer kann die Aufhebung erzwingen; auch wenn alle
-    Voraussetzungen vorliegen, bleibt sie eine Befugnis. -/
-theorem kein_anspruch_auf_aufhebung : anspruchAufAufhebung = false := rfl
+-- @nicht-modelliert 10005770/p52a/abs1/satz2: verweist auf § 68 Abs 7 AVG; auf die Aufhebung hat niemand ein Recht, ohne Voraussetzung, die ein Fall prüfen könnte (VwGH 2012/02/0291 im Kopf)
 
 /-- Beispiele: alle Ausschlüsse; feststehend schlägt offen. -/
 theorem aufhebung52a_beispiele :

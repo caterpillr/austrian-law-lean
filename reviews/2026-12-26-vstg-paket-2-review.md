@@ -165,3 +165,48 @@ Vorfassung NOR12063161: „… gilt nach Ablauf von fünf Jahren nach Fällung d
 - `site/build.py` nicht ausgeführt (nur der Diff gelesen: eine Gruppe ergänzt, keine entfernt).
 - OLG, LVwG-Volltexte, Materialien; VfGH nur die drei zitierten Entscheidungen. Fristbeginn nach Zurückziehen des Einspruchs (§ 49): eine VwGH-Suche in Entscheidungstexten ohne Treffer, offen.
 - Ra 2021/03/0328 selbst nicht gelesen; RS0038706 nicht gelesen.
+
+## Erledigung
+
+Alle Befunde am Normtext geprüft; keiner wurde zurückgewiesen.
+
+| Befund | Erledigung |
+| --- | --- |
+| K1-1 | `zahlungserleichterungGeschuldet` hat die Uneinbringlichkeit als `Wertung`; Ro 2019/04/0228 und 88/03/0255 im Kopf. |
+| K1-2 | `VStG/Verjaehrung` rechnet die Zeit vom 22. März bis 30. April 2020 in den Fristen des § 31 Abs 1 bis 3 nicht ein (`covidTage`); CORRECTIONS-Zeile, Praxisfall nachgeführt. |
+| K1-3 | `wiederaufnahmeZeitgerecht` nimmt das Ende aus `verfolgungsfristEnde` (erst zurechnen, dann verschieben); Grenze 2./3. Juni 2020. |
+| K1-4 | `zwingenderAufschub` hat die Fluchtsorge als Eingabe. |
+| K1-5 | `kostenbeitragCent` nimmt die Verfahrensart; Frage auf das Straferkenntnis gestellt, mit den 20 % der Beschwerde. |
+| K1-6 | Frage auf die Strafe gestellt; Ersatzfreiheitsstrafe unter 16 bleibt offen (keine Entscheidung gefunden), Festnahme genannt. |
+| K2-1 | Eingabe ‚bewilligt, kein Terminsverlust‘ mit Ausgang `aufgeschoben`. |
+| K2-2 | Zahlungsfristen mit Berührung des Frühjahrs 2020: `none` bzw. `offen`, wo § 1 COVID-19-VwBG entscheidet (auch `VStG/Strafverfahren`). |
+| K2-3 | `stvgAnwendbar` verlangt Gefangenenhaus oder Anstalt, sonst `none`. |
+| K2-4 | `einzustellen` heißt `einstellungsgrund`; `einstellungGeschuldet` mit `ermahnung_statt_einstellung`. |
+| K2-5 | `anspruchAufAufhebung` und sein Satz gestrichen; § 52a Abs 1 Satz 2 `@nicht-modelliert`. |
+| K2-6 | `verwendbar` und `beschwerdeGegenEinstellung` geben außerhalb ihres Wortlauts `none`; `freiheitsstrafeZulaessig` verlangt Strafdrohung und § 11 VStG als Eingaben (§ 11 ist in Paket 1 nicht gerechnet). |
+| K3-1 | `site/module.md` neu erzeugt. |
+| K3-2 | VwGH 2005/02/0203 aufgenommen; die übrigen Entscheidungen bei K1-1 und K1-2. |
+| K3-3 | `getilgt` gibt `Option Bool`: `none` vor dem 1. März 2013 und bei älterer Rechtskraft innerhalb der fünf Jahre. |
+| K3-4 | Gerechnet: `kostenEintreibbarCent`, `schriftstueckZurueckhalten`, `sacheAusfolgen`, `pflegschaftsMitteilung`; § 64 Abs 4 und 6 mit neuem Grund nicht modelliert. |
+| K3-5 | `ersatzAnteil` und `rechtswegOffenCent` geben bei unmöglichen Eingaben `none`. |
+| K3-6 | Ra 2021/03/0328 gelesen und im Kopf von `SpruchEinstellung44a`. |
+| K3-7 | `festsetzung` und `ersatzVollzugGeschuldet` ergänzt, Schlüssel umgehängt. |
+| § 60 | Drei Rechtssätze im Kopf von `Jugendliche58`. |
+| K4-1 bis K4-3 | Befunde und Fragen neu formuliert. |
+| K4-4 | Die Herkunft der 7 500 Euro aus den Materialien steht dabei. |
+| K4-5 | Der Punkt ist mit K1-2 entfallen. |
+
+### Mutation
+
+Geänderte und neue Definitionen, `tools/mutiere.py -j 1`: 250 gültige Mutanten, 236 getötet, 14 überlebt. Fünf
+vertauschen Glieder von `Wertung.und`/`Wertung.oder`; neun verschieben in der Bedingung ‚die Frist reicht bis in die
+Sperrzeit‘ die Grenze um Tage, auf die kein Fristende fällt (21. und 22. März 2020 sind Samstag und Sonntag).
+`kostenEintreibbarCent` hat keinen gültigen Mutanten (Weitergabe an `TatStrafe2.eintreibbarCent`, mit Beispielen).
+
+### Offen
+
+* Ob § 1 COVID-19-VwBG die Zahlungsfristen unterbrach, ist nicht entschieden.
+* Zitate in `VStG/Verjaehrung`: Von den sechs offline nicht gefundenen sind vier gegen den RIS-Text geprüft und stimmen.
+  Nicht nachgeprüft sind der Wortlaut aus `JWR_2021020198_20220127L06` und der Vermerk ‚GRS wie …‘ (Grenze für Abrufe
+  von Entscheidungen erreicht); der Offline-Lauf meldet weiter sechs.
+* Kein Gate, kein Vollbau, kein Webseitenbau.

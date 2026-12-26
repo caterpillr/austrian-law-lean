@@ -1,6 +1,7 @@
 import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.VwGVG.Beschwerde
 import AustrianLawLean.VStG.Verjaehrung
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Strafbemessung, Strafverfügung, Einspruch, Organstrafverfügung, Anonymverfügung (§§ 19, 47, 49, 49a, 50 VStG)
@@ -129,18 +130,21 @@ Abfrage: `ris.py judikatur "VwGVG §7" --gericht Vwgh` und `ris.py judikatur "Zu
   Rechtfertigung und Aufforderung (§ 40), Straferkenntnis und ordentliches Verfahren (§§ 44a, 45, 51),
   Vollstreckung (§ 54b), Kumulation (§ 22), Zahlungsaufforderung am Tatort nach § 50 Abs 2, Datenschutz-
   und Löschregeln der Anonymverfügung (§ 49a Abs 8), Rückzahlung bei höherem Betrag (Abs 10).
-* Frühjahr 2020: Anonymverfügungen und Organstrafverfügungen, die vor dem 22. März 2020 ausgefertigt oder übergeben
-  wurden und deren Frist in die Zeit bis 30. April 2020 reicht (ob § 1 COVID-19-VwBG sie unterbrach, ist nicht
-  beurteilt), sowie die Unterbrechung anhängiger Verfahren nach § 1 (also auch die Einspruchsfrist).
+* Frühjahr 2020: Ob § 1 COVID-19-VwBG die Zahlungsfrist einer vor dem 22. März 2020 ausgefertigten Anonymverfügung oder
+  übergebenen Organstrafverfügung unterbrach, ist nicht beurteilt: Wo es darauf ankommt, sagt das Modell `offen` oder
+  nennt kein Fristende. Die Unterbrechung anhängiger Verfahren nach § 1 (also auch die Einspruchsfrist) ist nicht
+  gerechnet.
 * Die zwei Wochen zur Zurückziehung des Einspruchs (Abs 2) sind im Modell der Eingabewert „zurückgezogen“.
 * Beschwerde gegen das Straferkenntnis im Einzelnen (siehe `VwGVG/Beschwerde.lean`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 19, 47, 49, 49a, 50 VStG | `rechtsbehelf_nach_verfahrensart`, `straferkenntnis_nie_hoeher`, `anonymverfuegung_beispiele`, `abgekuerzte_verfahren_weniger_gruende`
+-- Modultabelle: §§ 19, 47, 49, 49a, 50 VStG | `rechtsbehelf_nach_verfahrensart`, `straferkenntnis_nie_hoeher`, `anonymverfuegung_beispiele`, `fruehjahr2020_zahlungsfrist`, `abgekuerzte_verfahren_weniger_gruende`
 
 namespace AustrianLawLean.VStG.Strafverfahren
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 open AustrianLawLean.AVG.Fristen
 open AustrianLawLean.VwGVG
@@ -300,6 +304,8 @@ inductive AnonymStatus where
   | bezahlt
   /-- Nicht rechtzeitig gezahlt: gegenstandslos, die Behörde klärt den Sachverhalt und forscht nach (Abs 6). -/
   | gegenstandslos
+  /-- Offen: Es kommt darauf an, ob die Frist im Frühjahr 2020 unterbrochen wurde. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- Liegt der Tag zwischen dem 22. März und dem 30. April 2020 (§ 2 Abs 2 COVID-19-VwBG)? -/
@@ -308,18 +314,23 @@ def imFruehjahr2020 (t : Tag) : Bool := decide (tagNr 2020 3 22 ≤ t ∧ t ≤ 
 /-- § 49a Abs 6 VStG: Die Anonymverfügung wird gegenstandslos, wenn der Strafbetrag nicht binnen vier
     Wochen nach Ausfertigung gezahlt wird; die Zahlung gilt als rechtzeitig, wenn der Betrag dem
     Konto fristgerecht gutgeschrieben wird. `gutschrift` ist der Tag der Gutschrift, falls gezahlt. Für Ausfertigungen vom
-    22. März bis 30. April 2020 sechs Wochen (§ 2 Abs 2 Z 1 COVID-19-VwBG). -/
+    22. März bis 30. April 2020 sechs Wochen (§ 2 Abs 2 Z 1 COVID-19-VwBG). Wurde vorher ausgefertigt, reicht die Frist
+    in diese Zeit und liegt die Gutschrift nach ihrem Ende, aber noch innerhalb von vier Wochen ab dem 1. Mai 2020, ist
+    der Status offen. -/
 def anonymStatus (k : Kalender) (ausfertigung : Tag) (gutschrift : Option Tag) : AnonymStatus :=
   match gutschrift with
   | some g =>
     if g ≤ fristEndeWochen k ausfertigung (if imFruehjahr2020 ausfertigung then 6 else 4) then .bezahlt
+    else if ausfertigung < tagNr 2020 3 22 ∧ tagNr 2020 3 22 ≤ fristEndeWochen k ausfertigung 4 ∧
+        g ≤ fristEndeWochen k (tagNr 2020 5 1) 4 then .offen
     else .gegenstandslos
   | none => .gegenstandslos
 
 /-- § 49a Abs 7 und Abs 9 Satz 2 VStG: Die Behörde unterlässt die Verfolgung, wenn gezahlt wurde oder
     der Betrag zwar verspätet, aber vor Einleitung der Nachforschungen eingeht. -/
-def verfolgungUnterlassen (s : AnonymStatus) (verspaetetVorNachforschung : Bool) : Bool :=
-  s == .bezahlt || verspaetetVorNachforschung
+def verfolgungUnterlassen (s : AnonymStatus) (verspaetetVorNachforschung : Bool) : Wertung :=
+  if s = .bezahlt ∨ verspaetetVorNachforschung = true then .ja
+  else if s = .offen then .offen else .nein
 
 /-- Beispiele (Anonymverfügung): Ausfertigung am Freitag 4. Dezember 2026, vier Wochen enden am Freitag
     1. Jänner 2027 (Feiertag), also am Montag 4. Jänner 2027. Gutschrift am 4. Jänner: bezahlt; am
@@ -329,27 +340,47 @@ theorem anonymverfuegung_beispiele :
     anonymStatus kalender2026 (tagNr 2026 12 4) (some (tagNr 2027 1 4)) = .bezahlt ∧
     anonymStatus kalender2026 (tagNr 2026 12 4) (some (tagNr 2027 1 5)) = .gegenstandslos ∧
     anonymStatus kalender2026 (tagNr 2026 12 4) none = .gegenstandslos ∧
-    verfolgungUnterlassen .bezahlt false = true ∧
-    verfolgungUnterlassen .gegenstandslos false = false ∧
-    verfolgungUnterlassen .gegenstandslos true = true ∧
+    verfolgungUnterlassen .bezahlt false = .ja ∧
+    verfolgungUnterlassen .gegenstandslos false = .nein ∧
+    verfolgungUnterlassen .gegenstandslos true = .ja ∧
+    verfolgungUnterlassen .offen false = .offen ∧ verfolgungUnterlassen .offen true = .ja ∧
     rechtsbehelf .anonymverfuegung = .keiner := by
   decide
 
 /-! ## Organstrafverfügung: Zahlung binnen zwei Wochen (§ 50 Abs 6) -/
 
 /-- § 50 Abs 6 VStG: Letzter Tag der Zahlungsfrist von zwei Wochen; sie beginnt mit Ablauf des Tages der
-    Übergabe oder des Hinterlassens am Tatort, endet also zwei Wochen später (§ 32 Abs 2 AVG). -/
-def organZahlungsfristEnde (k : Kalender) (uebergabe : Tag) : Tag :=
-  fristEndeWochen k uebergabe (if imFruehjahr2020 uebergabe then 4 else 2)
+    Übergabe oder des Hinterlassens am Tatort, endet also zwei Wochen später (§ 32 Abs 2 AVG). Bei Übergabe vom
+    22. März bis 30. April 2020 vier Wochen (§ 2 Abs 2 Z 2 COVID-19-VwBG). `none`: vorher übergeben und die Frist reicht
+    in diese Zeit. -/
+def organZahlungsfristEnde (k : Kalender) (uebergabe : Tag) : Option Tag :=
+  if uebergabe < tagNr 2020 3 22 ∧ tagNr 2020 3 22 ≤ fristEndeWochen k uebergabe 2 then none
+  else some (fristEndeWochen k uebergabe (if imFruehjahr2020 uebergabe then 4 else 2))
 
 /-- Beispiele Frühjahr 2020, beidseitig: Ausfertigung am 30. April 2020 sechs Wochen (Zahlung am 10. Juni 2020 gilt), am
     1. Mai vier Wochen (Zahlung am 2. Juni ist zu spät); Organstrafverfügung vom 1. April: vier Wochen (29. April), vom
-    21. März und 1. Mai: zwei Wochen. -/
+    1. Mai: zwei Wochen. Wurde vor dem 22. März ausgefertigt oder übergeben und reicht die Frist in die Sperrzeit, ist
+    offen, ob sie unterbrochen war. -/
 theorem fruehjahr2020_zahlungsfrist :
     anonymStatus kalender2026 (tagNr 2020 4 30) (some (tagNr 2020 6 10)) = .bezahlt ∧
     anonymStatus kalender2026 (tagNr 2020 5 1) (some (tagNr 2020 6 2)) = .gegenstandslos ∧
-    organZahlungsfristEnde kalender2026 (tagNr 2020 4 1) = tagNr 2020 4 29 ∧
-    organZahlungsfristEnde kalender2026 (tagNr 2020 5 1) = tagNr 2020 5 15 ∧
+    organZahlungsfristEnde kalender2026 (tagNr 2020 4 1) = some (tagNr 2020 4 29) ∧
+    organZahlungsfristEnde kalender2026 (tagNr 2020 5 1) = some (tagNr 2020 5 15) ∧
+    organZahlungsfristEnde kalender2026 (tagNr 2020 3 2) = some (tagNr 2020 3 16) ∧
+    organZahlungsfristEnde kalender2026 (tagNr 2020 3 9) = none ∧
+    anonymStatus kalender2026 (tagNr 2020 3 2) (some (tagNr 2020 3 30)) = .bezahlt ∧
+    anonymStatus kalender2026 (tagNr 2020 3 2) (some (tagNr 2020 3 31)) = .offen ∧
+    anonymStatus kalender2026 (tagNr 2020 3 2) (some (tagNr 2020 5 29)) = .offen ∧
+    anonymStatus kalender2026 (tagNr 2020 3 2) (some (tagNr 2020 5 30)) = .gegenstandslos ∧
+    anonymStatus kalender2026 (tagNr 2020 3 2) none = .gegenstandslos ∧
+    anonymStatus kalender2026 (tagNr 2020 2 3) (some (tagNr 2020 3 10)) = .gegenstandslos ∧
+    organZahlungsfristEnde kalender2026 (tagNr 2020 3 21) = none ∧
+    organZahlungsfristEnde kalender2026 (tagNr 2020 3 22) = some (tagNr 2020 4 20) ∧
+    anonymStatus kalender2026 (tagNr 2020 4 30) (some (tagNr 2020 6 12)) = .gegenstandslos ∧
+    anonymStatus kalender2026 (tagNr 2020 3 21) (some (tagNr 2020 5 10)) = .offen ∧
+    anonymStatus kalender2026 (tagNr 2020 3 22) (some (tagNr 2020 5 10)) = .gegenstandslos ∧
+    anonymStatus kalender2026 (tagNr 2020 2 17) (some (tagNr 2020 3 17)) = .gegenstandslos ∧
+    anonymStatus kalender2026 (tagNr 2020 2 24) (some (tagNr 2020 3 24)) = .offen ∧
     imFruehjahr2020 (tagNr 2020 3 21) = false ∧ imFruehjahr2020 (tagNr 2020 3 22) = true := by
   decide
 
