@@ -49,7 +49,7 @@ Abfrage wie in `VersVG.Unfall`.
 
 * **Letzter Tag der Vertragsfristen:** Fällt er auf einen freien Tag, rechnet das Modell mit dem nächsten Werktag, wie sonst im Zivilrecht. Es genügt, wenn die Meldung an diesem Tag beim Versicherer ist; ob Absenden reicht, sagt der Vertrag.
 * **Verspätet wegen des Versicherers:** Hat sein Verhalten die Verspätung verursacht, gilt dasselbe wie beim fehlenden Hinweis.
-* **Schützbedürftige Kunden:** Zu RS0082292 vermerkt das RIS, dass die Berufung auf eine Ausschlussfrist ihnen gegenüber gegen Treu und Glauben verstößt. Wann jemand dazu zählt, ist nicht allgemein geklärt; das Modell gibt dann `offen`.
+* **Schutzbedürftige Kunden:** Zu RS0082292 vermerkt das RIS, dass die Berufung auf eine Ausschlussfrist ihnen gegenüber gegen Treu und Glauben verstößt. Wann jemand dazu zählt, ist nicht allgemein geklärt; das Modell gibt dann `offen`.
 * **Folgen, die vielleicht gar nicht vom Unfall kommen:** Nach 7 Ob 144/16a entscheidet darüber die Kommission, nach 7 Ob 51/09i nicht, wenn damit der ganze Versicherungsfall steht oder fällt. Das Modell trennt danach.
 * **§ 184 Abs 2:** Gemeint ist die Regel über das Bezirksgericht, heute § 64 Abs 3. Statt des Orts des Schadens zählt der Ort des Unfalls (Folgerung).
 * **Klausel über die Auswahl der Ärzte:** Das Modell prüft sie nicht. § 879 ABGB kann helfen.
