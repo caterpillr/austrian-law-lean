@@ -119,7 +119,8 @@ def entschaedigung (tag : Datum) (schaden : Bool) : Option Bool :=
   if Datum.lt tag stand then none else some schaden
 
 /-- § 39 Abs 2: Befestigen von Fanggeräten und Aufstellen von Verbotstafeln auf fremden Grundstücken, sinngemäß wie Abs 1.
-    Die eingefriedeten Grundstücke des Abs 3 sind ausgenommen (Abs 3 nennt Abs 2 mit).
+    Die eingefriedeten Grundstücke des Abs 3 sind ausgenommen (Abs 3 nennt Abs 2 mit). Annahme: Die Person gehört
+    zum Kreis des Abs 1.
     @key p39/abs2 -/
 def befestigen (tag : Datum) (ausmass : Wertung) (eingefriedet : Bool) : Option Wertung :=
   if Datum.lt tag stand then none else some (if eingefriedet then nein else ausmass)

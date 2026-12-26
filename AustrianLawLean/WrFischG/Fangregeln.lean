@@ -351,10 +351,15 @@ def mitfuehrenVerboten (tag : Datum) (befugt : Bool) (l : Lage) : Option Bool :=
       | .anderswo => false)
 
 /-- § 52 lit a: Verbot, das Mitführen oder Halten unverpackter Geräte durch nicht zur Fischerei befugte Angehörige oder
-    Angestellte auf Wasserfahrzeugen oder in solchen Anlagen zu dulden.
+    Angestellte auf Wasserfahrzeugen oder in solchen Anlagen (`dort`) zu dulden. Ob der Eingang der lit a („ohne im betreffenden
+    Fischwasser zum Fischen befugt zu sein“) auch für das Dulden gilt, ist eine Frage der Satzlesung: Für selbst Befugte
+    (`selbstBefugt`) deshalb `offen`.
     @key p52 -/
-def duldenVerboten (tag : Datum) (angehoerigeOderAngestellte unbefugt verpacktOderFracht : Bool) : Option Bool :=
-  abStand stand2014 tag (angehoerigeOderAngestellte && unbefugt && !verpacktOderFracht)
+def duldenVerboten (tag : Datum) (dort angehoerigeOderAngestellte unbefugt verpacktOderFracht selbstBefugt : Bool) :
+    Option Wertung :=
+  abStand stand2014 tag <|
+    if dort && angehoerigeOderAngestellte && unbefugt && !verpacktOderFracht then (if selbstBefugt then offen else ja)
+    else nein
 
 /-- § 52 lit c: Verbotene Geräte (§§ 49 und 51) dürfen im Bereich von Fischwässern nicht unbefugt mitgeführt werden.
     @key p52 -/
@@ -398,7 +403,7 @@ def verfall (tag : Datum) (a : Anlass) (vstgZulaessig : Bool) : Option Verfall :
     | .sonstiger => Verfall.keiner
 
 /-- § 65 Abs 3: Darf selbständig auf Verfall erkannt werden? Ja, wenn keine bestimmte Person verfolgt oder verurteilt werden
-    kann und die übrigen Voraussetzungen vorliegen (Ermessen: „kann“). Ohne Stichtag; Fassung seit 2014.
+    kann und die übrigen Voraussetzungen vorliegen (Ermessen: „kann“). Kein eigener Stichtag; Fassung seit 2014.
     @key p65/abs3 -/
 def selbstaendigerVerfall (tag : Datum) (personNichtVerfolgbar uebrigeVoraussetzungen : Bool) : Option Bool :=
   abStand stand2014 tag (personNichtVerfolgbar && uebrigeVoraussetzungen)
@@ -491,7 +496,10 @@ example : vorrichtungVerboten ⟨2026, 5, 1⟩ false 500 1000 false = some false
     selbstfangImWehrVerboten ⟨2026, 5, 1⟩ true true true true = some offen ∧
     selbstfangImWehrVerboten ⟨2026, 5, 1⟩ false true false true = some offen ∧
     selbstfangImWehrVerboten ⟨2026, 5, 1⟩ false false false false = some nein ∧
-    duldenVerboten ⟨2026, 5, 1⟩ true true false = some true ∧ duldenVerboten ⟨2026, 5, 1⟩ true true true = some false := by decide
+    duldenVerboten ⟨2026, 5, 1⟩ true true true false false = some ja ∧
+    duldenVerboten ⟨2026, 5, 1⟩ true true true false true = some offen ∧
+    duldenVerboten ⟨2026, 5, 1⟩ false true true false false = some nein ∧
+    duldenVerboten ⟨2026, 5, 1⟩ true true true true false = some nein := by decide
 
 example : mitfuehrenVerboten ⟨2026, 5, 1⟩ false (.fahrzeugOderAnlage false) = some true ∧
     mitfuehrenVerboten ⟨2026, 5, 1⟩ false (.fahrzeugOderAnlage true) = some false ∧

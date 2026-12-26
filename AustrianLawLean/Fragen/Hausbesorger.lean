@@ -155,8 +155,7 @@ theorem frage_hausbesorger_kaution :
 open HbG.Dienste in
 /-- **Frage:** Muss ich als Hausbesorger ohne besondere Vereinbarung auch die Wege zwischen den Grünflächen auf dem Grundstück bei
     Glatteis streuen? **Antwort:** Nein: Nach dem OGH (RS0062910) kann die Pflicht für Verkehrsflächen innerhalb der Liegenschaft nur
-    durch besondere Vereinbarung nach § 4 Abs 3 HbG begründet werden. Gänge und Laubengänge sind dagegen auch von Eis und Schnee zu
-    reinigen (RS0115558), Höfe wöchentlich zu kehren, und den Gehsteig schulden Sie, soweit ihn § 93 Abs 1 StVO erfasst. Das gilt für
+    durch besondere Vereinbarung nach § 4 Abs 3 HbG begründet werden. Den Gehsteig schulden Sie dagegen, soweit ihn § 93 Abs 1 StVO erfasst. Das gilt für
     Dienstverträge vor dem 1. Juli 2000. -/
 theorem frage_innenwege :
     gehsteigpflicht .winterdienstInnenwege true false = .keine ∧ gehsteigpflicht .umfang93Abs1 true false = .gesetzlich := by
@@ -164,7 +163,7 @@ theorem frage_innenwege :
 
 open HbG.Dienste in
 /-- **Frage:** Gehört die Wartung der Zentralheizung zu meinem normalen Entgelt? **Antwort:** Nein: Sie ist eine andere
-    Dienstleistung nach § 4 Abs 3 HbG (OGH RS0062947), muss vereinbart werden und ist besonders zu entlohnen. Das gilt für
+    Dienstleistung nach § 4 Abs 3 HbG (OGH RS0062947), muss ausdrücklich vereinbart werden und ist besonders zu entlohnen. Das gilt für
     Dienstverträge vor dem 1. Juli 2000. -/
 theorem frage_heizung :
     einordnung .zentralheizung = .zusatzdienst ∧ leistungspflicht .zentralheizung .keine = .nein := by decide
@@ -187,15 +186,16 @@ theorem frage_materialkosten :
 
 open HbG.Verguetung in
 /-- **Frage:** Ich wohne längst woanders und habe nie schriftlich auf die Dienstwohnung verzichtet. Ist mein Anspruch darauf weg?
-    **Antwort:** Nein: § 13 Abs 5 HbG verlangt einen schriftlichen Verzicht (für ab dem 1. Juli 1970 begründete Dienstverhältnisse so
-    gerechnet). Ein Ersatzentgelt nach Abs 6 gibt es ohne wirksamen Verzicht nicht. -/
+    **Antwort:** Nein: § 13 Abs 5 HbG verlangt einen schriftlichen Verzicht Ein Ersatzentgelt nach Abs 6 gibt es ohne wirksamen Verzicht
+    nicht. Das gilt für Dienstverträge, die vom 1. Juli 1970 bis 30. Juni 2000 geschlossen wurden (§ 31 Abs 5). -/
 theorem frage_dienstwohnung_ohne_verzicht :
     verzicht ⟨1990, 4, 1⟩ .ja false = .nein ∧ ersatzentgelt (verzicht ⟨1990, 4, 1⟩ .ja false) 19600 = .keines := by decide
 
 open HbG.Verguetung in
 /-- **Frage:** Gilt für das Sperrgeld seit Juli 2011 automatisch ein Mindestlohntarif statt der Verordnung des Landes?
     **Antwort:** Nein: Die Verordnung bleibt, bis eine Änderung des Mindestlohntarifs das Sperrgeld regelt; diese darf frühestens am
-    1. Jänner 2012 in Kraft treten (§ 31 Abs 7 und 8 HbG). Ob es inzwischen eine gibt, hat das Modell nicht geprüft. -/
+    1. Jänner 2012 in Kraft treten (§ 31 Abs 7 und 8 HbG). Ob es inzwischen eine gibt, hat das Modell nicht geprüft. Dass das
+    Sperrgeld für sich abgelöst wird, ist eine Lesart. Das gilt für Dienstverträge vor dem 1. Juli 2000. -/
 theorem frage_sperrgeld_quelle :
     festsetzung ⟨2026, 12, 26⟩ none = some .verordnungLandeshauptmann ∧
     festsetzung ⟨2026, 12, 26⟩ (some ⟨2012, 1, 1⟩) = some .mindestlohntarif := by decide

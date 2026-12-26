@@ -40,8 +40,8 @@ Treffer, VfGH zwei, LVwG fünf. Nur LVwG-AV-555/001-2015 führt das Wiener Fisch
 ## Befunde
 
 * **Begleitung ersetzt die Lizenz, nicht die Karte (`begleitung_ohne_lizenz`):** Wer mit dem Ausübungsberechtigten oder dessen
-  Aufseher fischt, braucht keine Lizenz; die Fischerkarte oder Gastkarte bleibt nötig (anders nur
-  bei Assistenz nach § 27a).
+  Aufseher fischt, braucht keine Lizenz; die Fischerkarte oder Gastkarte bleibt nötig (anders
+  bei Assistenz nach § 27a und bei Unmündigen).
 
 ## Nicht modelliert
 
@@ -101,7 +101,8 @@ def entziehen (tag : Datum) (grundBeiAusstellung beiAusstellungBekannt grundSpae
 
 /-! ## Lizenz (§ 55) -/
 
-/-- Wer fischt. -/
+/-- Wer fischt. Annahme: Die Person ist nicht selbst Fischereiausübungsberechtigte (sie braucht für ihr eigenes Fischwasser
+    keine Erlaubnis nach § 55). -/
 structure Fischer where
   /-- In Gesellschaft des Fischereiausübungsberechtigten oder seines Fischereiaufsehers. -/
   inGesellschaft : Bool
@@ -131,7 +132,8 @@ example : assistenzZulaessig ⟨2018, 4, 14⟩ 0 = some true ∧ assistenzZulaes
     @key p55/abs1 -/
 def lizenzNoetig (tag : Datum) (f : Fischer) : Option Wertung :=
   if Datum.lt tag stand2014 then none
-  else some (if f.inGesellschaft || f.unmuendigGestattet then nein else if f.assistiert27a then offen else ja)
+  else some (if f.inGesellschaft || f.unmuendigGestattet then nein
+    else if f.assistiert27a && !Datum.lt tag stand27a then offen else ja)
 
 /-- § 55 Abs 1 mit § 27a Abs 1: Sind die Ausweise vorhanden? Bei Unmündigen ohne eigene Lizenz ist die Vermerkpflicht Teil
     davon (Lesart: die Berechtigung besteht nach § 27 Abs 2, der Vermerk ist Ordnungspflicht, deshalb offen ohne Vermerk).
@@ -147,10 +149,11 @@ def ausweise (tag : Datum) (f : Fischer) : Option Wertung :=
     else if f.inGesellschaft then ofBool f.karte
     else ofBool (f.karte && f.lizenz)
 
-/-- § 55 Abs 3: Ist die Ausstellung einer weiteren Lizenz zulässig? `hoechstzahl`: vom Magistrat festgesetzt, `none`, wenn keine
-    festgesetzt ist.
+/-- § 55 Abs 3: Wahrt eine weitere Lizenz die Höchstzahl? `hoechstzahl`: vom Magistrat festgesetzt, `none`, wenn keine
+    festgesetzt ist. Die übrigen Voraussetzungen der Ausstellung (§ 27 Abs 4: Fischerkarte oder Gastkarte) prüft die Funktion
+    nicht.
     @key p55/abs3 -/
-def weitereLizenz (tag : Datum) (ausgestellt : Nat) (hoechstzahl : Option Nat) : Option Bool :=
+def hoechstzahlGewahrt (tag : Datum) (ausgestellt : Nat) (hoechstzahl : Option Nat) : Option Bool :=
   if Datum.lt tag stand2014 then none
   else some (match hoechstzahl with | some h => decide (ausgestellt < h) | none => true)
 
@@ -189,7 +192,8 @@ def schonzeitFangWegenKrankheit (tag : Datum) (bedrohlich angeordnet : Bool) : O
 
 /-! ## Sätze und Beispiele -/
 
-/-- **Satz (§ 55 Abs 1):** In Gesellschaft ist keine Lizenz nötig, die Karte bleibt nötig (ohne Assistenz nach § 27a). -/
+/-- **Satz (§ 55 Abs 1):** In Gesellschaft ist keine Lizenz nötig, die Karte bleibt nötig (anders bei Assistenz nach § 27a und bei
+    Unmündigen, § 27 Abs 2 und 3, § 30 lit a). -/
 theorem begleitung_ohne_lizenz (tag : Datum) (h : Datum.lt tag stand2014 = false) (l v : Bool) :
     lizenzNoetig tag ⟨true, false, true, l, false, v⟩ = some nein ∧
     ausweise tag ⟨true, false, false, l, false, v⟩ = some nein := by
@@ -222,8 +226,8 @@ example : wiederantritt ⟨2026, 5, 10⟩ ⟨2026, 7, 9⟩ = some nein ∧ wiede
 example : entziehen ⟨2026, 5, 1⟩ true false false = some true ∧ entziehen ⟨2026, 5, 1⟩ false false true = some true ∧
     entziehen ⟨2026, 5, 1⟩ false false false = some false ∧ entziehen ⟨2026, 5, 1⟩ true true false = none := by decide
 
-example : weitereLizenz ⟨2026, 5, 1⟩ 9 (some 10) = some true ∧ weitereLizenz ⟨2026, 5, 1⟩ 10 (some 10) = some false ∧
-    weitereLizenz ⟨2026, 5, 1⟩ 100 none = some true ∧ aussetzenErlaubt ⟨2026, 5, 1⟩ false false = some false ∧
+example : hoechstzahlGewahrt ⟨2026, 5, 1⟩ 9 (some 10) = some true ∧ hoechstzahlGewahrt ⟨2026, 5, 1⟩ 10 (some 10) = some false ∧
+    hoechstzahlGewahrt ⟨2026, 5, 1⟩ 100 none = some true ∧ aussetzenErlaubt ⟨2026, 5, 1⟩ false false = some false ∧
     aussetzenErlaubt ⟨2026, 5, 1⟩ false true = some true ∧ aussetzenErlaubt ⟨2026, 5, 1⟩ true false = none ∧
     bewilligungZulaessig ⟨2026, 5, 1⟩ ja ja ja = some ja ∧ bewilligungZulaessig ⟨2026, 5, 1⟩ ja ja offen = some offen ∧
     bewilligungZulaessig ⟨2026, 5, 1⟩ nein ja ja = some nein := by decide

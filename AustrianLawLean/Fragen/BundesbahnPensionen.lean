@@ -4,7 +4,7 @@ import AustrianLawLean.BBPG.Ruhegenuss
 # Fragen: Ruhegenuss der Bundesbahnbeamten
 
 Beispielfragen an das Modul `AustrianLawLean.BBPG.Ruhegenuss`. Sie gelten für Beamte im Sinne des § 1 Abs 1 BB-PG, ohne
-zugerechnete Zeiten (§ 9), ohne Fall des § 10 und ohne Dienstunfähigkeit oder Dienstunfall nach § 3a Abs 3 oder 4. Die Prozentsätze sind das
+zugerechnete Zeiten (§ 9), ohne angerechnete Vordienstzeiten (§ 6 Abs 1 lit b), ohne Fall des § 10 und ohne Dienstunfähigkeit oder Dienstunfall nach § 3a Abs 3 oder 4. Die Prozentsätze sind das
 Ausmaß, nicht der Betrag in Euro; Vergleichsberechnungen (§§ 53b bis 53d, § 64 Abs 2 und 3) können den Betrag erhöhen.
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -26,7 +26,7 @@ open AustrianLawLean.BBPG.Ruhegenuss in
 /-- **Frage:** Ich bin im Dezember 1960 geboren, war seit 1989 und auch am 31. Dezember 2004 im Dienst. Bekomme ich den
     Ruhebezug nach dem Bundesbahn-Pensionsgesetz in voller Höhe?
     **Antwort:** Nein. Nach § 66 Abs 2 gebührt er nur zu dem Prozentsatz, der sich aus der Dienstzeit bis Ende 2004
-    ergibt, hier 49,73 Prozent. Für den Rest auf 100 Prozent gibt es eine Pension nach dem APG (§ 66 Abs 3). -/
+    ergibt, hier 49,73 Prozent. Für den Rest auf 100 Prozent gibt es eine Pension nach dem Allgemeinen Pensionsgesetz, APG (§ 66 Abs 3). -/
 theorem frage_parallelrechnung :
     anteil66 ⟨2026, 1, 1⟩ ⟨1960, 12, 10⟩ true 180 12 = .prozent 49730 := by decide
 
@@ -39,20 +39,22 @@ theorem frage_angebrochenes_jahr :
     ruhegenuss ⟨2026, 12, 1⟩ ⟨1961, 11, 10⟩ false ⟨180, 275⟩ = .offen 76660 76770 := by decide
 
 open AustrianLawLean.BBPG.Ruhegenuss in
-/-- **Frage:** Ich habe 23 Jahre vor 2004 und 22 Jahre danach. Ist der Höchstsatz von 83 Prozent erreicht?
+/-- **Frage:** Ich bin 1962 geboren und habe 23 Jahre vor 2004 und 22 Jahre danach. Ist der Höchstsatz von 83 Prozent erreicht?
     **Antwort:** Ja. § 8 Abs 2 deckelt bei 83 Prozent, und die 45 Jahre ergäben mehr. -/
 theorem frage_hoechstsatz : ruhegenuss ⟨2026, 9, 1⟩ ⟨1962, 5, 5⟩ false ⟨276, 264⟩ = .prozent 83000 := by decide
 
 open AustrianLawLean.BBPG.Ruhegenuss in
-/-- **Frage:** Ich bin 1964 geboren und werde wegen Dienstunfähigkeit in den Ruhestand versetzt, 43 Monate vor dem
+/-- **Frage:** Ich bin 1964 geboren und werde wegen Dienstunfähigkeit (nicht durch Krankheit oder Dienstunfall nach § 3a
+    Abs 3 oder 4) in den Ruhestand versetzt, 43 Monate vor dem
     frühesten Zeitpunkt nach § 2 Abs 1 Z 1 oder 3. Wird mein Ruhebezug um mehr als 15 Prozent gekürzt?
     **Antwort:** Nein. 0,35 Prozent je Monat ergäben 15,05 Prozent, § 5 Abs 2 deckelt bei 15 Prozent. -/
 theorem frage_43_monate :
     kuerzung ⟨2026, 9, 1⟩ ⟨1964, 5, 5⟩ .allgemein 43 = .prozent 15000 := by decide
 
 open AustrianLawLean.BBPG.Ruhegenuss in
-/-- **Frage:** Ich gehe nach § 2b vorzeitig auf Antrag, 29 Monate vor dem frühesten Zeitpunkt. Wird mehr als 15 Prozent
-    gekürzt?
+/-- **Frage:** Ich bin im Mai 1964 geboren, habe zwei Kinder und gehe nach § 2b vorzeitig auf Antrag; Zeiten der
+    Kindererziehung verkürzen die nötige Dienstzeit (§ 2b Abs 3). Bis zum frühesten Zeitpunkt nach § 2 fehlen 29 Monate.
+    Wird mehr als 15 Prozent gekürzt?
     **Antwort:** Offen. § 5 Abs 3 nennt für § 2b nur 0,525 Prozent je Monat (hier 15,225 Prozent). Ob der Deckel des
     § 5 Abs 2 mitgilt, sagt der Text nicht. -/
 theorem frage_vorzeitig_29_monate :
@@ -61,7 +63,7 @@ theorem frage_vorzeitig_29_monate :
 open AustrianLawLean.BBPG.Ruhegenuss in
 /-- **Frage:** Ich wurde 1976 geboren. Richtet sich meine Pensionshöhe unmittelbar nach § 8 BB-PG?
     **Antwort:** Nein. Nach § 1 Abs 12 gelten für nach dem 31. Dezember 1975 Geborene ASVG und APG. Mittelbar wirkt § 8
-    aber über die Kontoerstgutschrift zum 1. Jänner 2014 (§ 72 Abs 2); das Modell rechnet sie nicht. -/
+    aber über die Kontoerstgutschrift, die Startgutschrift am Pensionskonto, zum 1. Jänner 2014 (§ 72 Abs 2); das Modell rechnet sie nicht. -/
 theorem frage_jahrgang_1976 :
     apgJahrgang ⟨1976, 3, 1⟩ = true ∧ ruhegenuss ⟨2026, 9, 1⟩ ⟨1976, 3, 1⟩ false ⟨0, 270⟩ = .nichtGeregelt := by decide
 

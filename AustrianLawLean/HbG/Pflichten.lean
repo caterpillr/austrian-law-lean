@@ -102,7 +102,7 @@ Unterschied (nur für den Entgeltanspruch für schon erbrachte Dienste).
 ## Geltungsbeginn
 
 Nur Dienstverhältnisse, die vor dem 1. Juli 2000 abgeschlossen wurden (§ 31 Abs 5, `HbG.Geltung`); das Gesetz trat am 1. Juli 1970
-in Kraft (§ 31 Abs 1). Die hier zitierten Paragraphen haben im RIS nur eine Fassung; Eine frühere Fassung führt das RIS nicht. Die Funktionen führen keinen Stichtag. Die Mindestausstattung der Dienstwohnung hängt nach § 30 vom Tag der Baubewilligung ab (`mindestausstattung`).
+in Kraft (§ 31 Abs 1). Die hier zitierten Paragraphen haben im RIS nur eine Fassung. Die Funktionen führen keinen Stichtag. Die Mindestausstattung der Dienstwohnung hängt nach § 30 vom Tag der Baubewilligung ab (`mindestausstattung`).
 
 ## Befunde
 

@@ -98,7 +98,7 @@ Beitragsgrundlage nach dem ASVG und nicht für die Lohnsteuer; `material_kein_en
 Nur Dienstverhältnisse, die vor dem 1. Juli 2000 abgeschlossen wurden (§ 31 Abs 5, `HbG.Geltung`); das Gesetz gilt seit 1. Juli
 1970 (§ 31 Abs 1). Die §§ 7, 8, 10, 11 und 12 sind am 1. Juli 2011 geändert worden: Davor setzte der Landeshauptmann durch
 Verordnung fest (`festsetzung`). Die Verordnungen bleiben, bis eine Änderung des Mindestlohntarifs sie ablöst, frühestens ab
-1. Jänner 2012 (§ 31 Abs 7 und 8); `festsetzung`, `massstab` und `sperrgeld` führen einen Stichtag. § 13 führt das RIS in einer
+1. Jänner 2012 (§ 31 Abs 7 und 8; dass jeder Gegenstand für sich abgelöst wird, ist Lesart); `festsetzung`, `massstab` und `sperrgeld` führen einen Stichtag. § 13 führt das RIS in einer
 Fassung seit 1. Juli 1970; `verzicht` gibt für davor begründete Dienstverhältnisse (§ 30 Abs 1) `offen`, weil Abs 5 auf den
 Zeitpunkt der Begründung abstellt.
 
@@ -109,7 +109,7 @@ Zeitpunkt der Begründung abstellt.
 * **Materialkostenersatz ist kein Entgelt** (`material_kein_entgelt`): Er erhöht die monatliche Auszahlung, aber nicht die
   Entgeltsumme, an die etwa Urlaubszuschuss und Weihnachtsremuneration anknüpfen.
 * **Ohne schriftlichen Verzicht bleibt die Dienstwohnung** (`kein_verzicht_ohne_schrift`): Wohnt der Hausbesorger anderswo, ändert
-  das nichts, solange er nicht schriftlich verzichtet hat (für ab dem 1. Juli 1970 begründete Verhältnisse).
+  das nichts, solange er nicht schriftlich verzichtet hat (für vom 1. Juli 1970 bis 30. Juni 2000 begründete Verhältnisse).
 * **Eine Vereinbarung verdrängt Verordnung oder Tarif nicht nach unten** (`massstab_untergrenze`): Die Rechte aus §§ 7, 8 und 10
   sind nach § 28 zwingend. Bei Zusatzdiensten sagt § 12 nicht, ob Vereinbarung oder Tarif vorgeht.
 
@@ -453,20 +453,21 @@ theorem instandhaltung_beispiele :
 /-- § 13 Abs 5: Ist der Verzicht auf die Dienstwohnung wirksam? `begruendet`: Tag der Begründung des Dienstverhältnisses;
     `entsprechendeWohnung`: in diesem Zeitpunkt stand eine der sonst zustehenden Dienstwohnung entsprechende Wohnung zur Verfügung
     (Wertung); `schriftlich`: schriftlich erklärt. Vor dem 1. Juli 1970 begründete Verhältnisse: `offen` (§ 30 Abs 1 wendet das Gesetz
-    auf sie an, Abs 5 stellt aber auf den Zeitpunkt der Begründung ab). Danach ohne Schrift nie. -/
+    auf sie an, Abs 5 stellt aber auf den Zeitpunkt der Begründung ab). Nach dem 30. Juni 2000 begründete Verhältnisse: `offen`,
+    das HbG ist auf sie nicht anzuwenden (§ 31 Abs 5) und sagt dazu nichts. Dazwischen ohne Schrift nie. -/
 def verzicht (begruendet : Datum) (entsprechendeWohnung : Wertung) (schriftlich : Bool) : Wertung :=
-  if Datum.lt begruendet ⟨1970, 7, 1⟩ then .offen
+  if Datum.lt begruendet ⟨1970, 7, 1⟩ || !Datum.lt begruendet ⟨2000, 7, 1⟩ then .offen
   else if !schriftlich then .nein
   else entsprechendeWohnung
 
-/-- **Satz (Schriftform):** Für ab dem 1. Juli 1970 begründete Verhältnisse gibt es ohne schriftliche Erklärung keinen wirksamen Verzicht,
+/-- **Satz (Schriftform):** Für vom 1. Juli 1970 bis 30. Juni 2000 begründete Verhältnisse gibt es ohne schriftliche Erklärung keinen wirksamen Verzicht,
     auch wenn der Hausbesorger eine passende Wohnung hat (§ 13 Abs 5; zur Folge für den Kündigungsschutz RS0063068). -/
-theorem kein_verzicht_ohne_schrift (d : Datum) (w : Wertung) (h : Datum.lt d ⟨1970, 7, 1⟩ = false) :
-    verzicht d w false = .nein := by
+theorem kein_verzicht_ohne_schrift (d : Datum) (w : Wertung) (h : Datum.lt d ⟨1970, 7, 1⟩ = false)
+    (h2 : Datum.lt d ⟨2000, 7, 1⟩ = true) : verzicht d w false = .nein := by
   unfold verzicht
-  simp [h]
+  simp [h, h2]
 
-example : verzicht ⟨1990, 4, 1⟩ .ja false = .nein := kein_verzicht_ohne_schrift _ _ (by decide)
+example : verzicht ⟨1990, 4, 1⟩ .ja false = .nein := kein_verzicht_ohne_schrift _ _ (by decide) (by decide)
 
 set_option maxRecDepth 20000 in
 /-- **Beispiele (§ 13 Abs 5):** Mit Schrift und passender Wohnung wirksam; ohne passende Wohnung nicht; vor dem 1. Juli 1970
@@ -474,7 +475,9 @@ set_option maxRecDepth 20000 in
 theorem verzicht_beispiele :
     verzicht ⟨1990, 4, 1⟩ .ja true = .ja ∧ verzicht ⟨1990, 4, 1⟩ .nein true = .nein ∧
     verzicht ⟨1990, 4, 1⟩ .offen true = .offen ∧ verzicht ⟨1970, 6, 30⟩ .ja true = .offen ∧
-    verzicht ⟨1970, 7, 1⟩ .ja true = .ja ∧ verzicht ⟨1970, 6, 30⟩ .ja false = .offen := by decide
+    verzicht ⟨1970, 7, 1⟩ .ja true = .ja ∧ verzicht ⟨1970, 6, 30⟩ .ja false = .offen ∧
+    verzicht ⟨2000, 6, 30⟩ .ja true = .ja ∧ verzicht ⟨2000, 7, 1⟩ .ja true = .offen ∧
+    verzicht ⟨2000, 7, 1⟩ .nein false = .offen := by decide
 
 /-- Anspruch nach § 13 Abs 6. -/
 inductive Ersatzentgelt where

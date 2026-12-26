@@ -31,14 +31,14 @@ theorem frage_untermass :
     verbleib ⟨2026, 5, 1⟩ ⟨false, false, false, false, ja, false⟩ = some .nichtZuruecksetzen := by decide
 
 open AustrianLawLean.WrFischG.Lizenz in
-/-- **Frage:** Sie haben eine Fischerkarte und fischen mit der Pächterin des Reviers gemeinsam. Brauchen Sie eine Lizenz?
+/-- **Frage:** Sie haben eine Fischerkarte und fischen in Wien mit der Pächterin des Reviers gemeinsam. Brauchen Sie eine Lizenz?
 **Antwort:** Nein. Alleine bräuchten Sie neben der Karte eine auf Ihren Namen lautende schriftliche Lizenz. -/
 theorem frage_lizenz :
     lizenzNoetig ⟨2026, 5, 1⟩ ⟨true, false, true, false, false, false⟩ = some nein ∧
     lizenzNoetig ⟨2026, 5, 1⟩ ⟨false, false, true, false, false, false⟩ = some ja := by decide
 
 open AustrianLawLean.WrFischG.Lizenz in
-/-- **Frage:** Sie sind am 10. Mai 2026 bei der Fischereiprüfung durchgefallen. Dürfen Sie am 10. Juli 2026 wieder antreten?
+/-- **Frage:** Sie sind am 10. Mai 2026 bei der Wiener Fischereiprüfung durchgefallen. Dürfen Sie am 10. Juli 2026 wieder antreten?
 **Antwort:** Offen. Sicher ist der Wiederantritt erst ab dem 11. Juli. -/
 theorem frage_wiederantritt :
     wiederantritt ⟨2026, 5, 10⟩ ⟨2026, 7, 10⟩ = some offen ∧ wiederantritt ⟨2026, 5, 10⟩ ⟨2026, 7, 11⟩ = some ja := by
@@ -47,10 +47,10 @@ theorem frage_wiederantritt :
 open AustrianLawLean.WrFischG.Ausschuss in
 /-- **Frage:** Ihr Pachtrevier ist 2 400 m² groß, und Sie haben in Wien kein anderes Revier oder Fischwasser. Haben Sie eine Stimme bei der Wahl des Fischereiausschusses?
 **Antwort:** Nein. Eine Stimme gibt es je volle 2 500 m². -/
-theorem frage_stimme : stimmen ⟨2026, 5, 1⟩ true 2400 = some 0 := by decide
+theorem frage_stimme : stimmen ⟨2026, 5, 1⟩ true true 2400 = some 0 := by decide
 
 open AustrianLawLean.WrFischG.Nachbarn in
-/-- **Frage:** Gibt das Fischereigesetz einer Lizenznehmerin das Recht, mit dem Auto über eine fremde Uferwiese zum Angelplatz zu
+/-- **Frage:** Gibt das Wiener Fischereigesetz einer Lizenznehmerin das Recht, mit dem Auto über eine fremde Uferwiese zum Angelplatz zu
 fahren?
 **Antwort:** Nein. Zum Fischen gibt es nur das Recht zu gehen; gefahren werden darf nur zum Einbringen des Besatzes und zum
 Abfischen. Eine Erlaubnis des Eigentümers bleibt möglich. -/
@@ -58,7 +58,7 @@ theorem frage_auto_ans_ufer :
     zugangsrecht ⟨2026, 5, 1⟩ { muster with befahren := true, geeigneterWeg := true } = some nein := by decide
 
 open AustrianLawLean.WrFischG.Nachbarn in
-/-- **Frage:** Nach einem Hochwasser liegen Fische auf Ihrem Grund. Dürfen Sie sie behalten?
+/-- **Frage:** Nach einem Hochwasser in Wien liegen Fische auf Ihrem Grund. Dürfen Sie sie behalten?
 **Antwort:** Ja, nach dem Ende der Überflutung, soweit Schonzeit, Mindestmaß und Artenschutz (§§ 45, 46) nichts anderes
 verlangen. Vorher gibt diese Bestimmung kein Recht dazu. -/
 theorem frage_hochwasser :
@@ -66,7 +66,7 @@ theorem frage_hochwasser :
   decide
 
 open AustrianLawLean.WrFischG.Befugnisse in
-/-- **Frage:** Der Fischereiaufseher ertappt Sie bei einer Übertretung der Schonzeit in Ihrem eigenen Revier. Darf er Sie
+/-- **Frage:** Der Fischereiaufseher ertappt Sie in Wien bei einer Übertretung der Schonzeit in Ihrem eigenen Revier. Darf er Sie
 festnehmen?
 **Antwort:** Nein. Festnehmen darf er nur bei einem Eingriff in ein fremdes Fischereirecht; anhalten darf er Sie. -/
 theorem frage_festnahme :

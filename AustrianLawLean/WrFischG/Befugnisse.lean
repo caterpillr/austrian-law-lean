@@ -191,7 +191,8 @@ inductive Beschlagnahme where
   | keine
   deriving DecidableEq, Repr
 
-/-- § 58 Abs 2 lit e und f: Beschlagnahme. `rechtfertigung`: ein glaubwürdiger Grund für die Mitnahme wird dargetan.
+/-- § 58 Abs 2 lit e und f: Beschlagnahme. `frischeTat` und `verdaechtig` beziehen sich auf eine Handlung, die nach diesem
+    Gesetz oder einer darauf gegründeten Verordnung strafbar ist. `rechtfertigung`: ein glaubwürdiger Grund für die Mitnahme wird dargetan.
     @key p58/abs2/lite
     @key p58/abs2/litf -/
 def beschlagnahme (tag : Datum) (imAufsichtsgebiet frischeTat verdaechtig anschein rechtfertigung : Bool) :
@@ -241,7 +242,8 @@ def teilnahmeRechtzeitig (kundmachung tag : Datum) : Option Bool :=
   else some (decide (tag.toTag ≤ (fristendeAvg33 (kundmachung.plusTage 14)).toTag))
 
 /-- § 61 Abs 8 Satz 2: Hat die Organisation eine Teilnahmeerklärung abgegeben, so sind erstmals in der Beschwerde vorgebrachte
-    Einwendungen nur dann unzulässig, wenn das erstmalige Vorbringen missbräuchlich oder unredlich ist. Ohne Erklärung sagt
+    Einwendungen nicht zulässig, wenn das erstmalige Vorbringen missbräuchlich oder unredlich ist; dass sie sonst zulässig
+    sind, ist Lesart (Gegenschluss). Ohne Erklärung sagt
     der Satz nichts (`none`).
     @key p61/abs8/satz2 -/
 def neueEinwendungZulaessig (tag : Datum) (teilnahmeErklaert : Bool) (missbraeuchlich unredlich : Wertung) :

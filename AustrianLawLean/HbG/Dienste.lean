@@ -115,7 +115,7 @@ seit 1970 aus.
 
 * Ob Umstände eine Anzeige nach § 3 erfordern (Schadensmöglichkeit) oder die Pflicht zu Umsicht, Sorgfalt und Redlichkeit verletzt
   ist: Wertungen; die Folgen (§ 18 Abs 6 lit c, `HbG.Beendigung`).
-* Der Inhalt des § 93 StVO selbst (`StVO`), die Sperrzeit, die Pflicht zum Öffnen bei Rufanlage (`HbG.Pflichten.toroeffnenPflicht`).
+* Der Inhalt des § 93 StVO selbst (`StVO`), die Sperrzeit.
 * Der Inhalt der erforderlichen Anwesenheit (§ 4 Abs 4) und wie das Arbeitsausmaß ermittelt wird (Abs 5): Eingabe.
 * Die Folge eines Arbeitsausmaßes über der Grenze (das Gesetz nennt keine).
 
@@ -175,11 +175,13 @@ inductive Pflichtgrund where
 
 /-- § 4 Abs 1 Z 1 lit e in der Auslegung des OGH (RS0062905, RS0062910, RS0062995): Gehsteig im Umfang des § 93 Abs 1 StVO kraft
     Gesetzes (`eigentuemerPflichtig`: der Umfang trifft den Eigentümer nach den bestehenden Vorschriften, „soweit dies in Erfüllung
-    … erforderlich ist“); alles darüber hinaus nur mit Vereinbarung. -/
-def gehsteigpflicht (a : Gehsteigarbeit) (eigentuemerPflichtig vereinbart : Bool) : Pflichtgrund :=
+    … erforderlich ist“); alles darüber hinaus nur mit ausdrücklicher
+    Vereinbarung (§ 4 Abs 3). `pflicht93Abs2` meint Arbeiten, die keine Fachkräfte verlangen; sonst siehe
+    `leistungspflicht .dachlawineFachkraefte`. -/
+def gehsteigpflicht (a : Gehsteigarbeit) (eigentuemerPflichtig ausdruecklichVereinbart : Bool) : Pflichtgrund :=
   match a with
-  | .umfang93Abs1 => if eigentuemerPflichtig then .gesetzlich else if vereinbart then .nurVereinbarung else .keine
-  | .pflicht93Abs2 | .winterdienstInnenwege => if vereinbart then .nurVereinbarung else .keine
+  | .umfang93Abs1 => if eigentuemerPflichtig then .gesetzlich else if ausdruecklichVereinbart then .nurVereinbarung else .keine
+  | .pflicht93Abs2 | .winterdienstInnenwege => if ausdruecklichVereinbart then .nurVereinbarung else .keine
 
 /-- **Satz (Grenze der gesetzlichen Pflicht):** Kraft Gesetzes besteht die Pflicht genau für Arbeiten im Umfang des § 93 Abs 1
     StVO, die den Eigentümer treffen; eine Vereinbarung schafft sie nicht. -/
@@ -198,7 +200,7 @@ theorem gehsteig_grenzen :
 
 /-! ## Reinigungsmangel (§ 4 Abs 1 Z 1 lit a, RS0062902) -/
 
-/-- RS0062902 mit § 4 Abs 1 Z 1: Liegt im Kündigungs- oder Entlassungsstreit ein Mangel der Reinigung vor?
+/-- RS0062902 mit § 4 Abs 1 Z 1 lit a (für lit b bis d nur Analogie): Liegt im Kündigungs- oder Entlassungsstreit ein Mangel der Reinigung vor?
     `ausUeblicherBenuetzung`: Der Schmutz stammt aus der regelmäßigen und üblichen Benützung (sonst erfasst ihn die Z 1 nicht);
     `schmutzEntfernt`: er wird zweckentsprechend entfernt. Die Takte der lit a sind nach dem Rechtssatz kein Maßstab. Ob der Mangel
     die Schwelle „gröblich“ erreicht, sagt die Funktion nicht. -/
@@ -230,12 +232,13 @@ inductive Wartungsarbeit where
   | wartungWasserleitung
   | haustorZurSperrzeit
   | haustorAufVerlangen
+  /-- Ein für das Haus notwendiger Dienstgang. -/
   | dienstgang
   deriving DecidableEq, Repr
 
 /-- § 4 Abs 1 Z 2: Schuldet der Hausbesorger die Arbeit? Die Schranke „ohne besondere fachliche Kenntnisse und ohne besondere
     Gefahr“ steht nur bei der Beleuchtung (Satzbau). Das Haustor auf Verlangen: nur wenn verlangt (`verlangt`) und kein Ersatz nach
-    Abs 2 besteht (`oeffnungGesichert`). Ob „auf Verlangen“ auch die Dienstgänge erfasst, lässt der Satzbau offen: ohne Verlangen
+    Abs 2 besteht (`oeffnungGesichert`). `dienstgang` meint nur die für das Haus notwendigen. Ob „auf Verlangen“ auch die Dienstgänge erfasst, lässt der Satzbau offen: ohne Verlangen
     `offen`. -/
 def wartungspflicht (a : Wartungsarbeit) (ohneFachkenntnisseUndGefahr : Wertung) (oeffnungGesichert verlangt : Bool) : Wertung :=
   match a with

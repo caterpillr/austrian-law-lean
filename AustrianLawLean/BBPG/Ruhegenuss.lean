@@ -7,7 +7,8 @@ import AustrianLawLean.Grundlagen.Rundung
 Gesetzesnummer `20001457` (BGBl. I Nr. 86/2001, zuletzt geändert durch BGBl. I Nr. 62/2026), Fassung vom 26. Dezember 2026,
 RIS, CC BY 4.0. Dokumentnummern (NOR): § 1 `NOR40220091`, § 3a `NOR40020885` (ab 2003-01-01), § 5 `NOR40185830`
 (ab 2016-07-31), § 6 `NOR40020565` (ab 2000-10-01), § 8 `NOR40043229` (ab 2004-01-01), § 64 `NOR40058621`,
-§ 66 `NOR40239109`. Modelliert: §§ 1 Abs 12, 3a Abs 1, 5 Abs 2, 3 und 5, 6 Abs 2, 8, 64 Abs 1 und 66 Abs 1 und 2.
+§ 66 `NOR40239109`. Modelliert: §§ 1 Abs 12, 2a Abs 5, 3a Abs 1, 5 Abs 2, 3 und 5, 6 Abs 2,
+8, 64 Abs 1 und 66 Abs 1 und 2.
 
 ## Wen das Gesetz erfasst
 
@@ -62,18 +63,20 @@ Zum Monatssatz des § 8 Abs 1 neben § 6 Abs 2 und zur Aufteilung eines angebroc
 
 ## Befunde
 
-* **Für Versetzungen heute zählt meist § 64 Abs 1.** Zeiten vor 2004 behalten 1,7 % je Jahr ab dem elften und 2,2 % im
-  35. Jahr. Bei gleicher Zahl von Jahren und Monaten verringert mehr Zeit vor 2004 das Ausmaß nie (`mehr_altzeit_nie_weniger`). 35 Jahre nur nach altem Recht
+* **Für die erfassten Jahrgänge mit Zeiten vor 2004 gilt § 64 Abs 1.** Zeiten vor 2004 behalten 1,7 % je Jahr ab dem elften und 2,2 % im
+  35. Jahr. Bei gleichen vollen Jahren und Restmonaten in `prozent` verringern mehr volle Jahre vor 2004 das Ausmaß nie (`mehr_altzeit_nie_weniger`). 35 Jahre nur nach altem Recht
   ergeben genau 83 % (`altrecht_35_jahre`).
 * **Für die Jahrgänge 1955 bis 1975 ist das nur ein Teil der Pension** (§ 66): Wer am 31. Dezember 2004 im Dienststand
   war, erhält den Ruhebezug nur im Ausmaß des Prozentsatzes aus der Dienstzeit bis dahin; der Rest kommt als Pension
-  nach dem APG (`anteil_beispiel`).
-* **Angebrochene Jahre lassen das Ergebnis oft offen** (`monatssatz_beispiel`, `altzeit_angebrochen_beispiel`): § 8 Abs 1
+  nach dem APG (`anteil_grenzen`, `anteil_beispiel`).
+* **Angebrochene Jahre können das Ergebnis offen lassen** (`monatssatz_beispiel`, `altzeit_angebrochen_beispiel`): § 8 Abs 1
   nennt einen Monatssatz, § 6 Abs 2 volle Jahre; und kein Text sagt, welchem Recht das Jahr gehört, in das der
   1. Jänner 2004 fällt. Das Modell gibt dann die kleinste und die größte der Lesarten aus. Bei vollen Jahren auf beiden
   Seiten steht das Ergebnis fest (`volle_jahre_stehen_fest`).
 * **Die Kürzung des § 5 Abs 2** trifft nur nach dem 31. Dezember 1954 Geborene (§ 5 Abs 5) und ist mit 15 % gedeckelt.
   Ob der Deckel auch für §§ 2a und 2b gilt, sagt § 5 Abs 3 nicht (`kuerzung_schwer_grenze`, `kuerzung_vorzeitig_grenze`).
+  So große Abstände dürften dort selten sein, weil §§ 2a und 2b selbst lange Dienstzeiten verlangen; bei § 2b kommen
+  Kindererziehungszeiten in Betracht (§ 2b Abs 3). Das ist nicht im Modell geprüft.
 
 ## Lesarten
 
@@ -90,7 +93,8 @@ Zum Monatssatz des § 8 Abs 1 neben § 6 Abs 2 und zur Aufteilung eines angebroc
 
 ## Nicht modelliert
 
-* § 2 bis § 2b (Voraussetzungen der Versetzung), § 54a (Lebensmonate): nur als Art der Versetzung und Monate.
+* § 2 bis § 2b (Voraussetzungen der Versetzung), § 54a (Lebensmonate), § 60c (früheres Alter und weniger Dienstmonate für
+  § 2b bei Wirksamkeit ab 2026): nur als Art der Versetzung und Monate. Von § 2a ist nur Abs 5 (Jahrgänge) modelliert.
 * § 3a Abs 3 und 4 (Dienstunfähigkeit durch Krankheit, Dienstunfall): Eingabe `besondererFall`, dann `nichtGeregelt`.
 * § 4 und § 5 Abs 1 (Berechnungs- und Bemessungsgrundlage in Euro), § 5 Abs 4 (Erhöhung nach dem 65. Lebensjahr).
 * § 6 Abs 1, § 7, § 9 (Zurechnung): Die Monate sind Eingaben ohne zugerechnete Zeiten.
@@ -103,7 +107,7 @@ Zum Monatssatz des § 8 Abs 1 neben § 6 Abs 2 und zur Aufteilung eines angebroc
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 Abs 12, 3a Abs 1, 5, 6 Abs 2, 8, 64 Abs 1, 66 BB-PG | `mehr_altzeit_nie_weniger`, `volle_jahre_stehen_fest`, `anteil_beispiel`
+-- Modultabelle: §§ 1 Abs 12, 3a Abs 1, 5, 6 Abs 2, 8, 64 Abs 1, 66 BB-PG | `mehr_altzeit_nie_weniger`, `volle_jahre_stehen_fest`, `anteil_grenzen`
 
 namespace AustrianLawLean.BBPG.Ruhegenuss
 
@@ -236,14 +240,14 @@ inductive VersetzungsArt where
   | allgemein
   /-- § 2a (Schwerarbeit): 0,15 % je Monat (§ 5 Abs 3). -/
   | schwerarbeit
-  /-- § 2b (vorzeitig auf Antrag ab 63): 0,525 % je Monat (§ 5 Abs 3). -/
+  /-- § 2b (vorzeitig auf Antrag ab 63, nach § 60c ab 2026 für ältere Jahrgänge früher): 0,525 % je Monat (§ 5 Abs 3). -/
   | vorzeitig
   /-- § 2 Abs 1 Z 4 oder § 2 Abs 2 Z 6: keine Verminderung (§ 5 Abs 2 letzter Satz). -/
   | ausgenommen
   deriving DecidableEq, Repr
 
 /-- Kürzung nach § 5 Abs 2 (allgemein: 0,35 % je vollem Monat, höchstens 15 %, nur für nach dem 31. Dezember 1954
-Geborene), § 5 Abs 3 (§ 2a: 0,15 % je Monat, § 2b: 0,525 % je Monat). `monate` sind die vollen Monate zwischen der
+Geborene), § 5 Abs 3 (§ 2a: 0,15 % je Monat, § 2b: 0,525 % je Monat), § 2a Abs 5 (§ 2a nicht für vor 1955 Geborene). `monate` sind die vollen Monate zwischen der
 Wirksamkeit der Versetzung und dem frühesten Zeitpunkt nach § 2 und § 54a; diese Zahl ist Eingabe, nicht berechnet. Die
 §§ 64 und 66 ändern an § 5 Abs 2, 3 und 5 nichts. @key p5/abs2 @key p5/abs3 @key p5/abs5
 @nicht-modelliert p5/abs1: Ruhegenussbemessungsgrundlage in Euro
@@ -269,7 +273,7 @@ theorem runde_mono {a b : Nat} (h : a ≤ b) : rundeKaufmaennisch a 1 100 ≤ ru
   unfold rundeKaufmaennisch
   exact Nat.mul_le_mul_left _ (Nat.div_le_div_right (by omega))
 
-/-- § 8 Abs 2: Kein Ausmaß übersteigt 83 %. -/
+/-- § 8 Abs 2: `prozent` übersteigt nie 83 %. -/
 theorem prozent_hoechstens (g p r : Nat) : prozent g p r ≤ 83000 := by
   have h := runde_mono (Nat.min_le_right (satz g p r) 830000)
   have h2 : rundeKaufmaennisch 830000 1 100 = 830000 := by decide
@@ -351,7 +355,9 @@ theorem anteil_grenzen :
       anteil66 ⟨2026, 1, 1⟩ ⟨1976, 1, 1⟩ true 180 12 = .nichtAnwendbar ∧
       anteil66 ⟨2026, 1, 1⟩ ⟨1960, 1, 1⟩ false 180 12 = .nichtAnwendbar ∧
       anteil66 ⟨2026, 1, 1⟩ ⟨1960, 1, 1⟩ true 96 12 = .nichtGeregelt ∧
-      anteil66 ⟨2026, 1, 1⟩ ⟨1960, 1, 1⟩ true 180 13 = .nichtGeregelt := by
+      anteil66 ⟨2026, 1, 1⟩ ⟨1960, 1, 1⟩ true 180 13 = .nichtGeregelt ∧
+      anteil66 ⟨2016, 7, 30⟩ ⟨1960, 1, 1⟩ true 180 12 = .nichtGeregelt ∧
+      anteil66 ⟨2026, 1, 1⟩ ⟨1960, 1, 1⟩ true 186 12 = .offen 50340 51430 := by
   decide
 
 /-- Geltung: am 30. Juli 2016 sagt das Modell nichts, am 31. Juli 2016 rechnet es; Jahrgang 1976 und § 3a Abs 3 oder 4
@@ -395,7 +401,8 @@ theorem kuerzung_vorzeitig_grenze :
 /-- § 5 Abs 2 letzter Satz und § 1 Abs 12: ausgenommene Versetzungen ohne Verminderung, Jahrgang 1976 nicht geregelt. -/
 theorem kuerzung_ausnahmen :
     kuerzung ⟨2026, 9, 1⟩ ⟨1964, 5, 5⟩ .ausgenommen 60 = .keine ∧
-      kuerzung ⟨2026, 9, 1⟩ ⟨1976, 1, 1⟩ .allgemein 10 = .nichtGeregelt := by
+      kuerzung ⟨2026, 9, 1⟩ ⟨1976, 1, 1⟩ .allgemein 10 = .nichtGeregelt ∧
+      kuerzung ⟨2016, 7, 30⟩ ⟨1960, 5, 5⟩ .allgemein 10 = .nichtGeregelt := by
   decide
 
 /-- § 5 Abs 2: Die Kürzung ist nie höher als 15 %. -/

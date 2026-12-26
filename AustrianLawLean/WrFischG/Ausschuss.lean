@@ -42,6 +42,8 @@ Treffer, VfGH zwei, LVwG fünf. Nur LVwG-AV-555/001-2015 führt das Wiener Fisch
 
 ## Nicht modelliert
 
+* § 26 Abs 1: „nur einmal“ je Fischwasser.
+
 * @nicht-modelliert 20000446/p26/abs2: Bemessung in Hundertteilen der vom Magistrat festgesetzten Grundlage (keine Zahl im Gesetz).
 * @nicht-modelliert 20000446/p26/abs6: Vorgehen nach §§ 12 und 16 bei Nichtzahlung (Ermessen).
 * @nicht-modelliert 20000446/p32/abs1: Zahl der Mitglieder und Organe (Aufbau ohne Rechtsfolge für Private).
@@ -120,10 +122,12 @@ def eintreibbar (mahnung tag : Datum) (mitFristUndHinweis bezahlt : Bool) : Opti
 /-! ## Stimmen, Wahlvorschläge, Wählbarkeit (§ 32 Abs 2) -/
 
 /-- § 32 Abs 2: Zahl der Stimmen eines Wahlberechtigten nach der Fläche seiner Reviere und Fischwässer in Wien.
-    Wahlberechtigt ist, wer einen Wirtschaftsbeitrag zu entrichten hat (§ 26).
+    Wahlberechtigt sind die Fischereiausübungsberechtigten
+    (`ausuebungsberechtigt`), die einen Wirtschaftsbeitrag zu entrichten haben (§ 26); wer nur beitragspflichtig ist (etwa der
+    Fischereiberechtigte bei Bewirtschaftung nach § 23, Lesart), hat keine Stimme.
     @key p32/abs2 -/
-def stimmen (tag : Datum) (beitragspflichtig : Bool) (flaecheM2 : Nat) : Option Nat :=
-  if Datum.lt tag stand32 then none else some (if beitragspflichtig then flaecheM2 / 2500 else 0)
+def stimmen (tag : Datum) (ausuebungsberechtigt beitragspflichtig : Bool) (flaecheM2 : Nat) : Option Nat :=
+  if Datum.lt tag stand32 then none else some (if ausuebungsberechtigt && beitragspflichtig then flaecheM2 / 2500 else 0)
 
 /-- § 32 Abs 2 letzter Satz: Kann der Wahlvorschlag von diesen Wahlberechtigten erstattet werden? Sie brauchen zusammen
     mindestens 5 % der Stimmen.
@@ -143,22 +147,23 @@ def waehlbar (tag : Datum) (alter : Nat) (vertraut : Wertung) (oesterreicher aus
 /-! ## Sätze und Beispiele -/
 
 /-- **Satz (§ 32 Abs 2):** Unter 2500 m² gibt es keine Stimme. -/
-theorem unter_2500_keine_stimme (tag : Datum) (h : Datum.lt tag stand32 = false) (p : Bool) (f : Nat) (hf : f < 2500) :
-    stimmen tag p f = some 0 := by
+theorem unter_2500_keine_stimme (tag : Datum) (h : Datum.lt tag stand32 = false) (a p : Bool) (f : Nat) (hf : f < 2500) :
+    stimmen tag a p f = some 0 := by
   have : f / 2500 = 0 := Nat.div_eq_of_lt hf
-  cases p <;> simp [stimmen, h, this]
+  cases a <;> cases p <;> simp [stimmen, h, this]
 
 /-- **Satz (§ 32 Abs 2):** Mehr Fläche gibt nie weniger Stimmen. -/
 theorem stimmen_monoton (tag : Datum) (h : Datum.lt tag stand32 = false) (f g : Nat) (hfg : f ≤ g) :
-    ∃ a b, stimmen tag true f = some a ∧ stimmen tag true g = some b ∧ a ≤ b := by
+    ∃ a b, stimmen tag true true f = some a ∧ stimmen tag true true g = some b ∧ a ≤ b := by
   refine ⟨f / 2500, g / 2500, ?_, ?_, Nat.div_le_div_right hfg⟩ <;> simp [stimmen, h]
 
-example : stimmen ⟨2026, 5, 1⟩ true 2499 = some 0 := unter_2500_keine_stimme _ (by decide) _ _ (by decide)
-example : ∃ a b, stimmen ⟨2026, 5, 1⟩ true 5000 = some a ∧ stimmen ⟨2026, 5, 1⟩ true 7500 = some b ∧ a ≤ b :=
+example : stimmen ⟨2026, 5, 1⟩ true true 2499 = some 0 := unter_2500_keine_stimme _ (by decide) _ _ _ (by decide)
+example : ∃ a b, stimmen ⟨2026, 5, 1⟩ true true 5000 = some a ∧ stimmen ⟨2026, 5, 1⟩ true true 7500 = some b ∧ a ≤ b :=
   stimmen_monoton _ (by decide) _ _ (by decide)
 
-example : stimmen ⟨2026, 5, 1⟩ true 2500 = some 1 ∧ stimmen ⟨2026, 5, 1⟩ true 4999 = some 1 ∧
-    stimmen ⟨2026, 5, 1⟩ true 5000 = some 2 ∧ stimmen ⟨2026, 5, 1⟩ false 9999 = some 0 ∧
+example : stimmen ⟨2026, 5, 1⟩ true true 2500 = some 1 ∧ stimmen ⟨2026, 5, 1⟩ true true 4999 = some 1 ∧
+    stimmen ⟨2026, 5, 1⟩ true true 5000 = some 2 ∧ stimmen ⟨2026, 5, 1⟩ true false 9999 = some 0 ∧
+    stimmen ⟨2026, 5, 1⟩ false true 9999 = some 0 ∧
     vorschlagsberechtigt ⟨2026, 5, 1⟩ 5 100 = some true ∧ vorschlagsberechtigt ⟨2026, 5, 1⟩ 4 100 = some false ∧
     vorschlagsberechtigt ⟨2026, 5, 1⟩ 0 0 = some false ∧ waehlbar ⟨2026, 5, 1⟩ 24 ja true false = some ja ∧
     waehlbar ⟨2026, 5, 1⟩ 23 ja true false = some nein ∧ waehlbar ⟨2026, 5, 1⟩ 40 ja false false = some nein ∧
