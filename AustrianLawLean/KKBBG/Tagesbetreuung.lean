@@ -42,7 +42,7 @@ Abgefragt am 26.12.2026 (Justiz, VwGH, VfGH, LVwG): ‚K-KBBG §19‘ und ‚K-K
   `Grundlagen.Sammlungsrecht.monatsfristRueckwaerts`: Wo Verschiebung und Monatsende die Antwort ändern, ist sie `offen`.
 * **Meldung einen Tag vorher.** „einen Tag vor der Übernahme“ wird als spätestens am Vortag gelesen; ob der Vortag an einem
   freien Tag vorgezogen wird, ist nicht geprüft.
-* **Zwei Jahre ohne Ausübung** in ganzen Monaten (24, höchstens 36 mit einem der Gründe).
+* **Zwei Jahre ohne Ausübung** nach Kalender (Jahrestag); mit einem der Gründe höchstens drei Jahre.
 * **„ist zu erteilen, wenn“** (§ 51a Abs 2): Fehlt eine Voraussetzung, ist zu versagen (§ 51a Abs 1 spricht von Aufnahme oder
   Versagung); das Modell liest die Aufzählung als abschließende Bedingung.
 
@@ -50,7 +50,7 @@ Abgefragt am 26.12.2026 (Justiz, VwGH, VfGH, LVwG): ‚K-KBBG §19‘ und ‚K-K
 
 * **Für eine Sperre wegen Betriebs ohne Bewilligung nennt § 19 Abs 2 keinen Aufhebungsgrund** (`aufhebung_ohne_bewilligung`).
   Die lit a bis e des Abs 2 entsprechen den lit b bis f des Abs 1. Für Tagesmütter gilt § 19 über § 49 sinngemäß.
-* **Eine Entscheidungsfrist ohne Folge.** Über Anträge nach §§ 45 und 51a ist „innerhalb von drei Monaten“ zu entscheiden;
+* **Entscheidungsfrist.** Über Anträge nach §§ 45 und 51a ist „innerhalb von drei Monaten“ zu entscheiden;
   eine Folge des Versäumens nennen die Bestimmungen nicht, `entscheidungBis` gibt nur den Tag.
 
 ## Nicht modelliert
@@ -59,6 +59,8 @@ Abgefragt am 26.12.2026 (Justiz, VwGH, VfGH, LVwG): ‚K-KBBG §19‘ und ‚K-K
   Förderhöhen, Mindestentlohnung).
 * § 46 Abs 3 (Anerkennung), § 49 außer dem Verweis auf § 19, § 51c außer demselben Verweis.
 * § 45 Abs 1 Satz 3 und die Beilagen; das Verfahren nach dem AVG.
+* § 50 Abs 2 lit a, b und d, § 51d Abs 2 lit a, b und d, § 51a Abs 1 Satz 2 (Frist der Trägerin; wie § 45, nicht gerechnet),
+  § 57 lit h (Strafen).
 * § 51a Abs 2 lit b: welches Personal im Einzelnen genügt (Eingabe).
 
 Keine Rechtsauskunft. Siehe README.
@@ -166,23 +168,29 @@ theorem versagung_beispiele :
 /-- § 45 Abs 4: Die Übernahme eines Kindes ist spätestens am Vortag zu melden. -/
 def meldungRechtzeitig (meldung uebernahme : Datum) : Bool := Datum.lt meldung uebernahme
 
-/-- § 45 Abs 5 lit a: Die Sperre ist mehr als sechs Monate nicht aufgehoben, gesehen am `tag`. -/
-def entzugWegenSperre (sperre tag : Datum) : Bool := Datum.lt (sperre.plusMonate 6) tag
+/-- § 45 Abs 5 lit a: Die Sperre ist mehr als sechs Monate nicht aufgehoben, gesehen am `tag`; `aufgehoben` ist der Tag der
+Aufhebung, falls es eine gab. -/
+def entzugWegenSperre (sperre tag : Datum) (aufgehoben : Option Datum) : Bool :=
+  Datum.lt (sperre.plusMonate 6) tag && aufgehoben.all (fun a => Datum.lt (sperre.plusMonate 6) a)
 
-/-- § 45 Abs 5 lit b: ununterbrochene Nichtausübung in ganzen Monaten. Bis 24 Monate kein Entzug; mit Krankheit,
-Kinderbetreuungsgeld, Pflegekarenz, Familienhospizkarenz oder einem anderen berücksichtigungswürdigen Grund (`grund`) bis 36
-Monate kein Entzug. -/
-def entzugWegenUntaetigkeit (monate : Nat) (grund : Wertung) : Wertung :=
-  if monate ≤ 24 then .nein
-  else if monate ≤ 36 then grund.nicht
+/-- § 45 Abs 5 lit b: Die Tätigkeit ruht seit `seit` ununterbrochen, gesehen am `tag`. Bis zwei Jahre kein Entzug; mit
+Krankheit, Kinderbetreuungsgeld, Pflegekarenz, Familienhospizkarenz oder einem anderen berücksichtigungswürdigen Grund
+(`grund`) bis drei Jahre kein Entzug. -/
+def entzugWegenUntaetigkeit (seit tag : Datum) (grund : Wertung) : Wertung :=
+  if !Datum.lt (seit.plusJahre 2) tag then .nein
+  else if !Datum.lt (seit.plusJahre 3) tag then grund.nicht
   else .ja
 
-/-- Grenzen des Abs 5: sechs Monate und der Tag danach; 24, 25, 36 und 37 Monate. -/
+/-- Grenzen des Abs 5: sechs Monate und der Tag danach; zwei und drei Jahre und der Tag danach. -/
 theorem entzug_grenzen :
-    entzugWegenSperre ⟨2027, 1, 10⟩ ⟨2027, 7, 10⟩ = false ∧ entzugWegenSperre ⟨2027, 1, 10⟩ ⟨2027, 7, 11⟩ = true ∧
-      entzugWegenUntaetigkeit 24 .nein = .nein ∧ entzugWegenUntaetigkeit 25 .nein = .ja ∧
-      entzugWegenUntaetigkeit 25 .ja = .nein ∧ entzugWegenUntaetigkeit 36 .ja = .nein ∧
-      entzugWegenUntaetigkeit 37 .ja = .ja ∧ entzugWegenUntaetigkeit 30 .offen = .offen ∧
+    entzugWegenSperre ⟨2027, 1, 10⟩ ⟨2027, 7, 10⟩ none = false ∧
+      entzugWegenSperre ⟨2027, 1, 10⟩ ⟨2027, 7, 11⟩ none = true ∧
+      entzugWegenSperre ⟨2027, 1, 10⟩ ⟨2027, 9, 1⟩ (some ⟨2027, 3, 1⟩) = false ∧
+      entzugWegenUntaetigkeit ⟨2025, 3, 1⟩ ⟨2027, 3, 1⟩ .nein = .nein ∧
+      entzugWegenUntaetigkeit ⟨2025, 3, 1⟩ ⟨2027, 3, 2⟩ .nein = .ja ∧
+      entzugWegenUntaetigkeit ⟨2025, 3, 1⟩ ⟨2028, 3, 1⟩ .ja = .nein ∧
+      entzugWegenUntaetigkeit ⟨2025, 3, 1⟩ ⟨2028, 3, 2⟩ .ja = .ja ∧
+      entzugWegenUntaetigkeit ⟨2025, 3, 1⟩ ⟨2027, 9, 1⟩ .offen = .offen ∧
       meldungRechtzeitig ⟨2027, 3, 9⟩ ⟨2027, 3, 10⟩ = true ∧ meldungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = false := by
   decide
 
@@ -199,10 +207,23 @@ def beginnEignung : Datum := ⟨2024, 9, 1⟩
 
 /-- § 46 Abs 1: facheinschlägige Ausbildung von zumindest 320 Unterrichtseinheiten mit einem Praktikum von zumindest 80;
 `ersatz` ist die Wertung, ob eine Verordnung nach Abs 2 die Ausbildung zur Kleinkinderzieherin an ihre Stelle setzt. `none`
-vor dem 1. September 2024. -/
-def ausbildungErfuellt (stichtag : Datum) (einheiten praktikum : Nat) (ersatz : Wertung) : Option Wertung :=
+vor dem 1. September 2024.
+
+`altausbildung`: die Ausbildung zur Tagesmutter war beim Inkrafttreten des LGBl. Nr. 63/2019 schon abgeschlossen
+(Art. II Abs. 6); `praxisMonate` sind die Monate praktischer Tätigkeit zu diesem Zeitpunkt. Bei drei Monaten entfällt der
+Nachweis des Praktikums, sonst ist er binnen zehn Jahren zu erbringen. Die Frist endet 2029 an einem nicht gerechneten Tag:
+ohne Praktikum gibt das Modell bis Ende 2028 `ja` (die Frist läuft noch), 2029 `offen`, ab 2030 den `ersatz`. Ob eine alte
+Ausbildung mit weniger als 320 Einheiten genügt, ist `offen`. Die ältere Übergangsregel des § 59 Abs 9 für Tagesmütter von
+2011 ist nicht modelliert. -/
+def ausbildungErfuellt (stichtag : Datum) (einheiten praktikum praxisMonate : Nat) (altausbildung : Bool)
+    (ersatz : Wertung) : Option Wertung :=
   if Datum.lt stichtag beginnEignung then none
-  else some (if 320 ≤ einheiten ∧ 80 ≤ praktikum then .ja else ersatz)
+  else some
+    (if !altausbildung then (if 320 ≤ einheiten ∧ 80 ≤ praktikum then .ja else ersatz)
+     else if einheiten < 320 then .offen
+     else if 80 ≤ praktikum ∨ 3 ≤ praxisMonate ∨ stichtag.jahr < 2029 then .ja
+     else if stichtag.jahr = 2029 then .offen
+     else ersatz)
 
 /-- § 46 Abs 4: Zwingt der Absatz dazu, die persönliche Eignung zu verneinen? Vorausgesetzt ist eine rechtskräftige, nicht
 getilgte Verurteilung. Eine Verurteilung nach den §§ 201 bis 220a StGB gilt „jedenfalls“ als eine, die eine Gefährdung
@@ -212,8 +233,13 @@ def eignungZuVerneinen (rechtskraeftig getilgt sexualdelikt : Bool) (vermutetGef
   else if sexualdelikt then .ja else vermutetGefaehrdung
 
 theorem eignung_beispiele :
-    ausbildungErfuellt ⟨2027, 1, 1⟩ 320 80 .nein = some .ja ∧ ausbildungErfuellt ⟨2027, 1, 1⟩ 319 80 .nein = some .nein ∧
-      ausbildungErfuellt ⟨2027, 1, 1⟩ 320 79 .nein = some .nein ∧ ausbildungErfuellt ⟨2024, 8, 31⟩ 320 80 .nein = none ∧
+    ausbildungErfuellt ⟨2027, 1, 1⟩ 320 80 0 false .nein = some .ja ∧
+      ausbildungErfuellt ⟨2027, 1, 1⟩ 319 80 0 false .nein = some .nein ∧
+      ausbildungErfuellt ⟨2027, 1, 1⟩ 320 79 6 false .nein = some .nein ∧
+      ausbildungErfuellt ⟨2024, 8, 31⟩ 320 80 0 false .nein = none ∧
+      ausbildungErfuellt ⟨2027, 1, 1⟩ 320 0 0 true .nein = some .ja ∧
+      ausbildungErfuellt ⟨2031, 1, 1⟩ 320 0 3 true .nein = some .ja ∧
+      ausbildungErfuellt ⟨2031, 1, 1⟩ 320 0 2 true .nein = some .nein ∧
       eignungZuVerneinen true false true .nein = .ja ∧ eignungZuVerneinen true true true .ja = .nein ∧
       eignungZuVerneinen false false true .ja = .nein ∧ eignungZuVerneinen true false false .offen = .offen := by
   decide
@@ -221,7 +247,9 @@ theorem eignung_beispiele :
 /-! ## Förderbedingungen (§§ 50, 51, 51d) -/
 
 /-- §§ 50 Abs 2 lit c, 51 Abs 2 lit c und 51d Abs 2 lit c (auch § 36 Abs 2 lit e): Elternbeiträge sind nur für
-Zusatzleistungen zulässig und dürfen deren tatsächlich entstandene Kosten nicht überschreiten. -/
+Zusatzleistungen zulässig und dürfen deren tatsächlich entstandene Kosten nicht überschreiten. `false` heißt unzulässig;
+`true` heißt nur, dass diese Obergrenze eingehalten ist (welche Zusatzleistungen und welche Höchstbeträge gelten, bestimmt die
+Verordnung). -/
 def beitragZulaessig (fuerZusatzleistung : Bool) (beitragCent kostenCent : Nat) : Bool :=
   decide (beitragCent = 0) || (fuerZusatzleistung && decide (beitragCent ≤ kostenCent))
 
