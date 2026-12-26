@@ -2449,6 +2449,7 @@ import AustrianLawLean.Fragen.Zivildienst
 import AustrianLawLean.Fragen.ZivildienstBezuege
 import AustrianLawLean.Fragen.Zivilprozess
 import AustrianLawLean.Fragen.Zulassung
+import AustrianLawLean.Fragen.ZwangsrechteUndWassergenossenschaft
 import AustrianLawLean.FreiwG.Dienste
 import AustrianLawLean.FreiwG.Fahrtkosten
 import AustrianLawLean.FreiwG.Fonds
@@ -5625,6 +5626,7 @@ import AustrianLawLean.WRG.Eingriffe56
 import AustrianLawLean.WRG.Einwirkungen32
 import AustrianLawLean.WRG.Erdwaerme31c
 import AustrianLawLean.WRG.Erloeschen28
+import AustrianLawLean.WRG.ErloeschenBetreten70
 import AustrianLawLean.WRG.Gewaesser1
 import AustrianLawLean.WRG.Gewaesserziele30
 import AustrianLawLean.WRG.Grundwasser33f
@@ -5632,6 +5634,7 @@ import AustrianLawLean.WRG.Haftung26
 import AustrianLawLean.WRG.Hochwasserkarten55j
 import AustrianLawLean.WRG.Instandhaltung47
 import AustrianLawLean.WRG.Lageranlagen31a
+import AustrianLawLean.WRG.Mitgliedschaft80
 import AustrianLawLean.WRG.NutzungWiderstreit13
 import AustrianLawLean.WRG.Planungsorgan55
 import AustrianLawLean.WRG.Planungszyklus55c
@@ -5641,8 +5644,11 @@ import AustrianLawLean.WRG.Schutzgebiete34
 import AustrianLawLean.WRG.Strafen
 import AustrianLawLean.WRG.TechnikVorhaben12a
 import AustrianLawLean.WRG.Verunreinigung31
+import AustrianLawLean.WRG.Wassergenossenschaft73
 import AustrianLawLean.WRG.Wassergut4
+import AustrianLawLean.WRG.Wasserverband87
 import AustrianLawLean.WRG.Zielausnahmen30b
+import AustrianLawLean.WRG.Zwangsrechte60
 import AustrianLawLean.WrGarG.AbgabeVerfahren
 import AustrianLawLean.WrGarG.Aenderung
 import AustrianLawLean.WrGarG.Ausstattung
