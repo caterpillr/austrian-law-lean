@@ -22,11 +22,16 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 
 ## Geltungsbeginn
 
-§ 58 steht im RIS seit 1. Jänner 2014 unverändert; § 57a gilt in dieser Fassung seit 14. Dezember 2021; die Beteiligungsregeln
-des § 61 Abs 5 bis 9 stehen seit 1. Mai 2021 im RIS (`LWI40014708`), die geltende Fassung ist `LWI40017403`. Für Tage davor
-antworten die Funktionen mit `none`. § 27 Abs 1 StGB rechnet `StGB.Amtsverlust` in seiner geltenden Fassung.
+§ 58 steht im RIS seit 1. Jänner 2014 unverändert; § 57a gilt in dieser Fassung seit 14. Dezember 2021; § 61 gilt in dieser
+Fassung seit 13. Februar 2025. Die Vorfassung (`LWI40014708`) gab Umweltorganisationen nur eine Beschwerde gegen Ausnahmen nach
+§ 47 Abs 1. Für Tage davor antworten die Funktionen mit `none`. § 27 Abs 1 StGB rechnet `StGB.Amtsverlust` in seiner geltenden Fassung.
+
+**Annahme:** Das Gesetz ist anwendbar (§ 1 Abs 5 nimmt etwa anerkannte Teichwirtschaften und Fischzuchtanstalten aus).
 
 ## Lesarten
+
+* **Bedingte Nachsicht (§ 57a Abs 7):** Ist der Amtsverlust nach § 44 Abs 2 StGB bedingt nachgesehen oder ist das offen, so
+  lässt der Text offen, ob die Bestätigung erlischt.
 
 * **Identität bei der Festnahme (§ 58 Abs 2 lit c):** Die Aufzählung endet mit „oder“, also genügt nach dem Satzbau einer der
   drei Umstände; § 35 Z 1 VStG verlangt für die Organe des öffentlichen Sicherheitsdienstes dagegen alle drei („und“). Wo die
@@ -36,14 +41,15 @@ antworten die Funktionen mit `none`. § 27 Abs 1 StGB rechnet `StGB.Amtsverlust`
 
 ## Rechtsprechung
 
-Abfragen am 26. Dezember 2026 (VwGH, VfGH, LVwG, Justiz; Volltext „Wiener Fischereigesetz“): keine Entscheidung zu diesen
-Bestimmungen.
+Abfragen am 26. Dezember 2026 (VwGH, VfGH, LVwG, Justiz; Volltext „Wiener Fischereigesetz“): VwGH und Justiz keine
+Treffer, VfGH zwei, LVwG fünf. Nur LVwG-AV-555/001-2015 führt das Wiener Fischereigesetz unter seinen Normen (§§ 9, 10,
+61 Abs 1); keine Entscheidung zu diesen Bestimmungen. Die übrigen Treffer führen andere Gesetze und sind nicht gelesen.
 
 ## Befunde
 
 * **Wegen einer bloßen Verwaltungsübertretung darf der Aufseher anhalten, aber nicht festnehmen (`keine_festnahme_wegen_vwue`).**
-* **Wer sich nicht ausweisen kann, ist nicht sicher festnehmbar (`nur_ein_umstand_offen`):** Trifft nur einer der drei
-  Umstände zu, hängt die Festnahme an der Lesart.
+* **Ein dem Aufseher bekannter Täter ohne Ausweis (`nur_ein_umstand_offen`):** Weist er sich nicht aus, so hängt die
+  Festnahme an der Lesart.
 
 ## Nicht modelliert
 
@@ -54,6 +60,7 @@ Bestimmungen.
 * @nicht-modelliert 20000446/p57a/abs6: Vormerkungen und Meldepflicht.
 * @nicht-modelliert 20000446/p58/abs1: Tragen des Abzeichens, Vorweisen, Beamtenschutz.
 * @nicht-modelliert 20000446/p58/abs3: Übergabe und Rückstellung beschlagnahmter Sachen.
+* § 61 Abs 8 Satz 1 (Beschwerderecht der Umweltorganisationen).
 * @nicht-modelliert 20000446/p61/abs7: Beschwerde gegen Bescheide bis zu einem Jahr vor dem Inkrafttreten (Übergang).
 * @nicht-modelliert 20000446/p61/abs10: Beschwerde gegen Bescheide vom 20. Dezember 2017 bis 30. April 2020 (Übergang).
 * § 57b (Ausschussmitglieder als Aufseher), § 58 Abs 2 lit g (Abstellen von Tierquälereien), § 61 Abs 1 bis 4 (Zuständigkeit),
@@ -73,23 +80,26 @@ open AustrianLawLean.WrFischG.Aufsicht (Bewerber bestellbar)
 
 def stand58 : Datum := ⟨2014, 1, 1⟩
 def stand57a : Datum := ⟨2021, 12, 14⟩
-def stand61 : Datum := ⟨2021, 5, 1⟩
+def stand61 : Datum := ⟨2025, 2, 13⟩
 
 /-! ## Bestätigung (§ 57a) -/
 
 /-- § 57a Abs 1: Ist die Bestätigung zu erteilen? Sie darf nur versagt werden, wenn eine Voraussetzung des § 57 Abs 4 fehlt;
-    ohne Antrag des Ausübungsberechtigten gibt es keine.
+    ohne Antrag des Ausübungsberechtigten gibt es keine. Die Bestellung durch den Magistrat nach § 57 Abs 3 (ohne Antrag)
+    erfasst die Funktion nicht.
     @key p57a/abs1 -/
 def bestaetigung (tag : Datum) (antragAusuebungsberechtigter : Bool) (b : Bewerber) : Option Wertung :=
   if Datum.lt tag stand57a then none else
     (bestellbar tag b).map (und (ofBool antragAusuebungsberechtigter))
 
 /-- § 57a Abs 7: Erlischt die Bestätigung mit dieser rechtskräftigen Verurteilung? Es zählt, ob sie bei einem Beamten den
-    Amtsverlust nach § 27 Abs 1 StGB zur Folge hätte; ob der Aufseher Beamter ist, ist unerheblich.
+    Amtsverlust nach § 27 Abs 1 StGB zur Folge hätte; ob der Aufseher Beamter ist, ist unerheblich. `bedingtNachgesehen`
+    (§ 44 Abs 2 StGB): Außer bei einem klaren Nein bleibt ein sonst eintretender Amtsverlust offen (Lesart).
     @key p57a/abs7 -/
-def erlischt (tag : Datum) (rechtskraeftig : Bool) (v : Verurteilung) : Option Wertung :=
+def erlischt (tag : Datum) (rechtskraeftig : Bool) (v : Verurteilung) (bedingtNachgesehen : Wertung) : Option Wertung :=
   if Datum.lt tag stand57a then none else
-    some (und (ofBool rechtskraeftig) (amtsverlust { v with beamter := .ja }))
+    let a := amtsverlust { v with beamter := .ja }
+    some (und (ofBool rechtskraeftig) (match bedingtNachgesehen with | .nein => a | _ => und a offen))
 
 /-- § 57a Abs 8: Zu widerrufen ist die Bestätigung, wenn nachträglich ein Umstand eintritt, der sie bei der Vornahme
     ausgeschlossen hätte.
@@ -126,11 +136,15 @@ structure Antreffen where
   nichtFeststellbar : Bool
   deriving DecidableEq, Repr
 
-/-- § 58 Abs 2 lit b: Anhalten, Identität prüfen, befragen, durchsuchen.
+/-- § 58 Abs 2 lit b: Anhalten, Identität prüfen, befragen, durchsuchen. Auf frischer Tat oder bei dringendem Verdacht; wer
+    nur ‚unmittelbar danach auf Grund glaubwürdiger Hinweise‘ angetroffen wird, dessen dringender Verdacht ist offen.
     @key p58/abs2/litb -/
-def anhaltenErlaubt (tag : Datum) (a : Antreffen) : Option Bool :=
+def anhaltenErlaubt (tag : Datum) (a : Antreffen) : Option Wertung :=
   if Datum.lt tag stand58 then none else
-    some (a.imAufsichtsgebiet && (a.eingriff || a.strafbar) && (a.frischeTat || a.dringenderVerdacht))
+    some <|
+      if !(a.imAufsichtsgebiet && (a.eingriff || a.strafbar)) then nein
+      else if a.frischeTat || a.dringenderVerdacht then ja
+      else if a.unmittelbarDanachMitHinweis then offen else nein
 
 /-- § 58 Abs 2 lit c: Festnahme zur Vorführung. Bei Zusammentreffen aller drei Identitätsumstände ja, bei keinem nein,
     dazwischen offen (Lesart).
@@ -169,11 +183,16 @@ def beschlagnahme (tag : Datum) (imAufsichtsgebiet frischeTat verdaechtig ansche
   else if imAufsichtsgebiet && verdaechtig && anschein && !rechtfertigung then some .verdacht
   else some .keine
 
-/-- § 58 Abs 2 lit a: Der Aufseher darf Fahrzeuge, Geräte und Behälter untersuchen und eingefriedete Grundstücke (§ 39 Abs 3)
-    in seinem Aufsichtsgebiet betreten.
+/-- § 58 Abs 2 lit a: Untersuchen von Wasserfahrzeugen und Anlagen, die für die Fischerei verwendet werden, von Geräten und
+    Behältern im Aufsichtsgebiet.
     @key p58/abs2/lita -/
 def untersuchungErlaubt (tag : Datum) (imAufsichtsgebiet fuerFischerei : Bool) : Option Bool :=
   if Datum.lt tag stand58 then none else some (imAufsichtsgebiet && fuerFischerei)
+
+/-- § 58 Abs 2 lit a: Betreten eingefriedeter Grundstücke (§ 39 Abs 3) im Aufsichtsgebiet.
+    @key p58/abs2/lita -/
+def betretenErlaubt (tag : Datum) (imAufsichtsgebiet : Bool) : Option Bool :=
+  if Datum.lt tag stand58 then none else some imAufsichtsgebiet
 
 /-! ## Umweltorganisationen (§ 61 Abs 5, 6, 8 und 9) -/
 
@@ -203,11 +222,12 @@ def teilnahmeRechtzeitig (kundmachung tag : Datum) : Option Bool :=
   if Datum.lt kundmachung stand61 then none
   else some (decide (tag.toTag ≤ (fristendeAvg33 (kundmachung.plusTage 14)).toTag))
 
-/-- § 61 Abs 8 Satz 2: Erstmals in der Beschwerde vorgebrachte Einwendungen einer Organisation, die eine Teilnahmeerklärung
-    abgegeben hat, sind nur dann unzulässig, wenn das erstmalige Vorbringen missbräuchlich oder unredlich ist.
+/-- § 61 Abs 8 Satz 2: Hat die Organisation eine Teilnahmeerklärung abgegeben, so sind erstmals in der Beschwerde vorgebrachte
+    Einwendungen nur dann unzulässig, wenn das erstmalige Vorbringen missbräuchlich oder unredlich ist. Ohne Erklärung sagt
+    der Satz nichts (`none`).
     @key p61/abs8/satz2 -/
-def neueEinwendungZulaessig (missbraeuchlich unredlich : Wertung) : Wertung :=
-  nicht (oder missbraeuchlich unredlich)
+def neueEinwendungZulaessig (teilnahmeErklaert : Bool) (missbraeuchlich unredlich : Wertung) : Option Wertung :=
+  if teilnahmeErklaert then some (nicht (oder missbraeuchlich unredlich)) else none
 
 /-- § 61 Abs 9 Satz 2: Der Tag, ab dem der Bescheid als zugestellt gilt, ist der Tag der Kundmachung auf der Plattform.
     @key p61/abs9/satz2 -/
@@ -240,9 +260,11 @@ example : festnahmeErlaubt ⟨2026, 5, 1⟩ muster = some ja ∧
     festnahmeErlaubt ⟨2026, 5, 1⟩ { muster with frischeTat := false, unmittelbarDanachMitHinweis := true } = some ja ∧
     festnahmeErlaubt ⟨2026, 5, 1⟩ { muster with unbekannt := false, weistNichtAus := false, nichtFeststellbar := false } = some nein ∧
     festnahmeErlaubt ⟨2026, 5, 1⟩ { muster with imAufsichtsgebiet := false } = some nein ∧
-    anhaltenErlaubt ⟨2026, 5, 1⟩ { muster with eingriff := false, strafbar := true } = some true ∧
-    anhaltenErlaubt ⟨2026, 5, 1⟩ { muster with frischeTat := false } = some false ∧
-    anhaltenErlaubt ⟨2026, 5, 1⟩ { muster with frischeTat := false, dringenderVerdacht := true } = some true ∧
+    anhaltenErlaubt ⟨2026, 5, 1⟩ { muster with eingriff := false, strafbar := true } = some ja ∧
+    anhaltenErlaubt ⟨2026, 5, 1⟩ { muster with frischeTat := false } = some nein ∧
+    anhaltenErlaubt ⟨2026, 5, 1⟩ { muster with frischeTat := false, dringenderVerdacht := true } = some ja ∧
+    anhaltenErlaubt ⟨2026, 5, 1⟩ { muster with frischeTat := false, unmittelbarDanachMitHinweis := true } = some offen ∧
+    betretenErlaubt ⟨2026, 5, 1⟩ true = some true ∧ betretenErlaubt ⟨2026, 5, 1⟩ false = some false ∧
     verfolgungErlaubt ⟨2026, 5, 1⟩ muster true true = some ja ∧ verfolgungErlaubt ⟨2026, 5, 1⟩ muster true false = some nein ∧
     verfolgungErlaubt ⟨2026, 5, 1⟩ muster false true = some nein ∧ festnahmeErlaubt ⟨2013, 5, 1⟩ muster = none := by decide
 
@@ -255,16 +277,17 @@ example : beschlagnahme ⟨2026, 5, 1⟩ true true false false false = some .fri
 open AustrianLawLean.StGB.Amtsverlust in
 example : bestaetigung ⟨2026, 5, 1⟩ true AustrianLawLean.WrFischG.Aufsicht.musterBewerber = some ja ∧
     bestaetigung ⟨2026, 5, 1⟩ false AustrianLawLean.WrFischG.Aufsicht.musterBewerber = some nein ∧
-    erlischt ⟨2026, 5, 1⟩ true { AustrianLawLean.StGB.Amtsverlust.muster 13 0 with beamter := .nein } = some ja ∧
-    erlischt ⟨2026, 5, 1⟩ true (AustrianLawLean.StGB.Amtsverlust.muster 12 0) = some nein ∧
-    erlischt ⟨2026, 5, 1⟩ false (AustrianLawLean.StGB.Amtsverlust.muster 13 0) = some nein := by decide
+    erlischt ⟨2026, 5, 1⟩ true { AustrianLawLean.StGB.Amtsverlust.muster 13 0 with beamter := .nein } nein = some ja ∧
+    erlischt ⟨2026, 5, 1⟩ true (AustrianLawLean.StGB.Amtsverlust.muster 13 0) ja = some offen ∧
+    erlischt ⟨2026, 5, 1⟩ true (AustrianLawLean.StGB.Amtsverlust.muster 12 0) nein = some nein ∧
+    erlischt ⟨2026, 5, 1⟩ false (AustrianLawLean.StGB.Amtsverlust.muster 13 0) nein = some nein := by decide
 
 example : widerrufBestaetigung ja ja = ja ∧ widerrufBestaetigung ja nein = nein ∧ widerrufPflicht offen = offen ∧
     beteiligt ⟨2026, 5, 1⟩ true true .ausnahme49a = some true ∧ beteiligt ⟨2026, 5, 1⟩ true true .anderes = some false ∧
     beteiligt ⟨2026, 5, 1⟩ false true .ausnahme47 = some false ∧ beteiligt ⟨2026, 5, 1⟩ true false .aussetzen53 = some false ∧
-    beteiligt ⟨2021, 4, 30⟩ true true .ausnahme47 = none ∧ neueEinwendungZulaessig nein nein = ja ∧
-    neueEinwendungZulaessig ja nein = nein ∧ neueEinwendungZulaessig offen nein = offen ∧
-    zugestelltAm ⟨2026, 5, 4⟩ = some ⟨2026, 5, 4⟩ := by decide
+    beteiligt ⟨2025, 2, 12⟩ true true .ausnahme47 = none ∧ neueEinwendungZulaessig true nein nein = some ja ∧
+    neueEinwendungZulaessig true ja nein = some nein ∧ neueEinwendungZulaessig true offen nein = some offen ∧
+    neueEinwendungZulaessig false nein nein = none ∧ zugestelltAm ⟨2026, 5, 4⟩ = some ⟨2026, 5, 4⟩ := by decide
 
 -- Kundmachung Freitag, 1. Mai 2026: 14 Tage später ist Freitag, 15. Mai. Kundmachung Samstag, 2. Mai: der 16. Mai ist ein Samstag.
 example : teilnahmeRechtzeitig ⟨2026, 5, 1⟩ ⟨2026, 5, 15⟩ = some true ∧ teilnahmeRechtzeitig ⟨2026, 5, 1⟩ ⟨2026, 5, 16⟩ = some false ∧

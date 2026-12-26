@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Fristende
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, geltende Fassung, abgerufen am 26. Dezember 2026, § 28b (`LWI40009797`), § 31 (`LWI40008663`), § 53
+Fassung: RIS, geltende Fassung, abgerufen am 26. Dezember 2026, § 28b (`LWI40009797`), § 27a (`LWI40012565`), § 31 (`LWI40008663`), § 53
 (`LWI40008686`), § 54 (`LWI40008687`), § 55 (`LWI40008688`); Gesetzesnummer `20000446`, ‚Gesetz betreffend das Fischereiwesen
 im Gebiete der Stadt Wien (Wiener Fischereigesetz)‘, LGBl Nr 1/1948.
 
@@ -17,10 +17,15 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 
 ## Geltungsbeginn
 
-§§ 31, 53, 54 und 55 stehen im RIS seit 1. Jänner 2014 unverändert, § 28b gilt in dieser Fassung seit 16. April 2014. Für Tage
+§§ 31, 53, 54 und 55 stehen im RIS seit 1. Jänner 2014 unverändert, § 28b gilt in dieser Fassung seit 16. April 2014, § 27a seit 14. April 2018. Für Tage
 davor antworten die Funktionen mit `none`.
 
+**Annahme:** Das Gesetz ist anwendbar (§ 1 Abs 5 nimmt etwa anerkannte Teichwirtschaften und Fischzuchtanstalten aus).
+
 ## Lesarten
+
+* **Lizenz bei Assistenz (§ 27a):** § 27a Abs 1 verlangt die Lizenz von der assistierenden Person und befreit nur von der
+  Kartenpflicht. Ob die unterstützte Person eine eigene Lizenz braucht, ist offen.
 
 * **Wiederantritt „frühestens nach zwei Monaten“:** Die Monate werden nach § 902 Abs 2 ABGB zum gleich bezifferten Tag
   gerechnet. Dieser Tag selbst ist offen, erst der folgende ist sicher zulässig.
@@ -28,13 +33,15 @@ davor antworten die Funktionen mit `none`.
 
 ## Rechtsprechung
 
-Abfragen am 26. Dezember 2026 (VwGH, VfGH, LVwG, Justiz; Volltext „Wiener Fischereigesetz“): keine Entscheidung zu diesen
-Bestimmungen.
+Abfragen am 26. Dezember 2026 (VwGH, VfGH, LVwG, Justiz; Volltext „Wiener Fischereigesetz“): VwGH und Justiz keine
+Treffer, VfGH zwei, LVwG fünf. Nur LVwG-AV-555/001-2015 führt das Wiener Fischereigesetz unter seinen Normen (§§ 9, 10,
+61 Abs 1); keine Entscheidung zu diesen Bestimmungen. Die übrigen Treffer führen andere Gesetze und sind nicht gelesen.
 
 ## Befunde
 
 * **Begleitung ersetzt die Lizenz, nicht die Karte (`begleitung_ohne_lizenz`):** Wer mit dem Ausübungsberechtigten oder dessen
-  Aufseher fischt, braucht keine Lizenz; die Fischerkarte oder Gastkarte bleibt nötig.
+  Aufseher fischt, braucht keine Lizenz; die Fischerkarte oder Gastkarte bleibt nötig (anders nur
+  bei Assistenz nach § 27a).
 
 ## Nicht modelliert
 
@@ -49,7 +56,7 @@ Bestimmungen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 28b, 31, 53 bis 55 Wiener Fischereigesetz: Fischereiprüfung, Lizenz, Entzug, Besatz | `begleitung_ohne_lizenz`
+-- Modultabelle: §§ 27a, 28b, 31, 53 bis 55 Wiener Fischereigesetz: Fischereiprüfung, Lizenz, Entzug, Besatz | `begleitung_ohne_lizenz`
 
 namespace AustrianLawLean.WrFischG.Lizenz
 
@@ -57,6 +64,7 @@ open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLe
 
 def stand2014 : Datum := ⟨2014, 1, 1⟩
 def stand28b : Datum := ⟨2014, 4, 16⟩
+def stand27a : Datum := ⟨2018, 4, 14⟩
 
 /-! ## Fischereiprüfung (§ 28b) -/
 
@@ -83,7 +91,7 @@ def bestanden (tag : Datum) (erstes zweites : Bool) : Option Bool :=
 
 /-- § 31: Die Karte ist zu entziehen, ohne die Abgabe zurückzuzahlen, wenn ein Grund des § 30 schon bei der Ausstellung vorlag
     und erst danach bekannt wird, oder wenn er danach eintritt. Ein Grund, der schon bei der Ausstellung bekannt war, ist kein
-    Fall des § 31 (`nichtGeregelt` wäre hier `none`).
+    Fall des § 31 (`none`).
     @key p31 -/
 def entziehen (tag : Datum) (grundBeiAusstellung beiAusstellungBekannt grundSpaeter : Bool) : Option Bool :=
   if Datum.lt tag stand2014 then none
@@ -102,23 +110,30 @@ structure Fischer where
   karte : Bool
   /-- Auf den Namen lautende schriftliche Lizenz des Ausübungsberechtigten. -/
   lizenz : Bool
+  /-- Angelt nach § 27a mit Assistenz: kann wegen Behinderung die Eignung nicht erwerben, und eine volljährige Person mit
+      Fischerkarte und Lizenz unterstützt nur sie. -/
+  assistiert27a : Bool
   /-- Die Berechtigung der unmündigen Person ist in der Lizenz der Aufsichtsperson vermerkt. -/
   vermerkt : Bool
   deriving DecidableEq, Repr
 
-/-- § 55 Abs 1: Braucht die Person eine eigene Lizenz?
+/-- § 55 Abs 1: Braucht die Person eine eigene Lizenz? Bei Assistenz nach § 27a offen.
     @key p55/abs1 -/
-def lizenzNoetig (tag : Datum) (f : Fischer) : Option Bool :=
-  if Datum.lt tag stand2014 then none else some (!f.inGesellschaft && !f.unmuendigGestattet)
+def lizenzNoetig (tag : Datum) (f : Fischer) : Option Wertung :=
+  if Datum.lt tag stand2014 then none
+  else some (if f.inGesellschaft || f.unmuendigGestattet then nein else if f.assistiert27a then offen else ja)
 
-/-- § 55 Abs 1: Sind die Ausweise des § 55 vorhanden? Bei Unmündigen ohne eigene Lizenz ist die Vermerkpflicht Teil davon
-    (Lesart: die Berechtigung besteht nach § 27 Abs 2, der Vermerk ist Ordnungspflicht, deshalb offen ohne Vermerk). Die
-    Karte der unmündigen Person prüft das Modell nicht (§ 30 lit a schließt sie aus).
-    @key p55/abs1 -/
+/-- § 55 Abs 1 mit § 27a Abs 1: Sind die Ausweise vorhanden? Bei Unmündigen ohne eigene Lizenz ist die Vermerkpflicht Teil
+    davon (Lesart: die Berechtigung besteht nach § 27 Abs 2, der Vermerk ist Ordnungspflicht, deshalb offen ohne Vermerk).
+    Die Karte der unmündigen Person prüft das Modell nicht (§ 30 lit a schließt sie aus). Wer mit Assistenz angelt, braucht
+    keine Karte; die eigene Lizenz ist offen.
+    @key p55/abs1
+    @key p27a/abs1 -/
 def ausweise (tag : Datum) (f : Fischer) : Option Wertung :=
   if Datum.lt tag stand2014 then none
   else some <|
     if f.unmuendigGestattet then (if f.vermerkt || f.inGesellschaft then ja else offen)
+    else if f.assistiert27a && !Datum.lt tag stand27a then (if f.inGesellschaft || f.lizenz then ja else offen)
     else if f.inGesellschaft then ofBool f.karte
     else ofBool (f.karte && f.lizenz)
 
@@ -132,9 +147,10 @@ def weitereLizenz (tag : Datum) (ausgestellt : Nat) (hoechstzahl : Option Nat) :
 /-! ## Fischbesatz mit nicht heimischen Arten (§ 53 Abs 3 und 4) -/
 
 /-- § 53 Abs 3 und 4: Darf eine in Wiener Gewässern nicht heimische Art ausgesetzt werden? `bewilligt`: Bewilligung des Magistrats.
+    Für heimische Arten ordnet Abs 3 nichts an (`none`).
     @key p53/abs3 -/
 def aussetzenErlaubt (tag : Datum) (heimisch bewilligt : Bool) : Option Bool :=
-  if Datum.lt tag stand2014 then none else some (heimisch || bewilligt)
+  if Datum.lt tag stand2014 || heimisch then none else some bewilligt
 
 /-- § 53 Abs 4: Darf die Bewilligung erteilt werden? Nur wenn sichergestellt ist, dass weder Lebensräume noch heimische Arten
     geschädigt werden und keine negativen Auswirkungen auf die Fischereiwirtschaft zu erwarten sind.
@@ -163,21 +179,26 @@ def schonzeitFangWegenKrankheit (tag : Datum) (bedrohlich angeordnet : Bool) : O
 
 /-! ## Sätze und Beispiele -/
 
-/-- **Satz (§ 55 Abs 1):** In Gesellschaft ist keine Lizenz nötig, die Karte bleibt nötig. -/
+/-- **Satz (§ 55 Abs 1):** In Gesellschaft ist keine Lizenz nötig, die Karte bleibt nötig (ohne Assistenz nach § 27a). -/
 theorem begleitung_ohne_lizenz (tag : Datum) (h : Datum.lt tag stand2014 = false) (l v : Bool) :
-    lizenzNoetig tag ⟨true, false, true, l, v⟩ = some false ∧ ausweise tag ⟨true, false, false, l, v⟩ = some nein := by
+    lizenzNoetig tag ⟨true, false, true, l, false, v⟩ = some nein ∧
+    ausweise tag ⟨true, false, false, l, false, v⟩ = some nein := by
   simp [lizenzNoetig, ausweise, h, ofBool]
 
-example : lizenzNoetig ⟨2026, 5, 1⟩ ⟨true, false, true, false, false⟩ = some false :=
+example : lizenzNoetig ⟨2026, 5, 1⟩ ⟨true, false, true, false, false, false⟩ = some nein :=
   (begleitung_ohne_lizenz _ (by decide) _ _).1
 
-example : lizenzNoetig ⟨2026, 5, 1⟩ ⟨false, false, true, false, false⟩ = some true ∧
-    lizenzNoetig ⟨2026, 5, 1⟩ ⟨false, true, false, false, false⟩ = some false ∧
-    ausweise ⟨2026, 5, 1⟩ ⟨false, false, true, true, false⟩ = some ja ∧
-    ausweise ⟨2026, 5, 1⟩ ⟨false, false, true, false, false⟩ = some nein ∧
-    ausweise ⟨2026, 5, 1⟩ ⟨false, true, false, false, true⟩ = some ja ∧
-    ausweise ⟨2026, 5, 1⟩ ⟨false, true, false, false, false⟩ = some offen ∧
-    ausweise ⟨2013, 5, 1⟩ ⟨false, true, false, false, false⟩ = none := by decide
+example : lizenzNoetig ⟨2026, 5, 1⟩ ⟨false, false, true, false, false, false⟩ = some ja ∧
+    lizenzNoetig ⟨2026, 5, 1⟩ ⟨false, true, false, false, false, false⟩ = some nein ∧
+    lizenzNoetig ⟨2026, 5, 1⟩ ⟨false, false, false, false, true, false⟩ = some offen ∧
+    ausweise ⟨2026, 5, 1⟩ ⟨false, false, true, true, false, false⟩ = some ja ∧
+    ausweise ⟨2026, 5, 1⟩ ⟨false, false, true, false, false, false⟩ = some nein ∧
+    ausweise ⟨2026, 5, 1⟩ ⟨false, false, false, true, true, false⟩ = some ja ∧
+    ausweise ⟨2026, 5, 1⟩ ⟨false, false, false, false, true, false⟩ = some offen ∧
+    ausweise ⟨2018, 4, 13⟩ ⟨false, false, false, true, true, false⟩ = some nein ∧
+    ausweise ⟨2026, 5, 1⟩ ⟨false, true, false, false, false, true⟩ = some ja ∧
+    ausweise ⟨2026, 5, 1⟩ ⟨false, true, false, false, false, false⟩ = some offen ∧
+    ausweise ⟨2013, 5, 1⟩ ⟨false, true, false, false, false, false⟩ = none := by decide
 
 example : zuzulassen ⟨2026, 5, 1⟩ true true = some true ∧ zuzulassen ⟨2026, 5, 1⟩ true false = some false ∧
     bestanden ⟨2026, 5, 1⟩ true true = some true ∧ bestanden ⟨2026, 5, 1⟩ true false = some false := by decide
@@ -193,7 +214,7 @@ example : entziehen ⟨2026, 5, 1⟩ true false false = some true ∧ entziehen 
 
 example : weitereLizenz ⟨2026, 5, 1⟩ 9 (some 10) = some true ∧ weitereLizenz ⟨2026, 5, 1⟩ 10 (some 10) = some false ∧
     weitereLizenz ⟨2026, 5, 1⟩ 100 none = some true ∧ aussetzenErlaubt ⟨2026, 5, 1⟩ false false = some false ∧
-    aussetzenErlaubt ⟨2026, 5, 1⟩ false true = some true ∧ aussetzenErlaubt ⟨2026, 5, 1⟩ true false = some true ∧
+    aussetzenErlaubt ⟨2026, 5, 1⟩ false true = some true ∧ aussetzenErlaubt ⟨2026, 5, 1⟩ true false = none ∧
     bewilligungZulaessig ⟨2026, 5, 1⟩ ja ja ja = some ja ∧ bewilligungZulaessig ⟨2026, 5, 1⟩ ja ja offen = some offen ∧
     bewilligungZulaessig ⟨2026, 5, 1⟩ nein ja ja = some nein := by decide
 
