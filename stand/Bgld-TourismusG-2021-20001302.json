@@ -43,7 +43,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean",
+        "AustrianLawLean/TourismusAbg/Ferienwohnungen.lean"
       ],
       "land": "Burgenland",
       "notiz": "Ferienwohnungen"
@@ -90,6 +91,20 @@
       ],
       "land": "Burgenland",
       "notiz": "Promillesätze, Ortsklassen, Höchstbeträge, Grenze 20 Euro"
+    },
+    {
+      "kurz": "Bgld. TourismusG 2021",
+      "gesetzesnummer": "20001302",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40028995",
+      "hash": "sha256:995c96045b63eceac74fd876b126eb2d8b44b7a099a59beec1c35b1587c00c74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Ferienwohnungen.lean"
+      ],
+      "land": "Burgenland"
     }
   ]
 }

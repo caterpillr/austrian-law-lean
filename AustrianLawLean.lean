@@ -4339,6 +4339,7 @@ import AustrianLawLean.TNG.Werbung
 import AustrianLawLean.TNG.Zahlung
 import AustrianLawLean.TNRSG.Jugendliche
 import AustrianLawLean.TNRSG.Rauchverbot
+import AustrianLawLean.TourismusAbg.Ferienwohnungen
 import AustrianLawLean.TourismusAbg.Naechtigungsabgabe
 import AustrianLawLean.TourismusAbg.NaechtigungsabgabeAllaussagen
 import AustrianLawLean.TourismusAbg.Tourismusbeitrag

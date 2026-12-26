@@ -2472,6 +2472,36 @@
   "land": "Oberösterreich"
  },
  {
+  "name": "Freizeitwohnungspauschale (Oberösterreich)",
+  "gruppe": "Landesabgaben",
+  "erhebung": "Land Oberösterreich (§ 54 Abs 1 Oö. TourG 2018); Zuschlag der Gemeinde (§ 57)",
+  "grundlage": [
+   {
+    "kurz": "Oö. TourismusG 2018",
+    "norm": "§ 54",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40024550/LOO40024550.html"
+   },
+   {
+    "kurz": "Oö. TourismusG 2018",
+    "norm": "§ 55",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40024551/LOO40024551.html"
+   },
+   {
+    "kurz": "Oö. TourismusG 2018",
+    "norm": "§ 57",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40018517/LOO40018517.html"
+   }
+  ],
+  "satz": "jährlich das 36fache (Wohnung bis 50 m² Nutzfläche, Dauercamper) oder das 54fache (darüber) der Ortstaxe; bei 2,60 Euro also 93,60 oder 140,40 Euro; die Gemeinde kann einen Zuschlag bis 150 % oder 200 % der Pauschale festsetzen – Stand RIS 26. 12. 2026",
+  "module": [
+   "AustrianLawLean/TourismusAbg/Ferienwohnungen.lean"
+  ],
+  "satzname": "ooe_pauschale_ab_november",
+  "anmerkung": "Freizeitwohnung ist eine Wohnung, die länger als 26 Wochen im Tourismusjahr keinen Hauptwohnsitz darstellt und zur Freizeit genutzt wird, mit Ausnahmen (§ 54 Abs 2 bis 4). Zu entrichten hat die Pauschale die Eigentümerin oder der Eigentümer.",
+  "quelle": "Oö. TourismusG 2018 §§ 54, 55, 57 (RIS LOO40024550, LOO40024551, LOO40018517)",
+  "land": "Oberösterreich"
+ },
+ {
   "name": "Pflichtbeitrag zum Tourismusverband (Tirol)",
   "gruppe": "Landesabgaben",
   "erhebung": "regionale Tourismusverbände nach § 1 Tiroler TourismusG 2006",
