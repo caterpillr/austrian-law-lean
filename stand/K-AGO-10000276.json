@@ -127,5 +127,15 @@
         "AustrianLawLean/KtnGBWO/Wahlrecht.lean"
       ]
     }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "K-AGO §104",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Haushalt.lean"
+      ]
+    }
   ]
 }

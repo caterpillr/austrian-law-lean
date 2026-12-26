@@ -2116,6 +2116,54 @@
       "dateien": [
         "AustrianLawLean/StmkLBG/Grab.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NÖ GdO 1973 §90",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Haushalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NÖ GdO 1973 §90",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Haushalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NÖ GdO 1973 §90",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Haushalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdO OÖ 1990 §106",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Haushalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdO Bgld 2003 §75",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Haushalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdO Bgld 2003 §87",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Haushalt.lean"
+      ]
     }
   ]
 }
