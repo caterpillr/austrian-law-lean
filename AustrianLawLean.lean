@@ -1745,6 +1745,7 @@ import AustrianLawLean.Fragen.Behinderung
 import AustrianLawLean.Fragen.BeitragsgrundlageAllaussagen
 import AustrianLawLean.Fragen.Bemessung
 import AustrianLawLean.Fragen.Bergfuehrer
+import AustrianLawLean.Fragen.BergwanderSchulen
 import AustrianLawLean.Fragen.Berufsreifepruefung
 import AustrianLawLean.Fragen.BerufsreifepruefungAnerkennung
 import AustrianLawLean.Fragen.BerufsreifepruefungLehrgang
@@ -1987,6 +1988,7 @@ import AustrianLawLean.Fragen.Kopftuchverbot
 import AustrianLawLean.Fragen.KorruptionAllaussagen
 import AustrianLawLean.Fragen.Kraftstoff
 import AustrianLawLean.Fragen.Krankenanstalten
+import AustrianLawLean.Fragen.KrankenanstaltenOoe
 import AustrianLawLean.Fragen.KrankenanstaltenPatienten
 import AustrianLawLean.Fragen.Krankenstand
 import AustrianLawLean.Fragen.Krankenversicherung
@@ -3111,6 +3113,8 @@ import AustrianLawLean.KtnBiWG.Wanderung
 import AustrianLawLean.KtnBiWG.Zucht
 import AustrianLawLean.KtnBSFG.Befugnis
 import AustrianLawLean.KtnBSFG.Bergfuehrer
+import AustrianLawLean.KtnBSFG.Schulen
+import AustrianLawLean.KtnBSFG.Wanderfuehrer
 import AustrianLawLean.KtnBStG.Angehoerige
 import AustrianLawLean.KtnBStG.Bestimmung
 import AustrianLawLean.KtnBStG.Fristen
@@ -3565,7 +3569,10 @@ import AustrianLawLean.OoeJagdG.Jagdkarte
 import AustrianLawLean.OoeJagdG.Wild
 import AustrianLawLean.OoeJSchG.Querschnitt
 import AustrianLawLean.OoeJSchG.QuerschnittAllaussagen
+import AustrianLawLean.OoeKAG.Betrieb
+import AustrianLawLean.OoeKAG.Gebuehren
 import AustrianLawLean.OoeKAG.Kostenbeitrag
+import AustrianLawLean.OoeKAG.Patient
 import AustrianLawLean.OoeKBBG.Betrieb
 import AustrianLawLean.OoeKBBG.Gruppen
 import AustrianLawLean.OoeKBBG.Kindergartenpflicht
@@ -4892,6 +4899,8 @@ import AustrianLawLean.VBG.Entlohnung
 import AustrianLawLean.VbgBauG.Querschnitt
 import AustrianLawLean.VbgBergfG.Befugnis
 import AustrianLawLean.VbgBergfG.Bergfuehrer
+import AustrianLawLean.VbgBergfG.Schulen
+import AustrianLawLean.VbgBergfG.Wanderfuehrer
 import AustrianLawLean.VbgBestG.Bestimmung
 import AustrianLawLean.VbgBestG.Fristen
 import AustrianLawLean.VbgBestG.Grab
