@@ -160,7 +160,7 @@ geprüften Absätze; andere Vorschriften (§§ 13, 15, 19 und weitere) bleiben u
 * @nicht-modelliert 10011336/p7/abs4/satz1: Ob andere gefährdet oder behindert werden, ist Wertung des Aufrufers.
 * @nicht-modelliert 10011336/p7/abs5/satz3: Leit- oder Sperrlinien gegen die Einbahn anzubringen ist Sache der Behörde.
 * Die Strafen (§ 99 StVO), das Verschulden und die Verschuldensteilung (Rechtssätze oben), die Reihenfolge des Einlassens beim
-  Reißverschlusssystem (Abs 5, „jeweils im Wechsel“), der Reißverschluss bei Radfahrstreifen und Radwegen (Abs 5 Satz 2), die Sicherung
+  Reißverschlusssystem (Abs 5, „jeweils im Wechsel“), der Reißverschluss bei Radfahrstreifen und Radwegen (Abs 5 Satz 2; siehe `StVO.Vorrangverzicht`), die Sicherung
   der Gegenfahrbahn durch Leit- und Sperrlinien (§ 7 Abs 5 Satz 3), Gleise an beiden Fahrbahnrändern über die Wertung hinaus (§ 7 Abs 1 Satz 2
   nur als Wertung), das Zufahren zum linken Fahrbahnrand bei Gefährdung (§ 7 Abs 4 Satz 1: eigene Wertung im Aufruf), das Verhalten gegenüber
   Schienenfahrzeugen (§ 28 Abs 2), Bodenmarkierungen (§ 9 Abs 6), die Anzeige der Schienenfahrzeuge (eisenbahnrechtlich, Abs 4).

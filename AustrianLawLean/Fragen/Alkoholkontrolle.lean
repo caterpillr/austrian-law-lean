@@ -11,11 +11,12 @@ namespace AustrianLawLean.Fragen.Alkoholkontrolle
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open StVO.AlkoholKontrolle
 
-/-- **Frage:** Darf die Polizei Sie ohne jeden Verdacht zum Alkotest auffordern? **Antwort:** Ja, solange Sie in Österreich ein Fahrzeug lenken, es starten oder das gerade versuchen, auch mit dem Fahrrad. Dasselbe gilt für Fahrlehrer und Begleiter bei Übungsfahrten. Sind Sie nicht mehr unterwegs, braucht die Polizei einen Verdacht: dass Sie betrunken gefahren sind oder dass Ihr Verhalten mit einem Unfall zusammenhängt. Wer den Test am Alkomaten verweigert, wird so streng bestraft wie jemand mit 1,6 Promille. -/
+/-- **Frage:** Darf die Polizei Sie ohne jeden Verdacht zum Alkotest auffordern? **Antwort:** Ja, solange Sie in Österreich ein Fahrzeug lenken, es starten oder das gerade versuchen, auch mit dem Fahrrad. Dasselbe gilt für Fahrlehrer und Begleiter bei Übungsfahrten. Sind Sie nicht mehr unterwegs, braucht die Polizei einen Verdacht: dass Sie betrunken gefahren sind oder dass Ihr Verhalten mit einem Unfall zusammenhängt. Wer den Test am Alkomaten verweigert, für den gilt derselbe Strafrahmen wie für jemanden mit 1,6 Promille. -/
 theorem frage_kontrolle_ohne_verdacht :
     untersuchungErlaubt (.bundespolizei true) .lenktOderVersucht = true ∧ untersuchungErlaubt (.bundespolizei true) .begleitetOderBildetAus = true ∧
     untersuchungErlaubt (.bundespolizei true) .verdachtGelenkt = true ∧ untersuchungErlaubt (.bundespolizei true) .verhaltenAmUnfallsort = true ∧
-    untersuchungErlaubt (.bundespolizei true) .keiner = false ∧ mussAlkomattestDulden (.bundespolizei true) .lenktOderVersucht true = true := by decide
+    untersuchungErlaubt (.bundespolizei true) .keiner = false ∧ mussAlkomattestDulden (.bundespolizei true) .lenktOderVersucht true = true ∧
+    StVO.Alkohol.strafeVerweigerung true = StVO.Alkohol.sanktion {} (.blut 160) := by decide
 
 /-- **Frage:** Können Sie statt des Alkomaten eine Blutabnahme verlangen? **Antwort:** Nein, den Test am Alkomaten müssen Sie in Österreich trotzdem machen. Danach können Sie aber in einem öffentlichen Spital verlangen, dass man Ihnen Blut abnimmt, wenn der Test eine Beeinträchtigung ergeben hat. Der Arzt schickt die Probe an die Polizei; selbst hinbringen dürfen Sie sie nicht. Bestätigt das Blut die Beeinträchtigung, zahlen Sie die Untersuchung. -/
 theorem frage_kontrolle_blut_verlangen :
@@ -23,7 +24,7 @@ theorem frage_kontrolle_blut_verlangen :
     spitalMussBlutAbnehmen (.verlangtSelbst false) = false ∧ uebermittlungOrdnungsgemaess .probandSelbst ja = nein ∧
     kostenTraegtUntersuchter true true = true ∧ kostenTraegtUntersuchter true false = false := by decide
 
-/-- **Frage:** Müssen Sie nach einer Verkehrskontrolle eine Blutabnahme dulden? **Antwort:** Meist nicht. In Österreich müssen Sie das nur in zwei Fällen. Entweder sind Sie verdächtig, betrunken zu sein, und können aus gesundheitlichen oder ähnlichen Gründen nicht in den Alkomaten blasen. Oder ein Arzt hat Sie wegen des Verdachts auf Drogen untersucht und eine passende Beeinträchtigung festgestellt. -/
+/-- **Frage:** Müssen Sie nach einer Verkehrskontrolle eine Blutabnahme dulden? **Antwort:** Nein, außer in zwei Fällen, die das Gesetz in Österreich nennt. Entweder sind Sie verdächtig, betrunken zu sein, und können aus gesundheitlichen oder ähnlichen Gründen nicht in den Alkomaten blasen. Oder ein Arzt hat Sie wegen des Verdachts auf Drogen untersucht und eine passende Beeinträchtigung festgestellt. -/
 theorem frage_kontrolle_blut_dulden (t : Atemtest) (v : AustrianLawLean.Grundlagen.Wertung.Wertung) (g : Bool) :
     (mussBlutabnahmeAlkoholDulden t v g = ja → t = .personNichtMoeglich ∧ v = ja ∧ g = true) ∧ (mussBlutabnahmeSuchtgiftDulden g v = ja → g = true ∧ v = ja) ∧
     mussBlutabnahmeAlkoholDulden .personNichtMoeglich ja true = ja ∧ mussBlutabnahmeSuchtgiftDulden true ja = ja :=

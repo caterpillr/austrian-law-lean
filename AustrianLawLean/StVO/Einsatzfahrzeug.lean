@@ -8,7 +8,7 @@ import AustrianLawLean.StVO.Vorrang
 Fassung: RIS, Straßenverkehrsordnung 1960 (Gesetzesnummer `10011336`), geltende Fassung am 26. Dezember 2026. § 26 (`NOR40245676`) in Kraft ab
 1. Oktober 2022, § 26a (`NOR40261449`) in Kraft ab 1. Juli 2024, § 2 (`NOR40276985`) in Kraft ab 1. Oktober 2026.
 
-* **Einsatzfahrzeug** ist ein Rettungs-, Feuerwehr- oder Polizeiauto nur, solange Blaulicht oder Folgetonhorn eingeschaltet ist. Beides darf nur bei dringenden Einsätzen verwendet werden.
+* **Einsatzfahrzeug** ist ein Rettungs-, Feuerwehr- oder Polizeiauto nur, solange Blaulicht oder Folgetonhorn eingeschaltet ist. Beides darf nur bei dringenden Einsätzen verwendet werden und, soweit nötig, bei Staatsbesuchen, Staatsakten und völkerrechtlichen Verpflichtungen. Das Blaulicht allein darf aus Gründen der Verkehrssicherheit auch am Einsatzort und bei einer vorgeschriebenen Transportbegleitung laufen.
 * **An Verkehrsverbote und Beschränkungen** ist es dann nicht gebunden, darf aber niemanden gefährden und nichts beschädigen. Bei Rot muss es zuerst anhalten.
 * **Alle anderen** müssen Platz machen und dürfen nicht unmittelbar hinterherfahren.
 * **Ohne Blaulicht** dürfen Polizei, Rettung (seit 1. Juli 2024), Feuerwehr und einige andere Dienste auf nötigen Dienstfahrten im Halteverbot stehen, Busspuren benützen und schneller fahren.
@@ -27,7 +27,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §26“, „StVO §26
 
 ## Befunde
 
-* **Blaulicht bei Rot gibt keinen Vorrang** (`gruen_geht_vor`): Wer Grün hat, hat Vorrang. Er muss dem Einsatzfahrzeug aber trotzdem Platz machen, sobald er es bemerken kann; bei einem Unfall wird das Verschulden oft geteilt.
+* **Blaulicht bei Rot gibt keinen Vorrang** (`gruen_geht_vor`): Wer Grün hat, hat Vorrang. Er muss dem Einsatzfahrzeug aber trotzdem Platz machen, sobald er es bemerken kann. Nach einem Vermerk zu OGH RS0074442 ist diese Pflicht eine Schutznorm: Wer sie verletzt, muss beweisen, dass ihn kein Vorwurf trifft.
 * **Rettung vor Feuerwehr vor Polizei** (`blaulicht_rangfolge_beispiele`): Für zwei Rettungsautos sagt das Gesetz nichts.
 * **Radweg für die Polizei** (`dienstfahrt_beispiele`): Streifenwagen dürfen ihn nur benützen, wenn es unerlässlich ist; für das Halteverbot genügt, dass es erforderlich ist.
 * **Der Bus hat innerorts Vortritt, im Freiland nicht** (`bus_abfahrt_beispiele`).
@@ -35,7 +35,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §26“, „StVO §26
 ## Auslegung
 
 * **Busspur auf Dienstfahrten:** Das Modell verlangt auch dafür, dass es der Dienst erfordert, weil der Satz an die Dienstfahrt anknüpft.
-* **Verbot zu gefährden (§ 26a Abs 1 letzter Satz):** Es steht nach dem Satz über die Polizei auf Radfahranlagen. Das Modell wendet es auf alle Fälle des Abs 1 an.
+* **Verbot zu gefährden (§ 26a Abs 1 letzter Satz):** Es steht nach dem Satz über die Polizei auf Radfahranlagen. Das Modell wendet es auf alle Fälle des Abs 1 an. Bezieht man es nur auf Radfahranlagen, steht es den übrigen Befreiungen, etwa für das Halteverbot, nicht entgegen (`gefaehrdungsverbot_lesarten`).
 * **Bei Rot Platz machen:** Ob man dafür selbst bei Rot in die Kreuzung fahren darf, sagt das Gesetz nicht.
 * **Zwei gleichrangige Einsatzfahrzeuge:** `nichtGeregelt`.
 
@@ -78,8 +78,8 @@ def istEinsatzfahrzeug (berechtigtAusgestattet : Bool) (s : Signale) : Bool := b
 inductive Zweck where
   /-- Gefahr im Verzug, etwa die Fahrt zum oder vom Ort der dringenden Hilfe oder zu einem sonstigen dringenden Einsatz (Satz 1). -/
   | gefahrImVerzug
-  /-- Protokoll eines Staatsbesuchs oder Staatsakts oder völkerrechtliche Verpflichtung, soweit notwendig (Satz 2). -/
-  | staatsaktOderVoelkerrecht
+  /-- Protokoll eines Staatsbesuchs oder Staatsakts oder völkerrechtliche Verpflichtung (Satz 2), nur „soweit als notwendig“ (`notwendig`). -/
+  | staatsaktOderVoelkerrecht (notwendig : Wertung)
   /-- Absicherung am Ort der Hilfeleistung oder des Einsatzes (Satz 3). -/
   | amEinsatzort
   /-- Behördlich vorgeschriebene Transportbegleitung (Satz 3). -/
@@ -92,21 +92,25 @@ inductive Zweck where
     * @key p26/abs1/satz1
     * @key p26/abs1/satz2
     * @key p26/abs1/satz3 -/
-def signaleErlaubt (z : Zweck) (s : Signale) : Bool :=
-  match z with
-  | .gefahrImVerzug | .staatsaktOderVoelkerrecht => true
-  | .amEinsatzort | .transportbegleitung => !s.folgetonhorn
-  | .sonst => !s.blaulicht && !s.folgetonhorn
+def signaleErlaubt (z : Zweck) (s : Signale) : Wertung :=
+  if !s.blaulicht && !s.folgetonhorn then ja
+  else match z with
+    | .gefahrImVerzug => ja
+    | .staatsaktOderVoelkerrecht notwendig => notwendig
+    | .amEinsatzort | .transportbegleitung => ofBool (!s.folgetonhorn)
+    | .sonst => nein
 
 /-- Befund: Ein Rettungsauto ohne eingeschaltetes Signal ist kein Einsatzfahrzeug; Blaulicht allein genügt. Am Unfallort darf das Blaulicht laufen, das
     Folgetonhorn nicht. -/
 theorem signale_beispiele :
     istEinsatzfahrzeug true ⟨false, false⟩ = false ∧ istEinsatzfahrzeug true ⟨true, false⟩ = true ∧ istEinsatzfahrzeug true ⟨false, true⟩ = true ∧
     istEinsatzfahrzeug false ⟨true, true⟩ = false ∧
-    signaleErlaubt .gefahrImVerzug ⟨true, true⟩ = true ∧ signaleErlaubt .staatsaktOderVoelkerrecht ⟨true, true⟩ = true ∧
-    signaleErlaubt .amEinsatzort ⟨true, false⟩ = true ∧ signaleErlaubt .amEinsatzort ⟨true, true⟩ = false ∧
-    signaleErlaubt .transportbegleitung ⟨true, false⟩ = true ∧ signaleErlaubt .transportbegleitung ⟨true, true⟩ = false ∧
-    signaleErlaubt .sonst ⟨true, false⟩ = false ∧ signaleErlaubt .sonst ⟨false, true⟩ = false ∧ signaleErlaubt .sonst ⟨false, false⟩ = true := by
+    signaleErlaubt .gefahrImVerzug ⟨true, true⟩ = ja ∧ signaleErlaubt (.staatsaktOderVoelkerrecht ja) ⟨true, true⟩ = ja ∧
+    signaleErlaubt (.staatsaktOderVoelkerrecht nein) ⟨true, true⟩ = nein ∧ signaleErlaubt (.staatsaktOderVoelkerrecht offen) ⟨true, false⟩ = offen ∧
+    signaleErlaubt (.staatsaktOderVoelkerrecht nein) ⟨false, false⟩ = ja ∧
+    signaleErlaubt .amEinsatzort ⟨true, false⟩ = ja ∧ signaleErlaubt .amEinsatzort ⟨true, true⟩ = nein ∧
+    signaleErlaubt .transportbegleitung ⟨true, false⟩ = ja ∧ signaleErlaubt .transportbegleitung ⟨true, true⟩ = nein ∧
+    signaleErlaubt .sonst ⟨true, false⟩ = nein ∧ signaleErlaubt .sonst ⟨false, true⟩ = nein ∧ signaleErlaubt .sonst ⟨false, false⟩ = ja := by
   decide
 
 /-! ## Rechte des Lenkers (§ 26 Abs 2 und 3) -/
@@ -331,12 +335,46 @@ theorem dienstfahrt_beispiele :
     dienstBefreit .halteOderParkverbot { streife with dienst := .rettung, amTag := ⟨2024, 6, 30⟩ } = nein := by
   decide
 
-/-- § 26a Abs 1a: Ist ein mit Blaulicht und Folgetonhorn ausgestattetes Fahrzeug auch **außerhalb** einer Einsatzfahrt befreit? Von der Busspur (`busspur`) immer; vom Fahrverbot
+/-- § 26a Abs 1 in der engeren Lesart: Satz 4 (nicht gefährden, nichts beschädigen, den Radverkehr nicht übermäßig behindern) bezieht sich nur auf Radfahranlagen. Nur zum Vergleich;
+    das Modell folgt `dienstBefreit`. -/
+def dienstBefreitSatz4NurRadanlagen (r : Dienstregel) (d : Dienstfahrt) : Wertung :=
+  if r == .radfahranlage then dienstBefreit r d else dienstBefreit r { d with gefaehrdetOderBehindertRad := nein }
+
+/-- Lesarten zu Satz 4: Gefährdet der Streifenwagen im Halteverbot oder auf der Busspur jemanden, ist er nach dem Modell nicht befreit, nach der engeren Lesart schon. Auf Radfahranlagen und
+    ohne Gefährdung sagen beide dasselbe. -/
+theorem gefaehrdungsverbot_lesarten (r : Dienstregel) (d : Dienstfahrt) :
+    dienstBefreit .halteOderParkverbot { streife with gefaehrdetOderBehindertRad := ja } = nein ∧
+    dienstBefreitSatz4NurRadanlagen .halteOderParkverbot { streife with gefaehrdetOderBehindertRad := ja } = ja ∧
+    dienstBefreit .busspur { streife with gefaehrdetOderBehindertRad := ja } = nein ∧
+    dienstBefreitSatz4NurRadanlagen .busspur { streife with gefaehrdetOderBehindertRad := ja } = ja ∧
+    dienstBefreitSatz4NurRadanlagen .radfahranlage d = dienstBefreit .radfahranlage d ∧
+    (d.gefaehrdetOderBehindertRad = nein → dienstBefreitSatz4NurRadanlagen r d = dienstBefreit r d) := by
+  refine ⟨by decide, by decide, by decide, by decide, rfl, ?_⟩
+  intro h
+  cases r <;> simp [dienstBefreitSatz4NurRadanlagen, dienstBefreit, h]
+
+/-- Regeln, um die es in § 26a Abs 1a geht. -/
+inductive Abs1aRegel where
+  /-- Fahrstreifen oder Straße für Omnibusse. -/
+  | busspur
+  /-- Fahrverbot oder „Einfahrt verboten“ (§ 52 lit a Z 1 und 2). -/
+  | fahrverbotOderEinfahrtVerboten
+  /-- Vorgeschriebene Fahrtrichtung (§ 52 lit b Z 15). -/
+  | vorgeschriebeneFahrtrichtung
+  /-- Jede andere Regel, etwa Halteverbot oder Geschwindigkeit. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 26a Abs 1a: Ist ein mit Blaulicht und Folgetonhorn ausgestattetes Fahrzeug auch **außerhalb** einer Einsatzfahrt befreit? Von der Busspur immer; vom Fahrverbot
     und Einfahrt-verboten-Zeichen (§ 52 lit a Z 1 und 2) und von der vorgeschriebenen Fahrtrichtung (§ 52 lit b Z 15) nur, wenn für andere Kraftfahrzeuge und Fuhrwerke Ausnahmen
-    bestehen. `ausgestattet` heißt: nach den kraftfahrrechtlichen Vorschriften (§ 20 KFG); dass ein Blaulicht bloß angebracht ist, genügt nicht.
+    bestehen; von anderen Regeln nach Abs 1a nie. `ausgestattet` heißt: nach den kraftfahrrechtlichen Vorschriften (§ 20 KFG); dass ein Blaulicht bloß angebracht ist, genügt nicht.
     * @key p26a/abs1a/satz1
     * @key p26a/abs1a/satz2 -/
-def abs1aBefreit (ausgestattet busspur ausnahmenFuerAndere : Bool) : Bool := ausgestattet && (busspur || ausnahmenFuerAndere)
+def abs1aBefreit (r : Abs1aRegel) (ausgestattet ausnahmenFuerAndere : Bool) : Bool :=
+  ausgestattet && (match r with
+    | .busspur => true
+    | .fahrverbotOderEinfahrtVerboten | .vorgeschriebeneFahrtrichtung => ausnahmenFuerAndere
+    | .andere => false)
 
 /-! ## Linienbus (§ 26a Abs 2 und 3) -/
 
@@ -365,7 +403,10 @@ theorem bus_abfahrt_beispiele :
     buslenkerRichtig true nein = ja ∧ buslenkerRichtig true ja = nein ∧ buslenkerRichtig false nein = nein ∧ buslenkerRichtig true offen = offen ∧
     haltenAufBusspurRichtig true true false nein = ja ∧ haltenAufBusspurRichtig true false false ja = nein ∧
     haltenAufBusspurRichtig true true true nein = nein ∧ haltenAufBusspurRichtig true true true ja = ja ∧ haltenAufBusspurRichtig false false true nein = ja ∧
-    abs1aBefreit true false true = true ∧ abs1aBefreit true false false = false ∧ abs1aBefreit true true false = true ∧ abs1aBefreit false true true = false := by
+    abs1aBefreit .busspur true false = true ∧ abs1aBefreit .busspur false true = false ∧
+    abs1aBefreit .fahrverbotOderEinfahrtVerboten true true = true ∧ abs1aBefreit .fahrverbotOderEinfahrtVerboten true false = false ∧
+    abs1aBefreit .vorgeschriebeneFahrtrichtung true true = true ∧ abs1aBefreit .vorgeschriebeneFahrtrichtung true false = false ∧
+    abs1aBefreit .andere true true = false := by
   decide
 
 /-! ## Post, Paketdienst, Werttransport (§ 26a Abs 4) -/

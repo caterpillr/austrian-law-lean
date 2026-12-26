@@ -19,7 +19,7 @@ Das Verhalten vor dem Zebrastreifen (Abs 2) steht in `StVO.Schutzweg`.
 Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §9“; gelesen wurden je Gericht die meistzitierten und die neuesten Rechtssätze. Die meisten betreffen den Schutzweg (`StVO.Schutzweg`).
 
 * **VwGH 2000/02/0298** (Dokumentnummer `JWR_2000020298_20010420X02`): Die Richtungspfeile können auch das Umkehren verbieten, weil »schon die Einleitung des Umkehrmanövers nicht erlaubt ist«. Siehe `StVO.Fahrmanoever`.
-* **VwGH Ra 2020/11/0221** (`ECLI:AT:VWGH:2022:RA2020110221.L02`): Umkehren über eine doppelte Sperrlinie im Autobahntunnel ist ein schwerer Verstoß, auch für den Führerschein.
+* **VwGH Ra 2020/11/0221** (`ECLI:AT:VWGH:2022:RA2020110221.L02`): Wer in einem langen Autobahntunnel mit Gegenverkehr über eine doppelte Sperrlinie umkehrt, begeht mehrere schwere Verstöße zugleich. Dass damit »besonders gefährlicher Verhältnisse« im Sinn des Führerscheingesetzes vorliegen, ist nach dem VwGH »nicht von der Hand zu weisen«.
 
 ## Befunde
 
@@ -99,12 +99,20 @@ inductive Grund where
   | haltTafel
   deriving DecidableEq, Repr
 
+/-- Welche Haltelinie zählt. -/
+inductive Linie where
+  /-- Die vom Kreuzungsmittelpunkt weiter entfernte oder die einzige. -/
+  | hintereOderEinzige
+  /-- Die dem Kreuzungsmittelpunkt nähere. -/
+  | vordere
+  deriving DecidableEq, Repr
+
 /-- Bis wohin oder wo zu halten ist. -/
 inductive Halteort where
-  /-- An der vom Kreuzungsmittelpunkt weiter entfernten (oder einzigen) Linie. -/
-  | ersteLinie
-  /-- Bis zur Linie, die dem Kreuzungsmittelpunkt näher ist. -/
-  | zweiteLinie
+  /-- Es darf nur bis zu dieser Linie herangefahren werden (Abs 3). -/
+  | heranfahrenBis (l : Linie)
+  /-- An dieser Linie ist anzuhalten (Abs 4). -/
+  | anhaltenAn (l : Linie)
   /-- § 9 bestimmt keinen Ort. -/
   | nichtGeregelt
   deriving DecidableEq, Repr
@@ -115,17 +123,20 @@ inductive Halteort where
     * @key p9/abs3
     * @key p9/abs4
     * @key p9/abs4a -/
-def halteort (h : Haltelinien) (_g : Grund) (einspurig vorfahrenNach12Abs5 : Bool) : Halteort :=
-  match h with
-  | .keine => .nichtGeregelt
-  | .eine => .ersteLinie
-  | .zwei => if einspurig && vorfahrenNach12Abs5 then .zweiteLinie else .ersteLinie
+def halteort (h : Haltelinien) (g : Grund) (einspurig vorfahrenNach12Abs5 : Bool) : Halteort :=
+  let linie : Linie := if h == .zwei && einspurig && vorfahrenNach12Abs5 then .vordere else .hintereOderEinzige
+  match h, g with
+  | .keine, _ => .nichtGeregelt
+  | _, .geregelteKreuzung => .heranfahrenBis linie
+  | _, .haltTafel => .anhaltenAn linie
 
-/-- Befund: Nur das einspurige Fahrzeug, das vorfahren darf, kommt bis zur vorderen Linie. -/
+/-- Befund: Nur das einspurige Fahrzeug, das vorfahren darf, kommt bis zur vorderen Linie. An der Ampel ist die Linie die Grenze für das Heranfahren, beim Zeichen „Halt“ der Ort, an dem
+    man stehen bleiben muss. -/
 theorem haltelinie_beispiele :
-    halteort .zwei .geregelteKreuzung true true = .zweiteLinie ∧ halteort .zwei .geregelteKreuzung false true = .ersteLinie ∧
-    halteort .zwei .geregelteKreuzung true false = .ersteLinie ∧ halteort .eine .haltTafel true true = .ersteLinie ∧
-    halteort .keine .haltTafel true true = .nichtGeregelt := by
+    halteort .zwei .geregelteKreuzung true true = .heranfahrenBis .vordere ∧ halteort .zwei .geregelteKreuzung false true = .heranfahrenBis .hintereOderEinzige ∧
+    halteort .zwei .geregelteKreuzung true false = .heranfahrenBis .hintereOderEinzige ∧ halteort .eine .geregelteKreuzung true true = .heranfahrenBis .hintereOderEinzige ∧
+    halteort .eine .haltTafel true true = .anhaltenAn .hintereOderEinzige ∧ halteort .zwei .haltTafel true true = .anhaltenAn .vordere ∧
+    halteort .keine .haltTafel true true = .nichtGeregelt ∧ halteort .keine .geregelteKreuzung true true = .nichtGeregelt := by
   decide
 
 /-! ## Einordnen nach Markierungen (Abs 5 und 6) -/

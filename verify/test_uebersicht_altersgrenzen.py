@@ -145,6 +145,7 @@ SOLL = [
     ("linienpilot", "Pilotenverordnung (EU)", "02011R1178-20260430", "ZLPV/Mindestalter", "b04273143a"),
     ("jugendhilfeEnde", "§ 33 Wiener + § 31 Steiermärkisches + § 5 Tiroler + § 48 Kärntner Kinder- und Jugendhilfegesetz", "LWI40004875 LST40014817 LTI40045528 LKT40008934", "WKJHG/JungeErwachsene StKJHG/JungeErwachsene TKJHG/JungeErwachsene KKJHG/JungeErwachsene", "0f70371ae3"),
     ("schischuleKaernten", "§ 9a Kärntner Schischulgesetz", "LKT40016795", "KtnSSchG/Ausbildung", "8b50c806ed"),
+    ("jugendvertrauensrat", "§ 126 Arbeitsverfassungsgesetz", "NOR40123106", "ArbVG/Jugendvertretung124", "1b22ccfc75"),
     ("motorradADirekt", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "67b9264772"),
     ("bus", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "cab704a9d8"),
     ("familienbeihilfeEnde", "§ 2 Familienlastenausgleichsgesetz", "NOR40280887", "FLAG/Familienbeihilfe", "ba0e589f15"),
@@ -184,7 +185,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "de4302c4fe28cf5b"
+REST = "64bba12292148ef1"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),
