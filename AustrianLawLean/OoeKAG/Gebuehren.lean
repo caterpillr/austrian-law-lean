@@ -69,6 +69,9 @@ sind nicht berücksichtigt.
   Aufnahme in stationäre Behandlung iSd. § 46 Abs. 3 Oö. KAG 1997 gar nicht bedurfte.« (`unterhaltspflichtige`)
 * VwGH 13. 8. 2003, 2002/11/0222 (ECLI:AT:VWGH:2003:2002110222.X01): bei Ablehnung der Leistungspflicht durch den Sozialversicherungsträger
   ist der Patient zur Zahlung verpflichtet; die Auffassungsunterschiede sind im Leistungsstreitverfahren auszutragen.
+* VwGH 18. 12. 2006, 2003/11/0267 (ECLI:AT:VWGH:2006:2003110267.X01), zu §§ 45 Abs 3 und 54: »Aus einer vom Patienten unterschriebenen
+  Verpflichtungserklärung ergibt sich unzweifelhaft, dass dieser Patient damit die Aufnahme in die Sonderklasse des Krankenhauses verlangt
+  hat.« (nicht modelliert).
 * Abfragen nach ‚Oö. KAG 1997 § 56‘ (Justiz, VwGH, LVwG) ohne Treffer, Stand 26. Dezember 2026, nur Rechtssätze.
 
 ## Spannungen
