@@ -1,0 +1,39 @@
+# Bericht: Eigenkapitalersatz-Gesetz vollständig, 26. 12. 2026
+
+Branch `ekeg-paket`. Kein Mensch hat die rechtliche Richtigkeit geprüft. Bisher waren §§ 1 bis 5, 14 und 18 zum Teil erfasst. Jetzt ist jeder Paragraph gerechnet oder mit Grund unter ‚Nicht modelliert‘.
+
+## Was dazukommt
+
+* `EKEG/Gesellschafter.lean` (§§ 5 bis 13): Kontrolle, Absprachen, Treuhand, mittelbare Beteiligung, Konzern, stille Gesellschaft, Ausnahmen, Sanierungsprivileg.
+* `EKEG/Sicherheiten.lean` (§§ 14 Abs 2, 15, 16): Kontokorrent, Bürgschaft und Pfand, Ersatz, Freistellung, Erstattung, Wissen des Dritten.
+* `EKEG/Eigenkapitalersatz.lean`: ergänzt um § 2 Abs 3 und § 3 Abs 3, Schlüssel je Satz. Kein bisheriges Ergebnis geändert.
+* `Fragen/Gesellschafterdarlehen.lean`: 4 Fragen.
+
+## Wort für Wort mit dem Text verglichen
+
+| Funktion | Stelle | Tragende Worte |
+|---|---|---|
+| `einflussVermutet` | § 5 Abs 2 Z 5 | zumindest 25% der Stimmrechte; kein anderer zumindest gleichwertig |
+| `durchAbsprache` | § 6 | zusammen im Ausmaß des § 5; Vermutung bei Angehörigen und Konzern |
+| `giltAlsGesellschafter` | § 7 Abs 1 | Daneben auch der Treuhänder; schriftlich im Kreditvertrag |
+| `ersetzenderTeil` | § 7 Abs 3 | soweit |
+| `mittelbarErfasst` | § 8 | zumindest 33%; kontrollierend an einer Gesellschaft mit zumindest 25% |
+| `durchKonzern`, `erstattung` | § 9 | auf Weisung; Anspruch auf Erstattung der Kreditsumme |
+| `stillerErfasst` | § 10 Abs 2 | zumindest 25% am Unternehmenswert und Mitbestimmung; oder beherrschender Einfluss |
+| `kontokorrent` | § 14 Abs 2 | Differenz zum höchsten Tagessaldo; zuzüglich Zinsen, soweit nicht im Saldo |
+| `direktZugreifen`, `regress` | § 15 Abs 1 | trotz entgegenstehender Vereinbarung; solange nicht saniert; Quote |
+| `erstattungSicherheit` | § 15 Abs 3 | wird frei, wenn er die Gegenstände zur Verfügung stellt |
+| `vonDerGesellschaft` | § 16 | Ausfall erlitten hat oder hätte |
+
+## Zweifel
+
+* **Künftige Gesellschafter:** 12 Os 42/19x lässt den konkret geplanten Einstieg genügen, 17 Ob 1/20a nur ausnahmsweise den vereinbarten. Das Modell sagt in beiden Fällen `offen`.
+* **§ 13, bisherige Gesellschafter:** Der Wortlaut schützt auch sie, die Erläuterungen nicht. Beides steht als Sicht im Modell.
+* **§ 15 Abs 3 nach der Sanierung:** Der Wortlaut macht keine Einschränkung, die Erläuterungen sprechen von Zahlung in der Krise. Ebenso als Sicht.
+* **§ 8 Z 2:** Wie mittelbare Anteile zu rechnen sind, sagt das Gesetz nicht (Eingabe).
+
+## Gesucht
+
+Rechtssätze nach Norm zu §§ 1 bis 19 (Justiz, VwGH, VfGH), abgefragt am 26. Dezember 2026: 12 der Justiz, einer des VwGH. Materialien: 124 BlgNR XXII. GP, S. 15 bis 21 (gescannt, von einem KI-Agenten als Bild gelesen).
+
+Neu aus dem RIS geholt: das ganze Gesetz samt alten Fassungen. Der `.ris-cache` muss vor dem Gate kopiert werden.

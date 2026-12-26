@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.MaterielleFrist
 /-!
 # Eigenkapital ersetzende Gesellschafterkredite (§§ 1 bis 5, 14 EKEG)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026. EKEG § 1 (`NOR40045357`), § 2 (`NOR40118815`),
+Fassung: RIS, Eigenkapitalersatz-Gesetz (EKEG, Gesetzesnummer `20002949`), geltende Fassung am 4. Dezember 2026. § 1 (`NOR40045357`), § 2 (`NOR40118815`),
 § 3 (`NOR40045359`), § 4 (`NOR40045360`), § 5 (`NOR40045361`), § 14 (`NOR40120153`, abgefragt am
 9. Dezember 2026), § 18 (`NOR40120155`, abgefragt am 22. Dezember 2026); zum Vergleich § 14 in der Stammfassung (`NOR40045370`, Fassung vom 1. Juni 2004).
 
@@ -94,12 +94,14 @@ Entscheidungstexten `'§ 14 Abs 3 EKEG'` (1 Treffer).
   setzt grundsätzlich voraus, dass der Kreditgeber im Zeitpunkt der Kreditgewährung Gesellschafter iSd
   §§ 5 ff EKEG und damit nach der Wertung des Gesetzes für die Finanzierung der Gesellschaft
   verantwortlich war.« Das Modell prüft die Gesellschafterstellung deshalb zum Zeitpunkt der Gewährung;
-  die Ausnahme für eine unmittelbar vereinbarte Beteiligung ist nicht modelliert.
+  die Ausnahme für eine unmittelbar vereinbarte Beteiligung steht in `Gesellschafter.beimKredit`.
 * **OLG Wien RW0000733** (ECLI:AT:OLG0009:2012:RW0000733, zweitinstanzlich): Beantragt ein Gläubiger
   aufgrund einer Eigenkapital ersetzenden Forderung die Eröffnung, ist diese bei der Beurteilung der
   Zahlungsunfähigkeit nicht zu berücksichtigen (nicht modelliert).
 * **OGH RS0132905** zum Sanierungsprivileg des § 13 EKEG (Beteiligungserwerb in der Krise zum Zweck der
-  Sanierung; nicht modelliert).
+  Sanierung): `Gesellschafter.sanierungsprivileg`.
+* **OGH RS0130944** (11 Os 64/16w): Kredite, die innerhalb von 60 Tagen zurückgezahlt und gleich durch neue ersetzt werden, fallen
+  nicht unter die Ausnahme des § 3 Abs 1 Z 1.
 * **OGH 4 Ob 26/26s, 8. Oktober 2026** (`JJT_20261008_OGH0002_0040OB00026_26S0000_000`, Rz 48): Die Verjährung nach § 14 Abs 3
   ist nur auf Einrede zu beachten, die bis zum Schluss der mündlichen Verhandlung erster Instanz erhoben
   sein muss. Das Modell sagt nur, ob eine solche Einrede Erfolg hätte.
@@ -150,9 +152,10 @@ im Web, siehe Issue #1). Der Quotenanteil wird abgerundet.
 
 ## Nicht modelliert
 
-* Verbundene Unternehmen, Konzern, Treuhandschaft, abgestimmtes Verhalten, stille Gesellschafter und
-  Gesellschaftersicherheiten (§§ 6 bis 10, 15), Sanierungsprivileg (§ 13), Rückzahlung von Kontokorrent
-  (§ 14 Abs 2), Nutzungsüberlassung und Dienstleistung (§ 3 Abs 3), Verjährung nur ab Zahlung.
+* @nicht-modelliert p18/abs1/satz1: Inkrafttreten am 1. Jänner 2004; den Stichtag rechnet `kurzVerjaehrt`.
+* @nicht-modelliert p18/abs2: Die Änderung vom 1. August 2010 ersetzt nur Ausgleich und Zwangsausgleich durch den Sanierungsplan.
+* Absprachen, Treuhand, verbundene Unternehmen, Konzern, stille Gesellschafter, Sanierungsprivileg (§§ 6 bis 13): `EKEG.Gesellschafter`.
+  Kontokorrent und Sicherheiten (§ 14 Abs 2, §§ 15, 16): `EKEG.Sicherheiten`.
 * Die Gesellschafterstellung wird als Parameter (`Beteiligung`) beim Zeitpunkt der Gewährung vorgegeben.
 
 Keine Rechtsauskunft. Siehe README.
@@ -187,7 +190,10 @@ def lageAus (l : Zahlungslage) (v : Vermoegen) (k : Kennzahlen) (keinBedarf : Bo
   ⟨zahlungsunfaehig l, ueberschuldet v, vermutungReorganisationsbedarf k, keinBedarf⟩
 
 /-- § 2 Abs 1: Krise ist Zahlungsunfähigkeit, Überschuldung oder die URG-Kennzahlen (außer die
-    Gesellschaft bedarf nicht der Reorganisation). -/
+    Gesellschaft bedarf nicht der Reorganisation).
+    * @key p2/abs1/z1
+    * @key p2/abs1/z2
+    * @key p2/abs1/z3 -/
 def krise (g : Gesellschaftslage) : Bool :=
   g.zahlungsunfaehig || g.ueberschuldet || (g.kennzahlenErfuellt && !g.keinReorganisationsbedarf)
 
@@ -201,12 +207,17 @@ structure Erkennbarkeit where
   kreditgeberWeiss : Bool
   deriving DecidableEq, Repr
 
-/-- § 2 Abs 2: erkennbar, wenn eine der drei Alternativen vorliegt. -/
+/-- § 2 Abs 2: erkennbar, wenn eine der drei Alternativen vorliegt.
+    * @key p2/abs2/z1
+    * @key p2/abs2/z2
+    * @key p2/abs2/z3 -/
 def erkennbar (e : Erkennbarkeit) : Bool :=
   e.zuletztAufgestellterAbschluss || e.rechtzeitigerAbschluss || e.kreditgeberWeiss
 
 /-- Krise im Sinn des § 1 für die Frage, ob ein Kredit Eigenkapital ersetzend ist: Zahlungsunfähigkeit
-    oder Überschuldung genügen, die Kennzahlenkrise nur bei Erkennbarkeit nach Abs 2. -/
+    oder Überschuldung genügen, die Kennzahlenkrise nur bei Erkennbarkeit nach Abs 2.
+    * @key p2/abs1/satz1
+    * @key p2/abs2/satz1 -/
 def kriseFuerKredit (g : Gesellschaftslage) (e : Erkennbarkeit) : Bool :=
   g.zahlungsunfaehig || g.ueberschuldet ||
     (g.kennzahlenErfuellt && !g.keinReorganisationsbedarf && erkennbar e)
@@ -218,6 +229,19 @@ theorem kriseFuerKredit_impl_krise (g : Gesellschaftslage) (e : Erkennbarkeit)
   unfold kriseFuerKredit at h
   unfold krise
   cases z <;> cases u <;> cases k <;> cases r <;> simp_all
+
+/-- **§ 2 Abs 3:** Ersetzt der Kredit an eine Gesellschaft mit besonderen gesetzlichen Eigenmittelregeln Eigenkapital, was die
+    Krise betrifft? Statt der beiden Kennzahlen zählt, ob sie diese Regeln verletzt. Erkennbar muss das nicht sein.
+    * @key p2/abs3 -/
+def kriseBeiEigenmittelregeln (zahlungsunfaehig ueberschuldet regelnVerletzt keinReorganisationsbedarf : Bool) : Bool :=
+  krise ⟨zahlungsunfaehig, ueberschuldet, regelnVerletzt, keinReorganisationsbedarf⟩
+
+/-- **§ 2 Abs 3:** Die verletzte Eigenmittelregel genügt. Bei anderen Gesellschaften muss die Kennzahlenkrise erkennbar sein. -/
+theorem krise_eigenmittelregeln :
+    kriseBeiEigenmittelregeln false false true false = true ∧ kriseFuerKredit ⟨false, false, true, false⟩ ⟨false, false, false⟩ = false ∧
+    kriseBeiEigenmittelregeln false false true true = false ∧ kriseBeiEigenmittelregeln false false false false = false ∧
+    kriseBeiEigenmittelregeln true false false false = true ∧ kriseBeiEigenmittelregeln false true false false = true := by
+  decide
 
 /-! ## Gesellschaft, Gesellschafter und Kredit (§§ 3 bis 5) -/
 
@@ -233,7 +257,11 @@ inductive Gesellschaftsart where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 4: Das EKEG erfasst die Gesellschaft. -/
+/-- § 4: Das EKEG erfasst die Gesellschaft.
+    * @key p4/t1
+    * @key p4/z1
+    * @key p4/z2
+    * @key p4/z3 -/
 def gesellschaftErfasst (a : Gesellschaftsart) : Bool := a != .sonstige
 
 /-- Beteiligung des Kreditgebers im Zeitpunkt der Kreditgewährung (§ 5 Abs 1, RS0133188). -/
@@ -246,7 +274,8 @@ structure Beteiligung where
   beherrschenderEinfluss : Bool
   deriving DecidableEq, Repr
 
-/-- § 5 Abs 1: erfasster Gesellschafter. -/
+/-- § 5 Abs 1: erfasster Gesellschafter.
+    * @key p5/abs1 -/
 def gesellschafterErfasst (b : Beteiligung) : Bool :=
   b.kontrollierend || decide (250 ≤ b.anteilPromille) || b.beherrschenderEinfluss
 
@@ -280,7 +309,12 @@ inductive Kreditart where
 
 /-- § 3 Abs 1: Ein Kredit im Sinn des § 1 liegt vor, außer bei Geldkredit bis 60 Tage, Waren- oder
     sonstigem Kredit bis sechs Monate (oder branchenüblich länger) und bei Verlängerung oder
-    Stundung eines vor der Krise gewährten Kredits (`vorKriseGewaehrt`). -/
+    Stundung eines vor der Krise gewährten Kredits (`vorKriseGewaehrt`).
+    * @key p3/abs1/satz1
+    * @key p3/abs1/z1
+    * @key p3/abs1/z2
+    * @key p3/abs1/z3
+    * @key p3/abs2 -/
 def istKredit (k : Kreditart) (vorKriseGewaehrt : Bool) : Bool :=
   !vorKriseGewaehrt &&
     match k with
@@ -297,9 +331,32 @@ theorem beispiele_kreditgewaehrung :
     istKredit (.geld 365) true = false := by
   decide
 
+/-- Was der Gesellschafter der Gesellschaft leistet, wenn er ihr eine Sache überlässt oder für sie arbeitet. -/
+inductive Leistung where
+  /-- Die Nutzung der Sache oder die Arbeit selbst. -/
+  | nutzungOderDienst
+  /-- Er lässt sich mit dem Entgelt Zeit. -/
+  | entgeltGestundet
+  deriving DecidableEq, Repr
+
+/-- **§ 3 Abs 3:** Kann darin ein Kredit liegen? Nur beim Entgelt.
+    * @key p3/abs3 -/
+def kannKreditSein : Leistung → Bool
+  | .nutzungOderDienst => false
+  | .entgeltGestundet => true
+
+/-- **§ 3 Abs 3, OGH RS0130944:** Wer der GmbH eine Halle vermietet, gibt damit keinen Kredit, wohl aber, wenn er die Miete länger
+    als sechs Monate stundet. Wer ein Darlehen alle 60 Tage durch ein neues ersetzt, kann sich auf die kurze Dauer nicht berufen:
+    Es zählt die ganze Zeit (hier 180 Tage). -/
+theorem ueberlassung_und_kettenkredit :
+    kannKreditSein .nutzungOderDienst = false ∧ kannKreditSein .entgeltGestundet = true ∧ istKredit (.warenOderSonstiger 7 false) false = true ∧
+    istKredit (.geld 60) false = false ∧ istKredit (.geld (60 + 60 + 60)) false = true := by
+  decide
+
 /-- § 1 mit §§ 2 bis 5: Ein Kredit ist Eigenkapital ersetzend, wenn die Gesellschaft erfasst ist, der
     Kreditgeber ein erfasster Gesellschafter ist, ein Kredit im Sinn des § 3 vorliegt und die Gesellschaft
-    bei Gewährung in der Krise war (§ 2 Abs 1, bei Kennzahlenkrise mit Abs 2). -/
+    bei Gewährung in der Krise war (§ 2 Abs 1, bei Kennzahlenkrise mit Abs 2).
+    * @key p1/t1 -/
 def ersetzend (a : Gesellschaftsart) (b : Beteiligung) (k : Kreditart) (vorKriseGewaehrt : Bool)
     (g : Gesellschaftslage) (e : Erkennbarkeit) : Bool :=
   gesellschaftErfasst a && gesellschafterErfasst b && istKredit k vorKriseGewaehrt && kriseFuerKredit g e
@@ -343,7 +400,8 @@ theorem beispiele_ersetzend :
 
 /-- § 14 Abs 1: Die Gesellschaft ist saniert, wenn sie weder zahlungsunfähig noch überschuldet ist,
     kein Reorganisationsbedarf besteht und keiner dieser Umstände durch die Rückzahlung eintreten
-    würde. -/
+    würde.
+    * @key p14/abs1/satz1 -/
 def saniert (zahlungsunfaehig ueberschuldet reorganisationsbedarf durchRueckzahlung : Bool) : Bool :=
   !(zahlungsunfaehig || ueberschuldet || reorganisationsbedarf || durchRueckzahlung)
 
@@ -354,7 +412,8 @@ def saniert (zahlungsunfaehig ueberschuldet reorganisationsbedarf durchRueckzahl
     bestätigten Sanierungsplan (`planQuotePromille`) aber nur der Teil bis zur Sanierungsplanquote
     (abgerundet; zweite Sperre, „soweit der Rückzahlungsanspruch die Sanierungsplanquote übersteigt“). Dass
     die zweite Sperre auch nach der Sanierung gilt, folgt den Materialien (ErläutRV 124 BlgNR XXII. GP,
-    S. 20 und 26, PDF-Seiten 13 und 19; Abschnitt „Materialien“ und Annahme 3 im Dateikopf). -/
+    S. 20 und 26, PDF-Seiten 13 und 19; Abschnitt „Materialien“ und Annahme 3 im Dateikopf).
+    * @key p14/abs1/satz1 -/
 def rueckforderbar (ersetzend saniert : Bool) (planQuotePromille : Option Nat) (forderung : Nat) :
     Nat :=
   if !ersetzend then forderung
@@ -364,13 +423,17 @@ def rueckforderbar (ersetzend saniert : Bool) (planQuotePromille : Option Nat) (
     | some q => forderung * q / 1000
 
 /-- § 14 Abs 1 Satz 2: Was der Gesellschafter dennoch über das Rückforderbare hinaus erhalten hat,
-    muss er zurückerstatten (Betrag in Cent). -/
+    muss er zurückerstatten (Betrag in Cent).
+    * @key p14/abs1/satz2
+    * @key p14/abs1/satz3 -/
 def rueckerstattung (gezahlt rueckforderbarGesamt : Nat) : Nat := gezahlt - rueckforderbarGesamt
 
 /-- § 14 Abs 3: Ist der Rückerstattungsanspruch in der kurzen Frist von fünf Jahren ab Zahlung oder sonstiger
     Befriedigung (`zahlung`) verjährt, wenn die Gesellschaft am Tag `klage` klagt? Am letzten Tag `nein`, danach
     `ja`. Beweist die Gesellschaft, dass der Gesellschafter die Widerrechtlichkeit kannte, gilt diese Frist
-    nicht (`nein`; andere Fristen nicht modelliert). Zahlung vor dem 1. Jänner 2004: `offen` (§ 18 Abs 1). -/
+    nicht (`nein`; andere Fristen nicht modelliert). Zahlung vor dem 1. Jänner 2004: `offen` (§ 18 Abs 1).
+    * @key p14/abs3
+    * @key p18/abs1/satz2 -/
 def kurzVerjaehrt (k : Fristkalender) (zahlung klage : Grundlagen.Datum) (kenntnisBewiesen hemmungBehauptet : Bool) : Wertung :=
   if Grundlagen.Datum.lt zahlung ⟨2004, 1, 1⟩ then .offen
   else if kenntnisBewiesen then .nein
