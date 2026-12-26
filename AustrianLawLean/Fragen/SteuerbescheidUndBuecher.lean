@@ -19,20 +19,20 @@ open AustrianLawLean
 open AustrianLawLean.AVG.Fristen (tagNr kalender2026)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- **Frage:** Auf meinem Steuerbescheid fehlt die Rechtsmittelbelehrung. Ist er trotzdem ein Bescheid?
+/-- **Frage:** Auf Ihrem Steuerbescheid fehlt die Rechtsmittelbelehrung. Ist er trotzdem ein Bescheid?
     **Antwort:** Ja, er bleibt ein Bescheid. Die Frist für die Beschwerde beginnt aber nicht zu laufen. -/
 theorem frage_ohne_rechtsmittelbelehrung :
     BAO.Bescheid91.mindestanforderungenErfuellt { BAO.Bescheid91.musterBescheid with belehrung := none } = true ∧
     BAO.Bescheid91.fristLaeuftNicht .keine = true := by decide
 
-/-- **Frage:** Der Bescheid liegt seit dem 4. Dezember 2026 in meiner Databox, ich habe ihn noch nicht geöffnet. Gilt er als zugestellt?
+/-- **Frage:** Der Bescheid liegt seit dem 4. Dezember 2026 in Ihrer Databox, Sie haben ihn noch nicht geöffnet. Gilt er als zugestellt?
     **Antwort:** Ja, er gilt am 4. Dezember als zugestellt, ob Sie ihn gelesen haben oder nicht. Waren Sie verreist und konnten
     deshalb nicht rechtzeitig davon erfahren, wirkt die Zustellung erst am Tag nach Ihrer Rückkehr. -/
 theorem frage_databox :
     BAO.Zustellung97.zustellTag (tagNr 2026 12 4) none = tagNr 2026 12 4 ∧
     BAO.Zustellung97.zustellTag (tagNr 2026 12 4) (some (tagNr 2026 12 14)) = tagNr 2026 12 15 := by decide +kernel
 
-/-- **Frage:** Ich muss Umsatzsteuererklärungen abgeben. Kann ich auf die Zustellung in FinanzOnline verzichten?
+/-- **Frage:** Sie müssen Umsatzsteuererklärungen abgeben. Können Sie auf die Zustellung in FinanzOnline verzichten?
     **Antwort:** Nein, bis Ende 2026 nicht. Ab 2027 geht es nur, wenn Sie ausschließlich deshalb erklären müssen, weil die
     Steuerschuld auf Sie übergegangen ist oder wegen besonderer Regeln zu Rechnungen. -/
 theorem frage_verzicht_zustellung :
@@ -40,8 +40,8 @@ theorem frage_verzicht_zustellung :
     BAO.Zustellung97.verzichtMoeglich .ab2027 .sonstige = false ∧ BAO.Zustellung97.verzichtMoeglich .ab2027 .nurSteuerschuldUebergang = true ∧
     BAO.Zustellung97.verzichtMoeglich .ab2027 .nurP11Abs12oder14 = true := by decide
 
-/-- **Frage:** Ich habe einen Mängelbehebungsauftrag mit zwei Wochen Frist bekommen (zugestellt am 4. Dezember 2026) und mich nicht
-    gerührt. Gilt mein Anbringen jetzt als zurückgenommen?
+/-- **Frage:** Das Finanzamt hat Ihnen aufgetragen, einen Mangel binnen zwei Wochen zu beheben (zugestellt am 4. Dezember 2026). Sie haben
+    nichts getan. Gilt Ihre Eingabe jetzt als zurückgenommen?
     **Antwort:** Ja, nach dem 18. Dezember, wenn der Auftrag auf diese Folge hingewiesen hat und die Frist angemessen war. Am 18.
     selbst läuft die Frist noch. -/
 theorem frage_maengelbehebung :
@@ -62,14 +62,14 @@ theorem frage_zwangsstrafe (euro : Nat) :
     BAO.Strafen111.bao_zwangsstrafe_nur_bei_ausstehender_leistung _ euro _ rfl, BAO.Strafen111.bao_zwangsstrafe_grenze.2,
     by decide⟩
 
-/-- **Frage:** Mein Bescheid nennt eine kürzere Rechtsmittelfrist als das Gesetz. Ist meine Beschwerde nach der genannten Frist noch
+/-- **Frage:** Ihr Bescheid nennt eine kürzere Rechtsmittelfrist als das Gesetz. Ist Ihre Beschwerde nach der genannten Frist noch
     rechtzeitig?
     **Antwort:** Ja, wenn Sie innerhalb der gesetzlichen Frist bleiben. Es zählt die gesetzliche Frist oder die längere angegebene. -/
 theorem frage_falsche_frist :
     BAO.Bescheid91.rechtzeitigBeiFalscherFrist (tagNr 2026 12 30) (tagNr 2026 12 18) ⟨tagNr 2026 12 30, some (tagNr 2027 1 4)⟩
       = .rechtzeitig := by decide +kernel
 
-/-- **Frage:** Ich bin Händlerin und mache nur eine Einnahmen-Ausgaben-Rechnung. Brauche ich ein Wareneingangsbuch?
+/-- **Frage:** Sie haben ein Geschäft und machen nur eine Einnahmen-Ausgaben-Rechnung. Brauchen Sie ein Wareneingangsbuch?
     **Antwort:** Ja, wenn Sie gewerblich tätig sind und keine gesetzlich vorgeschriebenen gleichwertigen Aufzeichnungen führen. Wer
     Bücher führen muss oder sie freiwillig mit Jahresabschluss führt, braucht keines. -/
 theorem frage_wareneingangsbuch :
@@ -77,7 +77,7 @@ theorem frage_wareneingangsbuch :
     BAO.Pflichten120.wareneingangsbuchPflicht true true false false = false ∧
     BAO.Pflichten120.wareneingangsbuchPflicht true false true false = false := by decide
 
-/-- **Frage:** Mein Hofumsatz lag 2024 und 2025 über 700 000 Euro. Muss ich schon 2026 für die Steuer Bücher führen?
+/-- **Frage:** Der Umsatz Ihres Hofs lag 2024 und 2025 über 700 000 Euro. Müssen Sie schon 2026 für die Steuer Bücher führen?
     **Antwort:** Nein, aus 2024 und 2025 folgt die Pflicht erst ab 1. Jänner 2027. Waren Sie auch 2023 über der Grenze, müssen Sie
     schon 2026 Bücher führen. -/
 theorem frage_buchfuehrungsgrenze_hof :

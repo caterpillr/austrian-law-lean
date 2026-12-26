@@ -108,10 +108,11 @@ def anzeigePflicht (a : Abgabe) (aendertPflichtOderBefreiung : Bool) : Option Bo
   | .sonstige => none
   | _ => if aendertPflichtOderBefreiung then some true else none
 
-/-- § 120 Abs 3: Sind Beseitigung der Ungewissheit (§ 200) oder ein rückwirkendes Ereignis (§ 295a) anzuzeigen?
+/-- § 120 Abs 3: Sind Beseitigung der Ungewissheit (§ 200) oder ein rückwirkendes Ereignis (§ 295a) anzuzeigen? Sonst sagt der
+    Absatz nichts (`none`).
     @key 10003940/p120/abs3 -/
-def anzeigePflichtNachBescheid (ungewissheitBeseitigt rueckwirkendesEreignis : Bool) : Bool :=
-  ungewissheitBeseitigt || rueckwirkendesEreignis
+def anzeigePflichtNachBescheid (ungewissheitBeseitigt rueckwirkendesEreignis : Bool) : Option Bool :=
+  if ungewissheitBeseitigt || rueckwirkendesEreignis then some true else none
 
 /-- § 121: letzter Tag der Anzeige nach §§ 120 und 120a, ein Monat nach dem Ereignis (§ 108).
     @key 10003940/p121/t1 -/
@@ -144,8 +145,8 @@ theorem bao_anzeigefrist_beispiele :
     anzeigePflicht .einkommensteuer true = some true ∧ anzeigePflicht .koerperschaftsteuer true = some true ∧
     anzeigePflicht .umsatzsteuer true = some true ∧ anzeigePflicht .vermoegensabgabe true = some true ∧
     anzeigePflicht .landesOderGemeindeabgabe true = some true ∧ anzeigePflicht .sonstige true = none ∧
-    anzeigePflicht .einkommensteuer false = none ∧ anzeigePflichtNachBescheid true false = true ∧
-    anzeigePflichtNachBescheid false true = true ∧ anzeigePflichtNachBescheid false false = false ∧
+    anzeigePflicht .einkommensteuer false = none ∧ anzeigePflichtNachBescheid true false = some true ∧
+    anzeigePflichtNachBescheid false true = some true ∧ anzeigePflichtNachBescheid false false = none ∧
     anzeigeFristEnde kalender2026 ⟨2026, 3, 2⟩ = tagNr 2026 4 2 ∧
     anzeigeFristEnde kalender2026 ⟨2026, 11, 26⟩ = tagNr 2026 12 28 ∧
     meldeweg ⟨2026, 1, 1⟩ .bis2026 true = some .elektronisch ∧ meldeweg ⟨2027, 1, 1⟩ .ab2027 true = some .finanzOnlineFormular ∧

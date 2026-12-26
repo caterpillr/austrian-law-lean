@@ -226,7 +226,7 @@ Vorschlag: Eingang „ausschließlich aus Z 2 oder 3“ mit Fassung; in der Antw
 | 18 | Umgesetzt: Kalenderjahr als Eingang; vor 2020 `none`, ebenso wo das Ergebnis von der Lage nach altem Recht abhängt. |
 | 19 | Umgesetzt: Antragstellerart bei Antragsteller und neuem Rechtsträger, Adressat des Bescheids beim Gesellschafter. |
 | 20 | Umgesetzt: nicht Genannte `false` (VwGH Ro 2024/13/0007 J07 formuliert mit „könnte“, so auch im Doc); unwirksame Vollmacht führt zum Vollmachtgeber. |
-| 21 | Umgesetzt: `some true` oder `none`. `anzeigePflichtNachBescheid` hat dasselbe Muster und steht nicht im Befund: unverändert. |
+| 21 | Umgesetzt: `some true` oder `none`. `anzeigePflichtNachBescheid` hat dasselbe Muster und liefert jetzt auch `some true` oder `none`. |
 | 22 | Umgesetzt: eine Spannung in `Strafen111` (B410/85 im Volltext, 88/16/0126, Ra 2023/13/0017); Ra 2024/15/0078 L04 in `Ermittlung113` als Annahme zu `bindet` und `bindung`. Suchen nach Chambaz, J.B. gegen die Schweiz und Selbstbelastung bei VwGH und VfGH (`--entscheidungstexte`): keine Treffer; EGMR nicht gelesen. |
 | 23 | Umgesetzt: die Tags bei § 99 Abs 2 stehen an Gerechnetem; § 104 Satz 2, § 91 Abs 3 Satz 2 und § 112 Abs 2 sind `@nicht-modelliert` mit Grund. |
 | 24 | Umgesetzt: Eingang `Einbringung` (Postaufgabe und Einlangen), Ergebnis `Rechtzeitig`; Fristenden schon verschoben und verlängert. |
