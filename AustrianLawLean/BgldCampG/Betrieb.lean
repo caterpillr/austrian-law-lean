@@ -127,10 +127,11 @@ theorem anmeldung_grenze :
       anmeldungNoetig ⟨1997, 6, 27⟩ 50 10 false = none := by
   decide
 
-/-- § 18 Abs 3: Ist eine Anmeldung am Tag `anmeldung` für eine Errichtung am Tag `errichtung` rechtzeitig (spätestens eine Woche davor)? Fällt der letzte Tag auf einen freien Tag, ist offen, ob eine Anmeldung bis zum nächsten Werktag genügt (Rückwärtsfrist). -/
+/-- § 18 Abs 3: Ist eine Anmeldung am Tag `anmeldung` für eine Errichtung am Tag `errichtung` rechtzeitig (spätestens eine Woche davor)? Fällt der letzte Tag auf einen freien Tag, ist offen, ob eine Anmeldung bis zum nächsten Werktag genügt (Rückwärtsfrist). Errichtung vor 2000: `offen`. -/
 def anmeldungRechtzeitig (anmeldung errichtung : Datum) : Wertung :=
   let letzter := Datum.ofTag (errichtung.toTag - 7)
-  if Datum.le anmeldung letzter then .ja
+  if Datum.lt errichtung ⟨2000, 1, 1⟩ then .offen
+  else if Datum.le anmeldung letzter then .ja
   else if Datum.lt (fristendeAvg33 letzter) anmeldung then .nein else .offen
 
 /-- Errichtung Donnerstag 8. Juli 2027: letzter Tag 1. Juli. Errichtung Samstag 10. Juli: letzter Tag Samstag 3. Juli, der Montag 5. Juli ist offen. -/
@@ -138,12 +139,13 @@ theorem anmeldung_frist_grenze :
     anmeldungRechtzeitig ⟨2027, 7, 1⟩ ⟨2027, 7, 8⟩ = .ja ∧
       anmeldungRechtzeitig ⟨2027, 7, 2⟩ ⟨2027, 7, 8⟩ = .nein ∧
       anmeldungRechtzeitig ⟨2027, 7, 5⟩ ⟨2027, 7, 10⟩ = .offen ∧
-      anmeldungRechtzeitig ⟨2027, 7, 6⟩ ⟨2027, 7, 10⟩ = .nein := by
+      anmeldungRechtzeitig ⟨2027, 7, 6⟩ ⟨2027, 7, 10⟩ = .nein ∧
+      anmeldungRechtzeitig ⟨1999, 6, 1⟩ ⟨1999, 7, 8⟩ = .offen := by
   decide +kernel
 
 /-- § 18 Abs 5: Bei Teilnehmern unter 18 Jahren (nur Z 1 und 2) muss eine Aufsichts- bzw. Begleitperson anwesend sein. -/
-def begleitpersonNoetig (art : Lagerart) (juengsterJahre : Nat) : Bool :=
-  art != .freiluftveranstaltung && decide (juengsterJahre < 18)
+def begleitpersonNoetig (art : Lagerart) (juengsterAlter : Nat) : Bool :=
+  art != .freiluftveranstaltung && decide (juengsterAlter < 18)
 
 theorem begleitperson_grenze :
     begleitpersonNoetig .jugendorganisation 17 = true ∧ begleitpersonNoetig .jugendorganisation 18 = false ∧

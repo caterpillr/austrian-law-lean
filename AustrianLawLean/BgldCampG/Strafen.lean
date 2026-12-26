@@ -19,7 +19,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Stichtage
 
-`tatzeit` ist der Tag der Tat (§ 1 VStG). § 29 in der Fassung bis 2026 gilt seit 17. Juli 2018; davor ‚unbeantwortet‘. Ab 1. Jänner 2027 gilt die neue Fassung (Abs 1 Z 1a, 1b, 1c, 2a, 6a; Abs 2 Z 1 bis 3).
+`stichtag` ist der Tag der Tat (§ 1 VStG). § 29 in der Fassung bis 2026 gilt seit 17. Juli 2018; davor ‚unbeantwortet‘. Ab 1. Jänner 2027 gilt die neue Fassung (Abs 1 Z 1a, 1b, 1c, 2a, 6a; Abs 2 Z 1 bis 3).
 
 ## Rechtsprechung
 
@@ -80,9 +80,9 @@ inductive Ziffer where
   deriving DecidableEq
 
 /-- § 29 Abs 1 Z 2, 2a und 3: Welche Ziffer erfasst die Verletzung dieser Pflicht durch den Inhaber dieser Platzart? Mikrocamping und Wohnmobil als Platzarten gibt es erst ab 2027. -/
-def ziffer (tatzeit : Datum) (a : Platzart) (p : Pflicht) : Ziffer :=
-  if Datum.lt tatzeit ⟨2018, 7, 17⟩ then .unbeantwortet
-  else match a, Datum.le ⟨2027, 1, 1⟩ tatzeit with
+def ziffer (stichtag : Datum) (a : Platzart) (p : Pflicht) : Ziffer :=
+  if Datum.lt stichtag ⟨2018, 7, 17⟩ then .unbeantwortet
+  else match a, Datum.le ⟨2027, 1, 1⟩ stichtag with
     | .camping, _ | .mobilheim, _ => if p = .zustandBeiEinstellung17 then .z3 else .z2
     | _, false => .unbeantwortet
     | .mikrocamping, true =>
@@ -108,9 +108,9 @@ theorem mikro_wechsel_nicht_genannt :
       ziffer ⟨2027, 1, 1⟩ .mikrocamping .zustandBeiEinstellung17 = .z3 := by
   decide
 
-theorem wohnmobil_pflicht_nicht_genannt (tatzeit : Datum) (p : Pflicht)
-    (h : Datum.le ⟨2027, 1, 1⟩ tatzeit = true) (h2 : Datum.lt tatzeit ⟨2018, 7, 17⟩ = false) :
-    ziffer tatzeit .wohnmobil p = .nichtGenannt := by
+theorem wohnmobil_pflicht_nicht_genannt (stichtag : Datum) (p : Pflicht)
+    (h : Datum.le ⟨2027, 1, 1⟩ stichtag = true) (h2 : Datum.lt stichtag ⟨2018, 7, 17⟩ = false) :
+    ziffer stichtag .wohnmobil p = .nichtGenannt := by
   simp [ziffer, h, h2]
 
 example : ziffer ⟨2027, 6, 1⟩ .wohnmobil .platzordnung14 = .nichtGenannt :=
@@ -119,8 +119,8 @@ example : ziffer ⟨2027, 6, 1⟩ .wohnmobil .platzordnung14 = .nichtGenannt :=
 /-! ## Neue Tatbestände ab 2027 (Abs 1 Z 1a, 1b, 1c, 6a) -/
 
 /-- Höchststrafe in Euro für die neuen Tatbestände des Abs 1 (zu früh oder trotz Untersagung betrieben, Verweildauer oder Platzzahl überschritten, entgegen § 2); vor 2027 `none` (es gibt sie nicht). -/
-def neueTatHoechststrafe (tatzeit : Datum) : Option Nat :=
-  if Datum.lt tatzeit ⟨2027, 1, 1⟩ then none else some 2200
+def neueTatHoechststrafe (stichtag : Datum) : Option Nat :=
+  if Datum.lt stichtag ⟨2027, 1, 1⟩ then none else some 2200
 
 theorem neue_taten_erst_2027 :
     neueTatHoechststrafe ⟨2026, 12, 31⟩ = none ∧ neueTatHoechststrafe ⟨2027, 1, 1⟩ = some 2200 := by
@@ -129,10 +129,10 @@ theorem neue_taten_erst_2027 :
 /-! ## Benützer und Abstellen (Abs 2) -/
 
 /-- § 29 Abs 2 (Z 1 ab 2027): Trifft Abs 2 den Benützer dieser Platzart wegen Verstoßes gegen die dort genannten Vorschriften? Bis 2026 nennt der Text den Benützer eines Mobilheimplatzes. Ab 2027 nennt Z 1 nur den Benützer; die genannten Vorschriften (§ 18 Abs 3, §§ 23 bis 26) betreffen aber Zeltlager und Mobilheime, sodass für andere Platzarten `none` steht. Vor dem 17. Juli 2018 `none`. -/
-def benuetzerErfasst (tatzeit : Datum) (a : Platzart) : Option Bool :=
-  if Datum.lt tatzeit ⟨2018, 7, 17⟩ then none
+def benuetzerErfasst (stichtag : Datum) (a : Platzart) : Option Bool :=
+  if Datum.lt stichtag ⟨2018, 7, 17⟩ then none
   else if a = .mobilheim then some true
-  else if Datum.lt tatzeit ⟨2027, 1, 1⟩ then some false else none
+  else if Datum.lt stichtag ⟨2027, 1, 1⟩ then some false else none
 
 theorem benuetzer_2027 :
     benuetzerErfasst ⟨2026, 12, 31⟩ .camping = some false ∧
@@ -142,8 +142,8 @@ theorem benuetzer_2027 :
   decide
 
 /-- § 29 Abs 2 Z 3: Nicht nur kurzzeitiges Abstellen von Wohnwagen oder Wohnmobilen auf Flächen des ruhenden Verkehrs. `false` sagt nur, dass Z 3 nicht greift (Z 2 ist nicht geprüft). `nurKurzzeitig` ist eine Feststellung (das Gesetz nennt keine Stundenzahl). Vor 2027 gibt es diesen Tatbestand nicht. -/
-def abstellenStrafbar (tatzeit : Datum) (flaecheDesRuhendenVerkehrs nurKurzzeitig : Bool) : Bool :=
-  Datum.le ⟨2027, 1, 1⟩ tatzeit && flaecheDesRuhendenVerkehrs && !nurKurzzeitig
+def abstellenStrafbar (stichtag : Datum) (flaecheDesRuhendenVerkehrs nurKurzzeitig : Bool) : Bool :=
+  Datum.le ⟨2027, 1, 1⟩ stichtag && flaecheDesRuhendenVerkehrs && !nurKurzzeitig
 
 theorem abstellen_2027 :
     abstellenStrafbar ⟨2027, 1, 1⟩ true false = true ∧ abstellenStrafbar ⟨2026, 12, 31⟩ true false = false ∧
