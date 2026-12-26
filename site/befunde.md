@@ -279,6 +279,10 @@ im Modell, keine Rechtsauskunft.
 - **Die Vollmachtsregel verweist 2026 ins Leere.** Sie verlangt die Mängelbehebung nach einem Absatz, den die verwiesene Bestimmung erst ab 1. Jänner 2027 hat. Ab dann passt der Verweis.
 - **Die Übergangsregel zur neuen Umsatzgrenze liest sich verkehrt.** Zum Finanzamt Österreich wechseln dem Wortlaut nach gerade jene, die die neue Grenze erfüllen. Gemeint sind wohl die anderen.
 
+- **Ein Steuerbescheid ohne Rechtsmittelbelehrung bleibt ein Bescheid, aber die Frist läuft nicht.** Fehlt die Belehrung oder die Frist darin, läuft die Beschwerdefrist nicht. Nennt der Bescheid eine längere Frist als das Gesetz, zählt die längere.
+- **Wegen eines Mangels wird eine Eingabe nicht zurückgewiesen.** Die Behörde muss die Behebung auftragen und auf die Folge hinweisen. Erst nach Ablauf der Frist gilt die Eingabe als zurückgenommen.
+- **Wer nach UGB Bücher führen muss, muss das auch für die Steuer.** Die eigene Grenze des Steuerrechts gilt nur für Land- und Forstwirte und wirtschaftliche Geschäftsbetriebe. Dort beginnt die Pflicht erst im zweiten Jahr nach zwei starken Jahren.
+
 ## 6. Strafe und Verwaltung
 
 - **Festnahme wegen einer Verwaltungsübertretung: nur auf frischer Tat und höchstens 24 Stunden.** Dazu braucht es in Österreich einen von drei Gründen: Sie sind unbekannt und Ihre Identität ist nicht feststellbar, es besteht Fluchtverdacht, oder Sie machen trotz Abmahnung weiter. Andere Gesetze können eigene Fälle vorsehen.
