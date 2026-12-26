@@ -68,7 +68,8 @@ def neutermin (stichtag : Datum) (bieter gueltigesAnbot ersterVersaeumt : Bool) 
   else if ersterVersaeumt then some .offen
   else some .zuschlagErstenWirksam
 
-/-- Ohne Bieter oder ohne gültiges Anbot wird der Zuschlag des ersten Termins wirksam. -/
+/-- Ohne Bieter oder ohne gültiges Anbot wird der Zuschlag des ersten Termins wirksam, wenn die meistbietende Person ihren
+Antrag rechtzeitig gestellt hat (Voraussetzung der Funktion). -/
 theorem ohne_bieter_erster_zuschlag (stichtag : Datum) (b g : Bool) (ht : Datum.lt stichtag paragraph21Ab = false)
     (h : (b && g) = false) : neutermin stichtag b g false = some .zuschlagErstenWirksam := by
   unfold neutermin

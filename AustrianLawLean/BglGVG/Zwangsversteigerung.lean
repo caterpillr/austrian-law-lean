@@ -33,7 +33,8 @@ Abgefragt am 26. Dezember 2026 (Justiz, Suchworte ‚Grundverkehr UND erneute Ve
 ## Befunde
 
 * **Unter den vier verglichenen Ländern braucht der erste Zuschlag nur im Burgenland einen Antrag (`ohne_bieter_nur_auf_antrag`):** Kommt niemand, wird der
-  Zuschlag an die erste meistbietende Person im Modell nur auf deren Antrag wirksam (Abs 6); Oberösterreich,
+  Zuschlag an die erste meistbietende Person im Modell nur auf deren Antrag wirksam (Abs 6; vorausgesetzt ist ihr
+  rechtzeitiger Antrag nach § 21 Abs 1); Oberösterreich,
   Niederösterreich und Kärnten nennen keinen Antrag.
 * **Ohne Antrag in vier Wochen fällt der neue Termin weg (`ohne_antrag_termin_abberaumt`).**
 
@@ -75,7 +76,8 @@ def neutermin (stichtag : Datum) (eingebracht bieter gueltigesAnbot ersterVersae
   else if ersterVersaeumt then some .offen
   else some .zuschlagErstenNurAufAntrag
 
-/-- Kommt niemand zum neuen Termin, wird der erste Zuschlag nur auf Antrag wirksam. -/
+/-- Kommt niemand zum neuen Termin, wird der erste Zuschlag nur auf Antrag wirksam (vorausgesetzt ist der rechtzeitige Antrag
+auf Genehmigung nach § 21 Abs 1, dessen Versäumen `ersterVersaeumt` meldet). -/
 theorem ohne_bieter_nur_auf_antrag (stichtag : Datum) (e g : Bool) (ht : Datum.lt stichtag paragraph22Ab = false) :
     neutermin stichtag e false g false = some .zuschlagErstenNurAufAntrag := by
   unfold neutermin

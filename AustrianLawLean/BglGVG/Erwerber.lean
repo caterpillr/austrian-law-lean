@@ -174,26 +174,27 @@ theorem einzelne_bereit_nicht_imstande :
 /-- § 4 Abs 3 Z 3: jedenfalls zu untersagen, wenn alle drei Voraussetzungen feststehen: Erwerb zur Bildung oder
     Vergrößerung, überwiegendes öffentliches Interesse, ein Interessent nach `zahlenderInteressent`.
     Ob der Betrieb nach § 2 Abs 8 ein Großbetrieb ist, steckt in `zurBildungOderVergroesserung`. Die Genehmigung wegen
-    Unabwendbarkeit nach § 6 Abs 1 (`BglGVG.Verfahren.genehmigungWegenUnabwendbarkeit`) geht vor. -/
+    Unabwendbarkeit nach § 6 Abs 1 (`BglGVG.Verfahren.genehmigungWegenUnabwendbarkeit`) geht vor. `ausnahme`: Der Erwerb ist nach § 5 ausgenommen (etwa unter Miteigentümern, Z 8). -/
 def untersagungZ3 (stichtag : Datum) (zurBildungOderVergroesserung interesseUeberwiegt : Wertung) (mehrere : Bool)
-    (bereit imstande : Wertung) : Option Wertung :=
+    (bereit imstande : Wertung) (ausnahme : Bool) : Option Wertung :=
   if Datum.lt stichtag paragraph4Ab then none
+  else if ausnahme then some .nein
   else some (Wertung.und zurBildungOderVergroesserung
     (Wertung.und interesseUeberwiegt (zahlenderInteressent mehrere bereit imstande)))
 
 /-- Ist niemand bereit oder imstande, den ortsüblichen Verkehrswert zu zahlen, gibt es keine Untersagung nach Z 3. -/
-theorem ohne_interessent_keine_untersagung (stichtag : Datum) (b i : Wertung) (m : Bool)
-    (ht : Datum.lt stichtag paragraph4Ab = false) : untersagungZ3 stichtag b i m .nein .nein = some .nein := by
+theorem ohne_interessent_keine_untersagung (stichtag : Datum) (b i : Wertung) (m a : Bool)
+    (ht : Datum.lt stichtag paragraph4Ab = false) : untersagungZ3 stichtag b i m .nein .nein a = some .nein := by
   unfold untersagungZ3
-  simp [ht]
-  cases b <;> cases i <;> cases m <;> rfl
+  cases a <;> cases b <;> cases i <;> cases m <;> simp only [ht, Bool.false_eq_true, ite_false, ite_true] <;> rfl
 
-example : untersagungZ3 ⟨2026, 1, 1⟩ .ja .ja false .ja .ja = some .ja := by decide
-example : untersagungZ3 ⟨2026, 1, 1⟩ .ja .ja true .nein .nein = some .nein :=
-  ohne_interessent_keine_untersagung _ _ _ _ (by decide)
-example : untersagungZ3 ⟨2026, 1, 1⟩ .ja .ja false .ja .nein = some .offen := by decide
-example : untersagungZ3 ⟨2026, 1, 1⟩ .ja .offen true .ja .ja = some .offen := by decide
-example : untersagungZ3 ⟨2007, 4, 5⟩ .ja .ja false .ja .ja = none := by decide
+example : untersagungZ3 ⟨2026, 1, 1⟩ .ja .ja false .ja .ja false = some .ja := by decide
+example : untersagungZ3 ⟨2026, 1, 1⟩ .ja .ja true .nein .nein false = some .nein :=
+  ohne_interessent_keine_untersagung _ _ _ _ _ (by decide)
+example : untersagungZ3 ⟨2026, 1, 1⟩ .ja .ja false .ja .nein false = some .offen := by decide
+example : untersagungZ3 ⟨2026, 1, 1⟩ .ja .offen true .ja .ja false = some .offen := by decide
+example : untersagungZ3 ⟨2026, 1, 1⟩ .ja .ja false .ja .ja true = some .nein := by decide
+example : untersagungZ3 ⟨2007, 4, 5⟩ .ja .ja false .ja .ja false = none := by decide
 
 /-! ## § 2 Abs 9: Lebensgefährten -/
 

@@ -39,8 +39,9 @@ Der Elternbeitragsersatz (§§ 37, 42b) lautet so seit 1. September 2023 (Art. I
 42 und 42d in dieser Fassung gelten seit 1. September 2024 (LGBl. Nr. 56/2024); der Zuschuss nach den §§ 38 und 39 wird seit
 dem Kalenderjahr 2025 je Kalenderjahr gerechnet (Art. II Abs. 5 LGBl. Nr. 56/2024), davor je Kindergartenjahr und als
 Personalkostenzuschuss (Fassung `LKT40017888`, nicht modelliert). Die §§ 39 Abs 3 und 40 Abs 3 treten am 1. September 2027
-in Kraft (LGBl. Nr. 54/2026). Die Funktionen mit `stichtag` oder `kalenderjahr` antworten vor ihrem Beginn mit `none`; die
-übrigen rechnen nur die Regel der genannten Fassung. Wird kein Antrag nach der neuen Förderung gestellt, wird die alte
+in Kraft (LGBl. Nr. 54/2026). `elternbeitragsersatz`, `pflichtjahrErsatz`, `zuschussKindergarten`, `zuschussTagesstaette`
+und `foerderartAlterserweitert` antworten vor ihrem Beginn mit `none`; die übrigen, auch solche mit `stichtag`, prüfen keinen
+Beginn und rechnen nur die Regel der genannten Fassung. Wird kein Antrag nach der neuen Förderung gestellt, wird die alte
 Förderung nach Art. II Abs. 13 LGBl. Nr. 13/2023 längstens bis 31. Dezember 2026 weiter gewährt; diese ist nicht modelliert.
 
 Die Beträge der §§ 38 bis 40 sind nach den §§ 38 Abs 2, 39 Abs 2 und 40 Abs 2 jährlich durch Verordnung an den
@@ -56,7 +57,8 @@ Abgefragt am 26.12.2026 (Justiz, VwGH, VfGH, LVwG): ‚K-KBBG §36‘ und ‚K-K
 ## Lesart
 
 * **Nur öffentliche Einrichtungen.** § 36 Abs 1 fördert „öffentliche Kindergärten oder öffentliche Kindertagesstätten“; private
-  Trägerinnen nur, wenn eine Gemeinde sie nach § 19a Abs 2 heranzieht (§ 36 Abs 3). Alle Funktionen setzen das voraus.
+  Trägerinnen nur, wenn eine Gemeinde sie nach § 19a Abs 2 heranzieht (§ 36 Abs 3). Die Funktionen zu den §§ 36 bis 42a setzen das voraus (§ 42b gilt nach seinem Abs 1 unabhängig von § 36; für Horte steht
+  § 42d).
 
 * **Beträge.** Alle Beträge in Cent.
 * **Stundengrenzen.** „höchstens sechs Stunden täglich“ und „mehr als sechs Stunden täglich“ sind als eine Tatsache
@@ -232,7 +234,7 @@ def oeffnungGenuegt (o : Oeffnung) : Bool :=
     decide (42 ≤ o.wochenImJahr)
 
 /-- Die Grenzen der lit j: 25 Stunden, fünf Stunden am Tag, Mittagessen bei langen Tagen, 42 Wochen. -/
-theorem oeffnung_grenzen :
+theorem oeffnung_grenzen_kkbbg :
     oeffnungGenuegt ⟨25, 5, false, false, 42⟩ = true ∧ oeffnungGenuegt ⟨24, 5, false, false, 42⟩ = false ∧
       oeffnungGenuegt ⟨25, 4, false, false, 42⟩ = false ∧ oeffnungGenuegt ⟨25, 5, false, false, 41⟩ = false ∧
       oeffnungGenuegt ⟨40, 7, true, false, 42⟩ = false ∧ oeffnungGenuegt ⟨40, 7, true, true, 42⟩ = true := by
@@ -262,7 +264,7 @@ def freistellungMinuten (gruppen : Nat) (mitGruppenaufgaben : Bool) : Option Nat
 def vertretungMinuten (gruppen : Nat) (mitGruppenaufgaben laengerAlsEinMonat : Bool) : Option Nat :=
   (freistellungMinuten gruppen mitGruppenaufgaben).map fun m => if laengerAlsEinMonat then m else m / 2
 
-theorem freistellung_grenzen :
+theorem freistellung_grenzen_kkbbg :
     freistellungMinuten 2 true = some 120 ∧ freistellungMinuten 3 true = some 300 ∧ freistellungMinuten 5 true = some 300 ∧
       freistellungMinuten 6 true = some 600 ∧ freistellungMinuten 0 true = none ∧ freistellungMinuten 3 false = none ∧
       vertretungMinuten 4 true false = some 150 ∧ vertretungMinuten 4 true true = some 300 := by
@@ -327,7 +329,7 @@ Kindergärten, 58 Euro für Kindertagesstätten, jährlich anzupassen). -/
 def bonus (offeneWochen wochenStunden faktorCent : Nat) : Nat :=
   bonusWochen offeneWochen * (min wochenStunden 60 * faktorCent)
 
-theorem grundbetrag_beispiele :
+theorem grundbetrag_beispiele_kkbbg :
     grundbetrag gesetzlichKindergarten 40 = 5520000 ∧ grundbetrag gesetzlichTagesstaette 40 = 12560000 ∧
       zuschussKindergarten 2025 gesetzlichKindergarten 40 true = some 8280000 ∧
       zuschussKindergarten 2024 gesetzlichKindergarten 40 false = none := by
@@ -429,17 +431,18 @@ zur Hälfte. -/
 def nachRuhen (zuschussCent : Nat) (fristOhneBehebungVerstrichen : Bool) : Nat :=
   if fristOhneBehebungVerstrichen then zuschussCent - zuschussCent / 2 else zuschussCent
 
-theorem zahlung_beispiele :
+theorem zahlung_beispiele_kkbbg :
     monatlich 11900 5520000 = 471900 ∧ nachRuhen 5520000 true = 2760000 ∧ nachRuhen 5520000 false = 5520000 := by
   decide
 
-/-- § 41 Abs 1: Antrag „bis spätestens 30. Juni für das folgende Kalenderjahr“; `jahr` ist das geförderte Jahr. -/
+/-- § 41 Abs 1: Antrag „bis spätestens 30. Juni für das folgende Kalenderjahr“; `jahr` ist das geförderte Jahr. Für Jahre bis 2025 gilt die Fassung nicht oder mit Übergang (Art. II Abs. 5 LGBl. Nr. 56/2024):
+`offen`. -/
 def antragRechtzeitig (jahr : Nat) (antrag : Datum) : Wertung :=
-  if jahr ≤ 2000 ∨ antrag.jahr < 2000 then .offen
+  if jahr ≤ 2025 ∨ antrag.jahr < 2000 then .offen
   else (Fristfunktion.zivilrecht.ende (argKalender .offen) (Datum.toTag ⟨jahr - 1, 6, 30⟩)).rechtzeitig antrag.toTag
 
 /-- 30. Juni 2027 ist ein Mittwoch: am selben Tag rechtzeitig, am 1. Juli nicht. -/
-theorem antrag_grenzen :
+theorem antrag_grenzen_kkbbg :
     antragRechtzeitig 2028 ⟨2027, 6, 30⟩ = .ja ∧ antragRechtzeitig 2028 ⟨2027, 7, 1⟩ = .nein := by
   decide
 
