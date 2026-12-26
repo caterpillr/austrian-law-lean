@@ -8,7 +8,7 @@ beweist den Satz). Zusätzlich je Zeile eine Prüfsumme (Text, Verweise, Nummern
 Jährlich (Dezember 2027): im Modul `Jahr` und die Zeilen auf 2027 und 2028 verschieben (neue Werte in den Fachmodulen), die
 Seite und hier `JAHRE`, die Zeilen und die Prüfsummen nachziehen. Dazu prüfen: die Pensionsanpassung 2028 (§ 823 gilt nur 2027),
 die Richtsatzregel, die Höchstbeitragsgrundlage 2028 (Zuschlag 1,67 Euro), die Obergrenze der Rezeptgebühr, das Service-Entgelt,
-den Kinderzuschlag, Fragen/BetraegeDesJahres, Titel und Stand der Seite, den Satz in UEBERSICHT_SEITEN in site/build.py und
+den Kinderzuschlag, Fragen/BetraegeDesJahres, Titel und Stand der Seite, den Satz in UEBERSICHT_GRUPPEN in site/build.py und
 die Muster in FLIESS_AUS_MODUL (feste Jahreszahlen)."""
 import hashlib
 import json

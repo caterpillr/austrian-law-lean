@@ -16,7 +16,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
-        "AustrianLawLean/KtnSHG/Anspruch.lean"
+        "AustrianLawLean/KtnSHG/Anspruch.lean",
+        "AustrianLawLean/KtnSHG/Antrag.lean",
+        "AustrianLawLean/KtnSHG/Ersatz.lean",
+        "AustrianLawLean/KtnSHG/Sonderleistungen.lean"
       ],
       "historisch": [
         "LKT40015145",
@@ -107,7 +110,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/KtnSHG/Arbeitskraft.lean"
+        "AustrianLawLean/KtnSHG/Arbeitskraft.lean",
+        "AustrianLawLean/KtnSHG/Notlage.lean"
       ]
     },
     {
@@ -152,6 +156,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/KtnSHG/Antrag.lean",
+        "AustrianLawLean/KtnSHG/Sonderleistungen.lean",
         "AustrianLawLean/KtnSHG/Verfahren.lean"
       ],
       "historisch": [
@@ -235,6 +241,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/KtnSHG/Antrag.lean",
         "AustrianLawLean/KtnSHG/Verfahren.lean"
       ]
     },
@@ -310,6 +317,202 @@
         "AustrianLawLean/KtnSHG/Verfahren.lean",
         "AustrianLawLean/KtnSHG/Ersatz.lean"
       ]
+    },
+    {
+      "kurz": "K-SHG 2021",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000380",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40015146",
+      "hash": "sha256:ab39864e0ddf98b22a22d797be9f3ed76403f7653e2b0bd88fb6213e27d490fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnSHG/Notlage.lean"
+      ]
+    },
+    {
+      "kurz": "K-SHG 2021",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000380",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40019899",
+      "hash": "sha256:e12eb8a68f3e6e3c61d7abb665baa863a43cf602a4cb57a03dde91652900c556",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnSHG/Sonderleistungen.lean"
+      ],
+      "historisch": [
+        "LKT40015154"
+      ]
+    },
+    {
+      "kurz": "K-SHG 2021",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000380",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40015155",
+      "hash": "sha256:8326f772c450c32ed90cfdf9e6328ee5af12acfea9b0f7b16f0402a68948a4e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnSHG/Sonderleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "K-SHG 2021",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000380",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT40015156",
+      "hash": "sha256:86a0d690105bb7671d466b6c30cae5388732eaddb5cbb89851ef03f9ac65f2bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnSHG/Sonderleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "K-SHG 2021",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000380",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LKT40015157",
+      "hash": "sha256:3c429ac356d7068ea1193074d3d24122d7b6baafd204dced88c7a52358cc8bac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnSHG/Sonderleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "K-SHG 2021",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000380",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LKT40015158",
+      "hash": "sha256:93b02ae13dd91668623a67ad993fbe9257be574c40b89eae2caf976896aff2fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnSHG/Sonderleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "K-SHG 2021",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000380",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LKT40015159",
+      "hash": "sha256:11a884e943a699ca505821d944fc057195566c056da7a079bb7fe40ab5b996a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnSHG/Sonderleistungen.lean"
+      ]
+    },
+    {
+      "kurz": "K-SHG 2021",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000380",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LKT40015161",
+      "hash": "sha256:bcd7c95f8d9d271e6a03955fcfdf039060fc5062cef35f0bfa051a64286537b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnSHG/Antrag.lean"
+      ]
+    },
+    {
+      "kurz": "K-SHG 2021",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000380",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LKT40018068",
+      "hash": "sha256:a44640db2a5607b68d5ea730229379523290e59d5ab72f9e372df39debc4ef36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnSHG/Antrag.lean"
+      ],
+      "historisch": [
+        "LKT40015166"
+      ]
+    },
+    {
+      "kurz": "K-SHG 2021",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000380",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LKT40019901",
+      "hash": "sha256:5d6c198702d99998fd9cab8c99c8bbf62e46b92a21852a782d204425dc1d87be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnSHG/Kosten.lean"
+      ],
+      "historisch": [
+        "LKT40015174",
+        "LKT40018071"
+      ]
+    },
+    {
+      "kurz": "K-SHG 2021",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000380",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LKT40019904",
+      "hash": "sha256:1fe018d38b05e169dc249092691b1f385fdc9439c3802e8c93db35c03f8ca3cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnSHG/Kosten.lean"
+      ],
+      "historisch": [
+        "LKT40015176",
+        "LKT40019902"
+      ]
+    },
+    {
+      "kurz": "K-SHG 2021",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000380",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LKT40015177",
+      "hash": "sha256:4cc634d00632273a661085b1004d80831d3467f896bae30c7a15336540abdb42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnSHG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "K-SHG 2021",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000380",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40019898",
+      "ohne_normtext": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/KtnSHG/Antrag.lean",
+        "AustrianLawLean/KtnSHG/Sonderleistungen.lean"
+      ],
+      "notiz": "§ 14 (Heizzuschuss) ist entfallen (Fassung ab 1. April 2025: „(entfällt)“); die Module nennen ihn wegen Art. V Abs. 3 LGBl. Nr. 82/2024 für anhängige Verfahren."
     }
   ]
 }

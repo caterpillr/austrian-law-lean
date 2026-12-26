@@ -14,7 +14,7 @@ Ziffer, die es nicht mehr gibt, zwei Zahlen, die sich widersprechen, eine falsch
   Ziel, Zahlen oder Einheiten, die nicht zusammenpassen.
 * **Nicht aufgenommen** ist, was nur mehrdeutig ist. Das steht unter [Spannungen](spannungen.html).
 * **„Mutmaßlich“** heißt: Der Text ist, wie er im RIS steht, in sich nicht stimmig. Wie ein Gericht damit umgeht, sagt die Seite nicht.
-  Weicht nur das RIS vom Bundesgesetzblatt ab, steht die Stelle unter [Abweichungen im RIS](ris-abweichungen.html).
+  Weicht nur das RIS vom Bundesgesetzblatt ab, steht die Stelle unter [Fehler im RIS](ris-abweichungen.html).
 
 Noch eine Stelle gefunden? Hinweise sind willkommen, gerne als
 [Issue auf GitHub](https://github.com/haraldschilly/austrian-law-lean/issues).

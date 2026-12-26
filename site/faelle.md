@@ -1,4 +1,4 @@
-# Fälle
+# Übungsfälle
 
 Ein **Fall** ist ein Sachverhalt wie in einer Prüfung im Jusstudium: Mehrere Personen tun nacheinander mehrere Dinge, und die Lösung
 braucht Regeln aus verschiedenen Gesetzen. Hier ist jeder Schritt der Lösung bewiesen.
