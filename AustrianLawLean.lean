@@ -1982,6 +1982,7 @@ import AustrianLawLean.Fragen.MindestsicherungTirol
 import AustrianLawLean.Fragen.Monatsfrist
 import AustrianLawLean.Fragen.MtdBerufsausuebung
 import AustrianLawLean.Fragen.Musikschulen
+import AustrianLawLean.Fragen.MusikschulenFoerderung
 import AustrianLawLean.Fragen.Mutterschutz
 import AustrianLawLean.Fragen.Nachbarn
 import AustrianLawLean.Fragen.Nachtschwerarbeit
@@ -3055,6 +3056,7 @@ import AustrianLawLean.KtnJG.Jagdkarte
 import AustrianLawLean.KtnJG.Wildschaden
 import AustrianLawLean.KtnLSiG.Hundehaltung
 import AustrianLawLean.KtnLWO.Wahlrecht
+import AustrianLawLean.KtnMSchG.Finanzierung
 import AustrianLawLean.KtnMSchG.Schulgeld
 import AustrianLawLean.KtnOBG.Bewilligung
 import AustrianLawLean.KtnOBG.Strafen
@@ -3370,7 +3372,10 @@ import AustrianLawLean.NOeKGG.Besuch
 import AustrianLawLean.NOeKGG.Pflichtjahr
 import AustrianLawLean.NOeKGG.Strafe
 import AustrianLawLean.NOeLVBG.Kuendigung
+import AustrianLawLean.NOeMSchG.Foerderung
+import AustrianLawLean.NOeMSchG.Foerderung2027
 import AustrianLawLean.NOeMSchG.Schulgeld
+import AustrianLawLean.NOeMSchG.Statut
 import AustrianLawLean.NOeOeffnV.Offenhaltezeiten
 import AustrianLawLean.NOeProstG.Querschnitt
 import AustrianLawLean.NOeProstG.Verfahren
@@ -3451,6 +3456,7 @@ import AustrianLawLean.OoeLBG.Fristen
 import AustrianLawLean.OoeLBG.Grab
 import AustrianLawLean.OoeLBG.Strafen
 import AustrianLawLean.OoeLVBG.Kuendigung
+import AustrianLawLean.OoeMSchG.Foerderung
 import AustrianLawLean.OoeMSchG.Schulgeld
 import AustrianLawLean.OoePolStG.Strafrahmen
 import AustrianLawLean.OoePolStG.Tatbestaende
@@ -4322,6 +4328,7 @@ import AustrianLawLean.TirLFG.Kosten
 import AustrianLawLean.TirLFG.Mitglieder
 import AustrianLawLean.TirLPG.Hundehaltung
 import AustrianLawLean.TirLTWO.Wahlrecht
+import AustrianLawLean.TirMSchG.Foerderung
 import AustrianLawLean.TirMSchG.Schulgeld
 import AustrianLawLean.TirOBG.Bewilligung
 import AustrianLawLean.TirOBG.Strafen

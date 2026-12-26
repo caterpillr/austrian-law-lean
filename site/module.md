@@ -2507,6 +2507,7 @@
 | [`KtnJG/Wildschaden.lean`](AustrianLawLean/KtnJG/Wildschaden.lean) | §§ 74 bis 76, 79 Kärntner Jagdgesetz 2000 | `geschuetzte_arten_nie` |
 | [`KtnLSiG/Hundehaltung.lean`](AustrianLawLean/KtnLSiG/Hundehaltung.lean) | § 8 Kärntner Landessicherheitsgesetz | `ktn_leine_maulkorb_pflicht` |
 | [`KtnLWO/Wahlrecht.lean`](AustrianLawLean/KtnLWO/Wahlrecht.lean) | §§ 1, 17, 39 Kärntner Landtagswahlordnung: Wahlrecht und Wählbarkeit, Stichtag, Übergang | `ktn_zuzug_nach_stichtag`, `ktn_alte_tat`, `ktn_waehlbar_ja_wahlberechtigt` |
+| [`KtnMSchG/Finanzierung.lean`](AustrianLawLean/KtnMSchG/Finanzierung.lean) | §§ 4 und 9 K-MSchG 2012 (Aufnahme, Vorzug, Sachaufwand der Gemeinden, Beitragsschüler) | `nichtBeigetreten_hoechstens`, `ueber_grenze_befreit` |
 | [`KtnMSchG/Schulgeld.lean`](AustrianLawLean/KtnMSchG/Schulgeld.lean) | § 12 K-MSchG 2012 (Schulgeld, Ermäßigung, Rückerstattung) | ausgewiesene Sätze zu Anhörung und voller Zahlung |
 | [`KtnOBG/Bewilligung.lean`](AustrianLawLean/KtnOBG/Bewilligung.lean) | §§ 3, 4, 6, 7, 7a, 9 Kärntner Ortsbildpflegegesetz 1990 | `bewilligung_hoechstens_fuenf_jahre` |
 | [`KtnOBG/Strafen.lean`](AustrianLawLean/KtnOBG/Strafen.lean) | § 15 Kärntner Ortsbildpflegegesetz 1990 | `spaeteres_ende_ohne_wirkung`, `ohne_ende_nie_verjaehrt`, `KtnOBG.Strafen.fahrzeugAbfall` |
@@ -2819,7 +2820,10 @@
 | [`NOeKGG/Pflichtjahr.lean`](AustrianLawLean/NOeKGG/Pflichtjahr.lean) | § 19a Abs 1 bis 4, 8 NÖ KG 2006 | `pflichtjahre_ein_jahr`, `verpflichtet_vor_schulpflicht`, `ausnahme_verdraengt_pflicht`, `haeuslich_lage`, `status_wie_bisher`, `status_exakt` (Gefährdung oder Störung als Wertung, Ausgang `Status.ausnahmeOffen`), `verpflichtetW` (Sicht ohne Grund), `verpflichtetW_exakt` |
 | [`NOeKGG/Strafe.lean`](AustrianLawLean/NOeKGG/Strafe.lean) | §§ 37 Abs 2, 21 Abs 1 NÖ KG 2006 | `nur_fuenf_absaetze_erfasst`, `ohne_pflicht_nur_elternpflichten`, `verletzt_ist_erfasst` |
 | [`NOeLVBG/Kuendigung.lean`](AustrianLawLean/NOeLVBG/Kuendigung.lean) | §§ 61, 62, 40 Abs 10, 60 Abs 4, 63 NÖ LVBG (Kündigung, Frist, Entlassung, Austritt) | `noe_frist_grenzen`, `noe_frist_monoton`, `noe_beispiel_anrechnung`, `ohneSchriftform_anfechtbar` |
+| [`NOeMSchG/Foerderung.lean`](AustrianLawLean/NOeMSchG/Foerderung.lean) | §§ 12 und 13 NÖ MSchG 2000 bis 2026 (Basis-, Wochenstunden-, Strukturförderung, Kürzung) | `basis_monoton`, `punkte_steigt_mit_stufe` |
+| [`NOeMSchG/Foerderung2027.lean`](AustrianLawLean/NOeMSchG/Foerderung2027.lean) | §§ 12, 13 und 15 NÖ MSchG 2000 ab 2027 (Altersgrenze 24, Fördersätze 30 und 15 %, Übergang 2027 bis 2030) | `foerderung_hoechstens_45`, `uebergang_kleine_hoechstens_2026` |
 | [`NOeMSchG/Schulgeld.lean`](AustrianLawLean/NOeMSchG/Schulgeld.lean) | § 6 NÖ MSchG 2000 (Schulgeld, erhöhtes Schulgeld, Ermäßigung bis 50 %), Rechtsprechung: keine Treffer | `ermaessigung_hoechst_genau` |
+| [`NOeMSchG/Statut.lean`](AustrianLawLean/NOeMSchG/Statut.lean) | §§ 5, 8 und 10 NÖ MSchG 2000 (Aufnahme, Abmeldung, Statut mit Genehmigungsfiktion, Musikschulplan) | `seit_september_2026_ohne_statutform`, `ohne_untersagung_genehmigt` |
 | [`NOeOeffnV/Offenhaltezeiten.lean`](AustrianLawLean/NOeOeffnV/Offenhaltezeiten.lean) | §§ 2, 3 und 5 NÖ Öffnungszeitenverordnung 2003 (Zeiten je Ort und Tag, Fläche am Flughafen) | `noe_verordnung_nie_nein` |
 | [`NOeProstG/Querschnitt.lean`](AustrianLawLean/NOeProstG/Querschnitt.lean) | §§ 3, 4, 6, 10 Abs 3 NÖ ProstG | `verbot_grenze_18`, `umkreis_grenze`, `noe_verbote_einzeln`, `altlokal_grenze`, `ausnahme_nur_z4` |
 | [`NOeProstG/Verfahren.lean`](AustrianLawLean/NOeProstG/Verfahren.lean) | §§ 4, 6 Abs 2, 9 Abs 4 und 5 NÖ Prostitutionsgesetz | `anzeige_vorher`, `verdeckt_nur_mit_beidem` |
@@ -2899,6 +2903,7 @@
 | [`OoeLBG/Grab.lean`](AustrianLawLean/OoeLBG/Grab.lean) | §§ 17, 20 Abs 5, 21, 21a, 26 Oö. Leichenbestattungsgesetz 1985 | `wasser_nur_am_ufer`, `enterdigung_gebunden` |
 | [`OoeLBG/Strafen.lean`](AustrianLawLean/OoeLBG/Strafen.lean) | § 39 Oö. Leichenbestattungsgesetz 1985, Verwaltungsstrafen | `strengere_verdraengt`, `nur_groeblich` |
 | [`OoeLVBG/Kuendigung.lean`](AustrianLawLean/OoeLVBG/Kuendigung.lean) | §§ 4 Abs 2, 51, 53, 54, 55 Abs 5 Oö. LVBG (Probe, Kündigung, Frist, Enden, Austritt) | `ooe_frist_grenzen`, `formfehler_bis_feststellung`, `endet_780_lebensmonate` |
+| [`OoeMSchG/Foerderung.lean`](AustrianLawLean/OoeMSchG/Foerderung.lean) | §§ 5, 8 bis 12 und 16 O.ö. MSchG (55 % Instrumente und Personal, Ausschluss, Fristen, Einstellung) | `errichtung_neben_landesmusikschule_schliesst_aus`, `einstellung_nur_nach_aufforderung` |
 | [`OoeMSchG/Schulgeld.lean`](AustrianLawLean/OoeMSchG/Schulgeld.lean) | § 2 Abs 5 O.ö. MSchG (Schulgeld, Ermäßigung auf Antrag), VwGH 97/14/0056 | ausgewiesene Sätze zum Antrag |
 | [`OoePolStG/Strafrahmen.lean`](AustrianLawLean/OoePolStG/Strafrahmen.lean) | § 10 Abs 1 bis 3 Oö. PolStG (Oberösterreich) | `veranlassen_einzige_sechs_wochen`, `veranlassen_hoeher`, `veranlassen_14501` |
 | [`OoePolStG/Tatbestaende.lean`](AustrianLawLean/OoePolStG/Tatbestaende.lean) | §§ 1, 1a, 2 Abs 2, 3 Oö. PolStG: Anstand, Bettelei, Organisieren, Wegweisung, Lärm | `organisieren_hoeher`, `laerm_braucht_alle_drei` |
@@ -3765,6 +3770,7 @@
 | [`TirLFG/Mitglieder.lean`](AustrianLawLean/TirLFG/Mitglieder.lean) | §§ 2, 4, 5, 6, 17 LFG 2001 | `aktivdienst_jahresende`, `aktivdienst_erster_jaenner`, `amtsende_frueher`, `mindeststaerke_monoton` |
 | [`TirLPG/Hundehaltung.lean`](AustrianLawLean/TirLPG/Hundehaltung.lean) | § 6a Tiroler Landes-Polizeigesetz, Sachkunde-Verordnung | `tir_ortschaft_leine_oder_maulkorb` |
 | [`TirLTWO/Wahlrecht.lean`](AustrianLawLean/TirLTWO/Wahlrecht.lean) | §§ 2 bis 4 Tiroler Landtagswahlordnung 2017, Art 17 Landesordnung: Wahlrecht und Wählbarkeit | `tir_ohne_wohnsitz_nicht_waehlbar`, `tir_waehlbar_ja_wahlberechtigt` |
+| [`TirMSchG/Foerderung.lean`](AustrianLawLean/TirMSchG/Foerderung.lean) | §§ 4, 6, 12 bis 14 TMG 2024 (Gemeindevertrag, 45 % Personalersatz, Förderung bis 50 %) | `foerderung_hoechstens_50`, `ohne_gleiches_schulgeld_unzulaessig` |
 | [`TirMSchG/Schulgeld.lean`](AustrianLawLean/TirMSchG/Schulgeld.lean) | § 9 TMG (Schulgeld, Aufteilung der Einnahmen), Rechtsprechung: keine Treffer | `anteil_le_einnahme` |
 | [`TirOBG/Bewilligung.lean`](AustrianLawLean/TirOBG/Bewilligung.lean) | §§ 4, 5, 6, 17, 19, 23, 45 Tiroler Stadt- und Ortsbildschutzgesetz 2021 | `nie_neben_baubewilligung`, `zone_nimmt_nichts_weg` |
 | [`TirOBG/Strafen.lean`](AustrianLawLean/TirOBG/Strafen.lean) | § 43 Tiroler Stadt- und Ortsbildschutzgesetz 2021 | `bewilligung_heisst_strafbar`, `bauverfahren_nicht_strafbar` |

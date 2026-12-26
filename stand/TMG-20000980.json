@@ -18,6 +18,118 @@
       "dateien": [
         "AustrianLawLean/TirMSchG/Schulgeld.lean"
       ]
+    },
+    {
+      "kurz": "TMG",
+      "gesetzesnummer": "20000980",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40050603",
+      "hash": "sha256:f6c62d0266247cab0a3a762ea3802655f6dd0605e85f5b589b79811e49f1d95d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirMSchG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "TMG",
+      "gesetzesnummer": "20000980",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40050605",
+      "hash": "sha256:2ed16dc5e4f34dbdf1b4235feed0bbf9a959760f1577d906e913b0a25f7ad976",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirMSchG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "TMG",
+      "gesetzesnummer": "20000980",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LTI40050611",
+      "hash": "sha256:8ac4c54997c7ec592f44980eecbd5d24f62d0b0527616b507c2af113db5e2569",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirMSchG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "TMG",
+      "gesetzesnummer": "20000980",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LTI40050612",
+      "hash": "sha256:1f94f2b5689274e0c75900a09dbca2a97674cb594b96030556ad7c8efd5bc5d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirMSchG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "TMG",
+      "gesetzesnummer": "20000980",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LTI40050613",
+      "hash": "sha256:06b6a1c125e2c5cc25d460a77c75f282efeacd7c3c49ad87ab7cd0f23fae8c35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirMSchG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "TMG",
+      "gesetzesnummer": "20000980",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LTI40050621",
+      "hash": "sha256:5373958f88d92e676e1560b9235b6cc18a1ad9d608d5d531363318ab8fb11249",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirMSchG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "TMG",
+      "gesetzesnummer": "20000980",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LTI40050614",
+      "hash": "sha256:d9600dce0863b01613d4fe60683214cda56044f1d3c0ee47e4d9d395f8b9e56d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirMSchG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "TMG",
+      "gesetzesnummer": "20000980",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LTI40050615",
+      "hash": "sha256:d9abe1ecec3de4cf00796bc1e9ec059f97c81c254aca96fa7acbe5992f090d73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirMSchG/Foerderung.lean"
+      ]
     }
   ]
 }
