@@ -38,6 +38,20 @@
       "kurz": "NAG",
       "gesetzesnummer": "20004242",
       "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40277976",
+      "hash": "sha256:a05f92bdf7ea2a0426d2393992ada3c9b80f1897e402051f2e01eecf841654a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean",
+        "AustrianLawLean/NAG/Meldungen.lean"
+      ]
+    },
+    {
+      "kurz": "NAG",
+      "gesetzesnummer": "20004242",
+      "art": "§",
       "nummer": "20",
       "dokumentnummer": "NOR40277977",
       "hash": "sha256:d0eb219e7308c06f96a99f60737ef26334134fa8cfc93a3b4fb2442e678276ec",

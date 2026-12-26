@@ -1,0 +1,22 @@
+{
+  "gesetzesnummer": "10003609",
+  "indizes": [
+    "21/05 Börse"
+  ],
+  "normen": [
+    {
+      "kurz": "ÜbG",
+      "gesetzesnummer": "10003609",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40195747",
+      "hash": "sha256:76dd1c04b83a7a3f69d6d9258da2846c12404e3337b2052a6d9dba3b942a9fdf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/GesAusG/Voraussetzungen.lean",
+        "AustrianLawLean/GesAusG/Abfindung.lean"
+      ]
+    }
+  ]
+}

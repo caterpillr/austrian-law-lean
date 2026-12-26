@@ -23,7 +23,7 @@ theorem frage_ekeg_geschwister :
 /-- **Frage:** Ich bin Mehrheitsgesellschafter und habe in der Krise für den Bankkredit meiner GmbH gebürgt. Jetzt musste ich zahlen. Bekomme ich das Geld von der GmbH zurück? **Antwort:** Nein, solange die GmbH nicht saniert ist (§ 15 EKEG).
     Gab es einen bestätigten Sanierungsplan, bekommen Sie auch danach höchstens die Quote. Von 100.000 Euro sind das bei 30 Prozent 30.000 Euro. -/
 theorem frage_ekeg_buerge :
-    regress true false none 100000 = 0 ∧ regress true true (some 300) 100000 = 30000 ∧ EKEG.Sicherheiten.ersetzendeSicherheit .kapitalgesellschaft .ja ⟨true, false, false, false⟩ ⟨false, false, false⟩ = .ja := by
+    regress true false none 100000 = 0 ∧ regress true true (some 300) 100000 = 30000 ∧ EKEG.Sicherheiten.ersetzendeSicherheit .kapitalgesellschaft .ja ⟨true, false, false, false⟩ ⟨false, false, false⟩ .nein = .ja := by
   decide
 
 /-- **Frage:** Ich halte 40 Prozent an einer GmbH nur als Treuhänder für einen Freund und leihe ihr in der Krise Geld. Gelte ich als Gesellschafter? **Antwort:** Ja, außer Sie haben die Treuhand schriftlich im Kreditvertrag mit der GmbH offengelegt (§ 7 EKEG).

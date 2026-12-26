@@ -15,10 +15,11 @@ open AustrianLawLean.URG.Verfahren (zustimmungGilt werErfaehrt Nachricht Empfaen
 open AustrianLawLean.URG.Wirkungen (klausel)
 
 /-- **Frage:** Ich leite allein eine GmbH. Der Abschlussprüfer warnt mich: zu wenig Eigenkapital, zu hohe Schulden. Was passiert, wenn ich nichts tue? **Antwort:** Wird die GmbH in den nächsten zwei Jahren insolvent, haften Sie persönlich mit bis zu 100.000 Euro, auch ohne Schuld (§ 22 URG).
-    Beantragen Sie sofort ein Reorganisationsverfahren und führen es ordentlich weiter, vermeiden Sie das. Auch das Gutachten eines befugten Prüfers hilft, wenn Sie es sofort einholen und es keinen Bedarf findet. Später hilft nur der Beweis, dass die Insolvenz andere Gründe hatte. -/
+    Beantragen Sie sofort ein Reorganisationsverfahren und führen es ordentlich weiter, vermeiden Sie das. Auch das Gutachten eines befugten Prüfers hilft, wenn Sie es sofort einholen und es keinen Bedarf findet. Später hilft Ihnen noch, wenn der Prüfer in den zwei Jahren beim nächsten Abschluss nicht mehr warnt, oder der Beweis, dass die Insolvenz andere Gründe hatte. -/
 theorem frage_urg_warnung :
     URG.Reorganisation.haftung ⟨true, true, 30, some (6, URG.Reorganisation.krise), false, false⟩ false false false 25000000 = 10000000 ∧ URG.Reorganisation.haftung ⟨true, true, 30, some (6, URG.Reorganisation.krise), true, false⟩ false false false 25000000 = 0 ∧
-    URG.Reorganisation.haftung ⟨true, true, 31, some (6, URG.Reorganisation.krise), false, false⟩ false false false 25000000 = 0 ∧ bleibt .warnung .nein .nein .nein .nein = .ja ∧ bleibt .warnung .nein (gutachtenSchuetzt .ja true true allePunkte) .nein .nein = .nein ∧ bleibt .warnung .nein .nein .nein .ja = .nein := by
+    URG.Reorganisation.haftung ⟨true, true, 31, some (6, URG.Reorganisation.krise), false, false⟩ false false false 25000000 = 0 ∧ bleibt .warnung .nein .nein .nein .nein = .ja ∧ bleibt .warnung .nein (gutachtenSchuetzt .ja true true allePunkte) .nein .nein = .nein ∧ bleibt .warnung .nein .nein .nein .ja = .nein ∧
+    bleibt .warnung .nein .nein (weitererSchuetzt .keineWarnung) .nein = .nein := by
   decide
 
 /-- **Frage:** Ich wollte für unsere GmbH ein Reorganisationsverfahren beantragen. Die Gesellschafter mussten zustimmen und haben abgelehnt. Hafte ich trotzdem? **Antwort:** Nein. Es haften die Gesellschafter, die dagegen gestimmt haben (§ 25 URG).

@@ -61,6 +61,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 1 bis 19 EKEG (Justiz, VwGH, VfGH
 * **§ 8 Z 2:** Wie man Anteile über mehrere Firmen rechnet, sagt das Gesetz nicht. Der mittelbare Anteil ist eine Eingabe.
 * **§ 9 Abs 1 Satz 4:** Die fünf Jahre rechnet das Modell wie bei § 14 Abs 3 (`Eigenkapitalersatz.kurzVerjaehrt`). Vor 2004 ist das Ergebnis `offen`.
 * **§ 10 Abs 2:** ‚Handelsgewerbe‘ meint seit 2007 das Unternehmen nach § 179 UGB.
+* **§ 12 Z 1:** Das Beteiligungsfondsgesetz ist seit 2013 aufgehoben (`NOR12032798`, BGBl. I Nr. 135/2013). Das Modell lässt die Ziffer stehen, wie sie im Gesetz steht.
 * **§ 12 Z 4:** Das Gesetz heißt seit 2008 Betriebliches Mitarbeiter- und Selbständigenvorsorgegesetz (`BMSVG`).
 
 ## Zeitlicher Bereich
@@ -185,7 +186,11 @@ def giltAlsGesellschafter (r : Rolle) (imKreditvertragOffengelegt : Bool) : Bool
   | .treugeber => true
   | .treuhaender => !imKreditvertragOffengelegt
 
-/-- **§ 7 Abs 2:** Ein Dritter gibt den Kredit als Treuhänder für einen Gesellschafter. Weiß er im Sinn des Gesetzes von der Krise? Das Wissen des Treugebers wird ihm zugerechnet.
+/-- **§ 7 Abs 2:** Ein Dritter gibt den Kredit als Treuhänder für einen Gesellschafter. Gilt er als erfasster Gesellschafter? Ja, wenn der Treugeber einer ist. Die Stellung des Treugebers wird ihm zugerechnet.
+    * @key p7/abs2 -/
+def kreditTreuhaenderErfasst (selbstErfasst treugeberErfasst : Wertung) : Wertung := Wertung.oder selbstErfasst treugeberErfasst
+
+/-- **§ 7 Abs 2:** Weiß er im Sinn des Gesetzes von der Krise? Das Wissen des Treugebers wird ihm zugerechnet.
     * @key p7/abs2 -/
 def wissenDesTreuhaenders (eigenes desTreugebers : Wertung) : Wertung := Wertung.oder eigenes desTreugebers
 
@@ -343,9 +348,10 @@ theorem ekeg_treuhand (o : Bool) :
     giltAlsGesellschafter .treugeber o = true ∧ giltAlsGesellschafter .treuhaender true = false ∧ giltAlsGesellschafter .treuhaender false = true := by
   cases o <;> decide
 
-/-- **§ 7 Abs 2 und 3:** Von 100.000 Euro stammen 40.000 von einem Dritten: Offengelegt ersetzen nur 60.000 Euro Eigenkapital, sonst alles. -/
+/-- **§ 7 Abs 2 und 3:** Von 100.000 Euro stammen 40.000 von einem Dritten: Offengelegt ersetzen nur 60.000 Euro Eigenkapital, sonst alles. Leiht umgekehrt ein Fremder das Geld eines erfassten Gesellschafters, zählt er wie dieser. -/
 theorem ekeg_treuhandkredit :
     ersetzenderTeil 100000 40000 true = some 60000 ∧ ersetzenderTeil 100000 40000 false = some 100000 ∧ ersetzenderTeil 100000 100000 true = some 0 ∧ ersetzenderTeil 100000 100001 true = none ∧
+    kreditTreuhaenderErfasst .nein .ja = .ja ∧ kreditTreuhaenderErfasst .nein .nein = .nein ∧ kreditTreuhaenderErfasst .ja .nein = .ja ∧
     wissenDesTreuhaenders .nein .ja = .ja ∧ wissenDesTreuhaenders .ja .nein = .ja ∧ wissenDesTreuhaenders .nein .nein = .nein := by
   decide
 

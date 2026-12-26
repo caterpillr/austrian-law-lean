@@ -151,7 +151,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/ABGB/Versicherungsvertrag.lean"
+        "AustrianLawLean/ABGB/Versicherungsvertrag.lean",
+        "AustrianLawLean/VersVG/Anzeige.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ],
       "notiz": "Abs 1 zitiert (Verweis aus ABGB § 1290)"
     },

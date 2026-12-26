@@ -1,0 +1,18 @@
+{
+  "gesetzesnummer": "10002567",
+  "indizes": [],
+  "normen": [
+    {
+      "kurz": "BeteilFG",
+      "gesetzesnummer": "10002567",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12032798",
+      "ausser_kraft": "2013-07-21",
+      "notiz": "aufgehoben durch BGBl. I Nr. 135/2013; nur zitiert, nicht modelliert",
+      "dateien": [
+        "AustrianLawLean/EKEG/Gesellschafter.lean"
+      ]
+    }
+  ]
+}
