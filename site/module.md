@@ -2964,7 +2964,7 @@
 | [`OoeLVBG/Dienstverhinderung.lean`](AustrianLawLean/OoeLVBG/Dienstverhinderung.lean) | § 29 Oö. LVBG (Entgelt bei Dienstverhinderung, Ende nach einem Jahr) | `anspruchstage_grenzen`, `gewicht_grenzen`, `dienstunfall_nie_nichts`, `ende_bei_spaeter_verstaendigung` |
 | [`OoeLVBG/Freistellungen.lean`](AustrianLawLean/OoeLVBG/Freistellungen.lean) | § 50 Oö. LVBG (Pflegefreistellung, zweite Woche, Umrechnung) | `zweite_woche`, `umrechnen_grenzen` |
 | [`OoeLVBG/Kuendigung.lean`](AustrianLawLean/OoeLVBG/Kuendigung.lean) | §§ 4 Abs 2, 51, 53, 54, 55 Abs 5 Oö. LVBG (Probe, Kündigung, Frist, Enden, Austritt) | `ooe_frist_grenzen`, `formfehler_bis_feststellung`, `endet_780_lebensmonate` |
-| [`OoeLVBG/Urlaub.lean`](AustrianLawLean/OoeLVBG/Urlaub.lean) | §§ 33, 34, 35, 37, 41, 42, 45, 70 Oö. LVBG (Urlaubsausmaß, Verfall, Ersatzleistung) | `erste_monate_grenzen`, `lebensjahr_grenze`, `verfall_grenzen`, `austritt_kuerzt` |
+| [`OoeLVBG/Urlaub.lean`](AustrianLawLean/OoeLVBG/Urlaub.lean) | §§ 33, 34, 35, 37, 41, 42, 45, 47 Abs 5, 70 Oö. LVBG (Urlaubsausmaß, Verfall, Ersatzleistung) | `erste_monate_grenzen`, `lebensjahr_grenze`, `verfall_grenzen`, `austritt_kuerzt` |
 | [`OoeMSchG/Foerderung.lean`](AustrianLawLean/OoeMSchG/Foerderung.lean) | §§ 5, 8 bis 12 und 16 O.ö. MSchG (55 % Instrumente und Personal, Ausschluss, Fristen, Einstellung) | `errichtung_neben_landesmusikschule_schliesst_aus`, `einstellung_nur_nach_aufforderung` |
 | [`OoeMSchG/Schulgeld.lean`](AustrianLawLean/OoeMSchG/Schulgeld.lean) | § 2 Abs 5 O.ö. MSchG (Schulgeld, Ermäßigung auf Antrag), VwGH 97/14/0056 | ausgewiesene Sätze zum Antrag |
 | [`OoeNSchG/Baeume.lean`](AustrianLawLean/OoeNSchG/Baeume.lean) | Einzelne Bäume als Naturdenkmal (§ 16 Oö. NSchG) | `ooe_nicht_erklaert`, `ooe_erklaert` |
@@ -3864,7 +3864,7 @@
 | [`TirLPG/Draussen.lean`](AustrianLawLean/TirLPG/Draussen.lean) | Lärm (§§ 1, 2) und Betteln (§ 10) im Tir. LPolG | `tir_stilles_betteln` |
 | [`TirLPG/Hundehaltung.lean`](AustrianLawLean/TirLPG/Hundehaltung.lean) | § 6a Tiroler Landes-Polizeigesetz, Sachkunde-Verordnung | `tir_ortschaft_leine_oder_maulkorb` |
 | [`TirLTWO/Wahlrecht.lean`](AustrianLawLean/TirLTWO/Wahlrecht.lean) | §§ 2 bis 4 Tiroler Landtagswahlordnung 2017, Art 17 Landesordnung: Wahlrecht und Wählbarkeit | `tir_ohne_wohnsitz_nicht_waehlbar`, `tir_waehlbar_ja_wahlberechtigt` |
-| [`TirMSchG/Foerderung.lean`](AustrianLawLean/TirMSchG/Foerderung.lean) | §§ 4, 6, 12 bis 14 TMG 2024 (Gemeindevertrag, 45 % Personalersatz, Förderung bis 50 %) | `foerderung_hoechstens_50`, `ohne_gleiches_schulgeld_unzulaessig` |
+| [`TirMSchG/Foerderung.lean`](AustrianLawLean/TirMSchG/Foerderung.lean) | §§ 4, 6, 12 bis 14 TMG 2024 (Gemeindevertrag, 45 % Personalersatz, Förderung bis 50 %) | `ohne_vertrag_keine_errichtung`, `ohne_gleiches_schulgeld_unzulaessig` |
 | [`TirMSchG/Schulgeld.lean`](AustrianLawLean/TirMSchG/Schulgeld.lean) | § 9 TMG (Schulgeld, Aufteilung der Einnahmen), Rechtsprechung: keine Treffer | `anteil_le_einnahme` |
 | [`TirNSchG/Baeume.lean`](AustrianLawLean/TirNSchG/Baeume.lean) | Einzelne Bäume als Naturdenkmal (§ 27 TNSchG) | `tir_nicht_erklaert`, `tir_erklaert` |
 | [`TirOBG/Bewilligung.lean`](AustrianLawLean/TirOBG/Bewilligung.lean) | §§ 4, 5, 6, 17, 19, 23, 45 Tiroler Stadt- und Ortsbildschutzgesetz 2021 | `nie_neben_baubewilligung`, `zone_nimmt_nichts_weg` |
