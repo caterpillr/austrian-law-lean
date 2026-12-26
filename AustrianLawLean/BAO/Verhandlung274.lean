@@ -110,7 +110,8 @@ theorem vorlagebericht_erst_seit_2026 :
     antragZaehlt kalender2026 .vorlagebericht (tagNr 2026 1 1) = .ja ∧
     antragZaehlt kalender2026 .vorlagebericht (tagNr 2025 12 31) = .nein ∧
     antragZaehlt kalender2026 .beschwerde (tagNr 2025 12 31) = .ja ∧
-    antragZaehlt kalender2026 .beschwerde (tagNr 2014 2 28) = .offen := by decide
+    antragZaehlt kalender2026 .beschwerde (tagNr 2014 2 28) = .offen ∧
+    antragZaehlt kalender2026 .beschwerde (tagNr 2014 3 1) = .ja := by decide
 
 /-- § 274 Abs 1 Z 1 lit d und `spaeter`: Ersatzbescheid bekanntgegeben am 3. Februar 2027, Antrag bis 3. März.
     * @key 10003940/p274/abs1/z1/litd -/
@@ -161,7 +162,9 @@ theorem nachantrag_beispiele :
     nachantragWirksam kalender2026 ⟨true, ⟨2027, 2, 2⟩, tagNr 2027 2 17, false⟩ = .nein ∧
     nachantragWirksam kalender2026 ⟨true, ⟨2027, 2, 2⟩, tagNr 2027 2 16, true⟩ = .nein ∧
     nachantragWirksam kalender2026 ⟨false, ⟨2027, 2, 2⟩, tagNr 2027 2 16, false⟩ = .nein ∧
-    nachantragWirksam kalender2026 ⟨true, ⟨2025, 12, 2⟩, tagNr 2025 12 9, false⟩ = .nein := by decide
+    nachantragWirksam kalender2026 ⟨true, ⟨2025, 12, 2⟩, tagNr 2025 12 9, false⟩ = .nein ∧
+    nachantragWirksam kalender2026 ⟨true, ⟨2025, 12, 22⟩, tagNr 2026 1 1, false⟩ = .ja ∧
+    nachantragWirksam kalender2026 ⟨true, ⟨2025, 12, 22⟩, tagNr 2025 12 31, false⟩ = .nein := by decide
 
 /-- § 274 Abs 1a BAO: Darf das Gericht trotz Antrags absehen („kann“)? Seit 2026; die Akten lassen keine
     weitere Klärung erwarten und weder Art 6 EMRK noch Art 47 GRC stehen entgegen.

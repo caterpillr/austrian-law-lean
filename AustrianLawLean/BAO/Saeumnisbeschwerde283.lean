@@ -29,8 +29,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfrage am 26. Dezember 2026 (§ 284 Abs 1: 117 Treffer, § 292 Abs 1: 10, § 283 Abs 2 keine gezielte
-Treffer außer zwei bei Abs 1; jeweils nur die ersten zehn gelesen).
+Abfrage am 26. Dezember 2026 (§ 284 Abs 1: 117 Treffer, § 292 Abs 1: 10, § 283 Abs 1: 2; jeweils nur die
+ersten zehn gelesen).
 * **VwGH Ra 2024/13/0034** (`ECLI:AT:VWGH:2024:RA2024130034.L01`): Die Sechsmonatsfrist läuft ab dem
   Einlangen, auch wenn ein Antrag nach § 262 Abs 2 gestellt ist.
 * **VwGH Ra 2016/13/0046** (`ECLI:AT:VWGH:2018:RA2016130046.L01`): Gegen die unterlassene Vorlage nach
@@ -229,7 +229,8 @@ theorem bao_massnahmen_beispiele :
     behoerdeMussHerstellen true true = true ∧ behoerdeMussHerstellen true false = false ∧
     massnahmenBefugt true true = true ∧ massnahmenBefugt false true = false ∧
     giltBeiMassnahmen .p271 = true ∧ giltBeiSaeumnis .p271 = false ∧ giltBeiSaeumnis .p260a = true ∧
-    giltBeiSaeumnis .p260 = false := by decide +kernel
+    giltBeiSaeumnis .p260 = false ∧ giltBeiMassnahmen .sonstige = false ∧ giltBeiMassnahmen .p260a = false := by
+  decide +kernel
 
 /-! ## Säumnisbeschwerde (§§ 284 bis 286) -/
 

@@ -152,6 +152,28 @@ theorem gerichtsfrist323c_beispiele :
     monatsfrist323c (tagNr 2020 5 4) = some (tagNr 2020 6 4) := by
   decide +kernel
 
+/-- § 323c Abs 1: die Grenztage 16. März und 30. April 2020 und der Neubeginn am 1. Mai. -/
+theorem bao_unterbrechung323c_grenzen :
+    unterbrochen323c (tagNr 2020 4 30) (tagNr 2020 5 30) = .ja ∧
+    unterbrochen323c (tagNr 2020 5 1) (tagNr 2020 6 1) = .nein ∧
+    unterbrochen323c (tagNr 2020 3 17) 0 = .ja ∧
+    unterbrochen323c (tagNr 2020 3 16) (tagNr 2020 3 16) = .offen ∧
+    unterbrochen323c (tagNr 2020 1 1) (tagNr 2020 3 15) = .nein ∧
+    letzterTag323c (fun t => t + 10) (tagNr 2020 3 10) = some (tagNr 2020 5 11) := by
+  decide +kernel
+
+/-- Die freien Tage im Kalender 2020: Ein Ende an ihnen rückt auf den nächsten Werktag; der Karfreitag ist frei,
+    aber kein Feiertag. -/
+theorem bao_kalender2020_verschiebt :
+    verschiebe kalender2020 maxVerschiebung (tagNr 2020 4 10) = tagNr 2020 4 14 ∧
+    verschiebe kalender2020 maxVerschiebung (tagNr 2020 4 13) = tagNr 2020 4 14 ∧
+    verschiebe kalender2020 maxVerschiebung (tagNr 2020 5 1) = tagNr 2020 5 4 ∧
+    verschiebe kalender2020 maxVerschiebung (tagNr 2020 5 21) = tagNr 2020 5 22 ∧
+    verschiebe kalender2020 maxVerschiebung (tagNr 2020 6 1) = tagNr 2020 6 2 ∧
+    verschiebe kalender2020 maxVerschiebung (tagNr 2020 6 11) = tagNr 2020 6 12 ∧
+    kalender2020.keineFeiertage = [tagNr 2020 4 10] := by
+  decide +kernel
+
 /-! ## Wirkung der Beschwerde (§ 254) -/
 
 /-- § 254 BAO: Ist die Einhebung aufgehalten? Nur die Aussetzung nach § 212a hält sie auf; die Beschwerde

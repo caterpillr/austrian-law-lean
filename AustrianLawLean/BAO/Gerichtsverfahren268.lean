@@ -318,7 +318,11 @@ theorem bao_senat_beispiele :
     organ kalender2026 true none true true true .offen = .offen ∧
     organ kalender2026 true none true false true .ja = .einzelrichter ∧
     organ kalender2026 true none true true false .ja = .einzelrichter ∧
-    verlangenZulaessig .nein .ja = .ja ∧ verlangenZulaessig .nein .nein = .nein := by decide
+    organ kalender2026 true (some .vorlageantrag) false false false .offen = .senat ∧
+    organ kalender2026 true (some .beitrittserklaerung) false false false .offen = .senat ∧
+    organ kalender2026 true none true true true .nein = .einzelrichter ∧
+    verlangenZulaessig .nein .ja = .ja ∧ verlangenZulaessig .nein .nein = .nein ∧
+    verlangenZulaessig .ja .nein = .ja ∧ verlangenZulaessig .offen .nein = .offen := by decide
 
 /-- § 272 Abs 4 BAO: Im Senatsverfahren übt der Berichterstatter zunächst die Rechte nach § 269 aus und
     erlässt zunächst die verfahrensleitenden Erledigungen.
@@ -407,7 +411,9 @@ theorem abstimmung_beispiele :
     let c : Mitglied := ⟨3, false, false⟩
     let v : Mitglied := ⟨2, false, true⟩
     let bv : Mitglied := ⟨2, true, true⟩
-    rang b < rang a ∧ rang a < rang c ∧ rang c < rang v ∧ rang a < rang bv ∧ rang c < rang bv := by decide
+    let erste : Mitglied := ⟨0, false, false⟩
+    rang b < rang erste ∧ rang b < rang a ∧ rang a < rang c ∧ rang c < rang v ∧ rang a < rang bv ∧
+    rang c < rang bv := by decide
 
 /-- § 277 Abs 1 Satz 5 und 6 BAO: Niemand darf die Stimme verweigern, auch nicht wer vorher unterlag.
     * @key 10003940/p277/abs1/satz5
@@ -427,11 +433,11 @@ def beschlossen (ja nein : Nat) (vorsitzenderJa : Bool) : Bool :=
   decide (nein < ja) || (ja == nein && vorsitzenderJa)
 
 /-- § 277 Abs 2 Satz 3 BAO: die Meinungen als Liste (Betrag, Stimmen), absteigend nach dem Betrag
-    geordnet; die Stimmen werden von oben dem nächstniedrigeren Betrag zugezählt, bis mehr als die Hälfte
+    geordnet; die Regel gilt nur bei mehr als zwei Meinungen (sonst `none`: Abs 2 Satz 1 und 2); die Stimmen werden von oben dem nächstniedrigeren Betrag zugezählt, bis mehr als die Hälfte
     erreicht ist (Lesart zur Gleichheit, siehe Kopf).
     * @key 10003940/p277/abs2/satz3 -/
 def mehrheitsbetrag (meinungen : List (Nat × Nat)) : Option Nat :=
-  gehe (meinungen.map Prod.snd).sum 0 meinungen
+  if meinungen.length ≤ 2 then none else gehe (meinungen.map Prod.snd).sum 0 meinungen
 where
   gehe (gesamt : Nat) : Nat → List (Nat × Nat) → Option Nat
     | _, [] => none
@@ -445,7 +451,7 @@ theorem bao_betrag_beispiele :
     mehrheitsbetrag [(1000, 1), (800, 1), (500, 2)] = some 500 ∧
     mehrheitsbetrag [(1000, 1), (800, 2), (500, 1)] = some 800 ∧
     mehrheitsbetrag [(1000, 3), (800, 1), (500, 1)] = some 1000 ∧
-    mehrheitsbetrag [] = none ∧ beschlossen 2 2 true = true ∧ beschlossen 2 2 false = false ∧
+    mehrheitsbetrag [] = none ∧ mehrheitsbetrag [(1000, 2), (800, 2)] = none ∧ beschlossen 2 2 true = true ∧ beschlossen 2 2 false = false ∧
     beschlossen 3 1 false = true ∧ beschlossen 1 3 true = false := by decide
 
 /-- § 277 Abs 4 BAO: Wird nicht vertagt, schließt die Verhandlung mit der Verkündung der Entscheidung oder

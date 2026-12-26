@@ -177,6 +177,13 @@ def abs281Zwei_in_bve (beschwerdeDesHaftungspflichtigen bindungVerlangtAnderes :
 theorem bao_abs4_grenze : abs281Zwei_in_bve true true = false ∧ abs281Zwei_in_bve true false = true ∧
     abs281Zwei_in_bve false false = false := by decide
 
+/-- § 262 Abs 2: ohne Fall des Abs 5 gelten Abs 1 bis 4; Antrag und Vorlage müssen zusammentreffen.
+    * @key 10003940/p262/abs5/satz1 -/
+theorem bao_ohne_auslandsfall :
+    vorentscheidung none true true false false = .nachAbsEinsBisVier .unterbleibtAntragUndVorlage ∧
+    vorentscheidung none false true false false = .nachAbsEinsBisVier .zuErlassen ∧
+    vorentscheidung none true false false false = .nachAbsEinsBisVier .zuErlassen := by decide
+
 /-! ## Vorlageantrag (§ 264) -/
 
 /-- § 264 Abs 2 BAO: Befugt zum Vorlageantrag.
