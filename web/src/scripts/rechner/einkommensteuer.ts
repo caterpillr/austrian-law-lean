@@ -4,7 +4,7 @@
 import { ENDE as ende, GRENZEN as grenzen, SAETZE as saetze, steuer, stufenteil } from './regeln';
 
 export function einrichten(est: HTMLElement): void {
-  const zahl = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, ' ');
+  const zahl = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
   const euro = (c: number) => zahl(Math.floor(Math.abs(c) / 100)) + ',' + String(Math.abs(c) % 100).padStart(2, '0');
   const g = (i: number) => grenzen[i]!, s = (i: number) => saetze[i]!;
   // bis zu welchem Einkommen reicht eine Steuer von c Cent? So wird aus einem Absetzbetrag eine Fläche
