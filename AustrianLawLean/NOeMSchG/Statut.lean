@@ -106,7 +106,7 @@ example : abmeldungImSchuljahr true false true .nein = .zulaessig ∧ abmeldungI
 
 /-! ## Musikschulstatut (§ 8) -/
 
-/-- § 8 Abs 1: Wer eine Förderung nach dem III. Abschnitt anspricht, hat ein Statut zu erlassen. -/
+/-- § 8 Abs 1: Wer eine Förderung nach dem III. Abschnitt anspricht, hat ein Statut zu erlassen (ausgewiesen: Identität). -/
 def statutPflicht (foerderungAngesprochen : Bool) : Bool := foerderungAngesprochen
 
 /-- § 8 Abs 2: Der rechnerische letzte Tag der acht Wochen. -/
@@ -122,7 +122,8 @@ inductive Genehmigung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 8 Abs 2: Stand am Tag `tag`. `untersagtAm`: der Tag einer Untersagung, `none` ohne Untersagung. Zwischen dem rechnerischen und dem nach
+/-- § 8 Abs 2: Stand am Tag `tag`. `untersagtAm`: der Tag, an dem die Untersagung zugestellt bzw. erlassen wurde (nicht bloß das
+    Datum des Bescheids), `none` ohne Untersagung. Zwischen dem rechnerischen und dem nach
     § 33 Abs 2 AVG verschobenen Ende ist `offen`, ob die Frist der Behörde noch läuft. -/
 def genehmigung (oeffentlichkeitsrecht : Bool) (vorlage : Datum) (untersagtAm : Option Datum) (tag : Datum) : Genehmigung :=
   if oeffentlichkeitsrecht then .nurKenntnis

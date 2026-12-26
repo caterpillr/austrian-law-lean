@@ -33,7 +33,8 @@ Zitate (wörtlich, Auszüge):
 u. a.) war die elektronische Einbringung eines Volksbegehrens nicht ausgeschlossen, die Schwellen und die Sechswochenfrist
 waren gleich, § 56 nannte keine Frist für die Entscheidung (`LKT12005014`), und das Petitionsrecht des § 61a gab es nicht. Vor 2023 entschied der Volksentscheid über einen noch nicht beschlossenen Antrag (§ 51 alt).
 Funktionen mit Stichtag antworten für frühere Tage mit `none`;
-das Volksbegehren kennt auch die Fassung ab 1. Dezember 2018.
+das Volksbegehren und die Bürgerversammlung (`versammlungsantragTraegt`, `versammlungRechtzeitig`) antworten auch für die Fassung ab
+1. Dezember 2018 (Schwelle und Sechswochenfrist gleich).
 LGBl. Nr. 104/2022 Art. IV setzt die Änderungen mit 1. Jänner 2023 in Kraft und nennt für anhängige Verfahren der hier
 modellierten Paragraphen keine Übergangsregel.
 
@@ -106,10 +107,11 @@ def volksentscheidZulaessig (beschlussEigenerBereich abgabenOderTarife nurIndivi
     Option Wertung :=
   seit beginn51 stichtag (Wertung.ofBool (beschlussEigenerBereich && !abgabenOderTarife && !nurIndividuell))
 
-/-- § 51 Abs 2: Abstimmung an einem Sonntag, Stichtag ein Monatserster.
+/-- § 51 Abs 2: Abstimmung an einem Sonntag, Stichtag ein Monatserster. Ein Stichtag nach dem Abstimmungstag ist unmöglich (`offen`).
 @key 10000276/p51/abs2 -/
 def volksentscheidTerminZulaessig (tag stichtag : Datum) : Option Wertung :=
-  seit beginn51 stichtag (Wertung.ofBool (tag.wochentag == 6 && stichtag.tag == 1))
+  seit beginn51 stichtag
+    (if Datum.lt tag stichtag then .offen else Wertung.ofBool (tag.wochentag == 6 && stichtag.tag == 1))
 
 /-- § 52 Abs 2: stimmberechtigt ist, wer am Stichtag Gemeindebürger war.
 @key 10000276/p52/abs2 -/
@@ -120,7 +122,7 @@ def stimmberechtigt (gemeindebuergerAmStichtag : Bool) : Bool := gemeindebuerger
 @key 10000276/p54/abs1
 @key 10000276/p54/abs4 -/
 def beschlussGilt (ja nein gueltig abgegeben : Nat) : Wertung :=
-  if ja + nein ≠ gueltig ∨ abgegeben < gueltig then .offen
+  if ja + nein ≠ gueltig ∨ abgegeben < gueltig ∨ abgegeben = 0 then .offen
   else if gueltig < 2 * ja then .ja
   else if abgegeben ≤ 2 * nein then .nein
   else .offen
@@ -131,11 +133,12 @@ theorem volksentscheid_nie_beides (ja nein gueltig abgegeben : Nat) (h1 : ja + n
   omega
 
 example : beschlussGilt 60 40 100 110 = .ja ∧ beschlussGilt 40 60 100 110 = .nein ∧ beschlussGilt 45 45 90 110 = .offen ∧
-    beschlussGilt 50 50 100 100 = .nein := by decide
+    beschlussGilt 50 50 100 100 = .nein ∧ beschlussGilt 0 0 0 0 = .offen := by decide
 example : volksentscheidZulaessig true false false ⟨2026, 12, 1⟩ = some .ja ∧
     volksentscheidZulaessig true true false ⟨2026, 12, 1⟩ = some .nein := by decide +kernel
 example : volksentscheidTerminZulaessig ⟨2026, 11, 1⟩ ⟨2026, 9, 1⟩ = some .ja ∧
-    volksentscheidTerminZulaessig ⟨2026, 11, 2⟩ ⟨2026, 9, 1⟩ = some .nein := by decide +kernel
+    volksentscheidTerminZulaessig ⟨2026, 11, 2⟩ ⟨2026, 9, 1⟩ = some .nein ∧
+    volksentscheidTerminZulaessig ⟨2026, 11, 1⟩ ⟨2026, 12, 1⟩ = some .offen := by decide +kernel
 example : stimmberechtigt true = true := rfl
 
 /-! ## §§ 55 und 56: Gemeindevolksbegehren -/

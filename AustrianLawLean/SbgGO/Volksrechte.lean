@@ -195,10 +195,10 @@ allgemeinen Vertretungskörper oder zum Bundespräsidenten. Nach einem Misstraue
 `none`, wenn es um etwas anderes geht) ist die Abstimmung außerdem binnen zwei Monaten nach der Beschlussfassung
 durchzuführen (§ 50 Abs 1).
 @key 20001240/p15/abs2 -/
-def abstimmungstagZulaessig (sonntagOderFeiertag wahltag : Bool) (misstrauen : Option Datum) (kundmachung tag : Datum) :
+def abstimmungstagZulaessig (feiertag wahltag : Bool) (misstrauen : Option Datum) (kundmachung tag : Datum) :
     Option Wertung :=
   seit beginn kundmachung <|
-    Wertung.und (Wertung.und (Wertung.ofBool (sonntagOderFeiertag && !wahltag)) (binnenMonaten kundmachung tag 3))
+    Wertung.und (Wertung.und (Wertung.ofBool ((tag.wochentag == 6 || feiertag) && !wahltag)) (binnenMonaten kundmachung tag 3))
       (match misstrauen with
         | none => .ja
         | some beschluss => binnenMonaten beschluss tag 2)
@@ -238,10 +238,10 @@ example : entgegenstehenderBeschlussMoeglich .ja 14 21 = .nein ∧ entgegenstehe
     entgegenstehenderBeschlussMoeglich .nein 21 21 = .nein := by decide
 example : anordnungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 29⟩ = some .ja ∧
     anordnungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 30⟩ = some .nein := by decide +kernel
-example : abstimmungstagZulaessig true false none ⟨2026, 9, 1⟩ ⟨2026, 11, 29⟩ = some .ja ∧
-    abstimmungstagZulaessig true true none ⟨2026, 9, 1⟩ ⟨2026, 11, 29⟩ = some .nein ∧
-    abstimmungstagZulaessig true false none ⟨2026, 9, 1⟩ ⟨2026, 12, 6⟩ = some .nein ∧
-    abstimmungstagZulaessig true false (some ⟨2026, 9, 1⟩) ⟨2026, 9, 29⟩ ⟨2026, 12, 13⟩ = some .nein := by decide +kernel
+example : abstimmungstagZulaessig false false none ⟨2026, 9, 1⟩ ⟨2026, 11, 29⟩ = some .ja ∧
+    abstimmungstagZulaessig false true none ⟨2026, 9, 1⟩ ⟨2026, 11, 29⟩ = some .nein ∧
+    abstimmungstagZulaessig false false none ⟨2026, 9, 1⟩ ⟨2026, 12, 6⟩ = some .nein ∧
+    abstimmungstagZulaessig false false (some ⟨2026, 9, 1⟩) ⟨2026, 9, 29⟩ ⟨2026, 12, 13⟩ = some .nein := by decide +kernel
 example : gegenstandZulaessig false false false false false ⟨2026, 12, 1⟩ = some .ja ∧
     gegenstandZulaessig true false false false false ⟨2026, 12, 1⟩ = some .nein := by decide +kernel
 

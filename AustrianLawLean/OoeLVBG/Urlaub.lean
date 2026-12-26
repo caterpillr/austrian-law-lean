@@ -90,12 +90,16 @@ nachgekommen ist.« Die Übertragung auf den Verfall nach § 42 ist eine **Analo
   verfallenden Teil ab. Der Text regelt die Rundung nicht.
 * Der Verfall tritt als bloßer Zeitablauf am rechnerischen Tag ein (keine Verschiebung am Wochenende): Mit dem Ablauf ist keine
   Handlung verbunden. Gegenlesart: § 903 ABGB.
-* § 45 Abs 4: Die sechs Monate werden vom Tag der Erklärung vorwärts gerechnet, ohne Verschiebung an freien Tagen.
+* § 45 Abs 4: Die sechs Monate werden vom Tag der Erklärung vorwärts und vom Beendigungstag rückwärts gerechnet; gehen die beiden
+  Zählweisen auseinander (Monatsende, freie Tage), ist das Ergebnis offen (`none`).
 * § 45 Abs 1 und 2: Die Ersatzleistung ist die Bemessungsbasis des ganzen Jahresurlaubs mal dem Verhältnis der offenen Minuten zum
   vollen Ausmaß; der Geldwert der Basis ist Eingabe.
 
 ## Nicht modelliert
 
+* § 2 (Anwendungsbereich): Das Gesetz gilt für privatrechtlich Bedienstete des Landes, aber etwa nicht für
+  Landesvertragslehrpersonen, Land- und Forstarbeiter, Bedienstete mit vereinbartem Kollektivvertrag, Lehrlinge, Ferialkräfte
+  und Praktikum (Abs 2 und 3); Beamtinnen und Beamte fallen nicht darunter. Die Funktionen setzen voraus, dass es gilt.
 * § 33 Abs 1 und 2 Satz 2 und 3 (Entstehen ab dem siebten Monat): nur die Zwölftel der ersten sechs Monate.
 * § 34 Abs 3 (Neuberechnung bei Änderung des Beschäftigungsausmaßes, doppelte Aliquotierung) und Abs 3a (Erhöhung durch den
   Dienstgeber): § 37 Abs 3 Z 2 ist als eine gleichbleibende Teilzeit gerechnet.
@@ -134,7 +138,7 @@ Zuordnung der übrigen Stellen:
 
 -/
 
--- Modultabelle: §§ 33, 34, 35, 37, 41, 42, 45, 70 Oö. LVBG (Urlaubsausmaß, Verfall, Ersatzleistung) | `erste_monate_grenzen`, `lebensjahr_grenze`, `verfall_grenzen`, `austritt_kuerzt`
+-- Modultabelle: §§ 33, 34, 35, 37, 41, 42, 45, 47 Abs 5, 70 Oö. LVBG (Urlaubsausmaß, Verfall, Ersatzleistung) | `erste_monate_grenzen`, `lebensjahr_grenze`, `verfall_grenzen`, `austritt_kuerzt`
 
 namespace AustrianLawLean.OoeLVBG.Urlaub
 
@@ -226,11 +230,12 @@ def zusatzurlaub (l : Lage) (grund : Nat) : Nat :=
   if l.pflegeBedienstet ∧ 15 ≤ l.gesundheitsberufJahre ∧ 2018 ≤ l.jahr ∧ grund < 14400 ∧
     Datum.le (Datum.plusJahre l.geburt 43) ⟨l.jahr, 1, 1⟩ then 2400 else 0
 
-/-- §§ 34, 35, 37 Abs 3 Z 2, 47 Abs 5: Jahresausmaß in Minuten. `none` vor 2017, für Vertragslehrer (§ 70) oder bei offener Altersfrage.
+/-- §§ 34, 35, 37 Abs 3 Z 2, 47 Abs 5: Jahresausmaß in Minuten. `none` vor 2017, für Vertragslehrer (§ 70), bei offener Altersfrage
+und bei einem Beschäftigungsausmaß über 100 Prozent.
 @key 10000420/p37/abs3/z2
 @key 10000420/p70 -/
 def jahresausmass (l : Lage) : Option Nat :=
-  if l.jahr < 2017 || l.lehrer then none
+  if l.jahr < 2017 || l.lehrer || decide (100 < l.beschaeftigungProzent) then none
   else (grundausmass l.dienstalterJahre l.jahreImDienstverhaeltnis l.geburt l.jahr).map fun g =>
     (g + erhoehung l.grundlage l.nachweisBisStichtag l.blind l.grad + zusatzurlaub l g) * l.beschaeftigungProzent / 100
 
@@ -256,6 +261,13 @@ theorem zusatzurlaub_grenzen :
     jahresausmass
       { musterLage with pflegeBedienstet := true, gesundheitsberufJahre := 15, geburt := ⟨1983, 1, 1⟩, beschaeftigungProzent := 50 }
       = some 7200 := by decide
+
+/-- Lesart zu § 47 Abs 5: Die 240 Stunden werden ohne die Erhöhung nach § 35 gemessen. Mit 50 Prozent Behinderung kommen daher
+beide dazu (280 Stunden); zählte die Erhöhung mit, wären es 240. -/
+theorem zusatzurlaub_neben_behinderung :
+    jahresausmass
+      { musterLage with pflegeBedienstet := true, gesundheitsberufJahre := 15, geburt := ⟨1983, 1, 1⟩, grundlage := true, nachweisBisStichtag := true, grad := 50 }
+      = some 16800 := by decide
 
 /-- § 33 Abs 2 Satz 1 und § 34 Abs 2: in den ersten sechs Monaten angewachsene Minuten; `begonneneMonate` sind die begonnenen
 Kalendermonate des Dienstverhältnisses, `ausmass` das jährliche ohne § 35 (§ 33 Abs 3). Ab dem siebten: `none`.
@@ -298,32 +310,36 @@ theorem krank_im_urlaub :
     keineAnrechnung 4 false .nein false = .nein ∧ keineAnrechnung 4 true .ja false = .nein ∧
     keineAnrechnung 4 false .ja true = .nein ∧ keineAnrechnung 4 false .offen false = .offen := by decide
 
-/-- § 42 Abs 1 und 2: letzter Tag, an dem die erste Hälfte bzw. der Rest noch besteht. Karenzen nach MSchG oder VKG schieben
-beide Termine um `karenzTage` hinaus. `none` für Urlaubsjahre vor 2012.
+/-- § 42 Abs 1 und 2: letzter Tag, an dem die erste Hälfte bzw. der Rest noch besteht. Karenzen nach MSchG oder VKG schieben die
+Termine hinaus: `karenzErste` sind die Karenztage, die vor dem ersten Verfallstermin liegen (sie schieben beide Termine),
+`karenzDanach` die zwischen erstem und zweitem (nur der zweite). Schon Verfallenes lebt nicht auf. `none` für Urlaubsjahre vor 2012.
 @key 10000420/p42/abs1
 @key 10000420/p42/abs2 -/
-def verfallTermine (urlaubsjahr karenzTage : Nat) : Option (Datum × Datum) :=
+def verfallTermine (urlaubsjahr karenzErste karenzDanach : Nat) : Option (Datum × Datum) :=
   if urlaubsjahr < 2012 then none
-  else some (Datum.plusTage ⟨urlaubsjahr + 2, 12, 31⟩ karenzTage, Datum.plusTage ⟨urlaubsjahr + 3, 12, 31⟩ karenzTage)
+  else some (Datum.plusTage ⟨urlaubsjahr + 2, 12, 31⟩ karenzErste,
+    Datum.plusTage ⟨urlaubsjahr + 3, 12, 31⟩ (karenzErste + karenzDanach))
 
-/-- Noch nicht verfallene Minuten eines Urlaubsjahres am Tag `am`, wenn `offen` Minuten nicht verbraucht sind. `karenzTage` sind
-nur Karenztage, die vor dem jeweiligen Verfallstermin liegen: Schon Verfallenes lebt durch eine spätere Karenz nicht auf. `none` für
-Vertragslehrer (§ 70) und wenn nach dem ersten Termin kein Hinweis nach Abs 1a erfolgt ist (siehe Spannungen). -/
-def verfall (lehrer hinweisErfolgt : Bool) (urlaubsjahr karenzTage offen : Nat) (am : Datum) : Option Nat :=
+/-- Noch nicht verfallene Minuten eines Urlaubsjahres am Tag `am`, wenn `offen` Minuten nicht verbraucht sind (Karenztage wie bei
+`verfallTermine`). `none` für Vertragslehrer (§ 70) und wenn nach dem ersten Termin kein Hinweis nach Abs 1a erfolgt ist (siehe
+Spannungen). -/
+def verfall (lehrer hinweisErfolgt : Bool) (urlaubsjahr karenzErste karenzDanach offen : Nat) (am : Datum) : Option Nat :=
   if lehrer then none
-  else (verfallTermine urlaubsjahr karenzTage).bind fun (erste, zweite) =>
+  else (verfallTermine urlaubsjahr karenzErste karenzDanach).bind fun (erste, zweite) =>
     if Datum.le am erste then some offen
     else if !hinweisErfolgt then none
     else if Datum.le am zweite then some (offen - offen / 2)
     else some 0
 
-/-- Urlaub 2026: am 31. 12. 2028 noch ganz, ab 1. 1. 2029 die Hälfte, ab 1. 1. 2030 nichts; 10 Tage Karenz schieben hinaus. -/
+/-- Urlaub 2026: am 31. 12. 2028 noch ganz, ab 1. 1. 2029 die Hälfte, ab 1. 1. 2030 nichts; 10 Tage Karenz vor dem ersten Termin
+schieben hinaus, eine Karenz danach nur den zweiten Termin. -/
 theorem verfall_grenzen :
-    verfall false true 2026 0 6000 ⟨2028, 12, 31⟩ = some 6000 ∧ verfall false true 2026 0 6000 ⟨2029, 1, 1⟩ = some 3000 ∧
-    verfall false true 2026 0 6000 ⟨2029, 12, 31⟩ = some 3000 ∧ verfall false true 2026 0 6000 ⟨2030, 1, 1⟩ = some 0 ∧
-    verfall false true 2026 10 6000 ⟨2029, 1, 10⟩ = some 6000 ∧ verfall false true 2026 10 6000 ⟨2029, 1, 11⟩ = some 3000 ∧
-    verfall false true 2011 0 6000 ⟨2012, 1, 1⟩ = none ∧ verfall true true 2026 0 6000 ⟨2028, 1, 1⟩ = none ∧
-    verfall false false 2026 0 6000 ⟨2028, 12, 31⟩ = some 6000 ∧ verfall false false 2026 0 6000 ⟨2029, 1, 1⟩ = none := by
+    verfall false true 2026 0 0 6000 ⟨2028, 12, 31⟩ = some 6000 ∧ verfall false true 2026 0 0 6000 ⟨2029, 1, 1⟩ = some 3000 ∧
+    verfall false true 2026 0 0 6000 ⟨2029, 12, 31⟩ = some 3000 ∧ verfall false true 2026 0 0 6000 ⟨2030, 1, 1⟩ = some 0 ∧
+    verfall false true 2026 10 0 6000 ⟨2029, 1, 10⟩ = some 6000 ∧ verfall false true 2026 10 0 6000 ⟨2029, 1, 11⟩ = some 3000 ∧
+    verfall false true 2026 0 365 6000 ⟨2029, 6, 30⟩ = some 3000 ∧ verfall false true 2026 0 365 6000 ⟨2030, 6, 30⟩ = some 3000 ∧
+    verfall false true 2011 0 0 6000 ⟨2012, 1, 1⟩ = none ∧ verfall true true 2026 0 0 6000 ⟨2028, 1, 1⟩ = none ∧
+    verfall false false 2026 0 0 6000 ⟨2028, 12, 31⟩ = some 6000 ∧ verfall false false 2026 0 0 6000 ⟨2029, 1, 1⟩ = none := by
   decide +kernel
 
 /-- Art des Endes für die Ersatzleistung. -/
@@ -337,16 +353,18 @@ inductive Ende where
   deriving DecidableEq, Repr
 
 /-- § 45 Abs 1, 2a und 3: offene Minuten und die Vergleichsgröße (volles Ausmaß) für die Ersatzleistung des Austrittsjahres.
-`dienstTage` sind die Tage des Dienstverhältnisses im Kalenderjahr. Beim unberechtigten Austritt tritt das Vierfache der
+`dienstTage` sind die Tage des Dienstverhältnisses im Kalenderjahr; mehr, als bis zum `endeTag` vergangen sind, ergibt `none`. Beim unberechtigten Austritt tritt das Vierfache der
 Wochendienstzeit an die Stelle des Jahresurlaubs (das Zweifache im drittvorangegangenen Jahr betrifft nur frühere Jahre und ist
 nicht gerechnet). `none` vor dem 1. Oktober 2024 und für Vertragslehrer (§ 70). Das zweite Ergebnis ist das volle Ausmaß, auf das
 sich die Bemessungsbasis des ganzen Jahresurlaubs bezieht.
 @key 10000420/p45/abs1
 @key 10000420/p45/abs2a
 @key 10000420/p45/abs3 -/
-def ersatzAusmass (lehrer : Bool) (endeTag : Datum) (art : Ende) (ausmass wochenMinuten dienstTage jahresTage verbraucht : Nat) :
+def ersatzAusmass (lehrer : Bool) (endeTag : Datum) (art : Ende) (ausmass wochenMinuten dienstTage verbraucht : Nat) :
     Option (Nat × Nat) :=
-  if lehrer || Datum.lt endeTag ⟨2024, 10, 1⟩ then none
+  let jahresTage := if Datum.schaltjahr endeTag.jahr then 366 else 365
+  if lehrer || Datum.lt endeTag ⟨2024, 10, 1⟩ || decide (Datum.tageVorMonat endeTag.jahr endeTag.monat + endeTag.tag < dienstTage) then
+    none
   else match art with
     | .uebernahme => some (0, ausmass)
     | .sonstiges => some (ausmass * dienstTage / jahresTage - verbraucht, ausmass)
@@ -364,11 +382,12 @@ def bemessungsbasis (bezugCent kinderbeihilfeCent nebenCent : Nat) : Nat :=
 /-- Halbes Jahr, 200 Stunden, 40 Stunden verbraucht: 60 Stunden offen; beim unberechtigten Austritt zählen nur vier
 Wochendienstzeiten (160 Stunden), davon die Hälfte. Vor dem 1. 10. 2024 gibt das Modell nichts an. -/
 theorem austritt_kuerzt :
-    ersatzAusmass false ⟨2026, 6, 30⟩ .sonstiges 12000 2400 183 365 2400 = some (3616, 12000) ∧
-    ersatzAusmass false ⟨2026, 6, 30⟩ .unberechtigterAustritt 12000 2400 183 365 2400 = some (2413, 12000) ∧
-    ersatzAusmass false ⟨2026, 6, 30⟩ .uebernahme 12000 2400 183 365 0 = some (0, 12000) ∧
-    ersatzAusmass false ⟨2024, 9, 30⟩ .sonstiges 12000 2400 273 366 0 = none ∧
-    ersatzAusmass true ⟨2026, 6, 30⟩ .sonstiges 12000 2400 183 365 0 = none ∧
+    ersatzAusmass false ⟨2026, 6, 30⟩ .sonstiges 12000 2400 181 2400 = some (3550, 12000) ∧
+    ersatzAusmass false ⟨2026, 6, 30⟩ .unberechtigterAustritt 12000 2400 181 2400 = some (2360, 12000) ∧
+    ersatzAusmass false ⟨2026, 6, 30⟩ .sonstiges 12000 2400 182 2400 = none ∧
+    ersatzAusmass false ⟨2026, 6, 30⟩ .uebernahme 12000 2400 181 0 = some (0, 12000) ∧
+    ersatzAusmass false ⟨2024, 9, 30⟩ .sonstiges 12000 2400 273 0 = none ∧
+    ersatzAusmass true ⟨2026, 6, 30⟩ .sonstiges 12000 2400 181 0 = none ∧
     ersatzCent (bemessungsbasis 300000 0 0) 3000 12000 = 87500 := by decide
 
 /-- § 45 Abs 4: Muss zu viel verbrauchter Urlaub zurückerstattet werden? Nein, wenn das Ende infolge Berufsunfähigkeit oder
@@ -389,6 +408,7 @@ theorem sechs_monate_grenze :
     rueckerstattung 480 ⟨2026, 6, 30⟩ ⟨2026, 12, 31⟩ false = some 0 ∧
     rueckerstattung 480 ⟨2026, 7, 1⟩ ⟨2026, 12, 31⟩ false = some 480 ∧
     rueckerstattung 480 ⟨2026, 7, 1⟩ ⟨2026, 12, 31⟩ true = some 0 ∧
-    rueckerstattung 480 ⟨2021, 1, 1⟩ ⟨2021, 7, 31⟩ false = none := by decide +kernel
+    rueckerstattung 480 ⟨2021, 1, 1⟩ ⟨2021, 7, 31⟩ false = none ∧
+    rueckerstattung 480 ⟨2024, 7, 1⟩ ⟨2024, 12, 31⟩ false = none := by decide +kernel
 
 end AustrianLawLean.OoeLVBG.Urlaub

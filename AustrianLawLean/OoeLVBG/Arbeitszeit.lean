@@ -44,7 +44,7 @@ Abgefragt am 26. 12. 2026 (‚Oö. LVBG §23a‘ bei Justiz, VwGH und LVwG; Such
 
 * **Leitende mit Pauschale und Betriebe sind ganz ausgenommen**, Kernaufgaben nur, soweit die Besonderheit zwingend entgegensteht
   (`ausnahmen`).
-* **Jede Überschreitung der 13 Stunden ist auszugleichen** (`ruhe_verlaengerung`).
+* **Wer bei den Tätigkeiten des § 23a Abs 2 länger als 13 Stunden arbeitet, holt die Ruhe nach** (`ruhe_verlaengerung`).
 
 ## Lesarten
 
@@ -53,6 +53,9 @@ Abgefragt am 26. 12. 2026 (‚Oö. LVBG §23a‘ bei Justiz, VwGH und LVwG; Such
 
 ## Nicht modelliert
 
+* § 2 (Anwendungsbereich): Das Gesetz gilt für privatrechtlich Bedienstete des Landes, aber etwa nicht für
+  Landesvertragslehrpersonen, Land- und Forstarbeiter, Bedienstete mit vereinbartem Kollektivvertrag, Lehrlinge, Ferialkräfte
+  und Praktikum (Abs 2 und 3); Beamtinnen und Beamte fallen nicht darunter. Die Funktionen setzen voraus, dass es gilt.
 * Verlängerter Dienstplan (§ 23 Abs 6), flexible Dienstzeit (§ 23 Abs 3), Schicht- und Wechseldienstplan (§ 23 Abs 4).
 * § 23a Abs 5 (außergewöhnliche Ereignisse), § 23b Abs 1 Satz 2 (Teilung der Pause), Abs 2 (günstigere Regeln).
 * § 23e Abs 3 (Wechsel auf Tagesarbeit), § 22a (§ 23f Abs 4), § 24 (Überstunden), § 25 (Bereitschaft).
@@ -87,7 +90,8 @@ def ab {α : Type} (beginn stichtag : Datum) (x : α) : Option α := if Datum.lt
 
 /-- Welche der §§ 23a bis 23e gelten (§ 23f). -/
 structure Person where
-  /-- Leitende Funktion mit pauschaliert abgegoltenen Mehrleistungen (Abs 1). -/
+  /-- Leitende Funktion, deren Mehrleistungen als abgegolten gelten (Abs 1): durch eine pauschalierte Nebengebühr (lit a) oder, wo
+  das Oö. GG 2001 nicht anzuwenden ist, auch durch eine Zulage (lit b). -/
   leitendPauschaliert : Bool
   /-- In einem Betrieb im Sinn des Art 21 Abs 2 B-VG beschäftigt (Abs 4). -/
   betrieb : Bool
@@ -138,22 +142,23 @@ theorem tagesgrenze :
 /-- § 23a Abs 2 letzter Satz: die Verlängerung der Ruhezeit in Minuten (innerhalb der nächsten 14 Kalendertage). -/
 def ruheZusatz (stichtag : Datum) (minuten : Nat) : Option Nat := ab geltungsbeginn stichtag (minuten - 780)
 
-/-- Bei 15 Stunden sind zwei Stunden Ruhe nachzuholen, bis 13 Stunden keine. -/
+/-- Bei 15 Stunden sind zwei Stunden Ruhe nachzuholen, bis 13 Stunden keine (ausgewiesen: entfaltet die Definition). -/
 theorem ruhe_verlaengerung : ruheZusatz tagBeispiel 900 = some 120 ∧ ruheZusatz tagBeispiel 780 = some 0 ∧
     ruheZusatz tagBeispiel 700 = some 0 := by decide
 
 /-- § 23a Abs 3 und 4: zulässige Summe der zählenden Wochen (in Minuten) im Durchschnitt von 48 Stunden, darüber nur mit
-Zustimmung. `wochen` ist die Zahl der zählenden Wochen.
+Zustimmung. `wochen` ist die Zahl der zählenden Wochen; mehr als die 17 des Durchrechnungszeitraums ergibt `none`.
 @key 10000420/p23a/abs3
 @key 10000420/p23a/abs4 -/
 def wochenDurchschnittZulaessig (stichtag : Datum) (summeMinuten wochen : Nat) (zustimmung : Bool) : Option Bool :=
-  ab geltungsbeginn stichtag (zustimmung || decide (summeMinuten ≤ wochen * 2880))
+  if 17 < wochen then none else ab geltungsbeginn stichtag (zustimmung || decide (summeMinuten ≤ wochen * 2880))
 
 /-- 17 Wochen: 816 Stunden sind die Grenze. -/
 theorem wochengrenze :
     wochenDurchschnittZulaessig tagBeispiel 48960 17 false = some true ∧
     wochenDurchschnittZulaessig tagBeispiel 48961 17 false = some false ∧
-    wochenDurchschnittZulaessig tagBeispiel 48961 17 true = some true := by decide
+    wochenDurchschnittZulaessig tagBeispiel 48961 17 true = some true ∧
+    wochenDurchschnittZulaessig tagBeispiel 0 18 false = none := by decide
 
 /-- § 23b Abs 1: Mindestpause in Minuten: eine halbe Stunde, wenn die Tagesdienstzeit mehr als sechs Stunden beträgt.
 @key 10000420/p23b/abs1/satz1 -/

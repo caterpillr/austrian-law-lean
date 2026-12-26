@@ -79,19 +79,19 @@ def neueFassungGilt (tag : Datum) : Bool := Datum.le ⟨2027, 1, 1⟩ tag
 def stichtag (tag : Datum) : Datum := ⟨if 9 ≤ tag.monat then tag.jahr else tag.jahr - 1, 10, 30⟩
 
 /-- § 12 Abs 2, Hauptfachunterricht am `tag`: gefördert ‚ja‘, solange das 24. Lebensjahr am Stichtag nicht vollendet ist, ‚nein‘ danach;
-    am 24. Geburtstag selbst ‚offen‘ (Lesart). Vor dem 1. Jänner 2027 `none`. Der Gruppenunterricht steht in `gruppeGefoerdert`. -/
+    am 24. Geburtstag selbst ‚offen‘ (Lesart). Vor dem 1. Jänner 2027 und bei einer Geburt nach dem `tag` `none`. Der Gruppenunterricht steht in `gruppeGefoerdert`. -/
 def hauptfachGefoerdert (geburt tag : Datum) : Option Wertung :=
-  if neueFassungGilt tag then
+  if neueFassungGilt tag && Datum.le geburt tag then
     some (if vollendetAmAnfang geburt (stichtag tag) 24 = false then .ja
       else if vollendetNachAblauf geburt (stichtag tag) 24 then .nein
       else .offen)
   else none
 
 /-- Wer am Stichtag das 24. Lebensjahr nicht vollendet hat, ist gefördert. -/
-theorem hauptfach_ja (g t : Datum) (ht : neueFassungGilt t = true) (h : vollendetAmAnfang g (stichtag t) 24 = false) :
-    hauptfachGefoerdert g t = some .ja := by
+theorem hauptfach_ja (g t : Datum) (ht : neueFassungGilt t = true) (hg : Datum.le g t = true)
+    (h : vollendetAmAnfang g (stichtag t) 24 = false) : hauptfachGefoerdert g t = some .ja := by
   unfold hauptfachGefoerdert
-  simp [ht, h]
+  simp [ht, hg, h]
 
 /-- Stichtag 30. Oktober 2027: Geburt am 31. Oktober 2003 gefördert, am 29. Oktober 2003 nicht, am 30. Oktober 2003 offen. Unterricht im Frühjahr
     2027 zählt zum Stichtag 30. Oktober 2026. Vor 2027 keine Antwort. -/
@@ -101,13 +101,16 @@ example : hauptfachGefoerdert ⟨2003, 10, 31⟩ ⟨2027, 10, 1⟩ = some .ja �
   decide +kernel
 
 /-- § 12 Abs 2, Gruppenunterricht: gefördert, wenn der überwiegende Teil der Teilnehmenden das 24. Lebensjahr am Stichtag noch nicht
-    vollendet hat (mehr als die Hälfte). -/
-def gruppeGefoerdert (teilnehmende unter24 : Nat) : Bool := teilnehmende < 2 * unter24
+    vollendet hat (mehr als die Hälfte). `none`, wenn mehr Personen unter 24 angegeben sind als teilnehmen. -/
+def gruppeGefoerdert (teilnehmende unter24 : Nat) : Option Bool :=
+  if teilnehmende < unter24 then none else some (teilnehmende < 2 * unter24)
 
-theorem gruppe_haelfte_nicht (n : Nat) : gruppeGefoerdert (2 * n) n = false := by
-  simp [gruppeGefoerdert]
+theorem gruppe_haelfte_nicht (n : Nat) : gruppeGefoerdert (2 * n) n = some false := by
+  have h : ¬ 2 * n < n := by omega
+  simp [gruppeGefoerdert, h]
 
-example : gruppeGefoerdert 7 4 = true ∧ gruppeGefoerdert 7 3 = false ∧ gruppeGefoerdert 8 4 = false := by decide
+example : gruppeGefoerdert 7 4 = some true ∧ gruppeGefoerdert 7 3 = some false ∧ gruppeGefoerdert 8 4 = some false
+    ∧ gruppeGefoerdert 3 10 = none := by decide
 
 /-- § 12 Abs 9: Aufnahmereihenfolge, die die Förderung voraussetzt: Hauptwohnsitz im Gebiet der Musikschule vorrangig (Rang 0), die
     beiden anderen Gruppen nach ihr (Rang 1, untereinander ohne Reihenfolge). -/
@@ -130,7 +133,8 @@ example : aufnahmeRang .niederoesterreichOhneDasHauptfach = aufnahmeRang .nieder
 /-! ## Fördersätze (§ 13) -/
 
 /-- § 13 Abs 2 Z 2 und 4: die errechneten Personalkosten (vierzehnfaches Monatsentgelt, Lohnnebenkosten und Zulagen, in Cent) für die
-    förderbaren Wochenstunden. -/
+    förderbaren Wochenstunden. Alle drei Eingaben gelten für die förderbaren Wochenstunden; `lohnnebenCent` und `zulagenCent` sind Jahresbeträge,
+    das Monatsentgelt wird vierzehnfach gezählt. -/
 def errechnetePersonalkostenCent (monatsentgeltCent lohnnebenCent zulagenCent : Nat) : Nat :=
   14 * monatsentgeltCent + lohnnebenCent + zulagenCent
 
@@ -242,9 +246,9 @@ def uebergang (jahr stundenZehntel : Nat) (gefuehrt2005 erfuelltAbschnittIII qua
 
 /-- § 15 Abs 9: für Erhalter, die weder Gemeinde noch Gemeindeverband sind, die Abs 7 und 8 sinngemäß, aber nur bei gleichem Umfang und
     gleicher Qualität (ohne die Voraussetzung kein Betrag). -/
-def uebergangAndererErhalter (jahr stundenZehntel : Nat) (qualitaet : Bool) (foerderung2026Cent : Nat) : Uebergang :=
+def uebergangAndererErhalter (jahr stundenZehntel : Nat) (gefuehrt2005 qualitaet : Bool) (foerderung2026Cent : Nat) : Uebergang :=
   if qualitaet = false ∧ jahr ≠ 2027 then .nichtGeregelt
-  else if stundenZehntel < 3000 then uebergang jahr stundenZehntel false false true foerderung2026Cent
+  else if stundenZehntel < 3000 then uebergang jahr stundenZehntel gefuehrt2005 false true foerderung2026Cent
   else .nichtGeregelt
 
 /-- Die Abs 7 und 8 geben Musikschulen unter 300 Wochenstunden höchstens die Förderung 2026 (Abs 5 nicht gerechnet). -/
@@ -294,8 +298,9 @@ example : uebergang 2028 1000 false false true 10000000 = .genau 7000000 ∧ ueb
 
 /-- Beispiele ohne gleichen Umfang: 2028 offen, 2029 kein Betrag; für andere Erhalter ab 2028 kein Betrag. -/
 example : uebergang 2028 1000 false false false 10000000 = .offen ∧ uebergang 2029 1000 false false false 10000000 = .nichtGeregelt
-    ∧ uebergangAndererErhalter 2028 1000 false 10000000 = .nichtGeregelt
-    ∧ uebergangAndererErhalter 2027 1000 false 10000000 = .genau 8000000
-    ∧ uebergangAndererErhalter 2027 3000 true 10000000 = .nichtGeregelt := by decide +kernel
+    ∧ uebergangAndererErhalter 2028 1000 false false 10000000 = .nichtGeregelt
+    ∧ uebergangAndererErhalter 2027 1000 false false 10000000 = .genau 8000000
+    ∧ uebergangAndererErhalter 2027 900 true true 10000000 = .offen
+    ∧ uebergangAndererErhalter 2027 3000 false true 10000000 = .nichtGeregelt := by decide +kernel
 
 end AustrianLawLean.NOeMSchG.Foerderung2027

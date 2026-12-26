@@ -152,7 +152,8 @@ def foerderGruppe (einreihung qualifikation : Gruppe) : Gruppe :=
 theorem foerderGruppe_nie_ueber_qualifikation (e q : Gruppe) : q.rang ≤ (foerderGruppe e q).rang := by
   cases e <;> cases q <;> decide
 
-/-- Eine schlechtere oder gleiche Einreihung bleibt die Fördergruppe. -/
+/-- Eine schlechtere oder gleiche Einreihung bleibt die Fördergruppe. **Lesart:** § 13 Abs 3 Z 2 und 3 sagen nicht, was bei einer
+schlechteren Einreihung gilt; das Modell nimmt die Einreihung. -/
 theorem foerderGruppe_nicht_besser (e q : Gruppe) (h : q.rang ≤ e.rang) : foerderGruppe e q = e := by
   unfold foerderGruppe
   rw [ite_eq_right (by omega)]

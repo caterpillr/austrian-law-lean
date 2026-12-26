@@ -60,7 +60,8 @@ Gemeindeordnung‘).
 
 ## Lesarten
 
-* „mehr als 10 %“: `10 · n > w`. „mindestens so vielen … als … Stimmen für die Erlangung eines Gemeinderatsmandates notwendig
+* „mehr als 10 %“: `10 · n > w`. § 121 rundet Bruchzahlen (über 0,5 auf, sonst weg); wo die gerundete Schwelle zu einem anderen
+  Ergebnis führt als die genaue, ist das Ergebnis `offen`. „mindestens so vielen … als … Stimmen für die Erlangung eines Gemeinderatsmandates notwendig
   waren“: Die Zahl der Stimmen ist eine Eingabe (sie ergibt sich aus der Gemeinderatswahlordnung).
 * „Der Tag eine Woche nach der Anordnung“: Anordnung plus 7 Tage; „frühestens jedoch am Tag nach dem Stichtag“: ab Anordnung plus 8.
 * „spätestens am siebenten dem Tage der Ausschreibung nachfolgenden Sonntag“: der siebente Sonntag nach dem Tag der
@@ -135,7 +136,10 @@ def aufTagesordnung (organGemeinderatOderVorstand naechstmoeglicheSitzung : Bool
 /-! ## § 16b: Initiative auf Anordnung einer Volksbefragung -/
 
 /-- § 16b Abs 1 Satz 2: „mehr als 10 %“ prüft der Bürgermeister. -/
-def mehrAlsZehnProzent (unterstuetzer w : Nat) : Wertung := pruefeZahl unterstuetzer w (decide (w < 10 * unterstuetzer))
+def mehrAlsZehnProzent (unterstuetzer w : Nat) : Wertung :=
+  let genau := decide (w < 10 * unterstuetzer)
+  let gerundet := decide ((if 5 < w % 10 then w / 10 + 1 else w / 10) < unterstuetzer)
+  if genau = gerundet then pruefeZahl unterstuetzer w genau else .offen
 
 /-- § 16b Abs 1 Satz 1: Muss der Gemeinderat die Volksbefragung anordnen? Beharrt der Zustellungsbevollmächtigte, ist der Satz
 nicht eindeutig (`offen`).
@@ -204,10 +208,10 @@ def letzterBefragungstag (ausschreibung : Datum) : Datum :=
 
 /-- § 64 Abs 2: nach der Ausschreibung und spätestens am `letzterBefragungstag`. Ob die nach § 65 Abs 1 sinngemäß geltende
 Gemeinderatswahlordnung einen Sonntag verlangt, ist nicht gelesen: ein anderer Tag im Zeitraum ist `offen`. -/
-def befragungstagZulaessig (sonntag : Bool) (ausschreibung tag : Datum) : Option Wertung :=
+def befragungstagZulaessig (ausschreibung tag : Datum) : Option Wertung :=
   seit beginn64 ausschreibung <|
     if Datum.lt ausschreibung tag && Datum.le tag (letzterBefragungstag ausschreibung) then
-      if sonntag then .ja else .offen
+      if tag.wochentag == 6 then .ja else .offen
     else .nein
 
 /-- § 65 Abs 2 Satz 1: Das Verzeichnis liegt ab der Ausschreibung drei Tage zur Einsicht auf; das Landesverwaltungsgericht
@@ -246,6 +250,11 @@ example : behandlungUnterbleibt false false false false false ⟨2026, 12, 1⟩ 
     behandlungUnterbleibt false false false false true ⟨2026, 12, 1⟩ = some .ja := by decide +kernel
 example : aufTagesordnung true false = false ∧ aufTagesordnung false false = true := by decide
 example : mehrAlsZehnProzent 200 2000 = .nein ∧ mehrAlsZehnProzent 201 2000 = .ja := by decide
+
+/-- § 121: Bei 1.006 Wahlberechtigten sind 10 % genau 100,6, gerundet 101; bei 101 Unterschriften gehen die Rechnungen
+auseinander. -/
+example : mehrAlsZehnProzent 101 1006 = .offen ∧ mehrAlsZehnProzent 102 1006 = .ja ∧ mehrAlsZehnProzent 100 1006 = .nein := by
+  decide
 example : anordnungspflicht true 201 2000 false false ⟨2026, 12, 1⟩ = some .ja ∧
     anordnungspflicht true 201 2000 true false ⟨2026, 12, 1⟩ = some .nein ∧
     anordnungspflicht true 200 2000 false true ⟨2026, 12, 1⟩ = some .nein := by decide +kernel
@@ -264,9 +273,9 @@ example : ausschreibungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 8⟩ false = som
     ausschreibungRechtzeitig ⟨2022, 5, 25⟩ ⟨2022, 6, 2⟩ false = some .ja := by decide +kernel
 example : letzterBefragungstag ⟨2026, 9, 9⟩ = ⟨2026, 10, 25⟩ ∧ letzterBefragungstag ⟨2026, 9, 13⟩ = ⟨2026, 11, 1⟩ := by
   decide +kernel
-example : befragungstagZulaessig true ⟨2026, 9, 9⟩ ⟨2026, 10, 25⟩ = some .ja ∧
-    befragungstagZulaessig true ⟨2026, 9, 9⟩ ⟨2026, 11, 1⟩ = some .nein ∧
-    befragungstagZulaessig false ⟨2026, 9, 9⟩ ⟨2026, 10, 24⟩ = some .offen := by decide +kernel
+example : befragungstagZulaessig ⟨2026, 9, 9⟩ ⟨2026, 10, 25⟩ = some .ja ∧
+    befragungstagZulaessig ⟨2026, 9, 9⟩ ⟨2026, 11, 1⟩ = some .nein ∧
+    befragungstagZulaessig ⟨2026, 9, 9⟩ ⟨2026, 10, 24⟩ = some .offen := by decide +kernel
 example : beschwerdeEntscheidungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 8⟩ = some .ja ∧
     beschwerdeEntscheidungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 9⟩ = some .nein := by decide +kernel
 example : ergebnisKundmachungRechtzeitig ⟨2026, 11, 1⟩ ⟨2026, 11, 4⟩ = some .ja ∧

@@ -43,8 +43,11 @@ Suchworte ‚Volksbefragung Gemeindeordnung‘).
 
 ## Befunde
 
-* Eine Volksbefragung über eine individuelle behördliche Entscheidung (außer Abgaben und Dienstverhältnisse) schloss der
-  Wortlaut bis 13. November 2026 nicht aus, seit 14. November 2026 schon (`einzelentscheidung_seit_november_2026`).
+* Eine Volksbefragung über eine individuelle behördliche Entscheidung (außer Abgaben und Dienstverhältnisse) schließt der
+  Wortlaut seit 14. November 2026 aus. Für die Zeit davor ist es `offen` (`einzelentscheidung_seit_november_2026`): Der alte
+  Wortlaut nennt die Ausnahme nicht; laut Merkblatt für die Gemeinden Tirols 11/2026 (Amt der Tiroler Landesregierung) wird mit
+  der Änderung LGBl. Nr. 92/2026 aber ‚klargestellt, dass individuelle behördliche Entscheidungen keiner Volksbefragung
+  zugänglich sind‘.
 
 ## Lesarten
 
@@ -83,15 +86,17 @@ def beginn67 : Datum := ⟨2021, 11, 20⟩
 
 /-- § 61 Abs 1: eigener Wirkungsbereich, ohne Wahlen der Gemeindeorgane, Gemeindeabgaben, Begründung und Beendigung von
 Dienst-, Arbeits- und Ausbildungsverhältnissen und, seit 14. November 2026, sonstige individuelle behördliche Entscheidungen.
+Davor ist für solche Entscheidungen `offen`: Der Wortlaut nennt sie nicht, das Amt der Landesregierung nennt die Novelle aber
+eine Klarstellung (Merkblatt für die Gemeinden Tirols 11/2026). `stichtag` ist der Tag, an dem die Befragung verlangt wird.
 @key 20000101/p61/abs1 -/
 def gegenstandZulaessig (eigenerBereich organwahl abgaben dienstverhaeltnis einzelentscheidung : Bool) (stichtag : Datum) :
     Option Wertung :=
   seit beginn61alt stichtag <|
-    Wertung.ofBool (eigenerBereich && !organwahl && !abgaben && !dienstverhaeltnis &&
-      !(einzelentscheidung && Datum.le beginn61neu stichtag))
+    Wertung.und (Wertung.ofBool (eigenerBereich && !organwahl && !abgaben && !dienstverhaeltnis))
+      (if !einzelentscheidung then .ja else if Datum.le beginn61neu stichtag then .nein else .offen)
 
 theorem einzelentscheidung_seit_november_2026 :
-    gegenstandZulaessig true false false false true ⟨2026, 11, 13⟩ = some .ja ∧
+    gegenstandZulaessig true false false false true ⟨2026, 11, 13⟩ = some .offen ∧
     gegenstandZulaessig true false false false true ⟨2026, 11, 14⟩ = some .nein := by decide +kernel
 
 /-- Mindestens ein Sechstel der Stimmberechtigten. -/
@@ -156,9 +161,9 @@ def ausschreibungRechtzeitig (ausloeser ausschreibung : Datum) : Option Wertung 
 
 /-- § 63 Abs 2: Sonntag innerhalb von sieben Wochen nach der Ausschreibung.
 @key 20000101/p63/abs2 -/
-def befragungstagZulaessig (sonntag : Bool) (ausschreibung tag : Datum) : Option Wertung :=
+def befragungstagZulaessig (ausschreibung tag : Datum) : Option Wertung :=
   seit beginn63 ausschreibung <|
-    Wertung.ofBool (sonntag && Datum.lt ausschreibung tag && Datum.le tag (ausschreibung.plusTage 49))
+    Wertung.ofBool (tag.wochentag == 6 && Datum.lt ausschreibung tag && Datum.le tag (ausschreibung.plusTage 49))
 
 /-- § 63 Abs 3 Satz 3: Stichtag ist der erste Tag der Kundmachung.
 @key 20000101/p63/abs3/satz3 -/
@@ -225,9 +230,9 @@ example : abweisungNachAuflageRechtzeitig ⟨2026, 9, 29⟩ ⟨2026, 10, 6⟩ = 
     abweisungNachAuflageRechtzeitig ⟨2026, 9, 29⟩ ⟨2026, 10, 7⟩ = some .nein := by decide +kernel
 example : ausschreibungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 22⟩ = some .ja ∧
     ausschreibungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 23⟩ = some .nein := by decide +kernel
-example : befragungstagZulaessig true ⟨2026, 9, 6⟩ ⟨2026, 10, 25⟩ = some .ja ∧
-    befragungstagZulaessig true ⟨2026, 9, 6⟩ ⟨2026, 11, 1⟩ = some .nein ∧
-    befragungstagZulaessig false ⟨2026, 9, 6⟩ ⟨2026, 10, 24⟩ = some .nein := by decide +kernel
+example : befragungstagZulaessig ⟨2026, 9, 6⟩ ⟨2026, 10, 25⟩ = some .ja ∧
+    befragungstagZulaessig ⟨2026, 9, 6⟩ ⟨2026, 11, 1⟩ = some .nein ∧
+    befragungstagZulaessig ⟨2026, 9, 6⟩ ⟨2026, 10, 24⟩ = some .nein := by decide +kernel
 example : stichtagBefragung ⟨2026, 9, 7⟩ = ⟨2026, 9, 7⟩ := by decide
 example : kuvertStimme [.ja, .ja, .unklar] = some .ja ∧ kuvertStimme [.nein] = some .nein ∧
     kuvertStimme [.ja, .nein] = none ∧ kuvertStimme [.unklar] = none ∧ kuvertStimme [] = none := by decide
@@ -245,12 +250,24 @@ example : petitionBehandlungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 12, 1⟩ = som
 /-! ## § 64: Berichtigungsverfahren -/
 
 /-- § 64 Abs 2: Beschwerde an das Landesverwaltungsgericht bis 17.00 Uhr des dritten Tages nach der Zustellung der
-Entscheidung; `minute` ist die Uhrzeit des Einbringens in Minuten seit Mitternacht.
+Entscheidung; `minute` ist die Uhrzeit des Einbringens in Minuten seit Mitternacht. Fällt der dritte Tag auf einen freien Tag,
+kann die Frist bis zum nächsten Werktag laufen (§ 33 Abs 2 AVG, wie bei `binnenTagen`): Nach 17 Uhr ist am dritten Tag dann
+`offen`, am verschobenen letzten Tag `nein`.
 @key 20000101/p64/abs2 -/
 def beschwerdeRechtzeitig (zustellung einbringung : Datum) (minute : Nat) : Wertung :=
-  if einbringung = zustellung.plusTage 3 && 1020 < minute then .nein else binnenTagen zustellung einbringung 3
+  let w := binnenTagen zustellung einbringung 3
+  let spaeterZuSpaet := binnenTagen zustellung einbringung.folgetag 3 == .nein
+  if 1020 < minute then
+    if einbringung = zustellung.plusTage 3 then (if spaeterZuSpaet then .nein else .offen)
+    else if w == .offen && spaeterZuSpaet then .nein else w
+  else w
 
+/-- Werktag als dritter Tag (Freitag, 4. September 2026): 17.00 Uhr genügt, 17.01 nicht. -/
 example : beschwerdeRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 4⟩ 1020 = .ja ∧ beschwerdeRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 4⟩ 1021 = .nein ∧
     beschwerdeRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 7⟩ 600 = .nein := by decide +kernel
+
+/-- Samstag als dritter Tag (5. September 2026): am Samstagabend offen, am Montag nach 17 Uhr zu spät. -/
+example : beschwerdeRechtzeitig ⟨2026, 9, 2⟩ ⟨2026, 9, 5⟩ 1021 = .offen ∧ beschwerdeRechtzeitig ⟨2026, 9, 2⟩ ⟨2026, 9, 7⟩ 600 = .offen ∧
+    beschwerdeRechtzeitig ⟨2026, 9, 2⟩ ⟨2026, 9, 7⟩ 1021 = .nein := by decide +kernel
 
 end AustrianLawLean.TirGO.Volksrechte

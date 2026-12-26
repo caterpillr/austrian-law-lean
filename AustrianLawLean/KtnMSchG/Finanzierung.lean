@@ -100,9 +100,10 @@ example : vorzugA true true true false = some true ∧ vorzugA true true false t
 
 /-! ## Sachaufwand der Gemeinden (§ 9 Abs 3 bis 7) -/
 
-/-- § 9 Abs 3 Satz 2: Anteil einer Gemeinde nach dem Verhältnis der Schüler; `none`, wenn niemand angemeldet ist. -/
+/-- § 9 Abs 3 Satz 2: Anteil einer Gemeinde nach dem Verhältnis der Schüler; `none`, wenn niemand angemeldet ist oder mehr Schüler der Gemeinde
+    angegeben sind als insgesamt. -/
 def anteilCent (sachaufwandCent schuelerGemeinde schuelerGesamt : Nat) : Option Rat :=
-  if schuelerGesamt = 0 then none else some ((sachaufwandCent : Rat) * schuelerGemeinde / schuelerGesamt)
+  if schuelerGesamt = 0 ∨ schuelerGesamt < schuelerGemeinde then none else some ((sachaufwandCent : Rat) * schuelerGemeinde / schuelerGesamt)
 
 /-- § 9 Abs 3 Satz 3: nicht beigetretene Gemeinden tragen den Anteil am Sachaufwand ohne Errichtung, höchstens den Höchstsatz je Schüler
     (`hoechstsatzCent`). Schüler über der Einkünftegrenze (Abs 6) zählen die Gemeinden nicht mit (`schuelerZahlend`). -/

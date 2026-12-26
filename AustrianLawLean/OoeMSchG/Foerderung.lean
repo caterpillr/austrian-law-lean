@@ -22,8 +22,10 @@ Zitate:
 
 Lesarten (der Wortlaut entscheidet sie nicht):
 * **„zum 1. Februar“:** bis zu diesem Tag.
-* **Fristende an einem freien Tag:** Die Anträge und Fälligkeiten sind privatrechtlich (Förderungsvereinbarung); das Modell rechnet mit der
-  Voreinstellung des Zivilrechts (`Regel.zivilrecht`, mit offenem Karfreitag); die Regel ist eine Eingabe der Fristfunktionen.
+* **Fristende an einem freien Tag:** Die Anträge sind privatrechtlich (Förderungsvereinbarung); das Modell rechnet mit der Voreinstellung
+  des Zivilrechts (`Regel.zivilrecht`, mit offenem Karfreitag); die Regel ist eine Eingabe der Fristfunktionen. Die Fälligkeiten
+  (`personalFaellig`, `instrumentenFaellig`) geben den rechnerischen Tag: Fällt er auf einen Samstag, Sonntag oder Feiertag, ist nach § 903
+  ABGB erst am nächsten Werktag zu leisten (nicht gerechnet).
 * **Spätere Landesmusikschule:** § 8 Abs 2 spricht vom Errichten der Schule; entsteht die Landesmusikschule später, ist der Ausschluss offen.
 * **Ein Monat nach Nachweis:** derselbe Monatstag im Folgemonat (§ 902 Abs 2 ABGB).
 * **Angemessenes Entgelt bei privater Vereinbarung:** Es zählt höchstens bis zum gesetzlich errechneten Vergleichsbetrag (Z 2).
@@ -33,7 +35,7 @@ Verpflichtungen des § 9 im Einzelnen (nur als `verpflichtungenErfuellt`), §§ 
 
 ## Geltungsbeginn
 
-Stammfassung seit dem 28. Juni 1977; die Funktionen mit Stichtag geben davor `none`. Die Fristprüfungen rechnen erst ab 2000 (Tageszählung), davor ebenfalls
+Stammfassung seit dem 28. Juni 1977; die Fristprüfungen rechnen erst ab 2000 (Tageszählung), davor ebenfalls
 `none`. Gelesen: § 16 (Übergang), §§ 14 und 15.
 
 ## Rechtsprechung
@@ -43,7 +45,7 @@ betreffen Abgaben und Gebühren, nicht die Förderung. Die Lesarten sind Lesarte
 
 ## Befunde
 
-* **Personal- und Instrumentenzuschuss sind je 55 % (`personalzuschuss_55`, `instrumentenzuschuss_55`).**
+* **Personal- und Instrumentenzuschuss sind je 55 %** (ausgewiesen: `personalzuschuss_55`, `instrumentenzuschuss_55`).
 * **Wird eine Gemeindemusikschule neben einer bestehenden Landesmusikschule errichtet, ist die Förderung ausgeschlossen, auch wenn alles andere
   erfüllt ist (`errichtung_neben_landesmusikschule_schliesst_aus`).**
 * **Ein Verstoß gegen die Verpflichtungen führt erst nach erfolgloser Aufforderung zur Einstellung; der Wegfall der Voraussetzungen sofort
@@ -67,6 +69,7 @@ def zuschuss55Cent (aufwandCent : Nat) : Rat := (aufwandCent : Rat) * 55 / 100
 def instrumentenzuschussLandesschule (nachVertrag beiratPositiv : Bool) (kostenCent : Nat) : Rat :=
   if nachVertrag && beiratPositiv then zuschuss55Cent kostenCent else 0
 
+/-- Ausgewiesen: Auswertung der Definition. -/
 theorem instrumentenzuschuss_55 (k : Nat) : instrumentenzuschussLandesschule true true k = (k : Rat) * 55 / 100 := rfl
 
 theorem ohne_beirat_kein_zuschuss (v : Bool) (k : Nat) : instrumentenzuschussLandesschule v false k = 0 := by
@@ -167,13 +170,15 @@ example : einzustellen true true .fristLaeuft = false ∧ einzustellen true true
 /-! ## Fristen (§ 10 Abs 3 und 4) -/
 
 /-- § 10 Abs 3: Der Personalkostenzuschuss für `kalenderjahr` ist bis zum 1. Februar des folgenden Jahres zu beantragen; rechtzeitig am
-    Antragstag `antrag`. Die Tageszählung trägt erst ab 2000: liegt der Antrag oder das Fristende davor, `none` (nicht gerechnet). -/
+    Antragstag `antrag`. Ein früher Antrag gilt nicht als verspätet; dass die Abrechnung des Jahres schon
+    vorliegt, ist angenommen. Die Tageszählung trägt erst ab 2000: liegt der Antrag oder das Fristende davor, `none` (nicht gerechnet). -/
 def personalantragRechtzeitig (regel : Regel) (kalenderjahr : Nat) (antrag : Datum) : Option Wertung :=
   if Datum.le ⟨2000, 1, 1⟩ antrag && 2000 ≤ kalenderjahr + 1 then
     some ((regel.ende argKalender (Datum.toTag ⟨kalenderjahr + 1, 2, 1⟩)).rechtzeitig antrag.toTag)
   else none
 
-/-- § 10 Abs 3 Satz 3: fällig an dem auf den Antrag folgenden 1. April: der erste 1. April nach dem Antragstag. -/
+/-- § 10 Abs 3 Satz 3: fällig an dem auf den Antrag folgenden 1. April: der erste 1. April nach dem Antragstag (rechnerischer Tag, ohne
+    Verschiebung nach § 903 ABGB). -/
 def personalFaellig (antrag : Datum) : Datum :=
   if Datum.lt antrag ⟨antrag.jahr, 4, 1⟩ then ⟨antrag.jahr, 4, 1⟩ else ⟨antrag.jahr + 1, 4, 1⟩
 
@@ -188,7 +193,7 @@ def instrumentenAntragRechtzeitig (regel : Regel) (beschaffungsjahr : Nat) (vere
     some ((regel.ende argKalender (instrumentenAntragBis beschaffungsjahr vereinbarungNachSeptember).toTag).rechtzeitig antrag.toTag)
   else none
 
-/-- § 10 Abs 4 Satz 3: fällig einen Monat nach dem Nachweis der Zahlung. -/
+/-- § 10 Abs 4 Satz 3: fällig einen Monat nach dem Nachweis der Zahlung (rechnerischer Tag, ohne Verschiebung nach § 903 ABGB). -/
 def instrumentenFaellig (nachweisAm : Datum) : Datum := nachweisAm.plusMonate 1
 
 example : personalFaellig ⟨2027, 2, 1⟩ = ⟨2027, 4, 1⟩ ∧ personalFaellig ⟨2027, 3, 31⟩ = ⟨2027, 4, 1⟩

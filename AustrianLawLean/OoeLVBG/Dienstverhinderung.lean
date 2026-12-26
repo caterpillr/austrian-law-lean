@@ -58,17 +58,21 @@ kein Rechtssatz und keine Entscheidung zu § 29 gefunden.
 * „innerhalb von sechs Monaten nach Wiederantritt“: Beginn spätestens am selben Monatstag sechs Monate später.
 * „ein Jahr gedauert“: Ob der letzte Tag der Frist der Vortag des Jahrestags oder der Jahrestag ist, sagt der Text nicht;
   `jahresfrist` gibt beide Tage.
+* § 29 Abs 1 setzt eine Verhinderung „nach Antritt des Dienstes“ voraus; das Modell nimmt das an.
 * Abs 3 „für die gleichen Zeiträume“: nach den vollen Tagen noch einmal ebenso viele Tage mit 25%.
 
 ## Nicht modelliert
 
+* § 2 (Anwendungsbereich): Das Gesetz gilt für privatrechtlich Bedienstete des Landes, aber etwa nicht für
+  Landesvertragslehrpersonen, Land- und Forstarbeiter, Bedienstete mit vereinbartem Kollektivvertrag, Lehrlinge, Ferialkräfte
+  und Praktikum (Abs 2 und 3); Beamtinnen und Beamte fallen nicht darunter. Die Funktionen setzen voraus, dass es gilt.
 * § 30 Abs 3: Eine Dienstfreistellung zur Kur gilt als krankheitsbedingte Abwesenheit; sie ist hier als Krankheit einzugeben.
 * § 29 Abs 9 Satz 2 (Zusammenrechnung unterbrochener Verhinderungen in der Jahresfrist).
 * Die Nebengebühren und ihr Ruhen (§ 28); welche Bezüge die Leistungen sind (Oö. GG 2001 oder Monatsentgelt).
 * § 29 Abs 4 (Ende mit dem Dienstverhältnis): Die Tage sind solche eines aufrechten Dienstverhältnisses.
 * § 29 Abs 9: die Fortsetzung durch ein befristetes Dienstverhältnis und die Zustellung der Verständigung (Eingabe: der Tag).
 * § 29 Abs 10 (Anrechnung früherer Dienstzeiten beim Land): Die Monate sind Eingabe.
-* Vertragslehrer II L (§ 69): `anspruch` gibt `none`; ihre Regeln sind nicht modelliert.
+* Vertragslehrer II L (§ 69): `anspruch` und `jahresfrist` geben `none`, `ende` setzt ein solches Fristende voraus; ihre Regeln sind nicht modelliert.
 
 Zuordnung der übrigen Stellen:
 
@@ -174,13 +178,14 @@ structure Lage where
   lehrerIIL : Bool
 
 /-- § 29 Abs 1 bis 3 und 6 bis 8: die Höhe am `tag` (1 ist der erste Kalendertag). `none` vor dem 1. Jänner 2015, für Vertragslehrer
-II L (§ 69) und wenn die Verhinderung verschuldet ist (Abs 1 und 7 setzen das Gegenteil voraus, das Gesetz nennt keine Folge).
+II L (§ 69) und wenn die Verhinderung verschuldet ist (Abs 1 und 7 setzen das Gegenteil voraus, das Gesetz nennt keine Folge),
+und für ein Gewicht, das Abs 2 nicht kennt.
 @key 10000420/p29/abs3
 @key 10000420/p29/abs6
 @key 10000420/p29/abs7
 @key 10000420/p29/abs8 -/
 def anspruch (l : Lage) (tag : Nat) : Option Hoehe :=
-  if Datum.lt l.beginn fassungsbeginn || l.lehrerIIL then none
+  if Datum.lt l.beginn fassungsbeginn || l.lehrerIIL || ![3, 4, 6].contains l.gewicht then none
   else match l.grund with
     | .beschaeftigungsverbot => some .nichts
     | .sonstiger =>
@@ -216,7 +221,8 @@ theorem ohne_antwort :
     anspruch { musterKrank with beginn := ⟨2014, 12, 31⟩ } 1 = none ∧
     anspruch { musterKrank with beginn := ⟨2015, 1, 1⟩ } 1 = some .voll ∧
     anspruch { musterKrank with lehrerIIL := true } 1 = none ∧
-    anspruch { musterKrank with verschuldet := true } 1 = none := by decide
+    anspruch { musterKrank with verschuldet := true } 1 = none ∧
+    anspruch { musterKrank with gewicht := 0 } 1 = none := by decide
 
 /-- Sonstige Gründe: 15 Tage voll, 15 Tage halb, davor nichts Geregeltes ohne einmonatige Dienstleistung. -/
 theorem abs7_grenzen :
@@ -241,10 +247,11 @@ example : anspruch { musterKrank with grund := .dienstunfall } 500 ≠ some .nic
   dienstunfall_nie_nichts _ 500 rfl
 
 /-- § 29 Abs 9: die Jahresfrist einer ununterbrochenen Verhinderung ab ihrem Beginn als früherer und späterer möglicher letzter
-Tag (Lesarten). `none`, wenn sie unterbrochen war: Dann rechnet Abs 9 Satz 2 die Zeiten zusammen, was nicht gerechnet ist.
+Tag (Lesarten). `none`, wenn sie unterbrochen war (dann rechnet Abs 9 Satz 2 die Zeiten zusammen, was nicht gerechnet ist), und
+für Vertragslehrer II L (§ 69 Abs 1 und 6).
 @key 10000420/p29/abs9 -/
-def jahresfrist (ununterbrochen : Bool) (beginn : Datum) : Option (Datum × Datum) :=
-  if ununterbrochen then some (Datum.vortag (Datum.plusJahre beginn 1), Datum.plusJahre beginn 1) else none
+def jahresfrist (lehrerIIL ununterbrochen : Bool) (beginn : Datum) : Option (Datum × Datum) :=
+  if ununterbrochen && !lehrerIIL then some (Datum.vortag (Datum.plusJahre beginn 1), Datum.plusJahre beginn 1) else none
 
 /-- § 29 Abs 9: letzter Tag des Dienstverhältnisses nach der Verständigung. Erfolgt sie spätestens drei Monate vor dem Fristende,
 bleibt es beim Fristende, sonst sind es drei Monate ab der Verständigung. `none`, wenn die Fortsetzung vereinbart wurde oder der
@@ -265,6 +272,7 @@ theorem ende_bei_spaeter_verstaendigung :
 
 /-- Beginn am 2. März 2026: letzter Tag 1. oder 2. März 2027. -/
 theorem jahresfrist_beispiel :
-    jahresfrist true ⟨2026, 3, 2⟩ = some (⟨2027, 3, 1⟩, ⟨2027, 3, 2⟩) ∧ jahresfrist false ⟨2026, 3, 2⟩ = none := by decide
+    jahresfrist false true ⟨2026, 3, 2⟩ = some (⟨2027, 3, 1⟩, ⟨2027, 3, 2⟩) ∧ jahresfrist false false ⟨2026, 3, 2⟩ = none ∧
+    jahresfrist true true ⟨2026, 3, 2⟩ = none := by decide
 
 end AustrianLawLean.OoeLVBG.Dienstverhinderung

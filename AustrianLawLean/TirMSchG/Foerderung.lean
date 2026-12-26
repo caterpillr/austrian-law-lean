@@ -40,12 +40,12 @@ tragenden Treffer (Vermerk in `TirMSchG/Schulgeld.lean`).
 ## Befunde
 
 * **Die Gemeinde ersetzt 45 % des Personalaufwands, die Förderung für eigene Musikschulen geht höchstens bis 50 %
-  (`gemeindeanteil_45`, `foerderung_hoechstens_50`).**
+  (ausgewiesen: `gemeindeanteil_45`, `foerderung_hoechstens_50`).**
 * **Auf die Förderung gibt es keinen Anspruch (§ 13 Abs 2): Der Ergebnistyp kennt nur ‚unzulässig‘ und ‚Ermessen‘; ohne gleiches Schulgeld ist sie
   unzulässig (`ohne_gleiches_schulgeld_unzulaessig`).**
 -/
 
--- Modultabelle: §§ 4, 6, 12 bis 14 TMG 2024 (Gemeindevertrag, 45 % Personalersatz, Förderung bis 50 %) | `foerderung_hoechstens_50`, `ohne_gleiches_schulgeld_unzulaessig`
+-- Modultabelle: §§ 4, 6, 12 bis 14 TMG 2024 (Gemeindevertrag, 45 % Personalersatz, Förderung bis 50 %) | `ohne_vertrag_keine_errichtung`, `ohne_gleiches_schulgeld_unzulaessig`
 
 namespace AustrianLawLean.TirMSchG.Foerderung
 
@@ -59,13 +59,14 @@ def inKraft (stichtag : Datum) : Bool := Datum.le ⟨2024, 4, 1⟩ stichtag
 def personalersatzCent (stichtag : Datum) (personalaufwandCent : Nat) : Option Rat :=
   if inKraft stichtag then some ((personalaufwandCent : Rat) * 45 / 100) else none
 
+/-- Ausgewiesen: Auswertung der Definition. -/
 theorem gemeindeanteil_45 (t : Datum) (h : inKraft t = true) (p : Nat) : personalersatzCent t p = some ((p : Rat) * 45 / 100) := by
   simp [personalersatzCent, h]
 
 example : personalersatzCent ⟨2024, 3, 31⟩ 1000000 = none ∧ personalersatzCent ⟨2024, 4, 1⟩ 1000000 = some 450000 := by decide +kernel
 
 /-- § 4 Abs 3 Satz 2: Das Land darf den Vertrag nur abschließen, wenn die Aufbringung auf Dauer gewährleistet ist (notwendige Bedingung: fehlt
-    sie, ist der Abschluss ausgeschlossen). -/
+    sie, ist der Abschluss ausgeschlossen; ausgewiesen: Identität). -/
 def vertragNichtAusgeschlossen (leistungsfaehigkeitGesichert : Bool) : Bool := leistungsfaehigkeitGesichert
 
 /-- § 4 Abs 3 Satz 1: Errichtet wird nur nach dem Musikschulplan und bei Vorliegen des Vertrags. -/
@@ -145,6 +146,7 @@ example : foerderfaehigkeit ⟨2026, 12, 26⟩ ⟨true, true, true, true, true, 
 /-- § 14: Die Förderung kann bis zu 50 v.H. des Personalaufwands betragen. -/
 def foerderhoeheZulaessig (foerderungCent personalaufwandCent : Nat) : Bool := 2 * foerderungCent ≤ personalaufwandCent
 
+/-- Ausgewiesen: Umformung der Definition. -/
 theorem foerderung_hoechstens_50 (f p : Nat) : foerderhoeheZulaessig f p = true ↔ f * 100 ≤ p * 50 := by
   unfold foerderhoeheZulaessig
   simp only [decide_eq_true_eq]

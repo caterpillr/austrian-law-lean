@@ -63,7 +63,9 @@ Volksbefragung in Oberösterreich wurde keine Entscheidung gefunden.
 
 * @nicht-modelliert p38/abs4/satz1: Einbringung des Antrags persönlich mit Niederschrift: Form, ohne eigene Zahl oder Frist.
 * @nicht-modelliert p38/abs9/satz1: Stichtag nicht vor der Kundmachung des Befragungstages: Festsetzung durch den Gemeinderat.
-* @nicht-modelliert p38/abs11: Stimmzettel und Verweise auf das Oö. Bürgerinnen- und Bürgerrechtegesetz.
+* @nicht-modelliert p38/abs11: Stimmzettel, darunter die Regel für mehrere Stimmzettel in einem Kuvert (hier ausgelassen; das
+  Tiroler Gegenstück ist als `TirGO.Volksrechte.kuvertStimme` modelliert), und Verweise auf das Oö. Bürgerinnen- und
+  Bürgerrechtegesetz.
 * @nicht-modelliert p38/abs12: Wahlbehörden und sinngemäße Anwendung der Oö. Kommunalwahlordnung.
 * @nicht-modelliert p38/abs13: Kundmachung des Ergebnisses und Aufnahme in die nächste Tagesordnung.
 * @nicht-modelliert p38a/abs1: Information über Vorhaben: Wertung ohne Maß.
@@ -173,14 +175,16 @@ def unterstuetzungRechtzeitig (einbringung kundmachung erklaerung : Datum) (ohne
 /-- § 38 Abs 6: Zurückweisung eines unzulässigen Antrags binnen zwei Wochen nach Einlangen bzw. nach Ablauf der vierwöchigen
 Frist (`ausloeser`).
 @key 10000288/p38/abs6 -/
-def zurueckweisungRechtzeitig (ausloeser bescheid : Datum) : Option Wertung :=
-  seit beginnNeu ausloeser (binnenTagen ausloeser bescheid 14)
+def zurueckweisungRechtzeitig (einbringung ausloeser bescheid : Datum) : Option Wertung :=
+  if Datum.le beginnNeu einbringung then some (binnenTagen ausloeser bescheid 14)
+  else if Datum.le beginnNeu bescheid then some .offen else none
 
 /-- § 38 Abs 7: Zurückziehen geht schriftlich bis zum Beschluss des Gemeinderates auf Durchführung; Bedingungen sind
 unwirksam. Der Gemeinderat kann dennoch eine Volksbefragung beschließen.
 @key 10000288/p38/abs7 -/
-def zurueckziehbar (schriftlich beschlussGefasst : Bool) (stichtag : Datum) : Option Wertung :=
-  seit beginnNeu stichtag (Wertung.ofBool (schriftlich && !beschlussGefasst))
+def zurueckziehbar (schriftlich beschlussGefasst : Bool) (einbringung stichtag : Datum) : Option Wertung :=
+  if Datum.le beginnNeu einbringung then some (Wertung.ofBool (schriftlich && !beschlussGefasst))
+  else if Datum.le beginnNeu stichtag then some .offen else none
 
 /-- § 38 Abs 8: Nach Erreichen der Mindestzahl beschließt der Gemeinderat in der darauffolgenden Sitzung, spätestens nach sechs
 Wochen. In der Fassung davor war der Tag der Befragung spätestens eine Woche danach festzusetzen.
@@ -192,15 +196,16 @@ def beschlussRechtzeitig (einbringung erreicht beschluss : Datum) (darauffolgend
 
 /-- § 38 Abs 9 Satz 2: Befragungstag ist ein Sonntag oder gesetzlicher Feiertag nach Abschluss der Stimmlisten.
 @key 10000288/p38/abs9/satz2 -/
-def befragungstagZulaessig (sonntagOderFeiertag nachAbschlussStimmlisten : Bool) (tag : Datum) : Option Wertung :=
-  seit beginnAlt38 tag (Wertung.ofBool (sonntagOderFeiertag && nachAbschlussStimmlisten))
+def befragungstagZulaessig (feiertag nachAbschlussStimmlisten : Bool) (tag : Datum) : Option Wertung :=
+  seit beginnAlt38 tag (Wertung.ofBool ((tag.wochentag == 6 || feiertag) && nachAbschlussStimmlisten))
 
 /-- § 38 Abs 10: erster und letzter Tag der Einsicht in die Stimmlisten.
 @key 10000288/p38/abs10 -/
-def einsichtZeitraum (stichtag : Datum) : Option (Datum × Datum) :=
-  seit beginnNeu stichtag (stichtag.plusTage 14, stichtag.plusTage 23)
+def einsichtZeitraum (einbringung stichtag : Datum) : Option (Datum × Datum) :=
+  seit beginnNeu einbringung (stichtag.plusTage 14, stichtag.plusTage 23)
 
-theorem einsicht_beispiel : einsichtZeitraum ⟨2026, 9, 1⟩ = some (⟨2026, 9, 15⟩, ⟨2026, 9, 24⟩) := by decide +kernel
+theorem einsicht_beispiel : einsichtZeitraum ⟨2026, 8, 3⟩ ⟨2026, 9, 1⟩ = some (⟨2026, 9, 15⟩, ⟨2026, 9, 24⟩) ∧
+    einsichtZeitraum ⟨2026, 7, 20⟩ ⟨2026, 9, 1⟩ = none := by decide +kernel
 
 /-! ## § 38a: Gemeindeversammlung zur Information -/
 
@@ -223,13 +228,15 @@ theorem initiative_grenzen :
 
 /-- § 38b Abs 1 Satz 1 und Abs 2: Verlangt wird Erlassung, Änderung oder Aufhebung eines Beschlusses des Gemeinderates im
 eigenen Wirkungsbereich; ausgeschlossen sind die Gegenstände des Abs 2. Die Herbeiführung einer Volksbefragung durch
-Gemeinderatsbeschluss ist erst seit LGBl. Nr. 55/2026 ausgeschlossen.
+Gemeinderatsbeschluss ist erst seit LGBl. Nr. 55/2026 ausgeschlossen; für einen davor eingebrachten Antrag, der an diesem Tag
+oder später beurteilt wird, ist das `offen`.
 @key 10000288/p38b/abs2 -/
 def initiativeZulaessig (beschlussGemeinderatEigenerBereich organwahl befragungPerBeschluss bedienstete
-    nurEinzelentscheidung : Bool) (stichtag : Datum) : Option Wertung :=
-  seit beginnAlt38b stichtag <| Wertung.ofBool
-    (beschlussGemeinderatEigenerBereich && !organwahl && !(befragungPerBeschluss && Datum.le beginnNeu stichtag) &&
-      !bedienstete && !nurEinzelentscheidung)
+    nurEinzelentscheidung : Bool) (einbringung stichtag : Datum) : Option Wertung :=
+  seit beginnAlt38b einbringung <|
+    Wertung.und (Wertung.ofBool (beschlussGemeinderatEigenerBereich && !organwahl && !bedienstete && !nurEinzelentscheidung))
+      (if !befragungPerBeschluss then .ja else if Datum.le beginnNeu einbringung then .nein
+        else uebergang einbringung stichtag .ja)
 
 /-- § 38b Abs 3: acht Wochen für die Unterstützungen, sinngemäß nach § 38 Abs 5 ohne die Tage ohne Dienstbetrieb (Lesart: die
 Verweisung auf Abs 4 bis 7 erfasst auch diesen Satz). Vor LGBl. Nr. 55/2026 gab es keine Sammelfrist (`none`).
@@ -268,21 +275,24 @@ example : unterstuetzungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2026, 1
     unterstuetzungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2026, 10, 12⟩ 10 = some .nein ∧
     unterstuetzungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ 10 = some .nein ∧
     unterstuetzungRechtzeitig ⟨2026, 7, 20⟩ ⟨2026, 7, 21⟩ ⟨2026, 8, 3⟩ 0 = some .offen := by decide +kernel
-example : zurueckweisungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 15⟩ = some .ja ∧
-    zurueckweisungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 8⟩ = none := by decide +kernel
-example : zurueckziehbar true false ⟨2026, 9, 1⟩ = some .ja ∧ zurueckziehbar true true ⟨2026, 9, 1⟩ = some .nein := by
+example : zurueckweisungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2026, 9, 15⟩ = some .ja ∧
+    zurueckweisungRechtzeitig ⟨2026, 7, 20⟩ ⟨2026, 8, 17⟩ ⟨2026, 8, 31⟩ = some .offen ∧
+    zurueckweisungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 8⟩ = none := by decide +kernel
+example : zurueckziehbar true false ⟨2026, 8, 3⟩ ⟨2026, 9, 1⟩ = some .ja ∧ zurueckziehbar true true ⟨2026, 8, 3⟩ ⟨2026, 9, 1⟩ = some .nein ∧
+    zurueckziehbar true false ⟨2026, 7, 20⟩ ⟨2026, 9, 1⟩ = some .offen := by
   decide +kernel
 example : beschlussRechtzeitig ⟨2026, 8, 3⟩ ⟨2026, 9, 1⟩ ⟨2026, 10, 13⟩ true = some .ja ∧
     beschlussRechtzeitig ⟨2026, 8, 3⟩ ⟨2026, 9, 1⟩ ⟨2026, 10, 14⟩ true = some .nein ∧
     beschlussRechtzeitig ⟨2026, 8, 3⟩ ⟨2026, 9, 1⟩ ⟨2026, 9, 8⟩ false = some .nein ∧
     beschlussRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 9, 1⟩ ⟨2026, 9, 8⟩ true = some .offen := by decide +kernel
-example : befragungstagZulaessig true true ⟨2026, 11, 1⟩ = some .ja ∧
+example : befragungstagZulaessig false true ⟨2026, 11, 1⟩ = some .ja ∧
     befragungstagZulaessig false true ⟨2026, 11, 2⟩ = some .nein := by decide +kernel
 example : versammlungEinberufenRechtzeitig ⟨2026, 10, 15⟩ ⟨2026, 9, 30⟩ = some .ja ∧
     versammlungEinberufenRechtzeitig ⟨2026, 10, 15⟩ ⟨2026, 10, 5⟩ = some .nein := by decide +kernel
-example : initiativeZulaessig true false false false false ⟨2026, 12, 1⟩ = some .ja ∧
-    initiativeZulaessig true false true false false ⟨2026, 12, 1⟩ = some .nein ∧
-    initiativeZulaessig true false true false false ⟨2026, 6, 1⟩ = some .ja := by decide +kernel
+example : initiativeZulaessig true false false false false ⟨2026, 12, 1⟩ ⟨2026, 12, 1⟩ = some .ja ∧
+    initiativeZulaessig true false true false false ⟨2026, 12, 1⟩ ⟨2026, 12, 1⟩ = some .nein ∧
+    initiativeZulaessig true false true false false ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ = some .ja ∧
+    initiativeZulaessig true false true false false ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ = some .offen := by decide +kernel
 -- 56 Tage mit Dienstbetrieb ab 1. September (Wochenenden und 26. Oktober zählen nicht): bis 19. November
 example : initiativeUnterstuetzungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 11, 19⟩ 23 = some .ja ∧
     initiativeUnterstuetzungRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 11, 20⟩ 23 = some .nein := by decide +kernel

@@ -45,6 +45,9 @@ Abgefragt am 26. 12. 2026 (‚Oö. LVBG §50‘ bei Justiz, VwGH und LVwG; Suchw
 
 ## Nicht modelliert
 
+* § 2 (Anwendungsbereich): Das Gesetz gilt für privatrechtlich Bedienstete des Landes, aber etwa nicht für
+  Landesvertragslehrpersonen, Land- und Forstarbeiter, Bedienstete mit vereinbartem Kollektivvertrag, Lehrlinge, Ferialkräfte
+  und Praktikum (Abs 2 und 3); Beamtinnen und Beamte fallen nicht darunter. Die Funktionen setzen voraus, dass es gilt.
 * § 50 Abs 1 Z 2 (Ausfall der Betreuungsperson, § 15d Abs 2 MSchG): als Grund, die Voraussetzung ist eine Tatsache.
 * Abs 2 (wer naher Angehöriger ist): Tatsache `nahestehend`. Abs 5 (Tage, Halbtage, Stunden), Abs 7 (Anrechnung aus dem
   öffentlich-rechtlichen Dienstverhältnis: Eingabe `verbraucht`), Abs 8 (Antritt von Erholungsurlaub ohne Vereinbarung).
@@ -81,7 +84,7 @@ structure Lage where
   tag : Datum
   /-- Grund. -/
   grund : Grund
-  /-- Ist das Kind erkrankt (nicht bloß verunglückt)? Abs 4 nennt nur das erkrankte Kind. -/
+  /-- Ist das Kind erkrankt (nicht bloß verunglückt)? Abs 1 Z 3 und Abs 4 nennen nur das erkrankte Kind. -/
   erkrankt : Bool
   /-- Z 1: naher Angehöriger (Abs 2) oder Person im gemeinsamen Haushalt. -/
   nahestehend : Bool
@@ -104,7 +107,7 @@ def grundLiegtVor (l : Lage) : Bool :=
   | .pflege => l.nahestehend
   | .betreuung => true
   | .begleitung => match l.kindGeburt with
-    | some g => juengerAls g l.tag 14
+    | some g => l.erkrankt && juengerAls g l.tag 14
     | none => false
 
 /-- § 50 Abs 4 Z 2 und Abs 9: Kommt die weitere Woche in Betracht? Krankes Kind (Grund Pflege) im Haushalt oder eigenes Kind,
@@ -147,6 +150,7 @@ theorem gruende :
     anspruchRest { musterKind with tag := ⟨2022, 7, 31⟩ } 2400 0 = none ∧
     anspruchRest { musterKind with grund := .begleitung, tag := ⟨2029, 2, 28⟩ } 2400 0 = some 2400 ∧
     anspruchRest { musterKind with grund := .begleitung, tag := ⟨2029, 3, 1⟩ } 2400 0 = some 0 ∧
+    anspruchRest { musterKind with grund := .begleitung, erkrankt := false } 2400 0 = some 0 ∧
     anspruchRest { musterKind with grund := .betreuung } 2400 2400 = some 0 := by decide
 
 /-- § 50 Abs 6: die verbrauchte Zeit bei Änderung des Beschäftigungsausmaßes, in Minuten, auf volle Stunden aufgerundet.

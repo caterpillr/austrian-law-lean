@@ -33,7 +33,8 @@ Abgefragt am 26. 12. 2026 (‚Oö. LVBG §59‘ bei Justiz, VwGH und LVwG; Suchw
 
 ## Befunde
 
-* **Die Bezüge zählen für die Schwelle, aber nicht für den Ersatz** (`bezuege_nur_schwelle`): Abs 2 rechnet sie ein, Abs 5 Z 5
+* **Die Bezüge zählen für die Schwelle, aber nicht für den Ersatz** (`bezuege_nur_schwelle`): Abs 2 rechnet sie ein, soweit die
+  Ausbildung in oder unter Anrechnung auf die Dienstzeit lief; Abs 5 Z 5
   nimmt sie vom Ersatz aus.
 * **Nach 60 Monaten ist nichts mehr zu ersetzen** (`sechzigstel_grenzen`).
 
@@ -45,6 +46,9 @@ Abgefragt am 26. 12. 2026 (‚Oö. LVBG §59‘ bei Justiz, VwGH und LVwG; Suchw
 
 ## Nicht modelliert
 
+* § 2 (Anwendungsbereich): Das Gesetz gilt für privatrechtlich Bedienstete des Landes, aber etwa nicht für
+  Landesvertragslehrpersonen, Land- und Forstarbeiter, Bedienstete mit vereinbartem Kollektivvertrag, Lehrlinge, Ferialkräfte
+  und Praktikum (Abs 2 und 3); Beamtinnen und Beamte fallen nicht darunter. Die Funktionen setzen voraus, dass es gilt.
 * Die Informationspflicht vor Ausbildungsbeginn (§ 59 Abs 1 Satz 2): ihre Folge nennt das Gesetz nicht.
 * § 59 Abs 2 Satz 2 und Abs 5 Z 1 bis 4 (was Kosten sind): Die Beträge sind Eingaben.
 * § 59 Abs 6 (Zeiten ohne Anrechnung): `monate` sind die zählenden Monate.

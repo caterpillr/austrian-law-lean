@@ -55,6 +55,7 @@ Verfahren ist nicht modelliert.
 
 ## Lesarten
 
+* § 53 Abs 3: Die Jahresfrist läuft ab der Einbringung der Initiative (der Text nennt keinen Beginn).
 * „mindestens 20 % …“: `5 · n ≥ w`. „jedoch nicht weniger als 50 der … Wahlberechtigten“: die höhere der beiden Zahlen.
 * Die 10 % für die Auskunft beziehen sich nach dem Wortlaut auf alle zum Gemeinderat Wahlberechtigten, auch wenn die
   Initiative nur einen Ortsverwaltungsteil betrifft.
@@ -124,6 +125,8 @@ def befragungThemaZulaessig (eigenerBereich : Bool) (grundsatzfrageOderPlanung :
 def initiativeZuEntscheiden (ortsteil : Bool) (unterstuetzer w : Nat) (stichtag : Datum) : Option Wertung :=
   seit beginnAlt stichtag (zwanzigProzent ortsteil unterstuetzer w)
 
+/-- § 53 Abs 3: Entscheidung binnen eines Jahres. Den Beginn nennt der Text nicht; **Lesart:** ab der Einbringung.
+-/
 def initiativeEntscheidungRechtzeitig (einbringung entscheidung : Datum) : Option Wertung :=
   seit beginnAlt einbringung (binnenMonaten einbringung entscheidung 12)
 
