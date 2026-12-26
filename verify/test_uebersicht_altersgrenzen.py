@@ -26,6 +26,7 @@ SOLL = [
     ("familienbeihilfeStufe", "§ 8 Familienlastenausgleichsgesetz", "NOR40269646", "FLAG/Familienbeihilfe", "e1902cad4e"),
     ("kindergartenpflicht", "Burgenland + Kärnten + Niederösterreich + Oberösterreich + Salzburg + Steiermark + Tirol + Vorarlberg + Wien", "LBG40026986 LKT40017880 LNO40064971 LOO40019756 LSB40030582 LST40036585 LTI40051531 LVB40043028 LWI40013501", "Altersgrenzen/Uebersicht", "acd238342c"),
     ("schulbeginn", "§ 2 Schulpflichtgesetz", "NOR40197105", "SchPflG/Schulpflicht", "30bca3152b"),
+    ("familienbeihilfeSchulstart", "§ 8 Familienlastenausgleichsgesetz", "NOR40269646", "FLAG/Familienbeihilfe", "9e22c89fee"),
     ("genehmigtesGeschaeft", "§ 865 ABGB", "NOR40193077", "ABGB/Geschaeftsfaehigkeit", "f6a8f0342a"),
     ("fischerkarte", "Fischereigesetze der Länder", "", "Altersgrenzen/Uebersicht", "d0a39247a4"),
     ("elternteilzeit", "§ 15h Mutterschutzgesetz + § 15j Mutterschutzgesetz", "NOR40255815 NOR40178140", "MSchG/Mutterschutz", "f166dbc149"),
@@ -48,6 +49,9 @@ SOLL = [
     ("strafmuendig", "§ 4 Jugendgerichtsgesetz", "NOR40093020", "JGG/Strafmuendigkeit", "572962b630"),
     ("verwaltungsstraf", "§ 4 Verwaltungsstrafgesetz", "NOR40034169", "WrJSchG/Strafen", "b20934d257"),
     ("passSelbst", "§ 8 + § 19 Passgesetz", "NOR40105904 NOR40235254", "PassG/Ausstellung", "59bc6b52a3"),
+    ("onlineEinwilligung", "§ 4 Datenschutzgesetz", "NOR40212006", "DSG/Grundrecht", "46b0eb661f"),
+    ("aufenthaltstitelAusfolgung", "§ 19 Niederlassungs- und Aufenthaltsgesetz", "NOR40277976", "NAG/Titel", "b25065c30a"),
+    ("deutschVorZuzug", "§ 21a Niederlassungs- und Aufenthaltsgesetz", "NOR40277981", "NAG/Titel", "903e4ca917"),
     ("schutzUnmuendige", "§ 206 + § 207 StGB", "NOR40152325 NOR40152326", "StGB/SexuelleIntegritaet", "af41f6b23f"),
     ("alleinflugSegel", "Segelflug-Verordnung (EU) + Ballon-Verordnung (EU)", "02018R1976-20211115 02018R0395-20211115", "ZLPV/Mindestalter", "745d3be45e"),
     ("verfahrenSelbst", "§ 104 Außerstreitgesetz", "NOR40147051", "AussStrG/MinderjaehrigeImVerfahren", "d3c79741ae"),
@@ -80,6 +84,7 @@ SOLL = [
     ("feuerwerkF2", "§ 15 + § 38 Pyrotechnikgesetz", "NOR40113770 NOR40167843", "PyroTG/Altersgrenzen", "a21d60d702"),
     ("betriebsratWaehlen", "§ 52 Arbeitsverfassungsgesetz", "NOR40229115", "ArbVG/Wahlrecht", "f8472e1603"),
     ("volksbegehren", "§ 7 Volksbegehrengesetz", "NOR40188250", "VoBG/Eintragung", "76c1a2bb54"),
+    ("familienbeihilfeAntrag", "§ 10 Familienlastenausgleichsgesetz", "NOR40169865", "FLAG/Familienbeihilfe", "9c2211fbdb"),
     ("rollerHelm", "§ 68a Straßenverkehrsordnung", "NOR40276991", "StVO/Alter", "2d858e731e"),
     ("aufsichtRad", "§ 65 + § 68a Straßenverkehrsordnung", "NOR40276988 NOR40276991", "StVO/Alter", "49369194c2"),
     ("ausgehzeiten", "neun Jugendschutzgesetze", "", "Jugendschutz/Uebersicht", "7813a35754"),
@@ -166,7 +171,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "759806e670a9f690"
+REST = "69801bb9f323d9ab"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),

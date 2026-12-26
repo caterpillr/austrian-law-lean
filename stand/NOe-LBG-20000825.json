@@ -1,0 +1,66 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000825",
+  "indizes": [
+    "21 Dienstrecht der Landesbediensteten"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ LBG",
+      "gesetzesnummer": "20000825",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40057911",
+      "hash": "sha256:5c1dc41bee3895aeaf28878aa7e4c66293d32346abd6a7583cbc96250ab3a856",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Dienstverhinderung.lean",
+        "AustrianLawLean/NOeLVBG/Arbeitszeit.lean",
+        "AustrianLawLean/NOeLVBG/Ausbildungskosten.lean",
+        "AustrianLawLean/NOeLVBG/Laufbahn.lean",
+        "AustrianLawLean/NOeLVBG/Urlaub.lean",
+        "AustrianLawLean/NOeLVBG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LBG",
+      "gesetzesnummer": "20000825",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "218",
+      "dokumentnummer": "LNO40084496",
+      "hash": "sha256:ea93d7d2d47723a19fae56524ef345d9d4534c563219868fe364037d4c0fd233",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Dienstverhinderung.lean",
+        "AustrianLawLean/NOeLVBG/Arbeitszeit.lean",
+        "AustrianLawLean/NOeLVBG/Ausbildungskosten.lean",
+        "AustrianLawLean/NOeLVBG/Laufbahn.lean",
+        "AustrianLawLean/NOeLVBG/Urlaub.lean",
+        "AustrianLawLean/NOeLVBG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LBG",
+      "gesetzesnummer": "20000825",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "219",
+      "dokumentnummer": "LNO40008139",
+      "hash": "sha256:269c93e125a2d0c1035406635f620c36d2956cf76539622524d68eb11e08904b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Dienstverhinderung.lean",
+        "AustrianLawLean/NOeLVBG/Arbeitszeit.lean",
+        "AustrianLawLean/NOeLVBG/Ausbildungskosten.lean",
+        "AustrianLawLean/NOeLVBG/Laufbahn.lean",
+        "AustrianLawLean/NOeLVBG/Urlaub.lean",
+        "AustrianLawLean/NOeLVBG/Kuendigung.lean"
+      ]
+    }
+  ]
+}

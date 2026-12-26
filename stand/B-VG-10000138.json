@@ -521,7 +521,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/LAG/Arbeitszeit.lean"
+        "AustrianLawLean/LAG/Arbeitszeit.lean",
+        "site/gerichte.md"
       ],
       "notiz": "Art 11 Abs 1 Z 9 B-VG: Gesetzgebung Bund, Vollziehung Land; zitiert für die Rechtsnatur des LAG"
     },
@@ -594,8 +595,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BVG/Verwaltungsgerichtszustaendigkeit.lean",
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean",
         "AustrianLawLean/UIG/Verfahren.lean",
-        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean"
+        "site/gerichte.md"
       ],
       "notiz": "Verweis zu § 8 Abs 4 UIG"
     },
@@ -641,7 +644,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/BVG/Beschwerde.lean"
+        "AustrianLawLean/BVG/Beschwerde.lean",
+        "site/gerichte.md"
       ],
       "notiz": "Beschwerde gegen Erkenntnisse der Verwaltungsgerichte"
     },
@@ -2145,7 +2149,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/BVG/VerwaltungsgerichteRechtsschutz.lean"
+        "AustrianLawLean/BVG/VerwaltungsgerichteRechtsschutz.lean",
+        "site/gerichte.md"
       ]
     },
     {
@@ -2171,7 +2176,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/BVG/VerwaltungsgerichteRechtsschutz.lean"
+        "AustrianLawLean/BVG/VerwaltungsgerichteRechtsschutz.lean",
+        "site/gerichte.md"
       ]
     },
     {
@@ -2340,7 +2346,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/BVG/Justiz.lean"
+        "AustrianLawLean/BVG/Justiz.lean",
+        "site/gerichte.md"
       ]
     },
     {
@@ -2574,7 +2581,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/BVG/Gemeinde.lean"
+        "AustrianLawLean/BVG/Gemeinde.lean",
+        "site/gerichte.md"
       ]
     },
     {

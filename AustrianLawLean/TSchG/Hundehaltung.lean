@@ -1,5 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
+
 /-!
 # Hunde: Sachkunde, Kennzeichnung und Registrierung (§§ 12, 13, 24a TSchG)
 
@@ -155,9 +157,16 @@ def praxiseinheit (aufnahme : Datum) (alterMonate : Nat) (heute : Datum) (praxis
     | some d => if 2 ≤ stunden && Grundlagen.Datum.le d (plusEinJahr aufnahme) then .erfuellt else .nichtErfuellt
     | none => if Grundlagen.Datum.le heute (plusEinJahr aufnahme) then .erfuellt else .nichtErfuellt
 
-/-- § 24a Abs 3 Satz 2: Jungtiere sind spätestens mit drei Monaten zu kennzeichnen. -/
-def kennzeichnungRechtzeitig (alterBeiKennzeichnungMonate : Nat) : Bool :=
-  alterBeiKennzeichnungMonate ≤ 3
+/-- § 24a Abs 3 Satz 2: Jungtiere sind spätestens mit einem Alter von drei Monaten, jedenfalls aber vor der ersten
+    Weitergabe zu kennzeichnen. `geburt`, `kennzeichnung` und `weitergabe` (`none`: noch nicht weitergegeben) sind Tage.
+    Am dritten Monatstag nach der Geburt ist es noch rechtzeitig; ist er frei, ist bis zum nächsten Werktag offen. Am Tag
+    der ersten Weitergabe selbst ist die Reihenfolge offen. -/
+def kennzeichnungRechtzeitig (geburt kennzeichnung : Datum) (weitergabe : Option Datum) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.und
+    (Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (Grundlagen.Datum.plusMonate geburt 3) kennzeichnung)
+    (match weitergabe with
+     | none => .ja
+     | some w => if Grundlagen.Datum.lt kennzeichnung w then .ja else if kennzeichnung = w then .offen else .nein)
 
 /-- § 24a Abs 4 Satz 1: Meldung binnen eines Monats nach der Kennzeichnung, Einreise oder Übernahme. -/
 def meldungRechtzeitig (kennzeichnung meldung : Datum) : Bool :=
@@ -223,7 +232,14 @@ example :
     praxiseinheit ⟨2026, 8, 1⟩ 8 ⟨2027, 9, 1⟩ none 0 = .nichtErfuellt ∧
     praxiseinheit ⟨2026, 8, 1⟩ 8 ⟨2027, 2, 1⟩ (some ⟨2026, 10, 1⟩) 1 = .nichtErfuellt ∧
     praxiseinheit ⟨2026, 8, 1⟩ 2 ⟨2027, 9, 1⟩ none 0 = .nichtErforderlich ∧
-    kennzeichnungRechtzeitig 3 = true ∧ kennzeichnungRechtzeitig 4 = false ∧
+    kennzeichnungRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 4, 11⟩ none = .ja ∧
+    kennzeichnungRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 4, 12⟩ none = .offen ∧
+    kennzeichnungRechtzeitig ⟨2027, 1, 11⟩ ⟨2027, 4, 13⟩ none = .nein ∧
+    kennzeichnungRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 4, 12⟩ none = .ja ∧
+    kennzeichnungRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 4, 13⟩ none = .nein ∧
+    kennzeichnungRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 3, 1⟩ (some ⟨2027, 3, 2⟩) = .ja ∧
+    kennzeichnungRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 3, 2⟩ (some ⟨2027, 3, 2⟩) = .offen ∧
+    kennzeichnungRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 3, 3⟩ (some ⟨2027, 3, 2⟩) = .nein ∧
     abgabeVerstoss 15 false = true ∧ abgabeVerstoss 15 true = false ∧ abgabeVerstoss 16 false = false ∧
     hoechststrafe false = 375000 ∧ hoechststrafe true = 750000 := by
   decide

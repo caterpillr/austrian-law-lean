@@ -10,6 +10,24 @@
       "gesetzesnummer": "20000488",
       "land": "Tirol",
       "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40045780",
+      "hash": "sha256:a403d680ea7a8c4c92bf6fb30d8280fc941a8afc60a7ffc7b030c74e62e2233f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Arbeitszeit.lean",
+        "AustrianLawLean/TirGVBG/Ausscheiden.lean",
+        "AustrianLawLean/TirGVBG/Freistellung.lean",
+        "AustrianLawLean/TirGVBG/Karenz.lean"
+      ],
+      "notiz": "Geltungsbereich"
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
       "nummer": "6",
       "dokumentnummer": "LTI40051640",
       "hash": "sha256:6d87d11aed5a48048b40a18241d0076cf80184e7e262f72231799a59a0189b3b",
@@ -218,7 +236,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/TirGVBG/Ausscheiden.lean",
         "AustrianLawLean/TirGVBG/Ende.lean"
+      ],
+      "historisch": [
+        "LTI40047860"
       ]
     },
     {
@@ -261,6 +283,298 @@
         "AustrianLawLean/TirGVBG/Urlaub.lean"
       ],
       "notiz": "Gesetzeskopf: LGBl. Nr. 66/2026 Art. 12 Abs 2 zitiert"
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LTI40051644",
+      "hash": "sha256:9e800324e7ec42f001411214a84b8764f6a429d0ae401b565c740394dc5f940e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Arbeitszeit.lean"
+      ],
+      "historisch": [
+        "LTI40049113"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LTI40032209",
+      "hash": "sha256:28095e0c2a133bd9fac3db0145f11a26b91072728a37808261014b43838385ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LTI40032210",
+      "hash": "sha256:cabf725f85aebd4c97258f125ac1c2c48608fc67e4998e7019ab4887c55357bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LTI40032211",
+      "hash": "sha256:ebb7f335e99088fa6455908b2023213944e3053f4e44f16b06835c113ecfffdc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LTI40032212",
+      "hash": "sha256:88b265157dd2bf9a1f01d3e22c0979bc899f5b7c38a358d6a0116be5259bfa01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LTI40032213",
+      "hash": "sha256:73d13f387c4e1f131a5fbc3582f240cc136b9e6ef234a4870197ec3c487b89ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LTI40032214",
+      "hash": "sha256:9cc1466427c99e9696d7db917a032d32a0dcb70c0d628d73672e06c881f0b94a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "LTI40041360",
+      "hash": "sha256:8916f793d891a344b286486f0b35218be0aba019394482c35894eb2e4c9c8acd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Karenz.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "LTI40050807",
+      "hash": "sha256:690bbe294715b05b2af3d000c2dfe29cbeb40334a1501d3d544e1996ddbf3320",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Karenz.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "LTI40055647",
+      "hash": "sha256:4989a546e702b69d37e4efe8eca8520d80abea0fae6a1d89a10c22c99871527a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Karenz.lean"
+      ],
+      "historisch": [
+        "LTI40049116"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "LTI40045380",
+      "hash": "sha256:a3bc2511bf3f59c22c0b5da7fe39f4ac1a971e60397041eda0a9bde91ca8ce30",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Karenz.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "LTI40045381",
+      "hash": "sha256:6fc272497d3d9df31f4084f12c8252d38ef672ea89b2800f123de65839a5d8a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Karenz.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "LTI40047857",
+      "hash": "sha256:3fef058ebf164eaa3b4f8805cee98871972fab985943dfe184e6815d6da1f471",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "LTI40053711",
+      "hash": "sha256:b6efb5064f75110509a3cb7b8edcd6d8b539356f575dcfdd0d78e67fbbce77ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Freistellung.lean"
+      ],
+      "historisch": [
+        "LTI40053090"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "89a",
+      "dokumentnummer": "LTI40050817",
+      "hash": "sha256:ef81a9148b0ee7e228020a5e7890808c1af5246803516f6ab3194f5d27634ea9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "LTI40053712",
+      "hash": "sha256:80c311d2d3a48c856264e8a0ce2ff38f43d24326d865bffea91f1eaaaf608b89",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "LTI40055648",
+      "hash": "sha256:30308867f37630e49fd4aad3bbe074c9abff71e7b38815aaaf6a64253dadc053",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Freistellung.lean"
+      ],
+      "historisch": [
+        "LTI40049690"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "LTI40032256",
+      "hash": "sha256:ddc234a0a62f85e8cd058ee0c9bebf7eeba4a4154b5a8687ed489a72b893cafc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Ausscheiden.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "LTI40032284",
+      "hash": "sha256:2dc397bc665ca576ad71b1ebc0f9d385188103027d18bb427bb7cbf5d60fdb25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Ausscheiden.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "gesetzesnummer": "20000488",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "97a",
+      "dokumentnummer": "LTI40036096",
+      "hash": "sha256:788a5ad6f8d149747b6c437096ec9a64306cc121e75a487a21a9d6b22cf1f0b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/TirGVBG/Ausscheiden.lean"
+      ]
     }
   ]
 }

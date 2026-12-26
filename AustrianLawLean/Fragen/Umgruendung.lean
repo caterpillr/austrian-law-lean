@@ -28,9 +28,9 @@ open AustrianLawLean.UmgrStG.Gesellschaftsrecht in
 /-- **Frage:** Die Schlussbilanz für meine Verschmelzung ist auf den 31. Dezember 2025 aufgestellt; die Anmeldung zum Firmenbuch langt am 1. Oktober 2026 ein. Ist die Frist eingehalten? **Antwort:** Nein, die
     Schlussbilanz darf höchstens neun Monate vor der Anmeldung liegen (§ 220 Abs 3 AktG); das Fristende war der 30. September 2026. Am 30. September 2026 wäre die Anmeldung rechtzeitig gewesen. -/
 theorem frage_verschmelzung_frist :
-    fristGewahrt ⟨2025, 12, 31⟩ ⟨⟨2026, 10, 1⟩, false⟩ = false ∧
-    fristGewahrt ⟨2025, 12, 31⟩ ⟨⟨2026, 9, 30⟩, false⟩ = true := by
-  decide
+    fristGewahrt ⟨2025, 12, 31⟩ ⟨⟨2026, 10, 1⟩, false⟩ = .nein ∧
+    fristGewahrt ⟨2025, 12, 31⟩ ⟨⟨2026, 9, 30⟩, false⟩ = .ja := by
+  decide +kernel
 
 open AustrianLawLean.UmgrStG.Umwandlung in
 /-- **Frage:** Ich wandle meine GmbH in ein Unternehmen um; das Besteuerungsrecht Österreichs an den Anteilen entsteht erst durch die Umwandlung, ich bin die natürliche Person als Rechtsnachfolgerin, und der Unterschiedsbetrag für die Sondersteuer des § 9 Abs 1 Z 3 UmgrStG beträgt 1 500 000 Euro. Wird die Steuer bei der späteren Realisierung der Anteile mit Umwandlungsstichtag 1. Jänner 2028
@@ -72,12 +72,12 @@ theorem frage_umwandlung_rueckgaengig :
   decide
 
 open AustrianLawLean.UmwG.Umwandlung AustrianLawLean.Grundlagen.Fristende in
-/-- **Frage:** Die Umwandlung wurde am 2. März 2026 ins Firmenbuch eingetragen. Wann bekomme ich meine Abfindung, und wie lange kann ich sie einklagen? **Antwort:** Fällig ist sie zwei Monate später, am 2. Mai 2026 (§ 2 Abs 2 Z 3 UmwG). Zinsen gibt es
-    ab dem Tag nach dem Beschluss. Einklagen können Sie sie in der Regel bis 2. Mai 2029, danach ist sie verjährt. -/
+/-- **Frage:** Die Umwandlung wurde am 4. März 2026 ins Firmenbuch eingetragen. Wann bekomme ich meine Abfindung, und wie lange kann ich sie einklagen? **Antwort:** Fällig ist sie zwei Monate später, am 4. Mai 2026 (§ 2 Abs 2 Z 3 UmwG). Zinsen gibt es
+    ab dem Tag nach dem Beschluss. Einklagen können Sie sie in der Regel bis 4. Mai 2029, danach ist sie verjährt. -/
 theorem frage_umwandlung_abfindung_faellig :
-    faelligkeit ⟨2026, 3, 2⟩ = ⟨2026, 5, 2⟩ ∧ 0 < zinsen 1000000 153 ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ ∧
-    abfindungVerjaehrt (argKalender .offen) ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ none ⟨2029, 5, 2⟩ false = some .nein ∧
-    abfindungVerjaehrt (argKalender .offen) ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ none ⟨2029, 5, 3⟩ false = some .ja := by
+    faelligkeit ⟨2026, 3, 4⟩ = ⟨2026, 5, 4⟩ ∧ 0 < zinsen 1000000 153 ⟨2026, 2, 2⟩ ⟨2026, 3, 4⟩ ∧
+    abfindungVerjaehrt (argKalender .offen) ⟨2026, 2, 2⟩ ⟨2026, 3, 4⟩ none ⟨2029, 5, 4⟩ false = some .nein ∧
+    abfindungVerjaehrt (argKalender .offen) ⟨2026, 2, 2⟩ ⟨2026, 3, 4⟩ none ⟨2029, 5, 5⟩ false = some .ja := by
   decide +kernel
 
 open AustrianLawLean.UmwG.Errichtung AustrianLawLean.Grundlagen.Fristende AustrianLawLean.ZPO.UebergangRegel in

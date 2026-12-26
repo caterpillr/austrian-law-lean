@@ -1,0 +1,19 @@
+{
+  "gesetzesnummer": "20009813",
+  "indizes": [],
+  "normen": [
+    {
+      "kurz": "BGVO-Bgld-2017",
+      "gesetzesnummer": "20009813",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40191296",
+      "hash": "sha256:569726ba0e5f8cba202be34c217ce86475f36aa961c88b61f5684d3b726fc757",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    }
+  ]
+}

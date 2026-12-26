@@ -1,0 +1,45 @@
+{
+  "gesetzesnummer": "20013360",
+  "indizes": [],
+  "normen": [
+    {
+      "kurz": "BGVO-Ktn-2026",
+      "gesetzesnummer": "20013360",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40282309",
+      "hash": "sha256:3bf092cb1966d89f03aed1d2294cee515b963ac367621feddabefe20669f7358",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    },
+    {
+      "kurz": "BGVO-Ktn-2026",
+      "gesetzesnummer": "20013360",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40282310",
+      "hash": "sha256:d5ddf7e832750119b22e3ccaf34dd76e94e3615a5793f8b8f0e6a0bccf90dcb2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    },
+    {
+      "kurz": "BGVO-Ktn-2026",
+      "gesetzesnummer": "20013360",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40282311",
+      "hash": "sha256:246bc613360d1f7428feebf580a6073333bab1df8611fef7bad5ea13aa723b12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "site/gerichte.json"
+      ]
+    }
+  ]
+}

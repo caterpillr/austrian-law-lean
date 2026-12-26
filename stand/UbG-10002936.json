@@ -211,7 +211,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/UbG/Fristen.lean"
+        "AustrianLawLean/UbG/Fristen.lean",
+        "site/gerichte.md"
       ],
       "notiz": "Abs 2: Außerstreitgesetz anzuwenden (Fristen, Review 9. 12. 2026)"
     },

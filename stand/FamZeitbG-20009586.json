@@ -27,7 +27,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/FamZeitbG/Anspruch.lean"
+        "AustrianLawLean/FamZeitbG/Anspruch.lean",
+        "AustrianLawLean/FamZeitbG/Personenkreis.lean"
+      ],
+      "historisch": [
+        "NOR40184771",
+        "NOR40213400"
       ]
     },
     {
@@ -40,13 +45,28 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "historisch": [
+        "NOR40184772",
         "NOR40247544",
         "NOR40255880"
       ],
       "notiz": "Altfassungen NOR40247544 (22,60 Euro) und NOR40255880 (47,82 Euro) in FamZeitbG/Hoehe.lean zum Vergleich zitiert.",
       "dateien": [
         "AustrianLawLean/FamZeitbG/Anspruch.lean",
-        "AustrianLawLean/FamZeitbG/Hoehe.lean"
+        "AustrianLawLean/FamZeitbG/Hoehe.lean",
+        "AustrianLawLean/FamZeitbG/Personenkreis.lean"
+      ]
+    },
+    {
+      "kurz": "FamZeitbG",
+      "gesetzesnummer": "20009586",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40215128",
+      "hash": "sha256:4c98661f54620077f0f4fd7dcc02865b5401bc4993fcade948ec5f1a8140fe78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ]
     },
     {
@@ -92,7 +112,8 @@
       "notiz": "Altfassung NOR40269661 (Aussetzung 2026 und 2027) in FamZeitbG/Hoehe.lean zum Vergleich zitiert.",
       "dateien": [
         "AustrianLawLean/FamZeitbG/Anspruch.lean",
-        "AustrianLawLean/FamZeitbG/Hoehe.lean"
+        "AustrianLawLean/FamZeitbG/Hoehe.lean",
+        "AustrianLawLean/FamZeitbG/Personenkreis.lean"
       ]
     }
   ],
@@ -102,8 +123,9 @@
       "norm": "FamZeitbG §2",
       "gericht": "Justiz",
       "dateien": [
+        "AustrianLawLean/Faelle/Papamonat.lean",
         "AustrianLawLean/FamZeitbG/Anspruch.lean",
-        "AustrianLawLean/Faelle/Papamonat.lean"
+        "AustrianLawLean/FamZeitbG/Personenkreis.lean"
       ]
     },
     {

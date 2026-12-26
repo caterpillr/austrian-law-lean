@@ -32,7 +32,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/IO/Insolvenzgericht.lean",
-        "AustrianLawLean/IO/Schuldenregulierung.lean"
+        "AustrianLawLean/IO/Schuldenregulierung.lean",
+        "site/gerichte.md"
       ]
     },
     {
@@ -46,7 +47,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/IO/Insolvenzgericht.lean",
-        "AustrianLawLean/IO/Schuldenregulierung.lean"
+        "AustrianLawLean/IO/Schuldenregulierung.lean",
+        "site/gerichte.md"
       ]
     },
     {
@@ -1490,7 +1492,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/IO/Insolvenzgericht.lean"
+        "AustrianLawLean/IO/Insolvenzgericht.lean",
+        "site/gerichte.md"
       ],
       "historisch": [
         "NOR40117927"

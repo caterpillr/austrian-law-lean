@@ -40,3 +40,7 @@ Alle RIS-Nummern je Zeile stehen in der Spalte „Gesetz und Modell“ der Seite
 * Die Befunde des Reviews und ihre Erledigung stehen im Review-Bericht.
 * Seitentest: 49 Zeilen, 103 Zellen. Die drei Proben aus dem Review (Wiener Breite, Kärntner Wasserbeitrag, gestrichene Befreiungen) werden erkannt.
 * Nach dem Fix: die geänderten Module bauen mit `--wfail`; Mutation der geänderten Funktionen 13 gültig, 12 getötet, 1 gleichwertiger Überlebender (`bgldMobilie`, Fläche 1 statt 0).
+
+## Gate
+
+Volles Gate am 26. Dezember 2026 auf `778ed2cfa`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
