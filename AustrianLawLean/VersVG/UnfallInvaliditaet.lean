@@ -1,4 +1,4 @@
-import AustrianLawLean.VersVG.Praemienverzug
+import AustrianLawLean.Grundlagen.MaterielleFrist
 import AustrianLawLean.VersVG.Schadensfeststellung
 
 /-!
