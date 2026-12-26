@@ -386,6 +386,13 @@ theorem bao_quotenanteil_beispiele :
     bao_abgabetermin kalender2026 2025 .vier = tagNr 2027 3 1 ∧
     bao_abgabetermin kalender2026 2025 .fuenf = tagNr 2027 3 31 := by decide
 
+/-- Termine ohne Verschiebung, für 2027: Alle vier fallen auf Werktage (Februar 2029 hat 28 Tage). -/
+theorem bao_abgabetermin_unverschoben :
+    bao_abgabetermin { freieTage := [] } 2027 .eins = tagNr 2028 10 31 ∧
+    bao_abgabetermin { freieTage := [] } 2027 .zwei = tagNr 2028 11 30 ∧
+    bao_abgabetermin { freieTage := [] } 2027 .drei = tagNr 2029 1 31 ∧
+    bao_abgabetermin { freieTage := [] } 2027 .vier = tagNr 2029 2 28 := by decide
+
 /-- Was das Finanzamt tut, wenn die Quote zu einem Termin nicht vollständig erfüllt ist. -/
 inductive Quotenfolge where
   /-- Verwarnung des Vertreters. -/

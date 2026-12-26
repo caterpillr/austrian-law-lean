@@ -393,6 +393,7 @@ theorem bao_antrag153b_grenzfaelle :
     bao_voraussetzungen153b { bao_antragMuster with gruppenbezug := true } = .nein ∧
     bao_voraussetzungen153b { bao_antragMuster with gruppenbezug := true, alleGruppenmitglieder := true } = .ja ∧
     bao_voraussetzungen153b { bao_antragMuster with tag := ⟨2018, 12, 31⟩ } = .offen ∧
+    bao_voraussetzungen153b { bao_antragMuster with tag := ⟨2019, 1, 1⟩ } = .ja ∧
     bao_voraussetzungen153b { bao_antragMuster with
       tag := ⟨2019, 6, 30⟩, verbund := [bao_kleinMuster], pilot := .unternehmer } = .ja ∧
     bao_voraussetzungen153b { bao_antragMuster with

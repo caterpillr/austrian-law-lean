@@ -245,3 +245,10 @@ Alle 33 Befunde wurden am Normtext geprüft und halten. Stand 26. Dezember 2026.
 * § 153b Abs 4 Z 3: Die Erläuterungen (ErlRV 190 BlgNR 26. GP) sprechen von den ‚letzten beiden vollendeten Wirtschaftsjahren‘ und
   knüpfen an § 221 Abs 2 UGB an, entscheiden aber nicht zwischen ‚je Jahr‘ und ‚zusammen‘. Bleibt `offen`.
 * § 156 Abs 3: Der Beginn der zwei Wochen ist jetzt Eingabe.
+
+### Mutation der neuen und geänderten Funktionen
+44 Funktionen der sechs geänderten Module, `mutiere.py -j 1`; keine Funktion ohne Satz, der einen Mutanten bricht. Nach zwei
+zusätzlichen Grenzsätzen (Quotentermine ohne Verschiebung, Antrag am 1. Jänner 2019) überleben nur:
+* vertauschte Argumente bei `Wertung.und`, `Wertung.oder` und `bao_spaeter` (kommutativ);
+* Monat 0 statt 1 in `tagNr` (derselbe Tag);
+* die Suchweite in `bao_pruefungsjahre153j` (19 oder 21 statt 20 Jahre zurück): eine gewählte Schranke, keine Regel des Gesetzes.
