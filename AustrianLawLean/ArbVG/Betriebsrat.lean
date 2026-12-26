@@ -236,7 +236,8 @@ weniger als fünf Arbeitnehmer, kein Betriebsrat. Fünf bis neun: 1; zehn bis ne
 hundert: 4; über hundert je weitere hundert (bis tausend) ein weiteres, über tausend je weitere vierhundert, Bruchteile voll.
 @key p50/abs1/satz1
 @key p50/abs1/satz2
-@key p50/abs1/satz3 -/
+@key p50/abs1/satz3
+@nicht-modelliert p50/abs3: Soll-Bestimmung zur Vertretung der Geschlechter ohne Rechtsfolge (§ 50 Abs 3). -/
 def mitgliederzahl (n : Nat) : Nat :=
   if n < 5 then 0
   else if n < 10 then 1

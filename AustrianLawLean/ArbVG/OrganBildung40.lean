@@ -190,8 +190,7 @@ def angenommen (g : Gegenstand) (dafuer abgegeben wahlberechtigtDerGruppe : Nat)
   | _ => decide (abgegeben < 2 * dafuer)
 
 /-- **§ 49 Abs 2 Satz 5:** Ist geheim abzustimmen? Bei gemeinsamem Betriebsrat und bei Enthebungen.
-@key p49/abs2/satz5
-@nicht-modelliert p50/abs3: Soll-Bestimmung zur Vertretung der Geschlechter ohne Rechtsfolge. -/
+@key p49/abs2/satz5 -/
 def geheim : Gegenstand → Bool
   | .gemeinsamerBetriebsrat => true
   | .enthebungBetriebsrat => true

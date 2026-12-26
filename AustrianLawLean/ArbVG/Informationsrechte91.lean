@@ -314,7 +314,7 @@ die Beiziehung der Interessenvertretung nach § 92 Abs 2 bleibt daneben.
 @key p109/abs1a/s1/satz3 -/
 def sachverstaendigeBeiziehbar (inBeratungUeberAenderung sachverstaendig : Bool) : Wertung := ofBool (inBeratungUeberAenderung && sachverstaendig)
 
-/-- **§ 109 Abs 3 Satz 4:** Sind Nachteile zusätzlich abzugelten? Nur, soweit die Information verspätet oder mangelhaft war und die Arbeitnehmer gerade
+/-- **§ 109 Abs 3 Satz 4** (die Schlichtungsstelle nach § 109 Abs 3 Satz 3 rechnet `Betriebsvereinbarung97.schlichtungsstelleEntscheidet`): Sind Nachteile zusätzlich abzugelten? Nur, soweit die Information verspätet oder mangelhaft war und die Arbeitnehmer gerade
 dadurch Nachteile erleiden.
 @key p109/abs3/satz4
 @nicht-modelliert p109/abs2: Vorschlagsrecht des Betriebsrats mit Bedachtnahme auf wirtschaftliche Notwendigkeiten, ohne Rechtsfolge.
