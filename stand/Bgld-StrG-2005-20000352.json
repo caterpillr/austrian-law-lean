@@ -76,6 +76,110 @@
         "AustrianLawLean/BgldStrG/Enteignung.lean"
       ],
       "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40028076",
+      "hash": "sha256:4e697d773cb53a840d0710a8bd0ed0cceefe06849499415908d9db125fc46a70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Anrainer.lean"
+      ],
+      "land": "Burgenland",
+      "historisch": [
+        "LBG40005840"
+      ]
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LBG40005861",
+      "hash": "sha256:71d8337db12601f8ddf5845da42f7ebfbc38d8b04aadf2c5067601f2ae00cf6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Anrainer.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LBG40005870",
+      "hash": "sha256:8836c2ef00e8ea7e2d7491087238a0862481f7d3e05fef50c95e2e158291ce19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Anrainer.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LBG40005871",
+      "hash": "sha256:c1b5ff335ce361425696cf2e914ebbbaa521f94a180a429b5b20243b3ac3f0ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Anrainer.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LBG40007624",
+      "hash": "sha256:6e16430b91da54c257299217b27b9f49fb151aedbf32851d0c9363fd517e2426",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Anrainer.lean"
+      ],
+      "land": "Burgenland",
+      "historisch": [
+        "LBG40005872"
+      ]
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LBG40005873",
+      "hash": "sha256:f5b37e82772d3bbdb4fda1828cafeabcf29500d23e55f4d32bd77c218f985689",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Anrainer.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LBG40015777",
+      "hash": "sha256:b0d5f0372919bd32a911b550e254faf1977f95d0e4315e19bcd217a9c3f69de5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Anrainer.lean"
+      ],
+      "land": "Burgenland"
     }
   ]
 }
