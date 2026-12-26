@@ -6,10 +6,10 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fassung am 26. Dezember 2026. § 20 (`NOR40179865`) in Kraft ab 1. März 2016, § 21 (`NOR40179884`) in Kraft ab 1. Juli 2016,
 § 27 (`NOR12063329`) und § 33 (`NOR12063335`) in Kraft ab 1. Mai 1993, § 28a (`NOR40010886`) in Kraft ab 1. Oktober 2000.
 
-* **Einschreiten:** Die Polizei muss einem gefährlichen Angriff (siehe `SPG.GefaehrlicherAngriff`) sofort ein Ende setzen, wenn nötig mit Befehl und Zwang.
-* **Was zählt:** Es genügt, dass die Beamten das Verhalten vertretbar für einen Angriff halten durften.
-* **Kein allgemeiner Anspruch:** Das Gesetz allein gibt niemandem ein Recht auf Schutz durch die Polizei. Aus den Grundrechten kann sich eines ergeben.
-* **Polizeirecht oder Strafprozess:** Ist nach der Tat ein Verdächtiger bekannt, gilt fast nur noch die Strafprozessordnung.
+* **Einschreiten:** Die Polizei muss einem gefährlichen Angriff (siehe `SPG.GefaehrlicherAngriff`) sofort ein Ende setzen. Wenn nötig, darf sie dazu befehlen und Zwang anwenden.
+* **Was zählt:** Einschreiten darf die Polizei schon, wenn die Beamten das Verhalten vertretbar für einen Angriff halten.
+* **Kein allgemeiner Anspruch:** Das Gesetz allein gibt in der Regel kein Recht auf Schutz durch die Polizei. Aus den Grundrechten kann sich eines ergeben.
+* **Polizeirecht oder Strafprozess:** Ist nach der Tat ein Verdächtiger bekannt, gilt für die Aufklärung die Strafprozessordnung. Schutz und Vorbeugung nach dem SPG bleiben.
 
 ## Rechtsprechung
 
@@ -18,19 +18,22 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 20, 21, 22, 27, 28a und 
 * **VwGH Ra 2025/01/0020** (`ECLI:AT:VWGH:2026:RA2025010020.L01`): Zum Beenden genügt ein Verhalten, das »zumindest vertretbar als den Tatbestand eines gefährlichen Angriffes erfüllend qualifiziert werden konnte«.
 * **VwGH 2008/09/0075** (`ECLI:AT:VWGH:2011:2008090075.X02`): Das SPG begründet »im Allgemeinen ohne weiteres keinen Anspruch auf polizeiliches Einschreiten und auf polizeilichen Schutz«. Aus Grundrechten kann er sich ergeben.
 * **VwGH 98/01/0096** (Dokumentnummer `JWR_1998010096_19990308X03`): Wie der Angriff beendet wird, »hängt jeweils von den konkreten Umständen des Einzelfalles ab«.
-* **VwGH Ra 2024/01/0037** (`ECLI:AT:VWGH:2025:RA2024010037.L01`): Sobald ein bestimmter Mensch verdächtig ist, gelten »ausschließlich die Bestimmungen der StPO«.
+* **VwGH Ra 2024/01/0037** (`ECLI:AT:VWGH:2025:RA2024010037.L01`): Beim Einschreiten »im Dienste der Strafjustiz«, also bei der Aufklärung der Tat, gelten »ausschließlich die Bestimmungen der StPO«, sobald ein bestimmter Mensch verdächtig ist.
 * **VwGH Ra 2024/01/0037** (`ECLI:AT:VWGH:2025:RA2024010037.L02`): Der Erkennungsdienst (§§ 64 bis 80) ist eine der Ausnahmen; dort gilt weiter das SPG.
 
 ## Befunde
 
 * **Irrtum der Polizei** (`spg_einschreiten`): Stellt sich später heraus, dass kein Angriff vorlag, war das Einschreiten trotzdem erlaubt, wenn die Annahme vertretbar war.
-* **Schutz einklagen** (`spg_schutzanspruch`): Aus dem SPG allein geht das nicht.
-* **Fingerabdrücke nach der Tat** (`spg_recht_nach_der_tat`): Sie richten sich weiter nach dem SPG, auch wenn der Verdächtige bekannt ist. Andere Befugnisse des SPG fallen dann weg.
+* **Schutz einklagen** (`spg_schutzanspruch`): Mit dem SPG allein geht das in der Regel nicht. Weil der VwGH nur „im Allgemeinen“ sagt, antwortet das Modell `offen`.
+* **Fingerabdrücke nach der Tat** (`spg_recht_nach_der_tat`): Sie richten sich weiter nach dem SPG, auch wenn der Verdächtige bekannt ist. Zur Aufklärung der Tat gilt sonst die StPO.
+* **Schutz nach der Tat** (`spg_recht_nach_der_tat`): Betretungsverbot, Fallkonferenz und Warnung bleiben möglich, auch wenn der Verdächtige bekannt ist.
 * **Polizei im Flugzeug** (`spg_flugzeug`): An Bord darf sie nur Angriffe auf Leben, Gesundheit, Freiheit und Eigentum abwehren, und nur auf Ersuchen des Halters oder zur Erfüllung gesetzlicher Aufgaben.
 
 ## Auslegung
 
 * **Wer urteilt:** Eingabe ist, ob die Annahme eines Angriffs aus Sicht der Beamten vertretbar war, nicht ob er wirklich stattfand.
+* **Pflicht bei vertretbarer Annahme:** § 21 Abs 2 verpflichtet bei einem Angriff. Die Entscheidungen zur vertretbaren Annahme behandeln nur, was die Polizei darf. Dass sie dann auch muss, ist die Lesart des Modells.
+* **Reichweite des § 22 Abs 3 Satz 2:** Er folgt auf die Pflicht, die Tat zu klären. Das Modell bezieht ihn daher nur darauf. § 38a Abs 1 und § 22 Abs 2 nennen selbst einen vorangegangenen Angriff als Anhaltspunkt.
 * **Aufschub:** Darf die Polizei nach § 23 warten (`SPG.Aufschub`), muss sie den Angriff nicht sofort beenden.
 * **Lokal mit Eintritt:** Ein Ort ist nach § 27 Abs 2 öffentlich, wenn er „von einem nicht von vornherein bestimmten Personenkreis betreten werden“ kann. Das Modell zählt daher auch Orte dazu, die jeder gegen Bezahlung betreten darf.
 
@@ -41,6 +44,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 20, 21, 22, 27, 28a und 
 ## Nicht modelliert
 
 * @nicht-modelliert p20: Inhaltsübersicht zum 2. Hauptstück; die Teile sind in `SPG.VorbeugenderSchutz` und `SPG.Fahndung`.
+* @nicht-modelliert p21/abs1: siehe `SPG.GefaehrlicherAngriff`; weist den Behörden die Abwehr allgemeiner Gefahren zu.
 * @nicht-modelliert p21/abs2a/satz2: Anmerkung des RIS zu einem aufgehobenen Absatz.
 * @nicht-modelliert p27/abs1/satz2: Die Polizei muss auf die Grundrechte besonders Bedacht nehmen; siehe `SPG.Verhaeltnismaessigkeit`.
 * @nicht-modelliert p28a/abs2, p28a/abs3: siehe `SPG.Verhaeltnismaessigkeit`; allgemeine Regeln für Eingriffe.
@@ -66,8 +70,7 @@ structure Einsatz where
   verhaeltnismaessig : Wertung
   deriving DecidableEq, Repr
 
-/-- § 21 Abs 1, Abs 2 Satz 1: Muss die Polizei den Angriff sofort beenden?
-    * @key p21/abs1
+/-- § 21 Abs 2 Satz 1: Muss die Polizei den Angriff sofort beenden? Dass dafür die vertretbare Annahme genügt, ist eine Lesart (siehe Auslegung).
     * @key p21/abs2/satz1 -/
 def Einsatz.mussBeenden (e : Einsatz) : Wertung := und e.vertretbarAngenommen (nicht e.darfWarten)
 
@@ -82,9 +85,9 @@ inductive Anspruchsgrund where
   | grundrecht (gebietetSchutz : Wertung)
   deriving DecidableEq, Repr
 
-/-- VwGH 2008/09/0075: Hat der Betroffene ein Recht darauf, dass die Polizei einschreitet? -/
+/-- VwGH 2008/09/0075: Hat der Betroffene ein Recht darauf, dass die Polizei einschreitet? Das SPG allein gibt es »im Allgemeinen« nicht; Ausnahmen lässt der Rechtssatz zu, daher `offen`. -/
 def schutzanspruch : Anspruchsgrund → Wertung
-  | .nurSpg => nein
+  | .nurSpg => offen
   | .grundrecht gebietetSchutz => gebietetSchutz
 
 inductive Rechtsgut where
@@ -117,16 +120,21 @@ inductive Bestimmung where
   | andere
   deriving DecidableEq, Repr
 
-inductive Phase where
-  | angriffLaeuft
-  | nachDemAngriff
+/-- Wozu die Polizei handelt. -/
+inductive Aufgabe where
+  /-- Einen laufenden Angriff beenden (§ 21 Abs 2). -/
+  | beenden
+  /-- Schützen und weiteren Angriffen vorbeugen, etwa Betretungsverbot, Fallkonferenz oder Warnung. -/
+  | schuetzenUndVorbeugen
+  /-- Nach dem Angriff klären, was geschehen ist und wer es war (§ 22 Abs 3 Satz 1). -/
+  | klaeren
   deriving DecidableEq, Repr
 
-/-- § 21 Abs 2 Satz 2, § 22 Abs 3 Satz 2: Gilt diese Bestimmung des SPG noch? `verdaechtigerBekannt`: Ein bestimmter Mensch ist der Tat verdächtig.
+/-- § 21 Abs 2 Satz 2, § 22 Abs 3 Satz 2: Gilt für diese Aufgabe noch diese Bestimmung des SPG? Nur die Klärung der Tat geht in die StPO über. `verdaechtigerBekannt`: Ein bestimmter Mensch ist der Tat verdächtig.
     * @key p21/abs2/satz2
     * @key p22/abs3/satz2 -/
-def spgGilt (phase : Phase) (verdaechtigerBekannt : Bool) (b : Bestimmung) : Bool :=
-  phase == .angriffLaeuft || !verdaechtigerBekannt || b != .andere
+def spgGilt (aufgabe : Aufgabe) (verdaechtigerBekannt : Bool) (b : Bestimmung) : Bool :=
+  aufgabe != .klaeren || !verdaechtigerBekannt || b != .andere
 
 /-- § 22 Abs 3 Satz 1: Muss die Polizei nach dem Angriff klären, was geschehen ist und wer es war? `noetigGegenWeitere`: Das ist nötig, um weiteren Angriffen vorzubeugen. Die Aufgaben nach der StPO kommen dazu.
     * @key p22/abs3/satz1 -/
@@ -160,8 +168,8 @@ theorem spg_einschreiten :
     { e with vertretbarAngenommen := nein }.darfZwang = nein ∧ { e with darfWarten := offen }.mussBeenden = offen := by
   decide
 
-/-- Befund: Auf das SPG allein lässt sich kein Anspruch auf Schutz stützen, auf ein Grundrecht schon. -/
-theorem spg_schutzanspruch : schutzanspruch .nurSpg = nein ∧ schutzanspruch (.grundrecht ja) = ja ∧ schutzanspruch (.grundrecht offen) = offen := by decide
+/-- Befund: Auf das SPG allein lässt sich in der Regel kein Anspruch auf Schutz stützen (`offen`), auf ein Grundrecht schon. -/
+theorem spg_schutzanspruch : schutzanspruch .nurSpg = offen ∧ schutzanspruch (.grundrecht ja) = ja ∧ schutzanspruch (.grundrecht offen) = offen := by decide
 
 /-- Befund: An Bord braucht es ein Ersuchen oder eine gesetzliche Aufgabe und eines der vier genannten Rechtsgüter. -/
 theorem spg_flugzeug :
@@ -169,11 +177,11 @@ theorem spg_flugzeug :
     anBord .anderes ja ja nein = nein := by
   decide
 
-/-- Befund: Während des Angriffs gilt das SPG immer. Danach und bei bekanntem Verdächtigen gelten nur noch die aufgezählten Bestimmungen, darunter der Erkennungsdienst. -/
+/-- Befund: Zum Beenden, Schützen und Vorbeugen gilt das SPG, auch wenn der Verdächtige bekannt ist. Zur Klärung der Tat gelten dann nur noch die aufgezählten Bestimmungen, darunter der Erkennungsdienst. -/
 theorem spg_recht_nach_der_tat :
-    spgGilt .angriffLaeuft true .andere = true ∧ spgGilt .nachDemAngriff false .andere = true ∧ spgGilt .nachDemAngriff true .andere = false ∧
-    (∀ b, b ≠ .andere → spgGilt .nachDemAngriff true b = true) ∧ mussKlaeren ja ja = ja ∧ mussKlaeren ja nein = nein ∧ mussKlaeren nein ja = nein := by
-  refine ⟨by decide, by decide, by decide, ?_, by decide, by decide, by decide⟩
+    spgGilt .beenden true .andere = true ∧ spgGilt .schuetzenUndVorbeugen true .andere = true ∧ spgGilt .klaeren false .andere = true ∧ spgGilt .klaeren true .andere = false ∧
+    (∀ b, b ≠ .andere → spgGilt .klaeren true b = true) ∧ mussKlaeren ja ja = ja ∧ mussKlaeren ja nein = nein ∧ mussKlaeren nein ja = nein := by
+  refine ⟨by decide, by decide, by decide, by decide, ?_, by decide, by decide, by decide⟩
   intro b h; cases b <;> first | rfl | exact absurd rfl h
 
 /-- Bestimmte Tatsachen und die Zuständigkeit braucht es beide. -/

@@ -1,14 +1,14 @@
 import AustrianLawLean.SPG.GefaehrlicherAngriff
 
 /-!
-# Schutz, bevor etwas geschieht (§§ 22, 26 SPG)
+# Schutz, bevor etwas geschieht (§§ 22, 25, 26 SPG)
 
-Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fassung am 26. Dezember 2026. § 22 (`NOR40217787`) in Kraft ab 1. Jänner 2020, § 26 (`NOR12063328`) in Kraft ab 1. Mai 1993.
+Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fassung am 26. Dezember 2026. § 22 (`NOR40217787`) in Kraft ab 1. Jänner 2020, § 25 (`NOR40229126`), § 26 (`NOR12063328`) in Kraft ab 1. Mai 1993.
 
 * **Vorbeugen:** Die Polizei muss wahrscheinlichen Angriffen auf Leben, Gesundheit, Freiheit, Sittlichkeit, Vermögen oder Umwelt vorbeugen.
 * **Warnen:** Rechnet sie mit einem Angriff auf jemanden, muss sie ihn nach Möglichkeit warnen, und wenn er sich nicht selbst schützen kann, muss sie ihn schützen.
 * **Fallkonferenz:** Bei erwarteter schwerer Gewalt darf sie sich mit Behörden und Einrichtungen abstimmen, etwa mit Gewaltschutzstellen.
-* **Streit:** Sie muss versuchen zu schlichten, damit es nicht zu Gewalt kommt.
+* **Streit:** Sie muss versuchen zu schlichten, damit es nicht zu Angriffen auf Leben, Gesundheit oder Vermögen kommt.
 
 ## Rechtsprechung
 
@@ -36,12 +36,15 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 22 und 26 SPG; zu § 26 
 * @nicht-modelliert p22/abs1a: siehe `SPG.Behoerden`; Fundsachen.
 * @nicht-modelliert p22/abs2/satz3: Bezeichnung „Sicherheitspolizeiliche Fallkonferenz“.
 * @nicht-modelliert p22/abs3: siehe `SPG.Gefahrenabwehr`; Aufgaben nach dem Angriff.
-* Beratung, Interventionsstellen und Beratungsstellen für Gewaltprävention (§ 25): siehe `SPG.Betretungsverbot`.
+* @nicht-modelliert p25/abs1, p25/abs2: Beratung der Bevölkerung, Sicherheitsforen und Förderung von Vorhaben.
+* @nicht-modelliert p25/abs3: Verträge mit Interventionsstellen zum Opferschutz.
+* @nicht-modelliert p25/abs4: siehe `SPG.Betretungsverbot`; Beratungsstellen für Gewaltprävention.
+* Ob ein Mensch, eine Vertretung oder eine Anlage unter § 22 Abs 1 fällt, ist weitgehend Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 22, 26 SPG, VwGH Ra 2016/01/0008 | `spg_besonderer_schutz`, `spg_vorbeugen`, `spg_fallkonferenz`, `spg_warnen_und_schuetzen`, `spg_streit_schlichten`
+-- Modultabelle: §§ 22, 25, 26 SPG, VwGH Ra 2016/01/0008 | `spg_besonderer_schutz`, `spg_vorbeugen`, `spg_fallkonferenz`, `spg_warnen_und_schuetzen`, `spg_streit_schlichten`
 
 namespace AustrianLawLean.SPG.VorbeugenderSchutz
 
@@ -51,22 +54,23 @@ open Grundlagen.WertungSchnittstelle
 
 /-- Wen oder was die Polizei besonders schützen muss. -/
 inductive Schuetzling where
-  /-- `hilflos`: tatsächlich hilflos und deshalb nicht imstande, sich ausreichend vor gefährlichen Angriffen zu schützen. -/
-  | mensch (hilflos : Wertung)
+  /-- `hilflos`: tatsächlich hilflos. `deshalbSchutzlos`: deshalb nicht imstande, sich ausreichend vor gefährlichen Angriffen zu schützen. -/
+  | mensch (hilflos deshalbSchutzlos : Wertung)
   /-- Verfassungsmäßige Einrichtungen, etwa das Parlament. -/
   | verfassungsorgan
   /-- Vertreter anderer Staaten und internationaler Organisationen samt Räumen und Personal. `voelkerrechtVerlangt`: Eine völkerrechtliche Pflicht sieht diesen Schutz vor. -/
   | auslaendischeVertretung (voelkerrechtVerlangt : Wertung)
   /-- Eine Sache. `ohneWillenGewahrsamsfrei`: Niemand hat sie mehr in der Hand, und der Berechtigte wollte das nicht. `ungeschuetzt`: Sie ist deshalb nicht ausreichend geschützt. -/
   | sache (ohneWillenGewahrsamsfrei ungeschuetzt : Wertung)
-  /-- Wer über einen gefährlichen Angriff oder eine kriminelle Verbindung aussagen kann. `besondersGefaehrdet`: deshalb besonders gefährdet. -/
-  | auskunftsperson (besondersGefaehrdet : Wertung)
-  | angehoerigerDerAuskunftsperson (gefaehrdet : Wertung)
+  /-- `kannAuskunftGeben`: über einen gefährlichen Angriff oder eine kriminelle Verbindung. `besondersGefaehrdet`: deshalb besonders gefährdet. -/
+  | auskunftsperson (kannAuskunftGeben besondersGefaehrdet : Wertung)
+  /-- Angehöriger eines solchen Menschen. `auskunftspersonGeschuetzt`: Die Auskunftsperson fällt selbst unter Z 5. -/
+  | angehoeriger (auskunftspersonGeschuetzt gefaehrdet : Wertung)
   /-- Kritische Infrastruktur, etwa ein Krankenhaus oder Wasserwerk. `wesentlich`: von wesentlicher Bedeutung für Sicherheit, Gesundheit, Versorgung, öffentlichen Verkehr oder einen anderen Zweck nach Z 6. -/
   | infrastruktur (wesentlich : Wertung)
   deriving DecidableEq, Repr
 
-/-- § 22 Abs 1: Muss die Polizei besonders schützen?
+/-- § 22 Abs 1: Muss die Polizei besonders schützen? Bei Z 3 und Z 6 hängt die Antwort allein an der Eingabe.
     * @key p22/abs1/satz1
     * @key p22/abs1/z1
     * @key p22/abs1/z2
@@ -76,8 +80,8 @@ inductive Schuetzling where
     * @key p22/abs1/z6 -/
 def Schuetzling.besondererSchutz : Schuetzling → Wertung
   | .verfassungsorgan => ja
-  | .sache frei ungeschuetzt => und frei ungeschuetzt
-  | .mensch w | .auslaendischeVertretung w | .auskunftsperson w | .angehoerigerDerAuskunftsperson w | .infrastruktur w => w
+  | .mensch a b | .sache a b | .auskunftsperson a b | .angehoeriger a b => und a b
+  | .auslaendischeVertretung w | .infrastruktur w => w
 
 /-- Worauf ein Angriff zielt. -/
 inductive Rechtsgut where
@@ -131,18 +135,19 @@ inductive Streitpflicht where
   | gefahrMindern
   deriving DecidableEq, Repr
 
-/-- § 26: Was muss die Polizei tun, wenn aus dem Streit ein gefährlicher Angriff werden kann? `beilegbar`: Der Streit lässt sich beilegen.
+/-- § 26: Was muss die Polizei tun, wenn aus dem Streit ein gefährlicher Angriff werden kann? § 26 nennt nur Angriffe auf Leben, Gesundheit oder Vermögen; `gut`: worauf der Angriff zielen würde. `beilegbar`: Der Streit lässt sich beilegen.
     * @key p26/t1/satz1
     * @key p26/t1/satz2 -/
-def mussImStreit (angriffDroht beilegbar : Wertung) : Streitpflicht → Wertung
-  | .schlichten => angriffDroht
-  | .gefahrMindern => und angriffDroht (nicht beilegbar)
+def mussImStreit (gut : Rechtsgut) (angriffDroht beilegbar : Wertung) (p : Streitpflicht) : Wertung :=
+  und (ofBool ([.leben, .gesundheit, .vermoegen].contains gut)) (und angriffDroht (match p with
+    | .schlichten => ja
+    | .gefahrMindern => nicht beilegbar))
 
 /-- Hilflose, Verfassungsorgane und gefährdete Zeugen samt Angehörigen, unbewachte verlorene Sachen und wichtige Infrastruktur muss die Polizei besonders schützen. -/
 theorem spg_besonderer_schutz :
-    (Schuetzling.mensch ja).besondererSchutz = ja ∧ (Schuetzling.mensch nein).besondererSchutz = nein ∧ Schuetzling.verfassungsorgan.besondererSchutz = ja ∧
+    (Schuetzling.mensch ja ja).besondererSchutz = ja ∧ (Schuetzling.mensch ja nein).besondererSchutz = nein ∧ (Schuetzling.mensch nein ja).besondererSchutz = nein ∧ Schuetzling.verfassungsorgan.besondererSchutz = ja ∧
     (Schuetzling.auslaendischeVertretung nein).besondererSchutz = nein ∧ (Schuetzling.sache ja ja).besondererSchutz = ja ∧ (Schuetzling.sache nein ja).besondererSchutz = nein ∧
-    (Schuetzling.sache ja nein).besondererSchutz = nein ∧ (Schuetzling.auskunftsperson ja).besondererSchutz = ja ∧ (Schuetzling.angehoerigerDerAuskunftsperson ja).besondererSchutz = ja ∧
+    (Schuetzling.sache ja nein).besondererSchutz = nein ∧ (Schuetzling.auskunftsperson ja ja).besondererSchutz = ja ∧ (Schuetzling.auskunftsperson ja nein).besondererSchutz = nein ∧ (Schuetzling.angehoeriger ja ja).besondererSchutz = ja ∧ (Schuetzling.angehoeriger nein ja).besondererSchutz = nein ∧
     (Schuetzling.infrastruktur ja).besondererSchutz = ja := by
   decide
 
@@ -165,10 +170,11 @@ theorem spg_warnen_und_schuetzen :
     { d with gut := .umwelt }.mussWarnen = nein ∧ { d with gut := .sittlichkeit }.mussSchuetzen = nein := by
   decide
 
-/-- Zuerst schlichten; gelingt das nicht, die Gefahr anders mindern. Droht kein Angriff, verlangt § 26 nichts. -/
+/-- Zuerst schlichten; gelingt das nicht, die Gefahr anders mindern. Droht kein Angriff auf Leben, Gesundheit oder Vermögen, verlangt § 26 nichts. -/
 theorem spg_streit_schlichten :
-    mussImStreit ja ja .schlichten = ja ∧ mussImStreit ja ja .gefahrMindern = nein ∧ mussImStreit ja nein .gefahrMindern = ja ∧ mussImStreit nein nein .schlichten = nein ∧
-    mussImStreit nein nein .gefahrMindern = nein := by
+    mussImStreit .gesundheit ja ja .schlichten = ja ∧ mussImStreit .leben ja ja .gefahrMindern = nein ∧ mussImStreit .leben ja nein .gefahrMindern = ja ∧
+    mussImStreit .vermoegen ja nein .schlichten = ja ∧ mussImStreit .leben nein nein .schlichten = nein ∧ mussImStreit .leben nein nein .gefahrMindern = nein ∧
+    mussImStreit .freiheit ja nein .schlichten = nein ∧ mussImStreit .anderes ja nein .gefahrMindern = nein := by
   decide
 
 end AustrianLawLean.SPG.VorbeugenderSchutz

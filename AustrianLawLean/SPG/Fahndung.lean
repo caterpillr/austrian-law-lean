@@ -22,7 +22,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach § 24 SPG.
 
 * **Keine Wartefrist** (`spg_vermisst`): Das Gesetz nennt keine 24 Stunden und keine andere Frist. Es zählt nur, was zu befürchten ist.
 * **Erwachsene dürfen gehen** (`spg_vermisst`): Ist jemand bloß verschwunden und nichts Schlimmes zu befürchten, ist das für sich allein kein Grund für die Fahndung.
-* **Verloren ist nicht gestohlen** (`spg_sachenfahndung`): Nach einer bloß verlorenen Sache fahndet die Polizei nicht. Für sie ist die Fundbehörde da.
+* **Verloren ist nicht gestohlen** (`spg_sachenfahndung`): Für eine bloß verlorene Sache begründet § 24 keine Fahndungsaufgabe. Zuständig ist die Fundbehörde.
 
 ## Auslegung
 
@@ -101,7 +101,7 @@ theorem spg_personenfahndung :
     ({ beispielOhneGrund with hilflos := ja } : Gesuchter).fahndung = nein ∧ beispielOhneGrund.fahndung = nein := by
   decide
 
-/-- Befund: Gesucht werden gestohlene Sachen und Beweismittel, nicht bloß verlorene. -/
+/-- Befund: Suchen muss die Polizei gestohlene Sachen und Beweismittel. Für bloß verlorene verlangt § 24 das nicht. -/
 theorem spg_sachenfahndung : sachenfahndung ja nein = ja ∧ sachenfahndung nein ja = ja ∧ sachenfahndung nein nein = nein := by decide
 
 end AustrianLawLean.SPG.Fahndung

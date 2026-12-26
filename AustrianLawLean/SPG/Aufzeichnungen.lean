@@ -19,8 +19,9 @@ Gesucht in der Judikatur des OGH und des VwGH nach § 13a SPG. Zu § 13b wurde n
 
 ## Befunde
 
-* **Beschwerde rettet die Aufnahme** (`spg_bodycam_loeschen`): Wer die Aufnahme als Beweis braucht, sollte das Verfahren in den ersten sechs Monaten beginnen. Sonst muss sie gelöscht werden.
-* **Beschwerdefrist ist kürzer** (`spg_bodycam_beschwerdefrist`): Eine Beschwerde nach § 88 SPG muss binnen sechs Wochen kommen. Wer diese Frist einhält, ist mit dem Verfahren auch rechtzeitig, damit die Aufnahme erhalten bleibt.
+* **Beschwerde rettet die Aufnahme** (`spg_bodycam_loeschen`): Beginnt in den ersten sechs Monaten ein Rechtsschutzverfahren, bleibt die Aufnahme bis zu dessen Ende. Sonst muss sie gelöscht werden.
+* **Zwei Fristen** (`spg_bodycam_beschwerdefrist`): Für die Beschwerde nach § 88 SPG hat man sechs Wochen, gerechnet ab der Kenntnis von der Rechtsverletzung (Abs 4). Wer erst spät davon erfährt, kann die Beschwerde noch rechtzeitig erheben,
+  obwohl die Aufnahme schon zu löschen war.
 * **Heimlich filmen geht so nicht** (`spg_bodycam`): § 13a Abs 3 erlaubt nur den offenen, angekündigten Einsatz.
 * **Freispruch im Akt** (`spg_akten`): Die Polizei muss Freisprüche, Einstellungen und Diversion in ihren Daten nachtragen.
 
@@ -90,7 +91,8 @@ def darfAuswerten (z : Zweck) : Bool := z != .anderer
 inductive Verfahren where
   | keines
   | laeuft (beginn : Datum)
-  | abgeschlossen (beginn ende : Datum)
+  /-- `reihenfolge`: Das Ende liegt nicht vor dem Beginn. -/
+  | abgeschlossen (beginn ende : Datum) (reihenfolge : lt ende beginn = false := by decide +kernel)
   deriving DecidableEq, Repr
 
 /-- Letzter Tag der sechs Monate. -/
@@ -102,7 +104,7 @@ def mussLoeschen (aufnahme : Datum) (v : Verfahren) (tag : Datum) : Bool :=
   lt (fristende aufnahme) tag && match v with
   | .keines => true
   | .laeuft beginn => lt (fristende aufnahme) beginn
-  | .abgeschlossen beginn ende => lt (fristende aufnahme) beginn || lt ende tag
+  | .abgeschlossen beginn ende _ => lt (fristende aufnahme) beginn || lt ende tag
 
 /-- § 13a Abs 4: Protokolle über die Datenverarbeitung sind drei Jahre aufzubewahren und dann zu löschen.
     * @key p13a/abs4 -/
@@ -123,11 +125,11 @@ structure Akt where
   zuordnungGeloescht : Bool
   deriving DecidableEq, Repr
 
-/-- § 13a Abs 2, Abs 2a Satz 4: Sind die Akten ordnungsgemäß geführt?
+/-- § 13a Abs 2, Abs 2a Satz 4: Sind die hier geprüften Regeln eingehalten? Andere Pflichten, etwa zur Datensicherheit, prüft das Modell nicht.
     * @key p13a/abs2/satz1
     * @key p13a/abs2/satz2
     * @key p13a/abs2a/satz4 -/
-def Akt.ordnungsgemaess (a : Akt) : Bool :=
+def Akt.geprueftesEingehalten (a : Akt) : Bool :=
   a.getrenntGefuehrt && a.zulaessigerZweck && (!a.verstaendigungErhalten || a.nachgetragen) && (!a.aktZuLoeschen || a.zuordnungGeloescht)
 
 /-- Befund: Offen, angekündigt, bei Befehl oder Zwang und verhältnismäßig: nur dann darf gefilmt werden. -/
@@ -152,17 +154,18 @@ theorem spg_bodycam_loeschen :
     protokollMussGeloeschtWerden ⟨2026, 1, 10⟩ ⟨2029, 1, 10⟩ = false ∧ protokollMussGeloeschtWerden ⟨2026, 1, 10⟩ ⟨2029, 1, 11⟩ = true := by
   decide +kernel
 
-/-- Befund: Wer binnen sechs Wochen (§ 88 Abs 4 SPG) Beschwerde erhebt, beginnt das Verfahren in den sechs Monaten; hier an Beispielen, auch über den Jahreswechsel und im Februar. -/
+/-- Befund: Aufnahme vom 10. Jänner 2026, sechs Wochen für die Beschwerde ab Kenntnis (§ 88 Abs 4 SPG). Wer am selben Tag von der Rechtsverletzung erfährt, ist innerhalb der sechs Monate. Bei Kenntnis am 1. Juli endet die Beschwerdefrist erst am 12. August; die Aufnahme ist da schon zu löschen. Ein Fristende am Wochenende und eine Behinderung sind nicht berücksichtigt. -/
 theorem spg_bodycam_beschwerdefrist :
-    ∀ a ∈ [(⟨2026, 1, 10⟩ : Datum), ⟨2026, 8, 31⟩, ⟨2026, 11, 20⟩, ⟨2027, 2, 28⟩], lt (fristende a) (plusTage a 42) = false := by
+    let a : Datum := ⟨2026, 1, 10⟩
+    lt (fristende a) (plusTage a 42) = false ∧ plusTage ⟨2026, 7, 1⟩ 42 = ⟨2026, 8, 12⟩ ∧ mussLoeschen a (.laeuft ⟨2026, 8, 12⟩) ⟨2026, 8, 12⟩ = true := by
   decide +kernel
 
 /-- Befund: Getrennte Akten, erlaubter Zweck, nachgetragene Freisprüche und gelöschte Zuordnungsdaten: alles ist nötig. -/
 theorem spg_akten :
     let a : Akt := ⟨true, true, true, true, true, true⟩
-    a.ordnungsgemaess = true ∧ { a with nachgetragen := false }.ordnungsgemaess = false ∧ { a with nachgetragen := false, verstaendigungErhalten := false }.ordnungsgemaess = true ∧
-    { a with getrenntGefuehrt := false }.ordnungsgemaess = false ∧ { a with zulaessigerZweck := false }.ordnungsgemaess = false ∧
-    { a with zuordnungGeloescht := false }.ordnungsgemaess = false ∧ { a with zuordnungGeloescht := false, aktZuLoeschen := false }.ordnungsgemaess = true := by
+    a.geprueftesEingehalten = true ∧ { a with nachgetragen := false }.geprueftesEingehalten = false ∧ { a with nachgetragen := false, verstaendigungErhalten := false }.geprueftesEingehalten = true ∧
+    { a with getrenntGefuehrt := false }.geprueftesEingehalten = false ∧ { a with zulaessigerZweck := false }.geprueftesEingehalten = false ∧
+    { a with zuordnungGeloescht := false }.geprueftesEingehalten = false ∧ { a with zuordnungGeloescht := false, aktZuLoeschen := false }.geprueftesEingehalten = true := by
   decide
 
 end AustrianLawLean.SPG.Aufzeichnungen

@@ -8,19 +8,19 @@ Fassung: RIS, Sicherheitspolizeigesetz (Gesetzesnummer `10005792`), geltende Fas
 * **Verbot:** In Gebäude des Innenministeriums und seiner Dienststellen darf niemand eine Waffe mitnehmen. Wer eine dabeihat, muss sie abgeben.
 * **Kontrolle:** Auf Aufforderung muss man sich kontrollieren lassen, auch Tasche und Kleidung.
 * **Weigerung:** Durchsucht wird dann nicht mit Gewalt, aber man muss das Gebäude verlassen. Das darf die Polizei nach einer Androhung auch erzwingen.
-* **Termin:** Wer deshalb einen Termin versäumt, gilt grundsätzlich als unentschuldigt.
+* **Pflichttermin:** Wer deshalb einen Pflichttermin versäumt, etwa eine Ladung, gilt grundsätzlich als unentschuldigt.
 
 ## Rechtsprechung
 
 Gesucht in der Judikatur des OGH und des VwGH nach § 15a SPG.
 
 * **VwGH Ro 2018/01/0012** (`ECLI:AT:VWGH:2019:RO2018010012.J08`): Wer die Kontrolle ablehnt, bei dem ist »eine Durchsuchung von mitgeführten Behältnissen oder der Kleidung durch Ausübung von Zwangsgewalt nicht zulässig«. Die Folge ist die Wegweisung.
-* **VwGH Ro 2018/01/0012** (`ECLI:AT:VWGH:2019:RO2018010012.J07`): Eine Ausnahme »für Angehörige rechtsvertretender Berufe« gibt es nicht, anders als bei Gericht.
+* **VwGH Ro 2018/01/0012** (`ECLI:AT:VWGH:2019:RO2018010012.J07`): Eine Ausnahme »für Angehörige rechtsvertretender Berufe« lässt sich aus § 29 SPG nicht ableiten.
 * **VwGH Ro 2018/01/0012** (`ECLI:AT:VWGH:2019:RO2018010012.J01`): Zu den Dienststellen »gehört auch das BFA«.
 
 ## Befunde
 
-* **Anwälte werden kontrolliert** (`spg_kontrolle_verweigert`): Im Gericht sind sie in der Regel von der Kontrolle befreit (§ 4 GOG), beim Bundesamt für Fremdenwesen und Asyl nicht.
+* **Anwälte werden kontrolliert** (`spg_kontrolle_verweigert`): Im Gericht sind sie in der Regel von der Kontrolle befreit (§ 4 Abs 1 GOG, `NOR40214131`), beim Bundesamt für Fremdenwesen und Asyl nicht.
 * **Nicht nur Schusswaffen** (`spg_waffe_im_amt`): Als Waffe gilt nach § 1 Abs 1 GOG (`NOR12016068`) „jeder besonders gefährliche, zur Bedrohung von Leib oder Leben geeignete Gegenstand“, also auch etwa ein großes Messer.
 * **Erst androhen** (`spg_kontrolle_verweigert`): Ohne Androhung darf die Wegweisung nicht mit Gewalt durchgesetzt werden, die Durchsuchung überhaupt nicht.
 
@@ -101,7 +101,7 @@ def Lage.erlaubt (l : Lage) : Massnahme → Wertung
   | .wegweisen => ofBool (l.aufgefordert && l.verweigert)
   | .wegweisungErzwingen => und (ofBool (l.aufgefordert && l.verweigert && l.bleibt && l.zwangAngedroht)) l.angemessen
 
-/-- § 15a Abs 4: Gilt die Person als unentschuldigt säumig, wenn sie wegen der Wegweisung einen Termin versäumt? `besondereUmstaende`: Etwas spricht für eine Ausnahme.
+/-- § 15a Abs 4: Gilt die Person als unentschuldigt säumig, wenn sie wegen der Wegweisung einer öffentlich-rechtlichen Pflicht nicht nachkommt, etwa einer Ladung? `besondereUmstaende`: Etwas spricht für eine Ausnahme.
     * @key p15a/abs4 -/
 def unentschuldigtSaeumig (weggewiesenNachWeigerung pflichtVersaeumt : Bool) (besondereUmstaende : Bool) : Wertung :=
   und (ofBool (weggewiesenNachWeigerung && pflichtVersaeumt)) (if besondereUmstaende then offen else ja)
@@ -123,7 +123,7 @@ theorem spg_kontrolle_verweigert :
     { l with aufgefordert := false }.erlaubt .wegweisungErzwingen = nein ∧ { l with aufgefordert := false, verweigert := false }.erlaubt .durchsuchen = nein := by
   decide
 
-/-- Wer nach einer Weigerung weggewiesen wird und deshalb einen Termin versäumt, ist grundsätzlich säumig. -/
+/-- Wer nach einer Weigerung weggewiesen wird und deshalb einen Pflichttermin versäumt, ist grundsätzlich säumig. -/
 theorem spg_termin_versaeumt :
     unentschuldigtSaeumig true true false = ja ∧ unentschuldigtSaeumig true true true = offen ∧ unentschuldigtSaeumig false true false = nein ∧
     unentschuldigtSaeumig true false false = nein := by

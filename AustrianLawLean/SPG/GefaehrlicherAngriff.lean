@@ -21,7 +21,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 16 bis 18 SPG; die neues
 * **VwGH Ra 2024/01/0037** (`ECLI:AT:VWGH:2025:RA2024010037.L08`): Eine kriminelle Verbindung kann auch vorliegen, wenn »noch keine gerichtlich strafbare Handlung (außer allenfalls die der §§ 278 bis 278b StGB) begangen wurde«.
 * **VwGH Ra 2024/01/0037** (`ECLI:AT:VWGH:2025:RA2024010037.L09`): »Insbesondere ist ein "Bandenführer" nicht erforderlich.«
 * **VwGH Ra 2024/01/0037** (`ECLI:AT:VWGH:2025:RA2024010037.L11`): Eine Vereinigung, die nur ein einziges Verbrechen plant, genügt nicht. Die Mitglieder müssen mehrere Taten vorhaben.
-* **VwGH 2003/01/0596** (Dokumentnummer `JWR_2003010596_20060321X03`): Bei Verdacht auf Handel mit Suchtgift geht es nicht mehr nur um den eigenen Gebrauch.
+* **VwGH 2003/01/0596** (Dokumentnummer `JWR_2003010596_20060321X03`): Dem Lenker war nach seinem Vorbringen vorgeworfen worden, er sei ein »Drogenhändler«. Bei der Suche in seinem Auto ging es dann nicht bloß um Suchtgift für den eigenen Gebrauch.
 
 ## Befunde
 
@@ -135,7 +135,7 @@ def gefaehrlicherAngriff (t : Tat) : Stadium → Wertung
 def kriminelleVerbindung (menschen : Nat) (vorsatzFortgesetzt : Wertung) : Wertung :=
   und (ofBool (decide (3 ≤ menschen))) vorsatzFortgesetzt
 
-/-- § 16 Abs 1: Besteht eine allgemeine Gefahr?
+/-- § 16 Abs 1: Besteht eine allgemeine Gefahr? Sie abzuwehren ist Aufgabe der Polizei (§ 21 Abs 1).
     * @key p16/abs1/satz1
     * @key p16/abs1/z1 -/
 def allgemeineGefahr (angriff verbindung : Wertung) : Wertung := oder angriff verbindung

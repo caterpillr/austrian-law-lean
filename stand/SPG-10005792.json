@@ -30,8 +30,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
         "AustrianLawLean/SPG/Betretungsverbot.lean",
-        "AustrianLawLean/Faelle/StreitInDerWohnung.lean"
+        "AustrianLawLean/SPG/VorbeugenderSchutz.lean"
       ]
     },
     {

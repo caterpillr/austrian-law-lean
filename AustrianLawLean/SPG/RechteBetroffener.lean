@@ -19,15 +19,15 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 30 und 31 SPG; die neues
 * **VwGH Ra 2024/01/0035** (`ECLI:AT:VWGH:2025:RA2024010035.L13`): Ob der Einsatz gefährdet wäre, beurteilen zuerst die Beamten; überprüft wird aus ihrer Sicht zum Zeitpunkt des Einschreitens.
 * **VwGH Ra 2024/01/0035** (`ECLI:AT:VWGH:2025:RA2024010035.L12`): Es steht »nicht im Belieben der Organe des öffentlichen Sicherheitsdienstes, ohne Vorliegen besonderer Umstände« auf die Karte zu verzichten.
 * **VwGH Ro 2021/01/0008** (`ECLI:AT:VWGH:2021:RO2021010008.J07`): Wird die Nummer anders bekannt gegeben, muss sie »ein Gutwilliger« ausreichend verstehen können.
-* **VwGH Ra 2024/01/0035** (`ECLI:AT:VWGH:2025:RA2024010035.L03`): Die Beschwerde wegen verletzter Richtlinien ist »auch auf Amtshandlungen anwendbar, die nicht unter den Begriff der Sicherheitsverwaltung fallen«.
+* **VwGH Ra 2024/01/0035** (`ECLI:AT:VWGH:2025:RA2024010035.L03`): Die Beschwerde wegen verletzter Richtlinien ist »auch auf Amtshandlungen anwendbar, die nicht unter den Begriff der Sicherheitsverwaltung fallen«, wenn die Richtlinien-Verordnung sie erfasst.
 * **VwGH Ra 2022/01/0226** (`ECLI:AT:VWGH:2022:RA2022010226.L02`): Kann sich die Polizei ohnehin auf eine gesetzliche Ermächtigung stützen, nimmt sie keine Freiwilligkeit in Anspruch.
 
 ## Befunde
 
 * **Auch bei der Verkehrskontrolle** (`spg_dienstnummer_verkehr`): § 30 SPG gilt dort nicht, weil die Verkehrskontrolle nicht zur Sicherheitsverwaltung gehört. Die Dienstnummer muss der Polizist trotzdem nennen, das folgt aus der Richtlinien-Verordnung.
 * **Aufgeschoben ist nicht aufgehoben** (`spg_rechte`): Ist der Einsatz vorbei, muss die Polizei die Dienstnummer noch bekannt geben.
-* **Nur auf Verlangen** (`spg_rechte`): Von sich aus muss sie nach § 30 weder die Dienstnummer noch den Anlass nennen. Den Zweck muss sie nach § 6 Abs 1 Z 2 RLV (`NOR12064331`) auch ohne Verlangen nennen, außer er ist offensichtlich.
-* **Nach einer Stunde** (`spg_hinweis_vertrauensperson`): Gibt das Gesetz ein Recht auf eine Vertrauensperson, muss die Polizei bei einer Festnahme sofort darauf hinweisen, sonst, sobald die Amtshandlung voraussichtlich länger als eine Stunde dauert.
+* **Nur auf Verlangen** (`spg_rechte`): Von sich aus muss sie nach § 30 weder die Dienstnummer noch den Anlass nennen. Den Zweck muss sie nach § 6 Abs 1 Z 2 RLV (`NOR12064331`) auch ohne Verlangen nennen, außer er ist offensichtlich oder das Nennen würde die Aufgabe gefährden.
+* **Nach einer Stunde** (`spg_hinweis_vertrauensperson`): Gibt das Gesetz ein Recht auf eine Vertrauensperson, muss die Polizei bei Festnahme, Hausdurchsuchung und Durchsuchung nach § 40 Abs 4 SPG sofort darauf hinweisen. Sonst muss sie es, sobald die Amtshandlung voraussichtlich länger als eine Stunde dauert.
 
 ## Auslegung
 
@@ -119,7 +119,7 @@ def Form.genuegt : Form → Wertung
 inductive Anlass where
   | festnahme
   | hausdurchsuchung
-  /-- Durchsuchung des Körpers eines Festgenommenen nach § 40 Abs 4 SPG. -/
+  /-- Durchsuchung eines Menschen nach § 40 Abs 4 SPG. -/
   | koerperdurchsuchung
   /-- Eine andere Amtshandlung. `erwarteteMinuten`: wie lange sie voraussichtlich dauert. -/
   | andere (erwarteteMinuten : Nat)
@@ -158,7 +158,7 @@ theorem spg_dienstnummer_form :
     Form.karte.genuegt = ja ∧ (Form.anders ja ja).genuegt = ja ∧ (Form.anders nein ja).genuegt = nein ∧ (Form.anders ja nein).genuegt = nein ∧ Form.nurName.genuegt = nein := by
   decide
 
-/-- Befund: Hinweis sofort bei Festnahme, Hausdurchsuchung und Körperdurchsuchung, sonst erst, wenn mehr als eine Stunde zu erwarten ist. -/
+/-- Befund: Hinweis sofort bei Festnahme, Hausdurchsuchung und Durchsuchung nach § 40 Abs 4, sonst erst, wenn mehr als eine Stunde zu erwarten ist. -/
 theorem spg_hinweis_vertrauensperson :
     mussHinweisen ja .festnahme = ja ∧ mussHinweisen ja .hausdurchsuchung = ja ∧ mussHinweisen ja .koerperdurchsuchung = ja ∧ mussHinweisen ja (.andere 60) = nein ∧
     mussHinweisen ja (.andere 61) = ja ∧ mussHinweisen nein .festnahme = nein := by
