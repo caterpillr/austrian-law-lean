@@ -91,6 +91,7 @@ Alle Zeilen dieser Tabelle sind Pflichten derer, die die Unterlagen führen.
 * **Kopien:** Die erste Kopie Ihrer Daten ist gratis, auch wenn ein Gesetz von Kostenersatz spricht ([EuGH C-307/22](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:62022CJ0307)).
 * **Pflege im Spital:** Sie gehört zur Krankengeschichte, also mindestens 30 Jahre ([§ 10 Abs 1 Z 2 und 3 KAKuG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40203841/NOR40203841.html)).
 * **Spitäler:** Für Röntgenbilder, Videos und ambulante Unterlagen kann das Landesrecht kürzere Fristen vorsehen, mindestens 10 Jahre.
+* **Oberösterreich:** Krankengeschichten bei stationärer Aufnahme 30 Jahre, ambulante Unterlagen und Röntgenbilder mindestens 10 Jahre. Die Abteilungsleitung kann länger anordnen ([§ 21 Abs 5 Oö. KAG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40020824/LOO40020824.html), [Modell](AustrianLawLean/OoeKAG/Patient.lean)).
 * **Löschen:** Elektronisch geführte Unterlagen, die nicht mehr weitergeführt werden, sind nach der Aufbewahrungszeit unwiederbringlich zu löschen ([§ 51 Abs 5 ÄrzteG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279710/NOR40279710.html), [§ 19 Abs 6 ZÄG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279023/NOR40279023.html)).
 * **Vertrauensverhältnis:** Bei Psychologie und Psychotherapie kann die Einsicht eingeschränkt sein, wenn sie das Vertrauensverhältnis gefährdet.
 
