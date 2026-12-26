@@ -11,7 +11,7 @@ Beispielfragen an die Module zu §§ 52a bis 62 und 64 VStG. Die Antworten gelte
 Module). Keine Rechtsauskunft. Siehe README.
 -/
 
-namespace AustrianLawLean.Fragen.Verwaltungsstrafe
+namespace AustrianLawLean.Fragen.Verwaltungsstrafverfahren
 
 open AustrianLawLean.Grundlagen (Datum)
 
@@ -93,4 +93,4 @@ theorem frage_vstg_aufhebung :
     anspruchAufAufhebung = false ∧ aufhebungErlaubt .behoerde false .ja .ja = .ja := by
   decide
 
-end AustrianLawLean.Fragen.Verwaltungsstrafe
+end AustrianLawLean.Fragen.Verwaltungsstrafverfahren
