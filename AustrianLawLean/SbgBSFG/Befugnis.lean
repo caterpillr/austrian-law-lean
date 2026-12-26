@@ -55,10 +55,8 @@ Suche im RIS am 24. 12. 2026 (Suchwort ‚Bergsportführergesetz‘, Justiz, Vwg
 
 ## Nicht modelliert
 
-* § 3 Abs 2 (eintägige Schitouren durch Schilehrer und Schibegleiter), §§ 4 bis 11 und 13 außer in `SbgBSFG.Bergfuehrer`: Befugnisumfang,
-  Ausbildung und Anerkennung.
-* §§ 16 bis 29 (Verzeichnis, Abzeichen, Bergsportführerverband, Aufsicht; § 27 Abs 3 Disziplinarstrafen).
-* § 32 Abs 3 ff außer dem Übergangsrecht für Canyoningführer (30 Tage, zwei Jahre), Abs 4 (Bundessportakademie) und Abs 5, 6.
+* §§ 1 bis 6 (Anwendungsbereich, Befugnisumfang, Dienstleistung) stehen in `SbgBSFG.Umfang`, §§ 7 und 12 in `SbgBSFG.Pflichten`, §§ 8 bis
+  11 in `SbgBSFG.Ausbildung`, §§ 16 bis 29 in `SbgBSFG.Verband`.
 * § 30 Abs 3: ob das Verbot auszusprechen ist (Prognose); modelliert ist nur die Höchstdauer.
 * § 32 Abs 2 Satz 1 (eine am 1. April 2011 aufrechte Bergführerbewilligung gilt als Berg- und Schiführerbewilligung): nichts zu rechnen.
 * Die COVID-19-Sonderregeln für Fristen im Frühjahr 2020 (`antragsstand` antwortet dort `none`).
