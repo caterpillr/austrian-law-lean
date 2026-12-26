@@ -1854,6 +1854,7 @@ import AustrianLawLean.Fragen.FischereiVertiefung
 import AustrianLawLean.Fragen.Flugabgabe
 import AustrianLawLean.Fragen.Flurverfassung
 import AustrianLawLean.Fragen.FlurverfassungAbfindung
+import AustrianLawLean.Fragen.FMedGVerfahren
 import AustrianLawLean.Fragen.Formvorschriften
 import AustrianLawLean.Fragen.Freiberufler
 import AustrianLawLean.Fragen.FreieBerufeZugang
@@ -2127,6 +2128,7 @@ import AustrianLawLean.Fragen.RueckforderungAllaussagen
 import AustrianLawLean.Fragen.RuecktrittFreieTage
 import AustrianLawLean.Fragen.Sammlungen
 import AustrianLawLean.Fragen.SammlungenPflichten
+import AustrianLawLean.Fragen.SbgLandesbedienstete
 import AustrianLawLean.Fragen.SbgVeranstaltungsrecht
 import AustrianLawLean.Fragen.Schadenersatz
 import AustrianLawLean.Fragen.Schenkung
@@ -2214,6 +2216,7 @@ import AustrianLawLean.Fragen.UStGSonderregelungenAllaussagen
 import AustrianLawLean.Fragen.VeranlagungAllaussagen
 import AustrianLawLean.Fragen.Veranstaltungen
 import AustrianLawLean.Fragen.VeranstaltungenTirolVorarlberg
+import AustrianLawLean.Fragen.VeranstaltungsBetrieb
 import AustrianLawLean.Fragen.Verband
 import AustrianLawLean.Fragen.Verbrechensopfer
 import AustrianLawLean.Fragen.VerbrechensopferAntrag
@@ -3210,6 +3213,7 @@ import AustrianLawLean.KtnStrG.Enteignung
 import AustrianLawLean.KtnStrG.Pflichten
 import AustrianLawLean.KtnStrG.Strafen
 import AustrianLawLean.KtnVAG.Anzeige
+import AustrianLawLean.KtnVAG.Betrieb
 import AustrianLawLean.KtnVAG.Geltung
 import AustrianLawLean.KtnVAG.Verfahren
 import AustrianLawLean.KtnVbegG.Anmeldung
@@ -3534,6 +3538,7 @@ import AustrianLawLean.NOeStrG.Anrainer
 import AustrianLawLean.NOeStrG.Bauabstand
 import AustrianLawLean.NOeStrG.Enteignung
 import AustrianLawLean.NOeVAG.Anzeige
+import AustrianLawLean.NOeVAG.Betrieb
 import AustrianLawLean.NOeVAG.Geltung
 import AustrianLawLean.NOeVAG.Verfahren
 import AustrianLawLean.NotariatsaktsG.Pflicht
@@ -3833,7 +3838,11 @@ import AustrianLawLean.SbgLBG.Strafen
 import AustrianLawLean.SbgLSG.Draussen
 import AustrianLawLean.SbgLSG.Hundehaltung
 import AustrianLawLean.SbgLTWO.Wahlrecht
+import AustrianLawLean.SbgLVBG.Abfertigung
+import AustrianLawLean.SbgLVBG.Dienstverhinderung
+import AustrianLawLean.SbgLVBG.Freistellung
 import AustrianLawLean.SbgLVBG.Kuendigung
+import AustrianLawLean.SbgLVBG.Urlaub
 import AustrianLawLean.SbgNSchG.Baeume
 import AustrianLawLean.SbgOBG.Bewilligung
 import AustrianLawLean.SbgOBG.Ensembleschutz
@@ -3864,11 +3873,15 @@ import AustrianLawLean.SbgVAVbG.Antrag
 import AustrianLawLean.SbgVAVbG.Volksabstimmung
 import AustrianLawLean.SbgVAVbG.Volksbegehren
 import AustrianLawLean.SbgVergKG.Nachpruefung
+import AustrianLawLean.SbgWFG.Eigentum
+import AustrianLawLean.SbgWFG.Einkommen
+import AustrianLawLean.SbgWFG.Einstellung
 import AustrianLawLean.SbgWFG.Foerderungswerber
 import AustrianLawLean.SbgWFG.Mietwohnung
 import AustrianLawLean.SbgWFG.Personen
 import AustrianLawLean.SbgWFG.Rueckzahlung
 import AustrianLawLean.SbgWFG.Vertrag
+import AustrianLawLean.SbgWFG.Wohnbedarf
 import AustrianLawLean.SbgWFG.Wohnbeihilfe
 import AustrianLawLean.SchaumwStG.Aufhebung
 import AustrianLawLean.SchBG.Aenderung
@@ -4182,6 +4195,7 @@ import AustrianLawLean.StmkStrG.Strafen
 import AustrianLawLean.StmkTanzG.Betrieb
 import AustrianLawLean.StmkTanzG.Bewilligung
 import AustrianLawLean.StmkVAG.Anzeige
+import AustrianLawLean.StmkVAG.Betrieb
 import AustrianLawLean.StmkVAG.Geltung
 import AustrianLawLean.StmkVAG.Verfahren
 import AustrianLawLean.StmkVergRSG.Nachpruefung
