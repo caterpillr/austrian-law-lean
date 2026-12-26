@@ -98,9 +98,9 @@ Beitragsgrundlage nach dem ASVG und nicht für die Lohnsteuer; `material_kein_en
 Nur Dienstverhältnisse, die vor dem 1. Juli 2000 abgeschlossen wurden (§ 31 Abs 5, `HbG.Geltung`); das Gesetz gilt seit 1. Juli
 1970 (§ 31 Abs 1). Die §§ 7, 8, 10, 11 und 12 sind am 1. Juli 2011 geändert worden: Davor setzte der Landeshauptmann durch
 Verordnung fest (`festsetzung`). Die Verordnungen bleiben, bis eine Änderung des Mindestlohntarifs sie ablöst, frühestens ab
-1. Jänner 2012 (§ 31 Abs 7 und 8); `festsetzung`, `massstab` und `sperrgeld` führen einen Stichtag. § 13 wurde 1971 geändert
-(BGBl. Nr. 314/1971), der Wortlaut davor liegt nicht vor; `verzicht` gibt für Dienstverhältnisse, die vor dem 1. Jänner 1972
-begründet wurden, `offen`.
+1. Jänner 2012 (§ 31 Abs 7 und 8); `festsetzung`, `massstab` und `sperrgeld` führen einen Stichtag. § 13 führt das RIS in einer
+Fassung seit 1. Juli 1970; `verzicht` gibt für davor begründete Dienstverhältnisse (§ 30 Abs 1) `offen`, weil Abs 5 auf den
+Zeitpunkt der Begründung abstellt.
 
 ## Befunde
 
@@ -109,14 +109,18 @@ begründet wurden, `offen`.
 * **Materialkostenersatz ist kein Entgelt** (`material_kein_entgelt`): Er erhöht die monatliche Auszahlung, aber nicht die
   Entgeltsumme, an die etwa Urlaubszuschuss und Weihnachtsremuneration anknüpfen.
 * **Ohne schriftlichen Verzicht bleibt die Dienstwohnung** (`kein_verzicht_ohne_schrift`): Wohnt der Hausbesorger anderswo, ändert
-  das nichts, solange er nicht schriftlich verzichtet hat.
-* **Bei Tarif und Vereinbarung sagt § 12 nicht, was vorgeht** (`massstab_beides`): Das Modell gibt dafür einen eigenen Ausgang.
+  das nichts, solange er nicht schriftlich verzichtet hat (für ab dem 1. Juli 1970 begründete Verhältnisse).
+* **Eine Vereinbarung verdrängt Verordnung oder Tarif nicht nach unten** (`massstab_untergrenze`): Die Rechte aus §§ 7, 8 und 10
+  sind nach § 28 zwingend. Bei Zusatzdiensten sagt § 12 nicht, ob Vereinbarung oder Tarif vorgeht.
 
 ## Nicht modelliert
 
 * Die Beträge der Mindestlohntarife und Verordnungen (§ 7 Abs 4, § 8, § 10 Abs 2) und die Bewertungssätze der Sozialversicherung
   (§ 13 Abs 6): Eingaben. Ob ein Tarif wirksam geworden ist: Eingabe.
-* Das Verhältnis von Vereinbarung und Mindestlohntarif (§ 12, ArbVG; die §§ 7, 8 und 10 sind nach § 28 zwingend).
+* Bei Zusatzdiensten das Verhältnis von Vereinbarung und Mindestlohntarif (§ 12, ArbVG); ob eine günstigere Vereinbarung über
+  der Festsetzung gilt.
+* Die Abrechnung nach § 7 Abs 3: eine Grundpflicht („insbesondere“ nennt den Änderungsfall nur als Beispiel; RS0105947), ohne
+  Voraussetzung, daher keine Funktion.
 * § 11 in der Fassung bis 30. Juni 2011 (Vorschläge der gesetzlichen Interessenvertretung an den Landeshauptmann) und die Folge
   einer unterlassenen Anhörung.
 * Das Ruhen des Materialkostenersatzes bei Mutterschutz, Karenz und Freistellung (§ 14b): `HbG.Dienstverhinderung.entfaellt14b`.
@@ -125,7 +129,7 @@ begründet wurden, `offen`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 7 Abs 3, 5 und 6, 8, 10 bis 12, 13 Abs 2, 5 und 6, 29, 31 Abs 6 bis 8 HbG | `festsetzung_uebergang`, `massstab_beides`, `material_kein_entgelt`, `kein_verzicht_ohne_schrift`, `entgelt29_nie_weniger`
+-- Modultabelle: §§ 7 Abs 5 und 6, 8, 10 bis 12, 13 Abs 2, 5 und 6, 29, 31 Abs 6 bis 8 HbG | `festsetzung_uebergang`, `massstab_untergrenze`, `material_kein_entgelt`, `kein_verzicht_ohne_schrift`, `entgelt29_nie_weniger`
 
 namespace AustrianLawLean.HbG.Verguetung
 
@@ -143,7 +147,8 @@ inductive Festsetzung where
 /-- § 31 Abs 6 bis 8: Welche Festsetzung gilt am `stichtag` für einen Gegenstand (Entgelt nach § 7, Materialkostenersatz oder
     Sperrgeld)? `tarifWirksamAb`: Tag, an dem die Änderung des Mindestlohntarifs in Kraft tritt, die diesen Gegenstand regelt
     (`none`: noch keine). Vor dem 1. Juli 1970 `none`; ein Tarif, der vor dem 1. Jänner 2012 in Kraft treten soll, ist nach Abs 7
-    unzulässig, die Eingabe dann `none`. -/
+    unzulässig, die Eingabe dann `none`. Dass jede Verordnung je Gegenstand abgelöst wird, ist eine **Lesart** des § 31 Abs 8
+    („sowie“). -/
 def festsetzung (stichtag : Datum) (tarifWirksamAb : Option Datum) : Option Festsetzung :=
   if Datum.lt stichtag ⟨1970, 7, 1⟩ then none
   else match tarifWirksamAb with
@@ -180,41 +185,55 @@ inductive Gegenstand where
 inductive Massstab where
   | vereinbarung
   | mindestlohntarif
-  /-- Vereinbarung und Tarif liegen beide vor; § 12 sagt nicht, was vorgeht. -/
+  /-- Zusatzdienst mit Vereinbarung und Tarif; § 12 sagt nicht, was vorgeht. -/
   | vereinbarungUndTarif
-  /-- Verordnung des Landeshauptmanns, die nach § 31 Abs 8 noch gilt. -/
+  /-- Verordnung des Landeshauptmanns (bis zur Ablösung, § 31 Abs 8). -/
   | verordnungLandeshauptmann
+  /-- Die Verordnung bzw. der Tarif ist zwingende Untergrenze (§ 28); ob die vorliegende Vereinbarung darüber hinaus gilt, sagt
+      § 12 nicht. -/
+  | festsetzungAlsUntergrenze
   | ortsgebrauch
   deriving DecidableEq, Repr
 
-/-- § 12 Abs 1 und 2 (mit § 31 Abs 8): Maßstab für das Ausmaß der Entlohnung. `verordnungGilt`: Eine noch nicht abgelöste
-    Verordnung des Landeshauptmanns regelt den Gegenstand. Für das Entgelt, den Materialkostenersatz und das Sperrgeld gilt § 12
-    Abs 2 Satz 2 erst seit 1. Juli 2011 (davor `none`); für Zusatzdienste seit 1. Juli 1970. -/
+/-- § 12 Abs 1 und 2 (mit §§ 28 und 31 Abs 7 und 8): Maßstab für das Ausmaß der Entlohnung. `verordnungGilt`: Eine noch nicht
+    abgelöste Verordnung des Landeshauptmanns regelt den Gegenstand; `tarif`: ein wirksamer Mindestlohntarif regelt ihn. Für das
+    Entgelt, den Materialkostenersatz und das Sperrgeld: vor dem 1. Juli 2011 nur die Verordnung (sonst `none`, § 12 Abs 2 Satz 2
+    gilt noch nicht); ein Tarif vor 2012 oder neben der Verordnung ist eine unmögliche Eingabe (`none`, § 31 Abs 7 und 8). -/
 def massstab (stichtag : Datum) (g : Gegenstand) (vereinbarung tarif verordnungGilt : Bool) : Option Massstab :=
   if Datum.lt stichtag ⟨1970, 7, 1⟩ then none
-  else if g != .zusatzdienst && Datum.lt stichtag ⟨2011, 7, 1⟩ then none
-  else some <|
-    if vereinbarung && tarif then .vereinbarungUndTarif
-    else if vereinbarung then .vereinbarung
-    else if tarif then .mindestlohntarif
-    else if verordnungGilt && g != .zusatzdienst then .verordnungLandeshauptmann
-    else .ortsgebrauch
+  else if g == .zusatzdienst then
+    some (if vereinbarung && tarif then .vereinbarungUndTarif
+      else if vereinbarung then .vereinbarung
+      else if tarif then .mindestlohntarif
+      else .ortsgebrauch)
+  else if tarif && (verordnungGilt || Datum.lt stichtag ⟨2012, 1, 1⟩) then none
+  else if verordnungGilt then
+    some (if vereinbarung then .festsetzungAlsUntergrenze else .verordnungLandeshauptmann)
+  else if Datum.lt stichtag ⟨2011, 7, 1⟩ then none
+  else some (if tarif then (if vereinbarung then .festsetzungAlsUntergrenze else .mindestlohntarif)
+    else if vereinbarung then .vereinbarung else .ortsgebrauch)
 
 set_option maxRecDepth 20000 in
-/-- **Satz (beides):** Liegen Vereinbarung und Tarif vor, entscheidet § 12 nicht. -/
-theorem massstab_beides :
-    massstab ⟨2026, 12, 26⟩ .zusatzdienst true true false = some .vereinbarungUndTarif ∧
-    massstab ⟨2026, 12, 26⟩ .entgelt7 true true true = some .vereinbarungUndTarif := by decide
+/-- **Satz (Untergrenze):** Eine Vereinbarung neben Verordnung oder Tarif lässt die Festsetzung als Untergrenze stehen; bei
+    Zusatzdiensten entscheidet § 12 nicht. -/
+theorem massstab_untergrenze :
+    massstab ⟨2026, 12, 26⟩ .entgelt7 true false true = some .festsetzungAlsUntergrenze ∧
+    massstab ⟨2026, 12, 26⟩ .sperrgeld10 true true false = some .festsetzungAlsUntergrenze ∧
+    massstab ⟨2026, 12, 26⟩ .zusatzdienst true true false = some .vereinbarungUndTarif := by decide
 
 set_option maxRecDepth 20000 in
 /-- **Beispiele (§ 12):** Ohne alles gilt der Ortsgebrauch; eine noch geltende Verordnung geht ihm beim Entgelt vor, für
-    Zusatzdienste nicht; vor dem 1. Juli 2011 ordnet § 12 für das Entgelt nichts an, für Zusatzdienste schon. -/
+    Zusatzdienste nicht; vor dem 1. Juli 2011 ohne Verordnung nichts für das Entgelt; ein Tarif vor 2012 ist unmöglich. -/
 theorem massstab_beispiele :
     massstab ⟨2026, 12, 26⟩ .zusatzdienst false false false = some .ortsgebrauch ∧
     massstab ⟨2026, 12, 26⟩ .sperrgeld10 false false true = some .verordnungLandeshauptmann ∧
     massstab ⟨2026, 12, 26⟩ .zusatzdienst false false true = some .ortsgebrauch ∧
     massstab ⟨2011, 6, 30⟩ .entgelt7 false false false = none ∧
+    massstab ⟨2011, 6, 30⟩ .entgelt7 false false true = some .verordnungLandeshauptmann ∧
     massstab ⟨2011, 7, 1⟩ .entgelt7 false false false = some .ortsgebrauch ∧
+    massstab ⟨2011, 12, 31⟩ .entgelt7 false true false = none ∧
+    massstab ⟨2012, 1, 1⟩ .entgelt7 false true false = some .mindestlohntarif ∧
+    massstab ⟨2013, 1, 1⟩ .entgelt7 false true true = none ∧
     massstab ⟨2011, 6, 30⟩ .zusatzdienst false false false = some .ortsgebrauch ∧
     massstab ⟨2026, 12, 26⟩ .materialkostenersatz8 true false false = some .vereinbarung := by decide
 
@@ -326,16 +345,6 @@ def materialkostenErfasst : LitZ1 → Bool
 theorem material_beispiele :
     materialkostenErfasst .a = true ∧ materialkostenErfasst .d = true ∧ materialkostenErfasst .e = false := by decide
 
-/-! ## Abrechnung (§ 7 Abs 3) -/
-
-/-- § 7 Abs 3: Ist eine Abrechnung auszuhändigen? Jedenfalls, wenn sich Brutto- oder Nettoentgelt ändern; sonst sagt
-    „insbesondere“ nichts Abschließendes (`offen`; siehe RS0105947). -/
-def abrechnungAushaendigen (entgeltGeaendert : Bool) : Wertung :=
-  if entgeltGeaendert then .ja else .offen
-
-/-- **Beispiele (§ 7 Abs 3):** Bei Änderung ja, sonst offen. -/
-theorem abrechnung_beispiele : abrechnungAushaendigen true = .ja ∧ abrechnungAushaendigen false = .offen := by decide
-
 /-! ## Sperrgeld (§ 10) -/
 
 /-- Ergebnis zum Sperrgeld nach § 10. -/
@@ -443,16 +452,16 @@ theorem instandhaltung_beispiele :
 
 /-- § 13 Abs 5: Ist der Verzicht auf die Dienstwohnung wirksam? `begruendet`: Tag der Begründung des Dienstverhältnisses;
     `entsprechendeWohnung`: in diesem Zeitpunkt stand eine der sonst zustehenden Dienstwohnung entsprechende Wohnung zur Verfügung
-    (Wertung); `schriftlich`: schriftlich erklärt. Vor dem 1. Jänner 1972 begründete Verhältnisse: `offen` (Wortlaut vor BGBl.
-    Nr. 314/1971 nicht belegt, auch zur Form). Danach ohne Schrift nie. -/
+    (Wertung); `schriftlich`: schriftlich erklärt. Vor dem 1. Juli 1970 begründete Verhältnisse: `offen` (§ 30 Abs 1 wendet das Gesetz
+    auf sie an, Abs 5 stellt aber auf den Zeitpunkt der Begründung ab). Danach ohne Schrift nie. -/
 def verzicht (begruendet : Datum) (entsprechendeWohnung : Wertung) (schriftlich : Bool) : Wertung :=
-  if Datum.lt begruendet ⟨1972, 1, 1⟩ then .offen
+  if Datum.lt begruendet ⟨1970, 7, 1⟩ then .offen
   else if !schriftlich then .nein
   else entsprechendeWohnung
 
-/-- **Satz (Schriftform):** Für ab 1972 begründete Verhältnisse gibt es ohne schriftliche Erklärung keinen wirksamen Verzicht,
+/-- **Satz (Schriftform):** Für ab dem 1. Juli 1970 begründete Verhältnisse gibt es ohne schriftliche Erklärung keinen wirksamen Verzicht,
     auch wenn der Hausbesorger eine passende Wohnung hat (§ 13 Abs 5; zur Folge für den Kündigungsschutz RS0063068). -/
-theorem kein_verzicht_ohne_schrift (d : Datum) (w : Wertung) (h : Datum.lt d ⟨1972, 1, 1⟩ = false) :
+theorem kein_verzicht_ohne_schrift (d : Datum) (w : Wertung) (h : Datum.lt d ⟨1970, 7, 1⟩ = false) :
     verzicht d w false = .nein := by
   unfold verzicht
   simp [h]
@@ -460,12 +469,12 @@ theorem kein_verzicht_ohne_schrift (d : Datum) (w : Wertung) (h : Datum.lt d ⟨
 example : verzicht ⟨1990, 4, 1⟩ .ja false = .nein := kein_verzicht_ohne_schrift _ _ (by decide)
 
 set_option maxRecDepth 20000 in
-/-- **Beispiele (§ 13 Abs 5):** Mit Schrift und passender Wohnung wirksam; ohne passende Wohnung nicht; vor 1972 offen. -/
+/-- **Beispiele (§ 13 Abs 5):** Mit Schrift und passender Wohnung wirksam; ohne passende Wohnung nicht; vor dem 1. Juli 1970
+    begründet offen. -/
 theorem verzicht_beispiele :
     verzicht ⟨1990, 4, 1⟩ .ja true = .ja ∧ verzicht ⟨1990, 4, 1⟩ .nein true = .nein ∧
-    verzicht ⟨1990, 4, 1⟩ .offen true = .offen ∧ verzicht ⟨1971, 12, 31⟩ .ja true = .offen ∧
-    verzicht ⟨1972, 1, 1⟩ .ja true = .ja ∧
-    verzicht ⟨1971, 12, 31⟩ .ja false = .offen := by decide
+    verzicht ⟨1990, 4, 1⟩ .offen true = .offen ∧ verzicht ⟨1970, 6, 30⟩ .ja true = .offen ∧
+    verzicht ⟨1970, 7, 1⟩ .ja true = .ja ∧ verzicht ⟨1970, 6, 30⟩ .ja false = .offen := by decide
 
 /-- Anspruch nach § 13 Abs 6. -/
 inductive Ersatzentgelt where
