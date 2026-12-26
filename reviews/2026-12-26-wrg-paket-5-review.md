@@ -264,3 +264,59 @@ Fristen: `wrg_fristgerecht` (ZR:117), `Eingriffe56.ersatzFrist58` und `Abwasser3
 | WV | `wrg_fassung97` | § 97 | Hilfsgröße |
 | WV | `wrg_schlichtungsanrufungFrist` | § 97 Abs 2 S 1 | stimmt |
 | WV | `wrg_rechtsschutz` | § 97 Abs 2 S 2, § 97 Abs 3 S 2 | stimmt |
+
+## Erledigung
+
+Stand 26. Dezember 2026. Jeder Fund wurde am Normtext nachgeprüft. Die Funktionen heißen seit K4-8 ohne Präfix `wrg_`; die Namen oben sind die alten.
+
+### K1
+
+* **K1-1** erledigt. Antwort beginnt mit „Nicht unbedingt“ und nennt die Folge des Schweigens (§ 111 Abs 4). Der Kopf von `Zwangsrechte60` weist darauf hin; gerechnet wird § 111 Abs 4 erst in Paket 6.
+* **K1-2** erledigt: Befund auf der Webseite und Modulkopf neu gefasst.
+* **K1-3** erledigt: dauernde Einrichtung nach lit g `offen`, Grund im Dokumentationskommentar.
+* **K1-4** erledigt: `anlagenEinzuloesen` verlangt jetzt das Begehren des Eigentümers.
+* **K1-5** erledigt: Streitgegenstand als Eingabe (Wahlbeschwerde, Ausscheidungsantrag der Körperschaft, sonstiger).
+* **K1-6** erledigt: `anrufungGenossenschaft` hat die Eingabe `zumutbareFristVerstrichen`; VwGH 2002/07/0098 und 2013/07/0253 wörtlich zitiert. Aus `anrufung` wurden zwei Funktionen (Genossenschaft, Verband).
+
+### K2
+
+* **K2-1** teilweise: `einfacheMehrheit` hat den Satzungsvorbehalt. Für `vorstandsbeschluss` trifft der Fund nicht zu, § 88e Abs 4 Satz 3 nennt keinen.
+* **K2-2** erledigt für § 77 Abs 5 und § 88c Abs 5 („wenigstens“: verlangt die Satzung mehr, `offen`). § 88b Abs 3 hat weder „wenigstens“ noch Vorbehalt; dort nur umbenannt (`zweckerweiterungMehrheitErreicht`) und mit Datum.
+* **K2-3** erledigt: `obmannwahlGenossenschaft` (Ausnahme nur Direktwahl) und `obmannwahlVerband`.
+* **K2-4** erledigt. **K2-5** erledigt (`offen`). **K2-6** erledigt (lit d `offen`). **K2-7** erledigt (`offen` für sonstige Verpflichtete bei dauernden oder nach § 72 gedeckten Eingriffen).
+* **K2-8** erledigt: Bedingungen „entbehrlich geworden“ und „im Bereich“ ergänzt.
+* **K2-9** erledigt: `offen` bzw. Name und Kommentar auf „nach dieser Bestimmung“ eingeschränkt; der landwirtschaftliche Betrieb ist Eingabe.
+* **K2-10** erledigt: Zwangsgenossenschaft ohne Sicherstellung jetzt `offen`, Kommentar angepasst.
+* **K2-11** erledigt: Einbeziehung, maßgebende Liegenschaft, Ausscheiden und Auflösung als Eingaben.
+* **K2-12** erledigt: fehlende Bedingungen ergänzt (drei Beteiligte, Satzung beim Verband, „keine Bedenken“, Eigentümer beim Nichtmitglied); die Abberufung liefert außer im Verneinungsfall `offen`.
+* **K2-13** erledigt: Spannung heißt jetzt „Wie wird die Duldung nach § 72 durchgesetzt?“ mit wörtlichen Zitaten beider Seiten.
+
+### K3
+
+* **K3-1** erledigt: unmögliche Eingaben liefern `offen` oder `none`.
+* **K3-2** erledigt: Stichtage in den genannten Funktionen; die Ersatzfrist nach § 72 Abs 2 rechnet jetzt wie § 58 über `Eingriffe56.ersatzFrist58` (Stichtag 1. 1. 2000, der Absatz steht schon in der Fassung von 2000).
+* **K3-3** erledigt: `kostenaufteilungDurchBehoerde`.
+* **K3-4** erledigt: `haftungNachEigentuemerwechsel`, in Frage und Befund zum Hauskauf genannt (§ 88g hat keinen entsprechenden Satz 3).
+* **K3-5** erledigt für § 68 (Beitrag Zug um Zug als Rechtsfolge). Die Frist nach § 62 Abs 1 wird weiter nicht gerechnet; das steht jetzt im Modulkopf.
+* **K3-6** erledigt: `Verunreinigung31.duldungDritterBeiMassnahmen` rechnet § 31 Abs 5 Satz 2 über `duldung72`. Kein veröffentlichtes Ergebnis geändert.
+
+### K4
+
+* **K4-1** keine Änderung nötig: „Nicht unbedingt“ ist eine zulässige klare Antwort.
+* **K4-2** erledigt. **K4-3** erledigt: zwei Fragen (jetzt sechs). **K4-4** erledigt. **K4-5** erledigt.
+* **K4-6** erledigt: die `@nicht-modelliert`-Zeile ist entfallen.
+* **K4-7** erledigt: RS0109023 ohne Absatznummer, RS0129005 mit dem Satz zur Entschädigung statt eigener Folgerung.
+* **K4-8** erledigt: Präfix bei Funktionen, Typen und Beispielwerten der fünf Module entfernt; Sätze behalten es.
+* **K4-9** erledigt: Stichworte in `site/suche.json`, ein Satz auf der Körperschaften-Seite.
+
+### Offen
+
+* § 111 Abs 4 und § 117 (Paket 6), Dauer der Frist nach § 62 Abs 1.
+* Die Fristfunktionen in `Grundlagen` sind nicht zusammengelegt (Prüfpunkt 2 und 6), andere WRG-Module mit Daten vor 2000 nicht geprüft.
+* Kein Gate, kein Vollbau, keine Linkprüfung der Webseite.
+
+### Mutation
+
+`tools/mutiere.py -j 1` über die geänderten und neuen Funktionen: 308 Mutanten, 279 gültig, 29 ungültig. Der Lauf hatte 7 Überlebende; drei sind durch zwei neue Testfälle getötet (Postaufgabe am Tag des Einlangens, Fristbeginn vor 2000).
+Vier bleiben, alle gleichwertig: in `vorarbeitenFrist` liefert die Kappung auf den Tag der Bekanntgabe bei Gleichheit denselben Tag; in `zaehlendeStimmen` ist der Zähler des Deckels immer 1; in `erwerberSchuldetPersoenlich`
+ist `beitragspflichtLaeuft` in seinen zwei Eingaben symmetrisch; in `zweckerweiterungMehrheitErreicht` zählt die Zahl der Anwesenden beim Umlaufbeschluss nicht.

@@ -231,7 +231,7 @@ Abgefragt am 26. Dezember 2026. Im VwGH nach §§ 87 und 88a (15 und 3 Treffer, 
 
 ## Befunde
 
-* **Befund in Alltagssprache (`wrg_verband_mehrere_gemeinden`):** Einen Wasserverband gibt es nur für Vorhaben, die mehrere Gemeinden betreffen.
+* **Befund in Alltagssprache (`wrg_verband_mehrere_gemeinden`):** Gebildet werden kann ein Wasserverband nur für Vorhaben, die mehrere Gemeinden betreffen.
 * **Befund in Alltagssprache (`wrg_verschwiegenheit_fuenf_jahre`):** Die Verschwiegenheit der Verbandsorgane gilt noch fünf Jahre nach dem Ausscheiden.
 
 ## Annahmen
@@ -243,8 +243,8 @@ Abgefragt am 26. Dezember 2026. Im VwGH nach §§ 87 und 88a (15 und 3 Treffer, 
 ## Nicht modelliert
 
 * @nicht-modelliert p87/abs1/satz2: Beschränkung oder Vereinigung von Zwecken ohne eigene Voraussetzung
-* @nicht-modelliert p87/abs1/satz3: zusätzliche Aufgaben; die Regel steht in `Wassergenossenschaft73.wrg_zusatzzweckZulaessig` (gleicher Wortlaut wie § 73 Abs 3)
-* @nicht-modelliert p87/abs1/satz4: wie Satz 3 (`Wassergenossenschaft73.wrg_zusatzzweckZulaessig`)
+* @nicht-modelliert p87/abs1/satz3: zusätzliche Aufgaben; die Regel steht in `Wassergenossenschaft73.zusatzzweckZulaessig` (gleicher Wortlaut wie § 73 Abs 3)
+* @nicht-modelliert p87/abs1/satz4: wie Satz 3 (`Wassergenossenschaft73.zusatzzweckZulaessig`)
 * @nicht-modelliert p87/abs2/satz1: Einleitung des Mitgliederkatalogs
 * @nicht-modelliert p87/abs3/satz2: Ausschluss eines Ausschlusses (Gebietskörperschaften aus anderem Titel)
 * @nicht-modelliert p87/abs7: Berechtigung zu einem angemessenen Beitrag, ohne weitere Voraussetzung
@@ -267,7 +267,7 @@ Abgefragt am 26. Dezember 2026. Im VwGH nach §§ 87 und 88a (15 und 3 Treffer, 
 * @nicht-modelliert p88c/abs3/litk: Satzungsinhaltskatalog
 * @nicht-modelliert p88c/abs4: Gestaltungsspielraum der Satzung
 * @nicht-modelliert p88c/abs5/satz3: Verweise auf Abs 2 und § 88b Abs 3
-* @nicht-modelliert p88c/abs6: angemessene Kostenaufteilung durch die Behörde (Wertung ohne Rechnung)
+* Die Kostenaufteilung nach § 88c Abs 6 rechnet `Wassergenossenschaft73.kostenaufteilungDurchBehoerde`.
 * @nicht-modelliert p88c/abs8/satz2: Hinweis auf sonstige Mängel
 * @nicht-modelliert p88d/abs1/satz1: Pflicht zum Voranschlag
 * @nicht-modelliert p88d/abs2/satz1: Umlegung nach Satzungsmaßstab
@@ -357,7 +357,7 @@ open AustrianLawLean.WRG.Wassergenossenschaft73
 
 /-- § 87 Abs 1 Satz 1: Kann für diese Maßnahmen ein Verband gebildet werden? Nur, wenn sie sich über mehrere Gemeinden erstrecken.
     @key p87/abs1/satz1 -/
-def wrg_verbandMoeglich (gemeinden : Nat) : Bool := decide (2 ≤ gemeinden)
+def verbandMoeglich (gemeinden : Nat) : Bool := decide (2 ≤ gemeinden)
 
 /-- Wer als Mitglied in Betracht kommt. -/
 inductive Rechtstraeger where
@@ -373,7 +373,7 @@ inductive Rechtstraeger where
     @key p87/abs2/litb
     @key p87/abs2/litc
     @key p87/abs3/satz1 -/
-def wrg_alsMitgliedInBetracht (r : Rechtstraeger) (nichtBlossGeringfuegig : Wertung) : Wertung :=
+def alsMitgliedInBetracht (r : Rechtstraeger) (nichtBlossGeringfuegig : Wertung) : Wertung :=
   match r with
   | .gebietskoerperschaft => .ja
   | .wassergenossenschaft => .ja
@@ -383,120 +383,122 @@ def wrg_alsMitgliedInBetracht (r : Rechtstraeger) (nichtBlossGeringfuegig : Wert
 
 /-- § 87 Abs 6: Ist auf Verlangen des Verbandes der Beitritt aufzuerlegen? `nutzenOderBeeintraechtigung`: wesentlicher Nutzen aus den Einrichtungen oder fühlbare Beeinträchtigung der Aufgaben durch zulässige wirtschaftliche Tätigkeit.
     @key p87/abs6 -/
-def wrg_beitrittspflichtAbs6 (verlangtDerVerband : Bool) (nutzenOderBeeintraechtigung oeffentlicheInteressenEntgegen : Wertung) : Wertung :=
+def beitrittspflichtAbs6 (verlangtDerVerband : Bool) (nutzenOderBeeintraechtigung oeffentlicheInteressenEntgegen : Wertung) : Wertung :=
   (Wertung.ofBool verlangtDerVerband).und (nutzenOderBeeintraechtigung.und oeffentlicheInteressenEntgegen.nicht)
 
 /-! ## Zwangsverband -/
 
 /-- § 88b Abs 2 Satz 1: Ist der Zweck für einen Zwangsverband vorgesehen? lit a, b, d und h des § 73 Abs 1. -/
-def wrg_zwangszweck88b : Zweck73 → Bool
+def zwangszweck88b : Zweck73 → Bool
   | .a => true
   | .b => true
   | .d => true
   | .h => true
   | _ => false
 
-/-- § 88b Abs 2: Ist die Bildung (oder die Umbildung) eines Zwangsverbandes zulässig? Zweck vorgesehen, im öffentlichen Interesse geboten, andere befriedigende Regelung in angemessener Frist nicht zu erwarten.
+/-- § 88b Abs 2 mit §§ 87 Abs 1 und 88 Abs 3: Ist die Bildung (oder die Umbildung) eines Zwangsverbandes zulässig? Zweck vorgesehen, mindestens drei Beteiligte, Maßnahmen über mehrere Gemeinden, im öffentlichen Interesse geboten,
+    andere befriedigende Regelung in angemessener Frist nicht zu erwarten.
     @key p88b/abs2/satz1
     @key p88b/abs2/satz2 -/
-def wrg_zwangsverbandZulaessig (zweck : Zweck73) (geboten andereRegelungZuErwarten : Wertung) : Wertung :=
-  (Wertung.ofBool (wrg_zwangszweck88b zweck)).und (geboten.und andereRegelungZuErwarten.nicht)
+def zwangsverbandZulaessig (zweck : Zweck73) (beteiligte gemeinden : Nat) (geboten andereRegelungZuErwarten : Wertung) : Wertung :=
+  (Wertung.ofBool (zwangszweck88b zweck && genugBeteiligte beteiligte && verbandMoeglich gemeinden)).und (geboten.und andereRegelungZuErwarten.nicht)
 
-/-- § 88b Abs 3: Zweckerweiterung über Abs 2 hinaus mit Zweidrittelmehrheit der Stimmen aller Mitglieder.
+/-- § 88b Abs 3: Ist für die Zweckerweiterung eines Zwangsverbandes die Mehrheit erreicht? Zweidrittel der Stimmen aller Mitglieder; die Bestimmung nennt keinen Satzungsvorbehalt. Vor dem 1. Jänner 2000 `offen`.
     @key p88b/abs3 -/
-def wrg_zweckerweiterungBeschlossen (dafuer alle : Nat) : Bool := wrg_aenderungBeschlossen .umlaufbeschluss dafuer 0 alle
+def zweckerweiterungMehrheitErreicht (datum : Datum) (dafuer alle : Nat) : Wertung := aenderungBeschlossen datum .umlaufbeschluss false dafuer 0 alle
 
 /-! ## Organe, Abrechnung, Bericht -/
 
 /-- § 78 Abs 1 Satz 3 und § 88d Abs 1 Satz 3: Höchster Abstand der Abrechnungen in Jahren: Genossenschaft jährlich, Verband mindestens zweijährlich.
     @key p78/abs1/satz3
     @key p88d/abs1/satz3 -/
-def wrg_abrechnungsabstand : Koerperschaft → Nat
+def abrechnungsabstand : Koerperschaft → Nat
   | .genossenschaft => 1
   | .verband => 2
 
 /-- § 88e Abs 1 Satz 3: Mitgliederzahl von Vorstand und Schlichtungsstelle ohne Satzungsregel.
     @key p88e/abs1/satz3 -/
-def wrg_organgroesse (satzung : Option Nat) : Nat := satzung.getD 3
+def organgroesse (satzung : Option Nat) : Nat := satzung.getD 3
 
-/-- § 88e Abs 4 Satz 3: Der Vorstand beschließt mit einfacher Mehrheit nach Köpfen.
+/-- § 88e Abs 4 Satz 3: Der Vorstand beschließt mit einfacher Mehrheit nach Köpfen (ohne Satzungsvorbehalt; der Vorbehalt des Abs 3 gilt für die Mitgliederversammlung).
     @key p88e/abs4/satz3 -/
-def wrg_vorstandsbeschluss (datum : Datum) (koepfeDafuer koepfeAbgegeben : Nat) : Wertung := wrg_einfacheMehrheit datum koepfeDafuer koepfeAbgegeben
+def vorstandsbeschluss (datum : Datum) (koepfeDafuer koepfeAbgegeben : Nat) : Wertung := einfacheMehrheit datum false koepfeDafuer koepfeAbgegeben
 
 /-- § 88e Abs 4 Satz 2: Ist die Einstufung der Mitglieder zu überprüfen? Längstens alle sechs Jahre.
     @key p88e/abs4/satz2 -/
-def wrg_einstufungUeberfaellig (letztePruefung heute : Datum) : Bool := Datum.lt (Datum.plusJahre letztePruefung 6) heute
+def einstufungUeberfaellig (letztePruefung heute : Datum) : Bool := Datum.lt (Datum.plusJahre letztePruefung 6) heute
 
-/-- § 88e Abs 6 Satz 2: Ist die Abberufung eines Mitglieds der Schlichtungsstelle zulässig? Vorzeitig nur mit Zustimmung der Behörde.
+/-- § 88e Abs 6 Satz 2: Ist die vorzeitige Abberufung eines Mitglieds der Schlichtungsstelle zulässig? Ohne Zustimmung der Behörde nicht; die Zustimmung ist notwendig, ob sie genügt, sagt der Satz nicht, ebenso nicht, was für eine
+    nicht vorzeitige Beendigung gilt.
     @key p88e/abs6/satz2 -/
-def wrg_abberufungZulaessig (vorzeitig zustimmungDerBehoerde : Bool) : Bool := !vorzeitig || zustimmungDerBehoerde
+def abberufungZulaessig (vorzeitig zustimmungDerBehoerde : Bool) : Wertung := if vorzeitig && !zustimmungDerBehoerde then .nein else .offen
 
 /-- § 89 Abs 2: Ist der Bericht an die Behörde überfällig? Höchstens fünf Jahre Abstand.
     @key p89/abs2 -/
-def wrg_berichtUeberfaellig (letzterBericht heute : Datum) : Bool := Datum.lt (Datum.plusJahre letzterBericht 5) heute
+def berichtUeberfaellig (letzterBericht heute : Datum) : Bool := Datum.lt (Datum.plusJahre letzterBericht 5) heute
 
 /-! ## Sanierungsplan und Mitgliederpflichten -/
 
-/-- § 92 Abs 3 Satz 2 und 5: Ist der Sanierungsplan zu genehmigen? Versagt wird er bei Widerspruch zu Gesetz, Satzungen oder öffentlichem Interesse.
+/-- § 92 Abs 3 Satz 2 und 5: Ist der Sanierungsplan zu genehmigen? Nur, wenn nach Überprüfung keine Bedenken entgegenstehen; versagt wird er bei Widerspruch zu Gesetz, Satzungen oder öffentlichem Interesse.
     @key p92/abs3/satz2
     @key p92/abs3/satz5 -/
-def wrg_sanierungsplanZuGenehmigen (widersprichtGesetz widersprichtSatzung widersprichtOeffentlichemInteresse : Wertung) : Wertung :=
-  (widersprichtGesetz.oder (widersprichtSatzung.oder widersprichtOeffentlichemInteresse)).nicht
+def sanierungsplanZuGenehmigen (bedenkenNachUeberpruefung widersprichtGesetz widersprichtSatzung widersprichtOeffentlichemInteresse : Wertung) : Wertung :=
+  (widersprichtGesetz.oder (widersprichtSatzung.oder widersprichtOeffentlichemInteresse)).nicht.und bedenkenNachUeberpruefung.nicht
 
 /-- § 92 Abs 5: Gilt die Erfüllung der Pflichten aus dem Plan als Erfüllung der Pflichten aus der Wasserberechtigung? Nur bei Sorgfalt (§ 31) und zumutbaren innerbetrieblichen Maßnahmen.
     @key p92/abs5 -/
-def wrg_erfuelltDurchSanierungsplan (planpflichtenErfuellt sorgfaltNach31 zumutbareMassnahmen : Wertung) : Wertung :=
+def erfuelltDurchSanierungsplan (planpflichtenErfuellt sorgfaltNach31 zumutbareMassnahmen : Wertung) : Wertung :=
   planpflichtenErfuellt.und (sorgfaltNach31.und zumutbareMassnahmen)
 
 /-- § 94 Abs 1: Darf der Verband Aufträge erteilen, Arbeiten übertragen oder Pflichten übernehmen? Nur soweit für eine wirtschaftliche Erfüllung erforderlich und zumutbar.
     @key p94/abs1/satz1
     @key p94/abs1/satz2 -/
-def wrg_auftragAnMitglied (erforderlich zumutbar : Wertung) : Wertung := erforderlich.und zumutbar
+def auftragAnMitglied (erforderlich zumutbar : Wertung) : Wertung := erforderlich.und zumutbar
 
 /-- § 94 Abs 4: Sind die Projektunterlagen rechtzeitig vorgelegt? Spätestens mit dem Antrag auf behördliche Bewilligung, wenn die Maßnahme die Aufgaben des Verbandes voraussichtlich fühlbar berührt.
     @key p94/abs4 -/
-def wrg_unterlagenRechtzeitig (beruehrtFuehlbar : Bool) (vorlage antragBewilligung : Datum) : Bool := !beruehrtFuehlbar || Datum.le vorlage antragBewilligung
+def unterlagenRechtzeitig (beruehrtFuehlbar : Bool) (vorlage antragBewilligung : Datum) : Bool := !beruehrtFuehlbar || Datum.le vorlage antragBewilligung
 
 /-- § 94 Abs 5: Hat der Verband Parteistellung? Satzungsgemäßer Zweck nach § 73 Abs 1 und das Verfahren kann ihn beeinträchtigen.
     @key p94/abs5/satz1
     @key p94/abs5/satz2 -/
-def wrg_verbandIstPartei (satzungsgemaesserZweck verfahrenKannZweckBeeintraechtigen : Bool) : Bool := satzungsgemaesserZweck && verfahrenKannZweckBeeintraechtigen
+def verbandIstPartei (satzungsgemaesserZweck verfahrenKannZweckBeeintraechtigen : Bool) : Bool := satzungsgemaesserZweck && verfahrenKannZweckBeeintraechtigen
 
 /-- § 95 Abs 2: Darf der Verband vorübergehend Notmaßnahmen in den Betrieben seiner Mitglieder anordnen?
     @key p95/abs2 -/
-def wrg_notmassnahmeErlaubt (unmittelbarDrohendeSchwereGefaehrdung : Bool) (nachteileVerhaeltnismaessig : Wertung) : Wertung :=
+def notmassnahmeErlaubt (unmittelbarDrohendeSchwereGefaehrdung : Bool) (nachteileVerhaeltnismaessig : Wertung) : Wertung :=
   (Wertung.ofBool unmittelbarDrohendeSchwereGefaehrdung).und nachteileVerhaeltnismaessig
 
 /-- § 95 Abs 3: Ist vorher eine Stellungnahme des Verbandes einzuholen? Nicht bei Gefahr im Verzug und nicht, wenn er selbst nach Abs 1 berufen ist.
     @key p95/abs3 -/
-def wrg_stellungnahmeEinzuholen (beruehrtVerbandszweck gefahrImVerzug selbstBerufen : Bool) : Bool := beruehrtVerbandszweck && !gefahrImVerzug && !selbstBerufen
+def stellungnahmeEinzuholen (beruehrtVerbandszweck gefahrImVerzug selbstBerufen : Bool) : Bool := beruehrtVerbandszweck && !gefahrImVerzug && !selbstBerufen
 
 /-- § 96 Abs 3 Satz 1: Ist ein Beschluss oder eine Verfügung zu beheben (samt Rückgängigmachen)?
     @key p96/abs3/satz1 -/
-def wrg_beschlussZuBeheben (gesetzOderSatzungswidrig offenkundigGegenOeffentlichesInteresse : Bool) : Bool :=
+def beschlussZuBeheben (gesetzOderSatzungswidrig offenkundigGegenOeffentlichesInteresse : Bool) : Bool :=
   gesetzOderSatzungswidrig || offenkundigGegenOeffentlichesInteresse
 
 /-- § 96 Abs 3 Satz 3: Darf die Behörde an Stelle des Verbandes handeln? Wenn er dem Auftrag nicht nachkommt.
     @key p96/abs3/satz3 -/
-def wrg_ersatzvornahmeVerband (auftragErteilt befolgt : Bool) : Bool := auftragErteilt && !befolgt
+def ersatzvornahmeVerband (auftragErteilt befolgt : Bool) : Bool := auftragErteilt && !befolgt
 
 /-! ## Verschwiegenheit und Rechtsschutz -/
 
 /-- § 97 Abs 1 Satz 1 und 2: Gilt die Verschwiegenheit noch? Während der Tätigkeit und fünf Jahre nach dem Ausscheiden.
     @key p97/abs1/satz1
     @key p97/abs1/satz2 -/
-def wrg_verschwiegenheitGilt (ausgeschieden : Option Datum) (heute : Datum) : Bool :=
+def verschwiegenheitGilt (ausgeschieden : Option Datum) (heute : Datum) : Bool :=
   match ausgeschieden with
   | none => true
   | some d => Datum.le heute (Datum.plusJahre d 5)
 
 /-- Ab diesem Tag gilt die gelesene Fassung des § 97. -/
-def wrg_fassung97 : Datum := ⟨2014, 1, 1⟩
+def fassung97 : Datum := ⟨2014, 1, 1⟩
 
 /-- § 97 Abs 2 Satz 1: Ist die Schlichtungsstelle rechtzeitig angerufen (zwei Wochen ab Kenntnis der Entscheidung)? Schriftlich.
     @key p97/abs2/satz1 -/
-def wrg_schlichtungsanrufungFrist (kenntnis eingelangt : Datum) (zurPost : Option Datum) : Wertung :=
-  if Datum.lt kenntnis wrg_fassung97 then .offen else wrg_fristgerecht kenntnis (Datum.plusTage kenntnis 14) eingelangt zurPost
+def schlichtungsanrufungFrist (kenntnis eingelangt : Datum) (zurPost : Option Datum) : Wertung :=
+  if Datum.lt kenntnis fassung97 then .offen else fristgerecht kenntnis (Datum.plusTage kenntnis 14) eingelangt zurPost
 
 /-- Weg gegen eine Entscheidung eines Verbandsorgans. -/
 inductive Rechtsschutz where
@@ -507,61 +509,62 @@ inductive Rechtsschutz where
 /-- § 97 Abs 2 und 3: Im übertragenen Wirkungsbereich (§§ 90 Abs 3, 95) unmittelbar Beschwerde an das Verwaltungsgericht; sonst erst die Schlichtungsstelle.
     @key p97/abs2/satz2
     @key p97/abs3/satz2 -/
-def wrg_rechtsschutz (uebertragenerWirkungsbereich : Bool) : Rechtsschutz :=
+def rechtsschutz (uebertragenerWirkungsbereich : Bool) : Rechtsschutz :=
   if uebertragenerWirkungsbereich then .verwaltungsgericht else .schlichtungsstelleDannVerwaltungsgericht
 
 /-! ## Sätze -/
 
 /-- Mehrere Gemeinden, Mitgliederkreis, Beitrittspflicht und Zwangszwecke. -/
 theorem wrg_verband_mehrere_gemeinden :
-    wrg_verbandMoeglich 1 = false ∧ wrg_verbandMoeglich 2 = true ∧
-    wrg_alsMitgliedInBetracht .gebietskoerperschaft .nein = .ja ∧ wrg_alsMitgliedInBetracht .wassergenossenschaft .nein = .ja ∧
-    wrg_alsMitgliedInBetracht .verkehrswegErhalter .nein = .ja ∧ wrg_alsMitgliedInBetracht .gewaesserNutzer .nein = .nein ∧ wrg_alsMitgliedInBetracht .gewaesserNutzer .ja = .ja ∧
-    wrg_alsMitgliedInBetracht .andere .ja = .offen ∧
-    wrg_beitrittspflichtAbs6 true .ja .nein = .ja ∧ wrg_beitrittspflichtAbs6 false .ja .nein = .nein ∧ wrg_beitrittspflichtAbs6 true .nein .nein = .nein ∧
-    wrg_beitrittspflichtAbs6 true .ja .ja = .nein ∧
-    wrg_zwangszweck88b .a = true ∧ wrg_zwangszweck88b .b = true ∧ wrg_zwangszweck88b .d = true ∧ wrg_zwangszweck88b .h = true ∧ wrg_zwangszweck88b .c = false ∧
-    wrg_zwangsverbandZulaessig .d .ja .nein = .ja ∧ wrg_zwangsverbandZulaessig .c .ja .nein = .nein ∧ wrg_zwangsverbandZulaessig .d .nein .nein = .nein ∧
-    wrg_zwangsverbandZulaessig .d .ja .ja = .nein ∧
-    wrg_zweckerweiterungBeschlossen 20 30 = true ∧ wrg_zweckerweiterungBeschlossen 19 30 = false := by decide
+    verbandMoeglich 1 = false ∧ verbandMoeglich 2 = true ∧
+    alsMitgliedInBetracht .gebietskoerperschaft .nein = .ja ∧ alsMitgliedInBetracht .wassergenossenschaft .nein = .ja ∧
+    alsMitgliedInBetracht .verkehrswegErhalter .nein = .ja ∧ alsMitgliedInBetracht .gewaesserNutzer .nein = .nein ∧ alsMitgliedInBetracht .gewaesserNutzer .ja = .ja ∧
+    alsMitgliedInBetracht .andere .ja = .offen ∧
+    beitrittspflichtAbs6 true .ja .nein = .ja ∧ beitrittspflichtAbs6 false .ja .nein = .nein ∧ beitrittspflichtAbs6 true .nein .nein = .nein ∧
+    beitrittspflichtAbs6 true .ja .ja = .nein ∧
+    zwangszweck88b .a = true ∧ zwangszweck88b .b = true ∧ zwangszweck88b .d = true ∧ zwangszweck88b .h = true ∧ zwangszweck88b .c = false ∧
+    zwangsverbandZulaessig .d 3 2 .ja .nein = .ja ∧ zwangsverbandZulaessig .c 3 2 .ja .nein = .nein ∧ zwangsverbandZulaessig .d 2 2 .ja .nein = .nein ∧
+    zwangsverbandZulaessig .d 3 1 .ja .nein = .nein ∧ zwangsverbandZulaessig .d 3 2 .nein .nein = .nein ∧ zwangsverbandZulaessig .d 3 2 .ja .ja = .nein ∧
+    zweckerweiterungMehrheitErreicht ⟨2026, 1, 1⟩ 20 30 = .ja ∧ zweckerweiterungMehrheitErreicht ⟨2026, 1, 1⟩ 19 30 = .nein ∧
+    zweckerweiterungMehrheitErreicht ⟨1999, 12, 31⟩ 20 30 = .offen := by decide
 
 /-- Abrechnung, Organe, Fristen nach Jahren. -/
 theorem wrg_organe_und_berichte :
-    wrg_abrechnungsabstand .genossenschaft = 1 ∧ wrg_abrechnungsabstand .verband = 2 ∧ wrg_organgroesse none = 3 ∧ wrg_organgroesse (some 5) = 5 ∧
-    wrg_vorstandsbeschluss ⟨2026, 1, 1⟩ 2 3 = .ja ∧ wrg_vorstandsbeschluss ⟨2026, 1, 1⟩ 1 2 = .nein ∧
-    wrg_einstufungUeberfaellig ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ = false ∧ wrg_einstufungUeberfaellig ⟨2020, 1, 1⟩ ⟨2026, 1, 2⟩ = true ∧
-    wrg_berichtUeberfaellig ⟨2021, 1, 1⟩ ⟨2026, 1, 1⟩ = false ∧ wrg_berichtUeberfaellig ⟨2021, 1, 1⟩ ⟨2026, 1, 2⟩ = true ∧
-    wrg_abberufungZulaessig true false = false ∧ wrg_abberufungZulaessig true true = true ∧ wrg_abberufungZulaessig false false = true := by decide
+    abrechnungsabstand .genossenschaft = 1 ∧ abrechnungsabstand .verband = 2 ∧ organgroesse none = 3 ∧ organgroesse (some 5) = 5 ∧
+    vorstandsbeschluss ⟨2026, 1, 1⟩ 2 3 = .ja ∧ vorstandsbeschluss ⟨2026, 1, 1⟩ 1 2 = .nein ∧
+    einstufungUeberfaellig ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ = false ∧ einstufungUeberfaellig ⟨2020, 1, 1⟩ ⟨2026, 1, 2⟩ = true ∧
+    berichtUeberfaellig ⟨2021, 1, 1⟩ ⟨2026, 1, 1⟩ = false ∧ berichtUeberfaellig ⟨2021, 1, 1⟩ ⟨2026, 1, 2⟩ = true ∧
+    abberufungZulaessig true false = .nein ∧ abberufungZulaessig true true = .offen ∧ abberufungZulaessig false false = .offen := by decide
 
 /-- Sanierungsplan, Aufträge, Parteistellung, Notmaßnahmen und Aufsicht. -/
 theorem wrg_sanierung_und_aufsicht :
-    wrg_sanierungsplanZuGenehmigen .nein .nein .nein = .ja ∧ wrg_sanierungsplanZuGenehmigen .ja .nein .nein = .nein ∧ wrg_sanierungsplanZuGenehmigen .nein .ja .nein = .nein ∧
-    wrg_sanierungsplanZuGenehmigen .nein .nein .ja = .nein ∧
-    wrg_erfuelltDurchSanierungsplan .ja .ja .ja = .ja ∧ wrg_erfuelltDurchSanierungsplan .nein .ja .ja = .nein ∧ wrg_erfuelltDurchSanierungsplan .ja .nein .ja = .nein ∧
-    wrg_erfuelltDurchSanierungsplan .ja .ja .nein = .nein ∧
-    wrg_auftragAnMitglied .ja .ja = .ja ∧ wrg_auftragAnMitglied .nein .ja = .nein ∧ wrg_auftragAnMitglied .ja .nein = .nein ∧
-    wrg_unterlagenRechtzeitig true ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = true ∧ wrg_unterlagenRechtzeitig true ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = false ∧
-    wrg_unterlagenRechtzeitig false ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = true ∧
-    wrg_verbandIstPartei true true = true ∧ wrg_verbandIstPartei false true = false ∧ wrg_verbandIstPartei true false = false ∧
-    wrg_notmassnahmeErlaubt true .ja = .ja ∧ wrg_notmassnahmeErlaubt false .ja = .nein ∧ wrg_notmassnahmeErlaubt true .nein = .nein ∧
-    wrg_stellungnahmeEinzuholen true false false = true ∧ wrg_stellungnahmeEinzuholen true true false = false ∧ wrg_stellungnahmeEinzuholen true false true = false ∧
-    wrg_stellungnahmeEinzuholen false false false = false ∧
-    wrg_beschlussZuBeheben false false = false ∧ wrg_beschlussZuBeheben true false = true ∧ wrg_beschlussZuBeheben false true = true ∧
-    wrg_ersatzvornahmeVerband true false = true ∧ wrg_ersatzvornahmeVerband true true = false ∧ wrg_ersatzvornahmeVerband false false = false := by decide
+    sanierungsplanZuGenehmigen .nein .nein .nein .nein = .ja ∧ sanierungsplanZuGenehmigen .nein .ja .nein .nein = .nein ∧ sanierungsplanZuGenehmigen .nein .nein .ja .nein = .nein ∧
+    sanierungsplanZuGenehmigen .nein .nein .nein .ja = .nein ∧ sanierungsplanZuGenehmigen .ja .nein .nein .nein = .nein ∧ sanierungsplanZuGenehmigen .offen .nein .nein .nein = .offen ∧
+    erfuelltDurchSanierungsplan .ja .ja .ja = .ja ∧ erfuelltDurchSanierungsplan .nein .ja .ja = .nein ∧ erfuelltDurchSanierungsplan .ja .nein .ja = .nein ∧
+    erfuelltDurchSanierungsplan .ja .ja .nein = .nein ∧
+    auftragAnMitglied .ja .ja = .ja ∧ auftragAnMitglied .nein .ja = .nein ∧ auftragAnMitglied .ja .nein = .nein ∧
+    unterlagenRechtzeitig true ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = true ∧ unterlagenRechtzeitig true ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = false ∧
+    unterlagenRechtzeitig false ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = true ∧
+    verbandIstPartei true true = true ∧ verbandIstPartei false true = false ∧ verbandIstPartei true false = false ∧
+    notmassnahmeErlaubt true .ja = .ja ∧ notmassnahmeErlaubt false .ja = .nein ∧ notmassnahmeErlaubt true .nein = .nein ∧
+    stellungnahmeEinzuholen true false false = true ∧ stellungnahmeEinzuholen true true false = false ∧ stellungnahmeEinzuholen true false true = false ∧
+    stellungnahmeEinzuholen false false false = false ∧
+    beschlussZuBeheben false false = false ∧ beschlussZuBeheben true false = true ∧ beschlussZuBeheben false true = true ∧
+    ersatzvornahmeVerband true false = true ∧ ersatzvornahmeVerband true true = false ∧ ersatzvornahmeVerband false false = false := by decide
 
 /-- Die Verschwiegenheit endet fünf Jahre nach dem Ausscheiden. -/
 theorem wrg_verschwiegenheit_fuenf_jahre :
-    wrg_verschwiegenheitGilt none ⟨2040, 1, 1⟩ = true ∧ wrg_verschwiegenheitGilt (some ⟨2021, 6, 1⟩) ⟨2026, 6, 1⟩ = true ∧
-    wrg_verschwiegenheitGilt (some ⟨2021, 6, 1⟩) ⟨2026, 6, 2⟩ = false := by decide
+    verschwiegenheitGilt none ⟨2040, 1, 1⟩ = true ∧ verschwiegenheitGilt (some ⟨2021, 6, 1⟩) ⟨2026, 6, 1⟩ = true ∧
+    verschwiegenheitGilt (some ⟨2021, 6, 1⟩) ⟨2026, 6, 2⟩ = false := by decide
 
 /-- Rechtsschutz und Frist der Anrufung. -/
 theorem wrg_rechtsschutz_verband :
-    wrg_rechtsschutz false = .schlichtungsstelleDannVerwaltungsgericht ∧ wrg_rechtsschutz true = .verwaltungsgericht ∧
-    wrg_schlichtungsanrufungFrist ⟨2026, 9, 1⟩ ⟨2026, 9, 15⟩ none = .ja ∧ wrg_schlichtungsanrufungFrist ⟨2026, 9, 1⟩ ⟨2026, 9, 16⟩ none = .nein ∧
-    wrg_schlichtungsanrufungFrist ⟨1999, 9, 1⟩ ⟨1999, 9, 2⟩ none = .offen := by decide
+    rechtsschutz false = .schlichtungsstelleDannVerwaltungsgericht ∧ rechtsschutz true = .verwaltungsgericht ∧
+    schlichtungsanrufungFrist ⟨2026, 9, 1⟩ ⟨2026, 9, 15⟩ none = .ja ∧ schlichtungsanrufungFrist ⟨2026, 9, 1⟩ ⟨2026, 9, 16⟩ none = .nein ∧
+    schlichtungsanrufungFrist ⟨1999, 9, 1⟩ ⟨1999, 9, 2⟩ none = .offen := by decide
 
 /-- Am ersten Tag der gelesenen Fassung wird die Frist gerechnet. -/
-theorem wrg_schlichtungsfrist_fassungstag : wrg_schlichtungsanrufungFrist ⟨2014, 1, 1⟩ ⟨2014, 1, 10⟩ none = .ja ∧
-    wrg_schlichtungsanrufungFrist ⟨2013, 12, 31⟩ ⟨2014, 1, 10⟩ none = .offen := by decide
+theorem wrg_schlichtungsfrist_fassungstag : schlichtungsanrufungFrist ⟨2014, 1, 1⟩ ⟨2014, 1, 10⟩ none = .ja ∧
+    schlichtungsanrufungFrist ⟨2013, 12, 31⟩ ⟨2014, 1, 10⟩ none = .offen := by decide
 
 end AustrianLawLean.WRG.Wasserverband87
