@@ -112,7 +112,8 @@ def widerrufBestaetigung (nachtraeglicherUmstand haetteAusgeschlossen : Wertung)
 /-- § 57a Abs 10: Der Ausübungsberechtigte muss die Bestellung widerrufen, wenn der Aufseher seinen Aufgaben wiederholt nicht
     nachkommt; er kann sie auch sonst widerrufen (kein Grund nötig).
     @key p57a/abs10 -/
-def widerrufPflicht (wiederholtNichtNachgekommen : Wertung) : Wertung := wiederholtNichtNachgekommen
+def widerrufPflicht (tag : Datum) (wiederholtNichtNachgekommen : Wertung) : Option Wertung :=
+  if Datum.lt tag stand57a then none else some wiederholtNichtNachgekommen
 
 /-! ## Befugnisse (§ 58 Abs 2) -/
 
@@ -221,15 +222,16 @@ def beteiligt (tag : Datum) (anerkanntFuerWien geschuetzteArt : Bool) (v : Verfa
     an einem freien Tag verschoben (§ 33 Abs 2 AVG).
     @key p61/abs6/satz3 -/
 def teilnahmeRechtzeitig (kundmachung tag : Datum) : Option Bool :=
-  if Datum.lt kundmachung stand61 then none
+  if Datum.lt kundmachung stand61 || tag.jahr < 2000 then none
   else some (decide (tag.toTag ≤ (fristendeAvg33 (kundmachung.plusTage 14)).toTag))
 
 /-- § 61 Abs 8 Satz 2: Hat die Organisation eine Teilnahmeerklärung abgegeben, so sind erstmals in der Beschwerde vorgebrachte
     Einwendungen nur dann unzulässig, wenn das erstmalige Vorbringen missbräuchlich oder unredlich ist. Ohne Erklärung sagt
     der Satz nichts (`none`).
     @key p61/abs8/satz2 -/
-def neueEinwendungZulaessig (teilnahmeErklaert : Bool) (missbraeuchlich unredlich : Wertung) : Option Wertung :=
-  if teilnahmeErklaert then some (nicht (oder missbraeuchlich unredlich)) else none
+def neueEinwendungZulaessig (tag : Datum) (teilnahmeErklaert : Bool) (missbraeuchlich unredlich : Wertung) :
+    Option Wertung :=
+  if !Datum.lt tag stand61 && teilnahmeErklaert then some (nicht (oder missbraeuchlich unredlich)) else none
 
 /-- § 61 Abs 9 Satz 2: Der Tag, ab dem der Bescheid als zugestellt gilt, ist der Tag der Kundmachung auf der Plattform.
     @key p61/abs9/satz2 -/
@@ -284,12 +286,13 @@ example : bestaetigung ⟨2026, 5, 1⟩ true AustrianLawLean.WrFischG.Aufsicht.m
     erlischt ⟨2026, 5, 1⟩ true (AustrianLawLean.StGB.Amtsverlust.muster 12 0) nein = some nein ∧
     erlischt ⟨2026, 5, 1⟩ false (AustrianLawLean.StGB.Amtsverlust.muster 13 0) nein = some nein := by decide
 
-example : widerrufBestaetigung ja ja = ja ∧ widerrufBestaetigung ja nein = nein ∧ widerrufPflicht offen = offen ∧
+example : widerrufBestaetigung ja ja = ja ∧ widerrufBestaetigung ja nein = nein ∧ widerrufPflicht ⟨2026, 5, 1⟩ offen = some offen ∧
+    widerrufPflicht ⟨2013, 12, 31⟩ ja = none ∧
     beteiligt ⟨2026, 5, 1⟩ true true .ausnahme49a = some true ∧ beteiligt ⟨2026, 5, 1⟩ true true .anderes = some false ∧
     beteiligt ⟨2026, 5, 1⟩ false true .ausnahme47 = some false ∧ beteiligt ⟨2026, 5, 1⟩ true false .aussetzen53 = some false ∧
-    beteiligt ⟨2025, 2, 12⟩ true true .ausnahme47 = none ∧ neueEinwendungZulaessig true nein nein = some ja ∧
-    neueEinwendungZulaessig true ja nein = some nein ∧ neueEinwendungZulaessig true offen nein = some offen ∧
-    neueEinwendungZulaessig false nein nein = none ∧ zugestelltAm ⟨2026, 5, 4⟩ = some ⟨2026, 5, 4⟩ := by decide
+    beteiligt ⟨2025, 2, 12⟩ true true .ausnahme47 = none ∧ neueEinwendungZulaessig ⟨2026, 5, 1⟩ true nein nein = some ja ∧
+    neueEinwendungZulaessig ⟨2026, 5, 1⟩ true ja nein = some nein ∧ neueEinwendungZulaessig ⟨2026, 5, 1⟩ true offen nein = some offen ∧
+    neueEinwendungZulaessig ⟨2026, 5, 1⟩ false nein nein = none ∧ zugestelltAm ⟨2026, 5, 4⟩ = some ⟨2026, 5, 4⟩ := by decide
 
 -- Kundmachung Freitag, 1. Mai 2026: 14 Tage später ist Freitag, 15. Mai. Kundmachung Samstag, 2. Mai: der 16. Mai ist ein Samstag.
 example : teilnahmeRechtzeitig ⟨2026, 5, 1⟩ ⟨2026, 5, 15⟩ = some true ∧ teilnahmeRechtzeitig ⟨2026, 5, 1⟩ ⟨2026, 5, 16⟩ = some false ∧

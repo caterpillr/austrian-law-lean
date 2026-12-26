@@ -115,7 +115,8 @@ def zugangsrecht (tag : Datum) (z : Zugang) : Option Wertung :=
 
 /-- § 39 Abs 1 Satz 2: Für einen trotz allem zugefügten Schaden ist Entschädigung zu leisten, gleich ob mit Vorsicht.
     @key p39/abs1/satz2 -/
-def entschaedigung (schaden : Bool) : Bool := schaden
+def entschaedigung (tag : Datum) (schaden : Bool) : Option Bool :=
+  if Datum.lt tag stand then none else some schaden
 
 /-- § 39 Abs 2: Befestigen von Fanggeräten und Aufstellen von Verbotstafeln auf fremden Grundstücken, sinngemäß wie Abs 1.
     Die eingefriedeten Grundstücke des Abs 3 sind ausgenommen (Abs 3 nennt Abs 2 mit).
@@ -169,7 +170,8 @@ example : zugangsrecht ⟨2026, 5, 1⟩ muster = some ja ∧ zugangsrecht ⟨202
     zugangsrecht ⟨2013, 5, 1⟩ muster = none := by
   decide
 
-example : entschaedigung true = true ∧ entschaedigung false = false ∧ befestigen ⟨2026, 5, 1⟩ ja false = some ja ∧
+example : entschaedigung ⟨2026, 5, 1⟩ true = some true ∧ entschaedigung ⟨2026, 5, 1⟩ false = some false ∧
+    entschaedigung ⟨2013, 12, 31⟩ true = none ∧ befestigen ⟨2026, 5, 1⟩ ja false = some ja ∧
     befestigen ⟨2026, 5, 1⟩ ja true = some nein ∧ fischenImUeberschwemmten ⟨2026, 5, 1⟩ true true true = some true ∧
     fischenImUeberschwemmten ⟨2026, 5, 1⟩ true false true = some false ∧
     eigentuemerAneignung ⟨2026, 5, 1⟩ true true = some true ∧ eigentuemerAneignung ⟨2026, 5, 1⟩ false true = some false ∧

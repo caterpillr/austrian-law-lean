@@ -78,7 +78,7 @@ def zuzulassen (tag : Datum) (beitragErlegt ausgewiesen : Bool) : Option Bool :=
     bezifferten Tag; dieser Tag ist offen.
     @key p28b/abs1/satz2 -/
 def wiederantritt (nichtBestanden tag : Datum) : Option Wertung :=
-  if Datum.lt nichtBestanden stand28b then none else
+  if Datum.lt nichtBestanden stand28b || tag.jahr < 2000 then none else
     let g := (nichtBestanden.plusMonate 2).toTag
     some (if tag.toTag < g then nein else if tag.toTag = g then offen else ja)
 
