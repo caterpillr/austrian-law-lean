@@ -406,7 +406,10 @@ inductive Tagesstatus where
   | karenzVKG (kind : Datum) (vorherTage : Nat)
   /-- Präsenzdienst (OGH 10 ObS 38/19i: nicht gleichgestellt). -/
   | praesenzdienst
-  /-- Sonst ohne Erwerbstätigkeit. -/
+  /-- Sonst ohne Erwerbstätigkeit. § 2 Abs 1 Z 5 verlangt eine „tatsächlich ausgeübte“ Erwerbstätigkeit und sagt nicht, ob
+      Urlaub oder Krankenstand in einem aufrechten Dienstverhältnis dazu zählen. Das Modell prüft das nicht: Die Einordnung
+      jedes Tages trifft, wer die Liste bildet. (Die Ausnahme des § 2 Abs 4 für die Entgeltfortzahlung betrifft nur die
+      Familienzeit selbst.) -/
   | ohne
   deriving Repr, DecidableEq
 

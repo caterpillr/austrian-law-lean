@@ -63,6 +63,12 @@ Abgefragt am 25. Dezember 2026 (Rechtssätze im RIS): VwGH und OGH zu ZDG §§ 2
   Dienststelle; dasselbe sagt § 27 Abs 3 ZDG.
 * **VwGH 26. 1. 1993, 91/11/0168** (ECLI:AT:VWGH:1993:1991110168.X01): Bei § 31 Abs 1 Z 4 kommt es auf die Wohnung vor Antritt des
   Zivildienstes an; eine weitere Wohnung ändert daran nichts. Die Strecke ist daher im Modell keine Eingabe der Fahrtenzahl.
+* **VwGH 26. 11. 2025, Ra 2025/12/0083** (ECLI:AT:VWGH:2025:RA2025120083.L02, zu § 13a GehG, **Analogie** für den Ersatz nach
+  § 32 Abs 5 mit § 55 HGG 2001): »Demnach ist die Gutgläubigkeit beim Empfang von Übergenüssen schon dann nicht anzunehmen, wenn
+  der Leistungsempfänger - nicht nach seinem subjektiven Wissen, sondern objektiv beurteilt - bei Anwendung eines
+  durchschnittlichen Maßes an Sorgfalt an der Rechtmäßigkeit der ihm ausbezahlten Leistungen auch nur hätte Zweifel haben müssen.«
+  Nach demselben Rechtssatz ist ein Irrtum bei der Auslegung einer Norm nur dann erkennbar, wenn die Anwendung offensichtlich
+  falsch ist oder andere Umstände darauf hinweisen.
 * **VwGH 7. 10. 1997, 96/11/0136** (ECLI:AT:VWGH:1997:1996110136.X02, zu § 32 Abs 5 mit § 50 HGG 1992): Der gute Glaube ist auch beim
   Ersatz nach § 32 Abs 5 zu prüfen; der heutige § 55 Abs 1 HGG 2001 nimmt Beträge in gutem Glauben selbst aus.
 
@@ -159,16 +165,21 @@ def pauschalverguetung (d : Dienst) (am : Datum) : Option Nat :=
     | .einsatz8a => t.zuschlag8a
     | .einsatz21 => t.zuschlag21
 
-/-- § 25a Abs 3 im Antrittsmonat: Tage (in Dreißigsteln), für die Anspruch besteht. Antritt bis zum 5.: voller Monat (30). Sonst die
-    Kalendertage ab dem Antritt bis Monatsende, je ein Dreißigstel.
-    @key 10005603/p25a/abs3 -/
-def dreissigstelAntritt (antrittsTag monatsLaenge : Nat) : Nat :=
-  if antrittsTag ≤ 5 then 30 else monatsLaenge - antrittsTag + 1
+/-- Gibt es einen Kalendermonat mit dieser Länge und darin diesen Tag? -/
+def tagImMonatGueltig (tag monatsLaenge : Nat) : Bool :=
+  decide (28 ≤ monatsLaenge ∧ monatsLaenge ≤ 31 ∧ 1 ≤ tag ∧ tag ≤ monatsLaenge)
 
-/-- § 25a Abs 3 im Austrittsmonat: bis zum letzten Tag des Monats der volle Monat, sonst je Kalendertag ein Dreißigstel.
+/-- § 25a Abs 3 im Antrittsmonat: Tage (in Dreißigsteln), für die Anspruch besteht. Antritt bis zum 5.: voller Monat (30). Sonst die
+    Kalendertage ab dem Antritt bis Monatsende, je ein Dreißigstel. `none`, wenn es den Tag in einem solchen Monat nicht gibt.
     @key 10005603/p25a/abs3 -/
-def dreissigstelEnde (endTag monatsLaenge : Nat) : Nat :=
-  if monatsLaenge ≤ endTag then 30 else endTag
+def dreissigstelAntritt (antrittsTag monatsLaenge : Nat) : Option Nat :=
+  if tagImMonatGueltig antrittsTag monatsLaenge then some (if antrittsTag ≤ 5 then 30 else monatsLaenge - antrittsTag + 1) else none
+
+/-- § 25a Abs 3 im Austrittsmonat: bis zum letzten Tag des Monats der volle Monat, sonst je Kalendertag ein Dreißigstel. `none`,
+    wenn es den Tag in einem solchen Monat nicht gibt.
+    @key 10005603/p25a/abs3 -/
+def dreissigstelEnde (endTag monatsLaenge : Nat) : Option Nat :=
+  if tagImMonatGueltig endTag monatsLaenge then some (if monatsLaenge ≤ endTag then 30 else endTag) else none
 
 /-- § 25a Abs 3: Betrag zu `dreissigstel` Dreißigsteln, ungerundet. -/
 def anteilsBetrag (monatsCent dreissigstel : Nat) : Rat := (monatsCent * dreissigstel : Nat) / 30
@@ -176,9 +187,11 @@ def anteilsBetrag (monatsCent dreissigstel : Nat) : Rat := (monatsCent * dreissi
 /-- § 54 Abs 3 HGG 2001 (über § 32 Abs 2 ZDG): der ausgezahlte Betrag, kaufmännisch auf ganze Cent gerundet. -/
 def auszahlungsBetrag (monatsCent dreissigstel : Nat) : Nat := (2 * monatsCent * dreissigstel + 30) / 60
 
-/-- § 25 Abs 4: Tage, die in den Zivildienst nicht eingerechnet werden (§ 15), bringen keinen Anspruch.
+/-- § 25 Abs 4: Tage, die in den Zivildienst nicht eingerechnet werden (§ 15), bringen keinen Anspruch. `none`, wenn mehr Tage
+    nicht eingerechnet sein sollen, als geleistet wurden.
     @key 10005603/p25/abs4 -/
-def anspruchTage (tage nichtEingerechnet : Nat) : Nat := tage - nichtEingerechnet
+def anspruchTage (tage nichtEingerechnet : Nat) : Option Nat :=
+  if tage < nichtEingerechnet then none else some (tage - nichtEingerechnet)
 
 /-! ## § 27: Unterbringung -/
 
@@ -201,7 +214,8 @@ def unterbringungPflicht (am : Datum) (fahrzeitMinuten : Nat) (artErfordert : We
 
 /-- § 27 Abs 2: Bei höchstens zwei Stunden hat der Zivildienstleistende die eigene Wohnung zu benützen und erhält die Fahrtkostenvergütung
     nach § 31 Abs 1 Z 7. Erfordert die Art des Dienstes die Unterbringung (Abs 1 Z 2), sagt Abs 2 nichts dazu: `offen`.
-    @key 10005603/p27/abs2 -/
+    @key 10005603/p27/abs2
+    @key 10005603/p31/abs1/z7 -/
 def fahrtkostenZ7 (am : Datum) (fahrzeitMinuten : Nat) (artErfordert : Wertung) : Wertung :=
   if Datum.lt am seitUnterbringung2010 then .offen
   else if 120 < fahrzeitMinuten then .nein
@@ -244,11 +258,13 @@ def zivildienstgeld (am : Datum) (g : Gebiet) (gebietskoerperschaft : Bool) (beh
       | .offen => none
 
 /-- § 28 Abs 5: Der volle Monat bringt den Monatsbetrag; bei Bruchteilen eines Monats für jeden Kalendertag ein Dreißigstel, höchstens
-    der Monatsbetrag; für nicht eingerechnete Zeiten nichts.
+    der Monatsbetrag; für nicht eingerechnete Zeiten nichts. `none` bei unmöglichen Tagen (Monat ohne 28 bis 31 Tage, mehr Tage
+    als der Monat hat, mehr nicht eingerechnete als geleistete Tage).
     @key 10005603/p28/abs5 -/
-def zivildienstgeldAnteil (monatsCent monatsLaenge tage nichtEingerechnet : Nat) : Rat :=
-  if monatsLaenge ≤ anspruchTage tage nichtEingerechnet then monatsCent
-  else anteilsBetrag monatsCent (min 30 (anspruchTage tage nichtEingerechnet))
+def zivildienstgeldAnteil (monatsCent monatsLaenge tage nichtEingerechnet : Nat) : Option Rat :=
+  if monatsLaenge < 28 ∨ 31 < monatsLaenge ∨ monatsLaenge < tage then none
+  else (anspruchTage tage nichtEingerechnet).map fun t =>
+    if monatsLaenge ≤ t then (monatsCent : Rat) else anteilsBetrag monatsCent (min 30 t)
 
 /-- § 28a Abs 2: Bei festgestelltem Verstoß (§ 55 Abs 5) darf der Bund eine Aushilfe bis zur Höhe der monatlichen Leistungen gewähren.
     Eine Ermächtigung, kein Anspruch: `offen` statt `ja`, wenn die Höhe passt. `offen` auch vor 2023.
@@ -259,16 +275,9 @@ def aushilfeMoeglich (am : Datum) (verstossFestgestellt : Bool) (aushilfeCent mo
 
 /-! ## § 31: Fahrtkosten -/
 
-/-- Die Reisen des § 31 Abs 1.
-    @key 10005603/p31/abs1/satz1
-    @key 10005603/p31/abs1/z1
-    @key 10005603/p31/abs1/z2
-    @key 10005603/p31/abs1/z3
-    @key 10005603/p31/abs1/z5
-    @key 10005603/p31/abs1/z6
-    @key 10005603/p31/abs1/z6a
-    @key 10005603/p31/abs1/z7
-    @key 10005603/p31/abs1/z8 -/
+/-- Die Reisen des § 31 Abs 1; die Ziffern werden in den Funktionen unten angewandt.
+    @nicht-modelliert 10005603/p31/abs1/satz1: Einleitungssatz zum Ersatz der notwendigen Fahrtkosten; die Höhe wird nicht gerechnet.
+    @nicht-modelliert 10005603/p31/abs1/z6a: Reisen für eine Überwachungsbehörde; keine eigene Regel außer dem Kostenträger. -/
 inductive Reise where
   | antritt | rueckkehrEnde | freistellung | monatsfahrt | versetzung | taeglichImDienstort | ueberwachung
   | taeglichAusWohnung | auftrag
@@ -283,6 +292,7 @@ inductive Traeger where
 
 /-- § 32 Abs 1 und 3: Z 1 bis 7 und die Reisen der Vertrauensperson trägt der Bund, Reisen im Auftrag der Einrichtung (Z 8) der
     Rechtsträger.
+    @key 10005603/p31/abs1/z8
     @key 10005603/p32/abs1
     @key 10005603/p32/abs3 -/
 def kostentraeger : Reise → Traeger
@@ -303,12 +313,16 @@ def monatsfahrten (am : Datum) (ordentlich endeOderFreistellungImMonat : Bool) (
 /-- § 31 Abs 1 letzter Satz: Mit einer bundesweit gültigen Netzkarte gilt der Ersatz als abgegolten, außer in schlecht angebundenen
     Gebieten für die Reisen nach Z 1 bis 4 (Abs 7 bleibt unberührt; letzter Satz des Abs 1). Für die Reise der Vertrauensperson (Abs 8)
     sagt Abs 1 nichts: `none`.
+    @key 10005603/p31/abs1/z1
+    @key 10005603/p31/abs1/z2
+    @key 10005603/p31/abs1/z3
     @key 10005603/p31/abs1/s1 -/
 def ersatzAbgegolten (am : Datum) (netzkarte unterversorgt : Bool) (r : Reise) : Option Bool :=
   if Datum.lt am seitFahrten2023 ∨ r = .vertrauensperson then none
   else some (netzkarte && !(unterversorgt && (r == .antritt || r == .rueckkehrEnde || r == .freistellung || r == .monatsfahrt)))
 
 /-- § 31 Abs 5 Satz 2: Nachweis binnen drei Tagen nur für die Fahrten nach Z 1, 3, 4 und 5.
+    @key 10005603/p31/abs1/z5
     @key 10005603/p31/abs5/satz2 -/
 def nachweisPflicht : Reise → Bool
   | .antritt | .freistellung | .monatsfahrt | .versetzung => true
@@ -331,10 +345,15 @@ def erloschen (r : Reise) (fahrschein unterversorgt : Bool) (regel : Regel) (k :
   else if !nachweisPflicht r then .nein
   else Wertung.nicht ((regel.ende k (reiseEnde.toTag + 3)).rechtzeitig nachweis.toTag)
 
-/-- § 31 Abs 6: Auszahlung binnen zwei Monaten nach Beendigung der Reise (Z 1 bis 5, ohne Fahrschein), rechnerisches Ende.
+/-- § 31 Abs 6: Auszahlung binnen zwei Monaten nach Beendigung der Reise (Z 1 bis 5, ohne Fahrschein). Ob sich das Ende an einem
+    freien Tag verschiebt, ordnet der Text nicht an: Das Ergebnis nennt den rechnerischen und den nach `regel` verschobenen Tag
+    (Tageszahlen). `none` für Reisen vor 2023 und vor dem Jahr 2000.
     @key 10005603/p31/abs6 -/
-def auszahlungBis (reiseEnde : Datum) : Option Datum :=
-  if Datum.lt reiseEnde seitFahrten2023 then none else some (reiseEnde.plusMonate 2)
+def auszahlungBis (regel : Regel) (k : Fristkalender) (reiseEnde : Datum) : Option (Nat × Nat) :=
+  if Datum.lt reiseEnde seitFahrten2023 then none
+  else
+    let t := (reiseEnde.plusMonate 2).toTag
+    some (t, (regel.ende k t).spaet)
 
 /-- Zeitraum, in dem die Vergütung nach Z 6 und 7 eingestellt ist. -/
 structure Einstellung where
@@ -362,6 +381,7 @@ def einstellungNach (ablauf rueckkehr : Datum) : Einstellungsfolge :=
     der Text nicht: Der Monat endet am gleichbezeichneten Tag oder am Tag davor; weichen die Ergebnisse ab, `offen`. Am Wochenende wird
     nicht verschoben (**Lesart**: am Ablauf hängt keine Handlung). Fällt die Abwesenheit auf Krankheit oder Dienstfreistellung
     (`krankOderFrei`), steht Satz 1 (Anspruch unberührt) neben Satz 2: eine Einstellung ist dann `offen`.
+    @key 10005603/p31/abs1/z6
     @key 10005603/p31/abs4/satz1
     @key 10005603/p31/abs4/satz2 -/
 def einstellung (beginn rueckkehr : Datum) (krankOderFrei : Bool) : Einstellungsfolge :=
@@ -398,7 +418,9 @@ def auszahlungSpaetestens (d : Dienst) (k : Fristkalender) (jahr monat : Nat) : 
     some (Datum.ofTag (rueckVerschiebeP (Regel.art5.frei k false) AustrianLawLean.AVG.Fristen.maxVerschiebung erster.toTag), erster)
 
 /-- § 32 Abs 5 und Abs 6 (Widerruf der Zivildiensterklärung) mit § 55 Abs 1 HGG 2001: zu Unrecht empfangene Bezüge sind zu ersetzen, soweit sie nicht in gutem Glauben empfangen
-    wurden.
+    wurden. `guterGlaube` ist objektiv zu beurteilen: nicht, was die Person selbst für richtig hielt, sondern ob sie bei
+    durchschnittlicher Sorgfalt an der Rechtmäßigkeit hätte zweifeln müssen (VwGH zu § 13a GehG, siehe Rechtsprechung; die
+    Übertragung auf § 55 HGG 2001 ist eine **Analogie**).
     @key 10005603/p32/abs5
     @key 10005603/p32/abs6 -/
 def uebergenussErsatz (zuUnrecht : Bool) (guterGlaube : Wertung) : Wertung :=
@@ -502,16 +524,33 @@ example : ∃ a b c, pauschalverguetung .ordentlich ⟨2026, 7, 1⟩ = some a �
 
 /-- Antritt bis zum 5. bringt den vollen Monat, ab dem 6. nur die Tage; Ende vor dem letzten Tag anteilig. -/
 theorem verguetung_antritt_grenzen :
-    dreissigstelAntritt 5 31 = 30 ∧ dreissigstelAntritt 6 31 = 26 ∧ dreissigstelAntritt 6 28 = 23 ∧
-      dreissigstelEnde 28 28 = 30 ∧ dreissigstelEnde 27 28 = 27 ∧ dreissigstelEnde 30 31 = 30 := by
+    dreissigstelAntritt 5 31 = some 30 ∧ dreissigstelAntritt 6 31 = some 26 ∧ dreissigstelAntritt 6 28 = some 23 ∧
+      dreissigstelEnde 28 28 = some 30 ∧ dreissigstelEnde 27 28 = some 27 ∧ dreissigstelEnde 30 31 = some 30 := by
+  decide
+
+/-- Unmögliche Tage und Monatslängen ergeben keine Antwort: Tag 0, Tag nach dem Monatsende, Monate mit 27 oder 32 Tagen. -/
+theorem verguetung_tage_unmoeglich :
+    dreissigstelAntritt 0 31 = none ∧ dreissigstelAntritt 32 31 = none ∧ dreissigstelAntritt 31 31 = some 1 ∧
+      dreissigstelAntritt 1 28 = some 30 ∧ dreissigstelAntritt 1 27 = none ∧ dreissigstelEnde 1 32 = none ∧
+      dreissigstelEnde 0 30 = none ∧ dreissigstelEnde 31 30 = none := by
   decide
 
 /-- Ein späterer Antritt im selben Monat bringt nie mehr. -/
-theorem verguetung_antritt_monoton (t l : Nat) (h : 1 ≤ t) (hl : l ≤ 31) : dreissigstelAntritt (t + 1) l ≤ dreissigstelAntritt t l := by
-  unfold dreissigstelAntritt
-  split <;> split <;> omega
+theorem verguetung_antritt_monoton (t l a b : Nat) (ha : dreissigstelAntritt t l = some a) (hb : dreissigstelAntritt (t + 1) l = some b) :
+    b ≤ a := by
+  unfold dreissigstelAntritt tagImMonatGueltig at ha hb
+  split at ha <;> split at hb
+  · rename_i h1 h2
+    simp only [decide_eq_true_eq] at h1 h2
+    simp only [Option.some.injEq] at ha hb
+    subst ha hb
+    split <;> split <;> omega
+  all_goals simp at ha hb
 
-example : anteilsBetrag 62560 (dreissigstelAntritt 6 31) = 162656 / 3 ∧ auszahlungsBetrag 62560 (dreissigstelAntritt 6 31) = 54219 := by
+example : (23 : Nat) ≤ 30 := verguetung_antritt_monoton 5 28 30 23 (by decide) (by decide)
+
+example : anteilsBetrag 62560 ((dreissigstelAntritt 6 31).getD 0) = 162656 / 3 ∧
+    auszahlungsBetrag 62560 ((dreissigstelAntritt 6 31).getD 0) = 54219 := by
   decide +kernel
 
 /-- Genau zwei Stunden: eigene Wohnung und Fahrtkosten; eine Minute mehr: Unterbringung. -/
@@ -552,8 +591,12 @@ theorem zivildienstgeld_faelle :
   decide
 
 /-- Wer 15 von 30 Tagen leistet, bringt dem Rechtsträger die halbe Rettungsgeld-Höhe. -/
-example : zivildienstgeldAnteil 74000 30 15 0 = 37000 ∧ zivildienstgeldAnteil 74000 30 30 15 = 37000 ∧
-    zivildienstgeldAnteil 74000 28 28 0 = 74000 ∧ zivildienstgeldAnteil 74000 31 31 0 = 74000 := by decide +kernel
+theorem zivildienstgeld_anteil_beispiele :
+    zivildienstgeldAnteil 74000 30 15 0 = some 37000 ∧ zivildienstgeldAnteil 74000 30 30 15 = some 37000 ∧
+    zivildienstgeldAnteil 74000 28 28 0 = some 74000 ∧ zivildienstgeldAnteil 74000 31 31 0 = some 74000 ∧
+    zivildienstgeldAnteil 74000 32 1 0 = none ∧ zivildienstgeldAnteil 74000 27 1 0 = none ∧
+    zivildienstgeldAnteil 74000 30 31 0 = none ∧ zivildienstgeldAnteil 74000 30 15 16 = none ∧
+    zivildienstgeldAnteil 74000 30 15 15 = some 0 ∧ zivildienstgeldAnteil 74000 31 30 0 = some 74000 := by decide +kernel
 
 example : aushilfeMoeglich ⟨2026, 1, 1⟩ true 60000 62560 = .offen ∧ aushilfeMoeglich ⟨2026, 1, 1⟩ true 70000 62560 = .nein ∧
     aushilfeMoeglich ⟨2026, 1, 1⟩ false 1 62560 = .nein ∧ aushilfeMoeglich ⟨2022, 12, 31⟩ false 1 62560 = .offen := by decide
@@ -595,7 +638,11 @@ example : ersatzAbgegolten ⟨2026, 1, 1⟩ true false .antritt = some true ∧ 
     ersatzAbgegolten ⟨2026, 1, 1⟩ true true .taeglichAusWohnung = some true ∧ ersatzAbgegolten ⟨2026, 1, 1⟩ false false .antritt = some false ∧
     ersatzAbgegolten ⟨2026, 1, 1⟩ true false .vertrauensperson = none := by decide
 
-example : auszahlungBis ⟨2026, 12, 31⟩ = some ⟨2027, 2, 28⟩ ∧ auszahlungBis ⟨2022, 12, 31⟩ = none := by decide
+/-- Reise bis 31. Dezember 2026: rechnerisch bis Sonntag, 28. Februar 2027, verschoben bis Montag, 1. März. -/
+example : auszahlungBis .art5 kalender2026 ⟨2026, 12, 31⟩ = some ((⟨2027, 2, 28⟩ : Datum).toTag, (⟨2027, 3, 1⟩ : Datum).toTag) ∧
+    auszahlungBis .art5 kalender2026 ⟨2026, 6, 15⟩ = some ((⟨2026, 8, 15⟩ : Datum).toTag, (⟨2026, 8, 17⟩ : Datum).toTag) ∧
+    auszahlungBis .art5 kalender2026 ⟨2022, 12, 31⟩ = none ∧
+    auszahlungBis .art5 kalender2026 ⟨2023, 1, 1⟩ ≠ none ∧ auszahlungBis .art5 kalender2026 ⟨2024, 7, 18⟩ ≠ none := by decide +kernel
 
 /-- Abwesenheit ab 10. Jänner 2026: bis 10. Februar ist es ein Monat, bei Rückkehr im Februar ist nichts einzustellen, bei Rückkehr am
     2. März der März; bei Krankheit `offen`. Beginn am 1. Jänner und Rückkehr am 15. Februar: offen, ob der Februar einzustellen ist. -/

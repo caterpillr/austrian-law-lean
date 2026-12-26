@@ -33,6 +33,15 @@ Zitate:
   gemacht wird, nachdem die anspruchsbegründende Leistung erbracht worden oder der anspruchsbegründende Aufwand entstanden war.“;
   „Das Recht auf Rückforderung zu Unrecht entrichteter Leistungen verjährt nach drei Jahren ab ihrer Entstehung.“
 
+## Für wen
+
+Das NÖ LVBG betrifft ältere Dienstverhältnisse. Am 1. Juli 2006 trat das NÖ Landes-Bedienstetengesetz in Kraft (§ 218 Abs 1
+NÖ LBG, `LNO40084496`), das nach seinem § 1 (`LNO40057911`) auch für privatrechtliche Dienstverhältnisse zum Land gilt; wer am 1. Juli
+2006 nach dem NÖ LVBG beschäftigt war, kann in das NÖ LBG wechseln (§ 70a Abs 1 LVBG, `LNO40006175`). Ab welchem Eintrittstag von
+vornherein das NÖ LBG gilt, sagt keine der gelesenen Bestimmungen; welches Gesetz für ein Dienstverhältnis gilt, ist im Dienstvertrag nachzusehen. Wer mit einer
+übernommenen Krankenanstalt zum Land kommt, wird nach § 219 Abs 1 NÖ LBG (`LNO40008139`) Vertragsbediensteter nach dem NÖ LVBG.
+Sonderverträge (§ 3) können abweichen. Das Modell prüft nicht, ob das Gesetz auf eine Person anwendbar ist.
+
 ## Geltungsbeginn
 
 `ersatz` nimmt den Tag des Endes des Dienstverhältnisses und gibt vor dem 10. Dezember 2024 `none`: Die Fassung davor sagt nur
@@ -63,12 +72,17 @@ aufgewendeten Ausbildungskosten zu berücksichtigen ist.« Ob das Gleiche für d
   auf Entfall besteht, lässt das Modell offen (Obergrenze).
 * Vollendete Kalendermonate nach dem Monat der Ausbildungsbeendigung: Der Monat des Endes des Dienstverhältnisses zählt nur, wenn
   dieses am Monatsletzten endet.
-* ‚Innerhalb von sechs Jahren nach der Geburt‘ reicht bis einschließlich zum sechsten Geburtstag (§ 902 Abs 2 ABGB analog).
+* ‚Innerhalb von sechs Jahren nach der Geburt‘ reicht vom Tag der Geburt bis einschließlich zum sechsten Geburtstag (§ 902 Abs 2
+  ABGB analog); wird das Kind erst nach dem Ende geboren, gilt die Ausnahme nicht (`kind_nach_dem_ende`). Der Tag des Ausscheidens
+  ist kein Fristende für eine Handlung; er wird nicht verschoben.
 * Der Ersatz ist als Zähler über 60 angegeben (Cent), weil der Text keine Rundung regelt.
 * Die Verjährungsfrist endet am rechnerischen Tag oder, falls der § 903 ABGB auch gilt, am nächsten Werktag; dazwischen offen.
 
 ## Nicht modelliert
 
+* Schwangerschaft beim Ausscheiden: Keine Ziffer des § 60a Abs 3 nennt sie. In Frage kommen der begründete vorzeitige Austritt
+  (Z 2 lit b mit § 63 Abs 5, etwa wegen der Gesundheit; Eingabe `grundZ2`) und die unbillige Härte (Z 4). Im NÖ
+  Mutterschutz-Landesgesetz fand die Volltextsuche des RIS am 26. 12. 2026 weder ‚Austritt‘ noch ‚Ausbildungskosten‘.
 * § 60a Abs 2 (Abbruch ohne wichtigen Grund, vom Bediensteten zu vertretende Erfolglosigkeit), Abs 4 (Zusammensetzung der
   Kosten: Eingabe als Summe), Abs 5 (Zeiten ohne Bezüge verlängern die Fünfjahresfrist: Die Funktion rechnet fünf Kalenderjahre
   und ist für Fälle mit solchen Zeiten nicht verwendbar).
@@ -158,11 +172,11 @@ structure Lage where
   /-- Stellt die Rückerstattung eine unbillige Härte dar (Abs 3 Z 4)? -/
   haerte : Wertung
 
-/-- Abs 3 Z 3: Freiwilliges Ausscheiden bis zum sechsten Geburtstag des Kindes. -/
+/-- Abs 3 Z 3: Freiwilliges Ausscheiden ab der Geburt des Kindes bis zum sechsten Geburtstag. -/
 def kinderAusnahme (l : Lage) (ende : Datum) : Bool :=
   l.freiwillig && match l.kindGeboren with
     | none => false
-    | some g => Datum.le ende (Datum.plusJahre g 6)
+    | some g => Datum.le g ende && Datum.le ende (Datum.plusJahre g 6)
 
 /-- Was zu ersetzen ist. -/
 inductive Ergebnis where
@@ -175,9 +189,10 @@ inductive Ergebnis where
   deriving DecidableEq, Repr
 
 /-- § 60a Abs 1 und Abs 3 Z 1 bis 4. `ausbildungsende` ist das Ende der Ausbildung (bei mehreren Teilen das des letzten);
-`stichtag` ist der Tag des Endes des Dienstverhältnisses; `none` vor dem Fassungsbeginn. -/
+`stichtag` ist der Tag des Endes des Dienstverhältnisses; `none` vor dem Fassungsbeginn und wenn die Ausbildung erst nach dem Ende
+abgeschlossen sein soll (die Funktion rechnet eine abgeschlossene Ausbildung). -/
 def ersatz (ausbildungsende stichtag : Datum) (kostenCent : Nat) (l : Lage) : Option Ergebnis :=
-  if Datum.lt stichtag fassungsbeginn then none else
+  if Datum.lt stichtag fassungsbeginn || Datum.lt stichtag ausbildungsende then none else
   some <|
     if l.art = .sonstiges ∨ l.art = .einvernehmlichPension then .keiner
     else if l.grundZ2 || kinderAusnahme l stichtag || Datum.lt (Datum.plusJahre ausbildungsende 5) stichtag then .keiner
@@ -191,6 +206,11 @@ def ersatz (ausbildungsende stichtag : Datum) (kostenCent : Nat) (l : Lage) : Op
 
 /-- Beispiel: Kündigung ohne Ausnahmen. -/
 def beispielLage : Lage := ⟨.kuendigung, false, false, none, .nein⟩
+
+/-- Ohne Kind keine Kinderausnahme; einen Tag vor fünf Jahren ist noch ein Sechzigstel zu ersetzen. -/
+theorem ausnahme_ohne_kind_und_letzter_monat :
+    kinderAusnahme { beispielLage with freiwillig := true } ⟨2026, 1, 31⟩ = false ∧
+    ersatz ⟨2025, 1, 20⟩ ⟨2030, 1, 19⟩ 600000 beispielLage = some (.ersatz 600000) := by decide +kernel
 
 /-- 6 000 Euro, Ausbildung im Jänner 2025, Ende am 31. Jänner 2026 (12 Monate): 48/60 = 4 800 Euro. Pensionslösung, Zeitablauf und
 Z 2: nichts; vor dem 10. Dezember 2024 `none`. -/
@@ -211,6 +231,16 @@ theorem kind_grenze :
       some (.ersatz (600000 * 47)) ∧
     ersatz ⟨2025, 1, 20⟩ ⟨2026, 3, 15⟩ 600000 { beispielLage with kindGeboren := some ⟨2020, 3, 15⟩ } =
       some (.ersatz (600000 * 47)) := by decide
+
+/-- Abs 3 Z 3, unterer Rand: Geburt am Tag des Endes zählt, Geburt am Tag danach nicht. Eine Ausbildung, die erst nach dem Ende
+abgeschlossen wird, rechnet die Funktion nicht. -/
+theorem kind_nach_dem_ende :
+    ersatz ⟨2025, 1, 20⟩ ⟨2026, 3, 15⟩ 600000 { beispielLage with freiwillig := true, kindGeboren := some ⟨2026, 3, 15⟩ } =
+      some .keiner ∧
+    ersatz ⟨2025, 1, 20⟩ ⟨2026, 3, 15⟩ 600000 { beispielLage with freiwillig := true, kindGeboren := some ⟨2026, 3, 16⟩ } =
+      some (.ersatz (600000 * 47)) ∧
+    ersatz ⟨2026, 3, 15⟩ ⟨2026, 3, 15⟩ 600000 beispielLage = some (.ersatz (600000 * 60)) ∧
+    ersatz ⟨2026, 3, 16⟩ ⟨2026, 3, 15⟩ 600000 beispielLage = none := by decide
 
 /-- Abs 3 Z 4: Die Härte verpflichtet nicht zur Nachsicht; das Ergebnis ist eine Obergrenze. -/
 theorem haerte_offen :

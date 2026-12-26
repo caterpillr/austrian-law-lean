@@ -41,6 +41,15 @@ Zitate:
   ansonsten mit dem Zeitpunkt der Feststellung dieses Anspruches, spätestens aber mit dem Wegfall des Anspruches auf laufende
   Geldleistungen aus dem Versicherungsfall der Arbeitsunfähigkeit infolge Krankheit“.
 
+## Für wen
+
+Das NÖ LVBG betrifft ältere Dienstverhältnisse. Am 1. Juli 2006 trat das NÖ Landes-Bedienstetengesetz in Kraft (§ 218 Abs 1
+NÖ LBG, `LNO40084496`), das nach seinem § 1 (`LNO40057911`) auch für privatrechtliche Dienstverhältnisse zum Land gilt; wer am 1. Juli
+2006 nach dem NÖ LVBG beschäftigt war, kann in das NÖ LBG wechseln (§ 70a Abs 1 LVBG, `LNO40006175`). Ab welchem Eintrittstag von
+vornherein das NÖ LBG gilt, sagt keine der gelesenen Bestimmungen; welches Gesetz für ein Dienstverhältnis gilt, ist im Dienstvertrag nachzusehen. Wer mit einer
+übernommenen Krankenanstalt zum Land kommt, wird nach § 219 Abs 1 NÖ LBG (`LNO40008139`) Vertragsbediensteter nach dem NÖ LVBG.
+Sonderverträge (§ 3) können abweichen. Das Modell prüft nicht, ob das Gesetz auf eine Person anwendbar ist.
+
 ## Geltungsbeginn
 
 Die Funktionen nehmen den Tag, an dem die Verhinderung beginnt (bei § 60 den Tag, an dem sie beurteilt wird), und geben vor dem
@@ -84,7 +93,7 @@ nicht auf das Auslaufen der Frist nach § 60 Abs 2 NÖ LVBG berufen.« Zu § 40 
   eigene Prüfung; § 40 Abs 10 (Anrechnung von Dienstzeiten, siehe `NOeLVBG.Kuendigung`; die Monate sind Eingabe).
 * § 16 Abs 3 (Verlust der Geldleistungen bei versäumter Meldung), § 41 (Legalzession).
 * Sonderverträge nach § 3 (sie können abweichen).
-* Ob die Voraussetzungen des § 1 und des § 70a (Option zum NÖ Landes-Bedienstetengesetz) das Gesetz überhaupt anwenden lassen.
+* Ob die Voraussetzungen des § 1 und des § 70a (Option zum NÖ Landes-Bedienstetengesetz) das Gesetz überhaupt anwenden lassen (Abschnitt „Für wen“).
 -/
 
 -- Modultabelle: §§ 40, 60 Abs 1 lit d und Abs 2 NÖ LVBG (Entgelt bei Dienstverhinderung), ein Rechtssatz des OGH | `anspruchstage_grenzen`, `abs1_und_abs3_beispiel`, `ergaenzung_gedeckelt`, `zuschuss_gedeckelt`
@@ -217,9 +226,10 @@ inductive Ergebnis where
   deriving DecidableEq, Repr
 
 /-- § 40 Abs 1, 3, 6 und 7: was am `tag` der Verhinderung gebührt. Ohne Dienstantritt-Voraussetzung (Krankheit vor dem 14. Tag,
-Abs 7 ohne einmonatige Dienstleistung) `nichtErfasst`, nicht „nichts“. `none` vor dem Fassungsbeginn. -/
+Abs 7 ohne einmonatige Dienstleistung) `nichtErfasst`, nicht „nichts“. `none` vor dem Fassungsbeginn und bei unmöglichen Eingaben
+(Tag 0, Gewicht nach Abs 2 nicht 6, 4 oder 3 Sechstel). -/
 def anspruch (beginn : Datum) (l : Lage) (tag : Nat) : Option Ergebnis :=
-  if imZeitraum beginn = false then none else
+  if imZeitraum beginn = false ∨ tag = 0 ∨ (l.gewicht ≠ 6 ∧ l.gewicht ≠ 4 ∧ l.gewicht ≠ 3) then none else
   some <|
     let regulaer : Ergebnis := .hoehe (hoeheAmTag l.dienstMonate l.angerechnet l.gewicht tag)
     let ohneSchuld (e : Ergebnis) : Ergebnis :=
@@ -252,6 +262,12 @@ theorem anspruch_beispiele_noelvbg :
     anspruch ⟨2024, 1, 29⟩ beispielKrank 1 = none ∧
     anspruch ⟨2024, 1, 30⟩ beispielKrank 1 = some (.hoehe .voll) := by decide
 
+/-- Unmögliche Eingaben: Tag 0 und ein Gewicht außerhalb von Abs 2 ergeben keine Antwort. -/
+theorem anspruch_unmoeglich_noelvbg :
+    anspruch ⟨2026, 3, 2⟩ beispielKrank 0 = none ∧ anspruch ⟨2026, 3, 2⟩ { beispielKrank with gewicht := 0 } 1 = none ∧
+    anspruch ⟨2026, 3, 2⟩ { beispielKrank with gewicht := 4 } 1 = some (.hoehe .voll) ∧
+    anspruch ⟨2026, 3, 2⟩ { beispielKrank with gewicht := 3 } 1 = some (.hoehe .voll) := by decide
+
 /-- Dienstunfall und sonstiger Grund: ein Jahr voll (der 366. Tag offen); 15 Tage voll, 15 Tage halb. -/
 theorem dienstunfall_und_sonstiger_beispiele :
     anspruch ⟨2026, 3, 2⟩ ⟨.dienstunfall, 0, 0, 0, 6, .nein⟩ 365 = some (.hoehe .voll) ∧
@@ -259,7 +275,10 @@ theorem dienstunfall_und_sonstiger_beispiele :
     anspruch ⟨2026, 3, 2⟩ ⟨.sonstiger, 100, 3, 0, 6, .nein⟩ 15 = some (.hoehe .voll) ∧
     anspruch ⟨2026, 3, 2⟩ ⟨.sonstiger, 100, 3, 0, 6, .nein⟩ 16 = some (.hoehe .haelfte) ∧
     anspruch ⟨2026, 3, 2⟩ ⟨.sonstiger, 100, 3, 0, 6, .nein⟩ 31 = some (.hoehe .nichts) ∧
-    anspruch ⟨2026, 3, 2⟩ ⟨.sonstiger, 20, 0, 0, 6, .nein⟩ 1 = some .nichtErfasst := by decide
+    anspruch ⟨2026, 3, 2⟩ ⟨.sonstiger, 20, 0, 0, 6, .nein⟩ 1 = some .nichtErfasst ∧
+    anspruch ⟨2026, 3, 2⟩ ⟨.sonstiger, 20, 1, 0, 6, .nein⟩ 1 = some (.hoehe .voll) ∧
+    anspruch ⟨2026, 3, 2⟩ ⟨.sonstiger, 100, 3, 0, 6, .nein⟩ 30 = some (.hoehe .haelfte) ∧
+    anspruch ⟨2026, 3, 2⟩ ⟨.dienstunfall, 0, 0, 0, 6, .ja⟩ 1 = some .nichtErfasst := by decide
 
 /-- § 40 Abs 8 (Mutterschutz): Ergänzungsbetrag in Cent auf die Barleistung der Sozialversicherung, höchstens 49 v.H. der Leistungen
 `bezugCent` (abgerundet; die Rundung regelt der Text nicht). -/

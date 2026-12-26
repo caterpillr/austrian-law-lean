@@ -53,8 +53,8 @@ Abgefragt am 25. Dezember 2026 (Rechtssätze im RIS): VwGH und OGH zu ZDG §§ 2
 
 * **§ 22** (Antritt und Weisungen in `ZDG.Zuweisung` und `ZDG.Strafen`; die übrigen Absätze dort begründet ausgelassen) und **§ 22a**
   (Ausbildungsmodul „Staat und Recht“).
-* **§ 23 Abs 1 Sätze 3 und 4** (Schlafruhe, Verordnungsermächtigung), **Abs 2 Satz 2** (Dienst- und Betriebsgeheimnisse auch nach dem
-  Ausscheiden), **Abs 3** (Unterkunft), **Abs 5** (Ausnahme vom ArbVG), Abs 4 im Übrigen (Tragepflicht, Missbrauch, Verordnung).
+* **§ 23 Abs 1 Sätze 3 und 4** (Schlafruhe, Verordnungsermächtigung), **Abs 2 Satz 2** als eigene Pflicht (Dienst- und
+  Betriebsgeheimnisse auch nach dem Ausscheiden; `geheimzuhalten` führt ihn nur als Vorbehalt), **Abs 3** (Unterkunft), **Abs 5** (Ausnahme vom ArbVG), Abs 4 im Übrigen (Tragepflicht, Missbrauch, Verordnung).
 * **§ 23c** (Meldepflichten bei Krankheit) steht in `ZDG.Dienstfreistellung`; § 24a (besondere Hilfeleistungen nach dem GehG), § 37
   Abs 2 (Verfahren des Beirats), § 37a (ordentliche Beschwerde, Verordnung).
 
@@ -79,19 +79,24 @@ def seitDienstpflichten2025 : Datum := ⟨2025, 9, 1⟩
     @nicht-modelliert 10005603/p23/abs4/satz1: Ausfolgung des Abzeichens durch die Zivildienstserviceagentur.
     @nicht-modelliert 10005603/p23/abs4/satz2: Tragepflicht während des Einsatzes.
     @nicht-modelliert 10005603/p23/abs4/satz4: Verbot der missbräuchlichen Verwendung und Veräußerung.
-    @nicht-modelliert 10005603/p23/abs4/satz5: Anspruch auf neuerliche Ausfolgung; die Voraussetzung steht in Satz 6.
+    @nicht-modelliert 10005603/p23/abs4/satz6: Angaben auf dem Abzeichen; ohne Rechtsfolge für den Zivildienstleistenden.
     @nicht-modelliert 10005603/p23/abs4/satz7: Verordnungsermächtigung zur Gestaltung. -/
 def dienstzeitMindestensErfuellt (am : Datum) (dienstMinuten vergleichMinuten : Nat) : Option Bool :=
   if Datum.lt am seitDienstpflichten2025 then none else some (decide (vergleichMinuten ≤ dienstMinuten))
 
-/-- § 23 Abs 2 Satz 1: Geheim zu halten ist, was ausschließlich aus der Dienstleistung bekannt wurde, soweit und solange aus den
-    Gründen des § 6 Abs 1 IFG erforderlich und verhältnismäßig; `none` vor dem 1. September 2025.
+/-- § 23 Abs 2 Satz 1 mit Vorbehalt des Satz 2: Geheim zu halten ist, was ausschließlich aus der Dienstleistung bekannt wurde,
+    soweit und solange aus den Gründen des § 6 Abs 1 IFG erforderlich und verhältnismäßig. Satz 2 verlangt, Dienst- und
+    Betriebsgeheimnisse auch nach dem Ausscheiden zu bewahren, ohne diese Einschränkung zu wiederholen: Ist die Tatsache ein
+    solches Geheimnis oder ist das offen (`dienstgeheimnis`), gibt die Funktion nie ein sicheres `nein`, sondern `offen`
+    (**Lesart**: wie sich Satz 2 zur Einschränkung des Satz 1 verhält, ist nicht entschieden). `none` vor dem 1. September 2025.
     @key 10005603/p23/abs2/satz1
     @nicht-modelliert 10005603/p23/abs3: Pflicht zum Bezug einer zugewiesenen Unterkunft; keine Rechenregel.
     @nicht-modelliert 10005603/p23/abs5: Ausnahme vom Arbeitsverfassungs- und Personalvertretungsrecht.
-    @nicht-modelliert 10005603/p23/abs2/satz2: Dienst- und Betriebsgeheimnisse nach dem Ausscheiden. -/
-def geheimzuhalten (am : Datum) (nurAusDienst erforderlich verhaeltnismaessig : Wertung) : Option Wertung :=
-  if Datum.lt am seitDienstpflichten2025 then none else some (Wertung.und nurAusDienst (Wertung.und erforderlich verhaeltnismaessig))
+    @nicht-modelliert 10005603/p23/abs2/satz2: Eigene Pflicht zu Dienst- und Betriebsgeheimnissen; hier nur als Vorbehalt (`offen`). -/
+def geheimzuhalten (am : Datum) (nurAusDienst erforderlich verhaeltnismaessig dienstgeheimnis : Wertung) : Option Wertung :=
+  if Datum.lt am seitDienstpflichten2025 then none
+  else some (Wertung.oder (Wertung.und nurAusDienst (Wertung.und erforderlich verhaeltnismaessig))
+    (match dienstgeheimnis with | .nein => .nein | _ => .offen))
 
 /-- § 23 Abs 4: Was mit dem Zivildienstabzeichen am Ende geschieht. -/
 inductive Abzeichen where
@@ -106,9 +111,9 @@ inductive Abzeichen where
 def abzeichenAmEnde (am : Datum) (vollstaendigGeleistet : Bool) : Option Abzeichen :=
   if Datum.lt am seitDienstpflichten2025 then none else some (if vollstaendigGeleistet then .eigentum else .zurueck)
 
-/-- § 23 Abs 4 Satz 6: Neuer kostenloser Anspruch nur, wenn das Abzeichen während des Zivildienstes nachweisbar unverschuldet
+/-- § 23 Abs 4 Satz 5: Neuer kostenloser Anspruch nur, wenn das Abzeichen während des Zivildienstes nachweisbar unverschuldet
     unbrauchbar geworden, gestohlen oder verloren ist. „Nur dann, wenn“ ist notwendig: fehlt es, `nein`, sonst `offen`.
-    @key 10005603/p23/abs4/satz6 -/
+    @key 10005603/p23/abs4/satz5 -/
 def neuesAbzeichenKostenlos (am : Datum) (waehrendDienst : Bool) (nachweisbarUnverschuldet : Wertung) : Wertung :=
   if Datum.lt am seitDienstpflichten2025 then .offen else
   match Wertung.und (Wertung.ofBool waehrendDienst) nachweisbarUnverschuldet with
@@ -203,8 +208,13 @@ def beschwerdeRechtzeitig (regel : Regel) (k : Fristkalender) (schlichtungErfolg
 example : dienstzeitMindestensErfuellt ⟨2026, 1, 1⟩ 2400 2400 = some true ∧ dienstzeitMindestensErfuellt ⟨2026, 1, 1⟩ 2399 2400 = some false ∧
     dienstzeitMindestensErfuellt ⟨2025, 8, 31⟩ 2400 2400 = none := by decide
 
-example : geheimzuhalten ⟨2025, 9, 1⟩ .ja .ja .nein = some .nein ∧ geheimzuhalten ⟨2025, 8, 31⟩ .ja .ja .ja = none ∧
-    geheimzuhalten ⟨2026, 1, 1⟩ .ja .ja .ja = some .ja ∧ geheimzuhalten ⟨2026, 1, 1⟩ .nein .ja .ja = some .nein := by decide
+/-- Satz 1 allein: nein, wenn es nicht verhältnismäßig ist und kein Dienst- oder Betriebsgeheimnis vorliegt; mit einem solchen
+    (auch offen) offen; feststehend nach Satz 1 ja. -/
+theorem geheimnis_vorbehalt_satz2 :
+    geheimzuhalten ⟨2025, 9, 1⟩ .ja .ja .nein .nein = some .nein ∧ geheimzuhalten ⟨2025, 8, 31⟩ .ja .ja .ja .nein = none ∧
+    geheimzuhalten ⟨2026, 1, 1⟩ .ja .ja .ja .nein = some .ja ∧ geheimzuhalten ⟨2026, 1, 1⟩ .nein .ja .ja .nein = some .nein ∧
+    geheimzuhalten ⟨2026, 1, 1⟩ .ja .nein .ja .ja = some .offen ∧ geheimzuhalten ⟨2026, 1, 1⟩ .ja .ja .nein .offen = some .offen ∧
+    geheimzuhalten ⟨2026, 1, 1⟩ .ja .ja .ja .ja = some .ja := by decide
 
 example : abzeichenAmEnde ⟨2026, 1, 1⟩ true = some .eigentum ∧ abzeichenAmEnde ⟨2026, 1, 1⟩ false = some .zurueck ∧
     abzeichenAmEnde ⟨2025, 8, 31⟩ true = none ∧ neuesAbzeichenKostenlos ⟨2026, 1, 1⟩ true .ja = .offen ∧

@@ -27,12 +27,21 @@ Zitate:
   §§ 44 und 71 Abs. 3 über das Ausmaß des Erholungsurlaubes weiterhin anzuwenden, sofern nicht ein Antrag gemäß § 71 Abs. 14
   gestellt wird.“
 
+## Für wen
+
+Das NÖ LVBG betrifft ältere Dienstverhältnisse. Am 1. Juli 2006 trat das NÖ Landes-Bedienstetengesetz in Kraft (§ 218 Abs 1
+NÖ LBG, `LNO40084496`), das nach seinem § 1 (`LNO40057911`) auch für privatrechtliche Dienstverhältnisse zum Land gilt; wer am 1. Juli
+2006 nach dem NÖ LVBG beschäftigt war, kann in das NÖ LBG wechseln (§ 70a Abs 1 LVBG, `LNO40006175`). Ab welchem Eintrittstag von
+vornherein das NÖ LBG gilt, sagt keine der gelesenen Bestimmungen; welches Gesetz für ein Dienstverhältnis gilt, ist im Dienstvertrag nachzusehen. Wer mit einer
+übernommenen Krankenanstalt zum Land kommt, wird nach § 219 Abs 1 NÖ LBG (`LNO40008139`) Vertragsbediensteter nach dem NÖ LVBG.
+Sonderverträge (§ 3) können abweichen. Das Modell prüft nicht, ob das Gesetz auf eine Person anwendbar ist.
+
 ## Geltungsbeginn
 
 Die Funktionen nehmen das Urlaubsjahr und geben vor 2025 `none`: Die Fassung mit der Kürzung wegen Begleitung bei
 Rehabilitation gilt seit 10. Dezember 2024; frühere Fassungen kürzen aus weniger Gründen. Für Bedienstete des § 71 Abs 11 (Eintritt
-vor dem Monatsersten nach Kundmachung von LGBl. 2300-47, ohne Antrag nach Abs 14) gelten ältere, im RIS nicht konsolidierte
-Regeln: Die Funktionen geben `none`. Ob jemand darunter fällt, ist eine Eingabe. Die reinen Rechenschritte `kuerzendeTage` und
+vor dem 1. Juli 2011, weil LGBl. 2300-47 am 20. Juni 2011 kundgemacht wurde (RIS, Landesgesetzblätter), ohne Antrag nach Abs 14)
+gelten ältere, im RIS nicht konsolidierte Regeln: Die Funktionen geben `none`. Ob jemand darunter fällt, ist eine Eingabe. Die reinen Rechenschritte `kuerzendeTage` und
 `nachKuerzung` haben keinen Stichtag.
 
 ## Rechtsprechung
@@ -80,7 +89,7 @@ structure Person where
   geburt : Datum
   /-- Begünstigte Behinderte (Abs 2)? -/
   beguenstigtBehindert : Bool
-  /-- Fällt unter § 71 Abs 11 (Eintritt vor LGBl. 2300-47, kein Antrag nach Abs 14)? -/
+  /-- Fällt unter § 71 Abs 11 (Eintritt vor dem 1. Juli 2011, kein Antrag nach Abs 14 bis 31. Dezember 2012)? -/
   altregelung : Bool
 
 /-- § 44 Abs 1 bis 3: das jährliche Ausmaß in Arbeitsstunden bei Vollbeschäftigung. -/
@@ -126,15 +135,16 @@ theorem jahresstunden_monoton (p : Person) (a b x y : Nat) (h : a ≤ b)
 example : (200 : Nat) ≤ 240 :=
   jahresstunden_monoton beispielPerson 2026 2027 200 240 (by omega) (by decide) (by decide)
 
-/-- § 44 Abs 4 Satz 1 und letzter Satz: Anspruch im Eintrittsjahr, `monate` begonnene Monate der Dienstleistung (höchstens zwölf),
-Zwölftel aufgerundet (Lesart). -/
+/-- § 44 Abs 4 Satz 1 und letzter Satz: Anspruch im Eintrittsjahr, `monate` begonnene Monate der Dienstleistung (eins bis zwölf),
+Zwölftel aufgerundet (Lesart). `none` bei unmöglicher Zahl der Monate. -/
 def eintrittsjahr (p : Person) (jahr monate : Nat) : Option Nat :=
-  (jahresstunden p jahr).map (fun s => (s * min monate 12 + 11) / 12)
+  if monate = 0 ∨ 12 < monate then none else (jahresstunden p jahr).map (fun s => (s * monate + 11) / 12)
 
-/-- Ein begonnener Monat: 17 von 200 Stunden; sechs Monate: 100; zwölf: 200; mehr als zwölf gibt es nicht. -/
+/-- Ein begonnener Monat: 17 von 200 Stunden; sechs Monate: 100; zwölf: 200; null oder mehr als zwölf gibt es nicht. -/
 theorem eintrittsjahr_beispiel :
     eintrittsjahr beispielPerson 2026 1 = some 17 ∧ eintrittsjahr beispielPerson 2026 6 = some 100 ∧
-    eintrittsjahr beispielPerson 2026 12 = some 200 ∧ eintrittsjahr beispielPerson 2026 13 = some 200 := by decide
+    eintrittsjahr beispielPerson 2026 12 = some 200 ∧ eintrittsjahr beispielPerson 2026 13 = none ∧
+    eintrittsjahr beispielPerson 2026 0 = none := by decide
 
 /-- Kürzungsgrund. -/
 inductive Grund where
@@ -166,8 +176,10 @@ def kuerzungRest (anspruch verbraucht tage jahrestage : Nat) : Nat :=
   verbraucht + ((anspruch - verbraucht) * (jahrestage - tage) + (jahrestage - 1)) / jahrestage
 
 /-- Verbleibender Anspruch nach der Kürzung. Der Wortlaut („soweit er noch nicht verbraucht worden ist“) trägt beide Lesarten:
-Stimmen sie überein, steht das Ergebnis fest, sonst ist es offen (`none`). -/
+Stimmen sie überein, steht das Ergebnis fest, sonst ist es offen (`none`). `none` auch bei unmöglichen Eingaben (mehr verbraucht
+als Anspruch, mehr Tage als das Jahr hat, Jahr ohne 365 oder 366 Tage). -/
 def nachKuerzung (anspruch verbraucht tage jahrestage : Nat) : Option Nat :=
+  if anspruch < verbraucht ∨ jahrestage < tage ∨ (jahrestage ≠ 365 ∧ jahrestage ≠ 366) then none else
   let a := kuerzungGesamt anspruch verbraucht tage jahrestage
   if a = kuerzungRest anspruch verbraucht tage jahrestage then some a else none
 
@@ -179,6 +191,8 @@ theorem kuerzung_nie_unter_verbraucht (a v t j : Nat) : v ≤ kuerzungGesamt a v
 (160 oder 180). Ein Tag Freistellung kostet 200 Stunden nichts (Aufrundung). -/
 theorem kuerzung_beispiele_noelvbg :
     nachKuerzung 200 0 73 365 = some 160 ∧ nachKuerzung 200 100 73 365 = none ∧ kuerzungGesamt 200 100 73 365 = 160 ∧
-    kuerzungRest 200 100 73 365 = 180 ∧ nachKuerzung 200 0 1 365 = some 200 ∧ nachKuerzung 240 0 365 365 = some 0 := by decide
+    kuerzungRest 200 100 73 365 = 180 ∧ nachKuerzung 200 0 1 365 = some 200 ∧ nachKuerzung 240 0 365 365 = some 0 ∧
+    nachKuerzung 200 201 0 365 = none ∧ nachKuerzung 200 200 0 365 = some 200 ∧ nachKuerzung 200 0 366 365 = none ∧
+    nachKuerzung 200 0 366 366 = some 0 ∧ nachKuerzung 200 0 0 364 = none := by decide
 
 end AustrianLawLean.NOeLVBG.Urlaub

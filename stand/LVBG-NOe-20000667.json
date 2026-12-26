@@ -294,6 +294,44 @@
       "dateien": [
         "AustrianLawLean/NOeLVBG/Ausbildungskosten.lean"
       ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40058355",
+      "hash": "sha256:4bbfa2f171cc6f09e0de84084c2478340a01167d36cf5a51aca8fc6c75ee208c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Dienstverhinderung.lean",
+        "AustrianLawLean/NOeLVBG/Arbeitszeit.lean",
+        "AustrianLawLean/NOeLVBG/Ausbildungskosten.lean",
+        "AustrianLawLean/NOeLVBG/Laufbahn.lean",
+        "AustrianLawLean/NOeLVBG/Urlaub.lean",
+        "AustrianLawLean/NOeLVBG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "gesetzesnummer": "20000667",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "70a",
+      "dokumentnummer": "LNO40006175",
+      "hash": "sha256:de35e5bd859a456fe624c6fd74d1244caeb7bc791e7d2f93d4ae5f3295ec8256",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Dienstverhinderung.lean",
+        "AustrianLawLean/NOeLVBG/Arbeitszeit.lean",
+        "AustrianLawLean/NOeLVBG/Ausbildungskosten.lean",
+        "AustrianLawLean/NOeLVBG/Laufbahn.lean",
+        "AustrianLawLean/NOeLVBG/Urlaub.lean",
+        "AustrianLawLean/NOeLVBG/Kuendigung.lean"
+      ]
     }
   ],
   "judikatur": [

@@ -49,8 +49,10 @@ Abgefragt am 25. Dezember 2026 (Rechtssätze im RIS): VwGH und OGH zu ZDG §§ 3
 * **§ 37c Abs 1, 3, 5 und 6** (Katalog der Mitwirkung, Informationen und Sachmittel, Vertretung im Verfahren).
 * **§ 37d Abs 1, Fortbestand:** Die amtierende Person bleibt bis zum Erlöschen; `rangfolge` rechnet nur die erstmalige Bestellung. Ob sie
   bleibt, wenn die Zahl unter fünf sinkt, ist offen.
-* **§ 37d Abs 4** (Mitwirkung des Rechtsträgers); die Reihenfolge bei gleichem Geburtstag und, ob bei zwei Stellvertretern der
-  drittälteste der zweite ist, sagt der Text nur für den Stellvertreter im Singular (siehe `rangfolge`, **Lesart**).
+* **§ 37d Abs 4** (Mitwirkung des Rechtsträgers).
+* Die Reihenfolge bei gleichem Geburtstag.
+* Wer der zweite Stellvertreter ist, sagt § 37d Abs 1 nicht ausdrücklich: Er spricht nur vom Stellvertreter in der Einzahl.
+  `rangfolge` nimmt den Drittältesten (**Lesart**).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -94,10 +96,11 @@ structure Person where
 def rangfolge (am : Datum) (leute : List Person) : Option (List Person) :=
   (stellvertreterZahl am leute.length).map fun n => (leute.filter (·.nimmtAn)).take (1 + n)
 
-/-- § 37d Abs 2 Satz 1: Abzustimmen ist, wenn mehr als ein Drittel der Zivildienstleistenden die Abberufung verlangt.
+/-- § 37d Abs 2 Satz 1: Abzustimmen ist, wenn mehr als ein Drittel der Zivildienstleistenden die Abberufung verlangt. `none`
+    vor dem 19. 7. 2024 und wenn mehr verlangen, als es gibt.
     @key 10005603/p37d/abs2/satz1 -/
 def abstimmungNoetig (am : Datum) (verlangen gesamt : Nat) : Option Bool :=
-  if Datum.lt am seitVertretung2024 then none else some (decide (gesamt < 3 * verlangen))
+  if Datum.lt am seitVertretung2024 ∨ gesamt < verlangen then none else some (decide (gesamt < 3 * verlangen))
 
 /-- § 37d Abs 2: abberufen, wenn abzustimmen war und mehr als die Hälfte der Teilnehmenden die Abberufung verlangt.
     @key 10005603/p37d/abs2/satz2 -/
@@ -204,7 +207,8 @@ example : rangfolge ⟨2026, 1, 1⟩ [⟨⟨2003, 1, 1⟩, false⟩, ⟨⟨2004,
 /-- Bei 30 Personen: elf Verlangen (mehr als ein Drittel) führen zur Abstimmung, zehn nicht. -/
 theorem abstimmung_drittel :
     abstimmungNoetig ⟨2026, 1, 1⟩ 11 30 = some true ∧ abstimmungNoetig ⟨2026, 1, 1⟩ 10 30 = some false ∧
-      abstimmungNoetig ⟨2024, 1, 1⟩ 30 30 = none := by
+      abstimmungNoetig ⟨2024, 1, 1⟩ 30 30 = none ∧ abstimmungNoetig ⟨2026, 1, 1⟩ 31 30 = none ∧
+      abstimmungNoetig ⟨2026, 1, 1⟩ 30 30 = some true ∧ abstimmungNoetig ⟨2024, 7, 19⟩ 11 30 = some true := by
   decide
 
 /-- Befund: Elf von 30 verlangen die Abstimmung, zwei stimmen ab und sind dafür: abberufen. -/

@@ -30,12 +30,22 @@ Zitate:
   der Zeit zwischen 2. Oktober und 1. April (beide Daten einschließlich) erfüllt, so findet die Übernahme am 1. Jänner, sonst am
   1. Juli statt.“
 
+## Für wen
+
+Das NÖ LVBG betrifft ältere Dienstverhältnisse. Am 1. Juli 2006 trat das NÖ Landes-Bedienstetengesetz in Kraft (§ 218 Abs 1
+NÖ LBG, `LNO40084496`), das nach seinem § 1 (`LNO40057911`) auch für privatrechtliche Dienstverhältnisse zum Land gilt; wer am 1. Juli
+2006 nach dem NÖ LVBG beschäftigt war, kann in das NÖ LBG wechseln (§ 70a Abs 1 LVBG, `LNO40006175`). Ab welchem Eintrittstag von
+vornherein das NÖ LBG gilt, sagt keine der gelesenen Bestimmungen; welches Gesetz für ein Dienstverhältnis gilt, ist im Dienstvertrag nachzusehen. Wer mit einer
+übernommenen Krankenanstalt zum Land kommt, wird nach § 219 Abs 1 NÖ LBG (`LNO40008139`) Vertragsbediensteter nach dem NÖ LVBG.
+Sonderverträge (§ 3) können abweichen. Das Modell prüft nicht, ob das Gesetz auf eine Person anwendbar ist.
+
 ## Geltungsbeginn
 
 `jubilaeum` und die Funktionen zu Abs 7 nehmen den Tag der Fälligkeit bzw. des Endes und geben vor dem 30. Jänner 2024 `none`: Die
 frühere Fassung des Abs 5 („gebührt erst“) lässt den Anspruch selbst später entstehen. Für Dienstverhältnisse vor dem
-Monatsersten nach Kundmachung von LGBl. 2300-47 rechnet § 71 Abs 15 die Dienstzeit anders; die Dienstjahre sind Eingabe. Die
-§ 57-Funktionen nehmen das Datum und geben vor 2015 `none`.
+1. Juli 2011 (Kundmachung von LGBl. 2300-47 am 20. Juni 2011) rechnet § 71 Abs 15 die Dienstzeit anders; die Dienstjahre sind
+Eingabe. `termin` nimmt den Tag, an dem die zehn Jahre erfüllt sind, und gibt vor 2015 `none`; `zuUebernehmen` hat keinen
+Stichtag.
 
 ## Rechtsprechung
 
@@ -150,36 +160,43 @@ theorem verlust_abs8 :
     jubilaeum ⟨2026, 11, 1⟩ { beispielStand with unbegruendeterAustritt := .offen, verschuldeteEntlassung := .ja } =
       some .verloren := by decide
 
-/-- § 54 Abs 7: Ende durch § 60 Abs 1 lit d oder f, Abs 2 oder Abs 3 nach 20 Dienstjahren: 1/25 der Belohnung für 25 Jahre je
-Dienstjahr, in Cent abgerundet. `none`, wenn Abs 7 nicht gilt (Ende aus anderem Grund, unter 20 Jahren, oder 25 Jahre schon erreicht,
+/-- § 54 Abs 5 und 7: Ende durch § 60 Abs 1 lit d oder f, Abs 2 oder Abs 3 nach 20 Dienstjahren: 1/25 der Belohnung für 25 Jahre
+je Dienstjahr, in Cent abgerundet; ausbezahlt wird erst nach fünf Jahren Dienst beim Land (Abs 5, auch für die anteilige
+Belohnung; **Lesart**). `none`, wenn Abs 7 nicht gilt (Ende aus anderem Grund, unter 20 Jahren, oder 25 Jahre schon erreicht,
 dann gilt Abs 2; **Lesart**) und vor dem Fassungsbeginn. `stichtag` ist der Tag des Endes. -/
-def anteilCent (stichtag : Datum) (endegrundAbs7 : Bool) (dienstjahre grundCent : Nat) : Option Nat :=
+def anteilCent (stichtag : Datum) (endegrundAbs7 : Bool) (dienstjahre jahreBeimLand grundCent : Nat) : Option Ergebnis :=
   if Datum.lt stichtag fassungsbeginn54 then none
-  else if endegrundAbs7 && decide (20 ≤ dienstjahre) && decide (dienstjahre < 25) then some (grundCent * 3 * dienstjahre / 25)
+  else if endegrundAbs7 && decide (20 ≤ dienstjahre) && decide (dienstjahre < 25) then
+    some (if jahreBeimLand < 5 then .aufgeschoben (grundCent * 3 * dienstjahre / 25) else .betrag (grundCent * 3 * dienstjahre / 25))
   else none
 
-/-- Bei 20 Jahren vier Fünftel, bei 24 das 24/25-Fache; bei 19, ab 25, bei anderem Grund und vor der Fassung nichts aus Abs 7. -/
+/-- Bei 20 Jahren vier Fünftel, bei 24 das 24/25-Fache; bei 19, ab 25, bei anderem Grund und vor der Fassung nichts aus Abs 7.
+Mit vier Jahren beim Land ist die Auszahlung aufgeschoben, mit fünf nicht. -/
 theorem anteil_grenzen :
-    anteilCent ⟨2026, 3, 2⟩ true 20 300000 = some 720000 ∧ anteilCent ⟨2026, 3, 2⟩ true 24 300000 = some 864000 ∧
-    anteilCent ⟨2026, 3, 2⟩ true 19 300000 = none ∧ anteilCent ⟨2026, 3, 2⟩ true 25 300000 = none ∧
-    anteilCent ⟨2026, 3, 2⟩ false 22 300000 = none ∧ anteilCent ⟨2024, 1, 29⟩ true 22 300000 = none := by decide
+    anteilCent ⟨2026, 3, 2⟩ true 20 10 300000 = some (.betrag 720000) ∧ anteilCent ⟨2026, 3, 2⟩ true 24 10 300000 = some (.betrag 864000) ∧
+    anteilCent ⟨2026, 3, 2⟩ true 20 4 300000 = some (.aufgeschoben 720000) ∧ anteilCent ⟨2026, 3, 2⟩ true 20 5 300000 = some (.betrag 720000) ∧
+    anteilCent ⟨2026, 3, 2⟩ true 19 10 300000 = none ∧ anteilCent ⟨2026, 3, 2⟩ true 25 10 300000 = none ∧
+    anteilCent ⟨2026, 3, 2⟩ false 22 10 300000 = none ∧ anteilCent ⟨2024, 1, 29⟩ true 22 10 300000 = none ∧
+    anteilCent ⟨2024, 1, 30⟩ true 20 10 300000 = some (.betrag 720000) := by decide
 
 /-- Die anteilige Belohnung übersteigt nie die volle. -/
-theorem anteil_hoechstens_voll (t : Datum) (j g c : Nat) (h : anteilCent t true j g = some c) : c ≤ g * 3 := by
+theorem anteil_hoechstens_voll (t : Datum) (j b g c : Nat) (h : anteilCent t true j b g = some (.betrag c)) : c ≤ g * 3 := by
   unfold anteilCent at h
   split at h
   · simp at h
   · split at h
     · rename_i hj
       simp only [Bool.true_and, Bool.and_eq_true, decide_eq_true_eq] at hj
-      simp only [Option.some.injEq] at h
-      subst h
-      apply Nat.div_le_of_le_mul
-      rw [Nat.mul_comm 25]
-      exact Nat.mul_le_mul_left _ (by omega)
+      split at h
+      · simp at h
+      · simp only [Option.some.injEq, Ergebnis.betrag.injEq] at h
+        subst h
+        apply Nat.div_le_of_le_mul
+        rw [Nat.mul_comm 25]
+        exact Nat.mul_le_mul_left _ (by omega)
     · simp at h
 
-example : (720000 : Nat) ≤ 300000 * 3 := anteil_hoechstens_voll ⟨2026, 3, 2⟩ 20 300000 720000 (by decide)
+example : (720000 : Nat) ≤ 300000 * 3 := anteil_hoechstens_voll ⟨2026, 3, 2⟩ 20 10 300000 720000 (by decide)
 
 /-- § 57 Abs 1: die vier Voraussetzungen. -/
 structure Voraussetzungen where

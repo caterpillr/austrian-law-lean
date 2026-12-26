@@ -29,11 +29,21 @@ Zitate:
 * **§ 14e**: „eine ununterbrochene wöchentliche Ruhezeit (Wochenruhezeit) von mindestens 35 Stunden einschließlich der täglichen
   Ruhezeit zu gewähren.“ und „ist sie in der nächstfolgenden Kalenderwoche um jenes Ausmaß zu verlängern, um das sie
   unterschritten wurde.“
-* **§ 14f Abs 1 und 2**: Nachtarbeit „darf je 24-Stunden-Zeitraum im Durchschnitt von 14 Kalendertagen acht Stunden nicht
-  überschreiten.“; bei Nachtschwerarbeit „in einem 24-Stunden-Zeitraum, während dessen sie Nachtarbeit verrichten, acht Stunden
+* **§ 14f Abs 1 und 2**: „Die Dienstzeit des Vertragsbediensteten, der regelmäßig in der Zeit zwischen 22 Uhr und 6 Uhr mindestens
+  drei Stunden seiner dienstlichen Tätigkeit nachzugehen hat (Nachtarbeit), darf je 24-Stunden-Zeitraum im Durchschnitt von 14
+  Kalendertagen acht Stunden nicht überschreiten.“ Begrenzt ist damit die ganze Dienstzeit der Person; bei Nachtschwerarbeit „in einem 24-Stunden-Zeitraum, während dessen sie Nachtarbeit verrichten, acht Stunden
   nicht überschreiten.“
 * **§ 14g Abs 2**: „Für Vertragsbedienstete, die in Betrieben im Sinne des Art. 21 Abs. 2 B-VG beschäftigt sind gelten die §§ 14
   Abs. 1 bis 3, 14b bis 14e und 14f Abs. 1 und 2 nicht.“
+
+## Für wen
+
+Das NÖ LVBG betrifft ältere Dienstverhältnisse. Am 1. Juli 2006 trat das NÖ Landes-Bedienstetengesetz in Kraft (§ 218 Abs 1
+NÖ LBG, `LNO40084496`), das nach seinem § 1 (`LNO40057911`) auch für privatrechtliche Dienstverhältnisse zum Land gilt; wer am 1. Juli
+2006 nach dem NÖ LVBG beschäftigt war, kann in das NÖ LBG wechseln (§ 70a Abs 1 LVBG, `LNO40006175`). Ab welchem Eintrittstag von
+vornherein das NÖ LBG gilt, sagt keine der gelesenen Bestimmungen; welches Gesetz für ein Dienstverhältnis gilt, ist im Dienstvertrag nachzusehen. Wer mit einer
+übernommenen Krankenanstalt zum Land kommt, wird nach § 219 Abs 1 NÖ LBG (`LNO40008139`) Vertragsbediensteter nach dem NÖ LVBG.
+Sonderverträge (§ 3) können abweichen. Das Modell prüft nicht, ob das Gesetz auf eine Person anwendbar ist.
 
 ## Geltungsbeginn
 
@@ -182,9 +192,10 @@ theorem betrieb_nicht_geregelt :
     tagesgrenze ⟨2026, 3, 2⟩ ⟨false, .ja⟩ ⟨false, .nein⟩ 900 0 = some .nichtAnwendbar := by decide
 
 /-- § 14b Abs 3 und 4: `minuten` Dienstzeit in `tage` gezählten Kalendertagen des 17-Wochen-Zeitraums (Abwesenheiten sind
-herausgerechnet). Mit Zustimmung ist mehr zulässig. -/
+herausgerechnet). Mit Zustimmung ist mehr zulässig. `none` bei unmöglichen Eingaben (mehr als 119 Tage in 17 Wochen, mehr
+Minuten als die Tage haben). -/
 def wochenschnitt (stichtag : Datum) (r : Rahmen) (minuten tage : Nat) (zustimmung : Bool) : Option Ergebnis :=
-  pruefe stichtag r (zustimmung || decide (minuten * 7 ≤ 2880 * tage))
+  if 119 < tage ∨ tage * 1440 < minuten then none else pruefe stichtag r (zustimmung || decide (minuten * 7 ≤ 2880 * tage))
 
 /-- 17 Wochen voll: 816 Stunden gehen, eine Minute mehr nicht (außer mit Zustimmung); bei nur zehn gezählten Wochen sind es 480. -/
 theorem wochenschnitt_beispiel :
@@ -192,7 +203,10 @@ theorem wochenschnitt_beispiel :
     wochenschnitt ⟨2026, 3, 2⟩ beispielRahmen 48961 119 false = some .verletzt ∧
     wochenschnitt ⟨2026, 3, 2⟩ beispielRahmen 48961 119 true = some .eingehalten ∧
     wochenschnitt ⟨2026, 3, 2⟩ beispielRahmen 28800 70 false = some .eingehalten ∧
-    wochenschnitt ⟨2026, 3, 2⟩ beispielRahmen 28801 70 false = some .verletzt := by decide
+    wochenschnitt ⟨2026, 3, 2⟩ beispielRahmen 28801 70 false = some .verletzt ∧
+    wochenschnitt ⟨2026, 3, 2⟩ beispielRahmen 100 120 false = none ∧
+    wochenschnitt ⟨2026, 3, 2⟩ beispielRahmen 1441 1 true = none ∧
+    wochenschnitt ⟨2026, 3, 2⟩ beispielRahmen 1440 1 true = some .eingehalten := by decide
 
 /-- § 14c: mehr als sechs Stunden verlangen zusammen mindestens 30 Minuten Pause. -/
 def pause (stichtag : Datum) (r : Rahmen) (minuten pausenMinuten : Nat) : Option Ergebnis :=
@@ -220,11 +234,13 @@ theorem wochenruhe_beispiele :
     wochenruhe ⟨2026, 3, 2⟩ beispielRahmen 2100 120 = some .verletzt ∧
     wochenruhe ⟨2026, 3, 2⟩ beispielRahmen 2220 120 = some .eingehalten := by decide
 
-/-- § 14f Abs 1 und 2: `minuten14` Dienstzeit der Nachtarbeit in 14 Kalendertagen (Durchschnitt), `maxTag` der längste
-24-Stunden-Zeitraum mit Nachtarbeit (beides setzt voraus, dass Nachtarbeit nach § 14f Abs 1 vorliegt: regelmäßig mindestens drei Stunden
-zwischen 22 und 6 Uhr), `schwer` Nachtschwerarbeit (Abs 2 tritt zu Abs 1 hinzu). -/
+/-- § 14f Abs 1 und 2: `minuten14` ist die gesamte Dienstzeit der Person in 14 Kalendertagen (auch Tagdienste), `maxTag` der
+längste 24-Stunden-Zeitraum mit Nachtarbeit (vorausgesetzt, die Person leistet Nachtarbeit nach Abs 1: regelmäßig mindestens drei
+Stunden zwischen 22 und 6 Uhr), `schwer` Nachtschwerarbeit (Abs 2 tritt zu Abs 1 hinzu). `none` bei unmöglichen Eingaben (mehr
+Dienstzeit als 14 Tage haben, ein Zeitraum länger als 24 Stunden oder länger als die Dienstzeit). -/
 def nachtarbeit (stichtag : Datum) (r : Rahmen) (schwer : Bool) (minuten14 maxTag : Nat) : Option Ergebnis :=
-  pruefe stichtag r (decide (minuten14 ≤ 14 * 480) && (!schwer || decide (maxTag ≤ 480)))
+  if 14 * 1440 < minuten14 ∨ 1440 < maxTag ∨ minuten14 < maxTag then none
+  else pruefe stichtag r (decide (minuten14 ≤ 14 * 480) && (!schwer || decide (maxTag ≤ 480)))
 
 /-- Bei Nachtarbeit zählt der Schnitt; bei Nachtschwerarbeit zusätzlich jeder einzelne 24-Stunden-Zeitraum. -/
 theorem nachtarbeit_unterschied :
@@ -232,7 +248,12 @@ theorem nachtarbeit_unterschied :
     nachtarbeit ⟨2026, 3, 2⟩ beispielRahmen false 6721 600 = some .verletzt ∧
     nachtarbeit ⟨2026, 3, 2⟩ beispielRahmen true 6720 481 = some .verletzt ∧
     nachtarbeit ⟨2026, 3, 2⟩ beispielRahmen true 6720 480 = some .eingehalten ∧
-    nachtarbeit ⟨2026, 3, 2⟩ beispielRahmen true 9000 480 = some .verletzt := by decide
+    nachtarbeit ⟨2026, 3, 2⟩ beispielRahmen true 9000 480 = some .verletzt ∧
+    nachtarbeit ⟨2026, 3, 2⟩ beispielRahmen false 20161 600 = none ∧
+    nachtarbeit ⟨2026, 3, 2⟩ beispielRahmen false 20160 1441 = none ∧
+    nachtarbeit ⟨2026, 3, 2⟩ beispielRahmen false 599 600 = none ∧
+    nachtarbeit ⟨2026, 3, 2⟩ beispielRahmen false 600 600 = some .eingehalten ∧
+    nachtarbeit ⟨2026, 3, 2⟩ beispielRahmen false 20160 1440 = some .verletzt := by decide
 
 /-- § 14 Abs 1 mit RS0132154: Ist die Umkleidezeit Dienstzeit? Der Rechtssatz nennt eine hinreichende Bedingung: Wechsel nur im
 Betrieb und dadurch die nötige Fremdbestimmung. Fehlt sie, sagt er nicht nein. In Betrieben nach § 14g Abs 2 gilt § 14 Abs 1
