@@ -136,7 +136,8 @@
       "dateien": [
         "AustrianLawLean/Faelle/Lebensmittel.lean",
         "AustrianLawLean/KFG/Zulassungsbesitzer.lean",
-        "AustrianLawLean/LMSVG/Verfolgung.lean"
+        "AustrianLawLean/LMSVG/Verfolgung.lean",
+        "AustrianLawLean/VStG/Strafverfahren.lean"
       ],
       "historisch": [
         "NOR12063087"
@@ -154,7 +155,8 @@
       "dateien": [
         "AustrianLawLean/KFG/Lenkerauskunft.lean",
         "AustrianLawLean/LFG/Strafen.lean",
-        "AustrianLawLean/LMSVG/Verfolgung.lean"
+        "AustrianLawLean/LMSVG/Verfolgung.lean",
+        "AustrianLawLean/VStG/Strafverfahren.lean"
       ],
       "notiz": "nur als Begründung der Annahme zitiert (AVG gilt im Verwaltungsstrafverfahren)"
     },
@@ -170,6 +172,7 @@
       "dateien": [
         "AustrianLawLean/LFG/Strafen.lean",
         "AustrianLawLean/LMSVG/Verfolgung.lean",
+        "AustrianLawLean/VStG/Strafverfahren.lean",
         "AustrianLawLean/VbgFischG/Aufsicht.lean",
         "AustrianLawLean/WrFischG/Fangregeln.lean"
       ],
@@ -186,7 +189,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/LMSVG/Strafrahmen.lean",
-        "AustrianLawLean/Landespolizeistrafrecht/Rahmen.lean"
+        "AustrianLawLean/Landespolizeistrafrecht/Rahmen.lean",
+        "AustrianLawLean/VStG/Strafverfahren.lean"
       ],
       "notiz": "nur Abs 2 (Ersatzfreiheitsstrafe) zitiert"
     },
@@ -249,7 +253,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Lebensmittel.lean",
-        "AustrianLawLean/LMSVG/Verfolgung.lean"
+        "AustrianLawLean/LMSVG/Verfolgung.lean",
+        "AustrianLawLean/VStG/Strafverfahren.lean"
       ]
     },
     {
@@ -262,7 +267,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/LMSVG/Verfolgung.lean"
+        "AustrianLawLean/LMSVG/Verfolgung.lean",
+        "AustrianLawLean/VStG/Zustaendigkeit25.lean"
       ]
     },
     {
@@ -275,7 +281,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/EMRK/Doppelbestrafung.lean"
+        "AustrianLawLean/EMRK/Doppelbestrafung.lean",
+        "AustrianLawLean/VStG/Zustaendigkeit25.lean"
       ],
       "notiz": "Zusammentreffen mehrerer strafbarer Handlungen"
     },

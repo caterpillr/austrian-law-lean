@@ -72,8 +72,8 @@ funktionsunfähig.“ Der Rechtssatz steht im RIS bei § 50 Abs 1 und § 68 Abs 
 
 **Modell:** `funktionsunfaehigkeitsIndiz` gibt `ja` bei weniger als der Hälfte und, nach dem Rechtssatz, bei einem verbleibenden Mitglied von
 zwei; sonst `offen`, nie `nein`, weil „insbesondere“ die Aufzählung nicht abschließt. **Lesart:** Dass der Rechtssatz (Funktionsunfähigkeit) auch das „dauernd funktionsunfähig“ des § 62 Z 2 trifft, ist eine
-Anwendung des Modells, kein gelesener Rechtssatz zu § 62; sie steht in `zwei_mitglieder_eines_weg`. `verbleibend` ist die Zahl der Mitglieder, die dem Betriebsrat noch angehören (nach einem etwaigen Nachrücken
-von Ersatzmitgliedern, § 64, nicht modelliert).
+Anwendung des Modells, kein gelesener Rechtssatz zu § 62; sie steht in `zwei_mitglieder_eines_weg`. ‚verbleibend‘ ist die Zahl der Mitglieder, die dem Betriebsrat noch angehören (nach einem etwaigen Nachrücken
+von Ersatzmitgliedern, § 65, siehe `ArbVG.Fortdauer62b`).
 
 ## Befunde
 
@@ -99,8 +99,9 @@ seit sechs Monaten erfüllt, am 14. Juli noch nicht (Annahme; § 169 ArbVG verwe
 
 ## Nicht modelliert
 
-* Wahlverfahren im Übrigen (§§ 54, 56 bis 60), Wahlanfechtung (§ 59), Gruppenzugehörigkeit bei getrennten Betriebsräten (§ 52 Abs 2, § 53 Abs 2), Fortführung nach gerichtlicher Ungültigkeitserklärung (§ 61 Abs 2 bis 3),
-  Ersatzmitglieder (§ 64), Zusammensetzung nach § 53 Abs 4 (Vertreter der Berufsvereinigung), Beginn und
+* Nicht in diesem Modul: Wahlverfahren (§§ 54, 56 bis 58, `ArbVG.Wahlverfahren51`), Anfechtung und Nichtigkeit (§§ 59, 60,
+  `ArbVG.Wahlanfechtung59`), Mitgliedschaft und Ersatzmitglieder (§§ 64, 65, `ArbVG.Fortdauer62b`). Nicht modelliert: Gruppenzugehörigkeit bei getrennten Betriebsräten (§ 52 Abs 2, § 53 Abs 2), Fortführung nach gerichtlicher Ungültigkeitserklärung (§ 61 Abs 2 bis 3),
+  Zusammensetzung nach § 53 Abs 4 (Vertreter der Berufsvereinigung), Beginn und
   Ende der Tätigkeitsdauer als Datum (§ 61 Abs 1: Zählung des Tages der Konstituierung).
 
 Keine Rechtsauskunft. Siehe README.
@@ -202,7 +203,7 @@ structure BrBestand where
 def taetigkeitEndet (b : BrBestand) : Wertung := endetVorzeitig b.gruende
 
 /-- Indiz für dauernde Funktionsunfähigkeit (§ 62 Z 2): `ja`, wenn die Zahl der Mitglieder unter die Hälfte der Sollzahl sinkt (Wortlaut) oder bei zwei
-Sollmitgliedern eines ausscheidet (RS0050976, auf § 62 Z 2 angewandt: **Lesart**); sonst `offen`, nie `nein`. `verbleibend`: Zahl der Mitglieder nach einem etwaigen Nachrücken (§ 64, nicht modelliert). -/
+Sollmitgliedern eines ausscheidet (RS0050976, auf § 62 Z 2 angewandt: **Lesart**); sonst `offen`, nie `nein`. `verbleibend`: Zahl der Mitglieder nach einem etwaigen Nachrücken (§ 65, `ArbVG.Fortdauer62b`). -/
 def funktionsunfaehigkeitsIndiz (soll verbleibend : Nat) : Wertung :=
   if 2 * verbleibend < soll || (soll == 2 && verbleibend < 2) then ja else offen
 

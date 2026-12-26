@@ -386,7 +386,8 @@ def letzterTag (br : BrStellung) (wer : Anfechtender) (verstaendigung : Nat) : O
   | .arbeitnehmer, .widerspruch => some (verstaendigung + 7 + 14)
   | .arbeitnehmer, _ => some 14
 
-/-- Ist die Anfechtung am Tag `tag` (ab Zugang) noch rechtzeitig? -/
+/-- Ist die Anfechtung am Tag `tag` (ab Zugang) noch rechtzeitig? Bei Übergabe an die Post ist `tag` der Tag der Aufgabe, nicht des
+Einlangens (§ 169 ArbVG mit § 33 Abs 3 AVG, RS0052030). -/
 def rechtzeitig (br : BrStellung) (wer : Anfechtender) (verstaendigung tag : Nat) : Bool :=
   match letzterTag br wer verstaendigung with
   | some e => decide (tag ≤ e)

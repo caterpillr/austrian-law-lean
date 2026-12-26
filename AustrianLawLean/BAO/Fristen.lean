@@ -259,7 +259,8 @@ theorem postenlauf_beispiele :
 /-- § 109 BAO: Beginn der Frist ist der Tag der Bekanntgabe; ohne Bekanntgabe (nicht zugestellt) läuft
     keine Frist (`none`). Die Bekanntgabe schriftlicher Erledigungen erfolgt durch Zustellung (§ 97
     Abs 1 lit a, nicht zitiert; mündliche Verkündung ist nicht modelliert). Auch `nochNichtZugestellt`
-    (Abwesenheit dauert an, § 17 Abs 3 Satz 4 ZustG) heißt hier: die Frist läuft (noch) nicht. -/
+    (Abwesenheit dauert an, § 17 Abs 3 Satz 4 ZustG) heißt hier: die Frist läuft (noch) nicht.
+    @key 10003940/p109/t1 -/
 def fristbeginnErledigung : Zustellung → Option Tag
   | .zugestellt t => some t
   | .nichtZugestellt => none
@@ -301,7 +302,10 @@ inductive Herkunft where
 /-- § 110 Abs 1 und 2 BAO: Kann die Frist verlängert (geändert) werden? Gesetzliche Fristen nur, wenn die
     Abgabenvorschrift ausdrücklich anderes bestimmt (`ausdruecklichAnderes`, etwa § 245 Abs 3 BAO für die
     Beschwerdefrist); behördliche Fristen können verlängert werden (ob die Behörde es tut, ist ihr
-    überlassen und nicht modelliert). -/
+    überlassen und nicht modelliert).
+    @key 10003940/p110/abs1
+    @key 10003940/p110/abs2/satz1
+    @nicht-modelliert 10003940/p110/abs2/satz2: Bedingungen der Verlängerung (Sicherheitsleistung) nach Maßgabe der Abgabenvorschriften -/
 def verlaengerbar : Herkunft → Bool → Bool
   | .gesetzlich, ausdruecklichAnderes => ausdruecklichAnderes
   | .behoerdlich, _ => true
@@ -319,5 +323,20 @@ example :
     verlaengerbar .gesetzlich false = false ∧ verlaengerbar .gesetzlich true = true ∧
     verlaengerbar .behoerdlich false = true := by
   decide
+
+/-- Die Entscheidung über einen Antrag auf Fristverlängerung. -/
+inductive Verlaengerungsentscheidung where
+  | ablehnung
+  | bewilligung
+  deriving DecidableEq, Repr
+
+/-- § 110 Abs 3 BAO: Gegen die Ablehnung ist kein abgesondertes Rechtsmittel zulässig (`some false`). Zur Bewilligung sagt Abs 3
+    nichts (`none`).
+    @key 10003940/p110/abs3 -/
+def abgesondertesRechtsmittel110 : Verlaengerungsentscheidung → Option Bool
+  | .ablehnung => some false
+  | .bewilligung => none
+
+example : abgesondertesRechtsmittel110 .ablehnung = some false ∧ abgesondertesRechtsmittel110 .bewilligung = none := by decide
 
 end AustrianLawLean.BAO.Fristen
