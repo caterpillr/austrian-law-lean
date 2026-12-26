@@ -14,7 +14,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/URG/Reorganisation.lean"
+        "AustrianLawLean/URG/Reorganisation.lean",
+        "AustrianLawLean/URG/Verfahren.lean"
       ]
     },
     {
@@ -24,12 +25,16 @@
       "nummer": "2",
       "dokumentnummer": "NOR40119976",
       "dateien": [
-        "AustrianLawLean/URG/Reorganisation.lean"
+        "AustrianLawLean/URG/Reorganisation.lean",
+        "AustrianLawLean/URG/Verfahren.lean"
       ],
       "bekannt": [
         "NOR40280792"
       ],
-      "notiz": "nur im Dateikopf erwähnt (Anwendungsbereich); ab 2028-01-05 kommen betriebliche Vorsorgekassen hinzu"
+      "notiz": "ab 1. 1. 2028 kommen betriebliche Vorsorgekassen hinzu (`NOR40280792`)",
+      "historisch": [
+        "NOR12039429"
+      ]
     },
     {
       "kurz": "URG",
@@ -42,7 +47,13 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/URG/Haftung.lean",
         "AustrianLawLean/URG/Reorganisation.lean"
+      ],
+      "historisch": [
+        "NOR12039448",
+        "NOR40022160",
+        "NOR40070519"
       ]
     },
     {
@@ -72,6 +83,353 @@
         "AustrianLawLean/Faelle/Insolvenzantrag.lean",
         "AustrianLawLean/URG/Reorganisation.lean"
       ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40045395",
+      "hash": "sha256:87c03db1206c3215ab0089fc2af10cd00e549e01e83fbd0f6844225660505450",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Haftung.lean"
+      ],
+      "historisch": [
+        "NOR12039451"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR12039452",
+      "hash": "sha256:a63cabb6ae77279aa96d34216039f29c82eb7749ac40c3ab51cee49ca2e5db84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR12039453",
+      "hash": "sha256:7bb223cdb30f009a4e587ffe8fb723c2ae99e02bf3151f69aa66f1d74f533c46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40119982",
+      "hash": "sha256:3eeda8b545f8265aadc9a738436d88183aeb2deae2a170ac37e40df70d60bf12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Haftung.lean"
+      ],
+      "historisch": [
+        "NOR12039454"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR12039455",
+      "hash": "sha256:c5f752ae77f4b7bf87e4998254120e3c581a6bc464d6893f0c66724d6d844ee4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Reorganisation.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40280793",
+      "hash": "sha256:4df96996b15729dc281168419b07d5262c7d1cb7084a814bcc7accc1307c7d9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Reorganisation.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR12039457",
+      "hash": "sha256:f832d054c6a486719607bf7c9b46c938414b304ca7bbd404206ab4939336180d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Reorganisation.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12039430",
+      "hash": "sha256:4281731c0c05640552959488e196e992f5b2c7d5883abae6a630564c37ae4483",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12039431",
+      "hash": "sha256:be40b0c5c9dedce10aa9a93665b868243cc3b67650572cb7b05c841413c1ee07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12039432",
+      "hash": "sha256:bccc3a219fb02226dd9e5e7c3132ef90ad03975fa43a500bac55dbb8bc8cd3e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12039433",
+      "hash": "sha256:f4415b5c7d30662b11169dae432863d29a595d28d8d56ff7e77e57205e5153be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12039434",
+      "hash": "sha256:95fef7f0d01512337c0d9159b937876c70a99274ce946d5e3af0cc9f0825092a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40118799",
+      "hash": "sha256:287849e3d6ad4fe9d32458d5622600051ca16d53e0d1e9e74d5559b1f430772b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12039436",
+      "hash": "sha256:ec81181f948d508fcb028fe684a71e85cddbf0d5701fa11ea772477b4cc4b3d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12039437",
+      "hash": "sha256:5a0c4ded73d6ca01fa3158a0322bc653a94e6446f6a486f690241ed1286b686e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12039438",
+      "hash": "sha256:6c2c7fd0b8acd0883fe49a4c516dbb212ebcfe9103826abb5bf8e8865f2170b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12039439",
+      "hash": "sha256:e55872b5aa6b50208ee5e118d3f65c03739d9cff5a0dd100a98884886e514c52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40119977",
+      "hash": "sha256:bcafa204b72ace8884249c8cb6e0e73de25cc9b5159369d53ef428b785ef3b81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12039441",
+      "hash": "sha256:6c7075c9def94c7627c398e0467a568cd959259a3015c999c13d4d0300bfcb1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12039442",
+      "hash": "sha256:c320152521b5784069aa7c74640b1eed5292ef3466ee4ffd25c770266ffc58ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12039443",
+      "hash": "sha256:eff556c3c9e11a6b5c65b703799f7556bd8c779214e46fc771cffe62d17e591f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40119978",
+      "hash": "sha256:aa7c2d3134270baabf64a0853ca8ab0efae5b72b0d33ee6e359bc01fc977e487",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40119979",
+      "hash": "sha256:e6d6edf0c860cd6717c09d5b63f5299dbbded37ef937bc6315f5560bd216d5ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12039446",
+      "hash": "sha256:46aedcc8da6ed84ffecb8b60cbc61f512f20690522f062955be8b6f4744331fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40119980",
+      "hash": "sha256:7a647635243e88f03bcb607b9457e7939952bb6bd079e76ee9d3b413bddbb234",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Wirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40045394",
+      "hash": "sha256:17b794f838e281ad63d7551aa3058b6d2d0e2e3320a693082a4e46fe05e12ad8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/URG/Wirkungen.lean"
+      ],
+      "historisch": [
+        "NOR12039458"
+      ]
     }
   ],
   "judikatur": [
@@ -80,7 +438,16 @@
       "norm": "URG §22",
       "gericht": "Justiz",
       "dateien": [
+        "AustrianLawLean/URG/Haftung.lean",
         "AustrianLawLean/URG/Reorganisation.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "URG §27",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/URG/Haftung.lean"
       ]
     }
   ]

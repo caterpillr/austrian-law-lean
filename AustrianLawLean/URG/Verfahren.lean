@@ -8,7 +8,7 @@ import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 /-!
 # Reorganisationsverfahren: Antrag, Plan, Prüfer, Ende und Kosten (§§ 1 bis 17 URG)
 
-Fassung: RIS, Unternehmensreorganisationsgesetz (Gesetzesnummer `10003479`), geltende Fassung am 26. Dezember 2026, CC BY 4.0. § 1 (`NOR12039428`), § 2 (`NOR40119976`, ab 1. Jänner 2028 `NOR40280792`), § 3 (`NOR12039430`), § 4 (`NOR12039431`), § 5 (`NOR12039432`), § 6 (`NOR12039433`), § 7 (`NOR12039434`), § 8 (`NOR40118799`), § 9 (`NOR12039436`), § 10 (`NOR12039437`), § 11 (`NOR12039438`), § 12 (`NOR12039439`), § 13 (`NOR40119977`), § 14 (`NOR12039441`), § 15 (`NOR12039442`), § 16 (`NOR12039443`), § 17 (`NOR40119978`).
+Fassung: RIS, Unternehmensreorganisationsgesetz (Gesetzesnummer `10003479`), geltende Fassung am 26. Dezember 2026, CC BY 4.0. § 1 (`NOR12039428`), § 2 (`NOR40119976`), § 3 (`NOR12039430`), § 4 (`NOR12039431`), § 5 (`NOR12039432`), § 6 (`NOR12039433`), § 7 (`NOR12039434`), § 8 (`NOR40118799`), § 9 (`NOR12039436`), § 10 (`NOR12039437`), § 11 (`NOR12039438`), § 12 (`NOR12039439`), § 13 (`NOR40119977`), § 14 (`NOR12039441`), § 15 (`NOR12039442`), § 16 (`NOR12039443`), § 17 (`NOR40119978`).
 
 * **Für wen:** für Unternehmen, die in Gefahr, aber noch nicht insolvent sind. Den Antrag stellt nur der Unternehmer selbst.
 * **Der Plan:** Er muss mit dem Antrag kommen oder binnen 60 Tagen, höchstens 30 Tage später.
@@ -34,7 +34,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 1 bis 31 URG (Justiz, VwGH, VfGH)
 
 ## Auslegung
 
-* **§ 2, Betriebliche Vorsorgekassen:** Sie stehen erst ab 1. Jänner 2028 in der Liste. Ob sie davor als Kreditinstitute ausgenommen sind, sagt das URG nicht. Das Modell sagt `offen`.
+* **§ 2, Betriebliche Vorsorgekassen:** Sie stehen erst ab 1. Jänner 2028 in der Liste (`NOR40280792`). Ob sie davor als Kreditinstitute ausgenommen sind, sagt das URG nicht. Das Modell sagt `offen`.
 * **§ 2, Finanzinstitute:** Bis 31. Juli 2010 standen sie nicht in der Liste (`NOR12039429`).
 * **§ 4 Abs 1:** Fehlt im Antrag eine der beiden Erklärungen, muss das Gericht ihn wohl zuerst verbessern lassen (§ 17 URG, § 84 ZPO).
 * **§ 5 Abs 2:** Die 60 Tage laufen ab der Zustellung des Auftrags. Fällt ihr Ende auf einen freien Tag, rückt es auf den nächsten Werktag. Ob die 30 Tage der Verlängerung dann vom verschobenen Ende zählen, ist nicht geklärt: Was über 90 Tage hinausgeht, ist bis dorthin `offen`.
@@ -48,6 +48,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 1 bis 31 URG (Justiz, VwGH, VfGH)
 
 ## Nicht modelliert
 
+* @nicht-modelliert p1/t1/satz1: Fußnote zur Kundmachung im BGBl.
 * @nicht-modelliert p1/abs2: Was Reorganisation ist, eine Umschreibung.
 * @nicht-modelliert p4/abs2: Mit welchen Urkunden der Unternehmer den Bedarf glaubhaft macht.
 * @nicht-modelliert p10/abs1/satz1: Der Prüfer hat sich unverzüglich über die Lage des Unternehmens zu informieren.
@@ -134,7 +135,8 @@ structure Antrag where
   offenkundigInsolvent : Wertung
   deriving DecidableEq, Repr
 
-/-- **§§ 1 Abs 3, 4 Abs 2, 22 Abs 1 Z 1 mit den Erläuterungen:** Ist der Bedarf schon durch die Kennzahlen glaubhaft? Sind beide schlecht (`URG.Reorganisation`), ja. Sonst kann er sich aus anderen Unterlagen ergeben (`offen`). -/
+/-- **§§ 1 Abs 3, 4 Abs 2, 22 Abs 1 Z 1 mit den Erläuterungen:** Ist der Bedarf schon durch die Kennzahlen glaubhaft? Sind beide schlecht (`URG.Reorganisation`), ja. Sonst kann er sich aus anderen Unterlagen ergeben (`offen`).
+    * @key p1/abs3 -/
 def bedarfNachKennzahlen (k : Kennzahlen) : Wertung := if vermutungReorganisationsbedarf k then .ja else .offen
 
 /-- **§§ 1 Abs 1, 4 Abs 1, 5 Abs 1 Satz 1:** Was geschieht mit dem Antrag?

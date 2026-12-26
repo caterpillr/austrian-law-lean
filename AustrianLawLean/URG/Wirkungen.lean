@@ -245,7 +245,7 @@ theorem urg_kennenmuessen :
     k .ja .deckung .mussteBekanntSein .nein = .nein ∧ k .ja .deckung .offen .nein = .offen ∧ k .ja .mittelbarNachteilig .mussteBekanntSein .ja = .ja ∧ k .nein .anderes .offen .ja = .nein ∧ kriseTrotzSchwachemSchutz .nein .nein .deckung .bekannt .nein = .nein ∧ k .ja .mittelbarNachteilig .offen .ja = .ja := by
   decide
 
-/-- **§ 21:** Leiht eine Gesellschafterin nach dem Plan Geld, ersetzt es kein Eigenkapital. Ihr Überbrückungskredit bleibt gesperrt, wenn er es nach dem EKEG ist. -/
+/-- **§ 21:** Leiht eine Gesellschafterin nach dem Plan Geld, ersetzt es kein Eigenkapital. Ihr Überbrückungskredit ist nicht ausgenommen: Ob er gesperrt ist, sagt das EKEG. -/
 theorem urg_eigenkapitalersatz :
     ersetztEigenkapital .ja .ja = .nein ∧ ersetztEigenkapital .ja .nein = .ja ∧ ersetztEigenkapital .nein .nein = .nein ∧ ersetztEigenkapital .ja .offen = .offen ∧
     ersetztEigenkapital .ja (reorganisationsmassnahme false true ⟨2026, 3, 2⟩ (some ⟨2026, 6, 1⟩) ⟨2026, 3, 7⟩) = .ja := by

@@ -64,7 +64,7 @@ Fassung ab 1. August 2010 (§§ 22, 28; davor war vom Konkurs und Ausgleich die 
 ## Nicht modelliert
 
 * Welche Gesellschaft prüfpflichtig ist (§§ 221, 268 UGB) und wann die Verjährung eintritt; das URG sagt dazu nichts.
-* § 22 Abs 4: Andere Ansprüche, etwa wegen eines verspäteten Insolvenzantrags (§ 69 IO), bleiben daneben bestehen.
+* @nicht-modelliert p22/abs4: Andere Ansprüche, etwa wegen eines verspäteten Insolvenzantrags (§ 69 IO), bleiben daneben bestehen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -125,6 +125,7 @@ inductive Betroffen where
   deriving DecidableEq, Repr
 
 /-- **§ 22 Abs 1, 2:** Wessen Organ kann haften? `none`: eine Personengesellschaft ohne persönlich haftenden Gesellschafter oder ohne einen, der vertreten darf.
+    * @key p22/abs1
     * @key p22/abs2/satz1
     * @key p22/abs2/satz2 -/
 def wessenOrgan (pruefpflichtig betreibtUnternehmen : Bool) (r : Rechtstraeger) : Option Betroffen :=
@@ -149,7 +150,7 @@ structure Versuch where
   deriving DecidableEq, Repr
 
 /-- **§ 25 Satz 1:** Ist das Mitglied der Geschäftsführung befreit? Bei fehlendem Abschluss höchstens `offen`.
-    * @key p25/satz1 -/
+    * @key p25/t1/satz1 -/
 def befreit (g : Grund) (v : Versuch) : Wertung :=
   if (v.vorgeschlagen && v.zustimmung == some false) || v.wirksameWeisung then
     match g with
@@ -170,13 +171,13 @@ inductive Stimme where
   deriving DecidableEq, Repr
 
 /-- **§ 25 Satz 2:** Haftet diese Person anstelle der Geschäftsführung? Nur wenn die Geschäftsführung nach Satz 1 befreit ist.
-    * @key p25/satz2 -/
+    * @key p25/t1/satz2 -/
 def haftetStattdessen (geschaeftsfuehrungBefreit : Wertung) : Stimme → Wertung
   | .dafuer | .enthalten => .nein
   | .dagegen | .weisung => geschaeftsfuehrungBefreit
 
 /-- **§ 25 Satz 2 mit § 22 Abs 1:** Wie viel die Ablehnenden zusammen höchstens zahlen, in Cent: nicht mehr als die ungedeckten Schulden, nicht mehr als 100 000 Euro je Mitglied der Geschäftsführung und nicht mehr als 100 000 Euro je Ablehnendem.
-    * @key p25/satz2 -/
+    * @key p25/t1/satz2 -/
 def zusammen (ungedeckt geschaeftsfuehrer ablehnende : Nat) : Nat :=
   min ungedeckt (min (geschaeftsfuehrer * hoechstbetragCent) (ablehnende * hoechstbetragCent))
 
