@@ -47,7 +47,8 @@
       "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/KtnFischG/Eignung.lean",
-        "AustrianLawLean/KtnFischG/Fischkarte.lean"
+        "AustrianLawLean/KtnFischG/Fischkarte.lean",
+        "AustrianLawLean/JagdFischerei/Uebersicht.lean"
       ]
     },
     {

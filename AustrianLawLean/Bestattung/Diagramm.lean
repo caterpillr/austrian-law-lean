@@ -84,7 +84,7 @@ theorem urnebaum_wie_fachfunktionen :
     NOeBestG.Bestimmung.urneBewilligungW .nein = .ja ∧
     OoeLBG.Grab.urneAussen ⟨2026, 12, 25⟩ .keine false .ja = some .ohneBewilligungUnzulaessig ∧
     SbgLBG.Bestimmung.urneBewilligungW .nein = .offen ∧
-    StmkLBG.Urne.urneBewilligungW .ja .nein = .ja ∧
+    StmkLBG.Grab.urneAusserhalb ⟨2026, 12, 25⟩ .ja .ja .ja = some .zuErteilen ∧
     TirGSDG.Bestattung.urneAussenW TirGSDG.Bestattung.musterAntrag = .ja ∧
     VbgBestG.Bestimmung.urneAussenW ⟨false, false, false, false, false, false⟩ = .offen ∧
     WrLBG.Urne.bewilligungsfaehig WrLBG.Urne.musterUrne = .ja := by decide

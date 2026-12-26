@@ -103,7 +103,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/VbgJagdG/Jagdgebiet.lean"
+        "AustrianLawLean/VbgJagdG/Jagdgebiet.lean",
+        "AustrianLawLean/VbgJagdG/Grund.lean"
       ]
     },
     {
@@ -246,6 +247,20 @@
       "dateien": [
         "AustrianLawLean/VbgJagdG/Pacht.lean"
       ]
+    },
+    {
+      "kurz": "JagdG Vlbg 1988",
+      "gesetzesnummer": "20000567",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LVB40007371",
+      "hash": "sha256:a23c99f0c8bac7459de332f05d52052598d382f3a286fbce2b45663b1682bfff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgJagdG/Grund.lean"
+      ],
+      "land": "Vorarlberg"
     }
   ],
   "judikatur": [

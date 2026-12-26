@@ -190,6 +190,34 @@
       "dateien": [
         "AustrianLawLean/SbgJagdG/Wildschaden.lean"
       ]
+    },
+    {
+      "kurz": "Sbg. Jagdgesetz 1993",
+      "gesetzesnummer": "10000930",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB12008335",
+      "hash": "sha256:6a3234e0dcf608f17343c6d41f064893a0278497fb0c1f9e232ad7ea1e294eb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgJagdG/Grund.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. Jagdgesetz 1993",
+      "gesetzesnummer": "10000930",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LSB40016894",
+      "hash": "sha256:784d21eb390e4c393e3ba1564d0e52444cf97faa04a6b431d6bd4bf8f6bca430",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgJagdG/Grund.lean"
+      ],
+      "land": "Salzburg"
     }
   ]
 }
