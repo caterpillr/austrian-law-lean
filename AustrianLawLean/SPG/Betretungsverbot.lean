@@ -105,7 +105,8 @@ einschließlich dem Endtag.
 ## Nicht modelliert
 
 * Die Voraussetzungen im Einzelnen: Was „bestimmte Tatsachen“ und ein „gefährlicher Angriff“ sind
-  (§ 16 SPG), ist ein Parameter (`Lage.angriffAnzunehmen`). Verhältnismäßigkeit (§ 29, Abs 3 Satz 1).
+  (§ 16 SPG), ist ein Parameter (`Lage.angriffAnzunehmen`); siehe `SPG.GefaehrlicherAngriff`. Verhältnismäßigkeit (Abs 3 Satz 1): siehe
+  `SPG.Verhaeltnismaessigkeit`.
 * Die weiteren Pflichten bei der Anordnung (Abs 2 Z 1 bis 5: Schlüsselabnahme, Abgabestelle,
   Information), die Verständigung von Jugendhilfe und Opferschutzeinrichtung (Abs 4), die Dokumentation
   (Abs 6), die Aufhebung durch die Sicherheitsbehörde (Abs 7 Satz 2 und 3), das Verfahren zur Ladung.
@@ -154,7 +155,7 @@ def radiusMeter : Nat := 100
 /-- § 38a Abs 1 SPG: Die Voraussetzungen der Ermächtigung. Unbestimmte Begriffe sind Parameter. -/
 structure Lage where
   /-- Es ist auf Grund bestimmter Tatsachen anzunehmen, dass der Mensch einen gefährlichen Angriff auf
-      Leben, Gesundheit oder Freiheit begehen werde (Parameter; § 16 SPG, nicht modelliert). -/
+      Leben, Gesundheit oder Freiheit begehen werde (Parameter; zum gefährlichen Angriff siehe `SPG.GefaehrlicherAngriff`). -/
   angriffAnzunehmen : Bool
   /-- Ein Gefährdeter wohnt in der Wohnung. -/
   gefaehrdeterWohnt : Bool

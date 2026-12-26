@@ -129,7 +129,7 @@ offener Wertung ist das Ergebnis `ausschlussOffen`. (3) Fristen rechnen mit der 
 ## Nicht modelliert
 
 * Was „unverzüglich“ ist, Auskunftspflicht (§ 390), Aufwandsersatz (§ 392 zweiter Teil), Fundbehörde und
-  ihre Verwahrung (§ 14 Abs 5 SPG), Rechtsfolgen der Abgabe bei Dritten (Hotel, Lift).
+  ihre Verwahrung (§ 14 Abs 5 SPG; siehe `SPG.Behoerden`), Rechtsfolgen der Abgabe bei Dritten (Hotel, Lift).
 * Billiges Ermessen des Finderlohns (§ 393 Abs 2): nur als Ergebnis `ermessen`, der Betrag ist
   Parameter des Aufrufers.
 * Erkennbarkeit der erheblichen Bedeutung (§ 391 Z 2, § 393 Abs 2): Parameter.
