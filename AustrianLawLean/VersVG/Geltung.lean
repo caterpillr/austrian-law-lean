@@ -58,7 +58,7 @@ Das Gesetz gilt seit 6. April 1959. Die Tabelle umfasst alle Novellen, für die 
 * @nicht-modelliert p191c/abs23: Folgen eines späten Rücktritts, siehe `VersVG.RuecktrittLeben`.
 * @nicht-modelliert p191c/abs24/satz3: ebenso.
 * @nicht-modelliert p191c/abs19/satz2: Ende einzelner Vorschriften mit 30. September 2018.
-* Kleine Vereine und Versicherungen mit kleinen Beträgen (§ 188, bis Juni 2003): Die Aufsicht konnte abweichende Bedingungen erlauben.
+* @nicht-modelliert p188: Kleine Vereine und Versicherungen mit kleinen Beträgen: Die Aufsicht konnte bis Juni 2003 abweichende Bedingungen erlauben. Aufgehoben.
 
 Keine Rechtsauskunft. Siehe README.
 -/

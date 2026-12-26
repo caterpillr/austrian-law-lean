@@ -2296,9 +2296,9 @@ import AustrianLawLean.Fragen.VersicherungLebenKranken
 import AustrianLawLean.Fragen.VersicherungPraemie
 import AustrianLawLean.Fragen.VersicherungReise
 import AustrianLawLean.Fragen.VersicherungSchaden
-import AustrianLawLean.Fragen.VersicherungUnfall
 import AustrianLawLean.Fragen.Versicherungsvertrag
 import AustrianLawLean.Fragen.VersicherungTierTransport
+import AustrianLawLean.Fragen.VersicherungUnfall
 import AustrianLawLean.Fragen.Vertragsbedienstete
 import AustrianLawLean.Fragen.Verwaltungsabgaben
 import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
