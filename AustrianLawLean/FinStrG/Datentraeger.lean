@@ -32,7 +32,7 @@ Abfragen am 23. Dezember 2026: nach Norm §§ 92a bis 92h (VwGH und Justiz je 0)
 * **Den ganzen aufbereiteten Bestand sieht nur der Beschuldigte, dem das Gerät abgenommen wurde** (`finstrg_auswertung_rechte`), sonst nur noch der Rechtsschutzbeauftragte.
 * **Das Beweisverbot des § 92f hängt nur an der Anordnung,** nicht an Fehlern bei der Durchführung (`alsBeweisVerwertbar` hat dafür keine Eingabe).
 
-## Spannungen
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Verweise in den neuen Paragraphen, die nicht passen:** § 92g nimmt vom Zugriffsverbot nur den Fall des § 92b Abs 5 aus (Gefahr im Verzug), den neuerlichen Zugriff auf die Sicherung regelt aber § 92b Abs 6. Das Vorbild § 115k StPO nimmt den Fall des § 115f Abs 5 StPO aus, und das ist dort die neuerliche Anordnung. `zugriffErlaubt` liest Abs 6 mit; `zugriffErlaubtWortlaut` nimmt den Text beim Wort (`datentraeger_zugriff_lesarten`).
 * Ähnlich ohne Folge für das Ergebnis: § 92a Abs 2 Z 1 verweist für die Anordnung auf § 92b Abs 2 statt Abs 3, § 92b Abs 5 für die anderen Speicherorte auf „Abs. 1 Z 2“ statt Abs 2 Z 2, § 92d Abs 1 für das Ergebnis auf „§ 92 Abs 2 Z 4“ statt § 92a.

@@ -71,7 +71,9 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/AerzteG/Heilbehandlung.lean",
-        "AustrianLawLean/KAKuG/Aufnahme.lean"
+        "AustrianLawLean/KAKuG/Aufnahme.lean",
+        "AustrianLawLean/SKAG/Betrieb.lean",
+        "AustrianLawLean/StKAG/Betrieb.lean"
       ],
       "notiz": "Erste Hilfe bei drohender Lebensgefahr"
     },

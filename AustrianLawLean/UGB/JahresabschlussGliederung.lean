@@ -275,7 +275,8 @@ def aufzustellendeUnterlagen (lageberichtEntfaellt cgBerichtPflicht zahlungsberi
     (if cgBerichtPflicht then [.corporateGovernanceBericht] else []) ++ (if zahlungsberichtPflicht then [.zahlungsbericht] else [])
 
 /-- Abs 1 Satz 1: Ob die Aufstellung am `aufstellungstag` in den ersten fünf Monaten des Geschäftsjahrs liegt, das am `geschaeftsjahrBeginn` beginnt. `ja` bis zum
-    letzten Tag der fünf Monate, `nein` nach dem nach Art 5 EuFrÜb verschobenen Ende, dazwischen `offen` (zwei Lesarten, siehe `RechnungslegungFristen`).
+    nach Art 5 EuFrÜb verschobenen Ende der fünf Monate, danach `nein`; `offen` nur, wenn das Ende auf einen Karfreitag fällt (`RechnungslegungFristen.rechtzeitigBis`). Ohne die längere Frist der Pandemie (§ 3a COVID-19-GesG), die
+    `UGB.JahresabschlussPandemie.aufstellungRechtzeitig` rechnet.
     @key 10001702/p222/abs1/satz1 -/
 def aufstellungRechtzeitig (geschaeftsjahrBeginn aufstellungstag : Datum) : Wertung :=
   rechtzeitigBis (monateAbBeginn geschaeftsjahrBeginn 5) aufstellungstag

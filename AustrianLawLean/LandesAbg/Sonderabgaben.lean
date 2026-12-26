@@ -115,7 +115,7 @@ die Funktion `bauabgabe` rechnet nur die Formel des Abs 3; Abs 1 Satz 3, Abs 2, 
 * Die Deckelung der Unternehmer (100 ORF-Beiträge), die Aufteilung nach Arbeitslöhnen, die Vergütung der ORF-Beitrags Service GmbH (Kärnten 2,2 vH, Tirol 2,2 v. H., Salzburg 3,25 %).
 * Die weiteren Ausnahmen der Motorbootabgabe (modelliert ist nur die Einnahmengrenze der Gewerbsmäßigkeit, `gewerbsmaessigAnzunehmen`; als geltender Wert 2026 der Mindestbetrag der Verordnung LGBl. Nr. 93/2024 von 6.540 Euro), die Frist zur Geltendmachung der Gewerbsmäßigkeit.
 * Die Frist und Fälligkeit der Seuchenvorsorgeabgabe, die Aufteilung auf Miteigentümer (VwGH Ra 2022/13/0106).
-* Die Kurorte und Kurordnungen, die Ermäßigung bei Sozialversicherungsträgern (20 %), die Einhebung durch die Unterkunftgeber.
+* Die Kurorte und Kurordnungen und die Einhebung durch die Unterkunftgeber. Die weiteren Befreiungen und die Ermäßigung der Kurabgabe (§ 2 Abs 2 lit c bis i, Abs 3) stehen in `LandesAbg.KurabgabeBefreiung`.
 * Salzburg: Die Landes-Rundfunkabgabe ist als Gesetzestext ausgewiesen (`salzburg_rundfunk_gesetz`), ob sie angewendet wird, ist offen.
 
 Keine Rechtsauskunft. Siehe README.
@@ -243,7 +243,7 @@ def seuche (f : Fassung) (s : Stufe) (liter : Nat) : Nat :=
 
 /-- Die Kurabgabe für `naechte` Nächte bei einem Satz `satz` (Cent je Nacht) und dem Alter des Gastes in vollendeten Jahren.
     `none`: Der Satz überschreitet den Höchstbetrag von 1 Euro (§ 3 Abs 1); befreit sind Kinder bis zur Vollendung des 15. Lebensjahres
-    und Personen mit Hauptwohnsitz im Kurort (§ 2 Abs 2 lit a und b). -/
+    und Personen mit Hauptwohnsitz im Kurort (§ 2 Abs 2 lit a und b). Die weiteren Befreiungen und die Ermäßigung stehen in `LandesAbg.KurabgabeBefreiung`. -/
 def kurabgabe (satz naechte alter : Nat) (hauptwohnsitzImKurort : Bool) : Option Nat :=
   if satz ≤ 100 then some (if alter < 15 ∨ hauptwohnsitzImKurort = true then 0 else satz * naechte) else none
 

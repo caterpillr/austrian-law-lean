@@ -13,8 +13,9 @@
       "nummer": "2",
       "dokumentnummer": "LSB40031099",
       "dateien": [
-        "AustrianLawLean/SbgCampG/Begriff.lean",
-        "AustrianLawLean/Fragen/Campingplatz.lean"
+        "AustrianLawLean/Fragen/Campingplatz.lean",
+        "AustrianLawLean/SbgCampG/Ausserhalb.lean",
+        "AustrianLawLean/SbgCampG/Begriff.lean"
       ],
       "hash": "sha256:c77d4a6cd13ff2859f273b1dab351faca50bb278014bdb43edf6a87c45512547",
       "hash_art": "norm-text-v1",
@@ -156,6 +157,20 @@
       "hash": "sha256:c94e79cea9f919bdf9a261fc664d373c85c28ccee9bab905c8c10822ea85e769",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14"
+    },
+    {
+      "kurz": "S.CampG",
+      "gesetzesnummer": "20000849",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LSB40014888",
+      "hash": "sha256:cef91bedc494779fbdf9559fa0b6aeae58e6f1a5205ea99a8cf4163a2089c27f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgCampG/Ausserhalb.lean"
+      ]
     }
   ],
   "judikatur": [

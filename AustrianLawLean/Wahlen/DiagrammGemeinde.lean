@@ -126,7 +126,7 @@ def diagrammKnoten : List Knoten :=
       `AustrianLawLean.Wahlen.Uebersicht.gemeindeWaehlt,
     knoten "wienUndNichtOesterreich" "Wien, aber nicht\nösterreichisch?" .zwischen
       `AustrianLawLean.Wahlen.Uebersicht.gemeindeWaehlt (risLand "LWI40005972"),
-    knoten "euBurgenlandOhneEintragung" "Burgenland, Unionsbürger:\nweder in der Wählerevidenz\nnoch (Zweitwohnsitz) bis zum\nStichtag beantragt?" .zwischen
+    knoten "euBurgenlandOhneEintragung" "Burgenland, mit EU-Staats-\nbürgerschaft: Fehlt die\nEintragung in die\nWählerevidenz?" .zwischen
       `AustrianLawLean.Wahlen.Uebersicht.gemeindeWaehlt (risLand "LBG40024267"),
     knoten "ja" "Ja, wenn Sie am Stichtag\nim Wählerverzeichnis stehen\nund kein Gericht Sie\nausgeschlossen hat." .erfuellt
       `AustrianLawLean.Wahlen.Uebersicht.gemeindeWaehlt,

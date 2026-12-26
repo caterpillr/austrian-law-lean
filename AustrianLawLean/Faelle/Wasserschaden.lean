@@ -118,4 +118,9 @@ theorem gewaehrleistung_verjaehrt :
     ABGB.VerjaehrungSchadenersatz.ende berger = some (tagNr 2026 12 6) := by
   decide
 
+/-- Teil 2, Gegenprobe mit Art 5 EuFrÜb (`ABGB.VerjaehrungHemmung.endeZivil`, Issue #932): Für dieses Ende am Sonntag ergibt die Regel des Zivilrechts denselben Montag wie `endeRsp`. -/
+theorem sonntag_art5_derselbe_tag :
+    ABGB.VerjaehrungHemmung.endeZivil Grundlagen.Fristende.argKalender endeOhneVerschiebung = .am endeRsp := by
+  decide +kernel
+
 end AustrianLawLean.Faelle.Wasserschaden

@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.EisbBFG.Geltung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Beförderungsausschluss, Beschwerdefristen und Schlichtung durch apf (§§ 19, 20 EisbBFG; §§ 22a, 78a EisbG; §§ 1, 2, 5, 6, 8a PFAG; §§ 1, 2, 4, 6, 14, 16, 18, 19 AStG)
@@ -237,7 +238,9 @@ und `pfagAblehnungMitteilungFristgerecht` liefern unmittelbar eine `Wertung` nac
 
 **Annahmen:** (1) Die Monatsfristen des § 78a Abs 4 EisbG werden als volle Monate (`wartezeitMonate`)
 angegeben; für die Jahresfrist des § 6 Abs 2 PFAG und die Verjährungshemmung des § 6 Abs 3 PFAG / § 18 AStG
-wird tagesgenau über `AVG.Fristen` (`Datum`, `Tag`, `plusJahre`) gerechnet. (2) Unzumutbare Belästigung (Abs 1 Z 1 bis 4),
+wird tagesgenau über `AVG.Fristen` (`Datum`, `Tag`, `plusJahre`) gerechnet. Fällt der Jahrestag auf einen
+freien Tag, ist der Ausgang bis zum nächsten Werktag offen (`.jahresfristOffen`, Issue #932): Ob Art 5 EuFrÜb auf diesen Jahrestag anzuwenden ist, sagt
+weder der Text noch eine gelesene Entscheidung. (2) Unzumutbare Belästigung (Abs 1 Z 1 bis 4),
 schwerwiegender Verstoß, begründeter Fall (3 Monate), Hochkomplexität (§ 6 Abs 1 PFAG), Mutwilligkeit
 (§ 6 Abs 2 PFAG), „umgehend“ (§ 6 Abs 4 Satz 1 PFAG) und „gehörige Fortsetzung“ (§ 6 Abs 3 PFAG / § 18 AStG)
 sind Parameter (Wertungen als `Grundlagen.Wertung.Wertung`, siehe Abschnitt „Wertungen“). (3) **Lesarten zu
@@ -299,6 +302,7 @@ namespace AustrianLawLean.EisbBFG.Schlichtung
 
 open AustrianLawLean.AVG.Fristen
 open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Fristende (Regel argKalender)
 
 /-! ## § 19 EisbBFG: Beförderungsausschluss und Behindertenklausel-Lesarten -/
 
@@ -643,6 +647,8 @@ inductive ApfAblehnungsgrund where
   /-- Zeitpunkt der Befassung des Unternehmers liegt bei Einbringung mehr als ein Jahr zurück (§ 6 Abs 2
       PFAG; § 6 Abs 6 Z 4 AStG gestattet Verfahrensregeln mit einer Frist von zumindest einem Jahr). -/
   | befassungUeberEinJahr
+  /-- Der Jahrestag fällt auf einen freien Tag und die Beschwerde ging bis zum nächsten Werktag ein: ob das Jahr dann noch läuft, ist offen. -/
+  | jahresfristOffen
   /-- Mutwilliges Vorbringen oder ernsthafte Beeinträchtigung des effektiven Betriebs der apf (§ 6 Abs 2
       PFAG, § 6 Abs 6 Z 1 und 5 AStG). -/
   | mutwilligOderBetriebsbeeintraechtigend
@@ -651,27 +657,47 @@ inductive ApfAblehnungsgrund where
   | mutwilligOderBeeintraechtigungOffen
   deriving DecidableEq, Repr
 
-/-- § 6 Abs 2 PFAG (vgl. § 6 Abs 6 Z 4 AStG: gesetzliche/verfahrensrechtliche Frist von zumindest einem
+/-- § 6 Abs 2 PFAG (§ 6 Abs 6 Z 4 AStG erlaubt Verfahrensregeln mit zumindest einem
     Jahr): Darf die apf die Behandlung der Beschwerde ablehnen? „mehr als ein Jahr zurückliegt“ bedeutet
-    streng nach dem Jahrestag (`(plusJahre befassungDatum 1).toTag < einbringungTag`) und steht dann auch bei
-    `mutwilligOderBeeintraechtigend = .offen` fest; innerhalb eines Jahres entscheidet die Wertung. -/
+    nach dem Wortlaut „nach dem Jahrestag“. Fällt der Jahrestag auf einen Samstag, Sonntag oder Feiertag, ist offen, ob er nach
+    Art 5 EuFrÜb auf den nächsten Werktag rückt (**Lesart**: die Frist wird wie eine Handlungsfrist des Verbrauchers gerechnet;
+    Gegenlesart: ein bloßer Zeitablauf; der Karfreitag nach Issue #832 kommt dazu; ebenso, ob das Jahr als zurückberechnete Frist nach Art 1 Abs 1 EuFrÜb ausgenommen ist). Bis zum Jahrestag steht kein Ablauf, nach dem spätesten
+    verschobenen Ende steht er fest, auch bei `mutwilligOderBeeintraechtigend = .offen`; dazwischen ist `.jahresfristOffen`, außer die Mutwilligkeit steht
+    schon fest (`.ja`): dann darf abgelehnt werden, wie immer das Jahr ausgeht. -/
 def apfAblehnungPruefen (befassungDatum : Datum) (einbringungTag : Tag)
     (mutwilligOderBeeintraechtigend : Wertung) : ApfAblehnungsgrund :=
-  if (plusJahre befassungDatum 1).toTag < einbringungTag then .befassungUeberEinJahr
+  if (Regel.zivilrecht.ende (argKalender) (plusJahre befassungDatum 1).toTag).spaet < einbringungTag then .befassungUeberEinJahr
   else match mutwilligOderBeeintraechtigend with
     | .ja => .mutwilligOderBetriebsbeeintraechtigend
-    | .nein => .keiner
-    | .offen => .mutwilligOderBeeintraechtigungOffen
+    | m => if (plusJahre befassungDatum 1).toTag < einbringungTag then .jahresfristOffen
+      else match m with
+        | .offen => .mutwilligOderBeeintraechtigungOffen
+        | _ => .keiner
 
-/-- § 6 Abs 2 PFAG: Beidseitige Grenzabsicherung der Ein-Jahres-Ablehnungsgrenze (Befassung 15. 3. 2025:
-    am 15. 3. 2026 bei verneinter Mutwilligkeit `.nein` kein Ablehnungsgrund, bei `.offen`
-    `.mutwilligOderBeeintraechtigungOffen`, bei `.ja` `.mutwilligOderBetriebsbeeintraechtigend`; am 16. 3. 2026
-    steht `.befassungUeberEinJahr` auch bei `.offen` fest). -/
+/-- § 6 Abs 2 PFAG: Bis zum Jahrestag der Befassung kommt nie der Ablehnungsgrund der Jahresfrist und nie ihr Offen-Ausgang. -/
+theorem pfag_bis_jahrestag_kein_jahresgrund (d : Datum) (t : Tag) (m : Wertung) (h : t ≤ (plusJahre d 1).toTag) :
+    apfAblehnungPruefen d t m ≠ .befassungUeberEinJahr ∧ apfAblehnungPruefen d t m ≠ .jahresfristOffen := by
+  have h1 : ¬ (plusJahre d 1).toTag < t := Nat.not_lt.mpr h
+  have h2 : ¬ (Regel.zivilrecht.ende (argKalender) (plusJahre d 1).toTag).spaet < t := by
+    refine Nat.not_lt.mpr (Nat.le_trans h ?_)
+    exact Nat.le_trans (Grundlagen.Fristende.ende_frueh_nie_frueher _ _ _) (Grundlagen.Fristende.ende_frueh_le_spaet _ _ _)
+  cases m <;> simp [apfAblehnungPruefen, h1, h2]
+
+example : apfAblehnungPruefen ⟨2025, 3, 15⟩ (tagNr 2026 3 15) .nein ≠ .jahresfristOffen :=
+  (pfag_bis_jahrestag_kein_jahresgrund _ _ _ (by decide)).2
+
+/-- § 6 Abs 2 PFAG: Beidseitige Grenzabsicherung der Ein-Jahres-Ablehnungsgrenze. Befassung am Freitag, 13. März 2026: am Samstag, 13. März 2027, liegt das Jahr nicht zurück, am Montag, 15. März, ist es offen (der Jahrestag ist ein Samstag),
+    am 16. März steht `.befassungUeberEinJahr` auch bei `.offen` fest. Befassung am 15. März 2025 (Jahrestag Sonntag): am 16. März 2026 ist es offen, am 17. März steht der Ablauf fest. -/
 theorem pfag_ein_jahr_ablehnung_grenze :
+    apfAblehnungPruefen ⟨2026, 3, 13⟩ (tagNr 2027 3 13) .nein = .keiner ∧
+    apfAblehnungPruefen ⟨2026, 3, 13⟩ (tagNr 2027 3 13) .offen = .mutwilligOderBeeintraechtigungOffen ∧
+    apfAblehnungPruefen ⟨2026, 3, 13⟩ (tagNr 2027 3 15) .nein = .jahresfristOffen ∧
+    apfAblehnungPruefen ⟨2026, 3, 13⟩ (tagNr 2027 3 15) .offen = .jahresfristOffen ∧
+    apfAblehnungPruefen ⟨2026, 3, 13⟩ (tagNr 2027 3 15) .ja = .mutwilligOderBetriebsbeeintraechtigend ∧
+    apfAblehnungPruefen ⟨2026, 3, 13⟩ (tagNr 2027 3 16) .offen = .befassungUeberEinJahr ∧
     apfAblehnungPruefen ⟨2025, 3, 15⟩ (tagNr 2026 3 15) .nein = .keiner ∧
-    apfAblehnungPruefen ⟨2025, 3, 15⟩ (tagNr 2026 3 15) .offen = .mutwilligOderBeeintraechtigungOffen ∧
-    apfAblehnungPruefen ⟨2025, 3, 15⟩ (tagNr 2026 3 16) .offen = .befassungUeberEinJahr ∧
-    apfAblehnungPruefen ⟨2025, 3, 15⟩ (tagNr 2026 3 15) .ja = .mutwilligOderBetriebsbeeintraechtigend := by
+    apfAblehnungPruefen ⟨2025, 3, 15⟩ (tagNr 2026 3 16) .nein = .jahresfristOffen ∧
+    apfAblehnungPruefen ⟨2025, 3, 15⟩ (tagNr 2026 3 17) .nein = .befassungUeberEinJahr := by
   decide
 
 /-- § 6 Abs 7 AStG (AStG-Höchstfrist): Verständigungsfrist von höchstens drei Wochen (21 Tagen) nach Eingang
