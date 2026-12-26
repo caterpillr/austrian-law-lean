@@ -39,12 +39,16 @@
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/BAO/Abgabentermine.lean",
+        "AustrianLawLean/FLAG/BeitragsAusnahmen.lean",
         "AustrianLawLean/FLAG/Dienstgeberbeitrag.lean",
         "AustrianLawLean/WKG/Kammerumlage.lean"
       ],
       "notiz": "Abs 5: 2,7 v.H. ab 2028 im geltenden Text; NOR40279691 (ab 2028-01-01, BGBl. I Nr. 62/2026): Abs 4 lit f (Altersausnahme ab 60) aufgehoben, § 55 Abs 72 Z 2 (NOR40280955); im Modell ab dem Kalenderjahr 2028 nicht mehr angewendet (Dienstgeberbeitrag.beitrag)",
       "bekannt": [
         "NOR40279691"
+      ],
+      "historisch": [
+        "NOR40259144"
       ]
     },
     {
@@ -390,6 +394,252 @@
       "dateien": [
         "AustrianLawLean/FLAG/Ausland.lean",
         "AustrianLawLean/FLAG/Mehrkindzuschlag.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "30f",
+      "dokumentnummer": "NOR40269650",
+      "hash": "sha256:f94e68cd84bc63d17eeaf4952a04ea740f418101b38a3e2129a94c2e8380c212",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FLAG/Freifahrten.lean"
+      ],
+      "historisch": [
+        "NOR40217814"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "30g",
+      "dokumentnummer": "NOR40124758",
+      "hash": "sha256:aef6bdbb676d6270682b19117e4403748ea2f3249de9d23473b391b25aff4f40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FLAG/Freifahrten.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "30h",
+      "dokumentnummer": "NOR40217815",
+      "hash": "sha256:96a743e33f49bde7f872f001a0a10b77458da4f7ff9e9052d89d430e5cf69ec2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FLAG/Freifahrten.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "30j",
+      "dokumentnummer": "NOR40269651",
+      "hash": "sha256:f352768a7f33c6464b4bf2c4269e8ae4e7f62a12e608dbade9023e0eadbdfb60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FLAG/Freifahrten.lean"
+      ],
+      "historisch": [
+        "NOR40217816"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "30k",
+      "dokumentnummer": "NOR40143525",
+      "hash": "sha256:0e1b7f18f006cdc0c4d804dffdfd9868c892ebb05b75829b3c47e4df1f6141f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FLAG/Freifahrten.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "30l",
+      "dokumentnummer": "NOR12095407",
+      "hash": "sha256:21bd1c87aee8a63ebf8c88efc0957715114078f08cc8a24e7ae557f8af033e76",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FLAG/Freifahrten.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "30m",
+      "dokumentnummer": "NOR40124762",
+      "hash": "sha256:9a7dbdc562d8df9d84bdcd5485cbbe9b1413498321a0a6a5ab65c2fa966cc364",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FLAG/Lehrlingsfahrtenbeihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "30n",
+      "dokumentnummer": "NOR40269652",
+      "hash": "sha256:301f58d7c521eef63da0a08dd548c0ead7daf31939cdcb8a60895d1abd3e3818",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FLAG/Lehrlingsfahrtenbeihilfe.lean"
+      ],
+      "historisch": [
+        "NOR40036151"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "30o",
+      "dokumentnummer": "NOR40269653",
+      "hash": "sha256:79efc881026f7ee1434a1fbb20b6f4d14cf626bd7aac0c99a2e80ae1e310dd75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FLAG/Lehrlingsfahrtenbeihilfe.lean"
+      ],
+      "historisch": [
+        "NOR40143526"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "30p",
+      "dokumentnummer": "NOR40217817",
+      "hash": "sha256:31cdabaa887d492889cca99e8b3dc7f9b3d0c8de42cd31f1ce19dc29cb87b232",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FLAG/Lehrlingsfahrtenbeihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40124764",
+      "hash": "sha256:1cf8f589082b7fef64c2d8e61aa3ad30ea416076c04e2fb75730ca3555a262a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FLAG/Schulbuecher.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "31a",
+      "dokumentnummer": "NOR40124765",
+      "hash": "sha256:390dd5378de3cce977199f1f3333fd78049b570e0c9cca1dbfba8c298368163d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FLAG/Schulbuecher.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "31c",
+      "dokumentnummer": "NOR40217818",
+      "hash": "sha256:d82a1e02bcb81353ddccf687f826cebfc61cb317629f29bd080afcc304bf6ea0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FLAG/Schulbuecher.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "31d",
+      "dokumentnummer": "NOR40217819",
+      "hash": "sha256:86eb6d520a017dedf3d8c9c82649a8be272cd6a91bc2fb468b245bb6875e5066",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FLAG/Schulbuecher.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "31e",
+      "dokumentnummer": "NOR40217820",
+      "hash": "sha256:e6218db1993838088a78409f422c36213531b80f575534a07c82a2141d8cc26f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FLAG/Schulbuecher.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "31h",
+      "dokumentnummer": "NOR40019312",
+      "hash": "sha256:c3a7c6eb64b54c6f823012ebf6a6f65a3193ccffb87da20bbefef5e591fd8ae3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FLAG/Schulbuecher.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "38a",
+      "dokumentnummer": "NOR40231913",
+      "hash": "sha256:c26afdbef7fea8f92979d6e2af381be6763d36a314da983a8ebea7bc1e850036",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "38b",
+      "dokumentnummer": "NOR12095431",
+      "hash": "sha256:17205316f08493009d9f29d5326ba2b3cd8db53da91a290980dde039d5800a11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/FLAG/Haerteausgleich.lean"
       ]
     }
   ],

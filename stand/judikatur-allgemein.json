@@ -2204,6 +2204,54 @@
       "dateien": [
         "AustrianLawLean/VbgWBFG/Antragsberechtigung.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §30f",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Freifahrten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §30h",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Freifahrten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §30j",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Freifahrten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §30k",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Freifahrten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §31",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Schulbuecher.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §31d",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Schulbuecher.lean"
+      ]
     }
   ]
 }

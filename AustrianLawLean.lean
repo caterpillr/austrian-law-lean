@@ -1653,12 +1653,17 @@ import AustrianLawLean.FLAG.Anspruchsberechtigte
 import AustrianLawLean.FLAG.Ausland
 import AustrianLawLean.FLAG.Ausschluss
 import AustrianLawLean.FLAG.BeitragLandwirtschaft
+import AustrianLawLean.FLAG.BeitragsAusnahmen
 import AustrianLawLean.FLAG.Dienstgeberbeitrag
 import AustrianLawLean.FLAG.Familienbeihilfe
+import AustrianLawLean.FLAG.Freifahrten
 import AustrianLawLean.FLAG.Freiwilligendienst
+import AustrianLawLean.FLAG.Haerteausgleich
 import AustrianLawLean.FLAG.Kalender
+import AustrianLawLean.FLAG.Lehrlingsfahrtenbeihilfe
 import AustrianLawLean.FLAG.Mehrkindzuschlag
 import AustrianLawLean.FLAG.Rueckforderung
+import AustrianLawLean.FLAG.Schulbuecher
 import AustrianLawLean.FLAG.Schulfahrtbeihilfe
 import AustrianLawLean.FLAG.Studienzeit
 import AustrianLawLean.FLAG.Ueberbrueckung
@@ -1867,6 +1872,7 @@ import AustrianLawLean.Fragen.FlurverfassungAbfindung
 import AustrianLawLean.Fragen.Formvorschriften
 import AustrianLawLean.Fragen.Freiberufler
 import AustrianLawLean.Fragen.FreieBerufeZugang
+import AustrianLawLean.Fragen.Freifahrten
 import AustrianLawLean.Fragen.Freiheit
 import AustrianLawLean.Fragen.Freiwilligendienst
 import AustrianLawLean.Fragen.Freiwilligenorganisation
