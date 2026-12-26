@@ -1825,6 +1825,7 @@ import AustrianLawLean.Fragen.FinanzstrafrechtUebergang
 import AustrianLawLean.Fragen.FinanzstrafrechtVerfahren
 import AustrianLawLean.Fragen.FinanzstrafrechtVollzug
 import AustrianLawLean.Fragen.FirmenbuchGericht
+import AustrianLawLean.Fragen.Firmenkrise
 import AustrianLawLean.Fragen.Fischerei
 import AustrianLawLean.Fragen.FischereiLaender
 import AustrianLawLean.Fragen.FischereiReviere
@@ -4777,7 +4778,10 @@ import AustrianLawLean.UmwG.Ablauf
 import AustrianLawLean.UmwG.Errichtung
 import AustrianLawLean.UmwG.Uebergang
 import AustrianLawLean.UmwG.Umwandlung
+import AustrianLawLean.URG.Haftung
 import AustrianLawLean.URG.Reorganisation
+import AustrianLawLean.URG.Verfahren
+import AustrianLawLean.URG.Wirkungen
 import AustrianLawLean.UrhG.Bildnis
 import AustrianLawLean.UrhG.Nutzung
 import AustrianLawLean.UrhG.Schutzdauer
