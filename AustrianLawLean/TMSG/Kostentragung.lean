@@ -64,7 +64,7 @@ ist nicht gelesen), §§ 40, 41 und 50 (je 0). Kein Rechtssatz.
 
 ## Befunde
 
-* **Beschlussfähigkeit des Beirats: acht von fünfzehn** (`beirat_mindestens_acht`): Die Mitglieder nach § 40 Abs 3 sind fünfzehn;
+* **Beschlussfähigkeit des Beirats: acht von fünfzehn** (`beirat_beschlussfaehig_ab_acht`): Die Mitglieder nach § 40 Abs 3 sind fünfzehn;
   „mindestens die Hälfte“ verlangt acht.
 * **Die fünf Säumnistage zählen nur Werktage** (`saeumnis_ostern`): Wird am Gründonnerstag 2027 (25. März) fällig, läuft die Frist wegen
   Karfreitag, Wochenende und Ostermontag bis Montag, 5. April.
@@ -83,7 +83,7 @@ ist nicht gelesen), §§ 40, 41 und 50 (je 0). Kein Rechtssatz.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 21, 40, 41, 50 MSG Tir (Kostentragung, Säumnis, Stundung, Beirat, Löschfristen) | `saeumnis_ostern`, `beirat_mindestens_acht`, `terminverlust_beispiel`
+-- Modultabelle: §§ 21, 40, 41, 50 MSG Tir (Kostentragung, Säumnis, Stundung, Beirat, Löschfristen) | `saeumnis_ostern`, `beirat_beschlussfaehig_ab_acht`, `terminverlust_beispiel`
 
 namespace AustrianLawLean.TMSG.Kostentragung
 
@@ -242,7 +242,7 @@ def mussGeloeschtSein (ende heute : Datum) (ausnahme : Bool) : Option Wertung :=
 /-! ## Sätze -/
 
 /-- § 21 Abs 5: Der Beitrag übersteigt nie 35 v. H. der Landeskosten. -/
-theorem beitrag_grenze (s : Datum) (k v n : Nat) (h : gemeindebeitrag s k v = some n) : 100 * n ≤ 35 * k := by
+theorem gemeindebeitrag_hoechstens (s : Datum) (k v n : Nat) (h : gemeindebeitrag s k v = some n) : 100 * n ≤ 35 * k := by
   unfold gemeindebeitrag at h
   split at h
   · cases h
@@ -304,7 +304,7 @@ theorem terminverlust_spaeter_2027 :
   decide +kernel
 
 /-- § 40 Abs 3 und 10: Von fünfzehn Mitgliedern müssen acht anwesend sein. -/
-theorem beirat_mindestens_acht (n : Nat) (hn : n ≤ 15) : beschlussfaehig ⟨2027, 1, 1⟩ true true n = some true ↔ 8 ≤ n := by
+theorem beirat_beschlussfaehig_ab_acht (n : Nat) (hn : n ≤ 15) : beschlussfaehig ⟨2027, 1, 1⟩ true true n = some true ↔ 8 ≤ n := by
   have h : Datum.le ⟨2024, 1, 1⟩ ⟨2027, 1, 1⟩ = true := by decide
   unfold beschlussfaehig
   have hm : beiratsmitglieder = 15 := rfl

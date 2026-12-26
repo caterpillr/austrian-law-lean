@@ -357,7 +357,7 @@ theorem uebergang_ab_einlangen (s e1 e2 t : Datum) (a w : Nat) (h1 : Datum.le e1
   simp only [h1, h2]
 
 /-- § 24 Abs 1: Es geht nie mehr über als die Aufwendungen. -/
-theorem uebergang_grenze (s t : Datum) (p : Bool) (e : Option Datum) (a w n : Nat) (h : uebergang s p e t a w = some n) : n ≤ w ∧ n ≤ a := by
+theorem uebergang_hoechstens (s t : Datum) (p : Bool) (e : Option Datum) (a w n : Nat) (h : uebergang s p e t a w = some n) : n ≤ w ∧ n ≤ a := by
   unfold uebergang at h
   split at h
   · cases h
