@@ -141,12 +141,10 @@ mit dem Abschlusstag 28. Dezember 2015 (`beispielAlt`, alte Rechtslage).
   ABGB** (`NOR12018602`) trägt die Verfallsklausel (Sittenwidrigkeit, OGH RS0016688).
 * Die gesetzliche Höchstbeitragsgrundlage je Kalendertag (§ 108 Abs 3 ASVG, Modul `ASVG.Beitragsgrundlage`)
   nimmt der Prüfer aus den Kundmachungen (je Art 1 § 1 Z 2): 2015 155,00 Euro (BGBl. II Nr. 288/2014), 2016
-  162,00 Euro (BGBl. II Nr. 417/2015), 2026 231,00 Euro (BGBl. II Nr. 263/2025); für andere Abschlussjahre wurde
-  keine gelesen und die Entgeltgrenze ist dann nicht prüfbar (`Hinweis.entgeltgrenzeUnbekannt`). Für 2027
-  steht nach § 108 Abs 3 ASVG in der Fassung ab 1. Jänner 2027 (`NOR40279633`) nur die Formel (231 Euro mal
-  Aufwertungszahl 2027, plus 5 Euro, auf volle Euro gerundet; `ASVG.Beitragsgrundlage.hbg2027Euro`); die
-  Aufwertungszahl 2027 ist am 7. Dezember 2026 in keiner Kundmachung im RIS (die Verordnung für 2027 fehlt),
-  deshalb bleibt 2027 hier `none`, nie hochgerechnet (Issue #114, teilweise). Welches Jahr
+  162,00 Euro (BGBl. II Nr. 417/2015), 2026 231,00 Euro (BGBl. II Nr. 263/2025), 2027
+  247,00 Euro (BGBl. II Nr. 386/2026); für andere Abschlussjahre wurde
+  keine gelesen und die Entgeltgrenze ist dann nicht prüfbar (`Hinweis.entgeltgrenzeUnbekannt`). Der Betrag 2027
+  folgt auch aus der Formel des § 108 Abs 3 ASVG (`ASVG.Beitragsgrundlage.hbg2027Euro`). Welches Jahr
   maßgeblich ist, sagt das Gesetz nicht (es spricht vom Entgelt des letzten Monats des Arbeitsverhältnisses); der
   Prüfer nimmt das Jahr des Abschlusses (Annahme, `Hinweis.entgeltLetzterMonat`).
   **Stand der Fundstellen zu Issue #114 (9. 12. 2026, im RIS und auf parlament.gv.at gelesen, keine bindende
@@ -173,8 +171,7 @@ mit dem Abschlusstag 28. Dezember 2015 (`beispielAlt`, alte Rechtslage).
   eine Aussage zum Stichtag der Höchstbeitragsgrundlage ist das nicht). Der Ausschussbericht 1215 d. B. XXII. GP
   (2005, Einführung der Entgeltgrenze) nennt keine Höchstbeitragsgrundlage eines Jahres. Das Modell bleibt
   deshalb bei der Annahme (Abschlussjahr), obwohl die gelesenen Entscheidungen eher für das Jahr der Beendigung
-  sprechen (eigene Würdigung); danach würde ein Abschluss 2025 mit Ende 2027 mit der Höchstbeitragsgrundlage 2027
-  (nicht prüfbar, siehe oben) geprüft.
+  sprechen (eigene Würdigung); danach würde ein Abschluss 2025 mit Ende 2027 mit der Höchstbeitragsgrundlage 2027 geprüft.
 
 ## Rechtsprechung (OGH-Rechtssätze, im RIS gelesen)
 
@@ -316,16 +313,19 @@ def entgeltFaktor (abschluss : Datum) : Nat := if ab2015 abschluss then 20 else 
 
 /-- Die tägliche Höchstbeitragsgrundlage nach § 108 Abs 3 ASVG in Cent für das Jahr, soweit sie in einer
     Kundmachung im RIS gelesen wurde: 2015 (BGBl. II Nr. 288/2014, Art 1 § 1 Z 2: 155,00 Euro), 2016
-    (BGBl. II Nr. 417/2015: 162,00 Euro), 2026 (BGBl. II Nr. 263/2025: 231,00 Euro). Andere Jahre: `none`;
-    für 2027 fehlt die Kundmachung der Aufwertungszahl (§ 108 Abs 3 ASVG ab 1. Jänner 2027, `NOR40279633`),
+    (BGBl. II Nr. 417/2015: 162,00 Euro), 2026 (BGBl. II Nr. 263/2025: 231,00 Euro), 2027 (BGBl. II Nr. 386/2026: 247,00 Euro). Andere Jahre: `none`,
     der Betrag wird nicht hochgerechnet. -/
 def hbgTagFuer : Nat → Option Nat
   | 2015 => some 15500
   | 2016 => some 16200
   | 2026 => some 23100
+  | 2027 => some ASVG.Beitragsgrundlage.hbgTag2027
   | _ => none
 
 theorem hbgTagFuer_2026 : hbgTagFuer 2026 = some ASVG.Beitragsgrundlage.hbgTag2026 := rfl
+
+/-- 2027: das 20fache der Höchstbeitragsgrundlage sind 4 940 Euro (20 mal 247 Euro); 2028 ist nicht modelliert. -/
+theorem hbgTagFuer_2027 : hbgTagFuer 2027 = some 24700 ∧ (hbgTagFuer 2027).map (20 * ·) = some 494000 ∧ hbgTagFuer 2028 = none := by decide
 
 /-! ## Eingabe: der Vertrag, wie er vorliegt -/
 

@@ -50,3 +50,7 @@ An veröffentlichten Ergebnissen keine. `Grundlagen.DiagrammLinks.risUrl` baut f
 
 Erste Fassung: zwölf Änderungen (Zelle Zelt, Ortsangabe, Erlaubnis, Link, Modulpfad, Baumzelle, Lärm-Ausnahme, Bettelmerkmal, Datum im Text,
 entfallene Zeile, Spaltenkopf, Satz im Modul): alle erkannt.
+
+## Gate
+
+Volles Gate am 26. Dezember 2026 auf `0bd1d39f2`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).

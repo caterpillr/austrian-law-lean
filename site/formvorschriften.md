@@ -131,7 +131,7 @@ Der Baum prüft nur die Form ([Modell](AustrianLawLean/Formvorschriften/Diagramm
 
 * **Behörde:** Sagt das Verwaltungsrecht nichts anderes, reicht auch das Wort am Schalter oder am Telefon. Beschwerden und Eingaben, an die eine Frist geknüpft ist, müssen schriftlich sein (Ausnahme: Einspruch gegen die Strafverfügung). E-Mail geht nur, wenn die Behörde keine eigene Übermittlung vorschreibt.
 * **Finanzamt:** Eine E-Mail zählt nicht als Eingabe (VwGH Ra 2015/15/0007). Bis 31. 12. 2026 geht auch ein Fax, aber nicht für Erklärungen und Rückzahlungsanträge; ob Fax ab 2027 noch zählt, ist offen. Mündlich nimmt das Finanzamt nur in Ausnahmen an.
-* **Gericht:** Wir haben nur die Wege bei Zivilgerichten geprüft. Ob eine E-Mail oder ein Fax zählen kann, ist offen; nehmen Sie einen der genannten Wege. Zu Protokoll geht es nur ohne Anwalt, und nicht für Berufung und Rekurs.
+* **Gericht:** Wir haben nur die Wege bei Zivilgerichten geprüft. Ob eine E-Mail oder ein Fax zählen kann, ist offen; nehmen Sie einen der genannten Wege. Zu Protokoll geht es nur ohne Anwalt, und nicht für Berufung und Rekurs. Bei einem Streitwert über 5 000 Euro brauchen Sie vor dem Bezirksgericht meist einen Anwalt, vor dem Arbeitsgericht in erster Instanz nicht ([§ 27 ZPO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40106053/NOR40106053.html), [Modell](AustrianLawLean/ZPO/Anwaltspflicht27.lean); § 39 Abs 3 ASGG).
 
 ## Fragen dazu
 

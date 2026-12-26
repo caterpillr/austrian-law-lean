@@ -168,7 +168,7 @@ def bilanzBeigefuegt240 (tag : Datum) (beigefuegt : Bool) : Option Ausgang :=
   seit ab239 tag (notwendigeBedingung (Wertung.ofBool beigefuegt))
 
 /-- **§ 240 Abs 2 Satz 2 mit § 220 Abs 3 Satz 3:** Liegt der Stichtag der Bilanz höchstens neun Monate vor der Anmeldung? Wie bei der Verschmelzung
-    (`GmbHG.Verschmelzung96.anmeldungEnde96`).
+    (`GmbHG.Verschmelzung96.anmeldungEnde96`), auch mit dem offenen Ende im Frühjahr 2020.
     * @key p240/abs2/satz2 -/
 def bilanzRechtzeitig240 (k : Fristkalender) (stichtag anmeldung : KalenderTag) : Option Wertung :=
   seit ab239 anmeldung.val ((GmbHG.Verschmelzung96.anmeldungEnde96 k stichtag).rechtzeitig anmeldung.val.toTag)

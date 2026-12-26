@@ -24,7 +24,7 @@ KURZTEXT = ('("site/formvorschriften.md", "formvorschriften.html", "Formvorschri
 
 # SHA-256 (10 Stellen) je Tabellenzeile und des Textes außerhalb der Tabellen.
 SOLL_ZEILEN: list[str] = ['bc8ead2799', '427440c7e2', '3a11e7cf41', '816e24f6cb', '6be087bbc2', 'ce74e5bd7a', '27e3565ef3', '446b89f9c7', '24ff388560', '427f42f025', '3270b580d9', 'b3685bc0b8', '675a8b3b27', '8e66812577', '0d6b1dce91', 'e6646c6c39', '0d4a8bc5c8', 'ed61439c08', '527d4046b7', '3ecfc00e0b', '2998d74645', 'bec2794fd9', '5bf17d35b3', '1e496d3212', '273911a2b5', '97971fb21a', '8b93788d3e', 'fd473c166d', 'aaf01c6bc8', '3cd15102d2', '3bd5803ddd', '61199ea32d', '2d9f4e3f3a', '087f6207bb', 'c7be5d3ca0', 'b66cf37483', 'edf477e7a5', '1b5553f687', '3ca7dca435', 'b09f77fdbd', '49a658b141', '21fbe3f9ee', '0f3b5d7c51', '98370fd1aa']
-SOLL_REST = "7c916972bf"
+SOLL_REST = "05131758f1"
 
 SOLL_FRAGEN = "99b4c41cf2"
 

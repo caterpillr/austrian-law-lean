@@ -8,6 +8,34 @@
       "kurz": "BAO",
       "gesetzesnummer": "10003940",
       "art": "§",
+      "nummer": "120",
+      "dokumentnummer": "NOR40145156",
+      "hash": "sha256:a1885b225b2d5dc98b4deb7600fa77de4f62358220987f06f1ccbe8e343a924b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Anzeigen.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "NOR40104655",
+      "hash": "sha256:eaa91b4638c5487f4b1ae0c27e7289e5b93316b36e15294d53cf9b76e7c66147",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAO/Anzeigen.lean",
+        "AustrianLawLean/Meldepflichten/Uebersicht.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
       "nummer": "124",
       "dokumentnummer": "NOR40173915",
       "hash": "sha256:c59b56d511ddd91ff5fbd35efc96b08df0af8f1c09e101bd0c7eaafbae8f3edf",

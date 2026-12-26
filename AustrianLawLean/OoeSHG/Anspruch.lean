@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Oberösterreichisches Sozialhilfegesetz 1998: Persönliche Voraussetzungen (§ 6 Oö. SHG)
@@ -35,6 +36,12 @@ Die Fünfjahresfrist des Abs 4 ist im Modell 60 volle Monate (Lesart). Die Leist
 diesem Gesetz im Oö. Sozialhilfe-Ausführungsgesetz (nicht modelliert); dieses Modul regelt nur, wer nach § 6 berechtigt
 ist, nicht die Höhe.
 
+## Geltungsbeginn
+
+§ 6 Abs 4 (der engere Personenkreis für §§ 18 und 19) gilt in der geltenden Fassung seit 1. Jänner 2020 (LGBl. Nr. 107/2019). Die
+Fassung davor (`LOO12009139`, gelesen zum 31. Dezember 2019) hatte keinen Abs 4; `personenkreis1819Am` antwortet deshalb für frühere
+Tage `none`. Die Funktionen ohne Datum rechnen die geltende Fassung.
+
 ## Rechtsprechung
 
 Abgefragt (17. 12. 2026, RIS): `judikatur "SHG Oö 1998 §6"` beim `Vwgh` (2 Rechtssätze, gelesen) und beim `Lvwg` (0 Treffer). Beide
@@ -62,8 +69,9 @@ Hilfe (§§ 7, 9), nicht die hier modellierten Abs 2 bis 4; kein Rechtssatz ist 
   wenn zwingend geboten und festgestellt) im Einzelnen: als Wertung `gleichstellungAbs4` eingegeben, nicht hergeleitet; ebenso
   der Vorbehalt „unbeschadet zwingender völkerrechtlicher oder unionsrechtlicher Verpflichtungen“ in Satz 1.
 * Der Begriff „rechtmäßiger Aufenthalt“ und die Frage, wann eine Ausnahme von der Sichtvermerkspflicht vorliegt: Eingaben.
-* Die Leistungen des Lebensunterhalts und deren Höhe (Oö. Sozialhilfe-Ausführungsgesetz), der Kostenbeitrag (§ 9) und die Rückersatz-
-  pflicht (§ 10 f.).
+* Die Leistungen des Lebensunterhalts und deren Höhe (Oö. Sozialhilfe-Ausführungsgesetz). Kostenbeitrag, Heimanspruch und Kosten
+  Dritter stehen in `OoeSHG.Leistung`, Rückerstattung in `OoeSHG.Rueckerstattung`, Ersatz und Verjährung in `OoeSHG.Ersatz` und
+  `OoeSHG.Verjaehrung` (§ 10 ist entfallen).
 * Die Gesetzesstellen in § 18 Abs 2 bis 6 und § 19 Abs 2 bis 4 im Einzelnen.
 
 Keine Rechtsauskunft. Siehe README.
@@ -242,5 +250,24 @@ theorem ohne_aufenthalt_nur_haerte :
 theorem ohne_ooe_feststehend :
     form { musterFremd 60 with aufenthaltOoe := false, haerte := offen } = .keine := by
   decide
+
+/-! ## Geltungsbeginn des Abs 4 -/
+
+/-- Seit diesem Tag gilt § 6 mit Abs 4. -/
+def giltAbAbs4 : AustrianLawLean.Grundlagen.Datum := ⟨2020, 1, 1⟩
+
+/-- § 6 Abs 4 an einem `stichtag` (Tag, für den Hilfe nach §§ 18, 19 begehrt wird): vor dem 1. Jänner 2020 `none`, weil die frühere
+    Fassung Abs 4 nicht hatte und das Modell sie nicht rechnet. -/
+def personenkreis1819Am (stichtag : AustrianLawLean.Grundlagen.Datum) (p : Person) : Option Wertung :=
+  if AustrianLawLean.Grundlagen.Datum.lt stichtag giltAbAbs4 then none else some (personenkreis1819 p)
+
+/-- **Vor 2020 keine Antwort** für jeden Stichtag vor dem 1. Jänner 2020. -/
+theorem personenkreis_vor_2020 (s : AustrianLawLean.Grundlagen.Datum) (p : Person)
+    (h : AustrianLawLean.Grundlagen.Datum.lt s giltAbAbs4 = true) : personenkreis1819Am s p = none := by
+  simp [personenkreis1819Am, h]
+
+example : personenkreis1819Am ⟨2019, 12, 31⟩ (musterFremd 24) = none ∧
+    personenkreis1819Am ⟨2026, 1, 1⟩ (musterFremd 24) = some .nein ∧
+    personenkreis1819Am ⟨2026, 1, 1⟩ (musterFremd 60) = some .ja := by decide +kernel
 
 end AustrianLawLean.OoeSHG.Anspruch

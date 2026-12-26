@@ -34,7 +34,8 @@
       "dateien": [
         "AustrianLawLean/Landesverfassung/Aufloesung.lean",
         "AustrianLawLean/Landesverfassung/Wahlrecht.lean",
-        "AustrianLawLean/Landesverfassung/Wien.lean"
+        "AustrianLawLean/Landesverfassung/Wien.lean",
+        "AustrianLawLean/WrGWO/Wahlrecht.lean"
       ],
       "land": "Wien",
       "notiz": "Auflösung des Landtages, Neuwahlfristen; Doppelrolle der Wiener Organe, Untersuchungsantrag; Wahlalter und Wahlperiode (geltend seit 1. 1. 2014)"
@@ -209,6 +210,20 @@
       ],
       "land": "Wien",
       "notiz": "Doppelrolle der Wiener Organe, Untersuchungsantrag (geltend seit 1. 1. 2024)"
+    },
+    {
+      "kurz": "WStV",
+      "gesetzesnummer": "20000308",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LWI40005625",
+      "hash": "sha256:1df685722dee7bfe06d30c04b1413966b7de970a13d6da9bb785a5a2d6aa091a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WrGWO/Wahlrecht.lean"
+      ]
     }
   ]
 }
