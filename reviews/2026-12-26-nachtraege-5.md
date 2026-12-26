@@ -95,3 +95,7 @@ Keine Entscheidung widerspricht einer Funktion.
   * sechs Lücken in Zweigen, die dieser Zweig nicht geändert hat: vier Ausgänge in
     `ABGB.Schenkungsanrechnung.pruefeHinzurechnungPflichtteil` (§§ 784, 785, 782 Abs 2) und die Grenzen 20 Wochenstunden und
     drei Monate in `AMSG.Weiterbildungsbeihilfe.pruefe` (offen).
+
+## Gate
+
+Volles Gate am 26. Dezember 2026 auf `90f0325fa`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).

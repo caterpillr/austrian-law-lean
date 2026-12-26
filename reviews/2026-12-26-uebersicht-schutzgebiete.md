@@ -55,3 +55,7 @@ Bau der geänderten Module und Fragen mit `--wfail`. Mutation und Seitentest: si
 Zweitprüfung.
 
 Korrekturen an bestehenden Modulen: keine.
+
+## Gate
+
+Volles Gate am 26. Dezember 2026 auf `90f0325fa`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
