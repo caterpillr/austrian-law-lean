@@ -127,3 +127,7 @@ Vorhandene Module sind unverändert.
 Stand bei Abgabe: `tools/mutiere.py -j 1` über die acht Module, 671 von 699 gültigen Mutanten getötet. Nach dem Review wurden die
 geänderten und neuen Definitionen erneut mutiert: 309 von 312 gültigen Mutanten getötet, die drei Überlebenden sind gleichwertig
 (Einzelheiten im Review-Bericht unter ‚Erledigung‘).
+
+## Gate
+
+Volles Gate am 26. Dezember 2026 auf `bc87c27c7`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
