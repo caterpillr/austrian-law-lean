@@ -19,6 +19,9 @@ Die Bestimmungen (Dokumentnummern `LNO…`):
 * **§ 126 Abs 6 und 15** (`LNO40085308`): „§ 79 Abs. 1a tritt mit Ablauf des 31. Dezember 2026 außer Kraft.“ und „§ 79 Abs. 1a
   in der Fassung des Landesgesetzes LGBl. Nr. 10/2026 tritt am 1. Jänner 2025 in Kraft.“ Für den 2. Jänner 2027 führt das RIS
   zwei Fassungen des § 79: eine ohne Abs 1a (`LNO40055284`, ab 1. Jänner 2027) und die mit Abs 1a (`LNO40085260`).
+* **§ 69d Abs 2** (`LNO40085246`): „Fremdwährungsfinanzierungen sind unzulässig.“
+* **§ 73 Abs 6 und § 83 Abs 6:** „Für die Dauer außergewöhnlicher Verhältnisse (§ 44 Abs. 4) kann von der Frist zur Vorlage an den
+  Gemeinderat abgewichen werden.“ Das Modell kennt diese Ausnahme nicht.
 * **§ 83 Abs 5** (`LNO40085264`): Der Entwurf des Rechnungsabschlusses ist „vor der Vorlage an den Gemeinderat, die spätestens
   drei Monate nach Ablauf des Finanzjahres zu erfolgen hat, zwei Wochen hindurch im Gemeindeamt zur öffentlichen Einsicht
   aufzulegen“.
@@ -114,7 +117,7 @@ def entwurfRechtzeitig (jahr : Nat) (erstellt stichtag : Datum) : Option Wertung
 def vorlageRechtzeitig (jahr : Nat) (vorgelegt stichtag : Datum) : Option Wertung :=
   seit beginn2026 stichtag (vorDemTagRueckwaerts ⟨jahr, 1, 1⟩ vorgelegt 14)
 
-/-- § 73 Abs 1: Auflage „durch zwei Wochen“. -/
+/-- § 73 Abs 1: Auflage „durch zwei Wochen“ (Rechenhilfe ohne Stichtag). -/
 def auflageReicht (tage : Nat) : Bool := decide (14 ≤ tage)
 
 /-! ## § 79: Kassenkredite -/
@@ -134,8 +137,9 @@ def geltenderProzent (gesetzlich : Nat) (gemeinderat : Option Nat) : Nat :=
   | none => gesetzlich
 
 /-- § 79: Ist ein Stand an Kassenkrediten von `betrag` Cent zulässig, bei Erträgen des Ergebnisvoranschlags von `ertraege` Cent?
+§ 69d Abs 2: in Fremdwährung nie (vor dem 27. Jänner 2026: ältere Fassung nicht gelesen, `offen`).
 Ab 2027 werden beide Lesarten zu § 126 Abs 6 gerechnet (mit Abs 1a; nur die 10 % des Abs 1); wo sie abweichen: `offen`. -/
-def kassenkreditZulaessig (betrag ertraege : Nat) (gemeinderat : Option Nat) (fuerInvestition : Bool) (jahr : Nat)
+def kassenkreditZulaessig (betrag ertraege : Nat) (gemeinderat : Option Nat) (fuerInvestition fremdwaehrung : Bool) (jahr : Nat)
     (stichtag : Datum) : Option Wertung :=
   match kassenkreditProzent jahr with
   | none => none
@@ -143,7 +147,8 @@ def kassenkreditZulaessig (betrag ertraege : Nat) (gemeinderat : Option Nat) (fu
     let mit1a := !fuerInvestition && imAnteil betrag ertraege (geltenderProzent p gemeinderat) 100
     let ohne1a := imAnteil betrag ertraege (geltenderProzent 10 gemeinderat) 100
     seit beginnKassen stichtag
-      (if jahr < 2027 then Wertung.ofBool mit1a
+      (if fremdwaehrung then (if Datum.le beginn2026 stichtag then .nein else .offen)
+       else if jahr < 2027 then Wertung.ofBool mit1a
        else if mit1a && ohne1a && !fuerInvestition then .ja
        else if !mit1a && !ohne1a then .nein
        else .offen)
@@ -165,7 +170,8 @@ theorem gemeinderat_senkt_nur (p : Nat) (g : Option Nat) : geltenderProzent p g 
   · exact Nat.le_refl _
 
 /-- Für Investitionen bejaht das Modell einen Kassenkredit in keinem Jahr. -/
-theorem nie_fuer_investition (b e : Nat) (g : Option Nat) (j : Nat) (s : Datum) : kassenkreditZulaessig b e g true j s ≠ some .ja := by
+theorem nie_fuer_investition (b e : Nat) (g : Option Nat) (w : Bool) (j : Nat) (s : Datum) :
+    kassenkreditZulaessig b e g true w j s ≠ some .ja := by
   unfold kassenkreditZulaessig seit
   split
   · simp
@@ -178,7 +184,7 @@ theorem nie_fuer_investition (b e : Nat) (g : Option Nat) (j : Nat) (s : Datum) 
 /-- Bis 10 % (ohne niedrigeren Satz des Gemeinderates, nicht für Investitionen) ist der Kassenkredit in jedem Jahr ab 2025
 zulässig, unter beiden Lesarten. -/
 theorem bis_zehn_prozent_sicher (b e j : Nat) (s : Datum) (hj : 2025 ≤ j) (hb : imAnteil b e 10 100 = true)
-    (hs : Datum.le beginnKassen s = true) : kassenkreditZulaessig b e none false j s = some .ja := by
+    (hs : Datum.le beginnKassen s = true) : kassenkreditZulaessig b e none false false j s = some .ja := by
   have hp : ∃ p, kassenkreditProzent j = some p ∧ 10 ≤ p := by
     unfold kassenkreditProzent
     repeat' split
@@ -190,21 +196,22 @@ theorem bis_zehn_prozent_sicher (b e j : Nat) (s : Datum) (hj : 2025 ≤ j) (hb 
     exact Nat.le_trans hb (Nat.mul_le_mul_left e h10)
   unfold kassenkreditZulaessig seit
   simp only [hp, geltenderProzent, h1, hb, Bool.not_false, Bool.and_self, ite_eq_left hs]
-  split <;> rfl
+  simp [Wertung.ofBool]
 
 /-- Beispiel: 2026 sind 16 % möglich, ein Cent mehr nicht; 2027 ist alles über 10 % bis 16 % offen; 2030 sind es 10 %. -/
-example : kassenkreditZulaessig 1600 10000 none false 2026 ⟨2026, 3, 1⟩ = some .ja ∧
-    kassenkreditZulaessig 1601 10000 none false 2026 ⟨2026, 3, 1⟩ = some .nein ∧
-    kassenkreditZulaessig 1000 10000 none false 2027 ⟨2027, 3, 1⟩ = some .ja ∧
-    kassenkreditZulaessig 1001 10000 none false 2027 ⟨2027, 3, 1⟩ = some .offen ∧
-    kassenkreditZulaessig 1600 10000 none false 2027 ⟨2027, 3, 1⟩ = some .offen ∧
-    kassenkreditZulaessig 1601 10000 none false 2027 ⟨2027, 3, 1⟩ = some .nein ∧
-    kassenkreditZulaessig 100 10000 none true 2027 ⟨2027, 3, 1⟩ = some .offen ∧
-    kassenkreditZulaessig 100 10000 none true 2026 ⟨2026, 3, 1⟩ = some .nein ∧
-    kassenkreditZulaessig 1001 10000 none false 2030 ⟨2030, 3, 1⟩ = some .nein ∧
-    kassenkreditZulaessig 1600 10000 (some 15) false 2026 ⟨2026, 3, 1⟩ = some .nein ∧
-    kassenkreditZulaessig 1600 10000 none false 2024 ⟨2026, 3, 1⟩ = none ∧
-    kassenkreditZulaessig 1600 10000 none false 2026 ⟨2024, 12, 31⟩ = none := by decide +kernel
+example : kassenkreditZulaessig 1600 10000 none false false 2026 ⟨2026, 3, 1⟩ = some .ja ∧
+    kassenkreditZulaessig 1601 10000 none false false 2026 ⟨2026, 3, 1⟩ = some .nein ∧
+    kassenkreditZulaessig 1000 10000 none false false 2027 ⟨2027, 3, 1⟩ = some .ja ∧
+    kassenkreditZulaessig 1001 10000 none false false 2027 ⟨2027, 3, 1⟩ = some .offen ∧
+    kassenkreditZulaessig 1600 10000 none false false 2027 ⟨2027, 3, 1⟩ = some .offen ∧
+    kassenkreditZulaessig 1601 10000 none false false 2027 ⟨2027, 3, 1⟩ = some .nein ∧
+    kassenkreditZulaessig 100 10000 none true false 2027 ⟨2027, 3, 1⟩ = some .offen ∧
+    kassenkreditZulaessig 100 10000 none true false 2026 ⟨2026, 3, 1⟩ = some .nein ∧
+    kassenkreditZulaessig 1001 10000 none false false 2030 ⟨2030, 3, 1⟩ = some .nein ∧
+    kassenkreditZulaessig 1600 10000 (some 15) false false 2026 ⟨2026, 3, 1⟩ = some .nein ∧
+    kassenkreditZulaessig 1600 10000 none false false 2024 ⟨2026, 3, 1⟩ = none ∧
+    kassenkreditZulaessig 1600 10000 none false false 2026 ⟨2024, 12, 31⟩ = none ∧
+    kassenkreditZulaessig 100 10000 none false true 2026 ⟨2026, 3, 1⟩ = some .nein := by decide +kernel
 
 example : kassenkreditProzent 2027 = some 16 ∧ kassenkreditProzent 2028 = some 14 ∧ kassenkreditProzent 2029 = some 12 ∧
     kassenkreditProzent 2030 = some 10 := by decide
@@ -267,7 +274,7 @@ theorem ueber_zehn_immer (m : Massnahme) (s : Datum) (ha : m.art ≠ .grundstuec
   rw [ite_eq_left hs, hn, hb]
   rfl
 
-/-- Befreite Maßnahmen brauchen keine Genehmigung. -/
+/-- Bei befreiten Maßnahmen lautet die Antwort nie „Genehmigung nötig“. -/
 theorem befreit_nie (m : Massnahme) (s : Datum) (hb : m.befreit = .ja) : genehmigungNoetig m s ≠ some .ja := by
   unfold genehmigungNoetig seit
   rw [hb]
@@ -288,36 +295,64 @@ example : genehmigungNoetig ⟨.darlehenOderHaftung, 30000000, 1000000000, 0, .n
 
 /-- § 90 Abs 4 Z 1: befreit ist der Verkauf nur, wenn ein Gutachten vor dem Beschluss vorliegt und der Kaufpreis den darin
 ausgewiesenen Verkehrswert nicht unterschreitet (OGH 5 Ob 20/20g: eine Schätztoleranz hilft nicht). -/
-def verkaufBefreit (gutachtenVorBeschluss : Bool) (kaufpreis verkehrswert : Nat) : Bool :=
-  gutachtenVorBeschluss && decide (verkehrswert ≤ kaufpreis)
+def verkaufBefreit (gutachtenVorBeschluss : Bool) (kaufpreis verkehrswert : Nat) (stichtag : Datum) : Option Bool :=
+  seit beginn2026 stichtag (gutachtenVorBeschluss && decide (verkehrswert ≤ kaufpreis))
 
 /-- Unter dem Gutachtenswert ist der Verkauf nach Z 1 nie befreit. -/
-theorem verkauf_unter_wert_nicht_befreit (g : Bool) (p w : Nat) (h : p < w) : verkaufBefreit g p w = false := by
-  unfold verkaufBefreit
-  cases g <;> simp
-  omega
+theorem verkauf_unter_wert_nicht_befreit (g : Bool) (p w : Nat) (s : Datum) (h : p < w) : verkaufBefreit g p w s ≠ some true := by
+  have hn : decide (w ≤ p) = false := by
+    rw [decide_eq_false_iff_not]
+    omega
+  unfold verkaufBefreit seit
+  rw [hn, Bool.and_false]
+  split <;> simp
 
 /-- Beispiel: Verkehrswert 100 000 Euro, Kaufpreis 90 000 Euro (innerhalb von ± 15 %) ist nicht befreit. -/
-example : verkaufBefreit true 9000000 10000000 = false ∧ verkaufBefreit true 10000000 10000000 = true ∧
-    verkaufBefreit false 10000000 10000000 = false := by decide
+example : verkaufBefreit true 9000000 10000000 ⟨2026, 3, 1⟩ = some false ∧ verkaufBefreit true 10000000 10000000 ⟨2026, 3, 1⟩ = some true ∧
+    verkaufBefreit false 10000000 10000000 ⟨2026, 3, 1⟩ = some false ∧ verkaufBefreit true 10000000 10000000 ⟨2026, 1, 26⟩ = none := by
+  decide +kernel
 
 /-! ## § 90 Abs 7: Genehmigungsfiktion -/
 
-/-- § 90 Abs 7: Gilt die Genehmigung am Tag `tag` als erteilt, weil die Landesregierung nicht entschieden hat?
-`gehoer` sagt, ob Parteiengehör ohne Anforderung von Unterlagen gewahrt wurde (sechs statt drei Monate). -/
-def alsErteilt (einlangen tag : Datum) (entschieden gehoer : Bool) (stichtag : Datum) : Option Wertung :=
+/-- § 90 Abs 7 Satz 2 bis 4: wie das Parteiengehör gewahrt wurde. Bei angeforderten Unterlagen ist `fristbeginn` das Einlangen
+der Stellungnahme der Gemeinde, fehlen darin erforderliche Unterlagen, das Einlangen der Unterlagen; `none` heißt: noch nicht
+eingelangt. -/
+inductive Gehoer where
+  | keines
+  | ohneUnterlagen
+  | unterlagenAngefordert (fristbeginn : Option Datum)
+
+/-- § 90 Abs 7: Gilt die Genehmigung am Tag `tag` als erteilt, weil die Landesregierung nicht entschieden hat? -/
+def alsErteilt (einlangen tag : Datum) (entschieden : Bool) (gehoer : Gehoer) (stichtag : Datum) : Option Wertung :=
   seit beginn2026 stichtag
-    (if entschieden then .nein else Wertung.nicht (binnenMonaten einlangen tag (if gehoer then 6 else 3)))
+    (if entschieden then .nein
+     else match gehoer with
+       | .keines => Wertung.nicht (binnenMonaten einlangen tag 3)
+       | .ohneUnterlagen => Wertung.nicht (binnenMonaten einlangen tag 6)
+       | .unterlagenAngefordert none => .nein
+       | .unterlagenAngefordert (some b) => Wertung.nicht (binnenMonaten b tag 3))
 
 /-- Nach einer Entscheidung der Landesregierung gibt es keine Fiktion. -/
-theorem entschieden_keine_fiktion (e t s : Datum) (g : Bool) : alsErteilt e t true g s ≠ some .ja := by
+theorem entschieden_keine_fiktion (e t s : Datum) (g : Gehoer) : alsErteilt e t true g s ≠ some .ja := by
   unfold alsErteilt seit
   split <;> simp
 
-/-- Beispiel: Antrag am 1. Februar 2027: am 1. Mai noch nicht, am 4. Mai erteilt; mit Parteiengehör erst später. -/
-example : alsErteilt ⟨2027, 2, 1⟩ ⟨2027, 4, 30⟩ false false ⟨2027, 2, 1⟩ = some .nein ∧
-    alsErteilt ⟨2027, 2, 1⟩ ⟨2027, 5, 4⟩ false false ⟨2027, 2, 1⟩ = some .ja ∧
-    alsErteilt ⟨2027, 2, 1⟩ ⟨2027, 5, 4⟩ false true ⟨2027, 2, 1⟩ = some .nein := by decide +kernel
+/-- Solange die Stellungnahme zu angeforderten Unterlagen fehlt, gibt es keine Fiktion. -/
+theorem ohne_stellungnahme_keine_fiktion (e t s : Datum) (d : Bool) :
+    alsErteilt e t d (.unterlagenAngefordert none) s ≠ some .ja := by
+  unfold alsErteilt seit
+  split
+  · cases d <;> simp
+  · simp
+
+/-- Beispiel: Antrag am 1. Februar 2027: am 30. April noch nicht, am 4. Mai erteilt; mit Parteiengehör oder angeforderten
+Unterlagen erst später. -/
+example : alsErteilt ⟨2027, 2, 1⟩ ⟨2027, 4, 30⟩ false .keines ⟨2027, 2, 1⟩ = some .nein ∧
+    alsErteilt ⟨2027, 2, 1⟩ ⟨2027, 5, 4⟩ false .keines ⟨2027, 2, 1⟩ = some .ja ∧
+    alsErteilt ⟨2027, 2, 1⟩ ⟨2027, 5, 4⟩ false .ohneUnterlagen ⟨2027, 2, 1⟩ = some .nein ∧
+    alsErteilt ⟨2027, 2, 1⟩ ⟨2027, 5, 4⟩ false (.unterlagenAngefordert none) ⟨2027, 2, 1⟩ = some .nein ∧
+    alsErteilt ⟨2027, 2, 1⟩ ⟨2027, 9, 2⟩ false (.unterlagenAngefordert (some ⟨2027, 6, 1⟩)) ⟨2027, 2, 1⟩ = some .ja := by
+  decide +kernel
 
 /-! ## §§ 73 Abs 1 und 2 an einem Jahr -/
 

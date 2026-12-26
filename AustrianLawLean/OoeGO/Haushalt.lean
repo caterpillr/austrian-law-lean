@@ -11,7 +11,8 @@ Die Bestimmungen (Dokumentnummern `LOO…`):
 
 * **§ 79 Abs 2** (`LOO40021582`): Ein Nachtragsvoranschlag ist jedenfalls erforderlich, „wenn Kreditüberschreitungen oder
   -übertragungen insgesamt 10 % der Einzahlungen der laufenden Geschäftstätigkeit gemäß dem Gemeindevoranschlag übersteigen“
-  (Z 1) oder der Haushaltsausgleich nicht mehr gegeben ist (Z 2).
+  (Z 1) oder durch eine Kreditüberschreitung der Haushaltsausgleich oder der Ausgleich eines investiven Einzelvorhabens nicht
+  mehr gegeben ist (Z 2; beides ist die Eingabe `ausgleichVerloren`).
 * **§ 83** (`LOO40021583`): Kassenkredite, die auf Euro lauten, mit fixem oder EURIBOR-gebundenem Zinssatz; „aus den Einzahlungen
   der laufenden Geschäftstätigkeit binnen Jahresfrist zurückzuzahlen“ und höchstens „ein Viertel der Einzahlungen der laufenden
   Geschäftstätigkeit“; durch Verordnung der Landesregierung „bis zu einem Drittel“ (Abs 3). Für Investitionen nur, wenn der
@@ -70,6 +71,7 @@ Leasingelements nach einer anderen Gemeindeordnung: OGH 25. Juni 2021, 8 Ob 103/
 
 * §§ 76 bis 78 (Voranschlag, Kundmachung, Haushaltsprovisorium), 80, 82, 84 Abs 1 (Zweck, Bedarf, Risikoanalyse als
   Voraussetzungen), Abs 2 (Verordnung), Abs 6 (Veranlagungen), 85 Abs 1, 2, 5 und 6 (Haftungsziele, Befristung), 86, 91.
+* § 106 Abs 1 Z 3 (Immobilienleasing: immer genehmigungspflichtig, ohne eigene Funktion).
 * § 106 Abs 2 (Versagungsgründe), Abs 3 Satz 3 (Hinweis in der Urkunde), Abs 4 (Anleihen).
 * § 76 Abs 6: Der Gemeinderat setzt mit dem Voranschlag die Höhe der allenfalls aufzunehmenden Kassenkredite und Darlehen
   fest. Ob ein Betrag diese Höhe einhält, prüft kein Ergebnis des Modells; ein Ja heißt nur: die Grenzen des § 83 bzw. § 84

@@ -29,6 +29,9 @@ Die Bestimmungen (Dokumentnummern `LST…`):
   Ergebnishaushaltes und die Sicherstellung der Liquidität nicht gefährdet ist“; Entscheidung „innerhalb von drei Monaten ab
   Einlangen“, bei Erhebungen oder Parteiengehör sechs.
 
+**§ 81a Abs 1** (`LST40024950`): „Derivative Finanzgeschäfte ohne Grundgeschäft sowie Finanzgeschäfte mit Fremdwährungsrisiko
+dürfen nicht eingegangen werden.“ Die Genehmigungsfrage (`genehmigungNoetig`) prüft dieses Verbot nicht.
+
 ## Geltungsbeginn
 
 § 77 ab dem 18. April 2024, §§ 78, 80 und 82 im Modell ab dem 1. Jänner 2020 (in Kraft seit 1. Juli 2019, aber nach § 106e Abs 4 sind für das
@@ -61,8 +64,8 @@ keiner Genehmigung“.
 
 * **Kassenstärker höchstens ein Sechstel (`StmkGO.Haushalt.kassenstaerkerZulaessig`).**
 * **Unter den Grenzen wird trotzdem beantragt.** Die Geschäfte des Abs 2 erklärt die Aufsichtsbehörde formlos für frei.
-* **Darlehen an andere sind nie frei (`gewaehrung_nie_frei`).** Auch ein sehr kleines Darlehen, das die Gemeinde gibt, braucht
-  die Genehmigung.
+* **Gewährte Darlehen sind nicht nach der Höhe frei (`gewaehrung_nie_frei`).** Auch ein sehr kleines Darlehen, das die Gemeinde
+  gibt, braucht die Genehmigung; ausgenommen sind Gehaltsvorschüsse für Gemeindebedienstete (Abs 6 Z 3).
 * **Zweites Vierteljahr nur der Rest (`zweites_viertel_rest`).**
 
 ## Nicht modelliert
@@ -88,18 +91,18 @@ open AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
 
 /-! ## § 82: Kassenstärker -/
 
-/-- § 82 Abs 2: Ist ein Stand von `betrag` Cent zulässig, bei Erträgen des Ergebnisvoranschlags von `ertraege` Cent? -/
-def kassenstaerkerZulaessig (betrag ertraege : Nat) (stichtag : Datum) : Option Bool :=
-  seit ⟨2020, 1, 1⟩ stichtag (imAnteil betrag ertraege 1 6)
+/-- § 82 Abs 2 und § 81a Abs 1 (kein Fremdwährungsrisiko): Ist ein Stand von `betrag` Cent zulässig, bei Erträgen des Ergebnisvoranschlags von `ertraege` Cent? -/
+def kassenstaerkerZulaessig (betrag ertraege : Nat) (fremdwaehrungsrisiko : Bool) (stichtag : Datum) : Option Bool :=
+  seit ⟨2020, 1, 1⟩ stichtag (!fremdwaehrungsrisiko && imAnteil betrag ertraege 1 6)
 
 /-- Über einem Sechstel der Erträge ist ein Kassenstärker nie zulässig. -/
-theorem ueber_sechstel_nie (b e : Nat) (s : Datum) (h : e < b * 6) : kassenstaerkerZulaessig b e s ≠ some true := by
+theorem ueber_sechstel_nie (b e : Nat) (w : Bool) (s : Datum) (h : e < b * 6) : kassenstaerkerZulaessig b e w s ≠ some true := by
   have hn : imAnteil b e 1 6 = false := by
     unfold imAnteil
     rw [decide_eq_false_iff_not]
     omega
   unfold kassenstaerkerZulaessig seit
-  rw [hn]
+  rw [hn, Bool.and_false]
   split <;> simp
 
 /-- § 82 Abs 2 Satz 2: abzudecken innerhalb eines Jahres ab `aufnahme`; mit beschlossener Verlängerung sagt der Text das neue
@@ -110,9 +113,10 @@ def abdeckungRechtzeitig (aufnahme rueckzahlung : Datum) (verlaengert : Bool) (s
      if verlaengert then (if w = .ja then .ja else .offen) else w)
 
 /-- Beispiel: 600 000 Euro Erträge erlauben 100 000 Euro; Rückzahlung bis zum Jahrestag. -/
-example : kassenstaerkerZulaessig 10000000 60000000 ⟨2026, 1, 1⟩ = some true ∧
-    kassenstaerkerZulaessig 10000001 60000000 ⟨2026, 1, 1⟩ = some false ∧
-    kassenstaerkerZulaessig 100 60000000 ⟨2019, 12, 31⟩ = none ∧
+example : kassenstaerkerZulaessig 10000000 60000000 false ⟨2026, 1, 1⟩ = some true ∧
+    kassenstaerkerZulaessig 10000001 60000000 false ⟨2026, 1, 1⟩ = some false ∧
+    kassenstaerkerZulaessig 100 60000000 false ⟨2019, 12, 31⟩ = none ∧
+    kassenstaerkerZulaessig 100 60000000 true ⟨2026, 1, 1⟩ = some false ∧
     abdeckungRechtzeitig ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ false ⟨2026, 3, 2⟩ = some .ja ∧
     abdeckungRechtzeitig ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ false ⟨2026, 3, 2⟩ = some .nein ∧
     abdeckungRechtzeitig ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ true ⟨2026, 3, 2⟩ = some .offen := by decide +kernel
@@ -151,25 +155,30 @@ example : verfuegbar 1 10000000 7000000 ⟨2026, 1, 2⟩ = some 10000000 ∧
 /-! ## § 78: Nachtragsvoranschlag -/
 
 /-- § 78 Abs 2: Verpflichtet Abs 2 den Bürgermeister, einen Nachtragsvoranschlag vorzulegen (`nein`: nicht nach Abs 2)? `ausgleich` ist Z 1 (erheblich negatives Nettoergebnis),
-`zusatz` die zusätzlichen Mittelverwendungen und `gesamt` die Gesamtaufwendungen in Cent (Z 2), `neueInvestition` Z 3. -/
-def nachtragPflichtAbs2 (ausgleich : Wertung) (zusatz gesamt : Nat) (neueInvestition : Bool) (stichtag : Datum) : Option Wertung :=
+`zusatz` die zusätzlichen Mittelverwendungen, `aufwendungen` und `auszahlungen` die Gesamtaufwendungen und Gesamtauszahlungen in
+Cent (Z 2; an welcher Größe gemessen wird, sagt „oder“ nicht: liegt der Zusatz nur bei einer über 1 %, `offen`), `neueInvestition` Z 3. -/
+def nachtragPflichtAbs2 (ausgleich : Wertung) (zusatz aufwendungen auszahlungen : Nat) (neueInvestition : Bool) (stichtag : Datum) :
+    Option Wertung :=
+  let a := imAnteil zusatz aufwendungen 1 100
+  let z := imAnteil zusatz auszahlungen 1 100
   seit ⟨2020, 1, 1⟩ stichtag
-    (Wertung.oder ausgleich (Wertung.ofBool (!imAnteil zusatz gesamt 1 100 || neueInvestition)))
+    (Wertung.oder ausgleich
+      (if neueInvestition || (!a && !z) then .ja else if a && z then .nein else .offen))
 
-/-- § 78 Abs 1: Der Nachtragsvoranschlag muss bis zum Ablauf des Haushaltsjahres in Kraft treten. -/
+/-- § 78 Abs 1: Der Nachtragsvoranschlag muss bis zum Ablauf des Haushaltsjahres in Kraft treten (Datumsvergleich ohne Stichtag). -/
 def nachtragZeitig (jahr : Nat) (inkraft : Datum) : Bool := Datum.le inkraft ⟨jahr, 12, 31⟩
 
 /-- Neue Investitionen verlangen den Nachtrag unabhängig von der Höhe. -/
-theorem neue_investition_immer (a : Wertung) (z g : Nat) (s : Datum) (hs : Datum.le ⟨2020, 1, 1⟩ s = true) :
-    nachtragPflichtAbs2 a z g true s = some .ja := by
+theorem neue_investition_immer (a : Wertung) (z g h : Nat) (s : Datum) (hs : Datum.le ⟨2020, 1, 1⟩ s = true) :
+    nachtragPflichtAbs2 a z g h true s = some .ja := by
   unfold nachtragPflichtAbs2 seit
   rw [ite_eq_left hs]
-  cases a <;> simp [Wertung.oder, Wertung.ofBool]
+  cases a <;> rfl
 
 /-- Beispiel: Bei 1 Mio. Euro Aufwendungen sind 10 000 Euro noch nicht mehr als ein Prozent. -/
-example : nachtragPflichtAbs2 .nein 1000000 100000000 false ⟨2026, 1, 1⟩ = some .nein ∧
-    nachtragPflichtAbs2 .nein 1000001 100000000 false ⟨2026, 1, 1⟩ = some .ja ∧
-    nachtragPflichtAbs2 .offen 100 100000000 false ⟨2026, 1, 1⟩ = some .offen ∧
+example : nachtragPflichtAbs2 .nein 1000000 100000000 100000000 false ⟨2026, 1, 1⟩ = some .nein ∧
+    nachtragPflichtAbs2 .nein 1000001 100000000 100000000 false ⟨2026, 1, 1⟩ = some .ja ∧
+    nachtragPflichtAbs2 .offen 100 100000000 100000000 false ⟨2026, 1, 1⟩ = some .offen ∧
     nachtragZeitig 2026 ⟨2026, 12, 31⟩ = true ∧ nachtragZeitig 2026 ⟨2027, 1, 1⟩ = false := by decide +kernel
 
 /-! ## §§ 80 und 89: Darlehensermächtigung und Rechnungsabschluss -/
@@ -201,11 +210,12 @@ inductive Geschaeft where
   | verkaufGrund (gutachtenVorBeschluss : Bool) (kaufpreis ortsueblich : Nat)
   | belastungGrund (baurechtOderSuperaedifikat : Bool) (wert : Nat)
   | darlehensAufnahme (wert : Nat) (annuitaetUnbedenklich : Wertung)
+  /-- Darlehensgewährung außer Gehaltsvorschüssen für Gemeindebedienstete (diese: `jedenfallsFrei`, Abs 6 Z 3). -/
   | darlehensGewaehrung (wert : Nat)
   | haftung (wert : Nat)
   | leasing (wert : Nat) (belastungUnbedenklich : Wertung)
   | derivat
-  | beteiligung (anteilProzent : Nat) (beherrschung errichtung : Bool)
+  | beteiligung (anteilBasispunkte : Nat) (beherrschung errichtung : Bool)
   | verzichtHypothek (forderung : Nat)
   | verzichtDienstbarkeit (wert : Nat)
   | finanzinstrument (wert : Nat) (muendelsicher : Bool)
@@ -229,7 +239,7 @@ def frei (g : Geschaeft) (b : Bezug) : Wertung :=
   | .haftung _ => .nein
   | .leasing w a => Wertung.und (Wertung.ofBool (imAnteil w b.sachanlagen 3 100)) a
   | .derivat => .nein
-  | .beteiligung anteil beherrschung errichtung => Wertung.ofBool (decide (anteil ≤ 20) && !beherrschung && !errichtung)
+  | .beteiligung anteil beherrschung errichtung => Wertung.ofBool (decide (anteil ≤ 2000) && !beherrschung && !errichtung)
   | .verzichtHypothek f => Wertung.ofBool (imAnteil f b.forderungen 1 100)
   | .verzichtDienstbarkeit w => Wertung.ofBool (imAnteil w b.sachanlagen 1 100)
   | .finanzinstrument w m => if m then .offen else Wertung.ofBool (imAnteil w b.finanzinstrumente 1 100)
@@ -242,7 +252,7 @@ Antrag formlos als genehmigungsfrei zu erklären; der Antrag ist auch dann zu st
 def genehmigungNoetig (g : Geschaeft) (b : Bezug) (stichtag : Datum) : Option Wertung :=
   seit ⟨2026, 2, 27⟩ stichtag (Wertung.nicht (frei g b))
 
-/-- Die Gewährung eines Darlehens ist nie genehmigungsfrei, so klein es ist. -/
+/-- Die Gewährung eines Darlehens, das kein Gehaltsvorschuss ist, ist nie genehmigungsfrei, so klein es ist. -/
 theorem gewaehrung_nie_frei (w : Nat) (b : Bezug) (s : Datum) (hs : Datum.le ⟨2026, 2, 27⟩ s = true) :
     genehmigungNoetig (.darlehensGewaehrung w) b s = some .ja := by
   unfold genehmigungNoetig seit
@@ -260,8 +270,8 @@ example : genehmigungNoetig (.darlehensAufnahme 30000000 .ja) ⟨1000000000, 100
     genehmigungNoetig (.darlehensAufnahme 100 .offen) ⟨1000000000, 100000000, 0⟩ ⟨2026, 3, 1⟩ = some .offen ∧
     genehmigungNoetig (.belastungGrund false 10000000) ⟨1000000000, 100000000, 0⟩ ⟨2026, 3, 1⟩ = some .nein ∧
     genehmigungNoetig (.belastungGrund true 100) ⟨1000000000, 100000000, 0⟩ ⟨2026, 3, 1⟩ = some .ja ∧
-    genehmigungNoetig (.beteiligung 20 false false) ⟨0, 0, 0⟩ ⟨2026, 3, 1⟩ = some .nein ∧
-    genehmigungNoetig (.beteiligung 21 false false) ⟨0, 0, 0⟩ ⟨2026, 3, 1⟩ = some .ja ∧
+    genehmigungNoetig (.beteiligung 2000 false false) ⟨0, 0, 0⟩ ⟨2026, 3, 1⟩ = some .nein ∧
+    genehmigungNoetig (.beteiligung 2001 false false) ⟨0, 0, 0⟩ ⟨2026, 3, 1⟩ = some .ja ∧
     genehmigungNoetig (.forderungsGeschaeft 1000001) ⟨0, 100000000, 0⟩ ⟨2026, 3, 1⟩ = some .ja ∧
     genehmigungNoetig .jedenfallsFrei ⟨0, 0, 0⟩ ⟨2026, 3, 1⟩ = some .nein ∧
     genehmigungNoetig (.finanzinstrument 1 true) ⟨0, 0, 100⟩ ⟨2026, 3, 1⟩ = some .offen ∧
