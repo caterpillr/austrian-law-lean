@@ -6,7 +6,8 @@ import AustrianLawLean.BAO.Fristen
 
 Fassung: RIS, geltende Fassung am 26. Dezember 2026, CC BY 4.0. BAO § 185 (`NOR40161285`), § 186 (`NOR40104664`), § 188
 (`NOR40205347`), § 190 (`NOR40145065`), § 191 (`NOR40246301`), § 192 (`NOR12043966`), § 193 (`NOR12043967`), § 194 (`NOR40118962`),
-§ 195 (`NOR12043969`), § 196 (`NOR12043970`), § 197 (`NOR12043971`), Gesetzesnummer `10003940`.
+§ 195 (`NOR12043969`), § 196 (`NOR12043970`), § 197 (`NOR12043971`), Gesetzesnummer `10003940`. Frühere Fassungen des § 188 gelesen:
+`NOR12052923` (ab Dezember 1993), `NOR40025138` (ab Dezember 2001), `NOR40104665` (ab März 2009), `NOR40149204` (ab April 2013).
 
 Zitate:
 * **§ 186 Abs 1:** „wenn und soweit diese Feststellung für die Geltendmachung von Abgabenansprüchen von Bedeutung ist.“
@@ -43,12 +44,15 @@ Keine belegte Spannung in diesem Modul.
 
 ## Befunde
 
-* **Befund:** Bei einem einzigen Werkvertrag unterbleibt die einheitliche Feststellung bis genau 700 000 Euro Auftragswert
-  (`bao_werkvertrag_grenze`).
+* **Befund:** Bei einem einzigen Werkvertrag unterbleibt die einheitliche Feststellung bis genau 700 000 Euro Auftragswert, bei älteren
+  Wirtschaftsjahren oder Vereinbarungen ohne Grenze (`bao_werkvertrag_grenze`).
 * **Befund:** Der Antrag auf Fortschreibung bleibt bis zum späteren der beiden Fristenden möglich (`bao_fortschreibung_frist`).
 
-**Annahmen:** § 188 Abs 4 lit d in der Fassung für Wirtschaftsjahre nach dem 31. Dezember 2014 mit nach diesem Tag vereinbartem
-Auftragswert (§ 323 Abs 44); für frühere bleibt die Ausnahme offen. § 193 Abs 2 Satz 2 nennt zwei Zeiträume mit ‚oder‘; hier genügt
+**Annahmen:** § 188 Abs 4 lit d mit Wertgrenze gilt für Wirtschaftsjahre nach dem 31. Dezember 2014 mit nach diesem Tag vereinbartem
+Auftragswert (§ 323 Abs 44); vorher galt die Ausnahme ohne Wertgrenze (`NOR12052923`, `NOR40025138`, `NOR40149204`). Lit c zu den
+allgemeinen Teilen gilt ab dem Feststellungsjahr 2008 (§ 323 Abs 23), vorher bei Wohnungseigentum an allen Anteilen stets. Der
+Inlandsbezug gilt für die selbständige Arbeit seit März 2009; ob er frühere Jahre erfasst, ist offen. Als Feststellungsjahr gilt das Jahr,
+in dem das Wirtschaftsjahr beginnt. Für Jahre vor 1994 gibt das Modul keine Antwort. § 193 Abs 2 Satz 2 nennt zwei Zeiträume mit ‚oder‘; hier genügt
 die Einhaltung eines der beiden (Wertung des Wortlauts). Fristende und Postlauf nach `BAO.Fristen`; § 323c unterbrach nur Fristen im
 Rechtsmittelverfahren.
 
@@ -60,7 +64,7 @@ Rechtsmittelverfahren.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 185–197 BAO (Feststellungs-, Mess- und Zerlegungsbescheide) | `bao_werkvertrag_grenze`, `bao_feststellung_beispiele`, `bao_fortschreibung_frist`, `bao_messbetrag_beispiele`
+-- Modultabelle: §§ 185–197 BAO (Feststellungs-, Mess- und Zerlegungsbescheide) | `bao_werkvertrag_grenze`, `bao_feststellung_alte_jahre`, `bao_feststellung_beispiele`, `bao_fortschreibung_frist`, `bao_fortschreibung_wochenende`, `bao_messbetrag_beispiele`
 
 namespace AustrianLawLean.BAO.Feststellungen185
 
@@ -72,9 +76,7 @@ open AustrianLawLean.BAO.Fristen
 
 /-! ## Einheitswerte (§ 186) -/
 
-/-- § 186 Abs 1: Ist der Einheitswert gesondert festzustellen? Wenn er für die Geltendmachung von Abgabenansprüchen bedeutsam ist.
-    @key p186/abs1 -/
-def einheitswertFeststellen (bedeutsam : Bool) : Bool := bedeutsam
+-- @nicht-modelliert p186/abs1: ‚wenn und soweit diese Feststellung … von Bedeutung ist‘ reicht eine offene Tatfrage nur durch, eine Rechnung gibt es nicht
 
 /-- § 186 Abs 2 und Abs 3 Satz 2: Einheitlich festzustellen und auf die Beteiligten zu verteilen, wenn mehrere beteiligt sind.
     @key p186/abs2, p186/abs3/satz2 -/
@@ -109,37 +111,55 @@ structure Vereinigung where
   vermoegenImInland : Bool
   /-- Geschäftsleitung, Sitz oder Betriebsstätte im Inland. -/
   inlandsBezug : Bool
-  /-- An allen Grundstücksanteilen besteht Wohnungseigentum, und die Feststellung beträfe nur allgemeine Teile. -/
-  nurAllgemeineTeileBeiWE : Bool
+  /-- An allen Grundstücksanteilen besteht Wohnungseigentum. -/
+  allesWohnungseigentum : Bool
+  /-- Die Feststellung beträfe nur allgemeine Teile der Liegenschaft. -/
+  nurAllgemeineTeile : Bool
   /-- Alleiniger Zweck ist die Erfüllung eines einzigen Werk- oder Werklieferungsvertrags, und die Vereinigung ist nach bürgerlichem
       Recht nicht rechtsfähig. -/
   einzigerWerkvertrag : Bool
   /-- Bei Auftragsvergabe vereinbarter Auftragswert ohne Umsatzsteuer in Cent. -/
   auftragswert : Nat
-  /-- Wirtschaftsjahr und Vereinbarung des Auftragswerts liegen nach dem 31. Dezember 2014 (§ 323 Abs 44). -/
-  nach2014 : Bool
+  /-- Beginn des Wirtschaftsjahres, das die Feststellung betrifft. -/
+  wirtschaftsjahrBeginn : Datum
+  /-- Tag, an dem der Auftragswert bei Auftragsvergabe vereinbart wurde. -/
+  auftragswertVereinbartAm : Datum
   deriving DecidableEq, Repr
 
-/-- § 188 Abs 4 lit a bis c: Ausnahmen nach dem Ort des Vermögens, dem Inlandsbezug und dem Wohnungseigentum.
+/-- § 188 Abs 4 lit a bis c: Ausnahmen nach dem Ort des Vermögens, dem Inlandsbezug und dem Wohnungseigentum. `none`: für das Jahr
+    nicht geklärt (vor 1994; selbständige Arbeit ohne Inlandsbezug vor 2009).
     @key p188/abs4/satz1, p188/abs4/lita, p188/abs4/litb, p188/abs4/litc -/
-def ausgenommenNachLage (v : Vereinigung) : Bool :=
+def ausgenommenNachLage (v : Vereinigung) : Option Bool :=
+  if v.wirtschaftsjahrBeginn.jahr < 1994 then none else
   match v.art with
-  | .landForst => !v.vermoegenImInland
-  | .vermietung => !v.vermoegenImInland || v.nurAllgemeineTeileBeiWE
-  | .gewerbe | .selbstaendig => !v.inlandsBezug
-  | .andere => false
+  | .landForst => some (!v.vermoegenImInland)
+  | .vermietung =>
+      some (!v.vermoegenImInland ||
+        (v.allesWohnungseigentum && (v.nurAllgemeineTeile || decide (v.wirtschaftsjahrBeginn.jahr < 2008))))
+  | .gewerbe => some (!v.inlandsBezug)
+  | .selbstaendig => if v.inlandsBezug then some false else if 2009 ≤ v.wirtschaftsjahrBeginn.jahr then some true else none
+  | .andere => some false
 
-/-- § 188 Abs 4 lit d: Ausnahme für die Gemeinschaft eines einzigen Werkvertrags bis 700 000 Euro Auftragswert.
+/-- § 188 Abs 4 lit d: Ausnahme für die Gemeinschaft eines einzigen Werkvertrags. Mit Wertgrenze 700 000 Euro nur für Wirtschaftsjahre
+    nach 2014 mit nach 2014 vereinbartem Auftragswert (§ 323 Abs 44), sonst ohne Grenze. `none`: Jahre vor 1994.
     @key p188/abs4/litd -/
-def ausgenommenWerkvertrag (v : Vereinigung) : Wertung :=
-  if v.einzigerWerkvertrag && !decide (70000000 < v.auftragswert) then (if v.nach2014 then .ja else .offen) else .nein
+def ausgenommenWerkvertrag (v : Vereinigung) : Option Bool :=
+  if v.wirtschaftsjahrBeginn.jahr < 1994 then none
+  else if !v.einzigerWerkvertrag then some false
+  else if tagNr 2014 12 31 < v.wirtschaftsjahrBeginn.toTag && decide (tagNr 2014 12 31 < v.auftragswertVereinbartAm.toTag) then
+    some (!decide (70000000 < v.auftragswert))
+  else some true
 
 /-- § 188 Abs 1 und 4: Sind die Einkünfte einheitlich und gesondert festzustellen? Die genannten Einkunftsarten, mehrere Beteiligte,
-    keine Ausnahme.
+    keine Ausnahme. `none`: eine Ausnahme ist für das Jahr nicht geklärt.
     @key p188/abs1/satz1, p188/abs1/lita, p188/abs1/litb, p188/abs1/litc, p188/abs1/litd, p188/abs1/s1 -/
-def feststellung (v : Vereinigung) : Wertung :=
-  Wertung.und (Wertung.ofBool (decide (v.art ≠ .andere) && decide (2 ≤ v.beteiligte) && !ausgenommenNachLage v))
-    (Wertung.nicht (ausgenommenWerkvertrag v))
+def feststellung (v : Vereinigung) : Option Bool :=
+  if v.art = .andere ∨ v.beteiligte < 2 then some false
+  else match ausgenommenNachLage v, ausgenommenWerkvertrag v with
+    | some true, _ => some false
+    | _, some true => some false
+    | some false, some false => some true
+    | _, _ => none
 
 -- @nicht-modelliert p188/abs3: die Verteilung des Betrags auf die Teilhaber gehört zum Gegenstand der Feststellung
 
@@ -192,12 +212,16 @@ def adressat (g : Gegenstand) (beendigt : Bool) : Adressat :=
 def einheitswertWirktGegen (beteiligt nachfolger grundbesitzOderGewerbe uebergangNachStichtag : Bool) : Bool :=
   beteiligt || (nachfolger && grundbesitzOderGewerbe && uebergangNachStichtag)
 
-/-- § 191 Abs 6: Eine bei Bekanntgabe nicht mehr existente oder handlungsunfähige Beteiligung: der Bescheid wirkt erst gegen
-    Rechtsnachfolger oder Vertreter, wenn er ihnen nachträglich bekannt gegeben wird.
+/-- § 191 Abs 6: Wirkt ein Einheitswertbescheid gegen eine beteiligte Person oder ihre Nachfolge? Eine bei Bekanntgabe existente und
+    handlungsfähige erfasst er; sonst wirkt er erst, wenn er dem Rechtsnachfolger oder Vertreter nachträglich bekannt gegeben wird.
     @key p191/abs6/satz1, p191/abs6/satz2 -/
-def einheitswertNachfolgerWirksam (nachtraeglichBekanntgegeben : Bool) : Bool := nachtraeglichBekanntgegeben
+def einheitswertNachfolgerWirksam (existent handlungsfaehig nachtraeglichBekanntgegeben : Bool) : Bool :=
+  (existent && handlungsfaehig) || nachtraeglichBekanntgegeben
 
--- @nicht-modelliert p192/t1: Feststellungen werden anderen Bescheiden zugrunde gelegt, auch vor Rechtskraft
+/-- § 192: Ist eine Feststellung anderen Feststellungs-, Mess- oder Abgabenbescheiden zugrunde zu legen? Wenn sie ergangen und für diese
+    von Bedeutung ist; die Rechtskraft ist keine Voraussetzung.
+    @key p192/t1 -/
+def feststellungZugrundeZuLegen (ergangen bedeutsam : Bool) : Bool := ergangen && bedeutsam
 
 /-! ## Fortschreibung (§ 193) -/
 
@@ -205,7 +229,11 @@ def einheitswertNachfolgerWirksam (nachtraeglichBekanntgegeben : Bool) : Bool :=
     @key p193/abs1/satz1 -/
 def amtswegigerStichtag (jahrErstmals : Nat) : Datum := ⟨jahrErstmals, 1, 1⟩
 
--- @nicht-modelliert p193/abs1/satz2: der frühere Bescheid tritt insoweit außer Kraft, als der Fortschreibungsbescheid abweicht
+/-- § 193 Abs 1 Satz 2: Ist der frühere Einheitswertbescheid in einem Punkt außer Kraft? Nur insoweit, als der Fortschreibungsbescheid
+    abweicht, und ab dem Fortschreibungszeitpunkt.
+    @key p193/abs1/satz2 -/
+def frueherBescheidAusserKraft (punktAbweichend : Bool) (fortschreibung tag : Tag) : Bool :=
+  punktAbweichend && decide (fortschreibung ≤ tag)
 -- @nicht-modelliert p193/abs2/satz1: Erlassung auf Antrag, erforderlichenfalls von Amts wegen
 -- @nicht-modelliert p193/abs2/satz4: verweist auf § 134 Abs 2 (Fristverlängerung)
 
@@ -215,25 +243,36 @@ def amtswegigerStichtag (jahrErstmals : Nat) : Datum := ⟨jahrErstmals, 1, 1⟩
 def antragsfristEnde (k : Kalender) (jahr : Nat) (rechtskraft : Datum) : Tag :=
   Nat.max (fristEnde k (.tage 0) ⟨jahr, 12, 31⟩) (fristEnde k (.monate 1) rechtskraft)
 
-/-- § 193 Abs 2: Ist der Antrag rechtzeitig? Eine Erklärung zur Feststellung des Einheitswerts gilt als Antrag (Satz 3).
+/-- § 193 Abs 2: Ist der Antrag rechtzeitig? Eine Erklärung zur Feststellung des Einheitswerts gilt als Antrag (Satz 3). Eines der beiden
+    genügt; `none`: weder Antrag noch Erklärung.
     @key p193/abs2/satz2, p193/abs2/satz3 -/
-def antragRechtzeitig (k : Kalender) (jahr : Nat) (rechtskraft : Datum) (e : Einbringung) : Rechtzeitig :=
-  rechtzeitig (antragsfristEnde k jahr rechtskraft) e false
+def antragRechtzeitig (k : Kalender) (jahr : Nat) (rechtskraft : Datum) (antrag erklaerung : Option Einbringung) :
+    Option Rechtzeitig :=
+  let ende := antragsfristEnde k jahr rechtskraft
+  match antrag.map (rechtzeitig ende · false), erklaerung.map (rechtzeitig ende · false) with
+  | some .rechtzeitig, _ => some .rechtzeitig
+  | _, some .rechtzeitig => some .rechtzeitig
+  | some r, _ => some r
+  | none, r => r
 
 /-! ## Messbeträge, Zerlegung, Zuteilung (§§ 194 bis 197) -/
 
 -- @nicht-modelliert p194/abs1/satz1: das Finanzamt setzt den Steuermessbetrag fest, wenn Abgabenvorschriften dies anordnen
 -- @nicht-modelliert p194/abs1/satz2: selbständig anfechtbar
 -- @nicht-modelliert p194/abs2: die Vorschriften über die Abgabenfestsetzung gelten sinngemäß
--- @nicht-modelliert p194/abs3: die Festsetzung enthält die Feststellung der Abgabepflicht
+-- @nicht-modelliert p194/abs3: beschreibt den Inhalt des Messbescheids; die Bindung daran rechnet `messbetragZugrundeZuLegen` (§ 195)
 -- @nicht-modelliert p194/abs4/satz1: Mitteilung an die berechtigten Körperschaften
 -- @nicht-modelliert p194/abs4/satz2: elektronische Übermittlung
--- @nicht-modelliert p195/t1: Messbeträge werden Abgabenbescheiden zugrunde gelegt, auch vor Rechtskraft
 -- @nicht-modelliert p196/abs1: Zerlegung, soweit die Abgabenvorschriften sie anordnen
 -- @nicht-modelliert p196/abs2/satz1: das Finanzamt erlässt den Zerlegungsbescheid
 -- @nicht-modelliert p196/abs2/satz2: die Vorschriften über die Abgabenfestsetzung gelten sinngemäß
 -- @nicht-modelliert p196/abs4: Adressaten des Zerlegungsbescheids
 -- @nicht-modelliert p197/abs3: das Zerlegungsrecht gilt sinngemäß
+
+/-- § 195: Sind Messbetrag und Feststellungen (§ 194 Abs 3) einem Abgabenbescheid zugrunde zu legen? Wenn der Messbescheid ergangen ist;
+    die Rechtskraft ist keine Voraussetzung.
+    @key p195/t1 -/
+def messbetragZugrundeZuLegen (messbescheidErgangen abgabenbescheid : Bool) : Bool := messbescheidErgangen && abgabenbescheid
 
 /-- § 194 Abs 5: Wirkt ein Grundsteuermessbescheid gegen den Rechtsnachfolger (auch im Besitz)? Zur Abgabepflicht und zur Höhe, wenn der
     Gegenstand nach dem Feststellungszeitpunkt übergegangen ist.
@@ -258,44 +297,81 @@ def zuteilungNachAbs2 (streitUebergang antragNichtBeteiligte : Bool) : Bool := s
 /-! ## Beispiele -/
 
 /-- Eine gewerbliche Gemeinschaft mit zwei Beteiligten und Inlandsbezug (Beispiel). -/
-def musterVereinigung : Vereinigung := ⟨.gewerbe, 2, true, true, false, false, 0, true⟩
+def musterVereinigung : Vereinigung := ⟨.gewerbe, 2, true, true, false, false, false, 0, ⟨2026, 1, 1⟩, ⟨2025, 6, 1⟩⟩
 
+/-- Die Wertgrenze gilt nur für neue Wirtschaftsjahre und neue Vereinbarungen. -/
 theorem bao_werkvertrag_grenze :
-    feststellung { musterVereinigung with einzigerWerkvertrag := true, auftragswert := 70000000 } = .nein ∧
-    feststellung { musterVereinigung with einzigerWerkvertrag := true, auftragswert := 70000001 } = .ja ∧
-    feststellung { musterVereinigung with einzigerWerkvertrag := true, auftragswert := 70000000, nach2014 := false } = .offen := by
+    feststellung { musterVereinigung with einzigerWerkvertrag := true, auftragswert := 70000000 } = some false ∧
+    feststellung { musterVereinigung with einzigerWerkvertrag := true, auftragswert := 70000001 } = some true ∧
+    feststellung { musterVereinigung with einzigerWerkvertrag := true, auftragswert := 70000001, wirtschaftsjahrBeginn := ⟨2014, 12, 31⟩ } = some false ∧
+    feststellung { musterVereinigung with einzigerWerkvertrag := true, auftragswert := 70000001, wirtschaftsjahrBeginn := ⟨2015, 1, 1⟩ } = some true ∧
+    feststellung { musterVereinigung with einzigerWerkvertrag := true, auftragswert := 70000001, auftragswertVereinbartAm := ⟨2014, 12, 31⟩ } = some false ∧
+    feststellung { musterVereinigung with einzigerWerkvertrag := true, auftragswert := 70000001, auftragswertVereinbartAm := ⟨2015, 1, 1⟩ } = some true := by
+  decide
+
+/-- Vor 2008 genügte Wohnungseigentum an allen Anteilen; der Inlandsbezug der selbständigen Arbeit ist vor 2009 offen. -/
+theorem bao_feststellung_alte_jahre :
+    feststellung { musterVereinigung with art := .vermietung, allesWohnungseigentum := true, wirtschaftsjahrBeginn := ⟨2007, 1, 1⟩ } = some false ∧
+    feststellung { musterVereinigung with art := .vermietung, allesWohnungseigentum := true, wirtschaftsjahrBeginn := ⟨2008, 1, 1⟩ } = some true ∧
+    feststellung { musterVereinigung with art := .selbstaendig, inlandsBezug := false, wirtschaftsjahrBeginn := ⟨2008, 1, 1⟩ } = none ∧
+    feststellung { musterVereinigung with art := .selbstaendig, inlandsBezug := false, wirtschaftsjahrBeginn := ⟨2009, 1, 1⟩ } = some false ∧
+    feststellung { musterVereinigung with wirtschaftsjahrBeginn := ⟨1993, 1, 1⟩ } = none ∧
+    feststellung { musterVereinigung with wirtschaftsjahrBeginn := ⟨1994, 1, 1⟩ } = some true ∧
+    ausgenommenNachLage { musterVereinigung with wirtschaftsjahrBeginn := ⟨1993, 1, 1⟩ } = none ∧
+    ausgenommenWerkvertrag { musterVereinigung with wirtschaftsjahrBeginn := ⟨1993, 1, 1⟩ } = none := by
   decide
 
 theorem bao_feststellung_beispiele :
-    feststellung musterVereinigung = .ja ∧ feststellung { musterVereinigung with beteiligte := 1 } = .nein ∧
-    feststellung { musterVereinigung with art := .andere } = .nein ∧ ausgenommenNachLage { musterVereinigung with art := .andere } = false ∧ feststellung { musterVereinigung with inlandsBezug := false } = .nein ∧
-    feststellung { musterVereinigung with art := .selbstaendig, inlandsBezug := false } = .nein ∧
-    feststellung { musterVereinigung with art := .landForst, vermoegenImInland := false } = .nein ∧
-    feststellung { musterVereinigung with art := .vermietung, vermoegenImInland := false } = .nein ∧
-    feststellung { musterVereinigung with art := .vermietung, nurAllgemeineTeileBeiWE := true } = .nein ∧
-    feststellung { musterVereinigung with art := .vermietung, inlandsBezug := false } = .ja ∧
-    feststellung { musterVereinigung with art := .landForst, inlandsBezug := false } = .ja ∧
-    feststellung { musterVereinigung with vermoegenImInland := false } = .ja ∧
-    einheitswertFeststellen true = true ∧ einheitswertFeststellen false = false ∧ einheitlichUndVerteilt 2 = true ∧
-    einheitlichUndVerteilt 1 = false ∧ einkuenfteBescheidWirkt true true true = true ∧ einkuenfteBescheidWirkt true false true = false ∧
+    feststellung musterVereinigung = some true ∧ feststellung { musterVereinigung with beteiligte := 1 } = some false ∧
+    feststellung { musterVereinigung with art := .andere } = some false ∧
+    ausgenommenNachLage { musterVereinigung with art := .andere } = some false ∧
+    feststellung { musterVereinigung with inlandsBezug := false } = some false ∧
+    feststellung { musterVereinigung with art := .selbstaendig } = some true ∧
+    feststellung { musterVereinigung with art := .selbstaendig, inlandsBezug := false } = some false ∧
+    feststellung { musterVereinigung with art := .landForst, vermoegenImInland := false } = some false ∧
+    feststellung { musterVereinigung with art := .vermietung, vermoegenImInland := false } = some false ∧
+    feststellung { musterVereinigung with art := .vermietung, allesWohnungseigentum := true, nurAllgemeineTeile := true } = some false ∧
+    feststellung { musterVereinigung with art := .vermietung, allesWohnungseigentum := true } = some true ∧
+    feststellung { musterVereinigung with art := .vermietung, nurAllgemeineTeile := true } = some true ∧
+    feststellung { musterVereinigung with art := .vermietung, inlandsBezug := false } = some true ∧
+    feststellung { musterVereinigung with art := .landForst, inlandsBezug := false } = some true ∧
+    feststellung { musterVereinigung with vermoegenImInland := false } = some true ∧
+    einheitlichUndVerteilt 2 = true ∧ einheitlichUndVerteilt 1 = false ∧
+    einkuenfteBescheidWirkt true true true = true ∧ einkuenfteBescheidWirkt true false true = false ∧
     einkuenfteBescheidWirkt true true false = false ∧ einkuenfteBescheidWirkt false true true = false ∧
     adressat .einheitswertEiner true = .zugerechneter ∧ adressat .einheitswertMehrere false = .gemeinschaft ∧
     adressat .einheitswertMehrere true = .ehemaligeBeteiligte ∧ adressat .einkuenfte false = .gemeinschaft ∧
     adressat .einkuenfte true = .ehemaligeBeteiligte ∧ adressat .uebrige true = .betroffene ∧
     einheitswertWirktGegen true false false false = true ∧ einheitswertWirktGegen false true true true = true ∧
     einheitswertWirktGegen false true false true = false ∧ einheitswertWirktGegen false true true false = false ∧
-    einheitswertWirktGegen false false true true = false ∧ einheitswertNachfolgerWirksam false = false ∧
-    einheitswertNachfolgerWirksam true = true := by
+    einheitswertWirktGegen false false true true = false ∧ einheitswertNachfolgerWirksam true true false = true ∧
+    einheitswertNachfolgerWirksam false true false = false ∧ einheitswertNachfolgerWirksam true false false = false ∧
+    einheitswertNachfolgerWirksam false false true = true ∧ feststellungZugrundeZuLegen true true = true ∧
+    feststellungZugrundeZuLegen false true = false ∧ feststellungZugrundeZuLegen true false = false ∧
+    messbetragZugrundeZuLegen true true = true ∧ messbetragZugrundeZuLegen false true = false ∧
+    messbetragZugrundeZuLegen true false = false ∧ frueherBescheidAusserKraft true 100 100 = true ∧
+    frueherBescheidAusserKraft true 100 99 = false ∧ frueherBescheidAusserKraft false 100 100 = false := by
   decide
 
 /-- § 193 Abs 2: Rechtskraft am 2. März 2026; bis Jahresende 2026 ist der Antrag auf den 1. Jänner 2026 rechtzeitig. Rechtskraft am
-    15. Dezember 2026: die Monatsfrist läuft in das Folgejahr. -/
+    15. Dezember 2026: die Monatsfrist läuft in das Folgejahr. Eine Erklärung wirkt wie ein Antrag. -/
 theorem bao_fortschreibung_frist :
-    antragRechtzeitig kalender2026 2026 ⟨2026, 3, 2⟩ ⟨tagNr 2026 12 31, some (tagNr 2027 1 5)⟩ = .rechtzeitig ∧
-    antragRechtzeitig kalender2026 2026 ⟨2026, 3, 2⟩ ⟨tagNr 2027 1 1, some (tagNr 2027 1 5)⟩ = .verspaetet ∧
-    antragRechtzeitig kalender2026 2026 ⟨2026, 12, 15⟩ ⟨tagNr 2027 1 15, some (tagNr 2027 1 20)⟩ = .rechtzeitig ∧
-    antragRechtzeitig kalender2026 2026 ⟨2026, 12, 15⟩ ⟨tagNr 2027 1 16, some (tagNr 2027 1 20)⟩ = .verspaetet ∧
+    antragRechtzeitig kalender2026 2026 ⟨2026, 3, 2⟩ (some ⟨tagNr 2026 12 31, some (tagNr 2027 1 5)⟩) none = some .rechtzeitig ∧
+    antragRechtzeitig kalender2026 2026 ⟨2026, 3, 2⟩ (some ⟨tagNr 2027 1 1, some (tagNr 2027 1 5)⟩) none = some .verspaetet ∧
+    antragRechtzeitig kalender2026 2026 ⟨2026, 3, 2⟩ none (some ⟨tagNr 2026 12 31, some (tagNr 2027 1 5)⟩) = some .rechtzeitig ∧
+    antragRechtzeitig kalender2026 2026 ⟨2026, 3, 2⟩ (some ⟨tagNr 2027 1 1, some (tagNr 2027 1 5)⟩)
+      (some ⟨tagNr 2026 12 1, some (tagNr 2026 12 4)⟩) = some .rechtzeitig ∧
+    antragRechtzeitig kalender2026 2026 ⟨2026, 3, 2⟩ none none = none ∧
+    antragRechtzeitig kalender2026 2026 ⟨2026, 12, 15⟩ (some ⟨tagNr 2027 1 15, some (tagNr 2027 1 20)⟩) none = some .rechtzeitig ∧
+    antragRechtzeitig kalender2026 2026 ⟨2026, 12, 15⟩ (some ⟨tagNr 2027 1 16, some (tagNr 2027 1 20)⟩) none = some .verspaetet ∧
     amtswegigerStichtag 2026 = ⟨2026, 1, 1⟩ := by
+  decide
+
+/-- Monatsfrist aus der Rechtskraft am 7. Dezember 2026: 7. Jänner 2027; am 28. Februar 2027 (Sonntag) bei Rechtskraft am 28. Jänner:
+    Montag, 1. März. -/
+theorem bao_fortschreibung_wochenende :
+    antragRechtzeitig kalender2026 2026 ⟨2027, 1, 28⟩ (some ⟨tagNr 2027 3 1, some (tagNr 2027 3 3)⟩) none = some .rechtzeitig ∧
+    antragRechtzeitig kalender2026 2026 ⟨2027, 1, 28⟩ (some ⟨tagNr 2027 3 2, some (tagNr 2027 3 3)⟩) none = some .verspaetet := by
   decide
 
 theorem bao_messbetrag_beispiele :

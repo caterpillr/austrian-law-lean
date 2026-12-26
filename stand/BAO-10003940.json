@@ -2195,6 +2195,9 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/BAO/Beweise166.lean"
+      ],
+      "historisch": [
+        "NOR12043957"
       ]
     },
     {
@@ -2351,6 +2354,12 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/BAO/Feststellungen185.lean"
+      ],
+      "historisch": [
+        "NOR12052923",
+        "NOR40025138",
+        "NOR40104665",
+        "NOR40149204"
       ]
     },
     {
@@ -2520,6 +2529,9 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/BAO/Selbstberechnet201.lean"
+      ],
+      "historisch": [
+        "NOR40072306"
       ]
     },
     {
@@ -2546,6 +2558,9 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/BAO/Selbstberechnet201.lean"
+      ],
+      "historisch": [
+        "NOR40104669"
       ]
     },
     {

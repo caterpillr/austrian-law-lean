@@ -26,7 +26,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-VwGH über `ris.py judikatur "BAO §171"` abgefragt (neun Treffer), alle gelesen; zu den §§ 169, 170 und 172 bis 176 nicht abgefragt. Ausgewählt:
+VwGH über `ris.py judikatur "BAO §171"` abgefragt (neun Treffer), alle gelesen; zu den §§ 169, 170 und 172 bis 176 nicht abgefragt.
+Zur Würdigung der Entschlagung: 85/13/0041 betraf die tatsächliche Weigerung einer Ehegattin, die sich auf die berufliche
+Verschwiegenheit ihres Mannes berief; die Behörde darf daraus keine Schlüsse ziehen. 88/13/0195 sagt nur nebenbei zu einem gedachten
+Fall, die Behörde hätte den Sohn vernehmen oder eine allfällige Entschlagung würdigen können. Ausgewählt:
 
 * **VwGH 85/14/0007** (`ECLI:AT:VWGH:1986:1985140007.X04`): »Das ärztliche Berufsgeheimnis ist auch zu beachten, wenn es um die eigene Abgabenpflicht des Arztes geht«.
 * **VwGH 88/13/0195** (`ECLI:AT:VWGH:1991:1988130195.X01`): »Es steht der Abgabenbehörde frei, den Sohn eines Steuerpflichtigen als Zeugen einzuvernehmen bzw eine allfällige Entschlagung gemäß § 171 BAO der freien Beweiswürdigung zu unterziehen.«
@@ -39,10 +42,7 @@ VfGH zu § 171 abgefragt (drei Treffer), zu den übrigen Paragraphen nicht. Nich
 
 ## Spannungen
 
-### Darf die Behörde aus der Entschlagung Schlüsse ziehen?
-**Art:** Gerichte
-**Wortlaut:** § 171 BAO gibt das Recht zur Verweigerung; ob die Behörde die Verweigerung würdigen darf, sagt er nicht.
-**Rechtsprechung:** VwGH 88/13/0195 (1991), `ECLI:AT:VWGH:1991:1988130195.X01`: »bzw eine allfällige Entschlagung gemäß § 171 BAO der freien Beweiswürdigung zu unterziehen«. VwGH 85/13/0041 (1989), `ECLI:AT:VWGH:1989:1985130041.X06`: »darf aber aus dieser Auskunftsverweigerung keine Schlüsse im Rahmen ihrer Beweiswürdigung ziehen«. Die ältere Entscheidung betraf eine Ehegattin, die sich auf die Verschwiegenheit ihres Mannes als Wirtschaftstreuhänder berufen wollte.
+Keine belegte Spannung in diesem Modul.
 
 ## Befunde
 
@@ -52,8 +52,9 @@ VfGH zu § 171 abgefragt (drei Treffer), zu den übrigen Paragraphen nicht. Nich
   Schweigen auf einzelne Fragen (`bao_angehoerige_ganz`).
 
 **Annahmen:** ‚glaubhaft‘, ‚unbedingt erforderlich‘, ‚Gefahr im Verzug‘, ‚entschuldbar‘ und ‚geringfügig‘ sind Wertungen. Angehörige
-nach § 25 über `BAO.Schenkungsmeldung.angehoerig`. § 170 Z 3 und § 171 Abs 1 lit b sind in der geltenden Fassung modelliert (seit
-1. September 2025 bzw 1. Juli 2018); für frühere Zeiten bleibt die geänderte Frage offen. § 323c unterbrach nur Fristen im
+nach § 25 über `BAO.Schenkungsmeldung.angehoerig`; eine beendete Lebensgemeinschaft ist nicht darstellbar. § 170 Z 3 gilt in der
+heutigen Fassung seit 1. September 2025, für frühere Zeiten bleibt die geänderte Frage offen. § 171 ist nur in der Fassung seit
+1. Juli 2018 gerechnet. § 323c unterbrach nur Fristen im
 Rechtsmittelverfahren.
 
 ## Nicht modelliert
@@ -64,7 +65,7 @@ Rechtsmittelverfahren.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 169–176 BAO (Zeugen) | `bao_angehoerige_ganz`, `bao_zeugen_beispiele`, `bao_vorlage_zeuge`, `bao_zeugengebuehr_frist`
+-- Modultabelle: §§ 169–176 BAO (Zeugen) | `bao_angehoerige_ganz`, `bao_zeugen_beispiele`, `bao_vorlage_zeuge`, `bao_zeugengebuehr_frist`, `bao_zeugengebuehr_freie_tage`
 
 namespace AustrianLawLean.BAO.Zeugen169
 
@@ -97,9 +98,10 @@ def vernehmungsverbot (p : Person) : Wertung :=
     (Wertung.oder (Wertung.ofBool p.geistlichesGeheimnis)
       (if p.geheimhaltungVerletzt && !p.entbunden then (if p.vorSeptember2025 then .offen else .ja) else .nein))
 
-/-- § 169: Muss die Person aussagen? Jedermann, soweit nicht ein Verbot (§ 170) oder ein genutztes Verweigerungsrecht (§ 171) besteht.
+/-- § 169: Muss die Person zu einer bestimmten Frage aussagen? Jedermann, soweit zu ihr kein Verbot (§ 170) und kein genutztes
+    Verweigerungsrecht (§ 171) besteht.
     @key p169/t1 -/
-def aussagePflicht (verbot verweigerungsrecht : Wertung) : Wertung :=
+def aussagePflichtZurFrage (verbot verweigerungsrecht : Wertung) : Wertung :=
   Wertung.und (Wertung.nicht verbot) (Wertung.nicht verweigerungsrecht)
 
 /-! ## Verweigerungsrechte -/
@@ -150,10 +152,17 @@ def verweigerung (l : Lage) : Wertung :=
 def vorlagePflicht (aussagepflichtig verlangt tatsachenBestimmtBezeichnet : Bool) : Bool :=
   aussagepflichtig && verlangt && tatsachenBestimmtBezeichnet
 
-/-- § 172 Abs 2 Satz 1: Wertsachen und verschlossene Behältnisse: nur bei unbedingter Erforderlichkeit oder Gefahr im Verzug.
+/-- § 172 Abs 2 Satz 1: Muss ein Zeuge Wertsachen vorlegen, die er für den Abgabepflichtigen verwahrt? Nur bei unbedingter
+    Erforderlichkeit oder Gefahr im Verzug.
     @key p172/abs2/satz1 -/
-def wertsachenVorlage (unbedingtErforderlich gefahrImVerzug : Wertung) : Wertung :=
-  Wertung.oder unbedingtErforderlich gefahrImVerzug
+def wertsachenVorlage (aussagepflichtig verwahrtFuerPflichtigen : Bool) (unbedingtErforderlich gefahrImVerzug : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool (aussagepflichtig && verwahrtFuerPflichtigen)) (Wertung.oder unbedingtErforderlich gefahrImVerzug)
+
+/-- § 172 Abs 2 Satz 1: Muss ein Zeuge Einsicht in verschlossene Behältnisse geben, die er dem Abgabepflichtigen zur Benützung
+    überlassen hat? Unter denselben Voraussetzungen.
+    @key p172/abs2/satz1 -/
+def behaeltnisEinsicht (aussagepflichtig zurBenuetzungUeberlassen : Bool) (unbedingtErforderlich gefahrImVerzug : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool (aussagepflichtig && zurBenuetzungUeberlassen)) (Wertung.oder unbedingtErforderlich gefahrImVerzug)
 
 -- @nicht-modelliert p172/abs2/satz2: Befugnis der Behörde, den Zutritt zum Behältnis kurz an ein Organ zu binden
 
@@ -188,11 +197,23 @@ def eidlich (unbedingtErforderlich : Wertung) (leiterOderRechtskundig schriftfue
 -- @nicht-modelliert p176/abs1: Umfang der Zeugengebühren richtet sich nach den Regeln für das gerichtliche Verfahren (GebAG)
 -- @nicht-modelliert p176/abs2/satz2: die Behörde, die vernommen oder vorgeladen hat, entscheidet
 
+/-- Wie der Zeuge am Termin beteiligt war. -/
+inductive Anlass where
+  /-- Vernommen. -/
+  | vernommen
+  /-- Vorgeladen, ohne eigenes Verschulden nicht vernommen. -/
+  | ohneVerschuldenNichtVernommen
+  /-- Vorgeladen, durch eigenes Verschulden nicht vernommen. -/
+  | eigenVerschuldetNichtVernommen
+  deriving DecidableEq, Repr
+
 /-- § 176 Abs 2: Ist die Gebühr rechtzeitig geltend gemacht? Zwei Wochen nach der Vernehmung oder dem Termin; Postlauf wird nicht
-    eingerechnet (§ 108 Abs 4).
+    eingerechnet (§ 108 Abs 4). `none`: durch eigenes Verschulden nicht vernommen, dafür nennt § 176 Abs 2 keine Frist.
     @key p176/abs2/satz1 -/
-def gebuehrRechtzeitig (k : Kalender) (termin : Datum) (e : Einbringung) : Rechtzeitig :=
-  rechtzeitig (fristEnde k (.wochen 2) termin) e false
+def gebuehrRechtzeitig (k : Kalender) (anlass : Anlass) (termin : Datum) (e : Einbringung) : Option Rechtzeitig :=
+  match anlass with
+  | .eigenVerschuldetNichtVernommen => none
+  | _ => some (rechtzeitig (fristEnde k (.wochen 2) termin) e false)
 
 /-! ## Beispiele -/
 
@@ -221,13 +242,16 @@ theorem bao_zeugen_beispiele :
     vernehmungsverbot { musterPerson with geheimhaltungVerletzt := true } = .ja ∧
     vernehmungsverbot { musterPerson with geheimhaltungVerletzt := true, entbunden := true } = .nein ∧
     vernehmungsverbot { musterPerson with geheimhaltungVerletzt := true, vorSeptember2025 := true } = .offen ∧
-    aussagePflicht .nein .nein = .ja ∧ aussagePflicht .ja .nein = .nein ∧ aussagePflicht .nein .ja = .nein := by
+    aussagePflichtZurFrage .nein .nein = .ja ∧ aussagePflichtZurFrage .ja .nein = .nein ∧ aussagePflichtZurFrage .nein .ja = .nein := by
   decide
 
 theorem bao_vorlage_zeuge :
     vorlagePflicht true true true = true ∧ vorlagePflicht false true true = false ∧ vorlagePflicht true false true = false ∧
-    vorlagePflicht true true false = false ∧ wertsachenVorlage .nein .nein = .nein ∧ wertsachenVorlage .ja .nein = .ja ∧
-    wertsachenVorlage .nein .ja = .ja ∧ schriftlicheAussage .nein = .ja ∧ schriftlicheAussage .ja = .nein ∧
+    vorlagePflicht true true false = false ∧ wertsachenVorlage true true .nein .nein = .nein ∧
+    wertsachenVorlage true true .ja .nein = .ja ∧ wertsachenVorlage true true .nein .ja = .ja ∧
+    wertsachenVorlage true false .ja .ja = .nein ∧ wertsachenVorlage false true .ja .ja = .nein ∧
+    behaeltnisEinsicht true true .ja .nein = .ja ∧ behaeltnisEinsicht true true .nein .nein = .nein ∧
+    behaeltnisEinsicht true false .ja .ja = .nein ∧ behaeltnisEinsicht false true .ja .ja = .nein ∧ schriftlicheAussage .nein = .ja ∧ schriftlicheAussage .ja = .nein ∧
     kostenAuferlegbar true false false false = true ∧ kostenAuferlegbar true true false false = false ∧
     kostenAuferlegbar false false true false = true ∧ kostenAuferlegbar false false true true = false ∧
     gebuehrenVerlust true .nein .nein = .ja ∧ gebuehrenVerlust true .ja .nein = .nein ∧ gebuehrenVerlust true .nein .ja = .nein ∧
@@ -237,8 +261,22 @@ theorem bao_vorlage_zeuge :
 
 /-- § 176 Abs 2: Vernehmung am 2. März 2026, Fristende 16. März 2026. -/
 theorem bao_zeugengebuehr_frist :
-    gebuehrRechtzeitig kalender2026 ⟨2026, 3, 2⟩ ⟨tagNr 2026 3 16, some (tagNr 2026 3 18)⟩ = .rechtzeitig ∧
-    gebuehrRechtzeitig kalender2026 ⟨2026, 3, 2⟩ ⟨tagNr 2026 3 17, some (tagNr 2026 3 18)⟩ = .verspaetet := by
+    gebuehrRechtzeitig kalender2026 .vernommen ⟨2026, 3, 2⟩ ⟨tagNr 2026 3 16, some (tagNr 2026 3 18)⟩ = some .rechtzeitig ∧
+    gebuehrRechtzeitig kalender2026 .vernommen ⟨2026, 3, 2⟩ ⟨tagNr 2026 3 17, some (tagNr 2026 3 18)⟩ = some .verspaetet ∧
+    gebuehrRechtzeitig kalender2026 .ohneVerschuldenNichtVernommen ⟨2026, 3, 2⟩ ⟨tagNr 2026 3 16, some (tagNr 2026 3 18)⟩ =
+      some .rechtzeitig ∧
+    gebuehrRechtzeitig kalender2026 .eigenVerschuldetNichtVernommen ⟨2026, 3, 2⟩ ⟨tagNr 2026 3 16, some (tagNr 2026 3 18)⟩ =
+      none := by
+  decide
+
+/-- Fristende am Samstag (7. März), am Sonntag (8. März) und am 24. Dezember: letzter Tag ist der nächste Werktag. -/
+theorem bao_zeugengebuehr_freie_tage :
+    gebuehrRechtzeitig kalender2026 .vernommen ⟨2026, 2, 21⟩ ⟨tagNr 2026 3 9, some (tagNr 2026 3 12)⟩ = some .rechtzeitig ∧
+    gebuehrRechtzeitig kalender2026 .vernommen ⟨2026, 2, 21⟩ ⟨tagNr 2026 3 10, some (tagNr 2026 3 12)⟩ = some .verspaetet ∧
+    gebuehrRechtzeitig kalender2026 .vernommen ⟨2026, 2, 22⟩ ⟨tagNr 2026 3 9, some (tagNr 2026 3 12)⟩ = some .rechtzeitig ∧
+    gebuehrRechtzeitig kalender2026 .vernommen ⟨2026, 2, 22⟩ ⟨tagNr 2026 3 10, some (tagNr 2026 3 12)⟩ = some .verspaetet ∧
+    gebuehrRechtzeitig kalender2026 .vernommen ⟨2026, 12, 10⟩ ⟨tagNr 2026 12 28, some (tagNr 2026 12 30)⟩ = some .rechtzeitig ∧
+    gebuehrRechtzeitig kalender2026 .vernommen ⟨2026, 12, 10⟩ ⟨tagNr 2026 12 29, some (tagNr 2026 12 30)⟩ = some .verspaetet := by
   decide
 
 end AustrianLawLean.BAO.Zeugen169

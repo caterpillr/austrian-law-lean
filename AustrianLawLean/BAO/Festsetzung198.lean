@@ -28,7 +28,7 @@ VwGH über `ris.py judikatur "BAO §198"`, `"BAO §199"` (je die ersten fünf) u
 * **VwGH Ra 2022/15/0093** (`ECLI:AT:VWGH:2023:RA2022150093.L05`): »auch im Falle einer Vermietung einer Eigentumswohnung eine Ungewissheit iSd § 200 Abs. 1 BAO vorliegen, welche die Erlassung vorläufiger Bescheide rechtfertigt.«
 * **VwGH 2010/15/0073** (`ECLI:AT:VWGH:2014:2010150073.X03`): »keinesfalls vor dem Zeitpunkt der Erlassung des vorläufigen Abgabenbescheides liegen kann«.
 * **OGH RS0053350** (`ECLI:AT:OGH0002:1992:RS0053350`): »Liegen die Voraussetzungen nach § 200 BAO vor, so steht es im freien Ermessen der Behörde, ob sie einen vorläufigen Bescheid auch tatsächlich erläßt.«
-* **OGH RS0052445** (`ECLI:AT:OGH0002:1967:RS0052445`): »so ist diese Lastschriftanzeige insoweit ein Teil des Steuerbescheides«.
+* **OGH RS0052445** (`ECLI:AT:OGH0002:1967:RS0052445`): »Ergeht gleichzeitig mit dem Abgabenbescheid, der selbst keinen Fälligkeitstag im Spruch enthält, eine Lastschriftanzeige im sinne des § 227 Abs 4 lit a BAO, in der der Fälligkeitstag bestimmt wird, so ist diese Lastschriftanzeige insoweit ein Teil des Steuerbescheides«.
 
 
 * **VfGH B37/98** (`ECLI:AT:VFGH:1998:B37.1998`): »Mit ihr wird der vorläufige Bescheid aus dem Rechtsbestand beseitigt (§200 Abs2 BAO, vgl Stoll, BAO-Kommentar, Bd 2 (1994) 2112).«
@@ -41,10 +41,13 @@ Keine belegte Spannung in diesem Modul.
 
 ## Befunde
 
-* **Befund:** Bis genau 300 Euro reicht bei Landes- und Gemeindeabgaben eine formlose Zahlungsaufforderung; wer sie bestreitet, bekommt
-  einen Bescheid (`bao_formlos_grenze`, `bao_bestreiten_gilt_als_antrag`).
+* **Befund:** Bis genau 300 Euro reicht bei Landes- und Gemeindeabgaben eine formlose Zahlungsaufforderung (`bao_formlos_grenze`).
+* **Befund:** Wer die Aufforderung binnen drei Monaten ab Bekanntgabe bestreitet, bekommt einen Bescheid; wer später bestreitet und
+  fristgerecht gezahlt hat, keinen (`bao_bestreiten_gilt_als_antrag`, `bao_bestreiten_zu_spaet`).
 
-**Annahmen:** ‚ungewiss‘ und ‚wahrscheinlich‘ sind Wertungen. § 198a gilt seit 1. Jänner 2024. Die Verjährung nach vorläufiger
+**Annahmen:** ‚ungewiss‘ und ‚wahrscheinlich‘ sind Wertungen. § 198a gilt seit 1. Jänner 2024 (§ 323 Abs 76); für frühere Aufforderungen gibt das Modul keine Antwort. Der Fälligkeitstag der
+Aufforderung wird in den Bescheid übernommen; die Fristen richten sich nach § 108 Abs 3 und § 108 Abs 4 (Postlauf nicht
+eingerechnet). Für die Entrichtung zählt der Tag des Eingangs. Die Verjährung nach vorläufiger
 Festsetzung (§ 208 Abs 1 lit d) ist in `BAO.Verjaehrung` nicht modelliert; hier auch nicht. § 323c unterbrach nur Fristen im
 Rechtsmittelverfahren, die Frist des § 198a ist keine solche.
 
@@ -56,7 +59,7 @@ Rechtsmittelverfahren, die Frist des § 198a ist keine solche.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 198–200 BAO (Abgabenbescheid, Zahlungsaufforderung, vorläufige Festsetzung) | `bao_formlos_grenze`, `bao_bestreiten_gilt_als_antrag`, `bao_vorlaeufig_beispiele`, `bao_bescheidinhalt_beispiele`
+-- Modultabelle: §§ 198–200 BAO (Abgabenbescheid, Zahlungsaufforderung, vorläufige Festsetzung) | `bao_formlos_grenze`, `bao_bestreiten_gilt_als_antrag`, `bao_bestreiten_zu_spaet`, `bao_bestreitungsfrist_wochenende`, `bao_vorlaeufig_beispiele`, `bao_bescheidinhalt_beispiele`
 
 namespace AustrianLawLean.BAO.Festsetzung198
 
@@ -81,36 +84,50 @@ def spruchVollstaendig (art hoehe faelligkeit grundlagen faelligkeitNoetig : Boo
 
 /-! ## Formlose Zahlungsaufforderung (§ 198a) -/
 
-/-- § 198a Satz 1: Ist eine formlose Zahlungsaufforderung zulässig? Bei Landes- und Gemeindeabgaben von höchstens 300 Euro
-    (`betrag` in Cent).
-    @key p198a/t1/satz1 -/
-def formlosZulaessig (betrag : Nat) (landesOderGemeindeabgabe : Bool) : Bool := landesOderGemeindeabgabe && decide (betrag ≤ 30000)
+/-- § 323 Abs 76 BAO: §§ 198a und 203a gelten seit 1. Jänner 2024. -/
+def formlosInKraft (bekanntgabe : Datum) : Bool := decide (tagNr 2024 1 1 ≤ bekanntgabe.toTag)
 
-/-- Was nach der formlosen Zahlungsaufforderung geschieht. -/
+/-- § 198a Satz 1: Ist eine formlose Zahlungsaufforderung zulässig? Bei Landes- und Gemeindeabgaben von höchstens 300 Euro
+    (`betrag` in Cent). `none`: Aufforderung vor dem 1. Jänner 2024, § 198a gab es noch nicht.
+    @key p198a/t1/satz1 -/
+def formlosZulaessig (bekanntgabe : Datum) (betrag : Nat) (landesOderGemeindeabgabe : Bool) : Option Bool :=
+  if formlosInKraft bekanntgabe then some (landesOderGemeindeabgabe && decide (betrag ≤ 30000)) else none
+
+/-- Was nach der formlosen Zahlungsaufforderung geschieht. Ein Bescheid hat den Fälligkeitstag der Aufforderung (`faellig`). -/
 inductive Bescheid where
   /-- Ein Bescheid ist zu erlassen. -/
-  | muss
+  | muss (faellig : Tag)
   /-- Ein Bescheid ist zu erlassen, es kann aber davon abgesehen werden. -/
-  | kannAbsehen
+  | kannAbsehen (faellig : Tag)
   /-- Kein Bescheid. -/
   | keiner
   deriving DecidableEq, Repr
 
-/-- § 198a Satz 2 und Schlussteil: `antragBinnenDreiMonaten`: rechtzeitiger Antrag; `bestritten`: Bestreitung (gilt als Antrag);
-    `vollFristgerecht`: fristgerecht zur Gänze entrichtet; `binnenDreiMonatenEntrichtet`: spätere Entrichtung.
-    @key p198a/t1/satz2, p198a/z1, p198a/z2, p198a/s1/satz1, p198a/s1/satz2 -/
-def bescheidNachAufforderung (antragBinnenDreiMonaten bestritten vollFristgerecht binnenDreiMonatenEntrichtet : Bool) : Bescheid :=
-  if antragBinnenDreiMonaten || bestritten then .muss
-  else if vollFristgerecht then .keiner
-  else if binnenDreiMonatenEntrichtet then .kannAbsehen
-  else .muss
-
-/-- § 198a Z 2: Ist der Antrag rechtzeitig? Drei Monate ab Bekanntgabe der Aufforderung; Postlauf wird nicht eingerechnet.
+/-- § 198a Z 2: Ist der Antrag (oder die Bestreitung) rechtzeitig? Drei Monate ab Bekanntgabe der Aufforderung; Postlauf wird nicht
+    eingerechnet.
     @key p198a/z2 -/
 def antragRechtzeitig (k : Kalender) (bekanntgabe : Datum) (e : Einbringung) : Rechtzeitig :=
   rechtzeitig (fristEnde k (.monate 3) bekanntgabe) e false
 
--- @nicht-modelliert p198a/s1/satz3: der Bescheid hat den Fälligkeitstag der Aufforderung
+/-- Wurde eine Eingabe (Antrag oder Bestreitung) rechtzeitig eingebracht? -/
+def fristgerecht (k : Kalender) (bekanntgabe : Datum) (e : Option Einbringung) : Bool :=
+  match e with
+  | some x => antragRechtzeitig k bekanntgabe x == .rechtzeitig
+  | none => false
+
+/-- § 198a Satz 2 und Schlussteil: `antrag`: Antrag auf Bescheid; `bestreitung`: Bestreitung (gilt als Antrag nach Z 2 und muss daher
+    ebenfalls binnen drei Monaten erfolgen); `vollFristgerecht`: fristgerecht zur Gänze entrichtet; `entrichtetAm`: Tag der späteren
+    vollen Entrichtung; `faellig`: Fälligkeitstag der Aufforderung. `none`: vor dem 1. Jänner 2024.
+    @key p198a/t1/satz2, p198a/z1, p198a/z2, p198a/s1/satz1, p198a/s1/satz2, p198a/s1/satz3 -/
+def bescheidNachAufforderung (k : Kalender) (bekanntgabe : Datum) (antrag bestreitung : Option Einbringung)
+    (vollFristgerecht : Bool) (entrichtetAm : Option Tag) (faellig : Tag) : Option Bescheid :=
+  if !formlosInKraft bekanntgabe then none
+  else some (
+    if fristgerecht k bekanntgabe antrag || fristgerecht k bekanntgabe bestreitung then .muss faellig
+    else if vollFristgerecht then .keiner
+    else match entrichtetAm with
+      | some t => if t ≤ fristEnde k (.monate 3) bekanntgabe then .kannAbsehen faellig else .muss faellig
+      | none => .muss faellig)
 
 /-! ## Gesamtschuldner (§ 199) -/
 
@@ -127,29 +144,46 @@ def einheitlicherBescheidZulaessig (gesamtschuldner : Nat) : Bool := decide (2 �
 def vorlaeufigZulaessig (pflichtUngewissWahrscheinlich umfangUngewiss rechtsfrageInBeschwerdeDerPartei : Wertung) : Wertung :=
   Wertung.oder pflichtUngewissWahrscheinlich (Wertung.oder umfangUngewiss rechtsfrageInBeschwerdeDerPartei)
 
-/-- § 200 Abs 1 Satz 3: Darf ein vorläufiger durch einen anderen vorläufigen Bescheid ersetzt werden? Bei teilweiser Beseitigung der
-    Ungewissheit.
-    @key p200/abs1/satz3 -/
-def ersatzVorlaeufig (teilweiseBeseitigt : Bool) : Bool := teilweiseBeseitigt
-
 /-- Der nächste Schritt nach einem vorläufigen Bescheid. -/
 inductive Schritt where
   /-- Die vorläufige Festsetzung bleibt. -/
   | bleibtVorlaeufig
+  /-- Sie darf durch einen anderen vorläufigen Bescheid ersetzt werden. -/
+  | vorlaeufigDurchVorlaeufigenZulaessig
   /-- Sie ist durch eine endgültige zu ersetzen. -/
   | ersetzen
   /-- Der vorläufige Bescheid ist zum endgültigen zu erklären. -/
   | erklaeren
   deriving DecidableEq, Repr
 
-/-- § 200 Abs 2: `erledigt`: die Ungewissheit ist beseitigt oder das Rechtsmittel rechtskräftig entschieden; `berichtigungsgrund`: es
-    ergibt sich ein Grund zur Berichtigung.
-    @key p200/abs2/satz1, p200/abs2/satz2 -/
-def nachVorlaeufigem (erledigt berichtigungsgrund : Bool) : Schritt :=
-  if !erledigt then .bleibtVorlaeufig else if berichtigungsgrund then .ersetzen else .erklaeren
+/-- § 200 Abs 1 Satz 3 und Abs 2: `erledigt`: die Ungewissheit ist beseitigt oder das Rechtsmittel rechtskräftig entschieden;
+    `teilweiseBeseitigt`: nur zum Teil beseitigt; `berichtigungsgrund`: es ergibt sich ein Grund zur Berichtigung.
+    @key p200/abs1/satz3, p200/abs2/satz1, p200/abs2/satz2 -/
+def nachVorlaeufigem (erledigt teilweiseBeseitigt berichtigungsgrund : Bool) : Schritt :=
+  if erledigt then (if berichtigungsgrund then .ersetzen else .erklaeren)
+  else if teilweiseBeseitigt then .vorlaeufigDurchVorlaeufigenZulaessig else .bleibtVorlaeufig
 
 -- @nicht-modelliert p200/abs2/satz3: Anmerkung zum aufgehobenen Abs 3
--- @nicht-modelliert p200/abs4: Abs 1 und 2 gelten sinngemäß für Nichtveranlagungs- und Nichtfestsetzungsbescheide
+
+/-- Die Art des Bescheids. -/
+inductive Bescheidart where
+  /-- Abgabenbescheid. -/
+  | abgabe
+  /-- Bescheid, dass eine Veranlagung unterbleibt. -/
+  | veranlagungUnterbleibt
+  /-- Bescheid, dass eine Abgabe nicht festgesetzt wird. -/
+  | abgabeNichtFestgesetzt
+  /-- Ein anderer Bescheid. -/
+  | sonstiger
+  deriving DecidableEq, Repr
+
+/-- § 200 Abs 4: Für welche Bescheide gelten `vorlaeufigZulaessig` und `nachVorlaeufigem`? Für Abgabenbescheide und sinngemäß für die in
+    Abs 4 genannten; für andere sagt § 200 nichts (`none`).
+    @key p200/abs4 -/
+def vorlaeufigRegelnAnwendbar (art : Bescheidart) : Option Bool :=
+  match art with
+  | .abgabe | .veranlagungUnterbleibt | .abgabeNichtFestgesetzt => some true
+  | .sonstiger => none
 
 /-- Welche Behörde den endgültigen Bescheid erlässt. -/
 inductive Behoerde where
@@ -167,23 +201,47 @@ def endgueltigZustaendig (zustaendigkeitUebergegangen : Bool) : Behoerde :=
 /-! ## Beispiele -/
 
 theorem bao_formlos_grenze :
-    formlosZulaessig 30000 true = true ∧ formlosZulaessig 30001 true = false ∧ formlosZulaessig 30000 false = false := by
+    formlosZulaessig ⟨2026, 3, 2⟩ 30000 true = some true ∧ formlosZulaessig ⟨2026, 3, 2⟩ 30001 true = some false ∧
+    formlosZulaessig ⟨2026, 3, 2⟩ 30000 false = some false ∧ formlosZulaessig ⟨2024, 1, 1⟩ 100 true = some true ∧
+    formlosZulaessig ⟨2023, 12, 31⟩ 100 true = none := by
   decide
 
+/-- Bekanntgabe 2. März 2026; die Frist endet am 2. Juni 2026. -/
 theorem bao_bestreiten_gilt_als_antrag :
-    bescheidNachAufforderung false true true false = .muss ∧ bescheidNachAufforderung true false true false = .muss ∧
-    bescheidNachAufforderung false false true false = .keiner ∧ bescheidNachAufforderung false false false true = .kannAbsehen ∧
-    bescheidNachAufforderung false false false false = .muss ∧
-    antragRechtzeitig kalender2026 ⟨2026, 3, 2⟩ ⟨tagNr 2026 6 2, some (tagNr 2026 6 5)⟩ = .rechtzeitig ∧
-    antragRechtzeitig kalender2026 ⟨2026, 3, 2⟩ ⟨tagNr 2026 6 3, some (tagNr 2026 6 5)⟩ = .verspaetet := by
+    bescheidNachAufforderung kalender2026 ⟨2026, 3, 2⟩ none (some ⟨tagNr 2026 6 2, some (tagNr 2026 6 5)⟩) true none 100 =
+      some (.muss 100) ∧
+    bescheidNachAufforderung kalender2026 ⟨2026, 3, 2⟩ (some ⟨tagNr 2026 6 2, some (tagNr 2026 6 5)⟩) none true none 100 =
+      some (.muss 100) ∧
+    bescheidNachAufforderung kalender2026 ⟨2026, 3, 2⟩ none none true none 100 = some .keiner ∧
+    bescheidNachAufforderung kalender2026 ⟨2026, 3, 2⟩ none none false (some (tagNr 2026 6 2)) 100 = some (.kannAbsehen 100) ∧
+    bescheidNachAufforderung kalender2026 ⟨2026, 3, 2⟩ none none false (some (tagNr 2026 6 3)) 100 = some (.muss 100) ∧
+    bescheidNachAufforderung kalender2026 ⟨2026, 3, 2⟩ none none false none 100 = some (.muss 100) ∧
+    bescheidNachAufforderung kalender2026 ⟨2023, 12, 1⟩ none none false none 100 = none := by
+  decide
+
+/-- Befund: Die Bestreitung am 3. Juni 2026 ist verspätet; nach fristgerechter Zahlung ergeht kein Bescheid. -/
+theorem bao_bestreiten_zu_spaet :
+    bescheidNachAufforderung kalender2026 ⟨2026, 3, 2⟩ none (some ⟨tagNr 2026 6 3, some (tagNr 2026 6 5)⟩) true none 100 =
+      some .keiner := by
+  decide
+
+/-- Die drei Monate ab 15. Mai 2026 enden am Samstag, 15. August (Feiertag); letzter Tag ist Montag, 17. August. -/
+theorem bao_bestreitungsfrist_wochenende :
+    antragRechtzeitig kalender2026 ⟨2026, 5, 15⟩ ⟨tagNr 2026 8 17, some (tagNr 2026 8 20)⟩ = .rechtzeitig ∧
+    antragRechtzeitig kalender2026 ⟨2026, 5, 15⟩ ⟨tagNr 2026 8 18, some (tagNr 2026 8 20)⟩ = .verspaetet ∧
+    antragRechtzeitig kalender2026 ⟨2026, 9, 24⟩ ⟨tagNr 2026 12 28, some (tagNr 2026 12 30)⟩ = .rechtzeitig ∧
+    antragRechtzeitig kalender2026 ⟨2026, 9, 24⟩ ⟨tagNr 2026 12 29, some (tagNr 2026 12 30)⟩ = .verspaetet := by
   decide
 
 theorem bao_vorlaeufig_beispiele :
     vorlaeufigZulaessig .nein .nein .nein = .nein ∧ vorlaeufigZulaessig .ja .nein .nein = .ja ∧
     vorlaeufigZulaessig .nein .ja .nein = .ja ∧ vorlaeufigZulaessig .nein .nein .ja = .ja ∧
-    vorlaeufigZulaessig .offen .nein .nein = .offen ∧ ersatzVorlaeufig true = true ∧ ersatzVorlaeufig false = false ∧
-    nachVorlaeufigem false false = .bleibtVorlaeufig ∧ nachVorlaeufigem false true = .bleibtVorlaeufig ∧
-    nachVorlaeufigem true true = .ersetzen ∧ nachVorlaeufigem true false = .erklaeren ∧
+    vorlaeufigZulaessig .offen .nein .nein = .offen ∧
+    nachVorlaeufigem false false false = .bleibtVorlaeufig ∧ nachVorlaeufigem false false true = .bleibtVorlaeufig ∧
+    nachVorlaeufigem false true false = .vorlaeufigDurchVorlaeufigenZulaessig ∧
+    nachVorlaeufigem true true true = .ersetzen ∧ nachVorlaeufigem true false false = .erklaeren ∧
+    vorlaeufigRegelnAnwendbar .abgabe = some true ∧ vorlaeufigRegelnAnwendbar .veranlagungUnterbleibt = some true ∧
+    vorlaeufigRegelnAnwendbar .abgabeNichtFestgesetzt = some true ∧ vorlaeufigRegelnAnwendbar .sonstiger = none ∧
     endgueltigZustaendig true = .zuletztZustaendige ∧ endgueltigZustaendig false = .fuerVorlaeufigenZustaendige := by
   decide
 

@@ -43,6 +43,8 @@ VwGH über `ris.py judikatur "BAO §161"`, `"BAO §162"` und `"BAO §163"` abgef
 
 * **VwGH Ra 2024/13/0106** (`ECLI:AT:VWGH:2024:RA2024130106.L01`): »Es besteht auch außerhalb einer Nachschau oder Außenprüfung die Befugnis der Abgabenbehörden, zur Prüfung von Abgabenerklärungen die Vorlage von Urkunden zu verlangen.«
 * **VwGH 2012/15/0023** (`ECLI:AT:VWGH:2015:2012150023.X03`): »Darstellungen eines Steuerpflichtigen dürfen nicht ungeprüft als erwiesener Sachverhalt angenommen werden.«
+* **VwGH 91/13/0154** (`ECLI:AT:VWGH:1995:1991130154.X01`): »Allerdings gilt dies nur dann, wenn sich das Verlangen nach § 162 Abs 1 BAO als rechtmäßig erweist«.
+* **VwGH 2004/13/0076** (`ECLI:AT:VWGH:2009:2004130076.X01`): Zur Verweigerung zählt »u.a. die Angabe eines anderen als des tatsächlichen Empfängers«.
 * **VwGH Ra 2025/15/0017** (`ECLI:AT:VWGH:2026:RA2025150017.L04`): »Hat die namhaft gemachte Person eine Leistung nicht erbracht, kann sie auch nicht als Empfänger im Sinne des § 162 BAO angesehen werden«.
 * **VwGH Ra 2023/15/0085** (`ECLI:AT:VWGH:2025:RA2023150085.L03`): »Aufgrund § 269 Abs. 1 BAO sind auch die VwG zur Erlassung von Aufforderungen im Sinne des § 162 BAO befugt.«
 * **VwGH Ra 2022/13/0057** (`ECLI:AT:VWGH:2022:RA2022130057.L01`): »Die Begründungslast für das Vorliegen eines solchen begründeten Anlasses im Sinne des § 163 BAO liegt auf der Abgabenbehörde«.
@@ -62,8 +64,8 @@ Nicht abgefragt: VfGH. Nicht abgefragt: BFG (im RIS nicht enthalten).
 
 * **Befund:** Vor einer wesentlichen Abweichung zu Ungunsten muss die Behörde die Punkte mitteilen; bei einer günstigeren oder
   unwesentlichen Abweichung verlangt § 161 Abs 3 das nicht (`bao_vorhalt_vor_abweichung`).
-* **Befund:** Werden verlangte Empfänger nicht genannt, fällt genau der betroffene Teil der Absetzung weg, auch wenn die Zahlung
-  erwiesen ist (`bao_zahlung_hilft_nicht`, so der Wortlaut ‚Soweit … verweigert‘).
+* **Befund:** Werden rechtmäßig verlangte Empfänger nicht oder falsch genannt, fällt genau der betroffene Teil der Absetzung weg, auch
+  wenn die Zahlung erwiesen ist (`bao_zahlung_hilft_nicht`, `bao_falscher_empfaenger`).
 * **Befund:** Bücher, die §§ 131 und 131b BAO entsprechen, verlieren die Vermutung, wenn die Grundlagen nicht berechnet werden können oder
   die Überprüfung wegen verletzter Mitwirkung scheitert (`bao_buecher_beispiele`).
 
@@ -78,7 +80,7 @@ das Modul nicht (`BAO.AufzeichnungenUndKasse`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 161 bis 165 BAO | `bao_vorhalt_vor_abweichung`, `bao_zahlung_hilft_nicht`, `bao_buecher_beispiele`
+-- Modultabelle: §§ 161 bis 165 BAO | `bao_vorhalt_vor_abweichung`, `bao_zahlung_hilft_nicht`, `bao_falscher_empfaenger`, `bao_buecher_beispiele`
 
 namespace AustrianLawLean.BAO.Erklaerungspruefung161
 
@@ -151,31 +153,63 @@ structure Absetzung where
   beantragt : Nat
   /-- Die Behörde hat die genaue Bezeichnung der Gläubiger oder Empfänger verlangt. -/
   verlangt : Bool
+  /-- Das Verlangen ist rechtmäßig, insbesondere keine unverschuldete tatsächliche Unmöglichkeit, den Empfänger zu nennen
+      (VwGH 91/13/0154). -/
+  verlangenRechtmaessig : Wertung
   /-- Betrag, für den die verlangten Angaben verweigert werden. -/
   verweigert : Nat
+  /-- Betrag, für den ein anderer als der tatsächliche Empfänger angegeben wird (VwGH 2004/13/0076: gilt als Verweigerung). -/
+  falschBenannt : Nat
   /-- Die Zahlung ist erwiesen. -/
   zahlungErwiesen : Bool
+  deriving DecidableEq, Repr
+
+/-- Ergebnis zu § 162 Abs 2. -/
+inductive Kuerzung where
+  /-- Ohne Verlangen der Behörde sagt § 162 nichts. -/
+  | nichtGeregelt
+  /-- So viel Cent sind nicht anzuerkennen (0: nichts nach § 162). -/
+  | betrag (cent : Nat)
+  /-- Offen, ob das Verlangen rechtmäßig ist. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- § 162 Abs 1: Kann die Behörde verlangen, die Gläubiger oder Empfänger zu bezeichnen? Nur bei beantragter Absetzung.
     @key p162/abs1 -/
 def verlangenBefugnis (beantragtAbsetzung : Bool) : Stand := if beantragtAbsetzung then .befugnis else .nichtGeregelt
 
-/-- § 162 Abs 2: Betrag, der wegen verweigerter Angaben nicht anzuerkennen ist (höchstens der beantragte). `none`: Ohne Verlangen der
-    Behörde sagt § 162 dazu nichts.
+/-- § 162 Abs 2: Betrag, der wegen verweigerter Angaben nicht anzuerkennen ist (höchstens der beantragte). Ein anderer als der
+    tatsächliche Empfänger gilt als Verweigerung (Rechtsprechung). Die Folge tritt nur ein, wenn das Verlangen rechtmäßig ist.
     @key p162/abs2 -/
-def nichtAnzuerkennen (a : Absetzung) : Option Nat :=
-  if a.verlangt then some (min a.verweigert a.beantragt) else none
+def nichtAnzuerkennen (a : Absetzung) : Kuerzung :=
+  if !a.verlangt then .nichtGeregelt
+  else
+    let betroffen := min (a.verweigert + a.falschBenannt) a.beantragt
+    match a.verlangenRechtmaessig with
+    | .ja => .betrag betroffen
+    | .nein => .betrag 0
+    | .offen => if betroffen = 0 then .betrag 0 else .offen
 
 /-- Ob die Zahlung erwiesen ist, ändert an § 162 Abs 2 nichts. -/
 theorem bao_zahlung_hilft_nicht (a : Absetzung) :
     nichtAnzuerkennen { a with zahlungErwiesen := true } = nichtAnzuerkennen { a with zahlungErwiesen := false } := rfl
 
+/-- Rechtsprechungssatz (VwGH 2004/13/0076, `ECLI:AT:VWGH:2009:2004130076.X01`): Wer einen anderen als den tatsächlichen Empfänger
+    nennt, steht wie jemand, der die Angabe verweigert. -/
+theorem bao_falscher_empfaenger :
+    nichtAnzuerkennen ⟨100000, true, .ja, 0, 30000, true⟩ = nichtAnzuerkennen ⟨100000, true, .ja, 30000, 0, true⟩ := by
+  decide
+
 theorem bao_empfaenger_beispiele :
     verlangenBefugnis true = .befugnis ∧ verlangenBefugnis false = .nichtGeregelt ∧
-    nichtAnzuerkennen ⟨100000, true, 30000, true⟩ = some 30000 ∧ nichtAnzuerkennen ⟨100000, true, 100000, false⟩ = some 100000 ∧
-    nichtAnzuerkennen ⟨100000, true, 100001, false⟩ = some 100000 ∧ nichtAnzuerkennen ⟨100000, true, 0, false⟩ = some 0 ∧
-    nichtAnzuerkennen ⟨100000, false, 30000, false⟩ = none := by
+    nichtAnzuerkennen ⟨100000, true, .ja, 30000, 0, true⟩ = .betrag 30000 ∧
+    nichtAnzuerkennen ⟨100000, true, .ja, 100000, 0, false⟩ = .betrag 100000 ∧
+    nichtAnzuerkennen ⟨100000, true, .ja, 60000, 50000, false⟩ = .betrag 100000 ∧
+    nichtAnzuerkennen ⟨100000, true, .ja, 0, 0, false⟩ = .betrag 0 ∧
+    nichtAnzuerkennen ⟨100000, true, .nein, 30000, 0, false⟩ = .betrag 0 ∧
+    nichtAnzuerkennen ⟨100000, true, .offen, 30000, 0, false⟩ = .offen ∧
+    nichtAnzuerkennen ⟨100000, true, .offen, 0, 0, false⟩ = .betrag 0 ∧
+    nichtAnzuerkennen ⟨100000, false, .ja, 30000, 0, false⟩ = .nichtGeregelt := by
   decide
 
 /-! ## Vermutung der Richtigkeit der Bücher (§ 163) -/
@@ -215,15 +249,22 @@ theorem bao_buecher_beispiele :
 
 /-! ## Vorlage der Bücher (§ 164) und andere Personen (§ 165) -/
 
-/-- § 164 Abs 1 Satz 1: Soll die Behörde die Vorlage von Büchern schon verlangen? Erst wenn die Auskunft nicht genügt oder Bedenken gegen ihre
-    Richtigkeit bestehen.
+/-- § 164 Abs 1: Die Auskunft genügt nicht oder es bestehen Bedenken gegen ihre Richtigkeit. -/
+def vorlageVoraussetzungen (auskunftGenuegtNicht bedenken : Wertung) : Wertung := Wertung.oder auskunftGenuegtNicht bedenken
+
+/-- § 164 Abs 1 Satz 1: Soll die Behörde die Vorlage von Büchern schon verlangen? ‚erst … wenn‘: Ohne die Voraussetzungen nein; liegen
+    sie vor, folgt daraus noch kein Soll (offen).
     @key p164/abs1/satz1 -/
-def vorlageSoll (auskunftGenuegtNicht bedenken : Wertung) : Wertung := Wertung.oder auskunftGenuegtNicht bedenken
+def vorlageSoll (auskunftGenuegtNicht bedenken : Wertung) : Wertung :=
+  match vorlageVoraussetzungen auskunftGenuegtNicht bedenken with
+  | .nein => .nein
+  | _ => .offen
 
 /-- § 164 Abs 1 Satz 2: Muss der Abgabepflichtige Wertsachen vorlegen und Einsicht in verschlossene Behältnisse geben?
     @key p164/abs1/satz2 -/
 def wertsachenPflicht (verlangt : Bool) (auskunftGenuegtNicht bedenken : Wertung) (gefahrImVerzug : Bool) : Wertung :=
-  Wertung.und (Wertung.ofBool verlangt) (Wertung.oder (vorlageSoll auskunftGenuegtNicht bedenken) (Wertung.ofBool gefahrImVerzug))
+  Wertung.und (Wertung.ofBool verlangt)
+    (Wertung.oder (vorlageVoraussetzungen auskunftGenuegtNicht bedenken) (Wertung.ofBool gefahrImVerzug))
 
 /-- Wo die Bücher eingesehen werden. -/
 inductive Einsichtsort where
@@ -237,18 +278,22 @@ inductive Einsichtsort where
     @key p164/abs2 -/
 def einsichtsort (verlangt : Bool) : Einsichtsort := if verlangt then .tunlichstBeimPflichtigen else .nichtGeregelt
 
-/-- § 165 Satz 1: Sollen schon andere Personen befragt oder zur Vorlage herangezogen werden? `nichtZumZiel`: Die Verhandlungen mit dem
+/-- § 165 Satz 1: Sollen schon andere Personen befragt oder zur Vorlage herangezogen werden? ‚erst dann … wenn‘: Ohne die
+    Voraussetzungen nein; liegen sie vor, folgt daraus noch kein Soll (offen). `nichtZumZiel`: Die Verhandlungen mit dem
     Abgabepflichtigen führen nicht zum Ziel; `keinErfolg`: sie versprechen keinen Erfolg. Dieselben Voraussetzungen gelten für Zeugen,
     Sachverständige und Augenschein (§§ 169 bis 182, Satz 2).
     @key p165/t1/satz1, p165/t1/satz2 -/
-def andereSoll (nichtZumZiel keinErfolg : Wertung) : Wertung := Wertung.oder nichtZumZiel keinErfolg
+def andereSoll (nichtZumZiel keinErfolg : Wertung) : Wertung :=
+  match Wertung.oder nichtZumZiel keinErfolg with
+  | .nein => .nein
+  | _ => .offen
 
 theorem bao_vorlage_beispiele :
-    vorlageSoll .nein .nein = .nein ∧ vorlageSoll .ja .nein = .ja ∧ vorlageSoll .nein .ja = .ja ∧ vorlageSoll .offen .nein = .offen ∧
+    vorlageSoll .nein .nein = .nein ∧ vorlageSoll .ja .nein = .offen ∧ vorlageSoll .nein .ja = .offen ∧ vorlageSoll .offen .nein = .offen ∧
     wertsachenPflicht true .nein .nein false = .nein ∧ wertsachenPflicht true .nein .nein true = .ja ∧
     wertsachenPflicht false .ja .ja true = .nein ∧ wertsachenPflicht true .ja .nein false = .ja ∧
     einsichtsort true = .tunlichstBeimPflichtigen ∧ einsichtsort false = .nichtGeregelt ∧
-    andereSoll .nein .nein = .nein ∧ andereSoll .ja .nein = .ja ∧ andereSoll .nein .ja = .ja := by
+    andereSoll .nein .nein = .nein ∧ andereSoll .ja .nein = .offen ∧ andereSoll .nein .ja = .offen := by
   decide
 
 end AustrianLawLean.BAO.Erklaerungspruefung161

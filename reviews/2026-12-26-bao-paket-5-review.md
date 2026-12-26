@@ -168,3 +168,43 @@ Vorschlag: keine „Spannung Gerichte“, sondern Rechtsprechung mit dieser Eino
 - Eigene Suche zu §§ 172 bis 176, 185, 186, 195, 197, 203; BFG; Materialien.
 - § 198a: eigene Suche (VwGH, OGH) ohne Treffer, wie im Bericht.
 - Frühjahr 2020 über die Aussage zu § 323c hinaus; Überschneidungen mit Paket 3 und 4 nur per Stichwortsuche.
+
+## Erledigung
+
+Alle 24 Befunde am Normtext geprüft (26. Dezember 2026). Selbst gelesen: die Rechtssätze 2021/13/0014, 2013/16/0085, 2001/13/0022,
+97/13/0033, 90/13/0245, 1673/65, 83/14/0173, 91/13/0154, 2004/13/0076, 88/13/0195, 85/13/0041, B689/70, B370/95 und RS0052445, dazu die
+früheren Fassungen der §§ 170, 171, 183, 188, 201 und 202.
+
+| Befund | Erledigung |
+|---|---|
+| K1-1 | `pruefe` sagt ‚zu schätzen‘ nur bei Unmöglichkeit; ermittelbare Grundlagen mit einem Fall der Abs 2 oder 3 sind offen. Spannung ‚Gerichte‘ mit beiden Linien, Frage umgestellt. |
+| K1-2 | Antrag und Bestreitung zählen nur binnen drei Monaten ab Bekanntgabe, aus Daten gerechnet; § 203a ruft dieselbe Rechnung auf. Antwort nennt die Frist. |
+| K1-3 | Wertgrenze nur für Wirtschaftsjahre nach 2014 mit Vereinbarung nach 2014, sonst Ausnahme ohne Grenze; Antworten ab 1994. |
+| K2-1 | `vorlageSoll` und `andereSoll`: ohne Voraussetzungen nein, sonst offen. |
+| K2-2 | Eingabe zur Rechtmäßigkeit des Verlangens (91/13/0154) und zum falsch benannten Empfänger (2004/13/0076, `bao_falscher_empfaenger`). |
+| K2-3 | Spannung mit VfGH und VwGH (1673/65, 83/14/0173). Art ‚Einschränkung‘, weil beide über die Unmöglichkeit vereinbar sind. |
+| K2-4 | Satz auf der Befunde-Seite berichtigt. |
+| K2-5 | Spannung gestrichen, Einordnung unter Rechtsprechung, Punkt auf der Befunde-Seite gestrichen. |
+| K2-6 | Geltung seit 1. Jänner 2014; Ansprüche davor ohne Antwort. |
+| K2-7 | Der Vorbehalt für frühere Zeiten ist auf § 170 Z 3 beschränkt; § 171 ausdrücklich nur in der Fassung seit Juli 2018. |
+| K2-8 | Stichtage als Daten: § 183 Abs 3 (davor gab es den Grund nicht, also nein), § 188 Abs 4, § 202 Abs 2, §§ 198a und 203a. |
+| K2-9 | `gehoerNoetig` gibt sonst keine Antwort; die Ersetzung eines vorläufigen Bescheids ist ein Schritt von `nachVorlaeufigem`. |
+| K2-10 | `wertsachenVorlage` verlangt Aussagepflicht und Verwahrung; neu `behaeltnisEinsicht`. |
+| K2-11 | Umbenannt in `aussagePflichtZurFrage`. |
+| K3-1 | Schlüssel nur an rechnenden Funktionen: § 203a ruft die Rechnung des § 198a auf, § 193 Abs 2 Satz 3 rechnet die Erklärung mit, § 179 Abs 1 hat eine Definition. |
+| K3-2 | `einheitswertFeststellen` gestrichen (mit Grund), die beiden anderen Durchreicher durch rechnende Funktionen ersetzt. |
+| K3-3 | Modelliert: §§ 178 Abs 1, 180 Abs 2, 192, 193 Abs 1 Satz 2, 195, 200 Abs 4, Fälligkeitstag in §§ 198a und 203a; § 194 Abs 3 bleibt mit genauerem Grund. |
+| K3-4 | Gegenbeweis bei formellen Mängeln (97/13/0033); ungeeignete Beweismittel und Erkundungsbeweise als Gründe der Rechtsprechung. |
+| K3-5 | Verweis auf `BAO.Wiederaufnahme`; Fristbeispiele mit Ende an Samstag, Sonntag, Feiertag und 24. Dezember. |
+| K4-1, K4-2 | Fragen umformuliert; die ganze Aussage wird mitbewiesen. |
+| K4-3 | Punkt zum Sicherheitszuschlag von der Befunde-Seite gestrichen. |
+| K4-4 | Beide Zitate vollständig. |
+| K4-5 | Der Anlass (vernommen, ohne oder mit eigenem Verschulden nicht vernommen) ist Eingabe. |
+
+**Mutation** (`mutiere.py -j 1`, nur geänderte und neue Definitionen): keine Definition ohne getöteten Mutanten; `enthebungBegehrbar` und
+`sachverstaendigerBefangen` haben als reine Aufrufe keinen gültigen Mutanten. Überlebende: vertauschte Operanden in `Wertung.und`/`oder`
+und Parametern mit gleicher Wirkung, sowie Monat 0 statt 1 in Stichtagen (derselbe Tag), alle gleichwertig. Die Überlebenden an der
+Grenze 1994 wurden durch zwei Beispiele getötet (Nachlauf: 56 von 56).
+
+**Offen:** § 188 Abs 4 (selbständige Arbeit ohne Inlandsbezug vor 2009, alles vor 1994); §§ 198a, 201, 202 Abs 2 und 203a für die Zeit
+vor ihrem Geltungsbeginn; kein Vollbau, Gate oder Webseitenbau.

@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.BAO.Befangenheit76
 import AustrianLawLean.BAO.Fristen
+import AustrianLawLean.BAO.Zeugen169
 
 /-!
 # Beweise, Urkunden, Sachverständige, Augenschein, Beweisaufnahme (§§ 166 bis 168, 177 bis 183 BAO)
@@ -46,10 +47,11 @@ VfGH zu § 183 abgefragt (kein Treffer), zu den übrigen Paragraphen nicht abgef
 ### Ungeeignete Beweismittel und Erkundungsbeweise
 **Art:** Ergänzung
 **Wortlaut:** § 183 Abs 3 BAO nennt die Gründe, von beantragten Beweisen abzusehen; ein ungeeignetes Beweismittel und der Erkundungsbeweis stehen nicht darunter.
-**Rechtsprechung:** VwGH Ra 2025/13/0047 (2026), `ECLI:AT:VWGH:2026:RA2025130047.L02`: »oder das Beweismittel an sich ungeeignet ist«. Ebenso `ECLI:AT:VWGH:2026:RA2025130047.L01`: »Die Abgabenbehörde ist zur Aufnahme eines bloßen Erkundungsbeweises nicht verpflichtet«. Das Modul rechnet nur die Gründe des Wortlauts.
+**Rechtsprechung:** VwGH Ra 2025/13/0047 (2026), `ECLI:AT:VWGH:2026:RA2025130047.L02`: »oder das Beweismittel an sich ungeeignet ist«. Ebenso `ECLI:AT:VWGH:2026:RA2025130047.L01`: »Die Abgabenbehörde ist zur Aufnahme eines bloßen Erkundungsbeweises nicht verpflichtet«. `BAO.Beweise166.ablehnen` rechnet beide als zusätzliche Gründe der Rechtsprechung.
 
 ## Befunde
 
+* **Befund:** Auch ungeeignete Beweismittel und Erkundungsbeweise dürfen unterbleiben (Rechtsprechung, `bao_beweisantrag_beispiele`).
 * **Befund:** Die Verfahrensförderungspflicht rechtfertigt nur vor dem Verwaltungsgericht die Ablehnung eines Beweises und nie bei einem
   Beweisantrag im Vorlageantrag (`bao_beweisantrag_beispiele`).
 * **Befund:** Unverhältnismäßige Kosten sind kein Ablehnungsgrund, wenn die Partei sie zu tragen bereit ist und dafür Sicherheit leistet
@@ -57,7 +59,8 @@ VfGH zu § 183 abgefragt (kein Treffer), zu den übrigen Paragraphen nicht abgef
 
 **Annahmen:** ‚geeignet‘, ‚zweckdienlich‘, ‚unerheblich‘, ‚unverhältnismäßig‘, die Verschleppungsabsicht und die Glaubhaftmachung sind
 Wertungen. Die Verfahrensförderungspflicht gilt hier für Beschwerden, deren Vorlage oder Eingang nach dem 31. August 2022 liegt
-(§ 323 Abs 73); davor bleibt dieser Grund offen. Fristende und Postlauf nach `BAO.Fristen`; § 323c unterbrach nur Fristen im
+(§ 323 Abs 73); davor kannte das Gesetz den Grund nicht (`NOR12043957`). Ungeeignete Beweismittel und Erkundungsbeweise sind Gründe
+der Rechtsprechung, nicht des Wortlauts. Fristende und Postlauf nach `BAO.Fristen`; § 323c unterbrach nur Fristen im
 Rechtsmittelverfahren.
 
 ## Nicht modelliert
@@ -68,7 +71,7 @@ Rechtsmittelverfahren.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 166–168, 177–183 BAO (Beweise, Urkunden, Sachverständige) | `bao_beweisantrag_beispiele`, `bao_kosten_uebernommen`, `bao_sachverstaendige_beispiele`, `bao_sachverstaendigengebuehr_frist`
+-- Modultabelle: §§ 166–168, 177–183 BAO (Beweise, Urkunden, Sachverständige) | `bao_beweisantrag_beispiele`, `bao_kosten_uebernommen`, `bao_sachverstaendige_beispiele`, `bao_sachverstaendigengebuehr_frist`, `bao_sachverstaendigengebuehr_freie_tage`
 
 namespace AustrianLawLean.BAO.Beweise166
 
@@ -107,18 +110,23 @@ def heranziehbar (oeffentlichBestellt geeignet : Bool) (geboten : Wertung) : Wer
 def bestellungsPflicht (oeffentlichBestellt oeffentlichAlsErwerb angestelltOderErmaechtigt : Bool) : Bool :=
   oeffentlichBestellt || oeffentlichAlsErwerb || angestelltOderErmaechtigt
 
--- @nicht-modelliert p178/abs1: Enthebung aus den Gründen, die nach § 171 zur Verweigerung der Aussage berechtigen (`BAO.Zeugen169.verweigerung`)
+/-- § 178 Abs 1: Kann die Enthebung von der Bestellung begehrt werden? Aus den Gründen, die einen Zeugen zur Verweigerung der Aussage
+    berechtigen (§ 171).
+    @key p178/abs1 -/
+def enthebungBegehrbar (l : Zeugen169.Lage) : Wertung := Zeugen169.verweigerung l
 
 /-- § 178 Abs 2: Ist eine öffentlich bedienstete Person zu entheben oder nicht beizuziehen?
     @key p178/abs2 -/
 def oeffentlichBediensteteEntheben (oeffentlichBedienstet dienstlichUntersagt durchAnordnungEnthoben : Bool) : Bool :=
   oeffentlichBedienstet && (dienstlichUntersagt || durchAnordnungEnthoben)
 
-/-- § 179 Abs 1: Für Sachverständige gelten die Befangenheitsgründe des § 76 sinngemäß (`BAO.Befangenheit76.befangen`).
+/-- § 179 Abs 1: Ist die sachverständige Person befangen? Die Gründe des § 76 gelten sinngemäß.
     @key p179/abs1 -/
+def sachverstaendigerBefangen (l : Befangenheit76.Lage) : Wertung := Befangenheit76.befangen l
+
 theorem bao_sachverstaendige_befangen :
-    Befangenheit76.befangen { Befangenheit76.musterLage with eigene := true } = .ja ∧
-    Befangenheit76.befangen Befangenheit76.musterLage = .nein := by
+    sachverstaendigerBefangen { Befangenheit76.musterLage with eigene := true } = .ja ∧
+    sachverstaendigerBefangen Befangenheit76.musterLage = .nein := by
   decide
 
 /-- § 179 Abs 2: Kann eine Partei die sachverständige Person ablehnen? Zweifel an Unbefangenheit oder Fachkunde glaubhaft gemacht; nach
@@ -151,7 +159,10 @@ def eid (allgemeinBeeidet : Bool) (behoerdeHaeltFuerErforderlich : Wertung) : Ei
   | .nein => .keiner
   | .offen => .offen
 
--- @nicht-modelliert p180/abs2: § 175 gilt sinngemäß (`BAO.Zeugen169`)
+/-- § 180 Abs 2: Darf die sachverständige Person eidlich vernommen werden? § 175 gilt sinngemäß.
+    @key p180/abs2 -/
+def sachverstaendigeEidlich (unbedingtErforderlich : Wertung) (leiterOderRechtskundig schriftfuehrer : Bool) : Wertung :=
+  Zeugen169.eidlich unbedingtErforderlich leiterOderRechtskundig schriftfuehrer
 -- @nicht-modelliert p181/abs1: Umfang und Höhe der Gebühren richten sich nach den Regeln für das gerichtliche Verfahren (GebAG)
 -- @nicht-modelliert p181/abs2/satz2: Belehrungspflicht
 -- @nicht-modelliert p181/abs2/satz3: verweist auf § 176 Abs 2 letzter Satz (Entscheidung durch dieselbe Behörde, `BAO.Zeugen169`)
@@ -192,29 +203,36 @@ structure Antrag where
   widersprichtFoerderung : Wertung
   /-- Der Antrag wurde im Vorlageantrag gestellt. -/
   imVorlageantrag : Bool
-  /-- Die Beschwerde wurde nach dem 31. August 2022 vorgelegt oder ist dann eingegangen (§ 323 Abs 73). -/
-  nachAugust2022 : Bool
+  /-- Tag der Beschwerdevorlage oder des Beschwerdeeingangs. -/
+  vorlageOderEingang : Datum
+  /-- Das Beweismittel ist an sich ungeeignet, über den Gegenstand Beweis zu liefern (VwGH Ra 2025/13/0047). -/
+  ungeeignet : Wertung
+  /-- Es handelt sich um einen bloßen Erkundungsbeweis (VwGH Ra 2025/13/0047). -/
+  erkundungsbeweis : Wertung
   deriving DecidableEq, Repr
 
-/-- § 183 Abs 3: Ist von der Aufnahme abzusehen?
+/-- § 183 Abs 3: Darf die Aufnahme unterbleiben? Die Gründe des Wortlauts (‚abzusehen‘) und die zwei der Rechtsprechung. Die
+    Verfahrensförderungspflicht zählt nur vor dem Verwaltungsgericht, nicht bei Beweisanträgen im Vorlageantrag und erst für
+    Vorlagen und Eingänge nach dem 31. August 2022.
     @key p183/abs3/satz1, p183/abs3/satz2 -/
 def ablehnen (a : Antrag) : Wertung :=
   Wertung.oder (Wertung.ofBool (a.keinBeweisNoetig || a.alsRichtigAnerkannt))
     (Wertung.oder a.unerheblich
       (Wertung.oder (Wertung.und a.unverhaeltnismaessig (Wertung.ofBool (!a.kostenGesichert)))
         (Wertung.oder a.verschleppung
-          (if a.vorVerwaltungsgericht && !a.imVorlageantrag then
-            Wertung.und a.widersprichtFoerderung (if a.nachAugust2022 then .ja else .offen)
-          else .nein))))
+          (Wertung.oder (Wertung.oder a.ungeeignet a.erkundungsbeweis)
+            (if a.vorVerwaltungsgericht && !a.imVorlageantrag && decide (tagNr 2022 8 31 < a.vorlageOderEingang.toTag) then
+              a.widersprichtFoerderung
+            else .nein)))))
 
-/-- § 183 Abs 4: Ist den Parteien Gelegenheit zur Äußerung zum Beweisergebnis zu geben? Vor dem abschließenden Sachbescheid, wenn
-    Beweise durchgeführt wurden.
+/-- § 183 Abs 4: Ist den Parteien Gelegenheit zur Äußerung zum Beweisergebnis zu geben? Ja vor dem abschließenden Sachbescheid, wenn
+    Beweise durchgeführt wurden; sonst sagt § 183 Abs 4 nichts (`none`, Gehör kann nach § 115 Abs 2 geboten sein).
     @key p183/abs4 -/
-def gehoerNoetig (beweiseDurchgefuehrt abschliessenderSachbescheid : Bool) : Bool :=
-  beweiseDurchgefuehrt && abschliessenderSachbescheid
+def gehoerNoetig (beweiseDurchgefuehrt abschliessenderSachbescheid : Bool) : Option Bool :=
+  if beweiseDurchgefuehrt && abschliessenderSachbescheid then some true else none
 
 /-- Ein Antrag ohne Ablehnungsgrund (Beispiel). -/
-def musterAntrag : Antrag := ⟨false, false, .nein, .nein, false, .nein, false, .nein, false, true⟩
+def musterAntrag : Antrag := ⟨false, false, .nein, .nein, false, .nein, false, .nein, false, ⟨2026, 1, 1⟩, .nein, .nein⟩
 
 theorem bao_beweisantrag_beispiele :
     ablehnen musterAntrag = .nein ∧ ablehnen { musterAntrag with keinBeweisNoetig := true } = .ja ∧
@@ -223,12 +241,14 @@ theorem bao_beweisantrag_beispiele :
     ablehnen { musterAntrag with widersprichtFoerderung := .ja } = .nein ∧
     ablehnen { musterAntrag with vorVerwaltungsgericht := true, widersprichtFoerderung := .ja } = .ja ∧
     ablehnen { musterAntrag with vorVerwaltungsgericht := true, widersprichtFoerderung := .ja, imVorlageantrag := true } = .nein ∧
-    ablehnen { musterAntrag with vorVerwaltungsgericht := true, widersprichtFoerderung := .ja, nachAugust2022 := false } = .offen ∧
-    ablehnen { musterAntrag with vorVerwaltungsgericht := true, nachAugust2022 := false } = .nein ∧
+    ablehnen { musterAntrag with vorVerwaltungsgericht := true, widersprichtFoerderung := .ja, vorlageOderEingang := ⟨2022, 8, 31⟩ } = .nein ∧
+    ablehnen { musterAntrag with vorVerwaltungsgericht := true, widersprichtFoerderung := .ja, vorlageOderEingang := ⟨2022, 9, 1⟩ } = .ja ∧
+    ablehnen { musterAntrag with ungeeignet := .ja } = .ja ∧ ablehnen { musterAntrag with erkundungsbeweis := .ja } = .ja ∧
+    ablehnen { musterAntrag with erkundungsbeweis := .offen } = .offen ∧
     beweisNoetig false false = true ∧ beweisNoetig true false = false ∧ beweisNoetig false true = false ∧
     beweismittel .ja .ja = .ja ∧ beweismittel .ja .nein = .nein ∧ beweismittel .nein .ja = .nein ∧
     wiedergabeBeweiskraft true true = true ∧ wiedergabeBeweiskraft true false = false ∧ wiedergabeBeweiskraft false true = false ∧
-    gehoerNoetig true true = true ∧ gehoerNoetig true false = false ∧ gehoerNoetig false true = false := by
+    gehoerNoetig true true = some true ∧ gehoerNoetig true false = none ∧ gehoerNoetig false true = none := by
   decide
 
 theorem bao_kosten_uebernommen :
@@ -244,7 +264,9 @@ theorem bao_sachverstaendige_beispiele :
     oeffentlichBediensteteEntheben true false false = false ∧ oeffentlichBediensteteEntheben false true true = false ∧
     ablehnbar .ja true .nein = .ja ∧ ablehnbar .ja false .nein = .nein ∧ ablehnbar .ja false .ja = .ja ∧
     ablehnbar .nein true .ja = .nein ∧ eid true .nein = .erinnerung ∧ eid false .ja = .leisten ∧ eid false .nein = .keiner ∧
-    eid false .offen = .offen := by
+    eid false .offen = .offen ∧ sachverstaendigeEidlich .ja true true = .ja ∧ sachverstaendigeEidlich .ja false true = .nein ∧
+    enthebungBegehrbar Zeugen169.musterLage = .nein ∧
+    enthebungBegehrbar { Zeugen169.musterLage with beziehungZumPflichtigen := .lebensgemeinschaft } = .ja := by
   decide
 
 /-- § 181 Abs 2: Gutachten am 2. März 2026, Fristende 16. März 2026. -/
@@ -253,6 +275,14 @@ theorem bao_sachverstaendigengebuehr_frist :
     gebuehrRechtzeitig kalender2026 (some ⟨2026, 3, 2⟩) ⟨2026, 1, 1⟩ ⟨tagNr 2026 3 17, some (tagNr 2026 3 18)⟩ = .verspaetet ∧
     gebuehrRechtzeitig kalender2026 none ⟨2026, 3, 2⟩ ⟨tagNr 2026 3 16, some (tagNr 2026 3 16)⟩ = .rechtzeitig ∧
     gebuehrRechtzeitig kalender2026 none ⟨2026, 3, 2⟩ ⟨tagNr 2026 3 17, some (tagNr 2026 3 18)⟩ = .verspaetet := by
+  decide
+
+/-- Fristende am Samstag (7. März), am Sonntag (8. März) und am 24. Dezember: letzter Tag ist der nächste Werktag. -/
+theorem bao_sachverstaendigengebuehr_freie_tage :
+    gebuehrRechtzeitig kalender2026 (some ⟨2026, 2, 21⟩) ⟨2026, 1, 1⟩ ⟨tagNr 2026 3 9, some (tagNr 2026 3 12)⟩ = .rechtzeitig ∧
+    gebuehrRechtzeitig kalender2026 (some ⟨2026, 2, 22⟩) ⟨2026, 1, 1⟩ ⟨tagNr 2026 3 10, some (tagNr 2026 3 12)⟩ = .verspaetet ∧
+    gebuehrRechtzeitig kalender2026 none ⟨2026, 12, 10⟩ ⟨tagNr 2026 12 28, some (tagNr 2026 12 30)⟩ = .rechtzeitig ∧
+    gebuehrRechtzeitig kalender2026 none ⟨2026, 12, 10⟩ ⟨tagNr 2026 12 29, some (tagNr 2026 12 30)⟩ = .verspaetet := by
   decide
 
 end AustrianLawLean.BAO.Beweise166
