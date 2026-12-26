@@ -2644,12 +2644,14 @@ import AustrianLawLean.HAG.Hundeabgabe
 import AustrianLawLean.HBeG.Betreuung
 import AustrianLawLean.HBeG.Foerderung
 import AustrianLawLean.HbG.Beendigung
+import AustrianLawLean.HbG.Dienste
 import AustrianLawLean.HbG.Dienstverhinderung
 import AustrianLawLean.HbG.Entgelt
 import AustrianLawLean.HbG.Entlassung
 import AustrianLawLean.HbG.Geltung
 import AustrianLawLean.HbG.Pflichten
 import AustrianLawLean.HbG.Raeumung
+import AustrianLawLean.HbG.Verguetung
 import AustrianLawLean.HebG.Berechtigung
 import AustrianLawLean.HebG.Pflichten
 import AustrianLawLean.HeimarbG.Aufloesung
