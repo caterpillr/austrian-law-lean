@@ -93,6 +93,68 @@
       "dateien": [
         "AustrianLawLean/BgldGO/Sitzung.lean"
       ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "gesetzesnummer": "20000221",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LBG40004156",
+      "hash": "sha256:5a547529d7696436991dce459646bc48ca6233c9eeb0e562814b8852b7ee0dbd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "gesetzesnummer": "20000221",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LBG40028321",
+      "hash": "sha256:4398289c5a0db182f432cafc1f7ac6e69dfd9a162a91d4d4bbbfc020659aa1f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Volksrechte.lean"
+      ],
+      "historisch": [
+        "LBG40004157"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "gesetzesnummer": "20000221",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LBG40004158",
+      "hash": "sha256:0949b9ef4707c74863c33fad7cee58cb1a83ba6f8a6ce629bf09ef1db6779208",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Volksrechte.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "gesetzesnummer": "20000221",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LBG40028816",
+      "hash": "sha256:f7cfb3c258f3ef83e12c6d69914249c076a8bae24db3d648529e093a76720c03",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Volksrechte.lean"
+      ],
+      "historisch": [
+        "LBG40004160"
+      ]
     }
   ]
 }
