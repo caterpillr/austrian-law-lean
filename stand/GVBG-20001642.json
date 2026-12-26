@@ -16,6 +16,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/StmkGVBG/Aufloesung.lean",
         "AustrianLawLean/StmkGVBG/Dienstverhaeltnis.lean"
       ],
       "notiz": "Abs 4 zitiert; Abs 6 verweist auf Abs 2 (Verweisfrage, nicht als Fehler gemeldet)"
@@ -31,6 +32,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/StmkGVBG/Aufloesung.lean",
         "AustrianLawLean/StmkGVBG/Dienstverhaeltnis.lean"
       ],
       "notiz": "Abs 1 und 2 zitiert"
@@ -47,6 +49,7 @@
       "hash_stand": "2026-12-21",
       "dateien": [
         "AustrianLawLean/GemVBG/Endtermin.lean",
+        "AustrianLawLean/StmkGVBG/Aufloesung.lean",
         "AustrianLawLean/StmkGVBG/Dienstverhaeltnis.lean",
         "AustrianLawLean/StmkGVBG/Ende.lean"
       ],
@@ -77,7 +80,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/StmkGVBG/Urlaub.lean"
+        "AustrianLawLean/StmkGVBG/Urlaub.lean",
+        "AustrianLawLean/StmkGVBG/Verbrauch.lean"
       ]
     },
     {
@@ -161,7 +165,106 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/StmkGVBG/Aufloesung.lean",
         "AustrianLawLean/StmkGVBG/Ende.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LST40027492",
+      "hash": "sha256:6c935d05f47b66734070ea89a68f8e422600071e801bc603a926351e0d18a4ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Verbrauch.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "26e",
+      "dokumentnummer": "LST40027518",
+      "hash": "sha256:98fd21cc18ada363d9982418ef8e2cd8db4cc86a546078a44fd3a538875a6f14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Verbrauch.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "26f",
+      "dokumentnummer": "LST40027519",
+      "hash": "sha256:7c9e9fc02e485400d85f2ea8a2e8412f2af9fe50c21b208a01b1d28d69238824",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Verbrauch.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "26g",
+      "dokumentnummer": "LST40027520",
+      "hash": "sha256:de7a23e1eef2ccc8662fd29f29effd7535dd7733310c564ad3b7194c8381a5f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Verbrauch.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "26i",
+      "dokumentnummer": "LST40027522",
+      "hash": "sha256:14f8804f3ee54a5920f721611c7bc3fbe1c9d86730989dbbbe764f262ad5b24c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Verbrauch.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LST40027526",
+      "hash": "sha256:429b1c2a817a5bc6173c51ea87637ec49c2f58f4f7ee2a5dec610f9f5ba299dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Aufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG",
+      "gesetzesnummer": "20001642",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LST40027536",
+      "hash": "sha256:b278e838a169e4e3f40478ed92010426035b4b7459ee7cf1099c161558c1e8fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Aufloesung.lean"
       ]
     }
   ]
