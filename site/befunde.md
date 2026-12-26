@@ -273,9 +273,9 @@ im Modell, keine Rechtsauskunft.
 - **Die Vollmachtsregel verweist 2026 ins Leere.** Sie verlangt die Mängelbehebung nach einem Absatz, den die verwiesene Bestimmung erst ab 1. Jänner 2027 hat. Ab dann passt der Verweis.
 - **Die Übergangsregel zur neuen Umsatzgrenze liest sich verkehrt.** Zum Finanzamt Österreich wechseln dem Wortlaut nach gerade jene, die die neue Grenze erfüllen. Gemeint sind wohl die anderen.
 
-- **Ein Steuerbescheid ohne Rechtsmittelbelehrung bleibt ein Bescheid, aber die Frist läuft nicht.** Fehlen Belehrung oder Fristangabe oder wird das Rechtsmittel zu Unrecht für unzulässig erklärt, wird die Rechtsmittelfrist nach § 93 Abs 4 BAO nicht in Lauf gesetzt (`bao_rmb_fehlt_frist`, `bao_bescheid_ohne_belehrung`). Nennt der Bescheid eine falsche Frist, zählt die gesetzliche oder die längere angegebene (`bao_laengere_frist_zaehlt`).
-- **Wer Mängel nicht behebt, dessen Eingabe gilt nur nach einem richtigen Auftrag als zurückgenommen.** Wegen eines Mangels darf die Abgabenbehörde eine Eingabe nie zurückweisen; die Zurücknahme tritt nur ein, wenn die Behebung aufgetragen, auf die Folge hingewiesen und die angemessene Frist erfolglos abgelaufen ist (`bao_ohne_auftrag_nie_zurueckgenommen`, `bao_behoben_gilt_ursprung`).
-- **Die steuerliche Buchführungsgrenze hinkt der des UGB nach.** Ein einzelnes starkes Jahr mit 1,1 Millionen Euro macht nach § 189 UGB sofort rechnungslegungspflichtig; die Buchführungspflicht nach § 125 BAO, die nur Land- und Forstwirtschaft und wirtschaftliche Geschäftsbetriebe trifft, entsteht daraus nicht (`bao_ugb_unterschied`, `bao_buchfuehrung_beispiele`).
+- **Ein Steuerbescheid ohne Rechtsmittelbelehrung bleibt ein Bescheid, aber die Frist läuft nicht.** Fehlt die Belehrung oder die Frist darin, läuft die Beschwerdefrist nicht. Nennt der Bescheid eine längere Frist als das Gesetz, zählt die längere.
+- **Wegen eines Mangels wird eine Eingabe nicht zurückgewiesen.** Die Behörde muss die Behebung auftragen und auf die Folge hinweisen. Erst nach Ablauf der Frist gilt die Eingabe als zurückgenommen.
+- **Wer nach UGB Bücher führen muss, muss das auch für die Steuer.** Die eigene Grenze des Steuerrechts gilt nur für Land- und Forstwirte und wirtschaftliche Geschäftsbetriebe. Dort beginnt die Pflicht erst im zweiten Jahr nach zwei starken Jahren.
 
 ## 6. Strafe und Verwaltung
 

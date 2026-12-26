@@ -7,8 +7,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Fassung: RIS, geltende Fassung am 26. Dezember 2026, CC BY 4.0, Bundesabgabenordnung (Gesetzesnummer `10003940`):
 § 113 (`NOR12043886`), § 114 (`NOR40202626`), § 115 (`NOR40196812`), § 116 (`NOR12043889`), § 118 (`NOR40254848`; ab 2027
 `NOR40274640`, nur der Verweis in Abs 11 lit b ändert sich), § 118a (`NOR40143749`), § 118b (`NOR40271082`),
-§ 119 (`NOR12043892`). Die §§ 117 und 118 Abs 10 und 11: § 117 hat keinen Text; den Beitrag rechnet
-`BAO.Verwaltungskostenbeitrag`.
+§ 119 (`NOR12043892`). § 117 hat keinen Text. Den Beitrag nach § 118 Abs 10 und 11 rechnet `BAO.Verwaltungskostenbeitrag`.
 
 Zitate:
 * **§ 113 BAO:** „Die Abgabenbehörden haben den Parteien, die nicht durch berufsmäßige Parteienvertreter vertreten sind, auf Verlangen die zur Vornahme ihrer Verfahrenshandlungen nötigen Anleitungen zu geben und sie über die mit ihren Handlungen oder Unterlassungen unmittelbar verbundenen Rechtsfolgen zu belehren; diese Anleitungen und Belehrungen können auch mündlich erteilt werden, worüber erforderlichenfalls ein Aktenvermerk aufzunehmen ist.“
@@ -32,6 +31,7 @@ Abfrage in `BAO.Verwaltungskostenbeitrag`.
 * VwGH Ra 2023/13/0185 (ECLI:AT:VWGH:2026:RA2023130185.L02): »Gemäß § 116 Abs. 2 BAO besteht keine Bindung der Abgabenbehörden an eine gerichtliche Entscheidung im Zivilprozess«.
 * VwGH Ra 2025/16/0029 (ECLI:AT:VWGH:2026:RA2025160029.L01): »In Abgabenverfahren besteht - schon wegen der anders gearteten Beweisregeln - weder eine Bindung an ein freisprechendes Strafurteil noch an einen Einstellungsbeschluss«.
 * VwGH Ro 2024/15/0005 (ECLI:AT:VWGH:2026:RO2024150005.J03): »besteht keine Bindung an diese Tatsachenfeststellungen«, wenn es im Strafverfahren darauf nicht entscheidend ankommt.
+* VwGH Ra 2024/15/0078 (18. Dezember 2025, L04): »Eine Bindungswirkung iSd § 116 BAO kann nur der Spruch eines Bescheides entfalten.« und »Zudem beziehen sich die Bescheidwirkungen grundsätzlich nur auf die Parteien des Verfahrens.«
 * VwGH Ra 2024/15/0065 (ECLI:AT:VWGH:2026:RA2024150065.L01): »Durch das bloße "Anbieten" der Einschau in ein umfassendes Dokumentenmanagementsystem wird der Aufforderung zur Vorlage von Belegen und damit der Nachweispflicht nicht nachgekommen«.
 
 ## Befunde
@@ -43,6 +43,10 @@ Abfrage in `BAO.Verwaltungskostenbeitrag`.
 ## Annahmen und Lesarten
 
 * Ob ein besonderes Interesse besteht und ob eine Abweichung unwesentlich ist, sind Wertungen.
+* `bindet` und `bindung` sagen, wie weit eine Entscheidung bindet, und setzen voraus, dass die Person, um die es geht, Partei ist: Eine
+  Bindung entfaltet nur der Spruch, und grundsätzlich nur gegenüber den Parteien (VwGH Ra 2024/15/0078).
+* §§ 118 Abs 2 und 5a gelten erst ab 2019 (Z 4 ab 2020, Abs 5a ab 1. Juli 2019; § 323 Abs 56, 58, 59 BAO); für frühere Zeiten
+  antworten `themaZulaessig` und `zieltag` mit `none`.
 * Die Zielfrist für den Auskunftsbescheid (‚tunlichst innerhalb von zwei Monaten‘) rechnet das Modell nach § 108 als Datum; eine
   Folge ihrer Überschreitung nennt der Text nicht.
 * Die Fristen der §§ 118b Abs 3 rechnet das Modell mit gleichem Monat und Tag, fünf und sieben Jahre zurück; ‚in den fünf Jahren
@@ -178,10 +182,15 @@ inductive Thema where
     @key 10003940/p118/abs2/z2
     @key 10003940/p118/abs2/z3
     @key 10003940/p118/abs2/z4
-    @key 10003940/p118/abs2/z5 -/
-def themaZulaessig : Thema → Bool
-  | .anderes => false
-  | _ => true
+    @key 10003940/p118/abs2/z5
+    `tag`: Tag der Antragstellung. Die Ziffern 1 bis 3 und 5 gelten ab 1. Jänner 2019, Ziffer 4 (Umsatzsteuer) ab 1. Jänner 2020;
+    vor 2019 sagt das Modell nichts (`none`). -/
+def themaZulaessig (tag : Datum) (t : Thema) : Option Bool :=
+  if Datum.lt tag ⟨2019, 1, 1⟩ then none
+  else some <| match t with
+    | .anderes => false
+    | .umsatzsteuer => !Datum.lt tag ⟨2020, 1, 1⟩
+    | _ => true
 
 /-- Wer den Antrag stellt. -/
 inductive Antragsteller where
@@ -230,10 +239,11 @@ def elektronischEinzubringen (inlaendischeSteuernummer : Bool) : Option Bool :=
 /-- § 118 Abs 1: Ist über die Rechtsfrage mit Auskunftsbescheid abzusprechen? Schriftlicher Antrag eines Befugten, noch nicht
     verwirklichter Sachverhalt, zulässiges Thema und besonderes Interesse.
     @key 10003940/p118/abs1 -/
-def auskunftZuErteilen (schriftlich nochNichtVerwirklicht : Bool) (t : Thema) (wer : Antragsteller) (besonderesInteresse : Wertung) :
-    Wertung :=
-  Wertung.und (Wertung.ofBool (schriftlich && nochNichtVerwirklicht && themaZulaessig t))
-    (Wertung.und (antragsbefugt wer) besonderesInteresse)
+def auskunftZuErteilen (tag : Datum) (schriftlich nochNichtVerwirklicht : Bool) (t : Thema) (wer : Antragsteller)
+    (besonderesInteresse : Wertung) : Wertung :=
+  let thema : Wertung := match themaZulaessig tag t with | some b => Wertung.ofBool b | none => .offen
+  Wertung.und (Wertung.ofBool (schriftlich && nochNichtVerwirklicht))
+    (Wertung.und thema (Wertung.und (antragsbefugt wer) besonderesInteresse))
 
 /-- Welches Finanzamt zuständig ist. -/
 inductive Amt where
@@ -247,8 +257,10 @@ inductive Amt where
 def zustaendiges (erhebendesVorhanden : Bool) : Amt := if erhebendesVorhanden then .erhebendesOderFeststellendes else .voraussichtlich
 
 /-- § 118 Abs 5a: Zieltag für den Auskunftsbescheid, zwei Monate nach der Antragstellung (§ 108).
+    Vor dem 1. Juli 2019 gibt es die Regel nicht (`none`).
     @key 10003940/p118/abs5a -/
-def zieltag (k : Kalender) (antrag : Datum) : Tag := fristEnde k (.monate 2) antrag
+def zieltag (k : Kalender) (antrag : Datum) : Option Tag :=
+  if Datum.lt antrag ⟨2019, 7, 1⟩ then none else some (fristEnde k (.monate 2) antrag)
 
 /-- Der Inhalt eines Auskunftsbescheids nach Abs 6. -/
 structure Auskunftsbescheid where
@@ -270,21 +282,26 @@ def bescheidVollstaendig (b : Auskunftsbescheid) : Bool :=
   b.sachverhalt && b.beurteilung && b.vorschriften && b.abgabenUndZeitraeume && b.berichtspflichten
 
 theorem bao_auskunft_antrag_beispiele :
-    themaZulaessig .umgruendung = true ∧ themaZulaessig .unternehmensgruppe = true ∧ themaZulaessig .internationalesSteuerrecht = true ∧
-    themaZulaessig .umsatzsteuer = true ∧ themaZulaessig .missbrauch = true ∧ themaZulaessig .anderes = false ∧
+    let t : Datum := ⟨2026, 12, 26⟩
+    themaZulaessig t .umgruendung = some true ∧ themaZulaessig t .unternehmensgruppe = some true ∧
+    themaZulaessig t .internationalesSteuerrecht = some true ∧ themaZulaessig t .umsatzsteuer = some true ∧
+    themaZulaessig t .missbrauch = some true ∧ themaZulaessig t .anderes = some false ∧
+    themaZulaessig ⟨2018, 12, 31⟩ .umgruendung = none ∧ themaZulaessig ⟨2019, 1, 1⟩ .umgruendung = some true ∧
+    themaZulaessig ⟨2019, 12, 31⟩ .umsatzsteuer = some false ∧ themaZulaessig ⟨2020, 1, 1⟩ .umsatzsteuer = some true ∧
     antragsbefugt .abgabepflichtiger = .ja ∧ antragsbefugt .personenvereinigung = .ja ∧
     antragsbefugt (.interessierter true .ja) = .ja ∧ antragsbefugt (.interessierter false .ja) = .nein ∧
     antragVollstaendig ⟨true, true, true, true, true, true⟩ = true ∧ antragVollstaendig ⟨true, false, true, true, true, true⟩ = false ∧
     antragVollstaendig ⟨true, true, true, true, false, true⟩ = false ∧ elektronischEinzubringen true = some true ∧
     elektronischEinzubringen false = none ∧
-    auskunftZuErteilen true true .umsatzsteuer .abgabepflichtiger .ja = .ja ∧
-    auskunftZuErteilen false true .umsatzsteuer .abgabepflichtiger .ja = .nein ∧
-    auskunftZuErteilen true false .umsatzsteuer .abgabepflichtiger .ja = .nein ∧
-    auskunftZuErteilen true true .anderes .abgabepflichtiger .ja = .nein ∧
-    auskunftZuErteilen true true .umsatzsteuer .abgabepflichtiger .offen = .offen ∧
+    auskunftZuErteilen t true true .umsatzsteuer .abgabepflichtiger .ja = .ja ∧
+    auskunftZuErteilen t false true .umsatzsteuer .abgabepflichtiger .ja = .nein ∧
+    auskunftZuErteilen t true false .umsatzsteuer .abgabepflichtiger .ja = .nein ∧
+    auskunftZuErteilen t true true .anderes .abgabepflichtiger .ja = .nein ∧
+    auskunftZuErteilen t true true .umsatzsteuer .abgabepflichtiger .offen = .offen ∧
+    auskunftZuErteilen ⟨2018, 12, 31⟩ true true .umgruendung .abgabepflichtiger .ja = .offen ∧
     zustaendiges true = .erhebendesOderFeststellendes ∧ zustaendiges false = .voraussichtlich ∧
-    zieltag kalender2026 ⟨2026, 3, 2⟩ = tagNr 2026 5 4 ∧ bescheidVollstaendig ⟨true, true, true, true, true⟩ = true ∧
-    bescheidVollstaendig ⟨true, true, true, true, false⟩ = false := by
+    zieltag kalender2026 ⟨2026, 3, 2⟩ = some (tagNr 2026 5 4) ∧ zieltag kalender2026 ⟨2019, 6, 30⟩ = none ∧ (zieltag kalender2026 ⟨2019, 7, 1⟩).isSome = true ∧
+    bescheidVollstaendig ⟨true, true, true, true, true⟩ = true ∧ bescheidVollstaendig ⟨true, true, true, true, false⟩ = false := by
   decide
 
 /-! ## Bindung, Erlöschen, Änderung (§ 118 Abs 7 bis 9) -/
@@ -312,21 +329,29 @@ theorem bao_auskunft_bindung :
 
 /-- Wer sich auf die Bindung berufen kann. -/
 inductive Berechtigter where
-  | antragsteller
-  | gesellschafter
-  /-- Die neue juristische Person oder Personenvereinigung; `tagDesAntrags` und Beginn ihrer rechtlichen Existenz. -/
-  | neuerRechtstraeger (beginn antrag : Datum)
+  /-- Antragsteller oder Gesamtrechtsnachfolger, `wer` den Antrag gestellt hat (§ 118 Abs 3). -/
+  | antragsteller (wer : Antragsteller)
+  /-- Gesellschafter einer Personenvereinigung ohne Rechtspersönlichkeit; `bescheidAnVereinigung`: Der Auskunftsbescheid erging an
+      die Vereinigung. -/
+  | gesellschafter (bescheidAnVereinigung : Bool)
+  /-- Die neue juristische Person oder Personenvereinigung; `wer` hat den Antrag gestellt, `beginn` ihrer rechtlichen Existenz und
+      Tag des Antrags `antrag`. -/
+  | neuerRechtstraeger (wer : Antragsteller) (beginn antrag : Datum)
   deriving DecidableEq, Repr
 
-/-- § 118 Abs 7 Satz 2 lit a bis c: Besteht für diese Person der Anspruch? Der neue Rechtsträger muss ihn binnen einem Monat
-    ab Beginn seiner Existenz beantragen.
+/-- § 118 Abs 7 Satz 2 lit a bis c: Besteht für diese Person der Anspruch? Antragsteller nur nach Abs 3 lit a und b; Gesellschafter nur
+    bei einem Bescheid an die Vereinigung; der neue Rechtsträger, wenn er ihn binnen einem Monat ab Beginn seiner Existenz beantragt
+    und der Antrag von einer Person nach Abs 3 lit c stammt.
     @key 10003940/p118/abs7/satz2
     @key 10003940/p118/abs7/lita
     @key 10003940/p118/abs7/litb
     @key 10003940/p118/abs7/litc -/
 def anspruchFuer (k : Kalender) : Berechtigter → Bool
-  | .antragsteller | .gesellschafter => true
-  | .neuerRechtstraeger b a => decide (a.toTag ≤ fristEnde k (.monate 1) b)
+  | .antragsteller (.interessierter _ _) => false
+  | .antragsteller _ => true
+  | .gesellschafter an => an
+  | .neuerRechtstraeger (.interessierter _ _) b a => decide (a.toTag ≤ fristEnde k (.monate 1) b)
+  | .neuerRechtstraeger _ _ _ => false
 
 /-- Womit eine rückwirkende Änderung des Auskunftsbescheids einhergehen kann. -/
 inductive Weg where
@@ -351,9 +376,13 @@ def rueckwirkendZulaessig (unrichtig : Bool) (w : Weg) (berichtigungMoeglich off
       berichtigungMoeglich || offensichtlich || abgeleitet || strafbareTat)
 
 theorem bao_auskunft_aenderung_beispiele :
-    anspruchFuer kalender2026 .antragsteller = true ∧ anspruchFuer kalender2026 .gesellschafter = true ∧
-    anspruchFuer kalender2026 (.neuerRechtstraeger ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩) = true ∧
-    anspruchFuer kalender2026 (.neuerRechtstraeger ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩) = false ∧
+    anspruchFuer kalender2026 (.antragsteller .abgabepflichtiger) = true ∧
+    anspruchFuer kalender2026 (.antragsteller .personenvereinigung) = true ∧
+    anspruchFuer kalender2026 (.antragsteller (.interessierter true .ja)) = false ∧
+    anspruchFuer kalender2026 (.gesellschafter true) = true ∧ anspruchFuer kalender2026 (.gesellschafter false) = false ∧
+    anspruchFuer kalender2026 (.neuerRechtstraeger (.interessierter true .ja) ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩) = true ∧
+    anspruchFuer kalender2026 (.neuerRechtstraeger (.interessierter true .ja) ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩) = false ∧
+    anspruchFuer kalender2026 (.neuerRechtstraeger .abgabepflichtiger ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩) = false ∧
     rueckwirkendZulaessig false .erkenntnis true true true true = false ∧
     rueckwirkendZulaessig true .erkenntnis false false false false = true ∧
     rueckwirkendZulaessig true .beschwerdevorentscheidung false false false false = true ∧

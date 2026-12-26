@@ -18,8 +18,8 @@ Zitate:
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 § 112 Abs 2 und 5 (Ermahnung, Ordnungsstrafe, Disziplinaranzeige) und den Höchstbetrag der Zwangsstrafe rechnet
-`FinStrG.Zeugen`; hier werden beide verwendet. Die Zwangsstrafe wegen Ausbleibens nach § 91 Abs 3 steht dort
-(`BAO.Bescheid91`).
+`FinStrG.Zeugen`; hier werden beide verwendet. Auch die Zwangsstrafe wegen Ausbleibens nach § 91 Abs 3 rechnet `FinStrG.Zeugen`; der
+Satz `bao_zwangsstrafe_ausbleiben` steht hier, `bao_zwangsstrafe_wie_zeugen` zeigt, dass beide Rechnungen dasselbe sagen.
 
 ## Rechtsprechung
 
@@ -28,10 +28,31 @@ Abgefragt über die RIS-API (Vwgh, Norm `BAO §111`) am 26. Dezember 2026; geles
 
 * VwGH Ra 2023/13/0017 (ECLI:AT:VWGH:2024:RA2023130017.L07): »Der Zweck der Zwangsstrafe liegt nicht in der Bestrafung einer Person«.
 * VwGH Ra 2023/13/0017 (ECLI:AT:VWGH:2024:RA2023130017.L01): »ist daher zu prüfen, ob derartige gesetzliche Befugnisse vorliegen und ob allenfalls Verweigerungsrechte der Anordnung der Behörde entgegenstehen«.
+* VwGH Ra 2023/13/0017 (ECLI:AT:VWGH:2024:RA2023130017.L06): »Die Verhängung einer Zwangsstrafe ist nur unzulässig, wenn die Leistung unmöglich, die Erfüllung unzumutbar oder bereits erfolgt wäre«.
+* VfGH B410/85 (20. März 1986, ECLI:AT:VFGH:1986:B410.1985): »Art6 MRK ist mithin auf Zwangsstrafen nach §56 Abs2 FinStrG iVm. §111 BAO überhaupt nicht anwendbar.« Der Fall betraf die Auskunft einer Bank, also eines Dritten.
+* VwGH 88/16/0126 (27. Oktober 1988, ECLI:AT:VWGH:1988:1988160126.X02), zum Beschuldigten in der mündlichen Verhandlung im Finanzstrafverfahren: »allerdings steht es ihm in Ansehung des Grundsatzes "nemo tenetur se ipsum accusare" frei, sich zu dem ihm zur Last gelegten Finanzvergehen zu äußern oder zur Sache nichts auszusagen«.
 * VwGH Ra 2026/16/0055 (ECLI:AT:VWGH:2026:RA2026160055.L04): »Die Strittigkeit des Bestehens einer Abgabepflicht steht der Verhängung einer Zwangsstrafe nicht entgegen«.
+
+## Spannungen
+
+### Zur Mitwirkung darf gestraft werden, der Beschuldigte darf zu seinem Finanzvergehen schweigen
+**Art:** Einschränkung
+
+**Wortlaut:** § 111 Abs 1 BAO erlaubt Zwangsstrafen, um ‚Anordnungen zur Erbringung von Leistungen‘ durchzusetzen, und nennt kein Schweigerecht.
+
+**Rechtsprechung:** VwGH Ra 2023/13/0017 (12. Juni 2024), `ECLI:AT:VWGH:2024:RA2023130017.L01`: »ist daher zu prüfen, ob derartige gesetzliche Befugnisse
+vorliegen und ob allenfalls Verweigerungsrechte der Anordnung der Behörde entgegenstehen« (zum Wortlaut vor dem 20. Juli 2024). VfGH B410/85 (20. März
+1986), `ECLI:AT:VFGH:1986:B410.1985`: »Art6 MRK ist mithin auf Zwangsstrafen nach §56 Abs2 FinStrG iVm. §111 BAO überhaupt nicht anwendbar.« VwGH
+88/16/0126 (27. Oktober 1988): Dem Beschuldigten steht es in der mündlichen Verhandlung im Finanzstrafverfahren frei, »zur Sache nichts auszusagen«.
+
+**Modell:** rechnet ein Verweigerungsrecht nicht selbst; es gehört zur Eingabe `erzwingbar` in `darfFestsetzen`. Ob ein Verdächtiger im
+Abgabenverfahren zur Mitwirkung gezwungen werden darf, sagt keine der genannten Entscheidungen; die Rechtsprechung des EGMR ist nicht
+ausgewertet.
 
 ## Befunde
 
+* **Befund:** Eine Zwangsstrafe darf das Finanzamt nur festsetzen, wenn die Leistung nach Fristablauf noch fehlt und erzwungen werden kann, möglich und zumutbar ist
+  (`bao_zwangsstrafe_nur_bei_ausstehender_leistung`); ob es dann straft, liegt in seinem Ermessen.
 * **Vor jeder Zwangsstrafe braucht es eine Aufforderung mit angemessener Frist und Androhung; mehr als 5 000 Euro darf eine einzelne Strafe nie betragen (`bao_zwangsstrafe_nur_nach_androhung`, `bao_zwangsstrafe_grenze`).**
 * **Ab 1. Jänner 2027 droht für das wiederholte Nicht-elektronisch-Einreichen eine Mutwillensstrafe bis 700 Euro (`bao_elektronisch_2027`).**
 
@@ -40,22 +61,24 @@ Abgefragt über die RIS-API (Vwgh, Norm `BAO §111`) am 26. Dezember 2026; geles
 * Ob die Androhung einen Betrag nennen muss, ist offen: Der VwGH hat es in einem Disziplinarfall verlangt (90/09/0181); ohne
   Betrag antwortet das Modell `offen`, ebenso bei mehr als angedroht.
 * Ob eine Frist angemessen ist und ob eine Leistung durch Dritte erbracht werden kann, sind Wertungen.
-* Die Mutwillensstrafe und die Ordnungsstrafe wegen Schreibweise sind Ermessen: Das Modell sagt, ob die Behörde sie bis zum
-  Höchstbetrag verhängen darf, nicht, ob sie es tut.
+* Zwangsstrafe, Mutwillensstrafe und Ordnungsstrafe wegen Schreibweise sind Ermessen: Das Modell sagt, ob die Behörde sie verhängen
+  darf, nicht, ob sie es tut.
+* Ob eine Leistung möglich und zumutbar ist, sind Wertungen (Eingaben).
 
 ## Nicht modelliert
 
 @nicht-modelliert p112/abs1: Aufgabe des Amtsorgans ohne eigene Rechtsfolge
+@nicht-modelliert p112/abs2: gerechnet in FinStrG.Zeugen.ordnungsstrafe
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 111, 112, 112a BAO (Zwangsstrafe, Ordnungsstrafe für Schreibweise, Mutwillensstrafe) | `bao_zwangsstrafe_nur_nach_androhung`, `bao_zwangsstrafe_grenze`, `bao_elektronisch_2027`, `bao_ordnungsstrafe_stufen`
+-- Modultabelle: §§ 111, 112, 112a BAO (Zwangsstrafe, Ordnungsstrafe für Schreibweise, Mutwillensstrafe) | `bao_zwangsstrafe_nur_nach_androhung`, `bao_zwangsstrafe_grenze`, `bao_zwangsstrafe_nur_bei_ausstehender_leistung`, `bao_elektronisch_2027`, `bao_ordnungsstrafe_stufen`
 
 namespace AustrianLawLean.BAO.Strafen111
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.FinStrG.Zeugen (Androhung zwangsstrafeHoechstens)
+open AustrianLawLean.FinStrG.Zeugen (Androhung zwangsstrafeHoechstens Ordnungsfolge)
 
 /-- Die beiden Fassungen: bis 31. Dezember 2026 und ab 1. Jänner 2027. -/
 inductive Fassung where
@@ -85,65 +108,120 @@ structure Aufforderung where
   gefahrImVerzug : Bool
   deriving DecidableEq, Repr
 
-/-- § 111 Abs 2 und 3: Darf eine Zwangsstrafe von `euro` festgesetzt werden? Nach Androhung mit angemessener Frist,
-    schriftlich außer bei Gefahr im Verzug, höchstens 5 000 Euro. Wie in `FinStrG.Zeugen` bleibt eine Androhung ohne Betrag und
-    eine höhere als die angedrohte Strafe offen (VwGH 90/09/0181).
+/-- Der Stand bei der Festsetzung. Die Leistung ist nach Ablauf der gesetzten Frist noch nicht erbracht; `erzwingbar` ist das Ergebnis
+    von `erzwingbar` (einschließlich allfälliger Verweigerungsrechte), `moeglich` und `zumutbar` sind Wertungen
+    (VwGH Ra 2023/13/0017). -/
+structure Lage where
+  nachFristNichtErbracht : Bool
+  erzwingbar : Wertung
+  moeglich : Wertung
+  zumutbar : Wertung
+  deriving DecidableEq, Repr
+
+/-- § 111 Abs 2 und 3: Passt die Aufforderung zu einer Strafe von `euro`? Nach Androhung mit angemessener Frist, schriftlich außer bei
+    Gefahr im Verzug, höchstens 5 000 Euro. Wie in `FinStrG.Zeugen` bleibt eine Androhung ohne Betrag und eine höhere als die angedrohte
+    Strafe offen (VwGH 90/09/0181).
     @key 10003940/p111/abs2/satz1
     @key 10003940/p111/abs2/satz2
     @key 10003940/p111/abs3 -/
-def festsetzungZulaessig (a : Aufforderung) (euro : Nat) : Wertung :=
+def aufforderungTraegt (a : Aufforderung) (euro : Nat) : Wertung :=
   Wertung.und (Wertung.ofBool ((a.schriftlich || a.gefahrImVerzug) && decide (euro ≤ zwangsstrafeHoechstens))) <|
     Wertung.und a.angemesseneFrist <| match a.angedroht with
       | .keine => .nein
       | .ohneBetrag => .offen
       | .mitBetrag b => if euro ≤ b then .ja else .offen
 
+/-- § 111: Darf eine Zwangsstrafe von `euro` festgesetzt werden? Ja heißt: sie darf, die Behörde hat Ermessen. -/
+def darfFestsetzen (a : Aufforderung) (euro : Nat) (l : Lage) : Wertung :=
+  Wertung.und (aufforderungTraegt a euro) <| Wertung.und l.erzwingbar <| Wertung.und l.moeglich <|
+    Wertung.und l.zumutbar (Wertung.ofBool l.nachFristNichtErbracht)
+
 /-- Eine ordentliche Aufforderung. -/
 def musterAufforderung : Aufforderung := ⟨.mitBetrag 5001, .ja, true, false⟩
+
+/-- Die Leistung fehlt nach Fristablauf, ist erzwingbar, möglich und zumutbar. -/
+def musterLage : Lage := ⟨true, .ja, .ja, .ja⟩
 
 theorem bao_zwangsstrafe_beispiele :
     erzwingbar .ja .nein = .ja ∧ erzwingbar .nein .nein = .nein ∧ erzwingbar .ja .ja = .nein ∧ erzwingbar .ja .offen = .offen ∧
     elektronischeUebermittlungErzwingbar .bis2026 true = some true ∧ elektronischeUebermittlungErzwingbar .bis2026 false = none ∧
     elektronischeUebermittlungErzwingbar .ab2027 true = none ∧
-    festsetzungZulaessig { musterAufforderung with schriftlich := false } 500 = .nein ∧
-    festsetzungZulaessig { musterAufforderung with schriftlich := false, gefahrImVerzug := true } 500 = .ja ∧
-    festsetzungZulaessig { musterAufforderung with angemesseneFrist := .nein } 500 = .nein ∧
-    festsetzungZulaessig { musterAufforderung with angemesseneFrist := .offen } 500 = .offen ∧
-    festsetzungZulaessig { musterAufforderung with angedroht := .ohneBetrag } 500 = .offen ∧
-    festsetzungZulaessig { musterAufforderung with angedroht := .mitBetrag 500 } 500 = .ja ∧
-    festsetzungZulaessig { musterAufforderung with angedroht := .mitBetrag 500 } 501 = .offen ∧
-    festsetzungZulaessig { musterAufforderung with angedroht := .keine } 500 = .nein := by
+    darfFestsetzen { musterAufforderung with schriftlich := false } 500 musterLage = .nein ∧
+    darfFestsetzen { musterAufforderung with schriftlich := false, gefahrImVerzug := true } 500 musterLage = .ja ∧
+    darfFestsetzen { musterAufforderung with angemesseneFrist := .nein } 500 musterLage = .nein ∧
+    darfFestsetzen { musterAufforderung with angemesseneFrist := .offen } 500 musterLage = .offen ∧
+    darfFestsetzen { musterAufforderung with angedroht := .ohneBetrag } 500 musterLage = .offen ∧
+    darfFestsetzen { musterAufforderung with angedroht := .mitBetrag 500 } 500 musterLage = .ja ∧
+    darfFestsetzen { musterAufforderung with angedroht := .mitBetrag 500 } 501 musterLage = .offen ∧
+    darfFestsetzen { musterAufforderung with angedroht := .keine } 500 musterLage = .nein ∧
+    darfFestsetzen musterAufforderung 500 { musterLage with nachFristNichtErbracht := false } = .nein ∧
+    darfFestsetzen musterAufforderung 500 { musterLage with erzwingbar := .nein } = .nein ∧
+    darfFestsetzen musterAufforderung 500 { musterLage with moeglich := .nein } = .nein ∧
+    darfFestsetzen musterAufforderung 500 { musterLage with zumutbar := .offen } = .offen := by
   decide
 
 /-- **Befund (§ 111 Abs 3):** 5 000 Euro sind noch zulässig, ein Euro mehr nicht. -/
 theorem bao_zwangsstrafe_grenze :
-    festsetzungZulaessig musterAufforderung 5000 = .ja ∧ festsetzungZulaessig musterAufforderung 5001 = .nein := by
+    darfFestsetzen musterAufforderung 5000 musterLage = .ja ∧ darfFestsetzen musterAufforderung 5001 musterLage = .nein := by
   decide
 
-/-- **Satz (§ 111 Abs 2):** Ohne Androhung keine Zwangsstrafe, in keiner Höhe. -/
-theorem bao_zwangsstrafe_nur_nach_androhung (a : Aufforderung) (euro : Nat) (h : a.angedroht = .keine) :
-    festsetzungZulaessig a euro = .nein := by
-  cases hf : a.angemesseneFrist <;> cases hs : (a.schriftlich || a.gefahrImVerzug) && decide (euro ≤ zwangsstrafeHoechstens) <;>
-    simp [festsetzungZulaessig, h, hf, hs, Wertung.ofBool, Wertung.und]
+/-- **Satz (§ 111 Abs 2):** Ohne Androhung keine Zwangsstrafe, in keiner Höhe und in keiner Lage. -/
+theorem bao_zwangsstrafe_nur_nach_androhung (a : Aufforderung) (euro : Nat) (l : Lage) (h : a.angedroht = .keine) :
+    darfFestsetzen a euro l = .nein := by
+  have : aufforderungTraegt a euro = .nein := by
+    cases hf : a.angemesseneFrist <;> cases hs : (a.schriftlich || a.gefahrImVerzug) && decide (euro ≤ zwangsstrafeHoechstens) <;>
+      simp [aufforderungTraegt, h, hf, hs, Wertung.ofBool, Wertung.und]
+  simp [darfFestsetzen, this, Wertung.und]
+
+/-- **Satz (VwGH Ra 2023/13/0017):** Ist die Leistung nach Fristablauf erbracht, gibt es keine Zwangsstrafe. -/
+theorem bao_zwangsstrafe_nur_bei_ausstehender_leistung (a : Aufforderung) (euro : Nat) (l : Lage)
+    (h : l.nachFristNichtErbracht = false) : darfFestsetzen a euro l = .nein := by
+  unfold darfFestsetzen
+  rw [h]
+  cases aufforderungTraegt a euro <;> cases l.erzwingbar <;> cases l.moeglich <;> cases l.zumutbar <;> rfl
+
+/-- § 91 Abs 3: Zwangsstrafe wegen Ausbleibens, gerechnet in `FinStrG.Zeugen.zwangsstrafe`: nur bei Verpflichtung, Androhung in
+    der Vorladung und Zustellung zu eigenen Handen. Eine Androhung ohne Betrag und ein höherer als der angedrohte Betrag bleiben
+    offen (VwGH 90/09/0181). -/
+theorem bao_zwangsstrafe_ausbleiben :
+    let z := AustrianLawLean.FinStrG.Zeugen.zwangsstrafe
+    z .nein (.mitBetrag 500) true 500 = .ja ∧ z .ja (.mitBetrag 500) true 500 = .nein ∧ z .nein .keine true 500 = .nein ∧
+    z .nein (.mitBetrag 500) false 500 = .nein ∧ z .nein .ohneBetrag true 500 = .offen := by
+  decide
+
+/-- **Satz:** Bei einer schriftlichen Androhung mit angemessener Frist und ausstehender Leistung rechnen `FinStrG.Zeugen.zwangsstrafe`
+    und `darfFestsetzen` gleich; dort kommen Entschuldigung und Zustellung zu eigenen Handen dazu. -/
+theorem bao_zwangsstrafe_wie_zeugen (e : Wertung) (an : Androhung) (eigen : Bool) (euro : Nat) :
+    AustrianLawLean.FinStrG.Zeugen.zwangsstrafe e an eigen euro =
+      Wertung.und (Wertung.nicht e) (Wertung.und (Wertung.ofBool eigen) (darfFestsetzen ⟨an, .ja, true, false⟩ euro musterLage)) := by
+  by_cases h : euro ≤ zwangsstrafeHoechstens <;> cases eigen <;> cases e <;> cases an with
+    | keine => simp [AustrianLawLean.FinStrG.Zeugen.zwangsstrafe, darfFestsetzen, aufforderungTraegt, musterLage, h, Wertung.ofBool, Wertung.und, Wertung.nicht]
+    | ohneBetrag => simp [AustrianLawLean.FinStrG.Zeugen.zwangsstrafe, darfFestsetzen, aufforderungTraegt, musterLage, h, Wertung.ofBool, Wertung.und, Wertung.nicht]
+    | mitBetrag b =>
+      by_cases hb : euro ≤ b <;>
+        simp [AustrianLawLean.FinStrG.Zeugen.zwangsstrafe, darfFestsetzen, aufforderungTraegt, musterLage, h, hb, Wertung.ofBool, Wertung.und, Wertung.nicht]
 
 /-! ## Ordnungsstrafe (§ 112) -/
 
-/-- § 112 Abs 3: Höchstbetrag der Ordnungsstrafe für beleidigende Schreibweise in Eingaben; ohne sie keine (`none`).
-    @key 10003940/p112/abs3 -/
-def schreibweiseStrafeBis (beleidigend : Bool) : Option Nat := if beleidigend then some 700 else none
+/-- § 112 Abs 3 und 5: Was folgt aus einer beleidigenden Schreibweise in Eingaben? Eine Ordnungsstrafe bis 700 Euro; wer als
+    öffentliches Organ oder berufsmäßiger Parteienvertreter einschreitet und einem Disziplinarrecht untersteht
+    (`disziplinarGebunden`), wird stattdessen angezeigt. Ohne beleidigende Schreibweise nichts (`none`).
+    @key 10003940/p112/abs3
+    @key 10003940/p112/abs5 -/
+def schreibweiseFolge (beleidigend disziplinarGebunden : Bool) : Option Ordnungsfolge :=
+  if !beleidigend then none else if disziplinarGebunden then some .anzeige else some (.strafeBis 700)
 
 /-- § 112 Abs 4: Ist die strafgerichtliche Verfolgung noch möglich? Ja, soweit die Handlung strafbar ist, auch wenn schon eine
     Ordnungsstrafe verhängt wurde.
     @key 10003940/p112/abs4 -/
 def gerichtlichVerfolgbar (_ordnungsstrafeVerhaengt strafbar : Bool) : Bool := strafbar
 
-/-- **Befund (§ 112):** Ermahnen, androhen, dann bis 700 Euro oder Anzeige an die Disziplinarbehörde; die Strafverfolgung bleibt.
-    @key 10003940/p112/abs2
-    @key 10003940/p112/abs5 -/
+/-- **Befund (§ 112):** Ermahnen, androhen, dann bis 700 Euro oder Anzeige an die Disziplinarbehörde; die Strafverfolgung bleibt. -/
 theorem bao_ordnungsstrafe_stufen :
     AustrianLawLean.FinStrG.Zeugen.ordnungsstrafe ⟨true, true, false⟩ = .strafeBis 700 ∧
     AustrianLawLean.FinStrG.Zeugen.ordnungsstrafe ⟨true, true, true⟩ = .anzeige ∧
-    schreibweiseStrafeBis true = some 700 ∧ schreibweiseStrafeBis false = none ∧
+    schreibweiseFolge true false = some (.strafeBis 700) ∧ schreibweiseFolge true true = some .anzeige ∧
+    schreibweiseFolge false false = none ∧ schreibweiseFolge false true = none ∧
     gerichtlichVerfolgbar true true = true ∧ gerichtlichVerfolgbar false true = true ∧
     gerichtlichVerfolgbar true false = false := by
   decide

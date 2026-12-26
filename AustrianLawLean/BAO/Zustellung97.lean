@@ -15,10 +15,10 @@ Zitate:
 * **§ 97 Abs 1 BAO:** „Erledigungen werden dadurch wirksam, daß sie demjenigen bekanntgegeben werden, für den sie ihrem Inhalt nach bestimmt sind.“ „bei schriftlichen Erledigungen, wenn nicht in besonderen Vorschriften die öffentliche Bekanntmachung oder die Auflegung von Listen vorgesehen ist, durch Zustellung;“ „bei mündlichen Erledigungen durch deren Verkündung.“
 * **§ 97 Abs 2 BAO:** „Ist in einem Fall, in dem § 191 Abs. 4 oder § 194 Abs. 5 Anwendung findet, die Rechtsnachfolge (Nachfolge im Besitz) nach Zustellung des Bescheides an den Rechtsvorgänger (Vorgänger) eingetreten, gilt mit der Zustellung an den Rechtsvorgänger (Vorgänger) auch die Bekanntgabe des Bescheides an den Rechtsnachfolger (Nachfolger) als vollzogen.“
 * **§ 97 Abs 3 BAO** (bis 31. 12. 2026): „An Stelle der Zustellung der schriftlichen Ausfertigung einer behördlichen Erledigung kann deren Inhalt auch telegraphisch oder fernschriftlich mitgeteilt werden.“
-* **§ 97a BAO:** „Schriftliche Erledigungen können im Weg automationsunterstützter Datenübertragung oder in jeder anderen technisch möglichen Weise dann übermittelt werden, wenn die Partei (§ 78) dieser Übermittlungsart ausdrücklich zugestimmt hat.“ „Eine Übermittlung im Weg automationsunterstützter Datenübertragung oder in jeder anderen technischen Form ist weiters zulässig, wenn die Partei ein Anbringen in derselben Art eingebracht und dieser Übermittlungsart nicht gegenüber der Behörde ausdrücklich widersprochen hat, sofern die Übermittlung spätestens zwei Werktage nach Einlangen des Anbringens erfolgt.“
+* **§ 97a BAO:** „Für Landes- und Gemeindeabgaben gilt abweichend von § 97 Abs. 3 Folgendes:“ „Schriftliche Erledigungen können im Weg automationsunterstützter Datenübertragung oder in jeder anderen technisch möglichen Weise dann übermittelt werden, wenn die Partei (§ 78) dieser Übermittlungsart ausdrücklich zugestimmt hat.“ „Eine Übermittlung im Weg automationsunterstützter Datenübertragung oder in jeder anderen technischen Form ist weiters zulässig, wenn die Partei ein Anbringen in derselben Art eingebracht und dieser Übermittlungsart nicht gegenüber der Behörde ausdrücklich widersprochen hat, sofern die Übermittlung spätestens zwei Werktage nach Einlangen des Anbringens erfolgt.“
 * **§ 98 Abs 1 und 1a BAO** (bis 31. 12. 2026): „Soweit in diesem Bundesgesetz nicht anderes bestimmt ist, sind Zustellungen nach dem Zustellgesetz, BGBl. Nr. 200/1982, vorzunehmen; das gilt nicht für den 3. Abschnitt des ZustG (Elektronische Zustellung).“ „Die Finanzämter haben nach Maßgabe ihrer technischen Möglichkeiten Zustellungen an Empfänger, die Teilnehmer an FinanzOnline sind, elektronisch vorzunehmen. Teilnehmer, die nicht zur Einreichung einer Umsatzsteuererklärung verpflichtet sind, können auf die elektronische Zustellung im Verfahren FinanzOnline verzichten.“
 * **§ 98 Abs 2 BAO** (bis 31. 12. 2026), **§ 99 Abs 4 BAO** (ab 1. 1. 2027): „Elektronisch zugestellte Dokumente gelten als zugestellt, sobald sie in den elektronischen Verfügungsbereich des Empfängers gelangt sind. Im Zweifel hat die Behörde die Tatsache und den Zeitpunkt des Einlangens von Amts wegen festzustellen. Die Zustellung gilt als nicht bewirkt, wenn sich ergibt, dass der Empfänger wegen Abwesenheit von der Abgabestelle nicht rechtzeitig vom Zustellvorgang Kenntnis erlangen konnte, doch wird die Zustellung mit dem der Rückkehr an die Abgabestelle folgenden Tag wirksam.“
-* **§ 99 Abs 2 BAO** (ab 1. 1. 2027, Auszug): „Teilnehmer, die zur Einreichung einer Umsatzsteuererklärung verpflichtet sind, haben an der elektronischen Zustellung über FinanzOnline teilzunehmen und können auf diese nicht verzichten.“
+* **§ 99 Abs 2 BAO** (ab 1. 1. 2027, Auszug): „Teilnehmer, die zur Einreichung einer Umsatzsteuererklärung verpflichtet sind, haben an der elektronischen Zustellung über FinanzOnline teilzunehmen und können auf diese nicht verzichten.“ „Teilnehmer, die“ „nicht, oder“ „ausschließlich infolge des Übergangs der Steuerschuld gemäß § 19 Abs. 1 zweiter Satz, oder Abs. 1a bis 1e UStG 1994, oder“ „ausschließlich aufgrund der Anwendung des § 11 Abs. 12 oder 14 UStG 1994“ „zur Einreichung einer Umsatzsteuererklärung verpflichtet sind, können in FinanzOnline auf die elektronische Form der Zustellung verzichten.“ „Wenn sie nicht zur Teilnahme an der elektronischen Zustellung verpflichtet sind, können berufsmäßige Parteienvertreter den Verzicht für die Zustellungen in ihren eigenen Angelegenheiten und davon getrennt für die Zustellungen in den Angelegenheiten als Parteienvertreter erklären.“
 * **§ 99a BAO** (ab 1. 1. 2027): „Für Landes- und Gemeindeabgaben gilt § 99 nicht.“
 * **§ 101 Abs 1 BAO:** „Ist eine schriftliche Ausfertigung an mehrere Personen gerichtet, die dieselbe abgabenrechtliche Leistung schulden oder die gemeinsam zu einer Abgabe heranzuziehen sind, und haben diese der Abgabenbehörde keinen gemeinsamen Zustellungsbevollmächtigten bekanntgegeben, so gilt mit der Zustellung einer einzigen Ausfertigung an eine dieser Personen die Zustellung an alle als vollzogen, wenn auf diese Rechtsfolge in der Ausfertigung hingewiesen wird.“
 * **§ 101 Abs 3 BAO** (Auszug): „Mit der Zustellung einer einzigen Ausfertigung an diese Person gilt die Zustellung an alle Mitglieder der Personenvereinigung oder Personengemeinschaft als vollzogen, wenn auf diese Rechtsfolge in der Ausfertigung hingewiesen wird.“
@@ -44,9 +44,11 @@ die ersten zehn Treffer (von 115, 56 und 15). Zu §§ 97, 97a, 100, 102, 104 und
 
 ## Befunde
 
-* **Wer zur Umsatzsteuererklärung verpflichtet ist, kann auf die elektronische Zustellung in FinanzOnline nicht verzichten (`bao_verzicht_beispiele`).**
+* **Befund:** Wer zur Umsatzsteuererklärung verpflichtet ist, kann auf die elektronische Zustellung in FinanzOnline nicht verzichten; ab 2027 gilt das nicht, wenn die Pflicht nur
+  aus dem Übergang der Steuerschuld oder aus § 11 Abs 12 oder 14 UStG stammt (`bao_verzicht_beispiele`).
 * **Ein Dokument in der Databox ist zugestellt, sobald es dort ankommt, ob man nachsieht oder nicht; bei Abwesenheit wirkt die Zustellung erst am Tag nach der Rückkehr (`bao_elektronisch_zugestellt`).**
-* **Ab 1. Jänner 2027 gilt die Zustellung über FinanzOnline als Regel, für Landes- und Gemeindeabgaben aber nicht (`bao_zustellweg_fassungen`).**
+* **Befund:** Ab 1. Jänner 2027 wird an FinanzOnline-Teilnehmer ohne wirksamen Verzicht elektronisch über FinanzOnline zugestellt; für Landes- und Gemeindeabgaben gilt das
+  nicht (`bao_zustellweg_fassungen`).
 
 ## Annahmen und Lesarten
 
@@ -73,6 +75,7 @@ die ersten zehn Treffer (von 115, 56 und 15). Zu §§ 97, 97a, 100, 102, 104 und
 @nicht-modelliert p97a/z1/satz2: Verantwortung für die Datensicherheit
 @nicht-modelliert p97a/z1/satz3: Verweis auf § 96 Abs 2
 @nicht-modelliert p97a/z2/satz2: Verweis auf § 96 Abs 2
+@nicht-modelliert p104/t1/satz2: sinngemäße Anwendung des § 8 Abs 2 ZustG (Zustellung ohne Zustellversuch), hier nicht gerechnet
 @nicht-modelliert p98/abs1a/satz3: Verordnungsermächtigung
 
 Keine Rechtsauskunft. Siehe README.
@@ -84,6 +87,7 @@ namespace AustrianLawLean.BAO.Zustellung97
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.AVG.Fristen (Tag)
+open AustrianLawLean.Grundlagen (Datum)
 
 /-- Die beiden Fassungen: bis 31. Dezember 2026 und ab 1. Jänner 2027. -/
 inductive Fassung where
@@ -143,38 +147,78 @@ theorem bao_wirksamkeit_beispiele :
 
 /-! ## Elektronische Zustellung (§§ 98, 98a, 99, 99a, 100) -/
 
+/-- Woraus die Pflicht zur Umsatzsteuererklärung stammt (§ 99 Abs 2 ab 2027). -/
+inductive UstPflicht where
+  /-- Keine Pflicht. -/
+  | keine
+  /-- Ausschließlich infolge des Übergangs der Steuerschuld (§ 19 Abs 1 Satz 2, Abs 1a bis 1e UStG). -/
+  | nurSteuerschuldUebergang
+  /-- Ausschließlich nach § 11 Abs 12 oder 14 UStG. -/
+  | nurP11Abs12oder14
+  | sonstige
+  deriving DecidableEq, Repr
+
 /-- Wer zugestellt bekommt. -/
 structure Empfaenger where
   finanzOnlineTeilnehmer : Bool
-  /-- Zur Einreichung einer Umsatzsteuererklärung verpflichtet (ab 2027: nicht nur nach § 19 oder § 11 Abs 12, 14 UStG 1994). -/
-  ustErklaerungsPflicht : Bool
+  ust : UstPflicht
   verzichtet : Bool
   deriving DecidableEq, Repr
 
-/-- § 98 Abs 1a Satz 2, § 99 Abs 2 Satz 1 und 2 (ab 2027): Kann auf die elektronische Zustellung verzichtet werden? Wer zur
-    Umsatzsteuererklärung verpflichtet ist, nicht.
+/-- § 98 Abs 1a Satz 2 (bis 2026), § 99 Abs 2 (ab 2027): Kann auf die elektronische Zustellung verzichtet werden? Wer zur
+    Umsatzsteuererklärung verpflichtet ist, nicht; ab 2027 doch, wenn die Pflicht nur aus dem Übergang der Steuerschuld oder aus
+    § 11 Abs 12 oder 14 UStG stammt.
     @key 10003940/p98/abs1a/satz2
     @key 10003940/p99/abs2/satz1
     @key 10003940/p99/abs2/satz2
     @key 10003940/p99/abs2/z1
     @key 10003940/p99/abs2/z2
     @key 10003940/p99/abs2/z3
-    @key 10003940/p99/abs2/s1/satz1
+    @key 10003940/p99/abs2/s1/satz1 -/
+def verzichtMoeglich (f : Fassung) : UstPflicht → Bool
+  | .keine => true
+  | .nurSteuerschuldUebergang | .nurP11Abs12oder14 => f == .ab2027
+  | .sonstige => false
+
+/-- § 99 Abs 2 Schlussteil Satz 2 (ab 2027): Kann ein berufsmäßiger Parteienvertreter, der nicht zur Teilnahme verpflichtet ist, den
+    Verzicht für eigene und vertretene Angelegenheiten getrennt erklären? Sonst sagt der Satz nichts (`none`).
     @key 10003940/p99/abs2/s1/satz2 -/
-def verzichtMoeglich (ustErklaerungsPflicht : Bool) : Bool := !ustErklaerungsPflicht
+def getrennterVerzichtMoeglich (f : Fassung) (berufsmaessigerVertreter zurTeilnahmeVerpflichtet : Bool) : Option Bool :=
+  if f == .ab2027 && berufsmaessigerVertreter && !zurTeilnahmeVerpflichtet then some true else none
 
-/-- § 98 Abs 1a Satz 1 (bis 2026): Haben Finanzämter elektronisch zuzustellen? An FinanzOnline-Teilnehmer ohne wirksamen Verzicht,
-    nach Maßgabe der technischen Möglichkeiten.
+/-- Wer zustellt. -/
+inductive Behoerde where
+  | finanzamt
+  /-- Etwa Zollamt, Länder, Gemeinden. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 98 Abs 1a Satz 1 (Fassung von 1. September 2025 bis 31. Dezember 2026): Haben Finanzämter elektronisch zuzustellen? An
+    FinanzOnline-Teilnehmer ohne wirksamen Verzicht, nach Maßgabe der technischen Möglichkeiten. Für andere Behörden und Tage
+    außerhalb dieser Fassung sagt das Modell nichts (`none`).
     @key 10003940/p98/abs1a/satz1 -/
-def elektronischZuzustellen (technischMoeglich : Bool) (e : Empfaenger) : Bool :=
-  technischMoeglich && e.finanzOnlineTeilnehmer && !(e.verzichtet && verzichtMoeglich e.ustErklaerungsPflicht)
+def elektronischZuzustellen (tag : Datum) (behoerde : Behoerde) (technischMoeglich : Bool) (e : Empfaenger) : Option Bool :=
+  if Datum.lt tag ⟨2025, 9, 1⟩ || !Datum.lt tag AustrianLawLean.BAO.Anbringenweg.neueFassungAb || behoerde != .finanzamt then none
+  else some (technischMoeglich && e.finanzOnlineTeilnehmer && !(e.verzichtet && verzichtMoeglich .bis2026 e.ust))
 
-/-- **Befund:** Der Verzicht wirkt nur ohne Umsatzsteuererklärungspflicht. -/
+/-- **Befund:** Der Verzicht wirkt nur ohne Umsatzsteuererklärungspflicht; ab 2027 auch in den beiden Ausnahmefällen. -/
 theorem bao_verzicht_beispiele :
-    verzichtMoeglich true = false ∧ verzichtMoeglich false = true ∧
-    elektronischZuzustellen true ⟨true, true, true⟩ = true ∧ elektronischZuzustellen true ⟨true, false, true⟩ = false ∧
-    elektronischZuzustellen true ⟨true, false, false⟩ = true ∧ elektronischZuzustellen true ⟨false, false, false⟩ = false ∧
-    elektronischZuzustellen false ⟨true, true, false⟩ = false := by
+    verzichtMoeglich .bis2026 .sonstige = false ∧ verzichtMoeglich .bis2026 .keine = true ∧
+    verzichtMoeglich .bis2026 .nurSteuerschuldUebergang = false ∧ verzichtMoeglich .bis2026 .nurP11Abs12oder14 = false ∧
+    verzichtMoeglich .ab2027 .nurSteuerschuldUebergang = true ∧ verzichtMoeglich .ab2027 .nurP11Abs12oder14 = true ∧
+    verzichtMoeglich .ab2027 .sonstige = false ∧ getrennterVerzichtMoeglich .ab2027 true false = some true ∧
+    getrennterVerzichtMoeglich .ab2027 true true = none ∧ getrennterVerzichtMoeglich .ab2027 false false = none ∧
+    getrennterVerzichtMoeglich .bis2026 true false = none ∧
+    elektronischZuzustellen ⟨2026, 12, 26⟩ .finanzamt true ⟨true, .sonstige, true⟩ = some true ∧
+    elektronischZuzustellen ⟨2026, 12, 26⟩ .finanzamt true ⟨true, .keine, true⟩ = some false ∧
+    elektronischZuzustellen ⟨2026, 12, 26⟩ .finanzamt true ⟨true, .keine, false⟩ = some true ∧
+    elektronischZuzustellen ⟨2026, 12, 26⟩ .finanzamt true ⟨false, .keine, false⟩ = some false ∧
+    elektronischZuzustellen ⟨2026, 12, 26⟩ .finanzamt false ⟨true, .sonstige, false⟩ = some false ∧
+    elektronischZuzustellen ⟨2025, 9, 1⟩ .finanzamt true ⟨true, .keine, false⟩ = some true ∧
+    elektronischZuzustellen ⟨2025, 8, 31⟩ .finanzamt true ⟨true, .keine, false⟩ = none ∧
+    elektronischZuzustellen ⟨2027, 1, 1⟩ .finanzamt true ⟨true, .keine, false⟩ = none ∧
+    elektronischZuzustellen ⟨2026, 12, 26⟩ .andere true ⟨true, .keine, false⟩ = none ∧
+    elektronischZuzustellen ⟨2026, 12, 26⟩ .finanzamt true ⟨true, .nurSteuerschuldUebergang, true⟩ = some true := by
   decide
 
 /-- § 98 Abs 2 Satz 1 und 3 (bis 2026), § 99 Abs 4 (ab 2027): An welchem Tag wirkt die elektronische Zustellung? Am Tag des
@@ -187,10 +231,11 @@ theorem bao_verzicht_beispiele :
 def zustellTag (einlangen : Tag) (rueckkehr : Option Tag) : Tag :=
   match rueckkehr with
   | none => einlangen
-  | some r => r + 1
+  | some r => Nat.max einlangen (r + 1)
 
-/-- **Befund:** Ohne Abwesenheit zählt das Einlangen; die Rückkehr verschiebt auf den Folgetag. -/
-theorem bao_elektronisch_zugestellt (d r : Tag) : zustellTag d none = d ∧ zustellTag d (some r) = r + 1 := ⟨rfl, rfl⟩
+/-- **Befund:** Ohne Abwesenheit zählt das Einlangen; die Rückkehr verschiebt auf den Folgetag, aber nie vor das Einlangen. -/
+theorem bao_elektronisch_zugestellt (d r : Tag) : zustellTag d none = d ∧ zustellTag d (some r) = Nat.max d (r + 1) ∧
+    d ≤ zustellTag d (some r) := ⟨rfl, rfl, Nat.le_max_left _ _⟩
 
 /-- § 98 Abs 1 und § 98a, § 100 Abs 1: Wann gilt der 3. Abschnitt des Zustellgesetzes (elektronische Zustellung)? Für Landes- und
     Gemeindeabgaben immer; für das Bundesministerium und die Finanzämter, wenn FinanzOnline nicht möglich ist oder mit
@@ -209,31 +254,45 @@ def zustellsystemZulaessig (istZustellsystem fall100Abs1 : Bool) : Option Bool :
 /-- Wie ab 2027 elektronisch zugestellt wird (§§ 99, 99a). -/
 inductive Zustellweg where
   | finanzOnline
-  /-- Andere Weise, wenn durch Verordnung zugelassen. -/
-  | verordnet
+  /-- Über FinanzOnline; daneben ist eine durch Verordnung zugelassene Weise möglich. -/
+  | finanzOnlineOderVerordnet
+  /-- Nur die durch Verordnung zugelassene Weise kommt in Betracht. -/
+  | verordnetMoeglich
   /-- § 99 gilt nicht (Landes- und Gemeindeabgaben); für sie gilt § 98a. -/
   | nichtNachP99
   /-- Vorsteuererstattung in einem anderen Mitgliedstaat ohne FinanzOnline: physisch. -/
   | physisch
   deriving DecidableEq, Repr
 
-/-- § 99 Abs 1, 3 und § 99a (ab 2027): Über welchen Weg? Bis 2026 gibt es die Regel nicht (`none`).
+/-- § 99 Abs 1, 3 und § 99a (ab 2027): Auf welchem Weg wird elektronisch zugestellt? An Teilnehmer ohne wirksamen Verzicht über
+    FinanzOnline. Ohne Teilnahme oder nach wirksamem Verzicht sagt § 99 nichts (`none`), außer eine Verordnung lässt eine andere
+    Weise zu. Bis 2026 gibt es die Regel nicht (`none`).
     @key 10003940/p99/abs1
     @key 10003940/p99/abs3/satz1
     @key 10003940/p99/abs3/satz2 -/
-def zustellweg (f : Fassung) (landesOderGemeindeabgabe vorsteuerAusland teilnehmer verordnungZugelassen : Bool) : Option Zustellweg :=
+def zustellweg (f : Fassung) (landesOderGemeindeabgabe vorsteuerAusland : Bool) (e : Empfaenger) (verordnungZugelassen : Bool) :
+    Option Zustellweg :=
   match f with
   | .bis2026 => none
   | .ab2027 =>
-    some (if landesOderGemeindeabgabe then .nichtNachP99
-      else if vorsteuerAusland && !teilnehmer then .physisch
-      else if verordnungZugelassen then .verordnet else .finanzOnline)
+    if landesOderGemeindeabgabe then some .nichtNachP99
+    else if vorsteuerAusland then some (if e.finanzOnlineTeilnehmer then .finanzOnline else .physisch)
+    else if e.finanzOnlineTeilnehmer && !(e.verzichtet && verzichtMoeglich f e.ust) then
+      some (if verordnungZugelassen then .finanzOnlineOderVerordnet else .finanzOnline)
+    else if verordnungZugelassen then some .verordnetMoeglich else none
 
 /-- **Befund:** Erst ab 2027 gibt es die allgemeine Regel des § 99; für Länder und Gemeinden nicht. -/
 theorem bao_zustellweg_fassungen :
-    zustellweg .bis2026 false false true false = none ∧ zustellweg .ab2027 false false true false = some .finanzOnline ∧
-    zustellweg .ab2027 false false true true = some .verordnet ∧ zustellweg .ab2027 true false true false = some .nichtNachP99 ∧
-    zustellweg .ab2027 false true false false = some .physisch ∧ zustellweg .ab2027 false true true false = some .finanzOnline := by
+    let t : Empfaenger := ⟨true, .keine, false⟩
+    let v : Empfaenger := ⟨true, .keine, true⟩
+    let u : Empfaenger := ⟨true, .sonstige, true⟩
+    let n : Empfaenger := ⟨false, .keine, false⟩
+    zustellweg .bis2026 false false t false = none ∧ zustellweg .ab2027 false false t false = some .finanzOnline ∧
+    zustellweg .ab2027 false false t true = some .finanzOnlineOderVerordnet ∧ zustellweg .ab2027 false false v false = none ∧
+    zustellweg .ab2027 false false v true = some .verordnetMoeglich ∧ zustellweg .ab2027 false false u false = some .finanzOnline ∧
+    zustellweg .ab2027 false false n false = none ∧ zustellweg .ab2027 false false n true = some .verordnetMoeglich ∧
+    zustellweg .ab2027 true false t false = some .nichtNachP99 ∧ zustellweg .ab2027 false true n false = some .physisch ∧
+    zustellweg .ab2027 false true v false = some .finanzOnline := by
   decide
 
 theorem bao_dritter_abschnitt_beispiele :
@@ -258,45 +317,47 @@ inductive Mehrheit where
   | gemeinsamerBevollmaechtigter
   deriving DecidableEq, Repr
 
-/-- § 101 Abs 1, 3, 4: Gilt die Zustellung einer einzigen Ausfertigung für alle? Nur mit Hinweis auf diese Folge in der
-    Ausfertigung. Sonst sagt der Paragraf nichts.
+/-- § 101 Abs 1, 3, 4: Gilt die Zustellung einer einzigen Ausfertigung für eine Person? Nur mit Hinweis auf diese Folge und wenn sie
+    in der Erledigung genannt ist (`genannt`; VwGH Ro 2024/13/0007, dort zu Abs 3 und vorsichtig formuliert). Bei gemeinsamem
+    Zustellungsbevollmächtigten sagt der Paragraf nichts (`none`).
     @key 10003940/p101/abs1
     @key 10003940/p101/abs3/satz1
     @key 10003940/p101/abs3/satz2
     @key 10003940/p101/abs4/satz1
     @key 10003940/p101/abs4/satz2 -/
-def giltFuerAlle (m : Mehrheit) (hinweis : Bool) : Option Bool :=
+def giltFuerAlle (m : Mehrheit) (hinweis genannt : Bool) : Option Bool :=
   match m with
-  | .gesamtschuldner => if hinweis then some true else some false
-  | .personenvereinigung anVertreter => if anVertreter && hinweis then some true else some false
+  | .gesamtschuldner => some (hinweis && genannt)
+  | .personenvereinigung anVertreter => some (anVertreter && hinweis && genannt)
   | .gemeinsamerBevollmaechtigter => none
 
-/-- **Befund (§ 101):** Ohne Hinweis in der Ausfertigung wirkt die Fiktion nicht. -/
+/-- **Befund (§ 101):** Ohne Hinweis in der Ausfertigung oder für nicht Genannte wirkt die Fiktion nicht. -/
 theorem bao_einzige_ausfertigung :
-    giltFuerAlle .gesamtschuldner true = some true ∧ giltFuerAlle .gesamtschuldner false = some false ∧
-    giltFuerAlle (.personenvereinigung true) true = some true ∧ giltFuerAlle (.personenvereinigung true) false = some false ∧
-    giltFuerAlle (.personenvereinigung false) true = some false ∧ giltFuerAlle .gemeinsamerBevollmaechtigter true = none := by
+    giltFuerAlle .gesamtschuldner true true = some true ∧ giltFuerAlle .gesamtschuldner false true = some false ∧
+    giltFuerAlle .gesamtschuldner true false = some false ∧
+    giltFuerAlle (.personenvereinigung true) true true = some true ∧ giltFuerAlle (.personenvereinigung true) false true = some false ∧
+    giltFuerAlle (.personenvereinigung true) true false = some false ∧
+    giltFuerAlle (.personenvereinigung false) true true = some false ∧ giltFuerAlle .gemeinsamerBevollmaechtigter true true = none := by
   decide
 
 /-! ## Zustellnachweis, Bevollmächtigte, Änderungsmeldung, öffentliche Bekanntmachung (§§ 102 bis 105) -/
 
 /-- Wie zugestellt werden muss. -/
 inductive Zustellart where
-  | ohneNachweis
   | mitNachweis
   | eigeneHand
   deriving DecidableEq, Repr
 
 /-- § 102 Abs 1 und 2, § 102a: Was hat die Behörde zu verfügen? Bei wichtigen Gründen Zustellnachweis, bei besonders wichtigen
-    eigene Hand; bei elektronischer Zustellung darf sie (nicht: muss) den Nachweis verfügen (`none` als Pflicht); für Landes-
-    und Gemeindeabgaben gilt der Paragraf nicht.
+    eigene Hand; ohne wichtige Gründe sagt der Paragraf nichts (`none`). Bei elektronischer Zustellung darf sie (nicht: muss) den
+    Nachweis verfügen (`none` als Pflicht); für Landes- und Gemeindeabgaben gilt der Paragraf nicht.
     @key 10003940/p102/abs1
     @key 10003940/p102/abs2
     @key 10003940/p102a/t1 -/
 def zustellartPflicht (landesOderGemeindeabgabe elektronisch wichtig besondersWichtig : Bool) : Option Zustellart :=
   if landesOderGemeindeabgabe || elektronisch then none
   else if besondersWichtig then some .eigeneHand
-  else if wichtig then some .mitNachweis else some .ohneNachweis
+  else if wichtig then some .mitNachweis else none
 
 /-- Wem zuzustellen ist. -/
 inductive Adressat where
@@ -313,12 +374,13 @@ inductive Sache where
   deriving DecidableEq, Repr
 
 /-- § 103 Abs 1 und 3: Wem ist trotz Zustellungsvollmacht zuzustellen? Vorladungen und Vorabinformationen zur Einziehung dem
-    Vollmachtgeber; im Einhebungsverfahren kann die Behörde dem Vollmachtgeber zustellen (`unmittelbarGewaehlt`).
+    Vollmachtgeber; im Einhebungsverfahren kann die Behörde dem Vollmachtgeber zustellen (`unmittelbarGewaehlt`). Ist die
+    Zustellungsvollmacht unwirksam (`unwirksam`, `bevollmaechtigungUnwirksam`), ist dem Vollmachtgeber zuzustellen.
     @key 10003940/p103/abs1/satz1
     @key 10003940/p103/abs1/satz2
     @key 10003940/p103/abs3/satz1 -/
-def zustellungsAdressat (s : Sache) (unmittelbarGewaehlt : Bool) : Adressat :=
-  match s with
+def zustellungsAdressat (unwirksam : Bool) (s : Sache) (unmittelbarGewaehlt : Bool) : Adressat :=
+  if unwirksam then .vollmachtgeber else match s with
   | .vorladung | .einziehungsInformation => .vollmachtgeber
   | .einhebung => if unmittelbarGewaehlt then .vollmachtgeber else .bevollmaechtigter
   | .sonstige => .bevollmaechtigter
@@ -333,8 +395,7 @@ def bevollmaechtigungUnwirksam (auchNurEinigeErledigungen nurEinigeAbgaben : Boo
 
 /-- § 104: Besteht die Pflicht zur Mitteilung der neuen Abgabestelle (§ 8 Abs 1 ZustG) noch? Solange Abgaben wiederkehrend zu
     erheben sind, außer sie werden durch Abzug einbehalten.
-    @key 10003940/p104/t1/satz1
-    @key 10003940/p104/t1/satz2 -/
+    @key 10003940/p104/t1/satz1 -/
 def aenderungsmeldungPflicht (wiederkehrend imAbzugsweg : Bool) : Option Bool :=
   if wiederkehrend && !imAbzugsweg then some true else none
 
@@ -350,11 +411,12 @@ def kundmachungsort (bundesfinanzverwaltung : Bool) : Kundmachungsort :=
   if bundesfinanzverwaltung then .websiteBmf else .amtstafel
 
 theorem bao_zustellungsbevollmaechtigte_beispiele :
-    zustellartPflicht false false false false = some .ohneNachweis ∧ zustellartPflicht false false true false = some .mitNachweis ∧
+    zustellartPflicht false false false false = none ∧ zustellartPflicht false false true false = some .mitNachweis ∧
     zustellartPflicht false false true true = some .eigeneHand ∧ zustellartPflicht false true true true = none ∧
-    zustellartPflicht true false true true = none ∧ zustellungsAdressat .vorladung false = .vollmachtgeber ∧
-    zustellungsAdressat .einziehungsInformation false = .vollmachtgeber ∧ zustellungsAdressat .einhebung true = .vollmachtgeber ∧
-    zustellungsAdressat .einhebung false = .bevollmaechtigter ∧ zustellungsAdressat .sonstige true = .bevollmaechtigter ∧
+    zustellartPflicht true false true true = none ∧ zustellungsAdressat false .vorladung false = .vollmachtgeber ∧
+    zustellungsAdressat false .einziehungsInformation false = .vollmachtgeber ∧ zustellungsAdressat false .einhebung true = .vollmachtgeber ∧
+    zustellungsAdressat false .einhebung false = .bevollmaechtigter ∧ zustellungsAdressat false .sonstige true = .bevollmaechtigter ∧
+    zustellungsAdressat true .sonstige false = .vollmachtgeber ∧
     bevollmaechtigungUnwirksam false false = false ∧ bevollmaechtigungUnwirksam true false = true ∧
     bevollmaechtigungUnwirksam false true = true ∧ aenderungsmeldungPflicht true false = some true ∧
     aenderungsmeldungPflicht true true = none ∧ aenderungsmeldungPflicht false false = none ∧

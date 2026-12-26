@@ -17,6 +17,7 @@ Zitate:
 * **§ 121 BAO:** „Die Anzeigen gemäß den §§ 120 und 120a sind binnen einem Monat, gerechnet vom Eintritt des anmeldungspflichtigen Ereignisses, zu erstatten.“
 * **§ 121a Abs 5 BAO** (bis 31. 12. 2026): „Anzeigen sind auf elektronischem Weg zu übermitteln, es sei denn, dass die elektronische Übermittlung nicht zumutbar ist.“ (ab 1. 1. 2027): „Die Anzeige hat durch Übermittlung des amtlichen elektronischen Formulars im Verfahren FinanzOnline zu erfolgen, es sei denn die elektronische Übermittlung ist nicht zumutbar.“
 * **§ 122 BAO:** „Wer Gegenstände herstellen oder gewinnen will, an deren Herstellung, Gewinnung, Wegbringung oder Verbrauch eine Abgabepflicht geknüpft ist, hat dies der Abgabenbehörde vor Eröffnung des Betriebes anzuzeigen.“ „Wer Erzeugnisse oder Waren, für die eine Abgabenbegünstigung unter einer Bedingung gewährt worden ist, in einer Weise verwenden will, die der Bedingung nicht entspricht, hat dies vorher der Abgabenbehörde anzuzeigen.“
+* **§ 124 BAO:** „Wer nach dem Unternehmensgesetzbuch oder anderen gesetzlichen Vorschriften zur Führung und Aufbewahrung von Büchern oder Aufzeichnungen verpflichtet ist, hat diese Verpflichtungen auch im Interesse der Abgabenerhebung zu erfüllen.“
 * **§ 125 Abs 1 BAO** (Auszug): „dessen Umsatz (Abs. 2) in zwei aufeinander folgenden Kalenderjahren jeweils 700 000 Euro überstiegen hat, verpflichtet, für Zwecke der Erhebung der Abgaben vom Einkommen Bücher zu führen und auf Grund jährlicher Bestandsaufnahmen regelmäßig Abschlüsse zu machen.“
 * **§ 125 Abs 3 und 4 BAO:** „Sind die Voraussetzungen des Abs. 1 erfüllt, tritt die Verpflichtung nach Abs. 1 mit Beginn des darauf zweitfolgenden Kalenderjahres ein, sofern sie nicht gemäß Abs. 4 aufgehoben wird.“ „Eine nach Abs. 1 eingetretene Verpflichtung erlischt, wenn die dort genannte Grenze in zwei aufeinanderfolgenden Kalenderjahren nicht überschritten wird, mit Beginn des darauffolgenden Kalenderjahres.“ „Macht der Unternehmer glaubhaft, dass die Grenze des Abs. 1 nur vorübergehend und auf Grund besonderer Umstände überschritten worden ist“.
 * **§ 126 Abs 2 BAO** (Auszug): „soweit sie weder nach §§ 124 oder 125 zur Führung von Büchern verpflichtet sind, noch ohne gesetzliche Verpflichtung Bücher führen und soweit Abgabenvorschriften nicht anderes bestimmen“, „ihre Betriebseinnahmen und Betriebsausgaben aufzuzeichnen und zum Ende eines jeden Jahres zusammenzurechnen.“
@@ -40,19 +41,21 @@ betreffen überwiegend ältere Fassungen mit anderen Grenzen. Zu §§ 120a, 122,
 
 ## Befunde
 
-* **Die steuerliche Buchführungspflicht nach § 125 BAO trifft nur Land- und Forstwirtschaft und wirtschaftliche Geschäftsbetriebe, beginnt erst im zweiten Jahr nach zwei starken Jahren und kennt anders als § 189 UGB keinen Sofortbeginn (`bao_ugb_unterschied`).**
-* **Gewerbliche Unternehmer führen ein Wareneingangsbuch nur, wenn sie weder Bücher führen noch gleichwertige Aufzeichnungen haben (`bao_wareneingangsbuch_beispiele`).**
+* **Befund:** Wer nach dem UGB Bücher führen muss, muss das auch für die Steuer, sobald die Pflicht nach dem UGB besteht; die eigene Grenze mit zwei Jahren Vorlauf gilt nur für
+  Land- und Forstwirtschaft und wirtschaftliche Geschäftsbetriebe (`bao_buchfuehrung_ugb`, `bao_buchfuehrung_beispiele`).
+* **Befund:** Gewerbliche Unternehmer führen ein Wareneingangsbuch nur, wenn sie weder Bücher führen noch gleichwertige Aufzeichnungen haben (`bao_wareneingangsbuch_beispiele`).
 
 ## Annahmen und Lesarten
 
-* Jahr `n` im Modell ist das Kalenderjahr; die Umsätze sind in Cent und schon um die nicht zählenden Umsätze bereinigt.
+* Das Jahr ist die Jahreszahl; die Umsätze sind in Cent und schon um die nicht zählenden Umsätze bereinigt.
+* Vor 2020 sagt `pflicht` nichts (`none`, andere Grenzen). Hängt das Ergebnis ab 2020 davon ab, ob die Pflicht schon nach altem Recht
+  bestand (auch: Umsatz 2017), bleibt es ebenfalls bei `none`.
 * Die Aufhebung der Pflicht nach Abs 4 ist eine Wertung (‚nur vorübergehend und auf Grund besonderer Umstände‘).
 * Die Buchführungspflicht gilt, bis sie erlischt: Sie bleibt, solange nicht zwei Jahre hintereinander die Grenze nicht
   überschritten wird.
 
 ## Nicht modelliert
 
-@nicht-modelliert p124/t1: Buchführungspflicht aus UGB und anderen Gesetzen (`UGB.Rechnungslegung`), hier als Eingabe `pflichtNachP124`
 @nicht-modelliert p123/t1: Vorbehalt anderer Anzeigevorschriften ohne eigene Rechtsfolge
 @nicht-modelliert p125/abs5/satz1: Bestandsaufnahme ohne stehendes Holz, Umfang der Inventur
 @nicht-modelliert p125/abs5/satz2: Geltung von Satz 1 bei jeder Buchführung
@@ -67,7 +70,7 @@ betreffen überwiegend ältere Fassungen mit anderen Grenzen. Zu §§ 120a, 122,
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 120, 120a, 121, 121a Abs 5, 122, 123, 125, 126, 127, 128 BAO (Anzeigepflichten, Buchführungsgrenze, Aufzeichnungen, Wareneingangsbuch) | `bao_buchfuehrung_beispiele`, `bao_buchfuehrung_folgen`, `bao_ugb_unterschied`, `bao_wareneingangsbuch_beispiele`, `bao_anzeigefrist_beispiele`
+-- Modultabelle: §§ 120, 120a, 121, 121a Abs 5, 122, 123, 125, 126, 127, 128 BAO (Anzeigepflichten, Buchführungsgrenze, Aufzeichnungen, Wareneingangsbuch) | `bao_buchfuehrung_beispiele`, `bao_buchfuehrung_folgen`, `bao_buchfuehrung_ugb`, `bao_wareneingangsbuch_beispiele`, `bao_anzeigefrist_beispiele`
 
 namespace AustrianLawLean.BAO.Pflichten120
 
@@ -95,15 +98,15 @@ inductive Abgabe where
   deriving DecidableEq, Repr
 
 /-- § 120 Abs 1 und § 120a: Sind Umstände anzuzeigen, die die Abgabepflicht begründen, ändern oder beenden, oder der Wegfall
-    der Voraussetzungen einer Befreiung? Bei den vier Bundesabgaben (Finanzamt) und den Landes- und Gemeindeabgaben ja, sonst sagt
-    keiner der Absätze etwas.
+    der Voraussetzungen einer Befreiung? Bei den vier Bundesabgaben (Finanzamt) und den Landes- und Gemeindeabgaben ja. Sonst, und
+    ohne solche Umstände, sagen die Absätze nichts (`none`); andere Vorschriften können trotzdem eine Anzeige verlangen (§ 123).
     @key 10003940/p120/abs1
     @key 10003940/p120a/t1/satz1
     @key 10003940/p120a/t1/satz2 -/
 def anzeigePflicht (a : Abgabe) (aendertPflichtOderBefreiung : Bool) : Option Bool :=
   match a with
   | .sonstige => none
-  | _ => some aendertPflichtOderBefreiung
+  | _ => if aendertPflichtOderBefreiung then some true else none
 
 /-- § 120 Abs 3: Sind Beseitigung der Ungewissheit (§ 200) oder ein rückwirkendes Ereignis (§ 295a) anzuzeigen?
     @key 10003940/p120/abs3 -/
@@ -123,35 +126,37 @@ inductive Meldeweg where
   | ohneElektronik
   deriving DecidableEq, Repr
 
-/-- § 121a Abs 5: Elektronisch, außer das ist nicht zumutbar; ab 2027 mit dem amtlichen Formular in FinanzOnline.
+/-- § 121a Abs 5: Elektronisch, außer das ist nicht zumutbar; ab 2027 mit dem amtlichen Formular in FinanzOnline. Für Erwerbe bis
+    31. Juli 2008 gibt es die Anzeige nicht (§ 323 Abs 22 BAO, `none`).
     @key 10003940/p121a/abs5 -/
-def meldeweg (f : Fassung) (zumutbar : Bool) : Meldeweg :=
-  if !zumutbar then .ohneElektronik else if f == .ab2027 then .finanzOnlineFormular else .elektronisch
+def meldeweg (erwerb : Datum) (f : Fassung) (zumutbar : Bool) : Option Meldeweg :=
+  if Datum.le erwerb ⟨2008, 7, 31⟩ then none
+  else some (if !zumutbar then .ohneElektronik else if f == .ab2027 then .finanzOnlineFormular else .elektronisch)
 
 /-- § 122 Abs 1 und 2: Ist vorher anzuzeigen? Vor Eröffnung eines Betriebs, der abgabepflichtige Gegenstände erzeugt, und vor
-    einer Verwendung begünstigter Waren gegen die Bedingung.
+    einer Verwendung begünstigter Waren gegen die Bedingung. Sonst sagt § 122 nichts (`none`).
     @key 10003940/p122/abs1
     @key 10003940/p122/abs2 -/
-def vorherAnzuzeigen (herstellenAbgabepflichtigerGegenstaende bedingungswidrigeVerwendung : Bool) : Bool :=
-  herstellenAbgabepflichtigerGegenstaende || bedingungswidrigeVerwendung
+def vorherAnzuzeigen (herstellenAbgabepflichtigerGegenstaende bedingungswidrigeVerwendung : Bool) : Option Bool :=
+  if herstellenAbgabepflichtigerGegenstaende || bedingungswidrigeVerwendung then some true else none
 
 theorem bao_anzeigefrist_beispiele :
     anzeigePflicht .einkommensteuer true = some true ∧ anzeigePflicht .koerperschaftsteuer true = some true ∧
     anzeigePflicht .umsatzsteuer true = some true ∧ anzeigePflicht .vermoegensabgabe true = some true ∧
     anzeigePflicht .landesOderGemeindeabgabe true = some true ∧ anzeigePflicht .sonstige true = none ∧
-    anzeigePflicht .einkommensteuer false = some false ∧ anzeigePflichtNachBescheid true false = true ∧
+    anzeigePflicht .einkommensteuer false = none ∧ anzeigePflichtNachBescheid true false = true ∧
     anzeigePflichtNachBescheid false true = true ∧ anzeigePflichtNachBescheid false false = false ∧
     anzeigeFristEnde kalender2026 ⟨2026, 3, 2⟩ = tagNr 2026 4 2 ∧
     anzeigeFristEnde kalender2026 ⟨2026, 11, 26⟩ = tagNr 2026 12 28 ∧
-    meldeweg .bis2026 true = .elektronisch ∧ meldeweg .ab2027 true = .finanzOnlineFormular ∧
-    meldeweg .bis2026 false = .ohneElektronik ∧ meldeweg .ab2027 false = .ohneElektronik ∧
-    vorherAnzuzeigen true false = true ∧ vorherAnzuzeigen false true = true ∧ vorherAnzuzeigen false false = false := by
+    meldeweg ⟨2026, 1, 1⟩ .bis2026 true = some .elektronisch ∧ meldeweg ⟨2027, 1, 1⟩ .ab2027 true = some .finanzOnlineFormular ∧
+    meldeweg ⟨2026, 1, 1⟩ .bis2026 false = some .ohneElektronik ∧ meldeweg ⟨2027, 1, 1⟩ .ab2027 false = some .ohneElektronik ∧
+    meldeweg ⟨2008, 8, 1⟩ .bis2026 true = some .elektronisch ∧ meldeweg ⟨2008, 7, 31⟩ .bis2026 true = none ∧
+    vorherAnzuzeigen true false = some true ∧ vorherAnzuzeigen false true = some true ∧ vorherAnzuzeigen false false = none := by
   decide +kernel
 
 /-! ## Buchführung nach § 125 BAO -/
 
-/-- § 124: Wer nach UGB oder anderen Gesetzen Bücher führen muss, hat das auch für die Abgaben zu tun; § 125 gilt dann nicht.
-    Die Grenze des § 125 Abs 1 in Cent. -/
+/-- Die Grenze des § 125 Abs 1, 700 000 Euro, in Cent. -/
 def grenzeCent : Nat := 70000000
 
 /-- Art des Betriebs. -/
@@ -179,16 +184,24 @@ def anwendbar (b : Betriebsart) (unternehmer mitunternehmerGesellschaft pflichtN
 def zaehltAlsUmsatz (ustOderAusland unmittelbarZweckdienlich inZ1bis4 : Bool) : Bool :=
   ustOderAusland && !(!unmittelbarZweckdienlich && inZ1bis4)
 
-/-- § 125 Abs 1 und 3: Besteht im Kalenderjahr `n` die Buchführungspflicht? Eintritt, wenn die Umsätze der Jahre `n-3` und
-    `n-2` die Grenze überstiegen haben; Erlöschen, wenn die Jahre `n-2` und `n-1` sie nicht überstiegen haben.
+/-- § 125 Abs 3 Satz 1: Tritt die Pflicht im Jahr `j` ein? Die Umsätze der Jahre `j-3` und `j-2` überstiegen die Grenze. -/
+def eintritt (u : Nat → Nat) (j : Nat) : Bool := decide (grenzeCent < u (j - 3)) && decide (grenzeCent < u (j - 2))
+
+/-- § 125 Abs 3 Satz 2: Erlischt die Pflicht im Jahr `j`? Die Jahre `j-2` und `j-1` überstiegen die Grenze nicht. -/
+def erloschen (u : Nat → Nat) (j : Nat) : Bool := decide (u (j - 2) ≤ grenzeCent) && decide (u (j - 1) ≤ grenzeCent)
+
+/-- Die Pflicht im Jahr `2020 + k`, wenn sie nach altem Recht bestand (`start`) oder nicht. -/
+def verlauf (u : Nat → Nat) (start : Bool) : Nat → Bool
+  | 0 => start && !erloschen u 2020
+  | k + 1 => eintritt u (2021 + k) || (verlauf u start k && !erloschen u (2021 + k))
+
+/-- § 125 Abs 1 und 3: Besteht im Jahr `j` die Buchführungspflicht? `u` gibt den Umsatz je Jahreszahl. Vor 2020, oder wenn das
+    Ergebnis von der Lage nach altem Recht abhängt, `none`.
     @key 10003940/p125/abs3/satz1
     @key 10003940/p125/abs3/satz2 -/
-def pflicht (u : Nat → Nat) : Nat → Bool
-  | 0 => false
-  | n + 1 =>
-    let eintritt := decide (2 ≤ n) && decide (grenzeCent < u (n - 2)) && decide (grenzeCent < u (n - 1))
-    let erloschen := decide (u (n - 1) ≤ grenzeCent) && decide (u n ≤ grenzeCent)
-    eintritt || (pflicht u n && !erloschen)
+def pflicht (u : Nat → Nat) (j : Nat) : Option Bool :=
+  if j < 2020 then none
+  else if verlauf u false (j - 2020) == verlauf u true (j - 2020) then some (verlauf u true (j - 2020)) else none
 
 /-- § 125 Abs 4: Ist eine eingetretene Pflicht auf Antrag aufzuheben? Wenn das Überschreiten glaubhaft nur vorübergehend und
     durch besondere Umstände war.
@@ -196,14 +209,22 @@ def pflicht (u : Nat → Nat) : Nat → Bool
 def aufzuheben (antrag : Bool) (voruebergehendBesondereUmstaende : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool antrag) voruebergehendBesondereUmstaende
 
+/-- § 124: Sind für die Abgaben Bücher zu führen? Wenn schon UGB oder andere Vorschriften dazu verpflichten (`pflichtNachGesetz`)
+    oder die Pflicht nach § 125 besteht (`pflichtNach125`).
+    @key 10003940/p124/t1 -/
+def buchfuehrungAbgaben (pflichtNachGesetz pflichtNach125 : Bool) : Bool := pflichtNachGesetz || pflichtNach125
+
 /-- **Befund:** Die Grenze nach beiden Seiten: 700 000 Euro sind nicht überschritten, ein Cent mehr zwei Jahre lang schon; die
     Pflicht beginnt im übernächsten Jahr und erlischt nach zwei Jahren darunter. -/
 theorem bao_buchfuehrung_beispiele :
-    pflicht (fun _ => 70000000) 9 = false ∧ pflicht (fun _ => 70000001) 9 = true ∧
-    pflicht (fun j => if j == 0 || j == 1 then 70000001 else 0) 3 = true ∧
-    pflicht (fun j => if j == 0 || j == 1 then 70000001 else 0) 2 = false ∧
-    pflicht (fun j => if j == 0 || j == 1 then 70000001 else 0) 4 = false ∧
-    pflicht (fun j => if j == 0 then 70000001 else 0) 9 = false ∧
+    let zwei := fun j : Nat => if j == 2023 || j == 2024 then 70000001 else 0
+    pflicht (fun _ => 70000000) 2030 = some false ∧ pflicht (fun _ => 70000001) 2030 = some true ∧
+    pflicht zwei 2026 = some true ∧ pflicht zwei 2025 = some false ∧ pflicht zwei 2027 = some false ∧
+    pflicht (fun j => if j == 2023 then 70000001 else 0) 2030 = some false ∧
+    pflicht (fun _ => 70000001) 2019 = none ∧ pflicht (fun _ => 70000001) 2020 = none ∧
+    pflicht (fun _ => 70000001) 2021 = some true ∧ pflicht (fun _ => 0) 2020 = some false ∧ pflicht (fun _ => 0) 2019 = none ∧
+    pflicht (fun j => if j == 2018 || j == 2019 then 0 else 70000001) 2020 = some false ∧
+    buchfuehrungAbgaben false false = false ∧ buchfuehrungAbgaben false true = true ∧ buchfuehrungAbgaben true false = true ∧
     anwendbar .landUndForstwirtschaft true false false = true ∧ anwendbar .wirtschaftlicherGeschaeftsbetrieb true false false = true ∧
     anwendbar .sonstiger true false false = false ∧ anwendbar .landUndForstwirtschaft false true false = true ∧
     anwendbar .landUndForstwirtschaft false false false = false ∧ anwendbar .landUndForstwirtschaft true false true = false ∧
@@ -212,21 +233,22 @@ theorem bao_buchfuehrung_beispiele :
     aufzuheben true .offen = .offen := by
   decide
 
-/-- **Befund:** Folgen von Jahresumsätzen an der Grenze: Ein Jahr genau auf der Grenze zählt nicht als überschritten, und erst
-    zwei solche Jahre hintereinander lassen die Pflicht erlöschen. -/
+/-- **Befund:** Folgen von Jahresumsätzen an der Grenze (ab 2021): Ein Jahr genau auf der Grenze zählt nicht als überschritten, und
+    erst zwei solche Jahre hintereinander lassen die Pflicht erlöschen. -/
 theorem bao_buchfuehrung_folgen :
-    let reihe := fun (l : List Nat) (j : Nat) => l.getD j 0
+    let reihe := fun (l : List Nat) (j : Nat) => if j < 2021 then 0 else l.getD (j - 2021) 0
     let g := grenzeCent
-    pflicht (reihe [g + 1, g + 1, g, g, g + 1, g + 1]) 6 = false ∧ pflicht (reihe [g + 1, g + 1, 0, g + 1]) 5 = true ∧
-    pflicht (reihe [0, g + 1, g + 1]) 4 = true := by
+    pflicht (reihe [g + 1, g + 1, g, g, g + 1, g + 1]) 2027 = some false ∧ pflicht (reihe [g + 1, g + 1, 0, g + 1]) 2026 = some true ∧
+    pflicht (reihe [0, g + 1, g + 1]) 2025 = some true := by
   decide
 
-/-- **Befund (Unterschied zu § 189 UGB):** Ein einziges Jahr mit 1,1 Millionen Euro macht nach UGB sofort rechnungslegungspflichtig,
-    nach § 125 BAO nicht. -/
-theorem bao_ugb_unterschied :
-    AustrianLawLean.UGB.Rechnungslegung.pflicht (fun j => if j == 0 then 110000000 else 0) 1 = true ∧
-    pflicht (fun j => if j == 0 then 110000000 else 0) 1 = false ∧ pflicht (fun j => if j == 0 then 110000000 else 0) 3 = false := by
-  decide
+/-- **Befund:** Wer nach § 189 UGB rechnungslegungspflichtig ist, führt auch für die Abgaben Bücher; § 125 ist dann nicht
+    anzuwenden. -/
+theorem bao_buchfuehrung_ugb (art : AustrianLawLean.UGB.Rechnungslegung.Art) (z3 p125 unternehmer mitunternehmer : Bool)
+    (b : Betriebsart) (h : AustrianLawLean.UGB.Rechnungslegung.rechnungslegungspflichtig art z3 = true) :
+    buchfuehrungAbgaben (AustrianLawLean.UGB.Rechnungslegung.rechnungslegungspflichtig art z3) p125 = true ∧
+    anwendbar b unternehmer mitunternehmer (AustrianLawLean.UGB.Rechnungslegung.rechnungslegungspflichtig art z3) = false := by
+  simp [buchfuehrungAbgaben, anwendbar, h]
 
 /-! ## Aufzeichnungen (§ 126) -/
 
@@ -241,24 +263,36 @@ inductive Einkunftsart where
 
 /-- § 126 Abs 2 und 3: Sind Einnahmen und Ausgaben aufzuzeichnen und jährlich zusammenzurechnen? Wenn weder nach §§ 124, 125 noch
     freiwillig Bücher geführt werden und die Abgabenvorschriften nichts anderes bestimmen; sinngemäß für nicht endbesteuerte
-    Kapitaleinkünfte, Vermietung und sonstige Einkünfte.
+    Kapitaleinkünfte, Vermietung und sonstige Einkünfte (Abs 3, für Zuflüsse nach dem 1. Jänner 2023, § 323 Abs 73). `tag`: Tag des
+    Zuflusses. Für nichtselbständige Einkünfte sagen die Absätze nichts (`none`).
     @key 10003940/p126/abs2
     @key 10003940/p126/abs3 -/
-def aufzuzeichnen (e : Einkunftsart) (pflichtNachP124oder125 freiwilligeBuecher anderesBestimmt : Bool) : Bool :=
-  e != .nichtselbstaendig && !pflichtNachP124oder125 && !freiwilligeBuecher && !anderesBestimmt
+def aufzuzeichnen (tag : Datum) (e : Einkunftsart) (pflichtNachP124oder125 freiwilligeBuecher anderesBestimmt : Bool) :
+    Option Bool :=
+  let ergebnis := !pflichtNachP124oder125 && !freiwilligeBuecher && !anderesBestimmt
+  match e with
+  | .nichtselbstaendig => none
+  | .betrieb => some ergebnis
+  | _ => if Datum.le tag ⟨2023, 1, 1⟩ then none else some ergebnis
 
 /-- § 126 Abs 4: Muss der Empfänger freigebiger Zuwendungen (§ 4a EStG) Aufzeichnungen führen? Ja; Kassenbestätigungen sind
-    Belege.
+    Belege. Die Regel gilt ab 1. Jänner 2024 (§ 323 Abs 80).
     @key 10003940/p126/abs4/satz1
     @key 10003940/p126/abs4/satz2 -/
-def zuwendungAufzuzeichnen (empfaengerNach4a : Bool) : Option Bool := if empfaengerNach4a then some true else none
+def zuwendungAufzuzeichnen (tag : Datum) (empfaengerNach4a : Bool) : Option Bool :=
+  if empfaengerNach4a && !Datum.lt tag ⟨2024, 1, 1⟩ then some true else none
 
 theorem bao_aufzeichnungen_beispiele :
-    aufzuzeichnen .betrieb false false false = true ∧ aufzuzeichnen .kapitalNichtEndbesteuert false false false = true ∧
-    aufzuzeichnen .vermietung false false false = true ∧ aufzuzeichnen .sonstigeEinkuenfte false false false = true ∧
-    aufzuzeichnen .nichtselbstaendig false false false = false ∧ aufzuzeichnen .betrieb true false false = false ∧
-    aufzuzeichnen .betrieb false true false = false ∧ aufzuzeichnen .betrieb false false true = false ∧
-    zuwendungAufzuzeichnen true = some true ∧ zuwendungAufzuzeichnen false = none := by
+    let t : Datum := ⟨2026, 12, 26⟩
+    aufzuzeichnen t .betrieb false false false = some true ∧ aufzuzeichnen t .kapitalNichtEndbesteuert false false false = some true ∧
+    aufzuzeichnen t .vermietung false false false = some true ∧ aufzuzeichnen t .sonstigeEinkuenfte false false false = some true ∧
+    aufzuzeichnen t .nichtselbstaendig false false false = none ∧ aufzuzeichnen t .betrieb true false false = some false ∧
+    aufzuzeichnen t .betrieb false true false = some false ∧ aufzuzeichnen t .betrieb false false true = some false ∧
+    aufzuzeichnen ⟨2023, 1, 1⟩ .vermietung false false false = none ∧
+    aufzuzeichnen ⟨2023, 1, 2⟩ .vermietung false false false = some true ∧
+    aufzuzeichnen ⟨2022, 1, 1⟩ .betrieb false false false = some true ∧
+    zuwendungAufzuzeichnen t true = some true ∧ zuwendungAufzuzeichnen t false = none ∧
+    zuwendungAufzuzeichnen ⟨2023, 12, 31⟩ true = none ∧ zuwendungAufzuzeichnen ⟨2024, 1, 1⟩ true = some true := by
   decide
 
 /-! ## Wareneingangsbuch (§§ 127, 128) -/

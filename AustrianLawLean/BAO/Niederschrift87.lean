@@ -165,10 +165,10 @@ def einwendungsFristEnde (k : Kalender) (antragBisEnde : Bool) (zustellung : Dat
 def fruehesterLoeschtag (basis : Tag) : Tag := rohEnde (.monate 1) (Datum.ofTag basis) + 1
 
 /-- § 87 Abs 8: Wer bekommt auf Verlangen eine Abschrift? Bei einem mündlichen Anbringen die Partei, bei Einvernahme die
-    vernommene Person.
+    vernommene Person. Für andere sagt der Absatz nichts (`none`).
     @key 10003940/p87/abs8 -/
-def abschriftBerechtigt (ausAnbringen partei vernommen verlangt : Bool) : Bool :=
-  verlangt && (if ausAnbringen then partei else vernommen)
+def abschriftBerechtigt (ausAnbringen partei vernommen verlangt : Bool) : Option Bool :=
+  if verlangt && (if ausAnbringen then partei else vernommen) then some true else none
 
 /-- **Befund:** Zwei Wochen ab Zustellung, Ende auf dem nächsten Werktag; ohne Antrag keine Frist. Ab dem Fristende
     14 Tage nach dem 4. Dezember 2026 (18. Dezember) darf frühestens am 19. Jänner 2027 gelöscht werden. -/
@@ -183,9 +183,9 @@ theorem bao_einwendungen_frist :
 theorem bao_abschrift_beispiele :
     aufnahmeZulaessig true = some false ∧ aufnahmeZulaessig false = some true ∧
     uebertragungDarfUnterbleiben false = true ∧ uebertragungDarfUnterbleiben true = false ∧
-    abschriftBerechtigt true true false true = true ∧ abschriftBerechtigt true false true true = false ∧
-    abschriftBerechtigt false false true true = true ∧ abschriftBerechtigt false true false true = false ∧
-    abschriftBerechtigt true true true false = false := by
+    abschriftBerechtigt true true false true = some true ∧ abschriftBerechtigt true false true true = none ∧
+    abschriftBerechtigt false false true true = some true ∧ abschriftBerechtigt false true false true = none ∧
+    abschriftBerechtigt true true true false = none := by
   decide
 
 /-! ## Beweiskraft und Aktenvermerk (§§ 88, 89) -/
@@ -201,10 +201,11 @@ theorem bao_beweis_ohne_einwendungen :
   decide
 
 /-- § 89 Abs 1: Ist ein Aktenvermerk zu machen? Für telefonische Mitteilungen, mündliche Anordnungen ohne Ausfertigung und
-    Internes, wenn nichts anderes bestimmt ist, kein Anlass für eine Niederschrift besteht und es erforderlich ist.
+    Internes, wenn nichts anderes bestimmt ist, kein Anlass für eine Niederschrift besteht und es erforderlich ist. Außerhalb
+    dieser Voraussetzungen verpflichtet der Absatz nicht; ob ein Vermerk dennoch zu machen ist, bleibt `offen`.
     @key 10003940/p89/abs1 -/
 def aktenvermerkPflicht (genannterGegenstand andersBestimmt niederschriftAnlass : Bool) (erforderlich : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool (genannterGegenstand && !andersBestimmt && !niederschriftAnlass)) erforderlich
+  if genannterGegenstand && !andersBestimmt && !niederschriftAnlass && erforderlich == .ja then .ja else .offen
 
 /-- § 89 Abs 2: Ist der Vermerk bestätigt? Datum und Unterschrift; die Unterschrift kann entfallen, wenn das Organ sonst
     feststellbar ist.
@@ -214,9 +215,9 @@ def vermerkBestaetigt (datum unterschrift organSonstFeststellbar : Bool) : Bool 
   datum && (unterschrift || organSonstFeststellbar)
 
 theorem bao_aktenvermerk_beispiele :
-    aktenvermerkPflicht true false false .ja = .ja ∧ aktenvermerkPflicht false false false .ja = .nein ∧
-    aktenvermerkPflicht true true false .ja = .nein ∧ aktenvermerkPflicht true false true .ja = .nein ∧
-    aktenvermerkPflicht true false false .offen = .offen ∧ vermerkBestaetigt true true false = true ∧
+    aktenvermerkPflicht true false false .ja = .ja ∧ aktenvermerkPflicht false false false .ja = .offen ∧
+    aktenvermerkPflicht true true false .ja = .offen ∧ aktenvermerkPflicht true false true .ja = .offen ∧
+    aktenvermerkPflicht true false false .offen = .offen ∧ aktenvermerkPflicht true false false .nein = .offen ∧ vermerkBestaetigt true true false = true ∧
     vermerkBestaetigt true false true = true ∧ vermerkBestaetigt true false false = false ∧
     vermerkBestaetigt false true true = false := by
   decide
@@ -286,11 +287,17 @@ theorem bao_vorlesen_beispiele :
     vorlesePflicht false true false true = false := by
   decide
 
-/-- Wann die Abfrage durch Vertreter geregelt ist. -/
+/-- Die Fassungen der §§ 90a und 90b. -/
 inductive Fassung90a where
+  /-- Vor dem 1. Jänner 2020: Die heutigen Regeln galten noch nicht; die älteren sind nicht modelliert. -/
+  | vor2020
   | bis2026
   | ab2027
   deriving DecidableEq, Repr
+
+/-- § 323 Abs 65 BAO: §§ 90a und 90b gelten ab dem 1. Jänner 2020, die neue Fassung des § 90a ab 2027. -/
+def fassung90a (tag : Datum) : Fassung90a :=
+  if Datum.lt tag ⟨2020, 1, 1⟩ then .vor2020 else if Datum.lt tag ⟨2027, 1, 1⟩ then .bis2026 else .ab2027
 
 /-- § 90a Abs 1: Kann die Behörde die Abfrage über FinanzOnline bzw. Datenübertragung ermöglichen? Bis 2026 nur, soweit durch
     Verordnung zugelassen. Die Behörde „kann“: kein Anspruch (`offen`).
@@ -300,30 +307,40 @@ def abfrageMoeglich (f : Fassung90a) (durchVerordnungZugelassen : Bool) : Wertun
   if f == .bis2026 && !durchVerordnungZugelassen then .nein else .offen
 
 /-- § 90a Abs 2 Satz 2: Ist dem Vertreter die Abfrage zu verwehren? Fehlende Vertretungsbefugnis oder Zweifel daran; ab 2027
-    auch fehlende berufsrechtliche Befugnis zur elektronischen Akteneinsicht.
+    auch fehlende berufsrechtliche Befugnis zur elektronischen Akteneinsicht. Vor 2020 `none`.
     @key 10003940/p90a/abs2/satz2 -/
-def abfrageVerwehren (f : Fassung90a) (befugnisFehlt zweifel berufsrechtlichUnbefugt : Bool) : Bool :=
-  befugnisFehlt || zweifel || (f == .ab2027 && berufsrechtlichUnbefugt)
+def abfrageVerwehren (f : Fassung90a) (befugnisFehlt zweifel berufsrechtlichUnbefugt : Bool) : Option Bool :=
+  match f with
+  | .vor2020 => none
+  | _ => some (befugnisFehlt || zweifel || (f == .ab2027 && berufsrechtlichUnbefugt))
 
 /-- § 90a Abs 2 Satz 1: Ist die Partei über eine dem Vertreter eingeräumte Abfrage zu verständigen? Ja, trotz einer
-    Zustellungsbevollmächtigung.
+    Zustellungsbevollmächtigung. Vor 2020 `none`.
     @key 10003940/p90a/abs2/satz1 -/
-def parteiZuVerstaendigen (abfrageEingeraeumt _zustellungsbevollmaechtigter : Bool) : Bool := abfrageEingeraeumt
+def parteiZuVerstaendigen (f : Fassung90a) (abfrageEingeraeumt _zustellungsbevollmaechtigter : Bool) : Option Bool :=
+  match f with
+  | .vor2020 => none
+  | _ => some abfrageEingeraeumt
 
-/-- § 90b: Für Landes- und Gemeindeabgaben kann die Einsicht auch automationsunterstützt gestattet werden; ein Anspruch
-    folgt daraus nicht.
+/-- § 90b: Für Landes- und Gemeindeabgaben kann die Einsicht nach Maßgabe der technischen Möglichkeiten auch
+    automationsunterstützt gestattet werden. Ein Anspruch folgt daraus nicht (`offen`); ohne technische Möglichkeit nein. Für
+    Bundesabgaben und vor 2020 sagt § 90b nichts (`offen`).
     @key 10003940/p90b/t1 -/
-def elektronischeEinsichtLaender (landesOderGemeindeabgabe : Bool) : Wertung :=
-  if landesOderGemeindeabgabe then .offen else .nein
+def elektronischeEinsichtLaender (f : Fassung90a) (landesOderGemeindeabgabe technischMoeglich : Bool) : Wertung :=
+  if f != .vor2020 && landesOderGemeindeabgabe && !technischMoeglich then .nein else .offen
 
 theorem bao_abfrage_vertreter :
+    fassung90a ⟨2019, 12, 31⟩ = .vor2020 ∧ fassung90a ⟨2020, 1, 1⟩ = .bis2026 ∧ fassung90a ⟨2026, 12, 31⟩ = .bis2026 ∧ fassung90a ⟨2027, 1, 1⟩ = .ab2027 ∧
     abfrageMoeglich .bis2026 false = .nein ∧ abfrageMoeglich .bis2026 true = .offen ∧
-    abfrageMoeglich .ab2027 false = .offen ∧
-    abfrageVerwehren .bis2026 false false true = false ∧ abfrageVerwehren .ab2027 false false true = true ∧
-    abfrageVerwehren .bis2026 true false false = true ∧ abfrageVerwehren .bis2026 false true false = true ∧
-    abfrageVerwehren .ab2027 false false false = false ∧ parteiZuVerstaendigen true true = true ∧
-    parteiZuVerstaendigen true false = true ∧ parteiZuVerstaendigen false true = false ∧
-    elektronischeEinsichtLaender true = .offen ∧ elektronischeEinsichtLaender false = .nein := by
+    abfrageMoeglich .ab2027 false = .offen ∧ abfrageMoeglich .vor2020 false = .offen ∧
+    abfrageVerwehren .bis2026 false false true = some false ∧ abfrageVerwehren .ab2027 false false true = some true ∧
+    abfrageVerwehren .bis2026 true false false = some true ∧ abfrageVerwehren .bis2026 false true false = some true ∧
+    abfrageVerwehren .ab2027 false false false = some false ∧ abfrageVerwehren .vor2020 true true true = none ∧
+    parteiZuVerstaendigen .bis2026 true true = some true ∧ parteiZuVerstaendigen .bis2026 true false = some true ∧
+    parteiZuVerstaendigen .ab2027 false true = some false ∧ parteiZuVerstaendigen .vor2020 true false = none ∧
+    elektronischeEinsichtLaender .bis2026 true true = .offen ∧ elektronischeEinsichtLaender .bis2026 true false = .nein ∧
+    elektronischeEinsichtLaender .ab2027 true false = .nein ∧ elektronischeEinsichtLaender .bis2026 false false = .offen ∧
+    elektronischeEinsichtLaender .vor2020 true false = .offen := by
   decide
 
 end AustrianLawLean.BAO.Niederschrift87

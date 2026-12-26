@@ -1,5 +1,5 @@
 import AustrianLawLean.AVG.Fristen
-import AustrianLawLean.FinStrG.Zeugen
+import AustrianLawLean.BAO.Fristen
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -29,12 +29,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt über die RIS-API (Vwgh, Norm `BAO §93 Abs2`, `BAO §93 Abs4`, `BAO §96`) am 26. Dezember 2026; bei §93 Abs 4 wurden
-zehn der 16 Treffer gelesen, sonst jeweils die ersten zehn. Zu §§ 91, 92, 94, 95 und 93a wurde nichts eigens abgefragt
-(die Abfrage zu `BAO §92` lieferte keine Treffer im Zwischenspeicher).
+zehn der 16 Treffer gelesen, sonst jeweils die ersten zehn. Zu §§ 91, 94, 95 und 93a wurde nichts eigens abgefragt. Zu
+`BAO §92` gibt es 317 Treffer (VwGH); von den ersten zwanzig wurde die Liste gesehen, darunter Ra 2023/15/0040 (L02, unten zitiert;
+L03 und L04 nicht gelesen) und Ra 2024/15/0078 (L04, siehe `BAO.Ermittlung113`), die übrigen Rechtssätze nicht.
 
 * VwGH Ra 2023/15/0040 (ECLI:AT:VWGH:2024:RA2023150040.L02): »Die Mindestanforderungen an einen Bescheid bestehen darin, dass eine an eine bestimmte Person gerichtete Erledigung die Bezeichnung der Behörde, den Spruch und die Unterschrift bzw. Beglaubigung enthält«.
 * VwGH 2004/17/0179 (ECLI:AT:VWGH:2005:2004170179.X02): Zur burgenländischen Abgabenordnung: »ist die Rechtsmittelbelehrung kein essentielles Bescheidmerkmal, dessen Fehlen das Zustandekommen eines Bescheides im Rechtssinn hindern würde«.
-* VwGH 97/17/0401 (ECLI:AT:VWGH:1998:1997170401.X02): »Allerdings wurde mangels einer Rechtsmittelbelehrung die Rechtsmittelfrist nicht in Lauf gesetzt.«
+* VwGH 97/17/0401 (ECLI:AT:VWGH:1998:1997170401.X02), zur steiermärkischen Landesabgabenordnung: »Allerdings wurde mangels einer Rechtsmittelbelehrung die Rechtsmittelfrist nicht in Lauf gesetzt.«
 * VwGH 91/13/0132 (ECLI:AT:VWGH:1991:1991130132.X02): »Damit ist auch nach Ablauf der gesetzlichen Rechtsmittelfrist die Einbringung eines Rechtsmittels an die Berufungsbehörde zulässig.«
 * VwGH 1663/65 (ECLI:AT:VWGH:1966:1965001663.X01): »Das Fehlen einer Rechtsmittelbelehrung ist für den Bescheidcharakter einer Erledigung unerheblich.«
 * VwGH 2210/79 (ECLI:AT:VWGH:1980:1979002210.X01): »Enthält der Bescheid zu Unrecht eine positive Rechtsmittelbelehrung, so wird dadurch keine (im Gesetz nicht vorgesehene) Berechtigung zur Erhebung eines Rechtsmittels geschaffen«.
@@ -44,21 +45,26 @@ zehn der 16 Treffer gelesen, sonst jeweils die ersten zehn. Zu §§ 91, 92, 94, 
 
 ## Befunde
 
-* **Fehlt die Rechtsmittelbelehrung, bleibt es ein Bescheid, aber die Rechtsmittelfrist beginnt nicht zu laufen (`bao_rmb_fehlt_frist`, `bao_bescheid_ohne_belehrung`).**
-* **Nennt der Bescheid eine falsche Frist, zählt immer die längere (`bao_laengere_frist_zaehlt`).**
+* **Befund:** Fehlt die Rechtsmittelbelehrung, bleibt es ein Bescheid, aber die Rechtsmittelfrist beginnt nicht zu laufen (`bao_rmb_fehlt_frist`, `bao_bescheid_ohne_belehrung`).
+* **Befund:** Nennt der Bescheid eine längere Frist als das Gesetz, zählt die längere; eine kürzere schadet nicht (`bao_laengere_frist_zaehlt`).
 
 ## Annahmen und Lesarten
 
 * Was fehlen darf, ohne dass es ein Bescheid ist, ergibt sich aus der Rechtsprechung: Behörde, Spruch, Adressat und Unterschrift
   oder Beglaubigung (soweit nicht entbehrlich). Ob das Wort ‚Bescheid‘ fehlen darf, ist nicht modelliert.
 * Ob jemand ‚durch begründete Hindernisse‘ abgehalten ist, ist eine Wertung.
-* Die gesetzliche und die angegebene Frist gehen als Tag ihres Endes ein. Ob eine dieser Fristen 2020 durch § 323c BAO
+* Ein Ausdruck eines amtssignierten Dokuments braucht nach unserer Lesart trotzdem Behörde und Datum, weil § 96 Abs 1 beides für alle
+  schriftlichen Ausfertigungen verlangt. Die Gegenlesart versteht ‚brauchen keine weiteren Voraussetzungen erfüllen‘ (Abs 2) so, dass
+  auch das entfällt.
+* Die gesetzliche und die angegebene Frist gehen als Tag ihres Endes ein, schon nach § 108 Abs 3 verschoben und mit einer
+  Verlängerung nach § 245 Abs 3 BAO. Ob eine dieser Fristen 2020 durch § 323c BAO
   unterbrochen war, rechnet dieses Modul nicht; der Tag ist Eingabe.
 
 ## Nicht modelliert
 
 @nicht-modelliert p91/abs1/satz1: Befugnis, Personen vorzuladen, deren Erscheinen nötig ist (Ermessen, keine Folge)
 @nicht-modelliert p91/abs1/satz2: Angebot der Übertragung nach § 48j statt des Erscheinens (Ermessen)
+@nicht-modelliert p91/abs3/satz2: Zwangsstrafe wegen Ausbleibens, gerechnet in `FinStrG.Zeugen.zwangsstrafe` (Sätze in `BAO.Strafen111`)
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -129,16 +135,6 @@ theorem bao_vorladung_beispiele :
     abgesondertAnfechtbar .zwangsstrafenAndrohung = some false ∧ abgesondertAnfechtbar .sonstiges = none := by
   decide
 
-/-- § 91 Abs 3: Zwangsstrafe wegen Ausbleibens, gerechnet in `FinStrG.Zeugen.zwangsstrafe`: nur bei Verpflichtung, Androhung in
-    der Vorladung und Zustellung zu eigenen Handen. Eine Androhung ohne Betrag und ein höherer als der angedrohte Betrag bleiben
-    offen (VwGH 90/09/0181).
-    @key 10003940/p91/abs3/satz2 -/
-theorem bao_zwangsstrafe_ausbleiben :
-    let z := AustrianLawLean.FinStrG.Zeugen.zwangsstrafe
-    z .nein (.mitBetrag 500) true 500 = .ja ∧ z .ja (.mitBetrag 500) true 500 = .nein ∧ z .nein .keine true 500 = .nein ∧
-    z .nein (.mitBetrag 500) false 500 = .nein ∧ z .nein .ohneBetrag true 500 = .offen := by
-  decide
-
 /-! ## Wann ein Bescheid zu ergehen hat (§ 92) -/
 
 /-- § 92 Abs 1: Ist die Erledigung als Bescheid zu erlassen? Ja, wenn sie für einzelne Personen Rechte oder Pflichten gestaltet,
@@ -176,9 +172,10 @@ structure Belehrung where
   keineAufschiebendeWirkung : Bool
   deriving DecidableEq, Repr
 
-/-- Die Belehrung ist vollständig. -/
-def Belehrung.vollstaendig (b : Belehrung) : Bool :=
-  b.zulaessigkeit && b.frist && b.behoerde && b.begruendungspflicht && b.keineAufschiebendeWirkung
+/-- Die Belehrung ist vollständig. Ist kein Rechtsmittel zulässig (`rechtsmittelZulaessig = false`), ist nur die Angabe zur
+    Zulässigkeit zu machen; Frist, Behörde und die Hinweise gibt es dann nicht. -/
+def Belehrung.vollstaendig (rechtsmittelZulaessig : Bool) (b : Belehrung) : Bool :=
+  b.zulaessigkeit && (!rechtsmittelZulaessig || (b.frist && b.behoerde && b.begruendungspflicht && b.keineAufschiebendeWirkung))
 
 /-- Inhalt eines schriftlichen Bescheids. -/
 structure Bescheid where
@@ -199,17 +196,18 @@ def begruendungNoetig (aufAnbringen vollStattgegeben vonAmtsWegen : Bool) : Bool
   (aufAnbringen && !vollStattgegeben) || vonAmtsWegen
 
 /-- § 93 Abs 2 und 3: Hat der Bescheid alles, was er enthalten muss? Bezeichnung, Spruch mit Adressat, nötigenfalls Begründung
-    und die vollständige Rechtsmittelbelehrung.
+    und die vollständige Rechtsmittelbelehrung (`rechtsmittelZulaessig`: ob gegen den Bescheid ein Rechtsmittel zulässig ist).
     @key 10003940/p93/abs2
     @key 10003940/p93/abs3/satz1
     @key 10003940/p93/abs3/litb -/
-def inhaltVollstaendig (begruendungErforderlich : Bool) (b : Bescheid) : Bool :=
+def inhaltVollstaendig (begruendungErforderlich rechtsmittelZulaessig : Bool) (b : Bescheid) : Bool :=
   b.bezeichnetAlsBescheid && b.spruch && b.adressatGenannt && (!begruendungErforderlich || b.begruendung) &&
-    (match b.belehrung with | some r => r.vollstaendig | none => false)
+    (match b.belehrung with | some r => r.vollstaendig rechtsmittelZulaessig | none => false)
 
 /-- Mindestanforderungen, ohne die kein Bescheid vorliegt (VwGH Ra 2023/15/0040): Behörde, Spruch, Adressat, Unterschrift oder
-    Beglaubigung. Die Rechtsmittelbelehrung gehört nicht dazu (VwGH 1663/65). -/
-def istBescheid (b : Bescheid) : Bool := b.behoerde && b.spruch && b.adressatGenannt && b.unterfertigt
+    Beglaubigung. Die Rechtsmittelbelehrung gehört nicht dazu (VwGH 1663/65). `true` heißt nicht, dass ein Bescheid vorliegt: Dazu
+    gehören auch die Bekanntgabe (§ 97) und ein Spruch, der Rechte oder Pflichten regelt. -/
+def mindestanforderungenErfuellt (b : Bescheid) : Bool := b.behoerde && b.spruch && b.adressatGenannt && b.unterfertigt
 
 /-- Ein fehlerfreier Bescheid. -/
 def musterBescheid : Bescheid := ⟨true, true, true, true, true, true, some ⟨true, true, true, true, true⟩⟩
@@ -219,23 +217,26 @@ theorem bao_bescheidinhalt_beispiele :
     formvorschriftenGelten false false = false ∧
     begruendungNoetig true false false = true ∧ begruendungNoetig true true false = false ∧
     begruendungNoetig false false true = true ∧ begruendungNoetig false false false = false ∧
-    inhaltVollstaendig true musterBescheid = true ∧
-    inhaltVollstaendig true { musterBescheid with begruendung := false } = false ∧
-    inhaltVollstaendig false { musterBescheid with begruendung := false } = true ∧
-    inhaltVollstaendig false { musterBescheid with bezeichnetAlsBescheid := false } = false ∧
-    inhaltVollstaendig false { musterBescheid with spruch := false } = false ∧
-    inhaltVollstaendig false { musterBescheid with adressatGenannt := false } = false ∧
-    inhaltVollstaendig false { musterBescheid with belehrung := none } = false ∧
-    inhaltVollstaendig false { musterBescheid with belehrung := some ⟨true, true, false, true, true⟩ } = false ∧
-    istBescheid musterBescheid = true ∧ istBescheid { musterBescheid with behoerde := false } = false ∧
-    istBescheid { musterBescheid with spruch := false } = false ∧
-    istBescheid { musterBescheid with adressatGenannt := false } = false ∧
-    istBescheid { musterBescheid with unterfertigt := false } = false := by
+    inhaltVollstaendig true true musterBescheid = true ∧
+    inhaltVollstaendig true true { musterBescheid with begruendung := false } = false ∧
+    inhaltVollstaendig false true { musterBescheid with begruendung := false } = true ∧
+    inhaltVollstaendig false true { musterBescheid with bezeichnetAlsBescheid := false } = false ∧
+    inhaltVollstaendig false true { musterBescheid with spruch := false } = false ∧
+    inhaltVollstaendig false true { musterBescheid with adressatGenannt := false } = false ∧
+    inhaltVollstaendig false true { musterBescheid with belehrung := none } = false ∧
+    inhaltVollstaendig false true { musterBescheid with belehrung := some ⟨true, true, false, true, true⟩ } = false ∧
+    inhaltVollstaendig false false { musterBescheid with belehrung := some ⟨true, false, false, false, false⟩ } = true ∧
+    inhaltVollstaendig false false { musterBescheid with belehrung := some ⟨false, true, true, true, true⟩ } = false ∧
+    inhaltVollstaendig false false { musterBescheid with belehrung := none } = false ∧
+    mindestanforderungenErfuellt musterBescheid = true ∧ mindestanforderungenErfuellt { musterBescheid with behoerde := false } = false ∧
+    mindestanforderungenErfuellt { musterBescheid with spruch := false } = false ∧
+    mindestanforderungenErfuellt { musterBescheid with adressatGenannt := false } = false ∧
+    mindestanforderungenErfuellt { musterBescheid with unterfertigt := false } = false := by
   decide
 
 /-- **Befund (VwGH 1663/65):** Ohne Rechtsmittelbelehrung bleibt es ein Bescheid, nur der Inhalt ist unvollständig. -/
-theorem bao_bescheid_ohne_belehrung (b : Bescheid) (h : istBescheid b = true) :
-    istBescheid { b with belehrung := none } = true ∧ inhaltVollstaendig false { b with belehrung := none } = false := by
+theorem bao_bescheid_ohne_belehrung (b : Bescheid) (h : mindestanforderungenErfuellt b = true) (z : Bool) :
+    mindestanforderungenErfuellt { b with belehrung := none } = true ∧ inhaltVollstaendig false z { b with belehrung := none } = false := by
   refine ⟨h, ?_⟩
   simp [inhaltVollstaendig]
 
@@ -263,22 +264,30 @@ theorem bao_rmb_fehlt_frist :
   decide
 
 /-- § 93 Abs 5: Rechtzeitig ist das Rechtsmittel innerhalb der gesetzlichen oder der angegebenen längeren Frist.
+    `gesetzEnde` und `angegebenesEnde` sind letzte Tage, schon nach § 108 Abs 3 verschoben und mit einer Verlängerung nach § 245
+    Abs 3; `e` nennt Postaufgabe und Einlangen, der Postenlauf zählt nicht (§ 108 Abs 4).
     @key 10003940/p93/abs5 -/
-def rechtzeitigBeiFalscherFrist (gesetzEnde angegebenesEnde eingebracht : Tag) : Bool :=
-  decide (eingebracht ≤ Nat.max gesetzEnde angegebenesEnde)
+def rechtzeitigBeiFalscherFrist (gesetzEnde angegebenesEnde : Tag) (e : AustrianLawLean.BAO.Fristen.Einbringung) :
+    AustrianLawLean.BAO.Fristen.Rechtzeitig :=
+  AustrianLawLean.BAO.Fristen.rechtzeitig (Nat.max gesetzEnde angegebenesEnde) e false
 
-/-- **Befund (§ 93 Abs 5):** Was in der gesetzlichen oder in der angegebenen Frist liegt, ist rechtzeitig. -/
-theorem bao_laengere_frist_zaehlt (g a t : Tag) (h : t ≤ g ∨ t ≤ a) : rechtzeitigBeiFalscherFrist g a t = true := by
-  refine decide_eq_true ?_
-  rcases h with h | h
-  · exact Nat.le_trans h (Nat.le_max_left _ _)
-  · exact Nat.le_trans h (Nat.le_max_right _ _)
+/-- **Befund (§ 93 Abs 5):** Was innerhalb der gesetzlichen oder der angegebenen Frist zur Post gegeben wird und einlangt, ist
+    rechtzeitig. -/
+theorem bao_laengere_frist_zaehlt (g a u t : Tag) (h : u ≤ g ∨ u ≤ a) :
+    rechtzeitigBeiFalscherFrist g a ⟨u, some t⟩ = .rechtzeitig := by
+  have : u ≤ Nat.max g a := by
+    rcases h with h | h
+    · exact Nat.le_trans h (Nat.le_max_left _ _)
+    · exact Nat.le_trans h (Nat.le_max_right _ _)
+  simp [rechtzeitigBeiFalscherFrist, AustrianLawLean.BAO.Fristen.rechtzeitig, this]
 
 theorem bao_frist_beispiele :
-    rechtzeitigBeiFalscherFrist (tagNr 2026 12 18) (tagNr 2026 12 11) (tagNr 2026 12 18) = true ∧
-    rechtzeitigBeiFalscherFrist (tagNr 2026 12 18) (tagNr 2026 12 11) (tagNr 2026 12 19) = false ∧
-    rechtzeitigBeiFalscherFrist (tagNr 2026 12 18) (tagNr 2026 12 30) (tagNr 2026 12 30) = true ∧
-    rechtzeitigBeiFalscherFrist (tagNr 2026 12 18) (tagNr 2026 12 30) (tagNr 2026 12 31) = false := by
+    let am : Tag → AustrianLawLean.BAO.Fristen.Einbringung := fun t => ⟨t, some (t + 3)⟩
+    rechtzeitigBeiFalscherFrist (tagNr 2026 12 18) (tagNr 2026 12 11) (am (tagNr 2026 12 18)) = .rechtzeitig ∧
+    rechtzeitigBeiFalscherFrist (tagNr 2026 12 18) (tagNr 2026 12 11) (am (tagNr 2026 12 19)) = .verspaetet ∧
+    rechtzeitigBeiFalscherFrist (tagNr 2026 12 18) (tagNr 2026 12 30) (am (tagNr 2026 12 30)) = .rechtzeitig ∧
+    rechtzeitigBeiFalscherFrist (tagNr 2026 12 18) (tagNr 2026 12 30) (am (tagNr 2026 12 31)) = .verspaetet ∧
+    rechtzeitigBeiFalscherFrist (tagNr 2026 12 18) (tagNr 2026 12 30) ⟨tagNr 2026 12 18, none⟩ = .nichtEingelangt := by
   decide
 
 /-- Bei welcher Behörde eingebracht wurde. -/
@@ -368,18 +377,21 @@ inductive Form where
 
 /-- §§ 92 Abs 2, 94, 95: Ist diese Form zulässig? Bescheide mündlich nur, wenn gestattet; Verfahrensverfügungen schriftlich
     oder mündlich; sonstige Erledigungen mündlich, solange die Partei nichts Schriftliches verlangt. Ein Telefonat ist kein
-    Formalakt (VwGH Ra 2025/15/0002).
+    Formalakt (VwGH Ra 2025/15/0002); ob eine sonstige Erledigung telefonisch ergehen darf, bleibt offen.
     @key 10003940/p94/t1
     @key 10003940/p95/t1/satz1 -/
-def formZulaessig (a : Art) (f : Form) (muendlichGestattet parteiVerlangtSchrift : Bool) : Bool :=
+def formZulaessig (a : Art) (f : Form) (muendlichGestattet parteiVerlangtSchrift : Bool) : Wertung :=
   match f with
-  | .schriftlich => true
-  | .telefonisch => false
+  | .schriftlich => .ja
+  | .telefonisch =>
+    match a with
+    | .bescheid | .verfahrensverfuegung => .nein
+    | .sonstige => .offen
   | .muendlich =>
     match a with
-    | .bescheid => !schriftformNoetig muendlichGestattet
-    | .verfahrensverfuegung => true
-    | .sonstige => !parteiVerlangtSchrift
+    | .bescheid => Wertung.ofBool (!schriftformNoetig muendlichGestattet)
+    | .verfahrensverfuegung => .ja
+    | .sonstige => Wertung.ofBool (!parteiVerlangtSchrift)
 
 /-- § 95 Satz 2: Ist der Inhalt einer mündlichen Erledigung im Aktenvermerk festzuhalten? Außer beim Zollamt im Reiseverkehr und
     kleinen Grenzverkehr.
@@ -387,10 +399,11 @@ def formZulaessig (a : Art) (f : Form) (muendlichGestattet parteiVerlangtSchrift
 def inhaltInAktenvermerk (zollReiseverkehr : Bool) : Bool := !zollReiseverkehr
 
 theorem bao_form_beispiele :
-    formZulaessig .bescheid .muendlich false false = false ∧ formZulaessig .bescheid .muendlich true false = true ∧
-    formZulaessig .bescheid .schriftlich false false = true ∧ formZulaessig .verfahrensverfuegung .muendlich false true = true ∧
-    formZulaessig .sonstige .muendlich false false = true ∧ formZulaessig .sonstige .muendlich false true = false ∧
-    formZulaessig .verfahrensverfuegung .telefonisch true false = false ∧
+    formZulaessig .bescheid .muendlich false false = .nein ∧ formZulaessig .bescheid .muendlich true false = .ja ∧
+    formZulaessig .bescheid .schriftlich false false = .ja ∧ formZulaessig .verfahrensverfuegung .muendlich false true = .ja ∧
+    formZulaessig .sonstige .muendlich false false = .ja ∧ formZulaessig .sonstige .muendlich false true = .nein ∧
+    formZulaessig .verfahrensverfuegung .telefonisch true false = .nein ∧
+    formZulaessig .sonstige .telefonisch false false = .offen ∧
     inhaltInAktenvermerk false = true ∧ inhaltInAktenvermerk true = false := by
   decide
 
@@ -411,14 +424,14 @@ structure Ausfertigung where
   deriving DecidableEq, Repr
 
 /-- § 96 Abs 1 und 2: Ist die Ausfertigung ordnungsgemäß? Behörde, Datum und Unterschrift (oder Beglaubigung, wo erlaubt);
-    automatisierte Ausfertigungen brauchen keine Unterschrift; amtssignierte Ausdrucke brauchen nichts Weiteres.
+    automatisierte Ausfertigungen und amtssignierte Ausdrucke brauchen keine Unterschrift. Lesart: Behörde und Datum braucht auch der
+    Ausdruck (siehe ‚Annahmen und Lesarten‘).
     @key 10003940/p96/abs1/satz1
     @key 10003940/p96/abs1/satz2
     @key 10003940/p96/abs2/satz2 -/
 def ausfertigungOrdnungsgemaess (a : Ausfertigung) : Bool :=
-  a.ausdruckAmtssigniert ||
-    (a.behoerde && a.datum &&
-      (a.automatisiert || a.unterschrift || (a.beglaubigung && !a.eigenhaendigAngeordnet)))
+  a.behoerde && a.datum &&
+    (a.ausdruckAmtssigniert || a.automatisiert || a.unterschrift || (a.beglaubigung && !a.eigenhaendigAngeordnet))
 
 /-- § 96 Abs 2 Satz 1: Gilt die Erledigung als vom Leiter genehmigt? Automatisiert erstellt, ohne Unterschrift und
     Beglaubigung.
@@ -436,7 +449,9 @@ theorem bao_ausfertigung_beispiele :
     ausfertigungOrdnungsgemaess { musterAusfertigung with unterschrift := false } = false ∧
     ausfertigungOrdnungsgemaess { musterAusfertigung with unterschrift := false, beglaubigung := true } = true ∧
     ausfertigungOrdnungsgemaess { musterAusfertigung with unterschrift := false, beglaubigung := true, eigenhaendigAngeordnet := true } = false ∧
-    ausfertigungOrdnungsgemaess { musterAusfertigung with behoerde := false, ausdruckAmtssigniert := true } = true ∧
+    ausfertigungOrdnungsgemaess { musterAusfertigung with behoerde := false, ausdruckAmtssigniert := true } = false ∧
+    ausfertigungOrdnungsgemaess { musterAusfertigung with datum := false, ausdruckAmtssigniert := true } = false ∧
+    ausfertigungOrdnungsgemaess { musterAusfertigung with unterschrift := false, ausdruckAmtssigniert := true } = true ∧
     vomLeiterGenehmigt musterAusfertigung = none ∧
     vomLeiterGenehmigt { musterAusfertigung with automatisiert := true, unterschrift := false } = some true ∧
     vomLeiterGenehmigt { musterAusfertigung with automatisiert := true, beglaubigung := true, unterschrift := false } = none := by

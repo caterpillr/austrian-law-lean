@@ -8,7 +8,7 @@ import AustrianLawLean.BAO.Anbringenweg
 Fassung: RIS, geltende Fassung am 26. Dezember 2026 und Fassung ab 1. Jänner 2027, CC BY 4.0, Bundesabgabenordnung
 (Gesetzesnummer `10003940`): § 83a (`NOR40274627`), § 84 (`NOR40115711`), § 85 (`NOR40104644`, bis 31. 12. 2026;
 `NOR40274628`, ab 2027), § 85a (`NOR40145145`, bis 31. 12. 2026), § 86 (`NOR12043859`, bis 31. 12. 2026; `NOR40274629`,
-ab 2027), § 86b (`NOR40104645`, bis 31. 12. 2026; `NOR40274631`, ab 2027).
+ab 2027), § 86a (`NOR40254846`, bis 31. 12. 2026), § 86b (`NOR40104645`, bis 31. 12. 2026; `NOR40274631`, ab 2027).
 
 Zitate:
 * **§ 83a Abs 1 BAO:** „Eine Person im Sinn des § 83 Abs. 1 Z 1, die außer Einkünften aus nichtselbständiger Arbeit keine Einkünfte erzielt, die gemäß § 41 Abs. 1 EStG 1988 zu veranlagen sind, kann sich unentgeltlich von einer volljährigen und voll handlungsfähigen Person für sämtliche Handlungen im Verfahren FinanzOnline vertreten lassen. Eine solche Person darf höchstens vier Personen vertreten. Das Setzen von Vertretungshandlungen ist ausschließlich bei Verwendung des E-ID möglich.“
@@ -20,7 +20,8 @@ Zitate:
 * **§ 85 Abs 4 und 5 BAO** (bis 31. 12. 2026): „Wird ein Anbringen (Abs. 1 oder 3) nicht vom Abgabepflichtigen selbst vorgebracht, ohne daß sich der Einschreiter durch eine schriftliche Vollmacht ausweisen kann und ohne daß § 83 Abs. 4 Anwendung findet, gelten für die nachträgliche Beibringung der Vollmacht die Bestimmungen des Abs. 2 sinngemäß.“ „Der Einschreiter hat auf Verlangen der Abgabenbehörde eine beglaubigte Übersetzung einem Anbringen (Abs. 1 oder 3) beigelegter Unterlagen beizubringen.“
 * **§ 85a BAO** (bis 31. 12. 2026): „Die Abgabenbehörden sind verpflichtet, über Anbringen (§ 85) der Parteien ohne unnötigen Aufschub zu entscheiden.“
 * **§ 86 BAO** (bis 31. 12. 2026): „Anbringen, die nicht unter § 85 Abs. 1 fallen, können mündlich vorgebracht werden, soweit nicht die Wichtigkeit oder der Umfang des Anbringens Schriftlichkeit erfordert, in welchem Fall § 85 Abs. 3 mit Ausnahme von lit. a und b sinngemäß anzuwenden ist.“
-* **§ 86 Abs 1 BAO** (ab 1. 1. 2027): „Mängel von schriftlichen Anbringen (Formgebrechen, inhaltliche Mängel, fehlende Identifizierung des Einschreiters) berechtigen die Abgabenbehörde nicht zur Zurückweisung; das gilt auch für mündliche Anbringen, über die gemäß § 87 eine Niederschrift aufgenommen worden ist.“ „Die Abgabenbehörde hat dem Einschreiter die Behebung dieser Mängel binnen angemessener Frist aufzutragen. Dabei ist der Einschreiter darauf hinzuweisen, dass nach fruchtlosem Ablauf der Frist das Anbringen als zurückgenommen gilt. Werden die Mängel rechtzeitig behoben, gilt das Anbringen als ursprünglich richtig eingebracht.“
+* **§ 86a Abs 1 Satz 3 und 4 BAO** (bis 31. 12. 2026): „Die für schriftliche Anbringen geltenden Bestimmungen sind auch in diesen Fällen mit der Maßgabe anzuwenden, daß das Fehlen einer Unterschrift keinen Mangel darstellt.“ „Die Abgabenbehörde und das Verwaltungsgericht können jedoch, wenn es die Wichtigkeit des Anbringens zweckmäßig erscheinen läßt, dem Einschreiter die unterschriebene Bestätigung des Anbringens mit dem Hinweis auftragen, daß dieses nach fruchtlosem Ablauf einer gleichzeitig zu bestimmenden angemessenen Frist als zurückgenommen gilt.“
+* **§ 86 Abs 1 BAO** (ab 1. 1. 2027): „Mängel von schriftlichen Anbringen (Formgebrechen, inhaltliche Mängel, fehlende Identifizierung des Einschreiters) berechtigen die Abgabenbehörde nicht zur Zurückweisung; das gilt auch für mündliche Anbringen, über die gemäß § 87 eine Niederschrift aufgenommen worden ist.“ „Inhaltliche Mängel liegen nur dann vor, wenn in einem Anbringen gesetzlich geforderte inhaltliche Angaben fehlen.“ „Die Abgabenbehörde hat dem Einschreiter die Behebung dieser Mängel binnen angemessener Frist aufzutragen. Dabei ist der Einschreiter darauf hinzuweisen, dass nach fruchtlosem Ablauf der Frist das Anbringen als zurückgenommen gilt. Werden die Mängel rechtzeitig behoben, gilt das Anbringen als ursprünglich richtig eingebracht.“
 * **§ 86b BAO** (bis 31. 12. 2026): „Für Landes- und Gemeindeabgaben gilt abweichend von § 86a Folgendes: Anbringen, für die Abgabenvorschriften Schriftlichkeit vorsehen oder gestatten, können in jeder technisch möglichen Form eingebracht werden, mit E-Mail jedoch nur insoweit, als für den elektronischen Verkehr zwischen der Behörde und den Parteien (§ 78) nicht besondere Übermittlungsformen vorgesehen sind. Etwaige technische Voraussetzungen oder organisatorische Beschränkungen des elektronischen Verkehrs zwischen der Behörde und den Parteien sind im Internet bekannt zu machen.“ Ab 2027 weicht er von § 85 ab; neuer Satz: „§ 85 Abs. 1 letzter Satz und Abs. 4 ist nicht anzuwenden.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
@@ -37,6 +38,8 @@ Zu §§ 83a, 84, 86 und 86b wurde nichts eigens abgefragt.
 ## Befunde
 
 * **Wegen eines Mangels wird eine Eingabe nie zurückgewiesen; sie gilt erst als zurückgenommen, wenn die Behörde die Behebung aufgetragen hat, auf diese Folge hingewiesen hat und die angemessene Frist erfolglos abgelaufen ist (`bao_ohne_auftrag_nie_zurueckgenommen`, `bao_behoben_gilt_ursprung`).**
+* **Befund:** Wer bis Ende 2026 über FinanzOnline, Fax oder einen anderen zugelassenen Weg einbringt, dem fehlt ohne Unterschrift nichts; bei wichtigen Anbringen kann die Behörde
+  aber eine unterschriebene Bestätigung verlangen (`bao_mangel_beispiele`, `bao_bestaetigung_beispiele`).
 * **Ab 1. Jänner 2027 zählt auch die fehlende Identifizierung als Mangel, und mündliche Anbringen nimmt die Behörde nur noch in drei Fällen an (`bao_muendlich_fassungen`).**
 
 ## Annahmen und Lesarten
@@ -51,6 +54,8 @@ Zu §§ 83a, 84, 86 und 86b wurde nichts eigens abgefragt.
 
 ## Nicht modelliert
 
+* Ob eine Frist zur Mängelbehebung im Beschwerdeverfahren im Frühjahr 2020 unterbrochen war (§ 323c Abs 1 BAO), ist offen: `stand`
+  rechnet ohne Unterbrechung.
 * § 85a und § 85 Abs 6 („ohne unnötigen Aufschub“) sind eine Wertung; Fristen dafür gibt es hier keine (Säumnisbeschwerde:
   `BAO.Beschwerde`). § 86a ist ab 2027 eine Verordnungsermächtigung.
 
@@ -59,7 +64,7 @@ Zu §§ 83a, 84, 86 und 86b wurde nichts eigens abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 83a, 84, 85, 85a, 86, 86b BAO (Vertretung in FinanzOnline, Ablehnung unbefugter Vertreter, mündliche Anbringen, Mängelbehebung bis 2026 und ab 2027) | `bao_vier_vertretene`, `bao_ohne_auftrag_nie_zurueckgenommen`, `bao_behoben_gilt_ursprung`, `bao_muendlich_fassungen`
+-- Modultabelle: §§ 83a, 84, 85, 85a, 86, 86b BAO (Vertretung in FinanzOnline, Ablehnung unbefugter Vertreter, mündliche Anbringen, Mängelbehebung bis 2026 und ab 2027) | `bao_vier_vertretene`, `bao_ohne_auftrag_nie_zurueckgenommen`, `bao_behoben_gilt_ursprung`, `bao_muendlich_fassungen`, `bao_bestaetigung_beispiele`
 
 namespace AustrianLawLean.BAO.Anbringen83a
 
@@ -130,11 +135,13 @@ def nachweisGenuegt (originalVerlangt inFunktion : Bool) : Nachweis → Bool
   | .vordruck original => inFunktion && (original || !originalVerlangt)
   | .eid => true
 
-/-- § 83a Abs 3: Muss die Behörde die Vertretung ablehnen? Die Voraussetzungen der Abs 1 und 2 sind nicht erfüllt.
+/-- § 83a Abs 3: Muss die Behörde die Vertretung ablehnen? Die Voraussetzungen der Abs 1 und 2 sind nicht erfüllt. Vor Geltung
+    der Bestimmung (`vertretungAb`) gibt es die Regel nicht (`none`).
     @key 10003940/p83a/abs3/satz1
     @key 10003940/p83a/abs3/satz2 -/
-def ablehnung83a (tag : Datum) (v : Vertretung83a) (originalVerlangt inFunktion : Bool) (n : Nachweis) : Bool :=
-  !(vertretungZulaessig tag v && nachweisGenuegt originalVerlangt inFunktion n)
+def ablehnung83a (tag : Datum) (v : Vertretung83a) (originalVerlangt inFunktion : Bool) (n : Nachweis) : Option Bool :=
+  if Datum.lt tag vertretungAb then none
+  else some (!(vertretungZulaessig tag v && nachweisGenuegt originalVerlangt inFunktion n))
 
 /-- Ein Musterfall: Die Tochter vertritt die Mutter, deren vierte Vertretene. -/
 def musterVertretung : Vertretung83a := ⟨true, true, true, true, 4, true⟩
@@ -157,8 +164,10 @@ theorem bao_nachweis_beispiele :
     nachweisGenuegt false true (.vordruck false) = true ∧ nachweisGenuegt true true (.vordruck false) = false ∧
     nachweisGenuegt true true (.vordruck true) = true ∧ nachweisGenuegt false false (.vordruck false) = false ∧
     nachweisGenuegt true false .eid = true ∧
-    ablehnung83a ⟨2026, 12, 26⟩ musterVertretung false true (.vordruck false) = false ∧
-    ablehnung83a ⟨2026, 12, 26⟩ { musterVertretung with anzahlVertretene := 5 } false true .eid = true := by
+    ablehnung83a ⟨2026, 12, 26⟩ musterVertretung false true (.vordruck false) = some false ∧
+    ablehnung83a ⟨2026, 12, 26⟩ { musterVertretung with anzahlVertretene := 5 } false true .eid = some true ∧
+    ablehnung83a ⟨2026, 1, 7⟩ musterVertretung false true .eid = none ∧
+    ablehnung83a ⟨2026, 1, 8⟩ musterVertretung false true .eid = some false := by
   decide
 
 /-! ## Geschäftsmäßige Vertretung ohne Befugnis (§ 84) -/
@@ -217,9 +226,12 @@ def mussEntgegennehmen (f : Fassung) (m : Muendlich) : Wertung :=
 
 /-- § 86 (bis 2026): Anbringen, die nicht unter § 85 Abs 1 fallen, können mündlich vorgebracht werden, soweit nicht
     Wichtigkeit oder Umfang Schriftlichkeit erfordern; dann nur, wenn die Schriftform unzumutbar ist (§ 85 Abs 3 lit c).
+    Ab 2027 regelt § 86 die Mängel; für diese Frage bleibt die Antwort `offen`.
     @key 10003940/p86/t1 -/
-def andereMuendlich (schriftlichkeitErforderlich unzumutbar : Wertung) : Wertung :=
-  Wertung.oder (Wertung.nicht schriftlichkeitErforderlich) unzumutbar
+def andereMuendlich (f : Fassung) (schriftlichkeitErforderlich unzumutbar : Wertung) : Wertung :=
+  match f with
+  | .bis2026 => Wertung.oder (Wertung.nicht schriftlichkeitErforderlich) unzumutbar
+  | .ab2027 => .offen
 
 theorem bao_muendlich_fassungen :
     let m : Muendlich := ⟨false, .nein, .nein, true⟩
@@ -228,8 +240,9 @@ theorem bao_muendlich_fassungen :
     mussEntgegennehmen .bis2026 { m with zweckmaessig := .ja } = .ja ∧
     mussEntgegennehmen .bis2026 { m with unzumutbar := .offen } = .offen ∧
     mussEntgegennehmen .ab2027 { m with vorgesehen := true, inAmtsstunden := false } = .nein ∧
-    andereMuendlich .nein .nein = .ja ∧ andereMuendlich .ja .nein = .nein ∧ andereMuendlich .ja .ja = .ja ∧
-    andereMuendlich .offen .nein = .offen := by
+    andereMuendlich .bis2026 .nein .nein = .ja ∧ andereMuendlich .bis2026 .ja .nein = .nein ∧
+    andereMuendlich .bis2026 .ja .ja = .ja ∧ andereMuendlich .bis2026 .offen .nein = .offen ∧
+    andereMuendlich .ab2027 .nein .nein = .offen := by
   decide
 
 /-! ## Mängel und Mängelbehebung (§ 85 Abs 2 bis 2026, § 86 ab 2027) -/
@@ -244,13 +257,15 @@ inductive Mangel where
   deriving DecidableEq, Repr
 
 /-- § 85 Abs 2 (bis 2026) und § 86 Abs 1 Satz 1 und 2 (ab 2027): Ist es ein Mangel, der zur Behebung führt? Inhaltliche
-    Mängel nur, wenn gesetzlich geforderte Angaben fehlen.
+    Mängel nur, wenn gesetzlich geforderte Angaben fehlen. `weg86a`: Das Anbringen wurde auf einem nach § 86a Abs 1 zugelassenen
+    Weg eingebracht; dort ist eine fehlende Unterschrift bis 2026 kein Mangel.
     @key 10003940/p85/abs2/satz1
-    @key 10003940/p86/t1 -/
-def istMangel (f : Fassung) : Mangel → Wertung
+    @key 10003940/p86/t1
+    @key 10003940/p86a/abs1/satz3 -/
+def istMangel (f : Fassung) (weg86a : Bool) : Mangel → Wertung
   | .formgebrechen => .ja
   | .inhaltlich g => Wertung.ofBool g
-  | .unterschriftFehlt => match f with | .bis2026 => .ja | .ab2027 => .offen
+  | .unterschriftFehlt => match f with | .bis2026 => Wertung.ofBool (!weg86a) | .ab2027 => .offen
   | .identifizierungFehlt => match f with | .bis2026 => .offen | .ab2027 => .ja
 
 /-- Der Mängelbehebungsauftrag. -/
@@ -302,8 +317,22 @@ def stand (k : Kalender) (auftrag : Option Auftrag) (behoben : Option AustrianLa
 
 /-- § 85 Abs 2 Satz 1, § 86 Abs 1 Satz 1: Darf die Behörde wegen eines solchen Mangels zurückweisen? Nein. Gerechnet nur für
     Mängel, die feststehen. -/
-def zurueckweisungWegenMangels (f : Fassung) (m : Mangel) : Option Bool :=
-  if istMangel f m == .ja then some false else none
+def zurueckweisungWegenMangels (f : Fassung) (weg86a : Bool) (m : Mangel) : Option Bool :=
+  if istMangel f weg86a m == .ja then some false else none
+
+/-- § 86a Abs 1 Satz 4 (bis 2026): Stand eines Anbringens, zu dem die unterschriebene Bestätigung aufgetragen ist. Die Folge
+    „zurückgenommen“ setzt voraus, dass die Wichtigkeit des Anbringens den Auftrag zweckmäßig erscheinen lässt; sonst `offen`.
+    `bestaetigt`: die unterschriebene Bestätigung. `ursprungRichtig` heißt hier: rechtzeitig bestätigt. Ab 2027 ist § 86a eine
+    Verordnungsermächtigung (`none`).
+    @key 10003940/p86a/abs1/satz4 -/
+def bestaetigungsStand (f : Fassung) (k : Kalender) (wichtigkeitZweckmaessig : Wertung) (auftrag : Option Auftrag)
+    (bestaetigt : Option AustrianLawLean.BAO.Fristen.Einbringung) (heute : Tag) : Option Stand :=
+  match f with
+  | .ab2027 => none
+  | .bis2026 =>
+    some <| match stand k auftrag bestaetigt heute with
+      | .zurueckgenommen => if wichtigkeitZweckmaessig == .ja then .zurueckgenommen else .offen
+      | s => s
 
 /-- **Befund:** Ohne Auftrag gilt das Anbringen nie als zurückgenommen. -/
 theorem bao_ohne_auftrag_nie_zurueckgenommen (k : Kalender) (b : Option AustrianLawLean.BAO.Fristen.Einbringung)
@@ -335,12 +364,26 @@ theorem bao_maengel_beispiele :
 /-- Mängel je Fassung: Die fehlende Unterschrift nennt nur die alte, die fehlende Identifizierung nur die neue. -/
 theorem bao_mangel_beispiele :
     fassung ⟨2026, 12, 31⟩ = .bis2026 ∧ fassung ⟨2027, 1, 1⟩ = .ab2027 ∧
-    istMangel .bis2026 .unterschriftFehlt = .ja ∧ istMangel .ab2027 .identifizierungFehlt = .ja ∧
-    istMangel .ab2027 .unterschriftFehlt = .offen ∧ istMangel .bis2026 .identifizierungFehlt = .offen ∧
-    istMangel .bis2026 (.inhaltlich true) = .ja ∧ istMangel .bis2026 (.inhaltlich false) = .nein ∧
-    istMangel .ab2027 .formgebrechen = .ja ∧
-    zurueckweisungWegenMangels .bis2026 .formgebrechen = some false ∧
-    zurueckweisungWegenMangels .bis2026 (.inhaltlich false) = none := by
+    istMangel .bis2026 false .unterschriftFehlt = .ja ∧ istMangel .bis2026 true .unterschriftFehlt = .nein ∧
+    istMangel .ab2027 false .identifizierungFehlt = .ja ∧
+    istMangel .ab2027 false .unterschriftFehlt = .offen ∧ istMangel .ab2027 true .unterschriftFehlt = .offen ∧
+    istMangel .bis2026 false .identifizierungFehlt = .offen ∧
+    istMangel .bis2026 false (.inhaltlich true) = .ja ∧ istMangel .bis2026 false (.inhaltlich false) = .nein ∧
+    istMangel .ab2027 false .formgebrechen = .ja ∧
+    zurueckweisungWegenMangels .bis2026 false .formgebrechen = some false ∧
+    zurueckweisungWegenMangels .bis2026 false (.inhaltlich false) = none ∧
+    zurueckweisungWegenMangels .bis2026 true .unterschriftFehlt = none := by
+  decide
+
+/-- Bestätigung nach § 86a Abs 1 Satz 4, Auftrag wie in `bao_maengel_beispiele`. -/
+theorem bao_bestaetigung_beispiele :
+    let a : Auftrag := ⟨⟨2026, 12, 4⟩, .wochen 2, true, .ja⟩
+    bestaetigungsStand .bis2026 kalender2026 .ja (some a) none (tagNr 2026 12 18) = some .laeuft ∧
+    bestaetigungsStand .bis2026 kalender2026 .ja (some a) none (tagNr 2026 12 19) = some .zurueckgenommen ∧
+    bestaetigungsStand .bis2026 kalender2026 .offen (some a) none (tagNr 2026 12 19) = some .offen ∧
+    bestaetigungsStand .bis2026 kalender2026 .nein (some a) none (tagNr 2026 12 19) = some .offen ∧
+    bestaetigungsStand .bis2026 kalender2026 .ja none none (tagNr 2026 12 19) = some .ohneAuftrag ∧
+    bestaetigungsStand .ab2027 kalender2026 .ja (some a) none (tagNr 2026 12 19) = none := by
   decide
 
 /-- § 85 Abs 4 bzw. § 86 Abs 2: Gelten für die nachträgliche Vollmacht die Regeln der Mängelbehebung? Wenn ein anderer
@@ -372,20 +415,23 @@ inductive Einbringungsart where
   | muendlich (lichtbildausweis : Bool)
   deriving DecidableEq, Repr
 
-/-- § 85 Abs 4 (ab 2027): Ist der Einschreiter identifiziert? Für Landes- und Gemeindeabgaben gilt Abs 4 nicht (`none`,
-    § 86b letzter Satz). -/
-def identifiziert (landesOderGemeindeabgabe : Bool) : Einbringungsart → Option Bool
-  | .elektronisch p s => if landesOderGemeindeabgabe then none else some (p || s)
-  | .postOderPersoenlich u => if landesOderGemeindeabgabe then none else some u
-  | .muendlich a => if landesOderGemeindeabgabe then none else some a
+/-- § 85 Abs 4 (ab 2027): Ist der Einschreiter identifiziert? Bis 2026 gibt es die Regel nicht, und für Landes- und
+    Gemeindeabgaben gilt Abs 4 nicht (§ 86b letzter Satz); beides `none`. -/
+def identifiziert (f : Fassung) (landesOderGemeindeabgabe : Bool) (a : Einbringungsart) : Option Bool :=
+  if f == .bis2026 || landesOderGemeindeabgabe then none
+  else some <| match a with
+    | .elektronisch p s => p || s
+    | .postOderPersoenlich u => u
+    | .muendlich l => l
 
 theorem bao_identifizierung_beispiele :
-    identifiziert false (.elektronisch true false) = some true ∧ identifiziert false (.elektronisch false true) = some true ∧
-    identifiziert false (.elektronisch false false) = some false ∧
-    identifiziert false (.postOderPersoenlich true) = some true ∧
-    identifiziert false (.postOderPersoenlich false) = some false ∧ identifiziert false (.muendlich true) = some true ∧
-    identifiziert false (.muendlich false) = some false ∧ identifiziert true (.muendlich false) = none ∧
-    identifiziert true (.elektronisch true true) = none ∧ identifiziert true (.postOderPersoenlich true) = none := by
+    identifiziert .ab2027 false (.elektronisch true false) = some true ∧ identifiziert .ab2027 false (.elektronisch false true) = some true ∧
+    identifiziert .ab2027 false (.elektronisch false false) = some false ∧
+    identifiziert .ab2027 false (.postOderPersoenlich true) = some true ∧
+    identifiziert .ab2027 false (.postOderPersoenlich false) = some false ∧ identifiziert .ab2027 false (.muendlich true) = some true ∧
+    identifiziert .ab2027 false (.muendlich false) = some false ∧ identifiziert .ab2027 true (.muendlich false) = none ∧
+    identifiziert .ab2027 true (.elektronisch true true) = none ∧ identifiziert .ab2027 true (.postOderPersoenlich true) = none ∧
+    identifiziert .bis2026 false (.postOderPersoenlich true) = none := by
   decide
 
 /-- § 86b: Kann ein Anbringen zu Landes- oder Gemeindeabgaben so eingebracht werden? Schriftlichkeit vorgesehen oder

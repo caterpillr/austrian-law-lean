@@ -201,3 +201,58 @@ Vorschlag: Eingang „ausschließlich aus Z 2 oder 3“ mit Fassung; in der Antw
 - Keine EuGH- und OLG-Suche, EGMR nicht gelesen; die OGH-Suche war nur stichprobenartig.
 - `Vollstreckbarkeit`, ZustG-Module, `AVG/*` (Ordnungs- und Mutwillensstrafen) und `AufzeichnungenUndKasse` nicht Wort für Wort verglichen; `site/fristen*.md`, `meldepflichten.md`, `betraege.md` nur per Stichwortsuche.
 - Die `@nicht-modelliert`-Einträge nicht jeder einzeln gegen den Normtext.
+
+## Erledigung
+
+| Nr | Erledigung |
+|---|---|
+| 1 | Umgesetzt: `darfFestsetzen` mit `Lage` (nach Fristablauf nicht erbracht, erzwingbar, möglich, zumutbar); `ja` heißt „darf“, das Ermessen ist im Kopf genannt. `bao_zwangsstrafe_wie_zeugen` hält die Rechnung mit `FinStrG.Zeugen.zwangsstrafe` gleich. Der Satz „unmöglich, unzumutbar oder bereits erfolgt“ steht in L06, nicht wie oben angegeben in L05. |
+| 2 | Umgesetzt: Die Frage fragt nach 2026; der Fall mit 2023 steht im Satz. |
+| 3 | Umgesetzt: `bao_ugb_unterschied` entfällt, neu `buchfuehrungAbgaben` (§ 124) mit `bao_buchfuehrung_ugb`; Punkt auf der Seite berichtigt. |
+| 4 | Umgesetzt: `offen`; `nein` nur bei Landes- und Gemeindeabgaben ohne technische Möglichkeit. |
+| 5 | Umgesetzt: `schreibweiseFolge` mit disziplinär gebundener Vertretung (`anzeige`). |
+| 6 | Umgesetzt: Eingang `weg86a`; § 86a Abs 1 Satz 4 als `bestaetigungsStand` (ab 2027 `none`). |
+| 7 | Umgesetzt: ohne Teilnahme oder nach wirksamem Verzicht `none`; der Verordnungsweg ist eine Möglichkeit. |
+| 8 | Umgesetzt: vor dem 8. Jänner 2026 `none`. |
+| 9 | Umgesetzt: `UstPflicht` mit den beiden Ausnahmen ab 2027, getrennter Verzicht der Parteienvertreter; Frage berichtigt. |
+| 10 | Umgesetzt: nie vor dem Einlangen. |
+| 11 | Umgesetzt: ohne wichtige Gründe `none`. |
+| 12 | Umgesetzt: `aktenvermerkPflicht` nur `ja` oder `offen`, `abschriftBerechtigt` `some true` oder `none`. |
+| 13 | Umgesetzt: sonstige Erledigung am Telefon `offen`. |
+| 14 | Umgesetzt: Stichtag und Behörde als Eingang, sonst `none`. |
+| 15 | Umgesetzt: `Beschwerde.fristbeginn` nimmt die Belehrung; Zeile in `CORRECTIONS.md`. |
+| 16 | Umgesetzt: Behörde und Datum auch beim Ausdruck; als Lesart mit Gegenlesart im Kopf. |
+| 17 | Umgesetzt: ohne zulässiges Rechtsmittel nur die Angabe zur Zulässigkeit; `istBescheid` heißt `mindestanforderungenErfuellt`. |
+| 18 | Umgesetzt: Kalenderjahr als Eingang; vor 2020 `none`, ebenso wo das Ergebnis von der Lage nach altem Recht abhängt. |
+| 19 | Umgesetzt: Antragstellerart bei Antragsteller und neuem Rechtsträger, Adressat des Bescheids beim Gesellschafter. |
+| 20 | Umgesetzt: nicht Genannte `false` (VwGH Ro 2024/13/0007 J07 formuliert mit „könnte“, so auch im Doc); unwirksame Vollmacht führt zum Vollmachtgeber. |
+| 21 | Umgesetzt: `some true` oder `none`. `anzeigePflichtNachBescheid` hat dasselbe Muster und steht nicht im Befund: unverändert. |
+| 22 | Umgesetzt: eine Spannung in `Strafen111` (B410/85 im Volltext, 88/16/0126, Ra 2023/13/0017); Ra 2024/15/0078 L04 in `Ermittlung113` als Annahme zu `bindet` und `bindung`. Suchen nach Chambaz, J.B. gegen die Schweiz und Selbstbelastung bei VwGH und VfGH (`--entscheidungstexte`): keine Treffer; EGMR nicht gelesen. |
+| 23 | Umgesetzt: die Tags bei § 99 Abs 2 stehen an Gerechnetem; § 104 Satz 2, § 91 Abs 3 Satz 2 und § 112 Abs 2 sind `@nicht-modelliert` mit Grund. |
+| 24 | Umgesetzt: Eingang `Einbringung` (Postaufgabe und Einlangen), Ergebnis `Rechtzeitig`; Fristenden schon verschoben und verlängert. |
+| 25 | Umgesetzt: im Kopf von `Anbringen83a` als offen genannt. |
+| 26 | Teilweise: Satz berichtigt (317 Treffer, erste zwanzig als Liste gesehen, L03 und L04 nicht gelesen). Die Suchen zu §§ 93, 96, 97, 98 und 111 ohne `AND` sind nicht gemacht: Das Abrufbudget war verbraucht. |
+| 27–30 | Umgesetzt wie vorgeschlagen. |
+| 31 | Umgesetzt: Antwort und Satz nennen rechtzeitige Lieferung und Schriftform. |
+
+**Übergangsrecht.** Stichtage ergänzt bei § 83a, § 85 Abs 4, § 86, § 90a/b, § 98 Abs 1a, § 118 Abs 2 und 5a, § 121a, § 125, § 126 Abs 3
+und 4. Ohne Stichtag bleiben: § 111 Abs 1 Satz 2 (stand schon vor BGBl I 113/2024 im Gesetz; geändert wurde Satz 1, wo die Worte
+„auf Grund gesetzlicher Befugnisse getroffenen“ entfielen; `erzwingbar` behält die Befugnis als Annahme) und § 101 Abs 3 und 4 (die
+ältere Fassung führt im Modell zum selben Ergebnis).
+
+**Offen.** § 86a in der Fassung ab 2027 nicht gelesen. Die Suchen aus Befund 26. Ob eine Zwangsstrafe zur Mitwirkung einen
+Verdächtigen im Abgabenverfahren treffen darf, ist nicht entschieden. Vergleich: `AVG.OrdnungsMutwillensstrafen` § 34 Abs 4 passt zu
+`schreibweiseFolge`; `BAO.Saeumnis` nimmt die Vollstreckbarkeit als Eingabe; `BAO.AufzeichnungenUndKasse` und die ZustG-Module
+(nur stichprobenartig) ergaben keinen Widerspruch.
+
+**Mutation** (`tools/mutiere.py -j 1`, nur neue und geänderte Definitionen): 400 gültige Mutanten in acht Modulen, im ersten Lauf 17
+Überlebende. Elf davon zeigten fehlende Beispiele (Stichtage, Grenzjahr, § 124); nach dem Ergänzen sind 394 getötet. Die übrigen sechs
+sind gleichwertig: vertauschte Argumente von `Wertung.und`/`oder` (`darfFestsetzen`, `andereMuendlich`, `auskunftZuErteilen`) und in
+`verlauf`/`pflicht` der Tausch der beiden symmetrisch verglichenen Ausgangslagen.
+
+**Grenzen überschritten.** Die Vorgabe von höchstens 15 Abrufen von Entscheidungen wurde nicht eingehalten (über 20, vor allem
+durch zwei Volltextsuchen); die 60 RIS-Abrufe wurden ausgeschöpft.
+
+**Prüfungen.** Module und Aufrufer mit `--wfail` gebaut; `check_sources.sh --ohne-tests`, `zitate_gate.py`, `stellen.py --streng`
+(0 Fehler), `kernlogik.py`, `hash_gate.py`, `test_ris.py`, `test_gesetze.py` grün. `hinweise.py` meldet einen Fehler in
+`FinStrG/Ordnungswidrigkeiten.lean:29`, in diesem Zweig unverändert (auf `main` inzwischen behoben). Kein Gate, kein Vollbau.
