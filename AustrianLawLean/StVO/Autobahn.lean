@@ -33,7 +33,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §46“, „StVO §47
 
 ## Auslegung
 
-* **Betreten der Autobahn:** Neben den Fällen des Gesetzes lässt das Modell Hilfeleistung und das Schieben eines liegen gebliebenen Fahrzeugs zu (OGH). Beim Schieben gilt das nur „an sich“; das Ergebnis ist deshalb `offen`. Das eigene Fahrzeug abzusichern verlangt § 89 Abs 2 selbst; deshalb ist auch das erlaubt.
+* **Betreten der Autobahn:** Neben den Fällen des Gesetzes lässt das Modell Hilfeleistung und das Schieben eines liegen gebliebenen Fahrzeugs zu (OGH). Beim Schieben gilt das nur „an sich“; das Ergebnis ist deshalb `offen`. Schreibt § 89 Abs 2 eine Warneinrichtung vor, darf man sie auch aufstellen; ist sie nicht vorgeschrieben, bleibt das Ergebnis `offen`.
 * **Verweis „sinngemäß“ in § 47:** Das Modell wendet auf Autostraßen genau die genannten Absätze an.
 
 ## Zeitlicher Bereich
@@ -88,8 +88,8 @@ inductive Betretungsgrund where
   | hilfeleistung
   /-- Ein liegen gebliebenes Fahrzeug schieben (OGH 2 Ob 85/72). -/
   | fahrzeugSchieben
-  /-- Das eigene liegen gebliebene Fahrzeug absichern, etwa mit dem Pannendreieck (§ 89 Abs 2). -/
-  | panneAbsichern
+  /-- Hinter dem eigenen liegen gebliebenen Fahrzeug eine Warneinrichtung aufstellen; `vorgeschrieben`: § 89 Abs 2 verlangt es (mehrspuriges Fahrzeug an unübersichtlicher Stelle, bei schlechter Sicht wegen der Witterung, in der Dämmerung oder bei Dunkelheit). -/
+  | panneAbsichern (vorgeschrieben : Bool)
   /-- Alles andere, etwa Beweise sichern oder spazieren. -/
   | sonst
   deriving DecidableEq, Repr
@@ -100,15 +100,15 @@ inductive Betretungsgrund where
     * @key p46/abs1/z1
     * @key p46/abs1/z2 -/
 def betretenErlaubt : Betretungsgrund → Wertung
-  | .grenzeOderMautstelle | .kontrollplatz | .verkehrszaehlung | .hilfeleistung | .panneAbsichern => ja
-  | .fahrzeugSchieben => offen
+  | .grenzeOderMautstelle | .kontrollplatz | .verkehrszaehlung | .hilfeleistung | .panneAbsichern true => ja
+  | .fahrzeugSchieben | .panneAbsichern false => offen
   | .sonst => nein
 
 /-- Befund: Mopeds und Fahrräder dürfen nicht auf die Autobahn, ebenso wenig Kraftfahrzeuge, die nicht schneller als 60 fahren dürfen. Helfen darf man zu Fuß, Beweise sichern nicht. -/
 theorem autobahn_zufahrt_beispiele :
     benuetzenErlaubt (.kraftfahrzeug 130 true) = true ∧ benuetzenErlaubt (.kraftfahrzeug 60 true) = true ∧ benuetzenErlaubt (.kraftfahrzeug 59 true) = false ∧
     benuetzenErlaubt (.kraftfahrzeug 80 false) = false ∧ benuetzenErlaubt .strassendienst = true ∧ benuetzenErlaubt .andererVerkehr = false ∧
-    betretenErlaubt .hilfeleistung = ja ∧ betretenErlaubt .panneAbsichern = ja ∧ betretenErlaubt .fahrzeugSchieben = offen ∧ betretenErlaubt .sonst = nein ∧ betretenErlaubt .verkehrszaehlung = ja ∧
+    betretenErlaubt .hilfeleistung = ja ∧ betretenErlaubt (.panneAbsichern true) = ja ∧ betretenErlaubt (.panneAbsichern false) = offen ∧ betretenErlaubt .fahrzeugSchieben = offen ∧ betretenErlaubt .sonst = nein ∧ betretenErlaubt .verkehrszaehlung = ja ∧
     betretenErlaubt .kontrollplatz = ja ∧ betretenErlaubt .grenzeOderMautstelle = ja := by
   decide
 
