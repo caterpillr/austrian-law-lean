@@ -7,7 +7,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Alle Fragen betreffen eine erwachsene, nach dem ASVG selbst versicherte Person (nicht bei der Bauernversicherung) in der allgemeinen
 Gebührenklasse, für deren Anstaltspflege die Sozialversicherung oder der Gesundheitsfonds des Landes aufkommt, ohne Ausnahmegrund,
-soweit nichts anderes gesagt ist. In Oberösterreich ist eine öffentliche Krankenanstalt vorausgesetzt. Gemeint ist nur der
+soweit nichts anderes gesagt ist. Vorausgesetzt ist eine öffentliche Krankenanstalt. Gemeint ist nur der
 Kostenbeitrag, nicht die weiteren kleinen Beiträge je Tag und nicht der zusätzliche Beitrag bei mitversicherten Angehörigen.
 
 Die Bestimmungen heißen je Land: Steiermark § 74 StKAG (‚Verpflegstag‘), Oberösterreich § 52 Oö. KAG 1997 (‚Pflegetag‘), Salzburg

@@ -294,6 +294,20 @@
       "dateien": [
         "AustrianLawLean/StmkJagdG/Pacht.lean"
       ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "LST40032045",
+      "hash": "sha256:7d3086f7eea8ff80ea4a55b0467566acd9a9e2f079719c2b54201da654655b6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Grund.lean"
+      ],
+      "land": "Steiermark"
     }
   ],
   "judikatur": [

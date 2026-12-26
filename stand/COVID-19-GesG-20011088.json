@@ -1,0 +1,65 @@
+{
+  "gesetzesnummer": "20011088",
+  "indizes": [
+    "21/07 Sonstiges Handels- und Wertpapierrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "COVID-19-GesG",
+      "gesetzesnummer": "20011088",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40249084",
+      "hash": "sha256:4d5bd72c96b2ba4cafd33f9fbcd9f6089d093f151665c1eacb44534b1634d819",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2023-01-15",
+      "dateien": [
+        "AustrianLawLean/UGB/JahresabschlussPandemie.lean"
+      ],
+      "ausser_kraft": "2023-06-30",
+      "notiz": "Fristen für Haupt- und Generalversammlung in der Pandemie; Abs 1 bis 3 bis 30. 6. 2023",
+      "historisch": [
+        "NOR40224117",
+        "NOR40229618"
+      ]
+    },
+    {
+      "kurz": "COVID-19-GesG",
+      "gesetzesnummer": "20011088",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "NOR40222715",
+      "hash": "sha256:71bd3db4ed7219d540750e2369881e1bf9c58c9b462a4be7236242412633810a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2023-01-15",
+      "dateien": [
+        "AustrianLawLean/UGB/JahresabschlussPandemie.lean"
+      ],
+      "ausser_kraft": "2023-06-30",
+      "notiz": "Aufstellungs- und Offenlegungsfrist in der Pandemie; außer Kraft mit 30. 6. 2023"
+    },
+    {
+      "kurz": "COVID-19-GesG",
+      "gesetzesnummer": "20011088",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40249085",
+      "hash": "sha256:16ec2fdcc12b166aa2a2192312b1ac96a3f07228dd16f86954215d621e7fc09d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2023-01-15",
+      "dateien": [
+        "AustrianLawLean/UGB/JahresabschlussPandemie.lean"
+      ],
+      "ausser_kraft": "2023-06-30",
+      "notiz": "Geltungsbereich nach dem Bilanzstichtag (§ 4 Abs 3); frühere Fassungen im Modulkopf",
+      "historisch": [
+        "NOR40222714",
+        "NOR40223000",
+        "NOR40224118",
+        "NOR40229619",
+        "NOR40240425",
+        "NOR40244256"
+      ]
+    }
+  ]
+}

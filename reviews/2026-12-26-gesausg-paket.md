@@ -40,3 +40,19 @@ Die Module `Voraussetzungen` und `Vorbereitung` importieren `UmwG` nicht, damit 
 Rechtssätze nach Norm zu §§ 1 bis 11 (Justiz, VwGH, VfGH), abgefragt am 26. Dezember 2026: 15, davon einer nur zu einer Spaltung. Materialien: 1334 BlgNR XXII. GP.
 
 Neu aus dem RIS geholt: das ganze Gesetz samt alten Fassungen. Der `.ris-cache` muss vor dem Gate kopiert werden.
+
+## Prüfungen
+
+* `lake build --wfail` für die drei Module in `GesAusG/`, die vier in `UmwG/`, `Fragen.Gesellschafterausschluss`, `Fragen.Umgruendung`, `Fragen.Spaltung` und `Faelle.Umgruendung` (nach dem Einmischen von main): Exit 0.
+* `tools/stellen.py --streng`, `tools/hinweise.py`, `check_sources.sh --ohne-tests`, `hash_gate`, `kernlogik`, `test_ris`, `test_gesetze`, `test_rechtsprechung`: Exit 0. `zitate_gate` meldet nur `BVG/Gleichheit.lean`, das dieser Branch nicht ändert.
+
+Mutationen (`tools/mutiere.py -j 1`):
+
+| Datei | gültig | getötet | überlebt |
+|---|---|---|---|
+| `GesAusG/Voraussetzungen.lean` | 168 | 166 | 2 |
+| `GesAusG/Vorbereitung.lean` | 82 | 79 | 3 |
+| `GesAusG/Abfindung.lean` | 72 | 71 | 1 |
+| `UmwG/Ablauf.lean`, zwei geänderte Funktionen | 9 | 8 | 1 |
+
+Einer der sieben Überlebenden war echt: Für `aktienJeBieter` fehlte ein Beispiel mit nur einem Bieter. Es ist ergänzt. Die anderen sechs vertauschen nur die Reihenfolge eines ‚und‘ oder ‚oder‘; das Ergebnis bleibt gleich.

@@ -56,9 +56,9 @@ Kein Rechtsprechungssatz in diesem Modul (13. 12. 2026).
 
 ## Nicht modelliert
 
-* Spartenschischulen (Abs 6a bis 6c), die Anerkennung ausländischer Qualifikationen und Tätigkeiten (Abs 6 Satz 3, Abs 7), der Kreis der
-  Begünstigten selbst (Abs 2a) und die Prüfung der Dokumente (Abs 4 Satz 2 bis 5, Abs 5, Abs 8, Abs 10, einschließlich der dreimonatigen
-  Höchstdauer der Unterlagen). `Antrag.beguenstigt` und `Antrag.gegenseitigkeitNachgewiesen` sind Tatsachen der Eingabe.
+* Die Spartenschischulen (Abs 6a bis 6c), der Name im Einzelnen (Abs 9) und das Alter der Unterlagen (Abs 10) stehen in `TSchischG/Sparte.lean`.
+  Nicht modelliert: die Anerkennung ausländischer Qualifikationen und Tätigkeiten (Abs 6 Satz 3, Abs 7), der Kreis der
+  Begünstigten selbst (Abs 2a) und die Prüfung der Dokumente (Abs 4 Satz 2 bis 5, Abs 5, Abs 8). `Antrag.beguenstigt` und `Antrag.gegenseitigkeitNachgewiesen` sind Tatsachen der Eingabe.
 * Ob die Prüfungen (§§ 22, 24, 28, 32, 33) im Einzelnen erfolgreich waren: das Modell nimmt `Option Datum` (Datum der erfolgreichen Ablegung).
 * **Verlässlichkeit:** Abs 4 Satz 1 nennt Fälle, in denen jemand „als nicht verläßlich“ anzusehen ist; ob diese Aufzählung abschließend ist, sagt der
   Wortlaut nicht. `verlaesslich` prüft nur diese Regelfälle; liegt keiner vor, entscheidet die Wertung `Antrag.verlaesslichSonst` (andere Gründe

@@ -27,7 +27,7 @@ Zitate:
   vorgesehen ist, ohne diese vornehmen.“
 * **§ 14 Abs 1 StudHG:** „Der Studentenheimbetreiber kann für die ihm aus dem Benützungsvertrag künftig entstehenden Ansprüche
   gegen den Heimbewohner eine Kaution verlangen, die die Höhe des zweifachen Benützungsentgelts nicht überschreiten darf.“
-* **§ 15 Abs 3 Satz 3 und 4 StudHG:** „Sie werden, sofern nicht der Studentenheimbetreiber und die Heimvertretung einen früheren
+* **§ 15 Abs 3 Satz 4 und 5 StudHG:** „Sie werden, sofern nicht der Studentenheimbetreiber und die Heimvertretung einen früheren
   Zeitpunkt vereinbaren, mit Beginn des übernächsten Studentenheimjahres wirksam. Eine Änderung des Heimstatuts ist den
   Heimbewohnern vom Studentenheimbetreiber rechtzeitig vor Vertragsverlängerung zur Kenntnis zu bringen.“ („Sie“: Änderungen des
   Heimstatuts, Satz 1.)
@@ -71,8 +71,9 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "StudHG"` beim OGH (`Justiz`), ein 
   3 bis 6, § 8 Abs 2 Satz 3 (das Anhörungsrecht der Ombudsstelle für Studierende nach § 12 Abs 2 bleibt unberührt), § 8 Abs 2 Satz 2 (Maßnahmen bei Gefahr in Verzug oder ohne Heimvertretung nach § 7 Abs 2 „auch vor Ablauf des ersten
   Monats“; Satz 2 knüpft mit „auch“ an den ersten Monat an, Satz 1 dagegen an zwei Monate, sodass offen bleibt, was zwischen dem Ablauf
   des ersten und des zweiten Monats gilt; dieses Modul rechnet es nicht, `StudHG.Ausnahmen.mitwirkungEntbehrlich` liest die
-  Befugnis bei Gefahr oder Untersagung als durchgehend), § 13 (Entgelt), § 14 Abs 2 und 3 (Veranlagung der Kaution nach § 16b MRG, Verbot nachteiliger Abweichungen von den
-  §§ 1109, 1096 und 1111 ABGB), § 15 Abs 1, 2, 3 Satz 1, 2 und 4 (Heimstatut: Einvernehmen, Inhalt, frühere Vereinbarung, Mitteilung vor Vertragsverlängerung), § 17 und § 17b, § 18 (Schlichtung), § 20 (kirchliche Heime).
+  Befugnis bei Gefahr oder Untersagung als durchgehend), § 17 und § 17b.
+* §§ 10, 13, 14 Abs 2 und 3 stehen in `StudHG/Entgelt.lean`, §§ 5, 9, 11 und 15 Abs 1 bis 4 in `StudHG/Statut.lean`,
+  §§ 18 und 20 in `StudHG/Schlichtung.lean`.
 * Wer „Heimträger bevollmächtigte Personen“ sind und ob eine Ankündigung „schriftlich“ auch elektronisch sein kann.
 * Ob eine Gefahr „unmittelbar drohend“ ist: Eingabe als Zweck `gefahr` (Tatsachenfeststellung).
 
@@ -212,7 +213,7 @@ theorem jahresabschluss_grenze :
 
 /-! ## Änderung des Heimstatuts (§ 15 Abs 3) -/
 
-/-- § 15 Abs 3 Satz 3: Wirksamkeit einer Änderung des Heimstatuts ohne frühere Vereinbarung: der Beginn des übernächsten
+/-- § 15 Abs 3 Satz 4: Wirksamkeit einer Änderung des Heimstatuts ohne frühere Vereinbarung: der Beginn des übernächsten
     Studentenheimjahres (Lesart: Beginntag des laufenden Jahres plus 24 Monate). -/
 def aenderungWirksam (laufendesJahrBeginn : Datum) : Datum := plusMonate laufendesJahrBeginn 24
 

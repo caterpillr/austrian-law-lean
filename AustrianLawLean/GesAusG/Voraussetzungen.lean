@@ -302,7 +302,8 @@ theorem gesausg_uebernahme :
 
 /-- **§ 7 Abs 2 Satz 4:** Zwei Bieter bekommen von 10 Aktien je 5, wenn das Angebot nichts anderes sagt. -/
 theorem gesausg_bieter :
-    aktienJeBieter none 10 2 = some [5, 5] ∧ aktienJeBieter (some [7, 3]) 10 2 = some [7, 3] ∧ aktienJeBieter (some [7, 4]) 10 2 = none ∧ aktienJeBieter (some [10]) 10 2 = none ∧ aktienJeBieter none 10 3 = none ∧ aktienJeBieter none 10 0 = none := by
+    aktienJeBieter none 10 2 = some [5, 5] ∧ aktienJeBieter (some [7, 3]) 10 2 = some [7, 3] ∧ aktienJeBieter (some [7, 4]) 10 2 = none ∧ aktienJeBieter (some [10]) 10 2 = none ∧ aktienJeBieter none 10 3 = none ∧ aktienJeBieter none 10 0 = none ∧
+    aktienJeBieter none 10 1 = some [10] ∧ aktienJeBieter none 0 0 = none := by
   decide
 
 /-- **§ 9 Abs 2:** Einberufungen bis 31. Juli 2009 folgen dem alten Text. -/

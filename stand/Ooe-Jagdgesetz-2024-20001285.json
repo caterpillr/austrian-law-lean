@@ -145,6 +145,48 @@
         "AustrianLawLean/OoeJagdG/Jagdkarte.lean"
       ],
       "notiz": "Abs 1 Z 6 zitiert"
+    },
+    {
+      "kurz": "Oö. Jagdgesetz 2024",
+      "gesetzesnummer": "20001285",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LOO40024731",
+      "hash": "sha256:814e41c8ec873d5986a462fb7af974b01c0e7cb235b1f2e9aad3e5390fe5e185",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeJagdG/Grund.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. Jagdgesetz 2024",
+      "gesetzesnummer": "20001285",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LOO40024733",
+      "hash": "sha256:e55029d0dd1fda2e24a0f1a8bd1bb12aa0356af4225e1f40e02b6418c057a7ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeJagdG/Grund.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. Jagdgesetz 2024",
+      "gesetzesnummer": "20001285",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "LOO40024791",
+      "hash": "sha256:3782d5ecb8d5cd1c4085d7ea5fdfeaa0ff0165378b6581e08166adf75ea376bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeJagdG/Grund.lean"
+      ],
+      "land": "Oberösterreich"
     }
   ]
 }

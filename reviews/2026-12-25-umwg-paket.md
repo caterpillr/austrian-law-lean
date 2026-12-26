@@ -75,3 +75,7 @@ Mutationen (`tools/mutiere.py -j 1`):
 | `AktG/VerschmelzungEintragung223.lean`, zwei geänderte Funktionen | 6 | 6 | 0 |
 
 Die zwei Überlebenden vertauschen in `auskunft` und `gutachtenVorlegen` nur die Reihenfolge eines ‚und‘; das Ergebnis bleibt gleich.
+
+## Gate
+
+Volles Gate am 26. Dezember 2026 auf `7129b2d4a`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).

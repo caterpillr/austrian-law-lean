@@ -45,6 +45,9 @@
       "dateien": [
         "AustrianLawLean/GesAusG/Vorbereitung.lean",
         "AustrianLawLean/UmwG/Ablauf.lean"
+      ],
+      "historisch": [
+        "NOR40078147"
       ]
     },
     {
