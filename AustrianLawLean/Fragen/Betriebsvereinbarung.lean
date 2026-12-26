@@ -33,7 +33,7 @@ theorem frage_bv_ohne_kundmachung :
 
 open AustrianLawLean.ArbVG.Betriebsvereinbarung AustrianLawLean.AVG.Fristen AustrianLawLean.Grundlagen.Wertung.Wertung in
 /-- **Frage:** Sie wollen eine freiwillige Betriebsvereinbarung ohne Regel zur Dauer kündigen. Die schriftliche Kündigung geht am Donnerstag, 26. November 2026 zu. Endet sie zum 28. Februar 2027?
-    **Antwort:** Ja. Die drei Monate enden in beiden Lesarten vor diesem Tag. Fällt das Ende auf ein Wochenende, etwa bei Zugang am 30. November, ist offen, ob es erst am 31. März endet. Kündigen Sie dann lieber einen Monat früher. Freiwillige Vereinbarungen wirken nach der Kündigung weiter, bis eine neue Regelung gilt. -/
+    **Antwort:** Ja. Die drei Monate enden am 26. Februar, also rechtzeitig. Fällt das Ende auf ein Wochenende, etwa bei Zugang am 30. November, ist offen, ob es erst am 31. März endet. Kündigen Sie dann lieber einen Monat früher. Freiwillige Vereinbarungen wirken nach der Kündigung weiter, bis eine neue Regelung gilt. -/
 theorem frage_bv_kuendigen :
     bvKuendigung kalender2026 .fakultativ nein true ⟨2026, 11, 26⟩ = .wirktAb ⟨2027, 2, 28⟩ ∧
     bvKuendigung kalender2026 .fakultativ nein true ⟨2026, 11, 30⟩ = .offen ∧
