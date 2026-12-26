@@ -200,6 +200,8 @@ theorem lkw_ladung_beispiele :
     wochenendverbot sattelzug sonntagVormittag (.heerLandwirtschaftHilfe offen) false none = offen ∧ wochenendverbot sattelzug sonntagVormittag (.heerLandwirtschaftHilfe nein) true none = ja ∧
     wochenendverbot sattelzug ⟨⟨2026, 12, 19⟩, uhr 16 0, false⟩ .ortsgebiet false none = nein ∧ wochenendverbot sattelzug ⟨⟨2026, 12, 12⟩, uhr 16 0, false⟩ .ortsgebiet false none = nein ∧
     wochenendverbot sattelzug ⟨⟨2026, 12, 5⟩, uhr 16 0, false⟩ .ortsgebiet false none = ja ∧ wochenendverbot sattelzug ⟨⟨2026, 12, 20⟩, uhr 16 0, false⟩ .ortsgebiet false none = ja ∧
+    wochenendverbot sattelzug ⟨⟨2022, 12, 10⟩, uhr 16 0, false⟩ .ortsgebiet false none = nein ∧ wochenendverbot sattelzug ⟨⟨2023, 12, 23⟩, uhr 16 0, false⟩ .ortsgebiet false none = nein ∧
+    wochenendverbot sattelzug ⟨⟨2023, 12, 9⟩, uhr 16 0, false⟩ .ortsgebiet false none = ja ∧
     wochenendverbot sattelzug ⟨⟨2026, 11, 14⟩, uhr 16 0, false⟩ .ortsgebiet false none = ja ∧ wochenendverbot sattelzug ⟨⟨2022, 12, 24⟩, uhr 16 0, false⟩ .ortsgebiet false none = ja ∧
     wochenendverbot sattelzug sonntagVormittag .sonst true (some true) = nein ∧ wochenendverbot sattelzug ⟨⟨2026, 12, 28⟩, uhr 10 0, false⟩ .sonst true (some false) = ja ∧
     wochenendverbot sattelzug ⟨⟨2026, 12, 28⟩, uhr 10 0, false⟩ .sonst true none = nein ∧ wochenendverbot sattelzug sonntagVormittag .muellabfuhr true (some false) = nein ∧
@@ -260,7 +262,7 @@ theorem nachtverbot_beispiele :
     nachtverbot sattelzug (uhr 23 0) { keineNachtausnahme with streckeAusgenommen := true } = nein ∧ nachtverbot ⟨.lastkraftwagen, 7500, none⟩ (uhr 23 0) keineNachtausnahme = nein ∧
     nachtverbot ⟨.lastkraftwagen, 7501, none⟩ (uhr 23 0) keineNachtausnahme = ja ∧ nachtverbot ⟨.selbstfahrendeArbeitsmaschine, 9000, none⟩ (uhr 23 0) keineNachtausnahme = nein ∧
     nachttempo sattelzug (uhr 23 0) none = some 60 ∧ nachttempo sattelzug (uhr 23 0) (some 80) = some 80 ∧ nachttempo sattelzug (uhr 12 0) none = none ∧
-    nachttempo sattelzug (uhr 23 0) (some 50) = some 60 := by
+    nachttempo sattelzug (uhr 23 0) (some 50) = some 60 ∧ nachttempo ⟨.lastkraftwagen, 3500, some 3501⟩ (uhr 23 0) none = none ∧ uhr 10 30 = 630 := by
   decide
 
 /-- Befund: Am Sonntag um 22 Uhr endet das Wochenendverbot; für laute Lastkraftfahrzeuge beginnt im selben Moment das Nachtverbot. -/

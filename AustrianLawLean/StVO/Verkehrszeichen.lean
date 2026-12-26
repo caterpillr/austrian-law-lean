@@ -379,14 +379,14 @@ structure Verbotszeit where
   tage : Option (List Nat)
   deriving DecidableEq, Repr
 
-/-- § 52 lit a Z 13a lit a und b: Gilt das Verbot jetzt? Reicht die Zeit über Mitternacht, gehören die Stunden nach Mitternacht zum Tag, an dem sie begann (Lesart). Ab der Endminute gilt es nicht mehr.
+/-- § 52 lit a Z 13a lit a und b: Gilt das Verbot jetzt? Reicht die Zeit über Mitternacht, gehören die Stunden nach Mitternacht zum Tag, an dem sie begann (Lesart). Ab der Endminute gilt es nicht mehr. Sind Beginn und Ende gleich, dauert das Verbot 24 Stunden (Lesart).
     * @key p52/lita
     * @key p52/litb -/
 def Verbotszeit.gilt (z : Verbotszeit) (amTag : Datum) (minute : Nat) : Bool :=
   let tagPasst (d : Datum) : Bool := match z.tage with | none => true | some l => l.contains d.wochentag
   match z.stunden with
   | none => tagPasst amTag
-  | some (von, bis) => if von ≤ bis then tagPasst amTag && von ≤ minute && minute < bis else (tagPasst amTag && von ≤ minute) || (tagPasst amTag.vortag && minute < bis)
+  | some (von, bis) => if von < bis then tagPasst amTag && von ≤ minute && minute < bis else (tagPasst amTag && von ≤ minute) || (tagPasst amTag.vortag && minute < bis)
 
 /-- § 52 lit a Z 13a und 13b: Gilt das Verbot an dieser Stelle? Nur auf der Straßenseite des Zeichens und nur zwischen „Anfang“ und „Ende“.
     * @key p52/lita
@@ -408,7 +408,8 @@ theorem parkverbot_zeiten_beispiele :
     Verbotszeit.gilt ⟨some (1320, 360), some [4]⟩ ⟨2026, 12, 25⟩ 1319 = false ∧ Verbotszeit.gilt ⟨some (1320, 360), some [4]⟩ ⟨2026, 12, 26⟩ 1330 = false ∧
     Verbotszeit.gilt ⟨none, none⟩ ⟨2026, 12, 26⟩ 0 = true ∧ Verbotszeit.gilt ⟨none, some [6]⟩ ⟨2026, 12, 26⟩ 600 = false ∧
     wechselseitigVerboten true 0 ⟨2026, 12, 31⟩ 600 = true ∧ wechselseitigVerboten true 0 ⟨2027, 1, 1⟩ 600 = true ∧ wechselseitigVerboten true 0 ⟨2027, 1, 2⟩ 600 = false ∧ wechselseitigVerboten false 0 ⟨2027, 1, 2⟩ 600 = true ∧
-    wechselseitigVerboten true 480 ⟨2027, 1, 2⟩ 479 = true ∧ wechselseitigVerboten true 480 ⟨2027, 1, 2⟩ 480 = false ∧
+    Verbotszeit.gilt ⟨some (480, 480), some [0]⟩ ⟨2026, 12, 21⟩ 480 = true ∧ Verbotszeit.gilt ⟨some (480, 480), some [0]⟩ ⟨2026, 12, 21⟩ 479 = false ∧ Verbotszeit.gilt ⟨some (480, 480), some [0]⟩ ⟨2026, 12, 22⟩ 479 = true ∧
+    wechselseitigVerboten true 0 ⟨2027, 1, 3⟩ 600 = true ∧ wechselseitigVerboten true 480 ⟨2027, 1, 2⟩ 479 = true ∧ wechselseitigVerboten true 480 ⟨2027, 1, 2⟩ 480 = false ∧
     verbotAnDerStelle true true = true ∧ verbotAnDerStelle false true = false ∧ verbotAnDerStelle true false = false := by
   decide +kernel
 
