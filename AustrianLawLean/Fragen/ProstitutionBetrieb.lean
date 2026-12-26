@@ -48,16 +48,16 @@ theorem frage_ooe_peep_schule :
     AustrianLawLean.OoeProstG.Betrieb.peepShowZuErteilen ⟨2026, 12, 26⟩
       { AustrianLawLean.OoeProstG.Betrieb.beispielPeepShow with persoenlich := .offen } = some .offen := by decide
 
-/-- **Frage:** Darf eine Person in Oberösterreich eine Wohnung besuchen, in der auch ein Kind lebt, um dort Sexualdienstleistungen
-    auszuüben?
+/-- **Frage:** Darf eine Person in Oberösterreich bei einem Hausbesuch Sexualdienstleistungen ausüben, wenn sich währenddessen
+    ein Kind in der Wohnung aufhält?
     **Antwort:** Nein, ein Hausbesuch ist nur zulässig, wenn sich in der Wohnung keine Minderjährigen aufhalten (§ 13 mit § 3
     Abs 3 Z 2 Oö. SDLG). -/
 theorem frage_ooe_hausbesuch :
     AustrianLawLean.OoeProstG.Betrieb.ausuebungVerboten ⟨2026, 12, 26⟩ (.wohnung true true) = some true := by decide
 
-/-- **Frage:** Darf ein steirisches Bordell auf einer Plakatwand nach Mitarbeitenden suchen?
-    **Antwort:** Nein. Jede Werbung für Bordelle auf Plakatflächen ist verboten (§ 3 Abs 4 Z 3 Stmk ProstG); das
-    LVwG Steiermark hat eine solche Ankündigung nicht als Stellenausschreibung gelten lassen (LVwG 30.9-3918/2024). -/
+/-- **Frage:** Darf ein steirisches Bordell auf einer Plakatwand mit „Wir stellen ein!!!“ um „LadiestesterInnen“ werben?
+    **Antwort:** Nein. Das LVwG Steiermark hat genau eine solche Ankündigung als verbotene Werbung und nicht als
+    Stellenausschreibung gewertet (LVwG 30.9-3918/2024, § 3 Abs 4 Z 3 Stmk ProstG). -/
 theorem frage_stmk_plakat :
     AustrianLawLean.StmkProstG.Betrieb.werbungVerboten ⟨2026, 12, 26⟩ .plakatOderWerbeflaeche = some .ja := by decide
 

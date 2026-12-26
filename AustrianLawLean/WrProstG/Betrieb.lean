@@ -36,24 +36,26 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * VwGH 30. 3. 2017, Ro 2015/03/0036 (`ECLI:AT:VWGH:2017:RO2015030036.J05`): § 17 Abs 2 richtet sich »inhaltlich, ungeachtet
   seines umfassenden Wortlauts, nicht an alle Verantwortliche iSd § 2 Abs 6 Wr ProstG 2011« (`abs2Adressat`).
-* VwGH 8. 3. 2023, Ra 2022/03/0274 (`ECLI:AT:VWGH:2023:RA2022030274.L01`): Bei einem Betrieb entgegen der Verordnung über die
-  Sicherheitsvorkehrungen verdrängt § 17 Abs 2 lit c als »speziellere Norm« das Delikt des § 17 Abs 1 lit b
-  (`abs1LitBVerdraengt`).
+* VwGH 8. 3. 2023, Ra 2022/03/0274 (`ECLI:AT:VWGH:2023:RA2022030274.L01`), **nicht angewandt**: Der Rechtssatz zum Verhältnis
+  von § 17 Abs 2 lit c zu Abs 1 lit b betrifft die frühere Fassung, in der lit c den Betrieb entgegen der Verordnung über die
+  Sicherheitsvorkehrungen erfasste (heute lit d; lit c ist jetzt der Betrieb nach angezeigter Stilllegung) und § 12 Abs 1 über
+  § 9 Abs 5 auf diese Vorkehrungen verwies. Ob er auf die geltende Fassung übertragbar ist, entscheidet das Modell nicht.
 * VwGH, VfGH, Justiz und LVwG: Suche ‚Wiener Prostitutionsgesetz‘ und nach den Normen §§ 5 bis 8, 14 bis 16 (Suchstand 26. 12. 2026).
   Zu § 8 und § 16 kein Rechtssatz.
 
 ## Geltungsbeginn
 
 Die Fassungen der §§ 4 bis 9, 15, 17 und 19 stehen im RIS seit dem 1. Juni 2023 (LGBl. Nr. 8/2023). Frühere Fassungen sind nicht
-gelesen; die Funktionen geben für frühere Stichtage `none`. § 20 Abs 3 (Anpassung der beim Inkrafttreten 2011 bestehenden Lokale
+gelesen; die Funktionen mit Stichtag oder Ereignistag geben für frühere Tage `none`, die übrigen rechnen die geltende Fassung. § 20 Abs 3 (Anpassung der beim Inkrafttreten 2011 bestehenden Lokale
 binnen eines Jahres) ist abgelaufen.
 
 ## Befunde
 
 * **Außerhalb eines geeigneten Lokals bleibt nur der Raum des Kunden:** Erfüllt ein Gebäude § 6 Abs 1 nicht, ist die Ausübung dort nur in
   den Räumen der Person zulässig, die die Dienstleistung in Anspruch nimmt (§ 6 Abs 2; `ausuebung_nur_beim_kunden`).
-* **Ein schwerwiegender Verstoß allein schließt die Zuverlässigkeit nur bei besonderen Erschwernisgründen aus** (§ 8 Abs 3 letzter
-  Satz; `ein_verstoss_nur_mit_erschwernis`). Zwei Verstöße genügen ohne Weiteres.
+* **Ein einzelner schwerwiegender Verstoß erfüllt lit b oder c nur bei besonderen Erschwernisgründen** (§ 8 Abs 3 letzter Satz;
+  `ein_verstoss_mit_erschwernis`). Ohne sie bleibt nach der mit „insbesondere“ eingeleiteten Aufzählung offen, ob die
+  Zuverlässigkeit fehlt. Zwei Verstöße genügen.
 * **Die Kenntnisnahme erlischt nach mehr als einem Jahr ohne Betrieb**, auch wenn die Stilllegung nie angezeigt wurde
   (§ 7 Abs 3b letzter Satz).
 
@@ -66,13 +68,14 @@ widerspräche dem zweiten Halbsatz. Das Modell gibt für ein Lokal, dessen Betri
 
 * § 5 Abs 1 bis 4 (Inhalt der Meldung, Beratung, Weitergabe) und Abs 6 (Löschung bei Beendigung).
 * § 7 Abs 1 (Beilagen der Anzeige), Abs 2 lit a und g, Abs 3 Satz 1 und 2, Abs 4 bis 6 und § 7 Abs 3a (siehe `WrProstG.Querschnitt`).
+* § 8 Abs 2 (juristische Personen und Personengesellschaften).
 * § 8 Abs 4 Satz 2 und Abs 5 (Bestellung für mehrere Lokale derselben Person, Anordnungsbefugnis).
 * § 13 (Untersagung), § 15 Abs 1, 2, 4 bis 6 (Zutritt, Zwang), § 17 Abs 9 bis 12, § 18.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5, 6, 7, 8, 15, 16, 17 und 19 WPG 2011 (Lokale und Betreiber) | `ausuebung_nur_beim_kunden`, `ein_verstoss_nur_mit_erschwernis`
+-- Modultabelle: §§ 5, 6, 7, 8, 15, 16, 17 und 19 WPG 2011 (Lokale und Betreiber) | `ausuebung_nur_beim_kunden`, `ein_verstoss_mit_erschwernis`
 
 namespace AustrianLawLean.WrProstG.Betrieb
 
@@ -86,23 +89,25 @@ def ab2023 (t : Datum) : Bool := zeitfolge ⟨2023, 6, 1⟩ t
 /-! ## Meldung der ausübenden Person (§ 5) -/
 
 /-- § 5 Abs 5 und 7: Ist vor der Wiederaufnahme eine neue Meldung nach Abs 1 nötig? Ja, wenn die Person die Beendigung bekannt gegeben
-hat (Abs 6) oder ohne diese Mitteilung länger als sechs Monate nicht zur Kontrolluntersuchung erschienen ist (Abs 5). Eingaben:
-ob die Beendigung bekannt gegeben wurde, der Tag der letzten Kontrolluntersuchung und der Stichtag. Die sechs Monate sind
-`Datum.plusMonate` (Zählweise als Lesart); ob das Ende auf einen Werktag rückt, ist offen. -/
-def neueMeldungNoetig (beendigungGemeldet : Bool) (letzteKontrolle stichtag : Datum) : Option Wertung :=
+hat (Abs 6) oder ohne diese Mitteilung länger als sechs Monate nicht zur Kontrolluntersuchung erschienen ist (Abs 5), auch wenn das
+schon früher war und sie seither wieder untersucht wurde. Eingaben: die Mitteilung der Beendigung, eine frühere solche Lücke, der
+Tag der letzten Kontrolluntersuchung und der Stichtag. Die sechs Monate sind `Datum.plusMonate` (Zählweise als Lesart); ob das Ende
+auf einen Werktag rückt, ist offen. -/
+def neueMeldungNoetig (beendigungGemeldet frueherSechsMonateGefehlt : Bool) (letzteKontrolle stichtag : Datum) : Option Wertung :=
   if ab2023 stichtag && zeitfolge letzteKontrolle stichtag then
-    if beendigungGemeldet then some .ja
+    if beendigungGemeldet || frueherSechsMonateGefehlt then some .ja
     else some (Wertung.nicht (bisFristende (Datum.plusMonate letzteKontrolle 6) stichtag))
   else none
 
 /-- Grenzen: letzte Kontrolle am 2. März 2026: am 2. September 2026 (Ende der sechs Monate) keine neue Meldung, am 3. September schon.
-Mit Mitteilung der Beendigung sofort. -/
+Mit Mitteilung der Beendigung oder früherer Lücke sofort. -/
 theorem neue_meldung_grenze :
-    neueMeldungNoetig false ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ = some .nein ∧
-    neueMeldungNoetig false ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ = some .ja ∧
-    neueMeldungNoetig true ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some .ja := by decide +kernel
+    neueMeldungNoetig false false ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ = some .nein ∧
+    neueMeldungNoetig false false ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ = some .ja ∧
+    neueMeldungNoetig true false ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some .ja ∧
+    neueMeldungNoetig false true ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some .ja := by decide +kernel
 
-example : neueMeldungNoetig true ⟨2023, 1, 2⟩ ⟨2023, 5, 31⟩ = none := by decide
+example : neueMeldungNoetig true false ⟨2023, 1, 2⟩ ⟨2023, 5, 31⟩ = none := by decide
 
 /-! ## Wo die Prostitution ausgeübt werden darf (§ 6) -/
 
@@ -151,8 +156,9 @@ example : ausuebungImGebaeude ⟨2026, 1, 1⟩ { beispielLokal with keinBahnhof 
 structure Betriebslage where
   /-- § 7 Abs 3: Die Kenntnisnahme der Anzeige dieses Betreibers ist rechtskräftig. -/
   kenntnisnahmeRechtskraeftig : Bool
-  /-- § 7 Abs 3b Satz 1: Nach dieser Kenntnisnahme wurde eine Stilllegung nach Abs 2 lit b angezeigt und noch nicht neu angezeigt. -/
-  stilllegungOhneNeueAnzeige : Bool
+  /-- § 7 Abs 3b Satz 1: Nach einer Anzeige der Stilllegung nach Abs 2 lit b fehlt noch die neue Anzeige nach Abs 1 oder deren
+  rechtskräftige Kenntnisnahme. -/
+  stilllegungOhneNeueKenntnisnahme : Bool
   /-- § 7 Abs 3c: Der Betreiber hat gewechselt und der neue hat noch keine eigene rechtskräftige Kenntnisnahme. -/
   wechselOhneNeueKenntnisnahme : Bool
   /-- § 13 Abs 6: Eine Untersagung ist rechtskräftig (die Kenntnisnahme erlischt). -/
@@ -160,7 +166,7 @@ structure Betriebslage where
 
 /-- Eine Lage, in der betrieben werden darf. -/
 def beispielBetriebslage : Betriebslage :=
-  { kenntnisnahmeRechtskraeftig := true, stilllegungOhneNeueAnzeige := false,
+  { kenntnisnahmeRechtskraeftig := true, stilllegungOhneNeueKenntnisnahme := false,
     wechselOhneNeueKenntnisnahme := false, untersagt := false }
 
 /-- § 7 Abs 3b letzter Satz: Ist die Kenntnisnahme erloschen, weil das Lokal mehr als ein Jahr nicht betrieben wurde?
@@ -180,7 +186,7 @@ theorem kenntnisnahme_jahr_grenze :
 (Abs 3b letzter Satz). Die Untersagung und die fehlende Kenntnisnahme ergeben `nein`; sonst folgt das Ergebnis dem Erlöschen.
 Die übrigen Regeln (Aufträge nach § 11, Schließung nach § 14) sind nicht geprüft. -/
 def darfBetreiben (b : Betriebslage) (erloschen : Wertung) : Wertung :=
-  if !b.kenntnisnahmeRechtskraeftig || b.stilllegungOhneNeueAnzeige || b.wechselOhneNeueKenntnisnahme || b.untersagt then .nein
+  if !b.kenntnisnahmeRechtskraeftig || b.stilllegungOhneNeueKenntnisnahme || b.wechselOhneNeueKenntnisnahme || b.untersagt then .nein
   else Wertung.nicht erloschen
 
 /-- Ohne rechtskräftige Kenntnisnahme wird nie betrieben, gleich was sonst gilt. -/
@@ -191,7 +197,7 @@ theorem ohne_kenntnisnahme_kein_betrieb (b : Betriebslage) (e : Wertung) (h : b.
 example : darfBetreiben beispielBetriebslage .nein = .ja ∧ darfBetreiben beispielBetriebslage .ja = .nein ∧
     darfBetreiben beispielBetriebslage .offen = .offen ∧
     darfBetreiben { beispielBetriebslage with wechselOhneNeueKenntnisnahme := true } .nein = .nein ∧
-    darfBetreiben { beispielBetriebslage with stilllegungOhneNeueAnzeige := true } .nein = .nein ∧
+    darfBetreiben { beispielBetriebslage with stilllegungOhneNeueKenntnisnahme := true } .nein = .nein ∧
     darfBetreiben { beispielBetriebslage with untersagt := true } .nein = .nein ∧
     darfBetreiben { beispielBetriebslage with kenntnisnahmeRechtskraeftig := false } .nein = .nein := by decide
 
@@ -238,8 +244,8 @@ def unzuverlaessig (v : Vorbelastung) : Wertung :=
   else if v.bestraft = 1 || v.begangen = 1 then Wertung.oder v.erschwernis .offen
   else .offen
 
-/-- Ein Verstoß allein schließt nur bei besonderen Erschwernisgründen aus. -/
-theorem ein_verstoss_nur_mit_erschwernis :
+/-- Ein Verstoß mit besonderen Erschwernisgründen schließt aus; ohne sie ist über die Aufzählung nichts entschieden. -/
+theorem ein_verstoss_mit_erschwernis :
     unzuverlaessig { beispielUnbelastet with bestraft := 1, erschwernis := .ja } = .ja ∧
     unzuverlaessig { beispielUnbelastet with bestraft := 1 } = .offen ∧
     unzuverlaessig { beispielUnbelastet with begangen := 1, erschwernis := .ja } = .ja ∧
@@ -260,21 +266,31 @@ structure NatuerlichePerson where
   /-- lit d: Beratungsgespräch vor Übernahme der Funktion. -/
   beratungsgespraech : Bool
   vorbelastung : Vorbelastung
+  /-- § 8 Abs 3 Satz 1: die Zuverlässigkeit nach dem übrigen bisherigen Verhalten (Wertung). -/
+  zuverlaessig : Wertung
 
-/-- § 8 Abs 1: kann die Bewilligung nach lit a bis d erteilt werden? Ein fehlendes Merkmal ergibt `nein`, auch wenn die
-Zuverlässigkeit offen ist. -/
+/-- § 8 Abs 1 und 3: Kann die Bewilligung erteilt werden? Ein fehlendes Merkmal ergibt `nein`. Steht ein Fall des Abs 3 fest, `nein`;
+sonst entscheidet die Wertung zur Zuverlässigkeit nach Satz 1, bei einem einzelnen Verstoß mit noch offenen Erschwernisgründen
+höchstens `offen`. -/
 def natuerlicheGeeignet (p : NatuerlichePerson) : Wertung :=
   Wertung.und (Wertung.ofBool (p.eigenberechtigt && p.staatsangehoerigkeit && p.zustelladresse && p.beratungsgespraech))
-    (Wertung.nicht (unzuverlaessig p.vorbelastung))
+    (if unzuverlaessig p.vorbelastung = .ja then .nein
+     else if p.vorbelastung.bestraft = 1 || p.vorbelastung.begangen = 1 then
+       Wertung.und p.zuverlaessig (Wertung.nicht p.vorbelastung.erschwernis)
+     else p.zuverlaessig)
 
-/-- Eine Person, die alle Merkmale hat und unbelastet ist. -/
+/-- Eine Person, die alle Merkmale hat, unbelastet ist und als zuverlässig gilt. -/
 def beispielPerson : NatuerlichePerson :=
   { eigenberechtigt := true, staatsangehoerigkeit := true, zustelladresse := true, beratungsgespraech := true,
-    vorbelastung := beispielUnbelastet }
+    vorbelastung := beispielUnbelastet, zuverlaessig := .ja }
 
-example : natuerlicheGeeignet beispielPerson = .offen ∧
+example : natuerlicheGeeignet beispielPerson = .ja ∧
+    natuerlicheGeeignet { beispielPerson with zuverlaessig := .offen } = .offen ∧
     natuerlicheGeeignet { beispielPerson with beratungsgespraech := false } = .nein ∧
-    natuerlicheGeeignet { beispielPerson with vorbelastung := { beispielUnbelastet with verurteilt := true } } = .nein := by
+    natuerlicheGeeignet { beispielPerson with vorbelastung := { beispielUnbelastet with verurteilt := true } } = .nein ∧
+    natuerlicheGeeignet { beispielPerson with vorbelastung := { beispielUnbelastet with bestraft := 1 } } = .ja ∧
+    natuerlicheGeeignet { beispielPerson with
+      vorbelastung := { beispielUnbelastet with bestraft := 1, erschwernis := .offen } } = .offen := by
   decide
 
 /-- § 8 Abs 4 Satz 1: Nur juristische Personen oder Personengesellschaften können eine betriebliche Geschäftsführerin oder einen
@@ -295,41 +311,37 @@ inductive Ort16 where
   | strasse (erlaubterBereich : Wertung)
   /-- In einem Prostitutionslokal; `unzulaessigAC`: sein Betrieb ist nach § 6 Abs 1 lit a oder c unzulässig. -/
   | lokal (unzulaessigAC : Bool)
+  /-- Ein geschlossener Raum, der kein Prostitutionslokal ist (etwa die Räume des Kunden, § 6 Abs 2). -/
+  | andererRaum
 
 /-- § 16: Ist die Kontaktaufnahme des Freiers verboten? Über Telefon und E-Mail nein; auf der Straße außerhalb der erlaubten
-Bereiche ja; in einem Lokal, dessen Betrieb nach lit a oder c unzulässig ist, ja; in einem anderen Lokal `offen` (Wortlautfrage
-im Dateikopf). `none`: Stichtag vor dem 1. Juni 2023. -/
+Bereiche ja; in einem Lokal, dessen Betrieb nach lit a oder c unzulässig ist, ja; in einem anderen Lokal oder geschlossenen Raum `offen`
+(Wortlautfrage im Dateikopf). `none`: Stichtag vor dem 1. Juni 2023. -/
 def kontaktVerboten (stichtag : Datum) : Ort16 → Option Wertung
   | o => if ab2023 stichtag then some (match o with
       | .medium => .nein
       | .strasse e => Wertung.nicht e
-      | .lokal u => if u then .ja else .offen) else none
+      | .lokal u => if u then .ja else .offen
+      | .andererRaum => .offen) else none
 
 /-- Am Beispiel. -/
 theorem kontakt_orte :
     kontaktVerboten ⟨2026, 1, 1⟩ .medium = some .nein ∧ kontaktVerboten ⟨2026, 1, 1⟩ (.strasse .nein) = some .ja ∧
     kontaktVerboten ⟨2026, 1, 1⟩ (.strasse .ja) = some .nein ∧ kontaktVerboten ⟨2026, 1, 1⟩ (.strasse .offen) = some .offen ∧
     kontaktVerboten ⟨2026, 1, 1⟩ (.lokal true) = some .ja ∧ kontaktVerboten ⟨2026, 1, 1⟩ (.lokal false) = some .offen ∧
+    kontaktVerboten ⟨2026, 1, 1⟩ .andererRaum = some .offen ∧
     kontaktVerboten ⟨2023, 5, 31⟩ .medium = none := by decide
 
-/-! ## Adressaten und Konkurrenz der Strafen (§ 17 Abs 1 und 2) -/
+/-! ## Adressaten der Strafe nach § 17 Abs 2 -/
 
-/-- § 17 Abs 2 mit VwGH Ro 2015/03/0036: Obwohl § 17 Abs 2 alle Verantwortlichen nennt, richtet er sich nur an die Betreiber des
-Lokals. -/
-def abs2Adressat (betreibt : Bool) : Bool := betreibt
+/-- § 17 Abs 2 mit VwGH Ro 2015/03/0036: Höchstgeldstrafe in Euro (7.000, im Wiederholungsfall 10.000). Obwohl Abs 2 alle
+Verantwortlichen nennt, richtet er sich nur an die Betreiber des Lokals; für andere Verantwortliche ist dieser Tatbestand nicht
+gegeben (`none`, keine Aussage über andere Tatbestände). -/
+def abs2Hoechststrafe (betreibt wiederholt : Bool) : Option Nat :=
+  if betreibt then some (if wiederholt then 10000 else 7000) else none
 
-/-- § 17 Abs 1 lit b und Abs 2 lit c mit VwGH Ra 2022/03/0274: Verwirklicht ein Betreiber das Delikt des Abs 2 lit c (Betrieb
-entgegen der Verordnung über Sicherheitsvorkehrungen), wird das Delikt des Abs 1 lit b verdrängt. -/
-def abs1LitBVerdraengt (abs2LitCErfuellt : Bool) : Bool := abs2LitCErfuellt
-
-/-- Die Höchstgeldstrafe in Euro, die nach der Konkurrenzregel bleibt, wenn ein Verantwortlicher zugleich lit b des Abs 1 erfüllt:
-bei erfülltem Abs 2 lit c der Rahmen des Abs 2 (7.000, im Wiederholungsfall 10.000), sonst der des Abs 1 (3.500, 7.000). Ob eine
-frühere Strafe rechtskräftig ist, ist eine Eingabe. -/
-def hoechstNachKonkurrenz (abs2LitCErfuellt wiederholt : Bool) : Nat :=
-  if abs1LitBVerdraengt abs2LitCErfuellt then (if wiederholt then 10000 else 7000) else (if wiederholt then 7000 else 3500)
-
-example : hoechstNachKonkurrenz true false = 7000 ∧ hoechstNachKonkurrenz true true = 10000 ∧
-    hoechstNachKonkurrenz false false = 3500 ∧ hoechstNachKonkurrenz false true = 7000 := by decide
+example : abs2Hoechststrafe true false = some 7000 ∧ abs2Hoechststrafe true true = some 10000 ∧
+    abs2Hoechststrafe false false = none := by decide
 
 /-! ## Sicherstellung und Daten (§ 15 Abs 3, § 19 Abs 4) -/
 

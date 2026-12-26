@@ -38,7 +38,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 §§ 3, 5, 7, 8 und 9 stehen im RIS mit Fassungsbeginn 30. März 2018 (LGBl. Nr. 27/2018), §§ 4, 12, 13 seit 29. September 2012.
-Frühere Fassungen sind nicht gelesen. Jede Funktion gibt für Stichtage vor dem 30. März 2018 `none` (auch für §§ 4, 12 und 13, deren
+Frühere Fassungen sind nicht gelesen. Die Funktionen mit Stichtag oder Ereignistag geben für Tage vor dem 30. März 2018 `none` (auch für §§ 4, 12 und 13, deren
 Text seit 2012 gilt: die Verweise auf §§ 5 und 6 sind nur in der Fassung 2018 geprüft).
 
 ## Befunde
@@ -125,10 +125,15 @@ def ausuebungVerboten (stichtag : Datum) (o : Ort) : Option Bool :=
     some (match o with | .bewilligtesBordell => false | o => !o.hausbesuch)
   else none
 
-/-- § 3 Abs 3 Z 3: Die entgeltliche oder unentgeltliche Überlassung von Räumen an Personen, die dort anbahnen oder ausüben, ist
-außerhalb bewilligter Bordelle verboten. -/
-def ueberlassungVerboten (stichtag : Datum) (inBewilligtemBordell dortAnbahnungOderAusuebung : Bool) : Option Bool :=
-  if fassung2018Gilt stichtag then some (!inBewilligtemBordell && dortAnbahnungOderAusuebung) else none
+/-- § 3 Abs 3 Z 3: Die entgeltliche oder unentgeltliche Überlassung von Räumen außerhalb bewilligter Bordelle an Personen, die dort
+anbahnen oder ausüben, ist verboten. Für die eigene Wohnung beim zulässigen Hausbesuch (§ 13) sagt der Text nicht, ob die Person,
+die die Leistung in Anspruch nimmt, damit verboten Räume überlässt: `offen`. -/
+def ueberlassungVerboten (stichtag : Datum) (inBewilligtemBordell dortAnbahnungOderAusuebung zulaessigerHausbesuch : Bool) :
+    Option Wertung :=
+  if fassung2018Gilt stichtag then
+    some (if inBewilligtemBordell || !dortAnbahnungOderAusuebung then .nein
+      else if zulaessigerHausbesuch then .offen else .ja)
+  else none
 
 /-- Ein Hausbesuch mit Minderjährigen ist verboten, ohne sie erlaubt; die Anbahnung außerhalb eines Bordells ist auch dort verboten. -/
 theorem hausbesuch_minderjaehrige :
@@ -139,8 +144,11 @@ theorem hausbesuch_minderjaehrige :
     anbahnungVerboten ⟨2026, 1, 1⟩ (.wohnung true false) = some true ∧
     anbahnungVerboten ⟨2026, 1, 1⟩ .bewilligtesBordell = some false := by decide
 
-example : ueberlassungVerboten ⟨2026, 1, 1⟩ false true = some true ∧ ueberlassungVerboten ⟨2026, 1, 1⟩ true true = some false ∧
-    ueberlassungVerboten ⟨2026, 1, 1⟩ false false = some false ∧ ueberlassungVerboten ⟨2018, 1, 1⟩ false true = none := by decide
+example : ueberlassungVerboten ⟨2026, 1, 1⟩ false true false = some .ja ∧
+    ueberlassungVerboten ⟨2026, 1, 1⟩ true true false = some .nein ∧
+    ueberlassungVerboten ⟨2026, 1, 1⟩ false false false = some .nein ∧
+    ueberlassungVerboten ⟨2026, 1, 1⟩ false true true = some .offen ∧
+    ueberlassungVerboten ⟨2018, 1, 1⟩ false true false = none := by decide
 
 /-! ## Persönliche Voraussetzungen (§ 5 Abs 1 und 3) -/
 

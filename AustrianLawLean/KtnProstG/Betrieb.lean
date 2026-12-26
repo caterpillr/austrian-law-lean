@@ -32,9 +32,10 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 * LVwG Kärnten, 29. 11. 2018, KLVwG-1854/5/2018 (Rechtssatz): Das Gesetz kennt den Terminus ‚Verlängerung der Betriebsbewilligung‘ nicht; ein solcher
-  Antrag ist als Neuantrag zu werten. Das Modell rechnet ihn als neue Bewilligung (`antragsart`); dass dabei auch
-  die Voraussetzungen des § 7 lit b und h neu zu prüfen sind, ist eine **Anwendung**: § 11 Satz 3 nimmt nur die Änderung aus.
-  Derselbe Rechtsträger sagt, § 7 lit b sei nicht verfassungswidrig.
+  Antrag ist als Neuantrag zu werten. Das Modell rechnet ihn als neue Bewilligung (`antragsart`). Ein zweiter Rechtssatz derselben
+  Entscheidung geht davon aus, dass nach Ablauf der befristeten Bewilligung geänderte sachliche Voraussetzungen die neue
+  Bewilligung hindern, und hält § 7 lit b nicht für verfassungswidrig. Für § 7 lit h ist die neue Prüfung eine **Anwendung**
+  (§ 11 Satz 3 nimmt nur die Änderung aus).
 * LVwG Kärnten (vormals KUVS), 10. 4. 2014, KUVS-2199-2200/8/2013 (Rechtssatz): Ein Zeitungsinserat mit einem Angebot ist eine
   verbotene Anbahnung nach § 3 Abs 2 lit a.
 * VfGH, VwGH, Justiz und LVwG: Suche ‚Kärntner Prostitutionsgesetz‘ und nach den Normen §§ 7, 8, 9 (Suchstand 26. 12. 2026); zu § 8,
@@ -124,14 +125,14 @@ inductive Antragsteller where
   | natuerlich (staatsangehoerigOderGleichgestellt eigenberechtigt : Bool) (verlaesslich : Wertung)
   /-- Juristische Person mit Sitz im Inland oder gleichgestellt; sie muss einen Geschäftsführer bestellen (Abs 4), der die
   Voraussetzungen einer natürlichen Person erfüllt. -/
-  | juristisch (sitzInlandOderGleichgestellt : Bool) (geschaeftsfuehrer : Option Wertung)
+  | juristisch (sitzInlandOderGleichgestellt geschaeftsfuehrerBestellt : Bool) (geschaeftsfuehrer : Wertung)
 
-/-- § 6 Abs 1, 2 und 4: Sind die persönlichen Voraussetzungen erfüllt? Ohne Angabe zum Geschäftsführer (`none`) ist bei der
-juristischen Person nichts bestellt: `nein`. -/
+/-- § 6 Abs 1, 2 und 4: Sind die persönlichen Voraussetzungen erfüllt? Ohne bestellten Geschäftsführer scheidet die juristische
+Person aus. -/
 def persoenlichGeeignet (stichtag : Datum) : Antragsteller → Option Wertung
   | a => if ab2014 stichtag then some (match a with
       | .natuerlich s e v => Wertung.und (Wertung.ofBool (s && e)) v
-      | .juristisch s g => Wertung.und (Wertung.ofBool s) (match g with | some w => w | none => .nein)) else none
+      | .juristisch s b w => Wertung.und (Wertung.ofBool (s && b)) w) else none
 
 /-- § 6 Abs 5: Die verantwortliche Person muss dieselben persönlichen Voraussetzungen haben wie eine natürliche Person, die um die
 Bewilligung wirbt. -/
@@ -141,9 +142,10 @@ def verantwortlicheGeeignet (stichtag : Datum) (staatsangehoerigOderGleichgestel
 
 /-- Eine juristische Person ohne Geschäftsführer scheidet aus, die verantwortliche Person braucht dieselbe Staatsbürgerschaft. -/
 theorem juristisch_ohne_geschaeftsfuehrer :
-    persoenlichGeeignet ⟨2026, 1, 1⟩ (.juristisch true none) = some .nein ∧
-    persoenlichGeeignet ⟨2026, 1, 1⟩ (.juristisch true (some .ja)) = some .ja ∧
-    persoenlichGeeignet ⟨2026, 1, 1⟩ (.juristisch false (some .ja)) = some .nein ∧
+    persoenlichGeeignet ⟨2026, 1, 1⟩ (.juristisch true false .offen) = some .nein ∧
+    persoenlichGeeignet ⟨2026, 1, 1⟩ (.juristisch true true .ja) = some .ja ∧
+    persoenlichGeeignet ⟨2026, 1, 1⟩ (.juristisch true true .offen) = some .offen ∧
+    persoenlichGeeignet ⟨2026, 1, 1⟩ (.juristisch false true .ja) = some .nein ∧
     verantwortlicheGeeignet ⟨2026, 1, 1⟩ false true .ja = some .nein ∧
     verantwortlicheGeeignet ⟨2026, 1, 1⟩ true true .offen = some .offen ∧
     persoenlichGeeignet ⟨2013, 12, 31⟩ (.natuerlich true true .ja) = none := by decide
