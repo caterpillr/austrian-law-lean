@@ -19,22 +19,25 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 
 §§ 39 und 40 stehen im RIS seit 1. Jänner 2014 unverändert. Für Tage davor antworten die Funktionen mit `none`.
 
+**Annahme:** Das Gesetz ist anwendbar (§ 1 Abs 5). Ein „nein“ heißt: § 39 gibt kein Recht; eine Erlaubnis des Eigentümers oder
+ein anderes Recht bleibt möglich.
+
 ## Lesarten
 
 * **Eingefriedete Grundstücke:** Abs 3 nimmt sie von Abs 1 und 2 aus und erlaubt das Betreten ‚den Fischern‘ nach Anmeldung.
-  Ob darunter auch Ausschussmitglieder fallen, sagt der Text nicht; für sie bleibt das Ergebnis offen. Der Fischereiaufseher
-  darf sie nach § 58 Abs 2 lit a betreten (`Befugnisse`).
+  Der Fischereiaufseher darf sie in seinem Aufsichtsgebiet nach § 58 Abs 2 lit a betreten, Ausschussmitglieder bei der
+  Aufsicht ebenso (§ 57b Abs 2). Ob Ausschussmitglieder sonst unter ‚den Fischern‘ sind, ist offen.
 * **Befahren:** Nur zum Einbringen des Besatzes und zum Abfischen, auf dafür geeigneten Fahrwegen.
 
 ## Rechtsprechung
 
-Abfragen am 26. Dezember 2026 (VwGH, VfGH, LVwG, Justiz; Volltext „Wiener Fischereigesetz“): keine Entscheidung zu diesen
-Bestimmungen.
+Abfragen am 26. Dezember 2026 (VwGH, VfGH, LVwG, Justiz; Volltext „Wiener Fischereigesetz“): VwGH und Justiz keine
+Treffer, VfGH zwei, LVwG fünf. Nur LVwG-AV-555/001-2015 führt das Wiener Fischereigesetz unter seinen Normen (§§ 9, 10,
+61 Abs 1); keine Entscheidung zu diesen Bestimmungen. Die übrigen Treffer führen andere Gesetze und sind nicht gelesen.
 
 ## Befunde
 
-* **Ein Fischer darf nicht mit dem Auto ans Wasser (`befahren_nicht_zum_fischen`):** Zum Fischen selbst ist nur das Betreten
-  zu dulden.
+* **Kein Recht, zum Fischen ans Wasser zu fahren (`befahren_nicht_zum_fischen`):** § 39 gibt zum Fischen nur das Betreten.
 
 ## Nicht modelliert
 
@@ -75,6 +78,10 @@ structure Zugang where
   eingefriedet : Bool
   /-- Vorher beim Eigentümer oder den Hausinsassen angemeldet. -/
   angemeldet : Bool
+  /-- Ufergrundstück oder wasserführendes Grundstück. -/
+  uferOderWasser : Bool
+  /-- Im Aufsichtsgebiet des Aufsehers. -/
+  imAufsichtsgebiet : Bool
   deriving DecidableEq, Repr
 
 /-- Gehört der Zweck zu § 39 Abs 1? -/
@@ -88,17 +95,20 @@ def Zweck.befahrbar : Zweck → Bool
   | .abfischen => true
   | _ => false
 
-/-- § 39 Abs 1 und 3: Muss der Grundeigentümer den Zugang dulden bzw. ist er gestattet? Auf eingefriedeten Grundstücken gilt
-    nur Abs 3 (Anmeldung); für den Ausschuss und das Befahren dort ist das offen.
+/-- § 39 Abs 1 und 3 (mit § 58 Abs 2 lit a und § 57b Abs 2): Gibt das Gesetz das Recht zum Zugang? Nur auf Ufer- und
+    wasserführenden Grundstücken. Auf eingefriedeten Grundstücken gilt Abs 3 (Anmeldung); Aufseher und Ausschussmitglieder
+    dürfen sie bei der Aufsicht im Aufsichtsgebiet ohne Anmeldung betreten.
     @key p39/abs1
     @key p39/abs3 -/
-def gestattet (tag : Datum) (z : Zugang) : Option Wertung :=
+def zugangsrecht (tag : Datum) (z : Zugang) : Option Wertung :=
   if Datum.lt tag stand then none
   else if z.person = .sonstige then some nein
-  else if !z.zweck.zulaessig then some nein
+  else if !z.zweck.zulaessig || !z.uferOderWasser then some nein
   else if z.befahren && (!z.zweck.befahrbar || !z.geeigneterWeg) then some nein
   else if z.eingefriedet then
-    some (if !z.angemeldet then nein
+    some (if !z.befahren && z.zweck = .beaufsichtigen && z.imAufsichtsgebiet &&
+            (z.person = .aufseher || z.person = .ausschussmitglied) then ja
+      else if !z.angemeldet then nein
       else if z.befahren || z.person = .ausschussmitglied then offen
       else z.imNoetigenAusmass)
   else some z.imNoetigenAusmass
@@ -135,24 +145,28 @@ def sperreVerboten (tag : Datum) (grundeigentuemer behindertRueckkehr : Bool) : 
 
 /-- **Satz (§ 39 Abs 1):** Zum Fischen gibt es kein Befahrungsrecht, auf keinem Grundstück. -/
 theorem befahren_nicht_zum_fischen (tag : Datum) (h : Datum.lt tag stand = false) (z : Zugang) (hz : z.zweck = .fischen)
-    (hb : z.befahren = true) : gestattet tag z = some nein := by
-  unfold gestattet
+    (hb : z.befahren = true) : zugangsrecht tag z = some nein := by
+  unfold zugangsrecht
   simp [h, hz, hb, Zweck.zulaessig, Zweck.befahrbar]
 
 /-- Muster: Ufer betreten zum Fischen. -/
-def muster : Zugang := ⟨.lizenznehmer, .fischen, ja, false, false, false, false⟩
+def muster : Zugang := ⟨.lizenznehmer, .fischen, ja, false, false, false, false, true, true⟩
 
-example : gestattet ⟨2026, 5, 1⟩ { muster with befahren := true, geeigneterWeg := true } = some nein :=
+example : zugangsrecht ⟨2026, 5, 1⟩ { muster with befahren := true, geeigneterWeg := true } = some nein :=
   befahren_nicht_zum_fischen _ (by decide) _ rfl rfl
 
-example : gestattet ⟨2026, 5, 1⟩ muster = some ja ∧ gestattet ⟨2026, 5, 1⟩ { muster with person := .sonstige } = some nein ∧
-    gestattet ⟨2026, 5, 1⟩ { muster with zweck := .sonstiger } = some nein ∧
-    gestattet ⟨2026, 5, 1⟩ { muster with zweck := .abfischen, befahren := true, geeigneterWeg := true } = some ja ∧
-    gestattet ⟨2026, 5, 1⟩ { muster with zweck := .abfischen, befahren := true } = some nein ∧
-    gestattet ⟨2026, 5, 1⟩ { muster with eingefriedet := true } = some nein ∧
-    gestattet ⟨2026, 5, 1⟩ { muster with eingefriedet := true, angemeldet := true } = some ja ∧
-    gestattet ⟨2026, 5, 1⟩ { muster with eingefriedet := true, angemeldet := true, person := .ausschussmitglied } = some offen ∧
-    gestattet ⟨2026, 5, 1⟩ { muster with imNoetigenAusmass := offen } = some offen ∧ gestattet ⟨2013, 5, 1⟩ muster = none := by
+example : zugangsrecht ⟨2026, 5, 1⟩ muster = some ja ∧ zugangsrecht ⟨2026, 5, 1⟩ { muster with person := .sonstige } = some nein ∧
+    zugangsrecht ⟨2026, 5, 1⟩ { muster with zweck := .sonstiger } = some nein ∧
+    zugangsrecht ⟨2026, 5, 1⟩ { muster with zweck := .abfischen, befahren := true, geeigneterWeg := true } = some ja ∧
+    zugangsrecht ⟨2026, 5, 1⟩ { muster with zweck := .abfischen, befahren := true } = some nein ∧
+    zugangsrecht ⟨2026, 5, 1⟩ { muster with eingefriedet := true } = some nein ∧
+    zugangsrecht ⟨2026, 5, 1⟩ { muster with eingefriedet := true, angemeldet := true } = some ja ∧
+    zugangsrecht ⟨2026, 5, 1⟩ { muster with eingefriedet := true, angemeldet := true, person := .ausschussmitglied } = some offen ∧
+    zugangsrecht ⟨2026, 5, 1⟩ { muster with imNoetigenAusmass := offen } = some offen ∧
+    zugangsrecht ⟨2026, 5, 1⟩ { muster with uferOderWasser := false } = some nein ∧
+    zugangsrecht ⟨2026, 5, 1⟩ { muster with eingefriedet := true, person := .aufseher, zweck := .beaufsichtigen } = some ja ∧
+    zugangsrecht ⟨2026, 5, 1⟩ ⟨.aufseher, .beaufsichtigen, ja, false, false, true, false, true, false⟩ = some nein ∧
+    zugangsrecht ⟨2013, 5, 1⟩ muster = none := by
   decide
 
 example : entschaedigung true = true ∧ entschaedigung false = false ∧ befestigen ⟨2026, 5, 1⟩ ja false = some ja ∧

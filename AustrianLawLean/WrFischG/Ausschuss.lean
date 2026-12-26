@@ -29,14 +29,15 @@ Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 
 ## Rechtsprechung
 
-Abfragen am 26. Dezember 2026 (VwGH, VfGH, LVwG, Justiz; Volltext „Wiener Fischereigesetz“): keine Entscheidung zu diesen
-Bestimmungen.
+Abfragen am 26. Dezember 2026 (VwGH, VfGH, LVwG, Justiz; Volltext „Wiener Fischereigesetz“): VwGH und Justiz keine
+Treffer, VfGH zwei, LVwG fünf. Nur LVwG-AV-555/001-2015 führt das Wiener Fischereigesetz unter seinen Normen (§§ 9, 10,
+61 Abs 1); keine Entscheidung zu diesen Bestimmungen. Die übrigen Treffer führen andere Gesetze und sind nicht gelesen.
 
 ## Befunde
 
-* **Ein kleines Revier gibt keine Stimme (`unter_2500_keine_stimme`):** Wer weniger als 2500 m² bewirtschaftet, hat keine
-  Stimme, auch wenn er als Eigentümer eines verpachteten Eigenreviers oder als Pächter beitragspflichtig ist.
-* **Die Schwelle für einbezogene Gewässer fehlt:** § 26 Abs 1 verlangt „über 2500 m2“ nur für nicht in die Revierbildung
+* **Eine kleine Fläche gibt keine Stimme (`unter_2500_keine_stimme`):** Wessen Reviere und Fischwässer zusammen unter
+  2500 m² liegen, hat keine Stimme, auch wenn er beitragspflichtig ist.
+* **Die Flächenschwelle gilt nur ohne Revier:** § 26 Abs 1 verlangt „über 2500 m2“ nur für nicht in die Revierbildung
   einbezogene Fischwässer (`beitragspflichtig`).
 
 ## Nicht modelliert
@@ -64,7 +65,7 @@ def stand32 : Datum := ⟨2021, 12, 14⟩
 
 /-- Wer nach § 26 Abs 1 in Frage kommt. -/
 inductive Stellung where
-  /-- Eigentümer eines verpachteten Eigenreviers. -/
+  /-- Eigentümer eines verpachteten Eigenreviers (statt seiner zahlt der Pächter). -/
   | eigentuemerVerpachtet
   /-- Eigentümer eines nicht verpachteten Eigenreviers. -/
   | eigentuemerSelbst
@@ -78,13 +79,13 @@ inductive Stellung where
   | berechtigter23
   deriving DecidableEq, Repr
 
-/-- § 26 Abs 1: Ist ein jährlicher Wirtschaftsbeitrag zu entrichten? `none` für den selbst bewirtschaftenden Eigentümer
-    eines Eigenreviers: Abs 1 nennt ihn nicht (der Text schweigt).
+/-- § 26 Abs 1: Ist ein jährlicher Wirtschaftsbeitrag zu entrichten? „Jeder Eigentümer eines Fischereieigenrevieres, wenn das
+    Revier verpachtet ist, der Pächter“: Es zahlt der Eigentümer, bei Verpachtung an seiner Stelle der Pächter.
     @key p26/abs1/satz1 -/
 def beitragspflichtig (tag : Datum) (s : Stellung) : Option Bool :=
   if Datum.lt tag stand26 then none else
     match s with
-    | .eigentuemerSelbst => none
+    | .eigentuemerVerpachtet => some false
     | .ohneRevier f => some (decide (2500 < f))
     | _ => some true
 
@@ -106,7 +107,7 @@ def neuFestsetzen (unrichtigErmittelt : Wertung) : Wertung := unrichtigErmittelt
 
 /-- § 26 Abs 5: Darf der rückständige Beitrag am `tag` über Antrag des Ausschusses eingetrieben werden? Nur nach Mahnung mit
     Nachfrist von vier Wochen und Hinweis auf die Rechtsfolgen und fruchtlosem Ablauf; in den letzten Tagen offen, wenn das
-    Ende der Nachfrist strittig ist.
+    Ende der Nachfrist strittig ist. Annahme: Gemahnt wird erst nach Ablauf der Zahlungsfrist des Abs 3 (Zahlungsverzug).
     @key p26/abs5 -/
 def eintreibbar (mahnung tag : Datum) (mitFristUndHinweis bezahlt : Bool) : Option Wertung :=
   if Datum.lt mahnung stand26 then none else
@@ -162,8 +163,8 @@ example : stimmen ⟨2026, 5, 1⟩ true 2500 = some 1 ∧ stimmen ⟨2026, 5, 1�
     waehlbar ⟨2026, 5, 1⟩ 23 ja true false = some nein ∧ waehlbar ⟨2026, 5, 1⟩ 40 ja false false = some nein ∧
     waehlbar ⟨2026, 5, 1⟩ 40 ja true true = some nein ∧ waehlbar ⟨2026, 5, 1⟩ 40 offen true false = some offen := by decide
 
-example : beitragspflichtig ⟨2026, 1, 1⟩ .eigentuemerVerpachtet = some true ∧
-    beitragspflichtig ⟨2026, 1, 1⟩ .eigentuemerSelbst = none ∧
+example : beitragspflichtig ⟨2026, 1, 1⟩ .eigentuemerVerpachtet = some false ∧
+    beitragspflichtig ⟨2026, 1, 1⟩ .eigentuemerSelbst = some true ∧
     beitragspflichtig ⟨2026, 1, 1⟩ (.ohneRevier 2500) = some false ∧
     beitragspflichtig ⟨2026, 1, 1⟩ (.ohneRevier 2501) = some true ∧ beitragspflichtig ⟨2026, 1, 1⟩ .paechter = some true ∧
     neuFestsetzen offen = offen := by decide
