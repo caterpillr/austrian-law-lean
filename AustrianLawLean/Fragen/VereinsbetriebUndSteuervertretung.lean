@@ -14,26 +14,26 @@ Beispielfragen an `BAO.Geschaeftsbetrieb45`, `BAO.Zustaendigkeit49`, `BAO.Vertre
 namespace AustrianLawLean.Fragen.VereinsbetriebUndSteuervertretung
 
 open AustrianLawLean.BAO.Geschaeftsbetrieb45 in
-/-- **Frage:** Ihr gemeinnütziger Verein feiert 2026 gesellige Feste, zusammen 73 Stunden. Gilt das noch als kleines
-    Vereinsfest?
-    **Antwort:** Nein. Solche Veranstaltungen dürfen zusammen höchstens 72 Stunden im Jahr dauern. Die Stunden zählen
-    für jede Untergliederung ohne eigene Rechtspersönlichkeit gesondert, mindestens je Katastralgemeinde. -/
+/-- **Frage:** Ihr gemeinnütziger Verein ohne Untergliederungen feiert 2026 gesellige Feste, zusammen 73 Stunden. Gilt das
+    noch als Vereinsfest?
+    **Antwort:** Nein. Solche Feste dürfen zusammen höchstens 72 Stunden im Jahr dauern. -/
 theorem frage_vereinsfest_stunden :
     geschaeftsbetriebVeranstaltung { musterFest with minutenImJahr := 73 * 60 } = .nein := by
   decide
 
 open AustrianLawLean.BAO.Geschaeftsbetrieb45 in
-/-- **Frage:** Ihr gemeinnütziger Verein hat 2026 aus seinem Gewerbebetrieb 90 000 Euro Umsatz, und die Überschüsse
-    fließen in den Vereinszweck. Braucht er dafür einen eigenen Antrag beim Finanzamt?
-    **Antwort:** Nein. Bis 100 000 Euro Umsatz im Jahr gilt die Ausnahmegenehmigung als erteilt. Gezählt werden alle
-    solchen Betriebe zusammen. Der Betrieb selbst bleibt abgabepflichtig. -/
+/-- **Frage:** Ihr gemeinnütziger Verein hat 2026 aus Gewerbe-, land- und forstwirtschaftlichen und sonstigen
+    Geschäftsbetrieben zusammen 90 000 Euro Umsatz, und die Überschüsse fließen in den Vereinszweck. Braucht er dafür einen
+    eigenen Antrag beim Finanzamt?
+    **Antwort:** Nein. Bis 100 000 Euro Umsatz im Jahr gilt die Ausnahmegenehmigung als erteilt. Die Betriebe selbst bleiben
+    abgabepflichtig. -/
 theorem frage_vereinsumsatz :
-    bewilligungGilt 2026 9000000 .ja = .ja ∧ bewilligungGilt 2023 9000000 .ja = .nein := by
+    bewilligungGilt 2026 9000000 .ja = some .ja ∧ bewilligungGilt 2023 9000000 .ja = some .nein := by
   decide
 
 open AustrianLawLean.BAO.Zustaendigkeit49 in
-/-- **Frage:** Ihre GmbH hatte in den beiden letzten Steuererklärungen je 11 Millionen Euro Umsatz und sonst keine
-    Besonderheit. Ist 2026 das Finanzamt für Großbetriebe zuständig?
+/-- **Frage:** Ihre GmbH hatte in den beiden letzten Steuererklärungen je 11 Millionen Euro Umsatz, auch die Umsatzerlöse
+    im Jahresabschluss liegen darunter, und sonst hat sie keine Besonderheit. Ist 2026 das Finanzamt für Großbetriebe zuständig?
     **Antwort:** Nein. Seit 2026 liegt die Grenze bei mehr als 12,5 Millionen Euro, davor bei mehr als 10 Millionen.
     Für die Körperschaftsteuer ist daher das Finanzamt Österreich zuständig. -/
 theorem frage_grossbetrieb_gmbh :
@@ -47,7 +47,7 @@ open AustrianLawLean.BAO.Zustaendigkeit49 in
     **Antwort:** Nein. Die Grunderwerbsteuer ist ausdrücklich ausgenommen. Zuständig bleibt das Finanzamt
     Österreich. -/
 theorem frage_grunderwerbsteuer_amt :
-    amt ⟨2026, 3, 1⟩ musterGrossbetrieb false .ausgenommen = some .finanzamtOesterreich := by
+    amt ⟨2026, 3, 1⟩ musterGrossbetrieb false .grunderwerbsteuer = some .finanzamtOesterreich := by
   decide
 
 open AustrianLawLean.BAO.Zustaendigkeit49 in
@@ -56,7 +56,7 @@ open AustrianLawLean.BAO.Zustaendigkeit49 in
     **Antwort:** Ja, wenn es schriftlich ist und an das Finanzamt für Großbetriebe gerichtet ist. Es gilt dann als
     dort innerhalb der Frist eingebracht. -/
 theorem frage_falsches_finanzamt :
-    alsRechtzeitigBeimZielAmt .finanzamtGrossbetriebe true true true = some true := by
+    alsRechtzeitigBeimZielAmt ⟨2026, 3, 1⟩ .finanzamtGrossbetriebe false true true true = some true := by
   decide
 
 open AustrianLawLean.BAO.Vertretung80 in
@@ -69,9 +69,9 @@ theorem frage_vollmacht_kopie : nachweis ⟨2026, 3, 1⟩ false .kopie = .erbrac
 open AustrianLawLean.BAO.Datenschutz48e in
 /-- **Frage:** Sie wollen nach der Datenschutz-Grundverordnung Auskunft über Daten, die in Ihrem Steuerakt stehen.
     Bekommen Sie diese Auskunft auf diesem Weg?
-    **Antwort:** Nein. Für Daten in einem Akt gibt es nur die Akteneinsicht. Diese richtet sich nach den Regeln der
+    **Antwort:** Nein. Für Daten in einem Akt gibt es nur die Akteneinsicht. Diese richtet sich nach der
     Bundesabgabenordnung. -/
-theorem frage_auskunft_steuerakt : auskunft .nein true true = .akteneinsicht := by
+theorem frage_auskunft_steuerakt : auskunft ⟨2026, 3, 1⟩ .nein true true = some .akteneinsicht := by
   decide
 
 open AustrianLawLean.BAO.Befangenheit76 in

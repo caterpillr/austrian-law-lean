@@ -56,21 +56,46 @@ betreffen die Haftung nach § 9.
 * **VwGH Ra 2019/15/0115** (`ECLI:AT:VWGH:2020:RA2019150115.L02`): § 101 Abs 3 erlaubt die vereinfachte Zustellung an eine nach § 81
   vertretungsbefugte Person, wenn auf die Folge hingewiesen wird.
 
-Nicht abgefragt: VfGH.
+VfGH zu §§ 80, 81 und 83 (Trefferliste): E559/2014 und B287/78 betreffen die Haftung, B269/74 und B215/72 den früheren § 83 Abs 2; zu § 81
+keine. Keine dieser Entscheidungen ändert das Modell.
 
 ## Spannungen
 
+### Personengesellschaften ohne eigene Rechtspersönlichkeit: auch OG und KG
+**Art:** Höchstgericht
+
+**Wortlaut:** § 81 Abs 1 BAO spricht von einer ‚Personenvereinigung (Personengemeinschaft) ohne eigene Rechtspersönlichkeit‘. OG und KG sind nach
+§ 105 UGB rechtsfähig.
+
+**Rechtsprechung:** VwGH Ra 2022/13/0023 (15. 12. 2022), `ECLI:AT:VWGH:2022:RA2022130023.L01`: »insbesondere die offene Gesellschaft und die
+Kommanditgesellschaft als Personenvereinigung ohne eigene Rechtspersönlichkeit iSd § 81 Abs. 1 BAO zu beurteilen sind«.
+
+**Modell:** folgt der Rechtsprechung: ‚Gesellschaft ohne Rechtspersönlichkeit‘ umfasst hier auch die eingetragene Personengesellschaft
+(`pflichtige`, `vertretung`).
+
+### Vertreter nach der Liquidation nur, solange etwas abzuwickeln ist
+**Art:** Einschränkung
+
+**Wortlaut:** § 80 Abs 3 BAO nennt den Vertreter ‚der aufgelösten Gesellschaft mit beschränkter Haftung oder Flexiblen Kapitalgesellschaft nach
+Beendigung der Liquidation‘ ohne weitere Voraussetzung.
+
+**Rechtsprechung:** VwGH Ra 2023/16/0047 (30. 5. 2023), `ECLI:AT:VWGH:2023:RA2023160047.L02`: »Die Vertretungsregelung des § 80 Abs. 3 BAO
+führt nicht dazu, dass eine GmbH nicht ihre Parteifähigkeit verliert, wenn im Zeitpunkt der Löschung der vermögenslosen GmbH im Firmenbuch nach
+erfolgter Liquidation kein Abwicklungsbedarf mehr besteht.«
+
+**Modell:** rechnet nur, wer vertritt (`vertreterNachLiquidation`); ob die Gesellschaft noch besteht (Abwicklungsbedarf), prüft es nicht.
+
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* § 83 Abs 1 verweist auf § 86 Abs 1. Bis zum 31. Dezember 2026 hat § 86 keine Absätze; die Mängelbehebung steht dort erst in der Fassung ab
-  1. Jänner 2027 (BGBl. I Nr. 97/2025), § 83 gilt in dieser Fassung aber schon seit 1. Jänner 2026. Das Modell lässt die Pflicht bestehen und
-  rechnet die Folgen eines unbehobenen Mangels nicht.
+* § 83 Abs 1 verweist auf § 86 Abs 1; die Mängelbehebung steht dort erst in der Fassung ab 1. Jänner 2027. Siehe
+  `site/fehler/bao-83-abs-1-verweis-86-abs-1.md`. Das Modell lässt die Pflicht bestehen und rechnet die Folgen eines unbehobenen Mangels nicht.
 
 ## Befunde
 
 * **Befund:** Eine Kopie der unterschriebenen Vollmacht reicht, solange das Finanzamt das Original nicht verlangt (`bao_kopie_der_vollmacht`).
-* **Befund:** Nach der Liquidation einer GmbH vertritt sie, wer die Bücher aufbewahren muss oder zuletzt musste (`bao_nach_liquidation`).
-* **Befund:** Bei einer Gesellschaft ohne Rechtspersönlichkeit treffen die Pflichten zuerst die Geschäftsführer, sonst alle Gesellschafter
+* **Befund:** Muss nach der Liquidation einer GmbH noch etwas abgewickelt werden, vertritt sie, wer die Bücher aufbewahren muss oder zuletzt
+  musste (`bao_nach_liquidation`).
+* **Befund:** Bei einer Gesellschaft ohne Rechtspersönlichkeit (dazu zählen für das Finanzamt auch OG und KG) treffen die Pflichten zuerst die Geschäftsführer, sonst alle Gesellschafter
   (`bao_gesellschaft_pflichtige`).
 
 **Annahmen:** ‚Vertreten lassen‘ nach § 83 Abs 1 erfasst nur die drei genannten Arten von Personen; ein anderes Gebilde führt das Modell als
@@ -85,6 +110,11 @@ Wirtschaftstreuhänder nach § 77 Abs 11 WTBG 2017).
 ## Stellen
 
 @nicht-modelliert p80/abs1/satz2: Die Sorgepflicht für die Entrichtung hat hier keine eigene Folge; die Folge ist die Haftung nach § 9 (anderes Paket).
+@nicht-modelliert p81/abs4: Die Pflichten des § 80 Abs 1 treffen auch die Vertreter der Gemeinschaft: Verweis ohne eigene Voraussetzung.
+@nicht-modelliert p81/abs5: Ein neuer Gesellschafter ändert an Namhaftmachung und Bestellung nichts: die Rechtsfolge hängt an keinem Merkmal.
+@nicht-modelliert p81/abs9: Abs 1 bis 4 gelten auch für Vermögensmassen: Verweis.
+@nicht-modelliert p81/abs10: Wirkung im Beschwerdeverfahren: die Rechtsfolge hängt an keinem weiteren Merkmal.
+@nicht-modelliert p83/abs5: Der Vollmachtgeber darf sich weiter selbst wenden und äußern: ohne Voraussetzung.
 @nicht-modelliert p83/abs1/s1/satz2: Inhalt und Umfang der Vollmacht richten sich nach bürgerlichem Recht: Verweis.
 
 Keine Rechtsauskunft. Siehe README.
@@ -130,9 +160,6 @@ def pflichttraeger : Vertretener → Pflichttraeger
   | .verwaltetesVermoegen => .vermoegensverwalter
   | .sonst => .nichtGeregelt
 
-/-- § 80 Abs 2: Die Verwalter haben die Pflichten nur für den Teil, den ihre Verwaltung erfasst. -/
-def verwalterPflicht (imVerwaltungsbereich : Bool) : Bool := imVerwaltungsbereich
-
 /-- Die Gesellschaftsformen, für die § 80 Abs 3 einen Vertreter nach der Liquidation nennt. -/
 inductive Form where
   /-- Gesellschaft mit beschränkter Haftung. -/
@@ -167,8 +194,7 @@ theorem bao_nach_liquidation :
     vertreterNachLiquidation .flexKapG ⟨2025, 3, 1⟩ = .aufbewahrer ∧
     vertreterNachLiquidation .andere ⟨2025, 3, 1⟩ = .nichtGeregelt ∧
     pflichttraeger .juristischePerson = .vertreter ∧ pflichttraeger .verwaltetesVermoegen = .vermoegensverwalter ∧
-    pflichttraeger .natuerlichePersonMitVertreter = .vertreter ∧ pflichttraeger .sonst = .nichtGeregelt ∧
-    verwalterPflicht true = true ∧ verwalterPflicht false = false := by decide
+    pflichttraeger .natuerlichePersonMitVertreter = .vertreter ∧ pflichttraeger .sonst = .nichtGeregelt := by decide
 
 /-! ## Gesellschaften ohne Rechtspersönlichkeit und Vermögensmassen (§ 81) -/
 
@@ -180,7 +206,7 @@ inductive Verpflichtete where
   | gesellschafter
   deriving DecidableEq, Repr
 
-/-- § 81 Abs 1: Geschäftsführer vor Gesellschaftern.
+/-- § 81 Abs 1: Geschäftsführer vor Gesellschaftern. Nach der Rechtsprechung des VwGH gilt die Bestimmung auch für OG und KG.
     @key p81/abs1 -/
 def pflichtige (geschaeftsfuehrerVorhanden : Bool) : Verpflichtete :=
   if geschaeftsfuehrerVorhanden then .geschaeftsfuehrer else .gesellschafter
@@ -232,36 +258,48 @@ theorem bao_widerruf_beispiele :
     widerrufPflicht true .nein = .ja ∧ widerrufPflicht false .ja = .ja ∧ widerrufPflicht false .nein = .nein ∧
     widerrufPflicht false .offen = .offen := by decide
 
-/-- § 81 Abs 6 Satz 2 und Abs 8: Bleibt eine Vertretungsbefugnis bestehen (nach Beendigung der Gemeinschaft oder für die Zeit vor dem
-    Ausscheiden)? `widersprochen`: Ein zuletzt Beteiligter bzw. der Ausgeschiedene oder die vertretungsbefugte Person hat widersprochen;
-    `entgegenstehend`: andere Rechtsvorschriften stehen entgegen (nur Abs 6).
-    @key p81/abs6/satz2, p81/abs8 -/
-def befugnisBleibt (widersprochen entgegenstehend : Bool) : Bool := !widersprochen && !entgegenstehend
+/-- § 81 Abs 6 Satz 2: Bleibt die Vertretungsbefugnis nach Beendigung der Gemeinschaft bestehen? `widersprochen`: ein zuletzt
+    Beteiligter oder die vertretungsbefugte Person hat widersprochen; `entgegenstehend`: andere Rechtsvorschriften stehen entgegen.
+    @key p81/abs6/satz2 -/
+def befugnisBleibtNachBeendigung (widersprochen entgegenstehend : Bool) : Bool := !widersprochen && !entgegenstehend
 
-/-- § 81 Abs 7: Wer empfängt die an alle Gesellschafter gerichtete Ausfertigung? Während des Bestands der für die Gemeinschaft
-    Zustellungsbevollmächtigte, danach die nach Abs 6 befugte Person, wenn keine eigene namhaft ist.
+/-- § 81 Abs 8: Bleibt die Befugnis nach dem Ausscheiden eines Mitglieds? Nur für Maßnahmen, die Zeiträume und Zeitpunkte vor dem
+    Ausscheiden betreffen (`betrifftZeitraumVorAusscheiden`). `none`: für spätere sagt Abs 8 nichts.
+    @key p81/abs8 -/
+def befugnisBleibtNachAusscheiden (betrifftZeitraumVorAusscheiden widersprochen : Bool) : Option Bool :=
+  if betrifftZeitraumVorAusscheiden then some (!widersprochen) else none
+
+/-- Wer eine an alle Gesellschafter gerichtete Ausfertigung empfängt (§ 81 Abs 7). -/
+inductive Zustellempfaenger where
+  /-- Der für die Gemeinschaft Zustellungsbevollmächtigte. -/
+  | zustellungsbevollmaechtigter
+  /-- Die nach Abs 6 vertretungsbefugte Person. -/
+  | nachAbs6Befugter
+  /-- Die eigens namhaft gemachte Person. -/
+  | eigensNamhafter
+  deriving DecidableEq, Repr
+
+/-- § 81 Abs 7: Wer empfängt die Ausfertigung? `anAlleGerichtet`: die Ausfertigung richtet sich an alle Gesellschafter (nur dann
+    gilt Abs 7); `beendet`: die Gemeinschaft ist beendet; danach die nach Abs 6 befugte Person, wenn keine eigene namhaft ist und
+    nicht widersprochen wurde (Satz 3). `none`: Abs 7 bestimmt keinen Empfänger.
     @key p81/abs7 -/
-def zustellEmpfaenger (beendet eigenerNamhaft nachAbs6Befugt : Bool) : Option Verpflichtete :=
-  if !beendet then some .geschaeftsfuehrer
-  else if eigenerNamhaft then none
-  else if nachAbs6Befugt then some .geschaeftsfuehrer else none
-
-/-- § 81 Abs 4 und 9: Die Pflichten des § 80 Abs 1 treffen auch die Vertreter der Gemeinschaft; Abs 1 bis 4 gelten auch für
-    besteuerte Vermögensmassen.
-    @key p81/abs4, p81/abs9 -/
-def alsVertreterVerpflichtet (gemeinschaft vermoegensmasse : Bool) : Bool := gemeinschaft || vermoegensmasse
-
-/-- § 81 Abs 5 und 10: Ein neuer Gesellschafter ändert nichts; Namhaftmachung und Bestellung wirken auch im Beschwerdeverfahren.
-    @key p81/abs5, p81/abs10 -/
-def wirktFort (namhaftOderBestellt : Bool) (_neuerGesellschafter _beschwerdeverfahren : Bool) : Bool := namhaftOderBestellt
+def zustellEmpfaenger (anAlleGerichtet beendet eigenerNamhaft nachAbs6Befugt widersprochen : Bool) : Option Zustellempfaenger :=
+  if !anAlleGerichtet then none
+  else if !beendet then some .zustellungsbevollmaechtigter
+  else if eigenerNamhaft then some .eigensNamhafter
+  else if nachAbs6Befugt && !widersprochen then some .nachAbs6Befugter else none
 
 theorem bao_fortwirken :
-    wirktFort true true true = wirktFort true false false ∧ wirktFort false true true = false ∧
-    befugnisBleibt false false = true ∧ befugnisBleibt true false = false ∧ befugnisBleibt false true = false ∧
-    zustellEmpfaenger false true false = some .geschaeftsfuehrer ∧ zustellEmpfaenger true false true = some .geschaeftsfuehrer ∧
-    zustellEmpfaenger true true true = none ∧ zustellEmpfaenger true false false = none ∧
-    alsVertreterVerpflichtet true false = true ∧ alsVertreterVerpflichtet false true = true ∧
-    alsVertreterVerpflichtet false false = false := by decide
+    befugnisBleibtNachBeendigung false false = true ∧ befugnisBleibtNachBeendigung true false = false ∧
+    befugnisBleibtNachBeendigung false true = false ∧ befugnisBleibtNachAusscheiden true false = some true ∧
+    befugnisBleibtNachAusscheiden true true = some false ∧ befugnisBleibtNachAusscheiden false false = none := by decide
+
+theorem bao_zustellung_an_alle :
+    zustellEmpfaenger true false false false false = some .zustellungsbevollmaechtigter ∧
+    zustellEmpfaenger true true false true false = some .nachAbs6Befugter ∧
+    zustellEmpfaenger true true true true false = some .eigensNamhafter ∧
+    zustellEmpfaenger true true false true true = none ∧ zustellEmpfaenger true true false false false = none ∧
+    zustellEmpfaenger false false false false false = none := by decide
 
 /-- § 81 Abs 6 Satz 1: Nach Beendigung der Gemeinschaft (§ 19 Abs 2) gelten Abs 1, 2 und 4 für die zuletzt Beteiligten.
     @key p81/abs6/satz1 -/
@@ -345,8 +383,8 @@ inductive Nachweisweg where
   | kopieAndererWeg
   /-- Mündlich vor der Abgabenbehörde mit Niederschrift. -/
   | muendlichVorBehoerde
-  /-- Berufung auf die Bevollmächtigung durch Rechtsanwalt oder Notar. -/
-  | berufungAnwaltNotar
+  /-- Berufung auf die Bevollmächtigung durch Rechtsanwalt, Notar oder Wirtschaftstreuhänder (Berufsrecht). -/
+  | berufungBerufsrecht
   deriving DecidableEq, Repr
 
 /-- Ergebnis eines Nachweises. -/
@@ -360,7 +398,8 @@ inductive Nachweis where
   deriving DecidableEq, Repr
 
 /-- § 83 Abs 1 Satz 1 des Schlussteils, Abs 1 Satz 3, Abs 2 und 3 (Fassung ab 1. Jänner 2026); `originalVerlangt`: die Behörde
-    verlangt das Original. Für die Berufung auf die Vollmacht gilt § 8 Abs 1 RAO und § 5 Abs 4a NO.
+    verlangt das Original. Für die Berufung auf die Vollmacht gilt das Berufsrecht: § 8 Abs 1 RAO, § 5 Abs 4a NO und § 77 Abs 11
+    WTBG 2017.
     @key p83/abs1/s1/satz1, p83/abs1/s1/satz3, p83/abs2, p83/abs3 -/
 def nachweis (tag : Datum) (originalVerlangt : Bool) : Nachweisweg → Nachweis
   | .original => .erbracht
@@ -368,13 +407,13 @@ def nachweis (tag : Datum) (originalVerlangt : Bool) : Nachweisweg → Nachweis
     if Datum.lt tag ⟨2026, 1, 1⟩ then .nichtGeregelt else if originalVerlangt then .mangelZuBeheben else .erbracht
   | .kopieAndererWeg => .nichtGeregelt
   | .muendlichVorBehoerde => .erbracht
-  | .berufungAnwaltNotar => .erbracht
+  | .berufungBerufsrecht => .erbracht
 
 theorem bao_kopie_der_vollmacht :
     nachweis ⟨2026, 1, 1⟩ false .kopie = .erbracht ∧ nachweis ⟨2026, 1, 1⟩ true .kopie = .mangelZuBeheben ∧
     nachweis ⟨2025, 12, 31⟩ false .kopie = .nichtGeregelt ∧ nachweis ⟨2026, 3, 1⟩ true .original = .erbracht ∧
     nachweis ⟨2026, 3, 1⟩ false .kopieAndererWeg = .nichtGeregelt ∧ nachweis ⟨2025, 3, 1⟩ true .muendlichVorBehoerde = .erbracht ∧
-    nachweis ⟨2026, 3, 1⟩ true .berufungAnwaltNotar = .erbracht := by decide
+    nachweis ⟨2026, 3, 1⟩ true .berufungBerufsrecht = .erbracht := by decide
 
 /-- § 83 Abs 4: Kann die Behörde von einer ausdrücklichen Vollmacht absehen („kann“)? Seit 2026 nur beim Angestellten der Partei,
     davor auch bei amtsbekannten Angehörigen, Haushaltsangehörigen und Angestellten; immer ohne Zweifel an Bestand und Umfang.
@@ -382,15 +421,9 @@ theorem bao_kopie_der_vollmacht :
 def absehenMoeglich (tag : Datum) (angestellter amtsbekannterAngehoerigerOderHaushalt zweifel : Bool) : Bool :=
   (angestellter || (Datum.lt tag ⟨2026, 1, 1⟩ && amtsbekannterAngehoerigerOderHaushalt)) && !zweifel
 
-/-- § 83 Abs 5: Die Bestellung eines Bevollmächtigten hindert weder die Behörde, sich an den Vollmachtgeber zu wenden, noch dessen
-    eigene Erklärungen.
-    @key p83/abs5 -/
-def vollmachtgeberDirekt (_bevollmaechtigterBestellt : Bool) : Bool := true
-
 theorem bao_vollmacht_angestellte :
     absehenMoeglich ⟨2026, 3, 1⟩ true false false = true ∧ absehenMoeglich ⟨2026, 3, 1⟩ true false true = false ∧
     absehenMoeglich ⟨2026, 1, 1⟩ false true false = false ∧ absehenMoeglich ⟨2025, 12, 31⟩ false true false = true ∧
-    absehenMoeglich ⟨2025, 12, 31⟩ false false false = false ∧
-    vollmachtgeberDirekt true = vollmachtgeberDirekt false ∧ vollmachtgeberDirekt true = true := by decide
+    absehenMoeglich ⟨2025, 12, 31⟩ false false false = false := by decide
 
 end AustrianLawLean.BAO.Vertretung80

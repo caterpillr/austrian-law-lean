@@ -53,22 +53,36 @@ VwGH über `ris.py judikatur "BAO §45"`, `"BAO §45a"` und `"BAO §47"` abgefra
 * **VwGH 2001/14/0037** (`ECLI:AT:VWGH:2005:2001140037.X04`): »Eine allfällige fiktive Ausnahmebewilligung im Sinne des § 45a BAO bedarf keines
   Ausspruches in Bescheidform.«
 
-Nicht abgefragt: VfGH.
+VfGH zu §§ 45, 45a, 47 nicht abgefragt. VwGH zu § 45a: Ra 2023/15/0030, 2001/14/0037, 98/14/0006 und 90/15/0068 (Trefferliste).
 
 ## Spannungen
+
+### Unentbehrlicher Hilfsbetrieb: nicht ‚nur‘ im strengen Sinn
+**Art:** Einschränkung
+
+**Wortlaut:** § 45 Abs 2 lit b BAO: „Die genannten Zwecke dürfen nicht anders als durch den wirtschaftlichen Geschäftsbetrieb erreichbar sein.“
+
+**Rechtsprechung:** VwGH Ra 2024/13/0132 (2026), `ECLI:AT:VWGH:2026:RA2024130132.L08`: »Das Erfordernis in § 45 Abs. 2 lit. b BAO, wonach ein
+unentbehrlicher Hilfsbetrieb dann vorliegt, wenn der Zweck der Körperschaft nur durch den Geschäftsbetrieb erreichbar sein darf, ist nicht so zu
+verstehen, dass es überhaupt keine andere Möglichkeit zur Erfüllung des Zweckes einer gemeinnützigen Körperschaft geben darf«.
+
+**Modell:** ‚nur so erreichbar‘ ist eine Wertung, in die die Rechtsprechung eingeht (`unentbehrlich`).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * § 45 Abs 1a Satz 4 sagt nur, wann ein Auftritt unschädlich ist. Über 1 000 Euro je Stunde lässt das Modell offen, ob Satz 3 greift.
 * § 45 Abs 1 Satz 2 sagt, wann die Voraussetzung gegeben ist. Ob sie sonst fehlt, lässt das Modell offen.
+* § 45a gilt in der verglichenen Fassung für Umsätze ab 2002 (§ 323 Abs 9 Satz 1); für frühere Jahre rechnet das Modell die Grenze nicht.
 
 ## Befunde
 
-* **Befund:** Ein Vereinsfest bleibt nach dem Gesetz bei höchstens 72 Stunden im Jahr, je Katastralgemeinde gesondert
-  (`bao_72_stunden`).
+* **Befund:** Gesellige Feste eines Vereins dürfen zusammen höchstens 72 Stunden im Jahr dauern; bei Untergliederungen ohne eigene
+  Rechtspersönlichkeit zählt jede für sich (`bao_72_stunden`).
 * **Befund:** Die Umsatzgrenze der automatischen Ausnahmegenehmigung liegt seit 2024 bei 100 000 Euro, davor bei 40 000 Euro
   (`bao_umsatzgrenze`).
-* **Befund:** Wird die Verpflegung einem Unternehmer übertragen, ändert das an der Veranstaltung nichts (`bao_verpflegung_egal`).
+* **Befund:** Hat ein Unternehmer die Verpflegung übernommen, schadet bezahlte Hilfe dabei dem Fest nicht (`bao_verpflegung_unternehmer`).
+* **Befund:** Ein Betrieb, der weder unentbehrlich ist noch als Mittel zum Zweck dient, nimmt die Begünstigung nicht, wenn eine
+  Ausnahmegenehmigung erteilt ist oder als erteilt gilt (`bao_kleine_kantine`).
 
 **Annahmen:** Die Gesamtrichtung, die Erreichbarkeit nur durch den Betrieb, der Wettbewerb und die Eigenorganisation sind Wertungen.
 Ein Veranlagungszeitraum ist ein Kalenderjahr.
@@ -85,7 +99,7 @@ Ein Veranlagungszeitraum ist ein Kalenderjahr.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 45 bis 47 BAO, VwGH Ra 2019/15/0046, Ra 2023/15/0030, Ra 2024/13/0132, Ro 2025/15/0029 | `bao_hilfsbetriebe`, `bao_72_stunden`, `bao_umsatzgrenze`
+-- Modultabelle: §§ 45 bis 47 BAO, VwGH Ra 2019/15/0046, Ra 2023/15/0030, Ra 2024/13/0132, Ro 2025/15/0029 | `bao_hilfsbetriebe`, `bao_72_stunden`, `bao_umsatzgrenze`, `bao_kleine_kantine`
 
 namespace AustrianLawLean.BAO.Geschaeftsbetrieb45
 
@@ -116,22 +130,25 @@ structure Einordnung where
   betriebAbgabepflichtig : Wertung
   deriving DecidableEq, Repr
 
-/-- § 45 Abs 1 bis 3: `unentb` das Ergebnis aus Abs 2, `mittel` aus Abs 1. Trifft keines zu, gilt § 44 (Begünstigung nur mit
-    Ausnahmegenehmigung oder § 45a).
+/-- § 45 Abs 1 bis 3: `unentb` das Ergebnis aus Abs 2, `mittel` aus Abs 1. Trifft keines zu, gilt § 44: Die Begünstigung bleibt
+    dann nur mit `genehmigung` (Ausnahmegenehmigung nach § 44 Abs 2 erteilt oder nach § 45a als erteilt geltend).
     @key p45/abs3 -/
-def einordnung (mittel unentb : Wertung) : Einordnung :=
+def einordnung (mittel unentb genehmigung : Wertung) : Einordnung :=
   match unentb, mittel with
   | .ja, _ => ⟨.ja, .nein⟩
   | .nein, .ja => ⟨.ja, .ja⟩
-  | .nein, .nein => ⟨.nein, .ja⟩
-  | .nein, .offen => ⟨.offen, .ja⟩
+  | .nein, .nein => ⟨genehmigung, .ja⟩
+  | .nein, .offen => ⟨Wertung.oder genehmigung .offen, .ja⟩
   | .offen, .ja => ⟨.ja, .offen⟩
-  | .offen, _ => ⟨.offen, .offen⟩
+  | .offen, _ => ⟨Wertung.oder genehmigung .offen, .offen⟩
 
 theorem bao_hilfsbetriebe :
-    einordnung .ja .ja = ⟨.ja, .nein⟩ ∧ einordnung .nein .ja = ⟨.ja, .nein⟩ ∧ einordnung .ja .nein = ⟨.ja, .ja⟩ ∧
-    einordnung .nein .nein = ⟨.nein, .ja⟩ ∧ einordnung .offen .nein = ⟨.offen, .ja⟩ ∧ einordnung .ja .offen = ⟨.ja, .offen⟩ ∧
-    einordnung .nein .offen = ⟨.offen, .offen⟩ ∧ einordnung .offen .offen = ⟨.offen, .offen⟩ ∧
+    einordnung .ja .ja .nein = ⟨.ja, .nein⟩ ∧ einordnung .nein .ja .nein = ⟨.ja, .nein⟩ ∧ einordnung .ja .nein .nein = ⟨.ja, .ja⟩ ∧
+    einordnung .nein .nein .nein = ⟨.nein, .ja⟩ ∧ einordnung .nein .nein .ja = ⟨.ja, .ja⟩ ∧
+    einordnung .nein .nein .offen = ⟨.offen, .ja⟩ ∧ einordnung .offen .nein .nein = ⟨.offen, .ja⟩ ∧
+    einordnung .offen .nein .ja = ⟨.ja, .ja⟩ ∧ einordnung .ja .offen .nein = ⟨.ja, .offen⟩ ∧
+    einordnung .nein .offen .nein = ⟨.offen, .offen⟩ ∧ einordnung .nein .offen .ja = ⟨.ja, .offen⟩ ∧
+    einordnung .offen .offen .nein = ⟨.offen, .offen⟩ ∧
     mittelZumZweck .ja .ja = .ja ∧ mittelZumZweck .ja .nein = .offen ∧ mittelZumZweck .nein .ja = .offen ∧
     unentbehrlich .ja .ja .ja = .ja ∧ unentbehrlich .nein .ja .ja = .nein ∧ unentbehrlich .ja .nein .ja = .nein ∧
     unentbehrlich .ja .ja .nein = .nein ∧ unentbehrlich .ja .offen .ja = .offen := by decide
@@ -144,8 +161,12 @@ structure Veranstaltung where
   tag : Datum
   /-- Organisation und Durchführung im Wesentlichen durch Mitglieder oder Angehörige. -/
   eigeneOrganisation : Wertung
-  /-- Fremde Dritte arbeiten gegen Entgelt mit (Auftritte von Künstlergruppen ausgenommen). -/
+  /-- Die tragenden Körperschaften erfüllen die Voraussetzungen einer Begünstigung im Übrigen (Satz 1). -/
+  uebrigeVoraussetzungen : Wertung
+  /-- Fremde Dritte arbeiten gegen Entgelt mit, außerhalb der Verpflegung (Auftritte von Künstlergruppen ausgenommen). -/
   entgeltlicheMithilfe : Bool
+  /-- Fremde Dritte arbeiten gegen Entgelt bei der Verpflegung mit. -/
+  entgeltlicheVerpflegungshilfe : Bool
   /-- Höchste Gage je Künstlergruppe und Stunde in Cent. -/
   gageJeStunde : Nat
   /-- Die Verpflegung ist ganz oder teilweise einem Unternehmer übertragen. -/
@@ -170,16 +191,18 @@ def mithilfeUnschaedlich (entgeltlicheMithilfe : Bool) (gageJeStundeCent : Nat) 
   if entgeltlicheMithilfe then .nein
   else if gageJeStundeCent ≤ 100000 then .ja else .offen
 
-/-- § 45 Abs 1a Satz 1, 2 und 5 mit 3, 4 und 6: Ist die Veranstaltung ein Geschäftsbetrieb im Sinn des Abs 1? Die Verpflegung durch
-    einen Unternehmer gehört nicht zur Veranstaltung. Vor 2016 gab es Abs 1a nicht.
+/-- § 45 Abs 1a Satz 1, 2 und 5 mit 3, 4 und 6: Ist die Veranstaltung ein Geschäftsbetrieb im Sinn des Abs 1? Eine einem
+    Unternehmer übertragene Verpflegung gehört nicht zur Veranstaltung, bezahlte Hilfe dabei zählt dann nicht. Vor 2016 gab es
+    Abs 1a nicht.
     @key p45/abs1a/satz1, p45/abs1a/satz2, p45/abs1a/satz5 -/
 def geschaeftsbetriebVeranstaltung (v : Veranstaltung) : Wertung :=
   if Datum.lt v.tag ⟨2016, 1, 1⟩ then .offen
   else if !dauerImRahmen v.minutenImJahr then .nein
-  else Wertung.und v.eigeneOrganisation (mithilfeUnschaedlich v.entgeltlicheMithilfe v.gageJeStunde)
+  else Wertung.und v.uebrigeVoraussetzungen (Wertung.und v.eigeneOrganisation
+    (mithilfeUnschaedlich (v.entgeltlicheMithilfe || (v.entgeltlicheVerpflegungshilfe && !v.verpflegungUebertragen)) v.gageJeStunde))
 
 /-- Beispiel: ein Fest mit 20 Stunden, Band um 800 Euro je Stunde, Verpflegung vom Wirt. -/
-def musterFest : Veranstaltung := ⟨⟨2026, 6, 20⟩, .ja, false, 80000, true, 20 * 60⟩
+def musterFest : Veranstaltung := ⟨⟨2026, 6, 20⟩, .ja, .ja, false, false, 80000, true, 20 * 60⟩
 
 theorem bao_72_stunden :
     dauerImRahmen (72 * 60) = true ∧ dauerImRahmen (72 * 60 + 1) = false ∧
@@ -191,29 +214,53 @@ theorem bao_72_stunden :
     geschaeftsbetriebVeranstaltung { musterFest with entgeltlicheMithilfe := true } = .nein ∧
     geschaeftsbetriebVeranstaltung { musterFest with gageJeStunde := 100001 } = .offen ∧
     geschaeftsbetriebVeranstaltung { musterFest with gageJeStunde := 100000 } = .ja ∧
-    geschaeftsbetriebVeranstaltung { musterFest with eigeneOrganisation := .nein } = .nein := by decide
+    geschaeftsbetriebVeranstaltung { musterFest with eigeneOrganisation := .nein } = .nein ∧
+    geschaeftsbetriebVeranstaltung { musterFest with uebrigeVoraussetzungen := .nein } = .nein ∧
+    geschaeftsbetriebVeranstaltung { musterFest with uebrigeVoraussetzungen := .offen } = .offen := by decide
 
-theorem bao_verpflegung_egal (v : Veranstaltung) :
-    geschaeftsbetriebVeranstaltung { v with verpflegungUebertragen := true } =
-      geschaeftsbetriebVeranstaltung { v with verpflegungUebertragen := false } := rfl
+theorem bao_verpflegung_unternehmer (v : Veranstaltung) :
+    geschaeftsbetriebVeranstaltung { v with verpflegungUebertragen := true, entgeltlicheVerpflegungshilfe := true } =
+      geschaeftsbetriebVeranstaltung { v with verpflegungUebertragen := true, entgeltlicheVerpflegungshilfe := false } := by
+  simp [geschaeftsbetriebVeranstaltung]
+
+theorem bao_verpflegung_selbst :
+    geschaeftsbetriebVeranstaltung { musterFest with verpflegungUebertragen := false, entgeltlicheVerpflegungshilfe := true } = .nein ∧
+    geschaeftsbetriebVeranstaltung { musterFest with verpflegungUebertragen := false } = .ja ∧
+    geschaeftsbetriebVeranstaltung { musterFest with entgeltlicheVerpflegungshilfe := true } = .ja := by decide
 
 /-! ## Automatische Ausnahmegenehmigung (§ 45a) -/
 
-/-- Die Umsatzgrenze des § 45a in Cent für den Veranlagungszeitraum: 40 000 Euro bis 2023, 100 000 Euro ab 2024.
+/-- Die Umsatzgrenze des § 45a in Cent für den Veranlagungszeitraum: 40 000 Euro bis 2023, 100 000 Euro ab 2024. `none`: vor
+    2002 (§ 323 Abs 9 Satz 1).
     @key p45a/t1/satz1 -/
-def umsatzGrenze (jahr : Nat) : Nat := if jahr < 2024 then 4000000 else 10000000
+def umsatzGrenze (jahr : Nat) : Option Nat :=
+  if jahr < 2002 then none else some (if jahr < 2024 then 4000000 else 10000000)
 
 /-- § 45a: Gilt die Bewilligung als erteilt (Abgabepflicht der Betriebe bleibt, Begünstigung unberührt)? `umsatzCent`: Umsätze nach
-    § 1 Abs 1 Z 1 und 2 UStG aller Betriebe im Jahr; `ueberschuesseFoerdern`: Satz 2. Liegt der Umsatz über der Grenze, gilt die
-    Bewilligung nicht schon als erteilt (dann bleibt der Antrag nach § 44 Abs 2).
+    § 1 Abs 1 Z 1 und 2 UStG im Jahr aus land- und forstwirtschaftlichen Betrieben, Gewerbebetrieben und wirtschaftlichen
+    Geschäftsbetrieben gemäß § 45 Abs 3 zusammen (Hilfsbetriebe zählen nicht); `ueberschuesseFoerdern`: Satz 2. Über der Grenze gilt
+    die Bewilligung nicht schon als erteilt (dann bleibt der Antrag nach § 44 Abs 2). `none`: vor 2002.
     @key p45a/t1/satz2 -/
-def bewilligungGilt (jahr umsatzCent : Nat) (ueberschuesseFoerdern : Wertung) : Wertung :=
-  if umsatzGrenze jahr < umsatzCent then .nein else ueberschuesseFoerdern
+def bewilligungGilt (jahr umsatzCent : Nat) (ueberschuesseFoerdern : Wertung) : Option Wertung :=
+  (umsatzGrenze jahr).map fun g => if g < umsatzCent then .nein else ueberschuesseFoerdern
 
 theorem bao_umsatzgrenze :
-    bewilligungGilt 2026 10000000 .ja = .ja ∧ bewilligungGilt 2026 10000001 .ja = .nein ∧
-    bewilligungGilt 2023 4000000 .ja = .ja ∧ bewilligungGilt 2023 4000001 .ja = .nein ∧
-    bewilligungGilt 2024 4000001 .ja = .ja ∧ bewilligungGilt 2026 5000 .offen = .offen := by decide
+    bewilligungGilt 2026 10000000 .ja = some .ja ∧ bewilligungGilt 2026 10000001 .ja = some .nein ∧
+    bewilligungGilt 2023 4000000 .ja = some .ja ∧ bewilligungGilt 2023 4000001 .ja = some .nein ∧
+    bewilligungGilt 2024 4000001 .ja = some .ja ∧ bewilligungGilt 2026 5000 .offen = some .offen ∧
+    bewilligungGilt 2002 4000000 .ja = some .ja ∧ bewilligungGilt 2001 1 .ja = none := by decide
+
+/-- § 45 Abs 3 mit §§ 44 und 45a: Die Einordnung samt der Bewilligung, die als erteilt gilt. `genehmigt`: eine Ausnahmegenehmigung
+    nach § 44 Abs 2 ist erteilt. -/
+def einordnungMit45a (mittel unentb : Wertung) (jahr umsatzCent : Nat) (ueberschuesseFoerdern genehmigt : Wertung) : Einordnung :=
+  einordnung mittel unentb (Wertung.oder genehmigt ((bewilligungGilt jahr umsatzCent ueberschuesseFoerdern).getD .offen))
+
+/-- Beispiel: die kleine Kantine eines Vereins mit 30 000 Euro Umsatz, ohne Antrag. -/
+theorem bao_kleine_kantine :
+    einordnungMit45a .nein .nein 2026 3000000 .ja .nein = ⟨.ja, .ja⟩ ∧
+    einordnungMit45a .nein .nein 2026 10000001 .ja .nein = ⟨.nein, .ja⟩ ∧
+    einordnungMit45a .nein .nein 2026 10000001 .ja .ja = ⟨.ja, .ja⟩ ∧
+    einordnungMit45a .nein .nein 2001 3000000 .ja .nein = ⟨.offen, .ja⟩ := by decide
 
 /-! ## Krankenanstalt und Vermögensverwaltung (§§ 46, 47) -/
 

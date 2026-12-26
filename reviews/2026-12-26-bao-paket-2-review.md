@@ -175,3 +175,81 @@ Vorschlag: `bewilligungGilt` und `ausnahme` als Eingabe verbinden, sonst `.offen
 ## Nicht geprüft
 
 Vollbau, Lean-Kern (die Sätze wurden nicht gebaut), Gate, Mutation, Webseitenbau. Vereinbarkeit der §§ 48e bis 48i mit Art 15 und 23 DSGVO, EuGH. OLG. Materialien zu BGBl. I Nr. 97/2025. KStG, VerG, EStG § 3 Abs 1 Z 42 und GewO § 2 nicht inhaltlich verglichen, nur nach Verweisen auf §§ 42 bis 47 durchsucht. Entscheidungstexte nur auszugsweise gelesen.
+
+## Erledigung
+
+Stand 26. Dezember 2026. Alle Befunde am Normtext geprüft; alle treffen zu. Es wurden nur Module dieses Pakets geändert, keine davon ist
+veröffentlicht, daher keine Zeile in `CORRECTIONS.md`.
+
+### K1
+
+* **K1-1** `alsRechtzeitigBeimZielAmt` hat die Eingaben `tag` und `emissionshandelSache`; beim Zollamt nur das Amt für den
+  Emissionszertifikatehandel.
+* **K1-2** `zustellEmpfaenger` nennt den Zustellungsbevollmächtigten, die nach Abs 6 befugte oder die eigens namhaft gemachte Person;
+  nur bei an alle Gesellschafter gerichteter Ausfertigung, mit Widerspruch nach Satz 3.
+* **K1-3** `Gegenstand` und `oeffentlichBekannt` sind getrennte Eingaben. Akteninhalt und Beratung verlangen beim Beamten kein
+  ‚unbekannt‘.
+* **K1-4** Bemessungsgröße des § 45a in Doc-Text berichtigt (Hilfsbetriebe zählen nicht).
+* **K1-5** `einordnung` hat die Eingabe `genehmigung`; `einordnungMit45a` verbindet § 44 Abs 2, § 45 Abs 3 und § 45a
+  (`bao_kleine_kantine`). Ohne Angabe offen.
+
+### K2
+
+* **K2-1** Spannung (Höchstgericht) zu VwGH Ra 2022/13/0023; Befund und Doc-Text nennen OG und KG.
+* **K2-2** Rechtspflicht, lebenswichtiges Interesse und Zustimmung zählen als datenschutzrechtliche Grundlage (Lesart, im Kopf genannt).
+* **K2-3** Neue Eingabe `befugtNach48bAlt` für lit d der alten Fassung.
+* **K2-4** `geschuetzt` und `verletzung` nehmen den Tag, vor dem 1. September 2025 `none`.
+* **K2-5** `einschraenkungsrechtNach48g`: `some false` oder `none`.
+* **K2-6** `aufbewahrungNach48iBeendet` statt `loeschbar`.
+* **K2-7** `ausschlussNach44Abs1`.
+* **K2-8** Offenes Strafverfahren bei Versagung aus anderem Grund: `.offen false`.
+* **K2-9** Stichtage als Eingabe: §§ 48e bis 48i (25. 5. 2018), § 48j und § 54a Abs 1 (1. 7. 2022), §§ 49 bis 63 (1. 1. 2021), § 43 Abs 2
+  und § 44 Abs 2 Satz 2 (1. 1. 2024), § 45a (2002); Grenztests an jedem Stichtag.
+* **K2-10** `befugnisBleibtNachBeendigung` und `befugnisBleibtNachAusscheiden`.
+* **K2-11** `fruehestens` verlangt Verständigungsverfahren und ergebnisloses Ende; zwischen rohem Fristende und dem Tag nach dem
+  verschobenen Ende offen.
+* **K2-12** `darfAufsichtsmassnahme`, `darfFremdeAmtshandlung`, `oertlichBeschraenkt` geben `none`, wo die Bestimmung schweigt.
+* **K2-13** `berufungBerufsrecht` (Rechtsanwalt, Notar, Wirtschaftstreuhänder).
+* **K2-14** `Aufgabe` und `ZollAufgabe` zählen §§ 60 bis 63 auf; die Durchreichen sind gestrichen und mit Grund `@nicht-modelliert`.
+
+### K3
+
+* **K3-1** Zwei Seiten unter `site/fehler/` (`issue: keines`, am BGBl. I Nr. 97/2025 geprüft). Kein Issue angelegt, nichts gemeldet.
+  Die von AGENTS.md verlangten Issues fehlen damit noch.
+* **K3-2** Die Spannung ‚Bezugsgröße‘ ist entfallen.
+* **K3-3** Beide Spannungen ergänzt (§ 45 Abs 2 lit b, § 80 Abs 3); der Befund zur Liquidation nennt den Abwicklungsbedarf.
+* **K3-4** Eingabe `uebrigeVoraussetzungen`.
+* **K3-5** Die Verpflegungshilfe ist eine eigene Eingabe und zählt nur, wenn die Verpflegung nicht übertragen ist. `krankenanstalt` und
+  § 47 behalten den wirkungslosen Parameter: Der Text sagt gerade, dass es darauf nicht ankommt, und ein Satz beweist das.
+* **K3-6** § 48 Abs 5, § 54a Abs 2 und 4 bis 6, § 48c Abs 6, 9 und 10 sind gerechnet.
+* **K3-7** `bao_eigene_sache_nie` und `bao_grunderwerbsteuer_immer_faoe` sind Allaussagen; `bao_ausnahme_nie_pflicht` heißt
+  `bao_ausnahme_beispiele`.
+* **K3-8** VfGH zu §§ 48a, 80 bis 83 und VwGH zu §§ 45a, 50, 54a abgefragt, in den Köpfen eingeordnet. UA16/2024 und E3249/2016 nur im
+  Rechtssatz gelesen.
+
+### K4
+
+K4-1 bis K4-7 umgesetzt (Fragen, `site/befunde.md`, Zitat § 44a, `@key`, Befund zu den 72 Stunden).
+
+### Mutation
+
+`mutiere.py -j 1` über die sechs Module mit geänderten Definitionen (Befangenheit76 hat nur geänderte Sätze):
+
+| Modul | Mutanten / gültig / getötet / überlebt |
+|---|---|
+| Geschaeftsfuehrung42 | 69 / 62 / 58 / 4 |
+| Geschaeftsbetrieb45 | 72 / 69 / 68 / 1 |
+| Geheimhaltung48a | 128 / 124 / 119 / 5 |
+| Datenschutz48e | 89 / 77 / 75 / 2 |
+| Zustaendigkeit49 | 235 / 216 / 215 / 1 |
+| Vertretung80 | 123 / 113 / 112 / 1 |
+
+Vier Überlebende waren echte Lücken (`Gegenstand.mitPersonendaten`, zwei Stichtagsmutanten in `verletzung`, `istZiffer5Bis8`); nach
+zwei ergänzten Testfällen tötet ein neuer Lauf alle Mutanten dieser drei Definitionen. Die übrigen zehn sind gleichwertig: neun
+vertauschen die Seiten von `Wertung.und`/`Wertung.oder`, einer ersetzt in `unzureichendSeit` `≤` durch `<` (bei Gleichheit derselbe
+Tag). Ohne gültigen Mutanten: `alleUntergliederungenImRahmen`.
+
+### Offen
+
+* Issues zu den zwei Fehlerseiten.
+* Kein Gate, kein Vollbau; `site/build.py` nicht ausgeführt (Modul `markdown` fehlt).

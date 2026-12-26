@@ -133,10 +133,14 @@ def folge (l : Lage) (gefahrImVerzug vertretungSofort unaufschiebbar : Bool) : F
 /-- Ein Organ ohne jeden Grund (Beispiel). -/
 def musterLage : Lage := ⟨false, false, false, .nein, false, false, false⟩
 
-/-- Befund: In eigener Sache und in der eines Angehörigen gibt es keine Ausnahme bei Gefahr im Verzug. -/
-theorem bao_eigene_sache_nie :
-    folge { musterLage with eigene := true } true false true = .enthaelt ∧
-    folge { musterLage with angehoerigeOderVertretene := true } true false true = .enthaelt ∧
+/-- Befund: In eigener Sache und in der eines Angehörigen oder einer vertretenen Person enthält sich das Organ immer; die Ausnahme
+    bei Gefahr im Verzug gilt nicht. -/
+theorem bao_eigene_sache_nie (l : Lage) (gefahrImVerzug vertretungSofort unaufschiebbar : Bool) (h : litA l = true) :
+    folge l gefahrImVerzug vertretungSofort unaufschiebbar = .enthaelt := by
+  have hb : befangen l = .ja := by simp [befangen, h, Wertung.oder]
+  simp [folge, hb, h]
+
+theorem bao_gefahr_im_verzug :
     folge { musterLage with vertreterBestelltGewesen := true } true false true = .unaufschiebbaresSelbst := by decide
 
 theorem bao_frueherer_vertreter :

@@ -57,19 +57,26 @@ bezeichnet.
 * **VwGH 91/13/0249** (`ECLI:AT:VWGH:1993:1991130249.X04`): »Eine Verschwiegenheitspflicht besteht grundsätzlich auch gegenüber Personen, denen
   selbst wieder eine Verschwiegenheitspflicht obliegt«.
 
-Nicht abgefragt: VfGH.
+VfGH zu § 48a (Trefferliste: UA16/2024, E3249/2016, UA2/2015): **UA16/2024** (16. 5. 2024) betrifft die Vorlage von Akten einer laufenden
+Steuerprüfung an den COFAG-Untersuchungsausschuss; § 48a steht dort in der Normenliste, zum Umfang der Geheimhaltung sagt der gelesene
+Rechtssatz nichts. **E3249/2016** (12. 12. 2017) betrifft die Löschung von Papierakten beim Finanzamt (Art 8 EMRK), nicht den Inhalt des § 48a.
 
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * § 48a Abs 4 Satz 1 sagt, wann die Offenbarung zulässig ist. Das Modell liest die Aufzählung als abschließend (‚insoweit, als‘).
+* § 48a Abs 4 Satz 1 nennt ‚sonst eine datenschutzrechtliche Grundlage‘. Das Modell zählt eine rechtliche Verpflichtung, das
+  lebenswichtige Interesse und die Zustimmung als solche Grundlage (Lesart nach Art 6 Abs 1 DSGVO).
+* § 48a Abs 2 Z 2 und 3 verlangen kein ‚unbekannt‘; Abs 2 Z 1 und Abs 3 schon. Das Modell fragt ‚öffentlich bekannt‘ daher getrennt.
 
 ## Befunde
 
 * **Befund:** Auch Daten über Gesellschaften sind geschützt (`bao_gesellschaftsdaten`).
 * **Befund:** Vor einer Behörde oder einem Gericht ohne rechtliche Pflicht, ohne lebenswichtiges Interesse, ohne Zustimmung darf nur ausgesagt
   werden, wenn diese von Amts wegen ermitteln muss (`bao_vor_behoerde`).
+* **Befund:** Beamte dürfen den Inhalt von Steuerakten auch dann nicht unbefugt weitergeben, wenn er schon bekannt ist
+  (`bao_akteninhalt`).
 
 **Annahmen:** Die datenschutzrechtliche Grundlage und die Erforderlichkeit sind Wertungen; der Tag der Offenbarung entscheidet über die Fassung.
 
@@ -82,11 +89,11 @@ Nicht abgefragt: VfGH.
 @nicht-modelliert p48a/abs2/satz1: Aufzählung im nachfolgenden Satz (`verletzung`).
 @nicht-modelliert p48a/abs3/satz2: Beispiel (‚insbesondere‘) der mitwirkenden Person.
 @nicht-modelliert p48a/abs4/satz2: Beispiel (IFG) für eine datenschutzrechtliche Grundlage.
+@nicht-modelliert p48c/abs2: Befugnis mit einer einzigen Voraussetzung (begründeter Verdacht), ohne Rechnung; welche Behörde zuständig ist, regelt das Materiengesetz.
 @nicht-modelliert p48c/abs3: Verarbeitung zu Schulungen: Befugnis ohne Rechtsfolge für Beteiligte.
 @nicht-modelliert p48c/abs4: Nutzung des Prüfservice der RTR: organisatorisch.
-@nicht-modelliert p48c/abs6: Übermittlung an Finanzstrafbehörden und zur Zustellung (vbPK): organisatorisch.
-@nicht-modelliert p48c/abs9: Verarbeitung für die Verständigung nach § 10 IFG: Verweis auf das IFG.
-@nicht-modelliert p48c/abs10: Verarbeitung zur Vorbereitung eines Rechtsetzungsverfahrens: organisatorisch.
+@nicht-modelliert p48c/abs6/z3/litb: Auftragsverarbeiter-Stellung des Betreibers: Einordnung nach Art 4 Z 8 DSGVO ohne eigene Folge im Modell.
+@nicht-modelliert p48c/abs6/z3/litc: Protokollierung durch das Anzeigemodul: technische Pflicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -110,10 +117,11 @@ inductive Daten where
   | anonym
   deriving DecidableEq, Repr
 
-/-- § 48a Abs 1 Satz 1 und 2: Stehen die Daten aus einem der genannten Verfahren unter Geheimhaltung?
+/-- § 48a Abs 1 Satz 1 und 2: Stehen die Daten aus einem der genannten Verfahren unter Geheimhaltung? `none`: vor dem 1. September
+    2025 galt die frühere Fassung (‚Verhältnisse oder Umstände‘), die das Modell nicht rechnet.
     @key p48a/abs1/satz1, p48a/abs1/satz2 -/
-def geschuetzt (verfahrenNachAbs1 : Bool) (d : Daten) : Bool :=
-  verfahrenNachAbs1 && decide (d ≠ .anonym)
+def geschuetzt (tag : Datum) (verfahrenNachAbs1 : Bool) (d : Daten) : Option Bool :=
+  if Datum.lt tag ⟨2025, 9, 1⟩ then none else some (verfahrenNachAbs1 && decide (d ≠ .anonym))
 
 /-- Die Art, in der jemand mit den Daten zu tun hat. -/
 inductive Person where
@@ -127,24 +135,33 @@ inductive Person where
 
 /-- Was offenbart oder verwertet wird. -/
 inductive Gegenstand where
-  /-- Der Öffentlichkeit unbekannte Daten, anvertraut ausschließlich kraft Amtes bzw. aufgrund des Verfahrens. -/
-  | unbekannteDaten
-  /-- Der Inhalt von Akten (Abs 2 Z 2). -/
-  | akteninhalt
+  /-- Personenbezogene Daten, anvertraut ausschließlich kraft Amtes bzw. aufgrund des Verfahrens. -/
+  | personendaten
+  /-- Der Inhalt von Akten (Abs 2 Z 2); `enthaeltPersonendaten`: darin stehen personenbezogene Daten. -/
+  | akteninhalt (enthaeltPersonendaten : Bool)
   /-- Verlauf der Beratung und Abstimmung (Abs 2 Z 3). -/
-  | beratung
-  /-- Allgemein bekannte Daten. -/
-  | oeffentlichBekannt
+  | beratung (enthaeltPersonendaten : Bool)
   deriving DecidableEq, Repr
 
-/-- § 48a Abs 2 und 3: Wird die Pflicht verletzt? `unzulaessig`: die Offenbarung ist nicht nach Abs 4 zulässig. `none`: § 48a nennt
-    die Person nicht.
+/-- Sind unter den offenbarten Sachen personenbezogene Daten? -/
+def Gegenstand.mitPersonendaten : Gegenstand → Bool
+  | .personendaten => true
+  | .akteninhalt d => d
+  | .beratung d => d
+
+/-- § 48a Abs 2 und 3: Wird die Pflicht verletzt? `oeffentlichBekannt`: der Öffentlichkeit bekannt (nur bei Abs 2 Z 1 und Abs 3 von
+    Bedeutung); `unzulaessig`: die Offenbarung ist nicht nach Abs 4 zulässig. `none`: § 48a nennt die Person nicht, oder der Tag
+    liegt vor dem 1. September 2025.
     @key p48a/abs2/z1, p48a/abs2/z2, p48a/abs2/z3, p48a/abs2/s1, p48a/abs3/satz1 -/
-def verletzung (p : Person) (g : Gegenstand) (unzulaessig : Bool) : Option Bool :=
-  match p with
-  | .beamter => some (unzulaessig && decide (g ≠ .oeffentlichBekannt))
-  | .mitwirkend => some (unzulaessig && decide (g = .unbekannteDaten))
-  | .sonst => none
+def verletzung (tag : Datum) (p : Person) (g : Gegenstand) (oeffentlichBekannt unzulaessig : Bool) : Option Bool :=
+  if Datum.lt tag ⟨2025, 9, 1⟩ then none
+  else match p with
+    | .beamter =>
+      match g with
+      | .personendaten => some (unzulaessig && !oeffentlichBekannt)
+      | _ => some unzulaessig
+    | .mitwirkend => some (unzulaessig && g.mitPersonendaten && !oeffentlichBekannt)
+    | .sonst => none
 
 /-- Die Merkmale einer Offenbarung (Abs 4 seit 1. September 2025, davor Abs 4 lit a bis d). -/
 structure Offenbarung where
@@ -168,25 +185,29 @@ structure Offenbarung where
   zwingendesInteresse : Wertung
   /-- Alte Fassung lit c: ein schutzwürdiges Interesse liegt offensichtlich nicht vor. -/
   keinSchutzinteresse : Bool
+  /-- Alte Fassung lit d: nach § 48b Abs 2 bis 4 befugt (nicht gerechnet). -/
+  befugtNach48bAlt : Wertung
   deriving DecidableEq, Repr
 
 /-- § 48a Abs 4 in der Fassung seit 1. September 2025.
     @key p48a/abs4/satz1, p48a/abs4/satz3 -/
 def zulaessigNeu (o : Offenbarung) : Wertung :=
-  let grund := Wertung.oder (if o.verfahrenDient then .ja else .nein) o.datenschutzGrundlage
+  let grund := Wertung.oder
+    (if o.verfahrenDient || o.pflicht || o.lebenswichtig || o.zustimmung then .ja else .nein) o.datenschutzGrundlage
   let behoerde := if !o.anBehoerde || o.pflicht || o.lebenswichtig || o.zustimmung || o.vonAmtsWegen then .ja else .nein
   Wertung.und grund behoerde
 
-/-- § 48a Abs 4 lit a bis c der Fassung bis 31. August 2025 (lit d, § 48b Abs 2 bis 4 a. F., ist nicht gerechnet). -/
+/-- § 48a Abs 4 der Fassung bis 31. August 2025: lit a bis c; lit d (§ 48b Abs 2 bis 4 a. F.) ist eine Eingabe. -/
 def zulaessigAlt (o : Offenbarung) : Wertung :=
-  Wertung.oder (if o.verfahrenDient || o.pflicht || o.zustimmung || o.keinSchutzinteresse then .ja else .nein) o.zwingendesInteresse
+  Wertung.oder (if o.verfahrenDient || o.pflicht || o.zustimmung || o.keinSchutzinteresse then .ja else .nein)
+    (Wertung.oder o.zwingendesInteresse o.befugtNach48bAlt)
 
 /-- § 48a Abs 4: die Fassung am Tag der Offenbarung. -/
 def zulaessig (o : Offenbarung) : Wertung :=
   if Datum.lt o.tag ⟨2025, 9, 1⟩ then zulaessigAlt o else zulaessigNeu o
 
 /-- Beispiel: Offenbarung ohne jeden Grund an eine Privatperson. -/
-def musterOffenbarung : Offenbarung := ⟨⟨2026, 3, 1⟩, false, .nein, false, false, false, false, false, .nein, false⟩
+def musterOffenbarung : Offenbarung := ⟨⟨2026, 3, 1⟩, false, .nein, false, false, false, false, false, .nein, false, .nein⟩
 
 theorem bao_vor_behoerde :
     zulaessig { musterOffenbarung with verfahrenDient := true } = .ja ∧
@@ -196,6 +217,9 @@ theorem bao_vor_behoerde :
     zulaessig { musterOffenbarung with datenschutzGrundlage := .ja, anBehoerde := true, zustimmung := true } = .ja ∧
     zulaessig { musterOffenbarung with datenschutzGrundlage := .ja, anBehoerde := true, lebenswichtig := true } = .ja ∧
     zulaessig { musterOffenbarung with datenschutzGrundlage := .offen } = .offen ∧
+    zulaessig { musterOffenbarung with zustimmung := true } = .ja ∧
+    zulaessig { musterOffenbarung with pflicht := true } = .ja ∧
+    zulaessig { musterOffenbarung with lebenswichtig := true } = .ja ∧
     zulaessig musterOffenbarung = .nein := by decide
 
 theorem bao_fruehere_fassung :
@@ -206,15 +230,30 @@ theorem bao_fruehere_fassung :
     zulaessig { musterOffenbarung with tag := ⟨2025, 8, 31⟩, verfahrenDient := true } = .ja ∧
     zulaessig { musterOffenbarung with tag := ⟨2025, 8, 31⟩, pflicht := true } = .ja ∧
     zulaessig { musterOffenbarung with tag := ⟨2025, 8, 31⟩, zustimmung := true } = .ja ∧
-    zulaessig { musterOffenbarung with tag := ⟨2025, 8, 31⟩ } = .nein := by decide
+    zulaessig { musterOffenbarung with tag := ⟨2025, 8, 31⟩ } = .nein ∧
+    zulaessig { musterOffenbarung with tag := ⟨2025, 8, 31⟩, befugtNach48bAlt := .ja } = .ja ∧
+    zulaessig { musterOffenbarung with tag := ⟨2025, 8, 31⟩, befugtNach48bAlt := .offen } = .offen ∧
+    zulaessig { musterOffenbarung with befugtNach48bAlt := .ja } = .nein := by decide
 
 theorem bao_gesellschaftsdaten :
-    geschuetzt true .juristischeOderGemeinschaft = true ∧ geschuetzt true .natuerlich = true ∧
-    geschuetzt true .anonym = false ∧ geschuetzt false .natuerlich = false ∧
-    verletzung .beamter .akteninhalt true = some true ∧ verletzung .beamter .oeffentlichBekannt true = some false ∧
-    verletzung .beamter .unbekannteDaten false = some false ∧ verletzung .beamter .beratung true = some true ∧
-    verletzung .mitwirkend .unbekannteDaten true = some true ∧ verletzung .mitwirkend .akteninhalt true = some false ∧
-    verletzung .sonst .unbekannteDaten true = none := by decide
+    geschuetzt ⟨2026, 1, 1⟩ true .juristischeOderGemeinschaft = some true ∧ geschuetzt ⟨2025, 9, 1⟩ true .natuerlich = some true ∧
+    geschuetzt ⟨2026, 1, 1⟩ true .anonym = some false ∧ geschuetzt ⟨2026, 1, 1⟩ false .natuerlich = some false ∧
+    geschuetzt ⟨2025, 8, 31⟩ true .natuerlich = none := by decide
+
+theorem bao_akteninhalt :
+    verletzung ⟨2026, 1, 1⟩ .beamter (.akteninhalt true) true true = some true ∧
+    verletzung ⟨2026, 1, 1⟩ .beamter (.akteninhalt false) false true = some true ∧
+    verletzung ⟨2026, 1, 1⟩ .beamter .personendaten true true = some false ∧
+    verletzung ⟨2026, 1, 1⟩ .beamter .personendaten false true = some true ∧
+    verletzung ⟨2026, 1, 1⟩ .beamter .personendaten false false = some false ∧
+    verletzung ⟨2026, 1, 1⟩ .beamter (.beratung false) false true = some true ∧
+    verletzung ⟨2026, 1, 1⟩ .mitwirkend (.akteninhalt true) false true = some true ∧
+    verletzung ⟨2026, 1, 1⟩ .mitwirkend (.akteninhalt false) false true = some false ∧
+    verletzung ⟨2026, 1, 1⟩ .mitwirkend .personendaten true true = some false ∧
+    verletzung ⟨2026, 1, 1⟩ .mitwirkend (.beratung true) false true = some true ∧
+    verletzung ⟨2026, 1, 1⟩ .sonst .personendaten false true = none ∧
+    verletzung ⟨2025, 8, 31⟩ .beamter .personendaten false true = none ∧
+    verletzung ⟨2025, 9, 1⟩ .mitwirkend .personendaten false true = some true := by decide
 
 /-! ## Datenverarbeitung (§§ 48b bis 48d) -/
 
@@ -240,11 +279,6 @@ def verarbeitung (erforderlich erheblichesInteresse : Wertung) (besondereKategor
     Die Behörde erhebt Landes- oder Gemeindeabgaben (dann gilt Abs 1 nicht).
     @key p48c/abs1, p48d -/
 def oegkMitteilungPflicht (landesabgabe koennteUnterParagraph4Abs4 : Bool) : Bool := !landesabgabe && koennteUnterParagraph4Abs4
-
-/-- § 48c Abs 2: Bei begründetem Verdacht auf Übertretungen „insbesondere“ der genannten Rechtsgebiete dürfen die Behörden
-    verständigen (Befugnis).
-    @key p48c/abs2 -/
-def darfVerstaendigen (begruendeterVerdacht : Bool) : Bool := begruendeterVerdacht
 
 /-- § 48c Abs 5 mit § 48d: Weitergabe von Aufzeichnungen nach § 18 Abs 11 und 12 UStG für Nächtigungsabgaben nur auf Anfrage mit
     Bestätigung, im erforderlichen Umfang.
@@ -279,9 +313,88 @@ theorem bao_datenverarbeitung :
     verarbeitung .ja .nein false = .gedeckt ∧ verarbeitung .ja .nein true = .nichtNach48b ∧ verarbeitung .ja .ja true = .gedeckt ∧
     verarbeitung .nein .ja false = .nichtNach48b ∧ verarbeitung .offen .ja false = .offen ∧ verarbeitung .ja .offen true = .offen ∧
     oegkMitteilungPflicht false true = true ∧ oegkMitteilungPflicht true true = false ∧ oegkMitteilungPflicht false false = false ∧
-    darfVerstaendigen true = true ∧ darfVerstaendigen false = false ∧
     darfAufzeichnungenUebermitteln false true true = true ∧ darfAufzeichnungenUebermitteln false true false = false ∧
     darfAufzeichnungenUebermitteln false false true = false ∧ darfAufzeichnungenUebermitteln true true true = false := by decide
+
+/-- Wozu die Abgabenbehörden oder der Bundesminister nach § 48c Abs 6 übermitteln dürfen. -/
+inductive Uebermittlung where
+  /-- Satz 1: an die Finanzstrafbehörden zur Sicherung, Einhebung oder Einbringung von Geldstrafen, Wertersätzen und Ansprüchen
+      aus dem Finanzstrafverfahren. -/
+  | anFinanzstrafbehoerde (zweckEinbringung : Bool)
+  /-- Satz 2: das verschlüsselte Personenkennzeichen für Zustellungen an einen der vier genannten Empfänger (lit a bis d);
+      `ordnungsgemaessAngefordert`: in der vorgesehenen Weise elektronisch angefordert. -/
+  | zustellkennzeichen (empfaengerGenannt ordnungsgemaessAngefordert : Bool)
+  /-- Z 2: elektronische Verständigungsadressen an den Betreiber eines Anzeigemoduls. -/
+  | adressenAnAnzeigemodul (elektronischeZustellung : Bool)
+  /-- Z 3 Satz 1: Daten zu einem über FinanzOnline zugestellten Dokument an den Betreiber des Anzeigemoduls. -/
+  | dokumentAnAnzeigemodul (ueberFinanzOnline technischMoeglich : Bool)
+  deriving DecidableEq, Repr
+
+/-- § 48c Abs 6: Erlaubt (bei Z 3: verlangt) die Bestimmung diese Übermittlung? `none`: ihre Voraussetzungen liegen nicht vor, andere
+    Grundlagen sind nicht geprüft. § 48d schließt Abs 6 für Landes- und Gemeindeabgaben aus.
+    @key p48c/abs6, p48c/abs6/satz1, p48c/abs6/satz2, p48c/abs6/lita, p48c/abs6/litb, p48c/abs6/litc, p48c/abs6/litd,
+    @key p48c/abs6/s1/satz1, p48c/abs6/s1/satz2, p48c/abs6/z2, p48c/abs6/z3/satz1, p48c/abs6/z3/satz2 -/
+def uebermittlungNachAbs6 (landesabgabe : Bool) (u : Uebermittlung) : Option Bool :=
+  if landesabgabe then none
+  else
+    let erfuellt := match u with
+      | .anFinanzstrafbehoerde z => z
+      | .zustellkennzeichen genannt angefordert => genannt && angefordert
+      | .adressenAnAnzeigemodul z => z
+      | .dokumentAnAnzeigemodul f t => f && t
+    if erfuellt then some true else none
+
+/-- § 48c Abs 6 Z 3 lit a: Wer darf das Dokument im Anzeigemodul abholen?
+    @key p48c/abs6/z3/lita -/
+def abholungsberechtigt (empfaenger bevollmaechtigtZurEmpfangnahme ausgeschlossen : Bool) : Bool :=
+  empfaenger || (bevollmaechtigtZurEmpfangnahme && !ausgeschlossen)
+
+/-- Wer im Verfahren nach § 10 IFG verarbeitet (Abs 9). -/
+inductive IfgStelle where
+  /-- Einrichtung der Bundesfinanzverwaltung. -/
+  | bundesfinanzverwaltung
+  /-- Abgabenbehörde eines Landes oder einer Gemeinde. -/
+  | abgabenbehoerdeLandGemeinde
+  /-- Verwaltungsgericht. -/
+  | verwaltungsgericht
+  /-- Eine andere Stelle. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 48c Abs 9: Darf die Stelle die personenbezogenen Daten für die Anhörung oder Verständigung der betroffenen Person (§ 10 IFG)
+    verarbeiten? `erforderlich`: im erforderlichen Ausmaß. `none`: Abs 9 gibt diese Befugnis nicht.
+    @key p48c/abs9 -/
+def verarbeitungNachAbs9 (stelle : IfgStelle) (zweckAnhoerungOderVerstaendigung : Bool) (erforderlich : Wertung) : Option Wertung :=
+  if stelle = .andere || !zweckAnhoerungOderVerstaendigung then none else some erforderlich
+
+/-- § 48c Abs 10: Darf eine Abgabenbehörde Daten verarbeiten, um ein Rechtsetzungsverfahren vorzubereiten? `none`: Abs 10 gibt
+    diese Befugnis nicht.
+    @key p48c/abs10 -/
+def verarbeitungNachAbs10 (abgabenbehoerde dientRechtsetzung : Bool) : Option Bool :=
+  if abgabenbehoerde && dientRechtsetzung then some true else none
+
+theorem bao_uebermittlung :
+    uebermittlungNachAbs6 false (.anFinanzstrafbehoerde true) = some true ∧
+    uebermittlungNachAbs6 false (.anFinanzstrafbehoerde false) = none ∧
+    uebermittlungNachAbs6 true (.anFinanzstrafbehoerde true) = none ∧
+    uebermittlungNachAbs6 false (.zustellkennzeichen true true) = some true ∧
+    uebermittlungNachAbs6 false (.zustellkennzeichen true false) = none ∧
+    uebermittlungNachAbs6 false (.zustellkennzeichen false true) = none ∧
+    uebermittlungNachAbs6 false (.adressenAnAnzeigemodul true) = some true ∧
+    uebermittlungNachAbs6 false (.adressenAnAnzeigemodul false) = none ∧
+    uebermittlungNachAbs6 false (.dokumentAnAnzeigemodul true true) = some true ∧
+    uebermittlungNachAbs6 false (.dokumentAnAnzeigemodul true false) = none ∧
+    uebermittlungNachAbs6 false (.dokumentAnAnzeigemodul false true) = none ∧
+    abholungsberechtigt true false true = true ∧ abholungsberechtigt false true false = true ∧
+    abholungsberechtigt false true true = false ∧ abholungsberechtigt false false false = false := by decide
+
+theorem bao_ifg_und_rechtsetzung :
+    verarbeitungNachAbs9 .bundesfinanzverwaltung true .ja = some .ja ∧
+    verarbeitungNachAbs9 .abgabenbehoerdeLandGemeinde true .nein = some .nein ∧
+    verarbeitungNachAbs9 .verwaltungsgericht true .offen = some .offen ∧
+    verarbeitungNachAbs9 .andere true .ja = none ∧ verarbeitungNachAbs9 .verwaltungsgericht false .ja = none ∧
+    verarbeitungNachAbs10 true true = some true ∧ verarbeitungNachAbs10 true false = none ∧
+    verarbeitungNachAbs10 false true = none := by decide
 
 /-- § 48c Abs 11 (ab 1. Jänner 2027): Daten des Bundesamts für Eich- und Vermessungswesen zum Einheitswert dürfen auch zur
     Abgabenerhebung verarbeitet werden. `none`: diese Befugnis gibt es am Tag noch nicht. -/
