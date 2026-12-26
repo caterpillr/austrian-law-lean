@@ -13,7 +13,8 @@ Fassung: RIS, Landesrecht Kärnten, geltende Fassung am 26. Dezember 2026, Geset
 
 ## Geltungsbeginn
 
-Die Funktionen geben für einen Tag vor dem 9. August 2022 `none` aus. § 16 Abs 2 lit b verlangte davor die
+Die Funktionen mit Stichtag geben für einen Tag vor dem 9. August 2022 `none` aus (`verzichtWirksam` ist ein Rechenbaustein ohne
+Stichtag). § 16 Abs 2 lit b verlangte davor die
 ‚Eigenberechtigung‘ statt der Volljährigkeit und Entscheidungsfähigkeit; die §§ 17 und 19 sind älter, ihre früheren
 Fassungen sind nicht gelesen.
 

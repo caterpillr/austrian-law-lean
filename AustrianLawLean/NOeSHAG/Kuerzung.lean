@@ -47,11 +47,11 @@ Fassung vor 2026, der Kern (Kürzung nur bei schon gewährter Leistung) folgt au
 ## Befunde
 
 * Ohne Maßnahme des AMS endet die Kürzung nach dem Modell nie vor der Mindestdauer, auch wenn die Weigerung nur einen Tag dauert
-  (`kuerzungsende_ist_mindestende_oder_weigerungsende`); jede weitere Verletzung verlängert die Mindestdauer nach Abs 1 um 28 Tage
+  (`kuerzungsende_ist_mindestende_oder_weigerungsende`); jede weitere Verletzung, seit deren Vorgängerin nicht sechs Monate vergangen sind, verlängert die Mindestdauer nach Abs 1 um 28 Tage
   (`mindestende_monoton`). Bei einer Maßnahme des AMS bleibt das Ende offen (`endeNachAms`).
 * Den vorherigen Zuspruch verlangen nur Abs 1 und 3 (‚nach Gewährung einer Leistung‘), nicht die Kürzung nach Abs 4.
 * Eine Sperre des AMS wird durch die Sozialhilfe nicht ausgeglichen, außer die Person ist nach § 9 Abs 7 vom Einsatz befreit
-  (`ams_sperre_hebt_sozialhilfe_nie`).
+  (`ams_sperre_hebt_sozialhilfe_nie`, nachgerechnet aus der Definition).
 
 ## Nicht modelliert
 
@@ -141,11 +141,11 @@ def verlaengerungen (tage : List Datum) : Option Nat :=
 /-- § 11 Abs 1 Satz 4: Hat das AMS eine Maßnahme nach § 10 AlVG verhängt, ist die Kürzung für deren Gesamtdauer (in Tagen) zu verfügen. Ob die
     Mindestdauer daneben gilt, ist offen: beide Enden (frühes, spätes).
     @key p11/abs1/satz4 -/
-def endeNachAms (tat beginn : Datum) (amsTage : Nat) : Option (Datum × Datum) :=
+def endeNachAms (tat beginn : Datum) (amsTage weitere : Nat) : Option (Datum × Datum) :=
   if Datum.lt tat seit then none
   else
     let a := beginn.plusTage amsTage
-    let m := mindestende .arbeitskraft beginn 0
+    let m := mindestende .arbeitskraft beginn weitere
     some (if Datum.lt a m then (a, m) else (m, a))
 
 /-- § 11 Abs 1a: Nach gänzlicher Einstellung wird erneut frühestens nach sechs Monaten gewährt, außer die Person weist nach, dass die Gründe
@@ -241,9 +241,10 @@ theorem zwei_lesarten_nach_pause :
     verlaengerungen [⟨2026, 2, 1⟩, ⟨2026, 3, 1⟩, ⟨2027, 1, 1⟩] = none := by decide +kernel
 
 /-- AMS-Sperre von 42 Tagen ab 1. März 2026: zwischen 12. April (Dauer des AMS) und 1. Juni (Mindestdauer). -/
-example : endeNachAms ⟨2026, 2, 1⟩ ⟨2026, 3, 1⟩ 42 = some (⟨2026, 4, 12⟩, ⟨2026, 6, 1⟩) ∧
-    endeNachAms ⟨2026, 2, 1⟩ ⟨2026, 3, 1⟩ 180 = some (⟨2026, 6, 1⟩, ⟨2026, 8, 28⟩) ∧
-    endeNachAms ⟨2026, 1, 5⟩ ⟨2026, 3, 1⟩ 42 = none := by decide +kernel
+example : endeNachAms ⟨2026, 2, 1⟩ ⟨2026, 3, 1⟩ 42 0 = some (⟨2026, 4, 12⟩, ⟨2026, 6, 1⟩) ∧
+    endeNachAms ⟨2026, 2, 1⟩ ⟨2026, 3, 1⟩ 180 0 = some (⟨2026, 6, 1⟩, ⟨2026, 8, 28⟩) ∧
+    endeNachAms ⟨2026, 2, 1⟩ ⟨2026, 3, 1⟩ 42 2 = some (⟨2026, 4, 12⟩, ⟨2026, 7, 27⟩) ∧
+    endeNachAms ⟨2026, 1, 5⟩ ⟨2026, 3, 1⟩ 42 0 = none := by decide +kernel
 
 /-- Einstellung am 1. März 2026: am 31. August noch nicht, am 1. September offen, am 2. September möglich; mit Nachweis sofort. -/
 example : wiedergewaehrung ⟨2026, 3, 1⟩ ⟨2026, 8, 31⟩ false = some .nein ∧
@@ -252,7 +253,7 @@ example : wiedergewaehrung ⟨2026, 3, 1⟩ ⟨2026, 8, 31⟩ false = some .nein
     wiedergewaehrung ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ true = some .ja ∧
     wiedergewaehrung ⟨2025, 12, 1⟩ ⟨2026, 9, 2⟩ false = none := by decide +kernel
 
-/-- **Befund (§ 11 Abs 2):** Die Sperre des AMS erhöht die Sozialhilfe nie, solange keine Befreiung nach § 9 Abs 7 vorliegt. -/
+/-- **Befund (§ 11 Abs 2), aus der Definition ausgewiesen:** Die Sperre des AMS erhöht die Sozialhilfe nie, solange keine Befreiung nach § 9 Abs 7 vorliegt. -/
 theorem ams_sperre_hebt_sozialhilfe_nie (tat : Datum) (richtsatz u g : Nat) (h : Datum.lt tat seit = false) :
     beiAmsSperre tat false richtsatz u g = some (richtsatz - u) ∧ beiAmsSperre tat false richtsatz u u = beiAmsSperre tat false richtsatz u g := by
   simp [beiAmsSperre, h]

@@ -39,9 +39,9 @@ Monatsweise), `--gericht Vfgh` (0). Kein Rechtssatz zur Deckelung selbst. Zum gl
 ## Befunde
 
 * Ohne die Untergrenze des Abs 4 erreicht die gekürzte Summe genau 175 %, die ausgenommenen Personen bleiben unberührt
-  (`summe_nach_kuerzung`, `befreite_unberuehrt`).
+  (`summe_nach_kuerzung`; `befreite_unberuehrt` folgt aus der Definition).
 * Neun Volljährige mit je mindestens 20 % Lebensunterhalt liegen schon mit diesen Beträgen allein über 175 %, mit und ohne Umlegung
-  (`untergrenzen_sprengen_deckel`, `freibetrag_sprengt_deckel`).
+  (`untergrenzen_sprengen_deckel`, `untergrenze_ohne_umlegung_sprengt_deckel`).
 
 ## Nicht modelliert
 
@@ -164,11 +164,11 @@ example : faktor 1000 [⟨600, 400, false⟩] = 1 ∧
 /-- Neun Volljährige je 270 Euro Lebensunterhalt und 180 Euro Wohnen (45 %). -/
 private def neun : List Person := List.replicate 9 ⟨270, 180, false⟩
 
-/-- **Befund (§ 16 Abs 4):** Neun Untergrenzen allein übersteigen 175 %; keine Umlegung kann das ändern. -/
+/-- **Befund (§ 16 Abs 4), bloße Nachrechnung:** Neun Untergrenzen allein übersteigen 175 %; keine Umlegung kann das ändern. -/
 theorem untergrenzen_sprengen_deckel : grenze 1000 < 9 * untergrenze 1000 := by decide +kernel
 
 /-- Greift die Untergrenze, hängt das Ergebnis an der Lesart zur Umlegung; ohne Umlegung liegt die Summe bei 2 500. -/
-theorem freibetrag_sprengt_deckel :
+theorem untergrenze_ohne_umlegung_sprengt_deckel :
     (gekuerzt ⟨2026, 2, 1⟩ 1000 neun .ja).map summe = some 2500 ∧ gekuerzt ⟨2026, 2, 1⟩ 1000 neun .offen = none ∧
       gekuerzt ⟨2026, 2, 1⟩ 1000 neun .nein = none := by decide +kernel
 

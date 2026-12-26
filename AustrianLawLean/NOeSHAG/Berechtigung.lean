@@ -135,7 +135,7 @@ def fuenfJahre (seit t : Datum) : Bool := Datum.le (seit.plusJahre 5) t
 def personenkreis (t : Datum) : Status → Wertung
   | .oesterreich => .ja
   | .angehoeriger titel seit recht =>
-    if fuenfJahre seit t then (if titel then .ja else .offen) else recht
+    if recht = .ja then .ja else if fuenfJahre seit t then (if titel then .ja else .offen) else recht
   | .ewr erwerb einreise bleibt nichtZweck =>
     -- Z 2: beide Voraussetzungen zusammen (Lesart zum Wort „oder“: erfüllt nur eine, bleibt es offen).
     let weiteres : Wertung :=
@@ -159,7 +159,7 @@ def personenkreis (t : Datum) : Status → Wertung
   | .asylwerber => .nein
   | .subsidiaerSchutzberechtigt => .nein
   | .besuchsaufenthalt => .nein
-  | .sonstigerTitel seit recht => if fuenfJahre seit t then .offen else recht
+  | .sonstigerTitel seit recht => if recht = .ja then .ja else if fuenfJahre seit t then .offen else recht
 
 /-- Die Tatsachen für den Anspruch nach § 5. -/
 structure Person where
@@ -240,13 +240,17 @@ example : personenkreis ⟨2026, 7, 1⟩ .asylberechtigt = .ja ∧ personenkreis
 
 /-- **Befund (Ra 2021/10/0042):** Ein nicht genannter Titel ist nach fünf Jahren nicht ausgeschlossen, sondern `offen`; davor entscheidet
     eine zwingende Verpflichtung. -/
-theorem sonstiger_titel_nach_fuenf_jahren_offen (t seit : Datum) (recht : Wertung) (h : fuenfJahre seit t = true) :
+theorem sonstiger_titel_nach_fuenf_jahren_offen (t seit : Datum) (recht : Wertung) (h : fuenfJahre seit t = true) (hr : recht ≠ .ja) :
     personenkreis t (.sonstigerTitel seit recht) = .offen := by
-  simp [personenkreis, h]
+  simp [personenkreis, h, hr]
 
-/-- Anwendung: rechtmäßig seit 2020, am 1. Juli 2026. -/
 example : personenkreis ⟨2026, 7, 1⟩ (.sonstigerTitel ⟨2020, 1, 1⟩ .offen) = .offen :=
-  sonstiger_titel_nach_fuenf_jahren_offen _ _ _ (by decide +kernel)
+  sonstiger_titel_nach_fuenf_jahren_offen _ _ _ (by decide +kernel) (by decide)
+
+/-- Eine feststehende zwingende Gleichstellung gilt ohne Wartefrist, vor wie nach fünf Jahren. -/
+example : personenkreis ⟨2026, 7, 1⟩ (.sonstigerTitel ⟨2025, 1, 1⟩ .ja) = .ja ∧
+    personenkreis ⟨2026, 7, 1⟩ (.sonstigerTitel ⟨2020, 1, 1⟩ .ja) = .ja ∧
+    personenkreis ⟨2026, 7, 1⟩ (.angehoeriger false ⟨2020, 1, 1⟩ .ja) = .ja := by decide +kernel
 
 /-- **Befund:** Wer in Strafhaft nach § 5 Abs 4 Z 5 ist oder keinen Hauptwohnsitz in Niederösterreich hat, hat keinen Anspruch, gleich
     wie die offenen Fragen (Notlage, Aufenthalt, Status) ausgehen. -/
@@ -260,13 +264,13 @@ example : anspruch ⟨2026, 7, 1⟩ ⟨.offen, false, .offen, .oesterreich, kein
 
 /-- **Befund:** Subsidiär Schutzberechtigte und Asylwerber haben nie einen Anspruch, auch bei sicherer Notlage. -/
 theorem grundversorgung_statt_sozialhilfe (t : Datum) (p : Person) (ht : Datum.lt t seit5 = false)
-    (h : p.status = .asylwerber ∨ p.status = .subsidiaerSchutzberechtigt) (hn : p.notlage = .ja) (ha : p.dauernderAufenthaltNOe = .ja) :
+    (h : p.status = .asylwerber ∨ p.status = .subsidiaerSchutzberechtigt) :
     anspruch t p = some .nein := by
   unfold anspruch
-  rcases h with h | h <;> simp [ht, h, hn, ha, personenkreis, Wertung.und]
+  rcases h with h | h <;> cases p.notlage <;> cases p.dauernderAufenthaltNOe <;> simp [ht, h, personenkreis, Wertung.und]
 
 example : anspruch ⟨2026, 7, 1⟩ (muster .subsidiaerSchutzberechtigt) = some .nein :=
-  grundversorgung_statt_sozialhilfe _ _ (by decide +kernel) (Or.inr rfl) rfl rfl
+  grundversorgung_statt_sozialhilfe _ _ (by decide +kernel) (Or.inr rfl)
 
 /-- Die Privatrechtsschiene des Abs 5 mit allen Ausgängen. -/
 example : privatrechtlichMoeglich ⟨2026, 3, 31⟩ true true .ja .ja = none ∧

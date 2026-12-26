@@ -31,7 +31,7 @@ Abfrage im RIS am 26. Dezember 2026: Normsuche ‚SchischulG Slbg‘ (VwGH 29 Re
 
 ## Befunde
 
-* **Beim Begleiter eröffnet schon die nur mangelhafte Teilnahme die Untersagung (`sbg_begleiter_mangelhaft`):** § 25 Abs 3
+* **Beim Begleiter eröffnet, nach erfolgloser Ermahnung, schon die nur mangelhafte Teilnahme die Untersagung (`sbg_begleiter_mangelhaft`):** § 25 Abs 3
   nennt sie ausdrücklich. § 21 Abs 4 nennt für Lehrkräfte nur das Nichtbesuchen.
 * **Auf der Piste liegt die Grenze bei zwölf Gästen, pistennah bei acht (`sbg_begleiter_gruppe_grenze`):** 13 bis 15 nur
   ausnahmsweise und kurzfristig bei besonderen Gründen.
@@ -130,8 +130,13 @@ structure Bewerber where
   unternehmerpruefung : Bool
 
 /-- § 22 Abs 2 lit c, § 26a Abs 2 lit c: mindestens zehn Wochen (70 Tage) Praxis, davon mindestens zwei Drittel im alpinen
-    Gebiet. **Lesart:** Die zehn Wochen sind als 70 Kalendertage der Tätigkeit gezählt, nicht als Unterrichtstage. -/
-def praxisGenug (praxisTage alpinTage : Nat) : Bool := 70 ≤ praxisTage && 2 * praxisTage ≤ 3 * alpinTage
+    Gebiet. **Lesart:** Die zehn Wochen sind als 70 Kalendertage der Tätigkeit gezählt, nicht als Unterrichtstage. ‚Dieser
+    Berufspraxis‘ kann die gesamte Praxis oder die verlangten zehn Wochen meinen: Reichen die alpinen Tage nur für die zehn
+    Wochen (mindestens 47), ist es offen. -/
+def praxisGenug (praxisTage alpinTage : Nat) : Wertung :=
+  if praxisTage < 70 then nein
+  else if 2 * praxisTage ≤ 3 * alpinTage then ja
+  else if 47 ≤ alpinTage then offen else nein
 
 /-- § 22 Abs 1 und 2, § 26a: Ist die Bewilligung zu erteilen? Unmögliche Angaben (mehr alpine Tage als Praxistage) und
     ein Antrag, über den nach früherem Recht zu entscheiden ist, ergeben `none`. **Lesart:** ‚entweder die Schiführerprüfung
@@ -147,9 +152,9 @@ def praxisGenug (praxisTage alpinTage : Nat) : Bool := 70 ≤ praxisTage && 2 * 
 def erteilung (antrag : Datum) (b : Bewerber) : Option Wertung :=
   if Datum.lt antrag inkraft2018 || b.praxisTage < b.alpinTage then none
   else some (und (ofBool (b.natuerlichePerson && b.staatsbuergerschaft && b.hauptwohnsitz && b.lehrerpruefung &&
-      b.fortbildungen && (b.schifuehrerpruefung || b.alpinlehrgang) && praxisGenug b.praxisTage b.alpinTage &&
+      b.fortbildungen && (b.schifuehrerpruefung || b.alpinlehrgang) &&
       b.unternehmerpruefung))
-    (und b.verlaesslichGeeignet b.litD))
+    (und (praxisGenug b.praxisTage b.alpinTage) (und b.verlaesslichGeeignet b.litD)))
 
 /-- § 23 Abs 1 Satz 2: Ist eine Unterlage zu § 7 Abs 1 lit b oder c, ausgestellt am `ausgestellt`, beim Einbringen noch
     nicht älter als drei Monate? Endet die Spanne an einem freien Tag, ist der Zeitraum bis zum nächsten Werktag `offen`
@@ -288,10 +293,10 @@ theorem sbg_begleiter_ohne_grundlage (tag : Datum) (t : Taetigkeit) (g : Gelaend
 
 example : befugt ⟨2026, 1, 1⟩ { beispielAusnahme with ausnahme := nein } .piste = some nein := by decide
 
-/-- 70 Praxistage mit 47 alpinen reichen; 69 Tage oder 46 alpine nicht. -/
+/-- 70 Praxistage mit 47 alpinen reichen; 69 Tage oder 46 alpine nicht. 75 Tage mit 49 alpinen sind offen. -/
 theorem sbg_begleiter_praxis_grenze :
-    praxisGenug 70 47 = true ∧ praxisGenug 70 46 = false ∧ praxisGenug 69 46 = false ∧ praxisGenug 75 50 = true ∧
-    praxisGenug 75 49 = false ∧
+    praxisGenug 70 47 = ja ∧ praxisGenug 70 46 = nein ∧ praxisGenug 69 46 = nein ∧ praxisGenug 75 50 = ja ∧
+    praxisGenug 75 49 = offen ∧
     erteilung ⟨2026, 9, 1⟩ beispielBewerber = some ja ∧
     erteilung ⟨2026, 9, 1⟩ { beispielBewerber with alpinTage := 46 } = some nein ∧
     erteilung ⟨2026, 9, 1⟩ { beispielBewerber with alpinTage := 71 } = none ∧
@@ -303,7 +308,7 @@ theorem sbg_begleiter_praxis_grenze :
     erteilung ⟨2026, 9, 1⟩ { beispielBewerber with verlaesslichGeeignet := nein, litD := offen } = some nein := by
   decide
 
-/-- Fehlt eine feststehende Voraussetzung, ist die Antwort `nein`, auch wenn lit d offen ist. -/
+/-- Fehlt die Unternehmerprüfung, ist die Antwort `nein`, auch wenn lit d offen ist. -/
 theorem sbg_begleiter_mangel (a : Datum) (b : Bewerber) (w : Wertung) (hu : b.unternehmerpruefung = false)
     (h : erteilung a b = some w) : w = nein := by
   unfold erteilung at h

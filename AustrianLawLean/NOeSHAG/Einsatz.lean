@@ -37,14 +37,15 @@ Abgefragt am 26. Dezember 2026: `ris.py judikatur "SHG AusführungsG NÖ 2020 §
 * **VwGH 7. Jänner 2025, Ra 2022/10/0107** (`ECLI:AT:VWGH:2025:RA2022100107.L01`): Deckt ein Dritter den Bedarf tatsächlich, kommt es nicht darauf an,
   dass er die Zahlung jederzeit ändern könnte.
 * **VwGH 23. Mai 2023, Ra 2022/10/0062** (`ECLI:AT:VWGH:2023:RA2022100062.L03`, zum NÖ MSG; auf § 9 übertragen mit Ra 2021/10/0189,
-  `ECLI:AT:VWGH:2023:RA2021100189.L01`): »Ist eine Hilfe suchende Person nicht zum Einsatz der eigenen Arbeitskraft bereit, besteht kein Anspruch«.
+  `ECLI:AT:VWGH:2023:RA2021100189.L01`): »Ist eine Hilfe suchende Person nicht zum Einsatz der eigenen Arbeitskraft bereit, besteht kein Anspruch …«.
 * **VwGH 7. Dezember 2023, Ra 2021/10/0189** (`ECLI:AT:VWGH:2023:RA2021100189.L02`): Die Bereitschaft richtet sich nach § 9 Abs 5 und 6, nicht nach
   einem allgemeinen Verweis auf das Arbeitslosenversicherungsrecht.
 
 ## Befunde
 
-* Getrennt angelegtes und bestätigtes Vermögen aus Schmerzengeld oder Versehrtenrenten zählt nie; vermischt zählt es voll (`vermischt_kostet_hoechstens_das_geschuetzte`).
-* Die Vier-Wochen-Sperre nach selbst verursachter Beendigung beginnt am Tag nach dem Ende und endet nach 28 Tagen (`sperre_genau_28_tage`).
+* Getrennt angelegtes und bestätigtes Vermögen aus Schmerzengeld oder Versehrtenrenten zählt nie; vermischt wird es wie anderes Vermögen mitgezählt, der einzusetzende Betrag steigt dadurch höchstens um diesen Teil
+  (`vermischt_kostet_hoechstens_das_geschuetzte`).
+* Die Vier-Wochen-Sperre nach selbst verursachter Beendigung beginnt am Tag nach dem Ende und endet nach 28 Tagen (zum Beispiel beim Ende am 31. März 2026: `sperre_genau_28_tage`).
 
 ## Nicht modelliert
 
@@ -118,8 +119,9 @@ inductive Gegenstand where
   | erwerbOderKultur
   /-- Z 2: angemessener Hausrat. -/
   | hausrat
-  /-- Z 3: Kraftfahrzeug; die Wertung sagt, ob es berufsbedingt oder aus besonderen Umständen erforderlich ist. -/
-  | kraftfahrzeug (erforderlich : Wertung)
+  /-- Z 3: Kraftfahrzeug; `erforderlich`: berufsbedingt oder aus besonderen Umständen. Ist es das nicht, gilt noch die Generalklausel des
+      Satzes 1 (`notlageDroht`); der Freibetrag des Schonvermögens (Z 4) wird gesondert in `einzusetzen` abgezogen, auch bei `sonst`. -/
+  | kraftfahrzeug (erforderlich notlageDroht : Wertung)
   /-- Alles andere: Die Generalklausel des Satzes 1 gilt (Notlage auslösen, verlängern, Überwindung gefährden). -/
   | sonst (notlageDroht : Wertung)
 
@@ -128,7 +130,7 @@ inductive Gegenstand where
 def verwertungVerlangt : Gegenstand → Wertung
   | .erwerbOderKultur => .nein
   | .hausrat => .nein
-  | .kraftfahrzeug erforderlich => Wertung.nicht erforderlich
+  | .kraftfahrzeug erforderlich droht => Wertung.und (Wertung.nicht erforderlich) (Wertung.nicht droht)
   | .sonst droht => Wertung.nicht droht
 
 /-- § 7 Abs 3 Satz 2: Nach drei unmittelbar aufeinander folgenden Jahren ist die Ersatzforderung grundbücherlich sicherzustellen. Lesart: ab
@@ -240,8 +242,8 @@ example : (0 : Nat) ≤ 2000000 ∧ (2000000 : Nat) ≤ 0 + 2000000 :=
   vermischt_kostet_hoechstens_das_geschuetzte ⟨2026, 7, 1⟩ 100000 600000 2000000 0 2000000 (by decide +kernel) (by decide +kernel)
 
 example : verwertungVerlangt .erwerbOderKultur = .nein ∧ verwertungVerlangt .hausrat = .nein ∧
-    verwertungVerlangt (.kraftfahrzeug .ja) = .nein ∧ verwertungVerlangt (.kraftfahrzeug .nein) = .ja ∧
-    verwertungVerlangt (.kraftfahrzeug .offen) = .offen ∧ verwertungVerlangt (.sonst .ja) = .nein ∧
+    verwertungVerlangt (.kraftfahrzeug .ja .nein) = .nein ∧ verwertungVerlangt (.kraftfahrzeug .nein .nein) = .ja ∧
+    verwertungVerlangt (.kraftfahrzeug .nein .ja) = .nein ∧ verwertungVerlangt (.kraftfahrzeug .offen .nein) = .offen ∧ verwertungVerlangt (.sonst .ja) = .nein ∧
     verwertungVerlangt (.sonst .nein) = .ja := by decide
 
 /-- Beginn 1. März 2026: am 28. Februar 2029 noch keine Sicherstellung, am 1. März 2029 ja. -/

@@ -52,7 +52,7 @@ Abgefragt am 26. Dezember 2026: `ris.py judikatur "SHG AusführungsG NÖ 2020 §
 
 ## Befunde
 
-* Die Sätze für Erwachsene sind dieselben wie die Höchstsätze des Grundsatzgesetzes (`erwachsene_wie_grundsatzgesetz`); für Kinder regelt
+* Ab zwei Volljährigen sind die Sätze für Erwachsene dieselben wie die Höchstsätze des Grundsatzgesetzes (`erwachsene_wie_grundsatzgesetz`); für Kinder regelt
   dieses keine, NÖ staffelt je Kind fallend, die Summe steigt trotzdem (`kindersumme_steigt`).
 * Der Wohnzuschuss wird von den tatsächlichen Kosten abgezogen, solange sie unter dem Höchstbetrag liegen; nach der Gegenlesart käme
   mehr heraus (`wohnbetrag_gegenlesart`).
@@ -124,7 +124,7 @@ def satzKind : Nat → Nat
 
 /-- § 14 Abs 1 Z 5 und Abs 4: Zuschlag bei Behinderung, 18 %, für Inhaberinnen und Inhaber eines Behindertenpasses, ab dessen Gültigkeit
     (Ro 2022/10/0027).
-    @key p14/abs1/z4 @key p14/abs4 -/
+    @key p14/abs1/z5 @key p14/abs4 -/
 def zuschlagBehinderung (passGueltigAb : Option Datum) (t : Datum) : Nat :=
   match passGueltigAb with
   | some ab => if Datum.le ab t then 180 else 0
@@ -185,15 +185,23 @@ def aliquot (stichtag : Datum) (monatsbetrag : Nat) (antrag : Datum) : Option Ra
 def befristungHoechstMonate (erstmalig dauerndErwerbsunfaehig : Bool) : Option Nat :=
   if erstmalig then some 6 else if dauerndErwerbsunfaehig then none else some 12
 
+/-- Verspätetes Einlangen bei rechtzeitiger Aufgabe zur Post: offen statt nein (§ 33 Abs 3 AVG). -/
+def mitPostlauf (nachEinlangen : Wertung) (rechtzeitigAufgegeben : Bool) : Wertung :=
+  if nachEinlangen = .nein && rechtzeitigAufgegeben then .offen else nachEinlangen
+
 /-- § 12 Abs 9 Satz 2: Wird der Antrag auf Weitergewährung nach dem Ende der befristeten Leistung (`ende`, letzter Tag) gestellt, läuft die
     Leistung ohne Unterbrechung weiter, wenn er innerhalb von sechs Wochen nach dem Ende einlangt und die Verspätung nicht vorwerfbar ist.
     Die Anspruchsvoraussetzungen (`voraussetzungen`) müssen vorliegen; rechtzeitig ist der Antrag bis zum Ende. `none` auch für Tage vor 2000 (die Tageszählung beginnt dort). Das Ende der sechs Wochen nach § 33 Abs 2 AVG oder Art 5 EuFrÜb.
+    `antrag` ist der Tag des Einlangens; war der Antrag rechtzeitig zur Post gegeben und langt er erst danach ein, ist es offen (§ 33 Abs 3 AVG
+    rechnet den Postlauf nicht ein, soweit das AVG gilt).
     @key p12/abs9/satz2 -/
-def weiterOhneUnterbrechung (stichtag ende antrag : Datum) (voraussetzungen vorwerfbar : Wertung) : Option Wertung :=
+def weiterOhneUnterbrechung (stichtag ende antrag : Datum) (voraussetzungen vorwerfbar : Wertung)
+    (rechtzeitigAufgegeben : Bool) : Option Wertung :=
   if Datum.lt stichtag seit12 || Datum.lt ende ⟨2000, 1, 1⟩ || Datum.lt antrag ⟨2000, 1, 1⟩ then none
   else if Datum.le antrag ende then some voraussetzungen
   else some (Wertung.und voraussetzungen
-    (Wertung.und ((endeAvgOderArt5 (ende.plusTage 42)).rechtzeitig antrag.toTag) (Wertung.nicht vorwerfbar)))
+    (Wertung.und (mitPostlauf ((endeAvgOderArt5 (ende.plusTage 42)).rechtzeitig antrag.toTag) rechtzeitigAufgegeben)
+      (Wertung.nicht vorwerfbar)))
 
 /-! ## § 17 Freibetrag für Erwerbstätigkeit -/
 
@@ -292,19 +300,19 @@ example : befristungHoechstMonate true false = some 6 ∧ befristungHoechstMonat
     befristungHoechstMonate false false = some 12 ∧ befristungHoechstMonate false true = none := by decide
 
 /-- Ende am 31. März 2026: rechtzeitig bis zum 31. März; die sechs Wochen enden am 12. Mai (Dienstag). -/
-example : weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ .ja .ja = some .ja ∧
-    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 12⟩ .ja .nein = some .ja ∧
-    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 13⟩ .ja .nein = some .nein ∧
-    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 12⟩ .ja .ja = some .nein ∧
-    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 12⟩ .ja .offen = some .offen ∧
-    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ .nein .nein = some .nein ∧
-    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 12⟩ .offen .nein = some .offen ∧
-    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨1999, 12, 31⟩ ⟨2026, 3, 31⟩ .ja .nein = none := by decide +kernel
+example : weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ .ja .ja false = some .ja ∧
+    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 12⟩ .ja .nein false = some .ja ∧
+    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 13⟩ .ja .nein false = some .nein ∧
+    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 12⟩ .ja .ja false = some .nein ∧
+    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 12⟩ .ja .offen false = some .offen ∧
+    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ .nein .nein false = some .nein ∧
+    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 12⟩ .offen .nein false = some .offen ∧
+    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨1999, 12, 31⟩ ⟨2026, 3, 31⟩ .ja .nein false = none ∧
+    weiterOhneUnterbrechung ⟨2026, 3, 31⟩ ⟨2026, 3, 31⟩ ⟨2026, 5, 13⟩ .ja .nein true = some .offen := by decide +kernel
 
-/-- Ende am 3. April 2026: die sechs Wochen enden rechnerisch am 15. Mai, dem Fenstertag nach Christi Himmelfahrt. Beispiel für ein Ende am
-    Wochenende: Ende am 4. April 2026, sechs Wochen bis 16. Mai (Samstag), verschoben auf Montag, 18. Mai. -/
-example : weiterOhneUnterbrechung ⟨2026, 4, 4⟩ ⟨2026, 4, 4⟩ ⟨2026, 5, 18⟩ .ja .nein = some .ja ∧
-    weiterOhneUnterbrechung ⟨2026, 4, 4⟩ ⟨2026, 4, 4⟩ ⟨2026, 5, 19⟩ .ja .nein = some .nein := by decide +kernel
+/-- Ende am 4. April 2026: die sechs Wochen enden am 16. Mai (Samstag), verschoben auf Montag, 18. Mai. -/
+example : weiterOhneUnterbrechung ⟨2026, 4, 4⟩ ⟨2026, 4, 4⟩ ⟨2026, 5, 18⟩ .ja .nein false = some .ja ∧
+    weiterOhneUnterbrechung ⟨2026, 4, 4⟩ ⟨2026, 4, 4⟩ ⟨2026, 5, 19⟩ .ja .nein false = some .nein := by decide +kernel
 
 example : freibetragBerechtigt ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ true false = some true ∧
     freibetragBerechtigt ⟨2026, 3, 1⟩ ⟨2026, 3, 31⟩ true false = some false ∧

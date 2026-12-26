@@ -48,15 +48,15 @@ open SbgSSchG.Ausbildung in
 theorem frage_sbg_anwaerter : alterAnwaerterpruefung ⟨2010, 3, 1⟩ ⟨2026, 3, 1⟩ = some true := by decide
 
 open KtnSSchG.Ausbildung in
-/-- **Frage:** Ihr Kind ist 15 und fährt sehr gut Schi. Kann es in Kärnten den Lehrgang zum Schilehrer besuchen und gleich danach zur Abschlussprüfung antreten?
-    **Antwort:** Nein. Zum Lehrgang darf es mit 15, wenn es die EU-Staatsbürgerschaft hat und seine Fertigkeiten einen Abschluss erwarten lassen; zur Abschlussprüfung erst ab dem 16. Geburtstag. -/
+/-- **Frage:** Ihr Kind ist 15 und fährt sehr gut Schi. Kann es in Kärnten den Lehrgang zum Schilehrer besuchen und noch mit 15 zur Abschlussprüfung antreten?
+    **Antwort:** Nein. Zum Lehrgang darf es mit 15, wenn es die EU-Staatsbürgerschaft oder eine gleichgestellte hat und seine Fertigkeiten einen Abschluss erwarten lassen; zur Abschlussprüfung erst ab dem 16. Geburtstag. -/
 theorem frage_ktn_fuenfzehn :
     zulassungLehrgang ⟨2011, 6, 1⟩ ⟨2026, 12, 1⟩ true ja = some ja ∧
     zulassungAbschlusspruefung ⟨2011, 6, 1⟩ ⟨2027, 2, 1⟩ true true ja = some nein := by decide
 
 open KtnSSchG.Ausbildung in
 /-- **Frage:** Sie waren sechs Jahre Geschäftsführer einer GmbH. Müssen Sie in Kärnten für die Unternehmerprüfung trotzdem den Lehrgang besuchen?
-    **Antwort:** Nein. Mindestens fünf Jahre als Geschäftsführer einer GmbH ersetzen den Lehrgang. -/
+    **Antwort:** Nein. Mindestens fünf Jahre als Geschäftsführer einer GmbH ersetzen den Lehrgang. Ob damit auch die Abschlussprüfung entfällt, sagt der Text nicht. -/
 theorem frage_ktn_gmbh : ersatzNachweis ⟨2026, 1, 1⟩ false false 72 0 = some ja := by decide
 
 open KtnSSchG.Gesellschaft in

@@ -37,7 +37,7 @@ Abgefragt am 26. Dezember 2026: `ris.py judikatur "SHG AusführungsG NÖ 2020 §
 ## Nicht modelliert
 
 * Ob eine Einstellung nach § 27 Abs 1 statt des Ruhens zu erfolgen hat (Wertung bei Z 2 als Eingabe), die Form des Bescheides.
-* 
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -83,10 +83,13 @@ def ruhtAusland (tageImKalenderjahr nummer : Nat) : Wertung :=
 
 /-- § 28 Abs 3: Ein Bescheid über das Ruhen ist nur auf Antrag zu erlassen, der innerhalb von zwei Monaten ab dem Wegfall des Grundes gestellt
     wird (Ende nach § 33 Abs 2 AVG oder Art 5 EuFrÜb). `none` auch für einen Antragstag
-    vor 2000 (die Tageszählung beginnt dort).
+    vor 2000 (die Tageszählung beginnt dort). `antrag` ist der Tag des Einlangens; bei rechtzeitiger Aufgabe zur Post und späterem Einlangen offen
+    (§ 33 Abs 3 AVG, soweit das AVG gilt).
     @key p28/abs3 -/
-def bescheidAntragRechtzeitig (wegfall antrag : Datum) : Option Wertung :=
-  if Datum.lt wegfall seit || Datum.lt antrag ⟨2000, 1, 1⟩ then none else some ((endeAvgOderArt5 (wegfall.plusMonate 2)).rechtzeitig antrag.toTag)
+def bescheidAntragRechtzeitig (wegfall antrag : Datum) (rechtzeitigAufgegeben : Bool) : Option Wertung :=
+  if Datum.lt wegfall seit || Datum.lt antrag ⟨2000, 1, 1⟩ then none else
+    let w := (endeAvgOderArt5 (wegfall.plusMonate 2)).rechtzeitig antrag.toTag
+    some (if w = .nein && rechtzeitigAufgegeben then .offen else w)
 
 /-! ## Beispiele und Sätze -/
 
@@ -118,8 +121,9 @@ example : ruhtHaft ⟨2026, 3, 1⟩ true false = some true ∧ ruhtHaft ⟨2026,
 example : ruhtAusland 14 14 = .nein ∧ ruhtAusland 15 15 = .ja ∧ ruhtAusland 15 14 = .offen ∧ ruhtAusland 15 1 = .offen := by decide
 
 /-- Wegfall am 31. März 2026: zwei Monate bis 31. Mai (Sonntag), verschoben auf Montag, 1. Juni. -/
-example : bescheidAntragRechtzeitig ⟨2026, 3, 31⟩ ⟨2026, 6, 1⟩ = some .ja ∧
-    bescheidAntragRechtzeitig ⟨2026, 3, 31⟩ ⟨2026, 6, 2⟩ = some .nein ∧
-    bescheidAntragRechtzeitig ⟨2019, 3, 31⟩ ⟨2019, 4, 2⟩ = none := by decide +kernel
+example : bescheidAntragRechtzeitig ⟨2026, 3, 31⟩ ⟨2026, 6, 1⟩ false = some .ja ∧
+    bescheidAntragRechtzeitig ⟨2026, 3, 31⟩ ⟨2026, 6, 2⟩ false = some .nein ∧
+    bescheidAntragRechtzeitig ⟨2026, 3, 31⟩ ⟨2026, 6, 2⟩ true = some .offen ∧
+    bescheidAntragRechtzeitig ⟨2019, 3, 31⟩ ⟨2019, 4, 2⟩ false = none := by decide +kernel
 
 end AustrianLawLean.NOeSHAG.Ruhen
