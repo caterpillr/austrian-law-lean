@@ -170,7 +170,8 @@
       "dateien": [
         "AustrianLawLean/LFG/Strafen.lean",
         "AustrianLawLean/LMSVG/Verfolgung.lean",
-        "AustrianLawLean/VbgFischG/Aufsicht.lean"
+        "AustrianLawLean/VbgFischG/Aufsicht.lean",
+        "AustrianLawLean/WrFischG/Fangregeln.lean"
       ],
       "notiz": "nur Abs 1 (Verfall) zitiert"
     },
@@ -395,6 +396,19 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/StLSG/Tatbestaende.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40206148",
+      "hash": "sha256:535f6e569e3649c7288a43d55892dc0c20522cd6f227312fe007e4bf5c390030",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Befugnisse.lean"
       ]
     }
   ],

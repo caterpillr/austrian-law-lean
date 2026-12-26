@@ -139,6 +139,7 @@ SOLL = [
     ("motorradADirekt", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "67b9264772"),
     ("bus", "§ 6 Führerscheingesetz", "NOR40188561", "FSG/Mindestalter", "cab704a9d8"),
     ("familienbeihilfeEnde", "§ 2 Familienlastenausgleichsgesetz", "NOR40280887", "FLAG/Familienbeihilfe", "ba0e589f15"),
+    ("fischereiausschussWien", "§ 32 Wiener Fischereigesetz", "LWI40015038", "WrFischG/Ausschuss", "068d26ca9f"),
     ("familienbeihilfeBehindert", "§ 2 Familienlastenausgleichsgesetz", "NOR40280887", "FLAG/Familienbeihilfe", "7817e76716"),
     ("waffenbesitzkarte", "§ 21 Waffengesetz", "NOR40271908", "WaffG/Dokumente", "b70ad23780"),
     ("adoption", "§ 193 ABGB", "NOR40168299", "ABGB/Adoption", "53f819d90e"),
@@ -172,7 +173,7 @@ ZAHLEN = "13 drei 12 vier 207 16 18 18 212 16 0 250 9 31 18 21 18 170 24 27 18 2
 
 # Prüfsumme der Seite ohne die Tabellen der Abschnitte: Einleitung, Sprungleiste, Überschriften, Ländertabelle, Hinweise,
 # Verweise. Wer sie ändert, trägt den neuen Wert ein.
-REST = "4beca257008286a3"
+REST = "9dc4e7f46a4d7a05"
 
 # Die Abschnitte der Seite: Kennung im Modul, Überschrift, Text in der Sprungleiste, Anker
 ABSCHNITTE = [("bis13", "Bis 13 Jahre", "Bis 13", "bis-13-jahre"), ("mit14", "14 Jahre", "14", "14-jahre"),

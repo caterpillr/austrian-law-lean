@@ -41,8 +41,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/HbG/Dienste.lean",
         "AustrianLawLean/HbG/Dienstverhinderung.lean",
-        "AustrianLawLean/HbG/Geltung.lean"
+        "AustrianLawLean/HbG/Geltung.lean",
+        "AustrianLawLean/HbG/Verguetung.lean"
       ],
       "notiz": "nur Abs 5 zitiert"
     },
@@ -56,9 +58,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/HbG/Entgelt.lean"
+        "AustrianLawLean/HbG/Entgelt.lean",
+        "AustrianLawLean/HbG/Verguetung.lean"
       ],
-      "notiz": "nur Abs 2 zitiert"
+      "notiz": "nur Abs 2 zitiert",
+      "historisch": [
+        "NOR12096143"
+      ]
     },
     {
       "kurz": "HbG",
@@ -117,7 +123,8 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/HbG/Beendigung.lean",
-        "AustrianLawLean/HbG/Pflichten.lean"
+        "AustrianLawLean/HbG/Pflichten.lean",
+        "AustrianLawLean/HbG/Verguetung.lean"
       ],
       "notiz": "nur Abs 5 zitiert"
     },
@@ -235,6 +242,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/HbG/Dienste.lean",
         "AustrianLawLean/HbG/Pflichten.lean"
       ]
     },
@@ -360,6 +368,110 @@
       "dateien": [
         "AustrianLawLean/HbG/Pflichten.lean"
       ]
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12096139",
+      "hash": "sha256:b44d48eb36be8fdb18154f52ccc7ad4336c7d4a186c78cb95b72bd0bc460d1e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/HbG/Dienste.lean"
+      ]
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12096141",
+      "hash": "sha256:133acccc38cf4e24ae350b5558fce27718fcca799af96b2002a937394032bb8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/HbG/Dienste.lean"
+      ]
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40124801",
+      "hash": "sha256:13d91a6f443b3c07b75436b4f44adf01dcdc34f748348b9e9c1c363481cb6dce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/HbG/Verguetung.lean"
+      ],
+      "historisch": [
+        "NOR12096144"
+      ]
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40124802",
+      "hash": "sha256:c86658386a22dabbf793d497f2b259b0499aafd0e25b8c1e1974ea29a0733533",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/HbG/Verguetung.lean"
+      ],
+      "historisch": [
+        "NOR12096146"
+      ],
+      "notiz": "Wien: Mindestlohntarif BGBl. II Nr. 255/2025 (ab 1. 1. 2026), geändert durch BGBl. II Nr. 353/2026 (ab 1. 1. 2027); Sperrgeld 6,23/7,27 Euro (2026), 6,46/7,54 Euro (2027), Materialkostenersatz 15 %; gelesen am 26. 12. 2026 (RIS BgblAuth)."
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40124803",
+      "hash": "sha256:7be228cbed2bf5abb657558906633a33520464ab2a594c69eca38f7c70cba850",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/HbG/Verguetung.lean"
+      ],
+      "historisch": [
+        "NOR12096147"
+      ]
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40124804",
+      "hash": "sha256:ccd10f7110f9425b8e17c855400f2ffc46faa8bb0b0b56369cdbf0c8f472c87c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/HbG/Verguetung.lean"
+      ],
+      "historisch": [
+        "NOR12096148"
+      ]
+    },
+    {
+      "kurz": "HbG",
+      "gesetzesnummer": "10008251",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR12096167",
+      "hash": "sha256:36f436d60160c2efa54bba6f6ff57773216167a6669cb8a63c04c9afa66b7831",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/HbG/Verguetung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -392,7 +504,8 @@
       "norm": "HbG §7",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/HbG/Entgelt.lean"
+        "AustrianLawLean/HbG/Entgelt.lean",
+        "AustrianLawLean/HbG/Verguetung.lean"
       ]
     },
     {
@@ -432,7 +545,8 @@
       "norm": "HbG §13",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/HbG/Beendigung.lean"
+        "AustrianLawLean/HbG/Beendigung.lean",
+        "AustrianLawLean/HbG/Verguetung.lean"
       ]
     },
     {
@@ -440,6 +554,7 @@
       "norm": "HbG §4",
       "gericht": "Justiz",
       "dateien": [
+        "AustrianLawLean/HbG/Dienste.lean",
         "AustrianLawLean/HbG/Pflichten.lean"
       ]
     },
@@ -465,6 +580,86 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/HbG/Entlassung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HbG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HbG/Dienste.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HbG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HbG/Dienste.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HbG §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HbG/Verguetung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HbG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HbG/Verguetung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HbG §11",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HbG/Verguetung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HbG §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HbG/Verguetung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HbG §29",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HbG/Verguetung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HbG §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/HbG/Verguetung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HbG §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/HbG/Verguetung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HbG §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/HbG/Verguetung.lean"
       ]
     }
   ]
