@@ -2141,6 +2141,7 @@ import AustrianLawLean.Fragen.SchlechtwetterVerfahren
 import AustrianLawLean.Fragen.Schoeffen
 import AustrianLawLean.Fragen.Schuelerbeihilfe
 import AustrianLawLean.Fragen.SchuelerbeihilfeBezuege
+import AustrianLawLean.Fragen.SchuelerbeihilfeEinkommen
 import AustrianLawLean.Fragen.SchuelerbeihilfeVerfahren
 import AustrianLawLean.Fragen.Schuelervertretung
 import AustrianLawLean.Fragen.Schulden
@@ -3874,8 +3875,10 @@ import AustrianLawLean.SchaumwStG.Aufhebung
 import AustrianLawLean.SchBG.Aenderung
 import AustrianLawLean.SchBG.Anspruch
 import AustrianLawLean.SchBG.Besondere
+import AustrianLawLean.SchBG.Einkommen
 import AustrianLawLean.SchBG.Hoehe
 import AustrianLawLean.SchBG.Rueckzahlung
+import AustrianLawLean.SchBG.Unterrichtsmonate
 import AustrianLawLean.SchBG.Verfahren
 import AustrianLawLean.SchBG.Verminderung
 import AustrianLawLean.SchFG.Befaehigung
