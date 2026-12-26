@@ -56,6 +56,9 @@ Gesetz. Kein Rechtssatz in diesem Modul.
 
 ## Nicht modelliert
 
+* @nicht-modelliert p2/t1: Einleitungssatz der Begriffsbestimmungen.
+* @nicht-modelliert p2/z1-3: Begriffe der Tätigkeit und Tourarten; im Modell die Aufzählungen `Taetigkeit` und `Tour`.
+* @nicht-modelliert p1/abs2/satz1: Einleitungssatz der Ausnahmen.
 * § 1 Abs 1 nennt nur den Grundsatz; ob eine Tätigkeit „geeignete und legitimierte“ Vereinsmitglieder, eine „geringfügige“ Führung
   Fremder oder ‚objektive Gefahren‘ betrifft, ist Wertung des Aufrufers.
 * § 2 Z 1 bis 3 (Begriffe Bergsportführertätigkeit, Schitour, Canyoningtour): die Aufzählung ist als Art der Tour modelliert; ob
@@ -164,14 +167,14 @@ example : vereinAusgenommen { beispielVerein with vereinEntgeltCent := 200000, g
 /-! ## Begriffe (§ 2) -/
 
 /-- § 2 Z 4: erwerbsmäßig ist eine Tätigkeit gegen Entgelt oder zur Erzielung eines sonstigen wirtschaftlichen Vorteils.
-@key p2/t1 -/
+@key p2/z4 -/
 def erwerbsmaessig (gegenEntgelt sonstigerVorteil : Bool) : Bool :=
   gegenEntgelt || sonstigerVorteil
 
 /-- § 2 Z 5: alpines Gebiet. Ein Gletscher oder eine Begehung auf Routen mit alpinem Schwierigkeitsgrad oder mit
 Sicherungseinrichtungen gilt „jedenfalls“; sonst entscheidet die Wertung, ob die Begehung wegen ihrer objektiven Gefahren
 bergsteigerische Kenntnisse erfordert.
-@key p2/t1 -/
+@key p2/z5 -/
 def alpin (vergletschert alpinerSchwierigkeitsgrad sicherungseinrichtungen : Bool) (gefahrenErfordernBergkunde : Wertung) : Wertung :=
   if vergletschert || alpinerSchwierigkeitsgrad || sicherungseinrichtungen then .ja else gefahrenErfordernBergkunde
 

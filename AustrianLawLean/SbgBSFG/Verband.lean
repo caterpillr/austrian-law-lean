@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Fristende
 # Salzburger Bergsportführergesetz: Verzeichnis, Bergsportführerverband, Disziplinarrecht und Aufsicht (§§ 16 bis 29)
 
 Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer `20000715`, Fassung vom 26. Dezember 2026 (Abruf). § 16 (`LSB40012275`),
-§ 17 (`LSB40012276`), § 18 (`LSB40019491`), § 20 (`LSB40012279`), § 21 (`LSB40012280`), § 22 (`LSB40012281`), § 23
+§ 17 (`LSB40012276`), § 18 (`LSB40019491`), § 21 (`LSB40012280`), § 22 (`LSB40012281`), § 23
 (`LSB40012282`), § 26 (`LSB40012285`), § 27 (`LSB40015807`), § 28 (`LSB40012287`), § 29 (`LSB40012288`).
 
 ## Geltungsbeginn
@@ -50,6 +50,13 @@ Suche im RIS am 26. 12. 2026 (siehe `SbgBSFG.Umfang`): keine Entscheidung zum Sa
 
 ## Nicht modelliert
 
+* @nicht-modelliert p18/abs2: Rechtsform, Selbstverwaltung und Sitz des Verbands.
+* @nicht-modelliert p18/abs5: Ernennung von Ehrenmitgliedern durch die Vollversammlung (Ermessen).
+* @nicht-modelliert p21/abs1: Zusammensetzung: alle Mitglieder; ohne Rechenregel.
+* @nicht-modelliert p21/abs3: Zuständigkeitskatalog der Vollversammlung.
+* @nicht-modelliert p22/abs3: Auffangzuständigkeit des Vorstands.
+* @nicht-modelliert p28/abs1: Inhaltsvorgabe für die Satzung.
+* @nicht-modelliert p29/abs2: Teilnahme- und Antragsrechte der Aufsichtsbehörde.
 * @nicht-modelliert p17/abs1: Übergabe des Abzeichens durch den Verband; der Name auf dem Abzeichen ist Tatsache.
 * @nicht-modelliert p28/abs2: Versagung der Satzungsgenehmigung bei Gesetzeswidrigkeit; die Bedingung ist selbst die Prüfung.
 * @nicht-modelliert p29/abs1: Aufsicht und ihr Maßstab; die Folge steht in Abs 3 Satz 3.
