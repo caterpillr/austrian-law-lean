@@ -38,7 +38,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §9“; gelesen wurde
 
 ## Nicht modelliert
 
-* Wie die Markierungen aussehen müssen (§ 55 und Bodenmarkierungsverordnung).
+* Wie die Markierungen aussehen müssen: § 55, `StVO.Leiteinrichtungen`; Maße in der Bodenmarkierungsverordnung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
