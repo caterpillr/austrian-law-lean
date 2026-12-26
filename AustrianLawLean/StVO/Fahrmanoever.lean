@@ -41,7 +41,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §10“, „§13“, 
 ## Befunde
 
 * **Lichthupe und Hupe verschieden** (`hupen_beispiele`): Unnötig zu hupen verbietet die StVO, unnötig zu blinken nicht. Das Kraftfahrrecht hat eigene Regeln für die Lichthupe.
-* **Wer zurückfahren muss** (`ausweichen_beispiele`): Entscheidend ist nicht, wer zuerst in der Engstelle war, sondern wer leichter zurückkann.
+* **Wer zurückfahren muss** (`engstelle_ausweichen_beispiele`): Entscheidend ist nicht, wer zuerst in der Engstelle war, sondern wer leichter zurückkann.
 * **Fußgänger beim Abbiegen** (`einbiegen_beispiele`): Ohne Zebrastreifen schützt diese Regel nur, wer schon auf der Fahrbahn ist.
 * **Genau 3,5 Tonnen** (`lkw_rechtsabbiegen_grenze`): Für einen Kastenwagen mit 3 500 kg gilt die Schrittgeschwindigkeit beim Rechtsabbiegen nicht.
 * **Eine Kindertafel ohne Kinder** (`schulbus_grenze`) ist verboten. Sie muss weg oder abgedeckt werden, sobald nicht nur Schüler befördert werden.
@@ -70,7 +70,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §10“, „§13“, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 10, 13, 14, 20 Abs 1, 2a, 3, 3a, 21, 22 StVO | `umkehren_beispiele`, `lkw_rechtsabbiegen_grenze`, `ausweichen_beispiele`, `schulbus_grenze`
+-- Modultabelle: §§ 10, 13, 14, 20 Abs 1, 2a, 3, 3a, 21, 22 StVO | `umkehren_beispiele`, `lkw_rechtsabbiegen_grenze`, `engstelle_ausweichen_beispiele`, `schulbus_grenze`
 
 namespace AustrianLawLean.StVO.Fahrmanoever
 
@@ -111,7 +111,7 @@ def ausweichen (entgegenkommendesSchienenfahrzeug : Bool) (rechtsMoeglich linksM
 def zurueckfahren (beideAngehalten : Bool) (eigenerLeichter : Wertung) : Wertung := und (ofBool beideAngehalten) eigenerLeichter
 
 /-- Befund: Links ausweichen kommt nur bei der Straßenbahn in Betracht. Auf der engen Straße muss zurück, wer es leichter hat. -/
-theorem ausweichen_beispiele :
+theorem engstelle_ausweichen_beispiele :
     ausweichen false ja nein = .nachRechts ∧ ausweichen false nein ja = .beideAnhalten ∧ ausweichen true nein ja = .nachLinks ∧
     ausweichen true ja ja = .nachRechts ∧ ausweichen true nein nein = .beideAnhalten ∧ ausweichen true nein offen = .offen ∧
     ausweichen false offen ja = .offen ∧

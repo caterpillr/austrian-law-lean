@@ -27,7 +27,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §8“, „StVO §8a�
 
 ## Befunde
 
-* **Radfahren am Gehsteig ist immer verboten** (`gehsteig_beispiele`), auch wenn niemand dort geht. Das Gesetz kennt keine Ausnahme für leere Gehsteige.
+* **Radfahren am Gehsteig ist immer verboten** (`gehsteig_befahren_beispiele`), auch wenn niemand dort geht. Das Gesetz kennt keine Ausnahme für leere Gehsteige.
 * **Kehrmaschine** (`arbeitsfahrt_grenze`): Bis 1 500 kg Gesamtgewicht darf sie auf Gehsteig und Radweg, darüber nicht.
 * **Lücke in der Einbahnstraße** (`radstreifen_nur_in_fahrtrichtung`): Die Regel über die Fahrtrichtung auf Radfahrstreifen nimmt Einbahnen aus, sagt aber nicht, was dort gilt.
 * **E-Moped auf dem Radweg** (`radanlage_andere_fahrzeuge`): Die Behörde kann es nur außerhalb des Ortsgebiets erlauben.
@@ -51,7 +51,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §8“, „StVO §8a�
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 8, 8a, 8b StVO | `gehsteig_beispiele`, `arbeitsfahrt_grenze`, `radstreifen_nur_in_fahrtrichtung`, `tunnel_beispiele`
+-- Modultabelle: §§ 8, 8a, 8b StVO | `gehsteig_befahren_beispiele`, `arbeitsfahrt_grenze`, `radstreifen_nur_in_fahrtrichtung`, `tunnel_beispiele`
 
 namespace AustrianLawLean.StVO.BesondereAnlagen
 
@@ -205,7 +205,7 @@ def Ausnahmen.z1 (u : Ausnahmen) (a : Anlage) : Wertung :=
   if a == .schutzinsel || !u.ueberqueren || !u.vorgeseheneStelle then nein else nicht u.gefaehrdetOderBehindert
 
 /-- § 8 Abs 4 Z 2: Befahren eines Mehrzweckstreifens, wenn der Fahrstreifen links daneben zu schmal ist oder Richtungspfeile es anordnen, ohne
-    Radfahrer zu gefährden oder zu behindern (ebenso § 2 Abs 1 Z 7a: „unter besonderer Rücksichtnahme auf die Radfahrer“).
+    Radfahrer zu gefährden oder zu behindern (ebenso die Begriffsbestimmung in § 2 Abs 1 Z 7a).
     * @key p8/abs4/z2
     * @key p2/abs1/z7a -/
 def Ausnahmen.z2 (u : Ausnahmen) (a : Anlage) : Wertung :=
@@ -230,7 +230,7 @@ def laengsfahrt : Ausnahmen :=
 
 /-- Befund: Auf dem Gehsteig ist auch das Radfahren verboten, auch wenn niemand behindert wird. Auf dem Radweg und dem Geh- und Radweg darf nur das
     Fahrrad fahren. Über den Gehsteig in die Einfahrt darf man an der vorgesehenen Stelle, wenn niemand behindert wird, über die Schutzinsel nie. -/
-theorem gehsteig_beispiele :
+theorem gehsteig_befahren_beispiele :
     benuetzungVerboten .gehsteig true laengsfahrt = ja ∧ benuetzungVerboten .gehweg false laengsfahrt = ja ∧
     benuetzungVerboten .radweg true laengsfahrt = nein ∧ benuetzungVerboten .radweg false laengsfahrt = ja ∧
     benuetzungVerboten .gehUndRadweg true laengsfahrt = nein ∧ benuetzungVerboten .radfahrstreifen false laengsfahrt = ja ∧

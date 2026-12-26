@@ -162,7 +162,7 @@ def mussAlkomattestDulden (o : Organ) (a : Anlass) (aufgefordert : Bool) : Bool 
 
 /-- Befund: Die Polizei darf ohne jeden Verdacht testen, solange jemand lenkt oder losfahren will. Wer nur früher gefahren ist, darf bei Verdacht zum
     Alkomaten gebeten werden, zum Vortest nicht. Ein Organ der Gemeinde braucht Schulung und Ermächtigung. -/
-theorem kontrolle_beispiele :
+theorem alkoholkontrolle_beispiele :
     untersuchungErlaubt (.bundespolizei true) .lenktOderVersucht = true ∧ untersuchungErlaubt (.bundespolizei false) .lenktOderVersucht = false ∧
     untersuchungErlaubt (.anderesOrgan true false) .lenktOderVersucht = false ∧ untersuchungErlaubt (.anderesOrgan false true) .lenktOderVersucht = false ∧
     untersuchungErlaubt (.anderesOrgan true true) .lenktOderVersucht = true ∧ untersuchungErlaubt .amtsarzt .verdachtGelenkt = true ∧

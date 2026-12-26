@@ -15,7 +15,7 @@ Fassung: RIS, Straßenverkehrsordnung 1960 (Gesetzesnummer `10011336`), geltende
 
 ## Rechtsprechung
 
-Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §1“, „StVO §6“ und „StVO §2 Abs1 Z19, Z22, Z22a, Z25“; gelesen wurden je Gericht die meistzitierten und die neuesten Rechtssätze.
+Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §1“, „StVO §6“ und einzeln nach § 2 Abs 1 Z 19, 22, 22a und 25; gelesen wurden je Gericht die meistzitierten und die neuesten Rechtssätze.
 
 * **VwGH Ra 2026/02/0020** (`ECLI:AT:VWGH:2026:RA2026020020.L01`): Maßgeblich sind »nicht die Besitz- und Eigentumsverhältnisse am Straßengrund, sondern die tatsächliche Benützbarkeit der Verkehrsfläche«. Es genügt, dass die Straße nach dem äußeren Anschein allen freisteht.
 * **VwGH Ra 2025/02/0209** (`ECLI:AT:VWGH:2025:RA2025020209.L01`, `ECLI:AT:VWGH:2025:RA2025020209.L02`, `ECLI:AT:VWGH:2025:RA2025020209.L03`): Dass nur Anrainer fahren dürfen, dass »Parken nur für Gäste« angeschrieben ist oder dass die Straße als Privatstraße beschildert oder als Forststraße errichtet ist, macht sie nicht zur Straße ohne öffentlichen Verkehr.
@@ -27,7 +27,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §1“, „StVO §6�
 
 * **Die Tafel „Privatstraße“ hilft wenig** (`privatstrasse_beispiele`): Wer eine frei befahrbare Straße so beschildert, bekommt trotzdem Verkehrsregeln, Polizeikontrollen und Strafen nach der StVO.
 * **E-Scooter mit genauen Grenzen** (`miniroller_grenzen`): Ein Watt, ein km/h oder ein Millimeter mehr, und das Gerät ist keiner mehr.
-* **Offene Grenze beim Kinderrad** (`fahrzeug_beispiele`): Das Gesetz nennt 300 mm Felge und 5 km/h nur als Beispiel. Was für ein etwas größeres Rad gilt, sagt es nicht.
+* **Offene Grenze beim Kinderrad** (`fahrzeugbegriff_beispiele`): Das Gesetz nennt 300 mm Felge und 5 km/h nur als Beispiel. Was für ein etwas größeres Rad gilt, sagt es nicht.
 * **Lastenrad** (`begriffe_beispiele`): Es ist nur dann ein Lastfahrzeug, wenn es ausschließlich Güter befördern soll. Mit Kindersitz ist es keines.
 
 ## Auslegung
@@ -95,7 +95,7 @@ inductive Merkmal where
   | privateigentum
   /-- Tafel „Privatstraße“. -/
   | tafelPrivatstrasse
-  /-- Tafel „Nur für Anrainer und Lieferanten“, „Parken nur für Gäste“. -/
+  /-- Tafel, die die Straße Anrainern, Lieferanten oder Gästen vorbehält. -/
   | nurFuerBestimmteGruppen
   /-- Als Forststraße errichtet. -/
   | forststrasse
@@ -216,7 +216,7 @@ def istFahrzeug (amTag : Datum) : Geraet → Wertung
 
 /-- Befund (Grenzen beidseitig): Das Laufrad mit 300 mm Felge und 5 km/h ist Spielzeug; darüber ist es offen. Der Tretroller des Kindes ist kein Fahrzeug, der
     E-Scooter seit 1. Mai 2026 schon. -/
-theorem fahrzeug_beispiele :
+theorem fahrzeugbegriff_beispiele :
     istFahrzeug ⟨2026, 12, 26⟩ .rollstuhl = nein ∧ istFahrzeug ⟨2026, 12, 26⟩ .kinderwagen = nein ∧ istFahrzeug ⟨2026, 12, 26⟩ .schubkarren = nein ∧
     istFahrzeug ⟨2026, 12, 26⟩ .wintersportgeraet = nein ∧ istFahrzeug ⟨2026, 12, 26⟩ (.spielzeug 300 5) = nein ∧
     istFahrzeug ⟨2026, 12, 26⟩ (.spielzeug 301 5) = offen ∧ istFahrzeug ⟨2026, 12, 26⟩ (.spielzeug 300 6) = offen ∧

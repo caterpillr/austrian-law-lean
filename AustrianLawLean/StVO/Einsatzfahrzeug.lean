@@ -28,7 +28,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §26“, „StVO §26
 ## Befunde
 
 * **Blaulicht bei Rot gibt keinen Vorrang** (`gruen_geht_vor`): Wer Grün hat, hat Vorrang. Er muss dem Einsatzfahrzeug aber trotzdem Platz machen, sobald er es bemerken kann; bei einem Unfall wird das Verschulden oft geteilt.
-* **Rettung vor Feuerwehr vor Polizei** (`rangfolge_beispiele`): Für zwei Rettungsautos sagt das Gesetz nichts.
+* **Rettung vor Feuerwehr vor Polizei** (`blaulicht_rangfolge_beispiele`): Für zwei Rettungsautos sagt das Gesetz nichts.
 * **Radweg für die Polizei** (`dienstfahrt_beispiele`): Streifenwagen dürfen ihn nur benützen, wenn es unerlässlich ist; für das Halteverbot genügt, dass es erforderlich ist.
 * **Der Bus hat innerorts Vortritt, im Freiland nicht** (`bus_abfahrt_beispiele`).
 
@@ -52,7 +52,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §26“, „StVO §26
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 26, 26a, 2 Abs 1 Z 25 StVO | `rotlicht_nur_nach_anhalten`, `rangfolge_beispiele`, `bus_abfahrt_beispiele`, `paketdienst_beispiele`
+-- Modultabelle: §§ 26, 26a, 2 Abs 1 Z 25 StVO | `rotlicht_nur_nach_anhalten`, `blaulicht_rangfolge_beispiele`, `bus_abfahrt_beispiele`, `paketdienst_beispiele`
 
 namespace AustrianLawLean.StVO.Einsatzfahrzeug
 
@@ -203,7 +203,7 @@ def vorrangUnterEinsatzfahrzeugen (a b : Einsatzart) : StVO.Vorrang.Ergebnis :=
 
 /-- Befund: Die Rettung geht vor der Feuerwehr, die Feuerwehr vor der Polizei. Zwischen zwei Rettungsautos sagt § 26 nichts. Damit ist entschieden, was § 19
     Abs 2 offenlässt. -/
-theorem rangfolge_beispiele :
+theorem blaulicht_rangfolge_beispiele :
     vorrangUnterEinsatzfahrzeugen .rettung .feuerwehr = .erstes ∧ vorrangUnterEinsatzfahrzeugen .sicherheitsdienst .feuerwehr = .zweites ∧
     vorrangUnterEinsatzfahrzeugen .sicherheitsdienst .sonstige = .erstes ∧ vorrangUnterEinsatzfahrzeugen .rettung .rettung = .nichtGeregelt ∧
     StVO.Vorrang.vorrang { einsatzfahrzeug := true } { einsatzfahrzeug := true } .vonRechts = .nichtGeregelt := by
