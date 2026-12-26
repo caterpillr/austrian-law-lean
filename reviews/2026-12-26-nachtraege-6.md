@@ -76,3 +76,7 @@ Neue und geänderte Funktionen, `-j 1`. `VStG/Strafverfahren`: 124 gültige Muta
 * Zahlungsfrist am freien Tag (oben).
 * Die Kundmachung nach § 91 Abs 1 GmbHG (`GmbHG/Liquidation89`, OGH RS0114311 ‚Wiener Zeitung‘) ist nicht geändert: Der Gesetzestext nennt die Zeitung nicht.
 * Die Ausnahme des § 12 Satz 1 GmbHG und die EVI ist eine Lesart (`GmbHG/Anmeldung9`).
+
+## Gate
+
+Volles Gate am 26. Dezember 2026 auf `4beb9da15`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).

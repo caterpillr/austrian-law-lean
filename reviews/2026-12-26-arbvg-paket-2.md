@@ -243,3 +243,7 @@ Siehe ‚Erledigung‘ im Review. Seitenbau und Linkprüfung nicht gelaufen, kei
 | `Zentralorgane76.arbvgZbrMitgliedschaftEndet` | § 82 Abs 3 Satz 1 | „die Mitgliedschaft zum Zentralbetriebsrat erlischt, wenn“ |
 | `Zentralorgane76.arbvgZbrFortsetzung` | § 82 Abs 4 Satz 1 | „Hat in einem Unternehmen die Tätigkeit des Zentralbetriebsrates deshalb“ |
 | `Zentralorgane76.arbvgZbrErsatz` | § 82 Abs 5 Satz 1 | „Für den Eintritt von Ersatzmitgliedern ist § 65 sinngemäß anzuwenden.“ |
+
+## Gate
+
+Volles Gate am 26. Dezember 2026 auf `4beb9da15`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
