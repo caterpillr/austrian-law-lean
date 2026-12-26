@@ -32,20 +32,33 @@ import AustrianLawLean.UGB.FirmenbuchFuehrung
 import AustrianLawLean.AVG.Anbringen
 import AustrianLawLean.BAO.Anbringenweg
 import AustrianLawLean.ZPO.SchriftsatzInhalt
+import AustrianLawLean.Formvorschriften.Protokollanbringen
+import AustrianLawLean.VStG.Strafverfahren
+import AustrianLawLean.EheG.Scheidung
+import AustrianLawLean.KSchG.Ruecktritt
 
 /-!
 # Übersicht: Formvorschriften
 
-Tabelle der Webseite „Formvorschriften“: je Zeile die schwächste der betrachteten Formen, mit der die Funktion des
-jeweiligen Moduls das gewünschte Ergebnis liefert (`noetig`), und was ohne sie gilt (`folge`). Die Werte werden aus den
-Fachfunktionen berechnet, nicht abgeschrieben. Die Fassungen und Zitate stehen in den importierten Modulen.
+Tabelle der Webseite ‚Formvorschriften‘: je Zeile die schwächste der betrachteten Formen, mit der die Funktion des
+jeweiligen Moduls das gewünschte Ergebnis liefert (`noetig`), was ohne sie gilt (`folge`) und die Zellentexte der Seite
+(`formZelle`, `folgeZelle`). Die Fassungen und Zitate stehen in den importierten Modulen.
 
 ## Lesart
 
-Je Zeile werden nur die unter `stufen` genannten Formen verglichen, nicht alle denkbaren. ‚Mündlich reicht‘ bei Kauf,
-unbefristetem Mietvertrag, Liegenschaftskauf und Arbeitsvertrag beruht auf § 883 ABGB: Kein Gesetz, das hier gelesen
-wurde, verlangt eine Form; eine vereinbarte Form oder ein Kollektivvertrag können anderes ergeben. ‚E-Mail‘ bei der
-Miet-Kündigung ist in den Modulen nicht entschieden. Keine Rechtsauskunft.
+Je Zeile werden nur die unter `stufen` genannten Formen verglichen, nicht alle denkbaren. Keine Rechtsauskunft.
+
+**Was eingesetzt und nicht berechnet ist:** ‚Mündlich reicht‘ bei Kauf, unbefristetem Mietvertrag, Liegenschaftskauf und
+Arbeitsvertrag beruht auf § 883 ABGB: Kein Gesetz, das hier gelesen wurde, verlangt eine Form; das Fehlen des Formgebots
+ist als Eingabe `formwirkung false …` selbst eingesetzt. Die Folge ist dort, beim Rücktritt vom Online- und Telefongeschäft
+und beim Antrag bei einer Behörde fest eingetragen. Beim Antrag liest `genuegt` die Form nicht. Die Zellentexte sind
+Formulierungen der Webseite, nicht aus den Fachfunktionen abgeleitet. Die E-Mail bei der Mieterkündigung ist durch
+OGH 8 Ob 74/24a entschieden (siehe `MRG.Kuendigung`).
+
+## Befunde
+
+* **Befund:** Schon das gesprochene Wort genügt nur bei den in `muendlich_genuegt_nur` genannten Zeilen.
+* **Befund:** Die Spalte ‚Welche Form‘ der Seite ist `zellen_form`, die Spalte ‚Und ohne die Form?‘ ist `zellen_folge`.
 -/
 
 namespace AustrianLawLean.Formvorschriften.Uebersicht
@@ -53,7 +66,7 @@ namespace AustrianLawLean.Formvorschriften.Uebersicht
 open AustrianLawLean.ABGB AustrianLawLean.ABGB.Vertragsform AustrianLawLean.NotariatsaktsG AustrianLawLean.FAGG
 open AustrianLawLean.VKrG AustrianLawLean.MRG AustrianLawLean.GBG AustrianLawLean.BTVG AustrianLawLean.KSchG
 open AustrianLawLean.EheG AustrianLawLean.PatVG AustrianLawLean.AVRAG AustrianLawLean.BAG AustrianLawLean.GmbHG
-open AustrianLawLean.UGB AustrianLawLean.AVG AustrianLawLean.BAO AustrianLawLean.ZPO
+open AustrianLawLean.UGB AustrianLawLean.AVG AustrianLawLean.BAO AustrianLawLean.ZPO AustrianLawLean.VStG
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Die Formen, die die Zeilen vergleichen. -/
@@ -82,7 +95,7 @@ def Stufe.bezeichnung : Stufe → String
   | .text => "Text, etwa E-Mail"
   | .unterschrift => "Unterschrift"
   | .eigenhaendig => "Ganz eigenhändig"
-  | .dreiZeugen => "Unterschrift und drei Zeugen"
+  | .dreiZeugen => "Unterschrift, eigener Zusatz, drei Zeugen"
   | .beglaubigt => "Beglaubigte Unterschrift"
   | .beurkundet => "Notar beurkundet"
   | .notariatsakt => "Notariatsakt"
@@ -90,7 +103,7 @@ def Stufe.bezeichnung : Stufe → String
   | .behoerde => "Persönlich vor der Behörde"
   | .urkunde => "Öffentliche oder beglaubigte Urkunde"
   | .gericht => "Gerichtlich"
-  | .eingabeweg => "Post, persönlich, FinanzOnline oder Fax"
+  | .eingabeweg => "Post, persönlich oder FinanzOnline"
   | .gerichtsweg => "Post, Einlaufstelle oder ERV"
 
 /-- Was ohne die Form gilt. -/
@@ -108,6 +121,8 @@ inductive Folge where
   | ungueltig
   | nurBeachtlich
   | fristOffen
+  | keineScheidung
+  | schriftsatz
   | zaehltNicht
   | nichtVerlassen
   | offen
@@ -127,7 +142,9 @@ def Folge.bezeichnung : Folge → String
   | .nichtBegruendet => "Kein Wohnungseigentum"
   | .ungueltig => "Ungültig"
   | .nurBeachtlich => "Nur beachtlich"
-  | .fristOffen => "Ob die Frist läuft, ist offen"
+  | .fristOffen => "Verfahren beginnt nicht sicher"
+  | .keineScheidung => "Keine einvernehmliche Scheidung"
+  | .schriftsatz => "Berufung und Rekurs: nur schriftlich"
   | .zaehltNicht => "Zählt nicht"
   | .nichtVerlassen => "Ob es zählt, ist offen"
   | .offen => "Offen"
@@ -142,6 +159,8 @@ inductive Zeile where
   | telefonDienstleistung
   /-- Rücktritt bei Online- und Telefongeschäften (§ 13 Abs 1 FAGG). -/
   | ruecktrittFernabsatz
+  /-- Rücktritt vom Haustürgeschäft (§ 3 Abs 4 KSchG). -/
+  | ruecktrittHaustuer
   /-- Schenkung ohne sofortige Übergabe (§ 943 ABGB, § 1 NotAktG). -/
   | schenkung
   /-- Zinsloses Darlehen ohne Übergabe (§ 984 Abs 2 ABGB). -/
@@ -180,6 +199,8 @@ inductive Zeile where
   | ehepakt
   /-- Eheschließung und eingetragene Partnerschaft (§§ 15, 17 EheG, § 6 EPG). -/
   | heirat
+  /-- Einvernehmliche Scheidung (§ 55a Abs 2 EheG). -/
+  | scheidung
   /-- Vorsorgevollmacht (§ 262 ABGB). -/
   | vorsorgevollmacht
   /-- Verbindliche Patientenverfügung (§§ 4 bis 7 PatVG). -/
@@ -208,22 +229,26 @@ inductive Zeile where
   | firmenbuch
   /-- Antrag an eine Verwaltungsbehörde (§ 13 Abs 1 AVG). -/
   | antragBehoerde
-  /-- Berufung oder Beschwerde in der Verwaltung (§ 13 Abs 1 AVG). -/
+  /-- Einspruch gegen eine Strafverfügung (§ 49 Abs 1 VStG). -/
+  | einspruch
+  /-- Beschwerde gegen einen Bescheid (§ 13 Abs 1 AVG). -/
   | rechtsmittel
   /-- Eingabe an das Finanzamt (§§ 85, 86a BAO). -/
   | finanzamt
   /-- Schriftsatz an ein Zivilgericht (§ 74 ZPO). -/
   | gericht
+  /-- Klage ohne Anwalt beim Bezirks- oder Arbeitsgericht (§ 434 ZPO, § 39 ASGG). -/
+  | klageProtokoll
   deriving DecidableEq, Repr
 
 /-- Alle Zeilen. -/
 def Zeile.alle : List Zeile :=
-  [.kauf, .onlineBestellung, .telefonDienstleistung, .ruecktrittFernabsatz, .schenkung, .darlehen, .buergschaft,
+  [.kauf, .onlineBestellung, .telefonDienstleistung, .ruecktrittFernabsatz, .ruecktrittHaustuer, .schenkung, .darlehen, .buergschaft,
    .kreditvertrag, .mieteUnbefristet, .mieteBefristet, .kuendigungMieter, .kuendigungVermieter, .kaufLiegenschaft,
    .grundbuch, .bautraeger, .alleinvermittlung, .wohnungseigentum, .testamentEigenhaendig, .testamentFremdhaendig,
-   .erbvertrag, .erbverzicht, .ehepakt, .heirat, .vorsorgevollmacht, .patientenverfuegung, .vaterschaft,
+   .erbvertrag, .erbverzicht, .ehepakt, .heirat, .scheidung, .vorsorgevollmacht, .patientenverfuegung, .vaterschaft,
    .arbeitsvertrag, .dienstzettel, .aufloesungSchwangere, .lehrvertrag, .lehreLoesen, .vereinAnzeige, .gmbhGruenden,
-   .gmbhAnteil, .gmbhAenderung, .firmenbuch, .antragBehoerde, .rechtsmittel, .finanzamt, .gericht]
+   .gmbhAnteil, .gmbhAenderung, .firmenbuch, .antragBehoerde, .einspruch, .rechtsmittel, .finanzamt, .gericht, .klageProtokoll]
 
 /-! ## Hilfswerte -/
 
@@ -275,13 +300,14 @@ def stufen : Zeile → List Stufe
   | .onlineBestellung => [.muendlich, .bestaetigung]
   | .telefonDienstleistung => [.muendlich, .text]
   | .ruecktrittFernabsatz => [.muendlich]
+  | .ruecktrittHaustuer => [.muendlich]
   | .schenkung => [.muendlich, .unterschrift, .notariatsakt]
   | .darlehen => [.muendlich, .unterschrift]
   | .buergschaft => [.muendlich, .text, .unterschrift]
   | .kreditvertrag => [.muendlich, .text]
   | .mieteUnbefristet => [.muendlich]
   | .mieteBefristet => [.muendlich, .text, .unterschrift]
-  | .kuendigungMieter => [.muendlich, .unterschrift]
+  | .kuendigungMieter => [.muendlich, .text, .unterschrift]
   | .kuendigungVermieter => [.muendlich, .unterschrift, .gericht]
   | .kaufLiegenschaft => [.muendlich]
   | .grundbuch => [.unterschrift, .beglaubigt]
@@ -294,6 +320,7 @@ def stufen : Zeile → List Stufe
   | .erbverzicht => [.unterschrift, .notariatsakt]
   | .ehepakt => [.unterschrift, .notariatsakt]
   | .heirat => [.unterschrift, .behoerde]
+  | .scheidung => [.muendlich, .unterschrift]
   | .vorsorgevollmacht => [.unterschrift, .beglaubigt, .beratung]
   | .patientenverfuegung => [.unterschrift, .beratung]
   | .vaterschaft => [.unterschrift, .urkunde]
@@ -308,9 +335,11 @@ def stufen : Zeile → List Stufe
   | .gmbhAenderung => [.unterschrift, .beurkundet]
   | .firmenbuch => [.unterschrift, .beglaubigt]
   | .antragBehoerde => [.muendlich, .text]
+  | .einspruch => [.muendlich, .text]
   | .rechtsmittel => [.muendlich, .text]
   | .finanzamt => [.text, .eingabeweg]
   | .gericht => [.text, .gerichtsweg]
+  | .klageProtokoll => [.muendlich]
 
 /-- Liefert die Fachfunktion mit dieser Form das gewünschte Ergebnis? -/
 def genuegt : Zeile → Stufe → Bool
@@ -318,6 +347,7 @@ def genuegt : Zeile → Stufe → Bool
   | .onlineBestellung, s => Formgebote.onlineGebunden (s == .bestaetigung) != some false
   | .telefonDienstleistung, s => Formgebote.telefonGebunden (s == .text) (s == .text)
   | .ruecktrittFernabsatz, _ => Formgebote.ruecktrittForm == .keine
+  | .ruecktrittHaustuer, s => Ruecktritt.erklaerungsweiseZulaessig (if s == .muendlich then .muendlich else .schriftlich)
   | .schenkung, s => Schenkung.gueltigNachNotariatsaktsgesetz .nein (urkunde s) == .ja
   | .darlehen, s => Darlehen.form984 .unentgeltlich false (s == .unterschrift) != .formFehlt
   | .buergschaft, s => BuergschaftVertrag.Buergschaft.gueltig .nurSchriftlichkeit
@@ -339,6 +369,7 @@ def genuegt : Zeile → Stufe → Bool
   | .erbvertrag, s => Erbvertrag.erbvertragGueltigkeit .ehegatten (s == .notariatsakt) true == .gueltig
   | .erbverzicht, s => Erbverzicht.verzichtFormgueltig (if s == .notariatsakt then .notariatsakt else .schriftlich)
   | .ehepakt, s => s == .notariatsakt || !Pflicht.noetig .ehepakt
+  | .scheidung, s => Scheidung.vereinbarungFormgerecht (s == .unterschrift) false
   | .heirat, s => Eheschliessungsform.formEingehalten (trauung (s == .behoerde)) &&
       EPG.Begruendung.formGewahrt ⟨s == .behoerde, s == .behoerde, s == .behoerde, false⟩
   | .vorsorgevollmacht, s => Erwachsenenschutz.Form.erfuellt ⟨true, s != .muendlich, s == .beratung, s == .beratung, s == .beratung⟩
@@ -357,10 +388,14 @@ def genuegt : Zeile → Stufe → Bool
   | .gmbhAenderung, s => Vertragsaenderung49.formBeschluss49 (if s == .beurkundet then .notarielleBeurkundung else .andere) false false != .ausgeschlossen
   | .firmenbuch, s => s == .beglaubigt || FirmenbuchFuehrung.beglaubigungErforderlich ⟨false, false, false, .nein⟩ != .beglaubigt
   | .antragBehoerde, _ => Anbringen.erlaubt ⟨false, false, false, false⟩ == .schriftlichOderGesprochen
+  | .einspruch, s => Strafverfahren.einspruchFormZulaessig (if s == .muendlich then .muendlich else .schriftlich)
   | .rechtsmittel, s => if s == .muendlich then Anbringen.erlaubt ⟨true, false, false, false⟩ != .nurSchriftlich
     else Anbringen.schriftlichZulaessig .email true false == some true
-  | .finanzamt, s => Anbringenweg.istEingabe (if s == .eingabeweg then .finanzOnline else .email)
+  | .finanzamt, s => Anbringenweg.istEingabe (if s == .eingabeweg then .finanzOnline else .email) .sonstiges
+      Anbringenweg.neueFassungAb == .ja
   | .gericht, s => SchriftsatzInhalt.wegZulaessig (if s == .gerichtsweg then .post else .email) == .besteht
+  | .klageProtokoll, _ => Protokollanbringen.klageZuProtokoll .bezirksgericht false &&
+      Protokollanbringen.klageZuProtokoll .arbeitsSozialgericht false
 
 /-- Die schwächste verglichene Form, die genügt. -/
 def noetig (z : Zeile) : Option Stufe := (stufen z).find? (genuegt z)
@@ -371,6 +406,7 @@ def folge : Zeile → Folge
   | .onlineBestellung => if Formgebote.onlineGebunden false = some false then .nichtGebunden else .offen
   | .telefonDienstleistung => if Formgebote.telefonGebunden false false = false then .nichtGebunden else .offen
   | .ruecktrittFernabsatz => .keine
+  | .ruecktrittHaustuer => .keine
   | .schenkung => if Pflicht.noetig (.schenkung true) = false then .heiltDurchUebergabe else .offen
   | .darlehen => if Darlehen.form984 .unentgeltlich true false = .keineFormVerlangt then .heiltDurchUebergabe else .offen
   | .buergschaft => if Nichtschuld.Zahlung.rueckforderung .wortlaut { Nichtschuld.beispielIrrtum with nurFormungueltig := true } = .ausgeschlossen
@@ -391,6 +427,7 @@ def folge : Zeile → Folge
   | .erbvertrag => if Erbvertrag.erbvertragGueltigkeit .ehegatten false true = .ungueltig then .ungueltig else .offen
   | .erbverzicht => if Erbverzicht.verzichtFormgueltig .schriftlich = false then .ungueltig else .offen
   | .ehepakt => if Pflicht.noetig .ehepakt = true then .ungueltig else .offen
+  | .scheidung => if Scheidung.vereinbarungFormgerecht false false = false then .keineScheidung else .offen
   | .heirat => if EPG.Begruendung.formGewahrt ⟨false, true, true, false⟩ = false then .ungueltig else .offen
   | .vorsorgevollmacht => if Erwachsenenschutz.Form.erfuellt ⟨true, true, false, false, false⟩ = false then .ungueltig else .offen
   | .patientenverfuegung => if Patientenverfuegung.status (patient false) 0 = .beachtlich then .nurBeachtlich else .offen
@@ -407,36 +444,111 @@ def folge : Zeile → Folge
   | .gmbhAenderung => if Vertragsaenderung49.formBeschluss49 .andere false false = .ausgeschlossen then .ungueltig else .offen
   | .firmenbuch => if FirmenbuchFuehrung.beglaubigungErforderlich ⟨false, false, false, .nein⟩ = .beglaubigt then .nichtEingetragen else .offen
   | .antragBehoerde => .keine
+  | .einspruch => .keine
   | .rechtsmittel => if Anbringen.erlaubt ⟨true, false, false, false⟩ = .nurSchriftlich then .unwirksam else .offen
-  | .finanzamt => if Anbringenweg.istEingabe .email = false then .zaehltNicht else .offen
+  | .finanzamt => if Anbringenweg.istEingabe .email .sonstiges Anbringenweg.neueFassungAb = .nein then .zaehltNicht else .offen
   | .gericht => if SchriftsatzInhalt.wegZulaessig .email = .offen then .nichtVerlassen else .offen
+  | .klageProtokoll => if Protokollanbringen.klageZuProtokoll .bezirksgericht true = false then .schriftsatz else .offen
+
+/-! ## Die Zellen der Webseite -/
+
+/-- Die Zelle ‚Welche Form‘: die berechnete Form, wo nötig mit der Einschränkung, ohne die jemand ein Recht verliert. -/
+def formZelle (z : Zeile) : String :=
+  match noetig z with
+  | none => "offen"
+  | some s =>
+    match z, s with
+    | .onlineBestellung, .bestaetigung => "Zahlungspflicht ausdrücklich bestätigen (Knopf)"
+    | .telefonDienstleistung, .text => "Firma bestätigt das Angebot, Sie nehmen an (beides als Text, etwa E-Mail)"
+    | .ruecktrittFernabsatz, .muendlich => "Mündlich reicht, innerhalb der Rücktrittsfrist"
+    | .ruecktrittHaustuer, .muendlich => "Mündlich reicht, innerhalb der Rücktrittsfrist"
+    | .mieteBefristet, .unterschrift => "Unterschrift beider Seiten"
+    | .kuendigungMieter, .unterschrift => "Unterschrift; gewöhnliche E-Mail genügt nicht"
+    | .testamentEigenhaendig, .eigenhaendig => "Ganz eigenhändig; ab 18"
+    | .testamentFremdhaendig, .dreiZeugen => "Unterschrift und eigener Zusatz; drei Zeugen mit Zeugenzusatz (ab 18)"
+    | .patientenverfuegung, .beratung => "Vor Notar, Anwalt, Verein oder Patientenvertretung; gilt höchstens 8 Jahre"
+    | .vaterschaft, .urkunde => "Persönlich, in inländischer öffentlicher oder beglaubigter Urkunde"
+    | .dienstzettel, .text => "Papier; elektronisch nur, wenn Sie das wählen"
+    | .aufloesungSchwangere, .unterschrift => "Unterschrift; unter 18 auch Bescheinigung über die Belehrung"
+    | .lehreLoesen, .unterschrift => "Unterschrift; einvernehmlich nach der Probezeit auch Bestätigung (Gericht oder AK)"
+    | .antragBehoerde, .muendlich => "Mündlich, wenn keine Frist daran hängt (nicht beim Finanzamt)"
+    | .einspruch, .muendlich => "Mündlich oder schriftlich, binnen zwei Wochen ab Zustellung"
+    | .rechtsmittel, .text => "Schriftlich; E-Mail nur, wenn die Behörde sie zulässt (beim Finanzamt nie)"
+    | .finanzamt, .eingabeweg => "FinanzOnline, oder unterschrieben per Post oder persönlich (ab 2027)"
+    | .klageProtokoll, .muendlich => "Ohne Anwalt auch mündlich zu Protokoll (Bezirks- oder Arbeitsgericht)"
+    | _, s => s.bezeichnung
+
+/-- Die Zelle ‚Und ohne die Form?‘. -/
+def folgeZelle (z : Zeile) : String :=
+  match z, folge z with
+  | .bautraeger, .nurErwerber => "Nur der Erwerber kann es geltend machen, bis zum Ende der Sicherungspflicht"
+  | _, f => f.bezeichnung
 
 /-! ## Die Tabelle -/
 
-/-- Die Spalte ‚Welche Form‘ der Webseite, aus den Fachfunktionen berechnet. -/
+/-- **Befund:** Die schwächste genügende Form je Zeile, aus den Fachfunktionen berechnet. -/
 theorem formen_tabelle : Zeile.alle.map noetig =
-    [some .muendlich, some .bestaetigung, some .text, some .muendlich, some .notariatsakt, some .unterschrift, some
-     .unterschrift, some .text, some .muendlich, some .unterschrift, some .unterschrift, some .gericht, some
-     .muendlich, some .beglaubigt, some .unterschrift, some .unterschrift, some .unterschrift, some .eigenhaendig,
-     some .dreiZeugen, some .notariatsakt, some .notariatsakt, some .notariatsakt, some .behoerde, some .beratung,
-     some .beratung, some .urkunde, some .muendlich, some .text, some .unterschrift, some .unterschrift, some
-     .unterschrift, some .text, some .notariatsakt, some .notariatsakt, some .beurkundet, some .beglaubigt, some
-     .muendlich, some .text, some .eingabeweg, some .gerichtsweg] := by decide
+    [some .muendlich, some .bestaetigung, some .text, some .muendlich, some .muendlich, some .notariatsakt,
+     some .unterschrift, some .unterschrift, some .text, some .muendlich, some .unterschrift, some .unterschrift,
+     some .gericht, some .muendlich, some .beglaubigt, some .unterschrift, some .unterschrift, some .unterschrift,
+     some .eigenhaendig, some .dreiZeugen, some .notariatsakt, some .notariatsakt, some .notariatsakt,
+     some .behoerde, some .unterschrift, some .beratung, some .beratung, some .urkunde, some .muendlich,
+     some .text, some .unterschrift, some .unterschrift, some .unterschrift, some .text, some .notariatsakt,
+     some .notariatsakt, some .beurkundet, some .beglaubigt, some .muendlich, some .muendlich, some .text,
+     some .eingabeweg, some .gerichtsweg, some .muendlich] := by decide
 
-/-- Die Spalte ‚Und ohne die Form?‘ der Webseite, aus den Fachfunktionen berechnet. -/
+/-- **Befund:** Die Folge ohne die Form je Zeile. -/
 theorem folgen_tabelle : Zeile.alle.map folge =
-    [.keine, .nichtGebunden, .nichtGebunden, .keine, .heiltDurchUebergabe, .heiltDurchUebergabe, .heiltDurchZahlung,
-     .giltTrotzdem, .keine, .unbefristet, .unwirksam, .unwirksam, .keine, .nichtEingetragen, .nurErwerber, .unwirksam,
-     .nichtBegruendet, .ungueltig, .ungueltig, .ungueltig, .ungueltig, .ungueltig, .ungueltig, .ungueltig,
-     .nurBeachtlich, .ungueltig, .keine, .giltTrotzdem, .unwirksam, .giltTrotzdem, .unwirksam, .fristOffen,
-     .ungueltig, .ungueltig, .ungueltig, .nichtEingetragen, .keine, .unwirksam, .zaehltNicht, .nichtVerlassen] := by decide
+    [.keine, .nichtGebunden, .nichtGebunden, .keine, .keine, .heiltDurchUebergabe, .heiltDurchUebergabe,
+     .heiltDurchZahlung, .giltTrotzdem, .keine, .unbefristet, .unwirksam, .unwirksam, .keine, .nichtEingetragen,
+     .nurErwerber, .unwirksam, .nichtBegruendet, .ungueltig, .ungueltig, .ungueltig, .ungueltig, .ungueltig,
+     .ungueltig, .keineScheidung, .ungueltig, .nurBeachtlich, .ungueltig, .keine, .giltTrotzdem, .unwirksam,
+     .giltTrotzdem, .unwirksam, .fristOffen, .ungueltig, .ungueltig, .ungueltig, .nichtEingetragen, .keine,
+     .keine, .unwirksam, .zaehltNicht, .nichtVerlassen, .schriftsatz] := by decide
 
-/-- Die Tabelle erfasst jede Zeile. -/
+/-- **Befund:** Die Spalte ‚Welche Form‘ der Webseite. -/
+theorem zellen_form : Zeile.alle.map formZelle =
+    ["Mündlich reicht", "Zahlungspflicht ausdrücklich bestätigen (Knopf)",
+     "Firma bestätigt das Angebot, Sie nehmen an (beides als Text, etwa E-Mail)",
+     "Mündlich reicht, innerhalb der Rücktrittsfrist", "Mündlich reicht, innerhalb der Rücktrittsfrist",
+     "Notariatsakt", "Unterschrift", "Unterschrift", "Text, etwa E-Mail", "Mündlich reicht",
+     "Unterschrift beider Seiten", "Unterschrift; gewöhnliche E-Mail genügt nicht", "Gerichtlich",
+     "Mündlich reicht", "Beglaubigte Unterschrift", "Unterschrift", "Unterschrift", "Unterschrift",
+     "Ganz eigenhändig; ab 18", "Unterschrift und eigener Zusatz; drei Zeugen mit Zeugenzusatz (ab 18)",
+     "Notariatsakt", "Notariatsakt", "Notariatsakt", "Persönlich vor der Behörde", "Unterschrift",
+     "Vor Notar, Anwalt oder Verein",
+     "Vor Notar, Anwalt, Verein oder Patientenvertretung; gilt höchstens 8 Jahre",
+     "Persönlich, in inländischer öffentlicher oder beglaubigter Urkunde", "Mündlich reicht",
+     "Papier; elektronisch nur, wenn Sie das wählen",
+     "Unterschrift; unter 18 auch Bescheinigung über die Belehrung", "Unterschrift",
+     "Unterschrift; einvernehmlich nach der Probezeit auch Bestätigung (Gericht oder AK)", "Text, etwa E-Mail",
+     "Notariatsakt", "Notariatsakt", "Notar beurkundet", "Beglaubigte Unterschrift",
+     "Mündlich, wenn keine Frist daran hängt (nicht beim Finanzamt)",
+     "Mündlich oder schriftlich, binnen zwei Wochen ab Zustellung",
+     "Schriftlich; E-Mail nur, wenn die Behörde sie zulässt (beim Finanzamt nie)",
+     "FinanzOnline, oder unterschrieben per Post oder persönlich (ab 2027)", "Post, Einlaufstelle oder ERV",
+     "Ohne Anwalt auch mündlich zu Protokoll (Bezirks- oder Arbeitsgericht)"] := by rfl
+
+/-- **Befund:** Die Spalte ‚Und ohne die Form?‘ der Webseite. -/
+theorem zellen_folge : Zeile.alle.map folgeZelle =
+    ["Keine Form vorgeschrieben", "Nicht gebunden", "Nicht gebunden", "Keine Form vorgeschrieben",
+     "Keine Form vorgeschrieben", "Gilt, wenn die Sache übergeben wird", "Gilt, wenn die Sache übergeben wird",
+     "Unwirksam, gezahltes Geld bleibt weg", "Gilt trotzdem", "Keine Form vorgeschrieben", "Gilt unbefristet",
+     "Unwirksam", "Unwirksam", "Keine Form vorgeschrieben", "Keine Eintragung",
+     "Nur der Erwerber kann es geltend machen, bis zum Ende der Sicherungspflicht", "Unwirksam",
+     "Kein Wohnungseigentum", "Ungültig", "Ungültig", "Ungültig", "Ungültig", "Ungültig", "Ungültig",
+     "Keine einvernehmliche Scheidung", "Ungültig", "Nur beachtlich", "Ungültig", "Keine Form vorgeschrieben",
+     "Gilt trotzdem", "Unwirksam", "Gilt trotzdem", "Unwirksam", "Verfahren beginnt nicht sicher", "Ungültig",
+     "Ungültig", "Ungültig", "Keine Eintragung", "Keine Form vorgeschrieben", "Keine Form vorgeschrieben",
+     "Unwirksam", "Zählt nicht", "Ob es zählt, ist offen", "Berufung und Rekurs: nur schriftlich"] := by rfl
+
+/-- **Befund:** Die Tabelle erfasst jede Zeile. -/
 theorem formzeilen_vollstaendig (z : Zeile) : z ∈ Zeile.alle := by cases z <;> decide
 
-/-- Bei genau diesen Zeilen genügt schon das gesprochene Wort. -/
+/-- **Befund:** Bei genau diesen Zeilen genügt schon das gesprochene Wort. -/
 theorem muendlich_genuegt_nur :
     Zeile.alle.filter (fun z => genuegt z .muendlich) =
-      [.kauf, .ruecktrittFernabsatz, .mieteUnbefristet, .kaufLiegenschaft, .arbeitsvertrag, .antragBehoerde] := by decide
+      [.kauf, .ruecktrittFernabsatz, .ruecktrittHaustuer, .mieteUnbefristet, .kaufLiegenschaft, .arbeitsvertrag,
+       .antragBehoerde, .einspruch, .klageProtokoll] := by decide
 
 end AustrianLawLean.Formvorschriften.Uebersicht

@@ -181,6 +181,20 @@ inductive Rechtsbehelf where
   | beschwerde
   deriving DecidableEq, Repr
 
+/-- In welcher Form der Einspruch gegen die Strafverfügung erhoben wird. -/
+inductive Einspruchsform where
+  | schriftlich
+  | muendlich
+  deriving DecidableEq, Repr
+
+/-- § 49 Abs 1 Satz 2 VStG: „Der Einspruch kann auch mündlich erhoben werden.“ -/
+def einspruchFormZulaessig : Einspruchsform → Bool
+  | .schriftlich | .muendlich => true
+
+/-- **Befund:** Den Einspruch gegen eine Strafverfügung kann man auch mündlich erheben. -/
+theorem einspruch_auch_muendlich : einspruchFormZulaessig .muendlich = true ∧ einspruchFormZulaessig .schriftlich = true := by
+  decide
+
 /-- § 50 Abs 6, § 49a Abs 6, § 49 Abs 1 VStG, § 7 Abs 4 VwGVG: Rechtsbehelf gegen die Erledigung. -/
 def rechtsbehelf : Verfahrensart → Rechtsbehelf
   | .organstrafverfuegung => .keiner

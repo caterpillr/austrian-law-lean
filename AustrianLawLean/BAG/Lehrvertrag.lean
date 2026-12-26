@@ -19,7 +19,8 @@ Keine Rechtsprechung abgefragt. Keine Rechtsauskunft. Siehe README.
 
 -- Modultabelle: § 12 Abs 1 und 7 BAG (Lehrvertrag schriftlich; ohne Schriftform nicht nichtig) | `formmangel_nicht_nichtig`, `zustimmung_nur_minderjaehrig`
 
-/-! @nicht-modelliert 10006276/p12/abs2: Ausbildungen außerhalb der Lehrberufsliste.
+/-! @nicht-modelliert 10006276/p12/abs1/satz1: Begründung des Lehrverhältnisses durch den Eintritt.
+    @nicht-modelliert 10006276/p12/abs2: Ausbildungen außerhalb der Lehrberufsliste.
     @nicht-modelliert 10006276/p12/abs3: Inhalt des Lehrvertrags.
     @nicht-modelliert 10006276/p12/abs4: Ausbildungsverbund.
     @nicht-modelliert 10006276/p12/abs5: Weitere Vereinbarungen.
@@ -40,7 +41,6 @@ inductive Lehrling where
   deriving DecidableEq, Repr
 
 /-- § 12 Abs 1 Satz 2: Der Lehrvertrag ist schriftlich abzuschließen.
-    @key 10006276/p12/abs1/satz1
     @key 10006276/p12/abs1/satz2 -/
 def schriftformEingehalten : Abschluss → Bool
   | .schriftlich => true

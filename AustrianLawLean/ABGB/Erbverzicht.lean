@@ -18,7 +18,8 @@ Rechtsauskunft. Siehe README.
 
 -- Modultabelle: § 551 Abs 1 ABGB (Erbverzicht: Notariatsakt oder gerichtliches Protokoll; Aufhebung schriftlich) | `verzicht_form`
 
-/-! @nicht-modelliert 10001622/p551/abs2: Reichweite des Verzichts. -/
+/-! @nicht-modelliert 10001622/p551/abs1/satz1: Wer über sein Erbrecht verfügen kann (Verfügungsfähigkeit).
+    @nicht-modelliert 10001622/p551/abs2: Reichweite des Verzichts. -/
 
 namespace AustrianLawLean.ABGB.Erbverzicht
 
@@ -31,7 +32,6 @@ inductive Form where
   deriving DecidableEq, Repr
 
 /-- § 551 Abs 1 Satz 2: Der Verzichtsvertrag braucht Notariatsakt oder gerichtliches Protokoll.
-    @key 10001622/p551/abs1/satz1
     @key 10001622/p551/abs1/satz2 -/
 def verzichtFormgueltig : Form → Bool
   | .notariatsakt | .gerichtsprotokoll => true

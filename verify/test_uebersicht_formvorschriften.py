@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Die Tabellen der Seite site/formvorschriften.md gegen `Formvorschriften/Uebersicht.lean`: Welche Form und was ohne sie gilt
-stehen in `formen_tabelle` und `folgen_tabelle`; jede Zeile, jeder Link und der Text außerhalb der Tabellen sind zusätzlich
-mit Prüfsummen festgehalten. `--summen` gibt die Prüfsummen neu aus (vorher am RIS nachlesen)."""
+"""Die Seite site/formvorschriften.md gegen `Formvorschriften/Uebersicht.lean`: Die Zellen ‚Welche Form‘ und ‚Und ohne die Form?‘
+stehen wörtlich in `zellen_form` und `zellen_folge`; jede Zeile, jeder Link und der Text außerhalb der Tabellen, die Antworten
+in `Fragen/Formvorschriften.lean` und der Kurztext in site/build.py sind zusätzlich festgehalten (Prüfsummen), die Knotentexte
+des Testamentsbaums gegen `DiagrammTestament.lean` geprüft. `--summen` gibt die Prüfsummen neu aus (vorher am RIS nachlesen)."""
 import hashlib
+import json
 import pathlib
 import re
 import sys
+from xml.etree import ElementTree
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SEITE = (ROOT / "site/formvorschriften.md").read_text(encoding="utf-8")
@@ -15,13 +18,15 @@ KOPF = "| Was | Welche Form | Und ohne die Form? | Gesetz und Modell |"
 TABELLEN = ["Kaufen, Leihen, Bürgen", "Wohnen und Grundstück", "Familie, Erbe, Vorsorge", "Arbeit und Lehre", "Verein und Firma",
             "Behörde und Gericht"]
 # Zeilenzahl je Tabelle, in Seitenreihenfolge (zusammen die Zahl der Zeilen des Moduls).
-ANZAHL = [8, 9, 9, 5, 5, 4]
-# Zusätze hinter der Bezeichnung der Form, die nur auf der Seite stehen.
-ZUSATZ = {"onlineBestellung": " (Knopf)"}
+ANZAHL = [9, 9, 10, 5, 5, 6]
+KURZTEXT = ('("site/formvorschriften.md", "formvorschriften.html", "Formvorschriften", '
+            '"Mündlich, unterschrieben oder beim Notar: welche Form das Gesetz verlangt."),')
 
 # SHA-256 (10 Stellen) je Tabellenzeile und des Textes außerhalb der Tabellen.
-SOLL_ZEILEN: list[str] = ['bc8ead2799', '427440c7e2', '2a5cec50b9', 'c77b088b01', 'ce74e5bd7a', '27e3565ef3', '446b89f9c7', '24ff388560', '427f42f025', 'a75fabce54', 'ddc60cec3b', '675a8b3b27', '8e66812577', '0d6b1dce91', '92ac7818f5', '0d4a8bc5c8', 'ed61439c08', '4986e9bd4d', 'cd359bfb67', '2998d74645', 'bec2794fd9', '5bf17d35b3', '1e496d3212', '97971fb21a', '94edaeec72', '318d7afa07', 'aaf01c6bc8', 'd51771b57d', '2699c66a05', '61199ea32d', 'b214e78755', 'b3a80e14c4', 'c7be5d3ca0', 'b66cf37483', 'edf477e7a5', '1b5553f687', '3631d5b4ec', '17e2cb99c4', '0505e4eb2b', '0f3b5d7c51']
-SOLL_REST = "a822a88c54"
+SOLL_ZEILEN: list[str] = ['bc8ead2799', '427440c7e2', '3a11e7cf41', '816e24f6cb', '6be087bbc2', 'ce74e5bd7a', '27e3565ef3', '446b89f9c7', '24ff388560', '427f42f025', '3270b580d9', 'b3685bc0b8', '675a8b3b27', '8e66812577', '0d6b1dce91', 'e6646c6c39', '0d4a8bc5c8', 'ed61439c08', '527d4046b7', '3ecfc00e0b', '2998d74645', 'bec2794fd9', '5bf17d35b3', '1e496d3212', '273911a2b5', '97971fb21a', '8b93788d3e', 'fd473c166d', 'aaf01c6bc8', '3cd15102d2', '3bd5803ddd', '61199ea32d', '2d9f4e3f3a', '087f6207bb', 'c7be5d3ca0', 'b66cf37483', 'edf477e7a5', '1b5553f687', '3ca7dca435', 'b09f77fdbd', '49a658b141', '21fbe3f9ee', '0f3b5d7c51', '98370fd1aa']
+SOLL_REST = "6789dbcfe1"
+
+SOLL_FRAGEN = "99b4c41cf2"
 
 ZEILE = re.compile(r"^\|(?!---)")
 
@@ -30,16 +35,41 @@ def kurz(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:10]
 
 
-def liste(name: str) -> list[str]:
+def texte(name: str) -> list[str]:
     m = re.search(r"theorem " + name + r" : Zeile\.alle\.map \w+ =\s*\[(.*?)\]\s*:= by", MODUL, re.S)
     assert m, f"{name} nicht gefunden"
-    return [re.sub(r"^\s*(some\s+)?\.", "", x).strip() for x in m.group(1).split(",")]
+    return [json.loads('"' + x + '"') for x in re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(1))]
 
 
-def bezeichnungen(typ: str) -> dict[str, str]:
-    m = re.search(r"def " + typ + r"\.bezeichnung : " + typ + r" → String\n((?:  \| .*\n)+)", MODUL)
-    assert m, typ
-    return dict(re.findall(r"\| \.(\w+) => \"([^\"]*)\"", m.group(1)))
+def baumtexte() -> dict[str, list[str]]:
+    """Knotentext je Knotenkennung aus DiagrammTestament.lean, in Zeilen."""
+    lean = (ROOT / "AustrianLawLean/Formvorschriften/DiagrammTestament.lean").read_text(encoding="utf-8")
+    soll = {m.group(1): json.loads('"' + m.group(2) + '"') for m in
+            re.finditer(r'def frag\w+ : Frage := ⟨"(\w+)", "((?:[^"\\]|\\.)*)"', lean)}
+    block = re.search(r"def Blatt\.text : Blatt → String\n((?:  \| .*\n)+)", lean)
+    assert block
+    ids = dict(re.findall(r'\.(\w+) => "(b-[a-z]+)"', lean))
+    for name, text in re.findall(r'\| \.(\w+) => "((?:[^"\\]|\\.)*)"', block.group(1)):
+        soll[ids[name]] = json.loads('"' + text + '"')
+    soll.pop("b-pruefen")  # nur Ergebnis bei unbekannter Antwort, nicht gezeichnet
+    return {k: v.split("\n") for k, v in soll.items()}
+
+
+def baumpruefung(fehler: list[str]) -> None:
+    soll = baumtexte()
+    dot = (ROOT / "site/dot/testament-form.dot").read_text(encoding="utf-8")
+    knoten = {k: json.loads('"' + v + '"').split("\n") for k, v in
+              re.findall(r'^  "([\w-]+)" \[label="((?:[^"\\]|\\.)*)"', dot, re.M)}
+    if knoten != soll:
+        fehler.append("testament-form.dot: Knotentexte weichen von DiagrammTestament.lean ab")
+    svg = ElementTree.parse(ROOT / "site/dot/testament-form.svg")
+    ns = "{http://www.w3.org/2000/svg}"
+    bild = {}
+    for g in svg.iter(ns + "g"):
+        if g.get("class") == "node":
+            bild[g.findtext(ns + "title")] = [t.text for t in g.iter(ns + "text")]
+    if bild != soll:
+        fehler.append("testament-form.svg: Knotentexte weichen von DiagrammTestament.lean ab")
 
 
 def main() -> int:
@@ -60,13 +90,14 @@ def main() -> int:
     if "--summen" in sys.argv:
         print("SOLL_ZEILEN: list[str] =", [kurz(z) for z in daten])
         print(f'SOLL_REST = "{kurz(rest)}"')
+        fragen = (ROOT / "AustrianLawLean/Fragen/Formvorschriften.lean").read_text(encoding="utf-8")
+        print(f'SOLL_FRAGEN = "{kurz(fragen)}"')
         return 0
 
-    formen, folgen = liste("formen_tabelle"), liste("folgen_tabelle")
+    formen, folgen = texte("zellen_form"), texte("zellen_folge")
     namen = re.search(r"def Zeile\.alle : List Zeile :=\s*\[(.*?)\]", MODUL, re.S)
     assert namen
     namen = [x.strip().lstrip(".") for x in namen.group(1).split(",")]
-    stufen, folgetext = bezeichnungen("Stufe"), bezeichnungen("Folge")
     if not (len(daten) == len(formen) == len(folgen) == len(namen) == sum(ANZAHL)):
         fehler.append(f"Zeilen: Seite {len(daten)}, Formen {len(formen)}, Folgen {len(folgen)}, Namen {len(namen)}")
     for name, form, folge, zeile in zip(namen, formen, folgen, daten):
@@ -74,11 +105,10 @@ def main() -> int:
         if len(zellen) != 4:
             fehler.append(f"{name}: {len(zellen)} Zellen")
             continue
-        soll = stufen[form] + ZUSATZ.get(name, "")
-        if zellen[1] != soll:
-            fehler.append(f"{name}: Form '{zellen[1]}', Modul '{soll}'")
-        if zellen[2] != folgetext[folge]:
-            fehler.append(f"{name}: ohne Form '{zellen[2]}', Modul '{folgetext[folge]}'")
+        if zellen[1] != form:
+            fehler.append(f"{name}: Form '{zellen[1]}', Modul '{form}'")
+        if zellen[2] != folge:
+            fehler.append(f"{name}: ohne Form '{zellen[2]}', Modul '{folge}'")
 
     if [kurz(z) for z in daten] != SOLL_ZEILEN:
         anders = [i for i, z in enumerate(daten) if i >= len(SOLL_ZEILEN) or kurz(z) != SOLL_ZEILEN[i]]
@@ -96,7 +126,11 @@ def main() -> int:
     for nor in set(re.findall(r"NOR\d+", SEITE)):
         if nor not in stand:
             fehler.append(f"{nor} nicht in stand/")
-    for datei, muster in [("site/build.py", '("site/formvorschriften.md", "formvorschriften.html", "Formvorschriften",'),
+    fragen = (ROOT / "AustrianLawLean/Fragen/Formvorschriften.lean").read_text(encoding="utf-8")
+    if "--summen" not in sys.argv and kurz(fragen) != SOLL_FRAGEN:
+        fehler.append("Fragen/Formvorschriften.lean geändert (Prüfsumme)")
+    baumpruefung(fehler)
+    for datei, muster in [("site/build.py", KURZTEXT),
                           ("site/build.py", '"Formvorschriften": 4,'),
                           ("tools/DotExport.lean", '("testament-form", Formvorschriften.DiagrammTestament.diagramm),')]:
         if muster not in (ROOT / datei).read_text(encoding="utf-8"):

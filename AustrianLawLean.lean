@@ -1640,6 +1640,7 @@ import AustrianLawLean.FMedG.Zulaessigkeit
 import AustrianLawLean.FMGwG.Meldung
 import AustrianLawLean.FMGwG.Sorgfaltspflichten
 import AustrianLawLean.Formvorschriften.DiagrammTestament
+import AustrianLawLean.Formvorschriften.Protokollanbringen
 import AustrianLawLean.Formvorschriften.Uebersicht
 import AustrianLawLean.ForstG.Betreten
 import AustrianLawLean.ForstG.Rodung
