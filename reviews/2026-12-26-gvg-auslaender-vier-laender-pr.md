@@ -88,3 +88,10 @@ Hauptwohnsitz in Österreich und wollen allein ein Haus kaufen.“
 | 4 (Bgld Befunde) | Öffentliches Interesse ergänzt |
 | 4 (ewr_freizeit) | Satz gilt für jede Freiheit |
 | 4 (angehoerige) | Letzter Halbsatz von lit c ergänzt |
+
+## Nachtrag: letzte Durchsicht vor dem PR
+
+| Fund | Was getan wurde |
+|---|---|
+| K-GVG § 6 lit b: Ob ein ausländischer Sitz, eine ausländische Hauptverwaltung oder Hauptniederlassung allein genügt, ist nicht eindeutig; das Feld `bindungInOesterreich` legte die engere Lesart nahe | Unter Lesarten genannt; ob lit b zutrifft, ist Eingabe |
+| K-GVG § 13 Abs 1 lit b und c: Die Dreijahresgrenze gilt nicht für eine Überlassung mit einer Stellung wie einem Eigentümer | Modulkopf, Frage `ktn_miete` und Befund der Webseite auf den gewöhnlichen Mietvertrag eingeschränkt |

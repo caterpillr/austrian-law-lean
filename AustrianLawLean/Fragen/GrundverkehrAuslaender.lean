@@ -59,7 +59,7 @@ theorem bgld_ehepaar : genehmigungNoetig ⟨2026, 3, 2⟩ ⟨.mensch false, fals
 
 open AustrianLawLean.KGVG.Auslaender in
 /-- **Frage:** Sie sind Staatsbürger eines Drittstaats ohne gleichstellenden Staatsvertrag und mieten 2026 in Kärnten
-    eine Wohnung für genau drei Jahre. Brauchen Sie die Genehmigung nach dem Ausländergrundverkehr?
+    eine Wohnung mit einem gewöhnlichen Mietvertrag für genau drei Jahre. Brauchen Sie die Genehmigung nach dem Ausländergrundverkehr?
     **Antwort:** Nein, erst wenn die Bestanddauer drei Jahre übersteigt. Zusammenhängende Verträge zwischen denselben
     Parteien oder mit Angehörigen im gemeinsamen Haushalt werden dabei zusammengerechnet. -/
 theorem ktn_miete : genehmigungNoetig ⟨2026, 3, 2⟩ (.mensch false) ⟨false, none, false, .nein⟩ (.bestand (some (36, 0)))

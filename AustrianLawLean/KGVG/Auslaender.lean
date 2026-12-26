@@ -28,6 +28,11 @@ Die Funktionen geben für Rechtsgeschäfte vor dem 1. Jänner 2022 `none`: Ab di
 
 * „Ausschließlich oder überwiegend“ heißt mehr als die Hälfte.
 * Alle Funktionen setzen Rechtsgeschäfte unter Lebenden voraus (§ 13 Abs 1); Erbschaften sind nicht erfasst.
+* § 6 lit b („ihren satzungsmäßigen Sitz, ihre Hauptverwaltung oder ihre Hauptniederlassung nicht in Österreich haben“):
+  Ob schon eines der drei im Ausland genügt oder alle drei dort liegen müssen, sagt der Text nicht eindeutig. Das Modell
+  entscheidet es nicht: Ob lit b zutrifft, ist Eingabe (`bindungInOesterreich`).
+* § 13 Abs 1 lit c meint den gewöhnlichen Bestandvertrag; gibt die Überlassung eine Stellung wie einem Eigentümer oder
+  Dienstbarkeitsberechtigten, ist sie als `nutzungsrecht` (lit b) einzugeben, unabhängig von der Dauer.
 * § 15 Abs 1 lit e knüpft an den ‚Rechtserwerb‘, das Modell rechnet auch dort mit dem Vertragstag.
 * § 15 Abs 1: Die Literae a und b sind mit „und“, die übrigen mit „oder“ verbunden. Ob lit a (Flächenwidmung) auch zu lit c
   bis e gehört oder nur zu lit b, sagt die Gliederung nicht; wo beide Lesarten verschieden ausgehen, ist das Ergebnis
@@ -37,7 +42,7 @@ Die Funktionen geben für Rechtsgeschäfte vor dem 1. Jänner 2022 `none`: Ab di
 
 ## Befunde
 
-* Eine Bestandnahme ist erst genehmigungsbedürftig, wenn die Dauer drei Jahre übersteigt; bei unbestimmter Dauer bleibt
+* Eine gewöhnliche Bestandnahme ist erst genehmigungsbedürftig, wenn die Dauer drei Jahre übersteigt; bei unbestimmter Dauer bleibt
   das Modell `offen`.
 * Ob die Flächenwidmung (§ 15 Abs 1 lit a) auch für die Gründe der lit c bis e gilt, ist nach der Gliederung offen
   (`widmung_offen`).
@@ -72,8 +77,8 @@ def ab : Datum := ⟨2022, 1, 1⟩
 /-- § 6 lit a bis e; Anteile in Hundertstelprozent (5000 ist die Hälfte). -/
 inductive Erwerber where
   | mensch (oesterreicher : Bool)
-  /-- lit b und c: juristische Person oder Personengemeinschaft. `bindungInOesterreich`: Sitz, Hauptverwaltung oder
-  Hauptniederlassung in Österreich; `auslaendischeVerfuegungsmacht`: steht überwiegend in ausländischer Verfügungsmacht. -/
+  /-- lit b und c: juristische Person oder Personengemeinschaft. `bindungInOesterreich`: lit b trifft nicht zu
+  (sicher, wenn Sitz, Hauptverwaltung und Hauptniederlassung in Österreich liegen; sonst siehe Lesarten); `auslaendischeVerfuegungsmacht`: steht überwiegend in ausländischer Verfügungsmacht. -/
   | gesellschaft (bindungInOesterreich : Bool) (auslaenderBeteiligung : Nat) (auslaendischeVerfuegungsmacht : Bool)
   /-- lit d: Verein; Anteil der Ausländer an den ordentlichen, stimmberechtigten Mitgliedern. -/
   | verein (auslaenderMitglieder : Nat)

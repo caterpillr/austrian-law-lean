@@ -53,8 +53,8 @@ in der Anmerkung des RIS zu § 4: 5 944 Euro ab 1. 9. 2023 (BGBl. II Nr. 268/202
 
 1. **§ 5 Z 1, wiederkehrende Leistungen:** Der Halbsatz „sofern es sich dabei um wiederkehrende Leistungen
    handelt“ steht nach der Aufzählung aus § 3 Abs 1 und vor § 112 Z 1; er kann § 112 Z 1 nicht erfassen. Das Modell
-   bezieht ihn auf die ganze Aufzählung aus § 3 Abs 1 (Plural „Leistungen“). Die Gegenlesarten, er betreffe nur die mit „sowie“ angeschlossenen Z 25, 27 und 28 oder nur Z 28; die zweite
-   rechnet `hinzurechnungZ1EngeLesart`; den Unterschied zeigt `enge_lesart_rechnet_einmalige_hinzu`. Die Ausnahme
+   bezieht ihn auf die ganze Aufzählung aus § 3 Abs 1 (Plural „Leistungen“). Die Gegenlesarten sind: Er betrifft nur die mit „sowie“ angeschlossenen
+   Z 25, 27 und 28, oder nur Z 28. Die zweite rechnet `hinzurechnungZ1EngeLesart`; den Unterschied zeigt `enge_lesart_rechnet_einmalige_hinzu`. Die Ausnahme
    für Hilflosenzuschuss, Pflege- und Blindenleistungen steht nach „Z 3 lit. a“ und gilt im Modell nur dort.
 2. **§ 6 Z 3, Verlust:** Erhöht werden „Gewinne“; bei einem Verlust rechnet das Modell keine Erhöhung. Ein
    Zehntel wird auf volle Cent abgerundet (das Gesetz sagt nichts zur Rundung).
@@ -230,8 +230,8 @@ example : einkommen 2026 (-100000) 300000 50000 = some 250000 ∧ einkommen 2021
 def lohnAnsatz (schuljahr : Nat) (antragsjahr : Nat) (zugeflossen : Nat → Nat) : Option Nat :=
   if schuljahr < 2022 then none else some (zugeflossen (antragsjahr - 1))
 
-/-- Beispiel: 2025 veranlagt ohne Lohn, Lohn 2025: null; Antrag 2026 nach Lohn 2025, auch wenn zuletzt 2024
-    veranlagt ist. -/
+/-- Beispiel: Bei einem Antrag 2026 zählt der Lohn aus 2025, auch wenn zuletzt 2024 veranlagt wurde; wer nur 2024 Lohn
+    hatte, setzt null an. -/
 example :
     lohnAnsatz 2026 2026 (fun j => if j = 2025 then 1200000 else 0) = some 1200000 ∧
     lohnAnsatz 2026 2026 (fun j => if j = 2024 then 1200000 else 0) = some 0 := by decide
