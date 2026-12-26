@@ -229,6 +229,20 @@
       "dateien": [
         "AustrianLawLean/TirGO/Volksrechte.lean"
       ]
+    },
+    {
+      "kurz": "TGO 2001",
+      "gesetzesnummer": "20000101",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LTI40036463",
+      "hash": "sha256:aaf123f387d2060d60b0773967f6362a5763f799151eca0dd62afa2cede0c78d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirGO/Volksrechte.lean"
+      ]
     }
   ]
 }
