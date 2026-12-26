@@ -33,6 +33,7 @@ import AustrianLawLean.VersVG.Feuer
 import AustrianLawLean.VersVG.Geschaedigter
 import AustrianLawLean.VersVG.Hagel
 import AustrianLawLean.VersVG.HaftpflichtMeldung
+import AustrianLawLean.VersVG.Leben
 import AustrianLawLean.VersVG.Schiff
 import AustrianLawLean.VersVG.Tier
 import AustrianLawLean.VersVG.Transport
@@ -293,6 +294,13 @@ theorem tod_miete :
     MRG.Eintritt.trittEin {} { verhaeltnis := .ehegatte, dringendesWohnbeduerfnis := .ja, verzichtetBinnen14Tagen := true }
       = .nein ∧
     MRG.Eintritt.trittEin {} { verhaeltnis := .ehegatte, dringendesWohnbeduerfnis := .ja } = .ja := by decide
+
+/-- Lebensversicherung: Den Tod binnen drei Tagen absenden, bei späterer Kenntnis unverzüglich; melden muss, wer die Leistung bekommt (VersVG § 171). -/
+theorem tod_lebensversicherung :
+    VersVG.Leben.rechtzeitigGemeldet ⟨2026, 10, 6⟩ ⟨2026, 10, 9⟩ false = .ja ∧
+    VersVG.Leben.rechtzeitigGemeldet ⟨2026, 10, 6⟩ ⟨2026, 10, 10⟩ false = .nein ∧
+    VersVG.Leben.rechtzeitigGemeldet ⟨2026, 10, 6⟩ ⟨2026, 10, 20⟩ true = .ja ∧
+    VersVG.Leben.meldepflichtiger true true = .berechtigter := by decide +kernel
 
 /-! ## Fund, Schenkung, Verlust -/
 
