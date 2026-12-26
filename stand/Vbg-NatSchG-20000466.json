@@ -47,6 +47,48 @@
         "AustrianLawLean/LandesAbg/NaturabgabenIndex.lean"
       ],
       "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. NatSchG",
+      "gesetzesnummer": "20000466",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LVB40042328",
+      "hash": "sha256:0f5223ee5abb804fbc06c6e94f703612d103f38ff8a3ff19a0550a842d9e9ffd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgNatSchG/Baeume.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. NatSchG",
+      "gesetzesnummer": "20000466",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LVB40006432",
+      "hash": "sha256:27ee2f187695fd64d5649898db17fdcfe0acc7ddb6174115b4d6268a37ce209d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VbgNatSchG/Baeume.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. NatSchG",
+      "gesetzesnummer": "20000466",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LVB40042327",
+      "hash": "sha256:d4730c53a3426cc29c4bf9f561b70a5a35e4c5e1e837e49a2fec0f8865f61d7c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/VbgNatSchG/Baeume.lean"
+      ],
+      "land": "Vorarlberg"
     }
   ]
 }

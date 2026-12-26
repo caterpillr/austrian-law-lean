@@ -43,7 +43,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/AHG/Haftung.lean",
-        "AustrianLawLean/Faelle/Betriebsuntersagung.lean"
+        "AustrianLawLean/Faelle/Betriebsuntersagung.lean",
+        "AustrianLawLean/HGG/Gesundheit.lean"
       ]
     },
     {
@@ -104,6 +105,19 @@
         "AustrianLawLean/AHG/Haftung.lean"
       ],
       "notiz": "Abs 2: Geltungsbeginn des § 6 Abs 1"
+    },
+    {
+      "kurz": "AHG",
+      "gesetzesnummer": "10000227",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12003785",
+      "hash": "sha256:0727774e1ba8a4d4ff92aa0606da9f4d736c0e3d6f7d7d5715c76d0f41922fd6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/HGG/Gesundheit.lean"
+      ]
     }
   ],
   "judikatur": [

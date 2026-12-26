@@ -195,6 +195,52 @@ Fristende, die Sie ordentlich weiterbetreiben, wahrt die Frist. Ausnahmen, Hemmu
 **Beispiel:** Unfall am 3. Dezember 2026, Schaden und Schädiger sind gleich bekannt: Die Klage kann noch am 3. Dezember 2029 eingebracht werden,
 am 4. Dezember 2029 nicht mehr.
 
+## Firma: Jahresabschluss
+
+Hier geht es um GmbH und AG, auch um GmbH & Co KG ohne einen Menschen als Vollhafter. Gezählt wird ab dem Ende des Geschäftsjahrs, meist dem 31. Dezember.
+
+| Anlass | Dauer | Ab wann | Freie Tage | Versäumt? | Paragraph und Modell |
+|---|---|---|---|---|---|
+| Jahresabschluss aufstellen und dem Aufsichtsrat vorlegen (falls es einen gibt) | 5 Monate | Ende des Geschäftsjahrs | nächster Werktag, der 24.12. zählt | Zwangsstrafen gegen Geschäftsführung und Gesellschaft | [§ 222 UGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275560/NOR40275560.html), [§ 284](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40276908/NOR40276908.html) · [Modell](AustrianLawLean/UGB/JahresabschlussGliederung.lean) |
+| Jahresversammlung: über Gewinn und Entlastung beschließen, bei der GmbH auch den Abschluss feststellen | 8 Monate | Ende des Geschäftsjahrs | nicht sicher, früher handeln | AG: Zwangsstrafen gegen den Vorstand. GmbH: Spätere Beschlüsse gelten trotzdem; die Geschäftsführung kann haften | [§ 35 GmbHG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12038609/NOR12038609.html), [§ 104 AktG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275540/NOR40275540.html), [§ 258](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40216760/NOR40216760.html) · [Modell](AustrianLawLean/GmbHG/Generalversammlung34.lean) |
+| Abschluss beim Firmenbuch einreichen | 9 Monate | Ende des Geschäftsjahrs | nächster Werktag, der 24.12. zählt | Zwangsstrafen gegen Geschäftsführung und Gesellschaft, immer wieder | [§ 277 UGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275593/NOR40275593.html), [§ 283](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275584/NOR40275584.html) · [Modell](AustrianLawLean/UGB/OffenlegungJahresabschluss.lean) |
+
+* **Karfreitag:** Fällt der letzte Tag auf einen Karfreitag, ist nicht sicher, ob er beim Aufstellen und Einreichen rückt. Besser nicht bis dahin warten.
+* **Kleine und mittelgroße Gesellschaften** dürfen weniger einreichen ([§ 278 UGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40214165/NOR40214165.html), [§ 279](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167724/NOR40167724.html)).
+* **Genossenschaft:** Auch sie hat fünf Monate für den Abschluss; die Generalversammlung beschließt darüber binnen acht Monaten ([§ 27a GenG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12160322/NOR12160322.html)).
+  Beim Firmenbuch reichen nur größere Genossenschaften und solche mit Konzern ein, binnen neun Monaten
+  ([§ 22 GenG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275603/NOR40275603.html)).
+* **Verein:** Fünf Monate für die Einnahmen-Ausgaben-Rechnung mit Vermögensübersicht ([§ 21 VerG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40029832/NOR40029832.html)), bei großen Vereinen
+  ebenso für den Jahresabschluss ([§ 22 VerG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167773/NOR40167773.html)).
+* **Privatstiftung:** Auch sie hat fünf Monate für den Abschluss. Ins Firmenbuch kommt er nicht ([§ 18 PSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12037024/NOR12037024.html)).
+* Die Fristen für die Steuererklärung sind hier nicht erfasst.
+
+**Beispiel:** Ihr Geschäftsjahr endet am Donnerstag, 31. Dezember 2026. Der Abschluss ist bis Montag, 31. Mai 2027, aufzustellen, die Versammlung
+bis Dienstag, 31. August 2027, abzuhalten, eingereicht wird bis Donnerstag, 30. September 2027.
+
+**In der COVID-Zeit galt länger.** Maßgebend ist der Bilanzstichtag, also der letzte Tag des Geschäftsjahrs. Für Geschäftsjahre bis 31. Dezember:
+
+| Geschäftsjahr bis 31. Dezember | aufstellen bis | wegen der Pandemie spätestens | einreichen bis |
+|---|---|---|---|
+| 2019 | 2. Juni 2020 | 30. September 2020 | 31. Dezember 2020 |
+| 2020 | 31. Mai 2021 | 30. September 2021 | 31. Dezember 2021 |
+| 2021 | 31. Mai 2022 | 30. September 2022 | 2. Jänner 2023 |
+| 2022 | 31. Mai 2023 | keine Verlängerung | 2. Oktober 2023 |
+
+Die längere Zeit zum Aufstellen galt nur, wenn es wegen der Pandemie nicht früher ging. Endet Ihr Geschäftsjahr an einem anderen Tag:
+
+| Bilanzstichtag | aufstellen bis | einreichen bis | Bestimmung |
+|---|---|---|---|
+| 22. Juni 2019 bis 13. Oktober 2019 | wie üblich, 5 Monate | 9 Monate und 40 Tage | [§ 2 1. COVID-19-JuBG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40221458/NOR40221458.html) · [Modell](AustrianLawLean/UGB/JahresabschlussPandemie.lean) |
+| 14. Oktober 2019 bis 30. Juni 2022 | 9 Monate, wenn es wegen der Pandemie nicht früher ging | 12 Monate | [§ 3a COVID-19-GesG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40222715/NOR40222715.html), [§ 4](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40249085/NOR40249085.html) · [Modell](AustrianLawLean/UGB/JahresabschlussPandemie.lean) |
+| 1. Juli 2022 bis 30. Oktober 2022 | 31. März 2023, wenn es wegen der Pandemie nicht früher ging | 30. Juni 2023 | [§ 4 COVID-19-GesG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40249085/NOR40249085.html) · [Modell](AustrianLawLean/UGB/JahresabschlussPandemie.lean) |
+
+Seit dem Bilanzstichtag 31. Oktober 2022 gilt wieder die übliche Frist.
+
+* **Jahresversammlung:** Sie durfte bei Bilanzstichtagen vom 22. Juli 2019 bis 30. Juni 2022 bis zwölf Monate nach dem Stichtag stattfinden, bis 31. Oktober 2022
+  ist das nicht sicher ([§ 2 COVID-19-GesG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40249084/NOR40249084.html)).
+* **1. bis 30. Oktober 2022:** Der 30. Juni 2023 ist kürzer als neun Monate. Ob Sie für diese Bilanzstichtage trotzdem neun Monate hatten, ist nicht sicher.
+
 ## Freie Tage und Post
 
 * Der Tag des Ereignisses (etwa die Zustellung) zählt nicht mit: Eine Frist von Wochen endet am selben Wochentag, eine von Monaten am selben

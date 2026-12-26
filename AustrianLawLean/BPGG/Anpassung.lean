@@ -66,9 +66,8 @@ Rundung des § 18 Abs 4 ist damit keine Rechtsprechung gefunden.
   Beträge des Modells) sinkt bei einer Anpassung mit einem Faktor ab 1 nicht (`anpassen_sinkt_nicht`). Ein höherer Faktor gibt nie einen niedrigeren Betrag (`anpassen_mono_faktor`).
 * **2027 nach der Rechnung des § 5 Abs 2 (`betraege2027_nach_regel`):** Mit dem für 2027 festgesetzten
   Faktor 1,034 ergeben sich 213,20; 393,20; 612,70; 918,70; 1 247,90; 1 742,70 und 2 290,10 Euro. Das ist
-  eine Rechnung (**Anwendung** von § 5 Abs 2), keine Feststellung: Die Verordnung nach § 5 Abs 3 für 2027
-  war am 10. Dezember 2026 im RIS nicht kundgemacht (Titelsuche „Kalenderjahr 2027“: nur die Ausgleichstaxe
-  nach dem BEinstG). Der geltende Betrag im Modell bleibt `Pflegegeld.betraege2026`, bis die Verordnung da ist.
+  dieselben Beträge, die BGBl. II Nr. 386/2026, Art. 3 § 1, für 2027 feststellt
+  (`verordnung2027_trifft_rechnung`).
 
 **Annahmen:** (1) Beträge in Cent, Faktoren in Tausendsteln (1,027 = 1027); der genaue Wert vor der Rundung
 ist Cent mal Tausendstel, also in Tausendstelcent, und wird ohne Zwischenrundung gerundet. (2) Die Grundbeträge
@@ -316,11 +315,11 @@ theorem faktor_2026_eindeutig (f : Nat) : anpassen f 215660 = 221480 ↔ f = 102
   unfold anpassen runden10
   omega
 
-/-! ## 2027: Rechnung, noch keine Feststellung -/
+/-! ## 2027: Rechnung und Feststellung -/
 
 /-- Die Beträge 2027 nach der Rechnung des § 5 Abs 2 mit dem Faktor 1,034 (Verordnung BGBl. II Nr. 308/2026):
-    213,20; 393,20; 612,70; 918,70; 1 247,90; 1 742,70; 2 290,10 Euro. **Anwendung**, nicht die Feststellung
-    nach § 5 Abs 3 (am 10. Dezember 2026 im RIS nicht kundgemacht). -/
+    213,20; 393,20; 612,70; 918,70; 1 247,90; 1 742,70; 2 290,10 Euro. Die Feststellung steht in
+    `Pflegegeld.betraege2027`. -/
 def betraege2027Rechnung : Betraege :=
   { s1 := 21320, s2 := 39320, s3 := 61270, s4 := 91870, s5 := 124790, s6 := 174270, s7 := 229010 }
 
@@ -330,6 +329,10 @@ theorem betraege2027_nach_regel :
     nachRegel 8 = some betraege2027Rechnung ∧
     anpassenBetraege 1034 betraege2026 = betraege2027Rechnung ∧
     59260 * 1034 = 61274840 := by
+  decide
+
+/-- Befund: Die für 2027 festgestellten Beträge (BGBl. II Nr. 386/2026) sind die der Rechnung. -/
+theorem verordnung2027_trifft_rechnung : betraege2027 = betraege2027Rechnung := by
   decide
 
 /-- Für 2028 gibt es im Modell keinen Faktor: Die Rechnung liefert `none`, keinen hochgerechneten Wert. -/

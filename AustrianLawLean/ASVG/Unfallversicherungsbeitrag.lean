@@ -46,7 +46,7 @@ Keine aus Rechtsprechung oder Materialien belegt.
 
 * **Selbständige zahlen 12,95 Euro im Monat Unfallversicherung (`selbstaendig_2026`):** ein fester Betrag, unabhängig von
   Einkünften und Beitragsgrundlage; 155,40 Euro im Jahr. Er ist vom Versicherten zur Gänze zu tragen. Der Betrag 2027 ist der mit der
-  Aufwertungszahl 2027 vervielfachte (`selbstaendig2027`, Parameter, nicht kundgemacht).
+  Aufwertungszahl 2027 vervielfachte (`selbstaendig2027`, Parameter; seit BGBl. II Nr. 386/2026 sind es 13,55 Euro).
 * **Dienstnehmer: Der Dienstgeber zahlt 1,1 Prozent der Beitragsgrundlage, im Modell höchstens 76,23 Euro im Monat
   (laufendes Entgelt, ohne Sonderzahlung; `dienstgeber_monat_hoechstens`):** 1,1 Prozent von 6 930 Euro, der Höchstbeitragsgrundlage eines Monats (2026). Der feste Betrag der Selbständigen
   (12,95 Euro) ist kleiner als der Höchstbeitrag des Dienstgebers (`selbstaendig_kleiner`); ab einer Beitragsgrundlage von
@@ -111,8 +111,8 @@ def z2_2026 : Nat := 326
     (§ 74 Abs 1 letzter Satz mit § 108 Abs 6; Annahme zur Rundung). -/
 def aufwerten (betrag az : Nat) : Nat := (betrag * az + 500) / 1000
 
-/-- Der Beitrag nach § 74 Abs 1 Z 1 für 2027: der Betrag 2026 mal Aufwertungszahl 2027 (`az`, nicht kundgemacht,
-    Parameter). -/
+/-- Der Beitrag nach § 74 Abs 1 Z 1 für 2027: der Betrag 2026 mal Aufwertungszahl 2027 (`az`,
+    Parameter; seit BGBl. II Nr. 386/2026 ist der Betrag 13,55 Euro). -/
 def selbstaendig2027 (az : Nat) : Nat := aufwerten selbstaendig2026 az
 
 /-- Der Beitrag der Selbständigen für ein Kalenderjahr mit `monate` Versicherungsmonaten (VwGH 2004/08/0180: der
@@ -258,8 +258,8 @@ theorem selbstaendig_jahr_hoechstens (m : Nat) (h : m ≤ 12) :
   omega
 
 /-- Beispiel (Anwendung auf Zahlen): Mit der angenommenen Aufwertungszahl 1,030 beträgt der Betrag 2027 13,34 Euro
-    (1 295 Cent mal 1,030, gerundet 1 334 Cent), das Jahr 160,08 Euro. Die Aufwertungszahl 2027 ist Parameter und nicht
-    kundgemacht. -/
+    (1 295 Cent mal 1,030, gerundet 1 334 Cent), das Jahr 160,08 Euro. Die Aufwertungszahl 2027 ist hier Parameter; kundgemacht
+    sind seit BGBl. II Nr. 386/2026 1,046 und 13,55 Euro. -/
 example : selbstaendig2027 1030 = 1334 ∧ selbstaendigJahr (selbstaendig2027 1030) 12 = 16008 := by
   decide
 

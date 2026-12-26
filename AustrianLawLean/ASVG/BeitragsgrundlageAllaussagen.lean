@@ -26,8 +26,8 @@ Zitate (wörtlich, Fassung im Kopf von `ASVG.Beitragsgrundlage`):
   Dienstgeberteil 12,55 %. **Abs 1 Z 1 lit f:** „7,65%“ (Krankenversicherung), Teile 3,87 % und 3,78 % (Abs 3 Z 1 lit c).
 
 **Lesarten dieses Moduls** (das Gesetz sagt es nicht ausdrücklich): Die Rundung auf den vollen Eurobetrag ist kaufmännisch
-(`ASVG.Beitragsgrundlage.hbgFolgejahrEuro`); die Beiträge werden je Teil auf Cent abgerundet (`ASVG.Beitragsgrundlage.beitrag`, der Normtext regelt es nicht); die Aufwertungszahl ist ein Parameter in Tausendsteln, die Zahlen für 2027 und 2028 sind
-nicht kundgemacht und werden nie hochgerechnet; das Entgelt eines Beitragszeitraums ist das laufende Entgelt ohne Sonderzahlungen;
+(`ASVG.Beitragsgrundlage.hbgFolgejahrEuro`); die Beiträge werden je Teil auf Cent abgerundet (`ASVG.Beitragsgrundlage.beitrag`, der Normtext regelt es nicht); die Aufwertungszahl ist ein Parameter in Tausendsteln, die Zahl für 2027 ist seit BGBl. II Nr. 386/2026 kundgemacht (1,046), die für 2028
+nicht, und sie wird nie hochgerechnet; das Entgelt eines Beitragszeitraums ist das laufende Entgelt ohne Sonderzahlungen;
 die Summe über mehrere Beschäftigungen ist die Summe der je Beschäftigung gedeckelten Grundlagen (`summeBeitragsgrundlagen`).
 
 ## Rechtsprechung
@@ -45,8 +45,7 @@ Zur Rundung der Höchstbeitragsgrundlage und zur Aufwertung (§ 108 Abs 3) fand 
 
 ## Befunde
 
-(Alle Befunde gelten unter den Lesarten oben und für die Fassungen im Kopf; die Beträge für 2027 und später hängen an der nicht
-kundgemachten Aufwertungszahl.)
+(Alle Befunde gelten unter den Lesarten oben und für die Fassungen im Kopf; die Sätze gelten für jede Aufwertungszahl; kundgemacht ist sie bisher bis 2027, BGBl. II Nr. 386/2026.)
 
 * **Aufwertung ohne Rückgang (`hbgFolgejahr_nie_kleiner`):** Bei einer Aufwertungszahl von mindestens 1,000
   sinkt die Höchstbeitragsgrundlage nie. Allgemein sinkt sie genau dann, wenn `vorjahr * az + 500 < vorjahr * 1000` gilt (`hbgFolgejahr_sinkt_gdw`, ausgewiesen: entfaltet die Definition); für 231 Euro
@@ -77,7 +76,7 @@ kundgemachten Aufwertungszahl.)
 
 * Sonderzahlungen (§ 54 ASVG), Beitragszeiträume unter einem Monat mit Teilen von Tagen, Beitragserstattung bei mehreren
   Beschäftigungen, Arbeitslosenversicherungs- und sonstige Nebenbeiträge: siehe `ASVG.Beitragsgrundlage`.
-* Die Aufwertungszahlen 2027 und später (nicht kundgemacht) und eine gesetzliche Vorschrift zur Art der Rundung (das Gesetz sagt nur
+* Die Aufwertungszahlen ab 2028 (nicht kundgemacht; 2027: 1,046 nach BGBl. II Nr. 386/2026) und eine gesetzliche Vorschrift zur Art der Rundung (das Gesetz sagt nur
   „auf den vollen Eurobetrag zu runden“).
 
 Keine Rechtsauskunft. Siehe README.

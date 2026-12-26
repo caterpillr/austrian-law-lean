@@ -330,15 +330,15 @@ für den Kalendertag auf 231 Euro, vervielfacht mit der Aufwertungszahl für das
 5 Euro.“ Inkrafttreten: § 824 Abs 2 (`NOR40279637`): „§ 32a Abs. 4, § 44 Abs. 1 Z 13 lit. b, § 49 Abs. 3 Z 31,
 § 108 Abs. 3 und § 459f in der Fassung des Budgetbegleitgesetzes 2027-2028, BGBl. I Nr. 62/2026, treten
 mit 1. Jänner 2027 in Kraft.“ Die Verordnung über Aufwertung und Anpassung für 2026 (BGBl. II Nr. 263/2025) gilt
-nur bis 31. Dezember 2026; die Aufwertungszahl 2027 ist am 7. Dezember 2026 nicht kundgemacht.
+nur bis 31. Dezember 2026; die Aufwertungszahl 2027 (1,046) und 247 Euro je Kalendertag sind seit dem 23. Dezember 2026
+kundgemacht (BGBl. II Nr. 386/2026).
 -/
 
 /-- Änderungstest 9 (ASVG § 108 Abs 3 ab 1.1.2027, `NOR40248131` vs. `NOR40279633`): Die
     Höchstbeitragsgrundlage 2027 ist bei jeder Aufwertungszahl genau 5 Euro höher als nach der bisherigen
     Regel (231 Euro mal Aufwertungszahl); bei Aufwertungszahl 1,050 sind es 248 statt 243 Euro. Der Betrag
-    2026 (231 Euro) bleibt für Stichtage bis 31.12.2026 (`hbgTag2026`); für 2027 gibt es ohne
-    kundgemachte Aufwertungszahl keinen Betrag im Modell (`hbgTagFuer 2027 = none` im
-    Arbeitsvertrags-Check, nichts hochgerechnet). -/
+    2026 (231 Euro) bleibt für Stichtage bis 31.12.2026 (`hbgTag2026`); für 2027 nimmt der Arbeitsvertrags-Check die
+    kundgemachten 247 Euro (`hbgTagFuer 2027 = some 24700`, BGBl. II Nr. 386/2026). -/
 theorem test_asvg_108_hbg_2027 :
     ASVG.Beitragsgrundlage.hbgFolgejahrEuro 231 1050 = 243 ∧
     ASVG.Beitragsgrundlage.hbg2027Euro 1050 = 248 ∧
@@ -346,7 +346,7 @@ theorem test_asvg_108_hbg_2027 :
       ASVG.Beitragsgrundlage.hbgFolgejahrEuro 231 az + 5) ∧
     ASVG.Beitragsgrundlage.hbgTag2026 = 23100 ∧
     Pruefungen.Arbeitsvertragscheck.hbgTagFuer 2026 = some 23100 ∧
-    Pruefungen.Arbeitsvertragscheck.hbgTagFuer 2027 = none := by
+    Pruefungen.Arbeitsvertragscheck.hbgTagFuer 2027 = some 24700 := by
   refine ⟨by decide, by decide, ASVG.Beitragsgrundlage.hbg2027_ist_alt_plus_5, rfl, rfl, rfl⟩
 
 /-! ## ASVG § 51 Abs 7 (Pensionsversicherungsbeitrag neben der Pension, ab 1. Jänner 2027, BGBl. I Nr. 88/2026)

@@ -268,19 +268,22 @@ inductive Klagestand225 where
 def klagemonatEnde225 (k : Fristkalender) (beschluss : KalenderTag) : Ende :=
   AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate .zivilrecht k beschluss.val (fun d => Datum.plusMonate d 1)
 
-/-- **§ 225 Abs 2 Satz 1:** Kann der Vorstand am Tag `tag` die Erklärung abgeben? Ja bei Verzicht aller Aktionäre in notariell beurkundeter Erklärung oder bei zurückgezogener Klage; ohne Klage erst nach
+/-- **§ 225 Abs 2 Satz 1:** Steht am Tag `tag` fest, dass im Monat nach dem Beschluss keine Klage erhoben wurde oder jede zurückgezogen ist? Ohne Stichtag; dieselbe Erklärung verlangt § 3 Abs 1 Z 7 UmwG.
+    Vor dem Ende des Monats nur bei Verzicht aller, weil bis dahin noch jemand klagen kann, auch wenn eine erste Klage schon zurückgezogen ist. -/
+def klagefreiStand225 (k : Fristkalender) (beschluss tag : KalenderTag) (klage : Klagestand225) (verzichtAllerNotariell : Bool) : Wertung :=
+  let monatVorbei := Wertung.nicht ((klagemonatEnde225 k beschluss).rechtzeitig tag.val.toTag)
+  if verzichtAllerNotariell then .ja
+  else match klage with
+    | .keine | .zurueckgezogen => monatVorbei
+    | .anhaengig erhoben => Wertung.und (Wertung.nicht ((klagemonatEnde225 k beschluss).rechtzeitig erhoben.val.toTag)) monatVorbei
+
+/-- **§ 225 Abs 2 Satz 1:** Kann der Vorstand am Tag `tag` die Erklärung abgeben? Ja bei Verzicht aller Aktionäre in notariell beurkundeter Erklärung; ohne Klage oder nach ihrer Zurückziehung erst nach
     Ablauf des Monats (bis zum Ende `nein`, am freien Tag offen); eine anhängige Klage, die binnen des Monats erhoben wurde, hindert (`nein`); eine danach erhobene nicht (nach dem Monat `ja`); ist offen,
     ob sie noch im Monat lag, ist die Antwort `offen`. Tag vor dem Beschluss: `none`.
     * @key 10002070/p225/abs2/satz1 -/
 def erklaerungMoeglich225 (k : Fristkalender) (beschluss tag : KalenderTag) (klage : Klagestand225) (verzichtAllerNotariell : Bool) : Option Wertung :=
   if tag.val.toTag < beschluss.val.toTag then none
-  else giltAb ab225 tag.val (
-    if verzichtAllerNotariell then .ja
-    else match klage with
-      | .zurueckgezogen => .ja
-      | .anhaengig erhoben => Wertung.und (Wertung.nicht ((klagemonatEnde225 k beschluss).rechtzeitig erhoben.val.toTag))
-          (Wertung.nicht ((klagemonatEnde225 k beschluss).rechtzeitig tag.val.toTag))
-      | .keine => Wertung.nicht ((klagemonatEnde225 k beschluss).rechtzeitig tag.val.toTag))
+  else giltAb ab225 tag.val (klagefreiStand225 k beschluss tag klage verzichtAllerNotariell)
 
 /-- **§ 225 Abs 2 Satz 2:** Muss das Gericht nach § 19 FBG vorgehen? Wenn die Erklärungen nicht vorgelegt werden können.
     * @key 10002070/p225/abs2/satz2 -/
@@ -436,7 +439,7 @@ theorem aktien224_beispiele :
     eintragungDownstream224 ⟨2026, 12, 25⟩ ⟨.nein, 10000000, 3500000, .ja, .ja⟩ = some .offen ∧
     ohneAktienGewaehrung224 ⟨2009, 7, 31⟩ 1 1 0 0 0 = none := by decide
 
-/-- **§ 225 Abs 1 und 2:** Beschluss am 15. April 2026, Monatsende Freitag, 15. Mai. Ohne Klage am 15. Mai noch nicht, am 16. Mai ja; zurückgezogen sofort; anhängig nein; Verzicht aller sofort. -/
+/-- **§ 225 Abs 1 und 2:** Beschluss am 15. April 2026, Monatsende Freitag, 15. Mai. Ohne Klage am 15. Mai noch nicht, am 16. Mai ja, ebenso nach einer zurückgezogenen Klage; anhängig nein; Verzicht aller sofort. -/
 theorem anmeldung225_beispiele :
     beilagen225 ⟨2026, 12, 25⟩ false true = some [.verschmelzungsvertrag, .niederschriftenDerBeschluesse, .verschmelzungsberichte, .pruefungsberichte, .schlussbilanz] ∧
     beilagen225 ⟨2026, 12, 25⟩ true false = some [.verschmelzungsvertrag, .niederschriftenDerBeschluesse, .genehmigungsurkunde, .verschmelzungsberichte, .pruefungsberichte, .schlussbilanz, .veroeffentlichungsnachweis] ∧
@@ -444,7 +447,8 @@ theorem anmeldung225_beispiele :
     anmeldestelle225 ⟨2026, 12, 25⟩ false = some .ausgeschlossen ∧
     erklaerungMoeglich225 argKalender (kt 2026 4 15) (kt 2026 5 15) .keine false = some .nein ∧
     erklaerungMoeglich225 argKalender (kt 2026 4 15) (kt 2026 5 16) .keine false = some .ja ∧
-    erklaerungMoeglich225 argKalender (kt 2026 4 15) (kt 2026 4 16) .zurueckgezogen false = some .ja ∧
+    erklaerungMoeglich225 argKalender (kt 2026 4 15) (kt 2026 5 15) .zurueckgezogen false = some .nein ∧
+    erklaerungMoeglich225 argKalender (kt 2026 4 15) (kt 2026 5 16) .zurueckgezogen false = some .ja ∧
     erklaerungMoeglich225 argKalender (kt 2026 4 15) (kt 2026 9 1) (.anhaengig (kt 2026 5 15)) false = some .nein ∧
     erklaerungMoeglich225 argKalender (kt 2026 4 15) (kt 2026 9 1) (.anhaengig (kt 2026 5 16)) false = some .ja ∧
     erklaerungMoeglich225 argKalender (kt 2026 4 15) (kt 2026 4 16) (.anhaengig (kt 2026 4 16)) true = some .ja ∧

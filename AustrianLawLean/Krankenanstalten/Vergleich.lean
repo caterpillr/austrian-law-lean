@@ -8,7 +8,7 @@ import AustrianLawLean.TirKAG.Kostenbeitrag
 
 Keine Rechtsauskunft. Siehe README.
 
-Verglichen werden nur Betrag je Tag und Höchstdauer (voller Beitrag, 2026) bei gleicher Zahl der Tage und gleicher
+Verglichen werden in öffentlichen Krankenanstalten nur Betrag je Tag und Höchstdauer (voller Beitrag, 2026) bei gleicher Zahl der Tage und gleicher
 Zahl früherer Tage, für eine Person, die in jedem der Länder beitragspflichtig, erwachsen und nicht ausgenommen
 ist (nicht bei der Bauernversicherung, siehe `bauern_mit_bundesbeitrag`). Die Ausnahmen selbst sind je Land verschieden (etwa Arbeitslosengeld nur in Salzburg), darüber sagt der
 Vergleich nichts. Die Frühertage zählen je Gesetz; ob Tage aus einem anderen Bundesland auf die Höchstdauer

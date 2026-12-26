@@ -136,8 +136,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/Fragen/Strassen.lean",
         "AustrianLawLean/KtnStrG/Anrainer.lean",
-        "AustrianLawLean/Fragen/Strassen.lean"
+        "AustrianLawLean/KtnStrG/Benuetzung.lean"
       ]
     },
     {
@@ -199,9 +200,146 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/KtnStrG/Pflichten.lean",
         "AustrianLawLean/LandesAbg/Uebersicht.lean"
       ],
       "notiz": "Straßenbeitrag"
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LKT40011374",
+      "hash": "sha256:eaee556003c7cb5f81a7f9b7238da7053ef6184c943698903366da11fa1a680d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LKT40011384",
+      "hash": "sha256:caa37398f6de15f9bd855b38ea49aabaacb9de7e0fe0fd8c6b210f19261698c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LKT40018192",
+      "hash": "sha256:8b0a3f3143864197271dfb6572d1e133e4fc977f4ae3e0468dfcfa582c17cc8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LKT40018193",
+      "hash": "sha256:174ea04662618fe3c3e5df5fcbba13f18abb6838a4f84f2b1be57ba1bb525723",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40011335",
+      "hash": "sha256:2edc6f1ce40f2833c866d6787a6c6bea120ab97c5d8f654b120cb265ad97cbcc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Benuetzung.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "LKT40011388",
+      "hash": "sha256:ecd0b08aa78c2eea6839c84aa6d462ab3a2af57110f9a98234d703b4dff2482b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Benuetzung.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LKT40011390",
+      "hash": "sha256:4d282150ecd37fe458c9cdc80a2406ca33d753de01ca1dedcef2ca572df44810",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Benuetzung.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40018175",
+      "hash": "sha256:866d2f83f9769a2f30223d5935850b6813dd2b5605c72f737bae466b45afafdd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Benuetzung.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LKT40018189",
+      "hash": "sha256:ebbe0007315216aaeb04388e72456bf9f9a377d12a9a888deb1f909d858cf873",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Benuetzung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "K-StrG 2017 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Benuetzung.lean"
+      ]
     }
   ]
 }

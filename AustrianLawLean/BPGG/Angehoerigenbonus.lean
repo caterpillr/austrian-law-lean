@@ -129,7 +129,9 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 21g (0 Tr
 **Annahmen:**
 
 * **Betrag für spätere Jahre:** Die Regel gibt den Betrag nur bis zu dem Jahr, für das ein Anpassungsfaktor in `AustrianLawLean.BPGG.Anpassung.faktor` steht; für andere Jahre ist das Ergebnis `none`. Die tatsächlichen Beträge stellt jedes Jahr eine Verordnung fest (§ 21g Abs 9 Satz 3), das Modell rechnet nur die Regel und prüft sie an den im Gesetz genannten Werten.
-* **Einkommensgrenze:** Die Werte 1 594,50 Euro für 2025 und 1 710,90 Euro für 2026 stammen aus der Anmerkung zu § 21h Abs 11; ihre Berechnung aus der Aufwertungszahl wird nicht nachgerechnet (Parameter).
+* **Einkommensgrenze:** Die Werte 1 594,50 Euro für 2025 und 1 710,90 Euro für 2026 stammen aus der Anmerkung zu § 21h Abs 11, der Wert 1 789,60 Euro für 2027 aus BGBl. II Nr. 386/2026
+  (kundgemacht am 23. Dezember 2026, abgerufen am 26. Dezember 2026,
+  https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_386/BGBLA_2026_II_386.html); dort auch der Bonus 2027 von 138,90 Euro, den die Regel ebenfalls ergibt. Ihre Berechnung aus der Aufwertungszahl wird nicht nachgerechnet (Parameter).
 * **Rückwirkung bei § 21g (Abs 2):** Der Wortlaut sagt nicht, von welchem Zeitpunkt aus höchstens ein Jahr rückwirkend zu zählen ist; das Modell zählt vom Monat der Zuerkennung (`erstenMonatG`, Parameter `entscheidungsMonat`).
 * **Verfahrensrecht (§ 24):** Die Meldefrist des § 21h Abs 9 rechnet im AVG-Zweig nach den AVG-Bausteinen, im ASVG-Zweig ist das Ergebnis offen (`none`), siehe `AustrianLawLean.BPGG.Entscheidungstraeger` und `AustrianLawLean.BPGG.AnrechnungRuhenRueckforderung`; zuständig sind nach § 21g die Sozialversicherungsträger, nach § 21h der Entscheidungsträger des Pflegegeldes.
 * **Zeitpunkt der Selbstversicherung:** Ob die Selbstversicherung nach der Begründung der Zuständigkeit erworben wurde, ist eine Eingabe (`selbstversicherungSpaeterErworben`).
@@ -200,7 +202,7 @@ def bonusBetrag (jahr : Nat) : Option Nat :=
   if jahr < 2023 then none else bonusNachJahren (jahr - 2024)
 
 /-- Die Einkommensgrenze des § 21h Abs 2 Z 2 in Cent je Monat: 1 500 Euro, mit der Aufwertungszahl fortgeschrieben; die Werte für 2025 (1 594,50 Euro) und 2026 (1 710,90 Euro)
-nennt die Anmerkung zu § 21h Abs 11 und sind Parameter, für andere Jahre `none` (2024 und früher: 1 500 Euro).
+nennt die Anmerkung zu § 21h Abs 11, den Wert für 2027 (1 789,60 Euro) BGBl. II Nr. 386/2026; sie sind Parameter, für andere Jahre `none` (2024 und früher: 1 500 Euro).
 @key p21h/abs2/z2/satz1
 @key p21h/abs11/satz1 -/
 def einkommensgrenze (jahr : Nat) : Option Nat :=
@@ -208,6 +210,7 @@ def einkommensgrenze (jahr : Nat) : Option Nat :=
   else if jahr ≤ 2024 then some 150000
   else if jahr = 2025 then some 159450
   else if jahr = 2026 then some 171090
+  else if jahr = 2027 then some 178960
   else none
 
 /-! ## Anspruch nach § 21g -/
@@ -427,10 +430,11 @@ ungerundeten Zwischenwert wäre es 134,28, gerundet ebenfalls 134,30, aber nicht
 theorem bonusNachJahren_beispiele : bonusNachJahren 0 = some 12500 ∧ bonusNachJahren 1 = some 13080 ∧ bonusNachJahren 2 = some 13430 := by
   decide
 
-/-- Die Einkommensgrenze: 1 500 Euro, 1 594,50 Euro (2025), 1 710,90 Euro (2026); sonst unbekannt. -/
+/-- Die Einkommensgrenze: 1 500 Euro, 1 594,50 Euro (2025), 1 710,90 Euro (2026), 1 789,60 Euro (2027); sonst unbekannt. -/
 theorem einkommensgrenze_jahre :
     einkommensgrenze 2022 = none ∧ einkommensgrenze 2023 = some 150000 ∧ einkommensgrenze 2024 = some 150000 ∧ einkommensgrenze 2025 = some 159450 ∧
-    einkommensgrenze 2026 = some 171090 ∧ einkommensgrenze 2027 = none := by
+    einkommensgrenze 2026 = some 171090 ∧ einkommensgrenze 2027 = some 178960 ∧
+    einkommensgrenze 2028 = none := by
   decide
 
 /-- Beispiel: naher Angehöriger, Stufe 4, häuslich, selbstversichert. -/

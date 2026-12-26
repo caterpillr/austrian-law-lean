@@ -73,7 +73,7 @@ Beitragszeiten zugrunde liegen.«
 **Annahmen:** (1) Beträge in Cent, Prozente in Hunderttausendsteln (0,425 % = 425), der Kontoprozentsatz
 in Zehntausendsteln (1,78 % = 178). (2) Der Normtext regelt die Rundung der Teilgutschrift nicht; das
 Modell rundet ab. (3) Die Aufwertungszahlen sind eine Eingabe (Tausendstel, 1,073 = 1073; die für 2026
-steht in der Verordnung BGBl. II Nr. 263/2025, die für 2027 noch nicht). (4) Ein „Kontojahr“ im Modell
+steht in der Verordnung BGBl. II Nr. 263/2025, die für 2027, 1,046, in BGBl. II Nr. 386/2026). (4) Ein „Kontojahr“ im Modell
 fasst die Beitragsgrundlagensumme nach § 11 Z 1 bis 3 und die tägliche Höchstbeitragsgrundlage des
 Jahres zusammen. (5) Der Zuschlag nach § 5 Abs 4 beginnt „frühestens ab dem Vorliegen der
 Mindestversicherungszeit“: das Modell nimmt an, dass sie vorliegt. (6) Die Abschläge zählen volle

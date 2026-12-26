@@ -104,6 +104,34 @@
         "AustrianLawLean/KtnLWO/Wahlrecht.lean"
       ],
       "notiz": "Art XV Abs 2 LGBl 25/2017 (Übergang zu § 39)"
+    },
+    {
+      "kurz": "K-LTWO",
+      "gesetzesnummer": "20000022",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LKT40021257",
+      "hash": "sha256:a1b48ea11977e510297d3b25fdda32cf5d14c9ecfe8d1b462276ae57fb68a712",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/Wahlen/Wahlkarte.lean"
+      ]
+    },
+    {
+      "kurz": "K-LTWO",
+      "gesetzesnummer": "20000022",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "68b",
+      "dokumentnummer": "LKT40014955",
+      "hash": "sha256:7eb458521a1e173540b1d1954ba782208e2d4ad5a645c8aeba4cea7c60e068ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/Wahlen/Wahlkarte.lean"
+      ]
     }
   ]
 }
