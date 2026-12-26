@@ -1,0 +1,236 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Kärntner Berg- und Schiführergesetz: Bergsteigerschulen (§§ 34, 36, 37)
+
+Fassung: RIS, Landesrecht Kärnten, K-BSFG, Gesetzesnummer `10000263` (Abruf 26. Dezember 2026). Dokumentnummern: § 34 `LKT12004822`,
+§ 36 `LKT12004824`, § 37 `LKT12004825` (je ab 9. März 2010).
+
+## Geltungsbeginn
+
+Jede Funktion mit Stichtag antwortet vor dem 9. März 2010 mit `none`. Ältere Fassungen sind nicht gelesen. `anzeigepflichtig` nimmt
+keinen Stichtag: Es gibt nur den Wortlaut des § 36 Abs 3 wieder.
+
+## Wortlaut
+
+* **§ 34 Abs 1a:** „In Bergsteigerschulen darf auch die entgeltliche Unterweisung in den für die selbständige Durchführung von
+  Schluchtentouren erforderlichen Fertigkeiten und Kenntnissen erfolgen. Diesfalls darf auch die Bezeichnung “Schluchtentourenschule”
+  alleine oder als Zusatz verwendet werden.“
+* **§ 34 Abs 1b:** „In Bergsteigerschulen darf auch die entgeltliche Unterweisung in den für die selbständige Durchführung von
+  Bergwanderungen erforderlichen Fertigkeiten und Kenntnissen erfolgen. Diesfalls darf die Bezeichnung „Bergwanderschule“ als Zusatz
+  verwendet werden.“
+* **§ 34 Abs 2:** „Die Errichtung einer Bergsteigerschule bedarf der Bewilligung der Landesregierung.“
+* **§ 36 Abs 1:** „Der Bewilligungsinhaber hat die Bergsteigerschule persönlich zu leiten.“
+* **§ 36 Abs 2:** „Eine Vertretung des Bewilligungsinhabers bei der Leitung darf nur dann erfolgen, wenn dieser vorübergehend erkrankt
+  oder aus ähnlichen triftigen Gründen vorübergehend an der Leitung verhindert ist und sein Vertreter die Voraussetzungen des § 35
+  erfüllt.“
+* **§ 36 Abs 3:** „Die Aufnahme, die dauernde oder vorübergehende Einstellung und die Wiederaufnahme der Führung einer
+  Bergsteigerschule sowie der Fall einer Vertretung nach Abs. 2 sind der Landesregierung unverzüglich anzuzeigen.“
+* **§ 37 Abs 1:** „Der Bewilligungsinhaber ist berechtigt, Berg- und Schiführer – im Falle des § 34 Abs. 1a Schluchtenführer oder im
+  Falle des § 34 Abs. 1b Bergwanderführer – als Lehrkräfte an der Bergsteigerschule zu verwenden.“
+
+Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Suche im RIS am 26. Dezember 2026: Justiz-Rechtssätze zu ‚Bergsteigerschule‘, Entscheidungstexte von VwGH und LVwG zu
+‚Bergsteigerschule‘ und ‚Bergführergesetz‘: kein Treffer. Kein Rechtssatz in diesem Modul.
+
+## Befunde
+
+* **„Bergwanderschule“ nur als Zusatz (`bergwanderschule_nie_allein`):** Anders als die „Schluchtentourenschule“ darf die Bezeichnung
+  Bergwanderschule nach Abs 1b nicht für sich allein verwendet werden.
+* **Wortlautfrage ohne eigenen Rechtssatz (nicht als Spannung geführt):** § 37 Abs 1 sagt nicht, ob bei Kursen für Schluchtentouren und
+  Bergwanderungen die Berg- und Schiführer weiterhin Lehrkräfte sein dürfen oder durch Schluchten- und Bergwanderführer ersetzt werden.
+  Das Modell sagt für sie `offen`.
+
+## Nicht modelliert
+
+* § 34 Abs 3 (Ansuchen und Belege), § 35 (persönliche Voraussetzungen) und § 40 (Rücknahme): `KtnBSFG.Befugnis`.
+* § 38 (Pflichten, Lehrprogramm, Haftpflichtversicherung) und § 39 (Überwachung, Mängelbehebung in gesetzter Frist): keine
+  Rechenregel.
+* Ob eine Einrichtung eine Bergsteigerschule im Sinn des § 34 Abs 1 ist.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 34, 36, 37 des Kärntner Berg- und Schiführergesetzes (Bergsteigerschulen) | `bergwanderschule_nie_allein`, `vertretung_nur_wenn`
+
+namespace AustrianLawLean.KtnBSFG.Schulen
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+
+/-- Beginn der verwendeten Fassung der §§ 34, 36 und 37. -/
+def geltungsbeginn : Datum := ⟨2010, 3, 9⟩
+
+/-- `some antwort` ab dem 9. März 2010, sonst `none`. -/
+def geltend {α : Type} (tag : Datum) (antwort : α) : Option α :=
+  if Datum.le geltungsbeginn tag then some antwort else none
+
+/-- Was an der Schule unterrichtet wird (§ 34 Abs 1 bis 1b). -/
+inductive Kurs where
+  /-- Bergtouren (Abs 1: Klettern, Eis, hochalpine Schitouren). -/
+  | bergtouren
+  /-- Schluchtentouren (Abs 1a). -/
+  | schlucht
+  /-- Bergwanderungen (Abs 1b). -/
+  | wandern
+  deriving DecidableEq
+
+/-- Die beiden Zusatzbezeichnungen der Abs 1a und 1b. -/
+inductive Bezeichnung where
+  /-- „Schluchtentourenschule“. -/
+  | schluchtentourenschule
+  /-- „Bergwanderschule“. -/
+  | bergwanderschule
+  deriving DecidableEq
+
+/-- § 34 Abs 1a und 1b: Darf die bewilligte Bergsteigerschule die Bezeichnung führen? `alleinstehend` heißt: nicht als Zusatz zur
+Bezeichnung als Bergsteigerschule. Beide setzen voraus, dass der jeweilige Kurs unterrichtet wird. Über andere Bezeichnungen sagt das
+Modell nichts. -/
+def bezeichnungErlaubt (tag : Datum) (b : Bezeichnung) (angebot : List Kurs) (alleinstehend : Bool) : Option Bool :=
+  geltend tag <| match b with
+    | .schluchtentourenschule => angebot.contains .schlucht
+    | .bergwanderschule => angebot.contains .wandern && !alleinstehend
+
+/-- Beide Bezeichnungen, allein und als Zusatz, mit und ohne Kurs. -/
+theorem bezeichnung_beispiele :
+    bezeichnungErlaubt ⟨2026, 6, 1⟩ .schluchtentourenschule [.schlucht] true = some true ∧
+    bezeichnungErlaubt ⟨2026, 6, 1⟩ .schluchtentourenschule [.bergtouren, .schlucht] false = some true ∧
+    bezeichnungErlaubt ⟨2026, 6, 1⟩ .schluchtentourenschule [.bergtouren] false = some false ∧
+    bezeichnungErlaubt ⟨2026, 6, 1⟩ .bergwanderschule [.wandern] false = some true ∧
+    bezeichnungErlaubt ⟨2026, 6, 1⟩ .bergwanderschule [.wandern] true = some false ∧
+    bezeichnungErlaubt ⟨2026, 6, 1⟩ .bergwanderschule [.bergtouren] false = some false ∧
+    bezeichnungErlaubt ⟨2010, 3, 8⟩ .bergwanderschule [.wandern] false = none := by decide
+
+/-- „Bergwanderschule“ ist allein nie erlaubt, was immer angeboten wird. -/
+theorem bergwanderschule_nie_allein (tag : Datum) (angebot : List Kurs) :
+    bezeichnungErlaubt tag .bergwanderschule angebot true ≠ some true := by
+  unfold bezeichnungErlaubt geltend
+  split <;> simp
+
+example : bezeichnungErlaubt ⟨2026, 6, 1⟩ .bergwanderschule [.wandern, .schlucht] true ≠ some true :=
+  bergwanderschule_nie_allein _ _
+
+/-- § 34 Abs 2: Die Errichtung braucht die Bewilligung der Landesregierung; ohne sie ist sie nicht zulässig. `true` heißt nur: an
+dieser Voraussetzung fehlt es nicht. -/
+def errichtungNichtAusgeschlossen (tag : Datum) (bewilligt : Bool) : Option Bool :=
+  geltend tag bewilligt
+
+/-- Mit und ohne Bewilligung. -/
+theorem errichtung_beispiele :
+    errichtungNichtAusgeschlossen ⟨2026, 6, 1⟩ true = some true ∧
+    errichtungNichtAusgeschlossen ⟨2026, 6, 1⟩ false = some false := by decide
+
+/-- § 36 Abs 2: die Umstände einer Vertretung bei der Leitung. -/
+structure Vertretungslage where
+  /-- Der Inhaber ist vorübergehend erkrankt. -/
+  voruebergehendErkrankt : Bool
+  /-- Ein ähnlicher triftiger Grund verhindert ihn vorübergehend (Wertung). -/
+  aehnlicherGrund : Wertung
+  /-- Der Vertreter erfüllt die Voraussetzungen des § 35. -/
+  vertreterErfuellt35 : Wertung
+
+/-- § 36 Abs 2 („darf nur dann erfolgen, wenn“): Ist die Vertretung nach dieser Bedingung **nicht ausgeschlossen**? `nein`: sie ist
+unzulässig; `ja`: die genannten Bedingungen sind erfüllt. -/
+def vertretung (tag : Datum) (l : Vertretungslage) : Option Wertung :=
+  geltend tag <| Wertung.und (Wertung.oder (Wertung.ofBool l.voruebergehendErkrankt) l.aehnlicherGrund) l.vertreterErfuellt35
+
+/-- Krankheit, anderer Grund, Vertreter ohne Voraussetzungen. -/
+theorem vertretung_beispiele :
+    vertretung ⟨2026, 6, 1⟩ ⟨true, .nein, .ja⟩ = some .ja ∧
+    vertretung ⟨2026, 6, 1⟩ ⟨false, .ja, .ja⟩ = some .ja ∧
+    vertretung ⟨2026, 6, 1⟩ ⟨false, .nein, .ja⟩ = some .nein ∧
+    vertretung ⟨2026, 6, 1⟩ ⟨true, .nein, .nein⟩ = some .nein ∧
+    vertretung ⟨2026, 6, 1⟩ ⟨false, .offen, .ja⟩ = some .offen := by decide
+
+/-- Ohne die Voraussetzungen des § 35 beim Vertreter ist die Vertretung unzulässig, aus welchem Grund der Inhaber auch fehlt. -/
+theorem vertretung_nur_wenn (tag : Datum) (h : Datum.le geltungsbeginn tag = true) (l : Vertretungslage)
+    (hn : l.vertreterErfuellt35 = .nein) : vertretung tag l = some .nein := by
+  simp only [vertretung, geltend, h, ite_true, hn]
+  generalize Wertung.oder (Wertung.ofBool l.voruebergehendErkrankt) l.aehnlicherGrund = w
+  cases w <;> rfl
+
+example : vertretung ⟨2026, 6, 1⟩ ⟨true, .ja, .nein⟩ = some .nein := vertretung_nur_wenn _ (by decide) _ rfl
+
+/-- § 36 Abs 3: die Vorgänge an der Schule. -/
+inductive Vorgang where
+  /-- Aufnahme der Führung. -/
+  | aufnahme
+  /-- Dauernde Einstellung. -/
+  | dauerndeEinstellung
+  /-- Vorübergehende Einstellung. -/
+  | voruebergehendeEinstellung
+  /-- Wiederaufnahme. -/
+  | wiederaufnahme
+  /-- Vertretung nach Abs 2. -/
+  | vertretungsfall
+  /-- Verlegung innerhalb der Schule, neue Lehrkraft u. a. (in Abs 3 nicht genannt). -/
+  | sonstiges
+
+/-- § 36 Abs 3: Ist der Vorgang der Landesregierung unverzüglich anzuzeigen? Bei Vorgängen, die Abs 3 nicht nennt, sagt dieser Absatz
+nichts (`none`). -/
+def anzeigepflichtig : Vorgang → Option Bool
+  | .aufnahme | .dauerndeEinstellung | .voruebergehendeEinstellung | .wiederaufnahme | .vertretungsfall => some true
+  | .sonstiges => none
+
+/-- Die fünf genannten Vorgänge und ein nicht genannter. -/
+theorem anzeige_beispiele :
+    anzeigepflichtig .aufnahme = some true ∧ anzeigepflichtig .dauerndeEinstellung = some true ∧
+    anzeigepflichtig .voruebergehendeEinstellung = some true ∧ anzeigepflichtig .wiederaufnahme = some true ∧
+    anzeigepflichtig .vertretungsfall = some true ∧ anzeigepflichtig .sonstiges = none := by decide
+
+/-- Eine Person, die als Lehrkraft oder Hilfslehrkraft eingesetzt werden soll. -/
+inductive Person where
+  /-- Berg- und Schiführer. -/
+  | bergfuehrer
+  /-- Schluchtenführer. -/
+  | schluchtenfuehrer
+  /-- Bergwanderführer. -/
+  | wanderfuehrer
+  /-- In Ausbildung zum Berg- und Schiführer. -/
+  | bergfuehrerAnwaerter
+  /-- In Ausbildung zum Schluchtenführer. -/
+  | schluchtenfuehrerAnwaerter
+  /-- In Ausbildung zum Bergwanderführer. -/
+  | wanderfuehrerAnwaerter
+  deriving DecidableEq
+
+/-- § 37 Abs 1: Darf die Person als Lehrkraft in diesem Kurs verwendet werden? `some .ja`: ausdrücklich genannt; `some .offen`: die
+Lesart entscheidet (Berg- und Schiführer in den Kursen der Abs 1a und 1b); `none`: § 37 Abs 1 nennt die Person für diesen Kurs
+nicht. -/
+def lehrkraft (tag : Datum) (k : Kurs) (p : Person) : Option Wertung :=
+  if Datum.le geltungsbeginn tag then
+    match k, p with
+    | .bergtouren, .bergfuehrer => some .ja
+    | .schlucht, .schluchtenfuehrer => some .ja
+    | .wandern, .wanderfuehrer => some .ja
+    | .schlucht, .bergfuehrer => some .offen
+    | .wandern, .bergfuehrer => some .offen
+    | _, _ => none
+  else none
+
+/-- § 37 Abs 2: Darf die Person die Lehrkräfte als Hilfslehrkraft unterstützen? Anwärter der allgemeinen Ausbildung in jedem Kurs, die
+der Schluchten- und Bergwanderführer im jeweiligen Kurs; sonst `none`. -/
+def hilfslehrkraft (tag : Datum) (k : Kurs) (p : Person) : Option Bool :=
+  if Datum.le geltungsbeginn tag then
+    match k, p with
+    | _, .bergfuehrerAnwaerter => some true
+    | .schlucht, .schluchtenfuehrerAnwaerter => some true
+    | .wandern, .wanderfuehrerAnwaerter => some true
+    | _, _ => none
+  else none
+
+/-- Lehrkräfte und Hilfslehrkräfte, je die drei Ausgänge. -/
+theorem lehrkraft_beispiele :
+    lehrkraft ⟨2026, 6, 1⟩ .wandern .wanderfuehrer = some .ja ∧
+    lehrkraft ⟨2026, 6, 1⟩ .schlucht .bergfuehrer = some .offen ∧
+    lehrkraft ⟨2026, 6, 1⟩ .bergtouren .wanderfuehrer = none ∧
+    lehrkraft ⟨2009, 6, 1⟩ .bergtouren .bergfuehrer = none ∧
+    hilfslehrkraft ⟨2026, 6, 1⟩ .wandern .wanderfuehrerAnwaerter = some true ∧
+    hilfslehrkraft ⟨2026, 6, 1⟩ .schlucht .bergfuehrerAnwaerter = some true ∧
+    hilfslehrkraft ⟨2026, 6, 1⟩ .bergtouren .wanderfuehrerAnwaerter = none := by decide
+
+end AustrianLawLean.KtnBSFG.Schulen
