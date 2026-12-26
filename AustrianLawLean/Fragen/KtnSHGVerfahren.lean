@@ -38,9 +38,10 @@ theorem frage_amtswegig :
     einleitung ⟨2026, 1, 1⟩ { musterAnlauf with zustimmungAmtswegig := true } = some true ∧
     einleitung ⟨2023, 4, 30⟩ { musterAnlauf with zustimmungAmtswegig := true } = some false := by decide
 
-/-- **Frage:** Sie haben in Kärnten den Antrag bei der falschen Gemeinde abgegeben. Ist er verloren?
+/-- **Frage:** Sie haben in Kärnten den Antrag bei der Gemeinde Ihres Aufenthalts abgegeben, obwohl sie nicht entscheiden darf. Ist
+    er verloren?
     **Antwort:** Nein. Die Gemeinde muss ihn unverzüglich an die zuständige Behörde weiterleiten (§ 27 Abs 2). -/
-theorem frage_falsche_gemeinde : einbringen (.gemeinde false) = .weiterleiten := by decide
+theorem frage_falsche_gemeinde : einbringen (.gemeinde true) false = .weiterleiten := by decide
 
 /-- **Frage:** Ihre Dauerleistung in Kärnten wird nur wegen der jährlichen Anpassung höher. Bekommen Sie von selbst einen Bescheid
     (Jänner 2026)?
@@ -61,19 +62,19 @@ theorem frage_haertefall :
     Bezirkshauptmannschaft des Hauptwohnsitzes (Jänner 2026)?
     **Antwort:** Ja (§ 35 Abs 4). Bei Gefahr in Verzug muss auch die Behörde im Bezirk 2 handeln. -/
 theorem frage_ktn_bezirk :
-    oertlich ⟨2026, 1, 1⟩ 1 2 = some 1 ∧ darfEingreifen ⟨2026, 1, 1⟩ true true = some true := by decide
+    oertlich ⟨2026, 1, 1⟩ 1 2 = some 1 ∧ mussEingreifen ⟨2026, 1, 1⟩ true true = some true := by decide
 
 /-- **Frage:** Zahlt Ihre Kärntner Gemeinde mehr, wenn sie finanzstärker ist als der Durchschnitt?
     **Antwort:** Ja, bei gleicher Volkszahl: Eine Gemeinde mit doppelter Finanzkraft zählt eineinhalbmal so viel wie eine
     durchschnittliche (§ 37 Abs 3). -/
-theorem frage_finanzkraft : gewicht ⟨2, 1000⟩ = 1500 ∧ gewicht ⟨1, 1000⟩ = 1000 := by decide +kernel
+theorem frage_finanzkraft (n : Nat) (hn : 0 < n) : gewicht ⟨1, n⟩ < gewicht ⟨2, n⟩ :=
+  gewicht_monoton 1 2 n (by decide) hn
 
-/-- **Frage:** Sie haben in Kärnten in einem gerichtlichen Vergleich auf Unterhalt verzichtet. Bindet das die Behörde (Jänner 2026)?
-    **Antwort:** Offen, solange Sie nicht glaubhaft machen, dass Sie nicht verzichtet haben, um Sozialhilfe zu bekommen oder zu
-    erhöhen. Gelingt das, bindet der Verzicht (§ 24 Abs 3). -/
+/-- **Frage:** Sie haben in Kärnten in einem gerichtlichen Vergleich auf Unterhalt verzichtet und machen nicht glaubhaft, dass
+    Sie damit keine Sozialhilfe bekommen oder erhöhen wollten. Bindet der Verzicht die Behörde (Jänner 2026)?
+    **Antwort:** Nein. Er bindet sie „nur“, wenn Sie das glaubhaft machen (§ 24 Abs 3). -/
 theorem frage_ktn_verzicht :
-    AustrianLawLean.KtnSHG.Ersatz.verzichtBindet ⟨2026, 1, 1⟩ true offen = some offen ∧
-    AustrianLawLean.KtnSHG.Ersatz.verzichtBindet ⟨2026, 1, 1⟩ true ja = some ja := by decide
+    AustrianLawLean.KtnSHG.Ersatz.verzichtBindet ⟨2026, 1, 1⟩ true nein = some nein := by decide
 
 /-- **Frage:** Müssen Sie in Kärnten für eine Bestätigung, die Sie für den Sozialhilfeantrag brauchen, Verwaltungsabgaben zahlen
     (Jänner 2026)?

@@ -344,7 +344,9 @@ theorem verzicht_faelle :
 
 /-- § 24 Abs 4 und 5: In welcher Höhe geht ein Anspruch gegen Dritte durch schriftliche Anzeige auf das Land über? Höchstens der
     Anspruch, höchstens die Aufwendungen, und nur insoweit, als bei rechtzeitiger Leistung des Dritten weniger Sozialhilfe
-    gewährt worden wäre (`ersparnisCent`). `none` für Personen ohne Leistungen nach § 12, ohne schriftliche Anzeige oder vor 2021. -/
+    gewährt worden wäre (`ersparnisCent`). `none` für Personen ohne Leistungen nach § 12, ohne schriftliche Anzeige oder vor 2021
+    (die Bestimmung sagt dann nichts über eine Höhe). Die Eingaben setzen voraus, dass Anspruch, Aufwand und Ersparnis denselben
+    Zeitraum und denselben Bedarf nach § 5 betreffen (§ 24 Abs 4); den Zeitraum prüft `vonAnzeigeErfasst`. -/
 def uebergangsBetrag (stichtag : Datum) (bezieht12 schriftlicheAnzeige : Bool) (anspruchCent aufwandCent ersparnisCent : Nat) :
     Option Nat :=
   match fassung stichtag with
@@ -378,7 +380,7 @@ inductive Weg where
 
 /-- § 25 Abs 4 und 5: Ersatzansprüche nach §§ 23 und 24. Besteht eine aufrechte Vereinbarung, gilt sie; fehlt sie und geht auch
     kein Anspruch nach § 24 Abs 4 über, ist der Verwaltungsweg. Geht ein Anspruch über, sagt Abs 5 mit „oder“ nicht eindeutig,
-    welcher Weg gilt: `none`. -/
+    welcher Weg gilt: `none`. Dass eine aufrechte Vereinbarung Vorrang hat, ist eine **Lesart** des mit „oder“ gereihten Satzes. -/
 def weg (stichtag : Datum) (vereinbarungAufrecht anspruchUebergegangen : Bool) : Option Weg :=
   match fassung stichtag with
   | none => none

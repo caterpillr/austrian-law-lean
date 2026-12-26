@@ -101,13 +101,16 @@ def haertefallHoechstens (kostenCent durchPauschaleCent : Nat) : Nat := kostenCe
 theorem hoechstens_grenze : haertefallHoechstens 50000 50000 = 0 ∧ haertefallHoechstens 50001 50000 = 1 := by decide
 
 /-- § 16 Abs 1 und 2: Welche Krankenversorgung? Wer Leistungen nach § 12 bezieht, für den zahlt das Land die Beiträge; andere
-    erhalten die Leistungen im Ausmaß der Bezieher einer Ausgleichszulage. -/
-def krankenversorgung (stichtag : Datum) (bezieht12 : Bool) : Option Leistung :=
-  (fassung stichtag).map (fun _ => if bezieht12 then .kvBeitrag16 else .krankheit16)
+    erhalten bei Krankheit, Schwangerschaft oder Entbindung die Leistungen im Ausmaß der Bezieher einer Ausgleichszulage (`none`:
+    weder das eine noch das andere). Die Bestimmung betrifft Hilfe Suchende; diese Voraussetzung ist angenommen. -/
+def krankenversorgung (stichtag : Datum) (bezieht12 krankOderSchwangerOderEntbindung : Bool) : Option Leistung :=
+  match fassung stichtag with
+  | none => none
+  | some _ => if bezieht12 then some .kvBeitrag16 else if krankOderSchwangerOderEntbindung then some .krankheit16 else none
 
 theorem krankenversorgung_faelle :
-    krankenversorgung ⟨2026, 1, 1⟩ true = some .kvBeitrag16 ∧ krankenversorgung ⟨2026, 1, 1⟩ false = some .krankheit16 ∧
-    krankenversorgung ⟨2020, 12, 31⟩ true = none := by decide
+    krankenversorgung ⟨2026, 1, 1⟩ true false = some .kvBeitrag16 ∧ krankenversorgung ⟨2026, 1, 1⟩ false true = some .krankheit16 ∧
+    krankenversorgung ⟨2026, 1, 1⟩ false false = none ∧ krankenversorgung ⟨2020, 12, 31⟩ true true = none := by decide
 
 /-- § 16 Abs 3: Darf das Land Beiträge für eine Selbstversicherung übernehmen? `besser` = den Zielen und den Grundsätzen der
     Zweckmäßigkeit, Sparsamkeit und Wirtschaftlichkeit wird besser entsprochen. -/

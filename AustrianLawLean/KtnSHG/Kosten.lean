@@ -28,8 +28,9 @@ Abgefragt am 26. 12. 2026 unter „SHG Krnt 2021“ beim LVwG Kärnten: KLVwG-11
 (Hauptwohnsitz geht vor, wenn er vom tatsächlichen Aufenthalt abweicht). Zu § 37 keine Treffer.
 
 ## Befunde
-* **Die Gemeinden tragen zusammen die Hälfte der um Kostenersätze verminderten Kosten (`ktn_anteile_summe`), aufgeteilt nach der
-  gewichteten Volkszahl.** Eine Gemeinde mit doppelter Finanzkraft zählt bei gleicher Volkszahl eineinhalbmal so viel wie eine
+* **Die nach der gewichteten Volkszahl aufgeteilten Anteile ergeben zusammen genau die Hälfte der verteilten Kosten
+  (`ktn_anteile_summe`).** Der Satz nimmt die Kosten nach Abzug der Kostenersätze (Abs 6) und ohne die nach Abs 5 direkt
+  zugerechneten Kosten als Eingabe. Eine Gemeinde mit doppelter Finanzkraft zählt bei gleicher Volkszahl eineinhalbmal so viel wie eine
   durchschnittliche (`gewicht_beispiele`).
 * **Bei Nichtübereinstimmung von Hauptwohnsitz und Aufenthalt sagt erst die Fassung seit 1. Mai 2023, wer zuständig ist
   (`oertlich_fassung`).**
@@ -94,12 +95,12 @@ theorem oertlich_fassung :
 
 /-- § 35 Abs 4 Satz 2: Bei Gefahr in Verzug hat jede Bezirksverwaltungsbehörde die unaufschiebbaren Maßnahmen in ihrem
     Amtsbereich zu treffen (und die zuständige zu verständigen). -/
-def darfEingreifen (stichtag : Datum) (gefahrInVerzug imAmtsbereich : Bool) : Option Bool :=
+def mussEingreifen (stichtag : Datum) (gefahrInVerzug imAmtsbereich : Bool) : Option Bool :=
   (fassung stichtag).map (fun _ => gefahrInVerzug && imAmtsbereich)
 
 theorem eingreifen_grenzen :
-    darfEingreifen ⟨2026, 1, 1⟩ true true = some true ∧ darfEingreifen ⟨2026, 1, 1⟩ false true = some false ∧
-    darfEingreifen ⟨2026, 1, 1⟩ true false = some false := by decide
+    mussEingreifen ⟨2026, 1, 1⟩ true true = some true ∧ mussEingreifen ⟨2026, 1, 1⟩ false true = some false ∧
+    mussEingreifen ⟨2026, 1, 1⟩ true false = some false := by decide
 
 /-- Eine Gemeinde: Finanzkraft je Einwohner im Verhältnis zum Landesdurchschnitt (`faktor`) und Volkszahl. -/
 structure Gemeinde where
@@ -108,6 +109,13 @@ structure Gemeinde where
 
 /-- § 37 Abs 3: Mittelwert zwischen eins und dem Finanzkraftfaktor, mal Volkszahl. -/
 def gewicht (g : Gemeinde) : Rat := (1 + g.faktor) / 2 * (g.volkszahl : Rat)
+
+/-- Bei gleicher, positiver Volkszahl zählt die finanzstärkere Gemeinde mehr. -/
+theorem gewicht_monoton (a b : Rat) (n : Nat) (h : a < b) (hn : 0 < n) : gewicht ⟨a, n⟩ < gewicht ⟨b, n⟩ := by
+  unfold gewicht
+  have hn' : (0 : Rat) < (n : Rat) := by exact_mod_cast hn
+  refine Rat.mul_lt_mul_of_pos_right ?_ hn'
+  grind
 
 theorem gewicht_beispiele :
     gewicht ⟨1, 1000⟩ = 1000 ∧ gewicht ⟨2, 1000⟩ = 1500 ∧ gewicht ⟨0, 1000⟩ = 500 ∧ gewicht ⟨1 / 2, 2000⟩ = 1500 := by decide +kernel
@@ -188,14 +196,16 @@ theorem abrechnung_frist :
     endabrechnungRechtzeitig 2028 ⟨2029, 7, 3⟩ = some nein ∧ endabrechnungRechtzeitig 2020 ⟨2021, 1, 1⟩ = none := by decide +kernel
 
 /-- § 38: Keine Landes- und Gemeindeverwaltungsabgaben in den Angelegenheiten des Gesetzes; Zeugnisse, Bestätigungen und
-    Beglaubigungen nur, soweit sie in einem Verfahren auf Leistungen verwendet werden sollen. Ob Bundesabgaben (Gebühren) anfallen,
-    sagt § 38 nicht (`none`). -/
+    Beglaubigungen nur, soweit sie in einem Verfahren auf Leistungen verwendet werden sollen. Ob Bundesabgaben (Gebühren) anfallen
+    und ob außerhalb dieser Fälle Abgaben zu entrichten sind, sagt § 38 nicht (`none`). -/
 def abgabenfrei (stichtag : Datum) (landOderGemeindeabgabe angelegenheitDesGesetzes zeugnisFuerLeistung : Bool) : Option Bool :=
   if !landOderGemeindeabgabe then none
-  else (fassung stichtag).map (fun _ => angelegenheitDesGesetzes || zeugnisFuerLeistung)
+  else match fassung stichtag with
+    | none => none
+    | some _ => if angelegenheitDesGesetzes || zeugnisFuerLeistung then some true else none
 
 theorem abgaben_grenzen :
     abgabenfrei ⟨2026, 1, 1⟩ true true false = some true ∧ abgabenfrei ⟨2026, 1, 1⟩ true false true = some true ∧
-    abgabenfrei ⟨2026, 1, 1⟩ true false false = some false ∧ abgabenfrei ⟨2026, 1, 1⟩ false true true = none := by decide
+    abgabenfrei ⟨2026, 1, 1⟩ true false false = none ∧ abgabenfrei ⟨2026, 1, 1⟩ false true true = none := by decide
 
 end AustrianLawLean.KtnSHG.Kosten
