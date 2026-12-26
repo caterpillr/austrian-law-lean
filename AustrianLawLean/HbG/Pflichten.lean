@@ -119,18 +119,15 @@ in Kraft (§ 31 Abs 1). Die hier zitierten Paragraphen haben im RIS nur eine Fas
 
 ## Nicht modelliert
 
-* § 3 (Anzeige von Gebrechen, Hausordnung: Pflichten; Folgen allenfalls nach § 20 Z 4).
-* § 4 Abs 1 Z 1 lit e (Gehsteige), Abs 1 Z 2 (Beleuchtung, Wasserleitung, Haustor, Dienstgänge), Abs 4 (Anwesenheit) und
-  Abs 5 (Arbeitsausmaß).
-* § 13 Abs 2 (Instandhaltung), Abs 5 (Verzicht, nur als Eingabe) und Abs 6 (Entgelt statt Dienstwohnung).
-
+* § 3 und § 4 Abs 1 Z 1 lit e, Z 2, Abs 3 bis 5 und § 5 (Anzeige, Gehsteig, Haustor, Zusatzdienste, Arbeitsausmaß, Schlüssel):
+  `HbG.Dienste`; die Folgen einer Verletzung des § 3 allenfalls nach § 20 Z 4.
+* § 13 Abs 2, 5 und 6 (Instandhaltung, Verzicht, Entgelt statt Dienstwohnung), § 7 Abs 3 bis 6, §§ 8, 10 bis 12 und § 29:
+  `HbG.Verguetung`.
 * Welche Räume „zugänglich“ sind und was die Pflichten des Hauseigentümers zur Gehsteigreinigung verlangen: Eingaben. Ob die
   Verschmutzung aus der regelmäßigen und üblichen Benützung stammt, ist eine Wertung (`reinigungstakt`).
 * Die Beseitigung außergewöhnlicher Verschmutzung (§ 4 Abs 3, RS0062947) nach Vereinbarung und Entgelt; `fensterputzenJaehrlich`
   betrifft nur das regelmäßige Putzen.
-* § 5 (Schlüssel), § 10 (Sperrgeld), § 7 Abs 3 bis 7, §§ 8, 9, 11, 12 (Entgelt),
-  § 29 (günstigere Ansprüche).
-* Die Verweisung von § 14a auf das EFZG; das Verhältnis zu anderen Gesetzen.
+* § 9 ist im RIS nicht mehr geführt. Die Verweisung von § 14a auf das EFZG; das Verhältnis zu anderen Gesetzen.
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -1,0 +1,482 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
+
+/-!
+# Hausbesorgergesetz: Entgeltanteile, Materialkostenersatz, Sperrgeld, Tarif, Dienstwohnung (§§ 7, 8, 10 bis 13, 29, 31 HbG)
+
+Fassung: RIS, geltende Fassung am 26. Dezember 2026, CC BY 4.0. Hausbesorgergesetz – HbG, BGBl. Nr. 16/1970 (Gesetzesnummer
+`10008251`): § 7 (`NOR40124800`), § 8 (`NOR40124801`), § 10 (`NOR40124802`), § 11 (`NOR40124803`), § 12 (`NOR40124804`), alle in
+Kraft seit 1. 7. 2011 (BGBl. I Nr. 111/2010), § 13 (`NOR12096149`), § 29 (`NOR12096167`), § 31 (`NOR40124809`). Frühere Fassungen
+bis 30. Juni 2011: § 7 (`NOR12096143`), § 8 (`NOR12096144`), § 10 (`NOR12096146`), § 11 (`NOR12096147`), § 12 (`NOR12096148`),
+gelesen als Fassung vom 1. Juni 2010.
+
+Zitate:
+* **§ 7 Abs 3 HbG:** „Dem Hausbesorger ist eine Abrechnung, aus der die Berechnung und Höhe des monatlichen Bruttoentgeltes sowie
+  die Abzüge zu ersehen sind, insbesondere dann auszuhändigen, wenn sich die Höhe des Brutto- oder Nettoentgelts ändert.“
+* **§ 7 Abs 5 und 6 HbG:** „In diesem Mindestlohntarif ist festzusetzen, welche Beträge (Entgeltanteile) zu bezahlen sind: a) für
+  Wohnungen und b) für andere Räumlichkeiten c) für das Reinigen der Gehsteige und deren Bestreuung bei Glatteis nach § 4 Abs. 1
+  Z 1 lit. e.“ „Die Entgeltanteile für Wohnungen und für andere Räumlichkeiten sind nach deren Nutzflächenausmaß, der
+  Entgeltanteil für das Reinigen der Gehsteige und deren Bestreuung bei Glatteis pro m 2 der zu reinigenden Flächen, in monatlich
+  gleicher Höhe festzusetzen.“
+* **§ 8 HbG:** „Als Ersatz für die Kosten der Beschaffung der zu den Reinigungsarbeiten gemäß § 4 Abs. 1 Z 1 lit. a bis d
+  erforderlichen Materialien hat das Bundeseinigungsamt auf Antrag einer kollektivvertragsfähigen Körperschaft der Arbeitnehmer
+  durch Mindestlohntarif eine angemessene Vergütung (Materialkostenersatz) in Form eines monatlichen Zuschlages zu dem Entgelt
+  gemäß § 7 Abs. 5 lit. a und b festzusetzen, den der Hauseigentümer an den Hausbesorger monatlich im nachhinein zu leisten hat.
+  Dieser Zuschlag ist kein Bestandteil des Entgeltes.“
+* **§ 10 Abs 1 HbG:** „Wer in der vorgeschriebenen Sperrzeit die Dienste des Hausbesorgers oder des bestellten Vertreters zum
+  Öffnen des Tores in Anspruch nimmt, hat hiefür an den Hausbesorger bzw. dessen Vertreter ein Sperrgeld zu entrichten.“
+* **§ 11 HbG:** „Vor Erlassung von Mindestlohntarifen gemäß den §§ 7 Abs. 4, 8 und 10 sind die Interessenvertretungen der
+  Hausbesorger, die Organisationen der Hauseigentümer und der auf Grund eines Vertrages mit diesen zur ständigen Nutzung von
+  Teilen des Hauses berechtigten Personen (Mieter u. dgl.), sofern diesen Organisationen vermöge der Zahl ihrer Mitglieder und des
+  Umfanges ihrer Tätigkeit eine maßgebende Bedeutung zukommt, zu hören.“
+* **§ 12 Abs 2 HbG:** „In Ermangelung einer Vereinbarung oder Festsetzung durch Mindestlohntarif ist für das Ausmaß der
+  Entlohnung der Ortsgebrauch maßgebend. Dies gilt auch für das Entgelt nach § 7, den Materialkostenersatz nach § 8 sowie das
+  Sperrgeld nach § 10.“
+* **§ 13 Abs 2 HbG:** „Die durch die normale Abnützung notwendige Instandhaltung der Dienstwohnung obliegt dem Hauseigentümer.“
+* **§ 13 Abs 5 und 6 HbG:** „Steht dem Hausbesorger im Zeitpunkt der Begründung des Dienstverhältnisses eine der ihm sonst
+  zustehenden Dienstwohnung (Abs. 1 und § 30) entsprechende Wohnung zur Verfügung, so kann er auf den Anspruch auf Dienstwohnung
+  schriftlich verzichten.“ „Hat der Hausbesorger auf den Anspruch auf Dienstwohnung gemäß Abs. 5 verzichtet, so gebührt ihm an
+  Stelle dieses Sachbezuges ein monatliches Entgelt in der Höhe der für die Zwecke der Sozialversicherung festgesetzten
+  Bewertungssätze.“
+* **§ 29 HbG:** „Durch das Inkrafttreten dieses Bundesgesetzes werden bestehende, für den Hausbesorger günstigere
+  Entgeltansprüche nicht berührt.“
+* **§ 31 Abs 6 bis 8 HbG:** „§ 7 Abs. 4 und 5, § 8, § 10 Abs. 2, § 11 und § 12 Abs. 2, in der Fassung des Budgetbegleitgesetzes
+  2011, BGBl. I Nr. 111/2010, treten mit 1. Juli 2011 in Kraft.“ „Sie dürfen jedoch frühestens mit dem 1. Jänner 2012 in Kraft
+  treten.“ „Die bestehenden aufgrund des § 7 Abs. 4 bis 7 sowie der §§ 8 und 10 Abs. 2 erlassenen Verordnungen der
+  Landeshauptleute treten mit Inkrafttreten jener Änderungen der bestehenden Mindestlohntarife des Bundeseinigungsamtes außer
+  Kraft, mit denen die Regelung des Entgelts nach § 7, des Materialkostenersatzes nach § 8 sowie des Sperrgelds nach § 10
+  erfolgen.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abgefragt am 26. Dezember 2026 im RIS (Justiz): Norm „HbG §7“ (16 Rechtssätze), „HbG §8“ und „HbG §10“ (keine Treffer), „HbG §11“
+(einer), „HbG §12“ (10), „HbG §13“ (8), „HbG §29“ (einer).
+
+* **OGH RS0063029** (5 Ob 18/81; ECLI:AT:OGH0002:1981:RS0063029): Beim Nutzflächenausmaß nach § 7 Abs 5 und 6 »hat die
+  Hausbesorgerwohnung außer Betracht zu bleiben.«
+* **OGH RS0063018** (4 Ob 62/84; ECLI:AT:OGH0002:1984:RS0063018): Eine schlüssige Vereinbarung, die Balkonflächen in die
+  Nutzflächen einzubeziehen, bleibt wirksam. Die Flächen sind daher Eingaben.
+* **OGH RS0063007** (9 ObA 58/87, 9 ObA 4/07i; ECLI:AT:OGH0002:1987:RS0063007): Das Entgelt nach § 7 Abs 1 ist »bis zu einem
+  gewissen Grad objektiviert und vom tatsächlichen Ausmaß der Arbeitsleistung unabhängig«; deshalb liest `entgeltanteile` keine
+  Arbeitszeit.
+* **OGH RS0105947** (9 ObA 2228/96d; ECLI:AT:OGH0002:1996:RS0105947): Der Hausbesorger hat Anspruch auf Abrechnung bzw auf die
+  Berechnungsgrundlagen (Klage nach Art XLII EGZPO).
+* **OGH RS0063266** (4 Ob 12/71; ECLI:AT:OGH0002:1971:RS0063266): Nach § 29 unberührt bleiben nur selbst getroffene
+  Entgeltvereinbarungen; die Leistung eines durch Verordnung oder Mindestlohntarif festgelegten Entgelts belegt keine.
+* **OGH RS0063068** (4 Ob 20/82 und weitere; ECLI:AT:OGH0002:1983:RS0063068): Ohne schriftliche Verzichtserklärung gelten die
+  Kündigungsschutzbestimmungen der §§ 18 Abs 6 und 22 Abs 1, auch wenn die Wohnbedürfnisse anderweitig gedeckt sein mögen.
+* **OGH RS0063059** (4 Ob 129/58 und weitere; ECLI:AT:OGH0002:1959:RS0063059): Der Anspruch auf die Dienstwohnung erlischt nicht
+  mit der ersten Zuweisung, er bleibt ein dauernder. Ergangen zur Rechtslage vor diesem Gesetz (**nicht** modelliert).
+
+## Geltungsbeginn
+
+Nur Dienstverhältnisse, die vor dem 1. Juli 2000 abgeschlossen wurden (§ 31 Abs 5, `HbG.Geltung`); das Gesetz gilt seit 1. Juli
+1970 (§ 31 Abs 1). Die §§ 7, 8, 10, 11 und 12 sind am 1. Juli 2011 geändert worden: Davor setzte der Landeshauptmann durch
+Verordnung fest (`festsetzung`). Die Verordnungen bleiben, bis eine Änderung des Mindestlohntarifs sie ablöst, frühestens ab
+1. Jänner 2012 (§ 31 Abs 7 und 8); `festsetzung`, `massstab` und `sperrgeld` führen einen Stichtag. § 13 wurde 1971 geändert
+(BGBl. Nr. 314/1971), der Wortlaut davor liegt nicht vor; `verzicht` gibt für Dienstverhältnisse, die vor dem 1. Jänner 1972
+begründet wurden, `offen`.
+
+## Befunde
+
+* **Alte Verordnungen wirken noch nach dem 30. Juni 2011** (`festsetzung_uebergang`): Ohne wirksam gewordene Änderung des
+  Mindestlohntarifs gilt weiter die Verordnung des Landeshauptmanns.
+* **Materialkostenersatz ist kein Entgelt** (`material_kein_entgelt`): Er erhöht die monatliche Auszahlung, aber nicht die
+  Entgeltsumme, an die etwa Urlaubszuschuss und Weihnachtsremuneration anknüpfen.
+* **Ohne schriftlichen Verzicht bleibt die Dienstwohnung** (`kein_verzicht_ohne_schrift`): Wohnt der Hausbesorger anderswo, ändert
+  das nichts, solange er nicht schriftlich verzichtet hat.
+* **Bei Tarif und Vereinbarung sagt § 12 nicht, was vorgeht** (`massstab_beides`): Das Modell gibt dafür einen eigenen Ausgang.
+
+## Nicht modelliert
+
+* Die Beträge der Mindestlohntarife und Verordnungen (§ 7 Abs 4, § 8, § 10 Abs 2) und die Bewertungssätze der Sozialversicherung
+  (§ 13 Abs 6): Eingaben. Ob ein Tarif wirksam geworden ist: Eingabe.
+* Das Verhältnis von Vereinbarung und Mindestlohntarif (§ 12, ArbVG; die §§ 7, 8 und 10 sind nach § 28 zwingend).
+* § 11 in der Fassung bis 30. Juni 2011 (Vorschläge der gesetzlichen Interessenvertretung an den Landeshauptmann) und die Folge
+  einer unterlassenen Anhörung.
+* Die Rundung der Entgeltanteile (das Gesetz nennt keine): `entgeltanteile` rechnet exakt in Zehntausendstel Cent.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 7 Abs 3, 5 und 6, 8, 10 bis 12, 13 Abs 2, 5 und 6, 29, 31 Abs 6 bis 8 HbG | `festsetzung_uebergang`, `massstab_beides`, `material_kein_entgelt`, `kein_verzicht_ohne_schrift`, `entgelt29_nie_weniger`
+
+namespace AustrianLawLean.HbG.Verguetung
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-! ## Wer setzt fest? (§§ 7 Abs 4, 8, 10 Abs 2, § 31 Abs 6 bis 8) -/
+
+/-- Quelle der Festsetzung. -/
+inductive Festsetzung where
+  | verordnungLandeshauptmann
+  | mindestlohntarif
+  deriving DecidableEq, Repr
+
+/-- § 31 Abs 6 bis 8: Welche Festsetzung gilt am `stichtag` für einen Gegenstand (Entgelt nach § 7, Materialkostenersatz oder
+    Sperrgeld)? `tarifWirksamAb`: Tag, an dem die Änderung des Mindestlohntarifs in Kraft tritt, die diesen Gegenstand regelt
+    (`none`: noch keine). Vor dem 1. Juli 1970 `none`; ein Tarif, der vor dem 1. Jänner 2012 in Kraft treten soll, ist nach Abs 7
+    unzulässig, die Eingabe dann `none`. -/
+def festsetzung (stichtag : Datum) (tarifWirksamAb : Option Datum) : Option Festsetzung :=
+  if Datum.lt stichtag ⟨1970, 7, 1⟩ then none
+  else match tarifWirksamAb with
+    | none => some .verordnungLandeshauptmann
+    | some t =>
+      if Datum.lt t ⟨2012, 1, 1⟩ then none
+      else if Datum.le t stichtag then some .mindestlohntarif
+      else some .verordnungLandeshauptmann
+
+set_option maxRecDepth 20000 in
+/-- **Satz (Übergang, Grenzen):** Am 31. Dezember 2011 und am 1. Jänner 2013 ohne Tarif die Verordnung; ab dem Tag, an dem der Tarif
+    in Kraft tritt, der Tarif; vor seinem Inkrafttreten noch die Verordnung; ein Tarif mit Beginn am 31. Dezember 2011 ist
+    ausgeschlossen. -/
+theorem festsetzung_uebergang :
+    festsetzung ⟨2011, 12, 31⟩ none = some .verordnungLandeshauptmann ∧
+    festsetzung ⟨2013, 1, 1⟩ none = some .verordnungLandeshauptmann ∧
+    festsetzung ⟨2012, 1, 1⟩ (some ⟨2012, 1, 1⟩) = some .mindestlohntarif ∧
+    festsetzung ⟨2011, 12, 31⟩ (some ⟨2012, 1, 1⟩) = some .verordnungLandeshauptmann ∧
+    festsetzung ⟨2013, 1, 1⟩ (some ⟨2011, 12, 31⟩) = none ∧
+    festsetzung ⟨1970, 6, 30⟩ none = none := by decide
+
+/-! ## Welcher Maßstab gilt? (§ 12) -/
+
+/-- Wofür das Ausmaß gesucht wird. -/
+inductive Gegenstand where
+  /-- Andere Dienstleistungen nach § 4 Abs 3. -/
+  | zusatzdienst
+  | entgelt7
+  | materialkostenersatz8
+  | sperrgeld10
+  deriving DecidableEq, Repr
+
+/-- Maßstab. -/
+inductive Massstab where
+  | vereinbarung
+  | mindestlohntarif
+  /-- Vereinbarung und Tarif liegen beide vor; § 12 sagt nicht, was vorgeht. -/
+  | vereinbarungUndTarif
+  /-- Verordnung des Landeshauptmanns, die nach § 31 Abs 8 noch gilt. -/
+  | verordnungLandeshauptmann
+  | ortsgebrauch
+  deriving DecidableEq, Repr
+
+/-- § 12 Abs 1 und 2 (mit § 31 Abs 8): Maßstab für das Ausmaß der Entlohnung. `verordnungGilt`: Eine noch nicht abgelöste
+    Verordnung des Landeshauptmanns regelt den Gegenstand. Für das Entgelt, den Materialkostenersatz und das Sperrgeld gilt § 12
+    Abs 2 Satz 2 erst seit 1. Juli 2011 (davor `none`); für Zusatzdienste seit 1. Juli 1970. -/
+def massstab (stichtag : Datum) (g : Gegenstand) (vereinbarung tarif verordnungGilt : Bool) : Option Massstab :=
+  if Datum.lt stichtag ⟨1970, 7, 1⟩ then none
+  else if g != .zusatzdienst && Datum.lt stichtag ⟨2011, 7, 1⟩ then none
+  else some <|
+    if vereinbarung && tarif then .vereinbarungUndTarif
+    else if vereinbarung then .vereinbarung
+    else if tarif then .mindestlohntarif
+    else if verordnungGilt && g != .zusatzdienst then .verordnungLandeshauptmann
+    else .ortsgebrauch
+
+set_option maxRecDepth 20000 in
+/-- **Satz (beides):** Liegen Vereinbarung und Tarif vor, entscheidet § 12 nicht. -/
+theorem massstab_beides :
+    massstab ⟨2026, 12, 26⟩ .zusatzdienst true true false = some .vereinbarungUndTarif ∧
+    massstab ⟨2026, 12, 26⟩ .entgelt7 true true true = some .vereinbarungUndTarif := by decide
+
+set_option maxRecDepth 20000 in
+/-- **Beispiele (§ 12):** Ohne alles gilt der Ortsgebrauch; eine noch geltende Verordnung geht ihm beim Entgelt vor, für
+    Zusatzdienste nicht; vor dem 1. Juli 2011 ordnet § 12 für das Entgelt nichts an, für Zusatzdienste schon. -/
+theorem massstab_beispiele :
+    massstab ⟨2026, 12, 26⟩ .zusatzdienst false false false = some .ortsgebrauch ∧
+    massstab ⟨2026, 12, 26⟩ .sperrgeld10 false false true = some .verordnungLandeshauptmann ∧
+    massstab ⟨2026, 12, 26⟩ .zusatzdienst false false true = some .ortsgebrauch ∧
+    massstab ⟨2011, 6, 30⟩ .entgelt7 false false false = none ∧
+    massstab ⟨2011, 7, 1⟩ .entgelt7 false false false = some .ortsgebrauch ∧
+    massstab ⟨2011, 6, 30⟩ .zusatzdienst false false false = some .ortsgebrauch ∧
+    massstab ⟨2026, 12, 26⟩ .materialkostenersatz8 true false false = some .vereinbarung := by decide
+
+/-! ## Entgeltanteile (§ 7 Abs 5 und 6) -/
+
+/-- Flächen eines Hauses in Hundertstel m². Die Hausbesorgerwohnung zählt nicht (RS0063029). -/
+structure Flaechen where
+  wohnungen : Nat
+  andereRaeume : Nat
+  gehsteig : Nat
+  /-- Fläche der Hausbesorgerwohnung, soweit in `wohnungen` enthalten. -/
+  hausbesorgerWohnung : Nat
+
+/-- Tarifsätze je m² und Monat in Hundertstel Cent. -/
+structure Saetze where
+  wohnungen : Nat
+  andereRaeume : Nat
+  gehsteig : Nat
+
+/-- § 7 Abs 5 und 6: Monatliches Entgelt aus den Entgeltanteilen, exakt in Zehntausendstel Cent (Fläche in Hundertstel m² mal Satz
+    in Hundertstel Cent). `none` bei unmöglicher Eingabe: die Hausbesorgerwohnung größer als die Wohnfläche, in der sie enthalten
+    sein soll. -/
+def entgeltanteile (f : Flaechen) (s : Saetze) : Option Nat :=
+  if f.wohnungen < f.hausbesorgerWohnung then none
+  else some ((f.wohnungen - f.hausbesorgerWohnung) * s.wohnungen + f.andereRaeume * s.andereRaeume + f.gehsteig * s.gehsteig)
+
+/-- **Satz (Hausbesorgerwohnung außer Betracht, RS0063029):** Wird zur Wohnfläche die Wohnung des Hausbesorgers hinzugefügt und
+    zugleich als solche ausgewiesen, ändert sich das Entgelt nicht. -/
+theorem hausbesorgerwohnung_zaehlt_nicht (f : Flaechen) (s : Saetze) (h : Nat) :
+    entgeltanteile { f with wohnungen := f.wohnungen + h, hausbesorgerWohnung := f.hausbesorgerWohnung + h } s
+      = entgeltanteile f s := by
+  unfold entgeltanteile
+  simp only [Nat.add_lt_add_iff_right]
+  have : f.wohnungen + h - (f.hausbesorgerWohnung + h) = f.wohnungen - f.hausbesorgerWohnung := by omega
+  rw [this]
+
+/-- **Satz (Monotonie in der Fläche):** Mehr Fläche anderer Räume bringt nie weniger Entgelt. -/
+theorem entgeltanteile_mono (f : Flaechen) (s : Saetze) (a x y : Nat) (h : f.andereRaeume ≤ a)
+    (hx : entgeltanteile f s = some x) (hy : entgeltanteile { f with andereRaeume := a } s = some y) : x ≤ y := by
+  unfold entgeltanteile at hx hy
+  simp only at hy
+  split at hx
+  · cases hx
+  · rename_i hw
+    rw [ite_eq_right hw] at hy
+    have := Nat.mul_le_mul_right s.andereRaeume h
+    injection hx with hx
+    injection hy with hy
+    omega
+
+/-- **Beispiel:** 500 m² Wohnungen (davon 60 m² Hausbesorgerwohnung) zu 45 Cent je m², 100 m² andere Räume zu 30 Cent und 40 m²
+    Gehsteig zu 80 Cent: 440 × 45 + 100 × 30 + 40 × 80 Cent = 260 Euro. Eine Hausbesorgerwohnung, die größer ist als die
+    Wohnfläche, ist keine zulässige Eingabe. -/
+theorem entgeltanteile_beispiel :
+    entgeltanteile ⟨50000, 10000, 4000, 6000⟩ ⟨4500, 3000, 8000⟩ = some 260000000 ∧
+    entgeltanteile ⟨5000, 0, 0, 6000⟩ ⟨4500, 3000, 8000⟩ = none := by decide
+
+example : entgeltanteile ⟨56000, 10000, 4000, 12000⟩ ⟨4500, 3000, 8000⟩ = entgeltanteile ⟨50000, 10000, 4000, 6000⟩ ⟨4500, 3000, 8000⟩ :=
+  hausbesorgerwohnung_zaehlt_nicht ⟨50000, 10000, 4000, 6000⟩ ⟨4500, 3000, 8000⟩ 6000
+
+example : (260000000 : Nat) ≤ 290000000 :=
+  entgeltanteile_mono ⟨50000, 10000, 4000, 6000⟩ ⟨4500, 3000, 8000⟩ 20000 260000000 290000000 (by decide) (by decide) (by decide)
+
+/-! ## Materialkostenersatz (§ 8) -/
+
+/-- Bestandteile der monatlichen Zahlung des Hauseigentümers. -/
+inductive Posten where
+  /-- Entgeltanteile für Wohnungen, andere Räume oder Gehsteige (§ 7 Abs 5 lit a bis c). -/
+  | entgeltanteil
+  /-- Zuschlag zum Entgelt nach § 7 Abs 5 lit a und b (§ 8). -/
+  | materialkostenersatz
+  deriving DecidableEq, Repr
+
+/-- § 8 letzter Satz: Ist der Posten Bestandteil des Entgelts? -/
+def istEntgelt : Posten → Bool
+  | .entgeltanteil => true
+  | .materialkostenersatz => false
+
+/-- Summe aller Posten, in Cent. -/
+def auszahlung (l : List (Posten × Nat)) : Nat := (l.map (·.2)).sum
+
+/-- Summe der Posten, die Entgelt sind (etwa Grundlage für Urlaubszuschuss und Weihnachtsremuneration nach § 7 Abs 2). -/
+def entgeltSumme (l : List (Posten × Nat)) : Nat := ((l.filter (fun p => istEntgelt p.1)).map (·.2)).sum
+
+/-- **Satz (Zuschlag ist kein Entgelt):** Ein Materialkostenersatz erhöht die Auszahlung um seinen Betrag, die Entgeltsumme
+    nicht. -/
+theorem material_kein_entgelt (l : List (Posten × Nat)) (m : Nat) :
+    entgeltSumme ((.materialkostenersatz, m) :: l) = entgeltSumme l ∧
+    auszahlung ((.materialkostenersatz, m) :: l) = auszahlung l + m := by
+  unfold entgeltSumme auszahlung
+  constructor
+  · simp [istEntgelt]
+  · simp [Nat.add_comm]
+
+example : entgeltSumme [(.materialkostenersatz, 1200), (.entgeltanteil, 30000)] = 30000 :=
+  (material_kein_entgelt [(.entgeltanteil, 30000)] 1200).1.trans (by decide)
+
+/-- Die Reinigungsarbeiten des § 4 Abs 1 Z 1. -/
+inductive LitZ1 where
+  | a | b | c | d | e
+  deriving DecidableEq, Repr
+
+/-- § 8: Gehören die Materialkosten dieser Arbeit zum Ersatz? Nur lit a bis d, also nicht die Gehsteige (lit e). -/
+def materialkostenErfasst : LitZ1 → Bool
+  | .e => false
+  | _ => true
+
+/-- **Beispiele (§ 8):** Stiegen ja, Gehsteig nein. -/
+theorem material_beispiele :
+    materialkostenErfasst .a = true ∧ materialkostenErfasst .d = true ∧ materialkostenErfasst .e = false := by decide
+
+/-! ## Abrechnung (§ 7 Abs 3) -/
+
+/-- § 7 Abs 3: Ist eine Abrechnung auszuhändigen? Jedenfalls, wenn sich Brutto- oder Nettoentgelt ändern; sonst sagt
+    „insbesondere“ nichts Abschließendes (`offen`; siehe RS0105947). -/
+def abrechnungAushaendigen (entgeltGeaendert : Bool) : Wertung :=
+  if entgeltGeaendert then .ja else .offen
+
+/-- **Beispiele (§ 7 Abs 3):** Bei Änderung ja, sonst offen. -/
+theorem abrechnung_beispiele : abrechnungAushaendigen true = .ja ∧ abrechnungAushaendigen false = .offen := by decide
+
+/-! ## Sperrgeld (§ 10) -/
+
+/-- Ergebnis zum Sperrgeld nach § 10. -/
+inductive Sperrgeld where
+  /-- Geschuldet, in dieser Höhe (Cent), an den Hausbesorger oder den Vertreter, der öffnet. -/
+  | geschuldet (cent : Nat)
+  /-- § 10 begründet in diesem Fall keine Pflicht. -/
+  | keinesNach10
+  deriving DecidableEq, Repr
+
+/-- § 10 Abs 1 und 2: Sperrgeld für das Öffnen in der Sperrzeit. `satzVorCent`, `satzNachCent`: die festgesetzten Beträge vor und
+    nach Mitternacht (Eingaben aus der Festsetzung, siehe `festsetzung`). Vor dem 1. Juli 1970 `none`. -/
+def sperrgeld (stichtag : Datum) (inSperrzeit dienstInAnspruchGenommen nachMitternacht : Bool) (satzVorCent satzNachCent : Nat) :
+    Option Sperrgeld :=
+  if Datum.lt stichtag ⟨1970, 7, 1⟩ then none
+  else some <|
+    if inSperrzeit && dienstInAnspruchGenommen then
+      .geschuldet (if nachMitternacht then satzNachCent else satzVorCent)
+    else .keinesNach10
+
+/-- **Satz (Zeitpunkt):** Ist der Betrag vor und nach Mitternacht gleich, kommt es auf die Uhrzeit nicht an. -/
+theorem sperrgeld_gleicher_satz (d : Datum) (s b n : Bool) (c : Nat) :
+    sperrgeld d s b n c c = sperrgeld d s b false c c := by
+  unfold sperrgeld
+  cases n <;> simp
+
+example : sperrgeld ⟨2026, 12, 26⟩ true true true 250 250 = sperrgeld ⟨2026, 12, 26⟩ true true false 250 250 :=
+  sperrgeld_gleicher_satz _ _ _ _ _
+
+set_option maxRecDepth 20000 in
+/-- **Beispiele (§ 10):** Nach Mitternacht der höhere Satz, außerhalb der Sperrzeit keines, ohne Inanspruchnahme keines. -/
+theorem sperrgeld_beispiele :
+    sperrgeld ⟨2026, 12, 26⟩ true true true 200 350 = some (.geschuldet 350) ∧
+    sperrgeld ⟨2026, 12, 26⟩ true true false 200 350 = some (.geschuldet 200) ∧
+    sperrgeld ⟨2026, 12, 26⟩ false true true 200 350 = some .keinesNach10 ∧
+    sperrgeld ⟨2026, 12, 26⟩ true false true 200 350 = some .keinesNach10 ∧
+    sperrgeld ⟨1970, 6, 30⟩ true true true 200 350 = none := by decide
+
+/-! ## Anhörung vor einem Mindestlohntarif (§ 11) -/
+
+/-- Wer nach § 11 gehört werden soll. -/
+inductive Gruppe where
+  | interessenvertretungHausbesorger
+  | organisationHauseigentuemer
+  | organisationNutzungsberechtigte
+  deriving DecidableEq, Repr
+
+/-- § 11 (Fassung seit 1. Juli 2011): Ist die Gruppe vor Erlassung eines Mindestlohntarifs zu hören? `massgebend`: ihr kommt
+    nach Zahl der Mitglieder und Umfang der Tätigkeit maßgebende Bedeutung zu (Wertung). Bei den Organisationen ist das
+    Voraussetzung; ob es auch für die Interessenvertretungen der Hausbesorger gilt („diesen Organisationen“), lässt der Satzbau
+    offen. -/
+def anzuhoeren (g : Gruppe) (massgebend : Wertung) : Wertung :=
+  match g, massgebend with
+  | .interessenvertretungHausbesorger, .ja => .ja
+  | .interessenvertretungHausbesorger, _ => .offen
+  | _, m => m
+
+/-- **Satz (Organisationen):** Bei den beiden Organisationen entscheidet die maßgebende Bedeutung allein. -/
+theorem anhoerung_organisationen (w : Wertung) :
+    anzuhoeren .organisationHauseigentuemer w = w ∧ anzuhoeren .organisationNutzungsberechtigte w = w := by
+  cases w <;> decide
+
+/-- **Beispiele (§ 11):** Eine unbedeutende Mieterorganisation ist nicht zu hören, eine unbedeutende Vertretung der Hausbesorger
+    ist offen. -/
+theorem anhoerung_beispiele :
+    anzuhoeren .organisationNutzungsberechtigte .nein = .nein ∧ anzuhoeren .interessenvertretungHausbesorger .nein = .offen ∧
+    anzuhoeren .interessenvertretungHausbesorger .ja = .ja := by decide
+
+/-! ## Günstigere alte Entgeltansprüche (§ 29) -/
+
+/-- § 29 (mit RS0063266): Höhe des Entgelts, wenn bei Inkrafttreten ein günstigerer Anspruch bestand. `bestandBeiInkrafttreten`:
+    der Anspruch bestand am 1. Juli 1970; `selbstGetroffen`: er beruht auf einer selbst getroffenen Vereinbarung, nicht nur auf
+    einem festgesetzten Entgelt. -/
+def entgelt29 (bestandBeiInkrafttreten selbstGetroffen : Bool) (altCent neuCent : Nat) : Nat :=
+  if bestandBeiInkrafttreten && selbstGetroffen then max altCent neuCent else neuCent
+
+/-- **Satz (nie weniger):** § 29 senkt das Entgelt nie. -/
+theorem entgelt29_nie_weniger (b s : Bool) (a n : Nat) : n ≤ entgelt29 b s a n := by
+  unfold entgelt29
+  split
+  · exact Nat.le_max_right _ _
+  · exact Nat.le_refl _
+
+example : (30000 : Nat) ≤ entgelt29 true true 35000 30000 := entgelt29_nie_weniger _ _ _ _
+
+/-- **Beispiele (§ 29, RS0063266):** Eine selbst vereinbarte höhere Zahl bleibt; die bloße Zahlung des festgesetzten Entgelts, ein
+    später entstandener Anspruch und ein niedrigerer alter Betrag nicht. -/
+theorem entgelt29_beispiele :
+    entgelt29 true true 35000 30000 = 35000 ∧ entgelt29 true false 35000 30000 = 30000 ∧
+    entgelt29 false true 35000 30000 = 30000 ∧ entgelt29 true true 20000 30000 = 30000 := by decide
+
+/-! ## Dienstwohnung (§ 13 Abs 2, 5 und 6) -/
+
+/-- § 13 Abs 2: Obliegt die Instandhaltung dem Hauseigentümer? Ja für die durch normale Abnützung notwendige; zu anderen Fällen
+    sagt Abs 2 nichts (`offen`). -/
+def instandhaltungEigentuemer (durchNormaleAbnuetzung : Wertung) : Wertung :=
+  match durchNormaleAbnuetzung with
+  | .ja => .ja
+  | _ => .offen
+
+/-- **Beispiele (§ 13 Abs 2):** Normale Abnützung beim Eigentümer; ein mutwilliger Schaden ist nach Abs 2 offen. -/
+theorem instandhaltung_beispiele :
+    instandhaltungEigentuemer .ja = .ja ∧ instandhaltungEigentuemer .nein = .offen ∧ instandhaltungEigentuemer .offen = .offen := by
+  decide
+
+/-- § 13 Abs 5: Ist der Verzicht auf die Dienstwohnung wirksam? `begruendet`: Tag der Begründung des Dienstverhältnisses;
+    `entsprechendeWohnung`: in diesem Zeitpunkt stand eine der sonst zustehenden Dienstwohnung entsprechende Wohnung zur Verfügung
+    (Wertung); `schriftlich`: schriftlich erklärt. Vor dem 1. Jänner 1972 begründete Verhältnisse: `offen` (Wortlaut vor BGBl.
+    Nr. 314/1971 nicht belegt, auch zur Form). Danach ohne Schrift nie. -/
+def verzicht (begruendet : Datum) (entsprechendeWohnung : Wertung) (schriftlich : Bool) : Wertung :=
+  if Datum.lt begruendet ⟨1972, 1, 1⟩ then .offen
+  else if !schriftlich then .nein
+  else entsprechendeWohnung
+
+/-- **Satz (Schriftform):** Für ab 1972 begründete Verhältnisse gibt es ohne schriftliche Erklärung keinen wirksamen Verzicht,
+    auch wenn der Hausbesorger eine passende Wohnung hat (§ 13 Abs 5; zur Folge für den Kündigungsschutz RS0063068). -/
+theorem kein_verzicht_ohne_schrift (d : Datum) (w : Wertung) (h : Datum.lt d ⟨1972, 1, 1⟩ = false) :
+    verzicht d w false = .nein := by
+  unfold verzicht
+  simp [h]
+
+example : verzicht ⟨1990, 4, 1⟩ .ja false = .nein := kein_verzicht_ohne_schrift _ _ (by decide)
+
+set_option maxRecDepth 20000 in
+/-- **Beispiele (§ 13 Abs 5):** Mit Schrift und passender Wohnung wirksam; ohne passende Wohnung nicht; vor 1972 offen. -/
+theorem verzicht_beispiele :
+    verzicht ⟨1990, 4, 1⟩ .ja true = .ja ∧ verzicht ⟨1990, 4, 1⟩ .nein true = .nein ∧
+    verzicht ⟨1990, 4, 1⟩ .offen true = .offen ∧ verzicht ⟨1971, 12, 31⟩ .ja true = .offen ∧
+    verzicht ⟨1972, 1, 1⟩ .ja true = .ja ∧
+    verzicht ⟨1971, 12, 31⟩ .ja false = .offen := by decide
+
+/-- Anspruch nach § 13 Abs 6. -/
+inductive Ersatzentgelt where
+  /-- Monatlich in Höhe des Bewertungssatzes der Sozialversicherung (Cent). -/
+  | monatlich (cent : Nat)
+  /-- § 13 Abs 6 greift nicht: kein wirksamer Verzicht, es bleibt die Dienstwohnung. -/
+  | keines
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 13 Abs 6: Entgelt anstelle des Sachbezugs nach wirksamem Verzicht (`verzichtet`); `bewertungssatzCent` ist der für die
+    Sozialversicherung festgesetzte Satz (Eingabe). -/
+def ersatzentgelt (verzichtet : Wertung) (bewertungssatzCent : Nat) : Ersatzentgelt :=
+  match verzichtet with
+  | .ja => .monatlich bewertungssatzCent
+  | .nein => .keines
+  | .offen => .offen
+
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Ersatzentgelt :=
+  Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Ersatzentgelt.offen
+
+/-- **Satz (Monotonie):** Entscheidet man die Wertung, bleibt jedes entschiedene Ergebnis. -/
+theorem ersatzentgelt_monoton (c : Nat) :
+    Grundlagen.WertungSchnittstelle.Monoton (fun w : Wertung => ersatzentgelt w c) := by
+  intro a a' h
+  have h' : a = .offen ∨ a = a' := h
+  show ersatzentgelt a c = Ersatzentgelt.offen ∨ ersatzentgelt a c = ersatzentgelt a' c
+  rcases h' with rfl | rfl
+  · exact Or.inl rfl
+  · exact Or.inr rfl
+
+/-- **Beispiele (§ 13 Abs 6):** Mit wirksamem Verzicht der Bewertungssatz, ohne keines. -/
+theorem ersatzentgelt_beispiele :
+    ersatzentgelt .ja 19600 = .monatlich 19600 ∧ ersatzentgelt .nein 19600 = .keines ∧
+    ersatzentgelt .offen 19600 = .offen := by decide
+
+end AustrianLawLean.HbG.Verguetung
