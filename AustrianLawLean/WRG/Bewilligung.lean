@@ -33,17 +33,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "WRG 1959 §27" --gericht Vwgh --text` (die ersten zehn Treffer gelesen) und `ris.py judikatur "WRG 1959 §27 Abs2" --gericht Vwgh --text` (sechs Treffer), zu § 21: nicht abgefragt (die Zahlen stehen im Wortlaut).
-* **VwGH Ra 2024/07/0106 (9. 7. 2024), Rechtssatz L06 (Stammrechtssatz, GRS wie 2013/07/0092):** „Es bedarf keines aktiven Einschreitens der Behörde, um den in § 27 Abs. 1 lit. g WRG 1959
-  dargestellten Sachverhalt zu verwirklichen. Das Wasserrecht erlischt vielmehr nach Eintritt der Tatbestandsvorrausetzungen bereits ex lege durch Fristablauf.“ Das Modell rechnet
+* **VwGH Ra 2024/07/0106 (9. 7. 2024), Rechtssatz L06 (Stammrechtssatz, GRS wie 2013/07/0092):** »Es bedarf keines aktiven Einschreitens der Behörde, um den in § 27 Abs. 1 lit. g WRG 1959
+  dargestellten Sachverhalt zu verwirklichen. Das Wasserrecht erlischt vielmehr nach Eintritt der Tatbestandsvorrausetzungen bereits ex lege durch Fristablauf.« Das Modell rechnet
   deshalb ohne Bescheid: `erloschenDurchUnterbrechung` gilt vom Eintritt der Voraussetzungen an (der Bescheid nach § 29 stellt es nur fest).
-* **Ebenda, Rechtssatz L03 (GRS wie Ro 2016/07/0002):** „Für das Erlöschen eines Wasserbenutzungsrechtes im Grunde des § 27 Abs. 1 lit. g WRG 1959 ist allein der Umstand maßgebend, ob sich die zur Wasserbenützung erforderlichen Anlagen schon über
-  drei Jahre in einem betriebsunfähigen Zustand befinden“. Der Maßstab ist also die Betriebsunfähigkeit der Anlage (Wegfall oder Zerstörung wesentlicher Teile), nicht jede Nichtbenutzung; bloße Nichtbenutzung einer betriebsfähigen Anlage fällt unter Abs 3.
-* **Ebenda, Rechtssatz L04 (GRS wie 2003/07/0131):** „Von einer ununterbrochenen Wasserbenutzung im Sinne des § 27 Abs 1 lit g WRG 1959 kann nur solange gesprochen werden, als die Berechtigten
-  bzw. ihre Rechtsnachfolger in der Lage sind, die Wasserbenutzung in der bewilligten Weise mit Hilfe der bewilligten Anlage auszuüben“, und **L05:** „[…] die Renovierung einer betriebsunfähig
-  gewordenen Wasserbenutzungsanlage [kann] nicht als deren „Nutzung“ angesehen werden“. Daraus folgt für das Modell: Die Betriebsunfähigkeit der Anlage zählt als Unterbrechung; eine
+* **Ebenda, Rechtssatz L03 (GRS wie Ro 2016/07/0002):** »Für das Erlöschen eines Wasserbenutzungsrechtes im Grunde des § 27 Abs. 1 lit. g WRG 1959 ist allein der Umstand maßgebend, ob sich die zur Wasserbenützung erforderlichen Anlagen schon über
+  drei Jahre in einem betriebsunfähigen Zustand befinden«. Der Maßstab ist also die Betriebsunfähigkeit der Anlage (Wegfall oder Zerstörung wesentlicher Teile), nicht jede Nichtbenutzung; bloße Nichtbenutzung einer betriebsfähigen Anlage fällt unter Abs 3.
+* **Ebenda, Rechtssatz L04 (GRS wie 2003/07/0131):** »Von einer ununterbrochenen Wasserbenutzung im Sinne des § 27 Abs 1 lit g WRG 1959 kann nur solange gesprochen werden, als die Berechtigten
+  bzw. ihre Rechtsnachfolger in der Lage sind, die Wasserbenutzung in der bewilligten Weise mit Hilfe der bewilligten Anlage auszuüben«, und **L05:** »die Renovierung einer betriebsunfähig
+  gewordenen Wasserbenutzungsanlage nicht als deren "Nutzung" angesehen werden kann«. Daraus folgt für das Modell: Die Betriebsunfähigkeit der Anlage zählt als Unterbrechung; eine
   Renovierung unterbricht die Zeit nicht (`betriebsunfaehigkeit_beispiel`, Anwendung der Rechtssätze auf die Eingabe `beginn` der Betriebsunfähigkeit).
-* **VwGH Ro 2016/07/0013 (14. 12. 2017), Rechtssatz J01:** „Im WRG 1959 ist keine Bestimmung vorgesehen, nach der die gemäß § 27 Abs. 3 WRG 1959 gesetzte Frist zur Wiederaufnahme des ordnungsgemäßen Betriebs einer Anlage verlängert werden kann.
-  § 27 Abs. 2 WRG 1959 bezieht sich ausdrücklich nur auf die Möglichkeit der Verlängerung der gesetzlich bestimmten dreijährigen Erlöschensfrist nach § 27 Abs. 1 lit. g WRG 1959“. Im Modell: `fristMonate` betrifft nur lit g; die Frist nach Abs 3 ist nicht verlängerbar
+* **VwGH Ro 2016/07/0013 (14. 12. 2017), Rechtssatz J01:** »Im WRG 1959 ist keine Bestimmung vorgesehen, nach der die gemäß § 27 Abs. 3 WRG 1959 gesetzte Frist zur Wiederaufnahme des ordnungsgemäßen Betriebs einer Anlage verlängert werden kann.
+  § 27 Abs. 2 WRG 1959 bezieht sich ausdrücklich nur auf die Möglichkeit der Verlängerung der gesetzlich bestimmten dreijährigen Erlöschensfrist nach § 27 Abs. 1 lit. g WRG 1959«. Im Modell: `fristMonate` betrifft nur lit g; die Frist nach Abs 3 ist nicht verlängerbar
   (nicht modelliert). Der Satz nennt die Verlängerung der dreijährigen Frist, entscheidet aber nicht, ob „bis zu fünf Jahren“ die Gesamtdauer oder die Verlängerung meint.
 * **VwGH 87/07/0079 (12. 7. 1988), Entscheidungstext (`JWT_1987070079_19880712X00`, ECLI:AT:VWGH:1988:1987070079.X00), Begründung Punkt 3 (kein Rechtssatz, nur der Entscheidungstext):** Die Anlage war seit 1. 3. 1982 betriebsunfähig. Die Behörde hatte erwogen, ein Antrag »auf Verlängerung der Erlöschensfrist von drei auf fünf Jahre (§ 27 Abs. 1 lit. g und Abs. 2 WRG 1959)« erübrige sich, »da die begehrte Fünf-Jahre-Frist auch im Falle der Stattgebung des betreffenden Antrages mit 1. März 1987 abgelaufen wäre«. Der VwGH weist die Beschwerde ab: »Da, ausgehend von der unbedenklichen Annahme, die Anlage der Beschwerdeführerin habe sich seit 1. März 1982 nicht mehr in betriebsfähigem Zustand befunden, eine Fristverlängerung gemäß § 27 Abs. 2
   WRG 1959 äußerstenfalls bis 1. März 1987 zulässig gewesen wäre, ist die beschwerdeführende Gesellschaft durch die nach diesem Zeitpunkt ergangene ersatzlose Aufhebung der von der Erstinstanz ausgesprochenen Fristerstreckung bis 31. Mai 1987 […] nicht verletzt worden.«
@@ -165,7 +165,7 @@ def erloschenDurchUnterbrechung (beginn stichtag : Datum) (fristMonate : Nat) : 
 def hoechstfristMonate : Nat := 60
 
 /-- § 27 Abs 1 lit g, Abs 2 WRG: Die geltende Erlöschensfrist in Monaten, wenn die Behörde eine Frist von `gewuenscht` Monaten festsetzt: nie unter den gesetzlichen 36 Monaten (ohne Verlängerung) und nie über der Gesamtdauer von 60 Monaten
-    (`hoechstfristMonate`). Ob die Voraussetzungen („außerordentliche oder wirtschaftliche Schwierigkeiten“) vorliegen und wie weit verlängert wird, ist Ermessen der Behörde und hier die Eingabe `gewuenscht`. -/
+    (`hoechstfristMonate`). Ob die Voraussetzungen („außerordentlicher oder wirtschaftlicher Schwierigkeiten“) vorliegen und wie weit verlängert wird, ist Ermessen der Behörde und hier die Eingabe `gewuenscht`. -/
 def verlaengerteFrist (gewuenscht : Nat) : Nat := max 36 (min gewuenscht hoechstfristMonate)
 
 /-- § 27 Abs 3 Satz 1 WRG: Die Frist zur Wiederaufnahme des Betriebs ist angemessen und „mindestens mit einem Jahre zu bemessen“ (hier in Monaten): zulässig ab zwölf Monaten. -/

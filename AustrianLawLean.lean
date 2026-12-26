@@ -497,6 +497,7 @@ import AustrianLawLean.ArbVG.Betriebsratsschutz
 import AustrianLawLean.ArbVG.BetriebsratsschutzAllaussagen
 import AustrianLawLean.ArbVG.Betriebsvereinbarung
 import AustrianLawLean.ArbVG.Einigungsamt141
+import AustrianLawLean.ArbVG.EuropaeischeGenossenschaft254
 import AustrianLawLean.ArbVG.EuropaGeltung171
 import AustrianLawLean.ArbVG.EuropaGruppe176
 import AustrianLawLean.ArbVG.EuropaRat194
@@ -515,6 +516,9 @@ import AustrianLawLean.ArbVG.Konzernvertretung88a
 import AustrianLawLean.ArbVG.Kuendigungsanfechtung
 import AustrianLawLean.ArbVG.Kuendigungsverfahren
 import AustrianLawLean.ArbVG.KuendigungsverfahrenAllaussagen
+import AustrianLawLean.ArbVG.MitbestimmungKraftGesetzes244
+import AustrianLawLean.ArbVG.MitbestimmungsRechte247
+import AustrianLawLean.ArbVG.MitbestimmungUmgruendung258
 import AustrianLawLean.ArbVG.Mitwirkung
 import AustrianLawLean.ArbVG.Organzustaendigkeit113
 import AustrianLawLean.ArbVG.SatzungMindestlohntarif18
@@ -525,6 +529,7 @@ import AustrianLawLean.ArbVG.SeBetriebsrat232
 import AustrianLawLean.ArbVG.SeEntsendung217
 import AustrianLawLean.ArbVG.SeGeltung208
 import AustrianLawLean.ArbVG.SeSitze215
+import AustrianLawLean.ArbVG.SeStrafbestimmungen252
 import AustrianLawLean.ArbVG.SeVereinbarung228
 import AustrianLawLean.ArbVG.Sonderbetriebe133
 import AustrianLawLean.ArbVG.SozialeMitwirkung94
@@ -536,6 +541,7 @@ import AustrianLawLean.ArbVG.Wahlanfechtung59
 import AustrianLawLean.ArbVG.Wahlrecht
 import AustrianLawLean.ArbVG.WahlrechtAllaussagen
 import AustrianLawLean.ArbVG.Wahlverfahren51
+import AustrianLawLean.ArbVG.Wirksamkeit272
 import AustrianLawLean.ArbVG.Wirtschaftseinspruch111
 import AustrianLawLean.ArbVG.ZentralbetriebsratGeschaeft83
 import AustrianLawLean.ArbVG.Zentralorgane76
@@ -2178,6 +2184,7 @@ import AustrianLawLean.Fragen.Miete
 import AustrianLawLean.Fragen.Mietvertragscheck
 import AustrianLawLean.Fragen.Minderheitenrechte
 import AustrianLawLean.Fragen.MindestsicherungTirol
+import AustrianLawLean.Fragen.MitbestimmungImKonzern
 import AustrianLawLean.Fragen.Monatsfrist
 import AustrianLawLean.Fragen.MtdBerufsausuebung
 import AustrianLawLean.Fragen.Musikschulen

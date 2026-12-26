@@ -196,7 +196,8 @@ def kvEinberufenPflicht (dieseJahrNochKeine : Bool) (verlangen delegierte : Nat)
 def kvZweiDrittel (stimmen delegierte : Nat) : Bool := 2 * delegierte ≤ 3 * stimmen
 
 /-- Tätigkeitsdauer in Jahren: fünf, für Organe mit Konstituierung bis 31. Dezember 2016 vier.
-    @key 10008329/p88b/abs5/satz1 -/
+    @key 10008329/p88b/abs5/satz1
+    @key 10008329/p272/abs30 -/
 def kvDauerJahre (konstituiert : Datum) : Nat := if konstituiert.lt ⟨2017, 1, 1⟩ then 4 else 5
 
 /-- **§ 88b Abs 5 Satz 1 mit § 170 Abs 1:** Ende der Tätigkeitsdauer der Konzernvertretung (Zeitablauf, keine Verschiebung). -/
