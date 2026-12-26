@@ -298,7 +298,7 @@ theorem gesausg_frist_unterlagen :
     unterlagenRechtzeitig (argKalender .offen) false (kt 2026 4 2) (kt 2026 6 1) (.ag (kt 2026 5 1) (kt 2026 4 30) true) = some .offen ∧ unterlagenRechtzeitig (argKalender .offen) false (kt 2026 4 2) (kt 2026 6 1) (.ag (kt 2026 5 2) (kt 2026 4 30) true) = some .nein ∧
     unterlagenRechtzeitig (argKalender .offen) false (kt 2026 4 2) (kt 2026 4 30) (.gmbh (kt 2026 4 2) false) = some .nein ∧
     unterlagenRechtzeitig (argKalender .offen) false (kt 2009 7 31) (kt 2009 9 30) (.ag (kt 2009 8 3) (kt 2009 8 3) true) = none ∧ unterlagenRechtzeitig (argKalender .offen) false (kt 2009 7 31) (kt 2009 9 30) (.gmbh (kt 2009 7 31) true) = none ∧
-    unterlagenRechtzeitig (argKalender .offen) false (kt 2009 7 20) (kt 2009 9 30) (.gmbh (kt 2009 8 3) true) = none := by
+    unterlagenRechtzeitig (argKalender .offen) false (kt 2009 7 20) (kt 2009 9 30) (.gmbh (kt 2009 8 3) true) = none ∧ unterlagenRechtzeitig (argKalender .offen) false (kt 2009 8 3) (kt 2009 9 30) (.gmbh (kt 2009 7 20) true) = none := by
   decide +kernel
 
 /-- **§ 3 Abs 7 bis 9:** Bei der GmbH darf man ab der Einberufung fragen, bei der AG in der Versammlung. Über Fragen davor sagt das Gesetz bei der AG nichts. -/
