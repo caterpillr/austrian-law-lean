@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
-# Gemeinde-Vertragsbedienstetengesetz 2001 Salzburg (Gem-VBG): Probe, Auflösung, Anfechtung, Ausbildungskosten
+# Gemeinde-Vertragsbedienstetengesetz 2001 Salzburg (Gem-VBG): Auflösung, Anfechtung, Ausbildungskosten
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -44,8 +44,8 @@ ab dem Zugang, beträgt.“
 
 ## Geltungsbeginn
 
-Die Funktionen nehmen den Tag der Erklärung (Kündigung, Entlassung, Ende) als `stichtag` und geben vor der gelesenen Fassung
-`none`: § 114 seit 16. Juli 2026, § 116 seit 1. August 2026, § 118 seit 1. Juni 2014, § 119 seit 1. Jänner 2023. Die
+Die Funktionen mit einem Datum geben vor der gelesenen Fassung `none` (bei `urteilLoestAuf` und `verlustLoestAuf` zählt der Tag
+der Frage; `entlassungsFolge` hat kein Datum und gilt für die gelesene Fassung): § 114 seit 16. Juli 2026, § 116 seit 1. August 2026, § 118 seit 1. Juni 2014, § 119 seit 1. Jänner 2023. Die
 früheren Fassungen der §§ 114 und 116 sind nicht gelesen.
 
 ## Lesarten
@@ -63,8 +63,8 @@ früheren Fassungen der §§ 114 und 116 sind nicht gelesen.
 
 ## Befunde
 
-* **Ausbildungskosten sinken monatlich (`sbg_ausbildung_monoton`):** Je vollendetem Monat um ein Achtundvierzigstel, nach 48
-  Monaten ist nichts zu ersetzen.
+* **Ausbildungskosten sinken monatlich (`sbg_ausbildung_monoton`, `sbg_ausbildung_staffel`):** Der Ersatz steigt mit der
+  Dauer nie; an den Beispielwerten ist er je vollendetem Monat um ein Achtundvierzigstel kleiner und nach 48 Monaten null.
 * **Sichere Häfen sind keine Fristen (`sbg_sechs_wochen_grenze`):** Nach Ablauf der sechs Wochen sagt der Satz nicht, dass die
   Kündigung verspätet ist.
 
@@ -130,22 +130,25 @@ inductive Ende where
   /-- Austritt; `wichtigerGrund`: aus Gründen des § 119 Abs 5. -/
   | austritt (wichtigerGrund : Bool)
   | entlassung
+  /-- Vorzeitige Auflösung nach § 119 Abs 3 oder 4 (Amtsverlust, Wegfall eines Erfordernisses). -/
+  | amtsverlustOderWegfall
   /-- Zeitablauf und Übertritt: keine der in Abs 5 genannten Endigungsarten. -/
   | sonst
   deriving DecidableEq, Repr
 
-/-- § 114 Abs 5: Ersatz der Ausbildungskosten in Cent. `schwelleCent` ist die Hälfte des Gehaltsansatzes, `monateNachher` die
-vollendeten Monate nach Ende der Ausbildung. `none` vor dem 16. Juli 2026. -/
-def ausbildungsErsatz (stichtag : Datum) (vereinbartVorBeginn : Bool) (kostenCent schwelleCent monateNachher : Nat)
+/-- § 114 Abs 5: Ersatz der Ausbildungskosten in Cent. `vereinbartCent` ist der vor Beginn der Ausbildung vereinbarte Betrag
+(„ganz oder teilweise“; 0: nichts vereinbart), `schwelleCent` die Hälfte des Gehaltsansatzes, `monateNachher` die vollendeten
+Monate vom Ende der Ausbildung bis zum Ende des Dienstverhältnisses. `none` vor dem 16. Juli 2026. -/
+def ausbildungsErsatz (stichtag : Datum) (vereinbartCent kostenCent schwelleCent monateNachher : Nat)
     (ende : Ende) : Option Nat :=
   if Datum.lt stichtag ⟨2026, 7, 16⟩ then none
   else some <|
-    if vereinbartVorBeginn = false ∨ kostenCent ≤ schwelleCent then 0
+    if kostenCent ≤ schwelleCent then 0
     else match ende with
       | .sonst => 0
       | .kuendigungGemeinde true => 0
       | .austritt true => 0
-      | _ => kostenCent * (48 - min monateNachher 48) / 48
+      | _ => min vereinbartCent kostenCent * (48 - min monateNachher 48) / 48
 
 /-- § 116 Abs 2 Z 7: Trägt die Z 7? `alterMonate` und `dienstMonate` beziehen sich auf den Tag, an dem das Dienstverhältnis
 durch die Kündigung enden würde. -/
@@ -219,24 +222,26 @@ theorem sbg_entlassung_dreistufig :
 
 /-- § 114 Abs 5: volle 48 000 Cent nach 0 Monaten, die Hälfte nach 24, ein Achtundvierzigstel nach 47, nichts ab 48. -/
 theorem sbg_ausbildung_staffel :
-    ausbildungsErsatz ⟨2027, 1, 1⟩ true 48000 10000 0 .einvernehmlich = some 48000 ∧
-    ausbildungsErsatz ⟨2027, 1, 1⟩ true 48000 10000 24 .kuendigungBediensteter = some 24000 ∧
-    ausbildungsErsatz ⟨2027, 1, 1⟩ true 48000 10000 47 .entlassung = some 1000 ∧
-    ausbildungsErsatz ⟨2027, 1, 1⟩ true 48000 10000 48 .entlassung = some 0 ∧
-    ausbildungsErsatz ⟨2027, 1, 1⟩ true 48000 48000 0 .einvernehmlich = some 0 ∧
-    ausbildungsErsatz ⟨2027, 1, 1⟩ false 48000 10000 0 .einvernehmlich = some 0 ∧
-    ausbildungsErsatz ⟨2027, 1, 1⟩ true 48000 10000 0 (.kuendigungGemeinde true) = some 0 ∧
-    ausbildungsErsatz ⟨2027, 1, 1⟩ true 48000 10000 0 (.kuendigungGemeinde false) = some 48000 ∧
-    ausbildungsErsatz ⟨2027, 1, 1⟩ true 48000 10000 0 (.austritt true) = some 0 ∧
-    ausbildungsErsatz ⟨2027, 1, 1⟩ true 48000 10000 0 (.austritt false) = some 48000 ∧
-    ausbildungsErsatz ⟨2027, 1, 1⟩ true 48000 10000 0 .sonst = some 0 ∧
-    ausbildungsErsatz ⟨2026, 7, 15⟩ true 48000 10000 0 .einvernehmlich = none := by
+    ausbildungsErsatz ⟨2027, 1, 1⟩ 48000 48000 10000 0 .einvernehmlich = some 48000 ∧
+    ausbildungsErsatz ⟨2027, 1, 1⟩ 48000 48000 10000 24 .kuendigungBediensteter = some 24000 ∧
+    ausbildungsErsatz ⟨2027, 1, 1⟩ 48000 48000 10000 47 .entlassung = some 1000 ∧
+    ausbildungsErsatz ⟨2027, 1, 1⟩ 48000 48000 10000 48 .entlassung = some 0 ∧
+    ausbildungsErsatz ⟨2027, 1, 1⟩ 48000 48000 48000 0 .einvernehmlich = some 0 ∧
+    ausbildungsErsatz ⟨2027, 1, 1⟩ 0 48000 10000 0 .einvernehmlich = some 0 ∧
+    ausbildungsErsatz ⟨2027, 1, 1⟩ 48000 48000 10000 0 (.kuendigungGemeinde true) = some 0 ∧
+    ausbildungsErsatz ⟨2027, 1, 1⟩ 48000 48000 10000 0 (.kuendigungGemeinde false) = some 48000 ∧
+    ausbildungsErsatz ⟨2027, 1, 1⟩ 48000 48000 10000 0 (.austritt true) = some 0 ∧
+    ausbildungsErsatz ⟨2027, 1, 1⟩ 48000 48000 10000 0 (.austritt false) = some 48000 ∧
+    ausbildungsErsatz ⟨2027, 1, 1⟩ 48000 48000 10000 0 .sonst = some 0 ∧
+    ausbildungsErsatz ⟨2027, 1, 1⟩ 24000 48000 10000 24 .einvernehmlich = some 12000 ∧
+    ausbildungsErsatz ⟨2027, 1, 1⟩ 48000 48000 10000 0 .amtsverlustOderWegfall = some 48000 ∧
+    ausbildungsErsatz ⟨2026, 7, 15⟩ 48000 48000 10000 0 .einvernehmlich = none := by
   decide
 
 /-- § 114 Abs 5: Der Ersatz wird mit jedem weiteren Monat nicht größer. -/
-theorem sbg_ausbildung_monoton (s : Datum) (v : Bool) (k w m n : Nat) (e : Ende) (hmn : m ≤ n)
+theorem sbg_ausbildung_monoton (s : Datum) (v k w m n : Nat) (e : Ende) (hmn : m ≤ n)
     (x y : Nat) (hx : ausbildungsErsatz s v k w m e = some x) (hy : ausbildungsErsatz s v k w n e = some y) : y ≤ x := by
-  have key : ∀ a : Nat, k * (48 - min n 48) / 48 ≤ k * (48 - min m 48) / 48 := fun _ =>
+  have key : ∀ a : Nat, min v k * (48 - min n 48) / 48 ≤ min v k * (48 - min m 48) / 48 := fun _ =>
     Nat.div_le_div_right (Nat.mul_le_mul_left _ (by omega))
   unfold ausbildungsErsatz at hx hy
   split at hx
@@ -254,7 +259,7 @@ theorem sbg_ausbildung_monoton (s : Datum) (v : Bool) (k w m n : Nat) (e : Ende)
 
 /-- Beispiel: Anwendung zwischen dem 12. und dem 24. Monat. -/
 example : (24000 : Nat) ≤ 36000 :=
-  sbg_ausbildung_monoton ⟨2027, 1, 1⟩ true 48000 10000 12 24 .einvernehmlich (by decide) 36000 24000 (by decide) (by decide)
+  sbg_ausbildung_monoton ⟨2027, 1, 1⟩ 48000 48000 10000 12 24 .einvernehmlich (by decide) 36000 24000 (by decide) (by decide)
 
 /-- § 116 Abs 2 Z 7: ab 50 Jahren und zehn Dienstjahren zugleich trägt die Z 7 nicht; fehlt eines, kommt es auf die
 Notwendigkeit an. -/
@@ -278,13 +283,13 @@ theorem sbg_vier_werktage :
   decide
 
 /-- § 116 Abs 5 und § 119 Abs 6: Zugang am 4. Jänner 2027, sechs Monate bis Sonntag, 4. Juli 2027, das Ende rückt auf Montag,
-5. Juli; drei Monate bis Sonntag, 4. April, auf Dienstag, 6. April (Ostermontag). -/
+5. Juli; drei Monate bis Sonntag, 4. April, auf Montag, 5. April. -/
 theorem sbg_anfechtung_grenzen :
     kuendigungAnfechtbar (argKalender .nein) true ⟨2027, 1, 4⟩ ⟨2027, 7, 5⟩ = some .ja ∧
     kuendigungAnfechtbar (argKalender .nein) true ⟨2027, 1, 4⟩ ⟨2027, 7, 6⟩ = some .nein ∧
     kuendigungAnfechtbar (argKalender .nein) false ⟨2027, 1, 4⟩ ⟨2027, 7, 5⟩ = none ∧
     entlassungAnfechtbar (argKalender .nein) true ⟨2027, 1, 4⟩ ⟨2027, 4, 5⟩ = some .ja ∧
-    entlassungAnfechtbar (argKalender .nein) true ⟨2027, 1, 4⟩ ⟨2027, 4, 7⟩ = some .nein := by
+    entlassungAnfechtbar (argKalender .nein) true ⟨2027, 1, 4⟩ ⟨2027, 4, 6⟩ = some .nein := by
   decide +kernel
 
 /-- § 118: Selbstkündigung ein Zehntel, sonst ein Fünftel der Wochendienstzeit (in Zehntelstunden: 40 Stunden sind 4 bzw. 8

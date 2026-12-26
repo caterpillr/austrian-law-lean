@@ -65,16 +65,17 @@ Anordnung, 8. April bis 31. Dezember 2020) ist befristet außer Kraft und nicht 
   sagt Abs 2 nichts (`none`).
 * **Erkrankung: Reihenfolge:** Feststehende Ausschlüsse (höchstens drei Tage, Vorsatz, Ausland ohne Krankenanstalt,
   ursächliche Erwerbstätigkeit, fehlende Mitteilung oder Bestätigung) gehen offenen Wertungen vor.
-* **Pflege (Abs 7):** Nur die Abs 1 und 4 gelten; Abs 2 und 3 sind bei der Pflege nicht angewendet. Ob die Vorsatzausnahme des
-  Abs 1 bei der Pflege eine Rolle spielt, sagt der Text nicht; sie ist bei der Pflege nicht geprüft (*Lesart*).
+* **Pflege (Abs 7):** Es gelten die Abs 1 und 4: die Dreitagesgrenze, die Ausnahme für Vorsatz und grobe Fahrlässigkeit (auf
+  das Herbeiführen der Erkrankung bezogen, *Lesart*) und die Mitteilung; die Pflege muss notwendig sein. Abs 2 und 3 nennt
+  Abs 7 nicht.
 
 ## Befunde
 
 * **Ausland: Behandlung nötig (`stmk_erkrankung_grenze`):** Bei Erkrankung im Ausland zählt der Krankenstand ohne stationäre
   oder ambulante Behandlung in einer Krankenanstalt als Urlaub; bei Pflege eines Angehörigen nennt Abs 7 diese Bedingung nicht
   (`stmk_pflege_ausland`).
-* **Verbrauch in den ersten sechs Monaten (`stmk_verbrauch_grenze`):** Ein Zwölftel je begonnenem Monat, unabhängig vom
-  Ausmaß, das im Eintrittsjahr gebührt.
+* **Verbrauch in den ersten sechs Monaten (`stmk_verbrauch_grenze`):** Ein Zwölftel des jährlichen Ausmaßes je
+  begonnenem Monat.
 
 ## Rechtsprechung
 
@@ -171,10 +172,12 @@ structure Verhinderung where
   /-- Mitteilung unverzüglich oder nach Wegfall des Hinderungsgrundes nachgeholt, und Bestätigung beim Wiederantritt ohne
   schuldhafte Verzögerung vorgelegt. -/
   pflichtenErfuellt : Wertung
+  /-- Abs 7: Die Pflege des Angehörigen ist notwendig (nur beim Anlass Pflege). -/
+  pflegeNotwendig : Wertung
 
-/-- § 26g Abs 2 und 3 und die Vorsatzausnahme des Abs 1 als eine Wertung (bei Pflege nicht angewendet, siehe Lesarten). -/
+/-- § 26g Abs 2 und 3 und die Vorsatzausnahme des Abs 1 als eine Wertung (bei Pflege nur Vorsatz und Notwendigkeit, siehe Lesarten). -/
 def keinAusschluss (v : Verhinderung) : Wertung :=
-  if v.anlass = .pflege then .ja
+  if v.anlass = .pflege then Wertung.und (Wertung.nicht v.vorsatzOderGrobeFahrlaessigkeit) v.pflegeNotwendig
   else if v.imAusland = true ∧ v.krankenanstalt = false then .nein
   else Wertung.und (Wertung.nicht v.vorsatzOderGrobeFahrlaessigkeit) (Wertung.nicht v.erwerbstaetigkeitUrsaechlich)
 
@@ -194,9 +197,10 @@ def freieStunden (jahr : Nat) (v : Verhinderung) : Option Nat :=
 /-- § 26i Abs 2: Ersatz der Mehrauslagen in Cent. `nachReisegebuehr` ist der Teil, den § 15 Landes-Reisegebührengesetz ersetzt;
 `angehoerigeCent` sind die Mehrauslagen für im gemeinsamen Haushalt lebende nahe Angehörige, die nur zählen, wenn ihnen der
 Urlaub ohne die oder den Bediensteten nicht zumutbar ist. -/
-def mehrauslagenErsatz (eigeneCent nachReisegebuehr angehoerigeCent : Nat) (verfuegungOderRueckberufung : Bool)
-    (ohneNichtZumutbar : Wertung) : Option Nat :=
-  if verfuegungOderRueckberufung = false then some 0
+def mehrauslagenErsatz (stichtag : Datum) (eigeneCent nachReisegebuehr angehoerigeCent : Nat)
+    (verfuegungOderRueckberufung : Bool) (ohneNichtZumutbar : Wertung) : Option Nat :=
+  if Datum.lt stichtag ⟨2015, 3, 1⟩ then none
+  else if verfuegungOderRueckberufung = false then some 0
   else match ohneNichtZumutbar with
     | .ja => some (eigeneCent + angehoerigeCent - nachReisegebuehr)
     | .nein => some (eigeneCent - nachReisegebuehr)
@@ -266,7 +270,8 @@ theorem stmk_vorgriff :
 /-- Vier Tage Grippe im Inland mit erfüllten Pflichten. -/
 def beispielKrank : Verhinderung :=
   { anlass := .krankheit, kalendertage := 4, dienststunden := 32, vorsatzOderGrobeFahrlaessigkeit := .nein,
-    imAusland := false, krankenanstalt := false, erwerbstaetigkeitUrsaechlich := .nein, pflichtenErfuellt := .ja }
+    imAusland := false, krankenanstalt := false, erwerbstaetigkeitUrsaechlich := .nein, pflichtenErfuellt := .ja,
+    pflegeNotwendig := .ja }
 
 /-- § 26g, Grenzen: vier Tage zählen nicht als Urlaub, drei schon; im Ausland nur mit Krankenanstalt; Vorsatz, ursächliche
 Erwerbstätigkeit und fehlende Meldung schließen aus; der Unfall ist gleich behandelt. -/
@@ -288,14 +293,17 @@ Mitteilungspflicht und die Dreitagesgrenze gelten. -/
 theorem stmk_pflege_ausland :
     freieStunden 2027 { beispielKrank with anlass := .pflege, imAusland := true } = some 32 ∧
     freieStunden 2027 { beispielKrank with anlass := .pflege, kalendertage := 3 } = some 0 ∧
-    freieStunden 2027 { beispielKrank with anlass := .pflege, pflichtenErfuellt := .nein } = some 0 := by
+    freieStunden 2027 { beispielKrank with anlass := .pflege, pflichtenErfuellt := .nein } = some 0 ∧
+    freieStunden 2027 { beispielKrank with anlass := .pflege, pflegeNotwendig := .nein } = some 0 ∧
+    freieStunden 2027 { beispielKrank with anlass := .pflege, vorsatzOderGrobeFahrlaessigkeit := .ja } = some 0 := by
   decide
 
 /-- § 26i Abs 2: ohne Verfügung nichts; Reisegebühren werden abgezogen; Angehörige nur bei Unzumutbarkeit. -/
 theorem stmk_mehrauslagen :
-    mehrauslagenErsatz 50000 20000 30000 false .ja = some 0 ∧ mehrauslagenErsatz 50000 20000 30000 true .ja = some 60000 ∧
-    mehrauslagenErsatz 50000 20000 30000 true .nein = some 30000 ∧ mehrauslagenErsatz 50000 20000 30000 true .offen = none ∧
-    mehrauslagenErsatz 50000 20000 0 true .offen = some 30000 := by
+    mehrauslagenErsatz ⟨2027, 1, 1⟩ 50000 20000 30000 false .ja = some 0 ∧ mehrauslagenErsatz ⟨2027, 1, 1⟩ 50000 20000 30000 true .ja = some 60000 ∧
+    mehrauslagenErsatz ⟨2027, 1, 1⟩ 50000 20000 30000 true .nein = some 30000 ∧ mehrauslagenErsatz ⟨2027, 1, 1⟩ 50000 20000 30000 true .offen = none ∧
+    mehrauslagenErsatz ⟨2027, 1, 1⟩ 50000 20000 0 true .offen = some 30000 ∧
+    mehrauslagenErsatz ⟨2015, 2, 28⟩ 50000 20000 0 true .ja = none := by
   decide
 
 /-- § 14 Abs 3: Verlust nur bei Verletzung ohne glaubhaftes Hindernis. -/
