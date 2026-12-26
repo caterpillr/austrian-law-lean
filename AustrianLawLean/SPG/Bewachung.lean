@@ -16,13 +16,13 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 48, 48a und 49 SPG. Es g
 
 ## Befunde
 
-* **Eigentum lässt sich ablehnen, Personenschutz nicht** (`spg_bewachung_ablehnen`): Wer bedroht ist, kann nur das Betreten seiner Wohnung verweigern.
+* **Personenschutz ablehnen** (`spg_bewachung_ablehnen`): Bei Sachen gibt das Gesetz dem Eigentümer dieses Recht. Zu bedrohten Menschen sagt es nichts, daher `offen`. Das Betreten der Wohnung können sie jedenfalls verweigern.
 * **Kein Anspruch auf Bewachung:** § 48 ermächtigt die Polizei. Ob sie nach § 22 schützen muss, regelt ein anderes Modul (`SPG.VorbeugenderSchutz`).
 * **Keine neuen Befugnisse durch Verordnung** (`spg_notverordnung`): Auch in einer Katastrophe darf die Verordnung der Polizei nur geben, was das Gesetz schon kennt.
 
 ## Auslegung
 
-* **Personenschutz gegen den Willen:** Das Modell schließt aus dem Schweigen des Gesetzes, dass es kein eigenes Ablehnungsrecht gibt. Ob die Bewachung dann verhältnismäßig ist, bleibt zu prüfen.
+* **Personenschutz gegen den Willen:** Aus dem Schweigen des Gesetzes folgt nicht sicher, dass man sie dulden muss. Ob die Bewachung gegen den Willen verhältnismäßig ist, bleibt jedenfalls zu prüfen.
 
 ## Zeitlicher Bereich
 
@@ -75,14 +75,14 @@ inductive Wer where
   | voelkerrechtssubjekt
   deriving DecidableEq, Repr
 
-/-- § 48 Abs 5 Satz 2: Kann er die Bewachung selbst ablehnen? Beim Völkerrechtssubjekt nur nach Maßgabe der Rechtsvorschriften, daher `offen`.
+/-- § 48 Abs 5 Satz 2: Kann er die Bewachung selbst ablehnen? Beim Völkerrechtssubjekt nur nach Maßgabe der Rechtsvorschriften, daher `offen`. Zum bewachten Menschen sagt § 48 nichts, auch das ist `offen`.
     * @key p48/abs5/satz2
     * @key p48/abs5/z1
     * @key p48/abs5/z2
     * @key p48/abs5/s1 -/
 def Bewacht.kannAblehnen (b : Bewacht) (wer : Wer) : Wertung := match b, wer with
   | .sacheGrossesAusmass _, .eigentuemer | .sacheUngeschuetzt .., .eigentuemer => ja
-  | .voelkerrecht _, .voelkerrechtssubjekt => offen
+  | .voelkerrecht _, .voelkerrechtssubjekt | _, .bewachterMensch => offen
   | _, _ => nein
 
 /-- § 48 Abs 5 Satz 1: Darf die Polizei zum Bewachen auf das Grundstück oder in den Raum?
@@ -122,11 +122,11 @@ theorem spg_bewachung :
     (Bewacht.sacheUngeschuetzt ja nein ja).erlaubt = nein ∧ (Bewacht.sacheUngeschuetzt nein nein nein).erlaubt = nein := by
   decide
 
-/-- Befund: Der Eigentümer kann die Bewachung seiner Sache ablehnen, der bedrohte Mensch seine eigene nicht. -/
+/-- Befund: Der Eigentümer kann die Bewachung seiner Sache ablehnen. Für den bedrohten Menschen regelt das Gesetz es nicht. -/
 theorem spg_bewachung_ablehnen :
     (Bewacht.sacheGrossesAusmass ja).kannAblehnen .eigentuemer = ja ∧ (Bewacht.sacheUngeschuetzt ja nein nein).kannAblehnen .eigentuemer = ja ∧
-    (Bewacht.mensch ja).kannAblehnen .bewachterMensch = nein ∧ (Bewacht.staatsorgan ja).kannAblehnen .bewachterMensch = nein ∧
-    (Bewacht.voelkerrecht ja).kannAblehnen .voelkerrechtssubjekt = offen ∧ (Bewacht.voelkerrecht ja).kannAblehnen .bewachterMensch = nein := by
+    (Bewacht.mensch ja).kannAblehnen .bewachterMensch = offen ∧ (Bewacht.staatsorgan ja).kannAblehnen .bewachterMensch = offen ∧ (Bewacht.mensch ja).kannAblehnen .eigentuemer = nein ∧
+    (Bewacht.voelkerrecht ja).kannAblehnen .voelkerrechtssubjekt = offen ∧ (Bewacht.voelkerrecht ja).kannAblehnen .bewachterMensch = offen := by
   decide
 
 /-- In nicht allgemein zugängliche Räume darf die Polizei zum Bewachen nur mit Zustimmung. -/

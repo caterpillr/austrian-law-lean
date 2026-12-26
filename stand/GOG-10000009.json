@@ -16,6 +16,19 @@
       "dateien": [
         "AustrianLawLean/SPG/Amtsgebaeude.lean"
       ]
+    },
+    {
+      "kurz": "GOG",
+      "gesetzesnummer": "10000009",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40214131",
+      "hash": "sha256:39e215482f0e8f5e997e1c0ed872489b998162571596cd50db6ecb2c53ed0312",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-27",
+      "dateien": [
+        "AustrianLawLean/SPG/Amtsgebaeude.lean"
+      ]
     }
   ]
 }

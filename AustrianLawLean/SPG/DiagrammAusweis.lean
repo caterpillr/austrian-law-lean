@@ -61,12 +61,9 @@ inductive Baum where
   | frage (f : Frage) (ja nein : Baum)
 
 /-- Der Teilbaum zu einer Antwort. -/
-def Baum.kind (w : Wertung) : Baum → Baum
+def Baum.kind (ja : Bool) : Baum → Baum
   | .blatt b => .blatt b
-  | .frage _ j n => match w with
-    | .ja => j
-    | .nein => n
-    | .offen => .blatt .nachfragen
+  | .frage _ j n => if ja then j else n
 
 /-- Den Fragen folgen bis zum Ergebnis. -/
 def auswerten (v : Lage) : Baum → Blatt
@@ -124,7 +121,7 @@ theorem ausweis_baum_wie_modell :
     (lagen.all fun v => match Identitaet.mussMitwirken .verlangen (Identitaet.darfFeststellen (grundZu v) .ja) with
       | .ja => auswerten v baum == .mitwirken
       | .offen => auswerten v baum == .keinGrund
-      | .nein => false) = true ∧ lagen.length = 16 := by
+      | .nein => false) = true ∧ lagen.length = 16 ∧ lagen.any (fun v => auswerten v baum == .mitwirken) = true ∧ lagen.any (fun v => auswerten v baum == .keinGrund) = true := by
   decide +kernel
 
 /-- **Befund:** Bei einer bloßen Bitte muss man nichts sagen. -/
@@ -185,12 +182,15 @@ def diagramm : Diagramm where
     blaetter.map (fun b => knoten (blattId b) b.text .ende b.nor)
   kanten := baum.kanten
 
-/-- **Satz:** Jede Antwort hat ihren Pfeil. -/
+/-- **Satz:** Jede Antwort hat ihren Pfeil mit der richtigen Beschriftung. -/
 theorem ausweis_antwort_hat_pfeil :
     (baum.teilbaeume.all fun t => match t with
       | .blatt _ => true
-      | .frage f _ _ => antworten.all fun w => hatKante diagramm f.id (t.kind w).kennung) = true := by
+      | .frage f _ _ => [(true, "ja"), (false, "nein")].all fun (w, text) => diagramm.kanten.any fun k => k.von == f.id && k.nach == (t.kind w).kennung && k.beschriftung == text) = true := by
   decide +kernel
+
+/-- **Satz:** Die Zeichnung beginnt bei der Frage, ob es nur eine Bitte ist. -/
+theorem ausweis_anfang : (diagramm.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["bitte"] := by decide +kernel
 
 /-- **Satz:** Jeder Kasten hat einen Link. -/
 theorem ausweis_verlinkt : alleKnotenVerlinkt diagramm = true := by decide +kernel

@@ -22,7 +22,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 1 bis 10, 14 und 14a SPG
 * **VwGH 99/01/0427** (Dokumentnummer `JWR_1999010427_20001115X02`): Die Sicherheitspolizei »umfasst nämlich nur die Abwehr allgemeiner, nicht bereichsspezifischer Gefahren«.
 * **VwGH Ro 2025/01/0005** (`ECLI:AT:VWGH:2026:RO2025010005.J02`): Kommen mehrere Behörden in Betracht, zählt ein Betretungsverbot zu jener, in deren Gebiet »die Ausübung von Befehlsgewalt begonnen wurde«.
 * **VwGH 2013/01/0059** (Dokumentnummer `JWR_2013010059_20130529X02`): Für die örtliche Zuständigkeit bei Bescheiden gelten »die subsidiär heranzuziehenden Bestimmungen des § 3 AVG«.
-* **VwGH Ra 2025/03/0051** (`ECLI:AT:VWGH:2026:RA2025030051.L01`), zum Waffengesetz: »Polizeischüler, die noch nicht die zwölfmonatige Basisausbildung absolviert haben«, sind noch keine Organe des öffentlichen Sicherheitsdienstes.
+* **VwGH Ra 2025/03/0051** (`ECLI:AT:VWGH:2026:RA2025030051.L01`), zum Waffengesetz: »Polizeischüler, die noch nicht die zwölfmonatige Basisausbildung absolviert haben«, zählen noch nicht zu den Organen, die § 22 Abs 2 Z 2 WaffG beim Waffenpass begünstigt.
 
 ## Befunde
 
@@ -34,6 +34,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 1 bis 10, 14 und 14a SPG
 ## Auslegung
 
 * **Behörde und Person:** Das Modell nennt die Behörde, nicht die Dienststelle, bei der man Anzeige erstattet. Eine Anzeige nimmt jede Polizeiinspektion an.
+* **Polizeischüler:** Die Entscheidung Ra 2025/03/0051 betrifft den Waffenpass. Ob Polizeischüler nach § 5 Abs 2 SPG schon Organe sind, beantwortet das Modell nicht.
 * **Flughafen Wien-Schwechat:** Auch die Teile in Fischamend, Klein-Neusiedl und Schwadorf gehören zum Gebiet der Landespolizeidirektion, der Rest dieser Gemeinden nicht.
 
 ## Zeitlicher Bereich
@@ -87,8 +88,8 @@ def Polizeistadt.land : Polizeistadt → Land
 
 inductive Ort where
   | stadt (s : Polizeistadt)
-  /-- Jeder andere Ort in diesem Land. -/
-  | andererOrt (l : Land)
+  /-- Jeder andere Ort in diesem Land. In Wien gibt es keinen: Ganz Wien fällt unter § 8. -/
+  | andererOrt (l : Land) (nichtWien : l ≠ .wien := by decide)
   deriving DecidableEq, Repr
 
 inductive Behoerde where
@@ -112,7 +113,7 @@ inductive Behoerde where
     * @key p14/abs1/satz1 -/
 def Ort.ersteInstanz : Ort → Behoerde
   | .stadt _ => .landespolizeidirektion
-  | .andererOrt _ => .bezirksverwaltungsbehoerde
+  | .andererOrt .. => .bezirksverwaltungsbehoerde
 
 /-- § 4 Abs 1 und 2: Welche Behörde steht darüber?
     * @key p4/abs1
@@ -122,12 +123,24 @@ def Behoerde.vorgesetzte : Behoerde → Option Behoerde
   | .landespolizeidirektion => some .innenministerium
   | .innenministerium => none
 
-/-- § 14 Abs 1 Satz 2 und 3, Abs 2 Satz 1: Darf die Behörde in dieser Sache selbst handeln? `vorbehalten`: Eine vorgesetzte Behörde hat die Sache an sich gezogen. `neueWeisung`: Sie hat danach wieder eine Weisung erteilt.
-    Den Vorbehalt muss die angewiesene Behörde im Akt festhalten und der vorgesetzten eine Kopie schicken.
+/-- Ob sich eine vorgesetzte Behörde die Sache vorbehalten hat. -/
+inductive Vorbehalt where
+  | keiner
+  /-- Eine schon laufende Amtshandlung, durch Weisung (Abs 1). `neueWeisung`: Danach hat sie die untere Behörde wieder angewiesen. -/
+  | amtshandlung (neueWeisung : Bool)
+  /-- Bestimmte Angelegenheiten für ein ganzes Bundesland (Abs 2), solange der Vorbehalt gilt. -/
+  | angelegenheit
+  deriving DecidableEq, Repr
+
+/-- § 14 Abs 1 Satz 2 und 3, Abs 2 Satz 1: Darf die untere Behörde in dieser Sache selbst handeln?
+    Den Vorbehalt nach Abs 1 muss die angewiesene Behörde im Akt festhalten und der vorgesetzten eine Kopie schicken.
     * @key p14/abs1/satz2
     * @key p14/abs1/satz3
     * @key p14/abs2/satz1 -/
-def darfWeiterHandeln (vorbehalten neueWeisung : Bool) : Bool := !vorbehalten || neueWeisung
+def darfWeiterHandeln : Vorbehalt → Bool
+  | .keiner => true
+  | .amtshandlung neueWeisung => neueWeisung
+  | .angelegenheit => false
 
 /-- § 14 Abs 3: Dürfen Beamte außerhalb ihres Gebiets handeln? `niemandRechtzeitig`: Keine zuständige Behörde kann rechtzeitig handeln. `raschUndZweckmaessig`: Es dient sonst einer raschen und zweckmäßigen Besorgung.
     * @key p14/abs3/satz1 -/
@@ -182,6 +195,7 @@ def beschwerdeinstanz (s : Sachgebiet) : Option Rechtsweg := if s == .sicherheit
 
 /-- Wer für die Sicherheitsbehörde auftritt. -/
 inductive Bediensteter where
+  /-- Angehöriger des Wachkörpers Bundespolizei. Zu Polizeischülern siehe Auslegung. -/
   | bundespolizist
   | gemeindewache
   /-- Jurist einer Sicherheitsbehörde. `ermaechtigt`: zur Ausübung unmittelbarer Befehls- und Zwangsgewalt. -/
@@ -256,9 +270,9 @@ def fundstelle : Fundort → Annahme
 
 /-- Befund: In den genannten Städten ist es die Landespolizeidirektion, sonst die Bezirksverwaltungsbehörde. Keine dieser Städte liegt in Vorarlberg. -/
 theorem spg_polizeistaedte :
-    (∀ s, (Ort.stadt s).ersteInstanz = .landespolizeidirektion) ∧ (∀ l, (Ort.andererOrt l).ersteInstanz = .bezirksverwaltungsbehoerde) ∧
+    (∀ s, (Ort.stadt s).ersteInstanz = .landespolizeidirektion) ∧ (∀ l h, (Ort.andererOrt l h).ersteInstanz = .bezirksverwaltungsbehoerde) ∧
     (∀ s : Polizeistadt, s.land ≠ .vorarlberg) := by
-  refine ⟨fun _ => rfl, fun _ => rfl, ?_⟩
+  refine ⟨fun _ => rfl, fun _ _ => rfl, ?_⟩
   intro s; cases s <;> decide
 
 /-- Zuordnung der Städte zu den Ländern. -/
@@ -270,10 +284,11 @@ theorem spg_polizeistaedte_land :
     Polizeistadt.flughafenteil.land = .niederoesterreich ∧ Polizeistadt.wien.land = .wien := by
   decide
 
-/-- Von der Bezirksverwaltungsbehörde geht es über die Landespolizeidirektion zum Innenministerium. Zieht eine vorgesetzte Behörde die Sache an sich, darf die untere erst nach neuer Weisung weiterhandeln. -/
+/-- Von der Bezirksverwaltungsbehörde geht es über die Landespolizeidirektion zum Innenministerium. Zieht eine vorgesetzte Behörde eine Amtshandlung an sich, darf die untere erst nach neuer Weisung weiterhandeln. -/
 theorem spg_instanzen :
     Behoerde.bezirksverwaltungsbehoerde.vorgesetzte = some .landespolizeidirektion ∧ Behoerde.landespolizeidirektion.vorgesetzte = some .innenministerium ∧
-    Behoerde.innenministerium.vorgesetzte = none ∧ darfWeiterHandeln false false = true ∧ darfWeiterHandeln true false = false ∧ darfWeiterHandeln true true = true := by
+    Behoerde.innenministerium.vorgesetzte = none ∧ darfWeiterHandeln .keiner = true ∧ darfWeiterHandeln (.amtshandlung false) = false ∧ darfWeiterHandeln (.amtshandlung true) = true ∧
+    darfWeiterHandeln .angelegenheit = false := by
   decide
 
 /-- Befund: Pass, Waffen und Versammlungen gehören zur Sicherheitsverwaltung, Verkehrskontrolle, Aufklärung von Straftaten und örtliche Sicherheitspolizei nicht. Nur für die Sicherheitspolizei bestimmt § 14a das Gericht. -/

@@ -1,3 +1,4 @@
+import AustrianLawLean.SPG.Betretungsverbot
 import AustrianLawLean.SPG.BetretungsverbotAblauf
 import AustrianLawLean.SPG.Durchsuchung
 import AustrianLawLean.SPG.Festnahme
@@ -57,13 +58,14 @@ theorem frage_kind_nachts_polizei :
     nachtsHeimbringen 13 120 true true ja = ja ∧ nachtsHeimbringen 14 120 true true ja = nein ∧ nachtsHeimbringen 13 120 true true nein = nein ∧ wohin false false false = .jugendhilfeEntscheidet := by decide
 
 open SPG.BetretungsverbotAblauf in
-/-- **Frage:** Kann die Polizei Sie aus Ihrer eigenen Wohnung weisen? **Antwort:** Ja, wenn zu erwarten ist, dass Sie dort jemanden angreifen, und der Eingriff verhältnismäßig ist. Sie müssen in Österreich Ihre Schlüssel abgeben, dürfen aber dringend Benötigtes mitnehmen. Nennen Sie eine Adresse für Post, sonst darf Post dazu ohne Zustellversuch hinterlegt werden. Eine Beschwerde ist binnen sechs Wochen beim Landesverwaltungsgericht möglich. -/
+/-- **Frage:** Kann die Polizei Sie aus Ihrer eigenen Wohnung weisen? **Antwort:** Ja, wenn zu erwarten ist, dass Sie dort jemanden angreifen, und der Eingriff verhältnismäßig ist. Sie müssen in Österreich Ihre Schlüssel abgeben, dürfen aber dringend Benötigtes mitnehmen. Melden Sie sich binnen fünf Tagen bei einer Beratungsstelle für Gewaltprävention; das ist Pflicht, solange die Behörde das Verbot nicht aufhebt. Nennen Sie eine Adresse für Post, sonst darf Post dazu ohne Zustellversuch hinterlegt werden. Beschweren können Sie sich beim Landesverwaltungsgericht binnen sechs Wochen, gerechnet ab dem Tag, an dem Sie von der Rechtsverletzung erfahren. -/
 theorem frage_eigene_wohnung_verlassen :
     eigeneWohnung ja ja = ja ∧ eigeneWohnung nein ja = nein ∧ (Lage.schritte ⟨true, true⟩).contains .schluesselAbnehmen = true ∧ (Lage.schritte ⟨true, true⟩).contains .packenLassen = true ∧
-    hinterlegungOhneVersuch true false = true ∧ beschwerdeMoeglich .persoenlich false = true := by decide
+    hinterlegungOhneVersuch true false = true ∧ beschwerdeMoeglich .persoenlich false = true ∧
+    SPG.Betretungsverbot.kontaktfristEnde 0 = 5 ∧ SPG.Betretungsverbot.beratungsFolge 0 true ⟨none, false⟩ = .entfaellt := by decide
 
 open SPG.Sicherstellung in
-/-- **Frage:** Die Polizei hat bei einem Streit Ihren Baseballschläger mitgenommen. Bekommen Sie ihn zurück? **Antwort:** Ja, sobald keine Gefahr mehr besteht. Beantragen Sie die Rückgabe in Österreich innerhalb von sechs Monaten. Sonst verfällt die Sache von selbst, wenn sie noch gefährlich ist oder die Behörde keinen Eigentümer kennt. Lassen Sie sich die Abnahme bestätigen. -/
+/-- **Frage:** Die Polizei hat bei einem Streit Ihren Baseballschläger mitgenommen. Bekommen Sie ihn zurück? **Antwort:** Ja, sobald keine Gefahr mehr besteht. Halten Sie schon die Abnahme für rechtswidrig, haben Sie in Österreich nur sechs Wochen für die Beschwerde beim Landesverwaltungsgericht, gerechnet ab dem Tag, an dem Sie von der Rechtsverletzung erfahren. Die Rückgabe beantragen Sie innerhalb von sechs Monaten ab der Abnahme. Sonst verfällt die Sache von selbst, wenn sie noch gefährlich ist oder die Behörde keinen Eigentümer kennt. Lassen Sie sich die Abnahme bestätigen. -/
 theorem frage_sache_abgenommen :
     (Grund.angriff ja).verbleib false true = .ausfolgen ∧ (Grund.angriff ja).bestaetigung = true ∧ Hindernis.verfall ⟨true, false, none, false⟩ ⟨2026, 1, 10⟩ ⟨2026, 7, 11⟩ = .durchZeitablauf ∧
     Hindernis.verfall ⟨true, false, some ⟨2026, 3, 1⟩, false⟩ ⟨2026, 1, 10⟩ ⟨2026, 7, 11⟩ = .keiner := by
@@ -77,7 +79,7 @@ theorem frage_fund_abholen :
   decide +kernel
 
 open SPG.Zwang in
-/-- **Frage:** Darf die Polizei Ihnen bei jeder Festnahme Handschellen anlegen? **Antwort:** Nein, nur wenn es nötig ist, etwa weil Sie sich wehren oder flüchten könnten. Vorher muss sie in Österreich den Zwang ankündigen, außer sie muss einen Angriff sofort abwehren. War schon die Festnahme rechtswidrig, sind es auch die Handschellen. Wehren Sie sich nicht, sondern beschweren Sie sich binnen sechs Wochen beim Landesverwaltungsgericht. -/
+/-- **Frage:** Darf die Polizei Ihnen bei jeder Festnahme Handschellen anlegen? **Antwort:** Nein, nur wenn es nötig ist, etwa weil Sie sich wehren oder flüchten könnten. Vorher muss sie in Österreich den Zwang ankündigen, außer sie muss einen Angriff sofort abwehren. War schon die Festnahme rechtswidrig, sind es auch die Handschellen. Wehren Sie sich nicht, sondern beschweren Sie sich beim Landesverwaltungsgericht; dafür haben Sie sechs Wochen ab dem Tag, an dem Sie von der Rechtsverletzung erfahren. -/
 theorem frage_handschellen :
     Zwangslage.erlaubt ⟨ja, false, nein, ja⟩ = nein ∧ Zwangslage.erlaubt ⟨ja, false, ja, ja⟩ = ja ∧ Zwangslage.erlaubt ⟨nein, false, ja, ja⟩ = nein ∧ mussAndrohen true false nein = ja ∧ mussAndrohen true true ja = nein := by decide
 

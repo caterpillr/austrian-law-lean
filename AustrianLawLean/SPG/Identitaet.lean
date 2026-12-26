@@ -34,7 +34,7 @@ Gesucht in der Judikatur des OGH, des VwGH und des VfGH nach § 35 SPG.
 
 ## Auslegung
 
-* **Fehlt der Grund:** Ob man trotzdem mitwirken muss, solange die Polizei es verlangt, sagt § 35 nicht. Das Modell antwortet `offen`. Wehren kann man sich mit einer Beschwerde beim Landesverwaltungsgericht binnen sechs Wochen (§ 88 SPG).
+* **Fehlt der Grund:** Ob man trotzdem mitwirken muss, solange die Polizei es verlangt, sagt § 35 nicht. Das Modell antwortet `offen`. Wehren kann man sich mit einer Beschwerde beim Landesverwaltungsgericht binnen sechs Wochen ab Kenntnis (§ 88 SPG).
 * **Kontrollen im Zug und auf der Straße** (Z 6): Eine Kontrolle, die ohne Auswahl jeden erfasst, hält das Modell für unzulässig. Ob eine Kontrolle so gemeint ist, bleibt Eingabe.
 * **Weigerung:** Das SPG droht für die bloße Weigerung keine eigene Strafe an (§§ 81 bis 84). Die Polizei darf die Feststellung aber mit Zwang durchsetzen (`SPG.Zwang`).
 

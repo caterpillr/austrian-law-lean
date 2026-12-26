@@ -15,7 +15,7 @@ Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index
 * **Kein Ausweis dabei?** Name, Geburtsdatum und Adresse können Sie auch sagen. Reicht das der Polizei zu Recht nicht, darf sie weiter nachforschen.
 * **Auto oder Motorrad:** Führerschein und Zulassungsschein müssen Sie beim Fahren mithaben und auf Verlangen zeigen.
 * **Ohne Pass aus der EU, dem EWR oder der Schweiz:** Sie müssen das Reisedokument oder den Aufenthaltstitel mithaben oder binnen etwa einer Stunde holen können. Für manche Angehörige von EU-Bürgern gilt das nicht.
-* **Wehren Sie sich nicht körperlich.** Halten Sie die Kontrolle für rechtswidrig, können Sie sich binnen sechs Wochen beim Landesverwaltungsgericht beschweren.
+* **Wehren Sie sich nicht körperlich.** Halten Sie die Kontrolle für rechtswidrig, können Sie sich beim Landesverwaltungsgericht beschweren. Die Frist beträgt sechs Wochen ab dem Tag, an dem Sie von der Rechtsverletzung erfahren.
 
 Nicht im Baum: die Festnahme, Kontrollen nach einer Verwaltungsübertretung, bei der man Sie ertappt hat (auch dann müssen Sie sagen, wer Sie sind), und internationale Verkehrswege.
 

@@ -108,12 +108,12 @@ theorem spg_fund_verkauf :
     darfVerkaufen ja nein = ja ∧ darfVerkaufen nein ja = ja ∧ darfVerkaufen nein nein = nein ∧ darfVerkaufen offen nein = offen := by
   decide
 
-/-- Befund: Ein Fund um 80 Euro, angezeigt am 10. Jänner 2026, ist vom 11. Juli bis 21. August abholbar. Ein Fund um 300 Euro ist ab 11. Jänner 2027 abholbar und verfällt erst zwei Monate nach der Verständigung. -/
+/-- Befund: Ein Fund um 80 Euro, angezeigt am 10. Jänner 2026, ist vom 11. Juli bis 21. August abholbar. Ein Fund um 300 Euro (und jeder über 100 Euro) ist ab 11. Jänner 2027 abholbar und verfällt erst zwei Monate nach der Verständigung. -/
 theorem spg_finder_abholfrist :
     let a : Datum := ⟨2026, 1, 10⟩
     finder a 8000 none ⟨2026, 7, 10⟩ = .nochNicht ∧ finder a 8000 none ⟨2026, 7, 11⟩ = .abholbar ∧ finder a 8000 none ⟨2026, 8, 21⟩ = .abholbar ∧
     finder a 8000 none ⟨2026, 8, 22⟩ = .verfallen ∧ finder a 10000 none ⟨2026, 8, 22⟩ = .verfallen ∧ finder a 30000 none ⟨2027, 1, 10⟩ = .nochNicht ∧
-    finder a 30000 none ⟨2029, 1, 11⟩ = .abholbar ∧ finder a 30000 (some ⟨2027, 1, 20⟩) ⟨2027, 3, 20⟩ = .abholbar ∧ finder a 30000 (some ⟨2027, 1, 20⟩) ⟨2027, 3, 21⟩ = .verfallen := by
+    finder a 10001 none ⟨2029, 1, 11⟩ = .abholbar ∧ finder a 30000 none ⟨2029, 1, 11⟩ = .abholbar ∧ finder a 30000 (some ⟨2027, 1, 20⟩) ⟨2027, 3, 20⟩ = .abholbar ∧ finder a 30000 (some ⟨2027, 1, 20⟩) ⟨2027, 3, 21⟩ = .verfallen := by
   decide +kernel
 
 end AustrianLawLean.SPG.Fundamt

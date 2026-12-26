@@ -30,7 +30,8 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 19, 32 und 34 SPG; zu §
 ## Auslegung
 
 * **Ablehnung der Hilfe:** Wann ein Mensch wirksam ablehnt, etwa ein Kind oder jemand in einer psychischen Krise, regelt § 19 nicht. Das ist Eingabe. Für psychisch kranke Menschen siehe `UbG.Polizei`.
-* **Lebensgefährliche Eingriffe:** Der Satz, dass sie nur zur Rettung von Leben zulässig sind, steht in § 32 Abs 2. Ob er auch für Eingriffe bei Unbeteiligten nach Abs 1 gilt, sagt das Gesetz nicht ausdrücklich; das Modell antwortet dort `offen`.
+* **Lebensgefährliche Eingriffe:** Der Satz, dass sie nur zur Rettung von Leben zulässig sind, steht in § 32 Abs 2 bei den Eingriffen gegen den Verantwortlichen. Das Modell wendet ihn auch bei Unbeteiligten an (Abs 1).
+  Die Erläuterungen (RV 148 BlgNR XVIII. GP, zu § 33 des Entwurfs) verlangen dort „ein verschärftes Verhältnismäßigkeitskalkül“, der Schutz kann also nicht schwächer sein. Ausdrücklich steht das nicht im Gesetz.
 
 ## Zeitlicher Bereich
 
@@ -38,6 +39,7 @@ Gesucht in der Judikatur des OGH und des VwGH nach §§ 19, 32 und 34 SPG; zu §
 
 ## Nicht modelliert
 
+* @nicht-modelliert p19/abs2/z1: siehe `SPG.Gefahrenabwehr`; bei einer allgemeinen Gefahr geht es nach den Regeln über die öffentliche Sicherheit weiter.
 * Ob eine Gefährdung besteht, wie groß der Schaden wäre und ob der Eingriff verhältnismäßig ist, sind Eingaben.
 * Ersatz für Sachen, die die Polizei dabei benützt (§ 92 Z 2 SPG).
 
@@ -89,21 +91,17 @@ inductive Schritt where
   | helfen
   /-- Zuständige Behörde, Rettung oder Feuerwehr verständigen. -/
   | verstaendigen
-  /-- Nach den Regeln über die öffentliche Sicherheit vorgehen (§§ 20 bis 26). -/
-  | gefahrenabwehr
   deriving DecidableEq, Repr
 
-/-- § 19 Abs 2: Was muss die Polizei tun? `verdacht`: Es gibt Grund zur Annahme einer Gefährdung. `allgemeineGefahr`: siehe `SPG.GefaehrlicherAngriff.allgemeineGefahr`.
+/-- § 19 Abs 2: Was muss die Polizei tun? `verdacht`: Es gibt Grund zur Annahme einer Gefährdung.
     * @key p19/abs2/satz1
     * @key p19/abs2/satz2
     * @key p19/abs2/satz3
-    * @key p19/abs2/z1
     * @key p19/abs2/z2 -/
-def Lage.muss (l : Lage) (verdacht allgemeineGefahr : Wertung) : Schritt → Wertung
+def Lage.muss (l : Lage) (verdacht : Wertung) : Schritt → Wertung
   | .nachsehen => und verdacht (ofBool (l.abwehr != .andere))
   | .helfen => l.hilfspflicht
   | .verstaendigen => und l.gefaehrdet (ofBool (l.abwehr != .andere && !l.andereEingeschritten))
-  | .gefahrenabwehr => allgemeineGefahr
 
 /-- § 32 Abs 1 und 2: Eingriff in ein fremdes Recht, um zu helfen. -/
 structure Eingriff where
@@ -128,7 +126,7 @@ structure Eingriff where
 def Eingriff.erlaubt (e : Eingriff) : Wertung :=
   let leben := if e.lebensgefaehrdend then e.rettetLeben else ja
   und (und e.hilfspflicht (und e.erforderlich e.verhaeltnismaessig))
-    (oder (und e.schadenUeberwiegt (oder leben offen)) (und e.beimVerantwortlichen leben))
+    (und leben (oder e.schadenUeberwiegt e.beimVerantwortlichen))
 
 /-- Was die Polizei gegenüber jemandem tut, der etwas wissen könnte. -/
 inductive Mittel where
@@ -162,19 +160,18 @@ theorem spg_hilfe_endet :
 /-- Befund: Bei bloßem Verdacht muss die Polizei nachsehen, noch nicht helfen. Besteht die Gefahr, muss sie helfen und die Zuständigen verständigen, Letzteres auch, wenn der Gefährdete ablehnt. -/
 theorem spg_hilfe_schritte :
     let l := beispielVerletzter
-    { l with gefaehrdet := offen }.muss ja nein .nachsehen = ja ∧ { l with gefaehrdet := offen }.muss ja nein .helfen = offen ∧
-    l.muss nein nein .nachsehen = nein ∧ { l with abwehr := .andere }.muss ja nein .nachsehen = nein ∧ l.muss ja nein .helfen = ja ∧
-    l.muss ja nein .verstaendigen = ja ∧ { l with lehntAb := ja }.muss ja nein .verstaendigen = ja ∧ { l with andereEingeschritten := true }.muss ja nein .verstaendigen = nein ∧
-    { l with abwehr := .andere }.muss ja nein .verstaendigen = nein ∧ { l with gefaehrdet := nein }.muss ja nein .verstaendigen = nein ∧
-    l.muss ja ja .gefahrenabwehr = ja ∧ l.muss ja nein .gefahrenabwehr = nein := by
+    { l with gefaehrdet := offen }.muss ja .nachsehen = ja ∧ { l with gefaehrdet := offen }.muss ja .helfen = offen ∧
+    l.muss nein .nachsehen = nein ∧ { l with abwehr := .andere }.muss ja .nachsehen = nein ∧ l.muss ja .helfen = ja ∧
+    l.muss ja .verstaendigen = ja ∧ { l with lehntAb := ja }.muss ja .verstaendigen = ja ∧ { l with andereEingeschritten := true }.muss ja .verstaendigen = nein ∧
+    { l with abwehr := .andere }.muss ja .verstaendigen = nein ∧ { l with gefaehrdet := nein }.muss ja .verstaendigen = nein := by
   decide
 
-/-- Befund: Die Tür des Verletzten darf aufgebrochen werden. Bei Unbeteiligten muss der drohende Schaden erheblich größer sein, beim Verantwortlichen nicht. Lebensgefährlich nur, um Leben zu retten. -/
+/-- Befund: Die Tür des Verletzten darf aufgebrochen werden. Bei Unbeteiligten muss der drohende Schaden erheblich größer sein, beim Verantwortlichen nicht. Lebensgefährlich nur, um Leben zu retten; bei Unbeteiligten ist das Auslegung nach den Erläuterungen. -/
 theorem spg_hilfe_eingriff :
     let e : Eingriff := ⟨ja, ja, ja, ja, nein, false, nein⟩
     e.erlaubt = ja ∧ { e with schadenUeberwiegt := nein }.erlaubt = nein ∧ { e with schadenUeberwiegt := nein, beimVerantwortlichen := ja }.erlaubt = ja ∧
     { e with schadenUeberwiegt := nein, beimVerantwortlichen := ja, verhaeltnismaessig := nein }.erlaubt = nein ∧ { e with erforderlich := nein }.erlaubt = nein ∧
-    { e with hilfspflicht := nein }.erlaubt = nein ∧ { e with lebensgefaehrdend := true }.erlaubt = offen ∧ { e with lebensgefaehrdend := true, rettetLeben := ja }.erlaubt = ja ∧
+    { e with hilfspflicht := nein }.erlaubt = nein ∧ { e with lebensgefaehrdend := true }.erlaubt = nein ∧ { e with lebensgefaehrdend := true, rettetLeben := ja }.erlaubt = ja ∧
     { e with schadenUeberwiegt := nein, beimVerantwortlichen := ja, lebensgefaehrdend := true }.erlaubt = nein ∧
     { e with schadenUeberwiegt := nein, beimVerantwortlichen := ja, lebensgefaehrdend := true, rettetLeben := ja }.erlaubt = ja := by
   decide
