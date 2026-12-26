@@ -1,0 +1,23 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000750",
+  "indizes": [
+    "55 Naturschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ Naturschutzgebietsverordnung",
+      "gesetzesnummer": "20000750",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40088817",
+      "hash": "sha256:1fa9343802af6f33130afa0acae5b41029bf1d22aef80ba8664b2bf446cea05f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/DonauAuen.lean"
+      ],
+      "land": "Niederösterreich"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000679",
+  "indizes": [
+    "57 Sport, Camping"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ Biosphärenpark Wienerwald G",
+      "gesetzesnummer": "20000679",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40006538",
+      "hash": "sha256:7ae874673c0d34c9fd1563a1f1e0e3473221f8ccba75ab1696fc1ace898a26e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Niederösterreich"
+    }
+  ]
+}

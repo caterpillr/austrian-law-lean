@@ -70,7 +70,8 @@ Maßeinheit noch Rundung; ein Verhältnis in Monaten wäre ebenso lesbar). (4) D
 
 ## Nicht modelliert
 
-* Die Höhe des Entgelts selbst (§ 7 Abs 1, 4 bis 6, § 8, § 12: Mindestlohntarif des Bundeseinigungsamtes, Ortsgebrauch).
+* Die Beträge des Entgelts selbst (§ 7 Abs 1 und 4, Mindestlohntarif des Bundeseinigungsamtes, Ortsgebrauch); die Rechnung aus den
+  Entgeltanteilen, Materialkostenersatz und Maßstab (§ 7 Abs 5 und 6, §§ 8 und 12): `HbG.Verguetung`.
 * Die Anrechnung der Tage nach § 14 Abs 3 neben Abs 1 und 2 und das Zusammentreffen mehrerer Krankenstände in einem Dienstjahr;
   die Verweisung des § 14a auf das EFZG.
 * Der Urlaubsverbrauch, das Verhältnis zum Urlaubsentgelt nach § 6 UrlG.

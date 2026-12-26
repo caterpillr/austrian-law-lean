@@ -86,7 +86,64 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean",
         "AustrianLawLean/VbgNatSchG/Baeume.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. NatSchG",
+      "gesetzesnummer": "20000466",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LVB40038797",
+      "hash": "sha256:3586bdb81162cbe376059140291e3cd10cefb8bdb151fdb94e5202fddc81b4cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. NatSchG",
+      "gesetzesnummer": "20000466",
+      "art": "§",
+      "nummer": "26a",
+      "dokumentnummer": "LVB40038820",
+      "hash": "sha256:7356afbc8ba7c30b0323633a6561aaedc2893e09cb8eec3c3d2fc133c68eb929",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. NatSchG",
+      "gesetzesnummer": "20000466",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LVB40006408",
+      "hash": "sha256:f2e634b79bb16821a757f81a273e1b617918ab1a2721eb8dbe45b30ed1aea72d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. NatSchG",
+      "gesetzesnummer": "20000466",
+      "art": "§",
+      "nummer": "27a",
+      "dokumentnummer": "LVB40038821",
+      "hash": "sha256:94aaf40c9cc9dcbf5646eac6f7c9c7bacf68f1799258c3a5735fe648556ef523",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Formen.lean"
       ],
       "land": "Vorarlberg"
     }

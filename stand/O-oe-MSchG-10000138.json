@@ -18,6 +18,104 @@
       "dateien": [
         "AustrianLawLean/OoeMSchG/Schulgeld.lean"
       ]
+    },
+    {
+      "kurz": "O.ö. MSchG",
+      "gesetzesnummer": "10000138",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO12001492",
+      "hash": "sha256:960bbd339108323d5f70c5bccf7e6aa531e4aebc9d93015bd878d6bb41ff7c12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeMSchG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "O.ö. MSchG",
+      "gesetzesnummer": "10000138",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LOO12001495",
+      "hash": "sha256:0fd4978ccd5d4f5691596c50631541dd5b70af12e799d71219921f009c5f10c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeMSchG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "O.ö. MSchG",
+      "gesetzesnummer": "10000138",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LOO12001496",
+      "hash": "sha256:c2ac3c6716654742db6db18ce991383d25af42422cb9099e99ef5a674c67bc98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeMSchG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "O.ö. MSchG",
+      "gesetzesnummer": "10000138",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LOO12001497",
+      "hash": "sha256:e6c415af556c900e0725ce466855daf99595b38f7617905c4c1a5b569d03a628",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeMSchG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "O.ö. MSchG",
+      "gesetzesnummer": "10000138",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LOO12001498",
+      "hash": "sha256:92c804c60209bb54e58044dc5e991ca3b681e81bb47947d03eccccbb9cce8d34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeMSchG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "O.ö. MSchG",
+      "gesetzesnummer": "10000138",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LOO12001499",
+      "hash": "sha256:a3a79ab38a5585702da737d2a2d7c59ecc61894f320392a363eb7b26a809c1e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeMSchG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "O.ö. MSchG",
+      "gesetzesnummer": "10000138",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LOO12001503",
+      "hash": "sha256:b60735d9db7da3a2639df3aa6c035aa05145bbe5752feada322430a66cea7295",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/OoeMSchG/Foerderung.lean"
+      ]
     }
   ]
 }

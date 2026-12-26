@@ -1,0 +1,24 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000422",
+  "indizes": [
+    "50 Landwirtschaft (L)",
+    "50/30 Landeskultur, Natur- und Landschaftsschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr. VO NSG Lainzer Tiergarten",
+      "gesetzesnummer": "20000422",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40014114",
+      "hash": "sha256:f000b67afae3c0f89c7c2b6482bd45b558a0fb873872e16d0ce1c2181e26896e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Schutzgebiete/Beispiele.lean"
+      ],
+      "land": "Wien"
+    }
+  ]
+}

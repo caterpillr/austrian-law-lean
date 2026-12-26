@@ -1,0 +1,23 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000678",
+  "indizes": [
+    "55 Naturschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ VO Nationalpark Thayatal",
+      "gesetzesnummer": "20000678",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40023254",
+      "hash": "sha256:e73279c560203fb7574c2ff31654875b8cda1ab3592c81defc146570c925de41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/Thayatal.lean"
+      ],
+      "land": "Niederösterreich"
+    }
+  ]
+}

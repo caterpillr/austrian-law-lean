@@ -1,0 +1,37 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000676",
+  "indizes": [
+    "55 Naturschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ VO Nationalpark Donau-Auen",
+      "gesetzesnummer": "20000676",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40036552",
+      "hash": "sha256:19706cd31f363c6e364fccd912df490041e5bf3f129c481e2040bed9a9c30507",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/DonauAuen.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ VO Nationalpark Donau-Auen",
+      "gesetzesnummer": "20000676",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40036555",
+      "hash": "sha256:126466adcee91e75da467069c6002922b2ad74d904e237b8c1d8a1175029c083",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/Nationalparks/DonauAuen.lean"
+      ],
+      "land": "Niederösterreich"
+    }
+  ]
+}

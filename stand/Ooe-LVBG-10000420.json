@@ -79,6 +79,289 @@
       "dateien": [
         "AustrianLawLean/OoeLVBG/Kuendigung.lean"
       ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LOO40022560",
+      "hash": "sha256:5aec92a50ffce41c61bda3420f800d34e46cab8f0eacad5a40fbd385808495eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "23a",
+      "dokumentnummer": "LOO40000919",
+      "hash": "sha256:e7715b54f96089160ad96abb4418c4ac5e8d25713f73264c18e728f613d1be67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "23b",
+      "dokumentnummer": "LOO40000920",
+      "hash": "sha256:9de2be74b99518ea146f259581764f006ce3d247ac4ae3517f72085931cfd94f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "23c",
+      "dokumentnummer": "LOO40000921",
+      "hash": "sha256:174cc57c9eaedaa455f75871c668dc4180b9eedd3f6f3771b60e0af23e0d1f79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "23d",
+      "dokumentnummer": "LOO40000922",
+      "hash": "sha256:ae2081b974e1fca743590110cb88a792656be0a822c383fe1989142c733e36fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "23e",
+      "dokumentnummer": "LOO40000923",
+      "hash": "sha256:1defed768710fee22ec7355ae1f80fc5bb929c0ea7034e7e35e860cdba0b44fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "23f",
+      "dokumentnummer": "LOO40011652",
+      "hash": "sha256:622d0a20814ce3264f26bfa4b2f8cd97ec4716e46c10693fe1bdcb71aa36b272",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LOO40015970",
+      "hash": "sha256:d02fd6c6ab5651afe48820782dd91985dfde852ed4a5ecc21bb810449ace34f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Dienstverhinderung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "LOO40011668",
+      "hash": "sha256:6ec22b79d0156a34ef5d15fc484d1e83544ff40a6a35245fc55fe62519a910a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Dienstverhinderung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LOO40000894",
+      "hash": "sha256:938082f4caaa97a1e7e4f25ea52a86b4293b8c0d8adb0fdcab5a9a7d4a043b41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LOO40017452",
+      "hash": "sha256:3ce7cef265e5274f36fd6318214be33d0d16d722558898acada4bc101e5a3ea5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LOO40015973",
+      "hash": "sha256:8a4f1269e76b118e0835fdc92ac9407ddec6187d8f4b699bed5f7f3987883f59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LOO40015975",
+      "hash": "sha256:aac12dce5ffe612a7400f1df27370e1430bf0c4e9ea6ed4c9c0a6bd7e9faf90f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LOO40015976",
+      "hash": "sha256:cc8a096633fda41318c7e2175fd3453321a8f6738e14e753f1465e9868a39251",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LOO40022565",
+      "hash": "sha256:8dda65ec6749f5d72f97c84d2c31b63d7781c3ff8f23c7de1207335596f1422a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LOO40025409",
+      "hash": "sha256:9993915c15ce0f3ed425cc32f8f4d426484fbb7ef102b0e43aac6525af5b0cf2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LOO40016798",
+      "hash": "sha256:d5f3486dc8b420181ad1cb1d0ff80f1fd24e0bc887f7e9f7b3bb92f3d10d4824",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "LOO12006021",
+      "hash": "sha256:225918221958e3547854a1ab96240555351080c1f975acfd1062e2d70fcbcd8c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LOO40024132",
+      "hash": "sha256:0f3a8c50b9782c1e3abece494fb5cdaa8915eb8007c5ef160d09da0361659026",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Freistellungen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LOO40025411",
+      "hash": "sha256:2e829f6aa5eb0ff77d132a53efaf084470e199b3c99b5364951e42f011699838",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeLVBG/Ausbildungskosten.lean"
+      ],
+      "historisch": [
+        "LOO40015985"
+      ]
     }
   ]
 }
