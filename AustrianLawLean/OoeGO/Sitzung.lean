@@ -44,6 +44,11 @@ VwGH 14. Dezember 2004, 2004/05/0089 (ECLI:AT:VWGH:2004:2004050089.X02) zur Befa
 Sache; die Funktion `befangen` entscheidet diese Frage nicht (sie ist `wichtigeGruende`). Abfrage „GdO OÖ 1990 §64“ (VwGH):
 1 Rechtssatz (25. Dezember 2026).
 
+VfGH 14. 3. 1997, WII-1/96 (VfSlg 14804), zu einer früheren Fassung des § 31: Der Beschluss ist frühestens in der nächsten Sitzung
+nach dem Einlangen zulässig; eine Sitzung nach acht Wochen oder ein Beschluss erst später macht ihn nicht ungültig. Das betroffene
+Mitglied ist nicht stimmberechtigt. `sitzungRechtzeitig` prüft deshalb nur die Acht-Wochen-Vorgabe, nicht die Gültigkeit; dass
+der Beschluss nicht vor der nächsten Sitzung gefasst wurde, prüft keine Funktion.
+
 ## Befunde
 
 * Beim Misstrauensantrag zählen nur die Antragsberechtigten; das betroffene Mitglied zählt nicht mit. Die Unterschriftenschwelle
@@ -59,7 +64,8 @@ Sache; die Funktion `befangen` entscheidet diese Frage nicht (sie ist `wichtigeG
 
 ## Nicht modelliert
 
-* § 31 Abs 4 Satz 3 und 4 (Vorlage an die Landesregierung, Kundmachung der Abstimmung), § 31a, Abs 5.
+* § 31 Abs 4 Satz 3 und 4 (Vorlage an die Landesregierung, Kundmachung der Abstimmung), Abs 5. § 31a steht in
+  `OoeGO.Vorstand`.
 * § 45 Abs 2a (Einberufung durch die Aufsichtsbehörde) und Abs 4 (Kundmachung).
 * § 46 Abs 1 und 5 (Festsetzung der Tagesordnung, Vertagung).
 * § 54 Abs 1, 2, 4 bis 6 (Inhalt, Schriftführer, Auflegung, Einwendungen, Zustellung).
@@ -94,11 +100,13 @@ def antragGueltig (schriftlich begruendet alsDringlichkeitsantrag : Bool) (unter
     Wertung.und (Wertung.ofBool (schriftlich && begruendet && !alsDringlichkeitsantrag))
       (pruefeZahl unterschriften berechtigte (decide (2 * berechtigte ≤ 3 * unterschriften)))
 
-/-- § 31 Abs 3: Sitzung binnen acht Wochen nach der Einbringung. -/
+/-- § 31 Abs 3: Sitzung binnen acht Wochen nach der Einbringung. `nein` heißt nur, dass diese Vorgabe verfehlt ist; der Antrag und
+ein späterer Beschluss bleiben gültig (VfGH WII-1/96, zu einer früheren Fassung). -/
 def sitzungRechtzeitig (einbringung sitzung : Datum) : Option Wertung :=
   seit beginn31 einbringung (binnenTagen einbringung sitzung 56)
 
-/-- § 31 Abs 3 Satz 2: Mehrheit von zwei Dritteln der Stimmberechtigten (nicht der Anwesenden), in geheimer Abstimmung. -/
+/-- § 31 Abs 3 Satz 2: Mehrheit von zwei Dritteln der Stimmberechtigten (nicht der Anwesenden), in geheimer Abstimmung.
+`stimmberechtigte` enthält das betroffene Mitglied nicht (VfGH WII-1/96). -/
 def angenommen (geheim : Bool) (ja stimmberechtigte : Nat) (stichtag : Datum) : Option Wertung :=
   seit beginn31 stichtag <|
     Wertung.und (Wertung.ofBool geheim) (pruefeZahl ja stimmberechtigte (decide (2 * stimmberechtigte ≤ 3 * ja)))

@@ -589,12 +589,18 @@ prüfbar und aussagekräftig** ist:
    der Webseite. Beim Zerlegen darf nichts verloren gehen (Zählungen, Querverweise, Inhaltsverzeichnis, Navigation, jeder Name in
    Code-Schrift weiter gegen die API aufgelöst).
    **3c. Aufbau und Gestaltung der Webseite (seit 14. 12. 2026, Haralds Vorgaben):**
-   * **Menü:** `MENUE` in `site/build.py` ist die einzige Quelle für das Menü im Kopf und die Übersicht der Startseite. Jede Hauptseite steht
-     dort genau einmal (der Bau prüft es); neue Seiten kommen in eine der fünf Gruppen, nicht als eigener Punkt in den Kopf.
-     Ein Eintrag kann als vierten Teil ein Untermenü (dritte Ebene) tragen; es klappt im Kopf seitlich auf, mobil per Knopf, und fehlt auf der
-     Startseite. „Kleine Vorschriften“ bezieht seines aus `site/gesetzesgruppen.json` (Feld `menuename`, sonst `name`), nicht von Hand.
-     Übersichtsseiten (eine Frage quer über Gesetze oder Länder) stehen nur in `UEBERSICHT_SEITEN` in `site/build.py` (Quelle, Ausgabe,
-     Menüname, Satz); daraus kommen Bau, Untermenü „Übersichten“ und die Tabelle auf `uebersichten.html`.
+   * **Menü (Umbau 26. 12. 2026):** `MENUE` in `site/build.py` ist die einzige Quelle für das Menü im Kopf und die Übersicht der Startseite. Jede
+     Hauptseite steht dort genau einmal (der Bau prüft es); neue Seiten kommen in eine der fünf Gruppen, nicht als eigener Punkt in den Kopf:
+     **Alltag** (kurz nachsehen, was gilt), **Fragen und Fälle**, **Gesetze**, **Was auffällt**, **Projekt**. Vorne steht, was vermutlich zuerst
+     gebraucht wird. Namen sagen ohne Vorwissen, worum es geht („Echte Entscheidungen“ statt „Praxisfälle“). Lange Gruppen haben Zwischentitel.
+     Ein Eintrag kann als vierten Teil ein Untermenü (dritte Ebene) tragen, nur für Nebensachen: dort findet kaum jemand etwas.
+     „Gleichartige Verordnungen“ bezieht seines aus `site/gesetzesgruppen.json` (Feld `menuename`, sonst `name`), nicht von Hand.
+     Übersichtsseiten (eine Frage quer über Gesetze oder Länder) stehen nur in `UEBERSICHT_GRUPPEN` in `site/build.py` (Zwischentitel mit
+     Quelle, Ausgabe, Menüname, Satz); daraus kommen Bau, Menü „Alltag“ und die Tabellen auf `uebersichten.html`. Die vier Lebensbereiche
+     dort (Wohnen, Arbeit, Verkehr, Erben) sind Handarbeit in `site/uebersichten.md`: neue wichtige Fragenseiten dort verlinken.
+   * **Suche:** Seiten (Titel, Name im Menü, Stichwörter), einzelne Fragen und Paragraphen („§ 1319a ABGB“); Regeln in `web/src/lib/suchkern.ts`,
+     Test `web/test/suche.test.ts`. Jede neue Hauptseite bekommt in `site/suche.json` die Wörter, die Leute tippen, die aber nicht im Titel
+     stehen („Angeln“ für „Jagen und Fischen“).
    * **Wort „Bestimmung“ (Haralds Entscheidung 17. 12. 2026):** Auf der Webseite heißen die gezählten Einheiten des RIS (Paragraph, Artikel,
      Anlage, Kopf „§ 0“) **Bestimmungen**, nicht „Dokumente“ (z. B. „9 528 von 269 513 Bestimmungen“); auf `gesetze.html` und `karte.html` steht einmal, was das heißt.
      Andere Bedeutungen von „Dokument“ (Vertrag, PDF, API-Dokumentation) und der Fachbegriff „Dokumentnummer“ bleiben; Code-Bezeichner (`dokumente`) auch.

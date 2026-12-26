@@ -51,7 +51,7 @@ Formalisieren macht Dinge sichtbar, die beim Lesen leicht untergehen. Drei Beisp
   Wege umfasst den anderen, ein Antrag und sein Gegenteil können nie beide durchgehen, und wer dagegen ist, muss
   Nein stimmen, denn Wegbleiben kann den Beschluss durchgehen lassen.
 
-Alle Befunde, nach Themen geordnet, stehen auf der Seite [Befunde](befunde.html).
+Alle Befunde, nach Themen geordnet, stehen auf der Seite [Leicht übersehen](befunde.html).
 
 ## Fragen an das Gesetz
 

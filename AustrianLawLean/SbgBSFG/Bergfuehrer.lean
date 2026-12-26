@@ -57,15 +57,16 @@ keine Entdeckung.
 
 ## Nicht modelliert
 
-* § 1 (Anwendungsbereich), § 2 (Begriffsbestimmungen); § 33 ist nur zum Inkrafttreten (Abs 4) gelesen.
+* §§ 1 bis 3 stehen in `SbgBSFG.Umfang`; § 33 ist nur zum Inkrafttreten (Abs 4) gelesen.
 * Die Z 2 „andere begünstigte Staatsangehörige im Sinn des § 1 Abs 2 BQ-AnerG“: das Modell nimmt die Gleichstellung als Tatsache
   (`Antrag.staatsbuergerschaftOderBegunstigt`) und prüft das Salzburger Berufsqualifikationen-Anerkennungsgesetz nicht.
 * Die Nachweise nach § 13 Abs 2, 4 und 5 (ärztliches Zeugnis, Haftpflichtbestätigung, Zeugnis über die Prüfung), die
-  Anerkennung fremder Ausbildungen (§ 13 Abs 5 Satz 2) und die Dienstleistungsfreiheit (§ 6).
-* Die Canyoningführerbewilligung (§ 3 Z 2) und die Befugnisse nach § 4 und § 5.
+  Anerkennung fremder Ausbildungen (§ 13 Abs 5 Satz 2).
+* Die Canyoningführerbewilligung (§ 3 Z 2) wird hier nicht geprüft; Befugnisse und Dienstleistungsfreiheit (§§ 3 bis 6) stehen in
+  `SbgBSFG.Umfang`.
 * Alter der Nachweise und Genehmigungsfiktion (§ 14), Erlöschen und Entziehung (§ 15), Strafen und Altrechte stehen in
   `SbgBSFG.Befugnis`. Wegen der Fiktion (§ 14 Abs 3) sagt ein `nein` hier nicht, dass keine (fingierte) Bewilligung besteht.
-* Das Verzeichnis und die Abzeichen.
+* Verzeichnis und Abzeichen stehen in `SbgBSFG.Verband`.
 * Dieses Modul prüft nur neue Anträge; das Übergangsrecht (§ 32) steht teilweise in `SbgBSFG.Befugnis`. Materialien nicht gelesen.
 * Die Verlässlichkeit ist im Modell eine Wertung des Aufrufers (`Antrag.verlaesslichSonst`), soweit Abs 3 nichts Gegenteiliges sagt.
 

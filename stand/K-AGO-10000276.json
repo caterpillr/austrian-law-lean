@@ -34,7 +34,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/KtnAGO/Gemeinderat.lean"
+        "AustrianLawLean/KtnAGO/Gemeinderat.lean",
+        "AustrianLawLean/KtnAGO/Vorstand.lean"
       ]
     },
     {
@@ -48,7 +49,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/KtnAGO/Gemeinderat.lean"
+        "AustrianLawLean/KtnAGO/Gemeinderat.lean",
+        "AustrianLawLean/KtnAGO/Vorstand.lean"
       ]
     },
     {
@@ -272,6 +274,93 @@
       "dateien": [
         "AustrianLawLean/KtnAGO/Volksrechte.lean"
       ]
+    },
+    {
+      "kurz": "K-AGO",
+      "gesetzesnummer": "10000276",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LKT40010148",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Vorstand.lean"
+      ],
+      "hash": "sha256:f78e411e2385f9fbab6755c88644555051a7e5768c9c66e96b8c13720b9a099d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "historisch": [
+        "LKT12004978"
+      ]
+    },
+    {
+      "kurz": "K-AGO",
+      "gesetzesnummer": "10000276",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LKT40017173",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Vorstand.lean"
+      ],
+      "hash": "sha256:d42149a3cd63481893f3becc728335e417b11d087146bbc6b7b539dca7c3c370",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26"
+    },
+    {
+      "kurz": "K-AGO",
+      "gesetzesnummer": "10000276",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "LKT12005024",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Vorstand.lean"
+      ],
+      "hash": "sha256:8671b6fd080a009e3f08adf86e386b123c708332a378ced5fd05052e69fb81c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26"
+    },
+    {
+      "kurz": "K-AGO",
+      "gesetzesnummer": "10000276",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "LKT40017195",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Vorstand.lean"
+      ],
+      "hash": "sha256:7de345d0873166f19d3a305cc2b6a5aac610f8ef982e5610e69aa8a6853b7f21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26"
+    },
+    {
+      "kurz": "K-AGO",
+      "gesetzesnummer": "10000276",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LKT40020034",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Vorstand.lean"
+      ],
+      "hash": "sha256:5e96d9fb6a319205cefb6e09aa046e12298e512c0fc098bd27f59ea3e49c508b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26"
+    },
+    {
+      "kurz": "K-AGO",
+      "gesetzesnummer": "10000276",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LKT12004996",
+      "dateien": [
+        "AustrianLawLean/KtnAGO/Vorstand.lean"
+      ],
+      "hash": "sha256:e6b5efdf3ed8980088bdd6448a9467be5c2f67c67071d39243e11b881bb0f46f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26"
     }
   ],
   "judikatur": [

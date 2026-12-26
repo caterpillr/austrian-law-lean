@@ -135,97 +135,125 @@ SEITEN = [
     ("site/ueber.md", "ueber.html"),
     ("site/impressum.md", "impressum.html"),
 ]
-# Übersichtsseiten (eine Alltagsfrage quer über Gesetze oder Länder): (Quelle, Ausgabe, Name im Menü, Satz). Einzige Quelle für
-# den Bau, das Untermenü „Übersichten“ und die Tabelle auf `uebersichten.html`; eine neue Seite braucht nur eine Zeile hier.
-UEBERSICHT_SEITEN = [
-    ("site/aufbewahrung.md", "aufbewahrung.html", "Aufbewahren und Löschen", "Wie lange Rechnungen, Unterlagen und Daten aufzuheben oder zu löschen sind."),
-    ("site/jagd-fischerei.md", "jagd-fischerei.html", "Jagen und Fischen", "Welche Karte, ab welchem Alter, Jagd auf eigenem Grund: die neun Länder nebeneinander."),
-    ("site/altersgrenzen.md", "altersgrenzen.html", "Altersgrenzen", "Was ab welchem Geburtstag gilt, von der Geburt bis zur Pension."),
-    ("site/wahlen-land-gemeinde.md", "wahlen-land-gemeinde.html", "Wählen in Land und Gemeinde", "Wer darf Landtag und Gemeinderat wählen, ab wann, und reicht ein Zweitwohnsitz? Die neun Länder nebeneinander."),
-    ("site/jugendschutz.md", "jugendschutz.html", "Jugendschutz", "Ausgehzeiten, Alkohol, Nikotin, Übernachten: die neun Länder nebeneinander."),
-    ("site/feiertage.md", "feiertage.html", "Feiertage", "Welches Gesetz welchen Tag als Feiertag zählt, Bund und Länder."),
-    ("site/zelten-baeume.md", "zelten-baeume.html", "Zelten und Bäume fällen", "Zelten, Wohnmobil, Baumschutz: die neun Länder nebeneinander."),
-    ("site/schutzgebiete.md", "schutzgebiete.html", "Nationalparks und Schutzgebiete", "Was darf man in Nationalparks und Naturschutzgebieten? Die Länder nebeneinander."),
-    ("site/laerm-betteln.md", "laerm-betteln.html", "Lärm und Betteln", "Lärm und Betteln: die neun Länder nebeneinander."),
-    ("site/hunde.md", "hunde.html", "Hunde", "Leine, Listenhunde, Sachkunde, Versicherung und Meldung in allen neun Ländern."),
-    ("site/fristen.md", "fristen.html", "Fristen im Alltag", "Wie lange haben Sie Zeit? Beschwerde, Rücktritt, Gewährleistung, Verjährung und mehr."),
-    ("site/bestattung.md", "bestattung.html", "Todesfall und Bestattung", "Wer entscheidet, wie lange Zeit ist, Urne daheim: die neun Länder nebeneinander."),
-    ("site/meldepflichten.md", "meldepflichten.html", "Was muss ich melden?", "Umzug, Geburt, Heirat, Todesfall: wem Sie was bis wann melden."),
-    ("site/betraege.md", "betraege.html", "Beträge des Jahres", "Die Euro-Beträge 2026 und 2027: Familie, Pension, Pflege, Steuern, Pfändung, Vignette."),
-    ("site/pflichtexemplare.md", "pflichtexemplare.html", "Pflichtexemplare", "Buch oder Zeitschrift herausgeben: wohin wie viele Stücke."),
-    ("site/formvorschriften.md", "formvorschriften.html", "Formvorschriften", "Mündlich, unterschrieben oder beim Notar: welche Form das Gesetz verlangt."),
-    ("site/landesabgaben.md", "landesabgaben.html", "Abgaben in Land und Gemeinde", "Übernachten, Zweitwohnung, Hund, ORF und Bauen: die neun Länder nebeneinander."),
-    ("site/gerichte.md", "gerichte.html", "Welches Gericht?", "Welches Gericht zuständig ist, erste und nächste Instanz, und alle Gerichte nach Ländern."),
+# Übersichtsseiten (eine Alltagsfrage quer über Gesetze oder Länder), gegliedert wie das Menü „Alltag“: je Zwischentitel Zeilen
+# (Quelle, Ausgabe, Name im Menü, Satz). Einzige Quelle für den Bau, das Menü „Alltag“ und die Tabellen auf `uebersichten.html`; eine
+# neue Seite braucht nur eine Zeile hier. Quelle `None`: eine Hauptseite, die in `SEITEN` steht und hier ihren Platz im Menü hat.
+# Reihenfolge: was vermutlich zuerst gebraucht wird, steht vorne.
+UEBERSICHT_GRUPPEN = [
+    ("Fristen und Behörden", [
+        ("site/fristen.md", "fristen.html", "Fristen", "Wie lange haben Sie Zeit? Beschwerde, Rücktritt, Gewährleistung, Verjährung und mehr."),
+        ("site/meldepflichten.md", "meldepflichten.html", "Was muss ich melden?", "Umzug, Geburt, Heirat, Todesfall: wem Sie was bis wann melden."),
+        ("site/gerichte.md", "gerichte.html", "Welches Gericht?", "Welches Gericht zuständig ist, erste und nächste Instanz, und alle Gerichte nach Ländern."),
+        ("site/formvorschriften.md", "formvorschriften.html", "Formvorschriften", "Mündlich, unterschrieben oder beim Notar: welche Form das Gesetz verlangt."),
+        ("site/aufbewahrung.md", "aufbewahrung.html", "Aufbewahren und Löschen", "Wie lange Rechnungen, Unterlagen und Daten aufzuheben oder zu löschen sind."),
+    ]),
+    ("Geld", [
+        ("site/betraege.md", "betraege.html", "Beträge des Jahres", "Die Euro-Beträge 2026 und 2027: Familie, Pension, Pflege, Steuern, Pfändung, Vignette."),
+        (None, "steuern.html", "Steuern und Abgaben", "Jede Steuer, Abgabe und Gebühr mit Gesetz und Paragraph."),
+        ("site/landesabgaben.md", "landesabgaben.html", "Abgaben in Land und Gemeinde", "Übernachten, Zweitwohnung, Hund, ORF und Bauen: die neun Länder nebeneinander."),
+    ]),
+    ("Familie und Alter", [
+        ("site/altersgrenzen.md", "altersgrenzen.html", "Altersgrenzen", "Was ab welchem Geburtstag gilt, von der Geburt bis zur Pension."),
+        ("site/jugendschutz.md", "jugendschutz.html", "Jugendschutz", "Ausgehzeiten, Alkohol, Nikotin, Übernachten: die neun Länder nebeneinander."),
+        ("site/bestattung.md", "bestattung.html", "Todesfall und Bestattung", "Wer entscheidet, wie lange Zeit ist, Urne daheim: die neun Länder nebeneinander."),
+    ]),
+    ("Zusammenleben", [
+        ("site/hunde.md", "hunde.html", "Hunde", "Leine, Listenhunde, Sachkunde, Versicherung und Meldung in allen neun Ländern."),
+        ("site/laerm-betteln.md", "laerm-betteln.html", "Lärm und Betteln", "Lärm und Betteln: die neun Länder nebeneinander."),
+        ("site/feiertage.md", "feiertage.html", "Feiertage", "Welches Gesetz welchen Tag als Feiertag zählt, Bund und Länder."),
+        ("site/wahlen-land-gemeinde.md", "wahlen-land-gemeinde.html", "Wählen in Land und Gemeinde", "Wer darf Landtag und Gemeinderat wählen, ab wann, und reicht ein Zweitwohnsitz? Die neun Länder nebeneinander."),
+    ]),
+    ("Natur", [
+        ("site/zelten-baeume.md", "zelten-baeume.html", "Zelten und Bäume fällen", "Zelten, Wohnmobil, Baumschutz: die neun Länder nebeneinander."),
+        ("site/schutzgebiete.md", "schutzgebiete.html", "Nationalparks und Schutzgebiete", "Was darf man in Nationalparks und Naturschutzgebieten? Die Länder nebeneinander."),
+        ("site/jagd-fischerei.md", "jagd-fischerei.html", "Jagen und Fischen", "Welche Karte, ab welchem Alter, Jagd auf eigenem Grund: die neun Länder nebeneinander."),
+    ]),
+    ("Beruf und Organisationen", [
+        (None, "koerperschaften.html", "Kammern und Gesellschaften", "Was Gesetze gründen: Kammern, Universitäten, Fonds, GmbHs, mit Anzahl und Gesetz."),
+        ("site/pflichtexemplare.md", "pflichtexemplare.html", "Pflichtexemplare", "Buch oder Zeitschrift herausgeben: wohin wie viele Stücke."),
+    ]),
 ]
-SEITEN += [(quelle, ausgabe) for quelle, ausgabe, _, _ in UEBERSICHT_SEITEN]
-
-
-def uebersicht_untermenue() -> list[tuple]:
-    """Untermenü „Übersichten“: zuerst „Alle Übersichten“ mit Trennstrich, dann je Seite aus `UEBERSICHT_SEITEN`."""
-    return [("uebersichten.html", "Alle Übersichten", True)] + [(ausgabe, name) for _, ausgabe, name, _ in UEBERSICHT_SEITEN]
+SEITEN += [(z[0], z[1]) for _, zeilen in UEBERSICHT_GRUPPEN for z in zeilen if z[0]]
 
 
 def uebersichten_tabelle() -> str:
-    """Die Tabelle der Seite `uebersichten.html` (Markdown)."""
-    return "\n".join(["| Übersicht | Worum es geht |", "|---|---|"]
-                     + [f"| [{name}]({ausgabe}) | {satz} |" for _, ausgabe, name, satz in UEBERSICHT_SEITEN])
+    """Die Tabellen der Seite `uebersichten.html` (Markdown), je Zwischentitel des Menüs „Alltag“ eine."""
+    return "\n".join(
+        f"## {titel}\n\n| Seite | Worum es geht |\n|---|---|\n"
+        + "".join(f"| [{name}]({ausgabe}) | {satz} |\n" for _, ausgabe, name, satz in zeilen) for titel, zeilen in UEBERSICHT_GRUPPEN)
 
 
-# Das Menü: einzige Quelle für die Navigation jeder Seite und für die Übersicht auf der Startseite (`<!-- EINSTIEG -->`).
-# Gruppe: (Titel, Satz auf der Startseite, Einträge); Eintrag: (Ziel, Name im Menü, Beschreibung auf der Startseite[, Untermenü]).
-# Das Untermenü (dritte Ebene, optional) ist eine Liste von (Ziel, Name[, Trenner]); es klappt im Kopf seitlich auf und fehlt auf der
-# Startseite. Trenner True zieht nach dem Eintrag einen Strich.
-# Jede Hauptseite steht genau einmal im Menü (der Bau bricht sonst ab), eine neue Seite braucht also hier einen Platz.
 def gruppen_untermenue() -> list[tuple]:
-    """Untermenü „Kleine Vorschriften“: zuerst „Alle Gruppen“ mit Trennstrich, dann je Gruppe aus `site/gesetzesgruppen.json`
+    """Untermenü „Gleichartige Verordnungen“: zuerst „Alle Gruppen“ mit Trennstrich, dann je Gruppe aus `site/gesetzesgruppen.json`
     (Feld `menuename`, sonst `name`)."""
     gruppen = json.loads((ROOT / "site" / "gesetzesgruppen.json").read_text(encoding="utf-8"))["gruppen"]
     return [("gesetze/gruppen.html", "Alle Gruppen", True)] + [(f"gesetze/gruppen/{g['id']}.html", g.get("menuename", g["name"])) for g in gruppen]
 
 
+# Das Menü: einzige Quelle für die Navigation jeder Seite und für die Übersicht auf der Startseite (`<!-- EINSTIEG -->`).
+# Gruppe: (Titel, Satz auf der Startseite, Abschnitte); Abschnitt: (Zwischentitel oder "", Einträge); Eintrag: (Ziel, Name im Menü,
+# Beschreibung auf der Startseite[, Untermenü]). Das Untermenü (dritte Ebene, optional) ist eine Liste von (Ziel, Name[, Trenner]); es
+# klappt im Kopf seitlich auf und fehlt auf der Startseite. Trenner True zieht nach dem Eintrag einen Strich.
+# Jede Hauptseite steht genau einmal im Menü (der Bau bricht sonst ab), eine neue Seite braucht also hier einen Platz. Ein Ziel mit
+# Anker (`uebersichten.html#wohnen-und-miete`) zählt nicht als Platz der Seite.
 MENUE = [
-    ("Gesetze", "Was erfasst ist und was noch fehlt.", [
+    ("Alltag", "Kurz nachsehen, was gilt.", [
+        ("", [("uebersichten.html", "Alles auf einen Blick", "Alle Alltagsthemen auf einer Seite.")]),
+        ("Lebensbereiche", [
+            ("uebersichten.html#wohnen-und-miete", "Wohnen und Miete", "Mietvertrag, Kündigung, Heizkosten, Nachbarn."),
+            ("uebersichten.html#arbeit", "Arbeit", "Urlaub, Krankenstand, Kündigung, Karenz."),
+            ("uebersichten.html#auto-und-verkehr", "Auto und Verkehr", "Führerschein, Tempo, Section Control, Parken."),
+            ("uebersichten.html#erben-und-testament", "Erben und Testament", "Testament, Verlassenschaft, Steuern."),
+        ]),
+    ] + [(titel, [z[1:] for z in zeilen]) for titel, zeilen in UEBERSICHT_GRUPPEN]),
+    ("Fragen und Fälle", "Konkrete Fragen, gelöst mit den Regeln im Modell.", [("", [
+        ("fragen.html", "Fragen", "Kurze Fragen aus dem Alltag, mit geprüfter Antwort."),
+        ("pruefungen.html", "Verträge und Statuten prüfen", "Mietvertrag, Arbeitsvertrag oder Vereinsstatuten gegen zwingendes Recht."),
+        ("ausprobieren.html", "Selbst ausprobieren", "Einen Vertrag selbst prüfen lassen, Schritt für Schritt."),
+        ("faelle.html", "Übungsfälle", "Sachverhalte wie in einer Prüfung, gelöst über mehrere Gesetze."),
+        ("praxisfaelle.html", "Echte Entscheidungen", "Entscheidungen von OGH, VwGH und VfGH, nachgerechnet und mit dem Spruch verglichen."),
+    ])]),
+    ("Gesetze", "Was erfasst ist und was noch fehlt.", [("", [
         ("inhalt.html", "Nach Themen", "Alle Gesetze, Bestimmungen und wichtigsten Sätze, nach Lebensbereichen."),
         ("gesetze.html", "Nach Paragraphen", "ABGB, StGB, AVG und andere, Paragraph für Paragraph."),
         ("grundrechte.html", "Grundrechte", "StGG, EMRK, B-VG und Datenschutz, mit Prüfschablonen und Lücken."),
-        ("steuern.html", "Steuern und Abgaben", "Jede Steuer, Abgabe und Gebühr mit Gesetz und Paragraph."),
-        ("koerperschaften.html", "Körperschaften und Gesellschaften", "Was Gesetze gründen: Kammern, Universitäten, Fonds, GmbHs, mit Anzahl und Gesetz."),
-        ("richtlinien.html", "Richtlinien", "Was Verwaltungsrichtlinien sagen, getrennt vom Gesetz."),
         ("rechtsprechung.html", "Rechtsprechung", "Rechtssätze der Gerichte je Gesetz, mit Wortlaut und Einordnung in den Modulen."),
-        ("gesetze/gruppen.html", "Kleine Vorschriften", "Hunderte kurze Verordnungen gleicher Art, gebündelt, teils mit Österreich-Karte.",
+        ("richtlinien.html", "Richtlinien", "Was Verwaltungsrichtlinien sagen, getrennt vom Gesetz."),
+        ("gesetze/gruppen.html", "Gleichartige Verordnungen", "Hunderte kurze Verordnungen gleicher Art, gebündelt, teils mit Österreich-Karte.",
          gruppen_untermenue()),
-        ("karte.html", "Umfangskarte", "Alle geltenden Gesetze als Flächen, die erfassten eingefärbt."),
-    ]),
-    ("Fragen und Fälle", "Konkrete Fragen, gelöst mit den Regeln im Modell.", [
-        ("fragen.html", "Fragen", "Kurze Fragen aus dem Alltag, mit geprüfter Antwort."),
-        ("faelle.html", "Fälle", "Sachverhalte wie in einer Prüfung, gelöst über mehrere Gesetze."),
-        ("praxisfaelle.html", "Praxisfälle", "Entscheidungen von OGH, VwGH und VfGH, nachgerechnet und mit dem Spruch verglichen."),
-        ("pruefungen.html", "Dokumente prüfen", "Mietvertrag, Arbeitsvertrag oder Vereinsstatuten gegen zwingendes Recht."),
-        ("ausprobieren.html", "Selbst ausprobieren", "Einen Vertrag selbst prüfen lassen, Schritt für Schritt."),
-        ("uebersichten.html", "Übersichten", "Eine Frage quer über Gesetze oder Länder, als Tabelle.", uebersicht_untermenue()),
-    ]),
-    ("Erkenntnisse", "Was beim genauen Lesen der Gesetze sichtbar wird.", [
-        ("befunde.html", "Befunde", "Stichtage, Rundungen und Grenzfälle, die beim Lesen untergehen."),
-        ("spannungen.html", "Spannungen", "Wo Wortlaut und Rechtsprechung auseinandergehen."),
+        ("karte.html", "Was schon erfasst ist", "Alle geltenden Gesetze als Flächen, die erfassten eingefärbt."),
+    ])]),
+    ("Was auffällt", "Was beim genauen Lesen der Gesetze sichtbar wird.", [("", [
+        ("befunde.html", "Leicht übersehen", "Stichtage, Rundungen und Grenzfälle, die beim Lesen untergehen."),
+        ("spannungen.html", "Gesetz und Gerichte", "Wo Wortlaut und Rechtsprechung auseinandergehen."),
         ("fehler.html", "Fehler im Gesetz", "Verweise ins Leere, widersprüchliche Zahlen, falsche Einheiten."),
-        ("ris-abweichungen.html", "Abweichungen im RIS", "Wo der Text im RIS vom Bundesgesetzblatt abweicht."),
+        ("ris-abweichungen.html", "Fehler im RIS", "Wo der Text im RIS vom Bundesgesetzblatt abweicht."),
         ("diagramme.html", "Diagramme", "Fristen, Pflichten und der Stufenbau der Rechtsordnung als Bild."),
-    ]),
-    ("Lean", "Der Code und was er beweist.", [
-        ("was-lean-beweist.html", "Was Lean beweist", "Was bewiesen ist, was geprüft wird und was offen bleibt."),
-        ("docs/AustrianLawLean.html", "API-Dokumentation", "Alle Definitionen und Sätze zum Nachschlagen."),
-        ("leanviz/", "Karte der Sätze", "Welcher Satz auf welchem anderen aufbaut."),
-    ]),
+    ])]),
     ("Projekt", "Worum es geht und wie man mitmacht.", [
-        ("mitmachen.html", "Mitmachen", "Eine Aufgabe auswählen und den Auftrag für den eigenen KI-Agenten kopieren."),
-        ("hall-of-fame.html", "Hall of Fame", "Wer zum Projekt beiträgt und welche Arbeiten übernommen wurden."),
-        ("ueber.html", "Über das Projekt", "Idee, Arbeitsweise, Papers und Lizenz. With a summary in English."),
-        ("plan.html", "Plan", "Ziel, Stand und woran gerade gearbeitet wird."),
-        ("verwandte.html", "Verwandte Projekte", "Vergleich mit Catala, L4, Offenes Recht und anderen."),
-        ("impressum.html", "Impressum", "Offenlegung, Urheberrecht und Datenschutz."),
-        (REPO, "GitHub", "Quellcode, Issues und Beiträge."),
+        ("", [
+            ("ueber.html", "Über das Projekt", "Idee, Arbeitsweise, Papers und Lizenz. With a summary in English."),
+            ("mitmachen.html", "Mitmachen", "Eine Aufgabe auswählen und den Auftrag für den eigenen KI-Agenten kopieren."),
+            ("hall-of-fame.html", "Hall of Fame", "Wer zum Projekt beiträgt und welche Arbeiten übernommen wurden."),
+            ("plan.html", "Plan", "Ziel, Stand und woran gerade gearbeitet wird."),
+            ("verwandte.html", "Verwandte Projekte", "Vergleich mit Catala, L4, Offenes Recht und anderen."),
+            ("impressum.html", "Impressum", "Offenlegung, Urheberrecht und Datenschutz."),
+        ]),
+        ("Der Lean-Code", [
+            ("was-lean-beweist.html", "Was Lean beweist", "Was bewiesen ist, was geprüft wird und was offen bleibt."),
+            ("docs/AustrianLawLean.html", "API-Dokumentation", "Alle Definitionen und Sätze zum Nachschlagen."),
+            ("leanviz/", "Karte der Sätze", "Welcher Satz auf welchem anderen aufbaut."),
+            (REPO, "GitHub", "Quellcode, Issues und Beiträge."),
+        ]),
     ]),
 ]
+
+
+def menue_eintraege() -> list[tuple[str, tuple]]:
+    """Alle Einträge von `MENUE` mit dem Titel ihrer Gruppe."""
+    return [(g, e) for g, _, abschnitte in MENUE for _, eintraege in abschnitte for e in eintraege]
+
+
 # Unterseiten unter „Diagramme“: (Quelle, Ausgabe unter AUSGABE/). Jede Seite hat Inhaltsverzeichnis und die Navigation „Diagramme“.
 DIAGRAMM_SEITEN = [
     ("site/dot.md", "diagramme/ablaeufe.html"),
@@ -242,7 +270,7 @@ VERWANDTE_SEITEN = [
     ("site/verwandte/weitere-arbeiten.md", "verwandte/weitere-arbeiten.html"),
     ("site/verwandte/lean-projekte.md", "verwandte/lean-projekte.html"),
 ]
-# Einzelne Leserseiten (im Menü unter „Lean“).
+# Einzelne Leserseiten (im Menü unter „Projekt“).
 LESER_SEITEN = [
     ("site/was-lean-beweist.md", "was-lean-beweist.html", "was-lean-beweist.html"),
 ]
@@ -1648,7 +1676,7 @@ def fragen_abschnitte(hat_docs: bool, datei: Path | None = None, basis: str = ""
     quelle = quelle.split(f"namespace {ns}", 1)[1].rsplit(f"end {ns}", 1)[0]
     modul = datei.relative_to(ROOT).with_suffix("").as_posix()
     teile = [t.strip() for t in re.split(r"\n\s*\n", quelle) if t.strip()]
-    abschnitte: list[dict] = [{"titel": None, "teile": [], "anzahl": 0}]
+    abschnitte: list[dict] = [{"titel": None, "teile": [], "anzahl": 0, "fragen": []}]
     aus: list[str] = abschnitte[0]["teile"]
     hilfen: list[str] = []
     hinweise: list[str] = []
@@ -1668,7 +1696,7 @@ def fragen_abschnitte(hat_docs: bool, datei: Path | None = None, basis: str = ""
             continue
         if m:
             hilfen_ausgeben()
-            abschnitte.append({"titel": m.group(1), "teile": [], "anzahl": 0})
+            abschnitte.append({"titel": m.group(1), "teile": [], "anzahl": 0, "fragen": []})
             aus = abschnitte[-1]["teile"]
             continue
         doc = DOC.search(t)
@@ -1691,8 +1719,10 @@ def fragen_abschnitte(hat_docs: bool, datei: Path | None = None, basis: str = ""
                 bild = f'<p class="a"><a href="{basis}{seite}">{html.escape(linktext)}</a></p>'
             hilfen_ausgeben()
             abschnitte[-1]["anzahl"] += 1
+            anker = f' id="{html.escape(name.group(1))}"' if name else ""
+            abschnitte[-1]["fragen"].append((frage.replace("`", ""), name.group(1) if name else ""))
             aus.append(
-                f'<div class="frage {art}"><p class="f"><b>Frage.</b> {kursiv(frage)}</p>'
+                f'<div class="frage {art}"{anker}><p class="f"><b>Frage.</b> {kursiv(frage)}</p>'
                 f'<p class="a"><b>Antwort.</b> {kursiv(antwort)}</p>{bild}'
                 f'<details class="satz lean-code"><summary>Lean-Code</summary>{api}{lean_html(code)}'
                 f"</details></div>")
@@ -1706,7 +1736,7 @@ def fragen_abschnitte(hat_docs: bool, datei: Path | None = None, basis: str = ""
     abschnitte[0]["teile"][:0] = hinweise
     # Marke für `api_links`: von welcher Lean-Datei die folgenden Codeblöcke stammen (unsichtbar im HTML)
     marke = f"<!--api-modul:{modul}-->"
-    return [{"titel": a["titel"], "html": marke + "\n".join(a["teile"]), "anzahl": a["anzahl"]}
+    return [{"titel": a["titel"], "html": marke + "\n".join(a["teile"]), "anzahl": a["anzahl"], "fragen": a["fragen"]}
             for a in abschnitte if a["teile"]]
 
 
@@ -1827,6 +1857,7 @@ FRAGEN_GRUPPE = {
     "LandesVolksbegehren": 7,  # AustrianLawLean/Fragen/LandesVolksbegehren.lean (Kärnten, Salzburg, Wien)
     "VolksrechteLaender": 7,  # AustrianLawLean/Fragen/VolksrechteLaender.lean (Kärnten, Salzburg, Wien)
     "LandesOeffnungszeiten": 2,  # AustrianLawLean/Fragen/LandesOeffnungszeiten.lean (Landesrecht: Öffnungszeiten)
+    "BergsportSalzburg": 2,  # AustrianLawLean/Fragen/BergsportSalzburg.lean
     "Bergfuehrer": 2, "BergwanderSchulen": 2, "Ortsbild": 2, "OrtsbildVerfahren": 2, "Rettungsdienst3": 2, "RettungsdienstVertiefung": 2, "Rettungsdienst4": 2, "Krankenanstalten": 1, "KrankenanstaltenPatienten": 1, "KrankenanstaltenOoe": 1, "SchischulenPflichten": 2,  # Landesrecht: Bergführer, Ortsbildschutz, Rettungsdienst; Spital wie KAKuG
     "OoeKinderbetreuung": 2,  # AustrianLawLean/Fragen/OoeKinderbetreuung.lean
     "Kinderbetreuung": 2,  # AustrianLawLean/Fragen/Kinderbetreuung.lean (Besuchspflicht Salzburg, Steiermark, Burgenland)
@@ -1873,6 +1904,7 @@ FRAGEN_GRUPPE = {
     "GemeindeBediensteteTirol": 2,  # AustrianLawLean/Fragen/GemeindeBediensteteTirol.lean
     "TirGemeindedienst": 2,  # AustrianLawLean/Fragen/TirGemeindedienst.lean
     "Todeserklaerung": 1,  # AustrianLawLean/Fragen/Todeserklaerung.lean
+    "Gemeindevorstand": 7,  # AustrianLawLean/Fragen/Gemeindevorstand.lean
     "GemeindeSitzung": 7, "Gemeindehaushalt": 7,  # AustrianLawLean/Fragen/GemeindeSitzung.lean (Landesrecht: Gemeindeorgane)
     "GemeindeVolksrechte": 7,  # AustrianLawLean/Fragen/GemeindeVolksrechte.lean (Landesrecht: Gemeindeorgane)
     "Verschollenheitsfristen": 1,  # AustrianLawLean/Fragen/Verschollenheitsfristen.lean
@@ -1898,6 +1930,7 @@ FRAGEN_GRUPPE = {
     "NotariatstarifWeitere": 1, "KleingartenFristen": 3, "KleingartenRueckforderung": 3, "BPGGAnspruchsuebergang": 2, "PflegegeldUeberleitung1993": 2, "SozialhilfeKaernten": 2, "Jahresfrist": 2, "JahresfristObergrenze": 2, "VwGGAufwandersatzAllaussagen": 7, "KorruptionAllaussagen": 6, "UnterlassungVerhinderungAllaussagen": 6, "VolksanwaltschaftAllaussagen": 7, "RechnungshofPruefung": 7, "VerbrechensopferAntrag": 6, "Staatsbuergerschaft": 7, "Landtagswahl": 7, "Meldepflicht": 7, "Dienstrecht": 2, "Strafvollzug": 6, "Rechtsberufe": 7, "Gelegenheitsverkehr": 6, "Beamtengehalt": 2, "Beamtenversicherung": 2, "Bauen": 3, "BauenZaunPv": 3, "Kleingarten": 3, "Datenschutz": 7, "Testament": 1, "TestamentZerstoerung": 1, "Notargebuehren": 1, "Notariatstarif": 1, "Teuerungszuschuesse": 2, "Studentenheim": 3, "GrundverkehrDrei": 3, "Arbeitsvertragscheck": 2, "Unionsrecht": 7, "Stufenbau": 7, "Abgabenarten": 5, "Einfuhrabgaben": 5, "Flugabgabe": 5, "Kraftstoff": 5, "Kfzsteuern": 5, "KfzsteuernAllaussagen": 5, "Energieabgaben": 5, "Genussmittelsteuern": 5, "Biersteuer": 5, "Gluecksspielabgaben": 5, "GemischterZweck": 4, "Mietvertragscheck": 3, "Kundgebung": 7, "KennzeichenMiete": 6, "Verjaehrungsfristen": 4, "FahrlaessigeToetung": 6, "ErbeUndStiften": 1, "Koerperverletzung": 6, "Mutterschutz": 1, "Bemessung": 2, "Zulassung": 6, "Pickerl": 6, "Drohnen": 6, "Vermoegen": 3, "Wegzug": 5, "Wertpapiere": 5, "Denkmalschutz": 3, "Volksbegehren": 7, "Bundespraesidentenwahl": 7, "BPraesWahlTag": 7, "Waehlerevidenz": 7, "WaehlerevidenzVerlegung": 7, "Europawahl": 7, "EuropawahlAblauf": 7, "FundUndVerjaehrung": 4, "Adoption": 1, "Unfallversicherung": 2, "Krankenversicherung": 2, "Maut": 6, "Amtshaftung": 7, "Produkthaftung": 4, "Zahlungsdienste": 4, "BankenEinlagen": 4, "Verbrechensopfer": 6, "Gluecksspiel": 6, "Organspende": 1, "Asyl": 7, "Arbeitnehmerschutz": 2, "Oeffnungszeiten": 5, "Basiskonto": 4, "Wehrpflicht": 7, "Informationsfreiheit": 7, "Genossenschaftswohnung": 3, "Schenkung": 1, "Kindergarten": 2, "Kinderbildung": 2, "Hausbesorger": 2, "BundesbahnPensionen": 2, "WienFischfang": 4, "Heimarbeit": 2, "Schlechtwetter": 2, "WienerKindergarten": 2, "Grundsteuer": 3, "Kfzversicherung": 4, "Tilgung": 6, "Namensrecht": 1, "EingetragenePartnerschaft": 1, "Unterhaltsvorschuss": 1, "Weiterbildung": 2, "Freiwilligendienst": 2, "Freiwilligenorganisation": 2, "Dienstleistungsscheck": 2, "Behinderung": 2, "Behindertenpass": 2, "GlBG": 2, "AVRAG": 2, "Finanzstrafrecht": 5, "Abgabenverfahren": 5, "Reisepass": 7, "Jagd": 4, "Pflege": 2, "Pflegegeld": 2, "AutoAbgaben": 6, "Telekom": 4, "Heizkosten": 3, "Energieausweis": 3, "Energiegemeinschaften": 3, "Parteienfinanzierung": 7, "ParteienMeldung": 7, "ParteienSpendenGrenzen": 7, "LandesParteienfoerderung": 7, "Krypto": 5, "Suchtmittel": 6, "ORFBeitrag": 7, "Konsumentenschutz": 4, "KuendigungDauerschuld": 4, "Gewaehrleistung": 4, "Urlaub": 2, "Fischerei": 4, "Waffen": 6, "Strom": 3, "Verband": 5, "Leiharbeit": 2, "Hunde": 6, "HundeLaender": 6, "HundefuehrenNoe": 6, "Sozialhilfe": 2, "WMGZeitreihe": 2, "WMGMindeststandards": 2, "Wohnbaufoerderungsbeitrag": 3, "Aufenthalt": 7, "AuslBGPunkte": 7, "Lohnsteuer": 2, "Absetzbetraege": 2, "Wettbewerb": 5, "Kartellrecht": 5, "Kapitalmarkt": 5, "VersicherungReise": 4, "Zivilprozess": 7, "Urheberrecht": 7, "Gewaltschutz": 6, "Strafprozess": 6, "Schoeffen": 6, "Erwachsenenschutz": 1, "Familie": 1, "KinderbetreuungsgeldAllaussagen": 1, "Gesellschaften": 5, "Gewerbe": 5, "GmbH": 5, "GmbHGruendung": 5, "GleichbehandlungRahmen": 2, "Digitales": 7, "Landesverfassungen": 7, "Freiheit": 7, "FairesVerfahren": 7, "Meinung": 7, "VersammlungUndVerein": 7, "WohnungUndGeheimnis": 7, "FamilieUndEhe": 7, "GlaubeUndBildung": 7, "Kopftuchverbot": 7, "Minderheitenrechte": 7, "EigentumErwerbFreizuegigkeit": 7, "Campingplatz": 3, "CampingplatzWeitere": 3, "CampingplatzVerfahren": 3, "SammlungenPflichten": 6, "LandesAbfall": 4, "CampingplatzKtnNoe": 3, "CampingplatzBgld": 3,  # AustrianLawLean/Fragen/LandesAbfall.lean (Landesrecht: Abfallwirtschaft)
      "JugendschutzLaender": 2, "JugendschutzAusgehzeiten": 2, "OoeJugendschutzAllaussagen": 2, "Kleingartengesetz": 3, "ElternKindPass": 1, "KinderbildungEinrichtung": 2, "SozialhilfeLaender": 2, "SozialhilfeLaender3": 2, "SozialhilfeAnsprueche": 2, "KinderbildungAusnahmen": 2, "KinderbetreuungVorarlberg": 2, "MindestsicherungTirol": 2, "WohnbaufoerderungVier": 3, "Kinderzuschlag": 2, "Altersteilzeitgeld": 2, "PraemienAllaussagen": 5, "Lebensalter": 1, "VersicherungBeendigung": 4, "JugendschutzGrenzminute": 2, "Verkehrsrecht": 6, "AuslegungWortlaut": 7, "WohnbauBestand": 3, "SchlechtwetterVerfahren": 2, "WohnbaufoerderungSalzburg": 3,
     "WohnbauAusnahmen": 3,  # AustrianLawLean/Fragen/WohnbauAusnahmen.lean
+    "VereinsbetriebUndSteuervertretung": 5,  # AustrianLawLean/Fragen/VereinsbetriebUndSteuervertretung.lean
     "DraussenUebersicht": 3,  # AustrianLawLean/Fragen/DraussenUebersicht.lean (wie Nachbarn)
     "SozialhilfeOberoesterreich": 2,  # AustrianLawLean/Fragen/SozialhilfeOberoesterreich.lean
     "JugendschutzUebersicht": 2,  # AustrianLawLean/Fragen/JugendschutzUebersicht.lean
@@ -1979,7 +2012,7 @@ def fragen_seiten(hat_docs: bool) -> list[dict]:
 
     def seite_fuer(schluessel: str, titel: str) -> dict:
         if schluessel not in seiten:
-            seiten[schluessel] = {"titel": titel, "teile": [], "abschnitte": [], "anzahl": 0, "quellen": [],
+            seiten[schluessel] = {"titel": titel, "teile": [], "abschnitte": [], "anzahl": 0, "quellen": [], "fragen": [],
                                   "gruppe": FRAGEN_GRUPPE.get(schluessel, 10**6)}
         return seiten[schluessel]
 
@@ -1990,6 +2023,7 @@ def fragen_seiten(hat_docs: bool) -> list[dict]:
         for a in fragen_abschnitte(hat_docs, datei, basis="../"):
             e["teile"].append((f"<h2>{html.escape(a['titel'])}</h2>\n" if a["titel"] else "") + a["html"])
             e["anzahl"] += a["anzahl"]
+            e["fragen"] += a["fragen"]
             if a["titel"]:
                 e["abschnitte"].append(a["titel"])
     haupt = ROOT / "AustrianLawLean" / "Fragen.lean"
@@ -2000,6 +2034,7 @@ def fragen_seiten(hat_docs: bool) -> list[dict]:
             e["quellen"].append(haupt)
         e["teile"].append(f"<h2>{html.escape(titel)}</h2>\n" + a["html"])
         e["anzahl"] += a["anzahl"]
+        e["fragen"] += a["fragen"]
         e["abschnitte"].append(titel)
 
     eintraege = []
@@ -2016,7 +2051,7 @@ def fragen_seiten(hat_docs: bool) -> list[dict]:
         themen = " · ".join(t for t in e["abschnitte"] if t != e["titel"])
         kurz = (f"{e['anzahl']} Fragen" if e["anzahl"] != 1 else "1 Frage") + (f": {themen}" if themen else "")
         eintraege.append({"sort_key": (e["gruppe"], 0, e["titel"]), "titel": e["titel"], "kurz": kurz,
-                          "rel_url": rel_url, "md": md,
+                          "rel_url": rel_url, "md": md, "fragen": e["fragen"],
                           "quellen_dateien": [q.relative_to(ROOT).as_posix() for q in e["quellen"]]})
     return sorted(eintraege, key=lambda x: x["sort_key"])
 
@@ -2250,34 +2285,36 @@ def steuern_daten(zeilen: list[dict], modul_seiten: dict[str, str]) -> list[dict
 # --- Gerüst ----------------------------------------------------------------------------------------
 
 
-def menue(hat_docs: bool, hat_leanviz: bool) -> list[tuple[str, str, list[tuple]]]:
+def menue(hat_docs: bool, hat_leanviz: bool) -> list[tuple[str, str, list[tuple[str, list[tuple]]]]]:
     """`MENUE` ohne die Seiten, die in diesem Bau fehlen (API-Dokumentation, Deklarationskarte)."""
     def da(ziel: str) -> bool:
         return (hat_docs or not ziel.startswith("docs/")) and (hat_leanviz or not ziel.startswith("leanviz/"))
-    return [(g, satz, [e for e in eintraege if da(e[0])]) for g, satz, eintraege in MENUE]
+    return [(g, satz, [(titel, [e for e in eintraege if da(e[0])]) for titel, eintraege in abschnitte]) for g, satz, abschnitte in MENUE]
 
 
 def menue_pruefen() -> None:
     """Jede Hauptseite steht genau einmal im Menü (außer der Startseite, dorthin führt das Logo)."""
-    ziele = [e[0] for _, _, eintraege in MENUE for e in eintraege]
-    unter = [z for _, _, eintraege in MENUE for e in eintraege for z, *_ in (e[3] if len(e) > 3 else [])]
+    ziele = [e[0] for _, e in menue_eintraege()]
+    unter = [z for _, e in menue_eintraege() for z, *_ in (e[3] if len(e) > 3 else [])]
     for z in {z for z in unter if unter.count(z) > 1}:
         raise SystemExit(f"FEHLER: {z} steht mehrfach in einem Untermenü von MENUE (site/build.py)")
-    nur_unter = {ausgabe for _, ausgabe, _, _ in UEBERSICHT_SEITEN}  # stehen nur im Untermenü
-    for z in nur_unter:
-        if unter.count(z) != 1 or z in ziele:
-            raise SystemExit(f"FEHLER: {z} muss genau einmal im Untermenü „Übersichten“ von MENUE stehen (site/build.py)")
     for _, ausgabe, *_ in [*SEITEN, *LESER_SEITEN]:
-        if ausgabe != "index.html" and ausgabe not in nur_unter and ziele.count(ausgabe) != 1:
+        if ausgabe != "index.html" and ziele.count(ausgabe) != 1:
             raise SystemExit(f"FEHLER: {ausgabe} steht {ziele.count(ausgabe)}-mal in MENUE (site/build.py), erwartet: genau einmal")
 
 
 def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
-    """Die Übersicht der Startseite: je Gruppe des Menüs ein Abschnitt mit ihren Seiten."""
-    return '<div class="wege">' + "".join(
-        f'<section><h2>{g}</h2><p>{satz}</p><ul>'
-        + "".join(f'<li><a href="{z}">{n}</a> <span>{kurz}</span></li>' for z, n, kurz, *_ in eintraege)
-        + "</ul></section>" for g, satz, eintraege in menue(hat_docs, hat_leanviz)) + "</div>"
+    """Die Übersicht der Startseite: je Gruppe des Menüs ein Abschnitt mit ihren Seiten. „Alltag“ hat viele Seiten: Dort stehen
+    unter Zwischentiteln nur die Namen (Klasse `kompakt`), die Sätze dazu auf `uebersichten.html`."""
+    def gruppe(g: str, satz: str, abschnitte: list) -> str:
+        kompakt = sum(len(e) for _, e in abschnitte) > 12
+        teile = "".join(
+            "<div>" + (f"<h3>{titel}</h3>" if titel else "") + "<ul>"
+            + "".join(f'<li><a href="{z}">{n}</a>{"" if kompakt else f" <span>{kurz}</span>"}</li>' for z, n, kurz, *_ in eintraege)
+            + "</ul></div>" for titel, eintraege in abschnitte)
+        return f'<section{" class=" + chr(34) + "kompakt" + chr(34) if kompakt else ""}><h2>{g}</h2><p>{satz}</p><div class="abschnitte">{teile}</div></section>'
+    gruppen = menue(hat_docs, hat_leanviz)
+    return '<div class="wege">' + "".join(gruppe(*g) for g in gruppen) + "</div>"
 
 
 # Zählung der bewiesenen Sätze: dieselbe wie in tools/paper_zahlen.py (auch `private theorem` und `@[simp] theorem`),
@@ -2463,8 +2500,10 @@ DATEN_UMFANG: dict = {}   # Daten der Umfangskarte (karte.html), als statische D
 def eintragen(titel: str, aktuell: str, pfad: str = "", art: str = "text", body: str | None = None,
               teile: list[dict] | None = None) -> None:
     """Trägt eine Seite ins Register ein (`seiten.json`). `aktuell` ist die Hauptseite im Menü, `pfad` die Seite selbst
-    (Standard: `aktuell`); `bereich` ist der Name der Hauptseite im Menü (für die Suche)."""
-    bereich = next((n for _, _, eintraege in MENUE for z, n, *_ in eintraege if z == aktuell), "")
+    (Standard: `aktuell`); `bereich` steht in der Suche neben dem Titel: bei einer Hauptseite die Gruppe des Menüs, sonst der Name
+    ihrer Hauptseite."""
+    haupt = not pfad or pfad == aktuell
+    bereich = next((g if haupt else e[1] for g, e in menue_eintraege() if e[0] == aktuell), "")
     DATEN_SEITEN.append({"pfad": pfad or aktuell, "titel": titel, "aktuell": aktuell, "bereich": bereich, "art": art,
                          **({"teile": teile} if teile is not None else {"body": body} if art == "text" else {})})
 
@@ -3018,17 +3057,54 @@ def statisch_kopieren(ziel: Path) -> None:
     (ziel / ".nojekyll").write_text("", encoding="utf-8")
 
 
-def daten_schreiben(ziel: Path, hat_docs: bool, hat_leanviz: bool) -> None:
+def suche_sprungziele() -> list[tuple[str, str, str]]:
+    """Ziele des Menüs, die nicht im Register der Seiten stehen, als (Titel, Ziel, Bereich): Lebensbereiche auf `uebersichten.html`
+    und die Seiten der Gruppen (die baut Astro aus eigenen Daten)."""
+    aus = [(e[1], e[0], g) for g, e in menue_eintraege() if "#" in e[0]]
+    for g, e in menue_eintraege():
+        if len(e) > 3:
+            aus += [(e[1], e[0], g)] + [(u[1], u[0], e[1]) for u in e[3] if u[0] != e[0]]
+    return aus
+
+
+def suche_stichworte() -> dict[str, str]:
+    """Zusätzliche Suchwörter je Ziel: `site/suche.json` und der Name im Menü (der Titel einer Seite ist oft ein anderer). Ein Ziel,
+    das es nicht gibt, bricht den Bau ab."""
+    worte = json.loads((ROOT / "site" / "suche.json").read_text(encoding="utf-8"))["stichworte"]
+    namen = {e[0]: e[1] for _, e in menue_eintraege()}
+    bekannt = {s["pfad"] for s in DATEN_SEITEN} | {z for _, z, _ in suche_sprungziele()}
+    if fremd := sorted(set(worte) - bekannt):
+        raise SystemExit(f"FEHLER: site/suche.json nennt Seiten, die es nicht gibt: {', '.join(fremd)}")
+    return {z: " ".join(x for x in (namen.get(z, ""), worte.get(z, "")) if x) for z in {*namen, *worte}}
+
+
+def suche_daten(fragen: list[dict]) -> tuple[list, list]:
+    """Zwei Verzeichnisse der Suche, die erst bei Bedarf geladen werden (web/src/scripts/suche.ts): die Fragen, je Seite
+    `[Titel, Pfad, [[Frage, Anker], …]]`, und die Paragraphen, je Gesetz `[Kürzel, Titel, [[Pfad, "§ 1|§ 2|…"], …]]`."""
+    def stellen(reihen: list[dict]) -> str:
+        return "|".join(r["nr"] for r in reihen if r["art"] == "zeile")
+    return ([[e["titel"], e["rel_url"], [list(f) for f in e["fragen"]]] for e in fragen if e["fragen"]],
+            [[g["kurz"], g["titel"], [[t["pfad"], stellen(t["reihen"])] for t in g["einheiten"]]
+              + ([[g["pfad"], stellen(g["tabelle"])]] if g.get("tabelle") else [])] for g in DATEN_GESETZE["gesetze"]])
+
+
+def daten_schreiben(ziel: Path, hat_docs: bool, hat_leanviz: bool, fragen: list[dict]) -> None:
     """Daten für den Bau mit Astro (`web/`): Seiten und Menü als JSON. Das Schema steht in `web/src/content.config.ts`."""
     ziel.mkdir(parents=True, exist_ok=True)
-    gruppen = [{"titel": g, "eintraege": [{"ziel": e[0], "name": e[1],
-                                                         **({"unter": [{"ziel": u[0], "name": u[1], **({"trenner": True} if len(u) > 2 and u[2] else {})}
-                                                                    for u in e[3]]} if len(e) > 3 else {})}
-                                                        for e in eintraege]}
-               for g, _, eintraege in menue(hat_docs, hat_leanviz)]
-    allgemein = {"format": 1, "titel": TITEL, "repo": REPO, "rechtsstand": rechtsstand(), "menue": gruppen}
+    stichworte = suche_stichworte()
+    for name, daten in zip(("suche-fragen", "suche-paragraphen"), suche_daten(fragen)):
+        (ziel / "statisch" / f"{name}.json").write_text(json.dumps(daten, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    def eintrag(e: tuple) -> dict:
+        unter = [{"ziel": u[0], "name": u[1], **({"trenner": True} if len(u) > 2 and u[2] else {})} for u in (e[3] if len(e) > 3 else [])]
+        return {"ziel": e[0], "name": e[1], **({"unter": unter} if unter else {})}
+    gruppen = [{"titel": g, "abschnitte": [{"titel": titel, "eintraege": [eintrag(e) for e in eintraege]} for titel, eintraege in abschnitte]}
+               for g, _, abschnitte in menue(hat_docs, hat_leanviz)]
+    allgemein = {"format": 1, "titel": TITEL, "repo": REPO, "rechtsstand": rechtsstand(), "menue": gruppen,
+                 "suchziele": [[titel, z, bereich, stichworte.get(z, "")] for titel, z, bereich in suche_sprungziele()]}
     (ziel / "allgemein.json").write_text(json.dumps(allgemein, ensure_ascii=False, indent=1), encoding="utf-8")
-    seiten = [{"id": s["pfad"], "nr": nr, **s} for nr, s in enumerate(DATEN_SEITEN)]  # nr: Reihenfolge des Baus (Suche)
+    seiten = [{"id": s["pfad"], "nr": nr, **s, **({"stichworte": stichworte[s["pfad"]]} if s["pfad"] in stichworte else {})}
+              for nr, s in enumerate(DATEN_SEITEN)]  # nr: Reihenfolge des Baus (Suche)
     (ziel / "seiten.json").write_text(json.dumps(seiten, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (ziel / "gesetze").mkdir(exist_ok=True)
     for g in DATEN_GESETZE["gesetze"]:
@@ -3254,12 +3330,10 @@ def main() -> None:
         einschuebe, EINSCHUEBE = EINSCHUEBE, None
         titel, teile = einschub_teile(text, einschuebe, ausgabe in MIT_INHALTSVERZEICHNIS, "", ausgabe)
         teile = [{"html": nach_md(x["html"])} if "html" in x else x for x in teile]
-        # Seiten, die nur im Untermenü stehen, gehören zur Hauptseite „Übersichten“
-        aktuell = "uebersichten.html" if any(ausgabe == u[1] for u in UEBERSICHT_SEITEN) else ausgabe
         if einschuebe:
-            eintragen(titel, aktuell, pfad=ausgabe, teile=teile)
+            eintragen(titel, ausgabe, teile=teile)
         else:
-            eintragen(titel, aktuell, pfad=ausgabe, body=teile[0]["html"])
+            eintragen(titel, ausgabe, body=teile[0]["html"])
 
     # Eigene Unterseiten (je Fall, Prüfung, Frage, Spannung …); Steuern und Grundrechte baut Astro aus eigenen Daten
     for sammlung, aktuell in ((faelle, "faelle.html"), (praxisfaelle, "praxisfaelle.html"),
@@ -3328,7 +3402,7 @@ def main() -> None:
     if doppelt:
         raise SystemExit(f"FEHLER: Seiten doppelt erzeugt: {doppelt}")
     if a.daten is not None:
-        daten_schreiben(a.daten, hat_docs, hat_leanviz)
+        daten_schreiben(a.daten, hat_docs, hat_leanviz, fragen)
 
     if API_FEHLER:
         print(f"FEHLER: {len(API_FEHLER)} Verweise auf die API sind nicht auflösbar:", file=sys.stderr)
