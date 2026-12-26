@@ -13,7 +13,8 @@ const seiten = defineCollection({
     pfad: z.string().regex(/^[a-z0-9][a-z0-9/_-]*\.html$/),
     titel: z.string().min(1),
     aktuell: z.string(),   // die Hauptseite im Menü
-    bereich: z.string(),   // ihr Name im Menü (für die Suche)
+    bereich: z.string(),   // steht in der Suche neben dem Titel (Gruppe im Menü oder Name der Hauptseite)
+    stichworte: z.string().optional(),   // weitere Wörter für die Suche (site/suche.json, Name im Menü)
     art: z.enum(['text', 'gesetz-1', 'gesetz-2', 'gesetze-sachgebiet', 'steuern', 'grundrechte']),
     body: z.string().optional(),
     // Text mit Einschüben: HTML-Teile, dazwischen Tabellen, Karten und Blöcke aus Daten (`einschub_teile` in site/build.py)
@@ -136,11 +137,15 @@ const allgemein = defineCollection({
     rechtsstand: z.string(),
     menue: z.array(z.object({
       titel: z.string(),
+      // Abschnitte mit Zwischentitel (leer: ohne)
+      abschnitte: z.array(z.object({ titel: z.string(),
       // `unter`: optionales Untermenü (dritte Ebene), im Kopf seitlich aufklappend; `trenner`: Strich nach dem Eintrag
       eintraege: z.array(z.object({ ziel: z.string(), name: z.string(),
                                     unter: z.array(z.object({ ziel: z.string(), name: z.string(),
-                                                              trenner: z.boolean().optional() })).optional() })),
+                                                              trenner: z.boolean().optional() })).optional() })) })),
     })),
+    // Sprungziele aus dem Menü für die Suche (`uebersichten.html#wohnen-und-miete`): Titel, Ziel, Gruppe, Stichwörter
+    suchziele: z.array(z.tuple([z.string(), z.string(), z.string(), z.string()])),
   }),
 });
 

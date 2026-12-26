@@ -59,7 +59,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 49 bis 57 (Justiz), dazu Suche in
 
 ## Zeitlicher Bereich
 
-§ 51 Abs 4 wurde 1995 geändert. Die Übergangsregel nimmt ältere Verträge hier nicht aus, anders als bei der gleichen Änderung in § 59 Abs 3 (§ 191b Abs 2 Z 1). Wer vor 1995 in Betrugsabsicht überversichert hat und 1995 aufgeflogen ist: `offen` (`praemieTrotzBetrug`). Alles andere in §§ 49 bis 57 gilt seit 6. April 1959 unverändert.
+§ 51 Abs 4 wurde 1995 geändert. Die Übergangsregel nimmt ältere Verträge hier nicht aus, anders als bei der gleichen Änderung in § 59 Abs 3 (§ 191b Abs 2 Z 1). Wer vor 1995 in Betrugsabsicht überversichert hat und 1995 aufgeflogen ist: `offen` (`praemieTrotzBetrug`). § 51 Abs 5 (Anfechtung wegen Irrtums) kam 1995 neu dazu. Alles andere in §§ 49 bis 57 gilt seit 6. April 1959 unverändert.
 
 ## Nicht modelliert
 
@@ -187,31 +187,22 @@ def herabgesetztAb (summe wert : Nat) (erheblich verlangtKunde : Bool) (zugang :
     | some k => if verlangtKunde && Datum.le k zugang then some k else some zugang
     | none => some zugang
 
-/-- **§ 51 Abs 1:** Die neue Jahresprämie, im selben Verhältnis gesenkt wie die Summe. -/
-def neuePraemie (praemie summe wert : Nat) : Nat := if wert < summe then praemie * wert / summe else praemie
+/-- **§ 51 Abs 1:** Die neue Jahresprämie, im selben Verhältnis gesenkt wie die Summe. `ab`: Ergebnis von `herabgesetztAb`; ohne erhebliche Überversicherung und ohne Verlangen bleibt die Prämie. -/
+def neuePraemie (ab : Option Datum) (praemie summe wert : Nat) : Nat := if ab.isSome && wert < summe then praemie * wert / summe else praemie
 
-/-- **§ 51 Abs 3:** Was der Kunde von der schon bezahlten Prämie zurückbekommt und wann: für die restlichen Tage, aber erst am Ende der Versicherungsperiode.
+/-- **§ 51 Abs 3:** Was der Kunde von der schon bezahlten Prämie zurückbekommt und wann: für die restlichen Tage, aber erst am Ende der Versicherungsperiode. `ab` wie bei `neuePraemie`.
 
 * @key p51/abs3/satz1 -/
-def rueckzahlung (praemie summe wert restTage periodentage : Nat) (periodenende : Datum) : Nat × Datum :=
-  ((praemie - neuePraemie praemie summe wert) * min restTage periodentage / periodentage, periodenende)
+def rueckzahlung (ab : Option Datum) (praemie summe wert restTage periodentage : Nat) (periodenende : Datum) : Nat × Datum :=
+  ((praemie - neuePraemie ab praemie summe wert) * min restTage periodentage / periodentage, periodenende)
 
-/-- Ob der Vertrag wegen einer Betrugsabsicht nichtig ist und ob der Versicherer trotzdem Prämie behält. -/
-structure Betrugsfolge where
-  /-- Der Vertrag ist nichtig. -/
-  nichtig : Bool
-  /-- Der Versicherer behält nach § 51 Abs 4 alt die Prämie bis zum Ende der Periode, in der er davon erfuhr. -/
-  praemieBleibt : Wertung
-  deriving DecidableEq, Repr
-
-/-- **§ 51 Abs 4:** Folge, wenn der Kunde überversichert hat, um sich rechtswidrig zu bereichern. `erfahren`: Tag, an dem der Versicherer davon erfuhr; `schonBeimAbschluss`: Er wusste es da schon.
+/-- **§ 51 Abs 4:** Hat der Kunde überversichert, um sich rechtswidrig zu bereichern, ist der Vertrag nichtig. Behält der Versicherer trotzdem nach § 51 Abs 4 alt die Prämie bis zum Ende der Periode, in der er davon erfuhr? `none`: keine solche Absicht, der Vertrag ist nicht nach § 51 Abs 4 nichtig. `erfahren`: Tag, an dem der Versicherer davon erfuhr; `schonBeimAbschluss`: Er wusste es da schon.
 
 * @key p51/abs4/satz1 -/
-def praemieTrotzBetrug (absicht schonBeimAbschluss : Bool) (vertrag erfahren : Datum) : Betrugsfolge :=
-  if !absicht then ⟨false, .ja⟩
-  else ⟨true,
-    if schonBeimAbschluss || Datum.le ⟨1995, 1, 1⟩ vertrag then .nein
-    else if Datum.lt erfahren ⟨1995, 1, 1⟩ then .ja else .offen⟩
+def praemieTrotzBetrug (absicht schonBeimAbschluss : Bool) (vertrag erfahren : Datum) : Option Wertung :=
+  if !absicht then none
+  else if schonBeimAbschluss || Datum.le ⟨1995, 1, 1⟩ vertrag then some .nein
+  else if Datum.lt erfahren ⟨1995, 1, 1⟩ then some .ja else some .offen
 
 /-! ## Sätze -/
 
@@ -277,18 +268,20 @@ theorem versvg_wert_ueberversicherung :
     herabgesetztAb 200000 120000 true true t none = some t ∧ herabgesetztAb 200000 120000 false true t none = none ∧
     herabgesetztAb 120000 120000 true true t none = none ∧ herabgesetztAb 200000 120000 true true t (some ⟨2026, 5, 4⟩) = some ⟨2026, 5, 4⟩ ∧
     herabgesetztAb 200000 120000 true false t (some ⟨2026, 5, 4⟩) = some t ∧ herabgesetztAb 200000 120000 true true t (some ⟨2026, 11, 3⟩) = some t ∧
-    neuePraemie 50000 200000 120000 = 30000 ∧ neuePraemie 50000 120000 200000 = 50000 := by decide
+    neuePraemie (some t) 50000 200000 120000 = 30000 ∧ neuePraemie (some t) 50000 120000 200000 = 50000 ∧ neuePraemie none 50000 200000 120000 = 50000 := by decide
 
-/-- **Rückzahlung:** Von 500 Euro Prämie wären nur 300 nötig gewesen. Ist noch die halbe Periode übrig, gibt es 100 Euro zurück, aber erst am Ende der Periode. -/
+/-- **Rückzahlung:** Von 500 Euro Prämie wären nur 300 nötig gewesen. Ist noch die halbe Periode übrig, gibt es 100 Euro zurück, aber erst am Ende der Periode. Ohne wirksames Verlangen gibt es nichts zurück. -/
 theorem versvg_wert_rueckzahlung :
-    rueckzahlung 50000 200000 120000 182 364 ⟨2027, 3, 31⟩ = (10000, ⟨2027, 3, 31⟩) ∧
-    rueckzahlung 50000 200000 120000 400 364 ⟨2027, 3, 31⟩ = (20000, ⟨2027, 3, 31⟩) := by decide
+    let ab : Option Datum := some ⟨2026, 10, 1⟩
+    rueckzahlung ab 50000 200000 120000 182 364 ⟨2027, 3, 31⟩ = (10000, ⟨2027, 3, 31⟩) ∧
+    rueckzahlung none 50000 200000 120000 182 364 ⟨2027, 3, 31⟩ = (0, ⟨2027, 3, 31⟩) ∧
+    rueckzahlung ab 50000 200000 120000 400 364 ⟨2027, 3, 31⟩ = (20000, ⟨2027, 3, 31⟩) := by decide
 
 /-- **Betrug:** Wer überversichert, um sich zu bereichern, hat keinen Vertrag. In Verträgen ab 1995 behält der Versicherer die Prämie nicht mehr nach dieser Sonderregel. -/
 theorem versvg_wert_betrug :
-    praemieTrotzBetrug true false ⟨2026, 1, 1⟩ ⟨2026, 11, 2⟩ = ⟨true, .nein⟩ ∧ praemieTrotzBetrug false false ⟨2026, 1, 1⟩ ⟨2026, 11, 2⟩ = ⟨false, .ja⟩ ∧
-    praemieTrotzBetrug true false ⟨1995, 1, 1⟩ ⟨1996, 1, 1⟩ = ⟨true, .nein⟩ ∧ praemieTrotzBetrug true false ⟨1994, 12, 31⟩ ⟨1995, 1, 1⟩ = ⟨true, .offen⟩ ∧
-    praemieTrotzBetrug true false ⟨1990, 1, 1⟩ ⟨1994, 12, 31⟩ = ⟨true, .ja⟩ ∧ praemieTrotzBetrug true true ⟨1990, 1, 1⟩ ⟨1994, 12, 31⟩ = ⟨true, .nein⟩ := by
+    praemieTrotzBetrug true false ⟨2026, 1, 1⟩ ⟨2026, 11, 2⟩ = some .nein ∧ praemieTrotzBetrug false false ⟨2026, 1, 1⟩ ⟨2026, 11, 2⟩ = none ∧
+    praemieTrotzBetrug true false ⟨1995, 1, 1⟩ ⟨1996, 1, 1⟩ = some .nein ∧ praemieTrotzBetrug true false ⟨1994, 12, 31⟩ ⟨1995, 1, 1⟩ = some .offen ∧
+    praemieTrotzBetrug true false ⟨1990, 1, 1⟩ ⟨1994, 12, 31⟩ = some .ja ∧ praemieTrotzBetrug true true ⟨1990, 1, 1⟩ ⟨1994, 12, 31⟩ = some .nein := by
   decide
 
 end AustrianLawLean.VersVG.Versicherungswert

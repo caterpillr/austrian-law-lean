@@ -77,7 +77,8 @@ spätere Erhöhung nach Z 4. (3) Lesart: Wer am 1. 2. 2017 die Erhöhung bereits
 * Die Zusammenfassung zum Leistungsbetrag und seine jährliche Anpassung mit dem Richtsatzfaktor (§ 113j Abs 1 Z 1, 2 und
   8; der Faktor ist eine Zahl aus dem ASVG), offene Anträge (Z 7), der Versicherungsbeitrag (Z 9), die Ausgleichszulage
   (Z 10) und die anderen Sozialentschädigungsgesetze (Abs 2).
-* Ansprüche der Hinterbliebenen nach dem 1. 2. 2017.
+* Die Zusammenfassung und Anpassung der Leistungsbeträge für Hinterbliebene; Anspruch, Beträge und Beginn für
+  Hinterbliebene stehen in `KOVG/Witwenrente.lean`, `Waisenrente.lean`, `Elternrente.lean` und `Leistungsbeginn.lean`.
 * Ob ein höherer Grad nach einer Nachuntersuchung die Spalte der Erhöhung nach § 11 Abs 3 ändert: Text und Materialien
   sagen dazu nichts.
 

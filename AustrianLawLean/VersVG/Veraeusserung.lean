@@ -20,8 +20,8 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 69 bis 73 (Justiz), dazu Suche in
 
 *Was ein Verkauf ist*
 
-* **OGH RS0080616** (`ECLI:AT:OGH0002:1979:RS0080616`): »jede Eigentumsübertragung durch rechtsgeschäftliche Einzelrechtsnachfolge«. **OGH RS0018882** (`ECLI:AT:OGH0002:1974:RS0018882`): Auch eine Schenkung. **OGH RS0062073** (`ECLI:AT:OGH0002:1979:RS0062073`): Auch die Einbringung in eine neue Kommanditgesellschaft.
-* **OGH RS0114787** (`ECLI:AT:OGH0002:2001:RS0114787`): Eine Verschmelzung von Gesellschaften nicht. **OGH RS0060089** (`ECLI:AT:OGH0002:1978:RS0060089`): Auch nicht, wenn nur die Gesellschafter einer GmbH wechseln.
+* **OGH RS0080616** (`ECLI:AT:OGH0002:1979:RS0080616`): »jede Eigentumsübertragung durch rechtsgeschäftliche Einzelrechtsnachfolge«. **OGH RS0018882** (`ECLI:AT:OGH0002:1974:RS0018882`): Auch eine Schenkung. **OGH RS0062073** (`ECLI:AT:OGH0002:1979:RS0062073`): Auch die Einbringung durch einen Kommanditisten in eine neue Kommanditgesellschaft.
+* **OGH RS0114787** (`ECLI:AT:OGH0002:2001:RS0114787`): Eine Verschmelzung von Kapitalgesellschaften nicht. **OGH RS0060089** (`ECLI:AT:OGH0002:1978:RS0060089`): Auch nicht, wenn nur die Gesellschafter einer GmbH wechseln.
 * **OGH 7 Ob 5/25y** (`ECLI:AT:OGH0002:2025:0070OB00005.25Y.0319.000`), **OGH RS0135349** (`ECLI:AT:OGH0002:2025:RS0135349`): Wer erbt, kann nicht nach § 70 kündigen, auch nicht nach einem Übereinkommen unter den Erben.
 
 *Kündigung durch den Käufer*
@@ -40,7 +40,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 69 bis 73 (Justiz), dazu Suche in
 * **OGH RS0080610** (`ECLI:AT:OGH0002:1953:RS0080610`): Der Käufer übernimmt den Vertrag, wie er ist, auch mit unbezahlter erster Prämie.
 * **OGH RS0080790** (`ECLI:AT:OGH0002:1978:RS0080790`): Ohne Verschulden des Käufers an der fehlenden Meldung bleibt der Schutz. **OGH RS0080786** (`ECLI:AT:OGH0002:1978:RS0080786`): Das muss er beweisen.
 * **OGH RS0115855** (`ECLI:AT:OGH0002:2001:RS0115855`): Es zählt nur, ob der Verkauf den Schaden beeinflusst hat, nicht, was der Versicherer bei einer Meldung getan hätte.
-* **OGH RS0080718** (`ECLI:AT:OGH0002:1936:RS0080718`): Bei einer Versteigerung genügt der Zuschlag nicht; dazu muss die Übernahme des Besitzes oder die Eintragung kommen.
+* **OGH RS0080718** (`ECLI:AT:OGH0002:1936:RS0080718`) (aus 1936, zu einem Haus): Bei einer Versteigerung genügt der Zuschlag nicht; dazu muss die Übernahme des Besitzes oder die Eintragung kommen.
 
 **Materialien:** 1553 BlgNR XVIII. GP zu §§ 70 und 71.
 
@@ -53,7 +53,8 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 69 bis 73 (Justiz), dazu Suche in
 ## Auslegung
 
 * **Monat:** Es zählt der Tag, an dem die Kündigung ankommt. Endet er an einem Samstag, Sonntag oder Feiertag, genügt der nächste Werktag (§ 903 ABGB). Der Monat nach der versäumten Meldung verschiebt sich nicht.
-* **Schaden am Tag des Übergangs:** `offen`, wem das Geld zusteht; die Funktion kennt keine Uhrzeit.
+* **Schaden am Tag des Übergangs:** `offen`, wem das Geld zusteht; die Funktion kennt keine Uhrzeit. Zahlt der Versicherer dann ahnungslos an den Verkäufer, ist er in jedem Fall frei.
+* **Einbringung und Verschmelzung:** Entschieden sind die Einbringung in eine Kommanditgesellschaft und die Verschmelzung von Kapitalgesellschaften. Das Modell wendet beides auf andere Personengesellschaften und Gesellschaften an, weil es auf Einzel- oder Gesamtrechtsnachfolge ankommt (Folgerung).
 * **Andere Termine:** Kündigt der Käufer zu einem anderen Tag als sofort oder zum Ende der Periode, gibt es kein Ergebnis.
 * **Zwangsversteigerung:** Als Erwerb zählt im Modell der Tag, an dem Zuschlag und Übernahme oder Eintragung vorliegen.
 
@@ -89,13 +90,13 @@ inductive Weg where
   | kauf
   /-- Schenkung. -/
   | schenkung
-  /-- Einbringung in eine neu gegründete Personengesellschaft. -/
+  /-- Einbringung in eine neu gegründete Personengesellschaft, entschieden für eine Kommanditgesellschaft. -/
   | einbringung
   /-- Zwangsversteigerung. -/
   | versteigerung
   /-- Erbschaft, auch nach einem Übereinkommen unter den Erben. -/
   | erbschaft
-  /-- Verschmelzung von Gesellschaften. -/
+  /-- Verschmelzung von Gesellschaften, entschieden für Kapitalgesellschaften. -/
   | verschmelzung
   /-- Nur die Anteile an der GmbH, der die Sache gehört, wechseln. -/
   | gmbhAnteile
@@ -121,19 +122,33 @@ inductive Partei where
 def bekommt (uebergang schaden : Datum) : Option Partei :=
   if Datum.lt schaden uebergang then some .veraeusserer else if schaden = uebergang then none else some .erwerber
 
-/-- **§ 69 Abs 3:** Ist der Versicherer frei, wenn er noch an den Verkäufer zahlt? Ja, solange er vom Verkauf nichts wusste.
+/-- **§ 69 Abs 1, 3:** Ist der Versicherer frei, wenn er an den Verkäufer zahlt? Immer, wenn der Schaden vor dem Übergang eintrat; dann gehört das Geld dem Verkäufer. Sonst nur, solange er vom Verkauf nichts wusste.
 
 * @key p69/abs3/satz1 -/
-def zahlungAnVeraeusserer (kenntnis : Option Datum) (zahlung : Datum) : Wertung := Regress.befreit kenntnis zahlung
+def zahlungAnVeraeusserer (uebergang schaden : Datum) (kenntnis : Option Datum) (zahlung : Datum) : Wertung :=
+  match bekommt uebergang schaden with
+  | some .veraeusserer => .ja
+  | some .erwerber => Regress.befreit kenntnis zahlung
+  | none => (Regress.befreit kenntnis zahlung).oder .offen
 
 /-! ## Kündigung -/
+
+/-- Ab wann der Monat für die Kündigung nach Art der Sache läuft. -/
+inductive Zustellung where
+  /-- Bewegliche Sache: kein Grundbuch, es zählt der Tag des Eigentums. -/
+  | beweglich
+  /-- Haus oder Grundstück, der Grundbuchsbeschluss ist noch nicht zugestellt. Der Monat läuft noch nicht. -/
+  | ausstaendig
+  /-- Haus oder Grundstück, der Grundbuchsbeschluss wurde an diesem Tag zugestellt. -/
+  | zugestellt (d : Datum)
+  deriving DecidableEq, Repr
 
 /-- Der Erwerb. -/
 structure Erwerb where
   /-- Tag, an dem das Eigentum übergeht; im Grundbuch der Tag, an dem das bewilligte Gesuch einlangte. -/
   eigentum : Datum
-  /-- Bei Häusern und Grundstücken: Tag, an dem der Grundbuchsbeschluss zugestellt wurde. -/
-  beschluss : Option Datum
+  /-- Bewegliche Sache oder Stand der Zustellung des Grundbuchsbeschlusses. -/
+  beschluss : Zustellung
   /-- Tag, an dem der Käufer von der Versicherung erfuhr. `none`: noch gar nicht. -/
   kenntnis : Option Datum
   deriving DecidableEq, Repr
@@ -146,9 +161,10 @@ def spaeterer (a b : Datum) : Datum := if Datum.lt a b then b else a
 * @key p70/abs2/satz2 -/
 def erwerberRechtzeitig (e : Erwerb) (zugang : Datum) (k : Fristkalender := argKalender) : Wertung :=
   if Datum.lt zugang e.eigentum then .nein
-  else match e.kenntnis with
-    | none => .ja
-    | some t => inFrist k ((spaeterer (e.beschluss.getD e.eigentum) t).plusMonate 1) zugang
+  else match e.kenntnis, e.beschluss with
+    | none, _ | _, .ausstaendig => .ja
+    | some t, .beweglich => inFrist k ((spaeterer e.eigentum t).plusMonate 1) zugang
+    | some t, .zugestellt d => inFrist k ((spaeterer d t).plusMonate 1) zugang
 
 /-- Zu welchem Tag der Käufer kündigt. -/
 inductive Termin where
@@ -269,19 +285,22 @@ theorem versvg_verkauf_was_zaehlt :
     istVeraeusserung .kauf = true ∧ istVeraeusserung .schenkung = true ∧ istVeraeusserung .einbringung = true ∧ istVeraeusserung .versteigerung = true ∧
     istVeraeusserung .erbschaft = false ∧ istVeraeusserung .verschmelzung = false ∧ istVeraeusserung .gmbhAnteile = false := by decide
 
-/-- **Schaden:** vor dem Übergang für den Verkäufer, danach für den Käufer. Zahlt der Versicherer ahnungslos an den Verkäufer, ist er frei. -/
+/-- **Schaden:** vor dem Übergang für den Verkäufer, danach für den Käufer. Zahlt der Versicherer ahnungslos an den Verkäufer, ist er frei; bei einem Schaden vor dem Übergang auch, wenn er vom Verkauf weiß. -/
 theorem versvg_verkauf_schaden :
     bekommt ⟨2026, 9, 7⟩ ⟨2026, 9, 6⟩ = some .veraeusserer ∧ bekommt ⟨2026, 9, 7⟩ ⟨2026, 9, 7⟩ = none ∧ bekommt ⟨2026, 9, 7⟩ ⟨2026, 9, 8⟩ = some .erwerber ∧
-    zahlungAnVeraeusserer none ⟨2026, 11, 2⟩ = .ja ∧ zahlungAnVeraeusserer (some ⟨2026, 10, 1⟩) ⟨2026, 11, 2⟩ = .nein := by decide
+    zahlungAnVeraeusserer ⟨2026, 9, 7⟩ ⟨2026, 9, 8⟩ none ⟨2026, 11, 2⟩ = .ja ∧ zahlungAnVeraeusserer ⟨2026, 9, 7⟩ ⟨2026, 9, 8⟩ (some ⟨2026, 10, 1⟩) ⟨2026, 11, 2⟩ = .nein ∧
+    zahlungAnVeraeusserer ⟨2026, 9, 7⟩ ⟨2026, 9, 6⟩ (some ⟨2026, 10, 1⟩) ⟨2026, 11, 2⟩ = .ja ∧
+    zahlungAnVeraeusserer ⟨2026, 9, 7⟩ ⟨2026, 9, 7⟩ (some ⟨2026, 10, 1⟩) ⟨2026, 11, 2⟩ = .offen ∧ zahlungAnVeraeusserer ⟨2026, 9, 7⟩ ⟨2026, 9, 7⟩ none ⟨2026, 11, 2⟩ = .ja := by decide
 
 /-- Beispiel: Hauskauf. Das Grundbuchsgesuch langt am 7. September 2026 ein, der Beschluss wird am 15. Oktober zugestellt; von der Versicherung wusste der Käufer schon. -/
-def hauskauf : Erwerb := ⟨⟨2026, 9, 7⟩, some ⟨2026, 10, 15⟩, some ⟨2026, 8, 3⟩⟩
+def hauskauf : Erwerb := ⟨⟨2026, 9, 7⟩, .zugestellt ⟨2026, 10, 15⟩, some ⟨2026, 8, 3⟩⟩
 
-/-- **Kündigung des Käufers:** beim Haus bis einen Monat nach der Zustellung (der 15. November ist ein Sonntag), nicht vor dem Eigentum. Beim Auto läuft der Monat ab der Übergabe. Wer nichts von der Versicherung wusste, hat ab Kenntnis einen Monat (hier bis Montag nach Neujahr). -/
+/-- **Kündigung des Käufers:** beim Haus bis einen Monat nach der Zustellung (der 15. November ist ein Sonntag), nicht vor dem Eigentum. Fehlt die Zustellung noch, läuft kein Monat. Beim Auto läuft der Monat ab der Übergabe. Wer nichts von der Versicherung wusste, hat ab Kenntnis einen Monat (hier bis Montag nach Neujahr). -/
 theorem versvg_verkauf_kuendigung :
     erwerberRechtzeitig hauskauf ⟨2026, 9, 6⟩ = .nein ∧ erwerberRechtzeitig hauskauf ⟨2026, 9, 7⟩ = .ja ∧ erwerberRechtzeitig hauskauf ⟨2026, 11, 16⟩ = .ja ∧
-    erwerberRechtzeitig hauskauf ⟨2026, 11, 17⟩ = .nein ∧ erwerberRechtzeitig { hauskauf with beschluss := none } ⟨2026, 10, 7⟩ = .ja ∧
-    erwerberRechtzeitig { hauskauf with beschluss := none } ⟨2026, 10, 8⟩ = .nein ∧ erwerberRechtzeitig { hauskauf with kenntnis := none } ⟨2027, 6, 1⟩ = .ja ∧
+    erwerberRechtzeitig hauskauf ⟨2026, 11, 17⟩ = .nein ∧ erwerberRechtzeitig { hauskauf with beschluss := .beweglich } ⟨2026, 10, 7⟩ = .ja ∧
+    erwerberRechtzeitig { hauskauf with beschluss := .beweglich } ⟨2026, 10, 8⟩ = .nein ∧ erwerberRechtzeitig { hauskauf with beschluss := .ausstaendig } ⟨2026, 12, 1⟩ = .ja ∧
+    erwerberRechtzeitig { hauskauf with beschluss := .ausstaendig } ⟨2026, 9, 6⟩ = .nein ∧ erwerberRechtzeitig { hauskauf with kenntnis := none } ⟨2027, 6, 1⟩ = .ja ∧
     erwerberRechtzeitig { hauskauf with kenntnis := some ⟨2026, 12, 1⟩ } ⟨2027, 1, 4⟩ = .ja ∧
     erwerberRechtzeitig { hauskauf with kenntnis := some ⟨2026, 12, 1⟩ } ⟨2027, 1, 5⟩ = .nein := by
   decide +kernel

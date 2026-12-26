@@ -55,8 +55,7 @@ nur dann einen Betrag, wenn es keine weiteren Unterhaltspflichten und keine weit
   Messung 24 Monate erreicht, sonst `offen`.
 
 ## Nicht modelliert
-* § 7 Abs 1 Satz 2 (keine soziale Notlage bei ausreichender Vorsorge durch andere Gesetze oder bei dort zugelassenen Zugriffen Dritter
-  unter das Leistungsniveau) und die Subsidiarität nach § 7 Abs 2.
+* § 7 (soziale Notlage, Subsidiarität) steht in `KtnSHG.Notlage`.
 * Die Verordnung über Form und Zeitpunkt des Zuflusses (§ 8 Abs 2 Satz 2) und die Verordnung nach Abs 4 Z 8 (nur als Tatsache ‚benannt‘).
 * Die Sicherstellung von Liegenschaftsvermögen nach § 8 Abs 7 in der Stammfassung.
 * § 9 Abs 2 und 3 (Anspruchsübergang, siehe `KtnSHG.Ersatz`; unmittelbare Unterstützung).

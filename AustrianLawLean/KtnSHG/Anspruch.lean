@@ -54,7 +54,7 @@ Kein Rechtssatz ist hier zitiert.
 
 ## Nicht modelliert
 
-* Die Leistungen der §§ 15 bis 20 im Einzelnen (§§ 12 und 13: `KtnSHG.Lebensunterhalt` und `KtnSHG.Zuschlaege`).
+* Die Leistungen der §§ 15 bis 20 stehen in `KtnSHG.Sonderleistungen` (§§ 12 und 13: `KtnSHG.Lebensunterhalt` und `KtnSHG.Zuschlaege`).
 * Frühere Fassungen und die Übergangsregel für subsidiär Schutzberechtigte bis 31. Mai 2021 (§ 44 Abs 7): `KtnSHG.Verfahren.anspruchAm`
   (dieses Modul bildet die Fassung seit 1. Jänner 2025 ab).
 * Die Ausnahme nach Abs 7 für §§ 18 bis 20 gegen Abs 5 (Hilfe zur Arbeit, Gewaltschutz): nicht modelliert; das Modell gibt

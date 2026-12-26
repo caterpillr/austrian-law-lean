@@ -24,6 +24,7 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 74 bis 80 (Justiz), dazu Suche in
 * **OGH RS0080892** (`ECLI:AT:OGH0002:1994:RS0080892`): Wer eine Sache irrig für seine eigene hält, will im Zweifel auch den Eigentümer versichern.
 * **OGH RS0080838** (`ECLI:AT:OGH0002:1974:RS0080838`): Die Vermutung des § 74 Abs 2 gilt nur zwischen Vertretung und eigenem Namen; dass jemand anderer versichert ist, muss feststehen.
 * **OGH RS0080797** (`ECLI:AT:OGH0002:1979:RS0080797`): Der Versicherte muss vom Vertrag nichts wissen.
+* **OGH RS0128582** (`ECLI:AT:OGH0002:2012:RS0128582`): Wer eine Eigentumswohnung kauft, ist nach dem Übergang der Gefahr in der Gebäudeversicherung des Verkäufers mitversichert, bis die Eigentümergemeinschaft entsteht.
 
 *Wer das Geld holt*
 
@@ -37,17 +38,19 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 74 bis 80 (Justiz), dazu Suche in
 
 * **OGH RS0080798** (`ECLI:AT:OGH0002:1979:RS0080798`): Was der Kunde falsch macht, schadet auch dem Versicherten.
 * **OGH RS0080364** (`ECLI:AT:OGH0002:1979:RS0080364`): Verstöße eines Mitversicherten nehmen nur ihm den Schutz; sie »wirken aber nicht gegen den Versicherungsnehmer«.
+* **OGH RS0080818** (`ECLI:AT:OGH0002:1986:RS0080818`): Wer den Schaden selbst verursacht (§ 61), schadet bei einer Versicherung für jemand anderen in beiden Rollen.
 
 ## Befunde
 
 * **Berechtigt und doch nicht klagebefugt** (`versvg_fremd_wer_klagt`): Der Versicherte kann nur mit Zustimmung oder Polizze klagen, der Kunde kann es immer, obwohl ihm das Geld nicht gehört.
-* **Fehler wirken nur in eine Richtung** (`versvg_fremd_verhalten`): Der Kunde kann dem Versicherten schaden, der Versicherte dem Kunden nicht.
+* **Hat der Kunde auch sich selbst versichert, wirken Fehler nur in eine Richtung** (`versvg_fremd_verhalten`): Er kann dem Mitversicherten schaden, der Mitversicherte ihm nicht. Ist nur der andere versichert, schadet auch dessen Verstoß.
 * **Für einen Ahnungslosen versichert:** Das Wissen des Versicherten zählt nicht. Hat der Kunde aber ohne Auftrag gehandelt und das dem Versicherer nicht gesagt, hilft das nicht (`versvg_fremd_kenntnis`).
 
 ## Auslegung
 
 * **Abzug:** nur Forderungen in Bezug auf die versicherte Sache (§ 77). Der Vorrang besteht auch gegenüber Gläubigern des Versicherten und im Insolvenzverfahren.
-* **Verhalten des Versicherten bei eigener Versicherung des Kunden:** Die Aussage RS0080364 betrifft Mitversicherte; bei einer reinen Versicherung für jemand anderen gibt es nur die Forderung des Versicherten.
+* **Verhalten des Versicherten:** RS0080364 betrifft Mitversicherte neben dem versicherten Kunden. Bei einer reinen Versicherung für jemand anderen gibt es nur die Forderung des Versicherten; sein Verstoß schadet nach § 78 auch, wenn der Kunde sie geltend macht (Folgerung).
+* **Zahlung an den Kunden:** § 76 Abs 2 und 3 nennen nur, was dafür nötig ist. Ist es erfüllt, hängt die Zahlung noch von Deckung und Fälligkeit ab: `offen`.
 * **§ 79 Abs 1** nennt nur die Kenntnis. Für das Verhalten bleibt es bei § 78.
 
 ## Zeitlicher Bereich
@@ -149,10 +152,11 @@ def kannPolizzeVerlangen (p : Person) : Bool := p = .kunde
 * @key p76/abs2/satz1 -/
 def kundeDarfAnnehmen (l : Lage) : Bool := !l.polizzeAusgestellt || l.kundeHatPolizze || l.zustimmung
 
-/-- **§ 76 Abs 2, 3:** Muss der Versicherer an den Kunden zahlen? Nur, wenn der auch nachweist, dass der Versicherte mit der Versicherung einverstanden war.
+/-- **§ 76 Abs 2, 3:** Muss der Versicherer an den Kunden zahlen? `nein`, solange der nicht nachweist, dass der Versicherte mit der Versicherung einverstanden war, oder das Geld nicht annehmen darf. Sonst `offen`: Es kommt noch darauf an, ob der Schaden gedeckt und die Leistung fällig ist. Der Vertrag kann es anders regeln.
 
 * @key p76/abs3/satz1 -/
-def mussAnKundenZahlen (l : Lage) (einverstaendnisNachgewiesen : Bool) : Bool := kundeDarfAnnehmen l && einverstaendnisNachgewiesen
+def mussAnKundenZahlen (l : Lage) (einverstaendnisNachgewiesen : Bool) : Wertung :=
+  if kundeDarfAnnehmen l && einverstaendnisNachgewiesen then .offen else .nein
 
 /-- **§ 77:** Was der Kunde dem Versicherten weitergeben muss. `gegenforderung`: was ihm der Versicherte wegen der versicherten Sache schuldet. Beträge in Cent.
 
@@ -185,8 +189,8 @@ def kenntnisZaehlt (z : Zustandekommen) : Person → Bool
   | .kunde => true
   | .versicherter => !((z.ohneSeinWissen && !z.fehlenderAuftragVerschwiegen) || z.verstaendigungUntunlich)
 
-/-- **§ 78 mit OGH RS0080798, RS0080364:** Schadet der Verstoß von `wer` der Leistung an `an`? Der des Kunden allen, der des Mitversicherten nur ihm selbst. -/
-def verstossSchadet (wer an : Person) : Bool := wer = .kunde || an = .versicherter
+/-- **§ 78 mit OGH RS0080798, RS0080364:** Schadet der Verstoß von `wer`, wenn `an` das Geld verlangt? `kundeAuchVersichert`: Der Kunde hat auch sein eigenes Interesse versichert, der andere ist nur mitversichert. Dann schadet der Verstoß des Mitversicherten nur ihm selbst. Sonst geht es immer um das Geld des Versicherten, und sein Verstoß zählt auch, wenn der Kunde es verlangt. -/
+def verstossSchadet (kundeAuchVersichert : Bool) (wer an : Person) : Bool := wer = .kunde || an = .versicherter || !kundeAuchVersichert
 
 /-! ## Sätze -/
 
@@ -202,12 +206,12 @@ theorem versvg_fremd_wer_klagt :
     kannKlagen { l with versicherterHatPolizze := true } .versicherter = true ∧ kannKlagen { l with kundeGibtAuf := true } .versicherter = true ∧
     kannPolizzeVerlangen .kunde = true ∧ kannPolizzeVerlangen .versicherter = false := by decide
 
-/-- **Auszahlung an den Kunden:** Er braucht die Polizze oder die Zustimmung, und der Versicherte muss mit der Versicherung einverstanden gewesen sein. -/
+/-- **Auszahlung an den Kunden:** Er braucht die Polizze oder die Zustimmung, und der Versicherte muss mit der Versicherung einverstanden gewesen sein. Fehlt eines davon, muss der Versicherer nicht zahlen. -/
 theorem versvg_fremd_auszahlung :
     let l : Lage := ⟨true, true, false, false, false⟩
-    mussAnKundenZahlen l true = true ∧ mussAnKundenZahlen l false = false ∧ mussAnKundenZahlen { l with kundeHatPolizze := false } true = false ∧
-    mussAnKundenZahlen { l with kundeHatPolizze := false, zustimmung := true } true = true ∧
-    mussAnKundenZahlen { l with kundeHatPolizze := false, polizzeAusgestellt := false } true = true := by decide
+    mussAnKundenZahlen l true = .offen ∧ mussAnKundenZahlen l false = .nein ∧ mussAnKundenZahlen { l with kundeHatPolizze := false } true = .nein ∧
+    mussAnKundenZahlen { l with kundeHatPolizze := false, zustimmung := true } true = .offen ∧
+    mussAnKundenZahlen { l with kundeHatPolizze := false, polizzeAusgestellt := false } true = .offen := by decide
 
 /-- **Weitergeben:** 5.000 Euro bekommen, 1.200 Euro offen für das versicherte Auto: 3.800 Euro gehen weiter. Bis zur Zahlung darf der Kunde auch die Polizze behalten. -/
 theorem versvg_fremd_weitergeben :
@@ -220,9 +224,9 @@ theorem versvg_fremd_kenntnis :
     kenntnisZaehlt ⟨true, false, true⟩ .versicherter = true ∧ kenntnisZaehlt ⟨false, true, false⟩ .versicherter = false ∧
     kenntnisZaehlt ⟨true, true, true⟩ .versicherter = false ∧ kenntnisZaehlt ⟨true, false, false⟩ .kunde = true := by decide
 
-/-- **Verstöße:** Der des Kunden schadet beiden, der des Mitversicherten nur ihm. -/
+/-- **Verstöße:** Der des Kunden schadet beiden, der des Mitversicherten nur ihm. Ist nur der andere versichert, schadet sein Verstoß immer. -/
 theorem versvg_fremd_verhalten :
-    verstossSchadet .kunde .versicherter = true ∧ verstossSchadet .kunde .kunde = true ∧ verstossSchadet .versicherter .versicherter = true ∧
-    verstossSchadet .versicherter .kunde = false := by decide
+    verstossSchadet true .kunde .versicherter = true ∧ verstossSchadet true .kunde .kunde = true ∧ verstossSchadet true .versicherter .versicherter = true ∧
+    verstossSchadet true .versicherter .kunde = false ∧ verstossSchadet false .versicherter .kunde = true := by decide
 
 end AustrianLawLean.VersVG.FremdeRechnung
