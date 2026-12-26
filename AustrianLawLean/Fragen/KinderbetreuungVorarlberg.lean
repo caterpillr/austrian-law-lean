@@ -27,8 +27,8 @@ theorem frage_zweijaehriges :
 open AustrianLawLean.VbgKBBG.Versorgung in
 /-- **Frage:** Muss der Gemeindekindergarten in Vorarlberg mein angemeldetes Kind auch dann aufnehmen, wenn die Aufnahme für
     den Versorgungsauftrag nicht erforderlich ist?
-    **Antwort:** Nein, nach § 24 Abs 3 nicht; und auch dort, wo er muss, ist „Ein Rechtsanspruch […] daraus nicht
-    abzuleiten“. -/
+    **Antwort:** Nein, nach § 24 Abs 3 nicht; und auch dort, wo er muss, gilt: „Ein Rechtsanspruch ist daraus
+    nicht abzuleiten.“ -/
 theorem frage_aufnahme :
     aufnahmepflicht 2026 true true false false = some false ∧ aufnahmepflicht 2026 true true true false = some true := by
   decide

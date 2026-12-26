@@ -51,9 +51,10 @@ theorem frage_sbg_anordnung :
     SbgGVBG.Verbrauch.anordnungZulaessig ⟨2027, 1, 1⟩ true true true .ja 120 40 40 true 0 = some .nein := by decide
 
 /-- **Frage:** Eine Salzburger Gemeinde bezahlte eine Ausbildung für 6 000 Euro (über der gesetzlichen Schwelle; vorher war der
-volle Ersatz vereinbart). Die Bedienstete kündigt selbst, und das Dienstverhältnis endet genau 24 volle Monate nach dem Ende
-der Ausbildung. Muss sie etwas ersetzen?
-**Antwort:** Ja, die Hälfte, also 3 000 Euro (§ 114 Abs 5 Gem-VBG: je vollendetem Monat ein Achtundvierzigstel weniger). -/
+volle Ersatz vereinbart). Die Bedienstete kündigt selbst, und das Dienstverhältnis endet am 1. Jänner 2027, genau 24 volle
+Monate nach dem Ende der Ausbildung. Muss sie etwas ersetzen?
+**Antwort:** Ja, die Hälfte, also 3 000 Euro (§ 114 Abs 5 Gem-VBG in der Fassung ab 16. Juli 2026: je vollendetem Monat ein
+Achtundvierzigstel weniger). -/
 theorem frage_sbg_ausbildungskosten :
     SbgGVBG.Aufloesung.ausbildungsErsatz ⟨2027, 1, 1⟩ 600000 600000 250000 24 .kuendigungBediensteter = some 300000 := by
   decide

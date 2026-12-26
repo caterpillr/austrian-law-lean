@@ -57,7 +57,8 @@ Waisen nicht in häuslicher Gemeinschaft lebten), ist das Sterbegeld `offen` (`o
 * **Seit 1. 7. 2015 gibt es neben dem Sterbevierteljahr kein Sterbegeld mehr und keine Anrechnung auf die
   Hinterbliebenenrente (`sterbegeld_entfaellt`, `anrechnung_seit_2015`).**
 * **Stirbt ein Hinterbliebener mit Anspruch auf Hinterbliebenenrente, bleibt das halbe Sterbegeld (`hinterbliebener_halb`):**
-  Für diesen Tod entsteht kein Sterbevierteljahr.
+  Für diesen Tod entsteht kein Sterbevierteljahr, denn § 48 knüpft nur an den Tod eines Beschädigten an. Deshalb ist das
+  Ergebnis hier sicher und nicht `offen` wie beim Beschädigten ohne Sterbevierteljahr.
 * **Eine noch nicht ausgezahlte Geldleistung steht nach dem Tod zuerst dem Ehegatten (eingetragenen Partner) zu, dann den
   Kindern und weiteren Angehörigen; wer weder unterhaltsverbunden noch im Haushalt war, wird übergangen
   (`reihenfolge_beispiele`).**

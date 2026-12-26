@@ -46,7 +46,9 @@ ab dem Zugang, beträgt.“
 
 Die Funktionen mit einem Datum geben vor der gelesenen Fassung `none` (bei `urteilLoestAuf` und `verlustLoestAuf` zählt der Tag
 der Frage; `entlassungsFolge` hat kein Datum und gilt für die gelesene Fassung): § 114 seit 16. Juli 2026, § 116 seit 1. August 2026, § 118 seit 1. Juni 2014, § 119 seit 1. Jänner 2023. Die
-früheren Fassungen der §§ 114 und 116 sind nicht gelesen.
+früheren Fassungen des § 116 sind nicht gelesen. Zu § 114 Abs 5 sind zwei gelesen: Die am 1. Juli 2026 geltende (LSB40026970)
+hat dieselbe Kürzung um Achtundvierzigstel; die am 1. Juni 2022 geltende (LSB40016151) kannte keine monatliche Kürzung, der
+Ersatz entfiel erst mehr als fünf Jahre nach der Ausbildung. Das Modell rechnet nur die Fassung ab 16. Juli 2026.
 
 ## Lesarten
 
