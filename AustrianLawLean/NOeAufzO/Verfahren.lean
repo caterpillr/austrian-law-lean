@@ -29,6 +29,11 @@ Zitate (wörtlich):
 3. **§ 12 Abs 8 Z 2 und 4.** ‚Länger als zwei Jahre nicht ausgeübt‘: am Jahrestag zwei Jahre später noch nicht, am Tag danach
    schon.
 
+4. **Anwendungsbereich** nach § 1 ist vorausgesetzt; für Treppenschrägaufzüge innerhalb von Wohnungen gilt nach § 1 Abs 2 nur
+   § 3, also keine der hier modellierten Regeln.
+5. **§ 4 Abs 3.** Die Landesregierung legt durch Verordnung fest, welche Maßnahmen eine wesentliche Änderung sind; sie ist nicht
+   gelesen, ein `nein` gilt nur für das Gesetz.
+
 ## Geltungsbeginn
 
 Das Gesetz gilt seit 1. März 2017 (§ 21 Abs 1). §§ 12 und 15 wurden zum 1. Jänner 2026 neu gefasst (LGBl. Nr. 104/2025).
@@ -123,7 +128,8 @@ inductive Abnahme where
   deriving DecidableEq, Repr
 
 /-- § 6 Abs 1 und 2. `gefaehrdenderMangel`: ein festgestellter, noch nicht behobener Mangel, der die Betriebssicherheit
-    gefährdet. -/
+    gefährdet. Geringfügige Abweichungen mit nachgereichten, geprüften Unterlagen (§ 6 Abs 4) zählen bei der Eingabe als
+    bewilligungsgemäß (Lesart). -/
 def abnahme (tag : Datum) (gefaehrdenderMangel bewilligungsgemaess maengelfrei : Bool) : Option Abnahme :=
   if tag.lt inKraft then none
   else some (if gefaehrdenderMangel then .unterbrochen
@@ -151,7 +157,8 @@ structure Stelle where
   /-- Z 2 und 4: Tag, an dem die Funktion zuletzt ausgeübt wurde. -/
   zuletztAusgeuebt : Datum
 
-/-- § 12 Abs 8 Satz 2. -/
+/-- § 12 Abs 8 Satz 2: das Ende der Bestellung durch die Landesregierung. Für Z 2 und Z 4 wird ein gemeinsamer Tag der
+    letzten Ausübung angenommen. -/
 def bestellungEndet (tag : Datum) (s : Stelle) : Option Bool :=
   if tag.lt novelle2026 then none
   else some (s.berechtigungWeg || s.akkreditierungWeg || s.akkreditierungZurueckgelegt
