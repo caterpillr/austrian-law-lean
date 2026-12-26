@@ -27,7 +27,7 @@ theorem name_an_der_tuer : Patient.namensschildVerboten ⟨2026, 3, 9⟩ true = 
 theorem krankengeschichte_nach_elf_jahren :
     Patient.vernichtungZulaessig .stationaer ⟨2014, 3, 10⟩ ⟨2025, 4, 10⟩ none = .nein := by decide +kernel
 
-/-- **Frage:** Sie wurden in Oberösterreich 2014 nur ambulant behandelt. Darf die Aufzeichnung dazu 2025 vernichtet werden, wenn niemand
+/-- **Frage:** Sie wurden 2014 in einem oberösterreichischen Spital nur ambulant behandelt. Darf die Aufzeichnung dazu 2025 vernichtet werden, wenn niemand
 eine längere Aufbewahrung angeordnet hat?
     **Antwort:** Ja. Für ambulante Aufzeichnungen reichen zehn Jahre. -/
 theorem ambulante_aufzeichnung_nach_elf_jahren :
@@ -36,7 +36,7 @@ theorem ambulante_aufzeichnung_nach_elf_jahren :
 /-- **Frage:** Sie waren in einem Spital in Oberösterreich und haben niemandem eine Vollmacht gegeben. Darf Ihr Nachbar, der nicht Ihr
 gesetzlicher Vertreter ist, in Ihrem Namen die Krankengeschichte einsehen?
     **Antwort:** Nein. Bevollmächtigte brauchen eine besondere Vollmacht für die Einsicht oder Ausfolgung. -/
-theorem nachbar_ohne_vollmacht (g : Wertung) : Patient.einsicht ⟨2026, 3, 9⟩ false false false g = .nein :=
+theorem nachbar_ohne_vollmacht (g : Wertung) : Patient.einsicht ⟨2026, 3, 9⟩ false false false false g = .nein :=
   Patient.einsicht_ohne_vollmacht g
 
 /-- **Frage:** Ihre Versicherung, die kein Sozialversicherungsträger ist, will Ihre Krankengeschichte aus einem oberösterreichischen
@@ -48,7 +48,7 @@ theorem versicherung_zahlt_kopien : Patient.kopien ⟨2026, 3, 9⟩ (.andereVers
 /-- **Frage:** Die Entbindung steht unmittelbar bevor, das öffentliche Spital in Oberösterreich sagt, es sei voll. Muss es Sie aufnehmen?
     **Antwort:** Ja. Frauen, bei denen die Entbindung unmittelbar bevorsteht, sind unabweisbar. -/
 theorem entbindung_muss_aufgenommen :
-    Patient.aufnahmepflicht ⟨2026, 3, 9⟩ ⟨.nein, true, false⟩ false false .offen = .muss := by decide +kernel
+    Patient.aufnahmepflicht ⟨2026, 3, 9⟩ ⟨.nein, true, false⟩ false false .offen .offen = .muss := by decide +kernel
 
 /-- **Frage:** Sie brauchen keine Spitalspflege mehr, und die Spitalsärzte haben das so festgestellt. Darf das öffentliche Spital Sie
 trotzdem behalten, weil Sie noch bleiben wollen?
@@ -61,7 +61,7 @@ hat ihr nicht zugestimmt. Darf trotzdem obduziert werden, wenn die nächsten Ang
 theorem keine_obduktion_ohne_zustimmung :
     Patient.obduktion ⟨2026, 3, 9⟩ ⟨false, .nein, false, false⟩ = .nichtZulaessig := by decide +kernel
 
-/-- **Frage:** Sie wurden am 9. März 2026 in ein öffentliches Spital aufgenommen und am 13. März in ein anderes oberösterreichisches Spital überstellt. Darf das erste
+/-- **Frage:** Sie sind nicht sozialversichert und zahlen selbst. Sie wurden am 9. März 2026 in ein öffentliches Spital aufgenommen und am 13. März in ein anderes oberösterreichisches Spital überstellt. Darf das erste
 Spital auch für den 13. März Pflegegebühren verlangen?
     **Antwort:** Nein. Für den Überstellungstag hat nur das übernehmende Spital Anspruch; das erste rechnet vier Tage. -/
 theorem ueberstellungstag : Gebuehren.pflegetage ⟨2026, 3, 9⟩ ⟨2026, 3, 13⟩ true = some 4 := by decide +kernel
@@ -82,7 +82,7 @@ theorem raten_ansuchen_kein_einspruch : Gebuehren.endgueltig true .nein = .ja :=
 
 /-- **Frage:** Ein oberösterreichisches Fondsspital hat denselben Betriebsabgang wie ein zweites, aber nur ein Neuntel so viele
 Pflegetage. Bekommt es vom Land weniger als 63 Prozent seines Abgangs?
-    **Antwort:** Nein. Das Gesetz deckt bei jedem Haus zuerst 63 Prozent als Vorzugsanteil; in einem Beispiel mit je 10 000 Euro
+    **Antwort:** Nein, jedenfalls nicht im gerechneten Beispiel. Das Gesetz sieht für jedes Haus zuerst 63 Prozent als Vorzugsanteil vor; im Beispiel mit je 10 000 Euro
     Abgang und 10 bzw. 90 Pflegetagen kommt das kleine Haus auf 74 Prozent. -/
 theorem kleines_haus_bekommt_vorzug :
     Betrieb.deckung ⟨2026, 1, 7⟩ [⟨1000000, 10⟩, ⟨1000000, 90⟩] = some [740000, 960000] :=

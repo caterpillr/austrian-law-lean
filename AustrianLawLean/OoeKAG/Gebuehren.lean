@@ -21,6 +21,8 @@ Fassung: RIS, geltende Fassung am 26. Dezember 2026 (Gesetzesnummer 10000568): �
 * **§ 51 Abs 5:** „Für den Aufnahme- und den Entlassungstag sind die Pflegegebühren in voller Höhe zu entrichten. Bei Überstellung eines
   Patienten in eine andere Krankenanstalt in Oberösterreich hat nur die übernehmende Krankenanstalt Anspruch auf die Pflegegebühren für
   diesen Tag.“
+* **§ 53 Abs 3 Satz 2:** „Mit der Ambulanzgebühr werden die Leistungen der Fondskrankenanstalten für jene ambulant untersuchten und
+  behandelten Patienten abgegolten, die nicht über den Oö. Gesundheitsfonds durch Ambulanz-Gebührenersätze abgerechnet werden.“
 * **§ 53 Abs 3 Satz 3:** „Wird eine Person auf Grund des Ergebnisses der ambulanten Untersuchung oder Behandlung am selben Tag als Patient
   in die Anstalt aufgenommen, ist die auf den Aufnahmetag entfallende Ambulanzgebühr nicht zu entrichten.“
 * **§ 54 Abs 1:** Die dort genannten Ärzte „sind berechtigt, von Patienten der Sonderklasse ein Honorar zu verlangen (Ärztehonorar).“
@@ -42,6 +44,10 @@ Fassung: RIS, geltende Fassung am 26. Dezember 2026 (Gesetzesnummer 10000568): �
 * **§ 56 Abs 7:** „Gegen die Vorschreibung (Abs. 1) steht demjenigen, gegen den sie sich richtet, der Einspruch zu, der binnen zwei Wochen
   nach Zustellung schriftlich bei der Stelle einzubringen ist, die die Pflege-(Sonder-)gebührenrechnung ausgestellt hat.“
 
+**Über den Fonds abgerechnet:** Die Regeln zu Pflegetagen und Gebühren betreffen Patienten, deren Leistungen nicht über den
+Oö. Gesundheitsfonds abgerechnet werden (etwa Selbstzahler); bei Sozialversicherten in Fondskrankenanstalten gelten dafür eigene
+Gebührenersätze (§§ 59, 60, 66; nicht modelliert).
+
 **Öffentlich oder privat:** Die Funktionen rechnen öffentliche Anstalten. Nach § 88 Abs 1 Z 2 und 2a gelten § 54 auch für private,
 §§ 51 bis 53 und § 56 Abs 1 zweiter und dritter Satz (Fälligkeit, Verzugszinsen) nur für gemeinnützige private Anstalten; §§ 55 und
 56 im Übrigen (Zahlungspflicht, Einspruch) nennt § 88 nicht. Für die Ärztehonorare
@@ -52,7 +58,8 @@ sind nicht berücksichtigt.
 
 § 51 ab 1. Jänner 2020 (die Vorfassung `LOO40007364` nannte den ‚Hauptverband‘ statt des Dachverbands), § 53 ab 1. Juli 2015 (Vorfassung
 `LOO40007366`: Ärzteanteile auch aus den Ambulanz-Gebührenersätzen), § 54 Abs 3 ab 1. Juli 2015 (vorher 25 %, `LOO40015305`), § 55 ab 28. September 2018, § 56 ab 1. Jänner 2014 (Vorfassung
-`LOO40003962`: Abs 8 sah die Berufung an den Unabhängigen Verwaltungssenat vor). Davor geben die Funktionen `offen` oder `none`.
+`LOO40003962`: Abs 8 sah die Berufung an den Unabhängigen Verwaltungssenat vor). Die Funktionen mit Stichtag geben davor `offen` oder `none`; `imEntbindungspauschale`,
+`verrechnetePersonen`, `begleitgebuehrZulaessig` und `endgueltig` nehmen keinen Stichtag.
 
 ## Rechtsprechung
 
@@ -80,6 +87,7 @@ Rechtsträgers, kein Bescheid; das Modell gibt am Wochenende daher `offen` zwisc
 **Annahmen (Lesarten):** (1) Ein Aufenthalt über die Tage `aufnahme` bis `entlassung` (beide voll) zählt so viele Pflegetage wie Kalendertage.
 (2) Die sechs Wochen bis zu den
 Zinsen zählen ab der Vorschreibung und werden nicht verschoben (an ihrem Ende hängt keine Handlung).
+(4) Beim Einspruch ist `eingebracht` der Tag des Einlangens.
 (3) Die Berechnung des Anteils von 31 % rundet das Gesetz nicht; das Modell rechnet mit `Rat`.
 
 ## Geltungsbeginn
@@ -90,7 +98,7 @@ Siehe ‚Stichtage‘.
 
 Die Höhe der Pflege- und Sondergebühren (Verordnungen der Landesregierung, § 53 Abs 5), die Ambulanzgebühr und die Ärzteanteile im Einzelnen
 (§ 53 Abs 4), die Aufteilung des Ärztehonorars unter den Ärzten (§ 54 Abs 2 und 5), die Vollstreckung aus Rückstandsausweisen (§ 56 Abs 5 und
-6), das Verfahren nach dem Einspruch (§ 56 Abs 7 ab Satz 4) und die Wirkung eines Einspruchs auf die Vollstreckbarkeit nach Abs 4. Die Kosten nach § 51 Abs 2 sind nur als Sondergebühr geführt. Die Zahlung der Unterhaltsbeträge an die Sozialhilfe (§ 62 Abs 2) und die
+6), das Verfahren nach dem Einspruch (§ 56 Abs 7 ab Satz 4) und die Wirkung eines Einspruchs auf die Vollstreckbarkeit nach Abs 4. Die Kosten nach § 51 Abs 2 sind nur als Sondergebühr geführt. Die Mindesthöhe der Pflegegebühren nicht von Gebietskörperschaften verwalteter Anstalten (§ 62 Abs 2) und die
 Verbote nach § 55 Abs 4 sind nicht gerechnet.
 
 @nicht-modelliert 10000568/p51/abs1: allgemeine Begriffsbestimmung der Pflegegebühr ohne eigene Regel.
@@ -166,15 +174,18 @@ theorem begleitgebuehr_grenze :
 /-! ## Ambulanzgebühr am Aufnahmetag (§ 53 Abs 3) -/
 
 /-- Ist die Ambulanzgebühr für den Tag zu entrichten? Nicht, wenn die Person auf Grund der ambulanten Untersuchung am selben Tag als
-Patient aufgenommen wird. Die Leistungen nach § 51 Abs 2 sind von der Ambulanzgebühr ausgenommen (`leistungNachAbs2`). `none` vor dem
+Patient aufgenommen wird. Die Leistungen nach § 51 Abs 2 sind von der Ambulanzgebühr ausgenommen (`leistungNachAbs2`). Wird die
+Behandlung über den Oö. Gesundheitsfonds durch Ambulanz-Gebührenersätze abgerechnet (`ueberFonds`, Satz 2; etwa bei
+Sozialversicherten in Fondskrankenanstalten), schuldet der Patient keine Ambulanzgebühr. `none` vor dem
 1. Juli 2015. @key 10000568/p53/abs3 -/
-def ambulanzgebuehr (stichtag : Datum) (leistungNachAbs2 aufgenommenAmSelbenTagAufGrundDerAmbulanz : Bool) : Option Bool :=
+def ambulanzgebuehr (stichtag : Datum) (leistungNachAbs2 aufgenommenAmSelbenTagAufGrundDerAmbulanz ueberFonds : Bool) : Option Bool :=
   if Datum.lt stichtag ⟨2015, 7, 1⟩ then none
-  else some (!leistungNachAbs2 && !aufgenommenAmSelbenTagAufGrundDerAmbulanz)
+  else some (!leistungNachAbs2 && !aufgenommenAmSelbenTagAufGrundDerAmbulanz && !ueberFonds)
 
 theorem ambulanz_faelle :
-    ambulanzgebuehr ⟨2026, 1, 7⟩ false false = some true ∧ ambulanzgebuehr ⟨2026, 1, 7⟩ false true = some false ∧
-      ambulanzgebuehr ⟨2026, 1, 7⟩ true false = some false ∧ ambulanzgebuehr ⟨2015, 6, 30⟩ false false = none := by
+    ambulanzgebuehr ⟨2026, 1, 7⟩ false false false = some true ∧ ambulanzgebuehr ⟨2026, 1, 7⟩ false true false = some false ∧
+      ambulanzgebuehr ⟨2026, 1, 7⟩ true false false = some false ∧ ambulanzgebuehr ⟨2026, 1, 7⟩ false false true = some false ∧
+      ambulanzgebuehr ⟨2015, 6, 30⟩ false false false = none := by
   decide +kernel
 
 /-! ## Ärztehonorar (§ 54) -/
@@ -339,6 +350,7 @@ Einspruch (kein bloßes Ansuchen) rechtzeitig erhoben wurde (etwa `einspruchRech
 def endgueltig (fristAbgelaufen : Bool) (rechtzeitigerEinspruch : Wertung) : Wertung :=
   if !fristAbgelaufen then .nein else rechtzeitigerEinspruch.nicht
 
+/-- Ausgewiesen: entfaltet nur die Definition. -/
 theorem vor_fristablauf_nie_endgueltig (w : Wertung) : endgueltig false w = .nein := rfl
 
 theorem einspruch_faelle :

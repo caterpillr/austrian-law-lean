@@ -60,15 +60,15 @@ die des § 76, `LOO40009828`, bezog die 40 % nur auf die Betriebsabgänge nach �
 ## Befunde
 
 * **Die Höchstdeckung verschiebt Geld (`restverteilung_beispiel`):** Wird ein Haus auf 96 % gekappt, geht der Überschuss an die anderen; im
-  Beispiel zweier Häuser mit gleichem Abgang und 10 bzw. 90 Pflegetagen erhält das kleine 740 000 statt 674 000.
+  Beispiel zweier Häuser mit gleichem Abgang und 10 bzw. 90 Pflegetagen erhält das kleine 7 400 statt 6 740 Euro.
 * **Höchstens 96 % (`hoechstdeckung`):** Keine Anstalt erhält mehr als 96 % ihres Betriebsabgangs.
-* **Nach dem Ende der Frist untersagt die Landesregierung nicht mehr (`untersagung_grenze`, Lesart):** Der Text ordnet die Untersagung
-  innerhalb von acht Wochen an und sagt nicht, was nach deren Ablauf gilt.
+* **Offen nach Ablauf der acht Wochen (`untersagung_grenze`):** Der Text ordnet die Untersagung innerhalb von acht Wochen an und sagt
+  nicht, was nach deren Ablauf gilt.
 
 **Annahmen (Lesarten):** (1) Die Restverteilung wird höchstens so oft fortgesetzt, wie es Anstalten gibt; das genügt, weil jede Runde
 mindestens eine weitere Anstalt kappt oder den Rest ganz verteilt. (2) Fristen, an denen eine Handlung hängt (Anzeigen, Untersagung), enden
 am Wochenende oder Feiertag zwischen dem rechnerischen und dem verschobenen Tag `offen`. (3) Die zwei Jahre nach § 42 Abs 2 zählen von der
-letzten Überprüfung.
+letzten Überprüfung. Fristunterbrechungen des Jahres 2020 (COVID-19) sind nicht berücksichtigt.
 
 ## Geltungsbeginn
 
@@ -120,44 +120,63 @@ def beschlussfaehig (stichtag : Datum) (vorsitzOderErsatz : Bool) (weitere : Nat
   if Datum.lt stichtag ⟨2024, 1, 1⟩ then none else some (vorsitzOderErsatz && decide (2 ≤ weitere))
 
 /-- § 41a Abs 9 Satz 2: Stimmenmehrheit, bei Gleichheit entscheidet der Vorsitz. Stimmenthaltungen gibt es nicht (Satz 3).
-@key 10000568/p41a/abs9 -/
-def angenommen (ja nein : Nat) (vorsitzJa : Bool) : Bool := decide (nein < ja) || (decide (ja = nein) && vorsitzJa)
+Setzt die Beschlussfähigkeit voraus (`beschlussfaehig`). `none` bei der unmöglichen Angabe, der Vorsitz habe für eine Seite gestimmt,
+die keine Stimme hat. @key 10000568/p41a/abs9 -/
+def angenommen (ja nein : Nat) (vorsitzJa : Bool) : Option Bool :=
+  if (vorsitzJa && ja = 0) || (!vorsitzJa && nein = 0) then none
+  else some (decide (nein < ja) || (decide (ja = nein) && vorsitzJa))
 
 theorem kommission_faelle :
     beschlussfaehig ⟨2026, 1, 7⟩ true 2 = some true ∧ beschlussfaehig ⟨2026, 1, 7⟩ true 1 = some false ∧
       beschlussfaehig ⟨2026, 1, 7⟩ false 5 = some false ∧ beschlussfaehig ⟨2023, 12, 31⟩ true 2 = none ∧
-      angenommen 3 2 false = true ∧ angenommen 2 2 true = true ∧ angenommen 2 2 false = false ∧ angenommen 2 3 true = false := by
+      angenommen 3 2 false = some true ∧ angenommen 2 2 true = some true ∧ angenommen 2 2 false = some false ∧
+      angenommen 2 3 true = some false ∧ angenommen 0 0 true = none := by
   decide +kernel
 
 /-- § 41a Abs 11: Gilt die Geschäftsordnung als genehmigt? Erst wenn drei Monate seit dem Einlangen der Anzeige ohne Untersagung
-abgelaufen sind; endet die Frist am Wochenende oder Feiertag, bis zum verschobenen Tag `offen`. @key 10000568/p41a/abs11 -/
-def geschaeftsordnungGenehmigt (einlangen heute : Datum) (untersagt : Bool) : Wertung :=
+abgelaufen sind; endet die Frist am Wochenende oder Feiertag, bis zum verschobenen Tag `offen`. `untersagtAm` ist der Tag der
+Untersagung (`none`: keine): Eine Untersagung nach Fristablauf ändert die Fiktion nicht; eine künftige (nach `heute`) zählt noch nicht.
+@key 10000568/p41a/abs11 -/
+def geschaeftsordnungGenehmigt (einlangen heute : Datum) (untersagtAm : Option Datum) : Wertung :=
   if Datum.lt einlangen ⟨2024, 1, 1⟩ then .offen
-  else if untersagt then .nein
-  else (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate einlangen 3) heute).nicht
+  else
+    let abgelaufen := (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate einlangen 3) heute).nicht
+    match untersagtAm with
+    | none => abgelaufen
+    | some u =>
+      if Datum.lt heute u then abgelaufen
+      else match rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate einlangen 3) u with
+        | .ja => .nein
+        | .nein => abgelaufen
+        | .offen => .offen
 
 theorem genehmigung_faelle :
-    geschaeftsordnungGenehmigt ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ false = .nein ∧
-      geschaeftsordnungGenehmigt ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ false = .ja ∧
-      geschaeftsordnungGenehmigt ⟨2026, 1, 15⟩ ⟨2026, 5, 4⟩ true = .nein ∧
-      geschaeftsordnungGenehmigt ⟨2026, 1, 18⟩ ⟨2026, 4, 19⟩ false = .offen ∧
-      geschaeftsordnungGenehmigt ⟨2023, 12, 1⟩ ⟨2026, 5, 4⟩ false = .offen := by decide +kernel
+    geschaeftsordnungGenehmigt ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ none = .nein ∧
+      geschaeftsordnungGenehmigt ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ none = .ja ∧
+      geschaeftsordnungGenehmigt ⟨2026, 1, 15⟩ ⟨2026, 5, 4⟩ (some ⟨2026, 4, 15⟩) = .nein ∧
+      geschaeftsordnungGenehmigt ⟨2026, 1, 15⟩ ⟨2026, 5, 4⟩ (some ⟨2026, 4, 16⟩) = .ja ∧
+      geschaeftsordnungGenehmigt ⟨2026, 1, 18⟩ ⟨2026, 4, 19⟩ none = .offen ∧
+      geschaeftsordnungGenehmigt ⟨2023, 12, 1⟩ ⟨2026, 5, 4⟩ none = .offen := by decide +kernel
 
-/-- § 42 Abs 2: Ist die Überprüfung durch den Amtsarzt am `heute` noch nicht überfällig (höchstens zwei Jahre seit der letzten)?
+/-- § 42 Abs 2: ‚mindestens einmal in zwei Jahren‘. Bis zwei Jahre nach der letzten Überprüfung erfüllt, nach mehr als vier Jahren
+verletzt, dazwischen `offen` (Zweijahreszeitraum oder Abstand). `offen` auch, wenn `heute` vor der letzten Überprüfung liegt.
 @key 10000568/p42/abs2 -/
 def amtsarztNochRechtzeitig (letzte heute : Datum) : Wertung :=
-  if Datum.lt letzte ⟨2024, 1, 1⟩ then .offen else Wertung.ofBool (Datum.le heute (Datum.plusJahre letzte 2))
+  if Datum.lt letzte ⟨2024, 1, 1⟩ || Datum.lt heute letzte then .offen
+  else if Datum.le heute (Datum.plusJahre letzte 2) then .ja
+  else if Datum.lt (Datum.plusJahre letzte 4) heute then .nein else .offen
 
 /-- § 42 Abs 5: Konsiliarapotheker (außer in privaten selbständigen Ambulatorien), ‚mindestens einmal vierteljährlich‘. Bis drei Monate nach der letzten Überprüfung erfüllt, nach mehr
 als sechs Monaten verletzt, dazwischen `offen` (Kalendervierteljahr oder Abstand von drei Monaten).
 @key 10000568/p42/abs5 -/
 def apothekerUeberpruefung (letzte heute : Datum) : Wertung :=
-  if Datum.lt letzte ⟨2024, 1, 1⟩ then .offen
+  if Datum.lt letzte ⟨2024, 1, 1⟩ || Datum.lt heute letzte then .offen
   else if Datum.le heute (Datum.plusMonate letzte 3) then .ja
   else if Datum.lt (Datum.plusMonate letzte 6) heute then .nein else .offen
 
 theorem ueberpruefung_faelle :
-    amtsarztNochRechtzeitig ⟨2024, 3, 1⟩ ⟨2026, 3, 1⟩ = .ja ∧ amtsarztNochRechtzeitig ⟨2024, 3, 1⟩ ⟨2026, 3, 2⟩ = .nein ∧
+    amtsarztNochRechtzeitig ⟨2024, 3, 1⟩ ⟨2026, 3, 1⟩ = .ja ∧ amtsarztNochRechtzeitig ⟨2024, 3, 1⟩ ⟨2026, 3, 2⟩ = .offen ∧
+      amtsarztNochRechtzeitig ⟨2024, 3, 1⟩ ⟨2028, 3, 2⟩ = .nein ∧ amtsarztNochRechtzeitig ⟨2026, 3, 1⟩ ⟨2025, 3, 1⟩ = .offen ∧
       apothekerUeberpruefung ⟨2026, 1, 12⟩ ⟨2026, 4, 12⟩ = .ja ∧ apothekerUeberpruefung ⟨2026, 1, 12⟩ ⟨2026, 4, 13⟩ = .offen ∧
       apothekerUeberpruefung ⟨2026, 1, 12⟩ ⟨2026, 7, 13⟩ = .nein ∧ apothekerUeberpruefung ⟨2023, 1, 12⟩ ⟨2026, 1, 1⟩ = .offen := by
   decide +kernel
@@ -166,7 +185,7 @@ theorem ueberpruefung_faelle :
 nach der letzten Überprüfung erfüllt, nach mehr als 24 Monaten verletzt, dazwischen `offen` (Kalenderjahr oder Abstand).
 @key 10000568/p88/abs1 -/
 def ambulatoriumUeberpruefung (letzte heute : Datum) : Wertung :=
-  if Datum.lt letzte ⟨2024, 1, 1⟩ then .offen
+  if Datum.lt letzte ⟨2024, 1, 1⟩ || Datum.lt heute letzte then .offen
   else if Datum.le heute (Datum.plusJahre letzte 1) then .ja
   else if Datum.lt (Datum.plusJahre letzte 2) heute then .nein else .offen
 
@@ -334,7 +353,8 @@ def abschlagTermine (jahr : Nat) : List Datum := [⟨jahr, 3, 1⟩, ⟨jahr, 6, 
 /-- Ein Viertel je Termin. -/
 def viertel (betrag : Rat) : Rat := betrag / 4
 
-/-- Jede Fälligkeit der Gemeindebeiträge liegt genau einen Monat vor dem entsprechenden Abschlagstermin. -/
+/-- Jede Fälligkeit der Gemeindebeiträge liegt genau einen Monat vor dem entsprechenden Abschlagstermin (ausgewiesen: folgt aus den
+beiden Terminlisten). -/
 theorem gemeinde_vor_abschlag (j : Nat) :
     (gemeindeFaelligkeiten j).map (Datum.plusMonate · 1) = abschlagTermine j := by
   simp [gemeindeFaelligkeiten, abschlagTermine, Datum.plusMonate, Datum.tageImMonat]
@@ -355,19 +375,19 @@ theorem anzeige_faelle :
       anzeigeRechtzeitig ⟨2012, 6, 30⟩ ⟨2012, 7, 2⟩ = .offen := by decide +kernel
 
 /-- § 89 Abs 2: Darf die Landesregierung den Fortbetrieb am `heute` noch untersagen? Nur innerhalb von acht Wochen nach Einbringung der
-Anzeige und nur bei fehlender persönlicher Eignung. Am Wochenende am Ende der Frist `offen`. **Lesart:** `nein` nach den acht Wochen;
-der Text sagt nicht, was nach ihrem Ablauf gilt.
+Anzeige und nur bei fehlender persönlicher Eignung. Nach Ablauf der acht Wochen `offen`: Der Text sagt nicht, was dann gilt
+(anders als § 41a Abs 11).
 @key 10000568/p89/abs2 -/
 def untersagungMoeglich (anzeige heute : Datum) (persoenlichGeeignet : Bool) : Wertung :=
   if Datum.lt anzeige ⟨2012, 7, 1⟩ then .offen
   else if persoenlichGeeignet then .nein
-  else rechtzeitigMitOderOhneVerschiebung (Datum.plusTage anzeige 56) heute
+  else (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage anzeige 56) heute).oder .offen
 
 theorem untersagung_grenze :
-    untersagungMoeglich ⟨2026, 3, 2⟩ ⟨2026, 4, 27⟩ false = .ja ∧ untersagungMoeglich ⟨2026, 3, 2⟩ ⟨2026, 4, 28⟩ false = .nein ∧
+    untersagungMoeglich ⟨2026, 3, 2⟩ ⟨2026, 4, 27⟩ false = .ja ∧ untersagungMoeglich ⟨2026, 3, 2⟩ ⟨2026, 4, 28⟩ false = .offen ∧
       untersagungMoeglich ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ true = .nein := by decide +kernel
 
-/-- § 89 Abs 3: Ist die Verlängerung für einen Nachkommen in Berufsausbildung noch möglich? Bis zum vollendeten 32. Lebensjahr; am
+/-- § 89 Abs 3: Ist die Verlängerung für einen Nachkommen in Berufsausbildung noch möglich? Ist auf einen gestellten Antrag (`antrag`) zu verlängern? Bis zum vollendeten 32. Lebensjahr; am
 32. Geburtstag ist es vollendet. @key 10000568/p89/abs3 -/
 def verlaengerungMoeglich (geburt heute : Datum) (inAusbildung antrag : Bool) : Wertung :=
   if Datum.lt heute ⟨2012, 7, 1⟩ then .offen

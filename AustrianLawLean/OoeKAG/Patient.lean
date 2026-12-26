@@ -82,6 +82,9 @@ Staatsanwaltschaft‘ statt ‚strafprozessual‘), § 20 Abs 5 ab 1. September 
   auch Personen, die, ohne anstaltsbedürftig zu sein, sich einem operativen Eingriff unterziehen.
 * OGH 20. 9. 2012, 2 Ob 149/12v (RS0128458, ECLI:AT:OGH0002:2012:RS0128458): die Interessenabwägung nach § 20 Abs 2 kann im Einzelfall
   auch die Preisgabe der Identität eines Patienten rechtfertigen. § 20 Abs 2 ist nicht modelliert.
+* OGH 23. 5. 1984, 1 Ob 550/84 (RS0009005): »eine Verpflichtung zur Einsicht kann nach Abwägung der Interessen, insbes auch von
+  Persönlichkeitsrechten des Verstorbenen auf Wahrung seiner Geheimsphäre, auch den Erben und nahen Angehörigen gegenüber bestehen.«
+  Der Rechtssatz stützt das auf den Behandlungsvertrag, nicht auf § 21 Abs 7 (`einsicht`: dort `offen`).
 * Abfragen nach ‚Oö. KAG 1997 § 48‘ (Justiz, VwGH, LVwG) ohne Treffer, § 21 nur VwGH 28. 2. 2002, 2000/09/0122 (Suspendierung wegen
   mangelhafter Krankengeschichten, ohne Aussage zur Aufbewahrung). Stand 26. Dezember 2026, nur Rechtssätze.
 
@@ -257,21 +260,24 @@ theorem kopien_faelle :
 
 /-- Recht auf Einsicht (§ 21 Abs 7): Patient oder besonders Bevollmächtigter; ausgeschlossen, wenn wichtige medizinische oder
 therapeutische Gründe dagegen sprechen und das zum Wohl des Patienten unvermeidlich ist (`gruende`, Wertung). Gesetzliche Vertreter
-(Eltern, Erwachsenenvertretung) nennt Abs 7 nicht; ihr Recht aus dem allgemeinen Vertretungsrecht ist `offen`. Vor dem 24. Dezember
-2019 `offen`.
+(Eltern, Erwachsenenvertretung) nennt Abs 7 nicht; ihr Recht aus dem allgemeinen Vertretungsrecht ist `offen`. Ebenso `offen` für Erben
+und nahe Angehörige eines Verstorbenen (`nachTodNahestehend`; RS0009005, Interessenabwägung). Vor dem 24. Dezember 2019 `offen`.
 @key 10000568/p21/abs7 -/
-def einsicht (stichtag : Datum) (patient besondereVollmacht gesetzlicherVertreter : Bool) (gruende : Wertung) : Wertung :=
+def einsicht (stichtag : Datum) (patient besondereVollmacht gesetzlicherVertreter nachTodNahestehend : Bool) (gruende : Wertung) :
+    Wertung :=
   if Datum.lt stichtag ⟨2019, 12, 24⟩ then .offen
   else if patient || besondereVollmacht then gruende.nicht
-  else if gesetzlicherVertreter then .offen else .nein
+  else if gesetzlicherVertreter || nachTodNahestehend then .offen else .nein
 
-theorem einsicht_ohne_vollmacht (g : Wertung) : einsicht ⟨2026, 1, 1⟩ false false false g = .nein := by
+/-- Solange der Patient lebt, hat eine Person ohne besondere Vollmacht, die nicht gesetzlich vertritt, kein Einsichtsrecht. -/
+theorem einsicht_ohne_vollmacht (g : Wertung) : einsicht ⟨2026, 1, 1⟩ false false false false g = .nein := by
   cases g <;> decide +kernel
 
 theorem einsicht_faelle :
-    einsicht ⟨2026, 1, 1⟩ true false false .nein = .ja ∧ einsicht ⟨2026, 1, 1⟩ false true false .nein = .ja ∧
-      einsicht ⟨2026, 1, 1⟩ true false false .ja = .nein ∧ einsicht ⟨2026, 1, 1⟩ true false false .offen = .offen ∧
-      einsicht ⟨2026, 1, 1⟩ false false true .nein = .offen := by decide +kernel
+    einsicht ⟨2026, 1, 1⟩ true false false false .nein = .ja ∧ einsicht ⟨2026, 1, 1⟩ false true false false .nein = .ja ∧
+      einsicht ⟨2026, 1, 1⟩ true false false false .ja = .nein ∧ einsicht ⟨2026, 1, 1⟩ true false false false .offen = .offen ∧
+      einsicht ⟨2026, 1, 1⟩ false false true false .nein = .offen ∧ einsicht ⟨2026, 1, 1⟩ false false false true .nein = .offen := by
+  decide +kernel
 
 /-! ## Aufnahme (§ 46) -/
 
@@ -302,45 +308,60 @@ inductive Aufnahme where
   deriving DecidableEq, Repr
 
 /-- § 46 Abs 2 Satz 3 und Abs 8: unabweisbare Kranke immer; in Fondskrankenanstalten auch Personen mit Leistungsanspruch aus der
-Sozialversicherung, wenn die Voraussetzungen nach Abs 1 bis 7 gegeben sind (`voraussetzungen`, Wertung). Vor dem 1. August 2012 `offen`.
+Sozialversicherung, wenn die Voraussetzungen nach Abs 1 bis 7 gegeben sind (`voraussetzungen`, Wertung). `ablehnungNach63`: darf die
+Aufnahme nach § 63 Abs 1 (kein Wohnsitz im Bundesgebiet und nichts erlegt) oder Abs 1a (Versorgungsauftrag) abgelehnt oder ist sie auf
+unabweisbare Fälle beschränkt? Steht das nicht fest verneint, ist das Ergebnis `offen`. Vor dem 1. August 2012 `offen`.
 @key 10000568/p46/abs2
 @key 10000568/p46/abs8 -/
-def aufnahmepflicht (stichtag : Datum) (z : Zustand) (fonds svAnspruch : Bool) (voraussetzungen : Wertung) : Aufnahme :=
+def aufnahmepflicht (stichtag : Datum) (z : Zustand) (fonds svAnspruch : Bool) (voraussetzungen ablehnungNach63 : Wertung) :
+    Aufnahme :=
   if Datum.lt stichtag ⟨2012, 8, 1⟩ then .offen
   else match unabweisbar z with
     | .ja => .muss
     | u =>
       if fonds && svAnspruch then
         match voraussetzungen with
-        | .ja => .muss
+        | .ja => if ablehnungNach63 = .nein then .muss else .offen
         | .nein => if u = .nein then .keinePflichtNachDiesenSaetzen else .offen
         | .offen => .offen
       else if u = .nein then .keinePflichtNachDiesenSaetzen else .offen
 
-theorem unabweisbar_muss_aufgenommen (z : Zustand) (h : unabweisbar z = .ja) (f s : Bool) (v : Wertung) :
-    aufnahmepflicht ⟨2026, 1, 1⟩ z f s v = .muss := by
+theorem unabweisbar_muss_aufgenommen (z : Zustand) (h : unabweisbar z = .ja) (f s : Bool) (v a : Wertung) :
+    aufnahmepflicht ⟨2026, 1, 1⟩ z f s v a = .muss := by
   have hd : Datum.lt ⟨2026, 1, 1⟩ ⟨2012, 8, 1⟩ = false := by decide
   simp [aufnahmepflicht, hd, h]
 
 theorem aufnahme_faelle :
-    aufnahmepflicht ⟨2026, 1, 1⟩ ⟨.nein, true, false⟩ false false .offen = .muss ∧
-      aufnahmepflicht ⟨2026, 1, 1⟩ ⟨.nein, false, false⟩ true true .ja = .muss ∧
-      aufnahmepflicht ⟨2026, 1, 1⟩ ⟨.nein, false, false⟩ false true .ja = .keinePflichtNachDiesenSaetzen ∧
-      aufnahmepflicht ⟨2026, 1, 1⟩ ⟨.nein, false, false⟩ true true .nein = .keinePflichtNachDiesenSaetzen ∧
-      aufnahmepflicht ⟨2026, 1, 1⟩ ⟨.offen, false, false⟩ false false .nein = .offen ∧
-      aufnahmepflicht ⟨2012, 7, 31⟩ ⟨.ja, false, false⟩ true true .ja = .offen := by decide +kernel
+    aufnahmepflicht ⟨2026, 1, 1⟩ ⟨.nein, true, false⟩ false false .offen .nein = .muss ∧
+      aufnahmepflicht ⟨2026, 1, 1⟩ ⟨.nein, false, false⟩ true true .ja .nein = .muss ∧
+      aufnahmepflicht ⟨2026, 1, 1⟩ ⟨.nein, false, false⟩ true true .ja .ja = .offen ∧
+      aufnahmepflicht ⟨2026, 1, 1⟩ ⟨.nein, false, false⟩ false true .ja .nein = .keinePflichtNachDiesenSaetzen ∧
+      aufnahmepflicht ⟨2026, 1, 1⟩ ⟨.nein, false, false⟩ true true .nein .nein = .keinePflichtNachDiesenSaetzen ∧
+      aufnahmepflicht ⟨2026, 1, 1⟩ ⟨.offen, false, false⟩ false false .nein .nein = .offen ∧
+      aufnahmepflicht ⟨2012, 7, 31⟩ ⟨.ja, false, false⟩ true true .ja .nein = .offen := by decide +kernel
 
-/-- § 46 Abs 5: Muss der unabweisbare Kranke wegen Platzmangels in die Sonderklasse ohne Mehrkosten? Ist der Kranke nicht unabweisbar,
+/-- § 46 Abs 5: Ist der unabweisbare Kranke wegen Platzmangels ohne Mehrkosten in der Sonderklasse aufzunehmen oder dort zu behalten?
+„so lange …, bis der Platzmangel … behoben ist und der Zustand des Kranken die Verlegung zuläßt“: Wer schon in der Sonderklasse liegt
+(`schonDort`), bleibt, solange die Verlegung nicht zulässig ist, auch wenn wieder ein Bett frei ist. Ist der Kranke nicht unabweisbar,
 sagt Abs 5 nichts (`offen`). @key 10000568/p46/abs5 -/
-def sonderklasseOhneMehrkosten (stichtag : Datum) (z : Zustand) (platzInAllgemeiner : Bool) : Wertung :=
+def sonderklasseOhneMehrkosten (stichtag : Datum) (z : Zustand) (platzInAllgemeiner schonDort : Bool) (verlegungZulaessig : Wertung) :
+    Wertung :=
   if Datum.lt stichtag ⟨2012, 8, 1⟩ then .offen
-  else if platzInAllgemeiner then .nein
-  else match unabweisbar z with | .ja => .ja | _ => .offen
+  else
+    let bleibt : Wertung := match unabweisbar z with | .ja => .ja | _ => .offen
+    if !platzInAllgemeiner then bleibt
+    else if !schonDort then .nein
+    else match verlegungZulaessig with
+      | .ja => .nein
+      | .nein => bleibt
+      | .offen => .offen
 
 theorem sonderklasse_faelle :
-    sonderklasseOhneMehrkosten ⟨2026, 1, 1⟩ ⟨.ja, false, false⟩ false = .ja ∧
-      sonderklasseOhneMehrkosten ⟨2026, 1, 1⟩ ⟨.ja, false, false⟩ true = .nein ∧
-      sonderklasseOhneMehrkosten ⟨2026, 1, 1⟩ ⟨.nein, false, false⟩ false = .offen := by decide +kernel
+    sonderklasseOhneMehrkosten ⟨2026, 1, 1⟩ ⟨.ja, false, false⟩ false false .offen = .ja ∧
+      sonderklasseOhneMehrkosten ⟨2026, 1, 1⟩ ⟨.ja, false, false⟩ true false .nein = .nein ∧
+      sonderklasseOhneMehrkosten ⟨2026, 1, 1⟩ ⟨.ja, false, false⟩ true true .nein = .ja ∧
+      sonderklasseOhneMehrkosten ⟨2026, 1, 1⟩ ⟨.ja, false, false⟩ true true .ja = .nein ∧
+      sonderklasseOhneMehrkosten ⟨2026, 1, 1⟩ ⟨.nein, false, false⟩ false false .offen = .offen := by decide +kernel
 
 /-- Aufnahme einer nicht anstaltsbedürftigen Begleitperson. -/
 inductive Begleitung where
@@ -389,7 +410,7 @@ theorem entlassung_faelle :
 
 /-- Vorzeitige Entlassung auf Wunsch (§ 48 Abs 4). -/
 inductive Vorzeitig where
-  /-- nur mit Belehrung über die Folgen und Niederschrift. -/
+  /-- mit Belehrung über die Folgen und Niederschrift. -/
   | mitBelehrungUndNiederschrift
   | unzulaessig
   | offen
