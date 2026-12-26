@@ -64,11 +64,10 @@ zählt zum Kalenderjahr, in dem der Kalendermonat liegt).
 
 ## Nicht modelliert
 
-* Die weiteren Ausnahmen der Beitragsgrundlage (Abs 4 lit a bis e und g bis j: Pensionen,
-  Sechstel-Bezüge, steuerfreie Zulagen, begünstigte Behinderte, COVID-Prämien, Teuerungsprämie,
-  Start-up-Mitarbeiterbeteiligung, Mitarbeiterprämie), Neugründungsförderung (Abs 6), Bundesbahnen
-  (Abs 7), Entsendung ins Ausland im Einzelnen, Fälligkeit, Beiträge der Länder (Zuschlag zum DB in
-  Wien, Kammerumlage 2, nach anderen Gesetzen).
+* Die weiteren Ausnahmen der Beitragsgrundlage (Abs 4 lit a bis e und g bis j) und die Neugründungsförderung (Abs 6)
+  stehen in `AustrianLawLean.FLAG.BeitragsAusnahmen`; dort gilt die Freigrenze für die Summe aller Arbeitslöhne eines Monats.
+  Nicht modelliert: Bundesbahnen (Abs 7), Entsendung ins Ausland im Einzelnen, Fälligkeit, Beiträge der Länder (Zuschlag zum
+  DB in Wien, Kammerumlage 2, nach anderen Gesetzen).
 
 Keine Rechtsauskunft. Siehe README.
 -/

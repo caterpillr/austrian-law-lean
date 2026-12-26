@@ -92,7 +92,8 @@ Anspruchsberechtigten tatsächlich belasten; dafür steht `Lage.aufwandEntstande
 * Schularten und Ausbildungen nach § 30a Abs 1 lit a bis e und Abs 3 bis 5 (Eingabe `schulbesuchErfasst`), Vollwaisen (Abs 2),
   der höhere Kostenersatz nach § 30c Abs 3, die Rechnung nach § 30d Abs 3 und 4 bei möglicher Beförderung zum
   Pauschalpreis (`monatlichCent` gibt dann `none`), mehrere Pauschbeträge in einem Monat (Abs 2 Satz 2
-  und 3: es gilt der höhere), die Schulbestätigung und Zuständigkeit nach § 30e Abs 2 und 3, die Freifahrten (§§ 30f ff).
+  und 3: es gilt der höhere), die Schulbestätigung und Zuständigkeit nach § 30e Abs 2 und 3. Die Freifahrten (§§ 30f ff) stehen in
+  `AustrianLawLean.FLAG.Freifahrten`.
 * Die Beträge bis 31. August 2026 (frühere Fassungen der §§ 30c und 30d nicht gelesen): `monatlichCent` gibt `none`.
 * § 30e Abs 4: Die Schulfahrtbeihilfe wird für ein Schuljahr nur einmal, nach Ablauf des Unterrichtsjahres gewährt;
   `monatlichCent` ist der Monatssatz, keine monatliche Zahlung.
