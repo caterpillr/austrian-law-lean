@@ -180,7 +180,8 @@ heran, nimmt also an, dass keine weiteren Umstände (Ort, Aufmerksamkeit, Rücks
 * § 99 Abs 2 lit c StVO (besonders gefährliche Verhältnisse, besondere Rücksichtslosigkeit; siehe
   `StVO/Strafen.lean`), die übrigen Fälle des § 7 Abs 3 Z 3 FSG (Schulen, Schutzwege, Straßenrennen) im
   Einzelnen (sie gehen nur gesammelt als Wertung in `entziehungMitWertung` ein), Messtoleranzen,
-  Organmandate und Anonymverfügungen, Strafbemessung, Beschlagnahme und Verfall von Fahrzeugen.
+  Strafbemessung. Organstrafen und Anonymverfügungen: siehe
+  `StVO.Strafverfahren`. Beschlagnahme und Verfall von Fahrzeugen: siehe `StVO.Beschlagnahme`.
 * Wiederholte Übertretungen nach § 7 Abs 3 Z 3 FSG binnen vier Jahren (nicht in § 26 geregelt) und
   das Zusammentreffen mit Alkoholdelikten (dann § 26 Abs 1 oder 2, siehe `StVO/Alkohol.lean`).
 
