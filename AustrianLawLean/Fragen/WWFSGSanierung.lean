@@ -48,8 +48,9 @@ theorem nur_ersatzdarlehen_und_buergschaft :
 open AustrianLawLean.WWFSG.Sanierung in
 /-- **Frage:** Ihr Haus in Wien wurde am 4. Mai 2006 bewilligt. Können Sie am 4. Mai 2026 Sanierungsförderung für das Dach
     beantragen?
-    **Antwort:** Ja, was das Alter betrifft: Die Bewilligung liegt dann 20 Jahre zurück. Ob die Sanierung sonst förderbar ist,
-    hängt auch vom Flächenwidmungsplan und der Wirtschaftlichkeit ab. -/
+    **Antwort:** Ja, was das Alter betrifft: Die Bewilligung liegt dann 20 Jahre zurück. Eine bloße Reparatur des Dachs wird
+    aber nur zusammen mit thermischer Sanierung oder einem Energiesystem gefördert, und außer bei diesen nur der Teil, den die
+    Mieteinnahmen nicht decken. Auch Flächenwidmung und Wirtschaftlichkeit zählen. -/
 theorem sanierung_nach_zwanzig_jahren :
     altGenug ⟨2006, 5, 4⟩ ⟨2026, 5, 4⟩ false = some true ∧ altGenug ⟨2006, 5, 4⟩ ⟨2026, 5, 3⟩ false = some false := by
   decide
