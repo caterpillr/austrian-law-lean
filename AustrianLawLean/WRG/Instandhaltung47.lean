@@ -1,4 +1,5 @@
 import AustrianLawLean.WRG.Abwasser33b
+import AustrianLawLean.WRG.Schutzbauten42
 
 /-!
 # Instandhaltung, Ablagerungen, Hilfe bei Wassergefahr, Anpassung und Rahmenpläne (§§ 47 bis 53 WRG)
@@ -70,7 +71,7 @@ Abgefragt: VwGH Norm „WRG 1959 §47“ (15, erste zehn), „§48“ und „§4
 * **VwGH Ra 2021/07/0027 (30. 6. 2022), § 50 Abs 1 (AT:VWGH:2022:RA2021070027.L06):** »Die Erhaltungspflicht der Wasserberechtigten einer ein künstliches Gerinne umfassenden Anlage umfasst Uferschutzbauten nicht, die von Eigentümern anrainender Liegenschaften hergestellt wurden.« Eigentümer anrainender Liegenschaften: eigene Pflicht; Sache der Eingabe.
 * **OGH, RS0123642 (ECLI:AT:OGH0002:2008:RS0123642, zuletzt 29. 11. 2017):** »Damit sind jedenfalls Verpflichtungen aufgrund öffentlich-rechtlicher Rechtsakte gemeint.« Deckt `andereVerpflichtung` in `pflichtiger` (§ 50 Abs 6).
 * **OGH, RS0122923 (ECLI:AT:OGH0002:2007:RS0122923, zuletzt 29. 11. 2007):** »Eine Verpflichtung zur Leistung eines Beitrags zu den Erhaltungskosten besteht (nur) dann, wenn dem Wasserberechtigten aus den Erhaltungs-, Aufsichts- oder Wartungsmaßnahmen objektiv - allenfalls auch erst auf lange Sicht - ein Vorteil entsteht.« Deckt `unmittelbarerErheblicherNutzen` in `erhaltungsbeitragNichtAusgeschlossen`; das Gesetz verlangt darüber hinaus Unmittelbarkeit und Erheblichkeit.
-* **OGH, RS0046073 (ECLI:AT:OGH0002:1975:RS0046073, zuletzt 23. 6. 1995):** »1.) Wird die gütliche Übereinkunft im Zuge eines Wasserrechtsverfahrens getroffen, ist sie im Bescheid über die Bewilligung des Wasserrechts zu beurkunden; über die Auslegung und die Rechtswirkungen eines solchen Übereinkommens hat im Streitfall die Wasserrechtsbehörde zu entscheiden; die Anrufung der Gerichte ist dann ausgeschlossen.« Zur gütlichen Übereinkunft; nicht modelliert.
+* **OGH, RS0046073 (ECLI:AT:OGH0002:1975:RS0046073, zuletzt 23. 6. 1995):** »1.) Wird die gütliche Übereinkunft im Zuge eines Wasserrechtsverfahrens getroffen, ist sie im Bescheid über die Bewilligung des Wasserrechts zu beurkunden; über die Auslegung und die Rechtswirkungen eines solchen Übereinkommens hat im Streitfall die Wasserrechtsbehörde zu entscheiden; die Anrufung der Gerichte ist dann ausgeschlossen. […]« Zur gütlichen Übereinkunft; nicht modelliert.
 * **VwGH 92/07/0184 (27. 6. 1995), § 52 Abs 1 (AT:VWGH:1995:1992070184.X01):** »§ 52 Abs 1 WRG setzt zur stattgebenden Erledigung eines auf ihn gestützten Anpassungsauftrages voraus, daß eine Änderung der Benutzung oder des Betriebes einer fremden Wasserbenutzungsanlage dem Berechtigten zumutbar ist, dessen berührte Rechte nicht wesentlich beeinträchtigt werden, und daß die mit einer solchen Änderung bewirkte Abstimmung von Wasserbenutzungen oder dem Betrieb von Wasserbenutzungsanlagen aufeinander eine fühlbare Verbesserung wasserwirtschaftlicher Verhältnisse erzielt.« Deckt die Voraussetzungen in `abstimmungVerfuegbar`.
 * **VwGH 97/07/0019 (20. 9. 2001), § 53 (AT:VWGH:2001:1997070019.X08):** »Auf Erlassung der Vorlage eines Entwurfes für einen wasserwirtschaftlichen Rahmenplan hat niemand einen Rechtsanspruch (E 22. Dezember 1972, 637/72, VwSlg 8339 A/1972).« Passt dazu, dass niemand die Vorlage eines Rahmenplans verlangen kann; § 53 Abs 2 bleibt „nicht ausgeschlossen“.
 
@@ -93,6 +94,8 @@ Abgefragt: VwGH Norm „WRG 1959 §47“ (15, erste zehn), „§48“ und „§4
 * @nicht-modelliert p48/abs2/litc: Inhalt möglicher Verordnung (Ablagerungen)
 * @nicht-modelliert p48/abs2/litd: Inhalt möglicher Verordnung (Düngung, Schädlingsbekämpfung)
 * @nicht-modelliert p48/abs3: Weitergehende Anordnungen aufrechterhaltener Gesetze bleiben unberührt
+* @nicht-modelliert p53/abs1/satz1: Befugnis jedes an wasserwirtschaftlichen Zielen Interessierten, einen Entwurf vorzulegen; Bedingung ist allein das Interesse, eine Funktion wäre eine Identität
+* @nicht-modelliert p53/abs3/satz1: Ermessen zur Anerkennung, allein an das öffentliche Interesse gebunden; eine Funktion wäre eine Identität
 * @nicht-modelliert p53/abs3/satz2: Bereithalten des anerkannten Plans zur Einsicht
 * @nicht-modelliert p53/abs3/satz3: Ziel, die Verwirklichung des Plans anzustreben; öffentliches Interesse ohne eigene Voraussetzung
 
@@ -106,7 +109,8 @@ namespace AustrianLawLean.WRG.Instandhaltung47
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigAvgOderArt5)
-open AustrianLawLean.WRG.Abwasser33b (fristHandlung fruehjahr2020Beruehrt)
+open AustrianLawLean.WRG.Abwasser33b (fristHandlungCovidOffen fruehjahr2020Beruehrt)
+open AustrianLawLean.WRG.Schutzbauten42 (mussSchuetzenOderDulden)
 
 /-! ## § 47 und § 48 -/
 
@@ -171,9 +175,14 @@ def abgabepflicht (vorhanden : Bool) (erforderlich : Wertung) (augenblicklicheGe
     @key p49/abs1/satz3 -/
 def nachbargemeindenHeranziehbar (anordnendeStelle erforderlich : Wertung) : Wertung := anordnendeStelle.und erforderlich
 
-/-- § 49 Abs 2 Satz 1: Die Gemeinde, der geholfen wurde, ersetzt den Nachbargemeinden auf Verlangen die baren Auslagen (in Cent).
+/-- § 49 Abs 2 Satz 1 mit Satz 2: Was die Gemeinde an baren Auslagen (Cent) ersetzt: auf Verlangen, bei gewahrtem Anspruch alles, bei verlorenem nichts; `none`: offen, ob der Anspruch gewahrt ist.
     @key p49/abs2/satz1 -/
-def barauslagenErsatz (verlangt : Bool) (auslagenCent : Nat) : Nat := if verlangt then auslagenCent else 0
+def barauslagenErsatz (verlangt : Bool) (auslagenCent : Nat) (gewahrt : Wertung) : Option Nat :=
+  if !verlangt then some 0
+  else match gewahrt with
+    | .ja => some auslagenCent
+    | .nein => some 0
+    | .offen => none
 
 /-- § 49 Abs 2 Satz 2: Der Anspruch ist bei sonstigem Verlust binnen drei Monaten nach Beendigung der Hilfe bei der Bezirksverwaltungsbehörde geltend zu machen.
     `aufgabe`: Tag der Postaufgabe (`none`: unbekannt), `eingang`: Tag des Einlangens.
@@ -182,9 +191,9 @@ def anspruchGewahrt (ende : Datum) (aufgabe : Option Datum) (eingang : Datum) : 
   if Datum.lt ende ⟨2000, 1, 1⟩ then .offen
   else
     let letzter := ende.plusMonate 3
-    match fristHandlung ende letzter eingang with
+    match fristHandlungCovidOffen ende letzter eingang with
     | .nein => match aufgabe with
-      | some a => if fristHandlung ende letzter a = .nein then .nein else .offen
+      | some a => if fristHandlungCovidOffen ende letzter a = .nein then .nein else .offen
       | none => .offen
     | w => w
 
@@ -237,12 +246,21 @@ def pflichtiger (g : Gegenstand) (andereVerpflichtung : Wertung) (berechtigterEr
 def erhaltungDurchEigentuemerNoetig (ausdruecklicheVerpflichtung : Bool) (schadenDurchVerfallMoeglich : Wertung) : Wertung :=
   if ausdruecklicheVerpflichtung then .ja else schadenDurchVerfallMoeglich
 
-/-- § 50 Abs 6 Satz 3: Wird durch die Erhaltung fremdes Eigentum vor Wassergefahren geschützt, gilt § 42 Abs 2 sinngemäß.
+/-- § 50 Abs 6 Satz 3: Schützt die Erhaltung fremdes Eigentum vor Wassergefahren, gilt § 42 Abs 2 sinngemäß (Pflicht bei Unterlassen, fremder Gefahr und ohne verpflichtete Dritte).
+    `none`: Die Anlage schützt kein fremdes Eigentum, der Satz ist nicht anwendbar.
     @key p50/abs6/satz3 -/
-def fremdesEigentumGeschuetzt (schuetztFremdesEigentum : Wertung) : Wertung := schuetztFremdesEigentum
+def schutzpflichtUeberVerweis (schuetztFremdesEigentum unterlassen gefahrFuerFremdes dritteVerpflichtet : Wertung) : Option Wertung :=
+  match schuetztFremdesEigentum, mussSchuetzenOderDulden unterlassen gefahrFuerFremdes dritteVerpflichtet with
+  | .nein, _ => none
+  | .ja, w => some w
+  | .offen, .nein => some .nein
+  | .offen, _ => some .offen
 
-/-- § 50 Abs 2 Satz 1 und 2: Nachteilige Wirkungen auf andere Strecken sind zu beheben; bei bestehenden Schutzbauten sind die Mehrkosten ihrer Instandhaltung zu tragen (Cent).
-    @key p50/abs2/satz1
+/-- § 50 Abs 2 Satz 1: Nachteilige Wirkungen der Anlage auf andere Gewässerstrecken haben die Wasserberechtigten zu beheben.
+    @key p50/abs2/satz1 -/
+def behebungGeschuldet (wirktAufAndereStrecke nachteilig : Wertung) : Wertung := wirktAufAndereStrecke.und nachteilig
+
+/-- § 50 Abs 2 Satz 2: Bei bestehenden Schutzbauten sind die Mehrkosten ihrer Instandhaltung zu tragen (Cent).
     @key p50/abs2/satz2 -/
 def mehrkostenDerSchutzbauten (kostenMitAnlageCent kostenOhneAnlageCent : Nat) : Nat := kostenMitAnlageCent - kostenOhneAnlageCent
 
@@ -319,18 +337,10 @@ structure Rahmenplanentwurf where
 def entwurfVollstaendig (e : Rahmenplanentwurf) : Wertung :=
   e.fachkundig.und (Wertung.ofBool (e.unterlagen && e.wasserhaushalt && e.wasserversorgung && e.abwasser && e.hochwasserschutz && e.wasserkraft && e.fischerei && e.vorteileErlaeutert))
 
-/-- § 53 Abs 1 Satz 1: Wer an wasserwirtschaftlichen Zielen interessiert ist, kann einen Entwurf zur Prüfung vorlegen (nach den Vorgaben des Nationalen Gewässerbewirtschaftungsplans).
-    @key p53/abs1/satz1 -/
-def vorlagebefugt (interessiert : Bool) (entwurfVorgelegt : Bool) : Bool := interessiert && entwurfVorgelegt
-
 /-- § 53 Abs 2: Erweist sich im Verfahren eine Darstellung als notwendig, kann die Vorlage dem Bewilligungswerber durch Bescheid aufgetragen werden.
     @key p53/abs2 -/
 def vorlageAufgetragenNichtAusgeschlossen (imVerfahrenNotwendig : Wertung) (bewilligungswerber : Bool) : Wertung :=
   imVerfahrenNotwendig.und (Wertung.ofBool bewilligungswerber)
-
-/-- § 53 Abs 3 Satz 1: Liegt die dargestellte Ordnung im öffentlichen Interesse, kann der Plan anerkannt werden (im Maßnahmenprogramm oder durch Verordnung).
-    @key p53/abs3/satz1 -/
-def anerkennungNichtAusgeschlossen (imOeffentlichenInteresse : Wertung) : Wertung := if imOeffentlichenInteresse = .nein then .nein else imOeffentlichenInteresse
 
 /-! ## Sätze -/
 
@@ -347,7 +357,10 @@ theorem wrg_pflichtiger50_faelle :
     pflichtiger .benutzungsanlage .ja true = .verpflichteteAndere ∧ pflichtiger .benutzungsanlage .offen true = .offen ∧
     pflichtiger .streckeImAnlagenbereich .nein true = .wasserberechtigte ∧ pflichtiger .sonstigeWasseranlage .nein true = .eigentuemerDerAnlage ∧
     erhaltungDurchEigentuemerNoetig false .nein = .nein ∧ erhaltungDurchEigentuemerNoetig false .ja = .ja ∧ erhaltungDurchEigentuemerNoetig true .nein = .ja ∧
-    fremdesEigentumGeschuetzt .ja = .ja ∧ vernachlaessigungIstVerletzung .ja true = .ja ∧ vernachlaessigungIstVerletzung .ja false = .offen ∧
+    schutzpflichtUeberVerweis .ja .ja .ja .nein = some .ja ∧ schutzpflichtUeberVerweis .nein .ja .ja .nein = none ∧
+    schutzpflichtUeberVerweis .ja .nein .ja .nein = some .nein ∧ schutzpflichtUeberVerweis .offen .ja .ja .nein = some .offen ∧
+    schutzpflichtUeberVerweis .offen .nein .ja .nein = some .nein ∧ behebungGeschuldet .ja .ja = .ja ∧ behebungGeschuldet .ja .nein = .nein ∧ behebungGeschuldet .nein .ja = .nein ∧
+    vernachlaessigungIstVerletzung .ja true = .ja ∧ vernachlaessigungIstVerletzung .ja false = .offen ∧
     vernachlaessigungIstVerletzung .nein true = .offen ∧ raeumungBewilligungNoetig .ja = .ja ∧ raeumungBewilligungNoetig .nein = .offen := by decide
 
 /-- Aufteilung nach Wassernutzungen; Ausfall; Mehrkosten. -/
@@ -376,7 +389,8 @@ theorem wrg_dienste49_faelle :
     dienstpflicht .ja .bezirksverwaltungsbehoerde true .nein = .nein ∧ dienstpflicht .nein .bezirksverwaltungsbehoerde true .ja = .nein ∧
     abgabepflicht true .ja .ja = .ja ∧ abgabepflicht false .ja .ja = .nein ∧ abgabepflicht true .nein .ja = .nein ∧
     nachbargemeindenHeranziehbar .ja .nein = .nein ∧ nachbargemeindenHeranziehbar .ja .ja = .ja ∧
-    barauslagenErsatz true 5000 = 5000 ∧ barauslagenErsatz false 5000 = 0 := by decide
+    barauslagenErsatz true 5000 .ja = some 5000 ∧ barauslagenErsatz false 5000 .ja = some 0 ∧
+    barauslagenErsatz true 5000 .nein = some 0 ∧ barauslagenErsatz true 5000 .offen = none := by decide
 
 /-- Ablagerungen. -/
 theorem wrg_ablagerung48_faelle :
@@ -391,9 +405,8 @@ theorem wrg_anpassung51bis53_faelle :
     erhaltungsbeitragNichtAusgeschlossen true false false .ja = .nein ∧ erhaltungsbeitragNichtAusgeschlossen false true false .ja = .nein ∧
     abstimmungVerfuegbar true .ja .ja .ja = .ja ∧ abstimmungVerfuegbar false .ja .ja .ja = .nein ∧ abstimmungVerfuegbar true .ja .nein .ja = .nein ∧
     fremdeAnlageAenderbar .ja .nein = .nein ∧ hinweisPflicht true true = true ∧ hinweisPflicht true false = false ∧
-    einsparungNichtAusgeschlossen .ja .nein = .nein ∧ vorlagebefugt true true = true ∧ vorlagebefugt false true = false ∧
-    vorlageAufgetragenNichtAusgeschlossen .ja true = .ja ∧ vorlageAufgetragenNichtAusgeschlossen .ja false = .nein ∧
-    anerkennungNichtAusgeschlossen .nein = .nein ∧ anerkennungNichtAusgeschlossen .ja = .ja ∧ anerkennungNichtAusgeschlossen .offen = .offen := by decide
+    einsparungNichtAusgeschlossen .ja .nein = .nein ∧
+    vorlageAufgetragenNichtAusgeschlossen .ja true = .ja ∧ vorlageAufgetragenNichtAusgeschlossen .ja false = .nein := by decide
 
 /-- Muster eines Entwurfs. -/
 def musterEntwurf : Rahmenplanentwurf :=

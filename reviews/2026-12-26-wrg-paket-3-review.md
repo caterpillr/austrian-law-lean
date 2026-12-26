@@ -227,3 +227,49 @@ Vorschlag: `massnahmenWeiterGesetzt` nur beim Maßnahmen-Beleg auswerten; dritte
 - Fristen: Grenztage nur durch Lesen des Codes, nicht ausgeführt.
 - Je Modul ein von Hand gerechneter Grenzfall und die Übereinstimmung aller Satznamen in den Modultabellen: nicht systematisch.
 - RIS-Abrufe: 9 Judikatursuchen, 4 Rechtssatz-Abrufe, rund 40 einzelne VwGH-Dokumente zur Zitatprüfung und 1 BGBl. **Damit ist die Obergrenze von 12 bzw. 15 überschritten**, falls Einzeldokumente mitzählen. Im gemeinsamen Zwischenspeicher sind nur Einträge dazugekommen.
+
+## Erledigung
+
+Jeder Befund wurde am Normtext geprüft; alle halten.
+
+**K1**
+
+* K1-1: Ohne Bewilligungspflicht nach § 41 läuft der Schutzbau in § 38 weiter (`schutzbauMit38`, `wrg_schutzbau_mit38`, Diagramm, Seite). Unter § 127 gilt § 38 für das,
+  was er erfasst. Beim Uferschutz (§ 41 Abs 3 ‚ohne Bewilligung‘) ist offen, ob § 38 daneben gilt.
+* K1-2: Eingabe ist jetzt die zwangsläufige Änderung des Niederschlagswassers durch bewilligte Gebäude oder Straßen (RS0082599, VwGH 2011/07/0264).
+  Beispiel: Ein gezogener Graben auf bewilligtem Grundstück ist damit nicht mehr ausgenommen.
+* K1-3: `herstellungUeberlassen` statt Herstellungslast; Antwort ‚Nein, nicht allein wegen Ihres eigenen Hauses‘, mit den zwei Bedingungen aus § 42 Abs 2.
+
+**K2**
+
+* K2-1: Spannung (Art Höchstgericht), Eingabe zum unverbauten landwirtschaftlichen Unterliegergrundstück, bei Verbauung `offen`; Frage ‚Nicht unbedingt‘.
+* K2-2: Nicht befreite Drahtüberspannung außerhalb des Gebiets ist `offen`, als Spannung mit RS0082591 geführt. Die kleinen Wirtschaftsbrücken passen zum Rechtssatz.
+* K2-3: Art des Belegs ist Eingabe; die Fortsetzung der Maßnahmen zählt nur beim Maßnahmen-Beleg.
+* K2-4: Fehlende Begründung ergibt `offen`. K2-5: eigener Ausgang ‚nicht nach diesem Satz‘. K2-6: bei nicht rechtzeitigem Antrag `offen`. K2-7: ‚kleiner Gerinne‘.
+
+**K3**
+
+* K3-1: Dokumentnummer des § 145 beim Zitat und in `stand/`; in der Fassung-Zeile nicht, sonst verlangt `stellen.py` alle Absätze des § 145. `zitate.py` der geänderten
+  Dateien und `zitate_gate.py` ohne Fehler.
+* K3-2: `schutzpflichtUeberVerweis` und `barauslagenErsatz` rechnen jetzt; die Identitätsfunktion zur Anerkennung ist entfernt (`@nicht-modelliert`).
+* K3-3: `vorlagebefugt` entfernt (ohne die zweite Eingabe bliebe nur die Identität).
+* K3-4: `behebungGeschuldet` rechnet § 50 Abs 2 Satz 1.
+* K3-5: `meldepflichtAusgenommen` liefert über 50 EW60 kein Ergebnis. K3-6: Grenze im Namen (`fristHandlungCovidOffen`, `projektInGrundfrist`,
+  `programmProjektInGrundfrist`). K3-7: § 40 Abs 2 im Fragetext und auf der Seite ausgenommen. K3-8: Änderungstabelle ergänzt, eine Zeile in `CORRECTIONS.md`,
+  die zwei Sätze und der Hinweis zu Ra 2025/07/0006 wiederhergestellt.
+
+**K4**
+
+* K4-1, K4-2: RS0121625 vollständig, Auslassung in RS0046073 kenntlich. K4-3: RS0120623 aus der Modultabelle entfernt. K4-4: beide Antworten ergänzt.
+* K4-5: Befunde ohne Modellnamen, Überschrift zu den Nachbargemeinden. K4-6: Zeile ersetzt. K4-7: Verweise und `stand/` nachgezogen; Suchworte ergänzt.
+
+**Mutation** (`tools/mutiere.py -j 1`, geänderte und neue Definitionen): `BautenAmWasser38` 22/22, `Abwasser33b` 19/19, `Grundwasser33f` 20/20, `Schutzbauten42` 2/2,
+`Instandhaltung47` 14/14 getötet. Diagramm: 86 von 106, danach Beispiele zu den Ausgängen ergänzt und `ausgang` wiederholt (25 von 27). Überlebende: Stichtag (ab dem
+31. März 2011 gleiches Ergebnis), der bei der Entwässerung unerreichbare Ausgang ‚ohne Bewilligung befugt‘, Ersatzwerte in Fragen, die nur beim passenden Fall gestellt
+werden, und eine doppelt statt einmal gesammelte Fragenliste ohne Wirkung auf das Bild.
+
+**Offen**
+
+* Die Grenze von 15 Abrufen einzelner Entscheidungen ist ausgeschöpft; weitere Rechtsprechung zu §§ 39 und 41 wurde nicht gelesen.
+* Ob § 38 neben § 41 Abs 3 gilt und ob eine Drahtüberspannung außerhalb des Gebiets bewilligungspflichtig ist, bleibt offen.
+* Kein Gate, kein Vollbau, Linkprüfung nicht gelaufen.
