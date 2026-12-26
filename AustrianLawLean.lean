@@ -507,6 +507,13 @@ import AustrianLawLean.ArbVG.KuendigungsverfahrenAllaussagen
 import AustrianLawLean.ArbVG.Mitwirkung
 import AustrianLawLean.ArbVG.Organzustaendigkeit113
 import AustrianLawLean.ArbVG.SatzungMindestlohntarif18
+import AustrianLawLean.ArbVG.SeBefugnisse235
+import AustrianLawLean.ArbVG.SeBeschluesse221
+import AustrianLawLean.ArbVG.SeBetriebsrat232
+import AustrianLawLean.ArbVG.SeEntsendung217
+import AustrianLawLean.ArbVG.SeGeltung208
+import AustrianLawLean.ArbVG.SeSitze215
+import AustrianLawLean.ArbVG.SeVereinbarung228
 import AustrianLawLean.ArbVG.SozialeMitwirkung94
 import AustrianLawLean.ArbVG.Wahlrecht
 import AustrianLawLean.ArbVG.WahlrechtAllaussagen
@@ -2250,6 +2257,7 @@ import AustrianLawLean.Fragen.SchulNebengesetze
 import AustrianLawLean.Fragen.Schulorganisation
 import AustrianLawLean.Fragen.Schulversuche
 import AustrianLawLean.Fragen.Schutzgebiete
+import AustrianLawLean.Fragen.SeBetriebsrat
 import AustrianLawLean.Fragen.Sonderabgaben
 import AustrianLawLean.Fragen.Sozialbeitraege
 import AustrianLawLean.Fragen.Sozialhilfe
