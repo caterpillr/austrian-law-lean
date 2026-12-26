@@ -162,7 +162,7 @@ structure Vertretungslage where
   /-- Es ist eine Konzernvertretung errichtet. -/
   konzernvertretung : Bool
 
-/-- **§ 218 Abs 1:** Betriebsebene: mehrere Organe verschiedener Unternehmen bilden eine Versammlung; sonst der Betriebsausschuss,
+/-- **§ 218 Abs 1** (§ 218 Abs 1 Satz 1 bis 3): Betriebsebene: mehrere Organe verschiedener Unternehmen bilden eine Versammlung; sonst der Betriebsausschuss,
     ohne ihn der Betriebsrat.
     @key p218@NOR40253114/abs1 -/
 def seOrganBetrieb (l : Vertretungslage) : Zustaendig :=
@@ -170,7 +170,7 @@ def seOrganBetrieb (l : Vertretungslage) : Zustaendig :=
   else if l.mehrereBetriebsorgane then .offen
   else .organ (if l.betriebsausschuss then .betriebsausschuss else .betriebsrat)
 
-/-- **§ 218 Abs 2:** Unternehmensebene: der Zentralbetriebsrat, bei mehreren deren Versammlung, ohne ihn Abs 1 sinngemäß.
+/-- **§ 218 Abs 2** (§ 218 Abs 2 Satz 1 bis 3): Unternehmensebene: der Zentralbetriebsrat, bei mehreren deren Versammlung, ohne ihn Abs 1 sinngemäß.
     @key p218@NOR40253114/abs2/satz1
     @key p218@NOR40253114/abs2/satz2
     @key p218@NOR40253114/abs2/satz3 -/
