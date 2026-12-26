@@ -72,3 +72,9 @@ Fassungen der §§ 5 und 8 („Geltungsbeginn“) wurden nicht verglichen.
 | 4 | Geburtsjahr in der Frage, APG und Kontoerstgutschrift erklärt. Das Beispiel zum Deckel bleibt (zeigt, dass die Annahmen erfüllbar sind). Verweisfehler § 66 Abs 1 nur vermerkt. |
 
 Eine zweite Durchsicht nur der Lean-Sätze brachte zwölf kleinere Punkte (zu weite Formulierungen in Befunden und Docstrings, fehlende Beispiele für `.offen` und den Stichtag bei `anteil66` und `kuerzung`, § 2a Abs 5 nicht genannt); alle sind behoben.
+
+## Nachtrag: Endkontrolle vor dem PR
+
+§§ 2, 2a, 2b, 54a und 60c im RIS gelesen. Wer im Mai 1964 geboren ist, kann nach § 60c Z 1 mit § 2b Abs 1 frühestens mit Ablauf des
+September 2026 gehen; die Frage zu § 2b rechnete mit dem 1. September 2026. Sie nennt jetzt den 1. November 2026. Das Ergebnis
+(`offen`) ist gleich.

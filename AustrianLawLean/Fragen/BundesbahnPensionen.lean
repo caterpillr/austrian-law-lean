@@ -52,13 +52,13 @@ theorem frage_43_monate :
     kuerzung ⟨2026, 9, 1⟩ ⟨1964, 5, 5⟩ .allgemein 43 = .prozent 15000 := by decide
 
 open AustrianLawLean.BBPG.Ruhegenuss in
-/-- **Frage:** Ich bin im Mai 1964 geboren, habe zwei Kinder und gehe nach § 2b vorzeitig auf Antrag; Zeiten der
+/-- **Frage:** Ich bin im Mai 1964 geboren, habe zwei Kinder und gehe am 1. November 2026 nach § 2b vorzeitig auf Antrag; Zeiten der
     Kindererziehung verkürzen die nötige Dienstzeit (§ 2b Abs 3). Bis zum frühesten Zeitpunkt nach § 2 fehlen 29 Monate.
     Wird mehr als 15 Prozent gekürzt?
     **Antwort:** Offen. § 5 Abs 3 nennt für § 2b nur 0,525 Prozent je Monat (hier 15,225 Prozent). Ob der Deckel des
     § 5 Abs 2 mitgilt, sagt der Text nicht. -/
 theorem frage_vorzeitig_29_monate :
-    kuerzung ⟨2026, 9, 1⟩ ⟨1964, 5, 5⟩ .vorzeitig 29 = .offen := by decide
+    kuerzung ⟨2026, 11, 1⟩ ⟨1964, 5, 5⟩ .vorzeitig 29 = .offen := by decide
 
 open AustrianLawLean.BBPG.Ruhegenuss in
 /-- **Frage:** Ich wurde 1976 geboren. Richtet sich meine Pensionshöhe unmittelbar nach § 8 BB-PG?
