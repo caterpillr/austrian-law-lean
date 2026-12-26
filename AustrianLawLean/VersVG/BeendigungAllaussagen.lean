@@ -51,7 +51,7 @@ des § 96); hier stehen Aussagen **für alle Eingaben**.
 
 ## Rechtsprechung
 
-Keine eigene. Die Rechtsprechung zu § 5c und § 8 VersVG steht im Kopf von `Beendigung` (keine Treffer zu § 5c, RS0130859 zu § 8 betrifft den
+Keine eigene. Die Rechtsprechung zu § 5c und § 8 VersVG steht im Kopf von `Beendigung` (OGH 7 Ob 83/26w zu § 5c Abs 5: der Monat endet nie vor den 30 Tagen der Lebensversicherung, `erloschenTag`; RS0130859 zu § 8 betrifft den
 Widerruf einer Kündigung und ist nicht modelliert). Zu § 96 VersVG nennt die Abfrage vom 24. Dezember 2026 zwei Rechtssätze, keinen zum Fristende; die Sätze zu § 96 rechnen die Monatsfristen
 des Wortlauts mit der allgemeinen Verschiebung nach. Die Sätze dieses Moduls sind Aussagen über das Modell, keine Rechtsprechungssätze.
 
@@ -210,12 +210,12 @@ theorem spaetere_information_bleibt_rechtzeitig (r : Ruecktritt) (k : Fristkalen
 theorem erloschen_nein_gdw (r : Ruecktritt) (k : Fristkalender) :
     erloschen r k = .nein ↔
       ∀ z, r.scheinMitBelehrung = some z →
-        (fristEnde k (plusMonate z 1).toTag).rechtzeitig r.abgesendet.toTag = .ja := by
+        (fristEnde k (erloschenTag r z)).rechtzeitig r.abgesendet.toTag = .ja := by
   unfold erloschen
   cases r.scheinMitBelehrung with
   | none => simp
   | some z =>
-    cases h : (fristEnde k (plusMonate z 1).toTag).rechtzeitig r.abgesendet.toTag <;>
+    cases h : (fristEnde k (erloschenTag r z)).rechtzeitig r.abgesendet.toTag <;>
       simp [h, Grundlagen.Wertung.Wertung.nicht]
 
 /-- Wer früher absendet, behält die Möglichkeit zum Rücktritt: ein möglicher Rücktritt (`rechtzeitig` oder Frist läuft nicht) bleibt möglich,
@@ -249,7 +249,19 @@ theorem lebensversicherung_bleibt_rechtzeitig (r : Ruecktritt) (k : Fristkalende
   have h7' : ({ r with lebensversicherung := true } : Ruecktritt).ausgenommen = false := by
     have := grossrisiko_ausgenommen r
     cases hg : r.grossrisiko <;> simp_all [Ruecktritt.ausgenommen]
-  refine ⟨h7', he, d, hd, ?_⟩
+  have he' : erloschen { r with lebensversicherung := true } k = .nein := by
+    rw [erloschen_nein_gdw] at he ⊢
+    intro z hz
+    have hz30 : erloschenTag r z ≤ erloschenTag { r with lebensversicherung := true } z := by
+      show max (plusMonate z 1).toTag (z.toTag + fristTage r.lebensversicherung) ≤ max (plusMonate z 1).toTag (z.toTag + fristTage true)
+      rw [hl]
+      have h1 : fristTage false = 14 := rfl
+      have h2 : fristTage true = 30 := rfl
+      rw [h1, h2]
+      exact Nat.max_le.2 ⟨Nat.le_max_left _ _, Nat.le_trans (Nat.add_le_add_left (by decide) _) (Nat.le_max_right _ _)⟩
+    exact Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh _ _
+      (Nat.le_trans (Grundlagen.Fristende.le_frueh_of_rechtzeitig_ja _ _ (he z hz)) (Grundlagen.Fristende.ende_mono _ _ _ _ hz30).1)
+  refine ⟨h7', he', d, hd, ?_⟩
   have h14 : fristTage false = 14 := rfl
   have h30 : fristTage true = 30 := rfl
   rw [hl, h14] at hle
@@ -265,14 +277,14 @@ theorem lebensversicherung_bleibt_rechtzeitig (r : Ruecktritt) (k : Fristkalende
     zählt, ist die Lesart von `Beendigung`). -/
 theorem erloschen_gdw (r : Ruecktritt) (k : Fristkalender) :
     erloschen r k = .ja ↔
-      ∃ z, r.scheinMitBelehrung = some z ∧ (fristEnde k (plusMonate z 1).toTag).spaet < r.abgesendet.toTag := by
+      ∃ z, r.scheinMitBelehrung = some z ∧ (fristEnde k (erloschenTag r z)).spaet < r.abgesendet.toTag := by
   unfold erloschen
   cases r.scheinMitBelehrung with
   | none => simp
   | some z =>
-    have hfs : (fristEnde k (plusMonate z 1).toTag).frueh ≤ (fristEnde k (plusMonate z 1).toTag).spaet :=
+    have hfs : (fristEnde k (erloschenTag r z)).frueh ≤ (fristEnde k (erloschenTag r z)).spaet :=
       Grundlagen.Fristende.ende_frueh_le_spaet _ _ _
-    cases h : (fristEnde k (plusMonate z 1).toTag).rechtzeitig r.abgesendet.toTag with
+    cases h : (fristEnde k (erloschenTag r z)).rechtzeitig r.abgesendet.toTag with
     | ja =>
       have := Grundlagen.Fristende.le_frueh_of_rechtzeitig_ja _ _ h
       simp [h, Grundlagen.Wertung.Wertung.nicht]
@@ -297,7 +309,7 @@ theorem erloschen_schlaegt_fehlende_information (r : Ruecktritt) (k : Fristkalen
 /-- Jeder sicher mögliche Rücktritt liegt, wenn Schein samt Belehrung zugegangen ist, nicht nach dem frühesten Ende der Monatsfrist (Abs 5). -/
 theorem moeglich_bis_erloschen (r : Ruecktritt) (k : Fristkalender) (z : Datum) (hz : r.scheinMitBelehrung = some z)
     (hm : moeglich (status r k) = .ja) :
-    r.abgesendet.toTag ≤ (fristEnde k (plusMonate z 1).toTag).frueh := by
+    r.abgesendet.toTag ≤ (fristEnde k (erloschenTag r z)).frueh := by
   have he : erloschen r k = .nein := by
     cases hs : status r k <;> rw [hs] at hm <;> simp [moeglich] at hm
     · exact ((status_fristLaeuftNicht_gdw _ _).1 hs).2.1
@@ -308,7 +320,7 @@ theorem moeglich_bis_erloschen (r : Ruecktritt) (k : Fristkalender) (z : Datum) 
     liegt die Absendung, wenn Schein samt Belehrung zugegangen ist, nicht nach dem spätesten möglichen Ende der Monatsfrist (Abs 5). -/
 theorem moeglich_nicht_nach_spaet (r : Ruecktritt) (k : Fristkalender) (z : Datum) (hz : r.scheinMitBelehrung = some z)
     (hm : moeglich (status r k) ≠ .nein) (hf : status r k ≠ .nachFagg) :
-    r.abgesendet.toTag ≤ (fristEnde k (plusMonate z 1).toTag).spaet := by
+    r.abgesendet.toTag ≤ (fristEnde k (erloschenTag r z)).spaet := by
   refine Nat.le_of_not_lt fun hlt => ?_
   have he : erloschen r k = .ja := (erloschen_gdw r k).2 ⟨z, hz, hlt⟩
   cases h7 : r.ausgenommen
