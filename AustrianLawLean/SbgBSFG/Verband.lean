@@ -95,8 +95,8 @@ structure Verzeichniseintrag where
 
 /-- § 16 Abs 1: Eintrag einer Person, der eine Bewilligung erteilt ist. Wem keine erteilt ist, der hat keinen Eintrag.
 @key p16/abs1 -/
-def eintrag (tag : Datum) (bewilligungErteilt : Bool) (e : Verzeichniseintrag) : Option (Option Verzeichniseintrag) :=
-  ab tag (if bewilligungErteilt then some e else none)
+def eintrag (stichtag : Datum) (bewilligungErteilt : Bool) (e : Verzeichniseintrag) : Option (Option Verzeichniseintrag) :=
+  ab stichtag (if bewilligungErteilt then some e else none)
 
 /-- Ohne Bewilligung kein Eintrag; fehlen Telefon oder E-Mail, fehlen sie im Eintrag. -/
 theorem eintrag_grenze :
@@ -128,8 +128,8 @@ inductive Mitgliedsart where
 Mitgliedschaft beginnt mit der Erteilung bzw. dem Beginn der Tätigkeit und endet mit dem Erlöschen (Abs 3).
 @key p18/abs1
 @key p18/abs3 -/
-def ordentlich (tag : Datum) (aufrechteBewilligung anwaerter : Bool) : Option Bool :=
-  ab tag (aufrechteBewilligung || anwaerter)
+def ordentlich (stichtag : Datum) (aufrechteBewilligung anwaerter : Bool) : Option Bool :=
+  ab stichtag (aufrechteBewilligung || anwaerter)
 
 /-- Beide Wege zur ordentlichen Mitgliedschaft. -/
 theorem ordentlich_grenze :
@@ -150,8 +150,8 @@ inductive Endgrund where
 Vollversammlung (§ 21 Abs 3 Z 4). Für andere Endgründe nennt das Gesetz die Aufnahme nicht; das Modell sagt `false`, weil Abs 4 die
 Gründe aufzählt (**Lesart**: abschließend).
 @key p18/abs4 -/
-def freiwilligAufnehmbar (tag : Datum) (antrag : Bool) (g : Endgrund) : Option Bool :=
-  ab tag <|
+def freiwilligAufnehmbar (stichtag : Datum) (antrag : Bool) (g : Endgrund) : Option Bool :=
+  ab stichtag <|
     antrag &&
       match g with
       | .staatsangehoerigkeitVerloren | .gesundheitVerloren | .verzicht => true
@@ -164,8 +164,8 @@ theorem freiwillig_nur_bei_genannten_gruenden (g : Endgrund) :
   cases g <;> decide
 
 /-- Ohne Antrag nie. -/
-theorem freiwillig_ohne_antrag (tag : Datum) (h : Datum.le inkraft tag = true) (g : Endgrund) :
-    freiwilligAufnehmbar tag false g = some false := by
+theorem freiwillig_ohne_antrag (stichtag : Datum) (h : Datum.le inkraft stichtag = true) (g : Endgrund) :
+    freiwilligAufnehmbar stichtag false g = some false := by
   unfold freiwilligAufnehmbar ab
   simp [h]
 
@@ -174,14 +174,14 @@ example : freiwilligAufnehmbar ⟨2026, 1, 1⟩ false .verzicht = some false := 
 /-- § 18 Abs 6 Satz 1: Ordentliche und freiwillige Mitglieder leisten den Mitgliedsbeitrag; Ehrenmitglieder nennt der Satz nicht (wer zugleich ordentlich ist, zahlt als ordentliches Mitglied; die Eingabe nennt dann
 `.ordentlich`).
 @key p18/abs6 -/
-def beitragPflichtig (tag : Datum) (art : Mitgliedsart) : Option Bool :=
-  ab tag (match art with | .ordentlich | .freiwillig => true | .ehren => false)
+def beitragPflichtig (stichtag : Datum) (art : Mitgliedsart) : Option Bool :=
+  ab stichtag (match art with | .ordentlich | .freiwillig => true | .ehren => false)
 
 /-- § 18 Abs 6 Satz 3: Die Höhe darf 25 % des empfohlenen Tagsatzes nicht unterschreiten; Beträge in Cent. Verglichen wird ohne
 Rundung: Beitrag mal vier ist mindestens der Tagsatz.
 @key p18/abs6/satz3 -/
-def beitragHoeheZulaessig (tag : Datum) (beitragCent tagsatzCent : Nat) : Option Bool :=
-  ab tag (decide (tagsatzCent ≤ 4 * beitragCent))
+def beitragHoeheZulaessig (stichtag : Datum) (beitragCent tagsatzCent : Nat) : Option Bool :=
+  ab stichtag (decide (tagsatzCent ≤ 4 * beitragCent))
 
 /-- Bei einem Tagsatz von 400,02 Euro sind 100,01 Euro zu wenig (25 % sind 100,005 Euro), 100,02 Euro genug. -/
 theorem beitrag_untergrenze :
@@ -192,8 +192,8 @@ theorem beitrag_untergrenze :
 /-- § 18 Abs 7: Stimmrecht in der Vollversammlung sowie Wahlrecht und Wählbarkeit: Freiwillige und Ehrenmitglieder haben keines.
 Ob das auch einen Inhaber einer Bewilligung trifft, der zugleich Ehrenmitglied ist, sagt der Text nicht (`offen`).
 @key p18/abs7 -/
-def stimmrecht (tag : Datum) (istOrdentlich istEhrenmitglied : Bool) : Option Wertung :=
-  ab tag (if !istOrdentlich then .nein else if istEhrenmitglied then .offen else .ja)
+def stimmrecht (stichtag : Datum) (istOrdentlich istEhrenmitglied : Bool) : Option Wertung :=
+  ab stichtag (if !istOrdentlich then .nein else if istEhrenmitglied then .offen else .ja)
 
 /-- Die vier Fälle. -/
 theorem stimmrecht_nur_ordentlich :
@@ -204,8 +204,8 @@ theorem stimmrecht_nur_ordentlich :
 
 /-- § 21 Abs 2: mindestens einmal jährlich einzuberufen.
 @key p21/abs2 -/
-def jahresversammlungErfuellt (tag : Datum) (einberufungenImJahr : Nat) : Option Bool :=
-  ab tag (decide (1 ≤ einberufungenImJahr))
+def jahresversammlungErfuellt (stichtag : Datum) (einberufungenImJahr : Nat) : Option Bool :=
+  ab stichtag (decide (1 ≤ einberufungenImJahr))
 
 /-- Die Versammlung: `minutenNachBeginn` seit dem in der Einladung festgesetzten Beginn. -/
 structure Versammlung where
@@ -221,8 +221,8 @@ die halbe Mitgliederzahl. Ab 30 Minuten nach Beginn entfällt das Erfordernis de
 nötig ist, ist offen.
 @key p21/abs4/satz1
 @key p21/abs4/satz2 -/
-def vollversammlungBeschlussfaehig (tag : Datum) (v : Versammlung) : Option Wertung :=
-  ab tag <|
+def vollversammlungBeschlussfaehig (stichtag : Datum) (v : Versammlung) : Option Wertung :=
+  ab stichtag <|
     if !v.alleOrdnungsgemaessEingeladen then .nein
     else if decide (v.mitglieder ≤ 2 * v.anwesend) && v.praesidentOderVizeAnwesend then .ja
     else if decide (30 ≤ v.minutenNachBeginn) then (if v.praesidentOderVizeAnwesend then .ja else .offen)
@@ -247,8 +247,8 @@ theorem vollversammlung_nach_halber_stunde :
 /-- § 21 Abs 4 Satz 3: Beschlüsse und Wahlen mit einfacher Mehrheit der abgegebenen Stimmen (**Lesart**: mehr Ja- als Nein-Stimmen,
 Stimmengleichheit ist kein Beschluss).
 @key p21/abs4/satz3 -/
-def angenommenVollversammlung (tag : Datum) (ja nein : Nat) : Option Bool :=
-  ab tag (decide (nein < ja))
+def angenommenVollversammlung (stichtag : Datum) (ja nein : Nat) : Option Bool :=
+  ab stichtag (decide (nein < ja))
 
 /-- Gleichstand genügt nicht. -/
 theorem vollversammlung_mehrheit :
@@ -259,8 +259,8 @@ theorem vollversammlung_mehrheit :
 /-- § 22 Abs 1: Zusammensetzung des Vorstands: fünf Mitglieder, mindestens eines mit Berg- und Schiführerbewilligung und mindestens
 eines mit Canyoningführerbewilligung, auf fünf Jahre gewählt.
 @key p22/abs1 -/
-def vorstandRichtig (tag : Datum) (mitglieder bergSchifuehrer canyoningfuehrer funktionsdauerJahre : Nat) : Option Bool :=
-  ab tag (decide (mitglieder = 5) && decide (1 ≤ bergSchifuehrer) && decide (1 ≤ canyoningfuehrer) && decide (funktionsdauerJahre = 5))
+def vorstandRichtig (stichtag : Datum) (mitglieder bergSchifuehrer canyoningfuehrer funktionsdauerJahre : Nat) : Option Bool :=
+  ab stichtag (decide (mitglieder = 5) && decide (1 ≤ bergSchifuehrer) && decide (1 ≤ canyoningfuehrer) && decide (funktionsdauerJahre = 5))
 
 /-- Beide Berufsgruppen müssen vertreten sein. -/
 theorem vorstand_zusammensetzung :
@@ -284,8 +284,8 @@ theorem einberufung_grenze :
 /-- § 22 Abs 4 Satz 1: Beschlussfähigkeit des Vorstands: Präsident oder Vizepräsident und mindestens zwei weitere Mitglieder.
 `weitere` zählt die anwesenden Mitglieder außer dem einen Vorsitzenden, der die Voraussetzung erfüllt.
 @key p22/abs4/satz1 -/
-def vorstandBeschlussfaehig (tag : Datum) (praesidentOderVize : Bool) (weitere : Nat) : Option Bool :=
-  ab tag (praesidentOderVize && decide (2 ≤ weitere))
+def vorstandBeschlussfaehig (stichtag : Datum) (praesidentOderVize : Bool) (weitere : Nat) : Option Bool :=
+  ab stichtag (praesidentOderVize && decide (2 ≤ weitere))
 
 /-- Drei Anwesende mit Präsident oder Vize, nicht ohne. -/
 theorem vorstand_drei :
@@ -294,8 +294,8 @@ theorem vorstand_drei :
 
 /-- § 22 Abs 4 Satz 2: einfache Mehrheit der abgegebenen Stimmen; bei Stimmengleichheit entscheidet die Stimme des Vorsitzenden.
 @key p22/abs4/satz2 -/
-def angenommenVorstand (tag : Datum) (ja nein : Nat) (vorsitzendeStimmeJa : Bool) : Option Bool :=
-  ab tag (decide (nein < ja) || (decide (ja = nein) && vorsitzendeStimmeJa))
+def angenommenVorstand (stichtag : Datum) (ja nein : Nat) (vorsitzendeStimmeJa : Bool) : Option Bool :=
+  ab stichtag (decide (nein < ja) || (decide (ja = nein) && vorsitzendeStimmeJa))
 
 /-- Der Vorsitzende entscheidet nur bei Gleichstand. -/
 theorem vorstand_stichentscheid :
@@ -305,8 +305,8 @@ theorem vorstand_stichentscheid :
 /-- § 23 Abs 1 Satz 4: Verbindlichkeiten begründende Rechtsgeschäfte bedürfen der Schriftform und der Unterschrift von Präsident
 und Finanzreferent.
 @key p23/abs1/satz4 -/
-def verbindlichkeitFormgerecht (tag : Datum) (schriftlich praesidentUnterschrieben finanzreferentUnterschrieben : Bool) : Option Bool :=
-  ab tag (schriftlich && praesidentUnterschrieben && finanzreferentUnterschrieben)
+def verbindlichkeitFormgerecht (stichtag : Datum) (schriftlich praesidentUnterschrieben finanzreferentUnterschrieben : Bool) : Option Bool :=
+  ab stichtag (schriftlich && praesidentUnterschrieben && finanzreferentUnterschrieben)
 
 /-- Jede der drei Voraussetzungen ist nötig. -/
 theorem form_alle_drei :
@@ -317,8 +317,8 @@ theorem form_alle_drei :
 
 /-- § 23 Abs 2: Der Vizepräsident vertritt den Präsidenten bei Verhinderung und wenn die Funktion dauernd erledigt ist.
 @key p23/abs2 -/
-def vizeVertritt (tag : Datum) (praesidentVerhindert funktionErledigt : Bool) : Option Bool :=
-  ab tag (praesidentVerhindert || funktionErledigt)
+def vizeVertritt (stichtag : Datum) (praesidentVerhindert funktionErledigt : Bool) : Option Bool :=
+  ab stichtag (praesidentVerhindert || funktionErledigt)
 
 /-- Beide Fälle der Vertretung. -/
 theorem vize_vertritt_grenze :
@@ -328,8 +328,8 @@ theorem vize_vertritt_grenze :
 /-- § 26 Abs 1: zwei fachkundige Rechnungsprüfer auf fünf Jahre, nicht Mitglieder des Vorstands; die Mitgliedschaft im Verband ist
 nicht verlangt.
 @key p26/abs1 -/
-def rechnungsprueferRichtig (tag : Datum) (anzahl funktionsdauerJahre : Nat) (fachkundig imVorstand : Bool) : Option Bool :=
-  ab tag (decide (anzahl = 2) && decide (funktionsdauerJahre = 5) && fachkundig && !imVorstand)
+def rechnungsprueferRichtig (stichtag : Datum) (anzahl funktionsdauerJahre : Nat) (fachkundig imVorstand : Bool) : Option Bool :=
+  ab stichtag (decide (anzahl = 2) && decide (funktionsdauerJahre = 5) && fachkundig && !imVorstand)
 
 /-- Grenzen der Zusammensetzung. -/
 theorem rechnungspruefer_grenze :
@@ -341,8 +341,8 @@ theorem rechnungspruefer_grenze :
 
 /-- § 26 Abs 2: Prüfung mindestens einmal jährlich.
 @key p26/abs2 -/
-def pruefungJaehrlichErfuellt (tag : Datum) (pruefungenImJahr : Nat) : Option Bool :=
-  ab tag (decide (1 ≤ pruefungenImJahr))
+def pruefungJaehrlichErfuellt (stichtag : Datum) (pruefungenImJahr : Nat) : Option Bool :=
+  ab stichtag (decide (1 ≤ pruefungenImJahr))
 
 /-- Null Prüfungen genügen nicht. -/
 theorem jahrespruefung_grenze :
@@ -352,9 +352,9 @@ theorem jahrespruefung_grenze :
 
 /-- § 27 Abs 1: drei Mitglieder des Verbands, auf fünf Jahre, nicht Mitglieder des Vorstands.
 @key p27/abs1 -/
-def disziplinarausschussRichtig (tag : Datum) (anzahl funktionsdauerJahre : Nat) (alleVerbandsmitglieder einerImVorstand : Bool) :
+def disziplinarausschussRichtig (stichtag : Datum) (anzahl funktionsdauerJahre : Nat) (alleVerbandsmitglieder einerImVorstand : Bool) :
     Option Bool :=
-  ab tag (decide (anzahl = 3) && decide (funktionsdauerJahre = 5) && alleVerbandsmitglieder && !einerImVorstand)
+  ab stichtag (decide (anzahl = 3) && decide (funktionsdauerJahre = 5) && alleVerbandsmitglieder && !einerImVorstand)
 
 /-- Grenzen der Zusammensetzung. -/
 theorem ausschuss_grenze :
@@ -367,8 +367,8 @@ theorem ausschuss_grenze :
 /-- § 27 Abs 2 Satz 1: Eine Disziplinarstrafe setzt ein Mitglied voraus, das durch sein Verhalten das Standesansehen schädigt oder
 Pflichten gegenüber dem Verband verletzt. „Kann“ verhängen: Ermessen; `ja` heißt nur, dass die Voraussetzungen vorliegen.
 @key p27/abs2/satz1 -/
-def disziplinarstrafeMoeglich (tag : Datum) (mitglied schaedigtAnsehen verletztPflicht : Bool) : Option Bool :=
-  ab tag (mitglied && (schaedigtAnsehen || verletztPflicht))
+def disziplinarstrafeMoeglich (stichtag : Datum) (mitglied schaedigtAnsehen verletztPflicht : Bool) : Option Bool :=
+  ab stichtag (mitglied && (schaedigtAnsehen || verletztPflicht))
 
 /-- Nichtmitglieder trifft § 27 nicht; eine der beiden Verletzungen genügt. -/
 theorem disziplinar_voraussetzungen :
@@ -386,14 +386,14 @@ inductive Strafe where
 
 /-- § 27 Abs 3 Satz 1: Zulässig sind der Verweis und Geldstrafen bis 2 500 Euro; Ersatzfreiheitsstrafen sind nicht festzusetzen.
 @key p27/abs3 -/
-def strafeZulaessig (tag : Datum) : Strafe → Option Bool
-  | .verweis => ab tag true
-  | .geld c => ab tag (decide (c ≤ 250000))
-  | .ersatzfreiheit => ab tag false
+def strafeZulaessig (stichtag : Datum) : Strafe → Option Bool
+  | .verweis => ab stichtag true
+  | .geld c => ab stichtag (decide (c ≤ 250000))
+  | .ersatzfreiheit => ab stichtag false
 
 /-- Keine zulässige Disziplinargeldstrafe übersteigt 2 500 Euro. -/
-theorem disziplinar_hoechstens (tag : Datum) (c : Nat) (h : strafeZulaessig tag (.geld c) = some true) : c ≤ 250000 := by
-  have e : strafeZulaessig tag (.geld c) = ab tag (decide (c ≤ 250000)) := rfl
+theorem disziplinar_hoechstens (stichtag : Datum) (c : Nat) (h : strafeZulaessig stichtag (.geld c) = some true) : c ≤ 250000 := by
+  have e : strafeZulaessig stichtag (.geld c) = ab stichtag (decide (c ≤ 250000)) := rfl
   rw [e] at h
   unfold ab at h
   split at h
@@ -414,8 +414,8 @@ theorem disziplinar_grenzen :
 /-- § 29 Abs 3 Satz 3: Die Aufsichtsbehörde hat Beschlüsse, Verfügungen und Wahlen aufzuheben, die gegen Gesetze, Verordnungen oder
 die Satzung verstoßen.
 @key p29/abs3/satz3 -/
-def aufzuheben (tag : Datum) (gegenGesetz gegenVerordnung gegenSatzung : Bool) : Option Bool :=
-  ab tag (gegenGesetz || gegenVerordnung || gegenSatzung)
+def aufzuheben (stichtag : Datum) (gegenGesetz gegenVerordnung gegenSatzung : Bool) : Option Bool :=
+  ab stichtag (gegenGesetz || gegenVerordnung || gegenSatzung)
 
 /-- Jeder der drei Verstöße genügt. -/
 theorem aufheben_grenze :

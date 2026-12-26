@@ -123,12 +123,12 @@ Halbsatz auch für die inländische gilt, ist nicht eindeutig (dort ohne Lehrper
 @key p1/abs2/z1
 @key p1/abs2/z2
 @key p1/abs2/z3 -/
-def ausgenommen (tag : Datum) : Anlass → Option Wertung
-  | .heerOderPolizei => ab tag .ja
-  | .schulunterricht auslaendisch mit => ab tag (if mit then .ja else if auslaendisch then .nein else .offen)
-  | .kuenstlicheAnlage alpin wand => ab tag (if wand then .ja else if alpin then .nein else .ja)
-  | .verein v => ab tag (vereinAusgenommen v)
-  | .sonstiger => ab tag .nein
+def ausgenommen (stichtag : Datum) : Anlass → Option Wertung
+  | .heerOderPolizei => ab stichtag .ja
+  | .schulunterricht auslaendisch mit => ab stichtag (if mit then .ja else if auslaendisch then .nein else .offen)
+  | .kuenstlicheAnlage alpin wand => ab stichtag (if wand then .ja else if alpin then .nein else .ja)
+  | .verein v => ab stichtag (vereinAusgenommen v)
+  | .sonstiger => ab stichtag .nein
 
 /-- Die Kunstwand ist auch im alpinen Gebiet ausgenommen (**Lesart**: der Halbsatz ‚außerhalb alpiner Gebiete‘ gilt für die Gärten,
 nicht für Kunstwände, die der Text nach ‚oder‘ eigens nennt), der Klettergarten im alpinen Gebiet nicht. -/
@@ -235,8 +235,8 @@ structure Schilehrertour where
 /-- § 3 Abs 2: Ist das Führen ohne Bewilligung zulässig? Der Lehrgang über alpine Gefahren genügt nur bei Abfahrten von der
 Bergstation im Nahebereich einer markierten Piste.
 @key p3/abs2 -/
-def schilehrerAusnahme (tag : Datum) (s : Schilehrertour) : Option Bool :=
-  ab tag (s.schilehrerOderBegleiter && s.eintaegig && s.imErlaubtenRahmen &&
+def schilehrerAusnahme (stichtag : Datum) (s : Schilehrertour) : Option Bool :=
+  ab stichtag (s.schilehrerOderBegleiter && s.eintaegig && s.imErlaubtenRahmen &&
     (s.schifuehrungsteilErfolg || (s.abBergstation && s.naheMarkierterPiste && s.gefahrenlehrgangErfolg)))
 
 /-- Ein Schilehrer mit dem Gefahrenlehrgang auf einer Abfahrt von der Bergstation neben der Piste. -/
@@ -284,9 +284,9 @@ Schitour in den dafür erforderlichen Fertigkeiten beschränkt (`schiunterweisun
 Pisten nennt der Wortlaut nichts.
 @key p4/abs1
 @key p4/abs2/z1 -/
-def bergfuehrerBefugnis (tag : Datum) (tour : Tour) (art : Taetigkeit) (ort : Gelaende) (schiunterweisungNurFuerDieTour : Bool) :
+def bergfuehrerBefugnis (stichtag : Datum) (tour : Tour) (art : Taetigkeit) (ort : Gelaende) (schiunterweisungNurFuerDieTour : Bool) :
     Option Deckung :=
-  ab tag <|
+  ab stichtag <|
     match tour, ort with
     | .canyoning, _ => .nichtGedeckt
     | .schi, .alpin =>
@@ -296,8 +296,8 @@ def bergfuehrerBefugnis (tag : Datum) (tour : Tour) (art : Taetigkeit) (ort : Ge
     | _, _ => .nichtGeregelt
 
 /-- Ein Berg- und Schiführer darf keine Canyoningtour führen oder ausbilden. -/
-theorem bergfuehrer_nicht_canyoning (tag : Datum) (h : Datum.le inkraft tag = true) (art : Taetigkeit) (ort : Gelaende) (b : Bool) :
-    bergfuehrerBefugnis tag .canyoning art ort b = some .nichtGedeckt := by
+theorem bergfuehrer_nicht_canyoning (stichtag : Datum) (h : Datum.le inkraft stichtag = true) (art : Taetigkeit) (ort : Gelaende) (b : Bool) :
+    bergfuehrerBefugnis stichtag .canyoning art ort b = some .nichtGedeckt := by
   unfold bergfuehrerBefugnis ab
   simp [h]
 
@@ -313,19 +313,19 @@ theorem bergfuehrer_piste :
 /-- § 4 Abs 3: Darf der Berg- und Schiführer zur Unterstützung Anwärter heranziehen? Genannt sind Tätigkeiten nach Abs 1 und Abs 2 Z 1,
 nicht die organisatorischen Maßnahmen des Abs 2 Z 2 (**Lesart**: dort `offen`, ein Verbot steht nicht im Text).
 @key p4/abs3 -/
-def anwaerterHeranziehen (tag : Datum) (organisatorisch : Bool) : Option Wertung :=
-  ab tag (if organisatorisch then .offen else .ja)
+def anwaerterHeranziehen (stichtag : Datum) (organisatorisch : Bool) : Option Wertung :=
+  ab stichtag (if organisatorisch then .offen else .ja)
 
 /-- § 4 Abs 2 Z 2 und § 5 Abs 2: die organisatorischen Maßnahmen für eine beabsichtigte Tour sind Teil der Befugnis, für die die Tour zählt.
 @key p4/abs2/z2
 @key p5/abs2 -/
-def organisatorischBefugt (tag : Datum) (b : Bewilligung) (tour : Tour) : Option Bool :=
-  ab tag (decide (noetigeBewilligung tour = b))
+def organisatorischBefugt (stichtag : Datum) (b : Bewilligung) (tour : Tour) : Option Bool :=
+  ab stichtag (decide (noetigeBewilligung tour = b))
 
 /-- § 5 Abs 1: Befugnis des Canyoningführers. Touren mit Wasserfahrzeug oder sonstigem Schwimmkörper sind nicht erfasst.
 @key p5/abs1 -/
-def canyoningBefugnis (tag : Datum) (tour : Tour) (mitSchwimmkoerper : Bool) : Option Deckung :=
-  ab tag <|
+def canyoningBefugnis (stichtag : Datum) (tour : Tour) (mitSchwimmkoerper : Bool) : Option Deckung :=
+  ab stichtag <|
     if tour ≠ .canyoning then .nichtGedeckt
     else if mitSchwimmkoerper then .nichtGedeckt else .gedeckt
 
@@ -362,8 +362,8 @@ structure Dienstleister where
 /-- § 6: Darf die Person im Umfang der §§ 4 bzw. 5 ohne Salzburger Bewilligung tätig sein? Die österreichische Staatsbürgerschaft
 (§ 13 Abs 1 Z 2) und die fachliche Befähigung (Z 5) verlangt § 6 nicht.
 @key p6/t1 -/
-def dienstleistungZulaessig (tag : Datum) (d : Dienstleister) : Option Wertung :=
-  ab tag <|
+def dienstleistungZulaessig (stichtag : Datum) (d : Dienstleister) : Option Wertung :=
+  ab stichtag <|
     if !d.beguenstigt || !d.eigenberechtigt || !d.haftpflichtVersichert then .nein
     else Wertung.und d.geeignetUndVerlaesslich d.abschnitt3
 

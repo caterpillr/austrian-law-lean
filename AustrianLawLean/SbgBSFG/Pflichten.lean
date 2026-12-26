@@ -79,8 +79,8 @@ inductive Helfergefahr where
 /-- § 7 Abs 1 Z 2: Ist die erforderliche Hilfe zu leisten? Nur eine Hilfeleistung, die allein unter Todesgefahr oder der Gefahr
 schwerer Verletzung möglich wäre, ist ausgenommen.
 @key p7/abs1/z2 -/
-def hilfeGeschuldet (tag : Datum) (g : Helfergefahr) : Option Bool :=
-  ab tag (match g with | .keine | .leicht => true | .schwer | .tod => false)
+def hilfeGeschuldet (stichtag : Datum) (g : Helfergefahr) : Option Bool :=
+  ab stichtag (match g with | .keine | .leicht => true | .schwer | .tod => false)
 
 /-- Beide Seiten der Grenze und der Geltungsbeginn. -/
 theorem hilfe_grenze :
@@ -90,8 +90,8 @@ theorem hilfe_grenze :
 
 /-- § 7 Abs 2 Satz 2: Muss der Führer die Führung ablehnen?
 @key p7/abs2/satz2 -/
-def ablehnenPflicht (tag : Datum) (mangelhaftAusgeruestet offensichtlichNichtGewachsen : Bool) : Option Bool :=
-  ab tag (mangelhaftAusgeruestet || offensichtlichNichtGewachsen)
+def ablehnenPflicht (stichtag : Datum) (mangelhaftAusgeruestet offensichtlichNichtGewachsen : Bool) : Option Bool :=
+  ab stichtag (mangelhaftAusgeruestet || offensichtlichNichtGewachsen)
 
 /-- Jeder der beiden Gründe allein genügt; ohne sie nicht. -/
 theorem ablehnung_grenze :
@@ -108,8 +108,8 @@ inductive Alleinlassen where
 
 /-- § 7 Abs 4 Satz 2: Im alpinen Gelände nur, wenn es unbedingt erforderlich ist, um Hilfe herbeizuholen.
 @key p7/abs4/satz2 -/
-def alleinLassen (tag : Datum) (alpinesGelaende unbedingtErforderlich zumHilfeHolen : Bool) : Option Alleinlassen :=
-  ab tag (if !alpinesGelaende then .nichtGeregelt
+def alleinLassen (stichtag : Datum) (alpinesGelaende unbedingtErforderlich zumHilfeHolen : Bool) : Option Alleinlassen :=
+  ab stichtag (if !alpinesGelaende then .nichtGeregelt
     else if unbedingtErforderlich && zumHilfeHolen then .zulaessig else .unzulaessig)
 
 /-- Im alpinen Gelände nur zur Hilfe und nur, wenn unbedingt erforderlich. -/
@@ -150,8 +150,8 @@ Grund verschiebt sie sich auf die nächste Veranstaltung.
 @key p12/abs1
 @key p12/abs2
 @key p12/abs3 -/
-def fortbildung (tag : Datum) (i : Intervall) : Option Fortbildung :=
-  ab tag <|
+def fortbildung (stichtag : Datum) (i : Intervall) : Option Fortbildung :=
+  ab stichtag <|
     if i.verbandsveranstaltung then .erfuellt
     else
       match i.andereVeranstaltung, i.gleichwertig with
