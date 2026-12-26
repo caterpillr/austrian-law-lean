@@ -1931,6 +1931,7 @@ import AustrianLawLean.Fragen.Kinderbetreuung
 import AustrianLawLean.Fragen.KinderbetreuungsgeldAllaussagen
 import AustrianLawLean.Fragen.Kinderbildung
 import AustrianLawLean.Fragen.KinderbildungAusnahmen
+import AustrianLawLean.Fragen.KinderbildungEinrichtung
 import AustrianLawLean.Fragen.Kindergarten
 import AustrianLawLean.Fragen.Kinderschutz
 import AustrianLawLean.Fragen.Kinderwunsch
@@ -4435,8 +4436,12 @@ import AustrianLawLean.TJG.Aufenthalt
 import AustrianLawLean.TJG.Querschnitt
 import AustrianLawLean.TKBG.Besuchsausnahmen
 import AustrianLawLean.TKBG.Besuchspflicht
+import AustrianLawLean.TKBG.Errichtung
+import AustrianLawLean.TKBG.Foerderung
 import AustrianLawLean.TKBG.Gruppen
 import AustrianLawLean.TKBG.GruppenAusnahmen
+import AustrianLawLean.TKBG.Personal
+import AustrianLawLean.TKBG.Strafen
 import AustrianLawLean.TKG.Entgelt
 import AustrianLawLean.TKG.Vertrag
 import AustrianLawLean.TKG.Wechsel
