@@ -150,3 +150,62 @@ Muster: die vorhandenen Seiten zu § 237 ArbVG, `issue: keines`. Die Befunde-For
 ## Nicht geprüft
 
 Lean-Build, Beweise, Mutation, Gate; `site/build.py` nicht ausgeführt (im Diff nur eine neue Gruppe); Gesetzesmaterialien; SE- und SCE-Gesetz im Einzelnen; EuGH; Inhalt des § 56 VStG; Judikatur zu Art. 1–4 und 79 (nach Norm nicht sinnvoll abfragbar); Vorfassungen nur punktuell (§§ 258, 260–262).
+
+## Erledigung
+
+Jeder Befund wurde am Normtext geprüft. Alle 31 trugen, zwei mit anderer Lösung (K1.4 im VIII. Teil, K2.2 als Spannung). RIS: ein Abruf der
+Vorfassung von § 262, drei PDF der Bundesgesetzblätter; keine Entscheidungsabrufe.
+
+| Befund | Erledigung |
+|---|---|
+| K1.1 | Befunde-Punkt „Vier Jahre Nachlauf“: Frist ab der ersten, grenzüberschreitenden Umgründung, danach Ende. |
+| K1.2 | Frage beginnt mit „Nicht unbedingt“, nennt Eintragung, zwei Mitgliedstaaten, 11 von 33 und dass daraus kein Sitz folgt; Satz mit Gegenfall ohne Eintragung und ohne bestehende Mitbestimmung. |
+| K1.3 | Vorfassung § 262 (`NOR40091863`): fünf Jahre, nur innerstaatliche Verschmelzung; Umwandlung und Spaltung gab es im VIII. Teil erst seit 1. 8. 2023, § 272 Abs 38 enthält keine Übergangsregel. `arbvgMbNachfolge` hat die Arten als Eingaben, rechnet bis 31. 7. 2023 die alte Fassung, danach im fünften Jahr nach einer alten Verschmelzung `offen` (nur innerstaatliche Verschmelzung). Sätze `arbvg_mb_nachlauf_alt`, `arbvg_mb_vier_jahre`; Spannung (Novelle). |
+| K1.4 | `arbvgMbAnwendung244` (und damit die SCE) beachtet den Beschluss nach § 227 Abs 1 und eine Wiederaufnahme bei Umwandlung mit Mitbestimmung nicht (`arbvgMbWegWirksam244` auf `seAbbruchAusgeschlossen227`, das auch `seAbbruchbeschluss` benützt); Satz `arbvg_mb_244_umwandlung_beschluss227`. **Abweichung im VIII. Teil:** § 265 Abs 1 verwiese auch auf § 227 Abs 2, Art. 86l Abs. 4 Buchstabe a (und 160l) der Richtlinie (EU) 2017/1132 erlaubt den Beschluss aber auch dort. Modell dort unverändert (Beschluss zählt), als Spannung (Unionsrecht) geführt, Satz `arbvg_mb_umgruendung_beschluss227`. |
+| K2.1 | `arbvgMbQuotenregime247` (neu `.vorGeltung`), `arbvgMbMitglied247` (`offen`) und `arbvgMbSceAufforderung257` (neu `.nichtInKraft`) antworten vor Beginn nicht; die Annahme zu den datumslosen Funktionen steht in den Köpfen. |
+| K2.2 | Ab 80 % `ja`, Spannung mit Erwägungsgrund 36 der Richtlinie (EU) 2019/2121 (Art „Unionsrecht“ statt reiner Wortlautfrage); Frage und Sätze mit 400, 401, 399. |
+| K2.3 | Paare (Staat, Sitze), Reihenfolge egal, fehlender Staat null Sitze, doppelter Staat `none` (`seGleicheElemente` aus `SeSitze215`). |
+| K2.4 | `arbvgMbSceGeltung254` hat die Eingabe `eingetragen`; Anträge zählen nur danach. |
+| K2.5 | `neugruendung` hat die natürlichen Personen, `arbvgMbSceBeteiligte255` zählt sie; `natuerliche` mit zwei oder mehr juristischen Personen ist `unmoeglich`. |
+| K2.6 | Anträge und Arbeitnehmer je Staat werden elementweise und in der Länge geprüft (`arbvg_mb_sce_antrag_unmoeglich`). |
+| K2.7 | `arbvgMbSceNiveau257`: kleinerer Anteil `nein`, sonst `offen`. |
+| K2.8 | Bestätigt. Art. 133 Abs. 3 Buchstabe e der Richtlinie hebt 25 % in Art. 7 Abs. 2 Buchstabe b der RL 2001/86/EG (beide Unterfälle) an; Spannung (Unionsrecht), Rechnung unverändert. |
+| K2.9 | `CovidTermin` (Abs 33, Abs 34) und Eingabe `krisensituationDauertAn`. |
+| K2.10 | Ohne Gesellschaft ist Z 1 `offen`; Bedeutung von `tag` und die Geltung der datumslosen Funktionen stehen im Kopf. |
+| K2.11 | Eigener Typ `Mehrheit257` (nötig, nicht nötig, Minderung ausgeschlossen, unmöglich). |
+| K2.12 | Frage mit Voraussetzungen, Verzicht, Ein-Drittel-Regel und Beschluss. |
+| K2.13 | Frage mit Ausnahme, Antragsteller und Behörde; Satz mit Gegenfall (gerichtlich strafbar). |
+| K3.1 | `p255/abs2` ist `@nicht-modelliert` (Beherrschung nach § 176 ist Eingabe). |
+| K3.2 | `abs30`, `abs32`, `abs42`, `abs40` stehen an den rechnenden Funktionen (`kvDauerJahre`, `zbrPrueferDauerJahre`, `arbvgMbQuotenregime247`, `erstrecktAufFreie`); bei Abs 16 bis 38 steht im Docstring, dass nur der Beginn gerechnet wird. |
+| K3.3 | `p254/abs4` steht an `arbvgMbSceBeteiligte255`. |
+| K3.4 | Der unbenutzte Parameter ist entfernt. |
+| K4.1 | Leere Abschnitte gestrichen; vier Spannungen in `MitbestimmungUmgruendung258`. |
+| K4.2 bis K4.4 | Berichtigt; Satz heißt `arbvg_mb_247_248_unmoeglich`. |
+| K4.5 | Verweis auf die Spannung in `ArbVG/SeBetriebsrat232`. |
+| K4.6 | Befunde-Punkt 1 mit Bedingungen, ohne Lean-Namen; Punkt 3 ebenso. |
+| K4.7 | Acht Fragen neu gefasst. |
+| K4.8 | Paketbericht berichtigt. |
+| K4.9 | Drei Fehlerseiten mit `issue: keines`, Wortlaut aus BGBl. I Nr. 82/2004, 77/2007, 60/2023; § 272 Abs 34 nur in den Befunden mit dem Hinweis, dass die Stelle bei Erlassung richtig war. Die Zählungen der Webseite kommen aus `site/fehler/*.md`. |
+| K4.10 | Gegenfälle zu Eintragung und Verzicht in den Sätzen. |
+
+**Weitere Änderungen:** `stand/ArbVG-10008329.json` nennt `NOR40091863` als historische Fassung.
+
+**Mutation** (`tools/mutiere.py -j 1`, nur die neuen und geänderten Definitionen; „ungültig“ heißt, der Mutant übersetzt nicht):
+
+| Modul | gültig | getötet | überlebt |
+|---|---|---|---|
+| `SeBeschluesse221` | 7 | 7 | 0 |
+| `MitbestimmungKraftGesetzes244` | 13 | 10 | 3 |
+| `MitbestimmungsRechte247` | 49 | 49 | 0 |
+| `EuropaeischeGenossenschaft254` | 95, danach `arbvgMbSceGeltung254` erneut 32 | alle nach der Ergänzung | 0 |
+| `MitbestimmungUmgruendung258` | 92, danach `arbvgMbNachfolge` erneut 48 | 46 von 48 im zweiten Lauf | 2 |
+| `Wirksamkeit272` | 19 | 19 | 0 |
+
+Der erste Lauf zeigte vier echte Lücken (Tochtergründung mit Abbruchbeschluss, nicht erfasste Genossenschaft, die beiden Grenztage des
+alten Nachlaufs); dafür sind Beispiele ergänzt. Die fünf verbleibenden Überlebenden sind gleichwertig: `arbvgMbForm227` wird nur darauf
+geprüft, ob es eine Umwandlung ist; Beschluss und Wiederaufnahme sind in § 244 Abs 1 vertauschbar; bis zum vierten Jahrestag liefern
+vier und fünf Jahre sowie vertauschte Daten dasselbe.
+
+**Offen:** Niveau nach § 257 Abs 6 bei gleichem oder größerem Anteil; fünftes Jahr nach einer Verschmelzung vor dem 1. August 2023;
+Art. 86l und 160l gegen § 227 Abs 2 im VIII. Teil (Lesart des Modells, Rechtsprechung dazu nicht gesucht); § 110 Abs 5 Z 4 (40
+Arbeitnehmer) bei § 257 nicht geprüft. Nicht gelaufen: Gate, Vollbau, Linkprüfung der Webseite.

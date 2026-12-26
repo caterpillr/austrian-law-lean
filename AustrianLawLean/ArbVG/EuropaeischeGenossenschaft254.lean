@@ -397,6 +397,7 @@ theorem arbvg_mb_sce_raender :
     arbvgMbSceAbs1 (.verschmelzung 1 2 true) ⟨2026, 1, 1⟩ = false ∧ arbvgMbSceNatuerlich (.natuerliche 0 1) = true ∧
     arbvgMbSceNatuerlich (.natuerliche 0 0) = false ∧ arbvgMbSceNatuerlich (.neugruendung 2 2 0) = false ∧
     arbvgMbSceGeltung254 (.natuerliche 0 5) ⟨2026, 1, 1⟩ true true true [3] [4] = .unmoeglich ∧
+    arbvgMbSceGeltung254 (.neugruendung 2 1 0) ⟨2026, 1, 1⟩ true true true [60, 60] [0, 0] = .nichtErfasst ∧
     arbvgMbSceGeltung254 (.neugruendung 2 2 0) ⟨2006, 8, 17⟩ true true true [1] [0] = .nichtInKraft ∧
     arbvgMbSceGeltung254 (.neugruendung 2 2 0) ⟨2006, 8, 18⟩ true true false [1] [0] = .gilt ∧
     arbvgMbSceBesondereMehrheit257 (.neugruendung 2 2 0) 2 1 = .unmoeglich ∧

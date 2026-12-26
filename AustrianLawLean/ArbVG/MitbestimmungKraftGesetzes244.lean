@@ -319,6 +319,8 @@ theorem arbvg_mb_244_umwandlung_beschluss227 :
     arbvgMbAnwendung244 .umwandlung (.ohne false false true false) true 1 100 false = .nichtAngewendet ∧
     arbvgMbAnwendung244 .umwandlung (.ohne true true true false) true 1 100 false = .nichtAngewendet ∧
     arbvgMbAnwendung244 .holding (.ohne true false true false) true 60 100 false = .nichtAngewendet ∧
+    arbvgMbAnwendung244 .tochter (.ohne true false true false) true 60 100 false = .nichtAngewendet ∧
+    arbvgMbAnwendung244 .verschmelzung (.ohne true false true false) true 60 100 false = .nichtAngewendet ∧
     AustrianLawLean.ArbVG.SeBeschluesse221.seAbbruchbeschluss .umwandlung true ⟨10, 8, 2, 100, 80, 20, 2⟩ = .ausgeschlossen := by
   decide
 

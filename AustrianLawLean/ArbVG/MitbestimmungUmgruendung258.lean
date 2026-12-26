@@ -684,7 +684,10 @@ theorem arbvg_mb_nachlauf_alt :
     arbvgMbNachfolge .verschmelzung .spaltung false false ja ⟨2019, 9, 1⟩ ⟨2023, 9, 2⟩ = .p110 ∧
     arbvgMbNachfolge .verschmelzung .verschmelzung false false ja ⟨2019, 9, 1⟩ ⟨2024, 9, 1⟩ = .offen ∧
     arbvgMbNachfolge .verschmelzung .verschmelzung false false ja ⟨2019, 9, 1⟩ ⟨2024, 9, 2⟩ = .p110 ∧
-    arbvgMbNachfolge .verschmelzung .verschmelzung false false ja ⟨2023, 8, 1⟩ ⟨2027, 8, 2⟩ = .p110 := by decide +kernel
+    arbvgMbNachfolge .verschmelzung .verschmelzung false false ja ⟨2023, 8, 1⟩ ⟨2027, 8, 2⟩ = .p110 ∧
+    arbvgMbNachfolge .verschmelzung .verschmelzung false false ja ⟨2007, 12, 15⟩ ⟨2008, 1, 1⟩ = .bisherige ∧
+    arbvgMbNachfolge .verschmelzung .verschmelzung false true ja ⟨2019, 9, 1⟩ ⟨2023, 8, 1⟩ = .bisherige ∧
+    arbvgMbNachfolge .verschmelzung .verschmelzung false true ja ⟨2019, 9, 1⟩ ⟨2023, 7, 31⟩ = .nichtGeregelt := by decide +kernel
 
 /-- **Satz (Ränder):** Auch ein einziger Messpunkt zählt; 80 % oder mehr erfüllt die zweite Lesart. Am 15. Dezember 2007 galt
     die frühere Fassung. Unmögliche Zahlen werden nicht entschieden; ein gescheiterter zweiter Anlauf spielt hier keine Rolle. -/
