@@ -25,12 +25,12 @@ theorem frage_zweijaehriges :
   decide
 
 open AustrianLawLean.VbgKBBG.Versorgung in
-/-- **Frage:** Habe ich als Mutter eines angemeldeten Kindes einen Rechtsanspruch auf den Platz im Gemeindekindergarten in
-    Vorarlberg?
-    **Antwort:** Nein, aus der Aufnahmepflicht nicht: Die Gemeindeeinrichtung muss das Kind zwar aufnehmen, soweit dies zur
-    Erfüllung des Versorgungsauftrages nötig ist, aber „Ein Rechtsanspruch ist daraus nicht abzuleiten“ (§ 24 Abs 3). -/
-theorem frage_rechtsanspruch :
-    aufnahmepflicht true true true = true ∧ rechtsanspruchAusAufnahmepflicht true = false := by
+/-- **Frage:** Muss der Gemeindekindergarten in Vorarlberg mein angemeldetes Kind auch dann aufnehmen, wenn die Aufnahme für
+    den Versorgungsauftrag nicht erforderlich ist?
+    **Antwort:** Nein, nach § 24 Abs 3 nicht; und auch dort, wo er muss, ist „Ein Rechtsanspruch […] daraus nicht
+    abzuleiten“. -/
+theorem frage_aufnahme :
+    aufnahmepflicht 2026 true true false = some false ∧ aufnahmepflicht 2026 true true true = some true := by
   decide
 
 open AustrianLawLean.VbgKBBG.Strafen in
@@ -40,15 +40,15 @@ open AustrianLawLean.VbgKBBG.Strafen in
     genannt). Wer das Kind gar nicht anmeldet oder der Besuchspflicht nicht nachkommt, begeht dagegen eine Übertretung mit
     Strafe bis 440 Euro. -/
 theorem frage_krankmeldung :
-    strafrahmenEuro ⟨2026, 10, 1⟩ .verhinderungNichtGemeldet = none ∧
-    strafrahmenEuro ⟨2026, 10, 1⟩ .besuchspflicht = some 440 := by
+    strafrahmenCent ⟨2026, 10, 1⟩ .verhinderungNichtGemeldet = none ∧
+    strafrahmenCent ⟨2026, 10, 1⟩ .besuchspflicht = some 44000 := by
   decide
 
 open AustrianLawLean.VbgKBBG.Strafen in
 /-- **Frage:** Ist es in Vorarlberg schon 2026 nach diesem Gesetz strafbar, als Tagesmutter ohne Bewilligung zu arbeiten?
     **Antwort:** Nein, nach § 46 des Kinderbildungs- und -betreuungsgesetzes erst ab 1. Jänner 2027; dann bis 2.000 Euro. -/
 theorem frage_tageseltern :
-    uebertretung ⟨2026, 12, 31⟩ .tageseltern = some false ∧ strafrahmenEuro ⟨2027, 1, 1⟩ .tageseltern = some 2000 := by
+    uebertretung ⟨2026, 12, 31⟩ .tageseltern = some false ∧ strafrahmenCent ⟨2027, 1, 1⟩ .tageseltern = some 200000 := by
   decide
 
 open AustrianLawLean.VbgKBBG.Betrieb in
@@ -57,7 +57,7 @@ open AustrianLawLean.VbgKBBG.Betrieb in
     **Antwort:** Ja, die Frist von zwei Monaten ist abgelaufen (§ 9 Abs 3 und 4). Die Benützungsberechtigung nach dem
     Baugesetz braucht es trotzdem. -/
 theorem frage_fiktion :
-    fiktionEingetreten ⟨2026, 3, 1⟩ none ⟨2026, 5, 5⟩ = some .ja ∧ aufnahmeZulaessig .bewilligt false = false := by
+    fiktionEingetreten ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ none ⟨2026, 5, 5⟩ = some .ja ∧ aufnahmeZulaessig .bewilligt false = false := by
   decide
 
 open AustrianLawLean.VbgKBBG.Betrieb in
@@ -65,14 +65,15 @@ open AustrianLawLean.VbgKBBG.Betrieb in
     **Antwort:** Nein, seit 18. August 2026 gilt das nicht für die bloße Reduktion der Gruppenanzahl (§ 9 Abs 5). Vorher wäre
     die Antwort Ja gewesen. -/
 theorem frage_gruppe_schliessen :
-    aenderungBewilligungspflichtig ⟨2026, 9, 1⟩ { einfluss := true, nurWenigerGruppen := true, nurOeffnungszeiten := false }
+    aenderungBewilligungspflichtig ⟨2026, 9, 1⟩ { einfluss := true, wenigerGruppen := true, oeffnungszeiten := false, sonstiges := false }
       = some .nein ∧
-    aenderungBewilligungspflichtig ⟨2026, 8, 1⟩ { einfluss := true, nurWenigerGruppen := true, nurOeffnungszeiten := false }
+    aenderungBewilligungspflichtig ⟨2026, 8, 1⟩ { einfluss := true, wenigerGruppen := true, oeffnungszeiten := false, sonstiges := false }
       = some .ja := by
   decide
 
 open AustrianLawLean.VbgKBBG.Personal in
-/-- **Frage:** Darf eine Person mit dem Bachelor „Elementarpädagogik“ in Vorarlberg eine Kindergartengruppe führen?
+/-- **Frage:** Darf eine Person mit dem Bachelor „Elementarpädagogik“ (180 ECTS, an einer anerkannten inländischen
+    postsekundären Bildungseinrichtung) in Vorarlberg eine Kindergartengruppe führen?
     **Antwort:** Ja, seit 18. August 2026 (§ 16 Abs 2 in der Fassung LGBl. Nr. 39/2026). Davor nannte Abs 2 den Bachelor
     nicht; ob er auf anderem Weg anerkannt war, ist nicht geprüft. -/
 theorem frage_bachelor :
@@ -81,8 +82,8 @@ theorem frage_bachelor :
   decide
 
 open AustrianLawLean.VbgKBBG.Personal in
-/-- **Frage:** Muss eine pädagogische Fachkraft mit 20 von 40 Wochenstunden in einer
-    Kindergartengruppe besuchen, sind es die vollen 32?
+/-- **Frage:** Muss eine pädagogische Fachkraft in einer Kindergartengruppe mit 20 von 40 Wochenstunden die vollen 32
+    Stunden Fortbildung im Jahr besuchen?
     **Antwort:** Nein, nicht die vollen 32: 16 Stunden, die Hälfte der 32 Stunden einer vollen Stelle (§ 19 Abs 1). -/
 theorem frage_fortbildung : fortbildungStunden false .fachkraft 20 40 = some 16 := by
   decide
@@ -94,12 +95,12 @@ theorem frage_betreuungsjahr : betreuungsjahrBeginn 2027 = ⟨2027, 9, 13⟩ := 
   decide
 
 open AustrianLawLean.VbgKBBG.Gruppen in
-/-- **Frage:** Darf in einer Kindergartengruppe in Vorarlberg eine Assistenzkraft ohne pädagogische Ausbildung allein leiten,
+/-- **Frage:** Darf in einer nicht inklusiv geführten Kindergartengruppe in Vorarlberg eine Assistenzkraft ohne pädagogische Ausbildung allein leiten,
     wenn keine Fachkraft zu finden ist?
     **Antwort:** Ja, befristet, wenn sie zumindest ein Jahr einschlägige Berufserfahrung und vier Wochen Praxis in einer
     Einrichtung hat (§ 17 Abs 1 lit a). Dauert das länger als fünf Wochen, ist es der Landesregierung anzuzeigen. -/
 theorem frage_assistenz_allein :
-    vertretungZulaessig false false ⟨12, 4, false, false⟩ = true ∧ anzeigepflichtig 36 false false = true := by
+    vertretungZulaessig false false ⟨12, 4, false, false⟩ = .ja ∧ anzeigepflichtig 36 false false = true := by
   decide
 
 end AustrianLawLean.Fragen.KinderbetreuungVorarlberg

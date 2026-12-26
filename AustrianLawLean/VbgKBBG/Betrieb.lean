@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.VbgKBBG.Gruppen
 
 /-!
 # Vorarlberg KBBG §§ 9, 9a und 32: Betriebsbewilligung, Bewilligungsfiktion und Betriebseinstellung
@@ -54,14 +55,22 @@ oder rechnen nach der früheren Fassung.
   Tag, ist offen, ob § 33 Abs 2 AVG die Entscheidungsfrist verschiebt.
 * **Erlassen** ist mit der Zustellung; die Eingabe `bescheid` ist dieser Tag.
 * **Fiktion erst nach Ablauf**: am letzten Tag der Frist ist sie noch nicht eingetreten.
-* **Ende des Betreuungsjahres** (§ 9a Satz 2): Die Eingabe `ende` ist der letzte Tag, an dem betrieben wird. „Zumindest zwei
-  Monate im Vorhinein“: die Bekanntgabe plus zwei Monate liegt nicht nach diesem Tag.
-* **Mehr als drei Jahre**: genau drei Jahre lassen die Bewilligung bestehen.
+* **Verfahrenseinleitung** (§ 47 Abs 3) und Vollständigkeit des Antrags sind zwei Tage; für das anzuwendende Recht zählt die
+  Einleitung.
+* **Verringerung der Gruppen und geringfügige Zeitänderung zusammen** (§ 9 Abs 5): Der Satz verbindet die Ausnahmen mit
+  „oder“; ob beide in einer Änderung zusammen ausgenommen sind, ist `offen`. „Reduktion“ allein (ohne andere Änderung) ist
+  die Lesart des Modells.
+* **Ende des Betreuungsjahres** (§ 9a Satz 1 und 2): der Tag vor dem zweiten Montag im September. „Zumindest zwei Monate im
+  Vorhinein“: die Bekanntgabe plus zwei Monate liegt nicht nach diesem Tag.
+* **Mehr als drei Jahre**: gerechnet vom ersten Tag ohne Betrieb bis zur Wiederaufnahme; genau drei Jahre lassen die
+  Bewilligung bestehen. Ob die angekündigte oder die tatsächliche Dauer zählt, entscheidet das Modell nicht: Die Eingaben
+  sind die Tage, auf die es ankommen soll.
 
 ## Rechtsprechung
 
-Abgefragt am 26.12.2026 (LVwG, VwGH, Justiz; Suchworte ‚Kinderbetreuungsgesetz UND Vorarlberg‘): keine Entscheidung zu
-diesem Gesetz.
+Abgefragt am 26.12.2026: Norm ‚Kinderbildungs- und -betreuungsgesetz‘ (LVwG: zwei Treffer, beide zu Oberösterreich), Norm
+‚Vbg KBBG‘ und Suchworte ‚Kinderbetreuungsgesetz UND Vorarlberg‘ (LVwG, VwGH, Justiz) sowie ‚Kinderbildungs- UND Vorarlberg‘:
+keine Entscheidung zu diesem Gesetz.
 
 ## Nicht modelliert
 
@@ -107,10 +116,11 @@ def aufnahmeZulaessig (g : Grundlage) (benuetzungsberechtigung : Bool) : Bool :=
 /-- § 9 Abs 3 Satz 1: Ende der Entscheidungsfrist (rechnerisch). -/
 def fristEnde (vollstaendig : Datum) : Datum := vollstaendig.plusMonate 2
 
-/-- § 9 Abs 4 Satz 1: Gilt die Bewilligung am Tag `heute` als erteilt? `bescheid` ist der Tag der Erlassung eines Bescheids
-nach Abs 3 (`none`: keiner). Verfahren vor dem 11. September 2023 laufen nach dem alten Recht (`none`). -/
-def fiktionEingetreten (vollstaendig : Datum) (bescheid : Option Datum) (heute : Datum) : Option Wertung :=
-  if Datum.lt vollstaendig verfahrenAb then none else
+/-- § 9 Abs 4 Satz 1: Gilt die Bewilligung am Tag `heute` als erteilt? `eingeleitet` ist der Tag, an dem das Verfahren
+eingeleitet wurde (vor dem 11. September 2023: altes Recht, `none`), `vollstaendig` der Tag, an dem der vollständige Antrag
+vorlag, `bescheid` der Tag der Erlassung eines Bescheids nach Abs 3 (`none`: keiner). -/
+def fiktionEingetreten (eingeleitet vollstaendig : Datum) (bescheid : Option Datum) (heute : Datum) : Option Wertung :=
+  if Datum.lt eingeleitet verfahrenAb then none else
   let fristNichtAbgelaufen := (rechtzeitigMitOderOhneVerschiebung (fristEnde vollstaendig) heute)
   let bescheidFehlt : Wertung :=
     match bescheid with
@@ -120,38 +130,52 @@ def fiktionEingetreten (vollstaendig : Datum) (bescheid : Option Datum) (heute :
 
 /-! ## § 9 Abs 5: Änderungen -/
 
-/-- Die Tatsachen zu einer Änderung des Betriebs. -/
+/-- Die Teile einer Änderung des Betriebs. -/
 structure Aenderung where
   /-- Die Änderung wirkt auf Angaben oder Unterlagen nach § 9 Abs 2. -/
   einfluss : Bool
-  /-- Nur eine Verringerung der Zahl der Gruppen. -/
-  nurWenigerGruppen : Bool
-  /-- Nur die Öffnungszeiten werden geändert. -/
-  nurOeffnungszeiten : Bool
+  /-- Die Zahl der Gruppen wird verringert. -/
+  wenigerGruppen : Bool
+  /-- Die Öffnungszeiten werden geändert. -/
+  oeffnungszeiten : Bool
   /-- Die Änderung der Öffnungszeiten ist geringfügig. -/
   geringfuegig : Wertung := .offen
+  /-- Es wird noch etwas anderes geändert. -/
+  sonstiges : Bool
+
+/-- § 9 Abs 5 Satz 1: Ist die Änderung als Ganzes ausgenommen? Nur eine Verringerung der Gruppen (seit 18. August 2026) oder
+nur eine geringfügige Änderung der Öffnungszeiten. Beides zusammen ist offen. -/
+def ausnahme (stichtag : Datum) (a : Aenderung) : Wertung :=
+  if a.sonstiges then .nein else
+  let gruppen := a.wenigerGruppen && Datum.le novelle2026 stichtag
+  match a.wenigerGruppen, a.oeffnungszeiten with
+  | false, false => .nein
+  | true, false => Wertung.ofBool gruppen
+  | false, true => a.geringfuegig
+  | true, true => (Wertung.ofBool gruppen).und (a.geringfuegig.und .offen)
 
 /-- § 9 Abs 5 Satz 1: Braucht die Änderung am `stichtag` eine Bewilligung? Vor dem 11. September 2023 `none`. -/
 def aenderungBewilligungspflichtig (stichtag : Datum) (a : Aenderung) : Option Wertung :=
   if Datum.lt stichtag verfahrenAb then none else
-  let ausnahmeGruppen := Datum.le novelle2026 stichtag && a.nurWenigerGruppen
-  let ausnahme : Wertung :=
-    (Wertung.ofBool ausnahmeGruppen).oder ((Wertung.ofBool a.nurOeffnungszeiten).und a.geringfuegig)
-  some ((Wertung.ofBool a.einfluss).und ausnahme.nicht)
+  some ((Wertung.ofBool a.einfluss).und (ausnahme stichtag a).nicht)
 
 /-! ## § 9a: Einstellung -/
 
-/-- § 9a Satz 2: Die Einstellung zum `ende` des Betreuungsjahres muss zumindest zwei Monate im Vorhinein schriftlich
-bekanntgegeben werden. Vor dem 18. August 2026 `none`. -/
-def einstellungRechtzeitig (bekanntgegeben ende : Datum) (schriftlich : Bool) : Option Bool :=
+/-- § 9a Satz 1 und 2: Ist die Einstellung zum Ende des Betreuungsjahres rechtzeitig und vollständig bekanntgegeben?
+`letzterBetriebstag` ist der letzte Tag des Betriebs. Er muss der letzte Tag eines Betreuungsjahres sein (der Tag vor dem
+zweiten Montag im September, § 22 Abs 1), sonst regelt § 9a die Einstellung nicht (`none`). Schriftlich, mit Angabe der
+Dauer und zumindest zwei Monate vorher. Vor dem 18. August 2026 `none`. -/
+def einstellungRechtzeitig (bekanntgegeben letzterBetriebstag : Datum) (schriftlich dauerAngegeben : Bool) : Option Bool :=
   if Datum.lt bekanntgegeben novelle2026 then none else
-  some (schriftlich && Datum.le (bekanntgegeben.plusMonate 2) ende)
+  if letzterBetriebstag.plusTage 1 ≠ AustrianLawLean.VbgKBBG.Gruppen.betreuungsjahrBeginn letzterBetriebstag.jahr then none else
+  some (schriftlich && dauerAngegeben && Datum.le (bekanntgegeben.plusMonate 2) letzterBetriebstag)
 
-/-- § 9a Satz 3: Erlischt die Bewilligung, weil der Betrieb von `von` bis `bis` eingestellt wird? Maßgebend ist, ob der
-Zeitraum länger als drei Jahre ist. Vor dem 18. August 2026 beginnende Einstellungen: `none`. -/
-def bewilligungErloschen (von_ bis : Datum) : Option Bool :=
-  if Datum.lt von_ novelle2026 then none else
-  some (Datum.lt (von_.plusJahre 3) bis)
+/-- § 9a Satz 3: Erlischt die Bewilligung, weil der Betrieb ab `ersterTagOhne` bis zur Wiederaufnahme am `wiederaufnahme`
+eingestellt wird? Maßgebend ist, ob der Zeitraum länger als drei Jahre ist. Einstellungen, die vor dem 18. August 2026
+beginnen: `none`. -/
+def bewilligungErloschen (ersterTagOhne wiederaufnahme : Datum) : Option Bool :=
+  if Datum.lt ersterTagOhne novelle2026 then none else
+  some (Datum.lt (ersterTagOhne.plusJahre 3) wiederaufnahme)
 
 /-! ## Beispiele und Sätze -/
 
@@ -167,36 +191,44 @@ theorem ohne_benuetzung_nie (g : Grundlage) : aufnahmeZulaessig g false = false 
 example : aufnahmeZulaessig .bewilligt false = false := ohne_benuetzung_nie _
 
 /-- § 9 Abs 4: Antrag vollständig am 1. März 2026 (Freitag, 1. Mai, ist frei). Ohne Bescheid ist am 30. April noch nichts
-eingetreten, am 2. und 3. Mai offen und ab 5. Mai die Bewilligung fingiert; ein Bescheid am 30. April verhindert sie. -/
+eingetreten, am 2. und 3. Mai offen und ab 5. Mai die Bewilligung fingiert; ein Bescheid am 30. April verhindert sie. Ein vor
+dem 11. September 2023 eingeleitetes Verfahren läuft nach altem Recht, auch wenn der Antrag später vollständig wird. -/
 theorem fiktion_beispiele :
-    fiktionEingetreten ⟨2026, 3, 1⟩ none ⟨2026, 4, 30⟩ = some .nein ∧
-    fiktionEingetreten ⟨2026, 3, 1⟩ none ⟨2026, 5, 2⟩ = some .offen ∧
-    fiktionEingetreten ⟨2026, 3, 1⟩ none ⟨2026, 5, 5⟩ = some .ja ∧
-    fiktionEingetreten ⟨2026, 3, 1⟩ (some ⟨2026, 4, 30⟩) ⟨2026, 6, 1⟩ = some .nein ∧
-    fiktionEingetreten ⟨2026, 3, 1⟩ (some ⟨2026, 5, 6⟩) ⟨2026, 6, 1⟩ = some .ja ∧
-    fiktionEingetreten ⟨2023, 9, 10⟩ none ⟨2024, 1, 1⟩ = none := by decide
+    fiktionEingetreten ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ none ⟨2026, 4, 30⟩ = some .nein ∧
+    fiktionEingetreten ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ none ⟨2026, 5, 2⟩ = some .offen ∧
+    fiktionEingetreten ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ none ⟨2026, 5, 3⟩ = some .offen ∧
+    fiktionEingetreten ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ none ⟨2026, 5, 5⟩ = some .ja ∧
+    fiktionEingetreten ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ (some ⟨2026, 4, 30⟩) ⟨2026, 6, 1⟩ = some .nein ∧
+    fiktionEingetreten ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ (some ⟨2026, 5, 6⟩) ⟨2026, 6, 1⟩ = some .ja ∧
+    fiktionEingetreten ⟨2023, 8, 1⟩ ⟨2023, 10, 1⟩ none ⟨2024, 1, 1⟩ = none := by decide
 
 /-- § 9 Abs 5: Weniger Gruppen sind seit 18. August 2026 bewilligungsfrei, davor nicht. -/
 theorem weniger_gruppen_seit_novelle :
-    let a : Aenderung := { einfluss := true, nurWenigerGruppen := true, nurOeffnungszeiten := false }
+    let a : Aenderung := { einfluss := true, wenigerGruppen := true, oeffnungszeiten := false, sonstiges := false }
     aenderungBewilligungspflichtig ⟨2026, 8, 17⟩ a = some .ja ∧
     aenderungBewilligungspflichtig ⟨2026, 8, 18⟩ a = some .nein := by decide
 
-/-- § 9 Abs 5: Geänderte Öffnungszeiten: geringfügig frei, sonst pflichtig, ungeklärt offen; ohne Einfluss nie. -/
+/-- § 9 Abs 5: Geänderte Öffnungszeiten: geringfügig frei, sonst pflichtig, ungeklärt offen; weniger Gruppen zusammen mit
+geringfügiger Änderung offen; Sonstiges macht pflichtig; ohne Einfluss nie. -/
 theorem oeffnungszeiten_und_einfluss :
-    let a : Aenderung := { einfluss := true, nurWenigerGruppen := false, nurOeffnungszeiten := true, geringfuegig := .ja }
+    let a : Aenderung :=
+      { einfluss := true, wenigerGruppen := false, oeffnungszeiten := true, geringfuegig := .ja, sonstiges := false }
     aenderungBewilligungspflichtig ⟨2026, 12, 1⟩ a = some .nein ∧
     aenderungBewilligungspflichtig ⟨2026, 12, 1⟩ { a with geringfuegig := .nein } = some .ja ∧
     aenderungBewilligungspflichtig ⟨2026, 12, 1⟩ { a with geringfuegig := .offen } = some .offen ∧
+    aenderungBewilligungspflichtig ⟨2026, 12, 1⟩ { a with wenigerGruppen := true } = some .offen ∧
+    aenderungBewilligungspflichtig ⟨2026, 12, 1⟩ { a with sonstiges := true } = some .ja ∧
     aenderungBewilligungspflichtig ⟨2026, 12, 1⟩ { a with einfluss := false, geringfuegig := .nein } = some .nein ∧
     aenderungBewilligungspflichtig ⟨2023, 9, 10⟩ a = none := by decide
 
-/-- § 9a: zwei Monate und Schriftform, für das Ende am 13. September 2026 beide Seiten der Grenze. -/
+/-- § 9a: Ende des Betreuungsjahres 2026/27 ist der 12. September 2027; zwei Monate, Schriftform und Dauer. -/
 theorem einstellung_beispiele :
-    einstellungRechtzeitig ⟨2027, 7, 12⟩ ⟨2027, 9, 12⟩ true = some true ∧
-    einstellungRechtzeitig ⟨2027, 7, 13⟩ ⟨2027, 9, 12⟩ true = some false ∧
-    einstellungRechtzeitig ⟨2027, 7, 1⟩ ⟨2027, 9, 12⟩ false = some false ∧
-    einstellungRechtzeitig ⟨2026, 8, 17⟩ ⟨2026, 12, 1⟩ true = none := by decide
+    einstellungRechtzeitig ⟨2027, 7, 12⟩ ⟨2027, 9, 12⟩ true true = some true ∧
+    einstellungRechtzeitig ⟨2027, 7, 13⟩ ⟨2027, 9, 12⟩ true true = some false ∧
+    einstellungRechtzeitig ⟨2027, 7, 1⟩ ⟨2027, 9, 12⟩ false true = some false ∧
+    einstellungRechtzeitig ⟨2027, 7, 1⟩ ⟨2027, 9, 12⟩ true false = some false ∧
+    einstellungRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 8, 31⟩ true true = none ∧
+    einstellungRechtzeitig ⟨2026, 8, 17⟩ ⟨2026, 9, 13⟩ true true = none := by decide +kernel
 
 /-- § 9a Satz 3: Genau drei Jahre lassen die Bewilligung bestehen, ein Tag mehr beendet sie. -/
 theorem erloeschen_grenze :

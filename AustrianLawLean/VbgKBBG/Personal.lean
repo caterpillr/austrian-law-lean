@@ -66,6 +66,9 @@ ist davor nicht nach diesem Satz befähigt; ab dem Stichtag der Fassung schon.
 * **Verlässlichkeit.** § 15 Abs 1 Satz 1 nennt nur, wann eine Person nicht verlässlich ist. Außerhalb davon bleibt die
   Verlässlichkeit eine Beurteilung (`offen`), Satz 2.
 * **„Mit mehr als einjähriger Freiheitsstrafe bedroht“** meint die Höchststrafe über zwölf Monate.
+* **Kombinierte Prüfungen** (§ 16 Abs 4: ‚Kindergärtnerinnen und Horterzieherinnen‘, ‚Kindergärten und Horte‘,
+  Elementarpädagogik mit Zusatzausbildung Hortpädagogik) enthalten die in Abs 2 genannte Prüfung und tragen auch die
+  Kindergartengruppe.
 * **Drei Jahre Leitungsausbildung** ab dem Tag der Übernahme (§ 32 Abs 2 AVG); am letzten Tag ist der Abschluss noch
   rechtzeitig.
 * **Leitung am 1. Jänner 2023**: § 47 Abs 8 lässt sie weiterlaufen.
@@ -73,12 +76,15 @@ ist davor nicht nach diesem Satz befähigt; ab dem Stichtag der Fassung schon.
 
 ## Rechtsprechung
 
-Abgefragt am 26.12.2026 (LVwG, VwGH, Justiz; Suchworte ‚Kinderbetreuungsgesetz UND Vorarlberg‘): keine Entscheidung zu
-diesem Gesetz.
+Abgefragt am 26.12.2026: Norm ‚Kinderbildungs- und -betreuungsgesetz‘ (LVwG: zwei Treffer, beide zu Oberösterreich), Norm
+‚Vbg KBBG‘ und Suchworte ‚Kinderbetreuungsgesetz UND Vorarlberg‘ (LVwG, VwGH, Justiz) sowie ‚Kinderbildungs- UND Vorarlberg‘:
+keine Entscheidung zu diesem Gesetz.
 
 ## Nicht modelliert
 
 * § 14 Abs 2 und 5 (gesundheitliche und fachliche Eignung im Ganzen, Stellvertretung der Leitung) als eigene Prüfung.
+* § 5 (Rechtsträger) und § 34 Abs 2 (Personal der Spielgruppen, mit § 15 sinngemäß).
+* § 47 Abs 6 nur als Führungserlaubnis (`uebergangsFuehrung`); welche Gruppen ‚bestehende‘ sind, ist Eingabe.
 * § 16 Abs 6 (Sprachförderung, „sollen“) und Abs 7 (Zeugnisse) und Abs 1 Satz 2 (Verordnung über weitere Ausbildungen).
 * § 18 Abs 1 bis 3 und 6 bis 9 (Anerkennung nach Unionsrecht und Nostrifikation); nur die Fristen des Abs 4.
 * § 19 Abs 2 bis 4 (Inhalt, Pflegeschulung) und das Ausmaß für Schulkindgruppen (es folgt dem Recht der ganztägigen Schulen).
@@ -112,14 +118,19 @@ structure Leitung where
   uebernahme : Datum
   /-- Tag, an dem die Ausbildung abgeschlossen wurde (`none`: noch nicht). -/
   abschluss : Option Datum
+  /-- Die Person ist eine pädagogische Fachkraft. -/
+  fachkraft : Bool
   /-- § 47 Abs 8: am 1. Jänner 2023 bereits mit der Leitung betraut. -/
   schonAmStichtag2023 : Bool
 
-/-- § 14 Abs 4 Satz 2: Darf die Person die Leitung am Tag `heute` ausüben? `offen` nach Ablauf der drei Jahre nie: Der
-Rechtsträger muss dann abberufen. Vor dem 11. September 2023 `none`. -/
+/-- § 14 Abs 4 Satz 2: Darf die Person die Leitung am Tag `heute` ausüben? Nur eine pädagogische Fachkraft, befähigt oder mit
+Ausbildung innerhalb von drei Jahren; `offen`, wenn das Fristende auf einen freien Tag fällt und es darauf ankommt. Wer am
+1. Jänner 2023 schon leitete, darf weiter (§ 47 Abs 8). Vor dem 11. September 2023 `none`. -/
 def leitungZulaessig (l : Leitung) (heute : Datum) : Option Wertung :=
   if Datum.lt heute personalAb then none else
-  if l.befaehigt || l.schonAmStichtag2023 then some .ja else
+  if l.schonAmStichtag2023 then some .ja else
+  if !l.fachkraft then some .nein else
+  if l.befaehigt then some .ja else
   let ende := l.uebernahme.plusJahre 3
   let inFrist : Datum → Wertung := rechtzeitigMitOderOhneVerschiebung ende
   some (match l.abschluss with
@@ -191,9 +202,18 @@ inductive Nachweis where
   | pruefungInklusiv
   /-- Hochschullehrgang „Inklusive Elementarpädagogik“ 90 ECTS (Abs 3). -/
   | lehrgangInklusiv90
-  /-- Erzieherprüfung, Hortpädagogik, Lehramt oder Befähigung für den Freizeitteil (Abs 4). -/
-  | hort
-  /-- Befähigungsprüfung für Sondererzieher oder Lehramtsprüfung für Sonderschulen (Abs 5). -/
+  /-- Reife- und Diplomprüfung oder Diplomprüfung für Elementarpädagogik mit Zusatzausbildung Hortpädagogik (Abs 4). -/
+  | elementarMitHort
+  /-- Befähigungsprüfung für Kindergärtnerinnen und Horterzieherinnen, Reife- und Befähigungsprüfung für Kindergärten und
+  Horte (Abs 4). -/
+  | kindergartenUndHort
+  /-- Befähigungsprüfung oder Reife- und Befähigungsprüfung für Erzieher oder Befähigung für den Freizeitteil (Abs 4). -/
+  | erzieher
+  /-- Lehrbefähigungs- oder Lehramtsprüfung, die nicht für Sonderschulen ist (Abs 4). -/
+  | lehramt
+  /-- Lehrbefähigungs- oder Lehramtsprüfung für Sonderschulen (Abs 4 und 5). -/
+  | lehramtSonderschule
+  /-- Befähigungsprüfung für Sondererzieher (Abs 5). -/
   | sondererzieher
   deriving DecidableEq, Repr
 
@@ -207,22 +227,25 @@ def nachweisAb : Nachweis → Datum
 /-- Ist der Nachweis eine der in Abs 2 genannten Prüfungen oder Lehrgänge und Studien? -/
 def istElementar : Nachweis → Bool
   | .pruefungElementar | .lehrgang60 | .quereinstieg120 | .master120 | .universitaetslehrgang120
-  | .hochschullehrgang120 | .bachelor180 => true
+  | .hochschullehrgang120 | .bachelor180 | .elementarMitHort | .kindergartenUndHort => true
   | _ => false
 
 /-- § 16 Abs 1 bis 5 ohne Stichtag. `nein` heißt: Dieser Nachweis allein erbringt die Befähigung für die Gruppe nicht. -/
 def befaehigtKern : Gruppe → Nachweis → Wertung
-  | .kleinkind, .pruefungElementar | .kleinkind, .pruefungInklusiv => .ja
+  | .kleinkind, .pruefungElementar | .kleinkind, .pruefungInklusiv | .kleinkind, .elementarMitHort
+  | .kleinkind, .kindergartenUndHort => .ja
   | .kleinkind, .studiumBildungswissenschaft | .kleinkind, .master120 | .kleinkind, .bachelor180 => .ja
   | .kleinkind, .lehrgang60 | .kleinkind, .quereinstieg120 | .kleinkind, .lehrgangInklusiv90 => .offen
   | .kleinkind, .universitaetslehrgang120 | .kleinkind, .hochschullehrgang120 => .offen
+  | .kleinkind, .lehramt | .kleinkind, .lehramtSonderschule => .offen
   | .kindergarten, .pruefungInklusiv | .kindergarten, .lehrgangInklusiv90 => .offen
   | .kindergarten, n => Wertung.ofBool (istElementar n)
   | .inklusivKleinkindOderKindergarten, .pruefungInklusiv
   | .inklusivKleinkindOderKindergarten, .lehrgangInklusiv90 => .ja
-  | .schulkind, .hort => .ja
+  | .schulkind, .elementarMitHort | .schulkind, .kindergartenUndHort | .schulkind, .erzieher
+  | .schulkind, .lehramt | .schulkind, .lehramtSonderschule => .ja
   | .schulkind, .sondererzieher => .offen
-  | .inklusivSchulkind, .sondererzieher => .ja
+  | .inklusivSchulkind, .sondererzieher | .inklusivSchulkind, .lehramtSonderschule => .ja
   | _, _ => .nein
 
 /-- § 16: Ist die Person am `stichtag` für die Gruppe befähigt? Vor dem Betreuungsjahr 2023/24 `none`. Für Gruppen
@@ -233,9 +256,16 @@ def befaehigt (stichtag : Datum) (g : Gruppe) (n : Nachweis) : Option Wertung :=
   if g ≠ .kleinkind ∧ Datum.lt stichtag (nachweisAb n) then some .nein
   else some (befaehigtKern g n)
 
-/-- § 47 Abs 9: Darf eine Person am Tag der Prüfung weiter tätig sein, obwohl sie nicht befähigt ist, weil sie schon am
-1. Jänner 2023 rechtmäßig tätig war? -/
-def bestandsschutz (schonAmStichtag2023Taetig : Bool) : Bool := schonAmStichtag2023Taetig
+/-- § 47 Abs 9: Wer am 1. Jänner 2023 schon rechtmäßig in einer Einrichtung tätig war, darf diese Tätigkeit weiter ausüben,
+auch ohne Befähigung nach § 16. -/
+def darfTaetigSein (befaehigung : Wertung) (schonAmStichtag2023Taetig : Bool) : Wertung :=
+  befaehigung.oder (Wertung.ofBool schonAmStichtag2023Taetig)
+
+/-- § 47 Abs 6: Übergang für beim Inkrafttreten bestehende Gruppen nach dem Kinder- und Jugendhilfegesetz: Darf eine
+Fachkraft nach § 16 Abs 1 die Gruppe im Betreuungsjahr ab September `jahr` führen? `dreijaehrige`: überwiegend
+Dreijährige (lit a, bis 2025/26), sonst überwiegend Vier- und Fünfjährige (lit b, bis 2023/24). -/
+def uebergangsFuehrung (jahr : Nat) (bestehendeGruppe dreijaehrige : Bool) : Bool :=
+  bestehendeGruppe && decide (jahr ≤ if dreijaehrige then 2025 else 2023)
 
 /-! ## § 18 Abs 4: Fristen der Anerkennung -/
 
@@ -247,13 +277,12 @@ def bestaetigungRechtzeitig (antrag bestaetigt : Datum) : Wertung :=
 def entscheidungRechtzeitig (vollstaendig entschieden : Datum) : Wertung :=
   rechtzeitigMitOderOhneVerschiebung (vollstaendig.plusMonate 4) entschieden
 
-/-- § 18 Abs 4 Satz 3: Die Anerkennung erlischt, wenn der Lehrgang oder die Prüfung nicht innerhalb von vier Jahren nach
-der Anerkennung erfolgt (`none`: noch nicht absolviert). -/
-def anerkennungErloschen (anerkannt : Datum) (absolviert : Option Datum) (heute : Datum) : Bool :=
+/-- § 18 Abs 4 Satz 3: Erlischt die Anerkennung? Nur wenn sie mit dem Verlangen eines Anpassungslehrgangs oder einer
+Eignungsprüfung verbunden war (`auflage`) und diese nicht innerhalb von vier Jahren nach der Anerkennung erfolgt ist. -/
+def anerkennungErloschen (auflage : Bool) (anerkannt : Datum) (absolviert : Option Datum) (heute : Datum) : Wertung :=
+  if !auflage then .nein else
   let ende := anerkannt.plusJahre 4
-  match absolviert with
-  | some a => Datum.lt ende a
-  | none => Datum.lt ende heute
+  (rechtzeitigMitOderOhneVerschiebung ende (absolviert.getD heute)).nicht
 
 /-! ## § 19: Fortbildung -/
 
@@ -285,12 +314,14 @@ theorem assistenz_grenze :
 
 /-- § 14 Abs 4: Übernahme am 1. März 2024, Abschluss bis 1. März 2027. -/
 theorem leitung_frist :
-    let l : Leitung := { befaehigt := false, uebernahme := ⟨2024, 3, 1⟩, abschluss := none, schonAmStichtag2023 := false }
+    let l : Leitung :=
+      { befaehigt := false, uebernahme := ⟨2024, 3, 1⟩, abschluss := none, fachkraft := true, schonAmStichtag2023 := false }
     leitungZulaessig l ⟨2027, 3, 1⟩ = some .ja ∧
     leitungZulaessig l ⟨2027, 3, 2⟩ = some .nein ∧
     leitungZulaessig { l with abschluss := some ⟨2027, 3, 1⟩ } ⟨2030, 1, 1⟩ = some .ja ∧
     leitungZulaessig { l with abschluss := some ⟨2027, 3, 2⟩ } ⟨2030, 1, 1⟩ = some .nein ∧
     leitungZulaessig { l with schonAmStichtag2023 := true } ⟨2030, 1, 1⟩ = some .ja ∧
+    leitungZulaessig { l with fachkraft := false, befaehigt := true } ⟨2025, 1, 1⟩ = some .nein ∧
     leitungZulaessig l ⟨2023, 9, 10⟩ = none := by decide
 
 /-- § 15 Abs 1: die Verurteilung mit mehr als einem Jahr Drohung schließt aus; genau ein Jahr, Fahrlässigkeit, Tilgung und
@@ -340,15 +371,28 @@ theorem befaehigung_gruppen :
     befaehigt ⟨2027, 1, 1⟩ .kleinkind .lehrgangInklusiv90 = some .offen ∧
     befaehigt ⟨2027, 1, 1⟩ .kindergarten .pruefungInklusiv = some .offen ∧
     befaehigt ⟨2027, 1, 1⟩ .schulkind .sondererzieher = some .offen ∧
-    befaehigt ⟨2027, 1, 1⟩ .schulkind .hort = some .ja ∧
+    befaehigt ⟨2027, 1, 1⟩ .schulkind .erzieher = some .ja ∧
     befaehigt ⟨2027, 1, 1⟩ .schulkind .pruefungElementar = some .nein ∧
     befaehigt ⟨2027, 1, 1⟩ .inklusivSchulkind .sondererzieher = some .ja := by decide
 
-/-- § 47 Abs 9. -/
-theorem bestandsschutz_gdw (b : Bool) : bestandsschutz b = true ↔ b = true := Iff.rfl
+/-- § 47 Abs 9 und Abs 6. -/
+theorem uebergang_beispiele :
+    darfTaetigSein .nein true = .ja ∧ darfTaetigSein .nein false = .nein ∧
+    uebergangsFuehrung 2025 true true = true ∧ uebergangsFuehrung 2026 true true = false ∧
+    uebergangsFuehrung 2023 true false = true ∧ uebergangsFuehrung 2024 true false = false ∧
+    uebergangsFuehrung 2024 false true = false := by decide
 
-example : bestandsschutz true = true := by decide
-example : bestandsschutz false = false := by decide
+/-- § 16 Abs 4: Die kombinierten Prüfungen tragen auch die Kindergartengruppe, Erzieher und Lehramt nur die
+Schulkindgruppe. -/
+theorem hort_nachweise :
+    befaehigt ⟨2027, 1, 1⟩ .kindergarten .elementarMitHort = some .ja ∧
+    befaehigt ⟨2027, 1, 1⟩ .kindergarten .kindergartenUndHort = some .ja ∧
+    befaehigt ⟨2027, 1, 1⟩ .kindergarten .erzieher = some .nein ∧
+    befaehigt ⟨2027, 1, 1⟩ .kindergarten .lehramt = some .nein ∧
+    befaehigt ⟨2027, 1, 1⟩ .kleinkind .lehramt = some .offen ∧
+    befaehigt ⟨2027, 1, 1⟩ .schulkind .lehramt = some .ja ∧
+    befaehigt ⟨2027, 1, 1⟩ .inklusivSchulkind .lehramtSonderschule = some .ja ∧
+    befaehigt ⟨2027, 1, 1⟩ .inklusivSchulkind .lehramt = some .nein := by decide
 
 /-- § 18 Abs 4: Fristen mit beiden Seiten (der 30. Juni und 30. April 2026 sind Werktage). -/
 theorem anerkennung_fristen :
@@ -356,9 +400,11 @@ theorem anerkennung_fristen :
     bestaetigungRechtzeitig ⟨2026, 3, 30⟩ ⟨2026, 5, 4⟩ = .nein ∧
     entscheidungRechtzeitig ⟨2026, 3, 30⟩ ⟨2026, 7, 30⟩ = .ja ∧
     entscheidungRechtzeitig ⟨2026, 3, 30⟩ ⟨2026, 7, 31⟩ = .nein ∧
-    anerkennungErloschen ⟨2026, 3, 30⟩ none ⟨2030, 3, 30⟩ = false ∧
-    anerkennungErloschen ⟨2026, 3, 30⟩ none ⟨2030, 3, 31⟩ = true ∧
-    anerkennungErloschen ⟨2026, 3, 30⟩ (some ⟨2029, 1, 1⟩) ⟨2031, 1, 1⟩ = false := by decide
+    anerkennungErloschen true ⟨2026, 3, 30⟩ none ⟨2030, 3, 29⟩ = .nein ∧
+    anerkennungErloschen true ⟨2026, 3, 30⟩ none ⟨2030, 3, 31⟩ = .offen ∧
+    anerkennungErloschen true ⟨2026, 3, 30⟩ none ⟨2030, 4, 2⟩ = .ja ∧
+    anerkennungErloschen true ⟨2026, 3, 30⟩ (some ⟨2029, 1, 1⟩) ⟨2031, 1, 1⟩ = .nein ∧
+    anerkennungErloschen false ⟨2026, 3, 30⟩ none ⟨2035, 1, 1⟩ = .nein := by decide
 
 /-- § 19 Abs 1: volle Stelle 32 und 8 Stunden; 18,5 von 40 Stunden: 15 und 4 (aufgerundet). -/
 theorem fortbildung_beispiele :
