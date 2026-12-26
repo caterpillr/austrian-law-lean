@@ -6,8 +6,8 @@ import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, geltende Fassung, abgerufen am 26. Dezember 2026, § 26 (`LWI40008656`), § 32 (`LWI40015038`); Gesetzesnummer
-`20000446`, ‚Gesetz betreffend das Fischereiwesen im Gebiete der Stadt Wien (Wiener Fischereigesetz)‘, LGBl Nr 1/1948.
+Fassung: RIS, geltende Fassung, abgerufen am 26. Dezember 2026, § 26 (`LWI40008656`), § 32 (`LWI40015038`);
+Gesetzesnummer `20000446`, ‚Gesetz betreffend das Fischereiwesen im Gebiete der Stadt Wien (Wiener Fischereigesetz)‘, LGBl Nr 1/1948.
 
 Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 * **§ 26 Abs 3:** Der Beitrag ist „vom Beitragspflichtigen binnen vier Wochen nach Zustellung der Vorschreibung zu entrichten.“

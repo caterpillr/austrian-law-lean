@@ -9,7 +9,9 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung, abgerufen am 26. Dezember 2026, § 57a (`LWI40015041`), § 58 (`LWI40008694`), § 61
 (`LWI40017403`); Gesetzesnummer `20000446`, ‚Gesetz betreffend das Fischereiwesen im Gebiete der Stadt Wien (Wiener
-Fischereigesetz)‘, LGBl Nr 1/1948. Zum Vergleich der Festnahme: § 35 VStG (`NOR40206148`).
+Fischereigesetz)‘, LGBl Nr 1/1948.
+
+Zum Vergleich der Festnahme: § 35 VStG (`NOR40206148`).
 
 Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 * **§ 58 Abs 2 lit c:** „wenn sie auf frischer Tat oder unmittelbar nach deren Begehung auf Grund glaubwürdiger Hinweise auf
