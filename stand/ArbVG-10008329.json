@@ -241,9 +241,12 @@
         "AustrianLawLean/ArbVG/Betriebsratsschutz.lean",
         "AustrianLawLean/ArbVG/BetriebsratsschutzAllaussagen.lean",
         "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean",
+        "AustrianLawLean/ArbVG/Konzernvertretung88a.lean",
         "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
         "AustrianLawLean/ArbVG/KuendigungsverfahrenAllaussagen.lean",
-        "AustrianLawLean/ArbVG/Mitwirkung.lean"
+        "AustrianLawLean/ArbVG/Mitwirkung.lean",
+        "AustrianLawLean/ArbVG/SozialeMitwirkung94.lean",
+        "AustrianLawLean/ArbVG/Wirtschaftseinspruch111.lean"
       ]
     },
     {
@@ -472,6 +475,510 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ArbVG/Mitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "NOR12112364",
+      "hash": "sha256:d344efd3d7fcfef9f785dc9c3ecbe07a85c9b40a15c8dade7de32c11972b9b42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/AllgemeineBefugnisse89.lean",
+        "AustrianLawLean/Fragen/BetriebsratRechteUndAufsichtsrat.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR12097062",
+      "hash": "sha256:d5613ea5ce14980692673882eaeb5a811ce53c41d1df2b251199c47593f04c95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/AllgemeineBefugnisse89.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "92a",
+      "dokumentnummer": "NOR40245726",
+      "hash": "sha256:2b552bd601e68c79a922bedeb2dcad9b7595974890d98fe49b3132f88a232027",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/AllgemeineBefugnisse89.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "92b",
+      "dokumentnummer": "NOR12115336",
+      "hash": "sha256:557d8dfc9d1d87faf5bb8d337988a9752d172623552e6c64209be1a47f5fa560",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/AllgemeineBefugnisse89.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR12097065",
+      "hash": "sha256:26268b3b3f64c0d84d0a2d428fc1965d7b60bdd2d6b80a63ac813124db4c1e49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/AllgemeineBefugnisse89.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "124",
+      "dokumentnummer": "NOR40123104",
+      "hash": "sha256:d74904658b1a1d7e6473be21fd3010e81948fa9dffbb54105d2e50f23825bd36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Jugendvertretung124.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "125",
+      "dokumentnummer": "NOR40123105",
+      "hash": "sha256:2bb555d73cbe19d52ad1bd6c96f4e8dc9b4a8d1fdec15b0f645a2c3dfb6723d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Jugendvertretung124.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "126",
+      "dokumentnummer": "NOR40123106",
+      "hash": "sha256:5fcfede2ca3fa5a42128346f1361a69f8aa9021a37c9508cd5ec9c78b5251859",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Jugendvertretung124.lean",
+        "AustrianLawLean/Fragen/BetriebsratRechteUndAufsichtsrat.lean"
+      ],
+      "historisch": [
+        "NOR40073553"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "127",
+      "dokumentnummer": "NOR12097102",
+      "hash": "sha256:ae50f583e53a072827fe0212a309e15b9b0a9a0f882aee6e48cc52c8d3f63011",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Jugendvertretung124.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "128",
+      "dokumentnummer": "NOR12097103",
+      "hash": "sha256:6d60a136fa5f28d573e765bb7da3ae9827df9ec5dd1c0245596fc01ddf3a319a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Jugendvertretung124.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "129",
+      "dokumentnummer": "NOR12112272",
+      "hash": "sha256:4e2b704aaf95a6109da3852bd63fbfcef7db5d476a7912976e4acc7a129aae78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Jugendvertretung124.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "130",
+      "dokumentnummer": "NOR12097105",
+      "hash": "sha256:b6bd36c8435da3148c0b5731d23b98540c430dbb0795241e145192fc78dfb54e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Jugendvertretung124.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "131",
+      "dokumentnummer": "NOR12097106",
+      "hash": "sha256:adf5fe2895fcaaa72bee279cbfb71498be7d1c0c02719cbdd5227ceebc9fbfaf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Jugendvertretung124.lean",
+        "AustrianLawLean/Fragen/BetriebsratRechteUndAufsichtsrat.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "88a",
+      "dokumentnummer": "NOR12097059",
+      "hash": "sha256:70ec38ee9ed8970aa5911dfb369f3000ffeb43eeeb9ba5f04b772ca20d9b5300",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Konzernvertretung88a.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "88b",
+      "dokumentnummer": "NOR40188840",
+      "hash": "sha256:13954474a0b01db2ef9024f9515d91020143d7fbd4f27ac60906f89f0ec7ff41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Konzernvertretung88a.lean"
+      ],
+      "historisch": [
+        "NOR12097060"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "113",
+      "dokumentnummer": "NOR40253113",
+      "hash": "sha256:f5e764336050996aedfb6720097ab2260f2c73d8b5931be660c7c66dda4509ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Organzustaendigkeit113.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "114",
+      "dokumentnummer": "NOR40149309",
+      "hash": "sha256:992194fa3309eaec21d1bb36fcbf9ccbe7ca51fe96b30aa6cb11989fcc8f764f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Organzustaendigkeit113.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "116",
+      "dokumentnummer": "NOR12097091",
+      "hash": "sha256:6aabd12453a86820cbea55c1456f9989530becd88dd7dbdd1bb4e47d6c0a214f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Organzustaendigkeit113.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "118",
+      "dokumentnummer": "NOR40188841",
+      "hash": "sha256:670a2e4fd6859a50169eb29a2acf133516c97e3325de82f7949229a8f533a49a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Organzustaendigkeit113.lean",
+        "AustrianLawLean/Fragen/BetriebsratRechteUndAufsichtsrat.lean"
+      ],
+      "historisch": [
+        "NOR12097093"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "NOR12097094",
+      "hash": "sha256:2b87c177a10a3d35b7f6637abfac329e6fafea86c003989a3b16c75263741d58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Organzustaendigkeit113.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR12097066",
+      "hash": "sha256:0664c0280e323066db550be8a975b8abfed278cb8dddc738048147de3e6c9348",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/SozialeMitwirkung94.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR12097067",
+      "hash": "sha256:40c14e57d2147998f232ca9377c095aad9aa809aba15178283d43e62db43f6e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/SozialeMitwirkung94.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "100",
+      "dokumentnummer": "NOR12097074",
+      "hash": "sha256:9ede561e7f609c29c9c9d7e62af71373a3413f43bdd994dc04f186cfe6564902",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/SozialeMitwirkung94.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "102",
+      "dokumentnummer": "NOR12097076",
+      "hash": "sha256:a992ca9503e905166c588cbe04b6362a6c0f645ad7d8d2f0a8ac211988c822c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/SozialeMitwirkung94.lean",
+        "AustrianLawLean/Fragen/BetriebsratRechteUndAufsichtsrat.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "103",
+      "dokumentnummer": "NOR12097077",
+      "hash": "sha256:9655973189d14ed042a12546f54d9569684a46c7590dcc16427a52bb6db876ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/SozialeMitwirkung94.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "104",
+      "dokumentnummer": "NOR12097078",
+      "hash": "sha256:d44f17c88bd3359eb297010d3152fd3b79d44ead76131b8aaa0df9ee27bd2704",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/SozialeMitwirkung94.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "104a",
+      "dokumentnummer": "NOR12097079",
+      "hash": "sha256:05cb182cec2133e51017b56064dcbc1abbe85d2010ce7845b55184d21d343c8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/SozialeMitwirkung94.lean",
+        "AustrianLawLean/Fragen/BetriebsratRechteUndAufsichtsrat.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "NOR12097086",
+      "hash": "sha256:8367142f8364ed12ea58196f09ff7fd9e1c1cfa9e36f5186d59c8dff76405915",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Wirtschaftseinspruch111.lean",
+        "AustrianLawLean/Fragen/BetriebsratRechteUndAufsichtsrat.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "112",
+      "dokumentnummer": "NOR12112282",
+      "hash": "sha256:166178c9171f596547edca0c3c1211f1e4d086431750ca6cd51dfc0d541c58ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Wirtschaftseinspruch111.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR12097053",
+      "hash": "sha256:3dd986bf6c4a8c3a3dc5bf69b8af1f22882c4fd981811de1dda8bec1747c57a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/ZentralbetriebsratGeschaeft83.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR12097054",
+      "hash": "sha256:b976bd7b3232b8903bd28044345cbb421332f638db3bcea37366b61e46045751",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/ZentralbetriebsratGeschaeft83.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR12097055",
+      "hash": "sha256:c4b38ea8dd2c37a8556cf78f50860004887981f68aeb532dbc2854276a373c83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/ZentralbetriebsratGeschaeft83.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR12097056",
+      "hash": "sha256:7620336c3c67c49c1269074a8406dd2a3709139580acf60571e47dc0847c3e83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/ZentralbetriebsratGeschaeft83.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR12097057",
+      "hash": "sha256:c9897782ff64ed48170290e98ca26146c3936bf0f18929afe5ed034d0d5258f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/ZentralbetriebsratGeschaeft83.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "NOR40188846",
+      "hash": "sha256:1e9a8db9839ad064ea2851069dae4fcee66841142a8e61bddd4a2226ebd7d2e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/ZentralbetriebsratGeschaeft83.lean"
+      ],
+      "historisch": [
+        "NOR12097058"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "134a",
+      "dokumentnummer": "NOR12097117",
+      "hash": "sha256:307ff956a05dbe2b0cfcb74a4544abba462563ab80ed5cd2a973f4836f5b3dd1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/ZentralbetriebsratGeschaeft83.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "NOR40277166",
+      "hash": "sha256:6c6a827a269f6f610bc5cc3d42b8e3658cf975eb41c12679ddbeff3e796cf3e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Aufsichtsratsentsendung110.lean",
+        "AustrianLawLean/Fragen/BetriebsratRechteUndAufsichtsrat.lean"
+      ],
+      "historisch": [
+        "NOR40194129"
       ]
     },
     {
@@ -961,6 +1468,19 @@
         "AustrianLawLean/ArbVG/KollektivvertragBegriff1.lean"
       ],
       "notiz": "Kopf des Gesetzes (Titel, Fundstellen, Vermerke); Hash von Hand über den Text des Einzeldokuments NOR11008479 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "170",
+      "dokumentnummer": "NOR40222272",
+      "hash": "sha256:d92d33bf84bed2f87832748e7d69905ba96ae16bbc9e38e5a843547d4144f6c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Konzernvertretung88a.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -1336,7 +1856,7 @@
         "§ 164": "nicht modelliert: Schluss- und Übergangsbestimmungen (Vorbehalt, Außerkrafttreten, Weitergelten, COVID-19)",
         "§ 165": "nicht modelliert: Schluss- und Übergangsbestimmungen (Vorbehalt, Außerkrafttreten, Weitergelten, COVID-19)",
         "§ 169": "modelliert: Fristenberechnung nach §§ 32 und 33 AVG, in den ArbVG-Modulen mit `AVG.Fristen` (Kalender als Eingabe); Postlauf nicht",
-        "§ 170": "nicht modelliert: Schluss- und Übergangsbestimmungen (Vorbehalt, Außerkrafttreten, Weitergelten, COVID-19)",
+        "§ 170": "modelliert: Abs 1 (COVID-19-Verlängerung der Tätigkeitsdauer) in ArbVG.Konzernvertretung88a; Abs 2 (Hemmung der Fristen der §§ 105 Abs 4 und 107) nicht modelliert",
         "§ 171": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
         "§ 172": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
         "§ 173": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
