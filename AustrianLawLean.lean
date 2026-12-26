@@ -491,10 +491,17 @@ import AustrianLawLean.ArbVG.BetriebsratAllaussagen
 import AustrianLawLean.ArbVG.Betriebsratsschutz
 import AustrianLawLean.ArbVG.BetriebsratsschutzAllaussagen
 import AustrianLawLean.ArbVG.Betriebsvereinbarung
+import AustrianLawLean.ArbVG.Einigungsamt141
+import AustrianLawLean.ArbVG.EuropaGeltung171
+import AustrianLawLean.ArbVG.JugendOrgane131a
 import AustrianLawLean.ArbVG.Kuendigungsanfechtung
 import AustrianLawLean.ArbVG.Kuendigungsverfahren
 import AustrianLawLean.ArbVG.KuendigungsverfahrenAllaussagen
 import AustrianLawLean.ArbVG.Mitwirkung
+import AustrianLawLean.ArbVG.Schlichtungsstelle144
+import AustrianLawLean.ArbVG.Sonderbetriebe133
+import AustrianLawLean.ArbVG.Strafbestimmungen160
+import AustrianLawLean.ArbVG.Tendenzbetriebe132
 import AustrianLawLean.ArbVG.Wahlrecht
 import AustrianLawLean.ArbVG.WahlrechtAllaussagen
 import AustrianLawLean.ARG.Feiertage
@@ -2264,6 +2271,7 @@ import AustrianLawLean.Fragen.Tanzschulen
 import AustrianLawLean.Fragen.TanzschulenAusbau
 import AustrianLawLean.Fragen.Teilzeitnutzung
 import AustrianLawLean.Fragen.Telekom
+import AustrianLawLean.Fragen.TendenzbetriebUndSchlichtung
 import AustrianLawLean.Fragen.Testament
 import AustrianLawLean.Fragen.TestamentZerstoerung
 import AustrianLawLean.Fragen.Teuerungszuschuesse

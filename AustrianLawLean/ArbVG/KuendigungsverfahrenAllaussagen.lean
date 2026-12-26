@@ -32,7 +32,7 @@ Alle Befunde gelten für die Rechnung von `Kuendigungsverfahren` (Fristen nach �
   des Vorverfahrens (`kuendigung_nach_einundzwanzig_tagen`; Vorbehalt zum zeitlichen Zusammenhang siehe unten); ohne Feiertage ist die Grenze scharf der siebte, achte oder neunte Tag (`kuendigung_ohne_feiertage_scharf`). Wer später kündigt, steht im Modell nie schlechter da (`kuendigung_spaeter_bleibt_wirksam`; **Vorbehalt:** Das Modell kennt keine zeitliche Obergrenze zwischen Vorverfahren und Kündigung, der OGH geht aber von einem erforderlichen zeitlichen und sachlichen Zusammenhang zwischen Vorverfahren und Kündigung aus, RS0051590, ECLI:AT:OGH0002:1990:RS0051590; eine Kündigung lange nach der Verständigung gilt nach dem Modell als nicht mehr wegen des Vorverfahrens unwirksam, ohne dass das Recht das so entscheidet).
   Bei bestehendem Betriebsrat und Verständigung genügt eine abgegebene Stellungnahme an jedem Tag (`stellungnahme_genuegt`); ohne Verständigung ist die Kündigung bei bestehendem Betriebsrat (Lesart) an jedem Tag unwirksam (`ohne_verstaendigung_unwirksam`; bei zweifelhafter Verständigung bleibt der Ausgang offen), ohne Betriebsrat entfällt das Vorverfahren (`ohne_betriebsrat_kein_vorverfahren`).
   **Grenze:** Das Modell behandelt einen Kündigungstag vor dem Tag der Verständigung wie einen Tag innerhalb der Frist (`unwirksamVorAblaufDerFrist`) und nicht als `unwirksamOhneVerstaendigung`; die Eingabe `Verstaendigung.am v` setzt eine Verständigung vor der Kündigung voraus.
-* **Die Anfechtungsfristen für alle Zugangstage:** Der Arbeitnehmer hat ohne Widerspruch des Betriebsrats und ohne Betriebsrat mit Errichtungspflicht ein Fristende von mindestens 14 Tagen nach dem Zugang (`anfechtung_zwei_wochen`); der Betriebsrat hat nur nach Widerspruch auf Verlangen
+* **Die Anfechtungsfristen für alle Zugangstage ab dem 30. April 2020** (davor wirkt die Hemmung des § 170 Abs 2 ArbVG, `coronaFristEnde`): Der Arbeitnehmer hat ohne Widerspruch des Betriebsrats und ohne Betriebsrat mit Errichtungspflicht ein Fristende von mindestens 14 Tagen nach dem Zugang (`anfechtung_zwei_wochen`); der Betriebsrat hat nur nach Widerspruch auf Verlangen
   des Arbeitnehmers eine Frist (`betriebsrat_nur_nach_widerspruch_und_verlangen`); nach Widerspruch und auf Verlangen des Arbeitnehmers beim Betriebsrat kommt die Frist des Arbeitnehmers mindestens 14 Tage nach der des Betriebsrats (`arbeitnehmer_nach_widerspruch`). Ein späterer Zugang gibt (Arbeitnehmer, bestehender Betriebsrat ohne Stellungnahme) nie ein früheres Fristende, aber nicht
   streng später (`anfechtung_zugang_mono` für „nie früher“, das Beispiel danach für „nicht streng“; Beispiel: Zugang am 18., 19. und 21. 12. 2026 haben dasselbe Fristende, den 4. 1. 2027). Eine rechtzeitige Anfechtung bleibt rechtzeitig, wenn sie früher erhoben wird (`rechtzeitig_frueher_auch`, `rechtzeitig_gdw`).
 * **Beratungsfrist der Entlassung (Anwendung, `dritterArbeitstag_montagBisFreitag`):** Im Betriebskalender Montag bis Freitag liegt der dritte Arbeitstag nach der Verständigung nie weniger als drei und nie mehr als fünf Kalendertage danach (3, 4 oder 5 je nach Wochentag).
@@ -40,6 +40,7 @@ Alle Befunde gelten für die Rechnung von `Kuendigungsverfahren` (Fristen nach �
 
 ## Nicht modelliert
 
+Die Sätze zu den Anfechtungsfristen setzen voraus, dass die Frist nicht vor dem 30. April 2020 beginnt; für die Zeit davor gibt es hier keine Allaussage.
 Das Modell kennt keine zeitliche Obergrenze zwischen der Verständigung (Vorverfahren) und der Kündigung: Eine Kündigung nach dem 7. bis 9. Tag gilt dort an jedem späteren Tag als nicht wegen des Vorverfahrens unwirksam. Nach RS0051590 (OGH 9 ObA 255/90, 10. 10. 1990, ECLI:AT:OGH0002:1990:RS0051590) geht es um einen erforderlichen zeitlichen und sachlichen Zusammenhang zwischen Vorverfahren und Kündigung („Der erforderliche zeitliche und sachliche Zusammenhang zwischen Vorverfahren und Kündigung geht durch den Hinweis auf den vor der Kündigung beabsichtigten Einigungsversuch nicht verloren.“, im Fall eines angekündigten Einigungsversuchs); wie lang der Abstand sein darf, sagt der Rechtssatz nicht, und das Modell bildet den Zusammenhang nicht ab (`kuendigung_nach_einundzwanzig_tagen`, `kuendigung_spaeter_bleibt_wirksam` sind Sätze über das Modell). Was in `Kuendigungsverfahren` nicht modelliert ist (Inhalt von Verständigung und Stellungnahme, Anfechtungsgründe und ihr Erfolg, § 105 Abs 4a, Klagsrücknahme, Postlauf nach § 33 Abs 3 AVG), bleibt es. Für die Entlassung gibt es nur den Satz zum Betriebskalender
 Montag bis Freitag; beliebige Betriebskalender und ein zu kleiner Fuel von `naechsterArbeitstag` (im Modell 366) sind nicht behandelt. Keine Aussage über die Auslegung durch Gerichte.
 
@@ -259,7 +260,8 @@ theorem zweiWochenEnde_ohne_feiertage (k : Kalender) (hk : k.freieTage = []) (z 
 /-- **Zwei Wochen ab Zugang für den Arbeitnehmer** (§ 105 Abs 4, § 107 ArbVG): Besteht ein Betriebsrat, der nicht widersprochen hat (keine Stellungnahme oder Zustimmung), oder besteht keiner trotz Errichtungspflicht, gibt es für jeden Zugangstag, jede Verständigung vom Ausspruch und jeden Kalender ein Fristende `e` mit mindestens 14 und höchstens 28 Tagen Abstand zum Zugang (die 28 ist die Modellgrenze `maxVerschiebung`). Das Ende ist ein gültiges Datum ab 2000. -/
 theorem anfechtung_zwei_wochen (k : Kalender) (lage : BrLage)
     (hl : lage = .betriebsratBesteht ∨ lage = .keinBetriebsratAberZuErrichten)
-    (br : BrStellung) (hbr : lage = .betriebsratBesteht → br ≠ .widerspruch) (verlangt : Bool) (vom z : Datum) :
+    (br : BrStellung) (hbr : lage = .betriebsratBesteht → br ≠ .widerspruch) (verlangt : Bool) (vom z : Datum)
+    (hz : (⟨2020, 4, 30⟩ : Datum).toTag ≤ z.toTag) :
     ∃ e, anfechtungsfrist k lage .arbeitnehmer br verlangt vom z = .bis e ∧ z.toTag + 14 ≤ e.toTag ∧
       e.toTag ≤ z.toTag + 14 + 14 ∧ e.gueltig = true ∧ 2000 ≤ e.jahr := by
   have hg := zweiWochenEnde_grenzen k z
@@ -267,8 +269,8 @@ theorem anfechtung_zwei_wochen (k : Kalender) (lage : BrLage)
   refine ⟨Datum.ofTag (AVG.Fristen.fristEndeWochen k z.toTag 2), ?_, hg.1, hg.2, hs.1, hs.2.1⟩
   rcases hl with rfl | rfl
   · have := hbr rfl
-    cases br <;> simp_all [anfechtungsfrist]
-  · simp [anfechtungsfrist]
+    cases br <;> simp_all [anfechtungsfrist, anfechtungsfristAb_nach_hemmung k z 2 hz]
+  · simp [anfechtungsfrist, anfechtungsfristAb_nach_hemmung k z 2 hz]
 
 /-- **Der Betriebsrat hat nur dann eine Anfechtungsfrist, wenn er besteht, ausdrücklich widersprochen hat und der Arbeitnehmer es verlangt hat** (§ 105 Abs 4 Satz 2 ArbVG, Wortlaut; RS0133000 betrifft nur die Seite des Arbeitnehmers): In jedem anderen Fall liefert `anfechtungsfrist` für den Betriebsrat nie ein Fristende. -/
 theorem betriebsrat_nur_nach_widerspruch_und_verlangen (k : Kalender) (lage : BrLage) (br : BrStellung) (verlangt : Bool)
@@ -277,19 +279,26 @@ theorem betriebsrat_nur_nach_widerspruch_und_verlangen (k : Kalender) (lage : Br
   cases lage <;> cases br <;> cases verlangt <;> simp_all [anfechtungsfrist]
 
 /-- **Nach Widerspruch ficht der Arbeitnehmer nach dem Betriebsrat an:** Auf Verlangen des Arbeitnehmers endet die Frist des Betriebsrats mindestens sieben Tage nach der Verständigung, die des Arbeitnehmers mindestens 14 Tage nach dem Betriebsratsende (also strikt später) und höchstens 28 Tage danach (§ 105 Abs 4 ArbVG; Modellgrenze für die 28). -/
-theorem arbeitnehmer_nach_widerspruch (k : Kalender) (vom z : Datum) :
+theorem arbeitnehmer_nach_widerspruch (k : Kalender) (vom z : Datum) (hv : (⟨2020, 4, 30⟩ : Datum).toTag ≤ vom.toTag) :
     ∃ eBr eAn, anfechtungsfrist k .betriebsratBesteht .betriebsrat .widerspruch true vom z = .bis eBr ∧
       anfechtungsfrist k .betriebsratBesteht .arbeitnehmer .widerspruch true vom z = .bis eAn ∧
       vom.toTag + 7 ≤ eBr.toTag ∧ eBr.toTag + 14 ≤ eAn.toTag ∧ eAn.toTag ≤ eBr.toTag + 14 + 14 := by
-  refine ⟨wochenfristEnde k vom, Datum.ofTag (AVG.Fristen.fristEndeWochen k (wochenfristEnde k vom).toTag 2), by simp [anfechtungsfrist], by simp [anfechtungsfrist], (wochenfrist_grenzen k vom).1, ?_⟩
+  have h7 := (wochenfrist_grenzen k vom).1
+  have hbr : (⟨2020, 4, 30⟩ : Datum).toTag ≤ (wochenfristEnde k vom).toTag := by omega
+  have h1 : coronaFristEnde k vom 1 = some (wochenfristEnde k vom) := coronaFristEnde_nach_hemmung k vom 1 hv
+  refine ⟨wochenfristEnde k vom, Datum.ofTag (AVG.Fristen.fristEndeWochen k (wochenfristEnde k vom).toTag 2),
+    by simp [anfechtungsfrist, anfechtungsfristAb, h1], by simp [anfechtungsfrist, h1, anfechtungsfristAb_nach_hemmung k _ 2 hbr], h7, ?_⟩
   exact zweiWochenEnde_grenzen k _
 
 /-- **Wer später zugestellt bekommt, hat nie ein früheres Fristende** (Arbeitnehmer bei bestehendem Betriebsrat ohne Widerspruch und ohne Stellungnahme; für Zustimmung und für einen fehlenden Betriebsrat mit Errichtungspflicht gilt dieselbe Rechnung, ist hier aber nicht eigens bewiesen; nicht streng: mehrere Zugangstage können dasselbe Fristende haben, siehe das Beispiel zu Freitag, 18., Samstag, 19. und Montag, 21. 12. 2026). -/
-theorem anfechtung_zugang_mono (k : Kalender) (z z' vom : Datum) (hz : z.toTag ≤ z'.toTag) (e e' : Datum)
+theorem anfechtung_zugang_mono (k : Kalender) (z z' vom : Datum) (hz : z.toTag ≤ z'.toTag)
+    (hh : (⟨2020, 4, 30⟩ : Datum).toTag ≤ z.toTag) (e e' : Datum)
     (h : anfechtungsfrist k .betriebsratBesteht .arbeitnehmer .keineStellungnahme false vom z = .bis e)
     (h' : anfechtungsfrist k .betriebsratBesteht .arbeitnehmer .keineStellungnahme false vom z' = .bis e') :
     e.toTag ≤ e'.toTag := by
-  simp only [anfechtungsfrist, AnfechtungsFrist.bis.injEq] at h h'
+  have hh' : (⟨2020, 4, 30⟩ : Datum).toTag ≤ z'.toTag := Nat.le_trans hh hz
+  simp only [anfechtungsfrist, anfechtungsfristAb_nach_hemmung k z 2 hh, anfechtungsfristAb_nach_hemmung k z' 2 hh',
+    AnfechtungsFrist.bis.injEq] at h h'
   subst h; subst h'
   rw [zweiWochenEnde_toTag, zweiWochenEnde_toTag]
   exact BAO.Fristen.verschiebe_mono k 14 _ _ (by omega)
@@ -555,7 +564,7 @@ example : kuendigungAusgesprochen kalender2026 .betriebsratBesteht (.am ⟨2026,
 /-- Beispiel zu `anfechtung_zwei_wochen`: Zugang am 2. 3. 2026 bei Zustimmung des Betriebsrats: ein Fristende zwischen 14 und 28 Tagen danach (hier der 16. 3. 2026). -/
 example : ∃ e, anfechtungsfrist kalender2026 .betriebsratBesteht .arbeitnehmer .zustimmung false ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = .bis e ∧
       Datum.toTag ⟨2026, 3, 2⟩ + 14 ≤ e.toTag ∧ e.toTag ≤ Datum.toTag ⟨2026, 3, 2⟩ + 14 + 14 ∧ e.gueltig = true ∧ 2000 ≤ e.jahr := by
-  have := anfechtung_zwei_wochen kalender2026 .betriebsratBesteht (Or.inl rfl) .zustimmung (by intro _; decide) false ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩
+  have := anfechtung_zwei_wochen kalender2026 .betriebsratBesteht (Or.inl rfl) .zustimmung (by intro _; decide) false ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (by decide)
   exact this
 
 /-- Beispiel zu `betriebsrat_nur_nach_widerspruch_und_verlangen`: Der Betriebsrat ohne Verlangen des Arbeitnehmers hat keine Anfechtungsfrist. -/
@@ -571,7 +580,7 @@ example : anfechtungsfrist kalender2026 .betriebsratBesteht .betriebsrat .widers
       anfechtungsfrist kalender2026 .betriebsratBesteht .arbeitnehmer .widerspruch true ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = .bis eAn ∧
       Datum.toTag ⟨2026, 3, 2⟩ + 7 ≤ eBr.toTag ∧ eBr.toTag + 14 ≤ eAn.toTag ∧ eAn.toTag ≤ eBr.toTag + 14 + 14) := by
   refine ⟨by decide +kernel, by decide +kernel, ?_⟩
-  exact arbeitnehmer_nach_widerspruch kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩
+  exact arbeitnehmer_nach_widerspruch kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (by decide)
 
 /-- Beispiel zu `anfechtung_zugang_mono` (nicht streng): Zugang am Freitag, 18. 12. 2026, am Samstag, 19. 12. und am Montag, 21. 12. 2026: Alle drei Fristen enden am 4. 1. 2027
     (14 Tage nach dem 18. 12. ist Freitag, der 1. 1. 2027, Feiertag; 14 Tage nach dem 19. 12. ist Samstag; nach dem 21. 12. ist es Montag, der 4. 1.); der Zugang am 22. 12. endet erst am 5. 1. 2027. -/

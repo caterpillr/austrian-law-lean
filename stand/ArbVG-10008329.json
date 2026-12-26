@@ -471,6 +471,474 @@
       "dateien": [
         "AustrianLawLean/ArbVG/Mitwirkung.lean"
       ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "131a",
+      "dokumentnummer": "NOR12097107",
+      "hash": "sha256:0e1f493a46e635013735616bce3516cbb4e8d58500639cc4ff47f2ff893d0d5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/JugendOrgane131a.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "131b",
+      "dokumentnummer": "NOR12097108",
+      "hash": "sha256:d10a322f1e5367654ec1c87444b2712489a50ed001d65ebdac54102ebc5461f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/JugendOrgane131a.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "131c",
+      "dokumentnummer": "NOR12097109",
+      "hash": "sha256:ff8009f1015635d9667574862d5ee0f915be1f6fd492a403ee5c32df182ccb9a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/JugendOrgane131a.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "131d",
+      "dokumentnummer": "NOR12097110",
+      "hash": "sha256:a51583129f0a1d4ae26a3bc0c7db174473fbb23891c00e9816a56249cb58b412",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/JugendOrgane131a.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "131e",
+      "dokumentnummer": "NOR12097111",
+      "hash": "sha256:98941a6994f6fd6fa6310592c7d7fd58962e4b6933c514b165ad2976abc34ed8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/JugendOrgane131a.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "131f",
+      "dokumentnummer": "NOR12097112",
+      "hash": "sha256:abce0d90e1cc06150c4d709570297f3e206155797b2e09dd29dc8d89d51d4644",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/JugendOrgane131a.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "132",
+      "dokumentnummer": "NOR12097113",
+      "hash": "sha256:53d613572d40f81135ddbf523a5c53fb0ce46dfaee19b3d7f78e230041a7e49b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Tendenzbetriebe132.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "133",
+      "dokumentnummer": "NOR40123107",
+      "hash": "sha256:58406c3ec9bb94beef0fc7a9e73ae469a23a5607466e2b41b09f40948643e53a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Sonderbetriebe133.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "133a",
+      "dokumentnummer": "NOR40019473",
+      "hash": "sha256:2ae5e538519f403f643c8dd6f3fa3bea0fae74aae133642a262d234565a7142a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Sonderbetriebe133.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "134",
+      "dokumentnummer": "NOR40091857",
+      "hash": "sha256:9de0cc6d017bf840e4537fcabae155144e79c4b8c15f15c53f51921ae73ce887",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Sonderbetriebe133.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "134a",
+      "dokumentnummer": "NOR12097117",
+      "hash": "sha256:307ff956a05dbe2b0cfcb74a4544abba462563ab80ed5cd2a973f4836f5b3dd1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Sonderbetriebe133.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "134b",
+      "dokumentnummer": "NOR12097118",
+      "hash": "sha256:ba7d0190afbb66f64d41e169c3172ff237d34bb0ea6aec67ce6cf79fdcacd190",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Sonderbetriebe133.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "141",
+      "dokumentnummer": "NOR12112283",
+      "hash": "sha256:1bbac2551d42e2321f4b6ff6f6285d0c581bbbd1324335af42480159daf0638e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Einigungsamt141.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "142",
+      "dokumentnummer": "NOR12097126",
+      "hash": "sha256:3d8c153e2c07a85ac3631f563e0c1c728fb0e64b4b13d079649d34169cdd737b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Einigungsamt141.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "147",
+      "dokumentnummer": "NOR12097131",
+      "hash": "sha256:5008fb0682d48e7d8eb6f3564f46327ea90506d741bfbf46fb36d5be907cccc1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Einigungsamt141.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "148",
+      "dokumentnummer": "NOR12097132",
+      "hash": "sha256:5c991cb69e8510ccfab2ad1ca97d05f51ff32a39fe151b8b2c3d48614e15cd07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Einigungsamt141.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "149",
+      "dokumentnummer": "NOR40229116",
+      "hash": "sha256:b44f79410f725bf6c3dbda75a0ad93a25655e681154cdac9a5a3b6d765596709",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Einigungsamt141.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "150",
+      "dokumentnummer": "NOR12097134",
+      "hash": "sha256:5f4b1aebb0de0d5c60046413b067bc1156c30702fcfb2a7c36d532208bd6142b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Einigungsamt141.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "151",
+      "dokumentnummer": "NOR12097136",
+      "hash": "sha256:1177e356b2df2e1f906257fcb2c39428ddb23345522136a92d2988cef3a625a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Einigungsamt141.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "153",
+      "dokumentnummer": "NOR12097138",
+      "hash": "sha256:0b59294f37469482ff40f38968e7c0f6009134065c31f0fce3ae38ab16cfc30a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Einigungsamt141.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "154",
+      "dokumentnummer": "NOR12097139",
+      "hash": "sha256:2bd1ed8575a6f10b3b6a29c27f5ce9e7882573850fc69970f663b8d09668c99f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Einigungsamt141.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "155",
+      "dokumentnummer": "NOR12097140",
+      "hash": "sha256:5e72d96b71f1d56c82fa8010456d93648e0457ff0daea6023af0b396f77613c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Einigungsamt141.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "158",
+      "dokumentnummer": "NOR40229117",
+      "hash": "sha256:08e516363fed151d5421ae61b13a59977de17e6bbb4ab1150f910a38efecbf6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Einigungsamt141.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "144",
+      "dokumentnummer": "NOR40149311",
+      "hash": "sha256:a0ce8bf4c635353969d9874d4121c3d17cb5eb5495efcfa61ee4855f777f78d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Schlichtungsstelle144.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "145",
+      "dokumentnummer": "NOR12112284",
+      "hash": "sha256:fd81720fd300070742a291085e16e865fbf58e5915c698d3e6a55dad5284cdf0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Schlichtungsstelle144.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "146",
+      "dokumentnummer": "NOR40149312",
+      "hash": "sha256:daad0b827f98b060510f1e34bebb3b259d1e51bc95fbf63c43fe584b6075184e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Schlichtungsstelle144.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "159",
+      "dokumentnummer": "NOR12097144",
+      "hash": "sha256:73f4444e75f7c932f6da7d9abc89305746b8dcb67df21ab66be20ce160711f8c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Schlichtungsstelle144.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "160",
+      "dokumentnummer": "NOR40022245",
+      "hash": "sha256:a4b0c71d4738282440a61194da5d39631e4c54fe9e8bc5f3a923fbce1d21e8a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Strafbestimmungen160.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "161",
+      "dokumentnummer": "NOR12097146",
+      "hash": "sha256:16033169d4c4f3d6f162882fd5ee9b5149664f186198d9ec3a51e9cd02373c04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Strafbestimmungen160.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "162",
+      "dokumentnummer": "NOR12097147",
+      "hash": "sha256:1185f15f2cef6c5e1098255f3ad3958cdc5b3ad6e26678a6fcd7e5ab53571b4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Strafbestimmungen160.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "163",
+      "dokumentnummer": "NOR12097148",
+      "hash": "sha256:bcb8ae7598a7a86ad4b232a8c29196cc481d6a50a7653472ec834dd4384ddedc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Strafbestimmungen160.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "164",
+      "dokumentnummer": "NOR40229118",
+      "hash": "sha256:02e35c017b621680e218cdfa562109055494522f7cd1a5029b5b82372a75d3c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Strafbestimmungen160.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "165",
+      "dokumentnummer": "NOR12097150",
+      "hash": "sha256:60704b601f5ea56de274048fa6f6bc02b8876b2a1db897b8098905f04b238421",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Strafbestimmungen160.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "170",
+      "dokumentnummer": "NOR40222272",
+      "hash": "sha256:d92d33bf84bed2f87832748e7d69905ba96ae16bbc9e38e5a843547d4144f6c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Strafbestimmungen160.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "171",
+      "dokumentnummer": "NOR40003578",
+      "hash": "sha256:d27c275f38e32fb50681edca4fee2f16903a54171a9d17410b2bf79f6cdd7a7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/EuropaGeltung171.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "172",
+      "dokumentnummer": "NOR40123110",
+      "hash": "sha256:f725eef8f404708b11acca67dbf6f1e991b79c303734b75d9e07e8908d3f567d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/EuropaGeltung171.lean"
+      ]
     }
   ],
   "judikatur": [

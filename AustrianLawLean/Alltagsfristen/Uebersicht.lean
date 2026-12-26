@@ -410,10 +410,11 @@ theorem wirkt_uebrige (d : Datum) :
   refine ⟨rfl, rfl, rfl, ?_, rfl, rfl, rfl, rfl, rfl⟩
   simp [EheG.Scheidung.sechsMonateEnde57, EheG.Scheidung.tageSpaeter, dauer, Dauer.zahl]
 
-/-- Kündigungsanfechtung: die Frist ist die Wochenfrist des § 105 ArbVG mit der Dauer der Tabelle. -/
-theorem wirkt_anfechtung (k : AVG.Fristen.Kalender) (v z : Datum) :
+/-- Kündigungsanfechtung: die Frist ist die Wochenfrist des § 105 ArbVG mit der Dauer der Tabelle, wenn sie nicht vor dem 30. April 2020 beginnt (Hemmung nach § 170 Abs 2). -/
+theorem wirkt_anfechtung (k : AVG.Fristen.Kalender) (v z : Datum) (hz : (⟨2020, 4, 30⟩ : Datum).toTag ≤ z.toTag) :
     ArbVG.Kuendigungsverfahren.anfechtungsfrist k .betriebsratBesteht .arbeitnehmer .keineStellungnahme false v z =
-      .bis (Datum.ofTag (AVG.Fristen.fristEndeWochen k z.toTag (dauer .kuendigungsanfechtung).zahl)) := rfl
+      .bis (Datum.ofTag (AVG.Fristen.fristEndeWochen k z.toTag (dauer .kuendigungsanfechtung).zahl)) :=
+  ArbVG.Kuendigungsverfahren.anfechtungsfristAb_nach_hemmung k z 2 hz
 
 /-- Firma, nach der Pandemie (Bilanzstichtag nach dem 30. Oktober 2022): Aufstellen und Einreichen rechnen mit der Dauer der Tabelle, die Versammlung mit ihrer Achtmonatsfrist. -/
 theorem wirkt_firma (s t : Datum) (w : Grundlagen.Wertung.Wertung) (k : Grundlagen.Fristende.Fristkalender)
