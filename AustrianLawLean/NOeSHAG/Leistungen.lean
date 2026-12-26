@@ -73,6 +73,7 @@ Abgefragt am 26. Dezember 2026: `ris.py judikatur "SHG AusführungsG NÖ 2020 §
 * @nicht-modelliert 20001239/p13/abs1: Inhalt des Lebensunterhalts, Aufzählung.
 * @nicht-modelliert 20001239/p13/abs2: Inhalt des Wohnbedarfs, Aufzählung.
 * @nicht-modelliert 20001239/p14/abs1/satz1-2: Verordnungsermächtigung und rückwirkendes Inkrafttreten.
+* @nicht-modelliert 20001239/p14/abs1a: entfallen (LGBl. Nr. 3/2026).
 * @nicht-modelliert 20001239/p14/abs7: Verordnungsermächtigung für persönliche Bedürfnisse.
 * @nicht-modelliert 20001239/p14/abs8: jährliche Neubemessung nach dem Ausgleichszulagenrichtsatz.
 
@@ -101,7 +102,7 @@ def seit17 : Datum := ⟨2020, 1, 1⟩
 
 /-- § 14 Abs 1 Z 1 und 2: Promille für eine volljährige Person. `alleinOderAlleinerziehend` (Z 1) gibt 100 %; sonst lebt sie in
     Haushaltsgemeinschaft, `rang` ist ihr Alter unter den leistungsberechtigten Volljährigen (1: älteste).
-    @key p14/abs1/z1 @key p14/abs1/z2 @key p14/abs3 -/
+    @key p14/abs1/satz3 @key p14/abs1/z2 @key p14/abs3 -/
 def satzErwachsen (alleinOderAlleinerziehend betreuteWohnform : Bool) (rang : Nat) : Nat :=
   if alleinOderAlleinerziehend || betreuteWohnform then 1000 else if rang ≤ 2 then 700 else 450
 
@@ -123,7 +124,7 @@ def satzKind : Nat → Nat
 
 /-- § 14 Abs 1 Z 5 und Abs 4: Zuschlag bei Behinderung, 18 %, für Inhaberinnen und Inhaber eines Behindertenpasses, ab dessen Gültigkeit
     (Ro 2022/10/0027).
-    @key p14/abs1/z5 @key p14/abs4 -/
+    @key p14/abs1/z4 @key p14/abs4 -/
 def zuschlagBehinderung (passGueltigAb : Option Datum) (t : Datum) : Nat :=
   match passGueltigAb with
   | some ab => if Datum.le ab t then 180 else 0

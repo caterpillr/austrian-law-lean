@@ -58,7 +58,7 @@ def monatsZahl (d : Datum) : Nat := 12 * d.jahr + d.monat
 /-- § 28 Abs 1 Z 1: Ruht die Leistung im Monat `m` (Zahl wie `monatsZahl`) bei stationärem Aufenthalt von `eintritt` bis `austritt`, dessen
     Kosten ein Sozialversicherungsträger, der Bund oder ein Sozialhilfeträger trägt? Nicht im Eintritts- und nicht im Austrittsmonat. `none` vor
     2020 oder ohne solchen Kostenträger (dann sagt Z 1 nichts).
-    @key p28/abs1/z1 -/
+    @key p28/abs1/satz1 @key p28/abs1/z1 -/
 def ruhtStationaer (eintritt austritt : Datum) (oeffentlicherKostentraeger : Bool) (m : Nat) : Option Bool :=
   if Datum.lt eintritt seit || !oeffentlicherKostentraeger then none
   else some (decide (monatsZahl eintritt < m) && decide (m < monatsZahl austritt))
