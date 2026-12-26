@@ -78,8 +78,10 @@ stimmt (65 Stunden = 3900 Minuten). (2) Der Pflegebedarf „durchschnittlich“ 
 mindestens sechs Monate“ ist eine Eingabe, die die Begutachtung liefert (Parameter); ebenso
 „außergewöhnlicher Pflegeaufwand“, „unkoordinierbare Betreuungsmaßnahmen“, „Eigen- oder
 Fremdgefährdung“ und die Bewegungsunfähigkeit. (3) Beträge in Cent. Die Beträge für 2026 stehen im
-Wortlaut der Verordnung und in der Anmerkung zu § 5 Abs 1; **für 2027 gibt es sie noch nicht** (Parameter
-`Betraege`).
+Wortlaut der Verordnung und in der Anmerkung zu § 5 Abs 1; die Beträge für 2027 stellt BGBl. II
+Nr. 386/2026, Art. 3 § 1, fest (kundgemacht am 23. Dezember 2026, abgerufen am 26. Dezember 2026,
+https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_386/BGBLA_2026_II_386.html): 213,20; 393,20; 612,70;
+918,70; 1 247,90; 1 742,70 und 2 290,10 Euro (`betraege2027`).
 
 ## Nicht modelliert
 
@@ -174,6 +176,10 @@ structure Betraege where
     Abs 1 BPGG): 206,20; 380,30; 592,60; 888,50; 1 206,90; 1 685,40; 2 214,80 Euro. -/
 def betraege2026 : Betraege :=
   { s1 := 20620, s2 := 38030, s3 := 59260, s4 := 88850, s5 := 120690, s6 := 168540, s7 := 221480 }
+
+/-- Die Beträge für 2027 (Art. 3 § 1 der Verordnung BGBl. II Nr. 386/2026). -/
+def betraege2027 : Betraege :=
+  { s1 := 21320, s2 := 39320, s3 := 61270, s4 := 91870, s5 := 124790, s6 := 174270, s7 := 229010 }
 
 /-- Monatliches Pflegegeld in Cent (§ 5 Abs 1 BPGG), 0 ohne Anspruch. -/
 def betrag (b : Betraege) : Stufe → Nat

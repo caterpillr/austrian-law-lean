@@ -521,6 +521,7 @@ import AustrianLawLean.ASVG.Dienstgeberhaftung
 import AustrianLawLean.ASVG.Kindeseigenschaft
 import AustrianLawLean.ASVG.Kostenerstattung
 import AustrianLawLean.ASVG.Krankengeld
+import AustrianLawLean.ASVG.Pensionsanpassung2027
 import AustrianLawLean.ASVG.Pflichtversicherung
 import AustrianLawLean.ASVG.Rezeptgebuehr
 import AustrianLawLean.ASVG.RezeptgebuehrAufwertung
@@ -695,6 +696,7 @@ import AustrianLawLean.BEinstG.Kuendigung
 import AustrianLawLean.BEinstG.TaxeAllaussagen
 import AustrianLawLean.Bestattung.Diagramm
 import AustrianLawLean.Bestattung.Uebersicht
+import AustrianLawLean.Betraege.Uebersicht
 import AustrianLawLean.BewHG.Anordnung
 import AustrianLawLean.BewHG.Bewaehrungshelfer
 import AustrianLawLean.BezugeG.Anfall
@@ -1722,6 +1724,7 @@ import AustrianLawLean.Fragen.BestattungGrabStrafen
 import AustrianLawLean.Fragen.BestattungLaender
 import AustrianLawLean.Fragen.BestattungRest
 import AustrianLawLean.Fragen.BestattungUebersicht
+import AustrianLawLean.Fragen.BetraegeDesJahres
 import AustrianLawLean.Fragen.Betriebsrat
 import AustrianLawLean.Fragen.Betriebsratsschutz
 import AustrianLawLean.Fragen.Betriebsratswahl
@@ -1960,6 +1963,7 @@ import AustrianLawLean.Fragen.LandarbeitsG
 import AustrianLawLean.Fragen.LandesAbfall
 import AustrianLawLean.Fragen.Landesabgaben1
 import AustrianLawLean.Fragen.Landesabgaben2
+import AustrianLawLean.Fragen.Landesabgabenuebersicht
 import AustrianLawLean.Fragen.LandesOeffnungszeiten
 import AustrianLawLean.Fragen.LandesParteienfoerderung
 import AustrianLawLean.Fragen.LandesParteienfoerderungAusbau
@@ -3143,6 +3147,7 @@ import AustrianLawLean.LandesAbg.NaturabgabenAllaussagen
 import AustrianLawLean.LandesAbg.NaturabgabenIndex
 import AustrianLawLean.LandesAbg.Sonderabgaben
 import AustrianLawLean.LandesAbg.SonderabgabenAllaussagen
+import AustrianLawLean.LandesAbg.Uebersicht
 import AustrianLawLean.LandesAbg.Umlagen
 import AustrianLawLean.LandesAbg.UmlagenAllaussagen
 import AustrianLawLean.LandesAbg.Verwaltungsabgaben
@@ -4425,6 +4430,7 @@ import AustrianLawLean.TNG.Werbung
 import AustrianLawLean.TNG.Zahlung
 import AustrianLawLean.TNRSG.Jugendliche
 import AustrianLawLean.TNRSG.Rauchverbot
+import AustrianLawLean.TourismusAbg.Ferienwohnungen
 import AustrianLawLean.TourismusAbg.Naechtigungsabgabe
 import AustrianLawLean.TourismusAbg.NaechtigungsabgabeAllaussagen
 import AustrianLawLean.TourismusAbg.Tourismusbeitrag
@@ -5100,6 +5106,7 @@ import AustrianLawLean.WrBO.Querschnitt
 import AustrianLawLean.WrBuG.Ausschank
 import AustrianLawLean.WrBuG.Betrieb
 import AustrianLawLean.WrBuG.Standort
+import AustrianLawLean.WrFFG.Besuchspflicht
 import AustrianLawLean.WrFischG.Aufsicht
 import AustrianLawLean.WrFischG.Fischkarte
 import AustrianLawLean.WrFischG.Pacht

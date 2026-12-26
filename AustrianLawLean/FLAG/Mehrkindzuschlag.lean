@@ -102,10 +102,13 @@ def einkommenSummeCent (eigenes : Int) (partner : Option (Int × Bool)) : Nat :=
     | some (e, mehrAlsSechsMonate) => if mehrAlsSechsMonate then e.toNat else 0
     | none => 0
 
+/-- § 9a Abs 1 Satz 2: die Einkommensgrenze in Cent. -/
+def einkommensgrenzeCent : Nat := 5500000
+
 /-- § 9a Abs 1 Satz 2: Die Grenze von 55 000 € („nicht übersteigt“).
 
     @key 10008220/p9a/abs1/satz2 -/
-def einkommenErlaubt (summeCent : Nat) : Bool := decide (summeCent ≤ 5500000)
+def einkommenErlaubt (summeCent : Nat) : Bool := decide (summeCent ≤ einkommensgrenzeCent)
 
 /-- § 9 Satz 3: Der Monatsbetrag je berechtigtem Kind für einen Monat (Stichtag) von 2026 oder 2027.
 
