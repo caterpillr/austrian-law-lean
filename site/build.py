@@ -1850,6 +1850,7 @@ FRAGEN_GRUPPE = {
     "FamilienbeihilfeVerlaengerung": 1,  # AustrianLawLean/Fragen/FamilienbeihilfeVerlaengerung.lean
     "Familienzeitbonus": 1,  # AustrianLawLean/Fragen/Familienzeitbonus.lean
     "Kinderwunsch": 1,  # AustrianLawLean/Fragen/Kinderwunsch.lean
+    "FMedGVerfahren": 1,  # AustrianLawLean/Fragen/FMedGVerfahren.lean
     "KaerntnerJugendschutz": 2,  # AustrianLawLean/Fragen/KaerntnerJugendschutz.lean
     "LandesVeranstaltungen": 6,  # AustrianLawLean/Fragen/LandesVeranstaltungen.lean
     "LandesVeranstaltungenRest": 6,  # AustrianLawLean/Fragen/LandesVeranstaltungenRest.lean
