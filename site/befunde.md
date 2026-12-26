@@ -292,6 +292,10 @@ im Modell, keine Rechtsauskunft.
 - **Die Grunderwerbsteuer bleibt auch beim Großbetrieb beim Finanzamt Österreich.** Das gilt ebenso für die Gebühren und die Versicherungssteuer. Ab 2026 ist man erst ab mehr als 12,5 Millionen Euro Umsatz Großbetrieb, davor ab mehr als 10 Millionen.
 - **Die Vollmachtsregel verweist 2026 ins Leere.** Sie verlangt die Mängelbehebung nach einem Absatz, den die verwiesene Bestimmung erst ab 1. Jänner 2027 hat. Ab dann passt der Verweis.
 - **Die Übergangsregel zur neuen Umsatzgrenze liest sich verkehrt.** Zum Finanzamt Österreich wechseln dem Wortlaut nach gerade jene, die die neue Grenze erfüllen. Gemeint sind wohl die anderen.
+- **Ein Säumniszuschlag setzt mehr voraus als eine verspätete Zahlung.** Solange die Einhebung ausgesetzt, die Einbringung gehemmt oder ausgesetzt ist oder ein Zahlungsaufschub läuft, fällt insoweit keiner an. Für Bundesabgaben, die vom 15. März 2020 bis 30. Juni 2021 fällig waren, gab es keinen.
+- **Gegen den abgeleiteten Bescheid hilft keine Rüge gegen den Grundlagenbescheid.** Was etwa im Feststellungsbescheid entschieden ist, kann gegen den Einkommensteuerbescheid nicht mehr bekämpft werden.
+- **Eine Schuld mit nicht vertraglichem Pfandrecht wird zuletzt getilgt.** Ohne Widmung und ohne Mahnung gehen Zahlungen zuerst auf alle anderen Schulden, auch auf jüngere.
+- **Die Mahngebühr für Landes- und Gemeindeabgaben liegt immer zwischen 3 und 30 Euro.** Sie beträgt ein halbes Prozent des eingemahnten Betrags.
 
 - **Ein Steuerbescheid ohne Rechtsmittelbelehrung bleibt ein Bescheid, aber die Frist läuft nicht.** Fehlt die Belehrung oder die Frist darin, läuft die Beschwerdefrist nicht. Nennt der Bescheid eine längere Frist als das Gesetz, zählt die längere.
 - **Wegen eines Mangels wird eine Eingabe nicht zurückgewiesen.** Die Behörde muss die Behebung auftragen und auf die Folge hinweisen. Erst nach Ablauf der Frist gilt die Eingabe als zurückgenommen.
