@@ -22,7 +22,7 @@ theorem frage_urg_warnung :
     bleibt .warnung .nein .nein (weitererSchuetzt .keineWarnung) .nein = .nein := by
   decide
 
-/-- **Frage:** Ich wollte für unsere GmbH ein Reorganisationsverfahren beantragen. Die Gesellschafter mussten zustimmen und haben abgelehnt. Hafte ich trotzdem? **Antwort:** Nein. Es haften die Gesellschafter, die dagegen gestimmt haben (§ 25 URG).
+/-- **Frage:** Ich wollte für unsere GmbH ein Reorganisationsverfahren beantragen. Die Gesellschafter mussten zustimmen und haben abgelehnt. Hafte ich trotzdem? **Antwort:** Nein. Wird die GmbH später insolvent, haften die Gesellschafter, die dagegen gestimmt haben (§ 25 URG).
     Wer sich enthalten hat, haftet nicht. Fehlte auch der Jahresabschluss, ist nicht sicher, dass Sie befreit sind. -/
 theorem frage_urg_abgelehnt :
     let b := befreit .warnung ⟨true, some false, false⟩

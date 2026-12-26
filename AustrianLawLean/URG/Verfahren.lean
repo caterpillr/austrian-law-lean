@@ -20,7 +20,7 @@ Fassung: RIS, Unternehmensreorganisationsgesetz (Gesetzesnummer `10003479`), gel
 
 Abfrage am 26. Dezember 2026 nach Norm zu §§ 1 bis 31 URG (Justiz, VwGH, VfGH): 4 Rechtssätze der Justiz, keiner zu §§ 2 bis 17. Im Volltext gelesen: 6 Ob 269/05k.
 
-* **OGH 6 Ob 269/05k:** Das Verfahren ist freiwillig: »Der Unternehmer kann die Einleitung des gerichtlichen Reorganisationsverfahrens beantragen, er muss dies aber nicht tun.« Wer es unterlässt, kann aber haften (`URG.Haftung`).
+* **OGH 6 Ob 269/05k** (ECLI:AT:OGH0002:2005:0060OB00269.05K.1201.000), 1. Dezember 2005: Das Verfahren ist freiwillig: »Der Unternehmer kann die Einleitung des gerichtlichen Reorganisationsverfahrens beantragen, er muss dies aber nicht tun.« Wer es unterlässt, kann aber haften (`URG.Haftung`).
 
 **Materialien** (734 BlgNR XX. GP, Erläuterungen zu §§ 1 bis 17; Bericht des Justizausschusses, 813 BlgNR XX. GP): Gläubiger können den Antrag nicht stellen. Das Gericht prüft nicht von sich aus, ob die Firma insolvent ist; es weist nur ab, wenn das offenkundig ist. Das Verfahren wirkt ab der Zustellung des Beschlusses an den Unternehmer. Für den Reorganisationsbedarf genügt die Vermutung nach den Kennzahlen. Enthebung beantragen können der Unternehmer und der Prüfer selbst, nicht die in den Plan einbezogenen Personen. Eine längere Dauer als zwei Jahre ist nur in besonders berücksichtigungswürdigen Fällen zulässig. Der Unternehmer bleibt während des Verfahrens voll handlungsfähig.
 

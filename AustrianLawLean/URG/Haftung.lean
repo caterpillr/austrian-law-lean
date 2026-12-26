@@ -19,9 +19,9 @@ Warnt der Abschlussprüfer vor schlechten Kennzahlen, soll die Geschäftsführun
 ## Rechtsprechung
 
 Abfrage am 26. Dezember 2026 nach Norm zu §§ 1 bis 31 URG (Justiz, VwGH, VfGH):
-* **OGH RS0120441** (6 Ob 269/05k): Der Beweis nach § 27 gelingt »sowohl durch den Nachweis, dass die Insolvenz auch bei rechtzeitiger Antragstellung nicht vermieden hätte werden können als auch durch den Nachweis, dass betriebswirtschaftlich sinnvolle außergerichtliche Reorganisationsmaßnahmen - wenn auch letztlich erfolglos - vorgenommen wurden«. In diesem Fall fehlten Jahresabschluss und Prüfauftrag (§ 22 Abs 1 Z 2); der Beweis stand trotzdem offen.
-* **OGH RS0120442** (6 Ob 269/05k): Auf Verschulden kommt es nicht an, siehe `URG.Reorganisation`.
-* **OLG Wien RW0000581** (3 R 49/03b) betrifft nur, welches Gericht bei einem Geschäftsführer im Ausland zuständig ist.
+* **OGH RS0120441** (ECLI:AT:OGH0002:2005:RS0120441, 6 Ob 269/05k): Der Beweis nach § 27 gelingt »sowohl durch den Nachweis, dass die Insolvenz auch bei rechtzeitiger Antragstellung nicht vermieden hätte werden können als auch durch den Nachweis, dass betriebswirtschaftlich sinnvolle außergerichtliche Reorganisationsmaßnahmen - wenn auch letztlich erfolglos - vorgenommen wurden«. In diesem Fall fehlten Jahresabschluss und Prüfauftrag (§ 22 Abs 1 Z 2); der Beweis stand trotzdem offen.
+* **OGH RS0120442** (ECLI:AT:OGH0002:2005:RS0120442, 6 Ob 269/05k): Auf Verschulden kommt es nicht an, siehe `URG.Reorganisation`.
+* **OLG Wien RW0000581** (ECLI:AT:OLG0009:2003:RW0000581, 3 R 49/03b) betrifft nur, welches Gericht bei einem Geschäftsführer im Ausland zuständig ist.
 
 **Materialien** (734 BlgNR XX. GP, Erläuterungen zu §§ 22 und 25 bis 28; Bericht des Justizausschusses, 813 BlgNR XX. GP): Haften zwei Geschäftsführer zusammen für zwei Millionen Schilling, dann haften auch die ablehnenden Mitglieder des Aufsichtsrats zusammen nur für zwei Millionen, ‚unabhängig davon, wie viele diese sind‘. Das Gutachten darf auch der Prüfer des Jahresabschlusses schreiben. § 26 Abs 3 hilft nur, wenn wirklich ein Prüfer beauftragt wurde.
 
@@ -55,11 +55,12 @@ Abfrage am 26. Dezember 2026 nach Norm zu §§ 1 bis 31 URG (Justiz, VwGH, VfGH)
 * **§ 26 Abs 1 und 3** setzen den Bericht des Prüfers voraus. Sie helfen nur gegen Z 1, nicht gegen den fehlenden Abschluss (Z 2).
 * **§ 26 Abs 2:** Geht das Gutachten auf einen der fünf Punkte nicht ein, sagt das Gesetz keine Folge: `offen`.
 * **§ 26 Abs 3:** Warnt der Prüfer nicht, obwohl die Kennzahlen wieder schlecht sind, hilft der Wortlaut. Die Materialien gehen davon aus, dass sie besser wurden: `offen`. Läuft die Prüfung noch, ebenso.
+* **§ 27, Beweislast:** Beweisen muss, wer haften soll („wenn bewiesen wird“). Gelingt der Beweis nicht, ist das in `Beweis` ein `nein`, und die Haftung bleibt. `offen` heißt nur, dass noch nicht entschieden ist, ob er gelingt.
 * **§ 28 Abs 2** nennt nur die juristische Person. Für die Personengesellschaft des § 22 Abs 2 ist es `offen`, ebenso die Aufrechnung mit Forderungen, die erst gegen die Insolvenzmasse entstanden sind.
 
 ## Zeitlicher Bereich
 
-Fassung ab 1. August 2010 (§§ 22, 28; davor war vom Konkurs und Ausgleich die Rede, `NOR40070519`, `NOR12039454`). Die 100 000 Euro stehen seit 1. Jänner 2002 in § 22 (`NOR40022160`) und seit 1. Jänner 2004 in § 25; davor eine Million Schilling (`NOR12039448`, `NOR12039451`). `inZweiJahren` gibt für Anträge vor dem 1. August 2010 kein Ergebnis, die übrigen Funktionen haben kein Datum.
+Fassung ab 1. August 2010 (§§ 22, 28; davor war vom Konkurs und Ausgleich die Rede, `NOR40070519`, `NOR12039454`). Die 100 000 Euro stehen seit 1. Jänner 2002 in § 22 (`NOR40022160`) und seit 1. Jänner 2004 in § 25; davor eine Million Schilling (`NOR12039448`, `NOR12039451`). `inZweiJahren` gibt für Anträge vor dem 1. August 2010 kein Ergebnis, die übrigen Funktionen haben kein Datum. Auf ältere Fälle sind sie nicht anzuwenden, vor allem nicht `zusammen` mit seinen 100 000 Euro.
 
 ## Nicht modelliert
 
@@ -229,7 +230,7 @@ def weitererSchuetzt : Weiterer → Wertung
 
 /-! ## Gegenbeweis (§ 27) -/
 
-/-- Was bewiesen ist. -/
+/-- Was bewiesen ist. Beweisen muss es, wer haften soll: Gelingt es nicht, ist es `nein`. -/
 structure Beweis where
   /-- Die Insolvenz wäre auch gekommen, wenn das Verfahren rechtzeitig beantragt worden wäre. -/
   auchMitVerfahren : Wertung
@@ -254,7 +255,7 @@ def entlastet (s : Sicht) (b : Beweis) : Wertung :=
   | .materialien => b.aussergewoehnlich
   | .rechtsprechung => b.aussergewoehnlich.oder (b.auchMitVerfahren.oder b.rettungsversuch)
 
-/-- **§§ 25 bis 27:** Bleibt die Haftung eines Mitglieds der Geschäftsführung bestehen, wenn ein Grund nach § 22 Abs 1 vorliegt? Gutachten und weiterer Abschluss zählen nur gegen Z 1.
+/-- **§§ 25 bis 27:** Bleibt die Haftung eines Mitglieds der Geschäftsführung bestehen, wenn ein Grund nach § 22 Abs 1 vorliegt? Gutachten und weiterer Abschluss zählen nur gegen Z 1. Vertreten mehrere die Gesellschaft gemeinsam, muss dieses Mitglied das Verfahren außerdem abgelehnt haben (§ 22 Abs 3, `URG.Reorganisation.haftetPerson`).
     * @key p26/abs1
     * @key p27/t1 -/
 def bleibt (g : Grund) (befreiung gutachten weiterer gegenbeweis : Wertung) : Wertung :=

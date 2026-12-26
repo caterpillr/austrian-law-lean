@@ -46,7 +46,7 @@ Abgefragt: `ris.py judikatur "URG §22"`, Gericht `Justiz`.
   der Rechtswidrigkeit seines Verhaltens noch von einem Verschulden ab, sie ist eine reine
   Erfolgshaftung. Dem Organ steht aber der Beweis der fehlenden Kausalität offen.« Das Modell hat
   deshalb kein Verschuldensfeld und den Parameter `kausalitaetGegenbeweis`; wann der Beweis gelingt, steht in `URG.Haftung.entlastet`.
-* **OGH RS0113731** (6 Ob 162/00t): § 1 URG »hat nach der Erläuterung der Regierungsvorlage keinen Schutzgesetzcharakter«. Aus § 1 allein können Gläubiger also keinen Schadenersatz ableiten.
+* **OGH RS0113731** (ECLI:AT:OGH0002:2000:RS0113731, 6 Ob 162/00t): § 1 URG »hat nach der Erläuterung der Regierungsvorlage keinen Schutzgesetzcharakter«. Aus § 1 allein können Gläubiger also keinen Schadenersatz ableiten.
 
 ## Befunde
 
