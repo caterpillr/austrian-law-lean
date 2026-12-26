@@ -19,15 +19,15 @@ Alle Antworten stimmen mit dem Modell überein, bei Jahrgang 1976 mit der Einsch
    `.vorzeitig` und Geburt bis 1954 `offen` mit eigener Begründung, Eintrag unter `## Lesarten`, Grenzsatz 31.12.1954/1.1.1955.
 2. **Klasse 3: `frage_jahrgang_1976` verneint zu glatt.** § 72 Abs 2 bildet den Ausgangsbetrag der Kontoerstgutschrift aus dem
    Ruhebezug „nach Abschnitt II“ zum 31. Dezember 2013, also auch mit § 8 (und § 64 Abs 1). Die Pensionshöhe hängt damit
-   mittelbar von § 8 ab. Die Antwort nennt § 72, sagt aber „Nein“. Vorschlag: „Nicht unmittelbar; § 8 wirkt über § 72 Abs 2
-   in die Kontoerstgutschrift.“
-3. **Klasse 1 (klein): Kopf „zuletzt geändert durch BGBl. I Nr. 25/2025“.** Nach § 62 Abs 44 wurde § 37 Abs 13 durch BGBl. I
+   mittelbar von § 8 ab. Die Antwort nennt § 72, sagt aber „Nein“. Vorschlag: ‚Nicht unmittelbar; § 8 wirkt über § 72 Abs 2
+   in die Kontoerstgutschrift.‘
+3. **Klasse 1 (klein): Kopf ‚zuletzt geändert durch BGBl. I Nr. 25/2025‘.** Nach § 62 Abs 44 wurde § 37 Abs 13 durch BGBl. I
    Nr. 62/2026 neu gefasst (`NOR40279738`).
 4. **Klasse 4: § 10 fehlt unter `## Nicht modelliert`.** § 10 Abs 2 senkt den Ruhegenuss nach einer Verurteilung zu mehr als
    einem Jahr auf 75 %, § 10 Abs 1 wahrt einen günstigeren früheren Ruhegenuss. Beides ändert das Ergebnis von `ruhegenuss`.
-5. **Klasse 4: Docstring `VersetzungsArt.allgemein`.** „also § 2 Abs 1 Z 1, 2 oder 3“ lässt die Versetzungen von Dienstes
+5. **Klasse 4: Docstring `VersetzungsArt.allgemein`.** ‚also § 2 Abs 1 Z 1, 2 oder 3‘ lässt die Versetzungen von Dienstes
    wegen nach § 2 Abs 2 Z 1 bis 5 weg, die auch unter § 5 Abs 2 fallen.
-6. **Klasse 4: Befund „Mehr Zeit vor 2004 verringert das Ausmaß nie“.** `mehr_altzeit_nie_weniger` gilt für `prozent` bei
+6. **Klasse 4: Befund ‚Mehr Zeit vor 2004 verringert das Ausmaß nie‘.** `mehr_altzeit_nie_weniger` gilt für `prozent` bei
    gleicher Zahl von Jahren und Monaten; diese Bedingung fehlt im Befundtext.
 7. **Klasse 4: Verweisfehler in § 66 Abs 1 unbemerkt zitiert.** „Abschnitt XIII gilt nur für …“ steht in Abschnitt XII;
    Abschnitt XIII ist heute § 72 (Jahrgänge ab 1976). Stand schon so in `NOR40103817` (Fassung 1. Juni 2013). Das Modell liest
