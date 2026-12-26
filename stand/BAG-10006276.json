@@ -29,6 +29,19 @@
       "dateien": [
         "AustrianLawLean/BAG/Aufloesung.lean"
       ]
+    },
+    {
+      "kurz": "BAG",
+      "gesetzesnummer": "10006276",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40221623",
+      "hash": "sha256:6f4453c323caa4f5a7d18a54a25e329a99c2cdfb04898bafd490a15c24294643",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BAG/Lehrvertrag.lean"
+      ]
     }
   ]
 }
