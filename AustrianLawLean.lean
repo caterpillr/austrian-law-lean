@@ -2007,6 +2007,7 @@ import AustrianLawLean.Fragen.Gesellschafterdarlehen
 import AustrianLawLean.Fragen.Gesundheitsberufe
 import AustrianLawLean.Fragen.GesundheitsberufePflichten
 import AustrianLawLean.Fragen.Gewaehrleistung
+import AustrianLawLean.Fragen.GewaesserUndWasserrecht
 import AustrianLawLean.Fragen.Gewaltschutz
 import AustrianLawLean.Fragen.Gewerbe
 import AustrianLawLean.Fragen.GlaubeUndBildung
@@ -5558,10 +5559,18 @@ import AustrianLawLean.WrFischG.Nachbarn
 import AustrianLawLean.WrFischG.Pacht
 import AustrianLawLean.WrFwG.Betrieb
 import AustrianLawLean.WrFwG.Mitglieder
+import AustrianLawLean.WRG.Abaenderung21a
 import AustrianLawLean.WRG.Anlagen
 import AustrianLawLean.WRG.Benutzung
 import AustrianLawLean.WRG.Bewilligung
+import AustrianLawLean.WRG.DiagrammBewilligung
+import AustrianLawLean.WRG.Erloeschen28
+import AustrianLawLean.WRG.Gewaesser1
+import AustrianLawLean.WRG.Haftung26
+import AustrianLawLean.WRG.NutzungWiderstreit13
 import AustrianLawLean.WRG.Strafen
+import AustrianLawLean.WRG.TechnikVorhaben12a
+import AustrianLawLean.WRG.Wassergut4
 import AustrianLawLean.WrGarG.AbgabeVerfahren
 import AustrianLawLean.WrGarG.Aenderung
 import AustrianLawLean.WrGarG.Ausstattung
