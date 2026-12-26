@@ -171,9 +171,9 @@ geprüft und ist nicht modelliert.
 
 ## Nicht modelliert
 
-* Die Erteilung der Bewilligung (§ 82 Abs 5, § 83), Auflagen und Widerruf, die Untersagung durch Organe der
-  Straßenaufsicht (§ 82 Abs 6), die Mitteilung an die Sicherheitsbehörden (§ 83 Abs 3) und die Behördenzuständigkeit.
-* Die übrigen Ausnahmen des § 82 Abs 3 und 4 (nur als `ausnahmeAbs3` Eingabe), § 82 Abs 2 und 7, § 85.
+* Siehe `StVO.WerbungUndVerkauf`: die Erteilung der Bewilligung (§ 82 Abs 5, § 83), der Widerruf und die Untersagung durch Organe der
+  Straßenaufsicht (§ 82 Abs 6). In keinem Modul: der Inhalt von Auflagen und die Mitteilung an die Sicherheitsbehörden (§ 83 Abs 3). Zuständige Behörde: `StVO.Zustaendigkeit`.
+* Die übrigen Ausnahmen des § 82 Abs 3 und 4 (nur als `ausnahmeAbs3` Eingabe), § 82 Abs 2 und 7, § 85: siehe `StVO.WerbungUndVerkauf`.
 * Was ein „aktueller Anlass“ ist (Eingabe `aktuellerAnlass`), wie lange das Ereignis zurückliegen darf, und ob
   Plakate, Schilder, Transparente oder Mahnwachen unter die Ausnahme fallen (keine Entscheidung gefunden).
   VwGH 15. 2. 1991, 88/18/0321 (Rechtssatz `JWR_1988180321_19910215X01`) betrifft nur die Formulierung eines

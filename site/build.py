@@ -1999,6 +1999,7 @@ FRAGEN_GRUPPE = {
     "Verkehrsregeln": 6,  # AustrianLawLean/Fragen/Verkehrsregeln.lean
     "Verkehrszeichen": 6,  # AustrianLawLean/Fragen/Verkehrszeichen.lean
     "RadUndFuss": 6,  # AustrianLawLean/Fragen/RadUndFuss.lean
+    "StrasseUndStrafe": 6,  # AustrianLawLean/Fragen/StrasseUndStrafe.lean
     "Unfall": 6, "Fahrregeln": 6, "Parken": 6, "HaltenParkenAllgemein": 6, "Lenkberechtigung": 6, "Vormerkungen": 6, "FuehrerscheinKlassen": 6, "Fahrpruefung": 6, "Geschwindigkeit": 6, "Gleichheit": 7,
     "Pflichten": 4, "FischereiLaender": 4, "FischereiVertiefung": 4, "FischereiReviere": 4, "Baumschutz": 3, "Wohnbaufoerderung": 3, "WohnbaufoerderungLaender": 3, "Grundverkehr4": 3, "GrundverkehrAuslaender": 3, "GrundverkehrVerfahren": 3, "Wetten": 6, "Bausparen": 4, "JagdLaender": 4, "Bestattung": 1, "BestattungLaender": 1, "BestattungRest": 1, "VerwaltungspraxisWohnung": 5, "VerwaltungspraxisWertpapiere": 5, "VerwaltungspraxisWegzug": 5,
     "WettenBewilligung": 6,  # AustrianLawLean/Fragen/WettenBewilligung.lean
@@ -3019,6 +3020,8 @@ def verweis_tabelle(name: str) -> str:
         lean = f'<a href="{html.escape(url)}">{"Lean" if url.startswith("docs/") else "Abschnitt"}</a>'
         gesetz = f' · <a href="{html.escape(ris.group(1))}">RIS</a>' if ris else ""
         zeilen.append(f"<tr><td>{html.escape(label)}</td><td>{lean}{gesetz}</td></tr>")
+    if not zeilen:  # Bild ohne Links (Stufenbau): nur die Übergänge
+        return uebergaenge_liste(name)
     kopf = "<tr><th>Knoten</th><th>Links</th></tr>"
     return (f'<details class="verweise"><summary>Alle Knoten als Liste ({len(zeilen)} Links)</summary>'
             f'<table>{kopf}{"".join(zeilen)}</table></details>{uebergaenge_liste(name)}')

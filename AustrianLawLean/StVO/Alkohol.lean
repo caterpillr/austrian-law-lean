@@ -87,7 +87,7 @@ wird entweder der Blut- oder der Atemluftwert; das Modell nimmt **eine** Messung
 ## Nicht modelliert
 
 * Beeinträchtigung durch **Suchtgift** und die Untersuchungspflichten nach § 5 Abs 2 bis 12 StVO,
-  wann eine Untersuchung geduldet werden muss (§ 5 StVO; siehe `StVO.AlkoholKontrolle`), der Versuch (§ 99 Abs 5 StVO).
+  wann eine Untersuchung geduldet werden muss (§ 5 StVO; siehe `StVO.AlkoholKontrolle`), der Versuch (§ 99 Abs 5 StVO; siehe `StVO.Strafkatalog`).
 * Ob jemand **unter 0,8 ‰ beeinträchtigt** ist (§ 5 Abs 1 Satz 1 StVO), ist Wertung und ein
   Parameter (`sonstBeeintraechtigt`).
 * Verhältnis zwischen Atemluft- und Blutwert, wenn beide gemessen wurden.

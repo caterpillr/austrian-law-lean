@@ -62,9 +62,9 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §50“, „§52“, 
 * Zeichen, deren Folgen an anderer Stelle stehen: Kurzparkzone (`Kurzparkzone`), Hupverbot (`Verkehrsverordnung`), Vorrangstraße (`Vorrang`), Ende von Tempolimit und Überholverbot (`Verkehrseinrichtungen`), Tunnel (`BesondereAnlagen`), Einbahnstraße (`Fahrordnung`), Ortstafel (`Geschwindigkeit`),
   Fußgängerzone, Wohnstraße, Begegnungszone, Fahrradstraße und Schulstraße (§§ 67, 76a bis 76d).
 * Gehweg und Reitweg (§ 52 lit b Z 17 und 17b): Das Zeichen zeigt nur den Weg an. Wer ihn benützen muss, regeln § 76 Abs 1 (Fußgänger) und § 79 Abs 2 (Reiter).
-* Abschleppzone (§ 54 Abs 5 lit j): Ob ein Fahrzeug dort entfernt werden darf, regelt § 89a Abs 2 lit b.
+* Abschleppzone (§ 54 Abs 5 lit j): Ob ein Fahrzeug dort entfernt werden darf, regelt § 89a Abs 2 lit b; siehe `Abschleppen`.
 * „Spital“ (§ 53 Abs 1 Z 2): Dort ist jeder Lärm zu vermeiden. Eine weitere Voraussetzung nennt das Gesetz nicht; was vermeidbar ist, bleibt eine Wertung. Hupen vor Krankenhäusern: `Fahrmanoever.zuLangGehupt`.
-* Automatische Zufahrtskontrolle (§ 54 Abs 5 lit o): Die Tafel zeigt nur an, dass überwacht wird; gerechnet ist, ab wann es sie gibt.
+* Automatische Zufahrtskontrolle (§ 54 Abs 5 lit o): Die Tafel zeigt nur an, dass überwacht wird; gerechnet ist, ab wann es sie gibt. Was sie überwachen darf: `Kameraueberwachung`.
 * Ob hinter dem Zeichen eine Verordnung steht (`Verkehrsverordnung.regelungGilt`).
 
 Keine Rechtsauskunft. Siehe README.

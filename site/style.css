@@ -150,7 +150,7 @@ h2 { margin: 2.8rem 0 .7rem; font-size: 1.5rem; font-weight: 650; }
 h3 { margin: 2rem 0 .4rem; font-size: 1.15rem; font-weight: 650; }
 li { margin: .25rem 0; }
 img { max-width: 100%; height: auto; display: block; }
-main img[src$=".svg"] { margin: 1rem auto; background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: .6rem; }
+main img[src$=".svg"] { margin: 1rem auto; background: var(--dot-flaeche); border: 1px solid var(--rule); border-radius: 4px; padding: .6rem; }
 /* Eingebettete Diagramme (site/build.py `svg_inline`): Die Füllfarben der Graphviz-Knoten sind helle Töne mit schwarzer Schrift. Im Dunkelmodus kehrt der Filter
    Hell und Dunkel des ganzen Bildes um (`invert`) und dreht die Farbtöne zurück (`hue-rotate`): Die Flächen werden dunkel, die Schrift hell, Grün bleibt grün und Rot rot.
    Die Farben der Legende (`.farbe`) sind dieselben Töne wie `Knotenart.farbe` in `AustrianLawLean/Grundlagen/Diagramm.lean`. */
