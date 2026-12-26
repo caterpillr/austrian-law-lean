@@ -44,16 +44,18 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §58“ bis „StVO �
 
 ## Befunde
 
-* **1 m Überstand** (`ladung_beispiele`): Bis genau 1 m braucht die Ladung hinten keine Kennzeichnung, darüber schon; bei Dunkelheit braucht sie dann eine weiße Tafel mit rotem Rand.
+* **1 m Überstand** (`stvo_ladung`): Bis genau 1 m braucht die Ladung hinten keine Kennzeichnung, darüber schon; bei Dunkelheit braucht sie dann eine weiße Tafel mit rotem Rand.
 * **Heu am Traktor** (`ueberdecken_beispiele`): Heu, Stroh und Dünger müssen nur abgedeckt sein, wenn das Fahrzeug schneller als 50 km/h fahren darf.
 * **Rad schieben ohne Licht** (`beleuchtung_beispiele`): Das ist erlaubt; der Lenker muss es erst beleuchten, wenn er damit fährt.
 * **Zwei Jahre Wartezeit** (`aufheben_beispiele`): Ein Lenkverbot wegen gefährlichen Verhaltens, das unbefristet oder für mehr als zwei Jahre gilt, darf erst nach zwei Jahren aufgehoben werden. Bei einem Verbot wegen Krankheit gilt diese Wartezeit nicht.
-* **Bewilligung für andere mit** (`bewilligung_beispiele`): Wer eine Ladebewilligung bekommt, öffnet die Stelle auch für alle anderen im Wesentlichen gleichartigen Ladetätigkeiten.
-* **Die Polizei darf Laden am Gehsteig nicht bewilligen** (`bewilligung_beispiele`), auch nicht im dringenden Einzelfall.
+* **Bewilligung für andere mit** (`stvo_ladebewilligung`): Wer eine Ladebewilligung bekommt, öffnet die Stelle auch für alle anderen im Wesentlichen gleichartigen Ladetätigkeiten.
+* **Die Polizei darf Laden am Gehsteig nicht bewilligen** (`stvo_ladebewilligung`), auch nicht im dringenden Einzelfall.
 
 ## Auslegung
 
 * **Lenkverbot vor zwei Jahren einschränken:** Das Gesetz sperrt nur das Aufheben. Ob die Behörde das Verbot vorher wenigstens einschränken darf, bleibt `offen`.
+* **„Mängel“ beim Verbot wegen Verhaltens:** § 59 Abs 2 Satz 2 spricht nur von Mängeln. Das Modell wendet ihn auch auf das Verbot wegen gefährlichen Verhaltens (lit b) an, weil Satz 3 dessen Aufhebung „überdies“ von der Wartezeit abhängig macht.
+* **Licht abseits der Fahrbahn:** § 60 Abs 3 regelt nur Fahrzeuge auf der Fahrbahn. Am Radweg oder Bankett ist das Ergebnis bei schlechter Sicht `offen`; für E-Scooter verlangt § 68a Abs 5 Z 7 Licht auch dort.
 * **Zwei Jahre wirksam:** Das Modell zählt sie ab dem Tag, an dem das Verbot wirksam wird; am gleichen Tag zwei Jahre später sind sie erfüllt.
 * **Mangel, den man sofort beheben kann:** Aus § 58 Abs 2 liest das Modell, dass man dann nicht weiterfahren darf, bevor er behoben ist.
 * **Selbstfahrender Rollstuhl:** Ob er bei Dunkelheit Licht braucht, bleibt `offen`; der OGH hat nur über Greifreifenrollstühle entschieden.
@@ -77,7 +79,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §58“ bis „StVO �
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 58 bis 62 StVO | `fahrtuechtig_beispiele`, `mangel_beispiele`, `aufheben_beispiele`, `beleuchtung_beispiele`, `ladung_beispiele`, `ueberdecken_beispiele`, `ladetaetigkeit_beispiele`, `bewilligung_beispiele`
+-- Modultabelle: §§ 58 bis 62 StVO | `fahrtuechtig_beispiele`, `stvo_mangel_unterwegs`, `aufheben_beispiele`, `beleuchtung_beispiele`, `stvo_ladung`, `ueberdecken_beispiele`, `ladetaetigkeit_beispiele`, `stvo_ladebewilligung`
 
 namespace AustrianLawLean.StVO.FahrzeugUndLadung
 
@@ -156,7 +158,7 @@ inductive Empfaenger where
 def meldenAn (kraftfahrzeug selbst : Bool) : Empfaenger := if selbst then .niemand else if kraftfahrzeug then .zulassungsbesitzer else .besitzerOderVerfuegungsberechtigter
 
 /-- Befund: Mit einem Mangel, der sich nicht sofort beheben lässt, darf man vorsichtig bis zur nächsten Werkstatt fahren, aber nicht weiter. Wer ein fremdes Auto lenkt, muss den Mangel melden. -/
-theorem mangel_beispiele :
+theorem stvo_mangel_unterwegs :
     weiterfahrt false true ja false = ja ∧ weiterfahrt true true ja false = nein ∧ weiterfahrt false false ja false = nein ∧ weiterfahrt false true nein false = nein ∧ weiterfahrt false true ja true = nein ∧
     polizeiDarfVerbieten ja nein = ja ∧ polizeiDarfVerbieten ja ja = nein ∧ polizeiDarfVerbieten nein nein = nein ∧
     meldenAn true false = .zulassungsbesitzer ∧ meldenAn false false = .besitzerOderVerfuegungsberechtigter ∧ meldenAn true true = .niemand := by
@@ -187,11 +189,25 @@ structure Lenkverbot where
 def Lenkverbot.wartezeit (v : Lenkverbot) : Bool :=
   v.grund == .verhalten && (match v.bis with | none => true | some b => (Datum.plusJahre v.wirksamAb 2).le b)
 
-/-- § 59 Abs 2 Satz 2 und 3: Muss die Behörde das Verbot am `tag` aufheben (`einschraenken = false`) oder einschränken? Wenn die Mängel ganz oder teilweise weggefallen sind (`weggefallen`). Während der Wartezeit ist das Aufheben gesperrt; ob dann das Einschränken möglich ist, sagt das Gesetz nicht.
-    * @key p59/abs2/satz2
+/-- Was aus den Mängeln geworden ist, die zum Verbot geführt haben. -/
+inductive Maengel where
+  | unveraendert
+  /-- Sie bestehen nicht mehr in vollem Umfang. -/
+  | teilweiseWeggefallen
+  | ganzWeggefallen
+  deriving DecidableEq, Repr
+
+/-- § 59 Abs 2 Satz 3: Ist das Aufheben am `tag` noch gesperrt? Bis das Verbot zwei Jahre wirksam war, wenn die Wartezeit gilt.
     * @key p59/abs2/satz3 -/
-def Lenkverbot.aufheben (v : Lenkverbot) (weggefallen : Wertung) (tag : Datum) (einschraenken : Bool) : Wertung :=
-  if v.wartezeit && tag.lt (Datum.plusJahre v.wirksamAb 2) then (if einschraenken then und weggefallen Wertung.offen else nein) else weggefallen
+def Lenkverbot.gesperrt (v : Lenkverbot) (tag : Datum) : Bool := v.wartezeit && tag.lt (Datum.plusJahre v.wirksamAb 2)
+
+/-- § 59 Abs 2 Satz 2 und 3: Muss die Behörde das Verbot am `tag` ganz aufheben? Wenn die Mängel ganz weggefallen sind und keine Wartezeit läuft.
+    * @key p59/abs2/satz2 -/
+def Lenkverbot.aufheben (v : Lenkverbot) (m : Maengel) (tag : Datum) : Bool := m == .ganzWeggefallen && !v.gesperrt tag
+
+/-- § 59 Abs 2 Satz 2: Muss die Behörde das Verbot am `tag` einschränken? Wenn die Mängel nur teilweise weggefallen sind. Ob das Einschränken auch während der Wartezeit möglich ist, sagt das Gesetz nicht (`offen`). -/
+def Lenkverbot.einschraenken (v : Lenkverbot) (m : Maengel) (tag : Datum) : Wertung :=
+  if m = .unveraendert then nein else if v.gesperrt tag then Wertung.offen else ofBool (m == .teilweiseWeggefallen)
 
 /-- Wer für das Lenkverbot zuständig ist. -/
 inductive Zustaendig where
@@ -206,8 +222,9 @@ def zustaendig (bundeslaender : Nat) : Zustaendig := if 2 ≤ bundeslaender then
 /-- Befund (Grenzen beidseitig): Das unbefristete Lenkverbot wegen gefährlichen Verhaltens darf erst nach zwei Jahren aufgehoben werden, auch wenn sich der Mensch bessert. Gilt es genau zwei Jahre oder hat es gesundheitliche Gründe, gibt es keine Wartezeit. -/
 theorem aufheben_beispiele :
     let v : Lenkverbot := ⟨.verhalten, ⟨2025, 3, 1⟩, none⟩
-    v.aufheben ja ⟨2027, 2, 28⟩ false = nein ∧ v.aufheben ja ⟨2027, 3, 1⟩ false = ja ∧ v.aufheben nein ⟨2027, 3, 1⟩ false = nein ∧ v.aufheben ja ⟨2027, 2, 28⟩ true = Wertung.offen ∧ v.aufheben nein ⟨2027, 2, 28⟩ true = nein ∧
-    ({ v with grund := .mangel } : Lenkverbot).aufheben ja ⟨2025, 4, 1⟩ false = ja ∧
+    v.aufheben .ganzWeggefallen ⟨2027, 2, 28⟩ = false ∧ v.aufheben .ganzWeggefallen ⟨2027, 3, 1⟩ = true ∧ v.aufheben .unveraendert ⟨2027, 3, 1⟩ = false ∧ v.aufheben .teilweiseWeggefallen ⟨2027, 3, 1⟩ = false ∧
+    v.einschraenken .ganzWeggefallen ⟨2027, 2, 28⟩ = Wertung.offen ∧ v.einschraenken .teilweiseWeggefallen ⟨2027, 2, 28⟩ = Wertung.offen ∧ v.einschraenken .unveraendert ⟨2027, 2, 28⟩ = nein ∧ v.einschraenken .teilweiseWeggefallen ⟨2027, 3, 1⟩ = ja ∧ v.einschraenken .ganzWeggefallen ⟨2027, 3, 1⟩ = nein ∧
+    ({ v with grund := .mangel } : Lenkverbot).aufheben .ganzWeggefallen ⟨2025, 4, 1⟩ = true ∧
     ({ v with bis := some ⟨2027, 2, 28⟩ } : Lenkverbot).wartezeit = false ∧ ({ v with bis := some ⟨2027, 3, 1⟩ } : Lenkverbot).wartezeit = true ∧
     mussVerbieten true nein ja = ja ∧ mussVerbieten true ja nein = ja ∧ mussVerbieten true nein nein = nein ∧ mussVerbieten false ja ja = nein ∧
     zustaendig 1 = .behoerde ∧ zustaendig 2 = .landesregierungDesWohnsitzes := by
@@ -243,11 +260,11 @@ inductive Unterwegs where
   deriving DecidableEq, Repr
 
 /-- § 60 Abs 3 Satz 1 und 3: Muss das Fahrzeug auf der Fahrbahn beleuchtet sein? `sichtVerlangtLicht`: Dämmerung, Dunkelheit, Nebel oder entsprechende Witterung. Das geschobene Fahrrad ist ausgenommen. Steht das Fahrzeug still und ist es durch anderes Licht aus ungefähr 50 m erkennbar
-    (`erkennbar50`), darf das Licht aus bleiben.
+    (`erkennbar50`), darf das Licht aus bleiben. Abseits der Fahrbahn (Radweg, Bankett) regelt § 60 nichts; dort ist es bei schlechter Sicht `offen`. Ebenso beim selbstfahrenden Rollstuhl: Er ist nach VwGH Ro 2023/02/0001 (`ECLI:AT:VWGH:2025:RO2023020001.J05`) nicht der „Rollstuhl“ des § 2 Abs 1 Z 19, was für die Lichtpflicht spricht; entschieden wurde sie dort nicht.
     * @key p60/abs3/satz1
     * @key p60/abs3/satz3 -/
 def mussLeuchten (u : Unterwegs) (aufFahrbahn : Bool) (sichtVerlangtLicht : Wertung) (steht : Bool) (erkennbar50 : Wertung) : Wertung :=
-  let pflicht := und (und (ofBool aufFahrbahn) sichtVerlangtLicht) (nicht (und (ofBool steht) erkennbar50))
+  let pflicht := und sichtVerlangtLicht (if aufFahrbahn then nicht (und (ofBool steht) erkennbar50) else Wertung.offen)
   match u with
   | .fahrzeug => pflicht
   | .fahrradGeschoben | .rollstuhlMuskelkraft => nein
@@ -265,7 +282,7 @@ def lichtrichtungErlaubt (l : Licht) (nachVorne : Bool) : Bool := (l == .weiss) 
 
 /-- Befund: Wer sein Rad schiebt, braucht kein Licht. Ein geparktes Fahrzeug braucht keines, wenn die Straßenlaterne es aus rund 50 m erkennbar macht. -/
 theorem beleuchtung_beispiele :
-    mussLeuchten .fahrzeug true ja false ja = ja ∧ mussLeuchten .fahrzeug true nein false nein = nein ∧ mussLeuchten .fahrzeug false ja false nein = nein ∧ mussLeuchten .fahrzeug true ja true ja = nein ∧ mussLeuchten .fahrzeug true ja true nein = ja ∧
+    mussLeuchten .fahrzeug true ja false ja = ja ∧ mussLeuchten .fahrzeug true nein false nein = nein ∧ mussLeuchten .fahrzeug false ja false nein = Wertung.offen ∧ mussLeuchten .fahrzeug false nein false nein = nein ∧ mussLeuchten .fahrzeug false ja true ja = Wertung.offen ∧ mussLeuchten .fahrzeug true ja true ja = nein ∧ mussLeuchten .fahrzeug true ja true nein = ja ∧
     mussLeuchten .fahrradGeschoben true ja false nein = nein ∧ mussLeuchten .rollstuhlMuskelkraft true ja false nein = nein ∧ mussLeuchten .rollstuhlSelbstfahrend true ja false nein = Wertung.offen ∧ mussLeuchten .rollstuhlSelbstfahrend true nein false nein = nein ∧
     lichtrichtungErlaubt .weiss true = true ∧ lichtrichtungErlaubt .weiss false = false ∧ lichtrichtungErlaubt .rot true = false ∧ lichtrichtungErlaubt .rot false = true ∧
     zustandErlaubt nein nein nein = ja ∧ zustandErlaubt ja nein nein = nein ∧ zustandErlaubt nein ja nein = nein ∧ zustandErlaubt nein nein ja = nein ∧
@@ -328,7 +345,7 @@ inductive Pflicht where
 def nachVerlust (stoerungDroht : Wertung) : List Pflicht := (if stoerungDroht = nein then [] else [.absichern]) ++ [.ladungEntfernen, .strasseReinigen]
 
 /-- Befund (Grenzen beidseitig): Ragt die Ladung hinten 1 m hinaus, braucht sie keine Kennzeichnung, bei 1,01 m schon. -/
-theorem ladung_beispiele :
+theorem stvo_ladung :
     kennzeichnung 100 true = .keine ∧ kennzeichnung 101 false = .deutlich ∧ kennzeichnung 101 true = .tafel ∧
     ladungRichtig nein nein nein = ja ∧ ladungRichtig ja nein nein = nein ∧ ladungRichtig nein ja nein = nein ∧ ladungRichtig nein nein ja = nein ∧ ladungRichtig nein nein Wertung.offen = Wertung.offen ∧
     nachschleifenErlaubt true true true = true ∧ nachschleifenErlaubt false true true = false ∧ nachschleifenErlaubt true false true = false ∧ nachschleifenErlaubt true true false = false ∧
@@ -419,7 +436,7 @@ def bewilligungMoeglich (s : Stelle) (o : Ladeort) (anderswoUmstaendlich bedenke
 def bewilligungGilt (antragsteller : Bool) (gleichartig : Wertung) : Wertung := oder (ofBool antragsteller) gleichartig
 
 /-- Befund: Im Halteverbot braucht man fürs Laden eine Bewilligung, wenn keine Zusatztafel es erlaubt. Die Polizei darf sie im dringenden Einzelfall geben, für den Gehsteig nie. Sie gilt auch für andere, die Gleichartiges laden. -/
-theorem bewilligung_beispiele :
+theorem stvo_ladebewilligung :
     bewilligungNoetig .haltenErlaubt = false ∧ bewilligungNoetig (.halteverbot false) = true ∧ bewilligungNoetig (.halteverbot true) = false ∧ bewilligungNoetig .gehsteig = true ∧
     bewilligungMoeglich .behoerde .gehsteig ja nein nein = ja ∧ bewilligungMoeglich .behoerde .gehsteig nein nein ja = nein ∧ bewilligungMoeglich .behoerde .gehsteig ja ja ja = nein ∧
     bewilligungMoeglich .strassenaufsicht (.halteverbot false) ja nein ja = ja ∧ bewilligungMoeglich .strassenaufsicht (.halteverbot false) ja nein nein = nein ∧ bewilligungMoeglich .strassenaufsicht (.halteverbot false) ja ja ja = nein ∧

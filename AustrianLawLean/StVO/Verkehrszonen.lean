@@ -19,7 +19,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §67“, „StVO §76
 
 * **OGH RS0075449** (`ECLI:AT:OGH0002:1977:RS0075449`): Die Fußgängerzone soll »nach Möglichkeit von jedem Fahrzeugverkehr freigehalten werden«.
 * **OGH RS0129284** (`ECLI:AT:OGH0002:2014:RS0129284`): Spielen und Laufräder kleiner Kinder sind in der Fußgängerzone nur verboten, wenn sie Fußgänger oder den erlaubten Verkehr gefährden oder behindern.
-* **OGH RS0111362** (`ECLI:AT:OGH0002:1998:RS0111362`): Zum Spielen in der Wohnstraße gehört nur das Fahren mit »fahrzeugähnlichem Kinderspielzeug«, etwa einem Kinderrad mit höchstens 300 mm Felge und 5 km/h.
+* **OGH RS0111362** (`ECLI:AT:OGH0002:1998:RS0111362`): In der Wohnstraße darf nur mit »fahrzeugähnlichem Kinderspielzeug« gespielt werden. Ein Rad zum Spielen muss daher ein Kinderfahrrad sein: Felge höchstens 300 mm, höchstens 5 km/h.
 * **VwGH 92/02/0266** (Dokumentnummer `JWR_1992020266_19921216X02`): Was das Zeichen „Wohnstraße“ verbietet, ergibt sich erst aus § 76b.
 
 ## Befunde
@@ -56,7 +56,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §67“, „StVO §76
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 67, 76a, 76b, 76c, 76d StVO | `zonen_beispiele`, `roller_in_zonen`, `zonentempo_beispiele`, `ruecksicht_beispiele`, `fahrbahn_beispiele`, `freigabe_beispiele`
+-- Modultabelle: §§ 67, 76a, 76b, 76c, 76d StVO | `zonen_beispiele`, `ausgenommene_beispiele`, `roller_in_zonen`, `zonentempo_beispiele`, `ruecksicht_beispiele`, `fahrbahn_beispiele`, `freigabe_beispiele`, `stvo_zonenverordnung`
 
 namespace AustrianLawLean.StVO.Verkehrszonen
 
@@ -249,11 +249,11 @@ theorem ruecksicht_beispiele :
 
 /-! ## Fußgänger auf der Fahrbahn -/
 
-/-- § 76a Abs 7 Satz 1, § 76b Abs 2 Satz 1, § 76c Abs 3 Satz 1, § 76d Abs 3 Satz 1: Dürfen Fußgänger auf der Fahrbahn gehen?
+/-- § 76a Abs 7 Satz 1, § 76b Abs 2 Satz 1, § 76c Abs 3 Satz 1, § 76d Abs 3 Satz 1: Erlaubt die Regel der Zone Fußgängern eigens, auf der Fahrbahn zu gehen? Für die Fahrradstraße sagt § 67 nichts (`none`); dort gilt § 76 (`Fussverkehr.gehort`).
     * @key p76a/abs7/satz1
     * @key p76c/abs3/satz1
     * @key p76d/abs3/satz1 -/
-def fahrbahnFuerFussgaenger (z : Zone) : Bool := z != .fahrradstrasse
+def fahrbahnFuerFussgaenger (z : Zone) : Option Bool := if z = .fahrradstrasse then none else some true
 
 /-- § 76b Abs 2 Satz 1: Gestattet die Regel der Zone das Spielen auf der Fahrbahn? Im Übrigen gilt § 88.
     * @key p76b/abs2/satz1 -/
@@ -268,7 +268,7 @@ def mutwilligBehindertVerboten (z : Zone) (behindert mutwillig : Wertung) : Wert
 
 /-- Befund: Wer in der Begegnungszone auf der Fahrbahn geht, darf Autos aufhalten, nur nicht mutwillig. Spielen gestattet eigens nur § 76b. -/
 theorem fahrbahn_beispiele :
-    fahrbahnFuerFussgaenger .fussgaengerzone = true ∧ fahrbahnFuerFussgaenger .begegnungszone = true ∧ fahrbahnFuerFussgaenger .schulstrasse = true ∧ fahrbahnFuerFussgaenger .wohnstrasse = true ∧ fahrbahnFuerFussgaenger .fahrradstrasse = false ∧
+    fahrbahnFuerFussgaenger .fussgaengerzone = some true ∧ fahrbahnFuerFussgaenger .begegnungszone = some true ∧ fahrbahnFuerFussgaenger .schulstrasse = some true ∧ fahrbahnFuerFussgaenger .wohnstrasse = some true ∧ fahrbahnFuerFussgaenger .fahrradstrasse = none ∧
     spielenGestattet .wohnstrasse = true ∧ spielenGestattet .begegnungszone = false ∧
     mutwilligBehindertVerboten .begegnungszone ja nein = nein ∧ mutwilligBehindertVerboten .begegnungszone ja ja = ja ∧ mutwilligBehindertVerboten .wohnstrasse nein ja = nein ∧ mutwilligBehindertVerboten .fahrradstrasse ja ja = nein := by
   decide
@@ -335,7 +335,7 @@ def schwellenZulaessig (z : Zone) (verkehrsgerecht zweck : Wertung) : Option Wer
 def sperreZulaessig (vonErmaechtigtem hindertErlaubtenVerkehr : Bool) : Bool := vonErmaechtigtem && !hindertErlaubtenVerkehr
 
 /-- Befund: Eine Schulstraße braucht beides, die Nähe zur Schule und einen Nutzen für den Verkehr. Das Scherengitter der Eltern ohne Ermächtigung ist nicht zulässig. -/
-theorem verordnung_beispiele :
+theorem stvo_zonenverordnung :
     verordnungMoeglich .schulstrasse ja nein ja = ja ∧ verordnungMoeglich .schulstrasse ja ja nein = nein ∧ verordnungMoeglich .schulstrasse nein ja ja = nein ∧ verordnungMoeglich .wohnstrasse nein ja nein = ja ∧
     verordnungMoeglich .fussgaengerzone ja nein nein = ja ∧ verordnungMoeglich .begegnungszone nein nein ja = nein ∧
     eisenbahnbehoerdeAnhoeren .fussgaengerzone true = true ∧ eisenbahnbehoerdeAnhoeren .fussgaengerzone false = false ∧ eisenbahnbehoerdeAnhoeren .wohnstrasse true = false ∧

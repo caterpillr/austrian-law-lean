@@ -24,7 +24,7 @@ theorem frage_radweg_pflicht :
     darfRadfahranlage (.mehrspurig 100) ja = ja ∧ darfRadfahranlage (.mehrspurig 101) ja = nein ∧ darfRadfahranlage (.mitAnhaenger 101) ja = nein := by decide
 
 open StVO.Radverkehr in
-/-- **Frage:** Dürfen Sie beim Radfahren telefonieren? **Antwort:** Ja, in Österreich aber nur mit einer Freisprecheinrichtung. Mit dem Handy in der Hand ist es verboten. Auf dem E-Scooter gilt dasselbe. -/
+/-- **Frage:** Dürfen Sie beim Radfahren telefonieren? **Antwort:** Ja, in Österreich aber nur mit einer Freisprecheinrichtung. Mit dem Handy in der Hand ist es verboten. Für den E-Scooter verweist das Gesetz auf dieselbe Regel. -/
 theorem frage_rad_telefonieren : (Verhalten.telefonieren true).verboten = nein ∧ (Verhalten.telefonieren false).verboten = ja := by decide
 
 open StVO.Radverkehr in
@@ -40,9 +40,9 @@ theorem frage_rad_neben_kind :
     nebeneinanderRichtig { tempo30 with ort := .fahrbahn 50 } false 2 (nebenKind 8 40 false) true ja = nein := by decide
 
 open StVO.Radverkehr in
-/-- **Frage:** Sie sind erwachsen und wurden am E-Bike ohne Helm verletzt. Bekommen Sie deshalb weniger Schmerzengeld? **Antwort:** Ja, wenn der Helm Verletzungen vermieden hätte. Eine Helmpflicht haben Erwachsene in Österreich zwar nicht, doch der Oberste Gerichtshof sieht für Unfälle jedenfalls ab 2023 ein Mitverschulden. Gekürzt wird nur das Schmerzengeld für die vermeidbaren Verletzungen, nicht der übrige Schadenersatz. Beim gewöhnlichen Radfahren ohne Motor hat das Gericht eine Kürzung bisher abgelehnt, bei sportlichen Fahrern nicht. -/
+/-- **Frage:** Sie sind erwachsen und wurden am E-Bike ohne Helm verletzt. Bekommen Sie deshalb weniger Schmerzengeld? **Antwort:** Ja, wenn der Helm Verletzungen vermieden hätte. Eine Helmpflicht haben Erwachsene in Österreich zwar nicht, doch der Oberste Gerichtshof sieht für Unfälle jedenfalls ab 2023 ein Mitverschulden. Gekürzt wird nur das Schmerzengeld für die vermeidbaren Verletzungen, nicht der übrige Schadenersatz. Bei sportlichem Fahren hat das Gericht auch ohne Motor gekürzt, beim gewöhnlichen Radfahren für einen Unfall von 2017 nicht; wie es heute entscheiden würde, ist offen. -/
 theorem frage_rad_ohne_helm :
-    helmMitverschulden .erwachsenerEBike ⟨2026, 12, 26⟩ = ja ∧ helmMitverschulden .erwachsenerGewoehnlich ⟨2026, 12, 26⟩ = nein ∧ helmMitverschulden .erwachsenerSportlich ⟨2026, 12, 26⟩ = ja ∧
+    helmMitverschulden .erwachsenerEBike ⟨2026, 12, 26⟩ = ja ∧ helmMitverschulden .erwachsenerGewoehnlich ⟨2017, 6, 1⟩ = nein ∧ helmMitverschulden .erwachsenerGewoehnlich ⟨2026, 12, 26⟩ = offen ∧ helmMitverschulden .erwachsenerSportlich ⟨2026, 12, 26⟩ = ja ∧
     schmerzengeldOhneHelm 1500000 300000 20 = 1440000 ∧ schmerzengeldOhneHelm 1500000 0 20 = 1500000 := by decide
 
 open StVO.Radverkehr in
@@ -52,10 +52,10 @@ theorem frage_rad_gehsteig_abstellen :
     abstellenRichtig (.gehsteig 300 true false) ja ja = nein ∧ abstellenRichtig (.gehsteig 300 true true) ja ja = ja := by decide
 
 open StVO.Fussverkehr in
-/-- **Frage:** Der nächste Schutzweg ist 20 m entfernt. Dürfen Sie die Straße trotzdem hier überqueren? **Antwort:** Nein, grundsätzlich nicht: Bis 25 m Entfernung müssen Sie in Österreich zum Schutzweg gehen. Hier queren dürfen Sie nur, wenn die Verkehrslage es zweifellos zulässt und Sie kein Fahrzeug behindern, außerdem auf dem Weg zu einer Haltestelleninsel. Gehen Sie dann gerade hinüber und vergewissern Sie sich vorher, dass Sie niemanden gefährden. -/
+/-- **Frage:** Der nächste Schutzweg ist 20 m entfernt. Dürfen Sie die Straße trotzdem hier überqueren? **Antwort:** Nein, grundsätzlich nicht: Bis 25 m Entfernung müssen Sie in Österreich zum Schutzweg gehen. Hier queren dürfen Sie nur, wenn die Verkehrslage es zweifellos zulässt und Sie kein Fahrzeug behindern. Ob Sie auf dem Weg zu einer Haltestelleninsel davon befreit sind, ist offen. Gehen Sie dann gerade hinüber und vergewissern Sie sich vorher, dass Sie niemanden gefährden. -/
 theorem frage_zu_fuss_schutzweg :
     { naherSchutzweg with schutzwegCm := some 2000 }.erlaubt = nein ∧ { naherSchutzweg with schutzwegCm := some 2501 }.erlaubt = ja ∧ { naherSchutzweg with schutzwegCm := some 2000, verkehrslageZweifellos := ja }.erlaubt = ja ∧
-    { naherSchutzweg with schutzwegCm := some 2000, verkehrslageZweifellos := ja, behindertFahrzeuge := ja }.erlaubt = nein ∧ { naherSchutzweg with schutzwegCm := some 2000, haltestelleninsel := true }.erlaubt = ja ∧
+    { naherSchutzweg with schutzwegCm := some 2000, verkehrslageZweifellos := ja, behindertFahrzeuge := ja }.erlaubt = nein ∧ { naherSchutzweg with schutzwegCm := some 2000, haltestelleninsel := true }.erlaubt = offen ∧
     { naherSchutzweg with schutzwegCm := some 2501, gerade := false }.erlaubt = nein ∧ { naherSchutzweg with schutzwegCm := some 2501, vergewissert := false }.erlaubt = nein := by decide
 
 open StVO.Fussverkehr in
@@ -78,8 +78,8 @@ open StVO.FahrzeugUndLadung in
 /-- **Frage:** Kann Ihnen die Behörde das Radfahren verbieten? **Antwort:** Ja. Sie muss es in Österreich verbieten, wenn Sie wegen körperlicher oder geistiger Mängel ungeeignet sind oder wegen Ihres Verhaltens im Straßenverkehr eine Gefahr bilden. Gilt das Verbot wegen Ihres Verhaltens unbefristet oder für mehr als zwei Jahre, darf es frühestens nach zwei Jahren aufgehoben werden. -/
 theorem frage_fahrzeug_radfahrverbot :
     mussVerbieten true ja nein = ja ∧ mussVerbieten true nein ja = ja ∧ mussVerbieten true nein nein = nein ∧
-    (⟨.verhalten, ⟨2026, 1, 1⟩, none⟩ : Lenkverbot).aufheben ja ⟨2027, 12, 31⟩ false = nein ∧ (⟨.verhalten, ⟨2026, 1, 1⟩, none⟩ : Lenkverbot).aufheben ja ⟨2028, 1, 1⟩ false = ja ∧
-    (⟨.verhalten, ⟨2026, 1, 1⟩, some ⟨2028, 1, 1⟩⟩ : Lenkverbot).aufheben ja ⟨2027, 12, 31⟩ false = nein ∧ (⟨.verhalten, ⟨2026, 1, 1⟩, some ⟨2027, 12, 31⟩⟩ : Lenkverbot).aufheben ja ⟨2027, 1, 1⟩ false = ja := by decide
+    (⟨.verhalten, ⟨2026, 1, 1⟩, none⟩ : Lenkverbot).aufheben .ganzWeggefallen ⟨2027, 12, 31⟩ = false ∧ (⟨.verhalten, ⟨2026, 1, 1⟩, none⟩ : Lenkverbot).aufheben .ganzWeggefallen ⟨2028, 1, 1⟩ = true ∧
+    (⟨.verhalten, ⟨2026, 1, 1⟩, some ⟨2028, 1, 1⟩⟩ : Lenkverbot).aufheben .ganzWeggefallen ⟨2027, 12, 31⟩ = false ∧ (⟨.verhalten, ⟨2026, 1, 1⟩, some ⟨2027, 12, 31⟩⟩ : Lenkverbot).aufheben .ganzWeggefallen ⟨2027, 1, 1⟩ = true := by decide
 
 open StVO.FahrzeugUndLadung in
 /-- **Frage:** Bretter ragen hinten aus Ihrem Auto. Müssen Sie sie kennzeichnen? **Antwort:** Ja, wenn sie das Fahrzeug um mehr als 1 m überragen. Tagsüber genügt nach der österreichischen Straßenverkehrsordnung eine deutliche Kennzeichnung, bei Dunkelheit brauchen Sie eine weiße, rückstrahlende Tafel mit rotem Rand. Für Kraftfahrzeuge kann das Kraftfahrrecht mehr verlangen. -/

@@ -21,7 +21,8 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §79“, „StVO §80
 * **OGH 2 Ob 33/78** (Dokumentnummer `JJR_19780406_OGH0002_0020OB00033_7800000_001`): Wer das Vieh nachts anders sichert als vorgeschrieben, muss beweisen, dass der Schaden auch sonst eingetreten wäre.
 * **OGH 2 Ob 111/73** (Dokumentnummer `JJR_19730913_OGH0002_0020OB00111_7300000_002`): Der Tierhalter muss sicherstellen, »daß der Viehtrieb nur die rechte Fahrbahnhälfte benützt«.
 * **OGH 2 Ob 2326/96i** (Dokumentnummer `JJR_19961017_OGH0002_0020OB02326_96I0000_001`) und **8 Ob 204/75** (Dokumentnummer `JJR_19751008_OGH0002_0080OB00204_7500000_001`): Weder altes Herkommen noch das Zeichen „Achtung Tiere“ ersetzt die Aufsicht, wenn die Behörde keine Ausnahme verordnet hat.
-* **OGH 2 Ob 347/68** (Dokumentnummer `JJR_19681121_OGH0002_0020OB00347_6800000_003`): »§ 81 Abs 2 StVO ist auf Hühner nicht anzuwenden.«
+* **OGH 2 Ob 347/68** (Dokumentnummer `JJR_19681121_OGH0002_0020OB00347_6800000_003`): »§ 81 Abs 2 StVO ist auf Hühner nicht anzuwenden.« Nach § 1320 ABGB muss der Halter sie laut Entscheidungstext trotzdem von der Straße fernhalten, wenn sein Haus nahe an einer einigermaßen häufig befahrenen Straße steht.
+* **OGH 8 Ob 201/79** (`ECLI:AT:OGH0002:1979:RS0030386`): Der Landwirt muss als Tierhalter die richtige Verwahrung und Beaufsichtigung nach einem Schaden nicht beweisen, »wenn er nach § 81 Abs 3 StVO zum unbeaufsichtigten Weidegang berechtigt war«. Das gilt nicht, wenn er eine bösartige Eigenschaft des Tieres kannte oder kennen musste.
 * **OGH 1 Ob 571/82** (Dokumentnummer `JJR_19820331_OGH0002_0010OB00571_8200000_001`): Wer sein Auto im Alpgebiet mit herkömmlich freiem Weidegang abseits stark befahrener Straßen abstellt, tut das in der Regel auf eigene Gefahr.
 
 ## Befunde
@@ -35,7 +36,8 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §79“, „StVO §80
 
 * **Erwachsener Begleiter:** Das Gesetz sagt „Erwachsener“. Das Modell nimmt 18 Jahre an (§ 21 ABGB).
 * **Reiter auf dem Bankett:** § 79 nennt „nur die Fahrbahn“; das Modell hält daher auch das Bankett für verboten.
-* **Hühner an Autobahn und Vorrangstraße:** Der OGH hat nur Abs 2 (andere Straßen) ausgeschlossen. Für Abs 1 bleibt das Ergebnis `offen`.
+* **Hühner an Autobahn und Vorrangstraße:** Der OGH hat nur Abs 2 (andere Straßen) ausgeschlossen, mit der Begründung, dass die Begriffe des Gesetzes auf Hühner nicht passen. Das spräche auch gegen Abs 1; weil es dazu keine Entscheidung gibt, bleibt das Ergebnis `offen`.
+* **Längeres Halten mit Tieren:** § 80 Abs 5 verlangt beim kurzen Halten Vorsorge. Ein Verbot, länger zu halten, liest das Modell nicht hinein.
 * **Reiter von Dienstpferden:** Ausgenommen sind nur Organe der Bundespolizei und nur von Abs 2 und 3, nicht vom Alter und der Eignung.
 
 ## Zeitlicher Bereich
@@ -87,7 +89,8 @@ inductive Flaeche where
   | nebenDerStrasse
   deriving DecidableEq, Repr
 
-/-- § 79 Abs 2 Satz 1, Abs 4: Darf man hier reiten? Nur auf der Fahrbahn; hat die Straße einen Reitweg, nur auf diesem. Die Bundespolizei auf Dienstpferden ist nicht gebunden. Neben der Straße gilt die StVO nicht (`none`).
+/-- § 79 Abs 2 Satz 1, Abs 4: Entspricht das Reiten hier dem Abs 2? Nur auf der Fahrbahn; hat die Straße einen Reitweg, nur auf diesem. Neben der Straße gilt die StVO nicht (`none`).
+    Für die Bundespolizei auf Dienstpferden heißt `some true` nur, dass Abs 2 sie nicht bindet (Abs 4), nicht, dass das Reiten dort eigens erlaubt ist.
     * @key p79/abs2/satz1
     * @key p79/abs4 -/
 def reitort (f : Flaeche) (reitwegVorhanden bundespolizei : Bool) : Option Bool :=
@@ -132,15 +135,15 @@ structure Viehtrieb where
     * @key p80/abs3/satz2 -/
 def Viehtrieb.richtig (v : Viehtrieb) : Wertung := und (ofBool v.rechteFahrbahnseite) (und v.geeignet (und v.genugTreiber v.wenigBehindert))
 
-/-- § 80 Abs 4: Darf das Vieh hier lagern? Nicht auf Fahrbahn, Gehweg, Gehsteig, Radfahranlage und Bankett. Den Reitweg nennt das Gesetz nicht.
+/-- § 80 Abs 4: Verbietet es das Gesetz, das Vieh hier lagern zu lassen? Auf Fahrbahn, Gehweg, Gehsteig, Radfahranlage und Bankett. `false` heißt nur, dass Abs 4 es nicht verbietet; den Reitweg nennt er nicht.
     * @key p80/abs4 -/
-def lagernErlaubt : Flaeche → Bool
-  | .fahrbahn | .gehweg | .gehsteig | .radfahranlage | .bankett => false
-  | .reitweg | .nebenDerStrasse => true
+def lagernVerboten : Flaeche → Bool
+  | .fahrbahn | .gehweg | .gehsteig | .radfahranlage | .bankett => true
+  | .reitweg | .nebenDerStrasse => false
 
-/-- § 80 Abs 5: Dürfen die Tiere auf der Straße kurz stehen bleiben? Nur kurz und wenn die Treiber dafür sorgen, dass niemand behindert oder gefährdet wird.
+/-- § 80 Abs 5: Haben die Treiber beim kurzen Halten auf der Straße richtig vorgesorgt? Gegen das Behindern und gegen das Gefährden anderer.
     * @key p80/abs5 -/
-def kurzHalten (kurzzeitig vorgesorgt : Wertung) : Wertung := und kurzzeitig vorgesorgt
+def halteVorsorge (gegenBehindern gegenGefaehrden : Wertung) : Wertung := und gegenBehindern gegenGefaehrden
 
 /-- Lampen beim Viehtrieb. -/
 inductive Lampen where
@@ -166,8 +169,8 @@ def lampen (einzelneTiere : Bool) (sichtVerlangtLicht andereBeleuchtungReicht : 
 theorem viehtrieb_beispiele :
     let v : Viehtrieb := ⟨ja, ja, true, ja⟩
     v.richtig = ja ∧ ({ v with rechteFahrbahnseite := false } : Viehtrieb).richtig = nein ∧ ({ v with genugTreiber := nein } : Viehtrieb).richtig = nein ∧ ({ v with geeignet := nein } : Viehtrieb).richtig = nein ∧ ({ v with wenigBehindert := nein } : Viehtrieb).richtig = nein ∧
-    lagernErlaubt .fahrbahn = false ∧ lagernErlaubt .bankett = false ∧ lagernErlaubt .gehweg = false ∧ lagernErlaubt .gehsteig = false ∧ lagernErlaubt .radfahranlage = false ∧ lagernErlaubt .reitweg = true ∧ lagernErlaubt .nebenDerStrasse = true ∧
-    kurzHalten ja ja = ja ∧ kurzHalten ja nein = nein ∧ kurzHalten nein ja = nein ∧
+    lagernVerboten .fahrbahn = true ∧ lagernVerboten .bankett = true ∧ lagernVerboten .gehweg = true ∧ lagernVerboten .gehsteig = true ∧ lagernVerboten .radfahranlage = true ∧ lagernVerboten .reitweg = false ∧ lagernVerboten .nebenDerStrasse = false ∧
+    halteVorsorge ja ja = ja ∧ halteVorsorge ja nein = nein ∧ halteVorsorge nein ja = nein ∧
     lampen false ja nein = .vorneWeissHintenRot ∧ lampen true ja nein = .eineHelle ∧ lampen false ja ja = .keine ∧ lampen false nein nein = .keine ∧ lampen false ja Wertung.offen = .offen := by
   decide
 
@@ -187,7 +190,7 @@ inductive Strasse where
   | andere (ausreichendeSicht : Wertung)
   deriving DecidableEq, Repr
 
-/-- § 81 Abs 1, 2 und 4: Muss jemand die weidenden Tiere beaufsichtigen und von der Straße fernhalten? Auf nicht abgezäunten Flächen an Autobahnen und Vorrangstraßen und an anderen Straßen ohne ausreichende Sicht. Nur eine an der Amtstafel kundgemachte Verordnung (`ausgenommen`) befreit davon.
+/-- § 81 Abs 1, 2 und 4: Muss jemand die weidenden Tiere beaufsichtigen und von der Straße fernhalten? Auf nicht abgezäunten Flächen an Autobahnen und Vorrangstraßen und an anderen Straßen ohne ausreichende Sicht. Nur eine an der Amtstafel kundgemachte Verordnung (`ausgenommen`) befreit davon. Bei Hühnern heißt `nein` nur, dass § 81 nicht gilt; die Haftung nach § 1320 ABGB bleibt.
     * @key p81/abs1
     * @key p81/abs2
     * @key p81/abs4 -/

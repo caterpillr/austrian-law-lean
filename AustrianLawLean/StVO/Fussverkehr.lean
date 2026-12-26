@@ -8,7 +8,7 @@ Fassung: RIS, Straßenverkehrsordnung 1960 (Gesetzesnummer `10011336`), geltende
 * **Gehsteig:** Ist einer da und zumutbar, muss man ihn benützen. Sonst geht man auf dem Bankett, zuletzt am äußersten Fahrbahnrand, außerhalb des Ortes grundsätzlich links.
 * **Ampel:** Die Fahrbahn darf man nur bei Grün betreten. Wechselt das Licht, während man quert, darf man fertig gehen, bei einer Schutzinsel nur bis zu dieser.
 * **Schutzweg in der Nähe:** Ist er höchstens 25 m entfernt, muss man ihn benützen, außer die Verkehrslage lässt es zweifellos anders zu und kein Fahrzeug wird behindert.
-* **Schutzweg ohne Ampel:** Man darf ihn nicht unmittelbar vor einem herannahenden Fahrzeug überraschend betreten.
+* **Überqueren ohne Ampel:** Man muss gerade hinübergehen und sich vorher vergewissern, dass man niemanden gefährdet, auch auf dem Schutzweg. Den Schutzweg darf man außerdem nicht unmittelbar vor einem herannahenden Fahrzeug überraschend betreten.
 * **Haltestelle:** Zur Straßenbahn darf man erst auf die Fahrbahn, wenn sie eingefahren ist, zum Bus erst, wenn er steht.
 * **Umzüge** gehen auf der Fahrbahn, Kindergruppen nur, wenn es keinen Gehsteig, Gehweg und kein Bankett gibt.
 
@@ -41,13 +41,14 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §76“, „StVO §77
 * **26 Meter** (`ueberqueren_beispiele`): Ist der Schutzweg weiter als 25 m weg, muss man ihn nicht benützen.
 * **Einzelne gehen links, der Umzug rechts** (`gehen_beispiele`): Auf der Freilandstraße geht man allein grundsätzlich links; für den geschlossenen Zug gilt nach dem OGH das Rechtsfahrgebot.
 * **Halbe Straße bei Rot** (`ampelwechsel_beispiele`): Ohne Schutzinsel darf man die Fahrbahn fertig überqueren.
+* **Auch am Schutzweg erst schauen** (`ueberqueren_beispiele`): Wer ihn betritt, ohne sich zu vergewissern, verstößt gegen § 76 Abs 4.
 * **Straßenbahn und Bus** (`einsteigen_beispiele`): Auf die Fahrbahn darf man bei der Straßenbahn schon, wenn sie noch rollt, beim Bus erst im Stillstand.
 
 ## Auslegung
 
 * **Gehsteig vorhanden, aber unzumutbar:** § 76 Abs 1 sagt nicht, wohin man dann ausweicht. Das Modell behandelt ihn, als wäre er nicht da.
 * **„unmittelbar … und … überraschend“** (Abs 4 lit b): Beides muss zusammenkommen.
-* **Haltestelleninsel (Abs 6):** Das Modell liest den Absatz als Ausnahme von der Pflicht, den nahen Schutzweg zu benützen. Bis 30. September 2022 sagte der Text ausdrücklich, dass die Erlaubnis dieser Pflicht vorgeht; eine Entscheidung zur neuen Fassung wurde nicht gefunden.
+* **Haltestelleninsel (Abs 6):** Ob man auf dem Weg zu ihr den nahen Schutzweg benützen muss, bleibt `offen`. Bis 30. September 2022 sagte der Text ausdrücklich, dass die Erlaubnis dieser Pflicht vorgeht; seither fehlt der Satz. Eine Entscheidung zur neuen Fassung wurde nicht gefunden.
 * **Grün blinkend** ist noch „grünes Licht“ im Sinn des Abs 3; es kündigt nur dessen Ende an (§ 38 Abs 6).
 
 ## Zeitlicher Bereich
@@ -63,7 +64,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §76“, „StVO §77
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 76, 77, 78 StVO | `gehen_beispiele`, `ampel_beispiele`, `ampelwechsel_beispiele`, `ueberqueren_beispiele`, `einsteigen_beispiele`, `zug_beispiele`
+-- Modultabelle: §§ 76, 77, 78 StVO | `gehen_beispiele`, `stvo_fussgaengergruppe`, `ampel_beispiele`, `ampelwechsel_beispiele`, `ueberqueren_beispiele`, `einsteigen_beispiele`, `absperrung_und_last_beispiele`, `zug_beispiele`, `unter_fussgaengern_beispiele`
 
 namespace AustrianLawLean.StVO.Fussverkehr
 
@@ -97,7 +98,7 @@ def linksGehen (o : Gehort) (freiland : Bool) (zumutbar : Wertung) : Wertung :=
   match o with
   | .bankett | .fahrbahnrand => und (ofBool freiland) zumutbar
   | .gehsteigOderGehweg => nein
-  | .offen => if freiland then Wertung.offen else nein
+  | .offen => und (und (ofBool freiland) zumutbar) Wertung.offen
 
 /-- Rollstuhl. -/
 inductive Rollstuhl where
@@ -114,7 +115,7 @@ def rollstuhlAmGehsteig (r : Rollstuhl) (schrittgeschwindigkeit : Bool) : Bool :
 theorem gehen_beispiele :
     gehort ja true = .gehsteigOderGehweg ∧ gehort nein true = .bankett ∧ gehort nein false = .fahrbahnrand ∧ gehort Wertung.offen true = .offen ∧
     linksGehen .fahrbahnrand true ja = ja ∧ linksGehen .bankett true nein = nein ∧ linksGehen .bankett true ja = ja ∧ linksGehen .fahrbahnrand false ja = nein ∧ linksGehen .gehsteigOderGehweg true ja = nein ∧
-    linksGehen .offen true ja = Wertung.offen ∧ linksGehen .offen false ja = nein ∧
+    linksGehen .offen true ja = Wertung.offen ∧ linksGehen .offen false ja = nein ∧ linksGehen .offen true nein = nein ∧
     rollstuhlAmGehsteig .muskelkraft false = true ∧ rollstuhlAmGehsteig .selbstfahrend true = true ∧ rollstuhlAmGehsteig .selbstfahrend false = false := by
   decide
 
@@ -132,7 +133,7 @@ def ausweichenRichtig (umstaendeErfordern : Wertung) (vorgehen : Bool) (s : Seit
 def gruppeRichtig (gefaehrdet behindert ausgewichen : Wertung) : Wertung := und (nicht (oder gefaehrdet behindert)) ausgewichen
 
 /-- Befund: Nebeneinander zu gehen ist erst verboten, wenn es andere gefährdet oder behindert. -/
-theorem gruppe_beispiele :
+theorem stvo_fussgaengergruppe :
     ausweichenRichtig ja false .rechts = ja ∧ ausweichenRichtig ja false .links = nein ∧ ausweichenRichtig ja true .links = ja ∧ ausweichenRichtig ja true .rechts = nein ∧ ausweichenRichtig nein false .links = ja ∧
     gruppeRichtig nein nein ja = ja ∧ gruppeRichtig ja nein ja = nein ∧ gruppeRichtig nein ja ja = nein ∧ gruppeRichtig nein nein nein = nein := by
   decide
@@ -204,30 +205,31 @@ structure Querung where
   haltestelleninsel : Bool
   deriving DecidableEq, Repr
 
-/-- § 76 Abs 5 und 6: Muss man zum Schutzweg gehen? Er ist da oder höchstens 25 m entfernt, und keine der Ausnahmen gilt.
+/-- § 76 Abs 5 und 6: Muss man zum Schutzweg gehen? Er ist da oder höchstens 25 m entfernt, und die Ausnahme des Abs 5 gilt nicht. Auf dem Weg zu einer Haltestelleninsel ist es `offen`.
     * @key p76/abs5
     * @key p76/abs6 -/
 def Querung.schutzwegPflicht (q : Querung) : Wertung :=
   match q.schutzwegCm with
   | none => nein
-  | some cm => und (ofBool (decide (cm ≤ 2500) && !q.haltestelleninsel)) (nicht (und q.verkehrslageZweifellos (nicht q.behindertFahrzeuge)))
+  | some cm => und (ofBool (decide (cm ≤ 2500))) (und (nicht (und q.verkehrslageZweifellos (nicht q.behindertFahrzeuge))) (if q.haltestelleninsel then Wertung.offen else ja))
 
-/-- § 76 Abs 4 bis 6: Darf man hier überqueren? Am Schutzweg nicht unmittelbar vor einem Fahrzeug und überraschend; anderswo auf geradem Weg, nach Vergewissern und ohne Pflicht zum Schutzweg.
+/-- § 76 Abs 4 bis 6: Darf man hier überqueren? Immer auf geradem Weg und nach Vergewissern; am Schutzweg außerdem nicht unmittelbar vor einem Fahrzeug und überraschend, anderswo nur ohne Pflicht zum Schutzweg.
     * @key p76/abs4/satz1
     * @key p76/abs4/lita
     * @key p76/abs4/litb -/
 def Querung.erlaubt (q : Querung) : Wertung :=
-  if q.schutzwegCm = some 0 then nicht (und q.unmittelbarVorFahrzeug q.ueberraschend)
-  else und (ofBool (q.gerade && q.vergewissert)) (nicht q.schutzwegPflicht)
+  und (ofBool (q.gerade && q.vergewissert)) (if q.schutzwegCm = some 0 then nicht (und q.unmittelbarVorFahrzeug q.ueberraschend) else nicht q.schutzwegPflicht)
 
 /-- Beispiel: gerader Weg, vergewissert, Schutzweg genau 25 m entfernt, dichter Verkehr. -/
 def naherSchutzweg : Querung := ⟨some 2500, true, true, nein, nein, nein, nein, false⟩
 
-/-- Befund: Bei 25 m Entfernung muss man zum Schutzweg, bei mehr nicht. Ist die Straße zweifellos frei, darf man auch daneben queren. Auf dem Schutzweg ist nur verboten, überraschend unmittelbar vor ein Fahrzeug zu treten. -/
+/-- Befund: Bei 25 m Entfernung muss man zum Schutzweg, bei mehr nicht. Ist die Straße zweifellos frei, darf man auch daneben queren. Auch auf dem Schutzweg muss man gerade gehen und sich vergewissern, und man darf nicht überraschend unmittelbar vor ein Fahrzeug treten. -/
 theorem ueberqueren_beispiele :
     naherSchutzweg.erlaubt = nein ∧ { naherSchutzweg with schutzwegCm := some 2501 }.erlaubt = ja ∧ { naherSchutzweg with schutzwegCm := none }.erlaubt = ja ∧
     { naherSchutzweg with verkehrslageZweifellos := ja }.erlaubt = ja ∧ { naherSchutzweg with verkehrslageZweifellos := ja, behindertFahrzeuge := ja }.erlaubt = nein ∧ { naherSchutzweg with verkehrslageZweifellos := Wertung.offen }.erlaubt = Wertung.offen ∧
-    { naherSchutzweg with haltestelleninsel := true }.erlaubt = ja ∧ { naherSchutzweg with haltestelleninsel := true, gerade := false }.erlaubt = nein ∧
+    { naherSchutzweg with haltestelleninsel := true }.erlaubt = Wertung.offen ∧ { naherSchutzweg with haltestelleninsel := true, gerade := false }.erlaubt = nein ∧ { naherSchutzweg with haltestelleninsel := true, schutzwegCm := some 2501 }.erlaubt = ja ∧
+    { naherSchutzweg with haltestelleninsel := true, verkehrslageZweifellos := ja }.erlaubt = ja ∧
+    { naherSchutzweg with schutzwegCm := some 0, vergewissert := false }.erlaubt = nein ∧ { naherSchutzweg with schutzwegCm := some 0, gerade := false }.erlaubt = nein ∧
     { naherSchutzweg with schutzwegCm := none, gerade := false }.erlaubt = nein ∧ { naherSchutzweg with schutzwegCm := none, vergewissert := false }.erlaubt = nein ∧
     { naherSchutzweg with schutzwegCm := some 0 }.erlaubt = ja ∧ { naherSchutzweg with schutzwegCm := some 0, unmittelbarVorFahrzeug := ja, ueberraschend := ja }.erlaubt = nein ∧
     { naherSchutzweg with schutzwegCm := some 0, unmittelbarVorFahrzeug := ja }.erlaubt = ja ∧ naherSchutzweg.schutzwegPflicht = ja := by
