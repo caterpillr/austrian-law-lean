@@ -66,6 +66,7 @@ unterhaltsberechtigten Personen in einer Haushaltsgemeinschaft« (Materialienzit
 ## Nicht modelliert
 
 * Die Anhörung der Fremdenbehörde bei Unionsbürgern (§ 5 Abs 3), das Aufenthaltsrecht selbst nach NAG und AsylG.
+* @nicht-modelliert 20001239/p4/abs1/satz1: Einleitungssatz der Begriffsbestimmungen.
 * @nicht-modelliert 20001239/p4/abs1/z1: Die soziale Notlage selbst (Bedarf nach §§ 14 bis 18 nicht gedeckt) ist Eingabe `notlage`.
 * @nicht-modelliert 20001239/p4/abs1/z2: Begriff des Drittstaatsangehörigen, in `Status` vorausgesetzt.
 * @nicht-modelliert 20001239/p4/abs1/z3: Begriff der alleinstehenden Person, Eingabe in `Leistungen`.
