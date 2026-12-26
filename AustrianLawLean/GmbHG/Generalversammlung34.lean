@@ -442,7 +442,7 @@ def achtMonateEnde35 (k : Fristkalender) (beginnGeschaeftsjahr : Datum) : Ende :
   let z := achtMonateEndeNach35 .art5 k beginnGeschaeftsjahr
   Ende.aus (min a.frueh z.frueh) (max a.spaet z.spaet)
 
-/-- **§ 35 Abs 1 Z 1:** Ist der Beschluss am Tag `beschluss` in den ersten acht Monaten des Geschäftsjahrs gefasst? Ein Beschluss vor dem Beginn des Geschäftsjahrs betrifft nicht das abgelaufene Geschäftsjahr (`none`). Die Folge eines späteren Beschlusses nennt der Text nicht; nach OGH RS0129021 macht sie ihn »weder nichtig noch anfechtbar« (nicht gerechnet).
+/-- **§ 35 Abs 1 Z 1:** Ist der Beschluss am Tag `beschluss` in den ersten acht Monaten des Geschäftsjahrs gefasst? Ein Beschluss vor dem Beginn des Geschäftsjahrs betrifft nicht das abgelaufene Geschäftsjahr (`none`). Die Folge eines späteren Beschlusses nennt der Text nicht; nach OGH RS0129021 macht sie ihn »weder nichtig noch anfechtbar« (nicht gerechnet). Ohne die längere Frist der Pandemie (§ 2 Abs 3 COVID-19-GesG), die `UGB.JahresabschlussPandemie.versammlungRechtzeitig` rechnet.
     * @key p35/abs1/z1 -/
 def fristgerechtZ1_35 (k : Fristkalender) (beginnGeschaeftsjahr beschluss : Datum) : Option Wertung :=
   if beschluss.toTag < beginnGeschaeftsjahr.toTag then none

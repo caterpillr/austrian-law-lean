@@ -155,6 +155,14 @@ structure Knoten where
   ris : String := ""
   deriving Repr
 
+/-- Verlauf einer Kante: `.hauptweg` läuft möglichst gerade (`weight=20` in DOT), das hält lange Ketten schmal. -/
+inductive Verlauf where
+  /-- Graphviz führt die Kante, wie es passt (Voreinstellung). -/
+  | frei
+  /-- Die Kante läuft möglichst gerade. -/
+  | hauptweg
+  deriving Repr, DecidableEq
+
 /-- Eine Kante: Übergang von `von` nach `nach`, beschriftet mit dem Ereignis oder der Frist; `frist` zeichnet sie gestrichelt. -/
 structure Kante where
   /-- Kennung des Ausgangsknotens. -/
@@ -179,6 +187,8 @@ structure Kante where
   nachGruppe : Option String := none
   /-- Link der Kante und ihrer Beschriftung (`URL` in DOT). Leer: kein Link, und die DOT-Zeile bleibt wie ohne dieses Feld. -/
   url : String := ""
+  /-- Verlauf der Kante. Bei `.frei` bleibt die DOT-Zeile wie ohne dieses Feld. -/
+  verlauf : Verlauf := .frei
   deriving Repr
 
 /-- Eine Gruppe: ein Rahmen mit Titel um eine Auswahl von Knoten (in DOT ein `cluster`). `knoten` sind Kennungen. -/
@@ -236,7 +246,7 @@ def Knoten.zeile (k : Knoten) : String :=
   s!"  \"{maskiere k.id}\" [label=\"{maskiere k.beschriftung}\"{k.linkTeil}, fillcolor=\"{maskiere farbe}\"{rand}{dick}];"
 
 /-- Der Anfang der DOT-Zeile einer Kante bis vor das Link-Attribut: Beschriftung, gestrichelt bei einer Frist oder Linienart gestrichelt, punktiert
-    bei Linienart punktiert, dazu je nach Feldern ohne Pfeilspitze, Farbe, lose und Rahmen von und zu Gruppen. -/
+    bei Linienart punktiert, dazu je nach Feldern ohne Pfeilspitze, Farbe, lose, Rahmen von und zu Gruppen und Verlauf. -/
 @[irreducible] def Kante.vorLink (e : Kante) : String :=
   let stil := if e.frist || e.linie == .gestrichelt then ", style=dashed" else if e.linie == .punktiert then ", style=dotted" else ""
   let pfeil := if e.spitze == .ohne then ", dir=none" else ""
@@ -250,7 +260,8 @@ def Knoten.zeile (k : Knoten) : String :=
   let nachG := match e.nachGruppe with
     | none => ""
     | some g => s!", lhead=\"cluster_{maskiere g}\""
-  s!"  \"{maskiere e.von}\" -> \"{maskiere e.nach}\" [label=\"{maskiere e.beschriftung}\"{stil}{pfeil}{farbe}{lose}{vonG}{nachG}"
+  let gew := if e.verlauf == .hauptweg then ", weight=20" else ""
+  s!"  \"{maskiere e.von}\" -> \"{maskiere e.nach}\" [label=\"{maskiere e.beschriftung}\"{stil}{pfeil}{farbe}{lose}{vonG}{nachG}{gew}"
 
 /-- Das Link-Attribut einer Kante: `, URL="…", tooltip="…"` bei nichtleerem `url` (Hinweistext: die Beschriftung in einer Zeile), sonst der leere Text. -/
 @[irreducible] def Kante.linkTeil (e : Kante) : String :=

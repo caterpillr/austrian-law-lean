@@ -97,8 +97,8 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "StudHG"` beim OGH (`Justiz`), ein 
 
 ## Nicht modelliert
 
-* § 5 (Schriftform, Inhalt des Benützungsvertrags, Heimstatut als Bestandteil), § 5a Abs 6 bis 8 (Verlängerung, siehe
-  `StudHG.Verlaengerung`).
+* § 5 (Schriftform, Inhalt, Heimstatut als Bestandteil) steht in `StudHG/Statut.lean`, § 5a Abs 6 bis 8 in
+  `StudHG.Verlaengerung`.
 * Kündigung aus Z 1 und Z 5 des § 12 Abs 1 ohne Anhörung (Abs 2 verlangt sie nur für Z 2, 3 und 6; das Modell bildet das ab:
   `anhoerungNoetig`), die Beweislast und die Zumutbarkeit.
 * Die Mitwirkung nach § 8 Abs 2 bei der Kündigung (die Anhörung durch Sprecher oder Ombudsstelle bleibt nach § 8 Abs 2 Satz 3
