@@ -6,7 +6,7 @@ import AustrianLawLean.AVG.Fristen
 # Europäische Gesellschaft: Verhältnis zum V. Teil und zu § 110; Verwaltungsstrafen und Strafantrag (§§ 252 und 253 ArbVG)
 
 Fassung: RIS, geltende Fassung vom 26. Dezember 2026, CC BY 4.0, ArbVG (Gesetzesnummer `10008329`): § 252 (`NOR40053905`), § 253 (`NOR40053906`).
-Fristen: § 253 Abs 3 wird wie § 160 Abs 2 mit dem Postlauf nach § 33 Abs 3 AVG gerechnet (`AVG.Fristen`); bloßer Zeitablauf wird nicht verschoben.
+Fristen: Die Sechswochenfrist des § 253 Abs 2 Schlussteil wird wie § 160 Abs 2 mit dem Postlauf nach § 33 Abs 3 AVG gerechnet (`AVG.Fristen`); bloßer Zeitablauf wird nicht verschoben.
 
 Zitate:
 * **§ 252 ArbVG:**
@@ -39,9 +39,6 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 26. Dezember 2026, Justiz, Rechtssätze mit der Suche ‚ArbVG §…‘: § 252, § 253 (je 0 Treffer; das Suchformat findet nicht jede Entscheidung). Zusätzlich am 26. Dezember 2026 Suche mit Suchworten: ‚Europäische Gesellschaft Mitbestimmung‘ (Justiz, Rechtssätze 0 Treffer; Entscheidungstexte 9, gesichtet, keine zu den §§ 244 bis 272), ‚SE-Betriebsrat‘ (VwGH, Entscheidungstexte 0 Treffer). VfGH nicht abgefragt. Urteile des EuGH nicht geladen und nicht zitiert. Zu § 160 Abs 2 (nicht zu § 253) liegt eine Entscheidung vor, die nur als Vergleich dient:
 
 * **VwGH 93/02/0240** (ECLI:AT:VWGH:1994:1993020240.X01, 25. November 1994): »Die Regelung des § 160 Abs 2 ArbVG normiert für die in § 160 Abs 1 ArbVG genannten Übertretungen eine Ausnahme vom Grundsatz der Amtswegigkeit der Strafverfolgung. Demnach sind die Straftaten nur zu verfolgen und zu bestrafen, wenn der PrivatanklageBERECHTIGTE innerhalb von sechs Wochen ab Kenntnis von der Übertretung und der Person des Täters bei der zuständigen Bezirksverwaltungsbehörde einen Strafantrag stellt.«
-
-## Spannungen
-
 
 ## Befunde
 

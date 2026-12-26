@@ -114,9 +114,6 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 26. Dezember 2026, Justiz, Rechtssätze mit der Suche ‚ArbVG §272‘ (0 Treffer). Zu Art. 1, 2, 3, 4 und 79 nicht abgefragt (Übergangsbestimmungen; das RIS führt Rechtsprechung dazu nicht unter „ArbVG Art. …“).
 
-## Spannungen
-
-
 ## Befunde
 
 * **§ 272 Abs 34 verweist auf „§ 264 Abs. 33“.** Gemeint ist die Wirksamkeitsbestimmung, die damals § 264 war (BGBl. I Nr. 23/2020). BGBl. I
@@ -214,7 +211,8 @@ inductive TeilSe where
   | umwandlungSpaltung
   deriving DecidableEq, Repr
 
-/-- **§ 272 Abs 16, 18, 19 und 38:** Beginn der Geltung.
+/-- **§ 272 Abs 16, 18, 19 und 38:** Beginn der Geltung. Gerechnet wird nur der Tag, ab dem der jeweilige Teil gilt, nicht die
+    übrigen in diesen Absätzen genannten Bestimmungen (bei Abs 16 etwa §§ 40 Abs 4c, 110 Abs 6, 113).
     @key 10008329/p272/abs16/satz1
     @key 10008329/p272/abs16/satz2
     @key 10008329/p272/abs18/satz1
@@ -257,13 +255,27 @@ def arbvgMbAnfechtungsfristNeu (zugang : Datum) : Bool := Datum.lt ⟨2010, 12, 
     @key 10008329/p272/abs31 -/
 def arbvgMb105Abs3bNeu (einstellung : Datum) : Bool := Datum.lt ⟨2017, 6, 30⟩ einstellung
 
-/-- **§ 272 Abs 33 Satz 2 und Abs 34 Satz 2:** Zulässiger verlängerter Endtermin der Verordnung: nach dem bisherigen Termin
-    (30. April bzw. 31. Oktober 2020), höchstens 31. Dezember 2020.
+/-- Die zwei im Gesetz genannten Endtermine, die die Verordnung verlängern kann. -/
+inductive CovidTermin where
+  /-- § 272 Abs 33 Satz 2: Endtermin 30. April 2020 (§ 170 Abs 2). -/
+  | abs33
+  /-- § 272 Abs 34 Satz 2: Endtermin 31. Oktober 2020 (§ 170 Abs 1). -/
+  | abs34
+  deriving DecidableEq, Repr
+
+/-- Der jeweilige Endtermin. -/
+def arbvgMbCovidTermin : CovidTermin → Datum
+  | .abs33 => ⟨2020, 4, 30⟩
+  | .abs34 => ⟨2020, 10, 31⟩
+
+/-- **§ 272 Abs 33 Satz 2 und Abs 34 Satz 2:** Zulässiger verlängerter Endtermin der Verordnung: nur, wenn die COVID-19-Krisensituation
+    über den bisherigen Termin hinaus andauert; dann nach diesem Termin, höchstens 31. Dezember 2020.
     @key 10008329/p272/abs33/satz2
     @key 10008329/p272/abs34/satz2
     @nicht-modelliert 10008329/p272/abs33/satz1: Inkrafttreten der Fassung 2020 (abgelaufen)
     @nicht-modelliert 10008329/p272/abs34/satz1: Inkrafttreten der Fassung 2020; der Verweis auf § 264 Abs 33 trifft seit 2023 eine andere Bestimmung (siehe Befunde) -/
-def arbvgMbCovidEndterminZulaessig (bisher neu : Datum) : Bool := Datum.lt bisher neu && Datum.le neu ⟨2020, 12, 31⟩
+def arbvgMbCovidEndterminZulaessig (termin : CovidTermin) (krisensituationDauertAn : Bool) (neu : Datum) : Bool :=
+  krisensituationDauertAn && Datum.lt (arbvgMbCovidTermin termin) neu && Datum.le neu ⟨2020, 12, 31⟩
 
 /-! ## Sätze -/
 
@@ -282,13 +294,18 @@ theorem arbvg_mb_272_stichtage :
     arbvgMb105Abs3Z2Neu ⟨2003, 12, 31⟩ = false ∧ arbvgMb105Abs3Z2Neu ⟨2004, 1, 1⟩ = true ∧
     arbvgMbAnfechtungsfristNeu ⟨2010, 12, 31⟩ = false ∧ arbvgMbAnfechtungsfristNeu ⟨2011, 1, 1⟩ = true ∧
     arbvgMb105Abs3bNeu ⟨2017, 6, 30⟩ = false ∧ arbvgMb105Abs3bNeu ⟨2017, 7, 1⟩ = true ∧
-    arbvgMbCovidEndterminZulaessig ⟨2020, 4, 30⟩ ⟨2020, 12, 31⟩ = true ∧
-    arbvgMbCovidEndterminZulaessig ⟨2020, 4, 30⟩ ⟨2021, 1, 1⟩ = false ∧
-    arbvgMbCovidEndterminZulaessig ⟨2020, 10, 31⟩ ⟨2020, 10, 31⟩ = false := by decide +kernel
+    arbvgMbCovidEndterminZulaessig .abs33 true ⟨2020, 12, 31⟩ = true ∧
+    arbvgMbCovidEndterminZulaessig .abs33 true ⟨2021, 1, 1⟩ = false ∧
+    arbvgMbCovidEndterminZulaessig .abs33 true ⟨2020, 4, 30⟩ = false ∧
+    arbvgMbCovidEndterminZulaessig .abs33 true ⟨2020, 5, 1⟩ = true ∧
+    arbvgMbCovidEndterminZulaessig .abs33 false ⟨2020, 6, 30⟩ = false ∧
+    arbvgMbCovidEndterminZulaessig .abs34 true ⟨2020, 10, 31⟩ = false ∧
+    arbvgMbCovidEndterminZulaessig .abs34 true ⟨2020, 11, 1⟩ = true ∧
+    arbvgMbCovidEndterminZulaessig .abs34 false ⟨2020, 11, 1⟩ = false := by decide +kernel
 
 /-- **Satz (§ 272 Abs 30):** Fünf statt vier Jahre für Organe, die nach dem 31. Dezember 2016 konstituiert wurden, wie es die
-    Konzernvertretung und die Rechnungsprüfer rechnen.
-    @key 10008329/p272/abs30 -/
+    Konzernvertretung und die Rechnungsprüfer rechnen. Der Satz prüft zwei der in Abs 30 genannten Bestimmungen; die übrigen
+    rechnen die Module der jeweiligen Organe. -/
 theorem arbvg_mb_272_fuenf_jahre :
     AustrianLawLean.ArbVG.Konzernvertretung88a.kvDauerJahre ⟨2016, 12, 31⟩ = 4 ∧
     AustrianLawLean.ArbVG.Konzernvertretung88a.kvDauerJahre ⟨2017, 1, 1⟩ = 5 ∧
@@ -296,9 +313,7 @@ theorem arbvg_mb_272_fuenf_jahre :
     AustrianLawLean.ArbVG.ZentralbetriebsratGeschaeft83.zbrPrueferDauerJahre ⟨2017, 1, 1⟩ = 5 := by decide
 
 /-- **Satz (§ 272 Abs 32 und 42):** Die neue Quotenfassung gilt für Entsendungen nach dem 31. Dezember 2026; davor nur bei Wahl
-    nach dem 31. Dezember 2017.
-    @key 10008329/p272/abs32
-    @key 10008329/p272/abs42 -/
+    nach dem 31. Dezember 2017. -/
 theorem arbvg_mb_272_entsendungen :
     AustrianLawLean.ArbVG.Aufsichtsratsentsendung110.neueFassung ⟨2026, 12, 31⟩ = false ∧
     AustrianLawLean.ArbVG.Aufsichtsratsentsendung110.neueFassung ⟨2027, 1, 1⟩ = true ∧
@@ -306,11 +321,7 @@ theorem arbvg_mb_272_entsendungen :
     AustrianLawLean.ArbVG.MitbestimmungsRechte247.arbvgMbQuotenregime247 .aufsichtsrat ⟨2026, 8, 1⟩ ⟨2018, 1, 1⟩ = .alt := by
   decide +kernel
 
-/-- **Satz (§ 272 Abs 40):** Freie Dienstnehmer ab 1. Jänner 2026, nicht davor, bei Bestand der Fähigkeit.
-    @key 10008329/p272/abs40/satz1
-    @key 10008329/p272/abs40/satz2
-    @key 10008329/p272/abs40/satz3
-    @key 10008329/p272/abs40/satz4 -/
+/-- **Satz (§ 272 Abs 40):** Freie Dienstnehmer ab 1. Jänner 2026, nicht davor, bei Bestand der Fähigkeit. -/
 theorem arbvg_mb_272_freie_dienstnehmer (t : AustrianLawLean.ArbVG.Kollektivvertragsfaehigkeit4.Traeger) :
     AustrianLawLean.ArbVG.Kollektivvertragsfaehigkeit4.erstrecktAufFreie t true ⟨2026, 1, 1⟩ =
       AustrianLawLean.Grundlagen.Wertung.Wertung.ja ∧

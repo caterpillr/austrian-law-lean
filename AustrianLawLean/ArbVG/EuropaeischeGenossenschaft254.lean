@@ -70,15 +70,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 26. Dezember 2026, Justiz, Rechtssätze mit der Suche ‚ArbVG §…‘: § 254, § 255, § 256, § 257 (je 0 Treffer; das Suchformat findet nicht jede Entscheidung). Zusätzlich ‚Europäische Genossenschaft Arbeitnehmer‘ (Justiz, Entscheidungstexte 4, gesichtet, keine einschlägig). Zusätzlich am 26. Dezember 2026 Suche mit Suchworten: ‚Europäische Gesellschaft Mitbestimmung‘ (Justiz, Rechtssätze 0 Treffer; Entscheidungstexte 9, gesichtet, keine zu den §§ 244 bis 272), ‚SE-Betriebsrat‘ (VwGH, Entscheidungstexte 0 Treffer). VfGH nicht abgefragt. Urteile des EuGH nicht geladen und nicht zitiert.
 
-## Spannungen
-
-
 ## Befunde
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * § 254 Abs 2 stellt auf 50 Arbeitnehmer in mindestens zwei Mitgliedstaaten ab; ein Gesamtantrag nach Abs 3 und 4 ist eine eigene Schwelle
   (ein Drittel), beide werden getrennt geprüft.
+* § 254 Abs 3 Z 1 und 2 spricht von Gründungen ‚ausschließlich von natürlichen Personen‘ oder einer juristischen Person mit
+  natürlichen Personen. Sind mehrere juristische Personen beteiligt, ist das ein Fall des Abs 1 oder eine falsch eingeordnete Eingabe
+  (`Sce.natuerliche` mit zwei oder mehr juristischen Personen: keine Aussage).
+* § 257 Abs 6 verlangt ‚zumindest dasselbe Niveau an Mitbestimmungsrechten‘. Ein kleinerer Anteil an Arbeitnehmervertretern genügt
+  nicht; ein gleicher oder größerer ist notwendig, aber nicht hinreichend (Rechte, Ausschüsse, Organ). Das Modell antwortet dann `offen`.
 
 **Annahmen:**
 
@@ -92,7 +94,7 @@ Die sinngemäß anwendbaren Bestimmungen über die Europäische Gesellschaft wer
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 254 bis 257 ArbVG; RL 2003/72/EG | `arbvg_mb_sce_gruendungsarten`, `arbvg_mb_sce_50`, `arbvg_mb_sce_antrag`, `arbvg_mb_sce_begriffe`, `arbvg_mb_sce_aufforderung`, `arbvg_mb_sce_schwellen`, `arbvg_mb_sce_niveau`, `arbvg_mb_sce_raender`
+-- Modultabelle: §§ 254 bis 257 ArbVG; RL 2003/72/EG | `arbvg_mb_sce_gruendungsarten`, `arbvg_mb_sce_50`, `arbvg_mb_sce_antrag`, `arbvg_mb_sce_antrag_unmoeglich`, `arbvg_mb_sce_begriffe`, `arbvg_mb_sce_aufforderung`, `arbvg_mb_sce_schwellen`, `arbvg_mb_sce_niveau`, `arbvg_mb_sce_raender`
 
 namespace AustrianLawLean.ArbVG.EuropaeischeGenossenschaft254
 
@@ -106,7 +108,7 @@ open AustrianLawLean.ArbVG.MitbestimmungKraftGesetzes244
 /-- Wie die Europäische Genossenschaft gegründet oder geführt wird. -/
 inductive Sce where
   /-- Neugründung mit mindestens zwei juristischen Personen (Abs 1 Z 1). -/
-  | neugruendung (juristischePersonen rechtsordnungen : Nat)
+  | neugruendung (juristischePersonen rechtsordnungen natuerlichePersonen : Nat)
   /-- Verschmelzung (Abs 1 Z 2). -/
   | verschmelzung (genossenschaften rechtsordnungen : Nat) (sitzUndVerwaltungImMitgliedstaat : Bool)
   /-- Umwandlung (Abs 1 Z 3): Tochter oder Niederlassung in einem anderen Mitgliedstaat seit diesem Tag. -/
@@ -121,7 +123,7 @@ inductive Sce where
     @key 10008329/p254/abs1/z3 -/
 def arbvgMbSceAbs1 (s : Sce) (stichtag : Datum) : Bool :=
   match s with
-  | .neugruendung p r => decide (2 ≤ p ∧ 2 ≤ r)
+  | .neugruendung p r _ => decide (2 ≤ p ∧ 2 ≤ r)
   | .verschmelzung g r sitz => decide (2 ≤ g ∧ 2 ≤ r) && sitz
   | .umwandlung sitz seit => sitz && Datum.le (seit.plusJahre 2) stichtag
   | .natuerliche _ _ => false
@@ -136,6 +138,14 @@ def arbvgMbSceNatuerlich : Sce → Bool
     @key 10008329/p254/abs2/s1 -/
 def arbvgMbSce50 (jeStaat : List Nat) : Bool := decide (50 ≤ jeStaat.sum ∧ 2 ≤ (jeStaat.filter (fun n => decide (0 < n))).length)
 
+/-- Seit diesem Tag gilt der VII. Teil (§ 272 Abs 18). -/
+def arbvgMbSceGeltungAb : Datum := ⟨2006, 8, 18⟩
+
+/-- `natuerliche` mit zwei oder mehr juristischen Personen ist kein Fall des § 254 Abs 2 oder 3 (dann Abs 1, `neugruendung`). -/
+def arbvgMbSceFalschEingeordnet : Sce → Bool
+  | .natuerliche j _ => decide (2 ≤ j)
+  | _ => false
+
 /-- Wie die Geltung für eine Genossenschaft ausgeht. -/
 inductive Geltung where
   /-- Die Bestimmungen des VII. Teiles gelten. -/
@@ -146,13 +156,16 @@ inductive Geltung where
   | nichtErfasst
   /-- Vor dem 18. August 2006: Den VII. Teil gab es nicht. -/
   | nichtInKraft
-  /-- Mehr Antragende als Arbeitnehmer. -/
+  /-- Unmögliche oder falsch eingeordnete Eingabe: Anträge je Staat, die nicht zu den Arbeitnehmern passen (andere Zahl der Staaten
+      oder mehr Antragende als Beschäftigte), oder mehrere juristische Personen unter `natuerliche`. -/
   | unmoeglich
   deriving DecidableEq, Repr
 
 /-- **§ 254 Abs 1 bis 3:** Gilt der VII. Teil? `zweiterTeil`: das Unternehmen fällt unter den II. Teil; `sitzInland`: Sitz im Inland
-    (jetzt oder künftig; bei Abs 3 jetzt); `antrag`: Zahl der antragstellenden Arbeitnehmer je Mitgliedstaat (nur bei Abs 3).
-    Nach Abs 3 zählen Anträge von mindestens einem Drittel aller Arbeitnehmer aus mindestens zwei Staaten oder das Erreichen von 50.
+    (jetzt oder künftig; bei Abs 3 jetzt); `eingetragen`: die Genossenschaft ist eingetragen (Abs 3 verlangt Anträge ‚nach deren
+    Eintragung‘); `antrag`: Zahl der antragstellenden Arbeitnehmer je Mitgliedstaat, in derselben Reihenfolge wie `jeStaat` (nur bei
+    Abs 3). Nach Abs 3 zählen Anträge von mindestens einem Drittel aller Arbeitnehmer aus mindestens zwei Staaten nach der Eintragung
+    oder das Erreichen von 50.
     @key 10008329/p254/abs1/satz1
     @key 10008329/p254/abs1/satz2
     @key 10008329/p254/abs1/satz3
@@ -169,26 +182,28 @@ inductive Geltung where
     @key 10008329/p254/abs3/z2
     @key 10008329/p254/abs3/s1/satz1
     @nicht-modelliert 10008329/p254/abs3/s1/satz2: Begriffsersetzung ohne eigene Rechtsfolge
-    @nicht-modelliert 10008329/p254/abs3/s1/satz3: Fortsetzung des Satzes
-    @nicht-modelliert 10008329/p254/abs4/satz1: Gleichstellung natürlicher Personen, gerechnet bei `arbvgMbSceBeteiligte255`
-    @nicht-modelliert 10008329/p254/abs4/satz2: Fortsetzung des Satzes -/
-def arbvgMbSceGeltung254 (s : Sce) (stichtag : Datum) (zweiterTeil sitzInland : Bool) (jeStaat antrag : List Nat) : Geltung :=
-  if Datum.lt stichtag ⟨2006, 8, 18⟩ then .nichtInKraft
-  else if jeStaat.sum < antrag.sum then .unmoeglich
+    @nicht-modelliert 10008329/p254/abs3/s1/satz3: Fortsetzung des Satzes -/
+def arbvgMbSceGeltung254 (s : Sce) (stichtag : Datum) (zweiterTeil sitzInland eingetragen : Bool) (jeStaat antrag : List Nat) :
+    Geltung :=
+  if Datum.lt stichtag arbvgMbSceGeltungAb then .nichtInKraft
+  else if jeStaat.length != antrag.length || (List.zipWith (fun n a => decide (n < a)) jeStaat antrag).any id ||
+      arbvgMbSceFalschEingeordnet s then .unmoeglich
   else if !(zweiterTeil && sitzInland) then .nichtErfasst
   else if arbvgMbSceAbs1 s stichtag then .gilt
   else if arbvgMbSceNatuerlich s then
     if arbvgMbSce50 jeStaat then .gilt
-    else if decide (jeStaat.sum ≤ 3 * antrag.sum) && decide (2 ≤ (antrag.filter (fun n => decide (0 < n))).length) then .gilt
+    else if eingetragen && decide (jeStaat.sum ≤ 3 * antrag.sum) && decide (2 ≤ (antrag.filter (fun n => decide (0 < n))).length) then
+      .gilt
     else .nochNicht
   else .nichtErfasst
 
 /-! ## Begriffe, Organe, Verweisung auf den VI. Teil (§§ 255 bis 257) -/
 
 /-- **§ 255 Abs 1:** Beteiligte juristische Personen je nach Gründungsart: bei der Neugründung die daran beteiligten Unternehmen,
-    bei Verschmelzung die zu verschmelzenden, bei Umwandlung die umzuwandelnde Genossenschaft. Bei den Fällen der Abs 2 und 3
-    zählen die beteiligten natürlichen Personen gleich wie juristische (§ 254 Abs 4). Natürliche Personen, die neben juristischen
-    an einer Neugründung nach Abs 1 Z 1 mitwirken, erfasst `Sce` nicht.
+    bei Verschmelzung die zu verschmelzenden, bei Umwandlung die umzuwandelnde Genossenschaft. Wirken natürliche Personen an der
+    Gründung mit, zählen sie gleich wie juristische (§ 254 Abs 4).
+    @key 10008329/p254/abs4/satz1
+    @key 10008329/p254/abs4/satz2
     @key 10008329/p255/abs1/satz1
     @key 10008329/p255/abs1/satz2
     @key 10008329/p255/abs1/satz3
@@ -196,15 +211,16 @@ def arbvgMbSceGeltung254 (s : Sce) (stichtag : Datum) (zweiterTeil sitzInland : 
     @key 10008329/p255/abs1/z2
     @key 10008329/p255/abs1/z3 -/
 def arbvgMbSceBeteiligte255 : Sce → Nat
-  | .neugruendung p _ => p
+  | .neugruendung p _ n => p + n
   | .verschmelzung g _ _ => g
   | .umwandlung _ _ => 1
   | .natuerliche j n => j + n
 
 /-- **§ 255 Abs 2 bis 4:** Betroffen ist eine Tochter oder ein Betrieb einer beteiligten juristischen Person, die oder der bei der
-    Gründung Tochter oder Betrieb der SCE werden soll; Tochter ist, worauf beherrschender Einfluss (§ 176) besteht.
-    @key 10008329/p255/abs2/satz1
-    @key 10008329/p255/abs2/satz2
+    Gründung Tochter oder Betrieb der SCE werden soll; Tochter ist, worauf beherrschender Einfluss (§ 176) besteht. Ob das der Fall
+    ist, ist Eingabe (`vonBeteiligter`).
+    @nicht-modelliert 10008329/p255/abs2/satz1: Begriff der Tochtergesellschaft; der beherrschende Einfluss nach § 176 ist Eingabe
+    @nicht-modelliert 10008329/p255/abs2/satz2: Fortsetzung des Satzes; die Beherrschung nach § 176 wird nicht gerechnet
     @key 10008329/p255/abs3
     @key 10008329/p255/abs4 -/
 def arbvgMbSceBetroffen255 (vonBeteiligter : Wertung) (wirdTeilDerSce : Bool) : Wertung := und vonBeteiligter (ofBool wirdTeilDerSce)
@@ -217,6 +233,8 @@ inductive Aufforderung where
   | unmittelbarNachSchwelle
   /-- § 257 Abs 2 regelt den Fall nicht; nach Abs 1 gilt § 215 Abs 2. -/
   | nachP215
+  /-- Unterzeichnung vor dem 18. August 2006: Den VII. Teil gab es nicht. -/
+  | nichtInKraft
   deriving DecidableEq, Repr
 
 /-- **§ 257 Abs 2:** Neugründung nach Abs 1 Z 1 oder Abs 2: mindestens vier Wochen vor Unterzeichnung der Satzung
@@ -231,29 +249,41 @@ inductive Aufforderung where
     @nicht-modelliert 10008329/p257/abs1/satz1: Verweis auf den VI. Teil mit Begriffsersetzungen
     @nicht-modelliert 10008329/p257/abs1/satz2: Fortsetzung des Satzes -/
 def arbvgMbSceAufforderung257 (s : Sce) (abs2Fall : Bool) (unterzeichnung : Datum) : Aufforderung :=
-  match s with
-  | .neugruendung _ _ => .spaetestens (unterzeichnung.toTag - 28)
+  if Datum.lt unterzeichnung arbvgMbSceGeltungAb then .nichtInKraft else match s with
+  | .neugruendung _ _ _ => .spaetestens (unterzeichnung.toTag - 28)
   | .natuerliche _ _ => if abs2Fall then .spaetestens (unterzeichnung.toTag - 28) else .unmittelbarNachSchwelle
   | .verschmelzung _ _ _ => .nachP215
   | .umwandlung _ _ => .nachP215
 
 /-- Die für § 244 maßgebliche Gründungsform (Abs 1 und 4). -/
 def arbvgMbSceForm : Sce → Gruendungsform
-  | .neugruendung _ _ => .holding
+  | .neugruendung _ _ _ => .holding
   | .natuerliche _ _ => .holding
   | .verschmelzung _ _ _ => .verschmelzung
   | .umwandlung _ _ => .umwandlung
 
+/-- Ob eine Minderung der Mitbestimmung die Zweidrittelmehrheit braucht. -/
+inductive Mehrheit257 where
+  /-- Zwei Drittel der Stimmen. -/
+  | noetig
+  /-- Keine besondere Mehrheit. -/
+  | nichtNoetig
+  /-- Bei der Umwandlung ist eine Minderung nicht zulässig (§ 221 Abs 3). -/
+  | minderungAusgeschlossen
+  /-- Unmögliche Zahlen. -/
+  | unmoeglich
+  deriving DecidableEq, Repr
+
 /-- **§ 257 Abs 3:** Braucht eine Minderung der Mitbestimmung die Zweidrittelmehrheit? Bei Neugründung und den Fällen der Abs 2
     und 3 erst ab der Hälfte der Arbeitnehmer; bei Verschmelzung (§ 221 Abs 2 Z 1 sinngemäß) ab einem Viertel; bei Umwandlung ist
-    eine Minderung ausgeschlossen (`none`, § 221 Abs 3). Auch unmögliche Zahlen ergeben `none`.
+    eine Minderung ausgeschlossen (§ 221 Abs 3).
     @key 10008329/p257/abs3 -/
-def arbvgMbSceBesondereMehrheit257 (s : Sce) (mitbestimmt gesamt : Nat) : Option Bool :=
-  if gesamt = 0 ∨ gesamt < mitbestimmt then none else
+def arbvgMbSceBesondereMehrheit257 (s : Sce) (mitbestimmt gesamt : Nat) : Mehrheit257 :=
+  if gesamt = 0 ∨ gesamt < mitbestimmt then .unmoeglich else
   match arbvgMbSceForm s with
-  | .holding | .tochter => some (arbvgMbAnteilErreicht 2 mitbestimmt gesamt)
-  | .verschmelzung => some (arbvgMbAnteilErreicht 4 mitbestimmt gesamt)
-  | .umwandlung => none
+  | .holding | .tochter => if arbvgMbAnteilErreicht 2 mitbestimmt gesamt then .noetig else .nichtNoetig
+  | .verschmelzung => if arbvgMbAnteilErreicht 4 mitbestimmt gesamt then .noetig else .nichtNoetig
+  | .umwandlung => .minderungAusgeschlossen
 
 /-- **§ 257 Abs 4 (mit § 244 über Abs 1):** Mitbestimmung kraft Gesetzes in der SCE: bei Neugründung und den Fällen der Abs 2 und 3
     ab der Hälfte, darunter nur mit Beschluss; bei Verschmelzung und Umwandlung nach § 244.
@@ -271,11 +301,13 @@ def arbvgMbSceMitbestimmung257 (s : Sce) (weg : Weg) (besteht : Bool) (erfasst g
 def arbvgMbSceP110 (unterliegtTeil7 : Bool) : Bool := !unterliegtTeil7
 
 /-- **§ 257 Abs 6:** Verlegt eine nicht dem VII. Teil unterliegende SCE mit Mitbestimmung ihren Sitz ins Inland, ist mindestens
-    dasselbe Niveau zu gewährleisten (Anteil der Arbeitnehmervertreter als Bruch).
+    dasselbe Niveau zu gewährleisten. Verglichen wird der Anteil der Arbeitnehmervertreter als Bruch: Ein kleinerer Anteil genügt
+    nicht (`nein`); ein gleicher oder größerer ist nur notwendig (`offen`). `none`: unmögliche Zahlen.
     @key 10008329/p257/abs6/satz1
     @key 10008329/p257/abs6/satz2 -/
-def arbvgMbSceNiveau257 (neuZ neuN altZ altN : Nat) : Option Bool :=
-  if neuN = 0 ∨ altN = 0 ∨ neuN < neuZ ∨ altN < altZ then none else some (decide (altZ * neuN ≤ neuZ * altN))
+def arbvgMbSceNiveau257 (neuZ neuN altZ altN : Nat) : Option Wertung :=
+  if neuN = 0 ∨ altN = 0 ∨ neuN < neuZ ∨ altN < altZ then none
+  else some (if neuZ * altN < altZ * neuN then nein else offen)
 
 /-- **§ 257 Abs 7:** wie § 252 Abs 5 für die SCE (Ausnahme: Bestellung zu geschäftsführenden Direktoren nach § 25 Abs 1 SCE-Gesetz).
     @key 10008329/p257/abs7 -/
@@ -286,8 +318,8 @@ def arbvgMbSceEignungGilt (entsandtNachDiesemTeil geschaeftsfuehrenderDirektor :
 
 /-- **Satz (Abs 1):** Zwei juristische Personen aus zwei Rechtsordnungen; die Umwandlung braucht zwei volle Jahre. -/
 theorem arbvg_mb_sce_gruendungsarten :
-    arbvgMbSceAbs1 (.neugruendung 2 2) ⟨2026, 1, 1⟩ = true ∧ arbvgMbSceAbs1 (.neugruendung 2 1) ⟨2026, 1, 1⟩ = false ∧
-    arbvgMbSceAbs1 (.neugruendung 1 2) ⟨2026, 1, 1⟩ = false ∧ arbvgMbSceAbs1 (.verschmelzung 2 2 true) ⟨2026, 1, 1⟩ = true ∧
+    arbvgMbSceAbs1 (.neugruendung 2 2 0) ⟨2026, 1, 1⟩ = true ∧ arbvgMbSceAbs1 (.neugruendung 2 1 0) ⟨2026, 1, 1⟩ = false ∧
+    arbvgMbSceAbs1 (.neugruendung 1 2 0) ⟨2026, 1, 1⟩ = false ∧ arbvgMbSceAbs1 (.verschmelzung 2 2 true) ⟨2026, 1, 1⟩ = true ∧
     arbvgMbSceAbs1 (.verschmelzung 2 2 false) ⟨2026, 1, 1⟩ = false ∧
     arbvgMbSceAbs1 (.verschmelzung 2 1 true) ⟨2026, 1, 1⟩ = false ∧
     arbvgMbSceAbs1 (.umwandlung true ⟨2024, 1, 1⟩) ⟨2026, 1, 1⟩ = true ∧
@@ -299,20 +331,30 @@ theorem arbvg_mb_sce_50 :
     arbvgMbSce50 [49, 1] = true ∧ arbvgMbSce50 [48, 1] = false ∧ arbvgMbSce50 [60, 0] = false ∧ arbvgMbSce50 [60] = false := by
   decide
 
-/-- **Satz (Abs 3):** Ein Drittel aus zwei Staaten beantragt: gilt; knapp darunter oder aus nur einem Staat: noch nicht. -/
+/-- **Satz (Abs 3):** Nach der Eintragung genügt ein Drittel aus zwei Staaten; vorher, knapp darunter oder aus nur einem Staat
+    noch nicht. -/
 theorem arbvg_mb_sce_antrag :
-    arbvgMbSceGeltung254 (.natuerliche 0 5) ⟨2026, 1, 1⟩ true true [30, 0] [10, 0] = .nochNicht ∧
-    arbvgMbSceGeltung254 (.natuerliche 1 5) ⟨2026, 1, 1⟩ true true [30, 3] [10, 1] = .gilt ∧
-    arbvgMbSceGeltung254 (.natuerliche 0 5) ⟨2026, 1, 1⟩ true true [30, 3] [9, 1] = .nochNicht ∧
-    arbvgMbSceGeltung254 (.natuerliche 0 5) ⟨2026, 1, 1⟩ true true [30, 20] [0, 0] = .gilt ∧
-    arbvgMbSceGeltung254 (.natuerliche 0 5) ⟨2026, 1, 1⟩ true false [30, 20] [0, 0] = .nichtErfasst ∧
-    arbvgMbSceGeltung254 (.natuerliche 0 5) ⟨2026, 1, 1⟩ false true [30, 20] [0, 0] = .nichtErfasst ∧
-    arbvgMbSceGeltung254 (.natuerliche 2 5) ⟨2026, 1, 1⟩ true true [30, 20] [0, 0] = .nichtErfasst ∧
-    arbvgMbSceGeltung254 (.neugruendung 2 2) ⟨2026, 1, 1⟩ true true [1] [] = .gilt := by decide
+    arbvgMbSceGeltung254 (.natuerliche 0 5) ⟨2026, 1, 1⟩ true true true [30, 0] [10, 0] = .nochNicht ∧
+    arbvgMbSceGeltung254 (.natuerliche 1 5) ⟨2026, 1, 1⟩ true true true [30, 3] [10, 1] = .gilt ∧
+    arbvgMbSceGeltung254 (.natuerliche 1 5) ⟨2026, 1, 1⟩ true true false [30, 3] [10, 1] = .nochNicht ∧
+    arbvgMbSceGeltung254 (.natuerliche 0 5) ⟨2026, 1, 1⟩ true true true [30, 3] [9, 1] = .nochNicht ∧
+    arbvgMbSceGeltung254 (.natuerliche 0 5) ⟨2026, 1, 1⟩ true true false [30, 20] [0, 0] = .gilt ∧
+    arbvgMbSceGeltung254 (.natuerliche 0 5) ⟨2026, 1, 1⟩ true false true [30, 20] [0, 0] = .nichtErfasst ∧
+    arbvgMbSceGeltung254 (.natuerliche 0 5) ⟨2026, 1, 1⟩ false true true [30, 20] [0, 0] = .nichtErfasst ∧
+    arbvgMbSceGeltung254 (.natuerliche 2 5) ⟨2026, 1, 1⟩ true true true [30, 20] [0, 0] = .unmoeglich ∧
+    arbvgMbSceGeltung254 (.neugruendung 2 2 1) ⟨2026, 1, 1⟩ true true false [1] [0] = .gilt := by decide
+
+/-- **Satz (Anträge je Staat):** Mehr Antragende als Beschäftigte in einem Staat oder eine andere Zahl der Staaten: keine
+    Entscheidung. -/
+theorem arbvg_mb_sce_antrag_unmoeglich :
+    arbvgMbSceGeltung254 (.natuerliche 0 5) ⟨2026, 1, 1⟩ true true true [30, 0] [10, 10] = .unmoeglich ∧
+    arbvgMbSceGeltung254 (.natuerliche 0 5) ⟨2026, 1, 1⟩ true true true [30, 3] [10] = .unmoeglich ∧
+    arbvgMbSceGeltung254 (.natuerliche 0 5) ⟨2026, 1, 1⟩ true true true [30] [10, 1] = .unmoeglich ∧
+    arbvgMbSceGeltung254 (.natuerliche 0 5) ⟨2026, 1, 1⟩ true true true [3, 3] [3, 3] = .gilt := by decide
 
 /-- **Satz (Begriffe):** Beteiligte je Gründungsart und betroffene Einheiten. -/
 theorem arbvg_mb_sce_begriffe :
-    arbvgMbSceBeteiligte255 (.neugruendung 3 2) = 3 ∧ arbvgMbSceBeteiligte255 (.verschmelzung 2 2 true) = 2 ∧
+    arbvgMbSceBeteiligte255 (.neugruendung 3 2 0) = 3 ∧ arbvgMbSceBeteiligte255 (.neugruendung 2 2 3) = 5 ∧ arbvgMbSceBeteiligte255 (.verschmelzung 2 2 true) = 2 ∧
     arbvgMbSceBeteiligte255 (.umwandlung true ⟨2020, 1, 1⟩) = 1 ∧
     arbvgMbSceBeteiligte255 (.natuerliche 1 5) = 6 ∧ arbvgMbSceBetroffen255 ja true = ja ∧
     arbvgMbSceBetroffen255 ja false = nein ∧ arbvgMbSceBetroffen255 offen true = offen := by decide
@@ -320,8 +362,10 @@ theorem arbvg_mb_sce_begriffe :
 /-- **Satz (Aufforderung):** Bei Unterzeichnung am 29. Jänner 2026 spätestens am 1. Jänner (Feiertag, nicht verschoben); in den
     Fällen des Abs 3 unmittelbar nach der Schwelle. -/
 theorem arbvg_mb_sce_aufforderung :
-    arbvgMbSceAufforderung257 (.neugruendung 2 2) false ⟨2026, 1, 29⟩ = .spaetestens (Datum.toTag ⟨2026, 1, 1⟩) ∧
+    arbvgMbSceAufforderung257 (.neugruendung 2 2 0) false ⟨2026, 1, 29⟩ = .spaetestens (Datum.toTag ⟨2026, 1, 1⟩) ∧
     arbvgMbSceAufforderung257 (.natuerliche 0 5) true ⟨2026, 1, 29⟩ = .spaetestens (Datum.toTag ⟨2026, 1, 1⟩) ∧
+    arbvgMbSceAufforderung257 (.neugruendung 2 2 0) false ⟨2006, 8, 17⟩ = .nichtInKraft ∧
+    arbvgMbSceAufforderung257 (.neugruendung 2 2 0) false ⟨2006, 8, 18⟩ = .spaetestens (Datum.toTag ⟨2006, 7, 21⟩) ∧
     arbvgMbSceAufforderung257 (.natuerliche 0 5) false ⟨2026, 1, 29⟩ = .unmittelbarNachSchwelle ∧
     arbvgMbSceAufforderung257 (.umwandlung true ⟨2020, 1, 1⟩) false ⟨2026, 1, 29⟩ = .nachP215 ∧
     arbvgMbSceAufforderung257 (.verschmelzung 2 2 true) false ⟨2026, 1, 29⟩ = .nachP215 := by decide +kernel
@@ -329,35 +373,35 @@ theorem arbvg_mb_sce_aufforderung :
 /-- **Satz (Hälfte statt Viertel):** Bei der Neugründung genügt erst die Hälfte (299 von 600 nur mit Beschluss), bei der
     Verschmelzung schon ein Viertel; die besondere Mehrheit ebenso. -/
 theorem arbvg_mb_sce_schwellen :
-    arbvgMbSceMitbestimmung257 (.neugruendung 2 2) .vereinbart true 300 600 false = .angewendet ∧
-    arbvgMbSceMitbestimmung257 (.neugruendung 2 2) .vereinbart true 299 600 false = .nichtAngewendet ∧
-    arbvgMbSceMitbestimmung257 (.neugruendung 2 2) .vereinbart true 299 600 true = .angewendet ∧
+    arbvgMbSceMitbestimmung257 (.neugruendung 2 2 0) .vereinbart true 300 600 false = .angewendet ∧
+    arbvgMbSceMitbestimmung257 (.neugruendung 2 2 0) .vereinbart true 299 600 false = .nichtAngewendet ∧
+    arbvgMbSceMitbestimmung257 (.neugruendung 2 2 0) .vereinbart true 299 600 true = .angewendet ∧
     arbvgMbSceMitbestimmung257 (.verschmelzung 2 2 true) .vereinbart true 150 600 false = .angewendet ∧
     arbvgMbSceMitbestimmung257 (.umwandlung true ⟨2020, 1, 1⟩) .vereinbart true 1 600 false = .angewendet ∧
-    arbvgMbSceBesondereMehrheit257 (.natuerliche 0 5) 299 600 = some false ∧
-    arbvgMbSceBesondereMehrheit257 (.natuerliche 0 5) 300 600 = some true ∧
-    arbvgMbSceBesondereMehrheit257 (.verschmelzung 2 2 true) 150 600 = some true ∧
-    arbvgMbSceBesondereMehrheit257 (.verschmelzung 2 2 true) 149 600 = some false ∧
-    arbvgMbSceBesondereMehrheit257 (.umwandlung true ⟨2020, 1, 1⟩) 600 600 = none := by decide
+    arbvgMbSceBesondereMehrheit257 (.natuerliche 0 5) 299 600 = .nichtNoetig ∧
+    arbvgMbSceBesondereMehrheit257 (.natuerliche 0 5) 300 600 = .noetig ∧
+    arbvgMbSceBesondereMehrheit257 (.verschmelzung 2 2 true) 150 600 = .noetig ∧
+    arbvgMbSceBesondereMehrheit257 (.verschmelzung 2 2 true) 149 600 = .nichtNoetig ∧
+    arbvgMbSceBesondereMehrheit257 (.umwandlung true ⟨2020, 1, 1⟩) 600 600 = .minderungAusgeschlossen := by decide
 
-/-- **Satz (§ 110, Niveau, Eignung):** § 110 nur außerhalb des VII. Teiles; das Niveau darf nicht sinken (1/3 auf 1/4 reicht
-    nicht); Eignungserfordernisse nur für geschäftsführende Direktoren. -/
+/-- **Satz (§ 110, Niveau, Eignung):** § 110 nur außerhalb des VII. Teiles; ein kleinerer Anteil genügt nicht (1/3 auf 1/4), ein gleicher oder
+    größerer ist nur notwendig; Eignungserfordernisse nur für geschäftsführende Direktoren. -/
 theorem arbvg_mb_sce_niveau :
-    arbvgMbSceP110 true = false ∧ arbvgMbSceP110 false = true ∧ arbvgMbSceNiveau257 1 3 1 3 = some true ∧
-    arbvgMbSceNiveau257 1 4 1 3 = some false ∧ arbvgMbSceNiveau257 2 5 1 3 = some true ∧ arbvgMbSceEignungGilt true false = false ∧
+    arbvgMbSceP110 true = false ∧ arbvgMbSceP110 false = true ∧ arbvgMbSceNiveau257 1 3 1 3 = some offen ∧
+    arbvgMbSceNiveau257 1 4 1 3 = some nein ∧ arbvgMbSceNiveau257 2 5 1 3 = some offen ∧ arbvgMbSceEignungGilt true false = false ∧
     arbvgMbSceEignungGilt true true = true ∧ arbvgMbSceEignungGilt false false = true := by decide
 
 /-- **Satz (Ränder):** Eine einzige Genossenschaft verschmilzt nicht; eine natürliche Person genügt, keine nicht; unmögliche
     Zahlen und die Zeit vor dem 18. August 2006 werden nicht entschieden. -/
 theorem arbvg_mb_sce_raender :
     arbvgMbSceAbs1 (.verschmelzung 1 2 true) ⟨2026, 1, 1⟩ = false ∧ arbvgMbSceNatuerlich (.natuerliche 0 1) = true ∧
-    arbvgMbSceNatuerlich (.natuerliche 0 0) = false ∧ arbvgMbSceNatuerlich (.neugruendung 2 2) = false ∧
-    arbvgMbSceGeltung254 (.natuerliche 0 5) ⟨2026, 1, 1⟩ true true [3] [4] = .unmoeglich ∧
-    arbvgMbSceGeltung254 (.neugruendung 2 2) ⟨2006, 8, 17⟩ true true [1] [] = .nichtInKraft ∧
-    arbvgMbSceGeltung254 (.neugruendung 2 2) ⟨2006, 8, 18⟩ true true [1] [] = .gilt ∧
-    arbvgMbSceBesondereMehrheit257 (.neugruendung 2 2) 2 1 = none ∧
-    arbvgMbSceGeltung254 (.natuerliche 0 5) ⟨2026, 1, 1⟩ true true [2, 1] [2, 1] = .gilt ∧
-    arbvgMbSceBesondereMehrheit257 (.neugruendung 2 2) 1 1 = some true ∧ arbvgMbSceNiveau257 1 1 1 1 = some true ∧
+    arbvgMbSceNatuerlich (.natuerliche 0 0) = false ∧ arbvgMbSceNatuerlich (.neugruendung 2 2 0) = false ∧
+    arbvgMbSceGeltung254 (.natuerliche 0 5) ⟨2026, 1, 1⟩ true true true [3] [4] = .unmoeglich ∧
+    arbvgMbSceGeltung254 (.neugruendung 2 2 0) ⟨2006, 8, 17⟩ true true true [1] [0] = .nichtInKraft ∧
+    arbvgMbSceGeltung254 (.neugruendung 2 2 0) ⟨2006, 8, 18⟩ true true false [1] [0] = .gilt ∧
+    arbvgMbSceBesondereMehrheit257 (.neugruendung 2 2 0) 2 1 = .unmoeglich ∧
+    arbvgMbSceGeltung254 (.natuerliche 0 5) ⟨2026, 1, 1⟩ true true true [2, 1] [2, 1] = .gilt ∧
+    arbvgMbSceBesondereMehrheit257 (.neugruendung 2 2 0) 1 1 = .noetig ∧ arbvgMbSceNiveau257 1 1 1 1 = some offen ∧
     arbvgMbSceNiveau257 1 0 1 3 = none ∧ arbvgMbSceNiveau257 1 3 4 3 = none := by decide +kernel
 
 end AustrianLawLean.ArbVG.EuropaeischeGenossenschaft254

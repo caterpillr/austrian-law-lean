@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.ArbVG.SeBeschluesse221
 
 /-!
 # Mitbestimmung kraft Gesetzes in der Europäischen Gesellschaft: Wann, in welcher Form, wie viele Sitze (§§ 244 bis 246 ArbVG)
@@ -39,20 +40,20 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 26. Dezember 2026, Justiz, Rechtssätze mit der Suche ‚ArbVG §…‘: § 244, § 245, § 246 (je 0 Treffer; das Suchformat findet nicht jede Entscheidung). Zusätzlich am 26. Dezember 2026 Suche mit Suchworten: ‚Europäische Gesellschaft Mitbestimmung‘ (Justiz, Rechtssätze 0 Treffer; Entscheidungstexte 9, gesichtet, keine zu den §§ 244 bis 272), ‚SE-Betriebsrat‘ (VwGH, Entscheidungstexte 0 Treffer). VfGH nicht abgefragt. Urteile des EuGH nicht geladen und nicht zitiert.
 
-## Spannungen
-
-
 ## Befunde
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * § 244 Abs 1 Z 2 nennt nicht die Zustimmung des zuständigen Organs jeder beteiligten Gesellschaft, die Art. 7 Abs. 1 Buchstabe b der
-  Richtlinie 2001/86/EG für die Auffangregelung zusätzlich verlangt. Ob das an anderer Stelle geregelt ist, wurde nicht geprüft.
+  Richtlinie 2001/86/EG für die Auffangregelung zusätzlich verlangt. Das ist dieselbe Lücke wie bei § 232; die Spannung dazu führt
+  `ArbVG/SeBetriebsrat232`. Hier wird sie nicht noch einmal geführt.
 * § 244 Abs 3 und 5 regeln keinen Gleichstand; das Modell antwortet dann `offen` (`arbvgMbForm244`).
 * § 245 Abs 1 und § 246 Abs 1 nennen keine Rundungsregel und keine Verteilungsmethode.
 
 **Annahmen:**
 
+* Bei der Umwandlung mit Mitbestimmung ist ein Beschluss nach § 227 Abs 1 unwirksam (§ 227 Abs 2): Er zählt nicht
+  (`arbvgMbWegWirksam244`), ebenso wenig wiederaufgenommene Verhandlungen, die einen solchen Beschluss voraussetzen.
 * Der VI. Teil gilt seit 8. Oktober 2004 (§ 272 Abs 16). Die Funktionen ohne Datum gelten für Sachverhalte seit diesem Tag.
 * §§ 245 und 246 stehen im 3. Hauptstück: Sie gelten nur für die Mitbestimmung kraft Gesetzes, nicht für eine vereinbarte (§ 232 Abs 2).
 * Arbeitnehmerzahlen sind Kopfzahlen aller beteiligten Gesellschaften; die Prozentschwellen werden ohne Rundung verglichen.
@@ -66,7 +67,7 @@ Die Unterrichtung nach § 244 Abs 4 ist eine Verfahrenspflicht ohne eigene Recht
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 244 bis 246 ArbVG; Art. 7 RL 2001/86/EG | `arbvg_mb_244_unmoegliche_eingaben`, `arbvg_mb_246_raender`, `arbvg_mb_244_weg`, `arbvg_mb_244_schwellen`, `arbvg_mb_244_bedingung_notwendig`, `arbvg_mb_244_form`, `arbvg_mb_245_anteil`, `arbvg_mb_246_anteile`, `arbvg_mb_246_zusatzsitz`, `arbvg_mb_246_aenderung`
+-- Modultabelle: §§ 244 bis 246 ArbVG; Art. 7 RL 2001/86/EG | `arbvg_mb_244_unmoegliche_eingaben`, `arbvg_mb_246_raender`, `arbvg_mb_244_weg`, `arbvg_mb_244_schwellen`, `arbvg_mb_244_umwandlung_beschluss227`, `arbvg_mb_244_bedingung_notwendig`, `arbvg_mb_244_form`, `arbvg_mb_245_anteil`, `arbvg_mb_246_anteile`, `arbvg_mb_246_zusatzsitz`, `arbvg_mb_246_aenderung`
 
 namespace AustrianLawLean.ArbVG.MitbestimmungKraftGesetzes244
 
@@ -125,9 +126,26 @@ def arbvgMbAnwendungMit (verschmelzungKehrwert : Nat) (form : Gruendungsform) (w
     | .verschmelzung => if arbvgMbAnteilErreicht verschmelzungKehrwert erfasst gesamt || beschluss then .angewendet else .nichtAngewendet
     | .holding | .tochter => if arbvgMbAnteilErreicht 2 erfasst gesamt || beschluss then .angewendet else .nichtAngewendet
 
+/-- Dieselbe Gründungsform in der Aufzählung des § 210 (für § 227 Abs 2). -/
+def arbvgMbForm227 : Gruendungsform → AustrianLawLean.ArbVG.SeGeltung208.Gruendungsform
+  | .verschmelzung => .verschmelzung
+  | .holding => .holding
+  | .tochter => .tochter
+  | .umwandlung => .umwandlung
+
+/-- **§ 227 Abs 2 im Weg des § 244 Abs 1:** Ist der Beschluss nach § 227 Abs 1 ausgeschlossen (Umwandlung mit Mitbestimmung,
+    `ArbVG.SeBeschluesse221.seAbbruchAusgeschlossen227`), zählt er nicht; die nach § 227 Abs 3 wieder aufgenommenen Verhandlungen
+    setzen ihn voraus und zählen dann auch nicht. -/
+def arbvgMbWegWirksam244 (form : Gruendungsform) (besteht : Bool) : Weg → Weg
+  | .vereinbart => .vereinbart
+  | .ohne abgelaufen vereinbarung beschluss wieder =>
+    if AustrianLawLean.ArbVG.SeBeschluesse221.seAbbruchAusgeschlossen227 (arbvgMbForm227 form) besteht then
+      .ohne abgelaufen vereinbarung false false
+    else .ohne abgelaufen vereinbarung beschluss wieder
+
 /-- **§ 244 Abs 1 und 2:** Kommt die Mitbestimmung kraft Gesetzes in der Europäischen Gesellschaft zur Anwendung?
     ‚Nur dann‘ ist eine notwendige Bedingung: Ohne sie ist das Ergebnis ‚nicht angewendet‘, mit ihr zusammen mit einem Weg des
-    Abs 1 ‚angewendet‘.
+    Abs 1 ‚angewendet‘. Ein nach § 227 Abs 2 unwirksamer Beschluss zählt nicht.
     @key 10008329/p244/abs2/satz1
     @key 10008329/p244/abs2/z1
     @key 10008329/p244/abs2/z2/satz1
@@ -137,7 +155,7 @@ def arbvgMbAnwendungMit (verschmelzungKehrwert : Nat) (form : Gruendungsform) (w
     @key 10008329/p244/abs2/z3/lita
     @key 10008329/p244/abs2/z3/litb -/
 def arbvgMbAnwendung244 (form : Gruendungsform) (weg : Weg) (besteht : Bool) (erfasst gesamt : Nat) (beschluss : Bool) : Anwendung :=
-  arbvgMbAnwendungMit 4 form weg besteht erfasst gesamt beschluss
+  arbvgMbAnwendungMit 4 form (arbvgMbWegWirksam244 form besteht weg) besteht erfasst gesamt beschluss
 
 /-! ## Form der Mitbestimmung (§ 244 Abs 3 bis 5) -/
 
@@ -267,7 +285,7 @@ def arbvgMbAenderung246 (alt neu : Nat) : Nat × Nat := (alt - neu, neu - alt)
     Arbeitnehmervertreter als Mitglieder oder keine Mitglieder: keine Aussage; ebenso ohne Arbeitnehmer. -/
 theorem arbvg_mb_244_unmoegliche_eingaben :
     arbvgMbAnwendung244 .holding .vereinbart true 100 100 false = .angewendet ∧
-    arbvgMbAnwendung244 .umwandlung (.ohne true false false true) true 1 100 false = .nichtAngewendet ∧
+    arbvgMbAnwendung244 .holding (.ohne true false false true) true 60 100 false = .nichtAngewendet ∧
     arbvgMbHoechsterAnteil245 [(2, 1)] = none ∧ arbvgMbHoechsterAnteil245 [(0, 0)] = none ∧
     arbvgMbHoechsterAnteil245 [(1, 1)] = some (1, 1) ∧ arbvgMbSitze245 (3, 2) 4 = none ∧ arbvgMbSitze245 (0, 0) 4 = none ∧
     arbvgMbSitze245 (1, 1) 4 = some 4 ∧ arbvgMbVerteilung246 1 [⟨"AT", 0, 1⟩] = .offen := by decide
@@ -291,6 +309,18 @@ theorem arbvg_mb_244_weg :
     arbvgMbWeg244 .vereinbart = true ∧ arbvgMbWeg244 (.ohne true false false false) = true ∧
     arbvgMbWeg244 (.ohne false false false false) = false ∧ arbvgMbWeg244 (.ohne true true false false) = false ∧
     arbvgMbWeg244 (.ohne true false true false) = false := by decide
+
+/-- **Satz (§ 227 Abs 2):** Bei der Umwandlung mit Mitbestimmung sperrt weder ein Beschluss nach § 227 Abs 1 noch eine
+    Wiederaufnahme; bei der Holding sperrt der Beschluss. Ebenso gibt § 227 selbst den Beschluss als ausgeschlossen aus. -/
+theorem arbvg_mb_244_umwandlung_beschluss227 :
+    arbvgMbAnwendung244 .umwandlung (.ohne true false true false) true 1 100 false = .angewendet ∧
+    arbvgMbAnwendung244 .umwandlung (.ohne true false false true) true 1 100 false = .angewendet ∧
+    arbvgMbAnwendung244 .umwandlung (.ohne true false true false) false 1 100 false = .nichtAngewendet ∧
+    arbvgMbAnwendung244 .umwandlung (.ohne false false true false) true 1 100 false = .nichtAngewendet ∧
+    arbvgMbAnwendung244 .umwandlung (.ohne true true true false) true 1 100 false = .nichtAngewendet ∧
+    arbvgMbAnwendung244 .holding (.ohne true false true false) true 60 100 false = .nichtAngewendet ∧
+    AustrianLawLean.ArbVG.SeBeschluesse221.seAbbruchbeschluss .umwandlung true ⟨10, 8, 2, 100, 80, 20, 2⟩ = .ausgeschlossen := by
+  decide
 
 /-- **Satz (25 und 50 Prozent, § 244 Abs 2):** Verschmelzung: 250 von 1 000 genügt, 249 nur mit Beschluss; Holding und Tochter:
     500 genügt, 499 nur mit Beschluss. -/

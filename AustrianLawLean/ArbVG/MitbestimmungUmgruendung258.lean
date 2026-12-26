@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.ArbVG.MitbestimmungKraftGesetzes244
+import AustrianLawLean.ArbVG.SeSitze215
 
 /-!
 # Mitbestimmung bei grenzüberschreitender Verschmelzung, Umwandlung und Spaltung (§§ 258 bis 271 ArbVG)
@@ -126,6 +127,57 @@ Abgefragt am 26. Dezember 2026, Justiz, Rechtssätze mit der Suche ‚ArbVG §�
 
 ## Spannungen
 
+### Mehr als vier Fünftel des Schwellenwerts
+**Art:** Unionsrecht
+
+**Wortlaut:** § 258 Abs 1 Z 1: „die 80% des Schwellenwerts entspricht“ (§ 263 Abs 1 Z 1 und § 267 Abs 1 Z 1 ebenso).
+
+**Richtlinie:** Die Richtlinie (EU) 2019/2121 verwendet in ihren Vorschriften (Art. 86l, 133 und 160l der Richtlinie (EU) 2017/1132) ebenfalls
+‚entspricht‘; Erwägungsgrund 36 spricht dagegen davon, dass ‚diese Verhandlungen durch das Erreichen von vier Fünfteln des anwendbaren
+nationalen Schwellenwerts ausgelöst wurden‘.
+
+**Modell:** ab 80 % `ja` (gekennzeichnete Lesart ‚mindestens‘, sonst stünde eine Firma mit 401 Beschäftigten schlechter als eine mit
+400); die wörtliche Gegenlesart ist `ArbVG.MitbestimmungUmgruendung258.arbvgMbSchwelleGenau`.
+
+### Ein Drittel nach § 260 Abs 4, Beschluss nach § 244 Abs 2 Z 2 lit b
+**Art:** Unionsrecht
+
+**Wortlaut:** § 260 Abs 4: „an die Stelle des in dieser Bestimmung festgelegten Anteiles von mindestens 25% der Gesamtzahl der Arbeitnehmer
+aller beteiligten Gesellschaften der Anteil von mindestens einem Drittel“. § 244 Abs 2 Z 2 lit b verlangt für den Beschluss des
+Verhandlungsgremiums weiter einen Anteil von „weniger als 25%“; wörtlich wäre bei 30 % auch ein Beschluss wirkungslos.
+
+**Richtlinie:** Art. 133 Abs. 3 Buchstabe e der Richtlinie (EU) 2017/1132: ‚Für die Zwecke dieses Kapitels wird jedoch der prozentuale Anteil,
+der nach Artikel 7 Absatz 2 Unterabsatz 1 Buchstabe b der Richtlinie 2001/86/EG für die Anwendung der Auffangregelung des Anhangs Teil 3
+jener Richtlinie erforderlich ist, von 25 % auf 33 1/3 % angehoben‘. Art. 7 Abs. 2 Buchstabe b nennt 25 % in beiden Unterfällen.
+
+**Modell:** der Beschluss greift auch bei einem Anteil zwischen 25 % und einem Drittel (`ArbVG.MitbestimmungUmgruendung258.arbvgMbKraftGesetzes`).
+
+### Abbruchbeschluss trotz Mitbestimmung bei Umwandlung und Spaltung
+**Art:** Unionsrecht
+
+**Wortlaut:** § 265 Abs 1: „dass in jenen Fällen, in denen in diesen Bestimmungen nach der Art der Gründung der Europäischen Gesellschaft
+unterschieden wird, die für den Fall der Gründung durch Umwandlung geltende Rechtsvorschrift anzuwenden ist“ (§ 269 Abs 1 ebenso). Danach
+wäre § 227 Abs 2 anzuwenden, der bei der Umwandlung mit Mitbestimmung den Beschluss verbietet; ausgeschlossen sind im VIII. Teil
+ausdrücklich nur § 227 Abs 3 und 4.
+
+**Richtlinie:** Art. 86l Abs. 4 Buchstabe a der Richtlinie (EU) 2017/1132 in der Fassung der Richtlinie (EU) 2019/2121 lässt das besondere
+Verhandlungsgremium mit zwei Dritteln beschließen, ‚dass keine Verhandlungen eröffnet oder bereits eröffnete Verhandlungen beendet werden
+und die Mitbestimmungsregelung angewendet wird, die im Zuzugsmitgliedstaat gilt‘ (Art. 160l Abs. 4 Buchstabe a entsprechend).
+
+**Modell:** ein Beschluss zählt auch bei bestehender Mitbestimmung und führt zu § 110 (`ArbVG.MitbestimmungUmgruendung258.arbvgMbKraftGesetzes`);
+in der Europäischen Gesellschaft gilt dagegen § 227 Abs 2 (`ArbVG.MitbestimmungKraftGesetzes244.arbvgMbAnwendung244`).
+
+### Nachlauf bei Verschmelzungen vor dem 1. August 2023
+**Art:** Novelle
+
+**Wortlaut:** § 262 Abs 2: „gelten für die Dauer von vier Jahren nach Wirksamwerden der grenzüberschreitenden Verschmelzung“. Die Fassung bis
+zum 31. Juli 2023 (`NOR40091863`) gab nur für die nachfolgende innerstaatliche Verschmelzung einen Schutz und nannte „eine Dauer von fünf
+Jahren nach Wirksamwerden der grenzüberschreitenden Verschmelzung“. § 272 Abs 38 setzt die neue Fassung mit 1. August 2023 in Kraft, ohne
+eine Übergangsregel für Verschmelzungen, die vorher wirksam wurden.
+
+**Modell:** bis zum 31. Juli 2023 die alte Fassung; danach gilt die neue, nur im fünften Jahr nach einer alten Verschmelzung bei nachfolgender
+innerstaatlicher Verschmelzung ist es `offen`, weil fünf und vier Jahre dort verschieden ausgehen
+(`ArbVG.MitbestimmungUmgruendung258.arbvgMbNachfolge`).
 
 ## Befunde
 
@@ -138,14 +190,15 @@ Abgefragt am 26. Dezember 2026, Justiz, Rechtssätze mit der Suche ‚ArbVG §�
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* „80% des Schwellenwerts entspricht“: Ob mehr als 80 % ebenso zählen, sagt der Wortlaut nicht; das Modell antwortet darüber `offen`
-  (`arbvgMbSchwelle80`).
 * Die Spaltung nennt nur Gesellschaften, die ihren Sitz im Inland „haben“; bei Verschmelzung und Umwandlung genügt „haben werden“.
 
 **Annahmen:**
 
 * Arbeitnehmerzahlen als Summe über die Messpunkte der letzten sechs Monate vor Offenlegung des Plans, geteilt durch die Zahl der Messpunkte.
 * Ob das österreichische Recht geringere Mitbestimmung vorsieht und ob Arbeitnehmer anderer Staaten denselben Anspruch haben, sind Eingaben.
+* `arbvgMbRegime` und `arbvgMbNachfolge` nehmen einen Tag entgegen. Die übrigen Funktionen ohne Datum gelten für Vorhaben unter dem
+  VIII. Teil in der Fassung seit 1. August 2023; für frühere Vorhaben geben sie keine Aussage (so hatte § 261 Abs 1 alt keine Bedingung
+  der bestehenden Mitbestimmung für den Verzicht).
 
 ## Nicht modelliert
 
@@ -154,7 +207,7 @@ Abgefragt am 26. Dezember 2026, Justiz, Rechtssätze mit der Suche ‚ArbVG §�
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 258 bis 271 ArbVG; RL (EU) 2017/1132 | `arbvg_mb_schwelle_80`, `arbvg_mb_umgruendung_geltung`, `arbvg_mb_eine_gesellschaft_genuegt`, `arbvg_mb_umgruendung_sitz_und_zeit`, `arbvg_mb_umgruendung_drittel`, `arbvg_mb_umgruendung_verzicht`, `arbvg_mb_umgruendung_umfang`, `arbvg_mb_261_entsendungsgremium`, `arbvg_mb_vier_jahre`, `arbvg_mb_umgruendung_raender`
+-- Modultabelle: §§ 258 bis 271 ArbVG; RL (EU) 2017/1132 | `arbvg_mb_schwelle_80`, `arbvg_mb_umgruendung_geltung`, `arbvg_mb_eine_gesellschaft_genuegt`, `arbvg_mb_umgruendung_sitz_und_zeit`, `arbvg_mb_umgruendung_drittel`, `arbvg_mb_umgruendung_beschluss227`, `arbvg_mb_umgruendung_verzicht`, `arbvg_mb_umgruendung_umfang`, `arbvg_mb_261_entsendungsgremium`, `arbvg_mb_vier_jahre`, `arbvg_mb_nachlauf_alt`, `arbvg_mb_umgruendung_raender`
 
 namespace AustrianLawLean.ArbVG.MitbestimmungUmgruendung258
 
@@ -203,12 +256,12 @@ def arbvgMbSchwelleGenau (g : Gesellschaft) : Bool := decide (g.monate ≠ 0 ∧
 /-- Lesart ‚mindestens‘: 80 % oder mehr. -/
 def arbvgMbSchwelleMindestens (g : Gesellschaft) : Bool := decide (g.monate ≠ 0 ∧ 4 * g.schwelle * g.monate ≤ 5 * g.summe)
 
-/-- **Z 1 der §§ 258, 263 und 267:** Ein Durchschnitt, der 80 % des Schwellenwerts entspricht. Genau 80 %: ja. Darunter: nein.
-    Darüber: offen, denn der Wortlaut sagt ‚entspricht‘ (ohne ‚mindestens‘). Ohne Messpunkte: offen. -/
+/-- **Z 1 der §§ 258, 263 und 267:** Ein Durchschnitt, der 80 % des Schwellenwerts entspricht. Ab 80 % ja (gekennzeichnete Lesart
+    ‚mindestens‘, siehe Spannungen: die wörtliche Gegenlesart ist `arbvgMbSchwelleGenau`), darunter nein. Ohne Messpunkte oder
+    Schwelle: offen. -/
 def arbvgMbSchwelle80 (g : Gesellschaft) : Wertung :=
   if g.monate = 0 ∨ g.schwelle = 0 then offen
-  else if arbvgMbSchwelleGenau g then ja
-  else if arbvgMbSchwelleMindestens g then offen
+  else if arbvgMbSchwelleMindestens g then ja
   else nein
 
 /-- **§§ 258 Abs 2, 263 Abs 2, 267 Abs 2:** Weniger Mitbestimmung, gemessen am Anteil der Arbeitnehmervertreter (Zähler, Nenner)
@@ -250,7 +303,8 @@ def arbvgMbSitzErfasst (art : Vorhaben) : Sitz → Wertung
 
 /-- **§§ 258 Abs 1 und 3, 263 Abs 1 und 3, 267 Abs 1 und 3:** Welches Regime gilt? `seFall`: bei der Verschmelzung durch Aufnahme
     durch eine SE, bei der Umwandlung einer SE, bei der Spaltung, deren begünstigte Gesellschaft eine SE ist (dann VI. Teil).
-    Sonst gilt das Hauptstück, wenn eine der Z 1 bis 3 erfüllt ist; steht fest, dass keine erfüllt ist, bleibt § 110.
+    Sonst gilt das Hauptstück, wenn eine der Z 1 bis 3 erfüllt ist; steht fest, dass keine erfüllt ist, bleibt § 110. `tag`: der Tag,
+    für den die Rechtslage gefragt ist. Ohne Angabe einer Gesellschaft ist Z 1 offen.
     @key 10008329/p258/abs1/satz1
     @key 10008329/p258/abs1/satz2
     @key 10008329/p258/abs1/z1
@@ -285,7 +339,8 @@ def arbvgMbRegime (art : Vorhaben) (seFall : Bool) (m : Merkmale) (tag : Datum) 
     | .ja =>
       if seFall then .teil6
       else
-        let z1 := m.gesellschaften.foldl (fun w g => oder w (arbvgMbSchwelle80 g)) nein
+        let z1 := if m.gesellschaften.isEmpty then offen
+          else m.gesellschaften.foldl (fun w g => oder w (arbvgMbSchwelle80 g)) nein
         match oder z1 (oder m.geringererUmfang m.keinGleicherAnspruchAusland) with
         | .ja => .hauptstueck
         | .nein => .p110
@@ -351,6 +406,8 @@ def arbvgMbForm : Vorhaben → Gruendungsform
 /-- **§§ 260 Abs 2 und 4, 261 Abs 1:** Mitbestimmung kraft Gesetzes nach dem VIII. Teil. Verzicht auf Verhandlungen (nur bei der
     Verschmelzung, § 261) führt ohne § 244 dorthin, wenn in einer beteiligten Gesellschaft Mitbestimmung besteht; sonst gilt § 244
     mit einem Drittel statt einem Viertel. § 227 Abs 3 und 4 sind nicht anzuwenden: `wiederaufgenommen` wird hier nicht beachtet.
+    § 227 Abs 2 wird hier nicht angewendet (Art. 86l Abs. 4 Buchstabe a der Richtlinie (EU) 2017/1132, siehe Spannungen): Ein
+    Beschluss zählt auch bei bestehender Mitbestimmung.
     @key 10008329/p260/abs4
     @key 10008329/p261/abs1/satz3
     @key 10008329/p261/abs1/satz4
@@ -433,12 +490,18 @@ inductive Besetzung where
     @key 10008329/p261/abs5/satz3 -/
 def arbvgMbBesetzungAusland (staatRegelt : Bool) : Besetzung := if staatRegelt then .nachRechtDesStaates else .entsendungsgremium
 
+/-- Steht jeder Staat nur einmal in der Verteilung? -/
+def arbvgMbStaatenEindeutig (l : List (String × Nat)) : Bool := decide (l.map (·.1)).Nodup
+
 /-- **§ 261 Abs 6:** Neu zu entscheiden ist, wenn die Änderung der Struktur oder der Arbeitnehmerzahl eine andere Verteilung
     bedingt hätte als die erste (`nun` ist die Verteilung, die die neue Lage ergäbe) oder gegebenenfalls eine andere Entsendung
-    der österreichischen Arbeitnehmervertreter (`andereEntsendung`).
+    der österreichischen Arbeitnehmervertreter (`andereEntsendung`). Verglichen werden Paare (Staat, Sitze) ohne Rücksicht auf die
+    Reihenfolge; ein fehlender Staat hat null Sitze. `none`: ein Staat steht zweimal in einer Verteilung.
     @key 10008329/p261/abs6 -/
-def arbvgMbNeuEntscheiden261 (erste nun : List Nat) (andereEntsendung : Bool) : Option Bool :=
-  if erste.length ≠ nun.length then none else some (erste != nun || andereEntsendung)
+def arbvgMbNeuEntscheiden261 (erste nun : List (String × Nat)) (andereEntsendung : Bool) : Option Bool :=
+  if !(arbvgMbStaatenEindeutig erste && arbvgMbStaatenEindeutig nun) then none
+  else some (!AustrianLawLean.ArbVG.SeSitze215.seGleicheElemente (erste.filter (fun p => p.2 != 0)) (nun.filter (fun p => p.2 != 0))
+    || andereEntsendung)
 
 /-! ## Nachfolgende Umgründungen (§§ 262, 266, 270) -/
 
@@ -450,14 +513,26 @@ inductive Nachregime where
   /-- Die bisherigen Regeln gelten vier Jahre weiter. -/
   | bisherige
   | offen
-  /-- Die Regel greift nicht (SE-Fall, Vorfall vor Wirksamwerden). -/
+  /-- Die Regel greift nicht (SE-Fall, Ereignis vor Wirksamwerden, kein Fall der früheren Fassung). -/
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- **§§ 262, 266 und 270:** nach Wirksamwerden der grenzüberschreitenden Umgründung (`wirksam`): bei einer nachfolgenden
-    innerstaatlichen Umgründung § 110, bei einer grenzüberschreitenden der VIII. Teil; führt das zu einer Minderung im Sinne des
-    § 221 Abs 4, gelten die bisherigen Regeln vier Jahre ab Wirksamwerden weiter (Zeitablauf, ohne Verschiebung; der letzte Tag
-    zählt mit). `seFall`: §§ 258 Abs 3, 263 Abs 3 oder 267 Abs 3 erster Satz (dann nicht diese Regel).
+/-- Die Frist von `jahre` Jahren ab Wirksamwerden läuft noch (Zeitablauf ohne Verschiebung, der letzte Tag zählt mit). -/
+def arbvgMbNachlauf (jahre : Nat) (minderung : Wertung) (grund : Nachregime) (wirksam tag : Datum) : Nachregime :=
+  if Datum.le tag (wirksam.plusJahre jahre) then
+    match minderung with
+    | .ja => .bisherige
+    | .offen => .offen
+    | .nein => grund
+  else grund
+
+/-- **§§ 262, 266 und 270:** nach Wirksamwerden der grenzüberschreitenden Umgründung (`wirksam`, Art `ursprung`): bei einer
+    nachfolgenden innerstaatlichen Umgründung (`nachfolge` am Tag `tag`) § 110, bei einer grenzüberschreitenden der VIII. Teil; führt
+    das zu einer Minderung im Sinne des § 221 Abs 4, gelten die bisherigen Regeln vier Jahre ab Wirksamwerden weiter.
+    Bis zum 31. Juli 2023 galt die frühere Fassung des § 262: nur für Verschmelzungen (VIII. Teil seit 15. Dezember 2007), nur die
+    nachfolgende innerstaatliche Verschmelzung, fünf Jahre. Der Text enthält keine Übergangsregel: Nach dem 31. Juli 2023 gilt für
+    eine ältere Verschmelzung die neue Fassung; wo fünf und vier Jahre verschieden ausgingen, ist es `offen`. `seFall`: §§ 258 Abs 3,
+    263 Abs 3 oder 267 Abs 3 erster Satz (dann nicht diese Regel).
     @key 10008329/p262/abs1/satz1
     @key 10008329/p262/abs1/z1
     @key 10008329/p262/abs1/z2
@@ -470,15 +545,19 @@ inductive Nachregime where
     @key 10008329/p270/abs1/z1
     @key 10008329/p270/abs1/z2
     @key 10008329/p270/abs2 -/
-def arbvgMbNachfolge (seFall grenzueberschreitend : Bool) (minderung : Wertung) (wirksam tag : Datum) : Nachregime :=
+def arbvgMbNachfolge (ursprung nachfolge : Vorhaben) (seFall grenzueberschreitend : Bool) (minderung : Wertung)
+    (wirksam tag : Datum) : Nachregime :=
   let grund : Nachregime := if grenzueberschreitend then .teil8 else .p110
+  let alteRegelTrifft : Bool := !grenzueberschreitend && nachfolge = .verschmelzung
   if seFall || Datum.lt tag wirksam then .nichtGeregelt
-  else if Datum.le tag (wirksam.plusJahre 4) then
-    match minderung with
-    | .ja => .bisherige
-    | .offen => .offen
-    | .nein => grund
-  else grund
+  else if Datum.lt wirksam arbvgMbFassung2023 then
+    if ursprung != .verschmelzung || Datum.lt wirksam arbvgMbTeil8Beginn then .nichtGeregelt
+    else if Datum.lt tag arbvgMbFassung2023 then
+      if alteRegelTrifft then arbvgMbNachlauf 5 minderung grund wirksam tag else .nichtGeregelt
+    else if Datum.le tag (wirksam.plusJahre 4) then arbvgMbNachlauf 4 minderung grund wirksam tag
+    else if alteRegelTrifft && Datum.le tag (wirksam.plusJahre 5) && minderung != .nein then .offen
+    else grund
+  else arbvgMbNachlauf 4 minderung grund wirksam tag
 
 /-! ## Sätze -/
 
@@ -488,10 +567,10 @@ private def beispielMerkmale (n : Nat) : Merkmale :=
   { zweiterTeil := true, grenzueberschreitend := true, sitz := .inlandHeute, gesellschaften := [beispielGesellschaft n],
     geringererUmfang := nein, keinGleicherAnspruchAusland := nein }
 
-/-- **Satz (80 Prozent):** 400 von 500 (genau 80 %): ja; 399: nein; 401: offen (Lesarten verschieden). -/
+/-- **Satz (80 Prozent):** 400 von 500 (genau 80 %): ja; 399: nein; 401: ebenfalls ja, obwohl die wörtliche Lesart dort nein sagte. -/
 theorem arbvg_mb_schwelle_80 :
     arbvgMbSchwelle80 (beispielGesellschaft 400) = ja ∧ arbvgMbSchwelle80 (beispielGesellschaft 399) = nein ∧
-    arbvgMbSchwelle80 (beispielGesellschaft 401) = offen ∧ arbvgMbSchwelleGenau (beispielGesellschaft 401) = false ∧
+    arbvgMbSchwelle80 (beispielGesellschaft 401) = ja ∧ arbvgMbSchwelleGenau (beispielGesellschaft 400) = true ∧ arbvgMbSchwelleGenau (beispielGesellschaft 401) = false ∧
     arbvgMbSchwelleMindestens (beispielGesellschaft 401) = true ∧ arbvgMbSchwelle80 ⟨0, 0, 500⟩ = offen := by decide
 
 /-- **Satz (Geltung, alle drei Vorhaben):** 80 % genügt; unter 80 % und ohne Z 2 und Z 3 bleibt § 110; schon Z 2 oder Z 3
@@ -502,7 +581,8 @@ theorem arbvg_mb_umgruendung_geltung :
       arbvgMbRegime art false (beispielMerkmale 399) ⟨2026, 1, 1⟩ = .p110 ∧
       arbvgMbRegime art false { beispielMerkmale 399 with geringererUmfang := ja } ⟨2026, 1, 1⟩ = .hauptstueck ∧
       arbvgMbRegime art false { beispielMerkmale 399 with keinGleicherAnspruchAusland := ja } ⟨2026, 1, 1⟩ = .hauptstueck ∧
-      arbvgMbRegime art false (beispielMerkmale 401) ⟨2026, 1, 1⟩ = .offen ∧
+      arbvgMbRegime art false (beispielMerkmale 401) ⟨2026, 1, 1⟩ = .hauptstueck ∧
+      arbvgMbRegime art false { beispielMerkmale 400 with gesellschaften := [] } ⟨2026, 1, 1⟩ = .offen ∧
       arbvgMbRegime art true (beispielMerkmale 1) ⟨2026, 1, 1⟩ = .teil6) := by decide +kernel
 
 /-- **Satz (mindestens eine Gesellschaft):** Bei der Verschmelzung genügt eine beteiligte Gesellschaft mit genau 80 %. -/
@@ -533,6 +613,14 @@ theorem arbvg_mb_umgruendung_drittel :
     arbvgMbKraftGesetzes .umwandlung false .vereinbart true 1 600 false = .angewendet ∧
     arbvgMbKraftGesetzes .spaltung false .vereinbart true 1 600 false = .angewendet := by decide
 
+/-- **Satz (Beschluss in der Umwandlung):** Im VIII. Teil zählt der Abbruchbeschluss auch bei bestehender Mitbestimmung; in der
+    Europäischen Gesellschaft ist er nach § 227 Abs 2 unwirksam. -/
+theorem arbvg_mb_umgruendung_beschluss227 :
+    arbvgMbKraftGesetzes .umwandlung false (.ohne true false true false) true 1 100 false = .nichtAngewendet ∧
+    arbvgMbKraftGesetzes .spaltung false (.ohne true false true false) true 1 100 false = .nichtAngewendet ∧
+    AustrianLawLean.ArbVG.MitbestimmungKraftGesetzes244.arbvgMbAnwendung244 .umwandlung (.ohne true false true false) true 1 100 false =
+      .angewendet := by decide
+
 /-- **Satz (Verzicht nur bei der Verschmelzung, § 261):** Nach Verzicht greift die Mitbestimmung auch ohne Weg des § 244 und
     ohne Schwelle, bei Umwandlung und Spaltung gibt es keinen Verzicht. -/
 theorem arbvg_mb_umgruendung_verzicht :
@@ -559,22 +647,44 @@ theorem arbvg_mb_261_entsendungsgremium :
     arbvgMbMassgeblicheEinberufung [("A", 10), ("B", 20)] = .eine "B" ∧
     arbvgMbMassgeblicheEinberufung [("A", 20), ("B", 20)] = .gleichstand ∧
     arbvgMbBesetzungAusland false = .entsendungsgremium ∧ arbvgMbBesetzungAusland true = .nachRechtDesStaates ∧
-    arbvgMbNeuEntscheiden261 [2, 1] [2, 1] false = some false ∧ arbvgMbNeuEntscheiden261 [2, 1] [1, 2] false = some true ∧
-    arbvgMbNeuEntscheiden261 [2, 1] [2, 1] true = some true ∧
+    arbvgMbNeuEntscheiden261 [("AT", 2), ("DE", 1)] [("DE", 1), ("AT", 2)] false = some false ∧
+    arbvgMbNeuEntscheiden261 [("AT", 2), ("DE", 1)] [("AT", 1), ("DE", 2)] false = some true ∧
+    arbvgMbNeuEntscheiden261 [("AT", 2), ("DE", 1)] [("AT", 2), ("DE", 1), ("IT", 0)] false = some false ∧
+    arbvgMbNeuEntscheiden261 [("AT", 2)] [("AT", 1), ("IT", 1)] false = some true ∧
+    arbvgMbNeuEntscheiden261 [("AT", 2), ("DE", 1)] [("AT", 2), ("DE", 1)] true = some true ∧
     arbvgMbVerzichtsinfoVollstaendig true true = true ∧ arbvgMbVerzichtsinfoVollstaendig true false = false ∧
     arbvgMbVerzichtsinfoVollstaendig false true = false := by decide
 
 /-- **Satz (vier Jahre):** Bei Wirksamwerden am 1. März 2026 gelten die bisherigen Regeln bis einschließlich 1. März 2030; ohne
     Minderung oder danach § 110 bzw. der VIII. Teil. -/
 theorem arbvg_mb_vier_jahre :
-    arbvgMbNachfolge false false ja ⟨2026, 3, 1⟩ ⟨2030, 3, 1⟩ = .bisherige ∧
-    arbvgMbNachfolge false false ja ⟨2026, 3, 1⟩ ⟨2030, 3, 2⟩ = .p110 ∧
-    arbvgMbNachfolge false true ja ⟨2026, 3, 1⟩ ⟨2030, 3, 2⟩ = .teil8 ∧
-    arbvgMbNachfolge false true nein ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ = .teil8 ∧
-    arbvgMbNachfolge false false offen ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ = .offen ∧
-    arbvgMbNachfolge true false ja ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ = .nichtGeregelt ∧
-    arbvgMbNachfolge false false ja ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = .nichtGeregelt ∧
-    arbvgMbNachfolge false false ja ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = .bisherige := by decide +kernel
+    arbvgMbNachfolge .verschmelzung .verschmelzung false false ja ⟨2026, 3, 1⟩ ⟨2030, 3, 1⟩ = .bisherige ∧
+    arbvgMbNachfolge .verschmelzung .verschmelzung false false ja ⟨2026, 3, 1⟩ ⟨2030, 3, 2⟩ = .p110 ∧
+    arbvgMbNachfolge .umwandlung .spaltung false true ja ⟨2026, 3, 1⟩ ⟨2030, 3, 2⟩ = .teil8 ∧
+    arbvgMbNachfolge .spaltung .umwandlung false true nein ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ = .teil8 ∧
+    arbvgMbNachfolge .verschmelzung .verschmelzung false false offen ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ = .offen ∧
+    arbvgMbNachfolge .verschmelzung .verschmelzung true false ja ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ = .nichtGeregelt ∧
+    arbvgMbNachfolge .verschmelzung .verschmelzung false false ja ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = .nichtGeregelt ∧
+    arbvgMbNachfolge .verschmelzung .verschmelzung false false ja ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = .bisherige := by decide +kernel
+
+/-- **Satz (Altverschmelzungen):** Vor dem 1. August 2023 galten fünf Jahre, aber nur für die innerstaatliche Verschmelzung; danach ist
+    im fünften Jahr offen, ob der Schutz noch besteht. Umwandlungen und Spaltungen gab es im VIII. Teil damals nicht. -/
+theorem arbvg_mb_nachlauf_alt :
+    arbvgMbNachfolge .verschmelzung .verschmelzung false false ja ⟨2015, 1, 1⟩ ⟨2019, 6, 1⟩ = .bisherige ∧
+    arbvgMbNachfolge .verschmelzung .verschmelzung false false ja ⟨2015, 1, 1⟩ ⟨2020, 1, 1⟩ = .bisherige ∧
+    arbvgMbNachfolge .verschmelzung .verschmelzung false false ja ⟨2015, 1, 1⟩ ⟨2020, 1, 2⟩ = .p110 ∧
+    arbvgMbNachfolge .verschmelzung .verschmelzung false true ja ⟨2015, 1, 1⟩ ⟨2019, 6, 1⟩ = .nichtGeregelt ∧
+    arbvgMbNachfolge .verschmelzung .umwandlung false false ja ⟨2015, 1, 1⟩ ⟨2019, 6, 1⟩ = .nichtGeregelt ∧
+    arbvgMbNachfolge .umwandlung .verschmelzung false false ja ⟨2015, 1, 1⟩ ⟨2019, 6, 1⟩ = .nichtGeregelt ∧
+    arbvgMbNachfolge .verschmelzung .verschmelzung false false ja ⟨2007, 12, 14⟩ ⟨2008, 1, 1⟩ = .nichtGeregelt ∧
+    arbvgMbNachfolge .verschmelzung .verschmelzung false false ja ⟨2019, 9, 1⟩ ⟨2023, 8, 1⟩ = .bisherige ∧
+    arbvgMbNachfolge .verschmelzung .verschmelzung false false ja ⟨2019, 9, 1⟩ ⟨2023, 9, 1⟩ = .bisherige ∧
+    arbvgMbNachfolge .verschmelzung .verschmelzung false false ja ⟨2019, 9, 1⟩ ⟨2023, 9, 2⟩ = .offen ∧
+    arbvgMbNachfolge .verschmelzung .verschmelzung false false nein ⟨2019, 9, 1⟩ ⟨2023, 9, 2⟩ = .p110 ∧
+    arbvgMbNachfolge .verschmelzung .spaltung false false ja ⟨2019, 9, 1⟩ ⟨2023, 9, 2⟩ = .p110 ∧
+    arbvgMbNachfolge .verschmelzung .verschmelzung false false ja ⟨2019, 9, 1⟩ ⟨2024, 9, 1⟩ = .offen ∧
+    arbvgMbNachfolge .verschmelzung .verschmelzung false false ja ⟨2019, 9, 1⟩ ⟨2024, 9, 2⟩ = .p110 ∧
+    arbvgMbNachfolge .verschmelzung .verschmelzung false false ja ⟨2023, 8, 1⟩ ⟨2027, 8, 2⟩ = .p110 := by decide +kernel
 
 /-- **Satz (Ränder):** Auch ein einziger Messpunkt zählt; 80 % oder mehr erfüllt die zweite Lesart. Am 15. Dezember 2007 galt
     die frühere Fassung. Unmögliche Zahlen werden nicht entschieden; ein gescheiterter zweiter Anlauf spielt hier keine Rolle. -/
@@ -585,7 +695,8 @@ theorem arbvg_mb_umgruendung_raender :
     arbvgMbUmfangGeringer 1 1 1 1 = some false ∧
     arbvgMbKraftGesetzes .umwandlung false .vereinbart true 1 1 false = .angewendet ∧
     arbvgMbUmfangGeringer 1 0 1 3 = none ∧ arbvgMbUmfangGeringer 4 3 1 3 = none ∧
-    arbvgMbNeuEntscheiden261 [1] [1, 0] false = none ∧
+    arbvgMbNeuEntscheiden261 [("AT", 1), ("AT", 1)] [("AT", 1)] false = none ∧
+    arbvgMbNeuEntscheiden261 [("AT", 1)] [("DE", 1), ("DE", 1)] false = none ∧
     arbvgMbKraftGesetzes .verschmelzung true .vereinbart true 2 1 false = .unmoeglich ∧
     arbvgMbKraftGesetzes .spaltung false (.ohne true false false true) true 1 100 false = .angewendet := by decide +kernel
 

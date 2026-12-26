@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.ArbVG.Aufsichtsratsentsendung110
+import AustrianLawLean.ArbVG.SeGeltung208
 
 /-!
 # Kraft Gesetzes: Entsendung, Stimmrecht und Tendenzbetriebe; Verschwiegenheit und Schutz der Vertreter (§§ 247 bis 251 ArbVG)
@@ -37,9 +38,6 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 26. Dezember 2026, Justiz, Rechtssätze mit der Suche ‚ArbVG §…‘: § 247, § 248, § 249, § 250, § 251 (je 0 Treffer; das Suchformat findet nicht jede Entscheidung). Zusätzlich am 26. Dezember 2026 Suche mit Suchworten: ‚Europäische Gesellschaft Mitbestimmung‘ (Justiz, Rechtssätze 0 Treffer; Entscheidungstexte 9, gesichtet, keine zu den §§ 244 bis 272), ‚SE-Betriebsrat‘ (VwGH, Entscheidungstexte 0 Treffer). VfGH nicht abgefragt. Urteile des EuGH nicht geladen und nicht zitiert.
 
-## Spannungen
-
-
 ## Befunde
 
 * **Verweis auf § 234 in § 247 Abs 1.** Die österreichischen Mitglieder werden „nach Maßgabe des Beschlusses des SE-Betriebsrates über die
@@ -58,19 +56,20 @@ Abgefragt am 26. Dezember 2026, Justiz, Rechtssätze mit der Suche ‚ArbVG §�
 
 * §§ 247 bis 249 stehen im 3. Hauptstück: Sie gelten nur kraft Gesetzes, nicht für vereinbarte Vertretungen und Sitze (§ 232 Abs 2).
   §§ 250 und 251 (4. Hauptstück) gelten auch sonst.
-* Der VI. Teil gilt seit 8. Oktober 2004 (§ 272 Abs 16); für frühere Daten antworten die Funktionen nicht.
+* Der VI. Teil gilt seit 8. Oktober 2004 (§ 272 Abs 16). Wo ein Datum Eingabe ist, antworten die Funktionen für frühere Tage nicht
+  (`arbvgMbQuotenregime247`, `arbvgMbMitglied247`); Funktionen ohne Datum gelten für Sachverhalte seit diesem Tag.
 * Welche Entsendungsorgane ‚neu‘ oder ‚alt‘ wählen, folgt aus dem Datum der Entsendung und der Wahl des Organs (`arbvgMbQuotenregime247`).
-* Der Tendenzschutz (§ 249) braucht die Wertung, ob das Unternehmen unmittelbar und überwiegend einer Richtung dient; sie ist Eingabe.
+* Der Tendenzschutz (§ 249) braucht die Wertung, ob das Unternehmen unmittelbar einer Richtung dient (§ 132 Abs 2); sie ist Eingabe.
 
 ## Nicht modelliert
 
-Die Bildungsfreistellung selbst (Dauer und Anspruch) steht bei § 118; § 251 Abs 2 wird nur so weit gerechnet, wie er den Rest für
-österreichische Mitglieder betrifft.
+Die Bildungsfreistellung selbst steht bei § 118. Von § 251 Abs 2 wird nur gerechnet, wie viele ganze Wochen einem österreichischen
+Mitglied des SE-Betriebsrates noch zustehen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 247 bis 249 (kraft Gesetzes), §§ 250 und 251, § 110, § 272 Abs 32 und 42 ArbVG | `arbvg_mb_248_unmoeglich`, `arbvg_mb_247_quote_uebergang`, `arbvg_mb_247_wie_110`, `arbvg_mb_247_entsender`, `arbvg_mb_247_mitgliedschaft`, `arbvg_mb_248_mehrheit`, `arbvg_mb_248_ausschuss`, `arbvg_mb_249_tendenz`, `arbvg_mb_250_verschwiegenheit`, `arbvg_mb_251_schutz`
+-- Modultabelle: §§ 247 bis 249 (kraft Gesetzes), §§ 250 und 251, § 110, § 272 Abs 32 und 42 ArbVG | `arbvg_mb_247_248_unmoeglich`, `arbvg_mb_247_quote_uebergang`, `arbvg_mb_247_wie_110`, `arbvg_mb_247_entsender`, `arbvg_mb_247_mitgliedschaft`, `arbvg_mb_248_mehrheit`, `arbvg_mb_248_ausschuss`, `arbvg_mb_249_tendenz`, `arbvg_mb_250_verschwiegenheit`, `arbvg_mb_251_schutz`
 
 namespace AustrianLawLean.ArbVG.MitbestimmungsRechte247
 
@@ -96,14 +95,19 @@ inductive Quotenregime where
   | keine
   /-- Der Text der Übergangsbestimmung nennt nur Entsendungen in den Aufsichtsrat. -/
   | offen
+  /-- Entsendung vor dem 8. Oktober 2004: Den VI. Teil gab es noch nicht. -/
+  | vorGeltung
   deriving DecidableEq, Repr
 
 /-- **§ 247 Abs 1a mit § 272 Abs 32 und 42:** Entsendungen nach dem 31. Dezember 2026: neue Fassung. Davor die alte, wenn das
     entsendende Organ nach dem 31. Dezember 2017 gewählt wurde. Zwischen 30. Juni und 31. Dezember 2026 sagt Abs 42 nur etwas
-    über den Aufsichtsrat; für den Verwaltungsrat ist das offen.
-    @key 10008329/p247/abs1a -/
+    über den Aufsichtsrat; für den Verwaltungsrat ist das offen. Vor dem 8. Oktober 2004 gibt es keine Antwort.
+    @key 10008329/p247/abs1a
+    @key 10008329/p272/abs32
+    @key 10008329/p272/abs42 -/
 def arbvgMbQuotenregime247 (organ : Organ) (entsendung wahlOrgan : Datum) : Quotenregime :=
-  if Datum.lt ⟨2026, 12, 31⟩ entsendung then .neu
+  if Datum.lt entsendung AustrianLawLean.ArbVG.SeGeltung208.seGeltungAb then .vorGeltung
+  else if Datum.lt ⟨2026, 12, 31⟩ entsendung then .neu
   else if organ = .verwaltungsrat ∧ Datum.le ⟨2026, 6, 30⟩ entsendung then .offen
   else if Datum.lt ⟨2017, 12, 31⟩ wahlOrgan then .alt
   else .keine
@@ -134,10 +138,13 @@ def arbvgMbEntsender247 (oesterreichisch nationaleEntsendung sitzInland : Bool) 
 def arbvgMbBekanntgabe247 (anSeBetriebsrat anOrganDerSe : Bool) : Bool := anSeBetriebsrat && anOrganDerSe
 
 /-- **§ 247 Abs 4:** Die Mitgliedschaft beginnt mit der Bekanntgabe und endet in den Fällen des § 237 Abs 5 Z 2 bis 5 und des
-    § 246 Abs 3 (Tag des Ereignisses: `ende`). Der Ereignistag selbst ist offen.
+    § 246 Abs 3 (Tag des Ereignisses: `ende`). Der Ereignistag selbst ist offen; vor dem 8. Oktober 2004 gibt es keine Antwort
+    (`offen`).
     @key 10008329/p247/abs4 -/
 def arbvgMbMitglied247 (bekanntgabe tag : Datum) (ende : Option Datum) : Wertung :=
-  if Datum.lt tag bekanntgabe then nein
+  if Datum.lt tag AustrianLawLean.ArbVG.SeGeltung208.seGeltungAb ||
+      Datum.lt bekanntgabe AustrianLawLean.ArbVG.SeGeltung208.seGeltungAb then offen
+  else if Datum.lt tag bekanntgabe then nein
   else match ende with
     | none => ja
     | some e => if Datum.lt e bekanntgabe then offen else if Datum.lt tag e then ja else if Datum.lt e tag then nein else offen
@@ -147,6 +154,7 @@ def arbvgMbMitglied247 (bekanntgabe tag : Datum) (ende : Option Datum) : Wertung
 /-- Art eines Beschlusses im Organ. -/
 inductive Beschlussart where
   | vorstandBestellung
+  /-- Wahl des Aufsichtsratsvorsitzenden oder seines ersten Stellvertreters (§ 248 Abs 1 nennt nur die Wahl). -/
   | aufsichtsratsvorsitz
   | verwaltungsratsvorsitz
   | geschaeftsfuehrendeDirektoren
@@ -221,10 +229,11 @@ inductive Person where
   | organvertreter
   deriving DecidableEq, Repr
 
-/-- **§ 250 Abs 1:** Verschwiegenheit nach § 115 Abs 4, auch nach dem Ende des Mandats. Die Arbeitnehmervertreter im Aufsichts-
+/-- **§ 250 Abs 1:** Verschwiegenheit nach § 115 Abs 4. Sie gilt während des Mandats und nach dessen Ende; deshalb ist der
+    Mandatsstand keine Eingabe. Die Arbeitnehmervertreter im Aufsichts-
     oder Verwaltungsrat nennt Abs 1 nicht (`none`).
     @key 10008329/p250/abs1 -/
-def arbvgMbVerschwiegen250 (p : Person) (_mandatBeendet : Bool) : Option Bool :=
+def arbvgMbVerschwiegen250 (p : Person) : Option Bool :=
   match p with
   | .organvertreter => none
   | _ => some true
@@ -254,10 +263,15 @@ def arbvgMbFreistellungRest251 (oesterreichischesSeBrMitglied : Bool) (genommen 
 
 /-- **Satz (unmögliche Eingaben):** Mehr Ja-Stimmen der Kapitalvertreter als Kapitalvertreter oder ein Ende vor der Bekanntgabe
     werden nicht entschieden. -/
-theorem arbvg_mb_248_unmoeglich :
+theorem arbvg_mb_247_248_unmoeglich :
     arbvgMbBeschluss248 .sonstiger true 3 2 false = none ∧ arbvgMbBeschluss248 .sonstiger true 2 2 false = some true ∧
     arbvgMbMitglied247 ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 2, 1⟩) = Grundlagen.Wertung.Wertung.offen ∧
-    arbvgMbMitglied247 ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 3, 1⟩) = Grundlagen.Wertung.Wertung.nein := by decide +kernel
+    arbvgMbMitglied247 ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 3, 1⟩) = Grundlagen.Wertung.Wertung.nein ∧
+    arbvgMbMitglied247 ⟨2004, 10, 8⟩ ⟨2004, 10, 8⟩ none = Grundlagen.Wertung.Wertung.ja ∧
+    arbvgMbMitglied247 ⟨2004, 10, 7⟩ ⟨2026, 1, 1⟩ none = Grundlagen.Wertung.Wertung.offen ∧
+    arbvgMbMitglied247 ⟨2026, 1, 1⟩ ⟨2004, 10, 7⟩ none = Grundlagen.Wertung.Wertung.offen ∧
+    arbvgMbQuotenregime247 .aufsichtsrat ⟨2004, 10, 7⟩ ⟨2024, 1, 1⟩ = .vorGeltung ∧
+    arbvgMbQuotenregime247 .aufsichtsrat ⟨2004, 10, 8⟩ ⟨2004, 1, 1⟩ = .keine := by decide +kernel
 
 /-- **Satz (Übergang):** Am 31. 12. 2026 noch die alte Fassung, am 1. 1. 2027 die neue; in den Verwaltungsrat bleibt die
     Zwischenzeit offen; ein vor 2018 gewähltes Organ hat keine Quote. -/
@@ -272,12 +286,13 @@ theorem arbvg_mb_247_quote_uebergang :
     arbvgMbQuotenregime247 .verwaltungsrat ⟨2026, 12, 31⟩ ⟨2024, 1, 1⟩ = .offen ∧
     arbvgMbQuotenregime247 .verwaltungsrat ⟨2027, 1, 1⟩ ⟨2024, 1, 1⟩ = .neu := by decide +kernel
 
-/-- **Satz (Zusammenhang mit § 110):** Für den Aufsichtsrat ist das Regime genau dann neu, wenn § 110 seine neue Fassung
-    anwendet. -/
-theorem arbvg_mb_247_wie_110 (e w : Datum) :
+/-- **Satz (Zusammenhang mit § 110):** Für den Aufsichtsrat ist das Regime seit dem 8. Oktober 2004 genau dann neu, wenn § 110
+    seine neue Fassung anwendet. -/
+theorem arbvg_mb_247_wie_110 (e w : Datum) (hv : Datum.lt e AustrianLawLean.ArbVG.SeGeltung208.seGeltungAb = false) :
     arbvgMbQuotenregime247 .aufsichtsrat e w = .neu ↔
       AustrianLawLean.ArbVG.Aufsichtsratsentsendung110.neueFassung e = true := by
   unfold arbvgMbQuotenregime247 AustrianLawLean.ArbVG.Aufsichtsratsentsendung110.neueFassung
+  rw [ite_eq_right (by simp [hv])]
   by_cases h : Datum.lt ⟨2026, 12, 31⟩ e = true
   · simp [h]
   · simp [h]
@@ -324,15 +339,14 @@ theorem arbvg_mb_249_tendenz :
     arbvgMbAnwendung249 nein ja .abschnitt3 .sonstiger = ja ∧ arbvgMbAnwendung249 offen ja .abschnitt3 .sonstiger = offen := by
   decide
 
-/-- **Satz (Verschwiegenheit):** Sie überdauert das Mandat; gegenüber den örtlichen Vertretern nicht, wenn diese zu
+/-- **Satz (Verschwiegenheit):** Die Pflicht trifft die genannten Personen unabhängig vom Mandatsstand; gegenüber den örtlichen Vertretern nicht, wenn diese zu
     unterrichten sind. -/
 theorem arbvg_mb_250_verschwiegenheit :
-    arbvgMbVerschwiegen250 .seBetriebsrat true = some true ∧ arbvgMbVerschwiegen250 .sachverstaendiger false = some true ∧
-    arbvgMbVerschwiegen250 .verhandlungsgremium true = some true ∧ arbvgMbVerschwiegen250 .verfahrensvertreter231 true = some true ∧
-    arbvgMbVerschwiegen250 .organvertreter false = none ∧ arbvgMbSchweigtGegenueberOertlichen250 false false = true ∧
-    arbvgMbSchweigtGegenueberOertlichen250 true false = false ∧ arbvgMbSchweigtGegenueberOertlichen250 false true = false ∧
-    ∀ p, arbvgMbVerschwiegen250 p true = arbvgMbVerschwiegen250 p false := by
-  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, fun p => by cases p <;> rfl⟩
+    arbvgMbVerschwiegen250 .seBetriebsrat = some true ∧ arbvgMbVerschwiegen250 .sachverstaendiger = some true ∧
+    arbvgMbVerschwiegen250 .verhandlungsgremium = some true ∧ arbvgMbVerschwiegen250 .verfahrensvertreter231 = some true ∧
+    arbvgMbVerschwiegen250 .organvertreter = none ∧ arbvgMbSchweigtGegenueberOertlichen250 false false = true ∧
+    arbvgMbSchweigtGegenueberOertlichen250 true false = false ∧ arbvgMbSchweigtGegenueberOertlichen250 false true = false := by
+  decide
 
 /-- **Satz (Schutz und Freistellung):** Nur österreichische Beschäftigte, nicht Sachverständige; eine Woche, danach nichts. -/
 theorem arbvg_mb_251_schutz :
