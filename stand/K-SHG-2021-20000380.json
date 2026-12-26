@@ -16,7 +16,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
-        "AustrianLawLean/KtnSHG/Anspruch.lean"
+        "AustrianLawLean/KtnSHG/Anspruch.lean",
+        "AustrianLawLean/KtnSHG/Antrag.lean",
+        "AustrianLawLean/KtnSHG/Ersatz.lean",
+        "AustrianLawLean/KtnSHG/Sonderleistungen.lean"
       ],
       "historisch": [
         "LKT40015145",
