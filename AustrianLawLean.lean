@@ -806,6 +806,7 @@ import AustrianLawLean.BgldVergRSG.Gebuehren
 import AustrianLawLean.BgldVergRSG.Nachpruefung
 import AustrianLawLean.BgldWFG.Grundsaetze
 import AustrianLawLean.BgldWFG.Rueckforderung
+import AustrianLawLean.BglGVG.Auslaender
 import AustrianLawLean.BglGVG.Genehmigung
 import AustrianLawLean.BglGVG.Verfahren
 import AustrianLawLean.BierStG.SchaumweinWein
@@ -852,10 +853,14 @@ import AustrianLawLean.BPGG.UebergangLaenderBPGG
 import AustrianLawLean.BPGG.UebergangNovellenBPGG
 import AustrianLawLean.BPraesWG.Briefwahl
 import AustrianLawLean.BPraesWG.Ergebnis
+import AustrianLawLean.BPraesWG.Kosten
+import AustrianLawLean.BPraesWG.Stimmabgabe
 import AustrianLawLean.BPraesWG.Stimmzettel
+import AustrianLawLean.BPraesWG.Unterstuetzung
 import AustrianLawLean.BPraesWG.Verfahren
 import AustrianLawLean.BPraesWG.Wahlkarte
 import AustrianLawLean.BPraesWG.Wahlvorschlag
+import AustrianLawLean.BPraesWG.Wahlwerbung
 import AustrianLawLean.BRPG.AnerkennungAllaussagen
 import AustrianLawLean.BRPG.Gebuehren
 import AustrianLawLean.BRPG.Kommission
@@ -1814,6 +1819,7 @@ import AustrianLawLean.Fragen.BienenWanderung
 import AustrianLawLean.Fragen.Biersteuer
 import AustrianLawLean.Fragen.BlutEinrichtungen
 import AustrianLawLean.Fragen.BPGGAnspruchsuebergang
+import AustrianLawLean.Fragen.BPraesStimmabgabe
 import AustrianLawLean.Fragen.BPraesWahlTag
 import AustrianLawLean.Fragen.BundesbahnPensionen
 import AustrianLawLean.Fragen.Bundesgebuehren
@@ -1952,6 +1958,7 @@ import AustrianLawLean.Fragen.Grundsteuer
 import AustrianLawLean.Fragen.Grundstuecksteilung
 import AustrianLawLean.Fragen.Grundverkehr
 import AustrianLawLean.Fragen.Grundverkehr4
+import AustrianLawLean.Fragen.GrundverkehrAuslaender
 import AustrianLawLean.Fragen.GrundverkehrDrei
 import AustrianLawLean.Fragen.GrundverkehrVerfahren
 import AustrianLawLean.Fragen.Haftentschaedigung
@@ -2189,6 +2196,7 @@ import AustrianLawLean.Fragen.SchlechtwetterVerfahren
 import AustrianLawLean.Fragen.Schoeffen
 import AustrianLawLean.Fragen.Schuelerbeihilfe
 import AustrianLawLean.Fragen.SchuelerbeihilfeBezuege
+import AustrianLawLean.Fragen.SchuelerbeihilfeEinkommen
 import AustrianLawLean.Fragen.SchuelerbeihilfeVerfahren
 import AustrianLawLean.Fragen.Schuelervertretung
 import AustrianLawLean.Fragen.Schulden
@@ -3098,6 +3106,7 @@ import AustrianLawLean.KfzStG.SteuersatzAllaussagen
 import AustrianLawLean.KGEG.Anspruch
 import AustrianLawLean.KGEG.Hoehe
 import AustrianLawLean.KGG.Konsulargebuehren
+import AustrianLawLean.KGVG.Auslaender
 import AustrianLawLean.KGVG.Genehmigung
 import AustrianLawLean.KGVG.Verfahren
 import AustrianLawLean.KHVG.Direktanspruch
@@ -3565,6 +3574,7 @@ import AustrianLawLean.NOeGO.Sitzung
 import AustrianLawLean.NOeGO.Volksrechte
 import AustrianLawLean.NOeGO.Vorstand
 import AustrianLawLean.NOeGRWO.Wahlrecht
+import AustrianLawLean.NoeGVG.Auslaender
 import AustrianLawLean.NoeGVG.Genehmigung
 import AustrianLawLean.NoeGVG.Verfahren
 import AustrianLawLean.NOeHHG.Fuehren
@@ -3664,6 +3674,7 @@ import AustrianLawLean.OoeGO.Haushalt
 import AustrianLawLean.OoeGO.Sitzung
 import AustrianLawLean.OoeGO.Volksrechte
 import AustrianLawLean.OoeGO.Vorstand
+import AustrianLawLean.OoeGVG.Auslaender
 import AustrianLawLean.OoeGVG.Genehmigung
 import AustrianLawLean.OoeGVG.Verfahren
 import AustrianLawLean.OoeHHG.Hundehaltung
@@ -3964,8 +3975,10 @@ import AustrianLawLean.SchaumwStG.Aufhebung
 import AustrianLawLean.SchBG.Aenderung
 import AustrianLawLean.SchBG.Anspruch
 import AustrianLawLean.SchBG.Besondere
+import AustrianLawLean.SchBG.Einkommen
 import AustrianLawLean.SchBG.Hoehe
 import AustrianLawLean.SchBG.Rueckzahlung
+import AustrianLawLean.SchBG.Unterrichtsmonate
 import AustrianLawLean.SchBG.Verfahren
 import AustrianLawLean.SchBG.Verminderung
 import AustrianLawLean.SchFG.Befaehigung
