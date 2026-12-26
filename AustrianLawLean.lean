@@ -1955,6 +1955,7 @@ import AustrianLawLean.Fragen.KfzsteuernAllaussagen
 import AustrianLawLean.Fragen.Kfzversicherung
 import AustrianLawLean.Fragen.Kinderbetreuung
 import AustrianLawLean.Fragen.KinderbetreuungsgeldAllaussagen
+import AustrianLawLean.Fragen.KinderbetreuungVorarlberg
 import AustrianLawLean.Fragen.Kinderbildung
 import AustrianLawLean.Fragen.KinderbildungAusnahmen
 import AustrianLawLean.Fragen.Kindergarten
@@ -4886,6 +4887,11 @@ import AustrianLawLean.VbgJagdG.Pacht
 import AustrianLawLean.VbgJagdG.Wildschaden
 import AustrianLawLean.VbgKBBG.Besuchsausnahmen
 import AustrianLawLean.VbgKBBG.Besuchspflicht
+import AustrianLawLean.VbgKBBG.Betrieb
+import AustrianLawLean.VbgKBBG.Gruppen
+import AustrianLawLean.VbgKBBG.Personal
+import AustrianLawLean.VbgKBBG.Strafen
+import AustrianLawLean.VbgKBBG.Versorgung
 import AustrianLawLean.VbgKJG.Querschnitt
 import AustrianLawLean.VbgKJG.Uebertretung
 import AustrianLawLean.VbgLSG.Draussen
