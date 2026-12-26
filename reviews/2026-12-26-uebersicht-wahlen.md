@@ -92,3 +92,7 @@ Auslandsfrist wurden mit neuen Sätzen getötet (`bezirk_grenzen`, `graz_waehlba
 - `Wahlkarte` (2): Burgenland und Kärnten sowie Nieder- und Oberösterreich haben gleiche Fristen (gleichwertig).
 - `OoeLTWO` (2): die 82 Tage des Stichtags; sie bindet der Seitentest.
 - `StmkLTWO` (1): `wahlberechtigt` statt `landesbuerger` bei der Wählbarkeit, gleichwertig wegen „ab 18“.
+
+## Gate
+
+Volles Gate am 26. Dezember 2026 auf `f743b6e6e`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
