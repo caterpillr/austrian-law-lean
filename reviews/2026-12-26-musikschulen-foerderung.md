@@ -174,3 +174,7 @@ Die Einstufung stammt aus der Schulgeld-Runde und trägt für die Förderung nic
 | 11 | Tirol: Vertragsabschluss (Leistungsfähigkeit) und Errichtung (Musikschulplan und Vertrag) getrennt. |
 | 12 | Befunde auf das Bewiesene gekürzt; Instrumentenzuschuss nach § 10 Abs 1 Z 2 ergänzt. |
 | 13 bis 20 | Lesartentext und Fragen (Tirol, Abmeldung) neu gefasst, Untersagung nach dem Betrachtungstag bleibt unberücksichtigt, Regel der Fristverschiebung in OÖ als Eingabe, `rfl`-Sätze als ausgewiesen bezeichnet, § 12 TMG (Gemeinde als Träger) ergänzt, Suchbegriffe in ‚…‘. Die Personalkosten bleiben als Eingabe die Kosten der förderbaren Wochenstunden (im Docstring gesagt). |
+
+Nach dem Review, aus der Datumsprüfung des Gates: Die Fristprüfungen in `OoeMSchG/Foerderung.lean` geben vor dem Jahr 2000 `none`
+(die Tageszählung trägt erst ab 2000); `TirMSchG/Foerderung.klauselZulaessig` rechnet Laufzeit und Frist in Monaten statt in Jahren.
+Diese beiden Änderungen hat der Reviewer nicht gesehen.
