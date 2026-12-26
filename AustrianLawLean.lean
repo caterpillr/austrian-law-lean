@@ -1735,6 +1735,7 @@ import AustrianLawLean.Fragen.Behinderung
 import AustrianLawLean.Fragen.BeitragsgrundlageAllaussagen
 import AustrianLawLean.Fragen.Bemessung
 import AustrianLawLean.Fragen.Bergfuehrer
+import AustrianLawLean.Fragen.BergwanderSchulen
 import AustrianLawLean.Fragen.Berufsreifepruefung
 import AustrianLawLean.Fragen.BerufsreifepruefungAnerkennung
 import AustrianLawLean.Fragen.Bestattung
@@ -3086,6 +3087,8 @@ import AustrianLawLean.KtnBiWG.Wanderung
 import AustrianLawLean.KtnBiWG.Zucht
 import AustrianLawLean.KtnBSFG.Befugnis
 import AustrianLawLean.KtnBSFG.Bergfuehrer
+import AustrianLawLean.KtnBSFG.Schulen
+import AustrianLawLean.KtnBSFG.Wanderfuehrer
 import AustrianLawLean.KtnBStG.Angehoerige
 import AustrianLawLean.KtnBStG.Bestimmung
 import AustrianLawLean.KtnBStG.Fristen
@@ -4834,6 +4837,8 @@ import AustrianLawLean.VBG.Entlohnung
 import AustrianLawLean.VbgBauG.Querschnitt
 import AustrianLawLean.VbgBergfG.Befugnis
 import AustrianLawLean.VbgBergfG.Bergfuehrer
+import AustrianLawLean.VbgBergfG.Schulen
+import AustrianLawLean.VbgBergfG.Wanderfuehrer
 import AustrianLawLean.VbgBestG.Bestimmung
 import AustrianLawLean.VbgBestG.Fristen
 import AustrianLawLean.VbgBestG.Grab
