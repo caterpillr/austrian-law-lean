@@ -160,7 +160,8 @@ theorem genehmigung_faelle :
       geschaeftsordnungGenehmigt ⟨2026, 1, 18⟩ ⟨2026, 4, 19⟩ none = .offen ∧
       geschaeftsordnungGenehmigt ⟨2023, 12, 1⟩ ⟨2026, 5, 4⟩ none = .offen ∧
       geschaeftsordnungGenehmigt ⟨2026, 1, 15⟩ ⟨2026, 1, 14⟩ none = .offen ∧
-      geschaeftsordnungGenehmigt ⟨2026, 1, 15⟩ ⟨2026, 5, 4⟩ (some ⟨2026, 1, 14⟩) = .offen := by decide +kernel
+      geschaeftsordnungGenehmigt ⟨2026, 1, 15⟩ ⟨2026, 5, 4⟩ (some ⟨2026, 1, 14⟩) = .offen ∧
+      geschaeftsordnungGenehmigt ⟨2026, 1, 18⟩ ⟨2026, 5, 4⟩ (some ⟨2026, 4, 19⟩) = .offen := by decide +kernel
 
 /-- § 42 Abs 2: ‚mindestens einmal in zwei Jahren‘. Bis zwei Jahre nach der letzten Überprüfung erfüllt, nach mehr als vier Jahren
 verletzt, dazwischen `offen` (Zweijahreszeitraum oder Abstand). `offen` auch, wenn `heute` vor der letzten Überprüfung liegt.
@@ -198,6 +199,7 @@ theorem ambulatorium_faelle :
     ambulatoriumJahresgrenzeEingehalten ⟨2025, 3, 3⟩ ⟨2026, 3, 3⟩ = .ja ∧
       ambulatoriumJahresgrenzeEingehalten ⟨2025, 3, 3⟩ ⟨2026, 3, 4⟩ = .offen ∧
       ambulatoriumJahresgrenzeEingehalten ⟨2025, 3, 3⟩ ⟨2027, 3, 4⟩ = .nein ∧
+      ambulatoriumJahresgrenzeEingehalten ⟨2025, 3, 3⟩ ⟨2027, 3, 3⟩ = .offen ∧
       ambulatoriumJahresgrenzeEingehalten ⟨2023, 3, 3⟩ ⟨2024, 3, 3⟩ = .offen := by decide +kernel
 
 /-! ## Deckung des Betriebsabgangs (§ 75) -/
@@ -447,6 +449,12 @@ def beitrag (anteil : Rat) (finanzkraft eigenerAbgang finanzkraftSumme volk volk
     let z1 := anteil * ((finanzkraft - eigenerAbgang : Nat) : Rat) / (finanzkraftSumme : Rat)
     let z2 := anteil * (volk : Rat) / (volkSumme : Rat)
     some ((z1 + z2) / 2)
+
+/-- Die Ränder von `beitrag`: gleiche Werte sind zulässig, eine Summe null gibt nie einen Betrag. -/
+theorem ooekag_beitrag_raender :
+    beitrag 400000 1 1 4 1 2 = some 100000 ∧ beitrag 400000 4 0 4 2 2 = some 400000 ∧ beitrag 400000 1 0 1 1 1 = some 400000 ∧
+      beitrag 400000 2 0 4 1 2 = some 200000 ∧ beitrag 400000 1 0 4 2 4 = some 150000 ∧ beitrag 400000 0 0 0 1 2 = none := by
+  decide +kernel
 
 theorem gemeinde_beispiel :
     gemeindenanteil ⟨2026, 1, 7⟩ 1000000 = some 400000 ∧ beitrag 400000 1 0 4 1 2 = some 150000 ∧

@@ -233,6 +233,15 @@ def hilfslehrkraft (tag : Datum) (k : Kurs) (p : Person) : Option Bool :=
     | _, _ => none
   else none
 
+/-- Die ganze Tabelle der Lehrkräfte aus den Führern, samt erstem Tag der Fassung. -/
+theorem kbsfg_lehrkraft_tabelle :
+    [lehrkraft geltungsbeginn .bergtouren .bergfuehrer, lehrkraft geltungsbeginn .bergtouren .schluchtenfuehrer,
+      lehrkraft geltungsbeginn .bergtouren .wanderfuehrer, lehrkraft geltungsbeginn .schlucht .bergfuehrer,
+      lehrkraft geltungsbeginn .schlucht .schluchtenfuehrer, lehrkraft geltungsbeginn .schlucht .wanderfuehrer,
+      lehrkraft geltungsbeginn .wandern .bergfuehrer, lehrkraft geltungsbeginn .wandern .schluchtenfuehrer,
+      lehrkraft geltungsbeginn .wandern .wanderfuehrer] =
+      [some .ja, some .nein, some .nein, some .nein, some .ja, some .nein, some .nein, some .nein, some .ja] := by decide
+
 /-- Lehrkräfte und Hilfslehrkräfte, je alle Ausgänge. -/
 theorem lehrkraft_beispiele :
     lehrkraft ⟨2026, 6, 1⟩ .wandern .wanderfuehrer = some .ja ∧

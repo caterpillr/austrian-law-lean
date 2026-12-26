@@ -338,6 +338,7 @@ theorem vollstreckbar_faelle :
       vollstreckbar ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 6, 13⟩ (.erstreckt ⟨2026, 5, 29⟩) = .ja ∧
       vollstreckbar ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 6, 14⟩ (.erstreckt ⟨2026, 5, 30⟩) = .offen ∧
       vollstreckbar ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 16⟩ (.teilzahlungVersaeumt ⟨2026, 4, 1⟩) = .ja ∧
+      vollstreckbar ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 15⟩ (.teilzahlungVersaeumt ⟨2026, 4, 1⟩) = .nein ∧
       vollstreckbar ⟨2013, 12, 31⟩ ⟨2014, 1, 2⟩ ⟨2014, 3, 3⟩ .keiner = .offen ∧
       vollstreckbar ⟨2026, 3, 9⟩ ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ (.erstreckt ⟨2026, 4, 1⟩) = .offen := by decide +kernel
 
