@@ -184,7 +184,7 @@ def tafel : Vorhaben := ⟨false, false, [(.gehsteig, 230)], false, 30, nein, ne
 
 /-- Befund: Die harmlose Tafel ist zu bewilligen, auch 30 cm neben der Fahrbahn. Hängt sie zu tief oder zwingt sie Fußgänger zum Ausweichen, nicht. -/
 theorem stvo_bewilligung :
-    bewilligen tafel = ja ∧ bewilligen { tafel with darueber := [(.gehsteig, 219)] } = nein ∧ bewilligen { tafel with darueber := [(.gehsteig, 220)] } = ja ∧ bewilligen { tafel with behindertFussgaenger := true } = nein ∧ bewilligen { tafel with behindertFussgaenger := true, cmVonFahrbahn := 60 } = ja := by
+    bewilligen tafel = ja ∧ bewilligen { tafel with darueber := [(.gehsteig, 219)] } = nein ∧ bewilligen { tafel with darueber := [(.gehsteig, 220)] } = ja ∧ bewilligen { tafel with behindertFussgaenger := true } = nein ∧ bewilligen { tafel with behindertFussgaenger := true, cmVonFahrbahn := 59 } = nein ∧ bewilligen { tafel with behindertFussgaenger := true, cmVonFahrbahn := 60 } = ja := by
   decide
 
 /-- Befund: Auch Schäden, verdeckte Tafeln, Ablenkung oder eine Erklärung der Polizei verhindern die Bewilligung; beim Lärm ist es offen. -/
