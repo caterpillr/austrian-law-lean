@@ -25,7 +25,8 @@ open AustrianLawLean.OoeLVBG.Auszahlung in
 /-- **Frage:** Sie haben einen Anspruch schriftlich beim Land geltend gemacht. Er wird am 1. April 2026 endgültig abgelehnt. Reicht es,
 wenn Sie im August klagen, damit die Verjährung unterbrochen bleibt?
 **Antwort:** Nein, die Unterbrechung gilt dann als nicht eingetreten, denn Sie hatten nur drei Monate. Die Verjährung läuft also so, als
-hätten Sie nie geltend gemacht. Ob der Anspruch dann schon verjährt ist, prüft das Modell nicht. -/
+hätten Sie nie geltend gemacht. Ob der Anspruch dann schon verjährt ist, prüft das Modell nicht. Das gilt nur, wenn für Sie das
+Besoldungsgesetz 2001 nicht anzuwenden ist. -/
 theorem frage_klage_zu_spaet :
     unterbrechungBleibt false { muster with abschlaegig := some ⟨2026, 4, 1⟩, klage := some ⟨2026, 8, 3⟩ } ⟨2026, 9, 1⟩
       (argKalender .offen) = some .nein := by decide +kernel
@@ -40,8 +41,8 @@ theorem frage_sonntagsstunden : sonntagHalbeMinuten false 540 = 2 * (19 * 60) :=
 open AustrianLawLean.OoeLVBG.Ueberstunden in
 /-- **Frage:** Sie haben nicht angeordnet länger gearbeitet, um einen Schaden abzuwenden, niemand war erreichbar, und es war nicht Ihr
 Versäumnis. Sie melden es erst nach zehn Tagen. Sind das Überstunden?
-**Antwort:** Nein, die schriftliche Meldung muss binnen einer Woche erfolgen. Nur wenn Sie unverschuldet verhindert waren, verlängert
-sich diese Woche. -/
+**Antwort:** Nein, die schriftliche Meldung muss binnen einer Woche erfolgen. Nur wenn ein unvorhergesehenes, unabwendbares Ereignis
+Sie ohne Ihr Verschulden gehindert hat, verlängert sich die Woche um diese Zeit. -/
 theorem frage_meldung_spaet :
     gleichgehalten { muster with meldung := some ⟨2026, 3, 12⟩ } (argKalender .offen) = some .nein := by decide +kernel
 
@@ -66,15 +67,16 @@ theorem frage_pflegegeld_stufe2 :
     pflegekarenz { muster with stufe := 2, dienstMonate := 24 } = some .nein := by decide
 
 open AustrianLawLean.OoeLVBG.Familienfreistellung in
-/-- **Frage:** Ihr Kind wird am 1. Juni 2026 geboren. Dürfen Sie noch im September Frühkarenz nehmen?
-**Antwort:** Nein, die Frühkarenz muss bis zur Vollendung des dritten Lebensmonats enden, also bis 31. August. -/
-theorem frage_fruehkarenz : imZeitfenster (.geburt ⟨2026, 6, 1⟩) ⟨2026, 9, 1⟩ ⟨2026, 9, 14⟩ = some false := by decide +kernel
+/-- **Frage:** Ihr Kind wird am 1. Juni 2026 geboren. Dürfen Sie noch bis Ende Oktober Frühkarenz nehmen?
+**Antwort:** Nein, die Frühkarenz reicht grundsätzlich bis zum 31. August, dem Ende des dritten Lebensmonats. Ob eine Verlängerung um
+höchstens vier Wochen darüber hinausgehen darf, ist offen; Ende Oktober ist jedenfalls zu spät. -/
+theorem frage_fruehkarenz : imZeitfenster (.geburt ⟨2026, 6, 1⟩) ⟨2026, 9, 1⟩ ⟨2026, 10, 31⟩ = some .nein := by decide +kernel
 
 open AustrianLawLean.OoeLVBG.Abfertigung in
 /-- **Frage:** Ihr Dienstverhältnis hat im Jahr 2000 begonnen und dauert 27 Jahre. Sie kündigen selbst, ohne besonderen Anlass. Bekommen
 Sie die Abfertigung?
-**Antwort:** Nein, bei Selbstkündigung besteht kein Anspruch. Es gibt Ausnahmen, etwa nach der Geburt eines Kindes, vor dem Ende einer
-Karenz, bei Heirat oder bei Pensionierung. -/
+**Antwort:** Nein, bei Selbstkündigung ohne wichtigen Grund besteht kein Anspruch. Es gibt Ausnahmen, etwa eine Kündigung aus wichtigem
+Grund, nach der Geburt eines Kindes, vor dem Ende einer Karenz, bei Heirat oder bei Pensionierung. -/
 theorem frage_selbstkuendigung :
     anspruch { muster with art := .kuendigungSelbst } = some .keine := by decide
 
@@ -95,10 +97,14 @@ theorem frage_schriftlich_genuegt_nicht :
   decide +kernel
 
 open AustrianLawLean.OoeLVBG.Abfertigung in
-/-- **Frage:** Sie sind eine Frau, seit 20 Jahren beim Land und kündigen am Tag Ihres 60. Geburtstags. Bekommen Sie die Abfertigung?
-**Antwort:** Offen, ob der Geburtstag selbst schon nach dem vollendeten 60. Lebensjahr liegt, lesen die Gerichte unterschiedlich. Am Tag
-danach wäre der Anspruch eindeutig. -/
+/-- **Frage:** Sie sind eine Frau, seit dem Jahr 2000 ununterbrochen beim Land und kündigen am Tag Ihres 60. Geburtstags. Bekommen Sie die
+Abfertigung?
+**Antwort:** Offen, denn ob das 60. Lebensjahr am Geburtstag selbst schon vorbei ist, wird unterschiedlich gelesen. Kündigen Sie einen Tag
+später, besteht der Anspruch.
+-/
 theorem frage_am_geburtstag :
-    abs5Greift (.alter true ⟨1966, 3, 10⟩ ⟨2026, 3, 10⟩) .kuendigungSelbst 240 = .offen := by decide +kernel
+    anspruch { muster with art := .kuendigungSelbst, abs5 := some (.alter true ⟨1966, 3, 10⟩ ⟨2026, 3, 10⟩) } = none ∧
+    anspruch { muster with art := .kuendigungSelbst, abs5 := some (.alter true ⟨1966, 3, 10⟩ ⟨2026, 3, 11⟩) }
+      = some (.abfertigung 3600000) := by decide +kernel
 
 end AustrianLawLean.Fragen.OoeLandesbedienstete2

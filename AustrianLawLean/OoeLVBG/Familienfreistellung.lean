@@ -27,7 +27,7 @@ Zitate:
 
 Frühere Fassungen, gelesen zum Vergleich: § 47a zum 1. 1. 2019 (ohne Kinder der Lebensgemeinschaft und ohne weitere Therapien), § 47b
 zum 1. 1. 2019 (‚Vaterschaftsfrühkarenz‘) und zum 1. 1. 2022 (nur mit gemeinsamem Haushalt), § 49a zum 1. 1. 2022 und zum 1. 1. 2024
-(Untersagung anders formuliert). Die Funktionen nehmen einen Antragstag oder Antrittstag und geben davor `none`.
+(Untersagung anders formuliert). `hospizZulaessig`, `imZeitfenster` und `pflegekarenz` geben vor ihrem Stichtag `none`; die übrigen Rechenhilfen prüfen keinen Stichtag.
 
 ## Rechtsprechung
 
@@ -40,8 +40,10 @@ Abgefragt am 26. 12. 2026 (`ris.py judikatur`): Rechtssätze zu § 47a, § 47b u
 
 ## Lesarten
 
-* **Annahme** (§ 47b Abs 2): „im Ausmaß des Abs. 1“ wird nur auf die Länge (`laenge`) bezogen; ob das Ende drei Monate nach der
-  Übernahme begrenzt ist, prüft `imZeitfenster` nicht.
+* **Annahme** (§ 47b Abs 2): „im Ausmaß des Abs. 1“ wird auf die Länge (`laenge`) bezogen; ein spätestes Ende nennt der Text nicht,
+  `imZeitfenster` antwortet `offen`.
+* **Verlängerung** (§ 47b Abs 1 Satz 2): Ob die weiteren vier Wochen über den dritten Lebensmonat hinausgehen dürfen, ist `offen`.
+* **Monatsende**: Fehlt der Tag im Zielmonat, ist der letzte Tag dieses Monats selbst der letzte Tag.
 * **Monate** in Fristen und Höchstdauern: Tag des Beginns plus Monate, minus ein Tag ist der letzte Tag (`letzterTag`).
 * **Vollendung des dritten Lebensmonats** (§ 47b Abs 1): der Tag vor dem entsprechenden Tag drei Monate nach der Geburt.
 * **‚zwei Monate vor‘** und **‚eine Woche vor‘** dem Antritt: zurückberechnet, zwischen zwei Lesarten offen (`Fristfunktion.rueckwaerts`).
@@ -62,7 +64,9 @@ namespace AustrianLawLean.OoeLVBG.Familienfreistellung
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Fristende
 
 /-- Der letzte Tag eines Zeitraums von `monate` Monaten, der am `beginn` anfängt. -/
-def letzterTag (beginn : Datum) (monate : Nat) : Datum := (beginn.plusMonate monate).vortag
+def letzterTag (beginn : Datum) (monate : Nat) : Datum :=
+  let e := beginn.plusMonate monate
+  if e.tag < beginn.tag then e else e.vortag
 
 /-- § 47a: der Anlass. -/
 inductive Anlass where
@@ -81,13 +85,14 @@ def hoechstdauer : Anlass → Nat × Nat
   | .weitereTherapie => (9, 9)
 
 /-- § 47a Abs 1 und 4: Ist eine Maßnahme von `monate` zulässig, wenn der Anlassfall schon `bisher` Monate genützt hat? `verlaengerung`
-    ist falsch beim ersten Zeitraum, `therapienBisher` die schon bezogenen weiteren Therapien. `none`: Ansuchen vor dem 1. 8. 2021.
+    ist falsch beim ersten Zeitraum, `therapienBisher` die schon bezogenen weiteren Therapien. Eine weitere
+    Therapie setzt voraus, dass die neun Monate voll ausgeschöpft sind (`bisher`). `none`: Ansuchen vor dem 1. 8. 2021.
     @key 10000420/p47a/abs1 @key 10000420/p47a/abs4 -/
 def hospizZulaessig (ansuchen : Datum) (anlass : Anlass) (verlaengerung : Bool) (monate bisher therapienBisher : Nat) : Option Bool :=
   if Datum.lt ansuchen ⟨2021, 8, 1⟩ = true then none
   else
     some (match anlass with
-      | .weitereTherapie => decide (monate ≤ 9 ∧ therapienBisher < 2)
+      | .weitereTherapie => decide (monate ≤ 9 ∧ 9 ≤ bisher ∧ therapienBisher < 2)
       | a =>
         if verlaengerung then decide (bisher + monate ≤ (hoechstdauer a).2)
         else decide (monate ≤ (hoechstdauer a).1))
@@ -108,15 +113,21 @@ inductive Kind where
   | annahme (geboren uebernommen : Datum) (gemeinsamerHaushalt : Bool)
   deriving DecidableEq, Repr
 
-/-- § 47b Abs 1 und 2: Beginnt die Frühkarenz im zulässigen Rahmen und endet sie spätestens mit Vollendung des dritten Lebensmonats
-    (bei Annahme: Kind unter zwei Jahren, frühestens am Tag der Übernahme)? `none`: Antritt vor dem 1. 8. 2022.
-    @key 10000420/p47b/abs1/satz1 @key 10000420/p47b/abs2 -/
-def imZeitfenster (k : Kind) (antritt ende : Datum) : Option Bool :=
+/-- § 47b Abs 1 und 2: Liegt die Frühkarenz von `antritt` bis `ende` im zulässigen Zeitraum? Geburt: ab der Geburt bis zur Vollendung des
+    dritten Lebensmonats; endet sie höchstens vier Wochen später, ist offen, ob die Verlängerung darüber hinausgehen darf. Annahme: Kind
+    unter zwei Jahren, gemeinsamer Haushalt, frühestens ab der Übernahme; ein spätestes Ende nennt der Text dafür nicht (`offen`).
+    `none`: Antritt vor dem 1. 8. 2022. @key 10000420/p47b/abs1/satz1 @key 10000420/p47b/abs2 -/
+def imZeitfenster (k : Kind) (antritt ende : Datum) : Option Wertung :=
   if Datum.lt antritt ⟨2022, 8, 1⟩ = true then none
   else
     some (match k with
-      | .geburt g => Datum.le g antritt && Datum.le ende (letzterTag g 3)
-      | .annahme g u haushalt => haushalt && Datum.lt u (g.plusJahre 2) && Datum.le u antritt && Datum.le antritt ende)
+      | .geburt g =>
+        if Datum.le g antritt = false then .nein
+        else if Datum.le ende (letzterTag g 3) then .ja
+        else if ende.toTag ≤ (letzterTag g 3).toTag + 28 then .offen
+        else .nein
+      | .annahme g u haushalt =>
+        if haushalt && Datum.lt u (g.plusJahre 2) && Datum.le u antritt && Datum.le antritt ende then .offen else .nein)
 
 /-- § 47b Abs 1: die Länge der Frühkarenz. Mindestens eine Woche, höchstens ein Monat; darüber hinaus bis zu vier weitere Wochen, wenn
     nicht dienstliche Gründe entgegenstehen. -/
@@ -229,6 +240,7 @@ theorem hospiz_grenzen :
     hospizZulaessig ⟨2026, 1, 1⟩ .weitereTherapie false 9 9 1 = some true ∧
     hospizZulaessig ⟨2026, 1, 1⟩ .weitereTherapie false 9 9 2 = some false ∧
     hospizZulaessig ⟨2026, 1, 1⟩ .weitereTherapie false 10 9 0 = some false ∧
+    hospizZulaessig ⟨2026, 1, 1⟩ .weitereTherapie false 9 8 0 = some false ∧
     hospizZulaessig ⟨2021, 7, 31⟩ .sterbebegleitung false 1 0 0 = none := by decide
 
 /-- § 47a Abs 3 und 9: fünf und zehn Arbeitstage; zwei Wochen Meldefrist. -/
@@ -238,14 +250,17 @@ theorem hospiz_fristen :
     wegfallGemeldet ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ (argKalender .offen) = .ja ∧
     wegfallGemeldet ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ (argKalender .offen) = .nein := by decide +kernel
 
-/-- § 47b Abs 1 und 2: Geburt am 1. 6. 2026: Ende spätestens 31. 8.; Annahme nur unter zwei Jahren. -/
+/-- § 47b Abs 1 und 2: Geburt am 1. 6. 2026: Ende 31. 8. ja, bis vier Wochen später offen, danach nein; Annahme nur unter zwei Jahren,
+    das Ende offen; Geburt am 30. 11. 2025: Ende am 28. 2. 2026. -/
 theorem fruehkarenz_fenster :
-    imZeitfenster (.geburt ⟨2026, 6, 1⟩) ⟨2026, 6, 1⟩ ⟨2026, 8, 31⟩ = some true ∧
-    imZeitfenster (.geburt ⟨2026, 6, 1⟩) ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ = some false ∧
-    imZeitfenster (.geburt ⟨2026, 6, 1⟩) ⟨2026, 5, 31⟩ ⟨2026, 8, 1⟩ = some false ∧
-    imZeitfenster (.annahme ⟨2024, 6, 2⟩ ⟨2026, 6, 1⟩ true) ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = some true ∧
-    imZeitfenster (.annahme ⟨2024, 6, 1⟩ ⟨2026, 6, 1⟩ true) ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = some false ∧
-    imZeitfenster (.annahme ⟨2025, 6, 1⟩ ⟨2026, 6, 1⟩ false) ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = some false ∧
+    imZeitfenster (.geburt ⟨2026, 6, 1⟩) ⟨2026, 6, 1⟩ ⟨2026, 8, 31⟩ = some .ja ∧
+    imZeitfenster (.geburt ⟨2026, 6, 1⟩) ⟨2026, 6, 1⟩ ⟨2026, 9, 28⟩ = some .offen ∧
+    imZeitfenster (.geburt ⟨2026, 6, 1⟩) ⟨2026, 6, 1⟩ ⟨2026, 9, 29⟩ = some .nein ∧
+    imZeitfenster (.geburt ⟨2026, 6, 1⟩) ⟨2026, 5, 31⟩ ⟨2026, 8, 1⟩ = some .nein ∧
+    imZeitfenster (.geburt ⟨2025, 11, 30⟩) ⟨2025, 11, 30⟩ ⟨2026, 2, 28⟩ = some .ja ∧
+    imZeitfenster (.annahme ⟨2024, 6, 2⟩ ⟨2026, 6, 1⟩ true) ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = some .offen ∧
+    imZeitfenster (.annahme ⟨2024, 6, 1⟩ ⟨2026, 6, 1⟩ true) ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = some .nein ∧
+    imZeitfenster (.annahme ⟨2025, 6, 1⟩ ⟨2026, 6, 1⟩ false) ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = some .nein ∧
     imZeitfenster (.geburt ⟨2022, 6, 1⟩) ⟨2022, 7, 1⟩ ⟨2022, 7, 31⟩ = none := by decide +kernel
 
 /-- § 47b Abs 1: sechs Tage zu kurz, sieben bis ein Monat Anspruch, bis vier Wochen mehr Verlängerung. -/

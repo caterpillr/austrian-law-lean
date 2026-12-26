@@ -26,7 +26,9 @@ Zitate:
 
 ## Geltungsbeginn
 
-Die Fassungen vor den oben genannten Tagen sind nicht verglichen; die Funktionen nehmen den maßgeblichen Tag und geben davor `none`.
+Die Fassungen vor den oben genannten Tagen sind nicht verglichen; die Auszahlungstage, `unterbrechungBleibt` und `ersatzpflichtig`
+prüfen den maßgeblichen Tag und geben davor `none`; die Rechenhilfen `anteil`, `austrittsentgelt` und `sonderzahlungBeiAusscheiden` prüfen
+nichts.
 Sonderregeln zur Verjährung: § 82 Abs 5 und § 84 Abs 5 rechnen bestimmte Zeiträume nicht an (Vorrückungsstichtag, Vordienstzeiten in
 der europäischen Integration); das Modell kennt sie nicht (Eingabe `nochNichtVerjaehrt`).
 
@@ -37,8 +39,9 @@ Abgefragt am 26. 12. 2026 (`ris.py judikatur`): Rechtssätze zu § 21a (Justiz, 
 
 ## Befunde
 
-* **Nicht für alle.** Die vier Paragraphen gelten nur, wenn das Oö. GG 2001 nicht anzuwenden ist; sonst gibt das Modell `none`.
-* **Stichtag vor dem Fünfzehnten.** Fällt der 15. auf Samstag, Sonntag oder Feiertag, wird früher ausbezahlt, nie später
+* **Nicht für alle.** Die vier Paragraphen gelten nur, wenn das Oö. GG 2001 nicht anzuwenden ist; die Funktionen mit der Eingabe
+  `gg2001` geben dann `none`.
+* **Zahltag.** Fällt der 15. auf Samstag, Sonntag oder Feiertag, wird am Arbeitstag davor ausbezahlt
   (`auszahltag_beispiele`).
 * **Unterbrechung der Verjährung fällt weg**, wenn nach einer Ablehnung oder nach zwölf Monaten Schweigen nicht binnen drei Monaten
   geklagt wird (`unterbrechung_beispiele`).
