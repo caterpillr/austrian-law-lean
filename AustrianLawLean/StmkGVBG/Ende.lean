@@ -129,7 +129,7 @@ GVBG ist eine **Analogie**. `stmk_austritt_mindest` zeigt die Rechnung an einem 
 * Ob eine Kündigung wirksam ist (§ 35 mit § 33 Abs 3 GVBG: Form und Grund) und der besondere Kündigungsschutz
   (Mutter- und Väterschutz, Arbeitsplatz-Sicherungsgesetz, Behinderteneinstellungsgesetz, Personalvertretung).
 * § 1 Abs 1 GVBG: Die Städte mit eigenem Statut sind ausgenommen (Annahme: eine andere steirische Gemeinde).
-* § 36 Abs 3 (Freizeit während der Frist), § 37 (vorzeitige Auflösung: die Gründe sind Eingabe).
+* § 36 Abs 3 und § 37 Abs 3 bis 5 stehen in `StmkGVBG.Aufloesung`; die Entlassungsgründe des § 37 Abs 2 sind Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/

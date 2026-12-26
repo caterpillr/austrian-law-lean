@@ -73,7 +73,7 @@ Rechtssätze der Justiz zu ‚Dienstverhinderung‘: keine Treffer. Das Modul st
 
 * § 113 Abs 4 (Ansprüche enden mit dem Dienstverhältnis), Abs 6 und 6a (freiwillige Weitergewährung, Freistellung durch
   Behörden), Abs 8 (Mutterschutz) und Abs 10 (Zurechnung: Eingabe).
-* § 27 (Anzeige- und Untersuchungspflicht, Verlust der Bezüge bei Säumnis).
+* § 27 Abs 3 steht in `SbgGVBG.Verbrauch`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
