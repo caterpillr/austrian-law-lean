@@ -139,7 +139,7 @@ theorem pflichten_ausserhalb_lit_c :
     uebertretung ⟨2026, 9, 1⟩ .krankheitNichtGemeldet = some false := by decide
 
 /-- § 46 Abs 2: 440 Euro für Erziehungsberechtigte, sonst 2.000 Euro; Leitung und Mehrfachanmeldung erst ab 2023/24. -/
-theorem strafrahmen_beispiele :
+theorem strafrahmen_kinderbildung :
     strafrahmenCent ⟨2026, 9, 1⟩ .besuchspflicht = some 44000 ∧
     strafrahmenCent ⟨2026, 9, 1⟩ .ohneBewilligung = some 200000 ∧
     strafrahmenCent ⟨2026, 9, 1⟩ .leitung = some 200000 ∧
