@@ -33,7 +33,8 @@ Verpflichtungen des § 9 im Einzelnen (nur als `verpflichtungenErfuellt`), §§ 
 
 ## Geltungsbeginn
 
-Stammfassung seit dem 28. Juni 1977; die Funktionen mit Stichtag geben davor `none`. Gelesen: § 16 (Übergang), §§ 14 und 15.
+Stammfassung seit dem 28. Juni 1977; die Funktionen mit Stichtag geben davor `none`. Die Fristprüfungen rechnen erst ab 2000 (Tageszählung), davor ebenfalls
+`none`. Gelesen: § 16 (Übergang), §§ 14 und 15.
 
 ## Rechtsprechung
 
@@ -166,9 +167,9 @@ example : einzustellen true true .fristLaeuft = false ∧ einzustellen true true
 /-! ## Fristen (§ 10 Abs 3 und 4) -/
 
 /-- § 10 Abs 3: Der Personalkostenzuschuss für `kalenderjahr` ist bis zum 1. Februar des folgenden Jahres zu beantragen; rechtzeitig am
-    Antragstag `antrag`. Vor dem 28. Juni 1977 `none`. -/
+    Antragstag `antrag`. Die Tageszählung trägt erst ab 2000: liegt der Antrag oder das Fristende davor, `none` (nicht gerechnet). -/
 def personalantragRechtzeitig (regel : Regel) (kalenderjahr : Nat) (antrag : Datum) : Option Wertung :=
-  if Datum.le ⟨1977, 6, 28⟩ antrag then
+  if Datum.le ⟨2000, 1, 1⟩ antrag && 2000 ≤ kalenderjahr + 1 then
     some ((regel.ende argKalender (Datum.toTag ⟨kalenderjahr + 1, 2, 1⟩)).rechtzeitig antrag.toTag)
   else none
 
@@ -181,8 +182,9 @@ def personalFaellig (antrag : Datum) : Datum :=
 def instrumentenAntragBis (beschaffungsjahr : Nat) (vereinbarungNachSeptember : Bool) : Datum :=
   if vereinbarungNachSeptember then ⟨beschaffungsjahr - 1, 12, 31⟩ else ⟨beschaffungsjahr - 1, 9, 1⟩
 
+/-- § 10 Abs 4: rechtzeitig am Antragstag `antrag`; wie beim Personalantrag `none`, wenn Antrag oder Fristende vor 2000 liegen. -/
 def instrumentenAntragRechtzeitig (regel : Regel) (beschaffungsjahr : Nat) (vereinbarungNachSeptember : Bool) (antrag : Datum) : Option Wertung :=
-  if Datum.le ⟨1977, 6, 28⟩ antrag then
+  if Datum.le ⟨2000, 1, 1⟩ antrag && 2001 ≤ beschaffungsjahr then
     some ((regel.ende argKalender (instrumentenAntragBis beschaffungsjahr vereinbarungNachSeptember).toTag).rechtzeitig antrag.toTag)
   else none
 
@@ -199,6 +201,10 @@ example : personalantragRechtzeitig .zivilrecht 2026 ⟨2027, 2, 1⟩ = some .ja
 /-- Beispiel: Der 1. Februar 2026 ist ein Sonntag: Montag, der 2. Februar, ist noch rechtzeitig. -/
 example : personalantragRechtzeitig .zivilrecht 2025 ⟨2026, 2, 2⟩ = some .ja ∧ personalantragRechtzeitig .zivilrecht 2025 ⟨2026, 2, 3⟩ = some .nein := by
   decide +kernel
+
+/-- Grenze der Tageszählung: Vor 2000 wird nicht gerechnet. -/
+example : personalantragRechtzeitig .zivilrecht 1998 ⟨2000, 1, 3⟩ = none ∧ personalantragRechtzeitig .zivilrecht 1999 ⟨1999, 12, 31⟩ = none
+    ∧ instrumentenAntragRechtzeitig .zivilrecht 2000 false ⟨2000, 1, 3⟩ = none := by decide +kernel
 
 example : instrumentenAntragBis 2028 false = ⟨2027, 9, 1⟩ ∧ instrumentenAntragBis 2028 true = ⟨2027, 12, 31⟩ := by decide
 

@@ -79,17 +79,17 @@ example : errichtungNichtAusgeschlossen true true = true ∧ errichtungNichtAusg
     ∧ vertragNichtAusgeschlossen false = false ∧ vertragNichtAusgeschlossen true = true := by decide
 
 /-- § 4 Abs 4: eine Kündigungsklausel ist zulässig, wenn die Mindestlaufzeit mindestens zehn Jahre, die Frist mindestens fünf Jahre ist und die
-    Kündigung nur schriftlich mit Grund möglich ist. -/
-def klauselZulaessig (mindestlaufzeitJahre fristJahre : Nat) (schriftlich mitGrund : Bool) : Bool :=
-  10 ≤ mindestlaufzeitJahre && 5 ≤ fristJahre && schriftlich && mitGrund
+    Kündigung nur schriftlich mit Grund möglich ist. Laufzeit und Frist der Klausel werden in Monaten eingegeben (120 und 60). -/
+def klauselZulaessig (mindestlaufzeitMonate fristMonate : Nat) (schriftlich mitGrund : Bool) : Bool :=
+  120 ≤ mindestlaufzeitMonate && 60 ≤ fristMonate && schriftlich && mitGrund
 
-theorem klausel_braucht_zehn_und_fuenf (l f : Nat) (s g : Bool) (h : klauselZulaessig l f s g = true) : 10 ≤ l ∧ 5 ≤ f := by
+theorem klausel_braucht_zehn_und_fuenf (l f : Nat) (s g : Bool) (h : klauselZulaessig l f s g = true) : 120 ≤ l ∧ 60 ≤ f := by
   unfold klauselZulaessig at h
   simp only [Bool.and_eq_true, decide_eq_true_eq] at h
   exact ⟨h.1.1.1, h.1.1.2⟩
 
-example : klauselZulaessig 10 5 true true = true ∧ klauselZulaessig 9 5 true true = false ∧ klauselZulaessig 10 4 true true = false
-    ∧ klauselZulaessig 10 5 false true = false ∧ klauselZulaessig 10 5 true false = false := by decide
+example : klauselZulaessig 120 60 true true = true ∧ klauselZulaessig 119 60 true true = false ∧ klauselZulaessig 120 59 true true = false
+    ∧ klauselZulaessig 120 60 false true = false ∧ klauselZulaessig 120 60 true false = false := by decide
 
 /-- § 4 Abs 4, Lesart des Modells: frühestens zehn Jahre nach Vertragsschluss darf erklärt werden, die Wirkung tritt fünf Jahre später ein. -/
 def fruehesteWirkung (abschluss : Datum) : Datum := (abschluss.plusJahre 10).plusJahre 5
