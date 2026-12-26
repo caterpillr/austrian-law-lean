@@ -119,6 +119,7 @@ Ambulanzregeln (§§ 46 Abs 1 und 9, 50).
 @nicht-modelliert 10000568/p21/abs9: Vorbehalt zugunsten wissenschaftlicher Gutachten.
 @nicht-modelliert 10000568/p21/abs10: Verarbeitung durch Auftragnehmer.
 @nicht-modelliert 10000568/p46/abs1: Aufnahmeorgane und tagesklinische Aufnahme.
+@nicht-modelliert 10000568/p46/abs3: Begriff der Anstaltsbedürftigkeit, ärztliche Feststellung; geht als Wertung in `voraussetzungen` ein.
 @nicht-modelliert 10000568/p46/abs9: Zuordnung von Patienten dislozierter Betriebsformen.
 @nicht-modelliert 10000568/p48/abs2: Entlassungsbrief, Inhalt und Empfänger.
 @nicht-modelliert 10000568/p48/abs5: Abschlussdokumentation in der Ambulanz.
