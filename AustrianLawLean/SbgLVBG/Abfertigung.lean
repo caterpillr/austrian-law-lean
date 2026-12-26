@@ -163,9 +163,12 @@ def gebuehrt : Ende → Bool
   | .einverstaendlich v => v
   | .dienstgeberKuendigung | .entlassungOhneVerschulden | .austrittAusGrund | .dienstverhinderungEinJahr | .tod => true
 
+/-- Beginn der gelesenen Fassung des § 70. -/
+def fassungVon : Datum := ⟨2020, 8, 1⟩
+
 /-- § 70 Abs 1, 2, 9 und 12 mit Geltung. `none`: Ende vor dem 1. 8. 2020 oder nach dem 30. 6. 2027. -/
 def anspruch (beginn endeTag : Datum) (ende : Ende) (dienstmonate : Nat) : Option Anspruch :=
-  if Datum.lt endeTag ⟨2020, 8, 1⟩ || Datum.lt ⟨2027, 6, 30⟩ endeTag then none
+  if Datum.lt endeTag fassungVon || Datum.lt ⟨2027, 6, 30⟩ endeTag then none
   else some <|
     if Datum.le ⟨2003, 1, 1⟩ beginn then .mitarbeitervorsorge
     else match ende with
