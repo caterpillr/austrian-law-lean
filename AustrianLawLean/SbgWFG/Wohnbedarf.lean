@@ -147,13 +147,14 @@ structure Allgemein where
   deriving Repr
 
 /-- § 6 Abs 3: Ist die Förderung einer Bauvereinigung wegen nicht behobener Mängel gesperrt? Solange die Frist läuft nein; danach
-    `ja`, außer die Mängel wurden rechtzeitig behoben. Verspätet behoben ist `offen` („nicht in der … Frist behoben“ passt auch
+    `ja`, außer die Mängel wurden rechtzeitig behoben. Für Tage vor 2000 `offen`. Verspätet behoben ist `offen` („nicht in der … Frist behoben“ passt auch
     dann noch). Die Frist endet am nächsten Werktag, wo ihr Ende auf Samstag, Sonntag oder Feiertag fällt. -/
 def maengelSperre (stichtag : Datum) (a : Allgemein) : Wertung :=
   match a.maengelfristBis with
   | none => .nein
   | some f =>
     if !a.bauvereinigung || a.behobenInFrist then .nein
+    else if decide (f.jahr < 2000) || decide (stichtag.jahr < 2000) then .offen
     else
       let abgelaufen := Wertung.nicht ((endeAvgOderArt5 f).rechtzeitig stichtag.toTag)
       if a.behobenSpaeter then Wertung.und abgelaufen .offen else abgelaufen
@@ -251,5 +252,9 @@ theorem zustimmung_heilt :
     baubeginnZulaessig ⟨2026, 1, 1⟩ true false ⟨2026, 5, 1⟩ ⟨2026, 5, 1⟩ = some .offen ∧
     baubeginnZulaessig ⟨2026, 1, 1⟩ true false ⟨2026, 5, 2⟩ ⟨2026, 5, 1⟩ = some .ja ∧
     baubeginnZulaessig ⟨2024, 12, 31⟩ true false ⟨2026, 4, 1⟩ ⟨2026, 5, 1⟩ = none := by decide
+
+/-- § 6 Abs 3: Für eine Frist vor 2000 rechnet das Modell nicht. -/
+theorem sperre_vor_2000 :
+    maengelSperre ⟨2026, 3, 1⟩ { beispielMaengel with maengelfristBis := some ⟨1999, 3, 1⟩ } = .offen := by decide
 
 end AustrianLawLean.SbgWFG.Wohnbedarf
