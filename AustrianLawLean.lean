@@ -800,7 +800,12 @@ import AustrianLawLean.BPraesWG.Verfahren
 import AustrianLawLean.BPraesWG.Wahlkarte
 import AustrianLawLean.BPraesWG.Wahlvorschlag
 import AustrianLawLean.BRPG.AnerkennungAllaussagen
+import AustrianLawLean.BRPG.Gebuehren
+import AustrianLawLean.BRPG.Kommission
+import AustrianLawLean.BRPG.Lehrgang
 import AustrianLawLean.BRPG.Pruefung
+import AustrianLawLean.BRPG.Uebergang
+import AustrianLawLean.BRPG.Widerspruch
 import AustrianLawLean.BRPG.WiederholungAllaussagen
 import AustrianLawLean.BRPG.Zugang
 import AustrianLawLean.BSchEG.Anspruch
@@ -1715,6 +1720,7 @@ import AustrianLawLean.Fragen.Bemessung
 import AustrianLawLean.Fragen.Bergfuehrer
 import AustrianLawLean.Fragen.Berufsreifepruefung
 import AustrianLawLean.Fragen.BerufsreifepruefungAnerkennung
+import AustrianLawLean.Fragen.BerufsreifepruefungLehrgang
 import AustrianLawLean.Fragen.Bestattung
 import AustrianLawLean.Fragen.BestattungGrabStmkKtn
 import AustrianLawLean.Fragen.BestattungGrabStrafen
