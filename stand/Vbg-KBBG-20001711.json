@@ -45,7 +45,8 @@
       "nummer": "22",
       "dokumentnummer": "LVB40043024",
       "dateien": [
-        "AustrianLawLean/VbgKBBG/Besuchspflicht.lean"
+        "AustrianLawLean/VbgKBBG/Besuchspflicht.lean",
+        "AustrianLawLean/VbgKBBG/Gruppen.lean"
       ],
       "notiz": "nur im Zitat (Betreuungsjahr), nicht modelliert",
       "hash": "sha256:38a9228fe53abc94df7b2112c0457fc5a64b230cc20b7d106bf3710a92b5a7f0",
@@ -63,7 +64,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/VbgKBBG/Besuchspflicht.lean"
+        "AustrianLawLean/VbgKBBG/Besuchspflicht.lean",
+        "AustrianLawLean/VbgKBBG/Gruppen.lean"
       ],
       "notiz": "RIS-Abkürzung des Gesetzes: KBBG; nur im Zitat (Gruppengröße per Verordnung), nicht modelliert"
     },
@@ -78,7 +80,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/VbgKBBG/Besuchsausnahmen.lean"
+        "AustrianLawLean/VbgKBBG/Besuchsausnahmen.lean",
+        "AustrianLawLean/VbgKBBG/Strafen.lean",
+        "AustrianLawLean/VbgKBBG/Versorgung.lean"
       ],
       "historisch": [
         "LVB40043031"
@@ -95,11 +99,249 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/VbgKBBG/Besuchsausnahmen.lean"
+        "AustrianLawLean/VbgKBBG/Besuchsausnahmen.lean",
+        "AustrianLawLean/VbgKBBG/Strafen.lean"
       ],
       "bekannt": [
         "LVB40045914"
       ]
+    },
+    {
+      "kurz": "Vbg. KBBG",
+      "gesetzesnummer": "20001711",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40043646",
+      "hash": "sha256:7a5166bba6b79b2d554550e5c14de5df37a1d6e9ddbc0ab3f5c8702fe859a45e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Versorgung.lean"
+      ],
+      "historisch": [
+        "LVB40043009"
+      ]
+    },
+    {
+      "kurz": "Vbg. KBBG",
+      "gesetzesnummer": "20001711",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LVB40045803",
+      "hash": "sha256:5ef5ade4451b0362436e491cb9c91702a818b4d125158e284ec52a17f470e806",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Betrieb.lean"
+      ],
+      "historisch": [
+        "LVB40043012"
+      ]
+    },
+    {
+      "kurz": "Vbg. KBBG",
+      "gesetzesnummer": "20001711",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "9a",
+      "dokumentnummer": "LVB40045807",
+      "hash": "sha256:9b9f76c4d6448e3b5a537ebab938436b7bad4389f3589e00f9db3cf19c8734ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. KBBG",
+      "gesetzesnummer": "20001711",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LVB40043017",
+      "hash": "sha256:7d611e9dbfadbe36c0d467132c90969b415aceaf0f22f4383f38bd6a2a1a6ad9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. KBBG",
+      "gesetzesnummer": "20001711",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LVB40043018",
+      "hash": "sha256:d1b8d1f873c936a947ddc5ec15c668847820d5c5e65de30fda2a27c77288ece7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. KBBG",
+      "gesetzesnummer": "20001711",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LVB40045804",
+      "hash": "sha256:dd23e35dba8580c8aeb9408db9c9f2f396c876397937e56ab3d038478f0aa818",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Personal.lean"
+      ],
+      "historisch": [
+        "LVB40043019",
+        "LVB40043647",
+        "LVB40044388"
+      ]
+    },
+    {
+      "kurz": "Vbg. KBBG",
+      "gesetzesnummer": "20001711",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LVB40043020",
+      "hash": "sha256:30fde08b7ab158fe7797448a312a525b3a14749fe9f0dc4c705dbc689ce651ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Gruppen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. KBBG",
+      "gesetzesnummer": "20001711",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LVB40043021",
+      "hash": "sha256:f01c8f19fefbf2f8fd62e3c4af3d68aa7b6b4f37891a99336efd3fc7b0a1122e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. KBBG",
+      "gesetzesnummer": "20001711",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LVB40043022",
+      "hash": "sha256:e88f1ee6daf1eb16b76b47df147cecd690258d0ea1c3c056f69df63fbf12320a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. KBBG",
+      "gesetzesnummer": "20001711",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LVB40043025",
+      "hash": "sha256:13778f1add8ff7dbfe32a88285a28a59c994ee8d2d771cc38cb1fc19c99ebe28",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Gruppen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. KBBG",
+      "gesetzesnummer": "20001711",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LVB40043026",
+      "hash": "sha256:8cf1858f8629bda423c44d081b68247e2bbff1aec2a4d311358e98b85b23fb62",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Versorgung.lean",
+        "AustrianLawLean/VbgKBBG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. KBBG",
+      "gesetzesnummer": "20001711",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LVB40043027",
+      "hash": "sha256:c53e22272cc737e1799916262bcbf557d8cff613ba5ba7e60d3746b81d945953",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Versorgung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. KBBG",
+      "gesetzesnummer": "20001711",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LVB40045805",
+      "hash": "sha256:49661a8445d630f7fb87e6bff99bf37559d77b9517d6668e4652b4078107dd7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. KBBG",
+      "gesetzesnummer": "20001711",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LVB40043049",
+      "hash": "sha256:aeef1f63e438ff622d20046b96ef81db60b4157c2696e1e54cc83c79d62fd4ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Betrieb.lean",
+        "AustrianLawLean/VbgKBBG/Personal.lean",
+        "AustrianLawLean/VbgKBBG/Gruppen.lean",
+        "AustrianLawLean/VbgKBBG/Versorgung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. KBBG",
+      "gesetzesnummer": "20001711",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "37c",
+      "dokumentnummer": "LVB40045901",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Strafen.lean"
+      ],
+      "notiz": "tritt am 1. 1. 2027 in Kraft",
+      "gilt_ab": "2027-01-01"
+    },
+    {
+      "kurz": "Vbg. KBBG",
+      "gesetzesnummer": "20001711",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40045904",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Strafen.lean"
+      ],
+      "notiz": "Fassung ab 1. 1. 2027",
+      "gilt_ab": "2027-01-01"
     }
   ]
 }
