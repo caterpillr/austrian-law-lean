@@ -387,7 +387,7 @@ theorem untersagung_grenze :
     untersagungMoeglich ⟨2026, 3, 2⟩ ⟨2026, 4, 27⟩ false = .ja ∧ untersagungMoeglich ⟨2026, 3, 2⟩ ⟨2026, 4, 28⟩ false = .offen ∧
       untersagungMoeglich ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ true = .nein := by decide +kernel
 
-/-- § 89 Abs 3: Ist die Verlängerung für einen Nachkommen in Berufsausbildung noch möglich? Ist auf einen gestellten Antrag (`antrag`) zu verlängern? Bis zum vollendeten 32. Lebensjahr; am
+/-- § 89 Abs 3: Ist das Fortbetriebsrecht für einen Nachkommen in Berufsausbildung auf einen gestellten Antrag (`antrag`) zu verlängern? Bis zum vollendeten 32. Lebensjahr; am
 32. Geburtstag ist es vollendet. @key 10000568/p89/abs3 -/
 def verlaengerungMoeglich (geburt heute : Datum) (inAusbildung antrag : Bool) : Wertung :=
   if Datum.lt heute ⟨2012, 7, 1⟩ then .offen

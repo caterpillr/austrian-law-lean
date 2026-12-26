@@ -87,8 +87,8 @@ Rechtsträgers, kein Bescheid; das Modell gibt am Wochenende daher `offen` zwisc
 **Annahmen (Lesarten):** (1) Ein Aufenthalt über die Tage `aufnahme` bis `entlassung` (beide voll) zählt so viele Pflegetage wie Kalendertage.
 (2) Die sechs Wochen bis zu den
 Zinsen zählen ab der Vorschreibung und werden nicht verschoben (an ihrem Ende hängt keine Handlung).
-(4) Beim Einspruch ist `eingebracht` der Tag des Einlangens.
-(3) Die Berechnung des Anteils von 31 % rundet das Gesetz nicht; das Modell rechnet mit `Rat`.
+(3) Die Berechnung des Anteils von 31 % rundet das Gesetz nicht; das Modell rechnet mit `Rat`. (4) Beim Einspruch ist
+`eingebracht` der Tag des Einlangens.
 
 ## Geltungsbeginn
 

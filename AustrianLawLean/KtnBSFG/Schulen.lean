@@ -5,11 +5,13 @@ import AustrianLawLean.Grundlagen.Wertung
 # Kärntner Berg- und Schiführergesetz: Bergsteigerschulen (§§ 34, 36, 37)
 
 Fassung: RIS, Landesrecht Kärnten, K-BSFG, Gesetzesnummer `10000263` (Abruf 26. Dezember 2026). Dokumentnummern: § 34 `LKT12004822`,
-§ 36 `LKT12004824`, § 37 `LKT12004825` (je ab 9. März 2010).
+§ 36 `LKT12004824`, § 37 `LKT12004825` (im RIS je ab 9. März 2010).
 
 ## Geltungsbeginn
 
-Jede Funktion mit Stichtag antwortet vor dem 9. März 2010 mit `none`. Ältere Fassungen sind nicht gelesen. `anzeigepflichtig` nimmt
+Das RIS nennt den 9. März 2010; nach Art II Abs 1 von LGBl Nr 12/2010 (Anl. 1, `LKT12004830`) trat die Novelle aber erst am
+Monatsersten nach der Kundmachung in Kraft. Jede Funktion mit Stichtag antwortet deshalb vorsichtig erst ab dem 1. April 2010, davor
+mit `none`. Ältere Fassungen sind nicht gelesen. `anzeigepflichtig` nimmt
 keinen Stichtag: Es gibt nur den Wortlaut des § 36 Abs 3 wieder.
 
 ## Wortlaut
@@ -67,9 +69,9 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 
 /-- Beginn der verwendeten Fassung der §§ 34, 36 und 37. -/
-def geltungsbeginn : Datum := ⟨2010, 3, 9⟩
+def geltungsbeginn : Datum := ⟨2010, 4, 1⟩
 
-/-- `some antwort` ab dem 9. März 2010, sonst `none`. -/
+/-- `some antwort` ab dem 1. April 2010, sonst `none`. -/
 def geltend {α : Type} (tag : Datum) (antwort : α) : Option α :=
   if Datum.le geltungsbeginn tag then some antwort else none
 
@@ -107,7 +109,8 @@ theorem bezeichnung_beispiele :
     bezeichnungErlaubt ⟨2026, 6, 1⟩ .bergwanderschule [.wandern] false = some true ∧
     bezeichnungErlaubt ⟨2026, 6, 1⟩ .bergwanderschule [.wandern] true = some false ∧
     bezeichnungErlaubt ⟨2026, 6, 1⟩ .bergwanderschule [.bergtouren] false = some false ∧
-    bezeichnungErlaubt ⟨2010, 3, 8⟩ .bergwanderschule [.wandern] false = none := by decide
+    bezeichnungErlaubt ⟨2010, 3, 31⟩ .bergwanderschule [.wandern] false = none ∧
+    bezeichnungErlaubt ⟨2010, 4, 1⟩ .bergwanderschule [.wandern] false = some true := by decide
 
 /-- „Bergwanderschule“ ist allein nie erlaubt, was immer angeboten wird. -/
 theorem bergwanderschule_nie_allein (tag : Datum) (angebot : List Kurs) :

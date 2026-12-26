@@ -67,7 +67,7 @@ nicht vor (nicht alle im Volltext gelesen). Kein Rechtssatz in diesem Modul.
   entgeltliche Führung nach § 1 Abs 1 den Berg- und Schiführern vorbehalten ist.
 * **§ 27 Abs 3 verbindet die vier Merkmale mit „oder“ (`abs3_gemischt_offen`):** Wörtlich genommen genügte schon eines, etwa dass der
   Weg nicht über einen Gletscher führt, auch für eine Tour mit Schiern. Gemeint ist offenbar, dass alle vier vorliegen müssen. Das
-  Modell sagt `ja`, wenn alle erfüllt sind, `nein` bei Gletscher, sonst `offen` (**Wortlautfrage ohne
+  Modell sagt `ja`, wenn alle erfüllt sind, `nein` bei Gletscher oder nötigen Hilfsmitteln (Abs 2), sonst `offen` (**Wortlautfrage ohne
   eigenen Rechtssatz**).
 * **Die Gefällegrenze wurde angehoben (`gefaelle_angehoben`, `gefaelle_neu_weiter_als_alt`):** 25 % sind rund 14 Grad; seit
   23. Dezember 2025 sind es 30 Grad.
@@ -457,7 +457,7 @@ gestellt sein (zitiert im Dateikopf). Ob ein Ende an einem freien Tag rückt, is
 def wanderKraftPraxis (inkrafttreten antrag : Datum) (t : Taetigkeit) : Wertung :=
   if dreiJahreImFenster inkrafttreten t then rechtzeitigAvgOderArt5 (inkrafttreten.plusMonate 6) antrag else .nein
 
-/-- Sechs Monate ab einem Inkrafttreten am 1. März 2010: Ende am Mittwoch, 1. September 2010. -/
+/-- Sechs Monate ab einem für das Beispiel angenommenen Inkrafttreten am 1. März 2010: Ende am Mittwoch, 1. September 2010. -/
 theorem wander_praxis_grenzen :
     wanderKraftPraxis ⟨2010, 3, 1⟩ ⟨2010, 9, 1⟩ ⟨⟨2006, 1, 1⟩, ⟨2010, 1, 1⟩⟩ = .ja ∧
     wanderKraftPraxis ⟨2010, 3, 1⟩ ⟨2010, 9, 2⟩ ⟨⟨2006, 1, 1⟩, ⟨2010, 1, 1⟩⟩ = .nein ∧

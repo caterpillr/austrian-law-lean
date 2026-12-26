@@ -81,7 +81,7 @@ ECLI:AT:VWGH:2008:2007080308.X00 »hier nur subsidiär eingreifenden«. Über di
   (`NOR40269465`). § 52 kennt dafür keine Ausnahme (siehe ‚Spannungen‘).
 * § 52 Abs 3 und 4: weitere Beiträge (1,45 und 0,73 Euro). § 52 Abs 5: Einbringung und Datenbeschaffung.
 * § 52 Abs 6 für die Beiträge nach Abs 3 und 4 (nur Abs 1 ist modelliert).
-* §§ 53 bis 58: Sondergebühren, Einbringung und Festsetzung.
+* §§ 51 und 53 bis 56 (Pflege- und Sondergebühren, Einbringung) stehen in `OoeKAG.Gebuehren`; §§ 57 und 58 (Festsetzung) nicht.
 * § 63 Abs 2: Die Landesregierung kann durch Verordnung für ausländische Staatsangehörige Behandlungskosten statt
   des Kostenbeitrags vorsehen, mit Ausnahmen. **Annahme:** Keine solche Verordnung greift; sie ist nicht geprüft.
 * § 64 Abs 2: ein weiterer Kostenbeitrag des Versicherten bei Anstaltspflege eines anspruchsberechtigten
