@@ -241,3 +241,60 @@ Grün: `stellen.py --streng` (134/134, 274/274), `hinweise.py --nur-fehler` (0),
 * Betriebsrats-Wahlordnung nur §§ 22, 23.
 * Für ältere Daten nicht geprüft: Kalender (24. Dezember erst ab 2013).
 * Die Zahl der RIS-Abrufe lag über den vorgesehenen 30.
+
+## Erledigung
+
+Alle 41 Befunde wurden am Normtext geprüft und umgesetzt; keiner wurde verworfen.
+
+| Befund | Erledigung |
+| --- | --- |
+| K1-1 | `arbvgRechtzeitig` nimmt Tag des Einlangens und Tag der Aufgabe (maßgeblich die Aufgabe), für § 59 als Übertragung von RS0052030 gekennzeichnet (RS0051063 stellt § 59 daneben). Ebenso `ArbVG.Kuendigungsverfahren.anfechtungRechtzeitig` für die Anfechtung der Kündigung, mit Zeile in `CORRECTIONS.md`, `site/fristen.md` und den Fragen. |
+| K1-2 | `arbvgAusschussAbstimmung` rechnet Beschlussfähigkeit, Mehrheit, Stimme des Vorsitzenden (über `arbvgBeschluss`), dann die zweite Abstimmung; unmögliche Zahlen `none`, Enthaltungsfrage `.offen`. |
+| K1-3 | `arbvgZbrDauer` beginnt mit dem Späteren von Konstituierung und Ablauf des Vorgängers und wendet § 170 Abs 1 an; neu `arbvgZbrWeiterfuehren` (§ 61 Abs 2). |
+| K1-4 | `arbvgZbrFortsetzung` verlangt den Beschluss der Betriebsratsmitglieder und eine noch offene Dauer. |
+| K1-5 | Teilnahme an Sitzungen und Ausschüssen mit Personenarten (Jugendvertretung § 128 Abs 4, Behindertenvertrauensperson § 22a Abs 8 lit d BEinstG). |
+| K1-6 | Weniger als zwei Kandidaten und keine Mehrheit: `.nichtGeregelt`. |
+| K2-1 | `arbvgAlleErloschen` rechnet sechs und zwei Wochen; verschieden: `.offen`. |
+| K2-2 | Rechnungsprüfer sind Organe (§ 40, VwGH 0189/78); `arbvgPrueferDauer` gibt für Wahlen 2013 bis 2016 beide Enden an. Spannung neu. |
+| K2-3 | `arbvgDarfEinberufenBrv` mit Einberufer und Anlass. |
+| K2-4 | `arbvgZbrZuErrichten` verlangt auch wirtschaftliche Einheit und zentrale Verwaltung. |
+| K2-5 | Betriebsinhaber nach § 59 Abs 2 nur bei veränderter Struktur (Wertung, RS0107223); als Spannung geführt. |
+| K2-6 | `arbvgFortsetzung` verlangt die Wiederaufnahme. |
+| K2-7 | Ende der Zuständigkeit immer durch die Tätigkeitsdauer begrenzt. |
+| K2-8 | `arbvgEndeTrittEin` gibt außerhalb des geregelten Falls `none`. |
+| K2-9 | Unzumutbare, trotzdem abgehaltene Versammlung: Freistellung `.offen`. |
+| K2-10 | Räume außerhalb des Betriebs `none`; `arbvgEntgeltFuerSachmittel` statt der Verknüpfung mit dem Entgeltverlangen. |
+| K2-11 | Unmögliche Eingaben geben `none` (`arbvgBeschluss`, `arbvgAusschussAbstimmung`, `arbvgTeilung`); Geschäftsordnung als Eingabe. |
+| K2-12 | RS0051064 vollständig zitiert. |
+| K2-13 | RS0107225 auf den Beschluss über den gemeinsamen Betriebsrat beschränkt. |
+| K2-14 | RS0051088, RS0051164 und RS0105965 neu wiedergegeben. |
+| K2-15 | VwGH 0207/77 und 0189/78 zitiert; Spannung ‚Zustimmung ohne Beschluss‘ mit `arbvgZustimmungGegenueberInhaber`. |
+| K2-16 | `p69/abs3/satz2` als nicht modelliert; Abs 9 eigene Funktion `arbvgBestehendeFonds`, `arbvgGemeinsamerFonds` mit den getrennten Betriebsräten. |
+| K2-17 | Stichtage als Prüfung (`none`): §§ 62b, 62c (1. 7. 1993), § 56 Abs 3 (1. 1. 1998), § 68 Abs 4 (1. 1. 2011). |
+| K3-1, K3-2 | Echte Funktionen oder `@nicht-modelliert` statt Konstanten und Identitäten (im Einzelnen in den Modulen). |
+| K3-3 | Einigung als Eingabe (`arbvgZweiVorsitz`, `arbvgJeEinMitglied`), bei letzterem auch die Voraussetzung. |
+| K3-4 | `arbvgWahlvorstandGroesseZulaessig`: jede Größe von drei bis zur Zahl der Betriebsräte mit Zustimmung. |
+| K3-5 | d’Hondt mit Zahl der Wahlwerber; zu kurze Liste `.listeZuKurz` (nicht geregelt, auch nicht in der Wahlordnung §§ 27, 28), `k = 0` eigenes Ergebnis. |
+| K3-6 | `arbvgTeilung` für beliebig viele Teile. |
+| K3-7 | `arbvgBestellungRechtzeitig` prüft die Bestellung samt Vorlauf bis zur Konstituierung. |
+| K3-8 | `arbvgStellvertreterNachLos`; §§ 77 Abs 1 und 82 Abs 1 Satz 2 gerechnet. |
+| K4-1 | Antwort beginnt mit ‚Nicht automatisch‘; Befund in `Versammlung43` angepasst. |
+| K4-2 | Wahlkartenfrist in der Antwort, neu `arbvgWahlkarteRechtzeitig` (§ 22 Betriebsrats-Wahlordnung). |
+| K4-3, K4-4 | Drei Befunde-Punkte neu, ohne Modellnamen. |
+| K4-5 bis K4-7 | Beschreibungen berichtigt. |
+| K4-8 | Frage nach Betriebsinhaber und Vertretung. |
+| K4-9 | ‚keine kollektive Grundlage‘ im Text. |
+| K4-10 | Hinweis: Einigungsämter veraltet. |
+
+### Offen
+
+* §§ 62b, 62c vor dem 1. Juli 1993: frühere Fassung nicht geprüft, die Funktionen geben nichts an.
+* Postlauf bei § 59: kein eigener Rechtssatz, nur die Übertragung.
+* Die Frist des § 22 Betriebsrats-Wahlordnung bei freiem achten Tag ist als offen gerechnet; ob § 33 AVG dort gilt, wurde nicht geprüft.
+* Stellungnahme zur Kündigung: dass ein vorsorglicher Beschluss nicht zulässig ist, steht in der Spannung, wird aber nicht gesondert gerechnet.
+* Weitere VwGH- und VfGH-Abfragen zu §§ 43 bis 82 nicht gemacht.
+* Kein Gate, kein Vollbau, kein Seitenbau.
+
+### Mutation
+
+Sieben neue Module und `anfechtungRechtzeitig`: 909 gültige Mutanten, 882 getötet, 27 gleichwertige Überlebende (Einzelheiten im Paketbericht).

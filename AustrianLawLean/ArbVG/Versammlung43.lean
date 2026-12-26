@@ -41,9 +41,10 @@ je kein eigener Treffer außer den genannten.
 
 * **OGH RS0114072** (ECLI:AT:OGH0002:2000:RS0114072): »Die Unwilligkeit des an sich beschlussfähigen, jedoch seine Abwahl fürchtenden Betriebsrats zur Einberufung der Betriebsversammlung (Betriebsgruppenversammlung) bewirkt nicht das Entstehen des subsidiären Einberufungsrechts des § 45 Abs 2 ArbVG. Abhilfe kann durch Anrufung des Gerichts geschaffen werden.«
 * **OGH RS0107224** (ECLI:AT:OGH0002:1997:RS0107224): »Der Betriebsinhaber hat keinerlei Einfluß darauf, ob Teilversammlungen abgehalten werden oder nicht. Diese Entscheidung ist ausschließlich Angelegenheit des Betriebsrates. Eine Mindestgröße für die einzelne Teilversammlung wurde vom Gesetzgeber nicht statuiert.«
-* **OGH RS0107225** (ECLI:AT:OGH0002:1997:RS0107225): Bei Teilversammlungen müssen die Anwesenheitserfordernisse und
-  Mehrheitserfordernisse des § 49 »nicht in jeder Teilversammlung gesondert gegeben sein. Sie haben vielmehr insgesamt für alle
-  Teilversammlungen vorzuliegen.«
+* **OGH RS0107225** (ECLI:AT:OGH0002:1997:RS0107225): »Bei der Beschlußfassung über die Errichtung eines gemeinsamen
+  Betriebsrates« müssen die Anwesenheits- und Mehrheitserfordernisse »nicht in jeder Teilversammlung gesondert gegeben sein. Sie
+  haben vielmehr insgesamt für alle Teilversammlungen vorzuliegen.« Der Satz betrifft nur diesen Beschluss, nicht jeden Beschluss
+  in Teilversammlungen.
 * **OGH RS0050954** (ECLI:AT:OGH0002:1990:RS0050954): »Dem Arbeitnehmer entsteht aus der Teilnahme an einer Betriebsversammlung kein Anspruch auf Fortzahlung des Entgelts für diesen Zeitraum.«
 * **OGH RS0050958** (ECLI:AT:OGH0002:1990:RS0050958): Teilnehmende Betriebsratsmitglieder haben nach § 116 Entgeltfortzahlung
   und gegenüber dem Betriebsratsfonds nach § 115 Abs 1 Ersatz ihrer Barauslagen; das betrifft nicht die übrigen Arbeitnehmer.
@@ -67,8 +68,8 @@ je kein eigener Treffer außer den genannten.
 
 * **Zwei Schwellen (`arbvg_sondertermin_grenzen`):** Arbeitnehmer brauchen mehr als ein Drittel, Betriebsratsmitglieder ein
   Drittel.
-* **Kein Entgelt von selbst (`arbvg_entgelt_ohne_regelung`):** Versammlung während der Arbeitszeit gibt Freistellung; Entgelt gibt
-  es nur, wenn Kollektivvertrag oder Betriebsvereinbarung es regeln.
+* **Kein Entgelt von selbst (`arbvg_entgelt_ohne_regelung`):** Die Teilnahme allein bringt kein Entgelt. Kollektivvertrag oder
+  Betriebsvereinbarung können es vorsehen; für Betriebsratsmitglieder gilt Eigenes (§ 116, RS0050958).
 
 ## Annahmen
 
@@ -209,12 +210,16 @@ def arbvgVorsitz (fallAbs2 : Bool) (uebertragenAn : Option Bool) : Vorsitz :=
     | some true => .stellvertreter
     | some false => .nichtZulaessig
 
-/-- **Während der Arbeitszeit (§ 47 Abs 1 Satz 1 und 2):** zulässig, wenn es dem Betriebsinhaber zumutbar ist; dann entsteht für den
-erforderlichen Zeitraum ein Anspruch auf Arbeitsfreistellung.
+/-- **Während der Arbeitszeit (§ 47 Abs 1 Satz 1 und 2):** Außerhalb der Arbeitszeit entsteht kein Anspruch auf Freistellung.
+Während der Arbeitszeit entsteht er, wenn die Abhaltung dem Betriebsinhaber zumutbar ist; ob er auch bei unzumutbarer, trotzdem
+abgehaltener Versammlung entsteht, sagt das Gesetz nicht (`offen`).
 @key p47/abs1/satz1
 @key p47/abs1/satz2 -/
 def arbvgFreistellung (zumutbar : Wertung) (waehrendArbeitszeit : Bool) : Wertung :=
-  und zumutbar (ofBool waehrendArbeitszeit)
+  if !waehrendArbeitszeit then .nein
+  else match zumutbar with
+    | .ja => .ja
+    | _ => .offen
 
 /-- Woraus Entgelt oder Fahrtkosten kommen. -/
 inductive Grundlage where
@@ -224,7 +229,8 @@ inductive Grundlage where
   deriving DecidableEq, Repr
 
 /-- **Entgelt und Fahrtkosten (§ 47 Abs 1 Satz 3 und 4):** nur, soweit der Kollektivvertrag sie regelt; fehlt dort eine Regelung,
-kann die Betriebsvereinbarung sie regeln. Aus der Teilnahme allein folgt nichts (RS0050954).
+kann die Betriebsvereinbarung sie regeln. Aus der Teilnahme allein folgt kein Anspruch (RS0050954). `.keine` heißt: keine
+kollektive Grundlage, nicht, dass jeder andere Anspruch ausgeschlossen ist.
 @key p47/abs1/satz3
 @key p47/abs1/satz4 -/
 def arbvgEntgeltGrundlage (kollektivvertragRegelt betriebsvereinbarungRegelt : Bool) : Grundlage :=
@@ -232,11 +238,12 @@ def arbvgEntgeltGrundlage (kollektivvertragRegelt betriebsvereinbarungRegelt : B
   else if betriebsvereinbarungRegelt then .betriebsvereinbarung
   else .keine
 
-/-- **Ort (§ 47 Abs 2):** im Betrieb oder außerhalb; im Betrieb stellt der Betriebsinhaber die Räume nach Tunlichkeit.
+/-- **Ort (§ 47 Abs 2):** Findet die Versammlung im Betrieb statt, stellt der Betriebsinhaber die Räume nach Tunlichkeit. Zu einer
+Versammlung außerhalb des Betriebs sagt die Bestimmung nichts (`none`).
 @key p47/abs2/satz1
 @key p47/abs2/satz2 -/
-def arbvgRaeumeVonInhaber (imBetrieb : Bool) (tunlich : Wertung) : Wertung :=
-  und (ofBool imBetrieb) tunlich
+def arbvgRaeumeVonInhaber (imBetrieb : Bool) (tunlich : Wertung) : Option Wertung :=
+  if imBetrieb then some tunlich else none
 
 /-- Wer außer den Arbeitnehmern teilnimmt. -/
 inductive Gast where
@@ -323,14 +330,16 @@ theorem arbvg_vorsitz_faelle :
     arbvgVorsitz true (some true) = .stellvertreter ∧ arbvgVorsitz true (some false) = .nichtZulaessig := by decide
 
 theorem arbvg_freistellung_faelle :
-    arbvgFreistellung .ja true = .ja ∧ arbvgFreistellung .ja false = .nein ∧ arbvgFreistellung .nein true = .nein ∧
-    arbvgFreistellung .offen true = .offen := by decide
+    arbvgFreistellung .ja true = .ja ∧ arbvgFreistellung .ja false = .nein ∧ arbvgFreistellung .nein false = .nein ∧
+    arbvgFreistellung .nein true = .offen ∧ arbvgFreistellung .offen true = .offen := by decide
 
 theorem arbvg_entgelt_ohne_regelung :
     arbvgEntgeltGrundlage false false = .keine ∧ arbvgEntgeltGrundlage false true = .betriebsvereinbarung ∧
     arbvgEntgeltGrundlage true true = .kollektivvertrag := by decide
 
-theorem arbvg_raeume_faelle : arbvgRaeumeVonInhaber true .ja = .ja ∧ arbvgRaeumeVonInhaber false .ja = .nein := by decide
+theorem arbvg_raeume_faelle :
+    arbvgRaeumeVonInhaber true .ja = some .ja ∧ arbvgRaeumeVonInhaber true .nein = some .nein ∧
+    arbvgRaeumeVonInhaber false .ja = none := by decide
 
 theorem arbvg_teilnahme_faelle :
     arbvgTeilnahme .berufsvereinigung false = true ∧ arbvgTeilnahme .interessenvertretung false = true ∧

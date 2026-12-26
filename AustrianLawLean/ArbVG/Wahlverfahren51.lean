@@ -33,6 +33,8 @@ Zitate:
   nicht mehr als 150 Arbeitnehmer wahlberechtigt sind, kann der Wahlvorstand beschließen, keinen einheitlichen Stimmzettel
   aufzulegen.“ und „Eine erstmalige Betriebsratswahl liegt dann vor, wenn im selben Betrieb für dieselbe Arbeitnehmergruppe im
   Zeitraum von sechs Monaten vor der Wahl des Wahlvorstandes kein funktionsfähiger Betriebsrat bestanden hat.“
+* **§ 22 Abs 1 Betriebsrats-Wahlordnung (Gesetzesnummer 10008330, `NOR40234304`):** „Der Antrag auf Ausstellung einer Wahlkarte hat
+  spätestens bis zum Ablauf des achten Tages vor dem (ersten) Wahltag beim Vorsitzenden des Wahlvorstandes einzulangen.“
 * **§ 57 ArbVG:** „Das Ergebnis der Wahl ist im Betrieb kundzumachen und dem Betriebsinhaber, dem nach dem Standort des
   Betriebes zuständigen Arbeitsinspektorat, den zuständigen freiwilligen Berufsvereinigungen und der zuständigen gesetzlichen
   Interessenvertretung der Arbeitnehmer mitzuteilen.“
@@ -82,6 +84,9 @@ Los‘ (Justiz, Rechtssätze): kein Treffer. VwGH und VfGH nicht abgefragt.
 
 * Fristen nach § 169 ArbVG mit §§ 32, 33 AVG.
 * Die Anwesenheit und die Wahlberechtigung stehen in `ArbVG.Wahlrecht`.
+* Die Zahl der Wahlwerber je Liste ist Eingabe. Was gilt, wenn eine Liste mehr Sitze bekäme, als sie Wahlwerber hat, steht weder
+  in § 51 noch in §§ 27 und 28 der Betriebsrats-Wahlordnung (Gesetzesnummer 10008330); das Modell nennt das ‚Liste zu kurz‘ und
+  rechnet nicht weiter.
 
 ## Nicht modelliert
 
@@ -90,7 +95,7 @@ Los‘ (Justiz, Rechtssätze): kein Treffer. VwGH und VfGH nicht abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 51, 54, 56 bis 58 ArbVG, OGH RS0050980, RS0132053 | `arbvg_dhondt_beispiel`, `arbvg_dhondt_gleichstand`, `arbvg_briefwahl_faelle`, `arbvg_stimmzettel_verzicht_grenzen`, `arbvg_vereinfacht_grenzen`
+-- Modultabelle: §§ 51, 54, 56 bis 58 ArbVG, OGH RS0050980, RS0132053 | `arbvg_dhondt_beispiel`, `arbvg_dhondt_gleichstand`, `arbvg_briefwahl_faelle`, `arbvg_dhondt_liste_zu_kurz`, `arbvg_stimmzettel_verzicht_grenzen`, `arbvg_vereinfacht_grenzen`
 
 namespace AustrianLawLean.ArbVG.Wahlverfahren51
 
@@ -130,32 +135,46 @@ inductive Verteilung where
   | eindeutig (sitze : List Nat)
   | los (sicher : List Nat) (anwaerter : List Nat) (offen : Nat)
   | keineStimmen
+  /-- Kein Mitglied zu wählen. -/
+  | keineSitze
+  /-- Eine Liste bekäme mehr Sitze, als sie Wahlwerber hat; nicht geregelt. -/
+  | listeZuKurz
+  /-- Zahl der Wahlwerber-Angaben passt nicht zur Zahl der Listen. -/
+  | ungueltigeEingabe
   deriving DecidableEq, Repr
 
 /-- **d’Hondt mit Los (§ 51 Abs 2):** Jede Liste erhält die Sitze ihrer Quotienten über der Wahlzahl; die Listen, deren Quotient
 genau die Wahlzahl ist, teilen die übrigen Sitze. Sind es so viele Anwärter wie Sitze, steht das Ergebnis fest, sonst entscheidet
-das Los.
+das Los. `kandidaten`: Zahl der Wahlwerber je Liste; bekäme eine Liste mehr Sitze, als sie Wahlwerber hat, ist das Ergebnis
+`.listeZuKurz` (nicht geregelt).
 @key p51/abs2/satz1
 @key p51/abs2/satz2
 @key p51/abs2/satz3
 @key p51/abs2/satz4 -/
-def arbvgVerteilung (stimmen : List Nat) (k : Nat) : Verteilung :=
-  match wahlzahl stimmen k with
-  | none => .keineStimmen
-  | some w =>
-    let si := stimmen.map (fun s => sicher s k w)
-    let an := (List.range stimmen.length).filter (fun i => amRand (stimmen.getD i 0) k w)
-    let rest := k - si.sum
-    if an.length = rest then
-      .eindeutig ((List.range stimmen.length).map (fun i => si.getD i 0 + if an.contains i then 1 else 0))
-    else .los si an rest
+def arbvgVerteilung (stimmen kandidaten : List Nat) (k : Nat) : Verteilung :=
+  if kandidaten.length ≠ stimmen.length then .ungueltigeEingabe
+  else if k = 0 then .keineSitze
+  else
+    match wahlzahl stimmen k with
+    | none => .keineStimmen
+    | some w =>
+      let si := stimmen.map (fun s => sicher s k w)
+      let an := (List.range stimmen.length).filter (fun i => amRand (stimmen.getD i 0) k w)
+      let rest := k - si.sum
+      let zuKurz := fun (s : List Nat) => (List.range stimmen.length).any (fun i => kandidaten.getD i 0 < s.getD i 0)
+      if an.length = rest then
+        let sitze := (List.range stimmen.length).map (fun i => si.getD i 0 + if an.contains i then 1 else 0)
+        if zuKurz sitze then .listeZuKurz else .eindeutig sitze
+      else
+        let hoechstens := (List.range stimmen.length).map (fun i => si.getD i 0 + if an.contains i then 1 else 0)
+        if zuKurz hoechstens then .listeZuKurz else .los si an rest
 
 /-- Das Losergebnis ist eine Eingabe: die Liste der Listen, die je einen offenen Sitz erhalten. Ein Los, das nicht genau so viele
 verschiedene Anwärter zieht wie Sitze offen sind, gibt `none`. -/
 def arbvgLosAnwenden (v : Verteilung) (gezogen : List Nat) : Option (List Nat) :=
   match v with
   | .eindeutig s => some s
-  | .keineStimmen => none
+  | .keineStimmen | .keineSitze | .listeZuKurz | .ungueltigeEingabe => none
   | .los si an rest =>
     if gezogen.length = rest && gezogen.all an.contains && gezogen.eraseDups.length = gezogen.length then
       some ((List.range si.length).map (fun i => si.getD i 0 + if gezogen.contains i then 1 else 0))
@@ -174,8 +193,10 @@ def arbvgEinVorschlagGewaehlt (ja abgegeben : Nat) : Bool := decide (abgegeben <
 
 /-- **Wann der Wahlvorstand zu bestellen ist (§ 54 Abs 1 Satz 2):** so rechtzeitig, dass sich der neue Betriebsrat bei
 Ausbleiben einer Anfechtung spätestens unmittelbar nach Ablauf der alten Tätigkeitsdauer konstituieren kann.
+`tageBisKonstituierung`: Zeit, die das Verfahren von der Bestellung bis zur Konstituierung ohne Anfechtung braucht.
 @key p54/abs1/satz2 -/
-def arbvgKonstituierungRechtzeitig (konstituiert ablauf : Datum) : Bool := konstituiert.le (ablauf.plusTage 1)
+def arbvgBestellungRechtzeitig (bestellt : Datum) (tageBisKonstituierung : Nat) (ablauf : Datum) : Bool :=
+  (bestellt.plusTage tageBisKonstituierung).le (ablauf.plusTage 1)
 
 /-- **Unverzüglich (§ 54 Abs 2):** nach Feststellung der Nichtigkeit oder vorzeitiger Beendigung der Tätigkeitsdauer.
 @key p54/abs2 -/
@@ -221,8 +242,9 @@ def arbvgBestellfrist (k : Kalender) (aufnahme : Datum) : Datum := Datum.ofTag (
 
 /-! ## Stimmzettel und Briefwahl (§ 56) -/
 
-/-- Verhinderung an der persönlichen Stimmabgabe (§ 56 Abs 3). Bei den ersten fünf kommt es darauf an, dass die Person am Wahltag an
-der Leistung der Dienste verhindert ist. -/
+/-- Verhinderung an der persönlichen Stimmabgabe (§ 56 Abs 3). Bei den ersten vier (Urlaub, Karenz, Präsenz-, Ausbildungs- oder
+Zivildienst, Krankheit) kommt es darauf an, dass die Person am Wahltag an der Leistung der Dienste verhindert ist; bei der
+Berufsausübung und den anderen wichtigen Gründen an der persönlichen Stimmabgabe. -/
 inductive Grund where
   | urlaub
   | karenz
@@ -233,13 +255,24 @@ inductive Grund where
   | keiner
   deriving DecidableEq, Repr
 
-/-- **Briefwahl (§ 56 Abs 3).**
+/-- **Briefwahl (§ 56 Abs 3).** Die Bestimmung gilt ab 1. Jänner 1998 (§ 272 Abs 9); für frühere Wahltage gibt die Funktion nichts an
+(`none`).
 @key p56/abs3 -/
-def arbvgBriefwahlRecht (g : Grund) : Wertung :=
-  match g with
-  | .urlaub | .karenz | .praesenzAusbildungsZivildienst | .krankheit | .berufsausuebung => .ja
-  | .andererWichtigerGrund w => w
-  | .keiner => .nein
+def arbvgBriefwahlRecht (g : Grund) (wahltag : Datum) : Option Wertung :=
+  if wahltag.lt ⟨1998, 1, 1⟩ then none
+  else some <| match g with
+    | .urlaub | .karenz | .praesenzAusbildungsZivildienst | .krankheit | .berufsausuebung => .ja
+    | .andererWichtigerGrund w => w
+    | .keiner => .nein
+
+/-- **Wahlkarte (§ 22 Abs 1 Betriebsrats-Wahlordnung):** Der Antrag muss spätestens bis zum Ablauf des achten Tages vor dem ersten
+Wahltag beim Vorsitzenden des Wahlvorstands einlangen. Offen, wenn der Wahlvorstand Fristen verkürzt hat (§ 22 Abs 6) oder der
+achte Tag ein freier Tag ist und der Antrag bis zum nächsten anderen Tag einlangt. -/
+def arbvgWahlkarteRechtzeitig (k : Kalender) (ersterWahltag eingelangt : Datum) (verkuerzt : Bool) : Wertung :=
+  let ende := ersterWahltag.toTag - 8
+  if eingelangt.toTag ≤ ende then .ja
+  else if verkuerzt || eingelangt.toTag ≤ verschiebe k maxVerschiebung ende then .offen
+  else .nein
 
 /-- **Erstmalige Wahl (§ 56 Abs 4 Satz 2):** im Zeitraum von sechs Monaten vor der Wahl des Wahlvorstands bestand kein
 funktionsfähiger Betriebsrat. `letzterTag`: letzter Tag, an dem einer bestand, `none`, wenn nie.
@@ -293,7 +326,6 @@ def arbvgVereinfacht (arbeitnehmer : Nat) : Bool :=
 
 /-- **Gesonderte Wahlgänge (§ 58 Z 3):** Wurden keine Wahlvorschläge eingebracht, gibt es für jedes Mitglied und jedes Ersatzmitglied
 einen eigenen Wahlgang.
-@key p58/z3/satz1
 @key p58/z3/satz2 -/
 def arbvgWahlgaenge (vorschlaegeEingebracht : Bool) (mitglieder ersatz : Nat) : Option Nat :=
   if vorschlaegeEingebracht then none else some (mitglieder + ersatz)
@@ -304,10 +336,13 @@ inductive Wahlgang where
   | stichwahl (i j : Nat)
   /-- Los um die offenen Plätze der Stichwahl: `gesetzt` sind sicher dabei, unter `gleich` entscheidet das Los. -/
   | los (gesetzt gleich : List Nat)
+  /-- Weniger als zwei Kandidaten und keine Mehrheit: nicht geregelt. -/
+  | nichtGeregelt
   deriving DecidableEq, Repr
 
 /-- **Erster Wahlgang (§ 58 Z 1 und Z 4):** gewählt ist, wer mehr als die Hälfte der abgegebenen Stimmen erhält; sonst
-Stichwahl der beiden mit den meisten Stimmen. Stimmengleichheit um einen Platz der Stichwahl entscheidet das Los.
+Stichwahl der beiden mit den meisten Stimmen. Stimmengleichheit um einen Platz der Stichwahl entscheidet das Los. Gibt es nur
+einen oder keinen Kandidaten und keine Mehrheit, ist ein zweiter Wahlgang mit zwei Kandidaten nicht möglich (`.nichtGeregelt`).
 @key p58/z1
 @key p58/z4/satz1
 @key p58/z4/satz3 -/
@@ -316,6 +351,7 @@ def arbvgErsterWahlgang (stimmen : List Nat) (abgegeben : Nat) : Wahlgang :=
   match idx.filter (fun i => abgegeben < 2 * stimmen.getD i 0) with
   | [i] => .gewaehlt i
   | _ =>
+    if stimmen.length < 2 then .nichtGeregelt else
     -- die zweitgrößte Stimmenzahl
     let zweite := (stimmen.filter (fun v => 2 ≤ (stimmen.filter (fun w => v ≤ w)).length)).foldl max 0
     let gesetzt := idx.filter (fun i => zweite < stimmen.getD i 0)
@@ -339,19 +375,31 @@ def arbvgZweiterWahlgang (stimmenErster stimmenZweiter : Nat) : Wahlgang :=
 @nicht-modelliert p54/abs4/satz1: Form der Abstimmung (Handerheben) ohne Wirkung auf das Ergebnis
 @nicht-modelliert p54/abs4/satz2: Wahlform mit Stimmzettel durch Beschluss, ohne Wirkung auf das Ergebnis
 @nicht-modelliert p56/abs1: Organisationsnorm (Wahlvorstand leitet und stellt fest) ohne prüfbare Voraussetzung
+@nicht-modelliert p58/z3/satz1: Wahlvorschläge müssen nicht eingereiht werden; Formerleichterung ohne Rechenwirkung
 -/
 
 /-! ## Grenzfälle -/
 
 theorem arbvg_dhondt_beispiel :
-    arbvgVerteilung [100, 80, 30] 5 = .eindeutig [3, 2, 0] ∧ arbvgVerteilung [10, 0] 2 = .eindeutig [2, 0] ∧
-    arbvgVerteilung [0, 0] 3 = .keineStimmen := by decide +kernel
+    arbvgVerteilung [100, 80, 30] [5, 5, 5] 5 = .eindeutig [3, 2, 0] ∧ arbvgVerteilung [10, 0] [2, 1] 2 = .eindeutig [2, 0] ∧
+    arbvgVerteilung [0, 0] [3, 3] 3 = .keineStimmen := by decide +kernel
+
+/-- Reicht die Liste nicht für ihre Sitze, rechnet das Modell nicht weiter; auch beim möglichen Losgewinn. -/
+theorem arbvg_dhondt_liste_zu_kurz :
+    arbvgVerteilung [100, 80] [2, 5] 5 = .listeZuKurz ∧ arbvgVerteilung [100, 80] [3, 2] 5 = .eindeutig [3, 2] ∧
+    arbvgVerteilung [50, 50] [0, 1] 1 = .listeZuKurz ∧ arbvgVerteilung [50, 50] [1, 1] 1 = .los [0, 0] [0, 1] 1 ∧
+    arbvgVerteilung [50] [1] 0 = .keineSitze ∧ arbvgVerteilung [50] [1, 1] 1 = .ungueltigeEingabe ∧
+    arbvgVerteilung [90, 30, 30] [3, 1, 1] 3 = .los [2, 0, 0] [0, 1, 2] 1 ∧
+    arbvgVerteilung [90, 30, 30] [3, 0, 1] 3 = .listeZuKurz ∧ arbvgVerteilung [90, 30, 30] [3, 1, 0] 3 = .listeZuKurz ∧
+    arbvgVerteilung [90, 30, 30] [2, 1, 1] 3 = .listeZuKurz ∧
+    arbvgVerteilung [100, 30, 30] [3, 1, 1] 4 = .los [3, 0, 0] [1, 2] 1 := by decide +kernel
 
 /-- Zwei gleich starke Listen und ein Sitz: Los. Mit dem Losergebnis steht die Verteilung fest; ein Los, das eine Liste doppelt oder
 zu viele Sitze zieht, gilt nicht. -/
 theorem arbvg_dhondt_gleichstand :
-    arbvgVerteilung [50, 50] 1 = .los [0, 0] [0, 1] 1 ∧ arbvgVerteilung [50, 50] 2 = .eindeutig [1, 1] ∧
-    arbvgVerteilung [60, 30] 3 = .eindeutig [2, 1] ∧ arbvgVerteilung [60, 30] 2 = .los [1, 0] [0, 1] 1 := by decide +kernel
+    arbvgVerteilung [50, 50] [2, 2] 1 = .los [0, 0] [0, 1] 1 ∧ arbvgVerteilung [50, 50] [2, 2] 2 = .eindeutig [1, 1] ∧
+    arbvgVerteilung [60, 30] [3, 3] 3 = .eindeutig [2, 1] ∧ arbvgVerteilung [60, 30] [2, 2] 2 = .los [1, 0] [0, 1] 1 := by
+  decide +kernel
 
 theorem arbvg_los_anwenden :
     arbvgLosAnwenden (.los [0, 0] [0, 1] 1) [1] = some [0, 1] ∧ arbvgLosAnwenden (.los [0, 0] [0, 1] 1) [2] = none ∧
@@ -367,10 +415,10 @@ theorem arbvg_dhondt_wie_nrwo :
 theorem arbvg_ein_vorschlag_grenzen :
     arbvgEinVorschlagGewaehlt 5 10 = false ∧ arbvgEinVorschlagGewaehlt 6 10 = true := by decide
 
-theorem arbvg_konstituierung_grenzen :
-    arbvgKonstituierungRechtzeitig ⟨2026, 5, 31⟩ ⟨2026, 5, 31⟩ = true ∧
-    arbvgKonstituierungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 5, 31⟩ = true ∧
-    arbvgKonstituierungRechtzeitig ⟨2026, 6, 2⟩ ⟨2026, 5, 31⟩ = false := by decide +kernel
+theorem arbvg_bestellung_grenzen :
+    arbvgBestellungRechtzeitig ⟨2026, 4, 1⟩ 60 ⟨2026, 5, 31⟩ = true ∧
+    arbvgBestellungRechtzeitig ⟨2026, 4, 2⟩ 60 ⟨2026, 5, 31⟩ = true ∧
+    arbvgBestellungRechtzeitig ⟨2026, 4, 3⟩ 60 ⟨2026, 5, 31⟩ = false := by decide +kernel
 
 theorem arbvg_wahlvorstand_zusammensetzung :
     arbvgWahlvorstandZulaessig false 3 0 5 = true ∧ arbvgWahlvorstandZulaessig false 2 1 20 = true ∧
@@ -391,10 +439,22 @@ theorem arbvg_bestellfrist :
   decide +kernel
 
 theorem arbvg_briefwahl_faelle :
-    arbvgBriefwahlRecht .urlaub = .ja ∧ arbvgBriefwahlRecht .karenz = .ja ∧
-    arbvgBriefwahlRecht .praesenzAusbildungsZivildienst = .ja ∧ arbvgBriefwahlRecht .krankheit = .ja ∧
-    arbvgBriefwahlRecht .berufsausuebung = .ja ∧ arbvgBriefwahlRecht (.andererWichtigerGrund .offen) = .offen ∧
-    arbvgBriefwahlRecht .keiner = .nein := by decide
+    let t : Datum := ⟨2026, 3, 1⟩
+    arbvgBriefwahlRecht .urlaub t = some .ja ∧ arbvgBriefwahlRecht .karenz t = some .ja ∧
+    arbvgBriefwahlRecht .praesenzAusbildungsZivildienst t = some .ja ∧ arbvgBriefwahlRecht .krankheit t = some .ja ∧
+    arbvgBriefwahlRecht .berufsausuebung t = some .ja ∧ arbvgBriefwahlRecht (.andererWichtigerGrund .offen) t = some .offen ∧
+    arbvgBriefwahlRecht .keiner t = some .nein := by decide +kernel
+
+theorem arbvg_wahlkarte_grenzen :
+    arbvgWahlkarteRechtzeitig kalender2026 ⟨2026, 3, 17⟩ ⟨2026, 3, 9⟩ false = .ja ∧
+    arbvgWahlkarteRechtzeitig kalender2026 ⟨2026, 3, 17⟩ ⟨2026, 3, 10⟩ false = .nein ∧
+    arbvgWahlkarteRechtzeitig kalender2026 ⟨2026, 3, 17⟩ ⟨2026, 3, 10⟩ true = .offen ∧
+    arbvgWahlkarteRechtzeitig kalender2026 ⟨2026, 3, 15⟩ ⟨2026, 3, 9⟩ false = .offen ∧
+    arbvgWahlkarteRechtzeitig kalender2026 ⟨2026, 3, 15⟩ ⟨2026, 3, 10⟩ false = .nein := by decide +kernel
+
+theorem arbvg_briefwahl_stichtag :
+    arbvgBriefwahlRecht .krankheit ⟨1997, 12, 31⟩ = none ∧ arbvgBriefwahlRecht .krankheit ⟨1998, 1, 1⟩ = some .ja := by
+  decide +kernel
 
 theorem arbvg_stimmabgabe :
     arbvgStimmeZulaessig 1 false false false = true ∧ arbvgStimmeZulaessig 1 true false false = false ∧
@@ -424,14 +484,16 @@ theorem arbvg_wahlgang_faelle :
     arbvgErsterWahlgang [6, 4] 10 = .gewaehlt 0 ∧ arbvgErsterWahlgang [5, 3, 2] 10 = .stichwahl 0 1 ∧
     arbvgErsterWahlgang [2, 5, 3] 10 = .stichwahl 1 2 ∧ arbvgErsterWahlgang [4, 3, 3] 10 = .los [0] [1, 2] ∧
     arbvgErsterWahlgang [5, 5] 10 = .stichwahl 0 1 ∧
-    arbvgErsterWahlgang [3, 3, 3] 9 = .los [] [0, 1, 2] := by decide +kernel
+    arbvgErsterWahlgang [3, 3, 3] 9 = .los [] [0, 1, 2] ∧
+    arbvgErsterWahlgang [4] 10 = .nichtGeregelt ∧ arbvgErsterWahlgang [] 10 = .nichtGeregelt ∧
+    arbvgErsterWahlgang [5, 0] 10 = .stichwahl 0 1 := by decide +kernel
 
 theorem arbvg_zweiter_wahlgang :
     arbvgZweiterWahlgang 6 4 = .gewaehlt 0 ∧ arbvgZweiterWahlgang 4 6 = .gewaehlt 1 ∧ arbvgZweiterWahlgang 5 5 = .los [] [0, 1] := by
   decide
 
 theorem arbvg_dhondt_rand :
-    arbvgVerteilung [80, 100] 1 = .eindeutig [0, 1] ∧ arbvgVerteilung [1, 1] 1 = .los [0, 0] [0, 1] 1 ∧
+    arbvgVerteilung [80, 100] [1, 1] 1 = .eindeutig [0, 1] ∧ arbvgVerteilung [1, 1] [1, 1] 1 = .los [0, 0] [0, 1] 1 ∧
     arbvgLosAnwenden (.los [2, 0] [0, 1] 1) [1] = some [2, 1] := by decide +kernel
 
 theorem arbvg_wahlvorstand_ohne_stimmen : arbvgWahlvorstandGewaehlt [0, 0] = .los [0, 1] := by decide

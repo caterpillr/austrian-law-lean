@@ -1,6 +1,6 @@
 # Paketbericht: ArbVG Paket 2 (§§ 43 bis 82)
 
-Stand: 26. Dezember 2026. Branch `arbvg-2`. Kein Gate, kein Vollbau, kein Seitenbau.
+Stand: 26. Dezember 2026, nach der Erledigung des Reviews (`reviews/2026-12-26-arbvg-paket-2-review.md`). Branch `arbvg-2`. Kein Gate, kein Vollbau, kein Seitenbau.
 
 ## Umfang
 
@@ -9,12 +9,12 @@ Stand: 26. Dezember 2026. Branch `arbvg-2`. Kein Gate, kein Vollbau, kein Seiten
 | Modul | Modelliert | Nur genannt | Rechtssätze im Kopf | Sätze |
 | --- | --- | --- | --- | --- |
 | `ArbVG.Versammlung43` | §§ 43 bis 48 | §§ 40 bis 42 (Paket 1) | 8 | 14 |
-| `ArbVG.Wahlverfahren51` | §§ 51, 54, 56 bis 58 | §§ 52, 53, 55 | 12 | 22 |
-| `ArbVG.Wahlanfechtung59` | §§ 59, 60, 62a | §§ 61, 62 | 22 | 11 |
-| `ArbVG.Fortdauer62b` | §§ 62b bis 65, § 170 Abs 1 | § 170 Abs 2 bis 4 | 12 | 15 |
-| `ArbVG.Geschaeftsfuehrung66` | §§ 66 bis 72 | § 92 Abs 2 ASGG | 16 | 19 |
-| `ArbVG.Betriebsratsfonds73` | §§ 73 bis 75 | § 272 | 11 | 13 |
-| `ArbVG.Zentralorgane76` | §§ 76 bis 78, 80 bis 82 | § 79 | 5 | 13 |
+| `ArbVG.Wahlverfahren51` | §§ 51, 54, 56 bis 58 | §§ 52, 53, 55 | 12 | 25 |
+| `ArbVG.Wahlanfechtung59` | §§ 59, 60, 62a | §§ 61, 62 | 25 | 12 |
+| `ArbVG.Fortdauer62b` | §§ 62b bis 65, § 170 Abs 1 | § 170 Abs 2 bis 4 | 12 | 16 |
+| `ArbVG.Geschaeftsfuehrung66` | §§ 66 bis 72 | § 92 Abs 2 ASGG | 17 | 25 |
+| `ArbVG.Betriebsratsfonds73` | §§ 73 bis 75 | § 272 | 12 | 17 |
+| `ArbVG.Zentralorgane76` | §§ 76 bis 78, 80 bis 82 | § 79 | 5 | 15 |
 | `Fragen.BetriebsratInDerPraxis` | acht Fragen | | | |
 
 `tools/stellen.py --streng`: 134/134 Absätze, 274/274 Sätze zugeordnet; 0 Fehler, 0 Warnungen.
@@ -28,12 +28,17 @@ Stand: 26. Dezember 2026. Branch `arbvg-2`. Kein Gate, kein Vollbau, kein Seiten
 * `p54/abs4/satz1`: Form der Abstimmung (Handerheben) ohne Wirkung auf das Ergebnis
 * `p54/abs4/satz2`: Wahlform mit Stimmzettel durch Beschluss, ohne Wirkung auf das Ergebnis
 * `p56/abs1`: Organisationsnorm (Wahlvorstand leitet und stellt fest) ohne prüfbare Voraussetzung
+* `p58/z3/satz1`: Wahlvorschläge müssen nicht eingereiht werden; Formerleichterung ohne Rechenwirkung
 * `p60/t1/satz2`: Bindungswirkung des Urteils, prozessrechtliche Wirkung ohne Rechenregel
 * `p170/abs2`: Fristenhemmung im Frühjahr 2020 nur für §§ 105 Abs 4 und 107; siehe die Kündigungsmodule
 * `p170/abs3`: Betriebsvereinbarungen zur Kurzarbeit im Frühjahr 2020
 * `p170/abs4`: Geltung im Landarbeitsrecht
 * `p62c/abs1/satz3`: Verweis auf die Regeln für den Betriebsrat; die Module gelten dafür
-* `p66/abs6/satz3`: Vertretung aus der Gruppe, die nach dem Los nicht den Vorsitz stellt
+* `p66/abs3/satz3`: Funktionsdauer folgt der Tätigkeitsdauer (siehe ArbVG.Wahlrecht), keine eigene Rechnung
+* `p67/abs3/satz2`: Verfahrensregel (§ 92 Abs 2 ASGG sinngemäß) ohne Rechenwirkung
+* `p67/abs3/satz3`: Ausschluss des Rechtsmittels ohne Rechenwirkung
+* `p68/abs4/satz3`: Pflicht zur Dokumentation ohne genannte Rechtsfolge
+* `p69/abs3/satz2`: Verweis auf eine Sollvorschrift über den Inhalt des Ausschusses
 * `p66/abs6/satz4`: Verweis auf § 68 Abs 2
 * `p69/abs2/satz2`: Sollvorschrift über den Inhalt eines Ausschusses
 * `p70/t1/satz2`: nicht abschließender Katalog der Inhalte
@@ -41,13 +46,15 @@ Stand: 26. Dezember 2026. Branch `arbvg-2`. Kein Gate, kein Vollbau, kein Seiten
 * `p70/z2`: Inhalt der Geschäftsordnung
 * `p70/z3`: Inhalt der Geschäftsordnung
 * `p70/z4`: Inhalt der Geschäftsordnung
+* `p74/abs6`: Zuständigkeit für die Revision, ohne Rechnung
+* `p74/abs7/satz2`: Auftrag, bei Errichtung eine Regelung zu beschließen; fehlt sie, gilt Abs 13
 * `p75/abs1/satz3`: Verweis auf § 58 Z 4 (Wahlverfahren)
 * `p75/abs1/satz4`: Zeitpunkt der ersten Wahl, anlässlich des Umlagenbeschlusses
 * `p75/abs4/satz3`: Verweis auf § 55 Abs 4
 * `p75/abs4/satz5`: Verweis auf § 58 Z 4
 * `p76/abs3/satz2`: Mehrheit der abgegebenen Stimmen, Zählung wie beim Betriebsrat
 * `p76/abs3/satz4`: Verweis auf § 58 Z 4
-* `p77/abs1`: Verweis auf die Geschäftsführung des Betriebsrats
+* `p78/abs1/satz1`: Begriffsbestimmung der Betriebsräteversammlung ohne Rechnung
 * `p78/abs5/satz3`: Verweis auf §§ 47 Abs 2 und 48
 * `p79/t1/satz1`: Aufgabenkatalog
 * `p79/z1`: Aufgabe
@@ -60,16 +67,16 @@ Stand: 26. Dezember 2026. Branch `arbvg-2`. Kein Gate, kein Vollbau, kein Seiten
 * `p81/abs1/satz1`: Verhältniswahl geheim, Verfahren wie § 51 Abs 2
 * `p81/abs3`: Sollvorschrift
 * `p81/abs5`: Verweise
-* `p82/abs1/satz2`: Verweis auf § 61
 * `p82/abs6`: Verweis auf §§ 62a bis 62c
 
 Kein Entscheidungsbaum (DOT) zum Weg der Betriebsratswahl: er war freigestellt.
 
 ## Lesarten und Spannungen
 
-* Spannungen: Zählung der Stimmenthaltungen (§ 68 Abs 2, Ergebnis dann ‚offen‘); Amtsdauer vor 2017 gewählter Rechnungsprüfer (§ 272 Abs 30). Weitere stehen in den Modulköpfen.
+* Spannungen: Zählung der Stimmenthaltungen (§ 68 Abs 2, Ergebnis dann ‚offen‘); Zustimmung ohne Beschluss gegenüber dem Betriebsinhaber; Anfechtung durch den Betriebsinhaber nur bei veränderter Struktur; Amtsdauer der 2013 bis 2016 gewählten Rechnungsprüfer (‚offen‘).
 * § 43 Abs 2: Bei den Betriebsratsmitgliedern genügt genau ein Drittel, bei den Arbeitnehmern braucht es mehr.
-* § 64 Abs 3: sechs Wochen nach der Sechswochenfrist des § 66 Abs 1 (zusammen zwölf); die Gegenlesart steht in einem Satz.
+* § 64 Abs 3: beide Lesarten (zwölf oder acht Wochen) werden gerechnet; bei Abweichung ‚offen‘.
+* § 59: Wird die Klage zur Post gegeben, zählt der Aufgabetag (Übertragung von RS0052030).
 * §§ 62b, 62c: bloßer Zeitablauf, kein Verschieben nach § 33 Abs 2 AVG.
 * § 80 Abs 1: Die Stufen bauen aufeinander auf.
 * § 74: Aufteilungen werden abgerundet, die Rundung ist nicht geregelt.
@@ -77,7 +84,7 @@ Kein Entscheidungsbaum (DOT) zum Weg der Betriebsratswahl: er war freigestellt.
 
 ## Rechtsprechung
 
-Gelesen wurden die Rechtssätze aus der Vorbereitung (OGH, Justiz), keine Volltexte außer OGH 9ObA92/87 als Rechtssatz RS0051064. VwGH und VfGH nicht abgefragt. Unter §§ 62b, 62c, 63, 70, 76 bis 79 und 82 ist nichts verzeichnet (je 0 Treffer, Suche unter der Norm). Zum fehlenden Beschluss hinter Erklärungen des Vorsitzenden siehe den Kopf von `Geschaeftsfuehrung66`; zwei dort gefundene OLG-Texte sind nicht gelesen.
+OGH-Rechtssätze (Justiz), VwGH 0207/77 und 0189/78, Volltexte von OGH 9ObA92/87 und 8ObA2303/96a. VfGH und weitere VwGH-Abfragen nicht gemacht. Unter §§ 62b, 62c, 63, 70, 76 bis 79 und 82 ist nichts verzeichnet (je 0 Treffer, Suche unter der Norm).
 
 ## Mutation
 
@@ -85,42 +92,38 @@ Gelesen wurden die Rechtssätze aus der Vorbereitung (OGH, Justiz), keine Vollte
 
 | Modul | gültig | getötet | überlebt |
 | --- | --- | --- | --- |
-| Versammlung43 | 79 | 79 | 0 |
-| Wahlverfahren51 | 151 | 143 | 8 |
-| Wahlanfechtung59 | 43 | 40 | 3 |
-| Fortdauer62b | 74 | 72 | 2 |
-| Geschaeftsfuehrung66 | 146 | 144 | 2 |
-| Betriebsratsfonds73 | 67 | 67 | 0 |
-| Zentralorgane76 | 180 | 174 | 6 |
+| Versammlung43 | 82 | 82 | 0 |
+| Wahlverfahren51 | 189 | 179 | 10 |
+| Wahlanfechtung59 | 46 | 43 | 3 |
+| Fortdauer62b | 91 | 88 | 3 |
+| Geschaeftsfuehrung66 | 200 | 198 | 2 |
+| Betriebsratsfonds73 | 99 | 99 | 0 |
+| Zentralorgane76 | 202 | 193 | 9 |
 
-Die 21 Überlebenden sind gleichwertig:
+`Kuendigungsverfahren.anfechtungRechtzeitig` hat nur einen Mutanten, und der ist ungültig.
 
-* `getD`-Ersatzwert bei Indizes, die aus `List.range` der Länge stammen und daher nie greifen (Wahlverfahren51 8, Fortdauer62b 1, Geschaeftsfuehrung66 1).
+Die 27 Überlebenden sind gleichwertig:
+
+* `getD`-Ersatzwert bei Indizes, die aus `List.range` der Länge stammen und daher nie greifen (Wahlverfahren51 10, Fortdauer62b 1, Geschaeftsfuehrung66 1).
 * Wahlanfechtung59: Der 21. und 22. März 2020 sind Samstag und Sonntag, ein Fristende fällt nie darauf.
-* Fortdauer62b: `spaeter` ist in den Argumenten vertauschbar.
+* Fortdauer62b: `spaeter` ist in den Argumenten vertauschbar; stimmen die Lesarten mit sechs und zwei Wochen überein, gibt auch eine mit fünf dasselbe.
 * Geschaeftsfuehrung66: Unter `ja = nein` ist `0 < nein` dasselbe wie `0 < ja`.
-* Zentralorgane76: Bei der Enthebung wirkt die halbe Stunde nicht (1); an den Stufengrenzen 1.000 und 5.000 liefern beide Zweige dieselbe Zahl (5).
-
-Sätze ohne brechenden Mutanten sind reine Vergleiche, Unerheblichkeitssätze oder prüfen ein anderes Modul (`arbvg_teilstimmen_zusammen`, `arbvg_dhondt_wie_nrwo`, `arbvg_andere_stimmzettel_unerheblich`, `arbvg_nichtigkeit_jederzeit`, `arbvg_ungueltig_beendet`, `arbvg_konstituierung_lesarten`).
+* Zentralorgane76: Bei der Enthebung wirkt die halbe Stunde nicht (1); an den Stufengrenzen 1.000 und 5.000 liefern beide Zweige dieselbe Zahl (5); in `arbvgWahlvorstandGroesseZulaessig` deckt der erste Teil die Gleichheit schon ab (2); `spaeter` in `arbvgZbrDauer` (1).
 
 ## Prüfungen
 
-Grün: `lake build --wfail` der neuen Module, von `ArbVG.Wahlrecht`, `WahlrechtAllaussagen` und beider Fragendateien; `verify/check_sources.sh --ohne-tests`; `zitate_gate.py`; `tools/zitate.py` mit Netz je geänderter Datei; `test_ris`, `test_gesetze`, `test_rechtsprechung`, `hash_gate`, `kernlogik`; `tools/hinweise.py --nur-fehler` (0 Fehler); `module_erzeugen.py --pruefen`.
-
-`spannung-namen.py` meldet in `ArbVG.Wahlrecht` den Namen `verbleibend` (Parameter, keine Deklaration); die Zeile ist unverändert.
+Grün: `lake build --wfail` der geänderten Module und ihrer Aufrufer; `verify/check_sources.sh --ohne-tests`; `zitate_gate.py`; `test_ris`, `test_gesetze`, `hash_gate`, `kernlogik`; `tools/hinweise.py --nur-fehler`; `tools/stellen.py --streng`; `module_erzeugen.py --pruefen`; `doppelte-saetze.py`, `spannung-namen.py` der Module.
 
 ## Geänderte Ergebnisse, Signaturen, alte Dateien
 
-* Geänderte veröffentlichte Ergebnisse: keine. Geänderte Signaturen: keine.
-* `ArbVG.Wahlrecht`: nur Kommentare (Ersatzmitglieder stehen in § 65, nicht § 64; Verweise auf die neuen Module).
-* `Fragen.Betriebsratswahl`: Klammer ‚§ 64 ist nicht modelliert‘ aus der Frage gestrichen.
-* `site/build.py` (FRAGEN_GRUPPE), `site/befunde.md` (drei Punkte).
+* Veröffentlicht geändert: Die Anfechtung der Kündigung zählt bei Übergabe an die Post den Aufgabetag (neu `anfechtungRechtzeitig`; `rechtzeitigAm` unverändert), in Fragen, `site/fristen.md`, `site/befunde.md` und `CORRECTIONS.md`.
+* Die Signaturen der sieben neuen Module haben sich mit dem Review geändert (neue Eingaben, `Option`- und eigene Ergebnistypen); veröffentlicht war davon noch nichts.
+* `ArbVG.Wahlrecht`: nur Kommentare. `Fragen.Betriebsratswahl`: Klammer ‚§ 64 ist nicht modelliert‘ gestrichen.
+* `site/build.py` (FRAGEN_GRUPPE), `site/befunde.md` (drei Punkte zum Betriebsrat neu), `stand/` (ArbVG § 128, BEinstG § 22a, Betriebsrats-Wahlordnung § 22).
 
 ## Offen und nicht geprüft
 
-* Seitenbau und Linkprüfung der Seite nicht gelaufen (brauchen den Vollbau).
-* Kein Gate, keine Negativkontrollen.
-* §§ 40 bis 42 (Paket 1) sind beim Zusammenführen abzugleichen; `stand/ArbVG`, `site/build.py`, `site/befunde.md` und die erzeugten Dateien können kollidieren.
+Siehe ‚Erledigung‘ im Review. Seitenbau und Linkprüfung nicht gelaufen, kein Gate. Beim Zusammenführen können `stand/`, `site/build.py`, `site/befunde.md` und die erzeugten Dateien kollidieren.
 
 ## Wortvergleich
 
@@ -138,7 +141,7 @@ Grün: `lake build --wfail` der neuen Module, von `ArbVG.Wahlrecht`, `WahlrechtA
 | `Versammlung43.arbvgTeilnahme` | § 48 Satz 1 | „Die Betriebs-(Gruppen-, Betriebshaupt)versammlungen sind nicht öffentlich.“ |
 | `Wahlverfahren51.arbvgVerteilung` | § 51 Abs 2 Satz 1 | „Die Wahlen sind nach den Grundsätzen des Verhältniswahlrechtes durchzuführen.“ |
 | `Wahlverfahren51.arbvgEinVorschlagGewaehlt` | § 51 Abs 3 | „Wird nur ein Wahlvorschlag eingebracht, so sind die Betriebsratsmitglieder mit“ |
-| `Wahlverfahren51.arbvgKonstituierungRechtzeitig` | § 54 Abs 1 Satz 2 | „In Betrieben, in denen ein Betriebsrat besteht, ist der Wahlvorstand so“ |
+| `Wahlverfahren51.arbvgBestellungRechtzeitig` | § 54 Abs 1 Satz 2 | „In Betrieben, in denen ein Betriebsrat besteht, ist der Wahlvorstand so“ |
 | `Wahlverfahren51.arbvgNeuerWahlvorstandUnverzueglich` | § 54 Abs 2 | „Wird die Nichtigkeit einer Wahl festgestellt oder die Tätigkeitsdauer des“ |
 | `Wahlverfahren51.arbvgWahlvorstandZulaessig` | § 54 Abs 3 Satz 1 | „Der Wahlvorstand besteht aus drei Mitgliedern.“ |
 | `Wahlverfahren51.arbvgWahlvorstandGewaehlt` | § 54 Abs 4 Satz 3 | „Als gewählt gelten die Kandidaten jenes Vorschlages, der die meisten Stimmen“ |
@@ -177,7 +180,7 @@ Grün: `lake build --wfail` der neuen Module, von `ArbVG.Wahlrecht`, `WahlrechtA
 | `Geschaeftsfuehrung66.arbvgVorsitzPaarZulaessig` | § 66 Abs 5 | „Besteht der Betriebsrat aus Vertretern beider Arbeitnehmergruppen, so dürfen“ |
 | `Geschaeftsfuehrung66.arbvgFunktionen` | § 66 Abs 3 Satz 1 | „Die Betriebsratsmitglieder haben aus ihrer Mitte mit Mehrheit der abgegebenen“ |
 | `Geschaeftsfuehrung66.arbvgNeuwahlFunktionaer` | § 66 Abs 4 Satz 1 | „Vor Ablauf der Tätigkeitsdauer des Betriebsrates ist eine Neuwahl eines“ |
-| `Geschaeftsfuehrung66.arbvgAnzeigeEmpfaenger` | § 66 Abs 8 | „Der Vorsitzende hat unmittelbar nach Beendigung der konstituierenden Sitzung“ |
+| `Geschaeftsfuehrung66.arbvgAnzeigeVollstaendig` | § 66 Abs 8 | „Der Vorsitzende hat unmittelbar nach Beendigung der konstituierenden Sitzung“ |
 | `Geschaeftsfuehrung66.arbvgEinberuferFuehrtVorsitz` | § 66 Abs 2 | „In der konstituierenden Sitzung hat der Einberufer bis zur erfolgten Wahl des“ |
 | `Geschaeftsfuehrung66.arbvgMonatErfuellt` | § 67 Abs 1 Satz 1 | „Die Sitzungen des Betriebsrates sind vom Vorsitzenden, bei dessen Verhinderung“ |
 | `Geschaeftsfuehrung66.arbvgLadungOrdnungsgemaess` | § 67 Abs 1 Satz 2 | „Die Mitglieder des Betriebsrates sind rechtzeitig unter Bekanntgabe der“ |
@@ -188,14 +191,13 @@ Grün: `lake build --wfail` der neuen Module, von `ArbVG.Wahlrecht`, `WahlrechtA
 | `Geschaeftsfuehrung66.arbvgMehrheit` | § 68 Abs 2 Satz 1 | „Die Beschlüsse werden, soweit in diesem Bundesgesetz oder in der“ |
 | `Geschaeftsfuehrung66.arbvgBeschluss` | § 68 Abs 2 Satz 4 | „Besteht ein Betriebsrat nur aus zwei Mitgliedern, kommt ein Beschluß nur bei“ |
 | `Geschaeftsfuehrung66.arbvgUmlaufZulaessig` | § 68 Abs 4 Satz 1 | „Beschlüsse durch schriftliche Stimmabgabe sind nur zulässig, wenn kein Mitglied“ |
-| `Geschaeftsfuehrung66.arbvgDokumentationspflicht` | § 68 Abs 4 Satz 3 | „Der Vorsitzende hat für die Dokumentierung der Beschlussfassung zu sorgen.“ |
 | `Geschaeftsfuehrung66.arbvgUebertragbar` | § 69 Abs 1 | „Der Betriebsrat kann im Einzelfall die Durchführung einzelner seiner Befugnisse“ |
 | `Geschaeftsfuehrung66.arbvgAusschussBesetzt` | § 69 Abs 4 Satz 2 | „In solchen Ausschüssen muß jede wahlwerbende Gruppe, die ein Mitglied des“ |
 | `Geschaeftsfuehrung66.arbvgAusschussBeschluss` | § 69 Abs 4 Satz 3 | „Die Beschlüsse in diesen Ausschüssen haben einhellig zu erfolgen.“ |
-| `Geschaeftsfuehrung66.arbvgBeobachten` | § 69 Abs 3 Satz 2 | „Im übrigen gilt Abs. 2 zweiter Satz.“ |
+| `Geschaeftsfuehrung66.arbvgTeilnahmeAusschuss` | § 69 Abs 5 Satz 2 | „Die Mitglieder des Betriebsrates haben das Recht, an allen Ausschußsitzungen“ |
 | `Geschaeftsfuehrung66.arbvgVertritt` | § 71 Satz 1 | „Vertreter des Betriebsrates gegenüber dem Betriebsinhaber und nach außen ist“ |
 | `Geschaeftsfuehrung66.arbvgRegelungWirksam` | § 71 Satz 3 | „Die Reihenfolge der Stellvertretungen und eine besondere Regelung der“ |
-| `Geschaeftsfuehrung66.arbvgSachmittel` | § 72 Satz 1 | „Dem Betriebsrat und dem Wahlvorstand sind zur ordnungsgemäßen Erfüllung ihrer“ |
+| `Geschaeftsfuehrung66.arbvgEntgeltFuerSachmittel` | § 72 Satz 1 | „Dem Betriebsrat und dem Wahlvorstand sind zur ordnungsgemäßen Erfüllung ihrer“ |
 | `Betriebsratsfonds73.arbvgZweckZulaessig` | § 73 Abs 1 Satz 1 | „Zur Deckung der Kosten der Geschäftsführung des Betriebsrates und der“ |
 | `Betriebsratsfonds73.arbvgUmlageZulaessig` | § 73 Abs 1 Satz 2 | „Sie darf höchstens ein halbes Prozent des Bruttoarbeitsentgelts betragen.“ |
 | `Betriebsratsfonds73.arbvgUmlageBeschlussMoeglich` | § 73 Abs 2 | „Die Einhebung und Höhe der Betriebsratsumlage beschließt auf Antrag des“ |
@@ -205,11 +207,11 @@ Grün: `lake build --wfail` der neuen Module, von `ArbVG.Wahlrecht`, `WahlrechtA
 | `Betriebsratsfonds73.arbvgNotfallregelungVollstaendig` | § 74 Abs 4 Satz 1 | „Wird ein Betriebsratsfonds errichtet, hat die Betriebs(Gruppen)versammlung eine“ |
 | `Betriebsratsfonds73.arbvgInterim` | § 74 Abs 5 Satz 1 | „Hat die Betriebsversammlung einen Beschluß im Sinne des Abs. 4 nicht gefaßt, so“ |
 | `Betriebsratsfonds73.arbvgAuflosungOhneBetriebsrat` | § 74 Abs 5 Satz 4 | „Der Betriebsratsfonds ist von der zuständigen gesetzlichen Interessenvertretung“ |
-| `Betriebsratsfonds73.arbvgRevisionsstelle` | § 74 Abs 6 | „Die Revision der Rechtmäßigkeit der Gebarung und der Verwendung der Mittel des“ |
+| `Betriebsratsfonds73.arbvgZuVerstaendigen` | § 74 Abs 12 Satz 1 | „Die zuständige gesetzliche Interessenvertretung der Arbeitnehmer ist von“ |
 | `Betriebsratsfonds73.arbvgSpaetererBeschlussGueltig` | § 74 Abs 7 Satz 1 | „Der Betriebsratsfonds ist aufzulösen, wenn der Betrieb dauernd eingestellt wird.“ |
 | `Betriebsratsfonds73.arbvgTeilung` | § 74 Abs 8 Satz 1 | „Wird wegen Wegfalls der Voraussetzungen für das Bestehen getrennter“ |
 | `Betriebsratsfonds73.arbvgAnspruchErloschen` | § 74 Abs 11 Satz 2 | „Erfolgt die Konstituierung eines Betriebsrates nicht spätestens sechs Monate“ |
-| `Betriebsratsfonds73.arbvgGemeinsamerFonds` | § 74 Abs 9 | „Wird auf Grund von Beschlüssen der Arbeitnehmergruppen ein gemeinsamer“ |
+| `Betriebsratsfonds73.arbvgGemeinsamerFonds` | § 74 Abs 10 Satz 1 | „Durch übereinstimmende Beschlüsse der Gruppenversammlungen kann beschlossen“ |
 | `Betriebsratsfonds73.arbvgInteressenvertretungFuehrtDurch` | § 74 Abs 13 Satz 1 | „Die Durchführung der Auflösung und der Vermögensübertragung bei Zusammenlegung“ |
 | `Betriebsratsfonds73.arbvgUeberschussZweck` | § 74 Abs 14 | „Ein nach Durchführung der Auflösung verbleibender Vermögensüberschuß ist von“ |
 | `Betriebsratsfonds73.arbvgPrueferZahl` | § 75 Abs 1 Satz 1 | „Zur Überprüfung der Verwaltung und Gebarung des Betriebsratsfonds hat die“ |
@@ -226,14 +228,14 @@ Grün: `lake build --wfail` der neuen Module, von `ArbVG.Wahlrecht`, `WahlrechtA
 | `Zentralorgane76.arbvgAusschussVerlangt` | § 77 Abs 2 | „Der Vorsitzende hat den Betriebsausschuß binnen zwei Wochen einzuberufen, wenn“ |
 | `Zentralorgane76.arbvgAusschussAbstimmung` | § 77 Abs 3 Satz 1 | „Werden bei einer Abstimmung sämtliche anwesenden Betriebsratsmitglieder einer“ |
 | `Zentralorgane76.arbvgBeideStimmen` | § 77 Abs 3 Satz 2 | „Ist für jede Gruppe nur ein Betriebsratsmitglied zu wählen, bedarf es für das“ |
-| `Zentralorgane76.arbvgDarfEinberufenBrv` | § 78 Abs 1 Satz 1 | „Die Gesamtheit der Mitglieder der im Unternehmen bestellten Betriebsräte bildet“ |
+| `Zentralorgane76.arbvgDarfEinberufenBrv` | § 78 Abs 2 Satz 1 | „Zur Beschlußfassung über die Fortsetzung der Tätigkeitsdauer“ |
 | `Zentralorgane76.arbvgBrvBeschlussfaehig` | § 78 Abs 3 Satz 1 | „Zur Beschlußfassung ist die Anwesenheit von mindestens der Hälfte aller“ |
 | `Zentralorgane76.arbvgEinfacheMehrheit` | § 78 Abs 3 Satz 2 | „Die Beschlüsse werden mit einfacher Mehrheit der abgegebenen Stimmen gefaßt.“ |
 | `Zentralorgane76.arbvgGewichtet` | § 78 Abs 4 Satz 2 | „Jedem Betriebsratsmitglied kommen so viele Stimmen zu, als der Zahl der bei der“ |
 | `Zentralorgane76.arbvgEnthebung` | § 78 Abs 4 Satz 1 | „Für eine Beschlußfassung über die Enthebung des Zentralbetriebsrates ist die“ |
 | `Zentralorgane76.arbvgZbrGroesse` | § 80 Abs 1 Satz 1 | „Der Zentralbetriebsrat besteht in Unternehmen bis zu tausend Arbeitnehmern aus“ |
 | `Zentralorgane76.arbvgStimmabgabeZbr` | § 81 Abs 2 | „Die Wahl hat mittels Stimmzettels, und zwar durch persönliche Stimmabgabe oder“ |
-| `Zentralorgane76.arbvgWahlvorstandGroesse` | § 81 Abs 4 Satz 1 | „Der Wahlvorstand besteht aus mindestens drei Betriebsratsmitgliedern.“ |
+| `Zentralorgane76.arbvgWahlvorstandGroesseZulaessig` | § 81 Abs 4 Satz 1 | „Der Wahlvorstand besteht aus mindestens drei Betriebsratsmitgliedern.“ |
 | `Zentralorgane76.arbvgWahlvorstandAusGroesserem` | § 81 Abs 4 Satz 4 | „Bestehen in den Betrieben des Unternehmens nur zwei Betriebsräte, so sind zwei“ |
 | `Zentralorgane76.arbvgZbrWahlFristEnde` | § 81 Abs 4 Satz 5 | „Der Wahlvorstand hat nach seiner Bestellung die Wahl unverzüglich vorzubereiten“ |
 | `Zentralorgane76.arbvgZbrDauer` | § 82 Abs 1 Satz 1 | „Die Tätigkeitsdauer des Zentralbetriebsrates beträgt fünf Jahre.“ |

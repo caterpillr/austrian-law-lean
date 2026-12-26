@@ -61,17 +61,17 @@ verzeichnet (je 0 Treffer). VwGH und VfGH nicht abgefragt. Zum Kündigungsschutz
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Welche Frist § 64 Abs 3 meint:** § 66 Abs 1 nennt zwei Wochen für die Einberufung und sechs Wochen für die Sitzung. Das
-  Modell liest die sechs Wochen (zusammen zwölf); die Gegenlesart mit zwei Wochen ergäbe acht
-  (`arbvg_konstituierung_lesarten`).
+  Modell rechnet beide Lesarten (zusammen zwölf oder acht Wochen); führen sie zu verschiedenen Ergebnissen, ist das Ergebnis
+  offen (`arbvg_konstituierung_lesarten`).
 * **Ende der vier Monate und des Jahres (§§ 62b, 62c):** Bloßer Zeitablauf, das Modell verschiebt den Endtag nicht auf einen
   Werktag. Die Gegenlesart nach § 33 Abs 2 AVG verschöbe ihn.
 * **‚Binnen vier Wochen‘ in § 64 Abs 1 Z 4:** Das Modell rechnet ab dem Verlust der Gruppenzugehörigkeit.
 
 ## Befunde
 
-* **Zusammenschluss ist auf ein Jahr gedeckelt (`arbvg_zusammenschluss_ohne_verlaengerung`):** Nur der Beginn der Frist kann durch
-  Betriebsvereinbarung festgelegt werden; die Verlängerung des § 62b gilt nicht (§ 62c Abs 2 verweist nur auf den ersten Satz).
-* **Fortsetzung braucht beide Hälften (`arbvg_fortsetzung_grenzen`).**
+* **Ein Übergang nach dem Zusammenschluss dauert höchstens ein Jahr (`arbvg_zusammenschluss_ohne_verlaengerung`):** Der Beginn der
+  Frist kann verschoben werden, die Dauer nicht.
+* **Zwischen acht und zwölf Wochen ist offen, ob alle Mandate erloschen sind (`arbvg_konstituierung_lesarten`).**
 
 ## Annahmen
 
@@ -86,7 +86,7 @@ verzeichnet (je 0 Treffer). VwGH und VfGH nicht abgefragt. Zum Kündigungsschutz
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 62b bis 65 ArbVG, OGH RS0119397, RS0113149, RS0120119 | `arbvg_zustaendigkeit_beispiele`, `arbvg_fortsetzung_grenzen`, `arbvg_konstituierung_frist`, `arbvg_nachruecken_verzicht`
+-- Modultabelle: §§ 62b bis 65 ArbVG, OGH RS0119397, RS0113149, RS0120119 | `arbvg_zustaendigkeit_beispiele`, `arbvg_fortsetzung_grenzen`, `arbvg_konstituierung_frist`, `arbvg_konstituierung_lesarten`, `arbvg_nachruecken_verzicht`
 
 namespace AustrianLawLean.ArbVG.Fortdauer62b
 
@@ -102,21 +102,26 @@ def spaeter (a b : Datum) : Datum := if a.le b then b else a
 /-- Die frühere der beiden Daten. -/
 def frueher (a b : Datum) : Datum := if a.le b then a else b
 
+/-- Ab diesem Tag gelten § 62b Abs 1 letzter Satz und § 62c (§ 272 Abs 4). Für frühere Ereignisse geben die Funktionen nichts an; die
+Fassung davor wurde nicht geprüft. -/
+def ab62 : Datum := ⟨1993, 7, 1⟩
+
 /-- **Längstes Ende der Zuständigkeit (§ 62b Abs 1 und 2):** vier Monate ab der organisatorischen Verselbständigung oder ab dem in
-der Betriebsvereinbarung festgelegten Beginn; eine Betriebsvereinbarung kann über die vier Monate hinaus verlängern, höchstens bis
-zum Ende der Tätigkeitsdauer (`taetigkeitsEnde`). Eine kürzere Frist kann sie nicht setzen.
+der Betriebsvereinbarung festgelegten Beginn; eine Betriebsvereinbarung kann über die vier Monate hinaus verlängern. Nie länger als
+die Tätigkeitsdauer (`taetigkeitsEnde`), auch ohne Betriebsvereinbarung; eine kürzere Frist kann sie nicht setzen. `none` bei
+Verselbständigung vor dem 1. Juli 1993.
 @key p62b/abs2/satz1
 @key p62b/abs2/satz2 -/
-def arbvgBeibehaltungsEnde (verselbstaendigung : Datum) (bvBeginn bvEnde : Option Datum) (taetigkeitsEnde : Datum) : Datum :=
-  let beginn := bvBeginn.getD verselbstaendigung
-  let vier := beginn.plusMonate 4
-  match bvEnde with
-  | none => vier
-  | some e => spaeter vier (frueher e taetigkeitsEnde)
+def arbvgBeibehaltungsEnde (verselbstaendigung : Datum) (bvBeginn bvEnde : Option Datum) (taetigkeitsEnde : Datum) :
+    Option Datum :=
+  if verselbstaendigung.lt ab62 then none
+  else
+    let vier := (bvBeginn.getD verselbstaendigung).plusMonate 4
+    some (frueher (spaeter vier (bvEnde.getD vier)) taetigkeitsEnde)
 
 /-- **Zuständig am Tag (§ 62b Abs 1):** nicht, wenn in dem Teil kein Betriebsrat zu errichten ist oder die Zuständigkeit ohnehin
 (wegen der organisatorischen Einheit, § 34) fortbesteht; sonst bis zur Neuwahl, längstens bis zum Ende. Am Tag der Neuwahl offen.
-`fortbestehendeEinheit` ergibt ‚ja, ohnehin zuständig‘.
+`einheitBesteht` ergibt ‚ja, ohnehin zuständig‘.
 @key p62b/abs1/satz1
 @key p62b/abs1/satz2 -/
 def arbvgZustaendig (einheitBesteht betriebsratZuErrichten : Bool) (neuwahl : Option Datum) (ende tag : Datum) : Wertung :=
@@ -128,21 +133,24 @@ def arbvgZustaendig (einheitBesteht betriebsratZuErrichten : Bool) (neuwahl : Op
     | none => .ja
     | some n => if tag.lt n then .ja else if tag = n then .offen else .nein
 
-/-- **Kein Ende durch den Umbau (§ 62b Abs 3):** Führt die Verselbständigung zur dauernden Einstellung oder zum Ausscheiden von
-Mitgliedern, treten während der Beibehaltung das Ende der Tätigkeitsdauer (§ 62 Z 1) und das Erlöschen der Mitgliedschaft
-(§ 64 Abs 1 Z 3) nicht ein.
-@key p62b/abs3 -/
-def arbvgEndeTrittEin (durchVerselbstaendigung imBeibehaltungszeitraum : Bool) : Bool :=
-  !(durchVerselbstaendigung && imBeibehaltungszeitraum)
+/-- **Kein Ende durch den Umbau (§ 62b Abs 3, sinngemäß auch beim Zusammenschluss, § 62c Abs 2):** Führt die Verselbständigung oder der
+Zusammenschluss zur dauernden Einstellung oder zum Ausscheiden von Mitgliedern, treten während der Übergangszeit das Ende der
+Tätigkeitsdauer (§ 62 Z 1) und das Erlöschen der Mitgliedschaft (§ 64 Abs 1 Z 3) nicht ein (`some false`). Außerhalb dieses Falls
+sagt die Bestimmung nichts (`none`).
+@key p62b/abs3
+@key p62c/abs2 -/
+def arbvgEndeTrittEin (durchUmbau imUebergangszeitraum : Bool) : Option Bool :=
+  if durchUmbau && imUebergangszeitraum then some false else none
 
 /-! ## Zusammenschluss (§ 62c) -/
 
-/-- **Ende des einheitlichen Betriebsrats (§ 62c Abs 1 und 2):** bis zur Neuwahl, längstens ein Jahr nach dem Zusammenschluss oder
-nach dem in der Betriebsvereinbarung festgelegten Beginn; eine Verlängerung gibt es nicht.
+/-- **Spätestes Ende des einheitlichen Betriebsrats (§ 62c Abs 1 und 2):** ein Jahr nach dem Zusammenschluss oder nach dem in der
+Betriebsvereinbarung festgelegten Beginn (früher endet er mit der Neuwahl); eine Verlängerung gibt es nicht. `none` bei
+Zusammenschluss vor dem 1. Juli 1993.
 @key p62c/abs1/satz1
 @key p62c/abs2 -/
-def arbvgEinheitlichEnde (zusammenschluss : Datum) (bvBeginn : Option Datum) : Datum :=
-  (bvBeginn.getD zusammenschluss).plusMonate 12
+def arbvgEinheitlichEnde (zusammenschluss : Datum) (bvBeginn : Option Datum) : Option Datum :=
+  if zusammenschluss.lt ab62 then none else some ((bvBeginn.getD zusammenschluss).plusMonate 12)
 
 /-- **Wer die konstituierende Sitzung einberuft (§ 62c Abs 1 Satz 2):** bei mehreren Einberufungen die des Vorsitzenden, der die
 größere Zahl von Arbeitnehmern vertritt; gleiche Zahl regelt der Satz nicht. Paare: (Index, Zahl der vertretenen Arbeitnehmer).
@@ -155,14 +163,15 @@ def arbvgEinberufungGilt (einberufungen : List (Nat × Nat)) : Option Nat :=
 
 /-! ## Fortsetzung nach Wiederaufnahme (§ 63) -/
 
-/-- **Fortsetzung der Tätigkeit (§ 63):** Beschluss der Versammlung, die ursprüngliche Tätigkeitsdauer läuft noch, die verbliebenen und
+/-- **Fortsetzung der Tätigkeit (§ 63):** nach Wiederaufnahme des eingeschränkten oder stillgelegten Betriebs; Beschluss der Versammlung, die ursprüngliche Tätigkeitsdauer läuft noch, die verbliebenen und
 wiedereingestellten ehemaligen Mitglieder erreichen mindestens die Hälfte der Mandate, und am Tag des Beschlusses sind mindestens
 halb so viele Arbeitnehmer beschäftigt wie am Tag der Wahlausschreibung.
 @key p63/t1/satz1
 @key p63/z1
 @key p63/z2 -/
-def arbvgFortsetzung (beschlossen dauerOffen : Bool) (mitglieder mandate arbeitnehmerBeschluss arbeitnehmerAusschreibung : Nat) : Bool :=
-  beschlossen && dauerOffen && decide (mandate ≤ 2 * mitglieder) && decide (arbeitnehmerAusschreibung ≤ 2 * arbeitnehmerBeschluss)
+def arbvgFortsetzung (wiederaufgenommen beschlossen dauerOffen : Bool)
+    (mitglieder mandate arbeitnehmerBeschluss arbeitnehmerAusschreibung : Nat) : Bool :=
+  wiederaufgenommen && beschlossen && dauerOffen && decide (mandate ≤ 2 * mitglieder) && decide (arbeitnehmerAusschreibung ≤ 2 * arbeitnehmerBeschluss)
 
 /-! ## Mitgliedschaft (§ 64) -/
 
@@ -197,14 +206,17 @@ def arbvgKonstituierungsGrenze (k : Kalender) (wahl : Datum) (fristWochen : Nat)
   Datum.ofTag (fristEndeWochen k (fristEndeWochen k wahl.toTag fristWochen) 6)
 
 /-- **Alle Mitgliedschaften erlöschen (§ 64 Abs 3),** wenn bis zur Grenze nicht konstituiert ist. `konstituiert` ist der Tag der
-konstituierenden Sitzung, falls sie stattgefunden hat.
+konstituierenden Sitzung, falls sie stattgefunden hat. Gerechnet werden beide Lesarten der ersten Frist (6 oder 2 Wochen, siehe
+oben); stimmen sie nicht überein, `offen`.
 @key p64/abs3
 @key p169/t1 -/
-def arbvgAlleErloschen (k : Kalender) (wahl : Datum) (konstituiert : Option Datum) (heute : Datum) : Bool :=
-  let grenze := arbvgKonstituierungsGrenze k wahl 6
-  match konstituiert with
-  | some t => !t.le grenze
-  | none => grenze.lt heute
+def arbvgAlleErloschen (k : Kalender) (wahl : Datum) (konstituiert : Option Datum) (heute : Datum) : Wertung :=
+  let erloschen := fun (wochen : Nat) =>
+    let grenze := arbvgKonstituierungsGrenze k wahl wochen
+    match konstituiert with
+    | some t => !t.le grenze
+    | none => grenze.lt heute
+  if erloschen 6 = erloschen 2 then ofBool (erloschen 6) else .offen
 
 /-- Wer die Aberkennung beantragt. -/
 inductive Klaeger where
@@ -273,11 +285,18 @@ def arbvgEnde2020 (regulaer : Datum) (neueKonstituierung : Option Datum) : Ende2
 /-! ## Grenzfälle -/
 
 theorem arbvg_zustaendigkeit_beispiele :
-    arbvgBeibehaltungsEnde ⟨2026, 3, 1⟩ none none ⟨2029, 1, 1⟩ = ⟨2026, 7, 1⟩ ∧
-    arbvgBeibehaltungsEnde ⟨2026, 3, 1⟩ (some ⟨2026, 4, 1⟩) none ⟨2029, 1, 1⟩ = ⟨2026, 8, 1⟩ ∧
-    arbvgBeibehaltungsEnde ⟨2026, 3, 1⟩ none (some ⟨2027, 12, 31⟩) ⟨2029, 1, 1⟩ = ⟨2027, 12, 31⟩ ∧
-    arbvgBeibehaltungsEnde ⟨2026, 3, 1⟩ none (some ⟨2030, 1, 1⟩) ⟨2029, 1, 1⟩ = ⟨2029, 1, 1⟩ ∧
-    arbvgBeibehaltungsEnde ⟨2026, 3, 1⟩ none (some ⟨2026, 4, 1⟩) ⟨2029, 1, 1⟩ = ⟨2026, 7, 1⟩ := by decide +kernel
+    arbvgBeibehaltungsEnde ⟨2026, 3, 1⟩ none none ⟨2029, 1, 1⟩ = some ⟨2026, 7, 1⟩ ∧
+    arbvgBeibehaltungsEnde ⟨2026, 3, 1⟩ (some ⟨2026, 4, 1⟩) none ⟨2029, 1, 1⟩ = some ⟨2026, 8, 1⟩ ∧
+    arbvgBeibehaltungsEnde ⟨2026, 3, 1⟩ none (some ⟨2027, 12, 31⟩) ⟨2029, 1, 1⟩ = some ⟨2027, 12, 31⟩ ∧
+    arbvgBeibehaltungsEnde ⟨2026, 3, 1⟩ none (some ⟨2030, 1, 1⟩) ⟨2029, 1, 1⟩ = some ⟨2029, 1, 1⟩ ∧
+    arbvgBeibehaltungsEnde ⟨2026, 3, 1⟩ none (some ⟨2026, 4, 1⟩) ⟨2029, 1, 1⟩ = some ⟨2026, 7, 1⟩ ∧
+    arbvgBeibehaltungsEnde ⟨2026, 3, 1⟩ none none ⟨2026, 5, 1⟩ = some ⟨2026, 5, 1⟩ := by decide +kernel
+
+theorem arbvg_uebergang_stichtag :
+    arbvgBeibehaltungsEnde ⟨1993, 6, 30⟩ none none ⟨1995, 1, 1⟩ = none ∧
+    arbvgBeibehaltungsEnde ⟨1993, 7, 1⟩ none none ⟨1995, 1, 1⟩ = some ⟨1993, 11, 1⟩ ∧
+    arbvgEinheitlichEnde ⟨1993, 6, 30⟩ none = none ∧ arbvgEinheitlichEnde ⟨1993, 7, 1⟩ none = some ⟨1994, 7, 1⟩ := by
+  decide +kernel
 
 theorem arbvg_zustaendig_grenzen :
     arbvgZustaendig true false none ⟨2026, 7, 1⟩ ⟨2027, 1, 1⟩ = .ja ∧
@@ -289,10 +308,12 @@ theorem arbvg_zustaendig_grenzen :
     arbvgZustaendig false true (some ⟨2026, 5, 4⟩) ⟨2026, 7, 1⟩ ⟨2026, 5, 5⟩ = .nein := by decide +kernel
 
 theorem arbvg_umbau_ende :
-    arbvgEndeTrittEin true true = false ∧ arbvgEndeTrittEin true false = true ∧ arbvgEndeTrittEin false true = true := by decide
+    arbvgEndeTrittEin true true = some false ∧ arbvgEndeTrittEin true false = none ∧ arbvgEndeTrittEin false true = none := by
+  decide
 
 theorem arbvg_zusammenschluss_ohne_verlaengerung :
-    arbvgEinheitlichEnde ⟨2026, 3, 1⟩ none = ⟨2027, 3, 1⟩ ∧ arbvgEinheitlichEnde ⟨2026, 3, 1⟩ (some ⟨2026, 6, 1⟩) = ⟨2027, 6, 1⟩ := by
+    arbvgEinheitlichEnde ⟨2026, 3, 1⟩ none = some ⟨2027, 3, 1⟩ ∧
+    arbvgEinheitlichEnde ⟨2026, 3, 1⟩ (some ⟨2026, 6, 1⟩) = some ⟨2027, 6, 1⟩ := by
   decide +kernel
 
 theorem arbvg_zusammenschluss_einberufung :
@@ -300,9 +321,9 @@ theorem arbvg_zusammenschluss_einberufung :
     arbvgEinberufungGilt [(1, 3)] = some 1 := by decide
 
 theorem arbvg_fortsetzung_grenzen :
-    arbvgFortsetzung true true 2 4 50 100 = true ∧ arbvgFortsetzung true true 1 4 50 100 = false ∧
-    arbvgFortsetzung true true 2 4 49 100 = false ∧ arbvgFortsetzung false true 4 4 100 100 = false ∧
-    arbvgFortsetzung true false 4 4 100 100 = false := by decide
+    arbvgFortsetzung true true true 2 4 50 100 = true ∧ arbvgFortsetzung true true true 1 4 50 100 = false ∧
+    arbvgFortsetzung true true true 2 4 49 100 = false ∧ arbvgFortsetzung true false true 4 4 100 100 = false ∧
+    arbvgFortsetzung true true false 4 4 100 100 = false ∧ arbvgFortsetzung false true true 4 4 100 100 = false := by decide
 
 theorem arbvg_erloeschen_faelle :
     arbvgErlischt kalender2026 .dauerEndet = true ∧ arbvgErlischt kalender2026 .ruecktritt = true ∧
@@ -315,10 +336,13 @@ theorem arbvg_erloeschen_faelle :
 /-- Wahl am 2. März 2026: sechs Wochen und weitere sechs Wochen, also bis 25. Mai; das ist Pfingstmontag, also 26. Mai. -/
 theorem arbvg_konstituierung_frist :
     arbvgKonstituierungsGrenze kalender2026 ⟨2026, 3, 2⟩ 6 = ⟨2026, 5, 26⟩ ∧
-    arbvgAlleErloschen kalender2026 ⟨2026, 3, 2⟩ (some ⟨2026, 5, 26⟩) ⟨2026, 6, 1⟩ = false ∧
-    arbvgAlleErloschen kalender2026 ⟨2026, 3, 2⟩ (some ⟨2026, 5, 27⟩) ⟨2026, 6, 1⟩ = true ∧
-    arbvgAlleErloschen kalender2026 ⟨2026, 3, 2⟩ none ⟨2026, 5, 26⟩ = false ∧
-    arbvgAlleErloschen kalender2026 ⟨2026, 3, 2⟩ none ⟨2026, 5, 27⟩ = true := by decide +kernel
+    arbvgAlleErloschen kalender2026 ⟨2026, 3, 2⟩ (some ⟨2026, 4, 27⟩) ⟨2026, 6, 1⟩ = .nein ∧
+    arbvgAlleErloschen kalender2026 ⟨2026, 3, 2⟩ (some ⟨2026, 5, 26⟩) ⟨2026, 6, 1⟩ = .offen ∧
+    arbvgAlleErloschen kalender2026 ⟨2026, 3, 2⟩ (some ⟨2026, 5, 27⟩) ⟨2026, 6, 1⟩ = .ja ∧
+    arbvgAlleErloschen kalender2026 ⟨2026, 3, 2⟩ none ⟨2026, 4, 1⟩ = .nein ∧
+    arbvgAlleErloschen kalender2026 ⟨2026, 3, 2⟩ none ⟨2026, 4, 28⟩ = .offen ∧
+    arbvgAlleErloschen kalender2026 ⟨2026, 3, 2⟩ none ⟨2026, 5, 26⟩ = .offen ∧
+    arbvgAlleErloschen kalender2026 ⟨2026, 3, 2⟩ none ⟨2026, 5, 27⟩ = .ja := by decide +kernel
 
 theorem arbvg_konstituierung_lesarten :
     arbvgKonstituierungsGrenze kalender2026 ⟨2026, 3, 2⟩ 6 ≠ arbvgKonstituierungsGrenze kalender2026 ⟨2026, 3, 2⟩ 2 := by
@@ -346,6 +370,6 @@ theorem arbvg_ende_2020_grenzen :
 
 theorem arbvg_ohne_stimmen_und_haelfte :
     arbvgEinberufungGilt [(1, 0)] = some 1 ∧ arbvgOhneVorschlaege [0, 0] = [0, 1] ∧
-    arbvgFortsetzung true true 1 3 50 100 = false := by decide
+    arbvgFortsetzung true true true 1 3 50 100 = false := by decide
 
 end AustrianLawLean.ArbVG.Fortdauer62b

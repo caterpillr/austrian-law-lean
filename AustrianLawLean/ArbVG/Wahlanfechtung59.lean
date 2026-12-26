@@ -34,7 +34,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt (26. 12. 2026): OGH-Rechtssätze zu §§ 59, 60, 62a ArbVG (Justiz; bei § 59 37 Treffer, bei § 60 23 Treffer, je die ersten
-10 gelesen). VwGH und VfGH nicht abgefragt.
+10 gelesen), dazu RS0052030, RS0051063 und RS0107223. VwGH und VfGH zu §§ 59, 60, 62a nicht abgefragt.
 
 * **OGH RS0113481** (ECLI:AT:OGH0002:2000:RS0113481): »Die Verletzung wesentlicher Bestimmungen des Wahlverfahrens oder leitender Grundsätze des Wahlrechts stellt keinen absoluten Anfechtungsgrund dar. Es kommt nicht auf die abstrakte, sondern die im Einzelfall zu prüfende objektive Eignung des Fehlers, das Wahlergebnis zu beeinflussen, an.«
 * **OGH RS0051096** (ECLI:AT:OGH0002:1995:RS0051096): »Bis zu dieser rechtsgestaltenden Entscheidung bleibt die Funktionsperiode des Betriebsrates weiter aufrecht.«
@@ -51,11 +51,26 @@ Abgefragt (26. 12. 2026): OGH-Rechtssätze zu §§ 59, 60, 62a ArbVG (Justiz; be
   einer Wahl außer Acht gelassen wurden. **RS0051176** (ECLI:AT:OGH0002:1995:RS0051176): »Eine nichtige Betriebsratswahl ist nur in ganz besonderen Ausnahmefällen anzunehmen«
 * **OGH RS0051144** (ECLI:AT:OGH0002:1972:RS0051144): Vorsicht, mehrere Anfechtungsgründe zu einer Nichtigkeit zusammenzuzählen.
 * **OGH RS0051022** (ECLI:AT:OGH0002:1983:RS0051022): »Nur solche Verfahrensmängel bei der Betriebsratswahl, welche die absolute Nichtigkeit der Wahl zur Folge haben können jederzeit, vor jeder Behörde und in jedem Verfahren geltend gemacht werden.«
-* **OGH RS0051088** (ECLI:AT:OGH0002:1990:RS0051088) und **RS0051164** (ECLI:AT:OGH0002:1990:RS0051164): Zu vorzeitig
-  abgehaltenen Wahlen: in der Regel anfechtbar, bei Eingriff in die Funktionsperiode eines amtierenden Betriebsrats kann
-  Nichtigkeit geboten sein. Beide ergingen zur früheren vierjährigen Tätigkeitsdauer.
-* **OGH RS0105965** (ECLI:AT:OGH0002:1996:RS0105965): Wird trotz eines handlungsfähigen Betriebsrats neu gewählt, ist die Wahl
-  absolut nichtig (zu einem Anfechtungsfall).
+* **OGH RS0051088** (ECLI:AT:OGH0002:1990:RS0051088): Zu vorzeitig abgehaltenen Wahlen: in der Regel anfechtbar, nicht nichtig;
+  Nichtigkeit kann geboten sein, wenn die Wahl in die Funktionsperiode eines amtierenden Betriebsrats fällt. Ergangen zur früheren
+  vierjährigen Tätigkeitsdauer.
+* **OGH RS0051164** (ECLI:AT:OGH0002:1990:RS0051164): betrifft nur das Repräsentationsprinzip, die Tätigkeitsdauer und die
+  Sollvorschrift der zwölf Wochen; zu ‚anfechtbar‘ oder ‚nichtig‘ sagt er nichts.
+* **OGH RS0105965** (ECLI:AT:OGH0002:1996:RS0105965): »Wird durch die Wahl eines neuen Betriebsrats die Funktionsperiode eines
+  handlungsfähigen Betriebsrats trotz Hinweises auf die Gesetzwidrigkeit der Abhaltung einer Betriebsversammlung zur Wahl eines
+  Wahlvorstandes, mißachtet und der Vorwurf der Rechtswidrigkeit nicht entkräftet, dann ist die Wahl eines neuen Betriebsrats als
+  den elementarsten Grundsätzen einer Wahl widersprechend als absolut nichtig zu werten.« Die Voraussetzungen (Hinweis, nicht
+  entkräfteter Vorwurf) gehören dazu; eine zweite Wahl allein macht nicht automatisch nichtig.
+* **OGH RS0107223** (ECLI:AT:OGH0002:1997:RS0107223, 8ObA2303/96a, 13. 3. 1997): »Der Betriebsinhaber kann die Wahl des
+  Betriebsrates nur dann anfechten, wenn durch eine unzulässige Wahl die im Betriebsverfassungsrecht vorgesehenen Strukturen
+  verändert wurden. Ein derartiger Anfechtungsgrund liegt auch dann vor, wenn die Beschlußfassung über die Bildung eines
+  gemeinsamen Betriebsrates mit derartigen Verfahrensfehlern behaftet ist, die ihrem Gewicht nach dem völligen Fehlen eines
+  solchen Beschlusses gleichzuhalten sind.«
+* **OGH RS0052030** (ECLI:AT:OGH0002:1994:RS0052030, zu §§ 105 Abs 4 und 107): »In die Anfechtungsfrist der §§ 105 Abs 4 und 107
+  ArbVG sind gemäß § 169 ArbVG in Verbindung mit § 33 Abs 3 AVG die Tage des Postenlaufes nicht einzurechnen.«
+* **OGH RS0051063** (ECLI:AT:OGH0002:1990:RS0051063, 9ObA135/90, zu § 59): Die Frist ist auch durch eine rechtzeitige
+  Verbesserung der Klage gewahrt; der Satz erwähnt »die ähnliche Frist des § 105 Abs 4 ArbVG« und dass der OGH dort von der
+  materiell-rechtlichen Sicht abgegangen ist.
 * **OGH RS0109522** (ECLI:AT:OGH0002:1998:RS0109522): Eine Umreihung gewählter Mitglieder verstößt gegen zwingendes Recht; siehe
   `ArbVG.Fortdauer62b`.
 * **OGH RS0124268** (ECLI:AT:OGH0002:2008:RS0124268): »Der Betriebsrat, der sich während des Anfechtungsverfahrens durch Rücktritt selbst auflöst, verliert die Parteifähigkeit.«
@@ -67,6 +82,18 @@ Abgefragt (26. 12. 2026): OGH-Rechtssätze zu §§ 59, 60, 62a ArbVG (Justiz; be
 
 ## Spannungen
 
+### Anfechtung durch den Betriebsinhaber
+
+**Art:** Einschränkung
+
+**Wortlaut:** § 59 Abs 2 gibt dem Betriebsinhaber das Anfechtungsrecht, wenn die Wahl „ihrer Art oder ihrem Umfang nach oder
+mangels Vorliegens eines Betriebes nicht durchzuführen gewesen wäre“.
+
+**Rechtsprechung:** RS0107223 verlangt zusätzlich, dass durch die unzulässige Wahl die im Betriebsverfassungsrecht vorgesehenen
+Strukturen verändert wurden; gleich zu halten sind schwere Verfahrensfehler beim Beschluss über einen gemeinsamen Betriebsrat.
+
+**Modell:** `ArbVG.Wahlanfechtung59.arbvgBerechtigt` verlangt beim Betriebsinhaber die Strukturveränderung als Wertung.
+
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Stimmzettel ohne Beschluss (§ 59 Abs 1 Satz 2):** Der Satz nennt die Eignung, das Ergebnis zu beeinflussen, nicht noch
@@ -76,14 +103,17 @@ Abgefragt (26. 12. 2026): OGH-Rechtssätze zu §§ 59, 60, 62a ArbVG (Justiz; be
 
 ## Befunde
 
-* **Nur der Betriebsinhaber hat bei Verfahrensfehlern kein Recht (`arbvg_berechtigte_faelle`):** Er kann anfechten, wenn die Wahl
-  nicht durchzuführen gewesen wäre (Abs 2), nicht wegen Verfahrensfehlern (Abs 1).
+* **Der Betriebsinhaber kann nicht wegen jedes Fehlers anfechten (`arbvg_berechtigte_faelle`):** Wegen Verfahrensfehlern gar nicht,
+  wegen einer unzulässigen Wahl nur, wenn sie die Betriebsratsstruktur verändert.
+* **Bei der Post reicht das Aufgeben (`arbvg_aufgabe_zaehlt`):** Wer die Klage am letzten Tag zur Post gibt, ist rechtzeitig.
 * **Nichtigkeit hat keine Frist (`arbvg_nichtigkeit_jederzeit`).**
 
 ## Annahmen
 
-* Die Monatsfrist beginnt am Tag der Mitteilung des Wahlergebnisses und läuft nach § 169 ArbVG mit §§ 32, 33 AVG. Der Tag, an
-  dem die Klage beim Gericht ankommt, ist die Eingabe; ein Postlauf ist nicht gerechnet.
+* Die Monatsfrist beginnt am Tag der Mitteilung des Wahlergebnisses und läuft nach § 169 ArbVG mit §§ 32, 33 AVG. Eingaben sind
+  der Tag des Einlangens beim Gericht und, bei Übergabe an die Post, der Tag der Aufgabe; dann ist der Aufgabetag maßgeblich (der
+  Postlauf zählt nicht, § 33 Abs 3 AVG). Für § 59 ist das eine Übertragung von RS0052030 (zu §§ 105, 107); RS0051063 stellt § 59
+  daneben. Ein eigener Rechtssatz zum Postlauf bei § 59 wurde nicht gefunden.
 * ‚Wesentlich‘, die Eignung zur Beeinflussung und die Nichtigkeit (elementare Grundsätze) sind Wertungen.
 
 ## Nicht modelliert
@@ -93,7 +123,7 @@ Abgefragt (26. 12. 2026): OGH-Rechtssätze zu §§ 59, 60, 62a ArbVG (Justiz; be
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 59, 60, 62a ArbVG, OGH RS0113481, RS0133766, RS0124268 | `arbvg_berechtigte_faelle`, `arbvg_anfechtungsfrist_beispiele`, `arbvg_nichtigkeit_jederzeit`, `arbvg_parteifaehigkeit_faelle`
+-- Modultabelle: §§ 59, 60, 62a ArbVG, OGH RS0113481, RS0133766, RS0124268 | `arbvg_berechtigte_faelle`, `arbvg_anfechtungsfrist_beispiele`, `arbvg_nichtigkeit_jederzeit`, `arbvg_parteifaehigkeit_faelle`, `arbvg_aufgabe_zaehlt`
 
 namespace AustrianLawLean.ArbVG.Wahlanfechtung59
 
@@ -118,13 +148,14 @@ inductive Anfechter where
   deriving DecidableEq, Repr
 
 /-- **Anfechtungsberechtigt (§ 59 Abs 1 und 2):** einzelne Wahlberechtigte und jede wahlwerbende Gruppe in beiden Fällen, der
-Betriebsinhaber nur nach Abs 2; wer entlassen ist, nicht (RS0133766, auch bei angefochtener Entlassung).
+Betriebsinhaber nur nach Abs 2 und nur, wenn die unzulässige Wahl die Struktur des Betriebsverfassungsrechts verändert hat
+(`strukturenVeraendert`, RS0107223); wer entlassen ist, nicht (RS0133766, auch bei angefochtener Entlassung).
 @key p59/abs2 -/
-def arbvgBerechtigt (w : Weg) (a : Anfechter) : Bool :=
+def arbvgBerechtigt (w : Weg) (a : Anfechter) (strukturenVeraendert : Wertung) : Wertung :=
   match a with
-  | .wahlberechtigter | .wahlwerbendeGruppe => true
-  | .betriebsinhaber => w == .nichtDurchzufuehren
-  | .entlassenerArbeitnehmer => false
+  | .wahlberechtigter | .wahlwerbendeGruppe => .ja
+  | .betriebsinhaber => if w == .nichtDurchzufuehren then strukturenVeraendert else .nein
+  | .entlassenerArbeitnehmer => .nein
 
 /-- **Stimmzettel ohne Beschluss (§ 59 Abs 1 Satz 2 und 3):** kein einheitlicher Stimmzettel aufgelegt, obwohl der Wahlvorstand dies
 nicht nach § 56 Abs 4 beschlossen hat. Andere Stimmzettel neben dem aufgelegten sind kein Grund.
@@ -153,13 +184,14 @@ def arbvgAnfechtungsEnde (k : Kalender) (mitteilung : Datum) : Frist :=
   if (⟨2020, 3, 22⟩ : Datum).le ende && mitteilung.le ⟨2020, 4, 30⟩ then .fruehjahr2020 else .bis ende
 
 /-- **Anfechtung Erfolg möglich:** berechtigt, Grund gegeben, rechtzeitig. Die Gerichtsentscheidung selbst ist nicht vorweggenommen. -/
-def arbvgAnfechtbar (w : Weg) (a : Anfechter) (grund : Wertung) (rechtzeitig : Wertung) : Wertung :=
-  und (ofBool (arbvgBerechtigt w a)) (und grund rechtzeitig)
+def arbvgAnfechtbar (w : Weg) (a : Anfechter) (strukturenVeraendert grund rechtzeitig : Wertung) : Wertung :=
+  und (arbvgBerechtigt w a strukturenVeraendert) (und grund rechtzeitig)
 
-/-- Rechtzeitig: bis einschließlich des Endtags. -/
-def arbvgRechtzeitig (f : Frist) (eingelangt : Datum) : Wertung :=
+/-- Rechtzeitig: maßgeblich ist der Aufgabetag, wenn die Klage zur Post gegeben wurde, sonst der Tag des Einlangens; bis
+einschließlich des Endtags (§ 169 mit § 33 Abs 3 AVG, RS0052030). -/
+def arbvgRechtzeitig (f : Frist) (eingelangt : Datum) (aufgabe : Option Datum) : Wertung :=
   match f with
-  | .bis e => ofBool (eingelangt.le e)
+  | .bis e => ofBool ((aufgabe.getD eingelangt).le e)
   | .fruehjahr2020 => .offen
 
 /-- **Nichtigkeit (§ 60 Satz 1):** Klage auf Feststellung bei rechtlichem Interesse; der Tag spielt keine Rolle (jederzeit).
@@ -202,10 +234,12 @@ def arbvgParteifaehig (g : Endgrund) (verfahrenIstDasAnfechtungsverfahren betrie
 /-! ## Grenzfälle -/
 
 theorem arbvg_berechtigte_faelle :
-    arbvgBerechtigt .fehler .wahlberechtigter = true ∧ arbvgBerechtigt .fehler .wahlwerbendeGruppe = true ∧
-    arbvgBerechtigt .fehler .betriebsinhaber = false ∧ arbvgBerechtigt .nichtDurchzufuehren .betriebsinhaber = true ∧
-    arbvgBerechtigt .nichtDurchzufuehren .wahlberechtigter = true ∧
-    arbvgBerechtigt .nichtDurchzufuehren .entlassenerArbeitnehmer = false := by decide
+    arbvgBerechtigt .fehler .wahlberechtigter .nein = .ja ∧ arbvgBerechtigt .fehler .wahlwerbendeGruppe .nein = .ja ∧
+    arbvgBerechtigt .fehler .betriebsinhaber .ja = .nein ∧ arbvgBerechtigt .nichtDurchzufuehren .betriebsinhaber .ja = .ja ∧
+    arbvgBerechtigt .nichtDurchzufuehren .betriebsinhaber .nein = .nein ∧
+    arbvgBerechtigt .nichtDurchzufuehren .betriebsinhaber .offen = .offen ∧
+    arbvgBerechtigt .nichtDurchzufuehren .wahlberechtigter .nein = .ja ∧
+    arbvgBerechtigt .nichtDurchzufuehren .entlassenerArbeitnehmer .ja = .nein := by decide
 
 /-- Andere Stimmzettel neben dem aufgelegten ändern nichts. -/
 theorem arbvg_andere_stimmzettel_unerheblich (a b : Bool) :
@@ -231,12 +265,21 @@ theorem arbvg_anfechtungsfrist_2020 :
     arbvgAnfechtungsEnde kalender2026 ⟨2020, 2, 3⟩ = .bis ⟨2020, 3, 3⟩ := by decide +kernel
 
 theorem arbvg_rechtzeitig_grenzen :
-    arbvgRechtzeitig (.bis ⟨2026, 3, 6⟩) ⟨2026, 3, 6⟩ = .ja ∧ arbvgRechtzeitig (.bis ⟨2026, 3, 6⟩) ⟨2026, 3, 7⟩ = .nein ∧
-    arbvgRechtzeitig .fruehjahr2020 ⟨2020, 5, 1⟩ = .offen := by decide
+    arbvgRechtzeitig (.bis ⟨2026, 3, 6⟩) ⟨2026, 3, 6⟩ none = .ja ∧ arbvgRechtzeitig (.bis ⟨2026, 3, 6⟩) ⟨2026, 3, 7⟩ none = .nein ∧
+    arbvgRechtzeitig .fruehjahr2020 ⟨2020, 5, 1⟩ none = .offen := by decide
+
+/-- Aufgegeben am letzten Tag, angekommen danach: rechtzeitig; aufgegeben danach: nicht, auch wenn früh angekommen. -/
+theorem arbvg_aufgabe_zaehlt :
+    arbvgRechtzeitig (.bis ⟨2026, 3, 6⟩) ⟨2026, 3, 12⟩ (some ⟨2026, 3, 6⟩) = .ja ∧
+    arbvgRechtzeitig (.bis ⟨2026, 3, 6⟩) ⟨2026, 3, 12⟩ (some ⟨2026, 3, 7⟩) = .nein ∧
+    arbvgRechtzeitig (.bis ⟨2026, 3, 6⟩) ⟨2026, 3, 12⟩ none = .nein := by decide
 
 theorem arbvg_anfechtbar_faelle :
-    arbvgAnfechtbar .fehler .wahlwerbendeGruppe .ja .ja = .ja ∧ arbvgAnfechtbar .fehler .betriebsinhaber .ja .ja = .nein ∧
-    arbvgAnfechtbar .fehler .wahlberechtigter .ja .nein = .nein ∧ arbvgAnfechtbar .fehler .wahlberechtigter .offen .ja = .offen := by
+    arbvgAnfechtbar .fehler .wahlwerbendeGruppe .nein .ja .ja = .ja ∧ arbvgAnfechtbar .fehler .betriebsinhaber .ja .ja .ja = .nein ∧
+    arbvgAnfechtbar .nichtDurchzufuehren .betriebsinhaber .nein .ja .ja = .nein ∧
+    arbvgAnfechtbar .nichtDurchzufuehren .betriebsinhaber .ja .ja .ja = .ja ∧
+    arbvgAnfechtbar .fehler .wahlberechtigter .nein .ja .nein = .nein ∧
+    arbvgAnfechtbar .fehler .wahlberechtigter .nein .offen .ja = .offen := by
   decide
 
 /-- Die Nichtigkeitsklage hängt nicht vom Tag ab. -/

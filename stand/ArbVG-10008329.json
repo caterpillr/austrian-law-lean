@@ -836,6 +836,20 @@
       "kurz": "ArbVG",
       "gesetzesnummer": "10008329",
       "art": "§",
+      "nummer": "128",
+      "dokumentnummer": "NOR12097103",
+      "hash": "sha256:6d60a136fa5f28d573e765bb7da3ae9827df9ec5dd1c0245596fc01ddf3a319a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Geschaeftsfuehrung66.lean"
+      ],
+      "notiz": "nur Abs 4 zitiert"
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
       "nummer": "73",
       "dokumentnummer": "NOR12097044",
       "hash": "sha256:c3a7268f3dcf213c3da5e0f7877f91c8e1cbdac60288a7be070e87b710ca6990",
