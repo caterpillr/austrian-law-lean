@@ -21,7 +21,7 @@ open AustrianLawLean.TirGVBG
 /-- **Frage:** Darf Ihre Tiroler Gemeinde Sie an einem gewöhnlichen Tag 14 Stunden arbeiten lassen? **Antwort:** Nein,
     in Tirol nicht ohne besonderen Grund und ohne Notfall. Für Vorgesetzte, Gesundheitsberufe und Dienste wie
     Winterdienst oder Sitzungen kann anderes gelten. -/
-theorem frage_vierzehn_stunden :
+theorem frage_tir_vierzehn_stunden :
     Arbeitszeit.tagesdienstzeit .allgemein 840 .keine .nein = some .nein := by decide
 
 /-- **Frage:** Ihre Tiroler Gemeinde hat Ihre Wochenruhe diese Woche auf 30 Stunden gekürzt. Bekommen Sie das nächste
