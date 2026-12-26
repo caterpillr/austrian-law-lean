@@ -29,6 +29,9 @@ im Modell, keine Rechtsauskunft.
 
 ## 2. Ausbildung, Arbeit und Soziales
 
+- **Der Kollektivvertrag wirkt auch ohne Gewerkschaft und über sein Ende hinaus.** Wer beim angehörigen Arbeitgeber arbeitet, wird erfasst, auch ohne selbst angehörig zu sein (§ 12 ArbVG, `arbvg_aussenseiter`); gibt es keinen neuen Vertrag und keine neue Einzelvereinbarung, gelten seine Regeln ohne zeitliche Grenze weiter (§ 13, `arbvg_nachwirkung_ohne_zeitablauf`).
+- **Aushängen ist nicht Wirksamkeit.** Der Arbeitgeber muss den Kollektivvertrag binnen drei Tagen nach der Kundmachung im Betrieb auflegen, wirksam ist er trotzdem, auch wenn er das unterlässt (§§ 14 und 15 ArbVG, OGH RS0050926, `arbvg_auflage_ohne_einfluss`).
+- **Mindestlohntarif: Gesetz und Rechtsprechung klingen verschieden.** § 22 Abs 3 Z 1 ArbVG verlangt, dass keine kollektivvertragsfähigen Körperschaften der Arbeitgeber bestehen; nach OGH RS0117523 hindert eine freiwillige Vereinigung aber erst, wenn der Arbeitgeber ihr angehört. Im Modell ist der Fall ohne Mitgliedschaft offen (`arbvg_mindestlohntarif_zulaessig`).
 - **Arbeitsrecht: Gleichlauf, freie Dienstnehmer 2026 & Urlaubsverjährung.** Im geltenden Gesetzestext
   sind die Arbeitgeber-Kündigungsfristen für Angestellte (§ 20 Abs 2 AngG) und Arbeiter (§ 1159 Abs 2
   ABGB) vollständig identisch (`angg_und_abgb_kuendigungsfrist_identisch`) (6 Wochen → 2 → 3 → 4 → 5 Monate; die Saisonbranchen-Ausnahme in § 1159
