@@ -32,6 +32,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/VbgWBFG/Antragsberechtigung.lean",
         "AustrianLawLean/VbgWBFG/Foerderungswerber.lean"
       ],
       "land": "Vorarlberg",
@@ -77,6 +78,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/VbgWBFG/Antragsberechtigung.lean",
         "AustrianLawLean/VbgWBFG/Foerderungswerber.lean"
       ],
       "land": "Vorarlberg",
@@ -209,7 +211,54 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/VbgWBFG/Antragsberechtigung.lean",
         "AustrianLawLean/VbgWBFG/Rueckforderung.lean"
+      ]
+    },
+    {
+      "kurz": "Vorarlberger Wohnbauförderungsgesetz",
+      "gesetzesnummer": "20000363",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LVB40035906",
+      "hash": "sha256:a6e91374543fdecdecc484c5433234ea2a6714c0cea745d2974449d67cdf2570",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgWBFG/Antragsberechtigung.lean"
+      ],
+      "historisch": [
+        "LVB40005010",
+        "LVB40033017"
+      ]
+    },
+    {
+      "kurz": "Vorarlberger Wohnbauförderungsgesetz",
+      "gesetzesnummer": "20000363",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LVB40041270",
+      "hash": "sha256:e7df658d9f3155e184fb612e584ed2216f5c715e8240d40dfe8063add944dce3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgWBFG/Antragsberechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "Vorarlberger Wohnbauförderungsgesetz",
+      "gesetzesnummer": "20000363",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LVB40041271",
+      "hash": "sha256:311e0f06ccb5ce50a6d949388caa25957cf7423e046754626a37980bd89d802c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/VbgWBFG/Antragsberechtigung.lean"
       ]
     }
   ],
