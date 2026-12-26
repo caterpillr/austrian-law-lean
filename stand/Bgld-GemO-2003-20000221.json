@@ -93,6 +93,124 @@
       "dateien": [
         "AustrianLawLean/BgldGO/Sitzung.lean"
       ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000221",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "LBG40004173",
+      "hash": "sha256:6e8c3304ba7caafc430940a3667dae4ab5bda4e99a5194b408f7238241f46c1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Haushalt.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000221",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "LBG40018438",
+      "hash": "sha256:e2f74b937c3c99d8b2666bf27cc4cf9fbcad66a95730bf4bef3fee2573236e05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Haushalt.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000221",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "LBG40021521",
+      "hash": "sha256:558a0c090e78118fe198835d97a3e564473f5f4be94b7adb42e12f6a17140861",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Haushalt.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000221",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "LBG40021522",
+      "hash": "sha256:af308c511e01f37dd07048bc965a1751f69c9b49e918a7aa0a66956f586c40ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Haushalt.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000221",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "LBG40021531",
+      "hash": "sha256:c469345c22853a4301b60a6a87b7d771864c2a4805d253a3b53b4a2ec1260eff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Haushalt.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000221",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "LBG40022537",
+      "hash": "sha256:a49778ea538220f1ac69dc65e62e92e4ea4f089c8d17ebda438e66c67c92e92a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Haushalt.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000221",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "LBG40024558",
+      "hash": "sha256:9dd1bf0f164d62ff327726bd3c7112367cc9415784930c8292c1a921af6008eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Haushalt.lean"
+      ],
+      "historisch": [
+        "LBG40024549"
+      ]
+    },
+    {
+      "kurz": "Bgld. GemO 2003",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000221",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "LBG40028817",
+      "hash": "sha256:4b0fe796c2b9e18ef2c198367ac1992a4f3d7524b137b0a2af47c02be3a05ff6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/BgldGO/Haushalt.lean"
+      ],
+      "historisch": [
+        "LBG40024557"
+      ]
     }
   ]
 }

@@ -166,6 +166,111 @@
       "dateien": [
         "AustrianLawLean/NOeGRWO/Wahlrecht.lean"
       ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000105",
+      "art": "§",
+      "nummer": "69d",
+      "dokumentnummer": "LNO40085246",
+      "hash": "sha256:f8766caeef75f6bf78c0a12d04c94ed3a04170cbc264ecb73153dced36733983",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Haushalt.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000105",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "LNO40085253",
+      "hash": "sha256:be4365e84fedf31bc2ee847e4629efc9fac07a930efcf3f1bf7da4779b7b8663",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Haushalt.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000105",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "LNO40085260",
+      "hash": "sha256:5529acda2903417cf94c5a5628ab762830ce2bad1d63d6e280dfe9a2fceee4bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Haushalt.lean"
+      ],
+      "historisch": [
+        "LNO40055229"
+      ],
+      "notiz": "RIS führt ab 1. Jänner 2027 daneben eine Fassung ohne Abs 1a (LNO40055284); § 126 Abs 6 setzt Abs 1a mit Ende 2026 außer Kraft, Abs 1a nennt Sätze bis 2030. Am oder nach dem 1. Jänner 2027 neu prüfen."
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000105",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "LNO40085264",
+      "hash": "sha256:3e231669979ea16580e9bb5543de574dedfb4f53d778247e68bf6753118742b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Haushalt.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000105",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "LNO40085265",
+      "hash": "sha256:b50263be86c87d4bbc1998b8ec5ccd55bd27ea13c8e19702b3e0b9182691e455",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Haushalt.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000105",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "LNO40085272",
+      "hash": "sha256:2537d376480b897692779248fe8b8f32affdd89210d75c3ea470df78051df35c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Haushalt.lean"
+      ],
+      "historisch": [
+        "LNO40074459"
+      ]
+    },
+    {
+      "kurz": "NÖ GemO 1973",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000105",
+      "art": "§",
+      "nummer": "126",
+      "dokumentnummer": "LNO40085308",
+      "hash": "sha256:2090e39dcaf7524fa4d81e18b7246e37e991d26d5b3ceef7e5eb905fcb7376f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/NOeGO/Haushalt.lean"
+      ]
     }
   ]
 }

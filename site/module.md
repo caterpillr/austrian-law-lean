@@ -726,6 +726,7 @@
 | [`BgldFwG/Kosten.lean`](AustrianLawLean/BgldFwG/Kosten.lean) | §§ 64, 65, 82 Bgld. FwG 2019 | `antrag_feiertag_offen`, `antrag_fristen_grenzen` |
 | [`BgldFwG/Mitglieder.lean`](AustrianLawLean/BgldFwG/Mitglieder.lean) | §§ 24, 41, 68, 69, 89 Bgld. FwG 2019 | `aufnahme_verurteilung_schlaegt_offen`, `kein_regelwahljahr_schaltjahr`, `periodenende_lesarten` |
 | [`BgldGO/Gemeinderat.lean`](AustrianLawLean/BgldGO/Gemeinderat.lean) | §§ 36 Abs 2 und 3, 41 Abs 1 und 2, 42 Abs 1 BgldGO (Burgenland) | `vorlauf_acht_tage`, `vorlauf_erschienen_heilt`, `beschluss_gleichstand_bescheid`, `beschluss_gleichstand_ohne_bescheid` |
+| [`BgldGO/Haushalt.lean`](AustrianLawLean/BgldGO/Haushalt.lean) | §§ 68, 69, 70, 72, 74, 75 und 87 Bgld. GemO (Burgenland) | `nie_fuer_projekt`, `weiteres_darlehen_in_fuenf_jahren`, `verkauf_bis_fuenf_prozent_frei` |
 | [`BgldGO/Sitzung.lean`](AustrianLawLean/BgldGO/Sitzung.lean) | §§ 36 Abs 2, 38, 45 Abs 4 und 5 Bgld GemO | `neue_frist_weiter`, `eine_gegenstimme_reicht` |
 | [`BgldGWO/Wahlrecht.lean`](AustrianLawLean/BgldGWO/Wahlrecht.lean) | §§ 16 bis 19a GWO Bgld (Wahlrecht, Wohnsitz, Ausschluss, Wählbarkeit) | `wohnsitz_mittelpunkt`, `hauptwohnsitz_und_ausschlussgrund`, `ausschluss_grenzen` |
 | [`BgldGWO/Wahlvorschlag.lean`](AustrianLawLean/BgldGWO/Wahlvorschlag.lean) | §§ 3, 31, 106 GWO Bgld (Stichtag, Frist 58 Tage mit Verschiebung, Unterschriften) | `bgld_frist_karfreitag`, `fristEnde_nie_frueher`, `bgld_stichtag_grenzen` |
@@ -2819,6 +2820,7 @@
 | [`NOeFwG/Mitglieder.lean`](AustrianLawLean/NOeFwG/Mitglieder.lean) | §§ 40, 41, 64, 65, 68, 70 bis 72, 76 NÖ FG 2015 (Wahl und Ende der Kommandanten, Ausschluss) | `waehlbar_ohne_ausbildung`, `ausbildungsfrist_grenzen` |
 | [`NOeFwG/Pflichten.lean`](AustrianLawLean/NOeFwG/Pflichten.lean) | §§ 35, 66, 79, 81, 85 NÖ FG 2015 (Kostenersatz, Hilfeleistungskosten, Wahlanfechtung, Strafrahmen) | `sonderloeschmittel_trotz_brand`, `rettung_fahrlaessig_ersetzt`, `anfechtung_grenzen` |
 | [`NOeGO/Gemeinderat.lean`](AustrianLawLean/NOeGO/Gemeinderat.lean) | §§ 45 Abs 2 und 3, 48 Abs 1 und 2, 51 Abs 1, 2 und 4 NÖ GO (Niederösterreich) | `vorlauf_fuenf_tage`, `beschlussfaehig_zweidrittel`, `noe_beschluss_gleichstand_abgelehnt` |
+| [`NOeGO/Haushalt.lean`](AustrianLawLean/NOeGO/Haushalt.lean) | §§ 73, 79, 83, 84 und 90 NÖ GO (Niederösterreich) | `bis_zehn_prozent_sicher`, `ueber_zehn_immer`, `verkauf_unter_wert_nicht_befreit` |
 | [`NOeGO/Sitzung.lean`](AustrianLawLean/NOeGO/Sitzung.lean) | §§ 45 Abs 2, 46, 50, 52, 53 NÖ GdO 1973 | `frist_getrennt`, `mitwirkung_ohne_folge` |
 | [`NOeGRWO/Wahlrecht.lean`](AustrianLawLean/NOeGRWO/Wahlrecht.lean) | §§ 17, 20 NÖ GRWO, §§ 20, 26 NÖ GO, §§ 20, 40 STROG (Gemeindewahl NÖ) | `noe_buergermeister_vom_gemeinderat`, `noe_eu_buerger_waehlen` |
 | [`NoeGVG/Genehmigung.lean`](AustrianLawLean/NoeGVG/Genehmigung.lean) | §§ 4, 5, 6 NÖ GVG 2007 | `ergebnis`, `eigentum_grenze_3000`, `abs1_traegt`, `abs1_traegt_gewerblich`, `versagen_ohne_abs1` |
@@ -2902,6 +2904,7 @@
 | [`OoeFwG/Mitglieder.lean`](AustrianLawLean/OoeFwG/Mitglieder.lean) | §§ 23, 24, 26, 27 Oö. FWG 2015 (Aufnahme, Austritt, Ausschluss, Suspendierung, Kommandantenwahl, Enthebung) | `amt_frueher_als_mitgliedschaft`, `kommandant_grenzen_ooe`, `wahljahr_grenzen` |
 | [`OoeFwG/Pflichten.lean`](AustrianLawLean/OoeFwG/Pflichten.lean) | §§ 6, 21, 22, 51 Oö. FWG 2015 (Kostenersatz, Verdienstentgang, Sachschaden, Dienststrafen, Strafrahmen) | `schaummittel_beim_brand`, `wahlrecht_neu_alt`, `sachschaden_frist` |
 | [`OoeGO/Gemeinderat.lean`](AustrianLawLean/OoeGO/Gemeinderat.lean) | §§ 45 Abs 2 und 3, 50 Abs 1, 51 Abs 1 und 2 OÖ GO (Oberösterreich) | `vorlauf_sieben_tage`, `ooe_beschluss_gleichstand_abgelehnt` |
+| [`OoeGO/Haushalt.lean`](AustrianLawLean/OoeGO/Haushalt.lean) | §§ 79, 83, 84, 85, 92, 93 und 106 Oö. GemO (Oberösterreich) | `kassenkredit_nie_ueber_drittel`, `darlehen_bis_drittel_frei`, `schweigen_genehmigt` |
 | [`OoeGO/Sitzung.lean`](AustrianLawLean/OoeGO/Sitzung.lean) | §§ 31, 45 Abs 2, 46 Abs 2 bis 4, 54 Abs 3, 64 OÖ GemO | `misstrauen_zwei_drittel` |
 | [`OoeGVG/Genehmigung.lean`](AustrianLawLean/OoeGVG/Genehmigung.lean) | §§ 1, 2, 4, 6, 7 Oö. GVG 1994 | `ergebnis`, `freigebiet_frei`, `untersagung_geht_vor`, `freizeitErgebnis` |
 | [`OoeGVG/Verfahren.lean`](AustrianLawLean/OoeGVG/Verfahren.lean) | §§ 7 bis 36 Oö. GVG (Freizeitwohnsitze, Fristen, Versteigerung, Strafen) | `nahe_angehoerige_nur_nach_zehn_jahren`, `ooegvg_schweigen_gilt_als_genehmigung` |
@@ -3428,6 +3431,7 @@
 | [`StmkFwG/Mitglieder.lean`](AustrianLawLean/StmkFwG/Mitglieder.lean) | §§ 10a, 25 bis 28, 30 bis 33 StFWG (Betriebsfeuerwehr, Wahlperiode, Wahlfristen, Mehrheit, Erlöschen, Wählbarkeit) | `wahljahr_getrennt`, `einzelkandidat_gleichstand`, `anfechtung_weihnachten` |
 | [`StmkFwG/Pflichten.lean`](AustrianLawLean/StmkFwG/Pflichten.lean) | §§ 37, 39, 48 StFWG (Kostenersatz, Verdienstentgang, Strafrahmen) | `brand_grob_fahrlaessig` |
 | [`StmkGO/Gemeinderat.lean`](AustrianLawLean/StmkGO/Gemeinderat.lean) | §§ 51 Abs 2 bis 4, 56 Abs 1 bis 3, 57 Abs 1, 5, 6 StmkGO (Steiermark) | `stmk_vorlauf_woche`, `stmk_vorlauf_geheilt`, `beschlussfaehig_aufgerundet_beispiel`, `beschlussfaehig_istStand_beispiel`, `stmk_beschluss_gleichstand_abgelehnt` |
+| [`StmkGO/Haushalt.lean`](AustrianLawLean/StmkGO/Haushalt.lean) | §§ 77, 78, 80, 82, 89 und 90 Stmk. GemO (Steiermark) | `gewaehrung_nie_frei`, `zweites_viertel_rest`, `ueber_sechstel_nie` |
 | [`StmkGO/Sitzung.lean`](AustrianLawLean/StmkGO/Sitzung.lean) | §§ 51 Abs 4 und 5, 54 Abs 2 bis 4, 58 Abs 1 bis 5, 60 Abs 3 und 6 Stmk GemO | `lebensgemeinschaft_beendet_offen` |
 | [`StmkGVBG/Dienstverhaeltnis.lean`](AustrianLawLean/StmkGVBG/Dienstverhaeltnis.lean) | §§ 8 Abs 4, 35 Abs 1, 36 Abs 1 GVBG (Steiermark) | `stmk_frist_monoton`, `stmk_begruendung_grenze`, `stmk_befristung_grenze` |
 | [`StmkGVBG/Ende.lean`](AustrianLawLean/StmkGVBG/Ende.lean) | §§ 27, 36 Abs 2, 38 GVBG (Steiermark) | `stmk_abfertigung_monoton`, `stmk_abfertigung_uebernahme`, `stmk_zwei_jahre_grenze` |
