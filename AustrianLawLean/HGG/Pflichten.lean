@@ -322,4 +322,10 @@ theorem aufschub_einsatzgeld (s : Datum) (h : le seit2021 s = true) (g e : Bool)
 example : aufschubEinsatzgeld ⟨2026, 7, 1⟩ true true = some true ∧ aufschubEinsatzgeld ⟨2026, 7, 1⟩ false true = some false ∧
     aufschubEinsatzgeld ⟨2026, 7, 1⟩ true false = some false ∧ aufschubEinsatzgeld ⟨2021, 7, 31⟩ true true = none := by decide
 
+/-- Erster Tag der Geltung des § 34. -/
+example : mitteilungInHoechstfrist ⟨2010, 1, 1⟩ ⟨2010, 1, 2⟩ = some ja := by decide +kernel
+
+/-- 100 000 Euro Basis: 1 530 Euro Beitrag. -/
+example : vorsorgebeitrag ⟨2027, 3, 2⟩ (some ⟨2026, 3, 2⟩) ⟨10000000, 0, 0, 0, 0, 0, 0, 0⟩ = some 153000 := by decide +kernel
+
 end AustrianLawLean.HGG.Pflichten

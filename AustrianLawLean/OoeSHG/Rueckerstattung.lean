@@ -176,4 +176,7 @@ theorem nachsicht_drei_gruende :
     nachsichtErlaubt .nein .nein .nein = .nein ∧ nachsichtErlaubt .ja .nein .nein = .ja ∧
       nachsichtErlaubt .nein .ja .nein = .ja ∧ nachsichtErlaubt .nein .nein .ja = .ja := by decide
 
+/-- Erster Tag der Geltung des § 28. -/
+example : anzeigeRechtzeitig ⟨2018, 1, 1⟩ ⟨2018, 1, 2⟩ = some .ja := by decide +kernel
+
 end AustrianLawLean.OoeSHG.Rueckerstattung

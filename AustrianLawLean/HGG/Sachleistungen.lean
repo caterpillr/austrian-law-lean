@@ -502,4 +502,8 @@ example : verteidigungskosten ⟨2026, 7, 1⟩ true true .freispruch 2000000 HGG
     beweismittelersatz ⟨2026, 7, 1⟩ offen 3000 = some none ∧ beweismittelersatz ⟨2026, 7, 1⟩ ja 3000 = some (some 3000) := by
   decide
 
+/-- Erster Tag der Geltung; ohne Angabe zu den dienstlichen Gründen ist offen. -/
+example : zuweisungGegenVerguetung ⟨2019, 12, 1⟩ .bediensteter ja = some ja ∧
+    zuweisungGegenVerguetung ⟨2026, 7, 1⟩ .bediensteter = some offen := by decide
+
 end AustrianLawLean.HGG.Sachleistungen

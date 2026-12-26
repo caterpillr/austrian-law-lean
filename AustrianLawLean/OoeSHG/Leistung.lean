@@ -230,4 +230,7 @@ def familienbeihilfeZaehlt (vollGedeckt : Bool) : Wertung := if vollGedeckt then
 
 example : familienbeihilfeZaehlt false = .nein ∧ familienbeihilfeZaehlt true = .offen := by decide
 
+/-- Erster Tag der Geltung des § 61. -/
+example : antragRechtzeitig ⟨2011, 10, 1⟩ ⟨2011, 10, 3⟩ = some .ja := by decide +kernel
+
 end AustrianLawLean.OoeSHG.Leistung

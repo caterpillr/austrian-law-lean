@@ -471,4 +471,14 @@ example : rueckersatz true ja nein nein nein ⟨2017, 4, 1⟩ ⟨2020, 4, 1⟩ =
     rueckersatz true ja nein nein nein ⟨2017, 4, 1⟩ ⟨2020, 5, 12⟩ = some nein := by
   decide +kernel
 
+/-- **Geltungstage an den Rändern:** Zahnersatz, Rückersatz und die Regeln über die Behandlung. -/
+example : zahnersatzRechtzeitig none true ⟨2010, 1, 1⟩ ⟨2010, 2, 1⟩ = some ja ∧
+    rueckersatz true ja nein nein nein ⟨2010, 1, 1⟩ ⟨2010, 1, 4⟩ = some ja ∧
+    freieBehandlung ⟨2010, 1, 1⟩ none = some true ∧
+    extern ⟨2013, 12, 31⟩ (some ⟨2013, 6, 1⟩) true false = none ∧ extern ⟨2014, 1, 1⟩ (some ⟨2013, 6, 1⟩) true false = some true := by
+  decide +kernel
+
+/-- Rechnerisches Ende Samstag, 4. April 2020: am 6. April bleibt offen, ob ein freier Tag verschiebt. -/
+example : rueckersatz true ja nein nein nein ⟨2017, 4, 4⟩ ⟨2020, 4, 6⟩ = some offen := by decide +kernel
+
 end AustrianLawLean.HGG.Gesundheit

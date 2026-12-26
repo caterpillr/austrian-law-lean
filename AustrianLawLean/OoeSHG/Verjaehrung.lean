@@ -103,4 +103,11 @@ example : verjaehrt 2014 ⟨2017, 12, 31⟩ none = none ∧ verjaehrt 2015 ⟨20
 example : verjaehrt 2026 ⟨2031, 1, 1⟩ (some ⟨2025, 12, 31⟩) = none ∧
     verjaehrt 2026 ⟨2031, 1, 1⟩ (some ⟨2026, 1, 1⟩) = some .offen := by decide +kernel
 
+/-- **Zugang im verlängerten Zeitraum:** Hilfe aus 2017: Ein Zugang bis zum 9. Februar 2021 macht auch spätere Tage offen, ein Zugang
+    am 10. Februar nicht. Am 9. Februar selbst ist offen, auch wenn der Zugang erst später liegt. -/
+example : verjaehrt 2017 ⟨2022, 1, 3⟩ (some ⟨2021, 2, 1⟩) = some .offen ∧
+    verjaehrt 2017 ⟨2022, 1, 3⟩ (some ⟨2021, 2, 9⟩) = some .offen ∧
+    verjaehrt 2017 ⟨2022, 1, 3⟩ (some ⟨2021, 2, 10⟩) = some .ja ∧
+    verjaehrt 2017 ⟨2021, 2, 9⟩ (some ⟨2021, 3, 1⟩) = some .offen := by decide +kernel
+
 end AustrianLawLean.OoeSHG.Verjaehrung
