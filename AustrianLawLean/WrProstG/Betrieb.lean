@@ -35,7 +35,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 * VwGH 30. 3. 2017, Ro 2015/03/0036 (`ECLI:AT:VWGH:2017:RO2015030036.J05`): § 17 Abs 2 richtet sich »inhaltlich, ungeachtet
-  seines umfassenden Wortlauts, nicht an alle Verantwortliche iSd § 2 Abs 6 Wr ProstG 2011« (`abs2Adressat`).
+  seines umfassenden Wortlauts, nicht an alle Verantwortliche iSd § 2 Abs 6 Wr ProstG 2011« (`abs2Hoechststrafe`).
 * VwGH 8. 3. 2023, Ra 2022/03/0274 (`ECLI:AT:VWGH:2023:RA2022030274.L01`), **nicht angewandt**: Der Rechtssatz zum Verhältnis
   von § 17 Abs 2 lit c zu Abs 1 lit b betrifft die frühere Fassung, in der lit c den Betrieb entgegen der Verordnung über die
   Sicherheitsvorkehrungen erfasste (heute lit d; lit c ist jetzt der Betrieb nach angezeigter Stilllegung) und § 12 Abs 1 über
