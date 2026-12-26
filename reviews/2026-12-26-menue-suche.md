@@ -17,3 +17,7 @@ Fällen richtig, mit der neuen Gliederung in 107. Das ersetzt keinen Test mit Me
 
 Bau mit Astro, `astro check` ohne Fehler, Suchtests grün, keine toten Links auf „Alltag“ und Startseite, keine doppelten
 Anker auf allen gebauten Seiten. Keine Änderung an Lean-Modulen und Rechtsergebnissen.
+
+## Gate
+
+Volles Gate am 26. Dezember 2026 auf `92167e554`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
