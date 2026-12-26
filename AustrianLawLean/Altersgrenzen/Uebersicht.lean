@@ -1859,8 +1859,8 @@ theorem wirtschaftsfuhre_ab (n : Nat) :
     (StVO.BesondereBenuetzer.darfWirtschaftsfuhreLenken .imBetrieb .bespannt n ja = ja ↔ alter .fuhrwerkHof ≤ n) ∧
     (StVO.BesondereBenuetzer.darfWirtschaftsfuhreLenken .imBetrieb (.zugmaschine 10) n ja = ja ↔ alter .zugmaschineLangsam ≤ n) := by
   constructor
-  · by_cases h : 12 ≤ n <;> simp [StVO.BesondereBenuetzer.darfWirtschaftsfuhreLenken, StVO.BesondereBenuetzer.Hoffahrt.sonderregeln, alter, und, ofBool, h]
-  · by_cases h : 16 ≤ n <;> simp [StVO.BesondereBenuetzer.darfWirtschaftsfuhreLenken, StVO.BesondereBenuetzer.Hoffahrt.sonderregeln, alter, und, ofBool, h]
+  · by_cases h : 12 ≤ n <;> simp [StVO.BesondereBenuetzer.darfWirtschaftsfuhreLenken, alter, und, ofBool, h]
+  · by_cases h : 16 ≤ n <;> simp [StVO.BesondereBenuetzer.darfWirtschaftsfuhreLenken, alter, und, ofBool, h]
 
 /-- § 17 Abs 1 KJBG: Um 22 Uhr darf außerhalb des Gastgewerbes genau unter 18 nicht gearbeitet werden (Nachtruhe). -/
 theorem nachtruhe_bis (n : Nat) :

@@ -11,6 +11,7 @@ Fassung: RIS, Straßenverkehrsordnung 1960 (Gesetzesnummer `10011336`), geltende
 * **Halten** darf man damit auch im Halte- und Parkverbot und in zweiter Spur, aber nur zum Ein- und Aussteigen samt Rollstuhl.
 * **Parken** darf man damit im Parkverbot, in der Kurzparkzone ohne Zeitgrenze und in der Fußgängerzone während der Ladezeit oder wenn sie befahren werden darf.
 * **Mitfahren genügt:** Die Rechte gelten auch für den Lenker, solange er jemanden mit Ausweis befördert.
+* **Behindertenparkplatz:** Dort darf man mit dem Ausweis halten und parken, aber nur, wenn er sichtbar angebracht ist.
 * **Beim Parken** muss der Ausweis gut sichtbar hinter der Windschutzscheibe liegen.
 
 ## Rechtsprechung
@@ -25,11 +26,14 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §29b“ und nach § 
 
 * **Halteverbot nur zum Aussteigen, Parkverbot zum Parken** (`ausweis_halten_beispiele`, `ausweis_parken_beispiele`): Wer jemanden im Halteverbot ins Haus begleitet, ist nicht mehr gedeckt.
 * **Der Ausweis allein genügt nicht** (`ausweis_sichtbar_beispiele`): Beim Parken muss er sichtbar angebracht sein.
+* **Behindertenparkplatz: Ausweis immer sichtbar** (`behindertenparkplatz_beispiele`): Dort genügt es auch beim kurzen Halten nicht, ihn auf Verlangen zu zeigen.
 * **Ein Tag fehlt im Gesetz** (`ausweis_gueltig_beispiele`): Für Ausweise, die genau am 1. Jänner 2001 ausgestellt wurden, sagt Abs 6 nichts; er regelt nur die davor und die danach.
 
 ## Auslegung
 
 * **Ohne sichtbaren Ausweis:** Abs 4 ordnet an, wie der Ausweis anzubringen ist. Das Modell behandelt das als Voraussetzung des Rechts zu parken, wie es der VwGH für die Parkgebühr tut; für § 29b Abs 3 selbst wurde kein Rechtssatz gefunden.
+* **Alte Ausweise, die der Verordnung ihrer Zeit nicht entsprechen,** verleihen nach dem Modell keine Rechte. Abs 6 sagt das nicht ausdrücklich; er lässt nur die entsprechenden weitergelten.
+* **Behindertenparkplatz:** § 29b Abs 4 setzt voraus, dass man dort mit dem Ausweis halten und parken darf; das Recht selbst folgt aus dem Zeichen mit der Zusatztafel (§ 54 Abs 5 lit h).
 * **Fußgängerzone:** „während der Zeit, in der eine Ladetätigkeit vorgenommen“ werden darf, heißt die allgemeine Ladezeit der Zone, nicht eine eigene Ladetätigkeit.
 
 ## Zeitlicher Bereich
@@ -45,7 +49,7 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §29b“ und nach § 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 29b StVO | `ausweis_halten_beispiele`, `ausweis_parken_beispiele`, `ausweis_sichtbar_beispiele`, `ausweis_gueltig_beispiele`
+-- Modultabelle: § 29b StVO | `ausweis_halten_beispiele`, `ausweis_parken_beispiele`, `ausweis_sichtbar_beispiele`, `behindertenparkplatz_beispiele`, `ausweis_gueltig_beispiele`
 
 namespace AustrianLawLean.StVO.Behindertenausweis
 
@@ -117,6 +121,8 @@ inductive Ort where
   | parkverbotOrtsgebiet
   /-- Fußgängerzone; ob gerade Ladezeit ist oder die Zone nach § 76a Abs 2a befahren werden darf. -/
   | fussgaengerzone (offeneZeit : Bool)
+  /-- Für Menschen mit Behinderungen freigehaltener Abstellplatz (§ 43 Abs 1 lit d): „Halten und Parken verboten“ mit der Rollstuhltafel. -/
+  | behindertenparkplatz
   /-- Andere Verbote, etwa vor einer Einfahrt, auf dem Schutzweg oder dem Gehsteig. -/
   | anderesVerbot
   deriving DecidableEq, Repr
@@ -129,7 +135,8 @@ inductive Vorgang where
   | laengerStehen
   deriving DecidableEq, Repr
 
-/-- § 29b Abs 2 und 3: Erlaubt der Ausweis das Stehen an diesem Ort? Im Halteverbot und in zweiter Spur nur für das Ein- und Aussteigen; im Parkverbot, in der Kurzparkzone und in der offenen Fußgängerzone auch länger.
+/-- § 29b Abs 2 und 3: Erlaubt der Ausweis das Stehen an diesem Ort? Im Halteverbot und in zweiter Spur nur für das Ein- und Aussteigen; im Parkverbot, in der Kurzparkzone, in der offenen Fußgängerzone und auf dem
+    Behindertenparkplatz (`Verkehrszeichen.stehenVerboten`, § 54 Abs 5 lit h) auch länger.
     * @key p29b/abs2/satz1
     * @key p29b/abs2/lita
     * @key p29b/abs2/litb
@@ -142,7 +149,7 @@ inductive Vorgang where
     * @key p29b/abs3/s1 -/
 def erlaubtOrt : Ort → Vorgang → Bool
   | .halteUndParkverbot, v | .nichtAmRand, v => v == .einOderAussteigen
-  | .parkverbot, _ | .kurzparkzone, _ | .parkverbotOrtsgebiet, _ => true
+  | .parkverbot, _ | .kurzparkzone, _ | .parkverbotOrtsgebiet, _ | .behindertenparkplatz, _ => true
   | .fussgaengerzone offeneZeit, _ => offeneZeit
   | .anderesVerbot, _ => false
 
@@ -154,8 +161,8 @@ structure Verwendung where
   vorgewiesenAufVerlangen : Bool
   deriving DecidableEq, Repr
 
-/-- § 29b Abs 4: Ist der Ausweis richtig verwendet? Beim Halten zum Ein- und Aussteigen im Halteverbot oder in zweiter Spur genügt das Vorweisen auf Verlangen, beim Parken (auch auf freigehaltenen Behindertenparkplätzen nach § 43 Abs 1
-    lit d) muss er sichtbar angebracht sein.
+/-- § 29b Abs 4: Ist der Ausweis richtig verwendet? Beim Halten zum Ein- und Aussteigen im Halteverbot oder in zweiter Spur genügt das Vorweisen auf Verlangen, beim Parken muss er sichtbar angebracht sein,
+    auf freigehaltenen Behindertenparkplätzen (§ 43 Abs 1 lit d) beim Halten und beim Parken.
     * @key p29b/abs4/satz1
     * @key p29b/abs4/satz2 -/
 def richtigVerwendet (o : Ort) (v : Verwendung) : Bool :=
@@ -189,6 +196,13 @@ theorem ausweis_sichtbar_beispiele :
     erlaubt ⟨2026, 12, 26⟩ .geltend .inhaberLenkt .kurzparkzone .laengerStehen ⟨false, true⟩ = nein ∧ erlaubt ⟨2026, 12, 26⟩ .geltend .inhaberLenkt .kurzparkzone .laengerStehen ⟨true, false⟩ = ja ∧
     erlaubt ⟨2026, 12, 26⟩ .geltend .inhaberLenkt .halteUndParkverbot .einOderAussteigen ⟨false, true⟩ = ja ∧ erlaubt ⟨2026, 12, 26⟩ .geltend .inhaberLenkt .halteUndParkverbot .einOderAussteigen ⟨true, false⟩ = nein ∧
     erlaubt ⟨2026, 12, 26⟩ .geltend .inhaberLenkt .nichtAmRand .einOderAussteigen ⟨true, false⟩ = nein := by
+  decide
+
+/-- Befund: Auf dem Behindertenparkplatz muss der Ausweis sichtbar sein, auch wenn man nur kurz hält. Ohne den Inhaber hilft er auch dort nicht. -/
+theorem behindertenparkplatz_beispiele :
+    erlaubt ⟨2026, 12, 26⟩ .geltend .inhaberLenkt .behindertenparkplatz .laengerStehen richtig = ja ∧ erlaubt ⟨2026, 12, 26⟩ .geltend .inhaberFaehrtMit .behindertenparkplatz .einOderAussteigen ⟨true, false⟩ = ja ∧
+    erlaubt ⟨2026, 12, 26⟩ .geltend .inhaberLenkt .behindertenparkplatz .laengerStehen ⟨false, true⟩ = nein ∧ erlaubt ⟨2026, 12, 26⟩ .geltend .inhaberLenkt .behindertenparkplatz .einOderAussteigen ⟨false, true⟩ = nein ∧
+    erlaubt ⟨2026, 12, 26⟩ .geltend .ohneInhaber .behindertenparkplatz .laengerStehen richtig = nein := by
   decide
 
 end AustrianLawLean.StVO.Behindertenausweis

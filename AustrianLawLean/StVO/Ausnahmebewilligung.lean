@@ -9,7 +9,8 @@ Fassung: RIS, Straßenverkehrsordnung 1960 (Gesetzesnummer `10011336`), geltende
 
 * **Einzelne Ausnahme:** Die Behörde kann jemandem erlauben, eine Verkehrsregel nicht einzuhalten, wenn er ein erhebliches persönliches oder wirtschaftliches Interesse daran hat oder seine Aufgaben sonst kaum erfüllen kann und weder der Verkehr noch die Umwelt wesentlich leidet.
 * **Lkw in der Nacht:** Ausnahmen vom Nachtfahrverbot gibt es nur für wenige Güter oder bei erheblichem öffentlichem Interesse.
-* **Parkpickerl:** Wer in der Zone wohnt und dort seinen Lebensmittelpunkt hat, kann eine Bewilligung für höchstens zwei Jahre bekommen. Das Auto muss ihm gehören, für mindestens vier Monate gemietet oder geleast oder vom Arbeitgeber überlassen sein.
+* **Parkpickerl:** Wer in der Zone wohnt und dort seinen Lebensmittelpunkt hat, kann eine Bewilligung für höchstens zwei Jahre bekommen. Das Auto muss auf ihn zugelassen sein, oder er nützt es dauernd allein und hat es für mindestens vier Monate gemietet oder geleast oder vom
+  Arbeitgeber zur Privatnutzung überlassen bekommen. Es darf höchstens 3 500 kg Gesamtgewicht haben.
 * **Betriebe und Beschäftigte** können sie bekommen, wenn die Verordnung ihre Gruppe nennt und sie ohne Bewilligung kaum arbeiten könnten oder die Nahversorgung es braucht.
 * **Schwertransporte** brauchen ein besonderes Interesse der österreichischen Volkswirtschaft.
 
@@ -18,14 +19,17 @@ Fassung: RIS, Straßenverkehrsordnung 1960 (Gesetzesnummer `10011336`), geltende
 Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §45“ und nach § 45 Abs 2 und 4; gelesen wurden je Gericht die meistzitierten und die neuesten Rechtssätze.
 
 * **VwGH Ra 2024/02/0221** (`ECLI:AT:VWGH:2026:RA2024020221.L01`): Zu Abs 2 ist ein strenger Maßstab anzulegen; nötig sind »gravierenden, den Antragsteller außergewöhnlich hart treffenden Gründen«. Wer ein wirtschaftliches Interesse behauptet, muss sein Einkommen darlegen (`ECLI:AT:VWGH:2026:RA2024020221.L03`); auch ein Taxi ist als Ausweg zu prüfen (`ECLI:AT:VWGH:2026:RA2024020221.L04`).
-* **VwGH Ra 2022/16/0079** (`ECLI:AT:VWGH:2024:RA2022160079.L01`): Für das Parkpickerl genügt nicht das allgemeine Interesse aller Anwohner. Die Betreuung dreier minderjähriger Kinder, für die das Auto nahe sein muss, genügt.
-* **VwGH Ra 2024/16/0080** (`ECLI:AT:VWGH:2025:RA2024160080.L01`): Wer eine private Abstellmöglichkeit hat, hat kein persönliches Interesse; auch dann nicht, wenn er einen Garagenplatz im Haus mieten könnte und das zumutbar ist.
+* **VwGH Ra 2022/16/0079** (`ECLI:AT:VWGH:2024:RA2022160079.L01`): Für das Parkpickerl genügt nicht das allgemeine Interesse aller Anwohner; es braucht Umstände in der Person des Antragstellers.
+* **VwGH 99/03/0228** (Dokumentnummer `JWR_1999030228_20000223X01`), auf den sich Ra 2022/16/0079 stützt: »In der Betreuung drei minderjähriger Kinder und der dabei erforderlichen nahen Verfügbarkeit ihres Fahrzeuges« liegt ein solches Interesse.
+* **VwGH Ra 2024/16/0080** (`ECLI:AT:VWGH:2025:RA2024160080.L01`): Wer über eine private Abstellmöglichkeit verfügt, hat nach den Gesetzesmaterialien kein persönliches Interesse.
+* **VwGH 2010/02/0170** (Dokumentnummer `JWR_2010020170_20101217X02`): Über eine solche verfügt auch, wer »die tatsächliche Möglichkeit hat, in der Tiefgarage seiner Wohnhausanlage einen Abstellplatz zu mieten«. Ob das zumutbar ist, richtet sich danach, wie
+  Einkommen und Vermögen zu den Mehrkosten gegenüber der Bewilligung stehen.
 * **VwGH Ro 2025/02/0003** (`ECLI:AT:VWGH:2026:RO2025020003.J03`): Ausnahmen von der Parkdauer in Kurzparkzonen vollzieht die Gemeinde im eigenen Wirkungsbereich.
 * **OGH 2 Ob 56/72** (Dokumentnummer `JJR_19730314_OGH0002_0020OB00056_7200000_005`): Ausnahmebewilligungen können auch für einen längeren, aber bestimmten Zeitraum erteilt werden.
 
 ## Befunde
 
-* **Kein Pickerl für kurz gemietete Autos** (`pickerl_beispiele`): Miete oder Leasing zählt erst ab vier Monaten. Das Dienstauto zählt nur, wenn der Arbeitgeber es zur Privatnutzung überlässt.
+* **Kein Pickerl für kurz gemietete Autos** (`pickerl_beispiele`): Miete oder Leasing zählt erst ab vier Monaten. Das Auto des Arbeitgebers zählt nur, wenn man es dauernd allein nützt und privat nützen darf.
 * **Wer im Haus einen Garagenplatz mieten könnte, bekommt unter Umständen kein Pickerl** (`pickerl_garage_beispiele`).
 * **Beschäftigte haben es leichter und schwerer** (`betriebe_beispiele`): Sie müssen dort nicht wohnen, brauchen aber eine Verordnung, die ihre Gruppe nennt.
 * **Ausnahme vom Nachtfahrverbot höchstens sechs Monate** (`bewilligungsdauer_beispiele`), andere Dauerbewilligungen höchstens zwei Jahre.
@@ -34,7 +38,9 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §45“ und nach § 4
 
 * **„und weder … noch …“ in Abs 2:** Das Modell verlangt für beide Fälle des Satzes, dass Verkehr und Umwelt nicht wesentlich leiden. Dem Satzbau nach könnte sich der letzte Teil auch nur auf den zweiten Fall beziehen; ein Rechtssatz dazu ist unter den gelesenen nicht.
 * **„kann“:** Die Funktionen sagen, ob die Voraussetzungen erfüllt sind. Ob die Behörde dann bewilligen muss, sagt § 45 nicht ausdrücklich.
-* **Pkw des Arbeitgebers in Abs 4a:** Dort genügt die berufliche Benützung; Privatnutzung ist nicht verlangt.
+* **Auto des Arbeitgebers in Abs 4a:** Dort genügt die berufliche Benützung; Privatnutzung ist nicht verlangt. Abs 4a nennt aber nur das „arbeitgebereigene“ Auto, Abs 4 auch das vom Arbeitgeber geleaste. Ob ein geleastes hier zählt, ist `offen`; ebenso, ob der
+  Antragsteller es dauernd allein nützen muss, weil der Satz beides zulässt.
+* **Höchstdauer:** Gerechnet wird mit dem letzten Tag der Gültigkeit. Zwei Jahre ab 1. Dezember 2026 enden am 30. November 2028.
 
 ## Zeitlicher Bereich
 
@@ -126,16 +132,16 @@ def Bewilligungsart.hoechstMonate : Bewilligungsart → Nat
   | .dauerAbs2 | .parken => 24
   | .dauerAbs2a => 6
 
-/-- § 45 Abs 2b, 4, 4a: Ist die Dauer zulässig? `keineAenderung`: Es ist keine erhebliche Änderung der Verkehrsverhältnisse zu erwarten; das verlangt nur Abs 2b. Geprüft wird, ob das Ende spätestens an dem Tag liegt, der dem
-    Beginn nach der Zahl entspricht. -/
-def dauerZulaessig (a : Bewilligungsart) (beginn ende : Datum) (keineAenderung : Wertung) : Wertung :=
-  und (ofBool (ende.le (Datum.plusMonate beginn a.hoechstMonate))) (match a with | .parken => ja | _ => keineAenderung)
+/-- § 45 Abs 2b, 4, 4a: Ist die Dauer zulässig? `keineAenderung`: Es ist keine erhebliche Änderung der Verkehrsverhältnisse zu erwarten; das verlangt nur Abs 2b. `beginn` ist der erste, `letzterTag` der letzte Tag
+    der Gültigkeit; dieser muss vor dem Tag liegen, der dem Beginn nach der Zahl entspricht. -/
+def dauerZulaessig (a : Bewilligungsart) (beginn letzterTag : Datum) (keineAenderung : Wertung) : Wertung :=
+  und (ofBool (letzterTag.lt (Datum.plusMonate beginn a.hoechstMonate))) (match a with | .parken => ja | _ => keineAenderung)
 
-/-- Befund: Eine Dauerbewilligung für Nachtfahrten gilt höchstens sechs Monate, das Parkpickerl höchstens zwei Jahre. -/
+/-- Befund (Grenzen beidseitig): Eine Dauerbewilligung für Nachtfahrten gilt höchstens sechs Monate, das Parkpickerl höchstens zwei Jahre. -/
 theorem bewilligungsdauer_beispiele :
-    dauerZulaessig .parken ⟨2026, 12, 1⟩ ⟨2028, 12, 1⟩ nein = ja ∧ dauerZulaessig .parken ⟨2026, 12, 1⟩ ⟨2028, 12, 2⟩ nein = nein ∧
-    dauerZulaessig .dauerAbs2 ⟨2026, 12, 1⟩ ⟨2028, 12, 1⟩ ja = ja ∧ dauerZulaessig .dauerAbs2 ⟨2026, 12, 1⟩ ⟨2028, 12, 1⟩ nein = nein ∧
-    dauerZulaessig .dauerAbs2a ⟨2026, 12, 1⟩ ⟨2027, 6, 1⟩ ja = ja ∧ dauerZulaessig .dauerAbs2a ⟨2026, 12, 1⟩ ⟨2027, 6, 2⟩ ja = nein ∧ dauerZulaessig .dauerAbs2a ⟨2026, 12, 1⟩ ⟨2027, 6, 1⟩ offen = offen := by
+    dauerZulaessig .parken ⟨2026, 12, 1⟩ ⟨2028, 11, 30⟩ nein = ja ∧ dauerZulaessig .parken ⟨2026, 12, 1⟩ ⟨2028, 12, 1⟩ nein = nein ∧
+    dauerZulaessig .dauerAbs2 ⟨2026, 12, 1⟩ ⟨2028, 11, 30⟩ ja = ja ∧ dauerZulaessig .dauerAbs2 ⟨2026, 12, 1⟩ ⟨2028, 11, 30⟩ nein = nein ∧
+    dauerZulaessig .dauerAbs2a ⟨2026, 12, 1⟩ ⟨2027, 5, 31⟩ ja = ja ∧ dauerZulaessig .dauerAbs2a ⟨2026, 12, 1⟩ ⟨2027, 6, 1⟩ ja = nein ∧ dauerZulaessig .dauerAbs2a ⟨2026, 12, 1⟩ ⟨2027, 5, 31⟩ offen = offen := by
   decide
 
 /-- Welche Landesregierung zuständig ist. -/
@@ -179,75 +185,83 @@ inductive Fahrzeugbezug where
   | zulassungsbesitzer
   /-- Dauernd ausschließlicher Nutzer mit Leasing, Miete oder einem anderen Dauerschuldverhältnis; vereinbarte Dauer in Monaten. -/
   | dauernutzer (monate : Nat)
-  /-- Vom Arbeitgeber überlassen (eigenes oder geleastes Fahrzeug des Arbeitgebers); ob zur Privatnutzung und ob es beruflich benützt wird. -/
-  | vomArbeitgeber (privatnutzung beruflichBenuetzt : Bool)
+  /-- Fahrzeug des Arbeitgebers: ob er es selbst nur geleast hat, ob der Antragsteller es dauernd allein nützt, ob es ihm zur Privatnutzung überlassen ist und ob er es beruflich benützt. -/
+  | vomArbeitgeber (geleast dauerndAusschliesslich privatnutzung beruflichBenuetzt : Bool)
   /-- Kein solcher Bezug, etwa Carsharing oder das geborgte Auto eines Freundes. -/
   | keiner
   deriving DecidableEq, Repr
 
-/-- § 45 Abs 4 Z 1 und 2: Genügt der Bezug zum Fahrzeug für die Bewohnerbewilligung?
+/-- § 45 Abs 4 Z 1 und 2: Genügt der Bezug zum Fahrzeug für die Bewohnerbewilligung? Das Auto des Arbeitgebers, ob eigen oder geleast, nur dem dauernd ausschließlichen Nutzer, dem es zur Privatnutzung überlassen ist.
     * @key p45/abs4/z1
     * @key p45/abs4/z2 -/
-def bezugAbs4 : Fahrzeugbezug → Bool
-  | .zulassungsbesitzer => true
-  | .dauernutzer m => decide (4 ≤ m)
-  | .vomArbeitgeber privat _ => privat
-  | .keiner => false
+def bezugAbs4 : Fahrzeugbezug → Wertung
+  | .zulassungsbesitzer => ja
+  | .dauernutzer m => ofBool (decide (4 ≤ m))
+  | .vomArbeitgeber _ ausschliesslich privat _ => ofBool (ausschliesslich && privat)
+  | .keiner => nein
 
-/-- § 45 Abs 4a Z 1: Genügt der Bezug zum Fahrzeug für die Bewilligung der Betriebe und Beschäftigten?
+/-- § 45 Abs 4a Z 1: Genügt der Bezug zum Fahrzeug für die Bewilligung der Betriebe und Beschäftigten? Beim Auto des Arbeitgebers muss es beruflich benützt werden. Genannt ist nur das arbeitgebereigene; ein geleastes und eines, das der Antragsteller
+    nicht dauernd allein nützt, bleiben `offen`.
     * @key p45/abs4a/z1 -/
-def bezugAbs4a : Fahrzeugbezug → Bool
-  | .zulassungsbesitzer => true
-  | .dauernutzer m => decide (4 ≤ m)
-  | .vomArbeitgeber _ beruflich => beruflich
-  | .keiner => false
+def bezugAbs4a : Fahrzeugbezug → Wertung
+  | .zulassungsbesitzer => ja
+  | .dauernutzer m => ofBool (decide (4 ≤ m))
+  | .vomArbeitgeber geleast ausschliesslich _ beruflich => if !beruflich then nein else if ausschliesslich && !geleast then ja else offen
+  | .keiner => nein
 
 /-- Ob der Antragsteller privat parken kann. -/
 inductive Privatplatz where
   | keiner
   /-- Er hat einen eigenen oder gemieteten Platz. -/
   | vorhanden
-  /-- Er könnte einen Platz in seiner Wohnhausanlage mieten; ob das nach Einkommen und Kosten zumutbar ist. -/
+  /-- Er könnte einen Platz in seiner Wohnhausanlage mieten; ob das zumutbar ist, wenn man Einkommen und Vermögen mit den Mehrkosten gegenüber der Bewilligung vergleicht. -/
   | anmietbar (zumutbar : Wertung)
   deriving DecidableEq, Repr
 
 /-- § 45 Abs 4: Hat der Antragsteller ein persönliches Interesse daran, nahe der Wohnung zu parken? Es muss über das allgemeine Interesse aller Anwohner hinausgehen (VwGH Ra 2022/16/0079) und fehlt, wenn er über eine private
-    Abstellmöglichkeit verfügt oder eine solche zumutbar mieten kann (VwGH Ra 2024/16/0080). -/
+    Abstellmöglichkeit verfügt (VwGH Ra 2024/16/0080) oder einen Platz in der Tiefgarage seiner Wohnhausanlage zumutbar mieten kann (VwGH 2010/02/0170). -/
 def persoenlichesInteresse (besondereUmstaende : Wertung) (p : Privatplatz) : Wertung :=
   und besondereUmstaende (match p with | .keiner => ja | .vorhanden => nein | .anmietbar z => nicht z)
 
-/-- § 45 Abs 4: Sind die Voraussetzungen für die Bewilligung als Bewohner erfüllt? `inGebiet`: Er wohnt in dem Gebiet, das die Verordnung nach § 43 Abs 2a Z 1 umschreibt.
+/-- § 45 Abs 4: Sind die Voraussetzungen für die Bewilligung als Bewohner erfüllt? `inGebiet`: Er wohnt in dem Gebiet, das die Verordnung nach § 43 Abs 2a Z 1 umschreibt; diese Verordnung
+    erfasst nur Kraftfahrzeuge bis 3 500 kg höchstes zulässiges Gesamtgewicht (`gewichtKg`).
     * @key p45/abs4/satz1 -/
-def bewohnerBewilligung (inGebiet : Bool) (lebensmittelpunkt interesse : Wertung) (f : Fahrzeugbezug) : Wertung :=
-  und (ofBool (inGebiet && bezugAbs4 f)) (und lebensmittelpunkt interesse)
+def bewohnerBewilligung (inGebiet : Bool) (gewichtKg : Nat) (lebensmittelpunkt interesse : Wertung) (f : Fahrzeugbezug) : Wertung :=
+  und (und (ofBool (inGebiet && decide (gewichtKg ≤ 3500))) (bezugAbs4 f)) (und lebensmittelpunkt interesse)
 
-/-- Befund: Wer nur einen Nebenwohnsitz in der Zone hat oder ein Auto für drei Monate mietet, bekommt keine Bewilligung. Das Dienstauto genügt nur, wenn es auch privat genützt werden darf. -/
+/-- Befund: Wer nur einen Nebenwohnsitz in der Zone hat oder ein Auto für drei Monate mietet, bekommt keine Bewilligung. Das Dienstauto, auch ein geleastes, genügt nur, wenn man es dauernd allein nützt und
+    auch privat nützen darf. Über 3 500 kg gibt es keine Bewilligung. -/
 theorem pickerl_beispiele :
-    bewohnerBewilligung true ja ja .zulassungsbesitzer = ja ∧ bewohnerBewilligung true nein ja .zulassungsbesitzer = nein ∧ bewohnerBewilligung false ja ja .zulassungsbesitzer = nein ∧
-    bewohnerBewilligung true ja nein .zulassungsbesitzer = nein ∧ bewohnerBewilligung true ja ja (.dauernutzer 4) = ja ∧ bewohnerBewilligung true ja ja (.dauernutzer 3) = nein ∧
-    bewohnerBewilligung true ja ja (.vomArbeitgeber true false) = ja ∧ bewohnerBewilligung true ja ja (.vomArbeitgeber false true) = nein ∧ bewohnerBewilligung true ja ja .keiner = nein ∧
-    bewohnerBewilligung true offen ja .zulassungsbesitzer = offen := by
+    bewohnerBewilligung true 1500 ja ja .zulassungsbesitzer = ja ∧ bewohnerBewilligung true 1500 nein ja .zulassungsbesitzer = nein ∧ bewohnerBewilligung false 1500 ja ja .zulassungsbesitzer = nein ∧
+    bewohnerBewilligung true 3500 ja ja .zulassungsbesitzer = ja ∧ bewohnerBewilligung true 3501 ja ja .zulassungsbesitzer = nein ∧
+    bewohnerBewilligung true 1500 ja nein .zulassungsbesitzer = nein ∧ bewohnerBewilligung true 1500 ja ja (.dauernutzer 4) = ja ∧ bewohnerBewilligung true 1500 ja ja (.dauernutzer 3) = nein ∧
+    bewohnerBewilligung true 1500 ja ja (.vomArbeitgeber false true true false) = ja ∧ bewohnerBewilligung true 1500 ja ja (.vomArbeitgeber true true true false) = ja ∧
+    bewohnerBewilligung true 1500 ja ja (.vomArbeitgeber false true false true) = nein ∧ bewohnerBewilligung true 1500 ja ja (.vomArbeitgeber false false true true) = nein ∧
+    bewohnerBewilligung true 1500 ja ja .keiner = nein ∧ bewohnerBewilligung true 1500 offen ja .zulassungsbesitzer = offen := by
   decide
 
 /-- Befund: Wer einen Garagenplatz hat, hat kein persönliches Interesse am Pickerl; wer einen mieten könnte, nur dann, wenn ihm die Miete nicht zumutbar ist. -/
 theorem pickerl_garage_beispiele :
     persoenlichesInteresse ja .keiner = ja ∧ persoenlichesInteresse ja .vorhanden = nein ∧ persoenlichesInteresse ja (.anmietbar ja) = nein ∧ persoenlichesInteresse ja (.anmietbar nein) = ja ∧
     persoenlichesInteresse ja (.anmietbar offen) = offen ∧ persoenlichesInteresse nein .keiner = nein ∧
-    bewohnerBewilligung true ja (persoenlichesInteresse ja (.anmietbar ja)) .zulassungsbesitzer = nein := by
+    bewohnerBewilligung true 1500 ja (persoenlichesInteresse ja (.anmietbar ja)) .zulassungsbesitzer = nein := by
   decide
 
 /-- § 45 Abs 4a: Sind die Voraussetzungen für Betriebe und Beschäftigte erfüllt? Die Verordnung nach § 43 Abs 2a Z 2 muss den Personenkreis nennen; ohne Bewilligung wäre die Tätigkeit erheblich erschwert oder unmöglich, oder die
-    Bewilligung liegt im Interesse der Nahversorgung.
+    Bewilligung liegt im Interesse der Nahversorgung. Auch hier nur bis 3 500 kg (§ 43 Abs 2a Z 2).
     * @key p45/abs4a/satz1
     * @key p45/abs4a/z2 -/
-def betriebsBewilligung (personenkreisVerordnet : Bool) (f : Fahrzeugbezug) (taetigkeitErschwert nahversorgung : Wertung) : Wertung :=
-  und (ofBool (personenkreisVerordnet && bezugAbs4a f)) (oder taetigkeitErschwert nahversorgung)
+def betriebsBewilligung (personenkreisVerordnet : Bool) (gewichtKg : Nat) (f : Fahrzeugbezug) (taetigkeitErschwert nahversorgung : Wertung) : Wertung :=
+  und (und (ofBool (personenkreisVerordnet && decide (gewichtKg ≤ 3500))) (bezugAbs4a f)) (oder taetigkeitErschwert nahversorgung)
 
-/-- Befund: Beschäftigte brauchen keinen Wohnsitz in der Zone, aber eine Verordnung, die ihre Gruppe nennt. Das Fahrzeug des Arbeitgebers genügt hier bei beruflicher Benützung. -/
+/-- Befund: Beschäftigte brauchen keinen Wohnsitz in der Zone, aber eine Verordnung, die ihre Gruppe nennt. Das eigene Fahrzeug des Arbeitgebers genügt hier bei beruflicher Benützung; für ein
+    geleastes ist es offen. -/
 theorem betriebe_beispiele :
-    betriebsBewilligung true .zulassungsbesitzer ja nein = ja ∧ betriebsBewilligung true .zulassungsbesitzer nein ja = ja ∧ betriebsBewilligung true .zulassungsbesitzer nein nein = nein ∧
-    betriebsBewilligung false .zulassungsbesitzer ja ja = nein ∧ betriebsBewilligung true (.vomArbeitgeber false true) ja nein = ja ∧ betriebsBewilligung true (.vomArbeitgeber true false) ja nein = nein ∧
-    betriebsBewilligung true (.dauernutzer 3) ja nein = nein ∧ betriebsBewilligung true (.dauernutzer 4) ja nein = ja ∧ betriebsBewilligung true .keiner ja ja = nein := by
+    betriebsBewilligung true 3500 .zulassungsbesitzer ja nein = ja ∧ betriebsBewilligung true 3500 .zulassungsbesitzer nein ja = ja ∧ betriebsBewilligung true 3500 .zulassungsbesitzer nein nein = nein ∧
+    betriebsBewilligung true 3501 .zulassungsbesitzer ja ja = nein ∧ betriebsBewilligung false 1500 .zulassungsbesitzer ja ja = nein ∧
+    betriebsBewilligung true 1500 (.vomArbeitgeber false true false true) ja nein = ja ∧ betriebsBewilligung true 1500 (.vomArbeitgeber true true false true) ja nein = offen ∧
+    betriebsBewilligung true 1500 (.vomArbeitgeber false false false true) ja nein = offen ∧ betriebsBewilligung true 1500 (.vomArbeitgeber false true true false) ja nein = nein ∧
+    betriebsBewilligung true 1500 (.dauernutzer 3) ja nein = nein ∧ betriebsBewilligung true 1500 (.dauernutzer 4) ja nein = ja ∧ betriebsBewilligung true 1500 .keiner ja ja = nein := by
   decide
 
 end AustrianLawLean.StVO.Ausnahmebewilligung

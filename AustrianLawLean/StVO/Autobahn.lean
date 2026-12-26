@@ -8,7 +8,7 @@ Fassung: RIS, Straßenverkehrsordnung 1960 (Gesetzesnummer `10011336`), geltende
 
 * **Auf die Autobahn** dürfen nur Kraftfahrzeuge, die mindestens 60 km/h fahren können und schneller als 60 fahren dürfen. Fahrräder, Mopeds und Fußgänger dürfen nicht hinauf.
 * **Verboten** sind Fahren gegen die Richtung, Umkehren, Rückwärtsfahren, Halten und Parken außerhalb gekennzeichneter Stellen und das Befahren des Pannenstreifens.
-* **Bei einer Panne** gehört das Fahrzeug möglichst auf den Pannenstreifen und so bald wie möglich über die nächste Abfahrt weg.
+* **Bei einer Panne** gehört das Fahrzeug möglichst auf den Pannenstreifen. Kann es nicht ehestens weiterfahren, muss es unverzüglich über die nächste Abfahrt weg.
 * **Rettungsgasse:** Sobald der Verkehr stockt, ist sie zu bilden, immer zwischen dem äußerst linken und dem Fahrstreifen daneben. Benützen dürfen sie nur Einsatzfahrzeuge, Straßendienst, Pannendienst und Leichenwagen.
 * **Lastkraftfahrzeuge über 7,5 Tonnen** dürfen bei drei oder mehr Fahrstreifen nicht ganz links fahren.
 * **Autostraßen** sind Vorrangstraßen; dort gelten mehrere dieser Regeln ebenso.
@@ -27,13 +27,15 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §46“, „StVO §47
 
 * **Nicht auf der Autobahn, obwohl sie 60 schaffen** (`autobahn_zufahrt_beispiele`): Fahrzeuge, die rechtlich nicht schneller als 60 fahren dürfen, sind ausgeschlossen.
 * **Anhalten ja, Halten nein** (`autobahn_verbote_beispiele`): Wer im Stau steht oder wegen einer Panne stehen bleiben muss, verstößt nicht gegen das Halteverbot.
+* **Pannenstreifen bei einer Panne** (`autobahn_verbote_beispiele`): Das Verbot, ihn zu befahren, nennt die Panne nicht als Ausnahme. § 46 Abs 3 verlangt aber, das Fahrzeug möglichst dort abzustellen; das Hinfahren ist deshalb erlaubt.
 * **Rettungsgasse auch ohne Einsatzfahrzeug** (`rettungsgasse_beispiele`): Sie ist zu bilden, sobald der Verkehr stockt; ob Blaulicht zu sehen ist, spielt keine Rolle.
 * **Für Autostraßen fehlt das Verbot des linken Fahrstreifens** (`autostrasse_beispiele`): § 47 verweist nicht auf § 46 Abs 2, 4a und 5. Das Lastwagenverbot ganz links gilt nach § 46 dort nicht.
 * **Pannendienst darf die Rettungsgasse benützen**, die Rettung ohne Blaulicht nach dem Wortlaut nicht: Sie ist dann kein Einsatzfahrzeug.
 
 ## Auslegung
 
-* **Betreten der Autobahn:** Neben den Fällen des Gesetzes lässt das Modell Hilfeleistung und das Schieben eines liegen gebliebenen Fahrzeugs zu (OGH). Beim Schieben gilt das nur „an sich“; das Ergebnis ist deshalb `offen`. Schreibt § 89 Abs 2 eine Warneinrichtung vor, darf man sie auch aufstellen; ist sie nicht vorgeschrieben, bleibt das Ergebnis `offen`.
+* **Betreten der Autobahn:** Neben den Fällen des Gesetzes lässt das Modell Hilfeleistung und das Schieben eines liegen gebliebenen Fahrzeugs zu (OGH). Beim Schieben gilt das nur „an sich“; das Ergebnis ist deshalb `offen`. Schreibt § 89 Abs 2 eine Warneinrichtung vor, darf man sie auch aufstellen; ist sie nicht vorgeschrieben, bleibt das Ergebnis `offen`. Ebenso `offen` ist, ob man nach einer Panne aussteigen darf, um zu
+  telefonieren oder sich hinter die Leitschiene zu stellen: § 46 Abs 1 nennt das nicht, § 102 Abs 10 KFG setzt aber voraus, dass sich der Lenker nach einer Panne auch außerhalb des Fahrzeugs aufhält.
 * **Verweis „sinngemäß“ in § 47:** Das Modell wendet auf Autostraßen genau die genannten Absätze an.
 
 ## Zeitlicher Bereich
@@ -43,6 +45,8 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §46“, „StVO §47
 ## Nicht modelliert
 
 * @nicht-modelliert p44d/abs4: Aufzeichnung der Anzeigezeiten durch den Straßenerhalter; ohne Folge für Verkehrsteilnehmer.
+* Warnkleidung und Warneinrichtung im Auto (§ 102 Abs 10 KFG): Kraftfahrrecht, hier nicht gerechnet. Der Lenker muss Warnkleidung tragen, wenn er die Warneinrichtung nach § 89 Abs 2 aufstellt oder sich nach einer Panne
+  auf Autobahn oder Autostraße außerhalb des Fahrzeugs aufhält.
 * Tempolimit auf Autobahnen: `StVO.Geschwindigkeit`. Vormerkung für Verstöße bei der Rettungsgasse: `FSG.Vormerksystem`. Mautpflicht: nicht hier.
 
 Keine Rechtsauskunft. Siehe README.
@@ -90,7 +94,9 @@ inductive Betretungsgrund where
   | fahrzeugSchieben
   /-- Hinter dem eigenen liegen gebliebenen Fahrzeug eine Warneinrichtung aufstellen; `vorgeschrieben`: § 89 Abs 2 verlangt es (mehrspuriges Fahrzeug an unübersichtlicher Stelle, bei schlechter Sicht wegen der Witterung, in der Dämmerung oder bei Dunkelheit). -/
   | panneAbsichern (vorgeschrieben : Bool)
-  /-- Alles andere, etwa Beweise sichern oder spazieren. -/
+  /-- Nach einer Panne des eigenen Fahrzeugs aussteigen, um Hilfe zu rufen oder sich in Sicherheit zu bringen. -/
+  | nachPanneAussteigen
+  /-- Alles andere, etwa Beweise für ein Strafverfahren sichern (VwGH 84/03/0367) oder spazieren. -/
   | sonst
   deriving DecidableEq, Repr
 
@@ -101,14 +107,14 @@ inductive Betretungsgrund where
     * @key p46/abs1/z2 -/
 def betretenErlaubt : Betretungsgrund → Wertung
   | .grenzeOderMautstelle | .kontrollplatz | .verkehrszaehlung | .hilfeleistung | .panneAbsichern true => ja
-  | .fahrzeugSchieben | .panneAbsichern false => offen
+  | .fahrzeugSchieben | .panneAbsichern false | .nachPanneAussteigen => offen
   | .sonst => nein
 
 /-- Befund: Mopeds und Fahrräder dürfen nicht auf die Autobahn, ebenso wenig Kraftfahrzeuge, die nicht schneller als 60 fahren dürfen. Helfen darf man zu Fuß, Beweise sichern nicht. -/
 theorem autobahn_zufahrt_beispiele :
     benuetzenErlaubt (.kraftfahrzeug 130 true) = true ∧ benuetzenErlaubt (.kraftfahrzeug 60 true) = true ∧ benuetzenErlaubt (.kraftfahrzeug 59 true) = false ∧
     benuetzenErlaubt (.kraftfahrzeug 80 false) = false ∧ benuetzenErlaubt .strassendienst = true ∧ benuetzenErlaubt .andererVerkehr = false ∧
-    betretenErlaubt .hilfeleistung = ja ∧ betretenErlaubt (.panneAbsichern true) = ja ∧ betretenErlaubt (.panneAbsichern false) = offen ∧ betretenErlaubt .fahrzeugSchieben = offen ∧ betretenErlaubt .sonst = nein ∧ betretenErlaubt .verkehrszaehlung = ja ∧
+    betretenErlaubt .hilfeleistung = ja ∧ betretenErlaubt (.panneAbsichern true) = ja ∧ betretenErlaubt (.panneAbsichern false) = offen ∧ betretenErlaubt .fahrzeugSchieben = offen ∧ betretenErlaubt .nachPanneAussteigen = offen ∧ betretenErlaubt .sonst = nein ∧ betretenErlaubt .verkehrszaehlung = ja ∧
     betretenErlaubt .kontrollplatz = ja ∧ betretenErlaubt .grenzeOderMautstelle = ja := by
   decide
 
@@ -139,7 +145,7 @@ def nachPanne (kannEhestensWeiterfahren : Wertung) : Option Pannenpflicht :=
   | nein => some .naechsteAbfahrt
   | offen => none
 
-/-- Befund: Ein Fahrzeug, das nicht mehr selbst fährt, muss bei der nächsten Abfahrt von der Autobahn. -/
+/-- Befund: Ein Fahrzeug, das seine Fahrt nicht ehestens fortsetzen kann, muss unverzüglich über die nächste Abfahrt von der Autobahn. -/
 theorem panne_und_auffahrt_beispiele :
     nachPanne nein = some .naechsteAbfahrt ∧ nachPanne ja = some .weiterfahrtErmoeglichen ∧ nachPanne offen = none ∧
     aufOderAbfahrtRichtig true false true true = true ∧ aufOderAbfahrtRichtig true false true false = false ∧ aufOderAbfahrtRichtig true false false false = true ∧
@@ -168,6 +174,8 @@ inductive Handlung where
   | betriebsumkehr
   /-- Pannenstreifen befahren (lit d); `erlaubterAnlass`: Freigabe nach § 44d, Beschleunigen zum Wiedereinordnen oder Bilden der Rettungsgasse. -/
   | pannenstreifenBefahren (erlaubterAnlass : Bool)
+  /-- Wegen eines Gebrechens auf den Pannenstreifen fahren, um das Fahrzeug dort abzustellen (Abs 3). -/
+  | mitPanneAufPannenstreifen
   /-- Halten oder parken (lit e); `gekennzeichnet`: an einer durch Hinweiszeichen gekennzeichneten Stelle. -/
   | haltenOderParken (gekennzeichnet : Bool)
   /-- Anhalten, weil es die Verkehrslage oder ein wichtiger Umstand erzwingt; kein Fall der lit e. -/
@@ -176,7 +184,8 @@ inductive Handlung where
   | rueckwaerts (noetigBeiArbeitsfahrt : Bool)
   deriving DecidableEq, Repr
 
-/-- § 46 Abs 4: Ist die Handlung verboten? `zeichenAnders`: Straßenverkehrszeichen oder Bodenmarkierungen ergeben etwas anderes; das zählt nur bei lit a und d.
+/-- § 46 Abs 4: Ist die Handlung verboten? `zeichenAnders`: Straßenverkehrszeichen oder Bodenmarkierungen ergeben etwas anderes; das zählt nur bei lit a und d. Mit einer Panne darf man auf den Pannenstreifen fahren, weil Abs 3 verlangt, das Fahrzeug möglichst dort
+    abzustellen.
     * @key p46/abs4/satz1
     * @key p46/abs4/lita
     * @key p46/abs4/litb
@@ -190,7 +199,7 @@ def verboten (h : Halter) (zeichenAnders : Bool) : Handlung → Bool
   | .betriebsumkehr => h == .privat
   | .pannenstreifenBefahren anlass => !(h == .strassendienst || h == .strassenaufsicht || h == .pannendienst || anlass || zeichenAnders)
   | .haltenOderParken gekennzeichnet => !gekennzeichnet
-  | .erzwungenesAnhalten => false
+  | .erzwungenesAnhalten | .mitPanneAufPannenstreifen => false
   | .rueckwaerts noetig => !(h == .strassendienst && noetig)
 
 /-- § 46 Abs 4a: Ist das Befahren des äußerst linken Fahrstreifens verboten? Für Lastkraftfahrzeuge über 7,5 t, wenn die Richtungsfahrbahn mindestens drei Fahrstreifen hat; nicht, soweit es zum Einordnen nötig ist.
@@ -198,7 +207,7 @@ def verboten (h : Halter) (zeichenAnders : Bool) : Handlung → Bool
 def linkerFahrstreifenVerboten (lastkraftfahrzeug : Bool) (gesamtgewichtKg fahrstreifen : Nat) (zumEinordnenNoetig : Wertung) : Wertung :=
   und (ofBool (lastkraftfahrzeug && decide (7500 < gesamtgewichtKg) && decide (3 ≤ fahrstreifen))) (nicht zumEinordnenNoetig)
 
-/-- Befund: Anhalten im Stau ist erlaubt, Halten am Rand nicht. Umkehren ist auch dem Straßendienst verboten, nur die Betriebsumkehr nicht. Der Lkw darf bei drei Fahrstreifen nicht ganz links fahren. -/
+/-- Befund: Anhalten im Stau ist erlaubt, Halten am Rand nicht. Mit einer Panne darf man auf den Pannenstreifen fahren. Umkehren ist auch dem Straßendienst verboten, nur die Betriebsumkehr nicht. Der Lkw darf bei drei Fahrstreifen nicht ganz links fahren. -/
 theorem autobahn_verbote_beispiele :
     verboten .privat false .gegenrichtung = true ∧ verboten .privat true .gegenrichtung = false ∧ verboten .strassendienst false (.umkehren false) = true ∧
     verboten .privat false (.umkehren true) = false ∧ verboten .privat false .betriebsumkehr = true ∧ verboten .arbeitsinspektion false .betriebsumkehr = false ∧
@@ -206,7 +215,7 @@ theorem autobahn_verbote_beispiele :
     verboten .privat true (.pannenstreifenBefahren false) = false ∧ verboten .pannendienst false (.pannenstreifenBefahren false) = false ∧
     verboten .strassendienst false (.pannenstreifenBefahren false) = false ∧ verboten .strassenaufsicht false (.pannenstreifenBefahren false) = false ∧
     verboten .arbeitsinspektion false (.pannenstreifenBefahren false) = true ∧ verboten .privat true (.haltenOderParken false) = true ∧ verboten .privat false (.haltenOderParken true) = false ∧
-    verboten .privat false .erzwungenesAnhalten = false ∧ verboten .strassendienst false (.rueckwaerts true) = false ∧ verboten .strassendienst false (.rueckwaerts false) = true ∧
+    verboten .privat false .erzwungenesAnhalten = false ∧ verboten .privat false .mitPanneAufPannenstreifen = false ∧ verboten .strassendienst false (.rueckwaerts true) = false ∧ verboten .strassendienst false (.rueckwaerts false) = true ∧
     verboten .privat false (.rueckwaerts true) = true ∧
     linkerFahrstreifenVerboten true 7501 3 nein = ja ∧ linkerFahrstreifenVerboten true 7500 3 nein = nein ∧ linkerFahrstreifenVerboten true 40000 2 nein = nein ∧
     linkerFahrstreifenVerboten true 40000 4 ja = nein ∧ linkerFahrstreifenVerboten false 40000 3 nein = nein ∧ linkerFahrstreifenVerboten true 40000 3 offen = offen := by

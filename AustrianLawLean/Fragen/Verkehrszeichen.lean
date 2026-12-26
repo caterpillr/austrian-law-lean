@@ -19,16 +19,18 @@ namespace AustrianLawLean.Fragen.Verkehrszeichen
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 open StVO.Verkehrsverordnung in
-/-- **Frage:** Gilt ein Verkehrsschild, das jemand ohne Verordnung der Behörde aufgestellt hat? **Antwort:** Nein, eine Verbotstafel wirkt in Österreich nur, wenn eine Verordnung dahintersteht. Umgekehrt gilt auch eine Verordnung, die durch Tafeln kundzumachen ist, erst, wenn die Tafel steht und erkennbar ist. Die Haftung nach einem Unfall ist hier nicht geprüft: Ein Vorrangzeichen kann dabei auch ohne gültige Verordnung zählen. -/
+/-- **Frage:** Gilt ein Verkehrsschild, das jemand ohne Verordnung der Behörde aufgestellt hat? **Antwort:** Nein, grundsätzlich nicht: Eine Verbotstafel wirkt in Österreich nur, wenn eine Verordnung dahintersteht. Ausgenommen sind Tafeln, die Polizei, Feuerwehr, Bundesheer, Straßenerhalter oder Gebrechendienst in dringenden Fällen aufstellen, und solche des Straßenerhalters bei Arbeiten bis 24 Stunden. Der Tafel sehen Sie das nicht an; beachten Sie sie deshalb im Zweifel. Bei einem Unfall kann ein Vorrangzeichen auch ohne gültige Verordnung zählen. -/
 theorem frage_zeichen_ohne_verordnung :
-    regelungGilt false .vorschriftszeichen true ja = nein ∧ regelungGilt true .vorschriftszeichen true ja = ja ∧ regelungGilt true .vorschriftszeichen false ja = nein ∧
-    regelungGilt true .vorschriftszeichen true nein = nein := by decide
+    regelungGilt .keine .vorschriftszeichen true ja = nein ∧ regelungGilt (.nach44b (dringendesVerbotWirkt .privat ja ja true)) .vorschriftszeichen true ja = nein ∧
+    regelungGilt .verordnung .vorschriftszeichen true ja = ja ∧
+    (∀ e ∈ [Einsatzstelle.strassenaufsicht, .feuerwehr, .bundesheer, .strassenerhalter, .gebrechendienst], regelungGilt (.nach44b (dringendesVerbotWirkt e ja ja true)) .vorschriftszeichen true ja = ja) ∧
+    regelungGilt (.nach44b (kurzarbeitenRegeln .strassenerhalter true 24 ja)) .vorschriftszeichen true ja = ja ∧ regelungGilt (.nach44b (kurzarbeitenRegeln .strassenerhalter true 25 ja)) .vorschriftszeichen true ja = nein := by decide
 
 open StVO.Verkehrseinrichtungen in
-/-- **Frage:** Sie fahren auf einer Strecke mit Tempo 70 durch einen Kreisverkehr. Gilt das Limit danach noch? **Antwort:** Ja. In Österreich endet ein Tempolimit für eine Strecke erst mit der Tafel, die das Ende anzeigt, oder mit einem neuen Tempolimit. Ein Kreisverkehr oder ein Ortsende beendet es nicht. Für ein Tempolimit, das an der Ortstafel für den ganzen Ort steht, gilt das nicht. -/
+/-- **Frage:** Sie fahren auf einer Strecke mit Tempo 70 durch einen Kreisverkehr. Gilt das Limit danach noch? **Antwort:** Ja. In Österreich endet ein Tempolimit für eine Strecke mit der Tafel, die das Ende anzeigt, oder mit einem neuen Tempolimit. Nennt eine Zusatztafel die Länge der Strecke, endet es auch, wenn diese erreicht ist. Ein Kreisverkehr oder ein Ortsende beendet es nicht. Für ein Tempolimit, das an der Ortstafel für den ganzen Ort steht, gilt das nicht. -/
 theorem frage_zeichen_kreisverkehr :
     Streckenereignis.kreisverkehr.beendet = false ∧ Streckenereignis.ortstafelOderOrtsende.beendet = false ∧ Streckenereignis.endetafel.beendet = true ∧
-    Streckenereignis.neueBeschraenkung.beendet = true := by decide
+    Streckenereignis.neueBeschraenkung.beendet = true ∧ Streckenereignis.laengeDerZusatztafelErreicht.beendet = true := by decide
 
 open StVO.Verkehrszeichen in
 /-- **Frage:** Dürfen Sie Ihr Fahrrad durch eine Straße mit allgemeinem Fahrverbot schieben? **Antwort:** Ja, verboten ist in Österreich nur das Fahren. Das gilt auch bei einem Fahrverbot eigens für Fahrräder. Ein Moped dürfen Sie bei einem Fahrverbot für Mopeds nur mit abgestelltem Motor schieben. Ob Sie es bei einem allgemeinen Fahrverbot schieben dürfen, regelt die Bestimmung nicht ausdrücklich. -/
@@ -41,10 +43,11 @@ open StVO.Verkehrszeichen in
 theorem frage_zeichen_elektroauto :
     stehenVerboten .elektroauto (.elektroauto false) = true ∧ stehenVerboten .elektroauto (.elektroauto true) = false ∧ stehenVerboten .keine (.elektroauto true) = true := by decide
 
-open StVO.Verkehrszeichen in
-/-- **Frage:** Dürfen Sie in einer Ladezone kurz halten, damit jemand aussteigt? **Antwort:** Ja, kurz zum Ein- oder Aussteigen dürfen Sie in Österreich in der Ladezone halten. Warten, etwa auf jemanden im Geschäft, dürfen Sie dort nicht. In einem Halteverbot ohne diese Ausnahme ist auch das kurze Halten verboten. -/
+open StVO.Verkehrszeichen StVO.Behindertenausweis in
+/-- **Frage:** Dürfen Sie in einer Ladezone kurz halten, damit jemand aussteigt? **Antwort:** Ja, kurz zum Ein- oder Aussteigen dürfen Sie in Österreich in der Ladezone halten. Warten, etwa auf jemanden im Geschäft, dürfen Sie dort nicht. In einem Halteverbot ohne diese Ausnahme ist auch das kurze Halten verboten, außer jemand mit Parkausweis für Menschen mit Behinderungen steigt ein oder aus. -/
 theorem frage_zeichen_ladezone :
-    stehenVerboten .ladetaetigkeit .einOderAussteigen = false ∧ stehenVerboten .ladetaetigkeit .gewoehnlich = true ∧ stehenVerboten .keine .einOderAussteigen = true := by decide
+    stehenVerboten .ladetaetigkeit .einOderAussteigen = false ∧ stehenVerboten .ladetaetigkeit .gewoehnlich = true ∧ stehenVerboten .keine .einOderAussteigen = true ∧
+    erlaubt ⟨2026, 12, 26⟩ .geltend .inhaberFaehrtMit .halteUndParkverbot .einOderAussteigen richtig = ja := by decide
 
 open StVO.Verkehrszeichen in
 /-- **Frage:** Dürfen Sie mit dem Rad auf der Busspur fahren? **Antwort:** Nein, außer die Tafel oder eine Zusatztafel erlaubt es für Fahrräder. Taxis und Krankentransporte dürfen die Busspur in Österreich immer benützen. Müllabfuhr und Straßendienst dürfen es nur bei der Arbeit. -/
@@ -90,10 +93,10 @@ theorem frage_zeichen_rettungsgasse :
 open StVO.Ausnahmebewilligung in
 /-- **Frage:** Sie haben einen Garagenplatz. Bekommen Sie trotzdem ein Parkpickerl für Ihre Wohnzone? **Antwort:** Nein, denn wer privat parken kann, hat nach der österreichischen Rechtsprechung kein persönliches Interesse am Pickerl. Dasselbe gilt, wenn Sie in Ihrer Wohnhausanlage einen Platz mieten könnten und Ihnen die Miete zumutbar ist. Ist sie nicht zumutbar, schadet der freie Platz nicht. Außerdem müssen Sie in der Zone Ihren Lebensmittelpunkt haben. -/
 theorem frage_zeichen_parkpickerl :
-    bewohnerBewilligung true ja (persoenlichesInteresse ja .vorhanden) .zulassungsbesitzer = nein ∧
-    bewohnerBewilligung true ja (persoenlichesInteresse ja (.anmietbar ja)) .zulassungsbesitzer = nein ∧
-    bewohnerBewilligung true ja (persoenlichesInteresse ja (.anmietbar nein)) .zulassungsbesitzer = ja ∧
-    bewohnerBewilligung true nein (persoenlichesInteresse ja .keiner) .zulassungsbesitzer = nein := by decide
+    bewohnerBewilligung true 1500 ja (persoenlichesInteresse ja .vorhanden) .zulassungsbesitzer = nein ∧
+    bewohnerBewilligung true 1500 ja (persoenlichesInteresse ja (.anmietbar ja)) .zulassungsbesitzer = nein ∧
+    bewohnerBewilligung true 1500 ja (persoenlichesInteresse ja (.anmietbar nein)) .zulassungsbesitzer = ja ∧
+    bewohnerBewilligung true 1500 nein (persoenlichesInteresse ja .keiner) .zulassungsbesitzer = nein := by decide
 
 open StVO.Behindertenausweis in
 /-- **Frage:** Dürfen Sie mit dem Parkausweis Ihrer gehbehinderten Mutter im Parkverbot stehen, wenn sie nicht dabei ist? **Antwort:** Nein. Der Ausweis hilft in Österreich nur, wenn Ihre Mutter selbst fährt oder mitfährt. Dann dürfen Sie im Parkverbot und in der Kurzparkzone stehen, auch länger, wenn der Ausweis gut sichtbar im Auto liegt. Im Halteverbot dürfen Sie nur halten, solange sie ein- oder aussteigt. -/

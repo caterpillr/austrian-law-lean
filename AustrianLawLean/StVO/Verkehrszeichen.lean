@@ -11,6 +11,8 @@ Fassung: RIS, Straßenverkehrsordnung 1960 (Gesetzesnummer `10011336`), geltende
 * **Gewicht auf der Tafel:** Beim Lkw-Verbot zählt, wie schwer der Lkw laut Zulassung höchstens sein darf. Bei der Tafel „über … t Gesamtgewicht“ zählt, wie schwer er gerade ist.
 * **Überholverbot:** Es verbietet nur das Überholen mehrspuriger Kraftfahrzeuge. Radfahrende und Motorräder darf man nach dieser Tafel überholen.
 * **Halten verboten mit Zusatztafel:** Je nach Tafel dürfen Zustelldienste, Ladetätigkeit, Menschen mit Parkausweis oder ladende Elektroautos stehen. Ist das Auto fertig geladen, muss es weg.
+* **„Einfahrt verboten“, Einbiege- und Umkehrverbote** verbieten genau diese Bewegung. Beim „Umkehrgebot“ darf man nur umkehren.
+* **„Halt Zoll“** und ähnliche Tafeln, etwa vor der Mautstelle, verlangen anzuhalten.
 * **„Halt“ und „Vorrang geben“** verlangen beide, den Vorrang zu geben. Bei „Halt“ muss man außerdem immer stehen bleiben.
 * **Busspur:** Erlaubt sind Linienbusse, Taxis und Krankentransporte, auf Arbeitsfahrten auch Straßendienst und Müllabfuhr. Andere nur, wenn es die Tafel sagt.
 * **Radweg:** Bei der runden Tafel gilt die Benützungspflicht, bei der eckigen nicht.
@@ -41,7 +43,8 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §50“, „§52“, 
 
 * **„Gesamtgewicht“ ohne „höchstes zulässiges“** (§ 52 lit a Z 7b und 9c) ist das tatsächliche Gewicht samt Ladung. Die StVO unterscheidet die beiden Ausdrücke; bei Z 6d, 7a und 7f steht das höchste zulässige.
 * **Lkw mit Anhänger an der Tafel „über … t Gesamtgewicht“:** Das Modell prüft Lkw und Anhänger einzeln. Überschreiten sie die Grenze nur zusammen, bleibt es `offen`.
-* **Sattelkraftfahrzeug als Lastkraftfahrzeug:** Das Modell zählt es dazu, wie in `Lkwfahrverbot`. Dafür spricht, dass Z 7b es eigens ausnimmt.
+* **Sattelkraftfahrzeug als Lastkraftfahrzeug:** Das Modell zählt es dazu, wie in `Lkwfahrverbot`. Dafür spricht, dass Z 7b es eigens ausnimmt. Z 7b nimmt auch die Zugmaschine mit Anhänger aus; ob
+  sie bei den anderen Zeichen als Lastkraftfahrzeug gilt, bleibt `offen`.
 * **Gewicht und Länge auf derselben Tafel:** Das Verbot gilt dann nur, wenn beide überschritten sind, weil jede Angabe das Verbot nur einschränkt.
 * **Schieben eines Kraftfahrzeugs** bei den übrigen Fahrverboten ist nicht geregelt; das Ergebnis ist `offen`.
 
@@ -58,12 +61,16 @@ Gesucht in der Judikatur (Justiz, Vwgh, Vfgh) nach „StVO §50“, „§52“, 
 * @nicht-modelliert p54/abs3: Form der Zusatztafeln.
 * Zeichen, deren Folgen an anderer Stelle stehen: Kurzparkzone (`Kurzparkzone`), Hupverbot (`Verkehrsverordnung`), Vorrangstraße (`Vorrang`), Ende von Tempolimit und Überholverbot (`Verkehrseinrichtungen`), Tunnel (`BesondereAnlagen`), Einbahnstraße (`Fahrordnung`), Ortstafel (`Geschwindigkeit`),
   Fußgängerzone, Wohnstraße, Begegnungszone, Fahrradstraße und Schulstraße (§§ 67, 76a bis 76d).
+* Gehweg und Reitweg (§ 52 lit b Z 17 und 17b): Das Zeichen zeigt nur den Weg an. Wer ihn benützen muss, regeln § 76 Abs 1 (Fußgänger) und § 79 Abs 2 (Reiter).
+* Abschleppzone (§ 54 Abs 5 lit j): Ob ein Fahrzeug dort entfernt werden darf, regelt § 89a Abs 2 lit b.
+* „Spital“ (§ 53 Abs 1 Z 2): Dort ist jeder Lärm zu vermeiden. Eine weitere Voraussetzung nennt das Gesetz nicht; was vermeidbar ist, bleibt eine Wertung. Hupen vor Krankenhäusern: `Fahrmanoever.zuLangGehupt`.
+* Automatische Zufahrtskontrolle (§ 54 Abs 5 lit o): Die Tafel zeigt nur an, dass überwacht wird; gerechnet ist, ab wann es sie gibt.
 * Ob hinter dem Zeichen eine Verordnung steht (`Verkehrsverordnung.regelungGilt`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 50, 52, 53, 54 StVO | `schieben_beispiele`, `gewichtsangaben_beispiele`, `lkw_verbote_beispiele`, `halteverbot_zusatztafeln`, `parkverbot_zeiten_beispiele`, `busspur_beispiele`
+-- Modultabelle: §§ 50, 52, 53, 54 StVO | `schieben_beispiele`, `wegzeichen_beispiele`, `gewichtsangaben_beispiele`, `lkw_verbote_beispiele`, `halteverbot_zusatztafeln`, `parkverbot_zeiten_beispiele`, `busspur_beispiele`
 
 namespace AustrianLawLean.StVO.Verkehrszeichen
 
@@ -82,6 +89,7 @@ inductive Fahrzeugart where
   | motorrad
   /-- Motorfahrrad. -/
   | moped
+  /-- Fahrrad. Dazu zählen nach § 2 Abs 1 Z 22 auch E-Bikes und Elektro-Roller (E-Scooter) in den Grenzen des Kraftfahrgesetzes, seit 1. Oktober 2026 aber keine E-Mopeds der Klasse L1e-B (siehe `Geltungsbereich.istFahrrad`). -/
   | fahrrad
   | lkw
   | sattelkraftfahrzeug
@@ -100,10 +108,11 @@ def Fahrzeugart.einspurigesKfz : Fahrzeugart → Bool
   | .motorrad | .moped => true
   | _ => false
 
-/-- Ist es ein Lastkraftfahrzeug? Lesart: auch das Sattelkraftfahrzeug, wie in `Lkwfahrverbot`. -/
-def Fahrzeugart.lastkraftfahrzeug : Fahrzeugart → Bool
-  | .lkw | .sattelkraftfahrzeug => true
-  | _ => false
+/-- Ist es ein Lastkraftfahrzeug? Lesart: auch das Sattelkraftfahrzeug, wie in `Lkwfahrverbot`; bei der Zugmaschine ist es wie dort `offen`. -/
+def Fahrzeugart.lastkraftfahrzeug : Fahrzeugart → Wertung
+  | .lkw | .sattelkraftfahrzeug => ja
+  | .zugmaschine => offen
+  | .pkw | .motorrad | .moped | .fahrrad | .omnibus | .fuhrwerk => nein
 
 /-- Ein Anhänger. -/
 structure Anhaenger where
@@ -193,7 +202,7 @@ def fahrenVerboten (z : Fahrverbot) (f : Fahrzeug) : Wertung :=
   | .motorraeder => ofBool f.art.einspurigesKfz
   | .alleKfz => ofBool (f.art.mehrspurigesKfz || f.art.einspurigesKfz)
   | .kfzMitAnhaenger g => ofBool ((f.art.mehrspurigesKfz || f.art.einspurigesKfz) && f.anhaenger.isSome && ueber (anh.map (·.hoechstesKg)) g.kg && ueber (anh.map (·.laengeCm)) g.cm)
-  | .lkw g => ofBool (f.art.lastkraftfahrzeug && ueber (f.hoechstesKg :: anh.map (·.hoechstesKg)) g.kg && ueber (f.laengeCm :: anh.map (·.laengeCm) ++ anh.map (·.zugLaengeCm)) g.cm)
+  | .lkw g => und f.art.lastkraftfahrzeug (ofBool (ueber (f.hoechstesKg :: anh.map (·.hoechstesKg)) g.kg && ueber (f.laengeCm :: anh.map (·.laengeCm) ++ anh.map (·.zugLaengeCm)) g.cm))
   | .lkwMitAnhaenger kg => ofBool (f.art == .lkw && f.anhaenger.isSome && ueber (anh.map (·.gesamtKg)) kg)
   | .fuhrwerke => ofBool (f.art == .fuhrwerk)
   | .gefahrgut zugelassen => ofBool (f.gefahrguttafel && !zugelassen)
@@ -259,6 +268,7 @@ theorem lkw_verbote_beispiele :
     fahrenVerboten (.lkwMitAnhaenger none) { einLkwZug with art := .zugmaschine } = nein ∧ fahrenVerboten (.lkwMitAnhaenger (some 3000)) einLkwZug = nein ∧ fahrenVerboten (.lkwMitAnhaenger (some 2999)) einLkwZug = ja ∧
     fahrenVerboten (.lkw ⟨none, none⟩) { einLkw with art := .sattelkraftfahrzeug } = ja ∧ fahrenVerboten (.lkw ⟨none, none⟩) { einLkw with art := .omnibus } = nein ∧ fahrenVerboten (.lkw ⟨none, none⟩) einPkw = nein ∧
     fahrenVerboten (.lkw ⟨none, some 1000⟩) einLkw = nein ∧ fahrenVerboten (.lkw ⟨none, some 1000⟩) einLkwZug = ja ∧ fahrenVerboten (.lkw ⟨none, some 1600⟩) einLkwZug = nein ∧ fahrenVerboten (.lkw ⟨some 7500, some 1600⟩) einLkwZug = nein ∧
+    fahrenVerboten (.lkw ⟨none, none⟩) { einLkw with art := .zugmaschine } = offen ∧ fahrenVerboten (.lkw ⟨some 12000, none⟩) { einLkw with art := .zugmaschine } = nein ∧
     fahrenVerboten (.lkw ⟨some 7500, none⟩) { einLkwZug with hoechstesKg := 7500 } = ja ∧ fahrenVerboten (.lkw ⟨none, some 600⟩) { einLkwZug with laengeCm := 600 } = ja := by
   decide
 
@@ -299,9 +309,9 @@ inductive Ueberholverbot where
 /-- § 52 lit a Z 4a und 4c, § 54 Abs 5 lit i: Verbietet die Tafel dieses Überholen? Nur mehrspurige Kraftfahrzeuge darf man nicht überholen. Mit der Zusatztafel darf man auch die langsamen überholen (nur unter „Überholen verboten“, Z 4a). Andere Überholverbote (§ 16) bleiben.
     * @key p52/lita
     * @key p54/abs5 -/
-def ueberholenVerbotenDurchTafel (z : Ueberholverbot) (eigenesFahrzeug : Fahrzeug) (u : Ueberholter) (zusatztafelLangsame : Bool) : Bool :=
-  (match z with | .fuerAlle => true | .fuerLkw => eigenesFahrzeug.art.lastkraftfahrzeug && decide (3500 < eigenesFahrzeug.hoechstesKg)) &&
-  (match u with | .keinMehrspurigesKfz => false | .langsamesKfz => !(zusatztafelLangsame && z == .fuerAlle) | .anderesMehrspurigesKfz => true)
+def ueberholenVerbotenDurchTafel (z : Ueberholverbot) (eigenesFahrzeug : Fahrzeug) (u : Ueberholter) (zusatztafelLangsame : Bool) : Wertung :=
+  und (match z with | .fuerAlle => ja | .fuerLkw => und eigenesFahrzeug.art.lastkraftfahrzeug (ofBool (decide (3500 < eigenesFahrzeug.hoechstesKg))))
+  (match u with | .keinMehrspurigesKfz => nein | .langsamesKfz => ofBool (!(zusatztafelLangsame && z == .fuerAlle)) | .anderesMehrspurigesKfz => ja)
 
 /-- Lage an einer Engstelle mit „Wartepflicht bei Gegenverkehr“. -/
 structure Engstelle where
@@ -317,12 +327,85 @@ def Engstelle.mussWarten (e : Engstelle) : Wertung := und e.gegenverkehr (ofBool
 
 /-- Befund (Grenze beidseitig): Bei „Überholen verboten“ darf man Radfahrende überholen und mit der Zusatztafel auch einen Traktor. Das Überholverbot für Lkw gilt ab mehr als 3,5 t. -/
 theorem ueberholverbot_tafel_beispiele :
-    ueberholenVerbotenDurchTafel .fuerAlle einPkw .anderesMehrspurigesKfz false = true ∧ ueberholenVerbotenDurchTafel .fuerAlle einPkw .keinMehrspurigesKfz false = false ∧ ueberholenVerbotenDurchTafel .fuerAlle einPkw .langsamesKfz true = false ∧
-    ueberholenVerbotenDurchTafel .fuerAlle einPkw .langsamesKfz false = true ∧ ueberholenVerbotenDurchTafel .fuerAlle einPkw .anderesMehrspurigesKfz true = true ∧ ueberholenVerbotenDurchTafel .fuerLkw einPkw .anderesMehrspurigesKfz false = false ∧
-    ueberholenVerbotenDurchTafel .fuerLkw einLkw .anderesMehrspurigesKfz false = true ∧ ueberholenVerbotenDurchTafel .fuerLkw { einLkw with hoechstesKg := 3500 } .anderesMehrspurigesKfz false = false ∧
-    ueberholenVerbotenDurchTafel .fuerLkw { einLkw with hoechstesKg := 3501 } .anderesMehrspurigesKfz false = true ∧ ueberholenVerbotenDurchTafel .fuerLkw einLkw .langsamesKfz true = true ∧
-    ueberholenVerbotenDurchTafel .fuerLkw { einPkw with hoechstesKg := 4000 } .anderesMehrspurigesKfz false = false ∧
-    Engstelle.mussWarten ⟨ja, false⟩ = ja ∧ Engstelle.mussWarten ⟨ja, true⟩ = nein ∧ Engstelle.mussWarten ⟨nein, false⟩ = nein := by
+    ueberholenVerbotenDurchTafel .fuerAlle einPkw .anderesMehrspurigesKfz false = ja ∧ ueberholenVerbotenDurchTafel .fuerAlle einPkw .keinMehrspurigesKfz false = nein ∧ ueberholenVerbotenDurchTafel .fuerAlle einPkw .langsamesKfz true = nein ∧
+    ueberholenVerbotenDurchTafel .fuerAlle einPkw .langsamesKfz false = ja ∧ ueberholenVerbotenDurchTafel .fuerAlle einPkw .anderesMehrspurigesKfz true = ja ∧ ueberholenVerbotenDurchTafel .fuerLkw einPkw .anderesMehrspurigesKfz false = nein ∧
+    ueberholenVerbotenDurchTafel .fuerLkw einLkw .anderesMehrspurigesKfz false = ja ∧ ueberholenVerbotenDurchTafel .fuerLkw { einLkw with hoechstesKg := 3500 } .anderesMehrspurigesKfz false = nein ∧
+    ueberholenVerbotenDurchTafel .fuerLkw { einLkw with hoechstesKg := 3501 } .anderesMehrspurigesKfz false = ja ∧ ueberholenVerbotenDurchTafel .fuerLkw einLkw .langsamesKfz true = ja ∧
+    ueberholenVerbotenDurchTafel .fuerLkw { einPkw with hoechstesKg := 4000 } .anderesMehrspurigesKfz false = nein ∧
+    Engstelle.mussWarten ⟨ja, false⟩ = ja ∧ Engstelle.mussWarten ⟨ja, true⟩ = nein ∧ Engstelle.mussWarten ⟨nein, false⟩ = nein ∧
+    ueberholenVerbotenDurchTafel .fuerLkw { einLkw with art := .zugmaschine } .anderesMehrspurigesKfz false = offen := by
+  decide
+
+/-! ## Einfahrt, Einbiegen, Umkehren, Halt Zoll, Reiten, Betreten (§ 52 lit a Z 2, 3a bis 3c, 12, 14a, 14b; lit b Z 21) -/
+
+/-- Ein Zeichen, das eine Bewegung an dieser Stelle verbietet oder vorschreibt. -/
+inductive Wegzeichen where
+  /-- Z 2: „Einfahrt verboten“. -/
+  | einfahrtVerboten
+  /-- Z 3a. -/
+  | einbiegenLinksVerboten
+  /-- Z 3b. -/
+  | einbiegenRechtsVerboten
+  /-- Z 3c. -/
+  | umkehrenVerboten
+  /-- lit b Z 21: „Umkehrgebot“. -/
+  | umkehrgebot
+  deriving DecidableEq, Repr
+
+/-- Was der Lenker beim Zeichen tut. -/
+inductive Fahrbewegung where
+  /-- Am Zeichen vorbei weiterfahren, bei „Einfahrt verboten“ also in die Straße einfahren. -/
+  | weiterfahren
+  /-- In die nächste Querstraße nach links einbiegen. -/
+  | einbiegenLinks
+  /-- In die nächste Querstraße nach rechts einbiegen. -/
+  | einbiegenRechts
+  | umkehren
+  deriving DecidableEq, Repr
+
+/-- § 52 lit a Z 2, 3a bis 3c und lit b Z 21: Verbietet das Zeichen diese Bewegung? `false` heißt nur, dass dieses Zeichen sie nicht verbietet. Ausnahmen auf Zusatztafeln sind nicht berücksichtigt. Umkehren ist nach § 14 Abs 2 lit a auch im Bereich von
+    „Einbiegen nach links verboten“ untersagt (`StVO.Fahrmanoever`).
+    * @key p52/lita
+    * @key p52/litb -/
+def Wegzeichen.verbietet : Wegzeichen → Fahrbewegung → Bool
+  | .einfahrtVerboten, b => b == .weiterfahren
+  | .einbiegenLinksVerboten, b => b == .einbiegenLinks
+  | .einbiegenRechtsVerboten, b => b == .einbiegenRechts
+  | .umkehrenVerboten, b => b == .umkehren
+  | .umkehrgebot, b => b != .umkehren
+
+/-- Aufschrift auf dem Zeichen „Halt Zoll“. -/
+inductive Haltaufschrift where
+  | zoll
+  /-- Geänderte Aufschrift, etwa „Maut“: Man muss auch bestimmte Bedingungen erfüllen. -/
+  | andereStelle
+  deriving DecidableEq, Repr
+
+/-- § 52 lit a Z 12: Hat der Lenker das Zeichen befolgt? Bei „Halt Zoll“ muss er anhalten, bei anderer Aufschrift außerdem die Bedingungen erfüllen, etwa Maut zahlen. Was das Zollrecht sonst verlangt, ist nicht geprüft.
+    * @key p52/lita -/
+def Haltaufschrift.befolgt (a : Haltaufschrift) (angehalten bedingungenErfuellt : Bool) : Bool := angehalten && (a == .zoll || bedingungenErfuellt)
+
+/-- Wer zu Fuß oder zu Pferd kommt. -/
+inductive ZuFussOderPferd where
+  | fussgaenger
+  /-- `bundespolizei`: Organ der Bundespolizei auf einem Dienstpferd. -/
+  | reiter (bundespolizei : Bool)
+  deriving DecidableEq, Repr
+
+/-- § 52 lit a Z 14a und 14b: Trifft das Zeichen „Reitverbot“ (`reitverbot = true`) oder „Verbot für Fußgänger“ (`false`) diese Person?
+    * @key p52/lita -/
+def reitOderGehverbotTrifft (reitverbot : Bool) : ZuFussOderPferd → Bool
+  | .fussgaenger => !reitverbot
+  | .reiter bundespolizei => reitverbot && !bundespolizei
+
+/-- Befund: Beim Umkehrgebot darf man weder weiterfahren noch abbiegen. Das Verbot, rechts einzubiegen, sagt nichts über links. Vor der Mautstelle genügt es nicht, bloß anzuhalten. Die berittene Polizei trifft das Reitverbot nicht. -/
+theorem wegzeichen_beispiele :
+    Wegzeichen.einfahrtVerboten.verbietet .weiterfahren = true ∧ Wegzeichen.einfahrtVerboten.verbietet .umkehren = false ∧ Wegzeichen.einbiegenLinksVerboten.verbietet .einbiegenLinks = true ∧
+    Wegzeichen.einbiegenLinksVerboten.verbietet .weiterfahren = false ∧ Wegzeichen.einbiegenRechtsVerboten.verbietet .einbiegenRechts = true ∧ Wegzeichen.einbiegenRechtsVerboten.verbietet .einbiegenLinks = false ∧
+    Wegzeichen.umkehrenVerboten.verbietet .umkehren = true ∧ Wegzeichen.umkehrenVerboten.verbietet .weiterfahren = false ∧ Wegzeichen.umkehrgebot.verbietet .weiterfahren = true ∧ Wegzeichen.umkehrgebot.verbietet .umkehren = false ∧
+    Haltaufschrift.zoll.befolgt true false = true ∧ Haltaufschrift.zoll.befolgt false true = false ∧ Haltaufschrift.andereStelle.befolgt true false = false ∧ Haltaufschrift.andereStelle.befolgt true true = true ∧
+    reitOderGehverbotTrifft true (.reiter false) = true ∧ reitOderGehverbotTrifft true (.reiter true) = false ∧ reitOderGehverbotTrifft true .fussgaenger = false ∧ reitOderGehverbotTrifft false .fussgaenger = true ∧
+    reitOderGehverbotTrifft false (.reiter false) = false := by
   decide
 
 /-! ## Halte- und Parkverbote (§ 52 lit a Z 13a bis 13c; § 54 Abs 5 lit h und m) -/
@@ -380,8 +463,7 @@ structure Verbotszeit where
   deriving DecidableEq, Repr
 
 /-- § 52 lit a Z 13a lit a und b: Gilt das Verbot jetzt? Reicht die Zeit über Mitternacht, gehören die Stunden nach Mitternacht zum Tag, an dem sie begann (Lesart). Ab der Endminute gilt es nicht mehr. Sind Beginn und Ende gleich, dauert das Verbot 24 Stunden (Lesart).
-    * @key p52/lita
-    * @key p52/litb -/
+    * @key p52/lita -/
 def Verbotszeit.gilt (z : Verbotszeit) (amTag : Datum) (minute : Nat) : Bool :=
   let tagPasst (d : Datum) : Bool := match z.tage with | none => true | some l => l.contains d.wochentag
   match z.stunden with
@@ -389,8 +471,7 @@ def Verbotszeit.gilt (z : Verbotszeit) (amTag : Datum) (minute : Nat) : Bool :=
   | some (von, bis) => if von < bis then tagPasst amTag && von ≤ minute && minute < bis else (tagPasst amTag && von ≤ minute) || (tagPasst amTag.vortag && minute < bis)
 
 /-- § 52 lit a Z 13a und 13b: Gilt das Verbot an dieser Stelle? Nur auf der Straßenseite des Zeichens und nur zwischen „Anfang“ und „Ende“.
-    * @key p52/lita
-    * @key p52/litc -/
+    * @key p52/lita -/
 def verbotAnDerStelle (gleicheStrassenseite zwischenAnfangUndEnde : Bool) : Bool := gleicheStrassenseite && zwischenAnfangUndEnde
 
 /-- § 52 lit a Z 13c: Verbietet das wechselseitige Parkverbot jetzt das Parken? Je nach Zeichen an ungeraden oder geraden Tagen. Beginnt es nicht um 0 Uhr, gilt es ab dem angegebenen Zeitpunkt 24 Stunden.
@@ -513,10 +594,20 @@ def Bahnuebergang.zeichenNoetig : Bahnuebergang → Bool
     * @key p50/litd -/
 def einKurvenzeichenGenuegt (abstaendeM : List Nat) : Bool := abstaendeM.all (· ≤ 240)
 
-/-- § 50 Z 3, 3a und 15: Ist das Zeichen „Kreuzung“ im Ortsgebiet oder „Vorankündigung eines Lichtzeichens“ anzubringen? Die Kreuzung im Ort nur, wenn es die Sicherheit im besonderen Maße erfordert (`besonders`); die Ampel nur, wenn man mit ihr üblicherweise nicht rechnen muss (`besonders`) oder sie schlecht zu
-    sehen ist.
+/-- Ein Gefahrenzeichen, das nur unter besonderen Umständen anzubringen ist. -/
+inductive Ausnahmezeichen where
+  /-- „Kreuzung“ (Z 3, 3a); `besondersNoetig`: Die Verkehrssicherheit erfordert es im besonderen Maße. -/
+  | kreuzung (ortsgebiet : Bool) (besondersNoetig : Wertung)
+  /-- „Vorankündigung eines Lichtzeichens“ (Z 15): ob man mit der Ampel üblicherweise nicht rechnen muss und ob sie schlecht zu sehen ist. -/
+  | ampel (nichtZuErwarten schlechtWahrnehmbar : Wertung)
+  deriving DecidableEq, Repr
+
+/-- § 50 Z 3, 3a und 15: Ist das Zeichen anzubringen? „Kreuzung“ im Ortsgebiet nur, wenn es die Sicherheit im besonderen Maße erfordert; im Freiland gilt diese Einschränkung nicht, ob es nötig ist, richtet sich dort nach § 43 Abs 6 (`offen`). Für die Ampel macht Z 15 keinen
+    Unterschied zwischen Ort und Freiland.
     * @key p50/t1 -/
-def zeichenNurAusnahmsweise (ampel : Bool) (besonders schlechtWahrnehmbar : Wertung) : Wertung := oder besonders (und (ofBool ampel) schlechtWahrnehmbar)
+def Ausnahmezeichen.anzubringen : Ausnahmezeichen → Wertung
+  | .kreuzung ortsgebiet besonders => if ortsgebiet then besonders else offen
+  | .ampel nichtZuErwarten schlecht => oder nichtZuErwarten schlecht
 
 /-- Befund (Grenze beidseitig): Die drei Baken stehen etwa 240, 160 und 80 m vor dem Bahnübergang. Für Kurven im Abstand von höchstens 240 m reicht ein Zeichen. -/
 theorem bahnuebergang_tafeln_beispiele :
@@ -524,7 +615,8 @@ theorem bahnuebergang_tafeln_beispiele :
     bakenNoetig ja true nein = ja ∧ bakenNoetig ja false nein = nein ∧ bakenNoetig nein true nein = nein ∧ bakenNoetig nein false ja = ja ∧
     Bahnuebergang.mitSchranken.zeichenNoetig = true ∧ (Bahnuebergang.ohneSchranken false false).zeichenNoetig = true ∧ (Bahnuebergang.ohneSchranken true false).zeichenNoetig = false ∧ (Bahnuebergang.ohneSchranken false true).zeichenNoetig = false ∧
     einKurvenzeichenGenuegt [240, 100] = true ∧ einKurvenzeichenGenuegt [100, 241] = false ∧
-    zeichenNurAusnahmsweise false nein ja = nein ∧ zeichenNurAusnahmsweise true nein ja = ja ∧ zeichenNurAusnahmsweise false ja nein = ja := by
+    (Ausnahmezeichen.kreuzung true nein).anzubringen = nein ∧ (Ausnahmezeichen.kreuzung true ja).anzubringen = ja ∧ (Ausnahmezeichen.kreuzung false nein).anzubringen = offen ∧
+    (Ausnahmezeichen.ampel nein ja).anzubringen = ja ∧ (Ausnahmezeichen.ampel ja nein).anzubringen = ja ∧ (Ausnahmezeichen.ampel nein nein).anzubringen = nein := by
   decide
 
 /-! ## Hinweiszeichen mit Rechtsfolge (§ 53) -/
@@ -578,7 +670,7 @@ inductive Aufstellregel where
   | vorwegweiserRad (abstandM : Nat)
   deriving DecidableEq, Repr
 
-/-- § 53 Abs 1: Gehört das Zeichen hierher? Beim Tunnel heißt `ja`, dass es vorgeschrieben ist, sonst, dass es hier stehen darf.
+/-- § 53 Abs 1: Gehört das Zeichen hierher? Beim Tunnel heißt `ja`, dass es vorgeschrieben ist, und `nein` nur, dass es nicht vorgeschrieben ist; aufstellen darf man es trotzdem. Bei den anderen heißt `ja`, dass es hier stehen darf.
     * @key p53/abs1 -/
 def Aufstellregel.richtig : Aufstellregel → Wertung
   | .tunnel laenge => ofBool (decide (500 < laenge))
@@ -641,8 +733,7 @@ inductive Fahrstreifentafel where
 def Fahrstreifentafel.gilt (t : Fahrstreifentafel) (aufDemFahrstreifen linksVorbei : Bool) : Bool :=
   match t with | .keine => true | .nurDieserFahrstreifen => aufDemFahrstreifen | .linksDerInsel => linksVorbei
 
-/-- § 54 Abs 5 lit o: Gab es die Tafel, die eine automatische Zufahrtskontrolle anzeigt, an diesem Tag schon im Gesetz? Seit 1. Mai 2026. Lit n (Rechtsabbiegen mit dem Rad bei Rot) steht in `StVO.Lichtzeichen`.
-    * @key p54/abs5 -/
+/-- § 54 Abs 5 lit o: Gab es die Tafel, die eine automatische Zufahrtskontrolle anzeigt, an diesem Tag schon im Gesetz? Seit 1. Mai 2026. Lit n (Rechtsabbiegen mit dem Rad bei Rot) steht in `StVO.Lichtzeichen`. -/
 def zufahrtskontrolleTafelBekannt (amTag : Datum) : Bool := (⟨2026, 5, 1⟩ : Datum).le amTag
 
 /-- Befund (Stichtag beidseitig): Ein Tempolimit mit der Tafel für Nässe gilt nur auf nasser Fahrbahn. Die Tafel für die automatische Zufahrtskontrolle gibt es seit 1. Mai 2026. -/
