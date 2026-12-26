@@ -44,8 +44,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 § 4 in der geltenden Fassung seit 1. Jänner 1998 (§ 26); vorher nannte Abs 1 Z 1 „§ 2 Abs. 1 Z. 1 bis 3“
 (`NOR12098438`, gelesen in der Fassung vom 1. Juni 1997; eine frühere Fassung führt das RIS nicht). § 12 in der
-geltenden Fassung seit 1. Jänner 2002 (§ 28; vorher Schillingbeträge 13 450 und 9 415). § 17 Abs 1 lautet seit 1980
-gleich (`NOR40259172`, `NOR12098453`, `NOR40210493`, abgesehen vom Namen der Anstalt); § 18 ist seit 1979
+geltenden Fassung seit 1. Jänner 2002 (§ 28; vorher Schillingbeträge 13 450 und 9 415). § 17 Abs 1 lautet in allen
+gelesenen Fassungen ab 1979 gleich (`NOR40259172`, `NOR12098453`, `NOR40210493`, abgesehen vom Namen der Anstalt); § 18 ist seit 1979
 unverändert. § 25 gilt seit 1. August 1996, § 27 seit 1. Jänner 1998 bzw. 2000, § 33 seit 1. Jänner 2013.
 
 ## Rechtsprechung
@@ -58,6 +58,9 @@ VwGH, Justiz und VfGH, Abfragen `ris.py judikatur` zu `"FSVG §4"`, `"FSVG §12"
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 18 Abs 1 Satz 2 sagt, im Voraus bezahlte Prämien für die Zeit nach dem Erlöschen „sind vom Versicherungsunternehmen
   nicht zu erstatten“. Das Modell folgt dem Wortlaut; ob daneben Bereicherungsrecht greift, sagt es nicht.
+* §§ 17 und 18 stehen im Abschnitt III „Übergangsbestimmungen“ („Erstmalige Meldungen“). Ob sie auch für jede spätere
+  erstmalige Einbeziehung gelten oder nur für die Einbeziehung durch eine Gesetzesänderung (sonst gelten über § 3 die
+  Melderegeln des GSVG), ist offen; das Modell rechnet die Regel des Wortlauts, ohne das zu entscheiden.
 * § 17 Abs 1 nennt keine Regel, ob sich das Ende der sechs Monate an einem arbeitsfreien Tag verschiebt. Das Modell
   rechnet beide Enden (Lesart).
 
@@ -80,7 +83,9 @@ Ereignisse geben die Fristfunktionen keine Antwort (`none` bzw. `offen`).
 
 * § 4 Abs 2 und 3 (Aufwand und Einbehalt nach § 29 GSVG).
 * § 11 (Ersatzzeiten), § 19 (Beitragsgrundlage zu Beginn) und § 33 Abs 6 (§ 25 Abs 6a GSVG): Verweise auf GSVG-Regeln.
+* § 20a Abs 3 und 4 (nicht erstattete Beiträge 1979 gelten als Höherversicherung; Wirkung der Erstattung).
 * Die Höhe der vorläufigen Beitragsgrundlage nach § 33 Abs 5 (§ 25a GSVG).
+* @nicht-modelliert 10008423/p18/abs1/satz3: Nachweis des Bestands auf Verlangen, keine eigene Rechtsfolge.
 * @nicht-modelliert 10008423/p4/abs2: Ermittlung des Aufwandes nach § 29 Abs 1 GSVG.
 * @nicht-modelliert 10008423/p4/abs3: Einbehalt nach § 29 Abs 2 GSVG.
 * @nicht-modelliert 10008423/p25/abs1: Inkrafttreten.
@@ -202,17 +207,38 @@ theorem verzeichnis_beispiel :
 
 /-! ## § 18: Kündigung privater Versicherungsverträge -/
 
-/-- Lage einer einbezogenen Person mit privatem Versicherungsvertrag. -/
+/-- Lage einer Person mit privaten Versicherungsverträgen beim Eintritt der Pflichtversicherung. -/
 structure Vertragslage where
-  /-- Die Person wird in die Kranken- oder Unfallversicherung nach dem FSVG einbezogen. -/
-  einbezogenKvUv : Bool
-  /-- Beim Eintritt der Pflichtversicherung bestand der Vertrag: Kranken- oder Unfallversicherung unter Einschluss der
-      Arbeitsunfälle. -/
-  vertragKvOderUvMitArbeitsunfall : Bool
+  /-- In die Krankenversicherung nach dem FSVG einbezogen. -/
+  einbezogenKv : Bool
+  /-- In die Unfallversicherung nach dem FSVG einbezogen. -/
+  einbezogenUv : Bool
+  /-- Beim Eintritt vertragsmäßig krankenversichert. -/
+  vertragKv : Bool
+  /-- Beim Eintritt vertragsmäßig unfallversichert, unter Einschluss der Arbeitsunfälle. -/
+  vertragUvMitArbeitsunfall : Bool
 
-/-- § 18 Abs 1 Satz 1: Besteht das Kündigungsrecht?
+/-- Welcher private Vertrag gekündigt werden soll. -/
+inductive Zweig where
+  /-- Krankenversicherung. -/
+  | kv
+  /-- Unfallversicherung. -/
+  | uv
+  deriving DecidableEq, Repr
+
+/-- § 18 Abs 1 Satz 1: Besteht das Kündigungsrecht für diesen Vertrag? Je Zweig: Einbeziehung in den Zweig und ein Vertrag
+    desselben Zweigs (**Lesart** von „Kranken- bzw. Unfallversicherung“).
     @key 10008423/p18/abs1/satz1 -/
-def kuendigungsrecht (l : Vertragslage) : Bool := l.einbezogenKvUv && l.vertragKvOderUvMitArbeitsunfall
+def kuendigungsrecht (l : Vertragslage) : Zweig → Bool
+  | .kv => l.einbezogenKv && l.vertragKv
+  | .uv => l.einbezogenUv && l.vertragUvMitArbeitsunfall
+
+/-- § 18 Abs 1: Wer nur in die Unfallversicherung einbezogen ist (etwa als Ärztin), kann die private
+    Krankenversicherung nicht danach kündigen, die Unfallversicherung schon. -/
+theorem kuendigungsrecht_nur_uv :
+    kuendigungsrecht ⟨false, true, true, true⟩ .kv = false ∧ kuendigungsrecht ⟨false, true, true, true⟩ .uv = true ∧
+    kuendigungsrecht ⟨true, false, true, true⟩ .kv = true ∧ kuendigungsrecht ⟨true, true, false, false⟩ .kv = false := by
+  decide
 
 /-- § 18 Abs 1 Satz 1: Wann erlischt der Vertrag? Zum Ablauf des auf die Aufkündigung folgenden Kalendermonats.
     @key 10008423/p18/abs1/satz1 -/
@@ -226,10 +252,10 @@ theorem vertragsende_beispiele :
 
 /-- § 18 Abs 1 Satz 1: Ist die Kündigung innerhalb von sechs Monaten nach dem Eintritt der Pflichtversicherung erklärt?
     Eine Erklärungsfrist des Vertragsrechts; die Regel ist die des Zivilrechts (Parameter `r`, etwa `Regel.zivilrecht`).
-    `offen` für einen Eintritt vor dem 1. Jänner 2000 (Tageszählung).
+    `offen` für einen Eintritt vor dem 1. Jänner 2000 (Tageszählung) und für eine Erklärung vor dem Eintritt.
     @key 10008423/p18/abs1/satz1 -/
 def kuendigungRechtzeitig (k : Fristkalender) (r : Regel) (eintritt kuendigung : Datum) : Wertung :=
-  if Datum.lt eintritt ⟨2000, 1, 1⟩ || Datum.lt kuendigung ⟨2000, 1, 1⟩ then .offen
+  if Datum.lt eintritt ⟨2000, 1, 1⟩ || Datum.lt kuendigung eintritt then .offen
   else (Fristfunktion.ende (.handlung r) k (eintritt.plusMonate 6).toTag).rechtzeitig kuendigung.toTag
 
 /-- § 18 Abs 1: Sechs Monate nach dem 15. Februar 2026 ist der 15. August 2026 (Samstag, Feiertag); nach der Regel des
@@ -237,25 +263,21 @@ def kuendigungRechtzeitig (k : Fristkalender) (r : Regel) (eintritt kuendigung :
 theorem kuendigung_feiertag_grenze :
     kuendigungRechtzeitig kalender2026 Regel.zivilrecht ⟨2026, 2, 15⟩ ⟨2026, 8, 17⟩ = .ja ∧
     kuendigungRechtzeitig kalender2026 Regel.zivilrecht ⟨2026, 2, 15⟩ ⟨2026, 8, 18⟩ = .nein ∧
-    kuendigungRechtzeitig kalender2026 Regel.zivilrecht ⟨1999, 2, 15⟩ ⟨1999, 3, 1⟩ = .offen := by
+    kuendigungRechtzeitig kalender2026 Regel.zivilrecht ⟨1999, 2, 15⟩ ⟨1999, 3, 1⟩ = .offen ∧
+    kuendigungRechtzeitig kalender2026 Regel.zivilrecht ⟨2026, 2, 15⟩ ⟨2026, 2, 14⟩ = .offen := by
   decide +kernel
 
-/-- § 18 Abs 1 Satz 2: im Voraus bezahlte Prämien für die Zeit nach dem Erlöschen, die erstattet werden (Cent).
+/-- § 18 Abs 1 Satz 2: Erstattung im Voraus bezahlter Prämien für die Zeit nach dem Erlöschen (Cent), wenn der Vertrag
+    nach Satz 1 gekündigt wurde: nichts. Für andere Kündigungen sagt die Bestimmung nichts (`none`).
     @key 10008423/p18/abs1/satz2 -/
-def praemienErstattung (_bezahltFuerDanachCent : Nat) : Nat := 0
+def praemienErstattung (nach18Gekuendigt : Bool) (_bezahltFuerDanachCent : Nat) : Option Nat :=
+  if nach18Gekuendigt then some 0 else none
 
-/-- § 18 Abs 1 Satz 2: Gleich wie viel im Voraus bezahlt wurde, erstattet wird nichts; eine Million Cent und null Cent
-    ergeben dasselbe.
-    @key 10008423/p18/abs1/satz2 -/
-theorem praemien_nie_erstattet (a b : Nat) : praemienErstattung a = praemienErstattung b ∧ praemienErstattung a = 0 :=
-  ⟨rfl, rfl⟩
+/-- § 18 Abs 1 Satz 2: Nach einer Kündigung nach § 18 wird nichts erstattet, gleich wie viel im Voraus bezahlt wurde. -/
+theorem praemien_nie_erstattet (a : Nat) : praemienErstattung true a = some 0 := rfl
 
-example : praemienErstattung 1000000 = 0 := (praemien_nie_erstattet 1000000 0).2
-
-/-- § 18 Abs 1 Satz 3: Verlangt das Versicherungsunternehmen den Nachweis, ist der Bestand der Pflichtversicherung
-    nachzuweisen.
-    @key 10008423/p18/abs1/satz3 -/
-def nachweisPflicht (verlangt : Bool) : Bool := verlangt
+example : praemienErstattung true 1000000 = some 0 := praemien_nie_erstattet 1000000
+example : praemienErstattung false 1000000 = none := rfl
 
 /-- § 18 Abs 2: Auflösung der Sonderrücklage des Versicherers im `jahr`-ten folgenden Geschäftsjahr, jeweils 20 v. H.
     (Cent abgerundet, Lesart); nach dem fünften Jahr nichts mehr.
@@ -303,27 +325,31 @@ structure Pensionist where
   /-- § 25 Abs 2: am 31. Juli 1996 nach den damaligen Vorschriften als Pensionist krankenversichert. -/
   versichert1996 : Bool
 
-/-- § 4 Abs 1 und § 25 Abs 2: Unterliegt die Person als Pensionist der Krankenversicherung? Die Weitergeltung 1996 geht
-    vor; sonst genügt Z 1 oder Z 2.
+/-- § 4 Abs 1 und § 25 Abs 2: Unterliegt die Person als Pensionist der Krankenversicherung? Die Weitergeltung nach
+    § 25 Abs 2 (ab 1. August 1996) geht vor. Sonst ist Z 1 oder Z 2 nur **notwendig** („nur, wenn“): Fehlen beide, ist die
+    Antwort „nein“; ist eine erfüllt, hängt sie noch an der Krankenversicherungsregel für Pensionisten selbst
+    (`grundregel`, GSVG, nicht gelesen). `none` vor dem 1. August 1996.
     @key 10008423/p4/abs1
     @key 10008423/p25/abs2 -/
-def kvPensionist (p : Pensionist) (tag : Datum) : Option Wertung :=
-  if p.versichert1996 then some .ja
-  else (gsvgZifferMax tag).map (fun m =>
-    let z1 : Wertung := match p.gsvgZiffer with
-      | some z => Wertung.und (Wertung.ofBool (decide (1 ≤ z ∧ z ≤ m))) p.imWesentlichen
-      | none => .nein
-    Wertung.oder z1 p.verordnung)
+def kvPensionist (p : Pensionist) (tag : Datum) (grundregel : Wertung := .offen) : Option Wertung :=
+  (gsvgZifferMax tag).map (fun m =>
+    if p.versichert1996 then .ja
+    else
+      let z1 : Wertung := match p.gsvgZiffer with
+        | some z => Wertung.und (Wertung.ofBool (decide (1 ≤ z ∧ z ≤ m))) p.imWesentlichen
+        | none => .nein
+      Wertung.und (Wertung.oder z1 p.verordnung) grundregel)
 
-/-- § 4 Abs 1: Beispiele für jeden Ausgang (Lage heute). -/
+/-- § 4 Abs 1: Beispiele für jeden Ausgang. -/
 theorem kvPensionist_beispiele :
-    kvPensionist ⟨some 4, .ja, .nein, false⟩ ⟨2026, 12, 26⟩ = some .ja ∧
-    kvPensionist ⟨some 4, .ja, .nein, false⟩ ⟨1997, 6, 1⟩ = some .nein ∧
-    kvPensionist ⟨some 3, .ja, .nein, false⟩ ⟨1997, 6, 1⟩ = some .ja ∧
-    kvPensionist ⟨none, .ja, .ja, false⟩ ⟨2026, 12, 26⟩ = some .ja ∧
-    kvPensionist ⟨none, .ja, .offen, false⟩ ⟨2026, 12, 26⟩ = some .offen ∧
+    kvPensionist ⟨some 4, .ja, .nein, false⟩ ⟨2026, 12, 26⟩ .ja = some .ja ∧
+    kvPensionist ⟨some 4, .ja, .nein, false⟩ ⟨2026, 12, 26⟩ = some .offen ∧
+    kvPensionist ⟨some 4, .ja, .nein, false⟩ ⟨1997, 6, 1⟩ .ja = some .nein ∧
+    kvPensionist ⟨some 3, .ja, .nein, false⟩ ⟨1997, 6, 1⟩ .ja = some .ja ∧
+    kvPensionist ⟨none, .ja, .ja, false⟩ ⟨2026, 12, 26⟩ .ja = some .ja ∧
+    kvPensionist ⟨none, .ja, .nein, false⟩ ⟨2026, 12, 26⟩ = some .nein ∧
     kvPensionist ⟨none, .ja, .nein, true⟩ ⟨2026, 12, 26⟩ = some .ja ∧
-    kvPensionist ⟨some 4, .ja, .ja, false⟩ ⟨1990, 1, 1⟩ = none := by decide
+    kvPensionist ⟨none, .ja, .nein, true⟩ ⟨1990, 1, 1⟩ = none := by decide
 
 /-! ## § 25 Abs 3: Befreiung von Hinterbliebenen -/
 
@@ -364,14 +390,15 @@ def befreit16 : Befreiung16 → Bool
   | .alter => true
   | .weiterversicherung b => b
 
-/-- § 33 Abs 4 und § 27 Abs 3 zusammen mit § 2 und § 5: Pflicht zur Pensionsversicherung. Die Ausnahme des § 33 Abs 4
+/-- § 33 Abs 4, § 27 Abs 3 und die Befreiung nach § 25 Abs 3 (`befreit25Abs3`, siehe `befreiung25`) zusammen mit § 2 und
+    § 5: Pflicht zur Pensionsversicherung. Die Ausnahme des § 33 Abs 4
     gilt nur für Ziviltechniker mit Anspruch auf eine Eigenpension am 1. Jänner 2013. Feststehende Ausschlüsse gehen der
     offenen Wertung des § 2 vor.
     @key 10008423/p33/abs4
     @key 10008423/p27/abs3 -/
-def pvMitUebergang (l : Pflichtversicherung.Lage) (eigenpension2013 : Bool) (alt : Befreiung16) :
-    Pflichtversicherung.Pflicht :=
-  if (l.gruppe == .ziviltechniker && eigenpension2013) || befreit16 alt then .nichtVersichert
+def pvMitUebergang (l : Pflichtversicherung.Lage) (eigenpension2013 : Bool) (alt : Befreiung16)
+    (befreit25Abs3 : Bool := false) : Pflichtversicherung.Pflicht :=
+  if (l.gruppe == .ziviltechniker && eigenpension2013) || befreit16 alt || befreit25Abs3 then .nichtVersichert
   else Pflichtversicherung.pv l
 
 /-- § 33 Abs 4: Für Ziviltechniker mit Eigenpension 2013 ist das Ergebnis „nicht versichert“, gleich was die übrigen
@@ -396,6 +423,7 @@ theorem alt16_z2_endet_mit_weiterversicherung (l : Pflichtversicherung.Lage) :
 example : pvMitUebergang { Pflichtversicherung.musterApotheker with gruppe := .ziviltechniker } true .keine =
     .nichtVersichert := eigenpension2013_schlaegt_offen _ rfl _
 example : pvMitUebergang Pflichtversicherung.musterApotheker true .keine = .pflichtversichert := by decide
+example : pvMitUebergang Pflichtversicherung.musterApotheker false .keine true = .nichtVersichert := by decide
 example : pvMitUebergang { Pflichtversicherung.musterApotheker with gruppe := .ziviltechniker } false .keine =
     .pflichtversichert := by decide
 
@@ -403,23 +431,29 @@ example : pvMitUebergang { Pflichtversicherung.musterApotheker with gruppe := .z
 
 /-- § 33 Abs 5 Satz 3: Ist der Antrag, die vorläufige Beitragsgrundlage aus den Einkünften 2010 bis 2012 zu ermitteln,
     rechtzeitig? Bis zum Ablauf des Beitragsjahres, spätestens aber bis zum Stichtag (§ 113 Abs 2 GSVG): das frühere der
-    beiden (Lesart); `none` für andere Jahre als 2013 bis 2015. Der 31. Dezember war in diesen Jahren ein Werktag.
+    beiden (Lesart); `none` für andere Jahre als 2013 bis 2015. Der 31. Dezember war in diesen Jahren ein Werktag. Der
+    Stichtag ist ein Monatserster und kann auf einen freien Tag fallen; ob er sich dann verschiebt, sagt der Text nicht:
+    bis zu vier Tage danach `offen` (längste Verschiebung über ein Wochenende mit Feiertag).
     @key 10008423/p33/abs5 -/
-def antragVorlaeufigRechtzeitig (beitragsjahr : Nat) (antrag : Datum) (stichtag : Option Datum) : Option Bool :=
+def antragVorlaeufigRechtzeitig (beitragsjahr : Nat) (antrag : Datum) (stichtag : Option Datum) : Option Wertung :=
   if 2013 ≤ beitragsjahr ∧ beitragsjahr ≤ 2015 then
     let jahresende : Datum := ⟨beitragsjahr, 12, 31⟩
-    let ende := match stichtag with
-      | some s => if Datum.lt s jahresende then s else jahresende
-      | none => jahresende
-    some (Datum.le antrag ende)
+    match stichtag with
+    | some s =>
+      if Datum.lt s jahresende then
+        if Datum.le antrag s then some .ja
+        else if antrag.toTag ≤ s.toTag + 4 then some .offen else some .nein
+      else some (Wertung.ofBool (Datum.le antrag jahresende))
+    | none => some (Wertung.ofBool (Datum.le antrag jahresende))
   else none
 
-/-- § 33 Abs 5, Grenzen: Jahresende, früherer Stichtag, anderes Jahr. -/
+/-- § 33 Abs 5, Grenzen: Jahresende, früherer Stichtag (1. Juni 2014 ist ein Sonntag), anderes Jahr. -/
 theorem antrag_vorlaeufig_grenzen :
-    antragVorlaeufigRechtzeitig 2013 ⟨2013, 12, 31⟩ none = some true ∧
-    antragVorlaeufigRechtzeitig 2013 ⟨2014, 1, 1⟩ none = some false ∧
-    antragVorlaeufigRechtzeitig 2015 ⟨2015, 7, 1⟩ (some ⟨2015, 6, 1⟩) = some false ∧
-    antragVorlaeufigRechtzeitig 2015 ⟨2015, 6, 1⟩ (some ⟨2015, 6, 1⟩) = some true ∧
-    antragVorlaeufigRechtzeitig 2016 ⟨2016, 1, 1⟩ none = none := by decide
+    antragVorlaeufigRechtzeitig 2013 ⟨2013, 12, 31⟩ none = some .ja ∧
+    antragVorlaeufigRechtzeitig 2013 ⟨2014, 1, 1⟩ none = some .nein ∧
+    antragVorlaeufigRechtzeitig 2015 ⟨2015, 6, 1⟩ (some ⟨2015, 6, 1⟩) = some .ja ∧
+    antragVorlaeufigRechtzeitig 2015 ⟨2015, 6, 2⟩ (some ⟨2015, 6, 1⟩) = some .offen ∧
+    antragVorlaeufigRechtzeitig 2015 ⟨2015, 7, 1⟩ (some ⟨2015, 6, 1⟩) = some .nein ∧
+    antragVorlaeufigRechtzeitig 2016 ⟨2016, 1, 1⟩ none = none := by decide +kernel
 
 end AustrianLawLean.FSVG.Einbeziehung
