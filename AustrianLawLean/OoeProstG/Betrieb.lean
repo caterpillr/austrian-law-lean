@@ -191,7 +191,7 @@ theorem strafregister_ein_monat :
     strafregisterAktuell ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some true ∧
     strafregisterAktuell ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ = some false := by decide +kernel
 
-/-- § 7 Abs 2 Z 2 zweiter Halbsatz: Von Personen, die nicht oder noch nicht fünf Jahre in Österreich wohnhaft sind, ist auch eine
+/-- § 7 Abs 2 Z 2 zweiter Halbsatz: Von Personen, die nicht oder noch nicht fünf Jahre in Österreich wohnhaft sind, ist eine
 Strafregisterbescheinigung ihres Herkunftsstaats beizubringen. `wohnhaftSeit` ist `none` für nicht in Österreich wohnhafte
 Personen. Fünf Jahre sind sechzig Monate ab dem Beginn des Wohnsitzes (Lesart). -/
 def herkunftsBescheinigungNoetig (antrag : Datum) (wohnhaftSeit : Option Datum) : Option Bool :=

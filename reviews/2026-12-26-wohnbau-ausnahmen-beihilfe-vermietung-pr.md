@@ -42,3 +42,8 @@ Grenztage (§ 18 Abs 3 TWFG: 1./2./3. 3. 2026; § 3 Abs 3 Vorarlberg: 4./5. 4. 2
 | F3 | Antwort „Offen“, § 18 Abs 4 genannt. |
 | F4 | `ablehnungWegenFalscherAngaben` hat einen Stichtag (vor 2025 `none`). |
 | Klasse 4 | K-WBFG-Frage auf die Errichtungsförderung beschränkt; Befunde, `jungfamilie` und `antragEingebracht` präzisiert. Die Frage zur Gleichstellung bleibt, ihr Text nennt Voraussetzung und Lesart. |
+
+## Schlussdurchsicht
+
+Alle Aussagen noch einmal gegen den Gesetzestext gelesen. Kein Fund der Klasse 1 oder 2. Ergänzt: Der Kopf von `KtnWBFG.Nutzung` nennt
+§ 50 Abs 7 (im III. Abschnitt entscheidet das Wohnbauprogramm, nicht der Antragstag) als nicht geprüfte Voraussetzung.

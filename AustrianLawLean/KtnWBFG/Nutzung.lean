@@ -42,6 +42,8 @@ Zitate (wörtlich, Auszüge in „…“):
 § 5), `zweiteWohnungFuer` und `vermietungVoraussetzungen` ab dem 1. Jänner 2018 (§§ 14 und 33), `antragEingebracht` und `ablehnungWegenFalscherAngaben` ab dem
 1. Jänner 2025 (§ 42). `vermietungVoraussetzungen`, `aufgabePflicht`, `aufgabeRechtzeitig` und `zweiteWohnungFuer` antworten außerdem nur
 für Förderungen, die nach dem 1. Jänner 2018 beantragt wurden (§ 50 Abs 6: Für frühere Vorhaben gilt das frühere Recht). Vorher `none`; die früheren Fassungen sind nicht modelliert.
+Nicht geprüft ist § 50 Abs 7: Im III. Abschnitt (mehrgeschoßiger Wohnbau) entscheidet statt des Antragstags das Wohnbauprogramm (ab 2018 dieses
+Gesetz, siehe `KtnWBFG.Kuendigung`); die Funktionen setzen ein Vorhaben voraus, für das der Antragstag zählt.
 
 ## Rechtsprechung
 

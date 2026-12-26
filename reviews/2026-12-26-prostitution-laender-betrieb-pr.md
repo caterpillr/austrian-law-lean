@@ -63,3 +63,11 @@ Abstand zu prüfen ist (ein konstantes `some true`).
 | 4 | Befund nennt die drei Werbeträger und lässt die echte Stellenanzeige offen. |
 | 5 | Befund sagt, dass das Modell die Voraussetzungen dort nicht prüft. |
 | Klasse 4 | Docstrings zu `werbung_bei_kindern`, `zutrittZuUntersagen`, `verordnungGilt` berichtigt; die zwei übrigen Punkte sind im Docstring offengelegt und bleiben. |
+
+## Schlussdurchsicht
+
+Alle Aussagen der vier Module noch einmal gegen den Gesetzestext gelesen. Kein Fund der Klasse 1 oder 2. Geändert:
+
+* `WrProstG.Betrieb.darfBetreiben` kennt jetzt auch § 11 Abs 2 (Auftrag nicht fristgerecht erfüllt: weitere Verwendung unzulässig, `nein`).
+* `OoeProstG.Betrieb.herkunftsBescheinigungNoetig`: ‚auch‘ gestrichen; § 7 Abs 2 Z 2 sagt nicht, ob die Bescheinigung des Herkunftsstaats
+  zusätzlich zur österreichischen beizubringen ist.

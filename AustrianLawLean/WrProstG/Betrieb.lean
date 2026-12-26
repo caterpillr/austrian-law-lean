@@ -70,7 +70,7 @@ widerspräche dem zweiten Halbsatz. Das Modell gibt für ein Lokal, dessen Betri
 * § 7 Abs 1 (Beilagen der Anzeige), Abs 2 lit a und g, Abs 3 Satz 1 und 2, Abs 4 bis 6 und § 7 Abs 3a (siehe `WrProstG.Querschnitt`).
 * § 8 Abs 2 (juristische Personen und Personengesellschaften).
 * § 8 Abs 4 Satz 2 und Abs 5 (Bestellung für mehrere Lokale derselben Person, Anordnungsbefugnis).
-* § 13 (Untersagung), § 15 Abs 1, 2, 4 bis 6 (Zutritt, Zwang), § 17 Abs 9 bis 12, § 18.
+* § 11 Abs 1 (Erteilung von Aufträgen), § 13 (Untersagung), § 15 Abs 1, 2, 4 bis 6 (Zutritt, Zwang), § 17 Abs 9 bis 12, § 18.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -167,11 +167,15 @@ structure Betriebslage where
   untersagt : Bool
   /-- § 14 und § 17 Abs 2 lit e: Das Lokal ist behördlich geschlossen. -/
   geschlossen : Bool
+  /-- § 11 Abs 2: Ein Auftrag nach § 11 Abs 1 (Einrichtungen und Vorkehrungen) wurde nicht fristgerecht erfüllt; ab dann ist die
+  weitere Verwendung zur Ausübung der Prostitution unzulässig. -/
+  auftragNichtErfuellt : Bool
 
 /-- Eine Lage, in der betrieben werden darf. -/
 def beispielBetriebslage : Betriebslage :=
   { kenntnisnahmeRechtskraeftig := true, stilllegungOhneNeueKenntnisnahme := false,
-    wechselOhneNeueKenntnisnahme := false, untersagt := false, geschlossen := false }
+    wechselOhneNeueKenntnisnahme := false, untersagt := false, geschlossen := false,
+    auftragNichtErfuellt := false }
 
 /-- § 7 Abs 3b letzter Satz: Ist die Kenntnisnahme erloschen, weil das Lokal mehr als ein Jahr nicht betrieben wurde?
 `letzterBetrieb` ist der letzte Betriebstag (bei einem noch nie begonnenen Lokal ist die Frage nicht geregelt). Das Jahr wird als
@@ -188,10 +192,11 @@ theorem kenntnisnahme_jahr_grenze :
 
 /-- § 7 Abs 3, 3b, 3c und § 13 Abs 6: Darf das Lokal betrieben werden? `erloschen` ist das Ergebnis von `kenntnisnahmeErloschen`
 (Abs 3b letzter Satz). Die vollstreckbare Untersagung, die Schließung und die fehlende Kenntnisnahme ergeben `nein`; sonst folgt das
-Ergebnis dem Erlöschen. Aufträge nach § 11 und die Voraussetzungen einer Schließung nach § 14 sind nicht geprüft. -/
+Ergebnis dem Erlöschen. Ein nicht fristgerecht erfüllter
+Auftrag (§ 11 Abs 2) ergibt ebenfalls `nein`. Die Voraussetzungen einer Untersagung oder Schließung sind nicht geprüft. -/
 def darfBetreiben (b : Betriebslage) (erloschen : Wertung) : Wertung :=
   if !b.kenntnisnahmeRechtskraeftig || b.stilllegungOhneNeueKenntnisnahme || b.wechselOhneNeueKenntnisnahme || b.untersagt
-      || b.geschlossen then .nein
+      || b.geschlossen || b.auftragNichtErfuellt then .nein
   else Wertung.nicht erloschen
 
 /-- Ohne rechtskräftige Kenntnisnahme wird nie betrieben, gleich was sonst gilt. -/
@@ -205,6 +210,7 @@ example : darfBetreiben beispielBetriebslage .nein = .ja ∧ darfBetreiben beisp
     darfBetreiben { beispielBetriebslage with stilllegungOhneNeueKenntnisnahme := true } .nein = .nein ∧
     darfBetreiben { beispielBetriebslage with untersagt := true } .nein = .nein ∧
     darfBetreiben { beispielBetriebslage with geschlossen := true } .nein = .nein ∧
+    darfBetreiben { beispielBetriebslage with auftragNichtErfuellt := true } .nein = .nein ∧
     darfBetreiben { beispielBetriebslage with kenntnisnahmeRechtskraeftig := false } .nein = .nein := by decide
 
 /-- § 7 Abs 2 lit b: Ist eine Stilllegung anzuzeigen („mehr als drei Monate andauernde“, beabsichtigt oder schon erfolgt)?
