@@ -163,3 +163,48 @@ K1: 0 · K2: 13 · K3: 6 · K4: 6
 
 ## Urteil
 **Nach kleinem Fix.** Alle 44 Beträge stimmen; die K2 sind fast durchwegs ein Satz auf der Seite oder in den Fällen.
+
+## Erledigung
+
+26. Dezember 2026. Die Befunde wurden am Normtext geprüft.
+
+| Befund | Erledigung |
+|---|---|
+| B1 | Satz zur Obergrenze unter der Tabelle; `ASVG.RezeptgebuehrAufwertung.obergrenzeHunderttausendstel`. |
+| B2 | § 823 verweist nur auf den ersten Satz des § 108h Abs 1a. Die Seite sagt, dass für Witwen- und Waisenpensionen eine eigene Regel gilt; im Modul steht es als Wortlautfrage. |
+| B3 | Satz auf der Seite nach §§ 471f ff. „Oft erst im Nachhinein“ nicht übernommen (Fälligkeit nicht geprüft). |
+| B4 | Eigene Obergrenze und Beitragspflicht (§ 54) genannt. |
+| B5 | Zeilenbezeichnung geändert. |
+| B6 | Antrag, ‚überwiegend‘ und Vorjahreseinkommen ergänzt. |
+| B7, B8, B9, B10 | Bedingung in Zeile oder Satz ergänzt. |
+| B11 | ‚Seither nur noch digital‘; Fortgeltung der Verordnung 2025 als Lesart. |
+| B12 | Frage (`frage_hbg_2027_hoeher`) und die drei Fälle auf den Stand gebracht. `Faelle.Abgabenexekution` rechnet mit dem Richtsatz 2027: 254,50 Euro pfändbar, am selben Tag 159,06 und 95,43 Euro. CORRECTIONS.md ergänzt. |
+| B13 | `hbgTagFuer 2027` = 247 Euro (`hbgTagFuer_2027`), `Aenderungen` und Kopftexte nachgezogen. Der Schnappschuss der Prüfungsseite bleibt unverändert: Vorher wie nachher dieselbe Ausgabe. |
+| B14 | Fachfunktionen mit Jahr und `Option` (`…ImJahr…`) für Familienbeihilfe, Zuschläge, Kinderbetreuungsgeld, Pendlereuro, Familienbonus, Reisedokumente, ORF. Die Frage zur Familienbeihilfe stützt sich darauf. |
+| B15 | Nichts weiter geändert: Für die übrigen Konstanten (Geringfügigkeit, Wochengeld, Selbstversicherung, Richtsätze, Pflegegeld) gibt es keine Fachfunktion mit Stichtag; sie einzuführen wäre ein Umbau. |
+| B16 | Links ergänzt (§ 810, BGBl. II 386/2026, Verordnung §§ 1, 3, 4, § 9a FLAG, §§ 2 und 24 KBGG, § 11 BStMG). Der Spitalsbeitrag behält den Modell-Link. |
+| B17 | Die Fließtext-Zahlen hängen im Test an Modulkonstanten. Der Test gibt einen Hinweis, wenn `stand/` zu einer verlinkten Fassung eine Nachfolgerin kennt (das Ablaufdatum steht dort nicht). |
+| B18 | Anleitung im Kopf des Tests ergänzt. |
+| B19 | `@key` und `@nicht-modelliert` in `ASVG.Pensionsanpassung2027`. |
+| B20 | ‚befristet bis 2029‘. |
+| B21 | Link auf die geltende Fassung. |
+| B22, B23 | Je ein Zusatz. |
+| B24 | Formulierungen und Link auf die Fragen-Unterseite; Fristen-Link entfernt. |
+| B25 | An den genannten Stellen kurzer Zusatz mit dem Stand seit BGBl. II Nr. 386/2026; keine neuen Rechenwege. |
+
+Aufgenommen: Obergrenze der Rezeptgebühr, Service-Entgelt, Pensionistenabsetzbetrag, erhöhte Familienbeihilfe. Zur Sozialhilfe
+steht nur ein Satz ohne Betrag: Die unter „Fehlendes“ genannten 1 308,39 Euro sind der Richtsatz vor Krankenversicherung, § 5
+SH-GG knüpft an den Netto-Richtsatz an. Kilometergeld nicht aufgenommen (Wert 2027 nicht belegt). Die Motorrad-Vignette bleibt.
+
+**Zehn Probeänderungen**, alle vom Seitentest erkannt: Pensionssatz 2,95 %, Rezeptgebühr 2027 auf der Seite, Zuverdienstgrenzen
+18 000 (Seite) und 8 600 (Modul), Einkommensgrenze 55 000, Richtsatzfaktor, Aufwertungszahl, Anpassungsfaktor, Obergrenze
+Rezeptgebühr (je Modul), ausgetauschter Link.
+
+**Mutation** (neue und geänderte Definitionen): Familienbeihilfe 16/16, Absetzbeträge 19/19, Reisedokumente 8/8, ORF 8/8,
+Mehrkindzuschlag 3/3, Richtsatzfaktor 2/2 getötet. Kinderbetreuungsgeld nach neuem Grenzsatz 22/23 (Überlebender: Vorgabe
+`individuell` 0 → 1, gleichwertig). Rezeptgebühr: 1 Überlebender (Service-Entgelt 2026 um einen Cent, gebunden durch
+`Betraege.Uebersicht.zeileServiceEntgelt`). Pensionsanpassung: 2 gleichwertige. Arbeitsvertragscheck: 5 Überlebende an den
+unveränderten Zeilen 2015 und 2016, die neue Zeile 2027 ist gebunden. Übersicht: Überlebende gleichwertig (Nachbarjahr mit
+gleichem Wert, Alter derselben Stufe).
+
+**Offen:** Vignettenpreise 2027, Betrag der Sozialhilfe, Kilometergeld, Zahlungsweg bei mehreren geringfügigen Beschäftigungen.
