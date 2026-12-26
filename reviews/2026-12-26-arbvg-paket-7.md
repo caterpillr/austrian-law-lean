@@ -121,3 +121,7 @@ Kenntnis). Die nach dem Review geänderten Definitionen wurden neu mutiert, Erge
 
 Die Signaturen der Pakete 1 bis 6 sind unverändert; geändert wurde dort nur die innere Schreibweise von `seAbbruchbeschluss`
 (gleiches Ergebnis) und die Schlüsselzuordnung zu § 272. Keine veröffentlichten Ergebnisse geändert.
+
+## Gate
+
+Volles Gate am 26. Dezember 2026 auf `101ca1edc`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
