@@ -1,5 +1,6 @@
 import AustrianLawLean.KOVG.Leistungsbetrag
 import AustrianLawLean.KOVG.Zusatzrente
+import AustrianLawLean.KOVG.Witwenrente
 
 /-!
 # Diätzuschuss für Hinterbliebene, Sterbegeld, Sterbevierteljahr, Bezug nach dem Tod (§§ 46b bis 48a KOVG 1957)
@@ -56,12 +57,13 @@ Waisen nicht in häuslicher Gemeinschaft lebten), ist das Sterbegeld `offen` (`o
   Hinterbliebenenrente (`sterbegeld_entfaellt`, `anrechnung_seit_2015`).**
 * **Stirbt ein Hinterbliebener mit Anspruch auf Hinterbliebenenrente, bleibt das halbe Sterbegeld (`hinterbliebener_halb`):**
   Für diesen Tod entsteht kein Sterbevierteljahr.
-* **Wer beim Tod nicht anspruchsberechtigt, aber unterhaltsberechtigt oder im Haushalt war, rückt bei einer offenen
-  Geldleistung in der Reihenfolge des § 48a nach (`reihenfolge_beispiele`).**
+* **Eine noch nicht ausgezahlte Geldleistung steht nach dem Tod zuerst dem Ehegatten (eingetragenen Partner) zu, dann den
+  Kindern und weiteren Angehörigen; wer weder unterhaltsverbunden noch im Haushalt war, wird übergangen
+  (`reihenfolge_beispiele`).**
 
-**Annahmen:** (1) Beträge in halben Cent, damit die Hälfte von 936,03 € nicht gerundet werden muss (`halbcent`); das Gesetz
-nennt keine Rundung. (2) § 47 Abs 3 ‚in halber Höhe des sich aus Abs. 2 ergebenden Betrages‘ wird als Hälfte nach der
-Anrechnung gelesen. (3) Die Monatsbeträge des § 48 Abs 1 sind eine Summe als Eingabe. (4) Der Diätzuschuss folgt den Gruppen
+**Annahmen:** (1) Geldleistungen werden nach § 67 auf volle 10 Cent gerundet (936,03 € zu 936,00 €, die Hälfte 468,015 € zu
+468,00 €). (2) § 47 Abs 3 ‚in halber Höhe des sich aus Abs. 2 ergebenden Betrages‘ wird als Hälfte nach der
+Anrechnung gelesen. (2a) § 111 Abs 2 erstreckt §§ 46b bis 48a auf eingetragene Partner; der Ehegatte steht hier auch für sie. (3) Die Monatsbeträge des § 48 Abs 1 sind eine Summe als Eingabe. (4) Der Diätzuschuss folgt den Gruppen
 des § 14 (`Zusatzrente.diaetGruppe`): § 46b Abs 1 nennt dieselben Beträge und dieselben Krankheiten.
 
 ## Nicht modelliert
@@ -81,23 +83,26 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.KOVG.Sterbefall
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.KOVG.Witwenrente (runden10)
 open AustrianLawLean.KOVG.Zusatzrente (Erkrankung diaetGruppe diaetBetragCent)
 open AustrianLawLean.KOVG.Leistungsbetrag (zeitpunktSterbevierteljahr)
 
 /-- § 46b Abs 1 KOVG: monatlicher Diätzuschuss in Cent für Hinterbliebene. `zurErhoehtenRente`: Sie beziehen die Zusatzrente
-(§ 35 Abs 3), die erhöhte Waisenrente (§ 42 Abs 3) oder die Elternrente (§ 46); auf Antrag. `none`: kein Anspruch oder Jahr
+(§ 35 Abs 3), die erhöhte Waisenrente (§ 42 Abs 3) oder die Elternrente (§ 46); auf Antrag; `verordnet`: Die
+Diätverpflegung ist verordnet. `none`: kein Anspruch oder Jahr
 nicht erfasst.
 @key 10008166/p46b/abs1 -/
-def diaetCent (stichtag : Datum) (zurErhoehtenRente beantragt : Bool) (e : Erkrankung) : Option Nat :=
-  if !(zurErhoehtenRente && beantragt) then none else (diaetGruppe e).bind (diaetBetragCent stichtag)
+def diaetCent (stichtag : Datum) (verordnet zurErhoehtenRente beantragt : Bool) (e : Erkrankung) : Option Nat :=
+  if !(verordnet && zurErhoehtenRente && beantragt) then none else (diaetGruppe e).bind (diaetBetragCent stichtag)
 
 /-- § 46b Abs 1: Zucker 70 vH und Dialyse 147,10 €, ohne Zusatzrente oder Antrag nichts. -/
 theorem diaet_beispiele :
-    diaetCent ⟨2026, 1, 1⟩ true true (.zuckerkrankheit 70) = some 14710 ∧
-    diaetCent ⟨2026, 1, 1⟩ true true .nierenMitDialyse = some 14710 ∧
-    diaetCent ⟨2026, 1, 1⟩ true true (.magenDarmLeberNieren 40) = none ∧
-    diaetCent ⟨2026, 1, 1⟩ false true .nierenMitDialyse = none ∧
-    diaetCent ⟨2026, 1, 1⟩ true false .nierenMitDialyse = none := by decide
+    diaetCent ⟨2026, 1, 1⟩ true true true (.zuckerkrankheit 70) = some 14710 ∧
+    diaetCent ⟨2026, 1, 1⟩ true true true .nierenMitDialyse = some 14710 ∧
+    diaetCent ⟨2026, 1, 1⟩ true true true (.magenDarmLeberNieren 40) = none ∧
+    diaetCent ⟨2026, 1, 1⟩ true false true .nierenMitDialyse = none ∧
+    diaetCent ⟨2026, 1, 1⟩ true true false .nierenMitDialyse = none ∧
+    diaetCent ⟨2026, 1, 1⟩ false true true .nierenMitDialyse = none := by decide
 
 /-- § 46b Abs 2 Satz 1: Bei mehreren Versorgungsleistungen gebührt der Zuschuss nur zu einer.
 @key 10008166/p46b/abs2 -/
@@ -118,9 +123,9 @@ inductive Verstorben where
   | sonst
   deriving DecidableEq, Repr
 
-/-- Das Sterbegeld; Beträge in halben Cent. -/
+/-- Das Sterbegeld; Beträge in Cent. -/
 inductive Sterbegeld where
-  | betrag (halbcent : Nat)
+  | betrag (cent : Nat)
   /-- § 47 begründet keinen Anspruch. -/
   | keinAnspruch
   /-- § 113k: entfällt. -/
@@ -129,13 +134,13 @@ inductive Sterbegeld where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 47 Abs 2 und 3 KOVG: das Sterbegeld ohne § 113k in halben Cent nach Anrechnung sonstiger einmaliger Leistungen
+/-- § 47 Abs 2 und 3 und § 67 KOVG: das Sterbegeld ohne § 113k in Cent nach Anrechnung sonstiger einmaliger Leistungen
 `angerechnet` (in Cent; das Sterbevierteljahr zählt nicht).
 @key 10008166/p47/abs2
 @key 10008166/p47/abs3 -/
 def sterbegeldOhne113k (v : Verstorben) (angerechnet : Nat) : Option Nat :=
-  let voll := (93603 - angerechnet) * 2
-  let halb := 93603 - angerechnet
+  let voll := runden10 (93603 - angerechnet)
+  let halb := ((93603 - angerechnet) + 10) / 20 * 10
   match v with
   | .beschaedigterFolge => some voll
   | .schwerbeschaedigterOhneFolge true => some voll
@@ -158,9 +163,9 @@ def sterbegeld (tod : Datum) (v : Verstorben) (angerechnet : Nat) (vierteljahrAn
 
 /-- § 47 und § 113k: vor und nach dem 1. 7. 2015. -/
 theorem sterbegeld_entfaellt :
-    sterbegeld ⟨2015, 6, 30⟩ .beschaedigterFolge 0 true = some (.betrag 187206) ∧
+    sterbegeld ⟨2015, 6, 30⟩ .beschaedigterFolge 0 true = some (.betrag 93600) ∧
     sterbegeld ⟨2015, 7, 1⟩ .beschaedigterFolge 0 true = some .entfaellt ∧
-    sterbegeld ⟨2015, 6, 30⟩ (.schwerbeschaedigterOhneFolge false) 0 true = some (.betrag 93603) ∧
+    sterbegeld ⟨2015, 6, 30⟩ (.schwerbeschaedigterOhneFolge false) 0 true = some (.betrag 46800) ∧
     sterbegeld ⟨2015, 6, 30⟩ .beschaedigterFolge 93603 true = some (.betrag 0) ∧
     sterbegeld ⟨2026, 1, 1⟩ .sonst 0 false = some .keinAnspruch ∧
     sterbegeld ⟨2001, 12, 31⟩ .beschaedigterFolge 0 false = none := by decide
@@ -169,9 +174,9 @@ theorem sterbegeld_entfaellt :
 theorem ohne_vierteljahr_offen :
     sterbegeld ⟨2020, 1, 1⟩ .beschaedigterFolge 0 false = some .offen := by decide
 
-/-- § 47 Abs 3 mit § 113k: Der Tod eines Hinterbliebenen führt weiterhin zum halben Sterbegeld (468,015 €). -/
+/-- § 47 Abs 3 mit § 113k: Der Tod eines Hinterbliebenen führt weiterhin zum halben Sterbegeld (gerundet 468,00 €). -/
 theorem hinterbliebener_halb :
-    sterbegeld ⟨2026, 1, 1⟩ .hinterbliebener 0 false = some (.betrag 93603) := by decide
+    sterbegeld ⟨2026, 1, 1⟩ .hinterbliebener 0 false = some (.betrag 46800) := by decide
 
 /-- § 47 Abs 4 KOVG: Bezugsberechtigt sind nacheinander der Ehegatte und die waisenrentenberechtigten Kinder, sofern sie die
 Bestattungskosten bestritten haben.
@@ -184,14 +189,14 @@ theorem bezieher_beispiele :
     sterbegeldBezieher true true = some "Ehegatte" ∧ sterbegeldBezieher false true = some "Waisen" ∧
     sterbegeldBezieher false false = none := by decide
 
-/-- § 48 Abs 1 Satz 1 KOVG: dreieinhalbfache Höhe der im Sterbemonat gebührenden Beträge (`monat`: Summe in Cent), in halben
-Cent. `none` vor dem 1. 1. 2002.
+/-- § 48 Abs 1 Satz 1 und § 67 KOVG: dreieinhalbfache Höhe der im Sterbemonat gebührenden Beträge (`monat`: Summe in Cent),
+gerundet. `none` vor dem 1. 1. 2002.
 @key 10008166/p48/abs1/satz1 -/
-def vierteljahrHalbcent (tod : Datum) (monat : Nat) : Option Nat :=
-  if Datum.lt tod ⟨2002, 1, 1⟩ then none else some (7 * monat)
+def vierteljahrCent (tod : Datum) (monat : Nat) : Option Nat :=
+  if Datum.lt tod ⟨2002, 1, 1⟩ then none else some (runden10 (7 * monat / 2))
 
 /-- § 48 Abs 1: 1 000,00 € im Sterbemonat ergeben 3 500,00 €. -/
-theorem vierteljahr_beispiel : vierteljahrHalbcent ⟨2026, 1, 1⟩ 100000 = some 700000 := by decide
+theorem vierteljahr_beispiel : vierteljahrCent ⟨2026, 1, 1⟩ 100000 = some 350000 := by decide
 
 /-- § 48 Abs 1 Satz 2 mit § 113k Satz 1: Ist das Sterbevierteljahr auf die Hinterbliebenenrente anzurechnen?
 @key 10008166/p48/abs1/satz2 -/
@@ -200,23 +205,23 @@ def anrechnung (tod : Datum) : Bool := Datum.lt tod zeitpunktSterbevierteljahr
 /-- Für Todesfälle ab dem 1. 7. 2015 wird nicht angerechnet. -/
 theorem anrechnung_seit_2015 : anrechnung ⟨2015, 6, 30⟩ = true ∧ anrechnung ⟨2015, 7, 1⟩ = false := by decide
 
-/-- § 48 Abs 2 KOVG: Bezugsberechtigt ist der Ehegatte oder die waisenrentenberechtigten Kinder, die mit dem Verstorbenen in
-häuslicher Gemeinschaft gelebt haben, oder wenn dieser auf Dauer in einem Alters- oder Pflegeheim war und seit der Aufnahme
-nicht mehr als sechs Monate verstrichen sind (`heimSeit`). Der Fall, dass am Tag der Aufnahme eine Gemeinschaft bestand, ist
-`gemeinschaftVorHeim`.
+/-- § 48 Abs 2 KOVG: Bezugsberechtigt sind Ehegatte oder waisenrentenberechtigte Kinder, die mit dem Verstorbenen in
+häuslicher Gemeinschaft gelebt haben; die Berechtigung besteht auch, wenn der Verstorbene beim Tod auf Dauer in einem Alters-
+oder Pflegeheim war und seit der Aufnahme (`heimSeit`) nicht mehr als sechs Monate verstrichen sind. Eine frühere
+Gemeinschaft verlangt der Wortlaut dafür nicht (VwGH 0792/70 zur früheren Fassung: Die Heimaufnahme auf Dauer hebt die
+Gemeinschaft auf).
 @key 10008166/p48/abs2 -/
-def vierteljahrBerechtigt (tod : Datum) (gemeinschaftBeimTod gemeinschaftVorHeim : Bool) (heimSeit : Option Datum) : Bool :=
-  gemeinschaftBeimTod ||
-    (gemeinschaftVorHeim && match heimSeit with
-      | some a => Datum.le tod (Datum.plusMonate a 6)
-      | none => false)
+def vierteljahrBerechtigt (tod : Datum) (gemeinschaftBeimTod : Bool) (heimSeit : Option Datum) : Bool :=
+  gemeinschaftBeimTod || match heimSeit with
+    | some a => Datum.le tod (Datum.plusMonate a 6)
+    | none => false
 
 /-- § 48 Abs 2: genau sechs Monate nach der Heimaufnahme noch berechtigt, einen Tag später nicht. -/
 theorem heim_sechs_monate :
-    vierteljahrBerechtigt ⟨2026, 7, 10⟩ false true (some ⟨2026, 1, 10⟩) = true ∧
-    vierteljahrBerechtigt ⟨2026, 7, 11⟩ false true (some ⟨2026, 1, 10⟩) = false ∧
-    vierteljahrBerechtigt ⟨2026, 7, 10⟩ false false (some ⟨2026, 1, 10⟩) = false ∧
-    vierteljahrBerechtigt ⟨2026, 7, 10⟩ true false none = true := by decide
+    vierteljahrBerechtigt ⟨2026, 7, 10⟩ false (some ⟨2026, 1, 10⟩) = true ∧
+    vierteljahrBerechtigt ⟨2026, 7, 11⟩ false (some ⟨2026, 1, 10⟩) = false ∧
+    vierteljahrBerechtigt ⟨2026, 7, 10⟩ false none = false ∧
+    vierteljahrBerechtigt ⟨2026, 7, 10⟩ true none = true := by decide
 
 /-- § 48a Abs 1 KOVG: die Reihenfolge der Bezugsberechtigten einer fälligen, noch nicht ausgezahlten Geldleistung. -/
 inductive Klasse where

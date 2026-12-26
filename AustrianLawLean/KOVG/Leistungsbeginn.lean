@@ -33,6 +33,8 @@ Auszahlungstag wird für Jahre ab 2000 gerechnet.
 
 * VwGH 89/09/0115, 22. 2. 1990: Ein Antrag auf Rentengewährung wirkt nicht zurück, soweit das Gesetz es nicht ausdrücklich
   anordnet.
+* VwGH 92/09/0117, 29. 9. 1992: Vom Rückersatz befreit nur, wenn beide Voraussetzungen (kein Verschulden, gutgläubiger
+  Empfang) gegeben sind; die Verletzung der Anzeigepflicht nach § 53 ist bereits ein Verschulden.
 
 ## Befunde
 
@@ -48,10 +50,14 @@ Jahres kommt, wird nach § 33 Abs 2 AVG und Art 5 EuFrÜb gerechnet; gehen die b
 `offen`. (3) § 54 Abs 1 ‚für einen Zeitraum von drei Jahren, gerechnet vom Ersten des Monates an‘ wird als die drei Jahre
 vor diesem Tag gelesen; Leistungen ab diesem Tag sind `offen`. (4) § 55b Abs 1: ‚um je 10 vH dieses Anspruches‘ mindert die
 50 vH für jeden weiteren Angehörigen. (5) Beim vorhergehenden Werktag ist offen, ob ein Samstag zählt; das Modell gibt dann
-beide Tage (`Ende`).
+beide Tage (`Ende`). Ob der Karfreitag selbst als Werktag gilt, ist nicht offen geführt: Er wird als Tag behandelt, an dem
+nicht ausgezahlt wird, weil § 66 Abs 2 ihn nennt (Lesart). (6) Die Neubemessung nach § 52 Abs 3 Z 4 und 5 endet mit § 113j
+Abs 1 Z 3.
 
 ## Nicht modelliert
 
+* § 62 (Ablehnung oder Einstellung bei verweigerter Untersuchung oder Angaben, ohne Nachzahlung), § 64a (Zusammentreffen
+  mehrerer Ansprüche nach dem KOVG), § 109 (Sonderzahlungen am 1. Mai und 1. Oktober).
 * § 52 Abs 1 (unbefristete Zuerkennung, Bescheide vor 1954), Abs 2 Satz 2 (Glaubhaftmachung).
 * § 53 Satz 2 (Schadenersatz aus der Unterlassung), § 54 Abs 2 bis 4 (Aufrechnung, Stundung, Raten, Härte).
 * § 54a (Übergang von Pensionsansprüchen), § 55 (Pfändung: Exekutionsordnung; Abtretung mit Zustimmungsfiktion), § 55a
@@ -164,7 +170,8 @@ inductive Aenderung where
   deriving DecidableEq, Repr
 
 /-- § 52 Abs 3 KOVG: Ab wann wirkt die Änderung? Z 1: Die Einstellung oder Herabsetzung wird mit Ablauf des Monats nach dem
-Zustellungsmonat wirksam, also ab dem Ersten des übernächsten Monats. § 8a Abs 2 und § 29 sind vorbehalten.
+Zustellungsmonat wirksam, also ab dem Ersten des übernächsten Monats. § 8a Abs 2 und § 29 sind vorbehalten. `none` vor dem
+1. 7. 2005 und für Z 4 und Z 5 seit § 113j (keine Neubemessung einkommensabhängiger Renten).
 @key 10008166/p52/abs2/satz1
 @key 10008166/p52/abs3
 @key 10008166/p52/abs3/z1
@@ -172,18 +179,24 @@ Zustellungsmonat wirksam, also ab dem Ersten des übernächsten Monats. § 8a Ab
 @key 10008166/p52/abs3/z3
 @key 10008166/p52/abs3/z4
 @key 10008166/p52/abs3/z5 -/
-def wirksamAb : Aenderung → Datum
-  | .allgemein d => folgemonat d
-  | .herabsetzung z => folgemonat (folgemonat z)
-  | .erhoehung g => folgemonat g
-  | .einkommensgesetz e => ersterDesMonats e
-  | .familienzulage z => ersterDesMonats z
+def wirksamAb (stichtag : Datum) (a : Aenderung) : Option Datum :=
+  if Datum.lt stichtag ⟨2005, 7, 1⟩ then none
+  else match a with
+  | .allgemein d => some (folgemonat d)
+  | .herabsetzung z => some (folgemonat (folgemonat z))
+  | .erhoehung g => some (folgemonat g)
+  | .einkommensgesetz e => if Datum.lt stichtag zeitpunkt then some (ersterDesMonats e) else none
+  | .familienzulage z => if Datum.lt stichtag zeitpunkt then some (ersterDesMonats z) else none
 
-/-- § 52 Abs 3: alle fünf Fälle am 15. 3. 2026. -/
+/-- § 52 Abs 3: alle fünf Fälle am 15. 3. 2016, die einkommensbezogenen seit 2017 nicht mehr. -/
 theorem wirksam_beispiele :
-    wirksamAb (.allgemein ⟨2026, 3, 15⟩) = ⟨2026, 4, 1⟩ ∧ wirksamAb (.herabsetzung ⟨2026, 3, 15⟩) = ⟨2026, 5, 1⟩ ∧
-    wirksamAb (.erhoehung ⟨2026, 3, 15⟩) = ⟨2026, 4, 1⟩ ∧ wirksamAb (.einkommensgesetz ⟨2026, 3, 15⟩) = ⟨2026, 3, 1⟩ ∧
-    wirksamAb (.familienzulage ⟨2026, 3, 15⟩) = ⟨2026, 3, 1⟩ := by decide
+    wirksamAb ⟨2016, 3, 15⟩ (.allgemein ⟨2016, 3, 15⟩) = some ⟨2016, 4, 1⟩ ∧
+    wirksamAb ⟨2016, 3, 15⟩ (.herabsetzung ⟨2016, 3, 15⟩) = some ⟨2016, 5, 1⟩ ∧
+    wirksamAb ⟨2016, 3, 15⟩ (.erhoehung ⟨2016, 3, 15⟩) = some ⟨2016, 4, 1⟩ ∧
+    wirksamAb ⟨2016, 3, 15⟩ (.einkommensgesetz ⟨2016, 3, 15⟩) = some ⟨2016, 3, 1⟩ ∧
+    wirksamAb ⟨2016, 3, 15⟩ (.familienzulage ⟨2016, 3, 15⟩) = some ⟨2016, 3, 1⟩ ∧
+    wirksamAb ⟨2026, 3, 15⟩ (.einkommensgesetz ⟨2026, 3, 15⟩) = none ∧
+    wirksamAb ⟨2005, 6, 30⟩ (.allgemein ⟨2005, 6, 1⟩) = none := by decide
 
 /-- § 113j Abs 1 Z 3 KOVG: Werden einkommensabhängige Renten noch neu bemessen? -/
 def einkommensneubemessung (stichtag : Datum) : Bool := Datum.lt stichtag zeitpunkt
@@ -210,11 +223,11 @@ theorem ausgleich_beispiele :
 
 /-- § 52 Abs 4 KOVG: die Untergrenze der Minderung der Erwerbsfähigkeit nach zehn Jahren ununterbrochenen Anspruchs:
 `anspruchSeit` Beginn des rechtskräftigen Anspruchs, `minderungen` die Grade aller Bescheide dieser zehn Jahre. `none`: noch
-keine zehn Jahre, die Sperre greift nicht.
+keine zehn Jahre, die Sperre greift nicht, oder der Stichtag liegt vor dem 1. 7. 2005.
 @key 10008166/p52/abs4/satz1
 @key 10008166/p52/abs4/satz2 -/
 def untergrenze (anspruchSeit stichtag : Datum) (minderungen : List Nat) : Option Nat :=
-  if Datum.le (Datum.plusJahre anspruchSeit 10) stichtag then
+  if Datum.le ⟨2005, 7, 1⟩ stichtag && Datum.le (Datum.plusJahre anspruchSeit 10) stichtag then
     match minderungen with
     | [] => none
     | m :: ms => some (ms.foldl min m)
@@ -252,13 +265,15 @@ theorem anzeige_beispiel :
 
 /-- § 54 Abs 1 KOVG: Ist eine zu Unrecht empfangene Leistung vom Monat `zahlung` rückzufordern? `kenntnis`: Die Behörde
 erfuhr vom Grund; `handlung`: Die Leistung wurde durch eine Handlung nach § 69 Abs 1 Z 1 AVG herbeigeführt; `gutglaeubig`:
-kein Verschulden und in gutem Glauben empfangen. `none` vor dem 1. 1. 1998.
+kein Verschulden und in gutem Glauben empfangen. `gutglaeubig` meint beides (VwGH 92/09/0117); wer die Anzeigepflicht nach § 53 schuldhaft verletzt hat, ist es nicht. Die
+Befreiung nach Satz 3 gilt auch neben einer Handlung nach Satz 2 (die nur die Dreijahresgrenze aufhebt). `none` vor dem
+1. 1. 1998.
 @key 10008166/p54/abs1 -/
 def rueckersatz (zahlung kenntnis : Datum) (handlung gutglaeubig : Bool) : Option Wertung :=
   if Datum.lt kenntnis ⟨1998, 1, 1⟩ then none
   else some (
-    if handlung then .ja
-    else if gutglaeubig then .nein
+    if gutglaeubig then .nein
+    else if handlung then .ja
     else if Datum.lt zahlung (ersterDesMonats kenntnis) then
       (if Datum.lt zahlung ⟨kenntnis.jahr - 3, kenntnis.monat, 1⟩ then .nein else .ja)
     else .offen)
@@ -270,7 +285,8 @@ theorem rueckersatz_grenzen :
     rueckersatz ⟨2026, 2, 28⟩ ⟨2026, 3, 15⟩ false false = some .ja ∧
     rueckersatz ⟨2026, 3, 1⟩ ⟨2026, 3, 15⟩ false false = some .offen ∧
     rueckersatz ⟨2000, 1, 1⟩ ⟨2026, 3, 15⟩ true false = some .ja ∧
-    rueckersatz ⟨2025, 1, 1⟩ ⟨2026, 3, 15⟩ false true = some .nein := by decide
+    rueckersatz ⟨2025, 1, 1⟩ ⟨2026, 3, 15⟩ false true = some .nein ∧
+    rueckersatz ⟨2000, 1, 1⟩ ⟨2026, 3, 15⟩ true true = some .nein := by decide
 
 /-- § 54 Abs 2 Satz 4 KOVG: Alle aushaftenden Teilbeträge werden sofort fällig, wenn der Ersatzpflichtige mit mindestens zwei
 Raten im Verzug ist. -/

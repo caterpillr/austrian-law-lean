@@ -1,12 +1,13 @@
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.KOVG.Leistungsbetrag
 
 /-!
 # Witwen- und Witwerversorgung (§§ 34 bis 38 KOVG 1957)
 
 Fassung: RIS, geltende Fassung am 26. Dezember 2026. Kriegsopferversorgungsgesetz 1957 (KOVG), BGBl. Nr. 152/1957,
 Gesetzesnummer 10008166: § 34 (`NOR12094321`, seit 1. 1. 1982), § 35 (`NOR40065051`, seit 1. 1. 2005), § 35a (`NOR12094323`,
-seit 1. 1. 1982), § 36 (`NOR40067146`), § 37 (`NOR40067150`) und § 38 (`NOR40067151`, alle seit 1. 7. 2005). Quelle aller
+seit 1. 1. 1982), § 67 (`NOR40019716`), § 111 (`NOR40170123`, seit 1. 7. 2015), § 36 (`NOR40067146`), § 37 (`NOR40067150`) und § 38 (`NOR40067151`, alle seit 1. 7. 2005). Quelle aller
 Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Zitate:
@@ -19,6 +20,11 @@ Zitate:
   Stelle des Anspruches auf Witwen(Witwer)versorgung tritt ein Anspruch auf Abfertigung in der Höhe des 35fachen
   Monatsbetrages der Grundrente (§ 35 Abs. 2), die der Witwe (dem Witwer) im Monate der Wiederverehelichung zustand.“
 
+* **§ 111 Abs 2 KOVG:** die für Ehegatten und Witwen oder Witwer maßgebenden §§ 34 bis 38 (und weitere) sind „auf eingetragene
+  Partner nach dem Bundesgesetz über die eingetragene Partnerschaft“ sinngemäß anzuwenden.
+* **§ 67 KOVG:** „sind auf Beträge von vollen 10 Cent zu runden; hiebei sind Beträge unter 5 Cent zu vernachlässigen und
+  Beträge von 5 Cent an auf 10 Cent zu ergänzen.“
+
 ## Geltungsbeginn
 
 Gerechnet wird mit den oben genannten Fassungen; für Tage davor geben die Funktionen `none`. Inkrafttreten nach § 115 Abs 9
@@ -30,7 +36,8 @@ gerechnet.
 ## Rechtsprechung
 
 * VwGH 91/09/0178, 30. 10. 1991 (`ECLI:AT:VWGH:1991:1991090178`): Die Aufzählung der Unterarten in § 34 ist taxativ; Witwe
-  ist nur, wer mit dem Verstorbenen im Zeitpunkt seines Todes in rechtlich aufrechter Ehe lebte, nicht die Lebensgefährtin.
+  ist nur, wer mit dem Verstorbenen im Zeitpunkt seines Todes in rechtlich aufrechter Ehe lebte, nicht die Lebensgefährtin. Für
+  eingetragene Partner gilt seit 1. 1. 2010 § 111 Abs 2.
 * VwGH 1437/70, 18. 12. 1970: Die Versorgung nach § 37 Abs 1 setzt eine im Zeitpunkt des Todes aufrechte, nicht bloß eine
   ruhende Unterhaltsverpflichtung voraus.
 * VwGH 90/09/0083, 22. 11. 1990, und 81/09/0043, 28. 4. 1982: § 38 Abs 2 Z 1 stellt auf den Anspruch auf Versorgung
@@ -41,7 +48,7 @@ gerechnet.
 ## Befunde
 
 * **Eine Lebensgefährtin bekommt keine Witwenrente (`lebensgefaehrtin_nie`):** auch wenn der Tod Folge der
-  Dienstbeschädigung war.
+  Dienstbeschädigung war; eingetragene Partner sind dagegen gleichgestellt (`partner_wie_witwe`).
 * **Die Ehe muss nur dann ein Jahr gedauert haben, wenn sie nach dem schädigenden Ereignis geschlossen wurde, und auch dann
   nicht, wenn ein versorgungsberechtigtes Kind daraus stammt (`ehe_vor_ereignis_keine_jahresfrist`, `kind_hebt_jahresfrist`).**
 * **Die Abfertigung bei Wiederverehelichung ist das 35fache der Grundrente des Monats (`abfertigung_fuenfunddreissig`); wer
@@ -50,8 +57,10 @@ gerechnet.
 **Annahmen:** (1) Die Ehedauer von einem Jahr ist sicher erfüllt, wenn der Tod nach dem Jahrestag liegt, sicher nicht, wenn er
 vor dem Vortag liegt; am Vortag und am Jahrestag bleibt es `offen` (der Text nennt keine Zählweise). Ebenso die zweieinhalb
 Jahre (30 Monate) nach § 38 Abs 2 Z 3. (2) Die Höhe der Grundrente für erwerbsunfähige Schwerbeschädigte (§ 11 Abs 1) und der
-Richtsatz nach § 293 ASVG sind Eingaben. (3) Die Beträge der Zulage nach § 35a werden in ganzen Cent nach unten gerechnet
-(Lesart, das Gesetz sagt nichts). (4) Gerechnet wird nur für die hier gelesene Fassung; vor deren Beginn `none`.
+Richtsatz nach § 293 ASVG sind Eingaben. (3) Die Zulage nach § 35a (zwei Drittel, Halbierung) wird in ganzen Cent
+gerechnet und dann nach § 67 auf 10 Cent gerundet. (3a) Die Beträge, die vom Einkommen abhängen, werden nur bei der Erstfestsetzung
+gerechnet (`erstfestsetzung`): Seit 1. 2. 2017 werden zuerkannte Renten nicht mehr neu bemessen, sondern als
+Leistungsbetrag fortgeführt (§ 113j Abs 1 Z 1 bis 3); sonst `none`. (4) Gerechnet wird nur für die hier gelesene Fassung; vor deren Beginn `none`.
 
 ## Nicht modelliert
 
@@ -60,6 +69,7 @@ Richtsatz nach § 293 ASVG sind Eingaben. (3) Die Beträge der Zulage nach § 35
   fehlte: Eingaben.
 * § 38 Abs 3 Satz 2 und 3 (Witwen aus der Zeit vor 1950), § 38 Abs 4 (günstigere Versorgung bei mehreren Ansprüchen).
 
+@nicht-modelliert 10008166/p111/abs1: Verweise auf andere Bundesgesetze in der jeweiligen Fassung.
 @nicht-modelliert 10008166/p35/abs4: Entscheidung von Amts wegen; kein Rechenschritt.
 @nicht-modelliert 10008166/p38/abs3/satz2: Witwen aus der Zeit vor 1950.
 @nicht-modelliert 10008166/p38/abs3/satz3: Fälligkeit dieser Altfälle.
@@ -75,6 +85,14 @@ namespace AustrianLawLean.KOVG.Witwenrente
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.KOVG.Leistungsbetrag (zeitpunkt)
+
+/-- § 67 KOVG: auf volle 10 Cent, unter 5 Cent weg, ab 5 Cent auf.
+@key 10008166/p67 -/
+def runden10 (cent : Nat) : Nat := (cent + 5) / 10 * 10
+
+/-- § 67: 4 Cent weg, 5 Cent auf. -/
+theorem runden_grenze : runden10 104 = 100 ∧ runden10 105 = 110 ∧ runden10 93603 = 93600 := by decide
 
 /-- Ist eine Dauer, die am Tag `ende` abläuft (Jahrestag), am `stichtag` erfüllt? Nach `ende` `.ja`, vor dem Vortag `.nein`,
 am Vortag und am Jahrestag `.offen` (Annahme 1). -/
@@ -105,8 +123,11 @@ inductive Stellung where
   /-- Im Zeitpunkt des Todes in rechtlich aufrechter Ehe. -/
   | witwe
   /-- Ehe für nichtig erklärt, aufgehoben oder geschieden. `unterhaltAufrecht`: Unterhalt zur Zeit des Todes auf Grund
-  Urteils, Vergleichs oder vorher eingegangener Verpflichtung geschuldet und nicht bloß ruhend (§ 37 Abs 1). -/
-  | geschieden (unterhaltAufrecht : Bool)
+  Urteils, Vergleichs oder vorher eingegangener Verpflichtung geschuldet und nicht bloß ruhend (§ 37 Abs 1). `aufgeloest`: Tag,
+  an dem die Ehe endete; bis dahin läuft die Ehedauer. -/
+  | geschieden (unterhaltAufrecht : Bool) (aufgeloest : Datum)
+  /-- Im Zeitpunkt des Todes eingetragener Partner (§ 111 Abs 2). -/
+  | eingetragenerPartner
   | lebensgefaehrtin
   deriving DecidableEq, Repr
 
@@ -126,6 +147,17 @@ structure Ehe where
   frueherVerheiratet : Bool
   deriving DecidableEq, Repr
 
+/-- § 37 Abs 1: Endete die Ehe ohne aufrechten Unterhaltsanspruch? -/
+def ohneUnterhalt : Stellung → Bool
+  | .geschieden false _ => true
+  | _ => false
+
+/-- § 37 Abs 2 Z 2: der Tag, bis zu dem die Ehe (Partnerschaft) gedauert hat. -/
+def eheEnde (e : Ehe) : Datum :=
+  match e.stellung with
+  | .geschieden _ a => a
+  | _ => e.tod
+
 /-- § 34, § 36 und § 37 KOVG: Gebührt Witwen- oder Witwerrente dem Grunde nach? `tod`: `todZaehlt`. `none` vor dem 1. 7. 2005
 (Fassung der §§ 36 und 37). `.offen` nur am Rand der Jahresfrist.
 @key 10008166/p37/abs1
@@ -133,15 +165,16 @@ structure Ehe where
 @key 10008166/p37/abs1/z1
 @key 10008166/p37/abs1/z2
 @key 10008166/p37/abs2/z1
-@key 10008166/p37/abs2/z2 -/
+@key 10008166/p37/abs2/z2
+@key 10008166/p111/abs2 -/
 def anspruch (stichtag : Datum) (tod : Bool) (e : Ehe) : Option Wertung :=
   if Datum.lt stichtag ⟨2005, 7, 1⟩ then none
   else some (
     if !tod then .nein
-    else if e.stellung == .lebensgefaehrtin || e.stellung == .geschieden false then .nein
+    else if e.stellung == .lebensgefaehrtin || ohneUnterhalt e.stellung then .nein
     else if e.alleinschuld then .nein
     else if !e.ereignisVorEhe || e.kind || e.frueherVerheiratet then .ja
-    else dauerErfuellt (Datum.plusJahre e.heirat 1) e.tod)
+    else dauerErfuellt (Datum.plusJahre e.heirat 1) (eheEnde e))
 
 /-- Ehe 2000, Ereignis vorher, Tod 2026. -/
 def musterEhe : Ehe :=
@@ -157,10 +190,17 @@ theorem anspruch_beispiele :
     anspruch ⟨2026, 3, 3⟩ true musterSpaet = some .nein ∧
     anspruch ⟨2026, 3, 3⟩ true { musterSpaet with tod := ⟨2026, 3, 1⟩ } = some .offen ∧
     anspruch ⟨2026, 3, 3⟩ true { musterSpaet with tod := ⟨2026, 3, 2⟩ } = some .ja ∧
-    anspruch ⟨2026, 3, 3⟩ true { musterEhe with stellung := .geschieden true } = some .ja ∧
-    anspruch ⟨2026, 3, 3⟩ true { musterEhe with stellung := .geschieden false } = some .nein ∧
+    anspruch ⟨2026, 3, 3⟩ true { musterEhe with stellung := .geschieden true ⟨2020, 1, 1⟩ } = some .ja ∧
+    anspruch ⟨2026, 3, 3⟩ true { musterEhe with stellung := .geschieden false ⟨2020, 1, 1⟩ } = some .nein ∧
     anspruch ⟨2026, 3, 3⟩ true { musterEhe with alleinschuld := true } = some .nein ∧
-    anspruch ⟨2005, 6, 30⟩ true musterEhe = none := by decide
+    anspruch ⟨2005, 6, 30⟩ true musterEhe = none ∧
+    anspruch ⟨2026, 12, 26⟩ true { musterSpaet with stellung := .geschieden true ⟨2025, 5, 1⟩, tod := ⟨2026, 6, 1⟩ } =
+      some .nein := by decide
+
+/-- § 111 Abs 2: Der eingetragene Partner steht der Witwe gleich. -/
+theorem partner_wie_witwe :
+    anspruch ⟨2026, 12, 26⟩ true { musterEhe with stellung := .eingetragenerPartner } = anspruch ⟨2026, 12, 26⟩ true musterEhe := by
+  decide
 
 /-- § 34 mit VwGH 91/09/0178: Die Lebensgefährtin bekommt nie Witwenrente. -/
 theorem lebensgefaehrtin_nie (tod : Bool) (e : Ehe) (h : e.stellung = .lebensgefaehrtin) (a : Wertung)
@@ -177,8 +217,8 @@ example : Wertung.nein = .nein :=
 theorem ehe_vor_ereignis_keine_jahresfrist (heirat tod : Datum) :
     anspruch ⟨2026, 12, 26⟩ true { musterEhe with heirat := heirat, tod := tod } = some .ja := by
   have hd : Datum.lt ⟨2026, 12, 26⟩ ⟨2005, 7, 1⟩ = false := by decide
-  have hs : (Stellung.witwe == Stellung.lebensgefaehrtin || Stellung.witwe == Stellung.geschieden false) = false := by decide
-  simp [anspruch, hd, musterEhe, hs]
+  have hs : (Stellung.witwe == Stellung.lebensgefaehrtin) = false := by decide
+  simp [anspruch, hd, musterEhe, ohneUnterhalt, hs]
 
 /-- Zu `ehe_vor_ereignis_keine_jahresfrist`. -/
 example : anspruch ⟨2026, 12, 26⟩ true { musterEhe with heirat := ⟨2026, 5, 1⟩, tod := ⟨2026, 5, 1⟩ } = some .ja :=
@@ -188,8 +228,8 @@ example : anspruch ⟨2026, 12, 26⟩ true { musterEhe with heirat := ⟨2026, 5
 theorem kind_hebt_jahresfrist (heirat tod : Datum) :
     anspruch ⟨2026, 12, 26⟩ true { musterSpaet with heirat := heirat, tod := tod, kind := true } = some .ja := by
   have hd : Datum.lt ⟨2026, 12, 26⟩ ⟨2005, 7, 1⟩ = false := by decide
-  have hs : (Stellung.witwe == Stellung.lebensgefaehrtin || Stellung.witwe == Stellung.geschieden false) = false := by decide
-  simp [anspruch, hd, musterSpaet, musterEhe, hs]
+  have hs : (Stellung.witwe == Stellung.lebensgefaehrtin) = false := by decide
+  simp [anspruch, hd, musterSpaet, musterEhe, ohneUnterhalt, hs]
 
 /-- Zu `kind_hebt_jahresfrist`. -/
 example : anspruch ⟨2026, 12, 26⟩ true { musterSpaet with heirat := ⟨2026, 1, 1⟩, tod := ⟨2026, 2, 1⟩, kind := true } =
@@ -207,16 +247,20 @@ def grundrente (erwerbsunfaehig : Nat) : Nat := (erwerbsunfaehig * 40 / 100 + 5)
 theorem grundrente_beispiele : grundrente 100000 = 40000 ∧ grundrente 41293 = 16520 := by decide
 
 /-- § 35 Abs 3 KOVG: Zusatzrente in Cent: Richtsatz (§ 293 Abs 1 Satz 1 lit b ASVG), je waisenrentenberechtigtem Kind um den
-Kinderbetrag erhöht, minus das Einkommen ohne die Grundrente. `none` vor dem 1. 1. 2005.
+Kinderbetrag erhöht, minus das Einkommen ohne die Grundrente, nach § 67 gerundet. `none` vor dem 1. 1. 2005 und, seit
+§ 113j gilt, außer bei der Erstfestsetzung.
 @key 10008166/p35/abs3 -/
-def zusatzrente (stichtag : Datum) (richtsatz kinderbetrag kinder einkommenOhneGrundrente : Nat) : Option Nat :=
-  if Datum.lt stichtag ⟨2005, 1, 1⟩ then none
-  else some (richtsatz + kinder * kinderbetrag - einkommenOhneGrundrente)
+def zusatzrente (stichtag : Datum) (erstfestsetzung : Bool) (richtsatz kinderbetrag kinder einkommenOhneGrundrente : Nat) :
+    Option Nat :=
+  if Datum.lt stichtag ⟨2005, 1, 1⟩ || (!erstfestsetzung && Datum.le zeitpunkt stichtag) then none
+  else some (runden10 (richtsatz + kinder * kinderbetrag - einkommenOhneGrundrente))
 
 /-- § 35 Abs 3: mit angenommenen Werten 1 200 € Richtsatz, 200 € je Kind und 900 € Einkommen: 700 € bei zwei Kindern. -/
 theorem zusatzrente_beispiel :
-    zusatzrente ⟨2026, 1, 1⟩ 120000 20000 2 90000 = some 70000 ∧ zusatzrente ⟨2026, 1, 1⟩ 120000 20000 0 120000 = some 0 ∧
-    zusatzrente ⟨2004, 12, 31⟩ 120000 20000 0 0 = none := by decide
+    zusatzrente ⟨2026, 1, 1⟩ true 120000 20000 2 90000 = some 70000 ∧
+    zusatzrente ⟨2026, 1, 1⟩ true 120000 20000 0 120000 = some 0 ∧
+    zusatzrente ⟨2026, 1, 1⟩ false 120000 20000 0 0 = none ∧ zusatzrente ⟨2016, 1, 1⟩ false 120000 20000 0 0 = some 120000 ∧
+    zusatzrente ⟨2004, 12, 31⟩ true 120000 20000 0 0 = none := by decide
 
 /-! ## Zulage für Witwen nach Pflegezulagenbeziehern (§ 35a) -/
 
@@ -252,15 +296,16 @@ def halbiert (z : Zulage) : Bool :=
 /-- § 35a Abs 2 und 3 KOVG: monatliche Zulage in Cent. `stufenbetrag`: Betrag der Pflege- oder Blindenzulage, die dem
 Verstorbenen beim Tod zuerkannt war; `einkommen`: nach § 13, mit Grundrente und Zusatzrente (VwGH 1948/62, Analogie);
 `renten`: Grundrente plus Zusatzrente. Die Zulage gebührt, soweit das Einkommen die Summe aus Renten und zwei Dritteln nicht
-erreicht, höchstens zwei Drittel (bei Halbierung die Hälfte). `none`, wenn sie dem Grunde nach nicht gebührt. Lesart: Die
-Halbierung wirkt auf den errechneten Betrag.
+erreicht, höchstens zwei Drittel (bei Halbierung die Hälfte). `none`, wenn sie dem Grunde nach nicht gebührt, und, seit § 113j gilt, außer bei der
+Erstfestsetzung. Lesart: Die Halbierung wirkt auf den errechneten Betrag; gerundet nach § 67.
 @key 10008166/p35a/abs2 -/
-def zulageCent (z : Zulage) (stufenbetrag renten einkommen : Nat) : Option Nat :=
-  if !zulageDemGrunde z then none
+def zulageCent (z : Zulage) (stichtag : Datum) (erstfestsetzung : Bool) (stufenbetrag renten einkommen : Nat) :
+    Option Nat :=
+  if !zulageDemGrunde z || (!erstfestsetzung && Datum.le zeitpunkt stichtag) then none
   else
     let zwei := stufenbetrag * 2 / 3
     let voll := min zwei (renten + zwei - einkommen)
-    some (if halbiert z then voll / 2 else voll)
+    some (runden10 (if halbiert z then voll / 2 else voll))
 
 /-- Alle Voraussetzungen, volle Höhe. -/
 def musterZulage : Zulage :=
@@ -269,13 +314,14 @@ def musterZulage : Zulage :=
 
 /-- § 35a: volle, gekappte, halbe und keine Zulage (Stufenbetrag 900 €, Renten 1 000 €). -/
 theorem zulage_beispiele :
-    zulageCent musterZulage 90000 100000 100000 = some 60000 ∧ zulageCent musterZulage 90000 100000 130000 = some 30000 ∧
-    zulageCent musterZulage 90000 100000 160000 = some 0 ∧ zulageCent musterZulage 90000 100000 0 = some 60000 ∧
-    zulageCent { musterZulage with altersunterschiedUeber30 := true } 90000 100000 0 = some 30000 ∧
-    zulageCent { musterZulage with altersunterschiedUeber30 := true, kind := true } 90000 100000 0 = some 60000 ∧
-    zulageCent { musterZulage with eheFuenfJahre := false } 90000 100000 0 = none ∧
-    zulageCent { musterZulage with zwoelfMonate := false, fuenfJahreAnspruch := true } 90000 100000 0 = some 60000 ∧
-    zulageCent { musterZulage with beantragt := false } 90000 100000 0 = none := by decide
+    zulageCent musterZulage ⟨2026, 1, 1⟩ true 90000 100000 100000 = some 60000 ∧ zulageCent musterZulage ⟨2026, 1, 1⟩ true 90000 100000 130000 = some 30000 ∧
+    zulageCent musterZulage ⟨2026, 1, 1⟩ true 90000 100000 160000 = some 0 ∧ zulageCent musterZulage ⟨2026, 1, 1⟩ true 90000 100000 0 = some 60000 ∧
+    zulageCent { musterZulage with altersunterschiedUeber30 := true } ⟨2026, 1, 1⟩ true 90000 100000 0 = some 30000 ∧
+    zulageCent { musterZulage with altersunterschiedUeber30 := true, kind := true } ⟨2026, 1, 1⟩ true 90000 100000 0 = some 60000 ∧
+    zulageCent { musterZulage with eheFuenfJahre := false } ⟨2026, 1, 1⟩ true 90000 100000 0 = none ∧
+    zulageCent { musterZulage with zwoelfMonate := false, fuenfJahreAnspruch := true } ⟨2026, 1, 1⟩ true 90000 100000 0 = some 60000 ∧
+    zulageCent { musterZulage with beantragt := false } ⟨2026, 1, 1⟩ true 90000 100000 0 = none ∧
+    zulageCent musterZulage ⟨2026, 1, 1⟩ false 90000 100000 0 = none := by decide
 
 /-! ## Wiederverehelichung (§ 38) -/
 
@@ -288,7 +334,7 @@ inductive Heiratsfolge where
   deriving DecidableEq, Repr
 
 /-- § 38 Abs 1 und 3 KOVG: `grund` ist der Monatsbetrag der Grundrente im Monat der Wiederverehelichung, `schwer`: Die neue
-Ehe wird mit einem Schwerbeschädigten geschlossen. `none` vor dem 1. 7. 2005.
+Ehe (oder eingetragene Partnerschaft, § 111 Abs 2) wird mit einem Schwerbeschädigten geschlossen. `none` vor dem 1. 7. 2005.
 @key 10008166/p38/abs1
 @key 10008166/p38/abs3/satz1 -/
 def heirat (stichtag : Datum) (grund : Nat) (schwer : Bool) : Option Heiratsfolge :=

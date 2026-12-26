@@ -15,9 +15,9 @@ namespace AustrianLawLean.Fragen.KriegsopferHinterbliebene
 
 open AustrianLawLean.KOVG
 
-/-- **Frage:** Sie haben mit dem Verstorbenen nur zusammengelebt, ohne verheiratet zu sein, und er ist an seiner anerkannten
+/-- **Frage:** Sie haben mit dem Verstorbenen nur zusammengelebt, ohne verheiratet oder eingetragene Partner zu sein, und er ist an seiner anerkannten
 Kriegsverletzung gestorben. Bekommen Sie eine Witwenrente? **Antwort:** Nein. Witwe ist nur, wer beim Tod in aufrechter Ehe
-lebte (§ 34 KOVG, VwGH 91/09/0178). -/
+lebte; eingetragene Partner sind gleichgestellt (§§ 34 und 111 Abs 2 KOVG, VwGH 91/09/0178). -/
 theorem frage_lebensgefaehrtin :
     Witwenrente.anspruch ⟨2026, 12, 26⟩ true { Witwenrente.musterEhe with stellung := .lebensgefaehrtin } = some .nein := by
   decide
@@ -39,7 +39,7 @@ theorem frage_wiederheirat :
   decide
 
 /-- **Frage:** Ihre Tochter studiert ernsthaft und wurde 18. Läuft die Waisenrente von allein weiter? **Antwort:** Nein, nur
-auf Antrag, und längstens bis 27 (§ 41 Abs 1 KOVG). -/
+auf Antrag (§ 41 Abs 1 KOVG; bei Ausbildung längstens bis 27). -/
 theorem frage_waise_studium :
     Waisenrente.anspruch ⟨2026, 5, 15⟩ true { Waisenrente.musterWaise with ausbildung := true } = some false ∧
     Waisenrente.anspruch ⟨2026, 5, 15⟩ true { Waisenrente.musterWaise with ausbildung := true, antrag := true } = some true := by
@@ -74,7 +74,8 @@ theorem frage_spaeter_antrag :
   decide +kernel
 
 /-- **Frage:** Wird eine Rente, die wegen Freiheitsstrafe ruht, ab dem Monat nach dem Antritt der Strafe nicht mehr gezahlt?
-**Antwort:** Ja, wenn die Strafe länger als einen Monat dauert; ab dem Monat der Entlassung wird wieder gezahlt (§ 61 KOVG).
+**Antwort:** Ja, wenn die Strafe länger als einen Monat dauert; ab dem Monat der Entlassung wird wieder gezahlt. Die
+ruhende Grundrente kann aber an bedürftige Angehörige ausgezahlt werden (§ 61 KOVG).
 -/
 theorem frage_ruhen :
     Leistungsbeginn.ruht (.freiheitsstrafe true) = true ∧ Leistungsbeginn.ruhtAb ⟨2026, 3, 20⟩ = ⟨2026, 4, 1⟩ ∧
@@ -82,7 +83,8 @@ theorem frage_ruhen :
   decide
 
 /-- **Frage:** Sie haben zu viel Rente bekommen, ohne es zu merken und ohne Verschulden. Müssen Sie sie zurückzahlen?
-**Antwort:** Nein (§ 54 Abs 1 KOVG). -/
+**Antwort:** Nein, wenn Sie die Leistung in gutem Glauben empfangen und Ihre Anzeigepflicht nicht verletzt haben
+(§ 54 Abs 1 KOVG, VwGH 92/09/0117). -/
 theorem frage_guter_glaube :
     Leistungsbeginn.rueckersatz ⟨2025, 1, 1⟩ ⟨2026, 3, 15⟩ false true = some .nein := by
   decide

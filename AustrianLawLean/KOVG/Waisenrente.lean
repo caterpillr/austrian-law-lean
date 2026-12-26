@@ -37,7 +37,8 @@ Gerechnet wird mit den oben genannten Fassungen (§ 42 und § 43 seit 1. 1. 2002
 StudFG ernsthaftes und zielstrebiges Studium) und der Z 2 (dauerndes Außerstandesein, Eintritt vor 18 oder während der
 Ausbildung) sind Eingaben. (3) Die erhöhte Waisenrente nach § 42 Abs 3 rechnet die Grenze als 52 bzw. 78 vH des Richtsatzes
 (Eingabe), auf 10 Cent gerundet, minus das Einkommen. Ob die Waisenrente selbst zum Einkommen zählt, sagt § 42 Abs 3 nicht;
-das Einkommen nach § 13 ist Eingabe.
+das Einkommen nach § 13 ist Eingabe. Beträge werden nur bei der Erstfestsetzung gerechnet (§ 113j Abs 1 Z 1 bis 3),
+sonst `none`; gerundet nach § 67. § 111 Abs 2 erstreckt § 41 auf eingetragene Partner.
 
 ## Nicht modelliert
 
@@ -54,7 +55,8 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.KOVG.Waisenrente
 
 open AustrianLawLean.Grundlagen
-open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.KOVG.Leistungsbetrag (zeitpunkt)
+open AustrianLawLean.KOVG.Witwenrente (runden10)
 
 /-- § 39 und § 40 Abs 1 KOVG: das Verhältnis zum Verstorbenen. -/
 inductive Kind where
@@ -80,7 +82,8 @@ theorem waisenkreis_beispiele :
 
 /-- § 39 bis § 41 KOVG: die Lage der Waise am Stichtag. `ausbildung`: Voraussetzungen des § 41 Abs 1 Z 1;
 `gebrechen`: die der Z 2; `antrag`: Antrag auf Leistung nach Vollendung des 18. Lebensjahres (§ 41 Abs 1);
-`verheiratetMitUnterhalt`: verehelicht und daraus gegen den Ehegatten unterhaltsberechtigt (§ 41 Abs 2). -/
+`verheiratetMitUnterhalt`: verehelicht (oder in eingetragener Partnerschaft, § 111 Abs 2) und daraus gegen den
+Ehegatten oder Partner unterhaltsberechtigt (§ 41 Abs 2). -/
 structure Waise where
   kind : Kind
   geburt : Datum
@@ -128,17 +131,19 @@ theorem ehe_ohne_unterhalt :
 
 /-! ## Höhe (§ 42) -/
 
-/-- § 42 Abs 1 KOVG mit den Anmerkungen des RIS: Waisenrente in Cent; `none` für andere Jahre als 2025 und 2026.
+/-- § 42 Abs 1 KOVG mit den Anmerkungen des RIS: Waisenrente in Cent bei der Erstfestsetzung; `none` für andere Jahre als 2025
+und 2026 und, seit § 113j gilt, außer bei der Erstfestsetzung.
 @key 10008166/p42/abs1 -/
-def renteCent (stichtag : Datum) (doppelwaise : Bool) : Option Nat :=
-  if stichtag.jahr = 2025 then some (if doppelwaise then 27470 else 13800)
+def renteCent (stichtag : Datum) (erstfestsetzung doppelwaise : Bool) : Option Nat :=
+  if !erstfestsetzung && Datum.le zeitpunkt stichtag then none
+  else if stichtag.jahr = 2025 then some (if doppelwaise then 27470 else 13800)
   else if stichtag.jahr = 2026 then some (if doppelwaise then 28210 else 14170)
   else none
 
 /-- § 42 Abs 1: 141,70 € und 282,10 € im Jahr 2026. -/
 theorem beitraege_2026 :
-    renteCent ⟨2026, 1, 1⟩ false = some 14170 ∧ renteCent ⟨2026, 1, 1⟩ true = some 28210 ∧
-    renteCent ⟨2027, 1, 1⟩ false = none := by decide
+    renteCent ⟨2026, 1, 1⟩ true false = some 14170 ∧ renteCent ⟨2026, 1, 1⟩ true true = some 28210 ∧
+    renteCent ⟨2026, 1, 1⟩ false false = none ∧ renteCent ⟨2027, 1, 1⟩ true false = none := by decide
 
 /-- § 42 Abs 2 KOVG: Bei mehreren Ansprüchen gebührt nur eine Waisenrente.
 @key 10008166/p42/abs2 -/
@@ -153,19 +158,21 @@ def grenzeCent (richtsatz : Nat) (doppelwaise : Bool) : Nat :=
 
 /-- § 42 Abs 3 KOVG: die Erhöhung in Cent. Sie gebührt der Waise, die nach dem 18. Lebensjahr wegen Selbsterhaltungsunfähigkeit
 nach § 41 Abs 1 die Rente bezieht (`ueberAchtzehn`), und jeder Doppelwaise, soweit das Einkommen die Grenze nicht erreicht.
-Sonst `some 0`. `none` vor dem 1. 1. 2002. Lesart: Z 1 und Z 2 des § 41 Abs 1 sind beide „Selbsterhaltungsunfähigkeit“.
+Sonst `some 0`. `none` vor dem 1. 1. 2002 und, seit § 113j gilt, außer bei der Erstfestsetzung. Lesart: Z 1 und Z 2 des § 41 Abs 1 sind beide „Selbsterhaltungsunfähigkeit“.
 @key 10008166/p42/abs3
 @key 10008166/p42/abs3/z1
 @key 10008166/p42/abs3/z2 -/
-def erhoehungCent (stichtag : Datum) (ueberAchtzehn doppelwaise : Bool) (richtsatz einkommen : Nat) : Option Nat :=
-  if Datum.lt stichtag ⟨2002, 1, 1⟩ then none
-  else some (if ueberAchtzehn || doppelwaise then grenzeCent richtsatz doppelwaise - einkommen else 0)
+def erhoehungCent (stichtag : Datum) (erstfestsetzung ueberAchtzehn doppelwaise : Bool) (richtsatz einkommen : Nat) :
+    Option Nat :=
+  if Datum.lt stichtag ⟨2002, 1, 1⟩ || (!erstfestsetzung && Datum.le zeitpunkt stichtag) then none
+  else some (if ueberAchtzehn || doppelwaise then runden10 (grenzeCent richtsatz doppelwaise - einkommen) else 0)
 
 /-- § 42 Abs 3 mit angenommenem Richtsatz 1 300 €: Grenzen 676 € (einfach) und 1 014 € (doppelt). -/
 theorem erhoehung_beispiele :
-    erhoehungCent ⟨2026, 1, 1⟩ true false 130000 50000 = some 17600 ∧
-    erhoehungCent ⟨2026, 1, 1⟩ false false 130000 0 = some 0 ∧
-    erhoehungCent ⟨2026, 1, 1⟩ false true 130000 50000 = some 51400 ∧
-    erhoehungCent ⟨2026, 1, 1⟩ true true 130000 101400 = some 0 := by decide
+    erhoehungCent ⟨2026, 1, 1⟩ true true false 130000 50000 = some 17600 ∧
+    erhoehungCent ⟨2026, 1, 1⟩ true false false 130000 0 = some 0 ∧
+    erhoehungCent ⟨2026, 1, 1⟩ true false true 130000 50000 = some 51400 ∧
+    erhoehungCent ⟨2026, 1, 1⟩ true true true 130000 101400 = some 0 ∧
+    erhoehungCent ⟨2026, 1, 1⟩ false true false 130000 0 = none := by decide
 
 end AustrianLawLean.KOVG.Waisenrente
