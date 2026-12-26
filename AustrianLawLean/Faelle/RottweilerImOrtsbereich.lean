@@ -90,7 +90,7 @@ theorem clemens_bund :
     Hundehaltung.praxiseinheit ⟨2026, 8, 15⟩ 8 ⟨2027, 9, 1⟩ none 0 = .nichtErfuellt ∧
     Hundehaltung.meldungRechtzeitig ⟨2026, 8, 15⟩ ⟨2026, 9, 20⟩ = false ∧
     Hundehaltung.meldungRechtzeitig ⟨2026, 8, 15⟩ ⟨2026, 9, 15⟩ = true ∧
-    Hundehaltung.kennzeichnungRechtzeitig 3 = true := by
+    Hundehaltung.kennzeichnungRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 4, 12⟩ none = .ja := by
   decide
 
 /-- Teil 2 (Niederösterreich): Rocco ist ein Hund nach der Rassenliste des § 2 Abs 2. Mit Leine, aber ohne

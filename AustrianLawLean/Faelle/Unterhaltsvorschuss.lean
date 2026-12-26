@@ -136,7 +136,7 @@ theorem fatima_lena_und_ben :
     Vorschuss, nicht nach vier. -/
 theorem mias_dauer :
     gewaehrungsmonate miaMonate 200 = 60 ∧ 217 - miaMonate = 153 ∧
-    weitergewaehrung 2 false false = true ∧ weitergewaehrung 4 false false = false := by
+    weitergewaehrung ⟨2027, 4, 15⟩ ⟨2027, 6, 15⟩ false false = some true ∧ weitergewaehrung ⟨2027, 4, 15⟩ ⟨2027, 9, 1⟩ false false = some false := by
   decide
 
 end AustrianLawLean.Faelle.Unterhaltsvorschuss

@@ -169,7 +169,7 @@ theorem bojana_art8_titel :
     Titel.plus.dauerMonate = 12 ∧
     NAG.Titel.Titel.rwrKartePlus.erwerb = some Titel.plus.erwerb ∧
     Grundlage.art8.verlaengerbar = false ∧
-    antragsart .art8 .rechtzeitig 0 false false = .nichtVerlaengerbar := by
+    antragsart .art8 .rechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 3, 1⟩ false false = .nichtVerlaengerbar := by
   decide
 
 /-- Teil 5a: Ist die Abwägung (Verhältnismäßigkeit) in Bojanas Fall nicht entschieden, ist die Gebotenheit offen und es folgt

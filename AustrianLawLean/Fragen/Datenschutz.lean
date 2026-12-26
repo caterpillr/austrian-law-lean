@@ -16,19 +16,18 @@ namespace AustrianLawLean.Fragen.Datenschutz
 /-! ## Meine Daten bei einer Firma -/
 
 open DSGVO.Betroffenenrechte in
-/-- **Frage:** Eine Firma beantwortet meinen Auskunftsantrag nach Art 15 DSGVO erst nach zwei Monaten,
-    obwohl der Antrag einfach war und sie nichts von einer Verlängerung geschrieben hat. Ist sie zu
-    spät?
-    **Antwort:** Ja, die Regelfrist ist ein Monat; nur wenn Komplexität oder Anzahl der Anträge es
+/-- **Frage:** Ich habe meinen Auskunftsantrag nach Art 15 DSGVO am 11. Jänner 2027 eingebracht. Die Firma antwortet erst
+    am 11. März, obwohl der Antrag einfach war und sie nichts von einer Verlängerung geschrieben hat. Ist sie zu spät?
+    **Antwort:** Ja, die Regelfrist ist ein Monat (hier bis zum 11. Februar); nur wenn Komplexität oder Anzahl der Anträge es
     erfordern, kann sie auf höchstens drei Monate verlängern, und sie muss das im ersten Monat mit
     Gründen mitteilen (Art 12 Abs 3 DSGVO). Teilt sie es nicht mit, obwohl die Verlängerung
     erforderlich wäre, sagt das Modell nicht, ob die Verlängerung trotzdem wirkt. -/
 theorem frage_auskunft_frist :
-    innerhalbFrist { verlaengerungErforderlich := false, verlaengerungMitgeteilt := false } 2 = some false ∧
-    innerhalbFrist { verlaengerungErforderlich := true, verlaengerungMitgeteilt := true } 2 = some true ∧
-    innerhalbFrist { verlaengerungErforderlich := true, verlaengerungMitgeteilt := true } 4 = some false ∧
-    innerhalbFrist { verlaengerungErforderlich := true, verlaengerungMitgeteilt := false } 2 = none := by
-  decide
+    innerhalbFrist { verlaengerungErforderlich := false, verlaengerungMitgeteilt := false } ⟨2027, 1, 11⟩ ⟨2027, 3, 11⟩ = some false ∧
+    innerhalbFrist { verlaengerungErforderlich := true, verlaengerungMitgeteilt := true } ⟨2027, 1, 11⟩ ⟨2027, 3, 11⟩ = some true ∧
+    innerhalbFrist { verlaengerungErforderlich := true, verlaengerungMitgeteilt := true } ⟨2027, 1, 11⟩ ⟨2027, 5, 11⟩ = some false ∧
+    innerhalbFrist { verlaengerungErforderlich := true, verlaengerungMitgeteilt := false } ⟨2027, 1, 11⟩ ⟨2027, 3, 11⟩ = none := by
+  decide +kernel
 
 open DSGVO.Betroffenenrechte in
 /-- **Frage:** Muss eine Firma meine Daten löschen, wenn ich das einfach verlange?

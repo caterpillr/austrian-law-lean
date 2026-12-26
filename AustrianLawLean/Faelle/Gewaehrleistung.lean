@@ -141,8 +141,8 @@ theorem garantiekarte :
       { Garantie.vollstaendig with hinweisAufGewaehrleistung := false, hinweisKeineEinschraenkung := false }
     Garantie.fehler karte = [.hinweisGewaehrleistungFehlt, .hinweisKeineEinschraenkungFehlt] ∧
     (Garantie.folge karte).verbindlich = true ∧ (Garantie.folge karte).haftungWegenVerstoss = true ∧
-    Garantie.herstellerAnspruch true 50 60 = [.verbesserung, .austausch] ∧
-    Garantie.herstellerAnspruch true 61 60 = [] := by
+    Garantie.herstellerAnspruch true ⟨2026, 3, 10⟩ ⟨2030, 5, 10⟩ 60 = [.verbesserung, .austausch] ∧
+    Garantie.herstellerAnspruch true ⟨2026, 3, 10⟩ ⟨2031, 3, 11⟩ 60 = [] := by
   decide
 
 /-- Teil 9: Der Ausfall im Februar 2030 liegt nach der Gewährleistungsfrist von 36 Monaten; unter den Annahmen des Falls

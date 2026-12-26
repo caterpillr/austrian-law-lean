@@ -1,10 +1,11 @@
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Datenschutzgesetz: Grundrecht auf Datenschutz und Beschwerde (§ 1 und § 24 DSG)
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026. DSG Art. 1 § 1 (`NOR40139563`), Art. 2 § 24
-(`NOR40262693`).
+(`NOR40262693`). Art. 2 § 4 (`NOR40212006`, Fassung am 26. Dezember 2026).
 
 **Rang:** Art. 1 § 1 DSG trägt im RIS-Wortlaut die Überschrift „Artikel 1 (Verfassungsbestimmung)
 Grundrecht auf Datenschutz“ (`NOR40139563`, Verfassungsbestimmung); Art. 2 § 24 DSG (`NOR40262693`)
@@ -49,6 +50,10 @@ Zitate:
   innerhalb von drei Monaten über den Stand oder das Ergebnis der erhobenen Beschwerde in Kenntnis
   gesetzt hat.“
 
+* **Art. 2 § 4 Abs 4 DSG** (`NOR40212006`): „Bei einem Angebot von Diensten der Informationsgesellschaft, das einem Kind direkt
+  gemacht wird, ist die Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO zur Verarbeitung der personenbezogenen Daten des Kindes
+  rechtmäßig, wenn das Kind das vierzehnte Lebensjahr vollendet hat.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -86,11 +91,13 @@ Abgefragt: `ris.py judikatur "DSG §24" --gericht Vwgh`.
   unmöglich (Kenntnis vor dem Ereignis, Einbringung vor der Kenntnis), liefert das Modell `none`
   statt „rechtzeitig“ (`beschwerde_unmoegliche_zeitfolge`).
 * **Untätigkeit der Datenschutzbehörde (`bvwg_ab_vier_monaten`, `bvwg_ab_vier_monaten_monoton`):**
-  Ab dem vierten Monat ohne Unterrichtung steht der Weg zum Bundesverwaltungsgericht immer offen;
-  je länger die Behörde nicht unterrichtet, desto eher, nie umgekehrt.
+  Nach Ablauf von drei Monaten ohne Unterrichtung (in Kalendertagen; an freien Tagen offen) steht der Weg zum
+  Bundesverwaltungsgericht offen. Vorher rechnete die Funktion ganze Monate und verneinte das noch drei Monate und
+  zwanzig Tage nach der Beschwerde; je länger die Behörde nicht unterrichtet, desto eher, nie umgekehrt.
 
 **Annahmen:** (1) Fristen zählen in ganzen Monaten, „ein Jahr“ sind 12, „drei Jahre“ 36 Monate;
-die tagesgenaue Berechnung (§ 32 AVG) ist nicht modelliert. (2) Das schutzwürdige Interesse, allgemeine
+die tagesgenaue Berechnung (§ 32 AVG) ist bei § 24 Abs 4 nicht modelliert (dort kann ein angefangener Monat falsch
+zählen); § 24 Abs 8 rechnet in Kalendertagen (`bvwgAnrufbar`). (2) Das schutzwürdige Interesse, allgemeine
 Verfügbarkeit, mangelnde Rückführbarkeit sowie die Eingriffsrechtfertigungen des § 1 Abs 2 (lebenswichtiges
 Interesse, Zustimmung, überwiegendes berechtigtes Interesse, Gesetz nach Art 8 Abs 2 EMRK, besonders
 schutzwürdige Daten, wichtiges öffentliches Interesse mit Garantien, gelindestes Mittel) sind dreiwertige
@@ -134,6 +141,10 @@ entschiedene Verfeinerungen für jedes `offen`) sind bewiesen (`interesseBesteht
   ob sich die Datenschutzbehörde mit der Beschwerde befasst).
 * `Eingriff.eingreifer : Eingreifer` (strukturelle Rolle: privat oder staatliche Behörde).
 
+* **Einwilligung des Kindes in Online-Dienste (`dienste_ab_14`):** Bei einem Dienst, der sich direkt an ein Kind richtet, genügt
+  ab vollendetem 14. Lebensjahr die eigene Einwilligung (§ 4 Abs 4). Unter 14 sagt Abs 4 nichts über die Einwilligung der
+  Erziehungsberechtigten; das bleibt außen.
+
 ## Nicht modelliert
 
 * Welche Daten „besonders schutzwürdig“ sind (Art 9 DSGVO), die Abwägung selbst, § 1 Abs 3 und 4
@@ -147,7 +158,7 @@ entschiedene Verfeinerungen für jedes `offen`) sind bewiesen (`interesseBesteht
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 1, § 24 DSG, VwGH Ra 2021/04/0009 | `behoerde_braucht_gesetz`, `beschwerde_hoechstens_drei_jahre`, `bvwg_ab_vier_monaten_monoton`
+-- Modultabelle: § 1, § 4 Abs 4, § 24 DSG, VwGH Ra 2021/04/0009 | `behoerde_braucht_gesetz`, `beschwerde_hoechstens_drei_jahre`, `bvwg_ab_vier_monaten_monoton`
 
 namespace AustrianLawLean.DSG.Grundrecht
 
@@ -798,26 +809,63 @@ example :
 
 /-- § 24 Abs 7 und 8 DSG: Das Bundesverwaltungsgericht kann befasst werden, wenn sich die
     Datenschutzbehörde nicht mit der Beschwerde befasst oder die betroffene Person nicht innerhalb
-    von drei Monaten über Stand oder Ergebnis informiert hat. `monateOhneUnterrichtung` sind die
-    Monate seit Einbringung der Beschwerde, in denen keine Unterrichtung erfolgt ist. -/
-def bvwgAnrufbar (behoerdeBefasstSich : Bool) (monateOhneUnterrichtung : Nat) : Bool :=
-  !behoerdeBefasstSich || 3 < monateOhneUnterrichtung
+    von drei Monaten über Stand oder Ergebnis informiert hat. `einbringung` ist der Tag der Beschwerde, `pruefTag` der
+    Tag, an dem gefragt wird; bis dahin sei keine Unterrichtung erfolgt. Bis zum gleich bezifferten Tag drei Monate
+    später `nein`, danach `ja`; ist dieser Tag frei, bis zum nächsten Werktag `offen`. -/
+def bvwgAnrufbar (behoerdeBefasstSich : Bool) (einbringung pruefTag : AustrianLawLean.Grundlagen.Datum) :
+    AustrianLawLean.Grundlagen.Wertung.Wertung :=
+  if !behoerdeBefasstSich then .ja
+  else AustrianLawLean.Grundlagen.Wertung.Wertung.nicht
+    (AustrianLawLean.Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung
+      (AustrianLawLean.Grundlagen.Datum.plusMonate einbringung 3) pruefTag)
 
-/-- Befund: Ab dem vierten Monat ohne Unterrichtung ist das Bundesverwaltungsgericht immer
-    anrufbar. -/
-theorem bvwg_ab_vier_monaten (b : Bool) (m : Nat) (h : 4 ≤ m) : bvwgAnrufbar b m = true := by
-  cases b <;> simp [bvwgAnrufbar] <;> omega
+/-- Befund: Einen Tag nach Ablauf von drei Monaten ohne Unterrichtung (Beschwerde am 11. Jänner 2027, Frage am 13. April 2027) ist
+    das Bundesverwaltungsgericht anrufbar, ob sich die Behörde befasst oder nicht. -/
+theorem bvwg_ab_vier_monaten (b : Bool) : bvwgAnrufbar b ⟨2027, 1, 11⟩ ⟨2027, 4, 13⟩ = .ja := by
+  cases b <;> decide +kernel
 
 /-- Befund: Je länger die Unterrichtung ausbleibt, desto eher ist das Bundesverwaltungsgericht
-    anrufbar; nie umgekehrt. Ab dem vierten Monat ohne Unterrichtung steht der Weg offen. -/
-theorem bvwg_ab_vier_monaten_monoton (b : Bool) {m n : Nat} (h : m ≤ n)
-    (hm : bvwgAnrufbar b m = true) : bvwgAnrufbar b n = true := by
-  cases b <;> simp [bvwgAnrufbar] at hm ⊢ <;> omega
+    anrufbar; nie umgekehrt: Ist es an einem Tag anrufbar, so auch an jedem späteren. -/
+theorem bvwg_ab_vier_monaten_monoton (b : Bool) (e : AustrianLawLean.Grundlagen.Datum)
+    {t u : AustrianLawLean.Grundlagen.Datum} (h : t.toTag ≤ u.toTag) (hm : bvwgAnrufbar b e t = .ja) :
+    bvwgAnrufbar b e u = .ja := by
+  cases b
+  · rfl
+  · simp only [bvwgAnrufbar, Bool.not_true, Bool.false_eq_true, ite_false,
+      AustrianLawLean.Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung] at hm ⊢
+    revert hm
+    generalize AustrianLawLean.Grundlagen.Fristende.Ende.aus _ _ = ende
+    intro hm
+    cases ende with
+    | am x =>
+      simp only [AustrianLawLean.Grundlagen.Fristende.Ende.rechtzeitig] at hm ⊢
+      by_cases ht : t.toTag ≤ x
+      · simp [ht, AustrianLawLean.Grundlagen.Wertung.Wertung.ofBool, AustrianLawLean.Grundlagen.Wertung.Wertung.nicht] at hm
+      · have : ¬ u.toTag ≤ x := fun h3 => ht (Nat.le_trans h h3)
+        simp [this, AustrianLawLean.Grundlagen.Wertung.Wertung.ofBool, AustrianLawLean.Grundlagen.Wertung.Wertung.nicht]
+    | offen f s =>
+      simp only [AustrianLawLean.Grundlagen.Fristende.Ende.rechtzeitig] at hm ⊢
+      by_cases ht : t.toTag ≤ f
+      · simp [ht, AustrianLawLean.Grundlagen.Wertung.Wertung.nicht] at hm
+      · by_cases hs : s < t.toTag
+        · have h1 : ¬ u.toTag ≤ f := fun h3 => ht (Nat.le_trans h h3)
+          have h2 : s < u.toTag := Nat.lt_of_lt_of_le hs h
+          simp [h1, h2, AustrianLawLean.Grundlagen.Wertung.Wertung.nicht]
+        · simp [ht, hs, AustrianLawLean.Grundlagen.Wertung.Wertung.nicht] at hm
 
-/-- Beispiele für beide Ausgänge: Nach drei Monaten ohne Unterrichtung noch nicht, nach vier
-    Monaten ja; befasst sich die Behörde gar nicht, jederzeit. -/
+/-- Beispiele für beide Ausgänge: Am letzten Tag der drei Monate noch nicht, am Tag danach ja; befasst sich die Behörde
+    gar nicht, jederzeit; endet die Frist am Sonntag, dem 11. April 2027, ist am Montag offen. -/
 example :
-    bvwgAnrufbar true 3 = false ∧ bvwgAnrufbar true 4 = true ∧ bvwgAnrufbar false 0 = true := by
-  decide
+    bvwgAnrufbar true ⟨2027, 2, 10⟩ ⟨2027, 5, 10⟩ = .nein ∧ bvwgAnrufbar true ⟨2027, 2, 10⟩ ⟨2027, 5, 11⟩ = .ja ∧
+    bvwgAnrufbar false ⟨2027, 2, 10⟩ ⟨2027, 2, 10⟩ = .ja ∧ bvwgAnrufbar true ⟨2027, 1, 11⟩ ⟨2027, 4, 12⟩ = .offen := by
+  decide +kernel
+
+/-! ## § 4 Abs 4: Einwilligung des Kindes -/
+
+/-- § 4 Abs 4 DSG: Ist die Einwilligung des Kindes selbst bei einem ihm direkt angebotenen Dienst der
+    Informationsgesellschaft rechtmäßig (ab vollendetem 14. Lebensjahr)? -/
+def einwilligungKindDienste (alter : Nat) : Bool := decide (14 ≤ alter)
+
+theorem dienste_ab_14 : einwilligungKindDienste 13 = false ∧ einwilligungKindDienste 14 = true := by decide
 
 end AustrianLawLean.DSG.Grundrecht

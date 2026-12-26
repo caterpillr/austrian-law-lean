@@ -503,6 +503,7 @@ import AustrianLawLean.ASchG.Gefahrenermittlung
 import AustrianLawLean.ASchG.Praeventivdienste
 import AustrianLawLean.ASchG.Sicherheitsvertrauenspersonen
 import AustrianLawLean.ASchG.Strafbestimmungen
+import AustrianLawLean.ASGG.Fristen
 import AustrianLawLean.AStG.Ablehnung
 import AustrianLawLean.AStG.Anwendungsbereich
 import AustrianLawLean.AStG.Beispielfall
