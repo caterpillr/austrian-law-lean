@@ -1,0 +1,23 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000217",
+  "indizes": [
+    "1010 Stadtrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Grazer Statut",
+      "gesetzesnummer": "20000217",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LST40024995",
+      "hash": "sha256:bb77f1c02d0119b4d62531348709d7db8f6eda1bf5f34ceba72b698771d3f38b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-26",
+      "dateien": [
+        "AustrianLawLean/GrazGWO/Wahlrecht.lean"
+      ]
+    }
+  ]
+}

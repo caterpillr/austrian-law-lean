@@ -28,9 +28,9 @@ open AustrianLawLean.UmgrStG.Gesellschaftsrecht in
 /-- **Frage:** Die Schlussbilanz für meine Verschmelzung ist auf den 31. Dezember 2025 aufgestellt; die Anmeldung zum Firmenbuch langt am 1. Oktober 2026 ein. Ist die Frist eingehalten? **Antwort:** Nein, die
     Schlussbilanz darf höchstens neun Monate vor der Anmeldung liegen (§ 220 Abs 3 AktG); das Fristende war der 30. September 2026. Am 30. September 2026 wäre die Anmeldung rechtzeitig gewesen. -/
 theorem frage_verschmelzung_frist :
-    fristGewahrt ⟨2025, 12, 31⟩ ⟨⟨2026, 10, 1⟩, false⟩ = false ∧
-    fristGewahrt ⟨2025, 12, 31⟩ ⟨⟨2026, 9, 30⟩, false⟩ = true := by
-  decide
+    fristGewahrt ⟨2025, 12, 31⟩ ⟨⟨2026, 10, 1⟩, false⟩ = .nein ∧
+    fristGewahrt ⟨2025, 12, 31⟩ ⟨⟨2026, 9, 30⟩, false⟩ = .ja := by
+  decide +kernel
 
 open AustrianLawLean.UmgrStG.Umwandlung in
 /-- **Frage:** Ich wandle meine GmbH in ein Unternehmen um; das Besteuerungsrecht Österreichs an den Anteilen entsteht erst durch die Umwandlung, ich bin die natürliche Person als Rechtsnachfolgerin, und der Unterschiedsbetrag für die Sondersteuer des § 9 Abs 1 Z 3 UmgrStG beträgt 1 500 000 Euro. Wird die Steuer bei der späteren Realisierung der Anteile mit Umwandlungsstichtag 1. Jänner 2028

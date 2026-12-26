@@ -23,6 +23,12 @@ Abfrage am 25. Dezember 2026 nach Norm zu §§ 1 bis 19 SpaltG (Justiz, VwGH, Vf
 * **OGH RS0119152** (4 Ob 85/04k): Eine Spaltung ist auch nach einer erfolgreichen Anfechtung »unumkehrbar«.
 * **OGH RS0127725** (6 Ob 246/11m): Der Spaltungsplan allein zeigt Außenstehenden oft nicht, wem was gehört. Deshalb gibt es das Recht auf Auskunft.
 
+* **OGH RS0119155** (4 Ob 85/04k, zuletzt 6 Ob 197/18s): Wer durch die Spaltung seine Beteiligung an der abspaltenden AG verliert, kann eine frühere Klage gegen andere Beschlüsse dieser AG nicht weiterführen, wenn die Beschlüsse seine Stellung nicht verschlechtern. `umstellen` betrifft nur Klagen gegen den Spaltungsbeschluss selbst.
+* **OGH RS0129550** (2 Ob 233/13y): Die Vollmacht eines Rechtsanwalts, die zum übertragenen Vermögen gehört, geht auf die neue Gesellschaft über. Sie erlischt nicht.
+* **VwGH Ro 2025/07/0002** (22. April 2026): Auch behördliche Bewilligungen und Pflichten gehen mit über, hier ein persönliches Recht zur Wassernutzung. Anders ist es, wenn das Gesetz über die Bewilligung etwas anderes sagt oder sie untrennbar an der Person hängt.
+* **VwGH 2011/07/0221** (22. März 2012): Auch die Pflicht, eine Anlage instand zu halten, geht über. Es ist gleich, ob die alte Gesellschaft weiter besteht.
+* **VwGH 2004/16/0164** (30. September 2004) und **98/16/0121** (1. September 1999): Bescheide sind ab der Eintragung an die Gesellschaft zu richten, der die Sache zugeordnet ist.
+
 ## Befunde
 
 * **Auch der Formfehler verschwindet** (`spaltg_wirkungen`): War der Beschluss nicht notariell beurkundet, heilt ihn die Eintragung.
@@ -106,7 +112,7 @@ inductive Beilage where
   | genehmigung
   /-- Z 6. -/
   | nachweisVeroeffentlichung
-  /-- Z 7: beglaubigte Erklärung eines Dritten, der zuzahlt. -/
+  /-- Z 7: beglaubigte Erklärung eines Dritten, der eine Zuzahlung oder eine Barabfindung anbietet. -/
   | erklaerungDritter
   /-- Z 8: Sicherheit für die Barabfindung. -/
   | nachweisSicherheit
@@ -118,7 +124,8 @@ structure Bedarf where
   bericht : Bool
   pruefung : Bool
   genehmigung : Bool
-  dritterZahltZu : Bool
+  /-- Ein Dritter bietet eine Zuzahlung oder eine Barabfindung an (§ 2 Abs 3). -/
+  dritterZahltOderFindetAb : Bool
   barabfindung : Bool
   deriving DecidableEq, Repr
 
@@ -138,7 +145,7 @@ def beilagen (b : Bedarf) : List Beilage :=
     | .spaltungsbericht => b.bericht
     | .pruefungsbericht => b.pruefung
     | .genehmigung => b.genehmigung
-    | .erklaerungDritter => b.dritterZahltZu
+    | .erklaerungDritter => b.dritterZahltOderFindetAb
     | .nachweisSicherheit => b.barabfindung
     | .niederschriftMitPlan | .gruendungsurkunden | .nachweisVeroeffentlichung => true
 

@@ -238,7 +238,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/SpaltG/Aufnahme.lean"
+        "AustrianLawLean/SpaltG/Aufnahme.lean",
+        "AustrianLawLean/SpaltG/Vorbereitung.lean"
       ]
     },
     {
@@ -251,7 +252,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/SpaltG/Aufnahme.lean"
+        "AustrianLawLean/SpaltG/Aufnahme.lean",
+        "AustrianLawLean/SpaltG/Glaeubiger.lean",
+        "AustrianLawLean/SpaltG/Vorbereitung.lean"
       ]
     },
     {

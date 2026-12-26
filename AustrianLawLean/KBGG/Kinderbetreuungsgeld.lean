@@ -253,6 +253,23 @@ example :
 def eaeTagesbetragCent (wochengeldTagCent : Nat) : Nat :=
   min 8012 (max 4114 (80 * wochengeldTagCent / 100))
 
+/-- § 51 Abs 1 KBGG: In den Kalenderjahren 2026 bis 2028 werden die Tagesbeträge nicht angepasst. -/
+def ausgesetzt (jahr : Nat) : Bool := decide (2026 ≤ jahr) && decide (jahr ≤ 2028)
+
+/-- Tagesbetrag des Kontos bei 365 Tagen im Jahr `jahr`; außerhalb 2026 bis 2028 `none`. -/
+def kontoTagesbetrag365ImJahrCent (jahr : Nat) : Option Nat :=
+  if ausgesetzt jahr then some kontoTagesbetrag365Cent else none
+
+/-- `eaeTagesbetragCent` im Jahr `jahr`; außerhalb 2026 bis 2028 `none`. -/
+def eaeTagesbetragImJahrCent (jahr wochengeldTagCent : Nat) : Option Nat :=
+  if ausgesetzt jahr then some (eaeTagesbetragCent wochengeldTagCent) else none
+
+/-- **Satz (Aussetzung 2026 bis 2028):** Beide Tagesbeträge gelten in diesen Jahren gleich; sonst `none`. -/
+theorem tagesbetraege_im_jahr :
+    kontoTagesbetrag365ImJahrCent 2025 = none ∧ kontoTagesbetrag365ImJahrCent 2026 = some 4114 ∧
+    kontoTagesbetrag365ImJahrCent 2028 = some 4114 ∧ kontoTagesbetrag365ImJahrCent 2029 = none ∧
+    eaeTagesbetragImJahrCent 2027 100000 = some 8012 ∧ eaeTagesbetragImJahrCent 2029 100000 = none := by decide
+
 /-- § 24b KBGG: Höchstdauer in Tagen mit Wechsel des Elternteils: 365 plus 61 unübertragbar. -/
 def eaeMaxMitPartner : Nat := 426
 
@@ -305,6 +322,12 @@ inductive Pruefung where
   | alvBezug
   deriving DecidableEq, Repr
 
+/-- § 2 Abs 1 Z 3 KBGG: Zuverdienstgrenze je Kalenderjahr beim Konto, in Euro. -/
+def zuverdienstgrenzeKontoEuro : Nat := 18000
+
+/-- § 24 Abs 1 Z 3 KBGG: Zuverdienstgrenze je Kalenderjahr beim einkommensabhängigen Modell, in Euro. -/
+def zuverdienstgrenzeEaeEuro : Nat := 8600
+
 /-- § 2 Abs 1 Z 1 bis 5 und § 24 Abs 1 KBGG, soweit modelliert. Grenzbetrag: 18 000 Euro beim Konto
     (oder der höhere individuelle Grenzbetrag nach § 8b, Parameter `individuell`), 8 600 Euro beim
     einkommensabhängigen. Beim einkommensabhängigen Kinderbetreuungsgeld fehlt bei fehlender
@@ -312,11 +335,19 @@ inductive Pruefung where
 def pruefung (m : Modell) (v : Voraussetzungen) (individuell : Nat := 0) : Pruefung :=
   if !(v.familienbeihilfe && v.gemeinsamerHaushalt && v.inlandUndAufenthalt) then .nichtErfuelltAllgemein
   else match m with
-    | .konto => if v.einkuenfteEuro ≤ max 18000 individuell then .anspruch else .einkommenZuHoch
+    | .konto => if v.einkuenfteEuro ≤ max zuverdienstgrenzeKontoEuro individuell then .anspruch else .einkommenZuHoch
     | .einkommensabhaengig =>
-      if 8600 < v.einkuenfteEuro then .einkommenZuHoch
+      if zuverdienstgrenzeEaeEuro < v.einkuenfteEuro then .einkommenZuHoch
       else if !v.erwerbstaetig182 then .keineErwerbstaetigkeit
       else if v.alvBezugWaehrendBezug then .alvBezug else .anspruch
+
+/-- **Satz (Zuverdienstgrenzen):** Genau 18 000 Euro (Konto) und 8 600 Euro (einkommensabhängig) sind noch erlaubt, ein Euro mehr
+    nicht; ohne höheren individuellen Grenzbetrag. -/
+theorem zuverdienstgrenzen_genau :
+    pruefung .konto ⟨true, true, true, 18000, true, false⟩ = .anspruch ∧
+    pruefung .konto ⟨true, true, true, 18001, true, false⟩ = .einkommenZuHoch ∧
+    pruefung .einkommensabhaengig ⟨true, true, true, 8600, true, false⟩ = .anspruch ∧
+    pruefung .einkommensabhaengig ⟨true, true, true, 8601, true, false⟩ = .einkommenZuHoch := by decide
 
 /-- Befund: Bei gleicher Lage ist der Zuverdienstspielraum beim Konto größer: Wer beim
     einkommensabhängigen Modell wegen zu hoher Einkünfte ausscheidet (über 8 600 Euro), kann im Konto
@@ -325,7 +356,7 @@ theorem zuverdienst_konto_groesser (v : Voraussetzungen) (h : v.familienbeihilfe
     (hh : v.gemeinsamerHaushalt = true) (hi : v.inlandUndAufenthalt = true)
     (h1 : 8600 < v.einkuenfteEuro) (h2 : v.einkuenfteEuro ≤ 18000) :
     pruefung .einkommensabhaengig v = .einkommenZuHoch ∧ pruefung .konto v = .anspruch := by
-  constructor <;> simp [pruefung, h, hh, hi, h1] <;> omega
+  constructor <;> simp [pruefung, zuverdienstgrenzeEaeEuro, zuverdienstgrenzeKontoEuro, h, hh, hi, h1] <;> omega
 
 /-- Befund (§ 24 Abs 1 Z 3 zweiter Halbsatz): Wer beim einkommensabhängigen Modell während des Bezuges
     Leistungen aus der Arbeitslosenversicherung erhält, hat keinen Anspruch (auch bei sonst erfüllten

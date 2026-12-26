@@ -56,6 +56,34 @@
       ],
       "notiz": "Fassung seit 31.7.2026: Strafen 2 000 Euro, 600 bis 10 000 Euro, 1 000 bis 35 000 Euro",
       "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. NSchG 2001",
+      "gesetzesnummer": "20000147",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LOO40026508",
+      "hash": "sha256:8be988590d2c0029b1bd884fcae61acc303d740ffcf540e0c89ec53061c90a0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeNSchG/Baeume.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. NSchG 2001",
+      "gesetzesnummer": "20000147",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40027011",
+      "hash": "sha256:04d246ed249e04e7fc17027fb747f2dbf0d84df37607749d9d3a789b69079fd5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/OoeNSchG/Baeume.lean"
+      ],
+      "land": "Oberösterreich"
     }
   ],
   "judikatur": [

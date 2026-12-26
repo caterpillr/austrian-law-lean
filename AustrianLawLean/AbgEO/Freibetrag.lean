@@ -6,9 +6,9 @@ import AustrianLawLean.BAO.Fristen
 
 Fassung: RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. Abgabenexekutionsordnung (AbgEO) § 53 (`NOR40246267`), § 54
 (`NOR40218085`), § 59 (`NOR40218086`), § 60 (`NOR40218087`). Eine Abfrage mit `--datum 2027-06-01` liefert dieselben Dokumentnummern; eine
-kundgemachte künftige Fassung gibt es nicht. Für 2027 ist der Anpassungsfaktor kundgemacht (BGBl. II Nr. 308/2026, siehe
-`ASVG.BemessungUnfall`), der Ausgleichszulagenrichtsatz 2027 (§ 293 Abs 2 ASVG) ist im RIS aber noch nicht gefunden; das Modul rechnet daher
-mit dem Richtsatz 2026 aus `EO.Existenzminimum` (Parameter) und leitet den Richtsatz 2027 nicht selbst ab.
+kundgemachte künftige Fassung gibt es nicht. Der Richtsatz ist Parameter (`r`); die kundgemachten Werte stehen in
+`EO.Existenzminimum` (`richtsatz2026`, `richtsatz2027` nach BGBl. II Nr. 386/2026). Die Beispiele dieses Moduls rechnen
+mit 2026.
 
 Was bei der Lohnpfändung unpfändbar ist, regelt für die Abgabenbehörde dieselbe Rechtsfolge wie bei Gericht: Die AbgEO verweist auf die EO und
 rechnet den Freibetrag nicht selbst. Dieses Modul schließt daher an `EO.Existenzminimum` an und modelliert nur, was die AbgEO eigens regelt: welche
@@ -72,7 +72,8 @@ Abgefragt: `ris.py judikatur "AbgEO §59" --gericht Vwgh --text` (vier Rechtssä
 
 ## Annahmen und Lesarten
 
-* **Richtsatz:** 2026 (130 839 Cent) aus `EO.Existenzminimum.richtsatz2026`; der Anpassungsfaktor 2027 ist kundgemacht, der Richtsatz 2027 im RIS nicht gefunden (Parameter `r`). Für eine Pfändung im Jahr 2027 ist 2026 daher nur eine Annahme.
+* **Richtsatz:** Parameter `r`. 2026 sind es 130 839 Cent (`EO.Existenzminimum.richtsatz2026`), 2027 135 157 Cent
+  (`richtsatz2027`); für eine Pfändung im Jahr 2027 ist der Wert von 2027 einzusetzen.
 * **Wartezeit (Abs 2):** Die vierzehn Tage rechnet das Modell nach § 108 BAO: Fristende ist der 14. Tag nach der Zustellung, verschoben bei Samstag, Sonntag oder
   Feiertag; geleistet werden darf ab dem Tag danach. Das Gesetz sagt nicht, ob am 14. Tag selbst schon geleistet werden darf (Lesart, keine Rechtsprechung gefunden).
 * **Zustellungstag (§ 60):** Am Tag der Zustellung des Änderungsbescheids wirkt der neue Freibetrag bereits (Lesart); „bis ihm der Änderungsbescheid zugestellt wird“ lässt
