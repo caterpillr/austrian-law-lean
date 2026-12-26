@@ -16,6 +16,7 @@ import AustrianLawLean.FamZeitbG.Hoehe
 import AustrianLawLean.GebG.Reisedokumente
 import AustrianLawLean.KBGG.Kinderbetreuungsgeld
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
+import AustrianLawLean.SchBG.Hoehe
 
 /-!
 # Übersicht: Beträge des Jahres 2026 und 2027
@@ -36,6 +37,8 @@ Warum 2027 bei manchen Zeilen wie 2026 ist:
 
 Die Fachfunktionen mit Jahr (`…ImJahr…`) geben für Jahre außerhalb des belegten Zeitraums `none`: Die Zeile
 »unverändert« folgt aus den zwei Aufrufen mit 2026 und 2027.
+
+Die Schülerbeihilfen gelten je Schuljahr: `j2026` ist das Schuljahr, das am 1. September 2026 beginnt.
 
 Die Pensionserhöhung 2027 steht in `ASVG.Pensionsanpassung2027`.
 
@@ -141,6 +144,16 @@ def kinderbetreuungsgeldEinkommen : Jahr → List Nat
 def familienzeitbonus : Jahr → List Nat
   | .j2026 => (FamZeitbG.Hoehe.tagesbetrag true 2026).toList
   | .j2027 => (FamZeitbG.Hoehe.tagesbetrag true 2027).toList
+
+/-- Schulbeihilfe je Schuljahr, das im genannten Jahr beginnt: Grundbetrag in Cent. -/
+def schulbeihilfe : Jahr → List Nat
+  | .j2026 => ((SchBG.Hoehe.betraegeFuerSchuljahr 2026).map (·.grundSchul * 100)).toList
+  | .j2027 => ((SchBG.Hoehe.betraegeFuerSchuljahr 2027).map (·.grundSchul * 100)).toList
+
+/-- Heimbeihilfe je Schuljahr, das im genannten Jahr beginnt: Grundbetrag in Cent. -/
+def heimbeihilfe : Jahr → List Nat
+  | .j2026 => ((SchBG.Hoehe.betraegeFuerSchuljahr 2026).map (·.grundHeim * 100)).toList
+  | .j2027 => ((SchBG.Hoehe.betraegeFuerSchuljahr 2027).map (·.grundHeim * 100)).toList
 
 /-- Ausgleichszulagenrichtsatz je Monat, alleinstehend, in Cent. -/
 def richtsatzAlleinstehend : Jahr → List Nat
@@ -321,6 +334,8 @@ theorem zeileMehrkindzuschlag : mehrkindzuschlag .j2026 = [2440] ∧ mehrkindzus
 theorem zeileKinderbetreuungsgeldKonto : kinderbetreuungsgeldKonto .j2026 = [4114] ∧ kinderbetreuungsgeldKonto .j2027 = [4114] := by decide
 theorem zeileKinderbetreuungsgeldEinkommen : kinderbetreuungsgeldEinkommen .j2026 = [8012] ∧ kinderbetreuungsgeldEinkommen .j2027 = [8012] := by decide
 theorem zeileFamilienzeitbonus : familienzeitbonus .j2026 = [5487] ∧ familienzeitbonus .j2027 = [5487] := by decide
+theorem zeileSchulbeihilfe : schulbeihilfe .j2026 = [189500] ∧ schulbeihilfe .j2027 = [] := by decide
+theorem zeileHeimbeihilfe : heimbeihilfe .j2026 = [231500] ∧ heimbeihilfe .j2027 = [] := by decide
 theorem zeileRichtsatzAlleinstehend : richtsatzAlleinstehend .j2026 = [130839] ∧ richtsatzAlleinstehend .j2027 = [135157] := by decide
 theorem zeileRichtsatzPaar : richtsatzPaar .j2026 = [206412] ∧ richtsatzPaar .j2027 = [213224] := by decide
 theorem zeileRichtsatzKind : richtsatzKind .j2026 = [20188] ∧ richtsatzKind .j2027 = [20854] := by decide
