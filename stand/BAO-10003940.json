@@ -163,6 +163,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BAO/Einhebungsverjaehrung238.lean",
         "AustrianLawLean/BAO/Verjaehrung.lean",
         "AustrianLawLean/Faelle/Steuerbescheid.lean"
       ],
@@ -178,6 +179,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BAO/Einhebungsverjaehrung238.lean",
         "AustrianLawLean/BAO/Verjaehrung.lean",
         "AustrianLawLean/Faelle/Steuerbescheid.lean"
       ],
@@ -244,6 +246,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BAO/Einhebungsverjaehrung238.lean",
         "AustrianLawLean/BAO/ErhebungUndNachweise.lean",
         "AustrianLawLean/BAO/Verjaehrung.lean"
       ],

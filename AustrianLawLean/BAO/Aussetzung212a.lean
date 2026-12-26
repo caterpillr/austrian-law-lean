@@ -64,9 +64,17 @@ namespace AustrianLawLean.BAO.Aussetzung212a
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.AVG.Fristen (Kalender kalender2026 tagNr)
-open BAO.Verzinsung205a (zinsCent tage Zinsen)
+open BAO.Verzinsung205a (zinsCent tage Zinsen zinsenAus zinsenAus_ab_grenze abschnittsTage ueberAbschnitte mitAufschlag)
 
 /-! ## Bewilligung (Abs 1 bis 2b) -/
+
+/-- Der wenig erfolgversprechende Teil der Herabsetzung (lit a), ohne die Punkte nach lit b, nach seiner Lage aufgeteilt. -/
+structure Wenig where
+  /-- Davon steckt auch in der Nachforderung aus Abweichungen. -/
+  inNachforderungCent : Nat
+  /-- Davon steckt nicht in dieser Nachforderung. -/
+  sonstCent : Nat
+  deriving DecidableEq, Repr
 
 /-- Die Lage des Antrags. Beträge in Cent. -/
 structure Antragslage where
@@ -74,11 +82,13 @@ structure Antragslage where
   beschwerde : Bool
   /-- Nachforderung, die auf einen abweichenden oder ohne Anbringen ergangenen Bescheid zurückgeht. -/
   nachforderungAbweichendCent : Nat
-  /-- Herabsetzung, die sich bei einer dem Begehren Rechnung tragenden Erledigung ergäbe. -/
+  /-- Herabsetzung, die sich bei einer dem Begehren Rechnung tragenden Erledigung ergäbe (das ganze Begehren, auch Punkte, die dem
+      Anbringen folgen). -/
   herabsetzungBeiStattgabeCent : Nat
-  /-- Betrag, soweit die Beschwerde wenig erfolgversprechend erscheint (lit a); `none`: noch nicht beurteilt. -/
-  wenigErfolgversprechendCent : Option Nat
-  /-- Betrag aus Punkten, in denen der Bescheid nicht vom Anbringen abweicht (lit b). -/
+  /-- Teil der Herabsetzung, soweit die Beschwerde wenig erfolgversprechend erscheint (lit a); `none`: noch nicht beurteilt. -/
+  wenigErfolgversprechend : Option Wenig
+  /-- Teil der Herabsetzung aus Punkten, in denen der Bescheid nicht vom Anbringen abweicht (lit b); diese stecken nie in der
+      Nachforderung aus Abweichungen. -/
   nichtAbweichendCent : Nat
   /-- Das Verhalten ist auf Gefährdung der Einbringlichkeit gerichtet (lit c). -/
   gefaehrdung : Wertung
@@ -90,21 +100,24 @@ inductive Aussetzung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 212a Abs 1 und 2: der auszusetzende Betrag aus einem Antrag mit Beschwerde. lit c schließt ganz aus, lit a und b nur soweit.
-    Abs 1 Satz 2 wendet dies auf die angefochtene Inanspruchnahme für eine Abgabe an.
+/-- § 212a Abs 1 und 2: der auszusetzende Betrag aus einem Antrag mit Beschwerde. lit c schließt ganz aus, lit a und b nur soweit: Die
+    ausgeschlossenen Teile werden zuerst von der Herabsetzung abgezogen (lit b stecken nur dort), dann wird mit der Nachforderung
+    gedeckelt, gekürzt um den Teil nach lit a, der auch in ihr steckt. Abs 1 Satz 2 wendet dies auf die angefochtene Inanspruchnahme für
+    eine Abgabe an.
     @key 10003940/p212a/abs1/satz1, 10003940/p212a/abs1/satz2, 10003940/p212a/abs2/satz1, 10003940/p212a/abs2/lita,
       @key 10003940/p212a/abs2/litb, 10003940/p212a/abs2/litc -/
 def aussetzung (a : Antragslage) : Aussetzung :=
   if !a.beschwerde then .cent 0
   else
-    let hoechstens := min a.nachforderungAbweichendCent a.herabsetzungBeiStattgabeCent
     match a.gefaehrdung with
     | .ja => .cent 0
     | g =>
-      match a.wenigErfolgversprechendCent with
-      | none => if hoechstens - a.nichtAbweichendCent = 0 then .cent 0 else .offen
-      | some e =>
-        let rest := hoechstens - (e + a.nichtAbweichendCent)
+      match a.wenigErfolgversprechend with
+      | none =>
+        if min a.nachforderungAbweichendCent (a.herabsetzungBeiStattgabeCent - a.nichtAbweichendCent) = 0 then .cent 0 else .offen
+      | some w =>
+        let rest := min (a.nachforderungAbweichendCent - w.inNachforderungCent)
+          (a.herabsetzungBeiStattgabeCent - (w.inNachforderungCent + w.sonstCent + a.nichtAbweichendCent))
         if rest = 0 then .cent 0 else if g = .offen then .offen else .cent rest
 
 /-- § 212a Abs 2a: Ungeachtet einer nicht erfolgten oder nicht zu bewilligenden Aussetzung ist auf Antrag die Einhebung in Höhe der Abgabe
@@ -123,7 +136,7 @@ theorem bao_aussetzung_hoechstens_herabsetzung (a : Antragslage) (n : Nat) (h : 
     cases h
     omega
   · rw [ite_eq_right hb] at h
-    cases hg : a.gefaehrdung <;> cases he : a.wenigErfolgversprechendCent <;> simp only [hg, he] at h <;>
+    cases hg : a.gefaehrdung <;> cases he : a.wenigErfolgversprechend <;> simp only [hg, he] at h <;>
       (repeat' split at h) <;> cases h <;> omega
 
 /-- Ist das Verhalten auf Gefährdung gerichtet, wird nichts ausgesetzt. -/
@@ -140,14 +153,17 @@ inductive Antrag where
 
 /-- § 212a Abs 2b: Zurückweisung, wenn keine Beschwerde eingebracht wurde, der Bescheid keine Nachforderung im Sinn des Abs 1 ausweist, der
     Antrag nach Ergehen einer Entscheidung des Verwaltungsgerichts eingebracht wird oder ein Insolvenzverfahren anhängig ist (Z 1 bis 4,
-    jede für sich). Gilt seit 1. Jänner 2023 (§ 323 Abs 73).
+    jede für sich). Abs 2b gilt seit 1. Jänner 2023 (§ 323 Abs 73 Satz 3); für frühere Anträge (`antragstag`, Lesart) sagt das Modell
+    nichts (`none`).
     @key 10003940/p212a/abs2b/satz1, 10003940/p212a/abs2b/z1, 10003940/p212a/abs2b/z2, 10003940/p212a/abs2b/z3, 10003940/p212a/abs2b/z4 -/
-def antragPruefen (beschwerde nachforderung nachErkenntnis insolvenz : Bool) : Antrag :=
-  if !beschwerde || !nachforderung || nachErkenntnis || insolvenz then .zurueckzuweisen else .zulaessig
+def antragPruefen (antragstag : Datum) (beschwerde nachforderung nachErkenntnis insolvenz : Bool) : Option Antrag :=
+  if antragstag.lt ⟨2023, 1, 1⟩ then none
+  else if !beschwerde || !nachforderung || nachErkenntnis || insolvenz then some .zurueckzuweisen else some .zulaessig
 
-/-- Ohne Beschwerde ist der Antrag zurückzuweisen. -/
-theorem bao_zurueckweisung_ohne_beschwerde (n e i : Bool) : antragPruefen false n e i = .zurueckzuweisen := by
-  simp [antragPruefen]
+/-- Ohne Beschwerde ist ein Antrag ab 2023 zurückzuweisen. -/
+theorem bao_zurueckweisung_ohne_beschwerde (t : Datum) (n e i : Bool) (h : t.lt ⟨2023, 1, 1⟩ = false) :
+    antragPruefen t false n e i = some .zurueckzuweisen := by
+  simp [antragPruefen, h]
 
 /-! ## Zeitpunkt und Inhalt (Abs 3) -/
 
@@ -292,49 +308,63 @@ def zahlungsnachfrist (k : Kalender) (a : Anlass) (fallDesAbs4 : Bool) (bekanntg
 /-! ## Aussetzungszinsen (Abs 9, § 212b Z 3 und 4) -/
 
 /-- Aussetzungszinsen: ab dem Einlangen des Antrags bis zur Ab- oder Zurückweisung oder für die Dauer des Aufschubs (`ende`); Bund 2 % über
-    dem Basiszinssatz und ab 50 Euro (Abs 9), Länder und Gemeinden 3 % und ab 10 Euro (§ 212b Z 3 und 4). Eine Herabsetzung vor dem
-    verfügten Ablauf wirkt zurück: `betragCent` ist dann der herabgesetzte Betrag.
+    dem Basiszinssatz (`basis` in Abschnitten ab dem Einlangen, zusammen alle Tage) und ab 50 Euro (Abs 9), Länder und Gemeinden fest 3 %
+    (ohne `basis`) und ab 10 Euro (§ 212b Z 3 und 4). Die Grenze gilt für die Summe. Eine Herabsetzung vor dem verfügten Ablauf wirkt
+    zurück: `betragCent` ist dann der herabgesetzte Betrag.
     @key 10003940/p212a/abs9/satz1, 10003940/p212a/abs9/z1, 10003940/p212a/abs9/z2, 10003940/p212a/abs9/satz2,
       @key 10003940/p212a/abs9/satz3, 10003940/p212b/z3, 10003940/p212b/z4 -/
-def aussetzungszinsen (landOderGemeinde : Bool) (betragCent : Nat) (basisBp : Int) (einlangen ende : Datum) : Zinsen :=
-  if basisBp < -200 && !landOderGemeinde then .offen
-  else
-    let satz : Nat := if landOderGemeinde then 300 else (basisBp + 200).toNat
-    let grenze : Nat := if landOderGemeinde then 1000 else 5000
-    if betragCent = 0 ∨ tage einlangen ende = 0 then .keinAnspruch
-    else
-      let c := zinsCent betragCent satz (tage einlangen ende)
-      if c < grenze then .nichtFestzusetzen else .betragCent c
+def aussetzungszinsen (landOderGemeinde : Bool) (betragCent : Nat) (einlangen ende : Datum) (basis : List (Nat × Int)) : Zinsen :=
+  if betragCent = 0 ∨ tage einlangen ende = 0 then .keinAnspruch
+  else if landOderGemeinde then
+    let c := zinsCent betragCent 300 (tage einlangen ende)
+    if c < 1000 then .nichtFestzusetzen else .betragCent c
+  else if abschnittsTage basis ≠ tage einlangen ende then .offen
+  else zinsenAus 5000 (ueberAbschnitte (mitAufschlag betragCent 200) 0 basis)
 
 /-- Bei Bundesabgaben erreicht ein festgesetzter Betrag 50 Euro. -/
-theorem bao_aussetzungszinsen_ab_50_euro (c n : Nat) (b : Int) (e x : Datum)
-    (h : aussetzungszinsen false c b e x = .betragCent n) : 5000 ≤ n := by
+theorem bao_aussetzungszinsen_ab_50_euro (c n : Nat) (e x : Datum) (l : List (Nat × Int))
+    (h : aussetzungszinsen false c e x l = .betragCent n) : 5000 ≤ n := by
   unfold aussetzungszinsen at h
-  dsimp only at h
+  simp only [Bool.false_eq_true, ite_false] at h
   repeat' split at h
-  all_goals first | contradiction | (cases h; omega) | cases h
+  all_goals first | (cases h; done) | exact zinsenAus_ab_grenze _ _ _ h
 
 /-! ## Beispiele -/
 
 /-- Aussetzung: die Höhe nach Abs 1, die Kürzungen nach Abs 2 lit a und b, lit c, offene Beurteilung, ohne Beschwerde. -/
 example :
-    let a : Antragslage := ⟨true, 100000, 80000, some 0, 0, .nein⟩
+    let a : Antragslage := ⟨true, 100000, 80000, some ⟨0, 0⟩, 0, .nein⟩
     aussetzung a = .cent 80000 ∧
     aussetzung { a with beschwerde := false } = .cent 0 ∧
-    aussetzung { a with wenigErfolgversprechendCent := some 30000 } = .cent 50000 ∧
+    aussetzung { a with wenigErfolgversprechend := some ⟨30000, 0⟩ } = .cent 50000 ∧
     aussetzung { a with nichtAbweichendCent := 10000 } = .cent 70000 ∧
     aussetzung { a with gefaehrdung := .ja } = .cent 0 ∧
     aussetzung { a with gefaehrdung := .offen } = .offen ∧
-    aussetzung { a with wenigErfolgversprechendCent := none } = .offen ∧
-    aussetzung { a with wenigErfolgversprechendCent := none, nichtAbweichendCent := 80000 } = .cent 0 ∧
-    aussetzung { a with wenigErfolgversprechendCent := some 80000, gefaehrdung := .offen } = .cent 0 ∧
+    aussetzung { a with wenigErfolgversprechend := none } = .offen ∧
+    aussetzung { a with wenigErfolgversprechend := none, nichtAbweichendCent := 80000 } = .cent 0 ∧
+    aussetzung { a with wenigErfolgversprechend := some ⟨80000, 0⟩, gefaehrdung := .offen } = .cent 0 ∧
     aussetzungNach48 true true 5000 = .cent 5000 ∧ aussetzungNach48 true false 5000 = .cent 0 ∧
     aussetzungNach48 false true 5000 = .cent 0 := by
   decide
 
-/-- Zurückweisung: jede der vier Ziffern genügt. -/
-example : antragPruefen true true false false = .zulaessig ∧ antragPruefen true false false false = .zurueckzuweisen ∧
-    antragPruefen true true true false = .zurueckzuweisen ∧ antragPruefen true true false true = .zurueckzuweisen := by
+/-- Nichtabweichende Punkte stecken nur in der Herabsetzung: Nachforderung 4 000 Euro, Herabsetzung 6 000, davon 2 000 in Punkten, die
+    der Erklärung folgen: 4 000 Euro. Ein wenig erfolgversprechender Teil kürzt die Nachforderung nur, soweit er auch in ihr steckt. -/
+example :
+    let a : Antragslage := ⟨true, 400000, 600000, some ⟨0, 0⟩, 200000, .nein⟩
+    aussetzung a = .cent 400000 ∧
+    aussetzung { a with nichtAbweichendCent := 200001 } = .cent 399999 ∧
+    aussetzung { a with wenigErfolgversprechend := some ⟨100000, 0⟩ } = .cent 300000 ∧
+    aussetzung { a with wenigErfolgversprechend := some ⟨0, 100000⟩ } = .cent 300000 ∧
+    aussetzung { a with herabsetzungBeiStattgabeCent := 700000, wenigErfolgversprechend := some ⟨0, 100000⟩ } = .cent 400000 ∧
+    aussetzung { a with herabsetzungBeiStattgabeCent := 700000, wenigErfolgversprechend := some ⟨100000, 0⟩ } = .cent 300000 := by
+  decide
+
+/-- Zurückweisung: jede der vier Ziffern genügt; vor 2023 keine Antwort. -/
+example : antragPruefen ⟨2023, 1, 1⟩ true true false false = some .zulaessig ∧
+    antragPruefen ⟨2022, 12, 31⟩ true true false false = none ∧
+    antragPruefen ⟨2026, 1, 1⟩ true false false false = some .zurueckzuweisen ∧
+    antragPruefen ⟨2026, 1, 1⟩ true true true false = some .zurueckzuweisen ∧
+    antragPruefen ⟨2026, 1, 1⟩ true true false true = some .zurueckzuweisen := by
   decide
 
 /-- Inhalt nach Abs 3. -/
@@ -373,16 +403,20 @@ example : zahlungsnachfrist kalender2026 .widerruf false ⟨2026, 12, 4⟩ = som
     zahlungsnachfrist kalender2026 .ansuchenInNachfrist true ⟨2026, 12, 4⟩ = some (tagNr 2027 1 4) := by
   decide +kernel
 
-/-- Aussetzungszinsen: ein Jahr, 10 000 Euro, Basis 1,53 %: 3,53 %; bei Ländern 3 %. Grenzen 50 und 10 Euro, ohne Betrag kein Anspruch. -/
+/-- Aussetzungszinsen: ein Jahr, 10 000 Euro, Basis 1,53 %: 3,53 %; bei Ländern 3 %. Grenzen 50 und 10 Euro, ohne Betrag kein Anspruch;
+    bei einem Wechsel des Basiszinssatzes die Summe. -/
 example :
-    aussetzungszinsen false 1000000 153 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ = .betragCent (zinsCent 1000000 353 365) ∧
-    aussetzungszinsen true 1000000 153 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ = .betragCent (zinsCent 1000000 300 365) ∧
-    aussetzungszinsen false 100000 153 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ = .nichtFestzusetzen ∧
-    aussetzungszinsen true 100000 153 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ = .betragCent (zinsCent 100000 300 365) ∧
-    aussetzungszinsen true 10000 153 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ = .nichtFestzusetzen ∧
-    aussetzungszinsen false 0 153 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ = .keinAnspruch ∧
-    aussetzungszinsen false 1000000 153 ⟨2025, 1, 1⟩ ⟨2025, 1, 1⟩ = .keinAnspruch ∧
-    aussetzungszinsen false 1000000 (-201) ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ = .offen := by
+    aussetzungszinsen false 1000000 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ [(365, 153)] = .betragCent (zinsCent 1000000 353 365) ∧
+    aussetzungszinsen true 1000000 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ [] = .betragCent (zinsCent 1000000 300 365) ∧
+    aussetzungszinsen false 100000 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ [(365, 153)] = .nichtFestzusetzen ∧
+    aussetzungszinsen true 100000 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ [] = .betragCent (zinsCent 100000 300 365) ∧
+    aussetzungszinsen true 10000 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ [] = .nichtFestzusetzen ∧
+    aussetzungszinsen false 0 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ [(365, 153)] = .keinAnspruch ∧
+    aussetzungszinsen false 1000000 ⟨2025, 1, 1⟩ ⟨2025, 1, 1⟩ [] = .keinAnspruch ∧
+    aussetzungszinsen false 1000000 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ [(365, -201)] = .offen ∧
+    aussetzungszinsen false 1000000 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ [(364, 153)] = .offen ∧
+    aussetzungszinsen false 250000 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ [(70, 253), (91, 203), (204, 153)] =
+      .betragCent ((250000 * (124 * 70 + 110 * 91 + 97 * 204) + 500000) / 1000000) := by
   decide +kernel
 
 /-- § 212a Abs 6 an den Rändern: letzter Tag einer Frist nach § 210 Abs 2 und der Frist des Abs 7 zählt; lit c nur bei Festsetzung
@@ -399,16 +433,16 @@ example :
 
 /-- Aussetzungszinsen an den Grenzen: 50 Euro (Bund), 10 Euro (Länder und Gemeinden), Basiszinssatz −2 %. -/
 example :
-    aussetzungszinsen false 141209 153 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ = .betragCent 5000 ∧
-    aussetzungszinsen false 141181 153 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ = .nichtFestzusetzen ∧
-    aussetzungszinsen true 33395 153 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ = .betragCent 1000 ∧
-    aussetzungszinsen true 33378 153 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ = .nichtFestzusetzen ∧
-    aussetzungszinsen false 1000000 (-200) ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ = .nichtFestzusetzen ∧
-    aussetzungszinsen false 1000000 156 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ = .betragCent (zinsCent 1000000 356 365) := by
+    aussetzungszinsen false 141209 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ [(365, 153)] = .betragCent 5000 ∧
+    aussetzungszinsen false 141181 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ [(365, 153)] = .nichtFestzusetzen ∧
+    aussetzungszinsen true 33395 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ [] = .betragCent 1000 ∧
+    aussetzungszinsen true 33378 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ [] = .nichtFestzusetzen ∧
+    aussetzungszinsen false 1000000 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ [(365, -200)] = .nichtFestzusetzen ∧
+    aussetzungszinsen false 1000000 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ [(365, 156)] = .betragCent (zinsCent 1000000 356 365) := by
   decide +kernel
 
 /-- Bei 1,55 % Basiszinssatz ändert ein Basispunkt den gerundeten Tageszinssatz. -/
-example : aussetzungszinsen false 1000000 155 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ = .betragCent (zinsCent 1000000 355 365) := by
+example : aussetzungszinsen false 1000000 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ [(365, 155)] = .betragCent (zinsCent 1000000 355 365) := by
   decide +kernel
 
 end AustrianLawLean.BAO.Aussetzung212a

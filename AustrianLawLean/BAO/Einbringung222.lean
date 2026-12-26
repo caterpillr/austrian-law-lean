@@ -17,7 +17,7 @@ einen Sicherstellungsauftrag erlassen, um einer Gefährdung oder wesentlichen Er
 ## Was das Modul rechnet
 
 Sicherheitsleistung (`sicherheitsart`, `wertpapierTauglich`, `sicherheitswert`, `sicherheitErgaenzen`), Haftungsbescheid
-(`haftungsfristEnde`, `haftungsbescheidZulaessig`), sachliche Haftung (`sachhaftungsweg`), Vollstreckbarkeit dem Ausmaß nach
+(`haftungsfristEnde`, `haftungsbescheidVerjaehrungHindert`), sachliche Haftung (`sachhaftungsweg`), Vollstreckbarkeit dem Ausmaß nach
 (`vollstreckbarCent`), Mahngebühr bei Landes- und Gemeindeabgaben (`mahngebuehrCent`, `mahngebuehr227a`), Rückstandsbescheinigung
 (`rueckstandCent`), Aussetzung der Einbringung (`einbringungAussetzen`) und Sicherstellungsauftrag (`sicherstellung`).
 Die Mahnung und die Einbringung selbst (§§ 227 bis 230) stehen in `AbgEO.Vollstreckbarkeit`.
@@ -45,8 +45,9 @@ VwGH, abgefragt am 26. Dezember 2026 (Rechtssätze mit Text) zu `BAO §231` und 
 ## Nicht modelliert
 
 * § 224 Abs 2: Die Haftung für Steuerabzugsbeträge nach dem Einkommensteuerrecht (siehe `EStG`).
-* Mahnung, Hemmung der Einbringung und Vollstreckungsbescheid (§§ 227, 228, 229, 230).
+* Mahnung, Hemmung der Einbringung und Vollstreckungsbescheid (§§ 227, 228, 229, 230) stehen in `AbgEO.Vollstreckbarkeit`.
 
+@nicht-modelliert 10003940/p222/abs2: Das Pfandrecht entsteht mit dem Erlag; ohne weitere Folge im Modell.
 @nicht-modelliert 10003940/p224/abs2: Verweis auf die Haftung für Steuerabzugsbeträge nach dem Einkommensteuerrecht.
 @nicht-modelliert 10003940/p225/abs1/satz2: Sinngemäße Anwendung der §§ 248, 249 Abs 2 und 281 Abs 2.
 @nicht-modelliert 10003940/p229a/abs3: Zuständigkeit des Finanzamtes.
@@ -99,17 +100,15 @@ def wertpapierTauglich (imKurs zinsscheine erneuerungsscheine : Bool) : Bool := 
     @key 10003940/p222/abs1/satz3 -/
 def sicherheitswert (kurs : Nat → Nat) (erlagstag stueck : Nat) : Nat := kurs erlagstag * stueck
 
-/-- § 222 Abs 2: Mit dem Erlag entsteht ein Pfandrecht für den gesicherten Anspruch.
-    @key 10003940/p222/abs2 -/
-def pfandrechtEntsteht (beiBehoerdeErlegt : Bool) : Bool := beiBehoerdeErlegt
-
 /-- § 222 Abs 4: Besondere Bestimmungen über die Art der Sicherheit bleiben unberührt und gehen vor.
     @key 10003940/p222/abs4 -/
 def sicherheitsartNach (besondere : Option Annahme) (allgemein : Annahme) : Annahme := besondere.getD allgemein
 
-/-- § 223 Abs 1: Die Sicherheit kann durch eine andere, dem § 222 entsprechende ersetzt werden.
+/-- § 223 Abs 1: Die Sicherheit kann durch eine andere ersetzt werden, die dem § 222 entspricht (`sicherheitsart` nicht
+    `ausgeschlossen`).
     @key 10003940/p223/abs1 -/
-def ersatzZulaessig (neueEntspricht222 : Bool) : Bool := neueEntspricht222
+def ersatzZulaessig (ersteWahlVorhanden schwerBeschaffbar genuegendeDeckung : Bool) (neu : Sicherheit) : Bool :=
+  decide (sicherheitsart ersteWahlVorhanden schwerBeschaffbar genuegendeDeckung neu ≠ .ausgeschlossen)
 
 /-- § 223 Abs 2: Unzureichende Sicherheit ist zu ergänzen.
     @key 10003940/p223/abs2 -/
@@ -123,13 +122,13 @@ def haftungsfristEnde (k : Kalender) (zustellung : Datum) : Nat := BAO.Fristen.f
 
 /-- § 224 Abs 3: Die erstmalige Geltendmachung im Haftungsbescheid ist nach Eintritt der Festsetzungsverjährung unzulässig.
     @key 10003940/p224/abs3 -/
-def haftungsbescheidZulaessig (erstmalig : Bool) (a : Anspruch) (heute : Nat) : Bool :=
-  !(erstmalig && festsetzungsrecht a heute != .moeglich)
+def haftungsbescheidVerjaehrungHindert (erstmalig : Bool) (a : Anspruch) (heute : Nat) : Bool :=
+  erstmalig && festsetzungsrecht a heute != .moeglich
 
-/-- Ist das Recht zur Festsetzung verjährt, geht die erstmalige Geltendmachung nicht. -/
+/-- Ist das Recht zur Festsetzung verjährt, steht das der erstmaligen Geltendmachung entgegen. -/
 theorem bao_haftung_nach_verjaehrung_nie_erstmals (a : Anspruch) (heute : Nat) (h : festsetzungsrecht a heute ≠ .moeglich) :
-    haftungsbescheidZulaessig true a heute = false := by
-  simp [haftungsbescheidZulaessig, h]
+    haftungsbescheidVerjaehrungHindert true a heute = true := by
+  simp [haftungsbescheidVerjaehrungHindert, h]
 
 /-- Weg der sachlichen Haftung. -/
 inductive Sachhaftungsweg where
@@ -172,9 +171,11 @@ def mahngebuehr227a (landOderGemeinde gemahnt erforderlich erstmals vollstreckba
   else if erstmals && vollstreckbar then .kann
   else .keine
 
-/-- § 227a Z 1 Satz 2: Fällig binnen zwei Wochen ab Zustellung des Mahnschreibens.
+/-- § 227a Z 1 Satz 2: Fällig binnen zwei Wochen ab Zustellung des Mahnschreibens; bei Zustellung vor dem 1. Jänner 2024 nach der
+    früheren Fassung mit der Zustellung (§ 323 Abs 76 Satz 7).
     @key 10003940/p227a/z1/satz2 -/
-def mahngebuehrFaellig (k : Kalender) (zustellung : Datum) : Nat := BAO.Fristen.fristEnde k (.wochen 2) zustellung
+def mahngebuehrFaellig (k : Kalender) (zustellung : Datum) : Nat :=
+  if zustellung.lt ⟨2024, 1, 1⟩ then zustellung.toTag else BAO.Fristen.fristEnde k (.wochen 2) zustellung
 
 /-! ## Rückstandsbescheinigung (§ 229a) -/
 
@@ -200,12 +201,13 @@ def rueckstandCent (antrag : Bool) (l : List Posten) : Option Nat :=
 
 /-! ## Aussetzung der Einbringung (§ 231) -/
 
-/-- § 231 Abs 1: Ermessen, wenn Maßnahmen erfolglos waren oder wegen Aussichtslosigkeit unterblieben, aber später Erfolg möglich ist, oder
+/-- § 231 Abs 1: Nur fällige Abgabenschuldigkeiten; Ermessen, wenn Maßnahmen erfolglos waren oder wegen Aussichtslosigkeit unterblieben, aber später Erfolg möglich ist, oder
     wenn der Aufwand außer Verhältnis stünde.
     @key 10003940/p231/abs1/satz1, 10003940/p231/abs1/satz2 -/
-def einbringungAussetzen (erfolglosVersucht wegenAussichtslosigkeitUnterlassen spaeterErfolgMoeglich : Bool)
+def einbringungAussetzen (faellig erfolglosVersucht wegenAussichtslosigkeitUnterlassen spaeterErfolgMoeglich : Bool)
     (aufwandUnverhaeltnismaessig : Wertung) : Ausgang :=
-  ausWertung (Wertung.oder
+  if !faellig then .ausgeschlossen
+  else ausWertung (Wertung.oder
     (Wertung.ofBool ((erfolglosVersucht || wegenAussichtslosigkeitUnterlassen) && spaeterErfolgMoeglich))
     aufwandUnverhaeltnismaessig)
 
@@ -285,14 +287,15 @@ example : sicherheitsart true false true .geldOderMuendelsicher = .regulaer ∧
     wertpapierTauglich true true true = true ∧ wertpapierTauglich false true true = false ∧
     wertpapierTauglich true false true = false ∧ wertpapierTauglich true true false = false ∧
     sicherheitswert (fun t => t + 100) 5 3 = 315 ∧ sicherheitErgaenzen 70 100 = 30 ∧ sicherheitErgaenzen 100 100 = 0 ∧
-    pfandrechtEntsteht true = true ∧ ersatzZulaessig false = false := by
+    ersatzZulaessig true false true .geldOderMuendelsicher = true ∧ ersatzZulaessig false false true .ersatzsicherheit = false := by
   decide
 
 /-- § 226, § 231, § 232, § 233. -/
 example : vollstreckbarCent false 1000 800 200 = 800 ∧ vollstreckbarCent true 1000 800 200 = 600 ∧
-    einbringungAussetzen true false true .nein = .ermessen ∧ einbringungAussetzen false true true .nein = .ermessen ∧
-    einbringungAussetzen true false false .nein = .ausgeschlossen ∧ einbringungAussetzen false false true .nein = .ausgeschlossen ∧
-    einbringungAussetzen false false false .ja = .ermessen ∧ einbringungAussetzen false false false .offen = .offen ∧
+    einbringungAussetzen true true false true .nein = .ermessen ∧ einbringungAussetzen true false true true .nein = .ermessen ∧
+    einbringungAussetzen true true false false .nein = .ausgeschlossen ∧ einbringungAussetzen true false false true .nein = .ausgeschlossen ∧
+    einbringungAussetzen true false false false .ja = .ermessen ∧ einbringungAussetzen true false false false .offen = .offen ∧
+    einbringungAussetzen false true true true .ja = .ausgeschlossen ∧
     wiederaufnahmePflicht true 10 10 = true ∧ wiederaufnahmePflicht true 11 10 = false ∧
     wiederaufnahmePflicht false 9 10 = false ∧ sicherstellung ⟨true, false, false, .ja⟩ = .ermessen ∧
     sicherstellung ⟨false, true, false, .ja⟩ = .ermessen ∧ sicherstellung ⟨false, false, false, .ja⟩ = .ausgeschlossen ∧
@@ -304,15 +307,22 @@ example : vollstreckbarCent false 1000 800 200 = 800 ∧ vollstreckbarCent true 
 
 /-- Haftungsbescheid: Zustellung am 10. März 2026, Frist bis 10. April 2026 (Freitag). Mahnschreiben am 10. März: bis 24. März. -/
 example : haftungsfristEnde kalender2026 ⟨2026, 3, 10⟩ = tagNr 2026 4 10 ∧
-    mahngebuehrFaellig kalender2026 ⟨2026, 3, 10⟩ = tagNr 2026 3 24 := by
+    mahngebuehrFaellig kalender2026 ⟨2026, 3, 10⟩ = tagNr 2026 3 24 ∧
+    mahngebuehrFaellig kalender2026 ⟨2023, 12, 31⟩ = tagNr 2023 12 31 ∧
+    mahngebuehrFaellig kalender2026 ⟨2024, 1, 1⟩ = tagNr 2024 1 15 := by
   decide +kernel
 
 /-- § 224 Abs 3 nur bei erstmaliger Geltendmachung nach Verjährung; Rundung der Mahngebühr; einzelne Posten. -/
 example :
-    haftungsbescheidZulaessig false { entstehung := ⟨2020, 12, 31⟩ } (tagNr 2026 12 5) = true ∧
-    haftungsbescheidZulaessig true { entstehung := ⟨2020, 12, 31⟩ } (tagNr 2026 12 5) = false ∧
-    haftungsbescheidZulaessig true { entstehung := ⟨2025, 12, 31⟩ } (tagNr 2026 12 5) = true ∧
+    haftungsbescheidVerjaehrungHindert false { entstehung := ⟨2020, 12, 31⟩ } (tagNr 2026 12 5) = false ∧
+    haftungsbescheidVerjaehrungHindert true { entstehung := ⟨2020, 12, 31⟩ } (tagNr 2026 12 5) = true ∧
+    haftungsbescheidVerjaehrungHindert true { entstehung := ⟨2025, 12, 31⟩ } (tagNr 2026 12 5) = false ∧
     mahngebuehrCent 100100 = 501 ∧ zaehlt ⟨100, true, false, false, false⟩ = true ∧ zaehlt ⟨100, true, false, true, false⟩ = false := by
+  decide
+
+/-- Ein Ersatz mit anderen Wertpapieren nur ohne erste Wahl und mit genügender Deckung. -/
+example : ersatzZulaessig false false true .sonstigeWertpapiere = true ∧ ersatzZulaessig true false true .sonstigeWertpapiere = false ∧
+    ersatzZulaessig false false false .sonstigeWertpapiere = false := by
   decide
 
 end AustrianLawLean.BAO.Einbringung222

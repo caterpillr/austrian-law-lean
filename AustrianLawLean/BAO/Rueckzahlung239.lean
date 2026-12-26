@@ -15,10 +15,10 @@ Ablauf des fünften Kalenderjahres, das auf das Jahr der Einbehaltung folgt, ges
 
 ## Was das Modul rechnet
 
-Rückzahlung von Guthaben (`rueckzahlbar`), Verbot bei ungerechtfertigter Bereicherung (`bereicherungssperre`), Rückzahlung einbehaltener
+Rückzahlung von Guthaben (`mindestRueckzahlbar`), Verbot bei ungerechtfertigter Bereicherung (`bereicherungssperre`), Rückzahlung einbehaltener
 Abzugsteuer (`rueckzahlungAbzug`) samt Fristen (`antragsfristAbzugsteuer`, `antragsfristZwangsweise`), Vorausmeldung beschränkt
-Steuerpflichtiger (`vorausmeldungZulaessig`), Rückforderung (`rueckforderung`) und die Kleinbetragsgrenzen (`vollstreckbarAbCent`,
-`rueckzahlenVonAmtsWegen`). Die Antragsfristen sind volle Kalenderjahre und enden mit dem 31. Dezember; liegt dieser auf einem freien Tag,
+Steuerpflichtiger (`vorausmeldungZulaessig`), Rückforderung (`rueckforderung`) und die Kleinbetragsgrenzen (`zuVollstrecken`,
+`rueckzahlen`). Die Antragsfristen sind volle Kalenderjahre und enden mit dem 31. Dezember; liegt dieser auf einem freien Tag,
 gilt § 108 Abs 3 BAO.
 
 ## Rechtsprechung
@@ -35,8 +35,8 @@ VwGH, abgefragt am 26. Dezember 2026 (Rechtssätze mit Text) zu `BAO §239`, `§
 
 * **Gerechnet** (`bao_rueckzahlung_abzug_nicht_bei_veranlagung`) — Was in der Veranlagung auszugleichen ist, wird nicht nach § 240
   zurückgezahlt.
-* **Gerechnet** (`bao_kleinbetrag_grenze`) — Die Grenzen gelten „unter“ dem Betrag: genau 20 Euro werden vollstreckt, genau 5 Euro von
-  Amts wegen zurückgezahlt.
+* **Gerechnet** (`bao_kleinbetrag_grenze`) — Die Grenzen gelten „unter“ dem Betrag: genau 20 Euro und genau 5 Euro sind nicht mehr
+  ausgeschlossen. Über der Grenze sagt die Kleinbetragsregel nicht, dass vollstreckt oder zurückgezahlt wird (`offen`).
 
 ## Nicht modelliert
 
@@ -137,11 +137,12 @@ theorem bao_haftungsbetrag_nur_bei_ersatz (n e : Nat) : haftungsbetragRueckzahlb
 
 /-! ## Vorausmeldung (§ 240a) -/
 
-/-- § 240a Abs 1 und 3: Beschränkt Steuerpflichtige (und ausländische Einrichtungen im Sinn des § 5 Z 4 PKG, die sich auf § 6 Abs 1
-    KStG 1988 stützen) geben die Vorausmeldung elektronisch ab, erst nach Ablauf des Jahres der Einbehaltung.
+/-- § 240a Abs 1 und 3: Beschränkt Steuerpflichtige und ausländische Einrichtungen im Sinn des § 5 Z 4 PKG, die sich auf § 6 Abs 1
+    KStG 1988 stützen (`beschraenktOderPkg`), geben die Vorausmeldung elektronisch ab, erst nach Ablauf des Jahres der Einbehaltung.
+    Für andere sieht § 240a keine Vorausmeldung vor.
     @key 10003940/p240a/abs1/satz1, 10003940/p240a/abs1/satz2, 10003940/p240a/abs1/satz3, 10003940/p240a/abs3 -/
-def vorausmeldungZulaessig (einbehaltungsjahr : Nat) (abgabetag : Datum) (elektronisch : Bool) : Bool :=
-  elektronisch && decide (einbehaltungsjahr < abgabetag.jahr)
+def vorausmeldungZulaessig (beschraenktOderPkg : Bool) (einbehaltungsjahr : Nat) (abgabetag : Datum) (elektronisch : Bool) : Bool :=
+  beschraenktOderPkg && elektronisch && decide (einbehaltungsjahr < abgabetag.jahr)
 
 /-- § 240a Abs 2: Der Antrag kann nur mit dem Ausdruck der Vorausmeldung samt Übermittlungsbestätigung, Unterschrift und
     Ansässigkeitsbescheinigung gestellt werden.
@@ -182,28 +183,29 @@ inductive Ebene where
   | bund | land | gemeinde
   deriving DecidableEq, Repr
 
-/-- § 242 Abs 1 und § 242a Abs 1: Abgabenbeträge unter 20 Euro (Gemeindeabgaben: unter 5 Euro) sind nicht zu vollstrecken; die Regel gilt
-    nicht für Abgaben in Wertzeichen und ihre Nebenansprüche.
+/-- § 242 Abs 1 und § 242a Abs 1: Abgabenbeträge unter 20 Euro (Gemeindeabgaben: unter 5 Euro) sind nicht zu vollstrecken (`nein`);
+    die Regel gilt nicht für Abgaben in Wertzeichen und ihre Nebenansprüche. Sonst sagt sie nichts (`offen`).
     @key 10003940/p242/abs1/satz1, 10003940/p242/abs1/satz2, 10003940/p242a/abs1 -/
-def zuVollstrecken (e : Ebene) (wertzeichen : Bool) (betragCent : Nat) : Bool :=
-  wertzeichen || decide ((if e = .gemeinde then 500 else 2000) ≤ betragCent)
+def zuVollstrecken (e : Ebene) (wertzeichen : Bool) (betragCent : Nat) : Wertung :=
+  if !wertzeichen && decide (betragCent < if e = .gemeinde then 500 else 2000) then .nein else .offen
 
-/-- § 242 Abs 2 (Bund): Guthaben unter 5 Euro sind nicht von Amts wegen zurückzuzahlen. § 242a Abs 2: Bei Landes- und Gemeindeabgaben sind
-    Guthaben unter 5 Euro nicht zurückzuzahlen (auch nicht auf Antrag), ebenso nach § 240 Abs 3 und § 241.
+/-- § 242 Abs 2 (Bund): Guthaben unter 5 Euro sind nicht von Amts wegen zurückzuzahlen (`nein`, auf Antrag `offen`). § 242a Abs 2: Bei
+    Landes- und Gemeindeabgaben sind Guthaben unter 5 Euro nicht zurückzuzahlen (auch nicht auf Antrag), ebenso nach § 240 Abs 3 und
+    § 241. Ab 5 Euro sagt die Kleinbetragsregel nichts (`offen`).
     @key 10003940/p242/abs2, 10003940/p242a/abs2/satz1, 10003940/p242a/abs2/satz2 -/
-def rueckzahlen (e : Ebene) (aufAntrag : Bool) (guthabenCent : Nat) : Bool :=
-  if 500 ≤ guthabenCent then true
+def rueckzahlen (e : Ebene) (aufAntrag : Bool) (guthabenCent : Nat) : Wertung :=
+  if 500 ≤ guthabenCent then .offen
   else match e with
-    | .bund => aufAntrag
-    | _ => false
+    | .bund => if aufAntrag then .offen else .nein
+    | _ => .nein
 
-/-- Die Grenzen beidseitig: 19,99 nicht, 20,00 Euro vollstrecken; Gemeinde 4,99 und 5,00; Guthaben 4,99 und 5,00 Euro. -/
+/-- Die Grenzen beidseitig: 19,99 und 20,00 Euro; Gemeinde 4,99 und 5,00; Guthaben 4,99 und 5,00 Euro. -/
 theorem bao_kleinbetrag_grenze :
-    zuVollstrecken .bund false 1999 = false ∧ zuVollstrecken .bund false 2000 = true ∧
-    zuVollstrecken .land false 1999 = false ∧ zuVollstrecken .gemeinde false 499 = false ∧
-    zuVollstrecken .gemeinde false 500 = true ∧ zuVollstrecken .bund true 1 = true ∧
-    rueckzahlen .bund false 499 = false ∧ rueckzahlen .bund false 500 = true ∧ rueckzahlen .bund true 499 = true ∧
-    rueckzahlen .land true 499 = false ∧ rueckzahlen .gemeinde true 500 = true := by
+    zuVollstrecken .bund false 1999 = .nein ∧ zuVollstrecken .bund false 2000 = .offen ∧
+    zuVollstrecken .land false 1999 = .nein ∧ zuVollstrecken .gemeinde false 499 = .nein ∧
+    zuVollstrecken .gemeinde false 500 = .offen ∧ zuVollstrecken .bund true 1 = .offen ∧
+    rueckzahlen .bund false 499 = .nein ∧ rueckzahlen .bund false 500 = .offen ∧ rueckzahlen .bund true 499 = .offen ∧
+    rueckzahlen .land true 499 = .nein ∧ rueckzahlen .gemeinde true 500 = .offen := by
   decide
 
 /-! ## Beispiele -/
@@ -234,8 +236,8 @@ example : bereicherungssperre true true .ja = .ja ∧ bereicherungssperre true t
   decide
 
 /-- Vorausmeldung erst nach Ablauf des Jahres, elektronisch; Antrag mit Bestätigung, Unterschrift und Ansässigkeit. -/
-example : vorausmeldungZulaessig 2026 ⟨2026, 12, 31⟩ true = false ∧ vorausmeldungZulaessig 2026 ⟨2027, 1, 1⟩ true = true ∧
-    vorausmeldungZulaessig 2026 ⟨2027, 1, 1⟩ false = false ∧ antragFormGerecht true true true = true ∧
+example : vorausmeldungZulaessig true 2026 ⟨2026, 12, 31⟩ true = false ∧ vorausmeldungZulaessig true 2026 ⟨2027, 1, 1⟩ true = true ∧
+    vorausmeldungZulaessig true 2026 ⟨2027, 1, 1⟩ false = false ∧ vorausmeldungZulaessig false 2026 ⟨2027, 1, 1⟩ true = false ∧ antragFormGerecht true true true = true ∧
     antragFormGerecht false true true = false ∧ antragFormGerecht true false true = false ∧
     antragFormGerecht true true false = false := by
   decide

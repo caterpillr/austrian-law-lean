@@ -11,13 +11,18 @@ Fassung: RIS 26.12.2026, BAO (Gesetzesnummer `10003940`) § 205a (`NOR40246308`)
 ## Was das Modul rechnet
 
 Zinsen nach Tagen: `zinsCent` mit dem Tageszinssatz nach § 204 Abs 4 (365 Tage, vier Kommastellen), dieselbe Rechnung wie bei den
-Anspruchszinsen (`BAO.Zahlungsfolgen.zinsen`). Der Basiszinssatz ist Eingabe in Basispunkten und gilt für den ganzen Zeitraum.
+Anspruchszinsen (`BAO.Zahlungsfolgen.zinsen`). Der Basiszinssatz ist Eingabe in Basispunkten, als Liste von Abschnitten (Tage,
+Basiszinssatz) in zeitlicher Folge: Ein Wechsel des Satzes ist ein neuer Abschnitt. Die Freigrenze und die Rundung auf Cent gelten für
+die Summe aller Abschnitte (`ueberAbschnitte`, `zinsenAus`). Die Tage der Abschnitte müssen zusammen den Zinszeitraum ergeben, sonst ist
+das Ergebnis offen. Im Repo liegen keine Basiszinssätze.
 
 * Beschwerdezinsen (§ 205a): Voraussetzungen und Betrag (`beschwerdezinsen`).
 * Umsatzsteuerzinsen (§ 205c): Beginn und Ende je Fall (`ustZeitraum`), Geltung ab dem 20. Juli 2022 (`ustAnwendbar`),
-  Antrag nach Abs 3 (`ustAntragsfristEnde`, `ustAntragZulaessig`), Versagung (`ustVersagbar`).
+  Antrag nach Abs 3 (`ustAntragsfristEnde`, `ustAntragZulaessig`) samt Zeitraum und Betrag der zusätzlichen Verzinsung
+  (`ustZusatzTage`, `ustZusatzZinsen`), Versagung (`ustVersagbar`).
 * Stundungszinsen (§ 212 Abs 2): tageweise, mit den Sondersätzen des § 323c Abs 13 (`stundungsSatzBp`, `stundungszinsen`) und mit der
-  Regel für Landes- und Gemeindeabgaben (§ 212b Z 1, `stundungszinsenLand`).
+  Regel für Landes- und Gemeindeabgaben (§ 212b Z 1, `stundungszinsenLand`). Für Ansuchen bis 31. Dezember 2023 gilt die frühere
+  Schwelle von 750 Euro (§ 323 Abs 76).
 
 Als Zinszeitraum zählt jeder Tag von seinem Beginn (einschließlich) bis zum Ende (ausschließlich), wie bei den Anspruchszinsen.
 
@@ -28,6 +33,8 @@ ebenfalls abgefragt, ohne Rechtssatz zur Fassung seit 2022.
 * **VwGH Ra 2024/13/0037** (ECLI:AT:VWGH:2024:RA2024130037.L02): »Beschwerdezinsen stehen im Zusammenhang mit Selbstbemessungsabgaben nur insoweit zu, als Abgaben über den selbstberechneten Betrag hinaus entrichtet wurden.« (`abweichendCent`)
 * **VwGH Ra 2016/13/0034** (ECLI:AT:VWGH:2017:RA2016130034.L01): Wurde weder eine Abgabenschuldigkeit entrichtet noch später herabgesetzt, stehen keine Beschwerdezinsen zu; keine analoge Anwendung.
 * **VwGH Ra 2020/16/0006** (ECLI:AT:VWGH:2020:RA2020160006.L03): § 205a findet auf Landes- und Gemeindeabgaben keine Anwendung (§ 205b).
+* **VwGH Ro 2015/15/0044** (ECLI:AT:VWGH:2017:RO2015150044.J03): »Dies gilt gleichermaßen für Stundungszinsen und die entsprechende Festsetzungsfreigrenze des § 212 Abs. 2 BAO bzw. § 212b Z 1 BAO von 50 EUR bzw. 10 EUR.« Die Grenze wird nicht je Abgabe geteilt; dass sie auch nicht je Zeitabschnitt geteilt wird, ist die Lesart des Modells (`zinsenAus`).
+* **EuGH 12. 5. 2021, C-844/19 (CS und technoRent International), ECLI:EU:C:2021:378** (CELLAR, abgefragt am 26. Dezember 2026): Die Erstattung eines Vorsteuerüberschusses (Art 183 der Richtlinie 2006/112/EG) ist zu verzinsen, wenn sie nicht innerhalb einer angemessenen Frist erfolgt. Deshalb heißt außerhalb von § 205c das Ergebnis offen, nicht ‚keine Zinsen‘.
 * **VwGH Ro 2017/15/0035** (ECLI:AT:VWGH:2021:RO2017150035.J08): Vor § 205c hat der VwGH für Umsatzsteueransprüche eine Rechtsanalogie zu den Zinstatbeständen der BAO zugelassen (Unionsrecht); das rechnet dieses Modul nicht, es antwortet für solche Fälle nicht.
 
 ## Spannungen
@@ -40,8 +47,11 @@ ebenfalls abgefragt, ohne Rechtssatz zur Fassung seit 2022.
 ## Befunde
 
 * **Annahme** (`ustZeitraum`) — § 205c „ab dem 91. Tag nach“ zählt den 91. Tag nach dem Ereignistag mit.
-* **Annahme** (`stundungszinsen`) — Ein Basiszinssatz für den ganzen Zeitraum; wechselt er, ist der Zeitraum zu teilen. Vor dem
-  1. Juni 2012 ist der Satz nicht gelesen: offen.
+* **Gerechnet** (`bao_stundungszinsen_vor_2024_nur_ueber_750`) — Wer bis Ende 2023 um Zahlungserleichterung angesucht hat, zahlt bei
+  höchstens 750 Euro keine Stundungszinsen.
+* **Annahme** (`stundungszinsen`) — Vor dem 1. Juni 2012 ist der Zinssatz nicht gelesen: offen.
+* **Annahme** (`beschwerdezinsen`) — Für Herabsetzungen, die vor dem 20. Juli 2022 bekannt gegeben wurden, lässt sich nicht sagen, ob
+  Zinstage mit Anspruchs- oder Umsatzsteuerzinsen abzuziehen sind (§ 205a Abs 3 Satz 2 gab es noch nicht): offen.
 
 ## Nicht modelliert
 
@@ -91,6 +101,24 @@ theorem bao_zinscent_wie_anspruchszinsen :
     Zahlungsfolgen.zinsen .einkommensteuer 2024 ⟨2026, 1, 1⟩ 153 10000000 (.nachforderung 0 0) =
       .betragCent (zinsCent 10000000 353 (tage ⟨2025, 10, 1⟩ ⟨2026, 1, 1⟩)) := by
   decide +kernel
+
+/-! ## Zinszeitraum in Abschnitten -/
+
+/-- Die Tage aller Abschnitte zusammen. Ein Abschnitt ist (Tage, Basiszinssatz in Basispunkten). -/
+def abschnittsTage (basis : List (Nat × Int)) : Nat := (basis.map Prod.fst).sum
+
+/-- Die gemeinsame Summe über die Abschnitte: `wert erster tage basisBp` gibt den Beitrag eines Abschnitts, `erster` ist die Tagnummer
+    seines ersten Tages. `none`, sobald ein Abschnitt keinen Beitrag hat. -/
+def ueberAbschnitte (wert : Nat → Nat → Int → Option Nat) : Nat → List (Nat × Int) → Option Nat
+  | _, [] => some 0
+  | start, (n, b) :: rest =>
+    match wert start n b, ueberAbschnitte wert (start + n) rest with
+    | some a, some c => some (a + c)
+    | _, _ => none
+
+/-- Beitrag eines Abschnitts bei einem festen Aufschlag auf den Basiszinssatz; `none` bei negativem Gesamtsatz. -/
+def mitAufschlag (betrag : Nat) (aufschlagBp : Int) (_erster tage : Nat) (basisBp : Int) : Option Nat :=
+  if basisBp + aufschlagBp < 0 then none else some (betrag * (((basisBp + aufschlagBp).toNat * 100 + 182) / 365) * tage)
 
 /-! ## Beschwerdezinsen (§§ 205a, 205b) -/
 
@@ -147,6 +175,24 @@ inductive Zinsen where
   | offen
   deriving DecidableEq, Repr
 
+/-- Rundet die Summe über alle Abschnitte kaufmännisch auf Cent und prüft die Freigrenze an der Summe. -/
+def zinsenAus (grenzeCent : Nat) : Option Nat → Zinsen
+  | none => .offen
+  | some s =>
+    let c := (s + 500000) / 1000000
+    if c < grenzeCent then .nichtFestzusetzen else .betragCent c
+
+/-- Ein ausgegebener Betrag erreicht die Freigrenze. -/
+theorem zinsenAus_ab_grenze (g : Nat) (o : Option Nat) (c : Nat) (h : zinsenAus g o = .betragCent c) : g ≤ c := by
+  unfold zinsenAus at h
+  cases o with
+  | none => cases h
+  | some s =>
+    dsimp only at h
+    split at h
+    · cases h
+    · cases h; omega
+
 /-- Der Beginn der Verzinsung: die Entrichtung, frühestens der 1. Jänner 2012 (§ 323 Abs 29). -/
 def beginn205a (entrichtet : Datum) : Datum :=
   if entrichtet.lt ⟨2012, 1, 1⟩ then ⟨2012, 1, 1⟩ else entrichtet
@@ -163,49 +209,39 @@ def anwendbar205a (h : Herabsetzung) (bekanntgabe : Datum) : Bool :=
     (Abs 3 Satz 2). -/
 def tage205a (s : Sachverhalt) : Nat := tage (beginn205a s.entrichtet) s.bekanntgabe - s.andereZinstage
 
-/-- § 205a: Beschwerdezinsen zu 2 % über dem Basiszinssatz (`basisBp` in Basispunkten). Nur auf Antrag; bei Abs 1 nur, soweit abweichend
-    angefochten wurde (Abs 3 Satz 1); unter 50 Euro nicht festzusetzen. Ein negativer Gesamtsatz bleibt offen.
+/-- § 205a: Beschwerdezinsen zu 2 % über dem Basiszinssatz (`basis` in Abschnitten, zusammen die Zinstage `tage205a`). Nur auf Antrag;
+    bei Abs 1 nur, soweit abweichend angefochten wurde (Abs 3 Satz 1); unter 50 Euro nicht festzusetzen. Ein negativer Gesamtsatz bleibt
+    offen. § 205a Abs 3 Satz 2 steht erst seit dem 20. Juli 2022 (`NOR40246308`) im Text; eine Übergangsregel dazu gibt es nicht. Fallen
+    bei einer früher bekannt gegebenen Herabsetzung andere Zinstage an, ist das Ergebnis offen (Lesart).
     @key 10003940/p205a/abs1, 10003940/p205a/abs2a, 10003940/p205a/abs3/satz1, 10003940/p205a/abs3/satz2, 10003940/p205a/abs4/satz1,
       @key 10003940/p205a/abs4/satz2, 10003940/p205b/t1 -/
-def beschwerdezinsen (s : Sachverhalt) (basisBp : Int) : Zinsen :=
+def beschwerdezinsen (s : Sachverhalt) (basis : List (Nat × Int)) : Zinsen :=
   if s.landOderGemeinde || !s.antrag || !anwendbar205a s.herabsetzung s.bekanntgabe then .keinAnspruch
-  else if basisBp < -200 then .offen
+  else if s.andereZinstage ≠ 0 ∧ s.bekanntgabe.lt ⟨2022, 7, 20⟩ then .offen
   else
     let soweit := min s.herabgesetztCent s.abweichendCent
     if s.herabsetzung == .paragraph295Abs2a && soweit < s.herabgesetztCent then .offen
     else if soweit = 0 ∨ tage205a s = 0 then .keinAnspruch
-    else
-      let c := zinsCent soweit (basisBp + 200).toNat (tage205a s)
-      if c < 5000 then .nichtFestzusetzen else .betragCent c
+    else if abschnittsTage basis ≠ tage205a s then .offen
+    else zinsenAus 5000 (ueberAbschnitte (mitAufschlag soweit 200) 0 basis)
 
 /-- Für Landes- und Gemeindeabgaben gibt es keine Beschwerdezinsen (§ 205b). -/
-theorem bao_beschwerdezinsen_nicht_landesabgaben (s : Sachverhalt) (b : Int) (h : s.landOderGemeinde = true) :
+theorem bao_beschwerdezinsen_nicht_landesabgaben (s : Sachverhalt) (b : List (Nat × Int)) (h : s.landOderGemeinde = true) :
     beschwerdezinsen s b = .keinAnspruch := by
   simp [beschwerdezinsen, h]
 
 /-- Ohne Antrag gibt es keine Beschwerdezinsen. -/
-theorem bao_beschwerdezinsen_nur_auf_antrag (s : Sachverhalt) (b : Int) (h : s.antrag = false) :
+theorem bao_beschwerdezinsen_nur_auf_antrag (s : Sachverhalt) (b : List (Nat × Int)) (h : s.antrag = false) :
     beschwerdezinsen s b = .keinAnspruch := by
   simp [beschwerdezinsen, h]
 
 /-- Ein ausgegebener Betrag erreicht 50 Euro (§ 205a Abs 4 Satz 2). -/
-theorem bao_beschwerdezinsen_ab_50_euro (s : Sachverhalt) (b : Int) (c : Nat) (h : beschwerdezinsen s b = .betragCent c) :
+theorem bao_beschwerdezinsen_ab_50_euro (s : Sachverhalt) (b : List (Nat × Int)) (c : Nat) (h : beschwerdezinsen s b = .betragCent c) :
     5000 ≤ c := by
   unfold beschwerdezinsen at h
-  split at h
-  · cases h
-  · split at h
-    · cases h
-    · dsimp only at h
-      split at h
-      · cases h
-      · split at h
-        · cases h
-        · split at h
-          · cases h
-          · rename_i hc
-            cases h
-            omega
+  dsimp only at h
+  repeat' split at h
+  all_goals first | (cases h; done) | exact zinsenAus_ab_grenze _ _ _ h
 
 /-! ## Umsatzsteuerzinsen (§ 205c) -/
 
@@ -254,32 +290,53 @@ def ustBeginn (f : UstFall) (anker : Datum) : Datum :=
       @key 10003940/p205c/abs2/z1/litb, 10003940/p205c/abs2/z2/satz1, 10003940/p205c/abs2/z2/lita, 10003940/p205c/abs2/z2/litb -/
 def ustZeitraum (f : UstFall) (anker ende : Datum) : Nat := tage (ustBeginn f anker) ende
 
-/-- § 205c in der Fassung BGBl. I Nr. 108/2022 ist seit dem 20. Juli 2022 in Kraft; § 323 Abs 75 bestimmt die Anwendung je Fall:
-    offene Verfahren, Fälligkeit nach dem Inkrafttreten, Jahresbescheide ab 2022 oder noch nicht rechtskräftige
-    Jahresbescheide. `bezugstag` ist die Fälligkeit, `jahr` das Jahr des Jahresbescheids. Abs 2 gilt in der Fassung BGBl. I Nr. 113/2024;
-    deren Übergang ist dort nicht anders geregelt. -/
-def ustAnwendbar (f : UstFall) (offenBeiInkrafttreten : Bool) (bezugstag : Datum) (jahr : Nat)
+/-- § 205c in der Fassung BGBl. I Nr. 108/2022 ist seit dem 20. Juli 2022 in Kraft; § 323 Abs 75 bestimmt die Anwendung je Fall.
+    Gutschriften nach Abs 1 Z 1 lit a und b und Abs 2 Z 1 lit a: auf alle damals offenen Verfahren, und neue Fälle erfasst schon das
+    Inkrafttreten (`vorInkrafttretenAbgeschlossen`: Das Verfahren war am 20. Juli 2022 schon erledigt). Nachforderungen: Fälligkeit nach
+    dem Inkrafttreten (`bezugstag`) bzw. Jahresbescheide ab 2022 (`jahr`); Jahresgutschriften, soweit nicht rechtskräftig. Abs 2 gilt in
+    der Fassung BGBl. I Nr. 113/2024; deren Übergang ist dort nicht anders geregelt. -/
+def ustAnwendbar (f : UstFall) (vorInkrafttretenAbgeschlossen : Bool) (bezugstag : Datum) (jahr : Nat)
     (rechtskraeftigBeiInkrafttreten : Bool) : Bool :=
   match f with
-  | .gutschriftVoranmeldung | .gutschriftFestsetzung | .unterschiedGutschriftVor => offenBeiInkrafttreten
+  | .gutschriftVoranmeldung | .gutschriftFestsetzung | .unterschiedGutschriftVor => !vorInkrafttretenAbgeschlossen
   | .nachforderungVerspaetet | .nachforderungFestsetzung | .unterschiedNachforderungVor => Datum.lt ⟨2022, 7, 20⟩ bezugstag
   | .nachforderungJahr | .unterschiedNachforderungNach => decide (2022 ≤ jahr)
   | .gutschriftJahr | .unterschiedGutschriftNach => !rechtskraeftigBeiInkrafttreten
 
 /-- Die Umsatzsteuerzinsen. `anwendbar` ist das Ergebnis von `ustAnwendbar`; sonst gilt § 205c nicht und das Ergebnis ist offen (der VwGH
-    ließ eine Analogie zu). 2 % über dem Basiszinssatz auf den Betrag, unter 50 Euro nicht festzusetzen. Bei Gutschriften nur, soweit der
-    Überschuss geltend gemacht wurde (Schlussteil Satz 1, Z 1 lit b und c); bei Unterschiedsbeträgen zugunsten nur, soweit entrichtet oder
-    Nachforderungszinsen festgesetzt (Satz 2). Der Aufrufer gibt diesen Betrag an.
+    ließ eine Analogie zu). 2 % über dem Basiszinssatz auf den Betrag (`basis` in Abschnitten, zusammen die Tage `ustZeitraum`), unter
+    50 Euro nicht festzusetzen. Bei Gutschriften nur, soweit der Überschuss geltend gemacht wurde (Schlussteil Satz 1, Z 1 lit b und c);
+    bei Unterschiedsbeträgen zugunsten nur, soweit entrichtet oder Nachforderungszinsen festgesetzt (Satz 2). Der Aufrufer gibt diesen
+    Betrag an.
     @key 10003940/p205c/abs2/s1/satz1, 10003940/p205c/abs2/s1/satz2, 10003940/p205c/abs5/satz1, 10003940/p205c/abs5/satz2 -/
 def ustZinsen (anwendbar : Bool) (betragCent geltendGemachtOderEntrichtetCent : Nat) (f : UstFall) (anker ende : Datum)
-    (basisBp : Int) : Zinsen :=
-  if !anwendbar || basisBp < -200 then .offen
+    (basis : List (Nat × Int)) : Zinsen :=
+  if !anwendbar then .offen
   else
-    let basis := if istGutschrift f then min betragCent geltendGemachtOderEntrichtetCent else betragCent
-    if basis = 0 ∨ ustZeitraum f anker ende = 0 then .keinAnspruch
-    else
-      let c := zinsCent basis (basisBp + 200).toNat (ustZeitraum f anker ende)
-      if c < 5000 then .nichtFestzusetzen else .betragCent c
+    let grundlage := if istGutschrift f then min betragCent geltendGemachtOderEntrichtetCent else betragCent
+    if grundlage = 0 ∨ ustZeitraum f anker ende = 0 then .keinAnspruch
+    else if abschnittsTage basis ≠ ustZeitraum f anker ende then .offen
+    else zinsenAus 5000 (ueberAbschnitte (mitAufschlag grundlage 200) 0 basis)
+
+/-- Ob der Fall ein Unterschiedsbetrag des Abs 2 ist. -/
+def istUnterschied : UstFall → Bool
+  | .unterschiedGutschriftVor | .unterschiedGutschriftNach | .unterschiedNachforderungVor | .unterschiedNachforderungNach => true
+  | _ => false
+
+/-- § 205c Abs 3 Satz 1: Der Zeitraum der zusätzlichen Verzinsung läuft ab dem 91. Tag nach Einlangen der Voranmeldung bis zum 90. Tag
+    nach Einlangen der Umsatzsteuerjahreserklärung (beide Tage zählen, so schließt Abs 1 Z 1 lit c mit dem 91. Tag an).
+    @key 10003940/p205c/abs3/satz1 -/
+def ustZusatzTage (voranmeldung jahreserklaerung : Datum) : Nat := tage (voranmeldung.plusTage 91) (jahreserklaerung.plusTage 91)
+
+/-- § 205c Abs 3 Satz 1 mit Abs 5: die zusätzliche Verzinsung im Sinn des Abs 1 Z 1 lit b, in Fällen des Abs 2 und auf zulässigen Antrag
+    (`ustAntragZulaessig`). `betragCent` ist der in der Voranmeldung geltend gemachte Überschuss.
+    @key 10003940/p205c/abs3/satz1 -/
+def ustZusatzZinsen (anwendbar antragZulaessig : Bool) (f : UstFall) (betragCent : Nat) (voranmeldung jahreserklaerung : Datum)
+    (basis : List (Nat × Int)) : Zinsen :=
+  if !anwendbar then .offen
+  else if !antragZulaessig || !istUnterschied f || betragCent = 0 || ustZusatzTage voranmeldung jahreserklaerung = 0 then .keinAnspruch
+  else if abschnittsTage basis ≠ ustZusatzTage voranmeldung jahreserklaerung then .offen
+  else zinsenAus 5000 (ueberAbschnitte (mitAufschlag betragCent 200) 0 basis)
 
 /-- Die Festsetzung von Zinsen für Überschüsse darf versagt werden, wenn die Mitwirkung in der gesetzten Frist fehlt (Abs 4, „kann“).
     @key 10003940/p205c/abs4 -/
@@ -334,19 +391,23 @@ def tagessumme (betrag : Nat) (basisBp : Int) (start : Nat) : Nat → Option Nat
     | some s, some r => some (r + betrag * ((s * 100 + 182) / 365))
     | _, _ => none
 
-/-- Stundungszinsen auf eine Bundesabgabe: ab `beginn` (einschließlich) bis `ende` (ausschließlich). Ansuchen offen (lit a) oder
-    bewilligter Aufschub (lit b) sind der Grund; bei Terminverlust endet der Aufschub mit der Ausstellung des Rückstandsausweises (Satz 3),
-    die der Aufrufer als Ende angibt. Unter 50 Euro nicht festzusetzen (Satz 4). Wird die Abgabenschuld nachträglich herabgesetzt, ist
-    `betragCent` der herabgesetzte Betrag (Satz 2).
+/-- Stundungszinsen auf eine Bundesabgabe: ab `beginn` (einschließlich) bis `ende` (ausschließlich), `basis` in Abschnitten ab `beginn`,
+    zusammen alle Tage des Zeitraums. Ansuchen offen (lit a) oder bewilligter Aufschub (lit b) sind der Grund; bei Terminverlust endet der
+    Aufschub mit der Ausstellung des Rückstandsausweises (Satz 3), die der Aufrufer als Ende angibt. Unter 50 Euro nicht festzusetzen
+    (Satz 4). Wird die Abgabenschuld nachträglich herabgesetzt, ist `betragCent` der herabgesetzte Betrag (Satz 2). Für Ansuchen
+    (`ansuchenAm`) bis 31. Dezember 2023 gilt die frühere Fassung des § 212: nur bei Abgabenschuldigkeiten, die insgesamt 750 Euro
+    übersteigen (§ 323 Abs 76 Satz 6).
     @key 10003940/p212/abs2/satz1, 10003940/p212/abs2/lita, 10003940/p212/abs2/litb, 10003940/p212/abs2/s1/satz2,
       @key 10003940/p212/abs2/s1/satz3, 10003940/p212/abs2/s1/satz4, 10003940/p323c/abs13, 10003940/p323c/abs16 -/
-def stundungszinsen (grundLiegtVor : Bool) (betragCent : Nat) (basisBp : Int) (beginn ende : Datum) : Zinsen :=
-  if !grundLiegtVor then .keinAnspruch
-  else match tagessumme betragCent basisBp beginn.toTag (tage beginn ende) with
-    | none => .offen
-    | some s =>
-      let c := (s + 500000) / 1000000
-      if c < 5000 then .nichtFestzusetzen else .betragCent c
+def stundungszinsen (grundLiegtVor : Bool) (betragCent : Nat) (ansuchenAm beginn ende : Datum) (basis : List (Nat × Int)) : Zinsen :=
+  if !grundLiegtVor || (ansuchenAm.lt ⟨2024, 1, 1⟩ && decide (betragCent ≤ 75000)) then .keinAnspruch
+  else if abschnittsTage basis ≠ tage beginn ende then .offen
+  else zinsenAus 5000 (ueberAbschnitte (fun erster n b => tagessumme betragCent b erster n) beginn.toTag basis)
+
+/-- Bei einem Ansuchen vor 2024 fallen bis 750 Euro keine Stundungszinsen an. -/
+theorem bao_stundungszinsen_vor_2024_nur_ueber_750 (g : Bool) (c : Nat) (a b e : Datum) (l : List (Nat × Int))
+    (ha : a.lt ⟨2024, 1, 1⟩ = true) (hc : c ≤ 75000) : stundungszinsen g c a b e l = .keinAnspruch := by
+  simp [stundungszinsen, ha, hc]
 
 /-- Stundungszinsen für Landes- und Gemeindeabgaben (§ 212b Z 1): nur bei Abgabenschuldigkeiten von insgesamt mehr als 200 Euro, sechs
     Prozent pro Jahr, unter zehn Euro nicht festzusetzen. § 323c Abs 13 gilt für diese Abgaben nicht (Abs 16).
@@ -377,19 +438,20 @@ theorem bao_stundungszinsen_pause_2020 :
 /-! ## Beispiele -/
 
 /-- Beschwerdezinsen: 10 000 Euro, entrichtet am 2. Jänner 2025, herabgesetzt am 2. Jänner 2026, Basiszinssatz 1,53 %: 365 Tage zu
-    3,53 %. Die Freigrenze: 50,00 Euro wird festgesetzt, knapp darunter nicht. Ohne Antrag, bei Landesabgaben, ohne Abweichung oder bei
-    anderem Grund kein Anspruch; § 295 Abs 2a mit teilweiser Abweichung offen; Zinstage mit Anspruchszinsen werden abgezogen. -/
+    3,53 %. Ohne Antrag, bei Landesabgaben, ohne Abweichung oder bei anderem Grund kein Anspruch; § 295 Abs 2a mit teilweiser Abweichung
+    offen; Zinstage mit Anspruchszinsen werden abgezogen; Abschnitte, die nicht zum Zeitraum passen, lassen offen. -/
 example :
     let s : Sachverhalt := ⟨.beschwerde, false, true, 1000000, 1000000, ⟨2025, 1, 2⟩, ⟨2026, 1, 2⟩, 0⟩
-    beschwerdezinsen s 153 = .betragCent (zinsCent 1000000 353 365) ∧
-    beschwerdezinsen { s with antrag := false } 153 = .keinAnspruch ∧
-    beschwerdezinsen { s with landOderGemeinde := true } 153 = .keinAnspruch ∧
-    beschwerdezinsen { s with abweichendCent := 0 } 153 = .keinAnspruch ∧
-    beschwerdezinsen { s with herabsetzung := .sonst } 153 = .keinAnspruch ∧
-    beschwerdezinsen { s with herabsetzung := .paragraph295Abs2a, abweichendCent := 999999 } 153 = .offen ∧
-    beschwerdezinsen { s with andereZinstage := 365 } 153 = .keinAnspruch ∧
-    beschwerdezinsen { s with andereZinstage := 1 } 153 = .betragCent (zinsCent 1000000 353 364) ∧
-    beschwerdezinsen s (-201) = .offen := by
+    beschwerdezinsen s [(365, 153)] = .betragCent (zinsCent 1000000 353 365) ∧
+    beschwerdezinsen { s with antrag := false } [(365, 153)] = .keinAnspruch ∧
+    beschwerdezinsen { s with landOderGemeinde := true } [(365, 153)] = .keinAnspruch ∧
+    beschwerdezinsen { s with abweichendCent := 0 } [(365, 153)] = .keinAnspruch ∧
+    beschwerdezinsen { s with herabsetzung := .sonst } [(365, 153)] = .keinAnspruch ∧
+    beschwerdezinsen { s with herabsetzung := .paragraph295Abs2a, abweichendCent := 999999 } [(365, 153)] = .offen ∧
+    beschwerdezinsen { s with andereZinstage := 365 } [] = .keinAnspruch ∧
+    beschwerdezinsen { s with andereZinstage := 1 } [(364, 153)] = .betragCent (zinsCent 1000000 353 364) ∧
+    beschwerdezinsen s [(365, -201)] = .offen ∧ beschwerdezinsen s [(364, 153)] = .offen ∧
+    beschwerdezinsen s [] = .offen := by
   decide +kernel
 
 /-- Die Freigrenze an der Grenze: Ein Jahr zu 3,53 % ergibt aus 1 412,09 Euro genau 50 Euro Zinsen (festzusetzen), aus 1 412,08 Euro
@@ -397,8 +459,26 @@ example :
 example :
     let s : Sachverhalt := ⟨.beschwerde, false, true, 0, 0, ⟨2025, 1, 2⟩, ⟨2026, 1, 2⟩, 0⟩
     zinsCent 141209 353 365 = 5000 ∧ zinsCent 141208 353 365 = 4999 ∧
-    beschwerdezinsen { s with herabgesetztCent := 141209, abweichendCent := 141209 } 153 = .betragCent 5000 ∧
-    beschwerdezinsen { s with herabgesetztCent := 141208, abweichendCent := 141208 } 153 = .nichtFestzusetzen := by
+    beschwerdezinsen { s with herabgesetztCent := 141209, abweichendCent := 141209 } [(365, 153)] = .betragCent 5000 ∧
+    beschwerdezinsen { s with herabgesetztCent := 141208, abweichendCent := 141208 } [(365, 153)] = .nichtFestzusetzen := by
+  decide +kernel
+
+/-- § 205a Abs 3 Satz 2 gilt seit dem 20. Juli 2022: Am 19. Juli bekannt gegeben und mit anderen Zinstagen offen, am 20. Juli
+    abgezogen; ohne andere Zinstage gerechnet. -/
+example :
+    let s : Sachverhalt := ⟨.beschwerde, false, true, 1000000, 1000000, ⟨2021, 7, 19⟩, ⟨2022, 7, 19⟩, 1⟩
+    beschwerdezinsen s [(364, 153)] = .offen ∧
+    beschwerdezinsen { s with andereZinstage := 0 } [(365, 153)] = .betragCent (zinsCent 1000000 353 365) ∧
+    beschwerdezinsen { s with entrichtet := ⟨2021, 7, 20⟩, bekanntgabe := ⟨2022, 7, 20⟩ } [(364, 153)] =
+      .betragCent (zinsCent 1000000 353 364) := by
+  decide +kernel
+
+/-- Die Freigrenze gilt für die Summe der Abschnitte, nicht je Teil (Stundung von 2 500 Euro im Jahr 2025 mit den Basiszinssätzen 2,53,
+    2,03 und 1,53 %): Teile von 33,78, 40,72 und 84,15 Euro ergeben zusammen 158,65 Euro; 10 000 Euro ergeben 634,59 Euro. -/
+example :
+    stundungszinsen true 250000 ⟨2024, 12, 1⟩ ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ [(70, 253), (91, 203), (204, 153)] = .betragCent 15865 ∧
+    stundungszinsen true 1000000 ⟨2024, 12, 1⟩ ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ [(70, 253), (91, 203), (204, 153)] = .betragCent 63459 ∧
+    stundungszinsen true 250000 ⟨2024, 12, 1⟩ ⟨2025, 1, 1⟩ ⟨2025, 3, 12⟩ [(70, 253)] = .nichtFestzusetzen := by
   decide +kernel
 
 /-- Umsatzsteuerzinsen: Voranmeldung am 15. März 2026 eingelangt, der 91. Tag ist der 14. Juni 2026; bis zur Bekanntgabe am 15. Juni
@@ -409,14 +489,18 @@ example :
     ustZeitraum .nachforderungJahr ⟨2025, 1, 1⟩ ⟨2026, 10, 2⟩ = 1 ∧
     ustZeitraum .nachforderungJahr ⟨2025, 1, 1⟩ ⟨2026, 9, 30⟩ = 0 ∧
     ustZeitraum .unterschiedNachforderungNach ⟨2025, 1, 1⟩ ⟨2026, 10, 3⟩ = 2 ∧
-    ustZinsen true 10000000 0 .gutschriftFestsetzung ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ 153 = .keinAnspruch ∧
-    ustZinsen true 10000000 10000000 .gutschriftFestsetzung ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ 153 = .betragCent (zinsCent 10000000 353 274) ∧
-    ustZinsen true 10000000 0 .nachforderungFestsetzung ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ 153 = .betragCent (zinsCent 10000000 353 274) ∧
-    ustZinsen false 10000000 0 .nachforderungFestsetzung ⟨2021, 3, 15⟩ ⟨2022, 3, 15⟩ 153 = .offen := by
+    ustZinsen true 10000000 0 .gutschriftFestsetzung ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ [(274, 153)] = .keinAnspruch ∧
+    ustZinsen true 10000000 10000000 .gutschriftFestsetzung ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ [(274, 153)] =
+      .betragCent (zinsCent 10000000 353 274) ∧
+    ustZinsen true 10000000 0 .nachforderungFestsetzung ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ [(274, 153)] =
+      .betragCent (zinsCent 10000000 353 274) ∧
+    ustZinsen true 10000000 0 .nachforderungFestsetzung ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ [(273, 153)] = .offen ∧
+    ustZinsen false 10000000 0 .nachforderungFestsetzung ⟨2021, 3, 15⟩ ⟨2022, 3, 15⟩ [] = .offen := by
   decide +kernel
 
 /-- Anwendung von § 205c nach § 323 Abs 75: Fälligkeit am 20. Juli 2022 ist noch nicht „nach dem Inkrafttreten“, am 21. Juli schon;
-    Jahresnachforderung ab 2022; Jahresgutschrift nur, wenn nicht rechtskräftig; Vorgänge zu Voranmeldungen in offenen Verfahren. -/
+    Jahresnachforderung ab 2022; Jahresgutschrift nur, wenn nicht rechtskräftig; Gutschriften aus Voranmeldungen außer in Verfahren, die
+    beim Inkrafttreten abgeschlossen waren, also auch eine Voranmeldung von 2025. -/
 example :
     ustAnwendbar .nachforderungFestsetzung false ⟨2022, 7, 20⟩ 2022 false = false ∧
     ustAnwendbar .nachforderungFestsetzung false ⟨2022, 7, 21⟩ 2022 false = true ∧
@@ -424,8 +508,24 @@ example :
     ustAnwendbar .nachforderungJahr false ⟨2022, 7, 21⟩ 2022 false = true ∧
     ustAnwendbar .gutschriftJahr false ⟨2022, 7, 21⟩ 2020 false = true ∧
     ustAnwendbar .gutschriftJahr false ⟨2022, 7, 21⟩ 2020 true = false ∧
-    ustAnwendbar .gutschriftVoranmeldung true ⟨2022, 1, 1⟩ 2020 false = true ∧
-    ustAnwendbar .gutschriftVoranmeldung false ⟨2022, 1, 1⟩ 2020 false = false := by
+    ustAnwendbar .gutschriftVoranmeldung false ⟨2025, 3, 17⟩ 2025 false = true ∧
+    ustAnwendbar .gutschriftVoranmeldung false ⟨2022, 1, 17⟩ 2022 false = true ∧
+    ustAnwendbar .gutschriftVoranmeldung true ⟨2022, 1, 17⟩ 2022 false = false := by
+  decide +kernel
+
+/-- Zusätzliche Verzinsung nach Abs 3: Voranmeldung am 15. März 2026, Jahreserklärung am 15. März 2027 eingelangt: 365 Tage, bis
+    zum 90. Tag nach der Jahreserklärung. Nur in Fällen des Abs 2 und auf zulässigen Antrag, die Freigrenze gilt. -/
+example :
+    ustZusatzTage ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ = 365 ∧
+    ustZusatzZinsen true true .unterschiedGutschriftNach 10000000 ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ [(365, 153)] =
+      .betragCent (zinsCent 10000000 353 365) ∧
+    ustZusatzZinsen true false .unterschiedGutschriftNach 10000000 ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ [(365, 153)] = .keinAnspruch ∧
+    ustZusatzZinsen true true .gutschriftJahr 10000000 ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ [(365, 153)] = .keinAnspruch ∧
+    ustZusatzZinsen false true .unterschiedGutschriftNach 10000000 ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ [(365, 153)] = .offen ∧
+    ustZusatzZinsen true true .unterschiedGutschriftNach 10000000 ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ [(364, 153)] = .offen ∧
+    ustZusatzZinsen true true .unterschiedGutschriftNach 141209 ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ [(365, 153)] = .betragCent 5000 ∧
+    ustZusatzZinsen true true .unterschiedGutschriftNach 141208 ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ [(365, 153)] = .nichtFestzusetzen ∧
+    ustZusatzZinsen true true .unterschiedGutschriftNach 0 ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ [(365, 153)] = .keinAnspruch := by
   decide +kernel
 
 /-- Antrag nach Abs 3: Bescheid bekannt gegeben am 4. Dezember 2025, letzter Tag der 4. Dezember 2026 (Freitag); am 5. zu spät, ohne
@@ -443,12 +543,22 @@ example :
     200,01 Euro schon; 10 Euro Freigrenze. Ohne Grund kein Anspruch. -/
 example :
     tagessumme 10000000 153 (Datum.toTag ⟨2020, 3, 11⟩) 10 = some (4 * (10000000 * ((603 * 100 + 182) / 365))) ∧
-    stundungszinsen false 10000000 153 ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ = .keinAnspruch ∧
-    stundungszinsen true 10000 153 ⟨2025, 1, 1⟩ ⟨2025, 1, 31⟩ = .nichtFestzusetzen ∧
-    stundungszinsen true 10000000 153 ⟨2010, 1, 1⟩ ⟨2010, 1, 31⟩ = .offen ∧
+    stundungszinsen false 10000000 ⟨2025, 1, 1⟩ ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ [(365, 153)] = .keinAnspruch ∧
+    stundungszinsen true 100000 ⟨2025, 1, 1⟩ ⟨2025, 1, 1⟩ ⟨2025, 1, 31⟩ [(30, 153)] = .nichtFestzusetzen ∧
+    stundungszinsen true 10000000 ⟨2010, 1, 1⟩ ⟨2010, 1, 1⟩ ⟨2010, 1, 31⟩ [(30, 153)] = .offen ∧
+    stundungszinsen true 10000000 ⟨2025, 1, 1⟩ ⟨2025, 1, 1⟩ ⟨2025, 1, 31⟩ [(29, 153)] = .offen ∧
     stundungszinsenLand true 20000 ⟨2026, 1, 1⟩ ⟨2027, 1, 1⟩ = .keinAnspruch ∧
     stundungszinsenLand true 20001 ⟨2026, 1, 1⟩ ⟨2027, 1, 1⟩ = .betragCent 1197 ∧
     stundungszinsenLand false 1000000 ⟨2026, 1, 1⟩ ⟨2027, 1, 1⟩ = .keinAnspruch := by
+  decide +kernel
+
+/-- Die 750-Euro-Schwelle für Ansuchen vor 2024: Bei 750,00 Euro, angesucht 2013, zwei Jahre zu 4,50 % (Basiszinssatz null), keine
+    Zinsen; ab 750,01 Euro und bei einem Ansuchen ab 2024 wird gerechnet. -/
+example :
+    stundungszinsen true 75000 ⟨2013, 5, 1⟩ ⟨2013, 6, 1⟩ ⟨2015, 6, 1⟩ [(730, 0)] = .keinAnspruch ∧
+    stundungszinsen true 75001 ⟨2013, 5, 1⟩ ⟨2013, 6, 1⟩ ⟨2015, 6, 1⟩ [(730, 0)] = .betragCent 6734 ∧
+    stundungszinsen true 75000 ⟨2023, 12, 31⟩ ⟨2024, 1, 1⟩ ⟨2026, 1, 1⟩ [(731, 0)] = .keinAnspruch ∧
+    stundungszinsen true 75000 ⟨2024, 1, 1⟩ ⟨2024, 1, 1⟩ ⟨2026, 1, 1⟩ [(731, 0)] ≠ .keinAnspruch := by
   decide +kernel
 
 /-- Antrag vollständig nur mit allen drei Angaben. -/
@@ -471,28 +581,29 @@ example :
 
 example :
     let s : Sachverhalt := ⟨.beschwerde, false, true, 1000000, 1000000, ⟨2025, 1, 2⟩, ⟨2026, 1, 2⟩, 0⟩
-    beschwerdezinsen s (-200) = .nichtFestzusetzen ∧ beschwerdezinsen s (-201) = .offen ∧
-    beschwerdezinsen s 156 = .betragCent (zinsCent 1000000 356 365) ∧
-    beschwerdezinsen { s with herabsetzung := .paragraph295Abs2a } 153 = .betragCent (zinsCent 1000000 353 365) := by
+    beschwerdezinsen s [(365, -200)] = .nichtFestzusetzen ∧ beschwerdezinsen s [(365, -201)] = .offen ∧
+    beschwerdezinsen s [(365, 156)] = .betragCent (zinsCent 1000000 356 365) ∧
+    beschwerdezinsen { s with herabsetzung := .paragraph295Abs2a } [(365, 153)] = .betragCent (zinsCent 1000000 353 365) := by
   decide +kernel
 
 /-- Umsatzsteuerzinsen an der 50-Euro-Grenze, beim ersten Zinstag und an der Grenze des Basiszinssatzes; versagt wird nur eine
     Gutschrift ohne Mitwirkung. -/
 example :
-    ustZinsen true 188107 0 .nachforderungFestsetzung ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ 153 = .betragCent 5000 ∧
-    ustZinsen true 188070 0 .nachforderungFestsetzung ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ 153 = .nichtFestzusetzen ∧
-    ustZinsen true 10000000 0 .nachforderungFestsetzung ⟨2026, 3, 15⟩ ⟨2026, 6, 15⟩ 153 = .nichtFestzusetzen ∧
-    ustZinsen true 10000000 0 .nachforderungFestsetzung ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ (-200) = .nichtFestzusetzen ∧
-    ustZinsen true 10000000 0 .nachforderungFestsetzung ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ (-201) = .offen ∧
-    ustZinsen true 10000000 0 .nachforderungFestsetzung ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ 156 = .betragCent (zinsCent 10000000 356 274) ∧
+    ustZinsen true 188107 0 .nachforderungFestsetzung ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ [(274, 153)] = .betragCent 5000 ∧
+    ustZinsen true 188070 0 .nachforderungFestsetzung ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ [(274, 153)] = .nichtFestzusetzen ∧
+    ustZinsen true 10000000 0 .nachforderungFestsetzung ⟨2026, 3, 15⟩ ⟨2026, 6, 15⟩ [(1, 153)] = .nichtFestzusetzen ∧
+    ustZinsen true 10000000 0 .nachforderungFestsetzung ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ [(274, -200)] = .nichtFestzusetzen ∧
+    ustZinsen true 10000000 0 .nachforderungFestsetzung ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ [(274, -201)] = .offen ∧
+    ustZinsen true 10000000 0 .nachforderungFestsetzung ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ [(274, 156)] =
+      .betragCent (zinsCent 10000000 356 274) ∧
     ustVersagbar .gutschriftVoranmeldung false = true ∧ ustVersagbar .gutschriftVoranmeldung true = false := by
   decide +kernel
 
 /-- Stundungszinsen an den Grenzen (30 Tage zu 6,03 %; 2024 zu 3,53 %), beim Basiszinssatz −4,5 % und bei Landesabgaben an 10 Euro. -/
 example :
-    stundungszinsen true 1010000 153 ⟨2025, 1, 1⟩ ⟨2025, 1, 31⟩ = .betragCent 5000 ∧
-    stundungszinsen true 1009999 153 ⟨2025, 1, 1⟩ ⟨2025, 1, 31⟩ = .nichtFestzusetzen ∧
-    stundungszinsen true 1030000 153 ⟨2025, 1, 1⟩ ⟨2025, 1, 31⟩ = .betragCent 5099 ∧
+    stundungszinsen true 1010000 ⟨2025, 1, 1⟩ ⟨2025, 1, 1⟩ ⟨2025, 1, 31⟩ [(30, 153)] = .betragCent 5000 ∧
+    stundungszinsen true 1009999 ⟨2025, 1, 1⟩ ⟨2025, 1, 1⟩ ⟨2025, 1, 31⟩ [(30, 153)] = .nichtFestzusetzen ∧
+    stundungszinsen true 1030000 ⟨2025, 1, 1⟩ ⟨2025, 1, 1⟩ ⟨2025, 1, 31⟩ [(30, 153)] = .betragCent 5099 ∧
     tagessumme 10000000 153 (Datum.toTag ⟨2024, 1, 1⟩) 1 = some 970000000 ∧
     stundungsSatzBp ⟨2025, 1, 1⟩ (-450) = some 0 ∧ stundungsSatzBp ⟨2025, 1, 1⟩ (-451) = none ∧
     stundungszinsenLand true 30474 ⟨2025, 1, 1⟩ ⟨2025, 7, 20⟩ = .betragCent 1000 ∧
@@ -501,10 +612,20 @@ example :
 
 /-- Bei 1,55 % Basiszinssatz ändert ein Basispunkt den gerundeten Tageszinssatz. -/
 example :
-    beschwerdezinsen ⟨.beschwerde, false, true, 1000000, 1000000, ⟨2025, 1, 2⟩, ⟨2026, 1, 2⟩, 0⟩ 155 =
+    beschwerdezinsen ⟨.beschwerde, false, true, 1000000, 1000000, ⟨2025, 1, 2⟩, ⟨2026, 1, 2⟩, 0⟩ [(365, 155)] =
       .betragCent (zinsCent 1000000 355 365) ∧
-    ustZinsen true 10000000 0 .nachforderungFestsetzung ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ 155 =
+    ustZinsen true 10000000 0 .nachforderungFestsetzung ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ [(274, 155)] =
       .betragCent (zinsCent 10000000 355 274) := by
+  decide +kernel
+
+/-- Die Abschnitte zählen lückenlos weiter (auch über die zinsfreie Zeit 2020); Zusatzzinsen für einen Tag sind ein Anspruch unter der
+    Freigrenze, und bei 1,55 % Basiszinssatz wirkt ein Basispunkt. -/
+example :
+    stundungszinsen true 10000000 ⟨2019, 12, 1⟩ ⟨2020, 1, 1⟩ ⟨2020, 7, 1⟩ [(60, 0), (122, 0)] =
+      stundungszinsen true 10000000 ⟨2019, 12, 1⟩ ⟨2020, 1, 1⟩ ⟨2020, 7, 1⟩ [(182, 0)] ∧
+    ustZusatzZinsen true true .unterschiedGutschriftNach 10000000 ⟨2026, 3, 15⟩ ⟨2026, 3, 16⟩ [(1, 153)] = .nichtFestzusetzen ∧
+    ustZusatzZinsen true true .unterschiedGutschriftNach 10000000 ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩ [(365, 155)] =
+      .betragCent (zinsCent 10000000 355 365) := by
   decide +kernel
 
 end AustrianLawLean.BAO.Verzinsung205a

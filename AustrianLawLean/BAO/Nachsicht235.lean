@@ -46,7 +46,9 @@ VwGH, abgefragt am 26. Dezember 2026 (Rechtssätze mit Text):
 ## Befunde
 
 * **Gerechnet** (`bao_unbilligkeit_nie_nein`) — Aus den Beispielen der Verordnung folgt nie, dass eine Einhebung nicht unbillig ist.
-* **Gerechnet** (`bao_entlassung_wie_nachsicht_nur_person`) — Für die Entlassung zählt die Unbilligkeit bei der Person, die den Antrag stellt.
+* **Gerechnet** (`bao_nachsicht_ausgeschlossen_bei_nein_eines_mitschuldners`) — Bei einer Gesamtschuld wird Nachsicht nur gewährt, wenn die
+  Unbilligkeit bei allen Mitschuldnern vorliegt; für die Entlassung eines Gesamtschuldners genügt sie bei ihm allein
+  (VwGH 2011/16/0190).
 
 ## Nicht modelliert
 
@@ -58,7 +60,7 @@ VwGH, abgefragt am 26. Dezember 2026 (Rechtssätze mit Text):
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 206, 211a, 235 bis 237 BAO, VO BGBl. II Nr. 435/2005, Nachsicht | `bao_unbilligkeit_nie_nein`, `bao_entlassung_wie_nachsicht_nur_person`, `bao_abstandnahme_laesst_anspruch_und_haftung`, `bao_loeschung_nie_vor_faelligkeit`, `bao_anfechtung_nur_ueber_4000_euro`
+-- Modultabelle: §§ 206, 211a, 235 bis 237 BAO, VO BGBl. II Nr. 435/2005, Nachsicht | `bao_unbilligkeit_nie_nein`, `bao_nachsicht_ausgeschlossen_bei_nein_eines_mitschuldners`, `bao_abstandnahme_laesst_anspruch_und_haftung`, `bao_loeschung_nie_vor_faelligkeit`, `bao_anfechtung_nur_ueber_4000_euro`
 
 namespace AustrianLawLean.BAO.Nachsicht235
 
@@ -183,26 +185,45 @@ def unbilligPersoenlich (existenzGefaehrdet ausserordentlicheAuswirkungen : Wert
   | .ja => .ja
   | _ => .offen
 
-/-- § 3 der Verordnung: sachliche Unbilligkeit bei Abweichen von Rechtsprechung oder von nicht offensichtlich unrichtigen Auslegungen,
-    wenn im Vertrauen darauf Maßnahmen gesetzt wurden. Sonst offen (‚insbesondere‘). -/
-def unbilligSachlich (abweichungVonAuslegung vertrauensmassnahmen : Wertung) : Wertung :=
-  match Wertung.und abweichungVonAuslegung vertrauensmassnahmen with
+/-- § 3 der Verordnung: sachliche Unbilligkeit, wenn die Geltendmachung von Rechtsauslegungen des VfGH oder VwGH abweicht (Z 1) oder in
+    Widerspruch zu nicht offensichtlich unrichtigen Auslegungen der zuständigen Abgabenbehörde oder zu Veröffentlichungen des
+    Finanzministeriums steht (Z 2) und im Vertrauen darauf Maßnahmen gesetzt wurden. Sonst offen (‚insbesondere‘). -/
+def unbilligSachlich (abweichungVonVfghVwgh widerspruchZuAuslegung vertrauensmassnahmen : Wertung) : Wertung :=
+  match Wertung.und (Wertung.oder abweichungVonVfghVwgh widerspruchZuAuslegung) vertrauensmassnahmen with
   | .ja => .ja
   | _ => .offen
 
 /-- Die Unbilligkeit kann persönlich oder sachlich sein (§ 1 der Verordnung). -/
-def unbilligAusBeispielen (existenz auswirkungen abweichung vertrauen : Wertung) : Wertung :=
-  Wertung.oder (unbilligPersoenlich existenz auswirkungen) (unbilligSachlich abweichung vertrauen)
+def unbilligAusBeispielen (existenz auswirkungen abweichung widerspruch vertrauen : Wertung) : Wertung :=
+  Wertung.oder (unbilligPersoenlich existenz auswirkungen) (unbilligSachlich abweichung widerspruch vertrauen)
 
 /-- Aus den Beispielen der Verordnung folgt nie, dass keine Unbilligkeit vorliegt. -/
-theorem bao_unbilligkeit_nie_nein (a b c d : Wertung) : unbilligAusBeispielen a b c d ≠ .nein := by
-  cases a <;> cases b <;> cases c <;> cases d <;> decide
+theorem bao_unbilligkeit_nie_nein (a b c d e : Wertung) : unbilligAusBeispielen a b c d e ≠ .nein := by
+  cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> decide
 
 /-- § 236 Abs 1 und 2: Nachsicht setzt einen Antrag und eine fällige (oder bereits entrichtete) Abgabenschuldigkeit voraus; ob die
-    Einhebung unbillig wäre, ist die Wertung.
+    Einhebung unbillig wäre, ist die Wertung. `unbilligBeiMitschuldnern`: bei einer Gesamtschuld die Wertung je Mitschuldner; die
+    Voraussetzungen müssen bei allen vorliegen (VwGH 2011/16/0190). Ohne Mitschuldner ist die Liste leer.
     @key 10003940/p236/abs1, 10003940/p236/abs2 -/
-def nachsicht (antrag faellig entrichtet : Bool) (unbillig : Wertung) : Ausgang :=
-  if !antrag || !(faellig || entrichtet) then .ausgeschlossen else ausWertung unbillig
+def nachsicht (antrag faellig entrichtet : Bool) (unbillig : Wertung) (unbilligBeiMitschuldnern : List Wertung) : Ausgang :=
+  if !antrag || !(faellig || entrichtet) then .ausgeschlossen
+  else ausWertung (unbilligBeiMitschuldnern.foldr Wertung.und unbillig)
+
+private theorem foldr_und_nein (u : Wertung) (ms : List Wertung) (h : .nein ∈ ms) : ms.foldr Wertung.und u = .nein := by
+  induction ms with
+  | nil => cases h
+  | cons a t ih =>
+    rcases List.mem_cons.mp h with h | h
+    · subst h; simp [Wertung.und]
+    · rw [List.foldr_cons, ih h]; cases a <;> rfl
+
+/-- Verneint sich die Unbilligkeit auch nur bei einem Mitschuldner, ist die Nachsicht ausgeschlossen. -/
+theorem bao_nachsicht_ausgeschlossen_bei_nein_eines_mitschuldners (a f e : Bool) (u : Wertung) (ms : List Wertung)
+    (h : .nein ∈ ms) : nachsicht a f e u ms = .ausgeschlossen := by
+  unfold nachsicht
+  split
+  · rfl
+  · rw [foldr_und_nein u ms h]; rfl
 
 /-! ## Entlassung aus der Gesamtschuld (§ 237) -/
 
@@ -210,11 +231,6 @@ def nachsicht (antrag faellig entrichtet : Bool) (unbillig : Wertung) : Ausgang 
     @key 10003940/p237/abs1/satz1 -/
 def entlassung (gesamtschuld antrag : Bool) (unbilligBeiDerPerson : Wertung) : Ausgang :=
   if !gesamtschuld || !antrag then .ausgeschlossen else ausWertung unbilligBeiDerPerson
-
-/-- Die Entlassung hängt bei bestehender Gesamtschuld und Antrag allein an der Unbilligkeit bei der Person. -/
-theorem bao_entlassung_wie_nachsicht_nur_person (u : Wertung) :
-    entlassung true true u = nachsicht true true false u := by
-  cases u <;> rfl
 
 /-- Was die Entlassung und ihr Widerruf bewirken. -/
 structure Gesamtschuldlage where
@@ -254,16 +270,18 @@ example : loeschung true .ja .nein .ja = .ermessen ∧ loeschung true .nein .ja 
   decide
 
 /-- Nachsicht: ohne Antrag oder ohne Fälligkeit und Entrichtung nie; sonst nach der Unbilligkeit. -/
-example : nachsicht false true true .ja = .ausgeschlossen ∧ nachsicht true false false .ja = .ausgeschlossen ∧
-    nachsicht true false true .ja = .ermessen ∧ nachsicht true true false .nein = .ausgeschlossen ∧
-    nachsicht true true false .offen = .offen ∧ entlassung false true .ja = .ausgeschlossen ∧
+example : nachsicht false true true .ja [] = .ausgeschlossen ∧ nachsicht true false false .ja [] = .ausgeschlossen ∧
+    nachsicht true false true .ja [] = .ermessen ∧ nachsicht true true false .nein [] = .ausgeschlossen ∧
+    nachsicht true true false .offen [] = .offen ∧ nachsicht true true false .ja [.ja, .ja] = .ermessen ∧
+    nachsicht true true false .ja [.ja, .nein] = .ausgeschlossen ∧ nachsicht true true false .ja [.offen] = .offen ∧
+    entlassung false true .ja = .ausgeschlossen ∧
     entlassung true false .ja = .ausgeschlossen ∧ entlassung true true .ja = .ermessen := by
   decide
 
 /-- Unbilligkeit aus den Beispielen: Existenzgefährdung genügt; Abweichen ohne Vertrauensmaßnahmen lässt offen. -/
-example : unbilligAusBeispielen .ja .nein .nein .nein = .ja ∧ unbilligAusBeispielen .nein .ja .nein .nein = .ja ∧
-    unbilligAusBeispielen .nein .nein .ja .ja = .ja ∧ unbilligAusBeispielen .nein .nein .ja .nein = .offen ∧
-    unbilligAusBeispielen .nein .nein .nein .ja = .offen := by
+example : unbilligAusBeispielen .ja .nein .nein .nein .nein = .ja ∧ unbilligAusBeispielen .nein .ja .nein .nein .nein = .ja ∧
+    unbilligAusBeispielen .nein .nein .ja .nein .ja = .ja ∧ unbilligAusBeispielen .nein .nein .nein .ja .ja = .ja ∧
+    unbilligAusBeispielen .nein .nein .ja .ja .nein = .offen ∧ unbilligAusBeispielen .nein .nein .nein .nein .ja = .offen := by
   decide
 
 /-- Widerruf am 4. Dezember 2026 (bekannt gegeben): Zahlungsfrist bis 4. Jänner 2027. -/

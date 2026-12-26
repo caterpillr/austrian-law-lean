@@ -101,9 +101,9 @@ def verbuchung : Art → Kreis
 def getrenntWegenWechsel (wechseltag zeitpunktA zeitpunktB : Nat) : Bool :=
   decide (zeitpunktA < wechseltag) != decide (zeitpunktB < wechseltag)
 
-/-- § 213a: § 213 gilt nicht für Landes- und Gemeindeabgaben.
+/-- § 213a: § 213 gilt nicht für Landes- und Gemeindeabgaben (`none`); sonst der Verbuchungskreis.
     @key 10003940/p213a/t1 -/
-def gilt213 (bundesabgabe : Bool) : Bool := bundesabgabe
+def verbuchungNach213 (bundesabgabe : Bool) (art : Art) : Option Kreis := if bundesabgabe then some (verbuchung art) else none
 
 /-- § 213 Abs 4: Bei Gesamtschuld darf mit nicht vom Gesamtschuldverhältnis umfassten Abgaben zusammengefasst werden, soweit mindestens
     ein Gesamtschuldner sie alle schuldet. Die Liste gibt je Gesamtschuldner an, welche dieser Abgaben er schuldet.
@@ -138,8 +138,9 @@ structure Schuld where
 def bewilligterTermin (termin : Nat) (wirksam aufschub : Bool) : Option Nat := if wirksam || aufschub then some termin else none
 
 /-- § 214 Abs 2: Bei zusammengefasster Festsetzung nach § 201 Abs 4 gilt für die ganze Nachforderung der Fälligkeitstag der jüngsten.
+    Ohne Fälligkeitstage gibt es keinen (`none`).
     @key 10003940/p214/abs2 -/
-def faelligZusammengefasst (tage : List Nat) : Nat := tage.foldl max 0
+def faelligZusammengefasst (tage : List Nat) : Option Nat := tage.max?
 
 /-- § 214 Abs 1 Satz 1 bis 3: `a` geht `b` vor. Zuerst zählt, ob ein nicht vertragliches Pfandrecht besteht (dann jüngste), dann der
     maßgebliche Zahlungstermin, dann der Fälligkeitstag, dann die frühere Verbuchung.
@@ -360,17 +361,25 @@ example : weisungAufheben kalender2026 true true ⟨2026, 3, 10⟩ ⟨2026, 6, 1
 /-- Verbuchung, Zusammenfassung, § 217a und § 218. -/
 example : verbuchung .wiederkehrend = .laufendeRechnung ∧ verbuchung .finanzstrafe = .strafen ∧ verbuchung .sonstige = .gesondert ∧
     verbuchung .grundbesitz = .jeGrundbesitz ∧ getrenntWegenWechsel 100 99 100 = true ∧ getrenntWegenWechsel 100 100 101 = false ∧
-    gilt213 false = false ∧ zusammenfassungZulaessig [[1], [1, 2]] [1, 2] = true ∧
+    verbuchungNach213 false .wiederkehrend = none ∧ verbuchungNach213 true .sonstige = some .gesondert ∧ zusammenfassungZulaessig [[1], [1, 2]] [1, 2] = true ∧
     zusammenfassungZulaessig [[1], [2]] [1, 2] = false ∧ saeumniszuschlag217a 499 7 = none ∧
     saeumniszuschlag217a 500 7 = some (500, 7) ∧ kostenErsetzen true .widerruf = true ∧ kostenErsetzen false .widerruf = false ∧
     kostenErsetzen true .andere = false ∧ zweckBindet false false true = false ∧ zweckBindet false true true = true ∧
-    nurEigene true false = false ∧ nurEigene true true = true ∧ faelligZusammengefasst [3, 9, 5] = 9 ∧
+    nurEigene true false = false ∧ nurEigene true true = true ∧ faelligZusammengefasst [3, 9, 5] = some 9 ∧
     massnahmeBleibt 3 4 = true ∧ massnahmeBleibt 4 4 = false ∧ bewilligterTermin 8 false false = none ∧
     bewilligterTermin 8 false true = some 8 ∧ aufrechnung false = .ausgeschlossen ∧ aufrechnung true = .ermessen := by
   decide
 
+/-- Gleicher Fälligkeitstag, gleicher Termin und gleiche Verbuchung: Das Gesetz regelt den Gleichstand nicht; das Modell behält die
+    Reihenfolge der Eingabe. -/
+example :
+    let x := s 10 1 100 .keines false none
+    let y := s 10 1 200 .keines false none
+    reihenfolge [x, y] = [x, y] ∧ reihenfolge [y, x] = [y, x] := by
+  decide
+
 /-- Ohne Festsetzung kein Fälligkeitstag; der Rest der Gutschrift geht nur so weit auf ältere Vorauszahlungen, wie er reicht. -/
-example : faelligZusammengefasst [] = 0 ∧ gutschriftAusBescheid true 250 200 100 = ⟨200, 50, 0⟩ := by
+example : faelligZusammengefasst [] = none ∧ gutschriftAusBescheid true 250 200 100 = ⟨200, 50, 0⟩ := by
   decide
 
 end AustrianLawLean.BAO.Gebarung213

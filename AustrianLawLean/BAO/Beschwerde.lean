@@ -106,6 +106,7 @@ Die Frist der Behörde nach § 262 Abs 2 lit b und § 264 Abs 6 (Monate) wird wi
 
 ## Nicht modelliert
 
+* § 245 Abs 5 (Verlängerung der Mängelfrist, sinngemäß Abs 3 und 4): `BAO.Beschwerde246.maengelfristVorschrift`.
 * Der Fall, dass zu Recht kein Rechtsmittel zulässig ist (`fristbeginn` setzt eine zulässige Beschwerde voraus).
 * Inhalt der Beschwerde (§ 250), Mängelbehebung (§ 85, § 86a), Verzicht (§ 255), Zurücknahme (§ 256),
   Zurückweisung verspäteter Beschwerden (§ 260), aufschiebende Wirkung und Aussetzung der Einhebung
@@ -195,7 +196,8 @@ def Hemmung.tage (h : Hemmung) : Nat := if h.beantragt ≤ h.beendet then h.been
     Fristbeginn, um die gehemmten Tage verlängert; bei einem Verlängerungsantrag höchstens bis zum
     Zeitpunkt, bis zu dem zuletzt verlängert werden sollte (Abs 4 Satz 2); wurde stattgegeben
     (`fristverlaengerungGewaehrt`), gilt das gewährte Fristende (VwGH Ra 2021/15/0019). Ein Antrag nach
-    dem Fristende (`ende0`) hemmt nichts. -/
+    dem Fristende (`ende0`) hemmt nichts. Rechnet § 245 Abs 1 Satz 1, Abs 3 Satz 1 und
+    Satz 2 mit. -/
 def rohEndeGehemmt (k : Kalender) (beginn : Tag) (h : Option Hemmung) : Tag :=
   let roh := rohEnde (.monate 1) (Datum.ofTag beginn)
   match h with

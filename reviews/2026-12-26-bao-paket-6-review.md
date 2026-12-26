@@ -265,3 +265,88 @@ Handrechnungen: Stundung 10.000 Euro, 2025 mit 70 Tagen zu 7,03 %, 91 zu 6,53 %,
 * Keine verwertbare eigene Rechtsprechungssuche zu §§ 205, 205b, 207, 208, 211, 212, 213, 217a, 222 bis 228, 230, 243 bis 245, 249. OLG nicht durchsucht.
 * Übergangsregeln zu § 205a Abs 3 Satz 2 und § 212a Abs 9 nicht gelesen. Vorfassungen nur punktuell verglichen.
 * Die Beispiele in den Modulen nicht einzeln nachgerechnet.
+
+## Erledigung
+
+Bearbeitet am 26. Dezember 2026. Alle 27 Befunde hielten der Prüfung am Text stand.
+
+| Befund | Erledigt durch |
+|---|---|
+| K1-1 | `ustAnwendbar` fragt, ob das Verfahren vor dem Inkrafttreten abgeschlossen war; Beispiel für eine Voranmeldung von 2025. |
+| K1-2 | Die ausgeschlossenen Teile gehen zuerst von der Herabsetzung ab, dann wird mit der Nachforderung gedeckelt. Der Teil nach lit a ist danach aufgeteilt, ob er auch in der Nachforderung steckt (`Wenig`); der Teil nach lit b steckt nur in der Herabsetzung. |
+| K1-3 | Tag des Ansuchens als Eingabe; bis Ende 2023 nur über 750 Euro, Grenzbeispiele. |
+| K1-4 | Eingabe `bundesabgabe` bei `ersterNachHerabsetzung` und `selbstberechnetFestzusetzen`, Beispiele an 50 und 5 Euro. |
+| K1-5 | `stichtag2MitUnterbrechung` liegt nie vor dem Stichtag ohne Hindernis; Ende vor Beginn ergibt `none`. |
+| K1-6 | `vollNach251`: außerhalb der drei Fälle `offen`. |
+| K2-1 | `befugtNach246`: `ja` oder `offen`. |
+| K2-2 | Der falsche Grund ist gestrichen; § 238 Abs 6 steht an `einhebungsEnde238`. |
+| K2-3 | `nachsicht` verlangt die Unbilligkeit bei allen Mitschuldnern (VwGH 2011/16/0190); neuer Satz. |
+| K2-4 | Basiszinssatz als Liste von Abschnitten für alle vier Zinsarten; Rundung und Freigrenze auf die Summe (gemeinsame Hilfsfunktion). Beide Handrechnungen als Beispiele. |
+| K2-5 | § 323 enthält keine Übergangsregel. Beschwerdezinsen mit anderen Zinstagen und Bekanntgabe vor dem 20. Juli 2022 sind `offen`. |
+| K2-6 | Mahngebühr bei Zustellung vor 2024 mit der Zustellung fällig; `antragPruefen` vor 2023 `none`. |
+| K2-7 | `zuVollstrecken`, `rueckzahlen`, `gesondertAnfechtbar`: `nein` oder `offen`. |
+| K2-8 | Befund auf „Ohne Widmung und ohne Mahnung“ eingeschränkt. |
+| K3-1 | `einbringungAussetzen` verlangt Fälligkeit. |
+| K3-2 | `ustZusatzTage`, `ustZusatzZinsen`. |
+| K3-3 | Neues Modul `BAO/Einhebungsverjaehrung238`; `einhebungEnde` sagt, was ihm fehlt. |
+| K3-4 | § 209 Abs 2, § 209a Abs 3, 5, 6 und § 238 Abs 3 bis 6 im neuen Modul; §§ 227 bis 230 in `AbgEO/Vollstreckbarkeit` ergänzt und getaggt; § 245 Abs 5 benannt. |
+| K3-5 | `pfandrechtEntsteht` gestrichen; `ersatzZulaessig`, `verbuchungNach213` und `beginnJahr208` rechnen; leere Liste `none`; `haftungsbescheidVerjaehrungHindert`; Vorausmeldung mit Personenkreis; `bao_haftender_offene_mitteilung_hemmt`; offener Mitteilungsantrag eingebbar; `zweiProzent` rundet nach § 204 Abs 1. |
+| K3-6 | Beispiel zum Gleichstand; das Gesetz regelt ihn nicht. |
+| K4-1 bis K4-3 | Fragen neu formuliert, ohne Paragrafennummern. |
+| K4-4, K4-5 | Modulköpfe berichtigt. |
+| K4-6 | `unbilligSachlich` trennt Z 1 und Z 2. |
+| K4-7 | Zwei Zeilen in `site/build.py`. |
+
+Außerdem: Kommentar an `Saeumnis.erster`, was er nicht prüft; `Faelle/Steuerbescheid` nutzt `ersterMitSperren`; eine Zeile in `CORRECTIONS.md`
+(Aufrunden des Säumniszuschlags, das einzige geänderte veröffentlichte Ergebnis).
+
+### Rechtsprechung
+
+Gelesen und zitiert: EuGH C-844/19; VwGH Ro 2015/15/0044, 2011/16/0190, Ra 2026/13/0092, Ra 2025/13/0016, Ra 2022/13/0076,
+Ra 2019/16/0195, Ra 2019/13/0010.
+
+### Offen
+
+* `einProzent` (§ 217 Abs 3) rundet weiter ab; § 204 Abs 1 verlangt das Runden ab einem halben Cent. Nicht Teil der Befunde.
+* § 238 Abs 1 Satz 2 (§ 209a sinngemäß) ist für die Einhebung nicht modelliert.
+* Die Abschnitte der Basiszinssätze sind Eingaben; im Repo liegen keine Sätze als Daten.
+* `sperreAbs4` rechnet weiter weder das „insoweit“ noch § 217 Abs 10 Satz 2 im Zusammenspiel.
+* Doppelungen mit Paket 8 beim Zusammenführen auflösen: `keinSaeumniszuschlag` und `stundungszins` neben `ohneZuschlagCovid` und
+  `stundungsSatzBp`, `paragraf205cAnwendbar` neben `ustAnwendbar`, `Uebergang323` neben den Stichtagen zu § 323 Abs 76 Satz 6 und 7.
+
+### Prüfungen
+
+Geänderte Module und ihre Aufrufer mit `--wfail` gebaut. `module_erzeugen.py --pruefen`, `check_sources.sh --ohne-tests`, `zitate_gate.py`,
+`hinweise.py --nur-fehler`, `stellen.py --streng` (0 Fehler), `stellen.py --bericht --paragraphen BAO 205-253` (0 ohne Nennung),
+`kernlogik.py`, `hash_gate.py`, `test_ris.py`, `test_gesetze.py` ohne Fehler. Kein Gate, kein Vollbau.
+
+
+### Mutation
+
+`tools/mutiere.py` mit `-j 1`, auf die geänderten Definitionen.
+
+| Modul | Mutanten | gültig | getötet | überlebt |
+|---|---|---|---|---|
+| Verzinsung205a | 140 | 120 | 107 | 13 |
+| Aussetzung212a | 53 | 48 | 45 | 3 |
+| Saeumnis | 71 | 60 | 56 | 4 |
+| Beschwerde246 | 33 | 24 | 24 | 0 |
+| Nachsicht235 | 14 | 14 | 12 | 2 |
+| Gebarung213 | 6 | 4 | 4 | 0 |
+| Einbringung222 | 22 | 20 | 18 | 2 |
+| Rueckzahlung239 | 23 | 23 | 23 | 0 |
+| Einhebungsverjaehrung238 | 96 | 87 | 71 | 16 |
+| Vollstreckbarkeit | 22 | 22 | 22 | 0 |
+
+`Verjaehrung.beginnJahr208` ergab keine Mutanten. Danach wurden Grenzfall-Beispiele ergänzt und die betroffenen Definitionen
+nochmals geprüft:
+
+| Modul | Mutanten | gültig | getötet | überlebt |
+|---|---|---|---|---|
+| Verzinsung205a (`ueberAbschnitte`, `ustZusatzZinsen`) | 31 | 25 | 21 | 4 |
+| Einbringung222 | 3 | 3 | 3 | 0 |
+| Einhebungsverjaehrung238 | 77 | 70 | 67 | 3 |
+
+Die verbleibenden Überlebenden sind gleichwertig: Die Änderung geht in der Rundung unter (Rundungskonstanten, Tagessatz), trifft einen
+ungenutzten Startwert, verschiebt beide Daten um dieselbe Zahl von Tagen, vertauscht die Argumente von `Wertung.und`/`oder`, ändert eine
+Schwelle, die der stets gerade Betrag nicht treffen kann, ändert den Rekursionsvorrat oder ersetzt Monat 1 durch Monat 0 (zählt gleich).

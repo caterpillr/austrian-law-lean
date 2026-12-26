@@ -225,8 +225,9 @@ inductive Sz where
 def saeumnisTage (k : Kalender) (faellig entrichtet : Tag) : Nat :=
   ((List.range (entrichtet - faellig)).filter (fun i => !frei k (faellig + 1 + i))).length
 
-/-- 2 Prozent des Betrags in Cent (Abs 2), abgerundet. -/
-def zweiProzent (betragCent : Nat) : Nat := betragCent * 2 / 100
+/-- 2 Prozent des Betrags in Cent (Abs 2), ab einem halben Cent aufgerundet (§ 204 Abs 1). Die Grenzen nach § 217 Abs 10 und § 217a
+    Z 3 prüft das Modell am ungerundeten Zuschlag (`betragCent * 2 < 500000`; Lesart: 49,995 Euro erreichen 50 Euro nicht). -/
+def zweiProzent (betragCent : Nat) : Nat := (betragCent * 2 + 50) / 100
 
 /-- Abs 7: Der Zuschlag entfällt auf Antrag, wenn den Abgabepflichtigen kein grobes Verschulden trifft: Kleene-„und“ aus der
     Tatsache des Antrags und der Wertung. Ohne Antrag ist das `nein`, auch bei offener Wertung (die Tatsache schlägt das
@@ -243,7 +244,8 @@ def festerGrund (k : Kalender) (z : Zahlung) : Option Sz :=
   else if saeumnisTage k z.faellig z.entrichtet ≤ 5 && z.puenktlichSechsMonate then some .keinWegenFuenfTagen
   else none
 
-/-- § 217 Abs 1, 2, 4 lit a, 5, 7 und 10 Satz 1 BAO: der erste Säumniszuschlag. Die Reihenfolge der
+/-- § 217 Abs 1, 2, 4 lit a, 5, 7 und 10 Satz 1 BAO: der erste Säumniszuschlag, ohne die Sperren des § 217 Abs 4 lit b bis d, des
+    § 323c Abs 15 und ohne die Grenze des § 217a Z 3 für Landes- und Gemeindeabgaben (dafür `ersterMitSperren`). Die Reihenfolge der
     Gründe, aus denen kein Zuschlag entsteht, dient nur der Anzeige; jeder Grund für sich schließt den
     Zuschlag aus. Die Gründe ohne Wertung (Fälligkeit, Aussetzung, fünf Tage) gehen vor: Was feststeht, schlägt das Offene. Erst
     danach entscheidet die Herabsetzung nach Abs 7 (`Zahlung.herabsetzungW`): `ja` ergibt `keinAufAntrag`, `offen` ergibt
@@ -258,7 +260,7 @@ def erster (k : Kalender) (z : Zahlung) : Sz :=
     | .ja => .keinAufAntrag
     | .offen => .grobesVerschuldenOffen
     | .nein =>
-      if zweiProzent z.betragCent < 5000 then .keinWegenBagatelle
+      if z.betragCent * 2 < 500000 then .keinWegenBagatelle
       else .festgesetzt (zweiProzent z.betragCent)
 
 /-- Befund: Wer spätestens am Fälligkeitstag zahlt, zahlt nie einen Säumniszuschlag. -/
@@ -281,7 +283,7 @@ theorem festgesetzt_ist_zwei_prozent (k : Kalender) (z : Zahlung) (c : Nat)
       · rename_i hlt
         injection h with h
         subst h
-        exact ⟨rfl, by omega⟩
+        exact ⟨rfl, by unfold zweiProzent; omega⟩
   · rw [hf] at h
     unfold festerGrund at hf
     split at hf <;> (try split at hf) <;> (try split at hf) <;> simp_all
@@ -291,10 +293,19 @@ theorem festgesetzt_ist_zwei_prozent (k : Kalender) (z : Zahlung) (c : Nat)
 theorem unter_2500_euro_nie_sz (k : Kalender) (z : Zahlung) (h : z.betragCent < 250000) (c : Nat) :
     erster k z ≠ .festgesetzt c := by
   intro hc
-  have := (festgesetzt_ist_zwei_prozent k z c hc).2
-  have h2 := (festgesetzt_ist_zwei_prozent k z c hc).1
-  unfold zweiProzent at h2
-  omega
+  unfold erster at hc
+  rcases hf : festerGrund k z with _ | g
+  · rw [hf] at hc
+    simp only at hc
+    split at hc
+    · cases hc
+    · cases hc
+    · split at hc
+      · cases hc
+      · omega
+  · rw [hf] at hc
+    unfold festerGrund at hf
+    split at hf <;> (try split at hf) <;> (try split at hf) <;> simp_all
 
 /-- Beispiele für jeden Ausgang. Fälligkeitstag Montag 4. Jänner 2027, Rückstand 6 000 Euro. Entrichtet am
     4. Jänner: kein Zuschlag. Am 8. Jänner (Werktage 5., 7., 8. Jänner, der 6. Jänner ist ein Feiertag,
@@ -333,7 +344,7 @@ theorem erster_wie_bisher (k : Kalender) (z : Zahlung) (h : z.keinGrobesVerschul
       else if z.ausgesetzt then .keinWegenAussetzung
       else if saeumnisTage k z.faellig z.entrichtet ≤ 5 && z.puenktlichSechsMonate then .keinWegenFuenfTagen
       else if z.antragHerabsetzung && decide (z.keinGrobesVerschulden = .ja) then .keinAufAntrag
-      else if zweiProzent z.betragCent < 5000 then .keinWegenBagatelle
+      else if z.betragCent * 2 < 500000 then .keinWegenBagatelle
       else .festgesetzt (zweiProzent z.betragCent) := by
   unfold erster festerGrund Zahlung.herabsetzungW
   by_cases h1 : z.entrichtet ≤ z.faellig
@@ -383,7 +394,7 @@ private theorem erster_none (k : Kalender) (z : Zahlung) (h : festerGrund k z = 
       | .ja => Sz.keinAufAntrag
       | .offen => Sz.grobesVerschuldenOffen
       | .nein =>
-        if zweiProzent z.betragCent < 5000 then Sz.keinWegenBagatelle
+        if z.betragCent * 2 < 500000 then Sz.keinWegenBagatelle
         else Sz.festgesetzt (zweiProzent z.betragCent) := by
   simp only [erster, h]
 
@@ -448,7 +459,7 @@ theorem erster_exakt (k : Kalender) : Grundlagen.WertungSchnittstelle.Exakt (ers
   have e2 : erster k { z with keinGrobesVerschulden := .nein } = .keinWegenBagatelle ∨
       ∃ c, erster k { z with keinGrobesVerschulden := .nein } = .festgesetzt c := by
     rw [erster_none k _ hf2, herab_mit_antrag { z with keinGrobesVerschulden := .nein } ha]
-    by_cases hb : zweiProzent z.betragCent < 5000
+    by_cases hb : z.betragCent * 2 < 500000
     · left
       simp [hb]
     · right
@@ -530,7 +541,7 @@ theorem erster_offen_beispiele :
 /-- Hilfsdefinition: Kein fester Grund entfällt, und 2 Prozent des Betrags erreichen 50 Euro (Abs 10 Satz 1). Eine Tatsache der
     Zahlung, unabhängig von der Wertung. -/
 def festsetzbar (k : Kalender) (z : Zahlung) : Bool :=
-  (festerGrund k z).isNone && !decide (zweiProzent z.betragCent < 5000)
+  (festerGrund k z).isNone && !decide (z.betragCent * 2 < 500000)
 
 /-- **Sicht `…W` neben `erster` (Paket F2):** Wird der erste Säumniszuschlag festgesetzt (§ 217 Abs 1, 2, 7, 10)? `ja` genau bei
     `Sz.festgesetzt`, `nein` bei jedem anderen Ausgang außer `Sz.grobesVerschuldenOffen` und auch dort, wo kein Zuschlag festgesetzt
@@ -559,7 +570,7 @@ theorem zuschlagFestgesetztW_ja_gdw (k : Kalender) (z : Zahlung) :
   unfold zuschlagFestgesetztW festsetzbar
   rcases hfz : festerGrund k z with _ | g
   · rw [erster_none k z hfz]
-    cases hw : z.herabsetzungW <;> by_cases hb : zweiProzent z.betragCent < 5000 <;>
+    cases hw : z.herabsetzungW <;> by_cases hb : z.betragCent * 2 < 500000 <;>
       simp [hb, Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.nicht]
   · rw [erster_some k z g hfz]
     simp only [Option.isNone_some, Bool.false_and, Grundlagen.Wertung.Wertung.ofBool]
@@ -576,7 +587,7 @@ theorem zuschlagFestgesetztW_offen_dann_grobesVerschuldenOffen (k : Kalender) (z
   unfold zuschlagFestgesetztW festsetzbar
   rcases hfz : festerGrund k z with _ | g
   · rw [erster_none k z hfz]
-    cases hw : z.herabsetzungW <;> by_cases hb : zweiProzent z.betragCent < 5000 <;>
+    cases hw : z.herabsetzungW <;> by_cases hb : z.betragCent * 2 < 500000 <;>
       simp [hb, Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.nicht]
   · simp [Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool]
 
@@ -779,7 +790,7 @@ def ersterMitSperren (k : Kalender) (bundesabgabe : Bool) (z : Zahlung) (h : Spe
   if h.hemmung230 || h.aufschub212 || h.aussetzungEinbringung || ohneZuschlagCovid bundesabgabe z.faellig then none
   else
     let r := erster k { z with ausgesetzt := z.ausgesetzt || h.aussetzungEinhebung }
-    if !bundesabgabe ∧ r = .keinWegenBagatelle ∧ 500 ≤ zweiProzent z.betragCent then some (.festgesetzt (zweiProzent z.betragCent))
+    if !bundesabgabe ∧ r = .keinWegenBagatelle ∧ 50000 ≤ z.betragCent * 2 then some (.festgesetzt (zweiProzent z.betragCent))
     else some r
 
 /-- Liegt ein Umstand des Abs 4 vor, wird nie ein erster Zuschlag festgesetzt. -/
@@ -804,11 +815,15 @@ theorem bao_abs4_nie_zuschlag (k : Kalender) (b : Bool) (z : Zahlung) (h : Sperr
     rcases hr with hr | hr <;> simp [hr]
 
 /-- § 217 Abs 3 Satz 4 und 5: Steht vor Ablauf der Dreimonatsfrist ein Umstand des Abs 4 entgegen, wird sie unterbrochen und läuft mit
-    dessen Ende neu. `hindernis` ist Beginn und Ende des Umstands.
+    dessen Ende neu. `hindernis` ist Beginn und Ende des Umstands. Der Stichtag liegt nie vor dem ohne Hindernis; ein Ende vor dem
+    Beginn ergibt `none`.
     @key 10003940/p217/abs3/satz4, 10003940/p217/abs3/satz5 -/
-def stichtag2MitUnterbrechung (k : Kalender) (vollstreckbar : Datum) : Option (Datum × Datum) → Tag
-  | none => stichtag2 k vollstreckbar
-  | some (beginn, ende) => if beginn.toTag ≤ stichtag2 k vollstreckbar then stichtag2 k ende else stichtag2 k vollstreckbar
+def stichtag2MitUnterbrechung (k : Kalender) (vollstreckbar : Datum) : Option (Datum × Datum) → Option Tag
+  | none => some (stichtag2 k vollstreckbar)
+  | some (beginn, ende) =>
+    if ende.lt beginn then none
+    else if beginn.toTag ≤ stichtag2 k vollstreckbar then some (max (stichtag2 k ende) (stichtag2 k vollstreckbar))
+    else some (stichtag2 k vollstreckbar)
 
 /-- § 217 Abs 6: Ergeht der Vollstreckungsbescheid vor Ende der Zahlungsfrist, entsteht der erste Zuschlag erst mit deren ungenütztem
     Ablauf, spätestens einen Monat nach dem Bescheid. Ergebnis: der letzte Tag, an dem noch ohne Zuschlag entrichtet werden kann.
@@ -817,37 +832,42 @@ def letzterTagAbs6 (k : Kalender) (fristende : Tag) (vollstreckungsbescheid : Da
   if vollstreckungsbescheid.toTag < fristende then min fristende (fristEnde k (.monate 1) vollstreckungsbescheid) else fristende
 
 /-- § 217 Abs 8: Bei nachträglicher Herabsetzung (auch durch Gutschrift aus der Anrechnung von Vorauszahlungen oder Gutschriftszinsen) wird
-    rückwirkend vom herabgesetzten Betrag gerechnet; Abs 10 gilt für das Ergebnis. `none`: nicht festzusetzen.
+    rückwirkend vom herabgesetzten Betrag gerechnet; Abs 10 gilt für das Ergebnis, bei Landes- und Gemeindeabgaben mit 5 Euro
+    (§ 217a Z 3). `none`: nicht festzusetzen.
     @key 10003940/p217/abs8/satz1, 10003940/p217/abs8/lita, 10003940/p217/abs8/litb -/
-def ersterNachHerabsetzung (betragCent herabsetzungCent : Nat) : Option Nat :=
-  let s := zweiProzent (betragCent - herabsetzungCent)
-  if 5000 ≤ s then some s else none
+def ersterNachHerabsetzung (bundesabgabe : Bool) (betragCent herabsetzungCent : Nat) : Option Nat :=
+  let rest := betragCent - herabsetzungCent
+  if (if bundesabgabe then 500000 else 50000) ≤ rest * 2 then some (zweiProzent rest) else none
 
 /-- Die Herabsetzung macht den Zuschlag nie höher. -/
-theorem bao_herabsetzung_nie_hoeher (b h c : Nat) (he : ersterNachHerabsetzung b h = some c) : c ≤ zweiProzent b := by
+theorem bao_herabsetzung_nie_hoeher (bund : Bool) (b h c : Nat) (he : ersterNachHerabsetzung bund b h = some c) :
+    c ≤ zweiProzent b := by
   simp only [ersterNachHerabsetzung] at he
   split at he
-  · cases he
-    unfold zweiProzent
-    omega
-  · cases he
+  all_goals split at he
+  all_goals first
+    | (cases he; unfold zweiProzent; omega)
+    | cases he
 
 /-- § 217 Abs 9: Wird eine Zahlungsfrist rückwirkend zuerkannt oder verlängert, ist auf Antrag von ihr aus zu rechnen.
     @key 10003940/p217/abs9 -/
 def faelligNachAbs9 (antrag : Bool) (faellig neueFrist : Tag) : Tag := if antrag then max faellig neueFrist else faellig
 
-/-- § 217 Abs 10 Satz 2: Bei selbst zu berechnenden Abgaben zählt für die 50-Euro-Grenze die Summe der Zuschläge für die mit einem
-    Bescheid geltend gemachten gleichartigen Nachforderungen.
+/-- § 217 Abs 10 Satz 2: Bei selbst zu berechnenden Abgaben zählt für die Grenze (50 Euro, bei Landes- und Gemeindeabgaben 5 Euro,
+    § 217a Z 3) die Summe der Zuschläge für die mit einem Bescheid geltend gemachten gleichartigen Nachforderungen.
     @key 10003940/p217/abs10/satz2 -/
-def selbstberechnetFestzusetzen (zuschlaegeCent : List Nat) : Bool := decide (5000 ≤ zuschlaegeCent.sum)
+def selbstberechnetFestzusetzen (bundesabgabe : Bool) (zuschlaegeCent : List Nat) : Bool :=
+  decide ((if bundesabgabe then 5000 else 500) ≤ zuschlaegeCent.sum)
 
 /-- Sperren, Herabsetzung (2 500 Euro ergeben genau 50 Euro, darunter nichts), rückwirkende Frist und Summe. -/
 example : sperreAbs4 ⟨false, false, false, false⟩ = false ∧ sperreAbs4 ⟨true, false, false, false⟩ = true ∧
     sperreAbs4 ⟨false, true, false, false⟩ = true ∧ sperreAbs4 ⟨false, false, true, false⟩ = true ∧
-    sperreAbs4 ⟨false, false, false, true⟩ = true ∧ ersterNachHerabsetzung 600000 350000 = some 5000 ∧
-    ersterNachHerabsetzung 600000 350100 = none ∧ faelligNachAbs9 true 10 20 = 20 ∧ faelligNachAbs9 false 10 20 = 10 ∧
-    faelligNachAbs9 true 20 10 = 20 ∧ selbstberechnetFestzusetzen [2500, 2500] = true ∧
-    selbstberechnetFestzusetzen [2500, 2499] = false := by
+    sperreAbs4 ⟨false, false, false, true⟩ = true ∧ ersterNachHerabsetzung true 600000 350000 = some 5000 ∧
+    ersterNachHerabsetzung true 600000 350001 = none ∧ ersterNachHerabsetzung false 600000 575000 = some 500 ∧
+    ersterNachHerabsetzung false 600000 575001 = none ∧ faelligNachAbs9 true 10 20 = 20 ∧ faelligNachAbs9 false 10 20 = 10 ∧
+    faelligNachAbs9 true 20 10 = 20 ∧ selbstberechnetFestzusetzen true [2500, 2500] = true ∧
+    selbstberechnetFestzusetzen true [2500, 2499] = false ∧ selbstberechnetFestzusetzen false [250, 250] = true ∧
+    selbstberechnetFestzusetzen false [250, 249] = false := by
   decide
 
 /-- § 323c Abs 15: beidseitig an den Randtagen; Landes- und Gemeindeabgaben nicht. -/
@@ -869,9 +889,12 @@ example :
 
 /-- Vollstreckbar am 1. Februar 2026: Stichtag 4. Mai (der 1. Mai ist ein Feiertag). Ein Hindernis von 1. März bis 1. Juni schiebt ihn auf
     den 1. September; eines erst nach dem Stichtag nicht. Abs 6: Frist bis 30. Juni, Vollstreckungsbescheid 10. März: 10. April. -/
-example : stichtag2MitUnterbrechung kalender2026 ⟨2026, 2, 1⟩ none = tagNr 2026 5 4 ∧
-    stichtag2MitUnterbrechung kalender2026 ⟨2026, 2, 1⟩ (some (⟨2026, 3, 1⟩, ⟨2026, 6, 1⟩)) = tagNr 2026 9 1 ∧
-    stichtag2MitUnterbrechung kalender2026 ⟨2026, 2, 1⟩ (some (⟨2026, 6, 1⟩, ⟨2026, 7, 1⟩)) = tagNr 2026 5 4 ∧
+example : stichtag2MitUnterbrechung kalender2026 ⟨2026, 2, 1⟩ none = some (tagNr 2026 5 4) ∧
+    stichtag2MitUnterbrechung kalender2026 ⟨2026, 2, 1⟩ (some (⟨2026, 3, 1⟩, ⟨2026, 6, 1⟩)) = some (tagNr 2026 9 1) ∧
+    stichtag2MitUnterbrechung kalender2026 ⟨2026, 2, 1⟩ (some (⟨2026, 6, 1⟩, ⟨2026, 7, 1⟩)) = some (tagNr 2026 5 4) ∧
+    stichtag2MitUnterbrechung kalender2026 ⟨2026, 2, 1⟩ (some (⟨2026, 1, 1⟩, ⟨2026, 1, 15⟩)) = some (tagNr 2026 5 4) ∧
+    stichtag2MitUnterbrechung kalender2026 ⟨2026, 2, 1⟩ (some (⟨2026, 3, 1⟩, ⟨2026, 3, 1⟩)) = some (tagNr 2026 6 1) ∧
+    stichtag2MitUnterbrechung kalender2026 ⟨2026, 2, 1⟩ (some (⟨2026, 3, 2⟩, ⟨2026, 3, 1⟩)) = none ∧
     letzterTagAbs6 kalender2026 (tagNr 2026 6 30) ⟨2026, 3, 10⟩ = tagNr 2026 4 10 ∧
     letzterTagAbs6 kalender2026 (tagNr 2026 3 20) ⟨2026, 3, 10⟩ = tagNr 2026 3 20 ∧
     letzterTagAbs6 kalender2026 (tagNr 2026 3 1) ⟨2026, 3, 10⟩ = tagNr 2026 3 1 := by
@@ -883,8 +906,9 @@ example :
     let z : Zahlung := { betragCent := 1000000, faellig := tagNr 2020 6 1, entrichtet := tagNr 2020 7 1 }
     ersterMitSperren kalender2026 true z ⟨false, false, false, false⟩ = none ∧
     ersterMitSperren kalender2026 false z ⟨false, false, false, false⟩ ≠ none ∧
-    stichtag2MitUnterbrechung kalender2026 ⟨2026, 2, 1⟩ (some (⟨2026, 5, 4⟩, ⟨2026, 6, 1⟩)) = tagNr 2026 9 1 ∧
-    ersterNachHerabsetzung 249950 0 = none := by
+    stichtag2MitUnterbrechung kalender2026 ⟨2026, 2, 1⟩ (some (⟨2026, 5, 4⟩, ⟨2026, 6, 1⟩)) = some (tagNr 2026 9 1) ∧
+    ersterNachHerabsetzung true 249999 0 = none ∧ ersterNachHerabsetzung true 250025 0 = some 5001 ∧
+    zweiProzent 24 = 0 ∧ zweiProzent 25 = 1 := by
   decide +kernel
 
 end AustrianLawLean.BAO.Saeumnis
