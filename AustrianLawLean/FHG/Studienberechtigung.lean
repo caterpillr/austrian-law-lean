@@ -61,6 +61,7 @@ Familienbeihilfe und dem Zugang (§ 4 früherer Gliederung), keiner zur Studienb
 * @nicht-modelliert p5/abs6: Anforderung an die schriftliche Arbeit, Beurteilungsmaßstab.
 * @nicht-modelliert p5/abs7: Lehrstoff, Katalog.
 * @nicht-modelliert p5/abs8: Anforderungen des Wahlfachs durch das Kollegium.
+* @nicht-modelliert p5/abs9/satz3: Zusammenwirken mit der Befreiung nach Abs 10 offen.
 * @nicht-modelliert p5/abs11: Bestellung mindestens eines Prüfers, Organisation.
 * @nicht-modelliert p5/abs14: Zeugnisse und deren Geltung, Formvorschrift.
 * @nicht-modelliert p5/abs15: Folge des Abschlusses ohne weitere Voraussetzung.
@@ -82,7 +83,7 @@ def abOktober2017 : Datum := ⟨2017, 10, 1⟩
 /-- § 5 Abs 2, 3 und 12 FHG: Ist die Person am Tag `stichtag` zur Studienberechtigungsprüfung zuzulassen? Voraussetzungen: das Studium
     der Gruppe ist eingerichtet, die Zulassung wird angestrebt, das 20. Lebensjahr ist vollendet (§ 903 ABGB: mit Beginn des Geburtstags,
     **Lesart**), die Vorbildung ist nachgewiesen (Wertung), und die Zulassung für diese Gruppe ist an dieser Einrichtung nicht schon
-    erloschen (`gesperrt`, Abs 12). Ob der Nachweis nach Abs 4 Z 2 (EU, EWR oder Personengruppe) eine weitere Voraussetzung ist, sagt Abs 3
+    erloschen (`gesperrt`, Abs 12). Angenommen ist, dass die Einrichtung die Prüfung anbietet (Abs 2: ‚kann‘). Ob der Nachweis nach Abs 4 Z 2 (EU, EWR oder Personengruppe) eine weitere Voraussetzung ist, sagt Abs 3
     nicht: Ohne ihn ist das Ergebnis höchstens `offen` (**Lesart**). Ein feststehender Mangel schlägt die offene Wertung.
 
     @key p5/abs3 -/
@@ -121,7 +122,9 @@ example : zusammensetzung 3 2 = false ∧ zusammensetzung 2 1 = false ∧ zusamm
 /-- § 5 Abs 9 FHG: Darf das Kollegium eine weitere Prüfung anerkennen, wenn schon `bisher` anerkannt sind? Voraussetzungen: auf Antrag,
     an einer anerkannten Bildungseinrichtung positiv abgelegt, inhaltlich und umfangmäßig gleichwertig (Wertung), höchstens vier insgesamt.
 
-    @key p5/abs9 -/
+    Satz 3 (mindestens eine Prüfung an der Einrichtung) rechnet die Funktion nicht.
+
+    @key p5/abs9/satz1-2 -/
 def anerkennung (antrag anerkannteEinrichtung positiv : Bool) (gleichwertig : Wertung) (bisher : Nat) : Wertung :=
   if !antrag || !anerkannteEinrichtung || !positiv || 4 ≤ bisher then .nein else gleichwertig
 

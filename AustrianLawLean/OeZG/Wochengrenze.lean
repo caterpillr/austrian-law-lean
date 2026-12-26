@@ -50,6 +50,8 @@ Minuten überschreiten sie. Sonst `offen`.
 ## Rechtsprechung
 
 Abfrage im RIS (Vwgh und Justiz, Rechtssätze) zu ‚Gesamtoffenhaltezeit‘ am 26. Dezember 2026: 0 Treffer.
+Abfragen nach der Norm (ÖffnungszeitenG 2003; VwGH, VfGH, Justiz) finden Entscheidungen zu §§ 1 bis 5 (etwa VfGH G66/11 und
+G107/2013, VwGH 2006/11/0153 und Ra 2024/11/0033); in den gesichteten Treffern steht nichts zur Wochengrenze.
 
 ## Nicht modelliert
 
@@ -173,6 +175,9 @@ theorem wochenUrteil_cons_nie_ja (giltAb : Datum → Bool) (sicher : Oeffnung �
 example : gesetzlich .allgemein ⟨⟨2026, 12, 21⟩, 6 * 60, 21 * 60⟩ = 900
     ∧ gesetzlich .allgemein ⟨⟨2026, 12, 21⟩, 5 * 60, 21 * 60⟩ = 900
     ∧ gesetzlich .baeckerei ⟨⟨2026, 12, 21⟩, 5 * 60, 21 * 60⟩ = 930 := by decide +kernel
+
+/-- Am 24. Dezember zählt nach Lesart 3 die Zeit von 6 bis 14 Uhr; nach der Gegenlesart wäre die untere Summe 0. -/
+example : gesetzlich .allgemein ⟨⟨2026, 12, 24⟩, 6 * 60, 14 * 60⟩ = 480 := by decide +kernel
 
 /-- Beispiel: Überschneidung, Ende vor Beginn und zwei Wochen sind keine mögliche Woche. -/
 example : gueltig [⟨⟨2026, 12, 21⟩, 360, 720⟩, ⟨⟨2026, 12, 21⟩, 700, 800⟩] = false

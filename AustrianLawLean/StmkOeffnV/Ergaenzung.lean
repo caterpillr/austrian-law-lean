@@ -42,6 +42,8 @@ Die Verordnung gilt seit 1. Jänner 2008 (§ 11); für frühere Tage gibt das Mo
    und gibt `offen`, wo sie verschieden ausgehen.
 2. **Was sicher zählt:** nur die Zeiten „gemäß Abs. 1 und 2“ des ÖZG (`OeZG.Wochengrenze`); die Samstagsstunden nach
    18 Uhr (§ 1 Abs 3) gehen nur in die obere Summe ein.
+   Für Süßwaren und am Krankenhaus gibt das Modell nie `nein`, weil die sicher zählenden Stunden unter 87,5 bleiben
+   (Zeiten, die nur die Verordnung eröffnet, führen höchstens zu `offen`).
 3. **§ 10:** ‚während der Wochenend- und Feiertagsruhe‘ und ‚bis zum jeweils festgesetzten Ladenschluss‘ sind Eingaben
    (`inRuhe`, `ladenschluss` in Minuten ab 0 Uhr). Abs 2 nennt keine Uhrzeit. Die Zahlengrenze des Abs 3 bezieht sich
    nur auf die Tätigkeiten nach Abs 1.
@@ -50,12 +52,14 @@ Die Verordnung gilt seit 1. Jänner 2008 (§ 11); für frühere Tage gibt das Mo
 ## Rechtsprechung
 
 Abfrage im RIS (Vwgh und Justiz, Rechtssätze) zu ‚Gesamtoffenhaltezeit‘ am 26. Dezember 2026: 0 Treffer.
+Abfragen nach der Norm (ÖffnungszeitenG 2003; VwGH, VfGH, Justiz) finden Entscheidungen zu §§ 1 bis 5 (etwa VfGH G66/11 und
+G107/2013, VwGH 2006/11/0153 und Ra 2024/11/0033); in den gesichteten Treffern steht nichts zur Wochengrenze.
 
 ## Befunde
 
-* Für Süßwaren liegt der volle Rahmen der Werktagszeiten des ÖZG (87 Stunden) noch unter der Grenze von 87,5 Stunden
-  (`stmk_suesswaren_voller_rahmen_ja`), ebenso für Bäckereien und am Krankenhaus; für sonstige Waren überschreitet er die
-  72 Stunden.
+* Für Süßwaren liegt eine Woche mit Montag bis Freitag 6 bis 21 Uhr und Samstag 6 bis 18 Uhr (87 Stunden) noch unter der
+  Grenze von 87,5 Stunden (`stmk_suesswaren_voller_rahmen_ja`); für sonstige Waren überschreitet sie die 72 Stunden. Der
+  volle Rahmen ist größer: 90 Stunden für Bäckereien (ab 5.30 Uhr), 88,5 Stunden am Krankenhaus (Samstag bis 19.30 Uhr).
 * Die Bäckerei kann den vollen Rahmen ab 5.30 Uhr (90 Stunden) nicht ausnützen (`stmk_baeckerei_90_stunden_nein`).
 
 ## Nicht modelliert
@@ -140,10 +144,10 @@ structure Einsatz where
 def tat (b : Bool) : Wertung := if b then .ja else .nein
 
 /-- § 10: Deckt die Verordnung den Einsatz am Tag `d`? `nein` heißt: § 10 lässt ihn nicht zu (andere Ausnahmen nach
-    dem Arbeitsruhegesetz bleiben ungeprüft). -/
+    dem Arbeitsruhegesetz bleiben ungeprüft). Außerhalb der Wochenend- und Feiertagsruhe sagt § 10 nichts (`offen`). -/
 def nachPara10Gedeckt (d : Datum) (e : Einsatz) : Wertung :=
   if !(giltAb d) then .offen
-  else if !e.inRuhe then .nein
+  else if !e.inRuhe then .offen
   else match e.arbeit with
     | .verkauf =>
         if e.jugendlich then .nein
@@ -190,7 +194,7 @@ example : nachPara10Gedeckt ⟨2026, 12, 20⟩ beispielEinsatz = .ja
 
 /-- **Jugendliche, Ruhezeit, Zahl:** Jugendliche sind von Abs 1 ausgenommen; außerhalb der Ruhe gilt § 10 nicht. -/
 example : nachPara10Gedeckt ⟨2026, 12, 20⟩ { beispielEinsatz with jugendlich := true } = .nein
-    ∧ nachPara10Gedeckt ⟨2026, 12, 20⟩ { beispielEinsatz with inRuhe := false } = .nein
+    ∧ nachPara10Gedeckt ⟨2026, 12, 20⟩ { beispielEinsatz with inRuhe := false } = .offen
     ∧ nachPara10Gedeckt ⟨2026, 12, 20⟩ { beispielEinsatz with anzahlNotwendig := .offen } = .offen
     ∧ nachPara10Gedeckt ⟨2007, 12, 30⟩ beispielEinsatz = .offen := by decide +kernel
 

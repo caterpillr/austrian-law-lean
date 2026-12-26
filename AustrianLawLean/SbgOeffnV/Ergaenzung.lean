@@ -58,6 +58,8 @@ das Modell `offen` bzw. `none`.
 
 Abfragen im RIS (Vwgh und Justiz, Rechtssätze) zu ‚Gesamtoffenhaltezeit‘ und ‚Publikumsmesse Öffnungszeiten‘ am
 26. Dezember 2026: jeweils 0 Treffer.
+Abfragen nach der Norm (ÖffnungszeitenG 2003; VwGH, VfGH, Justiz) finden Entscheidungen zu §§ 1 bis 5 (etwa VfGH G66/11 und
+G107/2013, VwGH 2006/11/0153 und Ra 2024/11/0033); in den gesichteten Treffern steht nichts zur Wochengrenze.
 
 ## Befunde
 
@@ -145,10 +147,11 @@ def messeImSinnDesAbs1 (v : Veranstaltung) : Wertung :=
 
 /-- § 4 Abs 1 Z 4 mit Abs 2 bis 4: Erlaubt die Z 4 bei dieser Veranstaltung das Offenhalten am Samstag während der
     Sommerzeit bis 19.00 Uhr? `nein` heißt nur: nicht nach Z 4 (§ 2 kann die Zeit trotzdem erlauben). `offen` vor dem
-    1. Juni 2012 und an einem Samstag, der Feiertag ist. -/
+    1. Juni 2012, vor 6.00 Uhr (Z 4 nennt nur das Ende ‚bis 19:00 Uhr‘) und an einem Samstag, der Feiertag ist. -/
 def messeAusnahme (v : Veranstaltung) (sommerzeit : Bool) (stichtag : Datum) (t : Uhrzeit) : Wertung :=
   if !(Datum.le ⟨2012, 6, 1⟩ stichtag) then .offen
   else if !(stichtag.wochentag == 5 && sommerzeit && Uhrzeit.zwischen (Uhrzeit.um 0 0) (Uhrzeit.um 19 0) t) then .nein
+  else if !(Uhrzeit.zwischen (Uhrzeit.um 6 0) (Uhrzeit.um 19 0) t) then .offen
   else if ARG.Feiertage.istFeiertag stichtag then .offen
   else messeImSinnDesAbs1 v
 
@@ -161,10 +164,12 @@ def ortDerParagraphen7bis9 : SbgOeffnV.Ort → Bool
   | _ => false
 
 /-- § 10: Dürfen Arbeitnehmer an diesem Sonn- oder Feiertag herangezogen werden? `argErfuellt` ist die Maßgabe des
-    Arbeitsruhegesetzes. `nein` heißt: § 10 lässt es nicht zu (andere Ausnahmen bleiben ungeprüft). -/
+    Arbeitsruhegesetzes. `nein` heißt: § 10 lässt es nicht zu (andere Ausnahmen bleiben ungeprüft);
+    für Werktage sagt § 10 nichts (`offen`). -/
 def beschaeftigungSonntag (l : SbgOeffnV.Lage) (stichtag : Datum) (t : Uhrzeit) (argErfuellt : Wertung) : Wertung :=
   if !(giltAb stichtag) then .offen
-  else if !(stichtag.wochentag == 6 || ARG.Feiertage.istFeiertag stichtag) || !(ortDerParagraphen7bis9 l.ort) then .nein
+  else if !(stichtag.wochentag == 6 || ARG.Feiertage.istFeiertag stichtag) then .offen
+  else if !(ortDerParagraphen7bis9 l.ort) then .nein
   else Wertung.und (SbgOeffnV.offenhalten l stichtag t) argErfuellt
 
 /-- § 12 Abs 1 und 2. -/
@@ -228,18 +233,19 @@ example : messeAusnahme beispielMesse true ⟨2026, 6, 20⟩ (Uhrzeit.um 19 0) =
     ∧ messeAusnahme beispielMesse true ⟨2026, 6, 20⟩ (Uhrzeit.um 19 1) = .nein
     ∧ messeAusnahme beispielMesse true ⟨2026, 6, 22⟩ (Uhrzeit.um 12 0) = .nein
     ∧ messeAusnahme { beispielMesse with ausserhalbBetrieb := false } true ⟨2026, 6, 20⟩ (Uhrzeit.um 19 0) = .nein
+    ∧ messeAusnahme beispielMesse true ⟨2026, 6, 20⟩ (Uhrzeit.um 3 0) = .offen
     ∧ messeAusnahme beispielMesse true ⟨2011, 6, 18⟩ (Uhrzeit.um 19 0) = .offen := by
   decide +kernel
 
 /-- **§ 10:** Am Sonntag, 20. Dezember 2026, darf im Sportgeschäft eines Wintersportorts um 12 Uhr beschäftigt werden,
-    soweit das Arbeitsruhegesetz eingehalten ist; in einem sonstigen Geschäft und am Montag nicht. -/
+    soweit das Arbeitsruhegesetz eingehalten ist; in einem sonstigen Geschäft nicht; für den Montag sagt § 10 nichts. -/
 example : beschaeftigungSonntag { SbgOeffnV.beispielLaden with ort := .wintersportSport, winterListe := true }
       ⟨2026, 12, 20⟩ (Uhrzeit.um 12 0) .ja = .ja
     ∧ beschaeftigungSonntag { SbgOeffnV.beispielLaden with ort := .wintersportSport, winterListe := true }
       ⟨2026, 12, 20⟩ (Uhrzeit.um 12 0) .nein = .nein
     ∧ beschaeftigungSonntag SbgOeffnV.beispielLaden ⟨2026, 12, 20⟩ (Uhrzeit.um 12 0) .ja = .nein
     ∧ beschaeftigungSonntag { SbgOeffnV.beispielLaden with ort := .wintersportSport, winterListe := true }
-      ⟨2026, 12, 21⟩ (Uhrzeit.um 12 0) .ja = .nein := by decide +kernel
+      ⟨2026, 12, 21⟩ (Uhrzeit.um 12 0) .ja = .offen := by decide +kernel
 
 /-- § 12: Offenhalten nach der GewO, § 10 nach § 27 ARG; vor 2008 `none`. -/
 example : strafnorm ⟨2026, 12, 20⟩ .offenhalten = some .gewO

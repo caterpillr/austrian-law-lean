@@ -43,13 +43,12 @@ Zusammensetzung, Sitzungen, Wahlvorschlag und Beschwerdewege lauteten schon am 1
 Abgefragt am 26. 12. 2026: `ris.py judikatur "FHG §10"` bei VwGH und VfGH (0), `"FHStG §10"` bei VwGH (2, **VwGH Ro 2014/10/0034**
 vom 27. 3. 2014, ECLI:AT:VWGH:2014:RO2014100034.J01, zur Parteistellung nach § 10 Abs 3 Z 9 und dem UG in früherer Fassung; nicht
 verwertet) und VfGH (0).
+Bei Bvwg 3 Treffer unter `"FHG §10"`, zu Nostrifizierung und § 10 Abs 4 Z 4 (W128 2318001-2, W227 2291800-2, W129 2312499-1; nicht verwertet).
 
 ## Befunde
 
-* **Das Kollegium hat stets 18 Mitglieder (`kollegium_18`),** auch wenn weniger als sechs Studiengangsleitungen verfügbar sind.
-* **Fünf Aufgaben nur im Einvernehmen mit dem Erhalter (`einvernehmen_gdw`):** Z 3, 4, 6, 9 und 10.
 * **Studierende und Aufnahmewerbende gehen zum Kollegium (`studiengangsleitung_zum_kollegium`),** außer bei gemeinsam eingerichteten Studien
-  mit Universität oder Pädagogischer Hochschule (§ 3b Abs 6: Bundesverwaltungsgericht).
+  mit Universität oder Pädagogischer Hochschule (§ 3b Abs 6: in studienrechtlichen Angelegenheiten Bundesverwaltungsgericht).
 
 ## Nicht modelliert
 
@@ -85,7 +84,7 @@ verwertet) und VfGH (0).
 * @nicht-modelliert p27/abs15: Übergangsrecht zu früheren Fassungen (Diplomstudien, Fachhochschulrat, Lehrgänge), ohne Wirkung auf die modellierten Fassungen.
 * @nicht-modelliert p27/abs17: Übergangsrecht zu früheren Fassungen (Diplomstudien, Fachhochschulrat, Lehrgänge), ohne Wirkung auf die modellierten Fassungen.
 * @nicht-modelliert p27/abs18: Übergangsrecht zu früheren Fassungen (Diplomstudien, Fachhochschulrat, Lehrgänge), ohne Wirkung auf die modellierten Fassungen.
-* @nicht-modelliert p27/abs19: Übergangsrecht zu früheren Fassungen (Diplomstudien, Fachhochschulrat, Lehrgänge), ohne Wirkung auf die modellierten Fassungen.
+* @nicht-modelliert p27/abs19: Für früher Aufgenommene gilt die Vorfassung des § 9 weiter (siehe `FHG.Hochschullehrgang`); diese ist nicht modelliert.
 * @nicht-modelliert p27/abs21: Satzungsfrist bis 30. August 2025 zur Novelle 2024, abgelaufen.
 * @nicht-modelliert p27/abs22: Übergang der Anerkennung (§ 12), siehe `FHG.Anerkennung`.
 * @nicht-modelliert p27/abs23: Übergang der Anerkennung (§ 12), siehe `FHG.Anerkennung`.
@@ -93,7 +92,7 @@ verwertet) und VfGH (0).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 10, 27 Abs 24 FHG: Kollegium (18 Mitglieder), Wahl der Leitung, Wiederbestellung, Beschwerdewege, Titel nur mit FH | `kollegium_18`, `einvernehmen_gdw`, `vorschlag_beispiele`, `studiengangsleitung_zum_kollegium`
+-- Modultabelle: §§ 10, 27 Abs 24 FHG: Kollegium (18 Mitglieder), Wahl der Leitung, Wiederbestellung, Beschwerdewege, Titel nur mit FH | `vorschlag_beispiele`, `studiengangsleitung_zum_kollegium`
 
 namespace AustrianLawLean.FHG.Kollegium
 
@@ -120,7 +119,7 @@ def Sitze.summe (s : Sitze) : Nat := s.leitung + s.studiengangsleitungen + s.leh
 def sitze (verfuegbar : Nat) : Sitze :=
   { leitung := 2, studiengangsleitungen := min verfuegbar 6, lehrpersonal := 6 + (6 - min verfuegbar 6), studierende := 4 }
 
-/-- Immer 18 Mitglieder. -/
+/-- Immer 18 Mitglieder (folgt unmittelbar aus `sitze`). -/
 theorem kollegium_18 (n : Nat) : (sitze n).summe = 18 := by
   simp only [sitze, Sitze.summe]
   omega
@@ -176,7 +175,7 @@ theorem wiederbestellung_beispiele :
 /-- § 10 Abs 3 FHG: Braucht die Aufgabe mit Ziffer `z` das Einvernehmen mit dem Erhalter? -/
 def einvernehmen (z : Nat) : Bool := z == 3 || z == 4 || z == 6 || z == 9 || z == 10
 
-/-- Genau die fünf Ziffern.
+/-- Genau die fünf Ziffern (entfaltet die Definition).
 
     @key p10/abs3/z3 @key p10/abs3/z4 @key p10/abs3/z6 @key p10/abs3/z9 @key p10/abs3/z10 -/
 theorem einvernehmen_gdw (z : Nat) : einvernehmen z = true ↔ z = 3 ∨ z = 4 ∨ z = 6 ∨ z = 9 ∨ z = 10 := by
@@ -206,25 +205,26 @@ inductive Instanz where
   deriving DecidableEq, Repr
 
 /-- § 10 Abs 6 und § 3b Abs 6 FHG: Wohin geht die Beschwerde? Bei einem gemeinsam eingerichteten Studium mit einer Universität oder
-    Pädagogischen Hochschule (`gemeinsamMitUniOderPh`) gilt deren Studienrecht, und in studienrechtlichen Angelegenheiten ist die Beschwerde an
-    das Bundesverwaltungsgericht zulässig. Sonst: andere Personen gegen die Studiengangsleitung nennt der Text nicht (`none`).
+    Pädagogischen Hochschule (`gemeinsamMitUniOderPh`) ist in studienrechtlichen Angelegenheiten (`studienrechtlich`) die Beschwerde an
+    das Bundesverwaltungsgericht zulässig; über andere Entscheidungen dort sagt § 3b Abs 6 nichts (`none`). Sonst: andere Personen gegen die Studiengangsleitung nennt der Text nicht (`none`).
 
     @key p10/abs6 @key p3b/abs6 -/
-def beschwerde (gemeinsamMitUniOderPh : Bool) : Organ → Person → Option Instanz
+def beschwerde (gemeinsamMitUniOderPh studienrechtlich : Bool) : Organ → Person → Option Instanz
   | .kollegiumsleitungGrade, _ => some .bundesverwaltungsgericht
   | .studiengangsleitung, p =>
-    if gemeinsamMitUniOderPh then some .bundesverwaltungsgericht
+    if gemeinsamMitUniOderPh then (if studienrechtlich then some .bundesverwaltungsgericht else none)
     else match p with
       | .studierende => some .kollegium
       | .aufnahmewerber => some .kollegium
       | .sonstige => none
 
 theorem studiengangsleitung_zum_kollegium :
-    beschwerde false .studiengangsleitung .studierende = some .kollegium ∧
-    beschwerde false .studiengangsleitung .aufnahmewerber = some .kollegium ∧
-    beschwerde false .studiengangsleitung .sonstige = none ∧
-    beschwerde true .studiengangsleitung .studierende = some .bundesverwaltungsgericht ∧
-    beschwerde false .kollegiumsleitungGrade .studierende = some .bundesverwaltungsgericht := by
+    beschwerde false true .studiengangsleitung .studierende = some .kollegium ∧
+    beschwerde false true .studiengangsleitung .aufnahmewerber = some .kollegium ∧
+    beschwerde false true .studiengangsleitung .sonstige = none ∧
+    beschwerde true true .studiengangsleitung .studierende = some .bundesverwaltungsgericht ∧
+    beschwerde true false .studiengangsleitung .studierende = none ∧
+    beschwerde false true .kollegiumsleitungGrade .studierende = some .bundesverwaltungsgericht := by
   decide
 
 /-- § 10 Abs 8 Satz 2 FHG: Die gestattete Bezeichnung des Universitätswesens nur mit „FH“, „(FH)“ oder „Fachhochschul-“.

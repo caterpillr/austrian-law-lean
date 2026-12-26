@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, Fachhochschulgesetz (Gesetzesnummer `10009895`), gelesen am 26. Dezember 2026: § 7 (`NOR40225384`, gilt seit 1. Jänner 2021),
 § 8 (`NOR40278444`, gilt seit 2. Juli 2026), § 27 (`NOR40278449`). Frühere Fassungen: § 7 am 31. Dezember 2020 (`NOR40129968`) kannte den Ruhestand nicht;
-§ 8 am 1. Juli 2026 (`NOR40261605`) verlangte andere Nachweise (Abs 3, 6 und 7).
+§ 8 am 1. Juli 2026 (`NOR40261605`) verlangte andere Nachweise (Abs 3, 6 und 7) und lautete in Abs 4 anders (‚facheinschlägig‘).
 
 * **§ 7 Abs 2 FHG:** „Nebenberuflich tätige Personen sind Personen, die 1. ausschließlich in der Lehre tätig sind und 2. nicht mehr als sechs
   Semesterwochenstunden lehren und 3. bei Erteilung des Lehrauftrages für das Semester nachweislich einer anderen voll
@@ -161,6 +161,17 @@ theorem team_doppelt_offen :
     entwicklungsteam [⟨true, false⟩, ⟨false, true⟩, ⟨false, true⟩, ⟨false, false⟩] ⟨2026, 8, 1⟩ = some .nein ∧
     entwicklungsteam (List.replicate 4 ⟨true, true⟩) ⟨2026, 8, 1⟩ = some .ja ∧
     entwicklungsteam beispielTeam ⟨2026, 7, 1⟩ = none := by decide
+
+/-- § 8 Abs 4 Sätze 4 und 5 FHG: Nach der Akkreditierung müssen mindestens vier Personen des Entwicklungsteams im Studiengang lehren, davon
+    zwei wissenschaftlich und zwei berufspraktisch ausgewiesen. Gezählt wird wie bei `entwicklungsteam` unter den Lehrenden (`true`).
+
+    @key p8/abs4/satz4-5 -/
+def lehrendeGenug (team : List (Person × Bool)) (stichtag : Datum) : Option Wertung :=
+  entwicklungsteam ((team.filter (·.2)).map (·.1)) stichtag
+
+/-- Lehrt eine Person des sonst genügenden Teams nicht, fehlt die vierte Lehrperson. -/
+example : lehrendeGenug (beispielTeam.map (·, true)) ⟨2026, 8, 1⟩ = some .ja ∧
+    lehrendeGenug ((⟨true, false⟩, false) :: (beispielTeam.drop 1).map (·, true)) ⟨2026, 8, 1⟩ = some .nein := by decide
 
 /-- § 8 Abs 7 FHG: Darf die Fachhochschule den vereinfachten Weg nehmen? Alle vier Voraussetzungen. -/
 def vereinfacht (unbefristetAkkreditiert qmsZertifiziert kernbereicheAbgedeckt einbettung : Bool) : Bool :=

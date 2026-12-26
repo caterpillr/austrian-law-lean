@@ -46,6 +46,8 @@ Die Funktionen rechnen ab dem 1. Jänner 2015 (ältester im RIS erfasster Stand 
 ## Rechtsprechung
 
 Abfrage im RIS (Vwgh und Justiz, Rechtssätze) zu ‚Gesamtoffenhaltezeit‘ am 26. Dezember 2026: 0 Treffer.
+Abfragen nach der Norm (ÖffnungszeitenG 2003; VwGH, VfGH, Justiz) finden Entscheidungen zu §§ 1 bis 5 (etwa VfGH G66/11 und
+G107/2013, VwGH 2006/11/0153 und Ra 2024/11/0033); in den gesichteten Treffern steht nichts zur Wochengrenze.
 
 ## Spannungen
 
@@ -146,7 +148,7 @@ def sonnOderFeiertag (d : Datum) : Bool := d.wochentag == 6 || ARG.Feiertage.ist
 def fallErfuellt (d : Datum) (t : Uhrzeit) : Fall → Bool
   | .ortParagraph3 l => d.wochentag == 5 && NOeOeffnV.samstagP3Erlaubt l d t
   | .markt inListe orts waren laeuft => sonnOderFeiertag d && inListe && orts && waren && laeuft
-  | .gloggnitz orts waren laeuft christkoenig => sonnOderFeiertag d && orts && waren && laeuft && christkoenig
+  | .gloggnitz orts waren laeuft christkoenig => d.wochentag == 6 && orts && waren && laeuft && christkoenig
   | .melk orts waren laeuft => sonnOderFeiertag d && d.monat == 10 && d.tag == 13 && orts && waren && laeuft
   | .anlass lm laeuft => sonnOderFeiertag d && lm && laeuft && Uhrzeit.zwischen (Uhrzeit.um 9 0) (Uhrzeit.um 17 0) t
   | .kirchschlag lm spiele =>

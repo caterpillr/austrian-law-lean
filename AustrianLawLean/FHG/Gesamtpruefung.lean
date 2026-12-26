@@ -26,7 +26,7 @@ Abgefragt am 26. 12. 2026: `ris.py judikatur "FHG §16"` und `"FHStG §16"` bei 
 
 ## Befunde
 
-* **Zwei Teile beim Bachelor, drei beim Master (`teile_zahl`).**
+* **Ohne alle Teile ist die Gesamtprüfung nicht vollständig (`vollstaendig_beispiele`).**
 
 ## Nicht modelliert
 
@@ -40,7 +40,7 @@ Abgefragt am 26. 12. 2026: `ris.py judikatur "FHG §16"` und `"FHStG §16"` bei 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 16 FHG: Prüfungsteile der Bachelor- und Master-Gesamtprüfung | `teile_zahl`, `vollstaendig_beispiele`
+-- Modultabelle: § 16 FHG: Prüfungsteile der Bachelor- und Master-Gesamtprüfung | `vollstaendig_beispiele`
 
 namespace AustrianLawLean.FHG.Gesamtpruefung
 
@@ -73,7 +73,7 @@ def teile (s : Studium) (stichtag : Datum) : Option (List Teil) :=
     | .bachelor => [.gespraechBachelorarbeiten, .querverbindungen]
     | .master => [.praesentationMasterarbeit, .gespraechThema, .gespraechSonstiges]
 
-/-- Zwei Teile beim Bachelor, drei beim Master. -/
+/-- Zwei Teile beim Bachelor, drei beim Master (entfaltet die Definition). -/
 theorem teile_zahl :
     (teile .bachelor ⟨2026, 1, 1⟩).map List.length = some 2 ∧ (teile .master ⟨2026, 1, 1⟩).map List.length = some 3 ∧
     teile .master ⟨2020, 12, 31⟩ = none := by decide

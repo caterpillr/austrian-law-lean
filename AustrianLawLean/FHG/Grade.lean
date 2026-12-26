@@ -37,6 +37,8 @@ andere Organe, kannte keine Taxe und andere Grade der Diplomstudiengänge. Die F
 
 Abgefragt am 26. 12. 2026: `ris.py judikatur "FHG §6"` bei VwGH (1 Treffer) und VfGH (0), `"FHStG §6"` bei VwGH (2, zu Abs 4 mit dem UG)
 und VfGH (0).
+Bei Bvwg 3 Treffer unter `"FHG §10"` zu § 6 Abs 6, 7 und § 10 Abs 4 Z 4 (W128 2318001-2, W227 2291800-2, W129 2312499-1, 2025 und 2026;
+Einzelentscheidungen, nicht verwertet).
 
 * **VwGH Ro 2022/01/0010** (20. 3. 2025, ECLI:AT:VWGH:2025:RO2022010010.J04): Für die Eintragung eines akademischen Grades in öffentliche
   Urkunden nach dem UG kommt es auf einen in Österreich gesetzlich festgelegten Grad an; der Rechtssatz nennt § 6 Abs 2 FHG als eine solche
@@ -46,8 +48,8 @@ und VfGH (0).
 
 ## Befunde
 
-* **Keine Berechtigung zum Doktorat aus dem Bachelor (`doktorat_nur_master`):** Abs 4 nennt nur Master- und Diplomstudiengänge; für den
-  Bachelor sagt er nichts (`none`).
+* **Zum Doktorat aus dem Bachelor sagt Abs 4 nichts:** Er nennt nur Master- und Diplomstudiengänge; das Modell gibt für den
+  Bachelor `none`.
 * **Verlängerung nur bei kürzerem Studium (`verlaengerung_grenze`):** Gleich lange oder längere Studien werden nicht verlängert.
 * **Die Taxe verfällt** bei Abweisung oder Zurückziehung; für den stattgegebenen Antrag sagt Abs 8 nichts (`taxeVerfallen` ist dort `none`).
 
@@ -63,7 +65,7 @@ und VfGH (0).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 6 FHG: Grade, Doktoratszugang, Nostrifizierung, Taxe 150 Euro | `verlaengerung_grenze`, `antrag_zulaessig_gdw`, `doktorat_nur_master`
+-- Modultabelle: § 6 FHG: Grade, Doktoratszugang, Nostrifizierung, Taxe 150 Euro | `verlaengerung_grenze`, `antrag_zulaessig_gdw`
 
 namespace AustrianLawLean.FHG.Grade
 
@@ -115,7 +117,7 @@ def doktorat : Studiengang → Option Bool
   | .diplom => some true
   | .bachelor => none
 
-/-- Nur Master und Diplom sind genannt. -/
+/-- Nur Master und Diplom sind genannt (entfaltet die Definition). -/
 theorem doktorat_nur_master : doktorat .master = some true ∧ doktorat .diplom = some true ∧ doktorat .bachelor = none := by decide
 
 /-- § 6 Abs 4 FHG: Verlängerung des Doktorats in Semestern, wenn die Regelstudiendauer an der FH kürzer ist als an der Universität. -/

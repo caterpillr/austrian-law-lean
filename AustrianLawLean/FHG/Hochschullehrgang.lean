@@ -134,14 +134,16 @@ def altZulassungBis : Datum := ⟨2024, 9, 30⟩
 
 /-- § 9 Abs 7 FHG: Zulassung zum Lehrgang mit Masterabschluss (ohne die weiteren Voraussetzungen des Curriculums). Ob die Berufserfahrung
     auch die ersten beiden Wege verlangt, ist eine offene **Lesart**. Ohne Studienabschluss ist das Ergebnis `nein`, außer der Lehrgang
-    verleiht MBA oder EMBA (`mba`: Abs 7a, `mbaNurErfahrung`) oder der Stichtag liegt noch in der Übergangszeit des § 27 Abs 20: dann `offen`.
+    verleiht MBA oder EMBA (`mba`: Abs 7a, `mbaNurErfahrung`) und die Berufserfahrung fehlt nicht schon, oder der Stichtag liegt noch in der
+    Übergangszeit des § 27 Abs 20: dann `offen`. Fehlt außerhalb der Übergangszeit beides, Studium und Erfahrung, ist es `nein`.
 
     @key p9/abs7/satz1 @key p27/abs20 -/
 def zulassungMaster (a : Abschluss) (mba : Bool) (erfahrung : Wertung) (stichtag : Datum) : Option Wertung :=
   if stichtag.lt abJuli2024 then none
   else some <| match a with
-    | .keiner => if mba || stichtag.le altZulassungBis then .offen else .nein
-    | .curriculumStudium p => if decide (p < 180) then (if mba || stichtag.le altZulassungBis then .offen else .nein) else erfahrung
+    | .keiner => if stichtag.le altZulassungBis || (mba && erfahrung != .nein) then .offen else .nein
+    | .curriculumStudium p =>
+      if decide (p < 180) then (if stichtag.le altZulassungBis || (mba && erfahrung != .nein) then .offen else .nein) else erfahrung
     | .fhBachelorFacheinschlaegig | .anderesStudium =>
       match erfahrung with
       | .ja => .ja
@@ -157,6 +159,8 @@ theorem bachelor_ohne_erfahrung_offen :
     zulassungMaster .fhBachelorFacheinschlaegig false .ja ⟨2026, 1, 1⟩ = some .ja ∧
     zulassungMaster .keiner false .ja ⟨2026, 1, 1⟩ = some .nein ∧
     zulassungMaster .keiner true .ja ⟨2026, 1, 1⟩ = some .offen ∧
+    zulassungMaster .keiner true .nein ⟨2026, 1, 1⟩ = some .nein ∧
+    zulassungMaster (.curriculumStudium 179) true .nein ⟨2026, 1, 1⟩ = some .nein ∧
     zulassungMaster .keiner false .ja ⟨2024, 9, 30⟩ = some .offen ∧
     zulassungMaster .keiner false .ja ⟨2024, 10, 1⟩ = some .nein := by decide
 

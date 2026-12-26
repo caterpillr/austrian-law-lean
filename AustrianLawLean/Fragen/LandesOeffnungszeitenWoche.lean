@@ -20,7 +20,7 @@ open AustrianLawLean.OeZG.Wochengrenze
 /-! ## Niederösterreich -/
 
 open AustrianLawLean.NOeOeffnV.Ergaenzung in
-/-- **Frage:** Ich öffne mein Geschäft in Niederösterreich Montag bis Freitag von 5 bis 19 Uhr und am Samstag von 6
+/-- **Frage:** Ich öffne mein Geschäft ohne Süßwaren (etwa ein Modegeschäft) in Niederösterreich Montag bis Freitag von 5 bis 19 Uhr und am Samstag von 6
     bis 10 Uhr. Bleibe ich in der erlaubten Wochenzeit? **Antwort:** Nein. Das sind 74 Stunden, erlaubt sind 72; die
     Stunde vor 6 Uhr zählt in Niederösterreich mit. -/
 theorem frage_noe_ab_fuenf_uhr :
@@ -44,8 +44,8 @@ theorem frage_sbg_ganze_zeit :
   decide +kernel
 
 open AustrianLawLean.SbgOeffnV.Ergaenzung in
-/-- **Frage:** Ich führe in Salzburg ein Sportgeschäft in einem Wintersportort. Darf ich am Sonntag, dem 20. Dezember
-    2026, um 12 Uhr Angestellte arbeiten lassen, wenn das Arbeitsruhegesetz eingehalten ist? **Antwort:** Ja. -/
+/-- **Frage:** Ich führe in Salzburg ein Sportgeschäft in einem in der Verordnung genannten Wintersportort (etwa Kaprun). Darf ich am Sonntag, dem 20. Dezember
+    2026, um 12 Uhr erwachsene Angestellte arbeiten lassen, wenn das Arbeitsruhegesetz eingehalten ist? **Antwort:** Ja. -/
 theorem frage_sbg_sonntag_personal :
     beschaeftigungSonntag { SbgOeffnV.beispielLaden with ort := .wintersportSport, winterListe := true }
       ⟨2026, 12, 20⟩ (Uhrzeit.um 12 0) .ja = Wertung.ja := by
@@ -79,7 +79,7 @@ theorem frage_stmk_abschluss :
 /-! ## Vorarlberg -/
 
 open AustrianLawLean.VbgOeffnV.Ergaenzung in
-/-- **Frage:** Mein Geschäft in Vorarlberg liegt nicht im Ortskern. Gilt die Grenze von 72 Stunden dann nicht?
+/-- **Frage:** Mein Geschäft in Vorarlberg liegt nicht in einem als Kerngebiet gewidmeten Gebiet. Gilt die Grenze von 72 Stunden dann nicht?
     **Antwort:** Nein, sie gilt trotzdem. Außerhalb des Kerngebiets folgt sie aus dem Öffnungszeitengesetz des Bundes. -/
 theorem frage_vbg_ausserhalb :
     grundlage false .allgemein = .nurGesetz

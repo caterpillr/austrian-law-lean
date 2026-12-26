@@ -41,7 +41,6 @@ Abgefragt am 26. 12. 2026: `ris.py judikatur "FHG §11"` und `"FHStG §11"` bei 
 
 ## Befunde
 
-* **Gebühren sind ausgeschlossen (`gebuehr_nur_null`),** auch ein Cent.
 * **Persönliche Eignung bleibt von der Einsicht ausgenommen (`persoenliche_eignung_nie`).**
 * **Ein Abbruch ohne Verschulden zählt nicht als Antritt (`abbruch_ohne_verschulden`);** bei Verschulden sagt Z 3 nichts.
 
@@ -58,7 +57,7 @@ Abgefragt am 26. 12. 2026: `ris.py judikatur "FHG §11"` und `"FHStG §11"` bei 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 11, 13a FHG: Aufnahmeverfahren (Pflicht, keine Gebühr, Einsicht drei Monate, aliquote Gruppen), Online-Prüfung | `gebuehr_nur_null`, `einsicht_grenze`, `aliquot_beispiele`, `abbruch_ohne_verschulden`
+-- Modultabelle: §§ 11, 13a FHG: Aufnahmeverfahren (Pflicht, keine Gebühr, Einsicht drei Monate, aliquote Gruppen), Online-Prüfung | `einsicht_grenze`, `aliquot_beispiele`, `abbruch_ohne_verschulden`
 
 namespace AustrianLawLean.FHG.Aufnahme
 
@@ -113,6 +112,7 @@ theorem aliquot_beispiele :
     @key p11/abs2 -/
 def gebuehrZulaessig (cent : Nat) : Bool := cent == 0
 
+/-- Entfaltet die Definition. -/
 theorem gebuehr_nur_null (c : Nat) : gebuehrZulaessig c = true ↔ c = 0 := by
   simp [gebuehrZulaessig]
 

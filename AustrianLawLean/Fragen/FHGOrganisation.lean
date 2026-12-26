@@ -26,7 +26,7 @@ berufliche Vorbildung nachgewiesen. Darf die Person am 14. März 2026 zur Studie
 theorem frage_studienberechtigung_vor_zwanzig :
     AustrianLawLean.FHG.Studienberechtigung.zulassung true true false true ⟨2006, 3, 15⟩ ⟨2026, 3, 14⟩ .ja = .nein := by decide
 
-/-- **Frage:** Eine Studierende hat eine Prüfung der Studienberechtigungsprüfung zweimal nicht bestanden. Ist der nächste Antritt
+/-- **Frage:** Eine Prüfungskandidatin hat eine Prüfung der Studienberechtigungsprüfung zweimal nicht bestanden. Ist der nächste Antritt
 kommissionell?
 **Antwort:** Ja, die letzte zulässige Wiederholung ist kommissionell (§ 5 Abs 12 FHG). -/
 theorem frage_studienberechtigung_dritter_antritt : AustrianLawLean.FHG.Studienberechtigung.antritt 2 = .kommissionell := by decide
@@ -35,8 +35,8 @@ theorem frage_studienberechtigung_dritter_antritt : AustrianLawLean.FHG.Studienb
 **Antwort:** Nein, für das Aufnahmeverfahren sind keine Gebühren zu entrichten (§ 11 Abs 2 FHG). -/
 theorem frage_aufnahmegebuehr : AustrianLawLean.FHG.Aufnahme.gebuehrZulaessig 2000 = false := by decide
 
-/-- **Frage:** Das Ergebnis des Aufnahmeverfahrens wurde am 15. März 2026 bekanntgegeben. Besteht am 16. Juni 2026 noch Anspruch auf
-Einsicht in die Unterlagen (ohne Fragen zur persönlichen Eignung)?
+/-- **Frage:** Das Ergebnis des Aufnahmeverfahrens wurde am 15. März 2026 bekanntgegeben. Die Bewerberin verlangt erst am 16. Juni 2026
+Einsicht in die Unterlagen (ohne Fragen zur persönlichen Eignung). Muss sie gewährt werden?
 **Antwort:** Nein, die drei Monate endeten am Montag, dem 15. Juni 2026 (§ 11 Abs 3 FHG). -/
 theorem frage_einsicht_zu_spaet : AustrianLawLean.FHG.Aufnahme.einsicht false ⟨2026, 3, 15⟩ ⟨2026, 6, 16⟩ = some .nein := by decide +kernel
 
@@ -77,7 +77,7 @@ theorem frage_kollegium_vier_leitungen :
 **Antwort:** Nein, der im Gesetz genannte Weg ist die Beschwerde an das Kollegium (§ 10 Abs 6 FHG). Ob danach ein Gericht angerufen werden
 kann, sagt diese Antwort nicht. -/
 theorem frage_beschwerde_studentin :
-    AustrianLawLean.FHG.Kollegium.beschwerde false .studiengangsleitung .studierende = some .kollegium := by decide
+    AustrianLawLean.FHG.Kollegium.beschwerde false true .studiengangsleitung .studierende = some .kollegium := by decide
 
 /-! ## Hochschullehrgänge und Prüfungen -/
 
