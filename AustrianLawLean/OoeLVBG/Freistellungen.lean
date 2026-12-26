@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Datum
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Landesrecht Oberösterreich, Oö. Landes-Vertragsbedienstetengesetz, Gesetzesnummer 10000420, abgerufen am
+Fassung: RIS, Landesrecht Oberösterreich, Oö. Landes-Vertragsbedienstetengesetz, Gesetzesnummer `10000420`, abgerufen am
 26. Dezember 2026. Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. § 50 (`LOO40024132`, seit 1. August 2022).
 
 Zitate:
@@ -49,6 +49,14 @@ Abgefragt am 26. 12. 2026 (‚Oö. LVBG §50‘ bei Justiz, VwGH und LVwG; Suchw
 * Abs 2 (wer naher Angehöriger ist): Tatsache `nahestehend`. Abs 5 (Tage, Halbtage, Stunden), Abs 7 (Anrechnung aus dem
   öffentlich-rechtlichen Dienstverhältnis: Eingabe `verbraucht`), Abs 8 (Antritt von Erholungsurlaub ohne Vereinbarung).
 * § 47 (Sonderurlaub), §§ 47a und 47b (Familienhospiz, Frühkarenz), § 49a (Pflegekarenz).
+
+Zuordnung der übrigen Stellen:
+
+* @nicht-modelliert 10000420/p50/abs2: Begriff der nahen Angehörigen; Tatsache `nahestehend`.
+* @nicht-modelliert 10000420/p50/abs5: Verbrauch in Tagen, Halbtagen oder Stunden.
+* @nicht-modelliert 10000420/p50/abs7: Anrechnung aus dem vorangegangenen Beamtendienstverhältnis; Teil der Eingabe `verbraucht`.
+* @nicht-modelliert 10000420/p50/abs8: Antritt von Erholungsurlaub ohne Vereinbarung.
+
 -/
 
 -- Modultabelle: § 50 Oö. LVBG (Pflegefreistellung, zweite Woche, Umrechnung) | `zweite_woche`, `umrechnen_grenzen`

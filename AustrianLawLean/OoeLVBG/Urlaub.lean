@@ -6,10 +6,10 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Landesrecht Oberösterreich, Oö. Landes-Vertragsbedienstetengesetz, Gesetzesnummer 10000420, abgerufen am
+Fassung: RIS, Landesrecht Oberösterreich, Oö. Landes-Vertragsbedienstetengesetz, Gesetzesnummer `10000420`, abgerufen am
 26. Dezember 2026. Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. § 33 (`LOO40000894`), § 34
 (`LOO40017452`, seit 1. 1. 2017), § 35 (`LOO40015973`), § 37 (`LOO40015975`), § 41 (`LOO40015976`), § 42 (`LOO40022565`, seit 1. 8.
-2021), § 45 (`LOO40025409`, seit 1. 10. 2024), § 70 (`LOO12006021`).
+2021), § 45 (`LOO40025409`, seit 1. 10. 2024), § 47 (`LOO40016798`), § 70 (`LOO12006021`).
 
 Zitate:
 * **§ 33 Abs 2**: „Der Anspruch auf Erholungsurlaub entsteht in den ersten sechs Monaten des Dienstverhältnisses als
@@ -106,6 +106,31 @@ nachgekommen ist.« Die Übertragung auf den Verfall nach § 42 ist eine **Analo
 * § 45 Abs 2a für das drittvorangegangene Kalenderjahr (das Zweifache der Wochendienstzeit).
 * § 45 Abs 4 letzter Satz und Nachsicht; Abs 5 (Ersatzleistung für frühere Jahre, Betragsermittlung), Abs 7 (Nachlass).
 * § 45 Abs 6 (überwiegendes Beschäftigungsausmaß nach Teilzeit nach MSchG oder VKG).
+
+Zuordnung der übrigen Stellen:
+
+* @nicht-modelliert 10000420/p33/abs1: Grundsatz des Anspruchs; das Ausmaß steht in § 34.
+* @nicht-modelliert 10000420/p33/abs2/satz2-5: Entstehen ab dem siebten Monat und in den Folgejahren; gerechnet sind nur die Zwölftel.
+* @nicht-modelliert 10000420/p34/abs3: Neuberechnung bei Änderung des Beschäftigungsausmaßes (doppelte Aliquotierung).
+* @nicht-modelliert 10000420/p34/abs3a: Erhöhung durch den Dienstgeber nach Ermessen.
+* @nicht-modelliert 10000420/p34/abs6: Berechnung des Dienstalters; Eingabe.
+* @nicht-modelliert 10000420/p37/abs1: Einheit des Urlaubs; das Modell rechnet in Minuten.
+* @nicht-modelliert 10000420/p37/abs2: Umrechnung von Tagen und Samstagfeiertage.
+* @nicht-modelliert 10000420/p37/abs3/satz1: Einleitung der Aufzählung.
+* @nicht-modelliert 10000420/p37/abs3/z1: verlängerter Dienstplan.
+* @nicht-modelliert 10000420/p37/abs3/s1: Schlussteil zur Dienstfreistellung.
+* @nicht-modelliert 10000420/p37/abs4: Anrechnung der Stunden nach Dienstplan beim Verbrauch.
+* @nicht-modelliert 10000420/p41/abs2/satz1-3: Inhalt der Mitteilungs- und Nachweispflicht; das Ergebnis ist die Wertung `pflichtenErfuellt`.
+* @nicht-modelliert 10000420/p41/abs2/satz5-6: weitere Regeln der Mitteilung; Teil der Wertung `pflichtenErfuellt`.
+* @nicht-modelliert 10000420/p42/abs1a: Hinweispflicht; ihre Folge nennt der Text nicht (Eingabe `hinweisErfolgt`, siehe Spannungen).
+* @nicht-modelliert 10000420/p45/abs5: Ersatzleistung für frühere Kalenderjahre: Betrag aus der damaligen Einstufung.
+* @nicht-modelliert 10000420/p45/abs6: Beschäftigungsausmaß nach Teilzeit nach MSchG oder VKG.
+* @nicht-modelliert 10000420/p45/abs7: Anfall an den Nachlass bzw. die Erben.
+* @nicht-modelliert 10000420/p47/abs1: Sonderurlaub nach Ermessen.
+* @nicht-modelliert 10000420/p47/abs2: Sonderurlaub.
+* @nicht-modelliert 10000420/p47/abs3: Sonderurlaub.
+* @nicht-modelliert 10000420/p47/abs4: Sonderurlaub.
+
 -/
 
 -- Modultabelle: §§ 33, 34, 35, 37, 41, 42, 45, 70 Oö. LVBG (Urlaubsausmaß, Verfall, Ersatzleistung) | `erste_monate_grenzen`, `lebensjahr_grenze`, `verfall_grenzen`, `austritt_kuerzt`
@@ -326,10 +351,12 @@ def ersatzAusmass (lehrer : Bool) (endeTag : Datum) (art : Ende) (ausmass wochen
     | .sonstiges => some (ausmass * dienstTage / jahresTage - verbraucht, ausmass)
     | .unberechtigterAustritt => some (4 * wochenMinuten * dienstTage / jahresTage - verbraucht, ausmass)
 
-/-- § 45 Abs 2: die Ersatzleistung in Cent: Bemessungsbasis des ganzen Jahresurlaubs mal offene Minuten durch volles Ausmaß. -/
+/-- § 45 Abs 2: die Ersatzleistung in Cent: Bemessungsbasis des ganzen Jahresurlaubs mal offene Minuten durch volles Ausmaß.
+@key 10000420/p45/abs2 -/
 def ersatzCent (basisCent offen voll : Nat) : Nat := basisCent * offen / voll
 
-/-- § 45 Abs 2 Z 1 bis 4: Bemessungsbasis aus Bezug samt Zulagen, einem Sechstel davon, Kinderbeihilfe und Nebengebühren. Alle Beträge sind die für den Zeitraum des ganzen Jahresurlaubs. -/
+/-- § 45 Abs 2 Z 1 bis 4: Bemessungsbasis aus Bezug samt Zulagen, einem Sechstel davon, Kinderbeihilfe und Nebengebühren. Alle Beträge sind die für den Zeitraum des ganzen Jahresurlaubs.
+@key 10000420/p45/abs2 -/
 def bemessungsbasis (bezugCent kinderbeihilfeCent nebenCent : Nat) : Nat :=
   bezugCent + bezugCent / 6 + kinderbeihilfeCent + nebenCent
 
