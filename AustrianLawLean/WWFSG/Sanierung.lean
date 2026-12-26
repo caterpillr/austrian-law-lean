@@ -59,8 +59,8 @@ VwGH; nur zu § 33 ein Treffer (VwGH Ro 2024/05/0009, zur Kurzzeitvermietung nac
   decken; thermische Sanierung, Energiesysteme und Maßnahmen für Menschen mit Behinderung sind davon ausgenommen.
 * **Jede zweite, dann jede vierte Wohnung:** Die Stadt Wien bekommt die 2., 6., 10. beantragte bestandfreie Wohnung, bei einer
   einzigen keine (`stadtWienWohnungen`).
-* **Frist der Endabrechnung:** Ihre Versäumung hat keine Sperre, nur die Möglichkeit, die Kosten durch einen Ziviltechniker auf
-  Kosten des Förderungswerbers ermitteln zu lassen.
+* **Frist der Endabrechnung:** § 59 Abs 1 nennt als Folge der Versäumung die Ermittlung der Kosten durch einen Ziviltechniker auf
+  Kosten des Förderungswerbers; ein Widerruf der Zusicherung nach § 56 Abs 4 ist nicht modelliert.
 
 **Lesarten und Annahmen:** (1) Beträge in Cent, Flächen in Hundertstel Quadratmeter. (2) *Lesart:* Die 20 Jahre des § 36 sind am
 20. Jahrestag erfüllt (ein bloßer Zeitablauf, ohne Verschiebung). (3) *Lesart:* Bei den Fristen mit Handlung (§ 44 Abs 2, § 59)
@@ -70,6 +70,8 @@ auseinander (`offen`).
 
 ## Nicht modelliert
 
+* § 36 Schlusssatz (§ 5 Z 1 sinngemäß), § 37 Z 10 (Bedingung innerhalb von Wohnungen), § 41 Abs 1 bis 3 und 5, § 56 Abs 4,
+  § 58 (Baubeginn).
 * § 33 Abs 1 und 2, § 33 Abs 3 Z 2 (diplomatische Vertretungen), § 34 Abs 1 Z 3 bis 8a, Abs 2 und 3, § 37 (Maßnahmenkatalog),
   § 40, § 42, § 43 (Kündigung sinngemäß § 13: `WWFSG.Darlehenskuendigung`), § 45, § 54 (Begünstigte: `WWFSG.Beguenstigte`), § 55, § 57.
 * § 36 Z 1 lit b und c (Flächenwidmung, Wirtschaftlichkeit) und die Zustimmungen nach § 53 Abs 4.
@@ -177,6 +179,7 @@ inductive Antragsteller where
   | eigentuemergemeinschaft (mehrheitsbeschlussGueltig : Bool)
   | verwalter
   | mieter
+  /-- Z 4: Wohnungseigentümer oder (Mit-)Eigentümer in der selbst benützten Wohnung. -/
   | wohnungseigentuemerSelbstbenuetzt
   | nutzungsberechtigterKleingarten (gibtAndereWohnungenAuf : Bool)
   | unternehmenEnergieWasser
@@ -233,8 +236,8 @@ example : geringeVerbesserungFoerderbar ⟨2026, 1, 1⟩ true false = some false
 
 /-! ## Deckung aus den Mietzinsen (§ 39) -/
 
-/-- § 39 Abs 1 Satz 1, Abs 2: Förderbare Kosten in Cent: der Teil, den 80 vH der erwarteten Einnahmen der nächsten fünf Jahre
-    nicht decken. Bei Maßnahmen nach § 37 Z 2 oder Z 11 (`ausgenommen`) gilt Abs 1 nicht. `none` vor März 2024. -/
+/-- § 39 Abs 1 Satz 1, Abs 2: Förderbare Kosten in Cent: der Teil der Kosten (einschließlich der notwendigen
+    Finanzierungskosten), den 80 vH der erwarteten Einnahmen der nächsten fünf Jahre nicht decken (80 vH abgerundet). Bei Maßnahmen nach § 37 Z 2 oder Z 11 (`ausgenommen`) gilt Abs 1 nicht. `none` vor März 2024. -/
 def foerderbareKosten (tag : Datum) (kosten einnahmenFuenfJahre : Nat) (ausgenommen : Bool) : Option Nat :=
   if Datum.lt tag inkraft2024 then none
   else some (if ausgenommen then kosten else kosten - einnahmenFuenfJahre * 80 / 100)
@@ -296,7 +299,7 @@ example : ziviltechnikerErmittlung .ja = .nein ∧ ziviltechnikerErmittlung .nei
     ziviltechnikerErmittlung .offen = .offen := by decide
 
 /-- § 46 Abs 2: Deckt die Bürgschaft den Rückstand? Er darf, gerechnet vom Tag der Geltendmachung, nicht länger als drei Jahre
-    zurückliegen (bis zum Jahrestag). Der Darlehensbetrag und die Kosten sind davon nicht betroffen. `none` vor 2015. -/
+    zurückliegen (bis zum Jahrestag). *Lesart:* Die Grenze trifft nur Rückstände, nicht den Darlehensbetrag und die Kosten. `none` vor 2015. -/
 def rueckstandGedeckt (rueckstand geltendmachung : Datum) : Option Bool :=
   if Datum.lt geltendmachung inkraft2015 then none
   else some (Datum.le geltendmachung (Datum.plusJahre rueckstand 3))

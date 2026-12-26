@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Fristende
 
 Fassung: RIS, Landesrecht Wien, geltende Fassung am 26. Dezember 2026, CC BY 4.0. Wiener Wohnbauförderungs- und
 Wohnhaussanierungsgesetz (WWFSG; Gesetzesnummer 20000049) § 5 (`LWI40017739`, ab 1. Jänner 2026), § 6 (`LWI40013183`), § 7
-(`LWI40016678`), § 9 (`LWI40016679`), § 26 (`LWI40016681`), § 29 (`LWI40017129`), § 31 (`LWI40001206`), § 77 (`LWI40001254`).
+(`LWI40016678`), § 9 (`LWI40016679`), § 15 (`LWI40001186`), § 25b (`LWI40001199`), § 26 (`LWI40016681`), § 29 (`LWI40017129`), § 31 (`LWI40001206`), § 77 (`LWI40001254`).
 
 Zitate:
 * **§ 5 Z 1 WWFSG (Auszug):** „Bei Übertragung des Eigentums einer Fläche in Gebieten für geförderten Wohnbau“, „die Höhe von
@@ -23,6 +23,11 @@ Zitate:
 * **§ 9 Abs 5 WWFSG (Auszug):** „Vom Erhalt von Förderungsmitteln sind ausgeschlossen: 1. der Bund und die Länder sowie
   ausländische Staaten, 2. gemeinnützige Verwaltungsvereinigungen“, „3. Bauvereinigungen, denen die Anerkennung der
   Gemeinnützigkeit entzogen worden ist.“
+* **§ 15 Abs 1 WWFSG (Auszug):** „wenn dafür keine Förderung gemäß § 7 Abs. 1 Z 1, 2 oder 4 in Anspruch genommen wird.“
+* **§ 15 Abs 2 WWFSG (Auszug):** „§§ 5, 6 Abs. 2 und 29 Abs. 1 dritter Satz gelten nicht.“, „§ 31 gilt nicht.“
+* **§ 5 Z 1 Satz 3 WWFSG (Auszug):** „Die Beträge dürfen ab dem Zeitpunkt des Grunderwerbs gemäß § 63 Abs. 1 letzter Satz verzinst werden“.
+* **§ 25b Abs 2 WWFSG (Auszug):** „darf nur an Förderungswerber erfolgen, die eine Förderung gemäß § 7 Abs. 1 Z 1, 2 oder 3 in
+  Anspruch nehmen.“
 * **§ 26 Abs 3 WWFSG (Auszug):** „Die rechtskräftige Baubewilligung darf bei sonstigem Ausschluss von der Förderungsgewährung
   im Zeitpunkt der Antragstellung maximal 3 Jahre zurückliegen.“
 * **§ 29 Abs 4 WWFSG (Auszug):** „der Stadt Wien ein Vorschlagsrecht für so viele der geförderten Wohnungen einzuräumen hat, als
@@ -65,6 +70,7 @@ so gelesen: Die Ausnahme greift nur, wenn die Förderung nur aus Zuschüssen bes
 
 ## Nicht modelliert
 
+* § 25a Abs 1 (Beteiligung des Landes nur an bestimmten Unternehmen, Z 7), § 15 Abs 2 Z 2 und Abs 3.
 * § 5 Z 2 und 3 (Wirtschaftlichkeit, Angemessenheit der Gesamtbaukosten: Wertungen), § 6 Abs 1 bis 3 (Finanzierung,
   Darlehensbedingungen der Verordnung), Abs 6 und 7 (Bankgarantie, Veräußerungsverbot im Widmungsanteil).
 * § 9 Abs 1 bis 4 (Förderungswerber je Objektart und Gleichstellung), § 29 Abs 1 bis 3, 4a, 5, 6 (Zusicherung), § 31 Abs 2 und 3,
@@ -73,7 +79,7 @@ so gelesen: Die Ausnahme greift nur, wenn die Förderung nur aus Zuschüssen bes
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5, 6, 7, 9, 26, 29, 31, 77 WWFSG (Förderungsvoraussetzungen Neubau) | `baubewilligung_drei_jahre`, `pauschale_bandbreite`, `vorschlagsrecht_haelfte`
+-- Modultabelle: §§ 5, 6, 7, 9, 15, 25b, 26, 29, 31, 77 WWFSG (Förderungsvoraussetzungen Neubau) | `baubewilligung_drei_jahre`, `pauschale_bandbreite`, `vorschlagsrecht_haelfte`
 
 namespace AustrianLawLean.WWFSG.Neubau
 
@@ -94,30 +100,51 @@ def grundkostenJeQm : Nat := 18800
 /-- Der Höchstbauzins je Quadratmeter BGF und Monat in Cent. -/
 def bauzinsJeQm : Nat := 68
 
-/-- § 5 Z 1: Sind die Grundkosten angemessen? `ausgenommen` ist ein Gebäude nach § 2 Z 3, 4, 4a (Eigenheim, verdichtete
-    Flachbauweise, Kleingartenwohnhaus). `none`: die Betragsgrenze gilt nicht (anderes Gebäude, außerhalb der Gebiete seit 2026,
-    vor dem 21. März 2019). Preis in Cent, BGF in Hundertstel Quadratmeter. -/
-def grundkostenAngemessen (tag : Datum) (gebietGefoerdert mehrgeschossig ausgenommen : Bool) (preis bgf : Nat) : Option Bool :=
-  if Datum.lt tag inkraft2019 || !mehrgeschossig || ausgenommen || (Datum.le inkraft2026 tag && !gebietGefoerdert) then none
-  else some (decide (preis * 100 ≤ grundkostenJeQm * bgf))
+/-- § 5 Z 1 Sätze 1 und 2, § 15 Abs 2 Z 1: Halten die Grundkosten die Obergrenze? Sie gilt bei Übertragung des Eigentums und bei
+    einmaliger Bauzinsvorauszahlung (`erwerbOderVorauszahlung`). `ausgenommen` ist ein Gebäude nach § 2 Z 3, 4, 4a,
+    `beitragsgefoerdert` eine Errichtung mit nichtrückzahlbarem Beitrag (§ 15: § 5 gilt nicht). Satz 3 erlaubt Zinsen ab dem
+    Grunderwerb: `zinsenJeQm` in Cent, `none` unbekannt; dann ist ein Preis über 188 € offen. `none`: die Grenze gilt nicht.
+    Preis in Cent, BGF in Hundertstel Quadratmeter. -/
+def grundkostenAngemessen (tag : Datum) (erwerbOderVorauszahlung gebietGefoerdert mehrgeschossig ausgenommen
+    beitragsgefoerdert : Bool) (preis bgf : Nat) (zinsenJeQm : Option Nat) : Option Wertung :=
+  if Datum.lt tag inkraft2019 || !erwerbOderVorauszahlung || !mehrgeschossig || ausgenommen || beitragsgefoerdert
+      || (Datum.le inkraft2026 tag && !gebietGefoerdert) then none
+  else some (
+    if preis * 100 ≤ grundkostenJeQm * bgf then .ja
+    else match zinsenJeQm with
+      | none => .offen
+      | some z => Wertung.ofBool (decide (preis * 100 ≤ (grundkostenJeQm + z) * bgf)))
 
-/-- § 5 Z 1 Satz 2: Hält der laufende Bauzins (Cent je Monat) die Grenze von 0,68 € je m² BGF? -/
-def bauzinsAngemessen (tag : Datum) (gebietGefoerdert mehrgeschossig ausgenommen : Bool) (monatszins bgf : Nat) : Option Bool :=
-  if Datum.lt tag inkraft2019 || !mehrgeschossig || ausgenommen || (Datum.le inkraft2026 tag && !gebietGefoerdert) then none
-  else some (decide (monatszins * 100 ≤ bauzinsJeQm * bgf))
+/-- § 5 Z 1 Satz 2, § 15 Abs 2 Z 1: Hält der laufende Bauzins (Cent je Monat) die Grenze von 0,68 € je m² BGF? Darüber ist es
+    offen, soweit Zinsen nach Satz 3 erlaubt sein können oder (ab 2026) die Fläche nicht in einem Gebiet für geförderten Wohnbau
+    liegt: Ob die Einschränkung des Satzes 1 auch den Bauzins trifft, ist eine Lesartfrage. -/
+def bauzinsAngemessen (tag : Datum) (gebietGefoerdert mehrgeschossig ausgenommen beitragsgefoerdert zinsenAusgeschlossen : Bool)
+    (monatszins bgf : Nat) : Option Wertung :=
+  if Datum.lt tag inkraft2019 || !mehrgeschossig || ausgenommen || beitragsgefoerdert then none
+  else some (
+    if monatszins * 100 ≤ bauzinsJeQm * bgf then .ja
+    else if zinsenAusgeschlossen && !(Datum.le inkraft2026 tag && !gebietGefoerdert) then .nein
+    else .offen)
 
-example : grundkostenAngemessen ⟨2026, 6, 1⟩ true true false 18800000 100000 = some true ∧
-    grundkostenAngemessen ⟨2026, 6, 1⟩ true true false 18800001 100000 = some false ∧
-    grundkostenAngemessen ⟨2026, 6, 1⟩ false true false 30000000 100000 = none ∧
-    grundkostenAngemessen ⟨2025, 6, 1⟩ false true false 30000000 100000 = some false ∧
-    grundkostenAngemessen ⟨2025, 6, 1⟩ true false false 1 100000 = none ∧
-    grundkostenAngemessen ⟨2025, 6, 1⟩ true true true 1 100000 = none ∧
-    grundkostenAngemessen ⟨2019, 3, 20⟩ true true false 1 100000 = none ∧
-    grundkostenAngemessen ⟨2019, 3, 21⟩ true true false 1 100000 = some true := by decide
+example : grundkostenAngemessen ⟨2026, 6, 1⟩ true true true false false 18800000 100000 (some 0) = some .ja ∧
+    grundkostenAngemessen ⟨2026, 6, 1⟩ true true true false false 18800001 100000 (some 0) = some .nein ∧
+    grundkostenAngemessen ⟨2026, 6, 1⟩ true true true false false 18800001 100000 none = some .offen ∧
+    grundkostenAngemessen ⟨2026, 6, 1⟩ true true true false false 19000000 100000 (some 200) = some .ja ∧
+    grundkostenAngemessen ⟨2026, 6, 1⟩ true false true false false 30000000 100000 (some 0) = none ∧
+    grundkostenAngemessen ⟨2025, 6, 1⟩ true false true false false 30000000 100000 (some 0) = some .nein ∧
+    grundkostenAngemessen ⟨2025, 6, 1⟩ false true true false false 30000000 100000 (some 0) = none ∧
+    grundkostenAngemessen ⟨2025, 6, 1⟩ true true false false false 1 100000 none = none ∧
+    grundkostenAngemessen ⟨2025, 6, 1⟩ true true true true false 1 100000 none = none ∧
+    grundkostenAngemessen ⟨2025, 6, 1⟩ true true true false true 1 100000 none = none ∧
+    grundkostenAngemessen ⟨2019, 3, 20⟩ true true true false false 1 100000 none = none ∧
+    grundkostenAngemessen ⟨2019, 3, 21⟩ true true true false false 1 100000 none = some .ja := by decide
 
-example : bauzinsAngemessen ⟨2026, 6, 1⟩ true true false 68000 100000 = some true ∧
-    bauzinsAngemessen ⟨2026, 6, 1⟩ true true false 68001 100000 = some false ∧
-    bauzinsAngemessen ⟨2026, 6, 1⟩ false true false 68000 100000 = none := by decide
+example : bauzinsAngemessen ⟨2026, 6, 1⟩ true true false false true 68000 100000 = some .ja ∧
+    bauzinsAngemessen ⟨2026, 6, 1⟩ true true false false true 68001 100000 = some .nein ∧
+    bauzinsAngemessen ⟨2026, 6, 1⟩ true true false false false 68001 100000 = some .offen ∧
+    bauzinsAngemessen ⟨2026, 6, 1⟩ false true false false true 68001 100000 = some .offen ∧
+    bauzinsAngemessen ⟨2025, 6, 1⟩ false true false false true 68001 100000 = some .nein ∧
+    bauzinsAngemessen ⟨2026, 6, 1⟩ true true false true true 68000 100000 = none := by decide
 
 /-! ## Sicherung des Landes (§ 6 Abs 4 und 5) -/
 
@@ -172,9 +199,13 @@ inductive Art where
   | z1 | z2 | z3 | z4 | z5 | z7 | z8
   deriving DecidableEq, Repr
 
-/-- § 7 Abs 2: Darf diese Zusammenstellung gewährt werden? Z 5 (Eigenmittelersatzdarlehen) weder allein noch nur mit Z 4. -/
+/-- § 7 Abs 2, § 15 Abs 1, § 25b Abs 2: Steht der Zusammenstellung eine dieser Sperren entgegen? Z 5 weder allein noch nur mit
+    Z 4; der nichtrückzahlbare Beitrag (Z 3) nicht neben Z 1, 2 oder 4; Zahlungen an Bausparkassen (Z 8) nur an Werber, die Z 1,
+    2 oder 3 in Anspruch nehmen. `true` heißt nur: keine dieser drei Sperren. -/
 def zusammenstellungZulaessig (arten : List Art) : Bool :=
-  !arten.contains .z5 || arten.any (fun a => a != .z5 && a != .z4)
+  (!arten.contains .z5 || arten.any (fun a => a != .z5 && a != .z4)) &&
+  (!arten.contains .z3 || !arten.any (fun a => a == .z1 || a == .z2 || a == .z4)) &&
+  (!arten.contains .z8 || arten.any (fun a => a == .z1 || a == .z2 || a == .z3))
 
 theorem ersatzdarlehen_nie_allein (arten : List Art) (h : arten.contains .z5 = true)
     (h4 : ∀ a ∈ arten, a = .z5 ∨ a = .z4) : zusammenstellungZulaessig arten = false := by
@@ -190,6 +221,11 @@ theorem ersatzdarlehen_nie_allein (arten : List Art) (h : arten.contains .z5 = t
 example : zusammenstellungZulaessig [.z5] = false ∧ zusammenstellungZulaessig [.z5, .z4] = false ∧
     zusammenstellungZulaessig [.z5, .z1] = true ∧ zusammenstellungZulaessig [.z4] = true ∧
     zusammenstellungZulaessig [] = true := by decide
+example : zusammenstellungZulaessig [.z3] = true ∧ zusammenstellungZulaessig [.z1, .z3] = false ∧
+    zusammenstellungZulaessig [.z3, .z2] = false ∧ zusammenstellungZulaessig [.z3, .z4] = false ∧
+    zusammenstellungZulaessig [.z3, .z5] = true ∧ zusammenstellungZulaessig [.z8] = false ∧
+    zusammenstellungZulaessig [.z8, .z1] = true ∧ zusammenstellungZulaessig [.z8, .z2] = true ∧
+    zusammenstellungZulaessig [.z8, .z3] = true ∧ zusammenstellungZulaessig [.z8, .z4] = false := by decide
 example : zusammenstellungZulaessig [.z4, .z5, .z5] = false := ersatzdarlehen_nie_allein _ (by decide) (by decide)
 
 /-- Wer um Förderung ansucht, soweit § 9 Abs 5 ausschließt. -/
@@ -250,18 +286,19 @@ example : vorschlagsrechtHoechstflaeche ⟨2026, 1, 1⟩ 100001 false = some 500
     vorschlagsrechtHoechstflaeche ⟨2014, 1, 1⟩ 100000 false = none := by decide
 example : 2 * 50000 ≤ 100000 := vorschlagsrecht_haelfte ⟨2026, 1, 1⟩ 100000 false 50000 (by decide)
 
-/-- § 31 Abs 1: Darf mit der Bauführung begonnen werden? Die Zusicherung braucht es noch nicht, die Bewertung (§ 28) schon.
-    `none` vor 2015. -/
-def baubeginnErlaubt (tag : Datum) (bewertet : Bool) : Option Bool :=
-  if Datum.lt tag inkraft2015 then none else some bewertet
+/-- § 31 Abs 1, § 15 Abs 2 Z 3: Darf mit der Bauführung begonnen werden? Die Zusicherung braucht es noch nicht, die Bewertung
+    (§ 28) schon. Bei Errichtung mit nichtrückzahlbarem Beitrag gilt § 31 nicht (`none`). `none` auch vor 2015. -/
+def baubeginnErlaubt (tag : Datum) (beitragsgefoerdert bewertet : Bool) : Option Bool :=
+  if Datum.lt tag inkraft2015 || beitragsgefoerdert then none else some bewertet
 
-example : baubeginnErlaubt ⟨2026, 1, 1⟩ true = some true ∧ baubeginnErlaubt ⟨2026, 1, 1⟩ false = some false ∧
-    baubeginnErlaubt ⟨2014, 1, 1⟩ true = none := by decide
+example : baubeginnErlaubt ⟨2026, 1, 1⟩ false true = some true ∧ baubeginnErlaubt ⟨2026, 1, 1⟩ false false = some false ∧
+    baubeginnErlaubt ⟨2026, 1, 1⟩ true false = none ∧ baubeginnErlaubt ⟨2014, 1, 1⟩ false true = none := by decide
 
 /-! ## Pauschalbetrag bei Veräußerung (§ 77 Abs 4 Z 4) -/
 
 /-- § 77 Abs 4 Z 4 Satz 1: Bandbreite des Pauschalbetrags, 25 bis 50 vH der auf Anlage oder Heim entfallenden
-    Förderungsleistung, in Cent (abgerundet). -/
+    Förderungsleistung, in Cent. Beide Grenzen sind abgerundet; die untere liegt daher um weniger als einen Cent unter 25 vH
+    (die Rundung regelt das Gesetz nicht). -/
 def pauschaleRahmen (foerderung : Nat) : Nat × Nat := (foerderung * 25 / 100, foerderung * 50 / 100)
 
 theorem pauschale_bandbreite (f : Nat) : (pauschaleRahmen f).1 ≤ (pauschaleRahmen f).2 ∧ 2 * (pauschaleRahmen f).2 ≤ f := by

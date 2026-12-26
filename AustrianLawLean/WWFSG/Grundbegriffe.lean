@@ -66,7 +66,9 @@ Treffer bei Justiz) und §§ 5, 6, 9 (ohne Treffer). Zu § 2 Z 13 siehe Spannung
 
 **Rechtsprechung:** VwGH 28. Februar 2012, 2011/05/0183, ECLI:AT:VWGH:2012:2011050183.X01: »Zur Berechnung der Haushaltsgröße
 gemäß § 2 Z. 13 Wr Wohnbauförderungs- und WohnhaussanierungsG 1989 ist die Zahl der im gemeinsamen Haushalt lebenden,
-nahestehenden Personen heranzuziehen.« Der Rechtssatz betrifft die frühere Wohnbeihilfe.
+nahestehenden Personen heranzuziehen.« Derselbe Rechtssatz verlangt für den gemeinsamen Haushalt den Hauptwohnsitz aller
+Personen: »Die Voraussetzung des gemeinsamen Haushalts ist aber nur dann erfüllt, wenn sich bei allen Personen der
+Hauptwohnsitz (§ 1 Abs. 7 MeldeG 1991) in der betreffenden Wohnung befindet.« Er betrifft die frühere Wohnbeihilfe.
 
 **Modell:** folgt dem Wortlaut (`haushaltsgroesse` zählt die Personen, die der Aufrufer als im gemeinsamen Haushalt lebend
 angibt) und entscheidet nicht, ob nicht nahe stehende Personen mitzählen: Gibt es solche, ist die Zahl eine Spanne
@@ -80,6 +82,8 @@ angibt) und entscheidet nicht, ob nicht nahe stehende Personen mitzählen: Gibt 
 * **Ein Beitrag kann länger oder kürzer als 40 Jahre wirken:** ‚40 Jahre noch nicht abgelaufen sind bzw. solange diese nicht zur
   Gänze zurückgezahlt wurden‘ lässt zwei Lesarten: Fällt eines von beiden (Zeit noch offen, aber zurückgezahlt; Zeit um, aber
   nicht zurückgezahlt), antwortet das Modul `offen`.
+* **Bauvorschriften:** Für die Wohnbeihilfe las der VwGH (Ra 2023/11/0033) den Verweis des § 2 Z 1 auf die Bauvorschriften nicht
+  als Verweis auf die jeweils geltenden; welche gelten, steckt in der Eingabe `bauvorschriftsgemaess`.
 * **Zuschlag beim Heim:** ‚maximal 75 vH‘ nennt keine Bezugsgröße. *Lesart:* Hundertsatz der Wohnfläche der Heimbewohner.
 
 **Lesarten und Annahmen:** (1) Flächen in Hundertstel Quadratmeter. (2) Das 40. Lebensjahr ist mit Beginn des 40. Geburtstags
@@ -252,7 +256,7 @@ example : widmungsanteilGefoerdert ⟨2059, 12, 31⟩ ⟨2020, 1, 1⟩ = some tr
 /-! ## Nutzfläche bei Heimen (§ 2 Z 9a) -/
 
 /-- § 2 Z 9a: Wohnfläche der Bewohner plus Zuschlag für die anderen Räume, höchstens 75 vH (Pflegeheim, Z 5 lit b) bzw. 50 vH
-    (*Lesart:* der Wohnfläche). Flächen in Hundertstel Quadratmeter, abgerundet. `none` vor 2025. -/
+    (*Lesart:* der Wohnfläche; anders gelesen begrenzt er nur den Anteil des Zuschlags an einer anderen Größe). Flächen in Hundertstel Quadratmeter, abgerundet. `none` vor 2025. -/
 def heimNutzflaeche (tag : Datum) (pflegeheim : Bool) (wohnflaeche andereRaeume : Nat) : Option Nat :=
   if Datum.lt tag inkraft2025 then none
   else some (wohnflaeche + min andereRaeume (wohnflaeche * (if pflegeheim then 75 else 50) / 100))
@@ -329,7 +333,8 @@ structure Mitbewohner where
 def zaehlt (m : Mitbewohner) : Bool :=
   (!m.kindNachScheidung || m.zugesprochen) && (!m.enkel || m.sorgerechtGrosseltern)
 
-/-- § 2 Z 13: Haushaltsgröße: die Person selbst und jede zurechenbare Person im gemeinsamen Haushalt. -/
+/-- § 2 Z 13: Haushaltsgröße: die Person selbst und jede zurechenbare Person im gemeinsamen Haushalt. Die Liste enthält nur
+    Personen, die dort leben (nach VwGH 2011/05/0183: mit Hauptwohnsitz). -/
 def haushaltsgroesse (mitbewohner : List Mitbewohner) : Nat := 1 + (mitbewohner.filter zaehlt).length
 
 /-- Die Spanne wegen der Lesart des VwGH: oben nach dem Wortlaut alle zurechenbaren, unten nur die nahe stehenden. -/
@@ -360,14 +365,14 @@ example : haushaltsgroesse beispielHaushalt = 3 ∧ haushaltsgroesseSpanne beisp
 
 /-! ## Baugruppe (§ 2 Z 16) -/
 
-/-- § 2 Z 16: Baugruppe: mindestens zehn natürliche Personen oder fünf zukünftige Haushalte, höchstens 60 zukünftige Haushalte,
-    als juristische Person mit Sitz im Inland konstituiert, mit gesellschaftlichem Mehrwert wegen sozialer Nachhaltigkeit.
+/-- § 2 Z 16: Baugruppe (Zusammenschluss von Gleichgesinnten, vom Aufrufer vorausgesetzt): mindestens zehn natürliche Personen oder fünf zukünftige Haushalte, höchstens 60 zukünftige Haushalte,
+    als juristische Person mit Sitz im Inland konstituiert (*Lesart:* nach § 9 Abs 4 steht der Sitz in einem EWR-Staat gleich), mit gesellschaftlichem Mehrwert wegen sozialer Nachhaltigkeit.
     `none` vor 2025. -/
-def istBaugruppe (tag : Datum) (natuerliche haushalte : Nat) (juristischInland : Bool) (mehrwert : Wertung) :
+def istBaugruppe (tag : Datum) (natuerliche haushalte : Nat) (sitzInlandOderEwr : Bool) (mehrwert : Wertung) :
     Option Wertung :=
   if Datum.lt tag inkraft2025 then none
   else some (Wertung.und
-    (Wertung.ofBool ((decide (10 ≤ natuerliche) || decide (5 ≤ haushalte)) && decide (haushalte ≤ 60) && juristischInland))
+    (Wertung.ofBool ((decide (10 ≤ natuerliche) || decide (5 ≤ haushalte)) && decide (haushalte ≤ 60) && sitzInlandOderEwr))
     mehrwert)
 
 theorem baugruppe_obergrenze (tag : Datum) (n h : Nat) (j : Bool) (m : Wertung) (ht : Datum.lt tag inkraft2025 = false)
