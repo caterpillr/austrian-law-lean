@@ -4525,6 +4525,7 @@
 | [`WrBuG/Ausschank.lean`](AustrianLawLean/WrBuG/Ausschank.lean) | §§ 2 bis 5, 7, 11 WrBuG, VO Ausschankzeit § 1 | `zeit_grenzen`, `anmeldung_grenze`, `rechtzeitig_schliesst_frist`, `beginn_zulaessig_grenzen` |
 | [`WrBuG/Betrieb.lean`](AustrianLawLean/WrBuG/Betrieb.lean) | §§ 2, 3, 5, 8, 10, 12 WrBuG | `preisregel_je_liter`, `zukauf_sperrt_zwei_jahre` |
 | [`WrBuG/Standort.lean`](AustrianLawLean/WrBuG/Standort.lean) | §§ 4, 5, 7 WrBuG | `fuenf_tage_mit_feiertag`, `standort_grenzen` |
+| [`WrFFG/Besuchspflicht.lean`](AustrianLawLean/WrFFG/Besuchspflicht.lean) | § 3 Abs 2 Wiener Frühförderungsgesetz: Besuchspflicht für Kinder, die vor dem 1. 9. fünf Jahre alt sind (Geburt am 1. 9. offen) | `wien_grenze_1_september` |
 | [`WrFischG/Aufsicht.lean`](AustrianLawLean/WrFischG/Aufsicht.lean) | §§ 29, 56, 57, 57c und 64 Wiener Fischereigesetz: Gastkarte, Fangstatistik, Fischereiaufseher, Strafrahmen | `dreimal_nicht_getilgt`, `zweimal_genuegt_nicht`, `strafrahmen_hoechstens_wrfisch` |
 | [`WrFischG/Fischkarte.lean`](AustrianLawLean/WrFischG/Fischkarte.lean) | Wiener Fischereigesetz §§ 27, 30 (Unmündige, Verweigerung) | `unmuendigFischenGestattet`, `karteVerweigertLitA` |
 | [`WrFischG/Pacht.lean`](AustrianLawLean/WrFischG/Pacht.lean) | §§ 13, 17 bis 21 Wiener Fischereigesetz: Pachtdauer, Genehmigungs- und Verlängerungsfristen, Sicherstellung, Tod des Pächters | `mindestdauer_laenger`, `begehren_zu_frueh`, `bevorzugt_ab_vierzig` |
