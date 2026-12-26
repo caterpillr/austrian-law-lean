@@ -54,6 +54,9 @@ import AustrianLawLean.StmkJagdG.Jagdkarte
 import AustrianLawLean.StVfG.Errichtung
 import AustrianLawLean.StVO.Alter
 import AustrianLawLean.StVO.BesondereBenuetzer
+import AustrianLawLean.StVO.Fuhrwerk
+import AustrianLawLean.StVO.Radverkehr
+import AustrianLawLean.StVO.Tiere
 import AustrianLawLean.TirFischG.Fischkarte
 import AustrianLawLean.TirJagdG.Jagdkarte
 import AustrianLawLean.UrlG.Pflegefreistellung
@@ -200,6 +203,7 @@ inductive Zeile
   | genehmigtesGeschaeft
   | fischerkarte
   | elternteilzeit
+  | radKindersitz
   | radfahrausweis
   | religionAnhoeren
   | pflegeSpital
@@ -210,6 +214,7 @@ inductive Zeile
   | pflegeKind
   | radhelm
   | fuhrwerkHof
+  | reitenHof
   | leichteArbeit
   | eigenesGeld
   | dienstvertrag
@@ -261,6 +266,8 @@ inductive Zeile
   | rollerHelm
   | aufsichtRad
   | zugmaschineLangsam
+  | reitenAllein
+  | fuhrwerkLenken
   | ausgehzeiten
   | naechtigung
   | tierAbgabe
@@ -364,6 +371,7 @@ def alter : Zeile → Nat
   | .genehmigtesGeschaeft => 7
   | .fischerkarte => 7
   | .elternteilzeit => 8
+  | .radKindersitz => 8
   | .radfahrausweis => 9
   | .religionAnhoeren => 10
   | .pflegeSpital => 10
@@ -374,6 +382,7 @@ def alter : Zeile → Nat
   | .pflegeKind => 12
   | .radhelm => 12
   | .fuhrwerkHof => 12
+  | .reitenHof => 12
   | .leichteArbeit => 13
   | .eigenesGeld => 14
   | .dienstvertrag => 14
@@ -425,6 +434,8 @@ def alter : Zeile → Nat
   | .rollerHelm => 16
   | .aufsichtRad => 16
   | .zugmaschineLangsam => 16
+  | .reitenAllein => 16
+  | .fuhrwerkLenken => 16
   | .ausgehzeiten => 16
   | .naechtigung => 16
   | .tierAbgabe => 16
@@ -573,6 +584,7 @@ def beginn : Zeile → Beginn
   | .karenz => .umGeburtstag
   | .familienbeihilfeStufe => .monatsbeginn
   | .elternteilzeit => .umGeburtstag
+  | .radKindersitz => .umGeburtstag
   | .pflegeSpital => .umGeburtstag
   | .pflegeKind => .umGeburtstag
   | .kindersitz => .umGeburtstag
@@ -606,7 +618,7 @@ def nurAlter : Zeile → Bool
   | .ungeboren | .kindergartenpflicht | .schulbeginn | .grundwehrdienstEnde | .behandlung | .schutz207b | .wehrpflicht | .schulpflichtEnde | .ausbildungspflichtEnde
   | .alkohol | .waehlenEU | .waehlenLandtag | .gemeindeWaehlen | .gemeindeWaehlbar | .adoption | .bundespraesident | .zivildienstEnde | .wehrpflichtEnde | .schwerarbeit
   | .korridor | .regelpensionFrauen | .regelpensionMaenner | .waffenbesitzkarte
-  | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radfahrausweis | .pflegeSpital | .radAllein | .fuhrwerkHof | .zugmaschineLangsam | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat => false
+  | .familienbeihilfeSchulstart | .karenz | .familienbeihilfeStufe | .fischerkarte | .elternteilzeit | .radKindersitz | .radfahrausweis | .pflegeSpital | .radAllein | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .feuerwerkF1 | .pflegeKind | .verfahrenSelbst | .mindestsicherungTirol | .abstammungAuskunft | .idAustria | .piercing | .kindersitz | .feuerwehr | .jagdkarte | .tattoo | .schoenheit | .feuerwerkF2 | .betriebsratWaehlen | .volksbegehren | .sozialjahr | .kinderbetreuungTirol | .betriebsratWaehlbar | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .lebendspende | .sterbeverfuegung | .keimzellspende | .spitalsbeitrag | .feuerwerkF3 | .solarium | .landtagWaehlbar | .wetten | .bordellZutritt | .jungfamilieTirol | .berufsreife | .arbeitslosUnter25 | .geschworene | .sterilisation | .mediator | .verjaehrung | .schulbeihilfe | .arbeitslos39 | .ivfFrau | .eizellenDritter | .arbeitslos52 | .ivfPartner | .geschworeneEnde | .beamteRuhestand | .radhelm | .staatsbuergerschaft | .ebikeHelm | .integrationskurs | .rollerHelm | .aufsichtRad | .nachtruhe | .unterhaltsvorschuss | .bestattung | .schilehrerKaernten | .schilehrerSalzburg | .studienberechtigungFH | .schischuleKaernten | .abfertigungSelbstkuendigung | .jugendvertrauensrat => false
   | _ => true
 
 /-- Ein Kind im Alter `n` in Ausbildung, ohne Hochschule. -/
@@ -823,15 +835,15 @@ theorem wirkt_ab (z : Zeile) (h : nurAlter z = true) (n : Nat) : wirkt z n = tru
 /-- Alle Zeilen der Tabelle in der Reihenfolge der Seite. -/
 def alleZeilen : List Zeile :=
   [.ungeboren, .karenz, .familienbeihilfeStufe, .kindergartenpflicht, .schulbeginn, .familienbeihilfeSchulstart, .genehmigtesGeschaeft,
-   .fischerkarte, .elternteilzeit, .radfahrausweis, .religionAnhoeren, .pflegeSpital, .religionNichtGegenWillen,
-   .fingerabdruck, .radAllein, .feuerwerkF1, .pflegeKind, .radhelm, .fuhrwerkHof, .leichteArbeit, .eigenesGeld, .dienstvertrag,
+   .fischerkarte, .elternteilzeit, .radKindersitz, .radfahrausweis, .religionAnhoeren, .pflegeSpital, .religionNichtGegenWillen,
+   .fingerabdruck, .radAllein, .feuerwerkF1, .pflegeKind, .radhelm, .fuhrwerkHof, .reitenHof, .leichteArbeit, .eigenesGeld, .dienstvertrag,
    .notarTestament, .religionSelbst, .behandlung, .deliktsfaehig, .strafmuendig, .verwaltungsstraf, .passSelbst,
    .onlineEinwilligung, .aufenthaltstitelAusfolgung, .deutschVorZuzug,
    .schutzUnmuendige, .alleinflugSegel, .verfahrenSelbst, .mindestsicherungTirol, .abstammungAuskunft, .idAustria, .piercing, .kindersitz,
    .staatsbuergerschaft, .ebikeHelm, .moped, .jugendlich, .schulpflichtEnde, .paragleiter, .feuerwehr,
    .integrationskurs, .schilehrerKaernten, .waehlenNR, .waehlenEU, .waehlenLandtag, .gemeindeWaehlen, .motorradA1, .traktor,
    .vergehenPrivileg, .schutz207b, .alkohol, .segelschein, .fernpilot, .jagdkarte, .tattoo, .schoenheit, .feuerwerkF2,
-   .betriebsratWaehlen, .volksbegehren, .familienbeihilfeAntrag, .rollerHelm, .aufsichtRad, .zugmaschineLangsam, .ausgehzeiten, .naechtigung, .tierAbgabe,
+   .betriebsratWaehlen, .volksbegehren, .familienbeihilfeAntrag, .rollerHelm, .aufsichtRad, .zugmaschineLangsam, .reitenAllein, .fuhrwerkLenken, .ausgehzeiten, .naechtigung, .tierAbgabe,
    .hundHalten, .schilehrerSalzburg, .l17, .wehrpflicht, .privatpilot, .sozialjahr, .kinderbetreuungTirol, .volljaehrig, .lehrvertrag, .eigenhaendigTestament,
    .ehe, .waehlbarNR, .auto, .motorradA2, .lkwC1, .spielbank, .tabak, .schusswaffe, .drohneBetreiber, .berufspilot,
    .betriebsratWaehlbar, .gewerbe, .beamte, .wanderfuehrerVbg, .bergsportfuehrerSbg, .assistenzKinderbetreuungVbg, .lebendspende, .sterbeverfuegung, .keimzellspende, .spitalsbeitrag,
@@ -875,13 +887,13 @@ def abschnitt (z : Zeile) : Abschnitt :=
 def zeilenIn (a : Abschnitt) : List Zeile := alleZeilen.filter fun z => abschnitt z == a
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_bis13 : (zeilenIn .bis13).length = 20 := by decide +kernel
+theorem anzahl_bis13 : (zeilenIn .bis13).length = 22 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
 theorem anzahl_mit14 : (zeilenIn .mit14).length = 22 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
-theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 38 := by decide +kernel
+theorem anzahl_von15bis17 : (zeilenIn .von15bis17).length = 40 := by decide +kernel
 
 /-- Zahl der Einträge im Abschnitt (Sprungleiste der Seite). -/
 theorem anzahl_mit18 : (zeilenIn .mit18).length = 37 := by decide +kernel
@@ -920,8 +932,8 @@ def thema : Zeile → Thema
   | .karenz | .elternteilzeit | .pflegeSpital | .pflegeKind | .leichteArbeit | .dienstvertrag | .jugendlich |
     .betriebsratWaehlen | .sozialjahr | .kinderbetreuungTirol | .berufspilot | .betriebsratWaehlbar | .jugendvertrauensrat | .gewerbe | .beamte | .wanderfuehrerVbg | .bergsportfuehrerSbg | .assistenzKinderbetreuungVbg | .arbeitsschutzEnde |
     .nachtruhe | .linienpilot | .mediator => .arbeit
-  | .radfahrausweis | .radAllein | .radhelm | .kindersitz | .ebikeHelm | .moped | .motorradA1 | .traktor | .rollerHelm |
-    .aufsichtRad | .fuhrwerkHof | .zugmaschineLangsam | .l17 | .auto | .motorradA2 | .lkwC1 | .motorradAVorbesitz | .lkw | .motorradADirekt | .bus => .verkehr
+  | .radKindersitz | .radfahrausweis | .radAllein | .radhelm | .kindersitz | .ebikeHelm | .moped | .motorradA1 | .traktor | .rollerHelm |
+    .aufsichtRad | .fuhrwerkHof | .reitenHof | .zugmaschineLangsam | .reitenAllein | .fuhrwerkLenken | .l17 | .auto | .motorradA2 | .lkwC1 | .motorradAVorbesitz | .lkw | .motorradADirekt | .bus => .verkehr
   | .behandlung | .piercing | .tattoo | .schoenheit | .tabak | .lebendspende | .sterbeverfuegung | .keimzellspende |
     .spitalsbeitrag | .solarium | .sterilisation | .ivfFrau | .eizellenDritter | .ivfPartner => .gesundheitKoerper
   | .fingerabdruck | .passSelbst | .aufenthaltstitelAusfolgung | .deutschVorZuzug | .idAustria | .staatsbuergerschaft | .waehlenNR | .waehlenEU | .waehlenLandtag |
@@ -1854,6 +1866,11 @@ theorem aufsichtRad_ab (n : Nat) :
     (StVO.Alter.mitfuehrenErlaubt n = true ↔ alter .aufsichtRad ≤ n) := by
   simp [StVO.Alter.aufsichtGenuegt, StVO.Alter.mitfuehrenErlaubt, alter]
 
+/-- § 65 Abs 3 StVO: Ein Kind darf man ohne Rad für mehrere Personen, nur mit Kindersitz, genau unter 8 am Rad mitführen (der achte Geburtstag selbst ist nicht geregelt). -/
+theorem radKindersitz_bis (n : Nat) :
+    StVO.Radverkehr.mitnahmeErlaubt 16 n false true false = ja ↔ n < alter .radKindersitz := by
+  by_cases h : n < 8 <;> simp [StVO.Radverkehr.mitnahmeErlaubt, alter, und, ofBool, h]
+
 /-- § 30 Abs 2 und 3 StVO: Bei Fuhren im Betrieb lenkt, wer geeignet ist, ein bespanntes Fahrzeug genau ab 12 und eine Zugmaschine bis 10 km/h genau ab 16. -/
 theorem wirtschaftsfuhre_ab (n : Nat) :
     (StVO.BesondereBenuetzer.darfWirtschaftsfuhreLenken .imBetrieb .bespannt n ja = ja ↔ alter .fuhrwerkHof ≤ n) ∧
@@ -1861,6 +1878,16 @@ theorem wirtschaftsfuhre_ab (n : Nat) :
   constructor
   · by_cases h : 12 ≤ n <;> simp [StVO.BesondereBenuetzer.darfWirtschaftsfuhreLenken, alter, und, ofBool, h]
   · by_cases h : 16 ≤ n <;> simp [StVO.BesondereBenuetzer.darfWirtschaftsfuhreLenken, alter, und, ofBool, h]
+
+/-- § 79 Abs 1 und § 70 Abs 1 StVO: Wer geeignet und des Reitens kundig ist, reitet auf der Straße ohne Begleitung genau ab 16, im landwirtschaftlichen Betrieb genau ab 12; ein Fuhrwerk lenkt man außerhalb der Ausbildung genau ab 16 (außer bei Wirtschaftsfuhren, § 30). -/
+theorem reitenUndFuhrwerk_ab (n : Nat) :
+    (StVO.Tiere.reitenErlaubt n none true ja = ja ↔ alter .reitenHof ≤ n) ∧
+    (StVO.Tiere.reitenErlaubt n none false ja = ja ↔ alter .reitenAllein ≤ n) ∧
+    (StVO.Fuhrwerk.darfLenken n false false = true ↔ alter .fuhrwerkLenken ≤ n) := by
+  refine ⟨?_, ?_, ?_⟩
+  · by_cases h : 12 ≤ n <;> by_cases h2 : 16 ≤ n <;> simp [StVO.Tiere.reitenErlaubt, alter, und, ofBool, h, h2] <;> omega
+  · by_cases h : 16 ≤ n <;> simp [StVO.Tiere.reitenErlaubt, alter, und, ofBool, h]
+  · simp [StVO.Fuhrwerk.darfLenken, alter]
 
 /-- § 17 Abs 1 KJBG: Um 22 Uhr darf außerhalb des Gastgewerbes genau unter 18 nicht gearbeitet werden (Nachtruhe). -/
 theorem nachtruhe_bis (n : Nat) :
