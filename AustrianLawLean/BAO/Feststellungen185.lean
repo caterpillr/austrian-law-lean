@@ -367,8 +367,7 @@ theorem bao_fortschreibung_frist :
     amtswegigerStichtag 2026 = ⟨2026, 1, 1⟩ := by
   decide
 
-/-- Monatsfrist aus der Rechtskraft am 7. Dezember 2026: 7. Jänner 2027; am 28. Februar 2027 (Sonntag) bei Rechtskraft am 28. Jänner:
-    Montag, 1. März. -/
+/-- Rechtskraft am 28. Jänner 2027: Die Monatsfrist endet am Sonntag, 28. Februar, letzter Tag ist Montag, 1. März. -/
 theorem bao_fortschreibung_wochenende :
     antragRechtzeitig kalender2026 2026 ⟨2027, 1, 28⟩ (some ⟨tagNr 2027 3 1, some (tagNr 2027 3 3)⟩) none = some .rechtzeitig ∧
     antragRechtzeitig kalender2026 2026 ⟨2027, 1, 28⟩ (some ⟨tagNr 2027 3 2, some (tagNr 2027 3 3)⟩) none = some .verspaetet := by
