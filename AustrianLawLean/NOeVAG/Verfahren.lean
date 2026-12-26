@@ -72,7 +72,7 @@ Abgefragt am 25. Dezember 2026 (`ris.py judikatur "VeranstaltungsG NÖ"`, Vwgh u
 * § 3 Abs 1 und 6 (Veranstalterbegriff, Verantwortlichkeit; die Anwesenheit nach Abs 3 in `NOeVAG.Betrieb`), § 7 Abs 1, 2, 6, 7.
 * § 8 Abs 1 bis 4, 6 bis 10 und § 8a im Übrigen; § 8b, § 8c, § 17a.
 * § 10 Abs 4 bis 6 (Verfahren, dingliche Wirkung, Verordnung); die Zuständigkeit für die Bewilligung der Stätte (Abs 3 und 3a)
-  steht in `NOeVAG.Betrieb.staetteBehoerde`.
+  steht in `NOeVAG.Betrieb.staetteBehoerde` und `technikBehoerde`.
 * § 12 Abs 2 bis 5 (Ankündigungsverbot, Zustellung, Sofortmaßnahmen, Befolgungspflicht).
 
 Keine Rechtsauskunft. Siehe README.

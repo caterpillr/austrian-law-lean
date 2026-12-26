@@ -7,7 +7,8 @@ import AustrianLawLean.Grundlagen.Datum
 Fassung: RIS, Landesrecht konsolidiert, geltende Fassung vom 26. Dezember 2026, Gesetzesnummer 20000630. Dokumentnummern:
 § 3 `LNO40070617` (ab 30. Jänner 2024), § 5 `LNO40070619` (ab 30. Jänner 2024), § 9 `LNO40082641`, § 10 `LNO40082642`,
 § 14 `LNO40082646`, § 15 `LNO40082647` (je ab 1. Jänner 2026), § 11 `LNO40005253` (ab 1. Jänner 2015), § 19 `LNO40020161`.
-Historisch: § 9 `LNO40005251` und § 14 `LNO40020168` (Fassung am 31. Dezember 2025). CC BY 4.0.
+Historisch: § 9 `LNO40005251` und § 14 `LNO40020168` (Fassung am 31. Dezember 2025; § 14 galt so ab 1. Jänner 2018, davor
+`LNO40005256` mit demselben Strafrahmen und derselben Z 9). CC BY 4.0.
 
 Wortlaut (Auszug, RIS):
 
@@ -29,8 +30,9 @@ Frist weiter, sofern nicht andere gesetzliche Bestimmungen gegenteiliges anordne
 ## Geltungsbeginn
 
 §§ 3 und 5 in dieser Fassung seit 30. Jänner 2024, §§ 9, 10, 14 und 15 seit 1. Jänner 2026 (LGBl. Nr. 104/2025). Die
-Funktionen liefern für frühere Tage `none`, ausgenommen `ankuendigungAm` und `strafnorm` (§ 9 und § 14 Abs 1 Z 9), die
-auch die frühere Fassung vom 1. Jänner 2015 bis 31. Dezember 2025 kennen: Dort mussten auch Wohnsitz oder Aufenthaltsort
+Funktionen liefern für frühere Tage `none`, ausgenommen `praesenzErfuellt` (ab 2015; § 3 Abs 3 Satz 2 lautete in
+`LNO40052133` gleich), `ankuendigungAm` und `strafnorm` (§ 9 und § 14 Abs 1 Z 9), die
+auch die frühere Fassung (§ 14: `LNO40005256`, `LNO40020168`) vom 1. Jänner 2015 bis 31. Dezember 2025 kennen: Dort mussten auch Wohnsitz oder Aufenthaltsort
 der Vertretungsberechtigten auf der Ankündigung stehen. Ältere Fassungen sind nicht gelesen.
 
 ## Rechtsprechung
@@ -60,8 +62,9 @@ und 19 fand sich kein Rechtssatz, der die hier modellierten Regeln auslegt; LVwG
 ## Nicht modelliert
 
 * § 14 Abs 2 (Verfall, Befugnis).
+* § 15 Abs 6 (Überwachungskosten), § 19 Abs 3 (Befristungen alter Bewilligungen).
 * § 3 Abs 4 bis 6 (in `NOeVAG.Verfahren`), § 5 Z 1, 2 und 4 bis 9 im Einzelnen (Inhalt der Anmeldung).
-* § 6 (Verfahren, Auflagen), § 8b, § 8c, § 10 Abs 3a, 4 bis 6, § 12 Abs 3 bis 5, § 13 (Filme), § 15 Abs 1 bis 3, 5,
+* § 6 (Verfahren, Auflagen), § 8b, § 8c, § 10 Abs 4 bis 6, § 12 Abs 3 bis 5, § 13 (Filme), § 15 Abs 1 bis 3, 5,
   § 16 bis § 18.
 
 Keine Rechtsauskunft. Siehe README.
@@ -133,19 +136,23 @@ def ankuendigungAm (a : Ankuendigung) (tag : Datum) : Option Bool :=
       else a.name && a.wohnsitzVeranstalter)
   else none
 
-/-- § 9 Satz 2: Unvollständige Ankündigungen dürfen ohne weiteres Verfahren entfernt und vernichtet werden. -/
-def entfernenErlaubt (a : Ankuendigung) (tag : Datum) : Option Bool := (ankuendigungAm a tag).map (!·)
+/-- § 9 Satz 2 und § 12 Abs 2: Unvollständige Ankündigungen dürfen ohne weiteres Verfahren entfernt und vernichtet werden;
+ebenso, sinngemäß, die Ankündigung einer untersagten Veranstaltung. -/
+def entfernenErlaubt (a : Ankuendigung) (untersagt : Bool) (tag : Datum) : Option Bool :=
+  (ankuendigungAm a tag).map (fun vollstaendig => !vollstaendig || untersagt)
 
 theorem ankuendigung_wohnsitz_vertreter :
     ankuendigungAm ⟨false, false, true, true, true, false⟩ ⟨2025, 12, 31⟩ = some false ∧
       ankuendigungAm ⟨false, false, true, true, true, false⟩ ⟨2026, 1, 1⟩ = some true ∧
       ankuendigungAm ⟨true, true, false, false, false, false⟩ ⟨2026, 6, 1⟩ = some true ∧
       ankuendigungAm ⟨true, false, false, false, false, false⟩ ⟨2026, 6, 1⟩ = some false ∧
-      entfernenErlaubt ⟨false, true, false, false, false, false⟩ ⟨2026, 6, 1⟩ = some true ∧
+      entfernenErlaubt ⟨false, true, false, false, false, false⟩ false ⟨2026, 6, 1⟩ = some true ∧
+      entfernenErlaubt ⟨true, true, false, false, false, false⟩ true ⟨2026, 6, 1⟩ = some true ∧
+      entfernenErlaubt ⟨true, true, false, false, false, false⟩ false ⟨2026, 6, 1⟩ = some false ∧
       ankuendigungAm ⟨true, true, false, false, false, false⟩ ⟨2014, 12, 31⟩ = none := by
   decide
 
-/-! ## § 10 Abs 3 und 3a: Zuständigkeit für die Bewilligung der Betriebsstätte -/
+/-! ## § 10 Abs 3: Zuständigkeit für die Bewilligung der Betriebsstätte -/
 
 /-- Die Behörde. -/
 inductive Behoerde where
@@ -165,15 +172,13 @@ structure Betriebsstaette where
   motorsportAusserhalbStVO : Bool
   themenparkOderGefaehrlicheTiere : Bool
   musikfestival : Bool
-  /-- Abs 3a: besondere technische Betriebseinrichtungen oder -mittel (Bühnenmaschinerie, Pyrotechnik …). -/
-  besondereTechnik : Bool
 
-/-- § 10 Abs 3 und 3a: wer bewilligt die Betriebsstätte? `none` vor dem 1. Jänner 2026. -/
+/-- § 10 Abs 3: wer bewilligt die Betriebsstätte? `none` vor dem 1. Jänner 2026. -/
 def staetteBehoerde (s : Betriebsstaette) (tag : Datum) : Option Behoerde :=
   if gilt inKraft2026 tag then
     some (
       if s.mehrereBezirke || s.imUmherziehen || s.motorsportAusserhalbStVO || s.themenparkOderGefaehrlicheTiere
-          || (s.musikfestival && decide (50000 < s.besucherGleichzeitig)) || s.besondereTechnik then .landesregierung
+          || (s.musikfestival && decide (50000 < s.besucherGleichzeitig)) then .landesregierung
       else if s.mehrereGemeinden || decide (3000 < s.besucherGleichzeitig) || s.schaumStyroporParty then
         .bezirksverwaltungsbehoerde
       else .gemeinde)
@@ -182,22 +187,36 @@ def staetteBehoerde (s : Betriebsstaette) (tag : Datum) : Option Behoerde :=
 /-- § 10 Abs 3: 3 000 Besucher sind noch Sache der Gemeinde, 3 001 der Bezirksverwaltungsbehörde; ein Musikfestival mit genau
 50 000 bleibt beim Bezirk. -/
 theorem staette_grenzen :
-    staetteBehoerde ⟨false, false, 3000, false, false, false, false, false, false⟩ ⟨2026, 6, 1⟩ = some .gemeinde ∧
-      staetteBehoerde ⟨false, false, 3001, false, false, false, false, false, false⟩ ⟨2026, 6, 1⟩ = some .bezirksverwaltungsbehoerde ∧
-      staetteBehoerde ⟨false, false, 50000, false, false, false, false, true, false⟩ ⟨2026, 6, 1⟩ = some .bezirksverwaltungsbehoerde ∧
-      staetteBehoerde ⟨false, false, 50001, false, false, false, false, true, false⟩ ⟨2026, 6, 1⟩ = some .landesregierung ∧
-      staetteBehoerde ⟨false, false, 100, false, false, false, false, false, true⟩ ⟨2026, 6, 1⟩ = some .landesregierung ∧
-      staetteBehoerde ⟨false, false, 100, true, false, false, false, false, false⟩ ⟨2026, 6, 1⟩ = some .bezirksverwaltungsbehoerde ∧
-      staetteBehoerde ⟨true, false, 100, false, false, false, false, false, false⟩ ⟨2025, 12, 31⟩ = none := by
+    staetteBehoerde ⟨false, false, 3000, false, false, false, false, false⟩ ⟨2026, 6, 1⟩ = some .gemeinde ∧
+      staetteBehoerde ⟨false, false, 3001, false, false, false, false, false⟩ ⟨2026, 6, 1⟩ = some .bezirksverwaltungsbehoerde ∧
+      staetteBehoerde ⟨false, false, 50000, false, false, false, false, true⟩ ⟨2026, 6, 1⟩ = some .bezirksverwaltungsbehoerde ∧
+      staetteBehoerde ⟨false, false, 50001, false, false, false, false, true⟩ ⟨2026, 6, 1⟩ = some .landesregierung ∧
+      staetteBehoerde ⟨false, false, 100, false, true, false, false, false⟩ ⟨2026, 6, 1⟩ = some .landesregierung ∧
+      staetteBehoerde ⟨false, false, 100, true, false, false, false, false⟩ ⟨2026, 6, 1⟩ = some .bezirksverwaltungsbehoerde ∧
+      staetteBehoerde ⟨true, false, 100, false, false, false, false, false⟩ ⟨2025, 12, 31⟩ = none := by
   decide
 
-/-! ## § 15 Abs 4 und 6: Räumung und Überwachungskosten -/
+/-- § 10 Abs 3a: Für besondere technische Betriebseinrichtungen oder -mittel (Bühnenmaschinerie, Drehbühnen, Personenbeförderung,
+pyrotechnische Einrichtungen …; eine nach dem Pyrotechnikgesetz 2010 bewilligungspflichtige pyrotechnische
+Einrichtung zählt nicht und ist bei der Eingabe nicht mitzuzählen) ist die Landesregierung zuständig; die Zuständigkeit für die Stätte selbst bleibt die des
+Abs 3. `none` vor dem 1. Jänner 2026 oder wenn keine solche Einrichtung vorgesehen ist. -/
+def technikBehoerde (besondereTechnik : Bool) (tag : Datum) : Option Behoerde :=
+  if gilt inKraft2026 tag && besondereTechnik then some .landesregierung else none
+
+theorem technik_beispiele :
+    technikBehoerde true ⟨2026, 6, 1⟩ = some .landesregierung ∧ technikBehoerde false ⟨2026, 6, 1⟩ = none ∧
+      technikBehoerde true ⟨2025, 12, 31⟩ = none := by
+  decide
+
+/-! ## § 15 Abs 4: Räumung -/
 
 /-- Die Gründe der Z 1 bis 5. -/
 structure Raeumungsgruende where
   untersagungsgrund : Bool
   unzumutbareBelaestigung : Wertung
   unmittelbareGefahr : Wertung
+  /-- Z 3 zweite Alternative: öffentliche Ruhe, Ordnung und Sicherheit gefährdet. -/
+  ordnungGefaehrdet : Wertung
   hoechstzahlUeberschritten : Bool
   jugendschutzVerletzt : Bool
 
@@ -205,15 +224,16 @@ structure Raeumungsgruende where
 def raeumungErlaubt (g : Raeumungsgruende) (tag : Datum) : Option Wertung :=
   if gilt inKraft2026 tag then
     some (Wertung.oder (.ofBool g.untersagungsgrund)
-      (Wertung.oder g.unzumutbareBelaestigung (Wertung.oder g.unmittelbareGefahr
-        (Wertung.oder (.ofBool g.hoechstzahlUeberschritten) (.ofBool g.jugendschutzVerletzt)))))
+      (Wertung.oder g.unzumutbareBelaestigung (Wertung.oder g.unmittelbareGefahr (Wertung.oder g.ordnungGefaehrdet
+        (Wertung.oder (.ofBool g.hoechstzahlUeberschritten) (.ofBool g.jugendschutzVerletzt))))))
   else none
 
 theorem raeumung_beispiele :
-    raeumungErlaubt ⟨false, .nein, .nein, false, false⟩ ⟨2026, 6, 1⟩ = some .nein ∧
-      raeumungErlaubt ⟨false, .nein, .nein, true, false⟩ ⟨2026, 6, 1⟩ = some .ja ∧
-      raeumungErlaubt ⟨false, .offen, .nein, false, false⟩ ⟨2026, 6, 1⟩ = some .offen ∧
-      raeumungErlaubt ⟨false, .offen, .nein, false, true⟩ ⟨2026, 6, 1⟩ = some .ja := by
+    raeumungErlaubt ⟨false, .nein, .nein, .nein, false, false⟩ ⟨2026, 6, 1⟩ = some .nein ∧
+      raeumungErlaubt ⟨false, .nein, .nein, .ja, false, false⟩ ⟨2026, 6, 1⟩ = some .ja ∧
+      raeumungErlaubt ⟨false, .nein, .nein, .nein, true, false⟩ ⟨2026, 6, 1⟩ = some .ja ∧
+      raeumungErlaubt ⟨false, .offen, .nein, .nein, false, false⟩ ⟨2026, 6, 1⟩ = some .offen ∧
+      raeumungErlaubt ⟨false, .offen, .nein, .nein, false, true⟩ ⟨2026, 6, 1⟩ = some .ja := by
   decide
 
 /-! ## § 14: Strafen -/
@@ -261,7 +281,7 @@ theorem ankuendigung_strafe :
       ankuendigungsUebertretung ⟨false, false, true, true, true, false⟩ ⟨2026, 1, 1⟩ = some .keine := by
   decide
 
-/-! ## § 19 Abs 1 und 3: Übergang -/
+/-! ## § 19 Abs 1: Übergang -/
 
 /-- § 19 Abs 1: Alte Genehmigungen gelten bis zum Ablauf ihrer Frist weiter, ohne Frist unbefristet, soweit nichts anderes
 angeordnet ist. -/

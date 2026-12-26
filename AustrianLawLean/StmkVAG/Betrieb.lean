@@ -43,15 +43,18 @@ Abgefragt am 26. Dezember 2026 (`ris.py judikatur "VeranstaltungsG Stmk 2012"`, 
 * **LVwG Steiermark 2. 11. 2023, LVwG 43.19-6636/2022-21** (`ECLI:AT:LVWGST:2023:LVwG.43.19.6636.2022.21`), zu § 18 Abs 2 Z 2:
   »dass das Steiermärkische Veranstaltungsgesetz keinen Untersagungstatbestand für eine bewilligungspflichtige, aber nicht
   bewilligte Änderung einer bewilligten Veranstaltungsstätte vorsieht«. Das Modell folgt dem (`aenderung_nicht_untersagbar`); die Sanktion ist die Strafe nach § 29 Abs 1 Z 15.
+* **LVwG Steiermark 10. 5. 2023, LVwG 43.19-6636/2022-12** (zu § 15 Abs 7 Z 1 lit d) betrifft die Bewilligungsvoraussetzungen
+  und die Untersagung ohne Rechtsgrundlage; die Voraussetzungen sind hier nicht modelliert.
 * **VwGH 12. 9. 2017, Ra 2017/02/0173** (`ECLI:AT:VWGH:2017:RA2017020173.L01`): Die Pflicht des Bewilligungsinhabers, für die
   Einhaltung von Auflagen zu sorgen, ist keine sanktionslose Empfehlung (die Entscheidung zitiert die Strafnorm als § 21
-  Abs 1 Z 1; heute ist es § 29 Abs 1 Z 1).
+  Abs 1 Z 1; die geltende Strafbestimmung für Auflagen ist § 29 Abs 1 Z 1).
 * **VwGH 13. 8. 2024, Ra 2022/02/0217** (zu § 8 Abs 7 und § 29 Abs 1 Z 5): in `StmkVAG.Anzeige` und `StmkVAG.Verfahren`.
 
 ## Befunde
 
 * **Eine wesentliche Änderung ohne Bewilligung wird bestraft, nicht untersagt** (`aenderung_nicht_untersagbar`, `aenderung_ist_strafbar`).
-* **Die Bewilligung einer Stätte erlischt nur durch Fristablauf oder Verzicht,** nicht durch den Tod des Inhabers
+* **Eine Bewilligung nach diesem Gesetz erlischt nach § 22 Abs 2 durch Fristablauf oder Verzicht,** nicht durch den Tod des Inhabers
+  (für alte Betriebsstätten kommt § 31 Abs 3 Z 2 dazu)
   (`stmk_staette_erloeschen`); die Veranstalterberechtigung dagegen auch durch Tod (`stmk_veranstaltung_erloeschen`).
 * **Die Lärmwerte sind nur eine Untergrenze für das Urteil ‚unzumutbar‘:** Darunter ist nichts entschieden
   (`laerm_darunter_offen`).
@@ -64,11 +67,13 @@ Abgefragt am 26. Dezember 2026 (`ris.py judikatur "VeranstaltungsG Stmk 2012"`, 
    mindestens zwanzigmal über 99 dB. Unterhalb aller Werte ist die Zumutbarkeit nach § 15 Abs 7 und § 16 Abs 1 zu prüfen
    (`offen`).
 2. **§ 18 Abs 2 und 3:** ‚insbesondere‘ in Abs 2: Trifft weder Z 1 noch Z 2 zu und liegt kein gleichartiger Ersatz vor, ist
-   `offen`; Abs 3 (‚jedenfalls‘) geht Abs 2 vor.
+   `offen`; Abs 3 (‚jedenfalls‘) betrifft den Ersatz selbst und geht Abs 2 Z 2 vor, nicht aber den nicht umfassten
+   Veranstaltungstagen der Z 1 (dann `offen`).
 3. **§ 20 Abs 1:** Die Frist der Bewilligung (höchstens zehn Jahre) ist die Eingabe; das Modell begrenzt nur.
-4. **§ 17 Abs 2:** ‚Innerhalb von zwei Monaten nach Ablauf eines jeden Kalenderjahres‘ endet mit dem letzten Februartag des
-   Folgejahres; die Verschiebung nach § 33 Abs 2 AVG ist offen gelassen (die Vorlage ist keine Eingabe im Verfahren).
-5. **§ 29:** Die Geldstrafe fließt der Gemeinde nach Abs 3 zu; Ersatzfreiheitsstrafe höchstens zwei Wochen nach § 16 Abs 2 VStG,
+4. **§ 16 Abs 4 und § 17 Abs 2:** ‚Innerhalb von‘ vier bzw. zwei Monaten endet am entsprechenden Monatsende; ob ein freier
+   letzter Tag nach § 33 Abs 2 AVG verschiebt, ist offen (beide Enden gerechnet).
+5. **§ 29:** Nach Abs 3 fließt die Geldstrafe der Gemeinde der Begehung zu, wenn sie für Meldung, Anzeige oder Bewilligung der
+   Veranstaltung oder Betriebsstätte im eigenen Wirkungsbereich zuständig ist; Ersatzfreiheitsstrafe höchstens zwei Wochen nach § 16 Abs 2 VStG,
    weil das Gesetz keine Freiheitsstrafe androht (aus dem VStG, nicht aus diesem Gesetz).
 
 ## Nicht modelliert
@@ -87,6 +92,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.StmkVAG.Betrieb
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Liegt `tag` am oder nach dem Inkrafttreten? -/
@@ -223,10 +229,12 @@ theorem laerm_darunter_offen (m : Messung) (tag : Datum) (h : gilt inKraft2012 t
     (h2 : m.maximal ≤ 1150) (h3 : m.mittel24h ≤ 800) (h4 : m.ueber99Tags ≤ 19) : laermUnzumutbar m tag = some .offen := by
   simp [laermUnzumutbar, h, Nat.not_lt.2 h1, Nat.not_lt.2 h2, Nat.not_lt.2 h3, Nat.not_lt.2 h4]
 
-/-- § 16 Abs 4: Der Bericht ist innerhalb von vier Monaten nach Ablauf des Betriebsjahres vorzulegen (letzter Tag, ohne
-Verschiebung gerechnet). -/
-def betriebsberichtBis (betriebsjahrEnde : Datum) : Option Datum :=
-  if gilt inKraft2012 betriebsjahrEnde then some (Datum.plusMonate betriebsjahrEnde 4) else none
+/-- § 16 Abs 4: Der Bericht ist innerhalb von vier Monaten nach Ablauf des Betriebsjahres vorzulegen. Ob ein freier letzter Tag
+verschiebt, sagt das Gesetz nicht: bis zum rechnerischen Ende `ja`, nach dem verschobenen `nein`, dazwischen `offen`. -/
+def betriebsberichtRechtzeitig (betriebsjahrEnde vorgelegt : Datum) : Option Wertung :=
+  if gilt inKraft2012 betriebsjahrEnde then
+    some (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate betriebsjahrEnde 4) vorgelegt)
+  else none
 
 /-- § 17 Abs 1: Stätten auf öffentlichem Gut oder beim Inkrafttreten genutzte Stätten über 10 000 Personen: Nur die
 Voraussetzungen nach § 15 Abs 7 Z 1 lit a bis c und Z 2 bis 4 zählen, wenn die fünf Kriterien überwiegend nachgewiesen
@@ -246,15 +254,22 @@ theorem grossstaette_grenze :
       nurEingeschraenkteVoraussetzungen false false 20000 .ja ⟨2026, 6, 1⟩ = some .nein := by
   decide
 
-/-- § 17 Abs 2: Lärmmessergebnisse jährlich bis zum Ende des zweiten Monats nach Ablauf des Kalenderjahres. -/
-def laermberichtBis (messjahr : Nat) : Option Datum :=
+/-- § 17 Abs 2: Lärmmessergebnisse jährlich bis zum Ende des zweiten Monats nach Ablauf des Kalenderjahres; die Verschiebung eines
+freien letzten Tages ist wie bei § 16 Abs 4 offen. -/
+def laermberichtRechtzeitig (messjahr : Nat) (vorgelegt : Datum) : Option Wertung :=
   if gilt inKraft2015 ⟨messjahr, 12, 31⟩ then
-    some ⟨messjahr + 1, 2, if (messjahr + 1) % 4 == 0 && ((messjahr + 1) % 100 != 0 || (messjahr + 1) % 400 == 0) then 29 else 28⟩
+    some (rechtzeitigMitOderOhneVerschiebung
+      ⟨messjahr + 1, 2, if (messjahr + 1) % 4 == 0 && ((messjahr + 1) % 100 != 0 || (messjahr + 1) % 400 == 0) then 29 else 28⟩
+      vorgelegt)
   else none
 
+/-- 28. Februar 2027 ist ein Sonntag: der 1. März ist offen, der 2. März verspätet. -/
 theorem berichtstermine :
-    laermberichtBis 2027 = some ⟨2028, 2, 29⟩ ∧ laermberichtBis 2026 = some ⟨2027, 2, 28⟩ ∧ laermberichtBis 2014 = none ∧
-      betriebsberichtBis ⟨2027, 10, 31⟩ = some ⟨2028, 2, 29⟩ := by
+    laermberichtRechtzeitig 2026 ⟨2027, 2, 28⟩ = some .ja ∧ laermberichtRechtzeitig 2026 ⟨2027, 3, 1⟩ = some .offen ∧
+      laermberichtRechtzeitig 2026 ⟨2027, 3, 2⟩ = some .nein ∧ laermberichtRechtzeitig 2027 ⟨2028, 2, 29⟩ = some .ja ∧
+      laermberichtRechtzeitig 2014 ⟨2015, 2, 1⟩ = none ∧
+      betriebsberichtRechtzeitig ⟨2027, 10, 31⟩ ⟨2028, 2, 29⟩ = some .ja ∧
+      betriebsberichtRechtzeitig ⟨2027, 10, 31⟩ ⟨2028, 3, 2⟩ = some .nein := by
   decide +kernel
 
 /-! ## § 18: Wesentliche Änderung -/
@@ -263,7 +278,8 @@ theorem berichtstermine :
 structure Aenderung where
   /-- Z 1: Veranstaltungstage im Kalenderjahr mit nicht von der Bewilligung umfassten Veranstaltungen. -/
   fremdeVeranstaltungstage : Nat
-  /-- Z 2: nachteilige Auswirkungen möglich. -/
+  /-- Z 2: nachteilige Auswirkungen auf Leben, Gesundheit, Sicherheit, Eigentum oder dingliche Rechte möglich; nach LVwG Steiermark
+  43.19-6636/2022-21 zählt dazu auch eine unzumutbare Belästigung. -/
   nachteiligMoeglich : Bool
   /-- Abs 3: gleichartiger Ersatz von Anlagen oder Ausstattungen. -/
   gleichartigerErsatz : Bool
@@ -271,15 +287,16 @@ structure Aenderung where
 /-- § 18 Abs 2 und 3: wesentlich? `none` vor dem 1. November 2012. -/
 def aenderungWesentlich (a : Aenderung) (tag : Datum) : Option Wertung :=
   if gilt inKraft2012 tag then
-    some (if a.gleichartigerErsatz then .nein
+    some (if a.gleichartigerErsatz then (if decide (3 < a.fremdeVeranstaltungstage) then .offen else .nein)
       else if decide (3 < a.fremdeVeranstaltungstage) || a.nachteiligMoeglich then .ja else .offen)
   else none
 
 /-- § 18 Abs 2 Z 1: Drei Veranstaltungstage sind noch nicht wesentlich aus diesem Grund, vier schon; der gleichartige Ersatz ist
-jedenfalls unwesentlich (Abs 3). -/
+jedenfalls unwesentlich (Abs 3), erledigt aber nicht die fremden Veranstaltungstage (dann `offen`). -/
 theorem aenderung_grenze :
     aenderungWesentlich ⟨3, false, false⟩ ⟨2026, 6, 1⟩ = some .offen ∧ aenderungWesentlich ⟨4, false, false⟩ ⟨2026, 6, 1⟩ = some .ja ∧
-      aenderungWesentlich ⟨10, true, true⟩ ⟨2026, 6, 1⟩ = some .nein ∧ aenderungWesentlich ⟨0, true, false⟩ ⟨2026, 6, 1⟩ = some .ja := by
+      aenderungWesentlich ⟨3, true, true⟩ ⟨2026, 6, 1⟩ = some .nein ∧
+      aenderungWesentlich ⟨10, false, true⟩ ⟨2026, 6, 1⟩ = some .offen ∧ aenderungWesentlich ⟨0, true, false⟩ ⟨2026, 6, 1⟩ = some .ja := by
   decide
 
 /-! ## § 20 und § 21: Betrieb, Überprüfung, Untersagung -/
@@ -301,29 +318,23 @@ theorem pruefung_beispiele :
   decide +kernel
 
 /-- § 20 Abs 3 und 4: Was die Prüfstelle mit ihrem Ergebnis tut. -/
-inductive Pruefergebnis where
-  /-- Prüfbescheinigung, unverzüglich an die Behörde. -/
-  | bescheinigung
-  /-- Bericht mit Frist zur Behebung. -/
-  | berichtMitFrist
-  /-- Prüfbericht samt Sachverhaltsdarstellung an die Behörde. -/
-  | berichtAnBehoerde
-  /-- unverzügliche Verständigung der Behörde (Gefahr für Sicherheit oder Gesundheit). -/
-  | sofortVerstaendigen
+structure Pruefergebnis where
+  /-- unverzügliche Verständigung der Behörde (Mangel, der Sicherheit oder Gesundheit gefährdet). -/
+  sofortVerstaendigen : Bool
+  /-- Prüfbescheinigung an die Behörde (keine Mängel oder fristgerecht behoben). -/
+  bescheinigung : Bool
+  /-- Prüfbericht samt Sachverhaltsdarstellung an die Behörde (nicht fristgerecht behoben). -/
+  berichtAnBehoerde : Bool
   deriving DecidableEq, Repr
 
-/-- § 20 Abs 3 und 4: Mängel, die Leben oder Gesundheit gefährden, sind sofort zu melden; nicht fristgerecht behobene gehen an die
-Behörde; ohne Mängel oder nach fristgerechter Behebung gibt es die Bescheinigung. -/
-def pruefergebnis (maengel gefaehrdend fristAbgelaufen behoben : Bool) : Pruefergebnis :=
-  if maengel && gefaehrdend then .sofortVerstaendigen
-  else if !maengel || behoben then .bescheinigung
-  else if fristAbgelaufen then .berichtAnBehoerde
-  else .berichtMitFrist
+/-- § 20 Abs 3 und 4: Die drei Pflichten bestehen nebeneinander. -/
+def pruefergebnis (maengel gefaehrdend fristAbgelaufen fristgerechtBehoben : Bool) : Pruefergebnis :=
+  ⟨maengel && gefaehrdend, !maengel || fristgerechtBehoben, maengel && fristAbgelaufen && !fristgerechtBehoben⟩
 
 theorem pruefergebnis_beispiele :
-    pruefergebnis false false false false = .bescheinigung ∧ pruefergebnis true true false false = .sofortVerstaendigen ∧
-      pruefergebnis true false false false = .berichtMitFrist ∧ pruefergebnis true false true false = .berichtAnBehoerde ∧
-      pruefergebnis true false true true = .bescheinigung := by
+    pruefergebnis false false false false = ⟨false, true, false⟩ ∧ pruefergebnis true true false false = ⟨true, false, false⟩ ∧
+      pruefergebnis true true false true = ⟨true, true, false⟩ ∧ pruefergebnis true false false false = ⟨false, false, false⟩ ∧
+      pruefergebnis true false true false = ⟨false, false, true⟩ ∧ pruefergebnis true false true true = ⟨false, true, false⟩ := by
   decide
 
 /-- § 21 Abs 4 Z 1 bis 3: Die Behörde ‚hat‘ den Betrieb zu untersagen. `none` vor dem 1. November 2012. -/
@@ -348,16 +359,17 @@ inductive Sanktion where
   | strafe (hoechstCent : Nat)
   deriving DecidableEq, Repr
 
-/-- § 29 Abs 1 und 2: 15 000 Euro, ein bloßer Versuch ist mangels Anordnung nicht strafbar (§ 8 Abs 1 VStG); `none` vor dem
+/-- § 29 Abs 1 und 2: 15 000 Euro; ein bloßer Versuch ist mangels Anordnung nicht strafbar (§ 8 Abs 1 VStG), ebenso eine gerichtlich
+strafbare Tat (§ 22 Abs 1 VStG: nicht nach diesem Gesetz). `none` vor dem
 1. Jänner 2014. -/
-def strafnorm (vollendet : Bool) (tag : Datum) : Option Sanktion :=
-  if gilt inKraft2014 tag then some (if vollendet then .strafe 1500000 else .keine) else none
+def strafnorm (vollendet gerichtlichStrafbar : Bool) (tag : Datum) : Option Sanktion :=
+  if gilt inKraft2014 tag then some (if vollendet && !gerichtlichStrafbar then .strafe 1500000 else .keine) else none
 
 /-- § 29 Abs 1 Z 15: Wesentliche Änderungen ohne Bewilligung nach § 18 sind eine Übertretung. -/
-def aenderungOhneBewilligungStraf (wesentlich : Wertung) (bewilligt : Bool) (tag : Datum) : Option (Option Sanktion) :=
+def aenderungOhneBewilligungStraf (wesentlich : Wertung) (bewilligt gerichtlichStrafbar : Bool) (tag : Datum) : Option (Option Sanktion) :=
   if gilt inKraft2014 tag then
-    some (if bewilligt then some .keine else match wesentlich with
-      | .ja => strafnorm true tag
+    some (if bewilligt || gerichtlichStrafbar then some .keine else match wesentlich with
+      | .ja => strafnorm true gerichtlichStrafbar tag
       | .nein => some .keine
       | .offen => none)
   else none
@@ -369,15 +381,18 @@ theorem aenderung_nicht_untersagbar (u : Untersagung) (b : Bool) (tag : Datum) :
 
 /-- § 29 Abs 1 Z 15: Die unbewilligte wesentliche Änderung ist eine Übertretung. -/
 theorem aenderung_ist_strafbar :
-    aenderungOhneBewilligungStraf .ja false ⟨2026, 6, 1⟩ = some (some (.strafe 1500000)) ∧
-      aenderungOhneBewilligungStraf .ja true ⟨2026, 6, 1⟩ = some (some .keine) ∧
-      aenderungOhneBewilligungStraf .offen false ⟨2026, 6, 1⟩ = some none ∧
-      strafnorm false ⟨2026, 6, 1⟩ = some .keine := by
+    aenderungOhneBewilligungStraf .ja false false ⟨2026, 6, 1⟩ = some (some (.strafe 1500000)) ∧
+      aenderungOhneBewilligungStraf .ja true false ⟨2026, 6, 1⟩ = some (some .keine) ∧
+      aenderungOhneBewilligungStraf .ja false true ⟨2026, 6, 1⟩ = some (some .keine) ∧
+      aenderungOhneBewilligungStraf .offen false false ⟨2026, 6, 1⟩ = some none ∧
+      aenderungOhneBewilligungStraf .offen false true ⟨2026, 6, 1⟩ = some (some .keine) ∧
+      strafnorm false false ⟨2026, 6, 1⟩ = some .keine := by
   decide
 
 /-! ## § 31 Abs 3 und 4: Übergang -/
 
-/-- § 31 Abs 3 Z 2: Eine alte Betriebsstätte erlischt, wenn die Prüfbescheinigung nicht innerhalb von fünf Jahren ab
+/-- § 31 Abs 3 Z 2: Eine alte Betriebsstätte erlischt, wenn die Prüfbescheinigung (`vorgelegtAm`: eine, die auch die Einhaltung oder
+Nachrüstung der Mindeststandards bestätigt) nicht innerhalb von fünf Jahren ab
 Inkrafttreten der Verordnung über die Mindeststandards vorgelegt wurde. `none`, wenn deren Tag nicht angegeben ist (die
 Verordnung ist nicht gelesen) oder vor dem 1. November 2012 liegt. -/
 def altstaetteErloschen (verordnungInKraft : Option Datum) (vorgelegtAm : Option Datum) (stichtag : Datum) : Option Bool :=

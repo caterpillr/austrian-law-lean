@@ -17,15 +17,17 @@ open AustrianLawLean.Grundlagen (Datum)
 /-- **Frage:** Ich betreibe in Kärnten ein Gasthaus und will dort ein kleines Konzert veranstalten, das nicht mehr Vorkehrungen
 braucht als mein normaler Betrieb. Brauche ich für den Raum eine Veranstaltungsstättengenehmigung?
     **Antwort:** Nein: Räume gewerberechtlich bewilligter Gastgewerbebetriebe sind ausgenommen, solange die Veranstaltung nicht
-    über den Rahmen des regelmäßigen Betriebs hinausgeht (§ 9 Abs 3 lit b K-VAG 2010). Ob die Veranstaltung selbst eine
+    über den Rahmen des regelmäßigen Betriebs hinausgeht (§ 9 Abs 3 lit b K-VAG 2010). Veranstaltungseinrichtungen (etwa eine
+    Tribüne) sind davon nicht erfasst. Ob die Veranstaltung selbst eine
     Bewilligung braucht, ist eine andere Frage. -/
 theorem frage_ktn_gasthaus :
-    KtnVAG.Betrieb.genehmigungNoetig ⟨false, false, true, true, false, false⟩ ⟨2026, 12, 26⟩ = some .nein := by
+    KtnVAG.Betrieb.genehmigungNoetig ⟨false, false, false, true, true, false, false⟩ ⟨2026, 12, 26⟩ = some .nein := by
   decide
 
 /-- **Frage:** Ich habe in Kärnten angefangen, eine Veranstaltung ohne die nötige Bewilligung durchzuführen; die Behörde hat
 sie verhindert, bevor sie stattfand. Kann ich trotzdem bestraft werden?
-    **Antwort:** Ja: § 30 Abs 3 K-VAG 2010 erklärt den Versuch für strafbar, mit Geldstrafe bis 7 260 Euro. Wer die Ausführung
+    **Antwort:** Ja, wenn ich vorsätzlich gehandelt habe (§ 8 Abs 1 VStG): § 30 Abs 3 K-VAG 2010 erklärt den Versuch für strafbar, mit
+    Geldstrafe bis 7 260 Euro. Wer die Ausführung
     aus freien Stücken aufgibt, wird nach § 8 Abs 2 VStG nicht wegen Versuchs bestraft. Annahme: Die Tat ist weder
     gerichtlich strafbar noch anderswo strenger bedroht. -/
 theorem frage_ktn_versuch :
@@ -53,15 +55,17 @@ Gemeinde die Betriebsstätte?
     **Antwort:** Nein: Über 3 000 gleichzeitige Besucher ist die Bezirksverwaltungsbehörde zuständig (§ 10 Abs 3 Z 2 lit b NÖ
     Veranstaltungsgesetz), solange kein Fall der Landesregierung vorliegt. -/
 theorem frage_noe_halle :
-    NOeVAG.Betrieb.staetteBehoerde ⟨false, false, 3200, false, false, false, false, false, false⟩ ⟨2026, 12, 26⟩ =
+    NOeVAG.Betrieb.staetteBehoerde ⟨false, false, 3200, false, false, false, false, false⟩ ⟨2026, 12, 26⟩ =
       some .bezirksverwaltungsbehoerde := by
   decide
 
 /-- **Frage:** Wir haben in der Steiermark ohne Bewilligung eine wesentliche Änderung an unserer bewilligten Halle
 vorgenommen. Kann uns die Behörde deshalb eine Veranstaltung mit Bescheid untersagen (bei sonst bewilligter und gemeldeter
 Veranstaltung)?
+    Vorausgesetzt, die Veranstaltung selbst bleibt von der Bewilligung umfasst.
     **Antwort:** Nein: § 14 Abs 4 nennt die unbewilligte Änderung nicht, so auch LVwG Steiermark 43.19-6636/2022-21. Sie ist
-    aber nach § 29 Abs 1 Z 15 strafbar. Ein Betriebsverbot kommt nur aus den Gründen des § 21 Abs 4 in Betracht. -/
+    aber nach § 29 Abs 1 Z 15 strafbar. Bei Verstößen oder unmittelbarer Gefahr greifen § 14 Abs 5 und 6
+    (Behebungsauftrag, Abbruch); ein Betriebsverbot kommt aus den Gründen des § 21 Abs 4 in Betracht. -/
 theorem frage_stmk_aenderung :
     StmkVAG.Betrieb.untersagungPflicht ⟨false, false, false, false, false, true⟩ ⟨2026, 12, 26⟩ = some false := by
   decide
@@ -69,15 +73,16 @@ theorem frage_stmk_aenderung :
 /-- **Frage:** Unsere Motorsportanlage in der Steiermark hält alle Höchstwerte des § 16 Abs 2 ein. Ist die Lärmbelästigung
 damit zumutbar?
     **Antwort:** Offen. Überschreitet ein Wert, ist sie jedenfalls unzumutbar. Darunter entscheidet die Behörde nach § 15 Abs 7
-    und § 16 Abs 1 (volkswirtschaftlicher Nutzen, Tradition, Nutzungszeiten u. a.). -/
+    und § 16 Abs 1 (volkswirtschaftlicher Nutzen, Tradition, Nutzungszeiten u. a.); bei Stätten nach § 17 Abs 1 (beim Inkrafttreten am
+    1. November 2012 genutzt; öffentliches Gut oder über 10 000 Personen mit nachgewiesenen Kriterien) zählt § 15 Abs 7 Z 1 lit d nicht. -/
 theorem frage_stmk_laerm :
     StmkVAG.Betrieb.laermUnzumutbar ⟨640, 1100, 790, 10⟩ ⟨2026, 12, 26⟩ = some .offen := by
   decide
 
 /-- **Frage:** Der Inhaber einer bewilligten Veranstaltungsstätte in der Steiermark ist gestorben. Ist die Bewilligung damit
 erloschen?
-    **Antwort:** Nein: Die Stättenbewilligung erlischt nur durch Fristablauf oder Verzicht (§ 22 Abs 2), der Wechsel des Inhabers
-    berührt sie nicht (Abs 1); die Erben haben ihn der Behörde zu melden. -/
+    **Antwort:** Nein: Die Stättenbewilligung erlischt nach § 22 Abs 2 durch Fristablauf oder Verzicht; der Wechsel des Inhabers berührt die
+    Bescheide nicht und ist der Behörde unverzüglich zu melden (Abs 1). -/
 theorem frage_stmk_tod :
     StmkVAG.Betrieb.staettenberechtigungErloschen ⟨false, false, true⟩ ⟨2026, 12, 26⟩ = some false := by
   decide
