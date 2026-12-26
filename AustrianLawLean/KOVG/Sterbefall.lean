@@ -20,7 +20,8 @@ Zitate:
 
 ## Geltungsbeginn
 
-§ 47 und § 48 in der Fassung seit 1. 1. 2002 (§ 115 Abs 6 Z 2), davor `none`. § 113k seit 1. 7. 2015 (§ 115 Abs 16 Z 1).
+§ 47 und § 48 in der Fassung seit 1. 1. 2002 (§ 115 Abs 6 Z 2); die Betragsfunktionen geben davor `none`, die Prüfungen der
+Bezugsberechtigung (`vierteljahrBerechtigt`) und `anrechnung` prüfen die Fassung nicht. § 113k seit 1. 7. 2015 (§ 115 Abs 16 Z 1).
 Übergangsregel einer früheren Novelle: Für Todesfälle vor 1978 gilt § 48 in der alten Fassung; sie liegen vor dem gerechneten
 Zeitraum.
 
@@ -104,7 +105,8 @@ theorem diaet_beispiele :
     diaetCent ⟨2026, 1, 1⟩ true true false .nierenMitDialyse = none ∧
     diaetCent ⟨2026, 1, 1⟩ false true true .nierenMitDialyse = none := by decide
 
-/-- § 46b Abs 2 Satz 1: Bei mehreren Versorgungsleistungen gebührt der Zuschuss nur zu einer.
+/-- § 46b Abs 2 Satz 1 (ausgewiesen, die Funktion ist nur `min`): Bei mehreren Versorgungsleistungen gebührt der Zuschuss nur
+zu einer.
 @key 10008166/p46b/abs2 -/
 def diaetAuszahlungen (ansprueche : Nat) : Nat := min ansprueche 1
 

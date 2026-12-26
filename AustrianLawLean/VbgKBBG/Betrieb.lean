@@ -162,13 +162,13 @@ def aenderungBewilligungspflichtig (stichtag : Datum) (a : Aenderung) : Option W
 /-! ## § 9a: Einstellung -/
 
 /-- § 9a Satz 1 und 2: Ist die Einstellung zum Ende des Betreuungsjahres rechtzeitig und vollständig bekanntgegeben?
-`letzterBetriebstag` ist der letzte Tag des Betriebs. Er muss der letzte Tag eines Betreuungsjahres sein (der Tag vor dem
+`betriebsjahrEnde` ist der letzte Tag des Betreuungsjahres, mit dessen Ablauf eingestellt wird (nicht der letzte Öffnungstag): Er ist (der Tag vor dem
 zweiten Montag im September, § 22 Abs 1), sonst regelt § 9a die Einstellung nicht (`none`). Schriftlich, mit Angabe der
 Dauer und zumindest zwei Monate vorher. Vor dem 18. August 2026 `none`. -/
-def einstellungRechtzeitig (bekanntgegeben letzterBetriebstag : Datum) (schriftlich dauerAngegeben : Bool) : Option Bool :=
+def einstellungRechtzeitig (bekanntgegeben betriebsjahrEnde : Datum) (schriftlich dauerAngegeben : Bool) : Option Bool :=
   if Datum.lt bekanntgegeben novelle2026 then none else
-  if letzterBetriebstag.plusTage 1 ≠ AustrianLawLean.VbgKBBG.Gruppen.betreuungsjahrBeginn letzterBetriebstag.jahr then none else
-  some (schriftlich && dauerAngegeben && Datum.le (bekanntgegeben.plusMonate 2) letzterBetriebstag)
+  if betriebsjahrEnde.plusTage 1 ≠ AustrianLawLean.VbgKBBG.Gruppen.betreuungsjahrBeginn betriebsjahrEnde.jahr then none else
+  some (schriftlich && dauerAngegeben && Datum.le (bekanntgegeben.plusMonate 2) betriebsjahrEnde)
 
 /-- § 9a Satz 3: Erlischt die Bewilligung, weil der Betrieb ab `ersterTagOhne` bis zur Wiederaufnahme am `wiederaufnahme`
 eingestellt wird? Maßgebend ist, ob der Zeitraum länger als drei Jahre ist. Einstellungen, die vor dem 18. August 2026
@@ -195,7 +195,9 @@ eingetreten, am 2. und 3. Mai offen und ab 5. Mai die Bewilligung fingiert; ein 
 dem 11. September 2023 eingeleitetes Verfahren läuft nach altem Recht, auch wenn der Antrag später vollständig wird. -/
 theorem fiktion_beispiele :
     fiktionEingetreten ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ none ⟨2026, 4, 30⟩ = some .nein ∧
+    fiktionEingetreten ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ none ⟨2026, 5, 1⟩ = some .nein ∧
     fiktionEingetreten ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ none ⟨2026, 5, 2⟩ = some .offen ∧
+    fiktionEingetreten ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ none ⟨2026, 5, 4⟩ = some .offen ∧
     fiktionEingetreten ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ none ⟨2026, 5, 3⟩ = some .offen ∧
     fiktionEingetreten ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ none ⟨2026, 5, 5⟩ = some .ja ∧
     fiktionEingetreten ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ (some ⟨2026, 4, 30⟩) ⟨2026, 6, 1⟩ = some .nein ∧

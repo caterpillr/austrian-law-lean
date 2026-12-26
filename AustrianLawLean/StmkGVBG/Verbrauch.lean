@@ -125,9 +125,12 @@ def mehrverbrauch (jahr : Nat) (zeit : Zeit) (aliquot verbraucht : Nat) : Option
     | .ungerechtfertigt => none
 
 /-- § 26e Abs 2: Der wievielte begonnene Monat des Dienstverhältnisses ist `tag`, wenn er in den ersten sechs Monaten ab
-`beginn` liegt (Monatsrechnung ab dem Tag des Beginns)? `none` vor dem Beginn und danach. -/
+`beginn` liegt (Monatsrechnung ab dem Tag des Beginns)? `none` vor dem Beginn und danach, und am geklemmten Monatsende
+(Beginn 31. März, Tag 30. April), wo offen ist, welcher Monat läuft. -/
 def dienstmonat (beginn tag : Datum) : Option Nat :=
   if Datum.lt tag beginn then none
+  else if [1, 2, 3, 4, 5, 6].any fun m =>
+      decide ((Datum.plusMonate beginn m).tag < beginn.tag ∧ tag = Datum.plusMonate beginn m) then none
   else [1, 2, 3, 4, 5, 6].find? fun m => Datum.lt tag (Datum.plusMonate beginn m)
 
 /-- § 26e Abs 2: Darf in den ersten sechs Dienstmonaten der Verbrauch am `tag` insgesamt `stunden` erreichen? `none` vor dem
@@ -176,9 +179,10 @@ structure Verhinderung where
   /-- Dem Erholungszweck widersprechende Erwerbstätigkeit, mit der die Erkrankung ursächlich zusammenhängt. -/
   erwerbstaetigkeitUrsaechlich : Wertung
   /-- Mitteilung unverzüglich oder nach Wegfall des Hinderungsgrundes nachgeholt, und Bestätigung beim Wiederantritt ohne
-  schuldhafte Verzögerung vorgelegt. -/
+  schuldhafte Verzögerung vorgelegt; im Ausland die dort vorgeschriebene Bestätigung, bei Behandlung in einer Krankenanstalt
+  deren Bestätigung (§ 26g Abs 5). -/
   pflichtenErfuellt : Wertung
-  /-- Abs 7: Die Pflege des Angehörigen ist notwendig (nur beim Anlass Pflege). -/
+  /-- Abs 7: Die Pflege eines Angehörigen im Sinn der Pflegefreistellung ist notwendig (nur beim Anlass Pflege). -/
   pflegeNotwendig : Wertung
 
 /-- § 26g Abs 2 und 3 und die Vorsatzausnahme des Abs 1 als eine Wertung (bei Pflege nur Vorsatz und Notwendigkeit, siehe Lesarten). -/

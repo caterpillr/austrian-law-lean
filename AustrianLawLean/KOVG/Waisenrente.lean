@@ -82,15 +82,16 @@ theorem waisenkreis_beispiele :
 
 /-- § 39 bis § 41 KOVG: die Lage der Waise am Stichtag. `ausbildung`: Voraussetzungen des § 41 Abs 1 Z 1;
 `gebrechen`: die der Z 2; `antrag`: Antrag auf Leistung nach Vollendung des 18. Lebensjahres (§ 41 Abs 1);
-`verheiratetMitUnterhalt`: verehelicht (oder in eingetragener Partnerschaft, § 111 Abs 2) und daraus gegen den
-Ehegatten oder Partner unterhaltsberechtigt (§ 41 Abs 2). -/
+`jeVerheiratetMitUnterhalt`: war irgendwann verehelicht (oder in eingetragener Partnerschaft, § 111 Abs 2) und daraus gegen
+den Ehegatten oder Partner unterhaltsberechtigt; der Anspruch ist dann erloschen (§ 41 Abs 2) und lebt durch eine Scheidung
+nicht wieder auf. -/
 structure Waise where
   kind : Kind
   geburt : Datum
   ausbildung : Bool
   gebrechen : Bool
   antrag : Bool
-  verheiratetMitUnterhalt : Bool
+  jeVerheiratetMitUnterhalt : Bool
   deriving DecidableEq, Repr
 
 /-- § 34, § 39 bis 41 und § 43 KOVG: Gebührt die Waisenrente am Stichtag? `tod` ist `Witwenrente.todZaehlt` (§ 43 wie § 36 für
@@ -102,14 +103,14 @@ Schwerbeschädigte). `none` vor dem 1. 1. 2002 (Fassung des § 43).
 def anspruch (stichtag : Datum) (tod : Bool) (w : Waise) : Option Bool :=
   if Datum.lt stichtag ⟨2002, 1, 1⟩ then none
   else some (
-    tod && istWaise w.kind && !w.verheiratetMitUnterhalt &&
+    tod && istWaise w.kind && !w.jeVerheiratetMitUnterhalt &&
       (!Datum.vollendetAmAnfang w.geburt stichtag 18 ||
         (w.antrag && ((w.ausbildung && !Datum.vollendetAmAnfang w.geburt stichtag 27) || w.gebrechen))))
 
 /-- Geboren am 15. 5. 2008, sonst nichts. -/
 def musterWaise : Waise :=
   { kind := .ehelich, geburt := ⟨2008, 5, 15⟩, ausbildung := false, gebrechen := false, antrag := false,
-    verheiratetMitUnterhalt := false }
+    jeVerheiratetMitUnterhalt := false }
 
 /-- § 39 und § 41 Abs 1: beide Seiten von 18 und 27. -/
 theorem alter_grenzen :
@@ -127,7 +128,7 @@ theorem gebrechen_ohne_hoechstalter :
 /-- § 41 Abs 2: Die Verehelichung ohne Unterhaltsanspruch lässt den Anspruch bestehen, mit Unterhaltsanspruch erlischt er. -/
 theorem ehe_ohne_unterhalt :
     anspruch ⟨2026, 1, 1⟩ true musterWaise = some true ∧
-    anspruch ⟨2026, 1, 1⟩ true { musterWaise with verheiratetMitUnterhalt := true } = some false := by decide
+    anspruch ⟨2026, 1, 1⟩ true { musterWaise with jeVerheiratetMitUnterhalt := true } = some false := by decide
 
 /-! ## Höhe (§ 42) -/
 
@@ -145,7 +146,7 @@ theorem beitraege_2026 :
     renteCent ⟨2026, 1, 1⟩ true false = some 14170 ∧ renteCent ⟨2026, 1, 1⟩ true true = some 28210 ∧
     renteCent ⟨2026, 1, 1⟩ false false = none ∧ renteCent ⟨2027, 1, 1⟩ true false = none := by decide
 
-/-- § 42 Abs 2 KOVG: Bei mehreren Ansprüchen gebührt nur eine Waisenrente.
+/-- § 42 Abs 2 KOVG (ausgewiesen, die Funktion ist nur `min`): Bei mehreren Ansprüchen gebührt nur eine Waisenrente.
 @key 10008166/p42/abs2 -/
 def anzahlRenten (ansprueche : Nat) : Nat := min ansprueche 1
 

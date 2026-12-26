@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Gemeinde-Vertragsbedienstetengesetz 2001 Salzburg (Gem-VBG): Verbrauch, Erkrankung und Pflichten bei Dienstverhinderung
@@ -50,12 +51,13 @@ Die Funktionen nehmen einen `stichtag` und geben vor der gelesenen Fassung `none
 ## Lesarten
 
 * **Anordnung (§ 42 Abs 1):** Zwei Wochen „bzw“ 80 Stunden, bei Teilzeit aliquot. Liegt die Stundenzahl zwischen dem genauen
-  Anteil und dem auf ganze Stunden aufgerundeten, ist `offen` (§ 41 Abs 4 ordnet das Aufrunden nur für die Umrechnung an). Die
-  Grenze ist hier je Anordnung geprüft. Dass die gesetzte Frist abgelaufen sein muss, ist eine *Lesart* des Satzes „nach einer
+  Anteil und dem auf ganze Stunden aufgerundeten, ist `offen` (§ 41 Abs 4 ordnet das Aufrunden nur für die Umrechnung an). Liegt
+  erst die Summe mit früheren Anordnungen darüber, ist `offen` (je Anordnung oder insgesamt). Dass die gesetzte Frist abgelaufen sein muss, ist eine *Lesart* des Satzes „nach einer
   erfolgten schriftlichen Aufforderung“.
 * **Drei Monate vorher (§ 42 Abs 2):** Vorwärts (drei Monate nach der Bekanntgabe) und rückwärts (drei Monate vor dem
-  Urlaubstag) gerechnet; an Monatsenden können beide abweichen, dann `offen`. Eine Verschiebung wegen Wochenende oder Feiertag
-  ordnet der Text nicht an und wird nicht gerechnet.
+  Urlaubstag) gerechnet; an Monatsenden können beide abweichen, dann `offen`. Ebenso am rechnerisch letzten Tag selbst
+  (ob er noch drei Monate „im Vorhinein“ liegt) und, wenn er auf einen freien Tag fällt, bis zum nächsten Werktag: Der Text
+  ordnet eine Verschiebung weder an noch schließt er sie aus (`sbg_bekanntgabe_grenze`).
 * **Erkrankung:** Feststehende Ausschlüsse (höchstens drei Kalendertage, Vorsatz, Erwerbstätigkeit, fehlende Pflichten) gehen
   offenen Wertungen vor. Nach Abs 6 gelten die Abs 1 bis 5 auch bei Unfall und Pflegefreistellung, samt Vorsatz und
   Erwerbstätigkeit; die Werktage sind dabei die der Dienstunfähigkeit oder der Pflege.
@@ -76,7 +78,7 @@ modellierten Bestimmungen durchsucht. Zu §§ 27, 41 bis 46 wurde nichts gefunde
 
 * § 27 Abs 1 bis 2 (Anzeige und Untersuchung als Pflichten ohne eigene Rechenregel), § 41 Abs 1, 3 und 5 (Umrechnung als
   Ermessen), § 41 Abs 2 Satz 2 (Neuberechnung nach dem Durchschnitt bei Änderung im Jahr; `wochenstunden` ist ein fester Wert), § 42 Abs 3 (Bevorzugung betriebsfreier Zeiten), § 45 Abs 2 (Urlaub in Stunden),
-  § 46 Abs 1.
+  § 46 Abs 1, § 42 Abs 1 Satz 2 (Anspruch, die Hälfte des Urlaubs ungeteilt zu verbrauchen).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -96,9 +98,11 @@ def teilzeitAusmass (stichtag : Datum) (vollStunden wochenstunden vollzeit : Nat
 
 /-- § 42 Abs 1 Satz 3: Darf der Dienstgeber den Verbrauch von `stunden` alten Urlaubs anordnen? Erfordert fehlende Einigung,
 eine schriftliche Aufforderung mit angemessener Frist (Wertung) und den Ablauf der Frist; Grenze 80 Stunden aliquot. `none`
-vor 2023. -/
+vor 2023. `frueherAngeordnet`: Stunden aus früheren Anordnungen; überschreiten erst sie zusammen die Grenze, ist offen (ob
+sie je Anordnung oder insgesamt gilt, sagt der Text nicht). -/
 def anordnungZulaessig (stichtag : Datum) (keineEinigung schriftlichAufgefordert fristAbgelaufen : Bool)
-    (fristAngemessen : Wertung) (stunden wochenstunden vollzeit : Nat) (alterUrlaubNichtVerfallen : Bool) : Option Wertung :=
+    (fristAngemessen : Wertung) (stunden wochenstunden vollzeit : Nat) (alterUrlaubNichtVerfallen : Bool)
+    (frueherAngeordnet : Nat) : Option Wertung :=
   if Datum.lt stichtag ⟨2023, 1, 1⟩ then none
   else if keineEinigung = false ∨ schriftlichAufgefordert = false ∨ fristAbgelaufen = false ∨
       alterUrlaubNichtVerfallen = false ∨ vollzeit = 0 ∨
@@ -107,16 +111,24 @@ def anordnungZulaessig (stichtag : Datum) (keineEinigung schriftlichAufgefordert
     some (match fristAngemessen with
       | .nein => .nein
       | _ => .offen)
+  else if 80 * min wochenstunden vollzeit < (frueherAngeordnet + stunden) * vollzeit then
+    some (match fristAngemessen with
+      | .nein => .nein
+      | _ => .offen)
   else some fristAngemessen
 
-/-- § 42 Abs 2: Ist die Bekanntgabe des einseitig bestimmten Urlaubstags rechtzeitig (spätestens drei Monate vorher)? -/
+/-- § 42 Abs 2: Ist die Bekanntgabe des einseitig bestimmten Urlaubstags rechtzeitig (spätestens drei Monate vorher)? Vor dem
+rechnerisch letzten Tag `ja`; an diesem Tag (Zählweise) offen; fällt er auf einen freien Tag, bis zum nächsten Werktag offen
+(Verschiebung, Lesart); danach `nein`. -/
 def bekanntgabeRechtzeitig (stichtag bekanntgabe urlaubstag : Datum) : Option Wertung :=
-  if Datum.lt stichtag ⟨2023, 1, 1⟩ then none
+  if Datum.lt stichtag ⟨2023, 1, 1⟩ || bekanntgabe.jahr < 2000 || urlaubstag.jahr < 2000 then none
   else
     let vorwaerts := Datum.le (Datum.plusMonate bekanntgabe 3) urlaubstag
-    let rueckwaerts := Datum.le bekanntgabe
-      (Datum.plusMonate ⟨urlaubstag.jahr - 1, urlaubstag.monat, urlaubstag.tag⟩ 9)
-    some (if vorwaerts = rueckwaerts then .ofBool vorwaerts else .offen)
+    let letzter := Datum.plusMonate ⟨urlaubstag.jahr - 1, urlaubstag.monat, urlaubstag.tag⟩ 9
+    some (if vorwaerts ∧ Datum.lt bekanntgabe letzter then .ja
+      else if !vorwaerts ∧ !Datum.le bekanntgabe letzter ∧
+          (Grundlagen.Fristende.endeAvgOderArt5 letzter).spaet < bekanntgabe.toTag then .nein
+      else .offen)
 
 /-- § 42 Abs 2: Kann in diesem Kalenderjahr (noch) ein Tag einseitig bestimmt werden? `bestimmt` sagt, ob schon einer
 bestimmt wurde, auch einer, der wegen einer Verfügung nach § 46 nicht angetreten werden konnte. -/
@@ -178,7 +190,8 @@ def mehrauslagenErsatz (stichtag : Datum) (eigeneCent angehoerigeCent : Nat) (ve
     | .nein => some eigeneCent
     | .offen => if angehoerigeCent = 0 then some eigeneCent else none
 
-/-- § 27 Abs 3: Verlust der Bezüge für die Dauer der Säumnis. -/
+/-- § 27 Abs 3: Verlust der Bezüge für die Dauer der Säumnis. `pflichtVerletzt` meint nur die Pflichten nach § 27 Abs 1 und 1a,
+nicht die Untersuchung. -/
 def bezugsverlust (stichtag : Datum) (pflichtVerletzt : Bool) (hindernisGlaubhaft : Wertung) : Option Wertung :=
   if Datum.lt stichtag ⟨2023, 1, 1⟩ then none
   else if pflichtVerletzt then some (Wertung.nicht hindernisGlaubhaft)
@@ -195,23 +208,24 @@ theorem sbg_teilzeit :
 
 /-- § 42 Abs 1, Grenze beidseitig: 80 Stunden bei Vollzeit, 40 bei halber Zeit; ohne Aufforderung oder Fristablauf nicht. -/
 theorem sbg_anordnung_grenze :
-    anordnungZulaessig ⟨2027, 1, 1⟩ true true true .ja 80 40 40 true = some .ja ∧
-    anordnungZulaessig ⟨2027, 1, 1⟩ true true true .ja 70 33 38 true = some .offen ∧
-    anordnungZulaessig ⟨2027, 1, 1⟩ true true true .ja 71 33 38 true = some .nein ∧
-    anordnungZulaessig ⟨2027, 1, 1⟩ true true true .ja 81 40 40 true = some .nein ∧
-    anordnungZulaessig ⟨2027, 1, 1⟩ true true true .ja 40 20 40 true = some .ja ∧
-    anordnungZulaessig ⟨2027, 1, 1⟩ true true true .ja 41 20 40 true = some .nein ∧
-    anordnungZulaessig ⟨2027, 1, 1⟩ true false true .ja 8 40 40 true = some .nein ∧
-    anordnungZulaessig ⟨2027, 1, 1⟩ true true false .ja 8 40 40 true = some .nein ∧
-    anordnungZulaessig ⟨2027, 1, 1⟩ true true true .ja 8 40 40 false = some .nein ∧
-    anordnungZulaessig ⟨2027, 1, 1⟩ false true true .ja 8 40 40 true = some .nein ∧
-    anordnungZulaessig ⟨2027, 1, 1⟩ true true true .offen 8 40 40 true = some .offen ∧
-    anordnungZulaessig ⟨2022, 12, 31⟩ true true true .ja 8 40 40 true = none := by
+    anordnungZulaessig ⟨2027, 1, 1⟩ true true true .ja 80 40 40 true 0 = some .ja ∧
+    anordnungZulaessig ⟨2027, 1, 1⟩ true true true .ja 70 33 38 true 0 = some .offen ∧
+    anordnungZulaessig ⟨2027, 1, 1⟩ true true true .ja 71 33 38 true 0 = some .nein ∧
+    anordnungZulaessig ⟨2027, 1, 1⟩ true true true .ja 81 40 40 true 0 = some .nein ∧
+    anordnungZulaessig ⟨2027, 1, 1⟩ true true true .ja 40 20 40 true 0 = some .ja ∧
+    anordnungZulaessig ⟨2027, 1, 1⟩ true true true .ja 41 20 40 true 0 = some .nein ∧
+    anordnungZulaessig ⟨2027, 1, 1⟩ true false true .ja 8 40 40 true 0 = some .nein ∧
+    anordnungZulaessig ⟨2027, 1, 1⟩ true true false .ja 8 40 40 true 0 = some .nein ∧
+    anordnungZulaessig ⟨2027, 1, 1⟩ true true true .ja 8 40 40 false 0 = some .nein ∧
+    anordnungZulaessig ⟨2027, 1, 1⟩ false true true .ja 8 40 40 true 0 = some .nein ∧
+    anordnungZulaessig ⟨2027, 1, 1⟩ true true true .offen 8 40 40 true 0 = some .offen ∧
+    anordnungZulaessig ⟨2027, 1, 1⟩ true true true .ja 40 40 40 true 48 = some .offen ∧
+    anordnungZulaessig ⟨2022, 12, 31⟩ true true true .ja 8 40 40 true 0 = none := by
   decide
 
 /-- § 42 Abs 1 Satz 3: Eine zulässige Anordnung überschreitet nie 80 Stunden. -/
-theorem sbg_anordnung_hoechstens (s : Datum) (a b c d : Bool) (f : Wertung) (h w v : Nat)
-    (hz : anordnungZulaessig s a b c f h w v d = some .ja) : h ≤ 80 := by
+theorem sbg_anordnung_hoechstens (s : Datum) (a b c d : Bool) (f : Wertung) (h w v g : Nat)
+    (hz : anordnungZulaessig s a b c f h w v d g = some .ja) : h ≤ 80 := by
   unfold anordnungZulaessig at hz
   split at hz
   · exact absurd hz (by simp)
@@ -228,12 +242,15 @@ theorem sbg_anordnung_hoechstens (s : Datum) (a b c d : Bool) (f : Wertung) (h w
 
 /-- Beispiel: Anwendung bei Vollzeit und 80 Stunden. -/
 example : (80 : Nat) ≤ 80 :=
-  sbg_anordnung_hoechstens ⟨2027, 1, 1⟩ true true true true .ja 80 40 40 (by decide)
+  sbg_anordnung_hoechstens ⟨2027, 1, 1⟩ true true true true .ja 80 40 40 0 (by decide)
 
-/-- § 42 Abs 2: am letzten Tag rechtzeitig, einen Tag später nicht; bei abweichender Vorwärts- und Rückwärtsrechnung am
-Monatsende offen; ein Tag je Jahr. -/
+/-- § 42 Abs 2: vor dem rechnerisch letzten Tag rechtzeitig, an ihm offen, einen Tag später nicht; fällt er auf einen
+Sonntag, ist der Montag offen; ebenso am Monatsende; ein Tag je Jahr. -/
 theorem sbg_bekanntgabe_grenze :
-    bekanntgabeRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 1, 15⟩ ⟨2027, 4, 15⟩ = some .ja ∧
+    bekanntgabeRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 1, 14⟩ ⟨2027, 4, 15⟩ = some .ja ∧
+    bekanntgabeRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 1, 15⟩ ⟨2027, 4, 15⟩ = some .offen ∧
+    bekanntgabeRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 1, 18⟩ ⟨2027, 4, 17⟩ = some .offen ∧
+    bekanntgabeRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 1, 19⟩ ⟨2027, 4, 17⟩ = some .nein ∧
     bekanntgabeRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 1, 16⟩ ⟨2027, 4, 15⟩ = some .nein ∧
     bekanntgabeRechtzeitig ⟨2027, 1, 1⟩ ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = some .offen ∧
     einseitigerTag ⟨2027, 1, 1⟩ false = some true ∧ einseitigerTag ⟨2027, 1, 1⟩ true = some false := by

@@ -58,7 +58,7 @@ davor `none`. Bei `urteilLoestAuf` zählt der Tag der Frage; `entlassungsFolge` 
   sagt der Satz nicht.
 * **Zehn Jahre (lit f):** `ununterbrocheneMonate` ist die Dauer beim Ausspruch der Kündigung („bereits … gedauert hat“).
 * **Sonderurlaub (Abs 2 und 4):** Abs 2 sagt „zu gewähren“, Abs 4 „darf nur gewährt werden“, wenn keine zwingenden
-  Erfordernisse entgegenstehen; bei entgegenstehenden Erfordernissen gibt das Modell deshalb `offen`.
+  Erfordernisse entgegenstehen; das Modell folgt Abs 4 als Schranke (bei feststehenden Erfordernissen 0 Tage).
 
 ## Befunde
 
@@ -195,20 +195,23 @@ def austrittsgrund (stichtag : Datum) (dienstunfaehig gesundheitsschaden altersp
 
 /-- § 30 Abs 2 bis 4: auf Ansuchen noch zu gewährende Tage (höchstens fünf je Jahr und höchstens die dem Anlass angemessene
 Dauer `angemesseneTage`): Sonderurlaub zur Pflege eines behinderten Kindes. `none` vor dem 1. März 2015
-oder wenn zwingende dienstliche Erfordernisse entgegenstehen oder das offen ist (siehe Lesarten). Ohne gemeinsamen Haushalt
-oder erhöhte Familienbeihilfe 0. -/
+oder wenn offen ist, ob zwingende dienstliche Erfordernisse entgegenstehen. Stehen sie fest entgegen (Abs 4: „darf nur gewährt
+werden“), ohne gemeinsamen Haushalt oder ohne erhöhte Familienbeihilfe 0. -/
 def sonderurlaubKind (stichtag : Datum) (ansuchen gemeinsamerHaushalt erhoehteBeihilfe : Bool)
     (verbraucht angemesseneTage : Nat) (zwingendeErfordernisse : Wertung) : Option Nat :=
   if Datum.lt stichtag ⟨2015, 3, 1⟩ then none
   else if !(ansuchen && gemeinsamerHaushalt && erhoehteBeihilfe) then some 0
   else match zwingendeErfordernisse with
     | .nein => some (min angemesseneTage (5 - verbraucht))
-    | _ => none
+    | .ja => some 0
+    | .offen => none
 
 /-- § 30 Abs 5: Braucht ein ununterbrochener Sonderurlaub vom `beginn` bis `ende` die Zustimmung des Gemeinderates (mehr als
-drei Monate, Monatsrechnung)? `none` vor dem 1. März 2015. -/
+drei Monate, Monatsrechnung)? `none` vor dem 1. März 2015 und, wenn der dritte Monat den Tag des Beginns nicht hat
+(Beginn 31. März), für ein Ende am geklemmten letzten Tag (dort offen). -/
 def brauchtGemeinderat (beginn ende : Datum) : Option Bool :=
   if Datum.lt beginn ⟨2015, 3, 1⟩ then none
+  else if (Datum.plusMonate beginn 3).tag < beginn.tag ∧ ende = Datum.plusMonate beginn 3 then none
   else some (Datum.lt (Datum.vortag (Datum.plusMonate beginn 3)) ende)
 
 /-! ## Sätze -/
@@ -300,14 +303,16 @@ theorem stmk_sonderurlaub :
     sonderurlaubKind ⟨2027, 1, 1⟩ false true true 0 5 .nein = some 0 ∧
     sonderurlaubKind ⟨2027, 1, 1⟩ true false true 0 5 .nein = some 0 ∧
     sonderurlaubKind ⟨2027, 1, 1⟩ true true false 0 5 .nein = some 0 ∧
-    sonderurlaubKind ⟨2027, 1, 1⟩ true true true 0 5 .ja = none ∧
+    sonderurlaubKind ⟨2027, 1, 1⟩ true true true 0 5 .ja = some 0 ∧
+    sonderurlaubKind ⟨2027, 1, 1⟩ true true true 0 5 .offen = none ∧
     sonderurlaubKind ⟨2015, 2, 28⟩ true true true 0 5 .nein = none := by
   decide
 
 /-- § 30 Abs 5: drei Monate ab dem 1. Jänner reichen bis 31. März; der 1. April braucht den Gemeinderat. -/
 theorem stmk_gemeinderat_grenze :
     brauchtGemeinderat ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ = some false ∧
-    brauchtGemeinderat ⟨2027, 1, 1⟩ ⟨2027, 4, 1⟩ = some true ∧ brauchtGemeinderat ⟨2015, 2, 28⟩ ⟨2015, 3, 1⟩ = none := by
+    brauchtGemeinderat ⟨2027, 1, 1⟩ ⟨2027, 4, 1⟩ = some true ∧
+    brauchtGemeinderat ⟨2027, 3, 31⟩ ⟨2027, 6, 30⟩ = none ∧ brauchtGemeinderat ⟨2015, 2, 28⟩ ⟨2015, 3, 1⟩ = none := by
   decide
 
 end AustrianLawLean.StmkGVBG.Aufloesung

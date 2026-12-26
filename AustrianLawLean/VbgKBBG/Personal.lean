@@ -87,6 +87,7 @@ keine Entscheidung zu diesem Gesetz.
 * § 47 Abs 6 nur als Führungserlaubnis (`uebergangsFuehrung`); welche Gruppen ‚bestehende‘ sind, ist Eingabe.
 * § 16 Abs 6 (Sprachförderung, „sollen“) und Abs 7 (Zeugnisse) und Abs 1 Satz 2 (Verordnung über weitere Ausbildungen).
 * § 18 Abs 1 bis 3 und 6 bis 9 (Anerkennung nach Unionsrecht und Nostrifikation); nur die Fristen des Abs 4.
+* § 18 Abs 5 (Eignungsprüfung binnen sechs Monaten).
 * § 19 Abs 2 bis 4 (Inhalt, Pflegeschulung) und das Ausmaß für Schulkindgruppen (es folgt dem Recht der ganztägigen Schulen).
 
 Keine Rechtsauskunft. Siehe README.
@@ -134,7 +135,7 @@ def leitungZulaessig (l : Leitung) (heute : Datum) : Option Wertung :=
   let ende := l.uebernahme.plusJahre 3
   let inFrist : Datum → Wertung := rechtzeitigMitOderOhneVerschiebung ende
   some (match l.abschluss with
-    | some a => inFrist a
+    | some a => inFrist (if Datum.lt heute a then heute else a)
     | none => inFrist heute)
 
 /-! ## § 15: Verlässlichkeit und Zeugnisse -/
@@ -265,7 +266,7 @@ def darfTaetigSein (befaehigung : Wertung) (schonAmStichtag2023Taetig : Bool) : 
 Fachkraft nach § 16 Abs 1 die Gruppe im Betreuungsjahr ab September `jahr` führen? `dreijaehrige`: überwiegend
 Dreijährige (lit a, bis 2025/26), sonst überwiegend Vier- und Fünfjährige (lit b, bis 2023/24). -/
 def uebergangsFuehrung (jahr : Nat) (bestehendeGruppe dreijaehrige : Bool) : Bool :=
-  bestehendeGruppe && decide (jahr ≤ if dreijaehrige then 2025 else 2023)
+  bestehendeGruppe && decide (2023 ≤ jahr) && decide (jahr ≤ if dreijaehrige then 2025 else 2023)
 
 /-! ## § 18 Abs 4: Fristen der Anerkennung -/
 
@@ -277,12 +278,13 @@ def bestaetigungRechtzeitig (antrag bestaetigt : Datum) : Wertung :=
 def entscheidungRechtzeitig (vollstaendig entschieden : Datum) : Wertung :=
   rechtzeitigMitOderOhneVerschiebung (vollstaendig.plusMonate 4) entschieden
 
-/-- § 18 Abs 4 Satz 3: Erlischt die Anerkennung? Nur wenn sie mit dem Verlangen eines Anpassungslehrgangs oder einer
+/-- § 18 Abs 4 Satz 3: Ist die Anerkennung am Tag `heute` erloschen? Ein späterer Abschluss zählt nicht zurück. Nur wenn sie mit dem Verlangen eines Anpassungslehrgangs oder einer
 Eignungsprüfung verbunden war (`auflage`) und diese nicht innerhalb von vier Jahren nach der Anerkennung erfolgt ist. -/
 def anerkennungErloschen (auflage : Bool) (anerkannt : Datum) (absolviert : Option Datum) (heute : Datum) : Wertung :=
   if !auflage then .nein else
   let ende := anerkannt.plusJahre 4
-  (rechtzeitigMitOderOhneVerschiebung ende (absolviert.getD heute)).nicht
+  let bis := absolviert.getD heute
+  (rechtzeitigMitOderOhneVerschiebung ende (if Datum.lt heute bis then heute else bis)).nicht
 
 /-! ## § 19: Fortbildung -/
 
@@ -380,7 +382,8 @@ theorem uebergang_beispiele :
     darfTaetigSein .nein true = .ja ∧ darfTaetigSein .nein false = .nein ∧
     uebergangsFuehrung 2025 true true = true ∧ uebergangsFuehrung 2026 true true = false ∧
     uebergangsFuehrung 2023 true false = true ∧ uebergangsFuehrung 2024 true false = false ∧
-    uebergangsFuehrung 2024 false true = false := by decide
+    uebergangsFuehrung 2024 false true = false ∧
+    uebergangsFuehrung 2019 true true = false := by decide
 
 /-- § 16 Abs 4: Die kombinierten Prüfungen tragen auch die Kindergartengruppe, Erzieher und Lehramt nur die
 Schulkindgruppe. -/
@@ -394,7 +397,7 @@ theorem hort_nachweise :
     befaehigt ⟨2027, 1, 1⟩ .inklusivSchulkind .lehramtSonderschule = some .ja ∧
     befaehigt ⟨2027, 1, 1⟩ .inklusivSchulkind .lehramt = some .nein := by decide
 
-/-- § 18 Abs 4: Fristen mit beiden Seiten (der 30. Juni und 30. April 2026 sind Werktage). -/
+/-- § 18 Abs 4: Fristen mit beiden Seiten (der 30. Juli und 30. April 2026 sind Werktage). -/
 theorem anerkennung_fristen :
     bestaetigungRechtzeitig ⟨2026, 3, 30⟩ ⟨2026, 4, 30⟩ = .ja ∧
     bestaetigungRechtzeitig ⟨2026, 3, 30⟩ ⟨2026, 5, 4⟩ = .nein ∧

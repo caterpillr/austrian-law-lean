@@ -30,7 +30,7 @@ open AustrianLawLean.VbgKBBG.Versorgung in
     **Antwort:** Nein, nach § 24 Abs 3 nicht; und auch dort, wo er muss, ist „Ein Rechtsanspruch […] daraus nicht
     abzuleiten“. -/
 theorem frage_aufnahme :
-    aufnahmepflicht 2026 true true false = some false ∧ aufnahmepflicht 2026 true true true = some true := by
+    aufnahmepflicht 2026 true true false false = some false ∧ aufnahmepflicht 2026 true true true false = some true := by
   decide
 
 open AustrianLawLean.VbgKBBG.Strafen in

@@ -135,7 +135,7 @@ def renteCent (stichtag : Datum) (erstfestsetzung paar erhoeht arbeitsunfaehig :
   if !erstfestsetzung && Datum.le zeitpunkt stichtag then none
   else (betraege stichtag paar erhoeht).map fun b =>
     if !arbeitsunfaehig then 0
-    else if einkommen = 0 then richtsatz
+    else if einkommen = 0 then runden10 richtsatz
     else runden10 (grundbetrag b einkommen + zuschlag b einkommen)
 
 /-- § 46 Abs 1 bis 3: Teil- und Paarrente, mit und ohne Erhöhung. -/
@@ -154,9 +154,9 @@ theorem mindestbetrag_grenze :
     renteCent ⟨2026, 1, 1⟩ true false false true 130000 102500 = some 670 ∧
     renteCent ⟨2026, 1, 1⟩ true false false true 130000 103170 = some 0 := by decide
 
-/-- § 46 Abs 4: ohne jedes Einkommen der Richtsatz (hier angenommen 1 300 €), unabhängig von den Beträgen. -/
+/-- § 46 Abs 4 und § 67: ohne jedes Einkommen der gerundete Richtsatz, unabhängig von den Beträgen. -/
 theorem ohne_einkommen (paar erhoeht : Bool) (r : Nat) :
-    renteCent ⟨2026, 1, 1⟩ true paar erhoeht true r 0 = some r := by
+    renteCent ⟨2026, 1, 1⟩ true paar erhoeht true r 0 = some (runden10 r) := by
   cases paar <;> cases erhoeht <;> rfl
 
 /-- Zu `ohne_einkommen`. -/

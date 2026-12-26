@@ -27,7 +27,7 @@ Zitate:
 
 §§ 51 und 52 seit 1. 7. 2005 (§ 115 Abs 10), davor `none`; § 53 seit 1. 1. 2003; § 54 seit 1. 1. 1998; § 66 seit 1. 1. 1998.
 Die Übergangsregeln alter Novellen zu § 54 und § 55 betreffen Fälle vor diesen Tagen. § 113j Abs 1 Z 3 seit 1. 2. 2017. Der
-Auszahlungstag wird für Jahre ab 2000 gerechnet.
+Auszahlungstag wird für Jahre ab 2001 gerechnet.
 
 ## Rechtsprechung
 
@@ -113,7 +113,8 @@ def faelligBeschaedigt (stichtag antrag : Datum) : Option Datum :=
 def faelligSchwerstzulage (stichtag voraussetzungen : Datum) : Option Datum :=
   if Datum.lt stichtag ⟨2005, 7, 1⟩ then none else some (ersterDesMonats voraussetzungen)
 
-/-- § 51 Abs 3 KOVG: Krankengeld, Sterbevierteljahr und Sterbegeld werden mit Erfüllung der Voraussetzungen fällig.
+/-- § 51 Abs 3 KOVG (ausgewiesene Identität): Krankengeld, Sterbevierteljahr und Sterbegeld werden mit Erfüllung der
+Voraussetzungen fällig.
 @key 10008166/p51/abs3 -/
 def faelligSofort (voraussetzungen : Datum) : Datum := voraussetzungen
 
@@ -207,12 +208,13 @@ theorem keine_einkommensneubemessung :
 
 /-- § 52 Abs 2 Satz 3 und 4 KOVG: Sinkt durch Einstellung oder Minderung wegen Einkommenserhöhung das Gesamteinkommen, bleibt
 der Unterschied als Ausgleich; nicht, wenn die Elternrente nach § 46 Abs 5 wegen Überschreiten der Grenze eingestellt wird
-(`mindestElternrenteEingestellt`). `none` ab dem 1. 2. 2017 (keine Neubemessung) und vor dem 1. 7. 2005.
+(`mindestElternrenteEingestellt`). `none` ab dem 1. 2. 2017 (keine Neubemessung), vor dem 1. 7. 2005 und, wenn das Einkommen nicht gestiegen ist (dann regelt
+Satz 3 nichts).
 @key 10008166/p52/abs2/satz3
 @key 10008166/p52/abs2/satz4 -/
 def ausgleich (stichtag : Datum) (mindestElternrenteEingestellt : Bool) (renteAlt einkommenAlt renteNeu einkommenNeu : Nat) :
     Option Nat :=
-  if Datum.lt stichtag ⟨2005, 7, 1⟩ || !einkommensneubemessung stichtag then none
+  if Datum.lt stichtag ⟨2005, 7, 1⟩ || !einkommensneubemessung stichtag || einkommenNeu ≤ einkommenAlt then none
   else if mindestElternrenteEingestellt then some 0
   else some ((renteAlt + einkommenAlt) - (renteNeu + einkommenNeu))
 
@@ -365,9 +367,11 @@ def auszahlungstag (jahr monat : Nat) : Option Ende :=
   if jahr < 2001 then none else some (
   let k := argKalender .offen
   let start : Datum := if monat = 1 then ⟨jahr - 1, 12, 30⟩ else ⟨jahr, monat, 1⟩
-  let a := vorangehenderTagAvg k start.toTag
-  let b := vorangehenderWerktag k
-    (if monat != 1 && Datum.wochentag start == Datum.wochentag ⟨2026, 8, 1⟩ then start.toTag - 1 else start.toTag)
+  -- § 66 Abs 2: am Karfreitag wird nie ausgezahlt.
+  let ohneKarfreitag := fun t => if istKarfreitag t then vorangehenderWerktag k (t - 1) else t
+  let a := ohneKarfreitag (vorangehenderTagAvg k start.toTag)
+  let b := ohneKarfreitag (vorangehenderWerktag k
+    (if monat != 1 && Datum.wochentag start == Datum.wochentag ⟨2026, 8, 1⟩ then start.toTag - 1 else start.toTag))
   Ende.aus (min a b) (max a b))
 
 /-- § 66 Abs 2: 1. Jänner 2027 (Werktag vor dem 31. 12.), Samstag 1. 8. 2026 (Freitag, 31. 7.), Mittwoch 1. 4. 2026 selbst,
@@ -377,6 +381,7 @@ theorem auszahlung_beispiele :
     auszahlungstag 2026 8 = some (.am (Datum.toTag ⟨2026, 7, 31⟩)) ∧
     auszahlungstag 2026 4 = some (.am (Datum.toTag ⟨2026, 4, 1⟩)) ∧
     auszahlungstag 2026 11 = some (.offen (Datum.toTag ⟨2026, 10, 30⟩) (Datum.toTag ⟨2026, 10, 31⟩)) ∧
+    auszahlungstag 2067 4 = some (.am (Datum.toTag ⟨2067, 3, 31⟩)) ∧
     auszahlungstag 2000 5 = none := by decide +kernel
 
 end AustrianLawLean.KOVG.Leistungsbeginn

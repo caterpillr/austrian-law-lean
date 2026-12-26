@@ -159,7 +159,7 @@ def eheEnde (e : Ehe) : Datum :=
   | _ => e.tod
 
 /-- § 34, § 36 und § 37 KOVG: Gebührt Witwen- oder Witwerrente dem Grunde nach? `tod`: `todZaehlt`. `none` vor dem 1. 7. 2005
-(Fassung der §§ 36 und 37). `.offen` nur am Rand der Jahresfrist.
+(Fassung der §§ 36 und 37), für eingetragene Partner vor dem 1. 1. 2010 (§ 111 Abs 2). `.offen` nur am Rand der Jahresfrist.
 @key 10008166/p37/abs1
 @key 10008166/p37/abs2
 @key 10008166/p37/abs1/z1
@@ -168,7 +168,9 @@ def eheEnde (e : Ehe) : Datum :=
 @key 10008166/p37/abs2/z2
 @key 10008166/p111/abs2 -/
 def anspruch (stichtag : Datum) (tod : Bool) (e : Ehe) : Option Wertung :=
-  if Datum.lt stichtag ⟨2005, 7, 1⟩ then none
+  if Datum.lt stichtag ⟨2005, 7, 1⟩ ||
+      (e.stellung == .eingetragenerPartner &&
+        (Datum.lt stichtag ⟨2010, 1, 1⟩ || Datum.lt e.tod ⟨2010, 1, 1⟩)) then none
   else some (
     if !tod then .nein
     else if e.stellung == .lebensgefaehrtin || ohneUnterhalt e.stellung then .nein
@@ -247,18 +249,20 @@ def grundrente (erwerbsunfaehig : Nat) : Nat := (erwerbsunfaehig * 40 / 100 + 5)
 theorem grundrente_beispiele : grundrente 100000 = 40000 ∧ grundrente 41293 = 16520 := by decide
 
 /-- § 35 Abs 3 KOVG: Zusatzrente in Cent: Richtsatz (§ 293 Abs 1 Satz 1 lit b ASVG), je waisenrentenberechtigtem Kind um den
-Kinderbetrag erhöht, minus das Einkommen ohne die Grundrente, nach § 67 gerundet. `none` vor dem 1. 1. 2005 und, seit
+Kinderbetrag erhöht (beide Beträge vorher nach § 63 Abs 3 gerundet, Satz 2), minus das Einkommen ohne die Grundrente, das
+Ergebnis nach § 67 gerundet. `none` vor dem 1. 1. 2005 und, seit
 § 113j gilt, außer bei der Erstfestsetzung.
 @key 10008166/p35/abs3 -/
 def zusatzrente (stichtag : Datum) (erstfestsetzung : Bool) (richtsatz kinderbetrag kinder einkommenOhneGrundrente : Nat) :
     Option Nat :=
   if Datum.lt stichtag ⟨2005, 1, 1⟩ || (!erstfestsetzung && Datum.le zeitpunkt stichtag) then none
-  else some (runden10 (richtsatz + kinder * kinderbetrag - einkommenOhneGrundrente))
+  else some (runden10 (runden10 richtsatz + kinder * runden10 kinderbetrag - einkommenOhneGrundrente))
 
 /-- § 35 Abs 3: mit angenommenen Werten 1 200 € Richtsatz, 200 € je Kind und 900 € Einkommen: 700 € bei zwei Kindern. -/
 theorem zusatzrente_beispiel :
     zusatzrente ⟨2026, 1, 1⟩ true 120000 20000 2 90000 = some 70000 ∧
     zusatzrente ⟨2026, 1, 1⟩ true 120000 20000 0 120000 = some 0 ∧
+    zusatzrente ⟨2026, 1, 1⟩ true 130839 0 0 90005 = some 40840 ∧
     zusatzrente ⟨2026, 1, 1⟩ false 120000 20000 0 0 = none ∧ zusatzrente ⟨2016, 1, 1⟩ false 120000 20000 0 0 = some 120000 ∧
     zusatzrente ⟨2004, 12, 31⟩ true 120000 20000 0 0 = none := by decide
 
@@ -301,7 +305,7 @@ Erstfestsetzung. Lesart: Die Halbierung wirkt auf den errechneten Betrag; gerund
 @key 10008166/p35a/abs2 -/
 def zulageCent (z : Zulage) (stichtag : Datum) (erstfestsetzung : Bool) (stufenbetrag renten einkommen : Nat) :
     Option Nat :=
-  if !zulageDemGrunde z || (!erstfestsetzung && Datum.le zeitpunkt stichtag) then none
+  if Datum.lt stichtag ⟨1982, 1, 1⟩ || !zulageDemGrunde z || (!erstfestsetzung && Datum.le zeitpunkt stichtag) then none
   else
     let zwei := stufenbetrag * 2 / 3
     let voll := min zwei (renten + zwei - einkommen)

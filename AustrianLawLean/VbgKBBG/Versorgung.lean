@@ -65,7 +65,7 @@ die Anmeldefrist hat in der Zeit zwischen Anfang März und Ende Juni zu liegen.�
 * **Fünf Stunden** (Abs 5) sind Mindestdauer innerhalb der Rahmenzeit 7.30 bis 17.30 Uhr.
 * **Eine Woche vor Beginn** (§ 29 Abs 1): Ob sich der zurückgerechnete Tag an einem freien Tag auf den Werktag davor
   verschiebt, ist offen.
-* **Sprachprüfung:** `regulaerSchulpflichtig` ist die Voraussetzung lit b.
+* **Sprachprüfung:** `wirdRegulaerSchulpflichtig` ist die Voraussetzung lit b.
 
 ## Rechtsprechung
 
@@ -174,8 +174,9 @@ def versorgung (jahr : Nat) (k : Kind) : Option Ergebnis :=
         else nachAlter w3 rahmenDrei)
 
 /-- § 6 Abs 5 zweiter Teil: Kommt Kind A vor Kind B, wenn Plätze aus personellen Gründen fehlen? Der Satz steht in Abs 5
-(Kinder ab zwei); für Kinder außerhalb (`beideAbZwei = false`) ist offen, ob er gilt. -/
-def vorrang (mangel aBerufstaetig bBerufstaetig beideAbZwei : Bool) : Wertung :=
+(Kinder ab zwei); für Kinder außerhalb (`beideAbZwei = false`) ist offen, ob er gilt, ebenso vor dem Betreuungsjahr 2025/26. -/
+def vorrang (jahr : Nat) (mangel aBerufstaetig bBerufstaetig beideAbZwei : Bool) : Wertung :=
+  if jahr < 2025 then .offen else
   if !(mangel && aBerufstaetig && !bBerufstaetig) then .nein
   else if beideAbZwei then .ja else .offen
 
@@ -183,19 +184,20 @@ def vorrang (mangel aBerufstaetig bBerufstaetig beideAbZwei : Bool) : Wertung :=
 
 /-- § 24 Abs 3 Satz 1: Muss die Gemeindeeinrichtung das Kind aufnehmen? Nur wenn die Gemeinde Rechtsträger ist, das Kind
 angemeldet ist und die Aufnahme zur Erfüllung des Versorgungsauftrags erforderlich ist (`jahr` ab 2023, § 47 Abs 3). Satz 2:
-Ein Rechtsanspruch folgt daraus nicht; die Funktion sagt nur die Pflicht. -/
-def aufnahmepflicht (jahr : Nat) (gemeindeTraeger angemeldet erforderlich : Bool) : Option Bool :=
-  if jahr < inkraftJahr then none else some (gemeindeTraeger && angemeldet && erforderlich)
+Ein Rechtsanspruch folgt daraus nicht; die Funktion sagt nur die Pflicht. `ausschlussbescheid`: Ein Bescheid nach § 24 Abs 4
+Satz 2 sagt, dass keine Aufnahmepflicht besteht. -/
+def aufnahmepflicht (jahr : Nat) (gemeindeTraeger angemeldet erforderlich ausschlussbescheid : Bool) : Option Bool :=
+  if jahr < inkraftJahr then none else some (gemeindeTraeger && angemeldet && erforderlich && !ausschlussbescheid)
 
 /-! ## § 25 Abs 1: Sprachprüfung nicht angemeldeter Kinder -/
 
 /-- § 25 Abs 1: Hat die Gemeinde die Erziehungsberechtigten im Betreuungsjahr ab September `jahr` zur Feststellung des
 Sprachförderbedarfs aufzufordern? `besuchGesichert`: zum Besuch einer Kindergartengruppe angemeldet und weder nachträglich
 abgemeldet noch mit Besuch unter dem Pflichtumfang (Abs 4: sonst sinngemäß nach Abs 1 bis 3). Vor 2023 `none`. -/
-def sprachpruefungAuffordern (jahr : Nat) (hauptwohnsitz regulaerSchulpflichtig besuchGesichert inKleinkindgruppeGeprueft : Bool)
+def sprachpruefungAuffordern (jahr : Nat) (hauptwohnsitz wirdRegulaerSchulpflichtig besuchGesichert inKleinkindgruppeGeprueft : Bool)
     (geburt : Datum) : Option Wertung :=
   if jahr < inkraftJahr then none else
-  some ((Wertung.ofBool (hauptwohnsitz && regulaerSchulpflichtig && !besuchGesichert && !inKleinkindgruppeGeprueft)).und
+  some ((Wertung.ofBool (hauptwohnsitz && wirdRegulaerSchulpflichtig && !besuchGesichert && !inKleinkindgruppeGeprueft)).und
     (vollendetAm31August jahr 4 geburt))
 
 /-! ## § 29 Abs 1: Anmeldefrist -/
@@ -250,14 +252,16 @@ example : versorgung 2030 { musterKind ⟨2027, 1, 1⟩ with hauptwohnsitz := fa
 
 /-- § 6 Abs 5 zweiter Teil. -/
 theorem vorrang_beispiele :
-    vorrang true true false true = .ja ∧ vorrang false true false true = .nein ∧ vorrang true true true true = .nein ∧
-    vorrang true false true true = .nein ∧ vorrang true true false false = .offen := by decide
+    vorrang 2026 true true false true = .ja ∧ vorrang 2026 false true false true = .nein ∧ vorrang 2026 true true true true = .nein ∧
+    vorrang 2026 true false true true = .nein ∧ vorrang 2026 true true false false = .offen ∧
+    vorrang 2024 true true false true = .offen := by decide
 
 /-- § 24 Abs 3 Satz 1. -/
 theorem aufnahme_beispiele :
-    aufnahmepflicht 2026 true true true = some true ∧ aufnahmepflicht 2026 false true true = some false ∧
-    aufnahmepflicht 2026 true false true = some false ∧ aufnahmepflicht 2026 true true false = some false ∧
-    aufnahmepflicht 2022 true true true = none := by decide
+    aufnahmepflicht 2026 true true true false = some true ∧ aufnahmepflicht 2026 false true true false = some false ∧
+    aufnahmepflicht 2026 true false true false = some false ∧ aufnahmepflicht 2026 true true false false = some false ∧
+    aufnahmepflicht 2026 true true true true = some false ∧
+    aufnahmepflicht 2022 true true true false = none := by decide
 
 /-- § 25 Abs 1: vier Jahre am 31. August 2027, Besuch nicht gesichert. -/
 theorem sprachpruefung_beispiele :

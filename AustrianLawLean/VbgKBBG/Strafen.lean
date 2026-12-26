@@ -66,7 +66,9 @@ def tageselternAb : Datum := ⟨2027, 1, 1⟩
 inductive Tat where
   /-- Lit a: Betrieb ohne Bewilligung. -/
   | ohneBewilligung
-  /-- Lit b: Leitungspflichten nach § 14 Abs 4 oder § 34 Abs 3. -/
+  /-- Lit b: Leitungspflicht in Spielgruppen nach § 34 Abs 3 (auch iVm § 37); § 47 Abs 3 schiebt § 34 nicht auf. -/
+  | spielgruppenLeitung
+  /-- Lit b: Leitungspflicht nach § 14 Abs 4. -/
   | leitung
   /-- Lit c: Mehrfachanmeldung nicht mitgeteilt (§ 24 Abs 2 Satz 2). -/
   | mehrfachanmeldung
@@ -97,7 +99,7 @@ inductive Tat where
   deriving DecidableEq, Repr
 
 /-- § 46 Abs 1: Ist die Tat am Tag `stichtag` eine Verwaltungsübertretung? Vor 2023 `none`. Die Pflichten aus §§ 14 und 24
-gelten erst ab dem Betreuungsjahr 2023/24 (§ 47 Abs 3). -/
+gelten erst ab dem Betreuungsjahr 2023/24 (§ 47 Abs 3), jene aus § 34 Abs 3 schon ab 2023. -/
 def uebertretung (stichtag : Datum) : Tat → Option Bool :=
   fun t =>
     if Datum.lt stichtag inKraft then none else
@@ -143,7 +145,7 @@ theorem strafrahmen_kinderbildung :
     strafrahmenCent ⟨2026, 9, 1⟩ .besuchspflicht = some 44000 ∧
     strafrahmenCent ⟨2026, 9, 1⟩ .ohneBewilligung = some 200000 ∧
     strafrahmenCent ⟨2026, 9, 1⟩ .leitung = some 200000 ∧
-    strafrahmenCent ⟨2023, 9, 10⟩ .leitung = none ∧ strafrahmenCent ⟨2023, 9, 11⟩ .leitung = some 200000 ∧
+    strafrahmenCent ⟨2023, 9, 10⟩ .leitung = none ∧ strafrahmenCent ⟨2023, 3, 1⟩ .spielgruppenLeitung = some 200000 ∧ strafrahmenCent ⟨2023, 9, 11⟩ .leitung = some 200000 ∧
     strafrahmenCent ⟨2023, 9, 10⟩ .mehrfachanmeldung = none ∧
     strafrahmenCent ⟨2026, 9, 1⟩ .verhinderungNichtGemeldet = none ∧
     strafrahmenCent ⟨2022, 12, 31⟩ .ohneBewilligung = none := by decide
