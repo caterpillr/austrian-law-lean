@@ -6,8 +6,8 @@ import AustrianLawLean.Grundlagen.Datum
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, geltende Fassung, abgerufen am 26. Dezember 2026, § 39 (`LWI40008671`), § 40 (`LWI40008672`); Gesetzesnummer
-`20000446`, ‚Gesetz betreffend das Fischereiwesen im Gebiete der Stadt Wien (Wiener Fischereigesetz)‘, LGBl Nr 1/1948.
+Fassung: RIS, geltende Fassung, abgerufen am 26. Dezember 2026, § 39 (`LWI40008671`), § 40 (`LWI40008672`);
+Gesetzesnummer `20000446`, ‚Gesetz betreffend das Fischereiwesen im Gebiete der Stadt Wien (Wiener Fischereigesetz)‘, LGBl Nr 1/1948.
 
 Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 * **§ 39 Abs 3:** „Das Betreten solcher eingefriedeter Stellen ist den Fischern nur nach vorhergehender Anmeldung beim

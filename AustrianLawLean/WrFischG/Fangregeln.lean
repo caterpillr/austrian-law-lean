@@ -9,7 +9,9 @@ Fassung: RIS, geltende Fassung, abgerufen am 26. Dezember 2026, § 37 (`LWI40008
 § 45 (`LWI40013523`), § 46 (`LWI40015039`), § 47 (`LWI40008679`), § 49 (`LWI40008681`), § 49a (`LWI40008682`),
 § 50 (`LWI40008683`), § 51 (`LWI40008684`), § 52 (`LWI40008685`), § 64 (`LWI40015044`), § 65 (`LWI40008701`);
 Gesetzesnummer `20000446`, ‚Gesetz betreffend das Fischereiwesen im Gebiete der Stadt Wien (Wiener Fischereigesetz)‘,
-LGBl Nr 1/1948. Zum Verfall: § 17 Abs 1 VStG (`NOR12063099`).
+LGBl Nr 1/1948.
+
+Zum Verfall: § 17 Abs 1 VStG (`NOR12063099`).
 
 Zitate (Wortlaut aus dem RIS-Text, gekürzt):
 * **§ 45 Abs 3:** „Fische, die während der Schonzeit oder unter dem Mindestmaß gefangen werden, sind sofort mit der nötigen
