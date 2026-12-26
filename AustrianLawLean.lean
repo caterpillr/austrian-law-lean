@@ -651,10 +651,12 @@ import AustrianLawLean.AZG.Arbeitszeit
 import AustrianLawLean.AZG.Ruhezeiten
 import AustrianLawLean.BAG.Aufloesung
 import AustrianLawLean.BAG.Lehrvertrag
+import AustrianLawLean.BAO.Abaenderung300
 import AustrianLawLean.BAO.Abgabentermine
 import AustrianLawLean.BAO.Anbringen83a
 import AustrianLawLean.BAO.Anbringenweg
 import AustrianLawLean.BAO.Anzeigen
+import AustrianLawLean.BAO.Aufhebung299
 import AustrianLawLean.BAO.AufzeichnungenUndKasse
 import AustrianLawLean.BAO.Aussenpruefung147
 import AustrianLawLean.BAO.Befangenheit76
@@ -663,6 +665,7 @@ import AustrianLawLean.BAO.Beistand158
 import AustrianLawLean.BAO.Bescheid91
 import AustrianLawLean.BAO.Beschwerde
 import AustrianLawLean.BAO.Beweise166
+import AustrianLawLean.BAO.Coronarecht323c
 import AustrianLawLean.BAO.Datenschutz48e
 import AustrianLawLean.BAO.ErhebungUndNachweise
 import AustrianLawLean.BAO.Erklaerung133
@@ -680,6 +683,7 @@ import AustrianLawLean.BAO.Geschaeftsbetrieb45
 import AustrianLawLean.BAO.Geschaeftsfuehrung42
 import AustrianLawLean.BAO.GewerbeUndBetriebsstaette28
 import AustrianLawLean.BAO.HaftungUndNachfolge12
+import AustrianLawLean.BAO.Kosten312
 import AustrianLawLean.BAO.Nachschau144
 import AustrianLawLean.BAO.Niederschrift87
 import AustrianLawLean.BAO.Offenlegung138
@@ -692,10 +696,13 @@ import AustrianLawLean.BAO.Schenkungsmeldung
 import AustrianLawLean.BAO.Selbstberechnet201
 import AustrianLawLean.BAO.SelbstberechneteAbgaben
 import AustrianLawLean.BAO.Strafen111
+import AustrianLawLean.BAO.Uebergang317
+import AustrianLawLean.BAO.Uebergang323
 import AustrianLawLean.BAO.Verjaehrung
 import AustrianLawLean.BAO.Vertretung80
 import AustrianLawLean.BAO.Verwaltungskostenbeitrag
 import AustrianLawLean.BAO.Wiederaufnahme
+import AustrianLawLean.BAO.Wiedereinsetzung308
 import AustrianLawLean.BAO.WohnsitzUndSitz26
 import AustrianLawLean.BAO.Zahlungsfolgen
 import AustrianLawLean.BAO.Zeugen169
@@ -2210,6 +2217,7 @@ import AustrianLawLean.Fragen.Spaltung
 import AustrianLawLean.Fragen.Staatsbuergerschaft
 import AustrianLawLean.Fragen.StartUpBeteiligung
 import AustrianLawLean.Fragen.Sterbeverfuegung
+import AustrianLawLean.Fragen.SteuerbescheidAufheben
 import AustrianLawLean.Fragen.SteuerbescheidUndBuecher
 import AustrianLawLean.Fragen.SteuererklaerungUndBetriebspruefung
 import AustrianLawLean.Fragen.Strafprozess

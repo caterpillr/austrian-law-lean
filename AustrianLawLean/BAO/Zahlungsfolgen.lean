@@ -40,6 +40,8 @@ VwGH Ra 2025/15/0042 (ECLI:AT:VWGH:2026:RA2025150042.L00) zur Bedeutung entricht
 
 ## Nicht modelliert
 
+* Die Sonderregel des § 323c Abs 14 BAO (keine Anspruchszinsen für die Veranlagungszeiträume 2019 und 2020); siehe
+  `BAO.Coronarecht323c`.
 * Andere Zahlungswege als die Überweisung, spätere Änderungen der Zahlungs- oder Zinsgrößen, Antragsverfahren (Herabsetzung nach § 205 Abs 6) und das Ermessen beim Zuschlag selbst.
 
 ## Stellen außerhalb der Kernregel

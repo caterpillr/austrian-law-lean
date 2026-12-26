@@ -121,6 +121,9 @@ Zinsrechnung mit 365 Tagen steht nicht im Wortlaut des § 212 und ist eine Verei
 
 ## Nicht modelliert
 
+* Die Sonderregeln des § 323c Abs 13 und 15 BAO (keine oder verringerte Stundungszinsen von 2020 bis 30. Juni 2024, keine
+  Säumniszuschläge für Fälligkeiten vom 15. März 2020 bis 30. Juni 2021). Die Zins- und Zuschlagsrechnung hier gilt für
+  diese Zeiträume nicht; siehe `BAO.Coronarecht323c`.
 * § 217 Abs 4 lit b bis d, Abs 6, 8, 9 und Abs 10 Satz 2 (Selbstberechnung), die Zahlungsfristen des
   § 211 (Tag der Entrichtung, Gutschrift auf dem Konto), die Nachfristen des § 210 Abs 2, 4 bis 6, die
   Aussetzung der Einhebung selbst (§ 212a), § 212 Abs 1 Satz 3 und 4 (Gesamtsumme der Gebarung, Raten),

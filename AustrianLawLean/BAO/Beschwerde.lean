@@ -106,6 +106,7 @@ Die Frist der Behörde nach § 262 Abs 2 lit b und § 264 Abs 6 (Monate) wird wi
 
 ## Nicht modelliert
 
+* Die Unterbrechung der Fristen vom 16. März bis 30. April 2020 (§ 323c Abs 1 BAO); siehe `BAO.Coronarecht323c`.
 * Der Fall, dass zu Recht kein Rechtsmittel zulässig ist (`fristbeginn` setzt eine zulässige Beschwerde voraus).
 * Inhalt der Beschwerde (§ 250), Mängelbehebung (§ 85, § 86a), Verzicht (§ 255), Zurücknahme (§ 256),
   Zurückweisung verspäteter Beschwerden (§ 260), aufschiebende Wirkung und Aussetzung der Einhebung
