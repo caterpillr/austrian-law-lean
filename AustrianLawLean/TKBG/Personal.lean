@@ -230,6 +230,7 @@ def alterZulaessig (geburt stichtag : Datum) (assistenzkraft ausbildung uebrigeV
 /-- Ob eine Handlung innerhalb einer Frist liegt, die mit Jahren endet: `ja` bis zum Jahrestag, `offen` bis zum nächsten
 Werktag, `nein` danach. -/
 def fristAm (ende : Datum) (tag : Datum) : Wertung :=
+  if ende.jahr < 2000 || tag.jahr < 2000 then .offen else
   (Ende.aus ende.toTag (fristendeAvg33 ende).toTag).rechtzeitig tag.toTag
 
 /-- § 29 Abs 1 Satz 3: Nachweis des 16-stündigen Erste-Hilfe-Kurses binnen eines Jahres nach Beginn des Dienstverhältnisses. -/

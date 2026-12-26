@@ -142,10 +142,12 @@ def flaecheReicht (flaecheDm2 kinder : Nat) : Bool := decide (250 * kinder ≤ f
 
 /-- Rückwärtsfrist: `tag` ist die Handlung, `rechnerisch` der rechnerisch letzte Tag. -/
 def spaetestens (rechnerisch tag : Datum) : Wertung :=
+  if rechnerisch.jahr < 2000 || tag.jahr < 2000 then .offen else
   (Ende.aus (vorangehenderTagAvg (argKalender .offen) rechnerisch.toTag) (fristendeAvg33 rechnerisch).toTag).rechtzeitig tag.toTag
 
 /-- § 12 Abs 6: Anzeige der Nutzungsänderung spätestens vier Wochen (28 Tage) vor der geplanten Änderung. -/
 def nutzungsaenderungRechtzeitig (aenderung anzeige : Datum) : Wertung :=
+  if aenderung.jahr < 2000 then .offen else
   spaetestens (Datum.ofTag (aenderung.toTag - 28)) anzeige
 
 /-- § 13 Abs 3: Anzeige der Errichtung spätestens drei Monate vor Betriebsbeginn. -/
@@ -170,6 +172,7 @@ inductive Stand where
 
 /-- Fristfiktion: `ende` ist der rechnerisch letzte Tag der Prüffrist, `erledigt` der Tag eines untersagenden Bescheids. -/
 def fiktion (ende : Datum) (erledigt : Option Datum) (heute : Datum) : Stand :=
+  if ende.jahr < 2000 || heute.jahr < 2000 then .offen else
   let e := Ende.aus ende.toTag (fristendeAvg33 ende).toTag
   match erledigt with
   | some v =>
@@ -303,6 +306,7 @@ def evaluierungAktuell (letzte stichtag : Datum) : Option Bool :=
 
 /-- § 49 Abs 18: Vorlage des Kinderschutzkonzepts für am 31. August 2023 bestehende Einrichtungen bis 1. September 2024. -/
 def konzeptAltbestandRechtzeitig (vorlage : Datum) : Wertung :=
+  if vorlage.jahr < 2000 then .offen else
   (Ende.aus (⟨2024, 9, 1⟩ : Datum).toTag (fristendeAvg33 ⟨2024, 9, 1⟩).toTag).rechtzeitig vorlage.toTag
 
 /-- § 43 Abs 4: Ist die Genehmigung der Tagesbetreuung erloschen, wenn zuletzt am `zuletzt` betreut wurde? `none`: vor dem
